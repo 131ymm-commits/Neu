@@ -34,10 +34,11 @@ def rows():
             continue
         what = ('Р2: контраст C1* (доля масштаба 1 у OLMo − средняя доля голов контраста)' if key == 'Р2'
                 else f'Р1 {SHORT[key[3:]]}: Δ1* = s1 − s10' + (' (главное правило)' if key == f'Р1:{S.OLMO}' else ' (контроль)'))
-        text = (f"E{len(out) + 1} {what} «{x['expect_outcome']}» на 24 свежих средах test7, слой без переноса "
+        text = (f"E{len(out) + 1} {what} «{x['expect_outcome']}» на свежих средах test7 (ожидаемо {x['m_eff']} из 24), слой без переноса "
                 f"(уровень {f(x['level'], 6)} на сторону)")
         note = (f"0,95 × P(«{x['expect_outcome']}») при оценке пилота 3: μ = {f(x['mu'])}, τ = {f(x['tau'])}, сред теста {x['m_eff']} "
-                f"(при τ из верхней границы {f(x['tau_hi'])} — {f(x['expect_tau_hi'])}); expect_d5.json (копия вывода разбора пилота 3); ждёт результата")
+                f"(при τ из верхней границы {f(x['tau_hi'])} — {f(x['expect_tau_hi'])}); expect_d5.json (копия вывода разбора пилота 3)"
+                + ("; почти то же событие, что E1: обе меры — по долям единиц OLMo" if key == 'Р2' else '') + "; ждёт результата")
         out.append(('DISTILL-05', text, 'PREREG-DISTILL-05 §6', 'вероятность', x['expect'], None, note))
     return out
 

@@ -10,7 +10,7 @@ C1* = s1(OLMo) − среднее s1 голов CONTRAST_SET (головы с ц
 пилота 3 (10 свежих сред pilot7, в тест не входят). Пилот 2 (уже виденные пятизначные суммы) — архив для сверки.
 - Правило активности — PREREG-DISTILL-02 §5 п. 1 (урок ERRORS № 231): решающая мощность при SESOI не меньше 0,2 и при τ пилота 3, и при τ
   из верхней границы (χ² 97,5 %); мера определена во всех 10 средах пилота 3. m — ожидаемое число сред теста, где мера определена
-  (Пуассон по числу «прочих» в средах пилота 3; проверка 29.11, Ж2), не больше 24.
+  (по числу «прочих» в средах пилота 3: при сверхрассеянии — отрицательное биномиальное, иначе Пуассон; повторы 1–2), не больше 24.
 - Ожидания — 0,95 × P(ожидаемая сторона) при оценке пилота 3 (μ, τ); при τ из верхней границы — рядом.
 - Вес — log₂(мощность ожидаемой стороны при SESOI / уровень), меньший из двух τ. Утверждение создаётся по решающему вердикту — это то же
   событие, что в мощности (проверка 29.11, Н2); величина эффекта — в тексте утверждения.
@@ -235,12 +235,21 @@ def archive(p2, p3, cset, m, rules, test_stratum):
             if 'star' not in v or not v['env'].startswith('T_X'):
                 continue
             sh, ratio = v['star']['shares'], test_stratum / max(1, v['star']['n'])
+            # у архива одна точка на среду: разброс по средам здесь не оценить, поэтому Пуассон (повтор 3 критика, арбитраж Ж1)
             ps.append(float(np.prod([poisson.sf(S.MIN_OTHER - 1, sh[h]['n_other'] * ratio) if h in sh else 0.0 for h in need])))
         if ps:
             m_arch = int(round(m * float(np.mean(ps))))
             print(f'- {name(key)}: ожидаемых сред теста по архиву {m_arch}' + (' → ДОКЛАД АВТОРУ (меньше 16)' if m_arch < 16 else ''))
             if m_arch < 16:
                 flags.append(f'мало сред по архиву: {name(key)} ({m_arch})')
+            x = rules.get(key) or {}
+            if x.get('defined') and m_arch >= 2:                     # повтор 3 критика, Ж3: мощность и вес при m по архиву
+                d0, lv = SESOI['Р2' if key == 'Р2' else 'Р1'], S.level_of(key)
+                sg = -1.0 if x['mu'] < 0 else 1.0
+                ms_, ls_ = power_at(sg * d0, x['tau'], x['s'], m_arch, lv, S.SEED + 8)
+                mh_, lh_ = power_at(sg * d0, x['tau_hi'], x['s'], m_arch, lv, S.SEED + 8)
+                side = (ls_, lh_) if sg < 0 else (ms_, mh_)
+                print(f"  при m = {m_arch}: решающая при SESOI {r(ms_ + ls_, 4)} и {r(mh_ + lh_, 4)}; вес {r(math.log2(max(min(side), 1e-12) / lv), 2)} бит")
         e3 = (p3['power'].get('star1') or {}).get(key)
         pts3, a = points(p3, 'star1', key), [x for _, x in archive_points(p2, key, cset)]
         if not e3 or len(pts3) < 2 or len(a) < 2:
@@ -287,6 +296,11 @@ def main(a):
     for var in VARS:
         print_rules(res[var][0], var, 'Мощность и правило активности (пилот 3)' + (' — решающая мера' if var == S.DECISIVE else ' — описательно'))
     rules, act = res['star1']
+    # повтор 3 критика, Ж5: что дал бы план из 8 сред (до решения автора о 24 средах) — тем же расчётом, на раннере
+    r8, a8 = rules_of(p3, 'star1', 8, cset)
+    print('## План из 8 сред (до решения автора о 24): ' + '; '.join(
+        f"{name(k)} — решающая при SESOI {r(r8[k]['decisive_sesoi'], 4)} и {r(r8[k]['decisive_sesoi_tau_hi'], 4)} → {'решающее' if a8[k] else 'описательно'}"
+        for k in (f'Р1:{S.OLMO}', 'Р2') if r8[k].get('defined')))
     olmo = act.get(f'Р1:{S.OLMO}', False)
     print(f"## Р1 OLMo по Δ1* решающее — {olmo}" + ('' if olmo else ' → по правилу автора (29.11) тест не ставится, DISTILL-05 закрывается описательно'))
     if flags:

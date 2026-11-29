@@ -179,16 +179,24 @@ def main():
     except AssertionError as e:
         ok_bad = 'СТОП' in str(e)
     check('сборка теста: семь голов без ошибок — дальше; голова со сбоем — СТОП (мутант)', ok_full and ok_bad)
-    # повтор 2 критика, Н2: замок значений — константы PREREG совпадают с ожиданиями разбора пилота 3 (до записи констант — None)
-    def consts_ok(active, cset, decisive, ex):
-        return active is None or (ex is not None and active == ex.get('active') and list(cset or []) == ex.get('contrast_set')
-                                  and decisive == ex.get('decisive'))
-    exf = os.path.join(HERE, 'expect_d5.json')
-    ex = json.load(open(exf, encoding='utf-8')) if os.path.isfile(exf) else None
-    fake = dict(active={'Р2': True}, contrast_set=['a'], decisive='star1')
-    check('замок значений: константы PREREG — None или равны expect_d5.json; мутант с другими значениями не проходит',
-          consts_ok(S.RULES_ACTIVE, S.CONTRAST_SET, S.DECISIVE, ex) and not consts_ok({'Р2': False}, ['a'], 'star1', fake)
-          and consts_ok({'Р2': True}, ['a'], 'star1', fake), 'константы: ' + ('None' if S.RULES_ACTIVE is None else 'записаны'))
+    # повтор 2 критика, Н2 (и арбитраж повтора 3): замок значений проверяется самим замком prereg_hashes_d5.consts_bad, с мутантами
+    import prereg_hashes_d5 as H
+    real_ok = S.RULES_ACTIVE is None or H.consts_bad() == []
+    keep = (S.RULES_ACTIVE, S.DECISIVE, S.CONTRAST_SET)
+    try:
+        if S.RULES_ACTIVE is not None:
+            mut = dict(S.RULES_ACTIVE)
+            mut[f'Р1:{S.OLMO}'] = not mut[f'Р1:{S.OLMO}']
+            S.RULES_ACTIVE = mut
+            m1 = H.consts_bad() != []
+            S.RULES_ACTIVE, S.CONTRAST_SET = keep[0], list(S.HEADS[:1])
+            m2 = H.consts_bad() != []
+        else:
+            m1 = m2 = True
+    finally:
+        S.RULES_ACTIVE, S.DECISIVE, S.CONTRAST_SET = keep
+    check('замок значений (сам замок consts_bad): константы равны expect_d5.json; мутанты — OLMo переключён, другой состав контраста — не проходят',
+          real_ok and m1 and m2, 'константы: ' + ('None' if S.RULES_ACTIVE is None else 'записаны'))
     envs = X.envs_d5()
     used_a = [(100 * x, 100 * x + 99) for x in X.USED_X]
     a_ok = all(not (lo <= q['a'] <= hi) for e in envs for q in e['problems'] for lo, hi in used_a)
@@ -243,7 +251,7 @@ def main():
         PN.main(['--pilot3', os.path.join(tmp7, 'p2.json')])
     check('сухой прогон, второй проход: состав контраста из первого прохода, контраст посчитан с ним',
           len(cset7) == 6 and 'контраст пилота 3 посчитан с этим составом — True' in buf3.getvalue(), str(cset7))
-    arrows = txt.count('→ решающее') + txt.count('→ описательно')
+    arrows = sum(1 for ln in txt.splitlines() if ln.startswith(('- Р1 ', '- Р2 ')) and ('→ решающее' in ln or '→ описательно' in ln))   # строки правил
     check('сухой прогон разбора пилота 3 на заглушке: 32 правила (8 × 4 меры) посчитаны, Р1 OLMo по Δ1* оценено, без констант замок не проходит',
           rc7 == 1 and arrows == 32 and 'Р1 OLMo по Δ1* решающее —' in txt and 'Состав контраста' in txt
           and 'совпадают с правилами — False' in txt, f'код {rc7}, правил {arrows}')
