@@ -33,6 +33,7 @@
    },
    "big_segments_positive": 3,
    "big_segments": 3,
+   "big_segments_ok": true,
    "margin": 0.05,
    "verdict": "подтверждено"
   },
@@ -68,6 +69,7 @@
    },
    "big_segments_positive": 3,
    "big_segments": 3,
+   "big_segments_ok": true,
    "margin": 0.02,
    "verdict": "подтверждено"
   },
@@ -103,42 +105,44 @@
    },
    "big_segments_positive": 3,
    "big_segments": 3,
+   "big_segments_ok": true,
    "margin": 0.05,
    "verdict": "выше нуля",
    "inside_margin": false
   },
   "K4_fit_beyond_noise": {
-   "n": 87,
-   "mean": -0.08204,
-   "median": -0.06607,
-   "sd": 0.30664,
+   "n": 82,
+   "mean": -0.06475,
+   "median": -0.03403,
+   "sd": 0.29561,
    "ci95": [
-    -0.14688,
-    -0.01927
+    -0.129,
+    -0.00161
    ],
-   "p_up": 0.992785,
-   "p_down": 0.00722,
-   "share_positive": 0.3908,
+   "p_up": 0.974115,
+   "p_down": 0.02589,
+   "share_positive": 0.4146,
    "by_segment": {
     "Featured": {
-     "n": 37,
-     "mean": -0.00737
+     "n": 35,
+     "mean": 0.0012
     },
     "Playground": {
-     "n": 22,
-     "mean": -0.14515
+     "n": 21,
+     "mean": -0.12997
     },
     "Recruitment": {
      "n": 2,
      "mean": -0.02775
     },
     "Research": {
-     "n": 26,
-     "mean": -0.13909
+     "n": 24,
+     "mean": -0.10694
     }
    },
-   "big_segments_positive": 0,
+   "big_segments_positive": 1,
    "big_segments": 3,
+   "big_segments_ok": true,
    "margin": 0.05,
    "verdict": "не выше границы",
    "below_margin": true
@@ -321,21 +325,24 @@
     "K1": 0.1974,
     "K2": 0.0882,
     "K3": 0.0944,
-    "K4": -0.0681
+    "K4": -0.0457,
+    "K4_n": 18
    },
    "2020 и позже": {
     "n": 51,
     "K1": 0.3293,
     "K2": 0.1008,
     "K3": 0.1546,
-    "K4": -0.0446
+    "K4": -0.0441,
+    "K4_n": 50
    },
    "до 2016": {
     "n": 16,
     "K1": 0.1147,
     "K2": 0.0943,
     "K3": 0.0942,
-    "K4": -0.2188
+    "K4": -0.1628,
+    "K4_n": 14
    }
   },
   "by_public_share": {
@@ -344,21 +351,24 @@
     "K1": 0.2548,
     "K2": 0.1018,
     "K3": 0.1219,
-    "K4": -0.0849
+    "K4": -0.0849,
+    "K4_n": 45
    },
    "больше 40 %": {
     "n": 14,
     "K1": 0.1387,
     "K2": 0.028,
     "K3": 0.122,
-    "K4": -0.0711
+    "K4": 0.0926,
+    "K4_n": 9
    },
    "до 25 %": {
     "n": 28,
     "K1": 0.3275,
     "K2": 0.1229,
     "K3": 0.1459,
-    "K4": -0.0829
+    "K4": -0.0829,
+    "K4_n": 28
    }
   }
  },
@@ -384,8 +394,9 @@
    },
    "big_segments_positive": 0,
    "big_segments": 0,
+   "big_segments_ok": false,
    "margin": 0.05,
-   "verdict": "подтверждено"
+   "verdict": "подтверждено (раздел один)"
   },
   "K2_dose_submissions": {
    "n": 46,
@@ -407,6 +418,7 @@
    },
    "big_segments_positive": 0,
    "big_segments": 0,
+   "big_segments_ok": false,
    "margin": 0.02,
    "verdict": "не решено"
   },
@@ -430,30 +442,32 @@
    },
    "big_segments_positive": 0,
    "big_segments": 0,
+   "big_segments_ok": false,
    "margin": 0.05,
    "verdict": "не решено",
    "inside_margin": false
   },
   "K4_fit_beyond_noise": {
-   "n": 46,
-   "mean": 0.05747,
-   "median": -0.06243,
-   "sd": 0.91822,
+   "n": 41,
+   "mean": -0.08192,
+   "median": -0.10992,
+   "sd": 0.55279,
    "ci95": [
-    -0.17611,
-    0.3498
+    -0.25143,
+    0.08308
    ],
-   "p_up": 0.374828,
-   "p_down": 0.625177,
-   "share_positive": 0.4783,
+   "p_up": 0.827446,
+   "p_down": 0.172559,
+   "share_positive": 0.439,
    "by_segment": {
     "Community": {
-     "n": 46,
-     "mean": 0.05747
+     "n": 41,
+     "mean": -0.08192
     }
    },
    "big_segments_positive": 0,
    "big_segments": 0,
+   "big_segments_ok": false,
    "margin": 0.05,
    "verdict": "не решено",
    "below_margin": false
@@ -636,21 +650,24 @@
     "K1": 0.2246,
     "K2": 0.0326,
     "K3": 0.0311,
-    "K4": -0.2146
+    "K4": -0.2146,
+    "K4_n": 11
    },
    "2020 и позже": {
     "n": 34,
     "K1": 0.2197,
     "K2": 0.0426,
     "K3": 0.0793,
-    "K4": 0.144
+    "K4": -0.0382,
+    "K4_n": 29
    },
    "до 2016": {
     "n": 1,
     "K1": 0.5684,
     "K2": 0.0155,
     "K3": 0.4576,
-    "K4": 0.1092
+    "K4": 0.1092,
+    "K4_n": 1
    }
   },
   "by_public_share": {
@@ -659,21 +676,24 @@
     "K1": 0.2357,
     "K2": 0.0003,
     "K3": -0.0185,
-    "K4": 0.0357
+    "K4": 0.0357,
+    "K4_n": 21
    },
    "больше 40 %": {
     "n": 23,
     "K1": 0.2135,
     "K2": 0.0838,
     "K3": 0.1493,
-    "K4": 0.0856
+    "K4": -0.2241,
+    "K4_n": 18
    },
    "до 25 %": {
     "n": 2,
     "K1": 0.3244,
     "K2": -0.0555,
     "K3": 0.2253,
-    "K4": -0.0373
+    "K4": -0.0373,
+    "K4_n": 2
    }
   }
  },

@@ -79,7 +79,8 @@ def competition(pub, priv, team, when, higher, p_public):
                    median_n=float(np.median(N)), z_ceiling_at_median_n=emax(float(np.median(N))) * math.sqrt(1 - p_public),
                    neff_median=float(np.median([n_eff(z, p_public) for z in Z])), neff_of_median_z=n_eff(float(np.median(Z)), p_public),
                    z_priv_median=float(np.median(ZP)), z_last_median=float(np.median(ZL)), z_rand_median=float(np.median(ZR)),
-                   K4_fit_beyond_noise=float(np.median(Z) + np.median(ZP) * (1 - p_public) / p_public), K4_loose=float(np.median(Z) + np.median(ZP) * math.sqrt((1 - p_public) / p_public)),
+                   K4_fit_beyond_noise=(float(np.median(Z) * p_public / (1 - p_public) + np.median(ZP)) if p_public <= 0.5 else None),     # шкала §3 PREREG; при p > 0,5 не считается (совет 52)
+                   K4_any_p=float(np.median(Z) * min(p_public / (1 - p_public), math.sqrt(p_public / (1 - p_public))) + np.median(ZP)),       # описание: граница max(x, √x) при любом p
                    best_minus_last=float(np.median(Z) - np.median(ZL)), K2p_spearman_zpriv_n=spearman(ZP, N), K2last_spearman_zlast_n=spearman(ZL, N))
         for lo, hi, nm in ((5, 9, '5_9'), (10, 19, '10_19'), (20, 49, '20_49'), (50, 10 ** 9, '50_plus')):
             m = (N >= lo) & (N <= hi)
@@ -130,10 +131,16 @@ def selftest():
     chk('шума почти нет: sigma_d около нуля, завышение в единицах шума не уходит в бесконечность', e['usable'] and abs(e['K1_median_z']) < 3)
     chk('чистый шум, равное качество: отношение z к |z_priv| близко к sqrt((1 − p)/p) = 1,53; случайная подача — около нуля',
         abs(a['K1_median_z'] / abs(a['z_priv_median']) - math.sqrt(0.7 / 0.3)) < 0.2 and abs(a['z_rand_median']) < 0.1 and a['z_priv_median'] < 0)
-    c2 = world(noise=0.3, spread_q=3.0, n_fix=20, teams=8000)      # и на 8000 командах K4 одного соревнования гуляет на ±0,05 (четыре повтора: −0,035; 0,065; −0,02; 0,03)
-    chk('шум при сильно разном качестве подач: отношение около (1 − p)/p = 2,33 (от 1,6 до 3,2), а K4 около нуля', 1.6 < c2['K1_median_z'] / abs(c2['z_priv_median']) < 3.2 and abs(c2['K4_fit_beyond_noise']) < 0.12)
+    S7 = 0.3 / 0.7     # совет 52: поле K4 переведено в шкалу §3 PREREG (K1·p/(1 − p) + z_priv); прежние допуски 0,12 и 0,3 (старая шкала) умножены на p/(1 − p) при p = 0,3
+    c2 = world(noise=0.3, spread_q=3.0, n_fix=20, teams=8000)      # в старой шкале K4 одного соревнования гулял на ±0,05 (четыре повтора: −0,035; 0,065; −0,02; 0,03); в шкале §3 — в S7 раз меньше
+    chk('шум при сильно разном качестве подач: отношение около (1 − p)/p = 2,33 (от 1,6 до 3,2), а K4 около нуля', 1.6 < c2['K1_median_z'] / abs(c2['z_priv_median']) < 3.2 and abs(c2['K4_fit_beyond_noise']) < 0.12 * S7)
     ch = world(noise=0.3, spread_q=3.0, n_fix=20, teams=8000, cheat=3.0)
-    chk('подгонка под открытую часть (поздние подачи растут только на ней): K4 заметно больше нуля', ch['K4_fit_beyond_noise'] > 0.3)
+    chk('подгонка под открытую часть (поздние подачи растут только на ней): K4 заметно больше нуля', ch['K4_fit_beyond_noise'] > 0.3 * S7)
+    a7 = world(noise=1.0, spread_q=0.0, n_fix=20, p=0.7)          # совет 52: открытая часть больше половины, чистый шум, равное качество
+    k4f = a7['K1_median_z'] * 0.7 / 0.3 + a7['z_priv_median']      # формула §3 без исключения: ожидание около 0,82 при ст. ошибке около 0,15 (400 команд)
+    chk('p = 0,7: поле K4 не считается; формула §3 при чистом шуме дала бы K4 > 0 — смещение, которое нашёл совет 52', a7['K4_fit_beyond_noise'] is None and k4f > 0.3)
+    chk('p = 0,7: описательная граница max(x, √x) снимает смещение — K4_any_p около нуля (ожидание 0, ст. ошибка около 0,11)', abs(a7['K4_any_p']) < 0.4 and a7['K4_any_p'] < k4f)
+    chk('p = 0,3: K4_any_p совпадает с K4 (граница одна и та же)', abs(a['K4_any_p'] - a['K4_fit_beyond_noise']) < 1e-12)
     f = world(noise=1.0, spread_q=0.0, team_q=3.0, n_fix=8)
     chk('таблица лидеров, нормальный мир: превышение K3 около нуля; разрыв верха равен формуле', abs(f['K3_excess']) < 0.12 and abs(f['gap_top'] - f['gap_formula'] - f['K3_excess']) < 1e-9)
     chk('верх — десятая часть команд; i верха около 1,75', f['top_teams'] == 40 and 1.6 < f['i_top'] < 1.9)

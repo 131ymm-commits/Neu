@@ -8,9 +8,12 @@
 import json, sys
 import numpy as np
 ALPHA = 0.005; MARGIN = dict(K1=0.05, K2=0.02, K3=0.05, K4=0.05); BIG = ('Featured', 'Research', 'Playground'); MC = 200_000; BOOT = 20_000      # MC и BOOT уменьшаются только в расчёте мощности
+MIN_SEG = 5          # совет 52: «подтверждено» — только если в каждом из трёх больших разделов не меньше 5 соревнований
+P_MAX_K4 = 0.5       # совет 52: при доле открытой части больше половины граница (1 − p)/p — нижняя, а не верхняя; такие соревнования в K4 не входят
 
 def k4(r):
     p = r['public_percent'] / 100
+    if p > P_MAX_K4: return None                                        # при p > 0,5 и чистом выборе по шуму K4 ≥ 0: мера смещена вверх (совет 52)
     return r['K1_median_z'] * p / (1 - p) + r['z_priv_median']        # при одном лишь выборе по шуму не больше нуля (при p ≤ 0,5)
 
 MEASURES = dict(K1=lambda r: r['K1_median_z'], K2=lambda r: r['K2_spearman_z_n'], K3=lambda r: r['K3_excess'], K4=k4)
@@ -37,17 +40,25 @@ def block(rows, key, kind):
     pu, pd_ = signflip_mc(v); lo, hi = boot_ci(v)
     seg = {s: dict(n=int(sum(1 for a, _ in vals if a == s)), mean=round(float(np.mean([x for a, x in vals if a == s])), 5)) for s in sorted({a for a, _ in vals})}
     same = sum(1 for s in BIG if s in seg and seg[s]['mean'] > 0); big = sum(1 for s in BIG if s in seg)
+    big_ok = all(s in seg and seg[s]['n'] >= MIN_SEG for s in BIG)
     d.update(mean=round(float(v.mean()), 5), median=round(float(np.median(v)), 5), sd=round(float(v.std(ddof=1)), 5), ci95=[lo, hi], p_up=round(pu, 6), p_down=round(pd_, 6),
-             share_positive=round(float(np.mean(v > 0)), 4), by_segment=seg, big_segments_positive=same, big_segments=big, margin=MARGIN[key])
+             share_positive=round(float(np.mean(v > 0)), 4), by_segment=seg, big_segments_positive=same, big_segments=big, big_segments_ok=big_ok, margin=MARGIN[key])
     m = MARGIN[key]
     if kind == 'dir':
-        d['verdict'] = (('подтверждено' if same == big else 'в среднем, неоднородно по разделам') if pu <= ALPHA else 'обратный эффект' if pd_ <= ALPHA else 'не решено')
+        if pu <= ALPHA:      # правило по разделам (совет 52): раздел, которого нет или в котором меньше MIN_SEG соревнований, подтверждения не даёт
+            d['verdict'] = ('подтверждено (раздел один)' if big == 0 else 'подтверждено' if (big_ok and same == len(BIG)) else
+                            'в среднем; большой раздел мал' if not big_ok else 'в среднем, неоднородно по разделам')
+        else: d['verdict'] = 'обратный эффект' if pd_ <= ALPHA else 'не решено'
     elif kind == 'three':
         d['verdict'] = ('выше нуля' if pu <= ALPHA else 'ниже нуля' if pd_ <= ALPHA else 'около нуля, меньше границы' if (-m < lo and hi < m) else 'не решено')
         d['inside_margin'] = bool(-m < lo and hi < m)
     else:
         d['verdict'] = ('выше нуля' if pu <= ALPHA else 'не выше границы' if hi < m else 'не решено'); d['below_margin'] = bool(hi < m)
     return d
+
+def _mean_ok(xs):
+    xs = [x for x in xs if x is not None and x == x]       # K4 при p > 0,5 не считается (совет 52)
+    return round(float(np.mean(xs)), 4) if xs else None
 
 def analyze(res):
     out = {}
@@ -68,7 +79,7 @@ def analyze(res):
             bb = {}
             for r in rows: bb.setdefault(f(r), []).append(r)
             o[name] = {k: dict(n=len(v), K1=round(float(np.mean([MEASURES['K1'](r) for r in v])), 4), K2=round(float(np.nanmean([MEASURES['K2'](r) for r in v])), 4),
-                               K3=round(float(np.mean([MEASURES['K3'](r) for r in v])), 4), K4=round(float(np.mean([MEASURES['K4'](r) for r in v])), 4)) for k, v in sorted(bb.items())}
+                               K3=round(float(np.mean([MEASURES['K3'](r) for r in v])), 4), K4=_mean_ok([MEASURES['K4'](r) for r in v]), K4_n=sum(1 for r in v if MEASURES['K4'](r) is not None)) for k, v in sorted(bb.items())}
         out[b] = o
     allr = list(res.values()); out['counts'] = dict(total=len(allr), usable=sum(1 for r in allr if r.get('usable')), same_scores=sum(1 for r in allr if (r.get('same_share') or 0) > 0.5),
                                                     few_teams=sum(1 for r in allr if r['teams'] < 100), with_team_measures=sum(1 for r in allr if 'K1_median_z' in r))
@@ -102,6 +113,19 @@ def selftest():
     chk('правило по разделам: в Playground знак обратный → «в среднем, неоднородно по разделам»', e['K1_inflation_of_chosen']['verdict'] == 'в среднем, неоднородно по разделам' and e['K1_inflation_of_chosen']['big_segments_positive'] == 2)
     f = analyze(fake(k1=0.25, seg_shift={'Recruitment': -1.5}))['main']
     chk('малый раздел Recruitment в правило не входит', f['K1_inflation_of_chosen']['big_segments'] == 3 and f['K1_inflation_of_chosen']['by_segment']['Recruitment']['mean'] < 0)
+    def fake_seg(segs, n=200, **kw):
+        res = fake(n=n, **kw)
+        for i, rr in res.items(): rr['segment'] = segs[i % len(segs)]
+        return res
+    cm = analyze({i: dict(rr, block='community', segment='Community') for i, rr in fake().items()})['community']
+    chk('нет ни одного большого раздела (Community) → «подтверждено (раздел один)», а не «подтверждено»', cm['K1_inflation_of_chosen']['verdict'] == 'подтверждено (раздел один)')
+    sm = analyze(fake_seg(['Featured'] * 30 + ['Playground'] * 30 + ['Research'] * 3, n=63))['main']      # ровно 30 + 30 + 3: в Research три соревнования
+    chk('в большом разделе меньше 5 соревнований → «в среднем; большой раздел мал»', sm['K1_inflation_of_chosen']['verdict'] == 'в среднем; большой раздел мал')
+    ms = analyze(fake_seg(['Featured', 'Playground']))['main']
+    chk('большого раздела нет вовсе → «в среднем; большой раздел мал»', ms['K1_inflation_of_chosen']['verdict'] == 'в среднем; большой раздел мал')
+    hp = fake(); [rr.update(public_percent=70.0) for i, rr in hp.items() if i % 2 == 0]; hq = analyze(hp)['main']
+    chk('K4: соревнования с открытой частью больше 50 % в K4 не входят (n вдвое меньше), в K1 — входят', hq['K4_fit_beyond_noise']['n'] == 100 and hq['K1_inflation_of_chosen']['n'] == 200)
+    chk('K4 при p = 50 % считается (граница точная)', k4(dict(public_percent=50.0, K1_median_z=0.3, z_priv_median=-0.3)) == 0.0)
     g = analyze(fake(n=12))['main']
     chk('меньше 20 соревнований — «n мало»', g['K1_inflation_of_chosen']['verdict'] == 'n мало')
     pu, pd_ = signflip_mc(np.full(30, 0.1), reps=20_000)
