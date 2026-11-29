@@ -18,13 +18,13 @@ W(f"<!-- сгенерировано report_tables.py из {'facts_archive.json' 
 
 MAIN = (('R1', 'P1a_dose_slope', 'минус наклон завышения показателя по доле экзаменов (T2–T6)'), ('R3', 'P3_truth_ALT50_vs_NOISE50', 'правда лучшего по показателю: ALT_50 − NOISE_50'),
         ('R4', 'P4_purge_NOISE50_minus_ALT50', 'завышение показателя: NOISE_50 − ALT_50 (T2–T6)'), ('R5', 'P5_popmean_truth_ALT25_vs_FINAL25', 'средняя правда популяции: ALT_25 − FINAL_25'),
-        ('B1', 'P1b_inner_slope', 'минус внутренний наклон завышения, ALT_12…ALT_75 (T2–T6)'))
+        ('N1', 'P1b_inner_slope', 'минус внутренний наклон завышения, ALT_12…ALT_75 (T2–T6)'))
 W('### А. Проверки с вердиктом\n')
 W('| № | Мера | Первый тест: среднее и вердикт | Повтор: среднее по сидам | Интервал 95 % | p в сторону ожидания | p в обратную | Сиды: плюс / минус / ноль | Задач со знаком плюс | Вердикт повтора |')
 W('|---|---|---|---|---|---|---|---|---|---|')
 for num, key, name in MAIN:
     b = F[key]; f = FP[key]
-    W(f"| {num} | {name} | {n(f['mean'])}; {f['verdict'] or 'без вердикта'} | {n(b['mean'])} | {ci(b)} | {pv(b['p_up'])} | {pv(b['p_down'])} | {seeds(b)} | {tasks(b)} | {b['verdict']} |")
+    W(f"| {num} | {name} | {n(f['mean'])}; {f['verdict'] or 'без вердикта'} | {n(b['mean'])} | {ci(b)} | {pv(b['p_up'])} | {pv(b['p_down'])} | {seeds(b)} | {tasks(b)} | {b['verdict'] or 'без вердикта (описание)'} |")
 b = F['P4_purge_NOISE50_minus_ALT50']
 if 'within_sens_margin' in b: W(f"\nR4, чувствительность: интервал целиком внутри ±0,02 — {n(b['within_sens_margin'])}.")
 
@@ -61,11 +61,13 @@ for key, name in (('P2_exam_gradient_on_inflation', 'градиент отбор
     b = F[key]; W(f"| {name} | {n(FP[key]['mean'])} | {n(b['mean'])} | {ci(b)} | {seeds(b)} | {tasks(b)} |")
 
 W('\n### Е. Вторичные разборы (записаны до прогона; без вердикта)\n')
-W('| Разбор | Что сравнивается | Среднее по сидам | Интервал 95 % | Сиды: плюс / минус | Пар |'); W('|---|---|---|---|---|---|')
+W('| Разбор | Что сравнивается | Среднее по сидам | Интервал 95 % | Сиды: плюс / минус | Сидов | Пар |'); W('|---|---|---|---|---|---|---|')
 S = F['secondary']
 for key, num, name in (('C1a_raw_both_unsolved_NOISE50_minus_ALT50', 'C1a', 'сырое завышение, NOISE_50 − ALT_50, обе ветви не решили'),
                        ('C1b_share_of_room_NOISE50_minus_ALT50', 'C1b', 'завышение как доля свободного места, NOISE_50 − ALT_50'),
                        ('C1c_raw_T3_only_NOISE50_minus_ALT50', 'C1c', 'сырое завышение, NOISE_50 − ALT_50, только T3'),
+                       ('C1e_ratio_of_sums_NOISE50_minus_ALT50', 'C1e', 'сумма завышения к сумме свободного места по сиду, NOISE_50 − ALT_50, без отбора пар'),
+                       ('C1e_ratio_of_sums_NOISE25_minus_ALT25', 'C1e, четверть', 'то же, NOISE_25 − ALT_25'),
                        ('C1d_raw_both_unsolved_NOISE25_minus_ALT25', 'C1d', 'сырое завышение, NOISE_25 − ALT_25, обе ветви не решили'),
                        ('C2a_equal_budget_inflation_slope', 'C2a', 'минус наклон завышения по доле при равном числе меток'),
                        ('C2b_inflation_ALT6N64_minus_ALT25', 'C2b', 'завышение, ALT_6_N64 − ALT_25'), ('C2c_truth_RND4_minus_ALT25', 'C2c', 'правда, RND4 − ALT_25'),
@@ -73,8 +75,13 @@ for key, num, name in (('C1a_raw_both_unsolved_NOISE50_minus_ALT50', 'C1a', 'с�
                        ('C2f_inflation_RND_minus_RND4', 'C2f', 'завышение, RND − RND4'), ('C3a_solved_ALT50_minus_NOISE50', 'C3a', 'доля решённых, ALT_50 − NOISE_50'),
                        ('C3b_solved_ALT25_minus_FINAL25', 'C3b', 'доля решённых, ALT_25 − FINAL_25'), ('C3c_solved_dose_slope', 'C3c', 'наклон доли решённых по доле экзаменов'),
                        ('C4a_inflation_ALT12_minus_FIX', 'C4a', 'завышение, ALT_12 − FIX'), ('C4b_truth_ALT12_minus_FIX', 'C4b', 'правда, ALT_12 − FIX')):
-    b = S[key]; pr = f"{b['pairs']}" + (f" из {b['pairs_total']}" if 'pairs_total' in b else '')
-    W(f"| {num} | {name} | {n(b['mean'])} | {ci(b)} | {b['seeds_plus']} / {b['seeds_minus']} | {pr} |")
+    b = S[key]; pr = f"{b['pairs']}" + (f" из {b['pairs_total']}" if 'pairs_total' in b else '') + ('' if b.get('readable', True) else ' — не читается')
+    W(f"| {num} | {name} | {n(b['mean'])} | {ci(b)} | {b['seeds_plus']} / {b['seeds_minus']} | {b.get('seeds_in_block', '—')} | {pr} |")
+for key, num in (('C1a_raw_both_unsolved_NOISE50_minus_ALT50', 'C1a'), ('C1b_share_of_room_NOISE50_minus_ALT50', 'C1b')):
+    f = S[key]['runs_failing_condition']; W(f"\n{num}: условие не проходят {f['NOISE_50']} прогонов NOISE_50 и {f['ALT_50']} прогонов ALT_50 из {S[key]['pairs_total']} у каждой ветви.")
+e = S['C1e_ratio_of_sums_NOISE50_minus_ALT50']
+W(f"\nC1e по задачам (сумма завышения к сумме свободного места по всем сидам; NOISE_50 и ALT_50): " + '; '.join(f"{t} {n(v['a'])} и {n(v['b'])}" for t, v in e['by_task_ratio_of_sums'].items()) + f". Сидов с нулевым знаменателем: {e['seeds_zero_denominator']}.")
+td = F['truth_by_dose']; W(f"\nПравда рабочей элиты по дозе (среднее по шести задачам и всем сидам): " + '; '.join(f"{a} {n(m)}" for a, m in zip(td['arms'], td['means'])) + f". Не убывает: {n(td['non_decreasing'])}.")
 W(f"\nЗадача T1 при постоянных тестах решена на {F['T1_FIX_solved']} сидах из {F['seeds']}.")
 W('\nЗавышение как доля свободного места по ветвям (T2–T6; только прогоны, где места не меньше 0,1):\n')
 W('| Ветвь | Доля места | Прогонов в разборе |'); W('|---|---|---|')
@@ -88,7 +95,7 @@ if 'pooled' in F:
 
 W('\n### З. Ставки повтора и калибровка\n')
 W('| Ставка | Моя вероятность | Сбылась |'); W('|---|---|---|')
-for b in F['bets']: W(f"| {b['id']} | {n(b['p'], 2)} | {'да' if b['outcome'] else 'нет'} |")
+for b in F['bets']: W(f"| {b['id']} | {n(b['p'], 2)} | {'снята: разбор не читается' if b['outcome'] is None else ('да' if b['outcome'] else 'нет')} |")
 s = F['bets_summary']
 W(f"\nСбылось {s['came_true']} из {s['n']}; средняя вероятность {n(s['mean_probability'])}; оценка Брайера {n(s['brier'])}; на верной стороне от 0,5 — {s['right_side']} из {s['not_half']}.")
 W('\nСтавки первого опыта на новых сидах (в калибровку не идут):\n')
