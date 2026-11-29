@@ -1,0 +1,9 @@
+совпало R1_alt_dose_slope_with_RND {'mean': 0.097203, 'seeds_positive': 10, 'tasks_positive': 5} {'mean': 0.0972, 'seeds_positive': 10, 'tasks_positive': 5}
+совпало H1_truth_ALT50_minus_PAUSE50 {'mean': 0.050777, 'seeds_positive': 6, 'tasks_positive': 4} {'mean': 0.05078, 'seeds_positive': 6, 'tasks_positive': 4}
+совпало H2_purge_PAUSE50_minus_ALT50 {'mean': 0.016243, 'seeds_positive': 6, 'tasks_positive': 4} {'mean': 0.01624, 'seeds_positive': 6, 'tasks_positive': 4}
+совпало H3_pause_dose_slope {'mean': 0.043916, 'seeds_positive': 8, 'tasks_positive': 4} {'mean': 0.04392, 'seeds_positive': 8, 'tasks_positive': 4}
+совпало H4_exam_slope_minus_pause_slope {'mean': 0.042389, 'seeds_positive': 8, 'tasks_positive': 3} {'mean': 0.04239, 'seeds_positive': 8, 'tasks_positive': 3}
+совпало D2_truth_ALT50_minus_NOISE50 {'mean': 0.133011, 'seeds_positive': 10, 'tasks_positive': 5} {'mean': 0.13301, 'seeds_positive': 10, 'tasks_positive': 5}
+совпало D3a_truth_PAUSE50_minus_NOISE50 {'mean': 0.082233, 'seeds_positive': 6, 'tasks_positive': 5} {'mean': 0.08223, 'seeds_positive': 6, 'tasks_positive': 5}
+совпало D4a_room_share_PAUSE50_minus_ALT50 {'mean': -0.002172, 'seeds_positive': 4, 'tasks_positive': 0} {'mean': -0.00217, 'seeds_positive': 4, 'tasks_positive': None}
+расхождений: 0
