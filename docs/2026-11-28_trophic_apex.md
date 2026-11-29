@@ -100,3 +100,21 @@
 - Гипотеза для проверки, а не вывод: быстрее всего меняются те, у кого узкая специализация, — на любом этаже; медленнее всего — «универсалы». У рыб это всеядные середины, у основания цепи — цианобактерии с широкой терпимостью.
 - Проверить можно по готовым данным: к работе о рифовых рыбах приложен набор данных (Dryad), к работе о млекопитающих — тоже; из этой среды оба хранилища сейчас недоступны.
 
+
+### 7а. Дополнение 29.11.2026, позже: полные тексты двух работ из таблицы §7
+Источник — JATS XML Europe PMC (узел www.ebi.ac.uk открыт 29.11). Цитаты ниже — дословно, с разделом статьи.
+- **Burin и др. 2016, Nature Communications** (PMC4829659). Статус строки §7 — «полный текст» вместо «сн.».
+  - Метод (аннотация): «Bayesian models of trait-dependent diversification and a comprehensive dietary database of all birds worldwide».
+  - Главный результат (раздел «Diversification rates»): «the net diversification rate of omnivores is lower than that of any other dietary guild»; «Underlying these dynamics is a lower speciation rate and a higher extinction rate of omnivores».
+  - Оговорка там же: «Even though the distribution of net diversification rates for omnivores includes zero…». Отличие значимо от всех гильдий, кроме насекомоядных: «except insectivores where this difference is marginal».
+  - Переходы: «a prevalence of transition rates into omnivores rather than into any other dietary guild»; «Herbivores and granivores show the highest transition rates into omnivory, insectivores almost no transitions into omnivory or any other diet».
+  - Пересказ по выдаче («всеядность — сток: вымирают чаще, новые виды дают реже») совпал с текстом.
+- **Zubkov 2014, Nature Communications** (PMC4015317). Статус строки §7 — «полный текст».
+  - Постановка (раздел о группах): «Sixteen experiments were completed in the South Atlantic Ocean in three oceanic regions» — экваториальная конвергенция, южный субтропический круговорот, южная умеренная зона. Сортировкой выделены Prochlorococcus, Synechococcus и протисты с пластидами диаметром около 2 и 3 мкм; метка — ¹⁴C.
+  - Результат (раздел «Comparison of the growth rates of the CO2 fixers»): «The mean growth rates of Syn in the ST and Pro in the EQ+SG were, respectively, three and two times higher than the mean growth rates of Pl-L or Pl-S»; «the growth rates of both cyanobacteria in all regions studied were significantly higher than the growth rates of the smallest plastidic protists».
+  - Оговорки там же:
+    - оценки скорости «conservative»;
+    - другое объяснение — эукариоты в культуре физиологически не те, что в океане («mixotrophs under-represented in culture collections»);
+    - скорость в природе против культуры «as likely to be related to physiological divergence as to evolutionary inadequacy».
+  - Пересказ «вдвое быстрее» верен для Prochlorococcus в двух регионах; для Synechococcus в умеренной зоне — втрое. Работа одна, океан один (Южная Атлантика).
+- **Price и др. 2012** (PMC3345017): Europe PMC дважды ответил ошибкой сервера; статус остаётся «сн.».
