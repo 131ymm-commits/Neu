@@ -44,8 +44,8 @@ B_TEST, SEED = 4000, 9_950_000
 # PREREG §4–§6: решающая мера — 'star1' (по построению, повтор 1 критика 29.11); правило активности и состав контраста — по пилоту 3
 # (правило «Пилот и мощность», 29.11.2026; prereg_numbers_d5.py --pilot3 сверяет). До пилота 3 — None: анализ теста не идёт (замок в main).
 DECISIVE = 'star1'
-RULES_ACTIVE = None                # {ключ: True/False} — ровно все ключи правил
-CONTRAST_SET = None                # головы с цифрами по одной для контраста: определены во всех 10 средах пилота 3
+RULES_ACTIVE = {"Р1:Falcon3-1B-Instruct": False, "Р1:OLMo-2-0425-1B-Instruct": True, "Р1:Qwen2.5-0.5B-Instruct": False, "Р1:Qwen2.5-1.5B-Instruct": False, "Р1:SmolLM2-1.7B-Instruct": False, "Р1:SmolLM2-360M-Instruct": False, "Р1:TinyLlama-1.1B-Chat-v1.0": False, "Р2": True}   # = expect_d5.json (разбор пилота 3, p3sum2)
+CONTRAST_SET = ["Falcon3-1B-Instruct", "SmolLM2-360M-Instruct", "TinyLlama-1.1B-Chat-v1.0"]   # = expect_d5.json (разбор пилота 3, p3sum2)
 
 
 def level_of(key):

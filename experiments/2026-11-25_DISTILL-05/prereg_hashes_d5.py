@@ -15,7 +15,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 CODE = ['explore_d5.py', 'test_explore_d5.py', 'distill05_extract.py', 'scales_d5.py', 'test_scales_d5.py', 'make_jobs_d5.py',
-        'prereg_numbers_d5.py', 'prereg_hashes_d5.py', 'calib_rows_d5.py']
+        'prereg_numbers_d5.py', 'prereg_hashes_d5.py', 'calib_rows_d5.py', 'dry_answers_d5.py']
 TEXT = ['HYPOTHESIS.md', 'NOTE-explore.md', 'PREREG-DISTILL-05.md', 'expect_d5.json']   # числа — из лога разбора пилота 3 на раннере (OUTS)
 OUTS = ['../../gha_out/distill05_explore/explore.json', '../../gha_out/distill05_pilot/pilot.json', '../../gha_out/distill05_check/tests.log',
         '../../gha_out/distill05_check2/tests.log', '../../gha_out/distill05_pilot2/pilot.json', '../../gha_out/distill05_pilot2/tests.log',
