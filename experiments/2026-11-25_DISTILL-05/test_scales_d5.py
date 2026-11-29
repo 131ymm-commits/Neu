@@ -53,9 +53,10 @@ def head_offs(rng, its, kind, p_err=0.5):
 def world(seed, olmo_kind, other_kind):
     rng = np.random.default_rng(seed)
     envs = {}
-    for x in (119, 129, 149, 159, 179, 189, 199, 209):
+    for name in S.TEST_ENVS:                                  # все 24 среды теста (замок анализа требует каждую)
+        x = int(name[3:-3])
         its = items(rng, x, 600)
-        envs[f'T_X{x}_p3'] = dict(items=its, offs={h: head_offs(rng, its, olmo_kind if h == S.OLMO else other_kind) for h in S.HEADS})
+        envs[name] = dict(items=its, offs={h: head_offs(rng, its, olmo_kind if h == S.OLMO else other_kind) for h in S.HEADS})
     return envs
 
 
@@ -102,6 +103,10 @@ def main():
           f'доля в потерю переноса {np.mean(lost):.3f}')
     print(f"ℹ заглушка «все ошибки OLMo = −100»: прежняя Δ — {r_old['verdict']} (среднее {r_old.get('mean', float('nan')):+.3f}); "
           f"Δ* на слое — {r_star['verdict']} (среднее {r_star.get('mean', float('nan')):+.3f})", flush=True)
+    seeds = [S.boot_seed(f'test7:{n}:{i}', v) for i, n in enumerate(S.TEST_ENVS) for v in S.VARIANTS]
+    firsts = [np.random.default_rng(s).integers(0, 2 ** 31) for s in seeds]
+    check('зёрна бутстрепа: у каждой среды теста и каждого варианта свой поток (ERRORS № 239)',
+          len({tuple(s) for s in seeds}) == len(seeds) == 3 * len(S.TEST_ENVS) and len(set(firsts)) == len(seeds), f'{len(set(firsts))} из {len(seeds)}')
     p_hi = S.power([0.5, 0.45, 0.55, 0.5, 0.52], [0.02] * 5, 8, S.LEVEL / 7)
     p_0 = S.power([0.01, -0.02, 0.0, 0.02, -0.01], [0.02] * 5, 8, S.LEVEL / 7)
     check('мощность: большой эффект — решающая ≈ 1; нулевой — малая', p_hi['decisive'] > 0.99 and p_0['decisive'] < 0.01,
@@ -118,8 +123,9 @@ def main():
     envs = X.envs_d5()
     used_a = [(100 * x, 100 * x + 99) for x in X.USED_X]
     a_ok = all(not (lo <= q['a'] <= hi) for e in envs for q in e['problems'] for lo, hi in used_a)
-    check('test7: 8 сред по 1100 задач, X не из прежних фаз, a вне прежних диапазонов, все суммы пятизначные',
-          len(envs) == 8 and all(len(e['problems']) == 1100 for e in envs) and not set(X.TEST7_X) & set(X.USED_X) and a_ok
+    check('test7: 24 среды по 1100 задач, имена = scales_d5.TEST_ENVS, X не из прежних фаз, a вне прежних диапазонов, все суммы пятизначные',
+          len(envs) == 24 and sorted(e['name'] for e in envs) == sorted(S.TEST_ENVS) and len(set(X.TEST7_X)) == 24
+          and all(len(e['problems']) == 1100 for e in envs) and not set(X.TEST7_X) & set(X.USED_X) and a_ok
           and all(len(str(q['sum'])) == 5 for e in envs for q in e['problems']), str([e['name'] for e in envs]))
     tmp = tempfile.mkdtemp()
     rc = subprocess.run([sys.executable, os.path.join(HERE, 'distill05_extract.py'), 'merge', os.path.join(tmp, 'm'), 'test7', 'thousands',

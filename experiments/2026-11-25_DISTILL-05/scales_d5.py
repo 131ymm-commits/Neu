@@ -10,7 +10,7 @@
   Варианты меры (совет 80): 'star' — решающая Δ* на слое без переноса в разряды 1 и 2 (там −10 и −100 попадают в «прочие» одинаково);
   'old' — прежняя Δ по всем пятизначным суммам (−100 уходит в потерю переноса при переносе в сотни: s100 занижена, Δ смещена к «меньше»);
   'all' — Δ по всем неверным числовым ответам, вместе с потерей переноса (описательно). Решающий вариант — DECISIVE (константа PREREG).
-  python3 scales_d5.py pilot ВЫХОД.json SPEC.json   — уже виденные пятизначные суммы: меры, мощность для 8 сред теста
+  python3 scales_d5.py pilot ВЫХОД.json SPEC.json   — уже виденные пятизначные суммы: меры, мощность для сред теста (TEST_ENVS)
   python3 scales_d5.py test ВЫХОД.json SPEC.json    — тест (константы PREREG)
 SPEC: {"sets": {имя: [папки сборок]}}; учитываются только задачи с пятизначной суммой."""
 import hashlib
@@ -36,13 +36,15 @@ HEADS = ('Falcon3-1B-Instruct', 'OLMo-2-0425-1B-Instruct', 'Qwen2.5-0.5B-Instruc
 N_DIGITS = 5
 MIN_OTHER = 30                     # голова входит в среду, если у неё не меньше 30 «прочих» ответов
 LEVEL = 0.0025                     # на сторону: Р1 OLMo (главное, HYPOTHESIS П1) и Р2; шесть контрольных голов (П2) — LEVEL / 6 (Бонферрони)
-TEST_ENVS = tuple(f'T_X{x}_p3' for x in (119, 129, 149, 159, 179, 189, 199, 209))
+TEST_ENVS = tuple(f'T_X{x}_p3' for x in (119, 129, 149, 159, 179, 189, 199, 209,            # = distill05_extract.TEST7_X (сверяет тест)
+                                         219, 229, 239, 249, 259, 269, 279, 289, 299, 309, 319, 329, 339, 349, 359, 369))
 B_TEST, SEED = 4000, 9_950_000
-# PREREG §5–§6: правило активности по пилоту (gha_out/distill05_pilot/pilot.json; prereg_numbers_d5.py сверяет): True — решающее
-DECISIVE = None                    # PREREG §4: 'star' или 'old' — по правилу выбора меры (prereg_numbers_d5.py)
-RULES_ACTIVE = {'Р1:Falcon3-1B-Instruct': False, 'Р1:OLMo-2-0425-1B-Instruct': True, 'Р1:Qwen2.5-0.5B-Instruct': False,
-                'Р1:Qwen2.5-1.5B-Instruct': False, 'Р1:SmolLM2-1.7B-Instruct': True, 'Р1:SmolLM2-360M-Instruct': False,
-                'Р1:TinyLlama-1.1B-Chat-v1.0': False, 'Р2': False}
+# PREREG §4–§6: правило выбора меры и правило активности по пилоту 2 (gha_out/distill05_pilot2/pilot.json, 24 среды теста;
+# prereg_numbers_d5.py сверяет): True — решающее
+DECISIVE = 'star'                  # PREREG §4: Р1 OLMo по Δ* решающее при обеих τ → решает Δ* на слое без переноса
+RULES_ACTIVE = {'Р1:Falcon3-1B-Instruct': True, 'Р1:OLMo-2-0425-1B-Instruct': True, 'Р1:Qwen2.5-0.5B-Instruct': False,
+                'Р1:Qwen2.5-1.5B-Instruct': False, 'Р1:SmolLM2-1.7B-Instruct': True, 'Р1:SmolLM2-360M-Instruct': True,
+                'Р1:TinyLlama-1.1B-Chat-v1.0': True, 'Р2': True}
 
 
 def level_of(key):
@@ -156,8 +158,14 @@ def code_hashes():
     return {os.path.basename(p): h(p) for p in (os.path.abspath(__file__), X5.__file__, XE.__file__, D2.__file__)}
 
 
+def boot_seed(key, v):
+    """Зерно бутстрепа среды и варианта: [SEED, первые 8 байт sha256 ключа «набор:среда:номер:вариант»] (distill02._h64). Прежняя
+    формула int.from_bytes(ключ) % 2³² брала только первые 4 байта ключа («test»), и все среды получали один поток (ERRORS № 239)."""
+    return [SEED, D2._h64(f'{key}:{v}')]
+
+
 def measure_sets(spec, B, heads):
-    """По каждой среде и варианту меры: точка и повторы бутстрепа (свой поток зёрен на вариант: ключ «набор:среда:номер:вариант»)."""
+    """По каждой среде и варианту меры: точка и повторы бутстрепа (свой поток зёрен на среду и вариант: boot_seed)."""
     res = {}
     for name, dirs in spec['sets'].items():
         for k, (en, env) in enumerate(load(dirs)):
@@ -169,7 +177,7 @@ def measure_sets(spec, B, heads):
                 R = rows(items, hv, v)
                 if R['n'] == 0:
                     continue
-                rng = np.random.default_rng([SEED, int.from_bytes(f'{key}:{v}'.encode(), 'little') % (2 ** 32)])
+                rng = np.random.default_rng(boot_seed(key, v))
                 var[v] = dict(n=R['n'], **env_measures(R, B, rng, [h for h in heads if h in R['other']]))
             if var:
                 res[key] = dict(env=en, **var)

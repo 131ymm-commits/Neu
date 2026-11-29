@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""DISTILL-05: извлечение свежих ответов голов (фаза test7) — 8 новых сред «тысяч» с пятизначными суммами, X = 119, 129, 149, 159, 179,
-189, 199, 209 (a от 100·X до 100·X + 99, b от 10 до 99, переход через тысячу). Ни одного X из прежних фаз; пулы свежие, места с 0, 1100
-задач на среду. Среды строит код OCDIV-02 (`ocdiv2_extract.env_of`), прогон — `ocdiv2_extract.run`, сборка — `distill04_extract.merge_d4`;
+"""DISTILL-05: извлечение свежих ответов голов (фаза test7) — 24 новые среды «тысяч» с пятизначными суммами: X = 119, 129, 149, 159,
+179, 189, 199, 209 (план до пилота 2) и 219, 229, …, 369 (решение автора 29.11.2026 после пилота 2: 24 среды вместо 8); a от 100·X до
+100·X + 99, b от 10 до 99, переход через тысячу. Ни одного X из прежних фаз; пулы свежие, места с 0, 1100 задач на среду. Среды строит код OCDIV-02 (`ocdiv2_extract.env_of`), прогон — `ocdiv2_extract.run`, сборка — `distill04_extract.merge_d4`;
 зарегистрированный код DISTILL-04 не меняется (фаза добавляется в его таблицы при импорте). main всегда возвращает код выхода (ERRORS № 233).
   python3 distill05_extract.py --phase test7 --model REPO [--revision REV] --envs NAME,... --out DIR [--bs 16] [--limit N]
   python3 distill05_extract.py merge ВЫХОД test7 thousands ПАПКА..."""
@@ -19,7 +19,8 @@ sys.path.insert(0, os.path.join(ROOT, 'experiments/2026-11-19_DISTILL-04'))
 import distill04_extract as X4  # noqa: E402
 
 X2 = X4.X2
-TEST7_X = (119, 129, 149, 159, 179, 189, 199, 209)
+TEST7_X = (119, 129, 149, 159, 179, 189, 199, 209,                      # план до пилота 2
+           219, 229, 239, 249, 259, 269, 279, 289, 299, 309, 319, 329, 339, 349, 359, 369)   # решение автора 29.11.2026
 USED_X = tuple(X4.USED_THOUSANDS_X) + tuple(X4.FAMILIES6['test6']['thousands'])
 X4.FAMILIES6['test7'] = {'thousands': TEST7_X}
 X4.PHASES6['test7'] = dict(p=3, n=1100, start=0, prompt='id')
