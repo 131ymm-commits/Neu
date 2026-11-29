@@ -1,0 +1,12 @@
+версии: python 3.13.18 numpy 2.5.3
+начало: 12:55:10
+процессоров: 4
+Mem:           15983        1248       12958          44        2131       14734
+файлов в списке PREREG: 11 | расхождений: []
+файлов прогона: 1800
+child01_analyze.py test: код 0, 35 с
+secondary.py test: код 0, 12 с
+recheck.py test: код 0, 2 с
+facts.py test: код 0, 1 с
+report_tables.py test: код 0, 0 с
+конец: 12:56:01
