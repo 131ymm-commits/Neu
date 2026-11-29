@@ -7,7 +7,7 @@
  "power_min": 0.2,
  "level": 0.0025,
  "level_six": 0.0004166666666666667,
- "pilot": "gha_out/distill05_p3sum2/pilot.json",
+ "pilot": "gha_out/distill05_p3sum3/pilot.json",
  "archive": "gha_out/distill05_pilot2/pilot.json",
  "m": 24,
  "decisive": "star1",
@@ -993,6 +993,6 @@
   "explore_d5.py": "848e9f1ff3233505823239422939f7c3bcd26253546b4fef9b34722ae75e2dc0",
   "explore_d4.py": "19046ea1b30dd22f69b86583959ba9b0fdd48d4f662ca298cbb155ab43f6a424",
   "distill02.py": "f1143a9593828ee1301fdb389e9010fa63c863f16c581cd8f821a721960969b8",
-  "prereg_numbers_d5.py": "3f26665c3a91f59214481f2c9a8404bc3202b29e79ca99ef7e382705efe968a3"
+  "prereg_numbers_d5.py": "ad013c701b9ba292d57a3070d9ead7af7a34aba00b998cff12c02daf93a8c215"
  }
 }

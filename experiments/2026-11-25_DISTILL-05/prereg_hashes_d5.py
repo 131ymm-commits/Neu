@@ -27,7 +27,7 @@ OUTS = ['../../gha_out/distill05_explore/explore.json', '../../gha_out/distill05
         '../../gha_out/distill05_p3sum3/prereg_numbers.log', '../../gha_out/distill05_p3sum3/tests.log',
         '../../gha_out/distill05_p3sum3/expect_d5.json', '../../gha_out/distill05_dry_sum/result.txt',
         '../../gha_out/distill05_dry_sum/full.log', '../../gha_out/distill05_dry_sum/fail.log'] + \
-    [f'../../gha_par/distill05_{j}.sh' for j in ('check', 'check2', 'check3', 'explore', 'pilot', 'pilot2', 'p3sum', 'p3sum2', 'p3sum3', 'dry_sum')]
+    [f'../../gha_par/distill05_{j}.sh' for j in ('check', 'check2', 'check3', 'explore', 'pilot', 'pilot2', 'p3sum', 'p3sum2', 'p3sum3', 'dry_sum', 'dry_sum2')]
 DEPS = ['../2026-11-19_DISTILL-04/distill04_extract.py', '../2026-11-19_DISTILL-04/explore_d4.py', '../2026-11-19_DISTILL-04/rep_check_d4.py',
         '../2026-11-19_DISTILL-04/prereg_hashes_d4.json', '../2026-11-18_DISTILL-02/distill02.py', '../2026-11-17_OCDIV-02/ocdiv2_extract.py',
         '../2026-11-17_OCDIV-02/ocdiv2.py', '../2026-11-18_OCDIV-04/ocdiv4.py', '../2026-11-16_OCDIV-01/ocdiv.py', '../../tools/raw_status.py',
@@ -82,7 +82,7 @@ def main():
                 if os.path.isfile(copy) and sha(copy) != reg[t]:
                     bad.append(f'{os.path.relpath(copy, ROOT)} не совпадает с шаблоном {t}')
         if not expect_same():
-            bad.append('expect_d5.json не совпадает с gha_out/distill05_p3sum/expect_d5.json')
+            bad.append('expect_d5.json не совпадает с gha_out/distill05_p3sum3/expect_d5.json')
         import calib_rows_d5 as CR
         if CR.current() != CR.rows():
             bad.append('строки калибровки DISTILL-05 не совпадают с expect_d5.json (calib_rows_d5.py)')
@@ -93,7 +93,7 @@ def main():
     if miss:
         raise SystemExit(f'СТОП: нет файлов регистрации: {miss}')
     if not expect_same():
-        raise SystemExit('СТОП: expect_d5.json — не копия вывода разбора пилота 3 (gha_out/distill05_p3sum/expect_d5.json)')
+        raise SystemExit('СТОП: expect_d5.json — не копия вывода разбора пилота 3 (gha_out/distill05_p3sum3/expect_d5.json)')
     import calib_rows_d5 as CR
     if CR.current() != CR.rows():
         raise SystemExit('СТОП: строки калибровки DISTILL-05 не из expect_d5.json — python3 calib_rows_d5.py --write')
