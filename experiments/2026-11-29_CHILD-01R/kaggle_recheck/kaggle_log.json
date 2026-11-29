@@ -1,0 +1,10 @@
+[{"stream_name":"stderr","time":15.567856127,"data":"/kaggle/src/script.py:17: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":15.567917077,"data":"  tarfile.open(os.path.join(E, 'runs.tar.gz')).extractall(E); log['runs'] = len([x for x in os.listdir(os.path.join(E, 'runs')) if x.endswith('.json')])\n"}
+,{"stream_name":"stdout","time":88.230180454,"data":"{'start': '16:43:21', 'download_mismatch': [], 'pip_code': 0, 'versions': ['3.13.18', '2.5.3'], 'prereg_hash_mismatch': [], 'prereg_files': 11, 'runs': 1800, 'steps': [{'step': 'child01_analyze.py', 'code': 0, 'sec': 49.3}, {'step': 'secondary.py', 'code': 0, 'sec': 17.7}, {'step': 'recheck.py', 'code': 0, 'sec': 3.1}, {'step': 'facts.py', 'code': 0, 'sec': 1.7}, {'step': 'report_tables.py', 'code': 0, 'sec': 0.1}], 'end': '16:44:48'}\n"}
+,{"stream_name":"stderr","time":91.076171762,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":91.076214014,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":91.442447433,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":91.442485489,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":92.592104411,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":93.914087111,"data":"[NbConvertApp] Writing 296304 bytes to __results__.html\n"}
+]
