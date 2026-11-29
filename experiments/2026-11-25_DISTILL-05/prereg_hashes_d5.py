@@ -4,7 +4,7 @@
 расхождении задание останавливается). В списке: код и тексты опыта; все шаблоны jobs/; вывод разведки, проверок кода и пилота и их задания
 в gha_par/; код, на который опирается опыт (DISTILL-04: сборка, классификация, сверка повторов; DISTILL-02; OCDIV-01/02/04), и
 prereg_hashes_d4.json (через него — цепочка регистраций DISTILL-04 → … → OCDIV-01, замок сырого вывода, neu-par.yml); стенограмма и
-задание совета 80; пилот 2 и проверка кода на 24 средах (check3). С --jobs копия шаблона в gha_par/ (если она там есть) должна побайтно совпасть с шаблоном.
+задание совета 80; пилот 2, проверка кода на 24 средах (check3) и разбор пилота 3 (p3sum; копии 70 заданий pilot7 сверяет --jobs). С --jobs копия шаблона в gha_par/ (если она там есть) должна побайтно совпасть с шаблоном.
   python3 prereg_hashes_d5.py [--verify [--jobs]]"""
 import glob
 import hashlib
@@ -16,11 +16,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 CODE = ['explore_d5.py', 'test_explore_d5.py', 'distill05_extract.py', 'scales_d5.py', 'test_scales_d5.py', 'make_jobs_d5.py',
         'prereg_numbers_d5.py', 'prereg_hashes_d5.py']
-TEXT = ['HYPOTHESIS.md', 'NOTE-explore.md', 'PREREG-DISTILL-05.md', 'expect_d5.json', 'prereg_numbers_d5.log']
+TEXT = ['HYPOTHESIS.md', 'NOTE-explore.md', 'PREREG-DISTILL-05.md', 'expect_d5.json']   # числа — из лога разбора пилота 3 на раннере (OUTS)
 OUTS = ['../../gha_out/distill05_explore/explore.json', '../../gha_out/distill05_pilot/pilot.json', '../../gha_out/distill05_check/tests.log',
         '../../gha_out/distill05_check2/tests.log', '../../gha_out/distill05_pilot2/pilot.json', '../../gha_out/distill05_pilot2/tests.log',
-        '../../gha_out/distill05_check3/tests.log', '../../gha_out/distill05_check3/prereg_numbers.log'] + \
-    [f'../../gha_par/distill05_{j}.sh' for j in ('check', 'check2', 'check3', 'explore', 'pilot', 'pilot2')]
+        '../../gha_out/distill05_check3/tests.log', '../../gha_out/distill05_check3/prereg_numbers.log',
+        '../../gha_out/distill05_p3sum/pilot.json', '../../gha_out/distill05_p3sum/prereg_numbers.log', '../../gha_out/distill05_p3sum/tests.log',
+        '../../gha_out/distill05_p3sum/expect_d5.json'] + \
+    [f'../../gha_par/distill05_{j}.sh' for j in ('check', 'check2', 'check3', 'explore', 'pilot', 'pilot2', 'p3sum')]
 DEPS = ['../2026-11-19_DISTILL-04/distill04_extract.py', '../2026-11-19_DISTILL-04/explore_d4.py', '../2026-11-19_DISTILL-04/rep_check_d4.py',
         '../2026-11-19_DISTILL-04/prereg_hashes_d4.json', '../2026-11-18_DISTILL-02/distill02.py', '../2026-11-17_OCDIV-02/ocdiv2_extract.py',
         '../2026-11-17_OCDIV-02/ocdiv2.py', '../2026-11-18_OCDIV-04/ocdiv4.py', '../2026-11-16_OCDIV-01/ocdiv.py', '../../tools/raw_status.py',

@@ -24,10 +24,15 @@ TEST7_X = (119, 129, 149, 159, 179, 189, 199, 209,                      # пла
 USED_X = tuple(X4.USED_THOUSANDS_X) + tuple(X4.FAMILIES6['test6']['thousands'])
 X4.FAMILIES6['test7'] = {'thousands': TEST7_X}
 X4.PHASES6['test7'] = dict(p=3, n=1100, start=0, prompt='id')
+# Пилот 3 (правило «Пилот и мощность», слова автора 29.11.2026: «правило принять.»): разброс мер для мощности — по пилоту не меньше
+# чем на 10 средах той же семьи, что и тест. 10 свежих сред «тысяч»: ни одного X из прежних фаз и из теста.
+PILOT7_X = (379, 389, 399, 409, 419, 429, 439, 449, 459, 469)
+X4.FAMILIES6['pilot7'] = {'thousands': PILOT7_X}
+X4.PHASES6['pilot7'] = dict(p=3, n=1100, start=0, prompt='id')
 
 
-def envs_d5():
-    return X4.envs_d4('test7')
+def envs_d5(phase='test7'):
+    return X4.envs_d4(phase)
 
 
 def main():
@@ -36,7 +41,7 @@ def main():
         X4.merge_d4(out, phase, fam, sorted(set(d for pat in sys.argv[5:] for d in glob.glob(pat))))
         return 0
     ap = argparse.ArgumentParser()
-    ap.add_argument('--phase', choices=('test7',), required=True)
+    ap.add_argument('--phase', choices=('test7', 'pilot7'), required=True)
     ap.add_argument('--model', required=True)
     ap.add_argument('--revision', default='main')
     ap.add_argument('--envs', required=True)

@@ -50,10 +50,10 @@ def head_offs(rng, its, kind, p_err=0.5):
     return np.array(out)
 
 
-def world(seed, olmo_kind, other_kind):
+def world(seed, olmo_kind, other_kind, names=None):
     rng = np.random.default_rng(seed)
     envs = {}
-    for name in S.TEST_ENVS:                                  # все 24 среды теста (замок анализа требует каждую)
+    for name in (names or S.TEST_ENVS):                       # по умолчанию все 24 среды теста (замок анализа требует каждую)
         x = int(name[3:-3])
         its = items(rng, x, 600)
         envs[name] = dict(items=its, offs={h: head_offs(rng, its, olmo_kind if h == S.OLMO else other_kind) for h in S.HEADS})
@@ -127,6 +127,34 @@ def main():
           len(envs) == 24 and sorted(e['name'] for e in envs) == sorted(S.TEST_ENVS) and len(set(X.TEST7_X)) == 24
           and all(len(e['problems']) == 1100 for e in envs) and not set(X.TEST7_X) & set(X.USED_X) and a_ok
           and all(len(str(q['sum'])) == 5 for e in envs for q in e['problems']), str([e['name'] for e in envs]))
+    p7 = X.envs_d5('pilot7')
+    test_a = [(100 * x, 100 * x + 99) for x in X.TEST7_X]
+    p7_ok = all(not (lo <= q['a'] <= hi) for e in p7 for q in e['problems'] for lo, hi in used_a + test_a)
+    check('pilot7 (пилот 3): 10 сред по 1100 задач, X не из прежних фаз и не из теста, a вне их диапазонов, все суммы пятизначные',
+          len(p7) == 10 and len(set(X.PILOT7_X)) == 10 and all(len(e['problems']) == 1100 for e in p7) and p7_ok
+          and not set(X.PILOT7_X) & (set(X.USED_X) | set(X.TEST7_X)) and all(len(str(q['sum'])) == 5 for e in p7 for q in e['problems']),
+          str([e['name'] for e in p7]))
+    # сухой прогон цепочки разбора пилота 3 на заглушке: scales_d5 pilot → prereg_numbers_d5 --pilot3 (без исключений, правила посчитаны)
+    import prereg_numbers_d5 as PN
+    w7 = world(6, 'tens', 'tens', names=[e['name'] for e in p7])
+    orig = (S.D2.load_merged, S.D2.env_table)
+    try:
+        S.D2.load_merged = lambda d: w7
+        S.D2.env_table = lambda e, heads=None, with_logp=False: (e['items'], e['offs'])
+        tmp7 = tempfile.mkdtemp()
+        json.dump({'sets': {'pilot7': ['x']}, 'B': 200}, open(os.path.join(tmp7, 's.json'), 'w'))
+        S.main(['pilot', os.path.join(tmp7, 'p.json'), os.path.join(tmp7, 's.json')])
+    finally:
+        S.D2.load_merged, S.D2.env_table = orig
+    import contextlib
+    import io
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc7 = PN.main(['--pilot3', os.path.join(tmp7, 'p.json')])
+    txt = buf.getvalue()
+    check('сухой прогон разбора пилота 3 на заглушке: правила и выбор меры посчитаны, замок без констант PREREG не проходит',
+          rc7 == 1 and "решающий вариант '" in txt and 'Замок: scales_d5.DECISIVE и RULES_ACTIVE совпадают с правилами — False' in txt
+          and txt.count('решающее') >= 1, f'код {rc7}')
     tmp = tempfile.mkdtemp()
     rc = subprocess.run([sys.executable, os.path.join(HERE, 'distill05_extract.py'), 'merge', os.path.join(tmp, 'm'), 'test7', 'thousands',
                          os.path.join(tmp, 'нет_*')], capture_output=True, text=True, cwd=tmp).returncode

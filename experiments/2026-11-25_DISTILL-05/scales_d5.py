@@ -39,12 +39,10 @@ LEVEL = 0.0025                     # на сторону: Р1 OLMo (главно
 TEST_ENVS = tuple(f'T_X{x}_p3' for x in (119, 129, 149, 159, 179, 189, 199, 209,            # = distill05_extract.TEST7_X (сверяет тест)
                                          219, 229, 239, 249, 259, 269, 279, 289, 299, 309, 319, 329, 339, 349, 359, 369))
 B_TEST, SEED = 4000, 9_950_000
-# PREREG §4–§6: правило выбора меры и правило активности по пилоту 2 (gha_out/distill05_pilot2/pilot.json, 24 среды теста;
-# prereg_numbers_d5.py сверяет): True — решающее
-DECISIVE = 'star'                  # PREREG §4: Р1 OLMo по Δ* решающее при обеих τ → решает Δ* на слое без переноса
-RULES_ACTIVE = {'Р1:Falcon3-1B-Instruct': True, 'Р1:OLMo-2-0425-1B-Instruct': True, 'Р1:Qwen2.5-0.5B-Instruct': False,
-                'Р1:Qwen2.5-1.5B-Instruct': False, 'Р1:SmolLM2-1.7B-Instruct': True, 'Р1:SmolLM2-360M-Instruct': True,
-                'Р1:TinyLlama-1.1B-Chat-v1.0': True, 'Р2': True}
+# PREREG §4–§6: правило выбора меры и правило активности — по пилоту 3 (правило «Пилот и мощность», 29.11.2026: SESOI и разброс 10 сред
+# pilot7; prereg_numbers_d5.py --pilot3 сверяет). До пилота 3 — None: анализ теста не идёт (замок в main). True — решающее.
+DECISIVE = None                    # PREREG §4: 'star' или 'old'
+RULES_ACTIVE = None
 
 
 def level_of(key):
