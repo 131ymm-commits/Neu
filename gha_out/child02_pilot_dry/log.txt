@@ -1,8 +1,8 @@
 версии: python 3.13.18 numpy 2.5.3
-начало: 17:14:11
+начало: 17:32:14
 процессоров: 4
-GITHUB_SHA=4ee9a8799464d9b1ff1105b4f322e74b74cd1383 GITHUB_RUN_ID=46288411007
-2bf8d88bb538a6a7deaa7f09d5791c233c033cc58ef96c115cb94c928e9c4ee4  experiments/2026-11-29_CHILD-02/child02_analyze.py
+GITHUB_SHA=0bcab8ce58e5de0055d7b30b76d5bf39221279ee GITHUB_RUN_ID=46290095242
+d5a452b8c24c2d1f3f95f3d48d5add66929314ec544a686553fc6fc6dbef054c  experiments/2026-11-29_CHILD-02/child02_analyze.py
 7daf3c432c2324464cc62ae1a2ffa8069f384832fa4314ed0b574a54c37def90  experiments/2026-11-29_CHILD-02/child01_analyze.py
 d3f38486501c022ca0ace335e777f39800d5da6d47c7f014ca2a939a5a730d75  experiments/2026-11-29_CHILD-02/secondary01r.py
 14e9e056b3ad4357e0412206a0c22496404e6690e35c917ab878c630bab8eb67  experiments/2026-11-29_CHILD-02/stats01.py
@@ -17,6 +17,6 @@ b8ce7497469a4a11a2fd5e1964a52fbf5015890fe5b4be24a8f524b839148a86  gha_out/child0
 часть 2: сумма архива сошлась
 часть 3: сумма архива сошлась
 файлов прогона: 660
-child02_analyze.py pilot: код 0, 24 с
+child02_analyze.py pilot: код 0, 19 с
 recheck02.py: код 0
-конец: 17:14:35
+конец: 17:32:33

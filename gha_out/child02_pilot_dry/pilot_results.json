@@ -640,6 +640,17 @@
   "seeds_in_block": 10,
   "seeds_no_room": 0
  },
+ "D8_pause_share_of_exam_effect_at_half": {
+  "ratio": 0.69459,
+  "ci95": [
+   0.39261,
+   1.05981
+  ],
+  "pause_effect_mean": 0.03694,
+  "exam_effect_mean": 0.05318,
+  "boot_dropped": 0,
+  "seeds": 10
+ },
  "D5a_solved_ALT50_minus_PAUSE50": {
   "seeds": 10,
   "mean": 0.16667,
