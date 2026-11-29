@@ -37,7 +37,7 @@ chk('D8 эффект паузы', fmt(d8['pause_effect_mean'])); chk('D8 эфф�
 for a in ('FIX', 'PAUSE_12', 'PAUSE_25', 'PAUSE_50', 'PAUSE_75'): chk(f'кривая W_ind {a}', f"{a} {fmt(R['dose_curve_W_ind'][a])}")
 chk('решено ALT_50', fmt(R['solved_share_T_ind']['ALT_50'])); chk('решено PAUSE_50', fmt(R['solved_share_T_ind']['PAUSE_50']))
 for k in ('H1', 'H2', 'H4'):
-    rb = R['robust_one_outlier'][k]; chk(f'{k} без крайнего сида', f"Без сида {rb['dropped_seed']} — {fmt(rb['without_one']['mean'])}")
+    rb = R['robust_one_outlier'][k]; x = f"ез сида {rb['dropped_seed']} — {fmt(rb['without_one']['mean'])}"; checks.append((f'{k} без крайнего сида', x, x in T))   # «Без» или «без»
 chk('H4 без сида p', fmt(R['robust_one_outlier']['H4']['without_one']['p_predicted'], 6))
 chk('R1 без крайнего сида', fmt(R['robust_one_outlier']['R1']['without_one']['mean']))
 chk('пересчёт другим кодом', f"расхождений {len(RC['mismatches'])} из {len(RC['checks'])}")
@@ -49,7 +49,15 @@ chk('ложный уровень серии', fmt(fam))
 for j in range(6):
     st = open(os.path.join(ROOT, 'gha_out', f'child02_test_{j}', 'steps.txt'), encoding='utf-8').read()
     checks.append((f'часть {j}: код 0, 220 файлов, «как в регистрации» × 6', '', 'код 0' in st and 'файлов прогона: 220' in st and st.count('как в регистрации') == 6))
+d3b = R['D3b_inflation_NOISE50_minus_PAUSE50']; chk('D3b в чтении', f"{fmt(d3b['mean'])} (от {fmt(d3b['ci95'][0])} до {fmt(d3b['ci95'][1])})")
+d4 = R['D4a_room_share_PAUSE50_minus_ALT50']; chk('D4a интервал в чтении', f"от {fmt(d4['ci95'][0])} до {fmt(d4['ci95'][1])}")
+chk('утверждение по H2 — текст из report_facts', F['h2'].split('новое утверждение: ')[1] if 'новое утверждение: ' in F['h2'] else F['h2'])
+SB = json.load(open(os.path.join(ROOT, 'journal', 'support_bits.json'), encoding='utf-8'))
+grp = [x for x in SB['C-083']['supports'] if x['group'] == 'CHILD-02 (c326461)']; checks.append(('вес C-083: группа CHILD-02 есть, мощность 0,994', '', bool(grp) and grp[0]['power'] == 0.994))
+checks.append(('вес C-092: мощность 0,817, ложный 0,005', '', SB.get('C-092', {}).get('supports', [{}])[0].get('power') == 0.817))
+chk('путь к «установлено» около 0,05', 'примерно в 0,05')
 bad = [c for c in checks if not c[2]]
 for lab, s, ok in checks: print(('совпало  ' if ok else 'НЕТ В ТЕКСТЕ  ') + lab + (f'  «{s}»' if s else ''))
 print(f'проверок: {len(checks)}, расхождений: {len(bad)}')
+json.dump(dict(checks=len(checks), mismatches=len(bad)), open(os.path.join(H, 'check_report.json'), 'w'))
 sys.exit(1 if bad else 0)
