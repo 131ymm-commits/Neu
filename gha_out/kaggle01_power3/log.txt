@@ -1,0 +1,11 @@
+версии: python 3.13.18 numpy 2.5.3
+начало: 14:07:02
+процессоров: 4
+GITHUB_SHA=3538c14cd0e2c765978376365149ca321a1bf4e2 GITHUB_RUN_ID=46270988029
+b40180f6bd8750fe23c69e2806d717c0191c4d3cf8937e0ac5dc4cbccf4fd711  experiments/2026-11-29_KAGGLE-01/pilot_results.json
+0cdeced00540cf67dc787aee9e76db0ff96f9d93550025e274bf1c8be6f80b7e  experiments/2026-11-29_KAGGLE-01/kg_verdicts.py
+62413ae9e5b73ddd3cb5ce2e2da80044baf32d7f6aa5aad5e487a99554ecc579  experiments/2026-11-29_KAGGLE-01/kg_power.py
+722f2885e634ec3378fc18b3a710ffcfdd55a2cdcd0cc1812beb93597c6e601c  experiments/2026-11-29_KAGGLE-01/competitions_split.json
+самопроверка вердиктов: код 0
+kg_power.py: код 0, 73 с
+конец: 14:08:22
