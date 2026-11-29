@@ -70,4 +70,8 @@ jobs:
           git add "gha_out/$n" || true
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Прогон GitHub Actions (параллельно): результаты gha_par/$n.sh"
-          for i in 1 2 3 4 5 6; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((RANDOM % 20 + 5)); done
+          # 29.11.2026, слово автора «согласен с твоими предложениями»: --autostash — задание, изменившее отслеживаемый файл, не блокирует pull;
+          # если за 6 попыток пуш не прошёл, шаг падает (раньше цикл кончался «успехом» и вывод терялся молча — ERRORS № 241 ветки cool-noether)
+          ok=0
+          for i in 1 2 3 4 5 6; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && { ok=1; break; }; sleep $((RANDOM % 20 + 5)); done
+          if [ "$ok" != 1 ]; then echo "результаты не попали в ветку после 6 попыток"; exit 1; fi
