@@ -1,0 +1,52 @@
+версии: python 3.13.18 numpy 2.5.3 scipy 1.18.1
+сверка хешей: совпало (303 файлов)
+сверка хешей: совпало (478 файлов)
+провалов: 0
+== experiments/2026-11-25_DISTILL-05/test_scales_d5.py
+провалов: 0 []
+== experiments/2026-11-25_DISTILL-05/test_explore_d5.py
+провалов: 0 []
+собрано: test7, семейство thousands: голов 7, ошибок 0, сред 24 → /home/runner/work/Neu/Neu/gha_out/distill05_dry_sum/full/t_T_7/answers.json
+star1 Р1:Falcon3-1B-Instruct | не решено | среднее 0.0163
+star1 Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.3545
+star1 Р1:Qwen2.5-0.5B-Instruct | не решено | среднее -0.0223
+star1 Р1:Qwen2.5-1.5B-Instruct | не решено | среднее -0.0166
+star1 Р1:SmolLM2-1.7B-Instruct | не решено | среднее -0.0207
+star1 Р1:SmolLM2-360M-Instruct | не решено | среднее -0.0295
+star1 Р1:TinyLlama-1.1B-Chat-v1.0 | не решено | среднее 0.0202
+star1 Р2 | меньше | среднее -0.1784
+star Р1:Falcon3-1B-Instruct | меньше | среднее -0.4918
+star Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.6772
+star Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.5111
+star Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.5083
+star Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.5104
+star Р1:SmolLM2-360M-Instruct | меньше | среднее -0.5147
+star Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.4899
+star Р2 | не решено | среднее 0.0
+old1 Р1:Falcon3-1B-Instruct | не решено | среднее 0.0139
+old1 Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.3807
+old1 Р1:Qwen2.5-0.5B-Instruct | не решено | среднее 0.0003
+old1 Р1:Qwen2.5-1.5B-Instruct | не решено | среднее 0.0174
+old1 Р1:SmolLM2-1.7B-Instruct | не решено | среднее 0.0002
+old1 Р1:SmolLM2-360M-Instruct | не решено | среднее 0.0023
+old1 Р1:TinyLlama-1.1B-Chat-v1.0 | не решено | среднее 0.0211
+old1 Р2 | меньше | среднее -0.1965
+old Р1:Falcon3-1B-Instruct | меньше | среднее -0.4931
+old Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.6903
+old Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.4999
+old Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.4913
+old Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.4999
+old Р1:SmolLM2-360M-Instruct | меньше | среднее -0.4989
+old Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.4895
+old Р2 | не решено | среднее 0.0
+all Р1:Falcon3-1B-Instruct | меньше | среднее -0.4992
+all Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.6955
+all Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.5065
+all Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.4969
+all Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.5059
+all Р1:SmolLM2-360M-Instruct | меньше | среднее -0.5054
+all Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.4958
+all Р2 | не решено | среднее 0.0
+повторы: {'distill05_rep_falcon1_T_X339_p3': {'T_X339_p3': {'answer': 0.5063636363636363, 'correct': 0.59, 'logp': 1.0, 'n_tok': 1.0, 'text_none': None}}, 'distill05_rep_olmo1_T_X179_p3': {'T_X179_p3': {'answer': 0.49272727272727274, 'correct': 0.5736363636363636, 'logp': 1.0, 'n_tok': 1.0, 'text_none': None}}}
+детерминизм: одинаково
+всего: 24 с

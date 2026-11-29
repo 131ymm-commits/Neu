@@ -1,0 +1,22 @@
+версии: python 3.13.18 numpy 2.5.3 scipy 1.18.1
+сверка хешей: совпало (303 файлов)
+сверка хешей: совпало (478 файлов)
+провалов: 0
+== experiments/2026-11-25_DISTILL-05/test_scales_d5.py
+провалов: 0 []
+== experiments/2026-11-25_DISTILL-05/test_explore_d5.py
+провалов: 0 []
+собрано: test7, семейство thousands: голов 6, ошибок 2, сред 24 → /home/runner/work/Neu/Neu/gha_out/distill05_dry_sum/fail/t_T_7/answers.json
+  ошибка: {'model': 'allenai/OLMo-2-0425-1B-Instruct', 'error': 'OSError: стоп-заглушка: загрузка не удалась', 'file': 'gha_out/distill05_test_olmo1_T_X179_p3/answers_OLMo-2-0425-1B-Instruct.json'}
+  ошибка: {'model': 'allenai/OLMo-2-0425-1B-Instruct', 'error': 'сред 23 из 24', 'file': 'gha_out/distill05_test_olmo1_T_X119_p3/answers_OLMo-2-0425-1B-Instruct.json, gha_out/distill05_test_olmo1_T_X129_p3/answers_OLMo-2-0425-1B-Instruct.json, gha_out/distill05_test_olmo1_T_X149_p3/answers_OLMo-2-0425-1B-Instruct.json, gha_out/distill05_test_olmo1_T_X159_p3/answers_OLMo-2-0425-1B-Instruct.json, gha_out/distill05_test_olmo1_T_X189_p3/answers_OLMo-2-0425-1B-Instruct.json, gha_out/distill05_test_olmo1_T_X199_p3/answers_OLMo-2-0425-1B-Instruct.json, gha_out/distill05_test_olmo1_T_X209_p3/answers_OLMo-2-0425-1B-Instruct.json, gha_out/distill05_test_olmo1_T_X219_p3/answers_OLMo-2-0425-1B-Instruct.json, gha_out/distill05_test_olmo1_T_X229_p3/answers_OLMo-2-0425-1B-Instruct.json, gha_out/distill05_test_olmo1_T_X239_p3/answers_OLMo-2-0425-1B-Instruct.json, gha_out/distill05_test_olmo1_T_X249_p3/answers_OLMo-2-0425-1B-Instruct.json, gha_out/distill05_test_olmo1_T_X259_p3/answers_OLMo-2-0425-1B-Instruct.json, gha_out/distill05_test_olmo1_T_X269_p3/answers_OLMo-2-0425-1B-Instruct.json, gha_out/distill05_test_olmo1_T_X279_p3/answers_OLMo-2-0425-1B-Instruct.json, gha_out/distill05_test_olmo1_T_X289_p3/answers_OLMo-2-0425-1B-Instruct.json, gha_out/distill05_test_olmo1_T_X299_p3/answers_OLMo-2-0425-1B-Instruct.json, gha_out/distill05_test_olmo1_T_X309_p3/answers_OLMo-2-0425-1B-Instruct.json, gha_out/distill05_test_olmo1_T_X319_p3/answers_OLMo-2-0425-1B-Instruct.json, gha_out/distill05_test_olmo1_T_X329_p3/answers_OLMo-2-0425-1B-Instruct.json, gha_out/distill05_test_olmo1_T_X339_p3/answers_OLMo-2-0425-1B-Instruct.json, gha_out/distill05_test_olmo1_T_X349_p3/answers_OLMo-2-0425-1B-Instruct.json, gha_out/distill05_test_olmo1_T_X359_p3/answers_OLMo-2-0425-1B-Instruct.json, gha_out/distill05_test_olmo1_T_X369_p3/answers_OLMo-2-0425-1B-Instruct.json'}
+Traceback (most recent call last):
+  File "/home/runner/work/Neu/Neu/experiments/2026-11-25_DISTILL-05/scales_d5.py", line 280, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/home/runner/work/Neu/Neu/experiments/2026-11-25_DISTILL-05/scales_d5.py", line 230, in main
+    check_heads(dirs)
+    ~~~~~~~~~~~^^^^^^
+  File "/home/runner/work/Neu/Neu/experiments/2026-11-25_DISTILL-05/scales_d5.py", line 171, in check_heads
+    assert len(ok) == len(HEADS) and not errs, f'СТОП: в сборке {d} голов с ответами {len(ok)} из {len(HEADS)}, ошибок загрузки {len(errs)}'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: СТОП: в сборке /home/runner/work/Neu/Neu/gha_out/distill05_dry_sum/fail/t_T_7 голов с ответами 6 из 7, ошибок загрузки 2
