@@ -1,0 +1,5 @@
+[    0.0 с] фаза pilot7 | сред 1 | задач 1100
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   27.4 с] allenai/OLMo-2-0425-1B-Instruct 48d788eca847d4d7548f375ad03d3c9312f6139e загружена за 24.6 с; ревизия 48d788eca847d4d7548f375ad03d3c9312f6139e
+[  777.8 с] T_X399_p3 | задач 1100 | время 750.4 с, 0.682 с на задачу
+[  778.4 с] записано gha_out/distill05_p3_olmo1_T_X399_p3/answers_OLMo-2-0425-1B-Instruct.json
