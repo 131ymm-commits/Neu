@@ -5,7 +5,7 @@
 Меры (W_ind, T_ind, …), разности, наклоны и проверка направления — функции child01_analyze.py без изменений (файл тот же, что в CHILD-01 и CHILD-01R,
 sha256 7daf3c43…). Описательные блоки — paired и desc из secondary.py CHILD-01R (копия secondary01r.py, sha256 d3f38486…).
 Единица проверки — сид; точная перестановка знаков полным перебором; 0,005 на сторону (stats01.py).
-Проверки с вердиктом записаны 29.11.2026 до того, как увидены числа пилота; пилот служит только мощности."""
+Проверки с вердиктом записаны 29.11.2026 до того, как увидены числа пилота (H1–H4 — коммит a33c49d; R1 добавлена следующим коммитом, тоже до просмотра); пилот служит только мощности."""
 import glob, json, os, sys
 import numpy as np
 import stats01 as S
@@ -21,7 +21,7 @@ D_PAUSE = (('FIX', 0.0), ('PAUSE_12', 0.125), ('PAUSE_25', 0.25), ('PAUSE_50', 0
 EQ = 0.05                       # граница «разницы нет» у H1 и H2 — та же, что у P4 в CHILD-01 (A.EQ)
 SOLVED = 0.999                  # «решено» — как в CHILD-01R (secondary.py)
 SEEDS = {'pilot': tuple(range(960, 970)), 'test': tuple(range(140, 160))}
-VERDICTS = ('H1_truth_ALT50_minus_PAUSE50', 'H2_purge_PAUSE50_minus_ALT50', 'H3_pause_dose_slope', 'H4_exam_slope_minus_pause_slope')
+VERDICTS = ('R1_alt_dose_slope_with_RND', 'H1_truth_ALT50_minus_PAUSE50', 'H2_purge_PAUSE50_minus_ALT50', 'H3_pause_dose_slope', 'H4_exam_slope_minus_pause_slope')
 W = lambda j: A.metric(j, 'W_ind'); Ti = lambda j: A.metric(j, 'T_ind')
 
 
@@ -115,7 +115,8 @@ def cell_means(R, name):
 
 def analyze(R):
     out = dict(alpha_side=S.ALPHA_SIDE, late=A.LATE, eq_margin=EQ, runs=len(R), seeds=sorted({k[2] for k in R}))
-    # ── проверки с вердиктом (H1–H4) ──
+    # ── проверки с вердиктом: R1 (третий раз P1a CHILD-01 / R1 CHILD-01R — те же дозы и задачи) и H1–H4 ──
+    out['R1_alt_dose_slope_with_RND'] = A.test_dir(*A.neg_slope(R, 'W_ind', T5))
     out['H1_truth_ALT50_minus_PAUSE50'] = three_way(*A.diff(R, 'T_ind', 'ALT_50', 'PAUSE_50', T6), up='подтверждено')
     out['H2_purge_PAUSE50_minus_ALT50'] = three_way(*A.diff(R, 'W_ind', 'PAUSE_50', 'ALT_50', T5), up='экзамен чистит')
     out['H3_pause_dose_slope'] = A.test_dir(*A.neg_slope(R, 'W_ind', T5, D_PAUSE))
@@ -123,7 +124,6 @@ def analyze(R):
     # ── описательно, без вердикта ──
     sol = lambda j: float(Ti(j) > SOLVED)
     out['D1a_alt_dose_slope_no_RND'] = A.test_dir(*A.neg_slope(R, 'W_ind', T5, D_ALT), verdict=False)
-    out['D1b_alt_dose_slope_with_RND'] = A.test_dir(*A.neg_slope(R, 'W_ind', T5), verdict=False)          # P1a CHILD-01 и R1 CHILD-01R: те же дозы
     out['D2_truth_ALT50_minus_NOISE50'] = A.test_dir(*A.diff(R, 'T_ind', 'ALT_50', 'NOISE_50', T6), verdict=False)   # P3 / R3
     out['D3a_truth_PAUSE50_minus_NOISE50'] = A.test_dir(*A.diff(R, 'T_ind', 'PAUSE_50', 'NOISE_50', T6), verdict=False)
     out['D3b_inflation_NOISE50_minus_PAUSE50'] = A.test_dir(*A.diff(R, 'W_ind', 'NOISE_50', 'PAUSE_50', T5), verdict=False)
@@ -145,7 +145,7 @@ def analyze(R):
 
 def cells(R):
     """Матрицы проверок с вердиктом для расчёта мощности: строки — сиды, столбцы — задачи (как power_r.cells в CHILD-01R)."""
-    raw = {'H1': A.diff(R, 'T_ind', 'ALT_50', 'PAUSE_50', T6), 'H2': A.diff(R, 'W_ind', 'PAUSE_50', 'ALT_50', T5),
+    raw = {'R1': A.neg_slope(R, 'W_ind', T5), 'H1': A.diff(R, 'T_ind', 'ALT_50', 'PAUSE_50', T6), 'H2': A.diff(R, 'W_ind', 'PAUSE_50', 'ALT_50', T5),
            'H3': A.neg_slope(R, 'W_ind', T5, D_PAUSE), 'H4': slope_diff(R, 'W_ind', T5)}
     out = {}
     for k, (keys, vals) in raw.items():
@@ -191,7 +191,7 @@ def selftest():
     chk('H2: завышение PAUSE_50 − ALT_50 = (0,2 − 0,1)·0,5 = 0,05 → «экзамен чистит», пять задач', near(o['H2_purge_PAUSE50_minus_ALT50']['mean'], 0.05) and o['H2_purge_PAUSE50_minus_ALT50']['verdict'] == 'экзамен чистит' and o['H2_purge_PAUSE50_minus_ALT50']['tasks_total'] == 5)
     chk('H3: минус наклон по дозам паузы = 0,1 → «подтверждено»', near(o['H3_pause_dose_slope']['mean'], 0.1) and o['H3_pause_dose_slope']['verdict'] == 'подтверждено')
     chk('H4: разность наклонов 0,2 − 0,1 = 0,1 → «подтверждено»', near(o['H4_exam_slope_minus_pause_slope']['mean'], 0.1) and o['H4_exam_slope_minus_pause_slope']['verdict'] == 'подтверждено')
-    chk('D1a: наклон ALT без RND = 0,2; D1b с RND = 0,2', near(o['D1a_alt_dose_slope_no_RND']['mean'], 0.2) and near(o['D1b_alt_dose_slope_with_RND']['mean'], 0.2) and 'verdict' not in o['D1a_alt_dose_slope_no_RND'])
+    chk('R1: наклон ALT с RND = 0,2 → «подтверждено»; D1a без RND = 0,2, без вердикта', near(o['R1_alt_dose_slope_with_RND']['mean'], 0.2) and o['R1_alt_dose_slope_with_RND']['verdict'] == 'подтверждено' and near(o['D1a_alt_dose_slope_no_RND']['mean'], 0.2) and 'verdict' not in o['D1a_alt_dose_slope_no_RND'])
     chk('D2: правда ALT_50 − NOISE_50 = 0,6 − 0,3 = 0,3; D3a: PAUSE_50 − NOISE_50 = 0,2', near(o['D2_truth_ALT50_minus_NOISE50']['mean'], 0.3) and near(o['D3a_truth_PAUSE50_minus_NOISE50']['mean'], 0.2))
     chk('D3b: завышение NOISE_50 − PAUSE_50 = 0,35 − 0,35 = 0; D3c: NOISE_50 − ALT_50 = 0,35 − 0,3 = 0,05', near(o['D3b_inflation_NOISE50_minus_PAUSE50']['mean'], 0.0) and near(o['D3c_purge_NOISE50_minus_ALT50']['mean'], 0.05))
     want_a = 0.35 / 0.5 - 0.3 / 0.4
@@ -218,9 +218,9 @@ def selftest():
     o = analyze(synth(sp=dict(solved=True)))
     chk('D5a: ALT_50 решает T2 и T3 → разность доли решённых 2/6', near(o['D5a_solved_ALT50_minus_PAUSE50']['mean'], 2 / 6, 1e-5) and o['solved_share_T_ind']['ALT_50'] == round(2 / 6, 3))
     o = analyze(synth(seeds=range(7)))
-    chk('меньше 8 сидов → «n мало» у всех четырёх', all(o[k]['verdict'] == 'n мало' for k in VERDICTS))
+    chk('меньше 8 сидов → «n мало» у всех пяти', all(o[k]['verdict'] == 'n мало' for k in VERDICTS))
     c = cells(synth(seeds=range(10)))
-    chk('матрицы для мощности: H1 — 10 × 6, H2–H4 — 10 × 5; H4 = 0,1 в каждой клетке', len(c['H1']['M']) == 10 and len(c['H1']['M'][0]) == 6 and len(c['H4']['M'][0]) == 5 and np.allclose(c['H4']['M'], 0.1))
+    chk('матрицы для мощности: H1 — 10 × 6, R1 и H2–H4 — 10 × 5; H4 = 0,1 и R1 = 0,2 в каждой клетке', len(c['H1']['M']) == 10 and len(c['H1']['M'][0]) == 6 and len(c['H4']['M'][0]) == 5 and np.allclose(c['H4']['M'], 0.1) and np.allclose(c['R1']['M'], 0.2))
     import tempfile
     with tempfile.TemporaryDirectory() as d:
         for k, j in synth(seeds=(1, 2)).items(): json.dump(j, open(os.path.join(d, f'{k[0]}_{k[1]}_s{k[2]}.json'), 'w'))
