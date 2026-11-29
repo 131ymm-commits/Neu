@@ -1,0 +1,22 @@
+версии: python 3.13.18 numpy 2.5.3
+начало: 17:14:11
+процессоров: 4
+GITHUB_SHA=4ee9a8799464d9b1ff1105b4f322e74b74cd1383 GITHUB_RUN_ID=46288411007
+2bf8d88bb538a6a7deaa7f09d5791c233c033cc58ef96c115cb94c928e9c4ee4  experiments/2026-11-29_CHILD-02/child02_analyze.py
+7daf3c432c2324464cc62ae1a2ffa8069f384832fa4314ed0b574a54c37def90  experiments/2026-11-29_CHILD-02/child01_analyze.py
+d3f38486501c022ca0ace335e777f39800d5da6d47c7f014ca2a939a5a730d75  experiments/2026-11-29_CHILD-02/secondary01r.py
+14e9e056b3ad4357e0412206a0c22496404e6690e35c917ab878c630bab8eb67  experiments/2026-11-29_CHILD-02/stats01.py
+ab0232ab3cb35473146947b3a6ae2d47200f8e74c4c9ea312b049a93b3d2c720  experiments/2026-11-29_CHILD-02/child02.py
+1c0d3c78e857f2b7cd2163a3fb47050277e1ad2b17aea5e785fbaf2d0f3f48f2  experiments/2026-11-29_CHILD-02/recheck02.py
+14f3dabefb6b8d775acf748f9f9721142c0ad5a1d12fc9e2cf13f5fc7e3a6f32  gha_out/child02_pilot_0/runs.tar.gz
+2ce99a0104c5a431dd9d95b418931713d9d2eca3857aa8020bd1572b85105bea  gha_out/child02_pilot_1/runs.tar.gz
+1384eb1e3cc02df6ae44dc592b45e76e6b265de6acc915b05fb66f4f9ffb1384  gha_out/child02_pilot_2/runs.tar.gz
+b8ce7497469a4a11a2fd5e1964a52fbf5015890fe5b4be24a8f524b839148a86  gha_out/child02_pilot_3/runs.tar.gz
+часть 0: сумма архива сошлась
+часть 1: сумма архива сошлась
+часть 2: сумма архива сошлась
+часть 3: сумма архива сошлась
+файлов прогона: 660
+child02_analyze.py pilot: код 0, 24 с
+recheck02.py: код 0
+конец: 17:14:35
