@@ -18,7 +18,9 @@ T6, T5 = A.TASKS6, A.TASKS_INFL
 ARMS = ('FIX', 'ALT_12', 'ALT_25', 'ALT_50', 'ALT_75', 'PAUSE_12', 'PAUSE_25', 'PAUSE_50', 'PAUSE_75', 'NOISE_50', 'RND')
 D_ALT = (('FIX', 0.0), ('ALT_12', 0.125), ('ALT_25', 0.25), ('ALT_50', 0.5), ('ALT_75', 0.75))
 D_PAUSE = (('FIX', 0.0), ('PAUSE_12', 0.125), ('PAUSE_25', 0.25), ('PAUSE_50', 0.5), ('PAUSE_75', 0.75))
-EQ = 0.05                       # граница «разницы нет» у H1 и H2 — та же, что у P4 в CHILD-01 (A.EQ)
+EQ = 0.05                       # граница «разницы нет» у H2 — та же, что у P4 в CHILD-01 (A.EQ); она же наименьший интересный эффект мер завышения
+EQ_T = 0.08                     # у H1 (правда): наименьший интересный эффект и граница «разницы нет» — половина эффекта C-084 в повторе (0,158 / 2 ≈ 0,08);
+                                # записано 29.11 до просмотра чисел пилота: выигрыш у паузы меньше половины выигрыша у случайного ключа — значит, бо́льшая часть его — от потери элиты
 SOLVED = 0.999                  # «решено» — как в CHILD-01R (secondary.py)
 SEEDS = {'pilot': tuple(range(960, 970)), 'test': tuple(range(140, 160))}
 VERDICTS = ('R1_alt_dose_slope_with_RND', 'H1_truth_ALT50_minus_PAUSE50', 'H2_purge_PAUSE50_minus_ALT50', 'H3_pause_dose_slope', 'H4_exam_slope_minus_pause_slope')
@@ -56,7 +58,7 @@ def load(folder, expect_seeds=None):
     return R
 
 
-def three_way(keys, vals, up):
+def three_way(keys, vals, up, eq=EQ):
     """Трёхсторонний исход, как у P4 в CHILD-01, с одним отличием: правило по задачам (тот же знак не меньше чем в 4 из 5 или 5 из 6) действует
     и на положительный исход. В P4 первого опыта вердикт пересчитывался из p после test_dir, и правило по задачам терялось."""
     d = A.test_dir(keys, vals)
@@ -64,9 +66,9 @@ def three_way(keys, vals, up):
     lo, hi = d['ci95']; nt = d['tasks_total']
     if d['p_predicted'] <= S.ALPHA_SIDE: v = up if d['tasks_positive'] >= nt - 1 else 'в среднем, неоднородно по задачам'
     elif d['p_opposite'] <= S.ALPHA_SIDE: v = 'обратный эффект'
-    elif -EQ < lo and hi < EQ: v = 'разницы нет'
+    elif -eq < lo and hi < eq: v = 'разницы нет'
     else: v = 'не решено'
-    d['verdict'] = v; d['eq_margin'] = EQ
+    d['verdict'] = v; d['eq_margin'] = eq
     return d
 
 
@@ -114,10 +116,10 @@ def cell_means(R, name):
 
 
 def analyze(R):
-    out = dict(alpha_side=S.ALPHA_SIDE, late=A.LATE, eq_margin=EQ, runs=len(R), seeds=sorted({k[2] for k in R}))
+    out = dict(alpha_side=S.ALPHA_SIDE, late=A.LATE, eq_margin=EQ, eq_margin_truth=EQ_T, runs=len(R), seeds=sorted({k[2] for k in R}))
     # ── проверки с вердиктом: R1 (третий раз P1a CHILD-01 / R1 CHILD-01R — те же дозы и задачи) и H1–H4 ──
     out['R1_alt_dose_slope_with_RND'] = A.test_dir(*A.neg_slope(R, 'W_ind', T5))
-    out['H1_truth_ALT50_minus_PAUSE50'] = three_way(*A.diff(R, 'T_ind', 'ALT_50', 'PAUSE_50', T6), up='подтверждено')
+    out['H1_truth_ALT50_minus_PAUSE50'] = three_way(*A.diff(R, 'T_ind', 'ALT_50', 'PAUSE_50', T6), up='подтверждено', eq=EQ_T)
     out['H2_purge_PAUSE50_minus_ALT50'] = three_way(*A.diff(R, 'W_ind', 'PAUSE_50', 'ALT_50', T5), up='экзамен чистит')
     out['H3_pause_dose_slope'] = A.test_dir(*A.neg_slope(R, 'W_ind', T5, D_PAUSE))
     out['H4_exam_slope_minus_pause_slope'] = A.test_dir(*slope_diff(R, 'W_ind', T5))
@@ -205,6 +207,8 @@ def selftest():
     chk('H1: правда одинакова, малый разброс → «разницы нет»', o['H1_truth_ALT50_minus_PAUSE50']['verdict'] == 'разницы нет' and near(o['H1_truth_ALT50_minus_PAUSE50']['mean'], 0.0))
     o = analyze(synth(sp=dict(a_pause=0.2, t_noise=0.3)))
     chk('H1: правда одинакова, большой разброс → «не решено»', o['H1_truth_ALT50_minus_PAUSE50']['verdict'] == 'не решено')
+    o = analyze(synth(sp=dict(a_pause=0.2, t_noise=0.065)))
+    chk('H1: граница 0,08, а не 0,05 — разброс 0,065 даёт «разницы нет»; у H2 граница 0,05', o['H1_truth_ALT50_minus_PAUSE50']['verdict'] == 'разницы нет' and o['H1_truth_ALT50_minus_PAUSE50']['eq_margin'] == 0.08 and o['H2_purge_PAUSE50_minus_ALT50']['eq_margin'] == 0.05)
     o = analyze(synth(sp=dict(a_pause=0.6)))
     chk('H1: пауза правдивее экзамена → «обратный эффект»', o['H1_truth_ALT50_minus_PAUSE50']['verdict'] == 'обратный эффект')
     o = analyze(synth(sp=dict(k_pause=0.2, w_noise=0.01)))
