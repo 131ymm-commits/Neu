@@ -4,12 +4,14 @@
 # на детерминизм — побайтно без поля seconds. Шаблон лежит в jobs/: пуш регистрации ничего не запускает. Процессор раннера, без ключей.
 set -euo pipefail
 OUT=$(realpath "$1")
+trap 'rm -rf "$OUT"/t_* "$OUT/test2.json"' EXIT     # повтор 2 критика, Ж3: сборка сырых ответов не уходит в коммит и при сбое
 E5=experiments/2026-11-25_DISTILL-05
 E4=experiments/2026-11-19_DISTILL-04
 python3 -m pip install -q numpy==2.5.3 scipy==1.18.1 scikit-learn==1.9.1 threadpoolctl==3.8.0
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 python3 -c "import numpy, scipy, platform; print('версии: python', platform.python_version(), 'numpy', numpy.__version__, 'scipy', scipy.__version__)" | tee "$OUT/versions.txt"
 python3 $E5/prereg_hashes_d5.py --verify --jobs | tee "$OUT/hashes.log"
+python3 $E4/prereg_hashes_d4.py --verify | tee -a "$OUT/hashes.log"     # повтор 2 критика, Ж5: цепочка DISTILL-04 → OCDIV-01
 python3 tools/test_raw_status.py | tee "$OUT/raw_status_test.log" | tail -1
 : > "$OUT/tests_full.log"
 for t in $E5/test_scales_d5.py $E5/test_explore_d5.py; do

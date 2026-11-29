@@ -24,7 +24,7 @@ import os
 import sys
 
 import numpy as np
-from scipy.stats import chi2, norm, poisson, t as student_t
+from scipy.stats import chi2, nbinom, norm, poisson, t as student_t
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -41,6 +41,12 @@ SHORT = {'Falcon3-1B-Instruct': 'Falcon 1B', 'OLMo-2-0425-1B-Instruct': 'OLMo 1B
          'Qwen2.5-1.5B-Instruct': 'Qwen 1,5B', 'SmolLM2-1.7B-Instruct': 'SmolLM 1,7B', 'SmolLM2-360M-Instruct': 'SmolLM 360M',
          'TinyLlama-1.1B-Chat-v1.0': 'TinyLlama 1,1B'}
 KEYS = [f'Р1:{h}' for h in S.HEADS] + ['Р2']
+
+
+def code_hashes():
+    """Хеши кода разбора (повтор 2 критика, Н3): scales_d5 — без значений констант (S.code_hashes), и этот файл."""
+    import hashlib
+    return dict(S.code_hashes(), **{os.path.basename(__file__): hashlib.sha256(open(os.path.abspath(__file__), 'rb').read()).hexdigest()})
 
 
 def r(x, n=4, sign=False):
@@ -80,7 +86,7 @@ def tau_hi_of(pts, s):
     return math.sqrt(max(0.0, var_hi - s ** 2))
 
 
-def stratum_inputs():
+def stratum_inputs(quiet=False):
     """Доли по входам test7 (без ответов): перенос в разряд сотен и слой без переноса в разряды 1 и 2 (S.in_stratum)."""
     import distill05_extract as X
     rows = []
@@ -89,23 +95,34 @@ def stratum_inputs():
         c2 = sum(2 in S.XE.carry_positions(q['a'], q['b']) for q in e['problems'])
         st = sum(S.in_stratum(q) for q in e['problems'])
         rows.append((e['name'], n, c2 / n, st, st / n))
-    print('## Доли по входам test7 (без ответов голов)')
-    for nm, n, c2, st, sh in rows:
-        print(f'- {nm}: задач {n}; перенос в разряд сотен {r(c2, 3)}; слой без переноса {st} ({r(sh, 3)})')
-    print(f'- итог: перенос в разряд сотен от {r(min(x[2] for x in rows), 3)} до {r(max(x[2] for x in rows), 3)}; слой — от '
-          f'{min(x[3] for x in rows)} до {max(x[3] for x in rows)} задач ({r(min(x[4] for x in rows), 3)}–{r(max(x[4] for x in rows), 3)})')
+    if not quiet:
+        print('## Доли по входам test7 (без ответов голов)')
+        for nm, n, c2, st, sh in rows:
+            print(f'- {nm}: задач {n}; перенос в разряд сотен {r(c2, 3)}; слой без переноса {st} ({r(sh, 3)})')
+        print(f'- итог: перенос в разряд сотен от {r(min(x[2] for x in rows), 3)} до {r(max(x[2] for x in rows), 3)}; слой — от '
+              f'{min(x[3] for x in rows)} до {max(x[3] for x in rows)} задач ({r(min(x[4] for x in rows), 3)}–{r(max(x[4] for x in rows), 3)})')
+    return float(np.mean([x[3] for x in rows]))
 
 
 def n_other(p, var, h):
     return [int(v[var]['shares'][h]['n_other']) for v in p['envs'].values() if var in v and h in v[var]['shares']]
 
 
+def p_tail(mu, var_):
+    """P(X ≥ MIN_OTHER): при сверхрассеянии (дисперсия больше среднего) — отрицательное биномиальное по моментам, иначе Пуассон
+    (повтор 2 критика, Ж1: в пилоте 3 дисперсия числа «прочих» в 8–34 раза больше среднего)."""
+    if var_ > mu > 0:
+        r = mu * mu / (var_ - mu)
+        return float(nbinom.sf(S.MIN_OTHER - 1, r, r / (r + mu)))
+    return float(poisson.sf(S.MIN_OTHER - 1, mu))
+
+
 def p_defined(p, var, h):
-    """P(в среде теста у головы не меньше MIN_OTHER «прочих») — Пуассон со средним по средам пилота; и наименьшее число в пилоте."""
+    """P(в среде теста у головы не меньше MIN_OTHER «прочих») по средам пилота; и наименьшее число в пилоте."""
     ns = n_other(p, var, h)
     if not ns:
         return 0.0, 0
-    return float(poisson.sf(S.MIN_OTHER - 1, float(np.mean(ns)))), int(min(ns))
+    return p_tail(float(np.mean(ns)), float(np.var(ns, ddof=1)) if len(ns) > 1 else 0.0), int(min(ns))
 
 
 def contrast_set(p):
@@ -137,7 +154,7 @@ def rules_of(p, var, m, cset):
             continue
         pd = [p_defined(p, var, h) for h in (([S.OLMO] + list(cset)) if key == 'Р2' else [key[3:]])]
         p_def = float(np.prod([x[0] for x in pd]))
-        m_eff = max(2, min(m, int(math.floor(m * p_def + 1e-9))))
+        m_eff = max(2, min(m, int(round(m * p_def))))
         th, level = tau_hi_of(pts, e['s']), S.level_of(key)
         d = SESOI['Р2' if key == 'Р2' else 'Р1']
         sign = -1.0 if e['mu'] < 0 else 1.0                         # ожидаемая сторона — по знаку оценки пилота
@@ -193,7 +210,7 @@ def archive_points(p2, key, cset):
     return out
 
 
-def archive(p2, p3, cset, m):
+def archive(p2, p3, cset, m, rules, test_stratum):
     """Сверка пилота 3 с архивом (правило «Пилот и мощность»; критерий записан до пилота 3) и проверка переноса разброса (проверка 29.11, Ж3)."""
     print('## Сверка пилота 3 с архивом (пилот 2, слой, среды «тысяч»; мера Δ1* = s1 − s10)')
     flags = []
@@ -211,6 +228,19 @@ def archive(p2, p3, cset, m):
             flags.append('расхождение с архивом у OLMo')
     print('## Перенос разброса на тест (пилот 3 лежит выше теста по a): τ по 13 средам — пилот 3 и архив «тысяч»')
     for key in (f'Р1:{S.OLMO}', 'Р2'):
+        # оценка m по архиву (повтор 2 критика, Ж2): «прочие» архива в пересчёте на размер слоя теста
+        need = ([S.OLMO] + list(cset)) if key == 'Р2' else [key[3:]]
+        ps = []
+        for v in p2['envs'].values():
+            if 'star' not in v or not v['env'].startswith('T_X'):
+                continue
+            sh, ratio = v['star']['shares'], test_stratum / max(1, v['star']['n'])
+            ps.append(float(np.prod([poisson.sf(S.MIN_OTHER - 1, sh[h]['n_other'] * ratio) if h in sh else 0.0 for h in need])))
+        if ps:
+            m_arch = int(round(m * float(np.mean(ps))))
+            print(f'- {name(key)}: ожидаемых сред теста по архиву {m_arch}' + (' → ДОКЛАД АВТОРУ (меньше 16)' if m_arch < 16 else ''))
+            if m_arch < 16:
+                flags.append(f'мало сред по архиву: {name(key)} ({m_arch})')
         e3 = (p3['power'].get('star1') or {}).get(key)
         pts3, a = points(p3, 'star1', key), [x for _, x in archive_points(p2, key, cset)]
         if not e3 or len(pts3) < 2 or len(a) < 2:
@@ -222,8 +252,9 @@ def archive(p2, p3, cset, m):
         tau13 = math.sqrt(max(0.0, float(np.var(pts13, ddof=1)) - e3['s'] ** 2))
         th13 = tau_hi_of(pts13, e3['s'])
         d, sign, level = SESOI['Р2' if key == 'Р2' else 'Р1'], (-1.0 if e3['mu'] < 0 else 1.0), S.level_of(key)
-        dec13 = sum(power_at(sign * d, tau13, e3['s'], m, level, S.SEED + 8))
-        dec13_hi = sum(power_at(sign * d, th13, e3['s'], m, level, S.SEED + 8))
+        me = (rules.get(key) or {}).get('m_eff', m)                # повтор 2 критика, мелочь: m — ожидаемое, а не 24
+        dec13 = sum(power_at(sign * d, tau13, e3['s'], me, level, S.SEED + 8))
+        dec13_hi = sum(power_at(sign * d, th13, e3['s'], me, level, S.SEED + 8))
         bad = sd_a > th3 or not (dec13 >= POWER_MIN and dec13_hi >= POWER_MIN)
         print(f"- {name(key)}: ст. откл. архива {r(sd_a, 4)} против τ из верхней границы пилота 3 {r(th3, 4)}; τ по 13 средам {r(tau13, 4)} "
               f"(верхняя {r(th13, 4)}); решающая при SESOI {r(dec13, 4)} и {r(dec13_hi, 4)}" + (' → ДОКЛАД АВТОРУ' if bad else ' → в порядке'))
@@ -238,7 +269,7 @@ def main(a):
         print(json.dumps(contrast_set(json.load(open(a[a.index('--cset') + 1], encoding='utf-8'))), ensure_ascii=False))
         return 0
     print(f'## Сред теста: {m}')
-    stratum_inputs()
+    test_stratum = stratum_inputs()
     p2 = json.load(open(P2, encoding='utf-8'))
     if '--pilot3' not in a:
         print('## Пилот 3 ещё не прогнан: правила, ожидания и замок — после него')
@@ -251,8 +282,8 @@ def main(a):
     print('- контраст пилота 3 посчитан с этим составом —', same)
     for var in VARS:
         table(p3, var, 'Пилот 3')
-    flags = archive(p2, p3, cset, m)
     res = {var: rules_of(p3, var, m, cset) for var in VARS}
+    flags = archive(p2, p3, cset, m, res['star1'][0], test_stratum)
     for var in VARS:
         print_rules(res[var][0], var, 'Мощность и правило активности (пилот 3)' + (' — решающая мера' if var == S.DECISIVE else ' — описательно'))
     rules, act = res['star1']
@@ -274,7 +305,8 @@ def main(a):
                             'ожидания — 0,95 × P(стороны) при оценке пилота 3; правило активности — DISTILL-02 §5 п. 1',
                        sesoi=SESOI, power_min=POWER_MIN, level=S.LEVEL, level_six=S.LEVEL / 6, pilot=os.path.relpath(path, ROOT),
                        archive=os.path.relpath(P2, ROOT), m=m, decisive='star1', contrast_set=cset, flags=flags,
-                       variants={var: dict(rules=res[var][0], active=res[var][1]) for var in res}, rules=rules, active=act, fwer=fw),
+                       variants={var: dict(rules=res[var][0], active=res[var][1]) for var in res}, rules=rules, active=act, fwer=fw,
+                       code=code_hashes()),
                   open(dst, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         print('записано', os.path.relpath(dst, ROOT))
     return 0 if ok else 1

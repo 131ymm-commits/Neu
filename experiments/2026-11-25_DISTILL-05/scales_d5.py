@@ -3,8 +3,8 @@
 """DISTILL-05 «ТОКЕН-ОПЕРАТОРЫ», короткая проверка (решение автора): доли масштабов «прочих» смещений по каждой голове на пятизначных
 суммах. «Прочий» ответ — числовой, неверный, не потеря переносов (`explore_d4.classify`). Масштаб смещения d — наибольшая степень 10,
 делящая |d| (explore_d5.scale): 0 — единицы, 1 — десятки, 2 — сотни.
-  Мера головы в среде: Δ = s100 − s10 (доли масштабов 100 и 10 среди её «прочих»). Механизм «соседний кусок» у OLMo (куски по три цифры)
-  предсказывает Δ > 0: первый кусок пятизначной суммы кончается разрядом сотен. Контраст C = s100(OLMo) − среднее s100 шести голов.
+  Мера головы в среде — разность долей масштабов среди её «прочих» (решающая — Δ1* = s1 − s10 на слое, ниже). Механизм «соседний кусок»
+  у OLMo (куски по три цифры) предсказывает для пятизначной суммы ±100k от первого куска и ±k от второго (HYPOTHESIS.md, строки 19–20).
   Интервал среды — бутстреп по задачам (строки одни для всех голов); правило по средам — часть А (M4 среднего сред: точка ± z · ст. откл.
   повторов среднего) и часть Б (t по средам против t(1 − уровень; m − 1)), как distill02.family_rule, но с уровнем как параметром.
   Варианты меры (совет 80; повтор 1 критика 29.11): 'star1' — решающая Δ1* = s1 − s10 на слое без переноса в разряды 1 и 2. На слое
@@ -161,8 +161,28 @@ def load(dirs):
     return out
 
 
+def check_heads(dirs):
+    """Тест: СТОП, если в сборке не все головы с ответами или есть ошибки загрузки (повтор 2 критика, Н1): сбой задания не должен
+    читаться как научный исход «не решено»."""
+    for d in dirs:
+        meta = json.load(open(os.path.join(d, 'answers.json'), encoding='utf-8'))
+        ok = [h for h in meta.get('heads', []) if 'cols' in h]
+        errs = meta.get('head_errors') or []
+        assert len(ok) == len(HEADS) and not errs, f'СТОП: в сборке {d} голов с ответами {len(ok)} из {len(HEADS)}, ошибок загрузки {len(errs)}'
+
+
+def _blank(text):
+    """Строки констант PREREG заменяются меткой: хеш кода не зависит от их значений (повтор 2 критика, Н3). Константы — по одной строке."""
+    import re
+    return re.sub(r'^(DECISIVE|RULES_ACTIVE|CONTRAST_SET) = .*$', r'\1 = …', text, flags=re.M)
+
+
 def code_hashes():
-    h = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()   # noqa: E731
+    def h(p):
+        b = open(p, 'rb').read()
+        if os.path.basename(p) == 'scales_d5.py':
+            b = _blank(b.decode('utf-8')).encode('utf-8')
+        return hashlib.sha256(b).hexdigest()
     return {os.path.basename(p): h(p) for p in (os.path.abspath(__file__), X5.__file__, XE.__file__, D2.__file__)}
 
 
@@ -172,13 +192,14 @@ def boot_seed(key, v):
     return [SEED, D2._h64(f'{key}:{v}')]
 
 
-def measure_sets(spec, B, heads, cset=None):
+def measure_sets(spec, B, heads, cset=None, strict=False):
     """По каждой среде и варианту меры: точка и повторы бутстрепа (свой поток зёрен на среду и вариант: boot_seed)."""
     res = {}
     for name, dirs in spec['sets'].items():
         for k, (en, env) in enumerate(load(dirs)):
             items, offs = D2.env_table(env)
             hv = {h: offs[h] for h in heads if h in offs}
+            assert not strict or len(hv) == len(heads), f'СТОП: в среде {en} голов {len(hv)} из {len(heads)} (повтор 2 критика, Н1)'
             key = f'{name}:{en}:{k}'
             var = {}
             for v in VARIANTS:
@@ -204,7 +225,10 @@ def main(a):
         assert RULES_ACTIVE is not None and CONTRAST_SET is not None and DECISIVE == 'star1', 'константы PREREG не записаны: анализ теста не идёт'
         assert set(RULES_ACTIVE) == set([f'Р1:{h}' for h in HEADS] + ['Р2']), 'RULES_ACTIVE — не все ключи правил (проверка 29.11, Н3)'
     B = int(spec.get('B', B_TEST if mode == 'test' else 400))
-    M = measure_sets(spec, B, heads, CONTRAST_SET if mode == 'test' else spec.get('cset'))      # пилот: второй проход — с составом контраста
+    if mode == 'test':
+        for dirs in spec['sets'].values():
+            check_heads(dirs)
+    M = measure_sets(spec, B, heads, CONTRAST_SET if mode == 'test' else spec.get('cset'), strict=(mode == 'test'))   # пилот: проход 2 — с составом контраста
     if mode == 'test':
         names = {v['env']: k for k, v in M.items()}
         miss = [n for n in TEST_ENVS if n not in names]

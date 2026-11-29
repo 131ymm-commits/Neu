@@ -67,8 +67,9 @@ def world(seed, olmo_kind, other_kind, names=None):
 
 
 def run(envs):
-    orig = (S.D2.load_merged, S.D2.env_table, S.RULES_ACTIVE, S.DECISIVE, S.CONTRAST_SET)
+    orig = (S.D2.load_merged, S.D2.env_table, S.RULES_ACTIVE, S.DECISIVE, S.CONTRAST_SET, S.check_heads)
     try:
+        S.check_heads = lambda dirs: None                     # у заглушек нет answers.json; сам СТОП проверяется отдельно
         S.D2.load_merged = lambda d: envs
         S.D2.env_table = lambda e, heads=None, with_logp=False: (e['items'], e['offs'])
         S.RULES_ACTIVE = {k: True for k in [f'Р1:{h}' for h in S.HEADS] + ['Р2']}
@@ -78,7 +79,7 @@ def run(envs):
         S.main(['test', os.path.join(tmp, 'o.json'), os.path.join(tmp, 's.json')])
         return json.load(open(os.path.join(tmp, 'o.json')))
     finally:
-        S.D2.load_merged, S.D2.env_table, S.RULES_ACTIVE, S.DECISIVE, S.CONTRAST_SET = orig
+        S.D2.load_merged, S.D2.env_table, S.RULES_ACTIVE, S.DECISIVE, S.CONTRAST_SET, S.check_heads = orig
 
 
 def main():
@@ -161,6 +162,33 @@ def main():
     finally:
         S.RULES_ACTIVE, S.DECISIVE, S.CONTRAST_SET = keep
     check('замок: неполный словарь правил (только Р2) не проходит', ok3)
+    # повтор 2 критика, Н1: сбой задания головы — СТОП, а не «не решено»
+    th = tempfile.mkdtemp()
+    full = dict(heads=[dict(name=h, cols={}) for h in S.HEADS], head_errors=[])
+    json.dump(full, open(os.path.join(th, 'answers.json'), 'w'))
+    try:
+        S.check_heads([th])
+        ok_full = True
+    except AssertionError:
+        ok_full = False
+    bad = dict(heads=[dict(name=h, cols={}) for h in S.HEADS[:-1]] + [dict(name=S.HEADS[-1])], head_errors=[dict(head=S.HEADS[-1], error='x')])
+    json.dump(bad, open(os.path.join(th, 'answers.json'), 'w'))
+    try:
+        S.check_heads([th])
+        ok_bad = False
+    except AssertionError as e:
+        ok_bad = 'СТОП' in str(e)
+    check('сборка теста: семь голов без ошибок — дальше; голова со сбоем — СТОП (мутант)', ok_full and ok_bad)
+    # повтор 2 критика, Н2: замок значений — константы PREREG совпадают с ожиданиями разбора пилота 3 (до записи констант — None)
+    def consts_ok(active, cset, decisive, ex):
+        return active is None or (ex is not None and active == ex.get('active') and list(cset or []) == ex.get('contrast_set')
+                                  and decisive == ex.get('decisive'))
+    exf = os.path.join(HERE, 'expect_d5.json')
+    ex = json.load(open(exf, encoding='utf-8')) if os.path.isfile(exf) else None
+    fake = dict(active={'Р2': True}, contrast_set=['a'], decisive='star1')
+    check('замок значений: константы PREREG — None или равны expect_d5.json; мутант с другими значениями не проходит',
+          consts_ok(S.RULES_ACTIVE, S.CONTRAST_SET, S.DECISIVE, ex) and not consts_ok({'Р2': False}, ['a'], 'star1', fake)
+          and consts_ok({'Р2': True}, ['a'], 'star1', fake), 'константы: ' + ('None' if S.RULES_ACTIVE is None else 'записаны'))
     envs = X.envs_d5()
     used_a = [(100 * x, 100 * x + 99) for x in X.USED_X]
     a_ok = all(not (lo <= q['a'] <= hi) for e in envs for q in e['problems'] for lo, hi in used_a)

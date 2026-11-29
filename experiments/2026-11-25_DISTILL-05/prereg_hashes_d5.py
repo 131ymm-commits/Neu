@@ -21,15 +21,18 @@ OUTS = ['../../gha_out/distill05_explore/explore.json', '../../gha_out/distill05
         '../../gha_out/distill05_check2/tests.log', '../../gha_out/distill05_pilot2/pilot.json', '../../gha_out/distill05_pilot2/tests.log',
         '../../gha_out/distill05_check3/tests.log', '../../gha_out/distill05_check3/prereg_numbers.log',
         '../../gha_out/distill05_p3sum/pilot.json', '../../gha_out/distill05_p3sum/prereg_numbers.log', '../../gha_out/distill05_p3sum/tests.log',
-        '../../gha_out/distill05_p3sum/expect_d5.json'] + \
-    [f'../../gha_par/distill05_{j}.sh' for j in ('check', 'check2', 'check3', 'explore', 'pilot', 'pilot2', 'p3sum')]
+        '../../gha_out/distill05_p3sum/expect_d5.json', '../../gha_out/distill05_p3sum2/pilot.json',
+        '../../gha_out/distill05_p3sum2/prereg_numbers.log', '../../gha_out/distill05_p3sum2/tests.log',
+        '../../gha_out/distill05_p3sum2/expect_d5.json'] + \
+    [f'../../gha_par/distill05_{j}.sh' for j in ('check', 'check2', 'check3', 'explore', 'pilot', 'pilot2', 'p3sum', 'p3sum2')]
 DEPS = ['../2026-11-19_DISTILL-04/distill04_extract.py', '../2026-11-19_DISTILL-04/explore_d4.py', '../2026-11-19_DISTILL-04/rep_check_d4.py',
         '../2026-11-19_DISTILL-04/prereg_hashes_d4.json', '../2026-11-18_DISTILL-02/distill02.py', '../2026-11-17_OCDIV-02/ocdiv2_extract.py',
         '../2026-11-17_OCDIV-02/ocdiv2.py', '../2026-11-18_OCDIV-04/ocdiv4.py', '../2026-11-16_OCDIV-01/ocdiv.py', '../../tools/raw_status.py',
         '../../tools/test_raw_status.py', '../../.github/workflows/neu-par.yml']
 COUNCIL = ['../../docs/council/2026-11-26_DISTILL-05-lenses_session80_task.md', '../../docs/council/2026-11-26_DISTILL-05-lenses_session80.json',
            '../../docs/council/2026-11-26_DISTILL-05-lenses_session80.md', '../../docs/council/2026-11-29_DISTILL-05-change-review.md',
-           '../../docs/council/2026-11-29_DISTILL-05-critique-2.md']
+           '../../docs/council/2026-11-29_DISTILL-05-critique-2.md',
+           '../../docs/council/2026-11-29_DISTILL-05-critique-3.md']
 sys.path.insert(0, HERE)
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()   # noqa: E731
 
@@ -40,8 +43,22 @@ def templates():
 
 def expect_same():
     """Ожидания в папке опыта — побайтная копия вывода разбора пилота 3 на раннере (проверка агента 29.11, находка 6)."""
-    a, b = os.path.join(HERE, 'expect_d5.json'), os.path.join(ROOT, 'gha_out/distill05_p3sum/expect_d5.json')
+    a, b = os.path.join(HERE, 'expect_d5.json'), os.path.join(ROOT, 'gha_out/distill05_p3sum2/expect_d5.json')
     return os.path.isfile(a) and os.path.isfile(b) and sha(a) == sha(b)
+
+
+def consts_and_code():
+    """Повтор 2 критика, Н2 и Н3: константы PREREG равны ожиданиям разбора пилота 3, а разбор шёл на нынешнем коде (scales_d5 —
+    без значений констант)."""
+    import scales_d5 as S
+    import prereg_numbers_d5 as PN
+    ex = json.load(open(os.path.join(HERE, 'expect_d5.json'), encoding='utf-8'))
+    bad = []
+    if not (S.DECISIVE == ex.get('decisive') and S.RULES_ACTIVE == ex.get('active') and list(S.CONTRAST_SET or []) == ex.get('contrast_set')):
+        bad.append('константы scales_d5 не равны expect_d5.json')
+    if ex.get('code') != PN.code_hashes():
+        bad.append('разбор пилота 3 шёл на другом коде — повторить разбор')
+    return bad
 
 
 def main():
@@ -61,6 +78,7 @@ def main():
         import calib_rows_d5 as CR
         if CR.current() != CR.rows():
             bad.append('строки калибровки DISTILL-05 не совпадают с expect_d5.json (calib_rows_d5.py)')
+        bad += consts_and_code()
         print('сверка хешей:', 'расхождения ' + str(bad) if bad else f'совпало ({len(reg)} файлов)')
         sys.exit(1 if bad else 0)
     miss = [f for f in files if not os.path.isfile(os.path.join(HERE, f))]
@@ -71,6 +89,9 @@ def main():
     import calib_rows_d5 as CR
     if CR.current() != CR.rows():
         raise SystemExit('СТОП: строки калибровки DISTILL-05 не из expect_d5.json — python3 calib_rows_d5.py --write')
+    cc = consts_and_code()
+    if cc:
+        raise SystemExit('СТОП: ' + '; '.join(cc))
     json.dump({'files': {f: sha(os.path.join(HERE, f)) for f in files}, 'n_templates': len(templates())}, open(path, 'w'), ensure_ascii=False, indent=1)
     print('записано', len(files), '| шаблонов заданий:', len(templates()))
 
