@@ -1,0 +1,171 @@
+{
+ "_": "доли исходов; оценка Монте-Карло, 2000 повторов; 0,005 на сторону; разброс — из первого теста",
+ "sesoi": 0.05,
+ "archive": {
+  "P1a": {
+   "mean": 0.07335,
+   "sd": 0.03174
+  },
+  "P1b": {
+   "mean": 0.08079,
+   "sd": 0.07291
+  },
+  "P3": {
+   "mean": 0.19348,
+   "sd": 0.15153
+  },
+  "P4": {
+   "mean": 0.02142,
+   "sd": 0.04713
+  },
+  "P5_mT": {
+   "mean": 0.01826,
+   "sd": 0.10779
+  },
+  "P2_bI": {
+   "mean": -0.06881,
+   "sd": 0.04687
+  },
+  "P2_bT": {
+   "mean": 0.50032,
+   "sd": 0.08697
+  }
+ },
+ "P1a_dose_slope": {
+  "наименьший интересный эффект 0,05": {
+   "confirmed": 1.0,
+   "reverse": 0.0
+  },
+  "как в первом тесте": {
+   "confirmed": 1.0,
+   "reverse": 0.0
+  },
+  "половина первого теста": {
+   "confirmed": 0.984,
+   "reverse": 0.0
+  },
+  "эффекта нет": {
+   "confirmed": 0.007,
+   "reverse": 0.004
+  }
+ },
+ "P1b_inner_slope": {
+  "наименьший интересный эффект 0,05": {
+   "confirmed": 0.589,
+   "reverse": 0.0
+  },
+  "как в первом тесте": {
+   "confirmed": 0.974,
+   "reverse": 0.0
+  },
+  "половина первого теста": {
+   "confirmed": 0.381,
+   "reverse": 0.0
+  },
+  "эффекта нет": {
+   "confirmed": 0.004,
+   "reverse": 0.004
+  }
+ },
+ "P3_truth_ALT50_vs_NOISE50": {
+  "наименьший интересный эффект 0,05": {
+   "confirmed": 0.113,
+   "reverse": 0.0
+  },
+  "как в первом тесте": {
+   "confirmed": 0.995,
+   "reverse": 0.0
+  },
+  "половина первого теста": {
+   "confirmed": 0.511,
+   "reverse": 0.0
+  },
+  "эффекта нет": {
+   "confirmed": 0.004,
+   "reverse": 0.004
+  }
+ },
+ "P5_popmean_truth_ALT25_vs_FINAL25": {
+  "наименьший интересный эффект 0,05": {
+   "confirmed": 0.263,
+   "reverse": 0.0
+  },
+  "как в первом тесте": {
+   "confirmed": 0.028,
+   "reverse": 0.002
+  },
+  "половина первого теста": {
+   "confirmed": 0.011,
+   "reverse": 0.001
+  },
+  "эффекта нет": {
+   "confirmed": 0.005,
+   "reverse": 0.003
+  }
+ },
+ "P4_purge_NOISE50_minus_ALT50": {
+  "_": "up — «экзамен чистит», down — «обратный эффект», same — «разницы нет» (±0,05), open — «не решено»",
+  "разницы нет": {
+   "up": 0.005,
+   "down": 0.004,
+   "same": 0.988,
+   "open": 0.004
+  },
+  "как в первом тесте (0,021)": {
+   "up": 0.248,
+   "down": 0.0,
+   "same": 0.659,
+   "open": 0.092
+  },
+  "половина первого теста": {
+   "up": 0.048,
+   "down": 0.0,
+   "same": 0.924,
+   "open": 0.028
+  },
+  "экзамен чистит на 0,05": {
+   "up": 0.962,
+   "down": 0.0,
+   "same": 0.015,
+   "open": 0.022
+  },
+  "обратный эффект 0,02": {
+   "up": 0.0,
+   "down": 0.203,
+   "same": 0.721,
+   "open": 0.076
+  }
+ },
+ "weights": {
+  "P1a_dose_slope": {
+   "power_at_sesoi": 1.0,
+   "bits_if_confirmed": 7.64,
+   "bits_if_undecided": -10.96,
+   "power_as_first_test": 1.0
+  },
+  "P1b_inner_slope": {
+   "power_at_sesoi": 0.589,
+   "bits_if_confirmed": 6.88,
+   "bits_if_undecided": -1.28,
+   "power_as_first_test": 0.974
+  },
+  "P3_truth_ALT50_vs_NOISE50": {
+   "power_at_sesoi": 0.113,
+   "bits_if_confirmed": 4.5,
+   "bits_if_undecided": -0.17,
+   "power_as_first_test": 0.995
+  },
+  "P5_popmean_truth_ALT25_vs_FINAL25": {
+   "power_at_sesoi": 0.263,
+   "bits_if_confirmed": 5.72,
+   "bits_if_undecided": -0.43,
+   "power_as_first_test": 0.028
+  },
+  "P4_purge_NOISE50_minus_ALT50": {
+   "bits_no_difference": 6.04,
+   "bits_cleans": 7.59,
+   "same_if_no_difference": 0.988,
+   "same_if_cleans_0_05": 0.015
+  }
+ }
+}
