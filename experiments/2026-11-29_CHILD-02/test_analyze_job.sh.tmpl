@@ -9,6 +9,7 @@ python3 -m pip install -q numpy==2.5.3
 python3 -c "import numpy, platform; print('версии: python', platform.python_version(), 'numpy', numpy.__version__)" | tee "$OUT/versions.txt"
 { echo "начало: $(date -u +%H:%M:%S)"; echo "процессоров: $(grep -c ^processor /proc/cpuinfo)"; echo "GITHUB_SHA=${GITHUB_SHA:-?} GITHUB_RUN_ID=${GITHUB_RUN_ID:-?}"
   sha256sum $E/child02_analyze.py $E/child01_analyze.py $E/secondary01r.py $E/stats01.py $E/child02.py $E/recheck02.py gha_out/child02_test_?/runs.tar.gz; } | tee "$OUT/machine.txt"
+git cat-file -e "$REG^{commit}" || { echo "нет коммита регистрации $REG — задание остановлено (не подставлен хеш?)" | tee -a "$OUT/steps.txt"; exit 1; }
 for f in child02_analyze.py child01_analyze.py secondary01r.py stats01.py child02.py recheck02.py; do
   if git diff --quiet "$REG" -- "$E/$f"; then echo "$f — как в регистрации" | tee -a "$OUT/steps.txt"; else echo "$f ИЗМЕНЁН после регистрации" | tee -a "$OUT/steps.txt"; exit 1; fi
 done

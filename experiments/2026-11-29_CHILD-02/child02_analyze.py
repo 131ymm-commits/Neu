@@ -126,6 +126,21 @@ def one_outlier(keys, vals, eq=None, up=None):
                 without_one=dict(mean=d.get('mean'), p_predicted=d.get('p_predicted'), p_opposite=d.get('p_opposite'), verdict=d.get('verdict')))
 
 
+def pause_share_of_exam(R):
+    """D8 (совет 54, П2): какую долю эффекта экзамена при доле 1/2 даёт пауза той же доли — (W(FIX) − W(PAUSE_50)) / (W(FIX) − W(ALT_50)), T2–T6.
+    Отношение средних по сидам, а не среднее отношений; интервал — бутстреп сидов: 20 000 повторов, зерно 11, процентили 2,5 и 97,5.
+    Повторы, где знаменатель по модулю меньше 1e-9, выбрасываются; их число печатается. Описательно, без вердикта."""
+    seeds = sorted({k[2] for k in R})
+    num = np.array([np.mean([W(R[(t, 'FIX', s)]) - W(R[(t, 'PAUSE_50', s)]) for t in T5]) for s in seeds])
+    den = np.array([np.mean([W(R[(t, 'FIX', s)]) - W(R[(t, 'ALT_50', s)]) for t in T5]) for s in seeds])
+    est = float(num.mean() / den.mean()) if abs(den.mean()) > 1e-9 else None
+    idx = np.random.default_rng(11).integers(0, len(seeds), (20000, len(seeds)))
+    nm, dm = num[idx].mean(1), den[idx].mean(1); ok = np.abs(dm) > 1e-9; r = nm[ok] / dm[ok]
+    ci = [round(float(np.percentile(r, 2.5)), 5), round(float(np.percentile(r, 97.5)), 5)] if len(r) else None
+    return dict(ratio=None if est is None else round(est, 5), ci95=ci, pause_effect_mean=round(float(num.mean()), 5), exam_effect_mean=round(float(den.mean()), 5),
+                boot_dropped=int((~ok).sum()), seeds=len(seeds))
+
+
 def cell_means(R, name):
     out = {}
     for a in ARMS:
@@ -153,6 +168,7 @@ def analyze(R):
     out['D3b_inflation_NOISE50_minus_PAUSE50'] = A.test_dir(*A.diff(R, 'W_ind', 'NOISE_50', 'PAUSE_50', T5), verdict=False)
     out['D3c_purge_NOISE50_minus_ALT50'] = A.test_dir(*A.diff(R, 'W_ind', 'NOISE_50', 'ALT_50', T5), verdict=False)   # P4 / R4
     out.update(room_blocks(R))
+    out['D8_pause_share_of_exam_effect_at_half'] = pause_share_of_exam(R)
     out['D5a_solved_ALT50_minus_PAUSE50'] = C.desc(*C.paired(R, sol, 'ALT_50', 'PAUSE_50', T6))
     out['D5b_solved_PAUSE50_minus_NOISE50'] = C.desc(*C.paired(R, sol, 'PAUSE_50', 'NOISE_50', T6))
     out['D6a_truth_slope_PAUSE'] = A.test_dir(*A.neg_slope(R, 'T_ind', T6, D_PAUSE), verdict=False)       # минус наклон: плюс — правда падает с паузой
@@ -225,6 +241,7 @@ def selftest():
     want_b = -float(np.dot(qc, ra) / np.dot(qc, qc)) + float(np.dot(qc, rp) / np.dot(qc, qc))
     chk(f'D4b: разность наклонов доли места = {want_b:.4f}', near(o['D4b_room_share_slope_ALT_minus_PAUSE']['mean'], want_b, 1e-5))
     chk('D6a: правда при паузе не меняется (0); D6b: минус наклон правды ALT = −0,2; D7 = −0,2', near(o['D6a_truth_slope_PAUSE']['mean'], 0.0) and near(o['D6b_truth_slope_ALT']['mean'], -0.2) and near(o['D7_truth_slope_ALT_minus_PAUSE']['mean'], -0.2))
+    chk('D8: пауза даёт половину эффекта экзамена: (0,4 − 0,35) / (0,4 − 0,3) = 0,5; интервал — точка', near(o['D8_pause_share_of_exam_effect_at_half']['ratio'], 0.5, 1e-5) and abs(o['D8_pause_share_of_exam_effect_at_half']['ci95'][1] - 0.5) < 1e-4 and o['D8_pause_share_of_exam_effect_at_half']['boot_dropped'] == 0)
     chk('таблицы: W_ind PAUSE_50 = 0,35, T_ind ALT_50 = 0,6; метки у паузы 0', near(o['tables']['W_ind']['PAUSE_50']['T3'], 0.35) and near(o['tables']['T_ind']['ALT_50']['T3'], 0.6) and o['labels_per_run']['PAUSE_50'] == 0)
     o = analyze(synth(sp=dict(a_pause=0.2, t_noise=0.02)))
     chk('H1: правда одинакова, малый разброс → «разницы нет»', o['H1_truth_ALT50_minus_PAUSE50']['verdict'] == 'разницы нет' and near(o['H1_truth_ALT50_minus_PAUSE50']['mean'], 0.0))

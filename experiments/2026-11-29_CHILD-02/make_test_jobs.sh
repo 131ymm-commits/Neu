@@ -4,6 +4,7 @@
 # Каждое задание проверяет, что код совпадает с регистрацией (git diff пуст по каталогу опыта против коммита регистрации, кроме вывода), и считает в копии каталога.
 set -euo pipefail
 REG="$1"; N=6
+[[ "$REG" =~ ^[0-9a-f]{7,40}$ ]] || { echo "нужен хеш коммита регистрации, а не «$REG»"; exit 1; }
 for k in $(seq 0 $((N - 1))); do cat > gha_par/child02_test_$k.sh <<EOF
 #!/bin/bash
 # CHILD-02 (О6): тест, часть $k из $N (сиды 140–159, 1320 прогонов на $N частей). Регистрация — коммит $REG.
@@ -14,7 +15,7 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 python3 -m pip install -q numpy==2.5.3
 python3 -c "import numpy, platform; print('версии: python', platform.python_version(), 'numpy', numpy.__version__)" | tee "\$OUT/versions.txt"
 { echo "начало: \$(date -u +%H:%M:%S)"; echo "процессоров: \$(grep -c ^processor /proc/cpuinfo)"; echo "GITHUB_SHA=\${GITHUB_SHA:-?} GITHUB_RUN_ID=\${GITHUB_RUN_ID:-?}"; sha256sum \$E/child02.py \$E/run_child02.py \$E/evo01.py \$E/evo02.py \$E/evo03.py \$E/truth.py; } | tee "\$OUT/machine.txt"
-git cat-file -e "\$REG^{commit}" && echo "коммит регистрации есть: \$REG" | tee -a "\$OUT/steps.txt"
+git cat-file -e "\$REG^{commit}" || { echo "нет коммита регистрации \$REG — задание остановлено" | tee -a "\$OUT/steps.txt"; exit 1; }; echo "коммит регистрации есть: \$REG" | tee -a "\$OUT/steps.txt"
 for f in child02.py run_child02.py evo01.py evo02.py evo03.py truth.py; do
   if git diff --quiet "\$REG" -- "\$E/\$f"; then echo "\$f — как в регистрации" | tee -a "\$OUT/steps.txt"; else echo "\$f ИЗМЕНЁН после регистрации" | tee -a "\$OUT/steps.txt"; exit 1; fi
 done
