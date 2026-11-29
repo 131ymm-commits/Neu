@@ -24,10 +24,12 @@ if __name__ == '__main__':
     out = dict(_=f'доли исходов; оценка Монте-Карло, {REPS} повторов; разброс — из пилота; соревнований в тесте принято {n_test}', n_test=n_test, pilot={})
     for k in ('K1', 'K2', 'K3', 'K4'):
         vals = [V.MEASURES[k](r) for r in rows]; segs = [r['segment'] for r in rows]; ok = [i for i, x in enumerate(vals) if x is not None and x == x]      # K4 при p > 0,5 — None (совет 52)
-        vals = [vals[i] for i in ok]; segs = [segs[i] for i in ok]; m = float(np.mean(vals)); out['pilot'][k] = dict(n=len(vals), mean=round(m, 4), sd=round(float(np.std(vals, ddof=1)), 4))
+        vals = [vals[i] for i in ok]; segs = [segs[i] for i in ok]; m = float(np.mean(vals))
+        nt = n_test if len(vals) == len(rows) else int(round(n_test * len(vals) / len(rows)))      # K4: в тесте соревнований меньше — без p > 0,5 (совет 52)
+        out['pilot'][k] = dict(n=len(vals), mean=round(m, 4), sd=round(float(np.std(vals, ddof=1)), 4), n_test=nt)
         sc = [('эффекта нет', 0.0), ('наименьший интересный эффект', V.MARGIN[k]), ('как в пилоте', m), ('половина пилота', m / 2)]
         if k in ('K3', 'K4'): sc.append(('обратный знак, на величину границы', -V.MARGIN[k]))
-        for nm, t in sc: sid += 1; jobs.append((k, kinds[k], vals, segs, t, n_test, 500 + sid)); names[(k, round(t, 9))] = nm
+        for nm, t in sc: sid += 1; jobs.append((k, kinds[k], vals, segs, t, nt, 500 + sid)); names[(k, round(t, 9))] = nm
     with Pool(os.cpu_count() or 1) as p: res = p.map(job, jobs)      # считается на раннере GitHub Actions; у каждого задания своё зерно, исход от числа процессов не зависит
     for k, t, shares in res: out.setdefault(k, {})[names[(k, round(t, 9))]] = dict(target=round(t, 4), **shares)
     w = {}
