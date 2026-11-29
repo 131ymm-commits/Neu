@@ -23,10 +23,17 @@ CMP = json.load(open(os.path.join(H, 'kaggle_dry', 'compare.json'), encoding='ut
 def _e(x):
     m, e = f'{x:.1e}'.split('e'); return m.replace('.', ',') + '·10^' + str(int(e))
 dry_short = (f"все пять шагов — с кодом 0; вердикты и таблицы совпали с пилотом сессии побайтно; меры и пересчёт — по значениям: из {CMP['pilot_results.json']['values']} и {CMP['pilot_recheck.json']['values']} значений различаются {CMP['pilot_results.json']['float_diffs']} и {CMP['pilot_recheck.json']['float_diffs']} только в последних знаках — наибольшее относительное различие {_e(CMP['pilot_results.json']['max_rel_diff'])} и {_e(CMP['pilot_recheck.json']['max_rel_diff'])}; нечисловых различий {CMP['pilot_results.json']['non_float_diffs'] + CMP['pilot_recheck.json']['non_float_diffs']} (версии на площадке: numpy {DRY['versions']['numpy']}, pandas {DRY['versions']['pandas']}).") if CMP and DRY else 'ещё не сделан.'
-dry2 = (f"второй (`kaggle_dry2/`) — код после правок совета 52: шаги — с кодом {', '.join(str(s['code']) for s in DRY2['steps'])}; файлы пилота ниже взяты из него; против первого изменились только поля K4 и ярлыки правила по разделам — {CMP2['summary']}") if DRY2 and CMP2 else 'второй — ещё не сделан'
+dry2 = (f"Второй (`kaggle_dry2/`) — код после правок совета 52: шаги — с кодом {', '.join(str(s['code']) for s in DRY2['steps'])}; файлы пилота ниже взяты из него; против первого изменились только поля K4 и ярлыки правила по разделам — {CMP2['summary']}") if DRY2 and CMP2 else 'второй — ещё не сделан'
 dry = f"- сухие прогоны всей цепочки на пилоте на площадке. Первый (`kaggle_dry/`) — код до совета 52: {dry_short} {dry2}.\n"
 FROZEN = ['kg_extract.py', 'kg_analyze.py', 'kg_verdicts.py', 'kg_recheck.py', 'kg_tables.py', 'kaggle_kernel.py', 'kg_power.py', 'competitions_split.json', 'pilot_results.json', 'pilot_verdicts.json', 'kg_power.json']
 hashes = '; '.join(f'`{f}` {sha(f)}' for f in FROZEN)
+import re as _re, subprocess as _sp
+def _st(f):
+    o = _sp.run([sys.executable, os.path.join(H, f), 'selftest'], capture_output=True, text=True, cwd=H).stdout
+    m = _re.search(r'самопроверка: (\d+) из (\d+)', o); return f'{m.group(1)} из {m.group(2)}' if m else 'не прошла'
+ST_A, ST_V = _st('kg_analyze.py'), _st('kg_verdicts.py')
+_m = open(os.path.join(os.path.dirname(os.path.dirname(H)), 'gha_out', 'kaggle01_power3', 'machine.txt'), encoding='utf-8').read() if os.path.exists(os.path.join(os.path.dirname(os.path.dirname(H)), 'gha_out', 'kaggle01_power3', 'machine.txt')) else ''
+PWR_RUN = (_re.search(r'GITHUB_RUN_ID=(\d+)', _m).group(1) if 'GITHUB_RUN_ID=' in _m else '—')
 council = open(sys.argv[1], encoding='utf-8').read() if len(sys.argv) > 1 else '*(заполняется после заседания; до него документ — проект)*\n'
 lenses = '- три линзы — совет, заседание 52 (§11);' if len(sys.argv) > 1 else '- три линзы — совет: **ещё не пройдены, это проект**;'
 T = f'''# PREREG-KAGGLE-01 — насколько завышена подача, выбранная по открытой таблице лидеров Kaggle (29.11.2026)
@@ -37,8 +44,8 @@ T = f'''# PREREG-KAGGLE-01 — насколько завышена подача,
 - отбор соревнований и разбиение на пилот и тест — только по метаданным;
 - пилот — пятая часть соревнований ({cnt['main_pilot']} основных и {cnt['community_pilot']} из раздела Community); в тест не входит;
 - литература — строка в `docs/PRIORITY.md` от 29.11;
-- мощность — по разбросу пилота (`kg_power.py` → `kg_power.json`);
-- самопроверки: анализ — 18 из 18, вердикты — 13 из 13;
+- мощность — по разбросу пилота (`kg_power.py` → `kg_power.json`), после правок совета 52 — заданием GitHub Actions (`gha_out/kaggle01_power3/`, запуск {PWR_RUN});
+- самопроверки: анализ — {ST_A}, вердикты — {ST_V};
 - проба на площадке Kaggle (`kaggle_probe/log.json`): суммы трёх файлов Meta Kaggle совпали с копией 28.11; отбор соревнований совпал; пилот, пересчитанный на площадке, — {PR['pilot_values']} значений, расхождений {PR['pilot_diffs']} (python {PR['versions']['python']}, numpy {PR['versions']['numpy']}, pandas {PR['versions']['pandas']}; данные пилота уже были видены, тест не трогали);
 {dry}- пилот и мощность считались в сессии — до напоминания автора 29.11 о сторонних площадках (ERRORS № 238 этой ветки); выгрузка и анализ теста — на Kaggle (§10);
 {lenses}
@@ -102,7 +109,7 @@ T = f'''# PREREG-KAGGLE-01 — насколько завышена подача,
 | K4 | завышение сверх выбора по шуму: среднее K4 | выше нуля / не выше границы 0,05 / не решено | {mv(M, 'K4_fit_beyond_noise')} | не выше границы 0,85; не решено 0,12; выше нуля 0,03 |
 
 - **Наименьший интересный эффект** (закреплён до расчёта мощности): K1 — 0,05 в единицах шума; K2 — 0,02; K3 и K4 — граница 0,05.
-- **Мощность** (соревнований в тесте принято {PW['n_test']}; разброс — из пилота; вердикт выносит функция анализа, перестановка и бутстреп в расчёте мощности сокращены):
+- **Мощность** (соревнований в тесте принято {PW['n_test']}, у K4 — {PW['pilot']['K4']['n_test']}, без p > 0,5; разброс — из пилота; вердикт выносит функция анализа, перестановка и бутстреп в расчёте мощности сокращены):
   - K1: на наименьшем интересном эффекте — {n(pw('K1', SES, 'подтверждено'))}; как в пилоте — {n(pw('K1', PIL, 'подтверждено'))}; ложное «подтверждено» без эффекта — {n(pw('K1', NUL, 'подтверждено'))};
   - K2: {n(pw('K2', SES, 'подтверждено'))}; {n(pw('K2', PIL, 'подтверждено'))}; {n(pw('K2', NUL, 'подтверждено'))};
   - K3: без превышения — «около нуля» в {n(pw('K3', NUL, 'около нуля, меньше границы'))} случаев; при превышении 0,05 — «выше нуля» в {n(pw('K3', SES, 'выше нуля'))}; как в пилоте — «выше нуля» в {n(pw('K3', PIL, 'выше нуля'))};
