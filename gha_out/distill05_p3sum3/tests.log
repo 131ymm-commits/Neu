@@ -1,0 +1,413 @@
+star1 Р1:Falcon3-1B-Instruct | меньше | среднее -0.7986
+star1 Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.2129
+star1 Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.7931
+star1 Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.8054
+star1 Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.7987
+star1 Р1:SmolLM2-360M-Instruct | меньше | среднее -0.8035
+star1 Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.7969
+star1 Р2 | не решено | среднее 0.0
+star Р1:Falcon3-1B-Instruct | меньше | среднее -0.5972
+star Р1:OLMo-2-0425-1B-Instruct | больше | среднее 0.5742
+star Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.5862
+star Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.6108
+star Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.5973
+star Р1:SmolLM2-360M-Instruct | меньше | среднее -0.607
+star Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.5939
+star Р2 | больше | среднее 0.5865
+old1 Р1:Falcon3-1B-Instruct | меньше | среднее -0.7942
+old1 Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.2021
+old1 Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.7916
+old1 Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.8049
+old1 Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.7955
+old1 Р1:SmolLM2-360M-Instruct | меньше | среднее -0.7975
+old1 Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.795
+old1 Р2 | не решено | среднее 0.0
+old Р1:Falcon3-1B-Instruct | меньше | среднее -0.5883
+old Р1:OLMo-2-0425-1B-Instruct | больше | среднее 0.5958
+old Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.5831
+old Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.6097
+old Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.5911
+old Р1:SmolLM2-360M-Instruct | меньше | среднее -0.5949
+old Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.5899
+old Р2 | больше | среднее 0.5943
+all Р1:Falcon3-1B-Instruct | меньше | среднее -0.5883
+all Р1:OLMo-2-0425-1B-Instruct | больше | среднее 0.5958
+all Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.5831
+all Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.6097
+all Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.5911
+all Р1:SmolLM2-360M-Instruct | меньше | среднее -0.5949
+all Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.5899
+all Р2 | больше | среднее 0.5943
+✓ положительный контроль: у OLMo-заглушки ошибки в разряде сотен — Р1 OLMo «больше» — больше
+✓ отрицательный контроль: у шести голов ошибки в разряде десятков — Р1 «меньше» у всех шести — {'Falcon': 'меньше', 'OLMo-2': 'больше', 'Qwen2.': 'меньше', 'SmolLM': 'меньше', 'TinyLl': 'меньше'}
+✓ контраст: доля сотен у OLMo выше, чем у шести — Р2 «больше» — больше
+star1 Р1:Falcon3-1B-Instruct | меньше | среднее -0.7893
+star1 Р1:OLMo-2-0425-1B-Instruct | больше | среднее 0.5948
+star1 Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.8019
+star1 Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.7961
+star1 Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.8043
+star1 Р1:SmolLM2-360M-Instruct | меньше | среднее -0.8227
+star1 Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.7869
+star1 Р2 | больше | среднее 0.7974
+star Р1:Falcon3-1B-Instruct | меньше | среднее -0.5787
+star Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.2026
+star Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.6038
+star Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.5921
+star Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.6087
+star Р1:SmolLM2-360M-Instruct | меньше | среднее -0.6454
+star Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.5739
+star Р2 | меньше | среднее -0.1998
+old1 Р1:Falcon3-1B-Instruct | меньше | среднее -0.7989
+old1 Р1:OLMo-2-0425-1B-Instruct | больше | среднее 0.5986
+old1 Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.8097
+old1 Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.8051
+old1 Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.7975
+old1 Р1:SmolLM2-360M-Instruct | меньше | среднее -0.7991
+old1 Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.8015
+old1 Р2 | больше | среднее 0.7993
+old Р1:Falcon3-1B-Instruct | меньше | среднее -0.5979
+old Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.2007
+old Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.6195
+old Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.6103
+old Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.595
+old Р1:SmolLM2-360M-Instruct | меньше | среднее -0.5983
+old Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.603
+old Р2 | меньше | среднее -0.198
+all Р1:Falcon3-1B-Instruct | меньше | среднее -0.5979
+all Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.2007
+all Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.6195
+all Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.6103
+all Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.595
+all Р1:SmolLM2-360M-Instruct | меньше | среднее -0.5983
+all Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.603
+all Р2 | меньше | среднее -0.198
+✓ Δ1*: у OLMo-заглушки ошибки второго куска ±k (масштаб 1) — Р1 OLMo «больше», у шести (десятки) — «меньше», Р2 «больше» — {'Р1:Falcon3-1B-Instruct': 'меньше', 'Р1:OLMo-2-0425-1B-Instruct': 'больше', 'Р1:Qwen2.5-0.5B-Instruct': 'меньше', 'Р1:Qwen2.5-1.5B-Instruct': 'меньше', 'Р1:SmolLM2-1.7B-Instruct': 'меньше', 'Р1:SmolLM2-360M-Instruct': 'меньше', 'Р1:TinyLlama-1.1B-Chat-v1.0': 'меньше', 'Р2': 'больше'}
+star1 Р1:Falcon3-1B-Instruct | не решено | среднее 0.0093
+star1 Р1:OLMo-2-0425-1B-Instruct | не решено | среднее 0.0223
+star1 Р1:Qwen2.5-0.5B-Instruct | не решено | среднее -0.0513
+star1 Р1:Qwen2.5-1.5B-Instruct | не решено | среднее 0.0203
+star1 Р1:SmolLM2-1.7B-Instruct | не решено | среднее -0.0094
+star1 Р1:SmolLM2-360M-Instruct | не решено | среднее -0.0049
+star1 Р1:TinyLlama-1.1B-Chat-v1.0 | не решено | среднее 0.0209
+star1 Р2 | не решено | среднее 0.0124
+star Р1:Falcon3-1B-Instruct | меньше | среднее -0.4954
+star Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.4889
+star Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.5257
+star Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.4899
+star Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.5047
+star Р1:SmolLM2-360M-Instruct | меньше | среднее -0.5024
+star Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.4895
+star Р2 | не решено | среднее 0.0
+old1 Р1:Falcon3-1B-Instruct | не решено | среднее 0.0104
+old1 Р1:OLMo-2-0425-1B-Instruct | не решено | среднее 0.0063
+old1 Р1:Qwen2.5-0.5B-Instruct | не решено | среднее -0.0135
+old1 Р1:Qwen2.5-1.5B-Instruct | не решено | среднее 0.0047
+old1 Р1:SmolLM2-1.7B-Instruct | не решено | среднее 0.0107
+old1 Р1:SmolLM2-360M-Instruct | не решено | среднее 0.0144
+old1 Р1:TinyLlama-1.1B-Chat-v1.0 | не решено | среднее -0.0107
+old1 Р2 | не решено | среднее 0.0018
+old Р1:Falcon3-1B-Instruct | меньше | среднее -0.4948
+old Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.4968
+old Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.5068
+old Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.4977
+old Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.4946
+old Р1:SmolLM2-360M-Instruct | меньше | среднее -0.4928
+old Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.5053
+old Р2 | не решено | среднее 0.0
+all Р1:Falcon3-1B-Instruct | меньше | среднее -0.4948
+all Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.4968
+all Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.5068
+all Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.4977
+all Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.4946
+all Р1:SmolLM2-360M-Instruct | меньше | среднее -0.4928
+all Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.5053
+all Р2 | не решено | среднее 0.0
+✓ Δ1*, нуль: единицы и десятки поровну у всех — Р1 «не решено» у всех семи, Р2 «не решено» — {'Р1:Falcon3-1B-Instruct': 'не решено', 'Р1:OLMo-2-0425-1B-Instruct': 'не решено', 'Р1:Qwen2.5-0.5B-Instruct': 'не решено', 'Р1:Qwen2.5-1.5B-Instruct': 'не решено', 'Р1:SmolLM2-1.7B-Instruct': 'не решено', 'Р1:SmolLM2-360M-Instruct': 'не решено', 'Р1:TinyLlama-1.1B-Chat-v1.0': 'не решено', 'Р2': 'не решено'}
+star1 Р1:Falcon3-1B-Instruct | меньше | среднее -0.5225
+star1 Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.4919
+star1 Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.4817
+star1 Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.4854
+star1 Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.5077
+star1 Р1:SmolLM2-360M-Instruct | меньше | среднее -0.4872
+star1 Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.496
+star1 Р2 | не решено | среднее 0.0
+star Р1:Falcon3-1B-Instruct | не решено | среднее -0.0451
+star Р1:OLMo-2-0425-1B-Instruct | не решено | среднее 0.0162
+star Р1:Qwen2.5-0.5B-Instruct | не решено | среднее 0.0365
+star Р1:Qwen2.5-1.5B-Instruct | не решено | среднее 0.0293
+star Р1:SmolLM2-1.7B-Instruct | не решено | среднее -0.0155
+star Р1:SmolLM2-360M-Instruct | не решено | среднее 0.0256
+star Р1:TinyLlama-1.1B-Chat-v1.0 | не решено | среднее 0.0079
+star Р2 | не решено | среднее 0.0049
+old1 Р1:Falcon3-1B-Instruct | меньше | среднее -0.5116
+old1 Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.4991
+old1 Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.4945
+old1 Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.4965
+old1 Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.5014
+old1 Р1:SmolLM2-360M-Instruct | меньше | среднее -0.4979
+old1 Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.4979
+old1 Р2 | не решено | среднее 0.0
+old Р1:Falcon3-1B-Instruct | не решено | среднее -0.0233
+old Р1:OLMo-2-0425-1B-Instruct | не решено | среднее 0.0018
+old Р1:Qwen2.5-0.5B-Instruct | не решено | среднее 0.0109
+old Р1:Qwen2.5-1.5B-Instruct | не решено | среднее 0.0069
+old Р1:SmolLM2-1.7B-Instruct | не решено | среднее -0.0027
+old Р1:SmolLM2-360M-Instruct | не решено | среднее 0.0042
+old Р1:TinyLlama-1.1B-Chat-v1.0 | не решено | среднее 0.0041
+old Р2 | не решено | среднее 0.0009
+all Р1:Falcon3-1B-Instruct | не решено | среднее -0.0233
+all Р1:OLMo-2-0425-1B-Instruct | не решено | среднее 0.0018
+all Р1:Qwen2.5-0.5B-Instruct | не решено | среднее 0.0109
+all Р1:Qwen2.5-1.5B-Instruct | не решено | среднее 0.0069
+all Р1:SmolLM2-1.7B-Instruct | не решено | среднее -0.0027
+all Р1:SmolLM2-360M-Instruct | не решено | среднее 0.0042
+all Р1:TinyLlama-1.1B-Chat-v1.0 | не решено | среднее 0.0041
+all Р2 | не решено | среднее 0.0009
+✓ нуль: сотни и десятки поровну у всех — Р1 «не решено» у всех семи, Р2 «не решено» — {'Р1:Falcon3-1B-Instruct': 'не решено', 'Р1:OLMo-2-0425-1B-Instruct': 'не решено', 'Р1:Qwen2.5-0.5B-Instruct': 'не решено', 'Р1:Qwen2.5-1.5B-Instruct': 'не решено', 'Р1:SmolLM2-1.7B-Instruct': 'не решено', 'Р1:SmolLM2-360M-Instruct': 'не решено', 'Р1:TinyLlama-1.1B-Chat-v1.0': 'не решено', 'Р2': 'не решено'}
+star1 Р1:Falcon3-1B-Instruct | меньше | среднее -0.802
+star1 Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.7962
+star1 Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.7806
+star1 Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.7914
+star1 Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.802
+star1 Р1:SmolLM2-360M-Instruct | меньше | среднее -0.8158
+star1 Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.8096
+star1 Р2 | не решено | среднее 0.0
+star Р1:Falcon3-1B-Instruct | меньше | среднее -0.6041
+star Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.5925
+star Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.5613
+star Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.5828
+star Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.604
+star Р1:SmolLM2-360M-Instruct | меньше | среднее -0.6317
+star Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.6191
+star Р2 | не решено | среднее 0.004
+old1 Р1:Falcon3-1B-Instruct | меньше | среднее -0.7999
+old1 Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.7961
+old1 Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.7986
+old1 Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.7986
+old1 Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.8045
+old1 Р1:SmolLM2-360M-Instruct | меньше | среднее -0.8086
+old1 Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.7951
+old1 Р2 | не решено | среднее 0.0
+old Р1:Falcon3-1B-Instruct | меньше | среднее -0.5999
+old Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.5921
+old Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.5973
+old Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.5973
+old Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.6091
+old Р1:SmolLM2-360M-Instruct | меньше | среднее -0.6173
+old Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.5903
+old Р2 | не решено | среднее 0.0049
+all Р1:Falcon3-1B-Instruct | меньше | среднее -0.5999
+all Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.5921
+all Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.5973
+all Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.5973
+all Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.6091
+all Р1:SmolLM2-360M-Instruct | меньше | среднее -0.6173
+all Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.5903
+all Р2 | не решено | среднее 0.0049
+✓ OLMo как все (десятки) — Р1 OLMo «меньше», Р2 «не решено» — меньше, не решено
+star1 Р1:Falcon3-1B-Instruct | меньше | среднее -0.7988
+star1 Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.4111
+star1 Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.8074
+star1 Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.8092
+star1 Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.7932
+star1 Р1:SmolLM2-360M-Instruct | меньше | среднее -0.7935
+star1 Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.8073
+star1 Р2 | не решено | среднее 0.0
+star Р1:Falcon3-1B-Instruct | меньше | среднее -0.5977
+star Р1:OLMo-2-0425-1B-Instruct | больше | среднее 0.1778
+star Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.6147
+star Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.6185
+star Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.5864
+star Р1:SmolLM2-360M-Instruct | меньше | среднее -0.5869
+star Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.6145
+star Р2 | больше | среднее 0.3905
+old1 Р1:Falcon3-1B-Instruct | меньше | среднее -0.8011
+old1 Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.6046
+old1 Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.7979
+old1 Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.805
+old1 Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.7961
+old1 Р1:SmolLM2-360M-Instruct | меньше | среднее -0.7949
+old1 Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.8078
+old1 Р2 | не решено | среднее 0.0
+old Р1:Falcon3-1B-Instruct | меньше | среднее -0.6021
+old Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.2092
+old Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.5957
+old Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.61
+old Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.5922
+old Р1:SmolLM2-360M-Instruct | меньше | среднее -0.5899
+old Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.6157
+old Р2 | больше | среднее 0.1959
+all Р1:Falcon3-1B-Instruct | меньше | среднее -0.6021
+all Р1:OLMo-2-0425-1B-Instruct | больше | среднее 0.1937
+all Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.5957
+all Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.61
+all Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.5922
+all Р1:SmolLM2-360M-Instruct | меньше | среднее -0.5899
+all Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.6157
+all Р2 | больше | среднее 0.3973
+✓ заглушка 60 % −100 / 40 % десятков: прежняя Δ OLMo «меньше», Δ* на слое «больше» — Δ: меньше; Δ*: больше
+star1 Р1:Falcon3-1B-Instruct | меньше | среднее -0.8159
+star1 Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.693
+star1 Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.816
+star1 Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.8168
+star1 Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.8035
+star1 Р1:SmolLM2-360M-Instruct | меньше | среднее -0.8023
+star1 Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.7991
+star1 Р2 | не решено | среднее 0.0
+star Р1:Falcon3-1B-Instruct | меньше | среднее -0.6319
+star Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.3861
+star Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.6321
+star Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.6336
+star Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.6069
+star Р1:SmolLM2-360M-Instruct | меньше | среднее -0.6047
+star Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.5983
+star Р2 | больше | среднее 0.1159
+old1 Р1:Falcon3-1B-Instruct | меньше | среднее -0.8051
+old1 Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.5605
+old1 Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.8036
+old1 Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.801
+old1 Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.8025
+old1 Р1:SmolLM2-360M-Instruct | меньше | среднее -0.8019
+old1 Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.8023
+old1 Р2 | не решено | среднее 0.0
+old Р1:Falcon3-1B-Instruct | меньше | среднее -0.6102
+old Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.1209
+old Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.6072
+old Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.602
+old Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.6049
+old Р1:SmolLM2-360M-Instruct | меньше | среднее -0.6038
+old Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.6046
+old Р2 | больше | среднее 0.2423
+all Р1:Falcon3-1B-Instruct | меньше | среднее -0.6102
+all Р1:OLMo-2-0425-1B-Instruct | меньше | среднее -0.3968
+all Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.6072
+all Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.602
+all Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.6049
+all Р1:SmolLM2-360M-Instruct | меньше | среднее -0.6038
+all Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.6046
+all Р2 | больше | среднее 0.1043
+✓ направление смещения прежней Δ зависит от смеси: при 60 % −100 — вниз от Δ*, при 70 % −10 / 30 % сотен — вверх (ERRORS № 246) — 60/40: Δ -0.209, Δ* +0.178; 70/30: Δ -0.121, Δ* -0.386
+star1 Р1:Falcon3-1B-Instruct | меньше | среднее -0.8131
+star1 Р1:OLMo-2-0425-1B-Instruct | не решено | среднее 0.0
+star1 Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.8019
+star1 Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.8107
+star1 Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.7989
+star1 Р1:SmolLM2-360M-Instruct | меньше | среднее -0.8086
+star1 Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.7955
+star1 Р2 | не решено | среднее 0.0
+star Р1:Falcon3-1B-Instruct | меньше | среднее -0.6261
+star Р1:OLMo-2-0425-1B-Instruct | больше | среднее 1.0
+star Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.6038
+star Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.6213
+star Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.5978
+star Р1:SmolLM2-360M-Instruct | меньше | среднее -0.6172
+star Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.591
+star Р2 | больше | среднее 0.8048
+old1 Р1:Falcon3-1B-Instruct | меньше | среднее -0.8109
+old1 Р1:OLMo-2-0425-1B-Instruct | не решено | среднее 0.0
+old1 Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.7968
+old1 Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.8017
+old1 Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.8007
+old1 Р1:SmolLM2-360M-Instruct | меньше | среднее -0.8026
+old1 Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.7997
+old1 Р2 | не решено | среднее 0.0
+old Р1:Falcon3-1B-Instruct | меньше | среднее -0.6218
+old Р1:OLMo-2-0425-1B-Instruct | больше | среднее 1.0
+old Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.5936
+old Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.6034
+old Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.6014
+old Р1:SmolLM2-360M-Instruct | меньше | среднее -0.6052
+old Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.5995
+old Р2 | больше | среднее 0.8021
+all Р1:Falcon3-1B-Instruct | меньше | среднее -0.6218
+all Р1:OLMo-2-0425-1B-Instruct | больше | среднее 1.0
+all Р1:Qwen2.5-0.5B-Instruct | меньше | среднее -0.5936
+all Р1:Qwen2.5-1.5B-Instruct | меньше | среднее -0.6034
+all Р1:SmolLM2-1.7B-Instruct | меньше | среднее -0.6014
+all Р1:SmolLM2-360M-Instruct | меньше | среднее -0.6052
+all Р1:TinyLlama-1.1B-Chat-v1.0 | меньше | среднее -0.5995
+all Р2 | больше | среднее 0.8021
+✓ заглушка «все ошибки OLMo = −100»: в потерю переноса уходят ровно ошибки задач с переносом в сотни — доля в потерю переноса 0.548
+ℹ заглушка «все ошибки OLMo = −100»: прежняя Δ — больше (среднее +1.000); Δ* на слое — больше (среднее +1.000)
+✓ зёрна бутстрепа: у каждой среды теста и каждого варианта свой поток (ERRORS № 239) — 120 из 120
+✓ мощность: большой эффект — решающая ≈ 1; нулевой — малая — 1.0000, 0.0000
+✓ замок: без констант PREREG тест не идёт (настоящий spec, ловится только AssertionError)
+✓ замок: неполный словарь правил (только Р2) не проходит
+✓ сборка теста: семь голов без ошибок — дальше; голова со сбоем — СТОП (мутант)
+✓ замок значений (сам замок consts_bad): константы равны expect_d5.json; мутанты — OLMo переключён, другой состав контраста — не проходят — константы: записаны
+✓ test7: 24 среды по 1100 задач, имена = scales_d5.TEST_ENVS, X не из прежних фаз, a вне прежних диапазонов, все суммы пятизначные — ['T_X119_p3', 'T_X129_p3', 'T_X149_p3', 'T_X159_p3', 'T_X179_p3', 'T_X189_p3', 'T_X199_p3', 'T_X209_p3', 'T_X219_p3', 'T_X229_p3', 'T_X239_p3', 'T_X249_p3', 'T_X259_p3', 'T_X269_p3', 'T_X279_p3', 'T_X289_p3', 'T_X299_p3', 'T_X309_p3', 'T_X319_p3', 'T_X329_p3', 'T_X339_p3', 'T_X349_p3', 'T_X359_p3', 'T_X369_p3']
+✓ pilot7 (пилот 3): 10 сред по 1100 задач, X не из прежних фаз и не из теста, a вне их диапазонов, все суммы пятизначные — ['T_X379_p3', 'T_X389_p3', 'T_X399_p3', 'T_X409_p3', 'T_X419_p3', 'T_X429_p3', 'T_X439_p3', 'T_X449_p3', 'T_X459_p3', 'T_X469_p3']
+star1 Р1:Falcon3-1B-Instruct {'mu': -0.8178, 'tau': 0.0, 's': 0.0428, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star1 Р1:OLMo-2-0425-1B-Instruct {'mu': -0.8068, 'tau': 0.0093, 's': 0.045, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star1 Р1:Qwen2.5-0.5B-Instruct {'mu': -0.8073, 'tau': 0.0, 's': 0.0442, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star1 Р1:Qwen2.5-1.5B-Instruct {'mu': -0.7862, 'tau': 0.0, 's': 0.0461, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star1 Р1:SmolLM2-1.7B-Instruct {'mu': -0.8003, 'tau': 0.0, 's': 0.0455, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star1 Р1:SmolLM2-360M-Instruct {'mu': -0.7906, 'tau': 0.0, 's': 0.0441, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star1 Р1:TinyLlama-1.1B-Chat-v1.0 {'mu': -0.7886, 'tau': 0.0276, 's': 0.045, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+/home/runner/work/Neu/Neu/experiments/2026-11-25_DISTILL-05/scales_d5.py:151: RuntimeWarning: invalid value encountered in divide
+  tt = mean / (sd / np.sqrt(m))
+star1 Р2 {'mu': 0.0, 'tau': 0.0, 's': 0.0, 'n_envs': 10, 'more': 0.0, 'less': 0.0, 'decisive': 0.0}
+star Р1:Falcon3-1B-Instruct {'mu': -0.6355, 'tau': 0.0, 's': 0.0857, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star Р1:OLMo-2-0425-1B-Instruct {'mu': -0.6135, 'tau': 0.0271, 's': 0.0878, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star Р1:Qwen2.5-0.5B-Instruct {'mu': -0.6146, 'tau': 0.0, 's': 0.0874, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star Р1:Qwen2.5-1.5B-Instruct {'mu': -0.5723, 'tau': 0.0, 's': 0.0907, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star Р1:SmolLM2-1.7B-Instruct {'mu': -0.6005, 'tau': 0.0, 's': 0.0877, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star Р1:SmolLM2-360M-Instruct {'mu': -0.5811, 'tau': 0.0, 's': 0.09, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star Р1:TinyLlama-1.1B-Chat-v1.0 {'mu': -0.5772, 'tau': 0.0511, 's': 0.0924, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star Р2 {'mu': -0.0083, 'tau': 0.018, 's': 0.0481, 'n_envs': 10, 'more': 0.0001, 'less': 0.0145, 'decisive': 0.0147}
+old1 Р1:Falcon3-1B-Instruct {'mu': -0.808, 'tau': 0.0, 's': 0.0234, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old1 Р1:OLMo-2-0425-1B-Instruct {'mu': -0.8018, 'tau': 0.0, 's': 0.0226, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old1 Р1:Qwen2.5-0.5B-Instruct {'mu': -0.81, 'tau': 0.0079, 's': 0.0223, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old1 Р1:Qwen2.5-1.5B-Instruct {'mu': -0.7941, 'tau': 0.0, 's': 0.0233, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old1 Р1:SmolLM2-1.7B-Instruct {'mu': -0.8, 'tau': 0.0, 's': 0.0232, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old1 Р1:SmolLM2-360M-Instruct {'mu': -0.8067, 'tau': 0.0, 's': 0.0227, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old1 Р1:TinyLlama-1.1B-Chat-v1.0 {'mu': -0.7906, 'tau': 0.0, 's': 0.024, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old1 Р2 {'mu': 0.0, 'tau': 0.0, 's': 0.0, 'n_envs': 10, 'more': 0.0, 'less': 0.0, 'decisive': 0.0}
+old Р1:Falcon3-1B-Instruct {'mu': -0.616, 'tau': 0.0, 's': 0.0453, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old Р1:OLMo-2-0425-1B-Instruct {'mu': -0.6036, 'tau': 0.0, 's': 0.047, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old Р1:Qwen2.5-0.5B-Instruct {'mu': -0.6201, 'tau': 0.0171, 's': 0.0442, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old Р1:Qwen2.5-1.5B-Instruct {'mu': -0.5882, 'tau': 0.0, 's': 0.0466, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old Р1:SmolLM2-1.7B-Instruct {'mu': -0.5999, 'tau': 0.0, 's': 0.0462, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old Р1:SmolLM2-360M-Instruct {'mu': -0.6134, 'tau': 0.0, 's': 0.0457, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old Р1:TinyLlama-1.1B-Chat-v1.0 {'mu': -0.5812, 'tau': 0.0, 's': 0.0483, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old Р2 {'mu': -0.0002, 'tau': 0.0, 's': 0.0255, 'n_envs': 10, 'more': 0.0013, 'less': 0.0016, 'decisive': 0.0029}
+/home/runner/work/Neu/Neu/experiments/2026-11-25_DISTILL-05/prereg_numbers_d5.py:67: RuntimeWarning: invalid value encountered in divide
+  tt = mean / (sd / math.sqrt(m))
+/home/runner/work/Neu/Neu/experiments/2026-11-25_DISTILL-05/prereg_numbers_d5.py:67: RuntimeWarning: divide by zero encountered in divide
+  tt = mean / (sd / math.sqrt(m))
+star1 Р1:Falcon3-1B-Instruct {'mu': -0.8178, 'tau': 0.0, 's': 0.0428, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star1 Р1:OLMo-2-0425-1B-Instruct {'mu': -0.8068, 'tau': 0.0093, 's': 0.045, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star1 Р1:Qwen2.5-0.5B-Instruct {'mu': -0.8073, 'tau': 0.0, 's': 0.0442, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star1 Р1:Qwen2.5-1.5B-Instruct {'mu': -0.7862, 'tau': 0.0, 's': 0.0461, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star1 Р1:SmolLM2-1.7B-Instruct {'mu': -0.8003, 'tau': 0.0, 's': 0.0455, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star1 Р1:SmolLM2-360M-Instruct {'mu': -0.7906, 'tau': 0.0, 's': 0.0441, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star1 Р1:TinyLlama-1.1B-Chat-v1.0 {'mu': -0.7886, 'tau': 0.0276, 's': 0.045, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star1 Р2 {'mu': 0.0, 'tau': 0.0, 's': 0.0, 'n_envs': 10, 'more': 0.0, 'less': 0.0, 'decisive': 0.0}
+star Р1:Falcon3-1B-Instruct {'mu': -0.6355, 'tau': 0.0, 's': 0.0857, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star Р1:OLMo-2-0425-1B-Instruct {'mu': -0.6135, 'tau': 0.0271, 's': 0.0878, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star Р1:Qwen2.5-0.5B-Instruct {'mu': -0.6146, 'tau': 0.0, 's': 0.0874, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star Р1:Qwen2.5-1.5B-Instruct {'mu': -0.5723, 'tau': 0.0, 's': 0.0907, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star Р1:SmolLM2-1.7B-Instruct {'mu': -0.6005, 'tau': 0.0, 's': 0.0877, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star Р1:SmolLM2-360M-Instruct {'mu': -0.5811, 'tau': 0.0, 's': 0.09, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star Р1:TinyLlama-1.1B-Chat-v1.0 {'mu': -0.5772, 'tau': 0.0511, 's': 0.0924, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+star Р2 {'mu': -0.0083, 'tau': 0.018, 's': 0.0481, 'n_envs': 10, 'more': 0.0001, 'less': 0.0145, 'decisive': 0.0147}
+old1 Р1:Falcon3-1B-Instruct {'mu': -0.808, 'tau': 0.0, 's': 0.0234, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old1 Р1:OLMo-2-0425-1B-Instruct {'mu': -0.8018, 'tau': 0.0, 's': 0.0226, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old1 Р1:Qwen2.5-0.5B-Instruct {'mu': -0.81, 'tau': 0.0079, 's': 0.0223, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old1 Р1:Qwen2.5-1.5B-Instruct {'mu': -0.7941, 'tau': 0.0, 's': 0.0233, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old1 Р1:SmolLM2-1.7B-Instruct {'mu': -0.8, 'tau': 0.0, 's': 0.0232, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old1 Р1:SmolLM2-360M-Instruct {'mu': -0.8067, 'tau': 0.0, 's': 0.0227, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old1 Р1:TinyLlama-1.1B-Chat-v1.0 {'mu': -0.7906, 'tau': 0.0, 's': 0.024, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old1 Р2 {'mu': 0.0, 'tau': 0.0, 's': 0.0, 'n_envs': 10, 'more': 0.0, 'less': 0.0, 'decisive': 0.0}
+old Р1:Falcon3-1B-Instruct {'mu': -0.616, 'tau': 0.0, 's': 0.0453, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old Р1:OLMo-2-0425-1B-Instruct {'mu': -0.6036, 'tau': 0.0, 's': 0.047, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old Р1:Qwen2.5-0.5B-Instruct {'mu': -0.6201, 'tau': 0.0171, 's': 0.0442, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old Р1:Qwen2.5-1.5B-Instruct {'mu': -0.5882, 'tau': 0.0, 's': 0.0466, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old Р1:SmolLM2-1.7B-Instruct {'mu': -0.5999, 'tau': 0.0, 's': 0.0462, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old Р1:SmolLM2-360M-Instruct {'mu': -0.6134, 'tau': 0.0, 's': 0.0457, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old Р1:TinyLlama-1.1B-Chat-v1.0 {'mu': -0.5812, 'tau': 0.0, 's': 0.0483, 'n_envs': 10, 'more': 0.0, 'less': 1.0, 'decisive': 1.0}
+old Р2 {'mu': -0.0002, 'tau': 0.0, 's': 0.0255, 'n_envs': 10, 'more': 0.0013, 'less': 0.0016, 'decisive': 0.0029}
+✓ сухой прогон, второй проход: состав контраста из первого прохода, контраст посчитан с ним — ['Falcon3-1B-Instruct', 'Qwen2.5-0.5B-Instruct', 'Qwen2.5-1.5B-Instruct', 'SmolLM2-1.7B-Instruct', 'SmolLM2-360M-Instruct', 'TinyLlama-1.1B-Chat-v1.0']
+✓ сухой прогон разбора пилота 3 на заглушке: 32 правила (8 × 4 меры) посчитаны, Р1 OLMo по Δ1* оценено, без констант замок не проходит — код 1, правил 32
+✓ сборка из командной строки возвращает код 0 (урок ERRORS № 233) — код 0
+провалов: 0 []
