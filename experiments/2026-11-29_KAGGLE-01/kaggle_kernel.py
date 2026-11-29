@@ -1,11 +1,15 @@
 """KAGGLE-01: сборка одного файла-скрипта для ноутбука Kaggle (код опыта вкладывается целиком, с суммами sha256).
   python3 kaggle_kernel.py probe <выход.py>  — проба площадки: версии, машина, суммы файлов Meta Kaggle, сверка отбора соревнований
                                               с competitions_split.json и пересчёт пилота со сверкой с pilot_results.json (данные пилота уже видены)
-  python3 kaggle_kernel.py test <выход.py>   — только после регистрации PREREG-KAGGLE-01: извлечение и анализ теста
+  python3 kaggle_kernel.py chain pilot <выход.py>          — сухой прогон всей цепочки на пилоте (выгрузка → меры → вердикты → пересчёт → таблицы)
+                                                            со сверкой с файлами пилота сессии
+  python3 kaggle_kernel.py chain test <выход.py> <коммит>   — тест; только если <коммит> регистрации есть на origin и PREREG в нём совпадает с рабочим
+  Перед выгрузкой ноутбук сверяет суммы трёх файлов Meta Kaggle с competitions_split.json («files») и при расхождении останавливается.
 Набор данных подключается к ноутбуку: tools/kaggle_run.py push <выход.py> --slug ... --dataset kaggle/meta-kaggle"""
 import base64, hashlib, json, os, sys
 H = os.path.dirname(os.path.abspath(__file__))
-CODE = ['kg_extract.py', 'kg_analyze.py', 'kg_verdicts.py', 'kg_recheck.py', 'kg_tables.py', 'competitions_split.json']
+CODE = ['kg_extract.py', 'kg_analyze.py', 'kg_verdicts.py', 'kg_recheck.py', 'kg_tables.py', 'competitions_split.json', 'pilot_verdicts.json']
+REFS = ['pilot_results.json', 'pilot_verdicts.json', 'pilot_recheck.json', 'pilot_tables.md']
 RUNNER = r'''
 import base64, hashlib, json, os, platform, subprocess, sys, time
 W = '/kaggle/working'; C = os.path.join(W, 'code'); os.makedirs(C, exist_ok=True); OUT = os.path.join(W, 'out'); os.makedirs(OUT, exist_ok=True)
@@ -67,16 +71,47 @@ for k in sorted(set(a) | set(b)):
 log['pilot_values'] = len(a); log['pilot_diffs'] = len(diff); log['pilot_diff_examples'] = [list(map(str, d)) for d in diff[:15]]
 os.remove(os.path.join(D, 'extract_pilot.pkl'))
 '''
+CHAIN = r'''
+reg = json.load(open(os.path.join(C, 'competitions_split.json')))['files']
+log['data_same_as_registered'] = all(log['files'][f]['sha16'] == reg[f] for f in reg)
+if not log['data_same_as_registered']:
+    log['stop'] = 'суммы файлов Meta Kaggle не совпали с регистрацией — выгрузки нет'
+else:
+    sp = SPLIT; pk = os.path.join(D, f'extract_{sp}.pkl'); r = os.path.join(OUT, f'{sp}_results.json'); v = os.path.join(OUT, f'{sp}_verdicts.json')
+    if run(['kg_extract.py', D, sp], 'extract') == 0 and run(['kg_analyze.py', pk, r], 'analyze') == 0:
+        run(['kg_verdicts.py', r, v], 'verdicts')
+        run(['kg_recheck.py', pk, r, os.path.join(OUT, f'{sp}_recheck.json')], 'recheck')
+        run(['kg_tables.py', v, os.path.join(C, 'pilot_verdicts.json'), os.path.join(OUT, f'{sp}_tables.md')], 'tables')
+    if os.path.exists(pk): os.remove(pk)
+    if sp == 'pilot':
+        same = {}
+        for name, ref in REFS.items():
+            got = os.path.join(OUT, name)
+            same[name] = os.path.exists(got) and hashlib.sha256(open(got, 'rb').read()).hexdigest() == hashlib.sha256(base64.b64decode(ref)).hexdigest()
+        log['dry_run_same_bytes'] = same
+'''
 END = r'''
 log['end'] = time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())
 json.dump(log, open(os.path.join(OUT, 'log.json'), 'w'), ensure_ascii=False, indent=1); print(json.dumps(log, ensure_ascii=False)[:3000])
 '''
+def registered(commit):
+    import subprocess
+    g = lambda *a: subprocess.run(['git', *a], cwd=H, capture_output=True, text=True)
+    on_origin = g('branch', '-r', '--contains', commit).stdout.strip() != ''
+    same = g('show', f'{commit}:experiments/2026-11-29_KAGGLE-01/PREREG-KAGGLE-01.md').stdout == open(os.path.join(H, 'PREREG-KAGGLE-01.md'), encoding='utf-8').read()
+    return on_origin and same
+
 if __name__ == '__main__':
-    mode, out = sys.argv[1], sys.argv[2]; assert mode in ('probe',), 'режим test — только после регистрации PREREG-KAGGLE-01'
-    files = {}
+    mode = sys.argv[1]; files = {}
     for f in CODE:
         data = open(os.path.join(H, f), 'rb').read(); files[f] = (hashlib.sha256(data).hexdigest(), base64.b64encode(data).decode())
-    ref = base64.b64encode(open(os.path.join(H, 'pilot_results.json'), 'rb').read()).decode()
-    src = f'MODE = {mode!r}\nFILES = {json.dumps(files)}\nREF = {ref!r}\n' + RUNNER + PROBE + END
+    if mode == 'probe':
+        out = sys.argv[2]; ref = base64.b64encode(open(os.path.join(H, 'pilot_results.json'), 'rb').read()).decode()
+        src = f'MODE = {mode!r}\nFILES = {json.dumps(files)}\nREF = {ref!r}\n' + RUNNER + PROBE + END
+    else:
+        assert mode == 'chain'; split, out = sys.argv[2], sys.argv[3]; assert split in ('pilot', 'test')
+        if split == 'test': assert len(sys.argv) > 4 and registered(sys.argv[4]), 'тест — только после регистрации: коммит PREREG на origin и тот же текст PREREG'
+        refs = {f: base64.b64encode(open(os.path.join(H, f), 'rb').read()).decode() for f in REFS} if split == 'pilot' else {}
+        src = f'MODE = {mode!r}\nSPLIT = {split!r}\nFILES = {json.dumps(files)}\nREFS = {json.dumps(refs)}\n' + RUNNER + CHAIN + END
     open(out, 'w', encoding='utf-8').write(src)
     print(out, len(src), 'знаков;', {f: v[0][:12] for f, v in files.items()})
