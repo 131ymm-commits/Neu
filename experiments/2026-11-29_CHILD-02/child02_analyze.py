@@ -107,6 +107,25 @@ def room_blocks(R):
     return out
 
 
+def verdict_inputs(R):
+    """Пары (задача, сид) и значения пяти проверок с вердиктом — один источник для анализа, мощности и проверки на выброс."""
+    return {'R1': A.neg_slope(R, 'W_ind', T5), 'H1': A.diff(R, 'T_ind', 'ALT_50', 'PAUSE_50', T6), 'H2': A.diff(R, 'W_ind', 'PAUSE_50', 'ALT_50', T5),
+            'H3': A.neg_slope(R, 'W_ind', T5, D_PAUSE), 'H4': slope_diff(R, 'W_ind', T5)}
+
+
+def one_outlier(keys, vals, eq=None, up=None):
+    """Устойчивость к одному выбросу (PREPROMPT §5), описательно, вердикт не меняет: медиана средних по сидам и та же проверка без сида
+    с наибольшим |средним|. Перестановка знаков сама ложного «подтверждено» от одного выброса не даёт (он задаёт знак суммы, p около 1/2),
+    но может скрыть настоящий эффект — это и показывает проверка без него."""
+    seeds, m = S.seed_means(keys, vals)
+    if len(m) < 9: return dict(median_of_seed_means=round(float(np.median(m)), 5) if len(m) else None)
+    drop = seeds[int(np.argmax(np.abs(m)))]
+    k2 = [k for k in keys if k[1] != drop]; v2 = [v for k, v in zip(keys, vals) if k[1] != drop]
+    d = three_way(k2, v2, up=up, eq=eq) if eq is not None else A.test_dir(k2, v2)
+    return dict(median_of_seed_means=round(float(np.median(m)), 5), dropped_seed=drop, dropped_seed_mean=round(float(m[int(np.argmax(np.abs(m)))]), 5),
+                without_one=dict(mean=d.get('mean'), p_predicted=d.get('p_predicted'), p_opposite=d.get('p_opposite'), verdict=d.get('verdict')))
+
+
 def cell_means(R, name):
     out = {}
     for a in ARMS:
@@ -118,11 +137,14 @@ def cell_means(R, name):
 def analyze(R):
     out = dict(alpha_side=S.ALPHA_SIDE, late=A.LATE, eq_margin=EQ, eq_margin_truth=EQ_T, runs=len(R), seeds=sorted({k[2] for k in R}))
     # ── проверки с вердиктом: R1 (третий раз P1a CHILD-01 / R1 CHILD-01R — те же дозы и задачи) и H1–H4 ──
-    out['R1_alt_dose_slope_with_RND'] = A.test_dir(*A.neg_slope(R, 'W_ind', T5))
-    out['H1_truth_ALT50_minus_PAUSE50'] = three_way(*A.diff(R, 'T_ind', 'ALT_50', 'PAUSE_50', T6), up='подтверждено', eq=EQ_T)
-    out['H2_purge_PAUSE50_minus_ALT50'] = three_way(*A.diff(R, 'W_ind', 'PAUSE_50', 'ALT_50', T5), up='экзамен чистит')
-    out['H3_pause_dose_slope'] = A.test_dir(*A.neg_slope(R, 'W_ind', T5, D_PAUSE))
-    out['H4_exam_slope_minus_pause_slope'] = A.test_dir(*slope_diff(R, 'W_ind', T5))
+    V = verdict_inputs(R)
+    out['R1_alt_dose_slope_with_RND'] = A.test_dir(*V['R1'])
+    out['H1_truth_ALT50_minus_PAUSE50'] = three_way(*V['H1'], up='подтверждено', eq=EQ_T)
+    out['H2_purge_PAUSE50_minus_ALT50'] = three_way(*V['H2'], up='экзамен чистит')
+    out['H3_pause_dose_slope'] = A.test_dir(*V['H3'])
+    out['H4_exam_slope_minus_pause_slope'] = A.test_dir(*V['H4'])
+    out['robust_one_outlier'] = {'R1': one_outlier(*V['R1']), 'H1': one_outlier(*V['H1'], eq=EQ_T, up='подтверждено'), 'H2': one_outlier(*V['H2'], eq=EQ, up='экзамен чистит'),
+                                 'H3': one_outlier(*V['H3']), 'H4': one_outlier(*V['H4'])}
     # ── описательно, без вердикта ──
     sol = lambda j: float(Ti(j) > SOLVED)
     out['D1a_alt_dose_slope_no_RND'] = A.test_dir(*A.neg_slope(R, 'W_ind', T5, D_ALT), verdict=False)
@@ -147,8 +169,7 @@ def analyze(R):
 
 def cells(R):
     """Матрицы проверок с вердиктом для расчёта мощности: строки — сиды, столбцы — задачи (как power_r.cells в CHILD-01R)."""
-    raw = {'R1': A.neg_slope(R, 'W_ind', T5), 'H1': A.diff(R, 'T_ind', 'ALT_50', 'PAUSE_50', T6), 'H2': A.diff(R, 'W_ind', 'PAUSE_50', 'ALT_50', T5),
-           'H3': A.neg_slope(R, 'W_ind', T5, D_PAUSE), 'H4': slope_diff(R, 'W_ind', T5)}
+    raw = verdict_inputs(R)
     out = {}
     for k, (keys, vals) in raw.items():
         tasks = sorted({t for t, _ in keys}); seeds = sorted({s for _, s in keys}); d = dict(zip(keys, vals))
@@ -167,7 +188,9 @@ def synth(seeds=range(20), sp=None):
                 e = (1 if s % 2 else -1)
                 kt = sp.get('k_alt', 0.2) if t in sp.get('k_tasks', T6) else sp.get('k_other', sp.get('k_alt', 0.2))
                 if kind == 'ALT': w = 0.4 - kt * q; tf = 0.5 + sp.get('a_alt', 0.2) * q
-                elif kind == 'PAUSE': w = 0.4 - sp.get('k_pause', 0.1) * q + e * sp.get('w_noise', 0.0); tf = 0.5 + sp.get('a_pause', 0.0) * q + e * sp.get('t_noise', 0.0)
+                elif kind == 'PAUSE':
+                    kp = sp.get('k_pause', 0.1) + (sp['outlier'][1] if 'outlier' in sp and s == sp['outlier'][0] else 0.0)    # один сид-выброс в наклоне паузы
+                    w = 0.4 - kp * q + e * sp.get('w_noise', 0.0); tf = 0.5 + sp.get('a_pause', 0.0) * q + e * sp.get('t_noise', 0.0)
                 elif kind == 'NOISE': w = 0.4 - 0.05; tf = 0.3
                 else: w = 0.4; tf = 0.5
                 if sp.get('solved') and a == 'ALT_50' and t in ('T2', 'T3'): tf, w = 1.0, 0.0
@@ -221,6 +244,12 @@ def selftest():
     chk('правило по задачам у H4: то же → «в среднем, неоднородно по задачам»', o['H4_exam_slope_minus_pause_slope']['verdict'] == 'в среднем, неоднородно по задачам')
     o = analyze(synth(sp=dict(solved=True)))
     chk('D5a: ALT_50 решает T2 и T3 → разность доли решённых 2/6', near(o['D5a_solved_ALT50_minus_PAUSE50']['mean'], 2 / 6, 1e-5) and o['solved_share_T_ind']['ALT_50'] == round(2 / 6, 3))
+    o = analyze(synth(sp=dict(k_alt=0.3, k_pause=0.1, w_noise=0.01, outlier=(7, 5.0))))
+    rb = o['robust_one_outlier']['H4']
+    chk('выброс: настоящий эффект H4 = 0,2 скрыт одним сидом (−4,8) → не «подтверждено»; без этого сида — «подтверждено», выпал сид 7',
+        o['H4_exam_slope_minus_pause_slope']['verdict'] != 'подтверждено' and rb['dropped_seed'] == 7 and rb['without_one']['verdict'] == 'подтверждено' and near(rb['without_one']['mean'], 0.2, 0.005))
+    o = analyze(synth(sp=dict(k_alt=0.1, k_pause=0.1, w_noise=0.001, outlier=(3, -5.0))))
+    chk('выброс: эффекта нет, один сид +5 → перестановка знаков не даёт «подтверждено» (p далеко от 0,005)', o['H4_exam_slope_minus_pause_slope']['verdict'] != 'подтверждено' and o['H4_exam_slope_minus_pause_slope']['p_predicted'] > 0.25)
     o = analyze(synth(seeds=range(7)))
     chk('меньше 8 сидов → «n мало» у всех пяти', all(o[k]['verdict'] == 'n мало' for k in VERDICTS))
     c = cells(synth(seeds=range(10)))
