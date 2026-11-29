@@ -65,3 +65,35 @@
 - Кривая для показателя — отдельно для каждого набора из 16 тестов: сколько бит удостоверяет именно он.
 - Доля обходчиков среди прошедших экзамен при отборе, а не при слепом поиске: сравнить с 2 в степени «минус разность».
 - «Бит правды на одну свежую метку» как мера цены оценщика в ветвях О1.
+
+## 6. Дополнение 29.11.2026: полный текст статьи Wong и др. 2023
+**Статус чтения — полный текст.** Источник — JATS XML Europe PMC (PMC10614609; DOI 10.1073/pnas.2310223120; PNAS 120(43), 2023). Узел www.ebi.ac.uk открыт для среды 29.11; PubMed Central отвечает проверкой браузера. Цитаты ниже — дословно, с разделом статьи.
+**Исправление к §1.** Третий автор — Daniel Arend, а не «Arends» (опечатка первой редакции).
+
+**Сам закон** (раздел «The Law of Increasing Functional Information», выделенная формулировка):
+> «The functional information of a system will increase (i.e., the system will evolve) if many different configurations of the system are subjected to selection for one or more functions.»
+
+Там же — более общая форма: «Any mechanism that selects from a population of states based on greater degrees of function will lead to increased functional information with respect to the selected function.»
+
+**Определение** (раздел «Functional Information and the Evolution of Systems»):
+- I(Ex) = −log₂ F(Ex) = −log₂ [M(Ex)/N]. Здесь Ex — «a quantitative measure of a configuration’s ability to perform the function x», F(Ex) — доля конфигураций с функцией не ниже Ex.
+- Наибольшее значение — log₂ N бит, наименьшее — 0.
+- «functional information is defined only in the context of a specific function x»; если ни одна конфигурация функцию не выполняет, величина «undefined».
+
+**Три вида отбора** (выделенные формулировки разделов о первом, втором и третьем порядке):
+- **статическая устойчивость:** «Configurations of matter tend to persist unless kinetically favorable avenues exist for their incorporation into more stable configurations.»;
+- **динамическая устойчивость:** «If a function promotes the system’s persistence, it will be selected for.»;
+- **новизна:** «There exist selection pressures favoring systems that can open-endedly invent new functions—i.e., selection pressures for novelty generation.»
+
+**Условия роста и оговорки авторов:**
+- «Two things can cause the functional information of a system to increase over time: (a) The possibility space expands; or (b) the degree of function (i.e., the selection pressure) increases.»
+- Отсюда: «a law of increasing functional information must not only rely upon 1) the existence of selection, but also 2) changes to the possibility space, and/or 3) changes in the selection pressure(s).»
+- «A significant limitation of the functional information formalism is the difficulty in calculating I(Ex) for most systems of interest.»
+- «Functional information analysis is thus not currently feasible for most complex evolving systems because of the combinatorial richness of configuration space.»
+- Связь со вторым началом термодинамики: закон, по словам авторов, «consistent with the second law of thermodynamics but may not follow inevitably from it». В значимости статьи он назван возможным «missing law».
+- Проверку закона авторы предлагают на Титане: самоподдерживающийся цикл водорода и метана был бы «a strong test of the hypothesis». Количественного правила опровержения в тексте нет; это подтверждает §1.
+
+**Что меняется для нас:**
+- Моё толкование §2, п. 1 («информация растёт относительно той функции, которую отбор видит») теперь опирается на текст: «with respect to the selected function». Когда отбор идёт по показателю, по закону растёт информация о показателе. О деле закон ничего не обещает. Это и есть главный вопрос программы.
+- Оговорка авторов «not currently feasible for most complex evolving systems» к миру EVO не относится. Там пространство конфигураций и функция заданы кодом, долю F(E) можно оценить выборкой, а правда известна. Поэтому линейка в битах (§3) — мера, которую сами авторы для сложных систем посчитать не могут.
+- Отдельного опыта на «рост во времени» не ставлю. По тексту рост требует ещё расширения пространства или роста давления отбора; в CHILD-01 оба постоянны. Это кандидат в опись: О11.
