@@ -13,10 +13,16 @@ python3 $E/test_scales_d5.py > "$OUT/tests.log" 2>&1 || true
 grep -E "^✗|провалов" "$OUT/tests.log" | tail -3
 grep -q "провалов: 0" "$OUT/tests.log"
 python3 $E/distill05_extract.py merge "$OUT/p_T_7" pilot7 thousands gha_out/distill05_p3_*
-cat > "$OUT/spec.json" <<SPEC
+cat > "$OUT/spec1.json" <<SPEC
 {"sets": {"pilot7": ["$OUT/p_T_7"]}, "B": 400}
 SPEC
-python3 $E/scales_d5.py pilot "$OUT/pilot.json" "$OUT/spec.json" > "$OUT/pilot.log" 2>&1
+python3 $E/scales_d5.py pilot "$OUT/pilot1.json" "$OUT/spec1.json" > "$OUT/pilot1.log" 2>&1     # проход 1: состав контраста
+CSET=$(python3 $E/prereg_numbers_d5.py --cset "$OUT/pilot1.json")
+echo "состав контраста: $CSET"
+cat > "$OUT/spec.json" <<SPEC
+{"sets": {"pilot7": ["$OUT/p_T_7"]}, "B": 400, "cset": $CSET}
+SPEC
+python3 $E/scales_d5.py pilot "$OUT/pilot.json" "$OUT/spec.json" > "$OUT/pilot.log" 2>&1        # проход 2: контраст с постоянным составом
 tail -3 "$OUT/pilot.log"
 python3 $E/prereg_numbers_d5.py --pilot3 "$OUT/pilot.json" --write "$OUT/expect_d5.json" > "$OUT/prereg_numbers.log" 2>&1 || true   # замок констант сверяется при регистрации
 [ -s "$OUT/expect_d5.json" ] || { tail -20 "$OUT/prereg_numbers.log"; echo "СТОП: разбор пилота 3 не дописал ожидания"; exit 1; }

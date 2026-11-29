@@ -15,7 +15,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 CODE = ['explore_d5.py', 'test_explore_d5.py', 'distill05_extract.py', 'scales_d5.py', 'test_scales_d5.py', 'make_jobs_d5.py',
-        'prereg_numbers_d5.py', 'prereg_hashes_d5.py']
+        'prereg_numbers_d5.py', 'prereg_hashes_d5.py', 'calib_rows_d5.py']
 TEXT = ['HYPOTHESIS.md', 'NOTE-explore.md', 'PREREG-DISTILL-05.md', 'expect_d5.json']   # числа — из лога разбора пилота 3 на раннере (OUTS)
 OUTS = ['../../gha_out/distill05_explore/explore.json', '../../gha_out/distill05_pilot/pilot.json', '../../gha_out/distill05_check/tests.log',
         '../../gha_out/distill05_check2/tests.log', '../../gha_out/distill05_pilot2/pilot.json', '../../gha_out/distill05_pilot2/tests.log',
@@ -28,7 +28,9 @@ DEPS = ['../2026-11-19_DISTILL-04/distill04_extract.py', '../2026-11-19_DISTILL-
         '../2026-11-17_OCDIV-02/ocdiv2.py', '../2026-11-18_OCDIV-04/ocdiv4.py', '../2026-11-16_OCDIV-01/ocdiv.py', '../../tools/raw_status.py',
         '../../tools/test_raw_status.py', '../../.github/workflows/neu-par.yml']
 COUNCIL = ['../../docs/council/2026-11-26_DISTILL-05-lenses_session80_task.md', '../../docs/council/2026-11-26_DISTILL-05-lenses_session80.json',
-           '../../docs/council/2026-11-26_DISTILL-05-lenses_session80.md', '../../docs/council/2026-11-29_DISTILL-05-change-review.md']
+           '../../docs/council/2026-11-26_DISTILL-05-lenses_session80.md', '../../docs/council/2026-11-29_DISTILL-05-change-review.md',
+           '../../docs/council/2026-11-29_DISTILL-05-critique-2.md']
+sys.path.insert(0, HERE)
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()   # noqa: E731
 
 
@@ -56,6 +58,9 @@ def main():
                     bad.append(f'{os.path.relpath(copy, ROOT)} не совпадает с шаблоном {t}')
         if not expect_same():
             bad.append('expect_d5.json не совпадает с gha_out/distill05_p3sum/expect_d5.json')
+        import calib_rows_d5 as CR
+        if CR.current() != CR.rows():
+            bad.append('строки калибровки DISTILL-05 не совпадают с expect_d5.json (calib_rows_d5.py)')
         print('сверка хешей:', 'расхождения ' + str(bad) if bad else f'совпало ({len(reg)} файлов)')
         sys.exit(1 if bad else 0)
     miss = [f for f in files if not os.path.isfile(os.path.join(HERE, f))]
@@ -63,6 +68,9 @@ def main():
         raise SystemExit(f'СТОП: нет файлов регистрации: {miss}')
     if not expect_same():
         raise SystemExit('СТОП: expect_d5.json — не копия вывода разбора пилота 3 (gha_out/distill05_p3sum/expect_d5.json)')
+    import calib_rows_d5 as CR
+    if CR.current() != CR.rows():
+        raise SystemExit('СТОП: строки калибровки DISTILL-05 не из expect_d5.json — python3 calib_rows_d5.py --write')
     json.dump({'files': {f: sha(os.path.join(HERE, f)) for f in files}, 'n_templates': len(templates())}, open(path, 'w'), ensure_ascii=False, indent=1)
     print('записано', len(files), '| шаблонов заданий:', len(templates()))
 

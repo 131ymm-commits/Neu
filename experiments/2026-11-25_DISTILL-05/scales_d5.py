@@ -7,9 +7,11 @@
   предсказывает Δ > 0: первый кусок пятизначной суммы кончается разрядом сотен. Контраст C = s100(OLMo) − среднее s100 шести голов.
   Интервал среды — бутстреп по задачам (строки одни для всех голов); правило по средам — часть А (M4 среднего сред: точка ± z · ст. откл.
   повторов среднего) и часть Б (t по средам против t(1 − уровень; m − 1)), как distill02.family_rule, но с уровнем как параметром.
-  Варианты меры (совет 80): 'star' — решающая Δ* на слое без переноса в разряды 1 и 2 (там −10 и −100 попадают в «прочие» одинаково);
-  'old' — прежняя Δ по всем пятизначным суммам (−100 уходит в потерю переноса при переносе в сотни: s100 занижена, Δ смещена к «меньше»);
-  'all' — Δ по всем неверным числовым ответам, вместе с потерей переноса (описательно). Решающий вариант — DECISIVE (константа PREREG).
+  Варианты меры (совет 80; повтор 1 критика 29.11): 'star1' — решающая Δ1* = s1 − s10 на слое без переноса в разряды 1 и 2. На слое
+  первый кусок суммы у OLMo — копия первого куска a, и механизм проверяется по второму куску: он предсказывает ±k, то есть масштаб 1
+  (HYPOTHESIS.md, строки 19–20). Контраст C1* = s1(OLMo) − среднее s1 голов CONTRAST_SET. 'star' — Δ* = s100 − s10 на слое (ошибки
+  копирования первого куска; описательно). 'old1', 'old' — те же меры по всем пятизначным суммам: в потерю переноса уходят и −10, и −100,
+  направление смещения не определено (ERRORS № 246; описательно). 'all' — Δ по всем неверным числовым ответам (описательно).
   python3 scales_d5.py pilot ВЫХОД.json SPEC.json   — уже виденные пятизначные суммы: меры, мощность для сред теста (TEST_ENVS)
   python3 scales_d5.py test ВЫХОД.json SPEC.json    — тест (константы PREREG)
 SPEC: {"sets": {имя: [папки сборок]}}; учитываются только задачи с пятизначной суммой."""
@@ -39,10 +41,11 @@ LEVEL = 0.0025                     # на сторону: Р1 OLMo (главно
 TEST_ENVS = tuple(f'T_X{x}_p3' for x in (119, 129, 149, 159, 179, 189, 199, 209,            # = distill05_extract.TEST7_X (сверяет тест)
                                          219, 229, 239, 249, 259, 269, 279, 289, 299, 309, 319, 329, 339, 349, 359, 369))
 B_TEST, SEED = 4000, 9_950_000
-# PREREG §4–§6: правило выбора меры и правило активности — по пилоту 3 (правило «Пилот и мощность», 29.11.2026: SESOI и разброс 10 сред
-# pilot7; prereg_numbers_d5.py --pilot3 сверяет). До пилота 3 — None: анализ теста не идёт (замок в main). True — решающее.
-DECISIVE = None                    # PREREG §4: 'star' или 'old'
-RULES_ACTIVE = None
+# PREREG §4–§6: решающая мера — 'star1' (по построению, повтор 1 критика 29.11); правило активности и состав контраста — по пилоту 3
+# (правило «Пилот и мощность», 29.11.2026; prereg_numbers_d5.py --pilot3 сверяет). До пилота 3 — None: анализ теста не идёт (замок в main).
+DECISIVE = 'star1'
+RULES_ACTIVE = None                # {ключ: True/False} — ровно все ключи правил
+CONTRAST_SET = None                # головы с цифрами по одной для контраста: определены во всех 10 средах пилота 3
 
 
 def level_of(key):
@@ -50,7 +53,9 @@ def level_of(key):
     return LEVEL if key in ('Р2', f'Р1:{OLMO}') else LEVEL / 6
 
 
-VARIANTS = ('star', 'old', 'all')
+VARIANTS = ('star1', 'star', 'old1', 'old', 'all')
+NUM = {'star1': 0, 'old1': 0, 'star': 2, 'old': 2, 'all': 2}     # мера = s[NUM] − s10; масштабы: 0 — единицы, 1 — десятки, 2 — сотни
+STRATUM = ('star1', 'star')
 
 
 def in_stratum(it):
@@ -61,7 +66,7 @@ def in_stratum(it):
 def rows(items, offs_by_head, variant='old'):
     """Задачи с пятизначной суммой (у 'star' — только слой без переноса); по головам — метка ответа меры («прочий»; у 'all' — любой
     неверный числовой) и масштаб смещения (−1 — не входит)."""
-    keep = [i for i, it in enumerate(items) if len(str(it['sum'])) == N_DIGITS and (variant != 'star' or in_stratum(it))]
+    keep = [i for i, it in enumerate(items) if len(str(it['sum'])) == N_DIGITS and (variant not in STRATUM or in_stratum(it))]
     oth = {h: np.zeros(len(keep), bool) for h in offs_by_head}
     sc = {h: np.full(len(keep), -1) for h in offs_by_head}
     take = ('other', 'lost') if variant == 'all' else ('other',)
@@ -86,14 +91,17 @@ def shares(R, W):
     return out
 
 
-def env_measures(R, B, rng, heads):
-    """Точка и повторы: Δ по головам и контраст C. Голова с < MIN_OTHER «прочих» в среде — NaN."""
+def env_measures(R, B, rng, heads, num=2, cset=None):
+    """Точка и повторы: мера s[num] − s10 по головам и контраст s[num](OLMo) − среднее s[num] голов контраста. Голова с < MIN_OTHER
+    «прочих» в среде — NaN. cset — постоянный состав контраста (CONTRAST_SET): контраст определён, только если все его головы есть в
+    среде (проверка 29.11, Ж1); cset = None — все головы с ≥ MIN_OTHER (пилот)."""
     n = R['n']
     W = np.vstack([np.ones((1, n)), np.stack([np.bincount(rng.integers(0, n, n), minlength=n) for _ in range(B)]).astype(float)])
     S = shares(R, W)
-    delta = {h: (S[h][2] - S[h][1]) if R['other'][h].sum() >= MIN_OTHER else np.full(B + 1, np.nan) for h in heads}
-    six = [h for h in heads if h != OLMO and R['other'][h].sum() >= MIN_OTHER]
-    c = (S[OLMO][2] - np.mean([S[h][2] for h in six], axis=0)) if (R['other'][OLMO].sum() >= MIN_OTHER and six) else np.full(B + 1, np.nan)
+    ok = {h: R['other'][h].sum() >= MIN_OTHER for h in heads}
+    delta = {h: (S[h][num] - S[h][1]) if ok[h] else np.full(B + 1, np.nan) for h in heads}
+    six = [h for h in heads if h != OLMO and ok[h]] if cset is None else (list(cset) if all(ok.get(h, False) for h in cset) else [])
+    c = (S[OLMO][num] - np.mean([S[h][num] for h in six], axis=0)) if (ok.get(OLMO, False) and six) else np.full(B + 1, np.nan)
     sh = {h: {str(k): float(S[h][k][0]) for k in (0, 1, 2)} | dict(ge3=float(S[h]['ge3'][0]), n_other=int(R['other'][h].sum())) for h in heads}
     return dict(delta={h: v for h, v in delta.items()}, contrast=c, shares=sh)
 
@@ -110,7 +118,9 @@ def rule(points, boots, level, part_b=True):
     mean, sd = float(x.mean()), float(np.nanstd(bm, ddof=1))
     z = float(norm.ppf(1 - level))
     lo, hi = mean - z * sd, mean + z * sd
-    tt = float(mean / (x.std(ddof=1) / np.sqrt(m))) if x.std(ddof=1) > 0 else float('nan')
+    sdx = float(x.std(ddof=1))
+    # нулевой разброс точек при ненулевом среднем — сильнейшее свидетельство, а не «не определено» (проверка 29.11, мелочь)
+    tt = float(mean / (sdx / np.sqrt(m))) if sdx > 0 else (float(np.sign(mean)) * float('inf') if mean != 0 else float('nan'))
     crit = float(student_t.ppf(1 - level, m - 1))
     a_up, a_dn = lo > 0, hi < 0
     b_up, b_dn = (tt > crit, tt < -crit) if part_b else (True, True)
@@ -162,7 +172,7 @@ def boot_seed(key, v):
     return [SEED, D2._h64(f'{key}:{v}')]
 
 
-def measure_sets(spec, B, heads):
+def measure_sets(spec, B, heads, cset=None):
     """По каждой среде и варианту меры: точка и повторы бутстрепа (свой поток зёрен на среду и вариант: boot_seed)."""
     res = {}
     for name, dirs in spec['sets'].items():
@@ -176,7 +186,7 @@ def measure_sets(spec, B, heads):
                 if R['n'] == 0:
                     continue
                 rng = np.random.default_rng(boot_seed(key, v))
-                var[v] = dict(n=R['n'], **env_measures(R, B, rng, [h for h in heads if h in R['other']]))
+                var[v] = dict(n=R['n'], **env_measures(R, B, rng, [h for h in heads if h in R['other']], NUM[v], cset))
             if var:
                 res[key] = dict(env=en, **var)
     return res
@@ -191,9 +201,10 @@ def main(a):
     mode, dst, spec = a[0], a[1], json.load(open(a[2], encoding='utf-8'))
     heads = list(HEADS)
     if mode == 'test':
-        assert RULES_ACTIVE is not None and DECISIVE in ('star', 'old'), 'константы PREREG не записаны: анализ теста не идёт'
+        assert RULES_ACTIVE is not None and CONTRAST_SET is not None and DECISIVE == 'star1', 'константы PREREG не записаны: анализ теста не идёт'
+        assert set(RULES_ACTIVE) == set([f'Р1:{h}' for h in HEADS] + ['Р2']), 'RULES_ACTIVE — не все ключи правил (проверка 29.11, Н3)'
     B = int(spec.get('B', B_TEST if mode == 'test' else 400))
-    M = measure_sets(spec, B, heads)
+    M = measure_sets(spec, B, heads, CONTRAST_SET if mode == 'test' else spec.get('cset'))      # пилот: второй проход — с составом контраста
     if mode == 'test':
         names = {v['env']: k for k, v in M.items()}
         miss = [n for n in TEST_ENVS if n not in names]
@@ -201,6 +212,7 @@ def main(a):
         assert len(names) == len(M), 'одна среда теста дважды'
         M = {n: M[names[n]] for n in TEST_ENVS}
     out = dict(mode=mode, code=code_hashes(), B=B, seed=SEED, level=LEVEL, min_other=MIN_OTHER, decisive=DECISIVE,
+               contrast_set=list(CONTRAST_SET) if mode == 'test' else spec.get('cset'),
                envs={k: dict(env=v['env'], **{var: env_view(v[var]) for var in VARIANTS if var in v}) for k, v in M.items()})
     keys = [f'Р1:{h}' for h in heads] + ['Р2']
 
@@ -209,7 +221,7 @@ def main(a):
         return {n: pick(v[var]) for n, v in M.items() if var in v and pick(v[var]) is not None}
     if mode == 'pilot':
         out['power'] = {}
-        for var in ('star', 'old'):
+        for var in ('star1', 'star', 'old1', 'old'):
             out['power'][var] = {}
             for key in keys:
                 ser = series(var, key)
@@ -224,11 +236,11 @@ def main(a):
             for key in keys:
                 ser = series(var, key)
                 e = rule({n: float(x[0]) for n, x in ser.items()}, {n: x[1:] for n, x in ser.items()}, level_of(key))
-                out['rules'][var][key] = dict(e, active=bool(var == DECISIVE and RULES_ACTIVE.get(key, True)))
+                out['rules'][var][key] = dict(e, active=bool(var == DECISIVE and RULES_ACTIVE[key]))
                 print(var, key, '|', e['verdict'], '| среднее', round(e.get('mean', float('nan')), 4), flush=True)
         # описательно: план из 8 сред до пилота 2 (X = 119 … 209), обе меры — изменило ли отступление вывод (проверка агента, находка 7)
         out['rules_plan8'] = {}
-        for var in ('star', 'old'):
+        for var in ('star1', 'star', 'old'):
             out['rules_plan8'][var] = {}
             for key in keys:
                 ser = {n: x for n, x in series(var, key).items() if n in TEST_ENVS[:8]}

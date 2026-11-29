@@ -47,6 +47,9 @@ def head_offs(rng, its, kind, p_err=0.5):
         if kind == 'm10mix':                                      # проверка агента 29.11, находка 1: 70 % ошибок — ровно −10, 30 % — ±k·100
             out.append(-10 if rng.random() < 0.7 else k * 100)
             continue
+        if kind in ('units', 'mix1'):                             # повтор 1 критика 29.11: второй кусок ±k (масштаб 1) против десятков
+            out.append(k if rng.random() < (0.8 if kind == 'units' else 0.5) else k * 10)
+            continue
         q = {'chunk': 0.8, 'tens': 0.2, 'mix': 0.5}[kind]          # доля масштаба 100; остальное — масштаб 10 (разброс по средам не нулевой)
         sc = 100 if rng.random() < q else 10
         out.append(k * sc)
@@ -64,17 +67,18 @@ def world(seed, olmo_kind, other_kind, names=None):
 
 
 def run(envs):
-    orig = (S.D2.load_merged, S.D2.env_table, S.RULES_ACTIVE, S.DECISIVE)
+    orig = (S.D2.load_merged, S.D2.env_table, S.RULES_ACTIVE, S.DECISIVE, S.CONTRAST_SET)
     try:
         S.D2.load_merged = lambda d: envs
         S.D2.env_table = lambda e, heads=None, with_logp=False: (e['items'], e['offs'])
-        S.RULES_ACTIVE, S.DECISIVE = {}, 'star'
+        S.RULES_ACTIVE = {k: True for k in [f'Р1:{h}' for h in S.HEADS] + ['Р2']}
+        S.DECISIVE, S.CONTRAST_SET = 'star1', [h for h in S.HEADS if h != S.OLMO]
         tmp = tempfile.mkdtemp()
         json.dump({'sets': {'t': ['x']}, 'B': 300}, open(os.path.join(tmp, 's.json'), 'w'))
         S.main(['test', os.path.join(tmp, 'o.json'), os.path.join(tmp, 's.json')])
         return json.load(open(os.path.join(tmp, 'o.json')))
     finally:
-        S.D2.load_merged, S.D2.env_table, S.RULES_ACTIVE, S.DECISIVE = orig
+        S.D2.load_merged, S.D2.env_table, S.RULES_ACTIVE, S.DECISIVE, S.CONTRAST_SET = orig
 
 
 def main():
@@ -84,6 +88,15 @@ def main():
     check('отрицательный контроль: у шести голов ошибки в разряде десятков — Р1 «меньше» у всех шести',
           all(v[f'Р1:{h}'] == 'меньше' for h in S.HEADS if h != S.OLMO), str({h[:6]: v[f'Р1:{h}'] for h in S.HEADS}))
     check('контраст: доля сотен у OLMo выше, чем у шести — Р2 «больше»', v['Р2'] == 'больше', v['Р2'])
+    # решающая мера Δ1* = s1 − s10 на слое и контраст C1* (повтор 1 критика 29.11, Н1): заглушки с известным знаком
+    u = run(world(11, 'units', 'tens'))
+    vu = {k: r['verdict'] for k, r in u['rules']['star1'].items()}
+    check('Δ1*: у OLMo-заглушки ошибки второго куска ±k (масштаб 1) — Р1 OLMo «больше», у шести (десятки) — «меньше», Р2 «больше»',
+          vu[f'Р1:{S.OLMO}'] == 'больше' and all(vu[f'Р1:{h}'] == 'меньше' for h in S.HEADS if h != S.OLMO) and vu['Р2'] == 'больше', str(vu))
+    n1 = run(world(12, 'mix1', 'mix1'))
+    vn1 = {k: r['verdict'] for k, r in n1['rules']['star1'].items()}
+    check('Δ1*, нуль: единицы и десятки поровну у всех — Р1 «не решено» у всех семи, Р2 «не решено»',
+          all(v == 'не решено' for v in vn1.values()), str(vn1))
     b = run(world(2, 'mix', 'mix'))
     vb = {k: r['verdict'] for k, r in b['rules']['star'].items()}
     check('нуль: сотни и десятки поровну у всех — Р1 «не решено» у всех семи, Р2 «не решено»',
@@ -115,7 +128,7 @@ def main():
     seeds = [S.boot_seed(f'test7:{n}:{i}', v) for i, n in enumerate(S.TEST_ENVS) for v in S.VARIANTS]
     firsts = [np.random.default_rng(s).integers(0, 2 ** 31) for s in seeds]
     check('зёрна бутстрепа: у каждой среды теста и каждого варианта свой поток (ERRORS № 239)',
-          len({tuple(s) for s in seeds}) == len(seeds) == 3 * len(S.TEST_ENVS) and len(set(firsts)) == len(seeds), f'{len(set(firsts))} из {len(seeds)}')
+          len({tuple(s) for s in seeds}) == len(seeds) == len(S.VARIANTS) * len(S.TEST_ENVS) and len(set(firsts)) == len(seeds), f'{len(set(firsts))} из {len(seeds)}')
     p_hi = S.power([0.5, 0.45, 0.55, 0.5, 0.52], [0.02] * 5, 8, S.LEVEL / 7)
     p_0 = S.power([0.01, -0.02, 0.0, 0.02, -0.01], [0.02] * 5, 8, S.LEVEL / 7)
     check('мощность: большой эффект — решающая ≈ 1; нулевой — малая', p_hi['decisive'] > 0.99 and p_0['decisive'] < 0.01,
@@ -134,6 +147,20 @@ def main():
     finally:
         S.RULES_ACTIVE, S.DECISIVE = keep
     check('замок: без констант PREREG тест не идёт (настоящий spec, ловится только AssertionError)', ok)
+    keep = (S.RULES_ACTIVE, S.DECISIVE, S.CONTRAST_SET)
+    try:                                                      # повтор 1 критика 29.11, Н3: неполный словарь правил — мутант, который замок ловит
+        S.RULES_ACTIVE, S.DECISIVE, S.CONTRAST_SET = {'Р2': True}, 'star1', [h for h in S.HEADS if h != S.OLMO]
+        tl = tempfile.mkdtemp()
+        json.dump({'sets': {'t': ['x']}, 'B': 10}, open(os.path.join(tl, 's.json'), 'w'))
+        S.main(['test', os.path.join(tl, 'o.json'), os.path.join(tl, 's.json')])
+        ok3 = False
+    except AssertionError as e:
+        ok3 = 'не все ключи' in str(e)
+    except Exception:
+        ok3 = False
+    finally:
+        S.RULES_ACTIVE, S.DECISIVE, S.CONTRAST_SET = keep
+    check('замок: неполный словарь правил (только Р2) не проходит', ok3)
     envs = X.envs_d5()
     used_a = [(100 * x, 100 * x + 99) for x in X.USED_X]
     a_ok = all(not (lo <= q['a'] <= hi) for e in envs for q in e['problems'] for lo, hi in used_a)
@@ -171,9 +198,26 @@ def main():
     finally:
         S.RULES_ACTIVE, S.DECISIVE = keep
     txt = buf.getvalue()
+    # второй проход (состав контраста по первому) — как в задании разбора пилота 3
+    buf2 = io.StringIO()
+    with contextlib.redirect_stdout(buf2):
+        PN.main(['--cset', os.path.join(tmp7, 'p.json')])
+    cset7 = json.loads(buf2.getvalue().strip().splitlines()[-1])
+    try:
+        S.D2.load_merged = lambda d: w7
+        S.D2.env_table = lambda e, heads=None, with_logp=False: (e['items'], e['offs'])
+        json.dump({'sets': {'pilot7': ['x']}, 'B': 200, 'cset': cset7}, open(os.path.join(tmp7, 's2.json'), 'w'))
+        S.main(['pilot', os.path.join(tmp7, 'p2.json'), os.path.join(tmp7, 's2.json')])
+    finally:
+        S.D2.load_merged, S.D2.env_table = orig
+    buf3 = io.StringIO()
+    with contextlib.redirect_stdout(buf3):
+        PN.main(['--pilot3', os.path.join(tmp7, 'p2.json')])
+    check('сухой прогон, второй проход: состав контраста из первого прохода, контраст посчитан с ним',
+          len(cset7) == 6 and 'контраст пилота 3 посчитан с этим составом — True' in buf3.getvalue(), str(cset7))
     arrows = txt.count('→ решающее') + txt.count('→ описательно')
-    check('сухой прогон разбора пилота 3 на заглушке: 16 правил (8 × 2 меры) посчитаны, мера выбрана, без констант замок не проходит',
-          rc7 == 1 and arrows == 16 and ("решающий вариант 'star'" in txt or "решающий вариант 'old'" in txt)
+    check('сухой прогон разбора пилота 3 на заглушке: 32 правила (8 × 4 меры) посчитаны, Р1 OLMo по Δ1* оценено, без констант замок не проходит',
+          rc7 == 1 and arrows == 32 and 'Р1 OLMo по Δ1* решающее —' in txt and 'Состав контраста' in txt
           and 'совпадают с правилами — False' in txt, f'код {rc7}, правил {arrows}')
     tmp = tempfile.mkdtemp()
     rc = subprocess.run([sys.executable, os.path.join(HERE, 'distill05_extract.py'), 'merge', os.path.join(tmp, 'm'), 'test7', 'thousands',
