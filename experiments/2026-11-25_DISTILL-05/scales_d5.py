@@ -226,6 +226,15 @@ def main(a):
                 e = rule({n: float(x[0]) for n, x in ser.items()}, {n: x[1:] for n, x in ser.items()}, level_of(key))
                 out['rules'][var][key] = dict(e, active=bool(var == DECISIVE and RULES_ACTIVE.get(key, True)))
                 print(var, key, '|', e['verdict'], '| среднее', round(e.get('mean', float('nan')), 4), flush=True)
+        # описательно: план из 8 сред до пилота 2 (X = 119 … 209), обе меры — изменило ли отступление вывод (проверка агента, находка 7)
+        out['rules_plan8'] = {}
+        for var in ('star', 'old'):
+            out['rules_plan8'][var] = {}
+            for key in keys:
+                ser = {n: x for n, x in series(var, key).items() if n in TEST_ENVS[:8]}
+                e = rule({n: float(x[0]) for n, x in ser.items()}, {n: x[1:] for n, x in ser.items()}, level_of(key)) if len(ser) >= 2 \
+                    else dict(verdict='не определено', n_envs=len(ser))
+                out['rules_plan8'][var][key] = dict(e, active=False)
     out['seconds'] = round(time.time() - t0, 1)
     json.dump(out, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=float)
     return 0

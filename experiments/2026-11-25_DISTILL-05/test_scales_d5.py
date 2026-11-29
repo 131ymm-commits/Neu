@@ -44,6 +44,9 @@ def head_offs(rng, its, kind, p_err=0.5):
         if kind == 'mixed':                                       # 60 % ошибок — −100, 40 % — масштаб 10
             out.append(-100 if rng.random() < 0.6 else k * 10)
             continue
+        if kind == 'm10mix':                                      # проверка агента 29.11, находка 1: 70 % ошибок — ровно −10, 30 % — ±k·100
+            out.append(-10 if rng.random() < 0.7 else k * 100)
+            continue
         q = {'chunk': 0.8, 'tens': 0.2, 'mix': 0.5}[kind]          # доля масштаба 100; остальное — масштаб 10 (разброс по средам не нулевой)
         sc = 100 if rng.random() < q else 10
         out.append(k * sc)
@@ -93,6 +96,12 @@ def main():
     mx = run(world(4, 'mixed', 'tens'))
     vo, vs = mx['rules']['old'][f'Р1:{S.OLMO}']['verdict'], mx['rules']['star'][f'Р1:{S.OLMO}']['verdict']
     check('заглушка 60 % −100 / 40 % десятков: прежняя Δ OLMo «меньше», Δ* на слое «больше»', vo == 'меньше' and vs == 'больше', f'Δ: {vo}; Δ*: {vs}')
+    # направление смещения прежней Δ зависит от смеси: −10 тоже уходит в потерю переноса при переносе в десятки (ERRORS № 246)
+    mo, ms_ = mx['rules']['old'][f'Р1:{S.OLMO}']['mean'], mx['rules']['star'][f'Р1:{S.OLMO}']['mean']
+    m10 = run(world(8, 'm10mix', 'tens'))
+    to, ts = m10['rules']['old'][f'Р1:{S.OLMO}']['mean'], m10['rules']['star'][f'Р1:{S.OLMO}']['mean']
+    check('направление смещения прежней Δ зависит от смеси: при 60 % −100 — вниз от Δ*, при 70 % −10 / 30 % сотен — вверх (ERRORS № 246)',
+          mo < ms_ - 0.1 and to > ts + 0.1, f'60/40: Δ {mo:+.3f}, Δ* {ms_:+.3f}; 70/30: Δ {to:+.3f}, Δ* {ts:+.3f}')
     w100 = world(5, 'm100', 'tens')
     import explore_d4 as XE
     lost = [XE.classify(it, d) == 'lost' for e in w100.values() for it, d in zip(e['items'], e['offs'][S.OLMO]) if d != 0]
@@ -111,15 +120,20 @@ def main():
     p_0 = S.power([0.01, -0.02, 0.0, 0.02, -0.01], [0.02] * 5, 8, S.LEVEL / 7)
     check('мощность: большой эффект — решающая ≈ 1; нулевой — малая', p_hi['decisive'] > 0.99 and p_0['decisive'] < 0.01,
           f"{p_hi['decisive']:.4f}, {p_0['decisive']:.4f}")
-    try:
-        S.RULES_ACTIVE, keep = None, S.RULES_ACTIVE
-        S.main(['test', '/dev/null', os.path.join(tempfile.mkdtemp(), 'no.json')])
+    keep = (S.RULES_ACTIVE, S.DECISIVE)
+    try:                                                      # проверка агента 29.11, находка 5: настоящий spec и только AssertionError
+        S.RULES_ACTIVE, S.DECISIVE = None, None
+        tl = tempfile.mkdtemp()
+        json.dump({'sets': {'t': ['x']}, 'B': 10}, open(os.path.join(tl, 's.json'), 'w'))
+        S.main(['test', os.path.join(tl, 'o.json'), os.path.join(tl, 's.json')])
         ok = False
-    except (AssertionError, FileNotFoundError) as e:
-        ok = isinstance(e, AssertionError) or True
+    except AssertionError as e:
+        ok = 'константы PREREG не записаны' in str(e)
+    except Exception:
+        ok = False
     finally:
-        S.RULES_ACTIVE = keep
-    check('замок: без констант PREREG тест не идёт', ok)
+        S.RULES_ACTIVE, S.DECISIVE = keep
+    check('замок: без констант PREREG тест не идёт (настоящий spec, ловится только AssertionError)', ok)
     envs = X.envs_d5()
     used_a = [(100 * x, 100 * x + 99) for x in X.USED_X]
     a_ok = all(not (lo <= q['a'] <= hi) for e in envs for q in e['problems'] for lo, hi in used_a)
@@ -149,12 +163,18 @@ def main():
     import contextlib
     import io
     buf = io.StringIO()
-    with contextlib.redirect_stdout(buf):
-        rc7 = PN.main(['--pilot3', os.path.join(tmp7, 'p.json')])
+    keep = (S.RULES_ACTIVE, S.DECISIVE)
+    try:                                                      # проверка агента 29.11, находка 13: константы внутри проверки обнулены
+        S.RULES_ACTIVE, S.DECISIVE = None, None
+        with contextlib.redirect_stdout(buf):
+            rc7 = PN.main(['--pilot3', os.path.join(tmp7, 'p.json')])
+    finally:
+        S.RULES_ACTIVE, S.DECISIVE = keep
     txt = buf.getvalue()
-    check('сухой прогон разбора пилота 3 на заглушке: правила и выбор меры посчитаны, замок без констант PREREG не проходит',
-          rc7 == 1 and "решающий вариант '" in txt and 'Замок: scales_d5.DECISIVE и RULES_ACTIVE совпадают с правилами — False' in txt
-          and txt.count('решающее') >= 1, f'код {rc7}')
+    arrows = txt.count('→ решающее') + txt.count('→ описательно')
+    check('сухой прогон разбора пилота 3 на заглушке: 16 правил (8 × 2 меры) посчитаны, мера выбрана, без констант замок не проходит',
+          rc7 == 1 and arrows == 16 and ("решающий вариант 'star'" in txt or "решающий вариант 'old'" in txt)
+          and 'совпадают с правилами — False' in txt, f'код {rc7}, правил {arrows}')
     tmp = tempfile.mkdtemp()
     rc = subprocess.run([sys.executable, os.path.join(HERE, 'distill05_extract.py'), 'merge', os.path.join(tmp, 'm'), 'test7', 'thousands',
                          os.path.join(tmp, 'нет_*')], capture_output=True, text=True, cwd=tmp).returncode

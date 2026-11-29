@@ -31,6 +31,7 @@ import scales_d5 as S  # noqa: E402
 P2 = os.path.join(ROOT, 'gha_out/distill05_pilot2/pilot.json')        # архив: пилот 2 (совет 80), уже виденные данные
 SESOI = {'Р1': 0.20, 'Р2': 0.10}       # наименьший интересный эффект (PREREG §6): Δ* = s100 − s10 и C* = s100(OLMo) − ср. s100 шести
 POWER_MIN = 0.2
+N_PILOT_MIN = 10          # правило автора «не меньше чем на 10»: мера головы определена во всех 10 средах пилота 3, иначе — описательно
 SHORT = {'Falcon3-1B-Instruct': 'Falcon 1B', 'OLMo-2-0425-1B-Instruct': 'OLMo 1B', 'Qwen2.5-0.5B-Instruct': 'Qwen 0,5B',
          'Qwen2.5-1.5B-Instruct': 'Qwen 1,5B', 'SmolLM2-1.7B-Instruct': 'SmolLM 1,7B', 'SmolLM2-360M-Instruct': 'SmolLM 360M',
          'TinyLlama-1.1B-Chat-v1.0': 'TinyLlama 1,1B'}
@@ -122,14 +123,17 @@ def rules_of(p, var, m):
         me, le = power_at(e['mu'], e['tau'], e['s'], m, level, S.SEED + 9)       # при оценке пилота (ожидания)
         me_hi, le_hi = power_at(e['mu'], th, e['s'], m, level, S.SEED + 9)
         dec, dec_hi = ms + ls, ms_hi + ls_hi
-        act[key] = dec >= POWER_MIN and dec_hi >= POWER_MIN
+        n_ok = len(pts) >= N_PILOT_MIN                              # проверка агента, находка 2: m = 24 — только у головы, определённой везде
+        act[key] = n_ok and dec >= POWER_MIN and dec_hi >= POWER_MIN
         p_side, p_side_hi = pick(ms, ls), pick(ms_hi, ls_hi)
         rules[key] = dict(defined=True, mu=e['mu'], tau=e['tau'], tau_hi=th, s=e['s'], n_envs=len(pts), level=level, sesoi=sign * d,
                           decisive_sesoi=dec, decisive_sesoi_tau_hi=dec_hi, side_sesoi=p_side, side_sesoi_tau_hi=p_side_hi, active=act[key],
                           expect_outcome='меньше' if side == 'less' else 'больше', expect=round(0.95 * pick(me, le), 4),
                           expect_tau_hi=round(0.95 * pick(me_hi, le_hi), 4),
-                          bits=round(math.log2(max(min(p_side, p_side_hi), 1e-12) / level), 2),
-                          bits_tau_pilot=round(math.log2(max(p_side, 1e-12) / level), 2))
+                          n_ok=n_ok,
+                          # вес — меньший из двух τ; по прежней Δ — 0 бит на обе стороны: направление её смещения не определено (ERRORS № 246)
+                          bits=0.0 if var == 'old' else round(math.log2(max(min(p_side, p_side_hi), 1e-12) / level), 2),
+                          bits_tau_pilot=0.0 if var == 'old' else round(math.log2(max(p_side, 1e-12) / level), 2))
     return rules, act
 
 
@@ -139,9 +143,10 @@ def print_rules(rules, var, title):
         if not x['defined']:
             print(f'- {name(key)}: не определено (сред с ≥ {S.MIN_OTHER} «прочих» в пилоте: {x["n_envs"]}) → описательно')
             continue
+        why = '' if x['n_ok'] else f" (определена в {x['n_envs']} средах из {N_PILOT_MIN})"
         print(f"- {name(key)}: μ {r(x['mu'], 4, True)}, τ {r(x['tau'], 4)} (верхняя {r(x['tau_hi'], 4)}), s {r(x['s'], 4)}, сред {x['n_envs']}, "
               f"уровень {r(x['level'], 6)}; решающая при SESOI {r(x['decisive_sesoi'], 4)}, при τ из верхней границы "
-              f"{r(x['decisive_sesoi_tau_hi'], 4)} → {'решающее' if x['active'] else 'описательно'}; ожидание «{x['expect_outcome']}» "
+              f"{r(x['decisive_sesoi_tau_hi'], 4)} → {'решающее' if x['active'] else 'описательно'}{why}; ожидание «{x['expect_outcome']}» "
               f"{r(x['expect'], 4)} (при τ из верхней границы {r(x['expect_tau_hi'], 4)}); вес {r(x['bits'], 2)} бит "
               f"(при τ пилота {r(x['bits_tau_pilot'], 2)})")
 
@@ -155,7 +160,15 @@ def archive(p2, p3):
         a = [(n, x) for n, x in a if x is not None and math.isfinite(x)]
         e3 = (p3['power'].get('star') or {}).get(key) if p3 else None
         s3 = f"пилот 3: μ {r(e3['mu'], 3, True)}, τ {r(e3['tau'], 3)}" if e3 else 'пилот 3: не определено'
-        print(f"- {name(key)}: архив " + ', '.join(f'{n} {r(x, 3, True)}' for n, x in a) + f'; {s3}')
+        t = [x for n, x in a if n.startswith('T_X')]
+        far = bool(e3 and t and not (min(t) - SESOI['Р1'] <= e3['mu'] <= max(t) + SESOI['Р1']))
+        print(f"- {name(key)}: архив " + ', '.join(f'{n} {r(x, 3, True)}' for n, x in a) + f'; {s3}' + ('; РАСХОЖДЕНИЕ С АРХИВОМ' if far else ''))
+    # что было бы по пилоту 2 (разброс 5 сред двух семей) при SESOI и m = 24 — проверка агента, находка 9
+    r2, _ = rules_of(p2, 'star', len(S.TEST_ENVS))
+    o = r2[f'Р1:{S.OLMO}']
+    if o.get('defined'):
+        print(f"- что было бы по пилоту 2: Р1 OLMo по Δ* при SESOI — решающая {r(o['decisive_sesoi'], 4)}, при τ из верхней границы "
+              f"{r(o['decisive_sesoi_tau_hi'], 4)}")
 
 
 def main(a):

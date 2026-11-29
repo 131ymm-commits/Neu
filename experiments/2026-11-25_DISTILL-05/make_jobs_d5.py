@@ -61,7 +61,8 @@ SPEC
 python3 $E/scales_d5.py pilot "$OUT/pilot.json" "$OUT/spec.json" > "$OUT/pilot.log" 2>&1
 tail -3 "$OUT/pilot.log"
 python3 $E/prereg_numbers_d5.py --pilot3 "$OUT/pilot.json" --write "$OUT/expect_d5.json" > "$OUT/prereg_numbers.log" 2>&1 || true   # замок констант сверяется при регистрации
-grep -E "^## |решающее|описательно" "$OUT/prereg_numbers.log" | head -40
+[ -s "$OUT/expect_d5.json" ] || { tail -20 "$OUT/prereg_numbers.log"; echo "СТОП: разбор пилота 3 не дописал ожидания"; exit 1; }
+grep -E "^## |решающее|описательно" "$OUT/prereg_numbers.log" || true
 rm -rf "$OUT"/p_*
 """
 REP_N, SEED_REP = 2, 9_950_100
