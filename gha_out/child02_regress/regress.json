@@ -1,0 +1,11 @@
+{
+ "cases": {
+  "T1_FIX_s100": true,
+  "T2_ALT_50_s101": true,
+  "T3_NOISE_50_s102": true,
+  "T4_ALT_12_s103": true,
+  "T5_RND_s104": true,
+  "T6_ALT_75_s105": true
+ },
+ "all_same": true
+}
