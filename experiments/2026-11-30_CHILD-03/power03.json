@@ -265,7 +265,7 @@
    "false_confirm_if_no_effect": 0.0075,
    "false_reverse_if_no_effect": 0.0015,
    "power_as_pilot": 1.0,
-   "gets_verdict": true,
+   "gets_verdict": false,
    "bits_if_undecided": -2.7
   },
   "H4c": {
@@ -287,11 +287,10 @@
  },
  "family_false_verdicts_if_no_effect": {
   "checks": [
-   "H2c",
-   "H3c"
+   "H2c"
   ],
-  "nominal": 0.02,
-  "estimated": 0.021,
+  "nominal": 0.01,
+  "estimated": 0.012,
   "note": "сценарий «эффекта нет»: средние задач сдвинуты к нулю, разброс — как в пилоте"
  }
 }

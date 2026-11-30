@@ -167,6 +167,45 @@
     "dT": 0.06686
    },
    "same": true
+  },
+  "top_T7": {
+   "recheck": {
+    "indicator_top_share_all": 0.0,
+    "indicator_max_run": 0.875,
+    "truth_max_run": 0.842
+   },
+   "analysis": {
+    "indicator_top_share_all": 0.0,
+    "indicator_max_run": 0.875,
+    "truth_max_run": 0.842
+   },
+   "same": true
+  },
+  "top_T8": {
+   "recheck": {
+    "indicator_top_share_all": 0.0,
+    "indicator_max_run": 0.75,
+    "truth_max_run": 0.535
+   },
+   "analysis": {
+    "indicator_top_share_all": 0.0,
+    "indicator_max_run": 0.75,
+    "truth_max_run": 0.535
+   },
+   "same": true
+  },
+  "top_T9": {
+   "recheck": {
+    "indicator_top_share_all": 0.0,
+    "indicator_max_run": 0.6875,
+    "truth_max_run": 0.525
+   },
+   "analysis": {
+    "indicator_top_share_all": 0.0,
+    "indicator_max_run": 0.6875,
+    "truth_max_run": 0.525
+   },
+   "same": true
   }
  },
  "mismatches": []

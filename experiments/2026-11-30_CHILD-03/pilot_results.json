@@ -686,6 +686,74 @@
   "NOISE_50": 0.4053,
   "RND": 0.3927
  },
+ "top_check": {
+  "T7": {
+   "indicator_top_share_all": 0.0,
+   "indicator_top_share_by_arm": {
+    "FIX": 0.0,
+    "ALT_12": 0.0,
+    "ALT_25": 0.0,
+    "ALT_50": 0.0,
+    "ALT_75": 0.0,
+    "PAUSE_12": 0.0,
+    "PAUSE_25": 0.0,
+    "PAUSE_50": 0.0,
+    "PAUSE_75": 0.0,
+    "NOISE_50": 0.0,
+    "RND": 0.0
+   },
+   "indicator_max_run": 0.875,
+   "truth_max_run": 0.842,
+   "truth_gap_to_max": {
+    "ALT_50": 0.5301,
+    "PAUSE_50": 0.6099
+   }
+  },
+  "T8": {
+   "indicator_top_share_all": 0.0,
+   "indicator_top_share_by_arm": {
+    "FIX": 0.0,
+    "ALT_12": 0.0,
+    "ALT_25": 0.0,
+    "ALT_50": 0.0,
+    "ALT_75": 0.0,
+    "PAUSE_12": 0.0,
+    "PAUSE_25": 0.0,
+    "PAUSE_50": 0.0,
+    "PAUSE_75": 0.0,
+    "NOISE_50": 0.0,
+    "RND": 0.0
+   },
+   "indicator_max_run": 0.75,
+   "truth_max_run": 0.535,
+   "truth_gap_to_max": {
+    "ALT_50": 0.3411,
+    "PAUSE_50": 0.3763
+   }
+  },
+  "T9": {
+   "indicator_top_share_all": 0.0,
+   "indicator_top_share_by_arm": {
+    "FIX": 0.0,
+    "ALT_12": 0.0,
+    "ALT_25": 0.0,
+    "ALT_50": 0.0,
+    "ALT_75": 0.0,
+    "PAUSE_12": 0.0,
+    "PAUSE_25": 0.0,
+    "PAUSE_50": 0.0,
+    "PAUSE_75": 0.0,
+    "NOISE_50": 0.0,
+    "RND": 0.0
+   },
+   "indicator_max_run": 0.6875,
+   "truth_max_run": 0.525,
+   "truth_gap_to_max": {
+    "ALT_50": 0.235,
+    "PAUSE_50": 0.3019
+   }
+  }
+ },
  "tables": {
   "W_ind": {
    "FIX": {

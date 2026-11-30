@@ -1,11 +1,11 @@
 {
- "mutants": 60,
- "killed": 60,
+ "mutants": 75,
+ "killed": 75,
  "missed": [],
  "by_file": {
   "child03_analyze.py": {
-   "mutants": 34,
-   "killed": 34
+   "mutants": 38,
+   "killed": 38
   },
   "select_tasks.py": {
    "mutants": 7,
@@ -14,6 +14,10 @@
   "child03a_analyze.py": {
    "mutants": 19,
    "killed": 19
+  },
+  "report_tables03.py": {
+   "mutants": 11,
+   "killed": 11
   }
  }
 }
