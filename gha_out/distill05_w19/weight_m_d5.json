@@ -1,0 +1,146 @@
+{
+ "Р1:OLMo-2-0425-1B-Instruct": {
+  "rows": {
+   "16": {
+    "decisive": 0.891225,
+    "decisive_hi": 0.28526,
+    "side": 0.891225,
+    "side_hi": 0.28526,
+    "bits": 6.83
+   },
+   "17": {
+    "decisive": 0.919165,
+    "decisive_hi": 0.315265,
+    "side": 0.919165,
+    "side_hi": 0.315265,
+    "bits": 6.98
+   },
+   "18": {
+    "decisive": 0.940515,
+    "decisive_hi": 0.34663,
+    "side": 0.940515,
+    "side_hi": 0.34663,
+    "bits": 7.12
+   },
+   "19": {
+    "decisive": 0.95617,
+    "decisive_hi": 0.377945,
+    "side": 0.95617,
+    "side_hi": 0.377945,
+    "bits": 7.24
+   },
+   "20": {
+    "decisive": 0.9679,
+    "decisive_hi": 0.40847,
+    "side": 0.9679,
+    "side_hi": 0.40847,
+    "bits": 7.35
+   },
+   "21": {
+    "decisive": 0.977335,
+    "decisive_hi": 0.438455,
+    "side": 0.977335,
+    "side_hi": 0.438455,
+    "bits": 7.45
+   },
+   "22": {
+    "decisive": 0.983925,
+    "decisive_hi": 0.466425,
+    "side": 0.983925,
+    "side_hi": 0.466425,
+    "bits": 7.54
+   },
+   "23": {
+    "decisive": 0.98888,
+    "decisive_hi": 0.496075,
+    "side": 0.98888,
+    "side_hi": 0.496075,
+    "bits": 7.63
+   },
+   "24": {
+    "decisive": 0.99183,
+    "decisive_hi": 0.52515,
+    "side": 0.99183,
+    "side_hi": 0.52515,
+    "bits": 7.71
+   }
+  },
+  "monotone": true,
+  "m_eff": 24,
+  "bits_expect": 7.71,
+  "bits_at_m_eff": 7.71,
+  "same_as_expect": true
+ },
+ "Р2": {
+  "rows": {
+   "16": {
+    "decisive": 0.79352,
+    "decisive_hi": 0.211465,
+    "side": 0.79352,
+    "side_hi": 0.211465,
+    "bits": 6.4
+   },
+   "17": {
+    "decisive": 0.83263,
+    "decisive_hi": 0.234765,
+    "side": 0.83263,
+    "side_hi": 0.234765,
+    "bits": 6.55
+   },
+   "18": {
+    "decisive": 0.8648,
+    "decisive_hi": 0.259395,
+    "side": 0.8648,
+    "side_hi": 0.25939,
+    "bits": 6.7
+   },
+   "19": {
+    "decisive": 0.892625,
+    "decisive_hi": 0.28426,
+    "side": 0.892625,
+    "side_hi": 0.28426,
+    "bits": 6.83
+   },
+   "20": {
+    "decisive": 0.914615,
+    "decisive_hi": 0.30874999999999997,
+    "side": 0.914615,
+    "side_hi": 0.308745,
+    "bits": 6.95
+   },
+   "21": {
+    "decisive": 0.9333,
+    "decisive_hi": 0.333765,
+    "side": 0.9333,
+    "side_hi": 0.333765,
+    "bits": 7.06
+   },
+   "22": {
+    "decisive": 0.948295,
+    "decisive_hi": 0.357815,
+    "side": 0.948295,
+    "side_hi": 0.357815,
+    "bits": 7.16
+   },
+   "23": {
+    "decisive": 0.96037,
+    "decisive_hi": 0.381785,
+    "side": 0.96037,
+    "side_hi": 0.381785,
+    "bits": 7.25
+   },
+   "24": {
+    "decisive": 0.9685,
+    "decisive_hi": 0.408435,
+    "side": 0.9685,
+    "side_hi": 0.408435,
+    "bits": 7.35
+   }
+  },
+  "monotone": true,
+  "m_eff": 22,
+  "bits_expect": 7.16,
+  "bits_at_m_eff": 7.16,
+  "same_as_expect": true
+ }
+}
