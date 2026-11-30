@@ -2,10 +2,14 @@
 Таблица — journal/renumber_2026-11-30.json; разбор и порядок — docs/2026-11-30_merge_prep.md.
   python3 tools/merge_renumber.py noether   — в ветке cool-noether ДО вливания zealous-carson: в этот момент каждый совпавший номер в её файлах — её собственный
   python3 tools/merge_renumber.py knuth     — ПОСЛЕ вливания eloquent-knuth: заголовки четырёх её записей ERRORS (блок помечен строкой-разделителем)
+  python3 tools/merge_renumber.py councils_back — отмена сквозных номеров 84–91 у заседаний 48–55 ветки cool-noether (см. ниже)
   python3 tools/merge_renumber.py check     — после всех шагов: номера записей ERRORS и утверждений не повторяются
 Что меняет шаг noether: claims.jsonl (id и ссылки в записях этой ветки), journal/support_bits.json (ключи и ссылки), заголовки девяти записей
 journal/ERRORS.md, разделы 24–29 docs/PROJECT_MAP.md, добавления этой ветки в docs/PRIORITY.md и docs/PROPOSALS_INVENTORY.md, точечные замены
 в CLAUDE.md и PREPROMPT.md (список EXACT: каждая замена обязана сработать ровно указанное число раз, иначе скрипт останавливается, ничего не записав).
+Заседания совета. Шаг noether дал заседаниям 48–55 этой ветки сквозные номера 84–91 — только в таблице и в живых документах, файлы стенограмм
+остались под прежними номерами. Через час это отменено шагом councils_back: соседняя сессия берёт следующий номер заседания по именам файлов
+(наибольший 83) и заняла бы 84, а номеров 84–91 в именах файлов нет (ERRORS № 280). Заседания 48–55 двух веток различаются веткой, датой и опытом.
 Что не меняет: зарегистрированные PREREG, отчёты и их генераторы, стенограммы совета, выгрузки чата, тексты записей ERRORS и DECISIONS, строки ставок."""
 import json, os, re, subprocess, sys
 
@@ -14,7 +18,7 @@ T = json.load(open(os.path.join(ROOT, 'journal', 'renumber_2026-11-30.json'), en
 CL = T['claims']['map']
 ERR_N = {int(k): v for k, v in T['errors'][0]['map'].items()}
 ERR_K = {int(k): v for k, v in T['errors'][1]['map'].items()}
-CO = {int(k): v for k, v in T['councils']['map'].items()}
+CO = {48: 84, 49: 85, 50: 86, 51: 87, 52: 88, 53: 89, 54: 90, 55: 91}   # сквозные номера заседаний шага noether; отменены шагом councils_back, в таблице их больше нет
 SEC = {int(k): v for k, v in T['project_map']['sections'].items()}
 EDN = {int(k): v for k, v in T['project_map']['editions'].items()}
 CL_RE = re.compile(r'C-0(?:79|8\d|9[0-2])\b')
@@ -162,6 +166,44 @@ def step_knuth():
     open(os.path.join(ROOT, p), 'w', encoding='utf-8').write(t); print('перенумерация записей ERRORS ветки eloquent-knuth: 4 заголовка')
 
 
+BACK_EXACT = [
+    ('CLAUDE.md', '(предложение совета 85 — в файлах заседание 49 — после ERRORS № 271;', '(предложение совета 49 ветки `cool-noether` после ERRORS № 271;', 1),
+    ('PREPROMPT.md', '(совет 87; в файлах — 51).', '(совет 51 ветки `cool-noether`).', 1),
+    ('PREPROMPT.md', '(совет 91; в файлах — 55).', '(совет 55 ветки `cool-noether`).', 1),
+    ('PREPROMPT.md', '(№ 272, п. 2; совет 86, в файлах — 50).', '(№ 272, п. 2; совет 50 ветки `cool-noether`).', 1),
+    ('PREPROMPT.md', 'Например, совет 85 (в файлах — 49): 997 529 токенов', 'Например, совет 49 ветки `cool-noether`: 997 529 токенов', 1),
+    ('PREPROMPT.md', 'KAGGLE-01, совет 89 (в файлах — 53) — зарегистрированный K4', 'KAGGLE-01, совет 53 ветки `cool-noether` — зарегистрированный K4', 1),
+    ('PREPROMPT.md', 'голосование советов 85 (в файлах — 49) и 60 сорвалось на лимите.', 'голосование советов 49 (ветки `cool-noether`) и 60 сорвалось на лимите.', 1),
+    ('PREPROMPT.md', 'утверждения C-079…C-092 этой ветки — C-113…C-126, её заседания совета 48–55 — 84–91 (файлы стенограмм остались под прежними номерами). Ниже стоят новые номера.',
+     'утверждения C-079…C-092 этой ветки — C-113…C-126. Ниже стоят новые номера. Заседания совета 48–55 есть в двух ветках (`zealous-carson`, 13–14.11, и `cool-noether`, 28–29.11); номера им не меняли, '
+     'ссылка на заседание ветки `cool-noether` — с её именем.', 1),
+    ('PREPROMPT.md', 'запись ERRORS № 280, утверждение C-127, заседание совета 92.', 'запись ERRORS № 281, утверждение C-127, заседание совета 84.', 1),
+    ('docs/PROJECT_MAP.md', 'заседания совета 48–55 — 84–91 (файлы стенограмм остались под прежними номерами). Таблица',
+     'Заседания совета 48–55 в этих разделах — заседания ветки `cool-noether` (28–29.11.2026: CHILD-01, CHILD-01R, KAGGLE-01, CHILD-02), а не одноимённые заседания ветки `zealous-carson` (13–14.11.2026); номера заседаний не менялись. Таблица', 1),
+    ('docs/PROPOSALS_INVENTORY.md', 'Номера утверждений и заседаний совета в них приведены к общим (C-113…C-126; советы 84–91, прежний номер — в скобках); таблица',
+     'Номера утверждений в них приведены к общим (C-113…C-126). Советы 48–55 в этих пополнениях — заседания ветки `cool-noether` (28–29.11.2026), а не одноимённые заседания ветки `zealous-carson`; таблица', 1),
+    ('journal/DECISIONS.md', 'и советы 48–55 — прежние номера ветки `cool-noether` (после слияния — C-113…C-126, № 267–275 и 84–91). Таблица',
+     '— прежние номера ветки `cool-noether` (после слияния — C-113…C-126 и № 267–275); советы 48–55 в записях ниже — заседания ветки `cool-noether` (28–29.11.2026), номера заседаний не менялись. Таблица', 1),
+]
+BACK_RE = [(re.compile(r'\b([Сс]овет[а-я]*|[Зз]аседани[а-я]*) (8[4-9]|9[01]) \(в файлах — (4[89]|5[0-5])\)'), r'\1 \3'),
+           (re.compile(r'\(([Сс]овет[а-я]*|[Зз]аседани[а-я]*) (8[4-9]|9[01]); в файлах — (4[89]|5[0-5])\)'), r'(\1 \3)')]
+
+
+def step_councils_back():
+    out = {}
+    for p in ('docs/PROJECT_MAP.md', 'docs/PROPOSALS_INVENTORY.md'):
+        t = rd(p); n = 0
+        for rx, rep in BACK_RE:
+            t, k = rx.subn(rep, t); n += k
+        out[p] = t; print(f'{p}: возвращено упоминаний заседаний {n}')
+    for f, old, new, n in BACK_EXACT:
+        t = out.get(f) or rd(f); out[f] = exact(t, old, new, n, f)
+    for p, t in out.items():
+        assert 'в файлах —' not in t or p == 'PREPROMPT.md', p
+        open(os.path.join(ROOT, p), 'w', encoding='utf-8').write(t)
+    print('отмена сквозных номеров заседаний: изменено файлов', len(out))
+
+
 def step_check():
     nums = [int(m.group(1)) for x in rd('journal/ERRORS.md').split('\n') for m in [re.match(r'^## №\s*(\d+)', x)] if m]
     dup = sorted({n for n in nums if nums.count(n) > 1})
@@ -174,4 +216,4 @@ def step_check():
 
 
 if __name__ == '__main__':
-    {'noether': step_noether, 'knuth': step_knuth, 'check': step_check}[sys.argv[1]]()
+    {'noether': step_noether, 'knuth': step_knuth, 'councils_back': step_councils_back, 'check': step_check}[sys.argv[1]]()

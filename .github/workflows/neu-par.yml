@@ -26,7 +26,10 @@ jobs:
         run: |
           BEFORE="${{ github.event.before }}"
           if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then BEFORE="HEAD~1"; fi
-          list=$(git diff --name-only "$BEFORE" "${{ github.sha }}" -- 'gha_par/*.sh' | while read -r f; do [ -f "$f" ] && basename "$f" .sh; done | jq -R . | jq -cs .)
+          # 30.11.2026 (слияние веток, слово автора «делаеш все сам. сливай»): задание запускает только обычный коммит самой ветки.
+          # Коммит слияния и коммиты влитой ветки заданий не запускают: иначе пуш слияния запускает заново все задания влитой ветки
+          # (30.11 это были бы 818 заданий, среди них зарегистрированные тесты). --first-parent: только цепочка самой ветки; --no-merges: без коммитов слияния.
+          list=$(git log --first-parent --no-merges --name-only --format= "$BEFORE..${{ github.sha }}" -- 'gha_par/*.sh' | sort -u | while read -r f; do [ -n "$f" ] && [ -f "$f" ] && basename "$f" .sh; done | jq -R . | jq -cs .)
           echo "jobs=$list" >> "$GITHUB_OUTPUT"
           echo "задания: $list"
   run:
