@@ -2,8 +2,8 @@
   python3 child03_analyze.py selftest                              — самопроверка на синтетике с точным ответом
   python3 child03_analyze.py pilot <каталог> <вывод> <tasks.json>  — пилот (сиды 970–979) → pilot_results.json и pilot_cells.json
   python3 child03_analyze.py test <каталог> <вывод>                — тест (сиды 160–179), только после регистрации → child03_results.json
-Задачи — из tasks_selected.json (отбор по правилу RULES_BEFORE_DATA.md §2). Какие проверки получают вердикт — из verdict_checks.json
-(правило мощности §5): проверка без мощности не получает ярлыка вердикта в json (замок ERRORS № 245 ветки cool-noether).
+Это блок Б опыта (новые задачи T7–T9; RULES_AMENDED.md §3–4): задачи — из tasks_selected.json, ключ block_b. Какие проверки получают вердикт —
+из verdict_checks.json (правило мощности): проверка без мощности не получает ярлыка вердикта в json (замок ERRORS № 245 ветки cool-noether).
 Меры, разности, наклоны и проверка направления — функции child01_analyze.py (sha256 7daf3c43…); трёхсторонний исход, разность наклонов и проверка
 на один выброс — функции child02_analyze.py (sha256 d5a452b8…), без изменений.
 Единица проверки — сид; точная перестановка знаков полным перебором; 0,005 на сторону (stats01.py)."""
@@ -234,7 +234,11 @@ def selftest():
         g0 = good['kinds'].index('Z')
         bad('чтение: элита паузы не лучший по показателю — ловится', lambda j: j['series']['t_key'].__setitem__(g0, 0.123))
         bad('чтение: метки экзамена у паузы ловятся', lambda j: j.update(labels_total=16))
-        json.dump(good, open(p, 'w')); os.remove(os.path.join(d, 'T7_ALT_50_s1.json'))
+        json.dump(good, open(p, 'w'))
+        p2 = os.path.join(d, 'T8_ALT_50_s2.json'); good2 = json.load(open(p2)); j2 = json.loads(json.dumps(good2)); j2['kinds'] = j2['kinds'].replace('E', 'P'); json.dump(j2, open(p2, 'w'))
+        try: load(d, ST, expect_seeds=(1, 2)); chk('чтение: неверное расписание у ветви с экзаменом ловится', False)
+        except AssertionError: chk('чтение: неверное расписание у ветви с экзаменом ловится', True)
+        json.dump(good2, open(p2, 'w')); os.remove(os.path.join(d, 'T7_ALT_50_s1.json'))
         try: load(d, ST, expect_seeds=(1, 2)); chk('чтение: нехватка прогона ловится', False)
         except AssertionError: chk('чтение: нехватка прогона ловится', True)
     print(f'самопроверка: {sum(ok)} из {len(ok)} пройдено')
@@ -247,7 +251,7 @@ if __name__ == '__main__':
     assert selftest(), 'самопроверка не пройдена'
     folder, outdir = sys.argv[2], sys.argv[3]
     tfile = sys.argv[4] if len(sys.argv) > 4 else os.path.join(HERE, 'tasks_selected.json')
-    tasks = tuple(json.load(open(tfile, encoding='utf-8'))['tasks']); assert len(tasks) >= 3, f'задач меньше трёх: {tasks}'
+    tj = json.load(open(tfile, encoding='utf-8')); tasks = tuple(tj.get('block_b', tj['tasks'])); assert len(tasks) >= 3, f'задач меньше трёх: {tasks}'
     R = load(folder, tasks, expect_seeds=SEEDS[mode])
     if mode == 'pilot':
         o = analyze(R, tasks, None, pilot=True)
