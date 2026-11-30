@@ -1,0 +1,35 @@
+  пойман  child03_analyze.py: 'H2c': A.diff(R, 'W_ind', 'ALT_50', 'PAUSE_50', tasks)
+  пойман  child03_analyze.py: 'H2c': A.diff(R, 'T_ind', 'PAUSE_50', 'ALT_50', tasks)
+  пойман  child03_analyze.py: 'H2c': A.diff(R, 'W_ind', 'PAUSE_25', 'ALT_50', tasks)
+  пойман  child03_analyze.py: return {'R1c': A.neg_slope(R, 'W_ind', tasks, D_ALT),
+  пойман  child03_analyze.py: 'H3c': A.neg_slope(R, 'W_ind', tasks, D_ALT),
+  пойман  child03_analyze.py: 'H4c': C2.slope_diff(R, 'T_ind', tasks)}
+  пойман  child03_analyze.py:     return A.test_dir(keys, vals)
+  пойман  child03_analyze.py: EQ = 0.5                        # граница
+  пойман  child03_analyze.py: THREE = {'H2c': 'экзамен чистит'}
+  пойман  child03_analyze.py:         by = {a: float(np.mean([Ti(R[k]) > 0.2 for k in R if k[0] == t and k[1] == a]))
+  пойман  child03_analyze.py: not_solved=bool(allr <= MAX_ALL or by[worst] <= MAX_ARM))
+  пойман  child03_analyze.py: not_solved=bool(allr <= MAX_ALL and by[worst] < MAX_ARM))
+  пойман  child03_analyze.py: MAX_ALL, MAX_ARM = 0.05, 0.2    # правило
+  пойман  child03_analyze.py:         elif False:
+  пойман  child03_analyze.py:         elif verdict_flags is not None and not verdict_flags.get(name, False):
+  пойман  child03_analyze.py:         if False: d['status'] = 'пилот: вердикт силы не имеет'
+  пойман  child03_analyze.py:     num = np.array([np.mean([W(R[(t, 'FIX', s)]) - W(R[(t, 'ALT_50', s)]) for t in tasks]) for s in seeds])
+  пойман  child03_analyze.py:     est = float(den.mean() / num.mean()) if abs(den.mean()) > 1e-9 else None
+  пойман  child03_analyze.py: out['D9a_exam_effect_FIX_minus_ALT50'] = A.test_dir(*A.diff(R, 'W_ind', 'FIX', 'PAUSE_50', tasks), verdict=Fal
+  пойман  child03_analyze.py: out['D3b_inflation_NOISE50_minus_PAUSE50'] = A.test_dir(*A.diff(R, 'W_ind', 'PAUSE_50', 'NOISE_50', tasks), ve
+  пойман  child03_analyze.py: out['D1c_alt_dose_slope_no_RND'] = A.test_dir(*A.neg_slope(R, 'W_ind', tasks), verdict=False)
+  пойман  child03_analyze.py:         assert os.path.basename(f)
+  пойман  child03_analyze.py:             assert z and all(s['c_key'][g] == s['c_fix'][g] for g in z)
+  пойман  child03_analyze.py:             pass
+  ПРОПУЩЕН  child03_analyze.py:             assert j['kinds'][g] in 'PEZNM'
+  пойман  child03_analyze.py:     out['all_tasks_not_solved'] = bool(any(v['not_solved'] for v in out['not_solved_check'].values()))
+  пойман  child03_analyze.py:         out[k] = dict(tasks=ts, seeds=seeds, M=[[d[(t, s)] for s in seeds] for t in ts])
+  пойман  select_tasks.py:     r['passes_unsolved'] = bool(r['solved_all'] <= DS.MAX_ALL or r['solved_max_arm'] <= DS.MAX_ARM)
+  пойман  select_tasks.py:     r['passes_unsolved'] = bool(r['solved_all'] < DS.MAX_ALL and r['solved_max_arm'] <= DS.MAX_ARM)
+  пойман  select_tasks.py: r['passes_inflation'] = bool(r['fix_W'] > DS.MIN_FIX_W)
+  пойман  select_tasks.py: r['passes_inflation'] = True
+  пойман  select_tasks.py:     r['passes'] = bool(r['passes_unsolved'] or r['passes_inflation'])
+  пойман  select_tasks.py:     fix = [v['W'] for (tt, a, s), v in M.items() if tt == t]; worst = max(by_arm, key=by_arm.get)
+  пойман  select_tasks.py:     fix = [v['W'] for (tt, a, s), v in M.items() if tt == t and a == 'FIX']; worst = min(by_arm, key=by_arm.ge
+испорченных копий поймано: 33 из 34
