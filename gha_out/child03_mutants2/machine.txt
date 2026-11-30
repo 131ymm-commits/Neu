@@ -1,0 +1,13 @@
+начало: 05:25:34
+процессоров: 4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+GITHUB_SHA=427fbe61ed3f4a0d19378b9c28e5646ba0a87ad6 GITHUB_RUN_ID=46358264222
+0ce8507bd5e68dc878e35643d26290a2f3c5b305c0b81537b8eff7c747fa24c7  experiments/2026-11-30_CHILD-03/child03_analyze.py
+3beea6eb49fc34ce94510223662be56885ef9719a822322478e042e17afc1796  experiments/2026-11-30_CHILD-03/child03a_analyze.py
+7df4a9f1d48a0965ef04a478d86e49e57bc630f80f00e9e2c76b62d7ec34557a  experiments/2026-11-30_CHILD-03/select_tasks.py
+b27a4d3a3206046d33e2a55a9d6c214013ebb167028759d0166546795cb845bb  experiments/2026-11-30_CHILD-03/design_stats.py
+11bb951174d530c416c3b30d18d6f06296ef3577b43e9febd99c14cbd1226f84  experiments/2026-11-30_CHILD-03/mutants03.py
+d5a452b8c24c2d1f3f95f3d48d5add66929314ec544a686553fc6fc6dbef054c  experiments/2026-11-30_CHILD-03/child02_analyze.py
+7daf3c432c2324464cc62ae1a2ffa8069f384832fa4314ed0b574a54c37def90  experiments/2026-11-30_CHILD-03/child01_analyze.py
+14e9e056b3ad4357e0412206a0c22496404e6690e35c917ab878c630bab8eb67  experiments/2026-11-30_CHILD-03/stats01.py
+конец: 05:31:04
