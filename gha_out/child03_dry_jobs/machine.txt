@@ -1,0 +1,17 @@
+начало: 11:11:55
+процессоров: 4
+Model name:                              Intel(R) Xeon(R) 6975P-C
+GITHUB_SHA=0d3f87d7f5d3e13ab3281453ebce246609bb4ef0 GITHUB_RUN_ID=46406945623
+b6a901543fe9603fd40cec9e511a44b5435fe639d163015fe0a04ba08720a764  experiments/2026-11-30_CHILD-03/job_lib.sh
+e45bfe74667a4ebc0b647f9c01c1c9be1172de9b259abec8f26c210d33ee7773  experiments/2026-11-30_CHILD-03/make_test_jobs.sh
+013d67c9103d8792f512789dbedb62385f7edf847d2526cd10f95bf1659aca53  experiments/2026-11-30_CHILD-03/make_analyze_job.sh
+067aa4f11bc7490c3c56e444b9cd59b88b5418db687777c7ac0f219a5e716e66  experiments/2026-11-30_CHILD-03/make_report_job.sh
+8ca15bc03c4ed0bcf1ae7c4394f8dcc12b08a1bbb72edb5c3aa20df68510e022  experiments/2026-11-30_CHILD-03/test_analyze_job.sh.tmpl
+59bf0bf887efff710bfa1562e85c2288415245d476df82576199f1a8230987ac  experiments/2026-11-30_CHILD-03/report_job.sh.tmpl
+ebe69b2032b66b011b1fef5f4cc4a4d2d4038f829e28415f952749938e03b327  experiments/2026-11-30_CHILD-03/run_child03.py
+69dfac72856ddb0b7fae8d392e3a28af234e79e469e0f4899879e3854d1ea2d7  experiments/2026-11-30_CHILD-03/child03.py
+5ae59d81d38ae0247d261b606da5f4c0665973d2aef515b5cb013aa37857b12c  gha_out/child03_pilot_0/runs.tar.gz
+750a2f17b6e057c3c53c2fe65b6e415abe4fb50a22fff397f1138c22c10386b2  gha_out/child03_pilot_1/runs.tar.gz
+e72e4919f6e3383c17eda318c9a59aaf1bd98e67ace95f736517d132d6540999  gha_out/child03_pilot_2/runs.tar.gz
+980797b20b155e37c694c3d9361e6e5cf1dd01f1f330f172f357fa313bf51749  gha_out/child03_pilot_3/runs.tar.gz
+конец: 11:11:58
