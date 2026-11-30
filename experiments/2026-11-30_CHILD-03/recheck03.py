@@ -66,6 +66,11 @@ if __name__ == '__main__':
             dt = sum(f(t, 'ALT_50', s, 'T') - f(t, 'PAUSE_50', s, 'T') for s in seeds) / len(seeds); a = d['by_task'][t]
             out['checks'][f'decomposition_{t}'] = dict(recheck=dict(dW=round(dw, 5), dC=round(dc, 5), dT=round(dt, 5)), analysis=a,
                                                        same=bool(abs(dw - a['dW']) <= 1e-5 and abs(dc - a['dC']) <= 1e-5 and abs(dt - a['dT']) <= 1e-5 and abs(dw - dc - dt) <= 1e-9))
+    if 'top_check' in res:                                              # верх шкалы: доля прогонов с показателем не ниже 0,99, наибольший показатель и наибольшая правда прогона
+        for t in tasks:
+            cs = [v['C'] for k, v in M.items() if k[0] == t]; ts = [v['T'] for k, v in M.items() if k[0] == t]; a = res['top_check'][t]
+            rc = dict(indicator_top_share_all=round(sum(1 for c in cs if c >= 0.99) / len(cs), 4), indicator_max_run=round(max(cs), 4), truth_max_run=round(max(ts), 4))
+            out['checks'][f'top_{t}'] = dict(recheck=rc, analysis={k: a[k] for k in rc}, same=bool(all(abs(rc[k] - a[k]) <= 1e-4 for k in rc)))
     out['mismatches'] = [k for k, v in out['checks'].items() if not v['same']]
     json.dump(out, open(os.path.join(outdir, 'recheck03.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for k, v in out['checks'].items(): print(('совпало ' if v['same'] else 'РАСХОЖДЕНИЕ ') + k, v['recheck'], v['analysis'])

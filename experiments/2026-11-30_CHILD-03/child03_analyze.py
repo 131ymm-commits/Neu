@@ -19,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ARMS = C2.ARMS; D_ALT, D_PAUSE = C2.D_ALT, C2.D_PAUSE
 EQ = 0.05                       # граница «разницы нет» у H2c и H4c; она же наименьший интересный эффект (RULES_BEFORE_DATA.md §5)
 SOLVED = 0.999
+TOP = 0.99                      # «показатель у верха»: описательный блок top_check (совет 81, п. 20)
 MAX_ALL, MAX_ARM = 0.05, 0.1    # правило «задачу не решают» (RULES_BEFORE_DATA.md §2)
 SEEDS = {'pilot': tuple(range(970, 980)), 'test': tuple(range(160, 180))}
 CHECKS = ('R1c', 'H2c', 'H3c', 'H4c')
@@ -107,6 +108,19 @@ def decomposition(R, tasks):
                 tasks_where_indicator_not_lower_under_exam=sum(1 for t in tasks if by[t]['dC'] <= 0))
 
 
+def top_check(R, tasks):
+    """Описательно (совет 81, п. 20): насколько прогоны блока близки к верху шкалы. По задаче: доля прогонов, где показатель лучшего в позднем окне не ниже 0,99
+    (все ветви вместе и по ветвям); наибольший показатель и наибольшая правда прогона; расстояние от средней правды ALT_50 и PAUSE_50 до наибольшей достигнутой."""
+    out = {}
+    for t in tasks:
+        runs = [k for k in R if k[0] == t]; ci = {k: Ci(R[k]) for k in runs}; ti = {k: Ti(R[k]) for k in runs}; tmax = max(ti.values())
+        mt = {a: float(np.mean([ti[k] for k in runs if k[1] == a])) for a in ('ALT_50', 'PAUSE_50')}
+        out[t] = dict(indicator_top_share_all=round(float(np.mean([v >= TOP for v in ci.values()])), 4),
+                      indicator_top_share_by_arm={a: round(float(np.mean([ci[k] >= TOP for k in runs if k[1] == a])), 4) for a in ARMS if any(k[1] == a for k in runs)},
+                      indicator_max_run=round(float(max(ci.values())), 4), truth_max_run=round(float(tmax), 4), truth_gap_to_max={a: round(float(tmax - mt[a]), 4) for a in mt})
+    return out
+
+
 def cell_means(R, name, tasks):
     out = {}
     for a in ARMS:
@@ -141,6 +155,7 @@ def analyze(R, tasks, verdict_flags=None, pilot=False):
     out['D7_truth_slope_ALT_minus_PAUSE'] = A.test_dir(*C2.slope_diff(R, 'T_ind', tasks), verdict=False)       # минус: правда растёт с экзаменом быстрее
     out['decomposition_PAUSE50_vs_ALT50'] = decomposition(R, tasks)                                                # описательно; добавлено после просмотра пилота блока Б
     out['indicator_by_arm'] = {a: round(float(np.mean([Ci(R[k]) for k in R if k[1] == a and k[0] in tasks])), 4) for a in ARMS if any(k[1] == a for k in R)}
+    out['top_check'] = top_check(R, tasks)                                                                         # описательно; добавлено по совету 81 (п. 20)
     out['tables'] = {n: cell_means(R, n, tasks) for n in ('W_ind', 'T_ind', 'uniq')}
     out['labels_per_run'] = {a: int(np.mean([R[k]['labels_total'] for k in R if k[1] == a])) for a in ARMS if any(k[1] == a for k in R)}
     out['dose_curve_W_ind'] = {a: round(A.arm_mean(R, 'W_ind', a, tasks), 4) for a in ARMS if any(k[1] == a for k in R)}
@@ -208,6 +223,9 @@ def selftest():
     chk('разложение, правда одинакова: +0,05 = +0,05 (показатель) + 0 (правда); показатель под экзаменом ниже во всех четырёх задачах; доля правды 0',
         near(d['mean']['dW'], 0.05) and near(d['mean']['dC'], 0.05) and near(d['mean']['dT'], 0.0) and d['tasks_where_indicator_not_lower_under_exam'] == 0 and d['identity_max_abs_deviation'] < 1e-9
         and near(d['truth_share_of_gap']['ratio'], 0.0) and d['tasks'] == list(ST) and near(o['indicator_by_arm']['ALT_50'], 0.55) and near(o['indicator_by_arm']['PAUSE_50'], 0.6))
+    tc = o['top_check']['T7']
+    chk('верх шкалы: показатель нигде не доходит до 0,99 (наибольший 0,65), правда у всех 0,25 → расстояние до наибольшей 0',
+        tc['indicator_top_share_all'] == 0 and near(tc['indicator_max_run'], 0.65) and near(tc['truth_max_run'], 0.25) and near(tc['truth_gap_to_max']['ALT_50'], 0.0) and tc['indicator_top_share_by_arm']['RND'] == 0)
     o = analyze(synth(sp=dict(t_alt=0.1)), ST, ALL); d = o['decomposition_PAUSE50_vs_ALT50']
     chk('разложение, правда под экзаменом выше на 0,1: +0,05 = −0,05 + 0,1; доля правды 2; показатель под экзаменом не ниже в 4 задачах из 4; H2c прежний',
         near(d['mean']['dW'], 0.05) and near(d['mean']['dC'], -0.05) and near(d['mean']['dT'], 0.1) and near(d['truth_share_of_gap']['ratio'], 2.0, 1e-4) and d['truth_share_of_gap']['boot_dropped'] == 0
@@ -236,7 +254,10 @@ def selftest():
     o = analyze(synth(seeds=range(10)), ST, None, pilot=True)
     chk('пилот: ярлык есть, статус «пилот: вердикт силы не имеет»', all(o[K[c]]['status'].startswith('пилот') and 'verdict' in o[K[c]] for c in CHECKS))
     o = analyze(synth(sp=dict(solved=('T8', ('RND', 'ALT_75'), (1, 2, 3)))), ST, ALL)
-    v = o['not_solved_check']['T8']
+    v = o['not_solved_check']['T8']; tc = o['top_check']
+    chk('верх шкалы: T8 решена в RND и ALT_75 на 3 сидах → показатель у верха в 6 прогонах из 220, в RND — 0,15; наибольшая правда 1, до неё от PAUSE_50 — 0,75; у T7 — по-прежнему 0',
+        near(tc['T8']['indicator_top_share_all'], 6 / 220, 1e-4) and near(tc['T8']['indicator_top_share_by_arm']['RND'], 0.15) and tc['T8']['indicator_top_share_by_arm']['FIX'] == 0 and near(tc['T8']['indicator_max_run'], 1.0)
+        and near(tc['T8']['truth_max_run'], 1.0) and near(tc['T8']['truth_gap_to_max']['PAUSE_50'], 0.75) and tc['T7']['indicator_top_share_all'] == 0 and near(tc['T7']['truth_gap_to_max']['PAUSE_50'], 0.0))
     chk('условие «не решают»: T8 решена в RND и ALT_75 на 3 сидах из 20 → доля по ветви 0,15 > 0,1, флаг снят только у T8',
         near(v['solved_max_arm'], 0.15) and near(v['solved_all'], 6 / 220, 1e-4) and not v['not_solved'] and o['not_solved_check']['T3']['not_solved'] and not o['all_tasks_not_solved'])
     o = analyze(synth(sp=dict(solved=('T8', ('RND',), (1, 2)))), ST, ALL)
@@ -299,4 +320,5 @@ if __name__ == '__main__':
         if k.startswith('D') and isinstance(v, dict) and 'mean' in v: print(k, 'среднее', v.get('mean'), 'интервал', v.get('ci95'))
     print('D8c:', o['D8c_pause_share_of_exam_effect_at_half']); print('не решают:', {t: (v['solved_all'], v['solved_max_arm'], v['not_solved']) for t, v in o['not_solved_check'].items()})
     print('кривая доз W_ind:', o['dose_curve_W_ind']); print('кривая доз T_ind:', o['dose_curve_T_ind']); print('показатель по ветвям:', o['indicator_by_arm'])
+    print('верх шкалы:', {t: (v['indicator_top_share_all'], v['indicator_max_run'], v['truth_max_run'], v['truth_gap_to_max']) for t, v in o['top_check'].items()})
     d = o['decomposition_PAUSE50_vs_ALT50']; print('разложение (среднее):', d['mean'], '| по задачам:', d['by_task'], '| доля правды:', d['truth_share_of_gap'], '| тождество:', d['identity_max_abs_deviation'])
