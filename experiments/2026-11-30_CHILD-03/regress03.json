@@ -1,0 +1,13 @@
+{
+ "cases": {
+  "T3_PAUSE_50_s140": true,
+  "T1_ALT_50_s141": true,
+  "T3_FIX_s142": true,
+  "T5_NOISE_50_s143": true,
+  "T2_PAUSE_12_s144": true,
+  "T6_RND_s145": true,
+  "T3_ALT_75_s146": true,
+  "T1_PAUSE_75_s147": true
+ },
+ "all_same": true
+}
