@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""OCSHUF-01: хеши регистрации (sha256). --write — записать prereg_hashes_ocshuf.json при регистрации; --verify — сверить
+(задания теста начинают с этой сверки; расхождение — код 1 и СТОП). Пути — от корня репозитория.
+Список: код опыта, тесты, расчёт чисел, гипотеза и PREREG, шаблоны заданий теста, вывод пилота и задания чисел; код OCCOR-01
+и OCGEO-01, от которого зависят калибровка, выбор и ИОИ; три файла answers.json (пилот OCCOR-01, тесты OCCOR-01 и OCMIX-01).
+Строки калибровки OCSHUF-01 в tools/self_calibration.py сверяются отдельно (до исхода — ожидание 0,95 и исход None)."""
+import hashlib
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+E = 'experiments/2026-11-30_OCSHUF-01'
+FILES = [f'{E}/{x}' for x in ('ocshuf.py', 'test_ocshuf.py', 'prereg_numbers_ocshuf.py', 'prereg_hashes_ocshuf.py', 'HYPOTHESIS.md',
+                              'PREREG-OCSHUF-01.md', 'jobs/ocshuf_test_occor.sh', 'jobs/ocshuf_test_ocmix.sh')] + [
+    'gha_out/ocshuf_pilot/pilot.json', 'gha_out/ocshuf_numbers/numbers.json', 'gha_out/ocshuf_numbers/prereg_numbers.log',
+    'experiments/2026-11-14_OCCOR-01/analyze_occor.py', 'experiments/2026-11-14_OCCOR-01/analyze_occor_test.py',
+    'experiments/2026-11-14_OCGEO-01/analyze_ocgeo.py', 'experiments/2026-11-14_OCGEO-01/analyze_ocgeo_test.py',
+    'experiments/2026-11-14_OCCOR-01/pilot/out/answers.json', 'experiments/2026-11-14_OCCOR-01/run/out/answers.json',
+    'experiments/2026-11-14_OCMIX-01/run/out/answers.json']
+DST = os.path.join(HERE, 'prereg_hashes_ocshuf.json')
+
+
+def sha(p):
+    return hashlib.sha256(open(os.path.join(ROOT, p), 'rb').read()).hexdigest()
+
+
+def calib_rows():
+    s = open(os.path.join(ROOT, 'tools/self_calibration.py'), encoding='utf-8').read()
+    return [ln.strip() for ln in s.splitlines() if ln.strip().startswith("('OCSHUF-01'")]
+
+
+def main(a):
+    if '--write' in a:
+        json.dump(dict(files={p: sha(p) for p in FILES if not p.endswith('prereg_hashes_ocshuf.json')}, calib=calib_rows()),
+                  open(DST, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print(f'записано: {len(FILES)} файлов, строк калибровки {len(calib_rows())}')
+        return 0
+    ref = json.load(open(DST, encoding='utf-8'))
+    bad = [p for p, h in ref['files'].items() if not os.path.exists(os.path.join(ROOT, p)) or sha(p) != h]
+    cal = calib_rows()
+    pending = [c for c in cal if re.search(r",\s*0\.95,\s*None,", c)]
+    if cal != ref['calib'] and len(pending) == len(ref['calib']):
+        bad.append('строки калибровки OCSHUF-01 изменились до исхода')
+    print('сверка хешей: ' + ('совпало (%d файлов)' % len(ref['files']) if not bad else 'расхождения ' + str(bad)))
+    return 0 if not bad else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

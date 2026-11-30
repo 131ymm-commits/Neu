@@ -1,0 +1,26 @@
+{
+ "files": {
+  "experiments/2026-11-30_OCSHUF-01/ocshuf.py": "64c2e9010c03f9282f15412864be08ff1ea42a2afa6cefdeb55eb9010fef90a0",
+  "experiments/2026-11-30_OCSHUF-01/test_ocshuf.py": "122138f7a37b5bd2f34ab524f1be6575ceb88e3c18ec68859131c3d53f07d452",
+  "experiments/2026-11-30_OCSHUF-01/prereg_numbers_ocshuf.py": "8fdca4693fccd716d068afed30cf23f5feca6418a349343665fa21c76fa8fde0",
+  "experiments/2026-11-30_OCSHUF-01/prereg_hashes_ocshuf.py": "ed51e0ce205f5fc953372664fdd9f1c76f314f22dfabfe5800a444941d98c4f8",
+  "experiments/2026-11-30_OCSHUF-01/HYPOTHESIS.md": "65507e94082d86a49c8242c3a9e638239cc9610be949f0b6d770f9d5860d3866",
+  "experiments/2026-11-30_OCSHUF-01/PREREG-OCSHUF-01.md": "ca04572c59df0dff182d051947f8a51cb754cd504033f815003fa56f45ff7172",
+  "experiments/2026-11-30_OCSHUF-01/jobs/ocshuf_test_occor.sh": "d8e5d5265ca2994283c496d4e00c9cf4abbafd5d832993a431263e264dce05f9",
+  "experiments/2026-11-30_OCSHUF-01/jobs/ocshuf_test_ocmix.sh": "34e219fe858fd8d25ad4d8f1bc44e8d17382270edc7ab2a9a8bdd65ccc89fed7",
+  "gha_out/ocshuf_pilot/pilot.json": "656b579cedd52f604eeb655c76e65b8dee7e4295012aaf8ee4d0dc7aaeed62d2",
+  "gha_out/ocshuf_numbers/numbers.json": "0a377c23092a0b625da05bfffbba3dc6c26e6d3173631f8b0d5ccd0b2db3d8a2",
+  "gha_out/ocshuf_numbers/prereg_numbers.log": "98fa6ceea397e7d8d937edfa7fb41205e5871b9c5b58e9f9c9d699f4ab71496f",
+  "experiments/2026-11-14_OCCOR-01/analyze_occor.py": "3210343c6dfba697bb489f01572be42683c76e8f7f18b5adbd031a046c7a5c27",
+  "experiments/2026-11-14_OCCOR-01/analyze_occor_test.py": "65f7965378bca68517af2bfd781858cd9e28204e7f1ddf1d0af23f3b631955ca",
+  "experiments/2026-11-14_OCGEO-01/analyze_ocgeo.py": "d7724c385718ec5fade09cf385b69edd730230cd8423b2bc87274a2c9214ffca",
+  "experiments/2026-11-14_OCGEO-01/analyze_ocgeo_test.py": "2aee14122df8bc287fe4a49b33dafa98c76ce3c85230ece2cbd41a03c85194ca",
+  "experiments/2026-11-14_OCCOR-01/pilot/out/answers.json": "9edf45c8b07afd12c5e835919ef2d9336bf8b3f38b735cb56b18c8b93b0eb883",
+  "experiments/2026-11-14_OCCOR-01/run/out/answers.json": "997f02f0aecf13459afbb577850b42b530babcd690df1e6a1ca091fad0e4ec4c",
+  "experiments/2026-11-14_OCMIX-01/run/out/answers.json": "815bee77360ea570298598a6326abc56cd267d785ba096bf2005557f9702250a"
+ },
+ "calib": [
+  "('OCSHUF-01', 'E1 П1 «больше»: D = ИОИ(LR-SHUF) − ИОИ(LR-AGREE) > 0 на тесте OCCOR-01 (LR-AGREE на признаках чужой головы хуже; интервал BC 0,0025 на сторону)', 'PREREG-OCSHUF-01 §6', 'вероятность', 0.95, None, '(после пилота) 0,95 × P(«больше») при эффекте пилота (D +0,2114 по 50 перестановкам; SE теста 0,0227); numbers.json; ждёт результата'),",
+  "('OCSHUF-01', 'E2 П2 «больше»: то же на тесте OCMIX-01 (сдвиг a ∈ [200, 299])', 'PREREG-OCSHUF-01 §6', 'вероятность', 0.95, None, '(после пилота) 0,95 × P(«больше») при эффекте пилота OCCOR-01; перенос эффекта на другой сдвиг не учтён; numbers.json; ждёт результата'),"
+ ]
+}
