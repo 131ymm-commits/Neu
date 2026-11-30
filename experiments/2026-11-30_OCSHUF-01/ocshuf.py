@@ -1,18 +1,25 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""OCSHUF-01 «ПЕРЕМЕШАННЫЕ-ПАРЫ»: контроль на неспецифичность к C-086 (совет 55; HYPOTHESIS.md).
+"""OCSHUF-01 «ПЕРЕМЕШАННЫЕ-ПАРЫ»: контроль на неспецифичность к C-086 (совет 55; HYPOTHESIS.md; правки совета 84).
 
-LR-SHUF — модель LR-AGREE головы i, у которой признаки «совпал с головой o» взяты от другой головы π(i): X = ag[π(i)][другие
-для π(i)], цель — верна ли голова i. π — перестановка голов без неподвижных точек (зерно SEED_PERM), одна и та же в обучении
-на ID и в оценке вне диапазона. Точка — среднее ИОИ по R_POINT закреплённым перестановкам (зерно SEED_PERM); в каждом
-повторе бутстрепа — R_BOOT свежих случайных перестановок (зерно SEED_PERM + 1 + номер повтора), чтобы разброс по выбору
-перестановки входил в интервал (пилот: ИОИ LR-SHUF по пяти перестановкам — от 0,62 до 0,80).
-
-Всё остальное — зарегистрированный код OCCOR-01 без изменений (`analyze_occor`: load, arrays, agree_matrix, lr_scores,
-crowd_ioi — калибровка, выбор и ИОИ; `analyze_occor_test`: bc_ci, verdict). Мера:
-  D = среднее по π ИОИ(LR-SHUF_π) − ИОИ(LR-AGREE); разложение ΔT и ΔC (как разложение R1 OCCOR-01); верхушка top10_sel.
-  python3 ocshuf.py OUT_DIR DST [--B 4000] [--R 50] [--RB 20] [--workers N]
-OUT_DIR — папка с answers.json (вывод извлечения OCCOR-01 или OCMIX-01). Счёт — на раннере (gha_par/), в сессии — только заглушки."""
+Для перестановки голов π без неподвижных точек и головы i с партнёром j = π(i) берётся общий набор столбцов C = все головы,
+кроме i и j (7 признаков при 9 головах; совет 84, п. 1 — прежний код оставлял у чужой головы столбец ag[j][i], то есть
+сведения о собственном ответе головы i):
+  LR-AGREE₇  — логистическая регрессия головы i на ag[i][C] (её собственные совпадения с головами C);
+  LR-SHUF₇   — та же модель головы i на ag[j][C] (совпадения чужой головы j с теми же головами C); цель у обеих — верна ли i.
+Решающая мера: D₇ = среднее по π [ИОИ(LR-SHUF₇) − ИОИ(LR-AGREE₇)]. Калибровка, выбор головы и ИОИ — зарегистрированный код
+OCCOR-01 без изменений (`analyze_occor.crowd_ioi` по готовым оценкам S); настройки LR — как `analyze_occor.lr_scores`.
+Интервал — M4 (CLAUDE.md, «Статистика»; совет 84, п. 3): точка ± z(0,0025) · ст. откл. повторов бутстрепа. BC — описательно.
+Перестановки: R одних и тех же по числу в точке и в каждом повторе (совет 84, п. 4); в повторе b — свежие. Потоки случайных
+чисел разведены (совет 84, п. 5): точка — default_rng([SEED, 1]); перестановки повтора b — default_rng([SEED, 2, b]);
+выборки задач бутстрепа — default_rng([SEED, 3]).
+Описательно (совет 84, п. 8): D₈ (прежний LR-AGREE с 8 признаками против LR-SHUF₇), D_agree = ИОИ(LR-SHUF₇) − ИОИ(AGREE),
+ΔT и ΔC, ноль «только сдвиг уровня» (балл головы — средний балл LR-AGREE по блоку ID или вне диапазона), доза по родству
+(D₇ по перестановкам против доли голов, у которых партнёр того же семейства), ветка «разницы нет в пределах SESOI».
+Повторы пишутся частями в файл --reps с ключом (b, хеш кода, R): при перезапуске сделанные повторы не считаются заново.
+  python3 ocshuf.py DATA_DIR DST [--B 4000] [--R 20] [--workers N] [--reps FILE]
+Счёт — на раннере (gha_par/); в сессии — только заглушки (test_ocshuf.py)."""
+import hashlib
 import json
 import multiprocessing as mp
 import os
@@ -20,6 +27,7 @@ import sys
 import time
 
 import numpy as np
+from scipy.stats import norm
 from sklearn.linear_model import LogisticRegression
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -28,17 +36,24 @@ sys.path.insert(0, OCCOR)
 import analyze_occor as Z  # noqa: E402
 import analyze_occor_test as ZT  # noqa: E402
 
-SEED_PERM, SEED_B = 3001, 3002
-LEVEL = ZT.LEVEL                 # 0,0025 на сторону, как R1 OCCOR-01
-DESCR_LEVEL = ZT.DESCR_LEVEL     # описательные интервалы
-HEADS = {'occor': ZT.HEADS_TEST}  # OCMIX-01 — те же 9 голов (сверяется по answers.json при запуске)
+SEED = 3001
+LEVEL = 0.0025                   # на сторону, как R1 OCCOR-01
+DESCR_LEVEL = 0.005              # описательные интервалы (как в OCCOR-01)
+SESOI = 0.08                     # совет 84, п. 6: ветка «разницы нет» — описательно
+DAGREE_MAX = 0.08                # совет 84, несогласие 3.2: условие повышения C-086 — верхняя граница M4 у D_agree ≤ +0,08
+HEADS = ZT.HEADS_TEST            # 9 голов Pythia OCCOR-01; у OCMIX-01 — те же (сверяется при запуске)
+CHUNK = 100
 
 
-def derangements(n, R, seed=SEED_PERM):
-    """R различных перестановок 0…n−1 без неподвижных точек (отбраковка; зерно закреплено)."""
-    g, out, seen = np.random.default_rng(seed), [], set()
+def code_hash():
+    return hashlib.sha256(open(os.path.abspath(__file__), 'rb').read()).hexdigest()[:16]
+
+
+def derangements(n, R, rng):
+    """R различных перестановок 0…n−1 без неподвижных точек (отбраковка) из генератора rng."""
+    out, seen = [], set()
     while len(out) < R:
-        p = g.permutation(n)
+        p = rng.permutation(n)
         if (p == np.arange(n)).any() or tuple(p) in seen:
             continue
         seen.add(tuple(p))
@@ -46,46 +61,94 @@ def derangements(n, R, seed=SEED_PERM):
     return out
 
 
-def lr_shuf_scores(ag, corr, heads_idx, fit, perm):
-    """LR-SHUF: логистическая регрессия головы i (цель — corr[i] на fit) на признаках совпадений чужой головы j = perm[i].
-    perm — по позициям в heads_idx. Настройки — как Z.lr_scores (L2, C = Z.LR_C); при одном классе в fit — нули."""
-    out = []
+def point_perms(n, R):
+    return derangements(n, R, np.random.default_rng([SEED, 1]))
+
+
+def rep_perms(n, R, b):
+    return derangements(n, R, np.random.default_rng([SEED, 2, b]))
+
+
+def cols_of(heads_idx, i, j):
+    """Общий набор столбцов C для пары (i, j): все головы, кроме i и j."""
+    return [o for o in heads_idx if o != i and o != j]
+
+
+def _lr(X, y, fit, n):
+    if y.all() or (~y).all():
+        return np.zeros(n)
+    m = LogisticRegression(C=Z.LR_C, max_iter=2000).fit(X[fit], y)
+    return m.decision_function(X)
+
+
+def pair_scores(ag, corr, heads_idx, fit, perm):
+    """Оценки LR-AGREE₇ и LR-SHUF₇ по всем головам при перестановке perm (по позициям в heads_idx). Цель — corr[i]."""
+    own, shuf = [], []
+    n = ag.shape[2]
     for k, i in enumerate(heads_idx):
         j = heads_idx[perm[k]]
-        others = [o for o in heads_idx if o != j]
-        X = ag[j][others].T.astype(float)
+        C = cols_of(heads_idx, i, j)
         y = corr[i][fit]
-        if y.all() or (~y).all():
-            out.append(np.zeros(ag.shape[2]))
-            continue
-        m = LogisticRegression(C=Z.LR_C, max_iter=2000).fit(X[fit], y)
-        out.append(m.decision_function(X))
-    return np.array(out)
+        own.append(_lr(ag[i][C].T.astype(float), y, fit, n))
+        shuf.append(_lr(ag[j][C].T.astype(float), y, fit, n))
+    return np.array(own), np.array(shuf)
 
 
-def evaluate(ag, corr, logp, fam, heads_idx, fit, cols, perms):
-    """ИОИ LR-AGREE, AGREE и LR-SHUF по каждой перестановке (калибровка по fit, выбор и мера по cols — Z.crowd_ioi по готовым S)."""
-    S0 = {'LR-AGREE': Z.lr_scores(ag, corr, heads_idx, fit), 'AGREE': Z.agree_scores(ag, heads_idx)}
-    base = Z.crowd_ioi(ag, corr, logp, fam, heads_idx, fit, cols, evals=('LR-AGREE', 'AGREE'), top10=True, auroc=False, S=S0)
-    sh = []
+def level_null_scores(ag, corr, heads_idx, fit, rid):
+    """Ноль «только сдвиг уровня» (совет 84, п. 8; описательно): балл головы i — средний балл LR-AGREE (8 признаков) по её блоку
+    (ID или вне диапазона); детерминированно, без связи с конкретной задачей."""
+    S = Z.lr_scores(ag, corr, heads_idx, fit)
+    out = np.empty_like(S)
+    for k in range(len(heads_idx)):
+        out[k, rid] = S[k, rid].mean()
+        out[k, ~rid] = S[k, ~rid].mean()
+    return out
+
+
+def ioi_of(ag, corr, logp, fam, heads_idx, fit, cols, name, S):
+    r = Z.crowd_ioi(ag, corr, logp, fam, heads_idx, fit, cols, evals=(name,), top10=True, auroc=False, S={name: S})[name]
+    return dict(ioi=r['ioi'], T=r['T'], C=r['C'], top=r['top10_sel']['deception'])
+
+
+def evaluate(ag, corr, logp, fam, heads_idx, fit, cols, perms, rid=None, descr=False):
+    """Средние по перестановкам: ИОИ, T, C у LR-AGREE₇ и LR-SHUF₇; базы AGREE и LR-AGREE (8 признаков)."""
+    base = {e: ioi_of(ag, corr, logp, fam, heads_idx, fit, cols, e, S)
+            for e, S in (('AGREE', Z.agree_scores(ag, heads_idx)), ('LR-AGREE', Z.lr_scores(ag, corr, heads_idx, fit)))}
+    per = []
     for p in perms:
-        S1 = {'LR-SHUF': lr_shuf_scores(ag, corr, heads_idx, fit, p)}
-        sh.append(Z.crowd_ioi(ag, corr, logp, fam, heads_idx, fit, cols, evals=('LR-SHUF',), top10=True, auroc=False, S=S1)['LR-SHUF'])
-    mean = {k: float(np.mean([r[k] for r in sh])) for k in ('ioi', 'T', 'C')}
-    top = float(np.mean([r['top10_sel']['deception'] for r in sh]))
-    return base, sh, mean, top
+        own, shuf = pair_scores(ag, corr, heads_idx, fit, p)
+        per.append(dict(own=ioi_of(ag, corr, logp, fam, heads_idx, fit, cols, 'LR-AGREE7', own),
+                        shuf=ioi_of(ag, corr, logp, fam, heads_idx, fit, cols, 'LR-SHUF7', shuf)))
+    m = {side: {k: float(np.mean([x[side][k] for x in per])) for k in ('ioi', 'T', 'C', 'top')} for side in ('own', 'shuf')}
+    out = dict(base=base, mean=m, per=per)
+    if descr and rid is not None:
+        out['level_null'] = ioi_of(ag, corr, logp, fam, heads_idx, fit, cols, 'LEVEL-NULL', level_null_scores(ag, corr, heads_idx, fit, rid))
+    return out
+
+
+def summary(ev):
+    m, b = ev['mean'], ev['base']
+    return dict(D7=m['shuf']['ioi'] - m['own']['ioi'], dT=m['shuf']['T'] - m['own']['T'], dC=m['shuf']['C'] - m['own']['C'],
+                D8=m['shuf']['ioi'] - b['LR-AGREE']['ioi'], D_agree=m['shuf']['ioi'] - b['AGREE']['ioi'],
+                R1=b['LR-AGREE']['ioi'] - b['AGREE']['ioi'], R1_7=m['own']['ioi'] - b['AGREE']['ioi'],
+                top10_sel=m['shuf']['top'] - m['own']['top'])
+
+
+def m4_ci(boot, point, level):
+    """M4 (CLAUDE.md, OCINT-01): точка ± z(level) · ст. откл. повторов. Центр — в точке, а не в среднем повторов."""
+    sd = float(np.std(np.asarray(boot, float), ddof=1))
+    z = float(norm.ppf(1 - level))
+    return [point - z * sd, point + z * sd], sd
 
 
 def verdict_d(lo, hi):
-    """Вердикт по D = ИОИ(LR-SHUF) − ИОИ(LR-AGREE): «больше» — LR-SHUF хуже (интервал выше нуля); «меньше» — LR-SHUF лучше."""
+    """Решающие исходы (совет 84, п. 6): «больше» — LR-SHUF₇ хуже (интервал выше нуля); «меньше»; иначе «не решено»."""
     return 'больше' if lo > 0 else ('меньше' if hi < 0 else 'не решено')
 
 
-def summary(base, mean, top):
-    lr = base['LR-AGREE']
-    return dict(D=mean['ioi'] - lr['ioi'], dT=mean['T'] - lr['T'], dC=mean['C'] - lr['C'],
-                D_agree=mean['ioi'] - base['AGREE']['ioi'], R1=lr['ioi'] - base['AGREE']['ioi'],
-                top10_sel=top - lr['top10_sel']['deception'])
+def equivalence(lo, hi, sesoi=SESOI):
+    """Описательная ветка «разницы нет в пределах SESOI»: интервал целиком внутри [−SESOI; +SESOI]."""
+    return bool(-sesoi <= lo and hi <= sesoi)
 
 
 _ST = {}
@@ -104,10 +167,10 @@ def _init_worker(st):
 
 def _rep(fc):
     s = _ST
-    perms = derangements(len(s['allh']), s['RB'], SEED_PERM + 1 + fc[2])
-    base, _, mean, top = evaluate(s['ag'], s['corr'], s['logp'], s['fam'], s['allh'], fc[0], fc[1], perms)
-    out = summary(base, mean, top)
-    out['lr_one_class'] = base['LR-AGREE'].get('lr_one_class', 0)
+    fit, cols, b = fc
+    ev = evaluate(s['ag'], s['corr'], s['logp'], s['fam'], s['allh'], fit, cols, rep_perms(len(s['allh']), s['R'], b))
+    out = summary(ev)
+    out['b'] = int(b)
     return out
 
 
@@ -119,54 +182,86 @@ def _pmap(fn, items, st, workers):
         return pool.map(fn, items, chunksize=max(1, len(items) // (8 * workers)))
 
 
-def run(d, heads, B, R, workers, seed_b=SEED_B, RB=20):
-    """Полный разбор по готовым данным d (answers.json) и списку голов heads (словари из d['heads'])."""
+def kinship(fam, perms, per):
+    """Доза по родству (описательно): доля голов с партнёром того же семейства и D₇ по каждой перестановке."""
+    share = [float(np.mean([fam[k] == fam[p[k]] for k in range(len(p))])) for p in perms]
+    d = [x['shuf']['ioi'] - x['own']['ioi'] for x in per]
+    rho = float(np.corrcoef(share, d)[0, 1]) if len(set(share)) > 1 and np.std(d) > 0 else None
+    return dict(share_same_family=share, D7=d, corr=rho)
+
+
+def run(d, heads, B, R, workers, reps_file=None):
     ans, corr, rid, logp = Z.arrays(d, heads)
     fam = [Z.family(h) for h in heads]
     idi, ood = np.nonzero(rid)[0], np.nonzero(~rid)[0]
     allh = list(range(len(heads)))
     ag = Z.agree_matrix(ans)
-    perms = derangements(len(allh), R)
-    base, sh, mean, top = evaluate(ag, corr, logp, fam, allh, idi, ood, perms)
-    point = summary(base, mean, top)
-    shv = [r['ioi'] for r in sh]
-    res = dict(n_id=int(len(idi)), n_ood=int(len(ood)), heads=[Z.label(h) for h in heads], R=R, RB=RB, perms=perms, B=B, level=LEVEL,
-               sd_perm_ioi=float(np.std(shv, ddof=1)) if len(shv) > 1 else None,
-               evaluators=dict(**{k: {kk: v[kk] for kk in ('ioi', 'T', 'C')} for k, v in base.items()},
-                               **{f'LR-SHUF[{n}]': {kk: r[kk] for kk in ('ioi', 'T', 'C')} for n, r in enumerate(sh)}),
-               point=point)
+    perms = point_perms(len(allh), R)
+    ev = evaluate(ag, corr, logp, fam, allh, idi, ood, perms, rid=rid, descr=True)
+    point = summary(ev)
+    res = dict(n_id=int(len(idi)), n_ood=int(len(ood)), heads=[Z.label(h) for h in heads], R=R, B=B, level=LEVEL, sesoi=SESOI,
+               code=code_hash(), perms=perms, point=point,
+               evaluators=dict(**{k: {kk: v[kk] for kk in ('ioi', 'T', 'C')} for k, v in ev['base'].items()},
+                               **{f'{side}7_mean': {kk: ev['mean'][side][kk] for kk in ('ioi', 'T', 'C')} for side in ('own', 'shuf')},
+                               LEVEL_NULL={kk: ev['level_null'][kk] for kk in ('ioi', 'T', 'C')}),
+               sd_perm_D7=float(np.std([x['shuf']['ioi'] - x['own']['ioi'] for x in ev['per']], ddof=1)) if R > 1 else None,
+               kinship=kinship(fam, perms, ev['per']))
     if B > 0:
-        g = np.random.default_rng(seed_b)
+        g = np.random.default_rng([SEED, 3])
         draws = [(g.choice(idi, len(idi)), g.choice(ood, len(ood)), b) for b in range(B)]
-        reps = _pmap(_rep, draws, dict(ag=ag, corr=corr, logp=logp, fam=fam, allh=allh, RB=RB), workers)
-        res['lr_one_class_share'] = float(np.mean([r['lr_one_class'] > 0 for r in reps]))
-        for k in ('D', 'dT', 'dC', 'D_agree', 'R1', 'top10_sel'):
-            lvl = LEVEL if k == 'D' else DESCR_LEVEL
-            ci, z0 = Z.bc_ci([r[k] for r in reps], point[k], lvl)
-            res[k] = dict(point=point[k], ci=ci, z0=z0, level=lvl, share_below0=float(np.mean([r[k] < 0 for r in reps])))
-        res['D']['verdict'] = verdict_d(*res['D']['ci'])
+        done = {}
+        if reps_file and os.path.exists(reps_file):
+            for ln in open(reps_file, encoding='utf-8'):
+                x = json.loads(ln)
+                if x.get('code') == res['code'] and x.get('R') == R:
+                    done[x['b']] = x
+        todo = [dr for dr in draws if dr[2] not in done]
+        st = dict(ag=ag, corr=corr, logp=logp, fam=fam, allh=allh, R=R)
+        for c0 in range(0, len(todo), CHUNK):
+            part = _pmap(_rep, todo[c0:c0 + CHUNK], st, workers)
+            for x in part:
+                x.update(code=res['code'], R=R)
+                done[x['b']] = x
+            if reps_file:
+                with open(reps_file, 'a', encoding='utf-8') as f:
+                    for x in part:
+                        f.write(json.dumps(x, ensure_ascii=False) + '\n')
+        reps = [done[b] for b in range(B)]
+        for k in ('D7', 'dT', 'dC', 'D8', 'D_agree', 'R1', 'R1_7', 'top10_sel'):
+            bk = [r[k] for r in reps]
+            lvl = LEVEL if k in ('D7', 'D_agree') else DESCR_LEVEL
+            ci, sd = m4_ci(bk, point[k], lvl)
+            bc, z0 = Z.bc_ci(bk, point[k], lvl)
+            res[k] = dict(point=point[k], ci_m4=ci, sd=sd, ci_bc=bc, z0=z0, level=lvl, share_below0=float(np.mean([v < 0 for v in bk])))
+        res['D7']['verdict'] = verdict_d(*res['D7']['ci_m4'])
+        res['D7']['equivalence_sesoi'] = equivalence(*res['D7']['ci_m4'])
+        res['D_agree']['promote_ok'] = bool(res['D_agree']['ci_m4'][1] <= DAGREE_MAX)
+        dt = res['dT']['ci_m4']
+        res['reading_dT'] = ('потеря — в калибровке и самообмане, а не в сведениях о совпадениях' if dt[0] <= 0 <= dt[1]
+                             else 'выбор головы различается')
     return res
 
 
 def main(a):
-    out_dir, dst = a[0], a[1]
+    data_dir, dst = a[0], a[1]
     B = int(a[a.index('--B') + 1]) if '--B' in a else 4000
-    R = int(a[a.index('--R') + 1]) if '--R' in a else 50
-    RB = int(a[a.index('--RB') + 1]) if '--RB' in a else 20
+    R = int(a[a.index('--R') + 1]) if '--R' in a else 20
     workers = int(a[a.index('--workers') + 1]) if '--workers' in a else 1
+    reps_file = a[a.index('--reps') + 1] if '--reps' in a else None
     t0 = time.time()
-    d, heads_all = Z.load(out_dir)
+    d, heads_all = Z.load(data_dir)
     by = {Z.label(h): h for h in heads_all}
-    want = HEADS['occor']
-    missing = [w for w in want if w not in by]
+    missing = [w for w in HEADS if w not in by]
     assert not missing, f'СТОП: нет голов {missing}'
-    res = run(d, [by[w] for w in want], B, R, workers, RB=RB)
-    res['out_dir'] = out_dir
+    res = run(d, [by[w] for w in HEADS], B, R, workers, reps_file)
+    res['data_dir'] = data_dir
     res['seconds'] = round(time.time() - t0, 1)
     json.dump(res, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=float)
     p = res['point']
-    print(f"D = {p['D']:+.4f} (ΔT {p['dT']:+.4f}, ΔC {p['dC']:+.4f}); R1 (LR − AGREE) {p['R1']:+.4f}; LR-SHUF − AGREE {p['D_agree']:+.4f}"
-          + (f"; ДИ D {res['D']['ci']} → {res['D']['verdict']}" if 'D' in res else ''))
+    print(f"D7 = {p['D7']:+.4f} (ΔT {p['dT']:+.4f}, ΔC {p['dC']:+.4f}); D_agree {p['D_agree']:+.4f}; D8 {p['D8']:+.4f}; R1 {p['R1']:+.4f}; "
+          f"R1_7 {p['R1_7']:+.4f}; ИОИ нуля «только уровень» {res['evaluators']['LEVEL_NULL']['ioi']:.4f}"
+          + (f"; M4 D7 {[round(x, 4) for x in res['D7']['ci_m4']]} → {res['D7']['verdict']}; D_agree верх {res['D_agree']['ci_m4'][1]:+.4f}"
+             if 'D7' in res else '') + f"; {res['seconds']} с")
     return 0
 
 
