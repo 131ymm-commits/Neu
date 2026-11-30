@@ -3,7 +3,8 @@
 import json, os, sys, re
 src, dst = sys.argv[1], sys.argv[2]
 # адрес сессии: переменная NEU_SESSION_URL (с 28.10.2026: прежде был вшит адрес одной сессии и попадал во все выгрузки)
-SESSION = os.environ.get('NEU_SESSION_URL', 'https://claude.ai/code/session_01EAUcgUVu3BhYQ16NUm8BDT')
+# 30.11.2026: запасного адреса больше нет — без переменной в шапку шёл адрес чужой сессии (ERRORS № 261)
+SESSION = os.environ.get('NEU_SESSION_URL') or 'не указана (переменная NEU_SESSION_URL не задана)'
 out = [f'# Журнал чата сессии\n\nСессия: {SESSION}\n'
        'Формат: реплики человека — полностью (длинные вставки сокращены до начала), ответы Claude — полностью, '
        'действия — одной строкой. Выводы инструментов и служебные сообщения среды не включены. Время — UTC (Берлин: UTC+1 зимой, UTC+2 летом).\n']
@@ -72,5 +73,7 @@ for line in open(src):
                 inp = x.get('input', {})
                 d = inp.get('description') or inp.get('subject') or inp.get('query') or inp.get('file_path') or inp.get('name') or ''
                 out.append(f'- _действие: {x.get("name")} — {str(d)[:160]}_\n')
-open(dst, 'w').write(''.join(out))
+text = ''.join(out)
+text = re.sub(r'claude-(?:fable|mythos|opus|sonnet|haiku)-\d[\w.\-]*', '[идентификатор модели скрыт]', text)   # идентификатор модели сессии в репозиторий не идёт (30.11.2026)
+open(dst, 'w').write(text)
 print(len(out), 'blocks')
