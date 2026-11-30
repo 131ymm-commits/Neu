@@ -32,7 +32,9 @@ def redact(t):
     return t
 ENV = (("This session's worker process was restarted", 'перезапуск рабочего процесса сессии'),   # 09.11.2026: прежде шли как «Человек»
        ('Another Claude session sent a message', 'сообщение другой сессии или отчёт подагента'),
-       ('<agent-message', 'отчёт подагента этой сессии'),                                   # 15.11.2026: шёл как «Человек» (ERRORS № 166)
+       # отчёт подагента ('<agent-message'): ветка zealous-carson с 15.11.2026 писала его одной строкой события среды (ERRORS № 166), ветка cool-noether
+       # с 28.11.2026 — блоком «Отчёт подагента (среда, не человек)» (agent_report ниже). После слияния 30.11.2026 оставлен блок: он не теряет текст отчёта,
+       # а строка здесь перехватывала сообщение раньше и делала agent_report мёртвым кодом (ERRORS № 281).
        ('[Request interrupted by user]', 'человек прервал ход Claude'))
 def env_event(txt):
     for head, label in ENV:
