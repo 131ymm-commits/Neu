@@ -3,6 +3,7 @@
   python3 tools/merge_union.py blocks <файл>                         — показать конфликтные блоки: строки и размеры сторон
   python3 tools/merge_union.py pick <ours|theirs> <файл> [...]       — в каждом блоке оставить одну сторону
   python3 tools/merge_union.py union <файл> [строка-разделитель]     — в каждом блоке: «их», затем разделитель, затем «наши»
+Порядок «наши, разделитель, их» (ветка, влитая позже, — в конец) — render(..., 'union-ours-first', разделитель) из кода.
 Файл читается из рабочего каталога (с метками <<<<<<< ======= >>>>>>>); вне блоков текст не меняется."""
 import sys
 
@@ -30,6 +31,7 @@ def render(chunks, how, divider=None):
         if c[0] == 'text': lines += c[1]
         elif how == 'ours': lines += c[1]
         elif how == 'theirs': lines += c[2]
+        elif how == 'union-ours-first': lines += c[1] + ([] if divider is None else [divider]) + c[2]   # «наши», разделитель, «их»
         else: lines += c[2] + ([] if divider is None else [divider]) + c[1]   # union: «их», разделитель (может быть пустой строкой), «наши»
     return '\n'.join(lines)
 
