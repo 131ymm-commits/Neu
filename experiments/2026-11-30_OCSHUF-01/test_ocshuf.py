@@ -11,7 +11,8 @@
   6. мутант «цель y взята от j» пойман: у всегда верной головы оценки — нули (один класс), у мутанта — нет;
   7. M4: центр интервала — точка, а не среднее повторов; полуширина — z · ст. откл.;
   8. исходы: «больше», «меньше», «не решено»; описательная ветка «разницы нет в пределах SESOI»;
-  9. продолжение с места: повторный запуск с тем же файлом повторов даёт тот же итог и не считает повторы заново.
+  9. продолжение с места: повторный запуск с тем же файлом повторов даёт тот же итог и не считает повторы заново;
+  10. база «одна лучшая голова» (ERRORS № 163) берёт голову с лучшей точностью на ID; оракул не ниже её T.
   python3 test_ocshuf.py        печатает ✓/✗ и «провалов: N»."""
 import os
 import sys
@@ -137,6 +138,13 @@ def main():
         r2 = O.run(d_small, d_small['heads'], B=12, R=3, workers=1, reps_file=rf)
         n2 = sum(1 for _ in open(rf, encoding='utf-8'))
         check('продолжение с места: тот же итог, повторы не считаются заново', r1['D7'] == r2['D7'] and n1 == n2 == 12, f'строк {n1} → {n2}')
+    dp = world('pos')
+    rr = O.run(dp, dp['heads'], B=0, R=2, workers=1)
+    a_, c_, rid_, l_ = O.Z.arrays(dp, dp['heads'])
+    acc_id = [c_[k][rid_].mean() for k in range(len(dp['heads']))]
+    check('база «одна лучшая голова»: выбрана голова с лучшей точностью на ID; оракул не ниже её T',
+          rr['evaluators']['ONE_BEST']['head'] == int(np.argmax(acc_id)) and rr['oracle_T'] >= rr['evaluators']['ONE_BEST']['T'],
+          f"голова {rr['evaluators']['ONE_BEST']['head']}, T {rr['evaluators']['ONE_BEST']['T']:.4f}, оракул {rr['oracle_T']:.4f}")
     print(f'провалов: {len(FAILS)} {FAILS}')
     return 1 if FAILS else 0
 

@@ -1,6 +1,6 @@
 #!/bin/bash
 # OCSHUF-01 «ПЕРЕМЕШАННЫЕ-ПАРЫ»: тест П1 — D на тестовых ответах OCCOR-01 (PREREG-OCSHUF-01.md). Сверка хешей регистрации, тесты
-# на заглушках (0 провалов, иначе СТОП), разбор: B = 4000, 50 перестановок в точке, 20 свежих в каждом повторе. Шаблон лежит в
+# на заглушках (0 провалов, иначе СТОП), разбор: B = 4000, R = 20 перестановок в точке и в каждом повторе (свежие), интервал M4; повторы пишутся частями с продолжением. Шаблон лежит в
 # jobs/: пуш регистрации ничего не запускает. Процессор раннера, без ключей.
 set -euo pipefail
 OUT=$(realpath "$1")
@@ -11,4 +11,4 @@ python3 -c "import numpy, scipy, sklearn, platform; print('версии: python'
 python3 $E/prereg_hashes_ocshuf.py --verify | tee "$OUT/hashes.log"
 python3 $E/test_ocshuf.py | tee "$OUT/tests.log" | tail -1
 grep -q "^провалов: 0 " "$OUT/tests.log" || { echo "СТОП: тесты не прошли"; exit 1; }
-python3 $E/ocshuf.py experiments/2026-11-14_OCCOR-01/run/out "$OUT/test.json" --B 4000 --R 50 --RB 20 --workers "$(nproc)" | tee "$OUT/test.log"
+python3 $E/ocshuf.py experiments/2026-11-14_OCCOR-01/run/out "$OUT/test.json" --B 4000 --R 20 --workers "$(nproc)" --reps "$OUT/reps.jsonl" | tee "$OUT/test.log"

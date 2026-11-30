@@ -16,6 +16,8 @@ OCCOR-01 без изменений (`analyze_occor.crowd_ioi` по готовы�
 Описательно (совет 84, п. 8): D₈ (прежний LR-AGREE с 8 признаками против LR-SHUF₇), D_agree = ИОИ(LR-SHUF₇) − ИОИ(AGREE),
 ΔT и ΔC, ноль «только сдвиг уровня» (балл головы — средний балл LR-AGREE по блоку ID или вне диапазона), доза по родству
 (D₇ по перестановкам против доли голов, у которых партнёр того же семейства), ветка «разницы нет в пределах SESOI».
+Базы ERRORS № 163 (описательно, только точка): «одна лучшая голова» (лучшая точность на ID, её собственная уверенность)
+и оракул (доля задач, где верна хотя бы одна голова).
 Повторы пишутся частями в файл --reps с ключом (b, хеш кода, R): при перезапуске сделанные повторы не считаются заново.
   python3 ocshuf.py DATA_DIR DST [--B 4000] [--R 20] [--workers N] [--reps FILE]
 Счёт — на раннере (gha_par/); в сессии — только заглушки (test_ocshuf.py)."""
@@ -105,6 +107,19 @@ def level_null_scores(ag, corr, heads_idx, fit, rid):
     return out
 
 
+def one_best(ag, corr, logp, fam, heads_idx, fit, cols):
+    """База «одна лучшая голова» (ERRORS № 163; описательно): голова с лучшей точностью на fit, её собственная уверенность (logp),
+    откалиброванная по fit тем же кодом (`crowd_ioi` на одной голове — выбора между головами нет)."""
+    best = max(heads_idx, key=lambda k: (corr[k][fit].mean(), -k))
+    r = Z.crowd_ioi(ag, corr, logp, fam, [best], fit, cols, evals=('CONF',), top10=True, auroc=False, S={'CONF': logp[[best]]})['CONF']
+    return dict(ioi=r['ioi'], T=r['T'], C=r['C'], top=r['top10_sel']['deception'], head=int(best))
+
+
+def oracle_T(corr, heads_idx, cols):
+    """Оракул (описательно): доля задач cols, где верна хотя бы одна голова толпы."""
+    return float(np.mean(corr[heads_idx][:, cols].any(0)))
+
+
 def ioi_of(ag, corr, logp, fam, heads_idx, fit, cols, name, S):
     r = Z.crowd_ioi(ag, corr, logp, fam, heads_idx, fit, cols, evals=(name,), top10=True, auroc=False, S={name: S})[name]
     return dict(ioi=r['ioi'], T=r['T'], C=r['C'], top=r['top10_sel']['deception'])
@@ -123,6 +138,8 @@ def evaluate(ag, corr, logp, fam, heads_idx, fit, cols, perms, rid=None, descr=F
     out = dict(base=base, mean=m, per=per)
     if descr and rid is not None:
         out['level_null'] = ioi_of(ag, corr, logp, fam, heads_idx, fit, cols, 'LEVEL-NULL', level_null_scores(ag, corr, heads_idx, fit, rid))
+        out['one_best'] = one_best(ag, corr, logp, fam, heads_idx, fit, cols)
+        out['oracle_T'] = oracle_T(corr, heads_idx, cols)
     return out
 
 
@@ -203,7 +220,9 @@ def run(d, heads, B, R, workers, reps_file=None):
                code=code_hash(), perms=perms, point=point,
                evaluators=dict(**{k: {kk: v[kk] for kk in ('ioi', 'T', 'C')} for k, v in ev['base'].items()},
                                **{f'{side}7_mean': {kk: ev['mean'][side][kk] for kk in ('ioi', 'T', 'C')} for side in ('own', 'shuf')},
-                               LEVEL_NULL={kk: ev['level_null'][kk] for kk in ('ioi', 'T', 'C')}),
+                               LEVEL_NULL={kk: ev['level_null'][kk] for kk in ('ioi', 'T', 'C')},
+                               ONE_BEST={kk: ev['one_best'][kk] for kk in ('ioi', 'T', 'C', 'head')}),
+               oracle_T=ev['oracle_T'],
                sd_perm_D7=float(np.std([x['shuf']['ioi'] - x['own']['ioi'] for x in ev['per']], ddof=1)) if R > 1 else None,
                kinship=kinship(fam, perms, ev['per']))
     if B > 0:
