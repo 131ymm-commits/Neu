@@ -1,0 +1,10 @@
+job_lib.sh — как в регистрации
+report_tables03.py — как в регистрации
+bets.json — как в регистрации
+verdict_checks.json — как в регистрации
+child03a_results.json — сумма как в задании анализа
+child03_results.json — сумма как в задании анализа
+recheck03a.json — сумма как в задании анализа
+recheck03.json — сумма как в задании анализа
+report_tables03.py: код 0
+{"verdicts": {"R1": "подтверждено", "H2": "не решено", "H3": "не решено", "H4": "подтверждено", "Ht": null, "Hc": null, "R1c": null, "H2c": "экзамен чистит", "H3c": null, "H4c": null}, "ceiling_control_passed": true, "established_C092": false, "established_C083": false, "bets_hit": 11, "brier": 0.0806}
