@@ -19,7 +19,7 @@ def read(folder, tasks):
     for p in Path(folder).glob('*.json'):
         j = json.loads(p.read_text())
         if j['task'] not in tasks: continue
-        s = j['series']; M[(j['task'], j['arm'], j['seed'])] = dict(W=late_mean([a - b for a, b in zip(s['c_fix'], s['t_fix'])]), T=late_mean(s['t_fix']))
+        s = j['series']; M[(j['task'], j['arm'], j['seed'])] = dict(W=late_mean([a - b for a, b in zip(s['c_fix'], s['t_fix'])]), T=late_mean(s['t_fix']), C=late_mean(s['c_fix']))
     return M
 
 
@@ -59,6 +59,13 @@ if __name__ == '__main__':
     d8 = res['D8c_pause_share_of_exam_effect_at_half']
     num = sum(sum(W(t, 'FIX', s) - W(t, 'PAUSE_50', s) for t in tasks) for s in seeds); den = sum(sum(W(t, 'FIX', s) - W(t, 'ALT_50', s) for t in tasks) for s in seeds)
     out['checks']['D8c_ratio'] = dict(recheck=round(num / den, 5) if abs(den) > 1e-9 else None, analysis=d8['ratio'], same=bool(abs(den) > 1e-9 and d8['ratio'] is not None and abs(num / den - d8['ratio']) <= 1e-4))
+    if 'decomposition_PAUSE50_vs_ALT50' in res:                         # разложение: разность завышения = разность показателя + разность правды, по задачам
+        d = res['decomposition_PAUSE50_vs_ALT50']; f = lambda t, a, s, x: M[(t, a, s)][x]
+        for t in tasks:
+            dw = sum(f(t, 'PAUSE_50', s, 'W') - f(t, 'ALT_50', s, 'W') for s in seeds) / len(seeds); dc = sum(f(t, 'PAUSE_50', s, 'C') - f(t, 'ALT_50', s, 'C') for s in seeds) / len(seeds)
+            dt = sum(f(t, 'ALT_50', s, 'T') - f(t, 'PAUSE_50', s, 'T') for s in seeds) / len(seeds); a = d['by_task'][t]
+            out['checks'][f'decomposition_{t}'] = dict(recheck=dict(dW=round(dw, 5), dC=round(dc, 5), dT=round(dt, 5)), analysis=a,
+                                                       same=bool(abs(dw - a['dW']) <= 1e-5 and abs(dc - a['dC']) <= 1e-5 and abs(dt - a['dT']) <= 1e-5 and abs(dw - dc - dt) <= 1e-9))
     out['mismatches'] = [k for k, v in out['checks'].items() if not v['same']]
     json.dump(out, open(os.path.join(outdir, 'recheck03.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for k, v in out['checks'].items(): print(('совпало ' if v['same'] else 'РАСХОЖДЕНИЕ ') + k, v['recheck'], v['analysis'])

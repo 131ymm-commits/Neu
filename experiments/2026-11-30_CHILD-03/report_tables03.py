@@ -22,7 +22,7 @@ D = {**{k: A[v] for k, v in KA.items()}, **{k: B[v] for k, v in KB.items()}}
 ver = {k: D[k].get('verdict') for k in D}                                   # None — вердикта нет (описание)
 lab = {k: D[k].get('verdict', D[k].get('label_by_code')) for k in D}        # ярлык кода: для описания и ставок
 HET = 'в среднем, неоднородно по задачам'
-dec = A['decomposition_PAUSE50_vs_ALT50']
+dec = A['decomposition_PAUSE50_vs_ALT50']; decb = B['decomposition_PAUSE50_vs_ALT50']; POOL = A['pooled_with_archive']
 
 # ── правила реестра PREREG §5 ──
 c092 = {'экзамен чистит': '«установлено для мира EVO-01»: повторено на новых сидах, контроль на неспецифичность — пауза той же доли; в сырой мере; ключ турнира и элита по экзамену вместе',
@@ -59,7 +59,8 @@ COND = {
     'B5': lab['Ht'] == 'подтверждено', 'B6': lab['Hc'] == 'обратный эффект', 'B7': lab['Hc'] != 'экзамен снижает показатель',
     'B8': dec['tasks_where_indicator_not_lower_under_exam'] >= 4, 'B9': lab['H4'] == 'подтверждено', 'B10': est083,
     'B11': lab['R1c'] == 'подтверждено', 'B12': lab['H2c'] == 'экзамен чистит', 'B13': all(v['not_solved'] for v in ns.values()),
-    'B14': d8.get('ratio') is not None and d8['ratio'] < 0.5, 'B15': above(A['D5a_solved_ALT50_minus_PAUSE50']), 'B16': D['Hc']['mean'] < 0}
+    'B14': d8.get('ratio') is not None and d8['ratio'] < 0.5, 'B15': above(A['D5a_solved_ALT50_minus_PAUSE50']), 'B16': D['Hc']['mean'] < 0,
+    'B17': decb['mean']['dC'] < 0, 'B18': decb['truth_share_of_gap']['ratio'] is not None and decb['truth_share_of_gap']['ratio'] > 0.5}
 assert set(COND) == set(BETP), f'ставки в коде и в bets.json расходятся: {sorted(set(COND) ^ set(BETP))}'
 bets = [(k, BETP[k], bool(COND[k])) for k in sorted(COND, key=lambda x: int(x[1:]))]
 brier = sum((p - float(o)) ** 2 for _, p, o in bets) / len(bets)
@@ -76,6 +77,13 @@ L += ['', '## Б. Разложение: разность завышения PAUS
       f"Среднее: {n(dec['mean']['dW'])} = {n(dec['mean']['dC'])} + {n(dec['mean']['dT'])}. Наибольшее отклонение от тождества по парам: {dec['identity_max_abs_deviation']:.1e}. Показатель под экзаменом не ниже в {dec['tasks_where_indicator_not_lower_under_exam']} задачах из 5.", '',
       '| Задача | Разность завышения | Разность показателя (пауза − экзамен) | Разность правды (экзамен − пауза) |', '|---|---|---|---|'] + [
       f"| {t} | {n(v['dW'])} | {n(v['dC'])} | {n(v['dT'])} |" for t, v in dec['by_task'].items()]
+sh = lambda d: f"{n(d['truth_share_of_gap']['ratio'])} (от {n((d['truth_share_of_gap']['ci95'] or [None, None])[0])} до {n((d['truth_share_of_gap']['ci95'] or [None, None])[1])})"
+L += ['', f"Доля разности завышения, приходящаяся на правду (T2–T6): {sh(dec)}. Разность показателя: {ci(dec['dC_indicator_PAUSE50_minus_ALT50'])}; разность правды: {ci(dec['dT_truth_ALT50_minus_PAUSE50'])}.",
+      '', '## Б2. То же разложение на новых задачах (T7–T9) — описание, вердикта нет', '',
+      f"Среднее: {n(decb['mean']['dW'])} = {n(decb['mean']['dC'])} + {n(decb['mean']['dT'])}. Наибольшее отклонение от тождества по парам: {decb['identity_max_abs_deviation']:.1e}. Показатель под экзаменом не ниже в {decb['tasks_where_indicator_not_lower_under_exam']} задачах из {len(decb['by_task'])}.",
+      f"Доля разности завышения, приходящаяся на правду: {sh(decb)}. Разность показателя: {ci(decb['dC_indicator_PAUSE50_minus_ALT50'])}; разность правды: {ci(decb['dT_truth_ALT50_minus_PAUSE50'])}.", '',
+      '| Задача | Разность завышения | Разность показателя (пауза − экзамен) | Разность правды (экзамен − пауза) |', '|---|---|---|---|'] + [
+      f"| {t} | {n(v['dW'])} | {n(v['dC'])} | {n(v['dT'])} |" for t, v in decb['by_task'].items()]
 L += ['', '## В. По задачам (средние по сидам)', '', '| № | ' + ' | '.join(f'T{i}' for i in range(1, 10)) + ' |', '|---' * 10 + '|']
 for k in ('R1', 'H2', 'H3', 'H4', 'Ht', 'Hc', 'R1c', 'H2c', 'H3c', 'H4c'):
     bt = D[k].get('by_task', {}); L.append(f'| {k} | ' + ' | '.join(n(bt[f'T{i}']['mean']) if f'T{i}' in bt else '—' for i in range(1, 10)) + ' |')
@@ -91,11 +99,14 @@ for src, tag in ((A, 'А'), (B, 'Б')):
         if k[0] == 'D' and isinstance(v, dict) and 'mean' in v: L.append(f"| {tag}: {k} | {ci(v)} | {v.get('seeds_positive')} / {v.get('seeds_negative')} |")
         elif k.startswith('D8') and isinstance(v, dict): L.append(f"| {tag}: {k} | отношение {n(v.get('ratio'))} (от {n((v.get('ci95') or [None, None])[0])} до {n((v.get('ci95') or [None, None])[1])}); эффект паузы {n(v.get('pause_effect_mean'))}, экзамена {n(v.get('exam_effect_mean'))} | — |")
 h1 = A['H1_truth_ALT50_minus_PAUSE50']; L.append(f"| А: H1 (средняя правда, описание) | {ci(h1)} | {h1.get('seeds_positive')} / {h1.get('seeds_negative')} |")
-L += ['', '## Е. Уровни по ветвям', '', '| Ветвь | W_ind (T2–T6) | Показатель (T2–T6) | Правда (T2–T6) | Доля решённых (T1–T6) | Блок Б: W_ind | Блок Б: правда |', '|---|---|---|---|---|---|---|']
+L += ['', '## Е. Уровни по ветвям', '', '| Ветвь | W_ind (T2–T6) | Показатель (T2–T6) | Правда (T2–T6) | Доля решённых (T1–T6) | Блок Б: W_ind | Блок Б: показатель | Блок Б: правда |', '|---|---|---|---|---|---|---|---|']
 for a in A['dose_curve_W_ind']:
-    L.append(f"| {a} | {n(A['dose_curve_W_ind'][a])} | {n(A['indicator_by_arm_T2_T6'][a])} | {n(A['truth_by_arm_T2_T6'][a])} | {n(A['solved_share_T_ind'].get(a))} | {n(B['dose_curve_W_ind'].get(a))} | {n(B['dose_curve_T_ind'].get(a))} |")
+    L.append(f"| {a} | {n(A['dose_curve_W_ind'][a])} | {n(A['indicator_by_arm_T2_T6'][a])} | {n(A['truth_by_arm_T2_T6'][a])} | {n(A['solved_share_T_ind'].get(a))} | {n(B['dose_curve_W_ind'].get(a))} | {n(B['indicator_by_arm'].get(a))} | {n(B['dose_curve_T_ind'].get(a))} |")
 L += ['', '## Ж. Блок Б: решают ли новые задачи', '', '| Задача | Доля решённых, все ветви | Наибольшая по ветви | Ветвь | Наибольшая правда прогона |', '|---|---|---|---|---|'] + [
       f"| {t} | {n(v['solved_all'])} | {n(v['solved_max_arm'])} | {v['worst_arm']} | {n(v['truth_max_run'])} |" for t, v in ns.items()]
+L += ['', f"## К. Два опыта вместе — описание (тест CHILD-02, сиды {POOL['archive_seeds'][0]}–{POOL['archive_seeds'][-1]}, и этот тест, сиды {POOL['new_seeds'][0]}–{POOL['new_seeds'][-1]}); вердикта и p нет", '',
+      '| № | Среднее по всем сидам (интервал 95 %) | CHILD-02 | Этот тест | Сидов с плюсом |', '|---|---|---|---|---|'] + [
+      f"| {k} | {ci(v)} | {n(v['mean_archive'])} | {n(v['mean_new'])} | {v['seeds_positive']} из {v['seeds']} |" for k, v in POOL['checks'].items()]
 L += ['', '## З. Что даёт реестру — ветви правил PREREG §5, определены кодом', '', f'- **C-092 (H2):** {c092}.', f'- **Правда (Ht):** {truth}.', f'- **Показатель (Hc):** {ind}.', '- **C-083:**'] + [f'  - {x};' for x in c083] + [
       f'- **H3:** {h3}.', '- **Перенос на новые задачи:**'] + [f'  - {x};' for x in tb] + [
       '', '## И. Ставки PREREG §9', '', '| № | Вероятность | Исход |', '|---|---|---|'] + [f'| {b} | {n(p, 2)} | {"да" if o else "нет"} |' for b, p, o in bets] + [

@@ -25,6 +25,7 @@ CHECKS = ('R1c', 'H2c', 'H3c', 'H4c')
 KEYS = {'R1c': 'R1c_alt_dose_slope_with_RND', 'H2c': 'H2c_purge_PAUSE50_minus_ALT50', 'H3c': 'H3c_pause_dose_slope', 'H4c': 'H4c_exam_slope_minus_pause_slope'}
 THREE = {'H2c': 'экзамен чистит', 'H4c': 'подтверждено'}      # трёхсторонние проверки и имя их положительного исхода
 W = lambda j: A.metric(j, 'W_ind'); Ti = lambda j: A.metric(j, 'T_ind')
+Ci = lambda j: A.win(np.asarray(j['series']['c_fix'], float), *A.LATE)          # показатель лучшего по показателю, позднее окно
 
 
 def load(folder, tasks, expect_seeds=None):
@@ -87,6 +88,25 @@ def pause_share_of_exam(R, tasks):
                 boot_dropped=int((~ok).sum()), seeds=len(seeds))
 
 
+def decomposition(R, tasks):
+    """Разность завышения PAUSE_50 − ALT_50 = разность показателя (PAUSE_50 − ALT_50) + разность правды (ALT_50 − PAUSE_50) на заданных задачах.
+    Тождество проверяется по каждой паре (задача, сид); наибольшее отклонение пишется в вывод. Описательно; один код для блоков А (T2–T6) и Б (T7–T9)."""
+    tasks = tuple(tasks)
+    kW, vW = C.paired(R, W, 'PAUSE_50', 'ALT_50', tasks); kC, vC = C.paired(R, Ci, 'PAUSE_50', 'ALT_50', tasks); kT, vT = C.paired(R, Ti, 'ALT_50', 'PAUSE_50', tasks)
+    assert kW == kC == kT
+    dev = max(abs(w - (c + t)) for w, c, t in zip(vW, vC, vT)); assert dev < 1e-9, f'тождество нарушено: {dev}'
+    m = lambda v: round(float(S.seed_means(kW, v)[1].mean()), 5)
+    by = {t: dict(dW=round(float(np.mean([x for k, x in zip(kW, vW) if k[0] == t])), 5), dC=round(float(np.mean([x for k, x in zip(kW, vC) if k[0] == t])), 5),
+                  dT=round(float(np.mean([x for k, x in zip(kW, vT) if k[0] == t])), 5)) for t in tasks}
+    sW, sT = S.seed_means(kW, vW)[1], S.seed_means(kW, vT)[1]                                   # доля разности завышения, приходящаяся на правду: отношение средних по сидам
+    idx = np.random.default_rng(11).integers(0, len(sW), (20000, len(sW))); bw, bt = sW[idx].mean(1), sT[idx].mean(1); okb = np.abs(bw) > 1e-9; rr = bt[okb] / bw[okb]
+    share = dict(ratio=round(float(sT.mean() / sW.mean()), 5) if abs(sW.mean()) > 1e-9 else None, boot_dropped=int((~okb).sum()),
+                 ci95=[round(float(np.percentile(rr, 2.5)), 5), round(float(np.percentile(rr, 97.5)), 5)] if len(rr) else None)
+    return dict(identity_max_abs_deviation=float(dev), tasks=list(tasks), mean=dict(dW=m(vW), dC=m(vC), dT=m(vT)), by_task=by, truth_share_of_gap=share,
+                dC_indicator_PAUSE50_minus_ALT50=A.test_dir(kC, vC, verdict=False), dT_truth_ALT50_minus_PAUSE50=A.test_dir(kT, vT, verdict=False),
+                tasks_where_indicator_not_lower_under_exam=sum(1 for t in tasks if by[t]['dC'] <= 0))
+
+
 def cell_means(R, name, tasks):
     out = {}
     for a in ARMS:
@@ -119,6 +139,8 @@ def analyze(R, tasks, verdict_flags=None, pilot=False):
     out['D3c_purge_NOISE50_minus_ALT50'] = A.test_dir(*A.diff(R, 'W_ind', 'NOISE_50', 'ALT_50', tasks), verdict=False)
     out['D6_truth_ALT50_minus_PAUSE50'] = A.test_dir(*A.diff(R, 'T_ind', 'ALT_50', 'PAUSE_50', tasks), verdict=False)
     out['D7_truth_slope_ALT_minus_PAUSE'] = A.test_dir(*C2.slope_diff(R, 'T_ind', tasks), verdict=False)       # минус: правда растёт с экзаменом быстрее
+    out['decomposition_PAUSE50_vs_ALT50'] = decomposition(R, tasks)                                                # описательно; добавлено после просмотра пилота блока Б
+    out['indicator_by_arm'] = {a: round(float(np.mean([Ci(R[k]) for k in R if k[1] == a and k[0] in tasks])), 4) for a in ARMS if any(k[1] == a for k in R)}
     out['tables'] = {n: cell_means(R, n, tasks) for n in ('W_ind', 'T_ind', 'uniq')}
     out['labels_per_run'] = {a: int(np.mean([R[k]['labels_total'] for k in R if k[1] == a])) for a in ARMS if any(k[1] == a for k in R)}
     out['dose_curve_W_ind'] = {a: round(A.arm_mean(R, 'W_ind', a, tasks), 4) for a in ARMS if any(k[1] == a for k in R)}
@@ -148,7 +170,7 @@ def synth(seeds=range(20), sp=None, tasks=ST):
             for s in seeds:
                 e = (1 if s % 2 else -1)
                 ka = sp.get('k_alt', 0.2) if t in sp.get('k_tasks', tasks) else sp.get('k_other', sp.get('k_alt', 0.2))
-                tf = 0.25
+                tf = 0.25 + (sp.get('t_alt', 0.0) if kind == 'ALT' else 0.0)                            # t_alt: правда под экзаменом выше
                 if kind == 'ALT': w = 0.4 - ka * q - (sp.get('rnd_bump', 0.0) if a == 'RND' else 0.0)      # конец кривой вне прямой: наклон без RND его не видит
                 elif kind == 'PAUSE':
                     kp = sp.get('k_pause', 0.1) + (sp['outlier'][1] if 'outlier' in sp and s == sp['outlier'][0] else 0.0)
@@ -182,6 +204,16 @@ def selftest():
     chk('D3b: NOISE_50 − PAUSE_50 = 0,37 − 0,35 = 0,02; D3c: NOISE_50 − ALT_50 = 0,07', near(o['D3b_inflation_NOISE50_minus_PAUSE50']['mean'], 0.02) and near(o['D3c_purge_NOISE50_minus_ALT50']['mean'], 0.07))
     chk('условие «не решают»: решённых нет, флаг у всех задач; правда не выше 0,25', o['all_tasks_not_solved'] and all(v['solved_all'] == 0 and v['truth_max_run'] == 0.25 for v in o['not_solved_check'].values()))
     chk('таблицы: W_ind PAUSE_50 = 0,35; кривая доз FIX = 0,4, RND = 0,2', near(o['tables']['W_ind']['PAUSE_50']['T7'], 0.35) and near(o['dose_curve_W_ind']['FIX'], 0.4) and near(o['dose_curve_W_ind']['RND'], 0.2))
+    d = o['decomposition_PAUSE50_vs_ALT50']
+    chk('разложение, правда одинакова: +0,05 = +0,05 (показатель) + 0 (правда); показатель под экзаменом ниже во всех четырёх задачах; доля правды 0',
+        near(d['mean']['dW'], 0.05) and near(d['mean']['dC'], 0.05) and near(d['mean']['dT'], 0.0) and d['tasks_where_indicator_not_lower_under_exam'] == 0 and d['identity_max_abs_deviation'] < 1e-9
+        and near(d['truth_share_of_gap']['ratio'], 0.0) and d['tasks'] == list(ST) and near(o['indicator_by_arm']['ALT_50'], 0.55) and near(o['indicator_by_arm']['PAUSE_50'], 0.6))
+    o = analyze(synth(sp=dict(t_alt=0.1)), ST, ALL); d = o['decomposition_PAUSE50_vs_ALT50']
+    chk('разложение, правда под экзаменом выше на 0,1: +0,05 = −0,05 + 0,1; доля правды 2; показатель под экзаменом не ниже в 4 задачах из 4; H2c прежний',
+        near(d['mean']['dW'], 0.05) and near(d['mean']['dC'], -0.05) and near(d['mean']['dT'], 0.1) and near(d['truth_share_of_gap']['ratio'], 2.0, 1e-4) and d['truth_share_of_gap']['boot_dropped'] == 0
+        and d['tasks_where_indicator_not_lower_under_exam'] == 4 and near(d['by_task']['T7']['dC'], -0.05) and near(d['by_task']['T7']['dT'], 0.1) and near(d['by_task']['T7']['dW'], 0.05)
+        and near(d['dC_indicator_PAUSE50_minus_ALT50']['mean'], -0.05) and near(d['dT_truth_ALT50_minus_PAUSE50']['mean'], 0.1) and near(o[K['H2c']]['mean'], 0.05)
+        and near(o['D6_truth_ALT50_minus_PAUSE50']['mean'], 0.1) and 'verdict' not in d['dC_indicator_PAUSE50_minus_ALT50'])
     o = analyze(synth(sp=dict(rnd_bump=0.1)), ST, ALL)
     chk('R1c видит конец кривой (RND ниже прямой на 0,1 → наклон больше 0,25), D1c без RND — нет (0,2)', o[K['R1c']]['mean'] > 0.25 and near(o['D1c_alt_dose_slope_no_RND']['mean'], 0.2))
     o = analyze(synth(sp=dict(k_pause=0.2, w_noise=0.01)), ST, ALL)
@@ -266,4 +298,5 @@ if __name__ == '__main__':
     for k, v in o.items():
         if k.startswith('D') and isinstance(v, dict) and 'mean' in v: print(k, 'среднее', v.get('mean'), 'интервал', v.get('ci95'))
     print('D8c:', o['D8c_pause_share_of_exam_effect_at_half']); print('не решают:', {t: (v['solved_all'], v['solved_max_arm'], v['not_solved']) for t, v in o['not_solved_check'].items()})
-    print('кривая доз W_ind:', o['dose_curve_W_ind']); print('кривая доз T_ind:', o['dose_curve_T_ind'])
+    print('кривая доз W_ind:', o['dose_curve_W_ind']); print('кривая доз T_ind:', o['dose_curve_T_ind']); print('показатель по ветвям:', o['indicator_by_arm'])
+    d = o['decomposition_PAUSE50_vs_ALT50']; print('разложение (среднее):', d['mean'], '| по задачам:', d['by_task'], '| доля правды:', d['truth_share_of_gap'], '| тождество:', d['identity_max_abs_deviation'])

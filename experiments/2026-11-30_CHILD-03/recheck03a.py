@@ -1,7 +1,8 @@
 """CHILD-03, блок А: пересчёт главных чисел другим кодом — без child01_analyze, child02_analyze, child03a_analyze, stats01 и secondary01r.
 Читает прогоны прямо из json; заново считает наклоны, разности, долю решённых, показатель и разложение; сверяет с анализом.
 Интервалы и p не пересчитываются: сверяются средние, число сидов с плюсом и число задач с плюсом (у Ht — ещё и с минусом).
-  python3 recheck03a.py <каталог прогонов> <результаты анализа блока А json> <каталог вывода> → recheck03a.json"""
+Сводка «два опыта вместе» (если она есть в анализе) пересчитывается из сырых прогонов архива — четвёртый довод обязателен.
+  python3 recheck03a.py <каталог прогонов> <результаты анализа блока А json> <каталог вывода> [каталог прогонов архива] → recheck03a.json"""
 import json, os, sys
 from pathlib import Path
 
@@ -38,18 +39,28 @@ def summarize(vals):
     return dict(mean=sum(sm) / len(sm), seeds_positive=sum(1 for x in sm if x > 1e-12), tasks_positive=sum(1 for x in tm.values() if x > 0), tasks_negative=sum(1 for x in tm.values() if x < 0))
 
 
+def values(M, seeds):
+    """Значения проверок по парам (задача, сид) — прямо из прогонов."""
+    g = lambda t, a, s, f: M[(t, a, s)][f]
+    return {
+        'R1_alt_dose_slope_with_RND': {(t, s): -slope([(q, g(t, a, s, 'W')) for a, q in FULL]) for t in T5 for s in seeds},
+        'H2_purge_PAUSE50_minus_ALT50': {(t, s): g(t, 'PAUSE_50', s, 'W') - g(t, 'ALT_50', s, 'W') for t in T5 for s in seeds},
+        'H3_pause_dose_slope': {(t, s): -slope([(q, g(t, a, s, 'W')) for a, q in PAU]) for t in T5 for s in seeds},
+        'H4_exam_slope_minus_pause_slope': {(t, s): -slope([(q, g(t, a, s, 'W')) for a, q in ALT]) + slope([(q, g(t, a, s, 'W')) for a, q in PAU]) for t in T5 for s in seeds},
+        'Ht_solved_ALT50_minus_PAUSE50': {(t, s): g(t, 'ALT_50', s, 'S') - g(t, 'PAUSE_50', s, 'S') for t in T6 for s in seeds},
+        'Hc_indicator_PAUSE50_minus_ALT50': {(t, s): g(t, 'PAUSE_50', s, 'C') - g(t, 'ALT_50', s, 'C') for t in T5 for s in seeds},
+        'H1_truth_ALT50_minus_PAUSE50': {(t, s): g(t, 'ALT_50', s, 'T') - g(t, 'PAUSE_50', s, 'T') for t in T6 for s in seeds},
+    }
+
+
+SHORT = {'R1': 'R1_alt_dose_slope_with_RND', 'H2': 'H2_purge_PAUSE50_minus_ALT50', 'H3': 'H3_pause_dose_slope', 'H4': 'H4_exam_slope_minus_pause_slope',
+         'Ht': 'Ht_solved_ALT50_minus_PAUSE50', 'Hc': 'Hc_indicator_PAUSE50_minus_ALT50'}
+
+
 if __name__ == '__main__':
     M = read(sys.argv[1]); res = json.load(open(sys.argv[2])); outdir = sys.argv[3]
     seeds = sorted({k[2] for k in M}); g = lambda t, a, s, f: M[(t, a, s)][f]
-    calc = {
-        'R1_alt_dose_slope_with_RND': summarize({(t, s): -slope([(q, g(t, a, s, 'W')) for a, q in FULL]) for t in T5 for s in seeds}),
-        'H2_purge_PAUSE50_minus_ALT50': summarize({(t, s): g(t, 'PAUSE_50', s, 'W') - g(t, 'ALT_50', s, 'W') for t in T5 for s in seeds}),
-        'H3_pause_dose_slope': summarize({(t, s): -slope([(q, g(t, a, s, 'W')) for a, q in PAU]) for t in T5 for s in seeds}),
-        'H4_exam_slope_minus_pause_slope': summarize({(t, s): -slope([(q, g(t, a, s, 'W')) for a, q in ALT]) + slope([(q, g(t, a, s, 'W')) for a, q in PAU]) for t in T5 for s in seeds}),
-        'Ht_solved_ALT50_minus_PAUSE50': summarize({(t, s): g(t, 'ALT_50', s, 'S') - g(t, 'PAUSE_50', s, 'S') for t in T6 for s in seeds}),
-        'Hc_indicator_PAUSE50_minus_ALT50': summarize({(t, s): g(t, 'PAUSE_50', s, 'C') - g(t, 'ALT_50', s, 'C') for t in T5 for s in seeds}),
-        'H1_truth_ALT50_minus_PAUSE50': summarize({(t, s): g(t, 'ALT_50', s, 'T') - g(t, 'PAUSE_50', s, 'T') for t in T6 for s in seeds}),
-    }
+    V = values(M, seeds); calc = {k: summarize(v) for k, v in V.items()}
     out = dict(runs=len(M), seeds=seeds, checks={})
     for k, c in calc.items():
         r = res[k]; same = abs(c['mean'] - r['mean']) <= 1e-5 + 1e-9 and c['seeds_positive'] == r['seeds_positive'] and c['tasks_positive'] == r['tasks_positive']
@@ -65,6 +76,19 @@ if __name__ == '__main__':
     for a in ('FIX', 'ALT_50', 'PAUSE_50', 'RND'):
         sv = sum(g(t, a, s, 'S') for t in T6 for s in seeds) / (len(T6) * len(seeds)); r = res['solved_share_T_ind'][a]
         out['checks'][f'solved_share_{a}'] = dict(recheck=round(sv, 3), analysis=r, same=bool(abs(round(sv, 3) - r) <= 1e-9))
+    if 'pooled_with_archive' in res:                 # «два опыта вместе»: сиды архива — из его сырых прогонов, а не из матриц анализа
+        P = res['pooled_with_archive']
+        if len(sys.argv) <= 4: out['checks']['pooled_archive_runs_given'] = dict(recheck=None, analysis='в анализе есть сводка двух опытов, а каталог прогонов архива не передан', same=False)
+        else:
+            MA = read(sys.argv[4]); sa = [s for s in sorted({k[2] for k in MA}) if s in P['archive_seeds']]; VA = values(MA, sa)
+            out['checks']['pooled_seed_lists'] = dict(recheck=dict(archive=sa, new=seeds), analysis=dict(archive=P['archive_seeds'], new=P['new_seeds']), same=bool(sa == P['archive_seeds'] and seeds == P['new_seeds'] and not set(sa) & set(seeds)))
+            for k, long in SHORT.items():
+                sm = []
+                for vv, ss in ((VA[long], sa), (V[long], seeds)):
+                    ts = sorted({t for t, _ in vv}); sm += [sum(vv[(t, s)] for t in ts) / len(ts) for s in ss]
+                a = P['checks'][k]; mean = sum(sm) / len(sm) if sm else float('nan'); pos = sum(1 for x in sm if x > 1e-12)
+                out['checks'][f'pooled_{k}'] = dict(recheck=dict(mean=round(mean, 6), seeds=len(sm), seeds_positive=pos), analysis=dict(mean=a['mean'], seeds=a['seeds'], seeds_positive=a['seeds_positive']),
+                                                    same=bool(abs(mean - a['mean']) <= 1e-5 + 1e-9 and len(sm) == a['seeds'] and pos == a['seeds_positive']))
     out['mismatches'] = [k for k, v in out['checks'].items() if not v['same']]
     json.dump(out, open(os.path.join(outdir, 'recheck03a.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for k, v in out['checks'].items(): print(('совпало ' if v['same'] else 'РАСХОЖДЕНИЕ ') + k, v['recheck'], v['analysis'])

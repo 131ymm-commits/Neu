@@ -1,9 +1,11 @@
 """CHILD-03, блок А: повтор CHILD-02 на новых сидах и разложение «показатель и правда» (RULES_AMENDED.md §4).
   python3 child03a_analyze.py selftest                    — самопроверка на синтетике с точным ответом
-  python3 child03a_analyze.py archive_test <каталог> <вывод> — тест CHILD-02 (сиды 140–159): сухой прогон анализа → archive_test_results.json
   python3 child03a_analyze.py archive <каталог> <вывод>   — тест и пилот CHILD-02 (30 сидов): только матрицы для мощности → archive_cells.json
                                                             (полный анализ на 30 сидах невозможен: точный перебор знаков допускает не больше 22 сидов)
-  python3 child03a_analyze.py test <каталог> <вывод>      — тест (сиды 160–179), только после регистрации → child03a_results.json
+  python3 child03a_analyze.py archive_test <каталог> <вывод> [archive_cells.json] — тест CHILD-02 (сиды 140–159): сухой прогон анализа → archive_test_results.json;
+                                                            с третьим доводом — ещё и сухой прогон сводки «два опыта вместе» (пилот CHILD-02, сиды 960–969, плюс эти 20)
+  python3 child03a_analyze.py test <каталог> <вывод> [archive_cells.json] — тест (сиды 160–179), только после регистрации → child03a_results.json;
+                                                            сводка «два опыта вместе» — с тестом CHILD-02 (сиды 140–159) из archive_cells.json рядом с кодом
 Повтор (R1, H2, H3) и H4, H1 считает child02_analyze.analyze без изменений (sha256 d5a452b8…). Новое здесь:
   Ht — доля решённых, ALT_50 минус PAUSE_50, T1–T6; правило по задачам — не больше одной задачи с отрицательным средним;
   Hc — показатель лучшего по показателю, PAUSE_50 минус ALT_50, T2–T6; трёхсторонний исход с границей ±0,05;
@@ -20,14 +22,14 @@ import secondary01r as C
 HERE = os.path.dirname(os.path.abspath(__file__))
 T6, T5 = A.TASKS6, A.TASKS_INFL
 EQ = 0.05; SOLVED = 0.999
-SEEDS = {'archive': tuple(range(140, 160)) + tuple(range(960, 970)), 'archive_test': tuple(range(140, 160)), 'test': tuple(range(160, 180))}
+SEEDS = {'archive': tuple(range(140, 160)) + tuple(range(960, 970)), 'archive_test': tuple(range(140, 160)), 'archive_pilot': tuple(range(960, 970)), 'test': tuple(range(160, 180))}
 REPL = ('R1', 'H2', 'H3')                       # повтор зарегистрированных проверок: вердикт при любой мощности
 NEW = ('H4', 'Ht', 'Hc')                        # новые: вердикт только при мощности не ниже 0,5
 KEYS = {'R1': 'R1_alt_dose_slope_with_RND', 'H2': 'H2_purge_PAUSE50_minus_ALT50', 'H3': 'H3_pause_dose_slope', 'H4': 'H4_exam_slope_minus_pause_slope',
         'Ht': 'Ht_solved_ALT50_minus_PAUSE50', 'Hc': 'Hc_indicator_PAUSE50_minus_ALT50'}
 UP = {'R1': 'подтверждено', 'H2': 'экзамен чистит', 'H3': 'подтверждено', 'H4': 'подтверждено', 'Ht': 'подтверждено', 'Hc': 'экзамен снижает показатель'}
 W = lambda j: A.metric(j, 'W_ind'); Ti = lambda j: A.metric(j, 'T_ind')
-Ci = lambda j: A.win(np.asarray(j['series']['c_fix'], float), *A.LATE)          # показатель лучшего по показателю, позднее окно
+Ci = C3.Ci                                    # показатель лучшего по показателю, позднее окно (код — в child03_analyze.py)
 sol = lambda j: float(Ti(j) > SOLVED)
 
 
@@ -58,21 +60,8 @@ def neg_slope_f(R, f, tasks, doses):
 
 
 def decomposition(R):
-    """Разность завышения PAUSE_50 − ALT_50 = разность показателя (PAUSE_50 − ALT_50) + разность правды (ALT_50 − PAUSE_50); T2–T6.
-    Тождество проверяется по каждой паре (задача, сид); наибольшее отклонение пишется в вывод."""
-    kW, vW = C.paired(R, W, 'PAUSE_50', 'ALT_50', T5); kC, vC = C.paired(R, Ci, 'PAUSE_50', 'ALT_50', T5); kT, vT = C.paired(R, Ti, 'ALT_50', 'PAUSE_50', T5)
-    assert kW == kC == kT
-    dev = max(abs(w - (c + t)) for w, c, t in zip(vW, vC, vT)); assert dev < 1e-9, f'тождество нарушено: {dev}'
-    m = lambda v: round(float(S.seed_means(kW, v)[1].mean()), 5)
-    by = {t: dict(dW=round(float(np.mean([x for k, x in zip(kW, vW) if k[0] == t])), 5), dC=round(float(np.mean([x for k, x in zip(kW, vC) if k[0] == t])), 5),
-                  dT=round(float(np.mean([x for k, x in zip(kW, vT) if k[0] == t])), 5)) for t in T5}
-    sW, sT = S.seed_means(kW, vW)[1], S.seed_means(kW, vT)[1]                                   # доля разности завышения, приходящаяся на правду: отношение средних по сидам
-    idx = np.random.default_rng(11).integers(0, len(sW), (20000, len(sW))); bw, bt = sW[idx].mean(1), sT[idx].mean(1); okb = np.abs(bw) > 1e-9; rr = bt[okb] / bw[okb]
-    share = dict(ratio=round(float(sT.mean() / sW.mean()), 5) if abs(sW.mean()) > 1e-9 else None, boot_dropped=int((~okb).sum()),
-                 ci95=[round(float(np.percentile(rr, 2.5)), 5), round(float(np.percentile(rr, 97.5)), 5)] if len(rr) else None)
-    return dict(identity_max_abs_deviation=float(dev), mean=dict(dW=m(vW), dC=m(vC), dT=m(vT)), by_task=by, truth_share_of_gap=share,
-                dT_truth_ALT50_minus_PAUSE50_T2_T6=A.test_dir(kT, vT, verdict=False),
-                tasks_where_indicator_not_lower_under_exam=sum(1 for t in T5 if by[t]['dC'] <= 0))
+    """Разность завышения PAUSE_50 − ALT_50 = разность показателя + разность правды; T2–T6. Код — child03_analyze.decomposition (общий с блоком Б)."""
+    return C3.decomposition(R, T5)
 
 
 def analyze(R, verdict_flags=None, archive=False):
@@ -110,6 +99,20 @@ def cells(R):
         ts = sorted({t for t, _ in keys}); seeds = sorted({s for _, s in keys}); d = dict(zip(keys, vals))
         out[k] = dict(tasks=ts, seeds=seeds, M=[[d[(t, s)] for t in ts] for s in seeds])
     return out
+
+
+def pooled_two(arch_cells, new_cells, arch_seeds):
+    """Два опыта вместе, описательно (как «два опыта вместе» в CHILD-01R): средние по сидам архива (сиды arch_seeds из archive_cells.json)
+    и нового набора; среднее, интервал — бутстреп средних по сидам (20 000 повторов, зерно 7), число сидов с плюсом. Вердикта и p нет: данные архива уже видены."""
+    out = {}; used = None; new_seeds = None
+    for k in REPL + NEW:
+        a = arch_cells[k]; ma = [float(np.mean(row)) for s, row in zip(a['seeds'], a['M']) if s in arch_seeds]; mb = [float(np.mean(row)) for row in new_cells[k]['M']]
+        ua = [s for s in a['seeds'] if s in arch_seeds]; assert used in (None, ua) and new_seeds in (None, new_cells[k]['seeds']) and not set(ua) & set(new_cells[k]['seeds']), 'наборы сидов у проверок расходятся или пересекаются'
+        used, new_seeds = ua, new_cells[k]['seeds']
+        m = np.array(ma + mb); b = m[np.random.default_rng(7).integers(0, len(m), (20000, len(m)))].mean(1)
+        out[k] = dict(seeds=len(m), seeds_archive=len(ma), mean=round(float(m.mean()), 5), mean_archive=round(float(np.mean(ma)), 5), mean_new=round(float(np.mean(mb)), 5),
+                      ci95=[round(float(np.percentile(b, 2.5)), 5), round(float(np.percentile(b, 97.5)), 5)], seeds_positive=int(np.sum(m > S.TIE)))
+    return dict(status='описание: данные архива уже видены; вердикта и p нет', archive_seeds=list(used), new_seeds=list(new_seeds), checks=out)
 
 
 # ───────── самопроверка на синтетике ─────────
@@ -177,6 +180,16 @@ def selftest():
     chk('архив: ярлыки есть у всех шести, статус «архив: вердикт силы не имеет»', all(o[K[c]]['status'].startswith('архив') and 'verdict' in o[K[c]] for c in REPL + NEW))
     c = cells(C2.synth(seeds=range(10)))
     chk('матрицы для мощности: R1, H2, H3, H4, Hc — 10 × 5; Ht — 10 × 6; Hc = −0,05 в каждой клетке', all(len(c[k]['M']) == 10 and len(c[k]['M'][0]) == 5 for k in ('R1', 'H2', 'H3', 'H4', 'Hc')) and len(c['Ht']['M'][0]) == 6 and np.allclose(c['Hc']['M'], -0.05))
+    ca = cells(C2.synth(seeds=list(range(140, 160)) + list(range(960, 970)))); cn = cells(C2.synth(seeds=range(160, 180), sp=dict(k_alt=0.4)))
+    pt = pooled_two(ca, cn, SEEDS['archive_test']); pc = pt['checks']
+    chk('два опыта вместе: 20 сидов архива (пилот 960–969 не входит) и 20 новых; H2: 0,05 и 0,15 → 0,1; R1: 0,2 и 0,4 → 0,3',
+        pc['H2']['seeds'] == 40 and pc['H2']['seeds_archive'] == 20 and near(pc['H2']['mean'], 0.1) and near(pc['H2']['mean_archive'], 0.05) and near(pc['H2']['mean_new'], 0.15) and near(pc['R1']['mean'], 0.3) and pc['H2']['seeds_positive'] == 40
+        and pt['archive_seeds'] == list(range(140, 160)) and pt['new_seeds'] == list(range(160, 180)) and 'verdict' not in pc['H2'] and near(pc['H2']['ci95'][0], 0.1, 0.03) and pc['H2']['ci95'][0] < 0.1 < pc['H2']['ci95'][1])
+    pd = pooled_two(ca, cells(C2.synth(seeds=range(140, 160))), SEEDS['archive_pilot'])
+    chk('два опыта вместе, сухой прогон: 10 сидов пилота архива и 20 сидов теста CHILD-02 → 30', pd['checks']['Ht']['seeds'] == 30 and pd['checks']['Ht']['seeds_archive'] == 10 and pd['archive_seeds'] == list(range(960, 970)))
+    try: pooled_two(ca, cells(C2.synth(seeds=range(150, 170))), SEEDS['archive_test']); crossed = False
+    except AssertionError: crossed = True
+    chk('два опыта вместе: пересечение наборов сидов → отказ', crossed)
     o = analyze(C2.synth(seeds=range(7)), ALL)
     chk('меньше 8 сидов → «n мало» у Ht и Hc', o[K['Ht']]['verdict'] == 'n мало' and o[K['Hc']]['verdict'] == 'n мало')
     print(f'самопроверка блока А: {sum(ok)} из {len(ok)} пройдено')
@@ -194,12 +207,15 @@ if __name__ == '__main__':
         print('матрицы для мощности:', {k: (len(v['M']), len(v['M'][0]), round(float(np.mean(v['M'])), 5)) for k, v in c.items()}); sys.exit(0)
     if mode == 'archive_test':
         o = analyze(R, None, archive=True); name = 'archive_test_results.json'
+        if len(sys.argv) > 4: o['pooled_with_archive'] = pooled_two(json.load(open(sys.argv[4], encoding='utf-8')), cells(R), SEEDS['archive_pilot'])       # сухой прогон сводки
     else:
         flags = json.load(open(os.path.join(HERE, 'verdict_checks.json'), encoding='utf-8'))['gets_verdict']
         o = analyze(R, flags); name = 'child03a_results.json'
+        o['pooled_with_archive'] = pooled_two(json.load(open(sys.argv[4] if len(sys.argv) > 4 else os.path.join(HERE, 'archive_cells.json'), encoding='utf-8')), cells(R), SEEDS['archive_test'])
     json.dump(o, open(os.path.join(outdir, name), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for c in REPL + NEW:
         v = o[KEYS[c]]; print(c, v.get('status'), '| исход:', v.get('verdict', v.get('label_by_code')), '| среднее', v.get('mean'), 'интервал', v.get('ci95'), 'p', v.get('p_predicted'),
                              'сидов +/−', v.get('seeds_positive'), v.get('seeds_negative'), 'задач +', v.get('tasks_positive'), 'из', v.get('tasks_total'))
     d = o['decomposition_PAUSE50_vs_ALT50']; print('разложение (среднее):', d['mean'], '| по задачам:', d['by_task'], '| тождество:', d['identity_max_abs_deviation'])
+    if 'pooled_with_archive' in o: print('два опыта вместе:', o['pooled_with_archive']['archive_seeds'][:1], '…', {k: (v['mean'], v['ci95'], v['seeds_positive'], v['seeds']) for k, v in o['pooled_with_archive']['checks'].items()})
     print('показатель по ветвям:', o['indicator_by_arm_T2_T6']); print('правда по ветвям:', o['truth_by_arm_T2_T6']); print('решено (T_ind):', o['solved_share_T_ind'])
