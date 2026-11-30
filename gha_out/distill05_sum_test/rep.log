@@ -1,0 +1,1 @@
+повторы: {'distill05_rep_falcon1_T_X339_p3': {'T_X339_p3': {'answer': 1.0, 'correct': 1.0, 'logp': 0.0, 'n_tok': 1.0, 'text_none': None}}, 'distill05_rep_olmo1_T_X179_p3': {'T_X179_p3': {'answer': 1.0, 'correct': 1.0, 'logp': 0.0009090909090909091, 'n_tok': 1.0, 'text_none': None}}}

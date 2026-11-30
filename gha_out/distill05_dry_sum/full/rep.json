@@ -1,0 +1,50 @@
+{
+ "distill05_rep_falcon1_T_X339_p3": {
+  "T_X339_p3": {
+   "answer": {
+    "n": 1100,
+    "equal_share": 0.5063636363636363
+   },
+   "correct": {
+    "n": 1100,
+    "equal_share": 0.59
+   },
+   "logp": {
+    "n": 1100,
+    "equal_share": 1.0
+   },
+   "n_tok": {
+    "n": 1100,
+    "equal_share": 1.0
+   },
+   "text_none": {
+    "n": null,
+    "equal_share": null
+   }
+  }
+ },
+ "distill05_rep_olmo1_T_X179_p3": {
+  "T_X179_p3": {
+   "answer": {
+    "n": 1100,
+    "equal_share": 0.49272727272727274
+   },
+   "correct": {
+    "n": 1100,
+    "equal_share": 0.5736363636363636
+   },
+   "logp": {
+    "n": 1100,
+    "equal_share": 1.0
+   },
+   "n_tok": {
+    "n": 1100,
+    "equal_share": 1.0
+   },
+   "text_none": {
+    "n": null,
+    "equal_share": null
+   }
+  }
+ }
+}

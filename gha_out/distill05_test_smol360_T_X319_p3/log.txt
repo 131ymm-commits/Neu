@@ -1,0 +1,5 @@
+[    0.1 с] фаза test7 | сред 1 | задач 1100
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   11.9 с] HuggingFaceTB/SmolLM2-360M-Instruct a10cc1512eabd3dde888204e902eca88bddb4951 загружена за 8.5 с; ревизия a10cc1512eabd3dde888204e902eca88bddb4951
+[  390.0 с] T_X319_p3 | задач 1100 | время 378.1 с, 0.344 с на задачу
+[  390.3 с] записано gha_out/distill05_test_smol360_T_X319_p3/answers_SmolLM2-360M-Instruct.json

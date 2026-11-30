@@ -30,7 +30,7 @@ def render(chunks, how, divider=None):
         if c[0] == 'text': lines += c[1]
         elif how == 'ours': lines += c[1]
         elif how == 'theirs': lines += c[2]
-        else: lines += c[2] + ([divider] if divider else []) + c[1]          # union: «их», разделитель, «наши»
+        else: lines += c[2] + ([] if divider is None else [divider]) + c[1]   # union: «их», разделитель (может быть пустой строкой), «наши»
     return '\n'.join(lines)
 
 

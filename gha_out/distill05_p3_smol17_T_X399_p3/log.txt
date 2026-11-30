@@ -1,0 +1,5 @@
+[    0.0 с] фаза pilot7 | сред 1 | задач 1100
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   18.9 с] HuggingFaceTB/SmolLM2-1.7B-Instruct 31b70e2e869a7173562077fd711b654946d38674 загружена за 14.1 с; ревизия 31b70e2e869a7173562077fd711b654946d38674
+[ 2211.3 с] T_X399_p3 | задач 1100 | время 2192.4 с, 1.993 с на задачу
+[ 2212.2 с] записано gha_out/distill05_p3_smol17_T_X399_p3/answers_SmolLM2-1.7B-Instruct.json
