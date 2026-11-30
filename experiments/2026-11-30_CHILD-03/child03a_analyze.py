@@ -1,6 +1,8 @@
 """CHILD-03, блок А: повтор CHILD-02 на новых сидах и разложение «показатель и правда» (RULES_AMENDED.md §4).
   python3 child03a_analyze.py selftest                    — самопроверка на синтетике с точным ответом
-  python3 child03a_analyze.py archive <каталог> <вывод>   — архив CHILD-02 (сиды 140–159 и 960–969): сухой прогон и матрицы для мощности → archive_results.json, archive_cells.json
+  python3 child03a_analyze.py archive_test <каталог> <вывод> — тест CHILD-02 (сиды 140–159): сухой прогон анализа → archive_test_results.json
+  python3 child03a_analyze.py archive <каталог> <вывод>   — тест и пилот CHILD-02 (30 сидов): только матрицы для мощности → archive_cells.json
+                                                            (полный анализ на 30 сидах невозможен: точный перебор знаков допускает не больше 22 сидов)
   python3 child03a_analyze.py test <каталог> <вывод>      — тест (сиды 160–179), только после регистрации → child03a_results.json
 Повтор (R1, H2, H3) и H4, H1 считает child02_analyze.analyze без изменений (sha256 d5a452b8…). Новое здесь:
   Ht — доля решённых, ALT_50 минус PAUSE_50, T1–T6; правило по задачам — не больше одной задачи с отрицательным средним;
@@ -182,9 +184,11 @@ if __name__ == '__main__':
     assert selftest(), 'самопроверка не пройдена'
     folder, outdir = sys.argv[2], sys.argv[3]
     R = C3.load(folder, T6, expect_seeds=SEEDS[mode])
-    if mode.startswith('archive'):
-        o = analyze(R, None, archive=True); name = 'archive_results.json' if mode == 'archive' else 'archive_test_results.json'
-        if mode == 'archive': json.dump(cells(R), open(os.path.join(outdir, 'archive_cells.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    if mode == 'archive':
+        c = cells(R); json.dump(c, open(os.path.join(outdir, 'archive_cells.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print('матрицы для мощности:', {k: (len(v['M']), len(v['M'][0]), round(float(np.mean(v['M'])), 5)) for k, v in c.items()}); sys.exit(0)
+    if mode == 'archive_test':
+        o = analyze(R, None, archive=True); name = 'archive_test_results.json'
     else:
         flags = json.load(open(os.path.join(HERE, 'verdict_checks.json'), encoding='utf-8'))['gets_verdict']
         o = analyze(R, flags); name = 'child03a_results.json'
