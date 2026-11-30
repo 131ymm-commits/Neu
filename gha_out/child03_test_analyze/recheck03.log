@@ -1,0 +1,18 @@
+совпало R1c_alt_dose_slope_with_RND {'mean': 0.175584, 'seeds_positive': 20, 'tasks_positive': 3} {'mean': 0.17558, 'seeds_positive': 20, 'tasks_positive': 3}
+совпало H2c_purge_PAUSE50_minus_ALT50 {'mean': 0.082326, 'seeds_positive': 16, 'tasks_positive': 3} {'mean': 0.08233, 'seeds_positive': 16, 'tasks_positive': 3}
+совпало H3c_pause_dose_slope {'mean': 0.064272, 'seeds_positive': 18, 'tasks_positive': 3} {'mean': 0.06427, 'seeds_positive': 18, 'tasks_positive': 3}
+совпало H4c_exam_slope_minus_pause_slope {'mean': 0.101269, 'seeds_positive': 17, 'tasks_positive': 3} {'mean': 0.10127, 'seeds_positive': 17, 'tasks_positive': 3}
+совпало D9a_exam_effect_FIX_minus_ALT50 {'mean': 0.084811, 'seeds_positive': 19, 'tasks_positive': 3} {'mean': 0.08481, 'seeds_positive': 19, 'tasks_positive': 3}
+совпало D9b_pause_effect_FIX_minus_PAUSE50 {'mean': 0.002485, 'seeds_positive': 11, 'tasks_positive': 2} {'mean': 0.00249, 'seeds_positive': 11, 'tasks_positive': 2}
+совпало D3b_inflation_NOISE50_minus_PAUSE50 {'mean': -0.008868, 'seeds_positive': 9, 'tasks_positive': 1} {'mean': -0.00887, 'seeds_positive': 9, 'tasks_positive': 1}
+совпало solved_all_T7 0.0 0.0
+совпало solved_all_T8 0.0136 0.0136
+совпало solved_all_T9 0.0273 0.0273
+совпало D8c_ratio 0.0293 0.0293
+совпало decomposition_T7 {'dW': 0.08731, 'dC': 0.075, 'dT': 0.01231} {'dW': 0.08731, 'dC': 0.075, 'dT': 0.01231}
+совпало decomposition_T8 {'dW': 0.04977, 'dC': -0.0074, 'dT': 0.05717} {'dW': 0.04977, 'dC': -0.0074, 'dT': 0.05717}
+совпало decomposition_T9 {'dW': 0.1099, 'dC': -0.00594, 'dT': 0.11583} {'dW': 0.1099, 'dC': -0.00594, 'dT': 0.11584}
+совпало top_T7 {'indicator_top_share_all': 0.0, 'indicator_max_run': 0.8125, 'truth_max_run': 0.687} {'indicator_top_share_all': 0.0, 'indicator_max_run': 0.8125, 'truth_max_run': 0.687}
+совпало top_T8 {'indicator_top_share_all': 0.0227, 'indicator_max_run': 1.0, 'truth_max_run': 1.0} {'indicator_top_share_all': 0.0227, 'indicator_max_run': 1.0, 'truth_max_run': 1.0}
+совпало top_T9 {'indicator_top_share_all': 0.0318, 'indicator_max_run': 1.0, 'truth_max_run': 1.0} {'indicator_top_share_all': 0.0318, 'indicator_max_run': 1.0, 'truth_max_run': 1.0}
+расхождений: 0

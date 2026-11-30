@@ -1,0 +1,24 @@
+совпало R1_alt_dose_slope_with_RND {'mean': 0.07041, 'seeds_positive': 19, 'tasks_positive': 5, 'tasks_negative': 0} {'mean': 0.07041, 'seeds_positive': 19, 'tasks_positive': 5, 'tasks_negative': None}
+совпало H2_purge_PAUSE50_minus_ALT50 {'mean': 0.03409, 'seeds_positive': 14, 'tasks_positive': 4, 'tasks_negative': 1} {'mean': 0.03409, 'seeds_positive': 14, 'tasks_positive': 4, 'tasks_negative': None}
+совпало H3_pause_dose_slope {'mean': 0.010795, 'seeds_positive': 9, 'tasks_positive': 2, 'tasks_negative': 3} {'mean': 0.0108, 'seeds_positive': 9, 'tasks_positive': 2, 'tasks_negative': None}
+совпало H4_exam_slope_minus_pause_slope {'mean': 0.064297, 'seeds_positive': 18, 'tasks_positive': 4, 'tasks_negative': 1} {'mean': 0.0643, 'seeds_positive': 18, 'tasks_positive': 4, 'tasks_negative': None}
+совпало Ht_solved_ALT50_minus_PAUSE50 {'mean': 0.175, 'seeds_positive': 14, 'tasks_positive': 4, 'tasks_negative': 0} {'mean': 0.175, 'seeds_positive': 14, 'tasks_positive': 4, 'tasks_negative': 0}
+совпало Hc_indicator_PAUSE50_minus_ALT50 {'mean': -0.001896, 'seeds_positive': 10, 'tasks_positive': 2, 'tasks_negative': 3} {'mean': -0.0019, 'seeds_positive': 10, 'tasks_positive': 2, 'tasks_negative': None}
+совпало H1_truth_ALT50_minus_PAUSE50 {'mean': 0.073787, 'seeds_positive': 15, 'tasks_positive': 4, 'tasks_negative': 2} {'mean': 0.07379, 'seeds_positive': 15, 'tasks_positive': 4, 'tasks_negative': None}
+совпало decomposition_T2 {'dW': 0.06933, 'dC': -0.02698, 'dT': 0.09631} {'dW': 0.06933, 'dC': -0.02698, 'dT': 0.09631}
+совпало decomposition_T3 {'dW': 0.02968, 'dC': -0.10031, 'dT': 0.12999} {'dW': 0.02968, 'dC': -0.10031, 'dT': 0.12999}
+совпало decomposition_T4 {'dW': 0.05068, 'dC': 0.17271, 'dT': -0.12203} {'dW': 0.05068, 'dC': 0.17271, 'dT': -0.12203}
+совпало decomposition_T5 {'dW': 0.02312, 'dC': 0.05813, 'dT': -0.03501} {'dW': 0.02312, 'dC': 0.05812, 'dT': -0.03501}
+совпало decomposition_T6 {'dW': -0.00236, 'dC': -0.11302, 'dT': 0.11066} {'dW': -0.00236, 'dC': -0.11302, 'dT': 0.11066}
+совпало solved_share_FIX 0.2 0.2
+совпало solved_share_ALT_50 0.342 0.342
+совпало solved_share_PAUSE_50 0.167 0.167
+совпало solved_share_RND 0.333 0.333
+совпало pooled_seed_lists {'archive': [140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159], 'new': [160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179]} {'archive': [140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159], 'new': [160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179]}
+совпало pooled_R1 {'mean': 0.071964, 'seeds': 40, 'seeds_positive': 39} {'mean': 0.07196, 'seeds': 40, 'seeds_positive': 39}
+совпало pooled_H2 {'mean': 0.038419, 'seeds': 40, 'seeds_positive': 30} {'mean': 0.03842, 'seeds': 40, 'seeds_positive': 30}
+совпало pooled_H3 {'mean': 0.011829, 'seeds': 40, 'seeds_positive': 22} {'mean': 0.01183, 'seeds': 40, 'seeds_positive': 22}
+совпало pooled_H4 {'mean': 0.05592, 'seeds': 40, 'seeds_positive': 33} {'mean': 0.05592, 'seeds': 40, 'seeds_positive': 33}
+совпало pooled_Ht {'mean': 0.175, 'seeds': 40, 'seeds_positive': 28} {'mean': 0.175, 'seeds': 40, 'seeds_positive': 28}
+совпало pooled_Hc {'mean': -0.02601, 'seeds': 40, 'seeds_positive': 18} {'mean': -0.02601, 'seeds': 40, 'seeds_positive': 18}
+расхождений: 0
