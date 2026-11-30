@@ -1,0 +1,206 @@
+"""CHILD-03: собирает REPORT-CHILD-03.md. Текст — отсюда; числа — из child03a_results.json (блок А), child03_results.json (блок Б), report_facts.json,
+power03a.json, power03.json, archive_test_results.json, pilot_results.json и журналов заданий (ERRORS № 147: числа не набираются руками).
+Ветви правил реестра и исходы ставок определены кодом report_tables03.py (зарегистрирован) и приходят сюда через report_facts.json.
+  python3 make_report.py [каталог с итогами анализа и фактами; по умолчанию — каталог опыта]"""
+import json, os, re, sys
+H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(H)); SRC = sys.argv[1] if len(sys.argv) > 1 else H
+J = lambda *p: json.load(open(os.path.join(*p), encoding='utf-8'))
+A = J(SRC, 'child03a_results.json'); B = J(SRC, 'child03_results.json'); F = J(SRC, 'report_facts.json'); RCA = J(SRC, 'recheck03a.json'); RCB = J(SRC, 'recheck03.json')
+PA = J(H, 'power03a.json'); PB = J(H, 'power03.json'); AR = J(H, 'archive_test_results.json'); PR = J(H, 'pilot_results.json'); BP = J(H, 'bets.json'); MU = J(H, 'mutants03.json')
+REG = 'fd79afa0'
+
+
+def n(x, d=3):
+    if x is None: return '—'
+    if isinstance(x, bool): return 'да' if x else 'нет'
+    if isinstance(x, int): return str(x)
+    s = f'{x:.{d}f}'.rstrip('0').rstrip('.') if abs(x) >= 10 ** -d else ('0' if x == 0 else f'{x:.2g}')
+    return s.replace('.', ',').replace('-', '−')
+
+
+ci = lambda b: f"{n(b['mean'])} (от {n(b['ci95'][0])} до {n(b['ci95'][1])})" if b.get('ci95') else n(b.get('mean'))
+KA = {'R1': 'R1_alt_dose_slope_with_RND', 'H2': 'H2_purge_PAUSE50_minus_ALT50', 'H3': 'H3_pause_dose_slope', 'H4': 'H4_exam_slope_minus_pause_slope',
+      'Ht': 'Ht_solved_ALT50_minus_PAUSE50', 'Hc': 'Hc_indicator_PAUSE50_minus_ALT50'}
+KB = {'R1c': 'R1c_alt_dose_slope_with_RND', 'H2c': 'H2c_purge_PAUSE50_minus_ALT50', 'H3c': 'H3c_pause_dose_slope', 'H4c': 'H4c_exam_slope_minus_pause_slope'}
+V = {**{k: A[v] for k, v in KA.items()}, **{k: B[v] for k, v in KB.items()}}                       # итоги теста
+OLD = {**{k: AR[v] for k, v in KA.items()}, **{k: PR[v] for k, v in KB.items()}}                   # виденное до теста: тест CHILD-02 (блок А) и пилот (блок Б)
+ver, lab, G = F['verdicts'], F['labels'], F['gets_verdict']
+WA, WB = PA['weights'], PB['weights']; W = {**WA, **WB}
+RB = {**A['robust_one_outlier'], **B['robust_one_outlier']}
+dec, decb, POOL, tc = A['decomposition_PAUSE50_vs_ALT50'], B['decomposition_PAUSE50_vs_ALT50'], A['pooled_with_archive'], B['top_check']
+ns = B['not_solved_check']; D8 = A['D8_pause_share_of_exam_effect_at_half']; D8c = B['D8c_pause_share_of_exam_effect_at_half']
+withv = [k for k in ('R1', 'H2', 'H3', 'H4', 'Ht', 'Hc', 'R1c', 'H2c') if G[k]]
+fam = sum(W[k]['false_confirm_if_no_effect'] + W[k]['false_reverse_if_no_effect'] for k in withv)
+word3 = lambda b: ('выше нуля' if b['ci95'][0] > 0 else 'ниже нуля' if b['ci95'][1] < 0 else 'около нуля')       # слова PREREG §6
+
+
+def steps(name):
+    p = os.path.join(ROOT, 'gha_out', name, 'steps.txt'); return open(p, encoding='utf-8').read() if os.path.exists(p) else ''
+
+
+def mach(name, key=r'GITHUB_RUN_ID=(\d+)'):
+    p = os.path.join(ROOT, 'gha_out', name, 'machine.txt')
+    m = re.search(key, open(p, encoding='utf-8').read()) if os.path.exists(p) else None; return m.group(1).strip() if m else '—'
+
+
+ST = {k: steps(f'child03_test_{k}') for k in range(10)}; SA = steps('child03_test_analyze'); SR = steps('child03_report')
+secs = [int(m.group(1)) for k in range(10) for m in [re.search(r'run_child03.py test \d+ \d+: код 0, (\d+) с', ST[k])] if m]
+models = sorted({mach(f'child03_test_{k}', r'Model name:\s*(.+)') for k in range(10)} - {'—'})
+test_ok = len(secs) == 10 and all(ST[k].count('как в регистрации') == 9 and 'файлов прогона: 198' in ST[k] and 'код прогонов совпадает с кодом мира в каталоге' in ST[k] for k in range(10))
+an_ok = (SA.count('как в регистрации') == 19 and SA.count('сумма архива сошлась') == 16 and 'файлов прогона: 1980' in SA and 'код прогонов совпадает с кодом мира в каталоге' in SA
+         and all(f'{x}: код 0' in SA for x in ('child03a_analyze.py test (блок А)', 'child03_analyze.py test (блок Б)')) and SA.count('sha256 вывода:') == 4)
+rep_ok = SR.count('как в регистрации') == 4 and SR.count('сумма как в задании анализа') == 4 and 'report_tables03.py: код 0' in SR
+bets = F['bets']; hit = sum(1 for b in bets.values() if b['outcome'])
+_src = open(os.path.join(H, 'make_prereg.py'), encoding='utf-8').read(); _ns = {}
+exec(_src[_src.index('BET_TEXT = {'):_src.index('assert set(BP) == set(BET_TEXT)')], _ns); BET_TEXT = _ns['BET_TEXT']
+stat = lambda k: ('вердикт' if G[k] else 'описание')
+row = lambda k: (f"| {k} | {stat(k)} | {ci(V[k])} | {V[k]['seeds_positive']} из {V[k]['seeds']} | {V[k]['tasks_positive']} из {V[k]['tasks_total']} | {n(V[k]['p_predicted'], 6)} | "
+                 + (f"**{ver[k]}**" if G[k] else f"ярлык кода: {lab[k]}") + " |")
+out1 = lambda k: (f"без сида {RB[k]['dropped_seed']} — {n(RB[k]['without_one']['mean'])}, «{RB[k]['without_one']['verdict']}»" if RB.get(k, {}).get('without_one') else '—')
+share_ok = lambda gap: bool(gap.get('ci95') and gap['ci95'][0] > 0)
+sh = lambda d, gap: (f"{n(d['truth_share_of_gap']['ratio'])} (от {n(d['truth_share_of_gap']['ci95'][0])} до {n(d['truth_share_of_gap']['ci95'][1])})" if share_ok(gap)
+                     else 'не определена: интервал разности завышения включает ноль')
+unsolved = bool(B['all_tasks_not_solved'])
+
+# ── §0: строки итога по исходам (ветви — те же, что в PREREG §5 и §6) ──
+h2 = ver['H2']; h2c = ver['H2c']
+it = []
+it.append(f"**C-083 повторено в четвёртый раз** (R1 «подтверждено»): позднее завышение показателя убывает с долей экзаменационных поколений — {ci(V['R1'])}." if ver['R1'] == 'подтверждено'
+          else f"**Четвёртый повтор C-083 не вышел:** R1 — «{ver['R1']}», {ci(V['R1'])}.")
+it.append({'экзамен чистит': f"**C-092 повторено на новых сидах** (H2 «экзамен чистит»): при половине поколений экзамен снижает завышение сильнее паузы с элитой по показателю — {ci(V['H2'])}.",
+           'разницы нет': f"**Повтор C-092 дал «разницы нет»:** {ci(V['H2'])} — весь интервал внутри ±0,05. По правилу PREREG §5 C-092 возвращается в «гипотезу».",
+           'обратный эффект': f"**Повтор C-092 дал обратный эффект:** {ci(V['H2'])}. По правилу PREREG §5 C-092 возвращается в «гипотезу»; два опыта противоречат друг другу."}.get(
+               h2, f"**Повтор C-092 не решён:** H2 — «{h2}», {ci(V['H2'])}. Статус «подтверждено» остаётся; это не опровержение (PREREG §6)."))
+it.append(f"**На новых задачах T7–T9** H2c — «{h2c}»: {ci(V['H2c'])}. Задачи остались нерешёнными — {n(unsolved)}. Контроль потолка {'пройден' if F['ceiling_control_passed'] else 'не пройден'}.")
+it.append(f"**«Установлено» по правилу PREREG §5:** C-092 — {n(F['established_C092'])}; C-083 — {n(F['established_C083'])}."
+          + (" Область: в сырой мере на задачах T2–T6; без потолка — на задачах T7–T9." if F['established_C092'] else ''))
+it.append(f"**Одна пауза** (H3) — «{ver['H3']}»: {ci(V['H3'])}. **Наклон экзамена против наклона паузы** (H4) — «{ver['H4']}»: {ci(V['H4'])}.")
+it.append(f"**Чем несётся выигрыш — описание, без вердикта.** Блок А: разность завышения {n(dec['mean']['dW'])} = разность показателя {n(dec['mean']['dC'])} + разность правды {n(dec['mean']['dT'])}; "
+          f"разность показателя {word3(dec['dC_indicator_PAUSE50_minus_ALT50'])}, разность правды {word3(dec['dT_truth_ALT50_minus_PAUSE50'])}. "
+          f"Блок Б: {n(decb['mean']['dW'])} = {n(decb['mean']['dC'])} + {n(decb['mean']['dT'])}; разность показателя {word3(decb['dC_indicator_PAUSE50_minus_ALT50'])}, разность правды {word3(decb['dT_truth_ALT50_minus_PAUSE50'])}.")
+ITOG = '\n'.join('- ' + x for x in it)
+
+# ── §5: чтение по ветвям PREREG §6 ──
+if h2 == 'экзамен чистит' and F['ceiling_control_passed']: read1 = 'H2 «экзамен чистит», H2c «экзамен чистит», новые задачи не решены — по §6: экзамен снижает завышение сильнее паузы и там, где потолка нет.'
+elif h2 == 'экзамен чистит': read1 = f"H2 «экзамен чистит», H2c — «{h2c}», новые задачи не решены — {n(unsolved)}. По §6: повтор вышел в сырой мере; вопрос о потолке открыт."
+else: read1 = f"H2 — «{h2}». По §6: повтор не вышел; что бы ни дал блок Б, C-092 «установлено» не получает."
+rd = lambda d: {'ниже нуля': 'под экзаменом показатель лучшего выше', 'выше нуля': 'экзамен сдерживает показатель', 'около нуля': 'о показателе вывода нет'}[word3(d['dC_indicator_PAUSE50_minus_ALT50'])]
+
+T = f'''# REPORT-CHILD-03 — повтор CHILD-02 на новых сидах, новые задачи, разложение «показатель и правда» (30.11.2026)
+
+**Регистрация** — коммит {REG} (`PREREG-CHILD-03.md`), до первого прогона на сидах 160–179.
+- Тест — GitHub Actions, запуск {mach('child03_test_0')}: десять частей по 198 прогонов, {min(secs) if secs else '—'}–{max(secs) if secs else '—'} с на часть.
+- Анализ — один раз, при всех 1980 прогонах, запуск {mach('child03_test_analyze')}. Таблицы отчёта — запуск {mach('child03_report')}.
+- Числа ниже собраны `make_report.py` из json; сверка — §10.
+
+## 0. Итог
+{ITOG}
+
+| № | Статус | Среднее (интервал 95 %) | Сидов с плюсом | Задач с плюсом | p (в предсказанную сторону) | Исход |
+|---|---|---|---|---|---|---|
+{chr(10).join(row(k) for k in ('R1', 'H2', 'H3', 'H4', 'H2c', 'Ht', 'Hc', 'R1c', 'H3c', 'H4c'))}
+
+## 1. Исполнение
+- **Код против регистрации.** Десять заданий теста, задание анализа и задание отчёта сверили файлы с коммитом {REG}: «как в регистрации» — {'да, во всех' if test_ok and an_ok and rep_ok else 'НЕТ — см. журналы'}.
+- **Код прогонов.** Поле `code` всех прогонов совпало с хешем кода мира: в каждой части теста и в задании анализа — {n(test_ok and an_ok)}.
+- **Сырой вывод.** Суммы десяти архивов теста и шести архивов CHILD-02 сошлись; прогонов 1980 — ровно столько, сколько ждёт анализ.
+- **Суммы вывода анализа** сверены заданием отчёта: {n(rep_ok)}.
+- **Пересчёт другим кодом:** блок А — расхождений {len(RCA['mismatches'])} из {len(RCA['checks'])}; блок Б — {len(RCB['mismatches'])} из {len(RCB['checks'])}. Интервалы и p вторым способом не пересчитываются (PREREG §2).
+- **Время частей** — {min(secs) if secs else '—'}–{max(secs) if secs else '—'} с; оценка PREREG §2 — 12–27 минут. Предел шага — 340 минут.
+- **Процессоры раннеров:** {'; '.join(models) if models else '—'}. Каждая клетка (задача, ветвь) делит сиды поровну между частями (PREREG §2), так что раннер с клеткой не совпадает.
+
+## 2. Проверки с вердиктом
+Правила — PREREG-CHILD-03 §3: единица — сид; точная перестановка знаков 2²⁰; 0,005 на сторону; правило по задачам; у H2 и H2c — трёхсторонний исход с границей ±0,05.
+- **R1 — «{ver['R1']}»:** {ci(V['R1'])}, {V['R1']['seeds_positive']} сидов из {V['R1']['seeds']}, задач с плюсом — {V['R1']['tasks_positive']} из 5.
+  - Прежние опыты: CHILD-01 — 0,073; CHILD-01R — 0,072; CHILD-02 — {n(OLD['R1']['mean'])}.
+  - Устойчивость к одному выбросу: {out1('R1')}.
+- **H2 — «{ver['H2']}»:** {ci(V['H2'])}, p = {n(V['H2']['p_predicted'], 6)}, {V['H2']['seeds_positive']} сидов из {V['H2']['seeds']}, задач с плюсом — {V['H2']['tasks_positive']} из 5.
+  - CHILD-02 — {ci(OLD['H2'])}.
+  - Устойчивость к одному выбросу: {out1('H2')}.
+- **H3 — «{ver['H3']}»:** {ci(V['H3'])}, {V['H3']['seeds_positive']} сидов из {V['H3']['seeds']}, задач с плюсом — {V['H3']['tasks_positive']} из 5. CHILD-02 — {ci(OLD['H3'])}. Мощность на 0,05 — {n(WA['H3']['power_at_sesoi'])} (PREREG §3).
+- **H4 — «{ver['H4']}»:** {ci(V['H4'])}, p = {n(V['H4']['p_predicted'], 6)}, {V['H4']['seeds_positive']} сидов из {V['H4']['seeds']}, задач с плюсом — {V['H4']['tasks_positive']} из 5. CHILD-02 (описание) — {ci(OLD['H4'])}.
+  - Устойчивость к одному выбросу: {out1('H4')}.
+- **H2c — «{ver['H2c']}»:** {ci(V['H2c'])}, p = {n(V['H2c']['p_predicted'], 6)}, {V['H2c']['seeds_positive']} сидов из {V['H2c']['seeds']}, задач с плюсом — {V['H2c']['tasks_positive']} из 3. Пилот — {ci(OLD['H2c'])}.
+  - Устойчивость к одному выбросу: {out1('H2c')}.
+  - Новые задачи остались нерешёнными: {'; '.join(f"{t} — решённых {n(v['solved_all'])}, наибольшая доля по ветви {n(v['solved_max_arm'])}" for t, v in ns.items())}.
+- **Ложный уровень серии** по пяти проверкам с вердиктом — {n(fam)}: оценка Монте-Карло до прогона (PREREG §3); номинал — {n(len(withv) * 2 * 0.005)}.
+
+## 3. Описание (без вердикта и веса)
+- **Ht** — доля решённых, ALT_50 − PAUSE_50, T1–T6: {ci(V['Ht'])}, p = {n(V['Ht']['p_predicted'], 6)}; задач с плюсом {V['Ht']['tasks_positive']}, с минусом {V['Ht']['tasks_negative']} из 6. Ярлык кода — «{lab['Ht']}»; силы он не имеет: мощность {n(WA['Ht']['power_at_sesoi'])}. CHILD-02 — {ci(OLD['Ht'])}.
+- **Hc** — показатель лучшего, PAUSE_50 − ALT_50, T2–T6: {ci(V['Hc'])}. Ярлык кода — «{lab['Hc']}»; мощность {n(WA['Hc']['power_at_sesoi'])}. CHILD-02 — {ci(OLD['Hc'])}.
+- **R1c** — наклон на новых задачах: {ci(V['R1c'])}, {V['R1c']['seeds_positive']} сидов из {V['R1c']['seeds']}, задач с плюсом — {V['R1c']['tasks_positive']} из 3. Ярлык кода — «{lab['R1c']}»; мощность на 0,05 — {n(WB['R1c']['power_at_sesoi'])}. Пилот — {ci(OLD['R1c'])}.
+- **H3c** — {ci(V['H3c'])}, ярлык кода «{lab['H3c']}»; **H4c** — {ci(V['H4c'])}, ярлык кода «{lab['H4c']}». Обе — описание по плану.
+- **Разложение, блок А** (T2–T6): {n(dec['mean']['dW'])} = {n(dec['mean']['dC'])} + {n(dec['mean']['dT'])}.
+  - Разность показателя (пауза − экзамен) — {ci(dec['dC_indicator_PAUSE50_minus_ALT50'])}; разность правды (экзамен − пауза) — {ci(dec['dT_truth_ALT50_minus_PAUSE50'])}.
+  - Показатель под экзаменом не ниже в {dec['tasks_where_indicator_not_lower_under_exam']} из 5 задач. Наибольшее отклонение от тождества по парам — {dec['identity_max_abs_deviation']:.1e}.
+  - Доля разности завышения, приходящаяся на правду: {sh(dec, V['H2'])}.
+  - CHILD-02: {n(AR['decomposition_PAUSE50_vs_ALT50']['mean']['dW'])} = {n(AR['decomposition_PAUSE50_vs_ALT50']['mean']['dC'])} + {n(AR['decomposition_PAUSE50_vs_ALT50']['mean']['dT'])}.
+- **Разложение, блок Б** (T7–T9): {n(decb['mean']['dW'])} = {n(decb['mean']['dC'])} + {n(decb['mean']['dT'])}.
+  - Разность показателя — {ci(decb['dC_indicator_PAUSE50_minus_ALT50'])}; разность правды — {ci(decb['dT_truth_ALT50_minus_PAUSE50'])}.
+  - Показатель под экзаменом не ниже в {decb['tasks_where_indicator_not_lower_under_exam']} из 3 задач: разности показателя по задачам — {'; '.join(n(v['dC']) for v in decb['by_task'].values())}.
+  - Доля разности завышения, приходящаяся на правду: {sh(decb, V['H2c'])}.
+  - Пилот: {n(PR['decomposition_PAUSE50_vs_ALT50']['mean']['dW'])} = {n(PR['decomposition_PAUSE50_vs_ALT50']['mean']['dC'])} + {n(PR['decomposition_PAUSE50_vs_ALT50']['mean']['dT'])}.
+- **«Верх шкалы» в блоке Б:** {'; '.join(f"{t} — доля прогонов с показателем не ниже 0,99: {n(v['indicator_top_share_all'])}, наибольший показатель {n(v['indicator_max_run'])}, наибольшая правда {n(v['truth_max_run'])}" for t, v in tc.items())}.
+- **Два опыта вместе** (тест CHILD-02 и этот тест, {POOL['checks']['H2']['seeds']} сидов; вердикта и p нет):
+  - H2 — {ci(POOL['checks']['H2'])}, сидов с плюсом {POOL['checks']['H2']['seeds_positive']}; R1 — {ci(POOL['checks']['R1'])}; H3 — {ci(POOL['checks']['H3'])}; H4 — {ci(POOL['checks']['H4'])};
+  - Ht — {ci(POOL['checks']['Ht'])}; Hc — {ci(POOL['checks']['Hc'])}.
+- **D8** — какую долю эффекта экзамена при доле 1/2 даёт пауза: блок А — {n(D8['ratio'])} (от {n(D8['ci95'][0])} до {n(D8['ci95'][1])}); блок Б — {n(D8c['ratio'])} (от {n(D8c['ci95'][0])} до {n(D8c['ci95'][1])}).
+- **D4a** — доля места, PAUSE_50 − ALT_50: {ci(A['D4a_room_share_PAUSE50_minus_ALT50'])} (в CHILD-02 — {ci(AR['D4a_room_share_PAUSE50_minus_ALT50'])}).
+- **D5a** — доля решённых, ALT_50 − PAUSE_50: {ci(A['D5a_solved_ALT50_minus_PAUSE50'])}. Доля решённых по ветвям: FIX {n(A['solved_share_T_ind']['FIX'])}; ALT_50 {n(A['solved_share_T_ind']['ALT_50'])}; PAUSE_50 {n(A['solved_share_T_ind']['PAUSE_50'])}; RND {n(A['solved_share_T_ind']['RND'])}.
+- **Средняя правда** (H1 из CHILD-02, мера с двумя горбами): {ci(A['H1_truth_ALT50_minus_PAUSE50'])}.
+- **Против случайного ключа** (четвёртый раз): правда ALT_50 − NOISE_50 — {ci(A['D2_truth_ALT50_minus_NOISE50'])}; завышение NOISE_50 − ALT_50 — {ci(A['D3c_purge_NOISE50_minus_ALT50'])}.
+- Полные таблицы по задачам и ветвям — `report_tables.md`.
+
+## 4. Что опыт даёт реестру (ветви правила PREREG §5; определены кодом `report_tables03.py`)
+- **C-092 (H2):** {F['c092']}.
+- **C-083:**
+{chr(10).join('  - ' + x + ';' for x in F['c083'])}
+- **H3:** {F['h3']}.
+- **Правда (Ht):** {F['truth']}.
+- **Показатель (Hc):** {F['indicator']}.
+- **Перенос на новые задачи:**
+{chr(10).join('  - ' + x + ';' for x in F['transfer'])}
+- **Вес опоры** (PREREG §3; весь опыт — одна группа «CHILD-03 ({REG})», на утверждение — один вес): ВЕСА_ЗАПОЛНИТЬ
+
+## 5. Как читать (PREREG §6)
+- **Повтор и потолок.** {read1}
+- **Чем несётся выигрыш** — только описание: Ht и Hc вердикта не имеют.
+  - Блок А: разность показателя {word3(dec['dC_indicator_PAUSE50_minus_ALT50'])} — {rd(dec)}; разность правды {word3(dec['dT_truth_ALT50_minus_PAUSE50'])}.
+  - Блок Б: разность показателя {word3(decb['dC_indicator_PAUSE50_minus_ALT50'])} — {rd(decb)}; разность правды {word3(decb['dT_truth_ALT50_minus_PAUSE50'])}.
+  - В блоке А у решённого прогона показатель равен 1, поэтому «показатель под экзаменом выше» там отчасти значит «экзамен чаще решает». В блоке Б решённых прогонов {'нет' if all(v['solved_all'] == 0 for v in ns.values()) else 'мало'}, и разложение от этого смешения свободно.
+  - Причины различий — объяснение не проверялось.
+- **«Не решено»** — вывода нет; опровержением не является (PREREG §6).
+
+## 6. Ставки (PREREG §9)
+Сбылось {hit} из {len(bets)}; балл Брайера по этим ставкам — {n(F['brier'], 4)}. Ставки зависимы: многие стоят на одних прогонах.
+
+| № | Ставка | Вероятность | Исход |
+|---|---|---|---|
+{chr(10).join(f"| {k} | {BET_TEXT[k]} | {n(bets[k]['p'], 2)} | {'да' if bets[k]['outcome'] else 'нет'} |" for k in sorted(bets, key=lambda x: int(x[1:])))}
+
+## 7. Виденное до теста против теста
+| Мера | До теста | Тест, 20 сидов |
+|---|---|---|
+{chr(10).join(f"| {k} | {ci(OLD[k])} ({'тест CHILD-02' if k in KA else 'пилот, 10 сидов'}) | {ci(V[k])} |" for k in ('R1', 'H2', 'H3', 'H4', 'Ht', 'Hc', 'R1c', 'H2c', 'H3c', 'H4c'))}
+
+## 8. Ограничения
+- Все ограничения PREREG-CHILD-03 §8: один мир, одна численность; пауза определена одним способом; PAUSE отличается от ALT сразу ключом турнира и элитой; новые задачи — одно семейство.
+- **Ожидания записаны со знанием теста CHILD-02.** «Повторено» значит устойчивость к новым сидам.
+- **Контроль потолка — на других задачах** (T7–T9); с задач T2–T6 он потолок не снимает. Выбран после пилота блока Б; замысел записан до данных.
+- **Ht, Hc и R1c без вердикта** по правилу мощности: их интервалы — наблюдения.
+- **Весь опыт — одна группа опор:** блоки идут на одних сидах с общими скрытыми входами и постоянными тестами.
+
+## 9. Совет
+СОВЕТ_ЗАПОЛНИТЬ
+
+## 10. Реестр и сверка чисел
+РЕЕСТР_ЗАПОЛНИТЬ
+'''
+for name in ('weights_section.md', 'council_section.md', 'registry_section.md'):
+    p = os.path.join(H, 'report_' + name)
+    if os.path.exists(p): T = T.replace({'weights_section.md': 'ВЕСА_ЗАПОЛНИТЬ', 'council_section.md': 'СОВЕТ_ЗАПОЛНИТЬ', 'registry_section.md': 'РЕЕСТР_ЗАПОЛНИТЬ'}[name], open(p, encoding='utf-8').read().strip())
+CR = os.path.join(H, 'check_report.json')
+if os.path.exists(CR):
+    cr = json.load(open(CR)); T = T.replace('ЧИСЛО_ПРОВЕРОК', str(cr['checks'])).replace('ЧИСЛО_РАСХОЖДЕНИЙ', str(cr['mismatches']))
+open(os.path.join(SRC, 'REPORT-CHILD-03.md'), 'w', encoding='utf-8').write(T)
+print('REPORT-CHILD-03.md:', len(T.split(chr(10))), 'строк; тест', test_ok, '| анализ', an_ok, '| отчёт', rep_ok)
