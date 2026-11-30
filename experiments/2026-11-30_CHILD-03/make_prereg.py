@@ -75,6 +75,33 @@ _pb3 = os.path.join(ROOT, 'gha_out', 'child03_pilot_b3', 'steps.txt'); _m = re.s
 DRYREP = _m.group(1) if _m else 'ЕЩЁ НЕ ПРОГНАН'
 NSB = PR['not_solved_check']; TMAXP = {t: NSB[t]['truth_max_run'] for t in ('T7', 'T8', 'T9')}
 FL = lambda W, k: f"{k} — {n(W[k]['false_confirm_if_no_effect'], 4)} и {n(W[k]['false_reverse_if_no_effect'], 4)}"
+def _cells():
+    out = []
+    for j in ('child03_archive2', 'child03_archive3', 'child03_archive4', 'child03_archive5'):
+        d = os.path.join(ROOT, 'gha_out', j); f = os.path.join(d, 'archive_cells.json')
+        if not os.path.exists(f): continue
+        model = re.search(r'Model name:\s*(.+)', open(os.path.join(d, 'machine.txt'), encoding='utf-8').read()).group(1).strip()
+        out.append((j, model, hashlib.sha256(open(f, 'rb').read()).hexdigest()[:12], json.load(open(f, encoding='utf-8'))))
+    return out
+
+
+CELLS = _cells(); CELL_MAX = 0.0; CELL_DIFF = []
+for i in range(len(CELLS)):
+    for k2 in range(i + 1, len(CELLS)):
+        for ck in CELLS[i][3]:
+            dmax = max(abs(x - y) for r1, r2 in zip(CELLS[i][3][ck]['M'], CELLS[k2][3][ck]['M']) for x, y in zip(r1, r2))
+            CELL_MAX = max(CELL_MAX, dmax)
+            if dmax > 0 and ck not in CELL_DIFF: CELL_DIFF.append(ck)
+_bym = {}
+for j, m, h, _ in CELLS: _bym.setdefault(m, set()).add(h)
+CELL_SAME_MODEL = all(len(v) == 1 for v in _bym.values()) and any(sum(1 for c in CELLS if c[1] == m) > 1 for m in _bym)
+ARCH_JOBS = [j for j in ('child03_archive3', 'child03_archive4', 'child03_archive5') if os.path.exists(os.path.join(ROOT, 'gha_out', j, 'archive_test_results.json'))]
+_ar = [J(ROOT, 'gha_out', j, 'archive_test_results.json') for j in ARCH_JOBS]
+_common = set.intersection(*[set(a) for a in _ar]) - {'decomposition_PAUSE50_vs_ALT50'}                # состав этого блока менялся между редакциями
+ARCH_SAME = all(a[k] == _ar[0][k] for a in _ar for k in _common) and all(a['decomposition_PAUSE50_vs_ALT50']['by_task'] == _ar[0]['decomposition_PAUSE50_vs_ALT50']['by_task'] for a in _ar)
+_tc = PR.get('top_check')
+TOPLINE = ('; '.join(f"{t} — доля у верха {n(v['indicator_top_share_all'])}, наибольший показатель {n(v['indicator_max_run'])}, наибольшая правда {n(v['truth_max_run'])}, до неё от ALT_50 {n(v['truth_gap_to_max']['ALT_50'])} и от PAUSE_50 {n(v['truth_gap_to_max']['PAUSE_50'])}" for t, v in _tc.items())
+           if _tc else 'ЕЩЁ НЕ ПОСЧИТАНО (ждёт задания child03_pilot_b3)')
 PIL_SECS = [int(re.search(r'код 0, (\d+) с', open(os.path.join(ROOT, 'gha_out', f'child03_pilot_{k}', 'steps.txt'), encoding='utf-8').read()).group(1)) for k in range(4)]; PIL_RUNS = 550
 
 
@@ -165,8 +192,11 @@ T = f'''# PREREG-CHILD-03 — повтор CHILD-02 на новых сидах, 
 - **Анализ запускается один раз, при всех 1980 прогонах.** За ходом слежу только по числу файлов и кодам шагов.
 - **Предел пересчёта другим кодом.** `recheck03a.py` и `recheck03.py` сверяют средние, число сидов и задач с плюсом (у Ht — и с минусом), разложение по задачам, долю решённых, «верх шкалы» и сводку двух опытов. Интервалы и p вторым способом не пересчитываются.
 - **Код прогонов.** Поле `code` прогона — хеш файлов мира. Задания теста и анализа сверяют его с хешем кода мира в каталоге, а сам каталог — с коммитом регистрации (`job_lib.sh`).
-- **Воспроизводимость между раннерами.** Матрицы `archive_cells.json` из заданий на двух моделях процессора (AMD EPYC 7763 и 9V74) различаются в шестнадцатом знаке — у трёх проверок с наклоном (R1, H3, H4); у разностей (H2, Ht, Hc) совпадают побитово. Два задания на одной модели (`child03_archive2` и `child03_archive4`) дали один и тот же файл. Причина не проверялась. Итоги анализа округляются до пяти знаков и на обеих моделях совпали. В регистрацию идёт файл задания `child03_archive4`.
-- **Цена.** Счёт: части пилота (550 прогонов на четыре части) шли {min(PIL_SECS)}–{max(PIL_SECS)} с (журналы `gha_out/child03_pilot_*/steps.txt`); часть теста — 198 прогонов, пересчёт пропорционально числу прогонов — {round(min(PIL_SECS) * 198 / (PIL_RUNS / 4) / 60)}–{round(max(PIL_SECS) * 198 / (PIL_RUNS / 4) / 60)} минут. Предел шага — 340 минут. Раннеры сейчас делит тест DISTILL-05 из другой ветки, очередь возможна. Совет: два заседания, около 2,5 млн токенов (по заседаниям 54 и 55).
+- **Воспроизводимость между раннерами.** Матрицы `archive_cells.json` считались в нескольких заданиях: {'; '.join(f'`{j}` — {m}, сумма {h}' for j, m, h, _ in CELLS)}.
+  - Наибольшее расхождение между ними — {CELL_MAX:.1e}; расходятся {', '.join(CELL_DIFF) or 'нет таких'}{' — три проверки с наклоном' if set(CELL_DIFF) == {'R1', 'H3', 'H4'} else ''}; остальные совпадают побитово. Задания на одной модели процессора дали один и тот же файл: {'да' if CELL_SAME_MODEL else 'нет'}. Причина расхождения не проверялась.
+  - Итоги анализа округляются до пяти знаков; общие ключи `archive_test_results.json` в заданиях {', '.join(f'`{j}`' for j in ARCH_JOBS)} совпали: {'да' if ARCH_SAME else 'НЕТ'}.
+  - В регистрацию идут файлы задания `{CELLS[-1][0]}`.
+- **Цена.** Счёт: части пилота (550 прогонов на четыре части) шли {min(PIL_SECS)}–{max(PIL_SECS)} с (журналы `gha_out/child03_pilot_*/steps.txt`); часть теста — 198 прогонов, пересчёт пропорционально числу прогонов — {round(min(PIL_SECS) * 198 / (PIL_RUNS / 4) / 60)}–{round(max(PIL_SECS) * 198 / (PIL_RUNS / 4) / 60)} минут. Предел шага — 340 минут. Очередь раннеров общая с другой веткой. Совет: два заседания; первое (81) стоило {f'''{C81['usage']['subagent_tokens']:,}'''.replace(',', ' ')} токенов, второе — по опыту заседания 55 — около 1,3 млн.
 
 ## 3. Проверки с вердиктом
 **Правила** — как в PREREG-CHILD-02 §3: единица — сид (среднее по задачам внутри сида); точная перестановка знаков полным перебором 2²⁰; 0,005 на сторону; «подтверждено» — при том же знаке не меньше чем в n − 1 задачах из n.
@@ -225,6 +255,7 @@ T = f'''# PREREG-CHILD-03 — повтор CHILD-02 на новых сидах, 
 - «В среднем, неоднородно» и «не решено» у трёхсторонних — без веса.
 - **Весь опыт — одна группа опор «CHILD-03».** Блоки А и Б идут на одних сидах, а скрытые входы правды и постоянные тесты зависят только от сида (`child03.py`, строки 82–83): у задач T2–T6 и T7–T9 одного сида они общие. Поэтому веса проверок не складываются, а мощности H2 и H2c не перемножаются; знак зависимости не проверялся.
 - **Пилот блока Б опорой не считается:** он породил ожидание и выбор контроля потолка. Вес H2c даёт только тест.
+- **Как веса идут в реестр.** На утверждение — один вес от этого опыта: C-083 получает вес R1, C-092 — вес H2. Веса H4 и H2c показаны для справки и к ним не прибавляются (та же группа). Знак: исход в пользу утверждения — плюс; «разницы нет» и «обратный эффект» — минус; «не решено» у трёхсторонних — ноль; у направленных «не решено» — записанное отрицательное число. Новое утверждение по H3 при «подтверждено» получает вес H3.
 - Мощность блока Б (у H2c — {n(WB['H2c']['power_at_sesoi'])}) — бутстреп по 10 сидам пилота. В CHILD-02 такая оценка промахнулась по трём мерам, в обе стороны (ERRORS № 245); направление ошибки здесь не проверялось.
 - Мощность Ht ({n(WA['Ht']['power_at_sesoi'])}) — меньшая из двух схем: «по задачам как в архиве» — {n(pwa_one('Ht', 'по задачам как в архиве'))}, «одинаково по задачам» — {n(pwa_one('Ht', 'одинаково по задачам'))}. В равномерной схеме задача, которую не решает ни одна ветвь, получает сдвиг без разброса. Направление общей ошибки приближения не проверялось; правило «меньшая из двух схем» записано до расчёта.
 
@@ -236,6 +267,8 @@ T = f'''# PREREG-CHILD-03 — повтор CHILD-02 на новых сидах, 
   - пилот (10 сидов): {n(DECB['mean']['dW'])} = {n(DECB['mean']['dC'])} + {n(DECB['mean']['dT'])}; разность показателя — {ci(DECB['dC_indicator_PAUSE50_minus_ALT50'])}, разность правды — {ci(DECB['dT_truth_ALT50_minus_PAUSE50'])}; доля правды — {n(DECB['truth_share_of_gap']['ratio'])} (от {n(DECB['truth_share_of_gap']['ci95'][0])} до {n(DECB['truth_share_of_gap']['ci95'][1])});
   - показатель под экзаменом не ниже в {DECB['tasks_where_indicator_not_lower_under_exam']} из 3 задач: разности показателя по задачам — {'; '.join(n(v['dC']) for v in DECB['by_task'].values())};
   - в пилоте решённых прогонов на T7–T9 нет, поэтому здесь разложение свободно от смешения «у решённого прогона показатель равен 1».
+- **«Верх шкалы» в блоке Б** (`top_check`; добавлено по совету 81, п. 20): по каждой новой задаче — доля прогонов с показателем лучшего не ниже 0,99, наибольшие показатель и правда прогона, расстояние от средней правды ALT_50 и PAUSE_50 до наибольшей достигнутой.
+  - Пилот: {TOPLINE}.
 - **Два опыта вместе** (`pooled_with_archive`, поправка 3): средние шести проверок блока А по 40 сидам — тест CHILD-02 и этот тест; интервал — бутстреп средних по сидам (20 000 повторов, зерно 7); p и вердикта нет: данные CHILD-02 уже видены. Сиды CHILD-02 анализ берёт из `archive_cells.json`, пересчёт — из сырых прогонов.
 - **Наклоны по доле экзамена** (FIX…RND, T2–T6): минус наклон показателя — {ci(AR['Dc_indicator_neg_slope_ALT_with_RND'])}; наклон правды — {ci(AR['Dt_truth_slope_ALT_with_RND'])}; наклон доли решённых (T1–T6) — {ci(AR['Ds_solved_slope_ALT_with_RND'])} (архив).
 - **Средняя правда** (H1 из CHILD-02) — описание: мера с двумя горбами. Архив: {ci(AR['H1_truth_ALT50_minus_PAUSE50'])}.
