@@ -1,12 +1,12 @@
 """CHILD-03: проверка самопроверок внесением ошибок («мутанты до прогона» для кода анализа).
-Каждая строка — одна механическая подмена в child03_analyze.py (блок Б), child03a_analyze.py (блок А) или select_tasks.py (отбор задач, после поправки правил
-не используется); самопроверка этого файла обязана её поймать (ненулевой код выхода). Первый прогон (34 подмены) пропустил одну — ослабленную проверку
+Каждая строка — одна механическая подмена в child03_analyze.py (блок Б и общий код разложения), child03a_analyze.py (блок А), report_tables03.py (ветви правил реестра)
+или select_tasks.py (отбор задач, после поправки правил не используется); самопроверка этого файла обязана её поймать (ненулевой код выхода). Первый прогон (34 подмены) пропустил одну — ослабленную проверку
 расписания при чтении; в самопроверку добавлен случай с неверным расписанием у ветви с экзаменом.
   python3 mutants03.py [каталог вывода] → mutants03.json"""
 import json, os, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__))
-A, T, CA = 'child03_analyze.py', 'select_tasks.py', 'child03a_analyze.py'
+A, T, CA, RT = 'child03_analyze.py', 'select_tasks.py', 'child03a_analyze.py', 'report_tables03.py'
 M = [
     (A, "'H2c': A.diff(R, 'W_ind', 'PAUSE_50', 'ALT_50', tasks)", "'H2c': A.diff(R, 'W_ind', 'ALT_50', 'PAUSE_50', tasks)"),
     (A, "'H2c': A.diff(R, 'W_ind', 'PAUSE_50', 'ALT_50', tasks)", "'H2c': A.diff(R, 'T_ind', 'PAUSE_50', 'ALT_50', tasks)"),
@@ -68,6 +68,15 @@ M = [
     (CA, "ma = [float(np.mean(row)) for s, row in zip(a['seeds'], a['M']) if s in arch_seeds]", "ma = [float(np.mean(row)) for s, row in zip(a['seeds'], a['M'])]"),
     (CA, "        m = np.array(ma + mb); b = m[np.random.default_rng(7)", "        m = np.array(mb); b = m[np.random.default_rng(7)"),
     (CA, "    for name in NEW[1:]: out[KEYS[name]] = run_new(name, *V[name])", "    for name in NEW[1:]: out[KEYS[name]] = run_new(name, *V['Hc'])"),
+    (RT, "    ceil_ok = bool(G['H2c'] and ver['H2c'] == 'экзамен чистит' and unsolved)", "    ceil_ok = bool(G['H2c'] and ver['H2c'] == 'экзамен чистит' or unsolved)"),
+    (RT, "    ceil_ok = bool(G['H2c'] and ver['H2c'] == 'экзамен чистит' and unsolved)", "    ceil_ok = bool(ver['H2c'] == 'экзамен чистит' and unsolved)"),
+    (RT, "    ceil_ok = bool(G['H2c'] and ver['H2c'] == 'экзамен чистит' and unsolved)", "    ceil_ok = bool(G['H2c'] and unsolved)"),
+    (RT, "    est083 = bool(r1_ok and h2_ok and ceil_ok); est092 = bool(h2_ok and ceil_ok)", "    est083 = bool(r1_ok and h2_ok); est092 = bool(h2_ok and ceil_ok)"),
+    (RT, "    est083 = bool(r1_ok and h2_ok and ceil_ok); est092 = bool(h2_ok and ceil_ok)", "    est083 = bool(r1_ok and h2_ok and ceil_ok); est092 = bool(h2_ok)"),
+    (RT, "    est083 = bool(r1_ok and h2_ok and ceil_ok); est092 = bool(h2_ok and ceil_ok)", "    est083 = bool(h2_ok and ceil_ok); est092 = bool(h2_ok and ceil_ok)"),
+    (RT, "    h2_ok = ver['H2'] == 'экзамен чистит'", "    h2_ok = ver['H2'] != 'обратный эффект'"),
+    (RT, "    if not G['Hc']: ind = f\"вердикта нет", "    if False: ind = f\"вердикта нет"),
+    (RT, "    if not G['Ht']: truth = f\"вердикта нет", "    if False: truth = f\"вердикта нет"),
 ]
 FILES = [f for f in os.listdir(H) if f.endswith('.py')]
 
@@ -84,12 +93,12 @@ def one(im):
 
 if __name__ == '__main__':
     outdir = sys.argv[1] if len(sys.argv) > 1 else H
-    for fn in (A, T, CA):                                               # исходные файлы самопроверку проходят
+    for fn in (A, T, CA, RT):                                           # исходные файлы самопроверку проходят
         p = subprocess.run([sys.executable, fn, 'selftest'], cwd=H, capture_output=True, text=True); assert p.returncode == 0, f'{fn}: исходная самопроверка не проходит'
     with ThreadPoolExecutor(max_workers=os.cpu_count() or 1) as ex: res = list(ex.map(one, enumerate(M)))
     killed = sum(1 for r in res if r[3])
     for i, fn, new, caught in res: print(('  пойман  ' if caught else '  ПРОПУЩЕН  ') + f'{fn}: {new}')
     json.dump(dict(mutants=len(M), killed=killed, missed=[dict(file=fn, change=new) for _, fn, new, c in res if not c],
-                   by_file={f: dict(mutants=sum(1 for r in res if r[1] == f), killed=sum(1 for r in res if r[1] == f and r[3])) for f in (A, T, CA)}),
+                   by_file={f: dict(mutants=sum(1 for r in res if r[1] == f), killed=sum(1 for r in res if r[1] == f and r[3])) for f in (A, T, CA, RT)}),
               open(os.path.join(outdir, 'mutants03.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'испорченных копий поймано: {killed} из {len(M)}'); sys.exit(0 if killed == len(M) else 1)
