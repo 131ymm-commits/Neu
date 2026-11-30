@@ -79,11 +79,11 @@
       "23": 43
     }
   },
-  "next_free_at_merge": {
-    "errors": 281,
-    "claims": "C-127",
-    "council": 84,
-    "project_map_section": 51,
-    "project_map_edition": 45
+  "last_used_at_merge": {
+    "errors": 280,
+    "claims": "C-126",
+    "project_map_section": 50,
+    "project_map_edition": 44,
+    "note": "Следующий номер — по правилу общей нумерации (git fetch origin, наибольший по всем веткам + 1). Заседание 84 заняла сессия ветки zealous-carson 30.11.2026, пока шло слияние."
   }
 }
