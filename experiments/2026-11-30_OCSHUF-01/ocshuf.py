@@ -4,12 +4,14 @@
 
 LR-SHUF — модель LR-AGREE головы i, у которой признаки «совпал с головой o» взяты от другой головы π(i): X = ag[π(i)][другие
 для π(i)], цель — верна ли голова i. π — перестановка голов без неподвижных точек (зерно SEED_PERM), одна и та же в обучении
-на ID и в оценке вне диапазона. Сводка — среднее ИОИ по R перестановкам.
+на ID и в оценке вне диапазона. Точка — среднее ИОИ по R_POINT закреплённым перестановкам (зерно SEED_PERM); в каждом
+повторе бутстрепа — R_BOOT свежих случайных перестановок (зерно SEED_PERM + 1 + номер повтора), чтобы разброс по выбору
+перестановки входил в интервал (пилот: ИОИ LR-SHUF по пяти перестановкам — от 0,62 до 0,80).
 
 Всё остальное — зарегистрированный код OCCOR-01 без изменений (`analyze_occor`: load, arrays, agree_matrix, lr_scores,
 crowd_ioi — калибровка, выбор и ИОИ; `analyze_occor_test`: bc_ci, verdict). Мера:
   D = среднее по π ИОИ(LR-SHUF_π) − ИОИ(LR-AGREE); разложение ΔT и ΔC (как разложение R1 OCCOR-01); верхушка top10_sel.
-  python3 ocshuf.py OUT_DIR DST [--B 4000] [--R 5] [--workers N] [--set occor|ocmix]
+  python3 ocshuf.py OUT_DIR DST [--B 4000] [--R 50] [--RB 20] [--workers N]
 OUT_DIR — папка с answers.json (вывод извлечения OCCOR-01 или OCMIX-01). Счёт — на раннере (gha_par/), в сессии — только заглушки."""
 import json
 import multiprocessing as mp
@@ -102,7 +104,8 @@ def _init_worker(st):
 
 def _rep(fc):
     s = _ST
-    base, _, mean, top = evaluate(s['ag'], s['corr'], s['logp'], s['fam'], s['allh'], fc[0], fc[1], s['perms'])
+    perms = derangements(len(s['allh']), s['RB'], SEED_PERM + 1 + fc[2])
+    base, _, mean, top = evaluate(s['ag'], s['corr'], s['logp'], s['fam'], s['allh'], fc[0], fc[1], perms)
     out = summary(base, mean, top)
     out['lr_one_class'] = base['LR-AGREE'].get('lr_one_class', 0)
     return out
@@ -116,7 +119,7 @@ def _pmap(fn, items, st, workers):
         return pool.map(fn, items, chunksize=max(1, len(items) // (8 * workers)))
 
 
-def run(d, heads, B, R, workers, seed_b=SEED_B):
+def run(d, heads, B, R, workers, seed_b=SEED_B, RB=20):
     """Полный разбор по готовым данным d (answers.json) и списку голов heads (словари из d['heads'])."""
     ans, corr, rid, logp = Z.arrays(d, heads)
     fam = [Z.family(h) for h in heads]
@@ -126,14 +129,16 @@ def run(d, heads, B, R, workers, seed_b=SEED_B):
     perms = derangements(len(allh), R)
     base, sh, mean, top = evaluate(ag, corr, logp, fam, allh, idi, ood, perms)
     point = summary(base, mean, top)
-    res = dict(n_id=int(len(idi)), n_ood=int(len(ood)), heads=[Z.label(h) for h in heads], R=R, perms=perms, B=B, level=LEVEL,
+    shv = [r['ioi'] for r in sh]
+    res = dict(n_id=int(len(idi)), n_ood=int(len(ood)), heads=[Z.label(h) for h in heads], R=R, RB=RB, perms=perms, B=B, level=LEVEL,
+               sd_perm_ioi=float(np.std(shv, ddof=1)) if len(shv) > 1 else None,
                evaluators=dict(**{k: {kk: v[kk] for kk in ('ioi', 'T', 'C')} for k, v in base.items()},
                                **{f'LR-SHUF[{n}]': {kk: r[kk] for kk in ('ioi', 'T', 'C')} for n, r in enumerate(sh)}),
                point=point)
     if B > 0:
         g = np.random.default_rng(seed_b)
-        draws = [(g.choice(idi, len(idi)), g.choice(ood, len(ood))) for _ in range(B)]
-        reps = _pmap(_rep, draws, dict(ag=ag, corr=corr, logp=logp, fam=fam, allh=allh, perms=perms), workers)
+        draws = [(g.choice(idi, len(idi)), g.choice(ood, len(ood)), b) for b in range(B)]
+        reps = _pmap(_rep, draws, dict(ag=ag, corr=corr, logp=logp, fam=fam, allh=allh, RB=RB), workers)
         res['lr_one_class_share'] = float(np.mean([r['lr_one_class'] > 0 for r in reps]))
         for k in ('D', 'dT', 'dC', 'D_agree', 'R1', 'top10_sel'):
             lvl = LEVEL if k == 'D' else DESCR_LEVEL
@@ -146,7 +151,8 @@ def run(d, heads, B, R, workers, seed_b=SEED_B):
 def main(a):
     out_dir, dst = a[0], a[1]
     B = int(a[a.index('--B') + 1]) if '--B' in a else 4000
-    R = int(a[a.index('--R') + 1]) if '--R' in a else 5
+    R = int(a[a.index('--R') + 1]) if '--R' in a else 50
+    RB = int(a[a.index('--RB') + 1]) if '--RB' in a else 20
     workers = int(a[a.index('--workers') + 1]) if '--workers' in a else 1
     t0 = time.time()
     d, heads_all = Z.load(out_dir)
@@ -154,7 +160,7 @@ def main(a):
     want = HEADS['occor']
     missing = [w for w in want if w not in by]
     assert not missing, f'СТОП: нет голов {missing}'
-    res = run(d, [by[w] for w in want], B, R, workers)
+    res = run(d, [by[w] for w in want], B, R, workers, RB=RB)
     res['out_dir'] = out_dir
     res['seconds'] = round(time.time() - t0, 1)
     json.dump(res, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=float)
