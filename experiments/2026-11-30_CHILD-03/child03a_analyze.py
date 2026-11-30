@@ -66,7 +66,11 @@ def decomposition(R):
     m = lambda v: round(float(S.seed_means(kW, v)[1].mean()), 5)
     by = {t: dict(dW=round(float(np.mean([x for k, x in zip(kW, vW) if k[0] == t])), 5), dC=round(float(np.mean([x for k, x in zip(kW, vC) if k[0] == t])), 5),
                   dT=round(float(np.mean([x for k, x in zip(kW, vT) if k[0] == t])), 5)) for t in T5}
-    return dict(identity_max_abs_deviation=float(dev), mean=dict(dW=m(vW), dC=m(vC), dT=m(vT)), by_task=by,
+    sW, sT = S.seed_means(kW, vW)[1], S.seed_means(kW, vT)[1]                                   # доля разности завышения, приходящаяся на правду: отношение средних по сидам
+    idx = np.random.default_rng(11).integers(0, len(sW), (20000, len(sW))); bw, bt = sW[idx].mean(1), sT[idx].mean(1); okb = np.abs(bw) > 1e-9; rr = bt[okb] / bw[okb]
+    share = dict(ratio=round(float(sT.mean() / sW.mean()), 5) if abs(sW.mean()) > 1e-9 else None, boot_dropped=int((~okb).sum()),
+                 ci95=[round(float(np.percentile(rr, 2.5)), 5), round(float(np.percentile(rr, 97.5)), 5)] if len(rr) else None)
+    return dict(identity_max_abs_deviation=float(dev), mean=dict(dW=m(vW), dC=m(vC), dT=m(vT)), by_task=by, truth_share_of_gap=share,
                 dT_truth_ALT50_minus_PAUSE50_T2_T6=A.test_dir(kT, vT, verdict=False),
                 tasks_where_indicator_not_lower_under_exam=sum(1 for t in T5 if by[t]['dC'] <= 0))
 
@@ -132,6 +136,7 @@ def selftest():
     chk('разложение: +0,05 = −0,05 (показатель) + 0,1 (правда); тождество точное; показатель не ниже под экзаменом в 5 задачах из 5',
         near(o['decomposition_PAUSE50_vs_ALT50']['mean']['dW'], 0.05) and near(o['decomposition_PAUSE50_vs_ALT50']['mean']['dC'], -0.05) and near(o['decomposition_PAUSE50_vs_ALT50']['mean']['dT'], 0.1)
         and o['decomposition_PAUSE50_vs_ALT50']['identity_max_abs_deviation'] < 1e-9 and o['decomposition_PAUSE50_vs_ALT50']['tasks_where_indicator_not_lower_under_exam'] == 5)
+    chk('доля разности завышения, приходящаяся на правду: 0,1 / 0,05 = 2', near(o['decomposition_PAUSE50_vs_ALT50']['truth_share_of_gap']['ratio'], 2.0, 1e-4) and o['decomposition_PAUSE50_vs_ALT50']['truth_share_of_gap']['boot_dropped'] == 0)
     chk('Ht: решённых нет → среднее 0, не «подтверждено»; H1 (средняя правда) — всегда описание, ключа verdict нет',
         near(o[K['Ht']]['mean'], 0.0) and o[K['Ht']]['verdict'] != 'подтверждено' and 'verdict' not in o['H1_truth_ALT50_minus_PAUSE50'] and o['H1_truth_ALT50_minus_PAUSE50']['status'].startswith('описание'))
     chk('наклоны: показатель по доле экзамена не меняется (0,5 + 0,2q + 0,4 − 0,2q), правда растёт на 0,2', near(o['Dc_indicator_neg_slope_ALT_with_RND']['mean'], 0.0) and near(o['Dt_truth_slope_ALT_with_RND']['mean'], 0.2))

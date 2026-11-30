@@ -60,6 +60,7 @@ M = [
     (CA, "tasks_where_indicator_not_lower_under_exam=sum(1 for t in T5 if by[t]['dC'] <= 0))", "tasks_where_indicator_not_lower_under_exam=sum(1 for t in T5 if by[t]['dC'] >= 0))"),
     (CA, "    return dir_neg_rule(keys, vals) if name == 'Ht' else C2.three_way(keys, vals, up=UP['Hc'], eq=EQ)", "    return C2.three_way(keys, vals, up=UP['Hc'], eq=EQ)"),
     (CA, "EQ = 0.05; SOLVED = 0.999", "EQ = 0.5; SOLVED = 0.999"),
+    (CA, "    share = dict(ratio=round(float(sT.mean() / sW.mean()), 5) if abs(sW.mean()) > 1e-9 else None,", "    share = dict(ratio=round(float(sW.mean() / sT.mean()), 5) if abs(sW.mean()) > 1e-9 else None,"),
     (CA, "    for name in NEW[1:]: out[KEYS[name]] = run_new(name, *V[name])", "    for name in NEW[1:]: out[KEYS[name]] = run_new(name, *V['Hc'])"),
 ]
 FILES = [f for f in os.listdir(H) if f.endswith('.py')]

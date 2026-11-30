@@ -1,5 +1,6 @@
 """CHILD-03, блок А: мощность проверок по архиву CHILD-02 (30 сидов: тест 140–159 и пилот 960–969) — оценка Монте-Карло до прогона.
-R1, H2, H3 — повтор: вердикт при любой мощности, мощность нужна для веса. H4, Ht, Hc — новые: вердикт при мощности на 0,05 не ниже 0,5 (RULES_AMENDED.md §4).
+R1, H2, H3 — повтор: вердикт при любой мощности, мощность нужна для веса. H4, Ht, Hc — новые: вердикт при мощности на наименьшем интересном эффекте не ниже 0,5
+(RULES_AMENDED.md §4; у Ht он 0,12 по поправке 2, у прочих 0,05).
 Устроено как power02.py: 20 сидов набираются из архива с возвращением; средние задач сдвигаются к сценарию, разброс — как в архиве; вердикт — функцией анализа.
 Сдвиги: «по задачам как в архиве» (только если среднее архива не меньше 0,01 и цель положительна) и «одинаково по задачам»; в правило идёт меньшая мощность.
 Для доли решённых (Ht) сдвиг средних — приближение: клетки там равны −1, 0 или 1.
@@ -12,6 +13,7 @@ import child02_analyze as C2
 import child03a_analyze as CA
 import stats01 as S
 SESOI = 0.05; N_TEST = 20; REPS = 2000; REPS3 = 1000; MIN_POWER = 0.5
+SES = {'Ht': 0.12}              # наименьший интересный эффект доли решённых — половина выигрыша экзамена у случайного ключа (RULES_AMENDED.md, поправка 2); у прочих — 0,05
 CHECKS = CA.REPL + CA.NEW; THREE = ('H2', 'Hc')
 _real_ci = S.cluster_ci
 
@@ -43,7 +45,8 @@ if __name__ == '__main__':
     cells = json.load(open(sys.argv[1])); outdir = sys.argv[2]; jobs, sid = [], 0
     pm = {k: float(np.mean(cells[k]['M'])) for k in CHECKS}
     for k in CHECKS:
-        sc = [('эффекта нет', 0.0), ('наименьший интересный эффект', SESOI), ('как в архиве', pm[k]), ('половина архива', pm[k] / 2)]
+        sc = [('эффекта нет', 0.0), ('наименьший интересный эффект', SES.get(k, SESOI)), ('как в архиве', pm[k]), ('половина архива', pm[k] / 2)]
+        if k in SES: sc.append(('прежний порог 0,05', SESOI))
         if k in THREE: sc.append(('обратный на наименьший интересный', -SESOI))
         for nm, tg in sc:
             hows = ['flat'] + (['pattern'] if abs(tg) > 1e-12 and pm[k] >= 0.01 and tg > 0 else [])
@@ -52,7 +55,7 @@ if __name__ == '__main__':
     with Pool(len(os.sched_getaffinity(0))) as p: res = p.map(one, jobs)
     HOW = dict(pattern='по задачам как в архиве', flat='одинаково по задачам')
     out = {'_': f'доли исходов; оценка Монте-Карло: {REPS} повторов у направленных проверок, {REPS3} у трёхсторонних; {N_TEST} сидов набираются из {len(cells["R1"]["M"])} сидов архива CHILD-02 с возвращением; 0,005 на сторону',
-           'sesoi': SESOI, 'n_test': N_TEST, 'archive_seeds': cells['R1']['seeds'],
+           'sesoi': {k: SES.get(k, SESOI) for k in CHECKS}, 'n_test': N_TEST, 'archive_seeds': cells['R1']['seeds'],
            'archive': {k: dict(mean=round(pm[k], 5), by_task={t: round(float(m), 5) for t, m in zip(cells[k]['tasks'], np.mean(cells[k]['M'], 0))},
                                seed_sd=round(float(np.std(np.mean(cells[k]['M'], 1), ddof=1)), 5)) for k in CHECKS}}
     for name, nm, how, shares in res: out.setdefault(name, {}).setdefault(nm, {})[HOW[how]] = shares
@@ -63,7 +66,8 @@ if __name__ == '__main__':
         pw = min(g(k, 'наименьший интересный эффект', h, up) for h in hows); fc = g(k, 'эффекта нет', 'flat', up); fr = g(k, 'эффекта нет', 'flat', 'обратный эффект'); a = max(0.005, fc)
         w[k] = dict(power_at_sesoi=pw, shifts=[HOW[h] for h in hows], false_level_used=a, bits_if_confirmed=round(math.log2(max(pw, 1 / REPS3) / a), 2),
                     false_confirm_if_no_effect=fc, false_reverse_if_no_effect=fr, power_as_archive=min([g(k, 'как в архиве', h, up) for h in ('pattern', 'flat') if HOW[h] in out[k]['как в архиве']]),
-                    replication=bool(k in CA.REPL), gets_verdict=bool(k in CA.REPL or pw >= MIN_POWER))
+                    sesoi=SES.get(k, SESOI), replication=bool(k in CA.REPL), gets_verdict=bool(k in CA.REPL or pw >= MIN_POWER))
+        if k in SES: w[k]['power_at_old_sesoi_0_05'] = min(g(k, 'прежний порог 0,05', h, up) for h in ('pattern', 'flat') if HOW[h] in out[k]['прежний порог 0,05'])
         if k in THREE:
             same0 = g(k, 'эффекта нет', 'flat', 'разницы нет'); same5 = max(g(k, 'наименьший интересный эффект', h, 'разницы нет') for h in hows)
             samem = g(k, 'обратный на наименьший интересный', 'flat', 'разницы нет'); revm = g(k, 'обратный на наименьший интересный', 'flat', 'обратный эффект')
