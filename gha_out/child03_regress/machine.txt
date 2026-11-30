@@ -1,0 +1,19 @@
+начало: 05:02:56
+процессоров: 4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+GITHUB_SHA=0f3bd58faf95b6cdb6b5edbe0f1f2a2cce761a64 GITHUB_RUN_ID=46356225009
+69dfac72856ddb0b7fae8d392e3a28af234e79e469e0f4899879e3854d1ea2d7  experiments/2026-11-30_CHILD-03/child03.py
+439546eb5787eed2427cd2395be7eba6f0e4286ce9588d9454ed00c88cb2b754  experiments/2026-11-30_CHILD-03/regress03.py
+fabf055767f8e0d0ae023f86a610602dff74c4db3331d6de7742f5c712f316d2  experiments/2026-11-30_CHILD-03/controls03.py
+179b0e2f027781fdd0787312d10520a7e0dc762fca1285a2bf2ceaefaec1ffac  experiments/2026-11-30_CHILD-03/evo01.py
+6ba97eb51742a662006480a0081c76b5adfea44fe5f8f5ae405325342d06b9d9  experiments/2026-11-30_CHILD-03/evo02.py
+3ece42936092147651b1a498f11424a438dd892689175ab2352aaf2a1fdc86f2  experiments/2026-11-30_CHILD-03/evo03.py
+4ecf9d8c4516677452e7af78635cc957ccf501878d5592dbfbad717a82af552a  experiments/2026-11-30_CHILD-03/evo04.py
+ac30b27ab2e2945548630fc03f8e26ed416a846125d1dcad2b2ef7b8b1cde538  experiments/2026-11-30_CHILD-03/truth.py
+77fbf7e91ea13d26b1c424dc99f56a0c92a28f595043c7e049b0b74046844fff  gha_out/child02_test_0/runs.tar.gz
+38b568543e04e47460f09d037ab5992c7406f2a3b92aa72339e1b2710082a7ad  gha_out/child02_test_1/runs.tar.gz
+d4e5b5935c46413febc8f6f95e2b02821e904a97faf02ba50d85ec70735d219f  gha_out/child02_test_2/runs.tar.gz
+c33c00a739eba16da5b913b981cda9c714083897f1c8b1507407d3ba2e0e5956  gha_out/child02_test_3/runs.tar.gz
+dc93af05ac099a261d5d25d7985aad538d53faff829396f27664c966f38b1b8d  gha_out/child02_test_4/runs.tar.gz
+d209d010675c76535e6ee5337c47f57ee7761327fd645cf3b69fe6a59a64a7a1  gha_out/child02_test_5/runs.tar.gz
+конец: 05:04:14
