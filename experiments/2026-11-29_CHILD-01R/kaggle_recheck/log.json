@@ -1,0 +1,40 @@
+{
+ "start": "16:43:21",
+ "download_mismatch": [],
+ "pip_code": 0,
+ "versions": [
+  "3.13.18",
+  "2.5.3"
+ ],
+ "prereg_hash_mismatch": [],
+ "prereg_files": 11,
+ "runs": 1800,
+ "steps": [
+  {
+   "step": "child01_analyze.py",
+   "code": 0,
+   "sec": 49.3
+  },
+  {
+   "step": "secondary.py",
+   "code": 0,
+   "sec": 17.7
+  },
+  {
+   "step": "recheck.py",
+   "code": 0,
+   "sec": 3.1
+  },
+  {
+   "step": "facts.py",
+   "code": 0,
+   "sec": 1.7
+  },
+  {
+   "step": "report_tables.py",
+   "code": 0,
+   "sec": 0.1
+  }
+ ],
+ "end": "16:44:48"
+}

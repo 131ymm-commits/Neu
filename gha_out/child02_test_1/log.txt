@@ -1,0 +1,20 @@
+версии: python 3.13.18 numpy 2.5.3
+начало: 17:37:30
+процессоров: 4
+GITHUB_SHA=721ef5c4fc151d3cb52e8983efdab0fe246887ad GITHUB_RUN_ID=46290586271
+ab0232ab3cb35473146947b3a6ae2d47200f8e74c4c9ea312b049a93b3d2c720  experiments/2026-11-29_CHILD-02/child02.py
+7d80a214a17033cf9d0a01ca2f76384313a6e9e18c79d06f3b690c3433906fe4  experiments/2026-11-29_CHILD-02/run_child02.py
+179b0e2f027781fdd0787312d10520a7e0dc762fca1285a2bf2ceaefaec1ffac  experiments/2026-11-29_CHILD-02/evo01.py
+6ba97eb51742a662006480a0081c76b5adfea44fe5f8f5ae405325342d06b9d9  experiments/2026-11-29_CHILD-02/evo02.py
+3ece42936092147651b1a498f11424a438dd892689175ab2352aaf2a1fdc86f2  experiments/2026-11-29_CHILD-02/evo03.py
+ac30b27ab2e2945548630fc03f8e26ed416a846125d1dcad2b2ef7b8b1cde538  experiments/2026-11-29_CHILD-02/truth.py
+коммит регистрации есть: c32646103766ae420cd86e2a1325fb0d9b41fe47
+child02.py — как в регистрации
+run_child02.py — как в регистрации
+evo01.py — как в регистрации
+evo02.py — как в регистрации
+evo03.py — как в регистрации
+truth.py — как в регистрации
+run_child02.py test 1 6: код 0, 1667 с
+файлов прогона: 220; sha256 архива: 38b568543e04e47460f09d037ab5992c7406f2a3b92aa72339e1b2710082a7ad
+конец: 18:05:17

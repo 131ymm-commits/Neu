@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/tmp.8oFIyAgETQ/e/power03a.py", line 43, in <module>
+    cells = json.load(open(sys.argv[1])); outdir = sys.argv[2]; jobs, sid = [], 0
+                      ~~~~^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/Neu/Neu/gha_out/child03_archive/archive_cells.json'

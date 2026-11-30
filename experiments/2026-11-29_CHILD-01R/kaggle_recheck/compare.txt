@@ -1,0 +1,8 @@
+Второй запуск зарегистрированной цепочки анализа CHILD-01R на Kaggle (ноутбук neu-child01r-recheck, 29.11.2026, 16:43:21–16:44:48 UTC; пост-хок, вне зачёта).
+Сверка с первым запуском (GitHub Actions, run 46264694764, вывод gha_out/child01r_analyze/), cmp:
+  child01_results.json: побитово совпадает; sha256 Kaggle b168d3c1eae3178d1fd01266c6eecbb7404c9395646e1281a5b7fa73f8b62381; GHA b168d3c1eae3178d1fd01266c6eecbb7404c9395646e1281a5b7fa73f8b62381
+  secondary_results.json: побитово совпадает; sha256 Kaggle 1ea5380b456a66d8338464d8dd564cd9b182dcf77b2b4adea4e4497a2e6deda1; GHA 1ea5380b456a66d8338464d8dd564cd9b182dcf77b2b4adea4e4497a2e6deda1
+  recheck.json: побитово совпадает; sha256 Kaggle 3d5027c74f47d7158be8ae1299e9d7385a8712951822dddde39d0485a812fac3; GHA 3d5027c74f47d7158be8ae1299e9d7385a8712951822dddde39d0485a812fac3
+  facts.json: побитово совпадает; sha256 Kaggle 4b15dd8c3325ec7574bcc57e27d9b64f33d0e98a93de592a74ffeb68eb32398b; GHA 4b15dd8c3325ec7574bcc57e27d9b64f33d0e98a93de592a74ffeb68eb32398b
+  report_tables.md: побитово совпадает; sha256 Kaggle ccaf3ea47b5ede049c9f64b45dc357140219df0b68c8459a5ed7c809f3842821; GHA ccaf3ea47b5ede049c9f64b45dc357140219df0b68c8459a5ed7c809f3842821
+Версии: Kaggle — python 3.13.18, numpy 2.5.3 (log.json); GHA — python 3.13.18, numpy 2.5.3 (gha_out/child01r_analyze/versions.txt). Версии совпали: проверена площадка (машина, ОС, сборка), а не другие версии библиотек.

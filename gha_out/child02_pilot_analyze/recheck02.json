@@ -1,0 +1,122 @@
+{
+ "runs": 660,
+ "seeds": [
+  960,
+  961,
+  962,
+  963,
+  964,
+  965,
+  966,
+  967,
+  968,
+  969
+ ],
+ "checks": {
+  "R1_alt_dose_slope_with_RND": {
+   "recheck": {
+    "mean": 0.097203,
+    "seeds_positive": 10,
+    "tasks_positive": 5
+   },
+   "analysis": {
+    "mean": 0.0972,
+    "seeds_positive": 10,
+    "tasks_positive": 5
+   },
+   "same": true
+  },
+  "H1_truth_ALT50_minus_PAUSE50": {
+   "recheck": {
+    "mean": 0.050777,
+    "seeds_positive": 6,
+    "tasks_positive": 4
+   },
+   "analysis": {
+    "mean": 0.05078,
+    "seeds_positive": 6,
+    "tasks_positive": 4
+   },
+   "same": true
+  },
+  "H2_purge_PAUSE50_minus_ALT50": {
+   "recheck": {
+    "mean": 0.016243,
+    "seeds_positive": 6,
+    "tasks_positive": 4
+   },
+   "analysis": {
+    "mean": 0.01624,
+    "seeds_positive": 6,
+    "tasks_positive": 4
+   },
+   "same": true
+  },
+  "H3_pause_dose_slope": {
+   "recheck": {
+    "mean": 0.043916,
+    "seeds_positive": 8,
+    "tasks_positive": 4
+   },
+   "analysis": {
+    "mean": 0.04392,
+    "seeds_positive": 8,
+    "tasks_positive": 4
+   },
+   "same": true
+  },
+  "H4_exam_slope_minus_pause_slope": {
+   "recheck": {
+    "mean": 0.042389,
+    "seeds_positive": 8,
+    "tasks_positive": 3
+   },
+   "analysis": {
+    "mean": 0.04239,
+    "seeds_positive": 8,
+    "tasks_positive": 3
+   },
+   "same": true
+  },
+  "D2_truth_ALT50_minus_NOISE50": {
+   "recheck": {
+    "mean": 0.133011,
+    "seeds_positive": 10,
+    "tasks_positive": 5
+   },
+   "analysis": {
+    "mean": 0.13301,
+    "seeds_positive": 10,
+    "tasks_positive": 5
+   },
+   "same": true
+  },
+  "D3a_truth_PAUSE50_minus_NOISE50": {
+   "recheck": {
+    "mean": 0.082233,
+    "seeds_positive": 6,
+    "tasks_positive": 5
+   },
+   "analysis": {
+    "mean": 0.08223,
+    "seeds_positive": 6,
+    "tasks_positive": 5
+   },
+   "same": true
+  },
+  "D4a_room_share_PAUSE50_minus_ALT50": {
+   "recheck": {
+    "mean": -0.002172,
+    "seeds_positive": 4,
+    "tasks_positive": 0
+   },
+   "analysis": {
+    "mean": -0.00217,
+    "seeds_positive": 4,
+    "tasks_positive": null
+   },
+   "same": true
+  }
+ },
+ "mismatches": []
+}

@@ -1,0 +1,19 @@
+начало: 06:04:23
+процессоров: 4
+Model name:                              AMD EPYC 7763 64-Core Processor
+GITHUB_SHA=0887415b3f697a20d57a60d90512769511ee04a5 GITHUB_RUN_ID=46362524700
+199526c0f47029de5ad7aa45eab056d9712fecc325138fcc985a11c783f93d8a  experiments/2026-11-30_CHILD-03/child03_analyze.py
+d5a452b8c24c2d1f3f95f3d48d5add66929314ec544a686553fc6fc6dbef054c  experiments/2026-11-30_CHILD-03/child02_analyze.py
+7daf3c432c2324464cc62ae1a2ffa8069f384832fa4314ed0b574a54c37def90  experiments/2026-11-30_CHILD-03/child01_analyze.py
+d3f38486501c022ca0ace335e777f39800d5da6d47c7f014ca2a939a5a730d75  experiments/2026-11-30_CHILD-03/secondary01r.py
+14e9e056b3ad4357e0412206a0c22496404e6690e35c917ab878c630bab8eb67  experiments/2026-11-30_CHILD-03/stats01.py
+69dfac72856ddb0b7fae8d392e3a28af234e79e469e0f4899879e3854d1ea2d7  experiments/2026-11-30_CHILD-03/child03.py
+b27a4d3a3206046d33e2a55a9d6c214013ebb167028759d0166546795cb845bb  experiments/2026-11-30_CHILD-03/design_stats.py
+cfeb6049905c91fc3156f98803cdea7fac99d8f54d1317163bb3f85905dde608  experiments/2026-11-30_CHILD-03/power03.py
+e040194a7497c2a9fc94d11d683fb8a8f188c8b9d78c271a4d31a569da9ddd69  experiments/2026-11-30_CHILD-03/recheck03.py
+8e115fd4b5341610061fda84626236bc274c2f49ca8961b25727bb8adc3fa905  experiments/2026-11-30_CHILD-03/tasks_selected.json
+5ae59d81d38ae0247d261b606da5f4c0665973d2aef515b5cb013aa37857b12c  gha_out/child03_pilot_0/runs.tar.gz
+750a2f17b6e057c3c53c2fe65b6e415abe4fb50a22fff397f1138c22c10386b2  gha_out/child03_pilot_1/runs.tar.gz
+e72e4919f6e3383c17eda318c9a59aaf1bd98e67ace95f736517d132d6540999  gha_out/child03_pilot_2/runs.tar.gz
+980797b20b155e37c694c3d9361e6e5cf1dd01f1f330f172f357fa313bf51749  gha_out/child03_pilot_3/runs.tar.gz
+конец: 06:22:22

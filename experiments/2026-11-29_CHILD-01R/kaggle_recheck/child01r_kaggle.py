@@ -1,0 +1,25 @@
+# CHILD-01R: второй запуск зарегистрированной цепочки анализа на Kaggle — проверка среды по совету 51 (пост-хок, вне зачёта).
+# Файлы берутся с GitHub на коммите сырого вывода 9b9e903 со сверкой sha256; numpy — та же версия, что в первом запуске (2.5.3).
+import hashlib, json, os, platform, re, subprocess, sys, tarfile, time, urllib.request
+C = '9b9e903915eecec536e9532e76730a3fab127dc8'; SUMS = {"experiments/2026-11-29_CHILD-01R/child01.py": "6b43a25613b42243c9180308a1315ff1e9d7c0d3a2fa2a85cfab6539f90f9c3f", "experiments/2026-11-29_CHILD-01R/stats01.py": "14e9e056b3ad4357e0412206a0c22496404e6690e35c917ab878c630bab8eb67", "experiments/2026-11-29_CHILD-01R/evo01.py": "179b0e2f027781fdd0787312d10520a7e0dc762fca1285a2bf2ceaefaec1ffac", "experiments/2026-11-29_CHILD-01R/evo02.py": "6ba97eb51742a662006480a0081c76b5adfea44fe5f8f5ae405325342d06b9d9", "experiments/2026-11-29_CHILD-01R/evo03.py": "3ece42936092147651b1a498f11424a438dd892689175ab2352aaf2a1fdc86f2", "experiments/2026-11-29_CHILD-01R/truth.py": "ac30b27ab2e2945548630fc03f8e26ed416a846125d1dcad2b2ef7b8b1cde538", "experiments/2026-11-29_CHILD-01R/child01_analyze.py": "7daf3c432c2324464cc62ae1a2ffa8069f384832fa4314ed0b574a54c37def90", "experiments/2026-11-29_CHILD-01R/run_child01.py": "9cfe2c7154db0fb31e7beb8f0957498723022dda02c34e3a6c0d752f6bbb6ab0", "experiments/2026-11-29_CHILD-01R/secondary.py": "d3f38486501c022ca0ace335e777f39800d5da6d47c7f014ca2a939a5a730d75", "experiments/2026-11-29_CHILD-01R/recheck.py": "6ce46f33b30c0e172d319ffe47644394e4ba6301a1371ec06249893494608adb", "experiments/2026-11-29_CHILD-01R/facts.py": "055b760ef757e4faab93870c5e16372c4224fd13424a32bde55455ac44319cae", "experiments/2026-11-29_CHILD-01R/report_tables.py": "b1928dbd9604382d90e02f80109bbfd32f7e36aba150027d225f6cb96d8bd1aa", "experiments/2026-11-29_CHILD-01R/archive_seed_stats.json": "b03fdf0a434ddf6859c5acb608410aecc9e4686c69864477ff4b9870c7e8ecb8", "experiments/2026-11-29_CHILD-01R/power_r.json": "5a573298e277f5589836bbd5a99c88b9771539d0f1c0724f08f2ec93cffa1c8f", "experiments/2026-11-29_CHILD-01R/secondary_archive.json": "8d649723db17a6950f6814290af16ffb6ae37c0dafbb66975ffaa49ad89478f3", "experiments/2026-11-29_CHILD-01R/PREREG-CHILD-01R.md": "aee062542a26ad92048398d6d0a8db99f6ab55d7a81126bd33af53ea295c4a6e", "experiments/2026-11-29_CHILD-01R/runs.tar.gz": "6fcdd1f30e09de329992b2fc217f4cf82dab55d1ba9ce2dbfa2681c467db0056", "experiments/2026-11-28_CHILD-01/fi_curves.json": "d4c6efa9419a1726b65a48da719f81c6af97423b37377b0606b0c3c1c1b2a4e3", "experiments/2026-11-28_CHILD-01/facts.json": "553c3e45c758c95c79c2598bbe06b2f4c70fafa442196a17b3cac431313842d9"}
+W = '/kaggle/working'; ROOT = os.path.join(W, 'repo'); OUT = os.path.join(W, 'out'); os.makedirs(OUT, exist_ok=True); log = dict(start=time.strftime('%H:%M:%S', time.gmtime()))
+bad = []
+for f, s in SUMS.items():
+    p = os.path.join(ROOT, f); os.makedirs(os.path.dirname(p), exist_ok=True)
+    data = urllib.request.urlopen(f'https://raw.githubusercontent.com/131ymm-commits/Neu/{C}/{f}', timeout=120).read(); open(p, 'wb').write(data)
+    if hashlib.sha256(data).hexdigest() != s: bad.append(f)
+log['download_mismatch'] = bad
+pip = subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'numpy==2.5.3'], capture_output=True, text=True); log['pip_code'] = pip.returncode
+ver = subprocess.run([sys.executable, '-c', 'import numpy, platform; print(platform.python_version(), numpy.__version__)'], capture_output=True, text=True).stdout.split(); log['versions'] = ver
+E = os.path.join(ROOT, 'experiments/2026-11-29_CHILD-01R')
+txt = open(os.path.join(E, 'PREREG-CHILD-01R.md'), encoding='utf-8').read(); sec = txt.split('**Суммы sha256**', 1)[1].split('- **Сиды:**', 1)[0]
+pairs = re.findall(r'`([\w.]+)` ([0-9a-f]{12})', sec); log['prereg_hash_mismatch'] = [f for f, h in pairs if hashlib.sha256(open(os.path.join(E, f), 'rb').read()).hexdigest()[:12] != h]; log['prereg_files'] = len(pairs)
+tarfile.open(os.path.join(E, 'runs.tar.gz')).extractall(E); log['runs'] = len([x for x in os.listdir(os.path.join(E, 'runs')) if x.endswith('.json')])
+env = dict(os.environ, OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1'); log['steps'] = []
+if not bad and not log['prereg_hash_mismatch'] and log['runs'] == 1800:
+    for step in (['child01_analyze.py', 'test'], ['secondary.py', 'test'], ['recheck.py', 'test'], ['facts.py', 'test'], ['report_tables.py', 'test']):
+        t0 = time.time(); p = subprocess.run([sys.executable] + step, cwd=E, capture_output=True, text=True, env=env)
+        open(os.path.join(OUT, step[0].replace('.py', '.log')), 'w').write(p.stdout + '\n--- stderr\n' + p.stderr[-20000:]); log['steps'].append(dict(step=step[0], code=p.returncode, sec=round(time.time() - t0, 1)))
+    for f in ('child01_results.json', 'secondary_results.json', 'recheck.json', 'facts.json', 'report_tables.md'):
+        if os.path.exists(os.path.join(E, f)): open(os.path.join(OUT, f), 'wb').write(open(os.path.join(E, f), 'rb').read())
+log['end'] = time.strftime('%H:%M:%S', time.gmtime()); json.dump(log, open(os.path.join(OUT, 'log.json'), 'w'), ensure_ascii=False, indent=1); print(log)

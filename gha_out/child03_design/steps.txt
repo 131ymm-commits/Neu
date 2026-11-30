@@ -1,0 +1,2 @@
+файлов: CHILD-01 1800, CHILD-01R 1800, CHILD-02 тест 1320, CHILD-02 пилот 660
+design_stats.py: код 0

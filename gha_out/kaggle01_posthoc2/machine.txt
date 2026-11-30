@@ -1,0 +1,4 @@
+GITHUB_SHA=acbef9e665cdefe1afc0f6d81b02e4759faae7ee GITHUB_RUN_ID=46273613193
+b0580b8357965500dbd0703c99f038b7be386b7e83302116e95cd0ea3d745c30  experiments/2026-11-29_KAGGLE-01/kaggle_test/test_results.json
+0cdeced00540cf67dc787aee9e76db0ff96f9d93550025e274bf1c8be6f80b7e  experiments/2026-11-29_KAGGLE-01/kg_verdicts.py
+436e850c52895a6e45f6336eab6441d01d665227ab489adcfa2a0b30cfffbf59  experiments/2026-11-29_KAGGLE-01/kg_posthoc2.py

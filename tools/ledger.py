@@ -53,14 +53,27 @@ def append(e):
         f.write(json.dumps(e, ensure_ascii=False) + '\n')
 
 
+def renumbered():
+    """Слияние веток 30.11.2026: прежние номера утверждений ветки cool-noether (journal/renumber_2026-11-30.json) → {новый: прежний}."""
+    p = os.path.join(ROOT, 'journal', 'renumber_2026-11-30.json')
+    if not os.path.exists(p): return {}
+    return {new: old for old, new in json.load(open(p, encoding='utf-8'))['claims']['map'].items()}
+
+
 def render():
-    cl = state(load())
+    cl = state(load()); was = renumbered()
     L = ['# Реестр утверждений', '',
          '_Файл собирается командой `python3 tools/ledger.py render` из `claims.jsonl` (только дописывается). Не править руками._', '',
-         'Статусы: ' + ' · '.join(STATUSES) + ' (см. PROTOCOL.md).', '',
-         '| ID | Утверждение | Статус | Опора | Обновлено |', '|---|---|---|---|---|']
+         'Статусы: ' + ' · '.join(STATUSES) + ' (см. PROTOCOL.md).', '']
+    if was:
+        ids = sorted(was)
+        L += [f'Слияние веток 30.11.2026: утверждения {ids[0]}…{ids[-1]} до слияния носили в ветке `cool-noether` номера {was[ids[0]]}…{was[ids[-1]]} '
+              '(прежний номер — в скобках в столбце ID). В её PREREG, отчётах и стенограммах совета стоят прежние номера; '
+              'таблица — `docs/2026-11-30_merge_prep.md`.', '']
+    L += ['| ID | Утверждение | Статус | Опора | Обновлено |', '|---|---|---|---|---|']
     for c in cl.values():
-        L.append(f"| {c['id']} | {c['text']} | {c['status']} | {c['support'] or '—'} | {c['updated']} |")
+        cid = c['id'] + (f" (до слияния — {was[c['id']]} ветки cool-noether)" if c['id'] in was else '')
+        L.append(f"| {cid} | {c['text']} | {c['status']} | {c['support'] or '—'} | {c['updated']} |")
     L += ['', '## История изменений статусов', '', '| Дата | ID | Стало | Почему | Опора |', '|---|---|---|---|---|']
     for c in cl.values():
         for h in c['history']:

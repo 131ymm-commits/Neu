@@ -1,0 +1,20 @@
+версии: python 3.13.18
+начало: 05:03:09
+Model name:                              AMD EPYC 9V74 80-Core Processor
+GITHUB_SHA=0f3bd58faf95b6cdb6b5edbe0f1f2a2cce761a64 GITHUB_RUN_ID=46356225009
+b27a4d3a3206046d33e2a55a9d6c214013ebb167028759d0166546795cb845bb  experiments/2026-11-30_CHILD-03/design_stats.py
+a3ad2596e220205dd4b622b0da9d340b2b947e45f37983bbf89f1fee3c983067  experiments/2026-11-28_CHILD-01/runs.tar.gz
+6fcdd1f30e09de329992b2fc217f4cf82dab55d1ba9ce2dbfa2681c467db0056  experiments/2026-11-29_CHILD-01R/runs.tar.gz
+77fbf7e91ea13d26b1c424dc99f56a0c92a28f595043c7e049b0b74046844fff  gha_out/child02_test_0/runs.tar.gz
+38b568543e04e47460f09d037ab5992c7406f2a3b92aa72339e1b2710082a7ad  gha_out/child02_test_1/runs.tar.gz
+d4e5b5935c46413febc8f6f95e2b02821e904a97faf02ba50d85ec70735d219f  gha_out/child02_test_2/runs.tar.gz
+c33c00a739eba16da5b913b981cda9c714083897f1c8b1507407d3ba2e0e5956  gha_out/child02_test_3/runs.tar.gz
+dc93af05ac099a261d5d25d7985aad538d53faff829396f27664c966f38b1b8d  gha_out/child02_test_4/runs.tar.gz
+d209d010675c76535e6ee5337c47f57ee7761327fd645cf3b69fe6a59a64a7a1  gha_out/child02_test_5/runs.tar.gz
+14f3dabefb6b8d775acf748f9f9721142c0ad5a1d12fc9e2cf13f5fc7e3a6f32  gha_out/child02_pilot_0/runs.tar.gz
+2ce99a0104c5a431dd9d95b418931713d9d2eca3857aa8020bd1572b85105bea  gha_out/child02_pilot_1/runs.tar.gz
+1384eb1e3cc02df6ae44dc592b45e76e6b265de6acc915b05fb66f4f9ffb1384  gha_out/child02_pilot_2/runs.tar.gz
+b8ce7497469a4a11a2fd5e1964a52fbf5015890fe5b4be24a8f524b839148a86  gha_out/child02_pilot_3/runs.tar.gz
+файлов: CHILD-01 1800, CHILD-01R 1800, CHILD-02 тест 1320, CHILD-02 пилот 660
+design_stats.py: код 0
+конец: 05:03:12

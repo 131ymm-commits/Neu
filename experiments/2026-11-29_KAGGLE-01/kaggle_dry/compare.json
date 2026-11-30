@@ -1,0 +1,26 @@
+{
+ "pilot_results.json": {
+  "same_bytes": false,
+  "values": 5608,
+  "float_diffs": 434,
+  "max_rel_diff": 5.830376670602654e-12,
+  "non_float_diffs": 0
+ },
+ "pilot_verdicts.json": {
+  "same_bytes": true,
+  "values": 419,
+  "float_diffs": 0,
+  "max_rel_diff": 0.0,
+  "non_float_diffs": 0
+ },
+ "pilot_recheck.json": {
+  "same_bytes": false,
+  "values": 831,
+  "float_diffs": 142,
+  "max_rel_diff": 2.8244817908028405e-11,
+  "non_float_diffs": 0
+ },
+ "pilot_tables.md": {
+  "same_bytes": true
+ }
+}

@@ -1,0 +1,16 @@
+версии: python 3.13.18 numpy 2.5.3
+начало: 05:36:44
+процессоров: 4
+Model name:                              AMD EPYC 7763 64-Core Processor
+GITHUB_SHA=daeb62553932517e0fc840a03b48e74f5a67c39e GITHUB_RUN_ID=46360454773
+0ce8507bd5e68dc878e35643d26290a2f3c5b305c0b81537b8eff7c747fa24c7  experiments/2026-11-30_CHILD-03/child03_analyze.py
+c656b490ac32a8d747ce43c64e6fe30d1b7ebe1556275a8f5a156e1d6d1abc23  experiments/2026-11-30_CHILD-03/child03a_analyze.py
+7df4a9f1d48a0965ef04a478d86e49e57bc630f80f00e9e2c76b62d7ec34557a  experiments/2026-11-30_CHILD-03/select_tasks.py
+b27a4d3a3206046d33e2a55a9d6c214013ebb167028759d0166546795cb845bb  experiments/2026-11-30_CHILD-03/design_stats.py
+10eb3e58533c500f7d30aaec0e213b21fbbe0a08232113520e2f02355e43db89  experiments/2026-11-30_CHILD-03/mutants03.py
+d5a452b8c24c2d1f3f95f3d48d5add66929314ec544a686553fc6fc6dbef054c  experiments/2026-11-30_CHILD-03/child02_analyze.py
+7daf3c432c2324464cc62ae1a2ffa8069f384832fa4314ed0b574a54c37def90  experiments/2026-11-30_CHILD-03/child01_analyze.py
+14e9e056b3ad4357e0412206a0c22496404e6690e35c917ab878c630bab8eb67  experiments/2026-11-30_CHILD-03/stats01.py
+mutants03.py: код 0, 810 с
+испорченных копий поймано: 54 из 54
+конец: 05:50:14

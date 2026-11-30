@@ -1,0 +1,5 @@
+[    0.1 с] фаза test7 | сред 1 | задач 1100
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   32.4 с] Qwen/Qwen2.5-1.5B-Instruct 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 загружена за 29.3 с; ревизия 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+[ 1452.6 с] T_X249_p3 | задач 1100 | время 1420.1 с, 1.291 с на задачу
+[ 1453.3 с] записано gha_out/distill05_test_qwen15_T_X249_p3/answers_Qwen2.5-1.5B-Instruct.json

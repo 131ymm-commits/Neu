@@ -1,0 +1,61 @@
+job_lib.sh — как в регистрации
+child03a_analyze.py — как в регистрации
+child03_analyze.py — как в регистрации
+child02_analyze.py — как в регистрации
+child01_analyze.py — как в регистрации
+secondary01r.py — как в регистрации
+stats01.py — как в регистрации
+child03.py — как в регистрации
+child02.py — как в регистрации
+evo01.py — как в регистрации
+evo02.py — как в регистрации
+evo03.py — как в регистрации
+evo04.py — как в регистрации
+truth.py — как в регистрации
+recheck03.py — как в регистрации
+recheck03a.py — как в регистрации
+tasks_selected.json — как в регистрации
+job_lib.sh — как в регистрации
+child03a_analyze.py — как в регистрации
+child03_analyze.py — как в регистрации
+child02_analyze.py — как в регистрации
+child01_analyze.py — как в регистрации
+secondary01r.py — как в регистрации
+stats01.py — как в регистрации
+child03.py — как в регистрации
+child02.py — как в регистрации
+evo01.py — как в регистрации
+evo02.py — как в регистрации
+evo03.py — как в регистрации
+evo04.py ИЗМЕНЁН после регистрации
+evo04.py — как в регистрации
+no_such_file.py — нет в рабочем каталоге
+dry_new_file.tmp — нет в коммите регистрации
+нет коммита регистрации 0000000000000000000000000000000000000000 — задание остановлено (не подставлен хеш?)
+код прогонов совпадает с кодом мира в каталоге: прогоны {'98c38b637d69': 550}, каталог 98c38b637d69
+код прогонов НЕ совпадает с кодом мира в каталоге: прогоны {'98c38b637d69': 550}, каталог a29491e5b741
+код прогонов НЕ совпадает с кодом мира в каталоге: прогоны {'98c38b637d69': 2, 'deadbeef0000': 1}, каталог 98c38b637d69
+код прогонов НЕ совпадает с кодом мира в каталоге: прогоны {}, каталог 98c38b637d69
+sha256 вывода: a.json e8c628edc9968ef0c668f54e0ba2636b35503357eb1aca0ddc828aeace432f67
+sha256 вывода: b.json 2602e2b46a62edae0195d23818d56b9b10e19e25586a9028bb4d3cfa2ba812bf
+a.json — сумма как в задании анализа
+b.json — сумма как в задании анализа
+a.json — сумма как в задании анализа
+b.json — сумма НЕ сходится с заданием анализа
+c.json — сумма НЕ сходится с заданием анализа
+gha_par/child03_test_0.sh
+gha_par/child03_test_1.sh
+gha_par/child03_test_2.sh
+gha_par/child03_test_3.sh
+gha_par/child03_test_4.sh
+gha_par/child03_test_5.sh
+gha_par/child03_test_6.sh
+gha_par/child03_test_7.sh
+gha_par/child03_test_8.sh
+gha_par/child03_test_9.sh
+grep: gha_out/child03_test_9/machine.txt: No such file or directory
+нет вывода части 9 теста
+gha_par/child03_test_analyze.sh: регистрация 0d3f87d7f5d3e13ab3281453ebce246609bb4ef0
+grep: gha_out/child03_test_analyze/machine.txt: No such file or directory
+нет вывода анализа теста
+gha_par/child03_report.sh: регистрация 0d3f87d7f5d3e13ab3281453ebce246609bb4ef0

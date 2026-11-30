@@ -1,0 +1,5 @@
+child01_analyze.py test: код 0, 35 с
+secondary.py test: код 0, 12 с
+recheck.py test: код 0, 2 с
+facts.py test: код 0, 1 с
+report_tables.py test: код 0, 0 с

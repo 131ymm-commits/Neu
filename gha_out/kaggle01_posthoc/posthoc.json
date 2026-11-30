@@ -1,0 +1,181 @@
+{
+ "main": {
+  "competitions": 370,
+  "excluded": 2,
+  "excluded_ids": [
+   "29653",
+   "7559"
+  ],
+  "K1_inflation_of_chosen": {
+   "verdict": "подтверждено",
+   "n": 368,
+   "mean": 0.2355,
+   "median": 0.20192,
+   "ci95": [
+    0.20865,
+    0.26209
+   ],
+   "p_up": 5e-06,
+   "p_down": 1.0,
+   "median_all": 0.20056
+  },
+  "K2_dose_submissions": {
+   "verdict": "подтверждено",
+   "n": 368,
+   "mean": 0.06172,
+   "median": 0.05423,
+   "ci95": [
+    0.0473,
+    0.07617
+   ],
+   "p_up": 5e-06,
+   "p_down": 1.0,
+   "median_all": 0.05423
+  },
+  "K3_leaders_vs_formula": {
+   "verdict": "выше нуля",
+   "n": 368,
+   "mean": 0.08701,
+   "median": 0.00177,
+   "ci95": [
+    0.06277,
+    0.11254
+   ],
+   "p_up": 5e-06,
+   "p_down": 1.0,
+   "median_all": 0.00217
+  },
+  "K4_fit_beyond_noise": {
+   "verdict": "не выше границы",
+   "n": 351,
+   "mean": -0.02041,
+   "median": -0.01048,
+   "ci95": [
+    -0.05242,
+    0.0119
+   ],
+   "p_up": 0.891531,
+   "p_down": 0.108474,
+   "median_all": -0.01127
+  },
+  "z_priv_median": {
+   "n": 368,
+   "mean_without": -0.1246,
+   "median_without": -0.0921,
+   "median_all": -0.0952
+  },
+  "z_median_n_5_9": {
+   "n": 367,
+   "mean_without": 0.186,
+   "median_without": 0.1437,
+   "median_all": 0.1387
+  },
+  "z_median_n_10_19": {
+   "n": 366,
+   "mean_without": 0.228,
+   "median_without": 0.2117,
+   "median_all": 0.2078
+  },
+  "z_median_n_20_49": {
+   "n": 353,
+   "mean_without": 0.349,
+   "median_without": 0.246,
+   "median_all": 0.246
+  },
+  "z_median_n_50_plus": {
+   "n": 293,
+   "mean_without": 0.3759,
+   "median_without": 0.2523,
+   "median_all": 0.2523
+  },
+  "T5_by_medians_strictly_increasing": true
+ },
+ "community": {
+  "competitions": 185,
+  "excluded": 0,
+  "excluded_ids": [],
+  "K1_inflation_of_chosen": {
+   "verdict": "подтверждено (раздел один)",
+   "n": 185,
+   "mean": 0.30414,
+   "median": 0.25511,
+   "ci95": [
+    0.2434,
+    0.37608
+   ],
+   "p_up": 5e-06,
+   "p_down": 1.0,
+   "median_all": 0.25511
+  },
+  "K2_dose_submissions": {
+   "verdict": "подтверждено (раздел один)",
+   "n": 185,
+   "mean": 0.05255,
+   "median": 0.04856,
+   "ci95": [
+    0.03359,
+    0.07201
+   ],
+   "p_up": 5e-06,
+   "p_down": 1.0,
+   "median_all": 0.04856
+  },
+  "K3_leaders_vs_formula": {
+   "verdict": "выше нуля",
+   "n": 185,
+   "mean": 0.05202,
+   "median": 0.00142,
+   "ci95": [
+    0.02485,
+    0.08095
+   ],
+   "p_up": 0.000185,
+   "p_down": 0.99982,
+   "median_all": 0.00142
+  },
+  "K4_fit_beyond_noise": {
+   "verdict": "не решено",
+   "n": 162,
+   "mean": 0.03556,
+   "median": 0.03088,
+   "ci95": [
+    -0.04654,
+    0.12362
+   ],
+   "p_up": 0.213489,
+   "p_down": 0.786516,
+   "median_all": 0.03088
+  },
+  "z_priv_median": {
+   "n": 185,
+   "mean_without": -0.1938,
+   "median_without": -0.1493,
+   "median_all": -0.1493
+  },
+  "z_median_n_5_9": {
+   "n": 184,
+   "mean_without": 0.2722,
+   "median_without": 0.1924,
+   "median_all": 0.1924
+  },
+  "z_median_n_10_19": {
+   "n": 169,
+   "mean_without": 0.2645,
+   "median_without": 0.2177,
+   "median_all": 0.2177
+  },
+  "z_median_n_20_49": {
+   "n": 130,
+   "mean_without": 0.3515,
+   "median_without": 0.3296,
+   "median_all": 0.3296
+  },
+  "z_median_n_50_plus": {
+   "n": 34,
+   "mean_without": 0.3306,
+   "median_without": 0.3113,
+   "median_all": 0.3113
+  },
+  "T5_by_medians_strictly_increasing": false
+ }
+}

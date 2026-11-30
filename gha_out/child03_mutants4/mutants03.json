@@ -1,0 +1,19 @@
+{
+ "mutants": 60,
+ "killed": 60,
+ "missed": [],
+ "by_file": {
+  "child03_analyze.py": {
+   "mutants": 34,
+   "killed": 34
+  },
+  "select_tasks.py": {
+   "mutants": 7,
+   "killed": 7
+  },
+  "child03a_analyze.py": {
+   "mutants": 19,
+   "killed": 19
+  }
+ }
+}

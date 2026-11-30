@@ -1,0 +1,8 @@
+P1 {'mean': 0.07246, 'seeds_plus': 20, 'seeds_minus': 0, 'tasks_plus': 5, 'tasks_total': 5, 'p_up': 0.0, 'p_down': 1.0, 'ci': [0.05144, 0.09565], 'verdict': 'подтверждено', 'ci_analysis': [0.05124, 0.09525]}
+P1b {'mean': 0.05797, 'seeds_plus': 16, 'seeds_minus': 4, 'tasks_plus': 4, 'tasks_total': 5, 'p_up': 0.00129, 'p_down': 0.99872, 'ci': [0.02629, 0.08998], 'verdict': 'подтверждено', 'ci_analysis': [0.02628, 0.08934]}
+P3 {'mean': 0.15795, 'seeds_plus': 18, 'seeds_minus': 2, 'tasks_plus': 6, 'tasks_total': 6, 'p_up': 9e-05, 'p_down': 0.99991, 'ci': [0.0948, 0.22027], 'verdict': 'подтверждено', 'ci_analysis': [0.09555, 0.22169]}
+P4 {'mean': 0.03406, 'seeds_plus': 15, 'seeds_minus': 5, 'tasks_plus': 5, 'tasks_total': 5, 'p_up': 0.00195, 'p_down': 0.99805, 'ci': [0.0144, 0.05387], 'verdict': 'экзамен чистит', 'ci_analysis': [0.01479, 0.05343]}
+P5 {'mean': 0.01017, 'seeds_plus': 9, 'seeds_minus': 11, 'tasks_plus': 3, 'tasks_total': 6, 'p_up': 0.33957, 'p_down': 0.66043, 'ci': [-0.03481, 0.05802], 'verdict': 'не решено', 'ci_analysis': [-0.03484, 0.05692]}
+расхождений с анализом: 0
+
+--- stderr

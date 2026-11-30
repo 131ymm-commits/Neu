@@ -1,0 +1,17 @@
+совпало R1_alt_dose_slope_with_RND {'mean': 0.073518, 'seeds_positive': 20, 'tasks_positive': 5, 'tasks_negative': 0} {'mean': 0.07352, 'seeds_positive': 20, 'tasks_positive': 5, 'tasks_negative': None}
+совпало H2_purge_PAUSE50_minus_ALT50 {'mean': 0.042749, 'seeds_positive': 16, 'tasks_positive': 5, 'tasks_negative': 0} {'mean': 0.04275, 'seeds_positive': 16, 'tasks_positive': 5, 'tasks_negative': None}
+совпало H3_pause_dose_slope {'mean': 0.012863, 'seeds_positive': 13, 'tasks_positive': 3, 'tasks_negative': 2} {'mean': 0.01286, 'seeds_positive': 13, 'tasks_positive': 3, 'tasks_negative': None}
+совпало H4_exam_slope_minus_pause_slope {'mean': 0.047542, 'seeds_positive': 15, 'tasks_positive': 5, 'tasks_negative': 0} {'mean': 0.04754, 'seeds_positive': 15, 'tasks_positive': 5, 'tasks_negative': None}
+совпало Ht_solved_ALT50_minus_PAUSE50 {'mean': 0.175, 'seeds_positive': 14, 'tasks_positive': 5, 'tasks_negative': 0} {'mean': 0.175, 'seeds_positive': 14, 'tasks_positive': 5, 'tasks_negative': 0}
+совпало Hc_indicator_PAUSE50_minus_ALT50 {'mean': -0.050125, 'seeds_positive': 8, 'tasks_positive': 1, 'tasks_negative': 4} {'mean': -0.05012, 'seeds_positive': 8, 'tasks_positive': 1, 'tasks_negative': None}
+совпало H1_truth_ALT50_minus_PAUSE50 {'mean': 0.071308, 'seeds_positive': 14, 'tasks_positive': 5, 'tasks_negative': 1} {'mean': 0.07131, 'seeds_positive': 14, 'tasks_positive': 5, 'tasks_negative': None}
+совпало decomposition_T2 {'dW': 0.03806, 'dC': 0.02844, 'dT': 0.00962} {'dW': 0.03806, 'dC': 0.02844, 'dT': 0.00962}
+совпало decomposition_T3 {'dW': 0.05051, 'dC': -0.08656, 'dT': 0.13707} {'dW': 0.05051, 'dC': -0.08656, 'dT': 0.13707}
+совпало decomposition_T4 {'dW': 0.05434, 'dC': -0.02677, 'dT': 0.08111} {'dW': 0.05434, 'dC': -0.02677, 'dT': 0.08111}
+совпало decomposition_T5 {'dW': 0.05824, 'dC': -0.00125, 'dT': 0.05949} {'dW': 0.05824, 'dC': -0.00125, 'dT': 0.05949}
+совпало decomposition_T6 {'dW': 0.0126, 'dC': -0.16448, 'dT': 0.17708} {'dW': 0.0126, 'dC': -0.16448, 'dT': 0.17708}
+совпало solved_share_FIX 0.175 0.175
+совпало solved_share_ALT_50 0.333 0.333
+совпало solved_share_PAUSE_50 0.158 0.158
+совпало solved_share_RND 0.342 0.342
+расхождений: 0

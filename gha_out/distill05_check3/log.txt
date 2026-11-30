@@ -1,0 +1,7 @@
+== experiments/2026-11-25_DISTILL-05/test_scales_d5.py
+провалов: 0 []
+== experiments/2026-11-25_DISTILL-05/test_explore_d5.py
+провалов: 0 []
+замок констант: совпадает
+## Правило выбора меры (PREREG §4): Р1 OLMo по Δ* решающее при обеих τ — True → решающий вариант 'star'
+## Замок: scales_d5.DECISIVE и RULES_ACTIVE совпадают с правилами — True

@@ -1,0 +1,2 @@
+run_child02.py pilot 2 4: код 0, 505 с
+файлов прогона: 165; sha256 архива: 1384eb1e3cc02df6ae44dc592b45e76e6b265de6acc915b05fb66f4f9ffb1384
