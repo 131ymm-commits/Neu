@@ -1,0 +1,6 @@
+файлов: тест CHILD-02 1320, тест и пилот 1980
+child03a_analyze.py archive_test: код 0, 34 с
+сверка блока А на тесте CHILD-02 с child02_results.json: расхождений 0
+child03a_analyze.py archive (матрицы по 30 сидам): код 0, 31 с
+power03a.py: код 0, 755 с
+recheck03a.py (сухой прогон пересчёта на архиве): код 0

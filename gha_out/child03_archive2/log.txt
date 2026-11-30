@@ -1,0 +1,31 @@
+версии: python 3.13.18 numpy 2.5.3
+начало: 05:25:59
+процессоров: 4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+GITHUB_SHA=c66258842b6dce7c723a1cdaddabe3e22c719208 GITHUB_RUN_ID=46359085776
+dab1587afffbbecab44807d40a7c507c496817b1fb8c8e3751d7cc7c26ccf3f9  experiments/2026-11-30_CHILD-03/child03a_analyze.py
+0ce8507bd5e68dc878e35643d26290a2f3c5b305c0b81537b8eff7c747fa24c7  experiments/2026-11-30_CHILD-03/child03_analyze.py
+d5a452b8c24c2d1f3f95f3d48d5add66929314ec544a686553fc6fc6dbef054c  experiments/2026-11-30_CHILD-03/child02_analyze.py
+7daf3c432c2324464cc62ae1a2ffa8069f384832fa4314ed0b574a54c37def90  experiments/2026-11-30_CHILD-03/child01_analyze.py
+d3f38486501c022ca0ace335e777f39800d5da6d47c7f014ca2a939a5a730d75  experiments/2026-11-30_CHILD-03/secondary01r.py
+14e9e056b3ad4357e0412206a0c22496404e6690e35c917ab878c630bab8eb67  experiments/2026-11-30_CHILD-03/stats01.py
+44fac82c623c9fc38a932f804da9a3a882b017b206ece827645e4df96f525507  experiments/2026-11-30_CHILD-03/power03a.py
+56c3031377f4282285fb1f20c9a04c97513c57d464ca649f3877c964ba16ebc0  experiments/2026-11-30_CHILD-03/recheck03a.py
+bde4d4a5fafeff46fa01e087def3ded121c626dd8dd9a93ec63f4abcb2dd3f54  experiments/2026-11-29_CHILD-02/child02_results.json
+77fbf7e91ea13d26b1c424dc99f56a0c92a28f595043c7e049b0b74046844fff  gha_out/child02_test_0/runs.tar.gz
+38b568543e04e47460f09d037ab5992c7406f2a3b92aa72339e1b2710082a7ad  gha_out/child02_test_1/runs.tar.gz
+d4e5b5935c46413febc8f6f95e2b02821e904a97faf02ba50d85ec70735d219f  gha_out/child02_test_2/runs.tar.gz
+c33c00a739eba16da5b913b981cda9c714083897f1c8b1507407d3ba2e0e5956  gha_out/child02_test_3/runs.tar.gz
+dc93af05ac099a261d5d25d7985aad538d53faff829396f27664c966f38b1b8d  gha_out/child02_test_4/runs.tar.gz
+d209d010675c76535e6ee5337c47f57ee7761327fd645cf3b69fe6a59a64a7a1  gha_out/child02_test_5/runs.tar.gz
+14f3dabefb6b8d775acf748f9f9721142c0ad5a1d12fc9e2cf13f5fc7e3a6f32  gha_out/child02_pilot_0/runs.tar.gz
+2ce99a0104c5a431dd9d95b418931713d9d2eca3857aa8020bd1572b85105bea  gha_out/child02_pilot_1/runs.tar.gz
+1384eb1e3cc02df6ae44dc592b45e76e6b265de6acc915b05fb66f4f9ffb1384  gha_out/child02_pilot_2/runs.tar.gz
+b8ce7497469a4a11a2fd5e1964a52fbf5015890fe5b4be24a8f524b839148a86  gha_out/child02_pilot_3/runs.tar.gz
+файлов: тест CHILD-02 1320, тест и пилот 1980
+child03a_analyze.py archive_test: код 0, 34 с
+сверка блока А на тесте CHILD-02 с child02_results.json: расхождений 0
+child03a_analyze.py archive (матрицы по 30 сидам): код 0, 31 с
+power03a.py: код 0, 755 с
+recheck03a.py (сухой прогон пересчёта на архиве): код 0
+конец: 05:39:40
