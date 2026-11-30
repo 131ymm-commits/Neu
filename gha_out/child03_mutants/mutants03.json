@@ -1,0 +1,20 @@
+{
+ "mutants": 34,
+ "killed": 33,
+ "missed": [
+  {
+   "file": "child03_analyze.py",
+   "change": "            assert j['kinds'][g] in 'PEZNM'"
+  }
+ ],
+ "by_file": {
+  "child03_analyze.py": {
+   "mutants": 27,
+   "killed": 26
+  },
+  "select_tasks.py": {
+   "mutants": 7,
+   "killed": 7
+  }
+ }
+}
