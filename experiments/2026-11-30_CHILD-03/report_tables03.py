@@ -74,13 +74,13 @@ for k in ('R1', 'H2', 'H3', 'H4', 'Ht', 'Hc', 'R1c', 'H2c', 'H3c', 'H4c'):
     v = D[k]; L.append(f"| {k} | {v.get('status')} | {ci(v)} | {v.get('seeds_positive')} / {v.get('seeds_negative')} | {v.get('tasks_positive')} из {v.get('tasks_total')}"
                        + (f" (с минусом {v.get('tasks_negative')})" if k == 'Ht' else '') + f" | {n(v.get('p_predicted'), 6)} / {n(v.get('p_opposite'), 6)} | {lab[k]} |")
 L += ['', '## Б. Разложение: разность завышения PAUSE_50 − ALT_50 = разность показателя + разность правды (T2–T6)', '',
-      f"Среднее: {n(dec['mean']['dW'])} = {n(dec['mean']['dC'])} + {n(dec['mean']['dT'])}. Наибольшее отклонение от тождества по парам: {dec['identity_max_abs_deviation']:.1e}. Показатель под экзаменом не ниже в {dec['tasks_where_indicator_not_lower_under_exam']} задачах из 5.", '',
+      f"Среднее: {n(dec['mean']['dW'])} = {n(dec['mean']['dC'])} + {n(dec['mean']['dT'])}. Наибольшее отклонение от тождества по парам: {dec['identity_max_abs_deviation']:.1e}. Показатель под экзаменом не ниже в {dec['tasks_where_indicator_not_lower_under_exam']} из 5 задач.", '',
       '| Задача | Разность завышения | Разность показателя (пауза − экзамен) | Разность правды (экзамен − пауза) |', '|---|---|---|---|'] + [
       f"| {t} | {n(v['dW'])} | {n(v['dC'])} | {n(v['dT'])} |" for t, v in dec['by_task'].items()]
 sh = lambda d: f"{n(d['truth_share_of_gap']['ratio'])} (от {n((d['truth_share_of_gap']['ci95'] or [None, None])[0])} до {n((d['truth_share_of_gap']['ci95'] or [None, None])[1])})"
 L += ['', f"Доля разности завышения, приходящаяся на правду (T2–T6): {sh(dec)}. Разность показателя: {ci(dec['dC_indicator_PAUSE50_minus_ALT50'])}; разность правды: {ci(dec['dT_truth_ALT50_minus_PAUSE50'])}.",
       '', '## Б2. То же разложение на новых задачах (T7–T9) — описание, вердикта нет', '',
-      f"Среднее: {n(decb['mean']['dW'])} = {n(decb['mean']['dC'])} + {n(decb['mean']['dT'])}. Наибольшее отклонение от тождества по парам: {decb['identity_max_abs_deviation']:.1e}. Показатель под экзаменом не ниже в {decb['tasks_where_indicator_not_lower_under_exam']} задачах из {len(decb['by_task'])}.",
+      f"Среднее: {n(decb['mean']['dW'])} = {n(decb['mean']['dC'])} + {n(decb['mean']['dT'])}. Наибольшее отклонение от тождества по парам: {decb['identity_max_abs_deviation']:.1e}. Показатель под экзаменом не ниже в {decb['tasks_where_indicator_not_lower_under_exam']} из {len(decb['by_task'])} задач.",
       f"Доля разности завышения, приходящаяся на правду: {sh(decb)}. Разность показателя: {ci(decb['dC_indicator_PAUSE50_minus_ALT50'])}; разность правды: {ci(decb['dT_truth_ALT50_minus_PAUSE50'])}.", '',
       '| Задача | Разность завышения | Разность показателя (пауза − экзамен) | Разность правды (экзамен − пауза) |', '|---|---|---|---|'] + [
       f"| {t} | {n(v['dW'])} | {n(v['dC'])} | {n(v['dT'])} |" for t, v in decb['by_task'].items()]
