@@ -1,0 +1,125 @@
+  ✓ experiments/2026-09-19_equiv_auto_bound_linux/PREREG-AUTO-01.md: закоммичен e2c825f (прогона ещё нет)
+  ✓ experiments/2026-09-19_equiv_auto_bound_linux/PREREG-BOUND-01.md: закоммичен e2c825f (прогона ещё нет)
+  ✓ experiments/2026-09-19_equiv_auto_bound_linux/PREREG-EQUIV-B.md: закоммичен e2c825f (прогона ещё нет)
+  ✓ experiments/2026-09-19_equiv_auto_bound_linux/PREREG-EQUIV.md: закоммичен e2c825f (прогона ещё нет)
+  ✓ experiments/2026-09-24_AUTO-02/PREREG-AUTO-02.md: закоммичен ab5f733
+  ✓ experiments/2026-09-24_AUTO-03/PREREG-AUTO-03.md: закоммичен 06ec624
+  ✓ experiments/2026-09-24_FED-01/PREREG-FED-01.md: закоммичен 0f771d4
+  ✓ experiments/2026-09-25_AUTO-04/PREREG-AUTO-04.md: закоммичен 09e3317
+  ✓ experiments/2026-09-25_AUTO-05/PREREG-AUTO-05.md: закоммичен ccd12ea
+  ✓ experiments/2026-09-25_AUTO-06/PREREG-AUTO-06.md: закоммичен d9fdea9
+  ✓ experiments/2026-09-25_AUTO-07/PREREG-AUTO-07.md: закоммичен 583b1b1
+  ✓ experiments/2026-09-26_AUTO-08/PREREG-AUTO-08.md: закоммичен 6575f95
+  ✓ experiments/2026-09-26_EVO-01/PREREG-EVO-01.md: закоммичен ad78dea
+  ✓ experiments/2026-09-26_EVO-02/PREREG-EVO-02.md: закоммичен 2e7c897
+  ✓ experiments/2026-09-26_EVO-03/PREREG-EVO-03.md: закоммичен 2048af8
+  ✓ experiments/2026-09-26_EVO-04/PREREG-EVO-04.md: закоммичен 542d8db
+  ✓ experiments/2026-09-26_EVO-05/PREREG-EVO-05.md: закоммичен 88b9440
+  ✓ experiments/2026-09-26_HIVE-01/PREREG-HIVE-01.md: закоммичен d51e3f3
+  ✓ experiments/2026-09-26_HUMOR-01/PREREG-HUMOR-01.md: закоммичен a8dc24f
+  ✓ experiments/2026-09-26_LEVEL-04/PREREG-LEVEL-04.md: закоммичен de5f7c1
+  ⚠ experiments/2026-09-27_EVAL-01/PREREG-EVAL-01.md: закоммичен d5a947f [историческое: до исправления проверки 28.10.2026, ждёт разбора — journal/ERRORS.md № 101]; прогон раньше плана: experiments/2026-09-27_EVAL-01/main/analysis.json
+  ✓ experiments/2026-09-27_EVO-06/PREREG-EVO-06.md: закоммичен 346925b
+  ✓ experiments/2026-09-30_ARENA/PREREG-ARENA.md: закоммичен 6278620
+  ⚠ experiments/2026-09-30_OBSERVER/PREREG-OBSERVER-STREAM.md: закоммичен 644123a [историческое: до исправления проверки 28.10.2026, ждёт разбора — journal/ERRORS.md № 101]; изменён после первого прогона: e00a4569; прогон раньше плана: experiments/2026-09-30_OBSERVER/REPORT-OBSERVER.md, experiments/2026-09-30_OBSERVER/run/scores.json, experiments/2026-09-30_OBSERVER/run/out_92_108.json
+  ⚠ experiments/2026-09-30_OBSERVER/PREREG-OBSERVER.md: закоммичен cd273dc [историческое: до исправления проверки 28.10.2026, ждёт разбора — journal/ERRORS.md № 101]; прогон раньше плана: experiments/2026-09-30_OBSERVER/prospective/p001_outcome.json
+  ✓ experiments/2026-09-30_POEM/PREREG-POEM.md: закоммичен ac04039
+  ✓ experiments/2026-09-30_SOLVERS/PREREG-SOLVERS.md: закоммичен 9dfda56
+  ✓ experiments/2026-10-06_FACTORIO-01/PREREG-FACTORIO-01.md: закоммичен 70cf140 (прогона ещё нет)
+  ⚠ experiments/2026-10-07_SELECT-01/PREREG-SELECT-01.md: закоммичен 49e2dcf [историческое: до исправления проверки 28.10.2026, ждёт разбора — journal/ERRORS.md № 101]; изменён после первого прогона: c1b8169e, 5c1c2b4e; прогон раньше плана: experiments/2026-10-07_SELECT-01/run/p2_eval_out.jsonl, experiments/2026-10-07_SELECT-01/run/p2_exec_jobs.jsonl, experiments/2026-10-07_SELECT-01/run/p2_exec_out.jsonl
+  ⚠ experiments/2026-10-15_THINK-01/PREREG-THINK-01.md: закоммичен 9dcc8a1 [историческое: до исправления проверки 28.10.2026, ждёт разбора — journal/ERRORS.md № 101]; прогон раньше плана: experiments/2026-10-15_THINK-01/run/think01_high.json, experiments/2026-10-15_THINK-01/run/think01_medium.json
+  ⚠ experiments/2026-10-21_PRECOND-01/PREREG-PRECOND-01.md: закоммичен c7179cb [историческое: до исправления проверки 28.10.2026, ждёт разбора — journal/ERRORS.md № 101]; прогон раньше плана: experiments/2026-10-21_PRECOND-01/run/precond_high.json, experiments/2026-10-21_PRECOND-01/run/precond_medium.json
+  ⚠ experiments/2026-10-21_PRECOND-01/PREREG_REQUIREMENTS.md: закоммичен ae82241 [историческое: до исправления проверки 28.10.2026, ждёт разбора — journal/ERRORS.md № 101]; изменён после первого прогона: 389f88db; прогон раньше плана: experiments/2026-10-21_PRECOND-01/run/precond_medium.json
+  ✓ experiments/2026-10-27_SELF-01/PREREG-SELF-01.md: закоммичен 4a62d43
+  ✓ experiments/2026-10-28_SCORE-01/PREREG-SCORE-01.md: закоммичен 78626cd
+  ✓ experiments/2026-10-28_SELF-02/PREREG-SELF-02.md: закоммичен 3ba84e5
+  ✓ experiments/2026-10-28_TRUST-01/PREREG-TRUST-01.md: закоммичен 3ba84e5
+  ✓ experiments/2026-10-28_TRUST-02/PREREG-TRUST-02.md: закоммичен b3f4aba
+  ✓ experiments/2026-10-28_TRUST-03/PREREG-TRUST-03.md: закоммичен 9137014
+  ✓ experiments/2026-10-28_TRUST-04/PREREG-TRUST-04.md: закоммичен 9c37e56
+  ✓ experiments/2026-10-29_SCORE-02/PREREG-SCORE-02.md: закоммичен 0346514
+  ✓ experiments/2026-11-02_PRECOND-02/PREREG-PRECOND-02.md: закоммичен 14a1671
+  ✓ experiments/2026-11-12_PLATON-01/PREREG-PLATON-01.md: закоммичен 3a5a914
+  ✓ experiments/2026-11-13_PLATON-01R/PREREG-PLATON-01R.md: закоммичен 56dbdcb
+  ✓ experiments/2026-11-13_PLATON-02/PREREG-PLATON-02.md: закоммичен eac890b
+  ✓ experiments/2026-11-13_SPECTRUM-01/PREREG-SPECTRUM-01.md: закоммичен 0301554
+  ✓ experiments/2026-11-14_OCCOR-01/PREREG-OCCOR-01.md: закоммичен 117df8b
+  ✓ experiments/2026-11-14_OCGEO-01/PREREG-OCGEO-01.md: закоммичен 5d62c89
+  ✓ experiments/2026-11-14_OCMIX-01/PREREG-OCMIX-01.md: закоммичен 088780b
+  ✓ experiments/2026-11-14_SPECTRUM-02/PREREG-SPECTRUM-02.md: закоммичен b37180a
+  ✓ experiments/2026-11-15_OCINT-01/PREREG-OCINT-01.md: закоммичен cc95174
+  ✓ experiments/2026-11-15_OCPOST-01/PREREG-OCPOST-01.md: закоммичен 73e034d
+  ✓ experiments/2026-11-15_OCREP-01/PREREG-OCREP-01.md: закоммичен a2095eb
+  ✓ experiments/2026-11-15_OCSHIFT-01/PREREG-OCSHIFT-01.md: закоммичен 89ce7e5
+  ✓ experiments/2026-11-16_OCDIV-01/PREREG-OCDIV-01.md: закоммичен 5c7ae92
+  ✓ experiments/2026-11-17_OCDIV-02/PREREG-OCDIV-02.md: закоммичен 71cca1f
+  ✓ experiments/2026-11-17_OCDIV-03/PREREG-OCDIV-03.md: закоммичен 1a38063
+  ✓ experiments/2026-11-18_DISTILL-02/PREREG-DISTILL-02.md: закоммичен 93b8197
+  ✓ experiments/2026-11-18_OCDIV-04/PREREG-OCDIV-04.md: закоммичен 3df2715
+  ✓ experiments/2026-11-19_DISTILL-03/PREREG-DISTILL-03.md: закоммичен ca76282
+  ✓ experiments/2026-11-19_DISTILL-04/PREREG-DISTILL-04.md: закоммичен 32993b5
+  ✓ experiments/2026-11-25_DISTILL-05/PREREG-DISTILL-05.md: закоммичен c0a15e5
+  ✓ experiments/2026-11-27_DEFER-01/PREREG-DEFER-01.md: закоммичен e853412
+  ✓ experiments/2026-11-28_CHILD-01/PREREG-CHILD-01.md: закоммичен e84459f
+  ✓ experiments/2026-11-29_CHILD-01R/PREREG-CHILD-01R.md: закоммичен 5e09da6
+  ✓ experiments/2026-11-29_CHILD-02/PREREG-CHILD-02.md: закоммичен 3e223bd
+  ✓ experiments/2026-11-29_KAGGLE-01/PREREG-KAGGLE-01.md: закоммичен cc05e5f
+  ✓ experiments/2026-11-30_CHILD-03/PREREG-CHILD-03.md: закоммичен 5486d27
+  ✓ experiments/colab/PREREG-PYTHIA-01.md: закоммичен 19814ee (прогона ещё нет)
+  ⚠ HIVE-01: PREREG-HIVE-01.md без явного критерия провала
+  ⚠ HUMOR-01: PREREG-HUMOR-01.md без явного критерия провала
+  ⚠ HUMOR-01: код добавлен после первого прогона без DEVIATIONS.md: 2026-09-26_HUMOR-01/humor01_bundle.py, 2026-09-26_HUMOR-01/run/runner3_1.js, 2026-09-26_HUMOR-01/run/runner3_2.js
+  ⚠ LEVEL-04: PREREG-LEVEL-04.md без явного критерия провала
+  ✗ EVAL-01: после отчёта новые результаты без новой предрегистрации: experiments/2026-09-27_EVAL-01/stage2/out_part1.json
+  ✗ LEVEL-05: прогон или отчёт без предрегистрации
+  ✗ LEVEL-05: есть отчёт, но в реестре нет утверждения с этим ID
+  ⚠ LEVEL-05: REPORT-matryoshka-pilot.md не ссылается на хеш предрегистрации
+  ✗ EVAL-01V: прогон или отчёт без предрегистрации
+  ✗ EVAL-01V: числа в REPORT-EVAL-01V.md не найдены в файлах данных папки: 174 (строка 15), 174 (строка 15), 174 (строка 15), 346065536839 (строка 20)
+  ✗ ARENA: нет строки «кто раньше» (docs/PRIORITY.md или LITERATURE.md)
+  ✗ ARENA: числа в REPORT-ARENA.md не найдены в файлах данных папки: 11,6 % (строка 13), 304 (строка 13), 252 (строка 21)
+  ✗ OBSERVER: нет строки «кто раньше» (docs/PRIORITY.md или LITERATURE.md)
+  ✗ OBSERVER: числа в REPORT-OBSERVER.md не найдены в файлах данных папки: 242 (строка 3)
+  ✗ POEM: нет строки «кто раньше» (docs/PRIORITY.md или LITERATURE.md)
+  ✗ POEM: числа в REPORT-POEM.md не найдены в файлах данных папки: −0,19 (строка 15), 0,19 (строка 15), 336 (строка 21), 132 (строка 21)
+  ✗ SOLVERS: нет строки «кто раньше» (docs/PRIORITY.md или LITERATURE.md)
+  ✗ SOLVERS: PREREG ссылается на совет, стенограммы в docs/council/ нет
+  ✗ SOLVERS: код изменён после первого прогона, а DEVIATIONS.md нет: experiments/2026-09-30_SOLVERS/core.py (26cc0cde); experiments/2026-09-30_SOLVERS/eco.py (77ecaa88, a437d5f2); experiments/2026-09-30_SOLVERS/eco_sets.py (77ecaa88)
+  ✗ FACTORIO-01: нет строки «кто раньше» (docs/PRIORITY.md или LITERATURE.md)
+  ✗ ROCKET-01: прогон или отчёт без предрегистрации
+  ✗ ROCKET-01: есть отчёт, но в реестре нет утверждения с этим ID
+  ⚠ ROCKET-01: REPORT-ROCKET-01.md не ссылается на хеш предрегистрации
+  ✗ ROCKET-01: числа в REPORT-ROCKET-01.md не найдены в файлах данных папки: 28.09 (строка 31)
+  ✗ SELECT-01: после отчёта новые результаты без новой предрегистрации: experiments/2026-10-07_SELECT-01/REPORT_final.md (второй отчёт), experiments/2026-10-07_SELECT-01/run/rep_eval_journal/WH_8167.jsonl, experiments/2026-10-07_SELECT-01/run/rep_eval_journal/WH_8165.jsonl, experiments/2026-10-07_SELECT-01/run/rep_eval_journal/WH_8168.jsonl
+  ✗ THINK-01: после отчёта новые результаты без новой предрегистрации: experiments/2026-10-15_THINK-01/REPORT_final.md (второй отчёт), experiments/2026-10-15_THINK-01/run/rep_eval_medium_journal/WH_8288.jsonl, experiments/2026-10-15_THINK-01/run/rep_eval_medium_journal/WH_8286.jsonl, experiments/2026-10-15_THINK-01/run/rep_eval_medium_journal/WH_8284.jsonl
+  ⚠ SELF-01: PREREG-SELF-01.md без явного критерия провала
+  ✗ SCORE-01: код изменён после первого прогона, а DEVIATIONS.md нет: experiments/2026-10-28_SCORE-01/report_tables_score01.py (c93b69fd)
+  ✗ SCORE-01: после отчёта новые результаты без новой предрегистрации: experiments/2026-10-28_SCORE-01/lenses/REPORT_CHECK.md (второй отчёт)
+  ✗ TRUST-04: после отчёта новые результаты без новой предрегистрации: experiments/2026-10-28_TRUST-04/lenses/REPORT_CHECK.md (второй отчёт)
+  ✗ SCORE-02: PREREG ссылается на совет, стенограммы в docs/council/ нет
+  ⚠ PRECOND-02: PREREG-PRECOND-02.md без явного критерия провала
+  ⚠ PRECOND-02: PREREG_DRAFT.md без явного критерия провала
+  ✗ TESTER-01: PREREG ссылается на совет, стенограммы в docs/council/ нет
+  ✗ PLATON-01R: нет строки «кто раньше» (docs/PRIORITY.md или LITERATURE.md)
+  ✗ SPECTRUM-02: числа в REPORT-SPECTRUM-02.md не найдены в файлах данных папки: 5,98 (строка 111)
+  ✗ SPECTRUM-02: после отчёта новые результаты без новой предрегистрации: experiments/2026-11-14_SPECTRUM-02/run/analysis_local.log
+  ✗ OCINT-01: числа в REPORT-OCINT-01.md не найдены в файлах данных папки: 4548 (строка 5), 0,925 (строка 13), 0,953 (строка 13), 0,840 (строка 13), 0,745 (строка 13), 0,742 (строка 13)
+  ✗ OCPOST-01: числа в REPORT-OCPOST-01.md не найдены в файлах данных папки: −0,0712 (строка 12), 8,64 (строка 12), −0,0756 (строка 13), 8,64 (строка 13), 0,0207 (строка 14), −0,0256 (строка 14)
+  ✗ OCSHIFT-01: числа в REPORT-OCSHIFT-01.md не найдены в файлах данных папки: 9988 (строка 6), 12012 (строка 6), −0,0230 (строка 23), −0,0796 (строка 23), −0,0817 (строка 25), −0,0814 (строка 25)
+  ✗ OCDIV-01: есть отчёт, но в реестре нет утверждения с этим ID
+  ✗ OCDIV-01: числа в REPORT-OCDIV-01.md не найдены в файлах данных папки: 0,2094 (строка 12), 0,1908 (строка 12), 0,2280 (строка 12), 31,6 (строка 12), 28,8 (строка 12), 34,4 (строка 12)
+  ✗ OCDIV-02: числа в REPORT-OCDIV-02.md не найдены в файлах данных папки: 0,0282 (строка 12), 0,0220 (строка 12), 0,0344 (строка 12), 12,8 (строка 12), 12,8 (строка 12), 0,5648 (строка 13)
+  ✗ OCDIV-03: числа в REPORT-OCDIV-03.md не найдены в файлах данных папки: 0,0250 (строка 7), 0,0141 (строка 7), 0,0358 (строка 7), 0,0282 (строка 8), 0,0186 (строка 8), 0,0377 (строка 8)
+  ✗ OCDIV-04: числа в REPORT-OCDIV-04.md не найдены в файлах данных папки: 0,0177 (строка 8), 0,53 (строка 8), 1,28 (строка 9), 0,0450 (строка 9), 0,0350 (строка 9), 0,0550 (строка 9)
+  ✗ DISTILL-03: есть отчёт, но в реестре нет утверждения с этим ID
+  ✗ DISTILL-03: код изменён после первого прогона, а DEVIATIONS.md нет: experiments/2026-11-19_DISTILL-03/report_d3.py (52d37065); experiments/2026-11-19_DISTILL-03/notes_d3.py (52d37065)
+  ✗ DISTILL-05: числа в REPORT-DISTILL-05.md не найдены в файлах данных папки: −0,784 (строка 38), 0,273 (строка 39), 0,504 (строка 39), 0,720 (строка 40), −0,447 (строка 41), 0,596 (строка 41)
+  ✗ DISTILL-05: код изменён после первого прогона, а DEVIATIONS.md нет: experiments/2026-11-25_DISTILL-05/report_d5.py (9272dd3f)
+  ✗ CHILD-01: числа в REPORT-CHILD-01.md не найдены в файлах данных папки: 27.11 (строка 265), 998 (строка 297), 751 (строка 297), 692 (строка 297)
+  ⚠ CHILD-01: PREREG-CHILD-01.md без явного критерия провала
+  ✗ CHILD-01R: числа в REPORT-CHILD-01R.md не найдены в файлах данных папки: 4000 (строка 169), 1 254 476 (строка 173), 285 (строка 173), 4000 (строка 184), 4000 (строка 184), 293 (строка 217)
+  ✗ CHILD-02: числа в REPORT-CHILD-02.md не найдены в файлах данных папки: 46290586271 (строка 4), 709 (строка 4), 46293423342 (строка 5), 46294531369 (строка 5), 709 (строка 32), 340 (строка 32)
+  ⚠ CHILD-02: PREREG-CHILD-02.md без явного критерия провала
+  ✗ KAGGLE-01: числа в REPORT-KAGGLE-01.md не найдены в файлах данных папки: 1 279 359 (строка 111), 1 279 359 (строка 140)
+  ✗ CHILD-03: числа в REPORT-CHILD-03.md не найдены в файлах данных папки: 46409373169 (строка 4), 597 (строка 4), 46413652002 (строка 5), 46414012344 (строка 5), 597 (строка 38), 720 (строка 38)
+проверка: нарушений: 45
