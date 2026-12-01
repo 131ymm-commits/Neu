@@ -13,7 +13,8 @@
   8. исходы: «больше», «меньше», «не решено»; описательная ветка «разницы нет в пределах SESOI»;
   9. продолжение с места: повторный запуск с тем же файлом повторов даёт тот же итог и не считает повторы заново;
   10. база «одна лучшая голова» (ERRORS № 163) берёт голову с лучшей точностью на ID; оракул не ниже её T;
-  11. (проверка изменённого кода, пп. 3, 4, 8, 9; пилот 3) условие повышения — «больше» у D₇ и у D₇′ = MEAN-SHUF₇ − LR-AGREE₇,
+  11. (арбитр, п. 6) оценка MEAN-SHUF₇ — среднее ag[j][C], два мутанта пойманы;
+  12. (проверка изменённого кода, пп. 3, 4, 8, 9; пилот 3) условие повышения — «больше» у D₇ и у D₇′ = MEAN-SHUF₇ − LR-AGREE₇,
       D₇′ = D₇ − D_mean тождественно, у D_mean порога нет;
       ONE_BEST_IDACC выбирает лучшую на ID голову (T как у неё); чтение ΔT — только при «больше»; доля ΔC — по тождеству
       D₇ = ΔC − 2ΔT; оборванная строка файла повторов пропускается; повторы от других данных не подхватываются.
@@ -150,6 +151,19 @@ def main():
     check('база «одна лучшая голова»: выбрана голова с лучшей точностью на ID; оракул не ниже её T',
           rr['evaluators']['ONE_BEST']['head'] == int(np.argmax(acc_id)) and rr['oracle_T'] >= rr['evaluators']['ONE_BEST']['T'],
           f"голова {rr['evaluators']['ONE_BEST']['head']}, T {rr['evaluators']['ONE_BEST']['T']:.4f}, оракул {rr['oracle_T']:.4f}")
+    # MEAN-SHUF₇ (арбитр, п. 6): оценка головы i — простое среднее строки ag[j][C]; мутанты «своя строка i» и «строка j со столбцом i»
+    a_p, c_p, rid_p, _ = O.Z.arrays(d_pos, d_pos['heads'])
+    ag_p = O.Z.agree_matrix(a_p)
+    allp = list(range(len(d_pos['heads'])))
+    perm_p = O.point_perms(len(allp), 1)[0]
+    _, _, ms_p = O.pair_scores(ag_p, c_p, allp, np.nonzero(rid_p)[0], perm_p)
+
+    def mean_ok(ms):
+        return all(np.allclose(ms[k], ag_p[allp[perm_p[k]]][O.cols_of(allp, i, allp[perm_p[k]])].astype(float).mean(0)) for k, i in enumerate(allp))
+    mut_own = np.array([ag_p[i][O.cols_of(allp, i, allp[perm_p[k]])].astype(float).mean(0) for k, i in enumerate(allp)])
+    mut_col_i = np.array([ag_p[allp[perm_p[k]]][[o for o in allp if o != allp[perm_p[k]]]].astype(float).mean(0) for k, i in enumerate(allp)])
+    check('MEAN-SHUF₇ = среднее ag[j][C]; мутанты «своя строка i» и «строка j со столбцом i» пойманы',
+          mean_ok(ms_p) and not mean_ok(mut_own) and not mean_ok(mut_col_i))
     # 11. правки проверки изменённого кода
     r_pos = O.run(world('pos', n_id=200, n_ood=200, seed=13), world('pos', n_id=200, n_ood=200, seed=13)['heads'], B=12, R=3, workers=1)
     r_herd = O.run(world('herd', n_id=200, n_ood=200, seed=13), world('herd', n_id=200, n_ood=200, seed=13)['heads'], B=12, R=3, workers=1)

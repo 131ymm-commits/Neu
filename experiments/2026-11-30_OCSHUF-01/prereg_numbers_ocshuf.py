@@ -13,7 +13,8 @@ SESOI = 0,08 — выигрыш LR-AGREE над AGREE в OCMIX-01 (R1 −0,081; 
 Условие повышения C-086 (после пилота 3): «больше» и у D₇, и у D₇′ = ИОИ(MEAN-SHUF₇) − ИОИ(LR-AGREE₇). Пишутся:
   P(D₇′ «больше») при точке D₇′ пилота;
   совместная P(оба «больше») в одном тесте — двумерное нормальное с корреляцией повторов пилота, при δ₇ = SESOI и при δ₇ пилота
-  (δ₇′ — точка пилота в обоих случаях);
+  (δ₇′ — точка пилота в обоих случаях); и согласованные сценарии (арбитр): δ₇ = δ₇′ = SESOI; δ₇ = SESOI и δ₇′ = SESOI − D_mean пилота
+  (тождество D₇′ = D₇ − D_mean);
   произведение по двум тестам — при независимости тестов (зависимость не оценивалась: головы и код общие).
 Ветка «разницы нет в пределах SESOI» достижима при |D₇| ≤ SESOI − z · SE_test.
 Вес — log₂(мощность при SESOI / 0,0025); П1 и П2 — одна группа опор (совет 84, п. 9).
@@ -91,21 +92,30 @@ def main(a):
         expect = round(0.95 * p_pilot, 4)
         p_cond = float(norm.cdf(d7p / sep - z))
         j_sesoi, j_pilot = p_joint(SESOI, se7, d7p, sep, rho, z), p_joint(d7, se7, d7p, sep, rho, z)
+        j_both_sesoi = p_joint(SESOI, se7, SESOI, sep, rho, z)
+        j_consistent = p_joint(SESOI, se7, SESOI - p['point']['D_mean'], sep, rho, z)
         t_min = sec_per_rep * 4000 * n_test / n_pilot / 60
         e = dict(n_test=n_test, missing=nt['missing'], se_test=se7, se_test_D7p=sep, power_sesoi=p_sesoi, power_pilot=p_pilot,
                  expect=expect, expect_rule='0,95 · P(«больше») при эффекте пилота', mde_80=(z + float(norm.ppf(0.8))) * se7,
                  equivalence_max_abs_D7=SESOI - z * se7, bits=round(math.log2(max(p_sesoi, 1e-12) / LEVEL), 2),
-                 p_D7p_at_pilot=p_cond, p_joint_sesoi=j_sesoi, p_joint_pilot=j_pilot, est_minutes_B4000=round(t_min, 1))
+                 p_D7p_at_pilot=p_cond, p_joint_sesoi=j_sesoi, p_joint_pilot=j_pilot, p_joint_both_sesoi=j_both_sesoi,
+                 p_joint_sesoi_consistent=j_consistent, est_minutes_B4000=round(t_min, 1))
         out['rules'][key] = e
-        both[key] = (j_sesoi, j_pilot)
+        both[key] = (j_sesoi, j_pilot, j_both_sesoi, j_consistent)
         print(f"{key}: n {n_test} (нет голов: {nt['missing'] or '—'}); SE D₇ {se7:.4f}, SE D₇′ {sep:.4f}; мощность «больше» при SESOI "
               f"{SESOI} — {p_sesoi:.4f}, при эффекте пилота — {p_pilot:.4f}; MDE(0,8) {e['mde_80']:.4f}; ожидание {expect:.4f}; "
               f"«разницы нет» достижима при |D₇| ≤ {e['equivalence_max_abs_D7']:.4f}; вес {e['bits']:.2f} бит; P(D₇′ «больше») при пилоте "
-              f"{p_cond:.4f}; P(оба «больше»): при SESOI {j_sesoi:.4f}, при эффекте пилота {j_pilot:.4f}; время B = 4000 ≈ {t_min:.0f} мин")
+              f"{p_cond:.4f}; P(оба «больше»): при SESOI {j_sesoi:.4f}, при эффекте пилота {j_pilot:.4f}, при δ₇ = δ₇′ = SESOI {j_both_sesoi:.4f}, "
+              f"при δ₇ = SESOI и δ₇′ = SESOI − D_mean пилота {j_consistent:.4f}; время B = 4000 ≈ {t_min:.0f} мин")
     out['p_promote_both_tests'] = dict(sesoi=both['П1 OCCOR-01'][0] * both['П2 OCMIX-01'][0], pilot=both['П1 OCCOR-01'][1] * both['П2 OCMIX-01'][1],
+                                       both_sesoi=both['П1 OCCOR-01'][2] * both['П2 OCMIX-01'][2],
+                                       both_sesoi_dependent_max=min(both['П1 OCCOR-01'][2], both['П2 OCMIX-01'][2]),
+                                       consistent=both['П1 OCCOR-01'][3] * both['П2 OCMIX-01'][3],
                                        note='произведение по двум тестам — при независимости тестов; зависимость не оценивалась')
     print(f"повышение C-086 (в обоих тестах «больше» у D₇ и у D₇′, при независимости тестов): при SESOI {out['p_promote_both_tests']['sesoi']:.4f}, "
-          f"при эффекте пилота {out['p_promote_both_tests']['pilot']:.4f}")
+          f"при эффекте пилота {out['p_promote_both_tests']['pilot']:.4f}; при δ₇ = δ₇′ = SESOI — от {out['p_promote_both_tests']['both_sesoi']:.4f} "
+          f"(независимые тесты) до {out['p_promote_both_tests']['both_sesoi_dependent_max']:.4f} (полная зависимость); согласованный сценарий "
+          f"{out['p_promote_both_tests']['consistent']:.4f}")
     worst = max(e['est_minutes_B4000'] for e in out['rules'].values())
     out['R_choice'] = 20 if worst <= T_MAX_MIN else 10
     out['margin_340'] = round(340 / worst, 1) if worst > 0 else None
