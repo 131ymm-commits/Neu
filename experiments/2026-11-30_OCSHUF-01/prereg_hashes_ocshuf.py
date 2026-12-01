@@ -17,6 +17,7 @@ E = 'experiments/2026-11-30_OCSHUF-01'
 FILES = [f'{E}/{x}' for x in ('ocshuf.py', 'test_ocshuf.py', 'prereg_numbers_ocshuf.py', 'prereg_hashes_ocshuf.py', 'HYPOTHESIS.md',
                               'PREREG-OCSHUF-01.md', 'jobs/ocshuf_test_occor.sh', 'jobs/ocshuf_test_ocmix.sh')] + [
     'gha_out/ocshuf_pilot2/pilot.json', 'gha_out/ocshuf_pilot2/numbers.json', 'gha_out/ocshuf_pilot2/prereg_numbers.log',
+    f'{E}/dry_ocshuf.py', 'gha_out/ocshuf_dry/dry_summary.txt', 'gha_out/ocshuf_dry/steps.txt',
     'experiments/2026-11-14_OCCOR-01/analyze_occor.py', 'experiments/2026-11-14_OCCOR-01/analyze_occor_test.py',
     'experiments/2026-11-14_OCGEO-01/analyze_ocgeo.py', 'experiments/2026-11-14_OCGEO-01/analyze_ocgeo_test.py',
     'experiments/2026-11-14_OCCOR-01/pilot/out/answers.json', 'experiments/2026-11-14_OCCOR-01/run/out/answers.json',
