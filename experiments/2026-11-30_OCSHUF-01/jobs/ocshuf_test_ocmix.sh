@@ -1,7 +1,8 @@
 #!/bin/bash
 # OCSHUF-01 «ПЕРЕМЕШАННЫЕ-ПАРЫ»: тест П2 — D₇ на тестовых ответах OCMIX-01 (PREREG-OCSHUF-01.md). Шаблон лежит в jobs/: пуш
 # регистрации ничего не запускает; запуск — копией в gha_par/ отдельным коммитом. До счёта — сверка sha256 замороженных файлов
-# (prereg_hashes_ocshuf.py --verify; расхождение — стоп) и тесты на заглушках (0 провалов, иначе стоп). Разбор: B = 4000, R = 20,
+# (prereg_hashes_ocshuf.py --verify; расхождение — стоп; копия в gha_par/ сверяется с шаблоном — cmp) и тесты на заглушках
+# (0 провалов, иначе стоп). Шаги с каналом — bash -o pipefail (проверка изменённого кода, п. 1). Разбор: B = 4000, R = 20,
 # интервал M4, повторы пишутся частями с продолжением. Пишет только в $OUT (PREPROMPT ред. 4, §1). Процессор раннера, без ключей.
 set -euo pipefail
 OUT="$(realpath "$1")"
@@ -15,7 +16,8 @@ CORES=$(grep -c ^processor /proc/cpuinfo)
   echo "процессоров: $CORES"; lscpu | grep 'Model name' || true; free -m | sed -n '2p'
   echo "sha256 входа: $(sha256sum "$DATA/answers.json" | cut -c1-16)"; } | tee "$OUT/machine.txt"
 step() { local name="$1"; shift; local T0=$(date +%s); local c=0; "$@" || c=$?; echo "$name: код $c, $(( $(date +%s) - T0 )) с" | tee -a "$OUT/steps.txt"; return $c; }
-step "сверка хешей" bash -c "python3 $E/prereg_hashes_ocshuf.py --verify | tee '$OUT/hashes.log'"
+step "копия задания = шаблон" cmp "$0" "$E/jobs/$(basename "$0")"
+step "сверка хешей" bash -o pipefail -c "python3 $E/prereg_hashes_ocshuf.py --verify | tee '$OUT/hashes.log'"
 step "тесты на заглушках" bash -c "python3 $E/test_ocshuf.py > '$OUT/tests.log' 2>&1 && grep -q '^провалов: 0 ' '$OUT/tests.log'"
-step "разбор" bash -c "python3 $E/ocshuf.py $DATA '$OUT/test.json' --B 4000 --R 20 --workers $CORES --reps '$OUT/reps.jsonl' | tee '$OUT/test.log'"
+step "разбор" bash -o pipefail -c "python3 $E/ocshuf.py $DATA '$OUT/test.json' --B 4000 --R 20 --workers $CORES --reps '$OUT/reps.jsonl' | tee '$OUT/test.log'"
 echo "конец: $(date -u +%H:%M:%S)" | tee -a "$OUT/machine.txt"

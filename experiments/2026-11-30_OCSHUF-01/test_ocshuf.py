@@ -12,7 +12,10 @@
   7. M4: центр интервала — точка, а не среднее повторов; полуширина — z · ст. откл.;
   8. исходы: «больше», «меньше», «не решено»; описательная ветка «разницы нет в пределах SESOI»;
   9. продолжение с места: повторный запуск с тем же файлом повторов даёт тот же итог и не считает повторы заново;
-  10. база «одна лучшая голова» (ERRORS № 163) берёт голову с лучшей точностью на ID; оракул не ниже её T.
+  10. база «одна лучшая голова» (ERRORS № 163) берёт голову с лучшей точностью на ID; оракул не ниже её T;
+  11. (проверка изменённого кода, пп. 2–4, 8, 9) условие повышения — по D_mean (LR-SHUF₇ против простого среднего той же строки);
+      ONE_BEST_IDACC выбирает лучшую на ID голову (T как у неё); чтение ΔT — только при «больше»; доля ΔC — по тождеству
+      D₇ = ΔC − 2ΔT; оборванная строка файла повторов пропускается; повторы от других данных не подхватываются.
   python3 test_ocshuf.py        печатает ✓/✗ и «провалов: N»."""
 import os
 import sys
@@ -85,7 +88,7 @@ def main():
     real_pair = O.pair_scores
 
     def leaky_pair(ag, corr, heads_idx, fit, perm):               # мутант: у чужой головы j столбец i не исключён
-        own, shuf = [], []
+        own, shuf, mshuf = [], [], []
         n = ag.shape[2]
         for k, i in enumerate(heads_idx):
             j = heads_idx[perm[k]]
@@ -94,7 +97,8 @@ def main():
             y = corr[i][fit]
             own.append(O._lr(ag[i][C].T.astype(float), y, fit, n))
             shuf.append(O._lr(ag[j][Cj].T.astype(float), y, fit, n))
-        return np.array(own), np.array(shuf)
+            mshuf.append(ag[j][C].astype(float).mean(0))
+        return np.array(own), np.array(shuf), np.array(mshuf)
     O.pair_scores = leaky_pair
     try:
         bad = point(d_pos)['D7']
@@ -106,7 +110,7 @@ def main():
     ag = O.Z.agree_matrix(ans)
     fit = np.nonzero(rid)[0]
     perm = O.point_perms(6, 1)[0]
-    own, shuf = O.pair_scores(ag, corr, allh, fit, perm)
+    own, shuf, _ = O.pair_scores(ag, corr, allh, fit, perm)
     check('у всегда верной головы оценки LR — нули (цель — своя)', np.allclose(own[0], 0) and np.allclose(shuf[0], 0))
 
     def y_from_j(ag_, corr_, heads_idx, fit_, perm_):                # мутант: цель взята от j
@@ -145,6 +149,42 @@ def main():
     check('база «одна лучшая голова»: выбрана голова с лучшей точностью на ID; оракул не ниже её T',
           rr['evaluators']['ONE_BEST']['head'] == int(np.argmax(acc_id)) and rr['oracle_T'] >= rr['evaluators']['ONE_BEST']['T'],
           f"голова {rr['evaluators']['ONE_BEST']['head']}, T {rr['evaluators']['ONE_BEST']['T']:.4f}, оракул {rr['oracle_T']:.4f}")
+    # 11. правки проверки изменённого кода
+    r_pos = O.run(world('pos', n_id=200, n_ood=200, seed=13), world('pos', n_id=200, n_ood=200, seed=13)['heads'], B=12, R=3, workers=1)
+    r_herd = O.run(world('herd', n_id=200, n_ood=200, seed=13), world('herd', n_id=200, n_ood=200, seed=13)['heads'], B=12, R=3, workers=1)
+    check('условие повышения — по D_mean (верх M4 ≤ +0,08), D_mean = LR-SHUF₇ − MEAN-SHUF₇',
+          'promote_ok' in r_pos['D_mean'] and r_pos['D_mean']['promote_ok'] == (r_pos['D_mean']['ci_m4'][1] <= O.PROMOTE_MAX)
+          and abs(r_pos['point']['D_mean'] - (r_pos['evaluators']['shuf7_mean']['ioi'] - r_pos['evaluators']['mshuf7_mean']['ioi'])) < 1e-12
+          and 'promote_ok' not in r_pos['D_agree'], f"D_mean {r_pos['point']['D_mean']:+.4f}, верх {r_pos['D_mean']['ci_m4'][1]:+.4f}")
+    check('чтение ΔT — только при «больше»', (r_pos['D7']['verdict'] == 'больше') == (r_pos['reading_dT'] is not None)
+          and r_herd['D7']['verdict'] != 'больше' and r_herd['reading_dT'] is None,
+          f"«свои навыки»: {r_pos['D7']['verdict']} → {r_pos['reading_dT']}; «стадо»: {r_herd['D7']['verdict']} → {r_herd['reading_dT']}")
+    a3, c3, rid3, _ = O.Z.arrays(dp, dp['heads'])
+    best = int(np.argmax([c3[k][rid3].mean() for k in range(len(dp['heads']))]))
+    check('ONE_BEST_IDACC: всегда лучшая на ID голова (T как у неё вне диапазона)',
+          abs(rr['evaluators']['ONE_BEST_IDACC']['T'] - c3[best][~rid3].mean()) < 1e-12,
+          f"T {rr['evaluators']['ONE_BEST_IDACC']['T']:.4f}, у головы {best} — {c3[best][~rid3].mean():.4f}")
+    ev = r_pos['evaluators']
+    selfdec = r_pos['p3']['selfdec_both']
+    ident = abs(r_pos['point']['D7'] - (r_pos['point']['dC'] - 2 * r_pos['point']['dT'])) < 1e-9
+    check('доля ΔC (П3): определена при самообмане > 0 у обоих на каждой перестановке, тогда D₇ = ΔC − 2ΔT',
+          (not selfdec or (ident and r_pos['p3']['share_dC'] is not None)) and (selfdec or r_pos['p3']['share_dC'] is None)
+          and (ev['own7_mean']['C'] > ev['own7_mean']['T']) >= selfdec,
+          f"самообман > 0 у обоих: {selfdec}; доля ΔC {r_pos['p3']['share_dC']}")
+    with tempfile.TemporaryDirectory() as td:
+        rf = os.path.join(td, 'reps.jsonl')
+        dA = world('pos', n_id=150, n_ood=150, seed=11)
+        rA = O.run(dA, dA['heads'], B=12, R=3, workers=1, reps_file=rf)
+        lines = open(rf, encoding='utf-8').read().splitlines()
+        open(rf, 'w', encoding='utf-8').write('\n'.join(lines[:-1]) + '\n' + lines[-1][:len(lines[-1]) // 2])
+        rA2 = O.run(dA, dA['heads'], B=12, R=3, workers=1, reps_file=rf)
+        check('оборванная строка файла повторов пропускается, итог тот же', rA2['D7'] == rA['D7'] and rA2['reps_bad_lines'] == 1,
+              f"битых строк {rA2['reps_bad_lines']}")
+        dB = world('pos', n_id=150, n_ood=150, seed=12)
+        rB = O.run(dB, dB['heads'], B=12, R=3, workers=1, reps_file=rf)
+        rB0 = O.run(dB, dB['heads'], B=12, R=3, workers=1)
+        check('повторы от других данных не подхватываются', rB['D7'] == rB0['D7'] and rB['data'] != rA['data'],
+              f"ст. откл. D₇: с чужим файлом {rB['D7']['sd']:.4f}, заново {rB0['D7']['sd']:.4f}")
     print(f'провалов: {len(FAILS)} {FAILS}')
     return 1 if FAILS else 0
 

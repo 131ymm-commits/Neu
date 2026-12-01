@@ -13,12 +13,19 @@ OCCOR-01 без изменений (`analyze_occor.crowd_ioi` по готовы�
 Перестановки: R одних и тех же по числу в точке и в каждом повторе (совет 84, п. 4); в повторе b — свежие. Потоки случайных
 чисел разведены (совет 84, п. 5): точка — default_rng([SEED, 1]); перестановки повтора b — default_rng([SEED, 2, b]);
 выборки задач бутстрепа — default_rng([SEED, 3]).
+Условие повышения C-086 (проверка изменённого кода, п. 2; заменяет условие по D_agree): D_mean = ИОИ(LR-SHUF₇) − ИОИ(MEAN-SHUF₇),
+где MEAN-SHUF₇ — простое среднее той же строки ag[j][C] без обучения; верхняя граница M4 у D_mean ≤ +0,08 — обучение LR на чужой
+строке не хуже простого среднего этой строки с допуском SESOI. Прежнее условие по D_agree отсекало сильную специфичность:
+D_agree = D₇ + R1₇ тождественно.
 Описательно (совет 84, п. 8): D₈ (прежний LR-AGREE с 8 признаками против LR-SHUF₇), D_agree = ИОИ(LR-SHUF₇) − ИОИ(AGREE),
-ΔT и ΔC, ноль «только сдвиг уровня» (балл головы — средний балл LR-AGREE по блоку ID или вне диапазона), доза по родству
-(D₇ по перестановкам против доли голов, у которых партнёр того же семейства), ветка «разницы нет в пределах SESOI».
+ΔT и ΔC, доля ΔC в D₇ (П3 гипотезы; только когда самообман > 0 у обоих оценщиков: тогда ИОИ = 1 + C − 2T и D₇ = ΔC − 2ΔT),
+ONE_BEST_IDACC (бывший «ноль „только сдвиг уровня“»: балл постоянен внутри блока, изотоника по ID даёт заявку «точность головы
+на ID», выбор — всегда лучшая на ID голова; сдвига уровня он не несёт), доза по родству (D₇ по перестановкам против доли голов,
+у которых партнёр того же семейства), ветка «разницы нет в пределах SESOI».
 Базы ERRORS № 163 (описательно, только точка): «одна лучшая голова» (лучшая точность на ID, её собственная уверенность)
 и оракул (доля задач, где верна хотя бы одна голова).
-Повторы пишутся частями в файл --reps с ключом (b, хеш кода, R): при перезапуске сделанные повторы не считаются заново.
+Повторы пишутся частями в файл --reps с ключом (b, хеш кода, хеш данных, R): при перезапуске сделанные повторы не считаются
+заново; оборванная строка пропускается.
   python3 ocshuf.py DATA_DIR DST [--B 4000] [--R 20] [--workers N] [--reps FILE]
 Счёт — на раннере (gha_par/); в сессии — только заглушки (test_ocshuf.py)."""
 import hashlib
@@ -42,7 +49,7 @@ SEED = 3001
 LEVEL = 0.0025                   # на сторону, как R1 OCCOR-01
 DESCR_LEVEL = 0.005              # описательные интервалы (как в OCCOR-01)
 SESOI = 0.08                     # совет 84, п. 6: ветка «разницы нет» — описательно
-DAGREE_MAX = 0.08                # совет 84, несогласие 3.2: условие повышения C-086 — верхняя граница M4 у D_agree ≤ +0,08
+PROMOTE_MAX = 0.08               # условие повышения C-086: верхняя граница M4 у D_mean ≤ +0,08 (заменяет условие по D_agree)
 HEADS = ZT.HEADS_TEST            # 9 голов Pythia OCCOR-01; у OCMIX-01 — те же (сверяется при запуске)
 CHUNK = 100
 
@@ -84,8 +91,9 @@ def _lr(X, y, fit, n):
 
 
 def pair_scores(ag, corr, heads_idx, fit, perm):
-    """Оценки LR-AGREE₇ и LR-SHUF₇ по всем головам при перестановке perm (по позициям в heads_idx). Цель — corr[i]."""
-    own, shuf = [], []
+    """Оценки LR-AGREE₇, LR-SHUF₇ и MEAN-SHUF₇ (простое среднее ag[j][C], без обучения) по всем головам при перестановке perm
+    (по позициям в heads_idx). Цель LR — corr[i]."""
+    own, shuf, mshuf = [], [], []
     n = ag.shape[2]
     for k, i in enumerate(heads_idx):
         j = heads_idx[perm[k]]
@@ -93,12 +101,15 @@ def pair_scores(ag, corr, heads_idx, fit, perm):
         y = corr[i][fit]
         own.append(_lr(ag[i][C].T.astype(float), y, fit, n))
         shuf.append(_lr(ag[j][C].T.astype(float), y, fit, n))
-    return np.array(own), np.array(shuf)
+        mshuf.append(ag[j][C].astype(float).mean(0))
+    return np.array(own), np.array(shuf), np.array(mshuf)
 
 
-def level_null_scores(ag, corr, heads_idx, fit, rid):
-    """Ноль «только сдвиг уровня» (совет 84, п. 8; описательно): балл головы i — средний балл LR-AGREE (8 признаков) по её блоку
-    (ID или вне диапазона); детерминированно, без связи с конкретной задачей."""
+def idacc_null_scores(ag, corr, heads_idx, fit, rid):
+    """ONE_BEST_IDACC (описательно; бывший «ноль „только сдвиг уровня“» совета 84, п. 8): балл головы i — средний балл LR-AGREE
+    (8 признаков) по её блоку (ID или вне диапазона). Внутри блока балл постоянен, поэтому изотоника по ID видит одно значение
+    и на любой задаче отдаёт точность головы на ID (out_of_bounds='clip'); выбор — всегда лучшая на ID голова. Сдвига уровня
+    этот ноль не несёт: в конвейере с калибровкой по ID «только уровень» вырождается в него (проверка изменённого кода, п. 3)."""
     S = Z.lr_scores(ag, corr, heads_idx, fit)
     out = np.empty_like(S)
     for k in range(len(heads_idx)):
@@ -131,13 +142,14 @@ def evaluate(ag, corr, logp, fam, heads_idx, fit, cols, perms, rid=None, descr=F
             for e, S in (('AGREE', Z.agree_scores(ag, heads_idx)), ('LR-AGREE', Z.lr_scores(ag, corr, heads_idx, fit)))}
     per = []
     for p in perms:
-        own, shuf = pair_scores(ag, corr, heads_idx, fit, p)
+        own, shuf, mshuf = pair_scores(ag, corr, heads_idx, fit, p)
         per.append(dict(own=ioi_of(ag, corr, logp, fam, heads_idx, fit, cols, 'LR-AGREE7', own),
-                        shuf=ioi_of(ag, corr, logp, fam, heads_idx, fit, cols, 'LR-SHUF7', shuf)))
-    m = {side: {k: float(np.mean([x[side][k] for x in per])) for k in ('ioi', 'T', 'C', 'top')} for side in ('own', 'shuf')}
+                        shuf=ioi_of(ag, corr, logp, fam, heads_idx, fit, cols, 'LR-SHUF7', shuf),
+                        mshuf=ioi_of(ag, corr, logp, fam, heads_idx, fit, cols, 'MEAN-SHUF7', mshuf)))
+    m = {side: {k: float(np.mean([x[side][k] for x in per])) for k in ('ioi', 'T', 'C', 'top')} for side in ('own', 'shuf', 'mshuf')}
     out = dict(base=base, mean=m, per=per)
     if descr and rid is not None:
-        out['level_null'] = ioi_of(ag, corr, logp, fam, heads_idx, fit, cols, 'LEVEL-NULL', level_null_scores(ag, corr, heads_idx, fit, rid))
+        out['idacc_null'] = ioi_of(ag, corr, logp, fam, heads_idx, fit, cols, 'ONE-BEST-IDACC', idacc_null_scores(ag, corr, heads_idx, fit, rid))
         out['one_best'] = one_best(ag, corr, logp, fam, heads_idx, fit, cols)
         out['oracle_T'] = oracle_T(corr, heads_idx, cols)
     return out
@@ -146,9 +158,20 @@ def evaluate(ag, corr, logp, fam, heads_idx, fit, cols, perms, rid=None, descr=F
 def summary(ev):
     m, b = ev['mean'], ev['base']
     return dict(D7=m['shuf']['ioi'] - m['own']['ioi'], dT=m['shuf']['T'] - m['own']['T'], dC=m['shuf']['C'] - m['own']['C'],
+                D_mean=m['shuf']['ioi'] - m['mshuf']['ioi'],
                 D8=m['shuf']['ioi'] - b['LR-AGREE']['ioi'], D_agree=m['shuf']['ioi'] - b['AGREE']['ioi'],
                 R1=b['LR-AGREE']['ioi'] - b['AGREE']['ioi'], R1_7=m['own']['ioi'] - b['AGREE']['ioi'],
                 top10_sel=m['shuf']['top'] - m['own']['top'])
+
+
+def share_dc(ev):
+    """П3 гипотезы (описательно): доля ΔC в D₇. Определена, только когда самообман (C − T) > 0 у LR-AGREE₇ и у LR-SHUF₇ на каждой
+    перестановке: тогда ИОИ = 1 + C − 2T и D₇ = ΔC − 2ΔT точно. П3 предсказывает долю ниже 0,5 («большая часть D — от ΔT»)."""
+    m = ev['mean']
+    both = bool(all(x[side]['C'] > x[side]['T'] for x in ev['per'] for side in ('own', 'shuf')))
+    d7 = m['shuf']['ioi'] - m['own']['ioi']
+    dc = m['shuf']['C'] - m['own']['C']
+    return dict(selfdec_both=both, share_dC=(float(dc / d7) if both and abs(d7) > 1e-12 else None))
 
 
 def m4_ci(boot, point, level):
@@ -207,8 +230,31 @@ def kinship(fam, perms, per):
     return dict(share_same_family=share, D7=d, corr=rho)
 
 
+def data_hash(ans, corr, rid):
+    h = hashlib.sha256()
+    for a in (ans, corr, rid):
+        h.update(np.ascontiguousarray(a).tobytes())
+    return h.hexdigest()[:16]
+
+
+def read_reps(reps_file, code, dhash, R):
+    """Сделанные повторы из файла: только с тем же кодом, данными и R; оборванные строки пропускаются (проверка, п. 9)."""
+    done, bad = {}, 0
+    if reps_file and os.path.exists(reps_file):
+        for ln in open(reps_file, encoding='utf-8'):
+            try:
+                x = json.loads(ln)
+            except json.JSONDecodeError:
+                bad += 1
+                continue
+            if x.get('code') == code and x.get('data') == dhash and x.get('R') == R:
+                done[x['b']] = x
+    return done, bad
+
+
 def run(d, heads, B, R, workers, reps_file=None):
     ans, corr, rid, logp = Z.arrays(d, heads)
+    dhash = data_hash(ans, corr, rid)
     fam = [Z.family(h) for h in heads]
     idi, ood = np.nonzero(rid)[0], np.nonzero(~rid)[0]
     allh = list(range(len(heads)))
@@ -217,47 +263,45 @@ def run(d, heads, B, R, workers, reps_file=None):
     ev = evaluate(ag, corr, logp, fam, allh, idi, ood, perms, rid=rid, descr=True)
     point = summary(ev)
     res = dict(n_id=int(len(idi)), n_ood=int(len(ood)), heads=[Z.label(h) for h in heads], R=R, B=B, level=LEVEL, sesoi=SESOI,
-               code=code_hash(), perms=perms, point=point,
+               code=code_hash(), data=dhash, perms=perms, point=point, p3=share_dc(ev),
                evaluators=dict(**{k: {kk: v[kk] for kk in ('ioi', 'T', 'C')} for k, v in ev['base'].items()},
-                               **{f'{side}7_mean': {kk: ev['mean'][side][kk] for kk in ('ioi', 'T', 'C')} for side in ('own', 'shuf')},
-                               LEVEL_NULL={kk: ev['level_null'][kk] for kk in ('ioi', 'T', 'C')},
+                               **{f'{side}7_mean': {kk: ev['mean'][side][kk] for kk in ('ioi', 'T', 'C')} for side in ('own', 'shuf', 'mshuf')},
+                               ONE_BEST_IDACC={kk: ev['idacc_null'][kk] for kk in ('ioi', 'T', 'C')},
                                ONE_BEST={kk: ev['one_best'][kk] for kk in ('ioi', 'T', 'C', 'head')}),
                oracle_T=ev['oracle_T'],
                sd_perm_D7=float(np.std([x['shuf']['ioi'] - x['own']['ioi'] for x in ev['per']], ddof=1)) if R > 1 else None,
+               sd_perm_Dmean=float(np.std([x['shuf']['ioi'] - x['mshuf']['ioi'] for x in ev['per']], ddof=1)) if R > 1 else None,
                kinship=kinship(fam, perms, ev['per']))
     if B > 0:
         g = np.random.default_rng([SEED, 3])
         draws = [(g.choice(idi, len(idi)), g.choice(ood, len(ood)), b) for b in range(B)]
-        done = {}
-        if reps_file and os.path.exists(reps_file):
-            for ln in open(reps_file, encoding='utf-8'):
-                x = json.loads(ln)
-                if x.get('code') == res['code'] and x.get('R') == R:
-                    done[x['b']] = x
+        done, res['reps_bad_lines'] = read_reps(reps_file, res['code'], dhash, R)
         todo = [dr for dr in draws if dr[2] not in done]
         st = dict(ag=ag, corr=corr, logp=logp, fam=fam, allh=allh, R=R)
         for c0 in range(0, len(todo), CHUNK):
             part = _pmap(_rep, todo[c0:c0 + CHUNK], st, workers)
             for x in part:
-                x.update(code=res['code'], R=R)
+                x.update(code=res['code'], data=dhash, R=R)
                 done[x['b']] = x
             if reps_file:
                 with open(reps_file, 'a', encoding='utf-8') as f:
                     for x in part:
                         f.write(json.dumps(x, ensure_ascii=False) + '\n')
         reps = [done[b] for b in range(B)]
-        for k in ('D7', 'dT', 'dC', 'D8', 'D_agree', 'R1', 'R1_7', 'top10_sel'):
+        for k in ('D7', 'dT', 'dC', 'D_mean', 'D8', 'D_agree', 'R1', 'R1_7', 'top10_sel'):
             bk = [r[k] for r in reps]
-            lvl = LEVEL if k in ('D7', 'D_agree') else DESCR_LEVEL
+            lvl = LEVEL if k in ('D7', 'D_mean') else DESCR_LEVEL
             ci, sd = m4_ci(bk, point[k], lvl)
             bc, z0 = Z.bc_ci(bk, point[k], lvl)
             res[k] = dict(point=point[k], ci_m4=ci, sd=sd, ci_bc=bc, z0=z0, level=lvl, share_below0=float(np.mean([v < 0 for v in bk])))
         res['D7']['verdict'] = verdict_d(*res['D7']['ci_m4'])
         res['D7']['equivalence_sesoi'] = equivalence(*res['D7']['ci_m4'])
-        res['D_agree']['promote_ok'] = bool(res['D_agree']['ci_m4'][1] <= DAGREE_MAX)
+        res['D_mean']['promote_ok'] = bool(res['D_mean']['ci_m4'][1] <= PROMOTE_MAX)
+        a7, am = np.array([r['D7'] for r in reps]), np.array([r['D_mean'] for r in reps])
+        res['rep_corr_D7_Dmean'] = float(np.corrcoef(a7, am)[0, 1]) if a7.std() > 0 and am.std() > 0 else None
         dt = res['dT']['ci_m4']
-        res['reading_dT'] = ('потеря — в калибровке и самообмане, а не в сведениях о совпадениях' if dt[0] <= 0 <= dt[1]
-                             else 'выбор головы различается')
+        res['reading_dT'] = (None if res['D7']['verdict'] != 'больше' else
+                             ('потеря — через заявку (C), а не через выбор (T)' if dt[0] <= 0 <= dt[1] else 'выбор головы различается (ΔT ≠ 0)'))
     return res
 
 
@@ -277,9 +321,9 @@ def main(a):
     res['seconds'] = round(time.time() - t0, 1)
     json.dump(res, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=float)
     p = res['point']
-    print(f"D7 = {p['D7']:+.4f} (ΔT {p['dT']:+.4f}, ΔC {p['dC']:+.4f}); D_agree {p['D_agree']:+.4f}; D8 {p['D8']:+.4f}; R1 {p['R1']:+.4f}; "
-          f"R1_7 {p['R1_7']:+.4f}; ИОИ нуля «только уровень» {res['evaluators']['LEVEL_NULL']['ioi']:.4f}"
-          + (f"; M4 D7 {[round(x, 4) for x in res['D7']['ci_m4']]} → {res['D7']['verdict']}; D_agree верх {res['D_agree']['ci_m4'][1]:+.4f}"
+    print(f"D7 = {p['D7']:+.4f} (ΔT {p['dT']:+.4f}, ΔC {p['dC']:+.4f}); D_mean {p['D_mean']:+.4f}; D_agree {p['D_agree']:+.4f}; "
+          f"D8 {p['D8']:+.4f}; R1 {p['R1']:+.4f}; R1_7 {p['R1_7']:+.4f}; ИОИ ONE_BEST_IDACC {res['evaluators']['ONE_BEST_IDACC']['ioi']:.4f}"
+          + (f"; M4 D7 {[round(x, 4) for x in res['D7']['ci_m4']]} → {res['D7']['verdict']}; D_mean верх {res['D_mean']['ci_m4'][1]:+.4f}"
              if 'D7' in res else '') + f"; {res['seconds']} с")
     return 0
 
