@@ -13,7 +13,8 @@
   8. исходы: «больше», «меньше», «не решено»; описательная ветка «разницы нет в пределах SESOI»;
   9. продолжение с места: повторный запуск с тем же файлом повторов даёт тот же итог и не считает повторы заново;
   10. база «одна лучшая голова» (ERRORS № 163) берёт голову с лучшей точностью на ID; оракул не ниже её T;
-  11. (проверка изменённого кода, пп. 2–4, 8, 9) условие повышения — по D_mean (LR-SHUF₇ против простого среднего той же строки);
+  11. (проверка изменённого кода, пп. 3, 4, 8, 9; пилот 3) условие повышения — «больше» у D₇ и у D₇′ = MEAN-SHUF₇ − LR-AGREE₇,
+      D₇′ = D₇ − D_mean тождественно, у D_mean порога нет;
       ONE_BEST_IDACC выбирает лучшую на ID голову (T как у неё); чтение ΔT — только при «больше»; доля ΔC — по тождеству
       D₇ = ΔC − 2ΔT; оборванная строка файла повторов пропускается; повторы от других данных не подхватываются.
   python3 test_ocshuf.py        печатает ✓/✗ и «провалов: N»."""
@@ -152,10 +153,14 @@ def main():
     # 11. правки проверки изменённого кода
     r_pos = O.run(world('pos', n_id=200, n_ood=200, seed=13), world('pos', n_id=200, n_ood=200, seed=13)['heads'], B=12, R=3, workers=1)
     r_herd = O.run(world('herd', n_id=200, n_ood=200, seed=13), world('herd', n_id=200, n_ood=200, seed=13)['heads'], B=12, R=3, workers=1)
-    check('условие повышения — по D_mean (верх M4 ≤ +0,08), D_mean = LR-SHUF₇ − MEAN-SHUF₇',
-          'promote_ok' in r_pos['D_mean'] and r_pos['D_mean']['promote_ok'] == (r_pos['D_mean']['ci_m4'][1] <= O.PROMOTE_MAX)
-          and abs(r_pos['point']['D_mean'] - (r_pos['evaluators']['shuf7_mean']['ioi'] - r_pos['evaluators']['mshuf7_mean']['ioi'])) < 1e-12
-          and 'promote_ok' not in r_pos['D_agree'], f"D_mean {r_pos['point']['D_mean']:+.4f}, верх {r_pos['D_mean']['ci_m4'][1]:+.4f}")
+    ev_ = r_pos['evaluators']
+    check('условие повышения — «больше» у D₇ и у D₇′; D₇′ = MEAN-SHUF₇ − LR-AGREE₇ = D₇ − D_mean; у D_mean порога нет',
+          r_pos['promote_ok'] == (r_pos['D7']['verdict'] == 'больше' and r_pos['D7p']['verdict'] == 'больше')
+          and abs(r_pos['point']['D7p'] - (ev_['mshuf7_mean']['ioi'] - ev_['own7_mean']['ioi'])) < 1e-12
+          and abs(r_pos['point']['D7p'] - (r_pos['point']['D7'] - r_pos['point']['D_mean'])) < 1e-12
+          and abs(r_pos['point']['D_mean'] - (ev_['shuf7_mean']['ioi'] - ev_['mshuf7_mean']['ioi'])) < 1e-12
+          and 'promote_ok' not in r_pos['D_mean'] and not r_herd['promote_ok'],
+          f"D₇ {r_pos['D7']['verdict']}, D₇′ {r_pos['point']['D7p']:+.4f} → {r_pos['D7p']['verdict']}; повышение {r_pos['promote_ok']}")
     check('чтение ΔT — только при «больше»', (r_pos['D7']['verdict'] == 'больше') == (r_pos['reading_dT'] is not None)
           and r_herd['D7']['verdict'] != 'больше' and r_herd['reading_dT'] is None,
           f"«свои навыки»: {r_pos['D7']['verdict']} → {r_pos['reading_dT']}; «стадо»: {r_herd['D7']['verdict']} → {r_herd['reading_dT']}")

@@ -13,10 +13,11 @@ OCCOR-01 без изменений (`analyze_occor.crowd_ioi` по готовы�
 Перестановки: R одних и тех же по числу в точке и в каждом повторе (совет 84, п. 4); в повторе b — свежие. Потоки случайных
 чисел разведены (совет 84, п. 5): точка — default_rng([SEED, 1]); перестановки повтора b — default_rng([SEED, 2, b]);
 выборки задач бутстрепа — default_rng([SEED, 3]).
-Условие повышения C-086 (проверка изменённого кода, п. 2; заменяет условие по D_agree): D_mean = ИОИ(LR-SHUF₇) − ИОИ(MEAN-SHUF₇),
-где MEAN-SHUF₇ — простое среднее той же строки ag[j][C] без обучения; верхняя граница M4 у D_mean ≤ +0,08 — обучение LR на чужой
-строке не хуже простого среднего этой строки с допуском SESOI. Прежнее условие по D_agree отсекало сильную специфичность:
-D_agree = D₇ + R1₇ тождественно.
+Условие повышения C-086 (после пилота 3; заменяет условие по D_agree совета 84 и условие по D_mean проверки изменённого кода):
+в обоих тестах «больше» и у D₇, и у D₇′ = ИОИ(MEAN-SHUF₇) − ИОИ(LR-AGREE₇), где MEAN-SHUF₇ — простое среднее той же чужой строки
+ag[j][C] без обучения. Собственный LR должен быть лучше каждого посчитанного оценщика на чужой строке — и обученного, и простого.
+D₇′ = D₇ − D_mean тождественно. Прежние условия отсекали сильную специфичность: D_agree = D₇ + R1₇ тождественно; D_mean > 0
+(обучение на чужой строке хуже её среднего) — довод за специфичность выигрыша LR над средним, а не признак чучела.
 Описательно (совет 84, п. 8): D₈ (прежний LR-AGREE с 8 признаками против LR-SHUF₇), D_agree = ИОИ(LR-SHUF₇) − ИОИ(AGREE),
 ΔT и ΔC, доля ΔC в D₇ (П3 гипотезы; только когда самообман > 0 у обоих оценщиков: тогда ИОИ = 1 + C − 2T и D₇ = ΔC − 2ΔT),
 ONE_BEST_IDACC (бывший «ноль „только сдвиг уровня“»: балл постоянен внутри блока, изотоника по ID даёт заявку «точность головы
@@ -49,7 +50,6 @@ SEED = 3001
 LEVEL = 0.0025                   # на сторону, как R1 OCCOR-01
 DESCR_LEVEL = 0.005              # описательные интервалы (как в OCCOR-01)
 SESOI = 0.08                     # совет 84, п. 6: ветка «разницы нет» — описательно
-PROMOTE_MAX = 0.08               # условие повышения C-086: верхняя граница M4 у D_mean ≤ +0,08 (заменяет условие по D_agree)
 HEADS = ZT.HEADS_TEST            # 9 голов Pythia OCCOR-01; у OCMIX-01 — те же (сверяется при запуске)
 CHUNK = 100
 
@@ -158,7 +158,7 @@ def evaluate(ag, corr, logp, fam, heads_idx, fit, cols, perms, rid=None, descr=F
 def summary(ev):
     m, b = ev['mean'], ev['base']
     return dict(D7=m['shuf']['ioi'] - m['own']['ioi'], dT=m['shuf']['T'] - m['own']['T'], dC=m['shuf']['C'] - m['own']['C'],
-                D_mean=m['shuf']['ioi'] - m['mshuf']['ioi'],
+                D_mean=m['shuf']['ioi'] - m['mshuf']['ioi'], D7p=m['mshuf']['ioi'] - m['own']['ioi'],
                 D8=m['shuf']['ioi'] - b['LR-AGREE']['ioi'], D_agree=m['shuf']['ioi'] - b['AGREE']['ioi'],
                 R1=b['LR-AGREE']['ioi'] - b['AGREE']['ioi'], R1_7=m['own']['ioi'] - b['AGREE']['ioi'],
                 top10_sel=m['shuf']['top'] - m['own']['top'])
@@ -271,6 +271,7 @@ def run(d, heads, B, R, workers, reps_file=None):
                oracle_T=ev['oracle_T'],
                sd_perm_D7=float(np.std([x['shuf']['ioi'] - x['own']['ioi'] for x in ev['per']], ddof=1)) if R > 1 else None,
                sd_perm_Dmean=float(np.std([x['shuf']['ioi'] - x['mshuf']['ioi'] for x in ev['per']], ddof=1)) if R > 1 else None,
+               sd_perm_D7p=float(np.std([x['mshuf']['ioi'] - x['own']['ioi'] for x in ev['per']], ddof=1)) if R > 1 else None,
                kinship=kinship(fam, perms, ev['per']))
     if B > 0:
         g = np.random.default_rng([SEED, 3])
@@ -288,17 +289,18 @@ def run(d, heads, B, R, workers, reps_file=None):
                     for x in part:
                         f.write(json.dumps(x, ensure_ascii=False) + '\n')
         reps = [done[b] for b in range(B)]
-        for k in ('D7', 'dT', 'dC', 'D_mean', 'D8', 'D_agree', 'R1', 'R1_7', 'top10_sel'):
+        for k in ('D7', 'D7p', 'dT', 'dC', 'D_mean', 'D8', 'D_agree', 'R1', 'R1_7', 'top10_sel'):
             bk = [r[k] for r in reps]
-            lvl = LEVEL if k in ('D7', 'D_mean') else DESCR_LEVEL
+            lvl = LEVEL if k in ('D7', 'D7p') else DESCR_LEVEL
             ci, sd = m4_ci(bk, point[k], lvl)
             bc, z0 = Z.bc_ci(bk, point[k], lvl)
             res[k] = dict(point=point[k], ci_m4=ci, sd=sd, ci_bc=bc, z0=z0, level=lvl, share_below0=float(np.mean([v < 0 for v in bk])))
         res['D7']['verdict'] = verdict_d(*res['D7']['ci_m4'])
         res['D7']['equivalence_sesoi'] = equivalence(*res['D7']['ci_m4'])
-        res['D_mean']['promote_ok'] = bool(res['D_mean']['ci_m4'][1] <= PROMOTE_MAX)
-        a7, am = np.array([r['D7'] for r in reps]), np.array([r['D_mean'] for r in reps])
-        res['rep_corr_D7_Dmean'] = float(np.corrcoef(a7, am)[0, 1]) if a7.std() > 0 and am.std() > 0 else None
+        res['D7p']['verdict'] = verdict_d(*res['D7p']['ci_m4'])
+        res['promote_ok'] = bool(res['D7']['verdict'] == 'больше' and res['D7p']['verdict'] == 'больше')
+        a7, ap = np.array([r['D7'] for r in reps]), np.array([r['D7p'] for r in reps])
+        res['rep_corr_D7_D7p'] = float(np.corrcoef(a7, ap)[0, 1]) if a7.std() > 0 and ap.std() > 0 else None
         dt = res['dT']['ci_m4']
         res['reading_dT'] = (None if res['D7']['verdict'] != 'больше' else
                              ('потеря — через заявку (C), а не через выбор (T)' if dt[0] <= 0 <= dt[1] else 'выбор головы различается (ΔT ≠ 0)'))
@@ -321,9 +323,10 @@ def main(a):
     res['seconds'] = round(time.time() - t0, 1)
     json.dump(res, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=float)
     p = res['point']
-    print(f"D7 = {p['D7']:+.4f} (ΔT {p['dT']:+.4f}, ΔC {p['dC']:+.4f}); D_mean {p['D_mean']:+.4f}; D_agree {p['D_agree']:+.4f}; "
+    print(f"D7 = {p['D7']:+.4f} (ΔT {p['dT']:+.4f}, ΔC {p['dC']:+.4f}); D7′ {p['D7p']:+.4f}; D_mean {p['D_mean']:+.4f}; D_agree {p['D_agree']:+.4f}; "
           f"D8 {p['D8']:+.4f}; R1 {p['R1']:+.4f}; R1_7 {p['R1_7']:+.4f}; ИОИ ONE_BEST_IDACC {res['evaluators']['ONE_BEST_IDACC']['ioi']:.4f}"
-          + (f"; M4 D7 {[round(x, 4) for x in res['D7']['ci_m4']]} → {res['D7']['verdict']}; D_mean верх {res['D_mean']['ci_m4'][1]:+.4f}"
+          + (f"; M4 D7 {[round(x, 4) for x in res['D7']['ci_m4']]} → {res['D7']['verdict']}; M4 D7′ {[round(x, 4) for x in res['D7p']['ci_m4']]} → "
+             f"{res['D7p']['verdict']}; повышение C-086 по этому тесту: {res['promote_ok']}"
              if 'D7' in res else '') + f"; {res['seconds']} с")
     return 0
 
