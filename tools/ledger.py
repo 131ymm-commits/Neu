@@ -650,8 +650,18 @@ def cmd_export_chat(a):
     print('чат сохранён:', os.path.relpath(out, ROOT))
 
 
+def shallow_note():
+    """Клон сессии бывает обрезан (мелкий): тогда проверки по истории ненадёжны — хеш регистрации старше границы читается как «нет в истории».
+    30.11.2026 так набежало 33 ложных нарушения из 71 (ERRORS № 284). Лечится командой git fetch --unshallow origin."""
+    if git('rev-parse', '--is-shallow-repository') == 'true':
+        print('  ⚠ история обрезана (мелкий клон): проверки по истории ненадёжны, «нет в истории» может быть ложным. Сначала: git fetch --unshallow origin')
+        return True
+    return False
+
+
 def cmd_check(_=None):
     render()
+    shallow_note()
     bad = cmd_verify_plans()
     cl = state(load())
     orphan = [c['id'] for c in cl.values() if c['status'] in ('подтверждено', 'опровергнуто', 'разницы нет') and not c['support']]
