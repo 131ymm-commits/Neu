@@ -382,6 +382,28 @@ def main():
         check('pilot_arch на заглушках: json записан, ключи на месте, код 0', ok, f"код {code}, ожиданий {len(js['archive']['expect'])}")
     finally:
         F.train_length, F.load_archive = orig_tl, orig_la
+    # Режим test на заглушках (константы PREREG подставлены временно): правила, описание, код выхода
+    xs_t = tuple(range(579, 579 + 10 * 24, 10))
+    envs_t = {f'T_X{x}_p3': stub_env(f'T_X{x}_p3', x, n=300, seed=300 + i, ood_mult=0.6 + 0.02 * (i % 5)) for i, x in enumerate(xs_t)}
+    heads_t = [dict(model=m, repo=spec.split('@')[0], revision=spec.split('@')[1], versions=[dict(V.PILOT_VERSIONS)]) for m, spec in V.CROWD.items()]
+    saved = (F.R_T, F.M_TEST, F.PART_B_ACTIVE, F.TEST_X, F.train_length, S.load_new)
+    check('режим test без констант PREREG не идёт', raises(lambda: F.test('x', 'y', 'z', 2, 1), AssertionError))
+    F.R_T, F.M_TEST, F.PART_B_ACTIVE, F.TEST_X = 0.68, 24, {'П1': False, 'П2': False, 'П4': True}, xs_t
+    F.train_length = lambda work, B_L, workers: (Lout, dict(KL))
+    S.load_new = lambda mdir: (dict(heads=heads_t, head_errors=[]), envs_t)
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            dst = os.path.join(td, 'test.json')
+            code = F.test(dst, td, td, 6, 1)
+            with open(dst, encoding='utf-8') as fh:
+                jt = json.load(fh)
+        okv = all(jt['rules'][r]['verdict'] in list(F.VERDICT.values()) + [A.UR, P.U] for r in F.RULES)
+        nob = all('+2' not in str(jt['rules'][r]['code']) for r in ('П1', 'П2')) and jt['rules']['П1']['code'] in (-1, 0, 1)
+        check('режим test на заглушках: правила с вердиктом, без части Б — не выше «в среднем этих сред», П3 — описание', code == 0 and okv and nob
+              and jt['method']['n_valid'] >= 20 and 'П3 (описательно, вес 0)' in jt['descr'] and set(jt['heterogeneity']) == set(F.RULES),
+              ' | '.join(f"{r}: {jt['rules'][r]['verdict']}" for r in F.RULES))
+    finally:
+        F.R_T, F.M_TEST, F.PART_B_ACTIVE, F.TEST_X, F.train_length, S.load_new = saved
     print(f'провалов: {len(FAILS)} {FAILS}')
     return 1 if FAILS else 0
 
