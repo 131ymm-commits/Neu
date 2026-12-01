@@ -1,0 +1,41 @@
+{
+ "runs": {
+  "T1_FIX_s100.json": {
+   "same": true,
+   "sec_runner": 16.5,
+   "sec_archive": 4.6,
+   "code": "536002bc2e8c"
+  },
+  "T2_FINAL_25_s111.json": {
+   "same": true,
+   "sec_runner": 25.7,
+   "sec_archive": 10.6,
+   "code": "536002bc2e8c"
+  },
+  "T3_ALT_50_s107.json": {
+   "same": true,
+   "sec_runner": 23.4,
+   "sec_archive": 7.8,
+   "code": "536002bc2e8c"
+  },
+  "T4_ALT_6_N64_s104.json": {
+   "same": true,
+   "sec_runner": 21.8,
+   "sec_archive": 6.8,
+   "code": "536002bc2e8c"
+  },
+  "T5_ALT_25_T20_s115.json": {
+   "same": true,
+   "sec_runner": 24.6,
+   "sec_archive": 9.9,
+   "code": "536002bc2e8c"
+  },
+  "T6_NOISE_50_s119.json": {
+   "same": true,
+   "sec_runner": 24.1,
+   "sec_archive": 8.8,
+   "code": "536002bc2e8c"
+  }
+ },
+ "all_same": true
+}

@@ -1,0 +1,132 @@
+{
+ "runs": 1320,
+ "seeds": [
+  140,
+  141,
+  142,
+  143,
+  144,
+  145,
+  146,
+  147,
+  148,
+  149,
+  150,
+  151,
+  152,
+  153,
+  154,
+  155,
+  156,
+  157,
+  158,
+  159
+ ],
+ "checks": {
+  "R1_alt_dose_slope_with_RND": {
+   "recheck": {
+    "mean": 0.073518,
+    "seeds_positive": 20,
+    "tasks_positive": 5
+   },
+   "analysis": {
+    "mean": 0.07352,
+    "seeds_positive": 20,
+    "tasks_positive": 5
+   },
+   "same": true
+  },
+  "H1_truth_ALT50_minus_PAUSE50": {
+   "recheck": {
+    "mean": 0.071308,
+    "seeds_positive": 14,
+    "tasks_positive": 5
+   },
+   "analysis": {
+    "mean": 0.07131,
+    "seeds_positive": 14,
+    "tasks_positive": 5
+   },
+   "same": true
+  },
+  "H2_purge_PAUSE50_minus_ALT50": {
+   "recheck": {
+    "mean": 0.042749,
+    "seeds_positive": 16,
+    "tasks_positive": 5
+   },
+   "analysis": {
+    "mean": 0.04275,
+    "seeds_positive": 16,
+    "tasks_positive": 5
+   },
+   "same": true
+  },
+  "H3_pause_dose_slope": {
+   "recheck": {
+    "mean": 0.012863,
+    "seeds_positive": 13,
+    "tasks_positive": 3
+   },
+   "analysis": {
+    "mean": 0.01286,
+    "seeds_positive": 13,
+    "tasks_positive": 3
+   },
+   "same": true
+  },
+  "H4_exam_slope_minus_pause_slope": {
+   "recheck": {
+    "mean": 0.047542,
+    "seeds_positive": 15,
+    "tasks_positive": 5
+   },
+   "analysis": {
+    "mean": 0.04754,
+    "seeds_positive": 15,
+    "tasks_positive": 5
+   },
+   "same": true
+  },
+  "D2_truth_ALT50_minus_NOISE50": {
+   "recheck": {
+    "mean": 0.16138,
+    "seeds_positive": 18,
+    "tasks_positive": 6
+   },
+   "analysis": {
+    "mean": 0.16138,
+    "seeds_positive": 18,
+    "tasks_positive": 6
+   },
+   "same": true
+  },
+  "D3a_truth_PAUSE50_minus_NOISE50": {
+   "recheck": {
+    "mean": 0.090072,
+    "seeds_positive": 15,
+    "tasks_positive": 5
+   },
+   "analysis": {
+    "mean": 0.09007,
+    "seeds_positive": 15,
+    "tasks_positive": 5
+   },
+   "same": true
+  },
+  "D4a_room_share_PAUSE50_minus_ALT50": {
+   "recheck": {
+    "mean": -0.004611,
+    "seeds_positive": 13,
+    "tasks_positive": 0
+   },
+   "analysis": {
+    "mean": -0.00461,
+    "seeds_positive": 13,
+    "tasks_positive": null
+   },
+   "same": true
+  }
+ },
+ "mismatches": []
+}

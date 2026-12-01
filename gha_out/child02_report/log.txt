@@ -1,0 +1,9 @@
+версии: python 3.13.18
+начало: 18:19:31
+GITHUB_SHA=13eeb9ab24cb01f65e07b727a7871c0b86cf7c77 GITHUB_RUN_ID=46294531369
+1553c556bc93ae1aea1b4f4e049621f4d2f0c5d7ea8b865fae750ee51a8f1bbe  experiments/2026-11-29_CHILD-02/report_tables.py
+bde4d4a5fafeff46fa01e087def3ded121c626dd8dd9a93ec63f4abcb2dd3f54  gha_out/child02_test_analyze/child02_results.json
+f8bc2e41e3af112f5ff3fbf675b02041d28230bb1ce68535bc19da6db91c3365  gha_out/child02_test_analyze/recheck02.json
+735bcda95be1880a96769ccd10aaf6378cf952d7e3dbe21d835274f2895f34f9  experiments/2026-11-29_CHILD-02/power02.json
+report_tables.py: код 0
+конец: 18:19:31

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/tmp.8oFIyAgETQ/e/recheck03a.py", line 42, in <module>
+    M = read(sys.argv[1]); res = json.load(open(sys.argv[2])); outdir = sys.argv[3]
+                                           ~~~~^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/Neu/Neu/gha_out/child03_archive/archive_results.json'

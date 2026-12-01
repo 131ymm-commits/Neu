@@ -1,0 +1,13 @@
+начало: 11:27:14
+процессоров: 4
+Model name:                              AMD EPYC 7763 64-Core Processor
+GITHUB_SHA=c9d26b4e68932ea7335102c8e46d8a0f99ff58f1 GITHUB_RUN_ID=46409373169
+69dfac72856ddb0b7fae8d392e3a28af234e79e469e0f4899879e3854d1ea2d7  experiments/2026-11-30_CHILD-03/child03.py
+ebe69b2032b66b011b1fef5f4cc4a4d2d4038f829e28415f952749938e03b327  experiments/2026-11-30_CHILD-03/run_child03.py
+179b0e2f027781fdd0787312d10520a7e0dc762fca1285a2bf2ceaefaec1ffac  experiments/2026-11-30_CHILD-03/evo01.py
+6ba97eb51742a662006480a0081c76b5adfea44fe5f8f5ae405325342d06b9d9  experiments/2026-11-30_CHILD-03/evo02.py
+3ece42936092147651b1a498f11424a438dd892689175ab2352aaf2a1fdc86f2  experiments/2026-11-30_CHILD-03/evo03.py
+4ecf9d8c4516677452e7af78635cc957ccf501878d5592dbfbad717a82af552a  experiments/2026-11-30_CHILD-03/evo04.py
+ac30b27ab2e2945548630fc03f8e26ed416a846125d1dcad2b2ef7b8b1cde538  experiments/2026-11-30_CHILD-03/truth.py
+8e115fd4b5341610061fda84626236bc274c2f49ca8961b25727bb8adc3fa905  experiments/2026-11-30_CHILD-03/tasks_selected.json
+конец: 11:53:58

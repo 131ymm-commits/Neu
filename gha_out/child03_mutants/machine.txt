@@ -1,0 +1,12 @@
+начало: 05:04:43
+процессоров: 4
+Model name:                              Intel(R) Xeon(R) 6975P-C
+GITHUB_SHA=f19249e3351c16363008d96f7afc853b1ca8d503 GITHUB_RUN_ID=46356841308
+ed1333b5e13ad0d1a616390e666654cc026e3e73536d9e59395bbc967700b39c  experiments/2026-11-30_CHILD-03/child03_analyze.py
+7df4a9f1d48a0965ef04a478d86e49e57bc630f80f00e9e2c76b62d7ec34557a  experiments/2026-11-30_CHILD-03/select_tasks.py
+b27a4d3a3206046d33e2a55a9d6c214013ebb167028759d0166546795cb845bb  experiments/2026-11-30_CHILD-03/design_stats.py
+23c1bbda3ef3dc0c290cf3ac1177326fab268dbd4c6dce043dbe0ca4a619f0e4  experiments/2026-11-30_CHILD-03/mutants03.py
+d5a452b8c24c2d1f3f95f3d48d5add66929314ec544a686553fc6fc6dbef054c  experiments/2026-11-30_CHILD-03/child02_analyze.py
+7daf3c432c2324464cc62ae1a2ffa8069f384832fa4314ed0b574a54c37def90  experiments/2026-11-30_CHILD-03/child01_analyze.py
+14e9e056b3ad4357e0412206a0c22496404e6690e35c917ab878c630bab8eb67  experiments/2026-11-30_CHILD-03/stats01.py
+конец: 05:07:58

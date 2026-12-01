@@ -1,0 +1,10 @@
+{
+ "K1": 6.49,
+ "K2": 6.47,
+ "K3_max_rule": 7.04,
+ "K3_nominal": 7.52,
+ "K3_power": 0.919,
+ "K3_false_mc": 0.007,
+ "K4_pilot_spread_only": 5.21,
+ "K4_registry": 0.0
+}

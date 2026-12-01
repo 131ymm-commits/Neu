@@ -26,7 +26,10 @@ jobs:
         run: |
           BEFORE="${{ github.event.before }}"
           if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then BEFORE="HEAD~1"; fi
-          list=$(git diff --name-only "$BEFORE" "${{ github.sha }}" -- 'gha_par/*.sh' | while read -r f; do [ -f "$f" ] && basename "$f" .sh; done | jq -R . | jq -cs .)
+          # 30.11.2026 (слияние веток, слово автора «делаеш все сам. сливай»): задание запускает только обычный коммит самой ветки.
+          # Коммит слияния и коммиты влитой ветки заданий не запускают: иначе пуш слияния запускает заново все задания влитой ветки
+          # (30.11 это были бы 818 заданий, среди них зарегистрированные тесты). --first-parent: только цепочка самой ветки; --no-merges: без коммитов слияния.
+          list=$(git log --first-parent --no-merges --name-only --format= "$BEFORE..${{ github.sha }}" -- 'gha_par/*.sh' | sort -u | while read -r f; do [ -n "$f" ] && [ -f "$f" ] && basename "$f" .sh; done | jq -R . | jq -cs .)
           echo "jobs=$list" >> "$GITHUB_OUTPUT"
           echo "задания: $list"
   run:
@@ -70,4 +73,8 @@ jobs:
           git add "gha_out/$n" || true
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Прогон GitHub Actions (параллельно): результаты gha_par/$n.sh"
-          for i in 1 2 3 4 5 6; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((RANDOM % 20 + 5)); done
+          # 29.11.2026, слово автора «согласен с твоими предложениями»: --autostash — задание, изменившее отслеживаемый файл, не блокирует pull;
+          # если за 6 попыток пуш не прошёл, шаг падает (раньше цикл кончался «успехом» и вывод терялся молча — ERRORS № 241 ветки cool-noether)
+          ok=0
+          for i in 1 2 3 4 5 6; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && { ok=1; break; }; sleep $((RANDOM % 20 + 5)); done
+          if [ "$ok" != 1 ]; then echo "результаты не попали в ветку после 6 попыток"; exit 1; fi
