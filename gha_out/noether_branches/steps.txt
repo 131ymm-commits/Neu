@@ -1,0 +1,10 @@
+branch_inventory.py: код 0
+origin/ccr-9d6c6e9e-yuegyb: сверх main 127 коммитов, отличных от main файлов 221, байт 5182387
+origin/claude/cool-noether-5t2y40: сверх main 1 коммитов, отличных от main файлов 5, байт 353138
+origin/claude/eloquent-dijkstra-yjjnqr: сверх main 1 коммитов, отличных от main файлов 3, байт 119900
+origin/claude/factorio-mod-continue-bscsfi: сверх main 28 коммитов, отличных от main файлов 222, байт 11819313
+origin/claude/sweet-hopper-neysw5: сверх main 1 коммитов, отличных от main файлов 1, байт 3624
+origin/claude/wizardly-heisenberg-jrq8yz: сверх main 2 коммитов, отличных от main файлов 15, байт 71111
+origin/claude/zealous-carson-87we1s: сверх main 15 коммитов, отличных от main файлов 39, байт 1190485
+sha256 вывода: ece17daa0a589781bac931bb08774ef98f888b010aecf9fe3d5df3c5b08e9ab8  /home/runner/work/Neu/Neu/gha_out/noether_branches/inventory.json
+sha256 вывода: ad81d179cc5afacba61ff84de12423595eb9a700b2c24f933512644ddcdd19ce  /home/runner/work/Neu/Neu/gha_out/noether_branches/inventory.md
