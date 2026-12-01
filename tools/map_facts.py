@@ -20,19 +20,27 @@ def sh(*a):
 
 
 # ---------- §4: журнал ошибок ----------
-HDR = re.compile(r'^## №\s*(\d+)\s*(?:\[([^\]]*)\]\s*)?\((\d{2})\.(\d{2})\.(\d{4})[^)]*\)\s*(.*)$')
+HDR = re.compile(r'^## №\s*(\d+)\s*(?:\[([^\]]*)\]\s*)?\(([^)]*)\)\s*(.*)$')   # в скобках — дата или промежуток дат («30.09–01.10.2026»)
+DATE = re.compile(r'(\d{2})\.(\d{2})\.(\d{4})')
 
 
 def errors_facts(quick=False):
     ren = json.loads(rd('journal/renumber_2026-11-30.json'))
     old_n = {int(k): v for k, v in ren['errors'][0]['map'].items()}; old_k = {int(k): v for k, v in ren['errors'][1]['map'].items()}
+    late = {}                                              # ветки, влитые 01.12.2026: {ветка: {прежний номер: новый}}
+    if os.path.exists(os.path.join(ROOT, 'journal', 'renumber_2026-12-01.json')):
+        late = {x['branch']: {int(k): v for k, v in x['map'].items()} for x in json.loads(rd('journal/renumber_2026-12-01.json'))['errors']}
     block, entries, cur = 'до слияния', [], None
     for line in rd('journal/ERRORS.md').split('\n'):
+        m2 = re.match(r'^> \*\*Слияние ветки `([^`]+)`', line)
+        if m2: block = m2.group(1); cur = None; continue   # блок одной ветки, влитой 01.12.2026
         if line.startswith('> **Слияние веток'):
             block = 'cool-noether' if 'cool-noether-5t2y40' in line and 'Отсюда' in line else ('eloquent-knuth' if 'eloquent-knuth' in line else 'после слияния'); cur = None; continue
-        m = HDR.match(line)
-        if m:
-            cur = dict(n=int(m.group(1)), note=m.group(2) or '', date=f'{m.group(5)}-{m.group(4)}-{m.group(3)}', title=m.group(6).strip(), block=block, body=[])
+        m = HDR.match(line); d = DATE.search(m.group(3)) if m else None
+        if m and d:
+            note = m.group(2) or ''
+            blk = 'после слияния' if (block in late and not note.startswith('до слияния')) else block     # в блоке влитой ветки — только её записи (с пометкой в заголовке)
+            cur = dict(n=int(m.group(1)), note=note, date=f'{d.group(3)}-{d.group(2)}-{d.group(1)}', title=m.group(4).strip(), block=blk, body=[])
             entries.append(cur)
         elif line.startswith('## '): cur = None
         elif cur is not None: cur['body'].append(line)
@@ -49,6 +57,7 @@ def errors_facts(quick=False):
                 if not m.group(1):                                   # ссылки внутри блока ветки стоят в её прежних номерах
                     if e['block'] == 'cool-noether': x = old_n.get(x, x)
                     if e['block'] == 'eloquent-knuth': x = old_k.get(x, x)
+                    if e['block'] in late: x = late[e['block']].get(x, x)
                 if x != e['n']: refs.add(x)
         e['refs'] = sorted(refs); del e['body']
     known = {e['n'] for e in entries}; cited = collections.Counter()

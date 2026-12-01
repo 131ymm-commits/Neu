@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>Пульт тренера</title>
+<style>
+  :root { --bg:#14161a; --fg:#e8e6e3; --muted:#9aa0a6; --card:#1e2127; --line:#2c3038; --acc:#2e7d32;
+          --rad:#59c36a; --dire:#e05a4f; --warn:#ffb07f; --bad:#ff7a6e; --to:#ffd27f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.4 system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+  header { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; padding:10px 14px; background:var(--card);
+           border-bottom:1px solid var(--line); position:sticky; top:0; z-index:2; }
+  header .title { font-weight:700; font-size:17px; }
+  .muted { color:var(--muted); font-size:13px; }
+  .score { font-weight:700; }
+  .link { margin-left:auto; font-size:13px; padding:2px 8px; border-radius:10px; background:#2a2f37; }
+  .link.on { background:#1f3b24; color:#9be3a6; }
+  .link.off { background:#3b2020; color:#ffb4ab; }
+  main { display:grid; grid-template-columns:minmax(280px, 600px) minmax(300px, 1fr); gap:14px; padding:14px;
+         max-width:1240px; margin:0 auto; grid-template-areas:"map orders" "map feed" "map info";
+         grid-template-rows:auto auto 1fr; align-items:start; }
+  /* телефон: приказ, ответы на него, карта, герои — по порядку важности */
+  @media (max-width: 760px) { main { grid-template-columns:1fr; padding:10px; gap:10px;
+                                     grid-template-areas:"orders" "feed" "map" "info"; } }
+  .mapbox { grid-area:map; background:var(--card); border-radius:10px; padding:8px; }
+  .orders { grid-area:orders; display:flex; flex-direction:column; gap:8px; min-width:0; }
+  .feedbox { grid-area:feed; display:flex; flex-direction:column; gap:8px; min-width:0; }
+  .info { grid-area:info; display:flex; flex-direction:column; gap:10px; min-width:0; }
+  canvas { width:100%; aspect-ratio:1 / 1; display:block; border-radius:6px; background:#18241a; }
+  .legend { margin-top:6px; }
+  form { display:flex; gap:8px; }
+  input, button { font:inherit; padding:9px 11px; border-radius:8px; border:1px solid #3a3f47; background:var(--card);
+                  color:var(--fg); }
+  #text { font-size:16px; }               /* меньше 16 px — телефон увеличивает страницу при вводе */
+  #text { flex:1; min-width:0; }
+  button { cursor:pointer; }
+  button[type=submit], #sound { background:var(--acc); border-color:var(--acc); }
+  #sound.on { background:#2a2f37; border-color:#3a3f47; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chips button { padding:5px 9px; font-size:13px; }
+  @media (pointer: coarse) { .chips button { min-height:40px; padding:8px 12px; } }
+  .answer { min-height:1.4em; font-size:14px; }
+  .answer .bad { color:var(--bad); }
+  .answer .ok { color:#9be3a6; }
+  .answer button { padding:3px 8px; font-size:13px; margin-left:6px; }
+  .help { background:var(--card); border-radius:8px; padding:8px 12px; font-size:13px; white-space:pre-line; }
+  .hidden { display:none; }
+  .heroes { background:var(--card); border-radius:8px; padding:6px 10px; }
+  .hero { display:grid; grid-template-columns:26px 1fr; gap:2px 8px; padding:6px 0; border-bottom:1px solid var(--line); }
+  .hero:last-child { border-bottom:none; }
+  .num { width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+         font-weight:700; font-size:13px; color:#111; grid-row:span 2; }
+  .bar { height:5px; background:#3a3f47; border-radius:3px; overflow:hidden; margin-top:3px; }
+  .bar > i { display:block; height:100%; background:var(--rad); }
+  .hero.dead { color:var(--muted); }
+  .hero .trouble { color:var(--bad); }
+  .enemies { background:var(--card); border-radius:8px; padding:8px 10px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .feed { background:var(--card); border-radius:8px; padding:6px 10px; max-height:32vh; overflow:auto; min-height:60px; }
+  .line { border-bottom:1px solid var(--line); padding:4px 0; font-size:14px; }
+  .line .who { font-weight:600; }
+  .line .to { color:var(--to); }
+  .line.error { color:var(--bad); }
+  .line.me { color:#9fc5ff; }
+  .line.game { color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <span class="title" id="title">Пульт тренера</span>
+  <span class="muted" id="clock"></span>
+  <span class="score" id="score"></span>
+  <span class="muted" id="backend"></span>
+  <span class="link off" id="link">нет связи</span>
+</header>
+<main>
+  <section class="mapbox">
+    <canvas id="map" width="600" height="600" aria-label="Схема карты: свои герои, видимые враги, вышки"></canvas>
+    <div class="legend muted">Кружок с цифрой — ваш герой (позиция). Кружок с буквами — враг, которого видит ваша
+      команда. Квадраты — вышки (пустой — снесена). Схема по координатам игры; туман войны — как у вашей команды.</div>
+  </section>
+  <section class="orders">
+    <form id="order" autocomplete="off">
+      <input id="text" maxlength="200" placeholder="приказ: 1 фарм лес · 23 ганг мид · все назад" enterkeyhint="send"
+             autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Приказ коротким форматом">
+      <button type="submit">Отдать</button>
+    </form>
+    <div class="chips" id="chips">
+      <button type="button" data-cmd="все назад">все назад</button>
+      <button type="button" data-cmd="все сбор мид">все сбор мид</button>
+      <button type="button" data-cmd="все пуш мид">все пуш мид</button>
+      <button type="button" data-cmd="все драка !">все драка !</button>
+      <button type="button" data-cmd="все фарм">все фарм</button>
+      <button type="button" id="helpbtn">? формат</button>
+    </div>
+    <div class="muted">Кнопка — заготовка в поле; отдаёт приказ «Отдать» или Enter.</div>
+    <div class="answer" id="answer"></div>
+    <div class="help hidden" id="help">[кому] действие [где/что] [!] · несколько приказов — через точку или запятую
+Кому: 1…5, 23, все, все-1, все кроме 4,5; без «кому» командные приказы идут всем
+Действия: фарм пуш деф ганг сбор рош торм смок назад фокус драка жди сплит вард стак купи юз бб ульт держи сейв за тп иди сам отмена доклад
+Где: топ мид бот сейф хард лес «их лес» древние база руна рош · вышка т1…т4 · цель: герой или в1…в5
+Примеры: 1 фарм лес · 23 ганг мид · все-1 пуш бот · 3 ульт в1 ! · 45 рош · все назад · сам
+Приказ получают агенты ваших героев: они решают, как выполнить, и отвечают своими словами.</div>
+  </section>
+  <section class="feedbox">
+    <div class="row">
+      <button id="sound" type="button">Включить звук</button>
+      <label class="muted">Громкость <input id="volume" type="range" min="0" max="1" step="0.1" value="1"></label>
+      <label class="muted"><input type="checkbox" id="names" checked> называть героя</label>
+    </div>
+    <div class="feed" id="feed" aria-live="polite"><span class="muted">здесь — ответы агентов и игры</span></div>
+  </section>
+  <section class="info">
+    <div class="heroes" id="heroes"><span class="muted">жду данных игры…</span></div>
+    <div class="enemies" id="enemies"></div>
+  </section>
+</main>
+<script src="voices.js"></script>
+<script src="rv.js"></script>
+<script src="console.js"></script>
+</body>
+</html>

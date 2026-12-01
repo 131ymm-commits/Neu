@@ -54,10 +54,13 @@ def append(e):
 
 
 def renumbered():
-    """Слияние веток 30.11.2026: прежние номера утверждений ветки cool-noether (journal/renumber_2026-11-30.json) → {новый: прежний}."""
-    p = os.path.join(ROOT, 'journal', 'renumber_2026-11-30.json')
-    if not os.path.exists(p): return {}
-    return {new: old for old, new in json.load(open(p, encoding='utf-8'))['claims']['map'].items()}
+    """Слияния веток 30.11 и 01.12.2026: прежние номера утверждений влитых веток (journal/renumber_*.json) → {новый: (прежний, ветка)}."""
+    out = {}
+    for p in sorted(glob.glob(os.path.join(ROOT, 'journal', 'renumber_*.json'))):
+        c = json.load(open(p, encoding='utf-8')).get('claims') or {}
+        br = (c.get('branch') or '').replace('claude/', '').rsplit('-', 1)[0]
+        for old, new in (c.get('map') or {}).items(): out[new] = (old, br)
+    return out
 
 
 def render():
@@ -66,13 +69,11 @@ def render():
          '_Файл собирается командой `python3 tools/ledger.py render` из `claims.jsonl` (только дописывается). Не править руками._', '',
          'Статусы: ' + ' · '.join(STATUSES) + ' (см. PROTOCOL.md).', '']
     if was:
-        ids = sorted(was)
-        L += [f'Слияние веток 30.11.2026: утверждения {ids[0]}…{ids[-1]} до слияния носили в ветке `cool-noether` номера {was[ids[0]]}…{was[ids[-1]]} '
-              '(прежний номер — в скобках в столбце ID). В её PREREG, отчётах и стенограммах совета стоят прежние номера; '
-              'таблица — `docs/2026-11-30_merge_prep.md`.', '']
+        L += ['Слияния веток 30.11 и 01.12.2026: часть утверждений до слияния носила в своей ветке другой номер — он стоит в скобках в столбце ID. '
+              'В PREREG, отчётах и стенограммах совета этих веток стоят прежние номера; таблицы — `journal/renumber_2026-11-30.json` и `journal/renumber_2026-12-01.json`.', '']
     L += ['| ID | Утверждение | Статус | Опора | Обновлено |', '|---|---|---|---|---|']
     for c in cl.values():
-        cid = c['id'] + (f" (до слияния — {was[c['id']]} ветки cool-noether)" if c['id'] in was else '')
+        cid = c['id'] + (f" (до слияния — {was[c['id']][0]} ветки {was[c['id']][1]})" if c['id'] in was else '')
         L.append(f"| {cid} | {c['text']} | {c['status']} | {c['support'] or '—'} | {c['updated']} |")
     L += ['', '## История изменений статусов', '', '| Дата | ID | Стало | Почему | Опора |', '|---|---|---|---|---|']
     for c in cl.values():

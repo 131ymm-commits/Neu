@@ -30,3 +30,23 @@ experiments/2026-11-14_OCGEO-01/dry/stub/
 experiments/2026-11-14_OCGEO-01/dry/test_*/
 # OCCOR-01: заглушки сухого прогона воспроизводятся кодом (dry_occor.py, зёрна закреплены)
 experiments/2026-11-14_OCCOR-01/dry/*/answers.json
+# из ветки ccr-9d6c6e9e-yuegyb (голосовой тренер Dota 2), влита 01.12.2026
+games/Dota2_VoiceCoach/game/prototype_oha/roster.json
+games/Dota2_VoiceCoach/game/prototype_oha/lineup.json
+games/Dota2_VoiceCoach/digitizer/profiles/
+games/Dota2_VoiceCoach/digitizer/agents/
+games/Dota2_VoiceCoach/game/prototype_oha/run_server.cmd
+games/Dota2_VoiceCoach/coach/logs/
+games/Dota2_VoiceCoach/coach/memory/
+# игра вдвоём (Д14): переносной Python и cloudflared, файл друга с секретом ящика
+games/Dota2_VoiceCoach/.runtime/
+games/Dota2_VoiceCoach/ДЛЯ_ДРУГА.html
+# ключ API в файле для лаунчера (ERRORS №114) — никогда не в репозиторий
+games/Dota2_VoiceCoach/ключ.txt
+games/Dota2_VoiceCoach/ключ.txt.txt
+games/Dota2_VoiceCoach/key.txt
+games/Dota2_VoiceCoach/key.txt.txt
+games/ключ.txt
+games/ключ.txt.txt
+games/key.txt
+games/key.txt.txt
