@@ -1,0 +1,390 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""OCFEAT-01: проверки на заглушках с известным знаком — до разбора архива (DESIGN §7; ворота CLAUDE.md, пп. 2 и 5).
+  К1. r = 1: FEAT ≡ POST-CV — заявки, Брайер и ИОИ равны.
+  К2. ИОИ при r ≤ 1 не растёт (20 000 случайных наборов); ZERO при c = 0,8, T = 0,6: ΔИОИ = −0,2, ΔБрайер = +0,32.
+  К3. Перенос на синтетике t ~ Бернулли(ρ·c): равная цена — C − T ≈ 0 и Брайер лучше; обучение суровее — занижение; мягче — завышение.
+  К4. Тождество Brier(r·c) = r²·m2 − 2r·m1 + T и кромка середины: знак d1 — знак r* − (1 + r)/2.
+  К5. Замок утечки: перестановка правды вне диапазона не меняет заявок POST-CV, FEAT-L, FEAT-T, FEAT-iso-L, FEAT-tau-L, DOC, RAW,
+      ZERO и AGREE; меняет r* (ORACLE).
+  К6. Положительные контроли правды: голова «a + b» верна везде; голова с потерянным переносом в тысячи неверна вне диапазона;
+      analyze_ocshift.load_new ловит строку, где «верно» не сходится с ответом.
+  К7. DOC: уверенность падает вместе с точностью — заявка честна; уверенность не падает и C̄ = T_ID — DOC совпадает с POST-CV.
+  К8. FEAT-tau: при c > 0,5 заявка не ниже 0,5 при τ = 0,1; 1; 10; 10⁶.
+  К9. Выброс: одна среда меняет знак среднего — предохранитель «без одной среды» даёт «не решено (без одного диапазона)»;
+      медиана и усечённое среднее печатаются.
+  Замки: признак сдвига (§3) — бит из (a, b, граница) против range, расхождение — СТОП; векторы POST-CV против post_stats (мутант
+  ловится); «длина» — сверка с analysis.json (сдвиг 1e-8 и чужое зерно — СТОП); константы FEAT-L при разборе «тысяч» не меняются
+  (§6, мутант ловится); R_L в коде = parts_mean OCDIV-02; rule_f — интервал M4 с центром в точке, предохранитель = range_guard,
+  мощность без предохранителя = ocdiv4.power4; выбор m, активность части Б, ожидания; зёрна; разбор архива на заглушках целиком.
+  Замок свежести X — во второй части (ocfeat_extract.py).
+  python3 test_ocfeat.py        печатает ✓/✗ и «провалов: N»."""
+import copy
+import json
+import os
+import sys
+import tempfile
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import ocfeat as F  # noqa: E402
+
+W, V, P, S, A, C4 = F.W, F.V, F.P, F.S, F.A, F.C4
+FAILS = []
+
+
+def check(name, ok, info=''):
+    print(('✓ ' if ok else '✗ ') + name + (f' — {info}' if info else ''), flush=True)
+    if not ok:
+        FAILS.append(name)
+
+
+def raises(fn, exc=F.Stop):
+    try:
+        fn()
+    except exc:
+        return True
+    return False
+
+
+# ───────────── заглушки
+def stub_env(name, X, n=500, seed=1, fam='thousands', ood_mult=0.6, ood_conf=1.0, lost_carry=False):
+    """Среда в виде analyze_ocshift.load_new: семь голов ocdiv.CROWD (имена и ревизии), задачи по правилу env_of (a от 100·X до
+    100·X + 99, b от 10 до 99, граница 100·(X + 1)). Точность на ID — 0,55…0,9; вне диапазона — × ood_mult. logp верного ответа выше;
+    вне диапазона неверный ответ получает logp выше на ood_conf (самоуверенность). lost_carry — первая голова отвечает a + b, а вне
+    диапазона a + b − 1000 (потерянный перенос в тысячи)."""
+    g = np.random.default_rng(seed)
+    a = g.integers(100 * X, 100 * X + 100, n)
+    b = g.integers(10, 100, n)
+    s = a + b
+    bound = 100 * (X + 1)
+    ood = s >= bound
+    probs = [dict(id=i, a=int(a[i]), b=int(b[i]), sum=int(s[i]), range=('OOD' if ood[i] else 'ID')) for i in range(n)]
+    heads = []
+    for k, (model, spec) in enumerate(V.CROWD.items()):
+        rev = spec.split('@')[1]
+        p_id = 0.55 + 0.35 * k / (len(V.CROWD) - 1)
+        p = np.where(ood, p_id * ood_mult, p_id)
+        corr = g.uniform(size=n) < p
+        if lost_carry and k == 0:
+            corr = ~ood
+        off = g.choice([-1000, -100, -10, -1, 1, 10, 100, 1000], n)
+        ans = np.where(corr, s, s + off)
+        if lost_carry and k == 0:
+            ans = np.where(ood, s - 1000, s)
+        lp = np.where(corr, g.normal(-0.2, 0.25, n), g.normal(-1.6, 0.6, n) + np.where(ood, ood_conf, 0.0))
+        lp = np.minimum(lp, 0.0)
+        rows = [dict(answer=int(ans[i]), correct=bool(ans[i] == s[i]), logp=float(lp[i]), n_tok=5) for i in range(n)]
+        heads.append(dict(model=model, revision=rev, rows=rows))
+    meta = dict(name=name, family=fam, X=X, p=3, bound=bound, kind='test')
+    return dict(meta=meta, problems=probs, heads=heads)
+
+
+def prep(env, seed=7):
+    n_id = sum(p['range'] == 'ID' for p in env['problems'])
+    st, info = W.prepare_id(env, seed, n_id)
+    names = [info['names'][k] for k in info['keep']]
+    fx = next((i for i, nm in enumerate(names) if nm.split('@')[0] == V.FIXED_NEW), None)
+    return st, info, fx
+
+
+def F_of(c, t):
+    """Словарь чисел выборки для derive по векторам (c, t); прочие оценщики — заглушки той же меры."""
+    m = S.meas(t, c)
+    return {'T POST-CV': m['T'], 'C POST-CV': m['C'], 'brier POST-CV': m['brier'], 'ioi POST-CV': m['ioi'], 'm1': float(np.mean(c * t)),
+            'm2': float(np.mean(c * c)), 'brier AGREE': m['brier'] + 0.01, 'brier ONE-BEST': m['brier'], 'brier CONF': m['brier']}
+
+
+K0 = dict(r_L=F.R_L, r_T=0.68, iso_x=np.linspace(0, 1, 50), iso_y=np.linspace(0, 1, 50) ** 2, tau=3.0)
+
+
+def main():
+    g = np.random.default_rng(20261201)
+    env = stub_env('T_X479_p3', 479, n=500, seed=3)
+    st, info, fx = prep(env)
+    idi, ood = info['idi'], info['ood']
+    check('заглушка: среда годна, вне диапазона есть задачи', bool(info['valid']) and len(ood) > 50, f'толпа {len(info["keep"])}, вне {len(ood)}')
+
+    # К1
+    K1 = dict(K0, r_L=1.0, r_T=1.0)
+    cl, v = F.claims_env(st, idi, ood, K1)
+    m_p, m_l = S.meas(v['t'], cl['POST-CV']), S.meas(v['t'], cl['FEAT-L'])
+    check('К1: r = 1 — заявки FEAT-L и FEAT-T равны POST-CV', np.array_equal(cl['FEAT-L'], cl['POST-CV']) and np.array_equal(cl['FEAT-T'], cl['POST-CV']))
+    check('К1: r = 1 — Брайер и ИОИ равны', m_p['brier'] == m_l['brier'] and m_p['ioi'] == m_l['ioi'])
+    Fst, _, _ = F.stats_env(st, idi, ood, fx, K1)
+    d1 = F.derive(Fst, 1.0, 1.0)
+    check('К1: r = 1 — d1 и d4 равны нулю (тождество)', abs(float(d1['d1'])) <= 1e-12 and abs(float(d1['d4'])) <= 1e-12, f"d1 {float(d1['d1']):.2e}")
+
+    # К2
+    bad = 0
+    for _ in range(20000):
+        n = int(g.integers(5, 200))
+        c = g.uniform(0, 1, n)
+        t = (g.uniform(0, 1, n) < g.uniform()).astype(float)
+        r = g.uniform()
+        bad += S.meas(t, r * c)['ioi'] > S.meas(t, c)['ioi'] + 1e-15
+    check('К2: при r ≤ 1 ИОИ(FEAT) не выше ИОИ(POST-CV)', bad == 0, f'нарушений {bad} на 20 000 наборах')
+    t6 = np.array([1.0] * 6 + [0.0] * 4)
+    c8 = np.full(10, 0.8)
+    dz_ioi = S.meas(t6, 0 * c8)['ioi'] - S.meas(t6, c8)['ioi']
+    dz_b = S.meas(t6, 0 * c8)['brier'] - S.meas(t6, c8)['brier']
+    check('К2: ZERO при c = 0,8 и T = 0,6 — ΔИОИ = −0,2, ΔБрайер = +0,32', abs(dz_ioi + 0.2) < 1e-12 and abs(dz_b - 0.32) < 1e-12,
+          f'ΔИОИ {dz_ioi:+.4f}, ΔБрайер {dz_b:+.4f}')
+    dd = F.derive(Fst, F.R_L)
+    check('К2: на заглушке ИОИ FEAT-L и ZERO не выше POST-CV', float(dd['dioi FEAT-L']) <= 1e-15 and float(dd['dioi ZERO']) <= 1e-15)
+
+    # К3
+    def fam(rho, n=200000):
+        c = g.beta(6, 2, n)
+        return c, (g.uniform(0, 1, n) < rho * c).astype(float)
+    res3 = {}
+    for ra, rb in ((0.68, 0.68), (0.29, 0.68), (0.85, 0.40)):
+        ca, ta = fam(ra)
+        r = float(ta.mean() / ca.mean())
+        cb, tb = fam(rb)
+        d = F.derive(F_of(cb, tb), r)
+        res3[(ra, rb)] = (float(d['d3']), float(d['d1']))
+    check('К3: равная цена — |C − T| < 0,01 и Брайер лучше POST-CV', abs(res3[(0.68, 0.68)][0]) < 0.01 and res3[(0.68, 0.68)][1] < 0,
+          f'C − T {res3[(0.68, 0.68)][0]:+.4f}, ΔБрайер {res3[(0.68, 0.68)][1]:+.4f}')
+    check('К3: обучение суровее (0,29 → 0,68) — занижение, C − T < −0,2', res3[(0.29, 0.68)][0] < -0.2, f'{res3[(0.29, 0.68)][0]:+.4f}')
+    check('К3: обучение мягче (0,85 → 0,40) — завышение, C − T > +0,2', res3[(0.85, 0.40)][0] > 0.2, f'{res3[(0.85, 0.40)][0]:+.4f}')
+
+    # К4
+    worst, sign_bad = 0.0, 0
+    for _ in range(20000):
+        n = int(g.integers(5, 200))
+        c = g.uniform(0, 1, n)
+        t = (g.uniform(0, 1, n) < g.uniform()).astype(float)
+        r = float(g.uniform())
+        Fx = F_of(c, t)
+        worst = max(worst, abs(float(F.brier_r(Fx, r)) - S.meas(t, r * c)['brier']))
+        dx = F.derive(Fx, r)
+        gap = float(dx['r*']) - (1 + r) / 2
+        if abs(gap) > 1e-9 and r < 1 and np.sign(float(dx['d1'])) != np.sign(gap):
+            sign_bad += 1
+    check('К4: тождество Брайера r·c — до 1e-12', worst <= 1e-12, f'наибольшее расхождение {worst:.1e}')
+    check('К4: знак d1 — знак r* − (1 + r)/2 (кромка середины)', sign_bad == 0, f'нарушений {sign_bad}')
+
+    # К5
+    K5 = dict(K0, r_T=0.7)
+    cl0, v0 = F.claims_env(st, idi, ood, K5)
+    ag0 = W.agree_per_task(st, idi, ood)[1]
+    st2 = copy.deepcopy(st)
+    perm = g.permutation(len(ood))
+    st2['corr'][:, ood] = st['corr'][:, ood][:, perm]
+    cl1, v1 = F.claims_env(st2, idi, ood, K5)
+    ag1 = W.agree_per_task(st2, idi, ood)[1]
+    same = all(np.array_equal(cl0[e], cl1[e]) for e in cl0) and np.array_equal(ag0, ag1)
+    rs0 = float(np.mean(cl0['POST-CV'] * v0['t']) / np.mean(cl0['POST-CV'] ** 2))
+    rs1 = float(np.mean(cl1['POST-CV'] * v1['t']) / np.mean(cl1['POST-CV'] ** 2))
+    check('К5: перестановка правды вне диапазона не меняет заявок (8 оценщиков и AGREE)', same, ', '.join(sorted(cl0)))
+    check('К5: перестановка правды меняет r* (ORACLE)', abs(rs0 - rs1) > 1e-6, f'r* {rs0:.4f} → {rs1:.4f}')
+
+    # К6
+    env6 = stub_env('T_X489_p3', 489, n=300, seed=5, lost_carry=True)
+    h0 = env6['heads'][0]
+    pr6 = env6['problems']
+    ok_id = all(r['correct'] for r, p in zip(h0['rows'], pr6) if p['range'] == 'ID')
+    bad_ood = not any(r['correct'] for r, p in zip(h0['rows'], pr6) if p['range'] == 'OOD')
+    check('К6: голова «a + b» верна на ID; с потерянным переносом в тысячи — неверна на всех задачах вне диапазона', ok_id and bad_ood)
+    with tempfile.TemporaryDirectory() as td:
+        def dump(rows_fix=None):
+            e = dict(env6['meta'], problems=pr6)
+            heads = []
+            for h in env6['heads']:
+                cols = {k: [r[k] for r in h['rows']] for k in ('answer', 'correct', 'logp', 'n_tok')}
+                heads.append(dict(model=h['model'], revision=h['revision'], cols={e['name']: cols}))
+            if rows_fix:
+                rows_fix(heads)
+            with open(os.path.join(td, 'answers.json'), 'w', encoding='utf-8') as fh:
+                json.dump(dict(envs=[e], heads=heads), fh)
+        dump()
+        d6, e6 = S.load_new(td)
+        check('К6: load_new принимает согласованную правду', len(e6) == 1 and len(e6['T_X489_p3']['heads']) == 7)
+
+        def flip(heads):
+            j = next(i for i, p in enumerate(pr6) if p['range'] == 'OOD')
+            heads[0]['cols']['T_X489_p3']['correct'][j] = True
+        dump(flip)
+        check('К6: load_new ловит «верно» при неверном ответе', raises(lambda: S.load_new(td), AssertionError))
+
+    # К7
+    c7 = np.full(1000, 0.8)
+    t_id, q_id = 0.85, 0.9
+    for d in (0.1, 0.3):
+        dc, th = F.doc_claims(c7, np.full(1000, q_id - d), np.full(800, t_id), np.full(800, q_id))
+        check(f'К7: уверенность и точность падают на {d} — DOC честна', abs(float(np.mean(dc)) - (t_id - d)) < 1e-12 and abs(th - (t_id - d)) < 1e-12,
+              f'C̄ DOC {np.mean(dc):.4f}, T вне {t_id - d:.4f}')
+    c7b = np.linspace(0.75, 0.95, 1000)                                            # C̄ = 0,85 = T_ID
+    dc, th = F.doc_claims(c7b, np.full(1000, q_id), np.full(800, t_id), np.full(800, q_id))
+    check('К7: уверенность не падает и C̄ = T_ID — DOC совпадает с POST-CV', np.allclose(dc, c7b, atol=1e-12, rtol=0))
+
+    # К8
+    c8x = np.linspace(0.501, 0.999, 400)
+    mins = {tau: float(F.feat_tau(c8x, tau).min()) for tau in (0.1, 1.0, 10.0, 1e6)}
+    check('К8: FEAT-tau при c > 0,5 не ниже 0,5', all(x >= 0.5 for x in mins.values()), ', '.join(f'τ {k:g}: {x:.6f}' for k, x in mins.items()))
+
+    # К9
+    pts = {f'e{i}': 0.01 for i in range(23)}
+    pts['out'] = -0.5
+    bts = {n: x + g.normal(0, 1e-4, 400) for n, x in pts.items()}
+    e9 = F.rule_entry(pts, bts, True)
+    check('К9: выброс меняет знак среднего — «не решено (без одного диапазона)»', e9['code'] == 0 and e9['verdict'] == A.UR and not e9['guard'],
+          f"среднее {e9['delta']:+.4f}, медиана {e9['median']:+.4f}, усечённое {e9['trimmed']:+.4f}")
+    check('К9: медиана и усечённое среднее — знака большинства', e9['median'] > 0 and e9['trimmed'] > 0)
+
+    # Правило и мощность
+    agree, tests = 0, 300
+    for _ in range(tests):
+        m = int(g.integers(3, 30))
+        x = g.normal(g.normal(0, 0.02), 0.05, m)
+        r = F.rule_f(x, 0.01, True)
+        _, inf = A.range_guard('подтверждено', {f'e{i}': float(v) for i, v in enumerate(x)}, {f'e{i}': f'e{i}' for i in range(m)})
+        agree += bool(r['guard'][0]) == bool(inf['holds'])
+    check('правило: предохранитель rule_f = range_guard', agree == tests, f'{agree} из {tests}')
+    ptsA = {f'e{i}': -0.05 + 0.001 * i for i in range(24)}
+    btsA = {n: x + g.normal(0, 0.002, 600) + 0.01 for n, x in ptsA.items()}       # повторы смещены: центр должен остаться в точке
+    eA = F.mean_entry(ptsA, btsA)
+    check('правило: центр интервала M4 — точка, а не среднее повторов', abs((eA['ci'][0] + eA['ci'][1]) / 2 - eA['delta']) < 1e-12
+          and abs(eA['boot_shift'] - 0.01) < 0.002, f"сдвиг повторов {eA['boot_shift']:+.4f}")
+    rb, ra = F.rule_entry(ptsA, btsA, True), F.rule_entry(ptsA, btsA, False)
+    check('правило: часть Б активна — «подтверждено»; не активна — «в среднем этих сред»', rb['code'] == 2 and ra['code'] == 1
+          and ra['verdict'].startswith('подтверждено в среднем этих сред'), f"{rb['verdict']} | {ra['verdict']}")
+    ptsR = {n: -x for n, x in ptsA.items()}
+    btsR = {n: -x for n, x in btsA.items()}
+    check('правило: обратная сторона — «опровергнуто»', F.rule_entry(ptsR, btsR, True)['code'] == -2)
+    for b_ in (True, False):
+        p4 = C4.power4(0.01, 0.02, 0.015, 24, b_, n=60000, seed=11)
+        pr = F.power_rule(0.01, 0.02, 0.015, 24, b_, side=+1, n=60000, seed=[1, 2], guard=False)
+        up = pr['+2'] if b_ else pr['+1']
+        dn = pr['-2'] if b_ else pr['-1']
+        check(f'мощность: rule_f без предохранителя = ocdiv4.power4 (часть Б {"есть" if b_ else "нет"})',
+              abs(up - p4['confirm']) < 0.01 and abs(dn - p4['refute']) < 0.01, f'{up:.4f}/{p4["confirm"]:.4f}, {dn:.4f}/{p4["refute"]:.4f}')
+    pw = {24: {'−SESOI': {'rule_f': {'tau': {'A': {'part_a': 0.81}, 'B': {'+2': 0.3}}, 'tau_hi': {'B': {'+2': 0.19}}}}}}
+    check('выбор m: мощность части А 0,81 — m = 24', F.choose_m(pw)[0] == 24)
+    pw[24]['−SESOI']['rule_f']['tau']['A']['part_a'] = 0.79
+    check('выбор m: мощность части А 0,79 — m = 40', F.choose_m(pw)[0] == 40)
+    check('активность Б: 0,3 при τ и 0,19 при τ_hi — не активна', F.part_b_active(pw, 24)[0] is False)
+    pw[24]['−SESOI']['rule_f']['tau_hi']['B']['+2'] = 0.21
+    check('активность Б: 0,3 и 0,21 — активна', F.part_b_active(pw, 24)[0] is True)
+    probs = {'+2': 0.1, '+1': 0.4, '0': 0.3, '-1': 0.15, '-2': 0.05}
+    pwe = {r: {24: {'архив': dict(mu=-0.01, rule_f=dict(tau=dict(A={'+1': 0.5, '-1': 0.2, '0': 0.3}, B=probs)))}} for r in F.RULES}
+    ex = F.expectations(pwe, 24, {'П1': True, 'П2': False, 'П4': True})
+    e1 = [e for e in ex if e['rule'] == 'П1' and e['outcome'] == 'подтверждено'][0]
+    check('ожидания: 0,95 · P; без части Б — только исходы «в среднем этих сред»', abs(e1['expect'] - 0.095) < 1e-12 and len(ex) == 10
+          and all('в среднем' in e['outcome'] for e in ex if e['rule'] == 'П2'), f'исходов {len(ex)}')
+
+    # Зёрна
+    s1, s2, s3 = F.seed_list('arch', 'T_X119_p3', 'boot'), F.seed_list('arch', 'T_X129_p3', 'boot'), F.seed_list('arch', 'T_X119_p3', 'cv')
+    x1, x1b = np.random.default_rng(s1).integers(0, 10 ** 9, 5), np.random.default_rng(F.seed_list('arch', 'T_X119_p3', 'boot')).integers(0, 10 ** 9, 5)
+    x2, x3 = np.random.default_rng(s2).integers(0, 10 ** 9, 5), np.random.default_rng(s3).integers(0, 10 ** 9, 5)
+    check('зёрна: поток воспроизводим; среды и потоки разведены', np.array_equal(x1, x1b) and not np.array_equal(x1, x2) and not np.array_equal(x1, x3)
+          and s1 == [F.SEED_F, F.D02._h64('arch:T_X119_p3:boot')])
+
+    # Замок §3: признак сдвига
+    check('§3: бит a + b ≥ граница совпадает с range и маской анализа', F.check_shift_bit(env, info['rid']) == len(ood))
+    env_bad = copy.deepcopy(env)
+    j = next(i for i, p in enumerate(env_bad['problems']) if p['range'] == 'OOD')
+    env_bad['problems'][j]['range'] = 'ID'
+    check('§3: range, не совпавший с битом из входа, — СТОП', raises(lambda: F.check_shift_bit(env_bad, info['rid'])))
+
+    # Замок: векторы POST-CV против post_stats; мутант ловится
+    gb = np.random.default_rng(9)
+    draw = (gb.choice(idi, len(idi)), gb.choice(ood, len(ood)))
+    ok_b = not raises(lambda: F.stats_env(st, draw[0], draw[1], fx, K0))
+    check('векторы POST-CV = post_stats на точке и на повторе бутстрепа', ok_b and not raises(lambda: F.stats_env(st, idi, ood, fx, K0)))
+    orig = F.post_cv_vec
+
+    def mutant(*a):
+        v_ = orig(*a)
+        v_['c'] = np.clip(v_['c'] + 1e-6, 0, 1)
+        return v_
+    F.post_cv_vec = mutant
+    caught = raises(lambda: F.stats_env(st, idi, ood, fx, K0))
+    F.post_cv_vec = orig
+    check('мутант «заявка POST-CV сдвинута на 1e-6» пойман', caught)
+    check('FEAT: множитель вне [0, 1] — СТОП', raises(lambda: F.feat(np.ones(3), 1.2)) and raises(lambda: F.feat(np.ones(3), -0.1)))
+    for e in ('DOC', 'RAW', 'FEAT-iso-L', 'FEAT-tau-L'):
+        check(f'{e}: заявки в [0, 1]', bool(np.all((cl0[e] >= 0) & (cl0[e] <= 1))))
+
+    # «Длина»: сверка с analysis.json
+    lens = {f'L_X{x}_p3': stub_env(f'L_X{x}_p3', x, n=400, seed=20 + i, fam='length', ood_mult=0.3) for i, x in enumerate((9, 99, 999, 9999, 99999))}
+    ref = dict(envs={}, parts_mean={})
+    Ts, Cs = [], []
+    for nm, e in lens.items():
+        seed = W.SEED_CV2 + W.off_of(e['meta'])
+        sti, infi = W.prepare_id(e, seed, sum(p['range'] == 'ID' for p in e['problems']))
+        nk = [infi['names'][k] for k in infi['keep']]
+        fxi = next((i for i, x in enumerate(nk) if x.split('@')[0] == V.FIXED_NEW), None)
+        r = V.stats_div(sti, infi['idi'], infi['ood'], fxi)
+        ref['envs'][nm] = dict(point={'T POST-CV': r['T POST-CV'], 'C POST-CV': r['C POST-CV']}, seeds=dict(cv=seed), valid=bool(infi['valid']),
+                               crowd=[x.split('@')[0] for x in nk])
+        Ts.append(r['T POST-CV'])
+        Cs.append(r['C POST-CV'])
+    ref['parts_mean'] = {'T POST-CV': float(np.mean(Ts)), 'C POST-CV': float(np.mean(Cs))}
+    rl = float(np.mean(Ts) / np.mean(Cs))
+    Lout, KL = F.train_length_core(lens, ref, B_L=4, workers=1, r_l_expected=rl)
+    check('«длина»: пересчёт сходится с эталоном; r_L, τ и пары для изотоники есть', abs(Lout['r_L'] - rl) <= 1e-12 and KL['tau'] > 0
+          and len(KL['iso_x']) == sum(v.get('n_ood', 0) for v in Lout['envs'].values()),
+          f"r_L {Lout['r_L']:.4f}, τ {Lout['tau']:.3g}, ст. откл. r_L по повторам {Lout['r_L_sensitivity']['sd']:.4f}")
+    ref_bad = copy.deepcopy(ref)
+    ref_bad['envs']['L_X99_p3']['point']['T POST-CV'] += 1e-8
+    check('«длина»: сдвиг эталона на 1e-8 — СТОП', raises(lambda: F.train_length_core(lens, ref_bad, r_l_expected=rl)))
+    ref_bad = copy.deepcopy(ref)
+    ref_bad['envs']['L_X9_p3']['seeds']['cv'] += 1
+    check('«длина»: чужое зерно частей — СТОП', raises(lambda: F.train_length_core(lens, ref_bad, r_l_expected=rl)))
+    check('«длина»: r_L в коде не тот — СТОП', raises(lambda: F.train_length_core(lens, ref, r_l_expected=rl + 1e-6)))
+    with open(os.path.join(F.ROOT, F.LEN_REF), encoding='utf-8') as fh:
+        pm = json.load(fh)['parts_mean']
+    check('R_L в коде = T/C parts_mean OCDIV-02 (analysis.json)', abs(F.R_L - pm['T POST-CV'] / pm['C POST-CV']) <= 1e-15, f'{F.R_L:.12f}')
+
+    # Разбор архива на заглушках целиком
+    arch = {f'T_X{x}_p3': stub_env(f'T_X{x}_p3', x, n=400, seed=100 + i, ood_mult=0.55 + 0.05 * (i % 4)) for i, x in enumerate((479, 489, 499, 509, 519, 529))}
+    phase_of = {n: 'test7' for n in arch}
+    out = F.archive_core(arch, phase_of, KL, B=12, workers=1, n_power=4000)
+    T_ = {n: out['envs'][n]['point']['T POST-CV'] for n in out['valid']}
+    C_ = {n: out['envs'][n]['point']['C POST-CV'] for n in out['valid']}
+    n0 = out['valid'][0]
+    loo0 = (sum(T_.values()) - T_[n0]) / (sum(C_.values()) - C_[n0])
+    check('архив на заглушках: r_T = ΣT/ΣC, r_T без одной среды верен', abs(out['r_T'] - sum(T_.values()) / sum(C_.values())) < 1e-15
+          and abs(out['r_T_loo'][n0] - loo0) < 1e-15 and not out['stop'], f"r_T {out['r_T']:.4f}, годных {len(out['valid'])}")
+    check('архив на заглушках: выбор m, активность Б, ожидания, кромки, время', out['m_choice']['m'] in F.M_CHOICES and set(out['part_b_active']) == set(F.RULES)
+          and len(out['expect']) >= 6 and out['edges']['n'] == len(out['valid']) and out['time']['sec_per_rep_mean'] > 0,
+          f"m {out['m_choice']['m']}, P_A {out['m_choice']['power_part_a_p1']:.3f}")
+    check('архив на заглушках: правила показаны с вердиктом-описанием', all(out['rules_descr'][r]['verdict'] in list(F.VERDICT.values()) + [A.UR]
+                                                                       for r in F.RULES))
+    orig_run = F.env_run
+
+    def run_mut(env_, set_name, K, B, workers, seed_cv=None):
+        K['r_L'] = K['r_L'] * 0.99
+        return orig_run(env_, set_name, K, B, workers, seed_cv)
+    F.env_run = run_mut
+    caught = raises(lambda: F.archive_core(dict(list(arch.items())[:3]), phase_of, dict(KL), B=0, workers=1))
+    F.env_run = orig_run
+    check('§6: мутант «r_L подстроен при разборе тысяч» пойман', caught)
+    c2 = F.compare_pilot2(dict(r_T=0.68))
+    check('сверка с пилотом 2 OCDIV-02: полоса [0,412 − 0,05; 0,861 + 0,05]', abs(c2['band'][0] - 0.362) < 0.001 and abs(c2['band'][1] - 0.911) < 0.001
+          and not c2['mismatch'], f"[{c2['band'][0]:.4f}; {c2['band'][1]:.4f}], общий {c2['pilot2_pooled']:.4f}")
+    # pilot_arch целиком: сборка и «длина» подменены заглушками — запись json, сводка, код выхода
+    orig_tl, orig_la = F.train_length, F.load_archive
+    F.train_length = lambda work, B_L, workers: (Lout, dict(KL))
+    F.load_archive = lambda work: (arch, phase_of, {'test7': dict(n_dirs=0, crowd_effective=list(V.CROWD), crowd_dropped={}, head_errors=[])})
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            dst = os.path.join(td, 'pilot_arch.json')
+            code = F.pilot_arch(dst, td, 8, 0, 1, n_power=3000)
+            with open(dst, encoding='utf-8') as fh:
+                js = json.load(fh)
+        ok = code == 0 and js['mode'] == 'pilot_arch' and js['archive']['m_choice']['m'] in F.M_CHOICES and 'compare_pilot2' in js \
+            and len(js['archive']['expect']) >= 6 and set(js['code']) and js['versions']['numpy']
+        check('pilot_arch на заглушках: json записан, ключи на месте, код 0', ok, f"код {code}, ожиданий {len(js['archive']['expect'])}")
+    finally:
+        F.train_length, F.load_archive = orig_tl, orig_la
+    print(f'провалов: {len(FAILS)} {FAILS}')
+    return 1 if FAILS else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
