@@ -17,7 +17,9 @@
   ловится); «длина» — сверка с analysis.json (сдвиг 1e-8 и чужое зерно — СТОП); константы FEAT-L при разборе «тысяч» не меняются
   (§6, мутант ловится); R_L в коде = parts_mean OCDIV-02; rule_f — интервал M4 с центром в точке, предохранитель = range_guard,
   мощность без предохранителя = ocdiv4.power4; выбор m, активность части Б, ожидания; зёрна; разбор архива на заглушках целиком.
-  Замок свежести X — во второй части (ocfeat_extract.py).
+  Целиком на заглушках: pilot_arch (сборка и «длина» подменены), режим test (константы PREREG подставлены временно), load_archive
+  и train_length (сборка и загрузка подменены; сырые ответы не читаются; эталоны analysis.json OCDIV-02 и pilot.json пилота 2 —
+  готовые разборы). Замок свежести X — во второй части (ocfeat_extract.py).
   python3 test_ocfeat.py        печатает ✓/✗ и «провалов: N»."""
 import copy
 import json
@@ -384,7 +386,7 @@ def main():
         F.train_length, F.load_archive = orig_tl, orig_la
     # Режим test на заглушках (константы PREREG подставлены временно): правила, описание, код выхода
     xs_t = tuple(range(579, 579 + 10 * 24, 10))
-    envs_t = {f'T_X{x}_p3': stub_env(f'T_X{x}_p3', x, n=300, seed=300 + i, ood_mult=0.6 + 0.02 * (i % 5)) for i, x in enumerate(xs_t)}
+    envs_t = {f'T_X{x}_p3': stub_env(f'T_X{x}_p3', x, n=500, seed=300 + i, ood_mult=0.6 + 0.02 * (i % 5)) for i, x in enumerate(xs_t)}
     heads_t = [dict(model=m, repo=spec.split('@')[0], revision=spec.split('@')[1], versions=[dict(V.PILOT_VERSIONS)]) for m, spec in V.CROWD.items()]
     saved = (F.R_T, F.M_TEST, F.PART_B_ACTIVE, F.TEST_X, F.train_length, S.load_new)
     check('режим test без констант PREREG не идёт', raises(lambda: F.test('x', 'y', 'z', 2, 1), AssertionError))
@@ -398,12 +400,50 @@ def main():
             with open(dst, encoding='utf-8') as fh:
                 jt = json.load(fh)
         okv = all(jt['rules'][r]['verdict'] in list(F.VERDICT.values()) + [A.UR, P.U] for r in F.RULES)
-        nob = all('+2' not in str(jt['rules'][r]['code']) for r in ('П1', 'П2')) and jt['rules']['П1']['code'] in (-1, 0, 1)
+        nob = all(jt['rules'][r]['code'] in (-1, 0, 1) for r in ('П1', 'П2'))       # без части Б наибольший код ±1
         check('режим test на заглушках: правила с вердиктом, без части Б — не выше «в среднем этих сред», П3 — описание', code == 0 and okv and nob
               and jt['method']['n_valid'] >= 20 and 'П3 (описательно, вес 0)' in jt['descr'] and set(jt['heterogeneity']) == set(F.RULES),
               ' | '.join(f"{r}: {jt['rules'][r]['verdict']}" for r in F.RULES))
     finally:
         F.R_T, F.M_TEST, F.PART_B_ACTIVE, F.TEST_X, F.train_length, S.load_new = saved
+    # load_archive: сборка и загрузка подменены (сырые ответы не читаются) — состав сред, толпа, время на задачу
+    saved = (F.X5.X4.merge_d4, S.load_new)
+    calls = []
+
+    def fake_load(mdir):
+        ph = 'test7' if mdir.endswith('test7') else 'pilot7'
+        names = [f'T_X{x}_p3' for x in F.ARCH_X[ph]]
+        envs_ = {n: dict(meta=dict(name=n), problems=[{}] * 1100, heads=[dict(model=m) for m in V.CROWD]) for n in names}
+        heads_ = [dict(model=m, repo=spec.split('@')[0], revision=spec.split('@')[1], versions=[dict(V.PILOT_VERSIONS)],
+                       seconds_env={n: 550.0 + 10 * i for i, n in enumerate(names)}) for m, spec in V.CROWD.items()]
+        return dict(heads=heads_, head_errors=[]), envs_
+    F.X5.X4.merge_d4 = lambda out, ph, fam, dirs: calls.append((ph, fam, len(dirs)))
+    S.load_new = fake_load
+    try:
+        envs_a, ph_a, info_a = F.load_archive('/нет')
+        ok = len(envs_a) == 34 and calls == [('test7', 'thousands', 168), ('pilot7', 'thousands', 70)] \
+            and abs(info_a['test7']['sec_per_task_max'] - (550 + 230) / 1100) < 1e-12 and len(info_a['pilot7']['crowd_effective']) == 7
+        check('load_archive: 34 среды, сборка test7 и пилота 3 по 7 голов, время на задачу', ok, f"вызовы {calls}")
+    finally:
+        F.X5.X4.merge_d4, S.load_new = saved
+    # train_length: сборка и загрузка подменены, эталон — заглушка; путь доходит до сверки r_L с константой кода (R_L) — СТОП
+    saved = (W.merge, S.load_new, F.LEN_REF)
+    heads_l = [dict(model=m, repo=spec.split('@')[0], revision=spec.split('@')[1], versions=[dict(V.PILOT_VERSIONS)]) for m, spec in V.CROWD.items()]
+    with tempfile.TemporaryDirectory() as td:
+        refp = os.path.join(td, 'ref.json')
+        with open(refp, 'w', encoding='utf-8') as fh:
+            json.dump(dict(ref, crowd_effective=list(V.CROWD)), fh)
+        W.merge = lambda out, ph, fam, dirs: None
+        S.load_new = lambda mdir: (dict(heads=heads_l, head_errors=[]), lens)
+        F.LEN_REF = refp
+        msg = ''
+        try:
+            F.train_length(td, 0, 1)
+        except F.Stop as e:
+            msg = str(e)
+        finally:
+            W.merge, S.load_new, F.LEN_REF = saved
+    check('train_length: путь до сверки r_L с константой кода; чужое r_L — СТОП', 'r_L пересчитан' in msg, msg[:90])
     print(f'провалов: {len(FAILS)} {FAILS}')
     return 1 if FAILS else 0
 

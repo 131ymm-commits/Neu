@@ -616,7 +616,12 @@ def load_archive(work):
         for n, env in e.items():
             envs[n] = dict(env, heads=[h for h in env['heads'] if h['model'] in names_c])
             phase_of[n] = phase
-        info[phase] = dict(n_dirs=len(dirs), crowd_effective=names_c, crowd_dropped=dropped, head_errors=d.get('head_errors', []))
+        spt = {h['model']: {en: (sec / len(e[en]['problems']) if sec else None) for en, sec in (h.get('seconds_env') or {}).items() if en in e}
+               for h in d['heads']}                         # время извлечения на задачу (поле времени — белый список raw_status)
+        allv = [x for v in spt.values() for x in v.values() if x]
+        info[phase] = dict(n_dirs=len(dirs), crowd_effective=names_c, crowd_dropped=dropped, head_errors=d.get('head_errors', []),
+                           sec_per_task=spt, sec_per_task_max=(max(allv) if allv else None),
+                           job_seconds_max_1100=(1100 * max(allv) if allv else None))
     return envs, phase_of, info
 
 
@@ -759,6 +764,9 @@ def summary_lines(out):
         yield f"кромки: r* ниже (1 + r_L)/2 = {ed['edge_L']:.4f} — {ed['n_below_edge_L']} из {ed['n']}; ниже (1 + r_T)/2 = {ed['edge_T']:.4f} — {ed['n_below_edge_T']} из {ed['n']}"
     if Ar.get('time'):
         yield f"время повтора: {Ar['time']['sec_per_rep_mean']:.4f} с (наибольшее {Ar['time']['sec_per_rep_max']:.4f}); оценка анализа теста: {Ar['time']['test_estimate_s']}"
+    for ph, mi in Ar.get('merge', {}).items():
+        if mi.get('sec_per_task_max'):
+            yield f"извлечение {ph}: наибольшее время на задачу {mi['sec_per_task_max']:.3f} с — задание в 1100 задач до {mi['job_seconds_max_1100'] / 60:.0f} мин"
     c2 = out.get('compare_pilot2')
     if c2:
         yield f"сверка с пилотом 2 OCDIV-02: полоса [{c2['band'][0]:.3f}; {c2['band'][1]:.3f}], r_T архива {c2['r_T_archive']:.4f}" + \
