@@ -22,6 +22,8 @@ FILES = [f'{E}/{x}' for x in ('ocshuf.py', 'test_ocshuf.py', 'prereg_numbers_ocs
     'gha_out/ocshuf_pilot3/prereg_numbers.log', 'gha_out/ocshuf_pilot3/steps.txt',
     'gha_par/ocshuf_pilot4.sh', 'gha_out/ocshuf_pilot4/pilot.json', 'gha_out/ocshuf_pilot4/numbers.json',
     'gha_out/ocshuf_pilot4/prereg_numbers.log', 'gha_out/ocshuf_pilot4/dry_summary.txt', 'gha_out/ocshuf_pilot4/steps.txt',
+    'gha_par/ocshuf_numbers5.sh', 'gha_out/ocshuf_numbers5/numbers.json', 'gha_out/ocshuf_numbers5/prereg_numbers.log',
+    'gha_out/ocshuf_numbers5/steps.txt',
     'experiments/2026-11-14_OCCOR-01/analyze_occor.py', 'experiments/2026-11-14_OCCOR-01/analyze_occor_test.py',
     'experiments/2026-11-14_OCGEO-01/analyze_ocgeo.py', 'experiments/2026-11-14_OCGEO-01/analyze_ocgeo_test.py',
     'experiments/2026-11-14_OCCOR-01/pilot/out/answers.json', 'experiments/2026-11-14_OCCOR-01/run/out/answers.json',
