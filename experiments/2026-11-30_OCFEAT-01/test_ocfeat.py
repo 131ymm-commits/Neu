@@ -341,6 +341,15 @@ def main():
     with open(os.path.join(F.ROOT, F.LEN_REF), encoding='utf-8') as fh:
         pm = json.load(fh)['parts_mean']
     check('R_L в коде = T/C parts_mean OCDIV-02 (analysis.json)', abs(F.R_L - pm['T POST-CV'] / pm['C POST-CV']) <= 1e-15, f'{F.R_L:.12f}')
+    # Константы теста = вывод разбора архива (gha_out/ocfeat_pilot_arch/pilot_arch.json); X теста — первые M_TEST свежих X
+    import ocfeat_extract as XF
+    with open(os.path.join(F.ROOT, 'gha_out/ocfeat_pilot_arch/pilot_arch.json'), encoding='utf-8') as fh:
+        pa = json.load(fh)
+    Ar = pa['archive']
+    okc = (F.R_T == Ar['r_T'] and F.M_TEST == Ar['m_choice']['m'] and F.PART_B_ACTIVE == Ar['part_b_active'] and F.TEST_X == XF.test_x(F.M_TEST)
+           and len(F.TEST_X) == F.M_TEST and pa['length']['r_L'] == F.R_L and not Ar['stop'] and len(Ar['valid']) == 34)
+    check('константы теста = pilot_arch.json (r_T, m, активность Б), X теста = первые m свежих X, r_L тот же', okc,
+          f"r_T {Ar['r_T']}, m {Ar['m_choice']['m']}, Б {Ar['part_b_active']}")
 
     # Разбор архива на заглушках целиком
     arch = {f'T_X{x}_p3': stub_env(f'T_X{x}_p3', x, n=400, seed=100 + i, ood_mult=0.55 + 0.05 * (i % 4)) for i, x in enumerate((479, 489, 499, 509, 519, 529))}
@@ -389,6 +398,7 @@ def main():
     envs_t = {f'T_X{x}_p3': stub_env(f'T_X{x}_p3', x, n=500, seed=300 + i, ood_mult=0.6 + 0.02 * (i % 5)) for i, x in enumerate(xs_t)}
     heads_t = [dict(model=m, repo=spec.split('@')[0], revision=spec.split('@')[1], versions=[dict(V.PILOT_VERSIONS)], cols={}) for m, spec in V.CROWD.items()]
     saved = (F.R_T, F.M_TEST, F.PART_B_ACTIVE, F.TEST_X, F.train_length, S.load_new)
+    F.R_T = None
     check('режим test без констант PREREG не идёт', raises(lambda: F.test('x', 'y', 'z', 2, 1), AssertionError))
     F.R_T, F.M_TEST, F.PART_B_ACTIVE, F.TEST_X = 0.68, 24, {'П1': False, 'П2': False, 'П4': True}, xs_t
     F.train_length = lambda work, B_L, workers: (Lout, dict(KL))

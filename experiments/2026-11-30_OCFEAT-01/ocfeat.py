@@ -86,11 +86,12 @@ TAU_BOUNDS = (0.05, 1000.0)          # FEAT-tau-L: поиск τ по ln τ на
 # (около 12 %, 1/√(2·33)); счёт — около 8 мин на 4 ядрах по замеру одного повтора на заглушке 1100 задач (0,029 с)
 B_PILOT, B_LEN, B_TEST = 2000, 1000, 10_000
 REL_BINS = 10                        # таблица надёжности POST-CV вне диапазона (DESIGN §6)
-# ───── константы теста: пишутся в PREREG по выводу задания ocfeat_pilot_arch; до регистрации None — анализ теста не идёт
-R_T = None                           # ΣT/ΣC у POST-CV вне диапазона по 34 средам архива (Р5)
-M_TEST = None                        # 24 или 40 (Р3)
-PART_B_ACTIVE = None                 # {'П1': bool, 'П2': bool, 'П4': bool} — правило активности части Б
-TEST_X = None                        # X свежих сред теста (часть 2; замок свежести — ocfeat_extract.py)
+# ───── константы теста — по выводу задания ocfeat_pilot_arch: gha_out/ocfeat_pilot_arch/pilot_arch.json (ключи archive.r_T,
+# archive.m_choice.m, archive.part_b_active; задание — коммит 460bd949, GITHUB_RUN_ID 46584628317). Сверку с json делает test_ocfeat.py.
+R_T = 0.6306689371616935             # ΣT/ΣC у POST-CV вне диапазона по 34 средам архива (Р5): 15,2224 / 24,1370
+M_TEST = 40                          # Р3: мощность части А у П1 при SESOI и m = 24 — 0,385 < 0,8
+PART_B_ACTIVE = {'П1': False, 'П2': False, 'П4': False}   # правило активности: P(А и Б) при −SESOI — 0,010; 0,010; 0,039 < 0,2
+TEST_X = tuple(range(479, 870, 10))  # первые 40 свежих X от 479 с шагом 10 (до 999 не доходит) = ocfeat_extract.test_x(40)
 
 
 class Stop(RuntimeError):

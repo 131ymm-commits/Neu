@@ -160,8 +160,15 @@ def main():
         # замок № 205
         ok_real, info_real = MJ.check(os.path.join(HERE, 'jobs'))
         check('замок № 205: шаблоны jobs/ совпадают с генератором', ok_real, str(info_real))
-        jd = os.path.join(td, 'jobs')
-        shutil.copytree(os.path.join(HERE, 'jobs'), jd)
+        n_t = len(glob.glob(os.path.join(HERE, 'jobs', 'ocfeat_test_*.sh')))
+        n_r = len(glob.glob(os.path.join(HERE, 'jobs', 'ocfeat_rep_*.sh')))
+        import ocfeat as FO
+        check('jobs/: при m теста — 7·m заданий извлечения, 3 повтора, задание анализа', info_real['m'] == FO.M_TEST and n_t == 7 * info_real['m']
+              and n_r == 3 and os.path.exists(os.path.join(HERE, 'jobs', 'ocfeat_sum_test.sh')), f"m {info_real['m']}: извлечения {n_t}, повторов {n_r}")
+        jd = os.path.join(td, 'jobs')                      # чистый каталог: шаблон сухого прогона и задание части 1, затем m = 24
+        os.makedirs(jd)
+        for nm_ in ('ocfeat_dry.sh',) + MJ.HAND_MADE:
+            shutil.copy(os.path.join(HERE, 'jobs', nm_), jd)
         MJ.gen_test(jd, 24)
         ok24, info24 = MJ.check(jd)
         p = os.path.join(jd, 'ocfeat_dry.sh')
