@@ -6,8 +6,8 @@
 Режимы:
   register FROZEN PROBE2 OUT_JSON  — по замороженным файлам разведки (коммит 07923673): сверка модели с predictions.json, базовые
                                       линии, заявленные закономерности, их проверяемость и мощность. Сеть не трогает.
-  collect TODAY OUT_DIR            — счёта окна [TODAY − 7, TODAY) теми же функциями explore.py и повтор окна подгонки (дрейф).
-                                      Не раньше TODAY + 6 ч.
+  collect TODAY OUT_DIR            — счёта окна [TODAY − 7, TODAY) теми же функциями explore.py и повтор окна подгонки поиска GitHub
+                                      (дрейф). Не раньше TODAY + 48 ч (каталогу USGS — как у U; независимая проверка, п. 9).
   score REG_JSON ACT_DIR FROZEN PROBE2 OUT_JSON — оценка: покрытие интервалов, закономерности, базовые линии, дрейф.
   usgs30 TODAY OUT_JSON            — b-значение M ≥ 4,5 за 30 суток до TODAY (закономерность U). Не раньше TODAY + 48 ч.
   score_u REG_JSON USGS30_JSON OUT_JSON — оценка закономерности U.
@@ -29,8 +29,12 @@ import explore as EX  # noqa: E402
 
 WINDOW = tuple(dt.date(2026, 12, 3) + dt.timedelta(days=k) for k in range(7))   # чт 03.12 … ср 09.12: каждый день недели по разу
 LAST_FIT = dt.date(2026, 12, 1)       # последние полные сутки подгонки разведки
-REF_DAYS = 28                         # тренд: окно сравнения — последние 28 суток подгонки (каждый день недели по 4 раза)
-Z_T = 1.6448536269514722              # тренд: сдвиг в заявленную сторону больше 1,645 ст. ош. разности (одна сторона, 0,05)
+Z_T = 1.6448536269514722              # тренд: сдвиг от уровня 01.12 в заявленную сторону больше 1,645 ст. ош. (одна сторона, 0,05)
+RHO_MAX = 0.95                        # автокорреляция остатков подгонки (шаг 1 сутки) — в [0; 0,95]
+COLLECT_AFTER_H = 48                  # сбор окна — не раньше TODAY + 48 ч
+HOLIDAY = (dt.date(2026, 11, 26), dt.date(2026, 11, 27))   # четвёртый четверг ноября 2026 и пятница после него (вычислено)
+SEED_REF = 20261203                   # зерно миров опоры главной меры (refsim)
+REF_Q = 0.95                          # правило главной меры: доля провалов выше 95-го процентиля миров «все верны» — поиск обманулся
 Z95 = 1.959963984540054
 T_CLAIM = 2.0                         # тренд заявлен, если |b| / ст. ош. МНК ≥ 2 на подгонке
 P_PERM_MAX = 0.01                     # недельный цикл заявлен, если p перестановок разведки ≤ 0,01
@@ -77,7 +81,8 @@ def frozen_series(frozen, probe2):
 
 
 def fit_info(rows):
-    """Подгонка explore.fit на последних FIT_DAYS сутках; плюс ст. ош. МНК наклона (в explore её нет)."""
+    """Подгонка explore.fit на последних FIT_DAYS сутках. Сверх explore: ст. ош. МНК наклона; автокорреляция остатков ρ (шаг 1 сутки) и
+    множитель κ = √((1 + ρ)/(1 − ρ)), ρ в [0; RHO_MAX]; уровень последних суток L (среднее по дням недели) и его доля дисперсии v_last."""
     rows = rows[-EX.FIT_DAYS:]
     dates = [dt.date.fromisoformat(d) for d, _ in rows]
     if any((b - a).days != 1 for a, b in zip(dates, dates[1:])):
@@ -87,9 +92,15 @@ def fit_info(rows):
     beta, res, _ = EX.fit(y, dows)
     n = len(y)
     X = EX.design(n, dows)
-    s2 = float(np.sum(res ** 2)) / (n - 8)
-    cov = s2 * np.linalg.inv(X.T @ X)
-    return dict(dates=dates, y=y, beta=[float(b) for b in beta], n=n, sigma=math.sqrt(s2), se_b=math.sqrt(float(cov[1, 1])))
+    rss = float(np.sum(res ** 2))
+    s2 = rss / (n - 8)
+    xtxi = np.linalg.inv(X.T @ X)
+    rho = float(np.sum(res[1:] * res[:-1]) / rss) if rss > 0 else 0.0
+    rc = min(max(rho, 0.0), RHO_MAX)
+    xl = np.array([1.0, (n - 1) / 7.0] + [1.0 / 7.0] * 6)          # последние сутки подгонки; дни недели — поровну, как в окне
+    return dict(dates=dates, y=y, dows=dows, beta=[float(b) for b in beta], res=[float(r) for r in res], n=n, sigma=math.sqrt(s2),
+                se_b=math.sqrt(s2 * float(xtxi[1, 1])), rho=rho, rho_used=rc, kappa=math.sqrt((1.0 + rc) / (1.0 - rc)),
+                L_last=float(xl @ beta), v_last=float(xl @ xtxi @ xl))
 
 
 def weekday_profile(beta, days):
@@ -116,28 +127,62 @@ def baselines(fi, days):
 
 
 def trend_pattern(fi, days):
-    """Закономерность T: знак недельного тренда. Проверка в окне — средний log(y + 1) окна против последних REF_DAYS суток подгонки."""
-    b, se_b, sig = fi['beta'][1], fi['se_b'], fi['sigma']
-    t_ref = [(d - fi['dates'][0]).days for d in fi['dates'][-REF_DAYS:]]
+    """Закономерность T: рост (спад) продолжается после последних суток подгонки. Ноль — «рост встал 01.12»: уровень окна равен
+    подогнанному уровню 01.12 (L_last). Статистика — средний log(y + 1) окна минус L_last; при продолжении ожидается b·Δ, Δ — недели от
+    01.12 до середины окна. Ст. ош. — σ·√(1/7 + v_last), умноженная на κ (автокорреляция остатков; κ — предел больших выборок, для 7 суток
+    он больше точного — мощность занижена, вывод по формуле). Заявка — как у разведки: |b| / ст. ош. МНК ≥ 2 (без κ: это правило поиска)."""
+    b, se_b, sig, kap = fi['beta'][1], fi['se_b'], fi['sigma'], fi['kappa']
+    t_last = (fi['dates'][-1] - fi['dates'][0]).days
     t_win = [(d - fi['dates'][0]).days for d in days]
-    delta_w = (mean(t_win) - mean(t_ref)) / 7.0
-    se_diff = sig * math.sqrt(1.0 / len(days) + 1.0 / REF_DAYS)
+    delta_w = (mean(t_win) - t_last) / 7.0
+    se_iid = sig * math.sqrt(1.0 / len(days) + fi['v_last'])
+    se_diff = kap * se_iid
     shift = b * delta_w
     claimed = abs(b) / se_b >= T_CLAIM if se_b > 0 else False
     power = phi(abs(shift) / se_diff - Z_T) if se_diff > 0 else 1.0
-    return dict(b_week=b, se_b=se_b, t_b=(b / se_b if se_b > 0 else None), delta_weeks=delta_w, expected_shift=shift, se_diff=se_diff,
-                direction=(1 if b > 0 else -1), claimed=claimed, power=power, false_pass_if_null=1.0 - phi(Z_T),
-                testable=bool(claimed and power >= POWER_MIN), ref=[fi['dates'][-REF_DAYS].isoformat(), fi['dates'][-1].isoformat()])
+    return dict(b_week=b, se_b=se_b, t_b=(b / se_b if se_b > 0 else None), t_b_kappa=(b / (kap * se_b) if se_b > 0 else None), rho=fi['rho'],
+                kappa=kap, L_last=fi['L_last'], v_last=fi['v_last'], delta_weeks=delta_w, expected_shift=shift, se_diff_iid=se_iid,
+                se_diff=se_diff, direction=(1 if b > 0 else -1), claimed=claimed, power=power,
+                power_iid=(phi(abs(shift) / se_iid - Z_T) if se_iid > 0 else 1.0), false_pass_if_null=1.0 - phi(Z_T),
+                testable=bool(claimed and power >= POWER_MIN), null=f'рост встал {fi["dates"][-1].isoformat()}')
 
 
 def weekly_pattern(fi, p_perm, days):
-    """Закономерность W: профиль дней недели. Проверка в окне — вычитание профиля уменьшает разброс окна вокруг его среднего и тренда."""
+    """Закономерность W: профиль дней недели. Проверка в окне — вычитание профиля уменьшает разброс окна вокруг его среднего и тренда.
+    Мощность при шуме AR(1) с ρ остатков подгонки: w·e ~ N(0, σ²·wᵀRw), R_ij = ρ^|i − j| → k = SS(w) / (2σ·√(wᵀRw)); при ρ = 0
+    k = √SS(w) / (2σ). Ложный проход при нуле (профиля нет) — 1 − Φ(k)."""
     w = weekday_profile(fi['beta'], days)
     ss = sum(x * x for x in w)
-    k = math.sqrt(ss) / (2.0 * fi['sigma']) if fi['sigma'] > 0 else float('inf')
+    rc = fi['rho_used']
+    t = [(d - days[0]).days for d in days]
+    wrw = sum(w[i] * w[j] * rc ** abs(t[i] - t[j]) for i in range(len(w)) for j in range(len(w)))
+    k_iid = math.sqrt(ss) / (2.0 * fi['sigma']) if fi['sigma'] > 0 else float('inf')
+    k = ss / (2.0 * fi['sigma'] * math.sqrt(wrw)) if fi['sigma'] > 0 and wrw > 0 else float('inf')
     claimed = p_perm <= P_PERM_MAX and fi['sigma'] > 0             # ряд без разброса (одни нули) — вырожден, закономерности нет
-    return dict(profile={d.isoformat(): x for d, x in zip(days, w)}, ss_profile=ss, k=k, power=phi(k), false_pass_if_null=1.0 - phi(k),
-                p_perm=p_perm, claimed=claimed, testable=bool(claimed and phi(k) >= POWER_MIN))
+    return dict(profile={d.isoformat(): x for d, x in zip(days, w)}, ss_profile=ss, wRw=wrw, rho=fi['rho'], k=k, k_iid=k_iid, power=phi(k),
+                power_iid=phi(k_iid), false_pass_if_null=1.0 - phi(k), p_perm=p_perm, claimed=claimed, testable=bool(claimed and phi(k) >= POWER_MIN))
+
+
+def holiday_diag(fi, days):
+    """Праздник в подгонке (описательно): остатки 26.11 и 27.11 и сдвиг среднего прогноза log по окну, если эти сутки исключить."""
+    resid = dict(zip([d.isoformat() for d in fi['dates']], fi['res']))
+    keep = [i for i, d in enumerate(fi['dates']) if d not in HOLIDAY]
+    X = EX.design(fi['n'], fi['dows'])
+    ly = np.log(np.asarray(fi['y'], float) + 1.0)
+    b2, *_ = np.linalg.lstsq(X[keep], ly[keep], rcond=None)
+
+    def win_mean(beta):
+        v = []
+        for d in days:
+            x = np.zeros(8)
+            x[0], x[1] = 1.0, (d - fi['dates'][0]).days / 7.0
+            if d.weekday() > 0:
+                x[1 + d.weekday()] = 1.0
+            v.append(float(x @ np.asarray(beta)))
+        return mean(v)
+    sh = win_mean(b2) - win_mean(fi['beta'])
+    return dict(resid={h.isoformat(): resid.get(h.isoformat()) for h in HOLIDAY}, window_log_shift_without_holiday=sh,
+                shift_over_sigma=(sh / fi['sigma'] if fi['sigma'] > 0 else None))
 
 
 def osm_fit(bands):
@@ -176,21 +221,129 @@ def usgs_patterns(u):
                        testable=bool(claimed and power >= POWER_MIN)))
 
 
-def register(frozen, probe2, out_json):
+def wilson(k, n, z=Z95):
+    """Интервал Уилсона для доли k/n (95 %). Закономерности зависимы (общий источник и снимок): при положительной зависимости
+    дисперсия доли больше биномиальной, и интервал узок (вывод по формуле дисперсии суммы)."""
+    if not n:
+        return [None, None]
+    p = k / n
+    den = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / den
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return [c - h, c + h]
+
+
+def kind_summary(patterns, scored=False):
+    """Сводка по видам закономерностей окна (T и W — раздельно, CLAUDE.md «разные задачи в один тест не сливать») и по окну в целом.
+    U (окно 30 суток) и O — отдельно, в долю окна не входят."""
+    out = {}
+    for kind in ('T', 'W', 'окно (T + W)'):
+        ps = [p for p in patterns if (p['kind'] in ('T', 'W') if kind.startswith('окно') else p['kind'] == kind)]
+        tst = [p for p in ps if p['testable']]
+        e = dict(claimed=sum(p['claimed'] for p in ps), testable=len(tst),
+                 expected_fail_share_if_all_true=(mean([1 - p['power'] for p in tst]) if tst else None),
+                 expected_pass_share_if_all_null=(mean([p['false_pass_if_null'] for p in tst]) if tst else None))
+        if scored:
+            sc = [p for p in tst if p.get('holds') is not None]
+            fl = [p['id'] for p in sc if not p['holds']]
+            e.update(scored=len(sc), failed=len(fl), failed_ids=fl, fail_share=(len(fl) / len(sc) if sc else None), wilson95=wilson(len(fl), len(sc)),
+                     not_scored=[p['id'] for p in tst if p.get('holds') is None],
+                     expected_fail_share_if_all_true_scored=(mean([1 - p['power'] for p in sc]) if sc else None))
+        out[kind] = e
+    return out
+
+
+def sim_series(fi, beta, rng, extra=8):
+    """Выдуманный ряд по подгонке разведки: log(y + 1) = Xβ + e, e — AR(1) с ρ остатков (в [0; RHO_MAX]) и предельной ст. откл. σ;
+    счёт — целое ≥ 0. Даты — подгонка и ещё extra суток (окно — индексы n + 1 … n + 7)."""
+    n = fi['n']
+    d0 = fi['dates'][0]
+    dates = [d0 + dt.timedelta(days=k) for k in range(n + extra)]
+    X = EX.design(len(dates), [d.weekday() for d in dates])
+    rho, sig = fi['rho_used'], fi['sigma']
+    e = np.empty(len(dates))
+    e[0] = rng.normal(0, sig)
+    for k in range(1, len(dates)):
+        e[k] = rho * e[k - 1] + math.sqrt(1 - rho * rho) * rng.normal(0, sig)
+    y = np.maximum(0, np.round(np.exp(X @ np.asarray(beta) + e) - 1))
+    return dates, y
+
+
+def run_pipeline(dates, y, n):
+    """Тот же конвейер, что у разведки и регистрации: подгонка и перестановки explore.daily_model, заявка и мощность T и W, проверка в окне."""
+    rows = [(d.isoformat(), float(v)) for d, v in zip(dates[:n], y[:n])]
+    m = EX.daily_model([d for d, _ in rows], [v for _, v in rows])
+    fi = fit_info(rows)
+    tp, wp = trend_pattern(fi, WINDOW), weekly_pattern(fi, m['p_perm_weekday'], WINDOW)
+    act = {d.isoformat(): float(v) for d, v in zip(dates[n:], y[n:]) if d in WINDOW}
+    out = {}
+    for kind, pat in (('T', tp), ('W', wp)):
+        h = None
+        if pat['testable']:
+            h = (trend_score(tp, act) if kind == 'T' else weekly_score(wp, tp['b_week'], act))['holds']
+        out[kind] = dict(claimed=pat['claimed'], testable=pat['testable'], holds=h, power=pat['power'])
+    return out
+
+
+def refsim(fits, n_worlds=200, seed=SEED_REF):
+    """Опора главной меры (независимая проверка, п. 2): миры, где все закономерности разведки верны (β — подгонка разведки, шум AR(1)
+    с её σ и ρ), и нулевые миры (тренд и дни недели нулевые). В каждом мире — весь конвейер: заявка → проверяемость → проверка в окне.
+    Доля проваленных среди проверяемых закономерностей окна — распределение по мирам; доля прошедших в нулевых мирах."""
+    rng = np.random.default_rng(seed)
+    res = dict(n_worlds=n_worlds, seed=seed, true=dict(shares=[], n_testable=[], by_series={}), null=dict(claimed=0, testable=0, passed=0, by_kind={}))
+    for name in fits:
+        res['true']['by_series'][name] = {k: dict(testable=0, failed=0) for k in ('T', 'W')}
+    for kind in ('T', 'W'):
+        res['null']['by_kind'][kind] = dict(claimed=0, testable=0, passed=0)
+    for _ in range(n_worlds):
+        nt = nf = 0
+        for name, fi in fits.items():
+            dates, y = sim_series(fi, fi['beta'], rng)
+            r = run_pipeline(dates, y, fi['n'])
+            for kind in ('T', 'W'):
+                if r[kind]['testable']:
+                    nt += 1
+                    nf += not r[kind]['holds']
+                    res['true']['by_series'][name][kind]['testable'] += 1
+                    res['true']['by_series'][name][kind]['failed'] += not r[kind]['holds']
+            b0 = [fi['beta'][0], 0.0] + [0.0] * 6
+            dates, y = sim_series(fi, b0, rng)
+            r = run_pipeline(dates, y, fi['n'])
+            for kind in ('T', 'W'):
+                z = res['null']['by_kind'][kind]
+                z['claimed'] += r[kind]['claimed']
+                z['testable'] += r[kind]['testable']
+                z['passed'] += bool(r[kind]['testable'] and r[kind]['holds'])
+        res['true']['n_testable'].append(nt)
+        if nt:
+            res['true']['shares'].append(nf / nt)
+    sh = np.array(res['true']['shares'])
+    res['true'].update(mean_fail_share=(float(sh.mean()) if len(sh) else None),
+                       q50=(float(np.quantile(sh, 0.5)) if len(sh) else None), q95=(float(np.quantile(sh, 0.95)) if len(sh) else None),
+                       mean_testable=float(np.mean(res['true']['n_testable'])))
+    for kind in ('T', 'W'):
+        z = res['null']['by_kind'][kind]
+        z['pass_share_among_testable'] = (z['passed'] / z['testable'] if z['testable'] else None)
+    return res
+
+
+def register(frozen, probe2, out_json, n_worlds=200):
     pred = load(os.path.join(frozen, 'predictions.json'))
     series = frozen_series(frozen, probe2)
-    reg = dict(window=[d.isoformat() for d in WINDOW], last_fit=LAST_FIT.isoformat(), ref_days=REF_DAYS, z_trend=Z_T, t_claim=T_CLAIM,
-               p_perm_max=P_PERM_MAX, power_min=POWER_MIN, series={}, patterns=[])
+    reg = dict(window=[d.isoformat() for d in WINDOW], last_fit=LAST_FIT.isoformat(), z_trend=Z_T, t_claim=T_CLAIM, rho_max=RHO_MAX,
+               p_perm_max=P_PERM_MAX, power_min=POWER_MIN, collect_after_h=COLLECT_AFTER_H, series={}, patterns=[])
+    fits = {}
     for name, m in pred['series'].items():
         rows = series[name]
         same = json.loads(json.dumps(EX.daily_model([d for d, _ in rows], [y for _, y in rows]))) == m
         fi = fit_info(rows)
+        fits[name] = fi
         if fi['dates'][-1] != LAST_FIT:
             raise ValueError(f'{name}: последние сутки подгонки {fi["dates"][-1]}, а не {LAST_FIT}')
         fc = {r['date']: r for r in m['forecast']}
         tp, wp = trend_pattern(fi, WINDOW), weekly_pattern(fi, m['p_perm_weekday'], WINDOW)
-        reg['series'][name] = dict(model_reproduced=same, n_fit=fi['n'], sigma=fi['sigma'], forecast={d.isoformat(): fc[d.isoformat()] for d in WINDOW},
-                                   baselines=baselines(fi, WINDOW), trend=tp, weekly=wp)
+        reg['series'][name] = dict(model_reproduced=same, n_fit=fi['n'], sigma=fi['sigma'], rho=fi['rho'], forecast={d.isoformat(): fc[d.isoformat()] for d in WINDOW},
+                                   baselines=baselines(fi, WINDOW), trend=tp, weekly=wp, holiday=holiday_diag(fi, WINDOW))
         reg['patterns'].append(dict(id=f'T:{name}', kind='T', series=name, claimed=tp['claimed'], testable=tp['testable'], power=tp['power'],
                                     false_pass_if_null=tp['false_pass_if_null'], direction=tp['direction']))
         reg['patterns'].append(dict(id=f'W:{name}', kind='W', series=name, claimed=wp['claimed'], testable=wp['testable'], power=wp['power'],
@@ -203,19 +356,37 @@ def register(frozen, probe2, out_json):
     reg['usgs'] = up
     reg['patterns'].append(dict(id='U:usgs_b_gt_1', kind='U', series='usgs', claimed=up['b']['claimed'], testable=up['b']['testable'],
                                 power=up['b']['power'], false_pass_if_null=up['b']['false_pass_if_null'], direction=1))
-    tst = [p for p in reg['patterns'] if p['testable']]
-    reg['summary'] = dict(claimed=sum(p['claimed'] for p in reg['patterns']), testable=len(tst),
-                          expected_fail_share_if_all_true=(mean([1 - p['power'] for p in tst]) if tst else None),
-                          expected_pass_share_if_all_null=(mean([p['false_pass_if_null'] for p in tst]) if tst else None),
-                          all_models_reproduced=all(s['model_reproduced'] for s in reg['series'].values()))
+    reg['summary'] = dict(all_models_reproduced=all(s['model_reproduced'] for s in reg['series'].values()), by_kind=kind_summary(reg['patterns']))
+    t0 = time.time()
+    reg['refsim'] = refsim(fits, n_worlds) if n_worlds else None
+    if reg['refsim']:
+        reg['refsim']['seconds'] = round(time.time() - t0, 1)
+        reg['refsim']['rule'] = (f'доля проваленных проверяемых закономерностей окна выше {REF_Q:.0%}-го процентиля миров «все верны» — '
+                                 '«поиск обманулся сильнее шума»; иначе — «не отличить от шума» (вес 0)')
     with open(out_json, 'w', encoding='utf-8') as f:
         json.dump(reg, f, ensure_ascii=False, indent=1)
     print(f"модель воспроизведена во всех рядах: {reg['summary']['all_models_reproduced']}")
     for p in reg['patterns']:
         print(f"{p['id']}: заявлена {p['claimed']}, проверяема {p['testable']}, мощность {p['power']:.4f}, ложный проход при нуле {p['false_pass_if_null']:.4f}")
-    s = reg['summary']
-    print(f"заявлено {s['claimed']}, проверяемо {s['testable']}; ожидаемая доля провалов, если все верны: {s['expected_fail_share_if_all_true']}; "
-          f"ожидаемая доля проходов, если все ложны: {s['expected_pass_share_if_all_null']}")
+    for name, s in reg['series'].items():
+        t, w, h = s['trend'], s['weekly'], s['holiday']
+        print(f"{name}: ρ остатков {s['rho']:+.3f}, κ {t['kappa']:.3f}; T: сдвиг {t['expected_shift']:+.4f}, ст. ош. {t['se_diff']:.4f} (без κ {t['se_diff_iid']:.4f}), "
+              f"мощность {t['power']:.4f} (без κ {t['power_iid']:.4f}); W: k {w['k']:.3f} (без ρ {w['k_iid']:.3f}); праздник: остатки "
+              f"{', '.join(f'{d} {r:+.4f}' for d, r in h['resid'].items() if r is not None)}; сдвиг прогноза окна без праздника "
+              f"{h['window_log_shift_without_holiday']:+.4f} ({h['shift_over_sigma']:+.3f} σ)")
+    for kind, s in reg['summary']['by_kind'].items():
+        print(f"{kind}: заявлено {s['claimed']}, проверяемо {s['testable']}; ожидаемая доля провалов, если все верны (формула): {s['expected_fail_share_if_all_true']}; "
+              f"ожидаемая доля проходов, если все ложны (формула): {s['expected_pass_share_if_all_null']}")
+    rs = reg['refsim']
+    if rs:
+        t = rs['true']
+        print(f"миры «все верны» ({rs['n_worlds']}, {rs['seconds']} с): доля провалов среди проверяемых — среднее {t['mean_fail_share']}, медиана {t['q50']}, "
+              f"95-й процентиль {t['q95']}; проверяемых в мире в среднем {t['mean_testable']}")
+        for name, bs in t['by_series'].items():
+            print(f"  {name}: " + '; '.join(f"{k} проверяем в {v['testable']} из {rs['n_worlds']}, провалов {v['failed']}" for k, v in bs.items()))
+        for kind, z in rs['null']['by_kind'].items():
+            print(f"нулевые миры, {kind}: заявлено {z['claimed']}, проверяемо {z['testable']}, прошли {z['passed']} (доля среди проверяемых {z['pass_share_among_testable']})")
+        print(f"правило главной меры: {rs['rule']}")
     print(f"OSM: наклон {op['slope0']:.4f} (explore {op['slope0_explore']}), ст. ош. {op['se0']:.4f}, полос {op['bands']}")
     print(f"USGS: неделя {up['week']}; b0 {up['b']['b0']}, n за 30 сут ≈ {up['b']['n_expected']:.1f}, порог {up['b']['threshold_at_n_expected']:.4f}")
     return reg
@@ -279,10 +450,12 @@ def collect(today, out_dir, now=None):
     t_end = dt.datetime.combine(today, dt.time(), dt.timezone.utc)
     if today != WINDOW[-1] + dt.timedelta(days=1):
         raise SystemExit(f'окно зарегистрировано на {WINDOW[0]} … {WINDOW[-1]}: TODAY должен быть {WINDOW[-1] + dt.timedelta(days=1)}')
-    if now < t_end + dt.timedelta(hours=6):
-        raise SystemExit(f'рано: {now.isoformat(timespec="seconds")} < {(t_end + dt.timedelta(hours=6)).isoformat()}')
+    if now < t_end + dt.timedelta(hours=COLLECT_AFTER_H):
+        raise SystemExit(f'рано: {now.isoformat(timespec="seconds")} < {(t_end + dt.timedelta(hours=COLLECT_AFTER_H)).isoformat()}')
     os.makedirs(out_dir, exist_ok=True)
     res = dict(started=now.isoformat(timespec='seconds'), today=today.isoformat())
+    with open(os.path.join(out_dir, 'part_meta.json'), 'w', encoding='utf-8') as f:       # время начала сбора (независимая проверка, п. 5)
+        json.dump(dict(started=res['started'], today=res['today'], run_id=os.environ.get('GITHUB_RUN_ID'), sha=os.environ.get('GITHUB_SHA')), f)
 
     def part(key, fn):
         print(f'{key}…', flush=True)
@@ -308,8 +481,14 @@ def collect(today, out_dir, now=None):
 
 
 # ───────────── оценка
+def search_ok(count, flag):
+    """Полнота счёта поиска: счёт есть и incomplete_results ложно (в разведке так у всех суток)."""
+    return count is not None and flag is False
+
+
 def actual_series(act_dir):
-    """Счёта окна из вывода collect; ряд без данных — пустой словарь."""
+    """Счёта окна из вывода collect; ряд без данных — пустой словарь. Правила полноты (как у всех суток подгонки разведки): поиск — флаг
+    incomplete_results ложен; Go — в сутках 24 часовых ключа; GH Archive — 24 файла часа. Иначе сутки — «нет данных»."""
     def part(k):
         p = os.path.join(act_dir, f'part_{k}.json')
         d = load(p) if os.path.exists(p) else dict(error='нет файла')
@@ -317,28 +496,31 @@ def actual_series(act_dir):
     a = collections.defaultdict(dict)
     s = part('search')
     for name, rows in (s or {}).items():
-        a[f'github:{name}'] = {r['date']: r['count'] for r in rows if r['count'] is not None}
+        a[f'github:{name}'] = {r['date']: r['count'] for r in rows if search_ok(r['count'], r.get('flag'))}
     for r in part('search_total') or []:
-        if r['prs'] is not None:
+        if search_ok(r['prs'], r.get('prs_flag')):
             a['github:pr_total'][r['date']] = r['prs']
-        if r['issues'] is not None:
+        if search_ok(r['issues'], r.get('issues_flag')):
             a['github:issues_total'][r['date']] = r['issues']
     g = part('go')
     if g:
-        gd = collections.Counter()
+        gd, hrs = collections.Counter(), collections.defaultdict(set)
         for k, c in g['hourly'].items():
             gd[k[:10]] += c
-        a['go:versions_per_day'] = {d.isoformat(): gd[d.isoformat()] for d in WINDOW}
+            hrs[k[:10]].add(k[11:13])
+        a['go:versions_per_day'] = {d.isoformat(): gd[d.isoformat()] for d in WINDOW if len(hrs[d.isoformat()]) == 24}
     for r in part('gharchive') or []:
-        a['gharchive:bytes_per_day'][r['date']] = r['bytes_day']
+        if r.get('hours') == 24:
+            a['gharchive:bytes_per_day'][r['date']] = r['bytes_day']
     return a, part
 
 
-def trend_score(tp, act_s, ref_rows):
+def trend_score(tp, act_s):
+    """T: средний log(y + 1) окна минус подогнанный уровень 01.12 (L_last); держится, если сдвиг в заявленную сторону больше Z_T·ст. ош."""
     days = [d.isoformat() for d in WINDOW]
     if any(d not in act_s for d in days):
         return dict(holds=None, why='в окне нет всех суток')
-    diff = mean([l1p(act_s[d]) for d in days]) - mean([l1p(y) for _, y in ref_rows[-REF_DAYS:]])
+    diff = mean([l1p(act_s[d]) for d in days]) - tp['L_last']
     return dict(diff=diff, z=(diff / tp['se_diff'] if tp['se_diff'] > 0 else None), holds=bool(tp['direction'] * diff > Z_T * tp['se_diff']))
 
 
@@ -383,6 +565,17 @@ def drift(ref_rows, new_rows):
     return {g: dict(n=len(v), median=statistics.median(v), min=min(v), max=max(v)) for g, v in out.items() if v}
 
 
+def main_rule(e, rs):
+    """Главная мера линии против опоры refsim: доля провалов окна выше REF_Q-го процентиля миров «все верны» — «поиск обманулся
+    сильнее шума»; доля миров с долей не меньше наблюдённой — описательно."""
+    if not rs or e.get('fail_share') is None or not rs['true']['shares']:
+        return dict(verdict='не определено', why='нет оценённых закономерностей или опоры')
+    sh = np.array(rs['true']['shares'])
+    q = float(np.quantile(sh, REF_Q))
+    return dict(observed=e['fail_share'], q=q, share_worlds_ge=float((sh >= e['fail_share']).mean()),
+                verdict=('поиск обманулся сильнее шума' if e['fail_share'] > q else 'не отличить от шума'))
+
+
 def score(reg_json, act_dir, frozen, probe2, out_json):
     reg = load(reg_json)
     series = frozen_series(frozen, probe2)
@@ -399,7 +592,7 @@ def score(reg_json, act_dir, frozen, probe2, out_json):
         nmiss += len(cells) - len(ok)
         bl = s['baselines']
         mae = {k: mae_log([(c['actual'], (c['point'] if k == 'model' else bl[c['date']][k])) for c in ok]) for k in ('model', 'B1', 'B2', 'B3')}
-        ts, ws = trend_score(s['trend'], a, series[name]), weekly_score(s['weekly'], s['trend']['b_week'], a)
+        ts, ws = trend_score(s['trend'], a), weekly_score(s['weekly'], s['trend']['b_week'], a)
         out['series'][name] = dict(cells=cells, mae_log=mae, trend=ts, weekly=ws)
     for p in reg['patterns']:
         q = dict(p)
@@ -423,18 +616,20 @@ def score(reg_json, act_dir, frozen, probe2, out_json):
     dr = {}
     ds, dtot = part('drift_search'), part('drift_total')
     for name, rows in (ds or {}).items():
-        dr[f'github:{name}'] = drift(series[f'github:{name}'], [(r['date'], r['count']) for r in rows])
+        dr[f'github:{name}'] = drift(series[f'github:{name}'], [(r['date'], r['count'] if search_ok(r['count'], r.get('flag')) else None) for r in rows])
     if dtot:
-        dr['github:pr_total'] = drift(series['github:pr_total'], [(r['date'], r['prs']) for r in dtot])
-        dr['github:issues_total'] = drift(series['github:issues_total'], [(r['date'], r['issues']) for r in dtot])
+        dr['github:pr_total'] = drift(series['github:pr_total'], [(r['date'], r['prs'] if search_ok(r['prs'], r.get('prs_flag')) else None) for r in dtot])
+        dr['github:issues_total'] = drift(series['github:issues_total'],
+                                          [(r['date'], r['issues'] if search_ok(r['issues'], r.get('issues_flag')) else None) for r in dtot])
     out['drift'] = dr
-    sc = [p for p in out['patterns'] if p['testable'] and p.get('holds') is not None]
-    failed = [p['id'] for p in sc if not p['holds']]
+    bk = kind_summary(out['patterns'], scored=True)
+    wk = bk['W']
     out['summary'] = dict(cells=ncell, missing=nmiss, in80=n80, in95=n95, cov80=(n80 / ncell if ncell else None), cov95=(n95 / ncell if ncell else None),
-                          scored=len(sc), failed=len(failed), failed_ids=failed, fail_share=(len(failed) / len(sc) if sc else None),
-                          expected_fail_share_if_all_true=(mean([1 - p['power'] for p in sc]) if sc else None),
-                          expected_pass_share_if_all_null=(mean([p['false_pass_if_null'] for p in sc]) if sc else None),
-                          not_scored=[p['id'] for p in out['patterns'] if p['testable'] and p.get('holds') is None])
+                          by_kind=bk, meta=part('meta'),
+                          # E2 (калибровка): доля проваленных проверяемых W ≤ 0,25 — определена, если оценено не меньше половины проверяемых W
+                          refsim_rule=main_rule(bk['окно (T + W)'], reg.get('refsim')),
+                          e2_defined=bool(wk['testable'] and wk['scored'] * 2 >= wk['testable']),
+                          e2_outcome=(int(wk['fail_share'] <= 0.25) if wk['testable'] and wk['scored'] * 2 >= wk['testable'] else None))
     with open(out_json, 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     s = out['summary']
@@ -442,8 +637,11 @@ def score(reg_json, act_dir, frozen, probe2, out_json):
     for p in out['patterns']:
         if p['testable']:
             print(f"{p['id']}: держится {p.get('holds')} (мощность {p['power']:.4f})")
-    print(f"закономерностей оценено {s['scored']}, провалились {s['failed']} {s['failed_ids']}; доля {s['fail_share']}; "
-          f"ожидалось при всех верных {s['expected_fail_share_if_all_true']}")
+    for kind, e in s['by_kind'].items():
+        print(f"{kind}: проверяемо {e['testable']}, оценено {e['scored']}, провалились {e['failed']} {e['failed_ids']}; доля {e['fail_share']} "
+              f"(Уилсон 95 % {e['wilson95']}, закономерности зависимы — интервал узок); ожидалось при всех верных {e['expected_fail_share_if_all_true_scored']}")
+    print(f"главная мера против миров «все верны»: {s['refsim_rule']}")
+    print(f"E2: определено {s['e2_defined']}, исход {s['e2_outcome']}")
     return out
 
 
@@ -480,7 +678,7 @@ def sha(p):
 def main(a):
     mode = a[0]
     if mode == 'register':
-        register(a[1], a[2], a[3])
+        register(a[1], a[2], a[3], int(a[a.index('--worlds') + 1]) if '--worlds' in a else 200)
     elif mode == 'collect':
         collect(dt.date.fromisoformat(a[1]), a[2])
     elif mode == 'score':

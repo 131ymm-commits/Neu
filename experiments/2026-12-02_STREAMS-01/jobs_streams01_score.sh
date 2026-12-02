@@ -1,6 +1,6 @@
 #!/bin/bash
 # STREAMS-01: сбор окна 03.12–09.12.2026 и оценка зарегистрированных предсказаний разведки (PREDICT-STREAMS-01.md; вес 0).
-# Запуск — не раньше 10.12.2026 06:00 UTC (замок в score.py collect). Первым шагом — сверка хешей регистрации (hashes_streams01.json).
+# Запуск — не раньше 12.12.2026 00:00 UTC (48 ч после окна; замок в score.py collect). Первым шагом — сверка хешей регистрации (hashes_streams01.json).
 # Сбор — функциями explore.py: поиск GitHub, индекс Go, GH Archive, USGS, OSM; затем повтор окна подгонки 07.10–01.12 (дрейф).
 # Только счёта и подгонки; логины, пути модулей, ники — не пишутся. Пишет только в $OUT (PREPROMPT ред. 4, §1).
 set -euo pipefail
@@ -17,5 +17,5 @@ step "хеши регистрации" python3 $E/score.py check $E/hashes_strea
   for f in explore.py score.py test_score.py; do echo "sha256 $f: $(sha256sum $E/$f | cut -c1-16)"; done; } | tee "$OUT/machine.txt"
 step "проверки на заглушках" bash -o pipefail -c "python3 $E/test_score.py | tee '$OUT/tests.log'"
 step "сбор окна" bash -o pipefail -c "python3 $E/score.py collect 2026-12-10 '$OUT' | tee '$OUT/collect.log'"
-step "оценка" bash -o pipefail -c "python3 $E/score.py score gha_out/streams01_register/registered.json '$OUT' gha_out/streams01_explore2 gha_out/stream_probe2/volume.json '$OUT/score.json' | tee '$OUT/score.log'"
+step "оценка" bash -o pipefail -c "python3 $E/score.py score gha_out/streams01_register2/registered.json '$OUT' gha_out/streams01_explore2 gha_out/stream_probe2/volume.json '$OUT/score.json' | tee '$OUT/score.log'"
 echo "конец: $(date -u +%H:%M:%S)" | tee -a "$OUT/machine.txt"

@@ -12,5 +12,5 @@ step "хеши регистрации" python3 $E/score.py check $E/hashes_strea
 { echo "начало: $(date -u +%H:%M:%S)"; echo "GITHUB_SHA: ${GITHUB_SHA:-—}"; echo "GITHUB_RUN_ID: ${GITHUB_RUN_ID:-—}"
   python3 -c "import numpy, platform; print('python', platform.python_version(), 'numpy', numpy.__version__)"; } | tee "$OUT/machine.txt"
 step "b за 30 суток" bash -o pipefail -c "python3 $E/score.py usgs30 2027-01-02 '$OUT/usgs30.json' | tee '$OUT/usgs30.log'"
-step "оценка U" bash -o pipefail -c "python3 $E/score.py score_u gha_out/streams01_register/registered.json '$OUT/usgs30.json' '$OUT/score_u.json' | tee '$OUT/score_u.log'"
+step "оценка U" bash -o pipefail -c "python3 $E/score.py score_u gha_out/streams01_register2/registered.json '$OUT/usgs30.json' '$OUT/score_u.json' | tee '$OUT/score_u.log'"
 echo "конец: $(date -u +%H:%M:%S)" | tee -a "$OUT/machine.txt"
