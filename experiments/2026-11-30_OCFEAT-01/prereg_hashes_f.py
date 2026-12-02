@@ -27,7 +27,9 @@ OWN = [f'{E}/{x}' for x in ('ocfeat.py', 'ocfeat_extract.py', 'make_jobs_f.py', 
                             'test_extract_f.py', 'HYPOTHESIS.md', 'DESIGN.md', 'PREREG-OCFEAT-01.md')]
 RUNS = ['gha_out/ocfeat_pilot_arch/pilot_arch.json', 'gha_out/ocfeat_pilot_arch/pilot_arch.log', 'gha_out/ocfeat_pilot_arch/steps.txt',
         'gha_out/ocfeat_pilot_arch/machine.txt', 'gha_out/ocfeat_pilot_arch/tests.log', 'gha_par/ocfeat_pilot_arch.sh',
-        'gha_out/ocfeat_dry/dry.json', 'gha_out/ocfeat_dry/dry.log', 'gha_out/ocfeat_dry/steps.txt', 'gha_par/ocfeat_dry.sh']
+        'gha_out/ocfeat_dry/dry.json', 'gha_out/ocfeat_dry/dry.log', 'gha_out/ocfeat_dry/steps.txt', 'gha_par/ocfeat_dry.sh',
+        'gha_out/ocfeat_dry/machine.txt', 'gha_out/ocfeat_dry/tests.log', 'gha_out/ocfeat_dry/tests_extract.log',
+        'gha_out/ocfeat_pilot_arch/raw_status_test.log']
 DEPS = ['experiments/2026-11-14_OCCOR-01/analyze_occor.py', 'experiments/2026-11-14_OCGEO-01/analyze_ocgeo.py',
         'experiments/2026-11-14_OCGEO-01/analyze_ocgeo_test.py', 'experiments/2026-11-14_OCMIX-01/analyze_ocmix.py',
         'experiments/2026-11-15_OCINT-01/ocint.py', 'experiments/2026-11-15_OCPOST-01/ocpost.py', 'experiments/2026-11-15_OCPOST-01/ocpost_extract.py',
