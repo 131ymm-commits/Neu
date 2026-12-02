@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Голосовой тренер</title>
+<style>
+  :root { --bg:#14161a; --fg:#e8e6e3; --muted:#9aa0a6; --acc:#d9534f; --ok:#5cb85c; --card:#1e2127; }
+  body { margin:0; font:16px/1.4 system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width:760px; margin:0 auto; padding:16px; }
+  h1 { font-size:20px; margin:0 0 12px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+  select, input, button { font:inherit; padding:8px 10px; border-radius:8px; border:1px solid #3a3f47; background:var(--card); color:var(--fg); }
+  input[type=text] { flex:1; min-width:200px; }
+  #ptt { width:100%; padding:28px; font-size:22px; background:#2a2f37; user-select:none; touch-action:none; }
+  #ptt.on { background:var(--acc); }
+  .log { background:var(--card); border-radius:8px; padding:8px 12px; max-height:50vh; overflow:auto; }
+  .entry { border-bottom:1px solid #2c3038; padding:6px 0; }
+  .muted { color:var(--muted); font-size:14px; }
+  .cmd { display:inline-block; margin:2px 6px 2px 0; padding:2px 8px; border-radius:6px; background:#263a2a; }
+  .clar { background:#4a2b2b; }
+  .ev { color:#9fd3ff; }
+  .err { color:#ff9c8f; }
+  .sug { display:inline-block; margin-top:4px; padding:2px 8px; border-radius:6px; background:#2b3550; cursor:pointer; }
+  details { background:var(--card); border-radius:8px; padding:8px 12px; margin:12px 0; }
+  summary { cursor:pointer; }
+  .sheet { font-size:14px; line-height:1.5; }
+  .sheet code { background:#2a2f37; padding:1px 5px; border-radius:4px; }
+  #text { font-size:18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Голосовой тренер Dota 2</h1>
+  <div class="row">
+    <label>Комната <input id="room" value="local" size="8"></label>
+    <label>Команда <select id="team"><option value="radiant">Свет (Radiant)</option><option value="dire">Тьма (Dire)</option></select></label>
+    <label><input type="checkbox" id="tts" checked> озвучивать ответы и голосовой чат агентов</label>
+    <a href="voice.html" style="color:#9fd3ff">только голосовой чат</a>
+  </div>
+  <p class="muted" id="roster">Состав: …</p>
+  <div class="row">
+    <input type="text" id="text" autofocus autocomplete="off"
+           placeholder="1 фарм лес. 23 ганг мид. все рош">
+    <button id="send">Отправить</button>
+  </div>
+  <p class="muted" id="status">Enter — отправить. Если строка не по формату, ничего не уходит, а в поле
+  появится подсказка — проверьте её и нажмите Enter ещё раз.</p>
+  <details open>
+    <summary>Шпаргалка: короткий формат</summary>
+    <div class="sheet">
+      <p><b>[кому] действие [где/что] [!]</b>; несколько команд — через точку, запятую или <code>;</code>.</p>
+      <p><b>Кому:</b> <code>1</code>…<code>5</code>, несколько — <code>23</code> или <code>2,3</code>;
+        <code>все</code>, <code>все-1</code>, <code>все кроме 4,5</code>; имя из состава или свой герой;
+        <code>керри мидер хардер саппы коры</code>. Для командных действий можно не писать — тогда всем.</p>
+      <p><b>Действия:</b> <code>фарм пуш деф ганг сбор рош торм смок назад фокус драка жди сплит вард стак
+        купи юз бб ульт держи сейв за тп иди сам отмена доклад</code>; запрет — <code>не рош</code>.</p>
+      <p><b>Где:</b> <code>топ мид бот сейф хард лес «их лес» древние база руна рош торм</code>, вышка
+        <code>т1</code>…<code>т4</code>. <b>Цель:</b> герой (<code>марс</code>, <code>пудж</code>) или
+        <code>в1</code>…<code>в5</code> (позиция врага). <b>Союзник</b> для <code>сейв</code>/<code>за</code> — номер или имя.
+        <b>Предмет:</b> <code>бкб блинк гем даст вард сентри тп форс</code>…</p>
+      <p><b>Срочно</b> — <code>!</code> в конце; <b>потом</b> — <code>потом</code> в начале команды.</p>
+      <p>Примеры: <code>1 фарм лес. 23 ганг мид. 45 вард руна</code> · <code>все-1 пуш бот т2</code> ·
+        <code>3 ульт марс !</code> · <code>4 сейв 1</code> · <code>все смок ганг мид</code> · <code>все не рош</code></p>
+    </div>
+  </details>
+  <div class="log" id="log"></div>
+  <details>
+    <summary>Голос (отложен по решению автора 07.10.2026)</summary>
+    <p class="muted">Распознавание речи Chrome (Web Speech API). Фразы голосом разбираются свободно, без
+    строгого формата — точность ниже (замер PARSE-02: 45 из 80).</p>
+    <button id="ptt">Держите кнопку и говорите</button>
+    <p class="muted" id="hint"></p>
+    <label><input type="checkbox" id="always"> слушать постоянно</label>
+  </details>
+</main>
+<script src="voices.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const api = (p) => `/api/${encodeURIComponent($('room').value)}/${p}`;
+let lastEvent = 0;
+let rosterNames = {};
+
+function addEntry(html) {
+  const d = document.createElement('div'); d.className = 'entry'; d.innerHTML = html;
+  $('log').prepend(d);
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+async function say(text, source) {
+  if (!text.trim()) return;
+  const mode = source === 'text' ? 'short' : 'free';      // текст — строгий короткий формат
+  const r = await fetch(api('say'), { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ team:$('team').value, text, source, mode }) });
+  const res = await r.json();
+  if (!r.ok) { addEntry(`<b>Ошибка:</b> ${esc(res.error)}`); return; }
+  if (mode === 'short' && res.errors && res.errors.length) {
+    const sug = res.suggestion ? `<br>Может быть: <span class="sug" title="${esc((res.suggestion_human || []).join('; '))}">${esc(res.suggestion)}</span>
+      <span class="muted">— уже в поле ввода, Enter отправит</span>` : '';
+    addEntry(`«${esc(text)}» <span class="err">не отправлено: ${esc(res.errors.join('; '))}</span>${sug}`);
+    if (res.suggestion) { $('text').value = res.suggestion; $('text').focus(); }
+    return;
+  }
+  const cmds = (res.commands || []).map(c => {
+    const p = Object.entries(c.params).map(([k,v]) => `${k}=${v}`).join(' ');
+    const code = `${c.action} → [${c.agents.join(',')}] ${p}`;
+    return `<span class="cmd ${c.clarify ? 'clar' : ''}" title="${esc(code)}">${esc(c.human || code)}</span>`;
+  }).join('');
+  const info = mode === 'short' ? '' : `<span class="muted">уверенность ${res.confidence}${res.unknown.length ? ', не понял: ' + esc(res.unknown.join(', ')) : ''}</span>`;
+  addEntry(`«${esc(text)}» ${info}<br>${cmds || '<span class="muted">команд нет</span>'}`);
+}
+
+$('send').onclick = () => { const t = $('text').value; $('text').value = ''; say(t, 'text'); };
+$('text').addEventListener('keydown', e => { if (e.key === 'Enter') $('send').onclick(); });
+
+// --- речь: Web Speech API, нажми-и-говори ---
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, listening = false, finalText = '';
+if (SR) {
+  rec = new SR(); rec.lang = 'ru-RU'; rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 3;
+  rec.onresult = (e) => {
+    let interim = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const t = e.results[i][0].transcript;
+      if (e.results[i].isFinal) finalText += t + ' '; else interim += t;
+    }
+    $('ptt').textContent = (finalText + interim).trim() || 'Слушаю…';
+  };
+  rec.onresult = ((orig) => (e) => {
+    orig(e);
+    // в постоянном режиме каждая законченная фраза уходит сразу
+    if (alwaysOn && finalText.trim()) { say(finalText, 'voice'); finalText = ''; }
+  })(rec.onresult);
+  rec.onend = () => {
+    if (finalText.trim()) say(finalText, 'voice');
+    finalText = '';
+    listening = false;
+    if (alwaysOn) {
+      // Chrome сам останавливает распознавание — перезапуск с паузой, без спама
+      $('ptt').textContent = 'Слушаю постоянно';
+      setTimeout(() => { if (alwaysOn) start(); }, 300);
+    } else {
+      $('ptt').classList.remove('on');
+      $('ptt').textContent = 'Держите кнопку и говорите';
+    }
+  };
+  rec.onerror = (e) => {
+    if (e.error === 'no-speech' || e.error === 'aborted') return;          // обычная тишина
+    if (['audio-capture', 'not-allowed', 'service-not-allowed'].includes(e.error)) {
+      alwaysOn = false; $('always').checked = false;                          // не крутиться в ошибке
+      addEntry(`<span class="muted">Микрофон недоступен (${esc(e.error)}): проверьте разрешение и устройство. Пока можно писать текстом.</span>`);
+      return;
+    }
+    addEntry(`<span class="muted">распознавание: ${esc(e.error)}</span>`);
+  };
+} else {
+  $('hint').textContent = 'В этом браузере нет распознавания речи (нужен Chrome или Edge). Работает ввод текстом.';
+}
+let alwaysOn = false;
+function start() { if (!rec || listening) return; listening = true; finalText = ''; $('ptt').classList.add('on'); try { rec.start(); } catch (e) {} }
+function stop() { if (!rec || !listening || alwaysOn) return; listening = false; $('ptt').classList.remove('on'); rec.stop(); }
+$('always').addEventListener('change', () => {
+  alwaysOn = $('always').checked;
+  if (alwaysOn) { start(); $('ptt').textContent = 'Слушаю постоянно'; }
+  else { listening = true; alwaysOn = false; stop(); }
+});
+$('ptt').addEventListener('pointerdown', start);
+$('ptt').addEventListener('pointerup', stop);
+$('ptt').addEventListener('pointerleave', stop);
+// пробел больше не включает микрофон: главный ввод — текст (голос отложен 07.10.2026)
+
+// --- состав команды: кого как звать ---
+async function loadRoster() {
+  try {
+    const r = await fetch(api(`state?team=${$('team').value}`));
+    const st = await r.json();
+    rosterNames = {};
+    (st.agents || []).forEach(a => { if (a.name) rosterNames[a.pos] = a.name; });
+    const names = (st.agents || []).map(a => `${a.pos} ${esc(a.name || '—')}${a.hero ? ' (' + esc(a.hero.replace('npc_dota_hero_', '')) + ')' : ''}`);
+    $('roster').innerHTML = `Состав (${esc(st.source)}): ${names.join(' · ') || 'нет'}`;
+  } catch (e) { $('roster').textContent = 'Состав: сервер не отвечает'; }
+}
+$('team').addEventListener('change', () => { lastEvent = 0; loadRoster(); });
+loadRoster();
+setInterval(loadRoster, 10000);
+
+// --- ответы агентов: long-poll + озвучка ---
+async function pollEvents() {
+  while (true) {
+    try {
+      const r = await fetch(api(`events?team=${$('team').value}&after=${lastEvent}&wait=20`));
+      const res = await r.json();
+      for (const ev of res.events || []) {
+        lastEvent = Math.max(lastEvent, ev.seq);
+        if (ev.kind === 'ptt') { ev.text === 'down' ? start() : stop(); continue; }   // глобальная клавиша
+        // реплики голосового чата кастомки называем героем; ответы ботов прототипа — по составу
+        const who = ev.kind === 'voice' ? (ev.hero_ru || ev.hero || 'Агент ' + ev.pos)
+          : (ev.pos ? (rosterNames[ev.pos] || 'Агент ' + ev.pos) : 'Тренеру');
+        const to = (ev.to && ev.to.length) ? ` → ${ev.to.join(',')}` : '';
+        addEntry(`<span class="ev">${esc(who)}${esc(to)}: ${esc(ev.text)}</span>`);
+        // голосовой чат команды (Д12): у каждой позиции свой голос (voices.js)
+        if ($('tts').checked && window.VoiceChat && ev.text) VoiceChat.say(ev.pos, ev.pos ? `${who}: ${ev.text}` : ev.text);
+      }
+    } catch (e) { await new Promise(r => setTimeout(r, 2000)); }
+  }
+}
+pollEvents();
+</script>
+</body>
+</html>

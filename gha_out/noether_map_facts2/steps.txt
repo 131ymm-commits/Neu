@@ -1,0 +1,5 @@
+ledger.py check: код 1 (ненулевой — есть нарушения, это ожидаемо); строк ✗: 45
+map_facts.py: код 0
+факты собраны: записей ERRORS 287, каталогов 986, записей данных 740917, утверждений 129, нарушений проверки 45, пунктов «Слабость» 11
+sha256 вывода: d7bd1295d93131b77f7aa83795cec65c053fc6009ebd9d4ac78e1014768ec481  /home/runner/work/Neu/Neu/gha_out/noether_map_facts2/facts.json
+sha256 вывода: ea29904c90365a4efa8f70868d293ac95cb0a1575f8935559faba21f62da51e8  /home/runner/work/Neu/Neu/gha_out/noether_map_facts2/digest.md

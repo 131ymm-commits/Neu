@@ -1,0 +1,2 @@
+версии: python 3.13.18
+git version 2.56.1
