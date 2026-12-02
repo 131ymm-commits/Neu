@@ -1,0 +1,10 @@
+начало: 05:49:22
+GITHUB_SHA: ba8b91fb390716751742f80ab02b9413069508df
+GITHUB_RUN_ID: 46817023827
+процессоров: 4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+Mem:           15982        1088       11385          45        3899       14894
+sha256 кода: 4bde4c91e43ac880 2492b916f6d0a648 
+torch потоков: 4 (закреплено 4; os.cpu_count() = 4)
+torch потоков после прогона: 4
+конец: 06:08:56
