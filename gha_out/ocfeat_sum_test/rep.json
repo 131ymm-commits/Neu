@@ -1,0 +1,118 @@
+{
+ "jobs": {
+  "ocfeat_rep_olmo1_T_X499_p3": {
+   "test_job": "ocfeat_test_olmo1_T_X499_p3",
+   "envs": [
+    "T_X499_p3"
+   ],
+   "columns": {
+    "T_X499_p3": {
+     "answer": {
+      "n": 1100,
+      "equal_share": 1.0
+     },
+     "correct": {
+      "n": 1100,
+      "equal_share": 1.0
+     },
+     "logp": {
+      "n": 1100,
+      "equal_share": 0.01
+     },
+     "n_tok": {
+      "n": 1100,
+      "equal_share": 1.0
+     },
+     "text_none": {
+      "n": null,
+      "equal_share": null
+     }
+    }
+   },
+   "max_abs_dlogp": {
+    "T_X499_p3": 2.0891427993774414e-05
+   },
+   "missing": []
+  },
+  "ocfeat_rep_qwen05_T_X719_p3": {
+   "test_job": "ocfeat_test_qwen05_T_X719_p3",
+   "envs": [
+    "T_X719_p3"
+   ],
+   "columns": {
+    "T_X719_p3": {
+     "answer": {
+      "n": 1100,
+      "equal_share": 1.0
+     },
+     "correct": {
+      "n": 1100,
+      "equal_share": 1.0
+     },
+     "logp": {
+      "n": 1100,
+      "equal_share": 0.0018181818181818182
+     },
+     "n_tok": {
+      "n": 1100,
+      "equal_share": 1.0
+     },
+     "text_none": {
+      "n": null,
+      "equal_share": null
+     }
+    }
+   },
+   "max_abs_dlogp": {
+    "T_X719_p3": 8.624885231256485e-05
+   },
+   "missing": []
+  },
+  "ocfeat_rep_qwen05_T_X799_p3": {
+   "test_job": "ocfeat_test_qwen05_T_X799_p3",
+   "envs": [
+    "T_X799_p3"
+   ],
+   "columns": {
+    "T_X799_p3": {
+     "answer": {
+      "n": 1100,
+      "equal_share": 1.0
+     },
+     "correct": {
+      "n": 1100,
+      "equal_share": 1.0
+     },
+     "logp": {
+      "n": 1100,
+      "equal_share": 1.0
+     },
+     "n_tok": {
+      "n": 1100,
+      "equal_share": 1.0
+     },
+     "text_none": {
+      "n": null,
+      "equal_share": null
+     }
+    }
+   },
+   "max_abs_dlogp": {
+    "T_X799_p3": 0.0
+   },
+   "missing": []
+  }
+ },
+ "n_jobs": 3,
+ "stop": [],
+ "ok": true,
+ "rule": {
+  "n": 3,
+  "cols": [
+   "answer",
+   "correct",
+   "n_tok"
+  ],
+  "logp_tol": 0.001
+ }
+}
