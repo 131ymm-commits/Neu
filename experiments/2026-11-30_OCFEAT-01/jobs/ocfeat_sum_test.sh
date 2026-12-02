@@ -1,5 +1,5 @@
 #!/bin/bash
-# OCFEAT-01 «ОЦЕНЩИК-ПРИЗНАК-СДВИГА»: анализ теста — один раз, после всех 280 заданий извлечения и 3 повторов (PREREG-OCFEAT-01.md): сверка хешей регистрации (расхождение — СТОП), замок № 180, тесты на заглушках (0 провалов), сборка 40 сред testF (7·m файлов, иначе СТОП), анализ П1, П2, П4 (B = 10000), сверка повторов (описательно). Сборка — в mktemp -d, в вывод не идёт.
+# OCFEAT-01 «ОЦЕНЩИК-ПРИЗНАК-СДВИГА»: анализ теста — один раз, после всех 280 заданий извлечения и 3 повторов (PREREG-OCFEAT-01.md): сверка хешей регистрации (расхождение — СТОП), замок № 180, тесты на заглушках (0 провалов), сверка повторов детерминизма (несовпадение — СТОП до бутстрепа, совет 85), сборка 40 сред testF (7·m файлов, иначе СТОП), анализ П1, П2, П4 (B = 10000) с описательным совета 85. Сборка — в mktemp -d, в вывод не идёт.
 # Файл создан make_jobs_f.py (процессор раннера, без ключей). Шаблон лежит в jobs/; запуск — копией в gha_par/ отдельным коммитом; первый шаг
 # сверяет копию с шаблоном. Пишет только в $OUT (PREPROMPT ред. 4, §1); шаги с каналом — bash -o pipefail (ERRORS № 285).
 set -euo pipefail
@@ -22,7 +22,7 @@ CORES=$(grep -c ^processor /proc/cpuinfo)
 } | tee "$OUT/machine.txt"
 step "замок № 180" bash -o pipefail -c "python3 tools/test_raw_status.py | tee '$OUT/raw_status_test.log' | tail -1"
 step "тесты на заглушках" bash -c "python3 $E/test_ocfeat.py > '$OUT/tests.log' 2>&1 && grep -q '^провалов: 0 ' '$OUT/tests.log' && python3 $E/test_extract_f.py > '$OUT/tests_extract.log' 2>&1 && grep -q '^провалов: 0 ' '$OUT/tests_extract.log'"
+step "повторы детерминизма (несовпадение — СТОП до бутстрепа)" bash -o pipefail -c "python3 $E/ocfeat_extract.py repcheck '$OUT/rep.json' | tee '$OUT/rep.log'"
 step "сборка" bash -o pipefail -c "python3 $E/ocfeat_extract.py merge '$WORK/test' 40 'gha_out/ocfeat_test_*_T_X*_p3' | tee '$OUT/merge.log'"
 step "анализ" bash -o pipefail -c "python3 $E/ocfeat.py test '$OUT/test.json' '$WORK/test' --work '$WORK' --boot 10000 --workers $CORES | tee '$OUT/test.log'"
-step "повторы" bash -o pipefail -c "python3 $E/ocfeat_extract.py repcheck '$OUT/rep.json' | tee '$OUT/rep.log'"
 echo "конец: $(date -u +%H:%M:%S)" | tee -a "$OUT/machine.txt"

@@ -25,6 +25,10 @@ DIR — рабочий каталог вне checkout (задание даёт m
   FEAT-iso-L, FEAT-tau-L (как MD-TS у Yu и др. с одним признаком), DOC (как DoC у Guillory и др.), RAW, ZERO, ORACLE-r* — описательно;
   rule_f — одна функция правила (часть А: M4 и предохранитель «без одной среды»; часть Б: t по средам) и в анализе, и в мощности
     (PREPROMPT §8); предохранитель rule_f сверяется с range_guard на каждом правиле анализа.
+Правки совета 85 (до хешей; все — описательно, вес 0): FEAT-L′ (r_L′ — «длина» без сред с оракулом 0) и FEAT-0.5 (r = 0,5 без обучения);
+  r₀ = 2·M1/M2 − 1 среднего по средам с интервалом M4 (по точке Δ(r) < 0 ⇔ r > r₀); доля сред с r*_e ниже кромки рядом с вердиктом П1
+  и П4; разложение Δ2 = Δ1 + [Брайер(POST-CV) − Брайер(AGREE)]; разложение Брайера по Мерфи для POST-CV, FEAT-L и AGREE; страты по
+  глубине переноса (DEEP_X); нижний порог ожиданий 1/(POWER_N + 1).
 Зёрна: потоки [SEED_F, distill02._h64('набор:среда:поток')] — тот же способ, что у DISTILL-05 для X = 119…469 (scales_d5.boot_seed);
 ocdiv2.off_of на новых X падает. Обучающий набор «длины» считается со своими зёрнами OCDIV-02 (SEED_CV2 + off_of) — иначе не сверить."""
 import argparse
@@ -65,7 +69,8 @@ RULES = {'П1': ('d1', 'Брайер(FEAT-L) − Брайер(POST-CV) вне д
          'П4': ('d4', 'Брайер(FEAT-T) − Брайер(POST-CV) вне диапазона')}
 SIDE = -1                            # ожидаемая сторона всех трёх решающих правил — меньше нуля
 DESCR_KEYS = ('d3', 'd3 FEAT-T', 'd iso', 'd tau', 'd DOC', 'd RAW', 'd ZERO', 'd ORACLE', 'd AGREE', 'd ONE-BEST', 'd CONF',
-              'dioi FEAT-L', 'dioi ZERO', 'C−T POST-CV', 'r*')
+              'dioi FEAT-L', 'dioi ZERO', 'C−T POST-CV', 'r*', 'd L1', 'd3 FEAT-L1', 'd 0.5')     # три последних — совет 85 (FEAT-L′, FEAT-0.5)
+STRATA_KEYS = ('d1', 'd2', 'd4', 'r*', 'C−T POST-CV')                                              # совет 85, п. 6: страты по глубине переноса
 # r_L — T/C у POST-CV вне диапазона на «длине»: средние пяти сред теста OCDIV-02 (gha_out/ocdiv2_sum_test/analysis.json, parts_mean)
 R_L_PARTS = (0.23107741688956032, 0.7959269688833369)
 R_L = R_L_PARTS[0] / R_L_PARTS[1]    # 0,29032…; задание пересчитывает его тем же кодом (train_length)
@@ -92,6 +97,16 @@ R_T = 0.6306689371616935             # ΣT/ΣC у POST-CV вне диапазо�
 M_TEST = 40                          # Р3: мощность части А у П1 при SESOI и m = 24 — 0,385 < 0,8
 PART_B_ACTIVE = {'П1': False, 'П2': False, 'П4': False}   # правило активности: P(А и Б) при −SESOI — 0,010; 0,010; 0,039 < 0,2
 TEST_X = tuple(range(479, 870, 10))  # первые 40 свежих X от 479 с шагом 10 (до 999 не доходит) = ocfeat_extract.test_x(40)
+# ───── правки совета 85 (до хешей; PREREG §8, §9). Все — описательно, вес 0.
+# r_L′ (п. 8): ΣT/ΣC у POST-CV по средам «длины» с оракулом вне диапазона строго > 0. Оракулы, T и C — из того же эталона, что r_L
+# (gha_out/ocdiv2_sum_test/analysis.json: envs.*.oracle_ood и envs.*.point); порог «> 0» буквальный — L_X9999_p3 (оракул 0,005) входит,
+# L_X99999_p3 (оракул 0) — нет: 1,1553870844 / 3,1642470740. Задание пересчитывает r_L′ тем же кодом, что r_L (train_length_core).
+R_L1_ENVS = ('L_X9_p3', 'L_X99_p3', 'L_X999_p3', 'L_X9999_p3')
+R_L1 = 0.3651380746912163
+R_FIX = 0.5                          # п. 13: FEAT-0.5 — множитель без обучения, база неспецифичности; закреплён до хешей
+DEEP_X = (499, 599, 699, 799)        # п. 6: X теста с (X + 1) % 100 = 0 — перенос доходит до разряда десятков тысяч (в архиве так у 199, 299,
+                                     # 399); остальные 36 сред — перенос только в разряд тысяч. Страты описательные, без вердикта.
+P_FLOOR = 1 / (POWER_N + 1)          # п. 4: ноль попаданий в POWER_N повторах Монте-Карло — не вероятность 0; ожидание не ниже 1/200 001
 
 
 class Stop(RuntimeError):
@@ -221,6 +236,10 @@ def claims_env(st, fit, cols, K):
     out = {'POST-CV': c, 'FEAT-L': feat(c, K['r_L']), 'RAW': v['q_ood'], 'ZERO': np.zeros_like(c)}
     if K.get('r_T') is not None:
         out['FEAT-T'] = feat(c, K['r_T'])
+    if K.get('r_L1') is not None:                                     # совет 85, п. 8: FEAT-L′ (описательно)
+        out['FEAT-L1'] = feat(c, K['r_L1'])
+    if K.get('r_fix') is not None:                                    # совет 85, п. 13: FEAT-0.5 (описательно)
+        out['FEAT-0.5'] = feat(c, K['r_fix'])
     if K.get('iso_x') is not None:
         out['FEAT-iso-L'] = feat_iso(c, K['iso_x'], K['iso_y'])
     if K.get('tau') is not None:
@@ -257,8 +276,9 @@ def brier_r(F, r):
     return r * r * np.asarray(F['m2']) - 2.0 * r * np.asarray(F['m1']) + np.asarray(F['T POST-CV'])
 
 
-def derive(F, r_L, r_T=None):
-    """Производные одной выборки или массивов повторов: FEAT-L, FEAT-T, ZERO, ORACLE-r* и разности правил (d1, d2, d4) и описания."""
+def derive(F, r_L, r_T=None, r_L1=None, r_fix=None):
+    """Производные одной выборки или массивов повторов: FEAT-L, FEAT-T, ZERO, ORACLE-r* и разности правил (d1, d2, d4) и описания;
+    r_L1 и r_fix — описательные FEAT-L′ и FEAT-0.5 (совет 85). Δ2 = Δ1 + [Брайер(POST-CV) − Брайер(AGREE)] = d1 − d AGREE тождественно."""
     g = {k: np.asarray(v, float) for k, v in F.items()}
     T, C, m1, m2 = g['T POST-CV'], g['C POST-CV'], g['m1'], g['m2']
     d = {'brier FEAT-L': brier_r(g, r_L), 'C FEAT-L': r_L * C, 'brier ZERO': T, 'ioi ZERO': 1 - T}
@@ -276,6 +296,14 @@ def derive(F, r_L, r_T=None):
         d['C FEAT-T'] = r_T * C
         d['d4'] = d['brier FEAT-T'] - g['brier POST-CV']
         d['d3 FEAT-T'] = d['C FEAT-T'] - T
+    if r_L1 is not None:                                               # совет 85, п. 8: FEAT-L′ по тождеству (как FEAT-L)
+        d['brier FEAT-L1'] = brier_r(g, r_L1)
+        d['C FEAT-L1'] = r_L1 * C
+        d['d L1'] = d['brier FEAT-L1'] - g['brier POST-CV']
+        d['d3 FEAT-L1'] = d['C FEAT-L1'] - T
+    if r_fix is not None:                                              # совет 85, п. 13: FEAT-0.5 — множитель без обучения
+        d['brier FEAT-0.5'] = brier_r(g, r_fix)
+        d['d 0.5'] = d['brier FEAT-0.5'] - g['brier POST-CV']
     for e, key in (('FEAT-iso-L', 'd iso'), ('FEAT-tau-L', 'd tau'), ('DOC', 'd DOC'), ('RAW', 'd RAW')):
         if f'brier {e}' in g:
             d[key] = g[f'brier {e}'] - g['brier POST-CV']
@@ -406,8 +434,15 @@ def part_b_active(pw_rule, m):
     return bool(p >= POWER_B_MIN and ph >= POWER_B_MIN), dict(p_tau=p, p_tau_hi=ph)
 
 
+def expect_value(p):
+    """Ожидание до прогона: 0,95 · P (до 4 знаков), но не ниже P_FLOOR = 1/(POWER_N + 1) — совет 85, п. 4: ноль попаданий в POWER_N
+    повторах Монте-Карло — не вероятность 0. При P ≥ 5,3·10⁻⁵ (0,95 · P округляется не в ноль) порог ничего не меняет."""
+    return max(round(EXPECT_K * float(p), 4), P_FLOOR)
+
+
 def expectations(power, m, active):
-    """Ожидания до прогона: 0,95 · P(исход) при эффекте архива (μ — среднее точек архива), τ и s архива, выбранных m и активности Б."""
+    """Ожидания до прогона: 0,95 · P(исход) при эффекте архива (μ — среднее точек архива), τ и s архива, выбранных m и активности Б;
+    нижний порог — expect_value."""
     out, k = [], 0
     for rule in RULES:
         pr = power[rule][m]['архив']['rule_f']['tau']['B' if active[rule] else 'A']
@@ -415,9 +450,62 @@ def expectations(power, m, active):
             if not active[rule] and code in ('+2', '-2'):
                 continue
             k += 1
-            out.append(dict(id=f'E{k}', rule=rule, outcome=VERDICT[int(code)], p=pr[code], expect=round(EXPECT_K * pr[code], 4),
+            out.append(dict(id=f'E{k}', rule=rule, outcome=VERDICT[int(code)], p=pr[code], expect=expect_value(pr[code]),
                             mu=power[rule][m]['архив']['mu'], m=m, part_b=active[rule]))
     return out
+
+
+# ───────────── описательное совета 85: r₀, доля сред ниже кромки, страты, разложение Мерфи
+def r0_entry(points, boots, level=DESCR_LEVEL):
+    """r₀ = 2·M1/M2 − 1 по годным средам (тождество §4: среднее d(r) = (1 − r)·M2·(r₀ − r), по точке Δ(r) < 0 ⇔ r > r₀). points[n] и
+    boots[n] — числа среды и повторы с ключами m1, m2. Точка — по средним m1, m2 точек; повтор — по средним m1, m2 повторов с одним
+    номером; повтор, где хоть одна среда дала NaN, выпадает целиком; интервал — M4 (центр в точке)."""
+    names = [n for n in points if np.isfinite(points[n]['m1']) and np.isfinite(points[n]['m2'])]
+    if not names:
+        return dict(r0=float('nan'), ci=[float('nan')] * 2, n_envs=0)
+    M1, M2 = float(np.mean([points[n]['m1'] for n in names])), float(np.mean([points[n]['m2'] for n in names]))
+    pt = 2.0 * M1 / M2 - 1.0
+    b1 = np.vstack([np.asarray(boots[n]['m1'], float) for n in names])
+    b2 = np.vstack([np.asarray(boots[n]['m2'], float) for n in names])
+    ok = np.all(np.isfinite(b1), axis=0) & np.all(np.isfinite(b2), axis=0)
+    bt = 2.0 * b1[:, ok].mean(0) / b2[:, ok].mean(0) - 1.0
+    iv, sd = P.m4(pt, bt, level)
+    return dict(r0=pt, ci=iv, boot_sd=sd, level=level, M1=M1, M2=M2, M1_over_M2=M1 / M2, n_envs=len(names), n_boot_dropped=int((~ok).sum()),
+                note='по точке Δ(r) = Брайер(r·c) − Брайер(POST-CV) < 0 ⇔ r₀ < r < 1; при r_L — П1, при r_T — П4')
+
+
+def below_edge(r_star, edge):
+    """Доля сред с r*_e ниже кромки (1 + r)/2 (совет 85, п. 5): рядом с вердиктом, против прочтения «в каждой среде»."""
+    xs = [float(x) for x in r_star.values() if np.isfinite(x)]
+    nb = int(sum(x < edge for x in xs))
+    return dict(edge=float(edge), n_below=nb, n=len(xs), share=(nb / len(xs) if xs else float('nan')))
+
+
+def deep_carry(X):
+    """Глубокий перенос (совет 85, п. 6): (X + 1) % 100 = 0 — сумма вне диапазона переходит и в разряд десятков тысяч."""
+    return (int(X) + 1) % 100 == 0
+
+
+def murphy(c, t, order=None, k=REL_BINS):
+    """Разложение Брайера по Мерфи (по памяти; описательно, совет 85, п. 2) по k группам равной численности, упорядоченным по заявке
+    (order — порядок задач; по умолчанию — по c, ничьи — по номеру): Брайер = REL − RES + UNC + WB, где REL = Σ w(c̄ − t̄)²
+    (надёжность), RES = Σ w(t̄ − t̄₀)² (разрешение), UNC = t̄₀(1 − t̄₀), WB = Σ w[var(c) − 2·cov(c, t)] — остаток внутри групп.
+    Тождество точное и при дробном t (ничья «поровну»). Одинаковый порядок даёт FEAT = r·c и POST-CV одни группы и одно RES."""
+    c, t = np.asarray(c, float), np.asarray(t, float)
+    o = np.argsort(c, kind='stable') if order is None else np.asarray(order)
+    tb = float(t.mean())
+    rel = res = wb = 0.0
+    groups = [gi for gi in np.array_split(o, min(k, len(c))) if len(gi)]
+    for gi in groups:
+        w = len(gi) / len(c)
+        cg, tg = c[gi], t[gi]
+        cm, tm = float(cg.mean()), float(tg.mean())
+        rel += w * (cm - tm) ** 2
+        res += w * (tm - tb) ** 2
+        wb += w * (float(np.mean((cg - cm) ** 2)) - 2.0 * float(np.mean((cg - cm) * (tg - tm))))
+    brier = float(np.mean(c * c - 2.0 * c * t + t))
+    unc = tb * (1.0 - tb)
+    return dict(rel=rel, res=res, unc=unc, wb=wb, brier=brier, gap=brier - (rel - res + unc + wb), k=len(groups))
 
 
 # ───────────── одна среда
@@ -440,7 +528,7 @@ def point_extras(st, info, F, cl, v, K):
     idi, ood = info['idi'], info['ood']
     t, c = v['t'], cl['POST-CV']
     out = {}
-    for e, r in (('FEAT-L', K['r_L']), ('FEAT-T', K.get('r_T'))):
+    for e, r in (('FEAT-L', K['r_L']), ('FEAT-T', K.get('r_T')), ('FEAT-L1', K.get('r_L1')), ('FEAT-0.5', K.get('r_fix'))):
         if r is None:
             continue
         me = S.meas(t, cl[e])
@@ -451,6 +539,12 @@ def point_extras(st, info, F, cl, v, K):
     t_ag, c_ag = W.agree_per_task(st, idi, ood)
     if not abs(S.meas(t_ag, c_ag)['brier'] - F['brier AGREE']) <= TOL_EQ:
         raise Stop('СТОП: AGREE по задачам (ocdiv2.agree_per_task) разошёлся с ocdiv.agree_conf')
+    order = np.argsort(c, kind='stable')                              # совет 85, п. 2: Мерфи — у POST-CV и FEAT-L одни группы
+    out['murphy'] = {'POST-CV': murphy(c, t, order), 'FEAT-L': murphy(cl['FEAT-L'], t, order), 'AGREE': murphy(c_ag, t_ag)}
+    for e, mu in out['murphy'].items():
+        ref_b = F['brier AGREE'] if e == 'AGREE' else (F['brier POST-CV'] if e == 'POST-CV' else float(brier_r(F, K['r_L'])))
+        if not (abs(mu['gap']) <= TOL_EQ and abs(mu['brier'] - ref_b) <= TOL_EQ):
+            raise Stop(f'СТОП: разложение Мерфи {e} не сошлось с Брайером: остаток {mu["gap"]!r}')
     t_id, c_id = post_cv_id_vec(st, idi)
     if not abs((np.mean(t_id) - np.mean(c_id)) - F['wc POST']) <= TOL_EQ:
         raise Stop('СТОП: заявки POST-CV на ID (вложенная кросс-подгонка) разошлись с wc POST')
@@ -505,10 +599,10 @@ def env_run(env, set_name, K, B, workers, seed_cv=None):
     return out, boots
 
 
-def env_derived(res, boots, r_L, r_T):
+def env_derived(res, boots, r_L, r_T, r_L1=None, r_fix=None):
     """Производные среды: точка, ст. откл. повторов и их сдвиг; повторы производных — для среднего по средам."""
-    dp = {k: float(v) for k, v in derive(res['point'], r_L, r_T).items()}
-    db = derive(boots, r_L, r_T) if boots is not None else None
+    dp = {k: float(v) for k, v in derive(res['point'], r_L, r_T, r_L1, r_fix).items()}
+    db = derive(boots, r_L, r_T, r_L1, r_fix) if boots is not None else None
     sd = {k: float(np.nanstd(db[k], ddof=1)) for k in db} if db is not None else {}
     return dp, db, sd
 
@@ -520,10 +614,12 @@ def _rep_post(fc):
     return [float(np.mean(v['t'])), float(np.mean(v['c']))]
 
 
-def train_length_core(envs, ref, B_L=0, workers=1, r_l_expected=R_L):
+def train_length_core(envs, ref, B_L=0, workers=1, r_l_expected=R_L, r_l1_expected=R_L1, l1_envs=R_L1_ENVS):
     """Обучающий набор «длины» (DESIGN §1.4, Р1): тест OCDIV-02 тем же кодом и теми же зёрнами (SEED_CV2 + off_of, как ocdiv2.test,
     стр. 547–549). Сверка состава и годности сред, T и C POST-CV по средам и r_L с analysis.json OCDIV-02 и с R_L — расхождение
-    больше TOL_REF — СТОП. Пары (заявка, верность) вне диапазона — для FEAT-iso-L и FEAT-tau-L; B_L повторов — чувствительность r_L."""
+    больше TOL_REF — СТОП. Пары (заявка, верность) вне диапазона — для FEAT-iso-L и FEAT-tau-L; B_L повторов — чувствительность r_L.
+    Совет 85, п. 8: оракул вне диапазона каждой среды (как ocdiv2.py, стр. 312) сверяется с analysis.json; r_L′ = ΣT/ΣC по средам
+    с оракулом эталона > 0 — тем же кодом; состав сред и r_L′ против R_L1_ENVS и R_L1 — расхождение — СТОП."""
     names = sorted(envs, key=lambda n: int(envs[n]['meta']['X']))
     if sorted(names) != sorted(ref['envs']):
         raise Stop(f"СТОП: среды «длины» {names} не совпали с analysis.json OCDIV-02 {sorted(ref['envs'])}")
@@ -556,7 +652,10 @@ def train_length_core(envs, ref, B_L=0, workers=1, r_l_expected=R_L):
         ys.append(v['t'])
         T_.append(r['T POST-CV'])
         C_.append(r['C POST-CV'])
-        res[name].update(T=r['T POST-CV'], C=r['C POST-CV'], n_ood=int(len(v['t'])))
+        orc = float(st['corr'][st['keep']][:, info['ood']].any(0).mean())          # как ocdiv2.py, стр. 312
+        if 'oracle_ood' not in rr or not abs(orc - float(rr['oracle_ood'])) <= TOL_REF:
+            raise Stop(f"СТОП: оракул вне диапазона {name} пересчитан {orc!r}, в OCDIV-02 {rr.get('oracle_ood')!r}")
+        res[name].update(T=r['T POST-CV'], C=r['C POST-CV'], n_ood=int(len(v['t'])), oracle_ood=orc)
         if B_L:
             g = np.random.default_rng(seed_list('len', name, 'boot'))
             idi, ood = info['idi'], info['ood']
@@ -568,6 +667,12 @@ def train_length_core(envs, ref, B_L=0, workers=1, r_l_expected=R_L):
     ref_ratio = float(ref['parts_mean']['T POST-CV'] / ref['parts_mean']['C POST-CV'])
     if not (abs(r_L - ref_ratio) <= TOL_REF and abs(r_L - r_l_expected) <= TOL_REF):
         raise Stop(f'СТОП: r_L пересчитан {r_L!r}, в analysis.json {ref_ratio!r}, в коде {r_l_expected!r}')
+    inc = tuple(n for n in names if res[n]['valid'] and float(ref['envs'][n]['oracle_ood']) > 0)    # совет 85, п. 8: порог «> 0»
+    if inc != tuple(l1_envs):
+        raise Stop(f'СТОП: среды r_L′ (оракул > 0) {inc}, в коде {tuple(l1_envs)}')
+    r_L1 = float(sum(res[n]['T'] for n in inc) / sum(res[n]['C'] for n in inc))
+    if not abs(r_L1 - r_l1_expected) <= TOL_REF:
+        raise Stop(f'СТОП: r_L′ пересчитан {r_L1!r}, в коде {r_l1_expected!r}')
     iso_x, iso_y = np.concatenate(xs), np.concatenate(ys)
     tau, tau_info = fit_tau(iso_x, iso_y)
     sens = None
@@ -576,7 +681,9 @@ def train_length_core(envs, ref, B_L=0, workers=1, r_l_expected=R_L):
         sens = dict(B=int(B_L), sd=float(np.std(rb, ddof=1)), q025=float(np.quantile(rb, 0.025)), q975=float(np.quantile(rb, 0.975)))
     K = dict(r_L=float(r_l_expected), iso_x=iso_x, iso_y=iso_y, tau=tau)     # FEAT-L — константа кода (она же в PREREG); пересчёт — сверка
     return dict(r_L=r_L, r_L_ref=ref_ratio, r_L_code=r_l_expected, envs=res, n_pairs=int(len(iso_x)), tau=tau, tau_fit=tau_info,
-                iso_mean=float(np.mean(feat_iso(iso_x, iso_x, iso_y))), r_L_sensitivity=sens), K
+                iso_mean=float(np.mean(feat_iso(iso_x, iso_x, iso_y))), r_L_sensitivity=sens,
+                r_L1=r_L1, r_L1_code=float(r_l1_expected), r_L1_envs=list(inc),
+                oracle={n: res[n].get('oracle_ood') for n in names}), K
 
 
 def train_length(work, B_L, workers):
@@ -807,6 +914,8 @@ def test(dst, mdir, work, B, workers):
     """Анализ теста — после PREREG (DESIGN §4, §5, §10). Константы теста задаются в PREREG; до этого анализ не идёт."""
     assert R_T is not None and M_TEST in M_CHOICES and isinstance(PART_B_ACTIVE, dict) and set(PART_B_ACTIVE) == set(RULES) \
         and TEST_X is not None and len(TEST_X) == M_TEST, 'константы PREREG не записаны: анализ теста не идёт'
+    if not all(deep_carry(x) == (x in DEEP_X) for x in TEST_X):
+        raise Stop(f'СТОП: страты DEEP_X {DEEP_X} не совпали с правилом (X + 1) % 100 = 0 на X теста')
     t00 = time.time()
     d, envs = S.load_new(mdir)
     want = {f'T_X{x}_p3' for x in TEST_X}
@@ -816,7 +925,7 @@ def test(dst, mdir, work, B, workers):
     names_c, dropped = V.effective_crowd(hm)
     check_heads(d, names_c, dropped)
     L, K = train_length(work, 0, workers)                           # после проверки входа: СТОП по входу не ждёт пересчёта «длины»
-    K['r_T'] = R_T
+    K['r_T'], K['r_L1'], K['r_fix'] = R_T, R_L1, R_FIX
     res, boots = {}, {}
     order = sorted(envs, key=lambda n: int(envs[n]['meta']['X']))
     for name in order:
@@ -829,12 +938,13 @@ def test(dst, mdir, work, B, workers):
     method_ok = bool(len(valid) >= int(np.ceil(P.MIN_VALID_FRAC * len(order))))
     dpts, dbts = {}, {}
     for n in valid:
-        dp, db, sd = env_derived(res[n], boots[n], K['r_L'], R_T)
+        dp, db, sd = env_derived(res[n], boots[n], K['r_L'], R_T, R_L1, R_FIX)
         res[n]['derived'], res[n]['derived_sd'] = dp, sd
         dpts[n], dbts[n] = dp, db
     out = dict(mode='test', versions=versions(), code=code_hashes(), B=B, seed=SEED_F, level=LEVEL, z=Z, sesoi=SESOI, r_L=K['r_L'], r_T=R_T,
-               m=M_TEST, part_b_active=PART_B_ACTIVE, crowd_effective=names_c, crowd_dropped=dropped, head_errors=d.get('head_errors', []),
-               length=L, method=dict(ok=method_ok, n_envs=len(order), n_valid=len(valid), valid=valid), envs=res, rules={}, descr={})
+               r_L1=R_L1, r_fix=R_FIX, m=M_TEST, part_b_active=PART_B_ACTIVE, crowd_effective=names_c, crowd_dropped=dropped,
+               head_errors=d.get('head_errors', []), length=L, method=dict(ok=method_ok, n_envs=len(order), n_valid=len(valid), valid=valid),
+               envs=res, rules={}, descr={})
     for rule, (key, label) in RULES.items():
         e = rule_entry({n: dpts[n][key] for n in valid}, {n: dbts[n][key] for n in valid}, PART_B_ACTIVE[rule])
         e['label'] = label
@@ -849,14 +959,68 @@ def test(dst, mdir, work, B, workers):
     out['heterogeneity'] = {rule: A.heterogeneity([dpts[n][key] for n in valid], np.vstack([dbts[n][key] for n in valid]))
                             for rule, (key, _) in RULES.items()}
     out['id_control'] = {n: res[n]['extras']['id_control'] for n in valid}
-    out['edges'] = dict(edge_L=(1 + K['r_L']) / 2, edge_T=(1 + R_T) / 2, r_star={n: dpts[n]['r*'] for n in valid})
+    rs = {n: dpts[n]['r*'] for n in valid}
+    out['edges'] = dict(edge_L=(1 + K['r_L']) / 2, edge_T=(1 + R_T) / 2, edge_L1=(1 + R_L1) / 2, r_star=rs)
+    out.update(descriptive_c85(res, boots, dpts, dbts, valid, out, K))
     out['verdicts'] = {rule: out['rules'][rule]['verdict'] for rule in RULES}
     out['seconds'] = round(time.time() - t00, 1)
     json.dump(out, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=_np)
+    for line in test_lines(out):
+        print(line)
+    return 0
+
+
+def descriptive_c85(res, boots, dpts, dbts, valid, out, K):
+    """Описательное совета 85 (всё без вердикта, вес 0): доля сред ниже кромки рядом с вердиктами П1 и П4; разложение Δ2; r₀ с M4;
+    средние разложения Мерфи; страты по глубине переноса. В rules кладётся только below_edge и decomposition — вердикт не меняется."""
+    add = {}
+    rs = out['edges']['r_star']
+    out['rules']['П1']['below_edge'] = below_edge(rs, out['edges']['edge_L'])
+    out['rules']['П4']['below_edge'] = below_edge(rs, out['edges']['edge_T'])
+    if len(valid) >= 2:
+        pma = {n: -dpts[n]['d AGREE'] for n in valid}                  # Брайер(POST-CV) − Брайер(AGREE)
+        pme = mean_entry(pma, {n: -dbts[n]['d AGREE'] for n in valid}, DESCR_LEVEL)
+        e1, e2 = out['rules']['П1'], out['rules']['П2']
+        gap = e2['delta'] - (e1['delta'] + pme['delta'])
+        if not abs(gap) <= TOL_EQ:
+            raise Stop(f'СТОП: разложение Δ2 = Δ1 + [Брайер(POST-CV) − Брайер(AGREE)] не сошлось: {gap!r}')
+        e2['decomposition'] = dict(formula='Δ2 = Δ1 + [Брайер(POST-CV) − Брайер(AGREE)]', delta2=e2['delta'], delta1=e1['delta'],
+                                   post_minus_agree=pme['delta'], ci_post_minus_agree=pme['ci'], level=DESCR_LEVEL, gap=gap,
+                                   T_POST_CV=float(np.mean([res[n]['point']['T POST-CV'] for n in valid])),
+                                   T_AGREE=float(np.mean([res[n]['point']['T AGREE'] for n in valid])))
+        add['r0'] = r0_entry({n: res[n]['point'] for n in valid}, {n: boots[n] for n in valid})
+    add['murphy'] = {e: {k: float(np.mean([res[n]['extras']['murphy'][e][k] for n in valid])) for k in ('rel', 'res', 'unc', 'wb', 'brier')}
+                     for e in ('POST-CV', 'FEAT-L', 'AGREE')} if valid else {}
+    add['strata'] = {}
+    for sname, deep in (('глубокий перенос', True), ('остальные', False)):
+        ns = [n for n in valid if (res[n]['X'] in DEEP_X) == deep]
+        add['strata'][sname] = dict(X=[res[n]['X'] for n in ns], n=len(ns), rule=('X из DEEP_X: (X + 1) % 100 = 0' if deep else 'прочие X'),
+                                    stats=({k: mean_entry({n: dpts[n][k] for n in ns}, {n: dbts[n][k] for n in ns}, DESCR_LEVEL) for k in STRATA_KEYS}
+                                           if len(ns) >= 2 else {}))
+    return add
+
+
+def test_lines(out):
+    """Сводка анализа теста: вердикты, рядом — доля сред ниже кромки (П1, П4) и разложение Δ2 (П2); затем r₀, Мерфи, страты."""
     for rule in RULES:
         e = out['rules'][rule]
-        print(f"{rule}: Δ {e['delta']:+.4f} M4 [{e['ci'][0]:+.4f}; {e['ci'][1]:+.4f}] t {e.get('t_envs', float('nan')):+.2f} — {e['verdict']}")
-    return 0
+        yield f"{rule}: Δ {e['delta']:+.4f} M4 [{e['ci'][0]:+.4f}; {e['ci'][1]:+.4f}] t {e.get('t_envs', float('nan')):+.2f} — {e['verdict']}"
+        if 'below_edge' in e:
+            b = e['below_edge']
+            yield f"  сред с r* ниже кромки {b['edge']:.4f}: {b['n_below']} из {b['n']} (описательно)"
+        if 'decomposition' in e:
+            dc = e['decomposition']
+            yield (f"  {dc['formula']}: {dc['delta2']:+.4f} = {dc['delta1']:+.4f} + ({dc['post_minus_agree']:+.4f}); доля верных: POST-CV "
+                   f"{dc['T_POST_CV']:.4f}, AGREE {dc['T_AGREE']:.4f} (описательно)")
+    if out.get('r0'):
+        r0 = out['r0']
+        yield (f"r₀ = 2·M1/M2 − 1 = {r0['r0']:.4f}, M4 при {r0['level']} [{r0['ci'][0]:.4f}; {r0['ci'][1]:.4f}]; M1/M2 {r0['M1_over_M2']:.4f}; "
+               f"r_L {out['r_L']:.4f}, r_T {out['r_T']:.4f}, r_L′ {out['r_L1']:.4f}, FEAT-0.5 — {out['r_fix']} (описательно)")
+    for e, mu in out.get('murphy', {}).items():
+        yield f"Мерфи {e}: надёжность {mu['rel']:.4f}, разрешение {mu['res']:.4f}, неопределённость {mu['unc']:.4f}, внутри групп {mu['wb']:+.4f}"
+    for sname, s in out.get('strata', {}).items():
+        d1 = s['stats'].get('d1')
+        yield f"страта «{sname}» (X {s['X']}): сред {s['n']}" + (f"; Δ1 {d1['delta']:+.4f} [{d1['ci'][0]:+.4f}; {d1['ci'][1]:+.4f}]" if d1 else '')
 
 
 def main(argv=None):

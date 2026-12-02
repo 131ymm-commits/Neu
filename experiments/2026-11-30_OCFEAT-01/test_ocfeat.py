@@ -20,6 +20,10 @@
   Целиком на заглушках: pilot_arch (сборка и «длина» подменены), режим test (константы PREREG подставлены временно), load_archive
   и train_length (сборка и загрузка подменены; сырые ответы не читаются; эталоны analysis.json OCDIV-02 и pilot.json пилота 2 —
   готовые разборы). Замок свежести X — во второй части (ocfeat_extract.py).
+  Совет 85: разложение Δ2 = Δ1 + [Брайер(POST-CV) − Брайер(AGREE)] — тождество на точке и в повторах; разложение Мерфи — тождество
+  (и при дробном t), у FEAT-L и POST-CV одно RES; r₀ — точка, центр M4, выпадение повторов с NaN, тождество со средним d(r);
+  доля сред ниже кромки; порог ожиданий 1/200 001; FEAT-L′ (оракул «длины» сверяется, r_L′ и состав сред — СТОП при расхождении)
+  и FEAT-0.5; константы R_L1, R_L1_ENVS — по analysis.json, DEEP_X — по правилу (X + 1) % 100 = 0; режим test печатает всё это.
   python3 test_ocfeat.py        печатает ✓/✗ и «провалов: N»."""
 import copy
 import json
@@ -99,7 +103,7 @@ def F_of(c, t):
             'm2': float(np.mean(c * c)), 'brier AGREE': m['brier'] + 0.01, 'brier ONE-BEST': m['brier'], 'brier CONF': m['brier']}
 
 
-K0 = dict(r_L=F.R_L, r_T=0.68, iso_x=np.linspace(0, 1, 50), iso_y=np.linspace(0, 1, 50) ** 2, tau=3.0)
+K0 = dict(r_L=F.R_L, r_T=0.68, r_L1=F.R_L1, r_fix=F.R_FIX, iso_x=np.linspace(0, 1, 50), iso_y=np.linspace(0, 1, 50) ** 2, tau=3.0)
 
 
 def main():
@@ -181,7 +185,8 @@ def main():
     same = all(np.array_equal(cl0[e], cl1[e]) for e in cl0) and np.array_equal(ag0, ag1)
     rs0 = float(np.mean(cl0['POST-CV'] * v0['t']) / np.mean(cl0['POST-CV'] ** 2))
     rs1 = float(np.mean(cl1['POST-CV'] * v1['t']) / np.mean(cl1['POST-CV'] ** 2))
-    check('К5: перестановка правды вне диапазона не меняет заявок (8 оценщиков и AGREE)', same, ', '.join(sorted(cl0)))
+    check(f'К5: перестановка правды вне диапазона не меняет заявок ({len(cl0)} оценщиков и AGREE)', same and {'FEAT-L1', 'FEAT-0.5'} <= set(cl0),
+          ', '.join(sorted(cl0)))
     check('К5: перестановка правды меняет r* (ORACLE)', abs(rs0 - rs1) > 1e-6, f'r* {rs0:.4f} → {rs1:.4f}')
 
     # К6
@@ -311,8 +316,9 @@ def main():
     for e in ('DOC', 'RAW', 'FEAT-iso-L', 'FEAT-tau-L'):
         check(f'{e}: заявки в [0, 1]', bool(np.all((cl0[e] >= 0) & (cl0[e] <= 1))))
 
-    # «Длина»: сверка с analysis.json
-    lens = {f'L_X{x}_p3': stub_env(f'L_X{x}_p3', x, n=400, seed=20 + i, fam='length', ood_mult=0.3) for i, x in enumerate((9, 99, 999, 9999, 99999))}
+    # «Длина»: сверка с analysis.json; r_L′ (совет 85, п. 8) — по средам с оракулом вне диапазона > 0 (у X = 99999 заглушки он 0)
+    lens = {f'L_X{x}_p3': stub_env(f'L_X{x}_p3', x, n=400, seed=20 + i, fam='length', ood_mult=(0.0 if x == 99999 else 0.3))
+            for i, x in enumerate((9, 99, 999, 9999, 99999))}
     ref = dict(envs={}, parts_mean={})
     Ts, Cs = [], []
     for nm, e in lens.items():
@@ -321,26 +327,44 @@ def main():
         nk = [infi['names'][k] for k in infi['keep']]
         fxi = next((i for i, x in enumerate(nk) if x.split('@')[0] == V.FIXED_NEW), None)
         r = V.stats_div(sti, infi['idi'], infi['ood'], fxi)
+        orc = float(sti['corr'][sti['keep']][:, infi['ood']].any(0).mean())             # как ocdiv2.py, стр. 312
         ref['envs'][nm] = dict(point={'T POST-CV': r['T POST-CV'], 'C POST-CV': r['C POST-CV']}, seeds=dict(cv=seed), valid=bool(infi['valid']),
-                               crowd=[x.split('@')[0] for x in nk])
+                               crowd=[x.split('@')[0] for x in nk], oracle_ood=orc)
         Ts.append(r['T POST-CV'])
         Cs.append(r['C POST-CV'])
     ref['parts_mean'] = {'T POST-CV': float(np.mean(Ts)), 'C POST-CV': float(np.mean(Cs))}
     rl = float(np.mean(Ts) / np.mean(Cs))
-    Lout, KL = F.train_length_core(lens, ref, B_L=4, workers=1, r_l_expected=rl)
+    inc = tuple(n for n in lens if ref['envs'][n]['valid'] and ref['envs'][n]['oracle_ood'] > 0)
+    rl1 = float(sum(ref['envs'][n]['point']['T POST-CV'] for n in inc) / sum(ref['envs'][n]['point']['C POST-CV'] for n in inc))
+    TL = dict(r_l_expected=rl, r_l1_expected=rl1, l1_envs=inc)
+    Lout, KL = F.train_length_core(lens, ref, B_L=4, workers=1, **TL)
     check('«длина»: пересчёт сходится с эталоном; r_L, τ и пары для изотоники есть', abs(Lout['r_L'] - rl) <= 1e-12 and KL['tau'] > 0
           and len(KL['iso_x']) == sum(v.get('n_ood', 0) for v in Lout['envs'].values()),
           f"r_L {Lout['r_L']:.4f}, τ {Lout['tau']:.3g}, ст. откл. r_L по повторам {Lout['r_L_sensitivity']['sd']:.4f}")
+    check('«длина», r_L′: среды с оракулом > 0 (среда с оракулом 0 — вне), ΣT/ΣC тем же кодом', Lout['r_L1_envs'] == list(inc) and len(inc) == 4
+          and 'L_X99999_p3' not in inc and abs(Lout['r_L1'] - rl1) <= 1e-12, f"среды {list(inc)}, r_L′ {Lout['r_L1']:.4f} при r_L {Lout['r_L']:.4f}")
     ref_bad = copy.deepcopy(ref)
     ref_bad['envs']['L_X99_p3']['point']['T POST-CV'] += 1e-8
-    check('«длина»: сдвиг эталона на 1e-8 — СТОП', raises(lambda: F.train_length_core(lens, ref_bad, r_l_expected=rl)))
+    check('«длина»: сдвиг эталона на 1e-8 — СТОП', raises(lambda: F.train_length_core(lens, ref_bad, **TL)))
     ref_bad = copy.deepcopy(ref)
     ref_bad['envs']['L_X9_p3']['seeds']['cv'] += 1
-    check('«длина»: чужое зерно частей — СТОП', raises(lambda: F.train_length_core(lens, ref_bad, r_l_expected=rl)))
-    check('«длина»: r_L в коде не тот — СТОП', raises(lambda: F.train_length_core(lens, ref, r_l_expected=rl + 1e-6)))
+    check('«длина»: чужое зерно частей — СТОП', raises(lambda: F.train_length_core(lens, ref_bad, **TL)))
+    check('«длина»: r_L в коде не тот — СТОП', raises(lambda: F.train_length_core(lens, ref, **dict(TL, r_l_expected=rl + 1e-6))))
+    ref_bad = copy.deepcopy(ref)
+    ref_bad['envs']['L_X999_p3']['oracle_ood'] += 1e-8
+    ok_or = raises(lambda: F.train_length_core(lens, ref_bad, **TL))
+    ok_r1 = raises(lambda: F.train_length_core(lens, ref, **dict(TL, r_l1_expected=rl1 + 1e-6)))
+    ok_en = raises(lambda: F.train_length_core(lens, ref, **dict(TL, l1_envs=inc[:-1])))
+    check('«длина», r_L′: оракул эталона не сошёлся с данными, не тот r_L′, не тот состав сред — СТОП', ok_or and ok_r1 and ok_en)
     with open(os.path.join(F.ROOT, F.LEN_REF), encoding='utf-8') as fh:
-        pm = json.load(fh)['parts_mean']
+        lref = json.load(fh)
+    pm = lref['parts_mean']
     check('R_L в коде = T/C parts_mean OCDIV-02 (analysis.json)', abs(F.R_L - pm['T POST-CV'] / pm['C POST-CV']) <= 1e-15, f'{F.R_L:.12f}')
+    srt = sorted(lref['envs'], key=lambda n: int(n.split('_X')[1].split('_')[0]))
+    inc_r = tuple(n for n in srt if lref['envs'][n]['valid'] and lref['envs'][n]['oracle_ood'] > 0)
+    rl1_r = sum(lref['envs'][n]['point']['T POST-CV'] for n in inc_r) / sum(lref['envs'][n]['point']['C POST-CV'] for n in inc_r)
+    check('R_L1 и R_L1_ENVS в коде = analysis.json (оракул > 0: L_X9999 с 0,005 входит, L_X99999 с 0 — нет); FEAT-0.5 — r = 0,5',
+          F.R_L1_ENVS == inc_r and abs(F.R_L1 - rl1_r) <= 1e-15 and F.R_FIX == 0.5, f"{list(inc_r)}, r_L′ {F.R_L1:.12f}")
     # Константы теста = вывод разбора архива (gha_out/ocfeat_pilot_arch/pilot_arch.json); X теста — первые M_TEST свежих X
     import ocfeat_extract as XF
     with open(os.path.join(F.ROOT, 'gha_out/ocfeat_pilot_arch/pilot_arch.json'), encoding='utf-8') as fh:
@@ -350,6 +374,51 @@ def main():
            and len(F.TEST_X) == F.M_TEST and pa['length']['r_L'] == F.R_L and not Ar['stop'] and len(Ar['valid']) == 34)
     check('константы теста = pilot_arch.json (r_T, m, активность Б), X теста = первые m свежих X, r_L тот же', okc,
           f"r_T {Ar['r_T']}, m {Ar['m_choice']['m']}, Б {Ar['part_b_active']}")
+    check('страты: DEEP_X = X теста с (X + 1) % 100 = 0 — 499, 599, 699, 799 (перенос в разряд десятков тысяч)',
+          F.DEEP_X == tuple(x for x in F.TEST_X if (x + 1) % 100 == 0) == (499, 599, 699, 799) and all(F.deep_carry(x) == (x in F.DEEP_X) for x in F.TEST_X),
+          str(F.DEEP_X))
+
+    # Совет 85: разложение Δ2, Мерфи, r₀, доля сред ниже кромки, порог ожиданий, FEAT-L′ и FEAT-0.5
+    keys85 = ('T POST-CV', 'C POST-CV', 'brier POST-CV', 'ioi POST-CV', 'm1', 'm2', 'brier AGREE', 'brier ONE-BEST', 'brier CONF')
+    Fa = {k: g.uniform(0.05, 0.9, 400) for k in keys85}                                    # «повторы»: массивы
+    da = F.derive(Fa, F.R_L, F.R_T, F.R_L1, F.R_FIX)
+    dp_ = F.derive(Fst, F.R_L, F.R_T, F.R_L1, F.R_FIX)
+    gap2 = max(float(np.max(np.abs(da['d2'] - (da['d1'] + (Fa['brier POST-CV'] - Fa['brier AGREE']))))),
+               abs(float(dp_['d2']) - (float(dp_['d1']) + (Fst['brier POST-CV'] - Fst['brier AGREE']))))
+    check('разложение Δ2 = Δ1 + [Брайер(POST-CV) − Брайер(AGREE)] — тождество на точке и в повторах', gap2 <= 1e-12, f'наибольшее расхождение {gap2:.1e}')
+    worst_m, res_gap = 0.0, 0.0
+    for _ in range(2000):
+        n = int(g.integers(5, 300))
+        c = g.uniform(0, 1, n)
+        t = np.where(g.uniform(size=n) < 0.2, g.uniform(size=n), (g.uniform(size=n) < c).astype(float))     # дробные t — как ничья «поровну»
+        worst_m = max(worst_m, abs(F.murphy(c, t)['gap']))
+        o = np.argsort(c, kind='stable')
+        res_gap = max(res_gap, abs(F.murphy(float(g.uniform(0.05, 1.0)) * c, t, o)['res'] - F.murphy(c, t, o)['res']))
+    check('Мерфи: Брайер = надёжность − разрешение + неопределённость + остаток внутри групп (до 1e-12, и при дробном t); у r·c и c одно разрешение',
+          worst_m <= 1e-12 and res_gap <= 1e-15, f'остаток {worst_m:.1e}, разность разрешений {res_gap:.1e}')
+    pts0 = {f'e{i}': {'m1': float(g.uniform(0.2, 0.5)), 'm2': float(g.uniform(0.5, 0.8))} for i in range(12)}
+    bts0 = {n: {'m1': v['m1'] + g.normal(0, 0.01, 300) + 0.005, 'm2': v['m2'] + g.normal(0, 0.01, 300)} for n, v in pts0.items()}
+    bts0['e0']['m1'][:7] = np.nan
+    r0e = F.r0_entry(pts0, bts0)
+    M1_, M2_ = np.mean([v['m1'] for v in pts0.values()]), np.mean([v['m2'] for v in pts0.values()])
+    Fs = [F_of(g.uniform(0, 1, 200), (g.uniform(size=200) < g.uniform(0.2, 0.8)).astype(float)) for _ in range(9)]
+    M1s, M2s = np.mean([x['m1'] for x in Fs]), np.mean([x['m2'] for x in Fs])
+    r0s = 2 * M1s / M2s - 1
+    id_gap = max(abs(float(np.mean([F.derive(x, r)['d1'] for x in Fs])) - (1 - r) * M2s * (r0s - r)) for r in (0.29, 0.5, 0.63))
+    check('r₀ = 2·M1/M2 − 1: точка, центр M4, повторы с NaN выпадают; среднее d(r) = (1 − r)·M2·(r₀ − r)', abs(r0e['r0'] - (2 * M1_ / M2_ - 1)) < 1e-15
+          and abs((r0e['ci'][0] + r0e['ci'][1]) / 2 - r0e['r0']) < 1e-12 and r0e['n_boot_dropped'] == 7 and id_gap <= 1e-12,
+          f"r₀ {r0e['r0']:.4f}, выпало {r0e['n_boot_dropped']}, тождество {id_gap:.1e}")
+    be = F.below_edge({'a': 0.5, 'b': 0.7, 'c': float('nan'), 'd': 0.64}, 0.6452)
+    check('доля сред ниже кромки: NaN не считается', be['n_below'] == 2 and be['n'] == 3, str(be))
+    evs = (F.expect_value(0.0), F.expect_value(1e-5), F.expect_value(0.001465), F.expect_value(0.397015))
+    check('ожидания: ноль Монте-Карло — 1/200 001, не 0; прочие — 0,95 · P', evs[0] == F.P_FLOOR == 1 / 200001 and evs[1] == F.P_FLOOR
+          and evs[2] == 0.0014 and evs[3] == 0.3772, str(evs))
+    Fx = F_of(g.uniform(0, 1, 300), (g.uniform(size=300) < 0.5).astype(float))
+    dx5 = F.derive(Fx, F.R_L, None, F.R_L1, F.R_FIX)
+    ok5 = abs(float(dx5['d 0.5']) - (float(F.brier_r(Fx, 0.5)) - Fx['brier POST-CV'])) <= 1e-15 \
+        and abs(float(dx5['d L1']) - (float(F.brier_r(Fx, F.R_L1)) - Fx['brier POST-CV'])) <= 1e-15 \
+        and abs(float(dx5['d3 FEAT-L1']) - (F.R_L1 * Fx['C POST-CV'] - Fx['T POST-CV'])) <= 1e-15
+    check('FEAT-L′ и FEAT-0.5: разности Брайера с POST-CV — по тождеству; C(FEAT-L′) − T', ok5)
 
     # Разбор архива на заглушках целиком
     arch = {f'T_X{x}_p3': stub_env(f'T_X{x}_p3', x, n=400, seed=100 + i, ood_mult=0.55 + 0.05 * (i % 4)) for i, x in enumerate((479, 489, 499, 509, 519, 529))}
@@ -414,6 +483,18 @@ def main():
         check('режим test на заглушках: правила с вердиктом, без части Б — не выше «в среднем этих сред», П3 — описание', code == 0 and okv and nob
               and jt['method']['n_valid'] >= 20 and 'П3 (описательно, вес 0)' in jt['descr'] and set(jt['heterogeneity']) == set(F.RULES),
               ' | '.join(f"{r}: {jt['rules'][r]['verdict']}" for r in F.RULES))
+        valid_t = jt['method']['valid']
+        deep_t = [x for x in (599, 699, 799) if f'T_X{x}_p3' in valid_t]
+        b1, b4 = jt['rules']['П1']['below_edge'], jt['rules']['П4']['below_edge']
+        rs_t = list(jt['edges']['r_star'].values())
+        dc = jt['rules']['П2']['decomposition']
+        ok85 = (b1['n_below'] == sum(v < b1['edge'] for v in rs_t) and b4['n_below'] == sum(v < b4['edge'] for v in rs_t)
+                and abs(dc['delta2'] - (dc['delta1'] + dc['post_minus_agree'])) <= 1e-12 and jt['r0']['n_envs'] == len(valid_t)
+                and set(jt['murphy']) == {'POST-CV', 'FEAT-L', 'AGREE'} and jt['strata']['глубокий перенос']['X'] == deep_t
+                and jt['strata']['остальные']['n'] == len(valid_t) - len(deep_t) and all(k in jt['descr'] for k in ('d L1', 'd3 FEAT-L1', 'd 0.5'))
+                and all(abs(m['gap']) <= 1e-12 for n in valid_t for m in jt['envs'][n]['extras']['murphy'].values()))
+        check('режим test на заглушках: описательное совета 85 — доля сред ниже кромки (П1, П4), разложение Δ2, r₀, Мерфи, страты, FEAT-L′, FEAT-0.5',
+              ok85, f"ниже кромки П1 {b1['n_below']} из {b1['n']}, глубокий перенос {deep_t}, r₀ {jt['r0']['r0']:.4f}")
     finally:
         F.R_T, F.M_TEST, F.PART_B_ACTIVE, F.TEST_X, F.train_length, S.load_new = saved
     # load_archive: сборка и загрузка подменены (сырые ответы не читаются) — состав сред, толпа, время на задачу

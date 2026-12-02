@@ -14,7 +14,7 @@ distill05_extract.py (стр. 25–31); зарегистрированный к�
 Диапазоны a разных X не пересекаются, поэтому пара (a, b) свежей среды не может совпасть ни с одной прежней (тест проверяет и прямо).
   python3 ocfeat_extract.py --model REPO [--revision REV] --envs NAME,... --out DIR [--bs 16] [--limit N]
   python3 ocfeat_extract.py merge ВЫХОД 24|40 ШАБЛОН_ПАПОК...      — сборка (сверка задач, ключей, подсказки, ревизий; СТОП)
-  python3 ocfeat_extract.py repcheck ВЫХОД.json [КОРЕНЬ_gha_out]  — повторы против основных заданий (детерминизм, описательно)
+  python3 ocfeat_extract.py repcheck ВЫХОД.json [КОРЕНЬ_gha_out]  — повторы против основных заданий (детерминизм; несовпадение — СТОП)
   python3 ocfeat_extract.py fresh 24|40                           — замок свежести и список сред
 В лог задания точность и счёт ответов не пишутся (замок ERRORS № 180): только время по средам. main всегда возвращает код выхода
 (ERRORS № 233)."""
@@ -41,6 +41,15 @@ M_CHOICES = (24, 40)
 X_START, X_STEP = 479, 10
 N_TASKS = 1100
 N_HEADS = 7
+# совет 85, п. 10: число потоков torch закреплено и пишется в machine.txt задания. ocdiv2_extract.run (стр. 107) ставит
+# os.cpu_count() — у раннеров GitHub это 4 (machine.txt разбора архива и сухого прогона), то есть прибор DISTILL-05 тот же.
+TORCH_THREADS = 4
+# совет 85, п. 10: повторы детерминизма — СТОП до бутстрепа. Ответы (answer, correct, n_tok) — совпадение 100 %; logp побайтно между
+# разными процессорами не совпадает (DISTILL-05: доля равных logp 0 и 0,0009; OCDIV-02…04: наибольшая |Δ logp| 1,49·10⁻⁴ при ответах
+# 100 %, 7 сравнений) — поэтому для logp допуск REP_LOGP_TOL, около 7 таких расхождений.
+REP_N = 3
+REP_COLS = ('answer', 'correct', 'n_tok')
+REP_LOGP_TOL = 1e-3
 # диапазоны a старых опытов (до сред вида a ∈ [100·X, 100·X + 99] с таблицами фаз); источник — файл и строки, тест сверяет по тексту
 OLD_A_RANGES = {'OCGEO-01 ocgeo_extract_test.py:64 (a от 10 до 99)': (10, 99),
                 'OCCOR-01 occor_extract.py:56 (A_RANGE)': (100, 199),
@@ -123,6 +132,19 @@ def check_fresh(xs):
 
 
 # ───────────── извлечение (прибор DISTILL-05)
+def fix_torch_threads(torch, n=TORCH_THREADS):
+    """Закрепить число потоков torch (совет 85, п. 10): ocdiv2_extract.run зовёт torch.set_num_threads(os.cpu_count() or 4) —
+    зарегистрированный код не меняется, вызов в этом процессе ставит n. Возвращает число потоков после закрепления."""
+    orig = getattr(torch.set_num_threads, '_ocfeat_orig', torch.set_num_threads)
+
+    def fixed(_k):
+        orig(n)
+    fixed._ocfeat_orig = orig
+    torch.set_num_threads = fixed
+    orig(n)
+    return torch.get_num_threads()
+
+
 def extract(argv):
     ap = argparse.ArgumentParser(description='OCFEAT-01: ответы одной головы на средах фазы testF')
     ap.add_argument('--model', required=True)
@@ -149,8 +171,15 @@ def extract(argv):
     res = dict(experiment='OCFEAT-01', phase=PHASE, model=a.model, limit=a.limit,
                envs=[dict(name=e['name'], family=e['family'], X=e['X'], p=e['p'], max_new=e['max_new'], n=len(e['problems']), idx=e['idx'],
                           keys=[[q['a'], q['b']] for q in e['problems']], prompt_sha256=X2.DX.prompt_sha(e['prompt_head'])) for e in envs])
+    mach = os.path.join(a.out, 'machine.txt')
     try:
+        import torch                             # только в задании извлечения: сборка, сверка повторов и тесты идут без torch
+        nt = fix_torch_threads(torch)
+        with open(mach, 'a', encoding='utf-8') as fh:
+            fh.write(f'torch потоков: {nt} (закреплено {TORCH_THREADS}; os.cpu_count() = {os.cpu_count()})\n')
         res.update(X2.run(a.model, a.revision, envs, a.bs, log))
+        with open(mach, 'a', encoding='utf-8') as fh:
+            fh.write(f'torch потоков после прогона: {torch.get_num_threads()}\n')
     except Exception as e:                       # не загрузилась или упала — записываем, задание не валим (как в DISTILL-02/04/05)
         res['error'] = f'{type(e).__name__}: {str(e)[:500]}'
         log('ОШИБКА', res['error'])
@@ -183,26 +212,43 @@ def merge(out_dir, m, patterns):
 
 
 def repcheck(dst, root=None):
-    """Повторы ocfeat_rep_* против ocfeat_test_* той же головы и среды: доля совпавших значений по столбцам (rep_check_d4.compare)
-    и наибольшая |Δ logp| (описательно; сырые ответы читает только задание анализа после регистрации)."""
+    """Повторы ocfeat_rep_* против ocfeat_test_* той же головы и среды (rep_check_d4.compare) — в задании анализа до сборки и бутстрепа.
+    СТОП (код 1; совет 85, п. 10), если повторов не REP_N, у повтора нет пары или общей среды, среды пары расходятся, доля совпавших
+    ответов (REP_COLS) меньше 1 или наибольшая |Δ logp| больше REP_LOGP_TOL. Перезапуск анализа — только по решению, записанному в RUNS."""
     sys.path.insert(0, os.path.join(EXP, '2026-11-19_DISTILL-04'))
     import rep_check_d4 as R
     root = root or os.path.join(ROOT, 'gha_out')
-    out = {}
-    for rd in sorted(glob.glob(os.path.join(root, 'ocfeat_rep_*'))):
+    out, stop = {}, []
+    reps = sorted(glob.glob(os.path.join(root, 'ocfeat_rep_*')))
+    if len(reps) != REP_N:
+        stop.append(f'повторов {len(reps)}, нужно {REP_N}')
+    for rd in reps:
         name = os.path.basename(rd)
         td = os.path.join(root, name.replace('ocfeat_rep_', 'ocfeat_test_', 1))
-        rc, tc = R.cols_of(rd), R.cols_of(td)
+        rc, tc = R.cols_of(rd), (R.cols_of(td) if os.path.isdir(td) else {})
         envs = sorted(set(rc) & set(tc))
-        dl = {}
+        dl, cols = {}, {}
         for e in envs:
             pairs = [(x, y) for x, y in zip(rc[e].get('logp') or [], tc[e].get('logp') or []) if x is not None and y is not None]
             dl[e] = max((abs(x - y) for x, y in pairs), default=None)
-        out[name] = dict(test_job=os.path.basename(td), envs=envs, columns={e: R.compare(rc[e], tc[e]) for e in envs},
-                         max_abs_dlogp=dl, missing=sorted(set(rc) ^ set(tc)))
-        print(name, '|', {e: {k: v['equal_share'] for k, v in out[name]['columns'][e].items()} for e in envs}, '| |Δ logp| ≤', dl, flush=True)
+            cols[e] = R.compare(rc[e], tc[e])
+            bad = [k for k in REP_COLS if (cols[e].get(k) or {}).get('equal_share') != 1.0]
+            if bad:
+                stop.append(f'{name} {e}: ответы не совпали ({bad})')
+            if dl[e] is not None and dl[e] > REP_LOGP_TOL:
+                stop.append(f'{name} {e}: |Δ logp| {dl[e]:.3g} > {REP_LOGP_TOL}')
+        missing = sorted(set(rc) ^ set(tc))
+        if not envs or missing:
+            stop.append(f'{name}: общих сред {len(envs)}, расходятся {missing} (пара {os.path.basename(td)})')
+        out[name] = dict(test_job=os.path.basename(td), envs=envs, columns=cols, max_abs_dlogp=dl, missing=missing)
+        print(name, '|', {e: {k: v['equal_share'] for k, v in cols[e].items()} for e in envs}, '| |Δ logp| ≤', dl, flush=True)
     with open(dst, 'w', encoding='utf-8') as fh:
-        json.dump(dict(jobs=out, n_jobs=len(out)), fh, ensure_ascii=False, indent=1)
+        json.dump(dict(jobs=out, n_jobs=len(out), stop=stop, ok=not stop, rule=dict(n=REP_N, cols=REP_COLS, logp_tol=REP_LOGP_TOL)), fh,
+                  ensure_ascii=False, indent=1)
+    if stop:
+        print('СТОП: повторы детерминизма не совпали —', stop, flush=True)
+        return 1
+    print(f'повторы: совпали ({len(out)} из {REP_N}; ответы — 100 %, |Δ logp| ≤ {REP_LOGP_TOL})', flush=True)
     return 0
 
 

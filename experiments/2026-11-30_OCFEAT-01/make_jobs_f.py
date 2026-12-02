@@ -8,9 +8,11 @@
   python3 make_jobs_f.py test --m 24|40 --dir DIR   — 7·m заданий извлечения ocfeat_test_<голова>_T_X<X>_p3 (прибор test7 DISTILL-05: те же
                                                        версии пакетов, жадный вывод, 1100 задач), 3 повтора ocfeat_rep_… (головы и среды —
                                                        случайно, зерно SEED_REP) и задание анализа ocfeat_sum_test (один раз, после всех)
-  python3 make_jobs_f.py dry --dir DIR              — сухой прогон ocfeat_dry (до регистрации): режим test целиком на заглушках размера теста
+  python3 make_jobs_f.py dry --dir DIR              — сухой прогон ocfeat_dry2 (до регистрации, после правок совета 85): режим test целиком
+                                                       на заглушках размера теста, СТОП-случаи сборки и повторов, пересчёт r_L′, время
   python3 make_jobs_f.py check [--dir DIR]          — замок № 205: шаблоны в DIR (по умолчанию jobs/) совпадают с выводом генератора побайтно;
-                                                       m берётся из шаблона анализа; ocfeat_pilot_arch.sh (часть 1, уже прогнан) — вне замка
+                                                       m берётся из шаблона анализа; ocfeat_pilot_arch.sh (часть 1) и ocfeat_dry.sh (первый
+                                                       сухой прогон) уже прогнаны — вне замка (одно имя — один прогон, ERRORS № 164)
 main всегда возвращает код выхода (ERRORS № 233)."""
 import filecmp
 import glob
@@ -28,9 +30,10 @@ import make_jobs_d5 as MJ5  # noqa: E402   DISTILL-05: KEY — короткие 
 
 KEY = MJ5.KEY
 CROWD = MJ5.ocdiv.CROWD
-SEED_REP, REP_N = 9_970_200, 3
+SEED_REP, REP_N = 9_970_200, XF.REP_N                   # REP_N — один источник: ocfeat_extract (сверка повторов)
 B_TEST = 10_000
-HAND_MADE = ('ocfeat_pilot_arch.sh',)            # часть 1: написан вручную и уже прогнан — вне замка генератора
+HAND_MADE = ('ocfeat_pilot_arch.sh', 'ocfeat_dry.sh')   # уже прогнаны, их копии в gha_par/ — в хешах: часть 1 (вручную) и первый сухой
+                                                        # прогон (до совета 85) — вне замка генератора; новый сухой прогон — ocfeat_dry2
 
 HEAD = """#!/bin/bash
 # OCFEAT-01 «ОЦЕНЩИК-ПРИЗНАК-СДВИГА»: {what}
@@ -66,9 +69,9 @@ TESTS = """step "тесты на заглушках" bash -c "python3 $E/test_oc
 """
 SUM_TEST = ANALYSIS_ENV + """step "сверка хешей" bash -o pipefail -c "python3 $E/prereg_hashes_f.py --verify | tee '$OUT/hashes.log'"
 """ + PIP_ANALYSIS + """{machine}step "замок № 180" bash -o pipefail -c "python3 tools/test_raw_status.py | tee '$OUT/raw_status_test.log' | tail -1"
-""" + TESTS + """step "сборка" bash -o pipefail -c "python3 $E/ocfeat_extract.py merge '$WORK/test' {m} 'gha_out/ocfeat_test_*_T_X*_p3' | tee '$OUT/merge.log'"
+""" + TESTS + """step "повторы детерминизма (несовпадение — СТОП до бутстрепа)" bash -o pipefail -c "python3 $E/ocfeat_extract.py repcheck '$OUT/rep.json' | tee '$OUT/rep.log'"
+step "сборка" bash -o pipefail -c "python3 $E/ocfeat_extract.py merge '$WORK/test' {m} 'gha_out/ocfeat_test_*_T_X*_p3' | tee '$OUT/merge.log'"
 step "анализ" bash -o pipefail -c "python3 $E/ocfeat.py test '$OUT/test.json' '$WORK/test' --work '$WORK' --boot {B} --workers $CORES | tee '$OUT/test.log'"
-step "повторы" bash -o pipefail -c "python3 $E/ocfeat_extract.py repcheck '$OUT/rep.json' | tee '$OUT/rep.log'"
 echo "конец: $(date -u +%H:%M:%S)" | tee -a "$OUT/machine.txt"
 """
 DRY = ANALYSIS_ENV + PIP_ANALYSIS + """{machine}""" + TESTS + """step "сухой прогон" bash -o pipefail -c "python3 $E/dry_ocfeat.py all '$OUT/dry.json' --work '$WORK' --workers $CORES | tee '$OUT/dry.log'"
@@ -119,9 +122,9 @@ def gen_test(dst, m):
                    'echo "sha256 ответов теста (по списку файлов): $(ls gha_out/ocfeat_test_*_T_X*_p3/answers_*.json 2>/dev/null | sort | xargs -r sha256sum | sha256sum | cut -c1-16)"',
                    'echo "sha256 кода: $(sha256sum $E/ocfeat.py $E/ocfeat_extract.py | cut -c1-16 | tr \'\\n\' \' \')"'])
     out.append(write(dst, 'ocfeat_sum_test', f'анализ теста — один раз, после всех {7 * m} заданий извлечения и {REP_N} повторов '
-                     f'(PREREG-OCFEAT-01.md): сверка хешей регистрации (расхождение — СТОП), замок № 180, тесты на заглушках (0 провалов), сборка '
-                     f'{m} сред testF (7·m файлов, иначе СТОП), анализ П1, П2, П4 (B = {B_TEST}), сверка повторов (описательно). Сборка — в mktemp -d, '
-                     'в вывод не идёт.', SUM_TEST.format(machine=mac, m=m, B=B_TEST)))
+                     f'(PREREG-OCFEAT-01.md): сверка хешей регистрации (расхождение — СТОП), замок № 180, тесты на заглушках (0 провалов), сверка '
+                     f'повторов детерминизма (несовпадение — СТОП до бутстрепа, совет 85), сборка {m} сред testF (7·m файлов, иначе СТОП), анализ П1, '
+                     f'П2, П4 (B = {B_TEST}) с описательным совета 85. Сборка — в mktemp -d, в вывод не идёт.', SUM_TEST.format(machine=mac, m=m, B=B_TEST)))
     return out
 
 
@@ -129,9 +132,10 @@ def gen_dry(dst):
     os.makedirs(dst, exist_ok=True)
     mac = machine(['echo "заданий «длины» (обучение FEAT-L): $(ls -d gha_out/ocdiv2_test_*_L_X*_p3 | wc -l)"',
                    'echo "sha256 кода: $(sha256sum $E/ocfeat.py $E/ocfeat_extract.py $E/dry_ocfeat.py | cut -c1-16 | tr \'\\n\' \' \')"'])
-    return [write(dst, 'ocfeat_dry', 'сухой прогон режима test целиком (до регистрации): синтетические answers_*.json размера теста (7 голов × m '
-                  'сред × 1100 задач); пустой вход, потеря головы и повтор среды — СТОП с кодом ≠ 0; детерминизм — два запуска; время анализа при '
-                  'm = 24 и 40. «Длина» для FEAT-L — настоящий архив OCDIV-02 (как в анализе теста). Рабочий каталог — mktemp -d.',
+    return [write(dst, 'ocfeat_dry2', 'второй сухой прогон режима test целиком (после правок совета 85, до регистрации; первый — ocfeat_dry): '
+                  'синтетические answers_*.json размера теста (7 голов × m сред × 1100 задач); пустой вход, потеря головы, повтор среды и '
+                  'несовпадение повторов детерминизма — СТОП с кодом ≠ 0; детерминизм — два запуска; время анализа при m = 24 и 40 с новым '
+                  'описательным. «Длина» — настоящий архив OCDIV-02: пересчёт r_L и r_L′ тем же кодом. Рабочий каталог — mktemp -d.',
                   DRY.format(machine=mac))]
 
 

@@ -15,7 +15,11 @@ ocfeat_extract.py merge → ocfeat.py test; константы PREREG подст
 вывод без полей времени совпадает; (3) время анализа при m = 24 и 40: замер при B = boot-time и перенос на B = 10 000 (время повтора
 постоянно; постоянная часть — сборка «длины», точки, описание); (4) продолжения с места нет: анализ — одно задание, повтор — под другим
 именем (ERRORS № 164). «Длина» для FEAT-L — настоящий архив OCDIV-02 (как в анализе теста); --stub-length — заглушка, только для проверок
-в сессии. main всегда возвращает код выхода (ERRORS № 233)."""
+в сессии. main всегда возвращает код выхода (ERRORS № 233).
+Второй сухой прогон (ocfeat_dry2, после совета 85) добавляет: (5) сверку повторов детерминизма на синтетике — совпали и сдвиг logp на 1e-5 —
+код 0; другой ответ, сдвиг logp на 1e-2, повторов 2 из 3, повтор без пары — СТОП с кодом ≠ 0; (6) пересчёт r_L и r_L′ на настоящей «длине»
+(значения — в выводе); (7) наличие описательного совета 85 в выводе анализа: доля сред ниже кромки, разложение Δ2, r₀, Мерфи, страты,
+FEAT-L′ и FEAT-0.5."""
 import argparse
 import glob
 import json
@@ -100,8 +104,57 @@ def stub_train_length(work, B_L, workers):
     y = (g.uniform(size=3000) < F.R_L * x).astype(float)
     tau, info = F.fit_tau(x, y)
     L = dict(r_L=F.R_L, r_L_ref=F.R_L, r_L_code=F.R_L, envs={}, n_pairs=len(x), tau=tau, tau_fit=info, iso_mean=None, r_L_sensitivity=None,
-             stub='заглушка «длины» (сессия)')
+             r_L1=F.R_L1, r_L1_code=F.R_L1, r_L1_envs=list(F.R_L1_ENVS), oracle={}, stub='заглушка «длины» (сессия)')
     return L, dict(r_L=F.R_L, iso_x=x, iso_y=y, tau=tau)
+
+
+# ───────────── сверка повторов детерминизма (совет 85): синтетические пары «повтор — основное задание»
+def rep_cases(root40, work, logs, xf):
+    """Повторы — копии заданий теста из сборки m = 40 под именами ocfeat_rep_* (те же головы и среды, что make_jobs_f.rep_jobs(40));
+    правки по случаям. Возвращает {случай: dict(code, want, ok, last)}."""
+    out = {}
+    jobs = MJ.rep_jobs(40)
+
+    def build(name, edit):
+        r = os.path.join(work, 'rep_' + name, 'gha_out')
+        os.makedirs(r, exist_ok=True)
+        for nm, env in jobs:
+            src = job_dir(root40, nm, env)
+            shutil.copytree(src, os.path.join(r, os.path.basename(src)))
+            shutil.copytree(src, os.path.join(r, f'ocfeat_rep_{MJ.KEY[nm]}_{env}'))
+        edit(r)
+        return r
+
+    def edit_file(r, fn):
+        rd = sorted(glob.glob(os.path.join(r, 'ocfeat_rep_*')))[0]
+        f = glob.glob(os.path.join(rd, 'answers_*.json'))[0]
+        h = json.load(open(f, encoding='utf-8'))
+        for c in h['cols'].values():
+            fn(c)
+        with open(f, 'w', encoding='utf-8') as fh:
+            json.dump(h, fh, ensure_ascii=False)
+
+    def shift_logp(dx):
+        return lambda c: c.update(logp=[None if x is None else x + dx for x in c['logp']])
+
+    def flip_answer(c):
+        i = next(j for j, a in enumerate(c['answer']) if a is not None)
+        c['answer'][i] = c['answer'][i] + 1
+        c['correct'][i] = 0
+
+    def drop_one(r):
+        shutil.rmtree(sorted(glob.glob(os.path.join(r, 'ocfeat_rep_*')))[0])
+
+    def orphan(r):
+        rd = sorted(glob.glob(os.path.join(r, 'ocfeat_rep_*')))[0]
+        os.rename(rd, os.path.join(r, 'ocfeat_rep_нет_пары_T_X999_p3'))
+    for name, edit, want in (('повторы совпали', lambda r: None, 0), ('logp сдвинут на 1e-5', lambda r: edit_file(r, shift_logp(1e-5)), 0),
+                             ('другой ответ', lambda r: edit_file(r, flip_answer), 1), ('logp сдвинут на 1e-2', lambda r: edit_file(r, shift_logp(1e-2)), 1),
+                             ('повторов 2 из 3', drop_one, 1), ('повтор без пары', orphan, 1)):
+        r = build(name.replace(' ', '_'), edit)
+        code, tail = _sub([xf, 'repcheck', os.path.join(work, f'rep_{len(out)}.json'), r], os.path.join(logs, f'rep_{len(out)}.log'))
+        out[name] = dict(code=code, want=('0' if want == 0 else '≠ 0'), ok=(code == 0) if want == 0 else (code != 0), last=tail)
+    return out
 
 
 def run_test(dst, mdir, work, m, B, workers, stub_length=False):
@@ -223,8 +276,23 @@ def run_all(dst, work, workers, boot_det, boot_time, stub_length):
             e.update(n_valid=r['method']['n_valid'], sec_per_rep_env=mean_spr, fixed_s=round(fixed, 1),
                      estimate_B10000_s=round(fixed + m * B_TEST * mean_spr, 1), verdicts=r.get('verdicts'))
         out['time'][str(m)] = e
+        if code == 0 and m == max(XF.M_CHOICES):
+            L = r.get('length', {})
+            out['length_check'] = dict(stub=bool(stub_length), r_L=L.get('r_L'), r_L_code=L.get('r_L_code'), r_L1=L.get('r_L1'),
+                                       r_L1_code=L.get('r_L1_code'), r_L1_envs=L.get('r_L1_envs'), oracle=L.get('oracle'))
+            rules = r.get('rules', {})
+            out['c85_outputs'] = {
+                'доля сред ниже кромки (П1, П4)': all('below_edge' in rules.get(k, {}) for k in ('П1', 'П4')),
+                'разложение Δ2 (П2)': 'decomposition' in rules.get('П2', {}),
+                'r₀ с M4': bool(r.get('r0')) and len(r['r0'].get('ci', [])) == 2,
+                'Мерфи POST-CV, FEAT-L, AGREE': set(r.get('murphy', {})) == {'POST-CV', 'FEAT-L', 'AGREE'},
+                'страты по глубине переноса': [s.get('X') for s in r.get('strata', {}).values()][:1] == [[x for x in XF.test_x(m) if (x + 1) % 100 == 0]],
+                'FEAT-L′ и FEAT-0.5 в описании': all(k in r.get('descr', {}) for k in ('d L1', 'd3 FEAT-L1', 'd 0.5'))}
+            out['strata_x'] = {k: s.get('X') for k, s in r.get('strata', {}).items()}
+    out['rep_cases'] = rep_cases(roots[40], work, logs, xf)
     ok = all(v['ok'] for v in out['stop_cases'].values()) and out['determinism']['same'] and \
-        all(v['code'] == 0 for v in out['merge'].values()) and all(v['code'] == 0 for v in out['time'].values())
+        all(v['code'] == 0 for v in out['merge'].values()) and all(v['code'] == 0 for v in out['time'].values()) and \
+        all(v['ok'] for v in out['rep_cases'].values()) and all(out.get('c85_outputs', {'нет вывода m = 40': False}).values())
     out['ok'] = bool(ok)
     out['seconds'] = round(time.time() - t00, 1)
     with open(dst, 'w', encoding='utf-8') as fh:
@@ -236,6 +304,15 @@ def run_all(dst, work, workers, boot_det, boot_time, stub_length):
         print(f"время, m = {m}: код {e['code']}, {e['wall_s']} с при B = {boot_time}; оценка при B = 10000 — {e.get('estimate_B10000_s')} с "
               f"(повтор среды {e.get('sec_per_rep_env')} с, постоянная часть {e.get('fixed_s')} с)")
     print('продолжение с места:', RESUME)
+    for k, v in out['rep_cases'].items():
+        print(f"повторы, случай «{k}»: код {v['code']} (нужно {v['want']}) — {'верно' if v['ok'] else 'ОШИБКА'} | {v['last']}")
+    lc = out.get('length_check')
+    if lc:
+        print(f"«длина»{' (заглушка)' if lc['stub'] else ''}: r_L {lc['r_L']} (в коде {lc['r_L_code']}); r_L′ {lc['r_L1']} (в коде {lc['r_L1_code']}), "
+              f"среды {lc['r_L1_envs']}; оракулы {lc['oracle']}")
+    for k, v in out.get('c85_outputs', {}).items():
+        print(f"описательное совета 85 — {k}: {'есть' if v else 'НЕТ'}")
+    print('страты (m = 40):', out.get('strata_x'))
     print('итог сухого прогона:', 'в порядке' if ok else 'ЕСТЬ ОШИБКИ', f"({out['seconds']} с)")
     return 0 if ok else 1
 

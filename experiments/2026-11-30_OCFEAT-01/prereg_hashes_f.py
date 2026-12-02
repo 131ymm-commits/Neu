@@ -7,7 +7,7 @@
 Список (files):
   - код опыта, тесты, сухой прогон, генератор заданий, HYPOTHESIS.md, DESIGN.md, PREREG-OCFEAT-01.md; шаблоны jobs/*.sh;
   - разбор архива: вывод gha_out/ocfeat_pilot_arch/ (json, лог, шаги, машина, тесты) и его задание в gha_par/;
-  - сухой прогон: вывод gha_out/ocfeat_dry/ (json, лог, шаги) и его задание в gha_par/;
+  - сухие прогоны: вывод gha_out/ocfeat_dry/ и gha_out/ocfeat_dry2/ (json, лог, шаги, машина, тесты) и их задания в gha_par/;
   - зарегистрированный код других опытов, от которого зависят мера, выбор, сборка и среды (DEPS — модули, которые загружают ocfeat.py,
     ocfeat_extract.py, make_jobs_f.py и dry_ocfeat.py; полноту сверяет тест), и замок № 180 (tools/raw_status.py, tools/test_raw_status.py);
   - эталоны: analysis.json теста OCDIV-02 (r_L) и pilot.json пилота 2 OCDIV-02 (сверка с архивом);
@@ -29,7 +29,10 @@ RUNS = ['gha_out/ocfeat_pilot_arch/pilot_arch.json', 'gha_out/ocfeat_pilot_arch/
         'gha_out/ocfeat_pilot_arch/machine.txt', 'gha_out/ocfeat_pilot_arch/tests.log', 'gha_par/ocfeat_pilot_arch.sh',
         'gha_out/ocfeat_dry/dry.json', 'gha_out/ocfeat_dry/dry.log', 'gha_out/ocfeat_dry/steps.txt', 'gha_par/ocfeat_dry.sh',
         'gha_out/ocfeat_dry/machine.txt', 'gha_out/ocfeat_dry/tests.log', 'gha_out/ocfeat_dry/tests_extract.log',
-        'gha_out/ocfeat_pilot_arch/raw_status_test.log']
+        'gha_out/ocfeat_pilot_arch/raw_status_test.log',
+        # второй сухой прогон — после правок совета 85, на окончательном коде (до регистрации)
+        'gha_out/ocfeat_dry2/dry.json', 'gha_out/ocfeat_dry2/dry.log', 'gha_out/ocfeat_dry2/steps.txt', 'gha_out/ocfeat_dry2/machine.txt',
+        'gha_out/ocfeat_dry2/tests.log', 'gha_out/ocfeat_dry2/tests_extract.log', 'gha_par/ocfeat_dry2.sh']
 DEPS = ['experiments/2026-11-14_OCCOR-01/analyze_occor.py', 'experiments/2026-11-14_OCGEO-01/analyze_ocgeo.py',
         'experiments/2026-11-14_OCGEO-01/analyze_ocgeo_test.py', 'experiments/2026-11-14_OCMIX-01/analyze_ocmix.py',
         'experiments/2026-11-15_OCINT-01/ocint.py', 'experiments/2026-11-15_OCPOST-01/ocpost.py', 'experiments/2026-11-15_OCPOST-01/ocpost_extract.py',

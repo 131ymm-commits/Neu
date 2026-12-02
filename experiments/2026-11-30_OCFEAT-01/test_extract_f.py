@@ -13,6 +13,9 @@
      список зависимостей полон (модули, загружаемые кодом опыта).
   6. Сухой прогон: синтетические ответы проходят сборку и вторую сверку правды; СТОП-случаи (пустой вход, потеря головы, повтор среды)
      дают код ≠ 0; режим test на них идёт (заглушка «длины»).
+  7. Совет 85: сверка повторов детерминизма — совпали и сдвиг logp на 1e-5 — код 0; другой ответ, сдвиг logp на 1e-2, повторов 2 из 3,
+     повтор без пары — СТОП; в задании анализа она идёт до сборки и бутстрепа; число потоков torch закрепляется (заглушка torch);
+     второй сухой прогон — ocfeat_dry2 под замком № 205, первый (ocfeat_dry) прогнан и вне замка.
   python3 test_extract_f.py      печатает ✓/✗ и «провалов: N»."""
 import glob
 import json
@@ -141,20 +144,20 @@ def main():
                and 'grep -c ^processor /proc/cpuinfo' in txt and 'machine.txt' in txt and 'steps.txt' in txt and "lscpu | grep 'Model name'" in txt
                and txt.index('prereg_hashes_f.py --verify') < txt.index('pip install'))
         check('извлечение: стандарт PREPROMPT §1 (cmp первым, хеши до pip, machine.txt, steps.txt, ядра)', std)
-        all_t = [open(p, encoding='utf-8').read() for p in f24 + f40 + [os.path.join(HERE, 'jobs', 'ocfeat_dry.sh')]]
+        dry_t = MJ.gen_dry(os.path.join(td, 'c'))[0]
+        all_t = [open(p, encoding='utf-8').read() for p in f24 + f40 + [os.path.join(HERE, 'jobs', 'ocfeat_dry.sh'), dry_t]]
         pipe_ok = all('bash -o pipefail -c' in ln for t in all_t for ln in t.splitlines() if ln.startswith('step ') and '|' in ln)
-        check('шаги с каналом — bash -o pipefail (ERRORS № 285)', pipe_ok)
+        check('шаги с каналом — bash -o pipefail (ERRORS № 285)', pipe_ok and os.path.basename(dry_t) == 'ocfeat_dry2.sh')
         reps = sorted(os.path.basename(p) for p in f24 if os.path.basename(p).startswith('ocfeat_rep_'))
         exp = sorted(f'ocfeat_rep_{MJ.KEY[nm]}_{env}.sh' for nm, env in MJ.rep_jobs(24))
         tests = {os.path.basename(p).replace('ocfeat_test_', 'ocfeat_rep_') for p in t_files}
         check('повторы: 3, из заданий теста, воспроизводимы (зерно SEED_REP)', reps == exp and len(reps) == 3 and set(reps) <= tests, str(reps))
         sumt = open(os.path.join(td, 'a', 'ocfeat_sum_test.sh'), encoding='utf-8').read()
-        order = [sumt.index(s) for s in ('prereg_hashes_f.py --verify', 'tools/test_raw_status.py', 'test_ocfeat.py', "merge '$WORK/test' 24 ",
-                                         'ocfeat.py test', 'repcheck')]
-        check('анализ: хеши → замок № 180 → тесты → сборка m = 24 → анализ B = 10000 → повторы', order == sorted(order) and '--boot 10000' in sumt
-              and 'mktemp -d' in sumt and 'OMP_NUM_THREADS=1' in sumt)
+        order = [sumt.index(s) for s in ('prereg_hashes_f.py --verify', 'tools/test_raw_status.py', 'test_ocfeat.py', 'repcheck',
+                                         "merge '$WORK/test' 24 ", 'ocfeat.py test')]
+        check('анализ: хеши → замок № 180 → тесты → повторы детерминизма (СТОП до бутстрепа) → сборка m = 24 → анализ B = 10000',
+              order == sorted(order) and '--boot 10000' in sumt and 'mktemp -d' in sumt and 'OMP_NUM_THREADS=1' in sumt)
         syn = [subprocess.run(['bash', '-n', p]).returncode for p in (t_files[0], os.path.join(td, 'a', 'ocfeat_sum_test.sh'))]
-        dry_t = MJ.gen_dry(os.path.join(td, 'c'))[0]
         syn.append(subprocess.run(['bash', '-n', dry_t]).returncode)
         check('синтаксис bash шаблонов', syn == [0, 0, 0])
         # замок № 205
@@ -165,23 +168,25 @@ def main():
         import ocfeat as FO
         check('jobs/: при m теста — 7·m заданий извлечения, 3 повтора, задание анализа', info_real['m'] == FO.M_TEST and n_t == 7 * info_real['m']
               and n_r == 3 and os.path.exists(os.path.join(HERE, 'jobs', 'ocfeat_sum_test.sh')), f"m {info_real['m']}: извлечения {n_t}, повторов {n_r}")
-        jd = os.path.join(td, 'jobs')                      # чистый каталог: шаблон сухого прогона и задание части 1, затем m = 24
+        jd = os.path.join(td, 'jobs')                      # чистый каталог: прогнанные (вне замка), второй сухой прогон, затем m = 24
         os.makedirs(jd)
-        for nm_ in ('ocfeat_dry.sh',) + MJ.HAND_MADE:
+        for nm_ in MJ.HAND_MADE:
             shutil.copy(os.path.join(HERE, 'jobs', nm_), jd)
+        MJ.gen_dry(jd)
         MJ.gen_test(jd, 24)
         ok24, info24 = MJ.check(jd)
-        p = os.path.join(jd, 'ocfeat_dry.sh')
+        p = os.path.join(jd, 'ocfeat_dry2.sh')
         with open(p, 'a', encoding='utf-8') as fh:
             fh.write('# правка\n')
         ok_mut, _ = MJ.check(jd)
         os.remove(os.path.join(jd, 'ocfeat_sum_test.sh'))
         ok_stray, info_stray = MJ.check(jd)
         check('замок № 205: m берётся из шаблона анализа; правка шаблона и шаблоны теста без анализа — расхождение', ok24 and info24['m'] == 24
-              and not ok_mut and not ok_stray, f"m {info24['m']}, лишних без анализа {len(info_stray['extra_in_dir'])}")
+              and not ok_mut and not ok_stray and set(MJ.HAND_MADE) == {'ocfeat_pilot_arch.sh', 'ocfeat_dry.sh'},
+              f"m {info24['m']}, лишних без анализа {len(info_stray['extra_in_dir'])}")
         # коды выхода шагов на заглушках
         codes = harness(td, open(os.path.join(td, 'a', 'ocfeat_sum_test.sh'), encoding='utf-8').read(), txt,
-                        open(os.path.join(HERE, 'jobs', 'ocfeat_dry.sh'), encoding='utf-8').read())
+                        open(os.path.join(HERE, 'jobs', 'ocfeat_dry2.sh'), encoding='utf-8').read())
         check('коды выхода: провал любого шага анализа, извлечения и сухого прогона — код задания ≠ 0, шаг записан', codes['ok'], str(codes['cases']))
 
     # 5. хеши регистрации
@@ -261,6 +266,37 @@ def main():
         jt = json.load(open(os.path.join(td, 't.json'), encoding='utf-8'))
         check('сухой прогон: режим test на синтетике идёт (заглушка «длины»), все среды годны', code == 0 and jt['method']['n_valid'] == 24
               and set(jt['verdicts']) == {'П1', 'П2', 'П4'}, str(jt['verdicts']))
+
+    # 7. совет 85: повторы детерминизма — СТОП до бутстрепа; потоки torch
+    with tempfile.TemporaryDirectory() as td:
+        root40 = os.path.join(td, 'g40')
+        DR.gen(root40, 40)
+        logs = os.path.join(td, 'logs')
+        os.makedirs(logs)
+        rc = DR.rep_cases(root40, td, logs, os.path.join(HERE, 'ocfeat_extract.py'))
+        check('повторы детерминизма: совпали и сдвиг logp на 1e-5 — код 0; другой ответ, сдвиг logp на 1e-2, 2 из 3, без пары — СТОП',
+              all(v['ok'] for v in rc.values()) and len(rc) == 6, str({k: v['code'] for k, v in rc.items()}))
+    check('повторы: правило — 3 повтора, ответы (answer, correct, n_tok) 100 %, |Δ logp| ≤ 1e-3; один источник числа повторов',
+          XF.REP_N == MJ.REP_N == 3 and XF.REP_COLS == ('answer', 'correct', 'n_tok') and XF.REP_LOGP_TOL == 1e-3 and len(MJ.rep_jobs(40)) == 3)
+
+    class FakeTorch:
+        def __init__(self):
+            self.n = 16
+
+        def set_num_threads(self, k):
+            self.n = int(k)
+
+        def get_num_threads(self):
+            return self.n
+    ft = FakeTorch()
+    n0 = XF.fix_torch_threads(ft)
+    ft.set_num_threads(os.cpu_count() or 64)                 # так зовёт ocdiv2_extract.run (стр. 107)
+    n1 = ft.get_num_threads()
+    n2 = XF.fix_torch_threads(ft)                            # повторный вызов не оборачивает обёртку
+    ft.set_num_threads(2)
+    src = open(os.path.join(HERE, 'ocfeat_extract.py'), encoding='utf-8').read()
+    check('потоки torch: закреплено 4 (вызов из ocdiv2_extract.run не меняет), запись в machine.txt задания', XF.TORCH_THREADS == 4
+          and n0 == n1 == n2 == ft.get_num_threads() == 4 and "'machine.txt'" in src and 'torch потоков' in src, f'{n0}, {n1}, {n2}')
     print(f'провалов: {len(FAILS)} {FAILS}')
     return 1 if FAILS else 0
 
