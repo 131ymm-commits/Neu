@@ -1,0 +1,694 @@
+{
+ "test": {
+  "B": 10000,
+  "seed": 9970000,
+  "level": 0.0025,
+  "z": 2.807,
+  "m": 40,
+  "r_L": 0.2903,
+  "r_T": 0.6307,
+  "r_L1": 0.3651,
+  "r_fix": 0.5,
+  "part_b_active": {
+   "П1": false,
+   "П2": false,
+   "П4": false
+  },
+  "crowd": [
+   "Qwen2.5-0.5B-Instruct",
+   "Qwen2.5-1.5B-Instruct",
+   "SmolLM2-1.7B-Instruct",
+   "Falcon3-1B-Instruct",
+   "OLMo-2-0425-1B-Instruct",
+   "SmolLM2-360M-Instruct",
+   "TinyLlama-1.1B-Chat-v1.0"
+  ],
+  "crowd_dropped": {},
+  "head_errors": 0,
+  "method": {
+   "ok": true,
+   "n_envs": 40,
+   "n_valid": 38
+  },
+  "seconds": 4771.3,
+  "rules": {
+   "П1": {
+    "delta": -0.1106,
+    "ci": [
+     -0.1376,
+     -0.0837
+    ],
+    "n_envs": 38,
+    "boot_sd": 0.0096,
+    "boot_shift": -0.0123,
+    "n_boot_dropped": 0,
+    "median": -0.1415,
+    "trimmed": -0.1114,
+    "n_neg": 26,
+    "n_pos": 12,
+    "verdict": "подтверждено в среднем этих сред (на новые среды не переносится)",
+    "verdict_rule": null,
+    "code": 1,
+    "part_a": -1,
+    "guard": true,
+    "t_envs": -2.9901,
+    "t_crit": 2.9852,
+    "b": -1,
+    "label": "Брайер(FEAT-L) − Брайер(POST-CV) вне диапазона",
+    "guard_info": {
+     "holds": true,
+     "n_same_sign": 26,
+     "n": 38,
+     "without_min": -0.1214,
+     "without_max": -0.1006
+    },
+    "below_edge": {
+     "edge": 0.6452,
+     "n_below": 26,
+     "n": 38,
+     "share": 0.6842
+    }
+   },
+   "П2": {
+    "delta": -0.166,
+    "ci": [
+     -0.1818,
+     -0.1501
+    ],
+    "n_envs": 38,
+    "boot_sd": 0.0056,
+    "boot_shift": -0.0054,
+    "n_boot_dropped": 0,
+    "median": -0.208,
+    "trimmed": -0.1612,
+    "n_neg": 28,
+    "n_pos": 10,
+    "verdict": "подтверждено в среднем этих сред (на новые среды не переносится)",
+    "verdict_rule": null,
+    "code": 1,
+    "part_a": -1,
+    "guard": true,
+    "t_envs": -4.2723,
+    "t_crit": 2.9852,
+    "b": -1,
+    "label": "Брайер(FEAT-L) − Брайер(AGREE) вне диапазона",
+    "guard_info": {
+     "holds": true,
+     "n_same_sign": 28,
+     "n": 38,
+     "without_min": -0.177,
+     "without_max": -0.1503
+    },
+    "decomposition": {
+     "delta2": -0.166,
+     "delta1": -0.1106,
+     "post_minus_agree": -0.0554,
+     "ci_post_minus_agree": [
+      -0.08,
+      -0.0308
+     ],
+     "gap": -2.7755575615628914e-17,
+     "T_POST_CV": 0.3485,
+     "T_AGREE": 0.3022
+    }
+   },
+   "П4": {
+    "delta": -0.1257,
+    "ci": [
+     -0.1441,
+     -0.1073
+    ],
+    "n_envs": 38,
+    "boot_sd": 0.0065,
+    "boot_shift": -0.0067,
+    "n_boot_dropped": 0,
+    "median": -0.1444,
+    "trimmed": -0.1259,
+    "n_neg": 29,
+    "n_pos": 9,
+    "verdict": "подтверждено в среднем этих сред (на новые среды не переносится)",
+    "verdict_rule": null,
+    "code": 1,
+    "part_a": -1,
+    "guard": true,
+    "t_envs": -6.868,
+    "t_crit": 2.9852,
+    "b": -1,
+    "label": "Брайер(FEAT-T) − Брайер(POST-CV) вне диапазона",
+    "guard_info": {
+     "holds": true,
+     "n_same_sign": 29,
+     "n": 38,
+     "without_min": -0.1311,
+     "without_max": -0.1205
+    },
+    "below_edge": {
+     "edge": 0.8153,
+     "n_below": 29,
+     "n": 38,
+     "share": 0.7632
+    }
+   }
+  },
+  "descr": {
+   "d3": {
+    "delta": -0.1485,
+    "ci": [
+     -0.1634,
+     -0.1336
+    ],
+    "n_envs": 38,
+    "boot_sd": 0.0058,
+    "boot_shift": 0.0011,
+    "n_boot_dropped": 0,
+    "median": -0.1303,
+    "trimmed": -0.147,
+    "n_neg": 26,
+    "n_pos": 12
+   },
+   "d3 FEAT-T": {
+    "delta": 0.086,
+    "ci": [
+     0.0604,
+     0.1117
+    ],
+    "n_envs": 38,
+    "boot_sd": 0.01,
+    "boot_shift": -0.002,
+    "n_boot_dropped": 0,
+    "median": 0.1011,
+    "trimmed": 0.0866,
+    "n_neg": 12,
+    "n_pos": 26
+   },
+   "d iso": {
+    "delta": -0.0767,
+    "ci": [
+     -0.1045,
+     -0.049
+    ],
+    "n_envs": 38,
+    "boot_sd": 0.0108,
+    "boot_shift": -0.0159,
+    "n_boot_dropped": 0,
+    "median": -0.1088,
+    "trimmed": -0.0781,
+    "n_neg": 26,
+    "n_pos": 12
+   },
+   "d tau": {
+    "delta": -0.0973,
+    "ci": [
+     -0.12,
+     -0.0745
+    ],
+    "n_envs": 38,
+    "boot_sd": 0.0088,
+    "boot_shift": -0.013,
+    "n_boot_dropped": 0,
+    "median": -0.1302,
+    "trimmed": -0.0975,
+    "n_neg": 27,
+    "n_pos": 11
+   },
+   "d DOC": {
+    "delta": 0.0585,
+    "ci": [
+     0.0355,
+     0.0816
+    ],
+    "n_envs": 38,
+    "boot_sd": 0.009,
+    "boot_shift": -0.0111,
+    "n_boot_dropped": 0,
+    "median": 0.0447,
+    "trimmed": 0.0587,
+    "n_neg": 8,
+    "n_pos": 30
+   },
+   "d RAW": {
+    "delta": 0.0296,
+    "ci": [
+     0.0067,
+     0.0526
+    ],
+    "n_envs": 38,
+    "boot_sd": 0.0089,
+    "boot_shift": -0.0161,
+    "n_boot_dropped": 0,
+    "median": 0.0296,
+    "trimmed": 0.0295,
+    "n_neg": 15,
+    "n_pos": 23
+   },
+   "d ZERO": {
+    "delta": 0.0015,
+    "ci": [
+     -0.0253,
+     0.0284
+    ],
+    "n_envs": 38,
+    "boot_sd": 0.0104,
+    "boot_shift": -0.0167,
+    "n_boot_dropped": 0,
+    "median": -0.0382,
+    "trimmed": -0.0022,
+    "n_neg": 22,
+    "n_pos": 16
+   },
+   "d ORACLE": {
+    "delta": -0.1853,
+    "ci": [
+     -0.2086,
+     -0.1619
+    ],
+    "n_envs": 38,
+    "boot_sd": 0.0091,
+    "boot_shift": -0.0112,
+    "n_boot_dropped": 0,
+    "median": -0.1551,
+    "trimmed": -0.181,
+    "n_neg": 38,
+    "n_pos": 0
+   },
+   "d AGREE": {
+    "delta": 0.0554,
+    "ci": [
+     0.0308,
+     0.08
+    ],
+    "n_envs": 38,
+    "boot_sd": 0.0096,
+    "boot_shift": -0.007,
+    "n_boot_dropped": 0,
+    "median": 0.0463,
+    "trimmed": 0.0516,
+    "n_neg": 7,
+    "n_pos": 31
+   },
+   "d ONE-BEST": {
+    "delta": -0.0881,
+    "ci": [
+     -0.1153,
+     -0.0609
+    ],
+    "n_envs": 38,
+    "boot_sd": 0.0106,
+    "boot_shift": -0.0082,
+    "n_boot_dropped": 0,
+    "median": -0.0998,
+    "trimmed": -0.0874,
+    "n_neg": 31,
+    "n_pos": 7
+   },
+   "d CONF": {
+    "delta": 0.0851,
+    "ci": [
+     0.0641,
+     0.1061
+    ],
+    "n_envs": 38,
+    "boot_sd": 0.0081,
+    "boot_shift": -0.0036,
+    "n_boot_dropped": 0,
+    "median": 0.0756,
+    "trimmed": 0.0833,
+    "n_neg": 3,
+    "n_pos": 35
+   },
+   "dioi FEAT-L": {
+    "delta": -0.3109,
+    "ci": [
+     -0.345,
+     -0.2769
+    ],
+    "n_envs": 38,
+    "boot_sd": 0.0132,
+    "boot_shift": 0.0046,
+    "n_boot_dropped": 0,
+    "median": -0.3766,
+    "trimmed": -0.3142,
+    "n_neg": 38,
+    "n_pos": 0
+   },
+   "dioi ZERO": {
+    "delta": -0.3405,
+    "ci": [
+     -0.3786,
+     -0.3024
+    ],
+    "n_envs": 38,
+    "boot_sd": 0.0148,
+    "boot_shift": 0.0036,
+    "n_boot_dropped": 0,
+    "median": -0.3768,
+    "trimmed": -0.3405,
+    "n_neg": 38,
+    "n_pos": 0
+   },
+   "C−T POST-CV": {
+    "delta": 0.3405,
+    "ci": [
+     0.3016,
+     0.3794
+    ],
+    "n_envs": 38,
+    "boot_sd": 0.0151,
+    "boot_shift": -0.0055,
+    "n_boot_dropped": 0,
+    "median": 0.3768,
+    "trimmed": 0.3405,
+    "n_neg": 0,
+    "n_pos": 38
+   },
+   "r*": {
+    "delta": 0.4651,
+    "ci": [
+     0.4442,
+     0.486
+    ],
+    "n_envs": 38,
+    "boot_sd": 0.0081,
+    "boot_shift": -0.0098,
+    "n_boot_dropped": 0,
+    "median": 0.4584,
+    "trimmed": 0.4634,
+    "n_neg": 0,
+    "n_pos": 38
+   },
+   "d L1": {
+    "delta": -0.1247,
+    "ci": [
+     -0.1483,
+     -0.1011
+    ],
+    "n_envs": 38,
+    "boot_sd": 0.0091,
+    "boot_shift": -0.0112,
+    "n_boot_dropped": 0,
+    "median": -0.1505,
+    "trimmed": -0.1253,
+    "n_neg": 26,
+    "n_pos": 12
+   },
+   "d3 FEAT-L1": {
+    "delta": -0.0969,
+    "ci": [
+     -0.1139,
+     -0.0799
+    ],
+    "n_envs": 38,
+    "boot_sd": 0.0066,
+    "boot_shift": 0.0004,
+    "n_boot_dropped": 0,
+    "median": -0.0772,
+    "trimmed": -0.0958,
+    "n_neg": 23,
+    "n_pos": 15
+   },
+   "d 0.5": {
+    "delta": -0.1348,
+    "ci": [
+     -0.1555,
+     -0.1141
+    ],
+    "n_envs": 38,
+    "boot_sd": 0.008,
+    "boot_shift": -0.0089,
+    "n_boot_dropped": 0,
+    "median": -0.1526,
+    "trimmed": -0.1351,
+    "n_neg": 28,
+    "n_pos": 10
+   },
+   "П3 (описательно, вес 0)": {
+    "delta": -0.1485,
+    "ci": [
+     -0.1634,
+     -0.1336
+    ],
+    "n_envs": 38,
+    "boot_sd": 0.0058,
+    "boot_shift": 0.0011,
+    "n_boot_dropped": 0,
+    "median": -0.1303,
+    "trimmed": -0.147,
+    "n_neg": 26,
+    "n_pos": 12
+   }
+  },
+  "heterogeneity": {
+   "П1": {
+    "Q": 989.9653,
+    "df": 37,
+    "p_chi2": 0.0
+   },
+   "П2": {
+    "Q": 2583.3795,
+    "df": 37,
+    "p_chi2": 0.0
+   },
+   "П4": {
+    "Q": 556.0211,
+    "df": 37,
+    "p_chi2": 0.0
+   }
+  },
+  "id_control": {
+   "n_envs": 38,
+   "n_feat_worse": 38,
+   "mean_d": 0.4465,
+   "min_d": 0.3945,
+   "max_d": 0.4894
+  },
+  "edges": {
+   "edge_L": 0.6452,
+   "edge_T": 0.8153,
+   "edge_L1": 0.6826
+  },
+  "r0": {
+   "r0": 0.0028,
+   "ci": [
+    -0.0452,
+    0.0509
+   ],
+   "level": 0.005,
+   "M1_over_M2": 0.5014,
+   "n_envs": 38
+  },
+  "murphy": {
+   "POST-CV": {
+    "rel": 0.2122,
+    "res": 0.044,
+    "unc": 0.1729,
+    "wb": 0.0059,
+    "brier": 0.347
+   },
+   "FEAT-L": {
+    "rel": 0.1063,
+    "res": 0.044,
+    "unc": 0.1729,
+    "wb": 0.0012,
+    "brier": 0.2364
+   },
+   "AGREE": {
+    "rel": 0.2757,
+    "res": 0.0495,
+    "unc": 0.1687,
+    "wb": 0.0074,
+    "brier": 0.4024
+   }
+  },
+  "strata": {
+   "глубокий перенос": {
+    "X": [
+     499,
+     599,
+     699
+    ],
+    "n": 3,
+    "stats": {
+     "d1": {
+      "delta": -0.4084,
+      "ci": [
+       -0.5233,
+       -0.2935
+      ]
+     },
+     "d2": {
+      "delta": -0.5515,
+      "ci": [
+       -0.6032,
+       -0.4999
+      ]
+     },
+     "d4": {
+      "delta": -0.2744,
+      "ci": [
+       -0.3508,
+       -0.198
+      ]
+     },
+     "r*": {
+      "delta": 0.0653,
+      "ci": [
+       0.0377,
+       0.0929
+      ]
+     },
+     "C−T POST-CV": {
+      "delta": 0.589,
+      "ci": [
+       0.4479,
+       0.7301
+      ]
+     }
+    }
+   },
+   "остальные": {
+    "X": [
+     479,
+     489,
+     509,
+     519,
+     529,
+     539,
+     549,
+     559,
+     569,
+     579,
+     589,
+     609,
+     619,
+     629,
+     639,
+     649,
+     669,
+     679,
+     689,
+     709,
+     719,
+     729,
+     739,
+     749,
+     759,
+     769,
+     779,
+     789,
+     809,
+     819,
+     829,
+     839,
+     849,
+     859,
+     869
+    ],
+    "n": 35,
+    "stats": {
+     "d1": {
+      "delta": -0.0851,
+      "ci": [
+       -0.1101,
+       -0.0601
+      ]
+     },
+     "d2": {
+      "delta": -0.1329,
+      "ci": [
+       -0.1482,
+       -0.1177
+      ]
+     },
+     "d4": {
+      "delta": -0.113,
+      "ci": [
+       -0.1301,
+       -0.0958
+      ]
+     },
+     "r*": {
+      "delta": 0.4993,
+      "ci": [
+       0.4768,
+       0.5219
+      ]
+     },
+     "C−T POST-CV": {
+      "delta": 0.3192,
+      "ci": [
+       0.2789,
+       0.3596
+      ]
+     }
+    }
+   }
+  }
+ },
+ "registry": {
+  "claims": [
+   {
+    "rule": "П1",
+    "status": "подтверждено"
+   },
+   {
+    "rule": "П2",
+    "status": "подтверждено"
+   },
+   {
+    "rule": "П4",
+    "status": "подтверждено"
+   }
+  ],
+  "joint": "понижение с ценой другого семейства тоже лучше POST-CV; совпадения цен двух семейств это не показывает (Δ3 — описательно)",
+  "weights": {
+   "П1": 7.43,
+   "П2": 7.7,
+   "П4": 7.79
+  },
+  "calibration": {
+   "E1": {
+    "rule": "П1",
+    "event": "подтверждено в среднем этих сред (на новые среды не переносится)",
+    "expect": 0.3772,
+    "outcome": 1
+   },
+   "E2": {
+    "rule": "П1",
+    "event": "опровергнуто в среднем этих сред (на новые среды не переносится)",
+    "expect": 0.1256,
+    "outcome": 0
+   },
+   "E3": {
+    "rule": "П2",
+    "event": "подтверждено в среднем этих сред (на новые среды не переносится)",
+    "expect": 0.9317,
+    "outcome": 1
+   },
+   "E4": {
+    "rule": "П2",
+    "event": "опровергнуто в среднем этих сред (на новые среды не переносится)",
+    "expect": 0.0014,
+    "outcome": 0
+   },
+   "E5": {
+    "rule": "П4",
+    "event": "подтверждено в среднем этих сред (на новые среды не переносится)",
+    "expect": 0.9497,
+    "outcome": 1
+   },
+   "E6": {
+    "rule": "П4",
+    "event": "опровергнуто в среднем этих сред (на новые среды не переносится)",
+    "expect": 5e-06,
+    "outcome": 0
+   }
+  },
+  "joint_key": [
+   "П4+",
+   "П1+"
+  ],
+  "joint_in_claim": true,
+  "series_false_level": 0.015,
+  "weights_note": "верхняя оценка, не для реестра (PREREG §11): в journal/support_bits.json не идёт"
+ }
+}
