@@ -1,0 +1,537 @@
+{
+ "started": "2026-12-02T03:31:50+00:00",
+ "gharchive": {
+  "hour": "2026-12-02-0",
+  "status": 200,
+  "bytes": 3214889,
+  "truncated": false,
+  "seconds": 0.26,
+  "headers": {
+   "Content-Length": "3214889",
+   "Last-Modified": "Wed, 02 Dec 2026 01:05:03 GMT",
+   "Content-Type": "application/gzip"
+  },
+  "pull_request_keys": [
+   "base",
+   "head",
+   "id",
+   "number",
+   "url"
+  ],
+  "events": 2778,
+  "first": "2026-12-02T00:00:00Z",
+  "last": "2026-12-02T00:59:57Z",
+  "types": {
+   "PullRequestEvent": 1178,
+   "IssueCommentEvent": 604,
+   "IssuesEvent": 455,
+   "PullRequestReviewEvent": 266,
+   "WatchEvent": 142,
+   "ReleaseEvent": 92,
+   "ForkEvent": 23,
+   "MemberEvent": 9,
+   "CommitCommentEvent": 4,
+   "GollumEvent": 3,
+   "PublicEvent": 2
+  },
+  "payload_keys": {
+   "PullRequestEvent": [
+    "action",
+    "number",
+    "pull_request"
+   ],
+   "PullRequestReviewEvent": [
+    "action",
+    "pull_request",
+    "review"
+   ],
+   "IssueCommentEvent": [
+    "action",
+    "comment",
+    "issue"
+   ],
+   "IssuesEvent": [
+    "action",
+    "issue",
+    "label",
+    "labels"
+   ],
+   "WatchEvent": [
+    "action"
+   ],
+   "ReleaseEvent": [
+    "action",
+    "release"
+   ],
+   "ForkEvent": [
+    "action",
+    "forkee"
+   ],
+   "PublicEvent": [],
+   "MemberEvent": [
+    "action",
+    "member"
+   ],
+   "GollumEvent": [
+    "pages"
+   ],
+   "CommitCommentEvent": [
+    "action",
+    "comment"
+   ]
+  },
+  "pr_events": 1178,
+  "pr_with_size_fields": 0,
+  "push_commits": 0,
+  "ai_trailers": {},
+  "actors": 1753,
+  "bot_actors": 159,
+  "bot_events": 962,
+  "top_bots": {
+   "dependabot[bot]": 277,
+   "github-actions[bot]": 229,
+   "coderabbitai[bot]": 50,
+   "chatgpt-codex-connector[bot]": 37,
+   "renovate[bot]": 36,
+   "vercel[bot]": 32,
+   "red-hat-konflux[bot]": 14,
+   "openshift-ci[bot]": 10,
+   "devin-ai-integration[bot]": 10,
+   "mergify[bot]": 9,
+   "loom-fleet-dispatch[bot]": 9,
+   "sonarqubecloud[bot]": 9,
+   "cloudflare-workers-and-pages[bot]": 8,
+   "claude[bot]": 6,
+   "cubic-dev-ai[bot]": 6,
+   "agents-nix-bot[bot]": 6,
+   "clawsweeper[bot]": 6,
+   "sourcery-ai[bot]": 5,
+   "netlify[bot]": 5,
+   "dhi-app[bot]": 5,
+   "cursor[bot]": 4,
+   "ard-bot-albertcbrown[bot]": 4,
+   "ecc-tools[bot]": 4,
+   "greptile-apps[bot]": 4,
+   "codeant-ai[bot]": 3
+  }
+ },
+ "wikimedia_recentchange": {
+  "status": 200,
+  "events": 569,
+  "seconds": 20.0,
+  "per_second": 28.4,
+  "types": {
+   "edit": 258,
+   "categorize": 247,
+   "new": 53,
+   "log": 11
+  },
+  "top_wikis": {
+   "commonswiki": 128,
+   "enwiki": 79,
+   "wikidatawiki": 65,
+   "zhwiktionary": 51,
+   "zhwikisource": 38,
+   "ptwiki": 33,
+   "eswiki": 28,
+   "ttwiki": 19,
+   "cywiki": 14,
+   "itwiki": 14
+  },
+  "keys": [
+   "$schema",
+   "bot",
+   "comment",
+   "id",
+   "length",
+   "meta",
+   "minor",
+   "namespace",
+   "notify_url",
+   "parsedcomment",
+   "patrolled",
+   "revision",
+   "server_name",
+   "server_script_path",
+   "server_url",
+   "timestamp",
+   "title",
+   "title_url",
+   "type",
+   "user",
+   "wiki"
+  ]
+ },
+ "osm_minute": {
+  "state": {
+   "status": 200,
+   "bytes": 86,
+   "truncated": false,
+   "seconds": 0.97,
+   "headers": {
+    "Content-Length": "86",
+    "Last-Modified": "Wed, 02 Dec 2026 03:32:06 GMT",
+    "Content-Type": "text/plain"
+   }
+  },
+  "sequence": 7397276,
+  "timestamp": "2026-12-02T03:31:36Z",
+  "diff": {
+   "status": 200,
+   "bytes": 23216,
+   "truncated": false,
+   "seconds": 0.93,
+   "headers": {
+    "Content-Length": "23216",
+    "Last-Modified": "Wed, 02 Dec 2026 03:32:03 GMT",
+    "Content-Type": "binary/octet-stream"
+   }
+  },
+  "counts": {
+   "create:node": 277,
+   "create:way": 21,
+   "create:relation": 0,
+   "modify:node": 246,
+   "modify:way": 66,
+   "modify:relation": 4,
+   "delete:node": 156,
+   "delete:way": 21,
+   "delete:relation": 0
+  },
+  "changesets": 24
+ },
+ "sources": [
+  {
+   "name": "crates.io дамп БД (HEAD)",
+   "url": "https://static.crates.io/db-dump.tar.gz",
+   "status": 200,
+   "bytes": 0,
+   "truncated": false,
+   "seconds": 0.22,
+   "headers": {
+    "Content-Length": "2386015344",
+    "Last-Modified": "Wed, 02 Dec 2026 02:06:52 GMT",
+    "Content-Type": "application/gzip"
+   }
+  },
+  {
+   "name": "OSV — список экосистем",
+   "url": "https://osv-vulnerabilities.storage.googleapis.com/ecosystems.txt",
+   "status": 200,
+   "bytes": 399,
+   "truncated": false,
+   "seconds": 0.09,
+   "headers": {
+    "Content-Length": "399",
+    "Last-Modified": "Mon, 16 Nov 2026 02:48:26 GMT",
+    "Content-Type": "text/plain"
+   },
+   "summary": {
+    "ecosystems": 58
+   }
+  },
+  {
+   "name": "OSV — все записи (HEAD)",
+   "url": "https://osv-vulnerabilities.storage.googleapis.com/all.zip",
+   "status": 200,
+   "bytes": 0,
+   "truncated": false,
+   "seconds": 0.05,
+   "headers": {
+    "Content-Length": "3200577392",
+    "Last-Modified": "Wed, 02 Dec 2026 03:19:24 GMT",
+    "Content-Type": "application/zip"
+   }
+  },
+  {
+   "name": "deps.dev — пакет requests",
+   "url": "https://api.deps.dev/v3/systems/pypi/packages/requests",
+   "status": 200,
+   "bytes": 27116,
+   "truncated": false,
+   "seconds": 0.09,
+   "headers": {
+    "Content-Length": "27116",
+    "Last-Modified": null,
+    "Content-Type": "application/json; charset=utf-8"
+   },
+   "summary": {
+    "versions": 161
+   }
+  },
+  {
+   "name": "ecosyste.ms — реестры",
+   "url": "https://packages.ecosyste.ms/api/v1/registries",
+   "status": 200,
+   "bytes": 83674,
+   "truncated": false,
+   "seconds": 0.85,
+   "headers": {
+    "Content-Length": null,
+    "Last-Modified": "Wed, 02 Dec 2026 03:19:56 GMT",
+    "Content-Type": "application/json; charset=utf-8"
+   },
+   "summary": {
+    "type": "list",
+    "keys": null,
+    "length": 100
+   }
+  },
+  {
+   "name": "Software Heritage — счётчики",
+   "url": "https://archive.softwareheritage.org/api/1/stat/counters/",
+   "status": 200,
+   "bytes": 199,
+   "truncated": false,
+   "seconds": 0.67,
+   "headers": {
+    "Content-Length": "199",
+    "Last-Modified": null,
+    "Content-Type": "application/json"
+   },
+   "summary": {
+    "type": "dict",
+    "keys": [
+     "content",
+     "directory",
+     "origin",
+     "origin_visit",
+     "person",
+     "release",
+     "revision",
+     "skipped_content",
+     "snapshot"
+    ],
+    "length": 9
+   }
+  },
+  {
+   "name": "PyPI — RSS обновлений",
+   "url": "https://pypi.org/rss/updates.xml",
+   "status": 200,
+   "bytes": 32667,
+   "truncated": false,
+   "seconds": 0.03,
+   "headers": {
+    "Content-Length": "32667",
+    "Last-Modified": null,
+    "Content-Type": "text/xml; charset=UTF-8"
+   },
+   "summary": {
+    "items": 100,
+    "newest": [
+     "Wed, 02 Dec 2026 03:31:59 GMT",
+     "Wed, 02 Dec 2026 03:31:32 GMT"
+    ]
+   }
+  },
+  {
+   "name": "arXiv API — cs.LG новые",
+   "url": "http://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&max_results=5",
+   "status": null,
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "seconds": 0.4
+  },
+  {
+   "name": "OpenAlex — работы с 01.11.2026",
+   "url": "https://api.openalex.org/works?filter=from_publication_date:2026-11-01&per-page=1",
+   "status": 200,
+   "bytes": 16601,
+   "truncated": false,
+   "seconds": 0.34,
+   "headers": {
+    "Content-Length": null,
+    "Last-Modified": null,
+    "Content-Type": "application/json"
+   },
+   "summary": {
+    "count": 1324049
+   }
+  },
+  {
+   "name": "GDELT 2 — последнее обновление",
+   "url": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
+   "status": 200,
+   "bytes": 320,
+   "truncated": false,
+   "seconds": 0.17,
+   "headers": {
+    "Content-Length": "320",
+    "Last-Modified": "Wed, 02 Dec 2026 03:19:38 GMT",
+    "Content-Type": "text/plain"
+   },
+   "summary": {
+    "lines": [
+     "71929 ad4243eae68a89e6a9dd7d74e5db0500 http://data.gdeltproject.org/gdeltv2/20261202033000.export.CSV.zip",
+     "100753 b551b5db3671c9cb6a2589d02e450ed7 http://data.gdeltproject.org/gdeltv2/20261202033000.mentions.CSV.zip",
+     "4425684 3fff4fc8645da7e8e531702e3cf3caf7 http://data.gdeltproject.org/gdeltv2/20261202033000.gkg.csv.zip"
+    ]
+   }
+  },
+  {
+   "name": "USGS — землетрясения за сутки",
+   "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson",
+   "status": 200,
+   "bytes": 178342,
+   "truncated": false,
+   "seconds": 0.11,
+   "headers": {
+    "Content-Length": null,
+    "Last-Modified": "Wed, 02 Dec 2026 03:32:00 GMT",
+    "Content-Type": "application/json; charset=utf-8"
+   },
+   "summary": {
+    "count": 250
+   }
+  },
+  {
+   "name": "NOAA SWPC — Kp за минуты",
+   "url": "https://services.swpc.noaa.gov/json/planetary_k_index_1m.json",
+   "status": 200,
+   "bytes": 28003,
+   "truncated": false,
+   "seconds": 0.13,
+   "headers": {
+    "Content-Length": "28003",
+    "Last-Modified": "Wed, 02 Dec 2026 03:30:55 GMT",
+    "Content-Type": "application/json"
+   },
+   "summary": {
+    "rows": 359,
+    "last": {
+     "time_tag": "2026-12-02T03:29:00",
+     "kp_index": 0,
+     "estimated_kp": 0.0,
+     "kp": "0Z"
+    }
+   }
+  },
+  {
+   "name": "Hacker News — наибольший id",
+   "url": "https://hacker-news.firebaseio.com/v0/maxitem.json",
+   "status": 200,
+   "bytes": 8,
+   "truncated": false,
+   "seconds": 0.15,
+   "headers": {
+    "Content-Length": "8",
+    "Last-Modified": null,
+    "Content-Type": "application/json; charset=utf-8"
+   },
+   "summary": {
+    "maxitem": 50724643
+   }
+  },
+  {
+   "name": "mempool.space — высота блока",
+   "url": "https://mempool.space/api/blocks/tip/height",
+   "status": 200,
+   "bytes": 6,
+   "truncated": false,
+   "seconds": 0.47,
+   "headers": {
+    "Content-Length": "6",
+    "Last-Modified": null,
+    "Content-Type": "text/plain"
+   },
+   "summary": {
+    "height": "978421"
+   }
+  },
+  {
+   "name": "RIPEstat — состояние маршрутов AS3333",
+   "url": "https://stat.ripe.net/data/routing-status/data.json?resource=AS3333",
+   "status": 200,
+   "bytes": 1060,
+   "truncated": false,
+   "seconds": 1.27,
+   "headers": {
+    "Content-Length": "1060",
+    "Last-Modified": null,
+    "Content-Type": "application/json; charset=utf-8"
+   },
+   "summary": {
+    "type": "dict",
+    "keys": [
+     "build_version",
+     "cached",
+     "data",
+     "data_call_name",
+     "data_call_status",
+     "messages",
+     "pipeline",
+     "process_time",
+     "query_id",
+     "see_also",
+     "server_id",
+     "status",
+     "status_code",
+     "time",
+     "version"
+    ],
+    "length": 15
+   }
+  },
+  {
+   "name": "Wikimedia — дампы (индекс)",
+   "url": "https://dumps.wikimedia.org/index.json",
+   "status": 200,
+   "bytes": 12493927,
+   "truncated": false,
+   "seconds": 2.93,
+   "headers": {
+    "Content-Length": "12493927",
+    "Last-Modified": "Wed, 02 Dec 2026 03:31:33 GMT",
+    "Content-Type": "application/json"
+   },
+   "summary": {
+    "type": "dict",
+    "keys": [
+     "wikis"
+    ],
+    "length": 1
+   }
+  },
+  {
+   "name": "Common Crawl — список обходов",
+   "url": "https://index.commoncrawl.org/collinfo.json",
+   "status": 200,
+   "bytes": 35777,
+   "truncated": false,
+   "seconds": 0.45,
+   "headers": {
+    "Content-Length": "35777",
+    "Last-Modified": "Mon, 23 Nov 2026 21:09:50 GMT",
+    "Content-Type": "application/json"
+   },
+   "summary": {
+    "crawls": 130,
+    "newest": "CC-MAIN-2026-47"
+   }
+  },
+  {
+   "name": "Bluesky — описание сервера (HTTP)",
+   "url": "https://public.api.bsky.app/xrpc/com.atproto.server.describeServer",
+   "status": null,
+   "error": "HTTPError: HTTP Error 501: Not Implemented",
+   "seconds": 0.13
+  },
+  {
+   "name": "GitHub API — поиск PR за сутки (без ключа)",
+   "url": "https://api.github.com/search/issues?q=is:pr+created:2026-12-01&per_page=1",
+   "status": 200,
+   "bytes": 19116,
+   "truncated": false,
+   "seconds": 0.41,
+   "headers": {
+    "Content-Length": null,
+    "Last-Modified": null,
+    "Content-Type": "application/json; charset=utf-8"
+   },
+   "summary": {
+    "total_count": 1589369
+   }
+  }
+ ],
+ "seconds": 31.4
+}
