@@ -93,7 +93,7 @@ def fit(y, dows):
     return beta, res, F
 
 
-def daily_model(dates, y, horizon=7):
+def daily_model(dates, y, horizon=8):
     """dates — ISO-даты по порядку, y — счёта. Подгонка по последним FIT_DAYS; предсказание на horizon суток вперёд."""
     d0 = [dt.date.fromisoformat(x) for x in dates][-FIT_DAYS:]
     yy = list(y)[-FIT_DAYS:]
@@ -239,15 +239,28 @@ def series_osm(days=7, step_min=15):
 
 # ───────────── D. USGS
 def series_usgs(today, days=365):
+    """M ≥ 4,5 за days суток четырьмя запросами по ≈ 91 сутки (запуск 46808719190 упал на одном запросе M ≥ 2,5 за год: HTTP 400 —
+    вероятно, предел числа событий в ответе FDSN; по памяти)."""
     start = (today - dt.timedelta(days=days)).isoformat()
-    url = ('https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&minmagnitude=2.5'
-           f'&starttime={start}&endtime={today.isoformat()}')
-    _, body, _ = http(url, timeout=180)
-    lines = body.decode('utf-8', 'replace').splitlines()
-    head = lines[0].split(',')
+    lines = []
+    head = None
+    for q in range(4):
+        a = today - dt.timedelta(days=days) + dt.timedelta(days=q * (days // 4 + 1))
+        b = min(today, a + dt.timedelta(days=days // 4 + 1))
+        url = ('https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&minmagnitude=4.5'
+               f'&starttime={a.isoformat()}&endtime={b.isoformat()}')
+        _, body, _ = http(url, timeout=180)
+        ls = body.decode('utf-8', 'replace').splitlines()
+        head = head or ls[0]
+        lines.extend(ls[1:])
+    head = head.split(',')
     it, im = head.index('time'), head.index('mag')
     mags, weeks = [], collections.Counter()
-    for ln in lines[1:]:
+    seen = set()
+    for ln in lines:
+        if ln in seen:
+            continue
+        seen.add(ln)
         p = ln.split(',')
         try:
             m = float(p[im])
@@ -275,7 +288,7 @@ def series_usgs(today, days=365):
         pmf = [exp(-m_ + k * log(m_) - lgamma(k + 1)) for k in range(0, 2000)]
     cdf = np.cumsum(pmf)
     pi = {f'pi{int(lv * 100)}': [int(np.searchsorted(cdf, (1 - lv) / 2)), int(np.searchsorted(cdf, (1 + lv) / 2))] for lv in LEVELS}
-    return dict(events=int(len(mags)), m45=int(len(sel)), b_value=round(b, 4), b_se=round(b_se, 4), week_mean=round(m_, 2), week_var=round(v_, 2),
+    return dict(events_m45_query=int(len(mags)), m45=int(len(sel)), b_value=round(b, 4), b_se=round(b_se, 4), week_mean=round(m_, 2), week_var=round(v_, 2),
                 forecast_next_week_m45=dict(point=round(m_, 1), **pi), note='положительный контроль: b ≈ 1 (Гутенберг — Рихтер)')
 
 
@@ -299,43 +312,55 @@ def series_gharchive(days, today):
 def main(a):
     out_dir = a[0]
     days_search = int(a[a.index('--days-search') + 1]) if '--days-search' in a else 56
-    days_go = int(a[a.index('--days-go') + 1]) if '--days-go' in a else 70
+    days_go = int(a[a.index('--days-go') + 1]) if '--days-go' in a else 35
     fast = '--fast' in a
     os.makedirs(out_dir, exist_ok=True)
     t0 = time.time()
     today = dt.datetime.now(dt.timezone.utc).date()
     res = dict(started=dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), today=today.isoformat(), fit_days=FIT_DAYS, seed=SEED)
-    print('A. GitHub Search…', flush=True)
-    res['search'] = series_search(7 if fast else days_search, today)
+    def part(key, fn):
+        """Часть разведки: сбой одной части не роняет остальные; итог пишется сразу в part_<key>.json (запуск 46808719190
+        потерял все ряды из-за сбоя USGS: вывод писался только в конце — ERRORS, STREAMS-01)."""
+        print(f'{key}…', flush=True)
+        t1 = time.time()
+        try:
+            res[key] = fn()
+        except Exception as e:                                   # noqa: BLE001
+            res[key] = dict(error=f'{type(e).__name__}: {str(e)[:300]}')
+            print(f'  {key}: сбой {res[key]["error"]}', flush=True)
+        json.dump(res[key], open(os.path.join(out_dir, f'part_{key}.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+        print(f'  {key}: {round(time.time() - t1, 1)} с', flush=True)
+    part('search', lambda: series_search(7 if fast else days_search, today))
     pv = 'gha_out/stream_probe2/volume.json'
     if os.path.exists(pv):
         res['search_total'] = json.load(open(pv, encoding='utf-8'))['search_daily']
-    print('B. Go…', flush=True)
-    res['go'] = series_go(2 if fast else days_go, today)
-    print('C. OSM…', flush=True)
-    res['osm'] = series_osm(days=1 if fast else 7)
-    print('D. USGS…', flush=True)
-    res['usgs'] = series_usgs(today)
-    print('E. GH Archive…', flush=True)
-    res['gharchive'] = series_gharchive(7 if fast else 60, today)
+    part('usgs', lambda: series_usgs(today))
+    part('osm', lambda: series_osm(days=1 if fast else 7))
+    part('gharchive', lambda: series_gharchive(7 if fast else 60, today))
+    part('go', lambda: series_go(2 if fast else days_go, today))
     # модели и предсказания
     pred = dict(made=res['started'], horizon='7 суток после последних полных суток данных', levels=list(LEVELS), series={})
     def put(name, dates, ys):
         ok = [(d, y) for d, y in zip(dates, ys) if y is not None]
         if len(ok) >= 21:
             pred['series'][name] = daily_model([d for d, _ in ok], [y for _, y in ok])
-    for name, rows in res['search'].items():
+    for name, rows in (res['search'].items() if 'error' not in res['search'] else []):
         put(f'github:{name}', [r['date'] for r in rows], [r['count'] for r in rows])
     if 'search_total' in res:
         put('github:pr_total', [r['date'] for r in res['search_total']], [r['prs'] for r in res['search_total']])
         put('github:issues_total', [r['date'] for r in res['search_total']], [r['issues'] for r in res['search_total']])
-    gd = collections.Counter()
-    for k, v in res['go']['hourly'].items():
-        gd[k[:10]] += v
-    put('go:versions_per_day', sorted(gd), [gd[d] for d in sorted(gd)])
-    put('gharchive:bytes_per_day', [r['date'] for r in res['gharchive']], [r['bytes_day'] for r in res['gharchive']])
-    pred['usgs_m45_next_week'] = res['usgs']['forecast_next_week_m45']
-    pred['osm_slope_hours_per_15deg'] = res['osm']['slope_hours_per_15deg']
+    if 'error' not in res['go']:
+        gd = collections.Counter()
+        for k, v in res['go']['hourly'].items():
+            gd[k[:10]] += v
+        days_full = sorted(gd)[1:]                                # первые сутки неполные (начало окна)
+        put('go:versions_per_day', days_full, [gd[d] for d in days_full])
+    if isinstance(res['gharchive'], list):
+        put('gharchive:bytes_per_day', [r['date'] for r in res['gharchive']], [r['bytes_day'] for r in res['gharchive']])
+    if 'error' not in res['usgs']:
+        pred['usgs_m45_next_week'] = res['usgs']['forecast_next_week_m45']
+    if 'error' not in res['osm']:
+        pred['osm_slope_hours_per_15deg'] = res['osm']['slope_hours_per_15deg']
     res['seconds'] = round(time.time() - t0, 1)
     json.dump(res, open(os.path.join(out_dir, 'explore.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     json.dump(pred, open(os.path.join(out_dir, 'predictions.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -343,13 +368,12 @@ def main(a):
         f = m['forecast']
         print(f"{name}: рост за неделю {m['weekly_growth']:+.2%}; F дня недели {m['F_weekday']} (перестановки p {m['p_perm_weekday']}); "
               f"остаток {m['resid_sd']}; {f[0]['date']}: {f[0]['point']} [80 %: {f[0]['pi80']}]")
-    u = res['usgs']
-    print(f"USGS: M ≥ 2,5 — {u['events']}, M ≥ 4,5 — {u['m45']}; b = {u['b_value']} ± {u['b_se']}; неделя M ≥ 4,5: среднее {u['week_mean']}, "
+    u, o, g = res['usgs'], res['osm'], res['go']
+    print('USGS:', u if 'error' in u else f"M ≥ 4,5 — {u['m45']}; b = {u['b_value']} ± {u['b_se']}; неделя: среднее {u['week_mean']}, "
           f"дисперсия {u['week_var']}; прогноз {u['forecast_next_week_m45']}")
-    o = res['osm']
-    print(f"OSM: файлов {o['files']}, полос {len(o['bands'])}, наклон часа пика {o['slope_hours_per_15deg']} ч на 15° (ожидание −1)")
-    g = res['go']
-    print(f"Go: запросов {g['requests']}, версий {g['versions']}, модулей {g['modules']}, псевдоверсий {g['pseudo']}, ccdf {g['ccdf_versions_per_module']}")
+    print('OSM:', o if 'error' in o else f"файлов {o['files']}, полос {len(o['bands'])}, наклон часа пика {o['slope_hours_per_15deg']} ч на 15° (ожидание −1)")
+    print('Go:', g if 'error' in g else f"запросов {g['requests']}, версий {g['versions']}, модулей {g['modules']}, псевдоверсий {g['pseudo']}, "
+          f"ccdf {g['ccdf_versions_per_module']}")
     print(f'всего {res["seconds"]} с')
     return 0
 
