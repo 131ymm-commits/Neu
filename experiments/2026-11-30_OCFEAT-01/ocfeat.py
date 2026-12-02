@@ -793,19 +793,29 @@ def pilot_arch(dst, work, B, B_L, workers, n_power=POWER_N):
     return 1 if Ar.get('stop') else 0
 
 
+def check_heads(d, names_c, dropped):
+    """Вход теста (как scales_d5.check_heads, повтор 2 критика DISTILL-05, Н1): все семь голов ocdiv.CROWD с ответами, без ошибок загрузки,
+    с ревизией и версиями пилота. Иначе — СТОП: сбой задания не должен читаться как научный исход «не решено»."""
+    ok = [h for h in d.get('heads', []) if 'cols' in h]
+    errs = d.get('head_errors') or []
+    if len(ok) != N_HEADS or errs or len(names_c) != N_HEADS or dropped:
+        raise Stop(f'СТОП: голов с ответами {len(ok)} из {N_HEADS}, ошибок загрузки {len(errs)}, в толпе {len(names_c)}, выбыли {dropped}')
+
+
 def test(dst, mdir, work, B, workers):
     """Анализ теста — после PREREG (DESIGN §4, §5, §10). Константы теста задаются в PREREG; до этого анализ не идёт."""
     assert R_T is not None and M_TEST in M_CHOICES and isinstance(PART_B_ACTIVE, dict) and set(PART_B_ACTIVE) == set(RULES) \
         and TEST_X is not None and len(TEST_X) == M_TEST, 'константы PREREG не записаны: анализ теста не идёт'
     t00 = time.time()
-    L, K = train_length(work, 0, workers)
-    K['r_T'] = R_T
     d, envs = S.load_new(mdir)
     want = {f'T_X{x}_p3' for x in TEST_X}
     if set(envs) != want:
         raise Stop(f'СТОП: среды теста {sorted(envs)} не те, что в PREREG')
     hm = {h['model']: h for h in d['heads']}
     names_c, dropped = V.effective_crowd(hm)
+    check_heads(d, names_c, dropped)
+    L, K = train_length(work, 0, workers)                           # после проверки входа: СТОП по входу не ждёт пересчёта «длины»
+    K['r_T'] = R_T
     res, boots = {}, {}
     order = sorted(envs, key=lambda n: int(envs[n]['meta']['X']))
     for name in order:

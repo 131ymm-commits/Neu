@@ -387,7 +387,7 @@ def main():
     # Режим test на заглушках (константы PREREG подставлены временно): правила, описание, код выхода
     xs_t = tuple(range(579, 579 + 10 * 24, 10))
     envs_t = {f'T_X{x}_p3': stub_env(f'T_X{x}_p3', x, n=500, seed=300 + i, ood_mult=0.6 + 0.02 * (i % 5)) for i, x in enumerate(xs_t)}
-    heads_t = [dict(model=m, repo=spec.split('@')[0], revision=spec.split('@')[1], versions=[dict(V.PILOT_VERSIONS)]) for m, spec in V.CROWD.items()]
+    heads_t = [dict(model=m, repo=spec.split('@')[0], revision=spec.split('@')[1], versions=[dict(V.PILOT_VERSIONS)], cols={}) for m, spec in V.CROWD.items()]
     saved = (F.R_T, F.M_TEST, F.PART_B_ACTIVE, F.TEST_X, F.train_length, S.load_new)
     check('режим test без констант PREREG не идёт', raises(lambda: F.test('x', 'y', 'z', 2, 1), AssertionError))
     F.R_T, F.M_TEST, F.PART_B_ACTIVE, F.TEST_X = 0.68, 24, {'П1': False, 'П2': False, 'П4': True}, xs_t
