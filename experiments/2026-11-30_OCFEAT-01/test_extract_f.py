@@ -141,7 +141,7 @@ def main():
                and 'grep -c ^processor /proc/cpuinfo' in txt and 'machine.txt' in txt and 'steps.txt' in txt and "lscpu | grep 'Model name'" in txt
                and txt.index('prereg_hashes_f.py --verify') < txt.index('pip install'))
         check('извлечение: стандарт PREPROMPT §1 (cmp первым, хеши до pip, machine.txt, steps.txt, ядра)', std)
-        all_t = [open(p, encoding='utf-8').read() for p in f24 + f40]
+        all_t = [open(p, encoding='utf-8').read() for p in f24 + f40 + [os.path.join(HERE, 'jobs', 'ocfeat_dry.sh')]]
         pipe_ok = all('bash -o pipefail -c' in ln for t in all_t for ln in t.splitlines() if ln.startswith('step ') and '|' in ln)
         check('шаги с каналом — bash -o pipefail (ERRORS № 285)', pipe_ok)
         reps = sorted(os.path.basename(p) for p in f24 if os.path.basename(p).startswith('ocfeat_rep_'))
@@ -180,8 +180,9 @@ def main():
         check('замок № 205: m берётся из шаблона анализа; правка шаблона и шаблоны теста без анализа — расхождение', ok24 and info24['m'] == 24
               and not ok_mut and not ok_stray, f"m {info24['m']}, лишних без анализа {len(info_stray['extra_in_dir'])}")
         # коды выхода шагов на заглушках
-        codes = harness(td, open(os.path.join(td, 'a', 'ocfeat_sum_test.sh'), encoding='utf-8').read(), txt)
-        check('коды выхода: провал любого шага анализа и извлечения — код задания ≠ 0, шаг записан', codes['ok'], str(codes['cases']))
+        codes = harness(td, open(os.path.join(td, 'a', 'ocfeat_sum_test.sh'), encoding='utf-8').read(), txt,
+                        open(os.path.join(HERE, 'jobs', 'ocfeat_dry.sh'), encoding='utf-8').read())
+        check('коды выхода: провал любого шага анализа, извлечения и сухого прогона — код задания ≠ 0, шаг записан', codes['ok'], str(codes['cases']))
 
     # 5. хеши регистрации
     with tempfile.TemporaryDirectory() as td:
@@ -264,7 +265,7 @@ def main():
     return 1 if FAILS else 0
 
 
-def harness(td, sum_text, ext_text):
+def harness(td, sum_text, ext_text, dry_text):
     """Шаблоны анализа и извлечения в заглушке репозитория: pip — пустой шаг; скрипты — заглушки с заданным кодом. Провал любого шага —
     код задания ≠ 0 и запись в steps.txt; всё в порядке — код 0."""
     base = os.path.join(td, 'harness')
@@ -281,7 +282,7 @@ def harness(td, sum_text, ext_text):
         open(os.path.join(r, E, 'jobs', 'job.sh'), 'w', encoding='utf-8').write(t)
         open(os.path.join(r, 'gha_par', 'job.sh'), 'w', encoding='utf-8').write(t)
         stubs = {f'{E}/prereg_hashes_f.py': codes.get('hash', 0), f'{E}/ocfeat_extract.py': codes.get('extract', 0), f'{E}/ocfeat.py': codes.get('test', 0),
-                 'tools/test_raw_status.py': 0}
+                 f'{E}/dry_ocfeat.py': codes.get('dry', 0), 'tools/test_raw_status.py': 0}
         for p, c in stubs.items():
             open(os.path.join(r, p), 'w').write(f'import sys\nprint("заглушка")\nsys.exit({c})\n')
         for p in (f'{E}/test_ocfeat.py', f'{E}/test_extract_f.py'):
@@ -298,7 +299,9 @@ def harness(td, sum_text, ext_text):
     for nm, text, codes, want in (('анализ: всё в порядке', sum_text, {}, 0), ('анализ: хеши', sum_text, {'hash': 1}, 1),
                                   ('анализ: тесты', sum_text, {'tests': 1}, 1), ('анализ: сборка или повторы', sum_text, {'extract': 1}, 1),
                                   ('анализ: счёт', sum_text, {'test': 1}, 1), ('извлечение: всё в порядке', ext_text, {}, 0),
-                                  ('извлечение: хеши', ext_text, {'hash': 1}, 1), ('извлечение: прогон', ext_text, {'extract': 1}, 1)):
+                                  ('извлечение: хеши', ext_text, {'hash': 1}, 1), ('извлечение: прогон', ext_text, {'extract': 1}, 1),
+                                  ('сухой прогон: всё в порядке', dry_text, {}, 0), ('сухой прогон: тесты', dry_text, {'tests': 1}, 1),
+                                  ('сухой прогон: счёт', dry_text, {'dry': 1}, 1)):
         rc, steps = run(nm.replace(':', '').replace(' ', '_'), text, codes)
         cases[nm] = (rc, rc == want if want == 0 else (rc != 0 and 'код 1' in steps))
     return dict(ok=all(v[1] for v in cases.values()), cases={k: v[0] for k, v in cases.items()})
