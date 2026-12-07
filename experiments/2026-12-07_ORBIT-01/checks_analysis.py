@@ -593,6 +593,63 @@ def main():
             "если ключ не сверяется (так было с V5 и входами ставок С12 и С13 до правки после независимой проверки кода), "
             "ошибка в нём дошла бы до исхода без второго способа; если пересчёт отвечает «нет» на любом входе, он ничего не меряет")
 
+        # медиана на полушаге округления. У настоящих частей ρ записан с 7 значащими цифрами; медиана чётного числа сдвигов —
+        # полусумма двух записей и может лечь ровно на полшага шестого знака. Так вышло у diag_l4 на частях пилота Б (сухой
+        # прогон orbit01_dry_test4): пересчёт с допуском ровно в полшага ответил ложным расхождением. Здесь подложены те же
+        # числа: у половины прогонов сдвиг −1,689474, у половины — −1,689475
+        runs_h = copy.deepcopy(runs)
+        seeds_h = sorted(r["seed"] for r in runs_h if r["cond"] == "diag_l4")
+        first_half = set(seeds_h[:len(seeds_h) // 2])
+        for r in runs_h:
+            if r["cond"] == "diag_l4":
+                r["rho"] = list(r["rho"])
+                r["rho"][0] = 1.456294
+                r["rho"][-1] = -0.23318 if r["seed"] in first_half else -0.233181
+        d_h = synth_stage.write_parts(plan, runs_h, os.path.join(out, "mut_halfstep"), 4)
+        c_h, an_h = analyze("halfstep", d_h)
+        jh = os.path.join(out, "halfstep.json")
+        c_rh = call("recheck_orbit.py", cfg_path, par_path, jh, *d_h)
+        # версия пересчёта с прежним допуском (ровно полшага, без запаса): на этом входе она обязана ответить «нет»
+        with open(os.path.join(HERE, "recheck_orbit.py"), encoding="utf-8") as f:
+            src_rc = f.read()
+        line_tol = "TOL_R6 = 5e-7 + TOL\n"
+        old_rc = os.path.join(out, "recheck_old_tolerance.py")
+        with open(old_rc, "w", encoding="utf-8") as f:
+            f.write(src_rc.replace(line_tol, "TOL_R6 = 5e-7\n"))
+        c_rh_old = call(old_rc, cfg_path, par_path, jh, *d_h)
+        c_rb_old = call(old_rc, cfg_path, par_path, os.path.join(out, "base.json"), *dirs)
+        old_out = json.loads(c_rh_old.stdout) if c_rh_old.stdout.strip().startswith("{") else {"mismatches": ["нет вывода"]}
+        dm_h = an_h["conditions"]["diag_l4"]["drift_median"] if an_h else None
+        exact_h = 0.5 * ((-0.23318 - 1.456294) + (-0.233181 - 1.456294))
+
+        def shift_h(tag, delta):
+            m = copy.deepcopy(an_h)
+            m["conditions"]["diag_l4"]["drift_median"] = dm_h + delta
+            pm = os.path.join(out, "halfstep_shift_%s.json" % tag)
+            json.dump(m, open(pm, "w", encoding="utf-8"), ensure_ascii=False)
+            return call("recheck_orbit.py", cfg_path, par_path, pm, *d_h).returncode
+
+        sh_codes = [shift_h("up", 2e-6), shift_h("down", -2e-6)] if an_h else [None, None]
+        if isinstance(rc_note, dict):
+            rc_note["half_step"] = {"cond": "diag_l4", "pairs": len(seeds_h), "median_unrounded": exact_h,
+                                    "drift_median_in_analysis": dm_h, "recheck_exit": c_rh.returncode,
+                                    "old_tolerance_lines_replaced": src_rc.count(line_tol),
+                                    "old_tolerance_exit": c_rh_old.returncode,
+                                    "old_tolerance_mismatches": old_out["mismatches"][:3],
+                                    "old_tolerance_exit_on_base": c_rb_old.returncode, "shift_two_steps_exits": sh_codes}
+        chk("А29: медиана сдвига ρ ровно на полушаге округления (подложены числа условия diag_l4 с частей пилота Б: у половины "
+            "прогонов сдвиг −1,689474, у половины — −1,689475, медиана −1,6894745) — пересчёт согласен с разбором (код 0); "
+            "версия пересчёта с прежним допуском (ровно полшага, без запаса) на том же входе отвечает «нет» (код 1, одно "
+            "расхождение — эта медиана), а на основном выводе — «да» (код 0); сдвиг медианы в разборе на два шага округления "
+            "вверх и вниз пересчёт ловит (код 1 оба раза)",
+            an_h is not None and c_h.returncode == 0 and len(seeds_h) % 2 == 0 and dm_h in (-1.689474, -1.689475)
+            and abs(abs(exact_h - dm_h) - 5e-7) < 1e-12 and c_rh.returncode == 0 and src_rc.count(line_tol) == 1
+            and c_rh_old.returncode == 1 and len(old_out["mismatches"]) == 1 and "diag_l4" in old_out["mismatches"][0]
+            and "медиана сдвига" in old_out["mismatches"][0] and c_rb_old.returncode == 0 and sh_codes == [1, 1],
+            "если допуск сравнения с округлённым ключом равен ровно половине шага округления (так было до сухого прогона "
+            "orbit01_dry_test4), пересчёт отвечает ложным расхождением на настоящих частях и задание анализа останавливается; "
+            "если допуск шире шага округления, сдвиг медианы на два шага прошёл бы незамеченным")
+
     res = {"script": "experiments/2026-12-07_ORBIT-01/checks_analysis.py", "python": sys.version.split()[0],
            "threshold": thr.get("T"), "valley": [round(lo, 3), round(hi, 3)], "recheck": rc_note,
            "K_verdicts": {x: k[x]["verdict"] for x in k} if k else None, "power_edge": pw_note, "outcome": oc_note, "twins": tw_note,

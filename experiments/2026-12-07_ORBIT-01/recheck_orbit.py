@@ -8,6 +8,7 @@
 тождества (V1), контроль «условия разные» (V5), доли решённых по условиям, сдвиг ρ и знаковый тест (вход ставки С12),
 показатель подстройки σ (вход ставки С13), условия-близнецы (по конфигурации, без плана); параметры в разборе обязаны
 совпасть с файлом параметров. Код выхода 1 при любом расхождении больше допуска или несовпадении вердикта.
+Допуск: 1e-9 у точных ключей; у ключей, округлённых разбором до 6 знаков, — половина шага округления плюс 1e-9.
 Не пересчитываются (описание): интервалы Уилсона, первое поколение с правдой не ниже порога, кривые по поколениям,
 квартили показателя подстройки.
 """
@@ -20,6 +21,10 @@ import numpy as np
 from scipy.stats import binomtest, norm
 
 TOL = 1e-9
+# допуск для ключей, которые разбор пишет округлёнными до 6 знаков: половина шага округления плюс запас на арифметику с
+# плавающей точкой. Ровно половина шага без запаса давала ложное расхождение, когда медиана чётного числа записей ложилась
+# на полшага шестого знака (сухой прогон orbit01_dry_test4 на частях пилота Б, условие diag_l4; ERRORS № 368, дополнение)
+TOL_R6 = 5e-7 + TOL
 
 
 def read_runs(dirs):
@@ -100,7 +105,7 @@ def main():
     if ref.get("params") != params:
         bad.append("параметры разбора не равны файлу параметров пересчёта")
 
-    def cmp(group, name, mine, keys, tol_round=5e-7):
+    def cmp(group, name, mine, keys, tol_round=TOL_R6):
         nonlocal compared
         theirs = ref["checks"][group][name]
         for k in keys:
@@ -166,7 +171,7 @@ def main():
         if dr.size == 0:
             if t["drift_median"] is not None:
                 bad.append("условие %s: сдвиг ρ — у пересчёта нет прогонов без расходимости, у разбора медиана %r" % (c["cond"], t["drift_median"]))
-        elif t["drift_median"] is None or abs(float(np.median(dr)) - t["drift_median"]) > 5e-7:
+        elif t["drift_median"] is None or abs(float(np.median(dr)) - t["drift_median"]) > TOL_R6:
             bad.append("условие %s: медиана сдвига ρ — пересчёт %r, разбор %r" % (c["cond"], float(np.median(dr)), t["drift_median"]))
         if st["pos"] != pos or st["neg"] != neg or abs(st["p"] - p_sign) > TOL:
             bad.append("условие %s: знаковый тест сдвига ρ — пересчёт (%d, %d, %r), разбор (%d, %d, %r)"
@@ -185,8 +190,8 @@ def main():
         idx = np.array([runs[(c["a"], s)]["sig_ratio"][-1] - runs[(c["b"], s)]["sig_ratio"][-1] for s in seeds], dtype=float)
         idx = idx / (2.0 * np.log(lam))
         between = float(np.mean((idx > 0) & (idx < 1)))
-        if (t is None or t["n"] != int(idx.size) or abs(float(np.median(idx)) - t["index_median"]) > 5e-7
-                or abs(between - t["share_between_0_and_1"]) > 5e-7):
+        if (t is None or t["n"] != int(idx.size) or abs(float(np.median(idx)) - t["index_median"]) > TOL_R6
+                or abs(between - t["share_between_0_and_1"]) > TOL_R6):
             bad.append("adapt/%s: пересчёт — n %d, медиана %r, доля между 0 и 1 %r; разбор — %r"
                        % (c["name"], idx.size, float(np.median(idx)), between,
                           None if t is None else (t["n"], t["index_median"], t["share_between_0_and_1"])))
