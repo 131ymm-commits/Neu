@@ -29,7 +29,9 @@ def make_runs(cfg, shares, adapt=0.4):
         rnd = random.Random("%s|%d" % (cond, seed))
         u = random.Random("сид%d" % seed).gauss(0, 1)
         p = shares.get(cond, shares["*"])
-        ok = (0.6 * u + 0.8 * rnd.gauss(0, 1)) < ND.inv_cdf(p)
+        z = 0.6 * u + 0.8 * rnd.gauss(0, 1)
+        # доля ровно 1 или 0 (потолок и пол, как у базовых условий в пилоте Б): срез скрытой величины не определён
+        ok = True if p >= 1.0 else False if p <= 0.0 else z < ND.inv_cdf(p)
         final = (-190 + 30 * rnd.gauss(0, 1)) if ok else (-950 + 120 * rnd.gauss(0, 1))
         ev = [round(-1250 + (final + 1250) * (1 - math.exp(-g / 250.0)) / (1 - math.exp(-4.0)), 3) for g in G_LIST]
         rho0 = 0.07 + math.log(c["lam"])

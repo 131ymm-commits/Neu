@@ -1,0 +1,198 @@
+{
+ "stage": "pilotA_g500",
+ "common": {
+  "pairs": 16,
+  "episodes": 4,
+  "generations": 500,
+  "eval_every": 50,
+  "omega": 0.1
+ },
+ "seeds": [
+  9200,
+  12
+ ],
+ "conditions": [
+  {
+   "cond": "iso_l1",
+   "arm": "iso",
+   "act": "relu",
+   "transform": "none",
+   "lam": 1.0,
+   "grid": {
+    "sigma": [
+     0.02,
+     0.05,
+     0.1,
+     0.2,
+     0.4
+    ],
+    "alpha": [
+     1e-05,
+     3e-05,
+     0.0001,
+     0.0003,
+     0.001
+    ]
+   }
+  },
+  {
+   "cond": "iso_l0.25",
+   "arm": "iso",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 0.25,
+   "grid": {
+    "sigma": [
+     0.02,
+     0.05,
+     0.1,
+     0.2,
+     0.4
+    ],
+    "alpha": [
+     1e-05,
+     3e-05,
+     0.0001,
+     0.0003,
+     0.001
+    ]
+   }
+  },
+  {
+   "cond": "iso_l4",
+   "arm": "iso",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 4.0,
+   "grid": {
+    "sigma": [
+     0.02,
+     0.05,
+     0.1,
+     0.2,
+     0.4
+    ],
+    "alpha": [
+     1e-05,
+     3e-05,
+     0.0001,
+     0.0003,
+     0.001
+    ]
+   }
+  },
+  {
+   "cond": "diag_l1",
+   "arm": "diag",
+   "act": "relu",
+   "transform": "none",
+   "lam": 1.0,
+   "grid": {
+    "sigma": [
+     0.02,
+     0.05,
+     0.1,
+     0.2,
+     0.4
+    ],
+    "alpha": [
+     1e-05,
+     3e-05,
+     0.0001,
+     0.0003,
+     0.001
+    ]
+   }
+  },
+  {
+   "cond": "tanh_l1",
+   "arm": "iso",
+   "act": "tanh",
+   "transform": "none",
+   "lam": 1.0,
+   "grid": {
+    "sigma": [
+     0.02,
+     0.05,
+     0.1,
+     0.2,
+     0.4
+    ],
+    "alpha": [
+     1e-05,
+     3e-05,
+     0.0001,
+     0.0003,
+     0.001
+    ]
+   }
+  },
+  {
+   "cond": "smg_l1",
+   "arm": "smg",
+   "act": "relu",
+   "transform": "none",
+   "lam": 1.0,
+   "grid": {
+    "sigma": [
+     0.003,
+     0.01,
+     0.03,
+     0.1
+    ],
+    "alpha": [
+     1e-06,
+     3e-06,
+     1e-05,
+     3e-05,
+     0.0001
+    ]
+   }
+  },
+  {
+   "cond": "mult_l1",
+   "arm": "mult",
+   "act": "relu",
+   "transform": "none",
+   "lam": 1.0,
+   "grid": {
+    "sigma": [
+     0.1,
+     0.2,
+     0.4,
+     0.8
+    ],
+    "alpha": [
+     0.0001,
+     0.0003,
+     0.001,
+     0.003,
+     0.01
+    ]
+   }
+  },
+  {
+   "cond": "norm_l1",
+   "arm": "norm",
+   "act": "relu",
+   "transform": "none",
+   "lam": 1.0,
+   "grid": {
+    "sigma": [
+     0.1,
+     0.2,
+     0.4,
+     0.8
+    ],
+    "alpha": [
+     0.0001,
+     0.0003,
+     0.001,
+     0.003,
+     0.01
+    ]
+   }
+  }
+ ],
+ "note": "Повторный пилот А по правилу «пол и потолок»: поколений 500 вместо 1000, сиды с 9200; условия и сетки — из config_pilotA.json без изменений (make_config_repeat.py)."
+}

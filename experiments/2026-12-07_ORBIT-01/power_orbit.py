@@ -14,6 +14,10 @@
 Проверка взаимодействия получает вердикт, только если её мощность на том же эффекте при r = 0 и выбранном n
 не ниже 0,8; иначе идёт в описание (в params она помечается descriptive).
 У каждой внутренней проверки записано, чем она может провалиться.
+Связь r по контрольной паре определяется, только если при независимых исходах и наблюдённых долях в ней ожидается не
+меньше 5 несогласных пар. Иначе r пилота не определяется (доли у потолка или у пола), и сценарий «как в пилоте» не
+считается. В модели копулы доли берутся в пределах 0,01–0,99. Правка 07.12.2026 после пилота Б: при долях ровно 1,0 проверка М5 звала модель
+без ограничения долей и падала (ERRORS № 364). Правило числа сидов считается при r = 0 и от правки не зависит.
 """
 import json
 import math
@@ -56,10 +60,26 @@ def discordance_model(pa, pb, r):
     return pa + pb - 2.0 * p11_model(pa, pb, r)
 
 
+def clamp_share(p):
+    """Доля в пределах 0,01–0,99: у модели копулы срез скрытой величины при доле 0 или 1 не определён."""
+    return min(max(p, 0.01), 0.99)
+
+
+MIN_EXPECTED_DISCORDANT = 5.0
+
+
+def gate_r(share_a, share_b, disc_obs, n):
+    """(r пилота, определяется ли он, ожидаемое число несогласных пар при независимых исходах).
+    Не определяется, если это число меньше MIN_EXPECTED_DISCORDANT: тогда ноль несогласных пар ничего не говорит о связи."""
+    expected = n * (share_a + share_b - 2.0 * share_a * share_b)   # по наблюдённым долям, без ограничения
+    if expected < MIN_EXPECTED_DISCORDANT:
+        return 0.0, False, expected
+    return fit_r(share_a, share_b, disc_obs), True, expected
+
+
 def fit_r(pa, pb, disc_obs):
     """r, при котором модельная доля несогласных пар равна наблюдённой; 0, если наблюдённая не меньше независимой."""
-    pa = min(max(pa, 0.01), 0.99)
-    pb = min(max(pb, 0.01), 0.99)
+    pa, pb = clamp_share(pa), clamp_share(pb)
     if disc_obs >= discordance_model(pa, pb, 0.0):
         return 0.0
     lo, hi = 0.0, 0.999
@@ -136,7 +156,7 @@ def main():
     base_conds = sorted({c["b"] for c in conf if c["kind"] == "paired"})
     pilot_shares = {c: pilot["conditions"][c]["solved_share"] for c in base_conds}
     gate = pilot["checks"]["gates"][params["power_gate"]]
-    r_pilot = fit_r(gate["share_a"], gate["share_b"], gate["discordant_share"])
+    r_pilot, r_identified, gate_expected = gate_r(gate["share_a"], gate["share_b"], gate["discordant_share"], gate["n"])
     bases = sorted({round(min(max(v, 0.05), 0.95), 4) for v in pilot_shares.values()} | {0.5})
     r_list = sorted({0.0, r_pilot})
 
@@ -222,8 +242,12 @@ def main():
     chk("М4: доли решённых в искусственных выборках совпадают с заданными (0,01)",
         all(abs(x["share_b_sim"] - x["base"]) < 0.01 and abs(x["share_a_sim"] - (x["base"] + x["effect"])) < 0.01 for x in paired),
         "если срез скрытой величины стоит не там, модель считает мощность для других долей")
-    if r_pilot > 0:
-        d_model = discordance_model(gate["share_a"], gate["share_b"], r_pilot)
+    if not r_identified:
+        chk("М5: связь исходов по контрольной паре пилота не определяется (при независимых исходах ожидается меньше 5 "
+            "несогласных пар); сценарий «как в пилоте» не считается",
+            r_list == [0.0], "проверка формальная: если бы сценарий с неопределённым r всё же считался, в списке r было бы два значения")
+    elif r_pilot > 0:
+        d_model = discordance_model(clamp_share(gate["share_a"]), clamp_share(gate["share_b"]), r_pilot)
         chk("М5: при r пилота модельная доля несогласных пар равна наблюдённой в контрольной паре пилота (0,005)",
             abs(d_model - gate["discordant_share"]) < 0.005 or r_pilot >= 0.999,
             "если подбор r не сошёлся, сценарий «как в пилоте» считается для другой связи исходов")
@@ -247,7 +271,9 @@ def main():
     res = {"script": "experiments/2026-12-07_ORBIT-01/power_orbit.py", "stub": stub, "reps": reps, "salt": SALT,
            "alpha_family": params["alpha_family"], "confirmatory_tests": len(conf), "alpha_per_test": alpha, "margin": margin,
            "pilot_shares": pilot_shares, "bases": bases, "pilot_gate": {k: gate[k] for k in ("share_a", "share_b", "discordant_share", "n")},
-           "r_pilot": r_pilot, "r_list": r_list, "n_list": list(n_list), "effects": list(EFFECTS),
+           "r_pilot": r_pilot, "r_pilot_identified": r_identified,
+           "pilot_gate_expected_discordant_if_independent": round(gate_expected, 3),
+           "min_expected_discordant_to_identify_r": MIN_EXPECTED_DISCORDANT, "r_list": r_list, "n_list": list(n_list), "effects": list(EFFECTS),
            "rule_n": "наименьшее n, при котором мощность парной проверки на эффекте ±%g при r = 0 не ниже 0,9 для каждой базовой доли и направления" % margin,
            "min_power_by_n_r0": by_n, "n_chosen": chosen,
            "interaction_min_power_at_n_r0": inter_at_n,
@@ -260,9 +286,10 @@ def main():
     md = ["# ORBIT-01: мощность проверок (той же функцией, что выносит вердикт)", "",
           "Сгенерировано `power_orbit.py`; руками не правится. Повторов на сценарий: %d. Проверок с вердиктом в семье: %d, уровень каждой %.5f, общий %.3g."
           % (reps, len(conf), alpha, params["alpha_family"]),
-          "Базовые доли: %s (из пилота Б: %s). Связь исходов на одном сиде в пилоте: r = %g (контрольная пара: доли %.3f и %.3f, несогласных %.3f, n = %d)."
-          % (", ".join("%g" % b for b in bases), ", ".join("%s — %.3f" % (k, v) for k, v in pilot_shares.items()), r_pilot,
-             gate["share_a"], gate["share_b"], gate["discordant_share"], gate["n"]), "",
+          "Базовые доли: %s (из пилота Б: %s). Связь исходов на одном сиде в пилоте: %s (контрольная пара: доли %.3f и %.3f, несогласных %.3f, n = %d; при независимых исходах ожидалось бы %.1f несогласных пар)."
+          % (", ".join("%g" % b for b in bases), ", ".join("%s — %.3f" % (k, v) for k, v in pilot_shares.items()),
+             ("r = %g" % r_pilot) if r_identified else "не определяется, сценарий «как в пилоте» не считается",
+             gate["share_a"], gate["share_b"], gate["discordant_share"], gate["n"], gate_expected), "",
           "## Парная проверка: наименьшая по базам и направлениям мощность на эффекте ±%g" % margin, "",
           "| n | " + " | ".join("r = %g" % r for r in r_list) + " |", "|---|" + "---|" * len(r_list)]
     for n in n_list:

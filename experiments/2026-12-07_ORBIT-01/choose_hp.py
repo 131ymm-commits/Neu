@@ -10,9 +10,12 @@
      не больше двух продлений на условие; после двух берётся лучший из посчитанных с пометкой «на краю».
 Шаг продления: sigma — вдвое; alpha — по лестнице 1–3–10.
 Файл продления пишется, только если оно нужно хотя бы одному условию; иначе в chosen.json стоит extension_needed = false.
+Имя этапа продления — "<приставка><номер круга>"; приставка — переменная окружения ORBIT_STAGE_PREFIX (по умолчанию
+"pilotA", как в первом пилоте А). На выбор настроек приставка не влияет.
 """
 import json
 import math
+import os
 import sys
 
 MAX_EXT = 2
@@ -107,7 +110,7 @@ def main():
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=1, sort_keys=True)
     if ext_conditions:
-        stage = "pilotA%d" % (len(paths) + 1)
+        stage = "%s%d" % (os.environ.get("ORBIT_STAGE_PREFIX", "pilotA"), len(paths) + 1)
         cfg = {"stage": stage, "note": "Продление сетки у края по правилу, записанному до пилота А (journal/DECISIONS.md, 07.12.2026).",
                "common": first["common"], "seeds": first["seeds"], "conditions": ext_conditions}
         with open(ext_path, "w", encoding="utf-8") as f:

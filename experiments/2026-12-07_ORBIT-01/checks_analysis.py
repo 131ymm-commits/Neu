@@ -220,6 +220,43 @@ def main():
         "если расходившаяся пара сверяется, тождество падает из-за порога переполнения, а не из-за кода; если исключать без "
         "нижней границы, сверка из одних расходившихся пар была бы «пройдена»")
 
+    # мощность у потолка: в контрольной паре обе доли 1,0 и несогласных пар нет (так вышло в пилоте Б, ERRORS № 364)
+    def power(name, analysis):
+        pj = os.path.join(out, name + "_an.json")
+        json.dump(analysis, open(pj, "w", encoding="utf-8"), ensure_ascii=False)
+        oj, om = os.path.join(out, name + ".json"), os.path.join(out, name + ".md")
+        c = call("power_orbit.py", pj, par_path, oj, om, "--stub")
+        return c, (json.load(open(oj, encoding="utf-8")) if os.path.exists(oj) else None)
+
+    pw_note = None
+    if an is not None:
+        gate_name = params["power_gate"]
+        an_ceil = copy.deepcopy(an)
+        gt = an_ceil["checks"]["gates"][gate_name]
+        gt["share_a"], gt["share_b"], gt["discordant_share"], gt["n10"], gt["n01"] = 1.0, 1.0, 0.0, 0, 0
+        for c in ("iso_l1", "diag_l1"):
+            an_ceil["conditions"][c]["solved_share"] = 1.0
+        an_floor = copy.deepcopy(an_ceil)
+        gt = an_floor["checks"]["gates"][gate_name]
+        gt["share_a"], gt["share_b"] = 0.0, 0.0
+        c_pc, pw_c = power("power_ceiling", an_ceil)
+        c_pf, pw_f = power("power_floor", an_floor)
+        c_pb, pw_b = power("power_base", an)
+        pw_note = {"ceiling": None if pw_c is None else [pw_c["r_pilot_identified"], pw_c["r_list"], pw_c["bases"]],
+                   "floor": None if pw_f is None else [pw_f["r_pilot_identified"], pw_f["r_list"]],
+                   "base": None if pw_b is None else [pw_b["r_pilot_identified"], pw_b["r_list"],
+                                                      pw_b["pilot_gate_expected_discordant_if_independent"]],
+                   "exit": [c_pc.returncode, c_pf.returncode, c_pb.returncode]}
+        chk("А19: расчёт мощности досчитывает при долях 1,0 и 0,0 в контрольной паре и называет связь исходов неопределимой; "
+            "на обычных долях (0,7 и 0,7 при 400 сидах) связь определяется",
+            pw_c is not None and pw_f is not None and pw_b is not None
+            and "Traceback" not in (c_pc.stderr + c_pf.stderr + c_pb.stderr)
+            and pw_c["r_pilot_identified"] is False and pw_c["r_list"] == [0.0]
+            and pw_f["r_pilot_identified"] is False and pw_f["r_list"] == [0.0]
+            and pw_b["r_pilot_identified"] is True and len(pw_b["r_list"]) == 2,
+            "если модель зовут с долей ровно 0 или 1, срез скрытой величины не определён и расчёт падает (так было до правки); "
+            "если признак определимости стоит всегда «нет», на обычных долях сценарий «как в пилоте» пропал бы")
+
     # пересчёт вторым способом
     if no_scipy:
         rc_note = "scipy нет: пересчёт вторым способом в сессии не проводился"
@@ -247,7 +284,7 @@ def main():
 
     res = {"script": "experiments/2026-12-07_ORBIT-01/checks_analysis.py", "python": sys.version.split()[0],
            "threshold": thr.get("T"), "valley": [round(lo, 3), round(hi, 3)], "recheck": rc_note,
-           "K_verdicts": {x: k[x]["verdict"] for x in k} if k else None,
+           "K_verdicts": {x: k[x]["verdict"] for x in k} if k else None, "power_edge": pw_note,
            "checks": checks, "checks_can_fail_by": {x: fail_modes[x] for x in checks},
            "checks_failed": [x for x, v in checks.items() if not v], "seconds": round(time.time() - t0, 1)}
     with open(os.path.join(out, "checks_analysis.json"), "w", encoding="utf-8") as f:
