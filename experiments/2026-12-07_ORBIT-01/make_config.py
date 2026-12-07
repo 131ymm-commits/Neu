@@ -22,9 +22,7 @@ DIAG_LAMS = (0.0625, 0.25, 1.0, 4.0, 16.0)
 ID_LAMS = (0.25, 4.0)
 
 
-def main():
-    chosen = json.load(open(sys.argv[1], encoding="utf-8"))
-    stage, first, count, id_count, out = sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6]
+def build_config(chosen, stage, first, count, id_count):
     ch = chosen["chosen"]
 
     def hp(src):
@@ -59,10 +57,17 @@ def main():
             conds.append(cond("%s_l%g_id" % (arm, lam), arm, "relu", "scale", lam, "%s_l1" % arm, seeds=ids))
     for lam in ID_LAMS:
         conds.append(cond("diagcov_l%g_id" % lam, "diag", "relu", "scale", lam, "diag_l1", extra={"sig_init": "cov"}, seeds=ids))
-    cfg = {"stage": stage, "common": chosen["common"], "seeds": [first, count], "conditions": conds,
-           "note": "Настройки (sigma, alpha) взяты из chosen.json скриптом make_config.py."}
+    return {"stage": stage, "common": chosen["common"], "seeds": [first, count], "conditions": conds,
+            "note": "Настройки (sigma, alpha) взяты из chosen.json скриптом make_config.py."}
+
+
+def main():
+    chosen = json.load(open(sys.argv[1], encoding="utf-8"))
+    stage, first, count, id_count, out = sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6]
+    cfg = build_config(chosen, stage, first, count, id_count)
     with open(out, "w", encoding="utf-8") as f:
         json.dump(cfg, f, ensure_ascii=False, indent=1)
+    conds = cfg["conditions"]
     full = sum(1 for c in conds if "seeds" not in c)
     print("этап %s: условий %d (полных %d, тождеств %d); прогонов %d" % (
         stage, len(conds), full, len(conds) - full, full * count + (len(conds) - full) * id_count))

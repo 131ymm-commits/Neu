@@ -198,11 +198,16 @@ def cond_summary(rs, thr):
 # --- порог по правилу наибольшего разрыва
 
 T_WINDOW = (-700.0, -200.0)
+T_MIN_SIDE = 0.05   # по каждую сторону порога — не меньше этой доли итогов
+T_BAND = 50.0       # полуширина полосы у порога
+T_VALLEY = 0.25     # в полосе у порога — не больше этой доли от меньшего из двух горбов
 
 
 def threshold_rule(finals, window=T_WINDOW):
     """Порог — середина наибольшего разрыва между соседними итогами (все условия вместе), у которого середина лежит
-    в окне; округление до 10. Возвращает (T, сведения)."""
+    в окне; округление до 10. Отказ (мера не двугорбая), если такого разрыва нет, если по одну сторону порога меньше
+    5 % итогов или если у порога нет долины: в полосе ±50 итогов больше четверти от меньшего из двух горбов
+    (горб — самый населённый отрезок шириной 100 по свою сторону от полосы). Возвращает (T или None, сведения)."""
     v = sorted(finals)
     best = None
     for x, y in zip(v[:-1], v[1:]):
@@ -213,10 +218,35 @@ def threshold_rule(finals, window=T_WINDOW):
     if best is None:
         return None, {"error": "нет соседних итогов с серединой в окне: мера не двугорбая или все итоги по одну сторону"}
     thr = round(best[3] / 10.0) * 10.0
-    inside = sum(1 for x in v if window[0] <= x <= window[1])
-    return thr, {"gap": round(best[0], 4), "below": round(best[1], 4), "above": round(best[2], 4),
-                 "midpoint": round(best[3], 4), "window": list(window), "values": len(v), "values_in_window": inside,
-                 "share_at_or_above_T": round(sum(1 for x in v if x >= thr) / len(v), 6)}
+    n = len(v)
+    above = sum(1 for x in v if x >= thr)
+    in_band = sum(1 for x in v if thr - T_BAND <= x <= thr + T_BAND)
+
+    def peak(sign):
+        top, k = 0, 0
+        while True:
+            lo = thr + T_BAND + 2 * T_BAND * k if sign > 0 else thr - T_BAND - 2 * T_BAND * (k + 1)
+            hi = lo + 2 * T_BAND
+            if (sign > 0 and lo > v[-1]) or (sign < 0 and hi < v[0]):
+                return top
+            top = max(top, sum(1 for x in v if lo <= x < hi))
+            k += 1
+
+    hump_hi, hump_lo = peak(1), peak(-1)
+    info = {"gap": round(best[0], 4), "below": round(best[1], 4), "above": round(best[2], 4),
+            "midpoint": round(best[3], 4), "window": list(window), "values": n,
+            "values_in_window": sum(1 for x in v if window[0] <= x <= window[1]),
+            "share_at_or_above_T": round(above / n, 6), "in_band": in_band, "hump_above": hump_hi, "hump_below": hump_lo,
+            "candidate_T": thr}
+    reasons = []
+    if above < T_MIN_SIDE * n or (n - above) < T_MIN_SIDE * n:
+        reasons.append("по одну сторону порога меньше %g итогов" % T_MIN_SIDE)
+    if in_band > T_VALLEY * min(hump_hi, hump_lo):
+        reasons.append("у порога нет долины: в полосе %d итогов при горбах %d и %d" % (in_band, hump_hi, hump_lo))
+    if reasons:
+        info["error"] = "мера не двугорбая: " + "; ".join(reasons)
+        return None, info
+    return thr, info
 
 
 # --- разбор
@@ -378,7 +408,8 @@ def main():
             hist[b] = hist.get(b, 0) + 1
         res = {"script": "experiments/2026-12-07_ORBIT-01/analyze_orbit.py threshold", "stage": cfg["stage"], "input": info,
                "rule": "середина наибольшего разрыва между соседними итогами всех условий с серединой в окне %s, "
-                       "округление до 10" % list(T_WINDOW),
+                       "округление до 10; отказ, если по одну сторону порога меньше %g итогов или в полосе ±%g у порога "
+                       "итогов больше %g от меньшего из двух горбов" % (list(T_WINDOW), T_MIN_SIDE, T_BAND, T_VALLEY),
                "T": thr, "detail": tinfo, "diverged": len(runs) - len(finals),
                "histogram_bins_of_50": {str(k): hist[k] for k in sorted(hist)}}
         with open(out_json, "w", encoding="utf-8") as f:
