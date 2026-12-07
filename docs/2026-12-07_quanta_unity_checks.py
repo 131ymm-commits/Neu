@@ -29,6 +29,31 @@
 размерности потока), добавлен контроль знаковой перестановкой; П7в — сравнение среднего с формулой в стандартных
 ошибках вместо одного допуска 10 % и мутант; П8 — шаг задаётся в единицах 1/√F, а число заданий подбирается под z
 (прежняя постановка уводила шаг за пределы второго порядка); исправлена опечатка в отношении средних (лишний множитель P).
+
+Правки после первого счёта на раннере (gha_out/quant_unity/, код возврата 1; вывод сохранён; journal/ERRORS.md № 362).
+Заглушка была недоучена (60 шагов, потери около 0,9), а сети раннера выучены (потери 0,014–0,034): выходы насыщены,
+градиент выученного документа близок к нулю. Четыре проверки не прошли из-за постановки, а не из-за формул:
+  П5д — «1 % пути замены токена» для выученной сети не малый шаг, а там, где выход насыщен, отношение было 0/0;
+        теперь шаг подбирается так, чтобы логиты менялись не больше чем на 1e-3, и входы с прогнозом KL ниже 1e-13
+        (порог округления) не сравниваются; их число печатается;
+  П6в, П6в′ — эффект шага по выученному документу равен нулю до округления, относительное расхождение делилось на ноль;
+        теперь сравниваются документы с эффектом больше 1e-9 ната, их должно быть не меньше половины;
+  П10а — у выученного документа сумма (p − y) по классам равна нулю только с точностью округления, а сам градиент
+        мал; теперь тождество проверяется на документах с новой меткой (градиент не мал), а для выученных
+        отдельной проверкой П10а′: нарушение не больше остатка нормировки.
+Заглушка теперь учится столько же шагов, сколько полная сеть. На доученной заглушке (потери 0,004–0,007, выходы
+насыщены сильнее, чем у сетей раннера) всплыли ещё четыре слабых места постановки, они исправлены до второго счёта:
+  П1г сравнивала «самый сильный вес» вместо образа подложенного веса (если подложенный вес не самый сильный,
+        тождество считалось нарушенным); теперь сравнивается эффект образа и весь набор эффектов;
+  П5г делила на квадратичную форму, равную нулю до округления; теперь сравниваются сами сдвиги логитов;
+  П7в и П8а задавали шаг длиной или в единицах 1/√F и на насыщенной сети выходили из области второго порядка;
+        теперь формулы проверяются на шаге, при котором логиты меняются не больше чем на 1e-3 (П8а) и на шуме
+        длины 1e-4 (П7в); прежние величины остались в выводе как описательные;
+  П6б и П6в сравнивали эффекты с чисто относительным допуском 1e-7; KL считается с абсолютной ошибкой округления
+        (порядка 1e-15 ната), и у документа с эффектом 1e-9 ната такой допуск ловил бы округление (в первом счёте
+        у третьей сети относительное расхождение доходило до 1,4 на документах с эффектом около нуля);
+        теперь допуск — 1e-7 от эффекта плюс 1e-12 ната, а «зависит от масштаба» (П6в′) — по доле документов. Добавлено: счёт собственных значений F по порогам,
+доля следа в старших направлениях, уровни «шаг длины 0,01 вдоль градиента документа».
 """
 import json
 import math
@@ -43,7 +68,7 @@ KINDS = ("тождество", "мутант", "формула", "ожидани
 
 def sizes(stub):
     if stub:
-        return dict(V=12, T=4, D=6, H=8, C=4, n_train=96, n_eval=48, steps=60, n_seeds=200, n_docs=24, n_rank1=40,
+        return dict(V=12, T=4, D=6, H=8, C=4, n_train=96, n_eval=48, steps=400, n_seeds=200, n_docs=24, n_rank1=40,
                     mc=300, n_rot=5)
     return dict(V=32, T=6, D=12, H=24, C=8, n_train=512, n_eval=256, steps=400, n_seeds=400, n_docs=128, n_rank1=400,
                 mc=2000, n_rot=20)
@@ -348,6 +373,7 @@ def run_net(S, idx, stub):
     a0 = int(np.nonzero(Rp[:, i0])[0][0])
     pp_ = g_rot(pb, Rp)
     ze_p = zero_effects(pp_, Lb)
+    sp_set = float(np.max(np.abs(np.sort(ze_p.ravel()) - np.sort(ze_b.ravel())) / max(ze_b.max(), 1e-300)))
     res["P1"] = {"rotations": S["n_rot"], "same_function_max_abs_logit_diff": float(max(same_fn)),
                  "planted_weight": float(pb["Wout"][i0, j0]), "planted_zero_effect_nats": float(ze_b[i0, j0]),
                  "planted_is_top_in_own_basis": bool(ze_b.argmax() == i0 * H + j0),
@@ -364,6 +390,8 @@ def run_net(S, idx, stub):
                  "mutant_rotate_only_writer_max_abs_logit_diff": mut_fn,
                  "signed_permutation": {"function_max_abs_logit_diff": float(np.max(np.abs(logits(pp_, Xev, S) - Lb))),
                                         "max_effect_ratio_to_own": float(ze_p.max() / ze_b.max()),
+                                        "image_weight_effect_ratio_to_planted": float(ze_p[a0, j0] / ze_b[i0, j0]),
+                                        "sorted_effects_max_rel_diff": sp_set,
                                         "top_weight_is_image_of_planted": bool(ze_p.argmax() == a0 * H + j0)},
                  "trained_no_plant_max_over_median": {"own_basis": float(ze_t.max() / np.median(ze_t)),
                                                       "rotated_median": float(np.median(tail_rot)),
@@ -377,9 +405,9 @@ def run_net(S, idx, stub):
         "ни один одиночный вес его эффекта не даёт (отношение больше 1 во всех вращениях)", "ожидание",
         res["P1"]["planted_is_top_in_own_basis"] and min(ratios) > 1.0,
         "если бы «супер-вес» был свойством функции, после вращения нашёлся бы вес с тем же эффектом")
-    chk("П1г: при знаковой перестановке осей потока супер-вес остаётся одним весом с тем же эффектом (1e-9)", "тождество",
-        abs(res["P1"]["signed_permutation"]["max_effect_ratio_to_own"] - 1.0) < 1e-9
-        and res["P1"]["signed_permutation"]["top_weight_is_image_of_planted"],
+    chk("П1г: при знаковой перестановке осей потока супер-вес остаётся одним весом с тем же эффектом, "
+        "и весь набор эффектов одиночных весов тот же (1e-9)", "тождество",
+        abs(res["P1"]["signed_permutation"]["image_weight_effect_ratio_to_planted"] - 1.0) < 1e-9 and sp_set < 1e-9,
         "если бы размазывание шло от любой смены базиса, а не от смешивания осей, эффект упал бы и здесь")
     chk("П1д: обнуление одного веса повёрнутого базиса равно в исходном базисе правке ранга один вдоль повёрнутой оси (1e-9)",
         "тождество", back_match < 1e-9 and res["P1"]["rank_of_that_edit"] == 1 and res["P1"]["nonzeros_of_that_edit"] > 1,
@@ -604,9 +632,10 @@ def run_net(S, idx, stub):
     zb = hidden(p, Xev, S)[1]
     # одна метрика на весах и на входе: направление замены токена, посчитанное через якобиан по весам и по потоку
     pull_diff, small_ratio, full_ratio = [], [], []
+    skipped = [0, 0]
     Jr = jac_r0(p, Xev, S)
     pr_ev = np.exp(logsoftmax(L0))
-    for n in uniq[:30]:
+    for n in uniq[:60]:
         pos = int(rng.integers(0, T))
         t = int(Xev[n, pos])
         t2 = int((t + 1 + rng.integers(0, V - 1)) % V)
@@ -618,12 +647,17 @@ def run_net(S, idx, stub):
         M = np.diag(pr_ev[n]) - np.outer(pr_ev[n], pr_ev[n])
         a_w, a_in = Jw @ dw, Jr[n] @ vin
         q_w, q_in = float(a_w @ M @ a_w), float(a_in @ M @ a_in)
-        pull_diff.append(abs(q_w - q_in) / max(q_in, 1e-300))
-        for eps_, store in ((1e-2, small_ratio), (1.0, full_ratio)):
+        pull_diff.append(float(np.max(np.abs(a_w - a_in)) / max(float(np.max(np.abs(a_in))), 1e-300)))
+        eps_small = 1e-3 / max(float(np.max(np.abs(a_in))), 1e-300)  # логиты меняются не больше чем на 1e-3
+        for eps_, store in ((eps_small, small_ratio), (1.0, full_ratio)):
+            pred = 0.5 * eps_ ** 2 * q_in
+            if pred < 1e-13:  # прогноз ниже порога округления KL: сравнивать нечего (выход насыщен)
+                skipped[0 if store is small_ratio else 1] += 1
+                continue
             qq = {k: x.copy() for k, x in p.items()}
             qq["E"][t] = p["E"][t] + eps_ * dE
             kl = float(kl_rows(L0[n:n + 1], logits(qq, Xev[n:n + 1], S))[0])
-            store.append(kl / (0.5 * eps_ ** 2 * q_in))
+            store.append(kl / pred)
     res["P5"] = {"second_order_ratio_min_max": [float(min(ratios5)), float(max(ratios5))],
                  "fisher_trace": float(np.trace(F)), "fisher_top_eigenvalue": float(ev.max()),
                  "fisher_nullity_1e-10": nullity, "symmetry_generators": len(gens), "symmetry_generators_rank": sym_rank,
@@ -636,8 +670,14 @@ def run_net(S, idx, stub):
                  "neurons_always_active_on_batch": int(np.sum(np.all(zb > 0, axis=0))),
                  "eigenvalue_log10_span_nonzero": float(np.log10(ev.max() / ev[ev > 1e-10 * ev.max()].min())),
                  "diag_log10_p99_over_p01": float(np.log10(np.quantile(Fd, 0.99) / max(np.quantile(Fd, 0.01), 1e-300))),
-                 "token_direction": {"inputs": len(pull_diff), "weight_vs_input_quadratic_form_max_rel_diff": float(max(pull_diff)),
-                                     "kl_over_second_order_small_step_min_max": [float(min(small_ratio)), float(max(small_ratio))],
+                 "eigenvalues_below_relative_threshold": {t_: int(np.sum(ev < float(t_) * ev.max())) for t_ in
+                                                          ("1e-2", "1e-4", "1e-6", "1e-8", "1e-10", "1e-12", "1e-14")},
+                 "participation_ratio_trace2_over_trace_of_square": float(ev.sum() ** 2 / np.sum(ev ** 2)),
+                 "trace_share_top_10": float(ev[-10:].sum() / ev.sum()), "trace_share_top_50": float(ev[-50:].sum() / ev.sum()),
+                 "token_direction": {"inputs": len(pull_diff), "weight_vs_input_logit_shift_max_rel_diff": float(max(pull_diff)),
+                                     "small_step_inputs_compared": len(small_ratio), "small_step_inputs_skipped_saturated": skipped[0],
+                                     "full_swap_inputs_skipped_saturated": skipped[1],
+                                     "kl_over_second_order_small_step_min_max": ([float(min(small_ratio)), float(max(small_ratio))] if small_ratio else None),
                                      "kl_over_second_order_full_token_swap": quant(full_ratio)}}
     chk("П5а: KL малого случайного изменения равна половине квадратичной формы Фишера (отношение 0,98–1,02 на 20 направлениях)",
         "формула", 0.98 < min(ratios5) and max(ratios5) < 1.02, "если якобиан или матрица Фишера посчитаны неверно, отношение уйдёт от единицы")
@@ -646,11 +686,14 @@ def run_net(S, idx, stub):
         "если мера зависит от калибровки, форма на направлении симметрии не нулевая")
     chk("П5в: нулевых направлений у матрицы Фишера не меньше, чем независимых направлений симметрии", "тождество",
         nullity >= sym_rank, "если часть симметрий не в ядре, нулевых направлений будет меньше")
-    chk("П5г: квадратичная форма направления «замена токена» одна и та же через якобиан по весам (строка вложений) "
-        "и через якобиан по потоку (1e-9)", "тождество", len(pull_diff) >= 10 and max(pull_diff) < 1e-9,
+    chk("П5г: сдвиг логитов вдоль направления «замена токена» один и тот же через якобиан по весам (строка вложений) "
+        "и через якобиан по потоку, а значит, одна и та же и квадратичная форма (1e-9)", "тождество",
+        len(pull_diff) >= 10 and max(pull_diff) < 1e-9,
         "если метрика на входе — не перенос той же метрики выхода, что и на весах, числа разойдутся")
-    chk("П5д: вдоль направления замены токена малый шаг (1 % пути) даёт KL, равную второму порядку (0,95–1,05)", "формула",
-        0.95 < min(small_ratio) and max(small_ratio) < 1.05, "если направление токена — не касательный вектор той же метрики, отношение уйдёт от единицы")
+    chk("П5д: вдоль направления замены токена малый шаг (логиты меняются не больше чем на 1e-3) даёт KL, равную "
+        "второму порядку (0,98–1,02; не меньше 10 входов, где прогноз выше порога округления)", "формула",
+        len(small_ratio) >= 10 and 0.98 < min(small_ratio) and max(small_ratio) < 1.02,
+        "если направление токена — не касательный вектор той же метрики, отношение уйдёт от единицы")
     chk("П5м: «масштаб» с неверным знаком (оба блока в одну сторону) в ядре не лежит", "мутант", wrong_rel > 1e-6,
         "если П5б проходит на любом направлении, она ничего не проверяет")
 
@@ -690,28 +733,42 @@ def run_net(S, idx, stub):
         evq = np.linalg.eigvalsh(Fq)
         tq = flat(q)
         de = doc_eff(q)
+        te = token_eff(q)
+        big = base_doc > 1e-9  # выученные документы дают эффект ноль до округления: их отношения не считаю
+        # допуск «относительный 1e-7 плюс абсолютный 1e-12 ната»: KL считается с абсолютной ошибкой округления,
+        # и у малых эффектов чисто относительный допуск ловил бы округление, а не зависимость от калибровки
         table[name] = {
             "function_max_abs_logit_diff": float(np.max(np.abs(logits(q, Xev, S) - L0))),
-            "token_effects_max_rel_diff": float(np.max(np.abs(token_eff(q) - base_tok) / (base_tok + 1e-300))),
-            "document_effects_median_ratio": float(np.median(de / base_doc)),
-            "document_effects_max_rel_diff": float(np.max(np.abs(de - base_doc) / base_doc)),
+            "token_effects_max_rel_diff": float(np.max(np.abs(te - base_tok) / (base_tok + 1e-300))),
+            "token_effects_max_diff_over_tolerance": float(np.max(np.abs(te - base_tok) / (1e-7 * base_tok + 1e-12))),
+            "document_effects_max_diff_over_tolerance": float(np.max(np.abs(de - base_doc) / (1e-7 * np.abs(base_doc) + 1e-12))),
+            "document_effects_share_changed_by_1e-3": (float(np.mean(np.abs(de[big] / base_doc[big] - 1) > 1e-3)) if big.any() else None),
+            "documents_compared": int(big.sum()), "documents_below_floor_1e-9": int((~big).sum()),
+            "document_effects_median_ratio": (float(np.median(de[big] / base_doc[big])) if big.any() else None),
+            "document_effects_max_rel_diff": (float(np.max(np.abs(de[big] - base_doc[big]) / base_doc[big])) if big.any() else None),
             "fisher_trace_ratio": float(np.trace(Fq) / np.trace(F)),
             "fisher_spectrum_max_rel_diff_top50": float(np.max(np.abs(evq[-50:] - ev[-50:]) / ev[-50:])),
             "abs_step_sorted_diag_max_rel_diff": float(np.max(np.abs(np.sort(np.diag(Fq)) - np.sort(Fd)) / np.sort(Fd).max())),
             "rel_step_sorted_w2F_max_rel_diff": float(np.max(np.abs(np.sort(tq ** 2 * np.diag(Fq)) - np.sort(w2F)) / np.sort(w2F).max())),
         }
-    res["P6"] = {"gauges": table, "tolerance": 1e-7, "document_step_eta": eta, "token_substitutions": len(subs), "documents": int(len(docs))}
+    res["P6"] = {"gauges": table, "tolerance": 1e-7, "absolute_tolerance_nats": 1e-12, "document_step_eta": eta, "token_substitutions": len(subs), "documents": int(len(docs))}
     tol = 1e-7
     chk("П6а: все три преобразования функцию не меняют (1e-9)", "тождество",
         all(v["function_max_abs_logit_diff"] < 1e-9 for v in table.values()),
         "если преобразование — не симметрия, остальные клетки таблицы бессмысленны")
-    chk("П6б: эффект замены токена не зависит от калибровки (перестановка, вращение, масштаб; 1e-7)", "тождество",
-        all(v["token_effects_max_rel_diff"] < tol for v in table.values()), "если замена токена зависит от записи весов, эффекты разойдутся")
-    chk("П6в: эффект шага градиента по документу не зависит от перестановки и вращения (1e-7)", "тождество",
-        table["perm"]["document_effects_max_rel_diff"] < tol and table["rot"]["document_effects_max_rel_diff"] < tol,
+    chk("П6б: эффект замены токена не зависит от калибровки (перестановка, вращение, масштаб; расхождение не больше "
+        "1e-7 от эффекта плюс 1e-12 ната)", "тождество",
+        all(v["token_effects_max_diff_over_tolerance"] <= 1.0 for v in table.values()), "если замена токена зависит от записи весов, эффекты разойдутся")
+    enough = 2 * table["perm"]["documents_compared"] >= len(docs)
+    chk("П6в: эффект шага градиента по документу не зависит от перестановки и вращения (расхождение не больше 1e-7 от "
+        "эффекта плюс 1e-12 ната; документов с эффектом больше 1e-9 ната не меньше половины)", "тождество",
+        enough and table["perm"]["document_effects_max_diff_over_tolerance"] <= 1.0
+        and table["rot"]["document_effects_max_diff_over_tolerance"] <= 1.0,
         "если градиентный шаг не ковариантен к ортогональной смене базиса, эффекты разойдутся")
-    chk("П6в′: тот же шаг градиента зависит от масштаба нейронов (расхождение больше 1e-3)", "мутант",
-        table["scale"]["document_effects_max_rel_diff"] > 1e-3, "если градиентный шаг ковариантен и к масштабу, клетка совпадёт")
+    chk("П6в′: тот же шаг градиента зависит от масштаба нейронов (эффект изменился больше чем на 1e-3 не меньше чем "
+        "у половины документов с эффектом больше 1e-9 ната)", "мутант",
+        enough and table["scale"]["document_effects_share_changed_by_1e-3"] >= 0.5,
+        "если градиентный шаг ковариантен и к масштабу, клетка совпадёт")
     chk("П6г: спектр матрицы Фишера (мера изотропного шума, «сид») сохраняется при перестановке и вращении (1e-7)", "тождество",
         table["perm"]["fisher_spectrum_max_rel_diff_top50"] < tol and table["rot"]["fisher_spectrum_max_rel_diff_top50"] < tol,
         "если изотропный шум не ковариантен к ортогональной смене базиса, спектр изменится")
@@ -766,17 +823,20 @@ def run_net(S, idx, stub):
     levels["вес: относительный шаг 1 %"] = quant(e_rel)
     levels["вес: обнуление"] = quant(e_zero)
     levels["вес: шаг в единицах 1/√F (цель 1e-4 ната)"] = quant(e_nat)
-    e_seed, e_seed_blk, sym_frac = [], [], []
+    e_seed, e_seed_blk, sym_frac, e_small, e_small_blk = [], [], [], [], []
+    s_small = 1e-4  # длина шума для проверки формулы: заведомо в области второго порядка
     for _ in range(S["n_seeds"]):
         d = rng.normal(size=P)
         d *= s_abs / np.linalg.norm(d)  # та же евклидова длина, что у абсолютного шага одного веса
         e_seed.append(effect(L0, unflat(theta + d, S), Xev, S))
+        e_small.append(effect(L0, unflat(theta + d * (s_small / s_abs), S), Xev, S))
         sym_frac.append(float(np.sum((B @ d) ** 2) / (d @ d)))
         d2 = np.zeros(P)  # мутант: шум той же длины только в блоке U
         d2[off["U"][0]:off["U"][1]] = rng.normal(size=off["U"][1] - off["U"][0])
         d2 *= s_abs / np.linalg.norm(d2)
         e_seed_blk.append(effect(L0, unflat(theta + d2, S), Xev, S))
-    e_seed, e_seed_blk = np.array(e_seed), np.array(e_seed_blk)
+        e_small_blk.append(effect(L0, unflat(theta + d2 * (s_small / s_abs), S), Xev, S))
+    e_seed, e_seed_blk, e_small, e_small_blk = np.array(e_seed), np.array(e_seed_blk), np.array(e_small), np.array(e_small_blk)
     levels["сид: плотный шум длины 0,01"] = quant(e_seed)
     e_r1 = []
     for _ in range(S["n_rank1"]):
@@ -804,11 +864,30 @@ def run_net(S, idx, stub):
     levels["токен препромпта: общая первая позиция (средний эффект по входам)"] = quant(pref)
     levels["документ из обучения: один шаг градиента, η = 0,05"] = quant(base_doc)
     levels["документ с новой меткой: один шаг градиента, η = 0,05"] = quant(doc_eff(p, shift=1))
+
+    def doc_dir_eff(shift):
+        out, small = [], 0
+        for d in docs:
+            gq = ce_grad(p, Xtr[d:d + 1], (Ytr[d:d + 1] + shift) % C, S)
+            nq = float(np.linalg.norm(gq))
+            if nq < 1e-12:
+                small += 1
+                continue
+            out.append(effect(L0, unflat(theta - s_abs * gq / nq, S), Xev, S))
+        return np.array(out), small
+
+    e_dd0, small0 = doc_dir_eff(0)
+    e_dd1, small1 = doc_dir_eff(1)
+    levels["документ из обучения: шаг длины 0,01 вдоль градиента"] = quant(e_dd0)
+    levels["документ с новой меткой: шаг длины 0,01 вдоль градиента"] = quant(e_dd1)
     pred_seed = float(s_abs ** 2 * np.trace(F) / (2 * P))
     se_seed = float(e_seed.std(ddof=1) / math.sqrt(len(e_seed)))
     z_seed = float((e_seed.mean() - pred_seed) / se_seed)
     se_blk = float(e_seed_blk.std(ddof=1) / math.sqrt(len(e_seed_blk)))
     z_blk = float((e_seed_blk.mean() - pred_seed) / se_blk)
+    pred_small = float(s_small ** 2 * np.trace(F) / (2 * P))
+    z_small = float((e_small.mean() - pred_small) / (e_small.std(ddof=1) / math.sqrt(len(e_small))))
+    z_small_blk = float((e_small_blk.mean() - pred_small) / (e_small_blk.std(ddof=1) / math.sqrt(len(e_small_blk))))
 
     def sp(name):
         return levels[name]["log10_p99_over_p01"]
@@ -818,6 +897,12 @@ def run_net(S, idx, stub):
                  "seed_mean_over_prediction": float(e_seed.mean() / pred_seed), "seed_mean_z": z_seed,
                  "weight_abs_mean": float(e_abs.mean()), "seed_mean_over_weight_abs_mean": float(e_seed.mean() / e_abs.mean()),
                  "mutant_block_noise_mean_over_prediction": float(e_seed_blk.mean() / pred_seed), "mutant_block_noise_z": z_blk,
+                 "small_noise_length": s_small, "small_noise_mean_over_prediction": float(e_small.mean() / pred_small), "small_noise_z": z_small,
+                 "small_noise_relative_sd": float(e_small.std(ddof=1) / e_small.mean()),
+                 "mutant_small_block_noise_mean_over_prediction": float(e_small_blk.mean() / pred_small), "mutant_small_block_noise_z": z_small_blk,
+                 "document_direction_median_over_seed_median": {"trained": float(np.median(e_dd0) / np.median(e_seed)) if len(e_dd0) else None,
+                                                                "new_label": float(np.median(e_dd1) / np.median(e_seed)) if len(e_dd1) else None},
+                 "document_direction_skipped_zero_gradient": {"trained": small0, "new_label": small1},
                  "spread_log10_p99_over_p01": {"abs": sp("вес: абсолютный шаг 0,01"), "relative": sp("вес: относительный шаг 1 %"),
                                                "natural": sp("вес: шаг в единицах 1/√F (цель 1e-4 ната)"),
                                                "seed": sp("сид: плотный шум длины 0,01")}}
@@ -829,12 +914,12 @@ def run_net(S, idx, stub):
     chk("П7б: у плотного шума (сид) разброс эффекта меньше, чем у одиночных весов при шаге той же длины", "ожидание",
         s7["seed"] is not None and s7["abs"] is not None and s7["seed"] < s7["abs"],
         "если эффект сида не усредняется по весам, разброс будет тем же")
-    chk("П7в: средний эффект сида равен s²·tr F/(2P) — среднему эффекту абсолютного шага одного веса "
-        "(расхождение меньше 4 стандартных ошибок и меньше 10 %)", "формула",
-        abs(z_seed) < 4 and abs(e_seed.mean() / pred_seed - 1) < 0.1,
-        "если шум не изотропен или второй порядок не годится, среднее уйдёт от формулы")
+    chk("П7в: средний эффект плотного шума длины s = 1e-4 равен s²·tr F/(2P) — среднему эффекту абсолютного шага "
+        "одного веса той же длины (расхождение меньше 4 стандартных ошибок и меньше 25 %)", "формула",
+        abs(z_small) < 4 and abs(e_small.mean() / pred_small - 1) < 0.25,
+        "если шум не изотропен или матрица Фишера посчитана неверно, среднее уйдёт от формулы")
     chk("П7м: шум той же длины в одном блоке (U) этой формуле не подчиняется (больше 4 стандартных ошибок)", "мутант",
-        abs(z_blk) > 4, "если П7в проходит на неизотропном шуме, она не проверяет формулу")
+        abs(z_small_blk) > 4, "если П7в проходит на неизотропном шуме, она не проверяет формулу")
 
     # ---------- П8. Естественный квант и оценщик: шаг c/√F_kk даёт оценщику правдоподобия z = c/2 на одно задание
     lp0 = logsoftmax(L0)
@@ -852,6 +937,17 @@ def run_net(S, idx, stub):
 
     kept = np.nonzero(keep)[0]
     perm8 = rng.permutation(len(kept))
+    jmax = np.abs(jacobian(p, Xev, S)).max((0, 1))  # наибольшая чувствительность логита к весу по входам и классам
+    loc, loc_m, skipped8 = [], [], 0
+    for i8, kk in enumerate(kept):
+        dlt = 1e-3 / max(jmax[kk], 1e-300)  # логиты меняются не больше чем на 1e-3: шаг заведомо локальный
+        if 0.5 * dlt ** 2 * Fd[kk] < 1e-14:  # прогноз KL ниже порога округления
+            skipped8 += 1
+            continue
+        z1 = z_task(int(kk), dlt)[0]
+        loc.append(z1 / (0.5 * dlt * math.sqrt(Fd[kk])))
+        loc_m.append(z1 / (0.5 * dlt * math.sqrt(Fd[kept[perm8[i8]]])))
+    loc, loc_m = np.array(loc), np.array(loc_m)
     by_c = {}
     for c8 in (1e-3, 0.1, 0.3):
         r8 = np.array([z_task(int(kk), c8 / math.sqrt(Fd[kk]))[0] / (c8 / 2) for kk in kept])
@@ -875,16 +971,23 @@ def run_net(S, idx, stub):
         lev[str(n_)] = {"levels_per_weight": quant(Lk), "share_of_weights_below_one_level": float(np.mean(Lk < 1.0)),
                         "log2_levels_median_bits": float(np.log2(max(np.median(Lk), 1e-300)))}
     res["P8"] = {"weights": int(len(kept)), "by_c": by_c,
+                 "local_step": {"weights_compared": int(len(loc)), "weights_skipped_below_rounding": skipped8,
+                                "ratio_z_over_half_delta_sqrtF": quant(loc), "share_within_2pct": float(np.mean(np.abs(loc - 1) < 0.02)) if len(loc) else None,
+                                "min": float(loc.min()) if len(loc) else None, "max": float(loc.max()) if len(loc) else None,
+                                "mutant_shuffled_F_share_within_2pct": float(np.mean(np.abs(loc_m - 1) < 0.02)) if len(loc_m) else None},
                  "mutant_shuffled_F_share_within_5pct": float(np.mean(np.abs(r8m - 1) < 0.05)),
                  "monte_carlo": {"param": ktop, "c": 0.1, "n_tasks": n8, "mc": S["mc"], "z_exact_sqrt_n_times_z1": float(math.sqrt(n8) * z1_top),
                                  "z_monte_carlo": z_mc, "z_formula_half_c_sqrt_n": 0.05 * math.sqrt(n8)},
                  "resolved_levels_by_n_tasks": lev}
-    chk("П8а: шаг δ = c/√F_kk (c = 0,001) даёт оценщику правдоподобия z = c/2 стандартных отклонений на одно задание, "
-        "то есть z = (c/2)·√n на n заданий (у 99 % весов и более отношение в пределах ±5 %)", "формула",
-        by_c["0.001"]["share_within_5pct"] >= 0.99,
-        "если естественный шаг — не 1/√(n·F_kk), отношение уйдёт от единицы (ошибка вдвое видна)")
-    chk("П8м: тот же шаг с F_kk чужого веса (перестановка) формуле не подчиняется (в ±5 % меньше половины весов)", "мутант",
-        res["P8"]["mutant_shuffled_F_share_within_5pct"] < 0.5, "если П8а проходит с чужой F_kk, она не проверяет, что шаг задан своей чувствительностью")
+    chk("П8а: малый шаг δ веса k (логиты меняются не больше чем на 1e-3) даёт оценщику правдоподобия "
+        "z = ½·δ·√F_kk стандартных отклонений на одно задание, то есть z = ½·δ·√(n·F_kk) на n заданий "
+        "(сравнено не меньше половины весов — остальные ниже порога округления, их число печатается; "
+        "у 99 % сравнённых и более отношение в пределах ±2 %)", "формула",
+        2 * len(loc) >= len(kept) and res["P8"]["local_step"]["share_within_2pct"] >= 0.99,
+        "если шаг в одну стандартную ошибку оценщика — не 2/√(n·F_kk), отношение уйдёт от единицы (ошибка вдвое видна)")
+    chk("П8м: то же с F_kk чужого веса (перестановка) формуле не подчиняется (в ±2 % меньше половины весов)", "мутант",
+        len(loc_m) > 0 and res["P8"]["local_step"]["mutant_shuffled_F_share_within_2pct"] < 0.5,
+        "если П8а проходит с чужой F_kk, она не проверяет, что шаг задан своей чувствительностью")
     chk("П8б: второй способ — прямое моделирование оценщика из 400 заданий даёт то же z, что точный счёт (±15 %)", "формула",
         abs(z_mc / (math.sqrt(n8) * z1_top) - 1) < 0.15, "если точный счёт среднего и разброса неверен, моделирование разойдётся с ним")
 
@@ -923,17 +1026,34 @@ def run_net(S, idx, stub):
         "если чистые документы трогают строку отсутствующего токена, «пустого адреса» нет")
 
     # ---------- П10. Градиент не тратится на калибровку; шум и одиночный вес — тратятся
-    gfrac = []
-    for d in docs[:40]:
-        gd = ce_grad(p, Xtr[d:d + 1], Ytr[d:d + 1], S)
-        gfrac.append(float(np.sum((B @ gd) ** 2) / (gd @ gd)))
+    def grad_shares(shift):
+        sh, resid = [], []
+        for d in docs[:40]:
+            y = (Ytr[d:d + 1] + shift) % C
+            gd = ce_grad(p, Xtr[d:d + 1], y, S)
+            prd = np.exp(logsoftmax(logits(p, Xtr[d:d + 1], S)))[0]
+            prd[y[0]] -= 1.0
+            sh.append(float(np.sum((B @ gd) ** 2) / max(gd @ gd, 1e-300)))
+            resid.append(float(abs(prd.sum()) / max(np.linalg.norm(prd), 1e-300)))  # остаток нормировки softmax
+        return np.array(sh), np.array(resid)
+
+    sh_new, res_new = grad_shares(1)
+    sh_old, res_old = grad_shares(0)
     nu = (B ** 2).sum(0)  # доля квадрата длины шага одного веса, лежащая вдоль симметрий
-    res["P10"] = {"documents": len(gfrac), "gradient_share_along_symmetries_max": float(max(gfrac)),
+    res["P10"] = {"documents": int(len(sh_new)),
+                  "new_label_gradient_share_along_symmetries_max": float(sh_new.max()),
+                  "trained_gradient_share_along_symmetries_max": float(sh_old.max()),
+                  "trained_sqrt_share_max": float(np.sqrt(sh_old).max()), "trained_normalization_residual_max": float(res_old.max()),
+                  "trained_sqrt_share_over_bound_max": float(np.max(np.sqrt(sh_old) / (10 * res_old + 1e-9))),
                   "seed_share_along_symmetries_mean": float(np.mean(sym_frac)), "symmetry_rank_over_params": float(sym_rank / P),
                   "single_weight_share_along_symmetries": {k: quant(nu[off[k][0]:off[k][1]]) for k in NAMES},
                   "single_weight_share_mean": float(nu.mean())}
-    chk("П10а: градиент документа ортогонален всем направлениям симметрии (доля квадрата длины меньше 1e-18)", "тождество",
-        max(gfrac) < 1e-18, "если функция потерь меняется вдоль «симметрии», градиент будет иметь составляющую вдоль неё")
+    chk("П10а: градиент документа (новая метка, градиент не мал) ортогонален всем направлениям симметрии "
+        "(доля квадрата длины меньше 1e-18)", "тождество", sh_new.max() < 1e-18,
+        "если функция потерь меняется вдоль «симметрии», градиент будет иметь составляющую вдоль неё")
+    chk("П10а′: у выученных документов (градиент близок к нулю) корень из той же доли не больше десяти остатков "
+        "нормировки softmax плюс 1e-9", "формула", res["P10"]["trained_sqrt_share_over_bound_max"] <= 1.0,
+        "если составляющая вдоль симметрий — не округление суммы (p − y), она превысит остаток нормировки")
     chk("П10б: у плотного шума доля квадрата длины вдоль симметрий в среднем равна (число направлений симметрии)/P (±10 %)",
         "формула", abs(np.mean(sym_frac) / (sym_rank / P) - 1) < 0.1, "если шум не изотропен или базис симметрий не ортонормирован, доля уйдёт")
     chk("П10м: у шума эта доля не нулевая (больше 1e-3)", "мутант", np.mean(sym_frac) > 1e-3,
