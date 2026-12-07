@@ -1,0 +1,14 @@
+версии: python 3.13.18 numpy 2.5.3
+начало: 2026-12-07T07:26:05Z
+этап pilotA, часть 0 из 12
+GITHUB_SHA=ec08e29dfe4ac18b8e4bb51aad5921da11f070ea GITHUB_RUN_ID=47771659003
+процессоров: 4
+Model name:                              Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+af1b70aff0de13d711c0bd824647c7b3cfd75d21a8301969e3599b9458a48585  experiments/2026-12-07_ORBIT-01/orbit_core.py
+89807668c727d2e145805fad7dbaf710921ebaeec0cc32229ff1d5f10bcf3212  experiments/2026-12-07_ORBIT-01/run_orbit.py
+3c9cc1b7ff56e34046d904db6f7061a0d73069cdc3a7564863d30922084d70a9  experiments/2026-12-07_ORBIT-01/make_plan.py
+d2a45ba09eb607c1ed1931f46bfaf185d8f9bfdcb8b87190c3eca7151affa6fb  experiments/2026-12-07_ORBIT-01/config_pilotA.json
+c59fe9290ef71feb9dad444e124ce044e926265453fdb75594e746da733e47e9  experiments/2026-12-07_ORBIT-01/plan_pilotA.json
+часть 0/12: прогонов 185, с ошибкой 0, 1996.8 с -> /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_v2_p00/runs_part0of12.json
+run_orbit.py pilotA 0/12: код 0, 1997 с
+конец: 2026-12-07T07:59:22Z
