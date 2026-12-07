@@ -1,0 +1,20 @@
+начало: 2026-12-07T18:22:51Z
+GITHUB_SHA=7aa6225e9fe1098e5488fae03ae2acbb8668b250 GITHUB_RUN_ID=47889810741
+Model name:                              AMD EPYC 9V74 80-Core Processor
+132e2e61179de6953466371d70eb8b2bdaa244b22366e4f83fdafe24bc58b10e  experiments/2026-12-07_ORBIT-01/pilot_summary.py
+928d411fa9f45780496e03fe1dfee0c033c272ed463237904ba52a8e585d662f  experiments/2026-12-07_ORBIT-01/choose_hp.py
+3c9cc1b7ff56e34046d904db6f7061a0d73069cdc3a7564863d30922084d70a9  experiments/2026-12-07_ORBIT-01/make_plan.py
+0bfcc8530ab51c7246b632b3e6cd739975c5447e6b518ace3aadf3f44286577b  experiments/2026-12-07_ORBIT-01/config_pilotA_g250.json
+a2e95b17fe6ebe35b046f715a6e71fea2e69e7da7503579bdaacae8ac0992d7c  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g250_p00/runs_part0of12.json
+032fd1c7ce967a856a70eba81664fe937e03d93ebc1d55dafe935e81f4683647  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g250_p01/runs_part1of12.json
+904926bc32c4d192230026a570a24cd290e5d4e8629d50b86378f6070833720d  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g250_p02/runs_part2of12.json
+090af4131b47db98f6e9c7ee5d0ef547071b21aec4e9b66a3e585209e713588c  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g250_p03/runs_part3of12.json
+6df10131f338f2d1e4d27d6d12cdb6bd91c38d9b7410890062ae22ef375ee575  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g250_p04/runs_part4of12.json
+629b3e26797dbfe2122bc827acb97f3ac89d5214eeeb6c746f23444a009ef7d3  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g250_p05/runs_part5of12.json
+7984810a61304ccf21399959ec8cdbbd585720a2b9310c018d18b5970f16570a  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g250_p06/runs_part6of12.json
+e0677cba7b2bd3d17e00d0c919e7a6df1e57380ea620c670720f0978846cc9b2  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g250_p07/runs_part7of12.json
+9b554968bff05918733bd490864e30a35574bf13dcfd4f3909c8e92b6030e6ed  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g250_p08/runs_part8of12.json
+70ed804fa7267f978d372abe5796014d77ca80715d4168cae2c015acaf0a1e3a  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g250_p09/runs_part9of12.json
+456a2bfda39b1b5909f0a35645802d66555ac949d369f21419af74f483e8a453  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g250_p10/runs_part10of12.json
+88b5ae0a91c7682379cecb8b70e9e464af4c5f217b7d7d716cba4c27f7505959  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g250_p11/runs_part11of12.json
+конец: 2026-12-07T18:22:52Z
