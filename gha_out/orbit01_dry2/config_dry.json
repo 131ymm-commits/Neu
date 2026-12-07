@@ -1,0 +1,116 @@
+{
+ "stage": "dry",
+ "common": {
+  "pairs": 4,
+  "episodes": 2,
+  "generations": 6,
+  "eval_every": 3,
+  "omega": 0.1
+ },
+ "seeds": [
+  9000,
+  2
+ ],
+ "conditions": [
+  {
+   "cond": "iso_l1",
+   "arm": "iso",
+   "act": "relu",
+   "transform": "none",
+   "lam": 1.0,
+   "grid": {
+    "sigma": [
+     0.05
+    ],
+    "alpha": [
+     1e-05,
+     3e-05
+    ]
+   }
+  },
+  {
+   "cond": "iso_l4",
+   "arm": "iso",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 4.0,
+   "hp": [
+    {
+     "tag": "x",
+     "sigma": 0.05,
+     "alpha": 3e-05
+    }
+   ]
+  },
+  {
+   "cond": "diag_l4",
+   "arm": "diag",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 4.0,
+   "hp": [
+    {
+     "tag": "x",
+     "sigma": 0.05,
+     "alpha": 3e-05
+    }
+   ]
+  },
+  {
+   "cond": "smg_l1",
+   "arm": "smg",
+   "act": "relu",
+   "transform": "none",
+   "lam": 1.0,
+   "hp": [
+    {
+     "tag": "x",
+     "sigma": 0.01,
+     "alpha": 1e-05
+    }
+   ]
+  },
+  {
+   "cond": "tanh_flip",
+   "arm": "iso",
+   "act": "tanh",
+   "transform": "flip",
+   "lam": 1.0,
+   "hp": [
+    {
+     "tag": "x",
+     "sigma": 0.05,
+     "alpha": 3e-05
+    }
+   ]
+  },
+  {
+   "cond": "relu_perm",
+   "arm": "iso",
+   "act": "relu",
+   "transform": "perm",
+   "lam": 1.0,
+   "hp": [
+    {
+     "tag": "x",
+     "sigma": 0.05,
+     "alpha": 3e-05
+    }
+   ]
+  },
+  {
+   "cond": "boom",
+   "arm": "iso",
+   "act": "relu",
+   "transform": "none",
+   "lam": 1.0,
+   "hp": [
+    {
+     "tag": "x",
+     "sigma": 0.05,
+     "alpha": 1e+300
+    }
+   ]
+  }
+ ]
+}
