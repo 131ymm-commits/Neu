@@ -1,0 +1,1133 @@
+{
+ "script": "docs/2026-12-03_quantum_of_change_checks3.py",
+ "seed": 20261203,
+ "stub": false,
+ "numpy": "2.5.3",
+ "python": "3.13.18",
+ "net": {
+  "inputs": 8,
+  "hidden": [
+   16,
+   16
+  ],
+  "outputs": 1,
+  "params": 433,
+  "n_in": 144,
+  "n_out": 256,
+  "points": 2000,
+  "points_small": 256,
+  "Q": 2.477604254819532
+ },
+ "G": {
+  "G1_in": 2.6064923716467625,
+  "G2_out": 4.729404479184712,
+  "G0_rest": 5.911574094064111,
+  "max_abs_diff_from_first_check": 0.0,
+  "jacobian_vs_central_difference_share_ok": 1.0
+ },
+ "I_sign_of_projection": {
+  "batches": 400,
+  "batch_size": 32,
+  "note": "проекция шага спуска на касательную орбиты в одной точке p0; положительная — Q растёт",
+  "sign_step": {
+   "mean": -0.05883173977150839,
+   "se": 0.0012267545146558325,
+   "z": -47.957222955901415,
+   "share_positive": 0.01,
+   "mean_abs": 0.05919433978716283
+  },
+  "rms_step": {
+   "mean": -0.037830289154139024,
+   "se": 0.0013014717799419771,
+   "z": -29.067314203175112,
+   "share_positive": 0.0725,
+   "mean_abs": 0.03969792888281045
+  },
+  "plain_step_max_abs_cos": 1.656978652655784e-17
+ },
+ "I_sign_across_nets": {
+  "nets": 20,
+  "batches_per_net": 100,
+  "rows": [
+   {
+    "net": 0,
+    "sign_step_mean": -0.008412864423472466,
+    "sign_step_z": -3.436375211157148,
+    "rms_step_mean": -0.006280742528735251,
+    "rms_step_z": -3.052247651963223,
+    "rms_step_share_positive": 0.31,
+    "euler_in": -0.054502941460161373,
+    "euler_out": -0.05450294146016127,
+    "coords_with_zero_gradient_in_all_batches": 2
+   },
+   {
+    "net": 1,
+    "sign_step_mean": -0.020668984645537264,
+    "sign_step_z": -7.151042525028402,
+    "rms_step_mean": -0.015727624545519858,
+    "rms_step_z": -8.290781880851535,
+    "rms_step_share_positive": 0.22,
+    "euler_in": 0.3538212594392312,
+    "euler_out": 0.3538212594392312,
+    "coords_with_zero_gradient_in_all_batches": 6
+   },
+   {
+    "net": 2,
+    "sign_step_mean": -0.10452143912687227,
+    "sign_step_z": -39.11072398820666,
+    "rms_step_mean": -0.09314667889103687,
+    "rms_step_z": -43.78544505825693,
+    "rms_step_share_positive": 0.0,
+    "euler_in": 0.6892964492771337,
+    "euler_out": 0.6892964492771334,
+    "coords_with_zero_gradient_in_all_batches": 0
+   },
+   {
+    "net": 3,
+    "sign_step_mean": -0.005675249062765944,
+    "sign_step_z": -2.414464739457015,
+    "rms_step_mean": -0.008787111583574585,
+    "rms_step_z": -3.746103264251518,
+    "rms_step_share_positive": 0.36,
+    "euler_in": 0.19502692932522267,
+    "euler_out": 0.19502692932522256,
+    "coords_with_zero_gradient_in_all_batches": 7
+   },
+   {
+    "net": 4,
+    "sign_step_mean": -0.003056145458833418,
+    "sign_step_z": -0.8777069888460313,
+    "rms_step_mean": -0.006927284577488603,
+    "rms_step_z": -2.666075749830427,
+    "rms_step_share_positive": 0.42,
+    "euler_in": 0.18523606485092742,
+    "euler_out": 0.1852360648509274,
+    "coords_with_zero_gradient_in_all_batches": 0
+   },
+   {
+    "net": 5,
+    "sign_step_mean": -0.045244751520448476,
+    "sign_step_z": -15.793220995838578,
+    "rms_step_mean": -0.041537322509681986,
+    "rms_step_z": -23.874367525516085,
+    "rms_step_share_positive": 0.0,
+    "euler_in": 0.10888304175065092,
+    "euler_out": 0.10888304175065083,
+    "coords_with_zero_gradient_in_all_batches": 0
+   },
+   {
+    "net": 6,
+    "sign_step_mean": -0.06401158663727152,
+    "sign_step_z": -28.038574799146243,
+    "rms_step_mean": -0.05778078592729789,
+    "rms_step_z": -30.140314576518673,
+    "rms_step_share_positive": 0.0,
+    "euler_in": 1.2488315180971672,
+    "euler_out": 1.2488315180971685,
+    "coords_with_zero_gradient_in_all_batches": 0
+   },
+   {
+    "net": 7,
+    "sign_step_mean": -0.094844742473284,
+    "sign_step_z": -43.271009190186895,
+    "rms_step_mean": -0.08989306565766744,
+    "rms_step_z": -47.23289199830804,
+    "rms_step_share_positive": 0.0,
+    "euler_in": 2.745350207809575,
+    "euler_out": 2.7453502078095764,
+    "coords_with_zero_gradient_in_all_batches": 18
+   },
+   {
+    "net": 8,
+    "sign_step_mean": -0.01746948399957485,
+    "sign_step_z": -7.188662688898419,
+    "rms_step_mean": -0.009538417314312457,
+    "rms_step_z": -4.663571999706582,
+    "rms_step_share_positive": 0.3,
+    "euler_in": 0.04670171319672943,
+    "euler_out": 0.04670171319672983,
+    "coords_with_zero_gradient_in_all_batches": 4
+   },
+   {
+    "net": 9,
+    "sign_step_mean": -0.017957734384836034,
+    "sign_step_z": -8.036998615381503,
+    "rms_step_mean": -0.02298573303496343,
+    "rms_step_z": -13.908739626075135,
+    "rms_step_share_positive": 0.09,
+    "euler_in": 1.2445794702232138,
+    "euler_out": 1.2445794702232131,
+    "coords_with_zero_gradient_in_all_batches": 18
+   },
+   {
+    "net": 10,
+    "sign_step_mean": -0.022482034809396857,
+    "sign_step_z": -9.994106565619408,
+    "rms_step_mean": -0.013811154994401673,
+    "rms_step_z": -8.029077480920796,
+    "rms_step_share_positive": 0.25,
+    "euler_in": 1.368615966968357,
+    "euler_out": 1.3686159669683582,
+    "coords_with_zero_gradient_in_all_batches": 9
+   },
+   {
+    "net": 11,
+    "sign_step_mean": -0.031160018216969326,
+    "sign_step_z": -11.445936333567136,
+    "rms_step_mean": -0.034140556750937884,
+    "rms_step_z": -17.31331128481904,
+    "rms_step_share_positive": 0.03,
+    "euler_in": 0.17528174145821585,
+    "euler_out": 0.1752817414582159,
+    "coords_with_zero_gradient_in_all_batches": 0
+   },
+   {
+    "net": 12,
+    "sign_step_mean": -0.024271771958690732,
+    "sign_step_z": -7.767717818040728,
+    "rms_step_mean": -0.02246552806048974,
+    "rms_step_z": -9.507037889110457,
+    "rms_step_share_positive": 0.19,
+    "euler_in": 0.38476113831138137,
+    "euler_out": 0.3847611383113812,
+    "coords_with_zero_gradient_in_all_batches": 0
+   },
+   {
+    "net": 13,
+    "sign_step_mean": -0.014757933208670622,
+    "sign_step_z": -4.833785866205766,
+    "rms_step_mean": -0.007317612711416815,
+    "rms_step_z": -4.135956430482934,
+    "rms_step_share_positive": 0.35,
+    "euler_in": 0.08941484938144534,
+    "euler_out": 0.08941484938144548,
+    "coords_with_zero_gradient_in_all_batches": 18
+   },
+   {
+    "net": 14,
+    "sign_step_mean": -0.019375129040059634,
+    "sign_step_z": -7.211902913029296,
+    "rms_step_mean": -0.022370308452480173,
+    "rms_step_z": -12.794514034539969,
+    "rms_step_share_positive": 0.07,
+    "euler_in": 0.2264924418027457,
+    "euler_out": 0.22649244180274575,
+    "coords_with_zero_gradient_in_all_batches": 0
+   },
+   {
+    "net": 15,
+    "sign_step_mean": -0.11171357630522533,
+    "sign_step_z": -46.56935266252752,
+    "rms_step_mean": -0.09573120730611612,
+    "rms_step_z": -51.391048977348156,
+    "rms_step_share_positive": 0.0,
+    "euler_in": 0.6204359890546661,
+    "euler_out": 0.6204359890546667,
+    "coords_with_zero_gradient_in_all_batches": 2
+   },
+   {
+    "net": 16,
+    "sign_step_mean": -0.031192611651709973,
+    "sign_step_z": -13.899959725430985,
+    "rms_step_mean": -0.030984032859054204,
+    "rms_step_z": -14.952457328900202,
+    "rms_step_share_positive": 0.09,
+    "euler_in": 0.9704466974975297,
+    "euler_out": 0.9704466974975303,
+    "coords_with_zero_gradient_in_all_batches": 5
+   },
+   {
+    "net": 17,
+    "sign_step_mean": 0.013090896260132658,
+    "sign_step_z": 5.750861206165615,
+    "rms_step_mean": 0.012111202632868728,
+    "rms_step_z": 5.559111077999698,
+    "rms_step_share_positive": 0.72,
+    "euler_in": 0.3865686615027242,
+    "euler_out": 0.3865686615027248,
+    "coords_with_zero_gradient_in_all_batches": 2
+   },
+   {
+    "net": 18,
+    "sign_step_mean": -0.026059484106959192,
+    "sign_step_z": -8.774888563480483,
+    "rms_step_mean": -0.027139837239620383,
+    "rms_step_z": -13.031266590369157,
+    "rms_step_share_positive": 0.07,
+    "euler_in": 0.2882667104426671,
+    "euler_out": 0.28826671044266716,
+    "coords_with_zero_gradient_in_all_batches": 18
+   },
+   {
+    "net": 19,
+    "sign_step_mean": -0.04613777001250749,
+    "sign_step_z": -20.345154340088417,
+    "rms_step_mean": -0.04528799448135582,
+    "rms_step_z": -24.85186059433079,
+    "rms_step_share_positive": 0.0,
+    "euler_in": 0.130079919626593,
+    "euler_out": 0.13007991962659357,
+    "coords_with_zero_gradient_in_all_batches": 2
+   }
+  ],
+  "nets_z_above_2": 1,
+  "nets_z_below_minus_2": 19,
+  "nets_between": 0,
+  "mean_of_net_means": -0.03198708983966412,
+  "se_across_nets": 0.006856157707770803,
+  "plain_step_max_abs_cos": 3.251364631523346e-17,
+  "note": "сети и цели — другие случайные (сиды SEED+100+k и SEED+200+k), входы те же; масштаб шага — корень из среднего квадрата градиента по всем батчам этой сети; описательно, вердикта нет. Причина знака не проверялась"
+ },
+ "I_adam_vs_sgd": {
+  "rows": {
+   "adam": [
+    {
+     "lr": 1e-06,
+     "steps": 50,
+     "sequences": 200,
+     "mean_dQ": -0.0006341518804658364,
+     "se": 2.782261114907051e-06,
+     "mean_over_se": -227.92680279651682,
+     "rms_dQ": 0.000635365298000882,
+     "share_positive": 0.0,
+     "mean_dQ_over_lr": -634.1518804658365,
+     "mean_dQ_over_lr2": -634151880.4658364,
+     "marks": [
+      10,
+      25,
+      50
+     ],
+     "rms_dQ_at_marks": [
+      0.00013260776361307178,
+      0.0003225105613989339,
+      0.000635365298000882
+     ],
+     "mean_dQ_at_marks": [
+      -0.00013145786976632935,
+      -0.00032138165699313603,
+      -0.0006341518804658364
+     ],
+     "exponent_in_steps": 0.9735103595289532
+    },
+    {
+     "lr": 1e-05,
+     "steps": 50,
+     "sequences": 200,
+     "mean_dQ": -0.006304970589975962,
+     "se": 2.7788573696205266e-05,
+     "mean_over_se": -226.89075945041944,
+     "rms_dQ": 0.0063171451543594945,
+     "share_positive": 0.0,
+     "mean_dQ_over_lr": -630.4970589975961,
+     "mean_dQ_over_lr2": -63049705.89975961,
+     "marks": [
+      10,
+      25,
+      50
+     ],
+     "rms_dQ_at_marks": [
+      0.0013272465170545468,
+      0.003222122342291204,
+      0.0063171451543594945
+     ],
+     "mean_dQ_at_marks": [
+      -0.0013156839440947898,
+      -0.003210761641637241,
+      -0.006304970589975962
+     ],
+     "exponent_in_steps": 0.9693824593494936
+    },
+    {
+     "lr": 0.0001,
+     "steps": 50,
+     "sequences": 200,
+     "mean_dQ": -0.05895079831177277,
+     "se": 0.0002795346864787122,
+     "mean_over_se": -210.88902795704436,
+     "rms_dQ": 0.05908253896155206,
+     "share_positive": 0.0,
+     "mean_dQ_over_lr": -589.5079831177277,
+     "mean_dQ_over_lr2": -5895079.8311772775,
+     "marks": [
+      10,
+      25,
+      50
+     ],
+     "rms_dQ_at_marks": [
+      0.013242432555616876,
+      0.03165674062380335,
+      0.05908253896155206
+     ],
+     "mean_dQ_at_marks": [
+      -0.013125992836185407,
+      -0.031539881336099834,
+      -0.05895079831177277
+     ],
+     "exponent_in_steps": 0.9292120924720043
+    },
+    {
+     "lr": 0.001,
+     "steps": 50,
+     "sequences": 200,
+     "mean_dQ": -0.3805241274588384,
+     "se": 0.0028880422021078348,
+     "mean_over_se": -131.7585065692992,
+     "rms_dQ": 0.38269887423767046,
+     "share_positive": 0.0,
+     "mean_dQ_over_lr": -380.5241274588384,
+     "mean_dQ_over_lr2": -380524.1274588384,
+     "marks": [
+      10,
+      25,
+      50
+     ],
+     "rms_dQ_at_marks": [
+      0.12806195842751364,
+      0.2624824052098223,
+      0.38269887423767046
+     ],
+     "mean_dQ_at_marks": [
+      -0.12677848532886557,
+      -0.26087232229295376,
+      -0.3805241274588384
+     ],
+     "exponent_in_steps": 0.6801966359300115
+    }
+   ],
+   "sgd": [
+    {
+     "lr": 1e-05,
+     "steps": 50,
+     "sequences": 200,
+     "mean_dQ": -1.3819693851502279e-08,
+     "se": 6.171514490762847e-11,
+     "mean_over_se": -223.9271069068503,
+     "rms_dQ": 1.3847089268591173e-08,
+     "share_positive": 0.0,
+     "mean_dQ_over_lr": -0.0013819693851502277,
+     "mean_dQ_over_lr2": -138.19693851502277,
+     "marks": [
+      10,
+      25,
+      50
+     ],
+     "rms_dQ_at_marks": [
+      2.8363342872664197e-09,
+      7.024536804493582e-09,
+      1.3847089268591173e-08
+     ],
+     "mean_dQ_at_marks": [
+      -2.8103716687155613e-09,
+      -6.999764057269431e-09,
+      -1.3819693851502279e-08
+     ],
+     "exponent_in_steps": 0.9851654187209089
+    },
+    {
+     "lr": 0.0001,
+     "steps": 50,
+     "sequences": 200,
+     "mean_dQ": -1.2978469218971611e-06,
+     "se": 5.675386519865241e-09,
+     "mean_over_se": -228.67991763281313,
+     "rms_dQ": 1.300313971737503e-06,
+     "share_positive": 0.0,
+     "mean_dQ_over_lr": -0.012978469218971611,
+     "mean_dQ_over_lr2": -129.7846921897161,
+     "marks": [
+      10,
+      25,
+      50
+     ],
+     "rms_dQ_at_marks": [
+      2.804432000256003e-07,
+      6.807507112122657e-07,
+      1.300313971737503e-06
+     ],
+     "mean_dQ_at_marks": [
+      -2.778878183384847e-07,
+      -6.784222203748414e-07,
+      -1.2978469218971611e-06
+     ],
+     "exponent_in_steps": 0.9531214656705517
+    },
+    {
+     "lr": 0.001,
+     "steps": 50,
+     "sequences": 200,
+     "mean_dQ": -7.813783038050915e-05,
+     "se": 3.066018557497208e-07,
+     "mean_over_se": -254.85113320479405,
+     "rms_dQ": 7.825744355309023e-05,
+     "share_positive": 0.0,
+     "mean_dQ_over_lr": -0.07813783038050914,
+     "mean_dQ_over_lr2": -78.13783038050914,
+     "marks": [
+      10,
+      25,
+      50
+     ],
+     "rms_dQ_at_marks": [
+      2.5075616152555324e-05,
+      5.1548217270904584e-05,
+      7.825744355309023e-05
+     ],
+     "mean_dQ_at_marks": [
+      -2.485865401290255e-05,
+      -5.139756372074089e-05,
+      -7.813783038050915e-05
+     ],
+     "exponent_in_steps": 0.707146287192168
+    },
+    {
+     "lr": 0.01,
+     "steps": 50,
+     "sequences": 200,
+     "mean_dQ": -0.001457082083381316,
+     "se": 9.00182606987847e-06,
+     "mean_over_se": -161.8651673638688,
+     "rms_dQ": 0.0014626051207884895,
+     "share_positive": 0.0,
+     "mean_dQ_over_lr": -0.14570820833813158,
+     "mean_dQ_over_lr2": -14.570820833813158,
+     "marks": [
+      10,
+      25,
+      50
+     ],
+     "rms_dQ_at_marks": [
+      0.0011350471008240886,
+      0.001341027667201633,
+      0.0014626051207884895
+     ],
+     "mean_dQ_at_marks": [
+      -0.0011264016022092705,
+      -0.0013349513622854482,
+      -0.001457082083381316
+     ],
+     "exponent_in_steps": 0.1575363823906801
+    }
+   ]
+  },
+  "exponent_adam": 0.9974973650542841,
+  "exponent_sgd": 1.9726897370251524,
+  "exponent_adam_extremes": 0.9266112311946266,
+  "exponent_sgd_extremes": 1.6745895325402944,
+  "adam_mean_over_se_by_lr": [
+   -227.92680279651682,
+   -226.89075945041944,
+   -210.88902795704436,
+   -131.7585065692992
+  ],
+  "note": "показатель — наклон log(корень из среднего квадрата dQ по последовательностям) по log шага между двумя меньшими шагами (extremes — между крайними); exponent_in_steps — тот же наклон по числу шагов (1 — согласованное накопление, 0,5 — блуждание); траектории из одной точки p0, цель — другая сеть, батчи по 32"
+ },
+ "J_es_squared_step": {
+  "sigma": 0.001,
+  "D_in_minus_out": -2.9697429945029943,
+  "grad_reward_sq_norm": 12.84380032791383,
+  "n_in_minus_n_out": -112,
+  "rows": [
+   {
+    "pairs": 4,
+    "prediction": -363.33858792471597,
+    "linearized_mean": -363.1947240915666,
+    "linearized_se": 2.0035160827238605,
+    "linearized_z": 0.07180567922057841,
+    "repeats_linearized": 20000,
+    "finite_sigma_mean": -365.41021898601235,
+    "finite_sigma_se": 4.430237908699349,
+    "finite_sigma_z": -0.4676116958027174,
+    "repeats_finite_sigma": 4000,
+    "z_of_formula_without_1_over_N_factor": -0.2987607240280306,
+    "z_of_formula_without_dimension_term": -179.42583463553083
+   },
+   {
+    "pairs": 16,
+    "prediction": -93.06195422705623,
+    "linearized_mean": -92.48238160618914,
+    "linearized_se": 0.41210225369880166,
+    "linearized_z": 1.4063806146779692,
+    "repeats_linearized": 10000,
+    "finite_sigma_mean": -94.05325083878267,
+    "finite_sigma_se": 0.9231640234841494,
+    "finite_sigma_z": -1.0738033399364384,
+    "repeats_finite_sigma": 2000,
+    "z_of_formula_without_1_over_N_factor": 0.9559852686430764,
+    "z_of_formula_without_dimension_term": -216.75938161652783
+   },
+   {
+    "pairs": 64,
+    "prediction": -25.492795802641307,
+    "linearized_mean": -25.52821375157718,
+    "linearized_se": 0.10896097684487421,
+    "linearized_z": -0.32505168328562895,
+    "repeats_linearized": 5000,
+    "finite_sigma_mean": -25.72411490581763,
+    "finite_sigma_se": 0.29143817883170775,
+    "finite_sigma_z": -0.7937158546063314,
+    "repeats_finite_sigma": 800,
+    "z_of_formula_without_1_over_N_factor": -0.7509127175086728,
+    "z_of_formula_without_dimension_term": -206.60670613145385
+   },
+   {
+    "pairs": 256,
+    "prediction": -8.600506196537573,
+    "linearized_mean": -8.609185746056584,
+    "linearized_se": 0.03568931339575972,
+    "linearized_z": -0.24319743623988707,
+    "repeats_linearized": 3000,
+    "finite_sigma_mean": -8.501339449971567,
+    "finite_sigma_se": 0.11630325876424051,
+    "finite_sigma_z": 0.8526566462512256,
+    "repeats_finite_sigma": 300,
+    "z_of_formula_without_1_over_N_factor": -0.5682403543716797,
+    "z_of_formula_without_dimension_term": -157.68984207048268
+   }
+  ]
+ },
+ "K_es_noise_vs_sigma": {
+  "pairs": 16,
+  "repeats": 2000,
+  "rows": [
+   {
+    "sigma": 0.0001,
+    "std_projection": 0.8931326526658966,
+    "prediction": 0.8959562045628203,
+    "std_over_prediction": 0.996848560362053,
+    "mean": -0.001535567400977566,
+    "se_of_mean": 0.019971053242856536
+   },
+   {
+    "sigma": 0.001,
+    "std_projection": 0.8929451252626919,
+    "prediction": 0.8959562045628203,
+    "std_over_prediction": 0.996639256154716,
+    "mean": -0.0015096282260343764,
+    "se_of_mean": 0.019966860002644436
+   },
+   {
+    "sigma": 0.01,
+    "std_projection": 0.8925012680890774,
+    "prediction": 0.8959562045628203,
+    "std_over_prediction": 0.9961438556302774,
+    "mean": -0.0017189390876169988,
+    "se_of_mean": 0.01995693505451941
+   },
+   {
+    "sigma": 0.05,
+    "std_projection": 0.9099768873340961,
+    "prediction": 0.8959562045628203,
+    "std_over_prediction": 1.0156488483475787,
+    "mean": -0.0029310455292519784,
+    "se_of_mean": 0.020347701780327063
+   }
+  ]
+ },
+ "L_momentum": {
+  "rows": [
+   {
+    "beta": 0.5,
+    "steps": 60,
+    "window": 30,
+    "eta": 8.333333333333334e-06,
+    "eta_eff": 1.6666666666666667e-05,
+    "flow_time": 0.001,
+    "dQ_window_momentum": -6.258914098111745e-08,
+    "dQ_window_plain": -2.08284269831438e-08,
+    "ratio": 3.004986455855265,
+    "prediction_ratio": 3.0,
+    "ratio_over_prediction": 1.001662151951755,
+    "ratio_over_wrong_1_over_1mb": 1.5024932279276324,
+    "ratio_over_wrong_1_over_1mb_squared": 0.7512466139638162,
+    "plain_over_identity": 1.0000002743951462,
+    "momentum_over_formula_on_its_path": 1.0011679686240245,
+    "D_start": -2.553909915484157,
+    "D_end_plain": -2.4802221547156353,
+    "D_rel_change": -0.02885292089660585
+   },
+   {
+    "beta": 0.9,
+    "steps": 300,
+    "window": 150,
+    "eta": 3.3333333333333325e-07,
+    "eta_eff": 3.3333333333333333e-06,
+    "flow_time": 0.001,
+    "dQ_window_momentum": -7.93491032879956e-08,
+    "dQ_window_plain": -4.1648426929441484e-09,
+    "ratio": 19.052124927173015,
+    "prediction_ratio": 19.000000000000004,
+    "ratio_over_prediction": 1.0027434172196321,
+    "ratio_over_wrong_1_over_1mb": 1.905212492717301,
+    "ratio_over_wrong_1_over_1mb_squared": 0.19052124927173006,
+    "plain_over_identity": 0.9999997225542959,
+    "momentum_over_formula_on_its_path": 1.001852464807036,
+    "D_start": -2.553909915484157,
+    "D_end_plain": -2.4802287888689145,
+    "D_rel_change": -0.028850323250839582
+   },
+   {
+    "beta": 0.99,
+    "steps": 3000,
+    "window": 1500,
+    "eta": 3.3333333333333363e-09,
+    "eta_eff": 3.3333333333333335e-07,
+    "flow_time": 0.001,
+    "dQ_window_momentum": -8.31228277320406e-08,
+    "dQ_window_plain": -4.164668609973887e-10,
+    "ratio": 199.59049690765622,
+    "prediction_ratio": 198.99999999999983,
+    "ratio_over_prediction": 1.002967321144002,
+    "ratio_over_wrong_1_over_1mb": 1.995904969076564,
+    "ratio_over_wrong_1_over_1mb_squared": 0.01995904969076566,
+    "plain_over_identity": 1.0000031885154337,
+    "momentum_over_formula_on_its_path": 1.001991202082871,
+    "D_start": -2.553909915484157,
+    "D_end_plain": -2.480230274645504,
+    "D_rel_change": -0.02884974148537467
+   }
+  ],
+  "identity_big_step_rel_dev": 1.432187701766452e-13,
+  "identity_big_step_eta": 0.001,
+  "note": "полный градиент на всех входах; окно — вторая половина шагов; длина пробега мала, чтобы градиент не успел измениться (D_rel_change); Q — точной суммой (math.fsum)"
+ },
+ "L2_momentum_minibatch": {
+  "rows": [
+   {
+    "beta": 0.5,
+    "steps": 60,
+    "sequences": 400,
+    "eta_eff": 1.6666666666666667e-05,
+    "momentum_per_step_over_eta_eff2": -9.240545786681764,
+    "momentum_se": 0.10955198543078978,
+    "plain_per_step_over_eta_eff2": -4.315729304593674,
+    "plain_se": 0.057411483243213934,
+    "momentum_minus_plain": -4.92481648208809,
+    "momentum_minus_plain_se": 0.05989953283729128,
+    "prediction_momentum_minus_plain": -5.107819830968314,
+    "momentum_minus_plain_over_prediction": 0.9641719256089089,
+    "momentum_minus_factor_times_plain": 3.7066421270992573,
+    "momentum_minus_factor_times_plain_se": 0.08085207188338622,
+    "naive_full_factor": -12.947187913781022,
+    "ratio_momentum_to_plain": 2.1411319233683406,
+    "factor": 3.0,
+    "plain_prediction_from_separate_batches": -4.483336233867654
+   },
+   {
+    "beta": 0.9,
+    "steps": 300,
+    "sequences": 200,
+    "eta_eff": 3.3333333333333333e-06,
+    "momentum_per_step_over_eta_eff2": -49.515101331110145,
+    "momentum_se": 0.3518268053117244,
+    "plain_per_step_over_eta_eff2": -4.3325306968711175,
+    "plain_se": 0.03973060751658415,
+    "momentum_minus_plain": -45.18257063423903,
+    "momentum_minus_plain_se": 0.318068024424301,
+    "prediction_momentum_minus_plain": -45.970378478714835,
+    "momentum_minus_plain_over_prediction": 0.98286270701816,
+    "momentum_minus_factor_times_plain": 32.802981909441094,
+    "momentum_minus_factor_times_plain_se": 0.4836884530364647,
+    "naive_full_factor": -82.31808324055125,
+    "ratio_momentum_to_plain": 11.42867870892851,
+    "factor": 19.000000000000004,
+    "plain_prediction_from_separate_batches": -4.483336233867654
+   },
+   {
+    "beta": 0.99,
+    "steps": 3000,
+    "sequences": 60,
+    "eta_eff": 3.3333333333333335e-07,
+    "momentum_per_step_over_eta_eff2": -501.6611012820249,
+    "momentum_se": 1.911944311989171,
+    "plain_per_step_over_eta_eff2": -4.32404796413266,
+    "plain_se": 0.022460782628642827,
+    "momentum_minus_plain": -497.33705331789224,
+    "momentum_minus_plain_se": 1.8954171483302458,
+    "prediction_momentum_minus_plain": -505.67416326586266,
+    "momentum_minus_plain_over_prediction": 0.9835128813105147,
+    "momentum_minus_factor_times_plain": 358.8244435803737,
+    "momentum_minus_factor_times_plain_se": 3.3183227565772007,
+    "naive_full_factor": -860.4855448623987,
+    "ratio_momentum_to_plain": 116.01654409091428,
+    "factor": 198.99999999999983,
+    "plain_prediction_from_separate_batches": -4.483336233867654
+   }
+  ],
+  "D_mean_gradient": -2.553909915484157,
+  "D_batch_mean": -4.483336233867654,
+  "D_batch_se": 0.048717780678747186,
+  "D_noise": -1.9294263183834968,
+  "D_noise_over_D_mean": 0.7554793952149742,
+  "batches_for_D": 20000,
+  "batch_size": 4,
+  "note": "D_шум = E[D(градиент батча)] - D(полный градиент); сдвиги — в единицах eta_eff^2 на шаг; батчи независимы от шага к шагу; простой шаг идёт на тех же батчах, что шаг с инерцией"
+ },
+ "M_safe_mutations": {
+  "mutations": 40,
+  "inputs": 256,
+  "output_scale": 1.8622007624494834,
+  "variants": {
+   "sum": {
+    "multiplier": 0.0006766394845988645,
+    "rows": [
+     {
+      "lambda": 0.3333333333333333,
+      "max_abs_output_diff": 1.3877787807814457e-15,
+      "max_mean_sq_output_change": 0.18375616803622868,
+      "max_rel_deviation_from_g_times_mutation": 1.6441386073665048e-15,
+      "median_rel_deviation_from_g_times_mutation": 2.1590937416460484e-16
+     },
+     {
+      "lambda": 3.0,
+      "max_abs_output_diff": 6.217248937900877e-15,
+      "max_mean_sq_output_change": 0.18375616803622868,
+      "max_rel_deviation_from_g_times_mutation": 9.508597665347556e-15,
+      "median_rel_deviation_from_g_times_mutation": 2.061619127936042e-16
+     },
+     {
+      "lambda": 16.0,
+      "max_abs_output_diff": 0.0,
+      "max_mean_sq_output_change": 0.18375616803622868,
+      "max_rel_deviation_from_g_times_mutation": 0.0,
+      "median_rel_deviation_from_g_times_mutation": 0.0
+     }
+    ]
+   },
+   "full_root": {
+    "multiplier": 0.005138231086172627,
+    "rows": [
+     {
+      "lambda": 0.3333333333333333,
+      "max_abs_output_diff": 3.456792761140036,
+      "max_mean_sq_output_change": 0.011457214323428541,
+      "max_rel_deviation_from_g_times_mutation": 180.93409641405157,
+      "median_rel_deviation_from_g_times_mutation": 0.48893366402166516
+     },
+     {
+      "lambda": 3.0,
+      "max_abs_output_diff": 1.4435595700632509,
+      "max_mean_sq_output_change": 0.011457214323428541,
+      "max_rel_deviation_from_g_times_mutation": 302.6493117774185,
+      "median_rel_deviation_from_g_times_mutation": 0.5052535878240993
+     },
+     {
+      "lambda": 16.0,
+      "max_abs_output_diff": 2.7641243881843445,
+      "max_mean_sq_output_change": 0.011457214323428541,
+      "max_rel_deviation_from_g_times_mutation": 106.15610509445057,
+      "median_rel_deviation_from_g_times_mutation": 0.8063727044859409
+     }
+    ]
+   },
+   "block_root": {
+    "multiplier": 0.01156101994388841,
+    "rows": [
+     {
+      "lambda": 0.3333333333333333,
+      "max_abs_output_diff": 4.2021941482062175e-13,
+      "max_mean_sq_output_change": 0.42898540014751313,
+      "max_rel_deviation_from_g_times_mutation": 7.115828551160088e-13,
+      "median_rel_deviation_from_g_times_mutation": 2.1361757669919337e-16
+     },
+     {
+      "lambda": 3.0,
+      "max_abs_output_diff": 4.3665071558507407e-13,
+      "max_mean_sq_output_change": 0.42898540014751313,
+      "max_rel_deviation_from_g_times_mutation": 7.115828551160088e-13,
+      "median_rel_deviation_from_g_times_mutation": 2.119419932350423e-16
+     },
+     {
+      "lambda": 16.0,
+      "max_abs_output_diff": 0.0,
+      "max_mean_sq_output_change": 0.42898540014751313,
+      "max_rel_deviation_from_g_times_mutation": 0.0,
+      "median_rel_deviation_from_g_times_mutation": 0.0
+     }
+    ]
+   },
+   "diag_root": {
+    "multiplier": 0.005138231086172627,
+    "rows": [
+     {
+      "lambda": 0.3333333333333333,
+      "max_abs_output_diff": 1.1102230246251565e-15,
+      "max_mean_sq_output_change": 0.019877629090056234,
+      "max_rel_deviation_from_g_times_mutation": 1.1263500162247628e-15,
+      "median_rel_deviation_from_g_times_mutation": 1.6085759064872381e-16
+     },
+     {
+      "lambda": 3.0,
+      "max_abs_output_diff": 1.3322676295501878e-15,
+      "max_mean_sq_output_change": 0.019877629090056234,
+      "max_rel_deviation_from_g_times_mutation": 9.140091784899622e-16,
+      "median_rel_deviation_from_g_times_mutation": 1.5136015084420254e-16
+     },
+     {
+      "lambda": 16.0,
+      "max_abs_output_diff": 0.0,
+      "max_mean_sq_output_change": 0.019877629090056234,
+      "max_rel_deviation_from_g_times_mutation": 0.0,
+      "median_rel_deviation_from_g_times_mutation": 0.0
+     }
+    ]
+   },
+   "full_noroot": {
+    "multiplier": 0.0006766394845988645,
+    "rows": [
+     {
+      "lambda": 0.3333333333333333,
+      "max_abs_output_diff": 52.426063020780106,
+      "max_mean_sq_output_change": 0.013831569906625313,
+      "max_rel_deviation_from_g_times_mutation": 11032.33847933247,
+      "median_rel_deviation_from_g_times_mutation": 0.5112139187318951
+     },
+     {
+      "lambda": 3.0,
+      "max_abs_output_diff": 25.012261109601315,
+      "max_mean_sq_output_change": 0.013831569906625313,
+      "max_rel_deviation_from_g_times_mutation": 30733.301514299976,
+      "median_rel_deviation_from_g_times_mutation": 0.6131696108985664
+     },
+     {
+      "lambda": 16.0,
+      "max_abs_output_diff": 26.944622117106668,
+      "max_mean_sq_output_change": 0.013831569906625313,
+      "max_rel_deviation_from_g_times_mutation": 716.6519286883083,
+      "median_rel_deviation_from_g_times_mutation": 0.9110429115933354
+     }
+    ]
+   },
+   "block_noroot": {
+    "multiplier": 0.0006766394845988645,
+    "rows": [
+     {
+      "lambda": 0.3333333333333333,
+      "max_abs_output_diff": 1.4352819383803728,
+      "max_mean_sq_output_change": 0.029857789753208255,
+      "max_rel_deviation_from_g_times_mutation": 2.000000000000291,
+      "median_rel_deviation_from_g_times_mutation": 1.9999999999999982
+     },
+     {
+      "lambda": 3.0,
+      "max_abs_output_diff": 0.8185893863310089,
+      "max_mean_sq_output_change": 0.029857789753208255,
+      "max_rel_deviation_from_g_times_mutation": 2.000000000000235,
+      "median_rel_deviation_from_g_times_mutation": 0.6666666666666667
+     },
+     {
+      "lambda": 16.0,
+      "max_abs_output_diff": 6.380107511707534,
+      "max_mean_sq_output_change": 0.029857789753208255,
+      "max_rel_deviation_from_g_times_mutation": 15.000000000000002,
+      "median_rel_deviation_from_g_times_mutation": 0.9375
+     }
+    ]
+   },
+   "diag_noroot": {
+    "multiplier": 0.0003007286598217176,
+    "rows": [
+     {
+      "lambda": 0.3333333333333333,
+      "max_abs_output_diff": 3.617482209426553,
+      "max_mean_sq_output_change": 0.07704137626804178,
+      "max_rel_deviation_from_g_times_mutation": 2.000000000000004,
+      "median_rel_deviation_from_g_times_mutation": 1.9999999999999984
+     },
+     {
+      "lambda": 3.0,
+      "max_abs_output_diff": 0.9459578451173536,
+      "max_mean_sq_output_change": 0.07704137626804178,
+      "max_rel_deviation_from_g_times_mutation": 2.000000000000005,
+      "median_rel_deviation_from_g_times_mutation": 0.6666666666666667
+     },
+     {
+      "lambda": 16.0,
+      "max_abs_output_diff": 1.4900806604765044,
+      "max_mean_sq_output_change": 0.07704137626804178,
+      "max_rel_deviation_from_g_times_mutation": 15.000000000000002,
+      "median_rel_deviation_from_g_times_mutation": 0.9375
+     }
+    ]
+   }
+  },
+  "note": "ковариантность: мутация в точке g*theta равна g*(мутация в theta), тогда выход после мутации один и тот же в любой точке орбиты"
+ },
+ "N_kink_order": {
+  "exponent_weighted_shift_sigma_0.001_to_0.01": 1.4003641758040042,
+  "exponent_weighted_shift_sigma_0.01_to_0.05": 1.858132880304285,
+  "exponent_true_minus_frozen_other_sigma_0.01_to_0.05": 2.3003418962326316,
+  "weighted_shift_true_over_se_at_smallest_sigma": 189.65952294074287,
+  "note": "вклад изломов в средний сдвиг выхода: доля входов у излома ~ sigma, величина сдвига у излома ~ sigma, итого ~ sigma^2 — тот же порядок, что у первой поправки"
+ },
+ "N_kinks": {
+  "rows": [
+   {
+    "sigma": 0.001,
+    "h": 0.05,
+    "draws": 40000,
+    "prediction_first_order": -4.25290412779708e-06,
+    "true_self": -4.3051783926891675e-06,
+    "true_self_se": 4.28037567406377e-08,
+    "true_self_over_prediction": 1.0122914280033781,
+    "true_other": -5.5044603632032615e-06,
+    "true_other_se": 1.0288969220462249e-07,
+    "true_other_over_prediction": 1.2942827295884667,
+    "frozen_self": -4.317737046931573e-06,
+    "frozen_self_se": 4.28957403268126e-08,
+    "frozen_self_over_prediction": 1.0152443876434325,
+    "frozen_other": -4.275118240590764e-06,
+    "frozen_other_se": 5.805106265473216e-08,
+    "frozen_other_over_prediction": 1.005223280874942,
+    "frozen_other_minus_self": 4.261880634080958e-08,
+    "frozen_other_minus_self_se": 3.2414263248972156e-08,
+    "true_minus_frozen_other": -1.229342122612498e-06,
+    "true_minus_frozen_other_se": 7.91566478534218e-08,
+    "true_minus_frozen_self": 1.2558654242406846e-08,
+    "true_minus_frozen_self_se": 3.6056549959599143e-10,
+    "weighted_mean_shift_true": 5.407850342517649e-06,
+    "weighted_mean_shift_true_se": 2.8513465913374015e-08,
+    "weighted_mean_shift_frozen": -1.7305200709551704e-08,
+    "weighted_mean_shift_frozen_se": 1.858226937133607e-08,
+    "pairs_near_kink_layer1": 36,
+    "pairs_near_kink_layer2": 38,
+    "pairs_total_per_layer": 4096
+   },
+   {
+    "sigma": 0.01,
+    "h": 0.05,
+    "draws": 40000,
+    "prediction_first_order": -0.000425290412779708,
+    "true_self": -0.0004243471121696851,
+    "true_self_se": 4.2343895433406465e-06,
+    "true_self_over_prediction": 0.997781984776338,
+    "true_other": -0.00031404247826444964,
+    "true_other_se": 7.39121988802674e-06,
+    "true_other_over_prediction": 0.7384188987752174,
+    "frozen_self": -0.000432374762834411,
+    "frozen_self_se": 4.289819704082327e-06,
+    "frozen_self_over_prediction": 1.0166576763590778,
+    "frozen_other": -0.00042811288222212215,
+    "frozen_other_se": 5.804899350163091e-06,
+    "frozen_other_over_prediction": 1.0066365696418276,
+    "frozen_other_minus_self": 4.261880612288796e-06,
+    "frozen_other_minus_self_se": 3.241426324897165e-06,
+    "true_minus_frozen_other": 0.00011407040395767254,
+    "true_minus_frozen_other_se": 4.050419663703668e-06,
+    "true_minus_frozen_self": 8.027650664725917e-06,
+    "true_minus_frozen_self_se": 1.293111710357224e-07,
+    "weighted_mean_shift_true": 0.00013595301403096665,
+    "weighted_mean_shift_true_se": 2.235894930416367e-06,
+    "weighted_mean_shift_frozen": -1.7305200718815475e-06,
+    "weighted_mean_shift_frozen_se": 1.8582269371336216e-06,
+    "pairs_near_kink_layer1": 301,
+    "pairs_near_kink_layer2": 335,
+    "pairs_total_per_layer": 4096
+   },
+   {
+    "sigma": 0.05,
+    "h": 0.05,
+    "draws": 40000,
+    "prediction_first_order": -0.010632260319492704,
+    "true_self": -0.010510896885961693,
+    "true_self_se": 0.0001023012983015253,
+    "true_self_over_prediction": 0.9885853590973024,
+    "true_other": -0.006442832047306887,
+    "true_other_se": 0.00016209315020060107,
+    "true_other_over_prediction": 0.6059701186487026,
+    "frozen_self": -0.011173646732225848,
+    "frozen_self_se": 0.00010743343024434353,
+    "frozen_self_over_prediction": 1.0509192209807534,
+    "frozen_other": -0.011067099716924001,
+    "frozen_other_se": 0.0001450260259887503,
+    "frozen_other_over_prediction": 1.0408981142640086,
+    "frozen_other_minus_self": 0.00010654701530184578,
+    "frozen_other_minus_self_se": 8.103565812242934e-05,
+    "true_minus_frozen_other": 0.004624267669617115,
+    "true_minus_frozen_other_se": 6.64419519365413e-05,
+    "true_minus_frozen_self": 0.0006627498462641533,
+    "true_minus_frozen_self_se": 1.2359483887985595e-05,
+    "weighted_mean_shift_true": 0.0027050044729847295,
+    "weighted_mean_shift_true_se": 5.067447307980899e-05,
+    "weighted_mean_shift_frozen": -4.326300179726566e-05,
+    "weighted_mean_shift_frozen_se": 4.645567342834055e-05,
+    "pairs_near_kink_layer1": 1402,
+    "pairs_near_kink_layer2": 1667,
+    "pairs_total_per_layer": 4096
+   }
+  ],
+  "frozen_net_equals_true_at_base_max_abs": 0.0,
+  "note": "true — настоящая сеть; frozen — рисунок активаций заморожен в базовой точке; self — цель равна выходу сети; other — цель — другая сеть. weighted_mean_shift — среднее по входам (f - y) * (чётная по шуму часть сдвига выхода) в базовой точке"
+ },
+ "checks": {
+  "0: G1, G2, G0 из матрицы градиентов совпали с первой проверкой (1e-9)": true,
+  "0: матрица градиентов сходится с центральной разностью на 95 % входов и больше": true,
+  "I: простой шаг ортогонален орбите на каждом батче (|cos| < 1e-10)": true,
+  "I: простой шаг ортогонален орбите на каждой из других сетей (|cos| < 1e-10)": true,
+  "I: тождество Эйлера на других сетях: сумма theta*g по первому слою равна сумме по второму (1e-9)": true,
+  "I: у простого спуска типичный сдвиг Q за те же шаги растёт как квадрат шага (показатель 1,9–2,1)": true,
+  "I: у Adam типичный сдвиг Q растёт как первая степень шага (показатель 0,9–1,1)": true,
+  "J: квадрат шага ES, линейная оценка: среднее сходится с формулой при каждом числе пар (4 ст. ошибки)": true,
+  "J: квадрат шага ES, настоящая оценка при sigma = 0,001: среднее сходится с формулой (4 ст. ошибки)": true,
+  "J: проверка различает формулы: без члена с числами весов расхождение больше 10 ст. ошибок при 4 и 16 парах": true,
+  "K: разброс оценки ES вдоль орбиты равен |grad R| / sqrt(пар) при sigma = 0,0001, 0,001 и 0,01 (10 %)": true,
+  "L: точное тождество простого шага: сдвиг Q за 50 шагов длиной 0,001 равен eta^2 * сумма D (1e-8)": true,
+  "L: на длине пробега D меняется меньше чем на 3 % (установившийся режим законен)": true,
+  "L: инерция: отношение сдвига Q к простому шагу той же эффективной длины равно (1 + beta) / (1 - beta) (1 %)": true,
+  "L: простой шаг в окне: сдвиг Q равен eta_eff^2 * сумма D вдоль пути (1e-3)": true,
+  "L2: инерция с шумом батчей: разность с простым шагом на тех же батчах равна eta_eff^2 * ((1 + beta) / (1 - beta) - 1) * D_ср (4 ст. ошибки + 3 %)": true,
+  "L2: проверка различает формулы: «множитель на весь градиент» расходится со счётом при каждом beta (больше 4 ст. ошибок + 3 %)": true,
+  "L2: простой шаг на тех же батчах: сдвиг за шаг сходится с eta_eff^2 * E[D(градиент батча)] по отдельной выборке батчей (4 ст. ошибки + 3 %)": true,
+  "M: SM-G-SUM: выход после мутации один и тот же в любой точке орбиты (1e-9)": true,
+  "M: SM-G-SO (полная матрица, с корнем): выход в разных точках орбиты разный (> 1e-3)": true,
+  "M: блоки по группам симметрии, с корнем: выход один и тот же (1e-9)": true,
+  "M: диагональ матрицы, с корнем: выход один и тот же (1e-9)": true,
+  "M: полная матрица, без корня: выход разный (> 1e-3)": true,
+  "M: блоки по группам симметрии, без корня: выход разный (> 1e-3)": true,
+  "M: диагональ матрицы, без корня: выход разный (> 1e-3)": true,
+  "M: мутации не вырождены и умеренны (средний квадрат изменения выхода от 1e-6 до 10) во всех вариантах": true,
+  "N: замороженная сеть совпадает с настоящей в базовой точке (1e-12)": true,
+  "N: при замороженном рисунке снос одинаков для двух целей при каждом sigma (4 ст. ошибки разности)": true,
+  "N: при замороженном рисунке и цели «другая сеть» снос при sigma = 0,001 сходится с первой поправкой (4 ст. ошибки или 3 %)": true,
+  "N: у настоящей сети снос для цели «другая сеть» отличается от замороженной хотя бы при одном sigma (больше 4 ст. ошибок)": true,
+  "N: взвешенный сдвиг выхода настоящей сети растёт как квадрат sigma (показатель 1,5–2,5 между 0,001 и 0,01)": false,
+  "N: взвешенный сдвиг выхода при замороженном рисунке неотличим от нуля при каждом sigma (4 ст. ошибки)": true
+ },
+ "checks_can_fail_by": {
+  "0: G1, G2, G0 из матрицы градиентов совпали с первой проверкой (1e-9)": "другая сеть или другие входы, чем в первых двух проверках; ошибка раскладки матрицы градиентов по блокам",
+  "0: матрица градиентов сходится с центральной разностью на 95 % входов и больше": "ошибка в порядке столбцов или в обратном проходе: произведение на малый сдвиг не совпало бы с разностью выходов",
+  "I: простой шаг ортогонален орбите на каждом батче (|cos| < 1e-10)": "ошибка в градиенте или в касательном векторе орбиты: тождество Эйлера нарушилось бы",
+  "I: простой шаг ортогонален орбите на каждой из других сетей (|cos| < 1e-10)": "ошибка в градиенте или в касательном векторе: тождество Эйлера нарушилось бы на другой сети",
+  "I: тождество Эйлера на других сетях: сумма theta*g по первому слою равна сумме по второму (1e-9)": "если разбиение параметров на «вход» и «выход» нейронов не то, суммы разошлись бы",
+  "I: у простого спуска типичный сдвиг Q за те же шаги растёт как квадрат шага (показатель 1,9–2,1)": "будь у простого шага вклад первого порядка, показатель был бы около 1",
+  "I: у Adam типичный сдвиг Q растёт как первая степень шага (показатель 0,9–1,1)": "будь шаг Adam ортогонален орбите в первом порядке, как простой шаг, показатель был бы около 2",
+  "J: квадрат шага ES, линейная оценка: среднее сходится с формулой при каждом числе пар (4 ст. ошибки)": "неверная ковариация оценки: формула без члена с числами весов расходится со счётом на десятки ст. ошибок (записано в z_of_formula_without_dimension_term)",
+  "J: квадрат шага ES, настоящая оценка при sigma = 0,001: среднее сходится с формулой (4 ст. ошибки)": "если формула верна только для линейной награды, а при конечном sigma есть заметная поправка",
+  "J: проверка различает формулы: без члена с числами весов расхождение больше 10 ст. ошибок при 4 и 16 парах": "если бы разброс был так велик, что счёт не отличал верную формулу от неверной",
+  "K: разброс оценки ES вдоль орбиты равен |grad R| / sqrt(пар) при sigma = 0,0001, 0,001 и 0,01 (10 %)": "будь разброс функцией sigma в малом (например, из-за изломов или округления), отношения разошлись бы",
+  "L: точное тождество простого шага: сдвиг Q за 50 шагов длиной 0,001 равен eta^2 * сумма D (1e-8)": "если Q не сохраняется в первом порядке точно (пороги первого слоя не входят в Q, градиент разложен по блокам неверно), сдвиг отличался бы от суммы на величину первого порядка",
+  "L: на длине пробега D меняется меньше чем на 3 % (установившийся режим законен)": "если градиент заметно меняется на длине пробега, сравнение с установившимся режимом незаконно (так провалился первый вариант этой проверки на заглушке)",
+  "L: инерция: отношение сдвига Q к простому шагу той же эффективной длины равно (1 + beta) / (1 - beta) (1 %)": "неверный множитель: 1 / (1 - beta) или 1 / (1 - beta)^2 дали бы при beta = 0,9 отношение 10 или 100 вместо 19",
+  "L: простой шаг в окне: сдвиг Q равен eta_eff^2 * сумма D вдоль пути (1e-3)": "если разность Q на малых шагах тонет в округлении, отношения выше ничего не значат",
+  "L2: инерция с шумом батчей: разность с простым шагом на тех же батчах равна eta_eff^2 * ((1 + beta) / (1 - beta) - 1) * D_ср (4 ст. ошибки + 3 %)": "если множитель инерции относится и к шуму батчей, разность была бы больше на ((1 + beta) / (1 - beta) - 1) * D_шум — при D_шум порядка D_ср это разы",
+  "L2: проверка различает формулы: «множитель на весь градиент» расходится со счётом при каждом beta (больше 4 ст. ошибок + 3 %)": "если шум батчей мал рядом со средним градиентом, две формулы неразличимы и проверка L2 ничего не говорит",
+  "L2: простой шаг на тех же батчах: сдвиг за шаг сходится с eta_eff^2 * E[D(градиент батча)] по отдельной выборке батчей (4 ст. ошибки + 3 %)": "если сдвиг простого шага на траектории не равен eta^2 * D градиента батча, тождество нарушено шумом батчей",
+  "M: SM-G-SUM: выход после мутации один и тот же в любой точке орбиты (1e-9)": "если сумма градиентов по входам не однородна первой степени по масштабу, выходы разошлись бы",
+  "M: SM-G-SO (полная матрица, с корнем): выход в разных точках орбиты разный (> 1e-3)": "будь вариант SM-G-SO ковариантен, выходы совпали бы до округления",
+  "M: блоки по группам симметрии, с корнем: выход один и тот же (1e-9)": "если причина нарушения — корень (версия третьего арбитра), выходы разошлись бы и при блочной матрице; совпадение значит, что ломает ковариантность смешение координат из групп с разным g",
+  "M: диагональ матрицы, с корнем: выход один и тот же (1e-9)": "если причина нарушения — корень (версия третьего арбитра), выходы разошлись бы и при диагональной матрице",
+  "M: полная матрица, без корня: выход разный (> 1e-3)": "если бы снятие корня чинило ковариантность (причина — корень), выходы совпали бы",
+  "M: блоки по группам симметрии, без корня: выход разный (> 1e-3)": "если корень на ковариантность не влияет, выходы совпали бы и без него",
+  "M: диагональ матрицы, без корня: выход разный (> 1e-3)": "если корень на ковариантность не влияет, выходы совпали бы и без него",
+  "M: мутации не вырождены и умеренны (средний квадрат изменения выхода от 1e-6 до 10) во всех вариантах": "слишком малые мутации дали бы совпадение выходов у любого варианта, слишком большие — шум",
+  "N: замороженная сеть совпадает с настоящей в базовой точке (1e-12)": "ошибка в масках: тогда сравнение замороженной и настоящей сети ничего не значит",
+  "N: при замороженном рисунке снос одинаков для двух целей при каждом sigma (4 ст. ошибки разности)": "если бы зависимость от цели шла не только через смену рисунка активаций, разность была бы отлична от нуля",
+  "N: при замороженном рисунке и цели «другая сеть» снос при sigma = 0,001 сходится с первой поправкой (4 ст. ошибки или 3 %)": "если первая поправка неверна и без изломов",
+  "N: у настоящей сети снос для цели «другая сеть» отличается от замороженной хотя бы при одном sigma (больше 4 ст. ошибок)": "если прежнее расхождение (отношения 1,230 и 0,606 во второй проверке) было шумом счёта, разности не будет",
+  "N: взвешенный сдвиг выхода настоящей сети растёт как квадрат sigma (показатель 1,5–2,5 между 0,001 и 0,01)": "будь вклад изломов старшего порядка (sigma^3 и выше), показатель был бы 3 и больше, и расхождение исчезало бы рядом с первой поправкой при малом sigma",
+  "N: взвешенный сдвиг выхода при замороженном рисунке неотличим от нуля при каждом sigma (4 ст. ошибки)": "если среднее изменение выхода полилинейной сети при независимом шуме слоёв не ноль, вывод о причине неверен"
+ },
+ "checks_failed": [
+  "N: взвешенный сдвиг выхода настоящей сети растёт как квадрат sigma (показатель 1,5–2,5 между 0,001 и 0,01)"
+ ],
+ "seconds": 173.3
+}
