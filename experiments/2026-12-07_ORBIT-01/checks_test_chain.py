@@ -188,14 +188,16 @@ def main():
         and c_m.returncode == 1 and "код 0" in st_m[0] and "код 1" in st_m[2] and not os.path.exists(os.path.join(o_m, "outcome.json")),
         "если разбор идёт по неполному входу или по части с ошибкой, вердикты были бы вынесены по части сидов")
 
-    # --- задание счёта: малый настоящий план (6 поколений, 4 пары, 2 сида), этап test
+    # --- задание счёта: малый настоящий план (6 поколений, 4 пары, 2 сида), этап test.
+    # Сиды заглушки — 9900 и 9901: вне пилотов (9000–9539) и вне теста (от 100000). До 07.12.2026, 19:00 UTC здесь стоял
+    # первый сид теста 100000 (ERRORS № 367): заглушка считала 29 прогонов этого сида по 6 поколений.
     rb = make_root(os.path.join(work, "rootB"))
     db = os.path.join(rb, REL)
     sys.path.insert(0, db)
     import make_config
     sys.path.pop(0)
     cfg = make_config.build_config(chosen_stub({"pairs": 4, "episodes": 1, "generations": 6, "eval_every": 3, "omega": 0.1}),
-                                   "test", 100000, 2, 2)
+                                   "test", 9900, 2, 2)
     json.dump(cfg, open(os.path.join(db, "config_test.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     c_pl = py(db, "make_plan.py", "config_test.json", "plan_test.json")
     shutil.copy(os.path.join(ra, REL, "params_test.json"), os.path.join(db, "params_test.json"))
