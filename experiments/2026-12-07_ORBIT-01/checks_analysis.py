@@ -417,6 +417,84 @@ def main():
             "если неразыгранные ставки входят в Брайер как ноль или опечатка в виде правила пропускается молча, итог по ставкам неверен")
         oc_note = {"base_bets": b_b, "base_brier": o_b["bets_brier"], "base_reading": rd}
 
+    # условия-близнецы: настройка заново выбрала те же σ и α, что в точке 1 (так вышло в пилоте А на 250 поколений)
+    tw_note = None
+    if an is not None:
+        import outcome_orbit as oo
+        bets_tw = json.load(open(os.path.join(HERE, "bets.json"), encoding="utf-8"))
+        ch_tw = copy.deepcopy(chosen)
+        for c in ("iso_l0.25", "iso_l4"):
+            ch_tw["chosen"][c] = {"sigma": ch_tw["chosen"]["iso_l1"]["sigma"], "alpha": ch_tw["chosen"]["iso_l1"]["alpha"]}
+        cfg_tw = make_config.build_config(ch_tw, "synth", 500000, 400, 10)
+        cfg_tw_path = os.path.join(out, "config_twins.json")
+        json.dump(cfg_tw, open(cfg_tw_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        plan_tw, runs_tw = synth_stage.make_runs(cfg_tw, shares, adapt=0.4)
+        d_tw = synth_stage.write_parts(plan_tw, runs_tw, os.path.join(out, "twins"), 4)
+
+        def analyze_tw(name, d):
+            j, m = os.path.join(out, name + ".json"), os.path.join(out, name + ".md")
+            c = call("analyze_orbit.py", "analyze", cfg_tw_path, par_path, j, m, *d)
+            return json.load(open(j, encoding="utf-8")) if c.returncode == 0 and os.path.exists(j) else None
+
+        an_tw = analyze_tw("twins", d_tw)
+        # мутант: у одного прогона близнеца сдвинута одна точка кривой — счёт «не воспроизвёлся»
+        runs_tm = copy.deepcopy(runs_tw)
+        for r in runs_tm:
+            if r["cond"] == "isoR_l4" and r["seed"] == 500007:
+                r["eval"] = list(r["eval"])
+                r["eval"][3] += 0.001
+        an_tm = analyze_tw("twins_mut", synth_stage.write_parts(plan_tw, runs_tm, os.path.join(out, "twins_mut"), 4))
+        ok25 = an_tw is not None and an_tm is not None
+        if ok25:
+            want_tw = {frozenset(("isoR_l0.25", "iso_l0.25")): (400, 400), frozenset(("isoR_l4", "iso_l4")): (400, 400)}
+            got_tw = {frozenset((t["a"], t["b"])): (t["pairs"], t["identical"]) for t in an_tw["twins"]}
+            kt = an_tw["checks"]["confirmatory"]
+            same_keys = ("n", "share_a", "share_b", "diff", "n10", "n01", "p_mcnemar_exact", "ci95", "ci_tost", "verdict")
+            o_tw = oo.evaluate(bets_tw, an_tw)
+            b_tw = {r["id"]: r["outcome"] for r in o_tw["bets"]}
+            rd_tw = o_tw["reading"]["настройка заново (K3, K4)"]
+            o_tm = oo.evaluate(bets_tw, an_tm)
+            rd_tm = o_tm["reading"]["настройка заново (K3, K4)"]
+            # вход «нет» по записи проверки: у K3 второе условие не то же, что у K1 — повтором K1 она не считается
+            a_sp = copy.deepcopy(an_tw)
+            a_sp["checks"]["confirmatory"]["K3"]["spec"]["b"] = "diag_l1"
+            o_sp = oo.evaluate(bets_tw, a_sp)
+            o_base = oo.evaluate(bets_tw, an)
+            tw_note = {"twins": an_tw["twins"], "mutant_twins": an_tm["twins"], "repeats": o_tw["repeats"],
+                       "reading": rd_tw, "reading_mutant": rd_tm, "bets_C1_C2_C4_C5": [b_tw[x] for x in ("С1", "С2", "С4", "С5")]}
+            ok25 = (an["twins"] == [] and o_base["repeats"]["K3"]["repeats"] is None and o_base["repeats"]["K4"]["repeats"] is None
+                    and got_tw == want_tw
+                    and all(kt["K3"][x] == kt["K1"][x] for x in same_keys) and all(kt["K4"][x] == kt["K2"][x] for x in same_keys)
+                    and o_tw["repeats"]["K3"]["repeats"] == "K1" and o_tw["repeats"]["K4"]["repeats"] == "K2"
+                    and all(v.startswith("настройка заново выбрала те же σ и α") for v in rd_tw.values())
+                    and b_tw["С4"] == b_tw["С1"] == 1 and b_tw["С5"] == b_tw["С2"] == 0
+                    and [t["identical"] for t in an_tm["twins"] if "isoR_l4" in (t["a"], t["b"])] == [399]
+                    and o_tm["repeats"]["K3"]["repeats"] is None and o_tm["repeats"]["K3"]["twin_declared"] is True
+                    and rd_tm["λ = 4"].startswith("условия записаны как близнецы, но бит в бит совпали 399 пар из 400")
+                    and rd_tm["λ = 1/4"].startswith("настройка заново выбрала те же σ и α")
+                    and o_sp["repeats"]["K3"]["repeats"] is None and o_sp["repeats"]["K3"]["twin_declared"] is False
+                    and not o_sp["reading"]["настройка заново (K3, K4)"]["λ = 4"].startswith("настройка заново выбрала"))
+        chk("А25: условия-близнецы. Если настройка заново выбрала те же σ и α, что в точке 1, разбор называет пары isoR и iso "
+            "близнецами (400 пар из 400 бит в бит), K3 и K4 совпадают с K1 и K2 во всех числах, чтение говорит «повторяет по "
+            "построению», ставки С4 и С5 повторяют С1 и С2. Вход «нет»: при разных настройках близнецов нет; при сдвиге одной "
+            "точки кривой у одного прогона — 399 из 400, чтение откладывается; при другом втором условии пары повтора нет",
+            ok25,
+            "если близнецы не распознаны, отчёт прочёл бы совпадение K3 с K1 как отдельный ответ о настройке заново; если "
+            "распознаются лишние, настоящая проверка настройки заново была бы снята")
+        if not no_scipy and an_tw is not None:
+            jt = os.path.join(out, "twins.json")
+            c_rt = call("recheck_orbit.py", cfg_tw_path, par_path, jt, *d_tw)
+            br_tw = copy.deepcopy(an_tw)
+            br_tw["twins"] = br_tw["twins"][:1]
+            bt = os.path.join(out, "twins_broken.json")
+            json.dump(br_tw, open(bt, "w", encoding="utf-8"), ensure_ascii=False)
+            c_rtb = call("recheck_orbit.py", cfg_tw_path, par_path, bt, *d_tw)
+            c_rb0 = call("recheck_orbit.py", cfg_path, par_path, os.path.join(out, "base.json"), *dirs)
+            chk("А26: пересчёт вторым способом находит тех же близнецов по конфигурации (без плана): согласен с разбором, когда "
+                "близнецы есть и когда их нет; пропавшую из разбора пару близнецов ловит (код 1)",
+                c_rt.returncode == 0 and c_rb0.returncode == 0 and c_rtb.returncode == 1,
+                "если вторая реализация определяет одинаковую запись прогона иначе (не те поля), списки близнецов разойдутся")
+
     # пересчёт вторым способом
     if no_scipy:
         rc_note = "scipy нет: пересчёт вторым способом в сессии не проводился"
@@ -444,7 +522,7 @@ def main():
 
     res = {"script": "experiments/2026-12-07_ORBIT-01/checks_analysis.py", "python": sys.version.split()[0],
            "threshold": thr.get("T"), "valley": [round(lo, 3), round(hi, 3)], "recheck": rc_note,
-           "K_verdicts": {x: k[x]["verdict"] for x in k} if k else None, "power_edge": pw_note, "outcome": oc_note,
+           "K_verdicts": {x: k[x]["verdict"] for x in k} if k else None, "power_edge": pw_note, "outcome": oc_note, "twins": tw_note,
            "checks": checks, "checks_can_fail_by": {x: fail_modes[x] for x in checks},
            "checks_failed": [x for x, v in checks.items() if not v], "seconds": round(time.time() - t0, 1)}
     with open(os.path.join(out, "checks_analysis.json"), "w", encoding="utf-8") as f:

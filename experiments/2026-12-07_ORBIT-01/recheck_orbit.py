@@ -5,7 +5,7 @@
 Запуск: python3 recheck_orbit.py <config.json> <params.json> <разбор analyze_orbit .json> <папка части> [...]
 Сверяет ключ за ключом с выводом analyze_orbit.py: число пар, доли, несогласные пары, p (scipy.stats.binomtest),
 интервалы Agresti–Min (своя запись формулы), взаимодействие (среднее, ошибка, p через scipy.stats.norm), вердикты,
-тождества, доли решённых по условиям. Код выхода 1 при любом расхождении больше 1e-9 или несовпадении вердикта.
+тождества, доли решённых по условиям, условия-близнецы (по конфигурации, без плана). Код выхода 1 при любом расхождении больше 1e-9 или несовпадении вердикта.
 """
 import glob
 import json
@@ -134,6 +134,25 @@ def main():
         compared += 2
         if len(mine) != t["n"] or sum(mine) != t["solved"]:
             bad.append("условие %s: пересчёт %d из %d, разбор %d из %d" % (c["cond"], sum(mine), len(mine), t["solved"], t["n"]))
+    # условия-близнецы: одна запись прогона у двух условий — по самой конфигурации, не через план
+    def sig(c):
+        extra = c.get("extra", {})
+        return (c["arm"], c["act"], c["transform"], float(c.get("lam", 1.0)), tuple(sorted(extra.items())),
+                float(c["hp"][0]["sigma"]), float(c["hp"][0]["alpha"]))
+
+    single = [c for c in cfg["conditions"] if "grid" not in c and len(c.get("hp", [])) == 1]
+    mine_tw = {}
+    for i, a in enumerate(single):
+        for b in single[i + 1:]:
+            if sig(a) == sig(b):
+                seeds = sorted({k[1] for k in runs if k[0] == a["cond"]} & {k[1] for k in runs if k[0] == b["cond"]})
+                same = sum(1 for s in seeds if runs[(a["cond"], s)]["theta_sha"] == runs[(b["cond"], s)]["theta_sha"]
+                           and runs[(a["cond"], s)]["eval"] == runs[(b["cond"], s)]["eval"])
+                mine_tw[tuple(sorted((a["cond"], b["cond"])))] = [len(seeds), same]
+    theirs_tw = {tuple(sorted((t["a"], t["b"]))): [t["pairs"], t["identical"]] for t in ref.get("twins", [])}
+    compared += 1 + len(mine_tw)
+    if mine_tw != theirs_tw:
+        bad.append("близнецы: пересчёт %s, разбор %s" % (sorted(mine_tw.items()), sorted(theirs_tw.items())))
     out = {"script": "experiments/2026-12-07_ORBIT-01/recheck_orbit.py", "compared": compared, "mismatches": bad}
     print(json.dumps(out, ensure_ascii=False, indent=1))
     return 1 if bad else 0

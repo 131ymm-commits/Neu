@@ -6,7 +6,9 @@
 
 Читает готовый разбор и ничего в нём не пересчитывает:
   1) контроли V1–V3 и V5 (сбой любого — вердикты K1–K8 не выносятся) и V4;
-  2) ярлыки K1–K8 и чтение исхода по §6;
+  2) ярлыки K1–K8 и чтение исхода по §6; если условие настройки заново — близнец условия с настройками из точки 1
+     (настройка заново выбрала те же σ и α; ключ twins разбора), K3 или K4 повторяет K1 или K2 по построению,
+     и чтение говорит это вместо слов «уровень возвращён» или «не возвращён»;
   3) исходы ставок §7: 1 — сбылась, 0 — нет, null — не разыгрывается (с причиной).
 Правила ставок записаны в bets.json словами и видом правила; виды правил — в функции bet_outcome.
 """
@@ -69,8 +71,26 @@ def point_reading(lab):
     return lab["label"]
 
 
-def reading_of(labels, gates):
+def repeats_of(res):
+    """Какая проверка настройки заново повторяет проверку переноса настроек по построению.
+    K3 повторяет K1 (K4 — K2), если второе условие пары у них одно и то же, а первые условия — близнецы
+    (одна запись прогона, ключ twins разбора) и на всех общих сидах совпали бит в бит. Возвращает
+    {имя: {"repeats": имя или None, "twin_declared": да/нет, "pairs": …, "identical": …}}."""
+    tw = {frozenset((t["a"], t["b"])): t for t in res.get("twins", [])}
+    conf = res["checks"]["confirmatory"]
+    out = {}
+    for ret, base in (("K3", "K1"), ("K4", "K2")):
+        sr, sb = conf[ret]["spec"], conf[base]["spec"]
+        t = tw.get(frozenset((sr["a"], sb["a"]))) if sr["b"] == sb["b"] else None
+        full = t is not None and t["pairs"] > 0 and t["identical"] == t["pairs"]
+        out[ret] = {"repeats": base if full else None, "twin_declared": t is not None,
+                    "pairs": None if t is None else t["pairs"], "identical": None if t is None else t["identical"]}
+    return out
+
+
+def reading_of(labels, gates, repeats=None):
     """Чтение исхода по §6. Каждая строка — категория из закрытого списка плюс точки, к которым она относится."""
+    repeats = repeats or {}
     if not gates["chain_ok"]:
         return {"status": "сбой цепочки: вердикты K1–K8 не выносятся, сначала ищется причина",
                 "failed_controls": [k for k in ("V1", "V2", "V3", "V5") if not gates[k]["ok"]]}
@@ -97,7 +117,15 @@ def reading_of(labels, gates):
     ret = {}
     for name, pt in (("K3", "λ = 4"), ("K4", "λ = 1/4")):
         l = labels[name]
-        if l["label"] == EQUIV:
+        rp = repeats.get(name) or {}
+        if rp.get("repeats"):
+            ret[pt] = ("настройка заново выбрала те же σ и α, что в точке 1: %s повторяет %s по построению (%d пар из %d "
+                       "совпали бит в бит); отдельного ответа о настройке заново нет; ярлык тот же: %s"
+                       % (name, rp["repeats"], rp["identical"], rp["pairs"], point_reading(l)))
+        elif rp.get("twin_declared"):
+            ret[pt] = ("условия записаны как близнецы, но бит в бит совпали %d пар из %d: счёт не воспроизвёлся, "
+                       "чтение %s откладывается до выяснения причины" % (rp["identical"], rp["pairs"], name))
+        elif l["label"] == EQUIV:
             ret[pt] = "после настройки заново уровень тот же (эквивалентно)"
         elif l["label"] == DIFFERS and l["diff"] < 0:
             ret[pt] = "общими σ и α уровень не возвращается (в пределах той же сетки и правила настройки)"
@@ -190,7 +218,8 @@ def bet_outcome(rule, res, gates, labels):
 def evaluate(bets, res):
     gates = gates_of(res)
     labels = labels_of(res, gates["chain_ok"])
-    reading = reading_of(labels, gates)
+    repeats = repeats_of(res)
+    reading = reading_of(labels, gates, repeats)
     rows = []
     for b in bets["bets"]:
         o, why = bet_outcome(b["rule"], res, gates, labels)
@@ -199,7 +228,7 @@ def evaluate(bets, res):
     brier = None if not played else round(sum((r["p"] - r["outcome"]) ** 2 for r in played) / len(played), 6)
     return {"script": "experiments/2026-12-07_ORBIT-01/outcome_orbit.py", "stage": res["stage"],
             "T": res["params"]["T"], "alpha_per_confirmatory": res["alpha_per_confirmatory"],
-            "gates": gates, "labels": labels, "reading": reading, "bets": rows,
+            "gates": gates, "labels": labels, "repeats": repeats, "reading": reading, "bets": rows,
             "bets_played": len(played), "bets_brier": brier}
 
 

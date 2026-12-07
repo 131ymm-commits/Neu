@@ -43,6 +43,16 @@ def make_runs(cfg, shares, adapt=0.4):
         if c["arm"] == "diag":
             r["sig_ratio"] = [round(adapt * 2 * math.log(c["lam"]) * g / 1000.0 + 0.02 * rnd.gauss(0, 1) * (g > 0), 5) for g in G_LIST]
         recs[(cond, seed)] = r
+    # близнецы: одинаковая запись прогона на одном сиде — один и тот же счёт (как в настоящем прогоне); копия — с первого
+    first = {}
+    for it in plan["runs"]:
+        key = (json.dumps(it["cfg"], ensure_ascii=False, sort_keys=True), it["seed"])
+        if key in first and not it["cond"].endswith("_id"):
+            b = recs[first[key]]
+            for f in ("eval", "train", "rho", "theta_sha", "sig_ratio"):
+                if f in b:
+                    recs[(it["cond"], it["seed"])][f] = b[f]
+        first.setdefault(key, (it["cond"], it["seed"]))
     for (cond, seed), r in recs.items():
         if cond.endswith("_id"):
             arm = cond.split("_")[0]

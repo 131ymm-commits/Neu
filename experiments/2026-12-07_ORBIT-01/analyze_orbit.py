@@ -165,6 +165,26 @@ def common_seeds(table, conds):
     return sorted(seeds)
 
 
+def twins_of(plan, table):
+    """Условия-близнецы: запись прогона (правило, активация, преобразование, λ, σ, α, бюджет) у двух условий одна и та же,
+    и на одном сиде это один и тот же счёт. Список строится по плану, без данных; по данным считается, на скольких общих
+    сидах итоговые веса и кривая правды равны бит в бит. Близнецы появляются, когда настройка заново (isoR) выбрала те же
+    σ и α, что в точке 1: тогда сравнение с настройкой заново повторяет сравнение с переносом настроек по построению."""
+    sig = {}
+    for it in plan["runs"]:
+        sig.setdefault(it["cond"], set()).add(json.dumps(it["cfg"], ensure_ascii=False, sort_keys=True))
+    conds = sorted(c for c, s in sig.items() if len(s) == 1 and c in table)
+    out = []
+    for i, a in enumerate(conds):
+        for b in conds[i + 1:]:
+            if sig[a] == sig[b]:
+                seeds = common_seeds(table, [a, b])
+                same = sum(1 for s in seeds if table[a][s]["theta_sha"] == table[b][s]["theta_sha"]
+                           and table[a][s]["eval"] == table[b][s]["eval"])
+                out.append({"a": a, "b": b, "pairs": len(seeds), "identical": same})
+    return out
+
+
 def cond_summary(rs, thr):
     """rs — прогоны условия по сидам."""
     seeds = sorted(rs)
@@ -309,7 +329,7 @@ def fmt_ci(ci):
     return "%+.3f…%+.3f" % (ci[0], ci[1])
 
 
-def write_md(path, title, info, params, conds, checks, alpha_c):
+def write_md(path, title, info, params, conds, checks, alpha_c, twins=()):
     md = ["# " + title, "", "Сгенерировано `analyze_orbit.py`; руками не правится.",
           "Прогонов %d из %d по плану; файлов частей %d. Порог «решено» T = %g; наименьший интересный эффект ±%g."
           % (info["runs"], info["runs_planned"], info["files"], params["T"], params["margin"]), "",
@@ -358,6 +378,13 @@ def write_md(path, title, info, params, conds, checks, alpha_c):
                "| проверка | пар | совпало | итог |", "|---|---|---|---|"]
         for k, r in checks["distinct"].items():
             md.append("| %s | %d | %d | %s |" % (k, r["pairs"], r["identical"], "да" if r["ok"] else "НЕТ"))
+        md.append("")
+    if twins:
+        md += ["## Условия-близнецы (одна и та же запись прогона: на одном сиде это один счёт)", "",
+               "Сравнения, которые отличаются только заменой условия на его близнеца, совпадают по построению.", "",
+               "| условия | пар | совпало бит в бит |", "|---|---|---|"]
+        for t in twins:
+            md.append("| %s и %s | %d | %d |" % (t["a"], t["b"], t["pairs"], t["identical"]))
         md.append("")
     if checks["adapt"]:
         md += ["## Подстройка покоординатной σ (показатель: 0 — нет, 1 — полная)", "",
@@ -427,11 +454,12 @@ def main():
     params = json.load(open(params_path, encoding="utf-8"))
     conds = {c["cond"]: cond_summary(table[c["cond"]], params["T"]) for c in cfg["conditions"]}
     checks, alpha_c = run_checks(table, params)
+    twins = twins_of(plan, table)
     res = {"script": "experiments/2026-12-07_ORBIT-01/analyze_orbit.py analyze", "stage": cfg["stage"], "input": info,
-           "params": params, "alpha_per_confirmatory": alpha_c, "conditions": conds, "checks": checks}
+           "params": params, "alpha_per_confirmatory": alpha_c, "conditions": conds, "checks": checks, "twins": twins}
     with open(out_json, "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=1, sort_keys=True)
-    write_md(out_md, "ORBIT-01, %s: разбор" % cfg["stage"], info, params, conds, checks, alpha_c)
+    write_md(out_md, "ORBIT-01, %s: разбор" % cfg["stage"], info, params, conds, checks, alpha_c, twins)
     print("разбор: условий %d, прогонов %d -> %s, %s" % (len(conds), info["runs"], out_json, out_md))
     bad = [k for g in ("identity", "distinct") for k, r in checks[g].items() if not r["ok"]]
     if bad:
