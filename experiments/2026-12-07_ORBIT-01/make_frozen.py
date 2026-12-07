@@ -16,6 +16,7 @@ D = "experiments/2026-12-07_ORBIT-01/"
 FILES = [D + f for f in (
     "orbit_core.py", "run_orbit.py", "make_plan.py", "make_config.py",          # счёт
     "analyze_orbit.py", "pilot_summary.py", "recheck_orbit.py", "sens_params.py", "outcome_orbit.py",  # разбор (analyze_orbit читает части функциями pilot_summary)
+    "parts_check.py", "sens_seed.py",                                          # сверка хешей частей; чувствительность к одному сиду
     "config_test.json", "plan_test.json", "params_test.json", "bets.json",     # решения, принятые до теста
     "jobs/run_part.sh", "jobs/test_part.sh", "jobs/test_an.sh",                # задания
     "make_frozen.py")] + [".github/workflows/neu-par.yml", "tools/raw_status.py"]

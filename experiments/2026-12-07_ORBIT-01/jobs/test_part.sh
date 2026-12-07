@@ -8,6 +8,8 @@ PART="$1"; K="$2"
 OUT="$(realpath "$3")"
 D=experiments/2026-12-07_ORBIT-01
 python3 "$D/make_frozen.py" "$D/frozen.json" --check > "$OUT/frozen_check.txt" 2>&1 && c=0 || c=$?
+# сумма самого списка регистрации: отчёт сверяет её с коммитом регистрации (список сверяет файлы, но не себя)
+sha256sum "$D/frozen.json" >> "$OUT/frozen_check.txt" 2>&1 || true
 cat "$OUT/frozen_check.txt"
 echo "сверка замороженных файлов: код $c" | tee -a "$OUT/steps.txt"
 if [ "$c" != 0 ]; then

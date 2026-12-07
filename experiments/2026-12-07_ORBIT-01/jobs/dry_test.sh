@@ -4,7 +4,10 @@
 #    и ставок (outcome_orbit.py, проверки А20–А24), условия-близнецы (А25, А26) и пересчёт вторым способом (numpy, scipy);
 # 2) checks_test_chain.py — задания jobs/test_part.sh и jobs/test_an.sh на заглушках во временной копии репозитория:
 #    сверка замороженных файлов, порядок шагов, коды выхода, остановка после ошибки, повтор байт в байт.
-# Проверяется код и обвязка, а не опыт: числа выдуманы или получены на счёте в шесть поколений.
+# 3) сверка с архивом: сегодняшний разбор на частях пилота Б (250 поколений, сиды 9500–9539, вне теста) обязан дать те же
+#    threshold.json, pilotB.json и pilotB.md байт в байт, что записаны заданием orbit01_pilotB_g250_an (тем разбором считалась
+#    мощность); пересчёт вторым способом на тех же настоящих частях обязан сойтись с разбором (код 0).
+# Проверяется код и обвязка, а не опыт: числа выдуманы или получены на счёте в шесть поколений; шаг 3 новых чисел не даёт.
 # У каждой проверки в json записано, чем она может провалиться. Отслеживаемых файлов задание не меняет.
 set -euo pipefail
 OUT="$(realpath "$1")"
@@ -30,6 +33,39 @@ python3 "$D/checks_test_chain.py" "$TMP/chain" > "$OUT/checks_test_chain.log" 2>
 echo "checks_test_chain.py: код $c, $(( $(date +%s) - T0 )) с" | tee -a "$OUT/steps.txt"
 [ "$c" = 0 ] || fail=1
 cat "$OUT/checks_test_chain.log"
+# сверка с архивом пилота Б: тот же вход, те же команды, что в jobs/pilotB_an.sh
+ARC=gha_out/orbit01_pilotB_g250_an
+ROOT="$(pwd)"
+PDIRS=( "$ROOT"/gha_out/orbit01_pilotB_g250_p*/ )
+mkdir -p "$TMP/arc"
+T0=$(date +%s)
+(
+  c=0
+  ( cd "$D" && python3 analyze_orbit.py threshold config_pilotB_g250.json "$TMP/arc/threshold.json" "${PDIRS[@]}" ) || c=1
+  ( cd "$D" && python3 analyze_orbit.py analyze config_pilotB_g250.json "$ROOT/$ARC/params_pilotB.json" "$TMP/arc/pilotB.json" "$TMP/arc/pilotB.md" "${PDIRS[@]}" ) || c=1
+  for f in threshold.json pilotB.json pilotB.md; do
+    if cmp -s "$TMP/arc/$f" "$ARC/$f"; then echo "$f: байт в байт равен архиву"; else echo "$f: НЕ равен архиву"; c=1; fi
+  done
+  sha256sum "$TMP/arc/threshold.json" "$TMP/arc/pilotB.json" "$TMP/arc/pilotB.md" "$ARC/threshold.json" "$ARC/pilotB.json" "$ARC/pilotB.md" || true
+  ( cd "$D" && python3 recheck_orbit.py config_pilotB_g250.json "$ROOT/$ARC/params_pilotB.json" "$TMP/arc/pilotB.json" "${PDIRS[@]}" ) > "$OUT/recheck_pilotB.json" && rc=0 || rc=$?
+  echo "пересчёт вторым способом на частях пилота Б: код $rc"
+  [ "$rc" = 0 ] || c=1
+  # вход «нет»: тот же пересчёт против разбора с порогом, сдвинутым на 50, обязан разойтись
+  ( cd "$D" && python3 sens_params.py "$ROOT/$ARC/params_pilotB.json" 50 "$TMP/arc/params_shift.json" \
+      && python3 analyze_orbit.py analyze config_pilotB_g250.json "$TMP/arc/params_shift.json" "$TMP/arc/shift.json" "$TMP/arc/shift.md" "${PDIRS[@]}" ) || c=1
+  ( cd "$D" && python3 recheck_orbit.py config_pilotB_g250.json "$ROOT/$ARC/params_pilotB.json" "$TMP/arc/shift.json" "${PDIRS[@]}" ) > "$TMP/arc/recheck_shift.json" && rs=0 || rs=$?
+  echo "пересчёт против разбора со сдвинутым порогом: код $rs (ожидается 1)"
+  [ "$rs" = 1 ] || c=1
+  python3 -c "
+import json, sys
+a = json.load(open(sys.argv[1], encoding='utf-8')); b = json.load(open(sys.argv[2], encoding='utf-8'))
+print('пересчёт на архиве: сверено ключей', a['compared'], 'расхождений', len(a['mismatches']))
+print('пересчёт против сдвинутого порога: расхождений', len(b['mismatches']))" "$OUT/recheck_pilotB.json" "$TMP/arc/recheck_shift.json" || c=1
+  exit "$c"
+) > "$OUT/archive_check.log" 2>&1 && c=0 || c=$?
+echo "сверка с архивом пилота Б: код $c, $(( $(date +%s) - T0 )) с" | tee -a "$OUT/steps.txt"
+[ "$c" = 0 ] || fail=1
+cat "$OUT/archive_check.log"
 # в вывод идут итоги проверок; искусственные части и разборы заглушек не сохраняются
 cp "$TMP/an/checks_analysis.json" "$OUT/" 2>/dev/null || true
 cp "$TMP/chain/checks_test_chain.json" "$OUT/" 2>/dev/null || true

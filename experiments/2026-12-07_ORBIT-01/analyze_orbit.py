@@ -204,7 +204,9 @@ def cond_summary(rs, thr):
            "drift_median": None if not drift else round(median(drift), 6),
            "drift_sign_test": sign_test(drift)}
     g = rs[seeds[0]]["g"]
-    full = [rs[s] for s in seeds if rs[s]["diverged_at"] is None and rs[s]["g"] == g]
+    # в кривые идут прогоны без расходимости с полной записью, где правда — число на каждом записанном поколении
+    # (итог «не число» без расходимости возможен при переполнении прямого прохода: такой прогон — «не решено», final_of)
+    full = [rs[s] for s in seeds if rs[s]["diverged_at"] is None and rs[s]["g"] == g and None not in rs[s]["eval"]]
     if full:
         out["curve_g"] = g
         out["curve_solved_share"] = [round(sum(1 for r in full if r["eval"][j] >= thr) / len(seeds), 4) for j in range(len(g))]

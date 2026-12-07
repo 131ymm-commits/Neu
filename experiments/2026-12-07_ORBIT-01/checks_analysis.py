@@ -174,6 +174,32 @@ def main():
         and an_o["conditions"]["iso_l4"]["diverged"] == 1 and an_o["conditions"]["iso_l4"]["solved"] == an["conditions"]["iso_l4"]["solved"],
         "если мера — среднее, а не доля решённых, один выброс решил бы вердикт; если расходимость роняет разбор, он не допишется")
 
+    # итог «не число» без расходимости (переполнение прямого прохода при конечных весах): прогон — «не решено», разбор не падает
+    runs_n = copy.deepcopy(runs)
+    hit_n = {}
+    for r in runs_n:
+        if r["cond"] == "iso_l1" and r["eval"][-1] > -500 and "final" not in hit_n:
+            r["eval"] = list(r["eval"])
+            r["eval"][-1] = None
+            hit_n["final"] = r["seed"]
+        elif r["cond"] == "iso_l4" and r["eval"][-1] > -500 and "middle" not in hit_n:
+            r["eval"] = list(r["eval"])
+            r["eval"][3] = None
+            hit_n["middle"] = r["seed"]
+    d_n = synth_stage.write_parts(plan, runs_n, os.path.join(out, "mut_nonnumber"), 4)
+    c_n, an_n = analyze("nonnumber", d_n)
+    cn = an_n["conditions"] if an_n else {}
+    chk("А27: прогон без расходимости с итогом «не число» разбор не роняет и считается нерешённым (решённых у iso_l1 на один "
+        "меньше, без числового итога — один); прогон с «не число» в середине кривой и числовым итогом остаётся решённым; "
+        "кривые по поколениям у обоих условий записаны",
+        an is not None and an_n is not None and c_n.returncode == 0 and "Traceback" not in c_n.stderr and len(hit_n) == 2
+        and cn["iso_l1"]["solved"] == an["conditions"]["iso_l1"]["solved"] - 1 and cn["iso_l1"]["diverged"] == 1
+        and cn["iso_l4"]["solved"] == an["conditions"]["iso_l4"]["solved"] and cn["iso_l4"]["diverged"] == 0
+        and len(cn["iso_l1"].get("curve_solved_share", [])) == len(synth_stage.G_LIST)
+        and len(cn["iso_l4"].get("curve_solved_share", [])) == len(synth_stage.G_LIST),
+        "если строка сводки сравнивает «не число» с порогом (так было до правки после независимой проверки кода), разбор "
+        "падает и вердикты не выносятся; если такой прогон выпадает из пары, число пар у K1 стало бы меньше")
+
     # одногорбая мера: порога нет
     plan_u, runs_u = synth_stage.make_runs(cfg, {"*": 0.999999})
     d_u = synth_stage.write_parts(plan_u, runs_u, os.path.join(out, "unimodal"), 2)
@@ -519,6 +545,53 @@ def main():
         chk("А18: пересчёт вторым способом согласен с разбором и там, где часть пар тождества расходилась (3 и 6 пар из 10)",
             c_r3.returncode == 0 and c_r6.returncode == 0,
             "если вторая реализация исключает пары по другому правилу, ключи сверки тождеств разойдутся")
+
+        # пересчёт покрывает контроль V5, сдвиг ρ (вход ставки С12), показатель подстройки σ (вход С13) и параметры разбора
+        def recheck_mut(name, fn):
+            m = copy.deepcopy(an)
+            fn(m)
+            pm = os.path.join(out, "recheck_" + name + ".json")
+            json.dump(m, open(pm, "w", encoding="utf-8"), ensure_ascii=False)
+            return call("recheck_orbit.py", cfg_path, par_path, pm, *dirs).returncode
+
+        dn = sorted(an["checks"]["distinct"])[0]
+        an_name = sorted(an["checks"]["adapt"])[0]
+        muts = {
+            "V5: число равных кривых": lambda m: m["checks"]["distinct"][dn].update(identical=1),
+            "V5: итог сверки": lambda m: m["checks"]["distinct"][dn].update(ok=False),
+            "V5: сверка пропала из разбора": lambda m: m["checks"]["distinct"].pop(dn),
+            "сдвиг ρ: медиана": lambda m: m["conditions"]["iso_l4"].update(drift_median=m["conditions"]["iso_l4"]["drift_median"] + 0.01),
+            "сдвиг ρ: знак медианы": lambda m: m["conditions"]["iso_l4"].update(drift_median=-m["conditions"]["iso_l4"]["drift_median"]),
+            "сдвиг ρ: число положительных": lambda m: m["conditions"]["iso_l0.25"]["drift_sign_test"].update(
+                pos=m["conditions"]["iso_l0.25"]["drift_sign_test"]["pos"] - 1),
+            "сдвиг ρ: p знакового теста": lambda m: m["conditions"]["iso_l4"]["drift_sign_test"].update(p=1e-6),
+            "подстройка σ: медиана показателя": lambda m: m["checks"]["adapt"][an_name].update(
+                index_median=m["checks"]["adapt"][an_name]["index_median"] + 0.01),
+            "подстройка σ: число пар": lambda m: m["checks"]["adapt"][an_name].update(n=m["checks"]["adapt"][an_name]["n"] - 1),
+            "подстройка σ: доля между 0 и 1": lambda m: m["checks"]["adapt"][an_name].update(
+                share_between_0_and_1=m["checks"]["adapt"][an_name]["share_between_0_and_1"] - 0.01),
+            "подстройка σ: запись пропала": lambda m: m["checks"]["adapt"].pop(an_name),
+            "параметры: порог T": lambda m: m["params"].update(T=m["params"]["T"] + 10),
+            "параметры: граница интересного": lambda m: m["params"].update(margin=0.1),
+        }
+        mut_codes = {name: recheck_mut("m%02d" % i, fn) for i, (name, fn) in enumerate(muts.items())}
+        # вход «да»: разборы с несработавшим V5 и с итогом «не число» пересчёт подтверждает как есть
+        c_rt5 = call("recheck_orbit.py", cfg_path, par_path, os.path.join(out, "mut_twin.json"), *d_t)
+        c_rnn = call("recheck_orbit.py", cfg_path, par_path, os.path.join(out, "nonnumber.json"), *d_n)
+        # разбор кривых-близнецов против основного вывода: число равных кривых не то — код 1
+        c_rx = call("recheck_orbit.py", cfg_path, par_path, os.path.join(out, "mut_twin.json"), *dirs)
+        if isinstance(rc_note, dict):
+            rc_note["new_keys_mutants"] = mut_codes
+            rc_note["agree_on_failed_V5"] = c_rt5.returncode
+            rc_note["agree_on_nonnumber_final"] = c_rnn.returncode
+        chk("А28: пересчёт вторым способом ловит мутант каждого нового ключа (код 1 на каждом из %d: контроль V5 — число равных "
+            "кривых, итог, пропавшая сверка; сдвиг ρ — медиана, её знак, число положительных, p знакового теста; подстройка σ — "
+            "медиана, число пар, доля между 0 и 1, пропавшая запись; параметры разбора — порог и граница интересного) и "
+            "согласен с разбором на входах «да»: при несработавшем V5 и при итоге «не число» без расходимости (код 0)" % len(muts),
+            all(v == 1 for v in mut_codes.values()) and len(mut_codes) == len(muts)
+            and c_rt5.returncode == 0 and c_rnn.returncode == 0 and c_rx.returncode == 1,
+            "если ключ не сверяется (так было с V5 и входами ставок С12 и С13 до правки после независимой проверки кода), "
+            "ошибка в нём дошла бы до исхода без второго способа; если пересчёт отвечает «нет» на любом входе, он ничего не меряет")
 
     res = {"script": "experiments/2026-12-07_ORBIT-01/checks_analysis.py", "python": sys.version.split()[0],
            "threshold": thr.get("T"), "valley": [round(lo, 3), round(hi, 3)], "recheck": rc_note,

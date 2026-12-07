@@ -5,7 +5,11 @@
 Запуск: python3 recheck_orbit.py <config.json> <params.json> <разбор analyze_orbit .json> <папка части> [...]
 Сверяет ключ за ключом с выводом analyze_orbit.py: число пар, доли, несогласные пары, p (scipy.stats.binomtest),
 интервалы Agresti–Min (своя запись формулы), взаимодействие (среднее, ошибка, p через scipy.stats.norm), вердикты,
-тождества, доли решённых по условиям, условия-близнецы (по конфигурации, без плана). Код выхода 1 при любом расхождении больше 1e-9 или несовпадении вердикта.
+тождества (V1), контроль «условия разные» (V5), доли решённых по условиям, сдвиг ρ и знаковый тест (вход ставки С12),
+показатель подстройки σ (вход ставки С13), условия-близнецы (по конфигурации, без плана); параметры в разборе обязаны
+совпасть с файлом параметров. Код выхода 1 при любом расхождении больше допуска или несовпадении вердикта.
+Не пересчитываются (описание): интервалы Уилсона, первое поколение с правдой не ниже порога, кривые по поколениям,
+квартили показателя подстройки.
 """
 import glob
 import json
@@ -91,14 +95,18 @@ def main():
     thr, margin = params["T"], params["margin"]
     alpha_c = params["alpha_family"] / len(params["confirmatory"])
     bad, compared = [], 0
+    # параметры, с которыми шёл разбор, — те же, что у пересчёта (иначе сверка шла бы с другим порогом или уровнем)
+    compared += 1
+    if ref.get("params") != params:
+        bad.append("параметры разбора не равны файлу параметров пересчёта")
 
     def cmp(group, name, mine, keys, tol_round=5e-7):
         nonlocal compared
         theirs = ref["checks"][group][name]
         for k in keys:
-            compared += 1
             if k == "verdict" and theirs["spec"].get("descriptive"):
                 continue  # у проверки без вердикта ярлык заменён; сверяются только числа
+            compared += 1
             tol = TOL if k in ("n", "n10", "n01", "p_mcnemar_exact", "p_normal", "verdict") else tol_round
             if not close(mine[k], theirs[k], tol):
                 bad.append("%s/%s/%s: пересчёт %r, разбор %r" % (group, name, k, mine[k], theirs[k]))
@@ -128,12 +136,60 @@ def main():
         if t["pairs"] != len(seeds) or t["identical"] != same or t["compared"] != len(kept) or t["ok"] != passed:
             bad.append("identity/%s: пересчёт %d из %d сверенных (пар %d, итог %s), разбор %d из %d (пар %d, итог %s)"
                        % (c["name"], same, len(kept), len(seeds), passed, t["identical"], t["compared"], t["pairs"], t["ok"]))
+    # V5, «условия разные»: ни одного сида с равными записанными кривыми правды
+    for c in params.get("distinct", []):
+        seeds = sorted({k[1] for k in runs if k[0] == c["a"]} & {k[1] for k in runs if k[0] == c["b"]})
+        same = int(sum(runs[(c["a"], s)]["eval"] == runs[(c["b"], s)]["eval"] for s in seeds))
+        passed = len(seeds) > 0 and same == 0
+        compared += 3
+        t = ref["checks"]["distinct"].get(c["name"])
+        if t is None:
+            bad.append("distinct/%s: сверки нет в разборе" % c["name"])
+        elif t["pairs"] != len(seeds) or t["identical"] != same or t["ok"] != passed:
+            bad.append("distinct/%s: пересчёт — равных кривых %d из %d (итог %s), разбор — %d из %d (итог %s)"
+                       % (c["name"], same, len(seeds), passed, t["identical"], t["pairs"], t["ok"]))
+    if set(ref["checks"]["distinct"]) != {c["name"] for c in params.get("distinct", [])}:
+        bad.append("distinct: список сверок разбора не равен списку параметров")
     for c in cfg["conditions"]:
         mine = [is_solved(r, thr) for k, r in runs.items() if k[0] == c["cond"]]
         t = ref["conditions"][c["cond"]]
         compared += 2
         if len(mine) != t["n"] or sum(mine) != t["solved"]:
             bad.append("условие %s: пересчёт %d из %d, разбор %d из %d" % (c["cond"], sum(mine), len(mine), t["solved"], t["n"]))
+        # сдвиг баланса слоёв ρ за прогон (последняя запись минус первая) у прогонов без расходимости; знаковый тест
+        dr = np.array([r["rho"][-1] - r["rho"][0] for k, r in runs.items() if k[0] == c["cond"] and r["diverged_at"] is None],
+                      dtype=float)
+        pos, neg = int(np.sum(dr > 0)), int(np.sum(dr < 0))
+        p_sign = 1.0 if pos + neg == 0 else float(binomtest(pos, pos + neg, 0.5, alternative="two-sided").pvalue)
+        st = t["drift_sign_test"]
+        compared += 4
+        if dr.size == 0:
+            if t["drift_median"] is not None:
+                bad.append("условие %s: сдвиг ρ — у пересчёта нет прогонов без расходимости, у разбора медиана %r" % (c["cond"], t["drift_median"]))
+        elif t["drift_median"] is None or abs(float(np.median(dr)) - t["drift_median"]) > 5e-7:
+            bad.append("условие %s: медиана сдвига ρ — пересчёт %r, разбор %r" % (c["cond"], float(np.median(dr)), t["drift_median"]))
+        if st["pos"] != pos or st["neg"] != neg or abs(st["p"] - p_sign) > TOL:
+            bad.append("условие %s: знаковый тест сдвига ρ — пересчёт (%d, %d, %r), разбор (%d, %d, %r)"
+                       % (c["cond"], pos, neg, p_sign, st["pos"], st["neg"], st["p"]))
+    # показатель подстройки покоординатной σ: (ln-отношение σ у условия a − у условия b) / (2 ln λ), медиана по сидам
+    for c in params.get("adapt", []):
+        seeds = sorted({k[1] for k in runs if k[0] == c["a"]} & {k[1] for k in runs if k[0] == c["b"]})
+        seeds = [s for s in seeds if runs[(c["a"], s)]["diverged_at"] is None and runs[(c["b"], s)]["diverged_at"] is None]
+        t = ref["checks"]["adapt"].get(c["name"])
+        compared += 3
+        if not seeds:
+            if t is not None:
+                bad.append("adapt/%s: у пересчёта нет пар без расходимости, у разбора запись есть" % c["name"])
+            continue
+        lam = float(runs[(c["a"], seeds[0])]["lam"])
+        idx = np.array([runs[(c["a"], s)]["sig_ratio"][-1] - runs[(c["b"], s)]["sig_ratio"][-1] for s in seeds], dtype=float)
+        idx = idx / (2.0 * np.log(lam))
+        between = float(np.mean((idx > 0) & (idx < 1)))
+        if (t is None or t["n"] != int(idx.size) or abs(float(np.median(idx)) - t["index_median"]) > 5e-7
+                or abs(between - t["share_between_0_and_1"]) > 5e-7):
+            bad.append("adapt/%s: пересчёт — n %d, медиана %r, доля между 0 и 1 %r; разбор — %r"
+                       % (c["name"], idx.size, float(np.median(idx)), between,
+                          None if t is None else (t["n"], t["index_median"], t["share_between_0_and_1"])))
     # условия-близнецы: одна запись прогона у двух условий — по самой конфигурации, не через план
     def sig(c):
         extra = c.get("extra", {})
