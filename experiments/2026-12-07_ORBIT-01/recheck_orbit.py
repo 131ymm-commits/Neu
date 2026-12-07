@@ -119,12 +119,15 @@ def main():
                 ("n", "share_a", "share_b", "diff", "n10", "n01", "p_mcnemar_exact", "ci95", "ci_tost", "verdict"))
     for c in params.get("identity", []):
         seeds = sorted({k[1] for k in runs if k[0] == c["a"]} & {k[1] for k in runs if k[0] == c["b"]})
-        same = sum(1 for s in seeds if runs[(c["a"], s)]["theta_sha"] == runs[(c["b"], s)]["theta_sha"]
+        kept = [s for s in seeds if not any(runs[(x, s)]["diverged_at"] is not None for x in (c["a"], c["b"]))]
+        same = sum(1 for s in kept if runs[(c["a"], s)]["theta_sha"] == runs[(c["b"], s)]["theta_sha"]
                    and runs[(c["a"], s)]["eval"] == runs[(c["b"], s)]["eval"])
-        compared += 2
+        passed = bool(kept) and same == len(kept) and len(kept) * 2 >= len(seeds)
+        compared += 4
         t = ref["checks"]["identity"][c["name"]]
-        if t["pairs"] != len(seeds) or t["identical"] != same:
-            bad.append("identity/%s: пересчёт %d из %d, разбор %d из %d" % (c["name"], same, len(seeds), t["identical"], t["pairs"]))
+        if t["pairs"] != len(seeds) or t["identical"] != same or t["compared"] != len(kept) or t["ok"] != passed:
+            bad.append("identity/%s: пересчёт %d из %d сверенных (пар %d, итог %s), разбор %d из %d (пар %d, итог %s)"
+                       % (c["name"], same, len(kept), len(seeds), passed, t["identical"], t["compared"], t["pairs"], t["ok"]))
     for c in cfg["conditions"]:
         mine = [is_solved(r, thr) for k, r in runs.items() if k[0] == c["cond"]]
         t = ref["conditions"][c["cond"]]

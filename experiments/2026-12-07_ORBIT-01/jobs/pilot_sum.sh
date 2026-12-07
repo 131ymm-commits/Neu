@@ -19,9 +19,11 @@ python3 -c "import platform; print('версии: python', platform.python_versi
 SUMS=()
 fail=0
 for k in $(seq 1 "$ROUND"); do
-  if [ "$k" = 1 ]; then stage=pilotA; else stage="pilotA$k"; fi
-  DIRS=( "$ROOT"/gha_out/orbit01_"$stage"_p*/ )
-  FILES=( "$ROOT"/gha_out/orbit01_"$stage"_p*/runs_part*.json )
+  # Пилот А пересчитан с исправленным ядром под именами orbit01_pilotA_v2_pNN (ERRORS № 361). Первый счёт
+  # (orbit01_pilotA_pNN, два прогона упали с ошибкой) в сводку и в выбор настроек не входит.
+  if [ "$k" = 1 ]; then stage=pilotA; tag=pilotA_v2; else stage="pilotA$k"; tag="pilotA$k"; fi
+  DIRS=( "$ROOT"/gha_out/orbit01_"$tag"_p*/ )
+  FILES=( "$ROOT"/gha_out/orbit01_"$tag"_p*/runs_part*.json )
   sha256sum "$D/config_$stage.json" "${FILES[@]}" >> "$OUT/machine.txt" || true
   ( cd "$D" && python3 pilot_summary.py "config_$stage.json" "$OUT/${stage}_summary.json" "$OUT/${stage}_summary.md" "${DIRS[@]}" ) && c=0 || c=$?
   echo "pilot_summary.py $stage: код $c" | tee -a "$OUT/steps.txt"
@@ -33,5 +35,10 @@ if [ "$fail" = 0 ]; then
   echo "choose_hp.py: код $c" | tee -a "$OUT/steps.txt"
   [ "$c" = 0 ] || fail=1
 fi
+# Описательная сверка первого счёта пилота А с повторным: изменила ли правка ядра что-нибудь, кроме прогонов
+# с переполнением. На выбор настроек не влияет; наград не печатает.
+( cd "$D" && python3 compare_cores.py "$OUT/core_compare.json" "$ROOT"/gha_out/orbit01_pilotA_p*/ -- \
+    "$ROOT"/gha_out/orbit01_pilotA_v2_p*/ ) && c=0 || c=$?
+echo "compare_cores.py: код $c (описательная сверка, на итог задания не влияет)" | tee -a "$OUT/steps.txt"
 echo "конец: $(date -u +%Y-%m-%dT%H:%M:%SZ)" | tee -a "$OUT/machine.txt"
 exit "$fail"

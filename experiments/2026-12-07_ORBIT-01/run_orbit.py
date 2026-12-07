@@ -3,7 +3,9 @@
 """ORBIT-01: исполнитель части плана.
 
 Запуск: python3 run_orbit.py <plan.json> <папка вывода> --part I/K [--workers N]
-План — список прогонов (make_plan.py). Часть I из K — прогоны с номером, дающим остаток I при делении на K.
+План — список прогонов (make_plan.py). Часть I из K — прогоны тех сидов, чей номер даёт остаток I при делении на K:
+все условия одного сида считаются на одной машине (точные тождества сравнивают пары одного сида, а побитовое
+совпадение счёта на разных процессорах не обещано).
 Вывод: <папка>/runs_part<I>of<K>.json. Поля верхнего уровня commit, error, versions, seconds читает tools/raw_status.py;
 остальное до анализа не смотрится.
 Продолжение с места: готовый файл той же части того же плана (совпал sha256 плана и ядра, error пуст) не пересчитывается.
@@ -12,6 +14,7 @@
 """
 import hashlib
 import json
+import math
 import multiprocessing as mp
 import os
 import platform
@@ -45,7 +48,13 @@ def commit_id():
 
 
 def r6(x):
-    return None if x is None or x != x else float("%.7g" % x)
+    """Семь значащих цифр; не число (нет значения, nan, бесконечность) -> None."""
+    return None if x is None or not math.isfinite(x) else float("%.7g" % x)
+
+
+def part_of(item, k):
+    """Номер части прогона: по сиду, а не по месту в плане (все условия одного сида — в одной части)."""
+    return int(item["seed"]) % k
 
 
 def one(item):
@@ -61,7 +70,7 @@ def one(item):
                "sigma": cfg["sigma"], "alpha": cfg["alpha"],
                "g": rec["g"], "eval": [r6(v) for v in rec["eval"]], "train": [r6(v) for v in rec["train"]],
                "rho": [r6(v) for v in rec["rho"]],
-               "ln_norm": [r6(0.5 * np.log(a * b)) for a, b in zip(rec["n_in"], rec["n_out"])],
+               "ln_norm": [r6(0.5 * (math.log(a) + math.log(b))) for a, b in zip(rec["n_in"], rec["n_out"])],
                "diverged_at": res["diverged_at"], "theta_sha": oc.theta_sha(canon), "seconds": res["seconds"]}
         if cfg["arm"] == "diag":
             out["sig_ratio"] = [r6(v) for v in rec["sig_ratio"]]
@@ -83,7 +92,7 @@ def main():
     plan_sha = sha_file(plan_path)
     core_sha = sha_file(os.path.join(HERE, "orbit_core.py"))
     plan = json.load(open(plan_path, encoding="utf-8"))
-    items = [it for j, it in enumerate(plan["runs"]) if j % k == i]
+    items = [it for it in plan["runs"] if part_of(it, k) == i]
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "runs_part%dof%d.json" % (i, k))
     if os.path.exists(out_path):

@@ -10,7 +10,8 @@
   5. ковариантные правила: траектория в точке lam равна преобразованной траектории в точке 1 бит в бит;
   6. мутанты: изотропное правило, diag с общей начальной sig и smg с абсолютным полом тождество нарушают;
   7. детерминизм: повтор и счёт в несколько процессов дают тот же вывод;
-  8. исполнитель: продолжение с места, пустая часть, ошибка прогона (код выхода, поле error), расходимость весов;
+  8. исполнитель: продолжение с места, пустая часть, ошибка прогона (код выхода, поле error), расходимость весов
+     (мгновенная и постепенная: веса конечны, а квадраты норм переполнены);
   9. план детерминирован.
 Код выхода 1, если не прошла хоть одна проверка. Это проверка кода на малых размерах, а не пилот: чисел о задаче не даёт.
 """
@@ -286,6 +287,74 @@ def main():
         len(boom) == 2 and all(r["diverged_at"] is not None for r in boom) and all(f["error"] is None for f in f1)
         and all(r["diverged_at"] is None for f in f1 for r in f["runs"] if r["cond"] != "boom"),
         "если расходимость даёт исключение или не записывается, часть упадёт или прогон будет засчитан как обычный")
+    # 7с. все прогоны одного сида лежат в одной части и тогда, когда у условий разное число сидов (как в пилоте Б и тесте)
+    import run_orbit as ro
+    plan_u = [{"id": "%s|%d" % (c, sd), "cond": c, "seed": sd}
+              for c, cnt in (("a", 8), ("b", 3), ("c", 8)) for sd in range(9100, 9100 + cnt)]
+    by_seed, by_row = {}, {}
+    for j, it in enumerate(plan_u):
+        by_seed.setdefault(it["seed"], set()).add(ro.part_of(it, 4))
+        by_row.setdefault(it["seed"], set()).add(j % 4)  # мутант: первая редакция делила план по номеру строки
+    real_parts = {}
+    for i in range(2):
+        for r in json.load(open(os.path.join(d1, "runs_part%dof2.json" % i), encoding="utf-8"))["runs"]:
+            real_parts.setdefault(r["seed"], set()).add(i)
+    info["parts_by_seed"] = {"stub_split_seeds": sum(1 for v in by_seed.values() if len(v) > 1),
+                             "mutant_split_seeds": sum(1 for v in by_row.values() if len(v) > 1),
+                             "real_output_split_seeds": sum(1 for v in real_parts.values() if len(v) > 1)}
+    chk("7с: все прогоны одного сида попадают в одну часть (план с разным числом сидов у условий и настоящий вывод); "
+        "разбиение по номеру строки (мутант) сиды разрывает",
+        all(len(v) == 1 for v in by_seed.values()) and any(len(v) > 1 for v in by_row.values())
+        and len(real_parts) > 1 and all(len(v) == 1 for v in real_parts.values()),
+        "если пара одного сида считается на разных машинах, точные тождества могут не сойтись из-за процессора, а не кода")
+    # 8е. веса конечны, а квадраты норм уже переполнены: так упали два прогона пилота А (mult, sigma 0,8, alpha 0,01)
+    def walk_stub(pop):
+        return np.cos(np.arange(pop.shape[0]) * 1.7)  # награды не зависят от весов: чистое мультипликативное блуждание
+
+    walk = []
+    for seed in (9000, 9001, 9002):
+        cfg_w = base_cfg(arm="mult", sigma=0.8, alpha=20.5, pairs=8, generations=3000, eval_every=1)
+        try:
+            with np.errstate(all="ignore"):
+                rw = oc.run(cfg_w, seed, fitness_stub=walk_stub)
+            walk.append({"seed": seed, "error": None, "diverged_at": rw["diverged_at"],
+                         "rho_all_finite": bool(np.all(np.isfinite(rw["rec"]["rho"]))),
+                         "max_abs_weight": float(np.max(np.abs(rw["theta"])))})
+        except Exception as exc:  # первая редакция ядра падала здесь на сиде 9001
+            walk.append({"seed": seed, "error": "%s: %s" % (type(exc).__name__, exc)})
+    info["multiplicative_walk"] = walk
+    chk("8е: мультипликативное блуждание весов (веса конечны, квадраты норм переполняются) записывается как расходимость: "
+        "исключения нет, diverged_at стоит, все записанные ρ — числа (3 сида)",
+        all(w["error"] is None and w["diverged_at"] is not None and w["rho_all_finite"] for w in walk),
+        "если расходимость ловится только по нечисловым весам, счёт баланса падает с ошибкой на конечных, но огромных "
+        "весах — как в пилоте А")
+    # 8ж. прямые входы: квадраты норм переполнены, обнулены, нормы блоков очень разные
+    th0 = oc.init_theta(np.random.default_rng(5))
+    rho0 = oc.balance(th0)[0]
+
+    def scaled(k_in, k_out):
+        p = {name: v.copy() for name, v in oc.split(th0).items()}
+        p["W1"] *= k_in
+        p["b1"] *= k_in
+        p["W2"] *= k_out
+        return oc.join(p)
+
+    th_over, th_zero, th_wide = scaled(1.0, 1e160), scaled(1e-170, 1.0), scaled(1e-100, 1e100)
+    try:
+        rho_wide = oc.balance(th_wide)[0]
+    except Exception as exc:  # первая редакция: логарифм отношения, обнулившегося при конечных нормах
+        rho_wide = "%s: %s" % (type(exc).__name__, exc)
+    info["norm_inputs"] = {"ok_plain": oc.norms_ok(th0), "ok_overflow": oc.norms_ok(th_over), "ok_zero": oc.norms_ok(th_zero),
+                           "ok_wide": oc.norms_ok(th_wide), "weights_finite": bool(np.all(np.isfinite(th_over))),
+                           "rho_wide_minus_expected": (rho_wide - (rho0 - math.log(1e100)) if isinstance(rho_wide, float)
+                                                       else rho_wide)}
+    chk("8ж: проверка норм отвечает «нет» на переполненный квадрат нормы (веса конечны) и на обнулённый, «да» — на обычные веса "
+        "и на нормы блоков, разные в 1e200 раз; баланс на таких весах считается и равен ожидаемому (1e-9)",
+        oc.norms_ok(th0) and not oc.norms_ok(th_over) and not oc.norms_ok(th_zero) and oc.norms_ok(th_wide)
+        and bool(np.all(np.isfinite(th_over))) and isinstance(rho_wide, float)
+        and abs(rho_wide - (rho0 - math.log(1e100))) < 1e-9,
+        "если баланс считается логарифмом отношения норм, на конечных нормах, разных в 1e200 раз и больше, отношение обнуляется "
+        "и счёт падает")
     m1 = os.path.getmtime(os.path.join(d1, "runs_part0of2.json"))
     again = call("run_orbit.py", p1, d1, "--part", "0/2", "--workers", "1")
     chk("8б: продолжение с места: повторный запуск готовой части её не пересчитывает (файл не тронут, код 0)",

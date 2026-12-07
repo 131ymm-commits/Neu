@@ -280,9 +280,14 @@ def run_checks(table, params):
             res[group][c["name"]] = r
     for c in params.get("identity", []):
         seeds = common_seeds(table, [c["a"], c["b"]])
-        same = sum(1 for s in seeds if table[c["a"]][s]["theta_sha"] == table[c["b"]][s]["theta_sha"]
+        # пара с расходимостью хотя бы в одном прогоне не сверяется: порог переполнения чисел под scale не сохраняется
+        # (RULES_BEFORE_DATA.md, поправка 2); сверка засчитана, если сверено не меньше половины пар и все они совпали
+        live = [s for s in seeds if table[c["a"]][s]["diverged_at"] is None and table[c["b"]][s]["diverged_at"] is None]
+        same = sum(1 for s in live if table[c["a"]][s]["theta_sha"] == table[c["b"]][s]["theta_sha"]
                    and table[c["a"]][s]["eval"] == table[c["b"]][s]["eval"])
-        res["identity"][c["name"]] = {"spec": c, "pairs": len(seeds), "identical": same, "ok": same == len(seeds) and len(seeds) > 0}
+        res["identity"][c["name"]] = {"spec": c, "pairs": len(seeds), "compared": len(live),
+                                      "diverged_pairs": len(seeds) - len(live), "identical": same,
+                                      "ok": same == len(live) and len(live) > 0 and 2 * len(live) >= len(seeds)}
     for c in params.get("distinct", []):
         seeds = common_seeds(table, [c["a"], c["b"]])
         same = sum(1 for s in seeds if table[c["a"]][s]["eval"] == table[c["b"]][s]["eval"])
@@ -341,9 +346,12 @@ def write_md(path, title, info, params, conds, checks, alpha_c):
     block("positive", "Положительный контроль чувствительности", checks["positive"])
     block("secondary", "Вторичные сравнения", checks["secondary"])
     if checks["identity"]:
-        md += ["## Точные тождества ковариантных правил", "", "| проверка | пар | совпало бит в бит | итог |", "|---|---|---|---|"]
+        md += ["## Точные тождества ковариантных правил", "",
+               "Пара, где хотя бы один прогон расходился, не сверяется; итог «да» — сверено не меньше половины пар и все совпали.", "",
+               "| проверка | пар | с расходимостью (не сверялись) | сверено | совпало бит в бит | итог |", "|---|---|---|---|---|---|"]
         for k, r in checks["identity"].items():
-            md.append("| %s | %d | %d | %s |" % (k, r["pairs"], r["identical"], "да" if r["ok"] else "НЕТ"))
+            md.append("| %s | %d | %d | %d | %d | %s |" % (k, r["pairs"], r["diverged_pairs"], r["compared"], r["identical"],
+                                                        "да" if r["ok"] else "НЕТ"))
         md.append("")
     if checks["distinct"]:
         md += ["## Условия действительно разные (совпавших кривых правды быть не должно)", "",

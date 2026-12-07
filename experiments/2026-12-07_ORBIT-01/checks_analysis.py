@@ -194,6 +194,32 @@ def main():
         an is not None and an_r is not None and json.dumps(an, sort_keys=True) == json.dumps(an_r, sort_keys=True),
         "если итог зависит от порядка чтения файлов, разбор нельзя воспроизвести")
 
+    # тождества и расходимость: пара с расходимостью не сверяется; меньше половины сверенных пар — сверка не засчитана
+    def with_diverged(count):
+        rs = copy.deepcopy(runs)
+        hit = sorted(r["seed"] for r in rs if r["cond"] == "mult_l4_id")[:count]
+        for r in rs:
+            if r["cond"] == "mult_l4_id" and r["seed"] in hit:
+                r["diverged_at"] = 400
+                for f in ("g", "eval", "train", "rho", "ln_norm"):
+                    r[f] = r[f][:9]
+        return rs
+
+    d_d3 = synth_stage.write_parts(plan, with_diverged(3), os.path.join(out, "mut_div3"), 4)
+    d_d6 = synth_stage.write_parts(plan, with_diverged(6), os.path.join(out, "mut_div6"), 4)
+    _, an_d3 = analyze("div3", d_d3)
+    _, an_d6 = analyze("div6", d_d6)
+    i3 = an_d3["checks"]["identity"]["mult λ = 4"] if an_d3 else {}
+    i6 = an_d6["checks"]["identity"]["mult λ = 4"] if an_d6 else {}
+    chk("А17: пара тождества с расходившимся прогоном не сверяется: при 3 таких парах из 10 сверка засчитана (сверено 7, совпало 7), "
+        "при 6 из 10 — не засчитана (сверено меньше половины); остальные семь сверок не затронуты",
+        bool(i3) and bool(i6) and i3["ok"] is True and i3["compared"] == 7 and i3["identical"] == 7 and i3["diverged_pairs"] == 3
+        and i6["ok"] is False and i6["compared"] == 4 and i6["diverged_pairs"] == 6
+        and sum(1 for v in an_d3["checks"]["identity"].values() if v["ok"]) == 8
+        and sum(1 for v in an_d6["checks"]["identity"].values() if v["ok"]) == 7,
+        "если расходившаяся пара сверяется, тождество падает из-за порога переполнения, а не из-за кода; если исключать без "
+        "нижней границы, сверка из одних расходившихся пар была бы «пройдена»")
+
     # пересчёт вторым способом
     if no_scipy:
         rc_note = "scipy нет: пересчёт вторым способом в сессии не проводился"
@@ -213,6 +239,11 @@ def main():
         chk("А16: пересчёт вторым способом (numpy, scipy) совпал с разбором ключ за ключом; испорченное число разбора он ловит",
             c_rc.returncode == 0 and rc["compared"] > 100 and not rc["mismatches"] and c_rb.returncode == 1,
             "если две реализации считают разное (хвост теста, поправка интервала, отбор пар), ключи разойдутся")
+        c_r3 = call("recheck_orbit.py", cfg_path, par_path, os.path.join(out, "div3.json"), *d_d3)
+        c_r6 = call("recheck_orbit.py", cfg_path, par_path, os.path.join(out, "div6.json"), *d_d6)
+        chk("А18: пересчёт вторым способом согласен с разбором и там, где часть пар тождества расходилась (3 и 6 пар из 10)",
+            c_r3.returncode == 0 and c_r6.returncode == 0,
+            "если вторая реализация исключает пары по другому правилу, ключи сверки тождеств разойдутся")
 
     res = {"script": "experiments/2026-12-07_ORBIT-01/checks_analysis.py", "python": sys.version.split()[0],
            "threshold": thr.get("T"), "valley": [round(lo, 3), round(hi, 3)], "recheck": rc_note,

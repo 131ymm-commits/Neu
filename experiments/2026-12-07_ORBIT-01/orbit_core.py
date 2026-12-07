@@ -174,12 +174,28 @@ def theta_sha(theta):
     return hashlib.sha256(np.ascontiguousarray(theta, dtype=np.float64).tobytes()).hexdigest()
 
 
-def balance(theta):
-    """rho = 1/4 ln((|W1|^2 + |b1|^2) / |W2|^2): под scale сдвигается ровно на ln lam."""
+def block_norms(theta):
+    """Квадраты норм двух блоков, между которыми действует scale: (|W1|^2 + |b1|^2, |W2|^2)."""
     p = split(theta)
-    n_in = float(np.sum(p["W1"] ** 2) + np.sum(p["b1"] ** 2))
-    n_out = float(np.sum(p["W2"] ** 2))
-    return 0.25 * math.log(n_in / n_out), n_in, n_out
+    with np.errstate(over="ignore", invalid="ignore"):
+        n_in = float(np.sum(p["W1"] ** 2) + np.sum(p["b1"] ** 2))
+        n_out = float(np.sum(p["W2"] ** 2))
+    return n_in, n_out
+
+
+def norms_ok(theta):
+    """Оба квадрата норм конечны и больше нуля. Иначе прогон считается расходившимся: веса могут быть ещё конечны,
+    а их квадраты уже переполнены или обнулены. Первая редакция ловила только нечисловые веса и на таких весах
+    падала с ошибкой в balance (пилот А, ERRORS № 361)."""
+    n_in, n_out = block_norms(theta)
+    return math.isfinite(n_in) and math.isfinite(n_out) and n_in > 0.0 and n_out > 0.0
+
+
+def balance(theta):
+    """rho = 1/4 (ln(|W1|^2 + |b1|^2) - ln |W2|^2): под scale сдвигается на ln lam.
+    Разность логарифмов, а не логарифм отношения: отношение двух конечных норм может переполниться или обнулиться."""
+    n_in, n_out = block_norms(theta)
+    return 0.25 * (math.log(n_in) - math.log(n_out)), n_in, n_out
 
 
 # --- чувствительность для SM-G-ABS
@@ -329,8 +345,11 @@ def run(cfg, seed, fitness_stub=None):
             u = (r[:n] + r[n:]) / 2.0
             grad_sig = (u[:, None] * ((delta ** 2 - sig[None, :] ** 2) / sig[None, :])).mean(0)
             new_sig = sig + np.clip(float(cfg["omega"]) * grad_sig, -DIAG_CLIP * sig, DIAG_CLIP * sig)
-        if not (np.all(np.isfinite(new_theta)) and np.all(np.isfinite(new_sig)) and np.all(new_sig > 0)):
-            diverged_at = g  # веса или sig перестали быть числом: прогон остановлен, записи — до этого поколения
+        if not (np.all(np.isfinite(new_theta)) and np.all(np.isfinite(new_sig)) and np.all(new_sig > 0)
+                and norms_ok(new_theta)):
+            # веса или sig перестали быть числом либо квадраты норм блоков переполнены или обнулены:
+            # прогон остановлен, записи — до этого поколения
+            diverged_at = g
             break
         theta, sig = new_theta, new_sig
     if diverged_at is None:
