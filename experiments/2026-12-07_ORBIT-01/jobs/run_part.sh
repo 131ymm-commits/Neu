@@ -28,4 +28,7 @@ T0=$(date +%s)
 ( cd "$D" && python3 run_orbit.py "plan_$STAGE.json" "$OUT" --part "$PART/$K" --workers 4 ) && c=0 || c=$?
 echo "run_orbit.py $STAGE $PART/$K: код $c, $(( $(date +%s) - T0 )) с" | tee -a "$OUT/steps.txt"
 echo "конец: $(date -u +%Y-%m-%dT%H:%M:%SZ)" | tee -a "$OUT/machine.txt"
+# Части одного этапа кончают почти одновременно; чтобы их коммиты результатов не столкнулись в одной ветке
+# (у workflow 6 попыток пуша), каждая часть ждёт свой номер × 15 с. На счёт это не влияет.
+sleep $(( 10#$PART * 15 ))
 exit "$c"
