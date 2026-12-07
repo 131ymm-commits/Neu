@@ -1,0 +1,7 @@
+начало: 2026-12-07T06:18:52Z
+GITHUB_SHA=8ab88c889687082831b01b81bab3ba06822d5388 GITHUB_RUN_ID=47762699033
+процессоров: 4
+Model name:                              AMD EPYC 7763 64-Core Processor
+05fc4cfd165f9fe0201592fa315a1175598c06b583c75043fd6a2957d228bab5  docs/2026-12-03_quantum_of_change_checks3c.py
+9c136aeab4042a451dc6a80034c3ceee04256ef0291f6c9af37273999fb7a1ac  gha_out/quant_checks3b/checks3b.json
+конец: 2026-12-07T06:20:28Z
