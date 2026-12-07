@@ -1,0 +1,50 @@
+версии: python 3.13.18 numpy 2.5.3 scipy 1.18.1
+начало: 2026-12-07T18:42:42Z
+GITHUB_SHA=6773dc40e1181b952dc7ab381cc38fb886a30602 GITHUB_RUN_ID=47893687927
+процессоров: 4
+Model name:                              AMD EPYC 7763 64-Core Processor
+c0e4725b42e785969a49ac06b8ad2527510de2c9d31e8dce5602510ace9a98de  experiments/2026-12-07_ORBIT-01/analyze_orbit.py
+b4b40853e82a5b63032b6bd4c63c3f2e96ca0445b9818dbb42dd883fdae17f6d  experiments/2026-12-07_ORBIT-01/power_orbit.py
+0012edbe49f9b05891c14906d4b67b94e2f7639a54db4a2fd084c6813a23b35e  experiments/2026-12-07_ORBIT-01/make_params.py
+132e2e61179de6953466371d70eb8b2bdaa244b22366e4f83fdafe24bc58b10e  experiments/2026-12-07_ORBIT-01/pilot_summary.py
+3c9cc1b7ff56e34046d904db6f7061a0d73069cdc3a7564863d30922084d70a9  experiments/2026-12-07_ORBIT-01/make_plan.py
+59f04f0fd3f5b96a2609f40ba1215ed214fdf8628a6f78573287e73c405a5b52  experiments/2026-12-07_ORBIT-01/config_pilotB_g250.json
+ca11a02a5a193da063600b10d8ebfcfbbdfdf210ea28429510b38a02be766191  experiments/2026-12-07_ORBIT-01/params_base.json
+15d23cf63ecb6c843a6b71b1edd9af47927facb073b6ec04ea7f620d41d403c9  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g250_p00/runs_part0of20.json
+ad632e2487e0d597d3748bf69abfb55e35fe8e7648c6d5eff64f03ade8c16346  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g250_p01/runs_part1of20.json
+293703e1776fb3f6769385e6498eef6df1cd969e77fa47f63137745d54185b75  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g250_p02/runs_part2of20.json
+70570b0004b54e594bae91109ae086d07a98cf449387c64ceec3220c8d7f5857  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g250_p03/runs_part3of20.json
+0bb18f03dfee586da7bb71d5e23855acf45255aa193ceca935c8237209a7d0f2  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g250_p04/runs_part4of20.json
+0a03f1bbdce9dec6c8fc12a8526fd3f40e526434dc6be4c22191c276509bac24  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g250_p05/runs_part5of20.json
+bdd3b166bd2a1c35f748cabce44dd2df4172ed514c15798744290164dea1610c  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g250_p06/runs_part6of20.json
+35dc496819a6dfc8243f08130ef24cb4ba25cddafacd1b940292331c70f36a64  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g250_p07/runs_part7of20.json
+c6d8359e419a45453c161b3661a15986d66e8d43cbbbba93e6035d5cbcebe726  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g250_p08/runs_part8of20.json
+7dec27792abec12cbafd743d5ff0aacfc3467f8498c6d01d008e20899075e3bb  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g250_p09/runs_part9of20.json
+7e0e87368b7e833ad0a102668c67787f34e6e57a48a7f66430a93c9eaac9df15  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g250_p10/runs_part10of20.json
+b9805622d15b3033d4a1b878d23ab96926f8d8ffb9c80f6abf6e2cb4d1a97250  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g250_p11/runs_part11of20.json
+77bebdb1d2bbd499cc00354694f239a8d79e9393045abe4461cec8568109536f  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g250_p12/runs_part12of20.json
+4369099a9c344319e9bd4f7cf3da97e02940d585b32f0e85e1810b203850d19f  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g250_p13/runs_part13of20.json
+e2d633ed0c680b2f5e8944a40097cc9eaf1e2fe7bb2930ee47b8fcd5be786f7a  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g250_p14/runs_part14of20.json
+2b058c1131fabecb2a5fc51c297d51aa5ad09b17cbca8d3833673efe426189bb  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g250_p15/runs_part15of20.json
+e2377daa49f77559f1b37502545b81fd69c2f237530a80ec7cd3e9ed367b2c45  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g250_p16/runs_part16of20.json
+c0a67297a979e11af50c2a334045c4a4df35379c5d6bddd329442af0583b4e07  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g250_p17/runs_part17of20.json
+8e8cdf264dc8d7e89d3435f3f340e56249db66046896256b8754bdbf0639c439  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g250_p18/runs_part18of20.json
+d50e47dbae2994651085fcd6dfbe851836afdd449669df962817b9749a2351d9  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g250_p19/runs_part19of20.json
+порог: -410.0 {"gap": 25.7227, "below": -420.3892, "above": -394.6665, "midpoint": -407.5279, "window": [-700.0, -200.0], "values": 920, "values_in_window": 379, "share_at_or_above_T": 0.542391, "in_band": 21, "hump_above": 441, "hump_below": 169, "candidate_T": -410.0}
+порог: код 0, 0 с
+параметры: T = -410
+параметры пилота: код 0, 0 с
+разбор: условий 29, прогонов 920 -> /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g250_an/pilotB.json, /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g250_an/pilotB.md
+сводка пилота Б: код 0, 0 с
+да   М1: точное p Мак-Немара совпадает с scipy.stats.binomtest на всех парах чисел до 60 несогласных (1e-12)
+да   М2: при нулевом эффекте доля вердиктов «различие» у парной проверки не выше уровня проверки (с запасом на разброс счёта)
+да   М3: при эффекте ровно на границе (0,15) доля вердиктов «эквивалентно» не выше уровня проверки + 0,01
+да   М4: доли решённых в искусственных выборках совпадают с заданными (0,01)
+да   М5: при r пилота модельная доля несогласных пар равна наблюдённой в контрольной паре пилота (0,005)
+да   М6: мощность парной проверки на эффекте 0,15 не падает с ростом числа сидов (допуск 0,03 на разброс счёта)
+да   М7: без взаимодействия доля вердиктов «различие» у проверки взаимодействия не выше уровня + 0,005 (нормальное приближение)
+n по правилу: 400 ; взаимодействие с вердиктом: False ; не прошло проверок: 0 из 7; 651.7 с
+мощность: код 0, 652 с
+параметры: T = -410; число сидов 400
+параметры теста: код 0, 0 с
+конец: 2026-12-07T18:53:34Z
