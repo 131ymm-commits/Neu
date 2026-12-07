@@ -1,0 +1,11 @@
+начало: 2026-12-07T16:38:03Z
+этап pilotA_g500_r2, часть 2 из 3
+GITHUB_SHA=9730ac1cbe29749d22c32023d1354c74fef9ad40 GITHUB_RUN_ID=47868740072
+процессоров: 4
+Model name:                              AMD EPYC 7763 64-Core Processor
+af1b70aff0de13d711c0bd824647c7b3cfd75d21a8301969e3599b9458a48585  experiments/2026-12-07_ORBIT-01/orbit_core.py
+89807668c727d2e145805fad7dbaf710921ebaeec0cc32229ff1d5f10bcf3212  experiments/2026-12-07_ORBIT-01/run_orbit.py
+3c9cc1b7ff56e34046d904db6f7061a0d73069cdc3a7564863d30922084d70a9  experiments/2026-12-07_ORBIT-01/make_plan.py
+ebcd1263234d30b1fb561ab434f1075ebdbbbaf3b5f7aec40225df222cee0bff  experiments/2026-12-07_ORBIT-01/config_pilotA_g500_r2.json
+35482283f3e873e04b2935772bd00db781aded1dd119d131051e07e466dc3d4f  experiments/2026-12-07_ORBIT-01/plan_pilotA_g500_r2.json
+конец: 2026-12-07T16:42:20Z
