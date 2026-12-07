@@ -1,0 +1,24 @@
+начало: 2026-12-07T15:23:04Z
+GITHUB_SHA=61d110f6e22cb7041b3c73bd61fc9f9920ca4729 GITHUB_RUN_ID=47853239582
+Model name:                              AMD EPYC 7763 64-Core Processor
+132e2e61179de6953466371d70eb8b2bdaa244b22366e4f83fdafe24bc58b10e  experiments/2026-12-07_ORBIT-01/pilot_summary.py
+ff933877da524e0d463327a8e41acebb9ca5ca321629d51b74d42bd6655b68d2  experiments/2026-12-07_ORBIT-01/choose_hp.py
+3c9cc1b7ff56e34046d904db6f7061a0d73069cdc3a7564863d30922084d70a9  experiments/2026-12-07_ORBIT-01/make_plan.py
+d2a45ba09eb607c1ed1931f46bfaf185d8f9bfdcb8b87190c3eca7151affa6fb  experiments/2026-12-07_ORBIT-01/config_pilotA.json
+91e982abc373ff949d27b9d300891a00efd8f7244d1fd6c611cde19ba672cede  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_v2_p00/runs_part0of12.json
+a057c1e09f71f2a470dfdfc5194138562724beaa1543402167b65f748528b918  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_v2_p01/runs_part1of12.json
+920ac7dafcef4e43ee64d8e5c517d78952292b5226f9a0e71d11d471a0d9072e  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_v2_p02/runs_part2of12.json
+21bf99d69bb86a8d11e7390e0746b4e7f8e1160ac7ee28dbcbac9ee332518233  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_v2_p03/runs_part3of12.json
+aaf028dd78a1cc4fbb0db9766504ae01f707092831e813b4bee12a175717b85e  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_v2_p04/runs_part4of12.json
+1ef815971562c0d34a820c70caed27be8c636264f7bab3b483377811f35edd5a  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_v2_p05/runs_part5of12.json
+9d4c83e46747622e558ee5d7189ae96a03228704393546ef94b314d4167c25c6  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_v2_p06/runs_part6of12.json
+c9bc4adfaf301e4928c147e9a1926bca7b2b86c726e9d1985e53b51959eca28b  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_v2_p07/runs_part7of12.json
+34609e55faee967ef90f87c711ed5fa37418e152d6dc6548cc6ad913cdcf92af  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_v2_p08/runs_part8of12.json
+5d5364bbc6f6a3ab7cacae98ca25f2ebdfbb22c8cff136378887fd16f461d9ee  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_v2_p09/runs_part9of12.json
+a93a2223610cd37b0ec80422c7d9aefa26c90d441db84f036b5d0644e5925815  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_v2_p10/runs_part10of12.json
+99a93730738fcc5acf0b86ef0a323dd6cb02d07edd696cd3f4374967a53b59f2  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_v2_p11/runs_part11of12.json
+a63ef14fcd135a83e90a52bfa262ce0fb7cb226ef45e588cd79dd3cb2fcae50e  experiments/2026-12-07_ORBIT-01/config_pilotA2.json
+e74182198b2b890051d877ee63f14008e4d7c63b7bc7754f572bbf987a5ed7dc  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA2_p00/runs_part0of3.json
+c08f6512757e216f63b2db2ae9e1b863a16a37ae75db64eff9ba0087cbeafc4c  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA2_p01/runs_part1of3.json
+1c175c7f3cd32086257e76f4ae3833b2a7ccee8f8b82b99cc8ed84ddd844d7fa  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA2_p02/runs_part2of3.json
+конец: 2026-12-07T15:23:04Z

@@ -1,0 +1,4 @@
+pilot_summary.py pilotA: код 0
+pilot_summary.py pilotA2: код 0
+choose_hp.py: код 0
+compare_cores.py: код 0 (описательная сверка, на итог задания не влияет)
