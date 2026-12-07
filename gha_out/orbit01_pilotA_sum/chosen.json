@@ -1,0 +1,307 @@
+{
+ "chosen": {
+  "diag_l1": {
+   "act": "relu",
+   "alpha": 0.0003,
+   "alpha_grid": [
+    1e-05,
+    3e-05,
+    0.0001,
+    0.0003,
+    0.001
+   ],
+   "arm": "diag",
+   "cells": 25,
+   "diverged": 0,
+   "extension_needed": false,
+   "extensions_done": 0,
+   "lam": 1.0,
+   "mean_final": -179.3809,
+   "median_final": -171.2904,
+   "n": 12,
+   "on_edge": [],
+   "second": {
+    "mean_final": -214.5042,
+    "tag": "s0.1_a0.0001"
+   },
+   "sigma": 0.2,
+   "sigma_grid": [
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.4
+   ],
+   "tag": "s0.2_a0.0003",
+   "transform": "none"
+  },
+  "iso_l0.25": {
+   "act": "relu",
+   "alpha": 0.0001,
+   "alpha_grid": [
+    1e-05,
+    3e-05,
+    0.0001,
+    0.0003,
+    0.001
+   ],
+   "arm": "iso",
+   "cells": 25,
+   "diverged": 0,
+   "extension_needed": false,
+   "extensions_done": 0,
+   "lam": 0.25,
+   "mean_final": -168.6916,
+   "median_final": -162.3166,
+   "n": 12,
+   "on_edge": [],
+   "second": {
+    "mean_final": -168.7487,
+    "tag": "s0.2_a0.0003"
+   },
+   "sigma": 0.1,
+   "sigma_grid": [
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.4
+   ],
+   "tag": "s0.1_a0.0001",
+   "transform": "scale"
+  },
+  "iso_l1": {
+   "act": "relu",
+   "alpha": 0.0003,
+   "alpha_grid": [
+    1e-05,
+    3e-05,
+    0.0001,
+    0.0003,
+    0.001
+   ],
+   "arm": "iso",
+   "bad_cell": {
+    "alpha": 1e-05,
+    "best_mean": -175.0752,
+    "clean_cells": 25,
+    "mean_final": -753.1385,
+    "midpoint": -802.8154,
+    "sigma": 0.02,
+    "tag": "s0.02_a1e-05",
+    "worst_mean": -1430.5557
+   },
+   "cells": 25,
+   "diverged": 0,
+   "extension_needed": false,
+   "extensions_done": 0,
+   "lam": 1.0,
+   "mean_final": -175.0752,
+   "median_final": -170.2412,
+   "n": 12,
+   "on_edge": [],
+   "second": {
+    "mean_final": -183.7784,
+    "tag": "s0.1_a0.0001"
+   },
+   "sigma": 0.2,
+   "sigma_grid": [
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.4
+   ],
+   "tag": "s0.2_a0.0003",
+   "transform": "none"
+  },
+  "iso_l4": {
+   "act": "relu",
+   "alpha": 3e-05,
+   "alpha_grid": [
+    1e-05,
+    3e-05,
+    0.0001,
+    0.0003,
+    0.001
+   ],
+   "arm": "iso",
+   "cells": 25,
+   "diverged": 0,
+   "extension_needed": false,
+   "extensions_done": 0,
+   "lam": 4.0,
+   "mean_final": -198.1546,
+   "median_final": -186.399,
+   "n": 12,
+   "on_edge": [],
+   "second": {
+    "mean_final": -231.9373,
+    "tag": "s0.1_a0.0001"
+   },
+   "sigma": 0.05,
+   "sigma_grid": [
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.4
+   ],
+   "tag": "s0.05_a3e-05",
+   "transform": "scale"
+  },
+  "mult_l1": {
+   "act": "relu",
+   "alpha": 0.0003,
+   "alpha_grid": [
+    0.0001,
+    0.0003,
+    0.001,
+    0.003,
+    0.01
+   ],
+   "arm": "mult",
+   "cells": 20,
+   "diverged": 0,
+   "extension_needed": true,
+   "extensions_done": 0,
+   "lam": 1.0,
+   "mean_final": -439.047,
+   "median_final": -308.4828,
+   "n": 12,
+   "on_edge": [
+    "sigma: нижний край"
+   ],
+   "second": {
+    "mean_final": -454.7799,
+    "tag": "s0.2_a0.0003"
+   },
+   "sigma": 0.1,
+   "sigma_grid": [
+    0.1,
+    0.2,
+    0.4,
+    0.8
+   ],
+   "tag": "s0.1_a0.0003",
+   "transform": "none"
+  },
+  "norm_l1": {
+   "act": "relu",
+   "alpha": 0.001,
+   "alpha_grid": [
+    0.0001,
+    0.0003,
+    0.001,
+    0.003,
+    0.01
+   ],
+   "arm": "norm",
+   "cells": 20,
+   "diverged": 0,
+   "extension_needed": false,
+   "extensions_done": 0,
+   "lam": 1.0,
+   "mean_final": -361.6049,
+   "median_final": -286.7589,
+   "n": 12,
+   "on_edge": [],
+   "second": {
+    "mean_final": -823.473,
+    "tag": "s0.2_a0.0003"
+   },
+   "sigma": 0.4,
+   "sigma_grid": [
+    0.1,
+    0.2,
+    0.4,
+    0.8
+   ],
+   "tag": "s0.4_a0.001",
+   "transform": "none"
+  },
+  "smg_l1": {
+   "act": "relu",
+   "alpha": 3e-06,
+   "alpha_grid": [
+    1e-06,
+    3e-06,
+    1e-05,
+    3e-05,
+    0.0001
+   ],
+   "arm": "smg",
+   "cells": 20,
+   "diverged": 0,
+   "extension_needed": false,
+   "extensions_done": 0,
+   "lam": 1.0,
+   "mean_final": -160.5718,
+   "median_final": -159.2154,
+   "n": 12,
+   "on_edge": [],
+   "second": {
+    "mean_final": -188.1098,
+    "tag": "s0.03_a1e-06"
+   },
+   "sigma": 0.03,
+   "sigma_grid": [
+    0.003,
+    0.01,
+    0.03,
+    0.1
+   ],
+   "tag": "s0.03_a3e-06",
+   "transform": "none"
+  },
+  "tanh_l1": {
+   "act": "tanh",
+   "alpha": 0.0001,
+   "alpha_grid": [
+    1e-05,
+    3e-05,
+    0.0001,
+    0.0003,
+    0.001
+   ],
+   "arm": "iso",
+   "cells": 25,
+   "diverged": 0,
+   "extension_needed": false,
+   "extensions_done": 0,
+   "lam": 1.0,
+   "mean_final": -172.6979,
+   "median_final": -166.5877,
+   "n": 12,
+   "on_edge": [],
+   "second": {
+    "mean_final": -175.9937,
+    "tag": "s0.2_a0.001"
+   },
+   "sigma": 0.05,
+   "sigma_grid": [
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.4
+   ],
+   "tag": "s0.05_a0.0001",
+   "transform": "none"
+  }
+ },
+ "common": {
+  "episodes": 4,
+  "eval_every": 50,
+  "generations": 1000,
+  "omega": 0.1,
+  "pairs": 16
+ },
+ "extension_needed": true,
+ "inputs": 1,
+ "script": "experiments/2026-12-07_ORBIT-01/choose_hp.py",
+ "seeds": [
+  9000,
+  12
+ ]
+}

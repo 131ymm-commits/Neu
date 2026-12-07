@@ -1,0 +1,215 @@
+{
+ "by_part": {
+  "0": {
+   "cpu_first": "Intel(R) Xeon(R) 6973P-C",
+   "cpu_repeat": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "differs": 0,
+   "differs_cond": {},
+   "differs_with_old_bad_rho": 0,
+   "same": 185,
+   "same_cpu": false,
+   "stopped_earlier_by_fix": 0
+  },
+  "1": {
+   "cpu_first": "AMD EPYC 7763 64-Core Processor",
+   "cpu_repeat": "AMD EPYC 7763 64-Core Processor",
+   "differs": 0,
+   "differs_cond": {},
+   "differs_with_old_bad_rho": 0,
+   "same": 185,
+   "same_cpu": true,
+   "stopped_earlier_by_fix": 0
+  },
+  "10": {
+   "cpu_first": "AMD EPYC 7763 64-Core Processor",
+   "cpu_repeat": "Intel(R) Xeon(R) 6975P-C",
+   "differs": 184,
+   "differs_cond": {
+    "diag_l1": 25,
+    "iso_l0.25": 25,
+    "iso_l1": 25,
+    "iso_l4": 25,
+    "mult_l1": 19,
+    "norm_l1": 20,
+    "smg_l1": 20,
+    "tanh_l1": 25
+   },
+   "differs_with_old_bad_rho": 0,
+   "same": 0,
+   "same_cpu": false,
+   "stopped_earlier_by_fix": 1
+  },
+  "11": {
+   "cpu_first": "AMD EPYC 7763 64-Core Processor",
+   "cpu_repeat": "AMD EPYC 9V45 96-Core Processor",
+   "differs": 184,
+   "differs_cond": {
+    "diag_l1": 25,
+    "iso_l0.25": 25,
+    "iso_l1": 25,
+    "iso_l4": 25,
+    "mult_l1": 19,
+    "norm_l1": 20,
+    "smg_l1": 20,
+    "tanh_l1": 25
+   },
+   "differs_with_old_bad_rho": 0,
+   "same": 0,
+   "same_cpu": false,
+   "stopped_earlier_by_fix": 1
+  },
+  "2": {
+   "cpu_first": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_repeat": "AMD EPYC 9V74 80-Core Processor",
+   "differs": 0,
+   "differs_cond": {},
+   "differs_with_old_bad_rho": 0,
+   "same": 185,
+   "same_cpu": true,
+   "stopped_earlier_by_fix": 0
+  },
+  "3": {
+   "cpu_first": "AMD EPYC 7763 64-Core Processor",
+   "cpu_repeat": "AMD EPYC 9V74 80-Core Processor",
+   "differs": 185,
+   "differs_cond": {
+    "diag_l1": 25,
+    "iso_l0.25": 25,
+    "iso_l1": 25,
+    "iso_l4": 25,
+    "mult_l1": 20,
+    "norm_l1": 20,
+    "smg_l1": 20,
+    "tanh_l1": 25
+   },
+   "differs_with_old_bad_rho": 0,
+   "same": 0,
+   "same_cpu": false,
+   "stopped_earlier_by_fix": 0
+  },
+  "4": {
+   "cpu_first": "AMD EPYC 9V45 96-Core Processor",
+   "cpu_repeat": "AMD EPYC 9V45 96-Core Processor",
+   "differs": 0,
+   "differs_cond": {},
+   "differs_with_old_bad_rho": 0,
+   "same": 184,
+   "same_cpu": true,
+   "stopped_earlier_by_fix": 0
+  },
+  "5": {
+   "cpu_first": "AMD EPYC 7763 64-Core Processor",
+   "cpu_repeat": "AMD EPYC 9V45 96-Core Processor",
+   "differs": 185,
+   "differs_cond": {
+    "diag_l1": 25,
+    "iso_l0.25": 25,
+    "iso_l1": 25,
+    "iso_l4": 25,
+    "mult_l1": 20,
+    "norm_l1": 20,
+    "smg_l1": 20,
+    "tanh_l1": 25
+   },
+   "differs_with_old_bad_rho": 0,
+   "same": 0,
+   "same_cpu": false,
+   "stopped_earlier_by_fix": 0
+  },
+  "6": {
+   "cpu_first": "AMD EPYC 9V45 96-Core Processor",
+   "cpu_repeat": "AMD EPYC 9V45 96-Core Processor",
+   "differs": 0,
+   "differs_cond": {},
+   "differs_with_old_bad_rho": 0,
+   "same": 185,
+   "same_cpu": true,
+   "stopped_earlier_by_fix": 0
+  },
+  "7": {
+   "cpu_first": "AMD EPYC 7763 64-Core Processor",
+   "cpu_repeat": "AMD EPYC 9V74 80-Core Processor",
+   "differs": 185,
+   "differs_cond": {
+    "diag_l1": 25,
+    "iso_l0.25": 25,
+    "iso_l1": 25,
+    "iso_l4": 25,
+    "mult_l1": 20,
+    "norm_l1": 20,
+    "smg_l1": 20,
+    "tanh_l1": 25
+   },
+   "differs_with_old_bad_rho": 0,
+   "same": 0,
+   "same_cpu": false,
+   "stopped_earlier_by_fix": 0
+  },
+  "8": {
+   "cpu_first": "AMD EPYC 9V45 96-Core Processor",
+   "cpu_repeat": "Intel(R) Xeon(R) 6973P-C",
+   "differs": 0,
+   "differs_cond": {},
+   "differs_with_old_bad_rho": 0,
+   "same": 184,
+   "same_cpu": false,
+   "stopped_earlier_by_fix": 0
+  },
+  "9": {
+   "cpu_first": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "cpu_repeat": "AMD EPYC 7763 64-Core Processor",
+   "differs": 184,
+   "differs_cond": {
+    "diag_l1": 25,
+    "iso_l0.25": 25,
+    "iso_l1": 25,
+    "iso_l4": 25,
+    "mult_l1": 19,
+    "norm_l1": 20,
+    "smg_l1": 20,
+    "tanh_l1": 25
+   },
+   "differs_with_old_bad_rho": 0,
+   "same": 0,
+   "same_cpu": false,
+   "stopped_earlier_by_fix": 0
+  }
+ },
+ "core_first": [
+  "51419f86a75e248a6dae06ebb9b8e12673212f66af5631b02fde29510acfd42b"
+ ],
+ "core_repeat": [
+  "af1b70aff0de13d711c0bd824647c7b3cfd75d21a8301969e3599b9458a48585"
+ ],
+ "first_runs_with_nonfinite_rho": 0,
+ "note": "same — хеш итоговых весов, кривая правды и поколение остановки совпали бит в бит; stopped_earlier_by_fix — повторный счёт записал расходимость там, где первый шёл дальше; differs — остальное (читать вместе с моделью процессора части)",
+ "only_in_first": 0,
+ "only_in_repeat": 3,
+ "parts": 12,
+ "parts_same_cpu": 4,
+ "repeat_runs_with_nonfinite_rho": 0,
+ "run_errors_first": 3,
+ "run_errors_repeat": 0,
+ "runs_first": 2217,
+ "runs_in_both": 2217,
+ "runs_repeat": 2220,
+ "script": "experiments/2026-12-07_ORBIT-01/compare_cores.py",
+ "total": {
+  "differs": 1107,
+  "differs_with_old_bad_rho": 0,
+  "same": 1108,
+  "stopped_earlier_by_fix": 2
+ },
+ "total_other_cpu_parts": {
+  "differs": 1107,
+  "differs_with_old_bad_rho": 0,
+  "same": 369,
+  "stopped_earlier_by_fix": 2
+ },
+ "total_same_cpu_parts": {
+  "differs": 0,
+  "differs_with_old_bad_rho": 0,
+  "same": 739,
+  "stopped_earlier_by_fix": 0
+ }
+}
