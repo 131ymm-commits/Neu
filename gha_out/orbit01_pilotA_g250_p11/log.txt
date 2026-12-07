@@ -1,0 +1,14 @@
+версии: python 3.13.18 numpy 2.5.3
+начало: 2026-12-07T17:03:52Z
+этап pilotA_g250, часть 11 из 12
+GITHUB_SHA=81996e769b3833ecadfed10fcc890f53cd811d33 GITHUB_RUN_ID=47873984925
+процессоров: 4
+Model name:                              AMD EPYC 7763 64-Core Processor
+af1b70aff0de13d711c0bd824647c7b3cfd75d21a8301969e3599b9458a48585  experiments/2026-12-07_ORBIT-01/orbit_core.py
+89807668c727d2e145805fad7dbaf710921ebaeec0cc32229ff1d5f10bcf3212  experiments/2026-12-07_ORBIT-01/run_orbit.py
+3c9cc1b7ff56e34046d904db6f7061a0d73069cdc3a7564863d30922084d70a9  experiments/2026-12-07_ORBIT-01/make_plan.py
+0bfcc8530ab51c7246b632b3e6cd739975c5447e6b518ace3aadf3f44286577b  experiments/2026-12-07_ORBIT-01/config_pilotA_g250.json
+740f29e4f6224d1720f71af9b9040e1fe5c6c0938ca56101f18cd2b9c0066418  experiments/2026-12-07_ORBIT-01/plan_pilotA_g250.json
+часть 11/12: прогонов 185, с ошибкой 0, 526.5 с -> /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g250_p11/runs_part11of12.json
+run_orbit.py pilotA_g250 11/12: код 0, 527 с
+конец: 2026-12-07T17:12:39Z
