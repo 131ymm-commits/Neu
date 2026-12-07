@@ -109,9 +109,12 @@ def main():
                       ("double_occurrence_edit_vs_double_substitution", "токен дважды: правка = замена обоих вхождений"),
                       ("double_occurrence_edit_vs_single_substitution", "токен дважды: правка против замены одного вхождения (мутант)"),
                       ("edit_invisible_on_inputs_without_token_max_diff", "входы без токена"),
+                      ("same_rows_computed_in_smaller_batch_max_diff", "те же входы, посчитанные в меньшем пакете (описательно: округление ядра умножения матриц)"),
                       ("layer_identity_same_input_max_diff", "вход слоя = правка весов, тот же вход"),
                       ("layer_identity_other_input_max_diff", "то же, другой вход (доля перекрытия)"),
                       ("overlap_other_input", "перекрытие (h·h′)/|h|² в этой проверке")):
+        if key not in nets[0]["P2"]:
+            continue
         print("- %s: %s" % (name, rng_(col(["P2", key]))))
     print("- входов проверено: %s; входов без токена: %s" % (rng_(col(["P2", "inputs_checked"])), rng_(col(["P2", "inputs_without_token"]))))
     for key, name in (("steer_at_neuron_input_vs_bias_max_abs_logit_diff", "добавка к входу нейронов = сдвиг порога"),
