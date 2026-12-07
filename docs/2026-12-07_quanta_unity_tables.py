@@ -174,6 +174,11 @@ def main():
         print("| порог (доля наибольшего собственного значения) | " + " | ".join(thr) + " |")
         print("|---|" + "---|" * len(thr))
         print("| собственных значений F ниже порога (сети) | " + " | ".join(" / ".join(str(n["P5"]["eigenvalues_below_relative_threshold"][t_]) for n in nets) for t_ in thr) + " |")
+        # добавлено после независимой проверки (07.12.2026): число собственных значений между соседними порогами
+        gaps = [[n["P5"]["eigenvalues_below_relative_threshold"][a] - n["P5"]["eigenvalues_below_relative_threshold"][b] for n in nets] for a, b in zip(thr[:-1], thr[1:])]
+        print("- собственных значений между соседними порогами (пересчёт: разность соседних клеток; сети): "
+              + "; ".join("%s…%s: %s" % (a, b, " / ".join(str(v) for v in gp)) for (a, b), gp in zip(zip(thr[:-1], thr[1:]), gaps))
+              + "; наименьшее %d, наибольшее %d" % (min(min(gp) for gp in gaps), max(max(gp) for gp in gaps)))
         print("- число участия (tr F)²/tr F²: %s; доля следа в 10 старших направлениях: %s; в 50 старших: %s"
               % (rng_(col(["P5", "participation_ratio_trace2_over_trace_of_square"])), rng_(col(["P5", "trace_share_top_10"])), rng_(col(["P5", "trace_share_top_50"]))))
     td = [n["P5"]["token_direction"] for n in nets]
@@ -222,6 +227,22 @@ def main():
         g = lambda key: [n["P7"]["levels_nats"][nm].get(key) for n in nets]
         print("| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (nm, rng_(g("n")), rng_(g("p01")), rng_(g("median")), rng_(g("p99")), rng_(g("log10_p99_over_p01")),
               rng_(g("share_below_1e-2")), rng_(g("share_below_1e-4")), rng_(g("share_below_1e-6")), rng_(g("share_above_1"))))
+    print()
+    # Добавлено после независимой проверки (07.12.2026): нижний процентиль части уровней лежит ниже порога округления
+    # счёта KL, поэтому размах 99-й/1-й у них — граница счёта; рядом — межквартильный размах и число нечисловых выходов.
+    FLOOR = 1e-13
+    print("Порог округления счёта KL — порядка 1e-15 ната (так записано в скрипте расчёта). Ниже — те же уровни: "
+          "число нечисловых выходов (Inf или NaN; в квантили не входят, в долю «больше 1 ната» входят), квартили и "
+          "межквартильный размах (пересчёт: log₁₀ отношения 75-го процентиля к 25-му, не ключ json). "
+          "Пометка «шум» — 1-й процентиль хотя бы у одной сети ниже %s ната: размах 99-й/1-й у такого уровня упирается в порог счёта." % f(FLOOR))
+    print("| уровень | нечисловых выходов (сети) | 25-й процентиль | 75-й процентиль | размах 75-й/25-й, порядков (пересчёт) | 1-й процентиль ниже порога счёта |")
+    print("|---|---|---|---|---|---|")
+    for nm in names:
+        rows = [n["P7"]["levels_nats"][nm] for n in nets]
+        iqr = [(math.log10(x["p75"] / x["p25"]) if (x.get("p25") and x.get("p75") and x["p25"] > 0) else None) for x in rows]
+        noisy = any((x.get("p01") is None or x["p01"] < FLOOR) for x in rows)
+        print("| %s | %s | %s | %s | %s | %s |" % (nm, " / ".join(str(x["n"] - x["finite"]) for x in rows), rng_([x.get("p25") for x in rows]),
+                                                 rng_([x.get("p75") for x in rows]), rng_(iqr), "шум" if noisy else "нет"))
     print()
     for key, name in (("natural_step_weights_kept", "весов в строке «шаг в единицах 1/√F»"), ("natural_step_weights_dropped", "весов отброшено (F_kk ≤ 1e-8 медианы)"),
                       ("seed_mean_over_prediction", "сид: среднее / формула s²·tr F/(2P)"), ("seed_mean_z", "сид: расхождение с формулой, стандартных ошибок"),
