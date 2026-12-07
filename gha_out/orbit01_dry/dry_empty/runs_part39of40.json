@@ -1,0 +1,1 @@
+{"commit":"07ca9db126661fc4623ee5dd7ac1eb61f6465a68","error":null,"versions":{"python":"3.13.18","numpy":"2.5.3"},"seconds":0.0,"stage":"dry","part":[39,40],"workers":1,"plan_sha256":"284c43b2c7ce2571aa923935becb5f3915340f2d92d630070a1b6e534d06b67e","core_sha256":"51419f86a75e248a6dae06ebb9b8e12673212f66af5631b02fde29510acfd42b","partial":false,"runs_planned":0,"runs":[]}
