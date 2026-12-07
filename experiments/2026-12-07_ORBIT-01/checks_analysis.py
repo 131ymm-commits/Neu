@@ -257,6 +257,166 @@ def main():
             "если модель зовут с долей ровно 0 или 1, срез скрытой величины не определён и расчёт падает (так было до правки); "
             "если признак определимости стоит всегда «нет», на обычных долях сценарий «как в пилоте» пропал бы")
 
+    # исход по правилам до данных и ставки (outcome_orbit.py): у каждого вида правила есть вход «да» и вход «нет»
+    oc_note = None
+    if an is not None and an_m is not None and an_t is not None and an_ds is not None and an_sw is not None:
+        import outcome_orbit as oo
+        bets_path = os.path.join(HERE, "bets.json")
+        bets = json.load(open(bets_path, encoding="utf-8"))
+
+        def ev(a):
+            o = oo.evaluate(bets, a)
+            return o, {r["id"]: r["outcome"] for r in o["bets"]}
+
+        def mod(fn, src=an):
+            a = copy.deepcopy(src)
+            fn(a)
+            return ev(a)
+
+        def setk(name, **kw):
+            def fn(a):
+                a["checks"]["confirmatory"][name].update(kw)
+            return fn
+
+        def both(*fns):
+            def fn(a):
+                for f in fns:
+                    f(a)
+            return fn
+
+        o_b, b_b = ev(an)
+        rd = o_b["reading"]
+        chk("А20: исход на основном искусственном выводе читается как подложено: цепочка пройдена; ставки С1 (K1 вниз), С7 (K7, у iso "
+            "потеря больше), С8, С9, С10, С11, С12, С13 сбылись; С2–С6 не сбылись; чтение: зависимость у iso в точке 4, у diag "
+            "эквивалентно в обеих точках, настройка заново возвращает уровень, «слабее» подтверждено",
+            o_b["gates"]["chain_ok"] and o_b["gates"]["V4"]["ok"]
+            and [b_b[x] for x in ("С1", "С2", "С3", "С4", "С5", "С6", "С7", "С8", "С9", "С10", "С11", "С12", "С13")]
+            == [1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1]
+            and rd["iso (K1, K2)"]["category"].startswith("зависимость от точки орбиты подтверждена")
+            and rd["iso (K1, K2)"]["points"] == ["λ = 4"]
+            and rd["diag (K5, K6)"]["category"].startswith("в обеих точках эквивалентно")
+            and all(v.startswith("после настройки заново уровень тот же") for v in rd["настройка заново (K3, K4)"].values())
+            and rd["iso против diag (K7, K8)"]["category"].startswith("«слабее» подтверждено")
+            and "оговорка V4" not in rd and o_b["bets_played"] == 14,
+            "если ярлыки или знаки читаются не из тех полей разбора, подложенные эффекты дадут другие исходы ставок и другое чтение")
+
+        # вход «нет» для каждого вида правила
+        _, b_sw = ev(an_sw)                                                    # K1 «различие» вверх
+        _, b_small = mod(setk("K1", verdict=oo.SMALL, diff=-0.05))             # другой ярлык
+        _, b_desc1 = mod(lambda a: a["checks"]["confirmatory"]["K1"]["spec"].update(descriptive=True))
+        o_eq, b_eq = mod(both(setk("K1", verdict=oo.EQUIV, differs=False, equivalent=True, diff=-0.01),
+                              setk("K2", verdict=oo.EQUIV, differs=False, equivalent=True)))
+        _, b_k6 = mod(setk("K6", verdict=oo.DIFFERS, differs=True, diff=0.2))
+        o_up, b_up = mod(setk("K7", diff_of_diffs=0.3))                        # «различие» обратного знака
+        _, b_ds = ev(an_ds)                                                    # K7 и K8 в описании
+        o_v4, b_v4 = mod(lambda a: a["checks"]["positive"]["V4"].update(verdict=oo.UNSET))
+        _, b_s0 = mod(lambda a: a["checks"]["secondary"]["S0a"].update(diff=-0.29))
+        _, b_s0e = mod(lambda a: a["checks"]["secondary"]["S0a"].update(diff=-0.3))
+
+        def drift(m4, p4, m025, p025):
+            def fn(a):
+                a["conditions"]["iso_l4"].update(drift_median=m4)
+                a["conditions"]["iso_l4"]["drift_sign_test"]["p"] = p4
+                a["conditions"]["iso_l0.25"].update(drift_median=m025)
+                a["conditions"]["iso_l0.25"]["drift_sign_test"]["p"] = p025
+            return fn
+
+        d_yes = mod(drift(-0.2, 1e-5, 0.1, 1e-4))[1]["С12"]
+        d_no = [mod(drift(0.2, 1e-5, 0.1, 1e-4))[1]["С12"], mod(drift(-0.2, 0.02, 0.1, 1e-4))[1]["С12"],
+                mod(drift(-0.2, 1e-5, -0.1, 1e-4))[1]["С12"], mod(drift(None, 1.0, 0.1, 1e-4))[1]["С12"]]
+
+        def adapt_set(v):
+            def fn(a):
+                a["checks"]["adapt"]["diag λ = 4"]["index_median"] = v
+            return fn
+
+        a_no = [mod(adapt_set(0.95))[1]["С13"], mod(adapt_set(0.1))[1]["С13"]]
+        a_none = mod(lambda a: a["checks"]["adapt"].pop("diag λ = 1/4"))[1]["С13"]
+
+        def best(sa, cia, sb, cib):
+            def fn(a):
+                s2 = a["checks"]["secondary"]
+                s2["S2a"].update(share_a=sa, ci95=cia)
+                s2["S2b"].update(share_a=sb, ci95=cib)
+                s2["S2c"].update(share_a=0.1, ci95=[0.5, 0.6])
+            return fn
+
+        w_no = [mod(best(0.9, [-0.2, 0.1], 0.5, [0.0, 0.1]))[1]["С14"],      # лучшее по доле — S2a, низ интервала ниже границы
+                mod(best(0.9, [-0.2, 0.1], 0.9, [0.0, 0.1]))[1]["С14"]]      # при равенстве долей берётся первое в списке
+        w_yes = [mod(best(0.9, [-0.1, 0.1], 0.5, [-0.4, 0.1]))[1]["С14"], mod(best(0.5, [-0.4, 0.1], 0.9, [-0.1, 0.1]))[1]["С14"]]
+        chk("А21: у каждого вида правила ставок есть вход с ответом «нет» (и граничные случаи): «различие» вверх и ярлык «различие меньше "
+            "интересного» не засчитываются как С1; проверка в описании — «не разыгрывается»; С3 сбывается только при двух «эквивалентно»; "
+            "С6 — при «различии» любого знака; С7 не сбывается при обратном знаке и не разыгрывается, если K7 и K8 в описании; "
+            "С9 — при другом ярлыке V4; С10 — граница −0,3 включена, −0,29 нет; С12 — неверный знак, p не ниже порога, нет медианы; "
+            "С13 — границы 0,1 и 0,9 не включены, без показателя — не разыгрывается; С14 — лучшее по доле, при равенстве первое в списке",
+            b_sw["С1"] == 0 and b_small["С1"] == 0 and b_desc1["С1"] is None
+            and b_b["С3"] == 0 and b_eq["С3"] == 1 and b_eq["С1"] == 0
+            and b_b["С6"] == 0 and b_k6["С6"] == 1
+            and b_up["С7"] == 0 and b_ds["С7"] is None
+            and b_v4["С9"] == 0 and b_v4["С8"] == 1
+            and b_s0["С10"] == 0 and b_s0e["С10"] == 1
+            and d_yes == 1 and d_no == [0, 0, 0, 0]
+            and a_no == [0, 0] and a_none is None
+            and w_no == [0, 0] and w_yes == [1, 1],
+            "если правило ставки читает не тот ярлык, знак или границу, ставка засчитается при исходе, который её не подтверждает")
+
+        # сбой цепочки
+        o_m, b_m = ev(an_m)
+        o_t, b_t = ev(an_t)
+        o_v2, b_v2 = mod(lambda a: a["checks"]["gates"]["V2"].update(p_mcnemar_exact=0.005))
+        o_v3, b_v3 = mod(lambda a: a["checks"]["gates"]["V3"].update(p_mcnemar_exact=0.01))
+        o_i7, b_i7 = mod(lambda a: a["checks"]["identity"].pop("norm λ = 4"))
+        ks = ("С1", "С2", "С3", "С4", "С5", "С6", "С7")
+        chk("А22: сбой любого из V1, V2, V5 (подмена точки кривой; p ниже 0,01; кривые-близнецы; пропавшая сверка тождества) — вердикты "
+            "K1–K8 не выносятся, ставки С1–С7 не разыгрываются, С8 не сбылась; p ровно 0,01 у V3 — контроль пройден",
+            o_m["gates"]["chain_ok"] is False and o_m["reading"]["failed_controls"] == ["V1"] and b_m["С8"] == 0
+            and all(b_m[x] is None for x in ks) and all(l["label"].startswith("не выносится") for l in o_m["labels"].values())
+            and o_t["gates"]["chain_ok"] is False and o_t["reading"]["failed_controls"] == ["V5"] and b_t["С8"] == 0
+            and o_v2["gates"]["chain_ok"] is False and o_v2["reading"]["failed_controls"] == ["V2"] and all(b_v2[x] is None for x in ks)
+            and o_v3["gates"]["chain_ok"] is True and b_v3["С8"] == 1
+            and o_i7["gates"]["chain_ok"] is False and o_i7["gates"]["V1"]["checks"] == 7 and b_i7["С8"] == 0,
+            "если сбой контроля не доходит до ярлыков, вердикты были бы вынесены по сломанной цепочке")
+
+        # чтение исхода по §6 на подложенных ярлыках
+        o_sm, _ = mod(both(setk("K1", verdict=oo.SMALL, differs=True, equivalent=True, diff=-0.05),
+                           setk("K2", verdict=oo.EQUIV, differs=False, equivalent=True)))
+        o_un, _ = mod(setk("K1", verdict=oo.UNSET, differs=False, equivalent=False))
+        o_k3, _ = mod(setk("K3", verdict=oo.DIFFERS, differs=True, equivalent=False, diff=-0.3))
+        chk("А23: чтение исхода: два «эквивалентно» у K1 и K2 — «опровергнута»; «различие меньше интересного» в одной точке при "
+            "эквивалентности в другой — «не больше интересного»; «не установлено» у K1 при «эквивалентно» у K2 — «не установлено»; "
+            "K3 «различие» вниз — «уровень не возвращается»; обратный знак у K7 — «у diag потеря больше»; V4 без «различия» — оговорка",
+            o_eq["reading"]["iso (K1, K2)"]["category"].endswith("опровергнута")
+            and o_sm["reading"]["iso (K1, K2)"]["category"].startswith("в обеих точках отличие не больше интересного")
+            and o_sm["reading"]["iso (K1, K2)"]["points"] == ["λ = 4"]
+            and o_un["reading"]["iso (K1, K2)"]["category"] == "не установлено"
+            and o_k3["reading"]["настройка заново (K3, K4)"]["λ = 4"].startswith("общими σ и α уровень не возвращается")
+            and o_up["reading"]["iso против diag (K7, K8)"]["category"].startswith("различие обратного знака")
+            and "оговорка V4" in o_v4["reading"] and o_v4["gates"]["chain_ok"] is True,
+            "если категории чтения подставляются не по ярлыкам, отчёт назовёт исход не тем словом из списка §6")
+
+        # запуск из командной строки, счёт Брайера, неизвестный вид правила
+        oj, om = os.path.join(out, "outcome.json"), os.path.join(out, "outcome.md")
+        c_oc = call("outcome_orbit.py", bets_path, os.path.join(out, "base.json"), oj, om)
+        o_cli = json.load(open(oj, encoding="utf-8")) if c_oc.returncode == 0 and os.path.exists(oj) else None
+        two = {"bets": [{"id": "x", "text": "", "p": 0.8, "rule": {"kind": "gates_all"}},
+                        {"id": "y", "text": "", "p": 1.0, "rule": {"kind": "positive_label"}},
+                        {"id": "z", "text": "", "p": 0.3, "rule": {"kind": "label_down", "check": "K1"}}]}
+        br_ok = oo.evaluate(two, an)["bets_brier"]                 # исходы 1, 1, 1: (0,04 + 0 + 0,49) / 3
+        br_bad = oo.evaluate(two, an_m)                            # исходы 0, 1, нет: (0,64 + 0) / 2
+        try:
+            oo.evaluate({"bets": [{"id": "q", "text": "", "p": 0.5, "rule": {"kind": "нет такого"}}]}, an)
+            unknown_raises = False
+        except ValueError:
+            unknown_raises = True
+        chk("А24: outcome_orbit.py из командной строки пишет тот же исход, что и вызов функции; Брайер считается только по разыгранным "
+            "ставкам (0,176667 на трёх и 0,32 на двух); неизвестный вид правила — ошибка, а не молчаливый пропуск",
+            o_cli is not None and json.dumps(o_cli, sort_keys=True, ensure_ascii=False) == json.dumps(o_b, sort_keys=True, ensure_ascii=False)
+            and os.path.getsize(om) > 500
+            and abs(br_ok - 0.176667) < 1e-6 and br_bad["bets_played"] == 2 and abs(br_bad["bets_brier"] - 0.32) < 1e-9
+            and unknown_raises,
+            "если неразыгранные ставки входят в Брайер как ноль или опечатка в виде правила пропускается молча, итог по ставкам неверен")
+        oc_note = {"base_bets": b_b, "base_brier": o_b["bets_brier"], "base_reading": rd}
+
     # пересчёт вторым способом
     if no_scipy:
         rc_note = "scipy нет: пересчёт вторым способом в сессии не проводился"
@@ -284,7 +444,7 @@ def main():
 
     res = {"script": "experiments/2026-12-07_ORBIT-01/checks_analysis.py", "python": sys.version.split()[0],
            "threshold": thr.get("T"), "valley": [round(lo, 3), round(hi, 3)], "recheck": rc_note,
-           "K_verdicts": {x: k[x]["verdict"] for x in k} if k else None, "power_edge": pw_note,
+           "K_verdicts": {x: k[x]["verdict"] for x in k} if k else None, "power_edge": pw_note, "outcome": oc_note,
            "checks": checks, "checks_can_fail_by": {x: fail_modes[x] for x in checks},
            "checks_failed": [x for x, v in checks.items() if not v], "seconds": round(time.time() - t0, 1)}
     with open(os.path.join(out, "checks_analysis.json"), "w", encoding="utf-8") as f:
