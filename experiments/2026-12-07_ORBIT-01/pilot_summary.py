@@ -111,34 +111,41 @@ def summarize(cfg, runs):
     out = {}
     for c in cfg["conditions"]:
         cond = c["cond"]
-        sigmas, alphas = c["grid"]["sigma"], c["grid"]["alpha"]
+        if "grid" in c:
+            sigmas, alphas = list(c["grid"]["sigma"]), list(c["grid"]["alpha"])
+            hps = [(make_plan.tag_of(s, a), s, a) for s in sigmas for a in alphas]
+        else:  # продление сетки: список клеток, не обязательно прямоугольник
+            hps = [(h["tag"], h["sigma"], h["alpha"]) for h in c["hp"]]
+            sigmas, alphas = sorted({h[1] for h in hps}), sorted({h[2] for h in hps})
+        rect = len(hps) == len(sigmas) * len(alphas)
         cells = []
-        for s in sigmas:
-            for a in alphas:
-                tag = make_plan.tag_of(s, a)
-                rs = sorted((r for r in runs.values() if r["cond"] == cond and r["hp"] == tag), key=lambda r: r["seed"])
-                sc = [final_score(r) for r in rs]
-                cells.append({"tag": tag, "sigma": s, "alpha": a, "n": len(rs),
-                              "mean_final": round(mean(sc), 4), "sd_final": None if sd(sc) is None else round(sd(sc), 4),
-                              "median_final": round(median(sc), 4), "min_final": round(min(sc), 4),
-                              "max_final": round(max(sc), 4),
-                              "diverged": sum(1 for r in rs if r["diverged_at"] is not None),
-                              "finals_by_seed": [round(v, 4) for v in sc]})
+        for tag, s, a in hps:
+            rs = sorted((r for r in runs.values() if r["cond"] == cond and r["hp"] == tag), key=lambda r: r["seed"])
+            sc = [final_score(r) for r in rs]
+            cells.append({"tag": tag, "sigma": s, "alpha": a, "n": len(rs),
+                          "mean_final": round(mean(sc), 4), "sd_final": None if sd(sc) is None else round(sd(sc), 4),
+                          "median_final": round(median(sc), 4), "min_final": round(min(sc), 4),
+                          "max_final": round(max(sc), 4),
+                          "diverged": sum(1 for r in rs if r["diverged_at"] is not None),
+                          "finals_by_seed": [round(v, 4) for v in sc]})
         # правило: наибольшее среднее; при точном равенстве — меньшая sigma, затем меньший alpha
         best = sorted(cells, key=lambda x: (-x["mean_final"], x["sigma"], x["alpha"]))[0]
         edge = []
-        if best["sigma"] == min(sigmas):
-            edge.append("sigma: нижний край")
-        if best["sigma"] == max(sigmas):
-            edge.append("sigma: верхний край")
-        if best["alpha"] == min(alphas):
-            edge.append("alpha: нижний край")
-        if best["alpha"] == max(alphas):
-            edge.append("alpha: верхний край")
+        if not rect:
+            edge.append("клетки продления: край общей сетки считает choose_hp.py")
+        else:
+            if best["sigma"] == min(sigmas):
+                edge.append("sigma: нижний край")
+            if best["sigma"] == max(sigmas):
+                edge.append("sigma: верхний край")
+            if best["alpha"] == min(alphas):
+                edge.append("alpha: нижний край")
+            if best["alpha"] == max(alphas):
+                edge.append("alpha: верхний край")
         second = sorted(cells, key=lambda x: (-x["mean_final"], x["sigma"], x["alpha"]))[1] if len(cells) > 1 else None
         rs_best = [r for r in runs.values() if r["cond"] == cond and r["hp"] == best["tag"]]
         entry = {"arm": c["arm"], "act": c["act"], "transform": c["transform"], "lam": c.get("lam", 1.0),
-                 "sigma_grid": sigmas, "alpha_grid": alphas, "cells": cells,
+                 "sigma_grid": sigmas, "alpha_grid": alphas, "rectangular": rect, "cells": cells,
                  "best": {k: best[k] for k in ("tag", "sigma", "alpha", "mean_final", "sd_final", "median_final",
                                                  "min_final", "max_final", "diverged", "n")},
                  "best_on_edge": edge,
@@ -179,6 +186,9 @@ def table_md(cond, e):
     for s in e["sigma_grid"]:
         row = []
         for a in e["alpha_grid"]:
+            if (s, a) not in by:  # клетки продления покрывают сетку не целиком
+                row.append("·")
+                continue
             x = by[(s, a)]
             cell = "%.0f" % x["mean_final"]
             if x["diverged"]:
