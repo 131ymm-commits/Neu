@@ -1,0 +1,51 @@
+{
+ "stage": "pilotA2",
+ "note": "Продление сетки у края по правилу, записанному до пилота А (journal/DECISIONS.md, 07.12.2026).",
+ "common": {
+  "episodes": 4,
+  "eval_every": 50,
+  "generations": 1000,
+  "omega": 0.1,
+  "pairs": 16
+ },
+ "seeds": [
+  9000,
+  12
+ ],
+ "conditions": [
+  {
+   "cond": "mult_l1",
+   "arm": "mult",
+   "act": "relu",
+   "transform": "none",
+   "lam": 1.0,
+   "hp": [
+    {
+     "tag": "s0.05_a0.0001",
+     "sigma": 0.05,
+     "alpha": 0.0001
+    },
+    {
+     "tag": "s0.05_a0.0003",
+     "sigma": 0.05,
+     "alpha": 0.0003
+    },
+    {
+     "tag": "s0.05_a0.001",
+     "sigma": 0.05,
+     "alpha": 0.001
+    },
+    {
+     "tag": "s0.05_a0.003",
+     "sigma": 0.05,
+     "alpha": 0.003
+    },
+    {
+     "tag": "s0.05_a0.01",
+     "sigma": 0.05,
+     "alpha": 0.01
+    }
+   ]
+  }
+ ]
+}
