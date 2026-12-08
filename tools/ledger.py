@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """ledger.py — инструменты протокола «Реестр утверждений».
 
-  add "<текст>" [--status гипотеза] [--support ...]   новое утверждение (C-###)
+  add "<текст>" [--status гипотеза] [--support ...] [--id C-NNN]
+                                                      новое утверждение; номер — наибольший + 1 или --id (из numbers_check.py next)
   set <ID> <статус> --why "<почему>" [--support ...]  смена статуса (новая запись, старые не стираются)
   render                                              пересобрать CLAIMS.md из claims.jsonl
   audit <файл.md> [--data DIR ...]                    найти в тексте числа, которых нет ни в одном файле данных
@@ -82,10 +83,28 @@ def render():
     open(os.path.join(ROOT, 'CLAIMS.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 
 
+def next_id(events, want=None):
+    """Номер нового утверждения. Без want — наибольший номер реестра + 1 (до 08.12.2026 — счёт записей: при пропуске он дал бы
+    занятый номер). want — номер из `tools/numbers_check.py next`, когда номера между заняты невлитой веткой (CLAUDE.md:
+    номера общие для всех веток): он должен быть вида C-NNN, новым и больше наибольшего в реестре."""
+    have = [e['id'] for e in events if e['op'] == 'add']
+    top = max((int(i[2:]) for i in have), default=0)
+    if want is None:
+        return f'C-{top + 1:03d}'
+    m = re.fullmatch(r'C-(\d{3,})', want)
+    if not m:
+        sys.exit(f'--id: нужен номер вида C-NNN, получено {want!r}')
+    if want in have:
+        sys.exit(f'--id: {want} уже есть в реестре')
+    if int(m.group(1)) <= top:
+        sys.exit(f'--id: номер должен быть больше наибольшего в реестре (C-{top:03d}), получено {want}')
+    return want
+
+
 def cmd_add(a):
-    ev = load(); n = 1 + sum(1 for e in ev if e['op'] == 'add')
+    ev = load()
     assert a.status in STATUSES, f'статус должен быть одним из {STATUSES}'
-    cid = f'C-{n:03d}'
+    cid = next_id(ev, getattr(a, 'id', None))
     append(dict(op='add', id=cid, text=a.text, status=a.status, support=a.support or '', ts=now()))
     render(); print(cid)
 
@@ -677,7 +696,7 @@ def cmd_check(_=None):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest='cmd', required=True)
-    x = s.add_parser('add'); x.add_argument('text'); x.add_argument('--status', default='гипотеза'); x.add_argument('--support')
+    x = s.add_parser('add'); x.add_argument('text'); x.add_argument('--status', default='гипотеза'); x.add_argument('--support'); x.add_argument('--id')
     x = s.add_parser('set'); x.add_argument('id'); x.add_argument('status'); x.add_argument('--why', required=True); x.add_argument('--support')
     s.add_parser('render')
     x = s.add_parser('audit'); x.add_argument('file'); x.add_argument('--data', nargs='*')
