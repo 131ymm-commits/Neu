@@ -1,0 +1,26 @@
+начало: 2026-12-08T05:14:07Z
+GITHUB_SHA=e4a03af5c52600fa3e312fbb25d78259b332c544 GITHUB_RUN_ID=47992562037
+процессоров: 4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+e07c392340e73b5cff8b52b455390f387667370be41be9c65586d8999054b7d2  experiments/2026-12-07_ORBIT-01/frozen.json
+f441cbda910b8fb148026e90499f2b0b2c2e68647b403ed05e9a71f2359d29e2  /home/runner/work/Neu/Neu/gha_out/orbit01_test_p00/runs_part0of20.json
+c6720cbcb4eeb9e0ea6ab3b7ccce0fd604ea3e77ae58aa70d811978e7a7c93bc  /home/runner/work/Neu/Neu/gha_out/orbit01_test_p01/runs_part1of20.json
+f7777300add9d639c0b186e5b3188898de218c170eb43b966a81b0ce3bcad27e  /home/runner/work/Neu/Neu/gha_out/orbit01_test_p02/runs_part2of20.json
+27d62e971ae118738bada5b77c67944082ce6f7afda9bc912f71c709801dd5e2  /home/runner/work/Neu/Neu/gha_out/orbit01_test_p03/runs_part3of20.json
+a02f7fd482666138c3c963a26f08ae80cc0fa6efb7bad73dbf18ff24fbd76521  /home/runner/work/Neu/Neu/gha_out/orbit01_test_p04/runs_part4of20.json
+26cdca00672f1c7b4e46f5232adbc7a6bdbb69a48be18b30e6a17e303d8d6057  /home/runner/work/Neu/Neu/gha_out/orbit01_test_p05/runs_part5of20.json
+fc305ccf0e9f48e01e9b5883269f8f0b56b2aeab2977a10abf5e3b3694284351  /home/runner/work/Neu/Neu/gha_out/orbit01_test_p06/runs_part6of20.json
+a557b6063983848e71defed1e4894feb6cfbfe99dd8d6bfed16d444022459518  /home/runner/work/Neu/Neu/gha_out/orbit01_test_p07/runs_part7of20.json
+7fc9b0757e36895c4d7058b6fbd485eeabd5f6e782490e22267d123017c625ab  /home/runner/work/Neu/Neu/gha_out/orbit01_test_p08/runs_part8of20.json
+1188f1ce70da2668fae9d02b8f4f96f49c8ddea022066df12a56bbcad224c8f5  /home/runner/work/Neu/Neu/gha_out/orbit01_test_p09/runs_part9of20.json
+27c63ec916b56cdad7577cf15c4da3567bebf8f2e8428b474d0887c93c380638  /home/runner/work/Neu/Neu/gha_out/orbit01_test_p10/runs_part10of20.json
+188b13dfc8130e12a029a2dca94f43233fc53afe663a51a0f351598a39b932ab  /home/runner/work/Neu/Neu/gha_out/orbit01_test_p11/runs_part11of20.json
+3833170cddf18e9d95cbdfd1c5e7a18408456d9b028238d726de6dd763cd3245  /home/runner/work/Neu/Neu/gha_out/orbit01_test_p12/runs_part12of20.json
+502fbc40fab0a9b136b7a2fca36feb7424e7747c5bd40f05cfc64c92fd4aeddc  /home/runner/work/Neu/Neu/gha_out/orbit01_test_p13/runs_part13of20.json
+b614d45737ba82e025732eac5a929e33645d0f374bbe2aab20a2e97b8a7799d8  /home/runner/work/Neu/Neu/gha_out/orbit01_test_p14/runs_part14of20.json
+4c967c3bcf4ee3073f344045e4eae39f659bb507302820ddd5e5faa0f6b1c229  /home/runner/work/Neu/Neu/gha_out/orbit01_test_p15/runs_part15of20.json
+ebf6663f8c35a134e575efd90b2c8c89eb2c229c04cad7cd84aac949a76a61ae  /home/runner/work/Neu/Neu/gha_out/orbit01_test_p16/runs_part16of20.json
+01c9d8a48e2a1061d3b57c727d5ed36a788775003ca35f88639289e3132610ed  /home/runner/work/Neu/Neu/gha_out/orbit01_test_p17/runs_part17of20.json
+7e3e6d56bdf057ceec16b9b23bdab3b5e35fd8b2929449c12cfd9e3b326372d6  /home/runner/work/Neu/Neu/gha_out/orbit01_test_p18/runs_part18of20.json
+55d8cb3424a5a20f9506db5a89f7a763f0026e106e004105722af74596e3f4d5  /home/runner/work/Neu/Neu/gha_out/orbit01_test_p19/runs_part19of20.json
+конец: 2026-12-08T05:14:12Z

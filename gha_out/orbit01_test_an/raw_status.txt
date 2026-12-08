@@ -1,0 +1,21 @@
+gha_out/orbit01_test_p00/runs_part0of20.json: {"commit": "507b8a7774e3e29d902ad4bb3e19831088b40c32", "error": null, "seconds": 1188.1, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+gha_out/orbit01_test_p01/runs_part1of20.json: {"commit": "507b8a7774e3e29d902ad4bb3e19831088b40c32", "error": null, "seconds": 522.4, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+gha_out/orbit01_test_p02/runs_part2of20.json: {"commit": "507b8a7774e3e29d902ad4bb3e19831088b40c32", "error": null, "seconds": 850.5, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+gha_out/orbit01_test_p03/runs_part3of20.json: {"commit": "507b8a7774e3e29d902ad4bb3e19831088b40c32", "error": null, "seconds": 821.9, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+gha_out/orbit01_test_p04/runs_part4of20.json: {"commit": "507b8a7774e3e29d902ad4bb3e19831088b40c32", "error": null, "seconds": 820.6, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+gha_out/orbit01_test_p05/runs_part5of20.json: {"commit": "507b8a7774e3e29d902ad4bb3e19831088b40c32", "error": null, "seconds": 827.3, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+gha_out/orbit01_test_p06/runs_part6of20.json: {"commit": "507b8a7774e3e29d902ad4bb3e19831088b40c32", "error": null, "seconds": 826.3, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+gha_out/orbit01_test_p07/runs_part7of20.json: {"commit": "507b8a7774e3e29d902ad4bb3e19831088b40c32", "error": null, "seconds": 625.8, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+gha_out/orbit01_test_p08/runs_part8of20.json: {"commit": "507b8a7774e3e29d902ad4bb3e19831088b40c32", "error": null, "seconds": 1189.6, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+gha_out/orbit01_test_p09/runs_part9of20.json: {"commit": "507b8a7774e3e29d902ad4bb3e19831088b40c32", "error": null, "seconds": 629.2, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+gha_out/orbit01_test_p10/runs_part10of20.json: {"commit": "507b8a7774e3e29d902ad4bb3e19831088b40c32", "error": null, "seconds": 1168.6, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+gha_out/orbit01_test_p11/runs_part11of20.json: {"commit": "507b8a7774e3e29d902ad4bb3e19831088b40c32", "error": null, "seconds": 803.4, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+gha_out/orbit01_test_p12/runs_part12of20.json: {"commit": "507b8a7774e3e29d902ad4bb3e19831088b40c32", "error": null, "seconds": 732.3, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+gha_out/orbit01_test_p13/runs_part13of20.json: {"commit": "507b8a7774e3e29d902ad4bb3e19831088b40c32", "error": null, "seconds": 1057.4, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+gha_out/orbit01_test_p14/runs_part14of20.json: {"commit": "507b8a7774e3e29d902ad4bb3e19831088b40c32", "error": null, "seconds": 889.8, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+gha_out/orbit01_test_p15/runs_part15of20.json: {"commit": "507b8a7774e3e29d902ad4bb3e19831088b40c32", "error": null, "seconds": 1150.1, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+gha_out/orbit01_test_p16/runs_part16of20.json: {"commit": "507b8a7774e3e29d902ad4bb3e19831088b40c32", "error": null, "seconds": 807.0, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+gha_out/orbit01_test_p17/runs_part17of20.json: {"commit": "507b8a7774e3e29d902ad4bb3e19831088b40c32", "error": null, "seconds": 1168.6, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+gha_out/orbit01_test_p18/runs_part18of20.json: {"commit": "507b8a7774e3e29d902ad4bb3e19831088b40c32", "error": null, "seconds": 809.6, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+gha_out/orbit01_test_p19/runs_part19of20.json: {"commit": "507b8a7774e3e29d902ad4bb3e19831088b40c32", "error": null, "seconds": 933.0, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+файлов: 20; с полем error: 0; без вывода: 0; другого вида: 0; с меткой сбоя задания: 0
