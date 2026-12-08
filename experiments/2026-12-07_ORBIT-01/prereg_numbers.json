@@ -1,0 +1,23 @@
+{
+ "note": "ORBIT-01: числа регистрации, которые читает make_report.py; пишет make_prereg.py из json раннеров",
+ "T": -410.0,
+ "n_seeds": 400,
+ "runs": 8480,
+ "parts": 20,
+ "generations": 250,
+ "alpha_per_test": 0.00625,
+ "margin": 0.15,
+ "power_differs_label": 0.92525,
+ "equivalent_label_at_zero": 0.92465,
+ "false_differs": 0.00625,
+ "false_equivalent": 0.00785,
+ "w_diff": 7.2098,
+ "w_eq": 6.8801,
+ "w_diff_union_of_two": 6.2098,
+ "interaction_gets_verdict": false,
+ "retune_same": true,
+ "first_test_seed": 100000,
+ "frozen_json_sha256": "e07c392340e73b5cff8b52b455390f387667370be41be9c65586d8999054b7d2",
+ "dry_test": "orbit01_dry_test5",
+ "draft": false
+}
