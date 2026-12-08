@@ -1,5 +1,5 @@
 {
- "note": "Вызовы инструментов сессии, в чьих аргументах есть пути вывода теста ORBIT-01 (gha_out, orbit01_test_p, runs_part), от регистрации до конца задания разбора. Собрано поиском по транскрипту сессии; command_head — начало команды как есть. Разметку «что это за вызов» см. в report_notes.json.",
+ "note": "Вызовы инструментов сессии, в чьих аргументах есть пути вывода теста ORBIT-01 (gha_out, orbit01_test_p, runs_part), от регистрации до конца задания разбора. Собрано поиском по транскрипту сессии; command_head — начало команды как есть. Разметку «что это за вызов» см. в report_notes.json. Поля mentions_raw_status и mentions_steps_txt добавлены 08.12.2026 после независимой проверки черновика (находка 22): есть ли в полном тексте аргументов вызова слова «raw_status» и «steps.txt». Поле runs_raw_status_py — вызов `python3 tools/raw_status.py` командой оболочки на выводе теста (поиск по полному тексту команд окна нашёл один: 05:11:53 UTC).",
  "window_utc": [
   "2026-12-08T04:44:00",
   "2026-12-08T05:14:30"
@@ -11,126 +11,180 @@
    "tool": "Bash",
    "mentions_runs_part": false,
    "mentions_log_txt": false,
-   "command_head": "NOW=\"$(date -u +'%H:%M UTC')\" && cat >> journal/DECISIONS.md <<EOF ## 08.12.2026, $NOW — ORBIT-01: сухой прогон 5 прошёл; регистрация **Слова автора (08.12.2026, дословно):** «Во время твоей работы у меня закончился лими"
+   "command_head": "NOW=\"$(date -u +'%H:%M UTC')\" && cat >> journal/DECISIONS.md <<EOF ## 08.12.2026, $NOW — ORBIT-01: сухой прогон 5 прошёл; регистрация **Слова автора (08.12.2026, дословно):** «Во время твоей работы у меня закончился лими",
+   "mentions_raw_status": true,
+   "mentions_steps_txt": false,
+   "runs_raw_status_py": false
   },
   {
    "time_utc": "2026-12-08T04:45:18",
    "tool": "Bash",
    "mentions_runs_part": false,
    "mentions_log_txt": false,
-   "command_head": "S=/tmp/claude-0/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78/scratchpad && python3 $S/mk_wrappers.py /home/user/Neu d62227c3 && cat gha_par/orbit01_test_p07.sh && for f in gha_par/orbit01_test_p*.sh; do bash -n \"$"
+   "command_head": "S=/tmp/claude-0/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78/scratchpad && python3 $S/mk_wrappers.py /home/user/Neu d62227c3 && cat gha_par/orbit01_test_p07.sh && for f in gha_par/orbit01_test_p*.sh; do bash -n \"$",
+   "mentions_raw_status": false,
+   "mentions_steps_txt": false,
+   "runs_raw_status_py": false
   },
   {
    "time_utc": "2026-12-08T04:45:26",
    "tool": "Bash",
    "mentions_runs_part": false,
    "mentions_log_txt": false,
-   "command_head": "S=/tmp/claude-0/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78/scratchpad && git add gha_par/orbit01_test_p*.sh && git status --short | head -30 | awk '{print $1}' | sort | uniq -c && git -c user.name=\"Claude\" -c us"
+   "command_head": "S=/tmp/claude-0/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78/scratchpad && git add gha_par/orbit01_test_p*.sh && git status --short | head -30 | awk '{print $1}' | sort | uniq -c && git -c user.name=\"Claude\" -c us",
+   "mentions_raw_status": false,
+   "mentions_steps_txt": false,
+   "runs_raw_status_py": false
   },
   {
    "time_utc": "2026-12-08T04:52:26",
    "tool": "Bash",
    "mentions_runs_part": false,
    "mentions_log_txt": false,
-   "command_head": "grep -n \"twins\\|median_first_hit\\|ever_solved\\|drift_median\\|\\\"diverged\\\"\\|index_median\\|share_between\\|diverged_pairs\\|\\\"compared\\\"\" analyze_orbit.py | head -50; echo; cat /home/user/Neu/gha_par/orbit01_test_p07.sh; ech"
+   "command_head": "grep -n \"twins\\|median_first_hit\\|ever_solved\\|drift_median\\|\\\"diverged\\\"\\|index_median\\|share_between\\|diverged_pairs\\|\\\"compared\\\"\" analyze_orbit.py | head -50; echo; cat /home/user/Neu/gha_par/orbit01_test_p07.sh; ech",
+   "mentions_raw_status": false,
+   "mentions_steps_txt": false,
+   "runs_raw_status_py": false
   },
   {
    "time_utc": "2026-12-08T04:57:05",
    "tool": "Write",
    "mentions_runs_part": true,
    "mentions_log_txt": false,
-   "command_head": "Write /home/user/Neu/experiments/2026-12-07_ORBIT-01/make_report.py"
+   "command_head": "Write /home/user/Neu/experiments/2026-12-07_ORBIT-01/make_report.py",
+   "mentions_raw_status": true,
+   "mentions_steps_txt": true,
+   "runs_raw_status_py": false
   },
   {
    "time_utc": "2026-12-08T04:57:34",
    "tool": "Bash",
    "mentions_runs_part": false,
    "mentions_log_txt": false,
-   "command_head": "S=/tmp/claude-0/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78/scratchpad; rm -rf $S/rep && git clone -q --no-checkout --local /home/user/Neu $S/rep 2>&1 | tail -2; cd $S/rep && git sparse-checkout set experiments/2"
+   "command_head": "S=/tmp/claude-0/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78/scratchpad; rm -rf $S/rep && git clone -q --no-checkout --local /home/user/Neu $S/rep 2>&1 | tail -2; cd $S/rep && git sparse-checkout set experiments/2",
+   "mentions_raw_status": false,
+   "mentions_steps_txt": false,
+   "runs_raw_status_py": false
   },
   {
    "time_utc": "2026-12-08T04:58:19",
    "tool": "Bash",
    "mentions_runs_part": true,
    "mentions_log_txt": false,
-   "command_head": "S=/tmp/claude-0/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78/scratchpad; cat > $S/dbg_report.py <<'EOF' #!/usr/bin/env python3 # -*- coding: utf-8 -*- \"\"\"ОТЛАДКА генератора отчёта ORBIT-01 на ВЫДУМАННЫХ числах (sy"
+   "command_head": "S=/tmp/claude-0/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78/scratchpad; cat > $S/dbg_report.py <<'EOF' #!/usr/bin/env python3 # -*- coding: utf-8 -*- \"\"\"ОТЛАДКА генератора отчёта ORBIT-01 на ВЫДУМАННЫХ числах (sy",
+   "mentions_raw_status": false,
+   "mentions_steps_txt": true,
+   "runs_raw_status_py": false
   },
   {
    "time_utc": "2026-12-08T05:01:51",
    "tool": "Bash",
    "mentions_runs_part": true,
    "mentions_log_txt": false,
-   "command_head": "S=/tmp/claude-0/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78/scratchpad; $S/dbg_run.sh A 2>&1 | tail -1; cat > $S/dbg_neg.py <<'EOF' #!/usr/bin/env python3 # -*- coding: utf-8 -*- \"\"\"ОТЛАДКА: каждая сверка генерат"
+   "command_head": "S=/tmp/claude-0/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78/scratchpad; $S/dbg_run.sh A 2>&1 | tail -1; cat > $S/dbg_neg.py <<'EOF' #!/usr/bin/env python3 # -*- coding: utf-8 -*- \"\"\"ОТЛАДКА: каждая сверка генерат",
+   "mentions_raw_status": true,
+   "mentions_steps_txt": true,
+   "runs_raw_status_py": false
   },
   {
    "time_utc": "2026-12-08T05:02:27",
    "tool": "Bash",
    "mentions_runs_part": false,
    "mentions_log_txt": false,
-   "command_head": "S=/tmp/claude-0/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78/scratchpad; cat > $S/dbg_mut.py <<'EOF' #!/usr/bin/env python3 # -*- coding: utf-8 -*- \"\"\"ОТЛАДКА: редкие ветви генератора на подправленном outcome.json"
+   "command_head": "S=/tmp/claude-0/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78/scratchpad; cat > $S/dbg_mut.py <<'EOF' #!/usr/bin/env python3 # -*- coding: utf-8 -*- \"\"\"ОТЛАДКА: редкие ветви генератора на подправленном outcome.json",
+   "mentions_raw_status": false,
+   "mentions_steps_txt": false,
+   "runs_raw_status_py": false
   },
   {
    "time_utc": "2026-12-08T05:02:35",
    "tool": "Bash",
    "mentions_runs_part": false,
    "mentions_log_txt": false,
-   "command_head": "S=/tmp/claude-0/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78/scratchpad; cd $S/rep && E=experiments/2026-12-07_ORBIT-01 && python3 tools/ledger.py audit $E/REPORT-ORBIT-01.md --data gha_out/orbit01_test_an $E/repo"
+   "command_head": "S=/tmp/claude-0/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78/scratchpad; cd $S/rep && E=experiments/2026-12-07_ORBIT-01 && python3 tools/ledger.py audit $E/REPORT-ORBIT-01.md --data gha_out/orbit01_test_an $E/repo",
+   "mentions_raw_status": false,
+   "mentions_steps_txt": false,
+   "runs_raw_status_py": false
   },
   {
    "time_utc": "2026-12-08T05:02:40",
    "tool": "Bash",
    "mentions_runs_part": false,
    "mentions_log_txt": false,
-   "command_head": "S=/tmp/claude-0/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78/scratchpad; cd $S/rep && E=experiments/2026-12-07_ORBIT-01 && python3 tools/ledger.py audit $E/REPORT-ORBIT-01.md --data gha_out/orbit01_test_an $E/repo"
+   "command_head": "S=/tmp/claude-0/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78/scratchpad; cd $S/rep && E=experiments/2026-12-07_ORBIT-01 && python3 tools/ledger.py audit $E/REPORT-ORBIT-01.md --data gha_out/orbit01_test_an $E/repo",
+   "mentions_raw_status": false,
+   "mentions_steps_txt": false,
+   "runs_raw_status_py": false
   },
   {
    "time_utc": "2026-12-08T05:02:59",
    "tool": "Bash",
    "mentions_runs_part": false,
    "mentions_log_txt": false,
-   "command_head": "S=/tmp/claude-0/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78/scratchpad; cd /home/user/Neu/experiments/2026-12-07_ORBIT-01 && python3 - <<'EOF' p = \"make_report.py\" s = open(p, encoding=\"utf-8\").read() c = s.count"
+   "command_head": "S=/tmp/claude-0/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78/scratchpad; cd /home/user/Neu/experiments/2026-12-07_ORBIT-01 && python3 - <<'EOF' p = \"make_report.py\" s = open(p, encoding=\"utf-8\").read() c = s.count",
+   "mentions_raw_status": true,
+   "mentions_steps_txt": true,
+   "runs_raw_status_py": false
   },
   {
    "time_utc": "2026-12-08T05:05:53",
    "tool": "Write",
    "mentions_runs_part": true,
    "mentions_log_txt": false,
-   "command_head": "Write /home/user/Neu/experiments/2026-12-07_ORBIT-01/checks_report.py"
+   "command_head": "Write /home/user/Neu/experiments/2026-12-07_ORBIT-01/checks_report.py",
+   "mentions_raw_status": true,
+   "mentions_steps_txt": true,
+   "runs_raw_status_py": false
   },
   {
    "time_utc": "2026-12-08T05:11:53",
    "tool": "Bash",
    "mentions_runs_part": true,
    "mentions_log_txt": false,
-   "command_head": "git stash -q -u && git pull -q --no-rebase origin claude/pensive-franklin-1y9fv5 2>&1 | tail -2; git stash pop -q; git log --oneline -1; git status --short | head; ls -d gha_out/orbit01_test_p* | wc -l; ls gha_out/ | gre"
+   "command_head": "git stash -q -u && git pull -q --no-rebase origin claude/pensive-franklin-1y9fv5 2>&1 | tail -2; git stash pop -q; git log --oneline -1; git status --short | head; ls -d gha_out/orbit01_test_p* | wc -l; ls gha_out/ | gre",
+   "mentions_raw_status": true,
+   "mentions_steps_txt": true,
+   "runs_raw_status_py": true
   },
   {
    "time_utc": "2026-12-08T05:12:25",
    "tool": "Bash",
    "mentions_runs_part": true,
    "mentions_log_txt": true,
-   "command_head": "python3 - <<'EOF' import json p = \"/root/.claude/projects/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78.jsonl\" hits = [] for line in open(p, encoding=\"utf-8\"): try: o = json.loads(line) except Exception: continue t"
+   "command_head": "python3 - <<'EOF' import json p = \"/root/.claude/projects/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78.jsonl\" hits = [] for line in open(p, encoding=\"utf-8\"): try: o = json.loads(line) except Exception: continue t",
+   "mentions_raw_status": false,
+   "mentions_steps_txt": false,
+   "runs_raw_status_py": false
   },
   {
    "time_utc": "2026-12-08T05:12:32",
    "tool": "Bash",
    "mentions_runs_part": false,
    "mentions_log_txt": false,
-   "command_head": "grep -n \"^## \\|^### \" journal/DECISIONS.md | tail -4 && date -u +\"%H:%M UTC\" && python3 - <<'EOF' import json, re, glob secs = [] for p in sorted(glob.glob(\"gha_out/orbit01_test_p*/steps.txt\")): m = re.search(r\"код 0, (\\"
+   "command_head": "grep -n \"^## \\|^### \" journal/DECISIONS.md | tail -4 && date -u +\"%H:%M UTC\" && python3 - <<'EOF' import json, re, glob secs = [] for p in sorted(glob.glob(\"gha_out/orbit01_test_p*/steps.txt\")): m = re.search(r\"код 0, (\\",
+   "mentions_raw_status": false,
+   "mentions_steps_txt": true,
+   "runs_raw_status_py": false
   },
   {
    "time_utc": "2026-12-08T05:12:54",
    "tool": "Bash",
    "mentions_runs_part": true,
    "mentions_log_txt": true,
-   "command_head": "S=/tmp/claude-0/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78/scratchpad && cat >> journal/DECISIONS.md <<'EOF' ## 08.12.2026, 05:13 UTC — ORBIT-01: тест досчитан; генератор отчёта и его проверки закоммичены до зад"
+   "command_head": "S=/tmp/claude-0/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78/scratchpad && cat >> journal/DECISIONS.md <<'EOF' ## 08.12.2026, 05:13 UTC — ORBIT-01: тест досчитан; генератор отчёта и его проверки закоммичены до зад",
+   "mentions_raw_status": true,
+   "mentions_steps_txt": true,
+   "runs_raw_status_py": false
   },
   {
    "time_utc": "2026-12-08T05:13:15",
    "tool": "Bash",
    "mentions_runs_part": false,
    "mentions_log_txt": false,
-   "command_head": "S=/tmp/claude-0/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78/scratchpad && cat > gha_par/orbit01_test_an.sh <<'EOF' #!/bin/bash # ORBIT-01 (КВ-2, слово автора 07.12.2026: «Да, делай КВ-1 и КВ-2»): разбор теста — о"
+   "command_head": "S=/tmp/claude-0/-home-user-Neu/03008641-4ca3-5bdb-9d1c-c6bfbcad7f78/scratchpad && cat > gha_par/orbit01_test_an.sh <<'EOF' #!/bin/bash # ORBIT-01 (КВ-2, слово автора 07.12.2026: «Да, делай КВ-1 и КВ-2»): разбор теста — о",
+   "mentions_raw_status": false,
+   "mentions_steps_txt": false,
+   "runs_raw_status_py": false
   }
  ]
 }

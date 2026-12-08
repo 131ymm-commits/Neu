@@ -12,7 +12,10 @@
                                с суммой, которую записало задание разбора (machine.txt);
   gha_par/orbit01_test_*.sh  — обёртки заданий (сверка текста, PREREG §12, п. 5);
   prereg_numbers.json, expectations_after_pilot.json, bets.json, frozen.json, PREREG-ORBIT-01.md — как в коммите регистрации;
-  DEVIATIONS.md, report_notes.json (если есть), council_report.json (оценка совета; без него — с ключом --draft).
+  DEVIATIONS.md, report_notes.json (если есть), council_report.json (оценка совета; без него — с ключом --draft);
+  pilot_numbers.json           — числа пилотов Б и расчёта мощности из json раннеров (make_pilot_numbers.py);
+  gha_out/orbit01_posthoc_ever/ (если есть) — пост-хок задание: те же проверки по мере «хоть раз был не ниже T»;
+  report_check.json (если есть) — разбор находок независимой проверки черновика (вердикт, основание, что сделано).
 
 Вердиктов не выносит и ничего в них не пересчитывает: ярлыки и чтение — из outcome.json (outcome_orbit.py, заморожен).
 Что делает сам:
@@ -21,7 +24,8 @@
      регистрации по её началу и называется в отчёте номером;
   3) правило знака у V4 (PREREG §4): «различие» с обратным знаком читается как не пройденный контроль;
   4) исходы ожиданий П1–П10 по правилам expectations_after_pilot.json (PREREG §10);
-  5) таблицы.
+  5) таблицы;
+  6) сверку строк таблиц пилотов PREREG с pilot_numbers.json и сверки пост-хок задания (шаги, суммы, самопроверка).
 Числа, которых нет в json раннера как есть (минуты, суммы времени, счёт Брайера без зависимых строк, номера строк PREREG,
 постоянные из текста регистрации), пишутся в report_numbers.json — для сверки `ledger.py audit`.
 Если не сошлась любая сверка, отчёт не пишется: код 1 и список причин.
@@ -94,6 +98,15 @@ def pv(p):
     if p >= 0.001:
         return n(p, 4) if p < 0.01 else n(p, 3)
     return ("%.2g" % p).replace(".", ",").replace("-", "−")
+
+
+def ru_nums(s):
+    """Дроби в строке, написанной кодом разбора: точка -> запятая, дефис-минус -> минус, хвостовые нули убраны
+    (как у n()). Имена условий (iso_l0.25) не трогает. Значений не меняет."""
+    def f(m):
+        frac = m.group(3) if m.group(4) else m.group(3).rstrip("0")
+        return ("−" if m.group(1) == "-" else m.group(1)) + m.group(2) + ("," + frac if frac else "") + (m.group(4) or "").replace("-", "−")
+    return re.sub(r"(?<![\w.,])([+-]?)(\d+)\.(\d+)(e[+-]?\d+)?(?![\w.])", f, s)
 
 
 def ts(z):
@@ -278,6 +291,65 @@ gen_after = [c for c in gen_commits if c not in gen_before]
 need(DRAFT or not gen_dirty, "генератор отчёта изменён и не закоммичен (для черновика — ключ --draft)")
 LENS = J(H, "council_report.json") if os.path.exists(os.path.join(H, "council_report.json")) else None
 need(DRAFT or LENS is not None, "нет council_report.json (оценка совета); для черновика — ключ --draft")
+RCHK = J(H, "report_check.json") if os.path.exists(os.path.join(H, "report_check.json")) else None
+
+# ---------- числа пилотов Б (make_pilot_numbers.py): строки таблиц PREREG с ними сходятся
+PIL = J(H, "pilot_numbers.json") if os.path.exists(os.path.join(H, "pilot_numbers.json")) else None
+ISO_PTS, DIAG_PTS = ["1/16", "1/4", "1/2", "1", "2", "4", "16"], ["1/16", "1/4", "1", "4", "16"]
+if need(PIL is not None, "нет pilot_numbers.json (python3 %s/make_pilot_numbers.py)" % REL):
+    for arm, pts in (("iso", ISO_PTS), ("diag", DIAG_PTS)):
+        cells = []
+        for r in PIL["pilots"]:
+            need(len({r[arm][p]["n"] for p in pts}) == 1, "pilot_numbers.json: у %s в пилоте %s разное число сидов по точкам" % (arm, r["stage"]))
+            cells.append("; ".join(str(r[arm][p]["solved"]) for p in pts) + " из %d" % r[arm][pts[0]]["n"])
+        row = "| `%s` при λ = %s | %s |" % (arm, "; ".join(pts), " | ".join(cells))
+        need(sum(1 for l in PREREG_LINES if l.strip() == row) == 1, "строка таблицы пилотов PREREG не сходится с pilot_numbers.json: %s" % row)
+    for r in PIL["pilots"]:
+        row = "| %d | %s | %s |" % (r["generations"], n(float(r["T"]), 0),
+                                    " | ".join("%d из %d" % (r["iso"][p]["solved"], r["iso"][p]["n"]) for p in ("1/4", "1/2", "1", "2")))
+        need(sum(1 for l in PREREG_LINES if l.strip() == row) == 1, "строка таблицы «скорость» PREREG не сходится с pilot_numbers.json: %s" % row)
+    need([r["generations"] for r in PIL["pilots"]] == [1000, 500, PN["generations"]] and PIL["pilots"][2]["T"] == PN["T"],
+         "pilot_numbers.json: бюджеты пилотов не 1000, 500 и бюджет теста или порог третьего не порог теста")
+
+# ---------- пост-хок задание «хоть раз» (если есть): шаги, суммы, самопроверка
+PH_DIR = os.path.join(ROOT, "gha_out", "orbit01_posthoc_ever")
+PH, PH_SHA, PH_RUN = None, None, None
+if os.path.isdir(PH_DIR):
+    PH = J(PH_DIR, "posthoc_ever.json")
+    ph_steps = rd(PH_DIR, "steps.txt").splitlines()
+    need(len(ph_steps) == 2 and re.fullmatch(r"сверка замороженных файлов: код 0, \d+ с", ph_steps[0]) is not None
+         and re.fullmatch(r"пост-хок: мера «хоть раз»: код 0, \d+ с", ph_steps[1]) is not None,
+         "шаги пост-хок задания не те или не с кодом 0: %s" % ph_steps)
+    ph_mach = rd(PH_DIR, "machine.txt").splitlines()
+    need(FROZEN_LINE in ph_mach, "в machine.txt пост-хок задания нет суммы frozen.json из коммита регистрации")
+    m = re.search(r"GITHUB_SHA=([0-9a-f]{40}) GITHUB_RUN_ID=(\d+)", "\n".join(ph_mach))
+    PH_SHA, PH_RUN = (m.group(1), int(m.group(2))) if m else (None, None)
+    if need(PH_SHA is not None and AN_SHA is not None, "в machine.txt пост-хок задания нет GITHUB_SHA"):
+        need(PH_SHA != AN_SHA and is_ancestor(AN_SHA, PH_SHA), "пост-хок задание шло на коммите, который не идёт после задания разбора")
+    ph_sums = {}
+    for l in ph_mach:
+        lm = re.fullmatch(r"([0-9a-f]{64})  (.+)", l)
+        if lm:
+            ph_sums[lm.group(2)] = lm.group(1)
+    need([v for p, v in ph_sums.items() if p.endswith("gha_out/orbit01_test_an/test.json")] == [sha_file(os.path.join(AN, "test.json"))],
+         "пост-хок задание читало не тот test.json, что лежит в ветке")
+    ph_parts = {}
+    for p, v in ph_sums.items():
+        lm = re.fullmatch(r".*gha_out/(orbit01_test_p[^/]+)/(runs_part\d+of\d+\.json)", p)
+        if lm:
+            ph_parts[(lm.group(1), lm.group(2))] = v
+    need(ph_parts == an_part_sums, "пост-хок задание читало не те файлы частей, что задание разбора")
+    need([v for p, v in ph_sums.items() if p.endswith("/posthoc_ever.py")] == [sha_file(os.path.join(H, "posthoc_ever.py"))],
+         "posthoc_ever.py в ветке не тот, которым шло пост-хок задание")
+    need(PH["self_check"]["mismatches"] == [] and PH["self_check"]["compared"] > 0, "самопроверка пост-хок скрипта не чистая")
+    need(PH["T"] == PN["T"] and PH["margin"] == PN["margin"] and PH["alpha_per_confirmatory"] == T["alpha_per_confirmatory"],
+         "пост-хок задание шло с другим порогом, границей или уровнем")
+    for k in T["checks"]["confirmatory"]:
+        need(PH["checks"]["confirmatory"][k]["final"]["verdict"] == T["checks"]["confirmatory"][k]["verdict"],
+             "пост-хок: ярлык %s по мере регистрации не равен ярлыку разбора" % k)
+    for c in T["conditions"]:
+        need(PH["conditions"][c]["final"] == T["conditions"][c]["solved"] and PH["conditions"][c]["ever_share"] == T["conditions"][c]["ever_solved_share"],
+             "пост-хок: числа условия %s не равны числам разбора" % c)
 if problems:
     stop(problems)
 
@@ -323,7 +395,23 @@ LINE = {
     "dip": prereg_line("- **Провал в точке настройки: два чтения**"),
     "retry": prereg_line("- **Сбой счёта и повтор части**"),
     "checks": prereg_line("  5. Отчёт — из `test.json` и `outcome.json` этого задания."),
+    "final_def": prereg_line("- **Поиск.** Зеркальные пары:"),
+    "solved_def": prereg_line("- **«Решено»** — итог прогона не ниже порога T."),
+    "verdict_fn": prereg_line("- **Функция вердикта**"),
+    "k78power": prereg_line("- K7 и K8 — разность разностей на шкале долей"),
+    "n_rule": prereg_line("- **Число сидов — 400.**"),
+    "look": prereg_line("  - Решение о повторе принимается до разбора"),
+    "up_reason": prereg_line("  - «Различие вверх» исполняет гипотезу 03.12"),
+    "expect": prereg_line("- **Чего ждать.**"),
+    "cpu": prereg_line("- Побитовое совпадение счёта между раннерами"),
+    "pilot_table": prereg_line("| `iso` при λ = 1/16; 1/4; 1/2; 1; 2; 4; 16 |"),
 }
+UP_REASON = "Рассуждение, из которого я ждал зависимости (вдали от точки настройки шаг в функции неудачен), знаком «вверх» не подтверждается."
+UNSET_NOTE = "Исход «не установлено» опровержением не является."
+FINAL_REASON = "выбор лучших по правде был бы отбором по правде"
+assert UP_REASON in PREREG_LINES[LINE["up_reason"] - 1] and UNSET_NOTE in PREREG_LINES[LINE["expect"] - 1]
+assert FINAL_REASON in PREREG_LINES[LINE["final_def"] - 1]
+assert "Итог прогона — веса после последнего поколения" in PREREG_LINES[LINE["final_def"] - 1]
 keep("prereg_lines", {k: v for k, v in LINE.items()})
 
 
@@ -332,7 +420,7 @@ def share(c):
 
 
 def ci(c):
-    return "%s…%s" % (n(cs[c]["solved_ci95"][0], 3), n(cs[c]["solved_ci95"][1], 3))
+    return "%s…%s" % (n(cs[c]["solved_ci95"][0], 4), n(cs[c]["solved_ci95"][1], 4))
 
 
 # ---------- счёт: время
@@ -344,7 +432,7 @@ keep("analysis_run_id", AN_RUN)
 keep("parts_count", len(part_dirs)); keep("wrappers_count", len(wrappers)); keep("frozen_files", len(FZ["sha256"]))
 keep("seed_last", PN["first_test_seed"] + N - 1)
 keep("processors", cpus)
-keep("references", {"ERRORS": [367], "note": "номера записей journal/ERRORS.md, на которые ссылается текст отчёта"})
+keep("references", {"ERRORS": [367, 369], "note": "номера записей journal/ERRORS.md, на которые ссылается текст отчёта"})
 
 # ---------- V4: правило знака (PREREG §4)
 V4_SIGN_OK = g["V4"]["diff"] is not None and g["V4"]["diff"] < 0
@@ -357,6 +445,11 @@ READ_KEY = {"iso": "iso (K1, K2)", "diag": "diag (K5, K6)"}
 RULE_GEN = {"iso": "изотропного поиска", "diag": "поиска с покоординатной σ"}
 SCOPE = "Маятник, сеть 3–16–16–1, поиск зеркальными парами без нормировки наград, сдвиг баланса слоёв в 4 раза, %d сидов." % N
 MEASURE = "доля прогонов, дошедших до T = %s за %d поколений," % (n(float(T_VAL), 0), GENS)
+MEASURE_DEF = ("Определение меры (PREREG, строки %d и %d): прогон «дошёл», если правда весов после последнего, %d-го, поколения не ниже T; "
+               "прогон, который был не ниже T на записанном поколении и закончил ниже, дошедшим не считается." % (
+                   LINE["final_def"], LINE["solved_def"], GENS))
+LEVEL_PCT = keep("verdict_interval_level_percent", round(100.0 * (1.0 - 2.0 * ALPHA), 4))
+FAMILY = int(round(T["params"]["alpha_family"] / ALPHA))
 adapt = ck["adapt"]
 DIAG_CAVEAT = ("Оговорка: покоординатная σ на этом бюджете почти не подстраивается (медиана показателя подстройки в тесте: "
                "λ = 1/4 — %s; λ = 4 — %s при полной подстройке 1), так что это запись о поиске с покоординатной записью σ "
@@ -366,7 +459,23 @@ DIAG_CAVEAT = ("Оговорка: покоординатная σ на этом 
 def numbers_of(k):
     r = conf[k]
     return "%s против %s, разность %s (интервал 95 %% %s…%s; p = %s)" % (
-        share(r["spec"]["a"]), share(r["spec"]["b"]), sg(r["diff"], 4), sg(r["ci95"][0]), sg(r["ci95"][1]), pv(r["p_mcnemar_exact"]))
+        share(r["spec"]["a"]), share(r["spec"]["b"]), sg(r["diff"], 4), sg(r["ci95"][0], 4), sg(r["ci95"][1], 4), pv(r["p_mcnemar_exact"]))
+
+
+def tost_of(k):
+    r = conf[k]
+    return "интервал вердикта (уровень %s %%) %s…%s" % (n(LEVEL_PCT, 2), sg(r["ci_tost"][0], 4), sg(r["ci_tost"][1], 4))
+
+
+def posthoc_sentence(k):
+    """Пост-хок чтение меры «хоть раз» для записи реестра (если задание есть). Вердикта не меняет."""
+    if PH is None:
+        return ""
+    c = PH["checks"]["confirmatory"][k]
+    e = c["ever"]
+    return (" Пост-хок, после данных (вердикта не меняет): по второму чтению меры — «хоть раз был не ниже T на записанном поколении» — "
+            "ярлык %s: «%s» (разность %s, интервал вердикта %s…%s)." % (
+                "тот же" if c["same_verdict"] else "другой", e["verdict"], sg(e["diff"], 4), sg(e["ci_tost"][0], 4), sg(e["ci_tost"][1], 4)))
 
 
 def registry_point(k, arm, pt):
@@ -376,7 +485,7 @@ def registry_point(k, arm, pt):
     l = lab[k]
     machine = O["reading"][READ_KEY[arm]]["by_point"][pt]
     subj = "%s с настройками из точки 1 %s в точке %s" % (RULE_GEN[arm], MEASURE, pt)   # «у …» ставит ветвь
-    tail = " " + SCOPE + (" " + DIAG_CAVEAT if arm == "diag" else "")
+    tail = posthoc_sentence(k) + " " + MEASURE_DEF + " " + SCOPE + (" " + DIAG_CAVEAT if arm == "diag" else "")
     side = "ниже" if l["diff"] < 0 else "выше"
     if l["label"] == DIFFERS:
         word = {"различие, доля решённых ниже": "ниже", "различие, доля решённых выше": "выше"}[machine]
@@ -386,8 +495,11 @@ def registry_point(k, arm, pt):
                 "claim": "У %s %s, чем в точке 1: %s. Первая проверка, повтора нет.%s" % (subj, word, numbers_of(k), tail)}
     if l["label"] == EQUIV:
         r = conf[k]
-        text = "У %s та же, что в точке 1, в пределах ±%s: %s; интервал вердикта %s…%s.%s" % (
-            subj, n(MARGIN, 2), numbers_of(k), sg(r["ci_tost"][0]), sg(r["ci_tost"][1]), tail)
+        low_side = r["ci_tost"][0] + MARGIN < MARGIN - r["ci_tost"][1]
+        reserve = keep("reserve_to_margin_" + k, round(min(r["ci_tost"][0] + MARGIN, MARGIN - r["ci_tost"][1]), 4))
+        text = ("У %s та же, что в точке 1, в пределах ±%s — по правилу эквивалентности: отличается не больше чем на %s; "
+                "о равенстве долей запись не говорит. Числа: %s; %s; до границы %s остаётся %s.%s" % (
+                    subj, n(MARGIN, 2), n(MARGIN, 2), numbers_of(k), tost_of(k), ("−" if low_side else "+") + n(MARGIN, 2), n(reserve, 4), tail))
         if V4_PASS:
             return {"check": k, "branch": "«эквивалентно»", "status": "разницы нет", "weight": PN["w_eq"], "weight_text": n(PN["w_eq"], 2),
                     "line": LINE[EQUIV], "claim": text}
@@ -396,11 +508,12 @@ def registry_point(k, arm, pt):
     if l["label"] == SMALL:
         assert machine == "отличие есть (доля %s), но меньше интересного" % side, (k, machine)
         return {"check": k, "branch": "«различие меньше интересного»", "status": "гипотеза", "weight": None, "line": LINE[SMALL],
-                "claim": "Запись исхода: отличие есть, но меньше %s. У %s %s, чем в точке 1: %s; интервал вердикта %s…%s.%s" % (
-                    n(MARGIN, 2), subj, side, numbers_of(k), sg(conf[k]["ci_tost"][0]), sg(conf[k]["ci_tost"][1]), tail)}
+                "claim": "Запись исхода: отличие есть, но меньше %s. У %s %s, чем в точке 1: %s; %s.%s" % (
+                    n(MARGIN, 2), subj, side, numbers_of(k), tost_of(k), tail)}
     assert l["label"] == UNSET and machine == UNSET, (k, l["label"], machine)
     return {"check": k, "branch": "«не установлено»", "status": "гипотеза", "weight": None, "line": LINE[UNSET],
-            "claim": "Запись исхода: не установлено, отличается ли у %s от доли в точке 1: %s.%s" % (subj, numbers_of(k), tail)}
+            "claim": "Запись исхода: не установлено, отличается ли у %s от доли в точке 1: %s; %s. Уровень проверки %s (семья из %d). %s%s" % (
+                subj, numbers_of(k), tost_of(k), n(ALPHA, 5), FAMILY, UNSET_NOTE[:-1] + " (PREREG, строка %d)." % LINE["expect"], tail)}
 
 
 REGS = [registry_point(*p) for p in POINTS]
@@ -475,12 +588,12 @@ def k_table(o, t):
         if "diff" in r:
             rows.append("| %s | `%s` − `%s` | %d и %d из %d | %s | %d / %d | %s | %s…%s | %s…%s | %s |" % (
                 k, r["spec"]["a"], r["spec"]["b"], t["conditions"][r["spec"]["a"]]["solved"], t["conditions"][r["spec"]["b"]]["solved"], r["n"],
-                sg(r["diff"], 4), r["n10"], r["n01"], pv(r["p_mcnemar_exact"]), sg(r["ci95"][0]), sg(r["ci95"][1]),
-                sg(r["ci_tost"][0]), sg(r["ci_tost"][1]), l["label"]))
+                sg(r["diff"], 4), r["n10"], r["n01"], pv(r["p_mcnemar_exact"]), sg(r["ci95"][0], 4), sg(r["ci95"][1], 4),
+                sg(r["ci_tost"][0], 4), sg(r["ci_tost"][1], 4), l["label"]))
         else:
             rows.append("| %s | (`%s` − `%s`) − (`%s` − `%s`) | — | %s | — | — | %s…%s | — | описание, без ярлыка |" % (
                 k, r["spec"]["a1"], r["spec"]["b1"], r["spec"]["a2"], r["spec"]["b2"], sg(r["diff_of_diffs"], 4),
-                sg(r["ci95"][0]), sg(r["ci95"][1])))
+                sg(r["ci95"][0], 4), sg(r["ci95"][1], 4)))
     return "\n".join(rows)
 
 
@@ -490,17 +603,17 @@ def paired_table(block, names=None):
         r = block[k]
         rows.append("| %s | `%s` − `%s` | %d и %d из %d | %s | %d / %d | %s…%s |" % (
             k, r["spec"]["a"], r["spec"]["b"], cs[r["spec"]["a"]]["solved"], cs[r["spec"]["b"]]["solved"], r["n"], sg(r["diff"], 4),
-            r["n10"], r["n01"], sg(r["ci95"][0]), sg(r["ci95"][1])))
+            r["n10"], r["n01"], sg(r["ci95"][0], 4), sg(r["ci95"][1], 4)))
     return "\n".join(rows)
 
 
 def cond_table(conds):
-    rows = ["| условие | дошли до T | доля | 95 % (Уилсон) | медиана итога | без числового итога | медиана сдвига ρ | медиана первого поколения с правдой не ниже T |",
-            "|---|---|---|---|---|---|---|---|"]
+    rows = ["| условие | дошли до T (итог) | доля | 95 % (Уилсон) | были не ниже T хоть на одном записанном поколении, доля | медиана итога | без числового итога | медиана сдвига ρ | медиана первого записанного поколения с правдой не ниже T (среди побывавших не ниже T) |",
+            "|---|---|---|---|---|---|---|---|---|"]
     for c in conds:
         s = cs[c]
-        rows.append("| `%s` | %s | %s | %s | %s | %d | %s | %s |" % (
-            c, share(c), n(s["solved_share"], 4), ci(c), n(s["final_median"], 1), s["diverged"],
+        rows.append("| `%s` | %s | %s | %s | %s | %s | %d | %s | %s |" % (
+            c, share(c), n(s["solved_share"], 4), ci(c), n(s["ever_solved_share"], 4), n(s["final_median"], 1), s["diverged"],
             sg(s["drift_median"], 3) if s["drift_median"] is not None else "—",
             n(float(s["median_first_hit"]), 0) if s["median_first_hit"] is not None else "—"))
     return "\n".join(rows)
@@ -508,7 +621,7 @@ def cond_table(conds):
 
 def shift_cell(o, k):
     l = o["labels"][k]
-    return sg(l["diff"], 3) if l["descriptive"] else "%s (%s)" % (l["label"], sg(l["diff"], 3))
+    return sg(l["diff"], 4) if l["descriptive"] else "%s (%s)" % (l["label"], sg(l["diff"], 4))
 
 
 def shift_table():
@@ -546,7 +659,7 @@ def bets_table():
     for r in O["bets"]:
         rows.append("| %s | %s | %s | %s | %s |" % (
             r["id"], r["text"], n(r["p"], 2), "не разыгрывается" if r["outcome"] is None else ("сбылась" if r["outcome"] else "не сбылась"),
-            r["basis"] + ("; зависимая строка (близнец), в счёт Брайера таблицы калибровки не идёт" if r["id"] in DEPENDENT else "")
+            ru_nums(r["basis"]) + ("; зависимая строка (близнец), в счёт Брайера таблицы калибровки не идёт" if r["id"] in DEPENDENT else "")
             + ("; по правилу знака V4 читается как не пройденный (§2), ставка по её записи («различие») сбылась"
                if r["id"] == "С9" and g["V4"]["ok"] and not V4_SIGN_OK else "")))
     return "\n".join(rows)
@@ -565,7 +678,27 @@ def curve_table(conds):
     gens = cs[conds[0]]["curve_g"]
     rows = ["| условие | " + " | ".join("поколение %d" % x for x in gens) + " |", "|---|" + "---|" * len(gens)]
     for c in conds:
-        rows.append("| `%s` | " % c + " | ".join(n(v, 3) for v in cs[c]["curve_solved_share"]) + " |")
+        rows.append("| `%s` | " % c + " | ".join(n(v, 4) for v in cs[c]["curve_solved_share"]) + " |")
+    return "\n".join(rows)
+
+
+def posthoc_table():
+    """Те же проверки по двум чтениям меры (пост-хок задание). Ярлык K7, K8 не ставится."""
+    rows = ["| проверка | по итогу (мера регистрации): дошли, разность, интервал вердикта | ярлык | «хоть раз»: были не ниже T, разность, несогласных пар, p, интервал вердикта | ярлык по второму чтению | ярлык тот же |",
+            "|---|---|---|---|---|---|"]
+    for group in ("confirmatory", "gates", "positive"):
+        for k in sorted(PH["checks"][group]):
+            c = PH["checks"][group][k]
+            f, e = c["final"], c["ever"]
+            if "diff_of_diffs" in f:
+                rows.append("| %s | разность разностей %s | описание, без ярлыка | разность разностей %s (интервал 95 %% %s…%s) | описание, без ярлыка | — |" % (
+                    k, sg(f["diff_of_diffs"], 4), sg(e["diff_of_diffs"], 4), sg(e["ci95"][0], 4), sg(e["ci95"][1], 4)))
+                continue
+            a, b = c["spec"]["a"], c["spec"]["b"]
+            rows.append("| %s | %d и %d из %d; %s; %s…%s | %s | %d и %d из %d; %s; %d / %d; p = %s; %s…%s | %s | %s |" % (
+                k, PH["conditions"][a]["final"], PH["conditions"][b]["final"], f["n"], sg(f["diff"], 4), sg(f["ci_tost"][0], 4), sg(f["ci_tost"][1], 4),
+                f["verdict"], PH["conditions"][a]["ever"], PH["conditions"][b]["ever"], e["n"], sg(e["diff"], 4), e["n10"], e["n01"],
+                pv(e["p_mcnemar_exact"]), sg(e["ci_tost"][0], 4), sg(e["ci_tost"][1], 4), e["verdict"], "да" if c["same_verdict"] else "**нет**"))
     return "\n".join(rows)
 
 
@@ -598,7 +731,7 @@ def two_point_reading(arm):
         return "не установлено (уточнение машинного чтения, PREREG, строка %d: в обеих точках отличие не больше интересного; оно есть в %s)" % (
             LINE["third"], " и ".join(pts))
     assert cat == UNSET, cat
-    return "не установлено"
+    return "чтение по двум точкам — не установлено (по точкам: %s)" % "; ".join("%s — %s" % kv for kv in sorted(v["by_point"].items()))
 
 
 def sens_notes(k):
@@ -606,7 +739,7 @@ def sens_notes(k):
     out = []
     for o, name in ((OM, "T − 50"), (OP, "T + 50")):
         if o["labels"][k]["label"] != lab[k]["label"]:
-            out.append("при %s ярлык другой: «%s» (разность %s)" % (name, o["labels"][k]["label"], sg(o["labels"][k]["diff"], 3)))
+            out.append("при %s ярлык другой: «%s» (разность %s)" % (name, o["labels"][k]["label"], sg(o["labels"][k]["diff"], 4)))
     r = SD["confirmatory"][k]
     if not r["same_verdict"]:
         out.append("без сида %d ярлык другой: «%s» (разность %s)" % (SD["dropped_seed"], r["without_seed"]["verdict"], sg(r["without_seed"]["diff"], 4)))
@@ -616,11 +749,20 @@ def sens_notes(k):
 def point_bullet(reg, arm, pt):
     k = reg["check"]
     l = lab[k]
-    s = "- **%s** (`%s`, %s против точки 1): **«%s»** — дошли до T %s." % (k, arm, pt, l["label"], numbers_of(k))
+    s = "- **%s** (`%s`, %s против точки 1): **«%s»** — дошли до T %s; %s." % (k, arm, pt, l["label"], numbers_of(k), tost_of(k))
     if l["label"] == DIFFERS:
         s += " В точке %s доля %s." % (pt, reg["direction"])
+    elif l["label"] == EQUIV:
+        r = conf[k]
+        s += " Интервал вердикта внутри ±%s; до границы %s остаётся %s (пересчёт)." % (
+            n(MARGIN, 2), ("−" if r["ci_tost"][0] + MARGIN < MARGIN - r["ci_tost"][1] else "+") + n(MARGIN, 2), n(nums["reserve_to_margin_" + k], 4))
+    elif l["label"] == UNSET:
+        s += " На уровне %s нет ни «различия», ни «эквивалентно»; опровержением это не является (PREREG, строка %d)." % (n(ALPHA, 5), LINE["expect"])
     notes = sens_notes(k)
     s += " " + ("Чувствительность: " + "; ".join(notes) + "." if notes else "При T − 50, при T + 50 и без сида %d ярлык тот же." % SD["dropped_seed"])
+    if PH is not None:
+        c = PH["checks"]["confirmatory"][k]
+        s += " Пост-хок, по второму чтению меры «хоть раз» (§4): ярлык %s." % ("тот же" if c["same_verdict"] else "**другой — «%s»**" % c["ever"]["verdict"])
     s += " В реестр: %s (PREREG, строка %d)." % (
         "статус «%s», %s" % (reg["status"], "вес %s бита" % reg["weight_text"] if reg["weight"] is not None else "без веса"), reg["line"])
     return s
@@ -649,7 +791,8 @@ L = []
 A = L.append
 A("# REPORT-ORBIT-01 — точка орбиты масштаба и правило мутации: меняет ли успех поиска другая запись той же функции")
 A("")
-A("Сгенерировано `make_report.py`: текст — из скрипта, числа — из `gha_out/orbit01_test_an/` (разбор теста на раннере). Руками не правится."
+A("Сгенерировано `make_report.py`: текст — из скрипта, числа — из `gha_out/orbit01_test_an/` (разбор теста на раннере)%s. Руками не правится." % (
+    " и `gha_out/orbit01_posthoc_ever/` (пост-хок пересчёт на раннере)" if PH is not None else "")
   + (" **ЧЕРНОВИК** (ключ `--draft`)." if DRAFT else ""))
 A("")
 A("**Регистрация:** коммит `%s` (%s UTC; `PREREG-ORBIT-01.md`, `frozen.json`). Счёт теста шёл на коммит%s %s, разбор — на коммите `%s`; все они идут после регистрации." % (
@@ -658,37 +801,62 @@ A("**Слова автора (дословно, 07.12.2026):** «Да, дела�
 A("")
 A("## 1. Итог")
 if CHAIN:
-    v4_text = ("пройден: «%s», разность %s" % (g["V4"]["verdict"], sg(g["V4"]["diff"], 3)) if V4_PASS else
+    v4_text = ("пройден: «%s», разность %s" % (g["V4"]["verdict"], sg(g["V4"]["diff"], 4)) if V4_PASS else
                ("**читается как НЕ пройденный**: ярлык «%s», но знак обратный — у заведомо плохой клетки доля выше (разность %s; PREREG, строка %d)" % (
-                   g["V4"]["verdict"], sg(g["V4"]["diff"], 3), LINE["v4sign"]) if g["V4"]["ok"] else
-                "**НЕ пройден**: ярлык «%s», разность %s" % (g["V4"]["verdict"], sg(g["V4"]["diff"], 3))))
+                   g["V4"]["verdict"], sg(g["V4"]["diff"], 4), LINE["v4sign"]) if g["V4"]["ok"] else
+                "**НЕ пройден**: ярлык «%s», разность %s" % (g["V4"]["verdict"], sg(g["V4"]["diff"], 4))))
     A("- **Цепочка:** контроли V1–V3 и V5 пройдены. Положительный контроль V4 — %s." % v4_text)
     for reg, (_, arm, pt) in zip(REGS, POINTS):
         A(point_bullet(reg, arm, pt))
-    A("- **K3, K4** — %s. **K7, K8** — описание без ярлыка (правило мощности): разность разностей %s (интервал 95 %% %s…%s) и %s (%s…%s)." % (
+    k78_signs = []
+    for kk, ka, kb in (("K7", "K1", "K5"), ("K8", "K2", "K6")):
+        da, db = conf[ka]["diff"], conf[kb]["diff"]
+        k78_signs.append("%s — разности %s (`iso` %s, `diag` %s)" % (
+            kk, "разного знака" if da * db < 0 else ("одного знака" if da * db > 0 else "с нулём у одного из правил"), sg(da, 4), sg(db, 4)))
+    A("- **K3, K4** — %s. **K7, K8** — описание без ярлыка (правило мощности): разность разностей %s (интервал 95 %% %s…%s) и %s (%s…%s). Она со знаком: %s; при разностях разного знака она не говорит, у какого правила зависимость от точки орбиты слабее по величине." % (
         "повторяют K1 и K2 по построению (условия-близнецы)" if all((rep.get(k) or {}).get("repeats") for k in ("K3", "K4")) else
         "**близнецы совпали не на всех сидах: чтение отложено до выяснения причины** (§2)",
-        sg(conf["K7"]["diff_of_diffs"], 4), sg(conf["K7"]["ci95"][0]), sg(conf["K7"]["ci95"][1]),
-        sg(conf["K8"]["diff_of_diffs"], 4), sg(conf["K8"]["ci95"][0]), sg(conf["K8"]["ci95"][1])))
-    A("- **Гипотеза 03.12.2026 по двум точкам** (чтение из правил до данных; веса не несёт). `iso`: %s. `diag`: %s." % (
+        sg(conf["K7"]["diff_of_diffs"], 4), sg(conf["K7"]["ci95"][0], 4), sg(conf["K7"]["ci95"][1], 4),
+        sg(conf["K8"]["diff_of_diffs"], 4), sg(conf["K8"]["ci95"][0], 4), sg(conf["K8"]["ci95"][1], 4), "; ".join(k78_signs)))
+    A("- **Гипотеза 03.12.2026 по двум точкам** (чтение из правил до данных; веса не несёт; у обоих правил — настройки из точки 1). `iso`: %s. `diag`: %s." % (
         two_point_reading("iso"), two_point_reading("diag")))
     if up_points:
-        A("- **«Различие вверх»** (%s): в точке λ дошло больше прогонов, чем в точке 1. Это исполняет гипотезу 03.12.2026 в её записи («зависит») и не исполняет прогноз (а) правил 07.12 («вдали от точки настройки доля ниже»). Чтение «вверх» добавлено после пилота Б и до теста: по отношению к пилоту оно пост-хок, по отношению к тесту записано заранее (PREREG, строка %d)." % (
-            ", ".join("%s, %s" % kp for kp in up_points), LINE["up"]))
-    A("- **Вес опоры:** %s. Весь опыт — одна группа опор «ORBIT-01»; веса проверок не складываются: на утверждение — один вес от этого опыта." % (
+        A("- **«Различие вверх»** (%s): в точке λ дошло больше прогонов, чем в точке 1. Это исполняет гипотезу 03.12.2026 в её записи («зависит») и не исполняет прогноз (а) правил 07.12 («вдали от точки настройки доля ниже»). Чтение «вверх» добавлено после пилота Б и до теста: по отношению к пилоту оно пост-хок, по отношению к тесту записано заранее (PREREG, строка %d). Там же записано (строка %d): «%s»" % (
+            ", ".join("%s, %s" % kp for kp in up_points), LINE["up"], LINE["up_reason"], UP_REASON))
+    dip_seen = sec["S1a"]["ci95"][0] > 0 and sec["S1b"]["ci95"][0] > 0
+    A("- **Точка 1 у `iso` и её соседи** (описание, без ярлыка): доля в точке 1 — %s (у контроля `perm` — %s), в точке 1/2 — %s, в точке 2 — %s, в точке 1/4 — %s. %s Проверки K1 и K2 сравнивают с этой точкой; два чтения провала (PREREG, строка %d) тест не различает (§5)." % (
+        n(cs["iso_l1"]["solved_share"], 4), n(cs["perm"]["solved_share"], 4), n(cs["iso_l0.5"]["solved_share"], 4), n(cs["iso_l2"]["solved_share"], 4),
+        n(cs["iso_l0.25"]["solved_share"], 4),
+        "Интервалы 95 % разностей с точкой 1 у точек 2 и 1/2 (S1a, S1b) лежат выше нуля: в точке настройки доля ниже, чем у соседей, — как в пилоте Б." if dip_seen else
+        "Интервал 95 % разности с точкой 1 у точки 2 или у точки 1/2 (S1a, S1b) содержит ноль или лежит ниже нуля.", LINE["dip"]))
+    A("- **Вес опоры:** %s. Весь опыт — одна группа опор «ORBIT-01»; веса проверок не складываются: на утверждение — один вес от этого опыта. Итог по утверждению (база класса плюс вес группы) считает `tools/support_bits.py` после записи в реестр." % (
         "; ".join("%s — %s бита" % kw for kw in weights) if weights else "0 бит — ни одна из четырёх проверок не дала ветвь с весом"))
 else:
     bad = O["reading"].get("failed_controls", [])
     A("- **СБОЙ ЦЕПОЧКИ:** не прошли контроли %s. Вердикты K1–K8 не выносятся; в реестр ничего не идёт (PREREG, строка %d). Сначала ищется причина." % (
         ", ".join(bad), LINE["fail"]))
     A("- **Вес опоры:** 0 бит (сбой цепочки).")
-A("- **Область и мера.** %s Мера — %s то есть скорость: на 1000 и на 500 поколений в пилотах Б в точках 1/2, 1 и 2 дошли все 40 прогонов из 40 (PREREG, строка %d). Сохраняется ли разность на длинном бюджете, тест не отвечает. Это первая проверка, повтора нет; объяснение различий не проверялось." % (
-    SCOPE, MEASURE, LINE["speed"]))
+A("- **Область и мера.** %s Мера — %s по итогу прогона. %s Это первая проверка, повтора нет; объяснение различий не проверялось." % (
+    SCOPE, MEASURE.rstrip(","), MEASURE_DEF))
+LONG = PIL["pilots"][:2]
+N_PIL = LONG[0]["iso"]["1"]["n"]
+FULL_PTS = [p for p in ISO_PTS if all(r["iso"][p]["solved"] == r["iso"][p]["n"] for r in LONG)]
+assert FULL_PTS == ["1/2", "1", "2"] and all(r[a][p]["n"] == N_PIL for r in LONG for a, pts in (("iso", ISO_PTS), ("diag", DIAG_PTS)) for p in pts), FULL_PTS
+
+
+def pil(arm, pt):
+    return " и ".join("%d" % r[arm][pt]["solved"] for r in LONG)
+
+
+A("- **Скорость или достижимость.** На длинных бюджетах пилотов Б (по %d сидов вне теста; пороги свои: %s на %d поколений и %s на %d) у `iso` в точках %s дошли все %d из %d; в точке 1/4 — %s из %d; в точке 4 — %s из %d. У `diag`: в точке 1 — %s, в точке 1/4 — %s, в точке 4 — %s из %d (PREREG, строка %d; `pilot_numbers.json`). По этим числам «ниже» и «выше» на %d поколениях в точках 1/2, 1 и 2 читаются как «меньше» и «больше прогонов дошло за этот бюджет» (PREREG, строка %d). Оговорки: пороги у бюджетов разные, и сколько прогонов на длинном бюджете дошло бы до T = %s, эти числа не говорят; в точке 4 (K1, K5) длинные бюджеты потолка не дали, так что для K1 и K5 чтение «скорость, а не достижимость» этими числами не подкреплено. Сохраняется ли разность на длинном бюджете, тест не отвечает." % (
+    N_PIL, n(float(LONG[0]["T"]), 0), LONG[0]["generations"], n(float(LONG[1]["T"]), 0), LONG[1]["generations"],
+    ", ".join(FULL_PTS[:-1]) + " и " + FULL_PTS[-1], N_PIL, N_PIL, pil("iso", "1/4"), N_PIL, pil("iso", "4"), N_PIL,
+    pil("diag", "1"), pil("diag", "1/4"), pil("diag", "4"), N_PIL, LINE["pilot_table"], GENS, LINE["speed"], n(float(T_VAL), 0)))
 A("")
 A(k_table(O, T))
 A("")
-A("Уровень каждой проверки %s (семья из 8, общий уровень %s); наименьший интересный эффект ±%s. Пара — два условия на одном сиде; «a выше» — число сидов, где до T дошло первое условие пары и не дошло второе." % (
-    n(ALPHA, 5), n(T["params"]["alpha_family"], 2), n(MARGIN, 2)))
+A("Уровень каждой проверки %s (семья из %d, общий уровень %s); наименьший интересный эффект ±%s. Пара — два условия на одном сиде; «a выше» — число сидов, где до T дошло первое условие пары и не дошло второе. «Дошли до T» — по итогу прогона (определение — выше). Интервалы у пар — Agresti–Min для разности парных долей: к каждой из четырёх клеток прибавлено 0,5, так что центр интервала чуть ближе к нулю, чем разность (PREREG, строка %d; ссылка на метод — по памяти). Интервал вердикта — уровня %s %% (1 − 2·%s). У K7 и K8 интервал 95 %% — нормальное приближение (строка %d)." % (
+    n(ALPHA, 5), FAMILY, n(T["params"]["alpha_family"], 2), n(MARGIN, 2), LINE["verdict_fn"], n(LEVEL_PCT, 2), n(ALPHA, 5), LINE["k78power"]))
 A("")
 A("## 2. Счёт, сверки с регистрацией, контроли")
 A("- **Счёт.** %d прогонов из %d по плану, %d частей; сиды %d–%d. У каждой части код 0 и пустое поле `error` (`raw_status.txt`: файлов %d; с полем error %d; без вывода %d). Счёт шёл с %s по %s UTC; части — от %s до %s минут; всего %s часа счёта раннеров. Процессоры: %s." % (
@@ -699,7 +867,7 @@ A("- **Повторы частей.** %s" % (
     "Повторных заданий счёта и папок сбойных частей нет." if not retry_wrappers and not failed_dirs else
     "Повторные задания: %s; папки сбойных частей: %s. Правило повтора — PREREG, строка %d; запись — в §8." % (
         ", ".join(retry_wrappers) or "нет", ", ".join(failed_dirs) or "нет", LINE["retry"])))
-A("- **Разбор** — задание `orbit01_test_an` (запуск %d; %s — %s UTC): %d шагов с кодом 0, %d с.%s Пересчёт вторым способом (numpy, scipy) сверил %d ключей, расхождений %d. %s" % (
+A("- **Разбор** — задание `orbit01_test_an` (запуск %d; %s — %s UTC): %d шагов с кодом 0, %d с.%s Пересчёт вторым способом (numpy, scipy): сверено ключей — %d, расхождений — %d. %s" % (
     AN_RUN, ts(AN_START), ts(AN_END), len(steps_an), nums["analysis_seconds_total"],
     "" if an_wrappers == ["orbit01_test_an.sh"] else " **Заданий разбора больше одного: %s (§8).**" % ", ".join(an_wrappers),
     RC["compared"], len(RC["mismatches"]), VERSIONS[0].upper() + VERSIONS[1:] + "."))
@@ -738,7 +906,7 @@ if CHAIN:
         A("- **оговорка V4:** %s." % O["reading"]["оговорка V4"])
     if g["V4"]["ok"] and not V4_SIGN_OK:
         A("- **Правило знака V4** (PREREG, строка %d): машинное чтение знак не смотрит и V4 засчитало; у заведомо плохой клетки доля выше, поэтому V4 читается как не пройденный, и «эквивалентно» как «разницы нет» не читается." % LINE["v4sign"])
-    A("- Слова «доля решённых» в машинном чтении значат «%s» (PREREG, строка %d)." % (MEASURE.rstrip(","), LINE["measure"]))
+    A("- Слова «доля решённых» в машинном чтении значат «%s» (PREREG, строка %d). %s" % (MEASURE.rstrip(","), LINE["measure"], MEASURE_DEF))
 else:
     A("- %s. Не прошли: %s." % (O["reading"]["status"], ", ".join(O["reading"].get("failed_controls", []))))
 A("")
@@ -762,6 +930,27 @@ A("%s Ворота без этого сида: V2 — %s, V3 — %s. У втор
     "пройден" if gates_wo_seed["V2"] else "**не пройден**", "пройден" if gates_wo_seed["V3"] else "**не пройден**",
     ("меняется у: %s" % ", ".join(sec_changed_wo_seed)) if sec_changed_wo_seed else "без сида тот же у всех %d" % len(SD["secondary"])))
 A("")
+if PH is not None:
+    ph_changed = [k for g_ in ("confirmatory", "gates", "positive") for k in sorted(PH["checks"][g_]) if not PH["checks"][g_][k]["same_verdict"]]
+    ph_sec_changed = sorted(k for k in PH["checks"]["secondary"] if not PH["checks"]["secondary"][k]["same_verdict"])
+    assert sorted(ph_changed + ph_sec_changed) == sorted(PH["verdict_changed"]), PH["verdict_changed"]
+    A("**К чтению меры — пост-хок, после данных** (задание `orbit01_posthoc_ever`, запуск %d, коммит `%s`; `posthoc_ever.py` в список регистрации не входит). Мера регистрации считает итог: правда весов после поколения %d не ниже T; основание записано там же (PREREG, строка %d): «%s». Название меры в записях реестра — «дошедших до T за %d поколений» — допускает и второе чтение: «хоть раз был не ниже T на записанном поколении» (записаны поколения %s). Второе чтение равно мере «не ниже T лучшие по правде веса из записанных»: наибольшая из записей правды не ниже T тогда же, когда не ниже T хотя бы одна. Ниже — те же пары и та же функция вердикта по обоим чтениям. Вердикты опыта выносит разбор регистрации; эта таблица их не меняет." % (
+        PH_RUN, PH_SHA[:8], GENS, LINE["final_def"], FINAL_REASON, GENS, ", ".join(str(x) for x in PH["recorded_generations"])))
+    A("")
+    A(posthoc_table())
+    A("")
+    A("Самопроверка скрипта: по мере регистрации он повторил числа разбора — сверено значений %d, расхождений %d. %s У вторичных сравнений (S0–S4; ярлык функции — не вердикт) ярлык функции %s. Прогонов, которые были не ниже T на записанном поколении и закончили ниже: %s." % (
+        PH["self_check"]["compared"], len(PH["self_check"]["mismatches"]),
+        ("По второму чтению ярлык другой у: %s." % "; ".join(
+            "%s — «%s» вместо «%s» (интервал вердикта %s…%s при границе ±%s)" % (
+                k, PH["checks"][g_][k]["ever"]["verdict"], PH["checks"][g_][k]["final"]["verdict"],
+                sg(PH["checks"][g_][k]["ever"]["ci_tost"][0], 4), sg(PH["checks"][g_][k]["ever"]["ci_tost"][1], 4), n(MARGIN, 2))
+            for g_ in ("confirmatory", "gates", "positive") for k in sorted(PH["checks"][g_]) if not PH["checks"][g_][k]["same_verdict"]))
+        if ph_changed else "У проверок с ярлыком и у контролей V2–V4 ярлык по второму чтению тот же.",
+        ("меняется у: %s" % ", ".join(ph_sec_changed)) if ph_sec_changed else "тот же у всех %d" % len(PH["checks"]["secondary"]),
+        "; ".join("`%s` — %d из %d" % (c, PH["conditions"][c]["ever_not_final"], PH["conditions"][c]["n"])
+                  for c in ("iso_l0.25", "iso_l1", "iso_l4", "diag_l0.25", "diag_l1", "diag_l4", "tanh_l1", "tanh_flip"))))
+    A("")
 A("## 5. Описание без вердикта (интервалы 95 %; в реестр как утверждения не идёт)")
 A("**Изотропный поиск по точкам орбиты** (настройки из точки 1):")
 A("")
@@ -783,21 +972,33 @@ A("**Те же сравнения без сида %d:**" % SD["dropped_seed"])
 A("")
 A(seed_table(("secondary",)))
 A("")
-A("**Ход доли дошедших до T по поколениям:**")
+A("**Доля прогонов с правдой не ниже T в записанном поколении** (не накопленная: прогон, опустившийся ниже T, в следующем записанном поколении не считается%s):" % (
+    "; последний столбец равен доле по итогу" if all(cs[c]["curve_solved_share"][-1] == round(cs[c]["solved_share"], 4) for c in ISO + DIAG) else ""))
 A("")
 A(curve_table(ISO + DIAG))
 A("")
-A("**Подстройка покоординатной σ** (показатель: 0 — нет, 1 — полная): %s." % "; ".join(
-    "%s — медиана %s (квартили %s и %s)" % (k, n(r["index_median"], 4), n(r["index_quartiles"][0], 4), n(r["index_quartiles"][2], 4)) for k, r in sorted(adapt.items())))
+A("**Подстройка покоординатной σ.** Показатель — разность величины «среднее ln σ входного слоя минус среднее ln σ выходного» в конце прогона между точкой λ и точкой 1 на том же сиде, делённая на 2·ln λ: 0 — σ за балансом точки не сдвинулась, 1 — сдвинулась полностью, меньше нуля — сдвиг в обратную сторону. По точкам: %s." % "; ".join(
+    "%s — медиана %s (квартили %s и %s)" % (k, n(r["index_median"], 4), n(r["index_quartiles"][0], 4), n(r["index_quartiles"][2], 4))
+    for k, r in sorted(adapt.items(), key=lambda kv: kv[1]["lam"])))
 A("")
 A("**Сдвиг баланса слоёв ρ за прогон** (знаковый тест): %s." % "; ".join(
     "`%s` — медиана %s, вниз %d, вверх %d, p = %s" % (c, sg(cs[c]["drift_median"], 3), cs[c]["drift_sign_test"]["neg"], cs[c]["drift_sign_test"]["pos"], pv(cs[c]["drift_sign_test"]["p"]))
     for c in ("iso_l0.25", "iso_l1", "iso_l4", "diag_l0.25", "diag_l1", "diag_l4") if cs[c]["drift_median"] is not None))
 A("")
-A("**Точка настройки и её соседи у `iso`** (PREREG, строка %d: два чтения провала пилота в точке 1). В тесте: в точке 1 дошли %s (у контроля `perm` — %s), в точке 1/2 — %s, в точке 2 — %s, в точке 1/4 — %s; разность с точкой 1 у точки 2 — %s (интервал 95 %% %s…%s), у точки 1/2 — %s (%s…%s). Два чтения — «точка 1 особая по начальному состоянию сети» и «неудачный выбор настроек на 12 сидах» — тест не различает: объяснение не проверялось. Опыт, который разделил бы чтения, записан в опись как КВ-8 и ставится по слову автора." % (
+dip_seen = sec["S1a"]["ci95"][0] > 0 and sec["S1b"]["ci95"][0] > 0
+A("**Точка настройки и её соседи у `iso`** (PREREG, строка %d: два чтения провала пилота в точке 1). В тесте: в точке 1 дошли %s (у контроля `perm` — %s), в точке 1/2 — %s, в точке 2 — %s, в точке 1/4 — %s; разность с точкой 1 у точки 2 — %s (интервал 95 %% %s…%s), у точки 1/2 — %s (%s…%s). Два чтения — «точка 1 особая по начальному состоянию сети» и «неудачный выбор настроек на 12 сидах» — тест не различает: объяснение не проверялось. Опыт, который разделил бы чтения, записан в опись как КВ-8 и ставится по слову автора. Условие снятия пункта из описи («если в тесте провала в точке 1 нет, пункт снимается», `docs/PROPOSALS_INVENTORY.md`) %s." % (
     LINE["dip"], share("iso_l1"), share("perm"), share("iso_l0.5"), share("iso_l2"), share("iso_l0.25"),
-    sg(sec["S1a"]["diff"], 4), sg(sec["S1a"]["ci95"][0]), sg(sec["S1a"]["ci95"][1]),
-    sg(sec["S1b"]["diff"], 4), sg(sec["S1b"]["ci95"][0]), sg(sec["S1b"]["ci95"][1])))
+    sg(sec["S1a"]["diff"], 4), sg(sec["S1a"]["ci95"][0], 4), sg(sec["S1a"]["ci95"][1], 4),
+    sg(sec["S1b"]["diff"], 4), sg(sec["S1b"]["ci95"][0], 4), sg(sec["S1b"]["ci95"][1], 4),
+    "не выполнено: оба интервала лежат выше нуля, пункт остаётся в описи" if dip_seen else
+    "по этим двум интервалам не решается: хотя бы один из них содержит ноль или лежит ниже нуля"))
+A("")
+diag_rows = [("λ = 1/16", sec["S1d"]), ("λ = 1/4", conf["K6"]), ("λ = 4", conf["K5"]), ("λ = 16", sec["S1c"])]
+diag_neg = [pt for pt, r in diag_rows if r["diff"] < 0]
+diag_excl = [pt for pt, r in diag_rows if r["ci95"][1] < 0 or r["ci95"][0] > 0]
+A("**`diag` по четырём точкам орбиты** (описание; ярлыков K5 и K6 не меняет). Разность доли с точкой 1: %s. Знак отрицательный в %d точках из %d; интервал 95 %% не содержит нуля в точках: %s. Ярлык «эквивалентно» у K6 говорит «не дальше ±%s», а не «доли равны»." % (
+    "; ".join("%s — %s (интервал 95 %% %s…%s)" % (pt, sg(r["diff"], 4), sg(r["ci95"][0], 4), sg(r["ci95"][1], 4)) for pt, r in diag_rows),
+    len(diag_neg), len(diag_rows), ", ".join(diag_excl) if diag_excl else "таких нет", n(MARGIN, 2)))
 A("")
 A("## 6. Что идёт в реестр (ветви записаны в PREREG §6 до прогона; утверждения — по точкам, строка %d)" % LINE["points"])
 if CHAIN:
@@ -809,7 +1010,9 @@ if CHAIN:
     for reg in REGS:
         A("- **%s.** %s" % (reg["check"], reg["claim"]))
     A("- **K7, K8 («слабее»):** ярлыка нет (правило мощности), утверждение в реестр не ставится (PREREG, строка %d). **K3, K4:** отдельного утверждения нет (строка %d). Гипотеза 03.12.2026 утверждением в реестре не стоит; её чтение по двум точкам — в §1, без веса." % (LINE["K78"], LINE["K34"]))
-    A("- Мера в каждой записи названа полностью (строка %d); записи о `diag` несут оговорку о подстройке σ (строка %d). Окончательные формулировки — после оценки совета (§11)." % (LINE["measure"], LINE["diag"]))
+    A("- Мера в каждой записи названа полностью (строка %d) и с определением «по итогу прогона»: само название допускает второе чтение («хоть раз был не ниже T»), по которому счёт другой (§4, §5). Записи о `diag` несут оговорку о подстройке σ (строка %d). %s" % (LINE["measure"], LINE["diag"],
+        "Окончательные формулировки — после оценки совета (§11)." if DRAFT else
+        "Оценка совета — в §11; в реестр записи идут этим текстом (`report_numbers.json`, поле `registry`)."))
 else:
     A("Сбой цепочки: в реестр ничего не идёт (PREREG, строка %d)." % LINE["fail"])
 A("")
@@ -824,7 +1027,15 @@ A("**Ожидания после пилотов** (PREREG §10; исход сч�
 A("")
 A(exp_table())
 A("")
-A("Оценщика в этом опыте нет: правду считает код на закрытом наборе начальных состояний, так что «незнание» и «самообман» здесь — о моих ставках. Отдельно они посчитаны в таблице калибровки (`journal/SELF_CALIBRATION.md`) после занесения исходов.")
+def calib(rows, tag):
+    rows = [r for r in rows if r["outcome"] is not None]
+    mp, hit = sum(r["p"] for r in rows) / len(rows), sum(r["outcome"] for r in rows) / len(rows)
+    keep(tag + "_mean_p", round(mp, 4)); keep(tag + "_hit_share", round(hit, 4)); keep(tag + "_overconfidence", round(mp - hit, 4))
+    return "средняя вероятность %s, доля сбывшихся %s, разность %s (строк %d)" % (n(round(mp, 4), 4), n(round(hit, 4), 4), sg(round(mp - hit, 4), 4), len(rows))
+
+
+A("Оценщика в этом опыте нет: правду считает код на закрытом наборе начальных состояний, так что «незнание» и «самообман» здесь — о моих ставках. Мера незнания — счёт Брайера (выше). Самообман — средняя вероятность минус доля сбывшихся, как в `tools/self_calibration.py` (пересчёт): у ставок без С4 и С5 — %s; у ожиданий без П7 — %s. Знак «+» — уверенность выше доли сбывшихся. В таблицу калибровки (`journal/SELF_CALIBRATION.md`) исходы заносятся после оценки совета." % (
+    calib([r for r in O["bets"] if r["id"] not in DEPENDENT], "bets_without_C4_C5"), calib([r for r in exp_rows if r["brier"]], "expectations_without_P7")))
 A("")
 A("## 8. Отклонения от PREREG и заметки")
 auto_dev = []
@@ -844,25 +1055,44 @@ if not auto_dev and not DEV:
     A("Отклонений нет: порядок команд, файлы и правила — как в PREREG §12.")
 if NOTES:
     A("")
-    A("**Заметки** (`report_notes.json`; пишутся руками, у каждой — основание):")
+    A("**Заметки** (`report_notes.json`; слова — руками, числа подставляет `make_notes.py` из json и git; у каждой — основание):")
     for s in NOTES["notes"]:
         A("- " + s)
+if RCHK:
+    A("")
+    A("**Независимая проверка черновика** (`%s`; разбор находок — `report_check.json`, пишется руками). %s" % (RCHK["file"], RCHK["summary"]))
+    A("")
+    A("| № | Находка | Вердикт и основание | Что сделано |")
+    A("|---|---|---|---|")
+    for r in RCHK["findings"]:
+        A("| %s | %s | %s | %s |" % (r["no"], r["finding"], r["verdict"], r["done"]))
 A("")
 A("## 9. Ограничения")
-A("- Одна задача, одна сеть, один бюджет; на другие задачи, сети и алгоритмы (ранговая нормировка наград, Adam поверх оценки градиента) вывод не переносится.")
-A("- Бюджет %d поколений выбран правилом «пол и потолок»; мера — скорость (§1). Порог T выбран по пилоту Б правилом разрыва; чувствительность к T ± 50 — в §4, она покрывает окрестность порога, а не другие бюджеты." % GENS)
+A("- Одна задача, одна сеть, один бюджет; перенос на другие задачи, сети и алгоритмы (ранговая нормировка наград, Adam поверх оценки градиента) не проверялся.")
+A("- Бюджет %d поколений выбран правилом «пол и потолок». Чтение меры как скорости — с оговорками §1: пороги пилотов на длинных бюджетах свои, для точки 4 оно числами пилотов не подкреплено. Порог T выбран по пилоту Б правилом разрыва; чувствительность к T ± 50 — в §4, она покрывает окрестность порога, а не другие бюджеты." % GENS)
+if PH is not None:
+    A("- Мера — итог прогона (правда после последнего поколения). По второму чтению её названия («хоть раз был не ниже T на записанном поколении») %s (§4, пост-хок). Регистрация записала итог и назвала основание (строка %d): «%s»; второе чтение — мера по лучшим из записанных весов. Название меры для записей реестра (строка %d) этого различия не несёт: расхождение названия и определения — моя ошибка (ERRORS № 369). Второе чтение считано по %d записям правды (поколения %s), а не по каждому поколению: между записями правда не писалась. Разборы при T − 50, при T + 50 и без сида %d по второму чтению не делались." % (
+        ("ярлык другой у: " + ", ".join(ph_changed)) if ph_changed else "ярлыки проверок те же", LINE["final_def"], FINAL_REASON, LINE["measure"], len(PH["recorded_generations"]),
+        ", ".join(str(x) for x in PH["recorded_generations"]), SD["dropped_seed"]))
+A("- Мощность (PREREG, строка %d) считалась для базовых долей %s, эффекта ±%s и независимых исходов пары. В тесте доля в точке 1 — %s у `iso` и %s у `diag`; %s." % (
+    LINE["n_rule"], "; ".join(n(b, 2) for b in PIL["power"]["bases"]), n(MARGIN, 2), n(cs["iso_l1"]["solved_share"], 4), n(cs["diag_l1"]["solved_share"], 4),
+    "; ".join("у `%s` она %s" % (a, "внутри сетки баз" if min(PIL["power"]["bases"]) <= cs[c]["solved_share"] <= max(PIL["power"]["bases"]) else
+                                 "вне сетки баз: для неё мощность не считалась") for a, c in (("iso", "iso_l1"), ("diag", "diag_l1")))))
+A("- Побитовое совпадение счёта между раннерами с разными процессорами не выполняется (PREREG, строка %d); в тесте — процессоры %d моделей (§2). Пары одного сида считались в одной части, то есть на одной машине." % (LINE["cpu"], len(cpus)))
 A("- Настройки выбраны на 12 сидах в точке 1 по среднему двугорбой меры; другой набор дал бы другие доли. В какую сторону отбор настроек и порога по той же мере смещает разности «точка λ минус точка 1», направление не проверялось.")
 A("- Настройка заново выбрала те же настройки, что в точке 1: K3 и K4 повторяют K1 и K2, и вопрос «возвращает ли уровень настройка заново» тест не закрывает.")
-A("- Покоординатная σ на этом бюджете почти не подстраивается (§5): K5 и K6 — о поиске с покоординатной записью σ при своих настройках; вопрос «снимает ли подстройка σ зависимость от точки орбиты» тест не закрывает. Вопрос «слабее ли зависимость у `diag`» остался описанием (K7, K8).")
+A("- Покоординатная σ на этом бюджете почти не подстраивается (§5): K5 и K6 — о поиске с покоординатной записью σ при своих настройках; вопрос «снимает ли подстройка σ зависимость от точки орбиты» тест не закрывает. Вопрос «слабее ли зависимость у `diag`» остался описанием (K7, K8); разность разностей — со знаком и при разностях разного знака о «слабее по величине» не говорит (§1).")
 A("- Сдвиг баланса в проверках с ярлыком — в 4 раза в каждую сторону; точки 1/16 и 16 — описание.")
 A("- Сид %d до регистрации считался заглушкой в 6 поколений (ERRORS № 367); проверки без него — в §4." % SD["dropped_seed"])
 A("- Мощность считалась на модели скрытой нормальной величины; насколько модель близка к настоящим исходам, не проверялось. Точный перебор проверяющего B дал уровень «эквивалентно» на границе немного выше номинала (PREREG §3); для веса взята наибольшая доля из таблицы раннера.")
-A("- Пересчётом вторым способом не покрыты: интервалы Уилсона у долей, первое поколение с правдой не ниже T, кривые по поколениям, квартили показателя подстройки, шаг «без сида %d»." % SD["dropped_seed"])
+A("- Пересчётом вторым способом не покрыты: интервалы Уилсона у долей, первое поколение с правдой не ниже T, кривые по поколениям, квартили показателя подстройки, шаг «без сида %d», разборы при T − 50 и при T + 50, чтение исхода и счёт ставок (`outcome_orbit.py`).%s" % (
+    SD["dropped_seed"], " Что из этого пересчитала независимая проверка черновика — в §8." if RCHK else ""))
 A("- Объяснение различий опыт не проверял: связь с шагом в функции — вывод, не проверен.")
 A("")
 A("## 10. Цена")
-A("Счёт теста — %s часа раннеров GitHub Actions (%d частей по 4 процесса); разбор — %d с. Токены заседаний совета — в §11 этого отчёта и в PREREG §11. Свой расход на подготовку я не замерял." % (
-    n(nums["runner_hours_total"], 2), len(part_dirs), nums["analysis_seconds_total"]))
+A("Счёт теста — %s часа раннеров GitHub Actions (%d частей по 4 процесса); разбор — %d с%s. Токены заседаний совета — в §11 этого отчёта и в PREREG §11. Свой расход на подготовку я не замерял." % (
+    n(nums["runner_hours_total"], 2), len(part_dirs), nums["analysis_seconds_total"],
+    "; пост-хок задание — %d с" % sum(int(re.fullmatch(r".+: код 0, (\d+) с", x).group(1)) for x in ph_steps) if PH is not None else ""))
 A("")
 L += council_section()
 A("")

@@ -1,0 +1,245 @@
+{
+ "note": "ORBIT-01: числа пилотов Б (по 40 сидов вне теста) и расчёта мощности для отчёта; пишет make_pilot_numbers.py из json раннеров",
+ "pilots": [
+  {
+   "stage": "pilotB",
+   "source": "gha_out/orbit01_pilotB_an/pilotB.json",
+   "generations": 1000,
+   "T": -470.0,
+   "iso": {
+    "1/16": {
+     "cond": "iso_l0.0625",
+     "solved": 15,
+     "n": 40
+    },
+    "1/4": {
+     "cond": "iso_l0.25",
+     "solved": 39,
+     "n": 40
+    },
+    "1/2": {
+     "cond": "iso_l0.5",
+     "solved": 40,
+     "n": 40
+    },
+    "1": {
+     "cond": "iso_l1",
+     "solved": 40,
+     "n": 40
+    },
+    "2": {
+     "cond": "iso_l2",
+     "solved": 40,
+     "n": 40
+    },
+    "4": {
+     "cond": "iso_l4",
+     "solved": 33,
+     "n": 40
+    },
+    "16": {
+     "cond": "iso_l16",
+     "solved": 31,
+     "n": 40
+    }
+   },
+   "diag": {
+    "1/16": {
+     "cond": "diag_l0.0625",
+     "solved": 10,
+     "n": 40
+    },
+    "1/4": {
+     "cond": "diag_l0.25",
+     "solved": 39,
+     "n": 40
+    },
+    "1": {
+     "cond": "diag_l1",
+     "solved": 40,
+     "n": 40
+    },
+    "4": {
+     "cond": "diag_l4",
+     "solved": 34,
+     "n": 40
+    },
+    "16": {
+     "cond": "diag_l16",
+     "solved": 29,
+     "n": 40
+    }
+   },
+   "perm": {
+    "solved": 40,
+    "n": 40
+   }
+  },
+  {
+   "stage": "pilotB_g500",
+   "source": "gha_out/orbit01_pilotB_g500_an/pilotB.json",
+   "generations": 500,
+   "T": -680.0,
+   "iso": {
+    "1/16": {
+     "cond": "iso_l0.0625",
+     "solved": 13,
+     "n": 40
+    },
+    "1/4": {
+     "cond": "iso_l0.25",
+     "solved": 38,
+     "n": 40
+    },
+    "1/2": {
+     "cond": "iso_l0.5",
+     "solved": 40,
+     "n": 40
+    },
+    "1": {
+     "cond": "iso_l1",
+     "solved": 40,
+     "n": 40
+    },
+    "2": {
+     "cond": "iso_l2",
+     "solved": 40,
+     "n": 40
+    },
+    "4": {
+     "cond": "iso_l4",
+     "solved": 33,
+     "n": 40
+    },
+    "16": {
+     "cond": "iso_l16",
+     "solved": 30,
+     "n": 40
+    }
+   },
+   "diag": {
+    "1/16": {
+     "cond": "diag_l0.0625",
+     "solved": 12,
+     "n": 40
+    },
+    "1/4": {
+     "cond": "diag_l0.25",
+     "solved": 40,
+     "n": 40
+    },
+    "1": {
+     "cond": "diag_l1",
+     "solved": 40,
+     "n": 40
+    },
+    "4": {
+     "cond": "diag_l4",
+     "solved": 31,
+     "n": 40
+    },
+    "16": {
+     "cond": "diag_l16",
+     "solved": 33,
+     "n": 40
+    }
+   },
+   "perm": {
+    "solved": 40,
+    "n": 40
+   }
+  },
+  {
+   "stage": "pilotB_g250",
+   "source": "gha_out/orbit01_pilotB_g250_an/pilotB.json",
+   "generations": 250,
+   "T": -410.0,
+   "iso": {
+    "1/16": {
+     "cond": "iso_l0.0625",
+     "solved": 6,
+     "n": 40
+    },
+    "1/4": {
+     "cond": "iso_l0.25",
+     "solved": 39,
+     "n": 40
+    },
+    "1/2": {
+     "cond": "iso_l0.5",
+     "solved": 32,
+     "n": 40
+    },
+    "1": {
+     "cond": "iso_l1",
+     "solved": 24,
+     "n": 40
+    },
+    "2": {
+     "cond": "iso_l2",
+     "solved": 38,
+     "n": 40
+    },
+    "4": {
+     "cond": "iso_l4",
+     "solved": 28,
+     "n": 40
+    },
+    "16": {
+     "cond": "iso_l16",
+     "solved": 22,
+     "n": 40
+    }
+   },
+   "diag": {
+    "1/16": {
+     "cond": "diag_l0.0625",
+     "solved": 17,
+     "n": 40
+    },
+    "1/4": {
+     "cond": "diag_l0.25",
+     "solved": 20,
+     "n": 40
+    },
+    "1": {
+     "cond": "diag_l1",
+     "solved": 22,
+     "n": 40
+    },
+    "4": {
+     "cond": "diag_l4",
+     "solved": 13,
+     "n": 40
+    },
+    "16": {
+     "cond": "diag_l16",
+     "solved": 16,
+     "n": 40
+    }
+   },
+   "perm": {
+    "solved": 24,
+    "n": 40
+   }
+  }
+ ],
+ "power": {
+  "source": "gha_out/orbit01_pilotB_g250_an/power.json",
+  "bases": [
+   0.5,
+   0.55,
+   0.6
+  ],
+  "r_list": [
+   0.0,
+   0.1
+  ],
+  "pilot_shares": {
+   "diag_l1": 0.55,
+   "iso_l1": 0.6
+  },
+  "n_chosen": 400,
+  "interaction_min_power_at_n_r0": 0.6073
+ }
+}

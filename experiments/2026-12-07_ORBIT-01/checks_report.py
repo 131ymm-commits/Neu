@@ -14,7 +14,12 @@
   4) портит вход по одному месту и проверяет, что генератор отвечает кодом 1 с нужной причиной;
   5) подправляет json разбора, чтобы пройти редкие ветви текста (ярлык «различие меньше интересного», смена ярлыка при
      сдвиге порога и без первого сида, несовпавшие близнецы);
-  6) сверяет числа отчёта с файлами данных (`tools/ledger.py audit`).
+  6) сверяет числа отчёта с файлами данных (`tools/ledger.py audit`);
+  7) сценарий Е: в прогоны подложены «был не ниже T на записи и закончил ниже» с известным счётом; после задания разбора
+     идёт настоящее пост-хок задание jobs/posthoc_ever.sh; сверяются блок «хоть раз» отчёта, порча входа пост-хок
+     задания и ветвь «ярлык по второму чтению другой»;
+  8) по второму способу сверяет то, что генератор пишет в записи реестра сам: определение меры, уровень проверки,
+     запас до границы эквивалентности; самообман ставок и ожиданий; знак разностей у K7 и K8; строку о точке 1.
 Каждая проверка записана с ответом на вопрос «чем она может провалиться». Код выхода 1, если хоть одна не прошла.
 Нужны numpy и scipy (их зовёт задание разбора); пакеты проверка не ставит.
 """
@@ -73,7 +78,9 @@ def make_clone(work):
     git(rep, "checkout", "-q", "--detach", git(ROOT, "rev-parse", "HEAD"))
     d = os.path.join(rep, REL)
     shutil.copy(GEN, os.path.join(d, "make_report.py"))
-    for f in ("REPORT-ORBIT-01.md", "report_numbers.json", "council_report.json", "report_notes.json", "DEVIATIONS.md"):
+    for f in ("pilot_numbers.json", "posthoc_ever.py", os.path.join("jobs", "posthoc_ever.sh")):   # рабочие версии: клон берёт HEAD
+        shutil.copy(os.path.join(HERE, f), os.path.join(d, f))
+    for f in ("REPORT-ORBIT-01.md", "report_numbers.json", "council_report.json", "report_notes.json", "report_check.json", "DEVIATIONS.md"):
         if os.path.exists(os.path.join(d, f)):
             os.remove(os.path.join(d, f))
     w = os.path.join(rep, "gha_par", "orbit01_test_an.sh")
@@ -96,9 +103,18 @@ SCENARIOS = {
     "А, эффекты разного знака": dict(shares=BASE),
     "Б, сбой цепочки (V2)": dict(shares=dict(BASE, perm=0.35)),
     "В, V4 с обратным знаком": dict(shares=dict(BASE, iso_bad=0.93, iso_l4=0.6, **{"iso_l0.25": 0.6})),
-    "Г, повтор части 3": dict(shares=BASE, retry=3),
-    "Д, эффектов нет": dict(shares=dict(BASE, iso_l4=0.6, **{"iso_l0.25": 0.6, "diag_l0.25": 0.55})),
+    "Г, повтор части 3": dict(shares=dict(BASE, diag_l4=0.4), retry=3),     # K1 и K5 одного знака: ветвь текста о K7
+    "Д, эффектов нет": dict(shares=dict(BASE, iso_l4=0.6, iso_l2=0.6, **{"iso_l0.25": 0.6, "iso_l0.5": 0.6, "diag_l0.25": 0.55})),   # и провала в точке 1 нет
 }
+# сценарий Е (пост-хок): условие -> (сколько прогонов подложить, номер записи, где правда станет не ниже T)
+DIPS = {"diag_l0.25": (7, 3), "diag_l1": (3, 2)}
+SCENARIO_E = dict(shares=dict(BASE, **{"diag_l0.25": 0.55}), dips=DIPS)
+
+
+def ru(x, d=4):
+    """Число по-русски, как печатает генератор (формат, а не счёт)."""
+    t = ("%.*f" % (d, x)).rstrip("0").rstrip(".")
+    return ("0" if t in ("-0", "") else t).replace(".", ",").replace("-", "−")
 
 
 def build(rep, sc):
@@ -115,6 +131,19 @@ def build(rep, sc):
             if f in r:
                 r[f] = [r[f][j] for j in idx]
         r["g"] = [0, 50, 100, 150, 200, 250]
+    if sc.get("dips"):
+        thr = J(d, "params_test.json")["T"]
+        by = {(r["cond"], r["seed"]): r for r in runs}
+        ever = lambda c, s_: any(e is not None and e >= thr for e in by[(c, s_)]["eval"])
+        id_seeds = {r["seed"] for r in runs if r["cond"].endswith("_id")}        # сиды сверок тождеств V1 не трогаю
+        free = [s_ for s_ in sorted({r["seed"] for r in runs if r["cond"] == "diag_l1"})
+                if s_ not in id_seeds and not any(ever(c, s_) for c in ("diag_l0.25", "diag_l1", "diag_l4"))]
+        pos = 0
+        for cond, (count, j) in sc["dips"].items():
+            for s_ in free[pos:pos + count]:
+                by[(cond, s_)]["eval"][j] = thr + 5.0     # не ниже T на записи j; итог остаётся ниже
+            pos += count
+        assert pos <= len(free), (pos, len(free))
     out_root = os.path.join(rep, "gha_out")
     shutil.rmtree(out_root, ignore_errors=True)
     for p in ("DEVIATIONS.md", "REPORT-ORBIT-01.md", "report_numbers.json"):
@@ -158,6 +187,16 @@ def build(rep, sc):
 def gen(rep, *keys):
     r = run(rep, sys.executable, REL + "/make_report.py", REG[:8], *keys)
     return r.returncode, r.stdout + r.stderr
+
+
+def posthoc_job(rep):
+    """Настоящее пост-хок задание в клоне. Коммит задания обязан идти после коммита разбора: в клоне для этого пустой коммит."""
+    ph = os.path.join(rep, "gha_out", "orbit01_posthoc_ever")
+    shutil.rmtree(ph, ignore_errors=True)
+    os.makedirs(ph)
+    git(rep, "commit", "-q", "--allow-empty", "-m", "проверка генератора отчёта: коммит пост-хок задания (клон, не пушится)")
+    r = run(rep, "bash", REL + "/jobs/posthoc_ever.sh", ph, env={"GITHUB_SHA": git(rep, "rev-parse", "HEAD"), "GITHUB_RUN_ID": "3"})
+    return r.returncode, ph
 
 
 # ---------- второй способ счёта того, что генератор считает сам
@@ -229,7 +268,67 @@ def scenario_checks(rep, name, sc, pn):
     chk("%s: счёт Брайера (ожидания без П7 и с П7, ставки без С4 и С5) тот же" % name,
         nums["expectations_brier_without_P7"] == b_wo and nums["expectations_brier_all_played"] == b_all and nums["bets_brier_without_C4_C5"] == b_bets,
         "генератор считает Брайер по другому набору строк")
-    notes[name] = {"registry": {k: list(v) for k, v in got.items()}, "expectations": got_e, "report_lines": text.count("\n")}
+    # ---- то, что генератор пишет в записи сам: по второму способу, из json задания разбора
+    t = J(rep, "gha_out", "orbit01_test_an", "test.json")
+    why = []
+    for r in nums["registry"]:
+        k, claim, lab = r["check"], r["claim"], o["labels"][r["check"]]
+        if not o["gates"]["chain_ok"]:
+            if claim is not None:
+                why.append("%s: запись при сбое цепочки" % k)
+            continue
+        if "Определение меры (PREREG, строки 90 и 126)" not in claim or "после последнего, 250-го, поколения не ниже T" not in claim:
+            why.append("%s: нет определения меры" % k)
+        if lab["label"] == UNSET and not ("Уровень проверки 0,00625 (семья из 8)" in claim and "опровержением не является (PREREG, строка 269)" in claim):
+            why.append("%s: «не установлено» без уровня проверки или без оговорки" % k)
+        if lab["label"] == EQUIV:
+            lo, hi = lab["ci_tost"]
+            want = "до границы %s0,15 остаётся %s." % ("−" if lo + 0.15 < 0.15 - hi else "+", ru(round(min(lo + 0.15, 0.15 - hi), 4)))
+            if want not in claim or "о равенстве долей запись не говорит" not in claim or "(уровень 98,75 %)" not in claim:
+                why.append("%s: «эквивалентно» без запаса до границы (%s), без оговорки или без уровня интервала" % (k, want))
+    chk("%s: записи реестра несут определение меры, уровень проверки и запас до границы (второй способ)" % name, not why,
+        "запись реестра читается сильнее своего ярлыка: %s" % why)
+    why = []
+    played = [(r["p"], r["outcome"]) for r in o["bets"] if r["id"] not in ("С4", "С5") and r["outcome"] is not None]
+    over_b = round(sum(p for p, _ in played) / len(played) - sum(v for _, v in played) / len(played), 4)
+    pe = [(probs[k], v) for k, v in exp.items() if k != "П7" and v is not None]
+    over_e = round(sum(p for p, _ in pe) / len(pe) - sum(v for _, v in pe) / len(pe), 4)
+    if nums.get("bets_without_C4_C5_overconfidence") != over_b or nums.get("expectations_without_P7_overconfidence") != over_e:
+        why.append("самообман: %s и %s против %s и %s" % (nums.get("bets_without_C4_C5_overconfidence"), nums.get("expectations_without_P7_overconfidence"), over_b, over_e))
+    bets_rows = [l for l in text.splitlines() if re.match(r"\| С\d+ \|", l)]
+    if len(bets_rows) != len(o["bets"]) or any(re.search(r"(?<![\w.,])[+-]?\d+\.\d", l) or re.search(r"(?<![\w.,])-\d", l) for l in bets_rows):
+        why.append("в строках ставок есть десятичная точка или дефис-минус")
+    if o["gates"]["chain_ok"]:
+        conf = t["checks"]["confirmatory"]
+        for kk, ka, kb in (("K7", "K1", "K5"), ("K8", "K2", "K6")):
+            da, db = conf[ka]["diff"], conf[kb]["diff"]
+            word = "разного знака" if da * db < 0 else ("одного знака" if da * db > 0 else "с нулём у одного из правил")
+            if "%s — разности %s (`iso` " % (kk, word) not in text:
+                why.append("%s: знак разностей назван не по данным (%s, %s)" % (kk, da, db))
+        sec = t["checks"]["secondary"]
+        dip = sec["S1a"]["ci95"][0] > 0 and sec["S1b"]["ci95"][0] > 0
+        if ("лежат выше нуля: в точке настройки доля ниже, чем у соседей" in text) != dip or ("условие снятия" not in text.lower()):
+            why.append("строка о точке 1 не по интервалам S1a и S1b")
+        # абзац §5 о том же: ветвь «условие снятия КВ-8 не выполнено» против «по этим интервалам не решается»
+        if ("не выполнено: оба интервала лежат выше нуля, пункт остаётся в описи" in text) != dip \
+                or ("по этим двум интервалам не решается: хотя бы один из них содержит ноль или лежит ниже нуля" in text) == dip:
+            why.append("абзац §5 о точке 1 и условии снятия КВ-8 не по интервалам S1a и S1b")
+        if "в точке 4 — 33 и 33 из 40" not in text:
+            why.append("нет чисел длинных пилотов в точке 4")
+    chk("%s: самообман, строки ставок, знак разностей у K7 и K8, строка о точке 1 (второй способ)" % name, not why,
+        "генератор считает или называет это не по данным: %s" % why)
+    branches = None
+    if o["gates"]["chain_ok"]:
+        conf, sec = t["checks"]["confirmatory"], t["checks"]["secondary"]
+        branches = {"k78_same_sign": [kk for kk, ka, kb in (("K7", "K1", "K5"), ("K8", "K2", "K6")) if conf[ka]["diff"] * conf[kb]["diff"] > 0],
+                    "k78_opposite_sign": [kk for kk, ka, kb in (("K7", "K1", "K5"), ("K8", "K2", "K6")) if conf[ka]["diff"] * conf[kb]["diff"] < 0],
+                    "dip_at_point_1": bool(sec["S1a"]["ci95"][0] > 0 and sec["S1b"]["ci95"][0] > 0),
+                    "equiv_low_side_nearer": [k for k in ("K1", "K2", "K5", "K6") if o["labels"][k]["label"] == EQUIV
+                                              and o["labels"][k]["ci_tost"][0] + 0.15 < 0.15 - o["labels"][k]["ci_tost"][1]],
+                    "equiv_high_side_nearer": [k for k in ("K1", "K2", "K5", "K6") if o["labels"][k]["label"] == EQUIV
+                                               and o["labels"][k]["ci_tost"][0] + 0.15 >= 0.15 - o["labels"][k]["ci_tost"][1]],
+                    "unset": [k for k in ("K1", "K2", "K5", "K6") if o["labels"][k]["label"] == UNSET]}
+    notes[name] = {"registry": {k: list(v) for k, v in got.items()}, "expectations": got_e, "report_lines": text.count("\n"), "branches": branches}
     return text, nums
 
 
@@ -270,6 +369,13 @@ def main():
         chk("А: «различие вверх» у K2 названо с оговоркой о времени записи чтения",
             "**«Различие вверх»** (K2, λ = 1/4)" in ta and "по отношению к пилоту оно пост-хок" in ta,
             "исход «выше» печатается без оговорки PREREG §7")
+        br = [notes[x]["branches"] for x in names if notes[x].get("branches")]
+        chk("сценарии дают обе ветви новых текстов: разности у K7 или K8 одного и разного знака; провал в точке 1 есть и нет; "
+            "у «эквивалентно» ближе нижняя граница и ближе верхняя; есть запись «не установлено»",
+            any(b["k78_same_sign"] for b in br) and any(b["k78_opposite_sign"] for b in br) and any(b["dip_at_point_1"] for b in br)
+            and any(not b["dip_at_point_1"] for b in br) and any(b["equiv_low_side_nearer"] for b in br)
+            and any(b["equiv_high_side_nearer"] for b in br) and any(b["unset"] for b in br),
+            "проверка текста не имеет входа, на котором ответ был бы другим: %s" % br)
         chk("А: у K7 и K8 и у вторичных сравнений ярлык не печатается",
             "| описание, без ярлыка |" in ta and not re.search(r"^\| S\d[a-d] \|.*(различие|эквивалентно|не установлено)", ta, re.M),
             "ярлык функции у описательных сравнений попадает в отчёт как вердикт")
@@ -319,6 +425,9 @@ def main():
         ("регистрация: ожидания изменены", os.path.join(d, "expectations_after_pilot.json"), tx("0.9", "0.8", 1), "expectations_after_pilot.json отличается"),
         ("регистрация: frozen.json изменён", os.path.join(d, "frozen.json"), lambda p: edit_text(p, lambda s: s + "\n"), "frozen.json отличается"),
         ("замороженный файл изменён", os.path.join(d, "outcome_orbit.py"), lambda p: edit_text(p, lambda s: s + "\n# правка\n"), "замороженные файлы в рабочей копии"),
+        ("пилоты: число решённых изменено", os.path.join(d, "pilot_numbers.json"), js(["pilots", 0, "iso", "4", "solved"], 34), "строка таблицы пилотов PREREG не сходится"),
+        ("пилоты: число у diag изменено", os.path.join(d, "pilot_numbers.json"), js(["pilots", 1, "diag", "1/4", "solved"], 39), "строка таблицы пилотов PREREG не сходится"),
+        ("пилоты: порог изменён", os.path.join(d, "pilot_numbers.json"), js(["pilots", 1, "T"], -670.0), "строка таблицы «скорость» PREREG не сходится"),
     ]
     bad = []
     for name, path, fn, want in cases:
@@ -335,12 +444,18 @@ def main():
     shutil.rmtree(extra)
     if not (c == 1 and "части счёта не 0…19" in out):
         bad.append("лишняя папка части: код %d" % c)
+    pil = os.path.join(d, "pilot_numbers.json")
+    shutil.move(pil, pil + ".bak")
+    c, out = gen(rep, "--draft")
+    shutil.move(pil + ".bak", pil)
+    if not (c == 1 and "нет pilot_numbers.json" in out):
+        bad.append("нет файла чисел пилотов: код %d" % c)
     c_nd, out_nd = gen(rep)             # без --draft и без оценки совета
     if not (c_nd == 1 and "нет council_report.json" in out_nd):
         bad.append("без оценки совета и без --draft: код %d" % c_nd)
     c1, _ = gen(rep, "--draft")
-    notes["порча входа"] = {"случаев": len(cases) + 2, "не пойманы": bad}
-    chk("порча входа: каждый из %d случаев — код 1 с нужной причиной; до и после порчи — код 0" % (len(cases) + 2),
+    notes["порча входа"] = {"случаев": len(cases) + 3, "не пойманы": bad}
+    chk("порча входа: каждый из %d случаев — код 1 с нужной причиной; до и после порчи — код 0" % (len(cases) + 3),
         not bad and c0 == 0 and c1 == 0, "сверка генератора не умеет отвечать «нет»: %s" % bad)
 
     # ---------- редкие ветви текста на подправленном json разбора
@@ -395,8 +510,9 @@ def main():
 
     # ---------- числа отчёта против файлов данных
     c, _ = gen(rep, "--draft")
-    r = run(rep, sys.executable, "tools/ledger.py", "audit", REL + "/REPORT-ORBIT-01.md", "--data", "gha_out/orbit01_test_an",
-            REL + "/report_numbers.json", REL + "/prereg_numbers.json", REL + "/expectations_after_pilot.json", REL + "/bets.json")
+    DATA = ["gha_out/orbit01_test_an", REL + "/report_numbers.json", REL + "/prereg_numbers.json", REL + "/expectations_after_pilot.json",
+            REL + "/bets.json", REL + "/pilot_numbers.json"]
+    r = run(rep, sys.executable, "tools/ledger.py", "audit", REL + "/REPORT-ORBIT-01.md", "--data", *DATA)
     m = re.search(r"чисел: (\d+); найдено: (\d+); неинформативно[^:]*: (\d+); не найдено: (\d+)", r.stdout)
     notes["сверка чисел"] = r.stdout.splitlines()[0] if r.stdout else r.stderr[-300:]
     chk("числа отчёта есть в файлах данных (`ledger.py audit`: не найдено 0)", c == 0 and m is not None and int(m.group(4)) == 0,
@@ -408,6 +524,87 @@ def main():
     chk("слова-замки в отчёте: одни имена ярлыка и статуса («не установлено», «разницы нет»)",
         all(h in ("установлен", "разницы нет") for h in hits) and len(re.findall("установлен", text, re.I)) == len(re.findall("не установлено", text, re.I)),
         "в постоянном тексте генератора есть слово-замок без области и опоры: %s" % hits)
+
+    # ---------- сценарий Е: пост-хок задание «хоть раз» на подложенных прогонах с известным счётом
+    c_an = build(rep, SCENARIO_E)
+    c_ph, ph = posthoc_job(rep)
+    c, out = gen(rep, "--draft")
+    chk("Е: задание разбора, пост-хок задание и генератор — код 0", c_an == 0 and c_ph == 0 and c == 0,
+        "пост-хок задание или генератор падает на выводе с прогонами «был не ниже T и закончил ниже»: %s" % out[-300:])
+    if c_an == 0 and c_ph == 0 and c == 0:
+        te = open(os.path.join(d, "REPORT-ORBIT-01.md"), encoding="utf-8").read()
+        t, p = J(an, "test.json"), J(ph, "posthoc_ever.json")
+        cs = t["conditions"]
+        fa, fb = cs["diag_l0.25"]["solved"], cs["diag_l1"]["solved"]
+        row = next((l for l in te.splitlines() if l.startswith("| K6 | %d и %d из 400;" % (fa, fb))), "")
+        chk("Е: счёт «хоть раз» в отчёте равен подложенному (7 и 3 прогона; остальные условия — 0)",
+            "`diag_l0.25` — 7 из 400; `diag_l1` — 3 из 400" in te and "`iso_l1` — 0 из 400" in te and "| %d и %d из 400;" % (fa + 7, fb + 3) in row
+            and all(v["ever_not_final"] == DIPS.get(c_, (0, 0))[0] for c_, v in p["conditions"].items()),
+            "блок «хоть раз» печатает счёт по итогу или не тот столбец пост-хок вывода")
+        cells = [x.strip() for x in next((l for l in te.splitlines() if l.startswith("| `diag_l0.25` | %d из 400 |" % fa)), "").split("|")]
+        chk("Е: столбец «хоть раз» таблицы условий — доля побывавших не ниже T, а не доля по итогу",
+            len(cells) > 5 and cells[5] == ru(cs["diag_l0.25"]["ever_solved_share"]) and cells[3] == ru(cs["diag_l0.25"]["solved_share"])
+            and cs["diag_l0.25"]["ever_solved_share"] != cs["diag_l0.25"]["solved_share"],
+            "столбец «хоть раз» берётся из доли по итогу")
+        chk("Е: пост-хок блок назван пост-хоком и вердиктов не меняет; ярлыки по обоим чтениям — из вывода задания",
+            "**К чтению меры — пост-хок, после данных**" in te and "Вердикты опыта выносит разбор регистрации; эта таблица их не меняет." in te
+            and all(("Пост-хок, после данных (вердикта не меняет)" in r["claim"]) for r in J(d, "report_numbers.json")["registry"])
+            and all("| %s |" % p["checks"]["confirmatory"][k]["ever"]["verdict"] in next((l for l in te.splitlines() if l.startswith("| %s | " % k) and "; p = " in l), "")
+                    for k in ("K1", "K2", "K5", "K6")),
+            "пост-хок пересчёт подан как вердикт или ярлык второго чтения взят не из вывода задания")
+
+        ph_cases = [
+            ("шаг с кодом 1", os.path.join(ph, "steps.txt"), tx("пост-хок: мера «хоть раз»: код 0", "пост-хок: мера «хоть раз»: код 1"), "шаги пост-хок задания"),
+            ("шагов меньше", os.path.join(ph, "steps.txt"), lambda q: edit_text(q, lambda s: s.splitlines()[0] + "\n"), "шаги пост-хок задания"),
+            ("другая сумма frozen.json", os.path.join(ph, "machine.txt"), tx("  " + REL + "/frozen.json", "0  " + REL + "/frozen.json"), "в machine.txt пост-хок задания нет суммы"),
+            ("другой test.json", os.path.join(ph, "machine.txt"), tx("  " + os.path.join(an, "test.json"), "0  " + os.path.join(an, "test.json")), "читало не тот test.json"),
+            ("test.json изменён после пост-хока", os.path.join(an, "test.json"), lambda q: edit_text(q, lambda s: s + " "), "читало не тот test.json"),
+            ("другой файл части", os.path.join(ph, "machine.txt"), tx("/runs_part7of20.json", "/runs_part7of20.json.старый"), "читало не те файлы частей"),
+            ("скрипт изменён после задания", os.path.join(d, "posthoc_ever.py"), lambda q: edit_text(q, lambda s: s + "\n# правка\n"), "posthoc_ever.py в ветке не тот"),
+            ("задание на коммите разбора", os.path.join(ph, "machine.txt"), tx("GITHUB_SHA=" + git(rep, "rev-parse", "HEAD"), "GITHUB_SHA=" + git(rep, "rev-parse", "HEAD~1")), "не идёт после задания разбора"),
+            ("самопроверка с расхождением", os.path.join(ph, "posthoc_ever.json"), lambda q: edit_json(q, lambda o: o["self_check"]["mismatches"].append("подложено")), "самопроверка пост-хок скрипта"),
+            ("другой порог", os.path.join(ph, "posthoc_ever.json"), js(["T"], -400.0), "с другим порогом"),
+            ("ярлык по мере регистрации другой", os.path.join(ph, "posthoc_ever.json"), js(["checks", "confirmatory", "K1", "final", "verdict"], "подложено"), "по мере регистрации не равен ярлыку разбора"),
+            ("счёт условия другой", os.path.join(ph, "posthoc_ever.json"), js(["conditions", "iso_l1", "final"], 1), "числа условия iso_l1"),
+        ]
+        bad = []
+        for name, path, fn, want in ph_cases:
+            shutil.copy2(path, path + ".bak")
+            fn(path)
+            c, out = gen(rep, "--draft")
+            shutil.move(path + ".bak", path)
+            if not (c == 1 and want in out):
+                bad.append("%s: код %d" % (name, c))
+        c1, _ = gen(rep, "--draft")
+        notes["порча входа пост-хок задания"] = {"случаев": len(ph_cases), "не пойманы": bad}
+        chk("Е: порча входа пост-хок задания: каждый из %d случаев — код 1 с нужной причиной; после порчи — код 0" % len(ph_cases),
+            not bad and c1 == 0, "сверки пост-хок задания не умеют отвечать «нет»: %s" % bad)
+
+        def flip(o):
+            o["checks"]["confirmatory"]["K6"]["same_verdict"] = False
+            o["checks"]["confirmatory"]["K6"]["ever"]["verdict"] = UNSET
+            o["verdict_changed"] = sorted(set(o["verdict_changed"]) | {"K6"})
+        pj = os.path.join(ph, "posthoc_ever.json")
+        shutil.copy2(pj, pj + ".bak")
+        edit_json(pj, flip)
+        c, out = gen(rep, "--draft")
+        tf = open(os.path.join(d, "REPORT-ORBIT-01.md"), encoding="utf-8").read() if c == 0 else out
+        k6 = next((r["claim"] for r in J(d, "report_numbers.json")["registry"] if r["check"] == "K6"), "") if c == 0 else ""
+        shutil.move(pj + ".bak", pj)
+        chk("Е, редкая ветвь: ярлык по второму чтению другой — назван в §1, §4, §9 и в записи реестра",
+            c == 0 and "ярлык **другой — «не установлено»**" in tf and "По второму чтению ярлык другой у: K6 — «не установлено» вместо" in tf
+            and "ярлык другой у: K6 (§4, пост-хок)" in tf and "ярлык другой: «не установлено»" in k6 and "**" not in k6,
+            "смена ярлыка по второму чтению меры не попадает в строку вердикта или в запись")
+        c, _ = gen(rep, "--draft")
+        r = run(rep, sys.executable, "tools/ledger.py", "audit", REL + "/REPORT-ORBIT-01.md", "--data", *(DATA + ["gha_out/orbit01_posthoc_ever"]))
+        m = re.search(r"чисел: (\d+); найдено: (\d+); неинформативно[^:]*: (\d+); не найдено: (\d+)", r.stdout)
+        notes["сверка чисел, сценарий Е"] = r.stdout.splitlines()[0] if r.stdout else r.stderr[-300:]
+        te = open(os.path.join(d, "REPORT-ORBIT-01.md"), encoding="utf-8").read()
+        hits = sorted(set(x.group(0).lower() for x in re.finditer(words, te, re.I)))
+        chk("Е: числа отчёта с пост-хок блоком есть в файлах данных; слова-замки — одни имена ярлыка и статуса",
+            c == 0 and m is not None and int(m.group(4)) == 0 and all(h in ("установлен", "разницы нет") for h in hits)
+            and len(re.findall("установлен", te, re.I)) == len(re.findall("не установлено", te, re.I)),
+            "в пост-хок блоке есть число не из файлов данных или слово-замок без опоры: %s" % hits)
 
     res = {"script": REL + "/checks_report.py", "generator": os.path.relpath(GEN, ROOT), "generator_sha256": sha_file(GEN),
            "checks": checks, "fail_modes": fail_modes, "notes": notes, "passed": sum(checks.values()), "total": len(checks)}
