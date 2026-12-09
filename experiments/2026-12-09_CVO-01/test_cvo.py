@@ -1,0 +1,404 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""CVO-01 (ред. 2): проверки кода на заглушках, до пилота (ворота CLAUDE.md: сухой прогон, второй способ правды, правда не в подсказках).
+  1. Правда тремя путями: примитивы на целых Python (цифры строками), на numpy (цифры арифметикой), разбор формулы своим DSL.
+  2. Однозначность: независимый перебор всех функций шаблонов T2 и T4 скалярным кодом совпадает с ambiguity(); построенный
+     неоднозначный случай пойман.
+  3. DSL: приоритеты как в Python, семантика // % ^ для отрицательных, чужие имена и вызовы отвергаются, деление на ноль — None.
+  4. Сведение ответов: поточечное большинство, большинство по списку, заземлённый выбор только по учебным примерам.
+  5. Совет на заглушке: протокол council.js — раунд 1, сводка, раунд 2, синтез, голосование, переписывание при < 3 «за».
+  6. Правда не попадает в подсказки ветвей S1, SK, C (кроме контроля A — там формула дана по замыслу).
+  7. Предел трат останавливает прогон; вывод сохраняется; tools/raw_status.py видит только белый список полей.
+  8. Счёт: оракульная заглушка решает всё, заглушка-нуль — ничего; самообман и знаковый тест на известном случае.
+  9. Настоящий AnthropicCaller (SDK anthropic) на подставном сетевом слое httpx2: тело запроса, разбор ответа, отказ, не JSON,
+     не по схеме, ошибка 529, цена по usage; ключ не попадает в записи. Без пакета проверка пропускается, кроме CVO_REQUIRE_SDK=1.
+  python3 test_cvo.py        печатает ✓/✗ и «провалов: N»."""
+import itertools
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, HERE)
+import cvo  # noqa: E402
+
+FAILS = []
+SEEDS = (11, 12, 13)          # зёрна проверок кода — не пилот (900000+) и не тест (100000+)
+
+
+def check(name, ok, info=''):
+    print(('✓ ' if ok else '✗ ') + name + (f' — {info}' if info else ''))
+    if not ok:
+        FAILS.append(name)
+
+
+def fn_of(item):
+    f = item['secret']['fn']
+    return dict(f, s={k: tuple(v) for k, v in f['s'].items()})
+
+
+def t_truth():
+    bad = []
+    for T in cvo.TEMPL:
+        for s in SEEDS:
+            it = cvo.make_item(T, s)
+            sec = it['secret']
+            X = np.array(sec['grid'], np.int64)
+            y1 = sec['grid_y']
+            y2 = cvo.f_np(fn_of(it), X).tolist()
+            y3 = cvo.formula_values(sec['formula'], sec['grid'])
+            yq = [cvo.f_scalar(fn_of(it), x) for x in it['public']['queries']]
+            ye = [cvo.f_scalar(fn_of(it), x) for x, _ in it['public']['examples']]
+            if not (y1 == y2 == y3 and yq == sec['truth'] and ye == [y for _, y in it['public']['examples']]):
+                bad.append(it['id'])
+            if any(x in {e for e, _ in it['public']['examples']} for x in it['public']['queries']):
+                bad.append(it['id'] + ':запрос среди примеров')
+    check('правда тремя путями совпадает на сетке, в запросах и примерах (5 шаблонов × 3 зерна)', not bad, str(bad))
+    it = cvo.make_item('T3', 11)
+    q = it['public']['queries']
+    far = it['secret']['far']
+    check('точек запроса 8: 3 в окне и 5 далёких (|x| от 1000 до 10000)', len(q) == 8 and sum(far) == 5
+          and all(1000 <= abs(x) <= 10000 for x, f in zip(q, far) if f) and all(-60 <= x <= 60 for x, f in zip(q, far) if not f))
+
+
+def brute_consistent_values(T, ex, xs):
+    """Независимый перебор: все функции шаблона T (скалярно, без numpy), согласные с примерами; их значения в точках xs."""
+    vals = set()
+    P = cvo.PRIMS
+    if T == 'T2':
+        for m in (2, 3, 4):
+            for t in range(m):
+                for A in P:
+                    if not all(cvo.ap(A, x) == y for x, y in ex if x % m == t):
+                        continue
+                    for B in P:
+                        if all(cvo.ap(B, x) == y for x, y in ex if x % m != t):
+                            vals.add(tuple(cvo.ap(A, x) if x % m == t else cvo.ap(B, x) for x in xs))
+    elif T == 'T4':
+        for A, B in itertools.product(P, P):
+            if all(cvo.ap(A, cvo.ap(B, x)) == y for x, y in ex):
+                vals.add(tuple(cvo.ap(A, cvo.ap(B, x)) for x in xs))
+    return vals
+
+
+def t_identifiability():
+    ok_all, info = True, []
+    for T in ('T2', 'T4'):
+        it = cvo.make_item(T, 12)
+        ex = it['public']['examples']
+        xs = it['public']['queries'] + list(range(-100, 101))
+        vals = brute_consistent_values(T, ex, xs)
+        ok_all &= len(vals) == 1
+        info.append(f'{T}: согласных значений {len(vals)}')
+    check('независимый перебор T2 и T4: у задачи генератора ровно один набор значений', ok_all, '; '.join(info))
+    # неоднозначный случай: T2, все примеры в одном классе остатка — вторая ветвь не задана
+    fn = dict(T='T2', s={'A': ('lin', 3, 1), 'B': ('mod', 7)}, m=2, t=0)
+    xe = np.array([-40, -20, -6, 0, 8, 14, 22, 36, 50], np.int64)
+    n_ok, bad = cvo.ambiguity('T2', xe, cvo.f_np(fn, xe), np.arange(-100, 101))
+    vals = brute_consistent_values('T2', [[int(x), int(y)] for x, y in zip(xe, cvo.f_np(fn, xe))], list(range(-100, 101)))
+    check('неоднозначный случай пойман: ambiguity() и перебор согласны', bad.any() and len(vals) > 1,
+          f'точек расхождения {int(bad.sum())}, наборов перебором {len(vals)}')
+    # перебор и ambiguity() согласны и на однозначном случае с теми же функциями при полном окне примеров
+    xe2 = np.arange(-60, 61, dtype=np.int64)
+    n_ok2, bad2 = cvo.ambiguity('T2', xe2, cvo.f_np(fn, xe2), np.arange(-100, 101))
+    check('полное окно примеров делает T2 однозначной', not bad2.any(), f'структур согласно {n_ok2}')
+
+
+def t_dsl():
+    py = {'x': 0}
+    cases = ['x ^ 5 + 1', '-7 // 2', '-7 % 5', '-x % 7', '3*x + 5 if x < -4 else (dsum(x) if x % 3 == 1 else (x*x) % 17)',
+             'rev(x // 2) - abs(x + 3)', '(x ^ 9) % 11', '-5 ^ 3', '2*-x', 'x if x != 0 else 7', 'dsum(rev(x)) ^ x']
+    env = dict(dsum=cvo.dsum, rev=cvo.rev, abs=abs)
+    bad = []
+    for s in cases:
+        for x in (-1234, -61, -7, -1, 0, 1, 5, 59, 4321):
+            py['x'] = x
+            want = eval(s, dict(env), dict(x=x))   # только для проверки самой грамматики на своих строках
+            got = cvo.formula_values(s, [x])
+            if got != [want]:
+                bad.append((s, x, got, want))
+    check('DSL совпадает с Python на 11 формулах и 9 точках (приоритеты, // % ^ для отрицательных)', not bad, str(bad[:3]))
+    rej = ['__import__("os")', 'x.real', 'lambda: 1', 'open(1)', 'x ** 2', 'x; 1', 'x if x else 1', 'eval(x)', '1' * 600, '']
+    check('чужие имена, вызовы и конструкции отвергаются', all(cvo.formula_values(s, [1]) is None for s in rej),
+          str([s for s in rej if cvo.formula_values(s, [1]) is not None]))
+    check('деление на ноль и огромные значения — None', cvo.formula_values('x // 0', [3]) is None
+          and cvo.formula_values('x*x*x*x*x*x', [10 ** 4]) is None)
+    check('юникодный минус и знак умножения понимаются', cvo.formula_values('3×x − 2', [5]) == [13])
+
+
+def t_agg():
+    n = 3
+    a = dict(values=[1, 2, 3], confidence=0.9)
+    b = dict(values=[1, 2, 4], confidence=0.2)
+    c = dict(values=[1, 5, 4], confidence=0.6)
+    p = cvo.agg_point([a, b, c, None], n)
+    check('поточечное большинство: [1, 2, 4]; уверенность — у давших весь список', p['values'] == [1, 2, 4]
+          and abs(p['confidence'] - 0.2) < 1e-12 and p['n_valid'] == 3, str(p))
+    v = cvo.agg_vector([a, b, c], n)
+    check('большинство по списку при ничьей 1:1:1 — по уверенности', v['values'] == [1, 2, 3], str(v))
+    item = cvo.make_item('T2', 13)
+    good = dict(formula=item['secret']['formula'], values=[0] * 8, confidence=0.3)
+    wrong = dict(formula='x', values=item['secret']['truth'], confidence=0.99)
+    g = cvo.agg_grounded([wrong, good], item)
+    gf = cvo.agg_grounded([wrong, good], item, use_formula_values=True)
+    check('заземлённый выбор берёт только формулу, верную на учебных примерах', g['values'] == [0] * 8 and gf['values'] == item['secret']['truth'],
+          f'{g["values"]} / {gf["values"]}')
+
+
+def programmed(answer_map):
+    def ans(label, user, schema):
+        for key, d in answer_map.items():
+            if label.startswith(key):
+                return d(label, user) if callable(d) else d
+        return None
+    return ans
+
+
+def t_council():
+    item = cvo.make_item('T3', 11)
+    truth = item['secret']['truth']
+    calls = {'votes': 0}
+
+    def vote(label, user):
+        calls['votes'] += 1
+        if label.startswith('C:vote1:'):
+            return {'vote': 'за' if label.endswith('Скептик') or label.endswith('Инженер') else 'против', 'reason': 'r', 'required_change': 'c'}
+        return {'vote': 'за', 'reason': 'r', 'required_change': ''}
+    rewrite = dict(formula=item['secret']['formula'], values=truth, confidence=0.8, note='переписано')
+    b = cvo.Budget(10.0, cvo.MODEL_DEFAULT)
+    call = cvo.StubCaller(b, programmed({'C:vote': vote, 'C:rewrite': rewrite}))
+    out = cvo.arm_C(item, call, rounds=1)
+    labels = [x['label'] for x in call.log]
+    want = (['C:r1:'] * 4 + ['C:brief2'] + ['C:r2:'] * 4 + ['C:synth'] + ['C:vote1:'] * 4 + ['C:rewrite1'] + ['C:vote2:'] * 4)
+    order_ok = len(labels) == len(want) and all(lb.startswith(w) for lb, w in zip(labels, want))
+    check('совет: 4 + сводка + 4 + синтез + голосование 2/4 → переписывание → 4/4 «за»', out['status'] == 'принято единогласно'
+          and out['final']['values'] == truth and len(labels) == 19 and order_ok, f'{out["status"]}; вызовов {len(labels)}')
+    r2_user = next(x['user'] for x in call.log if x['label'].startswith('C:r2:'))
+    check('раунд 2 видит ответы раунда 1 и сводку мозолистого тела', 'ВСЕ ОТВЕТЫ ПРЕДЫДУЩЕГО РАУНДА' in r2_user
+          and 'сводка заглушки' in r2_user and r2_user.count('### ') == 4)
+    call2 = cvo.StubCaller(cvo.Budget(10.0, cvo.MODEL_DEFAULT), programmed({'C:synth': {'_error': 'refusal'}}))
+    out2 = cvo.arm_C(item, call2)
+    check('без синтеза совет без ответа, голосования нет', out2['final'] is None and out2['status'].startswith('сбой')
+          and not any(x['label'].startswith('C:vote') for x in call2.log))
+    call3 = cvo.StubCaller(cvo.Budget(10.0, cvo.MODEL_DEFAULT), programmed({'C:vote': {'vote': 'против', 'reason': 'r', 'required_change': 'c'}}))
+    out3 = cvo.arm_C(item, call3)
+    check('три голосования «против» — не принято, два переписывания', out3['status'] == 'не принято (0 из 4)'
+          and len(out3['votes']) == 3 and len(out3['rewrites']) == 2, out3['status'])
+
+
+def t_no_truth_in_prompts():
+    item = cvo.make_item('T5', 12)
+    b = cvo.Budget(10.0, cvo.MODEL_DEFAULT)
+    call = cvo.StubCaller(b)
+    cvo.run_item(item, call, ['S1', 'SK', 'C', 'A'], k=3)
+    sec = item['secret']
+    leaks = []
+    for rec in call.log:
+        if rec['label'] == 'A':
+            continue
+        text = rec['system'] + rec['user']
+        if sec['formula'] in text:
+            leaks.append((rec['label'], 'формула'))
+        for x, y in zip(item['public']['queries'], sec['truth']):
+            if f'x = {x} → f(x) = {y}' in text:
+                leaks.append((rec['label'], x))
+    a_user = next(r['user'] for r in call.log if r['label'] == 'A')
+    check('правда не в подсказках ветвей S1, SK, C; в контроле A формула есть по замыслу', not leaks and sec['formula'] in a_user,
+          str(leaks[:3]))
+    n_calls = {k: sum(1 for r in call.log if r['label'].startswith(k)) for k in ('S1', 'SK:', 'C:', 'A')}
+    check('число вызовов на задачу: S1 1, SK k=3, A 1, совет 14 (всё «за»)', n_calls == {'S1': 1, 'SK:': 3, 'C:': 14, 'A': 1}, str(n_calls))
+
+
+def t_budget_and_raw_status():
+    with tempfile.TemporaryDirectory() as td:
+        items = os.path.join(td, 'items.json')
+        json.dump(dict(items=[cvo.make_item('T2', s) for s in SEEDS]), open(items, 'w', encoding='utf-8'))
+        out = os.path.join(td, 'answers_stub.json')
+        one = cvo.item_cost(cvo.run_item(cvo.make_item('T2', 14), cvo.StubCaller(cvo.Budget(9, cvo.MODEL_DEFAULT)), ['S1', 'SK', 'C', 'A'], 4))
+        cap = 1.4 * one
+        cvo.main(['run', '--items', items, '--arms', 'S1,SK,C,A', '--k', '4', '--cap-usd', str(cap), '--est-item-usd', str(one / 10),
+                  '--stub', '--workers', '1', '--out', out])
+        d = json.load(open(out, encoding='utf-8'))
+        check('предел трат останавливает прогон перед задачей, которая не влезет, и сохраняет сделанное',
+              d['error'] is not None and 'предел трат' in d['error'] and len(d['answers']) == 1 and d['spent_usd'] <= cap,
+              f'задач {len(d["answers"])}, потрачено {d["spent_usd"]:.6f} $ из {cap:.6f} $; {d["error"]}')
+        tiny = os.path.join(td, 'answers_tiny.json')
+        cvo.main(['run', '--items', items, '--arms', 'S1,SK,C,A', '--k', '4', '--cap-usd', str(one / 5), '--est-item-usd', str(one / 100),
+                  '--stub', '--workers', '1', '--out', tiny])
+        dt = json.load(open(tiny, encoding='utf-8'))
+        check('предел внутри задачи: вызовы прекращаются, незаконченная задача не пишется', len(dt['answers']) == 0
+              and 'внутри задачи' in (dt['error'] or '') and dt['spent_usd'] < one / 5 + one / 10, f'{dt["spent_usd"]:.6f} $; {dt["error"]}')
+        out2 = os.path.join(td, 'answers_full.json')
+        cvo.main(['run', '--items', items, '--arms', 'S1,SK,C,A', '--k', '4', '--cap-usd', '5', '--stub', '--workers', '2', '--out', out2])
+        d2 = json.load(open(out2, encoding='utf-8'))
+        cvo.main(['run', '--items', items, '--arms', 'S1,SK,C,A', '--k', '4', '--cap-usd', '5', '--stub', '--workers', '2', '--out', out2])
+        d3 = json.load(open(out2, encoding='utf-8'))
+        check('повторный запуск продолжает с места и не тратит заново', len(d3['answers']) == 3 and d3['calls'] == d2['calls'] == 0 + d2['calls']
+              and abs(d3['spent_usd'] - d2['spent_usd']) < 1e-12, f'вызовов {d2["calls"]} → {d3["calls"]}')
+        r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'raw_status.py'), out2], capture_output=True, text=True)
+        line = r.stdout.splitlines()[0] if r.stdout else ''
+        shown = json.loads(line.split(': ', 1)[1]) if ': {' in line else {}
+        check('raw_status видит только белый список полей вывода', r.returncode == 0 and set(shown) <= set(
+            ('model', 'revision', 'commit', 'error', 'load_errors', 'versions', 'seconds'))
+              and 'answers' not in json.dumps(shown, ensure_ascii=False), line[:200])
+        sc = os.path.join(td, 'score.json')
+        cvo.main(['score', '--items', items, '--answers', out2, '--out', sc])
+        s = json.load(open(sc, encoding='utf-8'))
+        check('счёт на заглушке идёт до конца: все ветви и парные сравнения', {'S1', 'S4', 'SK', 'R', 'R2', 'C', 'A'} <= set(s['summary'])
+              and s['paired']['C-SK']['n'] == 3, str(sorted(s['summary']))[:200])
+
+
+def t_score_known():
+    items = [cvo.make_item('T2', s) for s in SEEDS]
+    by = {it['id']: it for it in items}
+
+    def oracle(label, user, schema):
+        it = next(i for i in items if f'x = {i["public"]["queries"][0]}\n' in user + '\n')
+        if schema is cvo.VOTE:
+            return {'vote': 'за', 'reason': 'r', 'required_change': ''}
+        if schema is cvo.TEXT:
+            return None
+        if label.startswith('S1'):
+            return dict(formula='x', values=[v + 1 for v in it['secret']['truth']], confidence=1.0, note='')
+        return dict(formula=it['secret']['formula'], values=it['secret']['truth'], confidence=0.75, note='')
+    b = cvo.Budget(10.0, cvo.MODEL_DEFAULT)
+    call = cvo.StubCaller(b, oracle)
+    answers = [cvo.run_item(it, call, ['S1', 'SK', 'C', 'A'], k=3) for it in items]
+    rows = cvo.score(items, answers, best_head='Скептик')
+    sm = cvo.summary(rows)
+    check('оракульная заглушка: SK, S4, R, C, B1 решают всё, формула «верна»', all(sm[a]['solved'] == 1.0 for a in ('SK', 'S4', 'R', 'C', 'B1'))
+          and sm['S4']['formula']['верна'] == 3, str({a: sm[a]['solved'] for a in ('SK', 'S4', 'R', 'C', 'B1')}))
+    check('S1 с уверенностью 1 и неверными значениями: незнание 1, самообман 1, Брайер 1', sm['S1']['solved'] == 0.0
+          and sm['S1']['self_deception'] == 1.0 and sm['S1']['brier'] == 1.0 and sm['S1']['formula']['неверна'] == 3)
+    check('у C самообман 0 (уверенность 0,75 ≤ решено), Брайер 0,0625', sm['C']['self_deception'] == 0.0 and abs(sm['C']['brier'] - 0.0625) < 1e-12)
+    pm = cvo.paired_m4(rows, 'C', 'S1', n_boot=2000)
+    check('парная разность C − S1 = +1, знаковый тест 3:0 (p = 0,25 точно)', pm['point'] == 1.0 and pm['plus'] == 3 and abs(pm['p_sign_exact'] - 0.25) < 1e-12,
+          str(pm))
+    check('оракулы и единогласие K проходов посчитаны', sm['oracle_K'] == 1.0 and sm['unanimous_K'] == 1.0 and sm['oracle_R'] == 1.0)
+    del by
+
+
+def t_truth_controls():
+    """Ворота 5 (CLAUDE.md): положительные контроли правды и заземления. Формула-заглушка с одной известной ошибкой каждого
+    ожидаемого вида (целая константа ±1; < ↔ <=; == → !=; бинарные + ↔ −) против точной копии. Правда — значения на сетке
+    проверки; «оценщик» — заземлённый отбор по учебным примерам (agg_grounded). Требуется: копия верна для обоих;
+    правда ловит каждую заглушку, меняющую значения на сетке; «оценщик поймал, правда пропустила» = 0 (примеры лежат в сетке);
+    оценщик ловит хотя бы одну. Головы и их ответы здесь не участвуют: правятся только наши строки-заглушки."""
+    import re
+    n_var = n_truth = n_ground = n_gr_not_truth = 0
+    copy_ok = True
+    for T in ('T2', 'T3', 'T4', 'T5', 'T6'):
+        for s in (11, 12, 13, 14):
+            it = cvo.make_item(T, s)
+            sec, pub = it['secret'], it['public']
+            xs = [x for x, _ in pub['examples']]
+            ys = [y for _, y in pub['examples']]
+            f0 = sec['formula']
+            copy_ok &= cvo.formula_values(f0, sec['grid']) == sec['grid_y'] and cvo.formula_values(f0, xs) == ys
+            variants = set()
+            for m in re.finditer(r'(?<![\w])(\d+)', f0):
+                for dv in (1, -1):
+                    v = int(m.group(1)) + dv
+                    if v >= 0:
+                        variants.add(f0[:m.start()] + str(v) + f0[m.end():])
+            for m in re.finditer(r'<(?!=)', f0):
+                variants.add(f0[:m.start()] + '<=' + f0[m.end():])
+            for m in re.finditer(r'==', f0):
+                variants.add(f0[:m.start()] + '!=' + f0[m.end():])
+            for m in re.finditer(r'(?<=[\w)]) ([+-]) ', f0):
+                variants.add(f0[:m.start(1)] + ('-' if m.group(1) == '+' else '+') + f0[m.end(1):])
+            variants.discard(f0)
+            for v in variants:
+                gv = cvo.formula_values(v, sec['grid'])
+                if gv is None:
+                    continue
+                n_var += 1
+                truth_kills = gv != sec['grid_y']
+                ground_kills = cvo.agg_grounded([dict(formula=v, values=[0] * len(pub['queries']), confidence=0.5)], it) is None
+                n_truth += truth_kills
+                n_ground += ground_kills
+                n_gr_not_truth += ground_kills and not truth_kills
+    check('контроли правды (ворота 5): точная копия верна на сетке и на примерах', copy_ok)
+    check('контроли правды: «заземление поймало, правда пропустила» = 0; правда и заземление ловят', n_gr_not_truth == 0 and n_truth > 0 and n_ground > 0,
+          f'заглушек {n_var}; правда ловит {n_truth}; заземление ловит {n_ground}; заземление без правды {n_gr_not_truth}')
+
+
+def t_anthropic_mock():
+    """Настоящий вызывающий код (AnthropicCaller, SDK anthropic) на подставном сетевом слое: без сети, без ключа, без трат.
+    На раннере пакет обязателен (CVO_REQUIRE_SDK=1); в сессии без пакета проверка пропускается с пометкой."""
+    try:
+        import anthropic
+        import httpx2
+    except ImportError as e:
+        if os.environ.get('CVO_REQUIRE_SDK'):
+            check('SDK anthropic установлен (CVO_REQUIRE_SDK=1)', False, str(e))
+        else:
+            print('— пропущено: нет пакета anthropic (на раннере обязателен: CVO_REQUIRE_SDK=1)')
+        return
+    seen, replies = [], []
+
+    def handler(req):
+        seen.append(json.loads(req.content))
+        st, js = replies.pop(0)
+        return httpx2.Response(st, json=js)
+
+    fake_key = 'sk-ant-test-' + '0' * 20
+    client = anthropic.Anthropic(api_key=fake_key, http_client=httpx2.Client(transport=httpx2.MockTransport(handler)), max_retries=0)
+    b = cvo.Budget(1.0, cvo.MODEL_DEFAULT)
+    caller = cvo.AnthropicCaller(b, client=client)
+    item = cvo.make_item('T4', SEEDS[0])
+    n = len(item['public']['queries'])
+
+    def msg(content, stop='end_turn', it=1000, ot=500):
+        return dict(id='msg_x', type='message', role='assistant', model=cvo.MODEL_DEFAULT, content=content, stop_reason=stop,
+                    stop_sequence=None, usage=dict(input_tokens=it, output_tokens=ot))
+    good = dict(formula='x', values=list(range(n)), confidence=0.4, note='n')
+    recs = []
+    replies.append((200, msg([dict(type='thinking', thinking='…', signature='s'), dict(type='text', text=json.dumps(good))])))
+    recs.append(cvo.arm_S1(item, caller))
+    body = seen[-1]
+    check('SDK: запрос — модель, max_tokens, system, одна реплика user, output_config.format со схемой; без temperature, top_p, top_k',
+          body['model'] == cvo.MODEL_DEFAULT and body['max_tokens'] == 16000 and body['system'] == cvo.SYS_S1
+          and len(body['messages']) == 1 and body['messages'][0]['role'] == 'user'
+          and body['output_config']['format'] == {'type': 'json_schema', 'schema': cvo.ANS}
+          and not ({'temperature', 'top_p', 'top_k'} & set(body)), f'{anthropic.__version__}: {sorted(body)}')
+    check('SDK: ответ «мышление + текст JSON» разобран, цена — по usage ответа', recs[-1]['ok'] and recs[-1]['data']['values'] == good['values']
+          and abs(b.spent - (1000 * 0.10 + 500 * 0.50) / 1e6) < 1e-15 and b.calls == 1, f'{b.spent}')
+    replies.append((200, msg([dict(type='text', text='')], stop='refusal', it=100, ot=5)))
+    recs.append(cvo.arm_S1(item, caller))
+    check('SDK: отказ (stop_reason refusal) — ошибка «refusal», вызов оплачен', not recs[-1]['ok'] and recs[-1]['error'] == 'refusal' and b.calls == 2)
+    replies.append((200, msg([dict(type='text', text='не json')])))
+    recs.append(cvo.arm_S1(item, caller))
+    check('SDK: текст не JSON — ошибка, начало текста сохранено', not recs[-1]['ok'] and recs[-1]['error'] == 'не JSON' and recs[-1].get('raw') == 'не json')
+    replies.append((200, msg([dict(type='text', text=json.dumps(dict(good, values=['1'] * n)))])))
+    recs.append(cvo.arm_S1(item, caller))
+    check('SDK: значения не целые — «ответ не по схеме»', not recs[-1]['ok'] and recs[-1]['error'] == 'ответ не по схеме')
+    fs = caller.fail_streak
+    replies.append((529, dict(type='error', error=dict(type='overloaded_error', message='Overloaded'))))
+    recs.append(cvo.arm_S1(item, caller))
+    check('SDK: ошибка 529 — запись без ответа, счётчик сбоев +1, трат нет', not recs[-1]['ok'] and '529' in recs[-1]['error']
+          and caller.fail_streak == fs + 1 and b.calls == 4, recs[-1].get('error', ''))
+    replies.append((200, msg([dict(type='text', text=json.dumps(good))])))
+    recs.append(cvo.arm_S1(item, caller))
+    check('SDK: удачный ответ обнуляет счётчик сбоев подряд', recs[-1]['ok'] and caller.fail_streak == 0)
+    check('SDK: ключ не попал в записи ответов', fake_key not in json.dumps(recs, ensure_ascii=False) and not replies)
+
+
+def main():
+    for t in (t_truth, t_identifiability, t_dsl, t_agg, t_council, t_no_truth_in_prompts, t_budget_and_raw_status, t_score_known,
+              t_truth_controls, t_anthropic_mock):
+        try:
+            t()
+        except Exception as e:                                       # noqa: BLE001
+            check(f'{t.__name__}: исключение', False, f'{type(e).__name__}: {e}')
+    print(f'провалов: {len(FAILS)} {FAILS}')
+    return 1 if FAILS else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
