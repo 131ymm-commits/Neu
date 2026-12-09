@@ -46,8 +46,9 @@ DESCR_PAIRS = (('C', 'S1'), ('C', 'S4'), ('C', 'B1'), ('C', 'R'), ('R2', 'R'), (
 N_GRID = (40, 60, 80, 100, 120, 140, 160, 200)
 
 # Константы регистрации: задаются по пилоту до PREREG (§6) и входят в её хеши. None — анализ не идёт (СТОП).
+# parts, workers, cap_part, est_item_usd — разбиение теста на задания (make_jobs_cvo.py); на вердикт не влияют.
 REG = dict(template='T5', n0=None, seeds=None, K=None, best_head=None, model=cvo.MODEL_DEFAULT, effort='low',
-           max_tokens=32000, rounds=1, arms=['S1', 'SK', 'C', 'A'])
+           max_tokens=32000, rounds=1, arms=['S1', 'SK', 'C', 'A'], parts=None, workers=None, cap_part=None, est_item_usd=None)
 
 
 # ------------------------------------------------------------------------------------------------ статистика
