@@ -694,6 +694,16 @@ def t_analyze():
     r = an.rule_p3(-0.01, 0.002)
     check('П3: «голосование лучше» при интервале внутри ±SESOI помечается', r['verdict'] == 'голосование лучше' and r['inside_sesoi']
           and 'меньше SESOI' in an.verdict_text('П3', r))
+    base3 = dict(verdict='голосование лучше', point=-0.04)
+    rd = [an.p3_reading(dict(base3, from_correct=-0.03, from_wrong=-0.01, n_wrong=8)),   # доля верных 0,75 — от заявки на верных
+          an.p3_reading(dict(base3, from_correct=-0.01, from_wrong=-0.03, n_wrong=8)),   # 0,25 — различение
+          an.p3_reading(dict(base3, from_correct=-0.01, from_wrong=-0.03, n_wrong=4)),   # 0,25, но неверных < 5
+          an.p3_reading(dict(base3, from_correct=0.01, from_wrong=-0.05, n_wrong=6)),    # верные против голосования: доля −0,25
+          an.p3_reading(dict(base3, verdict='не решено', from_correct=-0.03, from_wrong=-0.01, n_wrong=8))]
+    check('П3, правило чтения 5: доля верных 0,75 — «заявка ниже 1»; 0,25 — «различает»; 0,25 при 4 неверных — «не по чему»; '
+          '−0,25 — «различает»; не «лучше» — без прочтения',
+          'ниже 1' in rd[0] and 'отличает неверные' in rd[1] and 'не по чему' in rd[2] and 'отличает неверные' in rd[3] and rd[4] is None,
+          str(rd))
     check('П3: разность на задаче — Брайер доли «за» минус Брайер заявки', abs(an.d3_of(1.0, 0.9, 0) - 0.19) < 1e-12
           and abs(an.d3_of(0.0, 0.4, 0) + 0.16) < 1e-12 and abs(an.d3_of(0.75, 0.75, 1)) < 1e-12)
     rows = [dict(T='T5', arms={'C': {'solved': c}, 'SK': {'solved': s}}) for c, s in ((1, 0), (0, 1), (1, 1), (1, 0), (0, 0), (1, 0))]

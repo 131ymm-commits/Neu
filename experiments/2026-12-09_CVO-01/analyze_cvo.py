@@ -152,6 +152,24 @@ def p3_split(rows):
                 from_wrong=sum(x for ok, x in d if not ok) / n if n else 0.0)
 
 
+P3_MIN_WRONG = 5    # правило чтения 5 PREREG §5: при меньшем числе неверных решений о различении не судить
+
+
+def p3_reading(p3):
+    """Правило чтения 5 (PREREG §5) для вердикта «голосование лучше»: доля вклада верных решений в точке больше 0,5 — выигрыш
+    в основном от заявки ниже 1 на верных решениях; иначе — голосование лучше отличает неверные решения (если их не меньше 5)."""
+    if p3['verdict'] != 'голосование лучше':
+        return None
+    share = p3['from_correct'] / p3['point']
+    if share > 0.5:
+        return (f'доля вклада верных решений {share:.3f} > 0,5: голосование лучше в основном потому, что заявка совета на верных '
+                f'решениях ниже 1; что голосование отличает неверные решения, этим правилом не показано')
+    if p3['n_wrong'] < P3_MIN_WRONG:
+        return (f'доля вклада верных решений {share:.3f} ≤ 0,5, но неверных решений {p3["n_wrong"]} < {P3_MIN_WRONG}: '
+                f'о различении неверных решений судить не по чему')
+    return f'доля вклада верных решений {share:.3f} ≤ 0,5: голосование лучше отличает неверные решения совета, чем его заявка'
+
+
 def verdict_text(rule, r):
     """Строка вывода: вердикт, точка, M4 при 0,0025 на сторону; у П1 — несовпавшие пары и p знакового теста."""
     s = f"{rule}: «{r['verdict']}» — точка {r['point']:+.4f}, M4 (0,0025 на сторону) [{r['m4'][0]:+.4f}; {r['m4'][1]:+.4f}]"
@@ -285,9 +303,11 @@ def analyze(items, ans, reg=None, n_boot=B, seed=SEED):
     out['P2'] = dict(rule_p2(st2['point'], st2['sd']), n=st2['n'])
     st3 = m4_values(by_t(rows, lambda r: d3_of(r['C_vote'], r['arms']['C']['conf'], r['arms']['C']['solved'])), Z, n_boot, seed + 2)
     out['P3'] = dict(rule_p3(st3['point'], st3['sd']), n=st3['n'], **p3_split(rows))
+    out['P3']['reading'] = p3_reading(out['P3'])
     out['text'] = [verdict_text('П1', out['P1']), verdict_text('П2', out['P2']),
                    verdict_text('П3', out['P3']) + f"; неверных решений совета {out['P3']['n_wrong']}; точка = от верных решений "
-                   f"{out['P3']['from_correct']:+.4f} + от неверных {out['P3']['from_wrong']:+.4f}"]
+                   f"{out['P3']['from_correct']:+.4f} + от неверных {out['P3']['from_wrong']:+.4f}"
+                   + (f"; прочтение (правило 5): {out['P3']['reading']}" if out['P3']['reading'] else '')]
     mb = missing_bounds(rows, chk['missing'], plus, minus, n_boot, seed)
     if mb:
         mb['stable'] = all(mb[k][p] == out[p]['verdict'] for k in ('против C', 'за C') for p in ('P1', 'P2', 'P3'))
@@ -440,7 +460,7 @@ def power_report(items, ans, K, budget_usd=None, n_test=None, sims=20_000, seed=
             p1[f'{D_name}.{sc}'] = dict(p_a=pa, p_b=pb, by_n={str(n): power_p1(pa, pb, n, sims, seed) for n in grid})
     out['P1'] = p1
     pp = {}
-    # «half» — П2 и П3 при половине эффекта пилота: П3 выбран по пилоту, его точка пилота, вероятно, завышена (отбор по данным)
+    # «half» — П2 и П3 при половине эффекта пилота: П3 выбран после взгляда на пилот, точка пилота может быть смещена (направление не проверялось)
     for sc, t2, t3 in (('pilot', ps['d2'], ps['d3']), ('half', ps['d2'] / 2, ps['d3'] / 2), ('0', 0.0, 0.0),
                        ('+SESOI', SESOI_SD, SESOI_BRIER), ('-SESOI', -SESOI_SD, -SESOI_BRIER)):
         sh, sh3 = t2 - ps['d2'], t3 - ps['d3']
