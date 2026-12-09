@@ -518,6 +518,8 @@ def t_pilot_report():
           and rep2['truncation_by_template']['все']['SK'] == [1, 3 * n] and rep2['pairs_by_template']['T2']['C-S1']['only_a'] == n)
     check('разбор: SK(K) посчитан для всех задач, K ≤ 3 проходов пилота-заглушки', rep.get('SK_K') is not None
           and len(rep['SK_K']['items']) == n and all(r['K'] == min(rep['cost']['K_eq'], 3) for r in rep['SK_K']['items'])
+          and rep['SK_K']['K_used'] == [min(rep['cost']['K_eq'], 3)] and rep['SK_K']['k_pilot'] == [3]
+          and f"взято {rep['SK_K']['K_used']} из [3] проходов пилота" in pr.render(rep)
           and 'power_C_SKK' in rep, str(rep.get('SK_K', {}).get('pair')))
     with tempfile.TemporaryDirectory() as td:                       # сквозь командную строку: два файла ответов и отбор шаблонов
         fi, fa1, fa2, fo = (os.path.join(td, x) for x in ('items.json', 'a1.json', 'a2.json', 'rep.json'))

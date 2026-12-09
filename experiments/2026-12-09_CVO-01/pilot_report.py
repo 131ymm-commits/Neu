@@ -391,8 +391,8 @@ def report(items, ans, sesoi=0.10, budget_left=None):
     skk = sk_at_k(items_by, answers, rows, cost.get('K_eq'))
     if skk:
         pair = discord_k(skk)
-        rep['SK_K'] = dict(K=cost.get('K_eq'), items=skk, pair=pair,
-                           pair_by_template={t: discord_k([r for r in skk if r['T'] == t]) for t in ts})
+        rep['SK_K'] = dict(K=cost.get('K_eq'), K_used=sorted({r['K'] for r in skk}), k_pilot=sorted({r['k'] for r in skk}),
+                           items=skk, pair=pair, pair_by_template={t: discord_k([r for r in skk if r['T'] == t]) for t in ts})
         # Мощность — по ожидаемой доле несовпавших пар C − SK(K) (сочетания); если её нет — по первым K проходам.
         dd = pair.get('exp_discord', pair['discord'])
         if dd is not None:
@@ -473,8 +473,8 @@ def render(rep):
     sk = rep.get('SK_K')
     if sk:
         p = sk['pair']
-        L.append(f"\nSK из K = {sk['K']} проходов, как в тесте: решено — первые K {f3(p['SK_first_solved'])}, по сочетаниям K из k "
-                 f"{f3(p.get('exp_SK_solved'))}; C {f3(p['C_solved'])}")
+        L.append(f"\nSK из K проходов, как в тесте (K = {sk['K']}; взято {sk['K_used']} из {sk['k_pilot']} проходов пилота): "
+                 f"решено — первые K {f3(p['SK_first_solved'])}, по сочетаниям K из k {f3(p.get('exp_SK_solved'))}; C {f3(p['C_solved'])}")
         L.append(f"  C − SK(K), первые K: {p['both']} / {p['only_a']} / {p['only_b']} / {p['none']}, несовпавших {f3(p['discord'])}; "
                  f"по сочетаниям: только C {f3(p.get('exp_only_a'))}, только SK {f3(p.get('exp_only_b'))}, несовпавших {f3(p.get('exp_discord'))}")
         for t, v in sk['pair_by_template'].items():
