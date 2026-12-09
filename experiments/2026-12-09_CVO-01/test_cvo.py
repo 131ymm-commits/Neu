@@ -433,9 +433,72 @@ def t_anthropic_mock():
     check('SDK: ключ не попал в записи ответов', fake_key not in json.dumps(recs, ensure_ascii=False) and not replies)
 
 
+def t_pilot_report():
+    """Разбор пилота (pilot_report.py) на заглушке с известными ответами: доли проходов и ролей, переходы совета, голосование
+    как оценщик, K, пары, порядок B1. Мощность знакового теста — против полного перебора исходов с другим определением p."""
+    import pilot_report as pr
+    items = [cvo.make_item('T2', s) for s in SEEDS]
+    n = len(items)
+
+    def known(label, user, schema):
+        it = next(i for i in items if f'x = {i["public"]["queries"][0]}\n' in user + '\n')
+        good = dict(formula=it['secret']['formula'], values=list(it['secret']['truth']), confidence=0.8, note='')
+        bad = dict(formula='x', values=[v + 1 for v in it['secret']['truth']], confidence=0.9, note='')
+        if schema is cvo.VOTE:
+            return {'vote': 'за', 'reason': 'r', 'required_change': ''}
+        if schema is cvo.TEXT:
+            return None
+        if label == 'S1' or label == 'C:r1:Скептик' or label == 'C:r2:Правое (интуит)':
+            return bad
+        if label.startswith('SK:'):
+            return good if int(label[3:]) % 2 == 0 else bad
+        return good
+    b = cvo.Budget(10.0, cvo.MODEL_DEFAULT)
+    answers = [cvo.run_item(it, cvo.StubCaller(b, known), ['S1', 'SK', 'C', 'A'], k=3) for it in items]
+    rep = pr.report(items, dict(model=cvo.MODEL_DEFAULT, answers=answers, spent_usd=b.spent, calls=b.calls, cap_usd=10.0), budget_left=1.0)
+    st = rep['solved_by_template']['все']
+    check('разбор: S1 0; S4, SK, R, R2, C_synth, C, A — 1', st['S1'] == 0.0 and all(st[a] == 1.0 for a in ('S4', 'SK', 'R', 'R2', 'C_synth', 'C', 'A')),
+          str({a: st.get(a) for a in ('S1', 'S4', 'SK', 'R', 'R2', 'C_synth', 'C', 'A')}))
+    pl = rep['pass_level']['все']
+    check('разбор: проходов SK 3·n, решено 2/3; раунд 1 — Скептик 0, раунд 2 — интуит 0, остальные 1',
+          pl['sk_passes'] == 3 * n and abs(pl['sk_pass_solved'] - 2 / 3) < 1e-12 and pl['r1_solved']['Скептик'] == 0.0
+          and pl['r2_solved']['Правое (интуит)'] == 0.0 and pl['r1_solved']['Инженер'] == 1.0 and pl['r2_solved']['Скептик'] == 1.0, str(pl))
+    tr = rep['council']['transitions']
+    check('разбор: роль раунд 1 → 2 — исправлен n, испорчен n, сохранён 2n; R → R2 сохранён n',
+          tr['роль: раунд 1 → раунд 2'] == {'исправлен': n, 'испорчен': n, 'сохранён': 2 * n} and tr['R → R2'] == {'сохранён': n}, str(tr))
+    vj = rep['council']['vote_as_judge']['первое голосование']
+    check('разбор: голосование — верное решение, «за» 4, принято 1; неверных 0',
+          vj['решение верно'] == dict(n=n, za_mean=4.0, accepted=1.0) and vj['решение неверно']['n'] == 0, str(vj))
+    k_raw = float(np.mean([cvo.arm_cost(r, 'C') for r in answers])) / float(np.mean([p['cost'] for r in answers for p in r['SK']]))
+    check('разбор: K = округление (цена C / цена прохода S4), сверено вторым счётом', rep['cost']['K_eq'] == int(round(k_raw))
+          and abs(rep['cost']['K_eq_raw'] - k_raw) < 1e-9, f"{rep['cost']['K_eq_raw']} против {k_raw}")
+    check('разбор: пары C−S1 только C = n, C−SK обе = n', rep['pairs']['C-S1']['only_a'] == n and rep['pairs']['C-SK']['both'] == n)
+    check('разбор: B1 — Скептик последним (решил 0 в раунде 1), остальные по порядку ролей',
+          rep['b1_ranking'] == ['Левое (формалист)', 'Правое (интуит)', 'Инженер', 'Скептик'], str(rep['b1_ranking']))
+
+    def brute(nn, p10, p01, al):
+        """Полный перебор 3^nn исходов; p — по правилу «исходы не вероятнее наблюдаемого» (для симметричного бинома совпадает
+        с удвоенным хвостом, но считается другим кодом)."""
+        tot = 0.0
+        for seq in itertools.product((1, -1, 0), repeat=nn):
+            pr_ = float(np.prod([p10 if s == 1 else (p01 if s == -1 else 1 - p10 - p01) for s in seq]))
+            plus, minus = seq.count(1), seq.count(-1)
+            m = plus + minus
+            p = sum(comb_(m, i) for i in range(m + 1) if comb_(m, i) <= comb_(m, plus)) / 2 ** m if m else 1.0
+            if p <= al:
+                tot += pr_
+        return tot
+    from math import comb as comb_
+    errs = [abs(pr.power_sign(nn, p10, p01, al) - brute(nn, p10, p01, al)) for nn, p10, p01, al in
+            ((6, 0.35, 0.05, 0.05), (7, 0.5, 0.1, 0.05), (8, 0.3, 0.0, 0.01), (7, 0.2, 0.2, 0.05))]
+    check('мощность знакового теста = полный перебор исходов (4 случая)', max(errs) < 1e-12, str(errs))
+    pw = [pr.power_sign(nn, 0.15, 0.05, 0.05) for nn in (20, 60, 120)]
+    check('мощность растёт с N', pw[0] < pw[1] < pw[2], str(pw))
+
+
 def main():
     for t in (t_truth, t_identifiability, t_dsl, t_agg, t_council, t_no_truth_in_prompts, t_budget_and_raw_status, t_score_known,
-              t_api_fail_redo, t_truth_controls, t_anthropic_mock):
+              t_api_fail_redo, t_truth_controls, t_anthropic_mock, t_pilot_report):
         try:
             t()
         except Exception as e:                                       # noqa: BLE001
