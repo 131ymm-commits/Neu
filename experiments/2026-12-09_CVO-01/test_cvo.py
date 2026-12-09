@@ -726,7 +726,8 @@ def t_analyze():
           and p3s['в пределах SESOI'] == 1.0, f'{p1} {p2} {p3} {p2s} {p3s}')
     two = [dict(C_solved=1, C_conf=0.9, sk=np.array([[1.0, 0.8], [0.0, 0.6]])), dict(C_solved=0, C_conf=0.4, sk=np.array([[1.0, 0.7], [1.0, 0.7]]))]
     ps = an.pool_stats(two)
-    want = dict(p_a=0.25, p_b=0.5, discord=0.75, d1=-0.25, d2=0.05, d3=0.415, n_items=2, n_C_wrong=1)  # d3: (0,99 − 0,16) / 2 без голосов
+    want = dict(p_a=0.25, p_b=0.5, discord=0.75, d1=-0.25, d2=0.05, d3=0.415, n_items=2, n_C_wrong=1,  # d3: (0,99 − 0,16) / 2 без голосов
+                d3_from_correct=0.495, d3_from_wrong=-0.08)
     check('совокупность из двух задач: p_a, p_b, несовпавшие, d П1, П2 и П3 — по ручному счёту', all(abs(ps[k] - v) < 1e-12 for k, v in want.items()), str(ps))
     q1, _, _ = an.power_pool(two, 20, sims=40_000, seed=9)
     q2 = an.power_p1(0.25, 0.5, 20, sims=40_000, seed=10)
@@ -761,8 +762,10 @@ def t_analyze():
               and out['P1']['verdict'] == an.rule_p1(0.0, ref['sd_boot'], 1, 1)['verdict'] == 'не решено', str(out['P1']))
         check('анализ на заглушке: П2 — разности СО 0,9, −0,9 и 0 → точка 0 (неверный ответ с 0,9 против верного с 0,8)',
               abs(out['P2']['point']) < 1e-12 and out['P2']['verdict'] == 'не решено', str(out['P2']))
-        check('анализ на заглушке: П3 — голосование 4/4 везде: разности 1 − 0,81, −0,04, −0,04 → точка 0,11/3; неверных решений 1',
-              abs(out['P3']['point'] - 0.11 / 3) < 1e-12 and out['P3']['n_wrong'] == 1 and 'П3: «' in an.render(out), str(out['P3']))
+        check('анализ на заглушке: П3 — голосование 4/4 везде: разности 1 − 0,81, −0,04, −0,04 → точка 0,11/3; неверных решений 1; '
+              'вклад неверных 0,19/3, верных −0,08/3',
+              abs(out['P3']['point'] - 0.11 / 3) < 1e-12 and out['P3']['n_wrong'] == 1 and 'П3: «' in an.render(out)
+              and abs(out['P3']['from_wrong'] - 0.19 / 3) < 1e-12 and abs(out['P3']['from_correct'] + 0.08 / 3) < 1e-12, str(out['P3']))
         e = out['evaluator']
         check('анализ на заглушке: оценщик — голосование «за» 4/4 везде: самообман C по голосованию 1/3, по заявке 0,9/3',
               abs(e['C_vote']['self_deception'] - 1 / 3) < 1e-12 and abs(e['C_stated']['self_deception'] - 0.3) < 1e-12, str(e))
@@ -804,7 +807,9 @@ def t_analyze():
         rp = json.load(open(fo, encoding='utf-8'))
         check('мощность сквозь командную строку: совокупность 3 задачи, сочетаний C(3, 2) = 3, ожидания при N по бюджету',
               code == 0 and rp['pool']['n_items'] == 3 and rp['K'] == 2 and rp.get('expect', {}).get('n') == rp['n_max']
-              and set(rp['expect'].get('P3', {})) == set(an.P3_VERDICTS) and 'ожидания при N' in buf.getvalue(), buf.getvalue()[-300:])
+              and set(rp['expect'].get('P3', {})) == set(an.P3_VERDICTS) and 'ожидания при N' in buf.getvalue()
+              and len(rp['pool_items']) == 3 and abs(sum(p['d3'] for p in rp['pool_items']) / 3 - rp['pool']['d3']) < 1e-12,
+              buf.getvalue()[-300:])
         pool = an.pilot_pool(items, answers, 2)
         check('совокупность пилота: у каждой задачи 3 сочетания по 2 прохода; совет задачи 0 неверен; голосование 4/4', [len(p['sk']) for p in pool] == [3, 3, 3]
               and [p['C_solved'] for p in pool] == [0, 1, 1] and [p['C_vote'] for p in pool] == [1.0, 1.0, 1.0],
@@ -859,17 +864,19 @@ def t_jobs_and_hashes():
               (w, v0, v1, v2, v3, w2, w3) == (0, 0, 1, 1, 0, 1, 1) and len(ref['files']) == 4 and len(ref['calib']) == 1,
               str((w, v0, v1, v2, v3, w2, w3, len(ref['files']), len(ref['calib']))))
     import analyze_cvo as an
-    reg = dict(an.REG, n0=12, seeds=(100000, 100149), K=7, best_head='формалист', parts=4, workers=2,
-               cap_part=1.9, est_item_usd=0.04, budget_left=7.6)
-    check('константы годны: 150 задач по 4 частям 38/38/38/36, пределы 4 × 1,9 ≤ 7,6, 150 × 0,04 × 1,25 ≤ 7,6, в полёте 8',
-          mj.check_reg(reg) == [] and mj.parts(reg) == [(100000, 100037), (100038, 100075), (100076, 100113), (100114, 100149)],
-          str((mj.check_reg(reg), mj.parts(reg))))
-    bads = dict(none=dict(reg, K=None), cap=dict(reg, cap_part=2.0), n=dict(reg, seeds=(100000, 100159)),
-                part=dict(reg, cap_part=1.85, est_item_usd=0.04, budget_left=7.6, seeds=(100000, 100151)),
+    reg = dict(an.REG, n0=12, seeds=(100000, 100149), K=7, best_head='формалист', parts=4, workers=2, est_item_usd=0.04, budget_left=7.6)
+    check('константы годны: 150 задач по 4 частям 38/38/38/36, пределы частей 1,9/1,9/1,9/1,8 (сумма 7,5 ≤ 7,6), 150 × 0,04 × 1,25 ≤ 7,6, '
+          'в полёте 8', mj.check_reg(reg) == [] and mj.parts(reg) == [(100000, 100037), (100038, 100075), (100076, 100113), (100114, 100149)]
+          and mj.part_caps(reg) == [1.9, 1.9, 1.9, 1.8], str((mj.check_reg(reg), mj.parts(reg), mj.part_caps(reg))))
+    r101 = dict(reg, seeds=(100000, 100100), est_item_usd=0.047511, budget_left=5.9995)
+    check('константы при N = 101: части 26/26/26/23, пределы вверх до $0,0001 — 1,5442 × 3 и 1,3660, сумма 5,9986 ≤ 5,9995',
+          mj.check_reg(r101) == [] and mj.part_caps(r101) == [1.5442, 1.5442, 1.5442, 1.366], str((mj.check_reg(r101), mj.part_caps(r101))))
+    # «cap»: N оплачивается (150 × 0,04001 × 1,25 = 7,501875 = остаток), но пределы вверх до $0,0001 дают 7,5020 — больше остатка
+    bads = dict(none=dict(reg, K=None), cap=dict(reg, est_item_usd=0.04001, budget_left=7.501875), n=dict(reg, seeds=(100000, 100159)),
                 flight=dict(reg, workers=4))
-    got = {k: bool(mj.check_reg(r)) for k, r in bads.items()}
-    check('константы негодны: не задано K; сумма пределов больше остатка; N не оплачивается; предел части мал; в полёте 16',
-          all(got.values()), str(got))
+    got = {k: mj.check_reg(r) for k, r in bads.items()}
+    check('константы негодны: не задано K; сумма пределов частей больше остатка (при оплаченном N); N не оплачивается; в полёте 16',
+          all(got.values()) and not any('не оплачивается' in b for b in got['cap']), str(got))
     jobs = dict(mj.all_jobs(reg))
     want = {'cvo01_test_1', 'cvo01_test_2', 'cvo01_test_3', 'cvo01_test_4', 'cvo01_test_an', 'cvo01_test_dry'}
     syn = {}

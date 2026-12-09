@@ -51,11 +51,14 @@ DESCR_PAIRS = (('C', 'S1'), ('C', 'S4'), ('C', 'B1'), ('C', 'R'), ('R2', 'R'), (
 N_GRID = (40, 60, 80, 100, 120, 140, 160, 200, 270, 400, 550, 700)
 
 # Константы регистрации: задаются по пилоту до PREREG (§6) и входят в её хеши. None — анализ не идёт (СТОП).
-# parts, workers, cap_part, est_item_usd, budget_left — разбиение теста на задания и пределы трат (make_jobs_cvo.py); на вердикт
-# не влияют. budget_left — остаток бюджета опыта на тест после этапа 2 пилота, уже без $0,3 запаса (SPEND.md).
-REG = dict(template='T5', n0=None, seeds=None, K=None, best_head=None, model=cvo.MODEL_DEFAULT, effort='low',
-           max_tokens=32000, rounds=1, arms=['S1', 'SK', 'C', 'A'], parts=None, workers=None, cap_part=None, est_item_usd=None,
-           budget_left=None)
+# parts, workers, est_item_usd, budget_left — разбиение теста на задания и пределы трат (make_jobs_cvo.py: предел части — цена её
+# задач × 1,25); на вердикт не влияют. budget_left — остаток бюджета опыта на тест после этапа 2 пилота, уже без $0,3 запаса (SPEND.md).
+# По пилоту (DESIGN §6, «Итог этапа 2»; gha_out/cvo01_pilot2/report_all.json, power.json): n0 12 — этап 1d; K = 6 — K_eq 5,969;
+# B1 — b1_ranking[0]; N = 101 = 5,9995 // (1,25 · 0,0475106) — правило N; цена задачи 0,047511 — 0,0475106375 вверх до 10⁻⁶ $;
+# 4 части по 2 потока — правило частей (повторов SDK и ответов 429 на этапе 2 не было); остаток $5,9995 — SPEND.md.
+REG = dict(template='T5', n0=12, seeds=(100000, 100100), K=6, best_head='Левое (формалист)', model=cvo.MODEL_DEFAULT, effort='low',
+           max_tokens=32000, rounds=1, arms=['S1', 'SK', 'C', 'A'], parts=4, workers=2, est_item_usd=0.047511,
+           budget_left=5.9995)
 
 
 # ------------------------------------------------------------------------------------------------ статистика
@@ -137,6 +140,16 @@ def rule_p3(point, sd):
 def d3_of(vote, conf, solved):
     """Разность П3 на задаче: (доля «за» − решено)² − (заявленная уверенность − решено)²."""
     return brier(vote, solved) - brier(conf, solved)
+
+
+def p3_split(rows):
+    """Описательно: точка П3 = вклад верных решений совета + вклад неверных (суммы разностей / N). Правило чтения PREREG §5:
+    если «голосование лучше» и вклад верных решений больше половины точки, выигрыш — в основном от заявки ниже 1 на верных
+    решениях, а не от того, что голосование отличает неверные."""
+    n = len(rows)
+    d = [(bool(r['arms']['C']['solved']), d3_of(r['C_vote'], r['arms']['C']['conf'], r['arms']['C']['solved'])) for r in rows]
+    return dict(n_wrong=sum(1 for ok, _ in d if not ok), from_correct=sum(x for ok, x in d if ok) / n if n else 0.0,
+                from_wrong=sum(x for ok, x in d if not ok) / n if n else 0.0)
 
 
 def verdict_text(rule, r):
@@ -271,10 +284,10 @@ def analyze(items, ans, reg=None, n_boot=B, seed=SEED):
     st2 = m4_values(by_t(rows, lambda r: sdec(r['arms']['C']) - sdec(r['arms']['SK'])), Z, n_boot, seed + 1)
     out['P2'] = dict(rule_p2(st2['point'], st2['sd']), n=st2['n'])
     st3 = m4_values(by_t(rows, lambda r: d3_of(r['C_vote'], r['arms']['C']['conf'], r['arms']['C']['solved'])), Z, n_boot, seed + 2)
-    out['P3'] = dict(rule_p3(st3['point'], st3['sd']), n=st3['n'],
-                     n_wrong=sum(1 for r in rows if not r['arms']['C']['solved']))
+    out['P3'] = dict(rule_p3(st3['point'], st3['sd']), n=st3['n'], **p3_split(rows))
     out['text'] = [verdict_text('П1', out['P1']), verdict_text('П2', out['P2']),
-                   verdict_text('П3', out['P3']) + f"; неверных решений совета {out['P3']['n_wrong']}"]
+                   verdict_text('П3', out['P3']) + f"; неверных решений совета {out['P3']['n_wrong']}; точка = от верных решений "
+                   f"{out['P3']['from_correct']:+.4f} + от неверных {out['P3']['from_wrong']:+.4f}"]
     mb = missing_bounds(rows, chk['missing'], plus, minus, n_boot, seed)
     if mb:
         mb['stable'] = all(mb[k][p] == out[p]['verdict'] for k in ('против C', 'за C') for p in ('P1', 'P2', 'P3'))
@@ -359,9 +372,11 @@ def pool_stats(pool):
     pb = float(np.mean([(1 - p['C_solved']) * np.mean(p['sk'][:, 0]) for p in pool]))
     d2 = float(np.mean([max(0.0, p['C_conf'] - p['C_solved']) - np.mean(np.maximum(0.0, p['sk'][:, 1] - p['sk'][:, 0]))
                         for p in pool]))
-    d3 = float(np.mean([d3_of(p.get('C_vote', 0.0), p['C_conf'], p['C_solved']) for p in pool]))
+    d3s = [(p['C_solved'], d3_of(p.get('C_vote', 0.0), p['C_conf'], p['C_solved'])) for p in pool]
+    d3 = float(np.mean([x for _, x in d3s]))
     return dict(p_a=pa, p_b=pb, discord=pa + pb, d1=pa - pb, d2=d2, d3=d3, n_items=len(pool),
-                n_C_wrong=sum(1 for p in pool if not p['C_solved']))
+                n_C_wrong=sum(1 for p in pool if not p['C_solved']),
+                d3_from_correct=sum(x for ok, x in d3s if ok) / len(pool), d3_from_wrong=sum(x for ok, x in d3s if not ok) / len(pool))
 
 
 def power_pool(pool, n, sims=20_000, seed=SEED, shift2=0.0, chunk=2000, shift3=0.0):
@@ -442,6 +457,9 @@ def power_report(items, ans, K, budget_usd=None, n_test=None, sims=20_000, seed=
                              P2={v: 0.95 * max(e['P2'][v], floor) for v in P2_VERDICTS},
                              P3={v: 0.95 * max(e['P3'][v], floor) for v in P3_VERDICTS}, P=e)
     out['items'] = sorted(items_by)
+    out['pool_items'] = [dict(id=p['id'], C_solved=p['C_solved'], C_conf=p['C_conf'], C_vote=p['C_vote'],
+                              d3=d3_of(p['C_vote'], p['C_conf'], p['C_solved']), SK_solved_mean=float(np.mean(p['sk'][:, 0])))
+                         for p in pool]
     return out
 
 
@@ -451,7 +469,11 @@ def render_power(rep):
          f"совокупность пилота: только C {rep['pool']['p_a']:.4f}, только SK {rep['pool']['p_b']:.4f}, несовпавших "
          f"{rep['pool']['discord']:.4f} (бутстреп 2,5–97,5 %: {rep['discord_bounds'][0]:.4f}–{rep['discord_bounds'][1]:.4f}); "
          f"d П1 {rep['pool']['d1']:+.4f}, d П2 {rep['pool']['d2']:+.4f}, d П3 {rep['pool']['d3']:+.4f} "
-         f"(неверных решений совета в совокупности {rep['pool']['n_C_wrong']})"]
+         f"(неверных решений совета в совокупности {rep['pool']['n_C_wrong']}; d П3 от верных {rep['pool']['d3_from_correct']:+.4f}, "
+         f"от неверных {rep['pool']['d3_from_wrong']:+.4f})"]
+    for p in rep.get('pool_items', []):
+        L.append(f"  {p['id']}: совет решил {p['C_solved']}, заявка {p['C_conf']:.3f}, доля «за» {p['C_vote']:.2f}, d П3 {p['d3']:+.4f}; "
+                 f"SK(K) решает в {p['SK_solved_mean']:.3f} сочетаний")
     for k, v in rep['P1'].items():
         L.append(f"П1, несовпавшие {k}: p_a {v['p_a']:.4f}, p_b {v['p_b']:.4f}")
         for n, pv in v['by_n'].items():

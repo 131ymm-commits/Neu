@@ -2,9 +2,11 @@
 """CVO-01: шаблоны заданий теста (PREREG-CVO-01 §12) по константам регистрации analyze_cvo.REG.
   python3 make_jobs_cvo.py --write   — записать jobs/*.sh (части теста, разбор, сухой прогон всей цепочки на заглушке)
   python3 make_jobs_cvo.py --check   — сверить jobs/*.sh с тем, что пишет генератор (код 1 при расхождении)
-Части теста — по зёрнам подряд; у каждой свой предел cap_part (сумма пределов — не больше остатка бюджета минус $0,3, SPEND.md).
+Части теста — по зёрнам подряд. Предел трат части — цена её задач × 1,25 вверх до $0,0001 (part_caps); сумма пределов — не больше
+остатка бюджета, уже без $0,3 запаса (SPEND.md).
 Задание копируется в gha_par/<имя>.sh дословно (замок cmp). Задания теста сырой вывод не считают: счёт — только в разборе."""
 import argparse
+import math
 import os
 import sys
 
@@ -45,10 +47,16 @@ MAX_IN_FLIGHT = 8          # правило частей (DESIGN §6): в пол
 COST_MARGIN = 1.25         # правило N (DESIGN §6): цена задачи теста × 1,25
 
 
+def part_caps(reg):
+    """Предел трат каждой части: число её задач × цена задачи теста × 1,25, вверх до $0,0001. Один общий предел на все части при
+    N, не кратном числу частей, не помещается в остаток (N = 101 по 4 частям: 4 × 26 задач), поэтому у каждой части свой."""
+    return [math.ceil((b - a + 1) * reg['est_item_usd'] * COST_MARGIN * 10_000 - 1e-6) / 10_000 for a, b in parts(reg)]
+
+
 def check_reg(reg):
-    """Константы регистрации годны для заданий: всё задано; части покрывают зёрна подряд без перекрытий; сумма пределов частей
-    не больше остатка бюджета; N оплачивается при цене задачи × 1,25 (правило N); в полёте не больше 8 задач (правило частей)."""
-    miss = [k for k in ('n0', 'seeds', 'K', 'best_head', 'parts', 'workers', 'cap_part', 'est_item_usd', 'budget_left')
+    """Константы регистрации годны для заданий: всё задано; части покрывают зёрна подряд без перекрытий; N оплачивается при цене
+    задачи × 1,25 (правило N); сумма пределов частей (part_caps) не больше остатка бюджета; в полёте не больше 8 задач."""
+    miss = [k for k in ('n0', 'seeds', 'K', 'best_head', 'parts', 'workers', 'est_item_usd', 'budget_left')
             if reg.get(k) is None]
     if miss:
         return [f'не задано: {", ".join(miss)}']
@@ -59,12 +67,11 @@ def check_reg(reg):
     cover = [s for a, b in ps for s in range(a, b + 1)]
     if cover != list(range(lo, hi + 1)) or len(ps) != reg['parts']:
         bad.append(f'части не покрывают зёрна {lo}–{hi} подряд: {ps}')
-    if reg['parts'] * reg['cap_part'] > reg['budget_left'] + 1e-9:
-        bad.append(f"сумма пределов частей {reg['parts']} × {reg['cap_part']} больше остатка {reg['budget_left']}")
     if n * reg['est_item_usd'] * COST_MARGIN > reg['budget_left'] + 1e-9:
         bad.append(f"N = {n} не оплачивается: {n} × {reg['est_item_usd']} × {COST_MARGIN} > {reg['budget_left']}")
-    if max(b - a + 1 for a, b in ps) * reg['est_item_usd'] * COST_MARGIN > reg['cap_part'] + 1e-9:
-        bad.append(f"предел части {reg['cap_part']} меньше цены её задач × {COST_MARGIN}")
+    caps = part_caps(reg)
+    if sum(caps) > reg['budget_left'] + 1e-9:
+        bad.append(f"сумма пределов частей {caps} = {sum(caps):.4f} больше остатка {reg['budget_left']}")
     if reg['parts'] * reg['workers'] > MAX_IN_FLIGHT:
         bad.append(f"в полёте {reg['parts']} × {reg['workers']} задач — больше {MAX_IN_FLIGHT}")
     return bad
@@ -78,10 +85,10 @@ def parts(reg):
     return [(lo + i * size, min(hi, lo + (i + 1) * size - 1)) for i in range(j) if lo + i * size <= hi]
 
 
-def run_line(reg, items, answers, stub=False):
-    """Строка прогона части теста; пути вставляются как есть (с кавычками вызывающего)."""
+def run_line(reg, items, answers, cap, stub=False):
+    """Строка прогона части теста; пути вставляются как есть (с кавычками вызывающего); cap — предел трат части (part_caps)."""
     return (f'python3 $E/cvo.py run --items {items} --arms {",".join(reg["arms"])} --k {reg["K"]} --rounds {reg["rounds"]} '
-            f'--cap-usd {reg["cap_part"]} --est-item-usd {reg["est_item_usd"]} --workers {reg["workers"]} --max-tokens {reg["max_tokens"]} '
+            f'--cap-usd {cap:g} --est-item-usd {reg["est_item_usd"]} --workers {reg["workers"]} --max-tokens {reg["max_tokens"]} '
             f'--timeout-s 500 --effort {reg["effort"]}{" --stub" if stub else ""} --out {answers}')
 
 
@@ -93,7 +100,8 @@ def job_part(reg, i, seeds):
     s += KEY + SETUP
     s += (f'step "задачи" bash -o pipefail -c "python3 $E/cvo.py gen --templates {reg["template"]} --seeds {lo}:{hi} --n0 {reg["n0"]} '
           f'--out \'$OUT/items.json\' | tee -a \'$OUT/gen.log\'"\n')
-    s += f'c=0; ANTHROPIC_LOG=info {run_line(reg, chr(34) + "$OUT/items.json" + chr(34), chr(34) + "$OUT/answers.json" + chr(34))} >> "$OUT/run.log" 2>&1 || c=$?\n'
+    cap = part_caps(reg)[i]
+    s += f'c=0; ANTHROPIC_LOG=info {run_line(reg, chr(34) + "$OUT/items.json" + chr(34), chr(34) + "$OUT/answers.json" + chr(34), cap)} >> "$OUT/run.log" 2>&1 || c=$?\n'
     s += 'echo "прогон: код $c; по всем попыткам — повторов SDK: $(grep -c \'Retrying request\' "$OUT/run.log" || true); запросов: $(grep -c \'HTTP Request:\' "$OUT/run.log" || true); ответов 429: $(grep -c \'HTTP/[0-9.]* 429\' "$OUT/run.log" || true); ответов 5xx: $(grep -c \'HTTP/[0-9.]* 5[0-9][0-9]\' "$OUT/run.log" || true)" | tee -a "$OUT/steps.txt"\n'
     s += 'grep "^готово:" "$OUT/run.log" | tail -1 | tee -a "$OUT/steps.txt" || true   # задач, вызовов, потрачено, ошибка — для SPEND.md\n'
     s += 'python3 tools/raw_status.py "$OUT/answers.json" | tee -a "$OUT/raw_status.txt"\n'
@@ -127,7 +135,7 @@ def job_dry(reg):
         s += f'mkdir -p "{d}" "$OUT/part{i + 1}"\n'
         s += (f'step "часть {i + 1}: задачи" bash -o pipefail -c "python3 $E/cvo.py gen --templates {reg["template"]} --seeds {lo}:{hi} '
               f'--n0 {reg["n0"]} --out \'{d}/items.json\' > \'$OUT/part{i + 1}/gen.log\'"\n')
-        line = run_line(reg, f"'{d}/items.json'", f"'{d}/answers.json'", stub=True)
+        line = run_line(reg, f"'{d}/items.json'", f"'{d}/answers.json'", part_caps(reg)[i], stub=True)
         s += f'step "часть {i + 1}: прогон на заглушке" bash -c "{line} > \'$OUT/part{i + 1}/run.log\' 2>&1"\n'
     items = ' '.join(f'$TMP/part{i + 1}/items.json' for i in range(len(ps)))
     answers = ' '.join(f'$TMP/part{i + 1}/answers.json' for i in range(len(ps)))
