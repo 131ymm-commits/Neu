@@ -16,24 +16,58 @@ E = 'experiments/2026-12-09_CVO-01'
 JOBS = os.path.join(HERE, 'jobs')
 HEAD = '''#!/bin/bash
 # CVO-01 «СОВЕТ-ПРОТИВ-ОДНОЙ», {what} (PREREG-CVO-01 §12) — создано make_jobs_cvo.py; в gha_par/{name}.sh копируется дословно.
+# Повтор после сбоя — то же имя после коммита вывода прежней попытки: в конец gha_par/{name}.sh дописывается строка «# попытка N»
+# (замок cmp такие строки не считает), прогон продолжает с места по $OUT/answers.json, предел трат — общий на все попытки.
 # Ключ — только секрет, не печатается. Пишет только в $OUT.
 set -euo pipefail
 OUT="$(realpath "$1")"
 E={E}
 step() {{ local name="$1"; shift; local T0=$(date +%s); local c=0; "$@" || c=$?; echo "$name: код $c, $(( $(date +%s) - T0 )) с" | tee -a "$OUT/steps.txt"; return $c; }}
-step "копия задания = шаблон" cmp "$0" "$E/jobs/{name}.sh"
-step "хеши регистрации" python3 $E/prereg_hashes_cvo.py --verify
+step "копия задания = шаблон" bash -c 'cmp <(grep -v "^# попытка " "$1") <(grep -v "^# попытка " "$2")' _ "$0" "$E/jobs/{name}.sh"
+{verify}
 export OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 CVO_REQUIRE_SDK=1
 '''
+VERIFY = 'step "хеши регистрации" python3 $E/prereg_hashes_cvo.py --verify'
+VERIFY_DRY = ('# сухой прогон идёт до регистрации: сверка хешей — для сведения, без остановки\n'
+              'python3 $E/prereg_hashes_cvo.py --verify 2>&1 | tee -a "$OUT/steps.txt" || true')
 SETUP = '''python3 -m pip install -q numpy==2.5.3 anthropic==2.18.0
 { echo "начало: $(date -u +%H:%M:%S)"; echo "GITHUB_SHA: ${GITHUB_SHA:-—}"; echo "GITHUB_RUN_ID: ${GITHUB_RUN_ID:-—}"
   python3 -c "import numpy, anthropic, platform; print('python', platform.python_version(), 'numpy', numpy.__version__, 'anthropic', anthropic.__version__)"
-  for f in cvo.py analyze_cvo.py pilot_report.py test_cvo.py; do echo "sha256 $f: $(sha256sum $E/$f | cut -c1-16)"; done; } | tee "$OUT/machine.txt"
+  for f in cvo.py analyze_cvo.py pilot_report.py test_cvo.py; do echo "sha256 $f: $(sha256sum $E/$f | cut -c1-16)"; done; } | tee -a "$OUT/machine.txt"
 step "проверки кода на заглушках" bash -o pipefail -c "python3 $E/test_cvo.py > '$OUT/tests.log' 2>&1; grep -q '^провалов: 0 ' '$OUT/tests.log'"
 step "замок raw_status" bash -c "python3 tools/test_raw_status.py > '$OUT/test_raw_status.log' 2>&1"
 '''
 KEY = '''if [ -z "${ANTHROPIC_API_KEY:-}" ]; then echo "секрет ANTHROPIC_API_KEY пуст или не передан — тест не запускается" | tee "$OUT/stop.txt"; exit 0; fi
 '''
+
+
+MAX_IN_FLIGHT = 8          # правило частей (DESIGN §6): в полёте не больше 8 задач
+COST_MARGIN = 1.25         # правило N (DESIGN §6): цена задачи теста × 1,25
+
+
+def check_reg(reg):
+    """Константы регистрации годны для заданий: всё задано; части покрывают зёрна подряд без перекрытий; сумма пределов частей
+    не больше остатка бюджета; N оплачивается при цене задачи × 1,25 (правило N); в полёте не больше 8 задач (правило частей)."""
+    miss = [k for k in ('n0', 'seeds', 'K', 'best_head', 'parts', 'workers', 'cap_part', 'est_item_usd', 'budget_left')
+            if reg.get(k) is None]
+    if miss:
+        return [f'не задано: {", ".join(miss)}']
+    bad = []
+    lo, hi = reg['seeds']
+    n = hi - lo + 1
+    ps = parts(reg)
+    cover = [s for a, b in ps for s in range(a, b + 1)]
+    if cover != list(range(lo, hi + 1)) or len(ps) != reg['parts']:
+        bad.append(f'части не покрывают зёрна {lo}–{hi} подряд: {ps}')
+    if reg['parts'] * reg['cap_part'] > reg['budget_left'] + 1e-9:
+        bad.append(f"сумма пределов частей {reg['parts']} × {reg['cap_part']} больше остатка {reg['budget_left']}")
+    if n * reg['est_item_usd'] * COST_MARGIN > reg['budget_left'] + 1e-9:
+        bad.append(f"N = {n} не оплачивается: {n} × {reg['est_item_usd']} × {COST_MARGIN} > {reg['budget_left']}")
+    if max(b - a + 1 for a, b in ps) * reg['est_item_usd'] * COST_MARGIN > reg['cap_part'] + 1e-9:
+        bad.append(f"предел части {reg['cap_part']} меньше цены её задач × {COST_MARGIN}")
+    if reg['parts'] * reg['workers'] > MAX_IN_FLIGHT:
+        bad.append(f"в полёте {reg['parts']} × {reg['workers']} задач — больше {MAX_IN_FLIGHT}")
+    return bad
 
 
 def parts(reg):
@@ -54,13 +88,14 @@ def run_line(reg, items, answers, stub=False):
 def job_part(reg, i, seeds):
     name = f'cvo01_test_{i + 1}'
     lo, hi = seeds
-    s = HEAD.format(what=f'тест, часть {i + 1} из {len(parts(reg))}: {reg["template"]}, n0 {reg["n0"]}, зёрна {lo}–{hi}', name=name, E=E)
+    s = HEAD.format(what=f'тест, часть {i + 1} из {len(parts(reg))}: {reg["template"]}, n0 {reg["n0"]}, зёрна {lo}–{hi}', name=name, E=E,
+                    verify=VERIFY)
     s += KEY + SETUP
     s += (f'step "задачи" bash -o pipefail -c "python3 $E/cvo.py gen --templates {reg["template"]} --seeds {lo}:{hi} --n0 {reg["n0"]} '
           f'--out \'$OUT/items.json\' | tee -a \'$OUT/gen.log\'"\n')
-    s += '# Продолжение после сбоя — тем же заданием под новым именем: ответы прежней попытки кладутся в $OUT до прогона (PREREG §12).\n'
-    s += f'c=0; ANTHROPIC_LOG=info {run_line(reg, chr(34) + "$OUT/items.json" + chr(34), chr(34) + "$OUT/answers.json" + chr(34))} > "$OUT/run.log" 2>&1 || c=$?\n'
-    s += 'echo "прогон: код $c; повторов SDK: $(grep -c \'Retrying request\' "$OUT/run.log" || true); запросов: $(grep -c \'HTTP Request:\' "$OUT/run.log" || true); ответов 429: $(grep -c \'HTTP/[0-9.]* 429\' "$OUT/run.log" || true); ответов 5xx: $(grep -c \'HTTP/[0-9.]* 5[0-9][0-9]\' "$OUT/run.log" || true)" | tee -a "$OUT/steps.txt"\n'
+    s += f'c=0; ANTHROPIC_LOG=info {run_line(reg, chr(34) + "$OUT/items.json" + chr(34), chr(34) + "$OUT/answers.json" + chr(34))} >> "$OUT/run.log" 2>&1 || c=$?\n'
+    s += 'echo "прогон: код $c; по всем попыткам — повторов SDK: $(grep -c \'Retrying request\' "$OUT/run.log" || true); запросов: $(grep -c \'HTTP Request:\' "$OUT/run.log" || true); ответов 429: $(grep -c \'HTTP/[0-9.]* 429\' "$OUT/run.log" || true); ответов 5xx: $(grep -c \'HTTP/[0-9.]* 5[0-9][0-9]\' "$OUT/run.log" || true)" | tee -a "$OUT/steps.txt"\n'
+    s += 'grep "^готово:" "$OUT/run.log" | tail -1 | tee -a "$OUT/steps.txt" || true   # задач, вызовов, потрачено, ошибка — для SPEND.md\n'
     s += 'python3 tools/raw_status.py "$OUT/answers.json" | tee -a "$OUT/raw_status.txt"\n'
     s += 'echo "конец: $(date -u +%H:%M:%S)" | tee -a "$OUT/machine.txt"\n'
     return name, s
@@ -68,10 +103,11 @@ def job_part(reg, i, seeds):
 
 def job_analysis(reg):
     name = 'cvo01_test_an'
-    s = HEAD.format(what='разбор теста', name=name, E=E) + SETUP
+    s = HEAD.format(what='разбор теста', name=name, E=E, verify=VERIFY) + SETUP
     ps = parts(reg)
     items = ' '.join(f'gha_out/cvo01_test_{i + 1}/items.json' for i in range(len(ps)))
     answers = ' '.join(f'gha_out/cvo01_test_{i + 1}/answers.json' for i in range(len(ps)))
+    s += f'sha256sum {items} {answers} | tee -a "$OUT/machine.txt"\n'
     s += (f'c=0; python3 $E/analyze_cvo.py analyze --items {items} --answers {answers} --out "$OUT/analysis.json" '
           f'> "$OUT/analysis.txt" 2>&1 || c=$?\n')
     s += 'echo "разбор: код $c (1 — СТОП, вердикта нет)" | tee -a "$OUT/steps.txt"\n'
@@ -83,7 +119,7 @@ def job_dry(reg):
     """Сухой прогон всей цепочки теста на заглушке: те же задачи и строки прогона (с --stub), разбор; без ключа и трат.
     Разбор ответов заглушки обязан дать СТОП «ответы заглушки» (замок); затем тот же разбор с снятой пометкой — проверка цепочки."""
     name = 'cvo01_test_dry'
-    s = HEAD.format(what='сухой прогон всей цепочки теста на заглушке', name=name, E=E) + SETUP
+    s = HEAD.format(what='сухой прогон всей цепочки теста на заглушке', name=name, E=E, verify=VERIFY_DRY) + SETUP
     ps = parts(reg)
     s += 'TMP=$(mktemp -d)   # задачи с правдой и ответы заглушки — во временной папке, не в репозитории; в $OUT — логи и разбор\n'
     for i, (lo, hi) in enumerate(ps):
@@ -116,6 +152,10 @@ def main(argv=None):
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--check', action='store_true')
     a = ap.parse_args(argv)
+    bad = check_reg(an.REG)
+    if bad:
+        print('СТОП: константы регистрации не годны —', '; '.join(bad))
+        return 1
     jobs = all_jobs()
     if a.write:
         os.makedirs(JOBS, exist_ok=True)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """CVO-01 «СОВЕТ-ПРОТИВ-ОДНОЙ»: анализ теста и мощность (PREREG-CVO-01, §5–§6).
 
-Одна функция правила в анализе и в мощности (PREPROMPT §8): rule_p1, rule_p2.
+Одна функция правила в анализе и в мощности (PREPROMPT §8): rule_p1, rule_p2, rule_p3.
 - Анализ: ст. откл. повторов бутстрепа по задачам внутри шаблона, B = 10 000 (m4_values; на бинарных разностях совпадает
   с cvo.paired_m4 до бита — проверка в test_cvo.py).
 - Мощность: предел того же ст. откл. при B → ∞ — ст. откл. выборки (ddof 0) / √N (sd_limit). Расхождение с анализом —
@@ -13,6 +13,9 @@
   «C меньше» — верх M4 < 0 и тот же тест; «в пределах SESOI» — M4 внутри (−0,10; 0,10); иначе «не решено».
 - П2, самообман max(0, заявленная уверенность − решено) (как experiments/truth.py), d = СО(C) − СО(SK):
   «у C меньше» — верх M4 < 0; «у C больше» — низ M4 > 0; «в пределах SESOI» — M4 внутри (−0,05; 0,05); иначе «не решено».
+- П3 (добавлено после пилота этапа 2), голосование совета как оценщик его собственного решения: d = (доля «за» на последнем
+  голосовании − решено)² − (заявленная уверенность совета − решено)²; «голосование лучше» — верх M4 < 0; «голосование хуже» —
+  низ M4 > 0; «в пределах SESOI» — M4 внутри (−0,02; 0,02) по Брайеру (как OCFEAT-01); иначе «не решено».
 Описательно (M4 при 0,005 на сторону): остальные пары ветвей, оценщик по голосованию совета и по согласию проходов, цена.
 """
 import argparse
@@ -35,20 +38,24 @@ Z_D = NormalDist().inv_cdf(1 - LEVEL_D)          # 2,57583…
 ALPHA_SIGN = 2 * LEVEL                           # двусторонний знаковый тест: 0,005
 SESOI_SOLVED = 0.10
 SESOI_SD = 0.05
+SESOI_BRIER = 0.02                               # П3, по Брайеру — как в OCFEAT-01 (его DESIGN §4)
 B = 10_000
 SEED = 20261209
 COST_BAND = (0.8, 1.25)                          # цена C / цена SK(K) в тесте; вне полосы — «при неравной цене»
 MIN_FRAC = 0.9                                   # доля задач теста, без которой анализа нет (СТОП)
 P1_VERDICTS = ('C больше', 'C меньше', 'в пределах SESOI', 'не решено')
 P2_VERDICTS = ('у C меньше', 'у C больше', 'в пределах SESOI', 'не решено')
+P3_VERDICTS = ('голосование лучше', 'голосование хуже', 'в пределах SESOI', 'не решено')
 DESCR_PAIRS = (('C', 'S1'), ('C', 'S4'), ('C', 'B1'), ('C', 'R'), ('R2', 'R'), ('C', 'R2'), ('C', 'C_synth'),
                ('SK', 'S4'), ('S4', 'S1'), ('C', 'SK_vec'), ('SK_gr', 'SK'), ('C_gr', 'C'))
-N_GRID = (40, 60, 80, 100, 120, 140, 160, 200)
+N_GRID = (40, 60, 80, 100, 120, 140, 160, 200, 270, 400, 550, 700)
 
 # Константы регистрации: задаются по пилоту до PREREG (§6) и входят в её хеши. None — анализ не идёт (СТОП).
-# parts, workers, cap_part, est_item_usd — разбиение теста на задания (make_jobs_cvo.py); на вердикт не влияют.
+# parts, workers, cap_part, est_item_usd, budget_left — разбиение теста на задания и пределы трат (make_jobs_cvo.py); на вердикт
+# не влияют. budget_left — остаток бюджета опыта на тест после этапа 2 пилота, уже без $0,3 запаса (SPEND.md).
 REG = dict(template='T5', n0=None, seeds=None, K=None, best_head=None, model=cvo.MODEL_DEFAULT, effort='low',
-           max_tokens=32000, rounds=1, arms=['S1', 'SK', 'C', 'A'], parts=None, workers=None, cap_part=None, est_item_usd=None)
+           max_tokens=32000, rounds=1, arms=['S1', 'SK', 'C', 'A'], parts=None, workers=None, cap_part=None, est_item_usd=None,
+           budget_left=None)
 
 
 # ------------------------------------------------------------------------------------------------ статистика
@@ -112,12 +119,32 @@ def rule_p2(point, sd):
     return dict(verdict=v, point=point, sd=sd, m4=[lo, hi], inside_sesoi=inside)
 
 
+def rule_p3(point, sd):
+    """П3 (после пилота): Брайер доли «за» на последнем голосовании минус Брайер заявленной уверенности того же решения совета."""
+    lo, hi = point - Z * sd, point + Z * sd
+    inside = bool(-SESOI_BRIER < lo and hi < SESOI_BRIER)
+    if hi < 0:
+        v = 'голосование лучше'
+    elif lo > 0:
+        v = 'голосование хуже'
+    elif inside:
+        v = 'в пределах SESOI'
+    else:
+        v = 'не решено'
+    return dict(verdict=v, point=point, sd=sd, m4=[lo, hi], inside_sesoi=inside)
+
+
+def d3_of(vote, conf, solved):
+    """Разность П3 на задаче: (доля «за» − решено)² − (заявленная уверенность − решено)²."""
+    return brier(vote, solved) - brier(conf, solved)
+
+
 def verdict_text(rule, r):
     """Строка вывода: вердикт, точка, M4 при 0,0025 на сторону; у П1 — несовпавшие пары и p знакового теста."""
     s = f"{rule}: «{r['verdict']}» — точка {r['point']:+.4f}, M4 (0,0025 на сторону) [{r['m4'][0]:+.4f}; {r['m4'][1]:+.4f}]"
     if 'sign_p' in r:
         s += f"; только C {r['only_C']}, только SK {r['only_SK']}, знаковый тест p = {r['sign_p']:.5f}"
-    if r['verdict'] in ('C больше', 'C меньше', 'у C меньше', 'у C больше') and r['inside_sesoi']:
+    if r['verdict'] in ('C больше', 'C меньше', 'у C меньше', 'у C больше', 'голосование лучше', 'голосование хуже') and r['inside_sesoi']:
         s += '; интервал внутри ±SESOI: эффект меньше SESOI'
     return s
 
@@ -194,6 +221,35 @@ def check_inputs(items, ans, reg):
     return dict(stop=stop, n_planned=len(want), n_done=done, missing=sorted(set(want) - set(ids)))
 
 
+def with_missing(vals_by_t, missing, v):
+    """Разности по шаблонам с пропавшими задачами, заполненными значением v (шаблон — из id «T5-100123»)."""
+    out = {t: list(vs) for t, vs in vals_by_t.items()}
+    for mid in missing:
+        out.setdefault(mid.rsplit('-', 1)[0], []).append(float(v))
+    return out
+
+
+def missing_bounds(rows, missing, plus, minus, n_boot=B, seed=SEED):
+    """Описательно, вердикт не меняет: П1, П2 и П3, если все пропавшие задачи — против совета (C не решил, SK решил; самообман
+    C больше на 1; Брайер голосования хуже на 1) или за совет (зеркально). «Устойчив» — оба крайних случая дают вердикт основного разбора."""
+    if not missing:
+        return None
+    f1 = lambda r: r['arms']['C']['solved'] - r['arms']['SK']['solved']  # noqa: E731
+    f2 = lambda r: sdec(r['arms']['C']) - sdec(r['arms']['SK'])  # noqa: E731
+    f3 = lambda r: d3_of(r['C_vote'], r['arms']['C']['conf'], r['arms']['C']['solved'])  # noqa: E731
+    res = {}
+    for j, (nm, v1, v2) in enumerate((('против C', -1.0, 1.0), ('за C', 1.0, -1.0))):
+        s1 = m4_values(with_missing(by_t(rows, f1), missing, v1), Z, n_boot, seed + 50 + j)
+        r1 = rule_p1(s1['point'], s1['sd'], plus + (len(missing) if v1 > 0 else 0), minus + (len(missing) if v1 < 0 else 0))
+        s2 = m4_values(with_missing(by_t(rows, f2), missing, v2), Z, n_boot, seed + 52 + j)
+        r2 = rule_p2(s2['point'], s2['sd'])
+        s3 = m4_values(with_missing(by_t(rows, f3), missing, v2), Z, n_boot, seed + 54 + j)
+        r3 = rule_p3(s3['point'], s3['sd'])
+        res[nm] = dict(P1=r1['verdict'], P1_point=r1['point'], P1_m4=r1['m4'], P2=r2['verdict'], P2_point=r2['point'], P2_m4=r2['m4'],
+                       P3=r3['verdict'], P3_point=r3['point'], P3_m4=r3['m4'])
+    return dict(n_missing=len(missing), **res)
+
+
 # ------------------------------------------------------------------------------------------------ анализ
 def analyze(items, ans, reg=None, n_boot=B, seed=SEED):
     reg = reg or REG
@@ -201,7 +257,7 @@ def analyze(items, ans, reg=None, n_boot=B, seed=SEED):
     out = dict(meta={k: ans.get(k) for k in ('model', 'effort', 'max_tokens', 'k', 'rounds', 'arms', 'spent_usd', 'calls',
                                              'commit', 'error', 'versions', 'seconds')},
                reg={k: v for k, v in reg.items()}, level=LEVEL, z=Z, level_descr=LEVEL_D, z_descr=Z_D, n_boot=n_boot,
-               sesoi=dict(solved=SESOI_SOLVED, self_deception=SESOI_SD), checks=chk)
+               sesoi=dict(solved=SESOI_SOLVED, self_deception=SESOI_SD, brier_vote=SESOI_BRIER), checks=chk)
     if chk['stop']:
         out['stop'] = chk['stop']
         return out
@@ -214,7 +270,19 @@ def analyze(items, ans, reg=None, n_boot=B, seed=SEED):
     out['P1'] = dict(rule_p1(st['point'], st['sd'], plus, minus), n=st['n'])
     st2 = m4_values(by_t(rows, lambda r: sdec(r['arms']['C']) - sdec(r['arms']['SK'])), Z, n_boot, seed + 1)
     out['P2'] = dict(rule_p2(st2['point'], st2['sd']), n=st2['n'])
-    out['text'] = [verdict_text('П1', out['P1']), verdict_text('П2', out['P2'])]
+    st3 = m4_values(by_t(rows, lambda r: d3_of(r['C_vote'], r['arms']['C']['conf'], r['arms']['C']['solved'])), Z, n_boot, seed + 2)
+    out['P3'] = dict(rule_p3(st3['point'], st3['sd']), n=st3['n'],
+                     n_wrong=sum(1 for r in rows if not r['arms']['C']['solved']))
+    out['text'] = [verdict_text('П1', out['P1']), verdict_text('П2', out['P2']),
+                   verdict_text('П3', out['P3']) + f"; неверных решений совета {out['P3']['n_wrong']}"]
+    mb = missing_bounds(rows, chk['missing'], plus, minus, n_boot, seed)
+    if mb:
+        mb['stable'] = all(mb[k][p] == out[p]['verdict'] for k in ('против C', 'за C') for p in ('P1', 'P2', 'P3'))
+        out['missing_bounds'] = mb
+        out['text'].append(f"пропало задач {mb['n_missing']} (вердикт по готовым): все против C — П1 «{mb['против C']['P1']}», "
+                           f"П2 «{mb['против C']['P2']}», П3 «{mb['против C']['P3']}»; все за C — П1 «{mb['за C']['P1']}», "
+                           f"П2 «{mb['за C']['P2']}», П3 «{mb['за C']['P3']}»; "
+                           + ('вердикты устойчивы к пропускам' if mb['stable'] else 'вердикты от пропусков зависят'))
     # описательно
     out['summary'] = cvo.summary(rows)
     out['pairs'] = {}
@@ -280,23 +348,25 @@ def pilot_pool(items, answers, K):
         ds = [cvo.valid_values(r, n) for r in res['SK']]
         sub = pr.sk_subsets(it, ds, n, min(K, len(ds)))
         c = row['arms']['C']
-        pool.append(dict(id=row['id'], C_solved=int(c['solved']), C_conf=float(c['conf']),
+        pool.append(dict(id=row['id'], C_solved=int(c['solved']), C_conf=float(c['conf']), C_vote=pr.vote_share(res['C']),
                          sk=np.array([(s, cf) for s, cf, _ in sub], dtype=float)))
     return pool
 
 
 def pool_stats(pool):
-    """Средние совокупности: p_a = P(только C), p_b = P(только SK), доля несовпавших, среднее d П2 (СО(C) − СО(SK))."""
+    """Средние совокупности: p_a = P(только C), p_b = P(только SK), доля несовпавших, среднее d П2 (СО(C) − СО(SK)) и d П3."""
     pa = float(np.mean([p['C_solved'] * np.mean(1 - p['sk'][:, 0]) for p in pool]))
     pb = float(np.mean([(1 - p['C_solved']) * np.mean(p['sk'][:, 0]) for p in pool]))
     d2 = float(np.mean([max(0.0, p['C_conf'] - p['C_solved']) - np.mean(np.maximum(0.0, p['sk'][:, 1] - p['sk'][:, 0]))
                         for p in pool]))
-    return dict(p_a=pa, p_b=pb, discord=pa + pb, d1=pa - pb, d2=d2, n_items=len(pool))
+    d3 = float(np.mean([d3_of(p.get('C_vote', 0.0), p['C_conf'], p['C_solved']) for p in pool]))
+    return dict(p_a=pa, p_b=pb, discord=pa + pb, d1=pa - pb, d2=d2, d3=d3, n_items=len(pool),
+                n_C_wrong=sum(1 for p in pool if not p['C_solved']))
 
 
-def power_pool(pool, n, sims=20_000, seed=SEED, shift2=0.0, chunk=2000):
-    """P(вердиктов П1 и П2) при выборке из совокупности пилота: задача — случайная задача пилота и случайное сочетание K её
-    проходов. shift2 прибавляется к каждой разности П2 (модель сдвига среднего)."""
+def power_pool(pool, n, sims=20_000, seed=SEED, shift2=0.0, chunk=2000, shift3=0.0):
+    """P(вердиктов П1, П2 и П3) при выборке из совокупности пилота: задача — случайная задача пилота и случайное сочетание K её
+    проходов. shift2 и shift3 прибавляются к каждой разности П2 и П3 (модель сдвига среднего)."""
     rng = np.random.default_rng(seed)
     m = len(pool)
     lens = np.array([len(p['sk']) for p in pool])
@@ -308,17 +378,22 @@ def power_pool(pool, n, sims=20_000, seed=SEED, shift2=0.0, chunk=2000):
         skc[k, :lens[k]] = p['sk'][:, 1]
     cs = np.array([p['C_solved'] for p in pool], dtype=float)
     cc = np.array([p['C_conf'] for p in pool], dtype=float)
-    t1, t2 = Counter(), Counter()
+    cv = np.array([p.get('C_vote', 0.0) for p in pool], dtype=float)
+    dd3 = (cv - cs) ** 2 - (cc - cs) ** 2 + shift3
+    t1, t2, t3 = Counter(), Counter(), Counter()
     for s0 in range(0, sims, chunk):
         c = min(chunk, sims - s0)
         i = rng.integers(0, m, size=(c, n))
         j = (rng.random((c, n)) * lens[i]).astype(int)
         d1 = cs[i] - sks[i, j]
         d2 = np.maximum(0.0, cc[i] - cs[i]) - np.maximum(0.0, skc[i, j] - sks[i, j]) + shift2
+        d3 = dd3[i]
         for s in range(c):
             t1[rule_p1(float(d1[s].mean()), sd_limit(d1[s]), int((d1[s] > 0).sum()), int((d1[s] < 0).sum()))['verdict']] += 1
             t2[rule_p2(float(d2[s].mean()), sd_limit(d2[s]))['verdict']] += 1
-    return {v: t1[v] / sims for v in P1_VERDICTS}, {v: t2[v] / sims for v in P2_VERDICTS}
+            t3[rule_p3(float(d3[s].mean()), sd_limit(d3[s]))['verdict']] += 1
+    return ({v: t1[v] / sims for v in P1_VERDICTS}, {v: t2[v] / sims for v in P2_VERDICTS},
+            {v: t3[v] / sims for v in P3_VERDICTS})
 
 
 def discord_bounds(pool, n_boot=10_000, seed=SEED):
@@ -350,19 +425,22 @@ def power_report(items, ans, K, budget_usd=None, n_test=None, sims=20_000, seed=
             p1[f'{D_name}.{sc}'] = dict(p_a=pa, p_b=pb, by_n={str(n): power_p1(pa, pb, n, sims, seed) for n in grid})
     out['P1'] = p1
     pp = {}
-    for sc, target in (('pilot', None), ('0', 0.0), ('+SESOI', SESOI_SD), ('-SESOI', -SESOI_SD)):
-        sh = 0.0 if target is None else target - ps['d2']
-        pp[sc] = dict(shift2=sh, by_n={})
+    # «half» — П2 и П3 при половине эффекта пилота: П3 выбран по пилоту, его точка пилота, вероятно, завышена (отбор по данным)
+    for sc, t2, t3 in (('pilot', ps['d2'], ps['d3']), ('half', ps['d2'] / 2, ps['d3'] / 2), ('0', 0.0, 0.0),
+                       ('+SESOI', SESOI_SD, SESOI_BRIER), ('-SESOI', -SESOI_SD, -SESOI_BRIER)):
+        sh, sh3 = t2 - ps['d2'], t3 - ps['d3']
+        pp[sc] = dict(shift2=sh, shift3=sh3, by_n={})
         for n in grid:
-            a1, a2 = power_pool(pool, n, sims, seed, shift2=sh)
-            pp[sc]['by_n'][str(n)] = dict(P1=a1, P2=a2)
+            a1, a2, a3 = power_pool(pool, n, sims, seed, shift2=sh, shift3=sh3)
+            pp[sc]['by_n'][str(n)] = dict(P1=a1, P2=a2, P3=a3)
     out['pool_model'] = pp
     if n_use:
         e = pp['pilot']['by_n'][str(n_use)]
         floor = 1 / (sims + 1)
         out['expect'] = dict(n=n_use, rule='0,95 · max(P, 1/(sims + 1)) при совокупности пилота (как ocfeat.expect_value)',
                              P1={v: 0.95 * max(e['P1'][v], floor) for v in P1_VERDICTS},
-                             P2={v: 0.95 * max(e['P2'][v], floor) for v in P2_VERDICTS}, P=e)
+                             P2={v: 0.95 * max(e['P2'][v], floor) for v in P2_VERDICTS},
+                             P3={v: 0.95 * max(e['P3'][v], floor) for v in P3_VERDICTS}, P=e)
     out['items'] = sorted(items_by)
     return out
 
@@ -372,20 +450,23 @@ def render_power(rep):
          f" бюджет {rep['budget_usd']} $, N по бюджету (запас 1,25) — {rep['n_max']}",
          f"совокупность пилота: только C {rep['pool']['p_a']:.4f}, только SK {rep['pool']['p_b']:.4f}, несовпавших "
          f"{rep['pool']['discord']:.4f} (бутстреп 2,5–97,5 %: {rep['discord_bounds'][0]:.4f}–{rep['discord_bounds'][1]:.4f}); "
-         f"d П1 {rep['pool']['d1']:+.4f}, d П2 {rep['pool']['d2']:+.4f}"]
+         f"d П1 {rep['pool']['d1']:+.4f}, d П2 {rep['pool']['d2']:+.4f}, d П3 {rep['pool']['d3']:+.4f} "
+         f"(неверных решений совета в совокупности {rep['pool']['n_C_wrong']})"]
     for k, v in rep['P1'].items():
         L.append(f"П1, несовпавшие {k}: p_a {v['p_a']:.4f}, p_b {v['p_b']:.4f}")
         for n, pv in v['by_n'].items():
             L.append(f"  N {n}: " + ', '.join(f'{a} {b:.4f}' for a, b in pv.items()))
     for k, v in rep['pool_model'].items():
-        L.append(f"совокупность пилота, сценарий П2 {k} (сдвиг {v['shift2']:+.4f}):")
+        L.append(f"совокупность пилота, сценарий П2 и П3 {k} (сдвиг П2 {v['shift2']:+.4f}, П3 {v['shift3']:+.4f}):")
         for n, pv in v['by_n'].items():
             L.append(f"  N {n}: П1 " + ', '.join(f'{a} {b:.4f}' for a, b in pv['P1'].items()) + '; П2 '
-                     + ', '.join(f'{a} {b:.4f}' for a, b in pv['P2'].items()))
+                     + ', '.join(f'{a} {b:.4f}' for a, b in pv['P2'].items()) + '; П3 '
+                     + ', '.join(f'{a} {b:.4f}' for a, b in pv['P3'].items()))
     if rep.get('expect'):
         e = rep['expect']
         L.append(f"ожидания при N {e['n']} ({e['rule']}): П1 " + ', '.join(f'{a} {b:.4f}' for a, b in e['P1'].items())
-                 + '; П2 ' + ', '.join(f'{a} {b:.4f}' for a, b in e['P2'].items()))
+                 + '; П2 ' + ', '.join(f'{a} {b:.4f}' for a, b in e['P2'].items())
+                 + '; П3 ' + ', '.join(f'{a} {b:.4f}' for a, b in e['P3'].items()))
     return '\n'.join(L)
 
 
