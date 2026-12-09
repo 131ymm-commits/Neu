@@ -521,6 +521,10 @@ def t_pilot_report():
           and rep['SK_K']['K_used'] == [min(rep['cost']['K_eq'], 3)] and rep['SK_K']['k_pilot'] == [3]
           and f"взято {rep['SK_K']['K_used']} из [3] проходов пилота" in pr.render(rep)
           and 'power_C_SKK' in rep, str(rep.get('SK_K', {}).get('pair')))
+    ev = rep['SK_K']['evaluator']
+    check('разбор: оценщик у ответа — в json (все задачи и по шаблону) и в выводе', ev is not None and ev['n'] == n
+          and rep['SK_K']['evaluator_by_template']['T2']['n'] == n and 'оценщик у ответа, все' in pr.render(rep)
+          and 'разности C − SK(K)' in pr.render(rep), str(ev))
     with tempfile.TemporaryDirectory() as td:                       # сквозь командную строку: два файла ответов и отбор шаблонов
         fi, fa1, fa2, fo = (os.path.join(td, x) for x in ('items.json', 'a1.json', 'a2.json', 'rep.json'))
         json.dump(dict(items=items, n0=None), open(fi, 'w', encoding='utf-8'))
@@ -543,6 +547,22 @@ def t_pilot_report():
         except SystemExit:
             stopped = True
         check('разбор из двух файлов разной настройки (effort) — остановка', stopped)
+        check('разбор: n0 файла задач — в meta', r3['meta']['n0'] is None)
+        fi2 = os.path.join(td, 'items2.json')
+        json.dump(dict(items=items[2:], n0=12), open(fi2, 'w', encoding='utf-8'))
+        json.dump(dict(items=items[:2], n0=20), open(fi, 'w', encoding='utf-8'))
+        json.dump(dict(cfg, answers=answers[2:], spent_usd=0.2, calls=2, cap_usd=1.0), open(fa2, 'w', encoding='utf-8'))
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                pr.main(['--items', fi, fi2, '--answers', fa1, fa2, '--out', fo])
+            stopped = False
+        except SystemExit as e:
+            stopped = 'разным n0' in str(e)
+        check('разбор из двух файлов задач с разным n0 — остановка', stopped)
+        json.dump(dict(items=items[2:], n0=20), open(fi2, 'w', encoding='utf-8'))
+        with contextlib.redirect_stdout(io.StringIO()):
+            pr.main(['--items', fi, fi2, '--answers', fa1, fa2, '--out', fo])
+        check('разбор из двух файлов задач с одним n0 — идёт, n0 в meta', json.load(open(fo, encoding='utf-8'))['meta']['n0'] == 20)
 
     def brute(nn, p10, p01, al):
         """Полный перебор 3^nn исходов; p — по правилу «исходы не вероятнее наблюдаемого» (для симметричного бинома совпадает
@@ -573,15 +593,21 @@ def t_pilot_report_k():
     верные 0,3 → только при ≥ 3 верных: (C(5,3)·7 + C(5,4)) / 495 = 75/495."""
     import pilot_report as pr
     it = cvo.make_item('T2', SEEDS[0])
-    truth = list(it['secret']['truth'])
     good_idx = {0, 4, 5, 6, 7}                                         # первые 4 прохода: 1 верный, 3 неверных
+    heads = list(cvo.HEADS)
 
-    def res_with(conf_good):
-        sk = [dict(ok=True, label=f'SK:{i}', data=dict(values=truth if i in good_idx else [v + 1 for v in truth],
+    def vote(v, ok=True):
+        return dict(ok=ok, data=dict(vote=v, reason='', required_change='') if ok else None)
+    c_rec = dict(votes=[{h: vote('за' if i == 0 else 'против') for i, h in enumerate(heads)},          # 1-е: 1 «за»
+                        {h: vote('за' if i < 3 else 'против') for i, h in enumerate(heads)}])         # последнее: 3 «за»
+
+    def res_with(conf_good, item=it):
+        tr = list(item['secret']['truth'])
+        sk = [dict(ok=True, label=f'SK:{i}', data=dict(values=tr if i in good_idx else [v + 1 for v in tr],
                                                          confidence=conf_good if i in good_idx else 0.5, formula=None, note=''))
               for i in range(12)]
-        return dict(id=it['id'], SK=sk)
-    rows = [dict(id=it['id'], T=it['T'], arms={'C': {'solved': 1}})]
+        return dict(id=item['id'], SK=sk, C=c_rec)
+    rows = [dict(id=it['id'], T=it['T'], arms={'C': {'solved': 1, 'conf': 0.7}})]
     for conf_good, want in ((0.9, 285 / 495), (0.3, 75 / 495)):
         skk = pr.sk_at_k({it['id']: it}, [res_with(conf_good)], rows, 4)
         check(f'SK(K): K = 4, верные с уверенностью {conf_good} — первые 4 не решают, по сочетаниям {want:.4f}',
@@ -594,6 +620,31 @@ def t_pilot_report_k():
     check('SK(K): K больше числа проходов — берутся все 12, сочетание одно; неверных 7 против 5 — не решено',
           skk[0]['K'] == 12 and skk[0]['p'] == 0.0 and skk[0]['first'] == 0, str(skk))
     check('SK(K): K не задан — пусто', pr.sk_at_k({it['id']: it}, [res_with(0.9)], rows, None) == [])
+    # Оценщик у ответа. Сочетаний с j верными из 4: 35, 175, 210, 70, 5 (j = 0…4). Итог SK: j ≤ 1 — неверный список (уверенность
+    # 0,5; доля согласных 1 и 3/4), j ≥ 2 — верный (уверенность 0,9; доля 1/2, 3/4, 1). Самообман заявленной = (35 + 175)·0,5/495;
+    # Брайер заявленной = ((35 + 175)·0,25 + (210 + 70 + 5)·0,01)/495; самообман доли = (35·1 + 175·0,75)/495;
+    # Брайер доли = (35·1 + 175·0,5625 + 210·0,25 + 70·0,0625)/495.
+    r0 = pr.sk_at_k({it['id']: it}, [res_with(0.9)], rows, 4)[0]
+    want = dict(sd_stated=105 / 495, br_stated=55.35 / 495, sd_share=166.25 / 495, br_share=190.3125 / 495)
+    check('SK(K), оценщик: первые 4 (1 верный) — уверенность 0,5, согласных 3/4; совет — заявл. 0,7, «за» 3/4 на последнем голосовании',
+          r0['first_conf'] == 0.5 and r0['first_share'] == 0.75 and r0['C_conf'] == 0.7 and r0['C_vote'] == 0.75, str(r0))
+    check('SK(K), оценщик по сочетаниям: самообман и Брайер — заявленная уверенность и доля согласных, по ручному счёту',
+          all(abs(r0['exp'][k] - v) < 1e-12 for k, v in want.items()), str(r0['exp']))
+    it2 = cvo.make_item('T2', SEEDS[1])
+    rows2 = rows + [dict(id=it2['id'], T=it2['T'], arms={'C': {'solved': 0, 'conf': 0.7}})]
+    ev = pr.evaluator_summary(pr.sk_at_k({it['id']: it, it2['id']: it2}, [res_with(0.9), res_with(0.9, it2)], rows2, 4))
+    s2 = 2 ** 0.5                                                      # ст. откл. двух чисел (ddof 1) = |a − b| / √2
+    want = dict(n=2, C_sd_stated=0.35, C_sd_vote=0.375, C_br_stated=0.29, C_br_vote=0.3125, SK_sd_stated=105 / 495,
+                SK_sd_share=166.25 / 495, SK_br_stated=55.35 / 495, SK_br_share=190.3125 / 495,
+                diff_sd_stated=0.35 - 105 / 495, diff_sd_stated_sd=0.7 / s2, diff_sd_vote_share=0.375 - 166.25 / 495,
+                diff_sd_vote_share_sd=0.75 / s2, diff_br_stated=0.29 - 55.35 / 495, diff_br_stated_sd=0.4 / s2,
+                diff_br_vote_share=0.3125 - 190.3125 / 495, diff_br_vote_share_sd=0.5 / s2)
+    check('оценщик, сводка двух задач (совет решил одну, заявл. 0,7, «за» 3/4 на обеих): средние, разности C − SK(K) и их ст. откл.',
+          ev is not None and set(ev) == set(want) and all(abs(ev[k] - v) < 1e-12 for k, v in want.items()), str(ev))
+    check('доля «за»: голосований нет — 0; сбой голоса не считается «за»', pr.vote_share(dict(votes=[])) == 0.0
+          and pr.vote_share(dict(votes=[{h: vote('за', ok=(i != 0)) for i, h in enumerate(heads)}])) == 0.75)
+    check('оценщик: нет задач с советом — сводки нет', pr.evaluator_summary(
+        pr.sk_at_k({it['id']: it}, [dict(res_with(0.9), C=None)], [dict(rows[0], arms={})], 4)) is None)
     base = dict(model='m', arms=['S1', 'SK'], k=12, rounds=1, max_tokens=32000, effort='low', stub=False, spent_usd=0.5, calls=10,
                 cap_usd=1.2, seconds=5.0, tokens=dict(input=1, output=2), answers=[dict(id='T6-1')])
     other = dict(base, spent_usd=0.25, calls=4, answers=[dict(id='T6-2')])

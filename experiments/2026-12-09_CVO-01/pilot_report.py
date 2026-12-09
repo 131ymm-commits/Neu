@@ -258,11 +258,31 @@ def discord(rows, a, b):
     return z
 
 
+def _sk_eval(it, ds, n):
+    """Решено ли, заявленная уверенность итога (cvo.agg_point: средняя уверенность проходов, давших итоговый список) и доля
+    проходов с итоговым списком. Нет годных проходов — (0, 0, 0): ответа нет, заявки нет (как cvo.judge)."""
+    agg = cvo.agg_point(ds, n)
+    if agg is None:
+        return 0, 0.0, 0.0
+    j = cvo.judge(it, agg)
+    return j['solved'], float(agg['confidence']), float(agg['share'])
+
+
+def vote_share(c):
+    """Доля «за» на последнем голосовании совета (из 4 ролей); голосования не было — 0."""
+    if not c.get('votes'):
+        return 0.0
+    last = c['votes'][-1]
+    return sum(1 for v in last.values() if v.get('ok') and v['data'].get('vote') == 'за') / len(cvo.HEADS)
+
+
 def sk_at_k(items_by, answers, rows, K):
     """SK, как в тесте: поточечное большинство K проходов (cvo.agg_point; ничья решается суммой уверенностей и значением,
-    от порядка проходов не зависит). По каждой задаче: first — решают ли первые K проходов пилота; p — доля сочетаний
-    K из k проходов, где SK решает (полный перебор; если сочетаний больше MAX_SUBSETS — None); C — решил ли совет (из rows)."""
-    c_by = {r['id']: r['arms']['C']['solved'] for r in rows if 'C' in r['arms']}
+    от порядка проходов не зависит). По каждой задаче: first — решают ли первые K проходов пилота (и их уверенность, доля
+    согласных); exp — средние по всем сочетаниям K из k проходов (полный перебор; если сочетаний больше MAX_SUBSETS — None):
+    p = доля решённых, самообман max(0, уверенность − решено) и Брайер (уверенность − решено)² — для заявленной уверенности и
+    для доли согласных проходов. C — решил ли совет, его заявленная уверенность (из rows) и доля «за» на последнем голосовании."""
+    c_by = {r['id']: r['arms']['C'] for r in rows if 'C' in r['arms']}
     out = []
     if not K:
         return out
@@ -274,11 +294,41 @@ def sk_at_k(items_by, answers, rows, K):
         ds = [cvo.valid_values(r, n) for r in res['SK']]
         k = len(ds)
         kk = min(K, k)
-        first = cvo.judge(it, cvo.agg_point(ds[:kk], n))['solved']
-        p = None
+        first, first_conf, first_share = _sk_eval(it, ds[:kk], n)
+        p, exp = None, None
         if comb(k, kk) <= MAX_SUBSETS:
-            p = mean([cvo.judge(it, cvo.agg_point([ds[i] for i in sub], n))['solved'] for sub in combinations(range(k), kk)])
-        out.append(dict(id=res['id'], T=it['T'], k=k, K=kk, first=first, p=p, C=c_by.get(res['id'])))
+            ev = [_sk_eval(it, [ds[i] for i in sub], n) for sub in combinations(range(k), kk)]
+            p = mean([s for s, _, _ in ev])
+            exp = dict(sd_stated=mean([max(0.0, c - s) for s, c, _ in ev]), sd_share=mean([max(0.0, h - s) for s, _, h in ev]),
+                       br_stated=mean([(c - s) ** 2 for s, c, _ in ev]), br_share=mean([(h - s) ** 2 for s, _, h in ev]))
+        ca = c_by.get(res['id'])
+        rec = dict(id=res['id'], T=it['T'], k=k, K=kk, first=first, first_conf=first_conf, first_share=first_share, p=p, exp=exp,
+                   C=ca['solved'] if ca else None)
+        if ca:
+            rec.update(C_conf=float(ca['conf']), C_vote=vote_share(res['C']) if 'C' in res else 0.0)
+        out.append(rec)
+    return out
+
+
+def evaluator_summary(sk_rows):
+    """Оценщик у ответа: самообман и Брайер совета (заявленная уверенность синтеза; доля «за» на последнем голосовании) и SK(K)
+    (заявленная; доля согласных проходов) — средние по сочетаниям K из k. Парные разности C − SK(K) по задачам: среднее
+    и ст. откл. разностей (для мощности). Сравниваются пары «заявленная — заявленная» и «голосование — согласие проходов»."""
+    rs = [r for r in sk_rows if r['C'] is not None and r['exp'] is not None]
+    if not rs:
+        return None
+    sd = lambda c, s: max(0.0, c - s)                             # noqa: E731
+    br = lambda c, s: (c - s) ** 2                                 # noqa: E731
+    per = dict(C_sd_stated=[sd(r['C_conf'], r['C']) for r in rs], C_sd_vote=[sd(r['C_vote'], r['C']) for r in rs],
+               C_br_stated=[br(r['C_conf'], r['C']) for r in rs], C_br_vote=[br(r['C_vote'], r['C']) for r in rs],
+               SK_sd_stated=[r['exp']['sd_stated'] for r in rs], SK_sd_share=[r['exp']['sd_share'] for r in rs],
+               SK_br_stated=[r['exp']['br_stated'] for r in rs], SK_br_share=[r['exp']['br_share'] for r in rs])
+    out = dict(n=len(rs), **{k: mean(v) for k, v in per.items()})
+    for nm, a, b in (('sd_stated', 'C_sd_stated', 'SK_sd_stated'), ('sd_vote_share', 'C_sd_vote', 'SK_sd_share'),
+                     ('br_stated', 'C_br_stated', 'SK_br_stated'), ('br_vote_share', 'C_br_vote', 'SK_br_share')):
+        d = [x - y for x, y in zip(per[a], per[b])]
+        out[f'diff_{nm}'] = mean(d)
+        out[f'diff_{nm}_sd'] = float(np.std(d, ddof=1)) if len(d) > 1 else None
     return out
 
 
@@ -392,7 +442,9 @@ def report(items, ans, sesoi=0.10, budget_left=None):
     if skk:
         pair = discord_k(skk)
         rep['SK_K'] = dict(K=cost.get('K_eq'), K_used=sorted({r['K'] for r in skk}), k_pilot=sorted({r['k'] for r in skk}),
-                           items=skk, pair=pair, pair_by_template={t: discord_k([r for r in skk if r['T'] == t]) for t in ts})
+                           items=skk, pair=pair, pair_by_template={t: discord_k([r for r in skk if r['T'] == t]) for t in ts},
+                           evaluator=evaluator_summary(skk),
+                           evaluator_by_template={t: evaluator_summary([r for r in skk if r['T'] == t]) for t in ts})
         # Мощность — по ожидаемой доле несовпавших пар C − SK(K) (сочетания); если её нет — по первым K проходам.
         dd = pair.get('exp_discord', pair['discord'])
         if dd is not None:
@@ -478,6 +530,15 @@ def render(rep):
                  f"по сочетаниям: только C {f3(p.get('exp_only_a'))}, только SK {f3(p.get('exp_only_b'))}, несовпавших {f3(p.get('exp_discord'))}")
         for t, v in sk['pair_by_template'].items():
             L.append(f"  {t}: SK(K) по сочетаниям {f3(v.get('exp_SK_solved'))}, C {f3(v['C_solved'])}, несовпавших {f3(v.get('exp_discord'))}")
+        for t, e in [('все', sk.get('evaluator'))] + list(sk.get('evaluator_by_template', {}).items()):
+            if not e:
+                continue
+            L.append(f"  оценщик у ответа, {t} (n {e['n']}; SK(K) — средние по сочетаниям): самообман — C заявл. {f3(e['C_sd_stated'])}, "
+                     f"C голос. {f3(e['C_sd_vote'])}, SK заявл. {f3(e['SK_sd_stated'])}, SK согл. {f3(e['SK_sd_share'])}; Брайер — C заявл. "
+                     f"{f3(e['C_br_stated'])}, C голос. {f3(e['C_br_vote'])}, SK заявл. {f3(e['SK_br_stated'])}, SK согл. {f3(e['SK_br_share'])}")
+            L.append(f"    разности C − SK(K) (среднее; ст. откл. разностей): самообман заявл. {f3(e['diff_sd_stated'])} ({f3(e['diff_sd_stated_sd'])}), "
+                     f"голос./согл. {f3(e['diff_sd_vote_share'])} ({f3(e['diff_sd_vote_share_sd'])}); Брайер заявл. {f3(e['diff_br_stated'])} "
+                     f"({f3(e['diff_br_stated_sd'])}), голос./согл. {f3(e['diff_br_vote_share'])} ({f3(e['diff_br_vote_share_sd'])})")
     if rep.get('power_C_SKK'):
         p = rep['power_C_SKK']
         L.append(f"Мощность C − SK(K) при SESOI {rep['sesoi']} (несовпавших {f3(p['discord_used'])}): " + power_line(p, rep.get('n_max_by_budget')))
@@ -536,6 +597,10 @@ def main(argv=None):
     items = [it for p in a.items for it in cvo.load_items(p)]
     if len({it['id'] for it in items}) != len(items):
         raise SystemExit('задача повторяется в файлах задач')
+    # n0 (число учебных примеров до добора) записан в файле задач, а не в файле ответов: сверяется здесь.
+    n0s = sorted({json.load(open(p, encoding='utf-8')).get('n0') for p in a.items}, key=str)
+    if len(n0s) > 1:
+        raise SystemExit(f'файлы задач с разным n0: {n0s}')
     try:
         ans = merge_answers([json.load(open(p, encoding='utf-8')) for p in a.answers])
     except ValueError as e:
@@ -543,6 +608,7 @@ def main(argv=None):
     if a.templates:
         items, ans = select_templates(items, ans, set(a.templates.split(',')))
     rep = report(items, ans, sesoi=a.sesoi, budget_left=a.budget_left_usd)
+    rep['meta']['n0'] = n0s[0]
     json.dump(rep, open(a.out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(render(rep))
 
