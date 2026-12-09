@@ -268,6 +268,11 @@ def _sk_eval(it, ds, n):
     return j['solved'], float(agg['confidence']), float(agg['share'])
 
 
+def sk_subsets(it, ds, n, kk):
+    """Исходы SK по всем сочетаниям kk из len(ds) проходов, в порядке itertools.combinations: (решено, уверенность, доля)."""
+    return [_sk_eval(it, [ds[i] for i in sub], n) for sub in combinations(range(len(ds)), kk)]
+
+
 def vote_share(c):
     """Доля «за» на последнем голосовании совета (из 4 ролей); голосования не было — 0."""
     if not c.get('votes'):
@@ -297,7 +302,7 @@ def sk_at_k(items_by, answers, rows, K):
         first, first_conf, first_share = _sk_eval(it, ds[:kk], n)
         p, exp = None, None
         if comb(k, kk) <= MAX_SUBSETS:
-            ev = [_sk_eval(it, [ds[i] for i in sub], n) for sub in combinations(range(k), kk)]
+            ev = sk_subsets(it, ds, n, kk)
             p = mean([s for s, _, _ in ev])
             exp = dict(sd_stated=mean([max(0.0, c - s) for s, c, _ in ev]), sd_share=mean([max(0.0, h - s) for s, _, h in ev]),
                        br_stated=mean([(c - s) ** 2 for s, c, _ in ev]), br_share=mean([(h - s) ** 2 for s, _, h in ev]))

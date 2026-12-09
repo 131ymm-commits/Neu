@@ -14,12 +14,15 @@
   9. Настоящий AnthropicCaller (SDK anthropic) на подставном сетевом слое httpx2: тело запроса, разбор ответа, отказ, не JSON,
      не по схеме, ошибка 529, цена по usage; ключ не попадает в записи. Без пакета проверка пропускается, кроме CVO_REQUIRE_SDK=1.
   python3 test_cvo.py        печатает ✓/✗ и «провалов: N»."""
+import contextlib
+import io
 import itertools
 import json
 import os
 import subprocess
 import sys
 import tempfile
+from collections import Counter
 
 import numpy as np
 
@@ -666,9 +669,122 @@ def t_pilot_report_k():
           and [r['id'] for r in an2['answers']] == [its[1]['id']] and an2['templates'] == ['T6'] and len(ans['answers']) == 2)
 
 
+def t_analyze():
+    """Анализ теста (analyze_cvo.py): правила П1 и П2 на точках с известным ответом, M4 = cvo.paired_m4 до бита, СТОП,
+    сквозной разбор на заглушке; мощность — против полного перебора исходов и на совокупности с известным ответом."""
+    import analyze_cvo as an
+    import pilot_report as pr
+    check('уровни: z(0,0025) = 2,80703…, z(0,005) = 2,57583…', abs(an.Z - 2.8070337683) < 1e-9 and abs(an.Z_D - 2.5758293035) < 1e-9)
+    cases = [((0.2, 0.05, 30, 5), 'C больше'), ((-0.2, 0.05, 5, 30), 'C меньше'), ((0.0, 0.02, 3, 3), 'в пределах SESOI'),
+             ((0.05, 0.05, 8, 4), 'не решено'), ((0.2, 0.05, 6, 1), 'не решено'),           # низ M4 > 0, но знаковый p = 0,125
+             ((0.2, 0.05, 1, 6), 'не решено'),                                                   # знак не в ту сторону
+             ((0.04, 0.012, 40, 30), 'в пределах SESOI'),     # низ M4 > 0, знаковый p = 0,28: «больше» нет, интервал внутри ±SESOI
+             ((0.04, 0.00782, 100, 40), 'C больше')]          # N = 1500: оба условия, интервал внутри ±SESOI
+    got = [an.rule_p1(*a)['verdict'] for a, _ in cases]
+    check('П1: таблица вердиктов (интервал и знаковый тест вместе; знак не в ту сторону — не решено)', got == [v for _, v in cases], str(got))
+    r = an.rule_p1(0.04, 0.00782, 100, 40)
+    check('П1: «C больше» при интервале внутри ±SESOI помечается', r['inside_sesoi'] and 'меньше SESOI' in an.verdict_text('П1', r))
+    cases2 = [((-0.1, 0.02), 'у C меньше'), ((0.1, 0.02), 'у C больше'), ((0.0, 0.015), 'в пределах SESOI'), ((0.0, 0.03), 'не решено')]
+    got = [an.rule_p2(*a)['verdict'] for a, _ in cases2]
+    check('П2: таблица вердиктов', got == [v for _, v in cases2], str(got))
+    rows = [dict(T='T5', arms={'C': {'solved': c}, 'SK': {'solved': s}}) for c, s in ((1, 0), (0, 1), (1, 1), (1, 0), (0, 0), (1, 0))]
+    a1 = an.m4_values(an.by_t(rows, lambda r: r['arms']['C']['solved'] - r['arms']['SK']['solved']), an.Z, 2000, 7)
+    a2 = cvo.paired_m4(rows, 'C', 'SK', n_boot=2000, z=an.Z, seed=7)
+    check('M4 анализа = cvo.paired_m4 до бита (тот же поток случайных чисел)', a1['sd'] == a2['sd_boot'] and a1['point'] == a2['point'], f'{a1} {a2}')
+    x = [1, -1, 0, 1, 0, 0, 1, 1, -1, 0]
+    a3 = an.m4_values({'T5': x}, an.Z, 40000, 3)
+    check('бутстреп при B = 40 000 сходится к пределу sd_limit (2 %)', abs(a3['sd'] / an.sd_limit(x) - 1) < 0.02, f"{a3['sd']} {an.sd_limit(x)}")
+    # мощность П1 — против полного перебора триномиального распределения (ст. откл. — sd_limit явного вектора исходов)
+    from math import factorial
+    n, pa, pb = 12, 0.3, 0.05
+    exact = Counter()
+    for a in range(n + 1):
+        for b in range(n + 1 - a):
+            pm = factorial(n) / (factorial(a) * factorial(b) * factorial(n - a - b)) * pa ** a * pb ** b * (1 - pa - pb) ** (n - a - b)
+            v = [1] * a + [-1] * b + [0] * (n - a - b)
+            exact[an.rule_p1(float(np.mean(v)), an.sd_limit(v), a, b)['verdict']] += pm
+    mc = an.power_p1(pa, pb, n, sims=200_000, seed=5)
+    check('мощность П1 = полный перебор исходов (Монте-Карло 200 000, допуск 0,005)', all(abs(mc[k] - exact[k]) < 0.005 for k in an.P1_VERDICTS),
+          f'{mc} {dict(exact)}')
+    check('мощность П1: всё совпало — «в пределах SESOI» с вероятностью 1; всё в пользу C — «C больше»',
+          an.power_p1(0.0, 0.0, 30, 500)['в пределах SESOI'] == 1.0 and an.power_p1(1.0, 0.0, 20, 500)['C больше'] == 1.0)
+    one = [dict(C_solved=1, C_conf=0.9, sk=np.array([[0.0, 0.5]]))]
+    p1, p2 = an.power_pool(one, 10, sims=300)
+    p1s, p2s = an.power_pool(one, 10, sims=300, shift2=0.5)
+    check('мощность на совокупности из одной задачи: C решает, SK нет — «C больше» и «у C меньше» (−0,5); сдвиг +0,5 — «в пределах SESOI»',
+          p1['C больше'] == 1.0 and p2['у C меньше'] == 1.0 and p2s['в пределах SESOI'] == 1.0, f'{p1} {p2} {p2s}')
+    two = [dict(C_solved=1, C_conf=0.9, sk=np.array([[1.0, 0.8], [0.0, 0.6]])), dict(C_solved=0, C_conf=0.4, sk=np.array([[1.0, 0.7], [1.0, 0.7]]))]
+    ps = an.pool_stats(two)
+    want = dict(p_a=0.25, p_b=0.5, discord=0.75, d1=-0.25, d2=0.05, n_items=2)
+    check('совокупность из двух задач: p_a, p_b, несовпавшие, d П1 и П2 — по ручному счёту', all(abs(ps[k] - v) < 1e-12 for k, v in want.items()), str(ps))
+    q1, _ = an.power_pool(two, 20, sims=40_000, seed=9)
+    q2 = an.power_p1(0.25, 0.5, 20, sims=40_000, seed=10)
+    check('П1 на совокупности = П1 по триномиальной модели с её p_a, p_b (допуск 0,01)', all(abs(q1[k] - q2[k]) < 0.01 for k in an.P1_VERDICTS), f'{q1} {q2}')
+    # сквозной разбор на заглушке: задача 0 — совет неверен, SK верен; задача 1 — наоборот; задача 2 — оба верны
+    items = [cvo.make_item('T2', s) for s in SEEDS]
+
+    def known(label, user, schema):
+        k = next(j for j, i in enumerate(items) if f'x = {i["public"]["queries"][0]}\n' in user + '\n')
+        it = items[k]
+        good = dict(formula=it['secret']['formula'], values=list(it['secret']['truth']), confidence=0.8, note='')
+        bad = dict(formula='x', values=[v + 1 for v in it['secret']['truth']], confidence=0.9, note='')
+        if schema is cvo.VOTE:
+            return {'vote': 'за', 'reason': 'r', 'required_change': ''}
+        if schema is cvo.TEXT:
+            return None
+        if label == 'C:synth':
+            return bad if k == 0 else good
+        if label.startswith('SK:'):
+            return bad if k == 1 else good
+        return good
+    bud = cvo.Budget(10.0, cvo.MODEL_DEFAULT)
+    answers = [cvo.run_item(it, cvo.StubCaller(bud, known), ['S1', 'SK', 'C', 'A'], k=3) for it in items]
+    ans = dict(model=cvo.MODEL_DEFAULT, answers=answers, k=3, rounds=1, max_tokens=32000, effort='low', arms=['S1', 'SK', 'C', 'A'], stub=False)
+    reg = dict(an.REG, template='T2', n0=20, seeds=(SEEDS[0], SEEDS[-1]), K=3, best_head='Скептик')
+    out = an.analyze(items, ans, reg, n_boot=2000)
+    ok = not out.get('stop') and out['P1']['only_C'] == 1 and out['P1']['only_SK'] == 1 and out['P1']['point'] == 0.0
+    check('анализ на заглушке: П1 — только C 1, только SK 1, точка 0', ok, str(out.get('stop') or out['P1']))
+    if ok:
+        ref = cvo.paired_m4(cvo.score(items, answers, best_head='Скептик'), 'C', 'SK', n_boot=2000, z=an.Z, seed=an.SEED)
+        check('анализ на заглушке: ст. откл. П1 = cvo.paired_m4, вердикт по rule_p1', out['P1']['sd'] == ref['sd_boot']
+              and out['P1']['verdict'] == an.rule_p1(0.0, ref['sd_boot'], 1, 1)['verdict'] == 'не решено', str(out['P1']))
+        check('анализ на заглушке: П2 — разности СО 0,9, −0,9 и 0 → точка 0 (неверный ответ с 0,9 против верного с 0,8)',
+              abs(out['P2']['point']) < 1e-12 and out['P2']['verdict'] == 'не решено', str(out['P2']))
+        e = out['evaluator']
+        check('анализ на заглушке: оценщик — голосование «за» 4/4 везде: самообман C по голосованию 1/3, по заявке 0,9/3',
+              abs(e['C_vote']['self_deception'] - 1 / 3) < 1e-12 and abs(e['C_stated']['self_deception'] - 0.3) < 1e-12, str(e))
+        check('анализ на заглушке: вывод печатается, цена посчитана', 'П1: «не решено»' in an.render(out) and 'ratio' in out['cost'])
+    stops = []
+    for bad, what in ((dict(reg, K=None), 'не задано K'), (dict(reg, K=4), 'проходов SK'), (dict(reg, seeds=(SEEDS[0], SEEDS[-1] + 1)), 'набор задач не тот'),
+                      (dict(reg, effort='medium'), 'effort')):
+        o = an.analyze(items, ans, bad, n_boot=200)
+        stops.append(bool(o.get('stop')) and any(what in s for s in o['stop']))
+    it_bad = [dict(items[0], secret=dict(items[0]['secret'], truth=[0] * len(items[0]['secret']['truth'])))] + items[1:]
+    o = an.analyze(it_bad, ans, reg, n_boot=200)
+    stops.append(bool(o.get('stop')) and any('не совпала с генератором' in s for s in o['stop']))
+    o = an.analyze(items, dict(ans, answers=answers[:2]), reg, n_boot=200)
+    stops.append(bool(o.get('stop')) and any('меньше доли' in s for s in o['stop']))
+    check('СТОП: нет K; K не тот; набор задач не тот; effort не тот; задача не от генератора; задач меньше 90 %', all(stops), str(stops))
+    # мощность сквозь командную строку на заглушке
+    with tempfile.TemporaryDirectory() as td:
+        fi, fa, fo = (os.path.join(td, x) for x in ('items.json', 'a.json', 'power.json'))
+        json.dump(dict(items=items, n0=20), open(fi, 'w', encoding='utf-8'))
+        json.dump(dict(ans, spent_usd=bud.spent, calls=bud.calls, cap_usd=10.0), open(fa, 'w', encoding='utf-8'))
+        with contextlib.redirect_stdout(io.StringIO()) as buf:
+            code = an.main(['power', '--items', fi, '--answers', fa, '--templates', 'T2', '--k', '2', '--budget-usd', '1.0',
+                            '--sims', '300', '--out', fo])
+        rp = json.load(open(fo, encoding='utf-8'))
+        check('мощность сквозь командную строку: совокупность 3 задачи, сочетаний C(3, 2) = 3, ожидания при N по бюджету',
+              code == 0 and rp['pool']['n_items'] == 3 and rp['K'] == 2 and rp.get('expect', {}).get('n') == rp['n_max']
+              and 'ожидания при N' in buf.getvalue(), buf.getvalue()[-300:])
+        pool = an.pilot_pool(items, answers, 2)
+        check('совокупность пилота: у каждой задачи 3 сочетания по 2 прохода; совет задачи 0 неверен', [len(p['sk']) for p in pool] == [3, 3, 3]
+              and [p['C_solved'] for p in pool] == [0, 1, 1], str([(p['C_solved'], p['sk'].tolist()) for p in pool]))
+
+
 def main():
     for t in (t_truth, t_identifiability, t_dsl, t_agg, t_council, t_no_truth_in_prompts, t_budget_and_raw_status, t_score_known,
-              t_api_fail_redo, t_truth_controls, t_anthropic_mock, t_pilot_report, t_pilot_report_k):
+              t_api_fail_redo, t_truth_controls, t_anthropic_mock, t_pilot_report, t_pilot_report_k, t_analyze):
         try:
             t()
         except Exception as e:                                       # noqa: BLE001
