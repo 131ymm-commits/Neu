@@ -1,10 +1,10 @@
-начало: 18:10:15
-GITHUB_SHA: 1b18e504f3b9716e508bfa1ae132124e9cede2ec
-GITHUB_RUN_ID: 48370360190
+начало: 18:12:17
+GITHUB_SHA: 0ca90ea339648972ea21df7f284b9790733e1d8e
+GITHUB_RUN_ID: 48370822853
 процессоров: 4
-Model name:                              AMD EPYC 9V74 80-Core Processor
+Model name:                              AMD EPYC 9V45 96-Core Processor
 python 3.13.18 numpy 2.5.3 anthropic 2.18.0
-sha256 cvo.py: 7ccaceac09ac2914
-sha256 test_cvo.py: 54caa5e6d969f99e
+sha256 cvo.py: 3adba9bc281dd88c
+sha256 test_cvo.py: 99777f06f5d9ddc5
 sha256 dry_cvo.py: 5ec3ae54838c21f5
-конец: 18:10:29
+конец: 18:12:26

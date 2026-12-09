@@ -1,2 +1,2 @@
-../../../../../tmp/tmp.HCPHNY4QnX/answers_dry.json: {"commit": "1b18e504f3b9716e508bfa1ae132124e9cede2ec", "error": null, "model": "claude-haiku-5-5", "seconds": 1.3, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+../../../../../tmp/tmp.sUEZ4IMBxb/answers_dry.json: {"commit": "0ca90ea339648972ea21df7f284b9790733e1d8e", "error": null, "model": "claude-haiku-5-5", "seconds": 0.5, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
 файлов: 1; с полем error: 0; без вывода: 0; другого вида: 0; с меткой сбоя задания: 0
