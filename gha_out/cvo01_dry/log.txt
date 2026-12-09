@@ -1,0 +1,13 @@
+начало: 18:10:15
+GITHUB_SHA: 1b18e504f3b9716e508bfa1ae132124e9cede2ec
+GITHUB_RUN_ID: 48370360190
+процессоров: 4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+python 3.13.18 numpy 2.5.3 anthropic 2.18.0
+sha256 cvo.py: 7ccaceac09ac2914
+sha256 test_cvo.py: 54caa5e6d969f99e
+sha256 dry_cvo.py: 5ec3ae54838c21f5
+проверки кода на заглушках (SDK на подставном сетевом слое): код 0, 4 с
+замок raw_status: код 0, 0 с
+сухой прогон цепочки: код 0, 8 с
+конец: 18:10:29
