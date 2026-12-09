@@ -241,7 +241,8 @@ def t_budget_and_raw_status():
         d3 = json.load(open(out2, encoding='utf-8'))
         check('повторный запуск продолжает с места и не тратит заново', len(d3['answers']) == 3 and d3['calls'] == d2['calls'] == 0 + d2['calls']
               and abs(d3['spent_usd'] - d2['spent_usd']) < 1e-12, f'вызовов {d2["calls"]} → {d3["calls"]}')
-        check('вывод хранит max_tokens и тайм-аут вызовов (по умолчанию 16 000 и 300 с)', d2['max_tokens'] == 16000 and d2['timeout_s'] == 300.0)
+        check('вывод хранит max_tokens, тайм-аут и effort вызовов (по умолчанию 16 000, 300 с, не задан)', d2['max_tokens'] == 16000
+              and d2['timeout_s'] == 300.0 and d2['effort'] is None)
         out3 = os.path.join(td, 'answers_mt.json')
         json.dump(d2, open(out3, 'w', encoding='utf-8'))
         cvo.main(['run', '--items', items, '--arms', 'S1,SK,C,A', '--k', '4', '--cap-usd', '5', '--stub', '--workers', '2', '--max-tokens', '32000',
@@ -249,6 +250,11 @@ def t_budget_and_raw_status():
         d4 = json.load(open(out3, encoding='utf-8'))
         check('другой max_tokens — не продолжение: задачи считаются заново, в выводе 32 000 и 500 с', d4['max_tokens'] == 32000
               and d4['timeout_s'] == 500.0 and len(d4['answers']) == 3 and d4['calls'] == d2['calls'], f'вызовов {d4["calls"]}')
+        cvo.main(['run', '--items', items, '--arms', 'S1,SK,C,A', '--k', '4', '--cap-usd', '5', '--stub', '--workers', '2', '--max-tokens', '32000',
+                  '--timeout-s', '500', '--effort', 'low', '--out', out3])
+        d5 = json.load(open(out3, encoding='utf-8'))
+        check('другой effort — не продолжение: задачи считаются заново, в выводе effort low', d5['effort'] == 'low'
+              and len(d5['answers']) == 3 and d5['calls'] == d2['calls'], f'вызовов {d5["calls"]}')
         r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'raw_status.py'), out2], capture_output=True, text=True)
         line = r.stdout.splitlines()[0] if r.stdout else ''
         shown = json.loads(line.split(': ', 1)[1]) if ': {' in line else {}
@@ -454,6 +460,12 @@ def t_anthropic_mock():
     except ValueError:
         refused = True
     check('SDK: при тайм-ауте по умолчанию и max_tokens 32 000 SDK требует поток (контроль условия)', refused and not replies)
+    check('SDK: effort не задан — поля effort в запросе нет', 'effort' not in seen[0]['output_config'], str(seen[0]['output_config'])[:120])
+    caller_low = cvo.AnthropicCaller(cvo.Budget(1.0, cvo.MODEL_DEFAULT), client=c500, max_tokens=32000, effort='low')
+    replies.append((200, msg([dict(type='text', text=json.dumps(good))])))
+    rl = cvo.arm_S1(item, caller_low)
+    check('SDK: effort low — output_config = формат со схемой + effort low', rl['ok'] and seen[-1]['output_config'] ==
+          {'format': {'type': 'json_schema', 'schema': cvo.ANS}, 'effort': 'low'}, str(seen[-1]['output_config'])[:160])
 
 
 def t_pilot_report():

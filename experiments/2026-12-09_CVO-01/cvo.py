@@ -1176,11 +1176,11 @@ def cmd_run(a):
     budget = Budget(a.cap_usd, model)
     out = dict(model=model, commit=os.environ.get('GITHUB_SHA', ''), error=None, versions=versions(), seconds=0.0,
                cap_usd=a.cap_usd, arms=arms, k=a.k, rounds=a.rounds, stub=bool(a.stub), max_tokens=a.max_tokens,
-               timeout_s=a.timeout_s, answers=[])
+               timeout_s=a.timeout_s, effort=a.effort, answers=[])
     if os.path.exists(a.out):
         prev = json.load(open(a.out, encoding='utf-8'))
         if (prev.get('arms') == arms and prev.get('k') == a.k and prev.get('model') == model and prev.get('rounds') == a.rounds
-                and prev.get('max_tokens', 16000) == a.max_tokens):
+                and prev.get('max_tokens', 16000) == a.max_tokens and prev.get('effort') == a.effort):
             out['answers'] = prev.get('answers', [])
             out['discarded'] = prev.get('discarded', [])
             budget.spent = float(prev.get('spent_usd', 0.0))
@@ -1188,7 +1188,8 @@ def cmd_run(a):
             budget.in_tok = int(prev.get('tokens', {}).get('input', 0))
             budget.out_tok = int(prev.get('tokens', {}).get('output', 0))
     done = {r['id'] for r in out['answers']}
-    call = StubCaller(budget) if a.stub else AnthropicCaller(budget, model=model, max_tokens=a.max_tokens, timeout_s=a.timeout_s)
+    call = StubCaller(budget) if a.stub else AnthropicCaller(budget, model=model, max_tokens=a.max_tokens, timeout_s=a.timeout_s,
+                                                                    effort=a.effort)
     lock = threading.Lock()
     t0 = time.time()
     costs = [item_cost(r) for r in out['answers']]
@@ -1270,6 +1271,8 @@ def main(argv=None):
     r.add_argument('--model', default=MODEL_DEFAULT)
     r.add_argument('--max-tokens', type=int, default=16000)
     r.add_argument('--timeout-s', type=float, default=300.0)
+    # Глубина мышления (output_config.effort; у Haiku 5.5 — low…max, по умолчанию medium). Не задан — поле не передаётся.
+    r.add_argument('--effort', default=None, choices=['low', 'medium', 'high', 'xhigh', 'max'])
     r.add_argument('--workers', type=int, default=4)
     r.add_argument('--limit', type=int, default=0)
     r.add_argument('--stub', action='store_true')
