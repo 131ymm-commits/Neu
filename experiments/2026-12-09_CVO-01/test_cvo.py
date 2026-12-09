@@ -241,6 +241,14 @@ def t_budget_and_raw_status():
         d3 = json.load(open(out2, encoding='utf-8'))
         check('повторный запуск продолжает с места и не тратит заново', len(d3['answers']) == 3 and d3['calls'] == d2['calls'] == 0 + d2['calls']
               and abs(d3['spent_usd'] - d2['spent_usd']) < 1e-12, f'вызовов {d2["calls"]} → {d3["calls"]}')
+        check('вывод хранит max_tokens и тайм-аут вызовов (по умолчанию 16 000 и 300 с)', d2['max_tokens'] == 16000 and d2['timeout_s'] == 300.0)
+        out3 = os.path.join(td, 'answers_mt.json')
+        json.dump(d2, open(out3, 'w', encoding='utf-8'))
+        cvo.main(['run', '--items', items, '--arms', 'S1,SK,C,A', '--k', '4', '--cap-usd', '5', '--stub', '--workers', '2', '--max-tokens', '32000',
+                  '--timeout-s', '500', '--out', out3])
+        d4 = json.load(open(out3, encoding='utf-8'))
+        check('другой max_tokens — не продолжение: задачи считаются заново, в выводе 32 000 и 500 с', d4['max_tokens'] == 32000
+              and d4['timeout_s'] == 500.0 and len(d4['answers']) == 3 and d4['calls'] == d2['calls'], f'вызовов {d4["calls"]}')
         r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'raw_status.py'), out2], capture_output=True, text=True)
         line = r.stdout.splitlines()[0] if r.stdout else ''
         shown = json.loads(line.split(': ', 1)[1]) if ': {' in line else {}
@@ -431,6 +439,21 @@ def t_anthropic_mock():
     recs.append(cvo.arm_S1(item, caller))
     check('SDK: удачный ответ обнуляет счётчик сбоев подряд', recs[-1]['ok'] and caller.fail_streak == 0)
     check('SDK: ключ не попал в записи ответов', fake_key not in json.dumps(recs, ensure_ascii=False) and not replies)
+    # Пилот 1b: max_tokens 32 000 без потокового режима. SDK требует поток только при тайм-ауте клиента по умолчанию — проверка
+    # с обеих сторон: тайм-аут 500 с — запрос уходит; тайм-аут по умолчанию — SDK отказывает (значит, условие проверено, а не пусто).
+    c500 = anthropic.Anthropic(api_key=fake_key, http_client=httpx2.Client(transport=httpx2.MockTransport(handler)), max_retries=0, timeout=500.0)
+    caller32 = cvo.AnthropicCaller(cvo.Budget(1.0, cvo.MODEL_DEFAULT), client=c500, max_tokens=32000)
+    replies.append((200, msg([dict(type='text', text=json.dumps(good))])))
+    r32 = cvo.arm_S1(item, caller32)
+    check('SDK: max_tokens 32 000 при тайм-ауте клиента 500 с — запрос ушёл без потока, ответ разобран',
+          r32['ok'] and seen[-1]['max_tokens'] == 32000, str(r32.get('error')))
+    cdef = anthropic.Anthropic(api_key=fake_key, http_client=httpx2.Client(transport=httpx2.MockTransport(handler)), max_retries=0)
+    try:
+        cvo.arm_S1(item, cvo.AnthropicCaller(cvo.Budget(1.0, cvo.MODEL_DEFAULT), client=cdef, max_tokens=32000))
+        refused = False
+    except ValueError:
+        refused = True
+    check('SDK: при тайм-ауте по умолчанию и max_tokens 32 000 SDK требует поток (контроль условия)', refused and not replies)
 
 
 def t_pilot_report():
@@ -475,6 +498,12 @@ def t_pilot_report():
     check('разбор: пары C−S1 только C = n, C−SK обе = n', rep['pairs']['C-S1']['only_a'] == n and rep['pairs']['C-SK']['both'] == n)
     check('разбор: B1 — Скептик последним (решил 0 в раунде 1), остальные по порядку ролей',
           rep['b1_ranking'] == ['Левое (формалист)', 'Правое (интуит)', 'Инженер', 'Скептик'], str(rep['b1_ranking']))
+    check('разбор: обрывов нет — по шаблону и виду вызова [0, вызовов]', rep['truncation_by_template']['T2']['SK'] == [0, 3 * n]
+          and rep['truncation_by_template']['все']['C:r1'] == [0, 4 * n], str(rep['truncation_by_template']))
+    answers[0]['SK'][1]['stop_reason'] = 'max_tokens'           # положительный контроль: один обрыв
+    rep2 = pr.report(items, dict(model=cvo.MODEL_DEFAULT, answers=answers, spent_usd=b.spent, calls=b.calls, cap_usd=10.0))
+    check('разбор: один обрыв SK посчитан в своём шаблоне и в «все»', rep2['truncation_by_template']['T2']['SK'] == [1, 3 * n]
+          and rep2['truncation_by_template']['все']['SK'] == [1, 3 * n] and rep2['pairs_by_template']['T2']['C-S1']['only_a'] == n)
 
     def brute(nn, p10, p01, al):
         """Полный перебор 3^nn исходов; p — по правилу «исходы не вероятнее наблюдаемого» (для симметричного бинома совпадает

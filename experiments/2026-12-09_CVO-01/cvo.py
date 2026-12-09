@@ -703,11 +703,13 @@ def _clean(d, schema):
 class AnthropicCaller:
     """Вызов головы через официальный SDK anthropic. Ключ берёт SDK из ANTHROPIC_API_KEY; ключ нигде не печатается."""
 
-    def __init__(self, budget, model=MODEL_DEFAULT, max_tokens=16000, effort=None, client=None):
+    def __init__(self, budget, model=MODEL_DEFAULT, max_tokens=16000, effort=None, client=None, timeout_s=300.0):
         import anthropic
         self.anthropic = anthropic
         # client — только для теста с подставным сетевым слоем (test_cvo.py); в прогоне — клиент SDK с ключом из окружения
-        self.client = client or anthropic.Anthropic(max_retries=4, timeout=300.0)
+        # Тайм-аут клиента задан явно (не равен умолчанию SDK), поэтому SDK 2.18.0 не требует потокового режима при большом
+        # max_tokens (_base_client._calculate_nonstreaming_timeout вызывается только при тайм-ауте по умолчанию; проверено по коду SDK).
+        self.client = client or anthropic.Anthropic(max_retries=4, timeout=float(timeout_s))
         self.budget, self.model, self.max_tokens, self.effort = budget, model, max_tokens, effort
         self.fail_streak, self.lock = 0, threading.Lock()
 
@@ -1173,10 +1175,12 @@ def cmd_run(a):
     model = a.model
     budget = Budget(a.cap_usd, model)
     out = dict(model=model, commit=os.environ.get('GITHUB_SHA', ''), error=None, versions=versions(), seconds=0.0,
-               cap_usd=a.cap_usd, arms=arms, k=a.k, rounds=a.rounds, stub=bool(a.stub), answers=[])
+               cap_usd=a.cap_usd, arms=arms, k=a.k, rounds=a.rounds, stub=bool(a.stub), max_tokens=a.max_tokens,
+               timeout_s=a.timeout_s, answers=[])
     if os.path.exists(a.out):
         prev = json.load(open(a.out, encoding='utf-8'))
-        if prev.get('arms') == arms and prev.get('k') == a.k and prev.get('model') == model and prev.get('rounds') == a.rounds:
+        if (prev.get('arms') == arms and prev.get('k') == a.k and prev.get('model') == model and prev.get('rounds') == a.rounds
+                and prev.get('max_tokens', 16000) == a.max_tokens):
             out['answers'] = prev.get('answers', [])
             out['discarded'] = prev.get('discarded', [])
             budget.spent = float(prev.get('spent_usd', 0.0))
@@ -1184,7 +1188,7 @@ def cmd_run(a):
             budget.in_tok = int(prev.get('tokens', {}).get('input', 0))
             budget.out_tok = int(prev.get('tokens', {}).get('output', 0))
     done = {r['id'] for r in out['answers']}
-    call = StubCaller(budget) if a.stub else AnthropicCaller(budget, model=model, max_tokens=a.max_tokens)
+    call = StubCaller(budget) if a.stub else AnthropicCaller(budget, model=model, max_tokens=a.max_tokens, timeout_s=a.timeout_s)
     lock = threading.Lock()
     t0 = time.time()
     costs = [item_cost(r) for r in out['answers']]
@@ -1265,6 +1269,7 @@ def main(argv=None):
     r.add_argument('--est-item-usd', type=float, default=0.08)
     r.add_argument('--model', default=MODEL_DEFAULT)
     r.add_argument('--max-tokens', type=int, default=16000)
+    r.add_argument('--timeout-s', type=float, default=300.0)
     r.add_argument('--workers', type=int, default=4)
     r.add_argument('--limit', type=int, default=0)
     r.add_argument('--stub', action='store_true')

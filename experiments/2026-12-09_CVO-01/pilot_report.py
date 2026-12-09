@@ -223,6 +223,20 @@ def cost_and_calls(answers):
     return d, kd
 
 
+def truncation_by_template(items_by, answers):
+    """Обрывы по max_tokens: по шаблонам и видам вызовов — [обрывов, вызовов]."""
+    out = {}
+    for res in answers:
+        t = items_by[res['id']]['T']
+        for tt in (t, 'все'):
+            e = out.setdefault(tt, {})
+            for r in call_records(res):
+                a = e.setdefault(kind(r['label']), [0, 0])
+                a[0] += int(r.get('stop_reason') == 'max_tokens')
+                a[1] += 1
+    return {t: dict(sorted(out[t].items())) for t in sorted(out, key=lambda x: (x == 'все', x))}
+
+
 # ------------------------------------------------------------------------------------------------ пары и мощность
 def discord(rows, a, b):
     z = dict(both=0, only_a=0, only_b=0, none=0)
@@ -317,6 +331,12 @@ def report(items, ans, sesoi=0.10, budget_left=None):
     cs = rep['pairs']['C-SK']
     if cs['n']:
         rep['power_C_SK'] = power_table(cs['discord'], sesoi, rep.get('n_max_by_budget'))
+    ts = sorted({r['T'] for r in rows})
+    rep['pairs_by_template'] = {t: {f'{a}-{b}': discord([r for r in rows if r['T'] == t], a, b) for a, b in PAIRS[:3] + PAIRS[6:7]}
+                                for t in ts}
+    rep['power_C_SK_by_template'] = {t: power_table(v['C-SK']['discord'], sesoi, rep.get('n_max_by_budget'))
+                                     for t, v in rep['pairs_by_template'].items() if v['C-SK']['n']}
+    rep['truncation_by_template'] = truncation_by_template(items_by, answers)
     rep['sesoi'] = sesoi
     rep['budget_left_usd'] = budget_left
     return rep
@@ -369,12 +389,21 @@ def render(rep):
     L.append('\nПары (обе решили / только первая / только вторая / ни одна; доля несовпавших):')
     for k, v in rep['pairs'].items():
         L.append(f"  {k}: {v['both']} / {v['only_a']} / {v['only_b']} / {v['none']}; {f3(v['discord'])}")
+    L.append('\nОбрывы по max_tokens по шаблонам (обрывов / вызовов):')
+    for t, v in rep['truncation_by_template'].items():
+        L.append(f'  {t}: ' + ', '.join(f'{k} {a}/{b}' for k, (a, b) in v.items()))
+    L.append('\nПары по шаблонам (обе / только первая / только вторая / ни одна):')
+    for t, v in rep['pairs_by_template'].items():
+        L.append(f'  {t}: ' + '; '.join(f"{k} {x['both']}/{x['only_a']}/{x['only_b']}/{x['none']}" for k, x in v.items()))
     L.append(f"\nB1 — роли по раунду 1 (доля решённых, затем доля верных точек): {rep['b1_ranking']}")
     if rep.get('power_C_SK'):
         p = rep['power_C_SK']
         L.append(f"\nГрубая мощность C − SK при SESOI {rep['sesoi']} (несовпавших {f3(p['discord_used'])}): " +
                  '; '.join(f"α {al}: " + ', '.join(f'N {n} → {v:.2f}' for n, v in p[f'alpha_{al}'].items()) +
                            f"; N для 0,8: {p[f'n_for_0.8_alpha_{al}']}" for al in ALPHAS))
+    for t, p in rep.get('power_C_SK_by_template', {}).items():
+        L.append(f"  {t} (несовпавших {f3(p['discord_used'])}): α 0.05: N для 0,8 — {p['n_for_0.8_alpha_0.05']}" +
+                 (f"; мощность при N = {rep['n_max_by_budget']}: {p['power_at_n_max_alpha_0.05']:.2f}" if rep.get('n_max_by_budget') else ''))
     return '\n'.join(L)
 
 
