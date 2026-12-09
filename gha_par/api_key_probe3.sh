@@ -6,7 +6,12 @@
 set -uo pipefail
 OUT="$(realpath "$1")"
 if [ -z "${ANTHROPIC_API_KEY:-}" ]; then echo "секрет ANTHROPIC_API_KEY пуст или не передан" | tee "$OUT/probe.txt"; exit 0; fi
-echo "секрет передан; формат: ${ANTHROPIC_API_KEY:0:10}…" | tee "$OUT/probe.txt"
+# Ни одного знака секрета в вывод: только длина и да/нет (ERRORS № 372; прежняя строка печатала первые 10 знаков).
+K="$ANTHROPIC_API_KEY"
+case "$K" in sk-ant-api*) pfx="да";; *) pfx="нет";; esac
+if [ "$K" != "$(printf '%s' "$K" | tr -d '[:space:]')" ]; then ws="есть"; else ws="нет"; fi
+echo "секрет передан; длина ${#K}; начинается с общего префикса ключей API (sk-ant-api): $pfx; пробелы или перевод строки внутри или по краям: $ws" | tee "$OUT/probe.txt"
+unset K
 code=$(curl -s -o "$OUT/body.json" -w "%{http_code}" https://api.anthropic.com/v1/models -H "x-api-key: $ANTHROPIC_API_KEY" -H "anthropic-version: 2026-10-21")
 python3 - "$OUT/body.json" "$code" <<'PY' | tee -a "$OUT/probe.txt"
 import json, sys
