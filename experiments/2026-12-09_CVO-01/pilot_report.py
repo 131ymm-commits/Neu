@@ -34,7 +34,7 @@ import cvo  # noqa: E402
 
 ARMS = ('S1', 'S4', 'SK', 'SK_vec', 'SK_gr', 'SK_grf', 'R', 'R_vec', 'R2', 'C_synth', 'C', 'C_gr', 'A')
 PAIRS = (('C', 'SK'), ('C', 'S4'), ('C', 'S1'), ('C', 'R'), ('R2', 'R'), ('C', 'R2'), ('SK', 'S4'), ('S4', 'S1'), ('C', 'SK_vec'))
-ALPHAS = (0.05, 0.01)
+ALPHAS = (0.05, 0.01, 0.005)          # 0,005 двусторонний = 0,0025 на сторону — уровень решающих правил Neu
 N_GRID = (20, 40, 60, 80, 100, 120, 150, 200)
 MAX_SUBSETS = 5000                     # больше сочетаний K из k — доля по сочетаниям не считается (C(12, 6) = 924)
 CONFIG_KEYS = ('model', 'arms', 'k', 'rounds', 'max_tokens', 'effort', 'stub')
@@ -468,8 +468,7 @@ def render(rep):
                  '; '.join(f"α {al}: " + ', '.join(f'N {n} → {v:.2f}' for n, v in p[f'alpha_{al}'].items()) +
                            f"; N для 0,8: {p[f'n_for_0.8_alpha_{al}']}" for al in ALPHAS))
     for t, p in rep.get('power_C_SK_by_template', {}).items():
-        L.append(f"  {t} (несовпавших {f3(p['discord_used'])}): α 0.05: N для 0,8 — {p['n_for_0.8_alpha_0.05']}" +
-                 (f"; мощность при N = {rep['n_max_by_budget']}: {p['power_at_n_max_alpha_0.05']:.2f}" if rep.get('n_max_by_budget') else ''))
+        L.append(f"  {t} (несовпавших {f3(p['discord_used'])}): " + power_line(p, rep.get('n_max_by_budget')))
     sk = rep.get('SK_K')
     if sk:
         p = sk['pair']
@@ -481,14 +480,16 @@ def render(rep):
             L.append(f"  {t}: SK(K) по сочетаниям {f3(v.get('exp_SK_solved'))}, C {f3(v['C_solved'])}, несовпавших {f3(v.get('exp_discord'))}")
     if rep.get('power_C_SKK'):
         p = rep['power_C_SKK']
-        L.append(f"Мощность C − SK(K) при SESOI {rep['sesoi']} (несовпавших {f3(p['discord_used'])}): " +
-                 '; '.join(f"α {al}: N для 0,8 — {p[f'n_for_0.8_alpha_{al}']}" for al in ALPHAS) +
-                 (f"; при N = {rep['n_max_by_budget']}: α 0.05 — {p['power_at_n_max_alpha_0.05']:.2f}, "
-                  f"α 0.01 — {p['power_at_n_max_alpha_0.01']:.2f}" if rep.get('n_max_by_budget') else ''))
+        L.append(f"Мощность C − SK(K) при SESOI {rep['sesoi']} (несовпавших {f3(p['discord_used'])}): " + power_line(p, rep.get('n_max_by_budget')))
     for t, p in rep.get('power_C_SKK_by_template', {}).items():
-        L.append(f"  {t} (несовпавших {f3(p['discord_used'])}): α 0.05: N для 0,8 — {p['n_for_0.8_alpha_0.05']}" +
-                 (f"; мощность при N = {rep['n_max_by_budget']}: {p['power_at_n_max_alpha_0.05']:.2f}" if rep.get('n_max_by_budget') else ''))
+        L.append(f"  {t} (несовпавших {f3(p['discord_used'])}): " + power_line(p, rep.get('n_max_by_budget')))
     return '\n'.join(L)
+
+
+def power_line(p, n_max):
+    """Строка мощности: по каждому α — N для 0,8 (до 400; «> 400», если не набирается) и мощность при N по остатку бюджета."""
+    return '; '.join(f"α {al}: N для 0,8 — {p[f'n_for_0.8_alpha_{al}'] or '> 400'}"
+                     + (f", при N = {n_max} — {p[f'power_at_n_max_alpha_{al}']:.2f}" if n_max else '') for al in ALPHAS)
 
 
 def merge_answers(parts):
