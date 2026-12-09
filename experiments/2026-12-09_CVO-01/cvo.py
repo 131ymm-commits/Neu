@@ -725,12 +725,12 @@ class AnthropicCaller:
             except TypeError:                       # старый SDK без параметра output_config — то же поле телом запроса
                 r = self.client.messages.create(**kw, extra_body={'output_config': oc})
         except self.anthropic.APIStatusError as e:
-            rec.update(error=f'{type(e).__name__} {e.status_code}', seconds=round(time.time() - t0, 2))
+            rec.update(error=f'{type(e).__name__} {e.status_code}', api_error=True, seconds=round(time.time() - t0, 2))
             with self.lock:
                 self.fail_streak += 1
             return rec
         except self.anthropic.APIError as e:
-            rec.update(error=type(e).__name__, seconds=round(time.time() - t0, 2))
+            rec.update(error=type(e).__name__, api_error=True, seconds=round(time.time() - t0, 2))
             with self.lock:
                 self.fail_streak += 1
             return rec
@@ -783,6 +783,13 @@ class StubCaller:
                 d = {'values': [0] * n, 'confidence': 0.5, 'note': 'заглушка'}
             else:
                 d = {'formula': 'x', 'values': [h % 7] * n, 'confidence': 0.5, 'note': 'заглушка'}
+        if isinstance(d, dict) and d.get('_api_error'):            # сбой API: вызов не оплачен (как у AnthropicCaller)
+            with self.budget.lock:
+                self.budget.spent -= rec['cost']
+                self.budget.calls -= 1
+                self.budget.in_tok -= in_tok
+                self.budget.out_tok -= self.out_tok
+            return dict(label=label, ok=False, error=d['_api_error'], api_error=True, seconds=0.0)
         if isinstance(d, dict) and d.get('_error'):
             rec.update(ok=False, error=d['_error'])
             rec.pop('data', None)
@@ -914,6 +921,25 @@ def item_cost(res):
                 walk(v)
     walk(res)
     return tot
+
+
+def api_errors(res):
+    """Число вызовов задачи, оборванных сбоем API (после повторов SDK): HTTP-ошибка, обрыв связи, тайм-аут. Отказ головы и ответ
+    не по схеме сюда не входят — это данные опыта."""
+    n = 0
+
+    def walk(o):
+        nonlocal n
+        if isinstance(o, dict):
+            if 'label' in o and o.get('api_error'):
+                n += 1
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(res)
+    return n
 
 
 def arm_cost(res, arm):
@@ -1152,6 +1178,7 @@ def cmd_run(a):
         prev = json.load(open(a.out, encoding='utf-8'))
         if prev.get('arms') == arms and prev.get('k') == a.k and prev.get('model') == model and prev.get('rounds') == a.rounds:
             out['answers'] = prev.get('answers', [])
+            out['discarded'] = prev.get('discarded', [])
             budget.spent = float(prev.get('spent_usd', 0.0))
             budget.calls = int(prev.get('calls', 0))
             budget.in_tok = int(prev.get('tokens', {}).get('input', 0))
@@ -1189,6 +1216,14 @@ def cmd_run(a):
                 out['error'] = f'предел трат внутри задачи {item["id"]}: {e}'
             return
         with lock:
+            nerr = api_errors(res)
+            if nerr:
+                # Задача со сбоем API не пишется и будет сделана заново при следующем запуске: сбой связи не должен считаться
+                # промахом ветви (у совета вызовов больше — смещение против него). Траты учтены. Правило — в DESIGN.md, §8.
+                out.setdefault('discarded', []).append(dict(id=item['id'], api_errors=nerr, cost=item_cost(res)))
+                save()
+                print(f'{item["id"]}: сбоев API {nerr} — задача не записана, {item_cost(res):.4f} $', flush=True)
+                return
             out['answers'].append(res)
             costs.append(item_cost(res))
             save()

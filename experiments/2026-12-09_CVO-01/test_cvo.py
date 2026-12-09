@@ -10,6 +10,7 @@
   6. Правда не попадает в подсказки ветвей S1, SK, C (кроме контроля A — там формула дана по замыслу).
   7. Предел трат останавливает прогон; вывод сохраняется; tools/raw_status.py видит только белый список полей.
   8. Счёт: оракульная заглушка решает всё, заглушка-нуль — ничего; самообман и знаковый тест на известном случае.
+  8а. Сбой API в задаче: задача не пишется и делается заново при следующем запуске; отказ головы — данные. Контроли правды (ворота 5).
   9. Настоящий AnthropicCaller (SDK anthropic) на подставном сетевом слое httpx2: тело запроса, разбор ответа, отказ, не JSON,
      не по схеме, ошибка 529, цена по usage; ключ не попадает в записи. Без пакета проверка пропускается, кроме CVO_REQUIRE_SDK=1.
   python3 test_cvo.py        печатает ✓/✗ и «провалов: N»."""
@@ -283,6 +284,49 @@ def t_score_known():
     del by
 
 
+def t_api_fail_redo():
+    """Сбой API (после повторов SDK) в задаче: задача не пишется, траты учтены, следующий запуск делает её заново.
+    Отказ головы — данные: задача с отказом пишется."""
+    items = [cvo.make_item('T2', s) for s in SEEDS]
+    q0 = items[1]['public']['queries'][0]
+    state = dict(failed=False)
+
+    class FailOnce(cvo.StubCaller):
+        def __init__(self, budget, answer=None, out_tok=800):
+            def ans(label, user, schema):
+                if label == 'S1' and f'x = {q0}\n' in user + '\n' and not state['failed']:
+                    state['failed'] = True
+                    return {'_api_error': 'APIConnectionError'}
+                if label == 'A' and f'x = {q0}\n' in user + '\n':
+                    return {'_error': 'refusal'}
+                return None
+            super().__init__(budget, ans, out_tok)
+    with tempfile.TemporaryDirectory() as td:
+        ip = os.path.join(td, 'items.json')
+        json.dump(dict(items=items), open(ip, 'w', encoding='utf-8'))
+        out = os.path.join(td, 'answers_f.json')
+        orig = cvo.StubCaller
+        cvo.StubCaller = FailOnce
+        try:
+            args = ['run', '--items', ip, '--arms', 'S1,SK,C,A', '--k', '3', '--cap-usd', '5', '--stub', '--workers', '1', '--out', out]
+            cvo.main(args)
+            d1 = json.load(open(out, encoding='utf-8'))
+            cvo.main(args)
+            d2 = json.load(open(out, encoding='utf-8'))
+        finally:
+            cvo.StubCaller = orig
+        fid = items[1]['id']
+        ids1 = [r['id'] for r in d1['answers']]
+        ids2 = [r['id'] for r in d2['answers']]
+        check('сбой API: задача не записана, помечена в discarded, траты учтены', fid not in ids1 and len(ids1) == 2
+              and d1.get('discarded', [{}])[0].get('id') == fid and d1['discarded'][0]['api_errors'] == 1 and d1['discarded'][0]['cost'] > 0,
+              str(d1.get('discarded')))
+        redo = next((r for r in d2['answers'] if r['id'] == fid), None)
+        check('следующий запуск делает задачу заново; отказ головы записан как данные', sorted(ids2) == sorted(it['id'] for it in items)
+              and len(set(ids2)) == 3 and redo is not None and redo['A'].get('error') == 'refusal' and len(d2['discarded']) == 1
+              and d2['spent_usd'] > d1['spent_usd'], str(ids2))
+
+
 def t_truth_controls():
     """Ворота 5 (CLAUDE.md): положительные контроли правды и заземления. Формула-заглушка с одной известной ошибкой каждого
     ожидаемого вида (целая константа ±1; < ↔ <=; == → !=; бинарные + ↔ −) против точной копии. Правда — значения на сетке
@@ -391,7 +435,7 @@ def t_anthropic_mock():
 
 def main():
     for t in (t_truth, t_identifiability, t_dsl, t_agg, t_council, t_no_truth_in_prompts, t_budget_and_raw_status, t_score_known,
-              t_truth_controls, t_anthropic_mock):
+              t_api_fail_redo, t_truth_controls, t_anthropic_mock):
         try:
             t()
         except Exception as e:                                       # noqa: BLE001
