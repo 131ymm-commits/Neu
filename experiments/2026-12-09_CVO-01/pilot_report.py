@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """CVO-01: разбор пилота (DESIGN.md §6, «Что смотрю»). Считается на GitHub Actions; в сессии — только проверка на заглушках.
 
-  python3 pilot_report.py --items ITEMS.json --answers ANSWERS.json --out REPORT.json [--budget-left-usd 7.4] [--sesoi 0.10]
+  python3 pilot_report.py --items ITEMS.json [ITEMS2.json …] --answers ANSWERS.json [ANSWERS2.json …] --out REPORT.json
+                          [--templates T6] [--budget-left-usd 7.4] [--sesoi 0.10]
+
+Несколько файлов ответов сводятся в один только при одной настройке прогона (модель, ветви, k, раунды, max_tokens, effort);
+--templates оставляет в разборе задачи только этих шаблонов.
 
 Пишет json и печатает сводку:
 - доли решённых по шаблонам — ветви и отдельные проходы (SK, роли раундов 1 и 2);
@@ -9,6 +13,8 @@
 - голосование как оценщик: «за» при верном и при неверном решении;
 - цена и K для равной цены (DESIGN.md §3): K = округление (средняя цена C / средняя цена одного прохода S4);
 - несовпавшие пары и грубая мощность точного знакового теста при SESOI;
+- SK из K проходов, как в тесте (K — для равной цены): первые K проходов пилота и доля по всем сочетаниям K из k;
+  пара C − SK(K) и мощность по ней (DESIGN.md §6, этап 1c);
 - единогласие K проходов, контроль счёта A, сбои, отказы, обрывы, длина ответов;
 - ранжирование ролей для B1 (по ID: доля решённых в раунде 1, затем доля верных точек, затем порядок ролей).
 Правда — только из задач (поле secret). Из ответов ничего не исполняется: формулы считает интерпретатор cvo.py.
@@ -18,6 +24,7 @@ import json
 import os
 import sys
 from collections import Counter
+from itertools import combinations
 from math import comb
 
 import numpy as np
@@ -29,6 +36,8 @@ ARMS = ('S1', 'S4', 'SK', 'SK_vec', 'SK_gr', 'SK_grf', 'R', 'R_vec', 'R2', 'C_sy
 PAIRS = (('C', 'SK'), ('C', 'S4'), ('C', 'S1'), ('C', 'R'), ('R2', 'R'), ('C', 'R2'), ('SK', 'S4'), ('S4', 'S1'), ('C', 'SK_vec'))
 ALPHAS = (0.05, 0.01)
 N_GRID = (20, 40, 60, 80, 100, 120, 150, 200)
+MAX_SUBSETS = 5000                     # больше сочетаний K из k — доля по сочетаниям не считается (C(12, 6) = 924)
+CONFIG_KEYS = ('model', 'arms', 'k', 'rounds', 'max_tokens', 'effort', 'stub')
 
 
 def mean(v):
@@ -249,6 +258,49 @@ def discord(rows, a, b):
     return z
 
 
+def sk_at_k(items_by, answers, rows, K):
+    """SK, как в тесте: поточечное большинство K проходов (cvo.agg_point; ничья решается суммой уверенностей и значением,
+    от порядка проходов не зависит). По каждой задаче: first — решают ли первые K проходов пилота; p — доля сочетаний
+    K из k проходов, где SK решает (полный перебор; если сочетаний больше MAX_SUBSETS — None); C — решил ли совет (из rows)."""
+    c_by = {r['id']: r['arms']['C']['solved'] for r in rows if 'C' in r['arms']}
+    out = []
+    if not K:
+        return out
+    for res in answers:
+        if 'SK' not in res or not res['SK']:
+            continue
+        it = items_by[res['id']]
+        n = len(it['public']['queries'])
+        ds = [cvo.valid_values(r, n) for r in res['SK']]
+        k = len(ds)
+        kk = min(K, k)
+        first = cvo.judge(it, cvo.agg_point(ds[:kk], n))['solved']
+        p = None
+        if comb(k, kk) <= MAX_SUBSETS:
+            p = mean([cvo.judge(it, cvo.agg_point([ds[i] for i in sub], n))['solved'] for sub in combinations(range(k), kk)])
+        out.append(dict(id=res['id'], T=it['T'], k=k, K=kk, first=first, p=p, C=c_by.get(res['id'])))
+    return out
+
+
+def discord_k(sk_rows):
+    """Пара C − SK(K). По первым K проходам — счёт четырёх исходов; по сочетаниям — ожидаемые доли «только C» = C·(1 − p)
+    и «только SK» = (1 − C)·p, их сумма — ожидаемая доля несовпавших пар; ожидаемая доля решённых SK(K) — среднее p."""
+    rs = [r for r in sk_rows if r['C'] is not None]
+    z = dict(both=0, only_a=0, only_b=0, none=0)
+    for r in rs:
+        z[{(1, 1): 'both', (1, 0): 'only_a', (0, 1): 'only_b', (0, 0): 'none'}[(r['C'], r['first'])]] += 1
+    n = len(rs)
+    z.update(n=n, discord=(z['only_a'] + z['only_b']) / n if n else None, SK_first_solved=mean([r['first'] for r in rs]),
+             C_solved=mean([r['C'] for r in rs]))
+    ps = [r for r in rs if r['p'] is not None]
+    if ps:
+        z['exp_only_a'] = mean([r['C'] * (1 - r['p']) for r in ps])
+        z['exp_only_b'] = mean([(1 - r['C']) * r['p'] for r in ps])
+        z['exp_discord'] = z['exp_only_a'] + z['exp_only_b']
+        z['exp_SK_solved'] = mean([r['p'] for r in ps])
+    return z
+
+
 def sign_p(plus, minus):
     """Точный двусторонний знаковый тест — как в cvo.paired_m4."""
     m = plus + minus
@@ -318,7 +370,7 @@ def report(items, ans, sesoi=0.10, budget_left=None):
     pl = pass_level(items_by, answers)
     cost, kinds = cost_and_calls(answers)
     rep = dict(meta={k: ans.get(k) for k in ('model', 'commit', 'error', 'versions', 'seconds', 'cap_usd', 'arms', 'k', 'rounds',
-                                             'stub', 'spent_usd', 'calls', 'tokens')},
+                                             'stub', 'spent_usd', 'calls', 'tokens', 'max_tokens', 'timeout_s', 'effort', 'templates')},
                n_items=len(answers), discarded=ans.get('discarded', []),
                solved_by_template=by_template(rows), pass_level=pl, council=council_dynamics(items_by, answers),
                cost=cost, calls_by_kind=kinds, pairs={f'{a}-{b}': discord(rows, a, b) for a, b in PAIRS})
@@ -336,6 +388,20 @@ def report(items, ans, sesoi=0.10, budget_left=None):
                                 for t in ts}
     rep['power_C_SK_by_template'] = {t: power_table(v['C-SK']['discord'], sesoi, rep.get('n_max_by_budget'))
                                      for t, v in rep['pairs_by_template'].items() if v['C-SK']['n']}
+    skk = sk_at_k(items_by, answers, rows, cost.get('K_eq'))
+    if skk:
+        pair = discord_k(skk)
+        rep['SK_K'] = dict(K=cost.get('K_eq'), items=skk, pair=pair,
+                           pair_by_template={t: discord_k([r for r in skk if r['T'] == t]) for t in ts})
+        # Мощность — по ожидаемой доле несовпавших пар C − SK(K) (сочетания); если её нет — по первым K проходам.
+        dd = pair.get('exp_discord', pair['discord'])
+        if dd is not None:
+            rep['power_C_SKK'] = power_table(dd, sesoi, rep.get('n_max_by_budget'))
+        rep['power_C_SKK_by_template'] = {}
+        for t, v in rep['SK_K']['pair_by_template'].items():
+            d = v.get('exp_discord', v['discord'])
+            if d is not None:
+                rep['power_C_SKK_by_template'][t] = power_table(d, sesoi, rep.get('n_max_by_budget'))
     rep['truncation_by_template'] = truncation_by_template(items_by, answers)
     rep['sesoi'] = sesoi
     rep['budget_left_usd'] = budget_left
@@ -404,19 +470,77 @@ def render(rep):
     for t, p in rep.get('power_C_SK_by_template', {}).items():
         L.append(f"  {t} (несовпавших {f3(p['discord_used'])}): α 0.05: N для 0,8 — {p['n_for_0.8_alpha_0.05']}" +
                  (f"; мощность при N = {rep['n_max_by_budget']}: {p['power_at_n_max_alpha_0.05']:.2f}" if rep.get('n_max_by_budget') else ''))
+    sk = rep.get('SK_K')
+    if sk:
+        p = sk['pair']
+        L.append(f"\nSK из K = {sk['K']} проходов, как в тесте: решено — первые K {f3(p['SK_first_solved'])}, по сочетаниям K из k "
+                 f"{f3(p.get('exp_SK_solved'))}; C {f3(p['C_solved'])}")
+        L.append(f"  C − SK(K), первые K: {p['both']} / {p['only_a']} / {p['only_b']} / {p['none']}, несовпавших {f3(p['discord'])}; "
+                 f"по сочетаниям: только C {f3(p.get('exp_only_a'))}, только SK {f3(p.get('exp_only_b'))}, несовпавших {f3(p.get('exp_discord'))}")
+        for t, v in sk['pair_by_template'].items():
+            L.append(f"  {t}: SK(K) по сочетаниям {f3(v.get('exp_SK_solved'))}, C {f3(v['C_solved'])}, несовпавших {f3(v.get('exp_discord'))}")
+    if rep.get('power_C_SKK'):
+        p = rep['power_C_SKK']
+        L.append(f"Мощность C − SK(K) при SESOI {rep['sesoi']} (несовпавших {f3(p['discord_used'])}): " +
+                 '; '.join(f"α {al}: N для 0,8 — {p[f'n_for_0.8_alpha_{al}']}" for al in ALPHAS) +
+                 (f"; при N = {rep['n_max_by_budget']}: α 0.05 — {p['power_at_n_max_alpha_0.05']:.2f}, "
+                  f"α 0.01 — {p['power_at_n_max_alpha_0.01']:.2f}" if rep.get('n_max_by_budget') else ''))
+    for t, p in rep.get('power_C_SKK_by_template', {}).items():
+        L.append(f"  {t} (несовпавших {f3(p['discord_used'])}): α 0.05: N для 0,8 — {p['n_for_0.8_alpha_0.05']}" +
+                 (f"; мощность при N = {rep['n_max_by_budget']}: {p['power_at_n_max_alpha_0.05']:.2f}" if rep.get('n_max_by_budget') else ''))
     return '\n'.join(L)
+
+
+def merge_answers(parts):
+    """Файлы ответов одной настройки (CONFIG_KEYS) — в один. Разная настройка или повтор задачи — отказ (ValueError).
+    Траты, вызовы, токены, время и пределы суммируются; ошибки и коммиты — через «; » и «, »."""
+    base = parts[0]
+    for p in parts[1:]:
+        diff = [k for k in CONFIG_KEYS if p.get(k) != base.get(k)]
+        if diff:
+            raise ValueError(f'файлы ответов разной настройки: {diff}')
+    ids = [r['id'] for p in parts for r in p['answers']]
+    if len(ids) != len(set(ids)):
+        raise ValueError('задача повторяется в файлах ответов')
+    if len(parts) == 1:
+        return base
+    out = {k: base.get(k) for k in CONFIG_KEYS}
+    out.update(answers=[r for p in parts for r in p['answers']], discarded=[r for p in parts for r in p.get('discarded', [])],
+               spent_usd=sum(float(p.get('spent_usd', 0.0)) for p in parts), calls=sum(int(p.get('calls', 0)) for p in parts),
+               cap_usd=sum(float(p.get('cap_usd', 0.0)) for p in parts), seconds=sum(float(p.get('seconds', 0.0)) for p in parts),
+               error='; '.join(str(p['error']) for p in parts if p.get('error')) or None,
+               commit=', '.join(str(p.get('commit', '')) for p in parts), versions=base.get('versions'),
+               timeout_s=base.get('timeout_s'),
+               tokens=dict(input=sum(int(p.get('tokens', {}).get('input', 0)) for p in parts),
+                           output=sum(int(p.get('tokens', {}).get('output', 0)) for p in parts)))
+    return out
+
+
+def select_templates(items, ans, templates):
+    """Оставить задачи только этих шаблонов — в задачах и в ответах. Траты и вызовы в meta остаются по всем задачам файлов."""
+    keep = {it['id'] for it in items if it['T'] in templates}
+    return [it for it in items if it['id'] in keep], dict(ans, answers=[r for r in ans['answers'] if r['id'] in keep],
+                                                           templates=sorted(templates))
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--items', required=True)
-    ap.add_argument('--answers', required=True)
+    ap.add_argument('--items', required=True, nargs='+')
+    ap.add_argument('--answers', required=True, nargs='+')
     ap.add_argument('--out', required=True)
+    ap.add_argument('--templates', default=None, help='через запятую, например T6; без флага — все шаблоны')
     ap.add_argument('--sesoi', type=float, default=0.10)
     ap.add_argument('--budget-left-usd', type=float, default=None)
     a = ap.parse_args(argv)
-    items = cvo.load_items(a.items)
-    ans = json.load(open(a.answers, encoding='utf-8'))
+    items = [it for p in a.items for it in cvo.load_items(p)]
+    if len({it['id'] for it in items}) != len(items):
+        raise SystemExit('задача повторяется в файлах задач')
+    try:
+        ans = merge_answers([json.load(open(p, encoding='utf-8')) for p in a.answers])
+    except ValueError as e:
+        raise SystemExit(str(e))
+    if a.templates:
+        items, ans = select_templates(items, ans, set(a.templates.split(',')))
     rep = report(items, ans, sesoi=a.sesoi, budget_left=a.budget_left_usd)
     json.dump(rep, open(a.out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(render(rep))

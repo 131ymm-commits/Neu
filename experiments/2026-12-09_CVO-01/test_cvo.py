@@ -516,6 +516,31 @@ def t_pilot_report():
     rep2 = pr.report(items, dict(model=cvo.MODEL_DEFAULT, answers=answers, spent_usd=b.spent, calls=b.calls, cap_usd=10.0))
     check('разбор: один обрыв SK посчитан в своём шаблоне и в «все»', rep2['truncation_by_template']['T2']['SK'] == [1, 3 * n]
           and rep2['truncation_by_template']['все']['SK'] == [1, 3 * n] and rep2['pairs_by_template']['T2']['C-S1']['only_a'] == n)
+    check('разбор: SK(K) посчитан для всех задач, K ≤ 3 проходов пилота-заглушки', rep.get('SK_K') is not None
+          and len(rep['SK_K']['items']) == n and all(r['K'] == min(rep['cost']['K_eq'], 3) for r in rep['SK_K']['items'])
+          and 'power_C_SKK' in rep, str(rep.get('SK_K', {}).get('pair')))
+    with tempfile.TemporaryDirectory() as td:                       # сквозь командную строку: два файла ответов и отбор шаблонов
+        fi, fa1, fa2, fo = (os.path.join(td, x) for x in ('items.json', 'a1.json', 'a2.json', 'rep.json'))
+        json.dump(dict(items=items, n0=None), open(fi, 'w', encoding='utf-8'))
+        cfg = dict(model=cvo.MODEL_DEFAULT, arms=['S1', 'SK', 'C', 'A'], k=3, rounds=1, max_tokens=32000, effort='low', stub=True)
+        json.dump(dict(cfg, answers=answers[:2], spent_usd=0.1, calls=1, cap_usd=1.0), open(fa1, 'w', encoding='utf-8'))
+        json.dump(dict(cfg, answers=answers[2:], spent_usd=0.2, calls=2, cap_usd=1.0), open(fa2, 'w', encoding='utf-8'))
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()):
+            pr.main(['--items', fi, '--answers', fa1, fa2, '--out', fo, '--templates', 'T2', '--budget-left-usd', '1.0'])
+        r3 = json.load(open(fo, encoding='utf-8'))
+        check('разбор из двух файлов ответов: все задачи, траты сложены, effort и шаблоны в meta', r3['n_items'] == n
+              and abs(r3['meta']['spent_usd'] - 0.3) < 1e-12 and r3['meta']['effort'] == 'low' and r3['meta']['templates'] == ['T2']
+              and r3['solved_by_template']['все']['C'] == 1.0, str(r3['meta'])[:200])
+        json.dump(dict(cfg, effort=None, answers=answers[2:], spent_usd=0.2, calls=2, cap_usd=1.0), open(fa2, 'w', encoding='utf-8'))
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                pr.main(['--items', fi, '--answers', fa1, fa2, '--out', fo])
+            stopped = False
+        except SystemExit:
+            stopped = True
+        check('разбор из двух файлов разной настройки (effort) — остановка', stopped)
 
     def brute(nn, p10, p01, al):
         """Полный перебор 3^nn исходов; p — по правилу «исходы не вероятнее наблюдаемого» (для симметричного бинома совпадает
@@ -537,9 +562,58 @@ def t_pilot_report():
     check('мощность растёт с N', pw[0] < pw[1] < pw[2], str(pw))
 
 
+def t_pilot_report_k():
+    """SK из K проходов (pilot_report.sk_at_k, discord_k) на ручной задаче с известным ответом, сведение файлов ответов и отбор
+    шаблонов. Ожидания посчитаны вручную: 5 верных и 7 одинаково неверных проходов, K = 4, сочетаний C(12, 4) = 495.
+    Ничья 2 : 2 решается суммой уверенностей: верные 0,9 → SK решает при ≥ 2 верных: (495 − 35 − 175) / 495 = 285/495;
+    верные 0,3 → только при ≥ 3 верных: (C(5,3)·7 + C(5,4)) / 495 = 75/495."""
+    import pilot_report as pr
+    it = cvo.make_item('T2', SEEDS[0])
+    truth = list(it['secret']['truth'])
+    good_idx = {0, 4, 5, 6, 7}                                         # первые 4 прохода: 1 верный, 3 неверных
+
+    def res_with(conf_good):
+        sk = [dict(ok=True, label=f'SK:{i}', data=dict(values=truth if i in good_idx else [v + 1 for v in truth],
+                                                         confidence=conf_good if i in good_idx else 0.5, formula=None, note=''))
+              for i in range(12)]
+        return dict(id=it['id'], SK=sk)
+    rows = [dict(id=it['id'], T=it['T'], arms={'C': {'solved': 1}})]
+    for conf_good, want in ((0.9, 285 / 495), (0.3, 75 / 495)):
+        skk = pr.sk_at_k({it['id']: it}, [res_with(conf_good)], rows, 4)
+        check(f'SK(K): K = 4, верные с уверенностью {conf_good} — первые 4 не решают, по сочетаниям {want:.4f}',
+              len(skk) == 1 and skk[0]['first'] == 0 and skk[0]['K'] == 4 and abs(skk[0]['p'] - want) < 1e-12, str(skk))
+        z = pr.discord_k(skk)
+        check(f'C − SK(K) при уверенности {conf_good}: первые K — только C 1; ожидаемо только C = 1 − p, только SK 0',
+              z['only_a'] == 1 and z['discord'] == 1.0 and abs(z['exp_only_a'] - (1 - want)) < 1e-12 and z['exp_only_b'] == 0.0
+              and abs(z['exp_discord'] - (1 - want)) < 1e-12 and abs(z['exp_SK_solved'] - want) < 1e-12, str(z))
+    skk = pr.sk_at_k({it['id']: it}, [res_with(0.9)], rows, 20)
+    check('SK(K): K больше числа проходов — берутся все 12, сочетание одно; неверных 7 против 5 — не решено',
+          skk[0]['K'] == 12 and skk[0]['p'] == 0.0 and skk[0]['first'] == 0, str(skk))
+    check('SK(K): K не задан — пусто', pr.sk_at_k({it['id']: it}, [res_with(0.9)], rows, None) == [])
+    base = dict(model='m', arms=['S1', 'SK'], k=12, rounds=1, max_tokens=32000, effort='low', stub=False, spent_usd=0.5, calls=10,
+                cap_usd=1.2, seconds=5.0, tokens=dict(input=1, output=2), answers=[dict(id='T6-1')])
+    other = dict(base, spent_usd=0.25, calls=4, answers=[dict(id='T6-2')])
+    m = pr.merge_answers([base, other])
+    check('сведение ответов одной настройки: задачи подряд, траты и вызовы сложены', [r['id'] for r in m['answers']] == ['T6-1', 'T6-2']
+          and m['spent_usd'] == 0.75 and m['calls'] == 14 and m['effort'] == 'low' and m['max_tokens'] == 32000, str(m)[:200])
+    for bad, what in ((dict(other, effort=None), 'effort'), (dict(other, max_tokens=16000), 'max_tokens'), (dict(other, k=4), 'k'),
+                      (dict(other, answers=[dict(id='T6-1')]), 'повтор задачи')):
+        try:
+            pr.merge_answers([base, bad])
+            refused = False
+        except ValueError:
+            refused = True
+        check(f'сведение ответов: отказ при разном «{what}»', refused)
+    its = [cvo.make_item('T5', SEEDS[0]), cvo.make_item('T6', SEEDS[0])]
+    ans = dict(base, answers=[dict(id=its[0]['id']), dict(id=its[1]['id'])])
+    it2, an2 = pr.select_templates(its, ans, {'T6'})
+    check('отбор шаблонов: остаются только задачи T6 — в задачах и в ответах', [i['T'] for i in it2] == ['T6']
+          and [r['id'] for r in an2['answers']] == [its[1]['id']] and an2['templates'] == ['T6'] and len(ans['answers']) == 2)
+
+
 def main():
     for t in (t_truth, t_identifiability, t_dsl, t_agg, t_council, t_no_truth_in_prompts, t_budget_and_raw_status, t_score_known,
-              t_api_fail_redo, t_truth_controls, t_anthropic_mock, t_pilot_report):
+              t_api_fail_redo, t_truth_controls, t_anthropic_mock, t_pilot_report, t_pilot_report_k):
         try:
             t()
         except Exception as e:                                       # noqa: BLE001
