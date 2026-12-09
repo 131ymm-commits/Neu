@@ -1,0 +1,7 @@
+начало: 20:18:54
+GITHUB_SHA: fdfbbde1a22950bf989fb1bb9cee362d25061225
+GITHUB_RUN_ID: 48396066855
+python 3.13.18 numpy 2.5.3 anthropic 2.18.0
+sha256 cvo.py: 3adba9bc281dd88c
+sha256 test_cvo.py: 99777f06f5d9ddc5
+конец: 20:57:55
