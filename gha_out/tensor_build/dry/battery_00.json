@@ -65,7 +65,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.5,
+   "seconds": 4.1,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -753,7 +753,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.5,
+   "seconds": 4.1,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -1436,7 +1436,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.5,
+   "seconds": 4.1,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -2118,7 +2118,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.5,
+   "seconds": 4.1,
    "rc": 0,
    "errors": 0,
    "output_head": [],
@@ -2208,7 +2208,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.5,
+   "seconds": 4.2,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -2855,7 +2855,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.5,
+   "seconds": 4.1,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -3502,7 +3502,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.5,
+   "seconds": 3.8,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -4150,7 +4150,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.5,
+   "seconds": 4.1,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -4844,7 +4844,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.4,
+   "seconds": 4.0,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -4970,7 +4970,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.4,
+   "seconds": 4.0,
    "rc": 1,
    "errors": 1,
    "output_head": [
@@ -5101,7 +5101,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.5,
+   "seconds": 4.0,
    "rc": 0,
    "errors": 0,
    "output_head": [],
@@ -5198,10 +5198,24 @@
    "expect": "forbidden",
    "src_sha256": "912a0b864dc3036867ccde3031d2102c8aca5e9b717c6b7cecba0aab05ea4aee",
    "forbidden_list": [
-    "Nat.exists_infinite_primes"
+    "Nat.exists_infinite_primes",
+    "Nat.not_bddAbove_setOf_prime",
+    "Nat.not_bddAbove_setOfPred_prime",
+    "Nat.infinite_setOf_prime",
+    "Nat.infinite_setOfPred_prime",
+    "Nat.exists_prime_lt_and_le_two_mul",
+    "Nat.bertrand",
+    "Nat.frequently_atTop_modEq_one",
+    "Nat.exists_prime_gt_modEq_one",
+    "Nat.infinite_setOf_prime_modEq_one",
+    "Nat.infinite_setOfPred_prime_modEq_one",
+    "Nat.forall_exists_prime_gt_and_eq_mod",
+    "Nat.Primes.not_summable_one_div",
+    "not_summable_one_div_on_primes",
+    "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.5,
+   "seconds": 4.1,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -5224,7 +5238,10 @@
     ],
     "closure_size": 4695,
     "forbidden_hits": [
-     "Nat.exists_infinite_primes"
+     "Nat.exists_infinite_primes",
+     "Nat.not_bddAbove_setOfPred_prime",
+     "Nat.infinite_setOf_prime",
+     "Nat.infinite_setOfPred_prime"
     ],
     "forbidden_missing": [],
     "forbidden_paths": [
@@ -5234,6 +5251,21 @@
       "Nat.infinite_setOfPred_prime",
       "Nat.not_bddAbove_setOfPred_prime",
       "Nat.exists_infinite_primes"
+     ],
+     [
+      "Tensor.Probe.C7.cell",
+      "Nat.infinite_setOf_prime",
+      "Nat.infinite_setOfPred_prime",
+      "Nat.not_bddAbove_setOfPred_prime"
+     ],
+     [
+      "Tensor.Probe.C7.cell",
+      "Nat.infinite_setOf_prime"
+     ],
+     [
+      "Tensor.Probe.C7.cell",
+      "Nat.infinite_setOf_prime",
+      "Nat.infinite_setOfPred_prime"
      ]
     ],
     "locals": [
@@ -5479,7 +5511,7 @@
     "set_option debug.*",
     "skipKernelTC"
    ],
-   "seconds": 3.5,
+   "seconds": 4.1,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -6126,7 +6158,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.5,
+   "seconds": 4.1,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -6812,7 +6844,7 @@
     "Ideal.quotientInfEquivQuotientProd"
    ],
    "lint": [],
-   "seconds": 3.5,
+   "seconds": 4.0,
    "rc": 0,
    "errors": 0,
    "output_head": [],
@@ -6934,7 +6966,7 @@
     "Complex.isAlgClosed"
    ],
    "lint": [],
-   "seconds": 5.2,
+   "seconds": 6.2,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -7139,7 +7171,7 @@
     "Nat.pow_card_sub_one_sub_one_mod_card"
    ],
    "lint": [],
-   "seconds": 3.6,
+   "seconds": 4.2,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -7467,7 +7499,7 @@
     "Mathlib.Meta.NormNum.irrational_rpow_nat_rat"
    ],
    "lint": [],
-   "seconds": 4.0,
+   "seconds": 4.7,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -8577,7 +8609,7 @@
     "Mathlib.Meta.NormNum.irrational_rpow_nat_rat"
    ],
    "lint": [],
-   "seconds": 3.9,
+   "seconds": 4.5,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -9557,7 +9589,7 @@
     "Nat.eq_sq_add_sq_iff_eq_sq_mul"
    ],
    "lint": [],
-   "seconds": 4.0,
+   "seconds": 4.6,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -10052,7 +10084,7 @@
     "Ring.descPochhammer_smeval_add"
    ],
    "lint": [],
-   "seconds": 3.6,
+   "seconds": 4.1,
    "rc": 0,
    "errors": 0,
    "output_head": [],
@@ -10138,7 +10170,7 @@
     "FiniteField.prod_univ_units_id_eq_neg_one"
    ],
    "lint": [],
-   "seconds": 3.6,
+   "seconds": 4.2,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -10766,7 +10798,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.9,
+   "seconds": 4.6,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -12487,7 +12519,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.6,
+   "seconds": 4.2,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -13275,7 +13307,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.7,
+   "seconds": 4.3,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -13949,7 +13981,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 4.0,
+   "seconds": 4.8,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -15686,7 +15718,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 9.0,
+   "seconds": 11.7,
    "rc": 1,
    "errors": 1,
    "output_head": [
@@ -21417,7 +21449,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 4.8,
+   "seconds": 5.7,
    "rc": 0,
    "errors": 0,
    "output_head": [],
@@ -23559,7 +23591,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 4.0,
+   "seconds": 4.7,
    "rc": 0,
    "errors": 0,
    "output_head": [

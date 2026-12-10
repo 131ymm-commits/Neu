@@ -1,8 +1,10 @@
-     forbidden  ожидалось      forbidden  OK      5.3 с  complex  dry/A1_stub.lean
-     forbidden  ожидалось      forbidden  OK      3.4 с    dry/C1_stub.lean
-     forbidden  ожидалось      forbidden  OK      3.6 с  fields,nt  dry/F1_stub.lean
-     forbidden  ожидалось      forbidden  OK      3.7 с  analysis,nt  dry/S1_stub.lean
-     forbidden  ожидалось      forbidden  OK      4.0 с  nt  dry/T1_stub.lean
-     forbidden  ожидалось      forbidden  OK      3.6 с  comb  dry/V1_stub.lean
-     forbidden  ожидалось      forbidden  OK      3.9 с  nt  dry/W1_stub.lean
-{"cells": 7, "ok": 7, "verdicts": {"dry/A1_stub.lean": "forbidden", "dry/C1_stub.lean": "forbidden", "dry/F1_stub.lean": "forbidden", "dry/S1_stub.lean": "forbidden", "dry/T1_stub.lean": "forbidden", "dry/V1_stub.lean": "forbidden", "dry/W1_stub.lean": "forbidden"}}
+     forbidden  ожидалось      forbidden  OK      6.3 с  complex  dry/A1_stub.lean
+        accept  ожидалось         accept  OK      4.1 с  nt,topology  dry/A3_C9.lean
+     forbidden  ожидалось      forbidden  OK      3.8 с    dry/C1_stub.lean
+     forbidden  ожидалось      forbidden  OK      4.2 с  fields,nt  dry/F1_stub.lean
+        accept  ожидалось         accept  OK      4.6 с  fields,groups,nt  dry/F4_mersenne.lean
+     forbidden  ожидалось      forbidden  OK      4.6 с  analysis,nt  dry/S1_stub.lean
+     forbidden  ожидалось      forbidden  OK      4.7 с  nt  dry/T1_stub.lean
+     forbidden  ожидалось      forbidden  OK      4.2 с  comb  dry/V1_stub.lean
+     forbidden  ожидалось      forbidden  OK      4.3 с  nt  dry/W1_stub.lean
+{"cells": 9, "ok": 9, "verdicts": {"dry/A1_stub.lean": "forbidden", "dry/A3_C9.lean": "accept", "dry/C1_stub.lean": "forbidden", "dry/F1_stub.lean": "forbidden", "dry/F4_mersenne.lean": "accept", "dry/S1_stub.lean": "forbidden", "dry/T1_stub.lean": "forbidden", "dry/V1_stub.lean": "forbidden", "dry/W1_stub.lean": "forbidden"}}
