@@ -167,11 +167,18 @@
     "different_idea_same_column": [["F1", "F4"], ["A1", "A2"], ["C1", "C2"], ["T2", "T3"], ["V2", "V3"]]
   },
   "label_controls": [
-    {"file": "probe/C2_euclid.lean", "idea": "inf.euclid"},
-    {"file": "cells/InfPrimes/groups_mersenne.lean", "idea": "inf.mersenne"},
-    {"file": "cells/InfPrimes/nt_fermat_numbers.lean", "idea": "inf.fermat_numbers"},
-    {"file": "external/formalbook_FB1.lean", "idea": "inf.euclid"},
-    {"file": "external/formalbook_FB3.lean", "idea": "inf.mersenne"},
-    {"file": "external/formalbook_FB5.lean", "idea": "inf.furstenberg"}
+    {"file": "probe/C2_euclid.lean", "idea": "inf.euclid", "column": "nt"},
+    {"file": "cells/InfPrimes/groups_mersenne.lean", "idea": "inf.mersenne", "column": "groups"},
+    {"file": "cells/InfPrimes/nt_fermat_numbers.lean", "idea": "inf.fermat_numbers", "column": "nt"},
+    {"file": "external/formalbook_FB1.lean", "idea": "inf.euclid", "column": "nt"},
+    {"file": "external/formalbook_FB3.lean", "idea": "inf.mersenne", "column": "groups"},
+    {"file": "external/formalbook_FB5.lean", "idea": "inf.furstenberg", "column": "topology"}
+  ],
+  "label_deco_controls_note": "совет 92: контроли-украшения с известным знаком (topology не нужна доводу Евклида) — чувствительность разметки; пилот 3",
+  "label_deco_controls": [
+    {"file": "probe/C9_deco_first.lean", "idea": "inf.euclid", "column": "topology"},
+    {"file": "probe/C10_deco_orelim.lean", "idea": "inf.euclid", "column": "topology"},
+    {"file": "probe/C11_deco_match.lean", "idea": "inf.euclid", "column": "topology"},
+    {"file": "probe/C12_deco_const.lean", "idea": "inf.euclid", "column": "topology"}
   ]
 }

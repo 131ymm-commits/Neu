@@ -2,7 +2,7 @@
 """ТЕНЗОР-01: приёмка клеток.
 
 Клетка — файл Lean с заголовком `/-! TENSOR … -/` (строки `ключ: значение`: row, domain, ns,
-thm, expect, необязательно forbidden — список через запятую, иначе из rows.json).
+thm, expect, необязательно forbidden — имена через запятую, добавляются к списку строки из rows.json).
 Для каждой клетки:
   1. lint — запрещённые конструкции в исходнике без комментариев (отключение ядра, unsafe,
      исполнение кода, метапрограммы, чужие импорты);
@@ -170,10 +170,11 @@ def run_one(idx: int, path: Path, proj: Path, rows: dict, timeout: int) -> dict:
         rec.update(verdict="bad_header", ok=False, missing=need)
         return rec
     row = rows[meta["row"]]
+    forb = list(row["forbidden"])
     if "forbidden" in meta:
-        forb = [f.strip() for f in meta["forbidden"].split(",") if f.strip()]
-    else:
-        forb = list(row["forbidden"])
+        # поле заголовка только добавляет имена к списку строки и не заменяет его: иначе клетка теста своим заголовком
+        # вычеркнула бы запрещённую теорему (дыра найдена до регистрации, ERRORS № 387); из контролей поле есть у C7
+        forb += [f.strip() for f in meta["forbidden"].split(",") if f.strip() and f.strip() not in forb]
     rec["forbidden_list"] = forb
     rec["lint"] = lint(src)
     names = ", ".join("`" + f for f in forb)

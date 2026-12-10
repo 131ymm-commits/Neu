@@ -88,6 +88,10 @@ if [ "$ROUND" = 0 ]; then
     row=${pair%%:*}; pid=${pair##*:}
     sed "s/^row: $row\$/row: $row\nplan: $pid/" "probe/R_${row}_reference.lean" > "dry/${pid}_stub.lean"
   done
+  # совет 92: две настоящие принятые клетки пилотной строки под номерами плана — путь мер S при n > 0 в сухом прогоне
+  # итога: C9 (украшение topology) как A3, groups_mersenne как F4 (столбцы плана совпадают с их заголовками)
+  sed "s/^row: InfPrimes\$/row: InfPrimes\nplan: A3/" probe/C9_deco_first.lean > dry/A3_C9.lean
+  sed "s/^row: InfPrimes\$/row: InfPrimes\nplan: F4/" cells/InfPrimes/groups_mersenne.lean > dry/F4_mersenne.lean
   # извлечение T3 проверяется, но клетка не компилируется: её вердикт до регистрации не смотрим
   python3 "$EXP/archive_cells.py" "$W/.lake/packages/mathlib/Archive/ZagierTwoSquares.lean" /tmp/T3_dry.lean "$MLC" && grep -c "" /tmp/T3_dry.lean
   TEST=$(ls dry/*.lean)
