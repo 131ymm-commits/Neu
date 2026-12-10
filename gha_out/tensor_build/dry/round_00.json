@@ -31,7 +31,7 @@
     "Complex.isAlgClosed"
    ],
    "lint": [],
-   "seconds": 5.8,
+   "seconds": 5.3,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -225,7 +225,7 @@
     "Ideal.quotientInfEquivQuotientProd"
    ],
    "lint": [],
-   "seconds": 3.5,
+   "seconds": 3.4,
    "rc": 0,
    "errors": 0,
    "output_head": [],
@@ -371,7 +371,7 @@
     "Nat.pow_card_sub_one_sub_one_mod_card"
    ],
    "lint": [],
-   "seconds": 3.7,
+   "seconds": 3.6,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -700,7 +700,7 @@
     "Mathlib.Meta.NormNum.irrational_rpow_nat_rat"
    ],
    "lint": [],
-   "seconds": 4.0,
+   "seconds": 3.7,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -1681,7 +1681,7 @@
     "Nat.eq_sq_add_sq_iff_eq_sq_mul"
    ],
    "lint": [],
-   "seconds": 4.1,
+   "seconds": 4.0,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -2264,7 +2264,7 @@
     "FiniteField.prod_univ_units_id_eq_neg_one"
    ],
    "lint": [],
-   "seconds": 3.7,
+   "seconds": 3.9,
    "rc": 0,
    "errors": 0,
    "output_head": [

@@ -1,9 +1,9 @@
-✔ [18248/18258] Built Tensor.ModuleOf (757ms)
-⚠ [18252/18258] Built Tensor.Rows (3.6s)
+✔ [18250/18258] Built Tensor.ModuleOf (799ms)
+⚠ [18252/18258] Built Tensor.Rows (3.7s)
 warning: Tensor/Rows.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 ⚠ [18253/18258] Ran Tensor.Rows:irArts
 warning: Tensor/Rows.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [18254/18258] Built Tensor.Check (3.9s)
+⚠ [18254/18258] Built Tensor.Check (3.0s)
 warning: Tensor/Check.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 ⚠ [18255/18258] Ran Tensor.Check:irArts
 warning: Tensor/Check.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
