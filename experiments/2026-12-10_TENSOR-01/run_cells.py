@@ -45,6 +45,15 @@ DOMAIN_RULES = {
     "Mathlib.Data.Nat.GCD": "nt",
     "Mathlib.Data.Int.GCD": "nt",
     "Mathlib.Combinatorics": "comb",
+    "Mathlib.Data.Nat.Choose": "comb",  # до PREREG: биномиальные коэффициенты
+    "Mathlib.Data.Nat.ModEq": "nt",
+    "Mathlib.Data.Nat.Totient": "nt",
+    "Mathlib.Data.Nat.Squarefree": "nt",
+    "Mathlib.Data.Nat.Digits": "nt",
+    "Mathlib.Data.Matrix": "linalg",
+    "Mathlib.Algebra.CharP": "rings",  # до PREREG: характеристика, Фробениус (add_pow_char)
+    "Mathlib.SetTheory.Cardinal.Finite": "comb",  # проба: Nat.card давал settheory у Мерсенна
+    "Mathlib.Order.Interval": "infra",  # проба: леммы об отрезках ℕ давали order у Фюрстенберга
     "Mathlib.Data.Fintype": "comb",
     "Mathlib.Data.Finset": "comb",
     "Mathlib.CategoryTheory": "category",

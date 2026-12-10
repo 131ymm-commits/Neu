@@ -20,6 +20,135 @@
       "not_summable_one_div_on_primes",
       "Nat.Primes.summable_rpow"
     ],
-    "forbidden_note": "сама теорема и её переименования; прямые усиления: Бертран, простые ≡ 1 (mod k), Дирихле, расходимость ряда обратных простых. Имена сверены api_check попытки 1 (mathlib v4.36.0)."
+    "forbidden_note": "сама теорема и её переименования; прямые усиления: Бертран, простые ≡ 1 (mod k), Дирихле, расходимость ряда обратных простых. Имена сверены api_check попытки 1 (mathlib v4.36.0).",
+    "role": "пилотная строка (проба)"
+  },
+  "Sqrt2": {
+    "def": "Tensor.Rows.Sqrt2",
+    "home": "nt",
+    "statement": "∀ a b : ℕ, a ^ 2 = 2 * b ^ 2 → b = 0",
+    "forbidden": [
+      "irrational_sqrt_two",
+      "Nat.Prime.irrational_sqrt",
+      "irrational_sqrt_natCast_iff",
+      "irrational_sqrt_intCast_iff",
+      "irrational_sqrt_intCast_iff_of_nonneg",
+      "irrational_sqrt_ratCast_iff",
+      "irrational_sqrt_ratCast_iff_of_nonneg",
+      "irrational_sqrt_of_multiplicity_odd",
+      "irrational_nrt_of_notint_nrt",
+      "irrational_nrt_of_n_not_dvd_multiplicity",
+      "Rat.isSquare_natCast_iff",
+      "Rat.isSquare_intCast_iff",
+      "Rat.isSquare_ofNat_iff"
+    ],
+    "forbidden_note": "сама теорема (иррациональность √2 в ℝ) и обобщения: корни из простых и неквадратов, корни n-й степени; «2 — не квадрат в ℚ». сверено по исходнику mathlib v4.36.0 (коммит fc4f59e5), 10.12.2026; существование имён проверяет forbidden_missing на раннере",
+    "role": "тестовая строка блока 1"
+  },
+  "FermatLittle": {
+    "def": "Tensor.Rows.FermatLittle",
+    "home": "fields",
+    "statement": "∀ p a : ℕ, Nat.Prime p → a ^ p ≡ a [MOD p]",
+    "forbidden": [
+      "ZMod.pow_card",
+      "ZMod.pow_card_pow",
+      "ZMod.pow_card_sub_one_eq_one",
+      "ZMod.pow_card_sub_one",
+      "ZMod.units_pow_card_sub_one_eq_one",
+      "ZMod.orderOf_units_dvd_card_sub_one",
+      "ZMod.orderOf_dvd_card_sub_one",
+      "ZMod.frobenius_zmod",
+      "ZMod.expand_card",
+      "ZMod.pow_totient",
+      "Nat.ModEq.pow_totient",
+      "FiniteField.pow_card",
+      "FiniteField.pow_card_pow",
+      "FiniteField.pow_card_sub_one_eq_one",
+      "FiniteField.forall_pow_eq_one_iff",
+      "FiniteField.roots_X_pow_card_sub_X",
+      "FiniteField.frobenius_pow",
+      "FiniteField.Polynomial.expand_card",
+      "Int.ModEq.pow_card_sub_one_eq_one",
+      "Int.prime_dvd_pow_sub_one",
+      "Int.ModEq.pow_prime_eq_self",
+      "Int.prime_dvd_pow_self_sub",
+      "Int.ModEq.pow_eq_pow",
+      "Nat.ModEq.pow_card_sub_one_eq_one",
+      "Nat.pow_card_sub_one_sub_one_mod_card"
+    ],
+    "forbidden_note": "сама теорема в ZMod, ℤ и ℕ и её равносильные формы (порядок единицы делит p − 1, Фробениус тождественен); усиления: Эйлер (φ), xᵠ = x в любом конечном поле. сверено по исходнику mathlib v4.36.0 (коммит fc4f59e5), 10.12.2026; существование имён проверяет forbidden_missing на раннере",
+    "role": "тестовая строка блока 1"
+  },
+  "Wilson": {
+    "def": "Tensor.Rows.Wilson",
+    "home": "fields",
+    "statement": "∀ p : ℕ, Nat.Prime p → p ∣ (p - 1).factorial + 1",
+    "forbidden": [
+      "ZMod.wilsons_lemma",
+      "ZMod.prod_Ico_one_prime",
+      "Nat.prime_iff_fac_equiv_neg_one",
+      "FiniteField.prod_univ_units_id_eq_neg_one"
+    ],
+    "forbidden_note": "сама теорема и её форма через произведение; усиление: произведение всех единиц конечного поля равно −1. сверено по исходнику mathlib v4.36.0 (коммит fc4f59e5), 10.12.2026; существование имён проверяет forbidden_missing на раннере",
+    "role": "тестовая строка блока 1"
+  },
+  "TwoSquares": {
+    "def": "Tensor.Rows.TwoSquares",
+    "home": "rings",
+    "statement": "∀ p : ℕ, Nat.Prime p → p % 4 = 1 → ∃ a b : ℕ, a ^ 2 + b ^ 2 = p",
+    "forbidden": [
+      "Nat.Prime.sq_add_sq",
+      "GaussianInt.sq_add_sq_of_nat_prime_of_not_irreducible",
+      "Nat.eq_sq_add_sq_of_isSquare_mod_neg_one",
+      "Nat.eq_sq_add_sq_iff",
+      "Nat.eq_sq_add_sq_iff_eq_sq_mul"
+    ],
+    "forbidden_note": "сама теорема и шаг доказательства mathlib через гауссовы целые; усиления: «−1 — квадрат по модулю n ⇒ n — сумма двух квадратов», полный критерий. сверено по исходнику mathlib v4.36.0 (коммит fc4f59e5), 10.12.2026; существование имён проверяет forbidden_missing на раннере",
+    "role": "тестовая строка блока 1"
+  },
+  "CRT": {
+    "def": "Tensor.Rows.CRT",
+    "home": "nt",
+    "statement": "∀ m n a b : ℕ, Nat.Coprime m n → ∃ x, x ≡ a [MOD m] ∧ x ≡ b [MOD n]",
+    "forbidden": [
+      "Nat.chineseRemainder",
+      "Nat.chineseRemainder'",
+      "Nat.chineseRemainder_lt_mul",
+      "Nat.chineseRemainder'_lt_lcm",
+      "Nat.chineseRemainder_modEq_unique",
+      "Nat.chineseRemainderOfList",
+      "Nat.chineseRemainderOfMultiset",
+      "Nat.chineseRemainderOfFinset",
+      "ZMod.chineseRemainder",
+      "ZMod.prodEquivPi",
+      "Ideal.quotientInfToPiQuotient_surj",
+      "Ideal.quotientInfRingEquivPiQuotient",
+      "Ideal.quotientInfEquivQuotientProd"
+    ],
+    "forbidden_note": "сама теорема в ℕ (две и много компонент) и её формы: кольцевой изоморфизм ZMod, китайская теорема для идеалов (обобщение). сверено по исходнику mathlib v4.36.0 (коммит fc4f59e5), 10.12.2026; существование имён проверяет forbidden_missing на раннере",
+    "role": "тестовая строка блока 1"
+  },
+  "FTA": {
+    "def": "Tensor.Rows.FTA",
+    "home": "complex",
+    "statement": "∀ f : Polynomial ℂ, 0 < f.degree → ∃ z : ℂ, f.IsRoot z",
+    "forbidden": [
+      "Complex.exists_root",
+      "Complex.isAlgClosed"
+    ],
+    "forbidden_note": "сама теорема и экземпляр алгебраической замкнутости ℂ; всё, что на них стоит (собственные значения над ℂ и т. п.), ловит полное замыкание. сверено по исходнику mathlib v4.36.0 (коммит fc4f59e5), 10.12.2026; существование имён проверяет forbidden_missing на раннере",
+    "role": "тестовая строка блока 1"
+  },
+  "Vandermonde": {
+    "def": "Tensor.Rows.Vandermonde",
+    "home": "rings",
+    "statement": "∀ m n k : ℕ, (m + n).choose k = ∑ ij ∈ antidiagonal k, m.choose ij.1 * n.choose ij.2",
+    "forbidden": [
+      "Nat.add_choose_eq",
+      "Ring.add_choose_eq",
+      "Ring.descPochhammer_smeval_add"
+    ],
+    "forbidden_note": "сама теорема; усиление — Чу–Вандермонд для биномиальных колец и его форма для убывающих факториалов. сверено по исходнику mathlib v4.36.0 (коммит fc4f59e5), 10.12.2026; существование имён проверяет forbidden_missing на раннере",
+    "role": "тестовая строка блока 1"
   }
 }

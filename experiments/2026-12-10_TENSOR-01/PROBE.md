@@ -284,3 +284,32 @@ accept (0,75) — да; приёмщик соберётся (0,75) — нет, �
 5. **Цена:** прогон 17 клеток — 2,5–3,5 мин на раннере, из них кеш mathlib ~80 с; клетка — около 3 с.
 
 Две пилотные клетки (`cells/InfPrimes/`) и три внешние — материал пилота; войдут ли они в тензор, решит PREREG.
+
+## Пилот строк блока 1 (до PREREG; слово автора 10.12.2026 «Да , делай согласно рекомендации»)
+
+### Попытка 6 — что меняется и что ожидаю (записано до прогона)
+
+1. `Tensor/Rows.lean`: семь новых строк — `Sqrt2` (a² = 2b² ⇒ b = 0 в ℕ), `FermatLittle` (aᵖ ≡ a mod p),
+   `Wilson` (p ∣ (p − 1)! + 1), `TwoSquares` (p ≡ 1 mod 4 ⇒ p = a² + b²), `CRT` (существование для двух взаимно
+   простых модулей), `FTA` (корень непостоянного многочлена над ℂ), `Vandermonde`. `InfPrimes` — пилотная строка.
+2. `rows.json`: списки запрещённого — 80 имён на 8 строк, собраны по исходнику mathlib fc4f59e5 (сама теорема,
+   её формы в ZMod / ℤ / ℕ, прямые усиления). Существование каждого имени проверяет `forbidden_missing`.
+3. По контролю на строку (`probe/R_*_reference.lean`): вывод формулировки строки из теоремы mathlib. Это
+   положительный контроль правды (формулировка верна и следует из теоремы mathlib) и контроль приёмщика
+   (опора на теорему поймана).
+4. Таблица модулей (`DOMAIN_RULES`) уточнена до PREREG: `Data.Nat.Choose` → comb, `Data.Nat.ModEq`,
+   `Totient`, `Squarefree`, `Digits` → nt, `Data.Matrix` → linalg, `Algebra.CharP` → rings (Фробениус),
+   `SetTheory.Cardinal.Finite` → comb и `Order.Interval` → основа (шум, найденный пробой: settheory у Мерсенна,
+   order у Фюрстенберга).
+
+| что | ожидается | вероятность |
+|---|---|---|
+| 17 файлов попытки 5 | те же вердикты | 0,95 каждый |
+| R_Sqrt2_reference | forbidden | 0,60 (мост ℕ → ℝ писал без Lean) |
+| R_FermatLittle_reference | forbidden | 0,80 |
+| R_Wilson_reference | forbidden | 0,75 |
+| R_TwoSquares_reference | forbidden | 0,90 |
+| R_CRT_reference | forbidden | 0,90 |
+| R_FTA_reference | forbidden | 0,95 |
+| R_Vandermonde_reference | forbidden | 0,95 |
+| `forbidden_missing` пуст во всех семи строках | да | 0,50 |
