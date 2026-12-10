@@ -4,7 +4,8 @@
 # собирает приёмщик клеток (четыре варианта ModuleOf — по очереди до первого собравшегося),
 # прогоняет api_check.lean и все клетки: probe/*.lean (контроли с известным вердиктом) и cells/*/*.lean.
 # Процессор раннера, без ключей. Ожидаемые вердикты — experiments/2026-12-10_TENSOR-01/PROBE.md (закоммичен до прогона).
-# Попытка 2: приёмщик берёт доказательства разбором видов ConstantInfo (value? в Lean 4.36 их не отдаёт).
+# Попытка 3: свёртка проекций конструктора, вид каждой опоры, область по опорам-теоремам; контроль C3c;
+# внешние клетки из FormalBook (глава 1, коммит 7df264a, Apache 2.0) — код книги в репозиторий не копируется.
 set -u
 OUT="$(realpath "$1")"
 ROOT="$(pwd)"
@@ -61,8 +62,18 @@ stage "api_check"
 timeout 900 lake env lean api_check.lean > "$OUT/api_check.txt" 2>&1
 echo "api_check rc=$? ошибок: $(grep -c ': error' "$OUT/api_check.txt")"
 
+stage "внешние клетки FormalBook"
+FB_COMMIT=7df264a4d5e57f9036acdf85f7a2702b3ad82a06
+rm -rf /tmp/formalbook
+if git clone -q --depth 1 https://github.com/mo271/FormalBook /tmp/formalbook && git -C /tmp/formalbook fetch -q --depth 1 origin "$FB_COMMIT" && git -C /tmp/formalbook checkout -q FETCH_HEAD; then
+  echo "formalbook=$(git -C /tmp/formalbook rev-parse HEAD)" | tee -a "$OUT/versions.txt"
+  python3 "$EXP/formalbook_cells.py" /tmp/formalbook/FormalBook/Chapter_01.lean "$W/external" "$FB_COMMIT"
+else
+  echo "FormalBook не скачан: внешних клеток нет"
+fi
+
 stage "клетки"
-python3 "$EXP/run_cells.py" --proj "$W" --rows "$W/rows.json" --out "$OUT/results.json" probe/*.lean cells/*/*.lean | tee "$OUT/summary.txt"
+python3 "$EXP/run_cells.py" --proj "$W" --rows "$W/rows.json" --out "$OUT/results.json" probe/*.lean cells/*/*.lean $(ls external/*.lean 2>/dev/null) | tee "$OUT/summary.txt"
 
 stage "конец"
 df -h / | tail -1 >> "$OUT/machine.txt"

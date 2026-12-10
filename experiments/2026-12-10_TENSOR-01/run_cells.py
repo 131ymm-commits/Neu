@@ -10,7 +10,8 @@ thm, expect, необязательно forbidden — список через з
   3. разбор строки TENSOR_JSON и вердикт по порядку:
      lint → timeout → compile → no_report → statement → axioms → forbidden → outside_ns →
      domain_missing → accept.
-Область каждой прямой опоры — по модулю (DOMAIN_RULES, самый длинный префикс).
+Область каждой прямой опоры — по модулю (DOMAIN_RULES, самый длинный префикс);
+область клетки — по прямым опорам-теоремам (AUX_RE — служебные, не в счёт).
 Запуск — только на раннере (gha_par/tensor_probe.sh): в сессии нет Lean.
 """
 import argparse
@@ -48,6 +49,11 @@ DOMAIN_RULES = {
     "Mathlib.CategoryTheory": "category",
     "Mathlib.SetTheory": "settheory",
     "Mathlib.Order": "order",
+    "Mathlib.Order.Defs": "infra",
+    "Mathlib.Order.Basic": "infra",
+    "Mathlib.Order.Nat": "infra",
+    "Mathlib.Order.Lattice": "infra",
+    "Mathlib.Order.Filter": "infra",
     "Mathlib.Geometry": "geometry",
     "Mathlib.Dynamics": "dynamics",
     "Mathlib.Logic": "infra",
@@ -82,6 +88,12 @@ LINT_RULES = [
 ]
 
 HEADER_RE = re.compile(r"/-!\s*TENSOR\s*\n(.*?)-/", re.S)
+
+# Область клетки считается по теоремам среди прямых опор (вид thm): экземпляры, проекции,
+# классы и определения из формулировок теорем вставляет элаборатор (попытка 2 пробы:
+# «порядок» и «комбинаторика» приходили через Preorder.toLT и Fintype.card). Служебные
+# теоремы, порождённые тактиками, не считаются.
+AUX_RE = re.compile(r"\._simp_\d+$|_auxLemma|\._proof_\d+$")
 
 
 def domain_of(module: str) -> str:
@@ -182,16 +194,21 @@ def run_one(idx: int, path: Path, proj: Path, rows: dict, timeout: int) -> dict:
     has_error = any(re.search(r":\d+:\d+: error", ln) for ln in lines)
     rec["errors"] = sum(1 for ln in lines if re.search(r":\d+:\d+: error", ln))
     rec["output_head"] = [ln[:400] for ln in lines if "TENSOR_JSON" not in ln][:150]
-    direct, counts = [], {}
+    direct, counts, counts_thm = [], {}, {}
     if rep and "direct" in rep:
         for d in rep["direct"]:
             dom = domain_of(d["m"])
-            direct.append({"c": d["c"], "m": d["m"], "d": dom})
+            kind = d.get("k", "?")
+            direct.append({"c": d["c"], "m": d["m"], "d": dom, "k": kind})
             counts[dom] = counts.get(dom, 0) + 1
-    detected = sorted(d for d in counts if d not in NOT_A_DOMAIN)
+            if kind == "thm" and not AUX_RE.search(d["c"]):
+                counts_thm[dom] = counts_thm.get(dom, 0) + 1
+    detected_all = sorted(d for d in counts if d not in NOT_A_DOMAIN)
+    detected = sorted(d for d in counts_thm if d not in NOT_A_DOMAIN)
     outside = sorted(d["c"] for d in direct if d["d"] == "this_file")
     rec.update(report={k: v for k, v in (rep or {}).items() if k != "direct"},
-               direct=direct, domain_counts=counts, detected=detected, outside_ns=outside)
+               direct=direct, domain_counts=counts, domain_counts_thm=counts_thm,
+               detected=detected, detected_all=detected_all, outside_ns=outside)
     if rec["lint"]:
         v = "lint"
     elif rc == "timeout":

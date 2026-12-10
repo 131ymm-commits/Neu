@@ -92,3 +92,53 @@ outside_ns → domain_missing → accept.
 **Правки к попытке 2** (до её прогона): доказательства — разбором видов `ConstantInfo`, как в
 `collectAxioms` (`valueOf?`); список запрещённого строки InfPrimes — 15 имён: старые и новые имена теоремы
 и прямые усиления (`rows.json`); тег mathlib закреплён: v4.36.0. Ожидаемые вердикты не меняются.
+
+### Попытка 2 — 10.12.2026, результаты в коммите a1fdeb01
+
+**11 из 11 вердиктов совпали с ожидаемыми.** Весь прогон 155 с, клетка — 3,3–3,8 с.
+
+| файл | вердикт | области (все прямые опоры) | замыкание |
+|---|---|---|---|
+| C1_reference | forbidden: цепочка cell → `Nat.exists_infinite_primes` | nt | 3177 |
+| C2_euclid | accept | nt, order | 3166 |
+| C3_deco_have | domain_missing (топологии нет среди опор — `have` отброшен) | nt, order | 3567 |
+| C3b_deco_and | accept — ложный пропуск, как и ожидалось | nt, order, topology | 3568 |
+| C4_sorry | axioms (`sorryAx`) | — | 174 |
+| C5_error | compile | — | 174 |
+| C6_statement | statement | nt | 1803 |
+| C7_transitive | forbidden: cell → `Nat.infinite_setOf_prime` → `…setOfPred_prime` → `Nat.not_bddAbove_setOfPred_prime` → `Nat.exists_infinite_primes` | nt, order | 4695 |
+| C8_lint | lint | nt, order | 3166 |
+| groups_mersenne | **accept** | comb, fields, groups, nt | 8975 |
+| nt_fermat_numbers | **accept** | comb, nt, order | 5985 |
+
+Наблюдения. (1) Полное замыкание проходит сквозь доказательства mathlib: модульная система Lean 4.36
+доказательств от обычного файла не прячет (C7). (2) Шум областей: «порядок» приходит через экземпляры и
+проекции (`Preorder.toLT`, `LinearOrder.toPartialOrder`) и базовые леммы (`LT.lt.le`), «комбинаторика» у
+Мерсенна — через определение `Fintype.card` в формулировке теоремы Лагранжа. Это то, о чём предупреждает
+arXiv 2604.24797: большую часть рёбер вставляет элаборатор.
+
+**Правки к попытке 3** (до её прогона):
+1. Приёмщик сворачивает проекцию конструктора (`And.right (And.intro a b)` ⇒ `b`, и `Expr.proj`) и
+   сообщает вид каждой прямой опоры (thm, def, inst, proj, class, …).
+2. Область клетки — по прямым опорам-теоремам (без порождённых тактиками `._simp_N`, `_auxLemma`);
+   `Mathlib.Order.Defs`, `Order.Basic`, `Order.Nat`, `Order.Lattice`, `Order.Filter` — основа, не область.
+   Прежний подсчёт по всем опорам пишется рядом (`detected_all`).
+3. Ожидание C3b меняется: **domain_missing** (украшение выброшено свёрткой). Новый контроль
+   **C3c_deco_if** — теорема топологии в мёртвой ветке `if`: ожидается **accept**, это новая граница метода.
+4. Внешние клетки (второй способ проверки разметки областей): пять доказательств главы 1 FormalBook
+   (коммит 7df264a; код книги в репозиторий не копируется, раннер берёт его сам, `formalbook_cells.py`
+   дописывает обёртку до формулировки строки). Область — по книге.
+
+| файл | ожидается | вероятность |
+|---|---|---|
+| C1, C2, C3, C4, C5, C6, C7, C8, обе клетки | как в попытке 2 | 0,9 каждая (при сборке приёмщика) |
+| C3b_deco_and | domain_missing | 0,80 |
+| C3c_deco_if | accept | 0,75 |
+| formalbook_FB1 (Евклид) | accept, область nt | 0,60 |
+| formalbook_FB3 (Мерсенн + Лагранж) | accept, область groups | 0,50 |
+| formalbook_FB4 (Эйлер) | accept, область analysis | 0,40 |
+| formalbook_FB5 (Фюрстенберг) | accept, область topology | 0,55 |
+| formalbook_FB6 (ряд обратных простых, в книге — ссылка на mathlib) | forbidden | 0,45 |
+
+Приёмщик соберётся с новыми функциями (`isInstanceCore`, `isProjectionFn`, `isClass`,
+`getProjectionFnInfo?`): 0,75. Внешние клетки компилируются под mathlib v4.36.0 (книга — v4.35.0-rc3): 0,70.

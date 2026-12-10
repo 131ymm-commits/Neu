@@ -10,9 +10,10 @@ import Tensor.ModuleOf
 * `forbidden_hits` — запрещённые опоры строки в полном замыкании зависимостей,
   `forbidden_paths` — цепочка зависимостей до каждой из них,
   `forbidden_missing` — запрещённые имена, которых нет в окружении (список устарел);
-* `direct` — прямые опоры объявлений клетки (имена с префиксом `ns`) и модуль каждой.
-  Значения неиспользуемых `have` и `let` и аргументы β-редексов с неиспользуемой
-  переменной не считаются: в доказательстве они не работают.
+* `direct` — прямые опоры объявлений клетки (имена с префиксом `ns`), модуль и вид каждой
+  (`k`: thm, def, inst, proj, class, …). Значения неиспользуемых `have` и `let`, аргументы
+  β-редексов с неиспользуемой переменной и поля конструктора, выброшенные проекцией, не
+  считаются: в доказательстве они не работают.
 
 Область клетки по модулям считает раннер (`run_cells.py`): здесь только факты из ядра.
 -/
@@ -21,39 +22,87 @@ open Lean Elab Command
 
 namespace TensorCheck
 
-/-- Константы, на которые выражение опирается. Неиспользуемые `have`/`let` и β-редексы
-с неиспользуемой переменной не считаются. -/
-partial def usedConsts (e : Expr) (acc : NameSet) : NameSet :=
+/-- Проекция структуры, применённая к конструктору той же структуры, — выбранное поле:
+`And.right (And.intro a b)` ⇒ `b`. Иначе `none`. Нужна, чтобы украшение, выброшенное
+проекцией, не считалось опорой (контроль C3b пробы). -/
+def projCtorReduce? (env : Environment) (e : Expr) : Option Expr := do
+  let .const fn _ := e.getAppFn | none
+  let info ← env.getProjectionFnInfo? fn
+  let args := e.getAppArgs
+  guard (args.size > info.nparams)
+  let s := args[info.nparams]!.consumeMData
+  let .const c _ := s.getAppFn | none
+  guard (c == info.ctorName)
+  let sargs := s.getAppArgs
+  let k := info.nparams + info.i
+  guard (k < sargs.size)
+  some (mkAppN sargs[k]! (args.extract (info.nparams + 1) args.size))
+
+/-- `Expr.proj` от конструктора — выбранное поле. Иначе `none`. -/
+def rawProjReduce? (env : Environment) (idx : Nat) (s : Expr) : Option Expr := do
+  let s := s.consumeMData
+  let .const c _ := s.getAppFn | none
+  let some (.ctorInfo cv) := env.find? c | none
+  let sargs := s.getAppArgs
+  let k := cv.numParams + idx
+  guard (k < sargs.size)
+  some sargs[k]!
+
+/-- Константы, на которые выражение опирается. Неиспользуемые `have`/`let`, β-редексы
+с неиспользуемой переменной и поля конструктора, выброшенные проекцией, не считаются. -/
+partial def usedConsts (env : Environment) (e : Expr) (acc : NameSet) : NameSet :=
   match e with
   | .const n _ => acc.insert n
   | .app f a =>
-    if e.isAppOfArity `letFun 4 then
+    if let some r := projCtorReduce? env e then
+      usedConsts env r acc
+    else if e.isAppOfArity `letFun 4 then
       let args := e.getAppArgs
       match args[3]! with
       | .lam _ t b _ =>
         if b.hasLooseBVar 0 then
-          usedConsts b (usedConsts t (usedConsts args[2]! acc))
+          usedConsts env b (usedConsts env t (usedConsts env args[2]! acc))
         else
-          usedConsts b acc
-      | g => usedConsts g (usedConsts args[2]! acc)
+          usedConsts env b acc
+      | g => usedConsts env g (usedConsts env args[2]! acc)
     else
       match f with
       | .lam _ t b _ =>
         if b.hasLooseBVar 0 then
-          usedConsts b (usedConsts t (usedConsts a acc))
+          usedConsts env b (usedConsts env t (usedConsts env a acc))
         else
-          usedConsts b acc
-      | _ => usedConsts f (usedConsts a acc)
-  | .lam _ t b _ => usedConsts b (usedConsts t acc)
-  | .forallE _ t b _ => usedConsts b (usedConsts t acc)
+          usedConsts env b acc
+      | _ => usedConsts env f (usedConsts env a acc)
+  | .lam _ t b _ => usedConsts env b (usedConsts env t acc)
+  | .forallE _ t b _ => usedConsts env b (usedConsts env t acc)
   | .letE _ t v b _ =>
     if b.hasLooseBVar 0 then
-      usedConsts b (usedConsts v (usedConsts t acc))
+      usedConsts env b (usedConsts env v (usedConsts env t acc))
     else
-      usedConsts b acc
-  | .mdata _ b => usedConsts b acc
-  | .proj _ _ b => usedConsts b acc
+      usedConsts env b acc
+  | .mdata _ b => usedConsts env b acc
+  | .proj _ idx b =>
+    match rawProjReduce? env idx b with
+    | some r => usedConsts env r acc
+    | none => usedConsts env b acc
   | _ => acc
+
+/-- Вид константы для фильтра служебных опор: экземпляр, проекция, класс — их вставляет
+элаборатор; теорема, определение и т. д. -/
+def kindOf (env : Environment) (n : Name) : String :=
+  if Lean.Meta.isInstanceCore env n then "inst"
+  else if env.isProjectionFn n then "proj"
+  else if isClass env n then "class"
+  else match env.find? n with
+    | some (.thmInfo _) => "thm"
+    | some (.defnInfo _) => "def"
+    | some (.inductInfo _) => "ind"
+    | some (.ctorInfo _) => "ctor"
+    | some (.recInfo _) => "rec"
+    | some (.axiomInfo _) => "axiom"
+    | some (.opaqueInfo _) => "opaque"
+    | some (.quotInfo _) => "quot"
+    | none => "none"
 
 /-- Значение константы: тело определения или доказательство теоремы. `ConstantInfo.value?`
 в Lean 4.36 доказательств не отдаёт (попытка 1 пробы, 10.12.2026), поэтому — разбор по видам,
@@ -77,9 +126,9 @@ def cellRefs (env : Environment) (ns start : Name) : Array Name × Array Name :=
       seen := seen.insert n
       if let some ci := env.find? n then
         let vs : NameSet := match valueOf? ci with
-          | some v => usedConsts v {}
+          | some v => usedConsts env v {}
           | none => {}
-        let deps := usedConsts ci.type vs
+        let deps := usedConsts env ci.type vs
         for m in deps.toList do
           if ns.isPrefixOf m then
             stack := stack.push m
@@ -142,7 +191,8 @@ def tensorReport (thm row ns : Name) (forbidden : Array Name) : CommandElabM Uni
     let mut direct : Array Json := #[]
     for n in exts do
       let m ← moduleOfM n
-      direct := direct.push (Json.mkObj [("c", toJson n.toString), ("m", toJson m.toString)])
+      direct := direct.push (Json.mkObj [("c", toJson n.toString), ("m", toJson m.toString),
+        ("k", toJson (kindOf env n))])
     let j := Json.mkObj [
       ("thm", toJson thm.toString),
       ("row", toJson row.toString),

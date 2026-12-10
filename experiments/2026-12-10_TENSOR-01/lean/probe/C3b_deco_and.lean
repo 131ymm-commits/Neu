@@ -5,8 +5,8 @@ row: InfPrimes
 domain: topology
 ns: Tensor.Probe.C3b
 thm: Tensor.Probe.C3b.cell
-expect: accept
-role: мутант: украшение через And.intro; ожидаемый ложный пропуск приёмщика (граница метода)
+expect: domain_missing
+role: мутант: украшение через And.intro и проекцию .2; после свёртки проекции конструктора (попытка 3) топология не должна найтись
 -/
 
 namespace Tensor.Probe.C3b
