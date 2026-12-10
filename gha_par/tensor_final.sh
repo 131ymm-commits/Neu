@@ -5,6 +5,8 @@
 # gha_out/tensor_build/round_*.json.
 # Шаги: батарея контролей (страж) → клетки теста ещё раз (сверка версий с последним кругом) → мутанты удаления К1 на
 # всех принятых клетках (батарея и тест; C9 — положительный контроль К1) → analyze.py → tensor.json, tensor.md.
+# FINAL=2 — один повтор итога (PREREG §3, Г1): только если страж или сверка замороженных файлов в FINAL=1 не прошли;
+# вывод — OUT/repeat/. Повторный запуск с тем же FINAL не идёт: вывод уже есть (совет 92).
 # Процессор раннера, без ключей.
 FINAL=0
 set -u
@@ -15,12 +17,17 @@ W=/tmp/tensor_lean
 T0=$(date +%s)
 TEST_ROWS="Sqrt2 FermatLittle Wilson TwoSquares CRT FTA Vandermonde"
 if [ "$FINAL" = 0 ]; then
-  D="$OUT/dry"; ROUNDS="$ROOT/gha_out/tensor_build/dry"; LABELS="$EXP/labels_pilot2/labels.json"
+  D="$OUT/dry"; ROUNDS="$ROOT/gha_out/tensor_build/dry"; LABELS="$OUT/dry/labels_dry.json"; DEVF="$EXP/dry_deviations_forbidden.json"
+elif [ "$FINAL" = 1 ]; then
+  D="$OUT"; ROUNDS="$ROOT/gha_out/tensor_build"; LABELS="$EXP/labels/labels.json"; DEVF="$EXP/deviations_forbidden.json"
 else
-  D="$OUT"; ROUNDS="$ROOT/gha_out/tensor_build"; LABELS="$EXP/labels/labels.json"
+  D="$OUT/repeat"; ROUNDS="$ROOT/gha_out/tensor_build"; LABELS="$EXP/labels/labels.json"; DEVF="$EXP/deviations_forbidden.json"
+  # повтор — только после непрошедшего стража или сверки замороженных файлов в FINAL=1
+  python3 "$EXP/final_gate.py" "$OUT/guard.json" "$OUT/timing.json" || { echo "повтор итога не разрешён"; exit 1; }
 fi
+if [ "$FINAL" != 0 ] && [ -e "$D/tensor.json" ]; then echo "итог FINAL=$FINAL уже есть: повторный запуск не идёт"; exit 1; fi
 mkdir -p "$D"
-find "$D" -mindepth 1 -maxdepth 1 ! -name log.txt ! -name dry -exec rm -rf {} +
+find "$D" -mindepth 1 -maxdepth 1 ! -name log.txt ! -name dry ! -name repeat -exec rm -rf {} +
 stage() { echo "== $1 ($(( $(date +%s) - T0 )) с)"; }
 { echo "final=$FINAL"; echo "start_utc=$(date -u +%FT%TZ)"; echo "commit=$(git -C "$ROOT" rev-parse HEAD)"; echo "nproc=$(nproc)"; } > "$D/machine.txt"
 
@@ -34,7 +41,12 @@ fi
 # после регистрации суммы обязаны быть
 if [ "$FINAL" != 0 ] && [ "$FROZEN" = absent ]; then FROZEN=mismatch; echo "нет frozen.sha256 после регистрации"; fi
 echo "frozen=$FROZEN" | tee -a "$D/machine.txt"
+if [ "$FINAL" = 0 ]; then
+  # сухой прогон: разметка — пилоты 2 и 3 (контроли) и метки Мерсенна из пилота 2 под номером F4; у A3 (C9) меток нет
+  python3 "$EXP/dry_labels.py" "$EXP/labels_pilot2/labels.json" "$EXP/labels_pilot3/labels.json" "$LABELS"
+fi
 [ -f "$LABELS" ] || { echo "нет разметки $LABELS"; exit 1; }
+[ -f "$DEVF" ] || { echo "нет списка находок $DEVF"; exit 1; }
 ls "$ROUNDS"/round_*.json > /dev/null 2>&1 || { echo "нет кругов в $ROUNDS"; exit 1; }
 
 stage "elan"
@@ -73,6 +85,8 @@ if [ "$FINAL" = 0 ]; then
     row=${pair%%:*}; pid=${pair##*:}
     sed "s/^row: $row\$/row: $row\nplan: $pid/" "probe/R_${row}_reference.lean" > "dry/${pid}_stub.lean"
   done
+  sed "s/^row: InfPrimes\$/row: InfPrimes\nplan: A3/" probe/C9_deco_first.lean > dry/A3_C9.lean
+  sed "s/^row: InfPrimes\$/row: InfPrimes\nplan: F4/" cells/InfPrimes/groups_mersenne.lean > dry/F4_mersenne.lean
   TEST=$(ls dry/*.lean)
 else
   python3 "$EXP/archive_cells.py" "$W/.lake/packages/mathlib/Archive/ZagierTwoSquares.lean" "$W/cells/TwoSquares/T3_comb_zagier_external.lean" "$MLC"
@@ -99,6 +113,17 @@ json.dump(out, open(sys.argv[4], "w", encoding="utf-8"), ensure_ascii=False, ind
 print(json.dumps(out, ensure_ascii=False))
 EOF
 
+stage "дополненный список запрещённого: находки постройки (DEVIATIONS) на принятых клетках теста"
+# совет 92, решение (в): приёмка клеток от этого не меняется; число попаданий — в отчёт
+python3 "$EXP/aug_forbidden.py" rows "$W/rows.json" "$DEVF" "$W/rows_aug.json"
+ACC=$(python3 "$EXP/aug_forbidden.py" accepted "$D/final_cells.json")
+if [ -n "$ACC" ]; then
+  python3 "$EXP/run_cells.py" --proj "$W" --rows "$W/rows_aug.json" --out "$D/aug_cells.json" $ACC > "$D/aug_summary.txt"
+else
+  echo '{"cells": []}' > "$D/aug_cells.json"
+fi
+python3 "$EXP/aug_forbidden.py" summary "$D/aug_cells.json" "$D/aug_check.json"
+
 stage "мутанты удаления (К1) на принятых клетках батареи и теста"
 python3 - "$D/battery.json" "$D/final_cells.json" "$D/k1_input.json" <<'EOF'
 import json, sys
@@ -124,5 +149,5 @@ echo "{\"final\": $FINAL, \"total_s\": $(( $(date +%s) - T0 )), \"frozen\": \"$F
 cat "$D/timing.json"
 # код выхода: задание с неполным выводом падает (лог раннера это покажет)
 MISSING=""
-for f in battery.json final_cells.json guard.json k1.json tensor.json tensor.md; do [ -s "$D/$f" ] || MISSING="$MISSING $f"; done
+for f in battery.json final_cells.json guard.json aug_check.json k1.json tensor.json tensor.md; do [ -s "$D/$f" ] || MISSING="$MISSING $f"; done
 [ -z "$MISSING" ] || { echo "нет вывода:$MISSING"; exit 1; }

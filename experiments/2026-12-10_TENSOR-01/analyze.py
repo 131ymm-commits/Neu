@@ -130,6 +130,14 @@ def load_rounds(d: Path, include_void=False):
     return rounds
 
 
+def missing_numbers(rounds_all):
+    """Номера кругов от первого до последнего, у которых нет ни round_NN.json, ни void_round_NN.json."""
+    nums = sorted({round_no(name) for name, _ in rounds_all})
+    if not nums:
+        return []
+    return [n for n in range(nums[0], nums[-1] + 1) if n not in nums]
+
+
 def void_reasons(d: Path, rounds_all):
     """Причина незасчёта круга — из timing_NN.json: правка замороженного файла или сбой стража."""
     out = {}
@@ -253,6 +261,8 @@ def analyze(a):
         "void_rounds": void_reasons(Path(a.rounds), rounds_all),
         "budget_over_6_versions_all": sorted(c["id"] for c in cells.values() if c["versions_all"] > 6),
         "rounds_over_40_all": len(rounds_all) > 40,
+        # номера без вывода приёмщика (сбой раннера до конца круга): номер сгорает, в бюджет не идёт (§2.4)
+        "round_numbers_without_output": missing_numbers(rounds_all),
     }
     # граф областей: совместная встречаемость областей прямых опор у принятых клеток
     co = {}
