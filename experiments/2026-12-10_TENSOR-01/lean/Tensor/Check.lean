@@ -29,14 +29,14 @@ def projCtorReduce? (env : Environment) (e : Expr) : Option Expr := do
   let .const fn _ := e.getAppFn | none
   let info ← env.getProjectionFnInfo? fn
   let args := e.getAppArgs
-  guard (args.size > info.nparams)
-  let s := args[info.nparams]!.consumeMData
+  guard (args.size > info.numParams)
+  let s := args[info.numParams]!.consumeMData
   let .const c _ := s.getAppFn | none
   guard (c == info.ctorName)
   let sargs := s.getAppArgs
-  let k := info.nparams + info.i
+  let k := info.numParams + info.i
   guard (k < sargs.size)
-  some (mkAppN sargs[k]! (args.extract (info.nparams + 1) args.size))
+  some (mkAppN sargs[k]! (args.extract (info.numParams + 1) args.size))
 
 /-- `Expr.proj` от конструктора — выбранное поле. Иначе `none`. -/
 def rawProjReduce? (env : Environment) (idx : Nat) (s : Expr) : Option Expr := do

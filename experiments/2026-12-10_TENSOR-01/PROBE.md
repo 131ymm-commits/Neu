@@ -142,3 +142,33 @@ arXiv 2604.24797: большую часть рёбер вставляет эла
 
 Приёмщик соберётся с новыми функциями (`isInstanceCore`, `isProjectionFn`, `isClass`,
 `getProjectionFnInfo?`): 0,75. Внешние клетки компилируются под mathlib v4.36.0 (книга — v4.35.0-rc3): 0,70.
+
+### Попытка 3 — 10.12.2026, вывод в коммите 73df8891: приёмщик не собрался, клетки не прогнаны
+
+`Tensor/Check.lean` не собрался ни в одном из четырёх вариантов `ModuleOf`: поле
+`ProjectionFunctionInfo.nparams` в Lean 4.36 называется `numParams` (сверено по исходнику Lean тега
+v4.36.0, коммит 611c117b — тот же, что на раннере; `src/Lean/ProjFns.lean`, стр. 19–27). Имя я взял
+по памяти — та же ошибка, что в попытке 1 (ERRORS № 381), повторена в новом коде через несколько минут
+после записи урока: ERRORS № 382. Остальной код приёмщика собрался (ошибки только в строках 32–34).
+
+Вторая находка — про задание: упавший прогон оставил в `gha_out/tensor_probe/` прежние `summary.txt`,
+`results.json` и `timing.json` попытки 2 (11 из 11). Их легко принять за новый итог: отличить можно
+только по ожиданию C3b (в файле — старое «accept») и по отсутствию C3c и внешних клеток.
+
+**Правки к попытке 4** (до её прогона):
+1. `info.nparams` → `info.numParams`. Все прочие имена API, впервые появившиеся в попытке 3, сверены по
+   исходнику той же ревизии: `getProjectionFnInfo?`, поля `ctorName`, `numParams`, `i`;
+   `Environment.isProjectionFn`, `Lean.Meta.isInstanceCore`, `Lean.isClass`, `Array.extract`,
+   `Expr.consumeMData`, `mkAppN`. `And` — структура (`Init/Prelude.lean`), её проекции регистрируются
+   в `projectionFnInfoExt` (`Lean/Meta/Structure.lean`, стр. 117).
+2. Имена mathlib в обёртках внешних клеток сверены по исходнику mathlib тега v4.36.0 (коммит fc4f59e5 —
+   тот же, что в `lake-manifest.json` раннера): `Finset.mem_filter`, `Finset.mem_range`,
+   `Nat.prime_two`, `Finset.max'`, `Finset.le_max'`, `Nat.primeCounting`, `Nat.primeCounting'`,
+   `Nat.count_eq_card_filter_range`, `Finset.card_le_card`, `Finset.card_range`,
+   `Filter.tendsto_atTop`, `Filter.eventually_ge_atTop`, `Set.Infinite.exists_gt`,
+   `Filter.Eventually.exists`, `Filter.Eventually.and`; в контроле C3c — `isOpen_univ`. Формулировки
+   теорем книги — по коду книги (коммит 7df264a). Тактики и элаборация так не проверяются: это делает
+   только прогон.
+3. Задание в начале удаляет вывод прошлой попытки (кроме `log.txt`, который пишет workflow).
+
+Ожидания попытки 4 — таблица попытки 3 выше, без изменений: результатов клеток в попытке 3 не было.

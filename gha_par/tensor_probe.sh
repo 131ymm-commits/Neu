@@ -6,6 +6,8 @@
 # Процессор раннера, без ключей. Ожидаемые вердикты — experiments/2026-12-10_TENSOR-01/PROBE.md (закоммичен до прогона).
 # Попытка 3: свёртка проекций конструктора, вид каждой опоры, область по опорам-теоремам; контроль C3c;
 # внешние клетки из FormalBook (глава 1, коммит 7df264a, Apache 2.0) — код книги в репозиторий не копируется.
+# Попытка 4: поле ProjectionFunctionInfo.numParams (в попытке 3 — nparams по памяти, приёмщик не собрался);
+# вывод прошлой попытки удаляется в начале, чтобы упавший прогон не оставлял прежние results.json и summary.txt.
 set -u
 OUT="$(realpath "$1")"
 ROOT="$(pwd)"
@@ -13,6 +15,8 @@ EXP="$ROOT/experiments/2026-12-10_TENSOR-01"
 W=/tmp/tensor_lean
 T0=$(date +%s)
 mkdir -p "$OUT"
+# прежний вывод — прочь (кроме log.txt: его пишет workflow); упавший прогон не должен оставлять старые итоги (попытка 3)
+find "$OUT" -mindepth 1 -maxdepth 1 ! -name log.txt -exec rm -rf {} +
 { echo "start_utc=$(date -u +%FT%TZ)"; echo "nproc=$(nproc)"; free -g | head -2; df -h / | tail -1; } > "$OUT/machine.txt" 2>&1
 
 stage() { echo "== $1 ($(( $(date +%s) - T0 )) с)"; }
