@@ -15,6 +15,7 @@ thm, expect, необязательно forbidden — список через з
 Запуск — только на раннере (gha_par/tensor_probe.sh): в сессии нет Lean.
 """
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -162,7 +163,8 @@ def lint(src: str) -> list:
 def run_one(idx: int, path: Path, proj: Path, rows: dict, timeout: int) -> dict:
     src = path.read_text(encoding="utf-8")
     meta = parse_header(src)
-    rec = {"file": str(path), "meta": meta, "expect": meta.get("expect")}
+    rec = {"file": str(path), "meta": meta, "expect": meta.get("expect"),
+           "src_sha256": hashlib.sha256(src.encode("utf-8")).hexdigest()}
     need = [k for k in ("row", "domain", "ns", "thm") if k not in meta]
     if need or meta.get("row") not in rows:
         rec.update(verdict="bad_header", ok=False, missing=need)
