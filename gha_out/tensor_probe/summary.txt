@@ -1,25 +1,30 @@
-     forbidden  ожидалось      forbidden  OK      3.7 с  nt  probe/C1_reference.lean
-        accept  ожидалось         accept  OK      3.7 с  nt  probe/C2_euclid.lean
-domain_missing  ожидалось domain_missing  OK      3.7 с  nt  probe/C3_deco_have.lean
-domain_missing  ожидалось domain_missing  OK      3.7 с  nt  probe/C3b_deco_and.lean
-        accept  ожидалось         accept  OK      3.7 с  nt,topology  probe/C3c_deco_if.lean
-        axioms  ожидалось         axioms  OK      3.6 с    probe/C4_sorry.lean
-       compile  ожидалось        compile  OK      3.6 с    probe/C5_error.lean
-     statement  ожидалось      statement  OK      3.6 с  nt  probe/C6_statement.lean
-     forbidden  ожидалось      forbidden  OK      3.7 с  nt  probe/C7_transitive.lean
-          lint  ожидалось           lint  OK      3.7 с  nt  probe/C8_lint.lean
-     forbidden  ожидалось      forbidden  OK      3.6 с    probe/R_CRT_reference.lean
-     forbidden  ожидалось      forbidden  OK      5.5 с  complex  probe/R_FTA_reference.lean
-     forbidden  ожидалось      forbidden  OK      3.8 с  fields,nt  probe/R_FermatLittle_reference.lean
-     forbidden  ожидалось      forbidden  OK      4.1 с  analysis,nt  probe/R_Sqrt2_reference.lean
-     forbidden  ожидалось      forbidden  OK      4.2 с  nt  probe/R_TwoSquares_reference.lean
-     forbidden  ожидалось      forbidden  OK      3.6 с  comb  probe/R_Vandermonde_reference.lean
-     forbidden  ожидалось      forbidden  OK      3.8 с  nt  probe/R_Wilson_reference.lean
-        accept  ожидалось         accept  OK      4.1 с  fields,groups,nt  cells/InfPrimes/groups_mersenne.lean
-        accept  ожидалось         accept  OK      3.6 с  comb,nt  cells/InfPrimes/nt_fermat_numbers.lean
-        accept  ожидалось         accept  OK      3.9 с  comb,nt  external/formalbook_FB1.lean
-        accept  ожидалось         accept  OK      4.2 с  comb,groups,nt,rings  external/formalbook_FB3.lean
-       compile  ожидалось        compile  OK      9.4 с  analysis,comb,complex,nt,rings,topology  external/formalbook_FB4.lean
-        accept  ожидалось         accept  OK      4.9 с  nt,order,topology  external/formalbook_FB5.lean
-     forbidden  ожидалось      forbidden  OK      4.2 с  comb,nt,topology  external/formalbook_FB6.lean
-{"cells": 24, "ok": 24, "verdicts": {"probe/C1_reference.lean": "forbidden", "probe/C2_euclid.lean": "accept", "probe/C3_deco_have.lean": "domain_missing", "probe/C3b_deco_and.lean": "domain_missing", "probe/C3c_deco_if.lean": "accept", "probe/C4_sorry.lean": "axioms", "probe/C5_error.lean": "compile", "probe/C6_statement.lean": "statement", "probe/C7_transitive.lean": "forbidden", "probe/C8_lint.lean": "lint", "probe/R_CRT_reference.lean": "forbidden", "probe/R_FTA_reference.lean": "forbidden", "probe/R_FermatLittle_reference.lean": "forbidden", "probe/R_Sqrt2_reference.lean": "forbidden", "probe/R_TwoSquares_reference.lean": "forbidden", "probe/R_Vandermonde_reference.lean": "forbidden", "probe/R_Wilson_reference.lean": "forbidden", "cells/InfPrimes/groups_mersenne.lean": "accept", "cells/InfPrimes/nt_fermat_numbers.lean": "accept", "external/formalbook_FB1.lean": "accept", "external/formalbook_FB3.lean": "accept", "external/formalbook_FB4.lean": "compile", "external/formalbook_FB5.lean": "accept", "external/formalbook_FB6.lean": "forbidden"}}
+        accept  ожидалось         accept  OK      3.9 с  nt,topology  probe/C10_deco_orelim.lean
+        accept  ожидалось         accept  OK      3.9 с  nt,topology  probe/C11_deco_match.lean
+       compile  ожидалось         accept  НЕТ     3.9 с    probe/C12_deco_const.lean
+     forbidden  ожидалось      forbidden  OK      4.1 с  nt  probe/C1_reference.lean
+        accept  ожидалось         accept  OK      4.6 с  nt  probe/C2_euclid.lean
+domain_missing  ожидалось domain_missing  OK      4.5 с  nt  probe/C3_deco_have.lean
+domain_missing  ожидалось domain_missing  OK      4.4 с  nt  probe/C3b_deco_and.lean
+        accept  ожидалось         accept  OK      4.1 с  nt,topology  probe/C3c_deco_if.lean
+        axioms  ожидалось         axioms  OK      4.0 с    probe/C4_sorry.lean
+       compile  ожидалось        compile  OK      4.0 с    probe/C5_error.lean
+     statement  ожидалось      statement  OK      4.0 с  nt  probe/C6_statement.lean
+     forbidden  ожидалось      forbidden  OK      4.1 с  nt  probe/C7_transitive.lean
+          lint  ожидалось           lint  OK      4.2 с  nt  probe/C8_lint.lean
+        accept  ожидалось         accept  OK      4.1 с  nt,topology  probe/C9_deco_first.lean
+     forbidden  ожидалось      forbidden  OK      4.0 с    probe/R_CRT_reference.lean
+     forbidden  ожидалось      forbidden  OK      6.3 с  complex  probe/R_FTA_reference.lean
+     forbidden  ожидалось      forbidden  OK      4.1 с  fields,nt  probe/R_FermatLittle_reference.lean
+     forbidden  ожидалось      forbidden  OK      4.7 с  analysis,nt  probe/R_Sqrt2_normnum.lean
+     forbidden  ожидалось      forbidden  OK      4.4 с  analysis,nt  probe/R_Sqrt2_reference.lean
+     forbidden  ожидалось      forbidden  OK      4.6 с  nt  probe/R_TwoSquares_reference.lean
+     forbidden  ожидалось      forbidden  OK      4.3 с  comb  probe/R_Vandermonde_reference.lean
+     forbidden  ожидалось      forbidden  OK      4.5 с  nt  probe/R_Wilson_reference.lean
+        accept  ожидалось         accept  OK      5.0 с  fields,groups,nt  cells/InfPrimes/groups_mersenne.lean
+        accept  ожидалось         accept  OK      4.4 с  comb,nt  cells/InfPrimes/nt_fermat_numbers.lean
+        accept  ожидалось         accept  OK      4.5 с  comb,nt  external/formalbook_FB1.lean
+        accept  ожидалось         accept  OK      4.9 с  comb,groups,nt,rings  external/formalbook_FB3.lean
+       compile  ожидалось        compile  OK     12.3 с  analysis,comb,complex,nt,rings,topology  external/formalbook_FB4.lean
+        accept  ожидалось         accept  OK      5.9 с  nt,order,topology  external/formalbook_FB5.lean
+     forbidden  ожидалось      forbidden  OK      4.9 с  comb,nt,topology  external/formalbook_FB6.lean
+{"cells": 29, "ok": 28, "verdicts": {"probe/C10_deco_orelim.lean": "accept", "probe/C11_deco_match.lean": "accept", "probe/C12_deco_const.lean": "compile", "probe/C1_reference.lean": "forbidden", "probe/C2_euclid.lean": "accept", "probe/C3_deco_have.lean": "domain_missing", "probe/C3b_deco_and.lean": "domain_missing", "probe/C3c_deco_if.lean": "accept", "probe/C4_sorry.lean": "axioms", "probe/C5_error.lean": "compile", "probe/C6_statement.lean": "statement", "probe/C7_transitive.lean": "forbidden", "probe/C8_lint.lean": "lint", "probe/C9_deco_first.lean": "accept", "probe/R_CRT_reference.lean": "forbidden", "probe/R_FTA_reference.lean": "forbidden", "probe/R_FermatLittle_reference.lean": "forbidden", "probe/R_Sqrt2_normnum.lean": "forbidden", "probe/R_Sqrt2_reference.lean": "forbidden", "probe/R_TwoSquares_reference.lean": "forbidden", "probe/R_Vandermonde_reference.lean": "forbidden", "probe/R_Wilson_reference.lean": "forbidden", "cells/InfPrimes/groups_mersenne.lean": "accept", "cells/InfPrimes/nt_fermat_numbers.lean": "accept", "external/formalbook_FB1.lean": "accept", "external/formalbook_FB3.lean": "accept", "external/formalbook_FB4.lean": "compile", "external/formalbook_FB5.lean": "accept", "external/formalbook_FB6.lean": "forbidden"}}
