@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 E = 'experiments/2026-12-09_CVO-01'
 OWN = [f'{E}/{x}' for x in ('cvo.py', 'analyze_cvo.py', 'pilot_report.py', 'make_jobs_cvo.py', 'dry_test_cvo.py', 'dry_cvo.py',
-                            'test_cvo.py', 'prereg_hashes_cvo.py', 'HYPOTHESIS.md', 'DESIGN.md', 'PREREG-CVO-01.md',
+                            'test_cvo.py', 'prereg_hashes_cvo.py', 'power4_numbers.py', 'HYPOTHESIS.md', 'DESIGN.md', 'PREREG-CVO-01.md',
                             'jobs_cvo01_pilot1.sh', 'jobs_cvo01_pilot1b.sh', 'jobs_cvo01_pilot1c.sh', 'jobs_cvo01_pilot1d.sh',
                             'jobs_cvo01_pilot2.sh', 'jobs_cvo01_power2.sh', 'jobs_cvo01_power3.sh', 'jobs_cvo01_power4.sh')]
 RUN_NAMES = ['cvo01_dry', 'cvo01_pilot1', 'cvo01_pilot1_an', 'cvo01_pilot1b', 'cvo01_pilot1c', 'cvo01_pilot1d', 'cvo01_pilot2',

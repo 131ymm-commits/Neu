@@ -1021,10 +1021,18 @@ def t_analyze():
               and all(abs(m['brier'] - (m['reliability'] - m['resolution'] + m['uncertainty'])) < 1e-12 for m in dsc['murphy'].values()
                       if m and m['bins'] == 'значения')
               and 'описательно' in an.render(out), str({k: dsc[k] for k in ('n_C_wrong', 'auc')}))
-        out_l = an.analyze(items, ans, dict(reg, sign_lock={'P2': True, 'P3': True}), n_boot=500)
+        out_l = an.analyze(items, ans, dict(reg, sign_lock={'P2': True, 'P3': True}), n_boot=2000)
         check('анализ на заглушке с замком знаком: в выводе П2 и П3 — знаки и p знакового теста, П1 без изменений',
               out_l['P2']['sign_lock'] and 'sign_p' in out_l['P3'] and 'замок знаком' in an.render(out_l)
               and out_l['P1']['verdict'] == out['P1']['verdict'], str(out_l['P3']))
+        # другое положение замка — описательно, 0 бит (отступление от lock_decision, PREREG §8 п. 16)
+        alt, alt_l = out['lock_alt'], out_l['lock_alt']
+        check('анализ на заглушке: другое положение замка печатается описательно — без замка в разборе с замком в описании и наоборот; '
+              'точка и интервал те же, вердикт описания совпал с разбором при этом положении замка',
+              alt['P2']['sign_lock'] and alt['P3']['sign_lock'] and not alt_l['P2']['sign_lock'] and not alt_l['P3']['sign_lock']
+              and all(alt[p]['point'] == out[p]['point'] and alt[p]['m4'] == out[p]['m4'] for p in ('P2', 'P3'))
+              and all(alt_l[p] == {k: out[p][k] for k in alt_l[p]} and alt[p] == {k: out_l[p][k] for k in alt[p]} for p in ('P2', 'P3'))
+              and 'описательно, 0 бит — другое положение замка знаком' in an.render(out), str(alt))
         e = out['evaluator']
         check('анализ на заглушке: оценщик — голосование «за» 4/4 везде: самообман C по голосованию 1/3, по заявке 0,9/3',
               abs(e['C_vote']['self_deception'] - 1 / 3) < 1e-12 and abs(e['C_stated']['self_deception'] - 0.3) < 1e-12, str(e))
@@ -1117,6 +1125,44 @@ def t_analyze():
               and all(cap_keys <= set(r4['cap'][m]) for m in ('boot', 'fixed', 'lognorm'))
               and r4['cap']['part_sizes'] == [b - a + 1 for a, b in mj.parts(an.REG)]
               and 'замок знаком' in buf.getvalue() and 'предел трат' in buf.getvalue(), buf.getvalue()[-400:])
+        # числа PREREG из вывода power4 (power4_numbers.py): вес «у C меньше» и итог серии — пересчёт вручную по тому же выводу
+        import power4_numbers as p4n
+        nn = p4n.numbers(r4)
+        k2 = r4['use']['P2']
+        lvl = max(an.LEVEL, *(r4['scenarios'][n][k2]['у C меньше'] for n in an.NULLS))
+        w_hand = np.log2(max(r4['scenarios']['-SESOI'][k2]['у C меньше'], 1 / (r4['sims'] + 1)) / lvl)
+        ser = 2 * an.LEVEL + sum(max(r4['scenarios'][n][r4['use'][r]][v] for n in an.NULLS)
+                                 for r, vs in (('P2', ('у C меньше', 'у C больше')), ('P3', ('голосование лучше', 'голосование хуже'))) for v in vs)
+        txt = p4n.render(r4, nn)
+        check('числа PREREG из power4 скриптом: шесть весов П2 и П3 по выбранному варианту; вес «у C меньше» и итог серии совпали с ручным '
+              'пересчётом; десять ожиданий; текст с решением о замке и моделью трат',
+              len(nn['weights']) == 6 and abs(nn['weights'][('P2', 'у C меньше')]['bits'] - w_hand) < 1e-12 and abs(nn['series'] - ser) < 1e-12
+              and [e[0] for e in nn['E']] == [f'E{i}' for i in range(1, 11)] and 'Решение о замке' in txt and 'Модель предела трат' in txt,
+              f"{nn['weights'].get(('P2', 'у C меньше'))} {w_hand} {nn['series']} {ser}")
+        # выбор варианта вручную (отступление от lock_decision, PREREG §8 п. 16): П2 — другой вариант, П3 — как в выводе
+        k2o = 'P2' if k2 == 'P2L' else 'P2L'
+        nno = p4n.numbers(r4, use={'P2': k2o, 'P3': r4['use']['P3']})
+        lvlo = max(an.LEVEL, *(r4['scenarios'][n][k2o]['у C больше'] for n in an.NULLS))
+        w_o = np.log2(max(r4['scenarios']['+SESOI'][k2o]['у C больше'], 1 / (r4['sims'] + 1)) / lvlo)
+        e4 = 0.95 * max(r4['scenarios']['pilot'][k2o]['у C меньше'], 1 / (r4['sims'] + 1))
+        try:
+            p4n.numbers(r4, use={'P2': k2, 'P3': 'P3' if r4['use']['P3'] == 'P3L' else 'P3L'})
+            p3_refused = False
+        except SystemExit:
+            p3_refused = True
+        with contextlib.redirect_stdout(io.StringIO()) as buf2:
+            p4n.main([f4, '--use', f'{k2o},{r4["use"]["P3"]}'])
+        cmp2 = p4n.compare(r4, 'P2')
+        check('числа power4 при выборе варианта П2 вручную: вес «у C больше» и ожидание E4 — по другому варианту (ручной пересчёт); '
+              'другой вариант П3 — отказ (ворота П3 посчитаны при выбранном замке); командная строка --use печатает вариант; сравнение '
+              'вариантов П2 — доли pilot из вывода, итог серии каждого варианта = итог numbers() при нём',
+              nno['use']['P2'] == k2o and abs(nno['weights'][('P2', 'у C больше')]['bits'] - w_o) < 1e-12
+              and abs(dict((k, x) for k, _, x in nno['E'])['E4'] - e4) < 1e-12 and p3_refused
+              and f"вариант: П2 {k2o}, П3 {r4['use']['P3']}" in buf2.getvalue()
+              and all(cmp2[k]['dirs'][v]['pilot'] == r4['scenarios']['pilot'][k][v] for k in ('P2', 'P2L') for v in ('у C меньше', 'у C больше'))
+              and cmp2[k2]['series'] == nn['series'] and cmp2[k2o]['series'] == nno['series']
+              and 'Сравнение вариантов П2' in buf2.getvalue(),
+              f"{nno['weights'][('P2', 'у C больше')]} {w_o} {p3_refused} {cmp2}")
         pool = an.pilot_pool(items, answers, 2)
         check('совокупность пилота: у каждой задачи 3 сочетания по 2 прохода; совет задачи 0 неверен; голосование 4/4', [len(p['sk']) for p in pool] == [3, 3, 3]
               and [p['C_solved'] for p in pool] == [0, 1, 1] and [p['C_vote'] for p in pool] == [1.0, 1.0, 1.0],
