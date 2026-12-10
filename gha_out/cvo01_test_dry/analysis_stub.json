@@ -13,14 +13,14 @@
   ],
   "spent_usd": 1.0731439,
   "calls": 2222,
-  "commit": "2866f3413f72e8d39cda621d3aa792cd2cb5a638, 2866f3413f72e8d39cda621d3aa792cd2cb5a638, 2866f3413f72e8d39cda621d3aa792cd2cb5a638, 2866f3413f72e8d39cda621d3aa792cd2cb5a638",
+  "commit": "44149f353dbd0aafd03cf9422a51c38b621417d5, 44149f353dbd0aafd03cf9422a51c38b621417d5, 44149f353dbd0aafd03cf9422a51c38b621417d5, 44149f353dbd0aafd03cf9422a51c38b621417d5",
   "error": null,
   "versions": {
    "python": "3.13.18",
    "numpy": "2.5.3",
    "anthropic": "2.18.0"
   },
-  "seconds": 1.0,
+  "seconds": 1.1,
   "n0_items": 12
  },
  "reg": {
@@ -45,7 +45,11 @@
   "parts": 4,
   "workers": 2,
   "est_item_usd": 0.047511,
-  "budget_left": 5.9995
+  "budget_left": 5.9995,
+  "sign_lock": {
+   "P2": false,
+   "P3": false
+  }
  },
  "level": 0.0025,
  "z": 2.8070337683438114,
