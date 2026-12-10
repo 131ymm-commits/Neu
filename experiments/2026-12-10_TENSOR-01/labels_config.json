@@ -1,1 +1,1 @@
-{"model": "claude-haiku-5-5", "effort": "high", "call_timeout_s": 900, "max_consecutive_lost": 3}
+{"model": "claude-haiku-5-5", "effort": "high", "call_timeout_s": 900, "max_consecutive_lost": 3, "work_dir": "/tmp/tensor_labels_work"}
