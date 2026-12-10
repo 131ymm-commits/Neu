@@ -1,0 +1,490 @@
+{
+ "stage": "pilotB_g250",
+ "common": {
+  "episodes": 4,
+  "eval_every": 50,
+  "generations": 250,
+  "omega": 0.1,
+  "pairs": 16
+ },
+ "seeds": [
+  9500,
+  40
+ ],
+ "conditions": [
+  {
+   "cond": "iso_l0.0625",
+   "arm": "iso",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 0.0625,
+   "hp": [
+    {
+     "tag": "s0.2_a0.0003",
+     "sigma": 0.2,
+     "alpha": 0.0003
+    }
+   ],
+   "hp_from": "iso_l1"
+  },
+  {
+   "cond": "iso_l0.25",
+   "arm": "iso",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 0.25,
+   "hp": [
+    {
+     "tag": "s0.2_a0.0003",
+     "sigma": 0.2,
+     "alpha": 0.0003
+    }
+   ],
+   "hp_from": "iso_l1"
+  },
+  {
+   "cond": "iso_l0.5",
+   "arm": "iso",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 0.5,
+   "hp": [
+    {
+     "tag": "s0.2_a0.0003",
+     "sigma": 0.2,
+     "alpha": 0.0003
+    }
+   ],
+   "hp_from": "iso_l1"
+  },
+  {
+   "cond": "iso_l1",
+   "arm": "iso",
+   "act": "relu",
+   "transform": "none",
+   "lam": 1.0,
+   "hp": [
+    {
+     "tag": "s0.2_a0.0003",
+     "sigma": 0.2,
+     "alpha": 0.0003
+    }
+   ],
+   "hp_from": "iso_l1"
+  },
+  {
+   "cond": "iso_l2",
+   "arm": "iso",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 2.0,
+   "hp": [
+    {
+     "tag": "s0.2_a0.0003",
+     "sigma": 0.2,
+     "alpha": 0.0003
+    }
+   ],
+   "hp_from": "iso_l1"
+  },
+  {
+   "cond": "iso_l4",
+   "arm": "iso",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 4.0,
+   "hp": [
+    {
+     "tag": "s0.2_a0.0003",
+     "sigma": 0.2,
+     "alpha": 0.0003
+    }
+   ],
+   "hp_from": "iso_l1"
+  },
+  {
+   "cond": "iso_l16",
+   "arm": "iso",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 16.0,
+   "hp": [
+    {
+     "tag": "s0.2_a0.0003",
+     "sigma": 0.2,
+     "alpha": 0.0003
+    }
+   ],
+   "hp_from": "iso_l1"
+  },
+  {
+   "cond": "isoR_l0.25",
+   "arm": "iso",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 0.25,
+   "hp": [
+    {
+     "tag": "s0.2_a0.0003",
+     "sigma": 0.2,
+     "alpha": 0.0003
+    }
+   ],
+   "hp_from": "iso_l0.25"
+  },
+  {
+   "cond": "isoR_l4",
+   "arm": "iso",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 4.0,
+   "hp": [
+    {
+     "tag": "s0.2_a0.0003",
+     "sigma": 0.2,
+     "alpha": 0.0003
+    }
+   ],
+   "hp_from": "iso_l4"
+  },
+  {
+   "cond": "diag_l0.0625",
+   "arm": "diag",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 0.0625,
+   "hp": [
+    {
+     "tag": "s0.2_a0.001",
+     "sigma": 0.2,
+     "alpha": 0.001
+    }
+   ],
+   "hp_from": "diag_l1"
+  },
+  {
+   "cond": "diag_l0.25",
+   "arm": "diag",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 0.25,
+   "hp": [
+    {
+     "tag": "s0.2_a0.001",
+     "sigma": 0.2,
+     "alpha": 0.001
+    }
+   ],
+   "hp_from": "diag_l1"
+  },
+  {
+   "cond": "diag_l1",
+   "arm": "diag",
+   "act": "relu",
+   "transform": "none",
+   "lam": 1.0,
+   "hp": [
+    {
+     "tag": "s0.2_a0.001",
+     "sigma": 0.2,
+     "alpha": 0.001
+    }
+   ],
+   "hp_from": "diag_l1"
+  },
+  {
+   "cond": "diag_l4",
+   "arm": "diag",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 4.0,
+   "hp": [
+    {
+     "tag": "s0.2_a0.001",
+     "sigma": 0.2,
+     "alpha": 0.001
+    }
+   ],
+   "hp_from": "diag_l1"
+  },
+  {
+   "cond": "diag_l16",
+   "arm": "diag",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 16.0,
+   "hp": [
+    {
+     "tag": "s0.2_a0.001",
+     "sigma": 0.2,
+     "alpha": 0.001
+    }
+   ],
+   "hp_from": "diag_l1"
+  },
+  {
+   "cond": "smg_l1",
+   "arm": "smg",
+   "act": "relu",
+   "transform": "none",
+   "lam": 1.0,
+   "hp": [
+    {
+     "tag": "s0.01_a1e-06",
+     "sigma": 0.01,
+     "alpha": 1e-06
+    }
+   ],
+   "hp_from": "smg_l1"
+  },
+  {
+   "cond": "mult_l1",
+   "arm": "mult",
+   "act": "relu",
+   "transform": "none",
+   "lam": 1.0,
+   "hp": [
+    {
+     "tag": "s0.2_a0.001",
+     "sigma": 0.2,
+     "alpha": 0.001
+    }
+   ],
+   "hp_from": "mult_l1"
+  },
+  {
+   "cond": "norm_l1",
+   "arm": "norm",
+   "act": "relu",
+   "transform": "none",
+   "lam": 1.0,
+   "hp": [
+    {
+     "tag": "s0.2_a0.001",
+     "sigma": 0.2,
+     "alpha": 0.001
+    }
+   ],
+   "hp_from": "norm_l1"
+  },
+  {
+   "cond": "perm",
+   "arm": "iso",
+   "act": "relu",
+   "transform": "perm",
+   "lam": 1.0,
+   "hp": [
+    {
+     "tag": "s0.2_a0.0003",
+     "sigma": 0.2,
+     "alpha": 0.0003
+    }
+   ],
+   "hp_from": "iso_l1"
+  },
+  {
+   "cond": "iso_bad",
+   "arm": "iso",
+   "act": "relu",
+   "transform": "none",
+   "lam": 1.0,
+   "hp_from": "iso_l1: bad_cell",
+   "hp": [
+    {
+     "tag": "s0.05_a0.0001",
+     "sigma": 0.05,
+     "alpha": 0.0001
+    }
+   ]
+  },
+  {
+   "cond": "tanh_l1",
+   "arm": "iso",
+   "act": "tanh",
+   "transform": "none",
+   "lam": 1.0,
+   "hp": [
+    {
+     "tag": "s0.2_a0.001",
+     "sigma": 0.2,
+     "alpha": 0.001
+    }
+   ],
+   "hp_from": "tanh_l1"
+  },
+  {
+   "cond": "tanh_flip",
+   "arm": "iso",
+   "act": "tanh",
+   "transform": "flip",
+   "lam": 1.0,
+   "hp": [
+    {
+     "tag": "s0.2_a0.001",
+     "sigma": 0.2,
+     "alpha": 0.001
+    }
+   ],
+   "hp_from": "tanh_l1"
+  },
+  {
+   "cond": "smg_l0.25_id",
+   "arm": "smg",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 0.25,
+   "hp": [
+    {
+     "tag": "s0.01_a1e-06",
+     "sigma": 0.01,
+     "alpha": 1e-06
+    }
+   ],
+   "hp_from": "smg_l1",
+   "seeds": [
+    9500,
+    10
+   ]
+  },
+  {
+   "cond": "smg_l4_id",
+   "arm": "smg",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 4.0,
+   "hp": [
+    {
+     "tag": "s0.01_a1e-06",
+     "sigma": 0.01,
+     "alpha": 1e-06
+    }
+   ],
+   "hp_from": "smg_l1",
+   "seeds": [
+    9500,
+    10
+   ]
+  },
+  {
+   "cond": "mult_l0.25_id",
+   "arm": "mult",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 0.25,
+   "hp": [
+    {
+     "tag": "s0.2_a0.001",
+     "sigma": 0.2,
+     "alpha": 0.001
+    }
+   ],
+   "hp_from": "mult_l1",
+   "seeds": [
+    9500,
+    10
+   ]
+  },
+  {
+   "cond": "mult_l4_id",
+   "arm": "mult",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 4.0,
+   "hp": [
+    {
+     "tag": "s0.2_a0.001",
+     "sigma": 0.2,
+     "alpha": 0.001
+    }
+   ],
+   "hp_from": "mult_l1",
+   "seeds": [
+    9500,
+    10
+   ]
+  },
+  {
+   "cond": "norm_l0.25_id",
+   "arm": "norm",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 0.25,
+   "hp": [
+    {
+     "tag": "s0.2_a0.001",
+     "sigma": 0.2,
+     "alpha": 0.001
+    }
+   ],
+   "hp_from": "norm_l1",
+   "seeds": [
+    9500,
+    10
+   ]
+  },
+  {
+   "cond": "norm_l4_id",
+   "arm": "norm",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 4.0,
+   "hp": [
+    {
+     "tag": "s0.2_a0.001",
+     "sigma": 0.2,
+     "alpha": 0.001
+    }
+   ],
+   "hp_from": "norm_l1",
+   "seeds": [
+    9500,
+    10
+   ]
+  },
+  {
+   "cond": "diagcov_l0.25_id",
+   "arm": "diag",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 0.25,
+   "hp": [
+    {
+     "tag": "s0.2_a0.001",
+     "sigma": 0.2,
+     "alpha": 0.001
+    }
+   ],
+   "hp_from": "diag_l1",
+   "extra": {
+    "sig_init": "cov"
+   },
+   "seeds": [
+    9500,
+    10
+   ]
+  },
+  {
+   "cond": "diagcov_l4_id",
+   "arm": "diag",
+   "act": "relu",
+   "transform": "scale",
+   "lam": 4.0,
+   "hp": [
+    {
+     "tag": "s0.2_a0.001",
+     "sigma": 0.2,
+     "alpha": 0.001
+    }
+   ],
+   "hp_from": "diag_l1",
+   "extra": {
+    "sig_init": "cov"
+   },
+   "seeds": [
+    9500,
+    10
+   ]
+  }
+ ],
+ "note": "Настройки (sigma, alpha) взяты из chosen.json скриптом make_config.py."
+}

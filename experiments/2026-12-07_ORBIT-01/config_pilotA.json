@@ -1,0 +1,24 @@
+{
+ "stage": "pilotA",
+ "note": "Пилот А: подбор sigma и alpha каждому правилу на сидах 9000–9011, которые в тест не войдут. Правило выбора записано в journal/DECISIONS.md до запуска.",
+ "common": {"pairs": 16, "episodes": 4, "generations": 1000, "eval_every": 50, "omega": 0.1},
+ "seeds": [9000, 12],
+ "conditions": [
+  {"cond": "iso_l1", "arm": "iso", "act": "relu", "transform": "none", "lam": 1.0,
+   "grid": {"sigma": [0.02, 0.05, 0.1, 0.2, 0.4], "alpha": [1e-5, 3e-5, 1e-4, 3e-4, 1e-3]}},
+  {"cond": "iso_l0.25", "arm": "iso", "act": "relu", "transform": "scale", "lam": 0.25,
+   "grid": {"sigma": [0.02, 0.05, 0.1, 0.2, 0.4], "alpha": [1e-5, 3e-5, 1e-4, 3e-4, 1e-3]}},
+  {"cond": "iso_l4", "arm": "iso", "act": "relu", "transform": "scale", "lam": 4.0,
+   "grid": {"sigma": [0.02, 0.05, 0.1, 0.2, 0.4], "alpha": [1e-5, 3e-5, 1e-4, 3e-4, 1e-3]}},
+  {"cond": "diag_l1", "arm": "diag", "act": "relu", "transform": "none", "lam": 1.0,
+   "grid": {"sigma": [0.02, 0.05, 0.1, 0.2, 0.4], "alpha": [1e-5, 3e-5, 1e-4, 3e-4, 1e-3]}},
+  {"cond": "tanh_l1", "arm": "iso", "act": "tanh", "transform": "none", "lam": 1.0,
+   "grid": {"sigma": [0.02, 0.05, 0.1, 0.2, 0.4], "alpha": [1e-5, 3e-5, 1e-4, 3e-4, 1e-3]}},
+  {"cond": "smg_l1", "arm": "smg", "act": "relu", "transform": "none", "lam": 1.0,
+   "grid": {"sigma": [0.003, 0.01, 0.03, 0.1], "alpha": [1e-6, 3e-6, 1e-5, 3e-5, 1e-4]}},
+  {"cond": "mult_l1", "arm": "mult", "act": "relu", "transform": "none", "lam": 1.0,
+   "grid": {"sigma": [0.1, 0.2, 0.4, 0.8], "alpha": [1e-4, 3e-4, 1e-3, 3e-3, 1e-2]}},
+  {"cond": "norm_l1", "arm": "norm", "act": "relu", "transform": "none", "lam": 1.0,
+   "grid": {"sigma": [0.1, 0.2, 0.4, 0.8], "alpha": [1e-4, 3e-4, 1e-3, 3e-3, 1e-2]}}
+ ]
+}

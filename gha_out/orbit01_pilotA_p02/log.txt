@@ -1,0 +1,14 @@
+версии: python 3.13.18 numpy 2.5.3
+начало: 2026-12-07T06:43:37Z
+этап pilotA, часть 2 из 12
+GITHUB_SHA=55fed30f58f5972343fa51a74658c48cc1663f5c GITHUB_RUN_ID=47765970760
+процессоров: 4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+51419f86a75e248a6dae06ebb9b8e12673212f66af5631b02fde29510acfd42b  experiments/2026-12-07_ORBIT-01/orbit_core.py
+f1ded29f77bb5307522c7a2fcd8559d07c19081c2eaf2f4600065e805fd799e2  experiments/2026-12-07_ORBIT-01/run_orbit.py
+3c9cc1b7ff56e34046d904db6f7061a0d73069cdc3a7564863d30922084d70a9  experiments/2026-12-07_ORBIT-01/make_plan.py
+d2a45ba09eb607c1ed1931f46bfaf185d8f9bfdcb8b87190c3eca7151affa6fb  experiments/2026-12-07_ORBIT-01/config_pilotA.json
+c59fe9290ef71feb9dad444e124ce044e926265453fdb75594e746da733e47e9  experiments/2026-12-07_ORBIT-01/plan_pilotA.json
+часть 2/12: прогонов 185, с ошибкой 0, 1468.3 с -> /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_p02/runs_part2of12.json
+run_orbit.py pilotA 2/12: код 0, 1468 с
+конец: 2026-12-07T07:08:05Z

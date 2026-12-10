@@ -1,0 +1,17 @@
+замороженных файлов 21; расхождений 0
+e07c392340e73b5cff8b52b455390f387667370be41be9c65586d8999054b7d2  experiments/2026-12-07_ORBIT-01/frozen.json
+сверка замороженных файлов: код 0
+версии: python 3.13.18 numpy 2.5.3
+начало: 2026-12-08T04:46:17Z
+этап test, часть 19 из 20
+GITHUB_SHA=507b8a7774e3e29d902ad4bb3e19831088b40c32 GITHUB_RUN_ID=47988996649
+процессоров: 4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+af1b70aff0de13d711c0bd824647c7b3cfd75d21a8301969e3599b9458a48585  experiments/2026-12-07_ORBIT-01/orbit_core.py
+89807668c727d2e145805fad7dbaf710921ebaeec0cc32229ff1d5f10bcf3212  experiments/2026-12-07_ORBIT-01/run_orbit.py
+3c9cc1b7ff56e34046d904db6f7061a0d73069cdc3a7564863d30922084d70a9  experiments/2026-12-07_ORBIT-01/make_plan.py
+079065c9b5a5635876ce7b1d3b691324cd448a89203aefc288468b4279cc9f26  experiments/2026-12-07_ORBIT-01/config_test.json
+15fdb9a3dc1fb8feb3b3908bc22797796ef2f19b97ca2cdb0acabf900770b0e2  experiments/2026-12-07_ORBIT-01/plan_test.json
+часть 19/20: прогонов 420, с ошибкой 0, 933.0 с -> /home/runner/work/Neu/Neu/gha_out/orbit01_test_p19/runs_part19of20.json
+run_orbit.py test 19/20: код 0, 933 с
+конец: 2026-12-08T05:01:50Z

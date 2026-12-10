@@ -1,0 +1,3 @@
+checks_analysis.py: код 0, 79 с
+checks_test_chain.py: код 0, 30 с
+сверка с архивом пилота Б: код 0, 2 с

@@ -1,0 +1,1 @@
+run_orbit.py pilotA 8/12: код 0, 1280 с

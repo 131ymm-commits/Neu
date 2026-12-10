@@ -1,0 +1,1 @@
+checks_analysis.py: код 0, 34 с

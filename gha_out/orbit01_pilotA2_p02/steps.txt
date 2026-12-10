@@ -1,0 +1,1 @@
+run_orbit.py pilotA2 2/3: код 0, 212 с
