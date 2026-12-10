@@ -1,0 +1,8 @@
+     forbidden  ожидалось      forbidden  OK      5.8 с  complex  dry/A1_stub.lean
+     forbidden  ожидалось      forbidden  OK      3.5 с    dry/C1_stub.lean
+     forbidden  ожидалось      forbidden  OK      3.7 с  fields,nt  dry/F1_stub.lean
+     forbidden  ожидалось      forbidden  OK      4.0 с  analysis,nt  dry/S1_stub.lean
+     forbidden  ожидалось      forbidden  OK      4.1 с  nt  dry/T1_stub.lean
+     forbidden  ожидалось      forbidden  OK      3.6 с  comb  dry/V1_stub.lean
+     forbidden  ожидалось      forbidden  OK      3.7 с  nt  dry/W1_stub.lean
+{"cells": 7, "ok": 7, "verdicts": {"dry/A1_stub.lean": "forbidden", "dry/C1_stub.lean": "forbidden", "dry/F1_stub.lean": "forbidden", "dry/S1_stub.lean": "forbidden", "dry/T1_stub.lean": "forbidden", "dry/V1_stub.lean": "forbidden", "dry/W1_stub.lean": "forbidden"}}
