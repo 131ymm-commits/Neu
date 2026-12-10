@@ -172,3 +172,73 @@ v4.36.0, коммит 611c117b — тот же, что на раннере; `src
 3. Задание в начале удаляет вывод прошлой попытки (кроме `log.txt`, который пишет workflow).
 
 Ожидания попытки 4 — таблица попытки 3 выше, без изменений: результатов клеток в попытке 3 не было.
+
+### Попытка 4 — 10.12.2026, результаты в коммите d124f9eb
+
+Приёмщик собрался (вариант A). Весь прогон 218 с; клетка пробы — 3,5–3,8 с, внешняя (вся глава) — 11–12 с.
+**Все 12 контролей и своих клеток совпали с ожидаемым; все 5 внешних клеток — compile.**
+
+| файл | ожидалось | вердикт | области по опорам-теоремам |
+|---|---|---|---|
+| C1_reference | forbidden | forbidden | nt |
+| C2_euclid | accept | accept | nt (в попытке 2 — nt, order) |
+| C3_deco_have | domain_missing | domain_missing | nt |
+| C3b_deco_and | domain_missing | **domain_missing** — свёртка проекции работает | nt |
+| C3c_deco_if | accept | accept — **граница метода**: теорема топологии в мёртвой ветке `if` засчитана | nt, topology |
+| C4_sorry | axioms | axioms | — |
+| C5_error | compile | compile | — |
+| C6_statement | statement | statement | nt |
+| C7_transitive | forbidden | forbidden | order (`Nat.infinite_setOf_prime` лежит в `Data.Nat.PrimeFin` — в таблице его не было) |
+| C8_lint | lint | lint | nt |
+| groups_mersenne | accept | accept | fields, groups, nt (комбинаторика ушла: она шла от определения `Fintype.card`) |
+| nt_fermat_numbers | accept | accept | comb, nt (порядок ушёл; комбинаторика — принцип Дирихле `Fintype.card_le_of_injective`) |
+| formalbook_FB1 (Евклид) | accept | compile | comb, nt |
+| formalbook_FB3 (Мерсенн) | accept | compile | comb, groups, nt, settheory (`Nat.card_eq_fintype_card` лежит в `SetTheory`) |
+| formalbook_FB4 (Эйлер) | accept | compile | analysis, comb, complex, nt, order, topology; **в замыкании — запрещённые** |
+| formalbook_FB5 (Фюрстенберг) | accept | compile | nt, order, topology |
+| formalbook_FB6 (ряд 1/p) | forbidden | compile | comb, nt, topology; в замыкании — `not_summable_one_div_on_primes` |
+
+**Почему внешние клетки не собрались.** Ошибки одни и те же во всех пяти файлах, и все — в коде книги под
+mathlib v4.36.0 (книга собирается под v4.35.0-rc3): строка 234 файла — лемма `norm_invRealHom_prime_lt_one`
+четвёртого доказательства (`mod_cast`: ожидаемый тип развёрнут до `(1 : ℝ) < { cauchy := ↑p }`); строки
+904–945 — приложение главы «Infinitely many more proofs» (`ext` на `↔`). Доказательства пяти клеток от этих
+мест не зависят: аксиомы у всех пяти — только `propext`, `Classical.choice`, `Quot.sound`, без `sorryAx`.
+Вердикт строгий: файл клетки обязан собираться целиком.
+
+**Находка по содержанию — четвёртое доказательство книги опирается на доказываемое.** Приёмщик нашёл в
+замыкании `Tensor.External.FB4.cell` теорему `Nat.exists_infinite_primes` и прямые усиления. Цепочки — из
+`results.json`: `infinity_of_primes₄` → `Nat.add_two_le_nth_prime` → `Nat.infinite_setOfPred_prime` →
+`Nat.not_bddAbove_setOfPred_prime` → `Nat.exists_infinite_primes`; `euler_product_rearrangement` →
+`arithmetic_f` → `Nat.exists_prime_gt_modEq_one`. Сверено по коду книги (коммит 7df264a,
+`FormalBook/Chapter_01.lean`): стр. 202 — `Nat.exists_infinite_primes (⌊x⌋₊ + 1)` в доказательстве, что
+0 ∉ S₁(x); стр. 291 — `Nat.exists_prime_gt_modEq_one`; стр. 492–543 и 569 — `Nat.infinite_setOfPred_prime`,
+`add_two_le_nth_prime`. Шаги технические (исключить 0 из S₁, нумеровать простые ≤ x без `Nat.nth` — по-видимому, обходимо;
+не проверял), но формально это доказательство бесконечности простых, которое пользуется бесконечностью простых: в тензор оно не прошло бы и собранным.
+Рассуждение Эйлера в книге этим не задето — задета его формализация.
+
+**Второй способ проверки разметки областей** (по отчётам попытки 4; конусы доказательств полные, ошибки
+файлов — вне них). Заявленная книгой область есть среди найденных у всех четырёх доказательств без ссылки на
+готовую теорему: FB1 (nt), FB3 (groups), FB4 (analysis), FB5 (topology). У FB6 анализа среди опор нет:
+вся аналитика спрятана в одной процитированной теореме (`not_summable_one_div_on_primes` лежит в
+`NumberTheory`) — то же наблюдал Nikolaou (arXiv 2611.31811, §7). Шум таблицы модулей: `settheory` у
+Мерсенна (`Nat.card_eq_fintype_card`), `order` у Фюрстенберга (`Set.Infinite.exists_gt`, `Set.mem_iUnion`).
+
+**Правки к попытке 5** (до её прогона):
+1. `formalbook_cells.py`: внешняя клетка берёт преамбулу главы, однострочные команды (`open`, `notation`,
+   `variable`, …) секций перед своей и только свою секцию («### …»); приложение отбрасывается. Секции главы
+   независимы: все локальные опоры пяти клеток (`locals` в `results.json`) лежат в своих секциях.
+2. Ожидание FB4 — **compile**: ошибка книги — в его собственной секции; переносить код книги на v4.36.0 не
+   стал (это была бы уже наша правка их доказательства).
+3. `Mathlib.Data.Nat.PrimeFin` → теория чисел.
+
+Ожидания попытки 5 записаны **после** попытки 4 (видел области и ошибки внешних клеток) — это пилотные числа,
+не до-прогонные:
+
+| файл | ожидается | вероятность |
+|---|---|---|
+| C1–C8, C3b, C3c, обе свои клетки | как в попытке 4 (приёмщик не менялся) | 0,97 каждая |
+| formalbook_FB1 | accept | 0,90 |
+| formalbook_FB3 | accept | 0,90 |
+| formalbook_FB4 | compile | 0,90 |
+| formalbook_FB5 | accept | 0,90 |
+| formalbook_FB6 | forbidden | 0,90 |

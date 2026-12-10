@@ -39,6 +39,7 @@ DOMAIN_RULES = {
     "Mathlib.NumberTheory": "nt",
     "Mathlib.Data.ZMod": "nt",
     "Mathlib.Data.Nat.Prime": "nt",
+    "Mathlib.Data.Nat.PrimeFin": "nt",  # попытка 4: Nat.infinite_setOf_prime лежит здесь, а не в Data.Nat.Prime.*
     "Mathlib.Data.Nat.Factorial": "nt",
     "Mathlib.Data.Nat.Factorization": "nt",
     "Mathlib.Data.Nat.GCD": "nt",

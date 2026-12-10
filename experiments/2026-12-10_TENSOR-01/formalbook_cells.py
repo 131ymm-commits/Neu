@@ -8,6 +8,11 @@
 клетки и дописывает обёртку — вывод формулировки строки `Tensor.Rows.InfPrimes` из теоремы книги.
 Пять файлов — по одному на доказательство, в каждом своё пространство имён.
 
+С попытки 5 каждый файл берёт из главы не всё, а преамбулу, свою секцию («### …») и однострочные
+команды (`open`, `notation`, `variable`, …) из секций перед ней; приложение главы отбрасывается.
+Причина — попытка 4: под mathlib v4.36.0 в главе две ошибки вне доказательств пяти клеток (строка 234 —
+инфраструктура четвёртого доказательства, строки 904–945 — приложение), и файл целиком не собирался.
+
 Запуск: formalbook_cells.py Chapter_01.lean ПАПКА_ВЫВОДА
 """
 import re
@@ -58,7 +63,10 @@ theorem cell : Tensor.Rows.InfPrimes := by
     (Finset.mem_filter.mp (Finset.max'_mem _ _)).2, fun q hq => ?_⟩
   exact Finset.le_max' _ q (Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (hlt q hq), hq⟩)
 """),
-    "FB4": ("analysis", "infinity_of_primes₄", "Эйлер: log x ≤ π(x) + 1, π(x) → ∞", "accept", """
+    # FB4: ожидание «compile» с попытки 5 — в секции четвёртого доказательства под mathlib v4.36.0 ошибка
+    # (строка 234 главы после преобразования попытки 4, `norm_invRealHom_prime_lt_one`); кроме того, в
+    # замыкании — Nat.exists_infinite_primes (глава, стр. 202), т. е. и собранная клетка была бы forbidden.
+    "FB4": ("analysis", "infinity_of_primes₄", "Эйлер: log x ≤ π(x) + 1, π(x) → ∞", "compile", """
 theorem cell : Tensor.Rows.InfPrimes := by
   intro n
   by_contra hcon
@@ -137,11 +145,59 @@ def transform(src: str) -> str:
     return "\n".join(out) + "\n"
 
 
+# секция главы (заголовок «### …») → клетка; приложение («### Appendix…») не входит ни в одну
+SECTION_OF = {"Euclid": "FB1", "Second": "FB2", "Third": "FB3", "Fourth": "FB4", "Fifth": "FB5",
+              "Sixth": "FB6", "Appendix": None}
+COMMAND_RE = re.compile(r"(open|local notation|notation|scoped notation|variable|set_option|attribute|"
+                        r"local infix|infix|local macro|macro)\b")
+
+
+def split_sections(src: str):
+    """Преамбула и секции главы. Секция начинается строкой `/-!` перед заголовком «### …»
+    и идёт до начала следующей секции."""
+    lines = src.splitlines()
+    starts = []
+    for i, line in enumerate(lines):
+        m = re.match(r"###\s+(\S+)", line.strip())
+        if not m:
+            continue
+        j = i
+        while j >= 0 and not lines[j].lstrip().startswith("/-!"):
+            j -= 1
+        if j < 0:
+            raise SystemExit(f"нет /-! перед заголовком: {line}")
+        key = m.group(1).rstrip("'s").rstrip(":")
+        starts.append((j, key))
+    pre = lines[:starts[0][0]]
+    secs = []
+    for k, (j, key) in enumerate(starts):
+        end = starts[k + 1][0] if k + 1 < len(starts) else len(lines)
+        secs.append((SECTION_OF.get(key, "?" + key), lines[j:end]))
+    return pre, secs
+
+
+def cell_body(pre, secs, ns: str) -> str:
+    """Преамбула + однострочные команды секций до своей + своя секция."""
+    out = list(pre)
+    for owner, body in secs:
+        if owner == ns:
+            out += body
+            break
+        out += [ln for ln in body if COMMAND_RE.match(ln)]
+    else:
+        raise SystemExit(f"секции {ns} в главе нет")
+    return transform("\n".join(out))
+
+
 def main() -> int:
     chapter, outdir, commit = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
-    body = transform(chapter.read_text(encoding="utf-8"))
+    pre, secs = split_sections(chapter.read_text(encoding="utf-8"))
+    owners = [o for o, _ in secs]
+    if any(o is not None and o.startswith("?") for o in owners):
+        raise SystemExit(f"неизвестные секции: {owners}")
     outdir.mkdir(parents=True, exist_ok=True)
     for ns, (domain, thm, idea, expect, wrap) in WRAP.items():
+        body = cell_body(pre, secs, ns)
         text = (HEAD.format(domain=domain, ns=ns, thm=thm, idea=idea, expect=expect, commit=commit)
                 + body + "\n" + wrap.lstrip("\n") + f"\nend Tensor.External.{ns}\n")
         (outdir / f"formalbook_{ns}.lean").write_text(text, encoding="utf-8")
