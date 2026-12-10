@@ -1,0 +1,4 @@
+секрет передан; длина 106; начинается с общего префикса ключей API (sk-ant-api): нет; пробелы или перевод строки внутри или по краям: нет
+curl (x-api-key): HTTP 200
+  моделей: 14 | id: claude-fable-5-2, claude-haiku-5-5, claude-sonnet-5-5, claude-opus-5-5, claude-fable-5-1, claude-opus-5, claude-sonnet-5, claude-fable-5, claude-opus-4-8, claude-opus-4-7, claude-sonnet-4-6, claude-opus-4-6, claude-opus-4-5-20251101, claude-haiku-4-5-20251001
+SDK 2.18.0 (Authorization: Bearer): моделей 14; claude-haiku-5-5 в списке: True

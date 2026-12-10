@@ -1,0 +1,51 @@
+копия задания = шаблон: код 0, 0 с
+начало: 04:17:34
+GITHUB_SHA: e3852a6fdc075e8f19987fa8da6e6ecf1fcf6f63
+GITHUB_RUN_ID: 46808719190
+процессоров: 4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+python 3.13.18 numpy 2.5.3
+sha256 кода: 90970e27d02557ea
+A. GitHub Search…
+  agent:claude: последние сутки {'date': '2026-12-01', 'count': 125570, 'flag': False}
+  agent:codex: последние сутки {'date': '2026-12-01', 'count': 46083, 'flag': False}
+  agent:copilot: последние сутки {'date': '2026-12-01', 'count': 1825, 'flag': False}
+  agent:cursor: последние сутки {'date': '2026-12-01', 'count': 15325, 'flag': False}
+  agent:devin: последние сутки {'date': '2026-12-01', 'count': 4616, 'flag': False}
+  agent:jules: последние сутки {'date': '2026-12-01', 'count': 3, 'flag': False}
+  bot:dependabot: последние сутки {'date': '2026-12-01', 'count': 239198, 'flag': False}
+  bot:renovate: последние сутки {'date': '2026-12-01', 'count': 31615, 'flag': False}
+B. Go…
+C. OSM…
+D. USGS…
+Traceback (most recent call last):
+  File "/home/runner/work/Neu/Neu/experiments/2026-12-02_STREAMS-01/explore.py", line 358, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/home/runner/work/Neu/Neu/experiments/2026-12-02_STREAMS-01/explore.py", line 318, in main
+    res['usgs'] = series_usgs(today)
+                  ~~~~~~~~~~~^^^^^^^
+  File "/home/runner/work/Neu/Neu/experiments/2026-12-02_STREAMS-01/explore.py", line 245, in series_usgs
+    _, body, _ = http(url, timeout=180)
+                 ~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Neu/Neu/experiments/2026-12-02_STREAMS-01/explore.py", line 49, in http
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py", line 495, in open
+    response = meth(req, response)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: Bad Request
+разведка: код 1, 12997 с
+задание streams01_explore завершилось с ошибкой

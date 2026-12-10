@@ -1,0 +1,18 @@
+копия задания = шаблон: код 0, 0 с
+сверка хешей: совпало (620 файлов)
+сверка хешей: код 0, 0 с
+версии: python 3.13.18 torch 2.11.0+cpu transformers 5.20.2 numpy 2.5.3
+начало: 08:44:14
+GITHUB_SHA: 0c2fee04ada8bac836f7017d39f4caa6df18f40c
+GITHUB_RUN_ID: 46816971035
+процессоров: 4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+Mem:           15983         963       11489          43        3918       15019
+sha256 кода: 4bde4c91e43ac880 2492b916f6d0a648 
+[    0.1 с] фаза testF | сред 1 | задач 1100
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   23.9 с] Qwen/Qwen2.5-1.5B-Instruct 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 загружена за 21.0 с; ревизия 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+[ 1426.8 с] T_X639_p3 | задач 1100 | время 1402.9 с, 1.275 с на задачу
+[ 1427.6 с] записано /home/runner/work/Neu/Neu/gha_out/ocfeat_test_qwen15_T_X639_p3/answers_Qwen2.5-1.5B-Instruct.json
+извлечение: код 0, 1428 с
+конец: 09:08:02

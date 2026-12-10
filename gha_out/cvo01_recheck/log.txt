@@ -1,0 +1,19 @@
+копия задания = шаблон: код 0, 0 с
+сверка хешей: совпало (174 файлов)
+хеши регистрации: код 0, 1 с
+начало: 07:46:55
+GITHUB_SHA: f6657fc97d93139c4a8ed94cdafbe7b8df849a00
+GITHUB_RUN_ID: 48498513710
+python 3.13.18
+sha256 recheck_cvo.py: 5ce90a44797445eb
+sha256 report_cvo.py: 4611684f1d6bfa1d
+sha256 power4_numbers.py: be64d9e1756fda35
+sha256 analyze_cvo.py: 43d012c43be04937
+6169ac30c02251f891045312277fd332ac2fdc91f5099efefef2e7635974135f  gha_out/cvo01_test_an/analysis.json
+a6941ee064c1c2651d5c8225bf227ad690d2e1b2658d621a00aa14d4a163e979  gha_out/cvo01_test_1/answers.json
+fca93f11a5ca3f73da918bb2121b79eb5007df3753d6e6b2986f97b8ee25d799  gha_out/cvo01_test_2/answers.json
+19424d8e839f3ba73b7a58f27bd45f77bb6364141b37768807378dde67f45c3e  gha_out/cvo01_test_3/answers.json
+56dbd46b2400f7d2f051d031dca862a72b37b3d50137a71bdcb56c293dc62210  gha_out/cvo01_test_4/answers.json
+второй способ: код 0 (0 — совпал, 1 — расхождение)
+числа отчёта: код 0
+конец: 07:46:55

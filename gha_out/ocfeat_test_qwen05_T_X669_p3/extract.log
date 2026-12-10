@@ -1,0 +1,4 @@
+[    0.1 с] фаза testF | сред 1 | задач 1100
+[   12.1 с] Qwen/Qwen2.5-0.5B-Instruct 7ae557604adf67be50417f59c2c2f167def9a775 загружена за 9.4 с; ревизия 7ae557604adf67be50417f59c2c2f167def9a775
+[  483.1 с] T_X669_p3 | задач 1100 | время 471.1 с, 0.428 с на задачу
+[  483.5 с] записано /home/runner/work/Neu/Neu/gha_out/ocfeat_test_qwen05_T_X669_p3/answers_Qwen2.5-0.5B-Instruct.json

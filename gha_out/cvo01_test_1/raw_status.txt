@@ -1,0 +1,2 @@
+gha_out/cvo01_test_1/answers.json: {"commit": "6f95859121f3f470f08412835d60d182faa9b393", "error": null, "model": "claude-haiku-5-5", "seconds": 2746.5, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+файлов: 1; с полем error: 0; без вывода: 0; другого вида: 0; с меткой сбоя задания: 0
