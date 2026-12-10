@@ -38,7 +38,10 @@ def header_span(src: str):
 
 def candidate_lines(src: str, short: str):
     h0, h1 = header_span(src)
-    pat = re.compile(r"(?<![\w.'])" + re.escape(short) + r"(?![\w'])")
+    # имя с квалификатором (`Nat.minFac_prime`) и через точку (`hp.one_lt`) тоже считается (попытка 8: с точкой в
+    # запрете слева клетки, где все опоры записаны полными именами, выходили «непроверяемыми»); лишняя строка-кандидат
+    # ложной пометки не даёт: пометка требует принятой клетки без опоры области
+    pat = re.compile(r"(?<![\w'])" + re.escape(short) + r"(?![\w'])")
     out = []
     for i, line in enumerate(src.splitlines(), start=1):
         if h0 <= i <= h1:

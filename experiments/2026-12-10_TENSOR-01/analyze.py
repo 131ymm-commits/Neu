@@ -222,10 +222,56 @@ def analyze(a):
         res["K1_untestable_cells"] = sum(1 for x in tested if not x["testable"])
         res["K1_flagged"] = [x["cell"] for x in testable if x["decorative"]]
     # разметка
+    lab = None
     if a.labels:
         lab = json.loads(Path(a.labels).read_text(encoding="utf-8"))
         res.update(label_measures(lab, cells, plan))
+    res.update(heldout(cells, k1 if a.k1 else None, lab, plan))
     return res
+
+
+K1_CONTROL = "probe/C9_deco_first.lean"   # Г2: положительный контроль К1 — украшение, которое удаление строки вынимает
+
+
+def heldout(cells, k1, lab, plan):
+    """Скрытая проверка (PREREG §4, мера S): по своим принятым клеткам (не внешним) — К1 пометил столбец декоративным
+    или обе постановки разметки не нашли заявленный столбец среди существенных областей. Ворота Г2 и Г3."""
+    out = {}
+    bycell = {x["cell"]: x for x in (k1 or {}).get("cells", [])}
+    by = {}
+    for it in (lab or {}).get("items", []):
+        by.setdefault(it["key"], {})[it["labeler"]] = it
+    own = [c for c in cells.values() if c["accepted"] and not c["external"]]
+    rows, f_k1, f_lab, f_any = [], [], [], []
+    for c in own:
+        k = bycell.get(c["file"])
+        k1_state = None if k is None else ("не проверяема" if not k["testable"] else
+                                           ("декоративна" if k["decorative"] else "нужна"))
+        labs = by.get(c["id"], {})
+        sub = {L: c["column"] in labs[L].get("substantive_domains", []) for L in ("L1", "L2") if L in labs}
+        lab_fail = None if len(sub) < 2 else (not sub["L1"] and not sub["L2"])
+        anyfail = (k1_state == "декоративна") or bool(lab_fail)
+        rows.append({"id": c["id"], "column": c["column"], "K1": k1_state, "label_column_substantive": sub,
+                     "label_fail": lab_fail, "fail": anyfail})
+        if k1_state in ("декоративна", "нужна"):
+            f_k1.append(k1_state == "декоративна")
+        if lab_fail is not None:
+            f_lab.append(lab_fail)
+        f_any.append(anyfail)
+    out["S_rows"] = rows
+    out["S_K1"] = prop(sum(f_k1), len(f_k1))
+    out["S_labels"] = prop(sum(f_lab), len(f_lab))
+    out["S_combined"] = prop(sum(f_any), len(f_any))
+    c9 = bycell.get(K1_CONTROL)
+    out["G2_K1_control_flagged"] = None if c9 is None else bool(c9.get("decorative"))
+    ok = 0
+    ctrl = plan.get("label_controls", [])
+    for c in ctrl:
+        labs = by.get(c["file"], {})
+        if all(L in labs and labs[L]["idea"] == c["idea"] for L in ("L1", "L2")):
+            ok += 1
+    out["G3_label_controls_both_correct"] = {"k": ok, "n": len(ctrl), "pass": ok >= 5} if lab else None
+    return out
 
 
 def label_measures(lab, cells, plan):
@@ -315,7 +361,8 @@ def main() -> int:
     Path(a.out).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     if a.md:
         Path(a.md).write_text(md(res), encoding="utf-8")
-    print(json.dumps({k: res[k] for k in ("M1_coverage_core", "M2_rows_ge2_core", "M2_rows_ge3_core")},
+    print(json.dumps({k: res.get(k) for k in ("M1_coverage_core", "M2_rows_ge2_core", "M2_rows_ge3_core", "S_combined",
+                                              "G2_K1_control_flagged", "G3_label_controls_both_correct")},
                      ensure_ascii=False))
     return 0
 

@@ -28,6 +28,8 @@ theorem euclid : Tensor.Rows.InfPrimes := by
       | simpa using Nat.dvd_sub (Nat.minFac_dvd (n.factorial + 1)) hdvd
   exact (Nat.minFac_prime hm).one_lt.ne' (Nat.dvd_one.mp hdvd1)
 
-theorem cell : Tensor.Rows.InfPrimes := Function.const _ euclid isOpen_univ
+-- попытка 8: с `Function.const _ …` тип пространства у `isOpen_univ` не выводился (typeclass instance problem is stuck);
+-- теперь тип задан явно, как в C9
+theorem cell : Tensor.Rows.InfPrimes := Function.const (IsOpen (Set.univ : Set ℤ)) euclid isOpen_univ
 
 end Tensor.Probe.C12
