@@ -34,6 +34,15 @@ api_check.lean:31:8: warning: `Nat.infinite_setOf_prime_modEq_one` has been depr
 Hint: Replace the deprecated name:
   Nat.infinite_setOfP̲r̲e̲d̲_prime_modEq_one
 @Nat.infinite_setOf_prime_modEq_one : ∀ {k : ℕ}, k ≠ 0 → {p | Nat.Prime p ∧ p ≡ 1 [MOD k]}.Infinite
+Nat.not_bddAbove_setOfPred_prime : ¬BddAbove {p | Nat.Prime p}
+Nat.infinite_setOfPred_prime : {p | Nat.Prime p}.Infinite
+@Nat.infinite_setOfPred_prime_modEq_one : ∀ {k : ℕ}, k ≠ 0 → {p | Nat.Prime p ∧ p ≡ 1 [MOD k]}.Infinite
+Nat.Primes.infinite : Infinite Nat.Primes
+inferInstance : Infinite Nat.Primes
+@Nat.nth_mem_of_infinite : ∀ {p : ℕ → Prop}, (Set.ofPred p).Infinite → ∀ (n : ℕ), p (Nat.nth p n)
+api_check.lean:38:8: error(lean.unknownIdentifier): Unknown constant `Nat.exists_prime_ge_modEq_one`
+api_check.lean:39:8: error(lean.unknownIdentifier): Unknown constant `Nat.primeCounting_lt_self`
+@Nat.exists_prime_and_dvd : ∀ {n : ℕ}, n ≠ 1 → ∃ p, Nat.Prime p ∧ p ∣ n
 Nat.fermatNumber : ℕ → ℕ
 Nat.three_le_fermatNumber : ∀ (n : ℕ), 3 ≤ n.fermatNumber
 @Nat.coprime_fermatNumber_fermatNumber : ∀ {m n : ℕ}, m ≠ n → m.fermatNumber.Coprime n.fermatNumber
@@ -49,7 +58,7 @@ ZMod.card_units : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)], Fintype.card (ZMod 
 @Nat.minFac_prime : ∀ {n : ℕ}, n ≠ 1 → Nat.Prime n.minFac
 @Nat.dvd_factorial : ∀ {m n : ℕ}, 0 < m → m ≤ n → m ∣ n.factorial
 @Nat.dvd_add_right : ∀ {a b c : ℕ}, a ∣ b → (a ∣ b + c ↔ a ∣ c)
-api_check.lean:48:8: error(lean.unknownIdentifier): Unknown constant `Nat.dvd_sub'`
+api_check.lean:57:8: error(lean.unknownIdentifier): Unknown constant `Nat.dvd_sub'`
 @Nat.pow_le_pow_right : ∀ {n : ℕ}, n > 0 → ∀ {i j : ℕ}, i ≤ j → n ^ i ≤ n ^ j
 CharP.cast_eq_zero_iff : ∀ (R : Type u_1) {inst : AddMonoidWithOne R} (p : outParam ℕ) [self : CharP R p] (x : ℕ),
   ↑x = 0 ↔ p ∣ x
@@ -58,8 +67,8 @@ CharP.cast_eq_zero_iff : ∀ (R : Type u_1) {inst : AddMonoidWithOne R} (p : out
 @isOpen_univ : ∀ {X : Type u_1} [inst : TopologicalSpace X], IsOpen Set.univ
 @Nat.card_eq_fintype_card : ∀ {α : Type u_1} [inst : Fintype α], Nat.card α = Fintype.card α
 riemannZeta : ℂ → ℂ
-api_check.lean:57:8: error(lean.unknownIdentifier): Unknown constant `Polynomial.exists_prime_dvd`
-api_check.lean:58:8: error(lean.unknownIdentifier): Unknown constant `Nat.Prime.eq_one_of_self_dvd`
+api_check.lean:66:8: error(lean.unknownIdentifier): Unknown constant `Polynomial.exists_prime_dvd`
+api_check.lean:67:8: error(lean.unknownIdentifier): Unknown constant `Nat.Prime.eq_one_of_self_dvd`
 Nat.centralBinom : ℕ → ℕ
 Nat.factorization : ℕ → ℕ →₀ ℕ
 Real.tendsto_sum_range_one_div_nat_succ_atTop : Filter.Tendsto (fun n => ∑ i ∈ Finset.range n, 1 / (↑i + 1))

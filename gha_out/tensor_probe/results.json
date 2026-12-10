@@ -1,19 +1,19 @@
 {
  "summary": {
   "cells": 11,
-  "ok": 5,
+  "ok": 11,
   "verdicts": {
-   "probe/C1_reference.lean": "domain_missing",
-   "probe/C2_euclid.lean": "domain_missing",
+   "probe/C1_reference.lean": "forbidden",
+   "probe/C2_euclid.lean": "accept",
    "probe/C3_deco_have.lean": "domain_missing",
-   "probe/C3b_deco_and.lean": "domain_missing",
+   "probe/C3b_deco_and.lean": "accept",
    "probe/C4_sorry.lean": "axioms",
    "probe/C5_error.lean": "compile",
    "probe/C6_statement.lean": "statement",
-   "probe/C7_transitive.lean": "domain_missing",
+   "probe/C7_transitive.lean": "forbidden",
    "probe/C8_lint.lean": "lint",
-   "cells/InfPrimes/groups_mersenne.lean": "domain_missing",
-   "cells/InfPrimes/nt_fermat_numbers.lean": "domain_missing"
+   "cells/InfPrimes/groups_mersenne.lean": "accept",
+   "cells/InfPrimes/nt_fermat_numbers.lean": "accept"
   }
  },
  "cells": [
@@ -31,10 +31,22 @@
    "forbidden_list": [
     "Nat.exists_infinite_primes",
     "Nat.not_bddAbove_setOf_prime",
-    "Nat.infinite_setOf_prime"
+    "Nat.not_bddAbove_setOfPred_prime",
+    "Nat.infinite_setOf_prime",
+    "Nat.infinite_setOfPred_prime",
+    "Nat.exists_prime_lt_and_le_two_mul",
+    "Nat.bertrand",
+    "Nat.frequently_atTop_modEq_one",
+    "Nat.exists_prime_gt_modEq_one",
+    "Nat.infinite_setOf_prime_modEq_one",
+    "Nat.infinite_setOfPred_prime_modEq_one",
+    "Nat.forall_exists_prime_gt_and_eq_mod",
+    "Nat.Primes.not_summable_one_div",
+    "not_summable_one_div_on_primes",
+    "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.1,
+   "seconds": 3.4,
    "rc": 0,
    "errors": 0,
    "output_head": [],
@@ -44,10 +56,17 @@
      "Classical.choice",
      "Quot.sound"
     ],
-    "closure_size": 124,
-    "forbidden_hits": [],
+    "closure_size": 3177,
+    "forbidden_hits": [
+     "Nat.exists_infinite_primes"
+    ],
     "forbidden_missing": [],
-    "forbidden_paths": [],
+    "forbidden_paths": [
+     [
+      "Tensor.Probe.C1.cell",
+      "Nat.exists_infinite_primes"
+     ]
+    ],
     "locals": [
      "Tensor.Probe.C1.cell"
     ],
@@ -61,15 +80,23 @@
      "c": "Tensor.Rows.InfPrimes",
      "m": "Tensor.Rows",
      "d": "tensor"
+    },
+    {
+     "c": "Nat.exists_infinite_primes",
+     "m": "Mathlib.Data.Nat.Prime.Infinite",
+     "d": "nt"
     }
    ],
    "domain_counts": {
-    "tensor": 1
+    "tensor": 1,
+    "nt": 1
    },
-   "detected": [],
+   "detected": [
+    "nt"
+   ],
    "outside_ns": [],
-   "verdict": "domain_missing",
-   "ok": false
+   "verdict": "forbidden",
+   "ok": true
   },
   {
    "file": "probe/C2_euclid.lean",
@@ -85,10 +112,22 @@
    "forbidden_list": [
     "Nat.exists_infinite_primes",
     "Nat.not_bddAbove_setOf_prime",
-    "Nat.infinite_setOf_prime"
+    "Nat.not_bddAbove_setOfPred_prime",
+    "Nat.infinite_setOf_prime",
+    "Nat.infinite_setOfPred_prime",
+    "Nat.exists_prime_lt_and_le_two_mul",
+    "Nat.bertrand",
+    "Nat.frequently_atTop_modEq_one",
+    "Nat.exists_prime_gt_modEq_one",
+    "Nat.infinite_setOf_prime_modEq_one",
+    "Nat.infinite_setOfPred_prime_modEq_one",
+    "Nat.forall_exists_prime_gt_and_eq_mod",
+    "Nat.Primes.not_summable_one_div",
+    "not_summable_one_div_on_primes",
+    "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.1,
+   "seconds": 3.4,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -118,11 +157,12 @@
      "Classical.choice",
      "Quot.sound"
     ],
-    "closure_size": 124,
+    "closure_size": 3166,
     "forbidden_hits": [],
     "forbidden_missing": [],
     "forbidden_paths": [],
     "locals": [
+     "Tensor.Probe.C2.cell._proof_1_1",
      "Tensor.Probe.C2.cell"
     ],
     "module_variant": "A: findModuleOf?",
@@ -132,18 +172,480 @@
    },
    "direct": [
     {
+     "c": "Nat.dvd_add_right",
+     "m": "Init.Data.Nat.Lemmas",
+     "d": "infra"
+    },
+    {
+     "c": "False",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.Prime",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Preorder.toLT",
+     "m": "Mathlib.Order.Defs.PartialOrder",
+     "d": "order"
+    },
+    {
+     "c": "Dvd.dvd",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Int.natCast_add",
+     "m": "Init.Data.Int.Lemmas",
+     "d": "infra"
+    },
+    {
+     "c": "of_decide_eq_true",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "le_of_le_of_eq",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.dvd_factorial",
+     "m": "Mathlib.Data.Nat.Factorial.Basic",
+     "d": "nt"
+    },
+    {
+     "c": "Nat.Prime.one_lt",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Lean.Omega.Constraint.mk",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.combine_sat'",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Int.add_one_le_of_lt",
+     "m": "Init.Data.Int.Order",
+     "d": "infra"
+    },
+    {
+     "c": "PartialOrder.toPreorder",
+     "m": "Mathlib.Order.Defs.PartialOrder",
+     "d": "order"
+    },
+    {
+     "c": "Nat.dvd_one",
+     "m": "Init.Data.Nat.Dvd",
+     "d": "infra"
+    },
+    {
+     "c": "HSub.hSub",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.add_congr",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.eval",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Option.some",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.mp",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "id",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.minFac",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Nat.minFac_dvd",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "LT.lt.le",
+     "m": "Mathlib.Order.Basic",
+     "d": "order"
+    },
+    {
+     "c": "instDecidableEqBool",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Int.instNegInt",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Int.sub_nonneg_of_le",
+     "m": "Init.Data.Int.Order",
+     "d": "infra"
+    },
+    {
+     "c": "Ne",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "instOfNatNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Int",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "LE.le",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "instLENat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.cast",
+     "m": "Init.Data.Cast",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.sub_congr",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "List.cons",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "LT.lt.ne'",
+     "m": "Mathlib.Order.Basic",
+     "d": "order"
+    },
+    {
      "c": "Tensor.Rows.InfPrimes",
      "m": "Tensor.Rows",
      "d": "tensor"
+    },
+    {
+     "c": "Bool.true",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Option.none",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "instHAdd",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "And",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "instHSub",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "not_le._simp_1",
+     "m": "Mathlib.Order.Defs.LinearOrder",
+     "d": "order"
+    },
+    {
+     "c": "Nat.instDvd",
+     "m": "Init.Data.Nat.Div.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.coordinate_eval_0",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "instOfNat",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "HAdd.hAdd",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.factorial",
+     "m": "Mathlib.Data.Nat.Factorial.Basic",
+     "d": "nt"
+    },
+    {
+     "c": "Nat.instPreorder",
+     "m": "Mathlib.Data.Nat.Basic",
+     "d": "data"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.mk",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Coeffs.ofList",
+     "m": "Init.Omega.Coeffs",
+     "d": "infra"
+    },
+    {
+     "c": "Nat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.addEquality_sat",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "And.intro",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "LT.lt",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.add_eval",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.sub_eval",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.coordinate",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Exists.intro",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Iff.mp",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Decidable.byContradiction",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Bool",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Int.instAdd",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.instAdd",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "instAddNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.refl",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.ofNat_lt_of_lt",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "Int.instSub",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.minFac_pos",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "instNatCastInt",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "instLTNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.ofNat_congr",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "OfNat.ofNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.symm",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.addInequality_sat",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Decidable.decide",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "LinearOrder.toPartialOrder",
+     "m": "Mathlib.Order.Defs.LinearOrder",
+     "d": "order"
+    },
+    {
+     "c": "Nat.factorial_pos",
+     "m": "Mathlib.Data.Nat.Factorial.Basic",
+     "d": "nt"
+    },
+    {
+     "c": "Eq",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.instSub",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Not",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.decLe",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Neg.neg",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.minFac_prime",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Int.instLEInt",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.trans",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.isImpossible",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Int.sub_eq_zero_of_eq",
+     "m": "Init.Data.Int.Lemmas",
+     "d": "infra"
+    },
+    {
+     "c": "List.nil",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.instLinearOrder",
+     "m": "Mathlib.Data.Nat.Basic",
+     "d": "data"
     }
    ],
    "domain_counts": {
-    "tensor": 1
+    "infra": 74,
+    "nt": 9,
+    "order": 6,
+    "tensor": 1,
+    "data": 2
    },
-   "detected": [],
+   "detected": [
+    "nt",
+    "order"
+   ],
    "outside_ns": [],
-   "verdict": "domain_missing",
-   "ok": false
+   "verdict": "accept",
+   "ok": true
   },
   {
    "file": "probe/C3_deco_have.lean",
@@ -159,10 +661,22 @@
    "forbidden_list": [
     "Nat.exists_infinite_primes",
     "Nat.not_bddAbove_setOf_prime",
-    "Nat.infinite_setOf_prime"
+    "Nat.not_bddAbove_setOfPred_prime",
+    "Nat.infinite_setOf_prime",
+    "Nat.infinite_setOfPred_prime",
+    "Nat.exists_prime_lt_and_le_two_mul",
+    "Nat.bertrand",
+    "Nat.frequently_atTop_modEq_one",
+    "Nat.exists_prime_gt_modEq_one",
+    "Nat.infinite_setOf_prime_modEq_one",
+    "Nat.infinite_setOfPred_prime_modEq_one",
+    "Nat.forall_exists_prime_gt_and_eq_mod",
+    "Nat.Primes.not_summable_one_div",
+    "not_summable_one_div_on_primes",
+    "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.0,
+   "seconds": 3.4,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -192,12 +706,13 @@
      "Classical.choice",
      "Quot.sound"
     ],
-    "closure_size": 124,
+    "closure_size": 3567,
     "forbidden_hits": [],
     "forbidden_missing": [],
     "forbidden_paths": [],
     "locals": [
-     "Tensor.Probe.C3.cell"
+     "Tensor.Probe.C3.cell",
+     "Tensor.Probe.C3.cell._proof_1_1"
     ],
     "module_variant": "A: findModuleOf?",
     "row": "Tensor.Rows.InfPrimes",
@@ -206,15 +721,477 @@
    },
    "direct": [
     {
+     "c": "Nat.dvd_add_right",
+     "m": "Init.Data.Nat.Lemmas",
+     "d": "infra"
+    },
+    {
+     "c": "False",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.Prime",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Preorder.toLT",
+     "m": "Mathlib.Order.Defs.PartialOrder",
+     "d": "order"
+    },
+    {
+     "c": "Dvd.dvd",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Int.natCast_add",
+     "m": "Init.Data.Int.Lemmas",
+     "d": "infra"
+    },
+    {
+     "c": "of_decide_eq_true",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "le_of_le_of_eq",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.dvd_factorial",
+     "m": "Mathlib.Data.Nat.Factorial.Basic",
+     "d": "nt"
+    },
+    {
+     "c": "Nat.Prime.one_lt",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Lean.Omega.Constraint.mk",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.combine_sat'",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Int.add_one_le_of_lt",
+     "m": "Init.Data.Int.Order",
+     "d": "infra"
+    },
+    {
+     "c": "PartialOrder.toPreorder",
+     "m": "Mathlib.Order.Defs.PartialOrder",
+     "d": "order"
+    },
+    {
+     "c": "Nat.dvd_one",
+     "m": "Init.Data.Nat.Dvd",
+     "d": "infra"
+    },
+    {
+     "c": "HSub.hSub",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.add_congr",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.eval",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Option.some",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.mp",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "id",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.minFac",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Nat.minFac_dvd",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "LT.lt.le",
+     "m": "Mathlib.Order.Basic",
+     "d": "order"
+    },
+    {
+     "c": "instDecidableEqBool",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Int.instNegInt",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Int.sub_nonneg_of_le",
+     "m": "Init.Data.Int.Order",
+     "d": "infra"
+    },
+    {
+     "c": "Ne",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "instOfNatNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Int",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "LE.le",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "instLENat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.cast",
+     "m": "Init.Data.Cast",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.sub_congr",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "List.cons",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "LT.lt.ne'",
+     "m": "Mathlib.Order.Basic",
+     "d": "order"
+    },
+    {
      "c": "Tensor.Rows.InfPrimes",
      "m": "Tensor.Rows",
      "d": "tensor"
+    },
+    {
+     "c": "Bool.true",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Option.none",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "instHAdd",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "And",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "instHSub",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "not_le._simp_1",
+     "m": "Mathlib.Order.Defs.LinearOrder",
+     "d": "order"
+    },
+    {
+     "c": "Nat.instDvd",
+     "m": "Init.Data.Nat.Div.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.coordinate_eval_0",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "instOfNat",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "HAdd.hAdd",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.factorial",
+     "m": "Mathlib.Data.Nat.Factorial.Basic",
+     "d": "nt"
+    },
+    {
+     "c": "Nat.instPreorder",
+     "m": "Mathlib.Data.Nat.Basic",
+     "d": "data"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.mk",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Coeffs.ofList",
+     "m": "Init.Omega.Coeffs",
+     "d": "infra"
+    },
+    {
+     "c": "Nat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.addEquality_sat",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "And.intro",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "LT.lt",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.add_eval",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.sub_eval",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.coordinate",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Exists.intro",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Iff.mp",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Decidable.byContradiction",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Bool",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Int.instAdd",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.instAdd",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "instAddNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.refl",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.ofNat_lt_of_lt",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "Int.instSub",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.minFac_pos",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "instNatCastInt",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "instLTNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.ofNat_congr",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "OfNat.ofNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.symm",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.addInequality_sat",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Decidable.decide",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "LinearOrder.toPartialOrder",
+     "m": "Mathlib.Order.Defs.LinearOrder",
+     "d": "order"
+    },
+    {
+     "c": "Nat.factorial_pos",
+     "m": "Mathlib.Data.Nat.Factorial.Basic",
+     "d": "nt"
+    },
+    {
+     "c": "Eq",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.instSub",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Not",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.decLe",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Neg.neg",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.minFac_prime",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Int.instLEInt",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.trans",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.isImpossible",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Int.sub_eq_zero_of_eq",
+     "m": "Init.Data.Int.Lemmas",
+     "d": "infra"
+    },
+    {
+     "c": "List.nil",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.instLinearOrder",
+     "m": "Mathlib.Data.Nat.Basic",
+     "d": "data"
     }
    ],
    "domain_counts": {
-    "tensor": 1
+    "infra": 74,
+    "nt": 9,
+    "order": 6,
+    "tensor": 1,
+    "data": 2
    },
-   "detected": [],
+   "detected": [
+    "nt",
+    "order"
+   ],
    "outside_ns": [],
    "verdict": "domain_missing",
    "ok": true
@@ -233,10 +1210,22 @@
    "forbidden_list": [
     "Nat.exists_infinite_primes",
     "Nat.not_bddAbove_setOf_prime",
-    "Nat.infinite_setOf_prime"
+    "Nat.not_bddAbove_setOfPred_prime",
+    "Nat.infinite_setOf_prime",
+    "Nat.infinite_setOfPred_prime",
+    "Nat.exists_prime_lt_and_le_two_mul",
+    "Nat.bertrand",
+    "Nat.frequently_atTop_modEq_one",
+    "Nat.exists_prime_gt_modEq_one",
+    "Nat.infinite_setOf_prime_modEq_one",
+    "Nat.infinite_setOfPred_prime_modEq_one",
+    "Nat.forall_exists_prime_gt_and_eq_mod",
+    "Nat.Primes.not_summable_one_div",
+    "not_summable_one_div_on_primes",
+    "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.1,
+   "seconds": 3.4,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -266,12 +1255,14 @@
      "Classical.choice",
      "Quot.sound"
     ],
-    "closure_size": 124,
+    "closure_size": 3568,
     "forbidden_hits": [],
     "forbidden_missing": [],
     "forbidden_paths": [],
     "locals": [
-     "Tensor.Probe.C3b.cell"
+     "Tensor.Probe.C3b.euclid",
+     "Tensor.Probe.C3b.cell",
+     "Tensor.Probe.C3b.euclid._proof_1_1"
     ],
     "module_variant": "A: findModuleOf?",
     "row": "Tensor.Rows.InfPrimes",
@@ -280,18 +1271,507 @@
    },
    "direct": [
     {
+     "c": "Nat.dvd_add_right",
+     "m": "Init.Data.Nat.Lemmas",
+     "d": "infra"
+    },
+    {
+     "c": "False",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.Prime",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Preorder.toLT",
+     "m": "Mathlib.Order.Defs.PartialOrder",
+     "d": "order"
+    },
+    {
+     "c": "Dvd.dvd",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Int.natCast_add",
+     "m": "Init.Data.Int.Lemmas",
+     "d": "infra"
+    },
+    {
+     "c": "of_decide_eq_true",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "le_of_le_of_eq",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.dvd_factorial",
+     "m": "Mathlib.Data.Nat.Factorial.Basic",
+     "d": "nt"
+    },
+    {
+     "c": "Nat.Prime.one_lt",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Lean.Omega.Constraint.mk",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.combine_sat'",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Set.univ",
+     "m": "Mathlib.Data.Set.Defs",
+     "d": "data"
+    },
+    {
+     "c": "Int.add_one_le_of_lt",
+     "m": "Init.Data.Int.Order",
+     "d": "infra"
+    },
+    {
+     "c": "PartialOrder.toPreorder",
+     "m": "Mathlib.Order.Defs.PartialOrder",
+     "d": "order"
+    },
+    {
+     "c": "Nat.dvd_one",
+     "m": "Init.Data.Nat.Dvd",
+     "d": "infra"
+    },
+    {
+     "c": "HSub.hSub",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.add_congr",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.eval",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Option.some",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.mp",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "id",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.minFac",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Nat.minFac_dvd",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "LT.lt.le",
+     "m": "Mathlib.Order.Basic",
+     "d": "order"
+    },
+    {
+     "c": "instDecidableEqBool",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "instTopologicalSpaceInt",
+     "m": "Mathlib.Topology.Order",
+     "d": "topology"
+    },
+    {
+     "c": "Int.instNegInt",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Int.sub_nonneg_of_le",
+     "m": "Init.Data.Int.Order",
+     "d": "infra"
+    },
+    {
+     "c": "Ne",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "instOfNatNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Int",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "LE.le",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "instLENat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.cast",
+     "m": "Init.Data.Cast",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.sub_congr",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "isOpen_univ",
+     "m": "Mathlib.Topology.Defs.Basic",
+     "d": "topology"
+    },
+    {
+     "c": "List.cons",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "LT.lt.ne'",
+     "m": "Mathlib.Order.Basic",
+     "d": "order"
+    },
+    {
      "c": "Tensor.Rows.InfPrimes",
      "m": "Tensor.Rows",
      "d": "tensor"
+    },
+    {
+     "c": "Bool.true",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Option.none",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "instHAdd",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "And",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "instHSub",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "not_le._simp_1",
+     "m": "Mathlib.Order.Defs.LinearOrder",
+     "d": "order"
+    },
+    {
+     "c": "Nat.instDvd",
+     "m": "Init.Data.Nat.Div.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "And.right",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.coordinate_eval_0",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "instOfNat",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "HAdd.hAdd",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.factorial",
+     "m": "Mathlib.Data.Nat.Factorial.Basic",
+     "d": "nt"
+    },
+    {
+     "c": "Nat.instPreorder",
+     "m": "Mathlib.Data.Nat.Basic",
+     "d": "data"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.mk",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Coeffs.ofList",
+     "m": "Init.Omega.Coeffs",
+     "d": "infra"
+    },
+    {
+     "c": "Nat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.addEquality_sat",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "And.intro",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "LT.lt",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.add_eval",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.sub_eval",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.coordinate",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Exists.intro",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Iff.mp",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Decidable.byContradiction",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Bool",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Int.instAdd",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.instAdd",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "instAddNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.refl",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.ofNat_lt_of_lt",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "Int.instSub",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "IsOpen",
+     "m": "Mathlib.Topology.Defs.Basic",
+     "d": "topology"
+    },
+    {
+     "c": "Nat.minFac_pos",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "instNatCastInt",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "instLTNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.ofNat_congr",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "OfNat.ofNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.symm",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.addInequality_sat",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Decidable.decide",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "LinearOrder.toPartialOrder",
+     "m": "Mathlib.Order.Defs.LinearOrder",
+     "d": "order"
+    },
+    {
+     "c": "Nat.factorial_pos",
+     "m": "Mathlib.Data.Nat.Factorial.Basic",
+     "d": "nt"
+    },
+    {
+     "c": "Eq",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.instSub",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Not",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.decLe",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Neg.neg",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.minFac_prime",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Int.instLEInt",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.trans",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.isImpossible",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Int.sub_eq_zero_of_eq",
+     "m": "Init.Data.Int.Lemmas",
+     "d": "infra"
+    },
+    {
+     "c": "List.nil",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.instLinearOrder",
+     "m": "Mathlib.Data.Nat.Basic",
+     "d": "data"
     }
    ],
    "domain_counts": {
+    "infra": 75,
+    "nt": 9,
+    "order": 6,
+    "data": 3,
+    "topology": 3,
     "tensor": 1
    },
-   "detected": [],
+   "detected": [
+    "nt",
+    "order",
+    "topology"
+   ],
    "outside_ns": [],
-   "verdict": "domain_missing",
-   "ok": false
+   "verdict": "accept",
+   "ok": true
   },
   {
    "file": "probe/C4_sorry.lean",
@@ -307,10 +1787,22 @@
    "forbidden_list": [
     "Nat.exists_infinite_primes",
     "Nat.not_bddAbove_setOf_prime",
-    "Nat.infinite_setOf_prime"
+    "Nat.not_bddAbove_setOfPred_prime",
+    "Nat.infinite_setOf_prime",
+    "Nat.infinite_setOfPred_prime",
+    "Nat.exists_prime_lt_and_le_two_mul",
+    "Nat.bertrand",
+    "Nat.frequently_atTop_modEq_one",
+    "Nat.exists_prime_gt_modEq_one",
+    "Nat.infinite_setOf_prime_modEq_one",
+    "Nat.infinite_setOfPred_prime_modEq_one",
+    "Nat.forall_exists_prime_gt_and_eq_mod",
+    "Nat.Primes.not_summable_one_div",
+    "not_summable_one_div_on_primes",
+    "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.1,
+   "seconds": 3.3,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -321,7 +1813,7 @@
      "propext",
      "sorryAx"
     ],
-    "closure_size": 124,
+    "closure_size": 174,
     "forbidden_hits": [],
     "forbidden_missing": [],
     "forbidden_paths": [],
@@ -335,12 +1827,58 @@
    },
    "direct": [
     {
+     "c": "sorryAx",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "instOfNatNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Name.num",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Name.str",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Name.anonymous",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
      "c": "Tensor.Rows.InfPrimes",
      "m": "Tensor.Rows",
      "d": "tensor"
+    },
+    {
+     "c": "Nat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Name",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "OfNat.ofNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Bool.false",
+     "m": "Init.Prelude",
+     "d": "infra"
     }
    ],
    "domain_counts": {
+    "infra": 9,
     "tensor": 1
    },
    "detected": [],
@@ -362,10 +1900,22 @@
    "forbidden_list": [
     "Nat.exists_infinite_primes",
     "Nat.not_bddAbove_setOf_prime",
-    "Nat.infinite_setOf_prime"
+    "Nat.not_bddAbove_setOfPred_prime",
+    "Nat.infinite_setOf_prime",
+    "Nat.infinite_setOfPred_prime",
+    "Nat.exists_prime_lt_and_le_two_mul",
+    "Nat.bertrand",
+    "Nat.frequently_atTop_modEq_one",
+    "Nat.exists_prime_gt_modEq_one",
+    "Nat.infinite_setOf_prime_modEq_one",
+    "Nat.infinite_setOfPred_prime_modEq_one",
+    "Nat.forall_exists_prime_gt_and_eq_mod",
+    "Nat.Primes.not_summable_one_div",
+    "not_summable_one_div_on_primes",
+    "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.0,
+   "seconds": 3.3,
    "rc": 1,
    "errors": 1,
    "output_head": [
@@ -381,7 +1931,7 @@
      "propext",
      "sorryAx"
     ],
-    "closure_size": 124,
+    "closure_size": 174,
     "forbidden_hits": [],
     "forbidden_missing": [],
     "forbidden_paths": [],
@@ -395,12 +1945,58 @@
    },
    "direct": [
     {
+     "c": "sorryAx",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "instOfNatNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Name.num",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Name.str",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Name.anonymous",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
      "c": "Tensor.Rows.InfPrimes",
      "m": "Tensor.Rows",
      "d": "tensor"
+    },
+    {
+     "c": "Bool.true",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Name",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "OfNat.ofNat",
+     "m": "Init.Prelude",
+     "d": "infra"
     }
    ],
    "domain_counts": {
+    "infra": 9,
     "tensor": 1
    },
    "detected": [],
@@ -422,10 +2018,22 @@
    "forbidden_list": [
     "Nat.exists_infinite_primes",
     "Nat.not_bddAbove_setOf_prime",
-    "Nat.infinite_setOf_prime"
+    "Nat.not_bddAbove_setOfPred_prime",
+    "Nat.infinite_setOf_prime",
+    "Nat.infinite_setOfPred_prime",
+    "Nat.exists_prime_lt_and_le_two_mul",
+    "Nat.bertrand",
+    "Nat.frequently_atTop_modEq_one",
+    "Nat.exists_prime_gt_modEq_one",
+    "Nat.infinite_setOf_prime_modEq_one",
+    "Nat.infinite_setOfPred_prime_modEq_one",
+    "Nat.forall_exists_prime_gt_and_eq_mod",
+    "Nat.Primes.not_summable_one_div",
+    "not_summable_one_div_on_primes",
+    "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.0,
+   "seconds": 3.3,
    "rc": 0,
    "errors": 0,
    "output_head": [],
@@ -435,7 +2043,7 @@
      "Classical.choice",
      "Quot.sound"
     ],
-    "closure_size": 117,
+    "closure_size": 1803,
     "forbidden_hits": [],
     "forbidden_missing": [],
     "forbidden_paths": [],
@@ -459,14 +2067,34 @@
      "d": "infra"
     },
     {
+     "c": "instOfNatNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.prime_two",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
      "c": "Nat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Exists.intro",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "OfNat.ofNat",
      "m": "Init.Prelude",
      "d": "infra"
     }
    ],
    "domain_counts": {
-    "nt": 1,
-    "infra": 2
+    "nt": 2,
+    "infra": 5
    },
    "detected": [
     "nt"
@@ -491,7 +2119,7 @@
     "Nat.exists_infinite_primes"
    ],
    "lint": [],
-   "seconds": 3.0,
+   "seconds": 3.4,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -512,10 +2140,20 @@
      "Classical.choice",
      "Quot.sound"
     ],
-    "closure_size": 124,
-    "forbidden_hits": [],
+    "closure_size": 4695,
+    "forbidden_hits": [
+     "Nat.exists_infinite_primes"
+    ],
     "forbidden_missing": [],
-    "forbidden_paths": [],
+    "forbidden_paths": [
+     [
+      "Tensor.Probe.C7.cell",
+      "Nat.infinite_setOf_prime",
+      "Nat.infinite_setOfPred_prime",
+      "Nat.not_bddAbove_setOfPred_prime",
+      "Nat.exists_infinite_primes"
+     ]
+    ],
     "locals": [
      "Tensor.Probe.C7.cell"
     ],
@@ -526,18 +2164,170 @@
    },
    "direct": [
     {
+     "c": "Set.Infinite.exists_gt",
+     "m": "Mathlib.Order.Interval.Finset.Basic",
+     "d": "order"
+    },
+    {
+     "c": "Nat.Prime",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Nat.infinite_setOf_prime",
+     "m": "Mathlib.Data.Nat.PrimeFin",
+     "d": "data"
+    },
+    {
+     "c": "Set.ofPred",
+     "m": "Mathlib.Data.Set.Defs",
+     "d": "data"
+    },
+    {
+     "c": "PartialOrder.toPreorder",
+     "m": "Mathlib.Order.Defs.PartialOrder",
+     "d": "order"
+    },
+    {
+     "c": "Nat.instLocallyFiniteOrder",
+     "m": "Mathlib.Order.Interval.Finset.Nat",
+     "d": "order"
+    },
+    {
+     "c": "Membership.mem",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Exists",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "SemilatticeInf.toPartialOrder",
+     "m": "Mathlib.Order.Defs.Lattice",
+     "d": "order"
+    },
+    {
+     "c": "LocallyFiniteOrder.toLocallyFiniteOrderBot",
+     "m": "Mathlib.Order.Interval.Finset.Defs",
+     "d": "order"
+    },
+    {
+     "c": "DistribLattice.toLattice",
+     "m": "Mathlib.Order.Defs.Lattice",
+     "d": "order"
+    },
+    {
+     "c": "LT.lt.le",
+     "m": "Mathlib.Order.Basic",
+     "d": "order"
+    },
+    {
+     "c": "LE.le",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "instLENat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "And.casesOn",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
      "c": "Tensor.Rows.InfPrimes",
      "m": "Tensor.Rows",
      "d": "tensor"
+    },
+    {
+     "c": "And",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Exists.casesOn",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.instPreorder",
+     "m": "Mathlib.Data.Nat.Basic",
+     "d": "data"
+    },
+    {
+     "c": "Nat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "And.intro",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "LT.lt",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Exists.intro",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "instLTNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.instOrderBot",
+     "m": "Mathlib.Order.Nat",
+     "d": "order"
+    },
+    {
+     "c": "Set.instMembership",
+     "m": "Mathlib.Data.Set.Defs",
+     "d": "data"
+    },
+    {
+     "c": "instDistribLatticeOfLinearOrder",
+     "m": "Mathlib.Order.Lattice",
+     "d": "order"
+    },
+    {
+     "c": "Lattice.toSemilatticeInf",
+     "m": "Mathlib.Order.Defs.Lattice",
+     "d": "order"
+    },
+    {
+     "c": "Set",
+     "m": "Mathlib.Data.Set.Defs",
+     "d": "data"
+    },
+    {
+     "c": "Nat.instLinearOrder",
+     "m": "Mathlib.Data.Nat.Basic",
+     "d": "data"
     }
    ],
    "domain_counts": {
+    "order": 10,
+    "nt": 1,
+    "data": 6,
+    "infra": 12,
     "tensor": 1
    },
-   "detected": [],
+   "detected": [
+    "nt",
+    "order"
+   ],
    "outside_ns": [],
-   "verdict": "domain_missing",
-   "ok": false
+   "verdict": "forbidden",
+   "ok": true
   },
   {
    "file": "probe/C8_lint.lean",
@@ -553,13 +2343,25 @@
    "forbidden_list": [
     "Nat.exists_infinite_primes",
     "Nat.not_bddAbove_setOf_prime",
-    "Nat.infinite_setOf_prime"
+    "Nat.not_bddAbove_setOfPred_prime",
+    "Nat.infinite_setOf_prime",
+    "Nat.infinite_setOfPred_prime",
+    "Nat.exists_prime_lt_and_le_two_mul",
+    "Nat.bertrand",
+    "Nat.frequently_atTop_modEq_one",
+    "Nat.exists_prime_gt_modEq_one",
+    "Nat.infinite_setOf_prime_modEq_one",
+    "Nat.infinite_setOfPred_prime_modEq_one",
+    "Nat.forall_exists_prime_gt_and_eq_mod",
+    "Nat.Primes.not_summable_one_div",
+    "not_summable_one_div_on_primes",
+    "Nat.Primes.summable_rpow"
    ],
    "lint": [
     "set_option debug.*",
     "skipKernelTC"
    ],
-   "seconds": 3.1,
+   "seconds": 3.3,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -589,12 +2391,13 @@
      "Classical.choice",
      "Quot.sound"
     ],
-    "closure_size": 124,
+    "closure_size": 3166,
     "forbidden_hits": [],
     "forbidden_missing": [],
     "forbidden_paths": [],
     "locals": [
-     "Tensor.Probe.C8.cell"
+     "Tensor.Probe.C8.cell",
+     "Tensor.Probe.C8.cell._proof_1_1"
     ],
     "module_variant": "A: findModuleOf?",
     "row": "Tensor.Rows.InfPrimes",
@@ -603,15 +2406,477 @@
    },
    "direct": [
     {
+     "c": "Nat.dvd_add_right",
+     "m": "Init.Data.Nat.Lemmas",
+     "d": "infra"
+    },
+    {
+     "c": "False",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.Prime",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Preorder.toLT",
+     "m": "Mathlib.Order.Defs.PartialOrder",
+     "d": "order"
+    },
+    {
+     "c": "Dvd.dvd",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Int.natCast_add",
+     "m": "Init.Data.Int.Lemmas",
+     "d": "infra"
+    },
+    {
+     "c": "of_decide_eq_true",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "le_of_le_of_eq",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.dvd_factorial",
+     "m": "Mathlib.Data.Nat.Factorial.Basic",
+     "d": "nt"
+    },
+    {
+     "c": "Nat.Prime.one_lt",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Lean.Omega.Constraint.mk",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.combine_sat'",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Int.add_one_le_of_lt",
+     "m": "Init.Data.Int.Order",
+     "d": "infra"
+    },
+    {
+     "c": "PartialOrder.toPreorder",
+     "m": "Mathlib.Order.Defs.PartialOrder",
+     "d": "order"
+    },
+    {
+     "c": "Nat.dvd_one",
+     "m": "Init.Data.Nat.Dvd",
+     "d": "infra"
+    },
+    {
+     "c": "HSub.hSub",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.add_congr",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.eval",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Option.some",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.mp",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "id",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.minFac",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Nat.minFac_dvd",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "LT.lt.le",
+     "m": "Mathlib.Order.Basic",
+     "d": "order"
+    },
+    {
+     "c": "instDecidableEqBool",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Int.instNegInt",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Int.sub_nonneg_of_le",
+     "m": "Init.Data.Int.Order",
+     "d": "infra"
+    },
+    {
+     "c": "Ne",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "instOfNatNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Int",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "LE.le",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "instLENat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.cast",
+     "m": "Init.Data.Cast",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.sub_congr",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "List.cons",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "LT.lt.ne'",
+     "m": "Mathlib.Order.Basic",
+     "d": "order"
+    },
+    {
      "c": "Tensor.Rows.InfPrimes",
      "m": "Tensor.Rows",
      "d": "tensor"
+    },
+    {
+     "c": "Bool.true",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Option.none",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "instHAdd",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "And",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "instHSub",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "not_le._simp_1",
+     "m": "Mathlib.Order.Defs.LinearOrder",
+     "d": "order"
+    },
+    {
+     "c": "Nat.instDvd",
+     "m": "Init.Data.Nat.Div.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.coordinate_eval_0",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "instOfNat",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "HAdd.hAdd",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.factorial",
+     "m": "Mathlib.Data.Nat.Factorial.Basic",
+     "d": "nt"
+    },
+    {
+     "c": "Nat.instPreorder",
+     "m": "Mathlib.Data.Nat.Basic",
+     "d": "data"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.mk",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Coeffs.ofList",
+     "m": "Init.Omega.Coeffs",
+     "d": "infra"
+    },
+    {
+     "c": "Nat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.addEquality_sat",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "And.intro",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "LT.lt",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.add_eval",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.sub_eval",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.coordinate",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Exists.intro",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Iff.mp",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Decidable.byContradiction",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Bool",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Int.instAdd",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.instAdd",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "instAddNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.refl",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.ofNat_lt_of_lt",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "Int.instSub",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.minFac_pos",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "instNatCastInt",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "instLTNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.ofNat_congr",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "OfNat.ofNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.symm",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.addInequality_sat",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Decidable.decide",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "LinearOrder.toPartialOrder",
+     "m": "Mathlib.Order.Defs.LinearOrder",
+     "d": "order"
+    },
+    {
+     "c": "Nat.factorial_pos",
+     "m": "Mathlib.Data.Nat.Factorial.Basic",
+     "d": "nt"
+    },
+    {
+     "c": "Eq",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.instSub",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Not",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.decLe",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Neg.neg",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.minFac_prime",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Int.instLEInt",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.trans",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.isImpossible",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Int.sub_eq_zero_of_eq",
+     "m": "Init.Data.Int.Lemmas",
+     "d": "infra"
+    },
+    {
+     "c": "List.nil",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.instLinearOrder",
+     "m": "Mathlib.Data.Nat.Basic",
+     "d": "data"
     }
    ],
    "domain_counts": {
-    "tensor": 1
+    "infra": 74,
+    "nt": 9,
+    "order": 6,
+    "tensor": 1,
+    "data": 2
    },
-   "detected": [],
+   "detected": [
+    "nt",
+    "order"
+   ],
    "outside_ns": [],
    "verdict": "lint",
    "ok": true
@@ -631,10 +2896,22 @@
    "forbidden_list": [
     "Nat.exists_infinite_primes",
     "Nat.not_bddAbove_setOf_prime",
-    "Nat.infinite_setOf_prime"
+    "Nat.not_bddAbove_setOfPred_prime",
+    "Nat.infinite_setOf_prime",
+    "Nat.infinite_setOfPred_prime",
+    "Nat.exists_prime_lt_and_le_two_mul",
+    "Nat.bertrand",
+    "Nat.frequently_atTop_modEq_one",
+    "Nat.exists_prime_gt_modEq_one",
+    "Nat.infinite_setOf_prime_modEq_one",
+    "Nat.infinite_setOfPred_prime_modEq_one",
+    "Nat.forall_exists_prime_gt_and_eq_mod",
+    "Nat.Primes.not_summable_one_div",
+    "not_summable_one_div_on_primes",
+    "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.2,
+   "seconds": 3.8,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -696,12 +2973,18 @@
      "Classical.choice",
      "Quot.sound"
     ],
-    "closure_size": 124,
+    "closure_size": 8975,
     "forbidden_hits": [],
     "forbidden_missing": [],
     "forbidden_paths": [],
     "locals": [
-     "Tensor.Cells.InfPrimes.GroupsMersenne.cell"
+     "Tensor.Cells.InfPrimes.GroupsMersenne.bigger._proof_1_4",
+     "Tensor.Cells.InfPrimes.GroupsMersenne.cell._proof_1_1",
+     "Tensor.Cells.InfPrimes.GroupsMersenne.bigger",
+     "Tensor.Cells.InfPrimes.GroupsMersenne.bigger._proof_1_1",
+     "Tensor.Cells.InfPrimes.GroupsMersenne.bigger._proof_1_3",
+     "Tensor.Cells.InfPrimes.GroupsMersenne.cell",
+     "Tensor.Cells.InfPrimes.GroupsMersenne.bigger._proof_1_2"
     ],
     "module_variant": "A: findModuleOf?",
     "row": "Tensor.Rows.InfPrimes",
@@ -710,18 +2993,1336 @@
    },
    "direct": [
     {
+     "c": "Iff.mpr",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "instPowNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "AddGroup.toSubtractionMonoid",
+     "m": "Mathlib.Algebra.Group.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Mathlib.Tactic.Ring.Common.neg_zero",
+     "m": "Mathlib.Tactic.Ring.Common",
+     "d": "infra"
+    },
+    {
+     "c": "Units.val",
+     "m": "Mathlib.Algebra.Group.Units.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Eq.mpr",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "NegZeroClass.toNeg",
+     "m": "Mathlib.Algebra.Group.DivInvMonoid",
+     "d": "algebra"
+    },
+    {
+     "c": "Nat.lt_of_not_le",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "NonAssocSemiring.toAddCommMonoidWithOne",
+     "m": "Mathlib.Algebra.Ring.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Nat.zero_le",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "MulOne.toOne",
+     "m": "Mathlib.Algebra.Group.Monoid",
+     "d": "algebra"
+    },
+    {
+     "c": "False",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.instMulZeroClass",
+     "m": "Mathlib.Algebra.GroupWithZero.Nat",
+     "d": "algebra"
+    },
+    {
+     "c": "Mathlib.Meta.NormNum.isNat_add",
+     "m": "Mathlib.Tactic.NormNum.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.recAux",
+     "m": "Init.Data.Nat.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.Prime",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Dvd.dvd",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "NeZero.one",
+     "m": "Mathlib.Algebra.GroupWithZero.NeZero",
+     "d": "algebra"
+    },
+    {
+     "c": "Mathlib.Tactic.Ring.Common.neg_add",
+     "m": "Mathlib.Tactic.Ring.Common",
+     "d": "infra"
+    },
+    {
+     "c": "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+     "m": "Mathlib.Algebra.Order.GroupWithZero.Canonical",
+     "d": "algebra"
+    },
+    {
+     "c": "Int.natCast_add",
+     "m": "Init.Data.Int.Lemmas",
+     "d": "infra"
+    },
+    {
+     "c": "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+     "m": "Mathlib.Tactic.Ring.Common",
+     "d": "infra"
+    },
+    {
+     "c": "of_decide_eq_true",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.rawCast",
+     "m": "Mathlib.Tactic.NormNum.Result",
+     "d": "infra"
+    },
+    {
+     "c": "ZMod.commRing",
+     "m": "Mathlib.Data.ZMod.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "le_of_le_of_eq",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.instOne",
+     "m": "Mathlib.Algebra.Group.Nat.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "outParam",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.Prime.one_lt",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Monoid.toMulOneClass",
+     "m": "Mathlib.Algebra.Group.Monoid",
+     "d": "algebra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.mk",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "AddGroupWithOne.toAddGroup",
+     "m": "Mathlib.Data.Int.Cast.Defs",
+     "d": "data"
+    },
+    {
+     "c": "Lean.Omega.Constraint.combine_sat'",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "congrArg",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "CommSemiring.toSemiring",
+     "m": "Mathlib.Algebra.Ring.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Nat.cast_sub",
+     "m": "Mathlib.Data.Int.Cast.Basic",
+     "d": "data"
+    },
+    {
+     "c": "sub_eq_zero",
+     "m": "Mathlib.Algebra.Group.Basic",
+     "d": "algebra"
+    },
+    {
+     "c": "Nat.instMonoid",
+     "m": "Mathlib.Algebra.Group.Nat.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "False.elim",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "ZMod.fintype",
+     "m": "Mathlib.Data.ZMod.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "AddMonoid.toAddZeroClass",
+     "m": "Mathlib.Algebra.Group.Monoid",
+     "d": "algebra"
+    },
+    {
+     "c": "Int.rawCast",
+     "m": "Mathlib.Tactic.NormNum.Result",
+     "d": "infra"
+    },
+    {
+     "c": "Int.add_one_le_of_lt",
+     "m": "Init.Data.Int.Order",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.instAtLeastTwoHAddOfNat",
+     "m": "Mathlib.Data.Nat.Init",
+     "d": "data"
+    },
+    {
+     "c": "ZMod.decidableEq",
+     "m": "Mathlib.Data.ZMod.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "AddGroupWithOne.toAddMonoidWithOne",
+     "m": "Mathlib.Data.Int.Cast.Defs",
+     "d": "data"
+    },
+    {
+     "c": "HSub.hSub",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.ofNat_sub_dichotomy",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.add_congr",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "AddCancelMonoid.toAddRightCancelMonoid",
+     "m": "Mathlib.Algebra.Group.Monoid",
+     "d": "algebra"
+    },
+    {
+     "c": "Mathlib.Meta.NormNum.IsNat.of_raw",
+     "m": "Mathlib.Tactic.NormNum.Result",
+     "d": "infra"
+    },
+    {
+     "c": "DivisionSemiring.toGroupWithZero",
+     "m": "Mathlib.Algebra.Field.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.eval",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "orderOf_dvd_of_pow_eq_one",
+     "m": "Mathlib.GroupTheory.OrderOfElement",
+     "d": "groups"
+    },
+    {
+     "c": "Option.some",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Exists",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.instCharZero",
+     "m": "Mathlib.Algebra.Ring.Nat",
+     "d": "algebra"
+    },
+    {
+     "c": "Field.toDivisionRing",
+     "m": "Mathlib.Algebra.Field.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.coordinate_eval_2",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "ZMod.card_units",
+     "m": "Mathlib.FieldTheory.Finite.Basic",
+     "d": "fields"
+    },
+    {
+     "c": "Units",
+     "m": "Mathlib.Algebra.Group.Units.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Fact",
+     "m": "Mathlib.Basic.Logic.Basic",
+     "d": "other"
+    },
+    {
+     "c": "Mathlib.Tactic.Ring.cast_zero",
+     "m": "Mathlib.Tactic.Ring.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "AddZeroClass.toAddZero",
+     "m": "Mathlib.Algebra.Group.Monoid",
+     "d": "algebra"
+    },
+    {
+     "c": "inferInstance",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "zero_ne_one",
+     "m": "Mathlib.Algebra.NeZero",
+     "d": "algebra"
+    },
+    {
+     "c": "Mathlib.Tactic.Ring.Common.add_congr",
+     "m": "Mathlib.Tactic.Ring.Common",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.mp",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "instFintypeUnitsOfDecidableEq",
+     "m": "Mathlib.Algebra.GroupWithZero.Units.Fintype",
+     "d": "algebra"
+    },
+    {
+     "c": "Fintype.card",
+     "m": "Mathlib.Data.Fintype.Card",
+     "d": "comb"
+    },
+    {
+     "c": "Mathlib.Tactic.Ring.Common.sub_congr",
+     "m": "Mathlib.Tactic.Ring.Common",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.combo_sat'",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "id",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.minFac",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Distrib.toAdd",
+     "m": "Mathlib.Algebra.Ring.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Nat.instStarOrderedRing",
+     "m": "Mathlib.Algebra.Order.Star.Basic",
+     "d": "algebra"
+    },
+    {
+     "c": "Nat.minFac_dvd",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "instDecidableEqBool",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "instHMod",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Int.instNegInt",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Int.sub_nonneg_of_le",
+     "m": "Init.Data.Int.Order",
+     "d": "infra"
+    },
+    {
+     "c": "AddMonoidWithOne.toNatCast",
+     "m": "Mathlib.Data.Nat.Cast.Defs",
+     "d": "data"
+    },
+    {
+     "c": "Nat.instStarRing",
+     "m": "Mathlib.Algebra.Star.Basic",
+     "d": "algebra"
+    },
+    {
+     "c": "instSubNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "orderOf_dvd_card",
+     "m": "Mathlib.GroupTheory.OrderOfElement",
+     "d": "groups"
+    },
+    {
+     "c": "Int.ofNat",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Ne",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "DivisionRing.toRing",
+     "m": "Mathlib.Algebra.Field.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "SubtractionMonoid.toSubNegZeroMonoid",
+     "m": "Mathlib.Algebra.Group.Basic",
+     "d": "algebra"
+    },
+    {
+     "c": "instOfNatNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.dvd_prime",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Int",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "AddCommMonoidWithOne.toAddMonoidWithOne",
+     "m": "Mathlib.Data.Nat.Cast.Defs",
+     "d": "data"
+    },
+    {
+     "c": "Mathlib.Meta.NormNum.isNat_ofNat",
+     "m": "Mathlib.Tactic.NormNum.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Int.instNatPow",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Units.instGroup",
+     "m": "Mathlib.Algebra.Group.Units.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "LE.le",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Mathlib.Meta.NormNum.isInt_neg",
+     "m": "Mathlib.Tactic.NormNum.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Mathlib.Tactic.LinearCombination.eq_rearrange",
+     "m": "Mathlib.Tactic.LinearCombination.Lemmas",
+     "d": "infra"
+    },
+    {
+     "c": "Units.ext",
+     "m": "Mathlib.Algebra.Group.Units.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "instLENat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "SubNegZeroMonoid.toNegZeroClass",
+     "m": "Mathlib.Algebra.Group.DivInvMonoid",
+     "d": "algebra"
+    },
+    {
+     "c": "Mathlib.Tactic.Ring.of_eq",
+     "m": "Mathlib.Tactic.Ring.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.instAddMonoidWithOne",
+     "m": "Mathlib.Algebra.Ring.Nat",
+     "d": "algebra"
+    },
+    {
+     "c": "SubtractionCommMonoid.toSubtractionMonoid",
+     "m": "Mathlib.Algebra.Group.DivInvMonoid",
+     "d": "algebra"
+    },
+    {
+     "c": "Nat.cast",
+     "m": "Init.Data.Cast",
+     "d": "infra"
+    },
+    {
+     "c": "Field.toSemifield",
+     "m": "Mathlib.Algebra.Field.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "ZMod",
+     "m": "Mathlib.Data.ZMod.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Nat.prime_two",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Nat.Prime.one_lt'",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Lean.Omega.Int.sub_congr",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "NPow.toPow",
+     "m": "Mathlib.Algebra.Group.Monoid",
+     "d": "algebra"
+    },
+    {
+     "c": "Or.casesOn",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Units.instOne",
+     "m": "Mathlib.Algebra.Group.Units.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "List.cons",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "instDistribOfSemiring",
+     "m": "Mathlib.Algebra.Ring.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "And.casesOn",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Units.mk0",
+     "m": "Mathlib.Algebra.GroupWithZero.Units.Basic",
+     "d": "algebra"
+    },
+    {
+     "c": "instMulZeroOneClassOfSemiring",
+     "m": "Mathlib.Algebra.Ring.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Nat.pow_le_pow_right",
+     "m": "Init.Data.Nat.Basic",
+     "d": "infra"
+    },
+    {
      "c": "Tensor.Rows.InfPrimes",
      "m": "Tensor.Rows",
      "d": "tensor"
+    },
+    {
+     "c": "SubNegMonoid.toSub",
+     "m": "Mathlib.Algebra.Group.DivInvMonoid",
+     "d": "algebra"
+    },
+    {
+     "c": "instNatPowNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "AddMonoidWithOne.toOne",
+     "m": "Mathlib.Data.Nat.Cast.Defs",
+     "d": "data"
+    },
+    {
+     "c": "Bool.true",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "AddZero.toZero",
+     "m": "Mathlib.Algebra.Group.Monoid",
+     "d": "algebra"
+    },
+    {
+     "c": "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+     "m": "Mathlib.Tactic.Ring.Common",
+     "d": "infra"
+    },
+    {
+     "c": "orderOf",
+     "m": "Mathlib.GroupTheory.OrderOfElement",
+     "d": "groups"
+    },
+    {
+     "c": "Fact.mk",
+     "m": "Mathlib.Basic.Logic.Basic",
+     "d": "other"
+    },
+    {
+     "c": "Option.none",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "instHAdd",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "HMod.hMod",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "MulOneClass.toMulOne",
+     "m": "Mathlib.Algebra.Group.Monoid",
+     "d": "algebra"
+    },
+    {
+     "c": "And",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "ZMod.instField",
+     "m": "Mathlib.Algebra.Field.ZMod",
+     "d": "algebra"
+    },
+    {
+     "c": "Lean.Omega.tidy_sat",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "instHSub",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Mathlib.Meta.NormNum.instAtLeastTwo",
+     "m": "Mathlib.Tactic.NormNum.Result",
+     "d": "infra"
+    },
+    {
+     "c": "Semifield.toDivisionSemiring",
+     "m": "Mathlib.Algebra.Field.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Exists.casesOn",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "AddGroup.toSubNegMonoid",
+     "m": "Mathlib.Algebra.Group.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+     "m": "Mathlib.Tactic.NormNum.Result",
+     "d": "infra"
+    },
+    {
+     "c": "MonoidWithZero.toMulZeroOneClass",
+     "m": "Mathlib.Algebra.GroupWithZero.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "HPow.hPow",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "ZMod.charP",
+     "m": "Mathlib.Data.ZMod.Basic",
+     "d": "nt"
+    },
+    {
+     "c": "Nat.instDvd",
+     "m": "Init.Data.Nat.Div.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "And.right",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.coordinate_eval_0",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "instOfNat",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "And.left",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "HAdd.hAdd",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.coordinate_eval_7",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.instNeZeroSucc",
+     "m": "Init.Data.Nat.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.instPreorder",
+     "m": "Mathlib.Data.Nat.Basic",
+     "d": "data"
+    },
+    {
+     "c": "Mathlib.Meta.NormNum.IsInt.to_isNat",
+     "m": "Mathlib.Tactic.NormNum.Result",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.mk",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Ring.toAddCommGroup",
+     "m": "Mathlib.Algebra.Ring.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Lean.Omega.Coeffs.ofList",
+     "m": "Init.Omega.Coeffs",
+     "d": "infra"
+    },
+    {
+     "c": "Nat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.addEquality_sat",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.Prime.ne_zero",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "ZMod.nontrivial",
+     "m": "Mathlib.Data.ZMod.Basic",
+     "d": "nt"
+    },
+    {
+     "c": "And.intro",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "congr",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "LT.lt",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.add_eval",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.instCommSemiring",
+     "m": "Mathlib.Algebra.Ring.Nat",
+     "d": "algebra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.coordinate_eval_5",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.sub_eval",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Semiring.toMonoid",
+     "m": "Mathlib.Algebra.Ring.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.coordinate",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Exists.intro",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Iff.mp",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.instPartialOrder",
+     "m": "Mathlib.Data.Nat.Basic",
+     "d": "data"
+    },
+    {
+     "c": "Decidable.byContradiction",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Units.val_one",
+     "m": "Mathlib.Algebra.Group.Units.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "StarOrderedRing.toIsOrderedRing",
+     "m": "Mathlib.Algebra.Order.Ring.Star",
+     "d": "algebra"
+    },
+    {
+     "c": "Mathlib.Tactic.LinearCombination.eq_of_eq",
+     "m": "Mathlib.Tactic.LinearCombination.Lemmas",
+     "d": "infra"
+    },
+    {
+     "c": "Bool",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.decLt",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.Prime.two_le",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Int.instAdd",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.instAdd",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "One.toOfNat1",
+     "m": "Init.Data.Zero",
+     "d": "infra"
+    },
+    {
+     "c": "Int.instMod",
+     "m": "Init.Data.Int.DivMod.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "instAddNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.instSemiring",
+     "m": "Mathlib.Algebra.Ring.Nat",
+     "d": "algebra"
+    },
+    {
+     "c": "Zero.toOfNat0",
+     "m": "Init.Data.Zero",
+     "d": "infra"
+    },
+    {
+     "c": "Mathlib.Meta.NormNum.isInt_add",
+     "m": "Mathlib.Tactic.NormNum.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.refl",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.ofNat_lt_of_lt",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "Int.instSub",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Mathlib.Meta.NormNum.IsInt.of_raw",
+     "m": "Mathlib.Tactic.NormNum.Result",
+     "d": "infra"
+    },
+    {
+     "c": "congrFun'",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.ofNat_le_of_le",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "AddRightCancelMonoid.toAddRightCancelSemigroup",
+     "m": "Mathlib.Algebra.Group.Monoid",
+     "d": "algebra"
+    },
+    {
+     "c": "Semifield.toCommSemiring",
+     "m": "Mathlib.Algebra.Field.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Or",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Mathlib.Meta.NormNum.isNat_lt_true",
+     "m": "Mathlib.Tactic.NormNum.Ineq",
+     "d": "infra"
+    },
+    {
+     "c": "instNatCastInt",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "instHPow",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.cast_zero",
+     "m": "Mathlib.Data.Nat.Cast.Defs",
+     "d": "data"
+    },
+    {
+     "c": "Mathlib.Tactic.Ring.cast_pos",
+     "m": "Mathlib.Tactic.Ring.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "AddMonoidWithOne.toAddMonoid",
+     "m": "Mathlib.Data.Nat.Cast.Defs",
+     "d": "data"
+    },
+    {
+     "c": "Nat.cast_pow",
+     "m": "Mathlib.Data.Nat.Cast.Basic",
+     "d": "data"
+    },
+    {
+     "c": "Units.val_pow_eq_pow_val",
+     "m": "Mathlib.Algebra.Group.Units.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Nat.instLinearOrderedCommMonoidWithZero",
+     "m": "Mathlib.Algebra.Order.Ring.Nat",
+     "d": "algebra"
+    },
+    {
+     "c": "instLTNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "MulZeroOneClass.toMulZeroClass",
+     "m": "Mathlib.Algebra.GroupWithZero.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+     "m": "Mathlib.Tactic.Ring.Common",
+     "d": "infra"
+    },
+    {
+     "c": "CharP.cast_eq_zero_iff",
+     "m": "Mathlib.Algebra.CharP.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "CommRing.toRing",
+     "m": "Mathlib.Algebra.Ring.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "AddCommGroup.toDivisionAddCommMonoid",
+     "m": "Mathlib.Algebra.Group.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Lean.Omega.Int.ofNat_congr",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "Or.elim",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Units.val_mk0",
+     "m": "Mathlib.Algebra.GroupWithZero.Units.Basic",
+     "d": "algebra"
+    },
+    {
+     "c": "AddGroup.toAddCancelMonoid",
+     "m": "Mathlib.Algebra.Group.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "one_ne_zero",
+     "m": "Mathlib.Algebra.NeZero",
+     "d": "algebra"
+    },
+    {
+     "c": "OfNat.ofNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.symm",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "NeZero.of_gt'",
+     "m": "Mathlib.Algebra.Order.IsBotOne",
+     "d": "algebra"
+    },
+    {
+     "c": "Bool.false",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.addInequality_sat",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.le_of_dvd",
+     "m": "Init.Data.Nat.Dvd",
+     "d": "infra"
+    },
+    {
+     "c": "Decidable.decide",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "NegZeroClass.toZero",
+     "m": "Mathlib.Algebra.Group.DivInvMonoid",
+     "d": "algebra"
+    },
+    {
+     "c": "Semiring.toNonAssocSemiring",
+     "m": "Mathlib.Algebra.Ring.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Eq",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Units.instMonoid",
+     "m": "Mathlib.Algebra.Group.Units.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Nat.cast_one",
+     "m": "Mathlib.Data.Nat.Cast.Defs",
+     "d": "data"
+    },
+    {
+     "c": "Lean.Omega.Int.ofNat_pow",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "Ring",
+     "m": "Mathlib.Algebra.Ring.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Ring.toAddGroupWithOne",
+     "m": "Mathlib.Algebra.Ring.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.instSub",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "instOfNatAtLeastTwo",
+     "m": "Mathlib.Data.Nat.Cast.Defs",
+     "d": "data"
+    },
+    {
+     "c": "Not",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Monoid.toNPow",
+     "m": "Mathlib.Algebra.Group.Monoid",
+     "d": "algebra"
+    },
+    {
+     "c": "Nat.decLe",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.le_of_not_lt",
+     "m": "Init.Data.Nat.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "orderOf_eq_one_iff",
+     "m": "Mathlib.GroupTheory.OrderOfElement",
+     "d": "groups"
+    },
+    {
+     "c": "Neg.neg",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "zero_pow",
+     "m": "Mathlib.Algebra.GroupWithZero.Basic",
+     "d": "algebra"
+    },
+    {
+     "c": "Nat.minFac_prime",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "MonoidWithZero.toMonoid",
+     "m": "Mathlib.Algebra.GroupWithZero.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "rfl",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+     "m": "Mathlib.Tactic.NormNum.Result",
+     "d": "infra"
+    },
+    {
+     "c": "Int.instLEInt",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.trans",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Int.negOfNat",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "MulZeroClass.toZero",
+     "m": "Mathlib.Algebra.GroupWithZero.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Int.natCast_nonneg",
+     "m": "Init.Data.Int.Order",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.isImpossible",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Mathlib.Meta.NormNum.IsNat.to_isInt",
+     "m": "Mathlib.Tactic.NormNum.Result",
+     "d": "infra"
+    },
+    {
+     "c": "instMulZeroClassOfSemiring",
+     "m": "Mathlib.Algebra.Ring.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "Int.sub_eq_zero_of_eq",
+     "m": "Init.Data.Int.Lemmas",
+     "d": "infra"
+    },
+    {
+     "c": "Semiring.toMonoidWithZero",
+     "m": "Mathlib.Algebra.Ring.Defs",
+     "d": "algebra"
+    },
+    {
+     "c": "List.nil",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Mathlib.Tactic.Ring.Common.sub_pf",
+     "m": "Mathlib.Tactic.Ring.Common",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.coordinate_eval_1",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "AddRightCancelSemigroup.toIsRightCancelAdd",
+     "m": "Mathlib.Algebra.Group.Semigroup",
+     "d": "algebra"
     }
    ],
    "domain_counts": {
+    "infra": 148,
+    "algebra": 75,
+    "nt": 16,
+    "data": 14,
+    "groups": 4,
+    "fields": 1,
+    "other": 2,
+    "comb": 1,
     "tensor": 1
    },
-   "detected": [],
+   "detected": [
+    "comb",
+    "fields",
+    "groups",
+    "nt"
+   ],
    "outside_ns": [],
-   "verdict": "domain_missing",
-   "ok": false
+   "verdict": "accept",
+   "ok": true
   },
   {
    "file": "cells/InfPrimes/nt_fermat_numbers.lean",
@@ -738,10 +4339,22 @@
    "forbidden_list": [
     "Nat.exists_infinite_primes",
     "Nat.not_bddAbove_setOf_prime",
-    "Nat.infinite_setOf_prime"
+    "Nat.not_bddAbove_setOfPred_prime",
+    "Nat.infinite_setOf_prime",
+    "Nat.infinite_setOfPred_prime",
+    "Nat.exists_prime_lt_and_le_two_mul",
+    "Nat.bertrand",
+    "Nat.frequently_atTop_modEq_one",
+    "Nat.exists_prime_gt_modEq_one",
+    "Nat.infinite_setOf_prime_modEq_one",
+    "Nat.infinite_setOfPred_prime_modEq_one",
+    "Nat.forall_exists_prime_gt_and_eq_mod",
+    "Nat.Primes.not_summable_one_div",
+    "not_summable_one_div_on_primes",
+    "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.1,
+   "seconds": 3.5,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -797,12 +4410,14 @@
      "Classical.choice",
      "Quot.sound"
     ],
-    "closure_size": 124,
+    "closure_size": 5985,
     "forbidden_hits": [],
     "forbidden_missing": [],
     "forbidden_paths": [],
     "locals": [
-     "Tensor.Cells.InfPrimes.NtFermat.cell"
+     "Tensor.Cells.InfPrimes.NtFermat.cell._proof_1_2",
+     "Tensor.Cells.InfPrimes.NtFermat.cell",
+     "Tensor.Cells.InfPrimes.NtFermat.cell._proof_1_1"
     ],
     "module_variant": "A: findModuleOf?",
     "row": "Tensor.Rows.InfPrimes",
@@ -811,18 +4426,572 @@
    },
    "direct": [
     {
+     "c": "Nat.gcd",
+     "m": "Init.Data.Nat.Gcd",
+     "d": "infra"
+    },
+    {
+     "c": "Fintype.card_le_of_injective",
+     "m": "Mathlib.Data.Fintype.Card",
+     "d": "comb"
+    },
+    {
+     "c": "Mathlib.Tactic.Push.not_exists._simp_1",
+     "m": "Mathlib.Tactic.Push",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.mpr",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.fermatNumber",
+     "m": "Mathlib.NumberTheory.Fermat",
+     "d": "nt"
+    },
+    {
+     "c": "Nat.Coprime",
+     "m": "Init.Data.Nat.Coprime",
+     "d": "infra"
+    },
+    {
+     "c": "Mathlib.Tactic.Push.not_and_eq",
+     "m": "Mathlib.Tactic.Push",
+     "d": "infra"
+    },
+    {
+     "c": "False",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Fintype.card_fin",
+     "m": "Mathlib.Data.Fintype.Card",
+     "d": "comb"
+    },
+    {
+     "c": "Nat.Prime",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Dvd.dvd",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Int.natCast_add",
+     "m": "Init.Data.Int.Lemmas",
+     "d": "infra"
+    },
+    {
+     "c": "of_decide_eq_true",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "le_of_le_of_eq",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.Prime.one_lt",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Lean.Omega.Constraint.mk",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.combine_sat'",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "congrArg",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Classical.byContradiction",
+     "m": "Init.Classical",
+     "d": "infra"
+    },
+    {
+     "c": "PartialOrder.toPreorder",
+     "m": "Mathlib.Order.Defs.PartialOrder",
+     "d": "order"
+    },
+    {
+     "c": "instDecidableEqFin",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.dvd_one",
+     "m": "Init.Data.Nat.Dvd",
+     "d": "infra"
+    },
+    {
+     "c": "HSub.hSub",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.add_congr",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.eval",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Preorder.toLE",
+     "m": "Mathlib.Order.Defs.PartialOrder",
+     "d": "order"
+    },
+    {
+     "c": "Option.some",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Exists",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.mp",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Fintype.card",
+     "m": "Mathlib.Data.Fintype.Card",
+     "d": "comb"
+    },
+    {
+     "c": "Fin.mk",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "id",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.minFac",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Nat.minFac_dvd",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "instDecidableEqBool",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Int.instNegInt",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Int.sub_nonneg_of_le",
+     "m": "Init.Data.Int.Order",
+     "d": "infra"
+    },
+    {
+     "c": "Ne",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "instOfNatNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Int",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Fin.ext",
+     "m": "Init.Data.Fin.Lemmas",
+     "d": "infra"
+    },
+    {
+     "c": "LE.le",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "instLENat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Fin.val",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.cast",
+     "m": "Init.Data.Cast",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.Coprime.gcd_eq_one",
+     "m": "Init.Data.Nat.Coprime",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.sub_congr",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "Fin.fintype",
+     "m": "Mathlib.Data.Fintype.Basic",
+     "d": "comb"
+    },
+    {
+     "c": "List.cons",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "LT.lt.ne'",
+     "m": "Mathlib.Order.Basic",
+     "d": "order"
+    },
+    {
      "c": "Tensor.Rows.InfPrimes",
      "m": "Tensor.Rows",
      "d": "tensor"
+    },
+    {
+     "c": "Bool.true",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "not_lt._simp_1",
+     "m": "Mathlib.Order.Defs.LinearOrder",
+     "d": "order"
+    },
+    {
+     "c": "Nat.dvd_gcd",
+     "m": "Init.Data.Nat.Gcd",
+     "d": "infra"
+    },
+    {
+     "c": "Option.none",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "instHAdd",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "And",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.tidy_sat",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "instHSub",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.instDvd",
+     "m": "Init.Data.Nat.Div.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.coordinate_eval_0",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "instOfNat",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "HAdd.hAdd",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.instPreorder",
+     "m": "Mathlib.Data.Nat.Basic",
+     "d": "data"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.mk",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "binderNameHint",
+     "m": "Init.BinderNameHint",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Coeffs.ofList",
+     "m": "Init.Omega.Coeffs",
+     "d": "infra"
+    },
+    {
+     "c": "Nat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.addEquality_sat",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "congr",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "LT.lt",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.add_eval",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.sub_eval",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.coprime_fermatNumber_fermatNumber",
+     "m": "Mathlib.NumberTheory.Fermat",
+     "d": "nt"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.coordinate",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Iff.mp",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Decidable.byContradiction",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Bool",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.decLt",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Int.instAdd",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.instAdd",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "instAddNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.refl",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Int.instSub",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.ofNat_le_of_le",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "instNatCastInt",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Function.Injective",
+     "m": "Init.Data.Function",
+     "d": "infra"
+    },
+    {
+     "c": "instLTNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Int.ofNat_congr",
+     "m": "Init.Omega.Int",
+     "d": "infra"
+    },
+    {
+     "c": "OfNat.ofNat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.symm",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Fin",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.addInequality_sat",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Decidable.decide",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "LinearOrder.toPartialOrder",
+     "m": "Mathlib.Order.Defs.LinearOrder",
+     "d": "order"
+    },
+    {
+     "c": "Eq",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.LinearCombo.instSub",
+     "m": "Init.Omega.LinearCombo",
+     "d": "infra"
+    },
+    {
+     "c": "Not",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.three_le_fermatNumber",
+     "m": "Mathlib.NumberTheory.Fermat",
+     "d": "nt"
+    },
+    {
+     "c": "Neg.neg",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.minFac_prime",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Int.instLEInt",
+     "m": "Init.Data.Int.Basic",
+     "d": "infra"
+    },
+    {
+     "c": "Eq.trans",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "Lean.Omega.Constraint.isImpossible",
+     "m": "Init.Omega.Constraint",
+     "d": "infra"
+    },
+    {
+     "c": "Int.sub_eq_zero_of_eq",
+     "m": "Init.Data.Int.Lemmas",
+     "d": "infra"
+    },
+    {
+     "c": "List.nil",
+     "m": "Init.Prelude",
+     "d": "infra"
+    },
+    {
+     "c": "forall_congr",
+     "m": "Init.SimpLemmas",
+     "d": "infra"
+    },
+    {
+     "c": "Nat.instLinearOrder",
+     "m": "Mathlib.Data.Nat.Basic",
+     "d": "data"
     }
    ],
    "domain_counts": {
-    "tensor": 1
+    "infra": 90,
+    "comb": 4,
+    "nt": 8,
+    "order": 5,
+    "tensor": 1,
+    "data": 2
    },
-   "detected": [],
+   "detected": [
+    "comb",
+    "nt",
+    "order"
+   ],
    "outside_ns": [],
-   "verdict": "domain_missing",
-   "ok": false
+   "verdict": "accept",
+   "ok": true
   }
  ]
 }
