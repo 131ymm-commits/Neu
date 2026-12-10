@@ -4,26 +4,98 @@ mathlib_tag=v4.36.0
 lean_toolchain=leanprover/lean4:v4.36.0
 == lake update (0 с)
 lake update rc=0
-== кеш mathlib (97 с)
+== кеш mathlib (93 с)
 cache get rc=0
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-== сборка приёмщика (101 с)
-вариант ModuleOf A: rc=0
-module_variant=A
-== api_check (114 с)
-api_check rc=1 ошибок: 6
-== клетки (117 с)
-     forbidden  ожидалось      forbidden  OK      3.4 с  nt  probe/C1_reference.lean
-        accept  ожидалось         accept  OK      3.4 с  nt,order  probe/C2_euclid.lean
-domain_missing  ожидалось domain_missing  OK      3.4 с  nt,order  probe/C3_deco_have.lean
-        accept  ожидалось         accept  OK      3.4 с  nt,order,topology  probe/C3b_deco_and.lean
-        axioms  ожидалось         axioms  OK      3.3 с    probe/C4_sorry.lean
-       compile  ожидалось        compile  OK      3.3 с    probe/C5_error.lean
-     statement  ожидалось      statement  OK      3.3 с  nt  probe/C6_statement.lean
-     forbidden  ожидалось      forbidden  OK      3.4 с  nt,order  probe/C7_transitive.lean
-          lint  ожидалось           lint  OK      3.3 с  nt,order  probe/C8_lint.lean
-        accept  ожидалось         accept  OK      3.8 с  comb,fields,groups,nt  cells/InfPrimes/groups_mersenne.lean
-        accept  ожидалось         accept  OK      3.5 с  comb,nt,order  cells/InfPrimes/nt_fermat_numbers.lean
-{"cells": 11, "ok": 11, "verdicts": {"probe/C1_reference.lean": "forbidden", "probe/C2_euclid.lean": "accept", "probe/C3_deco_have.lean": "domain_missing", "probe/C3b_deco_and.lean": "accept", "probe/C4_sorry.lean": "axioms", "probe/C5_error.lean": "compile", "probe/C6_statement.lean": "statement", "probe/C7_transitive.lean": "forbidden", "probe/C8_lint.lean": "lint", "cells/InfPrimes/groups_mersenne.lean": "accept", "cells/InfPrimes/nt_fermat_numbers.lean": "accept"}}
-== конец (155 с)
-{"total_s": 155, "mathlib_tag": "v4.36.0", "module_variant": "A"}
+== сборка приёмщика (98 с)
+вариант ModuleOf A: rc=1
+error: Tensor/Check.lean:32:26: Invalid field `nparams`: The environment does not contain `Lean.ProjectionFunctionInfo.nparams`, so it is not possible to project the field `nparams` from an expression
+error: Tensor/Check.lean:33:21: Invalid field `nparams`: The environment does not contain `Lean.ProjectionFunctionInfo.nparams`, so it is not possible to project the field `nparams` from an expression
+error: Tensor/Check.lean:34:20: Invalid field notation: Type of
+error: Tensor/Check.lean:34:20: Invalid field notation: Type of
+error: Tensor/Check.lean:34:6: Invalid dotted identifier notation: The expected type of `.const` could not be determined
+error: build failed
+вариант ModuleOf B: rc=1
+error: Tensor/Check.lean:32:26: Invalid field `nparams`: The environment does not contain `Lean.ProjectionFunctionInfo.nparams`, so it is not possible to project the field `nparams` from an expression
+error: Tensor/Check.lean:33:21: Invalid field `nparams`: The environment does not contain `Lean.ProjectionFunctionInfo.nparams`, so it is not possible to project the field `nparams` from an expression
+error: Tensor/Check.lean:34:20: Invalid field notation: Type of
+error: Tensor/Check.lean:34:20: Invalid field notation: Type of
+error: Tensor/Check.lean:34:6: Invalid dotted identifier notation: The expected type of `.const` could not be determined
+error: build failed
+вариант ModuleOf C: rc=1
+error: Tensor/Check.lean:32:26: Invalid field `nparams`: The environment does not contain `Lean.ProjectionFunctionInfo.nparams`, so it is not possible to project the field `nparams` from an expression
+error: Tensor/Check.lean:33:21: Invalid field `nparams`: The environment does not contain `Lean.ProjectionFunctionInfo.nparams`, so it is not possible to project the field `nparams` from an expression
+error: Tensor/Check.lean:34:20: Invalid field notation: Type of
+error: Tensor/Check.lean:34:20: Invalid field notation: Type of
+error: Tensor/Check.lean:34:6: Invalid dotted identifier notation: The expected type of `.const` could not be determined
+error: build failed
+вариант ModuleOf D: rc=1
+error: Tensor/Check.lean:32:26: Invalid field `nparams`: The environment does not contain `Lean.ProjectionFunctionInfo.nparams`, so it is not possible to project the field `nparams` from an expression
+error: Tensor/Check.lean:33:21: Invalid field `nparams`: The environment does not contain `Lean.ProjectionFunctionInfo.nparams`, so it is not possible to project the field `nparams` from an expression
+error: Tensor/Check.lean:34:20: Invalid field notation: Type of
+error: Tensor/Check.lean:34:20: Invalid field notation: Type of
+error: Tensor/Check.lean:34:6: Invalid dotted identifier notation: The expected type of `.const` could not be determined
+error: build failed
+module_variant=none
+приёмщик не собрался ни в одном варианте
+  [apply] `MeasureTheory.AEEqFun.const`
+  [apply] `MeasureTheory.Filtration.const`
+  [apply] `MeasureTheory.Lp.const`
+  [apply] `MeasureTheory.NullMeasurableSet.const`
+  [apply] `MeasureTheory.SimpleFunc.const`
+  [apply] `Nat.IsStrongDvdSequence.const`
+  [apply] `Nat.Primrec.const`
+  [apply] `Nat.Primrec'.const`
+  [apply] `OmegaCompletePartialOrder.ContinuousHom.const`
+  [apply] `OmegaCompletePartialOrder.ωScottContinuous.const`
+  [apply] `PowerSeries.HasSubst.const`
+  [apply] `ProbabilityTheory.Kernel.const`
+  [apply] `SSet.RelativeMorphism.const`
+  [apply] `SSet.horn.const`
+  [apply] `SSet.stdSimplex.const`
+  [apply] `Set.TermDefinable.const`
+  [apply] `Set.TermDefinable₁.const`
+  [apply] `CategoryTheory.CosimplicialObject.Augmented.const`
+  [apply] `CategoryTheory.SimplicialObject.Augmented.const`
+  [apply] `Convexity.ConvexSpace.AffineMap.const`
+  [apply] `Doc.DocHighlight.const`
+  [apply] `Lsp.CompletionIdentifier.const`
+  [apply] `Lsp.RefIdent.const`
+  [apply] `Omega.LinearCombo.const`
+  [apply] `Parser.AliasValue.const`
+  [apply] `Nat.Partrec.Code.const`
+  [apply] `Std.Do.ExceptConds.const`
+  [apply] `Std.Do.PredTrans.const`
+  [apply] `Tactic.ComputeAsymptotics.Majorized.const`
+  [apply] `Tactic.ComputeAsymptotics.MultiseriesExpansion.const`
+  [apply] `CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.const`
+  [apply] `Compiler.LCNF.LetValue.const`
+  [apply] `Term.LValResolution.const`
+  [apply] `Meta.DiscrTree.Key.const`
+  [apply] `Meta.Grind.Filter.const`
+  [apply] `Meta.LazyDiscrTree.ImportFailure.const`
+  [apply] `Meta.LazyDiscrTree.Key.const`
+  [apply] `Meta.RefinedDiscrTree.Key.const`
+  [apply] `Mathlib.Meta.FunProp.LambdaTheoremArgs.const`
+  [apply] `Mathlib.Meta.FunProp.LambdaTheoremType.const`
+  [apply] `Mathlib.Tactic.ClickSuggestions.Premise.const`
+  [apply] `Mathlib.Tactic.LinearCombination.Expanded.const`
+  [apply] `Mathlib.Tactic.Push.Head.const`
+  [apply] `Std.Tactic.BVDecide.BVExpr.const`
+  [apply] `Std.Tactic.BVDecide.BoolExpr.const`
+  [apply] `Tactic.ComputeAsymptotics.MultiseriesExpansion.Approximates.const`
+  [apply] `Tactic.ComputeAsymptotics.MultiseriesExpansion.IsZero.const`
+  [apply] `Tactic.ComputeAsymptotics.MultiseriesExpansion.Multiseries.const`
+  [apply] `Tactic.ComputeAsymptotics.MultiseriesExpansion.Sorted.const`
+  [apply] `Tactic.ComputeAsymptotics.MultiseriesExpansion.Trimmed.const`
+  [apply] `Tactic.ComputeAsymptotics.Seq.FriendlyOperation.const`
+  [apply] `Tactic.Grind.ExtraTheorem.const`
+  [apply] `Mathlib.Tactic.Ring.Common.ExProd.const`
+  [apply] `Mathlib.Tactic.Ring.Common.ExProdNat.const`
+  [apply] `Tactic.ComputeAsymptotics.MultiseriesExpansion.Multiseries.FriendlyOperation.const`
+  [apply] `Tactic.ComputeAsymptotics.MultiseriesExpansion.Sorted.below.const`
+  [apply] `Tactic.ComputeAsymptotics.MultiseriesExpansion.Trimmed.below.const`
+Some required targets logged failures:
+- Tensor.Check
+error: build failed
+задание tensor_probe завершилось с ошибкой
