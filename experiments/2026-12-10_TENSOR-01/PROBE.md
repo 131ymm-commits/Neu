@@ -344,3 +344,54 @@ v4.36.0 — антидиагональ множеств `Set.IsPWO`, а не п�
 | `forbidden_missing` пуст во всех семи строках | да | 0,50 |
 | шаг поиска закончится до тайм-аута 25 мин | да | 0,85 |
 | поиск найдёт хотя бы одну лемму вне списков, которая закрывает строку одним шагом | да | 0,35 |
+
+### Попытка 7 — 10.12.2026, результаты в коммите 464d5b45
+
+**24 из 24 вердиктов совпали с ожидаемыми**; весь прогон 589 с (клетки — около 4 с каждая, поиск — 214 с).
+
+* Все семь контролей строк — forbidden; формулировки всех семи строк собрались. Пойманные опоры: CRT —
+  `Nat.chineseRemainder`, `Nat.chineseRemainder'`; FTA — `Complex.exists_root`; FermatLittle — `ZMod.pow_card`,
+  `FiniteField.pow_card`, `FiniteField.pow_card_sub_one_eq_one`; Sqrt2 — `irrational_sqrt_two` и ещё четыре;
+  TwoSquares — `Nat.Prime.sq_add_sq`, `GaussianInt.sq_add_sq_of_nat_prime_of_not_irreducible`; Vandermonde —
+  `Nat.add_choose_eq`; Wilson — `ZMod.wilsons_lemma`, `FiniteField.prod_univ_units_id_eq_neg_one`.
+* `forbidden_missing` пуст во всех восьми строках: все 80 имён списков есть в mathlib v4.36.0 (и
+  `FiniteField.Polynomial.expand_card`, в котором я не был уверен).
+* Поиск (`search.txt`): `exact?` по строке закрыл три строки — FTA, Vandermonde, InfPrimes — и каждый раз
+  именем из списка; по пяти остальным не закрыл. `#find` нашёл **лазейку для Sqrt2**: леммы расширения norm_num
+  (`Mathlib.Meta.NormNum.irrational_sqrt_nat`, `…_rat_of_num`, `…_rat_of_den`; файл
+  `Mathlib/Tactic/NormNum/Irrational.lean`) доказывают иррациональность √n для n между соседними квадратами
+  независимо от `irrational_sqrt_two` — через «q^a не равно p^b» и границы; и леммы о неквадратах среди
+  рациональных (`Mathlib/Tactic/NormNum/IsSquare.lean`, через `Rat.isSquare_iff`). В список Sqrt2 их не было.
+  Для остальных строк новых закрывающих лемм нет; но для Wilson образцы не сработали (моя ошибка в записи
+  приведения), а три образца FermatLittle и FTA упёрлись в предел maxHeartbeats — эти строки поиском не
+  покрыты. Мои ожидания: поиск закончится до тайм-аута (0,85) — да; найдёт лемму вне списков (0,35) — да.
+
+### Попытка 8 — что меняется и что ожидаю (записано до прогона)
+
+1. Список Sqrt2 — плюс 10 имён: `Rat.isSquare_iff`, `Mathlib.Meta.NormNum.iff_isSquare_of_isNat_rat`,
+   `…not_isSquare_of_isNNRat_rat_of_num`, `…_of_den`, `…irrational_sqrt_nat`, `…irrational_sqrt_rat_of_num`,
+   `…_of_den`, `…irrational_rpow_rat_rat_of_num`, `…_of_den`, `…irrational_rpow_nat_rat` (имена сверены по
+   исходнику). Контроль `R_Sqrt2_normnum`: та же клетка, что `R_Sqrt2_reference`, но иррациональность √2
+   берётся тактикой `norm_num`, без запрещённого имени в исходнике.
+2. Слепые пятна приёмщика (вслед за C3c): украшение теоремой топологии через `Function.const` внутри `first`
+   с отдельной строкой `have` (C9), через главную посылку `Or.elim` (C10), через `match` на паре (C11), через
+   `Function.const` (C12). Все четыре — верные доказательства строки InfPrimes, где топология не нужна.
+3. Мутанты удаления (К1, `mutants.py`) на всех принятых клетках прогона: строка с опорой заявленной области
+   удаляется; «декоративна», если без неё клетка верна, а области нет. C9 — положительный контроль (строку
+   `have` можно вынуть). Ожидаемое направление ошибки — пропуск (недосчёт): опоры внутри одной строки с
+   основным доказательством (C3c, C10–C12) не вынимаются.
+4. Поиск, раунд 2 (`search/find_rows2.lean`): исправленные образцы для Wilson, больший предел для FLT и FTA,
+   новые образцы для Sqrt2, CRT, Vandermonde.
+
+| что | ожидается | вероятность |
+|---|---|---|
+| 24 файла попытки 7 | те же вердикты | 0,95 каждый |
+| R_Sqrt2_normnum | forbidden (норм-нум берёт лемму из нового списка) | 0,70 |
+| C9_deco_first | accept (приёмщик обманут) | 0,80 |
+| C10_deco_orelim | accept | 0,80 |
+| C11_deco_match | accept | 0,65 |
+| C12_deco_const | accept | 0,85 |
+| К1: C9 помечена «декоративна» | да | 0,70 |
+| К1: C2, groups_mersenne, nt_fermat_numbers, FB1, FB3, FB5 не помечены | да, все шесть | 0,75 |
+| К1: C3c, C10, C11, C12 не помечены (пропуск, известная граница) | да, все четыре | 0,80 |
+| поиск, раунд 2: новая лемма вне списков, которая закрывает строку одним шагом | да | 0,25 |

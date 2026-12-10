@@ -40,9 +40,19 @@
       "irrational_nrt_of_n_not_dvd_multiplicity",
       "Rat.isSquare_natCast_iff",
       "Rat.isSquare_intCast_iff",
-      "Rat.isSquare_ofNat_iff"
+      "Rat.isSquare_ofNat_iff",
+      "Rat.isSquare_iff",
+      "Mathlib.Meta.NormNum.iff_isSquare_of_isNat_rat",
+      "Mathlib.Meta.NormNum.not_isSquare_of_isNNRat_rat_of_num",
+      "Mathlib.Meta.NormNum.not_isSquare_of_isNNRat_rat_of_den",
+      "Mathlib.Meta.NormNum.irrational_sqrt_nat",
+      "Mathlib.Meta.NormNum.irrational_sqrt_rat_of_num",
+      "Mathlib.Meta.NormNum.irrational_sqrt_rat_of_den",
+      "Mathlib.Meta.NormNum.irrational_rpow_rat_rat_of_num",
+      "Mathlib.Meta.NormNum.irrational_rpow_rat_rat_of_den",
+      "Mathlib.Meta.NormNum.irrational_rpow_nat_rat"
     ],
-    "forbidden_note": "сама теорема (иррациональность √2 в ℝ) и обобщения: корни из простых и неквадратов, корни n-й степени; «2 — не квадрат в ℚ». сверено по исходнику mathlib v4.36.0 (коммит fc4f59e5), 10.12.2026; существование имён проверяет forbidden_missing на раннере",
+    "forbidden_note": "сама теорема (иррациональность √2 в ℝ) и обобщения: корни из простых и неквадратов, корни n-й степени; «2 — не квадрат в ℚ». сверено по исходнику mathlib v4.36.0 (коммит fc4f59e5), 10.12.2026; существование имён проверяет forbidden_missing на раннере; попытка 8 (до PREREG): добавлены 10 имён, найденных поиском попытки 7 (#find): леммы расширения norm_num об иррациональности корней и степеней (Mathlib/Tactic/NormNum/Irrational.lean — независимое доказательство через «не степень» и границы) и о квадратах рациональных (Mathlib/Tactic/NormNum/IsSquare.lean), а также Rat.isSquare_iff (Mathlib/Data/Rat/Lemmas.lean:156)",
     "role": "тестовая строка блока 1"
   },
   "FermatLittle": {

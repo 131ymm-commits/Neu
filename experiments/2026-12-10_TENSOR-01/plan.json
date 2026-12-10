@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "written": "2026-12-10, до PREREG",
+  "status_note": "Маршруты, идеи и источники — по памяти: en.wikipedia.org из сессии недоступен (10.12.2026: WebFetch агентов — ENOTFOUND; curl того же хоста отклонён проверкой режима auto). Вес опоры «по памяти» — половина веса сниппета.",
+  "budget": {"rounds_per_cell": 6, "max_build_jobs": 40, "order": "сначала все основные клетки; запасные — после того, как каждая основная принята или исчерпала бюджет, в порядке списка"},
+  "domains": {
+    "nt": "теория чисел: делимость, сравнения, вычеты, простые, разложение",
+    "groups": "теория групп: порядок элемента, Лагранж, действия, p-группы, циклические группы",
+    "rings": "теория колец: идеалы, многочлены и их коэффициенты, характеристика, кольца целых",
+    "fields": "теория полей: конечные поля, корни многочленов над полем, расширения",
+    "linalg": "линейная алгебра: матрицы, собственные векторы, определители",
+    "topology": "топология: открытые и замкнутые множества, связность, компактность, собственные отображения",
+    "analysis": "вещественный анализ: пределы, ряды, производные, непрерывность",
+    "complex": "комплексный анализ: голоморфные функции, Лиувилль, максимум модуля, открытость",
+    "measure": "мера и вероятность: объём, геометрия чисел, распределения",
+    "comb": "комбинаторика: подсчёт, конечные множества и мощности, биномиальные коэффициенты, принцип Дирихле",
+    "order": "порядок: вполне упорядоченность, наименьший элемент, решётки",
+    "geometry": "геометрия",
+    "dynamics": "динамические системы",
+    "category": "теория категорий",
+    "settheory": "теория множеств и кардиналы"
+  },
+  "rows": {
+    "Sqrt2": {
+      "statement_ru": "Если a² = 2b² в натуральных числах, то b = 0 (иррациональность √2).",
+      "ideas": [
+        {"id": "sq2.parity_descent", "name": "чётность и спуск", "desc": "a² = 2b² ⇒ a чётно ⇒ b² = 2c² ⇒ бесконечный спуск"},
+        {"id": "sq2.valuation", "name": "показатель двойки", "desc": "в a² двойка входит в чётной степени, в 2b² — в нечётной (единственность разложения)"},
+        {"id": "sq2.well_order_identity", "name": "наименьшее решение и тождество", "desc": "из решения (a, b) получить меньшее (2b − a, a − b) по тождеству (2b − a)² = 2(a − b)² (Тенненбаум)"},
+        {"id": "sq2.rational_root", "name": "рациональные корни", "desc": "рациональный корень унитарного многочлена с целыми коэффициентами — целое число; целого корня у X² − 2 нет"},
+        {"id": "sq2.eisenstein", "name": "неприводимость", "desc": "X² − 2 неприводим над ℚ (Эйзенштейн), значит рациональных корней нет"},
+        {"id": "sq2.approximation", "name": "приближения", "desc": "b·(√2 − 1)ⁿ — положительные целые, стремящиеся к нулю"},
+        {"id": "sq2.mod_arith", "name": "вычеты и спуск", "desc": "сравнение по модулю 3, 4 или 8 даёт делимость обоих чисел, дальше спуск"},
+        {"id": "sq2.pell", "name": "Пелль, цепная дробь", "desc": "через уравнение Пелля или бесконечную цепную дробь √2"}
+      ],
+      "cells": [
+        {"id": "S1", "tier": "core", "column": "nt", "idea": "sq2.parity_descent", "mathlib_route": false, "route": "сильная индукция по a: 2 | a² ⇒ 2 | a (простота двойки) ⇒ b² = 2c², c < a", "source": "классическое (Евклид, «Начала», X) [по памяти]"},
+        {"id": "S2", "tier": "core", "column": "order", "idea": "sq2.well_order_identity", "mathlib_route": false, "route": "наименьший b > 0 с решением (минимум вполне фундированного порядка); тождество даёт решение с меньшим b", "source": "Тенненбаум; Конвей [по памяти]"},
+        {"id": "S3", "tier": "core", "column": "rings", "idea": "sq2.rational_root", "mathlib_route": false, "route": "a/b — корень унитарного X² − 2 над ℤ ⇒ целое (теорема о рациональных корнях mathlib); целых корней нет", "source": "теорема о рациональных корнях [по памяти]"},
+        {"id": "S4", "tier": "core", "column": "analysis", "idea": "sq2.approximation", "mathlib_route": false, "route": "r = a/b, r² = 2; b(r − 1)ⁿ = uₙa + vₙb — целые, положительные, → 0 (предел степеней числа из (0, 1))", "source": "доказательство через ℤ[√2] [по памяти]"},
+        {"id": "S5", "tier": "reserve", "column": "nt", "idea": "sq2.valuation", "mathlib_route": true, "route": "кратность двойки (padicValNat или factorization) в обеих частях", "source": "маршрут mathlib (irrational_sqrt_of_multiplicity_odd)"}
+      ]
+    },
+    "FermatLittle": {
+      "statement_ru": "Для простого p и натурального a: aᵖ ≡ a (mod p).",
+      "ideas": [
+        {"id": "flt.lagrange", "name": "Лагранж", "desc": "порядок элемента группы (ℤ/p)ˣ делит её порядок p − 1"},
+        {"id": "flt.rearrangement", "name": "перестановка вычетов", "desc": "a·1, …, a·(p − 1) — те же вычеты; сократить (p − 1)! (Айвори)"},
+        {"id": "flt.binomial", "name": "бином", "desc": "p делит C(p, k) при 0 < k < p, поэтому (x + 1)ᵖ ≡ xᵖ + 1 (в том числе в виде аддитивности Фробениуса); индукция по a"},
+        {"id": "flt.necklace", "name": "ожерелья", "desc": "циклический сдвиг слов длины p из a букв: орбиты размера 1 или p, неподвижны ровно a постоянных слов"},
+        {"id": "flt.multinomial", "name": "мультином", "desc": "(1 + … + 1)ᵖ раскрыть мультиномиально"},
+        {"id": "flt.dynamics", "name": "динамика", "desc": "число периодических точек отображения x ↦ ax mod 1"},
+        {"id": "flt.euler_totient", "name": "через Эйлера", "desc": "частный случай теоремы Эйлера a^φ(n) ≡ 1"}
+      ],
+      "cells": [
+        {"id": "F1", "tier": "core", "column": "groups", "idea": "flt.lagrange", "mathlib_route": true, "route": "u^|G| = 1 в группе (ZMod p)ˣ (pow_card_eq_one), |G| = p − 1", "source": "Лагранж, Эйлер [по памяти]; маршрут mathlib (FiniteField.pow_card_sub_one_eq_one)"},
+        {"id": "F2", "tier": "core", "column": "comb", "idea": "flt.binomial", "mathlib_route": false, "route": "Nat.Prime.dvd_choose_self; бином (x + 1)ᵖ в ZMod p; индукция по a", "source": "Лейбниц, Эйлер [по памяти]"},
+        {"id": "F3", "tier": "core", "column": "rings", "idea": "flt.binomial", "mathlib_route": false, "route": "add_pow_char (характеристика p): (x + 1)ᵖ = xᵖ + 1 в ZMod p; индукция по a", "source": "Фробениус [по памяти]; задуманная пара «переодевания» с F2"},
+        {"id": "F4", "tier": "core", "column": "groups", "idea": "flt.necklace", "mathlib_route": false, "route": "действие Multiplicative (ZMod p) сдвигом на ZMod p → Fin a; IsPGroup.card_modEq_card_fixedPoints; неподвижные — постоянные функции", "source": "Петерсен, Голомб (ожерелья) [по памяти]"},
+        {"id": "F5", "tier": "reserve", "column": "nt", "idea": "flt.rearrangement", "mathlib_route": false, "route": "умножение на единицу u переставляет (ZMod p)ˣ; произведение по группе", "source": "Айвори [по памяти]"}
+      ]
+    },
+    "Wilson": {
+      "statement_ru": "Для простого p: p делит (p − 1)! + 1.",
+      "ideas": [
+        {"id": "wil.pairing", "name": "пары обратных", "desc": "все ненулевые вычеты, кроме ±1, разбиваются на пары взаимно обратных"},
+        {"id": "wil.poly_roots", "name": "корни многочлена", "desc": "X^(p−1) − 1 = ∏ (X − a) над ℤ/p; сравнить свободные члены (Лагранж)"},
+        {"id": "wil.generator", "name": "первообразный корень", "desc": "(ℤ/p)ˣ циклическая с образующей g; произведение = g^(0+1+…+(p−2)) = −1"},
+        {"id": "wil.sylow", "name": "Силов", "desc": "число силовских p-подгрупп группы S_p равно (p − 2)! и ≡ 1 mod p"},
+        {"id": "wil.cycles", "name": "циклы перестановок", "desc": "подсчёт p-циклов в S_p"},
+        {"id": "wil.gauss", "name": "обобщение Гаусса", "desc": "произведение элементов (ℤ/n)ˣ"}
+      ],
+      "cells": [
+        {"id": "W1", "tier": "core", "column": "nt", "idea": "wil.pairing", "mathlib_route": true, "route": "Finset.prod_involution с x ↦ x⁻¹ на (ZMod p)ˣ; неподвижные — ±1", "source": "Гаусс [по памяти]; маршрут mathlib (FiniteField.prod_univ_units_id_eq_neg_one)"},
+        {"id": "W2", "tier": "core", "column": "groups", "idea": "wil.generator", "mathlib_route": false, "route": "образующая циклической группы (ZMod p)ˣ (IsCyclic.exists_generator); произведение степеней; g^((p−1)/2) = −1", "source": "через первообразный корень [по памяти]"},
+        {"id": "W3", "tier": "core", "column": "fields", "idea": "wil.poly_roots", "mathlib_route": false, "route": "корни X^(p−1) − 1 в ZMod p — все единицы; многочлен = ∏ (X − a); значение в нуле", "source": "Лагранж [по памяти]"}
+      ]
+    },
+    "TwoSquares": {
+      "statement_ru": "Простое p ≡ 1 (mod 4) есть сумма двух квадратов натуральных чисел.",
+      "ideas": [
+        {"id": "two.gaussian", "name": "гауссовы целые", "desc": "p не простое в ℤ[i] (так как p | x² + 1), поэтому p = N(z) = a² + b²"},
+        {"id": "two.zagier", "name": "инволюция Загира", "desc": "две инволюции на тройках x² + 4yz = p; чётность числа неподвижных точек"},
+        {"id": "two.thue", "name": "лемма Туэ", "desc": "принцип Дирихле на парах (u, v) с 0 ≤ u, v ≤ √p для x² ≡ −1 mod p"},
+        {"id": "two.minkowski", "name": "Минковский", "desc": "решётка {(u, v): u ≡ xv mod p} и круг площади 2πp"},
+        {"id": "two.descent", "name": "спуск Эйлера", "desc": "если кратное p — сумма двух квадратов, то и меньшее кратное"},
+        {"id": "two.forms", "name": "квадратичные формы", "desc": "приведённые бинарные формы дискриминанта −4 (Лагранж)"},
+        {"id": "two.contfrac", "name": "цепные дроби", "desc": "алгоритм Эрмита–Серре, цепная дробь x/p"}
+      ],
+      "cells": [
+        {"id": "T1", "tier": "core", "column": "rings", "idea": "two.gaussian", "mathlib_route": true, "route": "GaussianInt.mod_four_eq_three_of_nat_prime_of_prime (контрапозиция) ⇒ p не неприводим; p = z·w без единиц ⇒ N(z) = p (доказать самому — запрещённая лемма делает этот шаг)", "source": "Дедекинд [по памяти]; маршрут mathlib (Nat.Prime.sq_add_sq)"},
+        {"id": "T2", "tier": "core", "column": "comb", "idea": "two.thue", "mathlib_route": false, "route": "ZMod.exists_sq_eq_neg_one_iff; Finset.exists_ne_map_eq_of_card_lt_of_maps_to на парах; 0 < u² + v² < 2p", "source": "Туэ [по памяти]"},
+        {"id": "T3", "tier": "core", "column": "comb", "idea": "two.zagier", "mathlib_route": false, "external": "mathlib v4.36.0, Archive/ZagierTwoSquares.lean (Nat.Prime.sq_add_sq'); извлекается на раннере, в репозиторий не копируется", "route": "инволюции swap и piecewise; Equiv.Perm.card_fixedPoints_modEq", "source": "Загир 1990 [по памяти]; формализация — Archive mathlib"},
+        {"id": "T4", "tier": "reserve", "column": "measure", "idea": "two.minkowski", "mathlib_route": false, "route": "MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure", "source": "Минковский [по памяти]"}
+      ]
+    },
+    "CRT": {
+      "statement_ru": "Для взаимно простых m, n и любых a, b есть x с x ≡ a (mod m) и x ≡ b (mod n).",
+      "ideas": [
+        {"id": "crt.bezout", "name": "Безу", "desc": "um + vn = 1 (алгоритм Евклида, или m и n порождают единичный идеал); x = a·vn + b·um"},
+        {"id": "crt.euler_formula", "name": "формула Эйлера", "desc": "x = a·n^φ(m) + b·m^φ(n) (теорема Эйлера)"},
+        {"id": "crt.counting", "name": "подсчёт", "desc": "x ↦ (x mod m, x mod n) на mn числах инъективно, мощности равны ⇒ сюръективно"},
+        {"id": "crt.cyclic_order", "name": "порядок (1, 1)", "desc": "порядок (1, 1) в ℤ/m × ℤ/n равен mn ⇒ группа циклическая с образующей (1, 1)"},
+        {"id": "crt.idempotents", "name": "идемпотенты", "desc": "разложение кольца ℤ/mn в произведение через ортогональные идемпотенты"}
+      ],
+      "cells": [
+        {"id": "C1", "tier": "core", "column": "nt", "idea": "crt.bezout", "mathlib_route": true, "route": "Nat.xgcd / Nat.gcd_eq_gcd_ab; x — неотрицательный представитель a·vn + b·um", "source": "Цинь Цзюшао; Гаусс [по памяти]; маршрут mathlib (Nat.chineseRemainder)"},
+        {"id": "C2", "tier": "core", "column": "nt", "idea": "crt.euler_formula", "mathlib_route": false, "route": "Nat.ModEq.pow_totient; случаи m = 0 или n = 0 отдельно", "source": "через теорему Эйлера [по памяти]"},
+        {"id": "C3", "tier": "core", "column": "comb", "idea": "crt.counting", "mathlib_route": false, "route": "Fin (m·n) → ZMod m × ZMod n инъективно; Fintype.bijective_iff_injective_and_card", "source": "доказательство подсчётом [по памяти]"},
+        {"id": "C4", "tier": "core", "column": "rings", "idea": "crt.bezout", "mathlib_route": false, "route": "IsCoprime (m : ℤ) n ⇒ u·m + v·n = 1 (кольцевая форма Безу)", "source": "идеалы [по памяти]; задуманная пара «переодевания» с C1"},
+        {"id": "C5", "tier": "reserve", "column": "groups", "idea": "crt.cyclic_order", "mathlib_route": false, "route": "addOrderOf (1, 1) = lcm m n = m·n; порядок равен мощности", "source": "через циклические группы [по памяти]"}
+      ]
+    },
+    "FTA": {
+      "statement_ru": "У многочлена положительной степени с комплексными коэффициентами есть корень.",
+      "ideas": [
+        {"id": "fta.liouville", "name": "Лиувилль", "desc": "без корней 1/f — ограниченная целая функция, значит постоянная"},
+        {"id": "fta.max_modulus", "name": "максимум модуля", "desc": "|f| достигает минимума; без корней |1/f| достигает максимума, и по принципу максимума 1/f постоянна"},
+        {"id": "fta.min_modulus_elem", "name": "лемма д'Аламбера–Аргана", "desc": "в точке минимума |f| с f ≠ 0 есть направление убывания |f| (элементарно)"},
+        {"id": "fta.open_closed", "name": "открыто и замкнуто", "desc": "образ ℂ при f открыт (теорема об открытости) и замкнут (f собственно) ⇒ весь ℂ"},
+        {"id": "fta.winding", "name": "индекс пути", "desc": "индекс образа большой окружности равен степени, малой — нулю"},
+        {"id": "fta.galois", "name": "Галуа", "desc": "вещественные многочлены нечётной степени имеют корень + теория Галуа и силовские 2-подгруппы"},
+        {"id": "fta.linalg", "name": "линейная алгебра", "desc": "общий собственный вектор коммутирующих операторов (Дерксен)"},
+        {"id": "fta.cauchy_integral", "name": "интеграл Коши", "desc": "интегральная формула Коши, вычеты или теорема Руше"}
+      ],
+      "cells": [
+        {"id": "A1", "tier": "core", "column": "complex", "idea": "fta.liouville", "mathlib_route": true, "route": "Differentiable.apply_eq_apply_of_bounded для 1/f; Polynomial.tendsto_norm_atTop", "source": "Лиувилль [по памяти]; маршрут mathlib (Complex.exists_root)"},
+        {"id": "A2", "tier": "core", "column": "complex", "idea": "fta.max_modulus", "mathlib_route": false, "route": "минимум |f| по коэрцитивности; Complex.eqOn_of_isPreconnected_of_isMaxOn_norm для 1/f", "source": "через принцип максимума модуля [по памяти]"},
+        {"id": "A3", "tier": "core", "column": "topology", "idea": "fta.open_closed", "mathlib_route": false, "route": "AnalyticOnNhd.is_constant_or_isOpenMap; замкнутость образа собственного отображения; связность ℂ", "source": "через открытость и собственность [по памяти]"},
+        {"id": "A4", "tier": "reserve", "column": "analysis", "idea": "fta.min_modulus_elem", "mathlib_route": false, "route": "минимум |f|; локальное разложение f(z₀ + h) и корень k-й степени", "source": "д'Аламбер, Арган [по памяти]"}
+      ]
+    },
+    "Vandermonde": {
+      "statement_ru": "C(m + n, k) = Σ_{i + j = k} C(m, i)·C(n, j).",
+      "ideas": [
+        {"id": "van.poly_coeff", "name": "коэффициенты", "desc": "(1 + X)^(m+n) = (1 + X)^m (1 + X)^n, коэффициент при X^k (производящие функции, в том числе через производные в нуле)"},
+        {"id": "van.double_count", "name": "двойной счёт", "desc": "k-подмножества объединения m- и n-множества по числу элементов из первого"},
+        {"id": "van.pascal_induction", "name": "индукция по Паскалю", "desc": "C(N + 1, k + 1) = C(N, k) + C(N, k + 1), индукция по m"},
+        {"id": "van.lattice_paths", "name": "пути на решётке", "desc": "монотонные пути через диагональ"},
+        {"id": "van.probability", "name": "гипергеометрическое", "desc": "вероятности гипергеометрического распределения суммируются в 1"},
+        {"id": "van.hypergeom", "name": "Чу–Вандермонд", "desc": "убывающие факториалы, гипергеометрические ряды"}
+      ],
+      "cells": [
+        {"id": "V1", "tier": "core", "column": "rings", "idea": "van.poly_coeff", "mathlib_route": true, "route": "Polynomial.coeff_X_add_one_pow, Polynomial.coeff_mul, pow_add", "source": "маршрут mathlib (Nat.add_choose_eq)"},
+        {"id": "V2", "tier": "core", "column": "comb", "idea": "van.pascal_induction", "mathlib_route": false, "route": "Nat.choose_succ_succ'; сумма по антидиагонали k + 1; индукция по m", "source": "индукция [по памяти]"},
+        {"id": "V3", "tier": "core", "column": "comb", "idea": "van.double_count", "mathlib_route": false, "route": "Finset.card_powersetCard; разбиение k-подмножеств range (m + n) по пересечению с range m", "source": "двойной счёт [по памяти]"},
+        {"id": "V4", "tier": "reserve", "column": "analysis", "idea": "van.poly_coeff", "mathlib_route": false, "route": "k-я производная (1 + x)^(m+n) в нуле и правило Лейбница", "source": "производящие функции [по памяти]; задуманная пара «переодевания» с V1"}
+      ]
+    },
+    "InfPrimes": {
+      "statement_ru": "Для каждого n есть простое p ≥ n (пилотная строка: клетки пробы, в проверки не входит).",
+      "ideas": [
+        {"id": "inf.euclid", "name": "Евклид", "desc": "простой делитель n! + 1 или произведения простых плюс один"},
+        {"id": "inf.mersenne", "name": "Мерсенн", "desc": "простой делитель q числа 2^p − 1: порядок двойки mod q равен p и делит q − 1, поэтому q > p"},
+        {"id": "inf.fermat_numbers", "name": "числа Ферма", "desc": "числа Ферма попарно взаимно просты (Гольдбах)"},
+        {"id": "inf.furstenberg", "name": "Фюрстенберг", "desc": "топология арифметических прогрессий"},
+        {"id": "inf.euler_series", "name": "Эйлер", "desc": "расходимость Σ 1/p или произведение Эйлера"},
+        {"id": "inf.erdos_counting", "name": "Эрдёш", "desc": "счёт: число = квадрат × бесквадратное"},
+        {"id": "inf.saidak", "name": "Сайдак", "desc": "n(n + 1) имеет больше простых делителей, чем n"}
+      ],
+      "cells": []
+    }
+  },
+  "planned_pairs": {
+    "same_idea": [["F2", "F3"], ["C1", "C4"], ["V1", "V4"]],
+    "different_idea_same_column": [["F1", "F4"], ["A1", "A2"], ["C1", "C2"], ["T2", "T3"], ["V2", "V3"]]
+  },
+  "label_controls": [
+    {"file": "probe/C2_euclid.lean", "idea": "inf.euclid"},
+    {"file": "cells/InfPrimes/groups_mersenne.lean", "idea": "inf.mersenne"},
+    {"file": "cells/InfPrimes/nt_fermat_numbers.lean", "idea": "inf.fermat_numbers"},
+    {"file": "external/formalbook_FB1.lean", "idea": "inf.euclid"},
+    {"file": "external/formalbook_FB3.lean", "idea": "inf.mersenne"},
+    {"file": "external/formalbook_FB5.lean", "idea": "inf.furstenberg"}
+  ]
+}

@@ -14,6 +14,8 @@
 # вывод формулировки из теоремы mathlib (ожидается forbidden; forbidden_missing проверяет имена списка); таблица модулей уточнена.
 # Попытка 7: строка Vandermonde — Finset.HasAntidiagonal.antidiagonal (в попытке 6 полное имя Finset.antidiagonal
 # вело к антидиагонали IsPWO, строки не собрались; ERRORS № 383); поиск замыкающих лемм (#find, exact?) — search/find_rows.lean.
+# Попытка 8: список Sqrt2 дополнен леммами norm_num (найдены поиском попытки 7) и контроль R_Sqrt2_normnum; контроли
+# слепых пятен приёмщика C9–C12; мутанты удаления (К1, mutants.py) на принятых клетках пилота; поиск, раунд 2.
 set -u
 OUT="$(realpath "$1")"
 ROOT="$(pwd)"
@@ -85,9 +87,18 @@ fi
 stage "клетки"
 python3 "$EXP/run_cells.py" --proj "$W" --rows "$W/rows.json" --out "$OUT/results.json" probe/*.lean cells/*/*.lean $(ls external/*.lean 2>/dev/null) | tee "$OUT/summary.txt"
 
-stage "поиск замыкающих лемм"
-timeout 1500 lake env lean search/find_rows.lean > "$OUT/search.txt" 2>&1
-echo "search rc=$? строк вывода: $(wc -l < "$OUT/search.txt")"
+stage "мутанты удаления (К1)"
+rm -rf mutants
+python3 "$EXP/mutants.py" make --results "$OUT/results.json" --proj "$W" --out mutants
+cp mutants/manifest.json "$OUT/mutants_manifest.json"
+if ls mutants/*.lean >/dev/null 2>&1; then
+  python3 "$EXP/run_cells.py" --proj "$W" --rows "$W/rows.json" --out "$OUT/mutants_results.json" mutants/*.lean | tee "$OUT/mutants_summary.txt"
+  python3 "$EXP/mutants.py" classify --manifest mutants/manifest.json --results "$OUT/mutants_results.json" --out "$OUT/k1.json"
+fi
+
+stage "поиск замыкающих лемм, раунд 2"
+timeout 1500 lake env lean search/find_rows2.lean > "$OUT/search2.txt" 2>&1
+echo "search2 rc=$? строк вывода: $(wc -l < "$OUT/search2.txt")"
 
 stage "конец"
 df -h / | tail -1 >> "$OUT/machine.txt"
