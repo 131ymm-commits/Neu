@@ -1,0 +1,67 @@
+def Lean.ModuleIdx : Type :=
+ℕ
+@findModuleOf? : {m : Type → Type} → [Monad m] → [MonadEnv m] → [MonadError m] → Name → m (Option Name)
+Environment.getModuleIdxFor? : Environment → Name → Option ModuleIdx
+Environment.allImportedModuleNames : Environment → Array Name
+@collectAxioms : {m : Type → Type} → [Monad m] → [MonadEnv m] → Name → m (Array Name)
+Expr.getUsedConstants : Expr → Array Name
+@ConstantInfo.value? : ConstantInfo → optParam Bool false → Option Expr
+Nat.exists_infinite_primes : ∀ (n : ℕ), ∃ p, n ≤ p ∧ Nat.Prime p
+api_check.lean:18:8: warning: `Nat.not_bddAbove_setOf_prime` has been deprecated: Use `Nat.not_bddAbove_setOfPred_prime` instead
+
+Hint: Replace the deprecated name:
+  Nat.not_bddAbove_setOfP̲r̲e̲d̲_prime
+Nat.not_bddAbove_setOf_prime : ¬BddAbove {p | Nat.Prime p}
+api_check.lean:19:8: warning: `Nat.infinite_setOf_prime` has been deprecated: Use `Nat.infinite_setOfPred_prime` instead
+
+Hint: Replace the deprecated name:
+  Nat.infinite_setOfP̲r̲e̲d̲_prime
+Nat.infinite_setOf_prime : {p | Nat.Prime p}.Infinite
+Nat.exists_prime_lt_and_le_two_mul : ∀ (n : ℕ), n ≠ 0 → ∃ p, Nat.Prime p ∧ n < p ∧ p ≤ 2 * n
+Nat.bertrand : ∀ (n : ℕ), n ≠ 0 → ∃ p, Nat.Prime p ∧ n < p ∧ p ≤ 2 * n
+@Nat.frequently_atTop_modEq_one : ∀ {k : ℕ}, k ≠ 0 → ∃ᶠ (p : ℕ) in Filter.atTop, Nat.Prime p ∧ p ≡ 1 [MOD k]
+@Nat.exists_prime_gt_modEq_one : ∀ {k : ℕ} (n : ℕ), k ≠ 0 → ∃ p, Nat.Prime p ∧ n < p ∧ p ≡ 1 [MOD k]
+api_check.lean:24:8: error(lean.unknownIdentifier): Unknown constant `Nat.setOf_prime_and_eq_mod_infinite`
+@Nat.forall_exists_prime_gt_and_eq_mod : ∀ {q : ℕ} [NeZero q] {a : ZMod q},
+  IsUnit a → ∀ (n : ℕ), ∃ p > n, Nat.Prime p ∧ ↑p = a
+Nat.Primes.not_summable_one_div : ¬Summable fun p => 1 / ↑↑p
+not_summable_one_div_on_primes : ¬Summable ({p | Nat.Prime p}.indicator fun n => 1 / ↑n)
+@Nat.Primes.summable_rpow : ∀ {r : ℝ}, (Summable fun p => ↑↑p ^ r) ↔ r < -1
+Nat.primeCounting : ℕ → ℕ
+Nat.nth_prime_zero_eq_two : Nat.nth Nat.Prime 0 = 2
+api_check.lean:31:8: warning: `Nat.infinite_setOf_prime_modEq_one` has been deprecated: Use `Nat.infinite_setOfPred_prime_modEq_one` instead
+
+Hint: Replace the deprecated name:
+  Nat.infinite_setOfP̲r̲e̲d̲_prime_modEq_one
+@Nat.infinite_setOf_prime_modEq_one : ∀ {k : ℕ}, k ≠ 0 → {p | Nat.Prime p ∧ p ≡ 1 [MOD k]}.Infinite
+Nat.fermatNumber : ℕ → ℕ
+Nat.three_le_fermatNumber : ∀ (n : ℕ), 3 ≤ n.fermatNumber
+@Nat.coprime_fermatNumber_fermatNumber : ∀ {m n : ℕ}, m ≠ n → m.fermatNumber.Coprime n.fermatNumber
+ZMod.card_units : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)], Fintype.card (ZMod p)ˣ = p - 1
+@orderOf_dvd_card : ∀ {G : Type u_1} [inst : Group G] [inst_1 : Fintype G] {x : G}, orderOf x ∣ Fintype.card G
+@orderOf_dvd_natCard : ∀ {G : Type u_1} [inst : Group G] (x : G), orderOf x ∣ Nat.card G
+@orderOf_dvd_of_pow_eq_one : ∀ {G : Type u_1} [inst : Monoid G] {x : G} {n : ℕ}, x ^ n = 1 → orderOf x ∣ n
+@orderOf_eq_one_iff : ∀ {G : Type u_1} [inst : Monoid G] {x : G}, orderOf x = 1 ↔ x = 1
+@Units.mk0 : {G₀ : Type u_1} → [inst : GroupWithZero G₀] → (a : G₀) → a ≠ 0 → G₀ˣ
+@Units.val_mk0 : ∀ {G₀ : Type u_1} [inst : GroupWithZero G₀] {a : G₀} (h : a ≠ 0), ↑(Units.mk0 a h) = a
+@Fintype.card_le_of_injective : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] (f : α → β),
+  Function.Injective f → Fintype.card α ≤ Fintype.card β
+@Nat.minFac_prime : ∀ {n : ℕ}, n ≠ 1 → Nat.Prime n.minFac
+@Nat.dvd_factorial : ∀ {m n : ℕ}, 0 < m → m ≤ n → m ∣ n.factorial
+@Nat.dvd_add_right : ∀ {a b c : ℕ}, a ∣ b → (a ∣ b + c ↔ a ∣ c)
+api_check.lean:48:8: error(lean.unknownIdentifier): Unknown constant `Nat.dvd_sub'`
+@Nat.pow_le_pow_right : ∀ {n : ℕ}, n > 0 → ∀ {i j : ℕ}, i ≤ j → n ^ i ≤ n ^ j
+CharP.cast_eq_zero_iff : ∀ (R : Type u_1) {inst : AddMonoidWithOne R} (p : outParam ℕ) [self : CharP R p] (x : ℕ),
+  ↑x = 0 ↔ p ∣ x
+@Set.Infinite.exists_gt : ∀ {α : Type u_1} [inst : LinearOrder α] [LocallyFiniteOrderBot α] {s : Set α},
+  s.Infinite → ∀ (a : α), ∃ b ∈ s, a < b
+@isOpen_univ : ∀ {X : Type u_1} [inst : TopologicalSpace X], IsOpen Set.univ
+@Nat.card_eq_fintype_card : ∀ {α : Type u_1} [inst : Fintype α], Nat.card α = Fintype.card α
+riemannZeta : ℂ → ℂ
+api_check.lean:57:8: error(lean.unknownIdentifier): Unknown constant `Polynomial.exists_prime_dvd`
+api_check.lean:58:8: error(lean.unknownIdentifier): Unknown constant `Nat.Prime.eq_one_of_self_dvd`
+Nat.centralBinom : ℕ → ℕ
+Nat.factorization : ℕ → ℕ →₀ ℕ
+Real.tendsto_sum_range_one_div_nat_succ_atTop : Filter.Tendsto (fun n => ∑ i ∈ Finset.range n, 1 / (↑i + 1))
+  Filter.atTop Filter.atTop
+Real.not_summable_one_div_natCast : ¬Summable fun n => 1 / ↑n

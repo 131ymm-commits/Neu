@@ -1,0 +1,6 @@
+start_utc=2026-12-10T18:05:04Z
+nproc=4
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          12           0           2          14
+/dev/mapper/cow-root  145G   57G   89G  39% /
+/dev/mapper/cow-root  145G   67G   78G  47% /

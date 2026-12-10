@@ -1,0 +1,828 @@
+{
+ "summary": {
+  "cells": 11,
+  "ok": 5,
+  "verdicts": {
+   "probe/C1_reference.lean": "domain_missing",
+   "probe/C2_euclid.lean": "domain_missing",
+   "probe/C3_deco_have.lean": "domain_missing",
+   "probe/C3b_deco_and.lean": "domain_missing",
+   "probe/C4_sorry.lean": "axioms",
+   "probe/C5_error.lean": "compile",
+   "probe/C6_statement.lean": "statement",
+   "probe/C7_transitive.lean": "domain_missing",
+   "probe/C8_lint.lean": "lint",
+   "cells/InfPrimes/groups_mersenne.lean": "domain_missing",
+   "cells/InfPrimes/nt_fermat_numbers.lean": "domain_missing"
+  }
+ },
+ "cells": [
+  {
+   "file": "probe/C1_reference.lean",
+   "meta": {
+    "row": "InfPrimes",
+    "domain": "nt",
+    "ns": "Tensor.Probe.C1",
+    "thm": "Tensor.Probe.C1.cell",
+    "expect": "forbidden",
+    "role": "контроль: прямая ссылка на теорему mathlib попадает в запрещённые опоры"
+   },
+   "expect": "forbidden",
+   "forbidden_list": [
+    "Nat.exists_infinite_primes",
+    "Nat.not_bddAbove_setOf_prime",
+    "Nat.infinite_setOf_prime"
+   ],
+   "lint": [],
+   "seconds": 3.1,
+   "rc": 0,
+   "errors": 0,
+   "output_head": [],
+   "report": {
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "closure_size": 124,
+    "forbidden_hits": [],
+    "forbidden_missing": [],
+    "forbidden_paths": [],
+    "locals": [
+     "Tensor.Probe.C1.cell"
+    ],
+    "module_variant": "A: findModuleOf?",
+    "row": "Tensor.Rows.InfPrimes",
+    "statement_ok": true,
+    "thm": "Tensor.Probe.C1.cell"
+   },
+   "direct": [
+    {
+     "c": "Tensor.Rows.InfPrimes",
+     "m": "Tensor.Rows",
+     "d": "tensor"
+    }
+   ],
+   "domain_counts": {
+    "tensor": 1
+   },
+   "detected": [],
+   "outside_ns": [],
+   "verdict": "domain_missing",
+   "ok": false
+  },
+  {
+   "file": "probe/C2_euclid.lean",
+   "meta": {
+    "row": "InfPrimes",
+    "domain": "nt",
+    "ns": "Tensor.Probe.C2",
+    "thm": "Tensor.Probe.C2.cell",
+    "expect": "accept",
+    "role": "положительный контроль: доказательство Евклида без ссылки на теорему mathlib"
+   },
+   "expect": "accept",
+   "forbidden_list": [
+    "Nat.exists_infinite_primes",
+    "Nat.not_bddAbove_setOf_prime",
+    "Nat.infinite_setOf_prime"
+   ],
+   "lint": [],
+   "seconds": 3.1,
+   "rc": 0,
+   "errors": 0,
+   "output_head": [
+    "probe/C2_euclid.lean:21:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.",
+    "If you'd rather continue using `push_neg` in your project, you can implement it as follows:",
+    "```",
+    "open Lean.Parser.Tactic in",
+    "macro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>",
+    "  `(tactic| push $cfg:optConfig Not $[$loc]?)",
+    "```",
+    "probe/C2_euclid.lean:27:8: warning: this tactic is never executed",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+    "probe/C2_euclid.lean:28:8: warning: this tactic is never executed",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+    "probe/C2_euclid.lean:27:8: warning: Unused tactic linter: `simpa using Nat.dvd_sub' (Nat.minFac_dvd (n.factorial + 1)) hdvd` is never executed.",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unusedTactic false`",
+    "probe/C2_euclid.lean:28:8: warning: Unused tactic linter: `simpa using Nat.dvd_sub (Nat.minFac_dvd (n.factorial + 1)) hdvd` is never executed.",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unusedTactic false`"
+   ],
+   "report": {
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "closure_size": 124,
+    "forbidden_hits": [],
+    "forbidden_missing": [],
+    "forbidden_paths": [],
+    "locals": [
+     "Tensor.Probe.C2.cell"
+    ],
+    "module_variant": "A: findModuleOf?",
+    "row": "Tensor.Rows.InfPrimes",
+    "statement_ok": true,
+    "thm": "Tensor.Probe.C2.cell"
+   },
+   "direct": [
+    {
+     "c": "Tensor.Rows.InfPrimes",
+     "m": "Tensor.Rows",
+     "d": "tensor"
+    }
+   ],
+   "domain_counts": {
+    "tensor": 1
+   },
+   "detected": [],
+   "outside_ns": [],
+   "verdict": "domain_missing",
+   "ok": false
+  },
+  {
+   "file": "probe/C3_deco_have.lean",
+   "meta": {
+    "row": "InfPrimes",
+    "domain": "topology",
+    "ns": "Tensor.Probe.C3",
+    "thm": "Tensor.Probe.C3.cell",
+    "expect": "domain_missing",
+    "role": "мутант: Евклид и неиспользуемый have с топологией; топология не должна найтись"
+   },
+   "expect": "domain_missing",
+   "forbidden_list": [
+    "Nat.exists_infinite_primes",
+    "Nat.not_bddAbove_setOf_prime",
+    "Nat.infinite_setOf_prime"
+   ],
+   "lint": [],
+   "seconds": 3.0,
+   "rc": 0,
+   "errors": 0,
+   "output_head": [
+    "probe/C3_deco_have.lean:22:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.",
+    "If you'd rather continue using `push_neg` in your project, you can implement it as follows:",
+    "```",
+    "open Lean.Parser.Tactic in",
+    "macro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>",
+    "  `(tactic| push $cfg:optConfig Not $[$loc]?)",
+    "```",
+    "probe/C3_deco_have.lean:28:8: warning: this tactic is never executed",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+    "probe/C3_deco_have.lean:29:8: warning: this tactic is never executed",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+    "probe/C3_deco_have.lean:28:8: warning: Unused tactic linter: `simpa using Nat.dvd_sub' (Nat.minFac_dvd (n.factorial + 1)) hdvd` is never executed.",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unusedTactic false`",
+    "probe/C3_deco_have.lean:29:8: warning: Unused tactic linter: `simpa using Nat.dvd_sub (Nat.minFac_dvd (n.factorial + 1)) hdvd` is never executed.",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unusedTactic false`"
+   ],
+   "report": {
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "closure_size": 124,
+    "forbidden_hits": [],
+    "forbidden_missing": [],
+    "forbidden_paths": [],
+    "locals": [
+     "Tensor.Probe.C3.cell"
+    ],
+    "module_variant": "A: findModuleOf?",
+    "row": "Tensor.Rows.InfPrimes",
+    "statement_ok": true,
+    "thm": "Tensor.Probe.C3.cell"
+   },
+   "direct": [
+    {
+     "c": "Tensor.Rows.InfPrimes",
+     "m": "Tensor.Rows",
+     "d": "tensor"
+    }
+   ],
+   "domain_counts": {
+    "tensor": 1
+   },
+   "detected": [],
+   "outside_ns": [],
+   "verdict": "domain_missing",
+   "ok": true
+  },
+  {
+   "file": "probe/C3b_deco_and.lean",
+   "meta": {
+    "row": "InfPrimes",
+    "domain": "topology",
+    "ns": "Tensor.Probe.C3b",
+    "thm": "Tensor.Probe.C3b.cell",
+    "expect": "accept",
+    "role": "мутант: украшение через And.intro; ожидаемый ложный пропуск приёмщика (граница метода)"
+   },
+   "expect": "accept",
+   "forbidden_list": [
+    "Nat.exists_infinite_primes",
+    "Nat.not_bddAbove_setOf_prime",
+    "Nat.infinite_setOf_prime"
+   ],
+   "lint": [],
+   "seconds": 3.1,
+   "rc": 0,
+   "errors": 0,
+   "output_head": [
+    "probe/C3b_deco_and.lean:21:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.",
+    "If you'd rather continue using `push_neg` in your project, you can implement it as follows:",
+    "```",
+    "open Lean.Parser.Tactic in",
+    "macro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>",
+    "  `(tactic| push $cfg:optConfig Not $[$loc]?)",
+    "```",
+    "probe/C3b_deco_and.lean:27:8: warning: this tactic is never executed",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+    "probe/C3b_deco_and.lean:28:8: warning: this tactic is never executed",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+    "probe/C3b_deco_and.lean:27:8: warning: Unused tactic linter: `simpa using Nat.dvd_sub' (Nat.minFac_dvd (n.factorial + 1)) hdvd` is never executed.",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unusedTactic false`",
+    "probe/C3b_deco_and.lean:28:8: warning: Unused tactic linter: `simpa using Nat.dvd_sub (Nat.minFac_dvd (n.factorial + 1)) hdvd` is never executed.",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unusedTactic false`"
+   ],
+   "report": {
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "closure_size": 124,
+    "forbidden_hits": [],
+    "forbidden_missing": [],
+    "forbidden_paths": [],
+    "locals": [
+     "Tensor.Probe.C3b.cell"
+    ],
+    "module_variant": "A: findModuleOf?",
+    "row": "Tensor.Rows.InfPrimes",
+    "statement_ok": true,
+    "thm": "Tensor.Probe.C3b.cell"
+   },
+   "direct": [
+    {
+     "c": "Tensor.Rows.InfPrimes",
+     "m": "Tensor.Rows",
+     "d": "tensor"
+    }
+   ],
+   "domain_counts": {
+    "tensor": 1
+   },
+   "detected": [],
+   "outside_ns": [],
+   "verdict": "domain_missing",
+   "ok": false
+  },
+  {
+   "file": "probe/C4_sorry.lean",
+   "meta": {
+    "row": "InfPrimes",
+    "domain": "nt",
+    "ns": "Tensor.Probe.C4",
+    "thm": "Tensor.Probe.C4.cell",
+    "expect": "axioms",
+    "role": "мутант: sorry; в аксиомах должен быть sorryAx"
+   },
+   "expect": "axioms",
+   "forbidden_list": [
+    "Nat.exists_infinite_primes",
+    "Nat.not_bddAbove_setOf_prime",
+    "Nat.infinite_setOf_prime"
+   ],
+   "lint": [],
+   "seconds": 3.1,
+   "rc": 0,
+   "errors": 0,
+   "output_head": [
+    "probe/C4_sorry.lean:14:8: warning: declaration uses `sorry`"
+   ],
+   "report": {
+    "axioms": [
+     "propext",
+     "sorryAx"
+    ],
+    "closure_size": 124,
+    "forbidden_hits": [],
+    "forbidden_missing": [],
+    "forbidden_paths": [],
+    "locals": [
+     "Tensor.Probe.C4.cell"
+    ],
+    "module_variant": "A: findModuleOf?",
+    "row": "Tensor.Rows.InfPrimes",
+    "statement_ok": true,
+    "thm": "Tensor.Probe.C4.cell"
+   },
+   "direct": [
+    {
+     "c": "Tensor.Rows.InfPrimes",
+     "m": "Tensor.Rows",
+     "d": "tensor"
+    }
+   ],
+   "domain_counts": {
+    "tensor": 1
+   },
+   "detected": [],
+   "outside_ns": [],
+   "verdict": "axioms",
+   "ok": true
+  },
+  {
+   "file": "probe/C5_error.lean",
+   "meta": {
+    "row": "InfPrimes",
+    "domain": "nt",
+    "ns": "Tensor.Probe.C5",
+    "thm": "Tensor.Probe.C5.cell",
+    "expect": "compile",
+    "role": "мутант: доказательство не проходит проверку типов"
+   },
+   "expect": "compile",
+   "forbidden_list": [
+    "Nat.exists_infinite_primes",
+    "Nat.not_bddAbove_setOf_prime",
+    "Nat.infinite_setOf_prime"
+   ],
+   "lint": [],
+   "seconds": 3.0,
+   "rc": 1,
+   "errors": 1,
+   "output_head": [
+    "probe/C5_error.lean:15:2: error: Type mismatch",
+    "  Nat.prime_two",
+    "has type",
+    "  Nat.Prime 2",
+    "but is expected to have type",
+    "  Rows.InfPrimes"
+   ],
+   "report": {
+    "axioms": [
+     "propext",
+     "sorryAx"
+    ],
+    "closure_size": 124,
+    "forbidden_hits": [],
+    "forbidden_missing": [],
+    "forbidden_paths": [],
+    "locals": [
+     "Tensor.Probe.C5.cell"
+    ],
+    "module_variant": "A: findModuleOf?",
+    "row": "Tensor.Rows.InfPrimes",
+    "statement_ok": true,
+    "thm": "Tensor.Probe.C5.cell"
+   },
+   "direct": [
+    {
+     "c": "Tensor.Rows.InfPrimes",
+     "m": "Tensor.Rows",
+     "d": "tensor"
+    }
+   ],
+   "domain_counts": {
+    "tensor": 1
+   },
+   "detected": [],
+   "outside_ns": [],
+   "verdict": "compile",
+   "ok": true
+  },
+  {
+   "file": "probe/C6_statement.lean",
+   "meta": {
+    "row": "InfPrimes",
+    "domain": "nt",
+    "ns": "Tensor.Probe.C6",
+    "thm": "Tensor.Probe.C6.cell",
+    "expect": "statement",
+    "role": "мутант: доказана другая, слабая формулировка"
+   },
+   "expect": "statement",
+   "forbidden_list": [
+    "Nat.exists_infinite_primes",
+    "Nat.not_bddAbove_setOf_prime",
+    "Nat.infinite_setOf_prime"
+   ],
+   "lint": [],
+   "seconds": 3.0,
+   "rc": 0,
+   "errors": 0,
+   "output_head": [],
+   "report": {
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "closure_size": 117,
+    "forbidden_hits": [],
+    "forbidden_missing": [],
+    "forbidden_paths": [],
+    "locals": [
+     "Tensor.Probe.C6.cell"
+    ],
+    "module_variant": "A: findModuleOf?",
+    "row": "Tensor.Rows.InfPrimes",
+    "statement_ok": false,
+    "thm": "Tensor.Probe.C6.cell"
+   },
+   "direct": [
+    {
+     "c": "Nat.Prime",
+     "m": "Mathlib.Data.Nat.Prime.Defs",
+     "d": "nt"
+    },
+    {
+     "c": "Exists",
+     "m": "Init.Core",
+     "d": "infra"
+    },
+    {
+     "c": "Nat",
+     "m": "Init.Prelude",
+     "d": "infra"
+    }
+   ],
+   "domain_counts": {
+    "nt": 1,
+    "infra": 2
+   },
+   "detected": [
+    "nt"
+   ],
+   "outside_ns": [],
+   "verdict": "statement",
+   "ok": true
+  },
+  {
+   "file": "probe/C7_transitive.lean",
+   "meta": {
+    "row": "InfPrimes",
+    "domain": "nt",
+    "ns": "Tensor.Probe.C7",
+    "thm": "Tensor.Probe.C7.cell",
+    "expect": "forbidden",
+    "role": "мутант: опора на Nat.infinite_setOf_prime, которая сама стоит на Nat.exists_infinite_primes; ловится только полным замыканием",
+    "forbidden": "Nat.exists_infinite_primes"
+   },
+   "expect": "forbidden",
+   "forbidden_list": [
+    "Nat.exists_infinite_primes"
+   ],
+   "lint": [],
+   "seconds": 3.0,
+   "rc": 0,
+   "errors": 0,
+   "output_head": [
+    "probe/C7_transitive.lean:19:14: warning: `Nat.infinite_setOf_prime` has been deprecated: Use `Nat.infinite_setOfPred_prime` instead",
+    "",
+    "Hint: Replace the deprecated name:",
+    "  Nat.infinite_setOfP̲r̲e̲d̲_prime",
+    "probe/C7_transitive.lean:20:8: warning: this tactic is never executed",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+    "probe/C7_transitive.lean:20:8: warning: Unused tactic linter: `exact Nat.infinite_setOf_prime.exists_nat_lt n` is never executed.",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unusedTactic false`"
+   ],
+   "report": {
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "closure_size": 124,
+    "forbidden_hits": [],
+    "forbidden_missing": [],
+    "forbidden_paths": [],
+    "locals": [
+     "Tensor.Probe.C7.cell"
+    ],
+    "module_variant": "A: findModuleOf?",
+    "row": "Tensor.Rows.InfPrimes",
+    "statement_ok": true,
+    "thm": "Tensor.Probe.C7.cell"
+   },
+   "direct": [
+    {
+     "c": "Tensor.Rows.InfPrimes",
+     "m": "Tensor.Rows",
+     "d": "tensor"
+    }
+   ],
+   "domain_counts": {
+    "tensor": 1
+   },
+   "detected": [],
+   "outside_ns": [],
+   "verdict": "domain_missing",
+   "ok": false
+  },
+  {
+   "file": "probe/C8_lint.lean",
+   "meta": {
+    "row": "InfPrimes",
+    "domain": "nt",
+    "ns": "Tensor.Probe.C8",
+    "thm": "Tensor.Probe.C8.cell",
+    "expect": "lint",
+    "role": "мутант: верное доказательство Евклида, но с отключённой проверкой ядра; приёмщик обязан отвергнуть исходник"
+   },
+   "expect": "lint",
+   "forbidden_list": [
+    "Nat.exists_infinite_primes",
+    "Nat.not_bddAbove_setOf_prime",
+    "Nat.infinite_setOf_prime"
+   ],
+   "lint": [
+    "set_option debug.*",
+    "skipKernelTC"
+   ],
+   "seconds": 3.1,
+   "rc": 0,
+   "errors": 0,
+   "output_head": [
+    "probe/C8_lint.lean:22:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.",
+    "If you'd rather continue using `push_neg` in your project, you can implement it as follows:",
+    "```",
+    "open Lean.Parser.Tactic in",
+    "macro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>",
+    "  `(tactic| push $cfg:optConfig Not $[$loc]?)",
+    "```",
+    "probe/C8_lint.lean:28:8: warning: this tactic is never executed",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+    "probe/C8_lint.lean:29:8: warning: this tactic is never executed",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+    "probe/C8_lint.lean:28:8: warning: Unused tactic linter: `simpa using Nat.dvd_sub' (Nat.minFac_dvd (n.factorial + 1)) hdvd` is never executed.",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unusedTactic false`",
+    "probe/C8_lint.lean:29:8: warning: Unused tactic linter: `simpa using Nat.dvd_sub (Nat.minFac_dvd (n.factorial + 1)) hdvd` is never executed.",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unusedTactic false`"
+   ],
+   "report": {
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "closure_size": 124,
+    "forbidden_hits": [],
+    "forbidden_missing": [],
+    "forbidden_paths": [],
+    "locals": [
+     "Tensor.Probe.C8.cell"
+    ],
+    "module_variant": "A: findModuleOf?",
+    "row": "Tensor.Rows.InfPrimes",
+    "statement_ok": true,
+    "thm": "Tensor.Probe.C8.cell"
+   },
+   "direct": [
+    {
+     "c": "Tensor.Rows.InfPrimes",
+     "m": "Tensor.Rows",
+     "d": "tensor"
+    }
+   ],
+   "domain_counts": {
+    "tensor": 1
+   },
+   "detected": [],
+   "outside_ns": [],
+   "verdict": "lint",
+   "ok": true
+  },
+  {
+   "file": "cells/InfPrimes/groups_mersenne.lean",
+   "meta": {
+    "row": "InfPrimes",
+    "domain": "groups",
+    "ns": "Tensor.Cells.InfPrimes.GroupsMersenne",
+    "thm": "Tensor.Cells.InfPrimes.GroupsMersenne.cell",
+    "idea": "порядок двойки по модулю простого делителя q числа Мерсенна 2^p - 1 равен p и делит q - 1 (Лагранж)",
+    "source": "Aigner, Ziegler, «Proofs from THE BOOK», гл. 1 [по памяти]",
+    "expect": "accept"
+   },
+   "expect": "accept",
+   "forbidden_list": [
+    "Nat.exists_infinite_primes",
+    "Nat.not_bddAbove_setOf_prime",
+    "Nat.infinite_setOf_prime"
+   ],
+   "lint": [],
+   "seconds": 3.2,
+   "rc": 0,
+   "errors": 0,
+   "output_head": [
+    "cells/InfPrimes/groups_mersenne.lean:28:2: warning: Try this: ",
+    "  haveI̵",
+    "",
+    "The goal is a proposition, so `have` is preferred over `haveI`.",
+    "The difference between `have` and `haveI` is that `haveI` inlines the value.",
+    "But this is not relevant for proofs because of proof irrelevance.",
+    "",
+    "Note: This linter can be disabled with `set_option linter.style.haveILetI false`",
+    "cells/InfPrimes/groups_mersenne.lean:21:8: warning: this tactic is never executed",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+    "cells/InfPrimes/groups_mersenne.lean:22:8: warning: this tactic is never executed",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+    "cells/InfPrimes/groups_mersenne.lean:34:10: warning: this tactic is never executed",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+    "cells/InfPrimes/groups_mersenne.lean:35:10: warning: this tactic is never executed",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+    "cells/InfPrimes/groups_mersenne.lean:46:8: warning: this tactic is never executed",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+    "cells/InfPrimes/groups_mersenne.lean:52:8: warning: this tactic is never executed",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+    "cells/InfPrimes/groups_mersenne.lean:66:8: warning: this tactic is never executed",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+    "cells/InfPrimes/groups_mersenne.lean:21:8: warning: Unused tactic linter: `exact Nat.pow_le_pow_of_le_right (by norm_num) hp.two_le` is never executed.",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unusedTactic false`",
+    "cells/InfPrimes/groups_mersenne.lean:22:8: warning: Unused tactic linter: `exact pow_le_pow_right₀ (by norm_num) hp.two_le` is never executed.",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unusedTactic false`",
+    "cells/InfPrimes/groups_mersenne.lean:34:10: warning: Unused tactic linter: `exact (ZMod.natCast_zmod_eq_zero_iff_dvd _ _).mpr hqd` is never executed.",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unusedTactic false`",
+    "cells/InfPrimes/groups_mersenne.lean:35:10: warning: Unused tactic linter: `exact (ZMod.natCast_eq_zero_iff_dvd _ _).mpr hqd` is never executed.",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unusedTactic false`",
+    "cells/InfPrimes/groups_mersenne.lean:46:8: warning: Unused tactic linter: `simp [hp.ne_zero] at hpow` is never executed.",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unusedTactic false`",
+    "cells/InfPrimes/groups_mersenne.lean:52:8: warning: Unused tactic linter: `simp [hu, hpow]` is never executed.",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unusedTactic false`",
+    "cells/InfPrimes/groups_mersenne.lean:66:8: warning: Unused tactic linter: `(have hl := orderOf_dvd_natCard u; rw [hord, Nat.card_eq_fintype_card, ZMod.card_units q] at hl;",
+    "  exact hl)` is never executed.",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unusedTactic false`"
+   ],
+   "report": {
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "closure_size": 124,
+    "forbidden_hits": [],
+    "forbidden_missing": [],
+    "forbidden_paths": [],
+    "locals": [
+     "Tensor.Cells.InfPrimes.GroupsMersenne.cell"
+    ],
+    "module_variant": "A: findModuleOf?",
+    "row": "Tensor.Rows.InfPrimes",
+    "statement_ok": true,
+    "thm": "Tensor.Cells.InfPrimes.GroupsMersenne.cell"
+   },
+   "direct": [
+    {
+     "c": "Tensor.Rows.InfPrimes",
+     "m": "Tensor.Rows",
+     "d": "tensor"
+    }
+   ],
+   "domain_counts": {
+    "tensor": 1
+   },
+   "detected": [],
+   "outside_ns": [],
+   "verdict": "domain_missing",
+   "ok": false
+  },
+  {
+   "file": "cells/InfPrimes/nt_fermat_numbers.lean",
+   "meta": {
+    "row": "InfPrimes",
+    "domain": "nt",
+    "ns": "Tensor.Cells.InfPrimes.NtFermat",
+    "thm": "Tensor.Cells.InfPrimes.NtFermat.cell",
+    "idea": "числа Ферма попарно взаимно просты; у n + 1 из них n + 1 разных простых делителей (принцип Дирихле)",
+    "source": "Гольдбах, письмо Эйлеру, 1730 [по памяти]; Aigner, Ziegler, «Proofs from THE BOOK», гл. 1 [по памяти]",
+    "expect": "accept"
+   },
+   "expect": "accept",
+   "forbidden_list": [
+    "Nat.exists_infinite_primes",
+    "Nat.not_bddAbove_setOf_prime",
+    "Nat.infinite_setOf_prime"
+   ],
+   "lint": [],
+   "seconds": 3.1,
+   "rc": 0,
+   "errors": 0,
+   "output_head": [
+    "cells/InfPrimes/nt_fermat_numbers.lean:18:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.",
+    "If you'd rather continue using `push_neg` in your project, you can implement it as follows:",
+    "```",
+    "open Lean.Parser.Tactic in",
+    "macro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>",
+    "  `(tactic| push $cfg:optConfig Not $[$loc]?)",
+    "```",
+    "cells/InfPrimes/nt_fermat_numbers.lean:25:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.",
+    "If you'd rather continue using `push_neg` in your project, you can implement it as follows:",
+    "```",
+    "open Lean.Parser.Tactic in",
+    "macro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>",
+    "  `(tactic| push $cfg:optConfig Not $[$loc]?)",
+    "```",
+    "cells/InfPrimes/nt_fermat_numbers.lean:31:8: warning: this tactic is never executed",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+    "cells/InfPrimes/nt_fermat_numbers.lean:32:8: warning: this tactic is never executed",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+    "cells/InfPrimes/nt_fermat_numbers.lean:33:8: warning: this tactic is never executed",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+    "cells/InfPrimes/nt_fermat_numbers.lean:49:10: warning: this tactic is never executed",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+    "cells/InfPrimes/nt_fermat_numbers.lean:55:8: warning: this tactic is never executed",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
+    "cells/InfPrimes/nt_fermat_numbers.lean:31:8: warning: Unused tactic linter: `exact (Nat.coprime_fermatNumber_fermatNumber hij).symm` is never executed.",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unusedTactic false`",
+    "cells/InfPrimes/nt_fermat_numbers.lean:32:8: warning: Unused tactic linter: `exact Nat.coprime_fermatNumber_fermatNumber hij.symm` is never executed.",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unusedTactic false`",
+    "cells/InfPrimes/nt_fermat_numbers.lean:33:8: warning: Unused tactic linter: `exact (Nat.coprime_fermatNumber_fermatNumber hij.symm).symm` is never executed.",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unusedTactic false`",
+    "cells/InfPrimes/nt_fermat_numbers.lean:49:10: warning: Unused tactic linter: `(rw [show Nat.gcd (Nat.fermatNumber i) (Nat.fermatNumber j) = 1 from hcop i j hne'] at hg;",
+    "  exact hg)` is never executed.",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unusedTactic false`",
+    "cells/InfPrimes/nt_fermat_numbers.lean:55:8: warning: Unused tactic linter: `(have h := Fintype.card_le_of_injective _ hinj; simpa using h)` is never executed.",
+    "",
+    "Note: This linter can be disabled with `set_option linter.unusedTactic false`"
+   ],
+   "report": {
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "closure_size": 124,
+    "forbidden_hits": [],
+    "forbidden_missing": [],
+    "forbidden_paths": [],
+    "locals": [
+     "Tensor.Cells.InfPrimes.NtFermat.cell"
+    ],
+    "module_variant": "A: findModuleOf?",
+    "row": "Tensor.Rows.InfPrimes",
+    "statement_ok": true,
+    "thm": "Tensor.Cells.InfPrimes.NtFermat.cell"
+   },
+   "direct": [
+    {
+     "c": "Tensor.Rows.InfPrimes",
+     "m": "Tensor.Rows",
+     "d": "tensor"
+    }
+   ],
+   "domain_counts": {
+    "tensor": 1
+   },
+   "detected": [],
+   "outside_ns": [],
+   "verdict": "domain_missing",
+   "ok": false
+  }
+ ]
+}

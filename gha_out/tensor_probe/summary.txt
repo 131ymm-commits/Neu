@@ -1,0 +1,12 @@
+domain_missing  ожидалось      forbidden  НЕТ     3.1 с    probe/C1_reference.lean
+domain_missing  ожидалось         accept  НЕТ     3.1 с    probe/C2_euclid.lean
+domain_missing  ожидалось domain_missing  OK      3.0 с    probe/C3_deco_have.lean
+domain_missing  ожидалось         accept  НЕТ     3.1 с    probe/C3b_deco_and.lean
+        axioms  ожидалось         axioms  OK      3.1 с    probe/C4_sorry.lean
+       compile  ожидалось        compile  OK      3.0 с    probe/C5_error.lean
+     statement  ожидалось      statement  OK      3.0 с  nt  probe/C6_statement.lean
+domain_missing  ожидалось      forbidden  НЕТ     3.0 с    probe/C7_transitive.lean
+          lint  ожидалось           lint  OK      3.1 с    probe/C8_lint.lean
+domain_missing  ожидалось         accept  НЕТ     3.2 с    cells/InfPrimes/groups_mersenne.lean
+domain_missing  ожидалось         accept  НЕТ     3.1 с    cells/InfPrimes/nt_fermat_numbers.lean
+{"cells": 11, "ok": 5, "verdicts": {"probe/C1_reference.lean": "domain_missing", "probe/C2_euclid.lean": "domain_missing", "probe/C3_deco_have.lean": "domain_missing", "probe/C3b_deco_and.lean": "domain_missing", "probe/C4_sorry.lean": "axioms", "probe/C5_error.lean": "compile", "probe/C6_statement.lean": "statement", "probe/C7_transitive.lean": "domain_missing", "probe/C8_lint.lean": "lint", "cells/InfPrimes/groups_mersenne.lean": "domain_missing", "cells/InfPrimes/nt_fermat_numbers.lean": "domain_missing"}}
