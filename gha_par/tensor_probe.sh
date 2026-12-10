@@ -1,10 +1,10 @@
 #!/bin/bash
 # ТЕНЗОР-01, проба приёмки (пилот до PREREG; слова автора 10.12.2026 — experiments/2026-12-10_TENSOR-01/README.md).
-# Ставит elan и Lean, берёт mathlib последнего тега vX.Y.Z (тег, toolchain и lake-manifest пишутся в вывод),
+# Ставит elan и Lean, берёт mathlib тега v4.36.0 (тег, toolchain и lake-manifest пишутся в вывод),
 # собирает приёмщик клеток (четыре варианта ModuleOf — по очереди до первого собравшегося),
 # прогоняет api_check.lean и все клетки: probe/*.lean (контроли с известным вердиктом) и cells/*/*.lean.
 # Процессор раннера, без ключей. Ожидаемые вердикты — experiments/2026-12-10_TENSOR-01/PROBE.md (закоммичен до прогона).
-# Попытка 1.
+# Попытка 2: приёмщик берёт доказательства разбором видов ConstantInfo (value? в Lean 4.36 их не отдаёт).
 set -u
 OUT="$(realpath "$1")"
 ROOT="$(pwd)"
@@ -22,7 +22,8 @@ bash /tmp/elan-init.sh -y --default-toolchain none > "$OUT/elan.log" 2>&1 || { e
 export PATH="$HOME/.elan/bin:$PATH"
 
 stage "тег mathlib"
-TAG=$(git ls-remote --tags --refs https://github.com/leanprover-community/mathlib4.git | awk '{print $2}' | sed 's#refs/tags/##' | grep -E '^v4\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+# тег закреплён по попытке 1 (последний vX.Y.Z на 10.12.2026): попытки пробы сравнимы между собой
+TAG=v4.36.0
 [ -n "$TAG" ] || { echo "тег mathlib не найден"; exit 1; }
 rm -rf "$W"; cp -r "$EXP/lean" "$W"
 sed -i "s/__MATHLIB_TAG__/$TAG/" "$W/lakefile.toml"

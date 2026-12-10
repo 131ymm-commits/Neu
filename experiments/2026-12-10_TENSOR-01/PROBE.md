@@ -58,3 +58,37 @@ outside_ns → domain_missing → accept.
 ## Попытки
 
 (дописывается после каждого прогона)
+
+### Попытка 1 — 10.12.2026, результаты в коммите 80b65169 (`gha_out/tensor_probe/`)
+
+Установка прошла: mathlib v4.36.0, Lean 4.36.0, кеш за 78 с, весь прогон 129 с. Приёмщик собрался в
+варианте A (`findModuleOf?`; `ModuleIdx` в этой версии — `ℕ`). Совпало 5 вердиктов из 11.
+
+| файл | ожидалось | вышло |
+|---|---|---|
+| C1_reference | forbidden | domain_missing |
+| C2_euclid | accept | domain_missing |
+| C3_deco_have | domain_missing | domain_missing (совпадение случайное, см. ниже) |
+| C3b_deco_and | accept | domain_missing |
+| C4_sorry | axioms | axioms |
+| C5_error | compile | compile |
+| C6_statement | statement | statement |
+| C7_transitive | forbidden | domain_missing |
+| C8_lint | lint | lint |
+| groups_mersenne | accept | domain_missing |
+| nt_fermat_numbers | accept | domain_missing |
+
+**Причина — ошибка приёмщика, моя:** `ConstantInfo.value?` в Lean 4.36 не отдаёт доказательства теорем
+(сигнатура `ConstantInfo → optParam Bool false → Option Expr`). Приёмщик видел только формулировку клетки:
+прямая опора у всех клеток одна — `Tensor.Rows.InfPrimes`, замыкание — 124 константы формулировки.
+`collectAxioms` разбирает виды констант сам и доказательства видел: у C4 есть `sorryAx`, у остальных — три
+допустимые аксиомы. Обе настоящие клетки **скомпилировались** с первого раза (ошибок Lean нет); C3 совпал
+случайно — по той же причине, а не потому, что украшение отброшено.
+
+Ещё из `api_check.txt`: `Nat.infinite_setOf_prime` и `Nat.not_bddAbove_setOf_prime` устарели (новые имена
+`…setOfPred…`); `Nat.dvd_sub'` нет (запасной вариант в C2 сработал); Бертран, простые ≡ 1 (mod k),
+Дирихле (`Nat.forall_exists_prime_gt_and_eq_mod`) и расходимость ряда обратных простых в mathlib есть.
+
+**Правки к попытке 2** (до её прогона): доказательства — разбором видов `ConstantInfo`, как в
+`collectAxioms` (`valueOf?`); список запрещённого строки InfPrimes — 15 имён: старые и новые имена теоремы
+и прямые усиления (`rows.json`); тег mathlib закреплён: v4.36.0. Ожидаемые вердикты не меняются.

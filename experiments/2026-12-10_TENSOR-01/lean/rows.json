@@ -3,6 +3,23 @@
     "def": "Tensor.Rows.InfPrimes",
     "home": "nt",
     "statement": "∀ n : ℕ, ∃ p, n ≤ p ∧ Nat.Prime p",
-    "forbidden": ["Nat.exists_infinite_primes", "Nat.not_bddAbove_setOf_prime", "Nat.infinite_setOf_prime"]
+    "forbidden": [
+      "Nat.exists_infinite_primes",
+      "Nat.not_bddAbove_setOf_prime",
+      "Nat.not_bddAbove_setOfPred_prime",
+      "Nat.infinite_setOf_prime",
+      "Nat.infinite_setOfPred_prime",
+      "Nat.exists_prime_lt_and_le_two_mul",
+      "Nat.bertrand",
+      "Nat.frequently_atTop_modEq_one",
+      "Nat.exists_prime_gt_modEq_one",
+      "Nat.infinite_setOf_prime_modEq_one",
+      "Nat.infinite_setOfPred_prime_modEq_one",
+      "Nat.forall_exists_prime_gt_and_eq_mod",
+      "Nat.Primes.not_summable_one_div",
+      "not_summable_one_div_on_primes",
+      "Nat.Primes.summable_rpow"
+    ],
+    "forbidden_note": "сама теорема и её переименования; прямые усиления: Бертран, простые ≡ 1 (mod k), Дирихле, расходимость ряда обратных простых. Имена сверены api_check попытки 1 (mathlib v4.36.0)."
   }
 }

@@ -29,6 +29,15 @@ open Lean
 #check @Nat.primeCounting
 #check @Nat.nth_prime_zero_eq_two
 #check @Nat.infinite_setOf_prime_modEq_one
+#check @Nat.not_bddAbove_setOfPred_prime
+#check @Nat.infinite_setOfPred_prime
+#check @Nat.infinite_setOfPred_prime_modEq_one
+#check @Nat.Primes.infinite
+#check (inferInstance : Infinite Nat.Primes)
+#check @Nat.nth_mem_of_infinite
+#check @Nat.exists_prime_ge_modEq_one
+#check @Nat.primeCounting_lt_self
+#check @Nat.exists_prime_and_dvd
 
 -- клетки пробы
 #check @Nat.fermatNumber

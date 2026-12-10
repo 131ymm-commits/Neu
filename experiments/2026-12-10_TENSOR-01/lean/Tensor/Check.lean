@@ -55,6 +55,16 @@ partial def usedConsts (e : Expr) (acc : NameSet) : NameSet :=
   | .proj _ _ b => usedConsts b acc
   | _ => acc
 
+/-- Значение константы: тело определения или доказательство теоремы. `ConstantInfo.value?`
+в Lean 4.36 доказательств не отдаёт (попытка 1 пробы, 10.12.2026), поэтому — разбор по видам,
+как в `Lean.collectAxioms`. -/
+def valueOf? (ci : ConstantInfo) : Option Expr :=
+  match ci with
+  | .thmInfo v => some v.value
+  | .defnInfo v => some v.value
+  | .opaqueInfo v => some v.value
+  | _ => none
+
 /-- Объявления клетки (имена с префиксом `ns`) и их внешние прямые опоры. -/
 def cellRefs (env : Environment) (ns start : Name) : Array Name × Array Name := Id.run do
   let mut seen : NameSet := {}
@@ -66,7 +76,7 @@ def cellRefs (env : Environment) (ns start : Name) : Array Name × Array Name :=
     unless seen.contains n do
       seen := seen.insert n
       if let some ci := env.find? n then
-        let vs : NameSet := match ci.value? with
+        let vs : NameSet := match valueOf? ci with
           | some v => usedConsts v {}
           | none => {}
         let deps := usedConsts ci.type vs
@@ -93,7 +103,7 @@ def depClosure (env : Environment) (start : Name) : NameSet × Array (Name × Na
         for m in ci.type.getUsedConstants do
           unless seen.contains m do
             stack := stack.push (m, n)
-        if let some v := ci.value? then
+        if let some v := valueOf? ci then
           for m in v.getUsedConstants do
             unless seen.contains m do
               stack := stack.push (m, n)
