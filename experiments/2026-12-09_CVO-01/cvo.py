@@ -659,19 +659,57 @@ class BudgetStop(RuntimeError):
 
 
 class Budget:
+    """Учёт трат прогона. Каждый вызов до отправки резервирует свою наибольшую цену (max_cost) и ждёт, пока резерв не помещается
+    под предел; отказ (BudgetStop) — только если в полёте нет других вызовов, а резерв всё равно не помещается. Поэтому
+    потраченное по оплаченным вызовам не выходит за предел. Прежде предел проверялся без резерва, и вызовы в полёте переходили
+    его до 8 × 0,0162 $ на часть (рецензия ae1c97020ef4884ed, п. 4). Чего счётчик не видит (оплаченные попытки, оборванные
+    тайм-аутом внутри повторов SDK), он не видит и теперь — это покрывает запас $0,3 (SPEND.md)."""
+
     def __init__(self, cap_usd, model):
         self.cap, self.model = float(cap_usd), model
         self.spent, self.calls, self.in_tok, self.out_tok = 0.0, 0, 0, 0
+        self.reserved, self.inflight, self.waits = 0.0, 0, 0
         self.lock = threading.Lock()
+        self.cv = threading.Condition(self.lock)
 
     def cost(self, in_tok, out_tok):
         pi, po = (PRICES_LONG if in_tok > 100_000 else PRICES).get(self.model, PRICES[self.model])
         return (in_tok * pi + out_tok * po) / 1e6
 
+    def bound(self, in_bytes, max_tokens):
+        """Верхняя граница цены вызова: токенов входа не больше байтов UTF-8 (у BPE на токен не меньше байта) плюс 4000 на
+        служебные токены и формат ответа; токенов выхода (с мышлением) не больше max_tokens."""
+        n = int(in_bytes) + 4000
+        pi, po = (PRICES_LONG if n > 100_000 else PRICES).get(self.model, PRICES[self.model])
+        return (n * pi + int(max_tokens) * po) / 1e6
+
+    def max_cost(self, system, user, schema, max_tokens):
+        b = len((system or '').encode()) + len((user or '').encode()) + len(json.dumps(schema, ensure_ascii=False).encode())
+        return self.bound(b, max_tokens)
+
     def check(self):
         with self.lock:
             if self.spent >= self.cap:
                 raise BudgetStop(f'потрачено {self.spent:.4f} $ из {self.cap:.4f} $')
+
+    def reserve(self, r):
+        """Резерв r под предел: ждать, пока помещается; не помещается при пустом полёте — BudgetStop."""
+        with self.cv:
+            waited = False
+            while self.spent + self.reserved + r > self.cap + 1e-12:
+                if self.inflight == 0:
+                    raise BudgetStop(f'потрачено {self.spent:.4f} $ из {self.cap:.4f} $; наибольшая цена вызова {r:.4f} $ не помещается')
+                waited = True
+                self.cv.wait()
+            self.waits += int(waited)
+            self.reserved += r
+            self.inflight += 1
+
+    def release(self, r):
+        with self.cv:
+            self.reserved -= r
+            self.inflight -= 1
+            self.cv.notify_all()
 
     def add(self, in_tok, out_tok):
         c = self.cost(in_tok, out_tok)
@@ -714,7 +752,14 @@ class AnthropicCaller:
         self.fail_streak, self.lock = 0, threading.Lock()
 
     def __call__(self, system, user, schema, label):
-        self.budget.check()
+        r_max = self.budget.max_cost(system, user, schema, self.max_tokens)
+        self.budget.reserve(r_max)
+        try:
+            return self._call(system, user, schema, label)
+        finally:
+            self.budget.release(r_max)
+
+    def _call(self, system, user, schema, label):
         t0 = time.time()
         rec = dict(label=label, ok=False)
         oc = {'format': {'type': 'json_schema', 'schema': schema}}
@@ -760,14 +805,25 @@ class AnthropicCaller:
 
 class StubCaller:
     """Заглушка API для тестов и сухого прогона: детерминированные ответы, цена по длине подсказки.
-    answer(label, item) может вернуть заданный ответ (словарь data) или None (ответ по умолчанию)."""
+    answer(label, user, schema) может вернуть заданный ответ (словарь data) или None (ответ по умолчанию). Резерв наибольшей цены
+    вызова и счёт сбоев подряд — как у AnthropicCaller (max_tokens — граница выхода для резерва; out_tok — сколько «тратит» ответ)."""
 
-    def __init__(self, budget, answer=None, out_tok=800):
-        self.budget, self.answer, self.out_tok = budget, answer, out_tok
+    def __init__(self, budget, answer=None, out_tok=800, max_tokens=32000):
+        self.budget, self.answer, self.out_tok, self.max_tokens = budget, answer, out_tok, max(max_tokens, out_tok)
         self.log, self.lock, self.fail_streak = [], threading.Lock(), 0
 
     def __call__(self, system, user, schema, label):
-        self.budget.check()
+        r_max = self.budget.max_cost(system, user, schema, self.max_tokens)
+        self.budget.reserve(r_max)
+        try:
+            rec = self._call(system, user, schema, label)
+        finally:
+            self.budget.release(r_max)
+        with self.lock:
+            self.fail_streak = 0 if rec.get('ok') else self.fail_streak + 1
+        return rec
+
+    def _call(self, system, user, schema, label):
         with self.lock:
             self.log.append(dict(label=label, system=system, user=user))
         in_tok = (len(system) + len(user)) // 3
@@ -800,6 +856,36 @@ class StubCaller:
         if rec['data'] is None:
             rec.update(ok=False, error='ответ не по схеме')
         return rec
+
+
+def stub_answers(items, p_ok=0.6, p_fail=0.0, fail_prefix='', salt=''):
+    """Ответы заглушки для сухого прогона со смешанным исходом (рецензия ae1c97020ef4884ed, п. 7; совет 90, З.2): значения верны
+    с вероятностью p_ok, иначе первая точка сдвинута на 1. Правду заглушка берёт из задачи — это только --stub; AnthropicCaller
+    правды не касается (подсказки без правды — t_no_truth_in_prompts). Уверенность и голоса («за» с вероятностью 0,7) — от хеша
+    подсказки, поэтому бывают переписывания. Сбой API — с вероятностью p_fail у вызовов с меткой на fail_prefix; salt меняет
+    выпадение сбоев между запусками (проверка переделки)."""
+    by_q = {tuple(int(x) for x in it['public']['queries']): it for it in items}
+
+    def u(*parts):
+        return int(hashlib.sha256('|'.join(map(str, parts)).encode()).hexdigest()[:12], 16) / 16 ** 12
+
+    def answer(label, user, schema):
+        if p_fail and label.startswith(fail_prefix) and u('сбой', salt, label, user) < p_fail:
+            return {'_api_error': 'APIConnectionError (заглушка)'}
+        if schema is TEXT:
+            return {'text': 'сводка заглушки'}
+        if schema is VOTE:
+            return {'vote': 'за' if u('голос', label, user) < 0.7 else 'против', 'reason': 'заглушка', 'required_change': 'заглушка'}
+        it = by_q.get(tuple(int(x) for x in re.findall(r'^\s+\d+\) x = (-?\d+)\s*$', user, flags=re.M)))
+        if it is None:
+            return None
+        truth = [int(v) for v in it['secret']['truth']]
+        vals = truth if u('верно', label, user) < p_ok else [truth[0] + 1] + truth[1:]
+        d = {'values': vals, 'confidence': round(0.2 + 0.75 * u('уверенность', label, user), 3), 'note': 'заглушка'}
+        if schema is not VALS:
+            d['formula'] = 'x'
+        return d
+    return answer
 
 
 # ------------------------------------------------------------------------------------------------ ветви
@@ -1167,7 +1253,22 @@ def versions():
     return v
 
 
+TASK_HI = 2.0             # запас на начатую задачу — 2 × цена задачи (пилот: наибольшая 0,0753 $ = 1,58 × средней 0,0475 $, 12 задач)
+START_IN_BYTES = 40_000   # граница байтов подсказки одного вызова в правиле старта (резерв самого вызова считает Budget.max_cost)
+
+
+def start_need(spent, running_spent, est, est0, r_start):
+    """Правило старта задачи (рецензия ae1c97020ef4884ed, п. 1): новая задача стартует, только если потраченное, запас начатым
+    задачам до t_hi = TASK_HI × max(средняя цена готовых, цена из регистрации), t_hi новой и граница одного вызова помещаются в
+    предел. Тогда начатая задача обрывается пределом, только если она или соседняя дороже t_hi. Возвращает (нужно, запас, t_hi)."""
+    t_hi = TASK_HI * max(est, est0)
+    owed = sum(max(0.0, t_hi - s) for s in running_spent)
+    return spent + owed + t_hi + r_start, owed, t_hi
+
+
 def cmd_run(a):
+    if not a.stub and (a.stub_mix is not None or a.stub_fail):
+        raise SystemExit('--stub-mix и --stub-fail — только с --stub')
     items = load_items(a.items)
     if a.limit:
         items = items[:a.limit]
@@ -1176,56 +1277,87 @@ def cmd_run(a):
     budget = Budget(a.cap_usd, model)
     out = dict(model=model, commit=os.environ.get('GITHUB_SHA', ''), error=None, versions=versions(), seconds=0.0,
                cap_usd=a.cap_usd, arms=arms, k=a.k, rounds=a.rounds, stub=bool(a.stub), max_tokens=a.max_tokens,
-               timeout_s=a.timeout_s, effort=a.effort, answers=[])
+               timeout_s=a.timeout_s, effort=a.effort, answers=[], attempt=1, task_hi=TASK_HI)
     if os.path.exists(a.out):
         prev = json.load(open(a.out, encoding='utf-8'))
         if (prev.get('arms') == arms and prev.get('k') == a.k and prev.get('model') == model and prev.get('rounds') == a.rounds
                 and prev.get('max_tokens', 16000) == a.max_tokens and prev.get('effort') == a.effort):
             out['answers'] = prev.get('answers', [])
             out['discarded'] = prev.get('discarded', [])
+            out['cut'] = prev.get('cut', [])
+            out['attempt'] = int(prev.get('attempt', 1)) + 1
             budget.spent = float(prev.get('spent_usd', 0.0))
             budget.calls = int(prev.get('calls', 0))
             budget.in_tok = int(prev.get('tokens', {}).get('input', 0))
             budget.out_tok = int(prev.get('tokens', {}).get('output', 0))
     done = {r['id'] for r in out['answers']}
-    call = StubCaller(budget) if a.stub else AnthropicCaller(budget, model=model, max_tokens=a.max_tokens, timeout_s=a.timeout_s,
-                                                                    effort=a.effort)
+    if a.stub:
+        ans_fn = (stub_answers(items, p_ok=a.stub_mix, p_fail=a.stub_fail, fail_prefix=a.stub_fail_prefix, salt=str(out['attempt']))
+                  if a.stub_mix is not None else None)
+        call = StubCaller(budget, ans_fn, out_tok=a.stub_out_tok, max_tokens=a.max_tokens)
+    else:
+        call = AnthropicCaller(budget, model=model, max_tokens=a.max_tokens, timeout_s=a.timeout_s, effort=a.effort)
     lock = threading.Lock()
     t0 = time.time()
     costs = [item_cost(r) for r in out['answers']]
+    running = {}                                   # задачи в полёте: id → потрачено на неё
+    r_start = budget.bound(START_IN_BYTES, a.max_tokens)
 
     def save():
         out['seconds'] = round(time.time() - t0, 1)
         out['spent_usd'] = budget.spent
         out['calls'] = budget.calls
         out['tokens'] = dict(input=budget.in_tok, output=budget.out_tok)
+        out['budget_waits'] = budget.waits
         tmp = a.out + '.tmp'
         json.dump(out, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False)
         os.replace(tmp, a.out)
 
     def one(item):
+        # Пропуски размечаются причиной (совет 90): «cut» — задача не начата (проверка перед стартом: предел трат с запасом
+        # начатым, восемь сбоев подряд или остановка прогона), её отсутствие от неё самой не зависит; «discarded» — задача
+        # начата и не записана (сбой API или предел трат внутри задачи), её отсутствие может зависеть от её цены и трудности.
         if item['id'] in done:
             return
         with lock:
             est = float(np.mean(costs)) if costs else a.est_item_usd
-            if out['error'] or budget.spent + est > budget.cap:
-                out['error'] = out['error'] or f'предел трат: потрачено {budget.spent:.4f} $, следующая задача ≈ {est:.4f} $'
-                return
-            if getattr(call, 'fail_streak', 0) >= 8:
+            need, owed, t_hi = start_need(budget.spent, [s['spent'] for s in running.values()], est, a.est_item_usd, r_start)
+            if not out['error'] and need > budget.cap:
+                out['error'] = (f'предел трат: потрачено {budget.spent:.4f} $, запас начатым {owed:.4f} $, новой задаче {t_hi:.4f} $, '
+                                f'вызову {r_start:.4f} $ — больше предела {budget.cap:.4f} $')
+            if not out['error'] and getattr(call, 'fail_streak', 0) >= 8:
                 out['error'] = 'восемь сбоев вызовов подряд — прогон остановлен'
+            if out['error']:
+                out.setdefault('cut', []).append(dict(id=item['id'], reason=out['error'], attempt=out['attempt']))
+                save()
                 return
+            tr = running[item['id']] = dict(spent=0.0)
+
+        def tcall(system, user, schema, label):
+            rec = call(system, user, schema, label)
+            if rec.get('cost'):
+                with lock:
+                    tr['spent'] += float(rec['cost'])
+            return rec
         try:
-            res = run_item(item, call, arms, a.k, rounds=a.rounds)
+            res = run_item(item, tcall, arms, a.k, rounds=a.rounds)
         except BudgetStop as e:
             with lock:
-                out['error'] = f'предел трат внутри задачи {item["id"]}: {e}'
+                running.pop(item['id'], None)
+                out['error'] = out['error'] or f'предел трат внутри задачи {item["id"]}: {e}'
+                out.setdefault('discarded', []).append(dict(id=item['id'], reason='предел трат внутри задачи', api_errors=0,
+                                                            cost=tr['spent'], attempt=out['attempt']))
+                save()
             return
         with lock:
+            running.pop(item['id'], None)
             nerr = api_errors(res)
             if nerr:
                 # Задача со сбоем API не пишется и будет сделана заново при следующем запуске: сбой связи не должен считаться
-                # промахом ветви (у совета вызовов больше — смещение против него). Траты учтены. Правило — в DESIGN.md, §8.
-                out.setdefault('discarded', []).append(dict(id=item['id'], api_errors=nerr, cost=item_cost(res)))
+                # промахом ветви. Траты учтены. Правило — в DESIGN.md, §8; решение о новом запуске не зависит от правды:
+                # только от nerr (api_errors — флаг api_error записей вызовов), judge здесь не вызывается.
+                out.setdefault('discarded', []).append(dict(id=item['id'], reason='сбой API', api_errors=nerr, cost=item_cost(res),
+                                                            cost_by_arm={k: arm_cost(res, k) for k in arms}, attempt=out['attempt']))
                 save()
                 print(f'{item["id"]}: сбоев API {nerr} — задача не записана, {item_cost(res):.4f} $', flush=True)
                 return
@@ -1238,7 +1370,8 @@ def cmd_run(a):
         list(ex.map(one, items))
     save()
     print(f'готово: задач {len(out["answers"])}, вызовов {budget.calls}, потрачено {budget.spent:.4f} $ из {budget.cap} $; '
-          f'ошибка: {out["error"]}')
+          f'не начато {len(out.get("cut", []))}, отброшено {len(out.get("discarded", []))}, ожиданий резерва {budget.waits}; '
+          f'попытка {out["attempt"]}; ошибка: {out["error"]}')
 
 
 def cmd_score(a):
@@ -1276,6 +1409,11 @@ def main(argv=None):
     r.add_argument('--workers', type=int, default=4)
     r.add_argument('--limit', type=int, default=0)
     r.add_argument('--stub', action='store_true')
+    # только с --stub (сухой прогон): смешанные ответы (доля верных), сбои API (доля; метки на префикс), «расход» ответа в токенах
+    r.add_argument('--stub-mix', type=float, default=None)
+    r.add_argument('--stub-fail', type=float, default=0.0)
+    r.add_argument('--stub-fail-prefix', default='')
+    r.add_argument('--stub-out-tok', type=int, default=800)
     r.add_argument('--out', required=True)
     s = sub.add_parser('score')
     s.add_argument('--items', required=True)

@@ -560,7 +560,8 @@ def power_line(p, n_max):
 
 def merge_answers(parts):
     """Файлы ответов одной настройки (CONFIG_KEYS) — в один. Разная настройка или повтор задачи — отказ (ValueError).
-    Траты, вызовы, токены, время и пределы суммируются; ошибки и коммиты — через «; » и «, »."""
+    Траты, вызовы, токены, время, пределы и ожидания резерва суммируются; ошибки и коммиты — через «; » и «, »; отброшенные
+    (discarded) и не начатые (cut) — списками подряд (разбор пропусков, совет 90), попытки — по файлам (attempts)."""
     base = parts[0]
     for p in parts[1:]:
         diff = [k for k in CONFIG_KEYS if p.get(k) != base.get(k)]
@@ -573,6 +574,8 @@ def merge_answers(parts):
         return base
     out = {k: base.get(k) for k in CONFIG_KEYS}
     out.update(answers=[r for p in parts for r in p['answers']], discarded=[r for p in parts for r in p.get('discarded', [])],
+               cut=[r for p in parts for r in p.get('cut', [])], attempts=[int(p.get('attempt', 1)) for p in parts],
+               budget_waits=sum(int(p.get('budget_waits', 0)) for p in parts),
                spent_usd=sum(float(p.get('spent_usd', 0.0)) for p in parts), calls=sum(int(p.get('calls', 0)) for p in parts),
                cap_usd=sum(float(p.get('cap_usd', 0.0)) for p in parts), seconds=sum(float(p.get('seconds', 0.0)) for p in parts),
                error='; '.join(str(p['error']) for p in parts if p.get('error')) or None,

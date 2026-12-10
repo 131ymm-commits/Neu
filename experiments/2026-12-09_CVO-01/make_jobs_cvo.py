@@ -13,6 +13,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import analyze_cvo as an  # noqa: E402
+import cvo  # noqa: E402
 
 E = 'experiments/2026-12-09_CVO-01'
 JOBS = os.path.join(HERE, 'jobs')
@@ -123,9 +124,18 @@ def job_analysis(reg):
     return name, s
 
 
+STUB_MIX = ' --stub-mix 0.6 --stub-fail 0.01 --stub-fail-prefix C:'   # доля верных ответов 0,6; сбои API — 1 % вызовов совета
+CAP_ITEMS = 3                                                          # упор в предел: задач в прогоне
+CAP_EXTRA = 0.001                                                      # упор в предел: предел = граница вызова + $0,001
+
+
 def job_dry(reg):
     """Сухой прогон всей цепочки теста на заглушке: те же задачи и строки прогона (с --stub), разбор; без ключа и трат.
-    Разбор ответов заглушки обязан дать СТОП «ответы заглушки» (замок); затем тот же разбор с снятой пометкой — проверка цепочки."""
+    Разбор ответов заглушки обязан дать СТОП «ответы заглушки» (замок); затем тот же разбор с снятой пометкой — проверка цепочки
+    в обоих вариантах замка знаком. Затем (рецензия ae1c97020ef4884ed, п. 7): упор в предел трат посреди задачи (цена задачи из
+    регистрации заменена на $0,0001, предел — граница одного вызова + $0,001: первая задача стартует и обрывается пределом,
+    остальные не начаты); смешанные ответы заглушки со сбоями API в совете и новым запуском (попытка 2 переделывает отброшенные)
+    и разбор этих ответов — числа не вырождены (доли решённых между 0 и 1), пропуски размечены."""
     name = 'cvo01_test_dry'
     s = HEAD.format(what='сухой прогон всей цепочки теста на заглушке', name=name, E=E, verify=VERIFY_DRY) + SETUP
     ps = parts(reg)
@@ -144,6 +154,26 @@ def job_dry(reg):
     s += 'echo "разбор ответов заглушки: код $c; СТОП «ответы заглушки»: $(grep -c \'ответы заглушки\' "$OUT/analysis_stub.txt" || true)" | tee -a "$OUT/steps.txt"\n'
     s += (f'step "разбор с снятой пометкой заглушки" bash -c "python3 $E/dry_test_cvo.py --items {items} --answers {answers} '
           f'--out \'$OUT/analysis_dry.json\' > \'$OUT/analysis_dry.txt\' 2>&1"\n')
+    # упор в предел трат посреди задачи
+    cap_t = cvo.Budget(1.0, reg['model']).bound(cvo.START_IN_BYTES, reg['max_tokens']) + CAP_EXTRA
+    line = run_line(dict(reg, est_item_usd=0.0001, workers=1), "'$TMP/part1/items.json'", "'$TMP/cap/answers.json'",
+                    math.ceil(cap_t * 1e6) / 1e6, stub=True)
+    s += 'mkdir -p "$TMP/cap" "$OUT/cap"\n'
+    s += f'step "упор в предел трат: прогон {CAP_ITEMS} задач" bash -c "{line} --limit {CAP_ITEMS} > \'$OUT/cap/run.log\' 2>&1"\n'
+    s += (f'step "упор в предел трат: одна отброшена посреди задачи, остальные не начаты, потрачено не больше предела" bash -o pipefail -c '
+          f'"python3 $E/dry_test_cvo.py --cap-check \'$TMP/cap/answers.json\' --cap-items {CAP_ITEMS} | tee \'$OUT/cap/check.txt\'"\n')
+    # смешанные ответы со сбоями API в совете; новый запуск переделывает отброшенные
+    for i in range(len(ps)):
+        d = f'$TMP/mix{i + 1}'
+        line = run_line(reg, f"'$TMP/part{i + 1}/items.json'", f"'{d}/answers.json'", part_caps(reg)[i], stub=True) + STUB_MIX
+        s += f'mkdir -p "{d}"\n'
+        for att in (1, 2):
+            s += (f'step "часть {i + 1}: смешанные ответы и сбои API в совете, попытка {att}" bash -c "{line} >> '
+                  f'\'$OUT/part{i + 1}/mix_run.log\' 2>&1"\n')
+        s += f'grep "^готово:" "$OUT/part{i + 1}/mix_run.log" | sed "s/^/часть {i + 1}, смешанные: /" | tee -a "$OUT/steps.txt" || true\n'
+    mix = ' '.join(f'$TMP/mix{i + 1}/answers.json' for i in range(len(ps)))
+    s += (f'step "разбор смешанных ответов (оба варианта замка)" bash -c "python3 $E/dry_test_cvo.py --items {items} --answers {mix} '
+          f'--out \'$OUT/analysis_mix.json\' > \'$OUT/analysis_mix.txt\' 2>&1"\n')
     s += 'rm -rf "$TMP"\n'
     s += 'echo "конец: $(date -u +%H:%M:%S)" | tee -a "$OUT/machine.txt"\n'
     return name, s

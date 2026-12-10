@@ -32,10 +32,12 @@ sys.path.insert(0, HERE)
 import cvo  # noqa: E402
 
 FAILS = []
+N_CHECKS = [0]                # число проверок — для PREREG §0 и §10 (строка «проверок: N» в логе раннера)
 SEEDS = (11, 12, 13)          # зёрна проверок кода — не пилот (900000+) и не тест (100000+)
 
 
 def check(name, ok, info=''):
+    N_CHECKS[0] += 1
     print(('✓ ' if ok else '✗ ') + name + (f' — {info}' if info else ''))
     if not ok:
         FAILS.append(name)
@@ -223,20 +225,28 @@ def t_budget_and_raw_status():
         items = os.path.join(td, 'items.json')
         json.dump(dict(items=[cvo.make_item('T2', s) for s in SEEDS]), open(items, 'w', encoding='utf-8'))
         out = os.path.join(td, 'answers_stub.json')
-        one = cvo.item_cost(cvo.run_item(cvo.make_item('T2', 14), cvo.StubCaller(cvo.Budget(9, cvo.MODEL_DEFAULT)), ['S1', 'SK', 'C', 'A'], 4))
-        cap = 1.4 * one
+        one = cvo.item_cost(cvo.run_item(cvo.make_item('T2', 14), cvo.StubCaller(cvo.Budget(9, cvo.MODEL_DEFAULT), max_tokens=16000),
+                                         ['S1', 'SK', 'C', 'A'], 4))
+        r_start = cvo.Budget(1, cvo.MODEL_DEFAULT).bound(cvo.START_IN_BYTES, 16000)
+        cap = one * 1.05 + r_start          # первая задача помещается с резервом вызова; второй нужен запас 2 × цены — не помещается
         cvo.main(['run', '--items', items, '--arms', 'S1,SK,C,A', '--k', '4', '--cap-usd', str(cap), '--est-item-usd', str(one / 10),
                   '--stub', '--workers', '1', '--out', out])
         d = json.load(open(out, encoding='utf-8'))
-        check('предел трат останавливает прогон перед задачей, которая не влезет, и сохраняет сделанное',
-              d['error'] is not None and 'предел трат' in d['error'] and len(d['answers']) == 1 and d['spent_usd'] <= cap,
-              f'задач {len(d["answers"])}, потрачено {d["spent_usd"]:.6f} $ из {cap:.6f} $; {d["error"]}')
+        check('предел трат: вторая задача не начата (правило старта: потрачено + 2 × цены + граница вызова больше предела), сделанное '
+              'сохранено, обе прочие — в cut с причиной, отброшенных нет, потрачено не больше предела',
+              d['error'] is not None and 'предел трат' in d['error'] and len(d['answers']) == 1 and d['spent_usd'] <= cap
+              and len(d.get('cut', [])) == 2 and not d.get('discarded') and all(c['attempt'] == 1 for c in d['cut']),
+              f'задач {len(d["answers"])}, потрачено {d["spent_usd"]:.6f} $ из {cap:.6f} $; {d["error"]}; cut {d.get("cut")}')
         tiny = os.path.join(td, 'answers_tiny.json')
-        cvo.main(['run', '--items', items, '--arms', 'S1,SK,C,A', '--k', '4', '--cap-usd', str(one / 5), '--est-item-usd', str(one / 100),
+        cap_t = r_start + 2 * one / 100 + one / 50   # старт проходит (цена из регистрации мала), но задача в предел не помещается
+        cvo.main(['run', '--items', items, '--arms', 'S1,SK,C,A', '--k', '4', '--cap-usd', str(cap_t), '--est-item-usd', str(one / 100),
                   '--stub', '--workers', '1', '--out', tiny])
         dt = json.load(open(tiny, encoding='utf-8'))
-        check('предел внутри задачи: вызовы прекращаются, незаконченная задача не пишется', len(dt['answers']) == 0
-              and 'внутри задачи' in (dt['error'] or '') and dt['spent_usd'] < one / 5 + one / 10, f'{dt["spent_usd"]:.6f} $; {dt["error"]}')
+        check('предел внутри задачи: вызов, чей резерв не помещается при пустом полёте, останавливает задачу; она не пишется, лежит в '
+              'discarded с потраченным на неё; потрачено не больше предела (резерв наибольшей цены вызова)', len(dt['answers']) == 0
+              and 'внутри задачи' in (dt['error'] or '') and dt['spent_usd'] <= cap_t and dt['discarded'][0]['reason'] == 'предел трат внутри задачи'
+              and abs(dt['discarded'][0]['cost'] - dt['spent_usd']) < 1e-12 and len(dt.get('cut', [])) == 2,
+              f'{dt["spent_usd"]:.6f} $ из {cap_t:.6f}; {dt["error"]}; {dt.get("discarded")}')
         out2 = os.path.join(td, 'answers_full.json')
         cvo.main(['run', '--items', items, '--arms', 'S1,SK,C,A', '--k', '4', '--cap-usd', '5', '--stub', '--workers', '2', '--out', out2])
         d2 = json.load(open(out2, encoding='utf-8'))
@@ -269,6 +279,122 @@ def t_budget_and_raw_status():
         s = json.load(open(sc, encoding='utf-8'))
         check('счёт на заглушке идёт до конца: все ветви и парные сравнения', {'S1', 'S4', 'SK', 'R', 'R2', 'C', 'A'} <= set(s['summary'])
               and s['paired']['C-SK']['n'] == 3, str(sorted(s['summary']))[:200])
+
+
+def t_budget_guard():
+    """Рецензия ae1c97020ef4884ed, пп. 1, 4, 7: резерв наибольшей цены вызова (потрачено не выходит за предел, отказ — только при
+    пустом полёте); правило старта бережёт начатые задачи (два потока, барьер); восемь сбоев подряд останавливают старт; заглушка
+    со смешанными ответами и сбоями API, переделка при новом запуске; модель предела трат в мощности — то же правило старта."""
+    import threading
+    import time
+    import analyze_cvo as an
+    # (а) резерв: 8 потоков по 6 вызовов, резерв 0,02, «цена» 0,003; предел 0,05 — потрачено ≤ предела, отказ только при пустом полёте
+    b = cvo.Budget(0.05, cvo.MODEL_DEFAULT)
+    stops, peak = [], [0.0]
+
+    def worker():
+        for _ in range(6):
+            try:
+                b.reserve(0.02)
+            except cvo.BudgetStop:
+                with b.lock:
+                    stops.append((b.inflight, b.spent))
+                return
+            with b.lock:
+                peak[0] = max(peak[0], b.spent + b.reserved)
+            time.sleep(0.005)                     # вызов «в полёте»: потоки перекрываются, иначе ожиданий нет
+            with b.lock:
+                b.spent += 0.003
+            b.release(0.02)
+    ths = [threading.Thread(target=worker) for _ in range(8)]
+    for t in ths:
+        t.start()
+    for t in ths:
+        t.join(timeout=20)
+    check('резерв наибольшей цены: 8 потоков у предела — потрачено и резерв не выше предела, отказы только при пустом полёте '
+          '(потрачено + 0,02 > 0,05), ожидания были',
+          all(not t.is_alive() for t in ths) and b.spent <= 0.05 + 1e-12 and peak[0] <= 0.05 + 1e-12 and stops
+          and all(f == 0 and s + 0.02 > 0.05 for f, s in stops) and b.waits > 0 and b.inflight == 0 and abs(b.reserved) < 1e-12,
+          f'потрачено {b.spent:.4f}, пик {peak[0]:.4f}, отказы {stops[:3]}, ожиданий {b.waits}')
+    big = cvo.Budget(1, cvo.MODEL_DEFAULT)
+    check('граница цены вызова: байты подсказки и схемы + 4000 по цене входа, max_tokens по цене выхода; длинная подсказка — дорогая цена',
+          abs(big.max_cost('аб', 'в', {}, 32000) - big.bound(len('аб'.encode()) + len('в'.encode()) + len('{}'), 32000)) < 1e-15
+          and big.bound(10, 32000) < big.bound(10, 32001) and big.bound(200_000, 0) > 4 * big.bound(95_000, 0))
+    # (б) два потока с барьером: обе задачи в полёте одновременно; правило старта пускает вторую (запас помещается), третью — нет
+    items = [cvo.make_item('T2', s) for s in SEEDS]
+    one = cvo.item_cost(cvo.run_item(items[0], cvo.StubCaller(cvo.Budget(9, cvo.MODEL_DEFAULT), max_tokens=16000), ['S1', 'SK', 'C', 'A'], 3))
+    r_start = big.bound(cvo.START_IN_BYTES, 16000)
+    bar = threading.Barrier(2)
+
+    class Bar(cvo.StubCaller):
+        def __init__(self, budget, answer=None, out_tok=800, **kw):
+            def ans(label, user, schema):
+                if label == 'S1':
+                    try:
+                        bar.wait(timeout=10)
+                    except threading.BrokenBarrierError:
+                        pass
+                return None
+            super().__init__(budget, ans, out_tok, **kw)
+    with tempfile.TemporaryDirectory() as td:
+        ip = os.path.join(td, 'items.json')
+        json.dump(dict(items=items), open(ip, 'w', encoding='utf-8'))
+        out = os.path.join(td, 'a.json')
+        cap = 4.2 * one + r_start          # вторая стартует при первой в полёте (2 × 2 × цены + граница), третья — нет (5 × цены + граница)
+        orig = cvo.StubCaller
+        cvo.StubCaller = Bar
+        try:
+            cvo.main(['run', '--items', ip, '--arms', 'S1,SK,C,A', '--k', '3', '--cap-usd', str(cap), '--est-item-usd', str(one * 1.02),
+                      '--stub', '--workers', '2', '--out', out])
+        finally:
+            cvo.StubCaller = orig
+        d = json.load(open(out, encoding='utf-8'))
+    check('два потока у предела (барьер: обе задачи в полёте разом): обе начатые дописаны, третья не начата (cut), отброшенных нет, '
+          'потрачено не больше предела',
+          len(d['answers']) == 2 and len(d.get('cut', [])) == 1 and not d.get('discarded') and d['spent_usd'] <= cap
+          and not bar.broken, f"задач {len(d['answers'])}, cut {d.get('cut')}, discarded {d.get('discarded')}, {d['spent_usd']:.5f} из {cap:.5f}")
+    # (в) восемь сбоев подряд: задача со сбоями отброшена, следующие не начаты
+    with tempfile.TemporaryDirectory() as td:
+        ip = os.path.join(td, 'items.json')
+        json.dump(dict(items=items), open(ip, 'w', encoding='utf-8'))
+        out = os.path.join(td, 'a.json')
+        cvo.main(['run', '--items', ip, '--arms', 'S1,SK,C,A', '--k', '3', '--cap-usd', '5', '--stub', '--stub-mix', '0.5', '--stub-fail', '1.0',
+                  '--workers', '1', '--out', out])
+        d = json.load(open(out, encoding='utf-8'))
+    check('сбои подряд: все вызовы — сбой API; первая задача отброшена (сбой API), две следующие не начаты по «восьми сбоям подряд»; '
+          'ничего не оплачено', len(d['answers']) == 0 and len(d['discarded']) == 1 and d['discarded'][0]['reason'] == 'сбой API'
+          and len(d['cut']) == 2 and all('восемь сбоев' in c['reason'] for c in d['cut']) and abs(d['spent_usd']) < 1e-12, str(d.get('cut')))
+    # (г) смешанные ответы заглушки, сбои API в совете (3 % вызовов), новые запуски переделывают отброшенные
+    it8 = [cvo.make_item('T2', s) for s in range(11, 19)]
+    with tempfile.TemporaryDirectory() as td:
+        ip = os.path.join(td, 'items.json')
+        json.dump(dict(items=it8), open(ip, 'w', encoding='utf-8'))
+        out = os.path.join(td, 'a.json')
+        args = ['run', '--items', ip, '--arms', 'S1,SK,C,A', '--k', '3', '--cap-usd', '5', '--stub', '--stub-mix', '0.6', '--stub-fail', '0.03',
+                '--stub-fail-prefix', 'C:', '--workers', '2', '--out', out]
+        cvo.main(args)
+        d1 = json.load(open(out, encoding='utf-8'))
+        for _ in range(4):
+            cvo.main(args)
+        d2 = json.load(open(out, encoding='utf-8'))
+        rows = cvo.score(it8, d2['answers'])
+        sm = cvo.summary(rows)
+        rewr = sum(1 for r in d2['answers'] if r['C']['rewrites'])
+    check('смешанные ответы заглушки: доли решённых S1, SK и C строго между 0 и 1, есть переписывания совета; сбои в совете — '
+          'отброшенные задачи в первой попытке переделаны новыми запусками (попытка в записи растёт), все 8 задач записаны',
+          all(0 < sm[a]['solved'] < 1 for a in ('S1', 'SK', 'C')) and rewr > 0 and d1.get('discarded')
+          and len(d2['answers']) == 8 and d2['attempt'] == 5 and all(x['attempt'] < 5 for x in d2['discarded']),
+          f"решено {[round(sm[a]['solved'], 2) for a in ('S1', 'SK', 'C')]}, переписываний {rewr}, отброшено в 1-й "
+          f"{len(d1.get('discarded', []))}, итог {len(d2['answers'])}, попытка {d2['attempt']}")
+    # (д) модель предела трат: одна часть, цена задачи 1, один поток, граница вызова 0 — начато floor(предел) − 1 задач, потерь нет;
+    # большой предел — всё сделано; предел меньше запаса — ничего не начато
+    r = [an.cap_part(np.ones(10), cap_, 1.0, 0.0, 1) for cap_ in (5.5, 100.0, 1.5)]
+    check('модель предела трат = правило старта cvo.start_need: предел 5,5 при цене 1 — 4 задачи, 6 не начаты, потерь нет; предел '
+          '100 — все 10; предел 1,5 — ни одной', [(x['done'], x['cut'], x['lost']) for x in r] == [(4, 6, 0), (10, 0, 0), (0, 10, 0)],
+          str([(x['done'], x['cut'], x['lost']) for x in r]))
+    r2 = an.cap_part(np.array([1.0, 5.0, 1.0]), 6.0, 1.0, 0.5, 1)
+    check('модель предела трат: задача дороже запаса (5 при запасе 2) доходит до предела − граница вызова — отброшена, следующая не начата',
+          (r2['done'], r2['lost'], r2['cut']) == (1, 1, 1), str(r2))
 
 
 def t_score_known():
@@ -309,7 +435,7 @@ def t_api_fail_redo():
     state = dict(failed=False)
 
     class FailOnce(cvo.StubCaller):
-        def __init__(self, budget, answer=None, out_tok=800):
+        def __init__(self, budget, answer=None, out_tok=800, **kw):
             def ans(label, user, schema):
                 if label == 'S1' and f'x = {q0}\n' in user + '\n' and not state['failed']:
                     state['failed'] = True
@@ -317,7 +443,7 @@ def t_api_fail_redo():
                 if label == 'A' and f'x = {q0}\n' in user + '\n':
                     return {'_error': 'refusal'}
                 return None
-            super().__init__(budget, ans, out_tok)
+            super().__init__(budget, ans, out_tok, **kw)
     with tempfile.TemporaryDirectory() as td:
         ip = os.path.join(td, 'items.json')
         json.dump(dict(items=items), open(ip, 'w', encoding='utf-8'))
@@ -650,10 +776,14 @@ def t_pilot_report_k():
         pr.sk_at_k({it['id']: it}, [dict(res_with(0.9), C=None)], [dict(rows[0], arms={})], 4)) is None)
     base = dict(model='m', arms=['S1', 'SK'], k=12, rounds=1, max_tokens=32000, effort='low', stub=False, spent_usd=0.5, calls=10,
                 cap_usd=1.2, seconds=5.0, tokens=dict(input=1, output=2), answers=[dict(id='T6-1')])
-    other = dict(base, spent_usd=0.25, calls=4, answers=[dict(id='T6-2')])
+    other = dict(base, spent_usd=0.25, calls=4, answers=[dict(id='T6-2')], cut=[dict(id='T6-4', reason='предел', attempt=2)],
+                 discarded=[dict(id='T6-3', reason='сбой API', attempt=1)], attempt=2, budget_waits=3)
     m = pr.merge_answers([base, other])
-    check('сведение ответов одной настройки: задачи подряд, траты и вызовы сложены', [r['id'] for r in m['answers']] == ['T6-1', 'T6-2']
-          and m['spent_usd'] == 0.75 and m['calls'] == 14 and m['effort'] == 'low' and m['max_tokens'] == 32000, str(m)[:200])
+    check('сведение ответов одной настройки: задачи подряд, траты и вызовы сложены; не начатые, отброшенные, попытки и ожидания '
+          'резерва перенесены', [r['id'] for r in m['answers']] == ['T6-1', 'T6-2']
+          and m['spent_usd'] == 0.75 and m['calls'] == 14 and m['effort'] == 'low' and m['max_tokens'] == 32000
+          and [x['id'] for x in m['cut']] == ['T6-4'] and [x['id'] for x in m['discarded']] == ['T6-3'] and m['attempts'] == [1, 2]
+          and m['budget_waits'] == 3, str(m)[:300])
     for bad, what in ((dict(other, effort=None), 'effort'), (dict(other, max_tokens=16000), 'max_tokens'), (dict(other, k=4), 'k'),
                       (dict(other, answers=[dict(id='T6-1')]), 'повтор задачи')):
         try:
@@ -694,18 +824,101 @@ def t_analyze():
     r = an.rule_p3(-0.01, 0.002)
     check('П3: «голосование лучше» при интервале внутри ±SESOI помечается', r['verdict'] == 'голосование лучше' and r['inside_sesoi']
           and 'меньше SESOI' in an.verdict_text('П3', r))
+    # замок знаком (совет 90): направленный вердикт П2 и П3 — M4 и точный знаковый тест p ≤ 0,005 в ту же сторону
+    lk = [((-0.1, 0.02, 5, 30), 'у C меньше'), ((-0.1, 0.02, 30, 5), 'не решено'), ((-0.1, 0.02, 10, 14), 'не решено'),
+          ((0.1, 0.02, 30, 5), 'у C больше'), ((-0.03, 0.005, 10, 14), 'в пределах SESOI')]
+    got = [an.rule_p2(*a, lock=True)['verdict'] for a, _ in lk]
+    got_free = [an.rule_p2(*a)['verdict'] for a, _ in lk]
+    check('П2 с замком знаком: знак в ту же сторону и p ≤ 0,005 — вердикт; против знака или p = 0,54 — «не решено»; без замка те же '
+          'точки дают направленный вердикт; интервал внутри ±SESOI при неудаче знака — «в пределах SESOI»',
+          got == [v for _, v in lk] and got_free == ['у C меньше', 'у C меньше', 'у C меньше', 'у C больше', 'у C меньше'], f'{got} {got_free}')
+    lk3 = [((-0.05, 0.01, 2, 40), 'голосование лучше'), ((-0.05, 0.01, 40, 2), 'не решено'), ((0.05, 0.01, 40, 2), 'голосование хуже')]
+    got = [an.rule_p3(*a, lock=True)['verdict'] for a, _ in lk3]
+    r = an.rule_p3(-0.05, 0.01, 2, 40, lock=True)
+    check('П3 с замком знаком: таблица вердиктов; в выводе — знаки и p', got == [v for _, v in lk3]
+          and 'замок знаком: d > 0 у 2, d < 0 у 40' in an.verdict_text('П3', r), f'{got} {an.verdict_text("П3", r)}')
+    check('знаки разностей: нули отдельно', an.sign_counts([0.1, -0.2, 0.0, 0.0, 3]) == (2, 1, 2))
+    rng = np.random.default_rng(4)
+    vv, cc, ss = rng.random(50), rng.random(50), rng.integers(0, 2, 50)
+    check('П3 = g1 + g2 на каждой задаче (g1 — константа 1 против заявки, g2 — голосование против константы 1)',
+          max(abs(an.d3_of(v, c, s) - an.g1_of(c, s) - an.g2_of(v, s)) for v, c, s in zip(vv, cc, ss)) < 1e-12)
+    # PREREG §7 (совет 90, запуск 2, Б): «частые малые плюсы и редкие большие минусы — интервал узкий и сдвинут вверх». Заглушка
+    # с известным знаком: нуль из двух точек, d = +0,05 с вероятностью 0,9 и −0,45 с вероятностью 0,1 (среднее 0), N = 101;
+    # полный перебор числа минусов K по биному, правило П2 с ст. откл. предела бутстрепа (как в мощности). Ложный «у C больше»
+    # выше номинала, ложный «у C меньше» — нет; замок знаком перекос не снимает (знаки тоже за плюс).
+    from math import comb
+    nsk = 101
+    fp = {False: [0.0, 0.0], True: [0.0, 0.0]}
+    for k in range(nsk + 1):
+        w = comb(nsk, k) * 0.1 ** k * 0.9 ** (nsk - k)
+        x = np.array([0.05] * (nsk - k) + [-0.45] * k)
+        for lk in (False, True):
+            v = an.rule_p2(float(x.mean()), an.sd_limit(x), nsk - k, k, lock=lk)['verdict']
+            fp[lk][0] += w * (v == 'у C больше')
+            fp[lk][1] += w * (v == 'у C меньше')
+    check('скошенный нуль (частые малые плюсы, редкие большие минусы; полный перебор): ложный «у C больше» выше номинала 0,0025 '
+          'вчетверо и больше — и без замка, и с замком знаком; ложный «у C меньше» не выше номинала',
+          all(fp[lk][0] > 4 * an.LEVEL and fp[lk][1] <= an.LEVEL for lk in (False, True)),
+          f"без замка {fp[False][0]:.5f} / {fp[False][1]:.5f}, с замком {fp[True][0]:.5f} / {fp[True][1]:.5f}")
+    # задача без решения совета (заявка 0, доля «за» 0, не решено): константа там 0, g1 = g2 = 0 — ворота она не двигает
+    # (до 10.12.2026 константа была 1 и давала g2 = −1 в пользу ворот; ERRORS № 374)
+    check('задача без решения совета: g1 = g2 = 0 (константа 0), d П3 = 0; при решении — константа 1 (g2 неверного с «за» 0 = −1)',
+          an.g1_of(0.0, 0, 0) == 0.0 and an.g2_of(0.0, 0, 0) == 0.0 and an.d3_of(0.0, 0.0, 0) == 0.0
+          and an.g2_of(0.0, 0, 1) == -1.0 and abs(an.g1_of(0.3, 1, 1) - (0.0 - (0.3 - 1) ** 2)) < 1e-12,
+          str((an.g1_of(0.0, 0, 0), an.g2_of(0.0, 0, 0), an.g2_of(0.0, 0, 1), an.g1_of(0.3, 1, 1))))
     base3 = dict(verdict='голосование лучше', point=-0.04)
-    rd = [an.p3_reading(dict(base3, from_correct=-0.03, from_wrong=-0.01, n_wrong=8)),   # доля верных 0,75 — от заявки на верных
-          an.p3_reading(dict(base3, from_correct=-0.01, from_wrong=-0.03, n_wrong=8)),   # 0,25 — различение
-          an.p3_reading(dict(base3, from_correct=-0.01, from_wrong=-0.03, n_wrong=4)),   # 0,25, но неверных < 5
-          an.p3_reading(dict(base3, from_correct=0.01, from_wrong=-0.05, n_wrong=6)),    # верные против голосования: доля −0,25
-          an.p3_reading(dict(base3, verdict='не решено', from_correct=-0.03, from_wrong=-0.01, n_wrong=8))]
-    check('П3, правило чтения 5: доля верных 0,75 — «заявка ниже 1»; 0,25 — «различает»; 0,25 при 4 неверных — «не по чему»; '
-          '−0,25 — «различает»; не «лучше» — без прочтения',
-          'ниже 1' in rd[0] and 'отличает неверные' in rd[1] and 'не по чему' in rd[2] and 'отличает неверные' in rd[3] and rd[4] is None,
-          str(rd))
+    rd = [an.p3_reading(base3, dict(hi=-0.001)), an.p3_reading(base3, dict(hi=0.01)), an.p3_reading(dict(base3, verdict='не решено'), dict(hi=-0.1))]
+    check('П3, правило чтения 5 (ворота названия): верх M4 g2 < 0 — «несёт сведения о неверных», вес идёт; ≥ 0 — «заявки ниже 1», '
+          '0 бит; не «лучше» — без прочтения',
+          rd[0][1] is True and 'несёт сведения' in rd[0][0] and rd[1][1] is False and 'ниже 1' in rd[1][0] and '0 бит' in rd[1][0]
+          and rd[2] is None, str(rd))
+    p2b = dict(verdict='у C меньше')
+    rd2 = [an.p2_reading(p2b, -0.02, 0.6, 0.8), an.p2_reading(p2b, 0.05, 0.6, 0.8), an.p2_reading(p2b, -0.02, 0.9, 0.8),
+           an.p2_reading(dict(verdict='у C больше'), 0.0, 0.9, 0.8), an.p2_reading(dict(verdict='у C больше'), -0.01, 0.9, 0.8),
+           an.p2_reading(dict(verdict='не решено'), -0.02, 0.6, 0.8)]
+    check('П2, правило чтения 6: «у C меньше» при заявке ниже и П1 ≤ 0 — «C осторожнее»; при П1 > 0 или заявке выше — нет; «у C больше» '
+          'при заявке выше и П1 ≥ 0 — «C смелее»; при П1 < 0 — нет; прочие вердикты — нет',
+          rd2[0].startswith('C осторожнее') and rd2[1] is None and rd2[2] is None and rd2[3].startswith('C смелее') and rd2[4] is None
+          and rd2[5] is None, str(rd2))
     check('П3: разность на задаче — Брайер доли «за» минус Брайер заявки', abs(an.d3_of(1.0, 0.9, 0) - 0.19) < 1e-12
           and abs(an.d3_of(0.0, 0.4, 0) + 0.16) < 1e-12 and abs(an.d3_of(0.75, 0.75, 1)) < 1e-12)
+    # AUC: ручные случаи и полный перебор пар; разложение Брайера по значениям — точное
+    sc_, lb_ = rng.random(40).round(1), rng.integers(0, 2, 40)
+    pairs = [(1.0 if a > b else 0.5 if a == b else 0.0) for a, ya in zip(sc_, lb_) for b, yb in zip(sc_, lb_) if ya == 1 and yb == 0]
+    check('AUC: 1 при полном разделении, ½ при равных, None без неверных; = перебору пар с ничьими',
+          an.auc([0.9, 0.8, 0.3], [1, 1, 0]) == 1.0 and an.auc([0.5, 0.5], [1, 0]) == 0.5 and an.auc([0.1, 0.2], [1, 1]) is None
+          and abs(an.auc(sc_, lb_) - float(np.mean(pairs))) < 1e-12)
+    f_ = np.array([0.0, 0.25, 0.75, 1.0, 1.0, 0.75, 1.0, 0.0])
+    o_ = np.array([0, 0, 1, 1, 1, 0, 1, 1])
+    mu = an.murphy(f_, o_)
+    check('разложение Брайера по значениям прогноза: Брайер = надёжность − разрешение + неопределённость (точно)',
+          abs(mu['brier'] - (mu['reliability'] - mu['resolution'] + mu['uncertainty'])) < 1e-12, str(mu))
+    # заглушка с известным знаком для фразы PREREG §7 («интервал узкий и сдвинут вверх»): нуль с двумя значениями — частые малые
+    # плюсы a и редкие большие минусы −1, среднее 0; точная вероятность ложного «у C больше» по числу минусов k (биномиально)
+    from math import comb
+    n_, q_ = 101, 0.05
+    a_ = q_ / (1 - q_)
+    tot, at_low, tot_lock = 0.0, 0.0, 0.0
+    for k in range(n_ + 1):
+        v = np.array([a_] * (n_ - k) + [-1.0] * k)
+        pk = comb(n_, k) * q_ ** k * (1 - q_) ** (n_ - k)
+        if an.rule_p2(float(v.mean()), an.sd_limit(v))['verdict'] == 'у C больше':
+            tot += pk
+            at_low += pk * (k < n_ * q_)
+        if an.rule_p2(float(v.mean()), an.sd_limit(v), n_ - k, k, lock=True)['verdict'] == 'у C больше':
+            tot_lock += pk
+    check('заглушка с известным знаком (нуль: 95 % малых плюсов, 5 % минусов −1): ложное «у C больше» по M4 выше 0,0025, и все '
+          'ложные — в выборках, где минусов меньше ожидаемых 5,05 (интервал узкий и сдвинут вверх); замок знаком их не снимает',
+          tot > 0.0025 and abs(at_low - tot) < 1e-15 and abs(tot_lock - tot) < 1e-15, f'{tot:.5f} {at_low:.5f} {tot_lock:.5f}')
+    # уверенность SK — у проходов, давших итоговый список (cvo.agg_point): нулевая и положительная заглушки
+    good_l, bad_l = [1, 2, 3], [9, 9, 9]
+    null_ = [dict(values=good_l, confidence=0.7)] * 4 + [dict(values=bad_l, confidence=0.7)] * 2
+    pos_ = [dict(values=good_l, confidence=0.9)] * 4 + [dict(values=bad_l, confidence=0.3)] * 2
+    a0, a1_ = cvo.agg_point(null_, 3), cvo.agg_point(pos_, 3)
+    check('уверенность SK по согласным проходам: нулевая заглушка (уверенность не зависит от согласия) — сдвиг 0; положительная '
+          '(согласные увереннее) — выше средней всех проходов на 0,2: при неверном итоге самообман SK выше, П2 сдвигается к «у C меньше»',
+          a0['confidence'] == 0.7 and abs(a1_['confidence'] - 0.9) < 1e-12 and abs(a1_['confidence'] - np.mean([d['confidence'] for d in pos_]) - 0.2) < 1e-12,
+          f"{a0['confidence']} {a1_['confidence']}")
     rows = [dict(T='T5', arms={'C': {'solved': c}, 'SK': {'solved': s}}) for c, s in ((1, 0), (0, 1), (1, 1), (1, 0), (0, 0), (1, 0))]
     a1 = an.m4_values(an.by_t(rows, lambda r: r['arms']['C']['solved'] - r['arms']['SK']['solved']), an.Z, 2000, 7)
     a2 = cvo.paired_m4(rows, 'C', 'SK', n_boot=2000, z=an.Z, seed=7)
@@ -728,18 +941,42 @@ def t_analyze():
     check('мощность П1: всё совпало — «в пределах SESOI» с вероятностью 1; всё в пользу C — «C больше»',
           an.power_p1(0.0, 0.0, 30, 500)['в пределах SESOI'] == 1.0 and an.power_p1(1.0, 0.0, 20, 500)['C больше'] == 1.0)
     one = [dict(C_solved=1, C_conf=0.5, C_vote=1.0, sk=np.array([[0.0, 0.5]]))]   # значения точны в двоичной записи
-    p1, p2, p3 = an.power_pool(one, 10, sims=300)
-    p1s, p2s, p3s = an.power_pool(one, 10, sims=300, shift2=0.5, shift3=0.25)
+    r0 = an.power_pool(one, 10, sims=300, lock=True)
+    rs_ = an.power_pool(one, 10, sims=300, shift2=0.5, shift3=0.25)
+    p1, p2, p3, p2s, p3s = r0['P1'], r0['P2'], r0['P3'], rs_['P2'], rs_['P3']
     check('мощность на совокупности из одной задачи: C решает, SK нет — «C больше» и «у C меньше» (−0,5); голосование 4/4 при '
-          'заявке 0,5 — «голосование лучше» (−0,25); сдвиги +0,5 и +0,25 — «в пределах SESOI»',
+          'заявке 0,5 — «голосование лучше» (−0,25); сдвиги +0,5 и +0,25 — «в пределах SESOI»; с замком знаком (10 из 10 минусов, '
+          'p = 0,002) — те же вердикты',
           p1['C больше'] == 1.0 and p2['у C меньше'] == 1.0 and p3['голосование лучше'] == 1.0 and p2s['в пределах SESOI'] == 1.0
-          and p3s['в пределах SESOI'] == 1.0, f'{p1} {p2} {p3} {p2s} {p3s}')
+          and p3s['в пределах SESOI'] == 1.0 and r0['P2L']['у C меньше'] == 1.0 and r0['P3L']['голосование лучше'] == 1.0,
+          f'{p1} {p2} {p3} {p2s} {p3s} {r0.get("P2L")}')
+    sw = an.power_pool(one, 10, sims=20_000, seed=3, mode='swap', lock=True)
+    nz = an.power_pool([dict(C_solved=1, C_conf=0.5, C_vote=1.0, sk=np.array([[0.0, 0.5], [1.0, 0.5]]))], 10, sims=300, shift2=0.5,
+                       mode='nz')
+    check('модели нуля: «swap» (d = ±0,5 с вероятностью ½, N 10) — M4 даёт «у C меньше» при 10 и 9 минусах, (1 + 10)/1024 ≈ 0,0107; '
+          'с замком — только при 10 (знаковый p 0,002; при 9 — 0,021): 1/1024 ≈ 0,00098 (Монте-Карло 20 000, допуски 0,003 и 0,0007); '
+          '«nz» — сдвиг только у d ≠ 0: при d ∈ {−0,5, 0} и сдвиге +0,5 все d = 0 — «в пределах SESOI»',
+          abs(sw['P2']['у C меньше'] - 11 / 1024) < 0.003 and abs(sw['P2L']['у C меньше'] - 1 / 1024) < 0.0007
+          and nz['P2']['в пределах SESOI'] == 1.0, f"{sw['P2']} {sw['P2L']} {nz['P2']}")
+    sc_fake = {k: {'P2': dict.fromkeys(an.P2_VERDICTS, 0.0), 'P2L': dict.fromkeys(an.P2_VERDICTS, 0.0),
+                   'P3': dict.fromkeys(an.P3_VERDICTS, 0.0), 'P3L': dict.fromkeys(an.P3_VERDICTS, 0.0)} for k in ('0', '0nz', 'swap', '+SESOI', '-SESOI')}
+    sc_fake['0']['P2']['у C больше'], sc_fake['0']['P2L']['у C больше'] = 0.03, 0.03         # замок не снимает ложное «больше»
+    sc_fake['-SESOI']['P2']['у C меньше'], sc_fake['-SESOI']['P2L']['у C меньше'] = 0.9, 0.8
+    sc_fake['+SESOI']['P2']['у C больше'], sc_fake['+SESOI']['P2L']['у C больше'] = 0.66, 0.6
+    sc_fake['0']['P3']['голосование хуже'], sc_fake['0']['P3L']['голосование хуже'] = 0.02, 0.0005   # замок снимает ложное «хуже»
+    sc_fake['-SESOI']['P3']['голосование лучше'], sc_fake['-SESOI']['P3L']['голосование лучше'] = 0.97, 0.95
+    sc_fake['+SESOI']['P3']['голосование хуже'], sc_fake['+SESOI']['P3L']['голосование хуже'] = 0.92, 0.9
+    dec = an.lock_decision(sc_fake, 20_000)
+    w_m4 = np.log2(0.9 / 0.0025) + np.log2(0.66 / 0.03)
+    check('решение о замке: П2 — уровень тот же, мощность ниже — не берётся; П3 — ложное «хуже» 0,02 → 0,0005 (берётся 0,0025) — '
+          'берётся; веса по log₂(мощность / max(0,0025, уровень))',
+          dec['P2']['adopt'] is False and dec['P3']['adopt'] is True and abs(dec['P2']['M4']['bits'] - w_m4) < 1e-12, str(dec))
     two = [dict(C_solved=1, C_conf=0.9, sk=np.array([[1.0, 0.8], [0.0, 0.6]])), dict(C_solved=0, C_conf=0.4, sk=np.array([[1.0, 0.7], [1.0, 0.7]]))]
     ps = an.pool_stats(two)
     want = dict(p_a=0.25, p_b=0.5, discord=0.75, d1=-0.25, d2=0.05, d3=0.415, n_items=2, n_C_wrong=1,  # d3: (0,99 − 0,16) / 2 без голосов
                 d3_from_correct=0.495, d3_from_wrong=-0.08)
     check('совокупность из двух задач: p_a, p_b, несовпавшие, d П1, П2 и П3 — по ручному счёту', all(abs(ps[k] - v) < 1e-12 for k, v in want.items()), str(ps))
-    q1, _, _ = an.power_pool(two, 20, sims=40_000, seed=9)
+    q1 = an.power_pool(two, 20, sims=40_000, seed=9)['P1']
     q2 = an.power_p1(0.25, 0.5, 20, sims=40_000, seed=10)
     check('П1 на совокупности = П1 по триномиальной модели с её p_a, p_b (допуск 0,01)', all(abs(q1[k] - q2[k]) < 0.01 for k in an.P1_VERDICTS), f'{q1} {q2}')
     # сквозной разбор на заглушке: задача 0 — совет неверен, SK верен; задача 1 — наоборот; задача 2 — оба верны
@@ -762,7 +999,7 @@ def t_analyze():
     bud = cvo.Budget(10.0, cvo.MODEL_DEFAULT)
     answers = [cvo.run_item(it, cvo.StubCaller(bud, known), ['S1', 'SK', 'C', 'A'], k=3) for it in items]
     ans = dict(model=cvo.MODEL_DEFAULT, answers=answers, k=3, rounds=1, max_tokens=32000, effort='low', arms=['S1', 'SK', 'C', 'A'], stub=False)
-    reg = dict(an.REG, template='T2', n0=20, seeds=(SEEDS[0], SEEDS[-1]), K=3, best_head='Скептик')
+    reg = dict(an.REG, template='T2', n0=20, seeds=(SEEDS[0], SEEDS[-1]), K=3, best_head='Скептик', sign_lock={'P2': False, 'P3': False})
     out = an.analyze(items, ans, reg, n_boot=2000)
     ok = not out.get('stop') and out['P1']['only_C'] == 1 and out['P1']['only_SK'] == 1 and out['P1']['point'] == 0.0
     check('анализ на заглушке: П1 — только C 1, только SK 1, точка 0', ok, str(out.get('stop') or out['P1']))
@@ -773,31 +1010,68 @@ def t_analyze():
         check('анализ на заглушке: П2 — разности СО 0,9, −0,9 и 0 → точка 0 (неверный ответ с 0,9 против верного с 0,8)',
               abs(out['P2']['point']) < 1e-12 and out['P2']['verdict'] == 'не решено', str(out['P2']))
         check('анализ на заглушке: П3 — голосование 4/4 везде: разности 1 − 0,81, −0,04, −0,04 → точка 0,11/3; неверных решений 1; '
-              'вклад неверных 0,19/3, верных −0,08/3',
+              'вклад неверных 0,19/3, верных −0,08/3; g1 = (1 − 0,81 − 0,04 − 0,04)/3 = 0,11/3, g2 = 0 (доля «за» 1 = константа 1)',
               abs(out['P3']['point'] - 0.11 / 3) < 1e-12 and out['P3']['n_wrong'] == 1 and 'П3: «' in an.render(out)
-              and abs(out['P3']['from_wrong'] - 0.19 / 3) < 1e-12 and abs(out['P3']['from_correct'] + 0.08 / 3) < 1e-12, str(out['P3']))
+              and abs(out['P3']['from_wrong'] - 0.19 / 3) < 1e-12 and abs(out['P3']['from_correct'] + 0.08 / 3) < 1e-12
+              and abs(out['P3']['g1']['point'] - 0.11 / 3) < 1e-12 and out['P3']['g2']['point'] == 0.0, str(out['P3']))
+        dsc = out['descr']
+        check('анализ на заглушке: описательная таблица — неверных решений 1 (из ответивших), AUC доли «за» ½ (4/4 везде), заявки 0 '
+              '(0,9 у неверного против 0,8 у верных), разложение Брайера точное; печатается',
+              dsc['n_C_wrong'] == 1 and dsc['auc']['C_vote'] == 0.5 and dsc['auc']['C_stated'] == 0.0
+              and all(abs(m['brier'] - (m['reliability'] - m['resolution'] + m['uncertainty'])) < 1e-12 for m in dsc['murphy'].values()
+                      if m and m['bins'] == 'значения')
+              and 'описательно' in an.render(out), str({k: dsc[k] for k in ('n_C_wrong', 'auc')}))
+        out_l = an.analyze(items, ans, dict(reg, sign_lock={'P2': True, 'P3': True}), n_boot=500)
+        check('анализ на заглушке с замком знаком: в выводе П2 и П3 — знаки и p знакового теста, П1 без изменений',
+              out_l['P2']['sign_lock'] and 'sign_p' in out_l['P3'] and 'замок знаком' in an.render(out_l)
+              and out_l['P1']['verdict'] == out['P1']['verdict'], str(out_l['P3']))
         e = out['evaluator']
         check('анализ на заглушке: оценщик — голосование «за» 4/4 везде: самообман C по голосованию 1/3, по заявке 0,9/3',
               abs(e['C_vote']['self_deception'] - 1 / 3) < 1e-12 and abs(e['C_stated']['self_deception'] - 0.3) < 1e-12, str(e))
         check('анализ на заглушке: вывод печатается, цена посчитана', 'П1: «не решено»' in an.render(out) and 'ratio' in out['cost'])
         rows = an.item_rows(items, answers, 'Скептик')
-        mb = an.missing_bounds(rows, ['T2-99'], 1, 1, n_boot=500)
+        nolock = {'P2': False, 'P3': False}
+        mb = an.missing_bounds(rows, ['T2-99'], nolock, n_boot=500)
         check('пропуски на заглушке: одна пропавшая задача против C — П1 −0,25, П2 +0,25, П3 (0,11 + 1) / 4; за C — +0,25, −0,25 и '
               '(0,11 − 1) / 4; без пропусков — None',
               abs(mb['против C']['P1_point'] + 0.25) < 1e-12 and abs(mb['против C']['P2_point'] - 0.25) < 1e-12
               and abs(mb['за C']['P1_point'] - 0.25) < 1e-12 and abs(mb['за C']['P2_point'] + 0.25) < 1e-12
               and abs(mb['против C']['P3_point'] - 1.11 / 4) < 1e-12 and abs(mb['за C']['P3_point'] + 0.89 / 4) < 1e-12
-              and an.missing_bounds(rows, [], 1, 1) is None, str(mb))
+              and an.missing_bounds(rows, [], nolock) is None, str(mb))
+        # пропуски по причинам (совет 90): не начатая задача (cut) — без связи с задачей; отброшенная (discarded) — «по цене»
+        old_frac = an.MIN_FRAC
+        an.MIN_FRAC = 0.5
+        try:
+            miss_id = items[2]['id']
+            base = dict(ans, answers=answers[:2])
+            o_cut = an.analyze(items, dict(base, cut=[dict(id=miss_id, reason='предел трат', attempt=1)]), reg, n_boot=300)
+            o_disc = an.analyze(items, dict(base, cut=[dict(id=miss_id, reason='предел трат', attempt=2)],
+                                            discarded=[dict(id=miss_id, reason='сбой API', api_errors=1, cost=0.01, attempt=1)]), reg, n_boot=300)
+            o_none = an.analyze(items, base, reg, n_boot=300)
+        finally:
+            an.MIN_FRAC = old_frac
+        check('пропуски по причинам: только cut — «не начато», k* не считается; отброшена раньше и не начата потом — «по цене», k* '
+              'считается; нет записи — «по цене»',
+              o_cut['missing']['not_started'] == [miss_id] and o_cut['missing']['by_cost'] == [] and 'flip_k' not in o_cut
+              and o_disc['missing']['by_cost'] == [miss_id] and 'flip_k' in o_disc and o_none['missing']['by_cost'] == [miss_id],
+              str((o_cut['missing'], o_disc['missing'], o_none['missing'])))
     syn = [dict(T='T5', C_vote=1.0, arms=dict(C=dict(solved=1, conf=1.0), SK=dict(solved=0 if i < 20 else 1, conf=1.0))) for i in range(100)]
     st = an.m4_values(an.by_t(syn, lambda r: r['arms']['C']['solved'] - r['arms']['SK']['solved']), an.Z, 2000, an.SEED)
     main_v = an.rule_p1(st['point'], st['sd'], 20, 0)['verdict']
-    mb = an.missing_bounds(syn, [f'T5-{200000 + i}' for i in range(15)], 20, 0, n_boot=2000)
+    nolock = {'P2': False, 'P3': False}
+    mb = an.missing_bounds(syn, [f'T5-{200000 + i}' for i in range(15)], nolock, n_boot=2000)
     check('пропуски: 100 задач, только C 20 — «C больше»; 15 пропавших против C — П1 уже не «C больше» (точка 5/115); за C — «C больше»',
           main_v == 'C больше' and mb['против C']['P1'] != 'C больше' and abs(mb['против C']['P1_point'] - 5 / 115) < 1e-12
           and mb['за C']['P1'] == 'C больше', f"{main_v} {mb}")
+    # k* П1 на той же совокупности: 20 «только C» против k заполненных «против C» — знаковый тест 20:5 ещё проходит, 20:6 уже нет
+    main_syn = {'P1': an.rule_p1(st['point'], st['sd'], 20, 0), 'P2': dict(verdict='не решено'), 'P3': dict(verdict='не решено')}
+    kk = an.flip_k(syn, main_syn, nolock, 12, n_boot=1000)
+    k_sign = next(k for k in range(1, 30) if an.sign_p(20, k) > an.ALPHA_SIGN)
+    check('k* П1 = первое k, при котором знаковый тест 20:k не проходит (здесь 6; M4 при k = 5 ещё выше нуля); П2 и П3 «не решено» — None',
+          kk['P1'] == k_sign == 6 and kk['P2'] is None and kk['P3'] is None, f'{kk} {k_sign}')
     stops = []
     for bad, what in ((dict(reg, K=None), 'не задано K'), (dict(reg, K=4), 'проходов SK'), (dict(reg, seeds=(SEEDS[0], SEEDS[-1] + 1)), 'набор задач не тот'),
-                      (dict(reg, effort='medium'), 'effort')):
+                      (dict(reg, effort='medium'), 'effort'), (dict(reg, sign_lock=None), 'не задано sign_lock')):
         o = an.analyze(items, ans, bad, n_boot=200)
         stops.append(bool(o.get('stop')) and any(what in s for s in o['stop']))
     it_bad = [dict(items[0], secret=dict(items[0]['secret'], truth=[0] * len(items[0]['secret']['truth'])))] + items[1:]
@@ -805,7 +1079,11 @@ def t_analyze():
     stops.append(bool(o.get('stop')) and any('не совпала с генератором' in s for s in o['stop']))
     o = an.analyze(items, dict(ans, answers=answers[:2]), reg, n_boot=200)
     stops.append(bool(o.get('stop')) and any('меньше доли' in s for s in o['stop']))
-    check('СТОП: нет K; K не тот; набор задач не тот; effort не тот; задача не от генератора; задач меньше 90 %', all(stops), str(stops))
+    for rg in (reg, dict(reg, sign_lock=None)):
+        o = an.analyze(items, dict(ans, stub=True), rg, n_boot=200)
+        stops.append(bool(o.get('stop')) and 'ответы заглушки' in o['stop'])
+    check('СТОП: нет K; K не тот; набор задач не тот; effort не тот; замок знаком не задан; задача не от генератора; задач меньше 90 %; '
+          'ответы заглушки — и при заданной регистрации, и до неё (замок сухого прогона)', all(stops), str(stops))
     # мощность сквозь командную строку на заглушке
     with tempfile.TemporaryDirectory() as td:
         fi, fa, fo = (os.path.join(td, x) for x in ('items.json', 'a.json', 'power.json'))
@@ -820,6 +1098,25 @@ def t_analyze():
               and set(rp['expect'].get('P3', {})) == set(an.P3_VERDICTS) and 'ожидания при N' in buf.getvalue()
               and len(rp['pool_items']) == 3 and abs(sum(p['d3'] for p in rp['pool_items']) / 3 - rp['pool']['d3']) < 1e-12,
               buf.getvalue()[-300:])
+        # power4 сквозь командную строку на заглушке (задание cvo01_power4): решение о замке знаком, ожидания, ворота П3, модель трат
+        f4 = os.path.join(td, 'power4.json')
+        with contextlib.redirect_stdout(io.StringIO()) as buf:
+            code = an.main(['power4', '--items', fi, '--answers', fa, '--templates', 'T2', '--k', '2', '--n-test', '20', '--sims', '200',
+                            '--out', f4])
+        r4 = json.load(open(f4, encoding='utf-8'))
+        import make_jobs_cvo as mj
+        cap_keys = {'p_any_cut', 'p_any_lost', 'p_missing_over_10', 'mean_cut', 'mean_lost', 'cost_mean'}
+        check('power4 сквозь командную строку: решение по П2 и П3 (берётся ли замок), выбранный вариант, ожидания П1–П3 по вердиктам, '
+              'ворота названия П3, модель трат по частям регистрации (три модели цены); текст напечатан',
+              code == 0 and set(r4['decision']) == {'P2', 'P3'} and all(isinstance(r4['decision'][k]['adopt'], bool) for k in ('P2', 'P3'))
+              and r4['use']['P2'] in ('P2', 'P2L') and r4['use']['P3'] in ('P3', 'P3L')
+              and set(r4['expect']['P1']) == set(an.P1_VERDICTS) and set(r4['expect']['P2']) == set(an.P2_VERDICTS)
+              and set(r4['expect']['P3']) == set(an.P3_VERDICTS)
+              and set(r4['scenarios']) == {'pilot', 'half', '+SESOI', '-SESOI', '0', '0nz', 'swap'}
+              and {'better_and_gate', 'better_no_gate'} <= set(r4['p3_gate'])
+              and all(cap_keys <= set(r4['cap'][m]) for m in ('boot', 'fixed', 'lognorm'))
+              and r4['cap']['part_sizes'] == [b - a + 1 for a, b in mj.parts(an.REG)]
+              and 'замок знаком' in buf.getvalue() and 'предел трат' in buf.getvalue(), buf.getvalue()[-400:])
         pool = an.pilot_pool(items, answers, 2)
         check('совокупность пилота: у каждой задачи 3 сочетания по 2 прохода; совет задачи 0 неверен; голосование 4/4', [len(p['sk']) for p in pool] == [3, 3, 3]
               and [p['C_solved'] for p in pool] == [0, 1, 1] and [p['C_vote'] for p in pool] == [1.0, 1.0, 1.0],
@@ -852,27 +1149,40 @@ def t_jobs_and_hashes():
         put('e/jobs/j1.sh', 'echo 1\n')
         put('g/r1.sh', 'echo r\n')
         put('o/r1/out.json', '{}')
-        put('t/calib.py', "('CVO-01', 'E1', 'x', 'вероятность', 0.5, None, 'z'),\n('X-01', 'E1'),\n")
+        put('o/r1/part1/run.log', 'x\n')
+        e2 = repr(0.95 / 20001)                     # 4.749762511874406e-05 — так Python печатает малые числа
+        row1 = "('CVO-01', 'E1', 'x', 'вероятность', 0.5, None, 'z'),"
+        row2 = f"('CVO-01', 'E2', 'x', 'вероятность', {e2}, None, 'z'),"
+        put('t/calib.py', f"{row1}\n{row2}\n('X-01', 'E1'),\n")
         kw = dict(own=['e/a.py'], run_jobs=['g/r1.sh'], run_dirs=['o/r1'], deps=[], jobs_dir='e/jobs')
         dst = os.path.join(td, 'h.json')
+        vv = []
         with contextlib.redirect_stdout(io.StringIO()):
             w = ph.write(td, dst, calib='t/calib.py', **kw)
-            v0 = ph.verify(td, dst, calib='t/calib.py')
+            vv.append(ph.verify(td, dst, calib='t/calib.py'))                                   # 0: всё как записано
             put('o/r1/out.json', '{"a": 1}')
-            v1 = ph.verify(td, dst, calib='t/calib.py')
+            vv.append(ph.verify(td, dst, calib='t/calib.py'))                                   # 1: подмена вывода
             put('o/r1/out.json', '{}')
-            put('t/calib.py', "('CVO-01', 'E1', 'x', 'вероятность', 0.6, None, 'z'),\n")
-            v2 = ph.verify(td, dst, calib='t/calib.py')
-            put('t/calib.py', "('CVO-01', 'E1', 'x', 'вероятность', 0.5, None, 'z'),\n('X-01', 'E1'),\n")
-            v3 = ph.verify(td, dst, calib='t/calib.py')
+            put('o/r1/part1/run.log', 'y\n')
+            vv.append(ph.verify(td, dst, calib='t/calib.py'))                                   # 1: подмена в подпапке
+            put('o/r1/part1/run.log', 'x\n')
+            for cal in (f"{row1.replace('0.5', '0.6')}\n{row2}\n",                             # 1: правка ожидания
+                        f"{row1}\n{row2.replace(e2, '0.5')}\n",                                # 1: правка строки в e-записи
+                        f"{row1.replace('None', '1')}\n{row2.replace('None, ' + chr(39) + 'z', '0, ' + chr(39) + 'исход')}\n",  # 0: исходы
+                        f"{row1}\n",                                                           # 1: строка пропала
+                        f"{row1}\n{row2}\n('CVO-01', 'E9', 'x', 'вероятность', 0.3, None, ''),\n",  # 1: новая строка
+                        f"{row1}\n{row2}\n('X-01', 'E1'),\n"):                                # 0: как было
+                put('t/calib.py', cal)
+                vv.append(ph.verify(td, dst, calib='t/calib.py'))
             os.makedirs(os.path.join(td, 'o/r2'))
             w2 = ph.write(td, os.path.join(td, 'h2.json'), calib='t/calib.py', **dict(kw, run_dirs=['o/r1', 'o/r2']))
             w3 = ph.write(td, os.path.join(td, 'h3.json'), calib='t/calib.py', **dict(kw, own=['e/a.py', 'e/нет.py']))
         ref = json.load(open(dst, encoding='utf-8'))
-        check('хеши: записаны 4 файла и 1 строка калибровки; сверка — 0; подмена вывода — 1; правка ожидания до исхода — 1; '
-              'возврат — 0; пустая папка вывода и нехватка файла — отказ записи',
-              (w, v0, v1, v2, v3, w2, w3) == (0, 0, 1, 1, 0, 1, 1) and len(ref['files']) == 4 and len(ref['calib']) == 1,
-              str((w, v0, v1, v2, v3, w2, w3, len(ref['files']), len(ref['calib']))))
+        check('хеши: записаны 5 файлов (с подпапкой вывода) и 2 строки калибровки; сверка — 0; подмена вывода и файла подпапки — 1; '
+              'правка ожидания (и в e-записи 4.7e-05) — 1; дописанные исходы — 0; пропала строка или добавлена новая — 1; возврат — 0; '
+              'пустая папка вывода и нехватка файла — отказ записи',
+              (w, vv, w2, w3) == (0, [0, 1, 1, 1, 1, 0, 1, 1, 0], 1, 1) and len(ref['files']) == 5 and len(ref['calib']) == 2,
+              str((w, vv, w2, w3, len(ref['files']), len(ref['calib']))))
     import analyze_cvo as an
     reg = dict(an.REG, n0=12, seeds=(100000, 100149), K=7, best_head='формалист', parts=4, workers=2, est_item_usd=0.04, budget_left=7.6)
     check('константы годны: 150 задач по 4 частям 38/38/38/36, пределы частей 1,9/1,9/1,9/1,8 (сумма 7,5 ≤ 7,6), 150 × 0,04 × 1,25 ≤ 7,6, '
@@ -898,13 +1208,17 @@ def t_jobs_and_hashes():
             syn[n] = r.returncode
     part1 = jobs.get('cvo01_test_1', '')
     dry = jobs.get('cvo01_test_dry', '')
+    runs = [ln for ln in dry.splitlines() if 'cvo.py run ' in ln]
     check('задания: 4 части, разбор и сухой прогон; bash -n — 0; в частях ключ проверяется до установки пакетов, K 7, предел 1.9, '
-          'сверка хешей обязательна; сухой прогон — все строки прогона с --stub, без ключа, сверка хешей без остановки',
+          'сверка хешей обязательна; сухой прогон — 13 строк прогона (4 части, упор в предел, 4 части смешанных ответов × 2 попытки), '
+          'все с --stub, без ключа, сверка хешей без остановки; упор в предел — с проверкой, смешанные — с разбором',
           set(jobs) == want and set(syn.values()) == {0} and part1.index('ANTHROPIC_API_KEY') < part1.index('pip install')
           and '--k 7 ' in part1 and '--cap-usd 1.9 ' in part1 and 'step "хеши регистрации" python3' in part1
-          and dry.count('cvo.py run ') == 4 and dry.count(' --stub ') == 4 and 'ANTHROPIC_API_KEY' not in dry
+          and len(runs) == 13 and all(' --stub ' in ln for ln in runs) and sum(mj.STUB_MIX in ln for ln in runs) == 8
+          and sum(f'--limit {mj.CAP_ITEMS} ' in ln for ln in runs) == 1 and '--cap-check' in dry and 'analysis_mix.json' in dry
+          and 'ANTHROPIC_API_KEY' not in dry
           and 'step "хеши регистрации"' not in dry and '--verify 2>&1 | tee -a "$OUT/steps.txt" || true' in dry,
-          str(syn))
+          f'{syn}, строк прогона {len(runs)}')
     line = [ln for ln in mj.HEAD.splitlines() if ln.startswith('step "копия задания = шаблон"')][0]
     cmd = line.replace('step "копия задания = шаблон" ', '', 1).replace('{name}', 'x').replace('{{', '{').replace('}}', '}')
     with tempfile.TemporaryDirectory() as td:
@@ -922,12 +1236,14 @@ def t_jobs_and_hashes():
 
 
 def main():
-    for t in (t_truth, t_identifiability, t_dsl, t_agg, t_council, t_no_truth_in_prompts, t_budget_and_raw_status, t_score_known,
-              t_api_fail_redo, t_truth_controls, t_anthropic_mock, t_pilot_report, t_pilot_report_k, t_analyze, t_jobs_and_hashes):
+    for t in (t_truth, t_identifiability, t_dsl, t_agg, t_council, t_no_truth_in_prompts, t_budget_and_raw_status, t_budget_guard,
+              t_score_known, t_api_fail_redo, t_truth_controls, t_anthropic_mock, t_pilot_report, t_pilot_report_k, t_analyze,
+              t_jobs_and_hashes):
         try:
             t()
         except Exception as e:                                       # noqa: BLE001
             check(f'{t.__name__}: исключение', False, f'{type(e).__name__}: {e}')
+    print(f'проверок: {N_CHECKS[0]}')
     print(f'провалов: {len(FAILS)} {FAILS}')
     return 1 if FAILS else 0
 
