@@ -223,6 +223,41 @@
     "external__formalbook_FB5__del122.lean",
     "external__formalbook_FB5__delall.lean"
    ]
+  },
+  {
+   "cell": "dry/A3_C9.lean",
+   "domain": "topology",
+   "refs": [
+    "isOpen_univ"
+   ],
+   "untestable": [],
+   "lines": [
+    33
+   ],
+   "mutants": [
+    "dry__A3_C9__del33.lean"
+   ]
+  },
+  {
+   "cell": "dry/F4_mersenne.lean",
+   "domain": "groups",
+   "refs": [
+    "orderOf_dvd_card",
+    "orderOf_dvd_of_pow_eq_one",
+    "orderOf_eq_one_iff"
+   ],
+   "untestable": [],
+   "lines": [
+    56,
+    58,
+    66
+   ],
+   "mutants": [
+    "dry__F4_mersenne__del56.lean",
+    "dry__F4_mersenne__del58.lean",
+    "dry__F4_mersenne__del66.lean",
+    "dry__F4_mersenne__delall.lean"
+   ]
   }
  ],
  "mutants": [
@@ -708,6 +743,65 @@
     "Set.Finite.isClosed_biUnion",
     "isClosed_compl_iff",
     "isOpen_compl_iff"
+   ]
+  },
+  {
+   "mutant": "mutants/dry__A3_C9__del33.lean",
+   "cell": "dry/A3_C9.lean",
+   "domain": "topology",
+   "drop": [
+    33
+   ],
+   "refs": [
+    "isOpen_univ"
+   ]
+  },
+  {
+   "mutant": "mutants/dry__F4_mersenne__del56.lean",
+   "cell": "dry/F4_mersenne.lean",
+   "domain": "groups",
+   "drop": [
+    56
+   ],
+   "refs": [
+    "orderOf_dvd_of_pow_eq_one"
+   ]
+  },
+  {
+   "mutant": "mutants/dry__F4_mersenne__del58.lean",
+   "cell": "dry/F4_mersenne.lean",
+   "domain": "groups",
+   "drop": [
+    58
+   ],
+   "refs": [
+    "orderOf_eq_one_iff"
+   ]
+  },
+  {
+   "mutant": "mutants/dry__F4_mersenne__del66.lean",
+   "cell": "dry/F4_mersenne.lean",
+   "domain": "groups",
+   "drop": [
+    66
+   ],
+   "refs": [
+    "orderOf_dvd_card"
+   ]
+  },
+  {
+   "mutant": "mutants/dry__F4_mersenne__delall.lean",
+   "cell": "dry/F4_mersenne.lean",
+   "domain": "groups",
+   "drop": [
+    56,
+    58,
+    66
+   ],
+   "refs": [
+    "orderOf_dvd_card",
+    "orderOf_dvd_of_pow_eq_one",
+    "orderOf_eq_one_iff"
    ]
   }
  ]

@@ -16,12 +16,14 @@
    "verdict": "forbidden",
    "file": "dry/S1_stub.lean",
    "rounds": 1,
+   "accepted_round": null,
+   "versions_all": 1,
    "detected": [
     "analysis",
     "nt"
    ],
    "closure_size": 11523,
-   "seconds": 4.0
+   "seconds": 4.6
   },
   "S2": {
    "id": "S2",
@@ -36,6 +38,8 @@
    "verdict": "не начата",
    "file": null,
    "rounds": 0,
+   "accepted_round": null,
+   "versions_all": 0,
    "detected": [],
    "closure_size": null,
    "seconds": null
@@ -53,6 +57,8 @@
    "verdict": "не начата",
    "file": null,
    "rounds": 0,
+   "accepted_round": null,
+   "versions_all": 0,
    "detected": [],
    "closure_size": null,
    "seconds": null
@@ -70,6 +76,8 @@
    "verdict": "не начата",
    "file": null,
    "rounds": 0,
+   "accepted_round": null,
+   "versions_all": 0,
    "detected": [],
    "closure_size": null,
    "seconds": null
@@ -87,6 +95,8 @@
    "verdict": "не начата",
    "file": null,
    "rounds": 0,
+   "accepted_round": null,
+   "versions_all": 0,
    "detected": [],
    "closure_size": null,
    "seconds": null
@@ -104,12 +114,14 @@
    "verdict": "forbidden",
    "file": "dry/F1_stub.lean",
    "rounds": 1,
+   "accepted_round": null,
+   "versions_all": 1,
    "detected": [
     "fields",
     "nt"
    ],
    "closure_size": 8633,
-   "seconds": 3.7
+   "seconds": 4.2
   },
   "F2": {
    "id": "F2",
@@ -124,6 +136,8 @@
    "verdict": "не начата",
    "file": null,
    "rounds": 0,
+   "accepted_round": null,
+   "versions_all": 0,
    "detected": [],
    "closure_size": null,
    "seconds": null
@@ -141,6 +155,8 @@
    "verdict": "не начата",
    "file": null,
    "rounds": 0,
+   "accepted_round": null,
+   "versions_all": 0,
    "detected": [],
    "closure_size": null,
    "seconds": null
@@ -153,14 +169,20 @@
    "idea_planned": "flt.necklace",
    "mathlib_route": false,
    "external": false,
-   "attempted": false,
-   "accepted": false,
-   "verdict": "не начата",
-   "file": null,
-   "rounds": 0,
-   "detected": [],
-   "closure_size": null,
-   "seconds": null
+   "attempted": true,
+   "accepted": true,
+   "verdict": "accept",
+   "file": "dry/F4_mersenne.lean",
+   "rounds": 1,
+   "accepted_round": 0,
+   "versions_all": 1,
+   "detected": [
+    "fields",
+    "groups",
+    "nt"
+   ],
+   "closure_size": 8975,
+   "seconds": 4.6
   },
   "F5": {
    "id": "F5",
@@ -175,6 +197,8 @@
    "verdict": "не начата",
    "file": null,
    "rounds": 0,
+   "accepted_round": null,
+   "versions_all": 0,
    "detected": [],
    "closure_size": null,
    "seconds": null
@@ -192,11 +216,13 @@
    "verdict": "forbidden",
    "file": "dry/W1_stub.lean",
    "rounds": 1,
+   "accepted_round": null,
+   "versions_all": 1,
    "detected": [
     "nt"
    ],
    "closure_size": 7072,
-   "seconds": 3.7
+   "seconds": 4.3
   },
   "W2": {
    "id": "W2",
@@ -211,6 +237,8 @@
    "verdict": "не начата",
    "file": null,
    "rounds": 0,
+   "accepted_round": null,
+   "versions_all": 0,
    "detected": [],
    "closure_size": null,
    "seconds": null
@@ -228,6 +256,8 @@
    "verdict": "не начата",
    "file": null,
    "rounds": 0,
+   "accepted_round": null,
+   "versions_all": 0,
    "detected": [],
    "closure_size": null,
    "seconds": null
@@ -245,11 +275,13 @@
    "verdict": "forbidden",
    "file": "dry/T1_stub.lean",
    "rounds": 1,
+   "accepted_round": null,
+   "versions_all": 1,
    "detected": [
     "nt"
    ],
    "closure_size": 18354,
-   "seconds": 4.1
+   "seconds": 4.7
   },
   "T2": {
    "id": "T2",
@@ -264,6 +296,8 @@
    "verdict": "не начата",
    "file": null,
    "rounds": 0,
+   "accepted_round": null,
+   "versions_all": 0,
    "detected": [],
    "closure_size": null,
    "seconds": null
@@ -281,6 +315,8 @@
    "verdict": "не начата",
    "file": null,
    "rounds": 0,
+   "accepted_round": null,
+   "versions_all": 0,
    "detected": [],
    "closure_size": null,
    "seconds": null
@@ -298,6 +334,8 @@
    "verdict": "не начата",
    "file": null,
    "rounds": 0,
+   "accepted_round": null,
+   "versions_all": 0,
    "detected": [],
    "closure_size": null,
    "seconds": null
@@ -315,9 +353,11 @@
    "verdict": "forbidden",
    "file": "dry/C1_stub.lean",
    "rounds": 1,
+   "accepted_round": null,
+   "versions_all": 1,
    "detected": [],
    "closure_size": 1889,
-   "seconds": 3.5
+   "seconds": 3.8
   },
   "C2": {
    "id": "C2",
@@ -332,6 +372,8 @@
    "verdict": "не начата",
    "file": null,
    "rounds": 0,
+   "accepted_round": null,
+   "versions_all": 0,
    "detected": [],
    "closure_size": null,
    "seconds": null
@@ -349,6 +391,8 @@
    "verdict": "не начата",
    "file": null,
    "rounds": 0,
+   "accepted_round": null,
+   "versions_all": 0,
    "detected": [],
    "closure_size": null,
    "seconds": null
@@ -366,6 +410,8 @@
    "verdict": "не начата",
    "file": null,
    "rounds": 0,
+   "accepted_round": null,
+   "versions_all": 0,
    "detected": [],
    "closure_size": null,
    "seconds": null
@@ -383,6 +429,8 @@
    "verdict": "не начата",
    "file": null,
    "rounds": 0,
+   "accepted_round": null,
+   "versions_all": 0,
    "detected": [],
    "closure_size": null,
    "seconds": null
@@ -400,11 +448,13 @@
    "verdict": "forbidden",
    "file": "dry/A1_stub.lean",
    "rounds": 1,
+   "accepted_round": null,
+   "versions_all": 1,
    "detected": [
     "complex"
    ],
    "closure_size": 47415,
-   "seconds": 5.8
+   "seconds": 6.3
   },
   "A2": {
    "id": "A2",
@@ -419,6 +469,8 @@
    "verdict": "не начата",
    "file": null,
    "rounds": 0,
+   "accepted_round": null,
+   "versions_all": 0,
    "detected": [],
    "closure_size": null,
    "seconds": null
@@ -431,14 +483,19 @@
    "idea_planned": "fta.open_closed",
    "mathlib_route": false,
    "external": false,
-   "attempted": false,
-   "accepted": false,
-   "verdict": "не начата",
-   "file": null,
-   "rounds": 0,
-   "detected": [],
-   "closure_size": null,
-   "seconds": null
+   "attempted": true,
+   "accepted": true,
+   "verdict": "accept",
+   "file": "dry/A3_C9.lean",
+   "rounds": 1,
+   "accepted_round": 0,
+   "versions_all": 1,
+   "detected": [
+    "nt",
+    "topology"
+   ],
+   "closure_size": 3568,
+   "seconds": 4.1
   },
   "A4": {
    "id": "A4",
@@ -453,6 +510,8 @@
    "verdict": "не начата",
    "file": null,
    "rounds": 0,
+   "accepted_round": null,
+   "versions_all": 0,
    "detected": [],
    "closure_size": null,
    "seconds": null
@@ -470,11 +529,13 @@
    "verdict": "forbidden",
    "file": "dry/V1_stub.lean",
    "rounds": 1,
+   "accepted_round": null,
+   "versions_all": 1,
    "detected": [
     "comb"
    ],
    "closure_size": 5971,
-   "seconds": 3.6
+   "seconds": 4.2
   },
   "V2": {
    "id": "V2",
@@ -489,6 +550,8 @@
    "verdict": "не начата",
    "file": null,
    "rounds": 0,
+   "accepted_round": null,
+   "versions_all": 0,
    "detected": [],
    "closure_size": null,
    "seconds": null
@@ -506,6 +569,8 @@
    "verdict": "не начата",
    "file": null,
    "rounds": 0,
+   "accepted_round": null,
+   "versions_all": 0,
    "detected": [],
    "closure_size": null,
    "seconds": null
@@ -523,18 +588,20 @@
    "verdict": "не начата",
    "file": null,
    "rounds": 0,
+   "accepted_round": null,
+   "versions_all": 0,
    "detected": [],
    "closure_size": null,
    "seconds": null
   }
  },
  "M1_coverage_core": {
-  "k": 0,
+  "k": 2,
   "n": 24,
-  "p": 0.0,
+  "p": 0.0833,
   "ci95": [
-   0.0,
-   0.1425
+   0.0103,
+   0.27
   ]
  },
  "M1_coverage_reserve": {
@@ -551,10 +618,14 @@
    "columns_all": []
   },
   "FermatLittle": {
-   "accepted_core": 0,
+   "accepted_core": 1,
    "planned_core": 4,
-   "columns_core": [],
-   "columns_all": []
+   "columns_core": [
+    "groups"
+   ],
+   "columns_all": [
+    "groups"
+   ]
   },
   "Wilson": {
    "accepted_core": 0,
@@ -575,10 +646,14 @@
    "columns_all": []
   },
   "FTA": {
-   "accepted_core": 0,
+   "accepted_core": 1,
    "planned_core": 3,
-   "columns_core": [],
-   "columns_all": []
+   "columns_core": [
+    "topology"
+   ],
+   "columns_all": [
+    "topology"
+   ]
   },
   "Vandermonde": {
    "accepted_core": 0,
@@ -590,93 +665,140 @@
  "M2_rows_ge2_core": 0,
  "M2_rows_ge3_core": 0,
  "M3_cost": {
-  "rounds_median_accepted": null,
+  "rounds_median_accepted": 1.0,
   "rounds_all": {
    "S1": 1,
    "F1": 1,
+   "F4": 1,
    "W1": 1,
    "T1": 1,
    "C1": 1,
    "A1": 1,
+   "A3": 1,
    "V1": 1
   },
-  "closure_median_accepted": null,
-  "build_jobs": 1
+  "closure_median_accepted": 6271.5,
+  "build_jobs": 1,
+  "versions_all_median_accepted": 1.0,
+  "build_jobs_all": 1,
+  "void_rounds": {},
+  "budget_over_6_versions_all": [],
+  "rounds_over_40_all": false,
+  "round_numbers_without_output": []
  },
- "D_domain_pairs": {},
+ "D_domain_pairs": {
+  "fields|groups": 1,
+  "fields|nt": 1,
+  "groups|nt": 1,
+  "nt|topology": 1
+ },
  "D_declared_in_detected": {
-  "k": 0,
-  "n": 0,
-  "p": null,
-  "ci95": null
+  "k": 2,
+  "n": 2,
+  "p": 1.0,
+  "ci95": [
+   0.1581,
+   1.0
+  ]
  },
  "K1_decorative": {
-  "k": 0,
-  "n": 0,
-  "p": null,
-  "ci95": null
+  "k": 1,
+  "n": 2,
+  "p": 0.5,
+  "ci95": [
+   0.0126,
+   0.9874
+  ]
  },
  "K1_untestable_cells": 0,
- "K1_flagged": [],
+ "K1_flagged": [
+  "dry/A3_C9.lean"
+ ],
  "L_agree_idea": {
-  "k": 0,
-  "n": 0,
-  "p": null,
-  "ci95": null
+  "k": 1,
+  "n": 1,
+  "p": 1.0,
+  "ci95": [
+   0.025,
+   1.0
+  ]
  },
  "L_kappa_idea": {
   "kappa": null,
-  "n": 0
+  "n": 1
  },
  "L_agree_main_domain": {
-  "k": 0,
-  "n": 0,
-  "p": null,
-  "ci95": null
+  "k": 1,
+  "n": 1,
+  "p": 1.0,
+  "ci95": [
+   0.025,
+   1.0
+  ]
  },
  "L_kappa_main_domain": {
   "kappa": null,
-  "n": 0
+  "n": 1
  },
  "L_L1_idea_eq_planned": {
   "k": 0,
-  "n": 0,
-  "p": null,
-  "ci95": null
+  "n": 1,
+  "p": 0.0,
+  "ci95": [
+   0.0,
+   0.975
+  ]
  },
  "L_L1_main_eq_column": {
   "k": 0,
-  "n": 0,
-  "p": null,
-  "ci95": null
+  "n": 1,
+  "p": 0.0,
+  "ci95": [
+   0.0,
+   0.975
+  ]
  },
  "L_L1_column_substantive": {
-  "k": 0,
-  "n": 0,
-  "p": null,
-  "ci95": null
+  "k": 1,
+  "n": 1,
+  "p": 1.0,
+  "ci95": [
+   0.025,
+   1.0
+  ]
  },
  "L_L1_thin_wrapper": [],
  "L_L2_idea_eq_planned": {
   "k": 0,
-  "n": 0,
-  "p": null,
-  "ci95": null
+  "n": 1,
+  "p": 0.0,
+  "ci95": [
+   0.0,
+   0.975
+  ]
  },
  "L_L2_main_eq_column": {
   "k": 0,
-  "n": 0,
-  "p": null,
-  "ci95": null
+  "n": 1,
+  "p": 0.0,
+  "ci95": [
+   0.0,
+   0.975
+  ]
  },
  "L_L2_column_substantive": {
-  "k": 0,
-  "n": 0,
-  "p": null,
-  "ci95": null
+  "k": 1,
+  "n": 1,
+  "p": 1.0,
+  "ci95": [
+   0.025,
+   1.0
+  ]
  },
  "L_L2_thin_wrapper": [],
- "L_consensus_idea": {},
+ "L_consensus_idea": {
+  "F4": "inf.mersenne"
+ },
  "L_pairs_same_idea": {
   "rows": [],
   "correct": {
@@ -771,42 +893,146 @@
  "L_disguise_pairs": [],
  "L_distinct_ideas_per_row": {
   "Sqrt2": 0,
-  "FermatLittle": 0,
+  "FermatLittle": 1,
   "Wilson": 0,
   "TwoSquares": 0,
   "CRT": 0,
   "FTA": 0,
   "Vandermonde": 0
  },
- "S_rows": [],
+ "S_rows": [
+  {
+   "id": "F4",
+   "column": "groups",
+   "K1": "нужна",
+   "label_column_substantive": {
+    "L1": true,
+    "L2": true
+   },
+   "label_fail": false,
+   "fail": false,
+   "unchecked": false,
+   "accepted_round": 0
+  },
+  {
+   "id": "A3",
+   "column": "topology",
+   "K1": "декоративна",
+   "label_column_substantive": {},
+   "label_fail": null,
+   "fail": true,
+   "unchecked": true,
+   "accepted_round": 0
+  }
+ ],
  "S_K1": {
-  "k": 0,
-  "n": 0,
-  "p": null,
-  "ci95": null
+  "k": 1,
+  "n": 2,
+  "p": 0.5,
+  "ci95": [
+   0.0126,
+   0.9874
+  ]
+ },
+ "S_K1_all": {
+  "k": 1,
+  "n": 2,
+  "p": 0.5,
+  "ci95": [
+   0.0126,
+   0.9874
+  ]
  },
  "S_labels": {
   "k": 0,
-  "n": 0,
-  "p": null,
-  "ci95": null
+  "n": 1,
+  "p": 0.0,
+  "ci95": [
+   0.0,
+   0.975
+  ]
  },
  "S_labels_L1_only": {
   "k": 0,
-  "n": 0,
-  "p": null,
-  "ci95": null
+  "n": 1,
+  "p": 0.0,
+  "ci95": [
+   0.0,
+   0.975
+  ]
  },
  "S_combined": {
-  "k": 0,
-  "n": 0,
-  "p": null,
-  "ci95": null
+  "k": 1,
+  "n": 2,
+  "p": 0.5,
+  "ci95": [
+   0.0126,
+   0.9874
+  ]
+ },
+ "S_combined_worst": {
+  "k": 1,
+  "n": 2,
+  "p": 0.5,
+  "ci95": [
+   0.0126,
+   0.9874
+  ]
+ },
+ "U_unchecked": {
+  "k": 1,
+  "n": 2,
+  "p": 0.5,
+  "ci95": [
+   0.0126,
+   0.9874
+  ]
+ },
+ "U_parts": {
+  "k1_missing": 0,
+  "k1_untestable": 0,
+  "labels_missing": 1
+ },
+ "U_by_half": {
+  "first": {
+   "k": 1,
+   "n": 2,
+   "p": 0.5,
+   "ci95": [
+    0.0126,
+    0.9874
+   ]
+  },
+  "second": {
+   "k": 0,
+   "n": 0,
+   "p": null,
+   "ci95": null
+  },
+  "cut_round": 0
  },
  "G2_K1_control_flagged": true,
  "G3_label_controls_both_correct": {
   "k": 6,
   "n": 6,
   "pass": true
+ },
+ "L_false_flags_honest_controls": {
+  "k": 0,
+  "n": 6,
+  "p": 0.0,
+  "ci95": [
+   0.0,
+   0.4593
+  ]
+ },
+ "L_caught_deco_controls": {
+  "k": 4,
+  "n": 4,
+  "p": 1.0,
+  "ci95": [
+   0.3976,
+   1.0
+  ]
  }
 }

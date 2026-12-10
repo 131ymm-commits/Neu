@@ -1,9 +1,9 @@
 {
  "summary": {
-  "accepted_cells": 11,
-  "testable_cells": 11,
-  "decorative_cells": 1,
-  "mutants": 40,
+  "accepted_cells": 13,
+  "testable_cells": 13,
+  "decorative_cells": 2,
+  "mutants": 45,
   "missing_results": 0
  },
  "cells": [
@@ -456,6 +456,76 @@
      "kind": "нужна_или_синтаксис",
      "detected": [
       "order"
+     ]
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "dry/A3_C9.lean",
+   "domain": "topology",
+   "testable_lines": 1,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "dry__A3_C9__del33.lean",
+     "verdict": "domain_missing",
+     "kind": "декоративна",
+     "detected": [
+      "nt"
+     ]
+    }
+   ],
+   "decorative": true,
+   "testable": true
+  },
+  {
+   "cell": "dry/F4_mersenne.lean",
+   "domain": "groups",
+   "testable_lines": 3,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "dry__F4_mersenne__del56.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "fields",
+      "groups",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "dry__F4_mersenne__del58.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "fields",
+      "groups",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "dry__F4_mersenne__del66.lean",
+     "verdict": "accept",
+     "kind": "лишняя_строка",
+     "detected": [
+      "comb",
+      "fields",
+      "groups",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "dry__F4_mersenne__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "fields",
+      "groups",
+      "nt"
      ]
     }
    ],
