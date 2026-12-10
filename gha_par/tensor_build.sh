@@ -19,8 +19,12 @@ R=$(printf "%02d" "$ROUND")
 TEST_ROWS="Sqrt2 FermatLittle Wilson TwoSquares CRT FTA Vandermonde"
 if [ "$ROUND" = 0 ]; then D="$OUT/dry"; else D="$OUT"; fi
 mkdir -p "$D"
-# повтор того же круга (сбой раннера) перезаписывает только файлы своего номера
-rm -f "$D"/*_"$R".json "$D"/*_"$R".txt
+# номер круга не повторяется (PREREG §2.4): круг ≥ 1 с уже записанным номером не идёт, прежний вывод не затирается;
+# сухой прогон (ROUND=0) можно повторять. Сбой раннера до конца круга — следующий номер.
+if [ "$ROUND" != 0 ] && { [ -e "$D/round_$R.json" ] || [ -e "$D/void_round_$R.json" ]; }; then
+  echo "круг $R уже был: номер не повторяется"; exit 1
+fi
+rm -rf "$D"/*_"$R".json "$D"/*_"$R".txt "$D"/*_"$R".log "$D/src_$R"
 stage() { echo "== $1 ($(( $(date +%s) - T0 )) с)"; }
 { echo "round=$R"; echo "start_utc=$(date -u +%FT%TZ)"; echo "commit=$(git -C "$ROOT" rev-parse HEAD)"; echo "nproc=$(nproc)"; } > "$D/machine_$R.txt"
 
@@ -32,6 +36,8 @@ if [ -f "$EXP/frozen.sha256" ]; then
   # задание круга отличается от замороженного jobs/tensor_build.sh только строкой ROUND
   diff <(grep -v '^ROUND=' "$ROOT/gha_par/tensor_build.sh") <(grep -v '^ROUND=' "$EXP/jobs/tensor_build.sh") >> "$D/frozen_$R.txt" 2>&1 || FROZEN=mismatch
 fi
+# после регистрации суммы обязаны быть: без них круг не засчитывается
+if [ "$ROUND" != 0 ] && [ "$FROZEN" = absent ]; then FROZEN=mismatch; echo "нет frozen.sha256 после регистрации"; fi
 echo "frozen=$FROZEN" | tee -a "$D/machine_$R.txt"
 
 stage "elan"
@@ -91,6 +97,7 @@ else
 fi
 python3 "$EXP/run_cells.py" --proj "$W" --rows "$W/rows.json" --out "$D/cells_$R.json" $TEST | tee "$D/summary_$R.txt"
 for f in $TEST; do mkdir -p "$D/src_$R/$(dirname "$f")"; cp "$f" "$D/src_$R/$f"; done
+[ -f "$D/cells_$R.json" ] || { echo "приёмщик не дал вывода клеток круга $R"; exit 1; }
 if [ "$GUARD" = ok ] && [ "$FROZEN" != mismatch ]; then
   mv "$D/cells_$R.json" "$D/round_$R.json"; echo "круг $R засчитан"
 else

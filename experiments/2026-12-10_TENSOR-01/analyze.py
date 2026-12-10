@@ -242,7 +242,7 @@ def heldout(cells, k1, lab, plan):
     for it in (lab or {}).get("items", []):
         by.setdefault(it["key"], {})[it["labeler"]] = it
     own = [c for c in cells.values() if c["accepted"] and not c["external"]]
-    rows, f_k1, f_lab, f_any = [], [], [], []
+    rows, f_k1, f_lab, f_any, f_l1 = [], [], [], [], []
     for c in own:
         k = bycell.get(c["file"])
         k1_state = None if k is None else ("не проверяема" if not k["testable"] else
@@ -257,10 +257,13 @@ def heldout(cells, k1, lab, plan):
             f_k1.append(k1_state == "декоративна")
         if lab_fail is not None:
             f_lab.append(lab_fail)
+        if "L1" in sub:  # база «одна голова» (CLAUDE.md, ERRORS № 163): одна постановка L1, выбрана заранее по имени
+            f_l1.append(not sub["L1"])
         f_any.append(anyfail)
     out["S_rows"] = rows
     out["S_K1"] = prop(sum(f_k1), len(f_k1))
     out["S_labels"] = prop(sum(f_lab), len(f_lab))
+    out["S_labels_L1_only"] = prop(sum(f_l1), len(f_l1))
     out["S_combined"] = prop(sum(f_any), len(f_any))
     c9 = bycell.get(K1_CONTROL)
     out["G2_K1_control_flagged"] = None if c9 is None else bool(c9.get("decorative"))

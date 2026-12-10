@@ -31,6 +31,8 @@ if [ -f "$EXP/frozen.sha256" ]; then
   ( cd "$EXP" && sha256sum -c frozen.sha256 ) > "$D/frozen.txt" 2>&1 || FROZEN=mismatch
   diff <(grep -v '^FINAL=' "$ROOT/gha_par/tensor_final.sh") <(grep -v '^FINAL=' "$EXP/jobs/tensor_final.sh") >> "$D/frozen.txt" 2>&1 || FROZEN=mismatch
 fi
+# после регистрации суммы обязаны быть
+if [ "$FINAL" != 0 ] && [ "$FROZEN" = absent ]; then FROZEN=mismatch; echo "нет frozen.sha256 после регистрации"; fi
 echo "frozen=$FROZEN" | tee -a "$D/machine.txt"
 [ -f "$LABELS" ] || { echo "нет разметки $LABELS"; exit 1; }
 ls "$ROUNDS"/round_*.json > /dev/null 2>&1 || { echo "нет кругов в $ROUNDS"; exit 1; }
@@ -117,6 +119,10 @@ fi
 rm -f "$D/k1_input.json"
 
 stage "анализ"
-python3 "$EXP/analyze.py" --plan "$EXP/plan.json" --rounds "$ROUNDS" --k1 "$D/k1.json" --labels "$LABELS" --out "$D/tensor.json" --md "$D/tensor.md"
+python3 "$EXP/analyze.py" --plan "$EXP/plan.json" --rounds "$ROUNDS" --k1 "$D/k1.json" --labels "$LABELS" --out "$D/tensor.json" --md "$D/tensor.md" || echo "анализ упал"
 echo "{\"final\": $FINAL, \"total_s\": $(( $(date +%s) - T0 )), \"frozen\": \"$FROZEN\"}" > "$D/timing.json"
 cat "$D/timing.json"
+# код выхода: задание с неполным выводом падает (лог раннера это покажет)
+MISSING=""
+for f in battery.json final_cells.json guard.json k1.json tensor.json tensor.md; do [ -s "$D/$f" ] || MISSING="$MISSING $f"; done
+[ -z "$MISSING" ] || { echo "нет вывода:$MISSING"; exit 1; }
