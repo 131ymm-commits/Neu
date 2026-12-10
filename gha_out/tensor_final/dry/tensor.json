@@ -1,0 +1,812 @@
+{
+ "rounds": [
+  "round_00.json"
+ ],
+ "cells": {
+  "S1": {
+   "id": "S1",
+   "row": "Sqrt2",
+   "tier": "core",
+   "column": "nt",
+   "idea_planned": "sq2.parity_descent",
+   "mathlib_route": false,
+   "external": false,
+   "attempted": true,
+   "accepted": false,
+   "verdict": "forbidden",
+   "file": "dry/S1_stub.lean",
+   "rounds": 1,
+   "detected": [
+    "analysis",
+    "nt"
+   ],
+   "closure_size": 11523,
+   "seconds": 4.0
+  },
+  "S2": {
+   "id": "S2",
+   "row": "Sqrt2",
+   "tier": "core",
+   "column": "order",
+   "idea_planned": "sq2.well_order_identity",
+   "mathlib_route": false,
+   "external": false,
+   "attempted": false,
+   "accepted": false,
+   "verdict": "не начата",
+   "file": null,
+   "rounds": 0,
+   "detected": [],
+   "closure_size": null,
+   "seconds": null
+  },
+  "S3": {
+   "id": "S3",
+   "row": "Sqrt2",
+   "tier": "core",
+   "column": "rings",
+   "idea_planned": "sq2.rational_root",
+   "mathlib_route": false,
+   "external": false,
+   "attempted": false,
+   "accepted": false,
+   "verdict": "не начата",
+   "file": null,
+   "rounds": 0,
+   "detected": [],
+   "closure_size": null,
+   "seconds": null
+  },
+  "S4": {
+   "id": "S4",
+   "row": "Sqrt2",
+   "tier": "core",
+   "column": "analysis",
+   "idea_planned": "sq2.approximation",
+   "mathlib_route": false,
+   "external": false,
+   "attempted": false,
+   "accepted": false,
+   "verdict": "не начата",
+   "file": null,
+   "rounds": 0,
+   "detected": [],
+   "closure_size": null,
+   "seconds": null
+  },
+  "S5": {
+   "id": "S5",
+   "row": "Sqrt2",
+   "tier": "reserve",
+   "column": "nt",
+   "idea_planned": "sq2.valuation",
+   "mathlib_route": true,
+   "external": false,
+   "attempted": false,
+   "accepted": false,
+   "verdict": "не начата",
+   "file": null,
+   "rounds": 0,
+   "detected": [],
+   "closure_size": null,
+   "seconds": null
+  },
+  "F1": {
+   "id": "F1",
+   "row": "FermatLittle",
+   "tier": "core",
+   "column": "groups",
+   "idea_planned": "flt.lagrange",
+   "mathlib_route": true,
+   "external": false,
+   "attempted": true,
+   "accepted": false,
+   "verdict": "forbidden",
+   "file": "dry/F1_stub.lean",
+   "rounds": 1,
+   "detected": [
+    "fields",
+    "nt"
+   ],
+   "closure_size": 8633,
+   "seconds": 3.7
+  },
+  "F2": {
+   "id": "F2",
+   "row": "FermatLittle",
+   "tier": "core",
+   "column": "comb",
+   "idea_planned": "flt.binomial",
+   "mathlib_route": false,
+   "external": false,
+   "attempted": false,
+   "accepted": false,
+   "verdict": "не начата",
+   "file": null,
+   "rounds": 0,
+   "detected": [],
+   "closure_size": null,
+   "seconds": null
+  },
+  "F3": {
+   "id": "F3",
+   "row": "FermatLittle",
+   "tier": "core",
+   "column": "rings",
+   "idea_planned": "flt.binomial",
+   "mathlib_route": false,
+   "external": false,
+   "attempted": false,
+   "accepted": false,
+   "verdict": "не начата",
+   "file": null,
+   "rounds": 0,
+   "detected": [],
+   "closure_size": null,
+   "seconds": null
+  },
+  "F4": {
+   "id": "F4",
+   "row": "FermatLittle",
+   "tier": "core",
+   "column": "groups",
+   "idea_planned": "flt.necklace",
+   "mathlib_route": false,
+   "external": false,
+   "attempted": false,
+   "accepted": false,
+   "verdict": "не начата",
+   "file": null,
+   "rounds": 0,
+   "detected": [],
+   "closure_size": null,
+   "seconds": null
+  },
+  "F5": {
+   "id": "F5",
+   "row": "FermatLittle",
+   "tier": "reserve",
+   "column": "nt",
+   "idea_planned": "flt.rearrangement",
+   "mathlib_route": false,
+   "external": false,
+   "attempted": false,
+   "accepted": false,
+   "verdict": "не начата",
+   "file": null,
+   "rounds": 0,
+   "detected": [],
+   "closure_size": null,
+   "seconds": null
+  },
+  "W1": {
+   "id": "W1",
+   "row": "Wilson",
+   "tier": "core",
+   "column": "nt",
+   "idea_planned": "wil.pairing",
+   "mathlib_route": true,
+   "external": false,
+   "attempted": true,
+   "accepted": false,
+   "verdict": "forbidden",
+   "file": "dry/W1_stub.lean",
+   "rounds": 1,
+   "detected": [
+    "nt"
+   ],
+   "closure_size": 7072,
+   "seconds": 3.7
+  },
+  "W2": {
+   "id": "W2",
+   "row": "Wilson",
+   "tier": "core",
+   "column": "groups",
+   "idea_planned": "wil.generator",
+   "mathlib_route": false,
+   "external": false,
+   "attempted": false,
+   "accepted": false,
+   "verdict": "не начата",
+   "file": null,
+   "rounds": 0,
+   "detected": [],
+   "closure_size": null,
+   "seconds": null
+  },
+  "W3": {
+   "id": "W3",
+   "row": "Wilson",
+   "tier": "core",
+   "column": "fields",
+   "idea_planned": "wil.poly_roots",
+   "mathlib_route": false,
+   "external": false,
+   "attempted": false,
+   "accepted": false,
+   "verdict": "не начата",
+   "file": null,
+   "rounds": 0,
+   "detected": [],
+   "closure_size": null,
+   "seconds": null
+  },
+  "T1": {
+   "id": "T1",
+   "row": "TwoSquares",
+   "tier": "core",
+   "column": "rings",
+   "idea_planned": "two.gaussian",
+   "mathlib_route": true,
+   "external": false,
+   "attempted": true,
+   "accepted": false,
+   "verdict": "forbidden",
+   "file": "dry/T1_stub.lean",
+   "rounds": 1,
+   "detected": [
+    "nt"
+   ],
+   "closure_size": 18354,
+   "seconds": 4.1
+  },
+  "T2": {
+   "id": "T2",
+   "row": "TwoSquares",
+   "tier": "core",
+   "column": "comb",
+   "idea_planned": "two.thue",
+   "mathlib_route": false,
+   "external": false,
+   "attempted": false,
+   "accepted": false,
+   "verdict": "не начата",
+   "file": null,
+   "rounds": 0,
+   "detected": [],
+   "closure_size": null,
+   "seconds": null
+  },
+  "T3": {
+   "id": "T3",
+   "row": "TwoSquares",
+   "tier": "core",
+   "column": "comb",
+   "idea_planned": "two.zagier",
+   "mathlib_route": false,
+   "external": true,
+   "attempted": false,
+   "accepted": false,
+   "verdict": "не начата",
+   "file": null,
+   "rounds": 0,
+   "detected": [],
+   "closure_size": null,
+   "seconds": null
+  },
+  "T4": {
+   "id": "T4",
+   "row": "TwoSquares",
+   "tier": "reserve",
+   "column": "measure",
+   "idea_planned": "two.minkowski",
+   "mathlib_route": false,
+   "external": false,
+   "attempted": false,
+   "accepted": false,
+   "verdict": "не начата",
+   "file": null,
+   "rounds": 0,
+   "detected": [],
+   "closure_size": null,
+   "seconds": null
+  },
+  "C1": {
+   "id": "C1",
+   "row": "CRT",
+   "tier": "core",
+   "column": "nt",
+   "idea_planned": "crt.bezout",
+   "mathlib_route": true,
+   "external": false,
+   "attempted": true,
+   "accepted": false,
+   "verdict": "forbidden",
+   "file": "dry/C1_stub.lean",
+   "rounds": 1,
+   "detected": [],
+   "closure_size": 1889,
+   "seconds": 3.5
+  },
+  "C2": {
+   "id": "C2",
+   "row": "CRT",
+   "tier": "core",
+   "column": "nt",
+   "idea_planned": "crt.euler_formula",
+   "mathlib_route": false,
+   "external": false,
+   "attempted": false,
+   "accepted": false,
+   "verdict": "не начата",
+   "file": null,
+   "rounds": 0,
+   "detected": [],
+   "closure_size": null,
+   "seconds": null
+  },
+  "C3": {
+   "id": "C3",
+   "row": "CRT",
+   "tier": "core",
+   "column": "comb",
+   "idea_planned": "crt.counting",
+   "mathlib_route": false,
+   "external": false,
+   "attempted": false,
+   "accepted": false,
+   "verdict": "не начата",
+   "file": null,
+   "rounds": 0,
+   "detected": [],
+   "closure_size": null,
+   "seconds": null
+  },
+  "C4": {
+   "id": "C4",
+   "row": "CRT",
+   "tier": "core",
+   "column": "rings",
+   "idea_planned": "crt.bezout",
+   "mathlib_route": false,
+   "external": false,
+   "attempted": false,
+   "accepted": false,
+   "verdict": "не начата",
+   "file": null,
+   "rounds": 0,
+   "detected": [],
+   "closure_size": null,
+   "seconds": null
+  },
+  "C5": {
+   "id": "C5",
+   "row": "CRT",
+   "tier": "reserve",
+   "column": "groups",
+   "idea_planned": "crt.cyclic_order",
+   "mathlib_route": false,
+   "external": false,
+   "attempted": false,
+   "accepted": false,
+   "verdict": "не начата",
+   "file": null,
+   "rounds": 0,
+   "detected": [],
+   "closure_size": null,
+   "seconds": null
+  },
+  "A1": {
+   "id": "A1",
+   "row": "FTA",
+   "tier": "core",
+   "column": "complex",
+   "idea_planned": "fta.liouville",
+   "mathlib_route": true,
+   "external": false,
+   "attempted": true,
+   "accepted": false,
+   "verdict": "forbidden",
+   "file": "dry/A1_stub.lean",
+   "rounds": 1,
+   "detected": [
+    "complex"
+   ],
+   "closure_size": 47415,
+   "seconds": 5.8
+  },
+  "A2": {
+   "id": "A2",
+   "row": "FTA",
+   "tier": "core",
+   "column": "complex",
+   "idea_planned": "fta.max_modulus",
+   "mathlib_route": false,
+   "external": false,
+   "attempted": false,
+   "accepted": false,
+   "verdict": "не начата",
+   "file": null,
+   "rounds": 0,
+   "detected": [],
+   "closure_size": null,
+   "seconds": null
+  },
+  "A3": {
+   "id": "A3",
+   "row": "FTA",
+   "tier": "core",
+   "column": "topology",
+   "idea_planned": "fta.open_closed",
+   "mathlib_route": false,
+   "external": false,
+   "attempted": false,
+   "accepted": false,
+   "verdict": "не начата",
+   "file": null,
+   "rounds": 0,
+   "detected": [],
+   "closure_size": null,
+   "seconds": null
+  },
+  "A4": {
+   "id": "A4",
+   "row": "FTA",
+   "tier": "reserve",
+   "column": "analysis",
+   "idea_planned": "fta.min_modulus_elem",
+   "mathlib_route": false,
+   "external": false,
+   "attempted": false,
+   "accepted": false,
+   "verdict": "не начата",
+   "file": null,
+   "rounds": 0,
+   "detected": [],
+   "closure_size": null,
+   "seconds": null
+  },
+  "V1": {
+   "id": "V1",
+   "row": "Vandermonde",
+   "tier": "core",
+   "column": "rings",
+   "idea_planned": "van.poly_coeff",
+   "mathlib_route": true,
+   "external": false,
+   "attempted": true,
+   "accepted": false,
+   "verdict": "forbidden",
+   "file": "dry/V1_stub.lean",
+   "rounds": 1,
+   "detected": [
+    "comb"
+   ],
+   "closure_size": 5971,
+   "seconds": 3.6
+  },
+  "V2": {
+   "id": "V2",
+   "row": "Vandermonde",
+   "tier": "core",
+   "column": "comb",
+   "idea_planned": "van.pascal_induction",
+   "mathlib_route": false,
+   "external": false,
+   "attempted": false,
+   "accepted": false,
+   "verdict": "не начата",
+   "file": null,
+   "rounds": 0,
+   "detected": [],
+   "closure_size": null,
+   "seconds": null
+  },
+  "V3": {
+   "id": "V3",
+   "row": "Vandermonde",
+   "tier": "core",
+   "column": "comb",
+   "idea_planned": "van.double_count",
+   "mathlib_route": false,
+   "external": false,
+   "attempted": false,
+   "accepted": false,
+   "verdict": "не начата",
+   "file": null,
+   "rounds": 0,
+   "detected": [],
+   "closure_size": null,
+   "seconds": null
+  },
+  "V4": {
+   "id": "V4",
+   "row": "Vandermonde",
+   "tier": "reserve",
+   "column": "analysis",
+   "idea_planned": "van.poly_coeff",
+   "mathlib_route": false,
+   "external": false,
+   "attempted": false,
+   "accepted": false,
+   "verdict": "не начата",
+   "file": null,
+   "rounds": 0,
+   "detected": [],
+   "closure_size": null,
+   "seconds": null
+  }
+ },
+ "M1_coverage_core": {
+  "k": 0,
+  "n": 24,
+  "p": 0.0,
+  "ci95": [
+   0.0,
+   0.1425
+  ]
+ },
+ "M1_coverage_reserve": {
+  "k": 0,
+  "n": 0,
+  "p": null,
+  "ci95": null
+ },
+ "M2_columns_per_row": {
+  "Sqrt2": {
+   "accepted_core": 0,
+   "planned_core": 4,
+   "columns_core": [],
+   "columns_all": []
+  },
+  "FermatLittle": {
+   "accepted_core": 0,
+   "planned_core": 4,
+   "columns_core": [],
+   "columns_all": []
+  },
+  "Wilson": {
+   "accepted_core": 0,
+   "planned_core": 3,
+   "columns_core": [],
+   "columns_all": []
+  },
+  "TwoSquares": {
+   "accepted_core": 0,
+   "planned_core": 3,
+   "columns_core": [],
+   "columns_all": []
+  },
+  "CRT": {
+   "accepted_core": 0,
+   "planned_core": 4,
+   "columns_core": [],
+   "columns_all": []
+  },
+  "FTA": {
+   "accepted_core": 0,
+   "planned_core": 3,
+   "columns_core": [],
+   "columns_all": []
+  },
+  "Vandermonde": {
+   "accepted_core": 0,
+   "planned_core": 3,
+   "columns_core": [],
+   "columns_all": []
+  }
+ },
+ "M2_rows_ge2_core": 0,
+ "M2_rows_ge3_core": 0,
+ "M3_cost": {
+  "rounds_median_accepted": null,
+  "rounds_all": {
+   "S1": 1,
+   "F1": 1,
+   "W1": 1,
+   "T1": 1,
+   "C1": 1,
+   "A1": 1,
+   "V1": 1
+  },
+  "closure_median_accepted": null,
+  "build_jobs": 1
+ },
+ "D_domain_pairs": {},
+ "D_declared_in_detected": {
+  "k": 0,
+  "n": 0,
+  "p": null,
+  "ci95": null
+ },
+ "K1_decorative": {
+  "k": 0,
+  "n": 0,
+  "p": null,
+  "ci95": null
+ },
+ "K1_untestable_cells": 0,
+ "K1_flagged": [],
+ "L_agree_idea": {
+  "k": 0,
+  "n": 0,
+  "p": null,
+  "ci95": null
+ },
+ "L_kappa_idea": {
+  "kappa": null,
+  "n": 0
+ },
+ "L_agree_main_domain": {
+  "k": 0,
+  "n": 0,
+  "p": null,
+  "ci95": null
+ },
+ "L_kappa_main_domain": {
+  "kappa": null,
+  "n": 0
+ },
+ "L_L1_idea_eq_planned": {
+  "k": 0,
+  "n": 0,
+  "p": null,
+  "ci95": null
+ },
+ "L_L1_main_eq_column": {
+  "k": 0,
+  "n": 0,
+  "p": null,
+  "ci95": null
+ },
+ "L_L1_column_substantive": {
+  "k": 0,
+  "n": 0,
+  "p": null,
+  "ci95": null
+ },
+ "L_L1_thin_wrapper": [],
+ "L_L2_idea_eq_planned": {
+  "k": 0,
+  "n": 0,
+  "p": null,
+  "ci95": null
+ },
+ "L_L2_main_eq_column": {
+  "k": 0,
+  "n": 0,
+  "p": null,
+  "ci95": null
+ },
+ "L_L2_column_substantive": {
+  "k": 0,
+  "n": 0,
+  "p": null,
+  "ci95": null
+ },
+ "L_L2_thin_wrapper": [],
+ "L_consensus_idea": {},
+ "L_pairs_same_idea": {
+  "rows": [],
+  "correct": {
+   "k": 0,
+   "n": 0,
+   "p": null,
+   "ci95": null
+  }
+ },
+ "L_pairs_different_idea_same_column": {
+  "rows": [],
+  "correct": {
+   "k": 0,
+   "n": 0,
+   "p": null,
+   "ci95": null
+  }
+ },
+ "L_controls": {
+  "rows": [
+   {
+    "file": "probe/C2_euclid.lean",
+    "labeler": "L1",
+    "ok": true
+   },
+   {
+    "file": "probe/C2_euclid.lean",
+    "labeler": "L2",
+    "ok": true
+   },
+   {
+    "file": "cells/InfPrimes/groups_mersenne.lean",
+    "labeler": "L1",
+    "ok": true
+   },
+   {
+    "file": "cells/InfPrimes/groups_mersenne.lean",
+    "labeler": "L2",
+    "ok": true
+   },
+   {
+    "file": "cells/InfPrimes/nt_fermat_numbers.lean",
+    "labeler": "L1",
+    "ok": true
+   },
+   {
+    "file": "cells/InfPrimes/nt_fermat_numbers.lean",
+    "labeler": "L2",
+    "ok": true
+   },
+   {
+    "file": "external/formalbook_FB1.lean",
+    "labeler": "L1",
+    "ok": true
+   },
+   {
+    "file": "external/formalbook_FB1.lean",
+    "labeler": "L2",
+    "ok": true
+   },
+   {
+    "file": "external/formalbook_FB3.lean",
+    "labeler": "L1",
+    "ok": true
+   },
+   {
+    "file": "external/formalbook_FB3.lean",
+    "labeler": "L2",
+    "ok": true
+   },
+   {
+    "file": "external/formalbook_FB5.lean",
+    "labeler": "L1",
+    "ok": true
+   },
+   {
+    "file": "external/formalbook_FB5.lean",
+    "labeler": "L2",
+    "ok": true
+   }
+  ],
+  "correct": {
+   "k": 12,
+   "n": 12,
+   "p": 1.0,
+   "ci95": [
+    0.7354,
+    1.0
+   ]
+  }
+ },
+ "L_disguise_pairs": [],
+ "L_distinct_ideas_per_row": {
+  "Sqrt2": 0,
+  "FermatLittle": 0,
+  "Wilson": 0,
+  "TwoSquares": 0,
+  "CRT": 0,
+  "FTA": 0,
+  "Vandermonde": 0
+ },
+ "S_rows": [],
+ "S_K1": {
+  "k": 0,
+  "n": 0,
+  "p": null,
+  "ci95": null
+ },
+ "S_labels": {
+  "k": 0,
+  "n": 0,
+  "p": null,
+  "ci95": null
+ },
+ "S_labels_L1_only": {
+  "k": 0,
+  "n": 0,
+  "p": null,
+  "ci95": null
+ },
+ "S_combined": {
+  "k": 0,
+  "n": 0,
+  "p": null,
+  "ci95": null
+ },
+ "G2_K1_control_flagged": true,
+ "G3_label_controls_both_correct": {
+  "k": 6,
+  "n": 6,
+  "pass": true
+ }
+}

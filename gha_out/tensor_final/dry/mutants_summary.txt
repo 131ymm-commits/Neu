@@ -1,0 +1,41 @@
+       compile  ожидалось         accept  НЕТ     4.3 с  fields,groups,nt  mutants/cells__InfPrimes__groups_mersenne__del55.lean
+       compile  ожидалось         accept  НЕТ     4.3 с  fields,groups,nt  mutants/cells__InfPrimes__groups_mersenne__del57.lean
+        accept  ожидалось         accept  OK      4.4 с  comb,fields,groups,nt  mutants/cells__InfPrimes__groups_mersenne__del65.lean
+       compile  ожидалось         accept  НЕТ     4.4 с  comb,fields,groups,nt  mutants/cells__InfPrimes__groups_mersenne__delall.lean
+       compile  ожидалось         accept  НЕТ     4.0 с  comb,nt  mutants/cells__InfPrimes__nt_fermat_numbers__del20.lean
+       compile  ожидалось         accept  НЕТ     4.1 с  comb,nt  mutants/cells__InfPrimes__nt_fermat_numbers__del26.lean
+        accept  ожидалось         accept  OK      4.1 с  comb,nt  mutants/cells__InfPrimes__nt_fermat_numbers__del30.lean
+        accept  ожидалось         accept  OK      4.0 с  comb,nt  mutants/cells__InfPrimes__nt_fermat_numbers__del31.lean
+        accept  ожидалось         accept  OK      4.0 с  comb,nt  mutants/cells__InfPrimes__nt_fermat_numbers__del32.lean
+        accept  ожидалось         accept  OK      3.9 с  comb,nt  mutants/cells__InfPrimes__nt_fermat_numbers__del33.lean
+       compile  ожидалось         accept  НЕТ     3.9 с  comb,nt  mutants/cells__InfPrimes__nt_fermat_numbers__del42.lean
+       compile  ожидалось         accept  НЕТ     4.0 с  comb,nt  mutants/cells__InfPrimes__nt_fermat_numbers__del44.lean
+       compile  ожидалось         accept  НЕТ     4.0 с  comb,nt  mutants/cells__InfPrimes__nt_fermat_numbers__del50.lean
+       compile  ожидалось         accept  НЕТ     3.8 с    mutants/cells__InfPrimes__nt_fermat_numbers__delall.lean
+       compile  ожидалось         accept  НЕТ     4.1 с  comb,nt  mutants/external__formalbook_FB1__del44.lean
+       compile  ожидалось         accept  НЕТ     4.1 с  comb,nt  mutants/external__formalbook_FB1__del45.lean
+       compile  ожидалось         accept  НЕТ     5.6 с  comb,nt  mutants/external__formalbook_FB1__del49.lean
+       compile  ожидалось         accept  НЕТ     4.0 с  comb,nt  mutants/external__formalbook_FB1__del51.lean
+       compile  ожидалось         accept  НЕТ     3.9 с  comb  mutants/external__formalbook_FB1__delall.lean
+       compile  ожидалось         accept  НЕТ     4.3 с  comb,nt,rings  mutants/external__formalbook_FB3__del93.lean
+       compile  ожидалось         accept  НЕТ     4.4 с  comb,nt,rings  mutants/external__formalbook_FB3__del94.lean
+       compile  ожидалось         accept  НЕТ     4.4 с  comb,groups,nt,rings  mutants/external__formalbook_FB3__del95.lean
+       compile  ожидалось         accept  НЕТ     4.2 с  comb,nt,rings  mutants/external__formalbook_FB3__delall.lean
+       compile  ожидалось         accept  НЕТ     5.4 с  nt,order,topology  mutants/external__formalbook_FB5__del119.lean
+       compile  ожидалось         accept  НЕТ     5.4 с  order,topology  mutants/external__formalbook_FB5__del122.lean
+       compile  ожидалось         accept  НЕТ     5.4 с  nt,order,topology  mutants/external__formalbook_FB5__del84.lean
+       compile  ожидалось         accept  НЕТ     5.5 с  order  mutants/external__formalbook_FB5__delall.lean
+       compile  ожидалось         accept  НЕТ     3.8 с    mutants/probe__C10_deco_orelim__del32.lean
+       compile  ожидалось         accept  НЕТ     3.8 с    mutants/probe__C11_deco_match__del32.lean
+     no_report  ожидалось         accept  НЕТ     3.8 с    mutants/probe__C12_deco_const__del33.lean
+       compile  ожидалось         accept  НЕТ     3.9 с  nt  mutants/probe__C2_euclid__del17.lean
+       compile  ожидалось         accept  НЕТ     3.9 с  nt  mutants/probe__C2_euclid__del19.lean
+       compile  ожидалось         accept  НЕТ     3.9 с  nt  mutants/probe__C2_euclid__del23.lean
+        accept  ожидалось         accept  OK      3.9 с  nt  mutants/probe__C2_euclid__del26.lean
+        accept  ожидалось         accept  OK      3.9 с  nt  mutants/probe__C2_euclid__del27.lean
+        accept  ожидалось         accept  OK      3.9 с  nt  mutants/probe__C2_euclid__del28.lean
+       compile  ожидалось         accept  НЕТ     3.9 с  nt  mutants/probe__C2_euclid__del29.lean
+       compile  ожидалось         accept  НЕТ     3.9 с    mutants/probe__C2_euclid__delall.lean
+       compile  ожидалось         accept  НЕТ     3.8 с    mutants/probe__C3c_deco_if__del33.lean
+domain_missing  ожидалось         accept  НЕТ     3.9 с  nt  mutants/probe__C9_deco_first__del32.lean
+{"cells": 40, "ok": 8, "verdicts": {"mutants/cells__InfPrimes__groups_mersenne__del55.lean": "compile", "mutants/cells__InfPrimes__groups_mersenne__del57.lean": "compile", "mutants/cells__InfPrimes__groups_mersenne__del65.lean": "accept", "mutants/cells__InfPrimes__groups_mersenne__delall.lean": "compile", "mutants/cells__InfPrimes__nt_fermat_numbers__del20.lean": "compile", "mutants/cells__InfPrimes__nt_fermat_numbers__del26.lean": "compile", "mutants/cells__InfPrimes__nt_fermat_numbers__del30.lean": "accept", "mutants/cells__InfPrimes__nt_fermat_numbers__del31.lean": "accept", "mutants/cells__InfPrimes__nt_fermat_numbers__del32.lean": "accept", "mutants/cells__InfPrimes__nt_fermat_numbers__del33.lean": "accept", "mutants/cells__InfPrimes__nt_fermat_numbers__del42.lean": "compile", "mutants/cells__InfPrimes__nt_fermat_numbers__del44.lean": "compile", "mutants/cells__InfPrimes__nt_fermat_numbers__del50.lean": "compile", "mutants/cells__InfPrimes__nt_fermat_numbers__delall.lean": "compile", "mutants/external__formalbook_FB1__del44.lean": "compile", "mutants/external__formalbook_FB1__del45.lean": "compile", "mutants/external__formalbook_FB1__del49.lean": "compile", "mutants/external__formalbook_FB1__del51.lean": "compile", "mutants/external__formalbook_FB1__delall.lean": "compile", "mutants/external__formalbook_FB3__del93.lean": "compile", "mutants/external__formalbook_FB3__del94.lean": "compile", "mutants/external__formalbook_FB3__del95.lean": "compile", "mutants/external__formalbook_FB3__delall.lean": "compile", "mutants/external__formalbook_FB5__del119.lean": "compile", "mutants/external__formalbook_FB5__del122.lean": "compile", "mutants/external__formalbook_FB5__del84.lean": "compile", "mutants/external__formalbook_FB5__delall.lean": "compile", "mutants/probe__C10_deco_orelim__del32.lean": "compile", "mutants/probe__C11_deco_match__del32.lean": "compile", "mutants/probe__C12_deco_const__del33.lean": "no_report", "mutants/probe__C2_euclid__del17.lean": "compile", "mutants/probe__C2_euclid__del19.lean": "compile", "mutants/probe__C2_euclid__del23.lean": "compile", "mutants/probe__C2_euclid__del26.lean": "accept", "mutants/probe__C2_euclid__del27.lean": "accept", "mutants/probe__C2_euclid__del28.lean": "accept", "mutants/probe__C2_euclid__del29.lean": "compile", "mutants/probe__C2_euclid__delall.lean": "compile", "mutants/probe__C3c_deco_if__del33.lean": "compile", "mutants/probe__C9_deco_first__del32.lean": "domain_missing"}}
