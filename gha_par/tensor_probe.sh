@@ -1,0 +1,69 @@
+#!/bin/bash
+# ТЕНЗОР-01, проба приёмки (пилот до PREREG; слова автора 10.12.2026 — experiments/2026-12-10_TENSOR-01/README.md).
+# Ставит elan и Lean, берёт mathlib последнего тега vX.Y.Z (тег, toolchain и lake-manifest пишутся в вывод),
+# собирает приёмщик клеток (четыре варианта ModuleOf — по очереди до первого собравшегося),
+# прогоняет api_check.lean и все клетки: probe/*.lean (контроли с известным вердиктом) и cells/*/*.lean.
+# Процессор раннера, без ключей. Ожидаемые вердикты — experiments/2026-12-10_TENSOR-01/PROBE.md (закоммичен до прогона).
+# Попытка 1.
+set -u
+OUT="$(realpath "$1")"
+ROOT="$(pwd)"
+EXP="$ROOT/experiments/2026-12-10_TENSOR-01"
+W=/tmp/tensor_lean
+T0=$(date +%s)
+mkdir -p "$OUT"
+{ echo "start_utc=$(date -u +%FT%TZ)"; echo "nproc=$(nproc)"; free -g | head -2; df -h / | tail -1; } > "$OUT/machine.txt" 2>&1
+
+stage() { echo "== $1 ($(( $(date +%s) - T0 )) с)"; }
+
+stage "elan"
+curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+bash /tmp/elan-init.sh -y --default-toolchain none > "$OUT/elan.log" 2>&1 || { echo "elan не встал"; tail -n 50 "$OUT/elan.log"; exit 1; }
+export PATH="$HOME/.elan/bin:$PATH"
+
+stage "тег mathlib"
+TAG=$(git ls-remote --tags --refs https://github.com/leanprover-community/mathlib4.git | awk '{print $2}' | sed 's#refs/tags/##' | grep -E '^v4\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+[ -n "$TAG" ] || { echo "тег mathlib не найден"; exit 1; }
+rm -rf "$W"; cp -r "$EXP/lean" "$W"
+sed -i "s/__MATHLIB_TAG__/$TAG/" "$W/lakefile.toml"
+curl -sSfL "https://raw.githubusercontent.com/leanprover-community/mathlib4/$TAG/lean-toolchain" -o "$W/lean-toolchain" || { echo "нет lean-toolchain для $TAG"; exit 1; }
+{ echo "mathlib_tag=$TAG"; echo "lean_toolchain=$(cat "$W/lean-toolchain")"; } | tee "$OUT/versions.txt"
+cd "$W"
+
+stage "lake update"
+lake update > /tmp/lake_update.log 2>&1; rc=$?
+tail -n 120 /tmp/lake_update.log > "$OUT/lake_update.log"
+echo "lake update rc=$rc"
+[ "$rc" = 0 ] || { tail -n 40 /tmp/lake_update.log; exit 1; }
+
+stage "кеш mathlib"
+lake exe cache get > /tmp/cache.log 2>&1; rc=$?
+tail -n 60 /tmp/cache.log > "$OUT/cache_get.log"
+echo "cache get rc=$rc"
+[ "$rc" = 0 ] || { tail -n 40 /tmp/cache.log; exit 1; }
+cp lake-manifest.json lean-toolchain lakefile.toml "$OUT/"
+lean --version | tee -a "$OUT/versions.txt"
+
+stage "сборка приёмщика"
+VARIANT=none
+for v in A B C D; do
+  cp "variants/ModuleOf_$v.lean" Tensor/ModuleOf.lean
+  lake build Tensor > "$OUT/build_$v.log" 2>&1; rc=$?
+  echo "вариант ModuleOf $v: rc=$rc"
+  if [ "$rc" = 0 ]; then VARIANT=$v; break; fi
+  grep -E "error" "$OUT/build_$v.log" | head -n 20
+done
+echo "module_variant=$VARIANT" | tee -a "$OUT/versions.txt"
+[ "$VARIANT" != none ] || { echo "приёмщик не собрался ни в одном варианте"; tail -n 60 "$OUT/build_D.log"; exit 1; }
+
+stage "api_check"
+timeout 900 lake env lean api_check.lean > "$OUT/api_check.txt" 2>&1
+echo "api_check rc=$? ошибок: $(grep -c ': error' "$OUT/api_check.txt")"
+
+stage "клетки"
+python3 "$EXP/run_cells.py" --proj "$W" --rows "$W/rows.json" --out "$OUT/results.json" probe/*.lean cells/*/*.lean | tee "$OUT/summary.txt"
+
+stage "конец"
+df -h / | tail -1 >> "$OUT/machine.txt"
+echo "{\"total_s\": $(( $(date +%s) - T0 )), \"mathlib_tag\": \"$TAG\", \"module_variant\": \"$VARIANT\"}" > "$OUT/timing.json"
+cat "$OUT/timing.json"

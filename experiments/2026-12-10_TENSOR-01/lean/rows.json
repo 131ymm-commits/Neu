@@ -1,0 +1,8 @@
+{
+  "InfPrimes": {
+    "def": "Tensor.Rows.InfPrimes",
+    "home": "nt",
+    "statement": "∀ n : ℕ, ∃ p, n ≤ p ∧ Nat.Prime p",
+    "forbidden": ["Nat.exists_infinite_primes", "Nat.not_bddAbove_setOf_prime", "Nat.infinite_setOf_prime"]
+  }
+}
