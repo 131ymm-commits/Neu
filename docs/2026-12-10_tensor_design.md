@@ -47,6 +47,14 @@
 
 Блок — около 8 строк × до 15 столбцов; заполнимых клеток ожидаю 4–6 на строку [прогноз].
 
+Сверено по исходнику mathlib v4.36.0 (коммит fc4f59e5, тот же, что на раннере пробы), 10.12.2026: сами теоремы всех
+восьми строк в mathlib есть — `Nat.exists_infinite_primes` (`Data/Nat/Prime/Infinite`), `irrational_sqrt_two`
+(`NumberTheory/Real/Irrational`), `ZMod.pow_card_sub_one_eq_one` (`FieldTheory/Finite/Basic`), `ZMod.wilsons_lemma`
+(`NumberTheory/Wilson`), `Nat.Prime.sq_add_sq` (`NumberTheory/SumTwoSquares`, через гауссовы целые), `Nat.chineseRemainder`
+(`Data/Nat/ChineseRemainder`), `Complex.isAlgClosed` (`Analysis/Complex/Polynomial/Basic`, через Лиувилля),
+`Nat.add_choose_eq` (`Data/Nat/Choose/Vandermonde`). Инволюция Загира — в `Archive/ZagierTwoSquares.lean` (не в пакете
+Mathlib). Маршруты по областям по-прежнему [по памяти]; списки запрещённого — до PREREG, по исходнику.
+
 ## 3. Столбцы (области)
 
 Области: теория чисел, группы, кольца, поля, линейная алгебра, топология, анализ, комплексный анализ, мера и
