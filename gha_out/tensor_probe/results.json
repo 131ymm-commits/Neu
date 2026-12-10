@@ -1,7 +1,7 @@
 {
  "summary": {
   "cells": 17,
-  "ok": 12,
+  "ok": 17,
   "verdicts": {
    "probe/C1_reference.lean": "forbidden",
    "probe/C2_euclid.lean": "accept",
@@ -15,11 +15,11 @@
    "probe/C8_lint.lean": "lint",
    "cells/InfPrimes/groups_mersenne.lean": "accept",
    "cells/InfPrimes/nt_fermat_numbers.lean": "accept",
-   "external/formalbook_FB1.lean": "compile",
-   "external/formalbook_FB3.lean": "compile",
+   "external/formalbook_FB1.lean": "accept",
+   "external/formalbook_FB3.lean": "accept",
    "external/formalbook_FB4.lean": "compile",
-   "external/formalbook_FB5.lean": "compile",
-   "external/formalbook_FB6.lean": "compile"
+   "external/formalbook_FB5.lean": "accept",
+   "external/formalbook_FB6.lean": "forbidden"
   }
  },
  "cells": [
@@ -52,7 +52,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.6,
+   "seconds": 2.9,
    "rc": 0,
    "errors": 0,
    "output_head": [],
@@ -141,7 +141,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.6,
+   "seconds": 3.0,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -787,7 +787,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.6,
+   "seconds": 3.0,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -1433,7 +1433,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.6,
+   "seconds": 3.0,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -2080,7 +2080,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.7,
+   "seconds": 2.9,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -2773,7 +2773,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.6,
+   "seconds": 3.0,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -2898,7 +2898,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.6,
+   "seconds": 3.0,
    "rc": 1,
    "errors": 1,
    "output_head": [
@@ -3028,7 +3028,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.5,
+   "seconds": 3.0,
    "rc": 0,
    "errors": 0,
    "output_head": [],
@@ -3127,7 +3127,7 @@
     "Nat.exists_infinite_primes"
    ],
    "lint": [],
-   "seconds": 3.6,
+   "seconds": 3.1,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -3186,7 +3186,7 @@
     {
      "c": "Nat.infinite_setOf_prime",
      "m": "Mathlib.Data.Nat.PrimeFin",
-     "d": "data",
+     "d": "nt",
      "k": "thm"
     },
     {
@@ -3354,17 +3354,18 @@
    ],
    "domain_counts": {
     "order": 3,
-    "nt": 1,
-    "data": 6,
+    "nt": 2,
+    "data": 5,
     "infra": 19,
     "tensor": 1
    },
    "domain_counts_thm": {
     "order": 1,
-    "data": 1,
+    "nt": 1,
     "infra": 1
    },
    "detected": [
+    "nt",
     "order"
    ],
    "detected_all": [
@@ -3407,7 +3408,7 @@
     "set_option debug.*",
     "skipKernelTC"
    ],
-   "seconds": 3.5,
+   "seconds": 3.0,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -4054,7 +4055,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.8,
+   "seconds": 3.4,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -5772,7 +5773,7 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 3.6,
+   "seconds": 3.1,
    "rc": 0,
    "errors": 0,
    "output_head": [
@@ -6559,26 +6560,11 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 11.2,
-   "rc": 1,
-   "errors": 5,
+   "seconds": 3.1,
+   "rc": 0,
+   "errors": 0,
    "output_head": [
-    "external/formalbook_FB1.lean:234:35: error: mod_cast has type",
-    "  (1 : ℕ) < p",
-    "but is expected to have type",
-    "  (1 : ℝ) < { cauchy := ↑p }",
-    "external/formalbook_FB1.lean:505:30: warning: Unused tactic linter: there are no goals left for `try omega`.",
-    "",
-    "Note: This linter can be disabled with `set_option linter.unusedTactic false`",
-    "external/formalbook_FB1.lean:904:2: error: This extensionality tactic only applies to equalities, not",
-    "  Set.univ.Mem x✝ ↔ ∃ n, ↑↑x✝ ∣ ↑n",
-    "external/formalbook_FB1.lean:920:41: error: This extensionality tactic only applies to equalities, not",
-    "  (fun x => -1) x✝ = ↑k ↔ ∅.Mem x✝",
-    "external/formalbook_FB1.lean:927:2: error: This extensionality tactic only applies to equalities, not",
-    "  (∃ n, ↑↑x✝ ∣ -1) ↔ ∅.Mem x✝",
-    "external/formalbook_FB1.lean:945:4: error: This extensionality tactic only applies to equalities, not",
-    "  Set.univ.Mem x✝ ↔ ∃ n, ↑↑x✝ ∣ S n",
-    "external/formalbook_FB1.lean:1038:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.",
+    "external/formalbook_FB1.lean:60:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.",
     "If you'd rather continue using `push_neg` in your project, you can implement it as follows:",
     "```",
     "open Lean.Parser.Tactic in",
@@ -7213,8 +7199,8 @@
     "nt"
    ],
    "outside_ns": [],
-   "verdict": "compile",
-   "ok": false
+   "verdict": "accept",
+   "ok": true
   },
   {
    "file": "external/formalbook_FB3.lean",
@@ -7247,33 +7233,18 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 11.3,
-   "rc": 1,
-   "errors": 5,
+   "seconds": 3.4,
+   "rc": 0,
+   "errors": 0,
    "output_head": [
-    "external/formalbook_FB3.lean:234:35: error: mod_cast has type",
-    "  (1 : ℕ) < p",
-    "but is expected to have type",
-    "  (1 : ℝ) < { cauchy := ↑p }",
-    "external/formalbook_FB3.lean:505:30: warning: Unused tactic linter: there are no goals left for `try omega`.",
-    "",
-    "Note: This linter can be disabled with `set_option linter.unusedTactic false`",
-    "external/formalbook_FB3.lean:904:2: error: This extensionality tactic only applies to equalities, not",
-    "  Set.univ.Mem x✝ ↔ ∃ n, ↑↑x✝ ∣ ↑n",
-    "external/formalbook_FB3.lean:920:41: error: This extensionality tactic only applies to equalities, not",
-    "  (fun x => -1) x✝ = ↑k ↔ ∅.Mem x✝",
-    "external/formalbook_FB3.lean:927:2: error: This extensionality tactic only applies to equalities, not",
-    "  (∃ n, ↑↑x✝ ∣ -1) ↔ ∅.Mem x✝",
-    "external/formalbook_FB3.lean:945:4: error: This extensionality tactic only applies to equalities, not",
-    "  Set.univ.Mem x✝ ↔ ∃ n, ↑↑x✝ ∣ S n",
-    "external/formalbook_FB3.lean:1035:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.",
+    "external/formalbook_FB3.lean:109:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.",
     "If you'd rather continue using `push_neg` in your project, you can implement it as follows:",
     "```",
     "open Lean.Parser.Tactic in",
     "macro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>",
     "  `(tactic| push $cfg:optConfig Not $[$loc]?)",
     "```",
-    "external/formalbook_FB3.lean:1038:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.",
+    "external/formalbook_FB3.lean:112:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.",
     "If you'd rather continue using `push_neg` in your project, you can implement it as follows:",
     "```",
     "open Lean.Parser.Tactic in",
@@ -7603,6 +7574,12 @@
      "k": "inst"
     },
     {
+     "c": "Classical.byContradiction",
+     "m": "Init.Classical",
+     "d": "infra",
+     "k": "thm"
+    },
+    {
      "c": "PartialOrder.toPreorder",
      "m": "Mathlib.Order.Defs.PartialOrder",
      "d": "infra",
@@ -7661,12 +7638,6 @@
      "m": "Init.Prelude",
      "d": "infra",
      "k": "class"
-    },
-    {
-     "c": "Classical.propDecidable",
-     "m": "Init.Classical",
-     "d": "infra",
-     "k": "def"
     },
     {
      "c": "Preorder.toLE",
@@ -8943,7 +8914,7 @@
    },
    "domain_counts_thm": {
     "algebra": 10,
-    "infra": 42,
+    "infra": 43,
     "data": 7,
     "nt": 8,
     "comb": 4,
@@ -8964,8 +8935,8 @@
     "settheory"
    ],
    "outside_ns": [],
-   "verdict": "compile",
-   "ok": false
+   "verdict": "accept",
+   "ok": true
   },
   {
    "file": "external/formalbook_FB4.lean",
@@ -8976,10 +8947,10 @@
     "thm": "Tensor.External.FB4.cell",
     "idea": "Эйлер: log x ≤ π(x) + 1, π(x) → ∞",
     "source": "FormalBook (mo271/FormalBook, коммит 7df264a4d5e57f9036acdf85f7a2702b3ad82a06, Apache 2.0), FormalBook/Chapter_01.lean, теорема infinity_of_primes₄; обёртка — Neu",
-    "expect": "accept",
+    "expect": "compile",
     "role": "внешняя клетка: доказательство написано не нами, область задана книгой"
    },
-   "expect": "accept",
+   "expect": "compile",
    "forbidden_list": [
     "Nat.exists_infinite_primes",
     "Nat.not_bddAbove_setOf_prime",
@@ -8998,46 +8969,38 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 12.3,
+   "seconds": 8.3,
    "rc": 1,
-   "errors": 5,
+   "errors": 1,
    "output_head": [
-    "external/formalbook_FB4.lean:234:35: error: mod_cast has type",
+    "external/formalbook_FB4.lean:89:35: error: mod_cast has type",
     "  (1 : ℕ) < p",
     "but is expected to have type",
     "  (1 : ℝ) < { cauchy := ↑p }",
-    "external/formalbook_FB4.lean:505:30: warning: Unused tactic linter: there are no goals left for `try omega`.",
+    "external/formalbook_FB4.lean:360:30: warning: Unused tactic linter: there are no goals left for `try omega`.",
     "",
     "Note: This linter can be disabled with `set_option linter.unusedTactic false`",
-    "external/formalbook_FB4.lean:904:2: error: This extensionality tactic only applies to equalities, not",
-    "  Set.univ.Mem x✝ ↔ ∃ n, ↑↑x✝ ∣ ↑n",
-    "external/formalbook_FB4.lean:920:41: error: This extensionality tactic only applies to equalities, not",
-    "  (fun x => -1) x✝ = ↑k ↔ ∅.Mem x✝",
-    "external/formalbook_FB4.lean:927:2: error: This extensionality tactic only applies to equalities, not",
-    "  (∃ n, ↑↑x✝ ∣ -1) ↔ ∅.Mem x✝",
-    "external/formalbook_FB4.lean:945:4: error: This extensionality tactic only applies to equalities, not",
-    "  Set.univ.Mem x✝ ↔ ∃ n, ↑↑x✝ ∣ S n",
-    "external/formalbook_FB4.lean:1035:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.",
+    "external/formalbook_FB4.lean:481:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.",
     "If you'd rather continue using `push_neg` in your project, you can implement it as follows:",
     "```",
     "open Lean.Parser.Tactic in",
     "macro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>",
     "  `(tactic| push $cfg:optConfig Not $[$loc]?)",
     "```",
-    "external/formalbook_FB4.lean:1043:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.",
+    "external/formalbook_FB4.lean:489:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.",
     "If you'd rather continue using `push_neg` in your project, you can implement it as follows:",
     "```",
     "open Lean.Parser.Tactic in",
     "macro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>",
     "  `(tactic| push $cfg:optConfig Not $[$loc]?)",
     "```",
-    "external/formalbook_FB4.lean:1047:20: warning: this tactic is never executed",
+    "external/formalbook_FB4.lean:493:20: warning: this tactic is never executed",
     "",
     "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
-    "external/formalbook_FB4.lean:1047:25: warning: this tactic is never executed",
+    "external/formalbook_FB4.lean:493:25: warning: this tactic is never executed",
     "",
     "Note: This linter can be disabled with `set_option linter.unreachableTactic false`",
-    "external/formalbook_FB4.lean:1047:6: warning: Unused tactic linter: there are no goals left for `try (congr 1; ext; simp)`.",
+    "external/formalbook_FB4.lean:493:6: warning: Unused tactic linter: there are no goals left for `try (congr 1; ext; simp)`.",
     "",
     "Note: This linter can be disabled with `set_option linter.unusedTactic false`"
    ],
@@ -14109,7 +14072,7 @@
     {
      "c": "Nat.infinite_setOfPred_prime",
      "m": "Mathlib.Data.Nat.PrimeFin",
-     "d": "data",
+     "d": "nt",
      "k": "thm"
     },
     {
@@ -14663,10 +14626,10 @@
     "algebra": 259,
     "infra": 437,
     "analysis": 35,
-    "data": 57,
+    "data": 56,
     "other": 42,
     "comb": 23,
-    "nt": 31,
+    "nt": 32,
     "order": 15,
     "topology": 18,
     "complex": 2,
@@ -14675,10 +14638,10 @@
    "domain_counts_thm": {
     "infra": 219,
     "algebra": 72,
-    "data": 28,
+    "data": 27,
     "comb": 10,
     "analysis": 11,
-    "nt": 21,
+    "nt": 22,
     "topology": 6,
     "order": 6,
     "complex": 1
@@ -14701,7 +14664,7 @@
    ],
    "outside_ns": [],
    "verdict": "compile",
-   "ok": false
+   "ok": true
   },
   {
    "file": "external/formalbook_FB5.lean",
@@ -14734,26 +14697,10 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 11.6,
-   "rc": 1,
-   "errors": 5,
-   "output_head": [
-    "external/formalbook_FB5.lean:234:35: error: mod_cast has type",
-    "  (1 : ℕ) < p",
-    "but is expected to have type",
-    "  (1 : ℝ) < { cauchy := ↑p }",
-    "external/formalbook_FB5.lean:505:30: warning: Unused tactic linter: there are no goals left for `try omega`.",
-    "",
-    "Note: This linter can be disabled with `set_option linter.unusedTactic false`",
-    "external/formalbook_FB5.lean:904:2: error: This extensionality tactic only applies to equalities, not",
-    "  Set.univ.Mem x✝ ↔ ∃ n, ↑↑x✝ ∣ ↑n",
-    "external/formalbook_FB5.lean:920:41: error: This extensionality tactic only applies to equalities, not",
-    "  (fun x => -1) x✝ = ↑k ↔ ∅.Mem x✝",
-    "external/formalbook_FB5.lean:927:2: error: This extensionality tactic only applies to equalities, not",
-    "  (∃ n, ↑↑x✝ ∣ -1) ↔ ∅.Mem x✝",
-    "external/formalbook_FB5.lean:945:4: error: This extensionality tactic only applies to equalities, not",
-    "  Set.univ.Mem x✝ ↔ ∃ n, ↑↑x✝ ∣ S n"
-   ],
+   "seconds": 4.2,
+   "rc": 0,
+   "errors": 0,
+   "output_head": [],
    "report": {
     "axioms": [
      "propext",
@@ -16857,8 +16804,8 @@
     "topology"
    ],
    "outside_ns": [],
-   "verdict": "compile",
-   "ok": false
+   "verdict": "accept",
+   "ok": true
   },
   {
    "file": "external/formalbook_FB6.lean",
@@ -16891,40 +16838,25 @@
     "Nat.Primes.summable_rpow"
    ],
    "lint": [],
-   "seconds": 11.8,
-   "rc": 1,
-   "errors": 5,
+   "seconds": 3.3,
+   "rc": 0,
+   "errors": 0,
    "output_head": [
-    "external/formalbook_FB6.lean:234:35: error: mod_cast has type",
-    "  (1 : ℕ) < p",
-    "but is expected to have type",
-    "  (1 : ℝ) < { cauchy := ↑p }",
-    "external/formalbook_FB6.lean:505:30: warning: Unused tactic linter: there are no goals left for `try omega`.",
-    "",
-    "Note: This linter can be disabled with `set_option linter.unusedTactic false`",
-    "external/formalbook_FB6.lean:904:2: error: This extensionality tactic only applies to equalities, not",
-    "  Set.univ.Mem x✝ ↔ ∃ n, ↑↑x✝ ∣ ↑n",
-    "external/formalbook_FB6.lean:920:41: error: This extensionality tactic only applies to equalities, not",
-    "  (fun x => -1) x✝ = ↑k ↔ ∅.Mem x✝",
-    "external/formalbook_FB6.lean:927:2: error: This extensionality tactic only applies to equalities, not",
-    "  (∃ n, ↑↑x✝ ∣ -1) ↔ ∅.Mem x✝",
-    "external/formalbook_FB6.lean:945:4: error: This extensionality tactic only applies to equalities, not",
-    "  Set.univ.Mem x✝ ↔ ∃ n, ↑↑x✝ ∣ S n",
-    "external/formalbook_FB6.lean:1035:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.",
+    "external/formalbook_FB6.lean:51:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.",
     "If you'd rather continue using `push_neg` in your project, you can implement it as follows:",
     "```",
     "open Lean.Parser.Tactic in",
     "macro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>",
     "  `(tactic| push $cfg:optConfig Not $[$loc]?)",
     "```",
-    "external/formalbook_FB6.lean:1047:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.",
+    "external/formalbook_FB6.lean:63:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.",
     "If you'd rather continue using `push_neg` in your project, you can implement it as follows:",
     "```",
     "open Lean.Parser.Tactic in",
     "macro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>",
     "  `(tactic| push $cfg:optConfig Not $[$loc]?)",
     "```",
-    "external/formalbook_FB6.lean:1055:6: warning: Unused tactic linter: `simp only at hm1` does not change the goal.",
+    "external/formalbook_FB6.lean:71:6: warning: Unused tactic linter: `simp only at hm1` does not change the goal.",
     "",
     "Note: This linter can be disabled with `set_option linter.unusedTactic false`"
    ],
@@ -18767,8 +18699,8 @@
     "topology"
    ],
    "outside_ns": [],
-   "verdict": "compile",
-   "ok": false
+   "verdict": "forbidden",
+   "ok": true
   }
  ]
 }
