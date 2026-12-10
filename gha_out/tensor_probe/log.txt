@@ -4,35 +4,55 @@ mathlib_tag=v4.36.0
 lean_toolchain=leanprover/lean4:v4.36.0
 == lake update (0 с)
 lake update rc=0
-== кеш mathlib (78 с)
+== кеш mathlib (90 с)
 cache get rc=0
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-== сборка приёмщика (81 с)
-вариант ModuleOf A: rc=0
-module_variant=A
-== api_check (92 с)
-api_check rc=1 ошибок: 6
-== внешние клетки FormalBook (95 с)
-formalbook=7df264a4d5e57f9036acdf85f7a2702b3ad82a06
-внешних клеток: 5 → /tmp/tensor_lean/external
-== клетки (97 с)
-     forbidden  ожидалось      forbidden  OK      2.9 с  nt  probe/C1_reference.lean
-        accept  ожидалось         accept  OK      3.0 с  nt  probe/C2_euclid.lean
-domain_missing  ожидалось domain_missing  OK      3.0 с  nt  probe/C3_deco_have.lean
-domain_missing  ожидалось domain_missing  OK      3.0 с  nt  probe/C3b_deco_and.lean
-        accept  ожидалось         accept  OK      2.9 с  nt,topology  probe/C3c_deco_if.lean
-        axioms  ожидалось         axioms  OK      3.0 с    probe/C4_sorry.lean
-       compile  ожидалось        compile  OK      3.0 с    probe/C5_error.lean
-     statement  ожидалось      statement  OK      3.0 с  nt  probe/C6_statement.lean
-     forbidden  ожидалось      forbidden  OK      3.1 с  nt,order  probe/C7_transitive.lean
-          lint  ожидалось           lint  OK      3.0 с  nt  probe/C8_lint.lean
-        accept  ожидалось         accept  OK      3.4 с  fields,groups,nt  cells/InfPrimes/groups_mersenne.lean
-        accept  ожидалось         accept  OK      3.1 с  comb,nt  cells/InfPrimes/nt_fermat_numbers.lean
-        accept  ожидалось         accept  OK      3.1 с  comb,nt  external/formalbook_FB1.lean
-        accept  ожидалось         accept  OK      3.4 с  comb,groups,nt,settheory  external/formalbook_FB3.lean
-       compile  ожидалось        compile  OK      8.3 с  analysis,comb,complex,nt,order,topology  external/formalbook_FB4.lean
-        accept  ожидалось         accept  OK      4.2 с  nt,order,topology  external/formalbook_FB5.lean
-     forbidden  ожидалось      forbidden  OK      3.3 с  comb,nt,topology  external/formalbook_FB6.lean
-{"cells": 17, "ok": 17, "verdicts": {"probe/C1_reference.lean": "forbidden", "probe/C2_euclid.lean": "accept", "probe/C3_deco_have.lean": "domain_missing", "probe/C3b_deco_and.lean": "domain_missing", "probe/C3c_deco_if.lean": "accept", "probe/C4_sorry.lean": "axioms", "probe/C5_error.lean": "compile", "probe/C6_statement.lean": "statement", "probe/C7_transitive.lean": "forbidden", "probe/C8_lint.lean": "lint", "cells/InfPrimes/groups_mersenne.lean": "accept", "cells/InfPrimes/nt_fermat_numbers.lean": "accept", "external/formalbook_FB1.lean": "accept", "external/formalbook_FB3.lean": "accept", "external/formalbook_FB4.lean": "compile", "external/formalbook_FB5.lean": "accept", "external/formalbook_FB6.lean": "forbidden"}}
-== конец (156 с)
-{"total_s": 156, "mathlib_tag": "v4.36.0", "module_variant": "A"}
+== сборка приёмщика (96 с)
+вариант ModuleOf A: rc=1
+error: Tensor/Rows.lean:39:50: Application type mismatch: The argument
+error: Tensor/Rows.lean:39:62: Invalid projection: Type of
+error: Tensor/Rows.lean:39:78: Invalid projection: Type of
+error: build failed
+вариант ModuleOf B: rc=1
+error: Tensor/Rows.lean:39:50: Application type mismatch: The argument
+error: Tensor/Rows.lean:39:62: Invalid projection: Type of
+error: Tensor/Rows.lean:39:78: Invalid projection: Type of
+error: build failed
+вариант ModuleOf C: rc=1
+error: Tensor/Rows.lean:39:50: Application type mismatch: The argument
+error: Tensor/Rows.lean:39:62: Invalid projection: Type of
+error: Tensor/Rows.lean:39:78: Invalid projection: Type of
+error: build failed
+вариант ModuleOf D: rc=1
+error: Tensor/Rows.lean:39:50: Application type mismatch: The argument
+error: Tensor/Rows.lean:39:62: Invalid projection: Type of
+error: Tensor/Rows.lean:39:78: Invalid projection: Type of
+error: build failed
+module_variant=none
+приёмщик не собрался ни в одном варианте
+✔ [18248/18258] Built Tensor.ModuleOf (872ms)
+✖ [18252/18258] Building Tensor.Rows (3.5s)
+warning: Tensor/Rows.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/tmp/tensor_lean/.lake/packages/Cli/.lake/build/lib/lean:/tmp/tensor_lean/.lake/packages/batteries/.lake/build/lib/lean:/tmp/tensor_lean/.lake/packages/Qq/.lake/build/lib/lean:/tmp/tensor_lean/.lake/packages/aesop/.lake/build/lib/lean:/tmp/tensor_lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/tensor_lean/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/tensor_lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/tensor_lean/.lake/packages/plausible/.lake/build/lib/lean:/tmp/tensor_lean/.lake/packages/mathlib/.lake/build/lib/lean:/tmp/tensor_lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /tmp/tensor_lean/Tensor/Rows.lean -o /tmp/tensor_lean/.lake/build/lib/lean/Tensor/Rows.olean -i /tmp/tensor_lean/.lake/build/lib/lean/Tensor/Rows.ilean -c /tmp/tensor_lean/.lake/build/ir/Tensor/Rows.c --setup /tmp/tensor_lean/.lake/build/ir/Tensor/Rows.setup.json --json
+error: Tensor/Rows.lean:39:50: Application type mismatch: The argument
+  k
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  Set.IsPWO ?m.13
+of sort `Prop` in the application
+  Finset.antidiagonal k
+error: Tensor/Rows.lean:39:62: Invalid projection: Type of
+  ij
+is not known; cannot resolve projection `1`
+error: Tensor/Rows.lean:39:78: Invalid projection: Type of
+  ij
+is not known; cannot resolve projection `2`
+⚠ [18254/18258] Built Tensor.Check (3.9s)
+warning: Tensor/Check.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18255/18258] Ran Tensor.Check:irArts
+warning: Tensor/Check.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Some required targets logged failures:
+- Tensor.Rows
+error: build failed
+задание tensor_probe завершилось с ошибкой
