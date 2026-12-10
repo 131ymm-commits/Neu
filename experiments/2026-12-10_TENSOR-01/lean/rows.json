@@ -142,7 +142,7 @@
   "Vandermonde": {
     "def": "Tensor.Rows.Vandermonde",
     "home": "rings",
-    "statement": "∀ m n k : ℕ, (m + n).choose k = ∑ ij ∈ antidiagonal k, m.choose ij.1 * n.choose ij.2",
+    "statement": "∀ m n k : ℕ, (m + n).choose k = ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal k, m.choose ij.1 * n.choose ij.2",
     "forbidden": [
       "Nat.add_choose_eq",
       "Ring.add_choose_eq",

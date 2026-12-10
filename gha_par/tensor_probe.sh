@@ -12,6 +12,8 @@
 # две ошибки вне пяти доказательств — попытка 4); Data.Nat.PrimeFin → теория чисел.
 # Попытка 6 (пилот строк блока 1, до PREREG): семь новых строк в Tensor/Rows.lean и rows.json; по контролю на строку —
 # вывод формулировки из теоремы mathlib (ожидается forbidden; forbidden_missing проверяет имена списка); таблица модулей уточнена.
+# Попытка 7: строка Vandermonde — Finset.HasAntidiagonal.antidiagonal (в попытке 6 полное имя Finset.antidiagonal
+# вело к антидиагонали IsPWO, строки не собрались; ERRORS № 383); поиск замыкающих лемм (#find, exact?) — search/find_rows.lean.
 set -u
 OUT="$(realpath "$1")"
 ROOT="$(pwd)"
@@ -82,6 +84,10 @@ fi
 
 stage "клетки"
 python3 "$EXP/run_cells.py" --proj "$W" --rows "$W/rows.json" --out "$OUT/results.json" probe/*.lean cells/*/*.lean $(ls external/*.lean 2>/dev/null) | tee "$OUT/summary.txt"
+
+stage "поиск замыкающих лемм"
+timeout 1500 lake env lean search/find_rows.lean > "$OUT/search.txt" 2>&1
+echo "search rc=$? строк вывода: $(wc -l < "$OUT/search.txt")"
 
 stage "конец"
 df -h / | tail -1 >> "$OUT/machine.txt"

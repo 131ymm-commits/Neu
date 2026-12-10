@@ -36,6 +36,6 @@ def FTA : Prop := ∀ f : Polynomial ℂ, 0 < f.degree → ∃ z : ℂ, f.IsRoot
 
 /-- Тождество Вандермонда. -/
 def Vandermonde : Prop := ∀ m n k : ℕ,
-    (m + n).choose k = ∑ ij ∈ Finset.antidiagonal k, m.choose ij.1 * n.choose ij.2
+    (m + n).choose k = ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal k, m.choose ij.1 * n.choose ij.2
 
 end Tensor.Rows
