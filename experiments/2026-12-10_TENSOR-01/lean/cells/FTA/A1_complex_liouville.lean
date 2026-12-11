@@ -17,6 +17,9 @@ open Polynomial Bornology Complex
 
 theorem cell : Tensor.Rows.FTA := by
   intro f hf
+  -- бесконечность ℂ — через характеристику 0: иначе поиск экземпляра `Infinite ℂ` идёт через
+  -- алгебраическую замкнутость ℂ, то есть через саму основную теорему алгебры
+  haveI : Infinite ℂ := CharZero.infinite ℂ
   by_contra! hf'
   -- 1/f — целая и стремится к нулю на бесконечности; по Лиувиллю 1/f ≡ 0
   have (z : ℂ) : (f.eval z)⁻¹ = 0 :=

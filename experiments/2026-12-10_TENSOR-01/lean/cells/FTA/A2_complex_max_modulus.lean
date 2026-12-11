@@ -17,6 +17,9 @@ open Polynomial
 
 theorem cell : Tensor.Rows.FTA := by
   intro f hf
+  -- бесконечность ℂ — через характеристику 0: иначе поиск экземпляра `Infinite ℂ` идёт через
+  -- алгебраическую замкнутость ℂ, то есть через саму основную теорему алгебры
+  haveI : Infinite ℂ := CharZero.infinite ℂ
   by_contra! hf'
   -- точка минимума |f|
   obtain ⟨z₀, hz₀⟩ := f.exists_forall_norm_le

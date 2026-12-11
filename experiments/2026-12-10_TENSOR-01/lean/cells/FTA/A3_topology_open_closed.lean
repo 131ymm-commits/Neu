@@ -17,6 +17,9 @@ open Polynomial
 
 theorem cell : Tensor.Rows.FTA := by
   intro f hf
+  -- бесконечность ℂ — через характеристику 0: иначе поиск экземпляра `Infinite ℂ` идёт через
+  -- алгебраическую замкнутость ℂ, то есть через саму основную теорему алгебры
+  haveI : Infinite ℂ := CharZero.infinite ℂ
   -- f аналитична на ℂ
   have han : AnalyticOnNhd ℂ (fun z => f.eval z) Set.univ :=
     fun z _ => f.differentiable.analyticAt z
