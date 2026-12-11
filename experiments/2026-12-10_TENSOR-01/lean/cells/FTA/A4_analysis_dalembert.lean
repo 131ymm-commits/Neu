@@ -56,15 +56,18 @@ theorem cell : Tensor.Rows.FTA := by
     first
       | (simp only [Complex.ofReal_zero, zero_mul, add_zero] at h2; exact h2.mono_left nhdsWithin_le_nhds)
       | simpa using h2.mono_left nhdsWithin_le_nhds
-  have hev1 : ∀ᶠ t in 𝓝[>] (0 : ℝ),
+  -- тип t указан в связке: без него запись (t : ℂ) делает t комплексным (круг 5)
+  have hev1 : ∀ᶠ (t : ℝ) in 𝓝[>] (0 : ℝ),
       q.eval (z₀ + (t : ℂ) * ω) ∈ Metric.ball (q.eval z₀) (‖q.eval z₀‖ / 2) :=
     hcont.eventually_mem (Metric.ball_mem_nhds _ (half_pos hq0n))
-  have hev2 : ∀ᶠ t in 𝓝[>] (0 : ℝ), t < 1 :=
-    (eventually_lt_nhds zero_lt_one).filter_mono nhdsWithin_le_nhds
-  have hev3 : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t := eventually_mem_nhdsWithin
+  have hev2 : ∀ᶠ (t : ℝ) in 𝓝[>] (0 : ℝ), t < 1 :=
+    (eventually_lt_nhds (zero_lt_one : (0 : ℝ) < 1)).filter_mono nhdsWithin_le_nhds
+  have hev3 : ∀ᶠ (t : ℝ) in 𝓝[>] (0 : ℝ), 0 < t := eventually_mem_nhdsWithin
   obtain ⟨t, ht1, ht2, ht3⟩ := (hev1.and (hev2.and hev3)).exists
   have hball : ‖q.eval (z₀ + (t : ℂ) * ω) - q.eval z₀‖ < ‖q.eval z₀‖ / 2 := by
-    rwa [Metric.mem_ball, dist_eq_norm] at ht1
+    first
+      | (rwa [Metric.mem_ball, dist_eq_norm] at ht1)
+      | (have h := Metric.mem_ball.mp ht1; rwa [dist_eq_norm] at h)
   have htk : 0 < t ^ k := pow_pos ht3 k
   have htk1 : t ^ k < 1 := pow_lt_one₀ ht3.le ht2 hkpos.ne'
   -- f(z₀ + tω) = f(z₀)(1 − t^k) − t^k (f(z₀)/q(z₀)) (q(z₀ + tω) − q(z₀))
@@ -77,8 +80,8 @@ theorem cell : Tensor.Rows.FTA := by
   have hn1 : ‖(1 : ℂ) - (t : ℂ) ^ k‖ = 1 - t ^ k := by
     have h : (1 : ℂ) - (t : ℂ) ^ k = ((1 - t ^ k : ℝ) : ℂ) := by
       first
-        | simp
-        | (push_cast; ring)
+        | (simp; done)
+        | (rw [Complex.ofReal_sub, Complex.ofReal_one, Complex.ofReal_pow])
     have hpos : 0 < 1 - t ^ k := by linarith
     rw [h, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hpos]
   have hn2 : ‖(t : ℂ) ^ k‖ = t ^ k := by
