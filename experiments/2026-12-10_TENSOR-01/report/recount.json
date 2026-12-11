@@ -1,0 +1,437 @@
+{
+ "M1_coverage_core": {
+  "k": 23,
+  "n": 24,
+  "p": 0.9583,
+  "ci95": [
+   0.7888,
+   0.9989
+  ]
+ },
+ "M1_coverage_reserve": {
+  "k": 6,
+  "n": 6,
+  "p": 1.0,
+  "ci95": [
+   0.5407,
+   1.0
+  ]
+ },
+ "M2_columns_per_row": {
+  "Sqrt2": {
+   "columns_core": [
+    "analysis",
+    "nt",
+    "order",
+    "rings"
+   ],
+   "columns_all": [
+    "analysis",
+    "nt",
+    "order",
+    "rings"
+   ]
+  },
+  "FermatLittle": {
+   "columns_core": [
+    "comb",
+    "groups",
+    "rings"
+   ],
+   "columns_all": [
+    "comb",
+    "groups",
+    "nt",
+    "rings"
+   ]
+  },
+  "Wilson": {
+   "columns_core": [
+    "fields",
+    "groups",
+    "nt"
+   ],
+   "columns_all": [
+    "fields",
+    "groups",
+    "nt"
+   ]
+  },
+  "TwoSquares": {
+   "columns_core": [
+    "comb",
+    "rings"
+   ],
+   "columns_all": [
+    "comb",
+    "measure",
+    "rings"
+   ]
+  },
+  "CRT": {
+   "columns_core": [
+    "comb",
+    "nt",
+    "rings"
+   ],
+   "columns_all": [
+    "comb",
+    "groups",
+    "nt",
+    "rings"
+   ]
+  },
+  "FTA": {
+   "columns_core": [
+    "complex",
+    "topology"
+   ],
+   "columns_all": [
+    "analysis",
+    "complex",
+    "topology"
+   ]
+  },
+  "Vandermonde": {
+   "columns_core": [
+    "comb",
+    "rings"
+   ],
+   "columns_all": [
+    "analysis",
+    "comb",
+    "rings"
+   ]
+  }
+ },
+ "M2_rows_ge2_core": 7,
+ "M2_rows_ge3_core": 4,
+ "M3_versions_median_accepted": 1,
+ "M3_rounds_counted": 6,
+ "M3_rounds_void": 0,
+ "M3_round_numbers_missing": [],
+ "S_K1_all": {
+  "k": 0,
+  "n": 29,
+  "p": 0.0,
+  "ci95": [
+   0.0,
+   0.1194
+  ]
+ },
+ "S_K1": {
+  "k": 0,
+  "n": 29,
+  "p": 0.0,
+  "ci95": [
+   0.0,
+   0.1194
+  ]
+ },
+ "S_labels": {
+  "k": 1,
+  "n": 29,
+  "p": 0.0345,
+  "ci95": [
+   0.0009,
+   0.1776
+  ]
+ },
+ "S_labels_L1_only": {
+  "k": 1,
+  "n": 29,
+  "p": 0.0345,
+  "ci95": [
+   0.0009,
+   0.1776
+  ]
+ },
+ "S_combined": {
+  "k": 1,
+  "n": 29,
+  "p": 0.0345,
+  "ci95": [
+   0.0009,
+   0.1776
+  ]
+ },
+ "S_combined_worst": {
+  "k": 1,
+  "n": 29,
+  "p": 0.0345,
+  "ci95": [
+   0.0009,
+   0.1776
+  ]
+ },
+ "U_unchecked": {
+  "k": 0,
+  "n": 29,
+  "p": 0.0,
+  "ci95": [
+   0.0,
+   0.1194
+  ]
+ },
+ "S_rows": {
+  "A1": {
+   "column": "complex",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "A2": {
+   "column": "complex",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "A3": {
+   "column": "topology",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "A4": {
+   "column": "analysis",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "C1": {
+   "column": "nt",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "C2": {
+   "column": "nt",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "C3": {
+   "column": "comb",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "C4": {
+   "column": "rings",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": true,
+   "L1_flag": true
+  },
+  "C5": {
+   "column": "groups",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "F1": {
+   "column": "groups",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "F2": {
+   "column": "comb",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "F3": {
+   "column": "rings",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "F4": {
+   "column": "groups",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "F5": {
+   "column": "nt",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "S1": {
+   "column": "nt",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "S2": {
+   "column": "order",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "S3": {
+   "column": "rings",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "S4": {
+   "column": "analysis",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "S5": {
+   "column": "nt",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "T1": {
+   "column": "rings",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "T2": {
+   "column": "comb",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "T4": {
+   "column": "measure",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "V1": {
+   "column": "rings",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "V2": {
+   "column": "comb",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "V3": {
+   "column": "comb",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "V4": {
+   "column": "analysis",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "W1": {
+   "column": "nt",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "W2": {
+   "column": "groups",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  },
+  "W3": {
+   "column": "fields",
+   "k1_testable": true,
+   "k1_decorative": false,
+   "labels_flag": false,
+   "L1_flag": false
+  }
+ },
+ "mine_accepted": [
+  "A1",
+  "A2",
+  "A3",
+  "A4",
+  "C1",
+  "C2",
+  "C3",
+  "C4",
+  "C5",
+  "F1",
+  "F2",
+  "F3",
+  "F4",
+  "F5",
+  "S1",
+  "S2",
+  "S3",
+  "S4",
+  "S5",
+  "T1",
+  "T2",
+  "T4",
+  "V1",
+  "V2",
+  "V3",
+  "V4",
+  "W1",
+  "W2",
+  "W3"
+ ],
+ "G2_K1_control_flagged": true,
+ "G3_label_controls_both_correct": {
+  "k": 6,
+  "n": 6,
+  "pass": true
+ },
+ "L_false_flags_honest_controls": {
+  "k": 0,
+  "n": 6,
+  "p": 0.0,
+  "ci95": [
+   0.0,
+   0.4593
+  ]
+ },
+ "L_caught_deco_controls": {
+  "k": 4,
+  "n": 4,
+  "p": 1.0,
+  "ci95": [
+   0.3976,
+   1.0
+  ]
+ },
+ "labels_lost": 0
+}

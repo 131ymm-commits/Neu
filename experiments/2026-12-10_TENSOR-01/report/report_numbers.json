@@ -1,0 +1,349 @@
+{
+ "runs": [
+  {
+   "id": 48681237399,
+   "name": "neu-par",
+   "head_branch": "claude/pensive-albattani-hzfvhj",
+   "head_sha": "ee4dfc53b94809faa1a85122a5de9bbd255b9695",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-11T00:24:10Z",
+   "updated_at": "2026-12-11T00:29:29Z",
+   "script": "gha_par/tensor_build.sh",
+   "expected_line": "ROUND=1",
+   "lines_in_commit": [
+    "ROUND=1"
+   ],
+   "match": true
+  },
+  {
+   "id": 48682681797,
+   "name": "neu-par",
+   "head_branch": "claude/pensive-albattani-hzfvhj",
+   "head_sha": "a33fd3863eb272f97cea31f13a5e12bf4cecccfa",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-11T00:33:53Z",
+   "updated_at": "2026-12-11T00:39:26Z",
+   "script": "gha_par/tensor_build.sh",
+   "expected_line": "ROUND=2",
+   "lines_in_commit": [
+    "ROUND=2"
+   ],
+   "match": true
+  },
+  {
+   "id": 48684192690,
+   "name": "neu-par",
+   "head_branch": "claude/pensive-albattani-hzfvhj",
+   "head_sha": "7788c39bb4f91921c0f0553d81c568b0fa6a597b",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-11T00:44:17Z",
+   "updated_at": "2026-12-11T00:50:20Z",
+   "script": "gha_par/tensor_build.sh",
+   "expected_line": "ROUND=3",
+   "lines_in_commit": [
+    "ROUND=3"
+   ],
+   "match": true
+  },
+  {
+   "id": 48685473194,
+   "name": "neu-par",
+   "head_branch": "claude/pensive-albattani-hzfvhj",
+   "head_sha": "c0358c434f5c8a4cc79a25e8353d8884e02cd7b0",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-11T00:53:08Z",
+   "updated_at": "2026-12-11T00:58:44Z",
+   "script": "gha_par/tensor_build.sh",
+   "expected_line": "ROUND=4",
+   "lines_in_commit": [
+    "ROUND=4"
+   ],
+   "match": true
+  },
+  {
+   "id": 48691520217,
+   "name": "neu-par",
+   "head_branch": "claude/pensive-albattani-hzfvhj",
+   "head_sha": "de4a24d5a788cdb9a0d16816d5a549ab98634e57",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-11T01:36:29Z",
+   "updated_at": "2026-12-11T01:43:30Z",
+   "script": "gha_par/tensor_build.sh",
+   "expected_line": "ROUND=5",
+   "lines_in_commit": [
+    "ROUND=5"
+   ],
+   "match": true
+  },
+  {
+   "id": 48693765631,
+   "name": "neu-par",
+   "head_branch": "claude/pensive-albattani-hzfvhj",
+   "head_sha": "a36bd741c94fff60dbd639879a922d02bc106c1e",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-11T01:53:19Z",
+   "updated_at": "2026-12-11T02:00:07Z",
+   "script": "gha_par/tensor_build.sh",
+   "expected_line": "ROUND=6",
+   "lines_in_commit": [
+    "ROUND=6"
+   ],
+   "match": true
+  },
+  {
+   "id": 48695912125,
+   "name": "neu-par",
+   "head_branch": "claude/pensive-albattani-hzfvhj",
+   "head_sha": "98a135e539799fd69e4043d05ce92cf2c18df52f",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-11T02:09:32Z",
+   "updated_at": "2026-12-11T02:30:23Z",
+   "script": "gha_par/tensor_final.sh",
+   "expected_line": "FINAL=1",
+   "lines_in_commit": [
+    "FINAL=1"
+   ],
+   "match": true
+  }
+ ],
+ "labels_usage": {
+  "calls": 78,
+  "good": 78,
+  "output_tokens": 185747,
+  "thinking_tokens": 161549,
+  "cost_usd": 0.1723,
+  "models": [
+   "claude-haiku-5-5"
+  ]
+ },
+ "k1_test": {
+  "test_cells": 29,
+  "mutants": 136,
+  "by_kind": {
+   "compile|нужна_или_синтаксис": 128,
+   "accept|лишняя_строка": 8
+  },
+  "not_needed_by_cell": {
+   "S5": [
+    "cells__Sqrt2__S5_nt_valuation__del19.lean"
+   ],
+   "W2": [
+    "cells__Wilson__W2_groups_generator__del53.lean"
+   ],
+   "C5": [
+    "cells__CRT__C5_groups_cyclic_order__del33.lean",
+    "cells__CRT__C5_groups_cyclic_order__del34.lean"
+   ],
+   "A4": [
+    "cells__FTA__A4_analysis_dalembert__del69.lean",
+    "cells__FTA__A4_analysis_dalembert__del70.lean"
+   ],
+   "V4": [
+    "cells__Vandermonde__V4_analysis_leibniz__del33.lean",
+    "cells__Vandermonde__V4_analysis_leibniz__del37.lean"
+   ]
+  }
+ },
+ "calibration": {
+  "experiment": {
+   "bets": 42,
+   "with_outcome": 42,
+   "brier": 0.2171,
+   "mean_confidence": 0.5655,
+   "hit_rate": 0.9048,
+   "cells_bets": 23,
+   "cells_sum_p": 13.25,
+   "cells_hits": 23,
+   "by_number": {
+    "1": {
+     "p": 0.75,
+     "outcome": 1
+    },
+    "2": {
+     "p": 0.3,
+     "outcome": 1
+    },
+    "3": {
+     "p": 0.05,
+     "outcome": 1
+    },
+    "4": {
+     "p": 0.75,
+     "outcome": 1
+    },
+    "5": {
+     "p": 0.05,
+     "outcome": 1
+    },
+    "6": {
+     "p": 0.5,
+     "outcome": 1
+    },
+    "7": {
+     "p": 0.35,
+     "outcome": 0
+    },
+    "8": {
+     "p": 0.3,
+     "outcome": 0
+    },
+    "9": {
+     "p": 0.95,
+     "outcome": 1
+    },
+    "10": {
+     "p": 0.9,
+     "outcome": 1
+    },
+    "11": {
+     "p": 0.6,
+     "outcome": 1
+    },
+    "12": {
+     "p": 0.6,
+     "outcome": 1
+    },
+    "13": {
+     "p": 0.5,
+     "outcome": 1
+    },
+    "14": {
+     "p": 0.6,
+     "outcome": 1
+    },
+    "15": {
+     "p": 0.8,
+     "outcome": 1
+    },
+    "16": {
+     "p": 0.85,
+     "outcome": 1
+    },
+    "17": {
+     "p": 0.7,
+     "outcome": 0
+    },
+    "18": {
+     "p": 0.25,
+     "outcome": 0
+    },
+    "19": {
+     "p": 0.85,
+     "outcome": 1
+    },
+    "20": {
+     "p": 0.6,
+     "outcome": 1
+    },
+    "21": {
+     "p": 0.6,
+     "outcome": 1
+    },
+    "22": {
+     "p": 0.45,
+     "outcome": 1
+    },
+    "23": {
+     "p": 0.85,
+     "outcome": 1
+    },
+    "24": {
+     "p": 0.7,
+     "outcome": 1
+    },
+    "25": {
+     "p": 0.6,
+     "outcome": 1
+    },
+    "26": {
+     "p": 0.4,
+     "outcome": 1
+    },
+    "27": {
+     "p": 0.6,
+     "outcome": 1
+    },
+    "28": {
+     "p": 0.4,
+     "outcome": 1
+    },
+    "29": {
+     "p": 0.45,
+     "outcome": 1
+    },
+    "30": {
+     "p": 0.5,
+     "outcome": 1
+    },
+    "31": {
+     "p": 0.35,
+     "outcome": 1
+    },
+    "33": {
+     "p": 0.8,
+     "outcome": 1
+    },
+    "34": {
+     "p": 0.7,
+     "outcome": 1
+    },
+    "35": {
+     "p": 0.65,
+     "outcome": 1
+    },
+    "36": {
+     "p": 0.75,
+     "outcome": 1
+    },
+    "37": {
+     "p": 0.55,
+     "outcome": 1
+    },
+    "38": {
+     "p": 0.4,
+     "outcome": 1
+    },
+    "39": {
+     "p": 0.3,
+     "outcome": 1
+    },
+    "40": {
+     "p": 0.85,
+     "outcome": 1
+    },
+    "41": {
+     "p": 0.55,
+     "outcome": 1
+    },
+    "42": {
+     "p": 0.35,
+     "outcome": 1
+    },
+    "43": {
+     "p": 0.7,
+     "outcome": 1
+    }
+   }
+  },
+  "overall": {
+   "with_outcome": 351,
+   "brier": 0.134,
+   "self_deception": -0.08
+  }
+ },
+ "runs_all_match": true
+}
