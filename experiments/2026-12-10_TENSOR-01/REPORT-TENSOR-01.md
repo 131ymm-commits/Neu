@@ -281,9 +281,10 @@
 - **Числа вне `tensor.json`** — `report/report_numbers.py` → `report/report_numbers.json`. Это номера прогонов (ответ API
   GitHub и строка ROUND/FINAL в коммите прогона — совпали у 7 из 7), расход разметки по журналу, мутанты К1 на клетках
   теста и калибровка ставок опыта.
-- **`ledger.py audit`** по 13 файлам: `tensor.json`, `k1.json`, `aug_check.json`, `timing.json` и `timing_01…06.json`,
-  `report/recount.json`, `report/report_numbers.json`, вывод аудита замка. Не найдены только ссылки — номера ERRORS
-  (388, 389) и номер строки в Mathlib (471). Помечены «неинформативно» в основном вероятности ставок (0,05–0,95): в
+- **`ledger.py audit`** по 14 файлам: `tensor.json`, `k1.json`, `aug_check.json`, `timing.json` и `timing_01…06.json`,
+  `report/recount.json`, `report/report_numbers.json`, `report/posthoc_k1_duplicates.json`, вывод аудита замка. Не
+  найдены только ссылки — номера ERRORS (383, 388–391), правило № 164, номера строк в Mathlib (471) и в `mutants.py`
+  (110). `ledger.py check` по папке опыта — то же (388). Помечены «неинформативно» в основном вероятности ставок (0,05–0,95): в
   данных много двузначных долей. Ставки я сверил чтением PREREG §9.
 - **PREREG.** Черновики коммитились с 977c87b9 (22:48 UTC). Зарегистрированная версия — 6d4bc117 (23:42:11), после неё
   файл не менялся; первый круг постройки — 00:24 UTC (`report_numbers.json`, `runs`).
