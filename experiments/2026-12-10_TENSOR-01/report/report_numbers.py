@@ -5,6 +5,7 @@
   (второй источник для номеров прогонов в отчёте);
 - расход разметки: сумма по журналу `labels/journal/tensor_labels.jsonl`;
 - мутанты К1 на клетках теста: счёт по `gha_out/tensor_final/k1.json`;
+- копии чисел итогового задания, которых нет в папке опыта (время, сводка К1, каппа главной области);
 - калибровка ставок опыта: строки 'ТЕНЗОР-01' в `tools/self_calibration.py`, общий итог — первая строка
   `journal/SELF_CALIBRATION.md`.
 
@@ -91,6 +92,23 @@ def k1_test():
     return {'test_cells': cells, 'mutants': sum(kinds.values()), 'by_kind': kinds, 'not_needed_by_cell': extra}
 
 
+def final_facts():
+    """Числа итогового задания, которые отчёт берёт вне tensor.json-мер (копия с путём к источнику)."""
+    fin = os.path.join(ROOT, 'gha_out', 'tensor_final')
+    t = json.load(open(os.path.join(fin, 'tensor.json'), encoding='utf-8'))
+    k = json.load(open(os.path.join(fin, 'k1.json'), encoding='utf-8'))
+    tm = json.load(open(os.path.join(fin, 'timing.json'), encoding='utf-8'))
+    acc = {cid: c['closure_size'] for cid, c in t['cells'].items() if c.get('accepted')}
+    lo, hi = min(acc, key=acc.get), max(acc, key=acc.get)
+    return {'source': 'gha_out/tensor_final/{tensor,k1,timing}.json',
+            'final_total_s': tm['total_s'], 'k1_summary': k['summary'],
+            'L_kappa_main_domain': t['L_kappa_main_domain'], 'L_agree_main_domain': t['L_agree_main_domain'],
+            'closure_median_accepted': t['M3_cost']['closure_median_accepted'],
+            'closure_min_accepted': {'cell': lo, 'size': acc[lo]},
+            'closure_max_accepted': {'cell': hi, 'size': acc[hi]},
+            'closure_accepted_n': len(acc)}
+
+
 def calibration():
     src = open(os.path.join(ROOT, 'tools', 'self_calibration.py'), encoding='utf-8').read()
     rows = [ast.literal_eval(s.strip().rstrip(',')) for s in src.splitlines() if s.strip().startswith("('ТЕНЗОР-01'")]
@@ -104,9 +122,9 @@ def calibration():
     return {
         'experiment': {
             'bets': len(rows), 'with_outcome': n,
-            'brier': round(sum((p - o) ** 2 for p, o in done) / n, 4),
-            'mean_confidence': round(sum(p for p, _ in done) / n, 4),
-            'hit_rate': round(sum(o for _, o in done) / n, 4),
+            'brier': round(sum((p - o) ** 2 for p, o in done) / n, 6),
+            'mean_confidence': round(sum(p for p, _ in done) / n, 6),
+            'hit_rate': round(sum(o for _, o in done) / n, 6),
             'cells_bets': len(cells), 'cells_sum_p': round(sum(r[4] for r in cells), 4),
             'cells_hits': sum(r[5] for r in cells if r[5] is not None),
             'by_number': {str(num(r)): {'p': r[4], 'outcome': r[5]} for r in rows},
@@ -117,7 +135,8 @@ def calibration():
 
 
 def main():
-    res = {'runs': runs(), 'labels_usage': labels_usage(), 'k1_test': k1_test(), 'calibration': calibration()}
+    res = {'runs': runs(), 'labels_usage': labels_usage(), 'k1_test': k1_test(), 'final_facts': final_facts(),
+           'calibration': calibration()}
     res['runs_all_match'] = all(r.get('match') for r in res['runs'])
     path = os.path.join(EXP, 'report', 'report_numbers.json')
     with open(path, 'w', encoding='utf-8') as f:

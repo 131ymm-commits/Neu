@@ -158,13 +158,53 @@
    ]
   }
  },
+ "final_facts": {
+  "source": "gha_out/tensor_final/{tensor,k1,timing}.json",
+  "final_total_s": 1214,
+  "k1_summary": {
+   "accepted_cells": 40,
+   "testable_cells": 40,
+   "decorative_cells": 1,
+   "mutants": 176,
+   "missing_results": 0
+  },
+  "L_kappa_main_domain": {
+   "kappa": 0.7092,
+   "n": 29,
+   "ci95": [
+    0.5118,
+    0.9065
+   ],
+   "boot_sd": 0.1007,
+   "boot_reps": 2000
+  },
+  "L_agree_main_domain": {
+   "k": 22,
+   "n": 29,
+   "p": 0.7586,
+   "ci95": [
+    0.5646,
+    0.897
+   ]
+  },
+  "closure_median_accepted": 8608,
+  "closure_min_accepted": {
+   "cell": "C1",
+   "size": 1921
+  },
+  "closure_max_accepted": {
+   "cell": "A3",
+   "size": 48758
+  },
+  "closure_accepted_n": 29
+ },
  "calibration": {
   "experiment": {
    "bets": 42,
    "with_outcome": 42,
-   "brier": 0.2171,
-   "mean_confidence": 0.5655,
-   "hit_rate": 0.9048,
+   "brier": 0.217083,
+   "mean_confidence": 0.565476,
+   "hit_rate": 0.904762,
    "cells_bets": 23,
    "cells_sum_p": 13.25,
    "cells_hits": 23,

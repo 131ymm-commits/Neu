@@ -1,0 +1,92 @@
+{
+ "note": "пост-хок после отчёта и совета 93; вердикт не меняет; правило — из k1.json (вид «лишняя_строка»)",
+ "rule_cells": [
+  "A4",
+  "C5",
+  "S5",
+  "V4",
+  "W2"
+ ],
+ "rule_sites": {
+  "A4": [
+   "cells__FTA__A4_analysis_dalembert__del69.lean",
+   "cells__FTA__A4_analysis_dalembert__del70.lean"
+  ],
+  "C5": [
+   "cells__CRT__C5_groups_cyclic_order__del33.lean",
+   "cells__CRT__C5_groups_cyclic_order__del34.lean"
+  ],
+  "S5": [
+   "cells__Sqrt2__S5_nt_valuation__del19.lean"
+  ],
+  "V4": [
+   "cells__Vandermonde__V4_analysis_leibniz__del33.lean",
+   "cells__Vandermonde__V4_analysis_leibniz__del37.lean"
+  ],
+  "W2": [
+   "cells__Wilson__W2_groups_generator__del53.lean"
+  ]
+ },
+ "rule_cells_detail": {
+  "A4": {
+   "candidates": 10,
+   "needed_or_syntax": 8
+  },
+  "C5": {
+   "candidates": 4,
+   "needed_or_syntax": 2
+  },
+  "S5": {
+   "candidates": 4,
+   "needed_or_syntax": 3
+  },
+  "V4": {
+   "candidates": 5,
+   "needed_or_syntax": 3
+  },
+  "W2": {
+   "candidates": 8,
+   "needed_or_syntax": 7
+  }
+ },
+ "S_combined_cells_registered": [
+  "C4"
+ ],
+ "U_registered_cells": [],
+ "U_posthoc": {
+  "k": 5,
+  "n": 29,
+  "p": 0.1724,
+  "ci95": [
+   0.0585,
+   0.3577
+  ]
+ },
+ "S_K1_posthoc": {
+  "k": 0,
+  "n": 24,
+  "p": 0.0,
+  "ci95": [
+   0.0,
+   0.1425
+  ]
+ },
+ "S_combined_worst_posthoc": {
+  "k": 6,
+  "n": 29,
+  "p": 0.2069,
+  "ci95": [
+   0.0799,
+   0.3972
+  ]
+ },
+ "S_combined_worst_registered": {
+  "k": 1,
+  "n": 29,
+  "p": 0.0345,
+  "ci95": [
+   0.0009,
+   0.1776
+  ]
+ }
+}
