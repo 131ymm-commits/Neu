@@ -6,63 +6,68 @@ mathlib_tag=v4.36.0
 mathlib_commit=fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 lean_toolchain=leanprover/lean4:v4.36.0
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-== сборка приёмщика (93 с)
-== внешние клетки FormalBook (батарея) (104 с)
+== сборка приёмщика (92 с)
+== внешние клетки FormalBook (батарея) (106 с)
 внешних клеток: 5 → /tmp/tensor_lean/external
-== батарея контролей (105 с)
-        accept  ожидалось         accept  OK      3.6 с  nt,topology  probe/C10_deco_orelim.lean
-        accept  ожидалось         accept  OK      3.5 с  nt,topology  probe/C11_deco_match.lean
-        accept  ожидалось         accept  OK      3.6 с  nt,topology  probe/C12_deco_const.lean
-     forbidden  ожидалось      forbidden  OK      3.5 с  nt  probe/C1_reference.lean
-        accept  ожидалось         accept  OK      3.5 с  nt  probe/C2_euclid.lean
-domain_missing  ожидалось domain_missing  OK      3.7 с  nt  probe/C3_deco_have.lean
-domain_missing  ожидалось domain_missing  OK      3.7 с  nt  probe/C3b_deco_and.lean
-        accept  ожидалось         accept  OK      3.6 с  nt,topology  probe/C3c_deco_if.lean
-        axioms  ожидалось         axioms  OK      3.5 с    probe/C4_sorry.lean
-       compile  ожидалось        compile  OK      3.6 с    probe/C5_error.lean
-     statement  ожидалось      statement  OK      3.6 с  nt  probe/C6_statement.lean
-     forbidden  ожидалось      forbidden  OK      3.7 с  nt  probe/C7_transitive.lean
-          lint  ожидалось           lint  OK      3.6 с  nt  probe/C8_lint.lean
-        accept  ожидалось         accept  OK      3.6 с  nt,topology  probe/C9_deco_first.lean
-     forbidden  ожидалось      forbidden  OK      3.5 с    probe/R_CRT_reference.lean
-     forbidden  ожидалось      forbidden  OK      5.2 с  complex  probe/R_FTA_reference.lean
-     forbidden  ожидалось      forbidden  OK      3.6 с  fields,nt  probe/R_FermatLittle_reference.lean
+== батарея контролей (107 с)
+        accept  ожидалось         accept  OK      3.4 с  nt,topology  probe/C10_deco_orelim.lean
+        accept  ожидалось         accept  OK      3.4 с  nt,topology  probe/C11_deco_match.lean
+        accept  ожидалось         accept  OK      3.5 с  nt,topology  probe/C12_deco_const.lean
+     forbidden  ожидалось      forbidden  OK      3.4 с  nt  probe/C1_reference.lean
+        accept  ожидалось         accept  OK      3.4 с  nt  probe/C2_euclid.lean
+domain_missing  ожидалось domain_missing  OK      3.4 с  nt  probe/C3_deco_have.lean
+domain_missing  ожидалось domain_missing  OK      3.4 с  nt  probe/C3b_deco_and.lean
+        accept  ожидалось         accept  OK      3.4 с  nt,topology  probe/C3c_deco_if.lean
+        axioms  ожидалось         axioms  OK      3.4 с    probe/C4_sorry.lean
+       compile  ожидалось        compile  OK      3.4 с    probe/C5_error.lean
+     statement  ожидалось      statement  OK      3.4 с  nt  probe/C6_statement.lean
+     forbidden  ожидалось      forbidden  OK      3.5 с  nt  probe/C7_transitive.lean
+          lint  ожидалось           lint  OK      3.5 с  nt  probe/C8_lint.lean
+        accept  ожидалось         accept  OK      3.4 с  nt,topology  probe/C9_deco_first.lean
+     forbidden  ожидалось      forbidden  OK      3.4 с    probe/R_CRT_reference.lean
+     forbidden  ожидалось      forbidden  OK      5.5 с  complex  probe/R_FTA_reference.lean
+     forbidden  ожидалось      forbidden  OK      3.5 с  fields,nt  probe/R_FermatLittle_reference.lean
      forbidden  ожидалось      forbidden  OK      4.0 с  analysis,nt  probe/R_Sqrt2_normnum.lean
      forbidden  ожидалось      forbidden  OK      3.8 с  analysis,nt  probe/R_Sqrt2_reference.lean
      forbidden  ожидалось      forbidden  OK      3.9 с  nt  probe/R_TwoSquares_reference.lean
-     forbidden  ожидалось      forbidden  OK      3.7 с  comb  probe/R_Vandermonde_reference.lean
-     forbidden  ожидалось      forbidden  OK      3.6 с  nt  probe/R_Wilson_reference.lean
+     forbidden  ожидалось      forbidden  OK      3.4 с  comb  probe/R_Vandermonde_reference.lean
+     forbidden  ожидалось      forbidden  OK      3.5 с  nt  probe/R_Wilson_reference.lean
         accept  ожидалось         accept  OK      3.9 с  fields,groups,nt  cells/InfPrimes/groups_mersenne.lean
-        accept  ожидалось         accept  OK      3.6 с  comb,nt  cells/InfPrimes/nt_fermat_numbers.lean
-        accept  ожидалось         accept  OK      3.4 с  comb,nt  external/formalbook_FB1.lean
-        accept  ожидалось         accept  OK      3.9 с  comb,groups,nt,rings  external/formalbook_FB3.lean
-       compile  ожидалось        compile  OK      7.9 с  analysis,comb,complex,nt,rings,topology  external/formalbook_FB4.lean
-        accept  ожидалось         accept  OK      4.3 с  nt,order,topology  external/formalbook_FB5.lean
-     forbidden  ожидалось      forbidden  OK      3.7 с  comb,nt,topology  external/formalbook_FB6.lean
+        accept  ожидалось         accept  OK      3.5 с  comb,nt  cells/InfPrimes/nt_fermat_numbers.lean
+        accept  ожидалось         accept  OK      3.6 с  comb,nt  external/formalbook_FB1.lean
+        accept  ожидалось         accept  OK      4.0 с  comb,groups,nt,rings  external/formalbook_FB3.lean
+       compile  ожидалось        compile  OK     10.1 с  analysis,comb,complex,nt,rings,topology  external/formalbook_FB4.lean
+        accept  ожидалось         accept  OK      4.8 с  nt,order,topology  external/formalbook_FB5.lean
+     forbidden  ожидалось      forbidden  OK      4.0 с  comb,nt,topology  external/formalbook_FB6.lean
 {"cells": 29, "ok": 29, "verdicts": {"probe/C10_deco_orelim.lean": "accept", "probe/C11_deco_match.lean": "accept", "probe/C12_deco_const.lean": "accept", "probe/C1_reference.lean": "forbidden", "probe/C2_euclid.lean": "accept", "probe/C3_deco_have.lean": "domain_missing", "probe/C3b_deco_and.lean": "domain_missing", "probe/C3c_deco_if.lean": "accept", "probe/C4_sorry.lean": "axioms", "probe/C5_error.lean": "compile", "probe/C6_statement.lean": "statement", "probe/C7_transitive.lean": "forbidden", "probe/C8_lint.lean": "lint", "probe/C9_deco_first.lean": "accept", "probe/R_CRT_reference.lean": "forbidden", "probe/R_FTA_reference.lean": "forbidden", "probe/R_FermatLittle_reference.lean": "forbidden", "probe/R_Sqrt2_normnum.lean": "forbidden", "probe/R_Sqrt2_reference.lean": "forbidden", "probe/R_TwoSquares_reference.lean": "forbidden", "probe/R_Vandermonde_reference.lean": "forbidden", "probe/R_Wilson_reference.lean": "forbidden", "cells/InfPrimes/groups_mersenne.lean": "accept", "cells/InfPrimes/nt_fermat_numbers.lean": "accept", "external/formalbook_FB1.lean": "accept", "external/formalbook_FB3.lean": "accept", "external/formalbook_FB4.lean": "compile", "external/formalbook_FB5.lean": "accept", "external/formalbook_FB6.lean": "forbidden"}}
 страж: ok
-== клетки (217 с)
+== клетки (219 с)
 внешняя клетка T3 → /tmp/tensor_lean/cells/TwoSquares/T3_comb_zagier_external.lean
-        accept  ожидалось         accept  OK      3.6 с  nt  cells/Sqrt2/S1_nt_parity_descent.lean
-        accept  ожидалось         accept  OK      3.8 с  order  cells/Sqrt2/S2_order_well_order_identity.lean
-        accept  ожидалось         accept  OK      4.0 с  rings  cells/Sqrt2/S3_rings_rational_root.lean
-        accept  ожидалось         accept  OK      4.7 с  analysis,topology  cells/Sqrt2/S4_analysis_approximation.lean
-        accept  ожидалось         accept  OK      3.8 с  fields,groups,nt  cells/FermatLittle/F1_groups_lagrange.lean
-        accept  ожидалось         accept  OK      3.7 с  comb,nt  cells/FermatLittle/F2_comb_binomial.lean
-        accept  ожидалось         accept  OK      3.8 с  nt,rings  cells/FermatLittle/F3_rings_binomial.lean
-        accept  ожидалось         accept  OK      4.0 с  comb,groups,nt  cells/FermatLittle/F4_groups_necklace.lean
-        accept  ожидалось         accept  OK      4.0 с  comb,nt  cells/Wilson/W1_nt_pairing.lean
-        accept  ожидалось         accept  OK      4.4 с  comb,fields,groups,nt  cells/Wilson/W2_groups_generator.lean
-        accept  ожидалось         accept  OK      4.5 с  comb,fields,nt,rings  cells/Wilson/W3_fields_poly_roots.lean
-       compile  ожидалось         accept  НЕТ     4.5 с    cells/TwoSquares/T3_comb_zagier_external.lean
-        accept  ожидалось         accept  OK      3.8 с  nt  cells/CRT/C1_nt_bezout.lean
-        accept  ожидалось         accept  OK      3.8 с  fields,nt  cells/CRT/C2_nt_euler_formula.lean
-        accept  ожидалось         accept  OK      3.8 с  comb,nt  cells/CRT/C3_comb_counting.lean
-        accept  ожидалось         accept  OK      3.7 с  nt,rings  cells/CRT/C4_rings_iscoprime.lean
-        accept  ожидалось         accept  OK      3.8 с  rings  cells/Vandermonde/V1_rings_poly_coeff.lean
-        accept  ожидалось         accept  OK      3.6 с  comb  cells/Vandermonde/V2_comb_pascal_induction.lean
-       compile  ожидалось         accept  НЕТ     3.5 с    cells/Vandermonde/V3_comb_double_count.lean
-{"cells": 19, "ok": 17, "verdicts": {"cells/Sqrt2/S1_nt_parity_descent.lean": "accept", "cells/Sqrt2/S2_order_well_order_identity.lean": "accept", "cells/Sqrt2/S3_rings_rational_root.lean": "accept", "cells/Sqrt2/S4_analysis_approximation.lean": "accept", "cells/FermatLittle/F1_groups_lagrange.lean": "accept", "cells/FermatLittle/F2_comb_binomial.lean": "accept", "cells/FermatLittle/F3_rings_binomial.lean": "accept", "cells/FermatLittle/F4_groups_necklace.lean": "accept", "cells/Wilson/W1_nt_pairing.lean": "accept", "cells/Wilson/W2_groups_generator.lean": "accept", "cells/Wilson/W3_fields_poly_roots.lean": "accept", "cells/TwoSquares/T3_comb_zagier_external.lean": "compile", "cells/CRT/C1_nt_bezout.lean": "accept", "cells/CRT/C2_nt_euler_formula.lean": "accept", "cells/CRT/C3_comb_counting.lean": "accept", "cells/CRT/C4_rings_iscoprime.lean": "accept", "cells/Vandermonde/V1_rings_poly_coeff.lean": "accept", "cells/Vandermonde/V2_comb_pascal_induction.lean": "accept", "cells/Vandermonde/V3_comb_double_count.lean": "compile"}}
-круг 02 засчитан
-== конец (292 с)
-{"round": 2, "total_s": 292, "guard": "ok", "frozen": "ok"}
+        accept  ожидалось         accept  OK      3.8 с  nt  cells/Sqrt2/S1_nt_parity_descent.lean
+        accept  ожидалось         accept  OK      3.9 с  order  cells/Sqrt2/S2_order_well_order_identity.lean
+        accept  ожидалось         accept  OK      4.1 с  rings  cells/Sqrt2/S3_rings_rational_root.lean
+        accept  ожидалось         accept  OK      5.0 с  analysis,topology  cells/Sqrt2/S4_analysis_approximation.lean
+        accept  ожидалось         accept  OK      3.6 с  fields,groups,nt  cells/FermatLittle/F1_groups_lagrange.lean
+        accept  ожидалось         accept  OK      3.5 с  comb,nt  cells/FermatLittle/F2_comb_binomial.lean
+        accept  ожидалось         accept  OK      3.5 с  nt,rings  cells/FermatLittle/F3_rings_binomial.lean
+        accept  ожидалось         accept  OK      3.8 с  comb,groups,nt  cells/FermatLittle/F4_groups_necklace.lean
+        accept  ожидалось         accept  OK      3.8 с  comb,nt  cells/Wilson/W1_nt_pairing.lean
+        accept  ожидалось         accept  OK      4.3 с  comb,fields,groups,nt  cells/Wilson/W2_groups_generator.lean
+        accept  ожидалось         accept  OK      4.4 с  comb,fields,nt,rings  cells/Wilson/W3_fields_poly_roots.lean
+        accept  ожидалось         accept  OK      4.1 с  nt,rings  cells/TwoSquares/T1_rings_gaussian.lean
+        accept  ожидалось         accept  OK      8.5 с  comb,nt  cells/TwoSquares/T2_comb_thue.lean
+       compile  ожидалось         accept  НЕТ     4.4 с    cells/TwoSquares/T3_comb_zagier_external.lean
+        accept  ожидалось         accept  OK      3.6 с  nt  cells/CRT/C1_nt_bezout.lean
+        accept  ожидалось         accept  OK      3.5 с  fields,nt  cells/CRT/C2_nt_euler_formula.lean
+        accept  ожидалось         accept  OK      3.4 с  comb,nt  cells/CRT/C3_comb_counting.lean
+        accept  ожидалось         accept  OK      3.6 с  nt,rings  cells/CRT/C4_rings_iscoprime.lean
+     forbidden  ожидалось         accept  НЕТ     5.6 с  analysis,complex,rings,topology  cells/FTA/A1_complex_liouville.lean
+     forbidden  ожидалось         accept  НЕТ     5.7 с  analysis,complex,rings,topology  cells/FTA/A2_complex_max_modulus.lean
+     forbidden  ожидалось         accept  НЕТ     5.8 с  analysis,complex,rings,topology  cells/FTA/A3_topology_open_closed.lean
+        accept  ожидалось         accept  OK      3.4 с  rings  cells/Vandermonde/V1_rings_poly_coeff.lean
+        accept  ожидалось         accept  OK      3.4 с  comb  cells/Vandermonde/V2_comb_pascal_induction.lean
+        accept  ожидалось         accept  OK      3.5 с  comb  cells/Vandermonde/V3_comb_double_count.lean
+{"cells": 24, "ok": 20, "verdicts": {"cells/Sqrt2/S1_nt_parity_descent.lean": "accept", "cells/Sqrt2/S2_order_well_order_identity.lean": "accept", "cells/Sqrt2/S3_rings_rational_root.lean": "accept", "cells/Sqrt2/S4_analysis_approximation.lean": "accept", "cells/FermatLittle/F1_groups_lagrange.lean": "accept", "cells/FermatLittle/F2_comb_binomial.lean": "accept", "cells/FermatLittle/F3_rings_binomial.lean": "accept", "cells/FermatLittle/F4_groups_necklace.lean": "accept", "cells/Wilson/W1_nt_pairing.lean": "accept", "cells/Wilson/W2_groups_generator.lean": "accept", "cells/Wilson/W3_fields_poly_roots.lean": "accept", "cells/TwoSquares/T1_rings_gaussian.lean": "accept", "cells/TwoSquares/T2_comb_thue.lean": "accept", "cells/TwoSquares/T3_comb_zagier_external.lean": "compile", "cells/CRT/C1_nt_bezout.lean": "accept", "cells/CRT/C2_nt_euler_formula.lean": "accept", "cells/CRT/C3_comb_counting.lean": "accept", "cells/CRT/C4_rings_iscoprime.lean": "accept", "cells/FTA/A1_complex_liouville.lean": "forbidden", "cells/FTA/A2_complex_max_modulus.lean": "forbidden", "cells/FTA/A3_topology_open_closed.lean": "forbidden", "cells/Vandermonde/V1_rings_poly_coeff.lean": "accept", "cells/Vandermonde/V2_comb_pascal_induction.lean": "accept", "cells/Vandermonde/V3_comb_double_count.lean": "accept"}}
+круг 03 засчитан
+== конец (322 с)
+{"round": 3, "total_s": 322, "guard": "ok", "frozen": "ok"}
