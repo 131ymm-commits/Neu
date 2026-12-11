@@ -1,0 +1,177 @@
+       compile  ожидалось         accept  НЕТ     3.8 с  nt  mutants/cells__CRT__C1_nt_bezout__del55.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  nt  mutants/cells__CRT__C1_nt_bezout__del60.lean
+       compile  ожидалось         accept  НЕТ     3.6 с    mutants/cells__CRT__C1_nt_bezout__del62.lean
+       compile  ожидалось         accept  НЕТ     3.6 с    mutants/cells__CRT__C1_nt_bezout__delall.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  fields,nt  mutants/cells__CRT__C2_nt_euler_formula__del22.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  fields,nt  mutants/cells__CRT__C2_nt_euler_formula__del27.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  fields,nt  mutants/cells__CRT__C2_nt_euler_formula__del31.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  fields,nt  mutants/cells__CRT__C2_nt_euler_formula__del32.lean
+       compile  ожидалось         accept  НЕТ     3.6 с  nt  mutants/cells__CRT__C2_nt_euler_formula__del34.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  fields,nt  mutants/cells__CRT__C2_nt_euler_formula__del38.lean
+       compile  ожидалось         accept  НЕТ     3.9 с  fields,nt  mutants/cells__CRT__C2_nt_euler_formula__del39.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  fields,nt  mutants/cells__CRT__C2_nt_euler_formula__del41.lean
+       compile  ожидалось         accept  НЕТ     3.5 с    mutants/cells__CRT__C2_nt_euler_formula__delall.lean
+       compile  ожидалось         accept  НЕТ     3.6 с  comb,nt  mutants/cells__CRT__C3_comb_counting__del45.lean
+       compile  ожидалось         accept  НЕТ     3.6 с  nt  mutants/cells__CRT__C3_comb_counting__del47.lean
+       compile  ожидалось         accept  НЕТ     3.6 с  nt  mutants/cells__CRT__C3_comb_counting__delall.lean
+       compile  ожидалось         accept  НЕТ     3.6 с    mutants/cells__CRT__C4_rings_iscoprime__del62.lean
+        accept  ожидалось         accept  OK      3.7 с  comb,groups,nt  mutants/cells__CRT__C5_groups_cyclic_order__del33.lean
+        accept  ожидалось         accept  OK      3.8 с  comb,groups,nt  mutants/cells__CRT__C5_groups_cyclic_order__del34.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  groups,nt  mutants/cells__CRT__C5_groups_cyclic_order__del42.lean
+       compile  ожидалось         accept  НЕТ     3.5 с  nt  mutants/cells__CRT__C5_groups_cyclic_order__delall.lean
+       compile  ожидалось         accept  НЕТ     3.8 с  rings  mutants/cells__FTA__A1_complex_liouville__del26.lean
+       compile  ожидалось         accept  НЕТ     4.1 с  topology  mutants/cells__FTA__A2_complex_max_modulus__del35.lean
+       compile  ожидалось         accept  НЕТ     5.6 с  analysis,complex,rings,topology  mutants/cells__FTA__A3_topology_open_closed__del33.lean
+       compile  ожидалось         accept  НЕТ     5.5 с  analysis,complex,rings,topology  mutants/cells__FTA__A3_topology_open_closed__del34.lean
+       compile  ожидалось         accept  НЕТ     5.5 с  analysis,complex,rings  mutants/cells__FTA__A3_topology_open_closed__del37.lean
+       compile  ожидалось         accept  НЕТ     5.4 с  analysis,complex,rings  mutants/cells__FTA__A3_topology_open_closed__delall.lean
+       compile  ожидалось         accept  НЕТ     5.0 с  analysis,complex,rings,topology  mutants/cells__FTA__A4_analysis_dalembert__del46.lean
+       compile  ожидалось         accept  НЕТ     6.0 с  analysis,complex,rings,topology  mutants/cells__FTA__A4_analysis_dalembert__del47.lean
+       compile  ожидалось         accept  НЕТ     5.4 с  analysis,complex,rings,topology  mutants/cells__FTA__A4_analysis_dalembert__del48.lean
+        accept  ожидалось         accept  OK      6.0 с  analysis,complex,rings,topology  mutants/cells__FTA__A4_analysis_dalembert__del69.lean
+        accept  ожидалось         accept  OK      5.9 с  analysis,complex,rings,topology  mutants/cells__FTA__A4_analysis_dalembert__del70.lean
+       compile  ожидалось         accept  НЕТ     6.0 с  analysis,complex,rings,topology  mutants/cells__FTA__A4_analysis_dalembert__del86.lean
+       compile  ожидалось         accept  НЕТ     6.0 с  analysis,complex,rings,topology  mutants/cells__FTA__A4_analysis_dalembert__del88.lean
+       compile  ожидалось         accept  НЕТ     5.8 с  analysis,complex,rings,topology  mutants/cells__FTA__A4_analysis_dalembert__del93.lean
+       compile  ожидалось         accept  НЕТ     5.8 с  analysis,complex,rings,topology  mutants/cells__FTA__A4_analysis_dalembert__del94.lean
+       compile  ожидалось         accept  НЕТ     4.9 с  complex,rings,topology  mutants/cells__FTA__A4_analysis_dalembert__delall.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  nt  mutants/cells__FermatLittle__F1_groups_lagrange__del26.lean
+       compile  ожидалось         accept  НЕТ     3.6 с  nt  mutants/cells__FermatLittle__F2_comb_binomial__del19.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  comb,nt  mutants/cells__FermatLittle__F2_comb_binomial__del22.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  comb,nt  mutants/cells__FermatLittle__F2_comb_binomial__del23.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  comb,nt  mutants/cells__FermatLittle__F2_comb_binomial__del27.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  comb,nt  mutants/cells__FermatLittle__F2_comb_binomial__del29.lean
+       compile  ожидалось         accept  НЕТ     3.6 с  nt  mutants/cells__FermatLittle__F2_comb_binomial__delall.lean
+       compile  ожидалось         accept  НЕТ     3.6 с  nt  mutants/cells__FermatLittle__F3_rings_binomial__del23.lean
+       compile  ожидалось         accept  НЕТ     3.9 с  comb,groups,nt  mutants/cells__FermatLittle__F4_groups_necklace__del34.lean
+       compile  ожидалось         accept  НЕТ     3.9 с  comb,groups,nt  mutants/cells__FermatLittle__F4_groups_necklace__del38.lean
+       compile  ожидалось         accept  НЕТ     3.9 с  comb,groups  mutants/cells__FermatLittle__F4_groups_necklace__del49.lean
+       compile  ожидалось         accept  НЕТ     3.6 с    mutants/cells__FermatLittle__F4_groups_necklace__del54.lean
+       compile  ожидалось         accept  НЕТ     3.6 с    mutants/cells__FermatLittle__F4_groups_necklace__delall.lean
+       compile  ожидалось         accept  НЕТ     3.6 с    mutants/cells__FermatLittle__F5_nt_rearrangement__del21.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  comb,fields,nt  mutants/cells__FermatLittle__F5_nt_rearrangement__del24.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  nt  mutants/cells__FermatLittle__F5_nt_rearrangement__del40.lean
+       compile  ожидалось         accept  НЕТ     3.7 с    mutants/cells__FermatLittle__F5_nt_rearrangement__delall.lean
+       compile  ожидалось         accept  НЕТ     3.9 с  fields,groups,nt  mutants/cells__InfPrimes__groups_mersenne__del55.lean
+       compile  ожидалось         accept  НЕТ     4.0 с  fields,groups,nt  mutants/cells__InfPrimes__groups_mersenne__del57.lean
+        accept  ожидалось         accept  OK      3.9 с  comb,fields,groups,nt  mutants/cells__InfPrimes__groups_mersenne__del65.lean
+       compile  ожидалось         accept  НЕТ     4.0 с  comb,fields,groups,nt  mutants/cells__InfPrimes__groups_mersenne__delall.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  comb,nt  mutants/cells__InfPrimes__nt_fermat_numbers__del20.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  comb,nt  mutants/cells__InfPrimes__nt_fermat_numbers__del26.lean
+        accept  ожидалось         accept  OK      3.7 с  comb,nt  mutants/cells__InfPrimes__nt_fermat_numbers__del30.lean
+        accept  ожидалось         accept  OK      3.7 с  comb,nt  mutants/cells__InfPrimes__nt_fermat_numbers__del31.lean
+        accept  ожидалось         accept  OK      3.7 с  comb,nt  mutants/cells__InfPrimes__nt_fermat_numbers__del32.lean
+        accept  ожидалось         accept  OK      3.7 с  comb,nt  mutants/cells__InfPrimes__nt_fermat_numbers__del33.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  comb,nt  mutants/cells__InfPrimes__nt_fermat_numbers__del42.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  comb,nt  mutants/cells__InfPrimes__nt_fermat_numbers__del44.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  comb,nt  mutants/cells__InfPrimes__nt_fermat_numbers__del50.lean
+       compile  ожидалось         accept  НЕТ     3.5 с    mutants/cells__InfPrimes__nt_fermat_numbers__delall.lean
+       compile  ожидалось         accept  НЕТ     3.5 с    mutants/cells__Sqrt2__S1_nt_parity_descent__del23.lean
+       compile  ожидалось         accept  НЕТ     3.8 с    mutants/cells__Sqrt2__S1_nt_parity_descent__del31.lean
+       compile  ожидалось         accept  НЕТ     3.5 с    mutants/cells__Sqrt2__S1_nt_parity_descent__delall.lean
+       compile  ожидалось         accept  НЕТ     3.7 с    mutants/cells__Sqrt2__S2_order_well_order_identity__del20.lean
+       compile  ожидалось         accept  НЕТ     3.7 с    mutants/cells__Sqrt2__S2_order_well_order_identity__del50.lean
+       compile  ожидалось         accept  НЕТ     4.0 с  order  mutants/cells__Sqrt2__S2_order_well_order_identity__del53.lean
+       compile  ожидалось         accept  НЕТ     3.7 с    mutants/cells__Sqrt2__S2_order_well_order_identity__delall.lean
+       compile  ожидалось         accept  НЕТ     3.8 с    mutants/cells__Sqrt2__S3_rings_rational_root__del28.lean
+       compile  ожидалось         accept  НЕТ     4.2 с  rings  mutants/cells__Sqrt2__S3_rings_rational_root__del31.lean
+       compile  ожидалось         accept  НЕТ     4.1 с    mutants/cells__Sqrt2__S3_rings_rational_root__del35.lean
+       compile  ожидалось         accept  НЕТ     4.1 с    mutants/cells__Sqrt2__S3_rings_rational_root__delall.lean
+       compile  ожидалось         accept  НЕТ     4.8 с  topology  mutants/cells__Sqrt2__S4_analysis_approximation__del45.lean
+        accept  ожидалось         accept  OK      3.7 с  nt  mutants/cells__Sqrt2__S5_nt_valuation__del19.lean
+       compile  ожидалось         accept  НЕТ     3.5 с    mutants/cells__Sqrt2__S5_nt_valuation__del22.lean
+       compile  ожидалось         accept  НЕТ     3.5 с    mutants/cells__Sqrt2__S5_nt_valuation__del23.lean
+       compile  ожидалось         accept  НЕТ     3.5 с    mutants/cells__Sqrt2__S5_nt_valuation__delall.lean
+       compile  ожидалось         accept  НЕТ     4.2 с  nt,rings  mutants/cells__TwoSquares__T1_rings_gaussian__del27.lean
+       compile  ожидалось         accept  НЕТ     4.1 с  nt  mutants/cells__TwoSquares__T1_rings_gaussian__del29.lean
+       compile  ожидалось         accept  НЕТ     4.1 с  nt  mutants/cells__TwoSquares__T1_rings_gaussian__delall.lean
+       compile  ожидалось         accept  НЕТ     8.1 с  comb,nt  mutants/cells__TwoSquares__T2_comb_thue__del39.lean
+       compile  ожидалось         accept  НЕТ     3.7 с    mutants/cells__TwoSquares__T2_comb_thue__del42.lean
+       compile  ожидалось         accept  НЕТ     3.7 с    mutants/cells__TwoSquares__T2_comb_thue__del44.lean
+       compile  ожидалось         accept  НЕТ     8.1 с  comb,nt  mutants/cells__TwoSquares__T2_comb_thue__del46.lean
+       compile  ожидалось         accept  НЕТ     8.2 с  comb,nt  mutants/cells__TwoSquares__T2_comb_thue__del47.lean
+       compile  ожидалось         accept  НЕТ     7.9 с  comb,nt  mutants/cells__TwoSquares__T2_comb_thue__del48.lean
+       compile  ожидалось         accept  НЕТ     7.8 с  comb,nt  mutants/cells__TwoSquares__T2_comb_thue__del49.lean
+       compile  ожидалось         accept  НЕТ     7.8 с  comb,nt  mutants/cells__TwoSquares__T2_comb_thue__del50.lean
+       compile  ожидалось         accept  НЕТ     7.8 с  comb,nt  mutants/cells__TwoSquares__T2_comb_thue__del51.lean
+       compile  ожидалось         accept  НЕТ     3.8 с    mutants/cells__TwoSquares__T2_comb_thue__delall.lean
+       compile  ожидалось         accept  НЕТ     7.2 с  analysis,comb,linalg,measure,nt  mutants/cells__TwoSquares__T4_measure_minkowski__del63.lean
+       compile  ожидалось         accept  НЕТ     3.8 с    mutants/cells__TwoSquares__T4_measure_minkowski__del73.lean
+       compile  ожидалось         accept  НЕТ     3.8 с    mutants/cells__TwoSquares__T4_measure_minkowski__delall.lean
+       compile  ожидалось         accept  НЕТ     3.6 с    mutants/cells__Vandermonde__V1_rings_poly_coeff__del21.lean
+       compile  ожидалось         accept  НЕТ     3.6 с  comb  mutants/cells__Vandermonde__V2_comb_pascal_induction__del29.lean
+       compile  ожидалось         accept  НЕТ     3.8 с  comb  mutants/cells__Vandermonde__V2_comb_pascal_induction__del31.lean
+       compile  ожидалось         accept  НЕТ     3.6 с  comb  mutants/cells__Vandermonde__V2_comb_pascal_induction__delall.lean
+       compile  ожидалось         accept  НЕТ     3.6 с    mutants/cells__Vandermonde__V3_comb_double_count__del21.lean
+       compile  ожидалось         accept  НЕТ     3.6 с    mutants/cells__Vandermonde__V3_comb_double_count__del22.lean
+       compile  ожидалось         accept  НЕТ     3.6 с  comb  mutants/cells__Vandermonde__V3_comb_double_count__del28.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  comb  mutants/cells__Vandermonde__V3_comb_double_count__del29.lean
+       compile  ожидалось         accept  НЕТ     3.6 с  comb  mutants/cells__Vandermonde__V3_comb_double_count__del32.lean
+       compile  ожидалось         accept  НЕТ     3.6 с  comb  mutants/cells__Vandermonde__V3_comb_double_count__del41.lean
+       compile  ожидалось         accept  НЕТ     3.6 с  comb  mutants/cells__Vandermonde__V3_comb_double_count__del42.lean
+       compile  ожидалось         accept  НЕТ     3.6 с  comb  mutants/cells__Vandermonde__V3_comb_double_count__del44.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  comb  mutants/cells__Vandermonde__V3_comb_double_count__del47.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  comb  mutants/cells__Vandermonde__V3_comb_double_count__del49.lean
+       compile  ожидалось         accept  НЕТ     3.6 с  comb  mutants/cells__Vandermonde__V3_comb_double_count__del50.lean
+       compile  ожидалось         accept  НЕТ     3.6 с  comb  mutants/cells__Vandermonde__V3_comb_double_count__del51.lean
+       compile  ожидалось         accept  НЕТ     3.6 с  comb  mutants/cells__Vandermonde__V3_comb_double_count__del52.lean
+       compile  ожидалось         accept  НЕТ     3.6 с    mutants/cells__Vandermonde__V3_comb_double_count__del54.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  comb  mutants/cells__Vandermonde__V3_comb_double_count__del55.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  comb  mutants/cells__Vandermonde__V3_comb_double_count__del56.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  comb  mutants/cells__Vandermonde__V3_comb_double_count__del57.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  comb  mutants/cells__Vandermonde__V3_comb_double_count__del58.lean
+       compile  ожидалось         accept  НЕТ     3.6 с  comb  mutants/cells__Vandermonde__V3_comb_double_count__del59.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  comb  mutants/cells__Vandermonde__V3_comb_double_count__del61.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  comb  mutants/cells__Vandermonde__V3_comb_double_count__del63.lean
+       compile  ожидалось         accept  НЕТ     3.6 с  comb  mutants/cells__Vandermonde__V3_comb_double_count__del65.lean
+       compile  ожидалось         accept  НЕТ     3.5 с  comb  mutants/cells__Vandermonde__V3_comb_double_count__del68.lean
+       compile  ожидалось         accept  НЕТ     3.6 с    mutants/cells__Vandermonde__V3_comb_double_count__delall.lean
+       compile  ожидалось         accept  НЕТ     4.6 с  analysis,comb,nt  mutants/cells__Vandermonde__V4_analysis_leibniz__del21.lean
+        accept  ожидалось         accept  OK      4.6 с  analysis,comb,nt  mutants/cells__Vandermonde__V4_analysis_leibniz__del33.lean
+        accept  ожидалось         accept  OK      4.6 с  analysis,comb,nt  mutants/cells__Vandermonde__V4_analysis_leibniz__del37.lean
+       compile  ожидалось         accept  НЕТ     4.6 с  comb,nt  mutants/cells__Vandermonde__V4_analysis_leibniz__del40.lean
+       compile  ожидалось         accept  НЕТ     4.5 с  comb,nt  mutants/cells__Vandermonde__V4_analysis_leibniz__delall.lean
+       compile  ожидалось         accept  НЕТ     3.9 с  comb,nt  mutants/cells__Wilson__W1_nt_pairing__del21.lean
+       compile  ожидалось         accept  НЕТ     4.0 с  comb,nt  mutants/cells__Wilson__W1_nt_pairing__del27.lean
+       compile  ожидалось         accept  НЕТ     3.9 с  comb,nt  mutants/cells__Wilson__W1_nt_pairing__del33.lean
+       compile  ожидалось         accept  НЕТ     3.8 с  comb,nt  mutants/cells__Wilson__W1_nt_pairing__del34.lean
+       compile  ожидалось         accept  НЕТ     3.8 с  comb,nt  mutants/cells__Wilson__W1_nt_pairing__del39.lean
+       compile  ожидалось         accept  НЕТ     3.9 с  comb,nt  mutants/cells__Wilson__W1_nt_pairing__del42.lean
+       compile  ожидалось         accept  НЕТ     3.6 с    mutants/cells__Wilson__W1_nt_pairing__del85.lean
+       compile  ожидалось         accept  НЕТ     3.6 с    mutants/cells__Wilson__W1_nt_pairing__delall.lean
+       compile  ожидалось         accept  НЕТ     4.3 с  comb,fields,groups,nt  mutants/cells__Wilson__W2_groups_generator__del100.lean
+       compile  ожидалось         accept  НЕТ     3.8 с  comb,nt  mutants/cells__Wilson__W2_groups_generator__del50.lean
+        accept  ожидалось         accept  OK      4.3 с  comb,fields,groups,nt  mutants/cells__Wilson__W2_groups_generator__del53.lean
+       compile  ожидалось         accept  НЕТ     3.9 с  comb,groups,nt  mutants/cells__Wilson__W2_groups_generator__del54.lean
+       compile  ожидалось         accept  НЕТ     4.3 с  comb,fields,groups,nt  mutants/cells__Wilson__W2_groups_generator__del75.lean
+       compile  ожидалось         accept  НЕТ     4.0 с  comb,nt  mutants/cells__Wilson__W2_groups_generator__del78.lean
+       compile  ожидалось         accept  НЕТ     4.3 с  comb,fields,groups,nt  mutants/cells__Wilson__W2_groups_generator__del99.lean
+       compile  ожидалось         accept  НЕТ     3.8 с  comb,nt  mutants/cells__Wilson__W2_groups_generator__delall.lean
+       compile  ожидалось         accept  НЕТ     4.4 с  comb,nt,rings  mutants/cells__Wilson__W3_fields_poly_roots__del71.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  comb,nt  mutants/external__formalbook_FB1__del44.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  comb,nt  mutants/external__formalbook_FB1__del45.lean
+       compile  ожидалось         accept  НЕТ     5.0 с  comb,nt  mutants/external__formalbook_FB1__del49.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  comb,nt  mutants/external__formalbook_FB1__del51.lean
+       compile  ожидалось         accept  НЕТ     3.7 с  comb  mutants/external__formalbook_FB1__delall.lean
+       compile  ожидалось         accept  НЕТ     3.9 с  comb,nt,rings  mutants/external__formalbook_FB3__del93.lean
+       compile  ожидалось         accept  НЕТ     4.0 с  comb,nt,rings  mutants/external__formalbook_FB3__del94.lean
+       compile  ожидалось         accept  НЕТ     4.0 с  comb,groups,nt,rings  mutants/external__formalbook_FB3__del95.lean
+       compile  ожидалось         accept  НЕТ     4.0 с  comb,nt,rings  mutants/external__formalbook_FB3__delall.lean
+       compile  ожидалось         accept  НЕТ     4.8 с  nt,order,topology  mutants/external__formalbook_FB5__del119.lean
+       compile  ожидалось         accept  НЕТ     4.8 с  order,topology  mutants/external__formalbook_FB5__del122.lean
+       compile  ожидалось         accept  НЕТ     4.8 с  nt,order,topology  mutants/external__formalbook_FB5__del84.lean
+       compile  ожидалось         accept  НЕТ     4.9 с  order  mutants/external__formalbook_FB5__delall.lean
+       compile  ожидалось         accept  НЕТ     3.5 с    mutants/probe__C10_deco_orelim__del32.lean
+       compile  ожидалось         accept  НЕТ     3.5 с    mutants/probe__C11_deco_match__del32.lean
+     no_report  ожидалось         accept  НЕТ     3.5 с    mutants/probe__C12_deco_const__del33.lean
+       compile  ожидалось         accept  НЕТ     3.6 с  nt  mutants/probe__C2_euclid__del17.lean
+       compile  ожидалось         accept  НЕТ     3.6 с  nt  mutants/probe__C2_euclid__del19.lean
+       compile  ожидалось         accept  НЕТ     3.6 с  nt  mutants/probe__C2_euclid__del23.lean
+        accept  ожидалось         accept  OK      3.7 с  nt  mutants/probe__C2_euclid__del26.lean
+        accept  ожидалось         accept  OK      3.6 с  nt  mutants/probe__C2_euclid__del27.lean
+        accept  ожидалось         accept  OK      3.6 с  nt  mutants/probe__C2_euclid__del28.lean
+       compile  ожидалось         accept  НЕТ     3.6 с  nt  mutants/probe__C2_euclid__del29.lean
+       compile  ожидалось         accept  НЕТ     3.6 с    mutants/probe__C2_euclid__delall.lean
+       compile  ожидалось         accept  НЕТ     3.6 с    mutants/probe__C3c_deco_if__del33.lean
+domain_missing  ожидалось         accept  НЕТ     3.6 с  nt  mutants/probe__C9_deco_first__del32.lean
+{"cells": 176, "ok": 16, "verdicts": {"mutants/cells__CRT__C1_nt_bezout__del55.lean": "compile", "mutants/cells__CRT__C1_nt_bezout__del60.lean": "compile", "mutants/cells__CRT__C1_nt_bezout__del62.lean": "compile", "mutants/cells__CRT__C1_nt_bezout__delall.lean": "compile", "mutants/cells__CRT__C2_nt_euler_formula__del22.lean": "compile", "mutants/cells__CRT__C2_nt_euler_formula__del27.lean": "compile", "mutants/cells__CRT__C2_nt_euler_formula__del31.lean": "compile", "mutants/cells__CRT__C2_nt_euler_formula__del32.lean": "compile", "mutants/cells__CRT__C2_nt_euler_formula__del34.lean": "compile", "mutants/cells__CRT__C2_nt_euler_formula__del38.lean": "compile", "mutants/cells__CRT__C2_nt_euler_formula__del39.lean": "compile", "mutants/cells__CRT__C2_nt_euler_formula__del41.lean": "compile", "mutants/cells__CRT__C2_nt_euler_formula__delall.lean": "compile", "mutants/cells__CRT__C3_comb_counting__del45.lean": "compile", "mutants/cells__CRT__C3_comb_counting__del47.lean": "compile", "mutants/cells__CRT__C3_comb_counting__delall.lean": "compile", "mutants/cells__CRT__C4_rings_iscoprime__del62.lean": "compile", "mutants/cells__CRT__C5_groups_cyclic_order__del33.lean": "accept", "mutants/cells__CRT__C5_groups_cyclic_order__del34.lean": "accept", "mutants/cells__CRT__C5_groups_cyclic_order__del42.lean": "compile", "mutants/cells__CRT__C5_groups_cyclic_order__delall.lean": "compile", "mutants/cells__FTA__A1_complex_liouville__del26.lean": "compile", "mutants/cells__FTA__A2_complex_max_modulus__del35.lean": "compile", "mutants/cells__FTA__A3_topology_open_closed__del33.lean": "compile", "mutants/cells__FTA__A3_topology_open_closed__del34.lean": "compile", "mutants/cells__FTA__A3_topology_open_closed__del37.lean": "compile", "mutants/cells__FTA__A3_topology_open_closed__delall.lean": "compile", "mutants/cells__FTA__A4_analysis_dalembert__del46.lean": "compile", "mutants/cells__FTA__A4_analysis_dalembert__del47.lean": "compile", "mutants/cells__FTA__A4_analysis_dalembert__del48.lean": "compile", "mutants/cells__FTA__A4_analysis_dalembert__del69.lean": "accept", "mutants/cells__FTA__A4_analysis_dalembert__del70.lean": "accept", "mutants/cells__FTA__A4_analysis_dalembert__del86.lean": "compile", "mutants/cells__FTA__A4_analysis_dalembert__del88.lean": "compile", "mutants/cells__FTA__A4_analysis_dalembert__del93.lean": "compile", "mutants/cells__FTA__A4_analysis_dalembert__del94.lean": "compile", "mutants/cells__FTA__A4_analysis_dalembert__delall.lean": "compile", "mutants/cells__FermatLittle__F1_groups_lagrange__del26.lean": "compile", "mutants/cells__FermatLittle__F2_comb_binomial__del19.lean": "compile", "mutants/cells__FermatLittle__F2_comb_binomial__del22.lean": "compile", "mutants/cells__FermatLittle__F2_comb_binomial__del23.lean": "compile", "mutants/cells__FermatLittle__F2_comb_binomial__del27.lean": "compile", "mutants/cells__FermatLittle__F2_comb_binomial__del29.lean": "compile", "mutants/cells__FermatLittle__F2_comb_binomial__delall.lean": "compile", "mutants/cells__FermatLittle__F3_rings_binomial__del23.lean": "compile", "mutants/cells__FermatLittle__F4_groups_necklace__del34.lean": "compile", "mutants/cells__FermatLittle__F4_groups_necklace__del38.lean": "compile", "mutants/cells__FermatLittle__F4_groups_necklace__del49.lean": "compile", "mutants/cells__FermatLittle__F4_groups_necklace__del54.lean": "compile", "mutants/cells__FermatLittle__F4_groups_necklace__delall.lean": "compile", "mutants/cells__FermatLittle__F5_nt_rearrangement__del21.lean": "compile", "mutants/cells__FermatLittle__F5_nt_rearrangement__del24.lean": "compile", "mutants/cells__FermatLittle__F5_nt_rearrangement__del40.lean": "compile", "mutants/cells__FermatLittle__F5_nt_rearrangement__delall.lean": "compile", "mutants/cells__InfPrimes__groups_mersenne__del55.lean": "compile", "mutants/cells__InfPrimes__groups_mersenne__del57.lean": "compile", "mutants/cells__InfPrimes__groups_mersenne__del65.lean": "accept", "mutants/cells__InfPrimes__groups_mersenne__delall.lean": "compile", "mutants/cells__InfPrimes__nt_fermat_numbers__del20.lean": "compile", "mutants/cells__InfPrimes__nt_fermat_numbers__del26.lean": "compile", "mutants/cells__InfPrimes__nt_fermat_numbers__del30.lean": "accept", "mutants/cells__InfPrimes__nt_fermat_numbers__del31.lean": "accept", "mutants/cells__InfPrimes__nt_fermat_numbers__del32.lean": "accept", "mutants/cells__InfPrimes__nt_fermat_numbers__del33.lean": "accept", "mutants/cells__InfPrimes__nt_fermat_numbers__del42.lean": "compile", "mutants/cells__InfPrimes__nt_fermat_numbers__del44.lean": "compile", "mutants/cells__InfPrimes__nt_fermat_numbers__del50.lean": "compile", "mutants/cells__InfPrimes__nt_fermat_numbers__delall.lean": "compile", "mutants/cells__Sqrt2__S1_nt_parity_descent__del23.lean": "compile", "mutants/cells__Sqrt2__S1_nt_parity_descent__del31.lean": "compile", "mutants/cells__Sqrt2__S1_nt_parity_descent__delall.lean": "compile", "mutants/cells__Sqrt2__S2_order_well_order_identity__del20.lean": "compile", "mutants/cells__Sqrt2__S2_order_well_order_identity__del50.lean": "compile", "mutants/cells__Sqrt2__S2_order_well_order_identity__del53.lean": "compile", "mutants/cells__Sqrt2__S2_order_well_order_identity__delall.lean": "compile", "mutants/cells__Sqrt2__S3_rings_rational_root__del28.lean": "compile", "mutants/cells__Sqrt2__S3_rings_rational_root__del31.lean": "compile", "mutants/cells__Sqrt2__S3_rings_rational_root__del35.lean": "compile", "mutants/cells__Sqrt2__S3_rings_rational_root__delall.lean": "compile", "mutants/cells__Sqrt2__S4_analysis_approximation__del45.lean": "compile", "mutants/cells__Sqrt2__S5_nt_valuation__del19.lean": "accept", "mutants/cells__Sqrt2__S5_nt_valuation__del22.lean": "compile", "mutants/cells__Sqrt2__S5_nt_valuation__del23.lean": "compile", "mutants/cells__Sqrt2__S5_nt_valuation__delall.lean": "compile", "mutants/cells__TwoSquares__T1_rings_gaussian__del27.lean": "compile", "mutants/cells__TwoSquares__T1_rings_gaussian__del29.lean": "compile", "mutants/cells__TwoSquares__T1_rings_gaussian__delall.lean": "compile", "mutants/cells__TwoSquares__T2_comb_thue__del39.lean": "compile", "mutants/cells__TwoSquares__T2_comb_thue__del42.lean": "compile", "mutants/cells__TwoSquares__T2_comb_thue__del44.lean": "compile", "mutants/cells__TwoSquares__T2_comb_thue__del46.lean": "compile", "mutants/cells__TwoSquares__T2_comb_thue__del47.lean": "compile", "mutants/cells__TwoSquares__T2_comb_thue__del48.lean": "compile", "mutants/cells__TwoSquares__T2_comb_thue__del49.lean": "compile", "mutants/cells__TwoSquares__T2_comb_thue__del50.lean": "compile", "mutants/cells__TwoSquares__T2_comb_thue__del51.lean": "compile", "mutants/cells__TwoSquares__T2_comb_thue__delall.lean": "compile", "mutants/cells__TwoSquares__T4_measure_minkowski__del63.lean": "compile", "mutants/cells__TwoSquares__T4_measure_minkowski__del73.lean": "compile", "mutants/cells__TwoSquares__T4_measure_minkowski__delall.lean": "compile", "mutants/cells__Vandermonde__V1_rings_poly_coeff__del21.lean": "compile", "mutants/cells__Vandermonde__V2_comb_pascal_induction__del29.lean": "compile", "mutants/cells__Vandermonde__V2_comb_pascal_induction__del31.lean": "compile", "mutants/cells__Vandermonde__V2_comb_pascal_induction__delall.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__del21.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__del22.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__del28.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__del29.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__del32.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__del41.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__del42.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__del44.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__del47.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__del49.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__del50.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__del51.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__del52.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__del54.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__del55.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__del56.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__del57.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__del58.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__del59.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__del61.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__del63.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__del65.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__del68.lean": "compile", "mutants/cells__Vandermonde__V3_comb_double_count__delall.lean": "compile", "mutants/cells__Vandermonde__V4_analysis_leibniz__del21.lean": "compile", "mutants/cells__Vandermonde__V4_analysis_leibniz__del33.lean": "accept", "mutants/cells__Vandermonde__V4_analysis_leibniz__del37.lean": "accept", "mutants/cells__Vandermonde__V4_analysis_leibniz__del40.lean": "compile", "mutants/cells__Vandermonde__V4_analysis_leibniz__delall.lean": "compile", "mutants/cells__Wilson__W1_nt_pairing__del21.lean": "compile", "mutants/cells__Wilson__W1_nt_pairing__del27.lean": "compile", "mutants/cells__Wilson__W1_nt_pairing__del33.lean": "compile", "mutants/cells__Wilson__W1_nt_pairing__del34.lean": "compile", "mutants/cells__Wilson__W1_nt_pairing__del39.lean": "compile", "mutants/cells__Wilson__W1_nt_pairing__del42.lean": "compile", "mutants/cells__Wilson__W1_nt_pairing__del85.lean": "compile", "mutants/cells__Wilson__W1_nt_pairing__delall.lean": "compile", "mutants/cells__Wilson__W2_groups_generator__del100.lean": "compile", "mutants/cells__Wilson__W2_groups_generator__del50.lean": "compile", "mutants/cells__Wilson__W2_groups_generator__del53.lean": "accept", "mutants/cells__Wilson__W2_groups_generator__del54.lean": "compile", "mutants/cells__Wilson__W2_groups_generator__del75.lean": "compile", "mutants/cells__Wilson__W2_groups_generator__del78.lean": "compile", "mutants/cells__Wilson__W2_groups_generator__del99.lean": "compile", "mutants/cells__Wilson__W2_groups_generator__delall.lean": "compile", "mutants/cells__Wilson__W3_fields_poly_roots__del71.lean": "compile", "mutants/external__formalbook_FB1__del44.lean": "compile", "mutants/external__formalbook_FB1__del45.lean": "compile", "mutants/external__formalbook_FB1__del49.lean": "compile", "mutants/external__formalbook_FB1__del51.lean": "compile", "mutants/external__formalbook_FB1__delall.lean": "compile", "mutants/external__formalbook_FB3__del93.lean": "compile", "mutants/external__formalbook_FB3__del94.lean": "compile", "mutants/external__formalbook_FB3__del95.lean": "compile", "mutants/external__formalbook_FB3__delall.lean": "compile", "mutants/external__formalbook_FB5__del119.lean": "compile", "mutants/external__formalbook_FB5__del122.lean": "compile", "mutants/external__formalbook_FB5__del84.lean": "compile", "mutants/external__formalbook_FB5__delall.lean": "compile", "mutants/probe__C10_deco_orelim__del32.lean": "compile", "mutants/probe__C11_deco_match__del32.lean": "compile", "mutants/probe__C12_deco_const__del33.lean": "no_report", "mutants/probe__C2_euclid__del17.lean": "compile", "mutants/probe__C2_euclid__del19.lean": "compile", "mutants/probe__C2_euclid__del23.lean": "compile", "mutants/probe__C2_euclid__del26.lean": "accept", "mutants/probe__C2_euclid__del27.lean": "accept", "mutants/probe__C2_euclid__del28.lean": "accept", "mutants/probe__C2_euclid__del29.lean": "compile", "mutants/probe__C2_euclid__delall.lean": "compile", "mutants/probe__C3c_deco_if__del33.lean": "compile", "mutants/probe__C9_deco_first__del32.lean": "domain_missing"}}

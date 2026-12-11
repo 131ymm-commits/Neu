@@ -1,0 +1,3103 @@
+{
+ "cells": [
+  {
+   "cell": "probe/C10_deco_orelim.lean",
+   "domain": "topology",
+   "refs": [
+    "isOpen_univ"
+   ],
+   "untestable": [],
+   "lines": [
+    32
+   ],
+   "mutants": [
+    "probe__C10_deco_orelim__del32.lean"
+   ]
+  },
+  {
+   "cell": "probe/C11_deco_match.lean",
+   "domain": "topology",
+   "refs": [
+    "isOpen_univ"
+   ],
+   "untestable": [],
+   "lines": [
+    32
+   ],
+   "mutants": [
+    "probe__C11_deco_match__del32.lean"
+   ]
+  },
+  {
+   "cell": "probe/C12_deco_const.lean",
+   "domain": "topology",
+   "refs": [
+    "isOpen_univ"
+   ],
+   "untestable": [],
+   "lines": [
+    33
+   ],
+   "mutants": [
+    "probe__C12_deco_const__del33.lean"
+   ]
+  },
+  {
+   "cell": "probe/C2_euclid.lean",
+   "domain": "nt",
+   "refs": [
+    "Nat.Prime.one_lt",
+    "Nat.dvd_factorial",
+    "Nat.factorial_pos",
+    "Nat.minFac_dvd",
+    "Nat.minFac_pos",
+    "Nat.minFac_prime"
+   ],
+   "untestable": [],
+   "lines": [
+    17,
+    19,
+    23,
+    26,
+    27,
+    28,
+    29
+   ],
+   "mutants": [
+    "probe__C2_euclid__del17.lean",
+    "probe__C2_euclid__del19.lean",
+    "probe__C2_euclid__del23.lean",
+    "probe__C2_euclid__del26.lean",
+    "probe__C2_euclid__del27.lean",
+    "probe__C2_euclid__del28.lean",
+    "probe__C2_euclid__del29.lean",
+    "probe__C2_euclid__delall.lean"
+   ]
+  },
+  {
+   "cell": "probe/C3c_deco_if.lean",
+   "domain": "topology",
+   "refs": [
+    "isOpen_univ"
+   ],
+   "untestable": [],
+   "lines": [
+    33
+   ],
+   "mutants": [
+    "probe__C3c_deco_if__del33.lean"
+   ]
+  },
+  {
+   "cell": "probe/C9_deco_first.lean",
+   "domain": "topology",
+   "refs": [
+    "isOpen_univ"
+   ],
+   "untestable": [],
+   "lines": [
+    32
+   ],
+   "mutants": [
+    "probe__C9_deco_first__del32.lean"
+   ]
+  },
+  {
+   "cell": "cells/InfPrimes/groups_mersenne.lean",
+   "domain": "groups",
+   "refs": [
+    "orderOf_dvd_card",
+    "orderOf_dvd_of_pow_eq_one",
+    "orderOf_eq_one_iff"
+   ],
+   "untestable": [],
+   "lines": [
+    55,
+    57,
+    65
+   ],
+   "mutants": [
+    "cells__InfPrimes__groups_mersenne__del55.lean",
+    "cells__InfPrimes__groups_mersenne__del57.lean",
+    "cells__InfPrimes__groups_mersenne__del65.lean",
+    "cells__InfPrimes__groups_mersenne__delall.lean"
+   ]
+  },
+  {
+   "cell": "cells/InfPrimes/nt_fermat_numbers.lean",
+   "domain": "nt",
+   "refs": [
+    "Nat.Prime.one_lt",
+    "Nat.coprime_fermatNumber_fermatNumber",
+    "Nat.minFac_dvd",
+    "Nat.minFac_prime",
+    "Nat.three_le_fermatNumber"
+   ],
+   "untestable": [],
+   "lines": [
+    20,
+    26,
+    30,
+    31,
+    32,
+    33,
+    42,
+    44,
+    50
+   ],
+   "mutants": [
+    "cells__InfPrimes__nt_fermat_numbers__del20.lean",
+    "cells__InfPrimes__nt_fermat_numbers__del26.lean",
+    "cells__InfPrimes__nt_fermat_numbers__del30.lean",
+    "cells__InfPrimes__nt_fermat_numbers__del31.lean",
+    "cells__InfPrimes__nt_fermat_numbers__del32.lean",
+    "cells__InfPrimes__nt_fermat_numbers__del33.lean",
+    "cells__InfPrimes__nt_fermat_numbers__del42.lean",
+    "cells__InfPrimes__nt_fermat_numbers__del44.lean",
+    "cells__InfPrimes__nt_fermat_numbers__del50.lean",
+    "cells__InfPrimes__nt_fermat_numbers__delall.lean"
+   ]
+  },
+  {
+   "cell": "external/formalbook_FB1.lean",
+   "domain": "nt",
+   "refs": [
+    "Nat.Prime.not_dvd_one",
+    "Nat.Prime.pos",
+    "Nat.minFac_dvd",
+    "Nat.minFac_prime"
+   ],
+   "untestable": [],
+   "lines": [
+    44,
+    45,
+    49,
+    51
+   ],
+   "mutants": [
+    "external__formalbook_FB1__del44.lean",
+    "external__formalbook_FB1__del45.lean",
+    "external__formalbook_FB1__del49.lean",
+    "external__formalbook_FB1__del51.lean",
+    "external__formalbook_FB1__delall.lean"
+   ]
+  },
+  {
+   "cell": "external/formalbook_FB3.lean",
+   "domain": "groups",
+   "refs": [
+    "Fintype.card_zpowers",
+    "Subgroup.card_subgroup_dvd_card",
+    "orderOf_eq_prime"
+   ],
+   "untestable": [],
+   "lines": [
+    93,
+    94,
+    95
+   ],
+   "mutants": [
+    "external__formalbook_FB3__del93.lean",
+    "external__formalbook_FB3__del94.lean",
+    "external__formalbook_FB3__del95.lean",
+    "external__formalbook_FB3__delall.lean"
+   ]
+  },
+  {
+   "cell": "external/formalbook_FB5.lean",
+   "domain": "topology",
+   "refs": [
+    "Set.Finite.isClosed_biUnion",
+    "isClosed_compl_iff",
+    "isOpen_compl_iff"
+   ],
+   "untestable": [],
+   "lines": [
+    84,
+    119,
+    122
+   ],
+   "mutants": [
+    "external__formalbook_FB5__del84.lean",
+    "external__formalbook_FB5__del119.lean",
+    "external__formalbook_FB5__del122.lean",
+    "external__formalbook_FB5__delall.lean"
+   ]
+  },
+  {
+   "cell": "cells/Sqrt2/S1_nt_parity_descent.lean",
+   "domain": "nt",
+   "refs": [
+    "Nat.Prime.dvd_of_dvd_pow",
+    "Nat.prime_two"
+   ],
+   "untestable": [],
+   "lines": [
+    23,
+    31
+   ],
+   "mutants": [
+    "cells__Sqrt2__S1_nt_parity_descent__del23.lean",
+    "cells__Sqrt2__S1_nt_parity_descent__del31.lean",
+    "cells__Sqrt2__S1_nt_parity_descent__delall.lean"
+   ]
+  },
+  {
+   "cell": "cells/Sqrt2/S2_order_well_order_identity.lean",
+   "domain": "order",
+   "refs": [
+    "WellFounded.min_mem",
+    "WellFounded.not_lt_min",
+    "wellFounded_lt"
+   ],
+   "untestable": [],
+   "lines": [
+    20,
+    50,
+    53
+   ],
+   "mutants": [
+    "cells__Sqrt2__S2_order_well_order_identity__del20.lean",
+    "cells__Sqrt2__S2_order_well_order_identity__del50.lean",
+    "cells__Sqrt2__S2_order_well_order_identity__del53.lean",
+    "cells__Sqrt2__S2_order_well_order_identity__delall.lean"
+   ]
+  },
+  {
+   "cell": "cells/Sqrt2/S3_rings_rational_root.lean",
+   "domain": "rings",
+   "refs": [
+    "Polynomial.aeval_C",
+    "Polynomial.aeval_X",
+    "Polynomial.monic_X_pow_sub_C",
+    "exists_integer_of_is_root_of_monic"
+   ],
+   "untestable": [],
+   "lines": [
+    28,
+    31,
+    35
+   ],
+   "mutants": [
+    "cells__Sqrt2__S3_rings_rational_root__del28.lean",
+    "cells__Sqrt2__S3_rings_rational_root__del31.lean",
+    "cells__Sqrt2__S3_rings_rational_root__del35.lean",
+    "cells__Sqrt2__S3_rings_rational_root__delall.lean"
+   ]
+  },
+  {
+   "cell": "cells/Sqrt2/S4_analysis_approximation.lean",
+   "domain": "analysis",
+   "refs": [
+    "tendsto_pow_atTop_nhds_zero_of_lt_one"
+   ],
+   "untestable": [],
+   "lines": [
+    45
+   ],
+   "mutants": [
+    "cells__Sqrt2__S4_analysis_approximation__del45.lean"
+   ]
+  },
+  {
+   "cell": "cells/Sqrt2/S5_nt_valuation.lean",
+   "domain": "nt",
+   "refs": [
+    "Nat.Prime.multiplicity_self",
+    "Nat.multiplicity_mul",
+    "Nat.multiplicity_pow",
+    "Nat.prime_two"
+   ],
+   "untestable": [],
+   "lines": [
+    19,
+    22,
+    23
+   ],
+   "mutants": [
+    "cells__Sqrt2__S5_nt_valuation__del19.lean",
+    "cells__Sqrt2__S5_nt_valuation__del22.lean",
+    "cells__Sqrt2__S5_nt_valuation__del23.lean",
+    "cells__Sqrt2__S5_nt_valuation__delall.lean"
+   ]
+  },
+  {
+   "cell": "cells/FermatLittle/F1_groups_lagrange.lean",
+   "domain": "groups",
+   "refs": [
+    "pow_card_eq_one"
+   ],
+   "untestable": [],
+   "lines": [
+    26
+   ],
+   "mutants": [
+    "cells__FermatLittle__F1_groups_lagrange__del26.lean"
+   ]
+  },
+  {
+   "cell": "cells/FermatLittle/F2_comb_binomial.lean",
+   "domain": "comb",
+   "refs": [
+    "Finset.mem_range",
+    "Nat.Prime.dvd_choose_self",
+    "Nat.choose_self",
+    "Nat.choose_zero_right",
+    "add_pow"
+   ],
+   "untestable": [
+    "Nat.choose_self",
+    "Nat.choose_zero_right"
+   ],
+   "lines": [
+    19,
+    22,
+    23,
+    27,
+    29
+   ],
+   "mutants": [
+    "cells__FermatLittle__F2_comb_binomial__del19.lean",
+    "cells__FermatLittle__F2_comb_binomial__del22.lean",
+    "cells__FermatLittle__F2_comb_binomial__del23.lean",
+    "cells__FermatLittle__F2_comb_binomial__del27.lean",
+    "cells__FermatLittle__F2_comb_binomial__del29.lean",
+    "cells__FermatLittle__F2_comb_binomial__delall.lean"
+   ]
+  },
+  {
+   "cell": "cells/FermatLittle/F3_rings_binomial.lean",
+   "domain": "rings",
+   "refs": [
+    "add_pow_char"
+   ],
+   "untestable": [],
+   "lines": [
+    23
+   ],
+   "mutants": [
+    "cells__FermatLittle__F3_rings_binomial__del23.lean"
+   ]
+  },
+  {
+   "cell": "cells/FermatLittle/F4_groups_necklace.lean",
+   "domain": "groups",
+   "refs": [
+    "IsPGroup.card_modEq_card_fixedPoints",
+    "IsPGroup.of_card",
+    "MulAction.mem_fixedPoints"
+   ],
+   "untestable": [],
+   "lines": [
+    34,
+    38,
+    49,
+    54
+   ],
+   "mutants": [
+    "cells__FermatLittle__F4_groups_necklace__del34.lean",
+    "cells__FermatLittle__F4_groups_necklace__del38.lean",
+    "cells__FermatLittle__F4_groups_necklace__del49.lean",
+    "cells__FermatLittle__F4_groups_necklace__del54.lean",
+    "cells__FermatLittle__F4_groups_necklace__delall.lean"
+   ]
+  },
+  {
+   "cell": "cells/FermatLittle/F5_nt_rearrangement.lean",
+   "domain": "nt",
+   "refs": [
+    "Nat.Prime.ne_zero",
+    "Nat.Prime.one_le",
+    "ZMod.natCast_eq_natCast_iff"
+   ],
+   "untestable": [],
+   "lines": [
+    21,
+    24,
+    40
+   ],
+   "mutants": [
+    "cells__FermatLittle__F5_nt_rearrangement__del21.lean",
+    "cells__FermatLittle__F5_nt_rearrangement__del24.lean",
+    "cells__FermatLittle__F5_nt_rearrangement__del40.lean",
+    "cells__FermatLittle__F5_nt_rearrangement__delall.lean"
+   ]
+  },
+  {
+   "cell": "cells/Wilson/W1_nt_pairing.lean",
+   "domain": "nt",
+   "refs": [
+    "Nat.Prime.one_le",
+    "ZMod.natCast_eq_zero_iff",
+    "ZMod.natCast_zmod_val",
+    "ZMod.val_eq_zero",
+    "ZMod.val_lt",
+    "ZMod.val_natCast"
+   ],
+   "untestable": [],
+   "lines": [
+    21,
+    27,
+    33,
+    34,
+    39,
+    42,
+    85
+   ],
+   "mutants": [
+    "cells__Wilson__W1_nt_pairing__del21.lean",
+    "cells__Wilson__W1_nt_pairing__del27.lean",
+    "cells__Wilson__W1_nt_pairing__del33.lean",
+    "cells__Wilson__W1_nt_pairing__del34.lean",
+    "cells__Wilson__W1_nt_pairing__del39.lean",
+    "cells__Wilson__W1_nt_pairing__del42.lean",
+    "cells__Wilson__W1_nt_pairing__del85.lean",
+    "cells__Wilson__W1_nt_pairing__delall.lean"
+   ]
+  },
+  {
+   "cell": "cells/Wilson/W2_groups_generator.lean",
+   "domain": "groups",
+   "refs": [
+    "IsCyclic.exists_generator",
+    "mem_zpowers_iff_mem_range_orderOf",
+    "orderOf_eq_card_of_forall_mem_zpowers",
+    "pow_injOn_Iio_orderOf",
+    "pow_ne_one_of_lt_orderOf",
+    "pow_orderOf_eq_one"
+   ],
+   "untestable": [],
+   "lines": [
+    50,
+    53,
+    54,
+    75,
+    78,
+    99,
+    100
+   ],
+   "mutants": [
+    "cells__Wilson__W2_groups_generator__del50.lean",
+    "cells__Wilson__W2_groups_generator__del53.lean",
+    "cells__Wilson__W2_groups_generator__del54.lean",
+    "cells__Wilson__W2_groups_generator__del75.lean",
+    "cells__Wilson__W2_groups_generator__del78.lean",
+    "cells__Wilson__W2_groups_generator__del99.lean",
+    "cells__Wilson__W2_groups_generator__del100.lean",
+    "cells__Wilson__W2_groups_generator__delall.lean"
+   ]
+  },
+  {
+   "cell": "cells/Wilson/W3_fields_poly_roots.lean",
+   "domain": "fields",
+   "refs": [
+    "ZMod.pow_card_sub_one_eq_one"
+   ],
+   "untestable": [],
+   "lines": [
+    71
+   ],
+   "mutants": [
+    "cells__Wilson__W3_fields_poly_roots__del71.lean"
+   ]
+  },
+  {
+   "cell": "cells/TwoSquares/T1_rings_gaussian.lean",
+   "domain": "rings",
+   "refs": [
+    "Ideal.IsMaximal.isPrime",
+    "Ideal.span_singleton_prime",
+    "PrincipalIdealRing.isMaximal_of_irreducible"
+   ],
+   "untestable": [],
+   "lines": [
+    27,
+    29
+   ],
+   "mutants": [
+    "cells__TwoSquares__T1_rings_gaussian__del27.lean",
+    "cells__TwoSquares__T1_rings_gaussian__del29.lean",
+    "cells__TwoSquares__T1_rings_gaussian__delall.lean"
+   ]
+  },
+  {
+   "cell": "cells/TwoSquares/T2_comb_thue.lean",
+   "domain": "comb",
+   "refs": [
+    "Finset.card_product",
+    "Finset.card_range",
+    "Finset.card_univ",
+    "Finset.exists_ne_map_eq_of_card_lt_of_maps_to",
+    "Finset.mem_coe",
+    "Finset.mem_product",
+    "Finset.mem_range",
+    "Finset.mem_univ"
+   ],
+   "untestable": [],
+   "lines": [
+    39,
+    42,
+    44,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+   ],
+   "mutants": [
+    "cells__TwoSquares__T2_comb_thue__del39.lean",
+    "cells__TwoSquares__T2_comb_thue__del42.lean",
+    "cells__TwoSquares__T2_comb_thue__del44.lean",
+    "cells__TwoSquares__T2_comb_thue__del46.lean",
+    "cells__TwoSquares__T2_comb_thue__del47.lean",
+    "cells__TwoSquares__T2_comb_thue__del48.lean",
+    "cells__TwoSquares__T2_comb_thue__del49.lean",
+    "cells__TwoSquares__T2_comb_thue__del50.lean",
+    "cells__TwoSquares__T2_comb_thue__del51.lean",
+    "cells__TwoSquares__T2_comb_thue__delall.lean"
+   ]
+  },
+  {
+   "cell": "cells/TwoSquares/T4_measure_minkowski.lean",
+   "domain": "measure",
+   "refs": [
+    "MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_le_measure",
+    "Real.volume_pi_closedBall"
+   ],
+   "untestable": [],
+   "lines": [
+    63,
+    73
+   ],
+   "mutants": [
+    "cells__TwoSquares__T4_measure_minkowski__del63.lean",
+    "cells__TwoSquares__T4_measure_minkowski__del73.lean",
+    "cells__TwoSquares__T4_measure_minkowski__delall.lean"
+   ]
+  },
+  {
+   "cell": "cells/CRT/C1_nt_bezout.lean",
+   "domain": "nt",
+   "refs": [
+    "Nat.ModEq.refl",
+    "Nat.gcd_eq_gcd_ab",
+    "Nat.modEq_one"
+   ],
+   "untestable": [],
+   "lines": [
+    55,
+    60,
+    62
+   ],
+   "mutants": [
+    "cells__CRT__C1_nt_bezout__del55.lean",
+    "cells__CRT__C1_nt_bezout__del60.lean",
+    "cells__CRT__C1_nt_bezout__del62.lean",
+    "cells__CRT__C1_nt_bezout__delall.lean"
+   ]
+  },
+  {
+   "cell": "cells/CRT/C2_nt_euler_formula.lean",
+   "domain": "nt",
+   "refs": [
+    "Nat.ModEq.add",
+    "Nat.ModEq.mul_left",
+    "Nat.ModEq.refl",
+    "Nat.modEq_one",
+    "Nat.modEq_zero_iff_dvd",
+    "Nat.totient_pos"
+   ],
+   "untestable": [],
+   "lines": [
+    22,
+    27,
+    31,
+    32,
+    34,
+    38,
+    39,
+    41
+   ],
+   "mutants": [
+    "cells__CRT__C2_nt_euler_formula__del22.lean",
+    "cells__CRT__C2_nt_euler_formula__del27.lean",
+    "cells__CRT__C2_nt_euler_formula__del31.lean",
+    "cells__CRT__C2_nt_euler_formula__del32.lean",
+    "cells__CRT__C2_nt_euler_formula__del34.lean",
+    "cells__CRT__C2_nt_euler_formula__del38.lean",
+    "cells__CRT__C2_nt_euler_formula__del39.lean",
+    "cells__CRT__C2_nt_euler_formula__del41.lean",
+    "cells__CRT__C2_nt_euler_formula__delall.lean"
+   ]
+  },
+  {
+   "cell": "cells/CRT/C3_comb_counting.lean",
+   "domain": "comb",
+   "refs": [
+    "Fintype.bijective_iff_injective_and_card",
+    "Fintype.card_fin",
+    "Fintype.card_prod"
+   ],
+   "untestable": [],
+   "lines": [
+    45,
+    47
+   ],
+   "mutants": [
+    "cells__CRT__C3_comb_counting__del45.lean",
+    "cells__CRT__C3_comb_counting__del47.lean",
+    "cells__CRT__C3_comb_counting__delall.lean"
+   ]
+  },
+  {
+   "cell": "cells/CRT/C4_rings_iscoprime.lean",
+   "domain": "rings",
+   "refs": [
+    "Nat.isCoprime_iff_coprime"
+   ],
+   "untestable": [],
+   "lines": [
+    62
+   ],
+   "mutants": [
+    "cells__CRT__C4_rings_iscoprime__del62.lean"
+   ]
+  },
+  {
+   "cell": "cells/CRT/C5_groups_cyclic_order.lean",
+   "domain": "groups",
+   "refs": [
+    "Prod.addOrderOf_mk",
+    "mem_multiples_iff_mem_zmultiples"
+   ],
+   "untestable": [],
+   "lines": [
+    33,
+    34,
+    42
+   ],
+   "mutants": [
+    "cells__CRT__C5_groups_cyclic_order__del33.lean",
+    "cells__CRT__C5_groups_cyclic_order__del34.lean",
+    "cells__CRT__C5_groups_cyclic_order__del42.lean",
+    "cells__CRT__C5_groups_cyclic_order__delall.lean"
+   ]
+  },
+  {
+   "cell": "cells/FTA/A1_complex_liouville.lean",
+   "domain": "complex",
+   "refs": [
+    "Differentiable.apply_eq_of_tendsto_cocompact"
+   ],
+   "untestable": [],
+   "lines": [
+    26
+   ],
+   "mutants": [
+    "cells__FTA__A1_complex_liouville__del26.lean"
+   ]
+  },
+  {
+   "cell": "cells/FTA/A2_complex_max_modulus.lean",
+   "domain": "complex",
+   "refs": [
+    "Complex.eqOn_of_isPreconnected_of_isMaxOn_norm"
+   ],
+   "untestable": [],
+   "lines": [
+    35
+   ],
+   "mutants": [
+    "cells__FTA__A2_complex_max_modulus__del35.lean"
+   ]
+  },
+  {
+   "cell": "cells/FTA/A3_topology_open_closed.lean",
+   "domain": "topology",
+   "refs": [
+    "IsClosedMap.isClosed_range",
+    "IsOpenMap.isOpen_range",
+    "Polynomial.isClosedMap_eval",
+    "isClopen_iff"
+   ],
+   "untestable": [],
+   "lines": [
+    33,
+    34,
+    37
+   ],
+   "mutants": [
+    "cells__FTA__A3_topology_open_closed__del33.lean",
+    "cells__FTA__A3_topology_open_closed__del34.lean",
+    "cells__FTA__A3_topology_open_closed__del37.lean",
+    "cells__FTA__A3_topology_open_closed__delall.lean"
+   ]
+  },
+  {
+   "cell": "cells/FTA/A4_analysis_dalembert.lean",
+   "domain": "analysis",
+   "refs": [
+    "Complex.cpow_nat_inv_pow",
+    "Real.norm_eq_abs",
+    "dist_eq_norm",
+    "norm_div",
+    "norm_mul",
+    "norm_pos_iff",
+    "norm_pow",
+    "norm_sub_le"
+   ],
+   "untestable": [],
+   "lines": [
+    46,
+    47,
+    48,
+    69,
+    70,
+    86,
+    88,
+    93,
+    94
+   ],
+   "mutants": [
+    "cells__FTA__A4_analysis_dalembert__del46.lean",
+    "cells__FTA__A4_analysis_dalembert__del47.lean",
+    "cells__FTA__A4_analysis_dalembert__del48.lean",
+    "cells__FTA__A4_analysis_dalembert__del69.lean",
+    "cells__FTA__A4_analysis_dalembert__del70.lean",
+    "cells__FTA__A4_analysis_dalembert__del86.lean",
+    "cells__FTA__A4_analysis_dalembert__del88.lean",
+    "cells__FTA__A4_analysis_dalembert__del93.lean",
+    "cells__FTA__A4_analysis_dalembert__del94.lean",
+    "cells__FTA__A4_analysis_dalembert__delall.lean"
+   ]
+  },
+  {
+   "cell": "cells/Vandermonde/V1_rings_poly_coeff.lean",
+   "domain": "rings",
+   "refs": [
+    "Polynomial.coeff_X_add_one_pow",
+    "Polynomial.coeff_mul"
+   ],
+   "untestable": [],
+   "lines": [
+    21
+   ],
+   "mutants": [
+    "cells__Vandermonde__V1_rings_poly_coeff__del21.lean"
+   ]
+  },
+  {
+   "cell": "cells/Vandermonde/V2_comb_pascal_induction.lean",
+   "domain": "comb",
+   "refs": [
+    "Nat.choose_self",
+    "Nat.choose_succ_succ'",
+    "Nat.choose_zero_right"
+   ],
+   "untestable": [
+    "Nat.choose_self"
+   ],
+   "lines": [
+    29,
+    31
+   ],
+   "mutants": [
+    "cells__Vandermonde__V2_comb_pascal_induction__del29.lean",
+    "cells__Vandermonde__V2_comb_pascal_induction__del31.lean",
+    "cells__Vandermonde__V2_comb_pascal_induction__delall.lean"
+   ]
+  },
+  {
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "refs": [
+    "Finset.card_disjSum",
+    "Finset.card_nbij'",
+    "Finset.card_powersetCard",
+    "Finset.card_product",
+    "Finset.card_toLeft_add_card_toRight",
+    "Finset.card_univ",
+    "Finset.mem_coe",
+    "Finset.mem_filter",
+    "Finset.mem_powersetCard",
+    "Finset.mem_product",
+    "Finset.subset_univ",
+    "Finset.toLeft_disjSum",
+    "Finset.toLeft_disjSum_toRight",
+    "Finset.toRight_disjSum",
+    "Fintype.card_fin",
+    "Fintype.card_sum"
+   ],
+   "untestable": [],
+   "lines": [
+    21,
+    22,
+    28,
+    29,
+    32,
+    41,
+    42,
+    44,
+    47,
+    49,
+    50,
+    51,
+    52,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    61,
+    63,
+    65,
+    68
+   ],
+   "mutants": [
+    "cells__Vandermonde__V3_comb_double_count__del21.lean",
+    "cells__Vandermonde__V3_comb_double_count__del22.lean",
+    "cells__Vandermonde__V3_comb_double_count__del28.lean",
+    "cells__Vandermonde__V3_comb_double_count__del29.lean",
+    "cells__Vandermonde__V3_comb_double_count__del32.lean",
+    "cells__Vandermonde__V3_comb_double_count__del41.lean",
+    "cells__Vandermonde__V3_comb_double_count__del42.lean",
+    "cells__Vandermonde__V3_comb_double_count__del44.lean",
+    "cells__Vandermonde__V3_comb_double_count__del47.lean",
+    "cells__Vandermonde__V3_comb_double_count__del49.lean",
+    "cells__Vandermonde__V3_comb_double_count__del50.lean",
+    "cells__Vandermonde__V3_comb_double_count__del51.lean",
+    "cells__Vandermonde__V3_comb_double_count__del52.lean",
+    "cells__Vandermonde__V3_comb_double_count__del54.lean",
+    "cells__Vandermonde__V3_comb_double_count__del55.lean",
+    "cells__Vandermonde__V3_comb_double_count__del56.lean",
+    "cells__Vandermonde__V3_comb_double_count__del57.lean",
+    "cells__Vandermonde__V3_comb_double_count__del58.lean",
+    "cells__Vandermonde__V3_comb_double_count__del59.lean",
+    "cells__Vandermonde__V3_comb_double_count__del61.lean",
+    "cells__Vandermonde__V3_comb_double_count__del63.lean",
+    "cells__Vandermonde__V3_comb_double_count__del65.lean",
+    "cells__Vandermonde__V3_comb_double_count__del68.lean",
+    "cells__Vandermonde__V3_comb_double_count__delall.lean"
+   ]
+  },
+  {
+   "cell": "cells/Vandermonde/V4_analysis_leibniz.lean",
+   "domain": "analysis",
+   "refs": [
+    "ContDiff.add",
+    "ContDiff.contDiffAt",
+    "ContDiff.pow",
+    "contDiff_const",
+    "contDiff_id",
+    "iteratedDeriv_comp_add_const",
+    "iteratedDeriv_fun_mul",
+    "iteratedDeriv_pow"
+   ],
+   "untestable": [
+    "iteratedDeriv_pow"
+   ],
+   "lines": [
+    21,
+    33,
+    37,
+    40
+   ],
+   "mutants": [
+    "cells__Vandermonde__V4_analysis_leibniz__del21.lean",
+    "cells__Vandermonde__V4_analysis_leibniz__del33.lean",
+    "cells__Vandermonde__V4_analysis_leibniz__del37.lean",
+    "cells__Vandermonde__V4_analysis_leibniz__del40.lean",
+    "cells__Vandermonde__V4_analysis_leibniz__delall.lean"
+   ]
+  }
+ ],
+ "mutants": [
+  {
+   "mutant": "mutants/probe__C10_deco_orelim__del32.lean",
+   "cell": "probe/C10_deco_orelim.lean",
+   "domain": "topology",
+   "drop": [
+    32
+   ],
+   "refs": [
+    "isOpen_univ"
+   ]
+  },
+  {
+   "mutant": "mutants/probe__C11_deco_match__del32.lean",
+   "cell": "probe/C11_deco_match.lean",
+   "domain": "topology",
+   "drop": [
+    32
+   ],
+   "refs": [
+    "isOpen_univ"
+   ]
+  },
+  {
+   "mutant": "mutants/probe__C12_deco_const__del33.lean",
+   "cell": "probe/C12_deco_const.lean",
+   "domain": "topology",
+   "drop": [
+    33
+   ],
+   "refs": [
+    "isOpen_univ"
+   ]
+  },
+  {
+   "mutant": "mutants/probe__C2_euclid__del17.lean",
+   "cell": "probe/C2_euclid.lean",
+   "domain": "nt",
+   "drop": [
+    17
+   ],
+   "refs": [
+    "Nat.factorial_pos"
+   ]
+  },
+  {
+   "mutant": "mutants/probe__C2_euclid__del19.lean",
+   "cell": "probe/C2_euclid.lean",
+   "domain": "nt",
+   "drop": [
+    19
+   ],
+   "refs": [
+    "Nat.minFac_prime"
+   ]
+  },
+  {
+   "mutant": "mutants/probe__C2_euclid__del23.lean",
+   "cell": "probe/C2_euclid.lean",
+   "domain": "nt",
+   "drop": [
+    23
+   ],
+   "refs": [
+    "Nat.dvd_factorial",
+    "Nat.minFac_pos"
+   ]
+  },
+  {
+   "mutant": "mutants/probe__C2_euclid__del26.lean",
+   "cell": "probe/C2_euclid.lean",
+   "domain": "nt",
+   "drop": [
+    26
+   ],
+   "refs": [
+    "Nat.minFac_dvd"
+   ]
+  },
+  {
+   "mutant": "mutants/probe__C2_euclid__del27.lean",
+   "cell": "probe/C2_euclid.lean",
+   "domain": "nt",
+   "drop": [
+    27
+   ],
+   "refs": [
+    "Nat.minFac_dvd"
+   ]
+  },
+  {
+   "mutant": "mutants/probe__C2_euclid__del28.lean",
+   "cell": "probe/C2_euclid.lean",
+   "domain": "nt",
+   "drop": [
+    28
+   ],
+   "refs": [
+    "Nat.minFac_dvd"
+   ]
+  },
+  {
+   "mutant": "mutants/probe__C2_euclid__del29.lean",
+   "cell": "probe/C2_euclid.lean",
+   "domain": "nt",
+   "drop": [
+    29
+   ],
+   "refs": [
+    "Nat.Prime.one_lt",
+    "Nat.minFac_prime"
+   ]
+  },
+  {
+   "mutant": "mutants/probe__C2_euclid__delall.lean",
+   "cell": "probe/C2_euclid.lean",
+   "domain": "nt",
+   "drop": [
+    17,
+    19,
+    23,
+    26,
+    27,
+    28,
+    29
+   ],
+   "refs": [
+    "Nat.Prime.one_lt",
+    "Nat.dvd_factorial",
+    "Nat.factorial_pos",
+    "Nat.minFac_dvd",
+    "Nat.minFac_pos",
+    "Nat.minFac_prime"
+   ]
+  },
+  {
+   "mutant": "mutants/probe__C3c_deco_if__del33.lean",
+   "cell": "probe/C3c_deco_if.lean",
+   "domain": "topology",
+   "drop": [
+    33
+   ],
+   "refs": [
+    "isOpen_univ"
+   ]
+  },
+  {
+   "mutant": "mutants/probe__C9_deco_first__del32.lean",
+   "cell": "probe/C9_deco_first.lean",
+   "domain": "topology",
+   "drop": [
+    32
+   ],
+   "refs": [
+    "isOpen_univ"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__InfPrimes__groups_mersenne__del55.lean",
+   "cell": "cells/InfPrimes/groups_mersenne.lean",
+   "domain": "groups",
+   "drop": [
+    55
+   ],
+   "refs": [
+    "orderOf_dvd_of_pow_eq_one"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__InfPrimes__groups_mersenne__del57.lean",
+   "cell": "cells/InfPrimes/groups_mersenne.lean",
+   "domain": "groups",
+   "drop": [
+    57
+   ],
+   "refs": [
+    "orderOf_eq_one_iff"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__InfPrimes__groups_mersenne__del65.lean",
+   "cell": "cells/InfPrimes/groups_mersenne.lean",
+   "domain": "groups",
+   "drop": [
+    65
+   ],
+   "refs": [
+    "orderOf_dvd_card"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__InfPrimes__groups_mersenne__delall.lean",
+   "cell": "cells/InfPrimes/groups_mersenne.lean",
+   "domain": "groups",
+   "drop": [
+    55,
+    57,
+    65
+   ],
+   "refs": [
+    "orderOf_dvd_card",
+    "orderOf_dvd_of_pow_eq_one",
+    "orderOf_eq_one_iff"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__InfPrimes__nt_fermat_numbers__del20.lean",
+   "cell": "cells/InfPrimes/nt_fermat_numbers.lean",
+   "domain": "nt",
+   "drop": [
+    20
+   ],
+   "refs": [
+    "Nat.three_le_fermatNumber"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__InfPrimes__nt_fermat_numbers__del26.lean",
+   "cell": "cells/InfPrimes/nt_fermat_numbers.lean",
+   "domain": "nt",
+   "drop": [
+    26
+   ],
+   "refs": [
+    "Nat.minFac_prime"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__InfPrimes__nt_fermat_numbers__del30.lean",
+   "cell": "cells/InfPrimes/nt_fermat_numbers.lean",
+   "domain": "nt",
+   "drop": [
+    30
+   ],
+   "refs": [
+    "Nat.coprime_fermatNumber_fermatNumber"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__InfPrimes__nt_fermat_numbers__del31.lean",
+   "cell": "cells/InfPrimes/nt_fermat_numbers.lean",
+   "domain": "nt",
+   "drop": [
+    31
+   ],
+   "refs": [
+    "Nat.coprime_fermatNumber_fermatNumber"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__InfPrimes__nt_fermat_numbers__del32.lean",
+   "cell": "cells/InfPrimes/nt_fermat_numbers.lean",
+   "domain": "nt",
+   "drop": [
+    32
+   ],
+   "refs": [
+    "Nat.coprime_fermatNumber_fermatNumber"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__InfPrimes__nt_fermat_numbers__del33.lean",
+   "cell": "cells/InfPrimes/nt_fermat_numbers.lean",
+   "domain": "nt",
+   "drop": [
+    33
+   ],
+   "refs": [
+    "Nat.coprime_fermatNumber_fermatNumber"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__InfPrimes__nt_fermat_numbers__del42.lean",
+   "cell": "cells/InfPrimes/nt_fermat_numbers.lean",
+   "domain": "nt",
+   "drop": [
+    42
+   ],
+   "refs": [
+    "Nat.minFac_dvd"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__InfPrimes__nt_fermat_numbers__del44.lean",
+   "cell": "cells/InfPrimes/nt_fermat_numbers.lean",
+   "domain": "nt",
+   "drop": [
+    44
+   ],
+   "refs": [
+    "Nat.minFac_dvd"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__InfPrimes__nt_fermat_numbers__del50.lean",
+   "cell": "cells/InfPrimes/nt_fermat_numbers.lean",
+   "domain": "nt",
+   "drop": [
+    50
+   ],
+   "refs": [
+    "Nat.Prime.one_lt",
+    "Nat.minFac_prime"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__InfPrimes__nt_fermat_numbers__delall.lean",
+   "cell": "cells/InfPrimes/nt_fermat_numbers.lean",
+   "domain": "nt",
+   "drop": [
+    20,
+    26,
+    30,
+    31,
+    32,
+    33,
+    42,
+    44,
+    50
+   ],
+   "refs": [
+    "Nat.Prime.one_lt",
+    "Nat.coprime_fermatNumber_fermatNumber",
+    "Nat.minFac_dvd",
+    "Nat.minFac_prime",
+    "Nat.three_le_fermatNumber"
+   ]
+  },
+  {
+   "mutant": "mutants/external__formalbook_FB1__del44.lean",
+   "cell": "external/formalbook_FB1.lean",
+   "domain": "nt",
+   "drop": [
+    44
+   ],
+   "refs": [
+    "Nat.minFac_prime"
+   ]
+  },
+  {
+   "mutant": "mutants/external__formalbook_FB1__del45.lean",
+   "cell": "external/formalbook_FB1.lean",
+   "domain": "nt",
+   "drop": [
+    45
+   ],
+   "refs": [
+    "Nat.Prime.pos"
+   ]
+  },
+  {
+   "mutant": "mutants/external__formalbook_FB1__del49.lean",
+   "cell": "external/formalbook_FB1.lean",
+   "domain": "nt",
+   "drop": [
+    49
+   ],
+   "refs": [
+    "Nat.minFac_dvd"
+   ]
+  },
+  {
+   "mutant": "mutants/external__formalbook_FB1__del51.lean",
+   "cell": "external/formalbook_FB1.lean",
+   "domain": "nt",
+   "drop": [
+    51
+   ],
+   "refs": [
+    "Nat.Prime.not_dvd_one"
+   ]
+  },
+  {
+   "mutant": "mutants/external__formalbook_FB1__delall.lean",
+   "cell": "external/formalbook_FB1.lean",
+   "domain": "nt",
+   "drop": [
+    44,
+    45,
+    49,
+    51
+   ],
+   "refs": [
+    "Nat.Prime.not_dvd_one",
+    "Nat.Prime.pos",
+    "Nat.minFac_dvd",
+    "Nat.minFac_prime"
+   ]
+  },
+  {
+   "mutant": "mutants/external__formalbook_FB3__del93.lean",
+   "cell": "external/formalbook_FB3.lean",
+   "domain": "groups",
+   "drop": [
+    93
+   ],
+   "refs": [
+    "Subgroup.card_subgroup_dvd_card"
+   ]
+  },
+  {
+   "mutant": "mutants/external__formalbook_FB3__del94.lean",
+   "cell": "external/formalbook_FB3.lean",
+   "domain": "groups",
+   "drop": [
+    94
+   ],
+   "refs": [
+    "orderOf_eq_prime"
+   ]
+  },
+  {
+   "mutant": "mutants/external__formalbook_FB3__del95.lean",
+   "cell": "external/formalbook_FB3.lean",
+   "domain": "groups",
+   "drop": [
+    95
+   ],
+   "refs": [
+    "Fintype.card_zpowers"
+   ]
+  },
+  {
+   "mutant": "mutants/external__formalbook_FB3__delall.lean",
+   "cell": "external/formalbook_FB3.lean",
+   "domain": "groups",
+   "drop": [
+    93,
+    94,
+    95
+   ],
+   "refs": [
+    "Fintype.card_zpowers",
+    "Subgroup.card_subgroup_dvd_card",
+    "orderOf_eq_prime"
+   ]
+  },
+  {
+   "mutant": "mutants/external__formalbook_FB5__del84.lean",
+   "cell": "external/formalbook_FB5.lean",
+   "domain": "topology",
+   "drop": [
+    84
+   ],
+   "refs": [
+    "isOpen_compl_iff"
+   ]
+  },
+  {
+   "mutant": "mutants/external__formalbook_FB5__del119.lean",
+   "cell": "external/formalbook_FB5.lean",
+   "domain": "topology",
+   "drop": [
+    119
+   ],
+   "refs": [
+    "Set.Finite.isClosed_biUnion"
+   ]
+  },
+  {
+   "mutant": "mutants/external__formalbook_FB5__del122.lean",
+   "cell": "external/formalbook_FB5.lean",
+   "domain": "topology",
+   "drop": [
+    122
+   ],
+   "refs": [
+    "isClosed_compl_iff"
+   ]
+  },
+  {
+   "mutant": "mutants/external__formalbook_FB5__delall.lean",
+   "cell": "external/formalbook_FB5.lean",
+   "domain": "topology",
+   "drop": [
+    84,
+    119,
+    122
+   ],
+   "refs": [
+    "Set.Finite.isClosed_biUnion",
+    "isClosed_compl_iff",
+    "isOpen_compl_iff"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Sqrt2__S1_nt_parity_descent__del23.lean",
+   "cell": "cells/Sqrt2/S1_nt_parity_descent.lean",
+   "domain": "nt",
+   "drop": [
+    23
+   ],
+   "refs": [
+    "Nat.Prime.dvd_of_dvd_pow",
+    "Nat.prime_two"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Sqrt2__S1_nt_parity_descent__del31.lean",
+   "cell": "cells/Sqrt2/S1_nt_parity_descent.lean",
+   "domain": "nt",
+   "drop": [
+    31
+   ],
+   "refs": [
+    "Nat.Prime.dvd_of_dvd_pow",
+    "Nat.prime_two"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Sqrt2__S1_nt_parity_descent__delall.lean",
+   "cell": "cells/Sqrt2/S1_nt_parity_descent.lean",
+   "domain": "nt",
+   "drop": [
+    23,
+    31
+   ],
+   "refs": [
+    "Nat.Prime.dvd_of_dvd_pow",
+    "Nat.prime_two"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Sqrt2__S2_order_well_order_identity__del20.lean",
+   "cell": "cells/Sqrt2/S2_order_well_order_identity.lean",
+   "domain": "order",
+   "drop": [
+    20
+   ],
+   "refs": [
+    "wellFounded_lt"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Sqrt2__S2_order_well_order_identity__del50.lean",
+   "cell": "cells/Sqrt2/S2_order_well_order_identity.lean",
+   "domain": "order",
+   "drop": [
+    50
+   ],
+   "refs": [
+    "WellFounded.min_mem"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Sqrt2__S2_order_well_order_identity__del53.lean",
+   "cell": "cells/Sqrt2/S2_order_well_order_identity.lean",
+   "domain": "order",
+   "drop": [
+    53
+   ],
+   "refs": [
+    "WellFounded.not_lt_min"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Sqrt2__S2_order_well_order_identity__delall.lean",
+   "cell": "cells/Sqrt2/S2_order_well_order_identity.lean",
+   "domain": "order",
+   "drop": [
+    20,
+    50,
+    53
+   ],
+   "refs": [
+    "WellFounded.min_mem",
+    "WellFounded.not_lt_min",
+    "wellFounded_lt"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Sqrt2__S3_rings_rational_root__del28.lean",
+   "cell": "cells/Sqrt2/S3_rings_rational_root.lean",
+   "domain": "rings",
+   "drop": [
+    28
+   ],
+   "refs": [
+    "Polynomial.monic_X_pow_sub_C"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Sqrt2__S3_rings_rational_root__del31.lean",
+   "cell": "cells/Sqrt2/S3_rings_rational_root.lean",
+   "domain": "rings",
+   "drop": [
+    31
+   ],
+   "refs": [
+    "Polynomial.aeval_C",
+    "Polynomial.aeval_X"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Sqrt2__S3_rings_rational_root__del35.lean",
+   "cell": "cells/Sqrt2/S3_rings_rational_root.lean",
+   "domain": "rings",
+   "drop": [
+    35
+   ],
+   "refs": [
+    "exists_integer_of_is_root_of_monic"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Sqrt2__S3_rings_rational_root__delall.lean",
+   "cell": "cells/Sqrt2/S3_rings_rational_root.lean",
+   "domain": "rings",
+   "drop": [
+    28,
+    31,
+    35
+   ],
+   "refs": [
+    "Polynomial.aeval_C",
+    "Polynomial.aeval_X",
+    "Polynomial.monic_X_pow_sub_C",
+    "exists_integer_of_is_root_of_monic"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Sqrt2__S4_analysis_approximation__del45.lean",
+   "cell": "cells/Sqrt2/S4_analysis_approximation.lean",
+   "domain": "analysis",
+   "drop": [
+    45
+   ],
+   "refs": [
+    "tendsto_pow_atTop_nhds_zero_of_lt_one"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Sqrt2__S5_nt_valuation__del19.lean",
+   "cell": "cells/Sqrt2/S5_nt_valuation.lean",
+   "domain": "nt",
+   "drop": [
+    19
+   ],
+   "refs": [
+    "Nat.prime_two"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Sqrt2__S5_nt_valuation__del22.lean",
+   "cell": "cells/Sqrt2/S5_nt_valuation.lean",
+   "domain": "nt",
+   "drop": [
+    22
+   ],
+   "refs": [
+    "Nat.multiplicity_mul",
+    "Nat.multiplicity_pow"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Sqrt2__S5_nt_valuation__del23.lean",
+   "cell": "cells/Sqrt2/S5_nt_valuation.lean",
+   "domain": "nt",
+   "drop": [
+    23
+   ],
+   "refs": [
+    "Nat.Prime.multiplicity_self",
+    "Nat.multiplicity_pow"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Sqrt2__S5_nt_valuation__delall.lean",
+   "cell": "cells/Sqrt2/S5_nt_valuation.lean",
+   "domain": "nt",
+   "drop": [
+    19,
+    22,
+    23
+   ],
+   "refs": [
+    "Nat.Prime.multiplicity_self",
+    "Nat.multiplicity_mul",
+    "Nat.multiplicity_pow",
+    "Nat.prime_two"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FermatLittle__F1_groups_lagrange__del26.lean",
+   "cell": "cells/FermatLittle/F1_groups_lagrange.lean",
+   "domain": "groups",
+   "drop": [
+    26
+   ],
+   "refs": [
+    "pow_card_eq_one"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FermatLittle__F2_comb_binomial__del19.lean",
+   "cell": "cells/FermatLittle/F2_comb_binomial.lean",
+   "domain": "comb",
+   "drop": [
+    19
+   ],
+   "refs": [
+    "add_pow"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FermatLittle__F2_comb_binomial__del22.lean",
+   "cell": "cells/FermatLittle/F2_comb_binomial.lean",
+   "domain": "comb",
+   "drop": [
+    22
+   ],
+   "refs": [
+    "Finset.mem_range"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FermatLittle__F2_comb_binomial__del23.lean",
+   "cell": "cells/FermatLittle/F2_comb_binomial.lean",
+   "domain": "comb",
+   "drop": [
+    23
+   ],
+   "refs": [
+    "Nat.Prime.dvd_choose_self"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FermatLittle__F2_comb_binomial__del27.lean",
+   "cell": "cells/FermatLittle/F2_comb_binomial.lean",
+   "domain": "comb",
+   "drop": [
+    27
+   ],
+   "refs": [
+    "Finset.mem_range"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FermatLittle__F2_comb_binomial__del29.lean",
+   "cell": "cells/FermatLittle/F2_comb_binomial.lean",
+   "domain": "comb",
+   "drop": [
+    29
+   ],
+   "refs": [
+    "Finset.mem_range"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FermatLittle__F2_comb_binomial__delall.lean",
+   "cell": "cells/FermatLittle/F2_comb_binomial.lean",
+   "domain": "comb",
+   "drop": [
+    19,
+    22,
+    23,
+    27,
+    29
+   ],
+   "refs": [
+    "Finset.mem_range",
+    "Nat.Prime.dvd_choose_self",
+    "add_pow"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FermatLittle__F3_rings_binomial__del23.lean",
+   "cell": "cells/FermatLittle/F3_rings_binomial.lean",
+   "domain": "rings",
+   "drop": [
+    23
+   ],
+   "refs": [
+    "add_pow_char"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FermatLittle__F4_groups_necklace__del34.lean",
+   "cell": "cells/FermatLittle/F4_groups_necklace.lean",
+   "domain": "groups",
+   "drop": [
+    34
+   ],
+   "refs": [
+    "MulAction.mem_fixedPoints"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FermatLittle__F4_groups_necklace__del38.lean",
+   "cell": "cells/FermatLittle/F4_groups_necklace.lean",
+   "domain": "groups",
+   "drop": [
+    38
+   ],
+   "refs": [
+    "MulAction.mem_fixedPoints"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FermatLittle__F4_groups_necklace__del49.lean",
+   "cell": "cells/FermatLittle/F4_groups_necklace.lean",
+   "domain": "groups",
+   "drop": [
+    49
+   ],
+   "refs": [
+    "IsPGroup.of_card"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FermatLittle__F4_groups_necklace__del54.lean",
+   "cell": "cells/FermatLittle/F4_groups_necklace.lean",
+   "domain": "groups",
+   "drop": [
+    54
+   ],
+   "refs": [
+    "IsPGroup.card_modEq_card_fixedPoints"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FermatLittle__F4_groups_necklace__delall.lean",
+   "cell": "cells/FermatLittle/F4_groups_necklace.lean",
+   "domain": "groups",
+   "drop": [
+    34,
+    38,
+    49,
+    54
+   ],
+   "refs": [
+    "IsPGroup.card_modEq_card_fixedPoints",
+    "IsPGroup.of_card",
+    "MulAction.mem_fixedPoints"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FermatLittle__F5_nt_rearrangement__del21.lean",
+   "cell": "cells/FermatLittle/F5_nt_rearrangement.lean",
+   "domain": "nt",
+   "drop": [
+    21
+   ],
+   "refs": [
+    "ZMod.natCast_eq_natCast_iff"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FermatLittle__F5_nt_rearrangement__del24.lean",
+   "cell": "cells/FermatLittle/F5_nt_rearrangement.lean",
+   "domain": "nt",
+   "drop": [
+    24
+   ],
+   "refs": [
+    "Nat.Prime.ne_zero"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FermatLittle__F5_nt_rearrangement__del40.lean",
+   "cell": "cells/FermatLittle/F5_nt_rearrangement.lean",
+   "domain": "nt",
+   "drop": [
+    40
+   ],
+   "refs": [
+    "Nat.Prime.one_le"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FermatLittle__F5_nt_rearrangement__delall.lean",
+   "cell": "cells/FermatLittle/F5_nt_rearrangement.lean",
+   "domain": "nt",
+   "drop": [
+    21,
+    24,
+    40
+   ],
+   "refs": [
+    "Nat.Prime.ne_zero",
+    "Nat.Prime.one_le",
+    "ZMod.natCast_eq_natCast_iff"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Wilson__W1_nt_pairing__del21.lean",
+   "cell": "cells/Wilson/W1_nt_pairing.lean",
+   "domain": "nt",
+   "drop": [
+    21
+   ],
+   "refs": [
+    "Nat.Prime.one_le"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Wilson__W1_nt_pairing__del27.lean",
+   "cell": "cells/Wilson/W1_nt_pairing.lean",
+   "domain": "nt",
+   "drop": [
+    27
+   ],
+   "refs": [
+    "ZMod.natCast_eq_zero_iff"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Wilson__W1_nt_pairing__del33.lean",
+   "cell": "cells/Wilson/W1_nt_pairing.lean",
+   "domain": "nt",
+   "drop": [
+    33
+   ],
+   "refs": [
+    "ZMod.val_eq_zero"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Wilson__W1_nt_pairing__del34.lean",
+   "cell": "cells/Wilson/W1_nt_pairing.lean",
+   "domain": "nt",
+   "drop": [
+    34
+   ],
+   "refs": [
+    "ZMod.val_lt"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Wilson__W1_nt_pairing__del39.lean",
+   "cell": "cells/Wilson/W1_nt_pairing.lean",
+   "domain": "nt",
+   "drop": [
+    39
+   ],
+   "refs": [
+    "ZMod.val_natCast"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Wilson__W1_nt_pairing__del42.lean",
+   "cell": "cells/Wilson/W1_nt_pairing.lean",
+   "domain": "nt",
+   "drop": [
+    42
+   ],
+   "refs": [
+    "ZMod.natCast_zmod_val"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Wilson__W1_nt_pairing__del85.lean",
+   "cell": "cells/Wilson/W1_nt_pairing.lean",
+   "domain": "nt",
+   "drop": [
+    85
+   ],
+   "refs": [
+    "ZMod.natCast_eq_zero_iff"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Wilson__W1_nt_pairing__delall.lean",
+   "cell": "cells/Wilson/W1_nt_pairing.lean",
+   "domain": "nt",
+   "drop": [
+    21,
+    27,
+    33,
+    34,
+    39,
+    42,
+    85
+   ],
+   "refs": [
+    "Nat.Prime.one_le",
+    "ZMod.natCast_eq_zero_iff",
+    "ZMod.natCast_zmod_val",
+    "ZMod.val_eq_zero",
+    "ZMod.val_lt",
+    "ZMod.val_natCast"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Wilson__W2_groups_generator__del50.lean",
+   "cell": "cells/Wilson/W2_groups_generator.lean",
+   "domain": "groups",
+   "drop": [
+    50
+   ],
+   "refs": [
+    "IsCyclic.exists_generator"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Wilson__W2_groups_generator__del53.lean",
+   "cell": "cells/Wilson/W2_groups_generator.lean",
+   "domain": "groups",
+   "drop": [
+    53
+   ],
+   "refs": [
+    "orderOf_eq_card_of_forall_mem_zpowers"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Wilson__W2_groups_generator__del54.lean",
+   "cell": "cells/Wilson/W2_groups_generator.lean",
+   "domain": "groups",
+   "drop": [
+    54
+   ],
+   "refs": [
+    "orderOf_eq_card_of_forall_mem_zpowers"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Wilson__W2_groups_generator__del75.lean",
+   "cell": "cells/Wilson/W2_groups_generator.lean",
+   "domain": "groups",
+   "drop": [
+    75
+   ],
+   "refs": [
+    "pow_injOn_Iio_orderOf"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Wilson__W2_groups_generator__del78.lean",
+   "cell": "cells/Wilson/W2_groups_generator.lean",
+   "domain": "groups",
+   "drop": [
+    78
+   ],
+   "refs": [
+    "mem_zpowers_iff_mem_range_orderOf"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Wilson__W2_groups_generator__del99.lean",
+   "cell": "cells/Wilson/W2_groups_generator.lean",
+   "domain": "groups",
+   "drop": [
+    99
+   ],
+   "refs": [
+    "pow_orderOf_eq_one"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Wilson__W2_groups_generator__del100.lean",
+   "cell": "cells/Wilson/W2_groups_generator.lean",
+   "domain": "groups",
+   "drop": [
+    100
+   ],
+   "refs": [
+    "pow_ne_one_of_lt_orderOf"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Wilson__W2_groups_generator__delall.lean",
+   "cell": "cells/Wilson/W2_groups_generator.lean",
+   "domain": "groups",
+   "drop": [
+    50,
+    53,
+    54,
+    75,
+    78,
+    99,
+    100
+   ],
+   "refs": [
+    "IsCyclic.exists_generator",
+    "mem_zpowers_iff_mem_range_orderOf",
+    "orderOf_eq_card_of_forall_mem_zpowers",
+    "pow_injOn_Iio_orderOf",
+    "pow_ne_one_of_lt_orderOf",
+    "pow_orderOf_eq_one"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Wilson__W3_fields_poly_roots__del71.lean",
+   "cell": "cells/Wilson/W3_fields_poly_roots.lean",
+   "domain": "fields",
+   "drop": [
+    71
+   ],
+   "refs": [
+    "ZMod.pow_card_sub_one_eq_one"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__TwoSquares__T1_rings_gaussian__del27.lean",
+   "cell": "cells/TwoSquares/T1_rings_gaussian.lean",
+   "domain": "rings",
+   "drop": [
+    27
+   ],
+   "refs": [
+    "PrincipalIdealRing.isMaximal_of_irreducible"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__TwoSquares__T1_rings_gaussian__del29.lean",
+   "cell": "cells/TwoSquares/T1_rings_gaussian.lean",
+   "domain": "rings",
+   "drop": [
+    29
+   ],
+   "refs": [
+    "Ideal.IsMaximal.isPrime",
+    "Ideal.span_singleton_prime"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__TwoSquares__T1_rings_gaussian__delall.lean",
+   "cell": "cells/TwoSquares/T1_rings_gaussian.lean",
+   "domain": "rings",
+   "drop": [
+    27,
+    29
+   ],
+   "refs": [
+    "Ideal.IsMaximal.isPrime",
+    "Ideal.span_singleton_prime",
+    "PrincipalIdealRing.isMaximal_of_irreducible"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__TwoSquares__T2_comb_thue__del39.lean",
+   "cell": "cells/TwoSquares/T2_comb_thue.lean",
+   "domain": "comb",
+   "drop": [
+    39
+   ],
+   "refs": [
+    "Finset.card_product",
+    "Finset.card_range",
+    "Finset.card_univ"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__TwoSquares__T2_comb_thue__del42.lean",
+   "cell": "cells/TwoSquares/T2_comb_thue.lean",
+   "domain": "comb",
+   "drop": [
+    42
+   ],
+   "refs": [
+    "Finset.exists_ne_map_eq_of_card_lt_of_maps_to"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__TwoSquares__T2_comb_thue__del44.lean",
+   "cell": "cells/TwoSquares/T2_comb_thue.lean",
+   "domain": "comb",
+   "drop": [
+    44
+   ],
+   "refs": [
+    "Finset.mem_coe",
+    "Finset.mem_univ"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__TwoSquares__T2_comb_thue__del46.lean",
+   "cell": "cells/TwoSquares/T2_comb_thue.lean",
+   "domain": "comb",
+   "drop": [
+    46
+   ],
+   "refs": [
+    "Finset.mem_product"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__TwoSquares__T2_comb_thue__del47.lean",
+   "cell": "cells/TwoSquares/T2_comb_thue.lean",
+   "domain": "comb",
+   "drop": [
+    47
+   ],
+   "refs": [
+    "Finset.mem_product"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__TwoSquares__T2_comb_thue__del48.lean",
+   "cell": "cells/TwoSquares/T2_comb_thue.lean",
+   "domain": "comb",
+   "drop": [
+    48
+   ],
+   "refs": [
+    "Finset.mem_range"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__TwoSquares__T2_comb_thue__del49.lean",
+   "cell": "cells/TwoSquares/T2_comb_thue.lean",
+   "domain": "comb",
+   "drop": [
+    49
+   ],
+   "refs": [
+    "Finset.mem_range"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__TwoSquares__T2_comb_thue__del50.lean",
+   "cell": "cells/TwoSquares/T2_comb_thue.lean",
+   "domain": "comb",
+   "drop": [
+    50
+   ],
+   "refs": [
+    "Finset.mem_range"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__TwoSquares__T2_comb_thue__del51.lean",
+   "cell": "cells/TwoSquares/T2_comb_thue.lean",
+   "domain": "comb",
+   "drop": [
+    51
+   ],
+   "refs": [
+    "Finset.mem_range"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__TwoSquares__T2_comb_thue__delall.lean",
+   "cell": "cells/TwoSquares/T2_comb_thue.lean",
+   "domain": "comb",
+   "drop": [
+    39,
+    42,
+    44,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+   ],
+   "refs": [
+    "Finset.card_product",
+    "Finset.card_range",
+    "Finset.card_univ",
+    "Finset.exists_ne_map_eq_of_card_lt_of_maps_to",
+    "Finset.mem_coe",
+    "Finset.mem_product",
+    "Finset.mem_range",
+    "Finset.mem_univ"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__TwoSquares__T4_measure_minkowski__del63.lean",
+   "cell": "cells/TwoSquares/T4_measure_minkowski.lean",
+   "domain": "measure",
+   "drop": [
+    63
+   ],
+   "refs": [
+    "Real.volume_pi_closedBall"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__TwoSquares__T4_measure_minkowski__del73.lean",
+   "cell": "cells/TwoSquares/T4_measure_minkowski.lean",
+   "domain": "measure",
+   "drop": [
+    73
+   ],
+   "refs": [
+    "MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_le_measure"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__TwoSquares__T4_measure_minkowski__delall.lean",
+   "cell": "cells/TwoSquares/T4_measure_minkowski.lean",
+   "domain": "measure",
+   "drop": [
+    63,
+    73
+   ],
+   "refs": [
+    "MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_le_measure",
+    "Real.volume_pi_closedBall"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__CRT__C1_nt_bezout__del55.lean",
+   "cell": "cells/CRT/C1_nt_bezout.lean",
+   "domain": "nt",
+   "drop": [
+    55
+   ],
+   "refs": [
+    "Nat.ModEq.refl",
+    "Nat.modEq_one"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__CRT__C1_nt_bezout__del60.lean",
+   "cell": "cells/CRT/C1_nt_bezout.lean",
+   "domain": "nt",
+   "drop": [
+    60
+   ],
+   "refs": [
+    "Nat.ModEq.refl",
+    "Nat.modEq_one"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__CRT__C1_nt_bezout__del62.lean",
+   "cell": "cells/CRT/C1_nt_bezout.lean",
+   "domain": "nt",
+   "drop": [
+    62
+   ],
+   "refs": [
+    "Nat.gcd_eq_gcd_ab"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__CRT__C1_nt_bezout__delall.lean",
+   "cell": "cells/CRT/C1_nt_bezout.lean",
+   "domain": "nt",
+   "drop": [
+    55,
+    60,
+    62
+   ],
+   "refs": [
+    "Nat.ModEq.refl",
+    "Nat.gcd_eq_gcd_ab",
+    "Nat.modEq_one"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__CRT__C2_nt_euler_formula__del22.lean",
+   "cell": "cells/CRT/C2_nt_euler_formula.lean",
+   "domain": "nt",
+   "drop": [
+    22
+   ],
+   "refs": [
+    "Nat.ModEq.refl",
+    "Nat.modEq_one"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__CRT__C2_nt_euler_formula__del27.lean",
+   "cell": "cells/CRT/C2_nt_euler_formula.lean",
+   "domain": "nt",
+   "drop": [
+    27
+   ],
+   "refs": [
+    "Nat.ModEq.refl",
+    "Nat.modEq_one"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__CRT__C2_nt_euler_formula__del31.lean",
+   "cell": "cells/CRT/C2_nt_euler_formula.lean",
+   "domain": "nt",
+   "drop": [
+    31
+   ],
+   "refs": [
+    "Nat.totient_pos"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__CRT__C2_nt_euler_formula__del32.lean",
+   "cell": "cells/CRT/C2_nt_euler_formula.lean",
+   "domain": "nt",
+   "drop": [
+    32
+   ],
+   "refs": [
+    "Nat.modEq_zero_iff_dvd"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__CRT__C2_nt_euler_formula__del34.lean",
+   "cell": "cells/CRT/C2_nt_euler_formula.lean",
+   "domain": "nt",
+   "drop": [
+    34
+   ],
+   "refs": [
+    "Nat.ModEq.add",
+    "Nat.ModEq.mul_left"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__CRT__C2_nt_euler_formula__del38.lean",
+   "cell": "cells/CRT/C2_nt_euler_formula.lean",
+   "domain": "nt",
+   "drop": [
+    38
+   ],
+   "refs": [
+    "Nat.totient_pos"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__CRT__C2_nt_euler_formula__del39.lean",
+   "cell": "cells/CRT/C2_nt_euler_formula.lean",
+   "domain": "nt",
+   "drop": [
+    39
+   ],
+   "refs": [
+    "Nat.modEq_zero_iff_dvd"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__CRT__C2_nt_euler_formula__del41.lean",
+   "cell": "cells/CRT/C2_nt_euler_formula.lean",
+   "domain": "nt",
+   "drop": [
+    41
+   ],
+   "refs": [
+    "Nat.ModEq.add",
+    "Nat.ModEq.mul_left"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__CRT__C2_nt_euler_formula__delall.lean",
+   "cell": "cells/CRT/C2_nt_euler_formula.lean",
+   "domain": "nt",
+   "drop": [
+    22,
+    27,
+    31,
+    32,
+    34,
+    38,
+    39,
+    41
+   ],
+   "refs": [
+    "Nat.ModEq.add",
+    "Nat.ModEq.mul_left",
+    "Nat.ModEq.refl",
+    "Nat.modEq_one",
+    "Nat.modEq_zero_iff_dvd",
+    "Nat.totient_pos"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__CRT__C3_comb_counting__del45.lean",
+   "cell": "cells/CRT/C3_comb_counting.lean",
+   "domain": "comb",
+   "drop": [
+    45
+   ],
+   "refs": [
+    "Fintype.card_fin",
+    "Fintype.card_prod"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__CRT__C3_comb_counting__del47.lean",
+   "cell": "cells/CRT/C3_comb_counting.lean",
+   "domain": "comb",
+   "drop": [
+    47
+   ],
+   "refs": [
+    "Fintype.bijective_iff_injective_and_card"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__CRT__C3_comb_counting__delall.lean",
+   "cell": "cells/CRT/C3_comb_counting.lean",
+   "domain": "comb",
+   "drop": [
+    45,
+    47
+   ],
+   "refs": [
+    "Fintype.bijective_iff_injective_and_card",
+    "Fintype.card_fin",
+    "Fintype.card_prod"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__CRT__C4_rings_iscoprime__del62.lean",
+   "cell": "cells/CRT/C4_rings_iscoprime.lean",
+   "domain": "rings",
+   "drop": [
+    62
+   ],
+   "refs": [
+    "Nat.isCoprime_iff_coprime"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__CRT__C5_groups_cyclic_order__del33.lean",
+   "cell": "cells/CRT/C5_groups_cyclic_order.lean",
+   "domain": "groups",
+   "drop": [
+    33
+   ],
+   "refs": [
+    "Prod.addOrderOf_mk"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__CRT__C5_groups_cyclic_order__del34.lean",
+   "cell": "cells/CRT/C5_groups_cyclic_order.lean",
+   "domain": "groups",
+   "drop": [
+    34
+   ],
+   "refs": [
+    "Prod.addOrderOf_mk"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__CRT__C5_groups_cyclic_order__del42.lean",
+   "cell": "cells/CRT/C5_groups_cyclic_order.lean",
+   "domain": "groups",
+   "drop": [
+    42
+   ],
+   "refs": [
+    "mem_multiples_iff_mem_zmultiples"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__CRT__C5_groups_cyclic_order__delall.lean",
+   "cell": "cells/CRT/C5_groups_cyclic_order.lean",
+   "domain": "groups",
+   "drop": [
+    33,
+    34,
+    42
+   ],
+   "refs": [
+    "Prod.addOrderOf_mk",
+    "mem_multiples_iff_mem_zmultiples"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FTA__A1_complex_liouville__del26.lean",
+   "cell": "cells/FTA/A1_complex_liouville.lean",
+   "domain": "complex",
+   "drop": [
+    26
+   ],
+   "refs": [
+    "Differentiable.apply_eq_of_tendsto_cocompact"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FTA__A2_complex_max_modulus__del35.lean",
+   "cell": "cells/FTA/A2_complex_max_modulus.lean",
+   "domain": "complex",
+   "drop": [
+    35
+   ],
+   "refs": [
+    "Complex.eqOn_of_isPreconnected_of_isMaxOn_norm"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FTA__A3_topology_open_closed__del33.lean",
+   "cell": "cells/FTA/A3_topology_open_closed.lean",
+   "domain": "topology",
+   "drop": [
+    33
+   ],
+   "refs": [
+    "IsOpenMap.isOpen_range"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FTA__A3_topology_open_closed__del34.lean",
+   "cell": "cells/FTA/A3_topology_open_closed.lean",
+   "domain": "topology",
+   "drop": [
+    34
+   ],
+   "refs": [
+    "IsClosedMap.isClosed_range",
+    "Polynomial.isClosedMap_eval"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FTA__A3_topology_open_closed__del37.lean",
+   "cell": "cells/FTA/A3_topology_open_closed.lean",
+   "domain": "topology",
+   "drop": [
+    37
+   ],
+   "refs": [
+    "isClopen_iff"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FTA__A3_topology_open_closed__delall.lean",
+   "cell": "cells/FTA/A3_topology_open_closed.lean",
+   "domain": "topology",
+   "drop": [
+    33,
+    34,
+    37
+   ],
+   "refs": [
+    "IsClosedMap.isClosed_range",
+    "IsOpenMap.isOpen_range",
+    "Polynomial.isClosedMap_eval",
+    "isClopen_iff"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FTA__A4_analysis_dalembert__del46.lean",
+   "cell": "cells/FTA/A4_analysis_dalembert.lean",
+   "domain": "analysis",
+   "drop": [
+    46
+   ],
+   "refs": [
+    "Complex.cpow_nat_inv_pow"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FTA__A4_analysis_dalembert__del47.lean",
+   "cell": "cells/FTA/A4_analysis_dalembert.lean",
+   "domain": "analysis",
+   "drop": [
+    47
+   ],
+   "refs": [
+    "norm_pos_iff"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FTA__A4_analysis_dalembert__del48.lean",
+   "cell": "cells/FTA/A4_analysis_dalembert.lean",
+   "domain": "analysis",
+   "drop": [
+    48
+   ],
+   "refs": [
+    "norm_pos_iff"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FTA__A4_analysis_dalembert__del69.lean",
+   "cell": "cells/FTA/A4_analysis_dalembert.lean",
+   "domain": "analysis",
+   "drop": [
+    69
+   ],
+   "refs": [
+    "dist_eq_norm"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FTA__A4_analysis_dalembert__del70.lean",
+   "cell": "cells/FTA/A4_analysis_dalembert.lean",
+   "domain": "analysis",
+   "drop": [
+    70
+   ],
+   "refs": [
+    "dist_eq_norm"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FTA__A4_analysis_dalembert__del86.lean",
+   "cell": "cells/FTA/A4_analysis_dalembert.lean",
+   "domain": "analysis",
+   "drop": [
+    86
+   ],
+   "refs": [
+    "Real.norm_eq_abs"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FTA__A4_analysis_dalembert__del88.lean",
+   "cell": "cells/FTA/A4_analysis_dalembert.lean",
+   "domain": "analysis",
+   "drop": [
+    88
+   ],
+   "refs": [
+    "Real.norm_eq_abs",
+    "norm_pow"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FTA__A4_analysis_dalembert__del93.lean",
+   "cell": "cells/FTA/A4_analysis_dalembert.lean",
+   "domain": "analysis",
+   "drop": [
+    93
+   ],
+   "refs": [
+    "norm_sub_le"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FTA__A4_analysis_dalembert__del94.lean",
+   "cell": "cells/FTA/A4_analysis_dalembert.lean",
+   "domain": "analysis",
+   "drop": [
+    94
+   ],
+   "refs": [
+    "norm_div",
+    "norm_mul"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__FTA__A4_analysis_dalembert__delall.lean",
+   "cell": "cells/FTA/A4_analysis_dalembert.lean",
+   "domain": "analysis",
+   "drop": [
+    46,
+    47,
+    48,
+    69,
+    70,
+    86,
+    88,
+    93,
+    94
+   ],
+   "refs": [
+    "Complex.cpow_nat_inv_pow",
+    "Real.norm_eq_abs",
+    "dist_eq_norm",
+    "norm_div",
+    "norm_mul",
+    "norm_pos_iff",
+    "norm_pow",
+    "norm_sub_le"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V1_rings_poly_coeff__del21.lean",
+   "cell": "cells/Vandermonde/V1_rings_poly_coeff.lean",
+   "domain": "rings",
+   "drop": [
+    21
+   ],
+   "refs": [
+    "Polynomial.coeff_X_add_one_pow",
+    "Polynomial.coeff_mul"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V2_comb_pascal_induction__del29.lean",
+   "cell": "cells/Vandermonde/V2_comb_pascal_induction.lean",
+   "domain": "comb",
+   "drop": [
+    29
+   ],
+   "refs": [
+    "Nat.choose_succ_succ'"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V2_comb_pascal_induction__del31.lean",
+   "cell": "cells/Vandermonde/V2_comb_pascal_induction.lean",
+   "domain": "comb",
+   "drop": [
+    31
+   ],
+   "refs": [
+    "Nat.choose_succ_succ'",
+    "Nat.choose_zero_right"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V2_comb_pascal_induction__delall.lean",
+   "cell": "cells/Vandermonde/V2_comb_pascal_induction.lean",
+   "domain": "comb",
+   "drop": [
+    29,
+    31
+   ],
+   "refs": [
+    "Nat.choose_succ_succ'",
+    "Nat.choose_zero_right"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__del21.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    21
+   ],
+   "refs": [
+    "Finset.card_powersetCard",
+    "Finset.card_univ",
+    "Fintype.card_fin",
+    "Fintype.card_sum"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__del22.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    22
+   ],
+   "refs": [
+    "Fintype.card_fin"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__del28.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    28
+   ],
+   "refs": [
+    "Finset.mem_coe",
+    "Finset.mem_powersetCard"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__del29.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    29
+   ],
+   "refs": [
+    "Finset.mem_coe"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__del32.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    32
+   ],
+   "refs": [
+    "Finset.card_toLeft_add_card_toRight"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__del41.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    41
+   ],
+   "refs": [
+    "Finset.card_powersetCard",
+    "Finset.card_product",
+    "Finset.card_univ"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__del42.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    42
+   ],
+   "refs": [
+    "Finset.card_univ",
+    "Fintype.card_fin"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__del44.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    44
+   ],
+   "refs": [
+    "Finset.card_nbij'"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__del47.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    47
+   ],
+   "refs": [
+    "Finset.mem_coe",
+    "Finset.mem_filter"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__del49.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    49
+   ],
+   "refs": [
+    "Finset.mem_coe"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__del50.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    50
+   ],
+   "refs": [
+    "Finset.mem_powersetCard",
+    "Finset.mem_product"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__del51.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    51
+   ],
+   "refs": [
+    "Finset.subset_univ"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__del52.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    52
+   ],
+   "refs": [
+    "Finset.subset_univ"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__del54.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    54
+   ],
+   "refs": [
+    "Finset.mem_coe",
+    "Finset.mem_product"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__del55.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    55
+   ],
+   "refs": [
+    "Finset.mem_powersetCard"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__del56.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    56
+   ],
+   "refs": [
+    "Finset.mem_powersetCard"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__del57.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    57
+   ],
+   "refs": [
+    "Finset.mem_coe"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__del58.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    58
+   ],
+   "refs": [
+    "Finset.mem_filter",
+    "Finset.mem_powersetCard"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__del59.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    59
+   ],
+   "refs": [
+    "Finset.subset_univ"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__del61.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    61
+   ],
+   "refs": [
+    "Finset.card_disjSum"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__del63.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    63
+   ],
+   "refs": [
+    "Finset.toLeft_disjSum",
+    "Finset.toRight_disjSum"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__del65.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    65
+   ],
+   "refs": [
+    "Finset.toLeft_disjSum_toRight"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__del68.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    68
+   ],
+   "refs": [
+    "Finset.toLeft_disjSum",
+    "Finset.toRight_disjSum"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V3_comb_double_count__delall.lean",
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "drop": [
+    21,
+    22,
+    28,
+    29,
+    32,
+    41,
+    42,
+    44,
+    47,
+    49,
+    50,
+    51,
+    52,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    61,
+    63,
+    65,
+    68
+   ],
+   "refs": [
+    "Finset.card_disjSum",
+    "Finset.card_nbij'",
+    "Finset.card_powersetCard",
+    "Finset.card_product",
+    "Finset.card_toLeft_add_card_toRight",
+    "Finset.card_univ",
+    "Finset.mem_coe",
+    "Finset.mem_filter",
+    "Finset.mem_powersetCard",
+    "Finset.mem_product",
+    "Finset.subset_univ",
+    "Finset.toLeft_disjSum",
+    "Finset.toLeft_disjSum_toRight",
+    "Finset.toRight_disjSum",
+    "Fintype.card_fin",
+    "Fintype.card_sum"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V4_analysis_leibniz__del21.lean",
+   "cell": "cells/Vandermonde/V4_analysis_leibniz.lean",
+   "domain": "analysis",
+   "drop": [
+    21
+   ],
+   "refs": [
+    "iteratedDeriv_comp_add_const"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V4_analysis_leibniz__del33.lean",
+   "cell": "cells/Vandermonde/V4_analysis_leibniz.lean",
+   "domain": "analysis",
+   "drop": [
+    33
+   ],
+   "refs": [
+    "ContDiff.add",
+    "ContDiff.contDiffAt",
+    "ContDiff.pow",
+    "contDiff_const",
+    "contDiff_id"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V4_analysis_leibniz__del37.lean",
+   "cell": "cells/Vandermonde/V4_analysis_leibniz.lean",
+   "domain": "analysis",
+   "drop": [
+    37
+   ],
+   "refs": [
+    "ContDiff.add",
+    "ContDiff.contDiffAt",
+    "ContDiff.pow",
+    "contDiff_const",
+    "contDiff_id"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V4_analysis_leibniz__del40.lean",
+   "cell": "cells/Vandermonde/V4_analysis_leibniz.lean",
+   "domain": "analysis",
+   "drop": [
+    40
+   ],
+   "refs": [
+    "iteratedDeriv_fun_mul"
+   ]
+  },
+  {
+   "mutant": "mutants/cells__Vandermonde__V4_analysis_leibniz__delall.lean",
+   "cell": "cells/Vandermonde/V4_analysis_leibniz.lean",
+   "domain": "analysis",
+   "drop": [
+    21,
+    33,
+    37,
+    40
+   ],
+   "refs": [
+    "ContDiff.add",
+    "ContDiff.contDiffAt",
+    "ContDiff.pow",
+    "contDiff_const",
+    "contDiff_id",
+    "iteratedDeriv_comp_add_const",
+    "iteratedDeriv_fun_mul"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "battery_ok": true,
+ "battery_bad": [],
+ "final_differs_from_last_round": [],
+ "rounds": [
+  "round_00.json"
+ ]
+}

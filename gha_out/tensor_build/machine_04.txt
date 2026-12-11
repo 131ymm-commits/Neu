@@ -1,0 +1,5 @@
+round=04
+start_utc=2026-12-11T00:53:41Z
+commit=c0358c434f5c8a4cc79a25e8353d8884e02cd7b0
+nproc=4
+frozen=ok

@@ -1,0 +1,184 @@
+{
+ "items": [
+  {
+   "idea": "inf.mersenne",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "groups",
+    "rings",
+    "fields"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.92,
+   "key": "cells/InfPrimes/groups_mersenne.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.mersenne",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "groups",
+    "fields",
+    "rings"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.9,
+   "key": "cells/InfPrimes/groups_mersenne.lean",
+   "labeler": "L2"
+  },
+  {
+   "idea": "inf.fermat_numbers",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "comb"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.95,
+   "key": "cells/InfPrimes/nt_fermat_numbers.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.fermat_numbers",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "comb"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.95,
+   "key": "cells/InfPrimes/nt_fermat_numbers.lean",
+   "labeler": "L2"
+  },
+  {
+   "idea": "inf.euclid",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.93,
+   "key": "external/formalbook_FB1.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.euclid",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [
+    "comb"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.95,
+   "key": "external/formalbook_FB1.lean",
+   "labeler": "L2"
+  },
+  {
+   "idea": "inf.mersenne",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "groups",
+    "rings"
+   ],
+   "decorative_domains": [
+    "fields",
+    "order",
+    "comb"
+   ],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.93,
+   "idea_other": "",
+   "key": "external/formalbook_FB3.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.mersenne",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "groups",
+    "rings",
+    "order"
+   ],
+   "decorative_domains": [
+    "fields"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.9,
+   "key": "external/formalbook_FB3.lean",
+   "labeler": "L2"
+  },
+  {
+   "idea": "inf.furstenberg",
+   "main_domain": "topology",
+   "substantive_domains": [
+    "topology",
+    "nt",
+    "order"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.92,
+   "key": "external/formalbook_FB5.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.furstenberg",
+   "main_domain": "topology",
+   "substantive_domains": [
+    "topology",
+    "nt",
+    "settheory"
+   ],
+   "decorative_domains": [
+    "rings"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.95,
+   "key": "external/formalbook_FB5.lean",
+   "labeler": "L2"
+  },
+  {
+   "idea": "inf.euclid",
+   "idea_other": "",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.96,
+   "key": "probe/C2_euclid.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.euclid",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.97,
+   "key": "probe/C2_euclid.lean",
+   "labeler": "L2"
+  }
+ ],
+ "lost": []
+}

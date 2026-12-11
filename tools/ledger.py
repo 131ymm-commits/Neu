@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ledger.py — инструменты протокола «Реестр утверждений».
 
-  add "<текст>" [--status гипотеза] [--support ...]   новое утверждение (C-###)
+  add "<текст>" [--status гипотеза] [--support ...] [--id C-###]   новое утверждение (номер — наибольший + 1 или --id)
   set <ID> <статус> --why "<почему>" [--support ...]  смена статуса (новая запись, старые не стираются)
   render                                              пересобрать CLAIMS.md из claims.jsonl
   audit <файл.md> [--data DIR ...]                    найти в тексте числа, которых нет ни в одном файле данных
@@ -83,9 +83,16 @@ def render():
 
 
 def cmd_add(a):
-    ev = load(); n = 1 + sum(1 for e in ev if e['op'] == 'add')
+    # Номер — наибольший в реестре + 1, а не счёт записей: номера общие для всех веток (CLAUDE.md), и после номера,
+    # взятого через --id по `numbers_check.py next`, счёт записей выдал бы со временем уже занятый номер (11.12.2026).
+    ev = load(); nums = [int(e['id'][2:]) for e in ev if e['op'] == 'add']
     assert a.status in STATUSES, f'статус должен быть одним из {STATUSES}'
-    cid = f'C-{n:03d}'
+    if a.id:
+        assert re.fullmatch(r'C-\d{3,}', a.id), 'номер вида C-136'
+        assert int(a.id[2:]) > max(nums, default=0), f'--id должен быть больше всех номеров реестра (наибольший C-{max(nums, default=0):03d})'
+        cid = a.id
+    else:
+        cid = f'C-{1 + max(nums, default=0):03d}'
     append(dict(op='add', id=cid, text=a.text, status=a.status, support=a.support or '', ts=now()))
     render(); print(cid)
 
@@ -677,7 +684,7 @@ def cmd_check(_=None):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest='cmd', required=True)
-    x = s.add_parser('add'); x.add_argument('text'); x.add_argument('--status', default='гипотеза'); x.add_argument('--support')
+    x = s.add_parser('add'); x.add_argument('text'); x.add_argument('--status', default='гипотеза'); x.add_argument('--support'); x.add_argument('--id', help='номер по numbers_check.py next (общий для всех веток)')
     x = s.add_parser('set'); x.add_argument('id'); x.add_argument('status'); x.add_argument('--why', required=True); x.add_argument('--support')
     s.add_parser('render')
     x = s.add_parser('audit'); x.add_argument('file'); x.add_argument('--data', nargs='*')

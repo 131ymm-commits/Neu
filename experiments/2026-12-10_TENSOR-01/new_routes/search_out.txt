@@ -1,0 +1,142 @@
+=== S1 :: sqrt.?2|sqrt_two|irrational
+--- Archive
+Archive/Examples/Kuratowski.lean:8:public import Mathlib.Topology.Instances.Irrational
+Archive/Examples/Kuratowski.lean:160:  have := interior_eq_empty_iff_dense_compl.mpr dense_irrational
+Archive/Imo/Imo1959Q2.lean:15:$\sqrt{x+\sqrt{2x-1}} + \sqrt{x-\sqrt{2x-1}} = A,$
+Archive/Imo/Imo1959Q2.lean:17:given (a) $A=\sqrt{2}$, (b) $A=1$, (c) $A=2$,
+Archive/Imo/Imo1959Q2.lean:26:Namely, we rewrite the equation as $\sqrt{2x-1}+1+|\sqrt{2x-1}-1|=A\sqrt{2}$,
+Archive/Imo/Imo1959Q2.lean:27:then consider the cases $\sqrt{2x-1}\le 1$ and $1 < \sqrt{2x-1}$ separately.
+Archive/Imo/Imo1959Q2.lean:43:    sqrt (2 * x - 1) + 1 + |sqrt (2 * x - 1) - 1| = A * sqrt 2 ∧ 1 / 2 ≤ x := by
+Archive/Imo/Imo1959Q2.lean:61:theorem sqrt_two_mul_sub_one_le_one : sqrt (2 * x - 1) ≤ 1 ↔ x ≤ 1 := by
+--- FormalBook
+FormalBook/Ch28/SpernerBrouwer.lean:236:    dist (subdivCoord k hk v) (subdivCoord k hk w) ≤ Real.sqrt 2 / k := by
+FormalBook/Ch28/SpernerBrouwer.lean:250:    _ ≤ Real.sqrt 2 := by
+FormalBook/Ch28/SpernerBrouwer.lean:555:      (∀ i j, dist (v i) (v j) ≤ Real.sqrt 2 / k) := by
+FormalBook/Ch28/SpernerBrouwer.lean:620:      (∀ i j, dist (v i) (v j) ≤ Real.sqrt 2 / k) := by
+FormalBook/Ch28/SpernerBrouwer.lean:784:    obtain ⟨N₂, hN₂⟩ := exists_nat_gt (Real.sqrt 2 / (ε / 2))
+FormalBook/Ch28/SpernerBrouwer.lean:792:    have h_diam : Real.sqrt 2 / (↑(φ n + 1) : ℝ) < ε / 2 := by
+FormalBook/Ch28/SpernerBrouwer.lean:794:      calc Real.sqrt 2 < ε / 2 * ↑N₂ := by
+FormalBook/Ch28/SpernerBrouwer.lean:802:      _ ≤ Real.sqrt 2 / (↑(φ n + 1) : ℝ) + dist (x (φ n)) xstar := by
+=== S2 :: tennenbaum|2 \* b - a|2 \* n - m
+--- Archive
+--- FormalBook
+=== S3 :: rational.?root|isInteger_of_is_root_of_monic|num_dvd_of_is_root
+--- Archive
+--- FormalBook
+=== S4 :: sqrt.?2 - 1|√2 - 1
+--- Archive
+--- FormalBook
+=== F2F3 :: dvd_choose_self|add_pow_char|frobenius
+--- Archive
+--- FormalBook
+FormalBook/Chapter_05.lean:261:/-- Frobenius is additive in a field with `q ^ (p - 1)` elements. The hypotheses `hp`, `hq` and
+FormalBook/Chapter_05.lean:275:  exact add_pow_char a b r
+=== F4 :: necklace|card_modEq_card_fixedPoints|fixedPoints
+--- Archive
+Archive/Imo/Imo1987Q1.lean:10:public import Mathlib.Dynamics.FixedPoints.Basic
+Archive/Imo/Imo1987Q1.lean:19:`{(x : α, σ : Perm α) | σ x = x}`, regrouping by `card (fixedPoints σ)` for the left-hand side and
+Archive/Imo/Imo1987Q1.lean:40:def fixedPointsEquiv : { σx : α × Perm α // σx.2 σx.1 = σx.1 } ≃ Σ x : α, Perm ({x}ᶜ : Set α) :=
+Archive/Imo/Imo1987Q1.lean:50:  simp only [card_congr (fixedPointsEquiv α), card_sigma, card_perm]
+Archive/Imo/Imo1987Q1.lean:59:  {σ : Perm α | card (fixedPoints σ) = k}
+Archive/Imo/Imo1987Q1.lean:64:theorem mem_fiber {σ : Perm α} {k : ℕ} : σ ∈ fiber α k ↔ card (fixedPoints σ) = k :=
+Archive/Imo/Imo1987Q1.lean:71:/-- The set of triples `(k ≤ card α, σ ∈ fiber α k, x ∈ fixedPoints σ)` is equivalent
+Archive/Imo/Imo1987Q1.lean:73:`(k, σ, x)` to `(x, σ)` and `(x, σ)` to `(card (fixedPoints σ), σ, x)`.
+--- FormalBook
+FormalBook/Chapter_04.lean:201:theorem linearInvo_no_fixedPoints : IsEmpty (fixedPoints (linearInvo k)) := by
+FormalBook/Chapter_04.lean:366:theorem eq_of_mem_fixedPoints : fixedPoints (secondInvo k) = singletonFixedPoint k := by
+FormalBook/Chapter_04.lean:368:  have key : (⟨⟨(x, y, z), hS⟩, hU⟩ : U k) ∈ fixedPoints (secondInvo k) ↔
+FormalBook/Chapter_04.lean:413:theorem card_fixedPoints_eq_one : Fintype.card (fixedPoints (secondInvo k)) = 1 := by
+FormalBook/Chapter_04.lean:414:  have : fixedPoints (secondInvo k) = (singletonFixedPoint k : Set (U k)) :=
+FormalBook/Chapter_04.lean:415:    eq_of_mem_fixedPoints k
+FormalBook/Chapter_04.lean:421:  have hmod := Equiv.Perm.card_fixedPoints_modEq (p := 2) (n := 1) (f := secondInvo k)
+FormalBook/Chapter_04.lean:423:  have h1 := card_fixedPoints_eq_one k
+=== F5 :: ivory|mulLeft|prod_equiv|rearrang
+--- Archive
+Archive/Imo/Imo1975Q1.lean:9:public import Mathlib.Algebra.Order.Rearrangement
+Archive/Imo/Imo1975Q1.lean:24:by the Rearrangement Inequality
+Archive/Imo/Imo1975Q1.lean:41:  -- what's left to prove is a version of the rearrangement inequality
+Archive/Imo/Imo1994Q1.lean:63:  -- The main proof is a simple calculation by rearranging one of the two sums
+Archive/Imo/Imo1998Q2.lean:42:Rearranging gives the result.
+Archive/Imo/Imo2020Q2.lean:18:proved in many ways by expanding, rearranging and comparing individual
+Archive/Robbins.lean:38:  only `ac_rfl` for rearranging terms and `lia` for numeric comparisons.
+--- FormalBook
+FormalBook/Ch20/BernoulliAMGM.lean:79:    rw [← Finset.prod_equiv e.symm (s := Finset.univ) (t := Finset.univ)] <;> simp
+FormalBook/Ch20/CauchyAMGM.lean:114:    rw [← Finset.prod_equiv e.symm (s := Finset.univ) (t := Finset.univ)] <;> simp
+FormalBook/Chapter_01.lean:310:theorem euler_product_rearrangement (x: ℝ) (n: ℕ) (hxge : x ≥ n) (hxlt : x < n + 1): ∑' m : (S₁ x), (m : ℝ)⁻¹ = (∏ p ∈ primesBelow (⌊x⌋.natAbs+1), (∑' k : ℕ, (p ^ k : ℝ)⁻¹)) := by {
+FormalBook/Chapter_01.lean:558:      _ ≤ (∏ p ∈ primesBelow (⌊x⌋.natAbs+1), (∑' k : ℕ, (p ^ k : ℝ)⁻¹)) := by {have := euler_product_rearrangement x n hxge hxlt; bound}
+FormalBook/Chapter_15.lean:75:def Rearrange (D D' : LinkDiagram) : Prop :=
+FormalBook/Chapter_15.lean:106:  Relabel D D' ∨ Rearrange D D' ∨ ReidemeisterI D D' ∨ ReidemeisterII D D' ∨
+FormalBook/Chapter_15.lean:161:lemma foxCount_rearrange {n : ℕ} {D D' : LinkDiagram} (h : Rearrange D D') :
+FormalBook/Chapter_15.lean:393:    · exact foxCount_rearrange h
+=== W2 :: exists_generator
+--- Archive
+--- FormalBook
+FormalBook/Chapter_05.lean:256:  obtain ⟨g, hg⟩ := IsCyclic.exists_generator (α := Kˣ)
+=== W3W1 :: wilson|prod_X_sub_C|X_pow_card_sub
+--- Archive
+--- FormalBook
+FormalBook/Chapter_23.lean:377:lemma eval_prod_X_sub_C (s : Multiset ℝ) (x : ℝ) :
+FormalBook/Chapter_23.lean:383:    funext fun x => (eval_prod_X_sub_C s x).symm
+FormalBook/Chapter_23.lean:408:lemma monic_prod_X_sub_C (s : Multiset ℝ) : ((s.map (fun a => X - C a)).prod).Monic :=
+FormalBook/Chapter_23.lean:751:    apply corollary ((s.map fun a => X - C a).prod) (monic_prod_X_sub_C s) _ lo hi
+FormalBook/Chapter_23.lean:753:      rw [eval_prod_X_sub_C]
+FormalBook/Chapter_23.lean:755:    · rw [natDegree_multiset_prod_X_sub_C_eq_card]
+FormalBook/Chapter_23.lean:933:    simp only [sublevel, mem_ofPred_eq, ← eval_prod_X_sub_C, hprod]
+FormalBook/Chapter_23.lean:959:  rw [h1, eval_prod_X_sub_C]
+=== T2 :: thue|exists_ne_map_eq_of_card_lt|pigeonhole
+--- Archive
+Archive/Imo/Imo2021Q1.lean:38:Then, by the Pigeonhole principle, at least two numbers in the triplet must lie in the same pile,
+Archive/Imo/Imo2024Q3.lean:10:public import Mathlib.Data.Fintype.Pigeonhole
+Archive/Imo/Imo2024Q3.lean:916:    convert! Finset.exists_ne_map_eq_of_card_lt_of_maps_to (t := Finset.Icc 1 (k a)) ?_ ?_
+Archive/Wiedijk100Theorems/AscendingDescendingSequences.lean:23:https://en.wikipedia.org/wiki/Erdos-Szekeres_theorem#Pigeonhole_principle.
+--- FormalBook
+FormalBook/Chapter_11.lean:37:foot of the perpendicular. The pigeonhole step is isolated as a statement about three
+FormalBook/Chapter_11.lean:38:distinct **real** numbers (`Pigeonhole.three`), which is exactly where the order of `ℝ`
+FormalBook/Chapter_11.lean:272:/-! ### The pigeonhole principle, isolated as a fact about the REALS
+FormalBook/Chapter_11.lean:279:namespace Pigeonhole
+FormalBook/Chapter_11.lean:309:/-- **The pigeonhole principle.** Among three distinct reals one can always find two, `x`
+FormalBook/Chapter_11.lean:348:end Pigeonhole
+FormalBook/Chapter_11.lean:401:the projection of the point (pigeonhole principle), and from there one builds a triple
+FormalBook/Chapter_11.lean:472:  -- THE PIGEONHOLE PRINCIPLE
+=== T4 :: minkowski|exists_ne_zero_mem_lattice|ZSpan|zlattice
+--- Archive
+--- FormalBook
+FormalBook/Chapter_10.lean:25:10. Minkowski–Weyl (convex polytopes = bounded H-polytopes)
+FormalBook/Chapter_10.lean:1975:/-! ## Part 10: `MinkowskiWeyl` -/
+FormalBook/Chapter_10.lean:1977:section Part_MinkowskiWeyl
+FormalBook/Chapter_10.lean:1988:The book does not prove this ("Minkowski–Weyl") theorem. We prove both directions:
+FormalBook/Chapter_10.lean:2345:end Part_MinkowskiWeyl
+FormalBook/Chapter_17.lean:25:    - (5) `Chapter17.step5_symm_of_polytopeTranslatesTouch` (Minkowski symmetrization,
+FormalBook/Chapter_17.lean:26:      including `Chapter17.minkowskiSymm_translates_inter_nonempty_iff`),
+FormalBook/Chapter_17.lean:638:/-! ## Step (5): Minkowski symmetrization -/
+=== C2C3C4C5 :: chinese|chineseRemainder|pow_totient|bijective_iff_injective_and_card
+--- Archive
+Archive/Imo/Imo2001Q4.lean:52:    rw [Fintype.bijective_iff_injective_and_card, Fintype.card_coe, Int.card_Ico, sub_zero,
+Archive/Imo/Imo2024Q2.lean:47:  rw [ZMod.pow_totient, one_zpow, one_mul]
+--- FormalBook
+FormalBook/Chapter_22.lean:335:    (Fintype.bijective_iff_injective_and_card _).2 ⟨hinj, rfl⟩ |>.2
+FormalBook/Chapter_22.lean:353:    (Fintype.bijective_iff_injective_and_card _).2 ⟨ht, rfl⟩ |>.2
+=== A2A3A4 :: fundamental theorem of algebra|isAlgClosed|exists_root|exists_forall_norm_le|open.?mapping|max.?modulus|minimum modulus|isMaxOn_norm
+--- Archive
+Archive/Wiedijk100Theorems/AbelRuffini.lean:146:  (card_rootSet_eq_natDegree h (IsAlgClosed.splits _)).trans (natDegree_Phi a b)
+Archive/Wiedijk100Theorems/AbelRuffini.lean:171:  obtain ⟨x, hx⟩ := (IsAlgClosed.splits (Φ ℂ 4 2)).exists_eval_eq_zero (by simp [degree_Phi])
+--- FormalBook
+FormalBook/Chapter_21.lean:17:# The fundamental theorem of algebra
+FormalBook/Chapter_21.lean:212:  obtain ⟨z0, hfz0_le⟩ := p.exists_forall_norm_le
+FormalBook/Chapter_23.lean:47:lemma exists_root_of_mul_neg {f : ℝ → ℝ} (hf : Continuous f) {a b : ℝ} (hab : a < b)
+FormalBook/Chapter_23.lean:141:    apply exists_root_of_mul_neg (f := fun x => r.eval x) r.continuous
+FormalBook/Chapter_23.lean:955:    IsAlgClosed.card_roots_eq_natDegree
+FormalBook/Chapter_23.lean:974:  have hcard : Multiset.card f.roots = f.natDegree := IsAlgClosed.card_roots_eq_natDegree
+FormalBook/Chapter_24.lean:638:  have hs := (IsAlgClosed.splits f).eq_prod_roots
+FormalBook/Chapter_24.lean:692:  have hs := (IsAlgClosed.splits R).eq_prod_roots
+=== V2V3V4 :: vandermonde|add_choose|powersetCard|iteratedDeriv
+--- Archive
+--- FormalBook
+FormalBook/Chapter_08.lean:8:public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+FormalBook/Chapter_08.lean:414:lemma iteratedDeriv_poly_eval (p : Polynomial ℝ) (k : ℕ) :
+FormalBook/Chapter_08.lean:415:    iteratedDeriv k (fun x => p.eval x) =
+FormalBook/Chapter_08.lean:420:    rw [iteratedDeriv_succ, ih]
+FormalBook/Chapter_08.lean:429:    iteratedDeriv k (f_aux n) 0 ∈ Set.range (fun (q : ℚ) ↦ (q : ℝ)) ∧
+FormalBook/Chapter_08.lean:430:    iteratedDeriv k (f_aux n) 1 ∈ Set.range (fun (q : ℚ) ↦ (q : ℝ))  := by
+FormalBook/Chapter_08.lean:441:  have key : ∀ y : ℚ, iteratedDeriv k (f_aux n) (y : ℝ) =
+FormalBook/Chapter_08.lean:444:    rw [hf, iteratedDeriv_poly_eval, Polynomial.iterate_derivative_map]
