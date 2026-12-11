@@ -23,17 +23,17 @@ theorem cell : Tensor.Rows.Vandermonde := by
   -- подмножество ↦ (сколько элементов из первой части, сколько из второй)
   have hmaps : Set.MapsTo (fun T : Finset (Fin m ⊕ Fin n) => (T.toLeft.card, T.toRight.card))
       (Finset.powersetCard k (Finset.univ : Finset (Fin m ⊕ Fin n)) : Set (Finset (Fin m ⊕ Fin n)))
-      (Finset.antidiagonal k : Set (ℕ × ℕ)) := by
+      (Finset.HasAntidiagonal.antidiagonal k : Set (ℕ × ℕ)) := by
     intro T hT
     have hT' := Finset.mem_powersetCard.mp (Finset.mem_coe.mp hT)
     apply Finset.mem_coe.mpr
-    rw [Finset.mem_antidiagonal]
+    rw [Finset.HasAntidiagonal.mem_antidiagonal]
     show T.toLeft.card + T.toRight.card = k
     rw [Finset.card_toLeft_add_card_toRight, hT'.2]
   rw [hU, Finset.card_eq_sum_card_fiberwise hmaps]
   apply Finset.sum_congr rfl
   intro ij hij
-  rw [Finset.mem_antidiagonal] at hij
+  rw [Finset.HasAntidiagonal.mem_antidiagonal] at hij
   -- слой (i, j) равномощен парам (i-подмножество Fin m, j-подмножество Fin n)
   have hprod : m.choose ij.1 * n.choose ij.2 =
       ((Finset.powersetCard ij.1 (Finset.univ : Finset (Fin m))) ×ˢ
