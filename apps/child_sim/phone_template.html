@@ -34,7 +34,7 @@ input{width:6em}
 <h2>Спросить</h2>
 <div class="row"><select id="qf"></select><input id="qa" type="number" value="37" aria-label="a"><input id="qb" type="number" value="12" aria-label="b"><button id="ask">Ответ</button></div>
 <p id="ans"></p>
-<p class="mut">Мозг выращен на сервере (GitHub Actions, kid/kid.py) и перенесён сюда. Здесь он учится дальше: днём — 2000 задач с правдой от кода, боль (уверенная ошибка) усиливает урок, любопытство выбирает задачи, где он больше не знает; ночью — повтор памяти с приоритетом боли. Состояние хранится только в браузере этого телефона. Это разработка, не опыт с вердиктом.</p>
+<p class="mut">Мозг выращен на сервере (GitHub Actions, kid/kid.py) и перенесён сюда. Здесь он учится дальше: днём — 2000 задач с правдой от кода, боль (уверенная ошибка) усиливает урок, любопытство выбирает задачи, где он больше не знает; ночью снятся в основном удачи (дофамин), ошибки — реже. Состояние хранится только в браузере этого телефона. Это разработка, не опыт с вердиктом.</p>
 </main>
 <script>{
 const BRAIN=/*BRAIN*/null;
@@ -76,12 +76,12 @@ async function live(){if(busy)return;busy=true;const r=mul(Date.now()),st=S.stag
  const pick=()=>{if(r()<.6)return st;let u=r()*tot;for(let f=0;f<=st;f++){u-=err[f];if(u<=0)return f}return st};
  for(let i=0;i<DAY;i+=B){const batch=[];for(let j=0;j<B;j++){const e=ex(r,pick()),{P}=fwd(e.x);let a=0;for(let k=1;k<C;k++)if(P[k]>P[a])a=k;
    const ok=+(a==e.y),cf=P[a],rpe=ok-cf,pn=(1-ok)*cf;dop=.98*dop+.02*rpe;pain=.98*pain+.02*pn;S.mood=.999*S.mood+.001*rpe;
-   e.w=1+2*pn;batch.push(e);S.mem.push({x:e.x,y:e.y,w:1,pr:.05+pn+Math.abs(rpe)})}
+   e.w=1+2*pn;batch.push(e);S.mem.push({x:e.x,y:e.y,w:1,pr:.05+2*Math.max(0,rpe)+.5*pn})}
   step(batch,2e-4*(1-.5*i/DAY)*(S.mood>0?1.2:1));if(i%(B*8)==0){$('pg').style.width=(50*i/DAY)+'%';$('st').textContent='День: решает задачи…';await tick()}}
  if(S.mem.length>6000)S.mem=S.mem.sort((a,b)=>b.pr*Math.random()-a.pr*Math.random()).slice(0,6000);
  const tp=S.mem.reduce((s,m)=>s+m.pr,0);
  for(let i=0;i<DAY;i+=B){const batch=[];for(let j=0;j<B;j++){let u=r()*tp,m;for(m of S.mem){u-=m.pr;if(u<=0)break}batch.push(m);m.pr*=.9}
-  step(batch,1e-4);if(i%(B*8)==0){$('pg').style.width=(50+50*i/DAY)+'%';$('st').textContent='Ночь: спит и повторяет трудное…';await tick()}}
+  step(batch,1e-4);if(i%(B*8)==0){$('pg').style.width=(50+50*i/DAY)+'%';$('st').textContent='Ночь: снятся удачи…';await tick()}}
  ev=evalAll();S.day++;for(let f=0;f<=st;f++)S.best[f]=Math.max(S.best[f],ev[f].acc);
  const seen=ev.slice(0,st+1),m=k=>seen.reduce((s,e)=>s+e[k],0)/seen.length;
  S.log.push({d:S.day,ig:1-m('acc'),sd:m('self'),ood:m('ood'),fg:seen.reduce((s,e,f)=>s+S.best[f]-e.acc,0)/seen.length,dop,pain});
