@@ -33,7 +33,7 @@ details{margin-top:14px;font-size:15px}
 </style></head><body><main>
 <header><svg id="face" width="56" height="56" viewBox="0 0 40 40"></svg><div><h1>Ной-малыш</h1><div class="mut" id="age"></div></div></header>
 <div class="ms" id="ms"></div>
-<nav><button id="t1" class="on">Разговор</button><button id="t2">Игра</button><button id="t3">Рост</button><button id="sl">Спать</button></nav>
+<nav><button id="t1" class="on">Разговор</button><button id="t2">Игра</button><button id="t3">Рост</button><button id="sc">Школа</button><button id="sl">Спать</button></nav>
 <section id="s1"><div id="chat" aria-live="polite"></div>
 <div class="row" id="fb" hidden><button id="ok">Верно</button><button id="no">Неверно</button></div>
 <form id="f"><input id="in" autocomplete="off" placeholder="Научи: «кошка — мяукает», или спроси"><button class="p">→</button></form>
@@ -46,7 +46,7 @@ details{margin-top:14px;font-size:15px}
 <details><summary>Как он устроен</summary>
 <p><b>Дофамин</b> — ошибка ожидания: «верно» минус его уверенность. <b>Боль</b> — уверенность, когда он ошибся (самообман). <b>Любопытство</b> растёт, когда он многого не знает: тогда он сам задаёт вопросы.</p>
 <p><b>Забывание</b>: сила каждого знания убывает со временем. <b>Сон</b> повторяет знания, и сильнее всего те, что «болели»; после сна усталость снимается. Без сна знания тают. <b>Настроение</b> — среднее дофамина; в плохом настроении он капризничает.</p>
-<p><b>Игра</b>: он запоминает, какой ход вы делаете после двух предыдущих, и отвечает на предсказанный.</p>
+<p><b>Школа</b>: я, Claude, заложил программу из 30 фактов. Каждый урок — три новых и проверка трёх старых. Вспомнит ли он, решает сила памяти; верен ли ответ, проверяет код.</p><p><b>Игра</b>: он запоминает, какой ход вы делаете после двух предыдущих, и отвечает на предсказанный.</p>
 <p>Всё живёт только в этом браузере на этом телефоне, никуда не отправляется. Если браузер очистит хранилище, малыш начнёт заново.</p></details>
 </main>
 <script>{
@@ -81,6 +81,17 @@ function sleep(){if(S.fat<.05&&S.today.n+S.today.g===0){say('Не хочу сп�
  for(let i=0;i<Math.min(30,S.facts.length*3);i++){let u=Math.random()*tot,f;for(f of S.facts){u-=f.w;if(u<=0)break}if(f){f.reps+=.5;f.s=Math.min(1,f.s+.1);f.t=now();f.w*=.85;n++}}
  S.log.push({d:S.day,acc:S.today.n?S.today.ok/S.today.n:null,win:S.today.g?S.today.w/S.today.g:null});S.day++;S.today={ok:0,n:0,w:0,g:0};S.fat=0;S.pain*=.3;S.mood*=.5;
  say(`Сплю… повторил во сне ${n} раз, чаще то, что болело. Доброе утро! День ${S.day}.`);end()}
+const SCHOOL=[["сколько планет в Солнечной системе","8"],["самая большая планета","Юпитер"],["вода кипит при","100 °C"],["свет от Солнца до Земли идёт","около 8 минут"],["из чего состоит вода","H₂O: два водорода и кислород"],["что делает дофамин в обучении","сигналит ошибку ожидания, а не удовольствие"],["зачем мозгу сон","повторить опыт и закрепить память"],["что такое самообман","уверенность больше, чем точность"],["что такое незнание","доля ошибок"],["кто проверяет правду в Ное","код, а не мнение"],["почему отбор обманывает оценщика","отбор находит дыры в оценке"],["как не забывать старое","повторять его вперемешку с новым"],["2 в 10 степени","1024"],["корень из 144","12"],["сумма углов треугольника","180°"],["скорость света","около 300 000 км/с"],["ДНК хранит","наследственную информацию"],["клетка — это","наименьшая единица живого"],["фотосинтез превращает","свет, воду и CO₂ в сахар и кислород"],["самый большой океан","Тихий"],["столица России","Москва"],["столица Франции","Париж"],["автор «Войны и мира»","Лев Толстой"],["кто открыл законы движения","Ньютон"],["кто придумал теорию относительности","Эйнштейн"],["критика — это","информация: может быть верной, может быть ошибкой"],["что значит предрегистрация","план опыта записан до прогона"],["отрицательный результат","хранится так же, как положительный"],["что такое калибровка","уверенность совпадает с частотой правоты"],["правило забывания","без повторения память тает"]];
+function school(){if(S.fat>.85){say('Учитель Ной: ты устал. Сначала поспи.');return}
+ const known=S.facts.filter(f=>f.sch);let log=[];
+ for(const f of known.sort(()=>Math.random()-.5).slice(0,3)){const st=strength(f),conf=Math.min(.95,.2+st*.8),ok=Math.random()<st?1:0;
+  const{rpe,pain}=feel(ok,conf);S.today.n++;S.today.ok+=ok;
+  if(ok){f.s=Math.min(1,f.s+.2);f.t=now();f.reps++;f.w=Math.max(.1,f.w*.7)}else{f.w+=pain+.3;f.s=Math.max(f.s,.6);f.t=now()}
+  log.push(`Вопрос: ${f.q}? — ${ok?f.a+' ✔ ('+(rpe>.3?'ура!':'знаю')+')':(conf>.6?'был уверен… ошибся, больно':'не помню')+'. Ответ: '+f.a}`)}
+ const next=SCHOOL.filter(([q])=>!S.facts.some(f=>f.q===q)).slice(0,3);
+ for(const[q,a]of next){S.facts.push({q,a,s:.7,t:now(),reps:0,w:.6,sch:1});log.push(`Новое: ${q} — ${a}`)}
+ if(!next.length&&!known.length)log.push('Программа пройдена.');
+ say('Урок у Ноя (день '+S.day+'):\n'+log.join('\n'));S.fat=Math.min(1,S.fat+.15);end()}
 const MV=['Камень','Ножницы','Бумага'],beats=m=>(m+2)%3;
 function play(u){const r=S.rps,k=r.seq.slice(-2).join(''),c=r.tab[k]||[1,1,1],tot=c[0]+c[1]+c[2],pred=c.indexOf(Math.max(...c)),conf=c[pred]/tot;
  const me=beats(pred),res=me===u?0:beats(me)===u?-1:1;
@@ -103,7 +114,7 @@ function chart(){const cv=$('cv');if(!cv.clientWidth)return;const w=cv.clientWid
 new ResizeObserver(chart).observe($('cv'));
 const tabs=[['t1','s1'],['t2','s2'],['t3','s3']];tabs.forEach(([b,s])=>$(b).onclick=()=>{tabs.forEach(([b2,s2])=>{$(b2).classList.toggle('on',b2===b);$(s2).hidden=s2!==s});chart()});
 $('f').onsubmit=e=>{e.preventDefault();const t=$('in').value.trim();if(t){$('in').value='';handle(t)}};
-$('ok').onclick=()=>judge(1);$('no').onclick=()=>judge(0);$('sl').onclick=sleep;
+$('ok').onclick=()=>judge(1);$('no').onclick=()=>judge(0);$('sl').onclick=sleep;$('sc').onclick=school;
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>play(+b.dataset.m));
-let armed=false;$('wipe').onclick=e=>{if(!armed){armed=true;e.target.textContent='Точно стереть? Нажмите ещё раз';return}S=fresh();save();armed=false;e.target.textContent='Стереть малыша';say('Привет! Я только родился. Научи меня чему-нибудь: «солнце — звезда».')};
-if(!S.chat.length)say('Привет! Я только родился. Научи меня чему-нибудь: «солнце — звезда».');draw()}</script></body></html>
+let armed=false;$('wipe').onclick=e=>{if(!armed){armed=true;e.target.textContent='Точно стереть? Нажмите ещё раз';return}S=fresh();save();armed=false;e.target.textContent='Стереть малыша';say('Привет! Я только родился. Научи меня чему-нибудь: «солнце — звезда». Или отправь в «Школу».')};
+if(!S.chat.length)say('Привет! Я только родился. Научи меня чему-нибудь: «солнце — звезда». Или отправь в «Школу».');draw()}</script></body></html>
