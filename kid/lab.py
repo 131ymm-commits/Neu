@@ -8,7 +8,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 import kid2
 from kid2 import F, FAM, RNN, batch, make_tests, evaluate
 
-FULL = dict(curio=1, pain=1, mood=1, decay=1, sleep=1, dream="good", ewc=20., H=128, lr=1e-3)
+FULL = dict(curio=1, pain=1, mood=1, decay=1, sleep=1, dream="good", ewc=20., H=128, lr=1e-3,
+            cell="rnn", noise=0., wd=0., focal=0., curio_mode="ign", train_len=3)
 CFG = {
     "full": {},
     "no_emotion": dict(curio=0, pain=0, mood=0),   # без дофамина/боли/любопытства в дневном уроке
@@ -20,17 +21,55 @@ CFG = {
     "none": dict(curio=0, pain=0, mood=0, decay=0, sleep=0, ewc=0.),  # как прежний близнец
     "decay_only": dict(curio=0, pain=0, mood=0, sleep=0, ewc=0.),     # контроль на неспецифичность: только спад шага
     "big": dict(H=256),                            # вдвое шире
+    # волна 2 — апгрейды из поиска (docs/2026-12-12_kid_upgrades.md); у всех любопытство на своей выборке (утечка исправлена)
+    "gru": dict(cell="gru", H=90),                 # GRU, число параметров близко к tanh-128
+    "irnn": dict(cell="irnn"),                     # тождественная инициализация перехода (Le и др. 2015 [п.п.])
+    "noise": dict(noise=.2),                       # шум в состоянии при обучении
+    "wd": dict(wd=5e-2),                           # weight decay (grokking, Power и др. 2022 [п.п.])
+    "len7": dict(train_len=7),                     # обучение на длинах 1–7 (Delétang и др. 2022 [сн.])
+    "focal": dict(pain=0, focal=2.),               # focal loss вместо боли (Mukhoti и др. 2020 [сн.])
+    "lp": dict(curio_mode="lp"),                   # любопытство = прогресс обучения (Colas и др. 2019 [сн.])
+    "gru_len7": dict(cell="gru", H=90, train_len=7),
 }
 DAY = int(os.environ.get("LAB_DAY", 10000)); B = 32; MEMN = 20000
 
 
 def life(cfg, seed, days, out):
-    c = {**FULL, **cfg}; kid2.H = c["H"]
-    rng0 = np.random.default_rng(seed); net = RNN(rng0); tests = make_tests()
+    c = {**FULL, **cfg}; kid2.H = c["H"]; kid2.TRAIN_D = 3
+    tests = make_tests(); tests_c = make_tests(999)  # меры — tests; любопытство — своя выборка tests_c (первая линза)
+    r10 = np.random.default_rng(4242); ood10 = [batch(r10, [f] * 150, nd=10) for f in range(F)]
+    kid2.TRAIN_D = c["train_len"]
+    rng0 = np.random.default_rng(seed)
+    if c["cell"] == "gru":
+        from gru import GRU; net = GRU(rng0)
+    else:
+        net = RNN(rng0)
+        if c["cell"] == "irnn": net.p["Wh"] = (np.eye(c["H"]) + rng0.normal(0, .01, (c["H"], c["H"]))).astype(np.float32)
+    if c["noise"]:
+        base_fwd = net.fwd; nr = np.random.default_rng(seed + 7)
+        def noisy(X, _f=base_fwd):
+            if not getattr(net, "train", False): return _f(X)
+            hs = [np.zeros((X.shape[1], kid2.H), np.float32)]
+            for t in range(X.shape[0]):
+                hs.append(np.tanh(X[t] @ net.p["Wx"] + hs[-1] @ net.p["Wh"] + net.p["bh"] + nr.normal(0, c["noise"], (X.shape[1], kid2.H)).astype(np.float32)))
+            z = hs[-1] @ net.p["Wo"] + net.p["bo"]; z -= z.max(1, keepdims=True); P = np.exp(z); P /= P.sum(1, keepdims=True); return hs, P
+        net.fwd = noisy
+    base_step = net.step
+    def step(X, Y, w, lr, ewc=0., _s=base_step):
+        net.train = True; P = _s(X, Y, w, lr, ewc); net.train = False
+        if c["wd"]:
+            for k in net.p: net.p[k] *= (1 - lr * c["wd"])
+        return P
+    net.step = step
+    hist = []
     stage = sd = 0; mood = 0.; best = [0.] * F; mem, prio = [], []; log = []; first_all = None
     for day in range(1, days + 1):
         rng = np.random.default_rng(seed * 100000 + day)
-        cur = evaluate(net, tests); err = np.array([1 - cur[f]["acc"] + cur[f]["self"] + .02 for f in range(stage + 1)])
+        cur = evaluate(net, tests_c); hist.append([e["acc"] for e in cur])
+        if c["curio_mode"] == "lp" and len(hist) > 5:
+            err = np.array([abs(hist[-1][f] - hist[-6][f]) + .02 for f in range(stage + 1)])
+        else:
+            err = np.array([1 - cur[f]["acc"] + cur[f]["self"] + .02 for f in range(stage + 1)])
         for i in range(0, DAY, B):
             if c["curio"]: fk = [stage if rng.random() < .6 else int(rng.choice(stage + 1, p=err / err.sum())) for _ in range(B)]
             else: fk = [stage if rng.random() < .6 else int(rng.integers(0, stage + 1)) for _ in range(B)]
@@ -38,6 +77,7 @@ def life(cfg, seed, days, out):
             rpe = ok - cf; pn = (1 - ok) * cf; mood = .995 * mood + .005 * float(rpe.mean())
             lr = c["lr"] * ((1 - .5 * i / DAY) if c["decay"] else 1) * (1.2 if c["mood"] and mood > 0 else 1)
             w = (1 + 2 * pn).astype(np.float32) if c["pain"] else np.ones(B, np.float32)
+            if c["focal"]: w = w * ((1 - P[np.arange(B), Y]) ** c["focal"]).astype(np.float32) * 4
             net.step(X, Y, w, lr, ewc=c["ewc"])
             if c["sleep"]:
                 mem.append((X, Y))
@@ -64,9 +104,25 @@ def life(cfg, seed, days, out):
         if stage < F - 1 and (ev[stage]["acc"] >= .9 or sd >= 15): stage += 1; sd = 0
         elif stage == F - 1 and first_all is None: first_all = day
     ev = evaluate(net, tests)
+    o10 = [float((net.fwd(X)[1].argmax(1) == Y).mean()) for X, Y in ood10]
+    def selfT(T):  # самообман после temperature scaling; T подогнан на tests_c (не на мерных)
+        tot = []
+        for ins, _ in tests:
+            for X, Y in ins:
+                _, P = net.fwd(X); L = np.log(P + 1e-12) / T; Q = np.exp(L - L.max(1, keepdims=True)); Q /= Q.sum(1, keepdims=True)
+                tot.append(Q.max(1).mean() - (Q.argmax(1) == Y).mean())
+        return float(np.mean(tot))
+    def nll(T):
+        v = []
+        for ins, _ in tests_c:
+            for X, Y in ins:
+                _, P = net.fwd(X); L = np.log(P + 1e-12) / T; L -= L.max(1, keepdims=True); v.append(-(L[np.arange(len(Y)), Y] - np.log(np.exp(L).sum(1))).mean())
+        return np.mean(v)
+    Tb = min([.5, .75, 1, 1.5, 2, 3, 5], key=nll)
     summ = {"cfg": {**FULL, **cfg}, "seed": seed, "days": days, "day_all_open": first_all,
             "final": {"ign": float(np.mean([1 - e["acc"] for e in ev])), "self": float(np.mean([e["self"] for e in ev])),
-                      "ood": float(np.mean([e["ood"] for e in ev])), "per": [[round(e["acc"], 3), round(e["self"], 3), round(e["ood"], 3)] for e in ev]}}
+                      "ood": float(np.mean([e["ood"] for e in ev])), "ood10": float(np.mean(o10)), "ood10_per": o10,
+                      "T": Tb, "self_T": max(0., selfT(Tb)), "per": [[round(e["acc"], 3), round(e["self"], 3), round(e["ood"], 3)] for e in ev]}}
     with open(os.path.join(out, f"log_s{seed}.jsonl"), "w") as fh:
         for r in log: fh.write(json.dumps(r) + "\n")
     json.dump(summ, open(os.path.join(out, f"summary_s{seed}.json"), "w"), ensure_ascii=False)

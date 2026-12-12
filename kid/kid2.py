@@ -75,8 +75,8 @@ class RNN:
         s.anchor = {k: v.copy() for k, v in s.p.items()}
 
 
-def make_tests():
-    r = np.random.default_rng(12345); out = []
+def make_tests(seed=12345):
+    r = np.random.default_rng(seed); out = []
     for f in range(F):
         ins = [batch(r, [f] * 100, nd=d) for d in range(1, TRAIN_D + 1)]  # по 100 на каждую длину 1..3
         out.append((ins, batch(r, [f] * 300, nd=OOD_D)))
