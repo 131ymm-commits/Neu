@@ -43,7 +43,25 @@ def main(state, outp, k=16):
     out = {"day": meta["day"], "k": k, "families": [f[0] for f in FAM], "base_acc": base, "random_drop": rnd.tolist(),
            "deletion_map": M.round(4).tolist(), "judge_cosine": J.round(4).tolist(), "spearman_judge_vs_deletion": round(rho, 4),
            "note": "разведка, без вердикта; связь = падение сверх случайного удаления того же числа нейронов"}
+    # Положительный контроль «дубль» (урок ТЕНЗОР-01, ERRORS № 391; замечание соседней сессии 12.12.2026):
+    # копируем top-8 нейронов задачи X в 8 наименее важных (входы те же, выход и связи пополам) — функция сети та же.
+    # Ожидаемый знак: удаление только оригиналов роняет X слабее, чем удаление оригиналов и копий вместе.
+    ctl = []
+    for x in range(F):
+        if base[x] < .9: continue
+        P0 = {k: v.copy() for k, v in net.p.items()}; o = np.argsort(-imps[x]); src, dst = o[:8], o[-8:]
+        net.p["Wx"][:, dst] = net.p["Wx"][:, src]; net.p["bh"][dst] = net.p["bh"][src]; net.p["Wh"][:, dst] = net.p["Wh"][:, src]
+        for a, b in zip(src, dst):
+            net.p["Wo"][b] = net.p["Wo"][a] / 2; net.p["Wo"][a] /= 2; net.p["Wh"][b] = net.p["Wh"][a] / 2; net.p["Wh"][a] /= 2
+        same = np.mean([acc_mask(net, X, Y, 1.) for X, Y in D[x]])
+        m1 = np.ones(kid2.H, np.float32); m1[src] = 0; m2 = m1.copy(); m2[dst] = 0
+        d1 = same - np.mean([acc_mask(net, X, Y, m1) for X, Y in D[x]]); d2 = same - np.mean([acc_mask(net, X, Y, m2) for X, Y in D[x]])
+        ctl.append({"task": FAM[x][0], "acc_after_dup": round(float(same), 4), "base": round(float(base[x]), 4), "drop_originals": round(float(d1), 4), "drop_both": round(float(d2), 4)})
+        net.p = P0
+    out["dup_control"] = ctl
+    out["dup_control_pass"] = int(sum(c["drop_both"] > c["drop_originals"] for c in ctl)), len(ctl)
     json.dump(out, open(outp, "w"), ensure_ascii=False, indent=1)
+    print("контроль «дубль»: удаление обоих сильнее, чем только оригиналов —", out["dup_control_pass"][0], "из", out["dup_control_pass"][1])
     print("день мозга", meta["day"], "k", k, "согласие судьи по поверхности с удалением (Спирмен):", round(rho, 3))
     top = sorted(((sym[i, j], FAM[i][0], FAM[j][0]) for i in range(F) for j in range(i + 1, F)), reverse=True)[:10]
     for v, a, b in top: print(f"  {v:+.3f}  {a}  ↔  {b}")
