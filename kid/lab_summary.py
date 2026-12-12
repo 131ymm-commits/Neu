@@ -16,8 +16,8 @@ for k, S in R.items():
     m = {x: [s["final"][x] for s in S] for x in ("ign", "self", "ood", "ood10", "self_T") if x in S[0]["final"]}
     res[k] = {"n": len(S), **{x: [round(float(np.mean(v)), 4), round(float(np.std(v)), 4)] for x, v in m.items()},
               "day_all_open": [s["day_all_open"] for s in S],
-              "per_family_ign": {FAM[f][0]: round(float(np.mean([1 - s["final"]["per"][f][0] for s in S])), 3) for f in range(len(FAM))},
-              "per_family_ood": {FAM[f][0]: round(float(np.mean([s["final"]["per"][f][2] for s in S])), 3) for f in range(len(FAM))}}
+              "per_family_ign": {FAM[f][0]: round(float(np.mean([1 - s["final"]["per"][f][0] for s in S])), 3) for f in range(min(len(FAM), min(len(s0["final"]["per"]) for s0 in S)))},
+              "per_family_ood": {FAM[f][0]: round(float(np.mean([s["final"]["per"][f][2] for s in S])), 3) for f in range(min(len(FAM), min(len(s0["final"]["per"]) for s0 in S)))}}
     if "full" in R and k != "full":
         res[k]["minus_full"] = {x: ci(m[x], [s["final"][x] for s in R["full"]]) for x in m}
 json.dump(res, open(outp, "w"), ensure_ascii=False, indent=1)
