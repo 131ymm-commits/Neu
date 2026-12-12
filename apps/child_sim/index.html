@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ной-малыш</title>
+<meta name="claude:search" content="Карманный ИИ-малыш, который учится прямо в телефоне от общения с человеком. Его учат фактам в чате и оценивают ответы, он играет в камень-ножницы-бумагу и учится обыгрывать. Видны его сигналы — дофамин, боль, усталость, настроение; ночью он спит и повторяет трудное. Тамагочи, самообучающийся помощник.">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mut:light-dark(#5a6070,#9aa0b0);--red:#c1121f;--blue:light-dark(#0b4f8a,#5aa0e0);--line:light-dark(#dde0e6,#262b35);--card:light-dark(#f4f5f8,#161a21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Literata,Georgia,serif;overflow-x:clip}
+main{max-width:640px;margin:auto;padding:12px 14px 24px}
+header{display:flex;gap:12px;align-items:center}
+h1{font-size:30px;line-height:1.05;margin:0;font-weight:600}
+.mut{color:var(--mut);font-size:14px}
+.ms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;margin:10px 0}
+.m{display:grid;grid-template-columns:6.2em 1fr;gap:6px;align-items:center;font-size:13px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;transition:width .3s}
+nav{display:flex;gap:6px;margin:8px 0}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.on,button.p{background:var(--red);color:#fff;border-color:var(--red)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#chat{height:46vh;min-height:260px;overflow-y:auto;background:var(--card);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.b{max-width:85%;padding:8px 11px;border-radius:12px;white-space:pre-wrap}
+.u{align-self:flex-end;background:var(--blue);color:#fff}.k{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
+form{display:flex;gap:6px;margin-top:8px}input{flex:1;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.rps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.rps button{min-height:72px;font-size:18px}
+#res{font-size:20px;text-align:center;min-height:2em}
+canvas{width:100%;height:150px;display:block;background:var(--card);border-radius:14px;margin-top:10px}
+section[hidden]{display:none}
+details{margin-top:14px;font-size:15px}
+</style></head><body><main>
+<header><svg id="face" width="56" height="56" viewBox="0 0 40 40"></svg><div><h1>Ной-малыш</h1><div class="mut" id="age"></div></div></header>
+<div class="ms" id="ms"></div>
+<nav><button id="t1" class="on">Разговор</button><button id="t2">Игра</button><button id="t3">Рост</button><button id="sl">Спать</button></nav>
+<section id="s1"><div id="chat" aria-live="polite"></div>
+<div class="row" id="fb" hidden><button id="ok">Верно</button><button id="no">Неверно</button></div>
+<form id="f"><input id="in" autocomplete="off" placeholder="Научи: «кошка — мяукает», или спроси"><button class="p">→</button></form>
+<p class="mut">Учить: «вопрос — ответ». Спрашивать: просто вопрос. После ответа нажмите «Верно» или «Неверно».</p></section>
+<section id="s2" hidden><p>Камень, ножницы, бумага. Малыш изучает ваши привычки и учится выигрывать.</p>
+<div class="rps"><button data-m="0">Камень</button><button data-m="1">Ножницы</button><button data-m="2">Бумага</button></div>
+<div id="res"></div><div class="mut" id="score"></div></section>
+<section id="s3" hidden><p>Рост по дням: доля верных ответов в разговоре (красная) и доля побед в игре (синяя). День заканчивается сном.</p><canvas id="cv"></canvas><div class="mut" id="mem"></div>
+<div class="row"><button id="wipe">Стереть малыша</button></div></section>
+<details><summary>Как он устроен</summary>
+<p><b>Дофамин</b> — ошибка ожидания: «верно» минус его уверенность. <b>Боль</b> — уверенность, когда он ошибся (самообман). <b>Любопытство</b> растёт, когда он многого не знает: тогда он сам задаёт вопросы.</p>
+<p><b>Забывание</b>: сила каждого знания убывает со временем. <b>Сон</b> повторяет знания, и сильнее всего те, что «болели»; после сна усталость снимается. Без сна знания тают. <b>Настроение</b> — среднее дофамина; в плохом настроении он капризничает.</p>
+<p><b>Игра</b>: он запоминает, какой ход вы делаете после двух предыдущих, и отвечает на предсказанный.</p>
+<p>Всё живёт только в этом браузере на этом телефоне, никуда не отправляется. Если браузер очистит хранилище, малыш начнёт заново.</p></details>
+</main>
+<script>{
+const $=id=>document.getElementById(id),KEY='noy-kid-v1';
+const fresh=()=>({born:Date.now(),day:1,facts:[],dopa:0,pain:0,fat:0,mood:0,cur:.5,rps:{seq:[],tab:{},w:0,l:0,d:0,recent:[]},log:[],today:{ok:0,n:0,w:0,g:0},chat:[]});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const tok=s=>s.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(w=>w.length>1);
+const sim=(a,b)=>{const A=new Set(tok(a)),B=new Set(tok(b));let c=0;A.forEach(w=>B.has(w)&&c++);return c/Math.max(1,new Set([...A,...B]).size)};
+const now=()=>Date.now();
+const strength=f=>f.s*Math.exp(-(now()-f.t)/(1000*60*60*24*(1+f.reps)));
+let pending=null,askedBy=null;
+function say(t,who='k'){S.chat.push({t,who});if(S.chat.length>80)S.chat.shift();draw()}
+function feel(ok,conf){const rpe=ok-conf,pain=ok?0:conf;S.dopa=.7*S.dopa+.3*rpe;S.pain=.7*S.pain+.3*pain;S.mood=.9*S.mood+.1*rpe;S.fat=Math.min(1,S.fat+.04);return{rpe,pain}}
+function handle(t){say(t,'u');
+ if(askedBy){const f={q:askedBy,a:t,s:1,t:now(),reps:0,w:.5};S.facts.push(f);askedBy=null;say('Запомнил! Спасибо.');S.cur=Math.max(0,S.cur-.1);return end()}
+ if(pending&&pending.wrong){pending.f?Object.assign(pending.f,{a:t,s:1,t:now()}):S.facts.push({q:pending.q,a:t,s:1,t:now(),reps:0,w:pending.pain+.3});say('Ой. Теперь знаю: '+t);pending=null;return end()}
+ const m=t.match(/^(?:запомни[:,]?\s*)?(.+?)\s*(?:—|–|=|-\s)\s*(.+)$/i);
+ if(m){const ex=S.facts.find(f=>sim(f.q,m[1])>.8);ex?Object.assign(ex,{a:m[2],s:1,t:now()}):S.facts.push({q:m[1],a:m[2],s:1,t:now(),reps:0,w:.5});
+  say(S.fat>.8?'Запомнил… но я устал, уложи меня спать.':S.mood<-.2&&Math.random()<.4?'Не хочу учиться! …ладно, запомнил.':'Запомнил: '+m[1]+' — '+m[2]);return end()}
+ let best=null,bs=0;for(const f of S.facts){const v=sim(f.q,t);if(v>bs){bs=v;best=f}}
+ if(!best||bs<.25){say('Не знаю. А какой ответ?');pending={q:t,wrong:true,pain:0};S.cur=Math.min(1,S.cur+.1);return end()}
+ const conf=Math.min(.97,Math.max(.05,bs*strength(best)));
+ say(best.a+'  (уверен на '+Math.round(conf*100)+'%)');pending={f:best,q:t,conf};$('fb').hidden=false;end()}
+function judge(ok){$('fb').hidden=true;if(!pending)return;const{f,conf}=pending,{rpe,pain}=feel(ok,conf);S.today.n++;S.today.ok+=ok;
+ if(ok){f.s=Math.min(1,f.s+.2);f.t=now();f.reps++;f.w=Math.max(.1,f.w*.7);say(rpe>.3?'Ура, угадал!':'Хорошо.');pending=null}
+ else{f.w+=pain+.3;f.s*=.5;say(pain>.6?'Я был так уверен… больно. Как правильно?':'Как правильно?');pending.wrong=true}
+ end()}
+function maybeAsk(){if(S.cur>.6&&!pending&&!askedBy&&Math.random()<.5){const q=['Что ты любишь?','Как зовут твоего друга?','Что сегодня было хорошего?','Чему мне научиться?'][Math.floor(Math.random()*4)];askedBy=q;say('Можно спрошу? '+q)}}
+function sleep(){if(S.fat<.05&&S.today.n+S.today.g===0){say('Не хочу спать, я ещё ничего не делал!');return}
+ const tot=S.facts.reduce((s,f)=>s+f.w,0);let n=0;
+ for(let i=0;i<Math.min(30,S.facts.length*3);i++){let u=Math.random()*tot,f;for(f of S.facts){u-=f.w;if(u<=0)break}if(f){f.reps+=.5;f.s=Math.min(1,f.s+.1);f.t=now();f.w*=.85;n++}}
+ S.log.push({d:S.day,acc:S.today.n?S.today.ok/S.today.n:null,win:S.today.g?S.today.w/S.today.g:null});S.day++;S.today={ok:0,n:0,w:0,g:0};S.fat=0;S.pain*=.3;S.mood*=.5;
+ say(`Сплю… повторил во сне ${n} раз, чаще то, что болело. Доброе утро! День ${S.day}.`);end()}
+const MV=['Камень','Ножницы','Бумага'],beats=m=>(m+2)%3;
+function play(u){const r=S.rps,k=r.seq.slice(-2).join(''),c=r.tab[k]||[1,1,1],tot=c[0]+c[1]+c[2],pred=c.indexOf(Math.max(...c)),conf=c[pred]/tot;
+ const me=beats(pred),res=me===u?0:beats(me)===u?-1:1;
+ if(k.length===2){r.tab[k]=r.tab[k]||[1,1,1];r.tab[k][u]++}r.seq.push(u);if(r.seq.length>200)r.seq.shift();
+ res>0?r.w++:res<0?r.l++:r.d++;r.recent.push(res>0?1:0);if(r.recent.length>30)r.recent.shift();S.today.g++;S.today.w+=res>0;
+ feel(res>0?1:0,conf);$('res').textContent=`Вы: ${MV[u]} · Малыш: ${MV[me]} — ${res>0?'малыш выиграл':res<0?'вы выиграли':'ничья'}`;end()}
+function end(){maybeAsk();save();draw()}
+function face(){const m=Math.max(-1,Math.min(1,S.mood*4)),c=S.pain>.4?'#c1121f':'currentColor',eye=S.fat>.8?'<path d="M11 16h6M23 16h6" stroke="'+c+'" stroke-width="2"/>':`<circle cx="14" cy="16" r="2" fill="${c}"/><circle cx="26" cy="16" r="2" fill="${c}"/>`;
+ return`<circle cx="20" cy="20" r="18" fill="none" stroke="${c}" stroke-width="2.5"/>${eye}<path d="M12 27 Q20 ${27+m*8} 28 27" fill="none" stroke="${c}" stroke-width="2.5"/>`}
+function bar(n,v,c){return`<div class="m"><span>${n}</span><span class="bar"><i style="width:${Math.max(0,Math.min(1,v))*100}%;background:${c}"></i></span></div>`}
+function draw(){$('face').innerHTML=face();$('age').textContent=`День ${S.day} · знает ${S.facts.length} фактов`;
+ $('ms').innerHTML=bar('Дофамин',S.dopa*2,'#e09f1f')+bar('Боль',S.pain,'#c1121f')+bar('Усталость',S.fat,'#888')+bar('Настроение',.5+S.mood*2,S.mood<0?'#c1121f':'#2a9d5a')+bar('Любопытство',S.cur,'#0b4f8a')+bar('Знание',S.facts.length?S.facts.reduce((s,f)=>s+strength(f),0)/S.facts.length:0,'#2a9d5a');
+ const ch=$('chat');ch.innerHTML=S.chat.map(m=>`<div class="b ${m.who}"></div>`).join('');[...ch.children].forEach((e,i)=>e.textContent=S.chat[i].t);ch.scrollTop=1e9;
+ const r=S.rps,rec=r.recent.length?r.recent.reduce((a,b)=>a+b,0)/r.recent.length:0;$('score').textContent=`Малыш ${r.w} · вы ${r.l} · ничьи ${r.d}. Доля его побед за последние 30: ${Math.round(rec*100)}% (случайная игра — 33%).`;
+ const weak=S.facts.filter(f=>strength(f)<.4).length;$('mem').textContent=`Фактов: ${S.facts.length}, тают (сила < 0,4): ${weak}.`;chart()}
+function chart(){const cv=$('cv');if(!cv.clientWidth)return;const w=cv.clientWidth,h=cv.clientHeight,d=devicePixelRatio||1;cv.width=w*d;cv.height=h*d;const g=cv.getContext('2d');g.scale(d,d);
+ const L=S.log,n=Math.max(7,L.length),X=i=>30+(w-40)*i/(n-1),Y=v=>10+(h-30)*(1-v);g.font='12px serif';g.fillStyle=getComputedStyle(document.body).color;
+ [0,.5,1].forEach(v=>g.fillText(Math.round(v*100)+'%',0,Y(v)+4));g.fillText(L.length?'дни':'Пока нет ни одного прожитого дня — уложите малыша спать.',30,h-6);
+ for(const[k,c]of[['acc','#c1121f'],['win','#0b4f8a']]){g.strokeStyle=c;g.fillStyle=c;g.lineWidth=2.5;g.beginPath();let st=0;L.forEach((p,i)=>{if(p[k]==null)return;g[st++?'lineTo':'moveTo'](X(i),Y(p[k]));g.fillRect(X(i)-2,Y(p[k])-2,4,4)});g.stroke()}}
+new ResizeObserver(chart).observe($('cv'));
+const tabs=[['t1','s1'],['t2','s2'],['t3','s3']];tabs.forEach(([b,s])=>$(b).onclick=()=>{tabs.forEach(([b2,s2])=>{$(b2).classList.toggle('on',b2===b);$(s2).hidden=s2!==s});chart()});
+$('f').onsubmit=e=>{e.preventDefault();const t=$('in').value.trim();if(t){$('in').value='';handle(t)}};
+$('ok').onclick=()=>judge(1);$('no').onclick=()=>judge(0);$('sl').onclick=sleep;
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>play(+b.dataset.m));
+let armed=false;$('wipe').onclick=e=>{if(!armed){armed=true;e.target.textContent='Точно стереть? Нажмите ещё раз';return}S=fresh();save();armed=false;e.target.textContent='Стереть малыша';say('Привет! Я только родился. Научи меня чему-нибудь: «солнце — звезда».')};
+if(!S.chat.length)say('Привет! Я только родился. Научи меня чему-нибудь: «солнце — звезда».');draw()}</script></body></html>
