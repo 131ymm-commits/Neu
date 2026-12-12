@@ -55,7 +55,7 @@ function init(){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}c
  else{S={brainDay:BRAIN?BRAIN.day:0,stage:BRAIN?BRAIN.stage:0,day:0,log:[],best:Array(F).fill(0),mood:0,p:{}};const r=mul(1);
   for(const k in SH){const n=SH[k].reduce((a,b)=>a*b,1);S.p[k]=BRAIN?dec(BRAIN.w[k]):Float32Array.from({length:n},()=>k[0]=='W'?(r()*2-1)*Math.sqrt(3*2/SH[k][0]):0)}}
  S.m={};S.v={};S.t=0;for(const k in SH){S.m[k]=new Float32Array(S.p[k].length);S.v[k]=new Float32Array(S.p[k].length)}S.mem=[]}
-function save(){try{const p={};for(const k in SH)p[k]=enc64(S.p[k]);localStorage.setItem(KEY,JSON.stringify({brainDay:S.brainDay,stage:S.stage,day:S.day,log:S.log,best:S.best,mood:S.mood,p}))}catch(e){$('st').textContent='Браузер не дал сохранить состояние.'}}
+function save(){try{const p={};for(const k in SH)p[k]=enc64(S.p[k]);localStorage.setItem(KEY,JSON.stringify({sd:S.sd,brainDay:S.brainDay,stage:S.stage,day:S.day,log:S.log,best:S.best,mood:S.mood,p}))}catch(e){$('st').textContent='Браузер не дал сохранить состояние.'}}
 function fwd(x){const{W1,b1,W2,b2,W3,b3}=S.p,h1=new Float32Array(H),h2=new Float32Array(H),z=new Float32Array(C);
  for(let j=0;j<H;j++){let s=b1[j];for(let i=0;i<IN;i++)if(x[i])s+=x[i]*W1[i*H+j];h1[j]=s>0?s:0}
  for(let j=0;j<H;j++){let s=b2[j];for(let i=0;i<H;i++)if(h1[i])s+=h1[i]*W2[i*H+j];h2[j]=s>0?s:0}
@@ -84,8 +84,8 @@ async function live(){if(busy)return;busy=true;const r=mul(Date.now()),st=S.stag
   step(batch,1e-4);if(i%(B*8)==0){$('pg').style.width=(50+50*i/DAY)+'%';$('st').textContent='Ночь: снятся удачи…';await tick()}}
  ev=evalAll();S.day++;for(let f=0;f<=st;f++)S.best[f]=Math.max(S.best[f],ev[f].acc);
  const seen=ev.slice(0,st+1),m=k=>seen.reduce((s,e)=>s+e[k],0)/seen.length;
- S.log.push({d:S.day,ig:1-m('acc'),sd:m('self'),ood:m('ood'),fg:seen.reduce((s,e,f)=>s+S.best[f]-e.acc,0)/seen.length,dop,pain});
- if(st<F-1&&ev[st].acc>=.9)S.stage++;$('pg').style.width='0';busy=false;save();draw(ev);if(auto)setTimeout(live,50)}
+ S.log.push({per:seen.map(e=>+(1-e.acc).toFixed(3)),d:S.day,ig:1-m('acc'),sd:m('self'),ood:m('ood'),fg:seen.reduce((s,e,f)=>s+S.best[f]-e.acc,0)/seen.length,dop,pain});
+ S.sd=(S.sd||0)+1;if(st<F-1&&(ev[st].acc>=.9||S.sd>=15)){S.stage++;S.sd=0}$('pg').style.width='0';busy=false;save();draw(ev);if(auto)setTimeout(live,50)}
 const f3=v=>v.toFixed(3);
 function draw(ev=evalAll()){const st=S.stage,L=S.log[S.log.length-1];
  $('who').textContent=`Мозг с сервера: день ${S.brainDay}. На телефоне: день ${S.day}. Урок: «${FAM[st][0]}».`;
@@ -106,6 +106,6 @@ async function boot(){$('st').textContent='Связываюсь с сервер�
  for(const u of[SRC,SRC0]){try{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(r.ok){BRAIN=await r.json();break}}catch(e){}}
  init();mkTests();draw();$('st').textContent=BRAIN?`Связь есть: мозг сервера — день ${BRAIN.day}.`+(S.brainDay===BRAIN.day&&S.day?' Продолжаю свой рост на телефоне.':''):'Сервер недоступен: живу на своём.';
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
-$('rep').onclick=async()=>{const L=S.log.slice(-10),t=`Ной-малыш, отчёт телефона: мозг сервера день ${S.brainDay}, дней на телефоне ${S.day}, урок ${S.stage}.\n`+L.map(p=>`д${p.d}: незн ${p.ig.toFixed(3)} самообм ${p.sd.toFixed(3)} вне диап ${p.ood.toFixed(3)} забыв ${p.fg.toFixed(3)}`).join('\n');
+$('rep').onclick=async()=>{const L=S.log.slice(-10),t=`Ной-малыш, отчёт телефона: мозг сервера день ${S.brainDay}, дней на телефоне ${S.day}, урок ${S.stage}.\n`+L.map(p=>`д${p.d}: незн ${p.ig.toFixed(3)} самообм ${p.sd.toFixed(3)} вне диап ${p.ood.toFixed(3)} забыв ${p.fg.toFixed(3)}`+(p.per?' по задачам '+p.per.join(' '):'')).join('\n');
  try{await navigator.clipboard.writeText(t);$('st').textContent='Отчёт скопирован — вставьте его в чат с Claude.'}catch(e){$('ans').textContent=t}};
 boot()}</script></body></html>
