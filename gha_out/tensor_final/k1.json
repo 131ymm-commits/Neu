@@ -1,0 +1,1895 @@
+{
+ "summary": {
+  "accepted_cells": 40,
+  "testable_cells": 40,
+  "decorative_cells": 1,
+  "mutants": 176,
+  "missing_results": 0
+ },
+ "cells": [
+  {
+   "cell": "probe/C10_deco_orelim.lean",
+   "domain": "topology",
+   "testable_lines": 1,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "probe__C10_deco_orelim__del32.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "probe/C11_deco_match.lean",
+   "domain": "topology",
+   "testable_lines": 1,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "probe__C11_deco_match__del32.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "probe/C12_deco_const.lean",
+   "domain": "topology",
+   "testable_lines": 1,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "probe__C12_deco_const__del33.lean",
+     "verdict": "no_report",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "probe/C2_euclid.lean",
+   "domain": "nt",
+   "testable_lines": 7,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "probe__C2_euclid__del17.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "nt"
+     ]
+    },
+    {
+     "mutant": "probe__C2_euclid__del19.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "nt"
+     ]
+    },
+    {
+     "mutant": "probe__C2_euclid__del23.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "nt"
+     ]
+    },
+    {
+     "mutant": "probe__C2_euclid__del26.lean",
+     "verdict": "accept",
+     "kind": "лишняя_строка",
+     "detected": [
+      "nt"
+     ]
+    },
+    {
+     "mutant": "probe__C2_euclid__del27.lean",
+     "verdict": "accept",
+     "kind": "лишняя_строка",
+     "detected": [
+      "nt"
+     ]
+    },
+    {
+     "mutant": "probe__C2_euclid__del28.lean",
+     "verdict": "accept",
+     "kind": "лишняя_строка",
+     "detected": [
+      "nt"
+     ]
+    },
+    {
+     "mutant": "probe__C2_euclid__del29.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "nt"
+     ]
+    },
+    {
+     "mutant": "probe__C2_euclid__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "probe/C3c_deco_if.lean",
+   "domain": "topology",
+   "testable_lines": 1,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "probe__C3c_deco_if__del33.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "probe/C9_deco_first.lean",
+   "domain": "topology",
+   "testable_lines": 1,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "probe__C9_deco_first__del32.lean",
+     "verdict": "domain_missing",
+     "kind": "декоративна",
+     "detected": [
+      "nt"
+     ]
+    }
+   ],
+   "decorative": true,
+   "testable": true
+  },
+  {
+   "cell": "cells/InfPrimes/groups_mersenne.lean",
+   "domain": "groups",
+   "testable_lines": 3,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__InfPrimes__groups_mersenne__del55.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "fields",
+      "groups",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__InfPrimes__groups_mersenne__del57.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "fields",
+      "groups",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__InfPrimes__groups_mersenne__del65.lean",
+     "verdict": "accept",
+     "kind": "лишняя_строка",
+     "detected": [
+      "comb",
+      "fields",
+      "groups",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__InfPrimes__groups_mersenne__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "fields",
+      "groups",
+      "nt"
+     ]
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/InfPrimes/nt_fermat_numbers.lean",
+   "domain": "nt",
+   "testable_lines": 9,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__InfPrimes__nt_fermat_numbers__del20.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__InfPrimes__nt_fermat_numbers__del26.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__InfPrimes__nt_fermat_numbers__del30.lean",
+     "verdict": "accept",
+     "kind": "лишняя_строка",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__InfPrimes__nt_fermat_numbers__del31.lean",
+     "verdict": "accept",
+     "kind": "лишняя_строка",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__InfPrimes__nt_fermat_numbers__del32.lean",
+     "verdict": "accept",
+     "kind": "лишняя_строка",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__InfPrimes__nt_fermat_numbers__del33.lean",
+     "verdict": "accept",
+     "kind": "лишняя_строка",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__InfPrimes__nt_fermat_numbers__del42.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__InfPrimes__nt_fermat_numbers__del44.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__InfPrimes__nt_fermat_numbers__del50.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__InfPrimes__nt_fermat_numbers__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "external/formalbook_FB1.lean",
+   "domain": "nt",
+   "testable_lines": 4,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "external__formalbook_FB1__del44.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "external__formalbook_FB1__del45.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "external__formalbook_FB1__del49.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "external__formalbook_FB1__del51.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "external__formalbook_FB1__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "external/formalbook_FB3.lean",
+   "domain": "groups",
+   "testable_lines": 3,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "external__formalbook_FB3__del93.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt",
+      "rings"
+     ]
+    },
+    {
+     "mutant": "external__formalbook_FB3__del94.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt",
+      "rings"
+     ]
+    },
+    {
+     "mutant": "external__formalbook_FB3__del95.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "groups",
+      "nt",
+      "rings"
+     ]
+    },
+    {
+     "mutant": "external__formalbook_FB3__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt",
+      "rings"
+     ]
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "external/formalbook_FB5.lean",
+   "domain": "topology",
+   "testable_lines": 3,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "external__formalbook_FB5__del84.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "nt",
+      "order",
+      "topology"
+     ]
+    },
+    {
+     "mutant": "external__formalbook_FB5__del119.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "nt",
+      "order",
+      "topology"
+     ]
+    },
+    {
+     "mutant": "external__formalbook_FB5__del122.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "order",
+      "topology"
+     ]
+    },
+    {
+     "mutant": "external__formalbook_FB5__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "order"
+     ]
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/Sqrt2/S1_nt_parity_descent.lean",
+   "domain": "nt",
+   "testable_lines": 2,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__Sqrt2__S1_nt_parity_descent__del23.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    },
+    {
+     "mutant": "cells__Sqrt2__S1_nt_parity_descent__del31.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    },
+    {
+     "mutant": "cells__Sqrt2__S1_nt_parity_descent__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/Sqrt2/S2_order_well_order_identity.lean",
+   "domain": "order",
+   "testable_lines": 3,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__Sqrt2__S2_order_well_order_identity__del20.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    },
+    {
+     "mutant": "cells__Sqrt2__S2_order_well_order_identity__del50.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    },
+    {
+     "mutant": "cells__Sqrt2__S2_order_well_order_identity__del53.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "order"
+     ]
+    },
+    {
+     "mutant": "cells__Sqrt2__S2_order_well_order_identity__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/Sqrt2/S3_rings_rational_root.lean",
+   "domain": "rings",
+   "testable_lines": 3,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__Sqrt2__S3_rings_rational_root__del28.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    },
+    {
+     "mutant": "cells__Sqrt2__S3_rings_rational_root__del31.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "rings"
+     ]
+    },
+    {
+     "mutant": "cells__Sqrt2__S3_rings_rational_root__del35.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    },
+    {
+     "mutant": "cells__Sqrt2__S3_rings_rational_root__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/Sqrt2/S4_analysis_approximation.lean",
+   "domain": "analysis",
+   "testable_lines": 1,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__Sqrt2__S4_analysis_approximation__del45.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "topology"
+     ]
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/Sqrt2/S5_nt_valuation.lean",
+   "domain": "nt",
+   "testable_lines": 3,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__Sqrt2__S5_nt_valuation__del19.lean",
+     "verdict": "accept",
+     "kind": "лишняя_строка",
+     "detected": [
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__Sqrt2__S5_nt_valuation__del22.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    },
+    {
+     "mutant": "cells__Sqrt2__S5_nt_valuation__del23.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    },
+    {
+     "mutant": "cells__Sqrt2__S5_nt_valuation__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/FermatLittle/F1_groups_lagrange.lean",
+   "domain": "groups",
+   "testable_lines": 1,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__FermatLittle__F1_groups_lagrange__del26.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "nt"
+     ]
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/FermatLittle/F2_comb_binomial.lean",
+   "domain": "comb",
+   "testable_lines": 5,
+   "untestable_refs": [
+    "Nat.choose_self",
+    "Nat.choose_zero_right"
+   ],
+   "mutants": [
+    {
+     "mutant": "cells__FermatLittle__F2_comb_binomial__del19.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__FermatLittle__F2_comb_binomial__del22.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__FermatLittle__F2_comb_binomial__del23.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__FermatLittle__F2_comb_binomial__del27.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__FermatLittle__F2_comb_binomial__del29.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__FermatLittle__F2_comb_binomial__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "nt"
+     ]
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/FermatLittle/F3_rings_binomial.lean",
+   "domain": "rings",
+   "testable_lines": 1,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__FermatLittle__F3_rings_binomial__del23.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "nt"
+     ]
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/FermatLittle/F4_groups_necklace.lean",
+   "domain": "groups",
+   "testable_lines": 4,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__FermatLittle__F4_groups_necklace__del34.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "groups",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__FermatLittle__F4_groups_necklace__del38.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "groups",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__FermatLittle__F4_groups_necklace__del49.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "groups"
+     ]
+    },
+    {
+     "mutant": "cells__FermatLittle__F4_groups_necklace__del54.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    },
+    {
+     "mutant": "cells__FermatLittle__F4_groups_necklace__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/FermatLittle/F5_nt_rearrangement.lean",
+   "domain": "nt",
+   "testable_lines": 3,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__FermatLittle__F5_nt_rearrangement__del21.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    },
+    {
+     "mutant": "cells__FermatLittle__F5_nt_rearrangement__del24.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "fields",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__FermatLittle__F5_nt_rearrangement__del40.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__FermatLittle__F5_nt_rearrangement__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/Wilson/W1_nt_pairing.lean",
+   "domain": "nt",
+   "testable_lines": 7,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__Wilson__W1_nt_pairing__del21.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__Wilson__W1_nt_pairing__del27.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__Wilson__W1_nt_pairing__del33.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__Wilson__W1_nt_pairing__del34.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__Wilson__W1_nt_pairing__del39.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__Wilson__W1_nt_pairing__del42.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__Wilson__W1_nt_pairing__del85.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    },
+    {
+     "mutant": "cells__Wilson__W1_nt_pairing__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/Wilson/W2_groups_generator.lean",
+   "domain": "groups",
+   "testable_lines": 7,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__Wilson__W2_groups_generator__del50.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__Wilson__W2_groups_generator__del53.lean",
+     "verdict": "accept",
+     "kind": "лишняя_строка",
+     "detected": [
+      "comb",
+      "fields",
+      "groups",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__Wilson__W2_groups_generator__del54.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "groups",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__Wilson__W2_groups_generator__del75.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "fields",
+      "groups",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__Wilson__W2_groups_generator__del78.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__Wilson__W2_groups_generator__del99.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "fields",
+      "groups",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__Wilson__W2_groups_generator__del100.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "fields",
+      "groups",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__Wilson__W2_groups_generator__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/Wilson/W3_fields_poly_roots.lean",
+   "domain": "fields",
+   "testable_lines": 1,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__Wilson__W3_fields_poly_roots__del71.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt",
+      "rings"
+     ]
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/TwoSquares/T1_rings_gaussian.lean",
+   "domain": "rings",
+   "testable_lines": 2,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__TwoSquares__T1_rings_gaussian__del27.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "nt",
+      "rings"
+     ]
+    },
+    {
+     "mutant": "cells__TwoSquares__T1_rings_gaussian__del29.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__TwoSquares__T1_rings_gaussian__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "nt"
+     ]
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/TwoSquares/T2_comb_thue.lean",
+   "domain": "comb",
+   "testable_lines": 9,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__TwoSquares__T2_comb_thue__del39.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__TwoSquares__T2_comb_thue__del42.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    },
+    {
+     "mutant": "cells__TwoSquares__T2_comb_thue__del44.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    },
+    {
+     "mutant": "cells__TwoSquares__T2_comb_thue__del46.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__TwoSquares__T2_comb_thue__del47.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__TwoSquares__T2_comb_thue__del48.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__TwoSquares__T2_comb_thue__del49.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__TwoSquares__T2_comb_thue__del50.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__TwoSquares__T2_comb_thue__del51.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__TwoSquares__T2_comb_thue__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/TwoSquares/T4_measure_minkowski.lean",
+   "domain": "measure",
+   "testable_lines": 2,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__TwoSquares__T4_measure_minkowski__del63.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "analysis",
+      "comb",
+      "linalg",
+      "measure",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__TwoSquares__T4_measure_minkowski__del73.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    },
+    {
+     "mutant": "cells__TwoSquares__T4_measure_minkowski__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/CRT/C1_nt_bezout.lean",
+   "domain": "nt",
+   "testable_lines": 3,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__CRT__C1_nt_bezout__del55.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__CRT__C1_nt_bezout__del60.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__CRT__C1_nt_bezout__del62.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    },
+    {
+     "mutant": "cells__CRT__C1_nt_bezout__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/CRT/C2_nt_euler_formula.lean",
+   "domain": "nt",
+   "testable_lines": 8,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__CRT__C2_nt_euler_formula__del22.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "fields",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__CRT__C2_nt_euler_formula__del27.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "fields",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__CRT__C2_nt_euler_formula__del31.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "fields",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__CRT__C2_nt_euler_formula__del32.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "fields",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__CRT__C2_nt_euler_formula__del34.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__CRT__C2_nt_euler_formula__del38.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "fields",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__CRT__C2_nt_euler_formula__del39.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "fields",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__CRT__C2_nt_euler_formula__del41.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "fields",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__CRT__C2_nt_euler_formula__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/CRT/C3_comb_counting.lean",
+   "domain": "comb",
+   "testable_lines": 2,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__CRT__C3_comb_counting__del45.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__CRT__C3_comb_counting__del47.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__CRT__C3_comb_counting__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "nt"
+     ]
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/CRT/C4_rings_iscoprime.lean",
+   "domain": "rings",
+   "testable_lines": 1,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__CRT__C4_rings_iscoprime__del62.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/CRT/C5_groups_cyclic_order.lean",
+   "domain": "groups",
+   "testable_lines": 3,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__CRT__C5_groups_cyclic_order__del33.lean",
+     "verdict": "accept",
+     "kind": "лишняя_строка",
+     "detected": [
+      "comb",
+      "groups",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__CRT__C5_groups_cyclic_order__del34.lean",
+     "verdict": "accept",
+     "kind": "лишняя_строка",
+     "detected": [
+      "comb",
+      "groups",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__CRT__C5_groups_cyclic_order__del42.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "groups",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__CRT__C5_groups_cyclic_order__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "nt"
+     ]
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/FTA/A1_complex_liouville.lean",
+   "domain": "complex",
+   "testable_lines": 1,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__FTA__A1_complex_liouville__del26.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "rings"
+     ]
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/FTA/A2_complex_max_modulus.lean",
+   "domain": "complex",
+   "testable_lines": 1,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__FTA__A2_complex_max_modulus__del35.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "topology"
+     ]
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/FTA/A3_topology_open_closed.lean",
+   "domain": "topology",
+   "testable_lines": 3,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__FTA__A3_topology_open_closed__del33.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "analysis",
+      "complex",
+      "rings",
+      "topology"
+     ]
+    },
+    {
+     "mutant": "cells__FTA__A3_topology_open_closed__del34.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "analysis",
+      "complex",
+      "rings",
+      "topology"
+     ]
+    },
+    {
+     "mutant": "cells__FTA__A3_topology_open_closed__del37.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "analysis",
+      "complex",
+      "rings"
+     ]
+    },
+    {
+     "mutant": "cells__FTA__A3_topology_open_closed__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "analysis",
+      "complex",
+      "rings"
+     ]
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/FTA/A4_analysis_dalembert.lean",
+   "domain": "analysis",
+   "testable_lines": 9,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__FTA__A4_analysis_dalembert__del46.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "analysis",
+      "complex",
+      "rings",
+      "topology"
+     ]
+    },
+    {
+     "mutant": "cells__FTA__A4_analysis_dalembert__del47.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "analysis",
+      "complex",
+      "rings",
+      "topology"
+     ]
+    },
+    {
+     "mutant": "cells__FTA__A4_analysis_dalembert__del48.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "analysis",
+      "complex",
+      "rings",
+      "topology"
+     ]
+    },
+    {
+     "mutant": "cells__FTA__A4_analysis_dalembert__del69.lean",
+     "verdict": "accept",
+     "kind": "лишняя_строка",
+     "detected": [
+      "analysis",
+      "complex",
+      "rings",
+      "topology"
+     ]
+    },
+    {
+     "mutant": "cells__FTA__A4_analysis_dalembert__del70.lean",
+     "verdict": "accept",
+     "kind": "лишняя_строка",
+     "detected": [
+      "analysis",
+      "complex",
+      "rings",
+      "topology"
+     ]
+    },
+    {
+     "mutant": "cells__FTA__A4_analysis_dalembert__del86.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "analysis",
+      "complex",
+      "rings",
+      "topology"
+     ]
+    },
+    {
+     "mutant": "cells__FTA__A4_analysis_dalembert__del88.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "analysis",
+      "complex",
+      "rings",
+      "topology"
+     ]
+    },
+    {
+     "mutant": "cells__FTA__A4_analysis_dalembert__del93.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "analysis",
+      "complex",
+      "rings",
+      "topology"
+     ]
+    },
+    {
+     "mutant": "cells__FTA__A4_analysis_dalembert__del94.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "analysis",
+      "complex",
+      "rings",
+      "topology"
+     ]
+    },
+    {
+     "mutant": "cells__FTA__A4_analysis_dalembert__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "complex",
+      "rings",
+      "topology"
+     ]
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/Vandermonde/V1_rings_poly_coeff.lean",
+   "domain": "rings",
+   "testable_lines": 1,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__Vandermonde__V1_rings_poly_coeff__del21.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/Vandermonde/V2_comb_pascal_induction.lean",
+   "domain": "comb",
+   "testable_lines": 2,
+   "untestable_refs": [
+    "Nat.choose_self"
+   ],
+   "mutants": [
+    {
+     "mutant": "cells__Vandermonde__V2_comb_pascal_induction__del29.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V2_comb_pascal_induction__del31.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V2_comb_pascal_induction__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/Vandermonde/V3_comb_double_count.lean",
+   "domain": "comb",
+   "testable_lines": 23,
+   "untestable_refs": [],
+   "mutants": [
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__del21.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    },
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__del22.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    },
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__del28.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__del29.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__del32.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__del41.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__del42.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__del44.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__del47.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__del49.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__del50.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__del51.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__del52.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__del54.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    },
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__del55.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__del56.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__del57.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__del58.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__del59.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__del61.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__del63.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__del65.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__del68.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V3_comb_double_count__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": []
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  },
+  {
+   "cell": "cells/Vandermonde/V4_analysis_leibniz.lean",
+   "domain": "analysis",
+   "testable_lines": 4,
+   "untestable_refs": [
+    "iteratedDeriv_pow"
+   ],
+   "mutants": [
+    {
+     "mutant": "cells__Vandermonde__V4_analysis_leibniz__del21.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "analysis",
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V4_analysis_leibniz__del33.lean",
+     "verdict": "accept",
+     "kind": "лишняя_строка",
+     "detected": [
+      "analysis",
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V4_analysis_leibniz__del37.lean",
+     "verdict": "accept",
+     "kind": "лишняя_строка",
+     "detected": [
+      "analysis",
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V4_analysis_leibniz__del40.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    },
+    {
+     "mutant": "cells__Vandermonde__V4_analysis_leibniz__delall.lean",
+     "verdict": "compile",
+     "kind": "нужна_или_синтаксис",
+     "detected": [
+      "comb",
+      "nt"
+     ]
+    }
+   ],
+   "decorative": false,
+   "testable": true
+  }
+ ]
+}

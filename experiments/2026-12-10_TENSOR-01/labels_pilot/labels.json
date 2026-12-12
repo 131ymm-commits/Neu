@@ -1,0 +1,187 @@
+{
+ "items": [
+  {
+   "idea": "inf.mersenne",
+   "main_domain": "groups",
+   "substantive_domains": [
+    "nt",
+    "groups",
+    "fields",
+    "rings"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.8,
+   "key": "cells/InfPrimes/groups_mersenne.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.mersenne",
+   "main_domain": "groups",
+   "substantive_domains": [
+    "nt",
+    "groups",
+    "fields",
+    "rings"
+   ],
+   "decorative_domains": [
+    "order"
+   ],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.85,
+   "key": "cells/InfPrimes/groups_mersenne.lean",
+   "labeler": "L2"
+  },
+  {
+   "idea": "inf.fermat_numbers",
+   "idea_other": "",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "comb"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.92,
+   "key": "cells/InfPrimes/nt_fermat_numbers.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.fermat_numbers",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "comb"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.92,
+   "key": "cells/InfPrimes/nt_fermat_numbers.lean",
+   "labeler": "L2"
+  },
+  {
+   "idea": "inf.euclid",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.95,
+   "key": "external/formalbook_FB1.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.euclid",
+   "idea_other": "Доказательство Евклида: для конечного множества простых S число 1 + ∏S имеет простой делитель p (его minFac), и p ∉ S, иначе p делил бы ∏S и, значит, 1.",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "comb",
+    "rings"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": true,
+   "wrapper_lemma": "Cell.aux1",
+   "confidence": 0.93,
+   "key": "external/formalbook_FB1.lean",
+   "labeler": "L2"
+  },
+  {
+   "idea": "inf.mersenne",
+   "main_domain": "groups",
+   "substantive_domains": [
+    "nt",
+    "groups",
+    "rings"
+   ],
+   "decorative_domains": [
+    "fields",
+    "order"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.9,
+   "key": "external/formalbook_FB3.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.mersenne",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "groups",
+    "fields",
+    "order"
+   ],
+   "decorative_domains": [
+    "rings"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.9,
+   "key": "external/formalbook_FB3.lean",
+   "labeler": "L2"
+  },
+  {
+   "idea": "inf.furstenberg",
+   "main_domain": "topology",
+   "substantive_domains": [
+    "topology",
+    "nt",
+    "comb"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.95,
+   "key": "external/formalbook_FB5.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.furstenberg",
+   "idea_other": "",
+   "main_domain": "topology",
+   "substantive_domains": [
+    "topology",
+    "nt",
+    "order",
+    "settheory"
+   ],
+   "decorative_domains": [
+    "rings"
+   ],
+   "thin_wrapper": true,
+   "wrapper_lemma": "aux3 : { p : ℕ | p.Prime }.Infinite (доказана в файле полностью; теорема cell — три строки поверх неё через aux3.exists_gt)",
+   "confidence": 0.92,
+   "key": "external/formalbook_FB5.lean",
+   "labeler": "L2"
+  },
+  {
+   "idea": "inf.euclid",
+   "idea_other": "",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.95,
+   "key": "probe/C2_euclid.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.euclid",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.95,
+   "key": "probe/C2_euclid.lean",
+   "labeler": "L2"
+  }
+ ],
+ "lost": []
+}

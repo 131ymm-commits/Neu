@@ -1,0 +1,11 @@
+{"at": "2026-12-10T23:11:47+00:00", "binary_sha256": "27122ca7b624f537546fbef35b80c66370d974ff258f3d9b10ac50bb8771f262", "config_sha256": "b491eee6905355c253fbddeb57f403e14e4c1b5a8adc70007cc66eb1d656b223", "event": "старт"}
+{"at": "2026-12-10T23:11:47+00:00", "event": "план", "заданий_в_плане": 8, "задач": 1}
+{"arm": "L1", "at": "2026-12-10T23:11:47+00:00", "attempt": 1, "event": "вызов", "job": "probe/C9_deco_first.lean|L1", "role": "основной", "task": "tensor_labels", "поток": "probe_C9_deco_first.lean_L1-eb617c86.a001.osn.jsonl.gz"}
+{"arm": "L1", "at": "2026-12-10T23:11:47+00:00", "attempt": 1, "event": "вызов", "job": "probe/C10_deco_orelim.lean|L1", "role": "основной", "task": "tensor_labels", "поток": "probe_C10_deco_orelim.lean_L1-2a7632ec.a001.osn.jsonl.gz"}
+{"arm": "L2", "at": "2026-12-10T23:11:47+00:00", "attempt": 1, "event": "вызов", "job": "probe/C9_deco_first.lean|L2", "role": "основной", "task": "tensor_labels", "поток": "probe_C9_deco_first.lean_L2-a28d531c.a001.osn.jsonl.gz"}
+{"arm": "L2", "at": "2026-12-10T23:11:55+00:00", "attempt": 1, "event": "вызов", "job": "probe/C11_deco_match.lean|L2", "role": "основной", "task": "tensor_labels", "поток": "probe_C11_deco_match.lean_L2-5a234a61.a001.osn.jsonl.gz"}
+{"arm": "L2", "at": "2026-12-10T23:11:56+00:00", "attempt": 1, "event": "вызов", "job": "probe/C12_deco_const.lean|L2", "role": "основной", "task": "tensor_labels", "поток": "probe_C12_deco_const.lean_L2-fd7783a0.a001.osn.jsonl.gz"}
+{"arm": "L1", "at": "2026-12-10T23:12:00+00:00", "attempt": 1, "event": "вызов", "job": "probe/C12_deco_const.lean|L1", "role": "основной", "task": "tensor_labels", "поток": "probe_C12_deco_const.lean_L1-158b117d.a001.osn.jsonl.gz"}
+{"arm": "L2", "at": "2026-12-10T23:12:04+00:00", "attempt": 1, "event": "вызов", "job": "probe/C10_deco_orelim.lean|L2", "role": "основной", "task": "tensor_labels", "поток": "probe_C10_deco_orelim.lean_L2-a2a2e88d.a001.osn.jsonl.gz"}
+{"arm": "L1", "at": "2026-12-10T23:12:09+00:00", "attempt": 1, "event": "вызов", "job": "probe/C11_deco_match.lean|L1", "role": "основной", "task": "tensor_labels", "поток": "probe_C11_deco_match.lean_L1-52b6eb9e.a001.osn.jsonl.gz"}
+{"at": "2026-12-10T23:12:25+00:00", "event": "готово", "заданий_в_плане": 8}

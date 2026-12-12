@@ -1,0 +1,62 @@
+{
+ "window": [
+  "2026-12-10T23:42:11Z",
+  "2026-12-11T02:01:27+00:00"
+ ],
+ "test_rows": [
+  "Sqrt2",
+  "FermatLittle",
+  "Wilson",
+  "TwoSquares",
+  "CRT",
+  "FTA",
+  "Vandermonde"
+ ],
+ "plan_ids": [
+  "A1",
+  "A2",
+  "A3",
+  "A4",
+  "C1",
+  "C2",
+  "C3",
+  "C4",
+  "C5",
+  "F1",
+  "F2",
+  "F3",
+  "F4",
+  "F5",
+  "S1",
+  "S2",
+  "S3",
+  "S4",
+  "S5",
+  "T1",
+  "T2",
+  "T3",
+  "T4",
+  "V1",
+  "V2",
+  "V3",
+  "V4",
+  "W1",
+  "W2",
+  "W3"
+ ],
+ "test_source_lines": 595,
+ "main_transcripts": [
+  {
+   "file": "b7f6a438-31d3-51d9-a481-a0f6d0a4d32d.jsonl",
+   "first": "2026-12-10T16:59:12.609000+00:00",
+   "last": "2026-12-11T02:01:44.152000+00:00"
+  }
+ ],
+ "subagent_files": 24,
+ "subagent_lines_in_window": 0,
+ "uncovered": [],
+ "violations": [],
+ "violation_counts": {},
+ "n_violations": 0,
+ "candidates": []
+}

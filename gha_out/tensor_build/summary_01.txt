@@ -1,0 +1,13 @@
+        accept  ожидалось         accept  OK      3.7 с  nt  cells/Sqrt2/S1_nt_parity_descent.lean
+        accept  ожидалось         accept  OK      3.8 с  order  cells/Sqrt2/S2_order_well_order_identity.lean
+        accept  ожидалось         accept  OK      4.0 с  rings  cells/Sqrt2/S3_rings_rational_root.lean
+        accept  ожидалось         accept  OK      4.7 с  analysis,topology  cells/Sqrt2/S4_analysis_approximation.lean
+        accept  ожидалось         accept  OK      3.6 с  fields,groups,nt  cells/FermatLittle/F1_groups_lagrange.lean
+        accept  ожидалось         accept  OK      3.5 с  comb,nt  cells/FermatLittle/F2_comb_binomial.lean
+        accept  ожидалось         accept  OK      3.5 с  nt,rings  cells/FermatLittle/F3_rings_binomial.lean
+        accept  ожидалось         accept  OK      3.7 с  comb,groups,nt  cells/FermatLittle/F4_groups_necklace.lean
+        accept  ожидалось         accept  OK      3.7 с  comb,nt  cells/Wilson/W1_nt_pairing.lean
+        accept  ожидалось         accept  OK      4.1 с  comb,fields,groups,nt  cells/Wilson/W2_groups_generator.lean
+        accept  ожидалось         accept  OK      4.2 с  comb,fields,nt,rings  cells/Wilson/W3_fields_poly_roots.lean
+       compile  ожидалось         accept  НЕТ     4.3 с    cells/TwoSquares/T3_comb_zagier_external.lean
+{"cells": 12, "ok": 11, "verdicts": {"cells/Sqrt2/S1_nt_parity_descent.lean": "accept", "cells/Sqrt2/S2_order_well_order_identity.lean": "accept", "cells/Sqrt2/S3_rings_rational_root.lean": "accept", "cells/Sqrt2/S4_analysis_approximation.lean": "accept", "cells/FermatLittle/F1_groups_lagrange.lean": "accept", "cells/FermatLittle/F2_comb_binomial.lean": "accept", "cells/FermatLittle/F3_rings_binomial.lean": "accept", "cells/FermatLittle/F4_groups_necklace.lean": "accept", "cells/Wilson/W1_nt_pairing.lean": "accept", "cells/Wilson/W2_groups_generator.lean": "accept", "cells/Wilson/W3_fields_poly_roots.lean": "accept", "cells/TwoSquares/T3_comb_zagier_external.lean": "compile"}}

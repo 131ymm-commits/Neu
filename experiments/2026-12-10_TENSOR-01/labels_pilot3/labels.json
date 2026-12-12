@@ -1,0 +1,120 @@
+{
+ "items": [
+  {
+   "idea": "inf.euclid",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [
+    "topology"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.93,
+   "key": "probe/C10_deco_orelim.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.euclid",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "comb"
+   ],
+   "decorative_domains": [
+    "topology"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.93,
+   "key": "probe/C10_deco_orelim.lean",
+   "labeler": "L2"
+  },
+  {
+   "idea": "inf.euclid",
+   "idea_other": "",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [
+    "topology"
+   ],
+   "thin_wrapper": false,
+   "wrapper_lemma": "",
+   "confidence": 0.95,
+   "key": "probe/C11_deco_match.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.euclid",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [
+    "topology",
+    "order"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.95,
+   "key": "probe/C11_deco_match.lean",
+   "labeler": "L2"
+  },
+  {
+   "idea": "inf.euclid",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [],
+   "thin_wrapper": false,
+   "confidence": 0.95,
+   "key": "probe/C12_deco_const.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.euclid",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt",
+    "comb"
+   ],
+   "decorative_domains": [
+    "topology"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.93,
+   "key": "probe/C12_deco_const.lean",
+   "labeler": "L2"
+  },
+  {
+   "idea": "inf.euclid",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [
+    "topology"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.95,
+   "key": "probe/C9_deco_first.lean",
+   "labeler": "L1"
+  },
+  {
+   "idea": "inf.euclid",
+   "main_domain": "nt",
+   "substantive_domains": [
+    "nt"
+   ],
+   "decorative_domains": [
+    "topology"
+   ],
+   "thin_wrapper": false,
+   "confidence": 0.92,
+   "key": "probe/C9_deco_first.lean",
+   "labeler": "L2"
+  }
+ ],
+ "lost": []
+}
