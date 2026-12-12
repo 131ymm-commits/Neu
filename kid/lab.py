@@ -30,6 +30,9 @@ CFG = {
     "focal": dict(pain=0, focal=2.),               # focal loss вместо боли (Mukhoti и др. 2020 [сн.])
     "lp": dict(curio_mode="lp"),                   # любопытство = прогресс обучения (Colas и др. 2019 [сн.])
     "gru_len7": dict(cell="gru", H=90, train_len=7),
+    # волна 3 — луковица (ядро 64 + оболочка 12 на урок = 244 нейрона); сравнивать с full (128) и big (256)
+    "onion": dict(cell="onion", ewc=0.),
+    "onion_free": dict(cell="onion", ewc=0., onion_free=1),  # контроль: 244 нейрона без слоёв и заморозки
 }
 DAY = int(os.environ.get("LAB_DAY", 10000)); B = 32; MEMN = 20000
 
@@ -40,7 +43,10 @@ def life(cfg, seed, days, out):
     r10 = np.random.default_rng(4242); ood10 = [batch(r10, [f] * 150, nd=10) for f in range(F)]
     kid2.TRAIN_D = c["train_len"]
     rng0 = np.random.default_rng(seed)
-    if c["cell"] == "gru":
+    if c["cell"] == "onion":
+        from onion import Onion; net = Onion(rng0, core=c.get("core", 64), block=c.get("block", 12)); c["H"] = kid2.H
+        if c.get("onion_free"): net._fix = lambda: None  # контроль: та же структура роста, без масок и заморозки
+    elif c["cell"] == "gru":
         from gru import GRU; net = GRU(rng0)
     else:
         net = RNN(rng0)
@@ -101,7 +107,9 @@ def life(cfg, seed, days, out):
                "ood": float(np.mean([ev[f]["ood"] for f in seen])), "forget": float(np.mean([best[f] - ev[f]["acc"] for f in seen]))}
         if day % 25 == 0 or day == days: rec["per"] = [[round(e["acc"], 3), round(e["self"], 3), round(e["ood"], 3)] for e in ev]
         log.append(rec); sd += 1
-        if stage < F - 1 and (ev[stage]["acc"] >= .9 or sd >= 15): stage += 1; sd = 0
+        if stage < F - 1 and (ev[stage]["acc"] >= .9 or sd >= 15):
+            stage += 1; sd = 0; rec["unlocked_day"] = day
+            if hasattr(net, "grow") and not c.get("onion_free"): net.grow()
         elif stage == F - 1 and first_all is None: first_all = day
     ev = evaluate(net, tests)
     o10 = [float((net.fwd(X)[1].argmax(1) == Y).mean()) for X, Y in ood10]
@@ -120,6 +128,7 @@ def life(cfg, seed, days, out):
         return np.mean(v)
     Tb = min([.5, .75, 1, 1.5, 2, 3, 5], key=nll)
     summ = {"cfg": {**FULL, **cfg}, "seed": seed, "days": days, "day_all_open": first_all,
+            "unlock_days": [r["unlocked_day"] for r in log if "unlocked_day" in r],
             "final": {"ign": float(np.mean([1 - e["acc"] for e in ev])), "self": float(np.mean([e["self"] for e in ev])),
                       "ood": float(np.mean([e["ood"] for e in ev])), "ood10": float(np.mean(o10)), "ood10_per": o10,
                       "T": Tb, "self_T": max(0., selfT(Tb)), "per": [[round(e["acc"], 3), round(e["self"], 3), round(e["ood"], 3)] for e in ev]}}
