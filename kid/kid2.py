@@ -9,6 +9,10 @@ import numpy as np
 
 def isprime(a): return int(a > 1 and all(a % d for d in range(2, int(a ** .5) + 1)))
 def dsum(a): return sum(map(int, str(a)))
+def carries(a, b):
+    c = n = 0
+    while a or b: c = (a % 10 + b % 10 + c) // 10; n += c; a //= 10; b //= 10
+    return min(n, 9)
 FAM = [("чётность a", lambda a, b: a % 2), ("a > b", lambda a, b: int(a > b)), ("a mod 3", lambda a, b: a % 3),
        ("(a+b) mod 10", lambda a, b: (a + b) % 10), ("сумма цифр a mod 10", lambda a, b: dsum(a) % 10),
        ("a mod 9", lambda a, b: a % 9), ("(a·b) mod 10", lambda a, b: (a * b) % 10), ("a простое", lambda a, b: isprime(a)),
@@ -16,8 +20,14 @@ FAM = [("чётность a", lambda a, b: a % 2), ("a > b", lambda a, b: int(a 
        ("(a−b) mod 10", lambda a, b: (a - b) % 10), ("a mod 4", lambda a, b: a % 4), ("наибольшая цифра a", lambda a, b: max(map(int, str(a)))),
        ("сколько семёрок в a, до 9", lambda a, b: min(9, str(a).count("7"))), ("a mod 11", lambda a, b: a % 11 if a % 11 < 10 else 9),
        ("a делится на b", lambda a, b: int(b > 0 and a % b == 0)), ("НОД(a,b) = 1", lambda a, b: int(__import__("math").gcd(a, b) == 1)),
-       ("a + b ≥ 10^длины", lambda a, b: int(a + b >= 10 ** max(len(str(a)), len(str(b)))))]
+       ("a + b ≥ 10^длины", lambda a, b: int(a + b >= 10 ** max(len(str(a)), len(str(b))))),
+       # ступень 3 (слова автора 12.12.2026: «учи. и учись учить. и анализируй»)
+       ("a mod 7", lambda a, b: a % 7), ("(a+b) mod 9", lambda a, b: (a + b) % 9), ("a mod 8", lambda a, b: a % 8),
+       ("a — палиндром", lambda a, b: int(str(a) == str(a)[::-1])), ("цифры a не убывают", lambda a, b: int(list(str(a)) == sorted(str(a)))),
+       ("последняя ненулевая цифра a", lambda a, b: int(str(a).rstrip("0")[-1]) if a else 0),
+       ("a ≡ b (mod 9)", lambda a, b: int(a % 9 == b % 9)), ("число переносов в a+b, до 9", lambda a, b: carries(a, b))]
 F = len(FAM); IN = 20 + F; H = 128; C = 10; TRAIN_D = 3; OOD_D = 5
+TEACH = [.4, .6, .8]
 DAY = int(os.environ.get("KID_DAY", 20000)); NIGHT = DAY; B = 32; MASTER = .9; MAXSTAGE = 15; MEMN = 20000
 
 
@@ -130,6 +140,8 @@ def run(days, out, state, budget):
     else:
         nets = {"kid": RNN(np.random.default_rng(1)), "twin": RNN(np.random.default_rng(1))}
         meta = {"world": 2, "day": 0, "stage": 0, "sd": 0, "mood": 0., "best": {"kid": [0] * F, "twin": [0] * F}}
+    # учитель учится учить: стратегия урока = доля новой задачи; выбор по UCB, награда = 1 / дни до освоения урока
+    meta.setdefault("teacher", {"arms": TEACH, "n": [0] * len(TEACH), "r": [0.] * len(TEACH), "cur": 1, "hist": []})
     mem, prio = [], []; t0 = time.time(); logp = os.path.join(state, "log.jsonl")
     for _ in range(days):
         if time.time() - t0 > budget: print("стоп по времени", flush=True); break
@@ -137,7 +149,8 @@ def run(days, out, state, budget):
         cur = evaluate(kid, tests); err = np.array([1 - cur[f]["acc"] + cur[f]["self"] + .02 for f in range(st + 1)])
         dop = pain = 0.
         for i in range(0, DAY, B):
-            fk = [st if rng.random() < .6 else int(rng.choice(st + 1, p=err / err.sum())) for _ in range(B)]
+            pnew = meta["teacher"]["arms"][meta["teacher"]["cur"]]
+            fk = [st if rng.random() < pnew else int(rng.choice(st + 1, p=err / err.sum())) for _ in range(B)]
             X, Y = batch(rng, fk); _, P = kid.fwd(X); cf = P.max(1); ok = (P.argmax(1) == Y).astype(np.float32)
             rpe = ok - cf; pn = (1 - ok) * cf; dop = .95 * dop + .05 * rpe.mean(); pain = .95 * pain + .05 * pn.mean()
             meta["mood"] = .995 * meta["mood"] + .005 * float(rpe.mean())
@@ -160,6 +173,10 @@ def run(days, out, state, budget):
                         "ood": float(np.mean([ev[f]["ood"] for f in seen])), "forgetting": float(np.mean([meta["best"][who][f] - ev[f]["acc"] for f in seen]))}
         meta["sd"] += 1
         if st < F - 1 and (rec["kid"]["per"][st]["acc"] >= MASTER or meta["sd"] >= MAXSTAGE):
+            T = meta["teacher"]; i = T["cur"]; T["n"][i] += 1; T["r"][i] += 1 / meta["sd"]
+            T["hist"].append({"stage": st, "arm": T["arms"][i], "days": meta["sd"]})
+            tot = sum(T["n"]); ucb = [(T["r"][j] / T["n"][j] + .3 * np.sqrt(np.log(tot + 1) / T["n"][j])) if T["n"][j] else 9 for j in range(len(T["arms"]))]
+            T["cur"] = int(np.argmax(ucb)); rec["teacher"] = {"arm_used": T["arms"][i], "days": meta["sd"], "next_arm": T["arms"][T["cur"]]}
             meta["stage"] += 1; meta["sd"] = 0; rec["unlocked"] = FAM[meta["stage"]][0]
         open(logp, "a").write(json.dumps(rec, ensure_ascii=False) + "\n")
         k, t = rec["kid"], rec["twin"]
