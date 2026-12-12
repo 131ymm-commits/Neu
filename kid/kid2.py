@@ -1,0 +1,160 @@
+"""Ной-малыш, мир 2: числа по десятичным цифрам (от младшей), рекуррентная сеть с общими весами по разрядам.
+Обучение — числа до 3 цифр; вне диапазона — 5-значные (те же веса, больше шагов). Разработка, не опыт с вердиктом (PREREG нет).
+Малыш: дофамин (ошибка ожидания), боль (уверенная ошибка), любопытство, усталость, настроение; сны — больше удач
+(решение автора 12.12.2026: «постоянные ошибки — ежедневный кошмар»), ошибки реже; закрепление EWC.
+Близнец — контроль на том же бюджете: без модуляции и снов, ночью — свежие примеры текущего урока.
+python3 kid/kid2.py <дней> <out> <state> [бюджет_с]"""
+import json, os, shutil, sys, time
+import numpy as np
+
+def isprime(a): return int(a > 1 and all(a % d for d in range(2, int(a ** .5) + 1)))
+def dsum(a): return sum(map(int, str(a)))
+FAM = [("чётность a", lambda a, b: a % 2), ("a > b", lambda a, b: int(a > b)), ("a mod 3", lambda a, b: a % 3),
+       ("(a+b) mod 10", lambda a, b: (a + b) % 10), ("сумма цифр a mod 10", lambda a, b: dsum(a) % 10),
+       ("a mod 9", lambda a, b: a % 9), ("(a·b) mod 10", lambda a, b: (a * b) % 10), ("a простое", lambda a, b: isprime(a))]
+F = len(FAM); IN = 20 + F; H = 128; C = 10; TRAIN_D = 3; OOD_D = 5
+DAY = int(os.environ.get("KID_DAY", 20000)); NIGHT = DAY; B = 32; MASTER = .9; MAXSTAGE = 15; MEMN = 20000
+
+
+def batch(rng, fams, nd=None, lo_d=1):
+    """fams: семейства примеров; nd — число цифр (если None — 1..TRAIN_D). Возвращает X[T,n,IN], Y[n], A, Bv."""
+    n = len(fams); T = nd or int(rng.integers(lo_d, TRAIN_D + 1))
+    lo = 10 ** (T - 1) if nd else 0
+    a = rng.integers(lo, 10 ** T, n); b = rng.integers(lo, 10 ** T, n)
+    for i, f in enumerate(fams):
+        if f == 7 and rng.random() < .5:
+            while not isprime(int(a[i])): a[i] = rng.integers(max(lo, 2), 10 ** T)
+    X = np.zeros((T, n, IN), np.float32)
+    for t in range(T):
+        X[t, np.arange(n), (a // 10 ** t) % 10] = 1; X[t, np.arange(n), 10 + (b // 10 ** t) % 10] = 1
+    X[:, np.arange(n), 20 + np.asarray(fams)] = 1
+    Y = np.array([FAM[f][1](int(x), int(y)) for f, x, y in zip(fams, a, b)])
+    return X, Y
+
+
+class RNN:
+    K = ("Wx", "Wh", "bh", "Wo", "bo")
+    def __init__(s, rng):
+        s.p = {"Wx": rng.normal(0, IN ** -.5, (IN, H)).astype(np.float32), "Wh": (np.eye(H) * .5 + rng.normal(0, .5 * H ** -.5, (H, H))).astype(np.float32),
+               "bh": np.zeros(H, np.float32), "Wo": rng.normal(0, H ** -.5, (H, C)).astype(np.float32), "bo": np.zeros(C, np.float32)}
+        s.m = {k: np.zeros_like(v) for k, v in s.p.items()}; s.v = {k: np.zeros_like(v) for k, v in s.p.items()}; s.t = 0
+        s.fisher = s.anchor = None
+    def fwd(s, X):
+        hs = [np.zeros((X.shape[1], H), np.float32)]
+        for t in range(X.shape[0]): hs.append(np.tanh(X[t] @ s.p["Wx"] + hs[-1] @ s.p["Wh"] + s.p["bh"]))
+        z = hs[-1] @ s.p["Wo"] + s.p["bo"]; z -= z.max(1, keepdims=True); P = np.exp(z); P /= P.sum(1, keepdims=True)
+        return hs, P
+    def grads(s, X, Y, w):
+        hs, P = s.fwd(X); n = len(Y); d = P.copy(); d[np.arange(n), Y] -= 1; d *= (w / n)[:, None]
+        g = {k: np.zeros_like(v) for k, v in s.p.items()}; g["Wo"] = hs[-1].T @ d; g["bo"] = d.sum(0)
+        dh = d @ s.p["Wo"].T
+        for t in range(X.shape[0] - 1, -1, -1):
+            dz = dh * (1 - hs[t + 1] ** 2); g["Wx"] += X[t].T @ dz; g["Wh"] += hs[t].T @ dz; g["bh"] += dz.sum(0); dh = dz @ s.p["Wh"].T
+        nrm = np.sqrt(sum((v ** 2).sum() for v in g.values()))
+        if nrm > 5: g = {k: v * 5 / nrm for k, v in g.items()}
+        return g, P
+    def step(s, X, Y, w, lr, ewc=0.):
+        g, P = s.grads(X, Y, w); s.t += 1
+        for k in s.p:
+            if ewc and s.fisher is not None: g[k] = g[k] + ewc * s.fisher[k] * (s.p[k] - s.anchor[k])
+            s.m[k] = .9 * s.m[k] + .1 * g[k]; s.v[k] = .999 * s.v[k] + .001 * g[k] ** 2
+            s.p[k] -= lr * (s.m[k] / (1 - .9 ** s.t)) / (np.sqrt(s.v[k] / (1 - .999 ** s.t)) + 1e-8)
+        return P
+    def consolidate(s, mem, rng):
+        f = {k: np.zeros_like(v) for k, v in s.p.items()}; idx = rng.choice(len(mem), min(1000, len(mem)), replace=False)
+        for i in idx[:1000:25]:
+            X, Y = mem[i]; g, _ = s.grads(X, Y, np.ones(len(Y), np.float32))
+            for k in f: f[k] += g[k] ** 2
+        new = {k: v / 40 for k, v in f.items()}
+        s.fisher = new if s.fisher is None else {k: .5 * s.fisher[k] + new[k] for k in new}
+        s.anchor = {k: v.copy() for k, v in s.p.items()}
+
+
+def make_tests():
+    r = np.random.default_rng(12345); out = []
+    for f in range(F):
+        ins = [batch(r, [f] * 100, nd=d) for d in range(1, TRAIN_D + 1)]  # по 100 на каждую длину 1..3
+        out.append((ins, batch(r, [f] * 300, nd=OOD_D)))
+    return out
+
+
+def evaluate(net, tests):
+    res = []
+    for ins, (Xo, Yo) in tests:
+        ok = conf = n = 0
+        for X, Y in ins:
+            _, P = net.fwd(X); ok += (P.argmax(1) == Y).sum(); conf += P.max(1).sum(); n += len(Y)
+        _, Po = net.fwd(Xo); acc = ok / n
+        res.append({"acc": float(acc), "self": float(max(0, conf / n - acc)), "ood": float((Po.argmax(1) == Yo).mean())})
+    return res
+
+
+def save(path, nets, meta, mem):
+    arr = {}
+    for who, n in nets.items():
+        for k in RNN.K:
+            arr[f"{who}.{k}"] = n.p[k]; arr[f"{who}.m.{k}"] = n.m[k]; arr[f"{who}.v.{k}"] = n.v[k]
+            if n.fisher is not None: arr[f"{who}.F.{k}"] = n.fisher[k]; arr[f"{who}.A.{k}"] = n.anchor[k]
+        meta[who + "_t"] = n.t
+    np.savez_compressed(os.path.join(path, "state.npz"), **arr)
+    json.dump(meta, open(os.path.join(path, "meta.json"), "w"), ensure_ascii=False, indent=1)
+    # память малыша не сохраняется между запусками (размер); новый запуск копит её заново
+
+
+def load(path):
+    z = np.load(os.path.join(path, "state.npz")); meta = json.load(open(os.path.join(path, "meta.json"))); nets = {}
+    for who in ("kid", "twin"):
+        n = RNN(np.random.default_rng(0)); n.p = {k: z[f"{who}.{k}"] for k in RNN.K}
+        n.m = {k: z[f"{who}.m.{k}"] for k in RNN.K}; n.v = {k: z[f"{who}.v.{k}"] for k in RNN.K}; n.t = meta[who + "_t"]
+        if f"{who}.F.Wx" in z.files: n.fisher = {k: z[f"{who}.F.{k}"] for k in RNN.K}; n.anchor = {k: z[f"{who}.A.{k}"] for k in RNN.K}
+        nets[who] = n
+    return nets, meta
+
+
+def run(days, out, state, budget):
+    os.makedirs(out, exist_ok=True); os.makedirs(state, exist_ok=True); tests = make_tests()
+    if os.path.exists(os.path.join(state, "state.npz")): nets, meta = load(state)
+    else:
+        nets = {"kid": RNN(np.random.default_rng(1)), "twin": RNN(np.random.default_rng(1))}
+        meta = {"world": 2, "day": 0, "stage": 0, "sd": 0, "mood": 0., "best": {"kid": [0] * F, "twin": [0] * F}}
+    mem, prio = [], []; t0 = time.time(); logp = os.path.join(state, "log.jsonl")
+    for _ in range(days):
+        if time.time() - t0 > budget: print("стоп по времени", flush=True); break
+        rng = np.random.default_rng(1000 + meta["day"]); meta["day"] += 1; st = meta["stage"]; kid, twin = nets["kid"], nets["twin"]
+        cur = evaluate(kid, tests); err = np.array([1 - cur[f]["acc"] + cur[f]["self"] + .02 for f in range(st + 1)])
+        dop = pain = 0.
+        for i in range(0, DAY, B):
+            fk = [st if rng.random() < .6 else int(rng.choice(st + 1, p=err / err.sum())) for _ in range(B)]
+            X, Y = batch(rng, fk); _, P = kid.fwd(X); cf = P.max(1); ok = (P.argmax(1) == Y).astype(np.float32)
+            rpe = ok - cf; pn = (1 - ok) * cf; dop = .95 * dop + .05 * rpe.mean(); pain = .95 * pain + .05 * pn.mean()
+            meta["mood"] = .995 * meta["mood"] + .005 * float(rpe.mean())
+            kid.step(X, Y, (1 + 2 * pn).astype(np.float32), 1e-3 * (1 - .5 * i / DAY) * (1.2 if meta["mood"] > 0 else 1), ewc=20.)
+            mem.append((X, Y)); prio.append(float(.05 + 2 * np.maximum(rpe, 0).mean() + .5 * pn.mean()))
+            ft = [st if rng.random() < .6 else int(rng.integers(0, st + 1)) for _ in range(B)]
+            Xt, Yt = batch(rng, ft); twin.step(Xt, Yt, np.ones(B, np.float32), 1e-3)
+        if len(mem) > MEMN // B:
+            keep = sorted(np.argsort(-np.array(prio) * rng.random(len(prio)))[:MEMN // B]); mem = [mem[i] for i in keep]; prio = [prio[i] for i in keep]
+        pr = np.array(prio); pr /= pr.sum()
+        for i in range(0, NIGHT, B):
+            j = int(rng.choice(len(mem), p=pr)); X, Y = mem[j]; kid.step(X, Y, np.ones(len(Y), np.float32), 5e-4, ewc=20.)
+            Xt, Yt = batch(rng, [st] * B); twin.step(Xt, Yt, np.ones(B, np.float32), 1e-3)
+        kid.consolidate(mem, rng)
+        rec = {"day": meta["day"], "stage": st, "stage_name": FAM[st][0], "dopamine": round(float(dop), 4), "pain": round(float(pain), 4), "mood": round(meta["mood"], 4)}
+        for who in ("kid", "twin"):
+            ev = evaluate(nets[who], tests); seen = range(st + 1)
+            for f in seen: meta["best"][who][f] = max(meta["best"][who][f], ev[f]["acc"])
+            rec[who] = {"per": ev, "ignorance": float(np.mean([1 - ev[f]["acc"] for f in seen])), "self_deception": float(np.mean([ev[f]["self"] for f in seen])),
+                        "ood": float(np.mean([ev[f]["ood"] for f in seen])), "forgetting": float(np.mean([meta["best"][who][f] - ev[f]["acc"] for f in seen]))}
+        meta["sd"] += 1
+        if st < F - 1 and (rec["kid"]["per"][st]["acc"] >= MASTER or meta["sd"] >= MAXSTAGE):
+            meta["stage"] += 1; meta["sd"] = 0; rec["unlocked"] = FAM[meta["stage"]][0]
+        open(logp, "a").write(json.dumps(rec, ensure_ascii=False) + "\n")
+        k, t = rec["kid"], rec["twin"]
+        print(f"день {rec['day']:4d} «{rec['stage_name']}»: малыш незн {k['ignorance']:.3f} самообм {k['self_deception']:.3f} вне {k['ood']:.3f} забыв {k['forgetting']:.3f}"
+              f" | близнец незн {t['ignorance']:.3f} самообм {t['self_deception']:.3f} вне {t['ood']:.3f} забыв {t['forgetting']:.3f}", flush=True)
+        if meta["day"] % 20 == 0: save(state, nets, meta, mem)
+    save(state, nets, meta, mem); shutil.copy(logp, os.path.join(out, "log.jsonl"))
+
+
+if __name__ == "__main__":
+    run(int(sys.argv[1]), sys.argv[2], sys.argv[3], float(sys.argv[4]) if len(sys.argv) > 4 else 300 * 60)
