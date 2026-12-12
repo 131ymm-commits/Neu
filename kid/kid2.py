@@ -26,7 +26,8 @@ FAM = [("чётность a", lambda a, b: a % 2), ("a > b", lambda a, b: int(a 
        ("a — палиндром", lambda a, b: int(str(a) == str(a)[::-1])), ("цифры a не убывают", lambda a, b: int(list(str(a)) == sorted(str(a)))),
        ("последняя ненулевая цифра a", lambda a, b: int(str(a).rstrip("0")[-1]) if a else 0),
        ("a ≡ b (mod 9)", lambda a, b: int(a % 9 == b % 9)), ("число переносов в a+b, до 9", lambda a, b: carries(a, b))]
-F = len(FAM); IN = 20 + F; H = 128; C = 10; TRAIN_D = 3; OOD_D = 5
+CELL = os.environ.get("KID_CELL", "rnn")  # gru — лучший апгрейд KIDLAB-01 волны 2
+F = len(FAM); IN = 20 + F; H = 90 if CELL == "gru" else 128; C = 10; TRAIN_D = 3; OOD_D = 5
 TEACH = [.4, .6, .8]
 DAY = int(os.environ.get("KID_DAY", 20000)); NIGHT = DAY; B = 32; MASTER = .9; MAXSTAGE = 15; MEMN = 20000
 
@@ -107,7 +108,7 @@ def evaluate(net, tests):
 def save(path, nets, meta, mem):
     arr = {}
     for who, n in nets.items():
-        for k in RNN.K:
+        for k in type(n).K:
             arr[f"{who}.{k}"] = n.p[k]; arr[f"{who}.m.{k}"] = n.m[k]; arr[f"{who}.v.{k}"] = n.v[k]
             if n.fisher is not None: arr[f"{who}.F.{k}"] = n.fisher[k]; arr[f"{who}.A.{k}"] = n.anchor[k]
         meta[who + "_t"] = n.t
@@ -117,28 +118,36 @@ def save(path, nets, meta, mem):
 
 
 def grow(a, k):  # дорастить входные строки Wx под новые семейства; старые веса не трогаются
-    if k.endswith("Wx") and a.shape[0] < IN:
+    if k.split(".")[-1] in ("Wx", "Wz", "Wr", "Wn") and a.shape[0] < IN:
         return np.concatenate([a, np.zeros((IN - a.shape[0], a.shape[1]), a.dtype)])
     return a
 
 
+def _net():
+    if CELL == "gru":
+        from gru import GRU; return GRU
+    return RNN
+
+
 def load(path):
+    Net = _net()
     z0 = np.load(os.path.join(path, "state.npz")); meta = json.load(open(os.path.join(path, "meta.json"))); nets = {}
     z = {k: grow(z0[k], k) for k in z0.files}
     for who in ("kid", "twin"): meta["best"][who] += [0] * (F - len(meta["best"][who]))
     for who in ("kid", "twin"):
-        n = RNN(np.random.default_rng(0)); n.p = {k: z[f"{who}.{k}"] for k in RNN.K}
-        n.m = {k: z[f"{who}.m.{k}"] for k in RNN.K}; n.v = {k: z[f"{who}.v.{k}"] for k in RNN.K}; n.t = meta[who + "_t"]
-        if f"{who}.F.Wx" in z: n.fisher = {k: z[f"{who}.F.{k}"] for k in RNN.K}; n.anchor = {k: z[f"{who}.A.{k}"] for k in RNN.K}
+        n = Net(np.random.default_rng(0)); n.p = {k: z[f"{who}.{k}"] for k in Net.K}
+        n.m = {k: z[f"{who}.m.{k}"] for k in Net.K}; n.v = {k: z[f"{who}.v.{k}"] for k in Net.K}; n.t = meta[who + "_t"]
+        if f"{who}.F.Wo" in z: n.fisher = {k: z[f"{who}.F.{k}"] for k in Net.K}; n.anchor = {k: z[f"{who}.A.{k}"] for k in Net.K}
         nets[who] = n
     return nets, meta
 
 
 def run(days, out, state, budget):
+    Net = _net()
     os.makedirs(out, exist_ok=True); os.makedirs(state, exist_ok=True); tests = make_tests()
     if os.path.exists(os.path.join(state, "state.npz")): nets, meta = load(state)
     else:
-        nets = {"kid": RNN(np.random.default_rng(1)), "twin": RNN(np.random.default_rng(1))}
+        nets = {"kid": Net(np.random.default_rng(1)), "twin": Net(np.random.default_rng(1))}
         meta = {"world": 2, "day": 0, "stage": 0, "sd": 0, "mood": 0., "best": {"kid": [0] * F, "twin": [0] * F}}
     # учитель учится учить: стратегия урока = доля новой задачи; выбор по UCB, награда = 1 / дни до освоения урока
     meta.setdefault("teacher", {"arms": TEACH, "n": [0] * len(TEACH), "r": [0.] * len(TEACH), "cur": 1, "hist": []})
