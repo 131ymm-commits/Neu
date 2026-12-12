@@ -11,7 +11,12 @@ def isprime(a): return int(a > 1 and all(a % d for d in range(2, int(a ** .5) + 
 def dsum(a): return sum(map(int, str(a)))
 FAM = [("чётность a", lambda a, b: a % 2), ("a > b", lambda a, b: int(a > b)), ("a mod 3", lambda a, b: a % 3),
        ("(a+b) mod 10", lambda a, b: (a + b) % 10), ("сумма цифр a mod 10", lambda a, b: dsum(a) % 10),
-       ("a mod 9", lambda a, b: a % 9), ("(a·b) mod 10", lambda a, b: (a * b) % 10), ("a простое", lambda a, b: isprime(a))]
+       ("a mod 9", lambda a, b: a % 9), ("(a·b) mod 10", lambda a, b: (a * b) % 10), ("a простое", lambda a, b: isprime(a)),
+       # ступень 2 (слова автора 12.12.2026: «Он уже всему научился. Учи его дальше»)
+       ("(a−b) mod 10", lambda a, b: (a - b) % 10), ("a mod 4", lambda a, b: a % 4), ("наибольшая цифра a", lambda a, b: max(map(int, str(a)))),
+       ("сколько семёрок в a, до 9", lambda a, b: min(9, str(a).count("7"))), ("a mod 11", lambda a, b: a % 11 if a % 11 < 10 else 9),
+       ("a делится на b", lambda a, b: int(b > 0 and a % b == 0)), ("НОД(a,b) = 1", lambda a, b: int(__import__("math").gcd(a, b) == 1)),
+       ("a + b ≥ 10^длины", lambda a, b: int(a + b >= 10 ** max(len(str(a)), len(str(b)))))]
 F = len(FAM); IN = 20 + F; H = 128; C = 10; TRAIN_D = 3; OOD_D = 5
 DAY = int(os.environ.get("KID_DAY", 20000)); NIGHT = DAY; B = 32; MASTER = .9; MAXSTAGE = 15; MEMN = 20000
 
@@ -101,12 +106,20 @@ def save(path, nets, meta, mem):
     # память малыша не сохраняется между запусками (размер); новый запуск копит её заново
 
 
+def grow(a, k):  # дорастить входные строки Wx под новые семейства; старые веса не трогаются
+    if k.endswith("Wx") and a.shape[0] < IN:
+        return np.concatenate([a, np.zeros((IN - a.shape[0], a.shape[1]), a.dtype)])
+    return a
+
+
 def load(path):
-    z = np.load(os.path.join(path, "state.npz")); meta = json.load(open(os.path.join(path, "meta.json"))); nets = {}
+    z0 = np.load(os.path.join(path, "state.npz")); meta = json.load(open(os.path.join(path, "meta.json"))); nets = {}
+    z = {k: grow(z0[k], k) for k in z0.files}
+    for who in ("kid", "twin"): meta["best"][who] += [0] * (F - len(meta["best"][who]))
     for who in ("kid", "twin"):
         n = RNN(np.random.default_rng(0)); n.p = {k: z[f"{who}.{k}"] for k in RNN.K}
         n.m = {k: z[f"{who}.m.{k}"] for k in RNN.K}; n.v = {k: z[f"{who}.v.{k}"] for k in RNN.K}; n.t = meta[who + "_t"]
-        if f"{who}.F.Wx" in z.files: n.fisher = {k: z[f"{who}.F.{k}"] for k in RNN.K}; n.anchor = {k: z[f"{who}.A.{k}"] for k in RNN.K}
+        if f"{who}.F.Wx" in z: n.fisher = {k: z[f"{who}.F.{k}"] for k in RNN.K}; n.anchor = {k: z[f"{who}.A.{k}"] for k in RNN.K}
         nets[who] = n
     return nets, meta
 
