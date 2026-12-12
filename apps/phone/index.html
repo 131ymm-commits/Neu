@@ -54,10 +54,11 @@ function ex(r,f,T,exact){const lo=exact?10**(T-1):0;let a=ri(r,lo,10**T),b=ri(r,
 const dec=o=>{const s=atob(o.d),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Float32Array(u.buffer)};
 const enc64=a=>{const u=new Uint8Array(a.buffer);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
 let S,BRAIN=null;
+const fit=(k,a)=>{const n=SH[k].reduce((x,y)=>x*y,1);if(a.length>=n)return a;const b=new Float32Array(n);b.set(a);return b}; // новые задачи — новые строки Wx нулями, как kid2.grow
 function init(){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
- if(saved&&(!BRAIN||saved.brainDay>=BRAIN.day)){S=saved;for(const k in SH)S.p[k]=dec({d:S.p[k]})}
+ if(saved&&(!BRAIN||saved.brainDay>=BRAIN.day)){S=saved;for(const k in SH)S.p[k]=fit(k,dec({d:S.p[k]}))}
  else{S={brainDay:BRAIN?BRAIN.day:0,stage:BRAIN?BRAIN.stage:0,sd:0,day:0,log:[],best:Array(F).fill(0),mood:0,p:{}};const r=mul(1);
-  for(const k in SH){const n=SH[k].reduce((a,b)=>a*b,1);S.p[k]=BRAIN?dec(BRAIN.w[k]):Float32Array.from({length:n},(_,i)=>k=='Wh'?(i%(H+1)==0?.5:0)+(r()*2-1)*.04:k[0]=='W'?(r()*2-1)*Math.sqrt(3/SH[k][0]):0)}}
+  for(const k in SH){const n=SH[k].reduce((a,b)=>a*b,1);S.p[k]=BRAIN?fit(k,dec(BRAIN.w[k])):Float32Array.from({length:n},(_,i)=>k=='Wh'?(i%(H+1)==0?.5:0)+(r()*2-1)*.04:k[0]=='W'?(r()*2-1)*Math.sqrt(3/SH[k][0]):0)}}
  S.m={};S.v={};S.t=0;for(const k in SH){S.m[k]=new Float32Array(S.p[k].length);S.v[k]=new Float32Array(S.p[k].length)}S.mem=[]}
 function save(){try{const p={};for(const k in SH)p[k]=enc64(S.p[k]);localStorage.setItem(KEY,JSON.stringify({brainDay:S.brainDay,stage:S.stage,sd:S.sd,day:S.day,log:S.log,best:S.best,mood:S.mood,p}))}catch(e){$('st').textContent='Браузер не дал сохранить состояние.'}}
 function fwd(xs){const{Wx,Wh,bh,Wo,bo}=S.p,hs=[new Float32Array(H)];
