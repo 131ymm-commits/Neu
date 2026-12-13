@@ -36,8 +36,8 @@ input{width:7em}
 <p class="mut">Мир 2: числа читаются по цифрам, от младшей; одни и те же веса на каждой цифре. Учится на числах до 3 цифр, проверяется и на 5-значных. Мозг растёт на сервере (GitHub Actions, kid/kid2.py), приложение при запуске берёт самый свежий из репозитория и учится дальше здесь: днём — задачи с правдой от кода, боль усиливает урок, любопытство выбирает, где он слабее; ночью снятся в основном удачи. Состояние хранится в браузере этого телефона. Разработка, не опыт с вердиктом.</p>
 </main>
 <script>{
-const SRC='https://raw.githubusercontent.com/131ymm-commits/Neu/claude/practical-pasteur-86vf4h/gha_out/kid2_grow/brain.json';
-const H=128,C=10,TD=3,OD=5,DAY=1000,B=16,KEY='noy-kid-world2';
+const SRC='https://raw.githubusercontent.com/131ymm-commits/Neu/claude/practical-pasteur-86vf4h/gha_out/kid4_export/brain.json';
+const H=90,C=10,TD=7,OD=10,DAY=1000,B=16,KEY='noy-kid-gru7'; // GRU + длины 1–7 (KIDLAB-01); вне обучения — 10 цифр
 const isPr=a=>{if(a<2)return 0;for(let d=2;d*d<=a;d++)if(a%d==0)return 0;return 1},ds=a=>String(a).split('').reduce((s,c)=>s+ +c,0);
 const FAM=[['чётность a',(a,b)=>a%2],['a > b',(a,b)=>+(a>b)],['a mod 3',(a,b)=>a%3],['(a+b) mod 10',(a,b)=>(a+b)%10],['сумма цифр a mod 10',(a,b)=>ds(a)%10],['a mod 9',(a,b)=>a%9],['(a·b) mod 10',(a,b)=>(a*b)%10],['a простое',(a,b)=>isPr(a)],
  ['(a−b) mod 10',(a,b)=>((a-b)%10+10)%10],['a mod 4',(a,b)=>a%4],['наибольшая цифра a',(a,b)=>Math.max(...String(a).split('').map(Number))],
@@ -50,33 +50,47 @@ const FAM=[['чётность a',(a,b)=>a%2],['a > b',(a,b)=>+(a>b)],['a mod 3',
 const F=FAM.length,IN=20+F,$=id=>document.getElementById(id);
 const mul=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const ri=(r,lo,hi)=>lo+Math.floor(r()*(hi-lo));
-const SH={Wx:[IN,H],Wh:[H,H],bh:[H],Wo:[H,C],bo:[C]};
+const SH={Wz:[IN,H],Uz:[H,H],bz:[H],Wr:[IN,H],Ur:[H,H],br:[H],Wn:[IN,H],Un:[H,H],bn:[H],Wo:[H,C],bo:[C]};
 // пример: последовательность цифр (от младшей), длина T
 function ex(r,f,T,exact){const lo=exact?10**(T-1):0;let a=ri(r,lo,10**T),b=ri(r,lo,10**T);if(f==7&&r()<.5)while(!isPr(a))a=ri(r,Math.max(lo,2),10**T);
  const xs=[];for(let t=0;t<T;t++)xs.push([Math.floor(a/10**t)%10,10+Math.floor(b/10**t)%10,20+f]);return{xs,y:FAM[f][1](a,b),a,b}}
 const dec=o=>{const s=atob(o.d),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Float32Array(u.buffer)};
 const enc64=a=>{const u=new Uint8Array(a.buffer);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
 let S,BRAIN=null;
-const fit=(k,a)=>{const n=SH[k].reduce((x,y)=>x*y,1);if(a.length>=n)return a;const b=new Float32Array(n);b.set(a);return b}; // новые задачи — новые строки Wx нулями, как kid2.grow
+const fit=(k,a)=>{const n=SH[k].reduce((x,y)=>x*y,1);if(a.length>=n)return a;const b=new Float32Array(n);b.set(a);return b}; // новые задачи — новые строки Wz/Wr/Wn нулями, как kid2.grow
 function init(){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  if(saved&&(!BRAIN||saved.brainDay>=BRAIN.day)){S=saved;for(const k in SH)S.p[k]=fit(k,dec({d:S.p[k]}))}
  else{S={brainDay:BRAIN?BRAIN.day:0,stage:BRAIN?BRAIN.stage:0,sd:0,day:0,log:[],best:Array(F).fill(0),mood:0,p:{}};const r=mul(1);
-  for(const k in SH){const n=SH[k].reduce((a,b)=>a*b,1);S.p[k]=BRAIN?fit(k,dec(BRAIN.w[k])):Float32Array.from({length:n},(_,i)=>k=='Wh'?(i%(H+1)==0?.5:0)+(r()*2-1)*.04:k[0]=='W'?(r()*2-1)*Math.sqrt(3/SH[k][0]):0)}}
+  for(const k in SH){const n=SH[k].reduce((a,b)=>a*b,1);S.p[k]=BRAIN?fit(k,dec(BRAIN.w[k])):Float32Array.from({length:n},(_,i)=>k[0]=='b'?0:(r()*2-1)*Math.sqrt(3/SH[k][0]))}}
  S.m={};S.v={};S.t=0;for(const k in SH){S.m[k]=new Float32Array(S.p[k].length);S.v[k]=new Float32Array(S.p[k].length)}S.mem=[]}
 function save(){try{const p={};for(const k in SH)p[k]=enc64(S.p[k]);localStorage.setItem(KEY,JSON.stringify({brainDay:S.brainDay,stage:S.stage,sd:S.sd,day:S.day,log:S.log,best:S.best,mood:S.mood,p}))}catch(e){$('st').textContent='Браузер не дал сохранить состояние.'}}
-function fwd(xs){const{Wx,Wh,bh,Wo,bo}=S.p,hs=[new Float32Array(H)];
- for(const x of xs){const hp=hs[hs.length-1],h=new Float32Array(H);for(let j=0;j<H;j++){let s=bh[j]+Wx[x[0]*H+j]+Wx[x[1]*H+j]+Wx[x[2]*H+j];for(let i=0;i<H;i++)if(hp[i])s+=hp[i]*Wh[i*H+j];h[j]=Math.tanh(s)}hs.push(h)}
- const hT=hs[hs.length-1],z=new Float32Array(C);let mx=-1e9;for(let c=0;c<C;c++){let s=bo[c];for(let i=0;i<H;i++)s+=hT[i]*Wo[i*C+c];z[c]=s;if(s>mx)mx=s}
- let t=0;for(let c=0;c<C;c++){z[c]=Math.exp(z[c]-mx);t+=z[c]}for(let c=0;c<C;c++)z[c]/=t;return{hs,P:z}}
-function step(batch,lr){const g={};for(const k in SH)g[k]=new Float32Array(S.p[k].length);const{Wh,Wo}=S.p,n=batch.length;
- for(const e of batch){const{hs,P}=fwd(e.xs),d=P.map((p,c)=>(p-(c==e.y))*e.w/n),hT=hs[hs.length-1];let dh=new Float32Array(H);
-  for(let i=0;i<H;i++){let s=0;for(let c=0;c<C;c++){g.Wo[i*C+c]+=hT[i]*d[c];s+=d[c]*Wo[i*C+c]}dh[i]=s}for(let c=0;c<C;c++)g.bo[c]+=d[c];
-  for(let t=e.xs.length-1;t>=0;t--){const h=hs[t+1],hp=hs[t],x=e.xs[t],dz=new Float32Array(H);for(let j=0;j<H;j++)dz[j]=dh[j]*(1-h[j]*h[j]);
-   for(let j=0;j<H;j++){g.bh[j]+=dz[j];g.Wx[x[0]*H+j]+=dz[j];g.Wx[x[1]*H+j]+=dz[j];g.Wx[x[2]*H+j]+=dz[j]}
-   const nd=new Float32Array(H);for(let i=0;i<H;i++){let s=0;const hi=hp[i];for(let j=0;j<H;j++){if(hi)g.Wh[i*H+j]+=hi*dz[j];s+=dz[j]*Wh[i*H+j]}nd[i]=s}dh=nd}}
+const sg=v=>1/(1+Math.exp(-v));
+// GRU как kid/gru.py: z=σ(xWz+hUz+bz), r=σ(xWr+hUr+br), n=tanh(xWn+(r·h)Un+bn), h'=(1−z)n+zh; x — три единицы (цифра a, цифра b, задача)
+function fwd(xs){const p=S.p;let h=new Float32Array(H);const cache=[];
+ for(const x of xs){const z=new Float32Array(H),r=new Float32Array(H),n=new Float32Array(H),rh=new Float32Array(H),hn=new Float32Array(H);
+  for(let j=0;j<H;j++){let a=p.bz[j],c=p.br[j];for(const q of x){a+=p.Wz[q*H+j];c+=p.Wr[q*H+j]}for(let i=0;i<H;i++)if(h[i]){a+=h[i]*p.Uz[i*H+j];c+=h[i]*p.Ur[i*H+j]}z[j]=sg(a);r[j]=sg(c)}
+  for(let i=0;i<H;i++)rh[i]=r[i]*h[i];
+  for(let j=0;j<H;j++){let a=p.bn[j];for(const q of x)a+=p.Wn[q*H+j];for(let i=0;i<H;i++)if(rh[i])a+=rh[i]*p.Un[i*H+j];n[j]=Math.tanh(a);hn[j]=(1-z[j])*n[j]+z[j]*h[j]}
+  cache.push({x,h,z,r,n,rh});h=hn}
+ const z=new Float32Array(C);let mx=-1e9;for(let c=0;c<C;c++){let s=p.bo[c];for(let i=0;i<H;i++)s+=h[i]*p.Wo[i*C+c];z[c]=s;if(s>mx)mx=s}
+ let t=0;for(let c=0;c<C;c++){z[c]=Math.exp(z[c]-mx);t+=z[c]}for(let c=0;c<C;c++)z[c]/=t;return{cache,hT:h,P:z}}
+function grads(batch){const g={};for(const k in SH)g[k]=new Float32Array(S.p[k].length);const p=S.p,n_=batch.length;
+ const mv=(d,U,out)=>{for(let i=0;i<H;i++){let s=0;for(let j=0;j<H;j++)s+=d[j]*U[i*H+j];out[i]+=s}};
+ const outer=(a,d,G)=>{for(let i=0;i<H;i++){const ai=a[i];if(ai)for(let j=0;j<H;j++)G[i*H+j]+=ai*d[j]}};
+ for(const e of batch){const{cache,hT,P}=fwd(e.xs),d=P.map((q,c)=>(q-(c==e.y))*e.w/n_);let dh=new Float32Array(H);
+  for(let i=0;i<H;i++){let s=0;for(let c=0;c<C;c++){g.Wo[i*C+c]+=hT[i]*d[c];s+=d[c]*p.Wo[i*C+c]}dh[i]=s}for(let c=0;c<C;c++)g.bo[c]+=d[c];
+  for(let t=cache.length-1;t>=0;t--){const{x,h,z,r,n,rh}=cache[t],dhp=new Float32Array(H),dan=new Float32Array(H),daz=new Float32Array(H),dar=new Float32Array(H),drh=new Float32Array(H);
+   for(let j=0;j<H;j++){dhp[j]=dh[j]*z[j];dan[j]=dh[j]*(1-z[j])*(1-n[j]*n[j]);daz[j]=dh[j]*(h[j]-n[j])*z[j]*(1-z[j])}
+   for(let j=0;j<H;j++){g.bn[j]+=dan[j];g.bz[j]+=daz[j];for(const q of x){g.Wn[q*H+j]+=dan[j];g.Wz[q*H+j]+=daz[j]}}
+   outer(rh,dan,g.Un);outer(h,daz,g.Uz);mv(dan,p.Un,drh);
+   for(let i=0;i<H;i++){dar[i]=drh[i]*h[i]*r[i]*(1-r[i]);dhp[i]+=drh[i]*r[i]}
+   for(let j=0;j<H;j++){g.br[j]+=dar[j];for(const q of x)g.Wr[q*H+j]+=dar[j]}
+   outer(h,dar,g.Ur);mv(daz,p.Uz,dhp);mv(dar,p.Ur,dhp);dh=dhp}}
+ return g}
+function step(batch,lr){const g=grads(batch);
  let nr=0;for(const k in g)for(const v of g[k])nr+=v*v;nr=Math.sqrt(nr);const sc=nr>5?5/nr:1;
  S.t++;const c1=1-.9**S.t,c2=1-.999**S.t;for(const k in SH){const p=S.p[k],m=S.m[k],v=S.v[k],gk=g[k];for(let i=0;i<p.length;i++){const gi=gk[i]*sc;m[i]=.9*m[i]+.1*gi;v[i]=.999*v[i]+.001*gi*gi;p[i]-=lr*(m[i]/c1)/(Math.sqrt(v[i]/c2)+1e-8)}}}
-let TESTS;function mkTests(){const r=mul(12345);TESTS=FAM.map((_,f)=>({in:[1,2,3].flatMap(T=>Array.from({length:40},()=>ex(r,f,T,true))),out:Array.from({length:100},()=>ex(r,f,OD,true))}))}
+let TESTS;function mkTests(){const r=mul(12345);TESTS=FAM.map((_,f)=>({in:[1,2,3,4,5,6,7].flatMap(T=>Array.from({length:15},()=>ex(r,f,T,true))),out:Array.from({length:50},()=>ex(r,f,OD,true))}))}
 const am=P=>{let a=0;for(let k=1;k<C;k++)if(P[k]>P[a])a=k;return a};
 function evalAll(){return TESTS.map(T=>{let ok=0,c=0,o=0;for(const e of T.in){const{P}=fwd(e.xs),a=am(P);ok+=a==e.y;c+=P[a]}for(const e of T.out)o+=am(fwd(e.xs).P)==e.y;
  const acc=ok/T.in.length;return{acc,self:Math.max(0,c/T.in.length-acc),ood:o/T.out.length}})}
