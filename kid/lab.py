@@ -33,6 +33,12 @@ CFG = {
     # волна 3 — луковица (ядро 64 + оболочка 12 на урок = 244 нейрона); сравнивать с full (128) и big (256)
     "onion": dict(cell="onion", ewc=0.),
     "onion_free": dict(cell="onion", ewc=0., onion_free=1),  # контроль: 244 нейрона без слоёв и заморозки
+    # волна 5 — понятия Идриса Шаха (слова автора 13.12.2026; docs/2026-12-13_kid_shah.md; чтение «по памяти»). База — gru_len7.
+    "g7": dict(cell="gru", H=90, train_len=7),                       # база волны (тот же код)
+    "g7_noemo": dict(cell="gru", H=90, train_len=7, curio=0, pain=0, mood=0),  # контроль: эмоции выключены совсем
+    "g7_story": dict(cell="gru", H=90, train_len=7, story=4),        # «одна история — много уроков»: 4 задачи на одних числах
+    "g7_fast": dict(cell="gru", H=90, train_len=7, fast=.5),         # «пост против обусловливания»: эмоции только при |RPE| > 0,5
+    "g7_dreamfresh": dict(cell="gru", H=90, train_len=7, dreamfresh=1),  # «сон без ритуала»: та же задача, новые числа
 }
 DAY = int(os.environ.get("LAB_DAY", 10000)); B = 32; MEMN = 20000
 
@@ -79,14 +85,23 @@ def life(cfg, seed, days, out):
         for i in range(0, DAY, B):
             if c["curio"]: fk = [stage if rng.random() < .6 else int(rng.choice(stage + 1, p=err / err.sum())) for _ in range(B)]
             else: fk = [stage if rng.random() < .6 else int(rng.integers(0, stage + 1)) for _ in range(B)]
-            X, Y = batch(rng, fk); _, P = net.fwd(X); cf = P.max(1); ok = (P.argmax(1) == Y).astype(np.float32)
-            rpe = ok - cf; pn = (1 - ok) * cf; mood = .995 * mood + .005 * float(rpe.mean())
+            if c.get("story"):  # одни и те же числа рассказывают несколько уроков: группы по story примеров делят a, b
+                X, Y = batch(rng, fk); k = c["story"]
+                for g in range(0, B, k): X[:, g:g + k, :20] = X[:, g:g + 1, :20]
+                Ab = [sum(int(X[t, i, :10].argmax()) * 10 ** t for t in range(X.shape[0])) for i in range(B)]
+                Bb = [sum(int(X[t, i, 10:20].argmax()) * 10 ** t for t in range(X.shape[0])) for i in range(B)]
+                Y = np.array([FAM[f][1](x, y) for f, x, y in zip(fk, Ab, Bb)])
+            else: X, Y = batch(rng, fk)
+            _, P = net.fwd(X); cf = P.max(1); ok = (P.argmax(1) == Y).astype(np.float32)
+            rpe = ok - cf; pn = (1 - ok) * cf
+            if c.get("fast"): sh = np.abs(rpe) > c["fast"]; rpe = rpe * sh; pn = pn * sh  # сигнал только при сильной неожиданности
+            mood = .995 * mood + .005 * float(rpe.mean())
             lr = c["lr"] * ((1 - .5 * i / DAY) if c["decay"] else 1) * (1.2 if c["mood"] and mood > 0 else 1)
             w = (1 + 2 * pn).astype(np.float32) if c["pain"] else np.ones(B, np.float32)
             if c["focal"]: w = w * ((1 - P[np.arange(B), Y]) ** c["focal"]).astype(np.float32) * 4
             net.step(X, Y, w, lr, ewc=c["ewc"])
             if c["sleep"]:
-                mem.append((X, Y))
+                mem.append((list(fk), X.shape[0]) if c.get("dreamfresh") else (X, Y))
                 prio.append({"good": .05 + 2 * np.maximum(rpe, 0).mean() + .5 * pn.mean(),
                              "bad": .05 + pn.mean() + np.abs(rpe).mean(), "uniform": 1.}[c["dream"]])
         if c["sleep"]:
@@ -94,11 +109,13 @@ def life(cfg, seed, days, out):
                 keep = sorted(np.argsort(-np.array(prio) * rng.random(len(prio)))[:MEMN // B]); mem = [mem[i] for i in keep]; prio = [prio[i] for i in keep]
             pr = np.array(prio, float); pr /= pr.sum()
             for i in range(0, DAY, B):
-                X, Y = mem[int(rng.choice(len(mem), p=pr))]; net.step(X, Y, np.ones(len(Y), np.float32), c["lr"] * (.5 if c["decay"] else 1), ewc=c["ewc"])
+                X, Y = mem[int(rng.choice(len(mem), p=pr))]
+                if c.get("dreamfresh"): X, Y = batch(rng, X, nd=Y)  # та же задача и длина, новые числа
+                net.step(X, Y, np.ones(len(Y), np.float32), c["lr"] * (.5 if c["decay"] else 1), ewc=c["ewc"])
         else:
             for i in range(0, DAY, B):
                 X, Y = batch(rng, [stage] * B); net.step(X, Y, np.ones(B, np.float32), c["lr"] * (.5 if c["decay"] else 1), ewc=c["ewc"])
-        if c["ewc"] and mem: net.consolidate(mem, rng)
+        if c["ewc"] and mem: net.consolidate([batch(rng, m[0], nd=m[1]) for m in mem] if c.get("dreamfresh") else mem, rng)
         elif c["ewc"]:
             fake = [batch(rng, [int(rng.integers(0, stage + 1)) for _ in range(B)]) for _ in range(40)]; net.consolidate(fake, rng)
         ev = evaluate(net, tests); seen = range(stage + 1)
