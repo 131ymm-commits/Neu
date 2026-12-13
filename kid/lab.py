@@ -38,6 +38,10 @@ CFG = {
     "g7_noemo": dict(cell="gru", H=90, train_len=7, curio=0, pain=0, mood=0),  # контроль: эмоции выключены совсем
     "g7_story": dict(cell="gru", H=90, train_len=7, story=4),        # «одна история — много уроков»: 4 задачи на одних числах
     "g7_fast": dict(cell="gru", H=90, train_len=7, fast=.5),         # «пост против обусловливания»: эмоции только при |RPE| > 0,5
+    # волна 6 — «минимальные куски, как шаги в Lean» (слова автора 13.12.2026): после каждой цифры — ответ задачи для прочитанного префикса
+    "g7_steps": dict(cell="gru", H=90, train_len=7, steps=.3),
+    "g7_steps01": dict(cell="gru", H=90, train_len=7, steps=.1),
+    "g7_steps_shuf": dict(cell="gru", H=90, train_len=7, steps=.3, steps_shuf=1),  # контроль: те же метки, перемешанные между примерами
     "g7_dreamfresh": dict(cell="gru", H=90, train_len=7, dreamfresh=1),  # «сон без ритуала»: та же задача, новые числа
 }
 DAY = int(os.environ.get("LAB_DAY", 10000)); B = 32; MEMN = 20000
@@ -92,6 +96,11 @@ def life(cfg, seed, days, out):
                 Bb = [sum(int(X[t, i, 10:20].argmax()) * 10 ** t for t in range(X.shape[0])) for i in range(B)]
                 Y = np.array([FAM[f][1](x, y) for f, x, y in zip(fk, Ab, Bb)])
             else: X, Y = batch(rng, fk)
+            if c.get("steps") and X.shape[0] > 1:  # правда шагов — тот же код задачи на префиксах a mod 10^(t+1), b mod 10^(t+1)
+                da = X[:, :, :10].argmax(2); db = X[:, :, 10:20].argmax(2); Tn = X.shape[0]
+                Yt = np.array([[FAM[fk[i]][1](int(sum(da[u, i] * 10 ** u for u in range(t + 1))), int(sum(db[u, i] * 10 ** u for u in range(t + 1)))) for i in range(B)] for t in range(Tn - 1)])
+                if c.get("steps_shuf"): Yt = Yt[:, rng.permutation(B)]
+                net.aux = (Yt, c["steps"])
             _, P = net.fwd(X); cf = P.max(1); ok = (P.argmax(1) == Y).astype(np.float32)
             rpe = ok - cf; pn = (1 - ok) * cf
             if c.get("fast"): sh = np.abs(rpe) > c["fast"]; rpe = rpe * sh; pn = pn * sh  # сигнал только при сильной неожиданности
@@ -99,7 +108,7 @@ def life(cfg, seed, days, out):
             lr = c["lr"] * ((1 - .5 * i / DAY) if c["decay"] else 1) * (1.2 if c["mood"] and mood > 0 else 1)
             w = (1 + 2 * pn).astype(np.float32) if c["pain"] else np.ones(B, np.float32)
             if c["focal"]: w = w * ((1 - P[np.arange(B), Y]) ** c["focal"]).astype(np.float32) * 4
-            net.step(X, Y, w, lr, ewc=c["ewc"])
+            net.step(X, Y, w, lr, ewc=c["ewc"]); net.aux = None
             if c["sleep"]:
                 mem.append((list(fk), X.shape[0]) if c.get("dreamfresh") else (X, Y))
                 prio.append({"good": .05 + 2 * np.maximum(rpe, 0).mean() + .5 * pn.mean(),

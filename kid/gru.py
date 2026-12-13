@@ -22,7 +22,13 @@ class GRU(kid2.RNN):
     def grads(s, X, Y, w):
         (cache, hT), P = s.fwd(X); p = s.p; n_ = len(Y); d = P.copy(); d[np.arange(n_), Y] -= 1; d *= (w / n_)[:, None]
         g = {k: np.zeros_like(v) for k, v in p.items()}; g["Wo"] = hT.T @ d; g["bo"] = d.sum(0); dh = d @ p["Wo"].T
-        for x, h, z, r, n in reversed(cache):
+        aux = getattr(s, "aux", None); T_ = len(cache)  # (Yt[T−1, n], λ): ответ после каждой цифры, кроме последней — как шаги доказательства в Lean
+        for t in range(T_ - 1, -1, -1):
+            x, h, z, r, n = cache[t]
+            if aux is not None and t < T_ - 1:
+                hh = cache[t + 1][1]; zz = hh @ p["Wo"] + p["bo"]; zz -= zz.max(1, keepdims=True); Q = np.exp(zz); Q /= Q.sum(1, keepdims=True)
+                Q[np.arange(n_), aux[0][t]] -= 1; Q *= (aux[1] * w / (n_ * (T_ - 1)))[:, None]
+                g["Wo"] += hh.T @ Q; g["bo"] += Q.sum(0); dh = dh + Q @ p["Wo"].T
             dn = dh * (1 - z); dz = dh * (h - n); dhp = dh * z
             dan = dn * (1 - n * n); g["Wn"] += x.T @ dan; g["Un"] += (r * h).T @ dan; g["bn"] += dan.sum(0)
             drh = dan @ p["Un"].T; dr = drh * h; dhp += drh * r
