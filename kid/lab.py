@@ -42,6 +42,8 @@ CFG = {
     "g7_steps": dict(cell="gru", H=90, train_len=7, steps=.3),
     "g7_steps01": dict(cell="gru", H=90, train_len=7, steps=.1),
     "g7_steps_shuf": dict(cell="gru", H=90, train_len=7, steps=.3, steps_shuf=1),  # контроль: те же метки, перемешанные между примерами
+    # поиск апгрейдов 13.12 (docs/upgrades/2026-12-13_b.md): приманка длинами 8–9 в 1 % шагов (Jelassi и др. 2023, сниппет); мера — 10 и 13 цифр
+    "g7_prime": dict(cell="gru", H=90, train_len=7, prime=.01),
     "g7_dreamfresh": dict(cell="gru", H=90, train_len=7, dreamfresh=1),  # «сон без ритуала»: та же задача, новые числа
 }
 DAY = int(os.environ.get("LAB_DAY", 10000)); B = 32; MEMN = 20000
@@ -51,6 +53,7 @@ def life(cfg, seed, days, out):
     c = {**FULL, **cfg}; kid2.H = c["H"]; kid2.TRAIN_D = 3
     tests = make_tests(); tests_c = make_tests(999)  # меры — tests; любопытство — своя выборка tests_c (первая линза)
     r10 = np.random.default_rng(4242); ood10 = [batch(r10, [f] * 150, nd=10) for f in range(F)]
+    r13 = np.random.default_rng(4343); ood13 = [batch(r13, [f] * 100, nd=13) for f in range(F)]
     kid2.TRAIN_D = c["train_len"]
     rng0 = np.random.default_rng(seed)
     if c["cell"] == "onion":
@@ -95,6 +98,7 @@ def life(cfg, seed, days, out):
                 Ab = [sum(int(X[t, i, :10].argmax()) * 10 ** t for t in range(X.shape[0])) for i in range(B)]
                 Bb = [sum(int(X[t, i, 10:20].argmax()) * 10 ** t for t in range(X.shape[0])) for i in range(B)]
                 Y = np.array([FAM[f][1](x, y) for f, x, y in zip(fk, Ab, Bb)])
+            elif c.get("prime") and rng.random() < c["prime"]: X, Y = batch(rng, fk, nd=int(rng.integers(8, 10)))  # приманка: редкие длины 8–9
             else: X, Y = batch(rng, fk)
             if c.get("steps") and X.shape[0] > 1:  # правда шагов — тот же код задачи на префиксах a mod 10^(t+1), b mod 10^(t+1)
                 da = X[:, :, :10].argmax(2); db = X[:, :, 10:20].argmax(2); Tn = X.shape[0]
@@ -139,6 +143,7 @@ def life(cfg, seed, days, out):
         elif stage == F - 1 and first_all is None: first_all = day
     ev = evaluate(net, tests)
     o10 = [float((net.fwd(X)[1].argmax(1) == Y).mean()) for X, Y in ood10]
+    o13 = [float((net.fwd(X)[1].argmax(1) == Y).mean()) for X, Y in ood13]
     def selfT(T):  # самообман после temperature scaling; T подогнан на tests_c (не на мерных)
         tot = []
         for ins, _ in tests:
@@ -156,7 +161,7 @@ def life(cfg, seed, days, out):
     summ = {"cfg": {**FULL, **cfg}, "seed": seed, "days": days, "day_all_open": first_all,
             "unlock_days": [r["unlocked_day"] for r in log if "unlocked_day" in r],
             "final": {"ign": float(np.mean([1 - e["acc"] for e in ev])), "self": float(np.mean([e["self"] for e in ev])),
-                      "ood": float(np.mean([e["ood"] for e in ev])), "ood10": float(np.mean(o10)), "ood10_per": o10,
+                      "ood": float(np.mean([e["ood"] for e in ev])), "ood10": float(np.mean(o10)), "ood10_per": o10, "ood13": float(np.mean(o13)), "ood13_per": o13,
                       "T": Tb, "self_T": max(0., selfT(Tb)), "per": [[round(e["acc"], 3), round(e["self"], 3), round(e["ood"], 3)] for e in ev]}}
     with open(os.path.join(out, f"log_s{seed}.jsonl"), "w") as fh:
         for r in log: fh.write(json.dumps(r) + "\n")
