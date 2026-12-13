@@ -1,0 +1,8 @@
+начало: 08:25:48
+GITHUB_SHA: 860eaeae65db8ecd31cd89214abbc7541f1266ea
+GITHUB_RUN_ID: 46836872446
+процессоров: 4
+Model name:                              AMD EPYC 7763 64-Core Processor
+python 3.13.18 numpy 2.5.3
+sha256 кода: efc469d2653a3e16
+конец: 10:15:17

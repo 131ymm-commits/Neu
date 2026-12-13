@@ -1,0 +1,9 @@
+начало: 03:31:49
+GITHUB_SHA: 1539e9daf59876c2e3abb00d6818f8d1dbf2f8bc
+GITHUB_RUN_ID: 46803152736
+процессоров: 4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+Mem:           15983        1330       12640          44        2376       14652
+/dev/root       145G   60G   86G  41% /
+Python 3.13.18
+конец: 03:32:21

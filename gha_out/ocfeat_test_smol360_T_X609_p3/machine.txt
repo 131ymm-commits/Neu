@@ -1,0 +1,10 @@
+начало: 07:26:09
+GITHUB_SHA: ba8b91fb390716751742f80ab02b9413069508df
+GITHUB_RUN_ID: 46817023827
+процессоров: 4
+Model name:                              Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+Mem:           15982         977       11470          45        3924       15004
+sha256 кода: 4bde4c91e43ac880 2492b916f6d0a648 
+torch потоков: 4 (закреплено 4; os.cpu_count() = 4)
+torch потоков после прогона: 4
+конец: 07:31:12

@@ -1,0 +1,4 @@
+[    0.1 с] фаза testF | сред 1 | задач 1100
+[   23.6 с] TinyLlama/TinyLlama-1.1B-Chat-v1.0 fe8a4ea1ffedaf415f4da2f062534de366a451e6 загружена за 21.2 с; ревизия fe8a4ea1ffedaf415f4da2f062534de366a451e6
+[  960.8 с] T_X559_p3 | задач 1100 | время 937.2 с, 0.852 с на задачу
+[  961.4 с] записано /home/runner/work/Neu/Neu/gha_out/ocfeat_test_tinyllama_T_X559_p3/answers_TinyLlama-1.1B-Chat-v1.0.json

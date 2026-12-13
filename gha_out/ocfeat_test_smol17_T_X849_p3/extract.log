@@ -1,0 +1,4 @@
+[    0.1 с] фаза testF | сред 1 | задач 1100
+[   29.0 с] HuggingFaceTB/SmolLM2-1.7B-Instruct 31b70e2e869a7173562077fd711b654946d38674 загружена за 26.6 с; ревизия 31b70e2e869a7173562077fd711b654946d38674
+[ 1783.7 с] T_X849_p3 | задач 1100 | время 1754.7 с, 1.595 с на задачу
+[ 1784.4 с] записано /home/runner/work/Neu/Neu/gha_out/ocfeat_test_smol17_T_X849_p3/answers_SmolLM2-1.7B-Instruct.json

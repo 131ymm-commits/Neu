@@ -1,0 +1,4 @@
+ocfeat_rep_olmo1_T_X499_p3 | {'T_X499_p3': {'answer': 1.0, 'correct': 1.0, 'logp': 0.01, 'n_tok': 1.0, 'text_none': None}} | |Δ logp| ≤ {'T_X499_p3': 2.0891427993774414e-05}
+ocfeat_rep_qwen05_T_X719_p3 | {'T_X719_p3': {'answer': 1.0, 'correct': 1.0, 'logp': 0.0018181818181818182, 'n_tok': 1.0, 'text_none': None}} | |Δ logp| ≤ {'T_X719_p3': 8.624885231256485e-05}
+ocfeat_rep_qwen05_T_X799_p3 | {'T_X799_p3': {'answer': 1.0, 'correct': 1.0, 'logp': 1.0, 'n_tok': 1.0, 'text_none': None}} | |Δ logp| ≤ {'T_X799_p3': 0.0}
+повторы: совпали (3 из 3; ответы — 100 %, |Δ logp| ≤ 0.001)

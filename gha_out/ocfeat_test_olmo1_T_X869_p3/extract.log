@@ -1,0 +1,4 @@
+[    0.1 с] фаза testF | сред 1 | задач 1100
+[   26.8 с] allenai/OLMo-2-0425-1B-Instruct 48d788eca847d4d7548f375ad03d3c9312f6139e загружена за 24.5 с; ревизия 48d788eca847d4d7548f375ad03d3c9312f6139e
+[  676.6 с] T_X869_p3 | задач 1100 | время 649.8 с, 0.591 с на задачу
+[  677.3 с] записано /home/runner/work/Neu/Neu/gha_out/ocfeat_test_olmo1_T_X869_p3/answers_OLMo-2-0425-1B-Instruct.json

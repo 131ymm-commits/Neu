@@ -1,0 +1,8 @@
+начало: 05:22:25
+GITHUB_SHA: 67745e9839855785e17bf897af84abed5a27a225
+GITHUB_RUN_ID: 46582393940
+процессоров: 4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+Mem:           15983        1258       12308          43        2787       14724
+sha256 пилота: 9edf45c8b07afd12
+конец: 05:27:19

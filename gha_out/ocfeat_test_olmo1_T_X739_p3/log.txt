@@ -1,0 +1,18 @@
+копия задания = шаблон: код 0, 0 с
+сверка хешей: совпало (620 файлов)
+сверка хешей: код 0, 1 с
+версии: python 3.13.18 torch 2.11.0+cpu transformers 5.20.2 numpy 2.5.3
+начало: 07:21:38
+GITHUB_SHA: 0c2fee04ada8bac836f7017d39f4caa6df18f40c
+GITHUB_RUN_ID: 46816971035
+процессоров: 4
+Model name:                              AMD EPYC 7763 64-Core Processor
+Mem:           15983        1027       11431          45        3914       14955
+sha256 кода: 4bde4c91e43ac880 2492b916f6d0a648 
+[    0.1 с] фаза testF | сред 1 | задач 1100
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   17.1 с] allenai/OLMo-2-0425-1B-Instruct 48d788eca847d4d7548f375ad03d3c9312f6139e загружена за 13.9 с; ревизия 48d788eca847d4d7548f375ad03d3c9312f6139e
+[  873.4 с] T_X739_p3 | задач 1100 | время 856.3 с, 0.778 с на задачу
+[  874.2 с] записано /home/runner/work/Neu/Neu/gha_out/ocfeat_test_olmo1_T_X739_p3/answers_OLMo-2-0425-1B-Instruct.json
+извлечение: код 0, 875 с
+конец: 07:36:13

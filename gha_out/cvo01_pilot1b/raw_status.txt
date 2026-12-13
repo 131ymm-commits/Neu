@@ -1,0 +1,2 @@
+gha_out/cvo01_pilot1b/answers_pilot1b.json: {"commit": "726a955eccc4e5b5022e8bb3008a5629a757c0e9", "error": null, "model": "claude-haiku-5-5", "seconds": 1148.1, "versions": {"numpy": "2.5.3", "python": "3.13.18"}}
+файлов: 1; с полем error: 0; без вывода: 0; другого вида: 0; с меткой сбоя задания: 0

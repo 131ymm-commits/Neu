@@ -2,7 +2,11 @@
 # и ключ API Anthropic из секретов репозитория. Запуск: положить или изменить gha_par/<имя>.sh и запушить. Каждое изменённое
 # задание идёт на своём раннере, параллельно с другими (на бесплатном тарифе — до 20 заданий одновременно). Одно имя задания —
 # один прогон в полёте (очередь по имени). Задание получает папку gha_out/<имя>/ первым аргументом и пишет туда результаты;
-# workflow коммитит их обратно в ту же ветку. Секрет ANTHROPIC_API_KEY передаётся заданию переменной окружения (печатать его нельзя).
+# workflow коммитит их обратно в ту же ветку. Секрет ANTHROPIC_API_KEY передаётся переменной окружения только заданию со строкой
+# «# needs: anthropic» в скрипте (слово автора, 10.12.2026: «да»); печатать его нельзя. До 10.12.2026 ключ получало каждое задание:
+# хеш этого файла в регистрациях OCDIV-01…04, DISTILL-02…05, CVO-01 — прежней редакции, повтор их заданий покажет расхождение.
+# Токен GitHub для записи результатов получает только шаг коммита (слово автора, 10.12.2026: «делай»): checkout не сохраняет его
+# в настройках git, и в шаге «Прогон» его там нет. От кода с sudo на том же раннере это не защищает (ERRORS № 379).
 # neu-run.yml не менялся: его хеш входит в регистрацию OCPOST-01 (docs/COMPUTE.md).
 # Другие ИИ (слово автора, 16.11.2026: «Ты думаешь. Внешние ресурсы считают. … Попробуй их так то интегрировать в проект»):
 # разрешение models: read снято — GitHub Models закрыт 30.07.2026 (ERRORS № 174). Ответы моделей — только текст, ничего из них не исполняется.
@@ -49,21 +53,41 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          # токен не остаётся в настройках git: шаг «Прогон» его не видит, шаг коммита получает его сам (ERRORS № 378, № 379)
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - name: Ключ API — только заданию с пометкой
+        id: key
+        # Слово автора, 10.12.2026: «да» (journal/DECISIONS.md, 10.12.2026). Ключ Anthropic получает только задание, в скрипте
+        # которого есть строка «# needs: anthropic» — вся строка целиком. Остальным секрет в окружение не попадает: их вывод
+        # коммитится в открытый репозиторий, а ключ им не нужен (ERRORS № 372, № 378). Нет файла или пометки — ключа нет.
+        env:
+          JOB: ${{ matrix.job }}
+        run: |
+          if grep -qxF '# needs: anthropic' "gha_par/$JOB.sh"; then
+            echo "needs=true" >> "$GITHUB_OUTPUT"; echo "ключ API: передаётся (в скрипте есть пометка)"
+          else
+            echo "needs=false" >> "$GITHUB_OUTPUT"; echo "ключ API: не передаётся (в скрипте нет строки «# needs: anthropic»)"
+          fi
       - name: Прогон
         id: run
         # свой лимит шага (ERRORS № 171): при выходе за него шаг падает, а коммит ниже всё равно сохраняет частичный вывод
         timeout-minutes: 340
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ steps.key.outputs.needs == 'true' && secrets.ANTHROPIC_API_KEY || '' }}
         run: |
+          # без пометки переменная пуста — убрать её совсем, чтобы задание не видело и пустого ключа
+          [ -n "${ANTHROPIC_API_KEY:-}" ] || unset ANTHROPIC_API_KEY
           n="${{ matrix.job }}"
           mkdir -p "gha_out/$n"
           ( set -o pipefail; bash "gha_par/$n.sh" "gha_out/$n" 2>&1 | tee "gha_out/$n/log.txt" ) || echo "задание $n завершилось с ошибкой" >> "gha_out/$n/log.txt"
       - name: Коммит результатов
         if: always()
+        env:
+          # токен — только этому шагу (слово автора, 10.12.2026: «делай»); в настройки git он не пишется, идёт в pull и push через -c
+          PUSH_TOKEN: ${{ github.token }}
         run: |
           n="${{ matrix.job }}"
           mkdir -p "gha_out/$n"
@@ -76,5 +100,7 @@ jobs:
           # 29.11.2026, слово автора «согласен с твоими предложениями»: --autostash — задание, изменившее отслеживаемый файл, не блокирует pull;
           # если за 6 попыток пуш не прошёл, шаг падает (раньше цикл кончался «успехом» и вывод терялся молча — ERRORS № 241 ветки cool-noether)
           ok=0
-          for i in 1 2 3 4 5 6; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && { ok=1; break; }; sleep $((RANDOM % 20 + 5)); done
+          b64=$(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0); echo "::add-mask::$b64"
+          auth="http.https://github.com/.extraheader=AUTHORIZATION: basic $b64"
+          for i in 1 2 3 4 5 6; do git -c "$auth" pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git -c "$auth" push origin "HEAD:${GITHUB_REF_NAME}" && { ok=1; break; }; sleep $((RANDOM % 20 + 5)); done
           if [ "$ok" != 1 ]; then echo "результаты не попали в ветку после 6 попыток"; exit 1; fi

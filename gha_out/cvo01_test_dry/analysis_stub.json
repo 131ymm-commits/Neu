@@ -1,0 +1,75 @@
+{
+ "meta": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "max_tokens": 32000,
+  "k": 6,
+  "rounds": 1,
+  "arms": [
+   "S1",
+   "SK",
+   "C",
+   "A"
+  ],
+  "spent_usd": 1.0731439,
+  "calls": 2222,
+  "commit": "44149f353dbd0aafd03cf9422a51c38b621417d5, 44149f353dbd0aafd03cf9422a51c38b621417d5, 44149f353dbd0aafd03cf9422a51c38b621417d5, 44149f353dbd0aafd03cf9422a51c38b621417d5",
+  "error": null,
+  "versions": {
+   "python": "3.13.18",
+   "numpy": "2.5.3",
+   "anthropic": "2.18.0"
+  },
+  "seconds": 1.1,
+  "n0_items": 12
+ },
+ "reg": {
+  "template": "T5",
+  "n0": 12,
+  "seeds": [
+   100000,
+   100100
+  ],
+  "K": 6,
+  "best_head": "Левое (формалист)",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "max_tokens": 32000,
+  "rounds": 1,
+  "arms": [
+   "S1",
+   "SK",
+   "C",
+   "A"
+  ],
+  "parts": 4,
+  "workers": 2,
+  "est_item_usd": 0.047511,
+  "budget_left": 5.9995,
+  "sign_lock": {
+   "P2": false,
+   "P3": false
+  }
+ },
+ "level": 0.0025,
+ "z": 2.8070337683438114,
+ "level_descr": 0.005,
+ "z_descr": 2.5758293035489,
+ "n_boot": 10000,
+ "sesoi": {
+  "solved": 0.1,
+  "self_deception": 0.05,
+  "brier_vote": 0.02
+ },
+ "checks": {
+  "stop": [
+   "ответы заглушки"
+  ],
+  "n_planned": 101,
+  "n_done": 101,
+  "missing": []
+ },
+ "stop": [
+  "ответы заглушки"
+ ]
+}

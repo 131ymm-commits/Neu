@@ -1,0 +1,4 @@
+[    0.1 с] фаза testF | сред 1 | задач 1100
+[   28.0 с] tiiuae/Falcon3-1B-Instruct 28ba2251970a01dd1edc7ba7dad2eb71216ccfdf загружена за 25.9 с; ревизия 28ba2251970a01dd1edc7ba7dad2eb71216ccfdf
+[ 1061.9 с] T_X539_p3 | задач 1100 | время 1033.9 с, 0.94 с на задачу
+[ 1062.6 с] записано /home/runner/work/Neu/Neu/gha_out/ocfeat_test_falcon1_T_X539_p3/answers_Falcon3-1B-Instruct.json

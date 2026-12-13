@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/runner/work/Neu/Neu/experiments/2026-11-30_OCSHUF-01/ocshuf.py", line 335, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/home/runner/work/Neu/Neu/experiments/2026-11-30_OCSHUF-01/ocshuf.py", line 320, in main
+    assert not missing, f'СТОП: нет голов {missing}'
+           ^^^^^^^^^^^
+AssertionError: СТОП: нет голов ['pythia-6.9b-deduped']

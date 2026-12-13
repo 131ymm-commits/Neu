@@ -1,0 +1,546 @@
+{
+ "gen": {
+  "n": 50,
+  "seconds": 1.16,
+  "max_item_seconds": 0.118,
+  "per_item": [
+   {
+    "id": "T2-800000",
+    "seconds": 0.007,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T2-800001",
+    "seconds": 0.002,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 2,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T2-800002",
+    "seconds": 0.002,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T2-800003",
+    "seconds": 0.002,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 2,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T2-800004",
+    "seconds": 0.002,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 2,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T2-800005",
+    "seconds": 0.002,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T2-800006",
+    "seconds": 0.002,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T2-800007",
+    "seconds": 0.002,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T2-800008",
+    "seconds": 0.002,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T2-800009",
+    "seconds": 0.002,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T3-800000",
+    "seconds": 0.027,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 23,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T3-800001",
+    "seconds": 0.042,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 25,
+    "n_struct_ok": 2,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T3-800002",
+    "seconds": 0.06,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 27,
+    "n_struct_ok": 2,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T3-800003",
+    "seconds": 0.052,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 26,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T3-800004",
+    "seconds": 0.028,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 23,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T3-800005",
+    "seconds": 0.032,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 24,
+    "n_struct_ok": 2,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T3-800006",
+    "seconds": 0.013,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 21,
+    "n_struct_ok": 2,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T3-800007",
+    "seconds": 0.025,
+    "attempts": 2,
+    "rejects": {
+     "ветви совпадают": 1
+    },
+    "n_examples": 23,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T3-800008",
+    "seconds": 0.037,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 24,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T3-800009",
+    "seconds": 0.029,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 23,
+    "n_struct_ok": 2,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T4-800000",
+    "seconds": 0.008,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T4-800001",
+    "seconds": 0.007,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T4-800002",
+    "seconds": 0.007,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T4-800003",
+    "seconds": 0.007,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T4-800004",
+    "seconds": 0.014,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 21,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T4-800005",
+    "seconds": 0.006,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T4-800006",
+    "seconds": 0.007,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T4-800007",
+    "seconds": 0.007,
+    "attempts": 2,
+    "rejects": {
+     "мало разных значений в окне": 1
+    },
+    "n_examples": 20,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T4-800008",
+    "seconds": 0.007,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T4-800009",
+    "seconds": 0.007,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T5-800000",
+    "seconds": 0.08,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 24,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T5-800001",
+    "seconds": 0.054,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 22,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T5-800002",
+    "seconds": 0.118,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 25,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T5-800003",
+    "seconds": 0.055,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 23,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T5-800004",
+    "seconds": 0.083,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 23,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T5-800005",
+    "seconds": 0.056,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 23,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T5-800006",
+    "seconds": 0.056,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 22,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T5-800007",
+    "seconds": 0.049,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 22,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T5-800008",
+    "seconds": 0.034,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 21,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T5-800009",
+    "seconds": 0.07,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 23,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T6-800000",
+    "seconds": 0.008,
+    "attempts": 2,
+    "rejects": {
+     "композиция равна одному примитиву": 1
+    },
+    "n_examples": 20,
+    "n_struct_ok": 2,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T6-800001",
+    "seconds": 0.004,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T6-800002",
+    "seconds": 0.005,
+    "attempts": 2,
+    "rejects": {
+     "композиция равна одному примитиву": 1
+    },
+    "n_examples": 20,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T6-800003",
+    "seconds": 0.004,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 2,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T6-800004",
+    "seconds": 0.006,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T6-800005",
+    "seconds": 0.006,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 2,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T6-800006",
+    "seconds": 0.004,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 2,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T6-800007",
+    "seconds": 0.008,
+    "attempts": 2,
+    "rejects": {
+     "неоднозначна": 1
+    },
+    "n_examples": 20,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T6-800008",
+    "seconds": 0.004,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 20,
+    "n_struct_ok": 1,
+    "n_queries": 8,
+    "n_far": 5
+   },
+   {
+    "id": "T6-800009",
+    "seconds": 0.01,
+    "attempts": 1,
+    "rejects": {},
+    "n_examples": 22,
+    "n_struct_ok": 2,
+    "n_queries": 8,
+    "n_far": 5
+   }
+  ]
+ },
+ "run": {
+  "first": {
+   "items": 21,
+   "spent_usd": 0.30023150000000043,
+   "calls": 613,
+   "error": "предел трат внутри задачи T3-800009: потрачено 0.3002 $ из 0.3000 $"
+  },
+  "final": {
+   "items": 50,
+   "spent_usd": 0.696649600000004,
+   "calls": 1425,
+   "error": null,
+   "stub_cost_per_item_mean": 0.013685954,
+   "seconds": 0.5
+  }
+ },
+ "checks": {
+  "генерация: у каждой задачи 8 точек запроса, из них 5 далёких": true,
+  "первый запуск остановлен пределом, сделанное сохранено": true,
+  "превышение предела в первом запуске — не больше 16 вызовов в полёте": true,
+  "продолжение: все задачи ровно по разу": true,
+  "продолжение: ошибки нет, траты не больше предела": true,
+  "счётчик вызовов сходится с записями ответов": true,
+  "счёт заглушки идёт до конца: ветви и парные сравнения": true,
+  "raw_status читает вывод прогона, код 0": true
+ },
+ "failed": []
+}
