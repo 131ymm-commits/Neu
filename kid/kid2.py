@@ -27,7 +27,7 @@ FAM = [("чётность a", lambda a, b: a % 2), ("a > b", lambda a, b: int(a 
        ("последняя ненулевая цифра a", lambda a, b: int(str(a).rstrip("0")[-1]) if a else 0),
        ("a ≡ b (mod 9)", lambda a, b: int(a % 9 == b % 9)), ("число переносов в a+b, до 9", lambda a, b: carries(a, b))]
 CELL = os.environ.get("KID_CELL", "rnn")  # gru — лучший апгрейд KIDLAB-01 волны 2
-F = len(FAM); IN = 20 + F; H = 90 if CELL == "gru" else 128; C = 10; TRAIN_D = 3; OOD_D = 5
+F = len(FAM); IN = 20 + F; H = 90 if CELL == "gru" else 128; C = 10; TRAIN_D = int(os.environ.get("KID_LEN", 3)); OOD_D = 10 if TRAIN_D >= 5 else 5  # KID_LEN=7 — лучшее KIDLAB-01 вместе с GRU
 TEACH = [.4, .6, .8]
 DAY = int(os.environ.get("KID_DAY", 20000)); NIGHT = DAY; B = 32; MASTER = .9; MAXSTAGE = 15; MEMN = 20000
 
