@@ -228,6 +228,24 @@ def life(cfg, seed, days, out):
             mr = np.random.default_rng(4545)
             extra["mm_len"] = {str(f): {str(d): float((net.fwd(X)[1].argmax(1) == Y).mean()) for d in (1, 2, 3, 4, 5, 6, 7, 10, 13) for X, Y in [batch(mr, [f] * 200, nd=d)]}
                                for f in range(F - 5, F)}
+            # структурированные входы (литература MATMUL-2: 1611.00736 — обобщение ломается на 000…002 × 000…002): повторы, одна ненулевая цифра,
+            # короткие числа с ведущими нулями; X строится, как в batch (цифра t от младшей, порядок чтения — в net.fwd); своё зерно 4546 только у short
+            def enc(a, b, f, T):
+                a = np.asarray(a, np.int64); b = np.asarray(b, np.int64); n = len(a); X = np.zeros((T, n, kid2.IN), np.float32)
+                for t in range(T):
+                    X[t, np.arange(n), (a // 10 ** t) % 10] = 1; X[t, np.arange(n), 10 + (b // 10 ** t) % 10] = 1
+                X[:, np.arange(n), 20 + f] = 1
+                return X, np.array([FAM[f][1](int(x), int(y)) for x, y in zip(a, b)])
+            sr = np.random.default_rng(4546); ms = {}
+            for L in (7, 10, 13):
+                rep = [(d * (10 ** L - 1) // 9, e * (10 ** L - 1) // 9) for d in range(10) for e in range(10)]
+                one = [(d * 10 ** k, e * 10 ** k) for k in (0, 1, 2, 3, L - 1) for d in range(1, 10) for e in range(1, 10)]
+                short = list(zip(sr.integers(0, 10 ** 4, 200).tolist(), sr.integers(0, 10 ** 4, 200).tolist()))
+                for kind, pr in (("rep", rep), ("one", one), ("short", short)):
+                    for f in range(F - 5, F):
+                        X, Y = enc([x for x, _ in pr], [y for _, y in pr], f, L)
+                        ms.setdefault(str(f), {})[f"{kind}{L}"] = float((net.fwd(X)[1].argmax(1) == Y).mean())
+            extra["mm_struct"] = ms
         return {"ign": float(np.mean([1 - e["acc"] for e in ev])), "self": float(np.mean([e["self"] for e in ev])),
                       "ood": float(np.mean([e["ood"] for e in ev])), "ood10": float(np.mean(o10)), "ood10_per": o10, "ood13": float(np.mean(o13)), "ood13_per": o13,
                       "T": Tb, "self_T": max(0., selfT(Tb)), "per": [[round(e["acc"], 3), round(e["self"], 3), round(e["ood"], 3)] for e in ev], **extra}

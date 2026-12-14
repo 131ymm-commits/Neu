@@ -75,6 +75,13 @@ def main():
         m = np.array([[s["final"]["mm_len"][str(k)][L] for L in lens] for s in runs]); ml[n] = m.tolist()
         print(f"  {n}: " + "  ".join(f"{L}:{v:.2f}" for L, v in zip(lens, m.mean(0))) + f"   (мин. по сидам на 13: {m[:, -1].min():.2f})")
     res["mm_len"] = ml
+    if all("mm_struct" in s["final"] for s in runs):  # структурированные входы (с 14.12, после пилота): rep — повторы, one — одна ненулевая цифра, short — 4 цифры с ведущими нулями
+        print("\n3а. Структурированные входы (среднее по сидам; rep — все цифры одинаковы, one — одна ненулевая цифра, short — числа < 10⁴ с ведущими нулями):")
+        kinds = [f"{k}{L}" for L in (7, 10, 13) for k in ("rep", "one", "short")]; mst = {}
+        for n, k in zip(NAMES, NEW):
+            m = np.array([[s["final"]["mm_struct"][str(k)][q] for q in kinds] for s in runs]); mst[n] = m.tolist()
+            print(f"  {n}: " + "  ".join(f"{q}:{v:.2f}" for q, v in zip(kinds, m.mean(0))))
+        res["mm_struct"] = mst
     # 4. динамика
     print("\n4. Динамика новых задач (точность обычного теста; среднее по сидам; день: dot c00 c01 c10 c11):")
     days = sorted({r["day"] for s in runs for r in s["log"] if "per" in r}); dyn = {}
