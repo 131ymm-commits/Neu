@@ -12,6 +12,7 @@ description: Как учить Ной-малыша (kid/, apps/phone/) — на�
 2. Каждое изменение — ветвь KIDLAB (`kid/lab.py`, CFG) + контроль на неспецифичность + 10 пилотных сидов на GHA (`gha_par/labN_*.sh`). Ожидание записать до прогона.
 3. Сводка — заданием на GHA (`kid/lab_summary.py`); база — общая ветвь той же волны (симлинк `labN_full`).
 4. Лучшее → рост (`kid/kid2.py`, `KID_CELL`, `KID_LEN`, `gha_par/kid4_*`) → экспорт (`kid/export_phone2.py`) → телефон (`apps/phone/index.html`). Перед телефоном сверить JS с Python: ответы, градиент и правду задач на всех мерных длинах — `python3 kid/test_phone_js.py` (№ 404).
+   - 14.12: линия kid5 — msb + dreamfresh (+ тень весов для считывания), рост `gha_par/kid5_msb_df_grow.sh` (170 мин на прогон, продолжать). Телефон читает порядок и сон из мозга (`order`, `dreamfresh`); переключение линии — SRC на `gha_out/kid5_export/brain.json`, KEY на новый (новая жизнь; старое состояние остаётся под `noy-kid-gru7`), ORD0 `msb`, DF0 1 — и `python3 kid/test_phone_js.py` до ссылки автору.
 
 ## Находки (разведка, 10 сидов, без вердикта)
 | дата | находка | источник |
