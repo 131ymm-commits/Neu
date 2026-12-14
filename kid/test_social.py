@@ -8,7 +8,9 @@
 6. Взаимная информация — на известных значениях. 7. cutq10: голова речи не учится; у ветвей пары есть MI и словарь речи.
 8. Правка проверки (после запуска первой волны) не меняет обучения: cut10_mi и talk10 — бит в бит как в коде первой волны.
 9. Правда задач — вторым способом (до повтора SOCIAL-01): ответы kid2.batch для 8 задач пересчитаны независимо из массивов цифр (от старшей):
-   сравнение по модулю 9 — суммой цифр, переносы — сложением столбиком, Σ aₜ·bₜ и 2×2 — по разрядам массивов; учебные пачки и мерные наборы."""
+   сравнение по модулю 9 — суммой цифр, переносы — сложением столбиком, Σ aₜ·bₜ и 2×2 — по разрядам массивов; учебные пачки и мерные наборы.
+   Положительные контроли (по проверке SOCIAL-01 по трём линзам): 8 мутантов правды — каждый должен дать расхождения.
+8 дополнена (там же): shuffle10 и solo, а не только cut10 и talk10."""
 import os, sys
 import numpy as np
 os.environ.update(KID_CELL="gru", KID_LEN="7", KID_TASKS="matmul")
@@ -97,27 +99,32 @@ if src:
         w1 = importlib.util.module_from_spec(sp_); sp_.loader.exec_module(w1)
         a1 = w1.run("cut10", 3, 40, tmp, every=20); a2 = so.run("cut10_mi", 3, 40, tmp, every=20)
         a3 = w1.run("talk10", 3, 40, tmp, every=20); a4 = so.run("talk10", 3, 40, tmp, every=20)
-    same = all(a1["curve"][i][k] == a2["curve"][i][k] for i in range(2) for k in a1["curve"][i] if k != "sec") and \
-           all(a3["curve"][i][k] == a4["curve"][i][k] for i in range(2) for k in a3["curve"][i] if k != "sec")
-    check(same, "cut10_mi и talk10 нового кода совпадают с кодом первой волны (40 шагов, все поля первой волны)")
+        pairs = [(a1, a2), (a3, a4)] + [(w1.run(arm, 3, 40, tmp, every=20), so.run(arm, 3, 40, tmp, every=20)) for arm in ("cut10", "shuffle10", "solo")]
+    same = all(x["curve"][i][k] == y_["curve"][i][k] for x, y_ in pairs for i in range(2) for k in x["curve"][i] if k != "sec")
+    check(same, "cut10_mi, talk10, cut10, shuffle10 и solo нового кода совпадают с кодом первой волны (40 шагов, все поля первой волны)")
 else: print("пропуск 8: нет git-истории (коммит a6984341)")
 # 9. правда вторым способом
-def truth2(name, da, db):
-    """da, db — цифры одного примера от старшей (одной длины, с ведущими нулями)."""
+MUTS = ["цифры от младшей", "перенос без входящего", "клетка [0][1] вместо [0][0]", "первые 4 цифры вместо последних",
+        "Σ со сдвигом разрядов", "b − a вместо a − b", "суммы цифр mod 10 вместо mod 9", "a ≥ b вместо a > b"]
+def truth2(name, da, db, mut=None):
+    """da, db — цифры одного примера от старшей (одной длины, с ведущими нулями). mut — одна механическая ошибка (положительный контроль проверки)."""
+    if mut == "цифры от младшей": da, db = list(da)[::-1], list(db)[::-1]
     A = int("".join(map(str, da))); B = int("".join(map(str, db))); la, lb = list(da)[::-1], list(db)[::-1]  # la — от младшей
     if name == "(a+b) mod 10": return (la[0] + lb[0]) % 10
     if name == "(a·b) mod 10": return (la[0] * lb[0]) % 10
-    if name == "(a−b) mod 10": return (A - B) % 10
-    if name == "a > b": return int(A > B)
-    if name == "a ≡ b (mod 9)": return int(sum(da) % 9 == sum(db) % 9)
+    if name == "(a−b) mod 10": return (B - A) % 10 if mut == "b − a вместо a − b" else (A - B) % 10
+    if name == "a > b": return int(A >= B) if mut == "a ≥ b вместо a > b" else int(A > B)
+    if name == "a ≡ b (mod 9)": return int(sum(da) % 10 == sum(db) % 10) if mut == "суммы цифр mod 10 вместо mod 9" else int(sum(da) % 9 == sum(db) % 9)
     if name.startswith("число переносов"):
         c = n = 0
-        for x, y in zip(la, lb): c = int(x + y + c >= 10); n += c
+        for x, y in zip(la, lb): c = int(x + y >= 10) if mut == "перенос без входящего" else int(x + y + c >= 10); n += c
         return min(n, 9)
-    if name.startswith("строка на столбец"): return sum(x * y for x, y in zip(da, db)) % 10
+    if name.startswith("строка на столбец"):
+        return sum(x * y for x, y in zip(list(da)[1:], db)) % 10 if mut == "Σ со сдвигом разрядов" else sum(x * y for x, y in zip(da, db)) % 10
     if name.startswith("2×2"):
         pa, pb = ([0] * 4 + list(da))[-4:], ([0] * 4 + list(db))[-4:]  # последние 4 цифры: [[тысячи, сотни], [десятки, единицы]]
-        return (pa[0] * pb[0] + pa[1] * pb[2]) % 10
+        if mut == "первые 4 цифры вместо последних": pa, pb = (list(da) + [0] * 4)[:4], (list(db) + [0] * 4)[:4]
+        return (pa[0] * pb[1] + pa[1] * pb[3]) % 10 if mut == "клетка [0][1] вместо [0][0]" else (pa[0] * pb[0] + pa[1] * pb[2]) % 10
     raise ValueError(name)
 r = np.random.default_rng(31); bad = tot = 0; seen = set()
 sets = [so.data(r, 400) for _ in range(5)] + [x for ins, oo in so.tests() for x in ins + [oo]]
@@ -125,8 +132,10 @@ for a, b, ti, y in sets:
     for j in range(len(y)):
         nm = so.NAMES[ti[j]]; seen.add(nm); tot += 1; bad += truth2(nm, a[:, j], b[:, j]) != y[j]
 check(bad == 0 and len(seen) == so.NT, f"правда 8 задач вторым способом: расхождений {bad} из {tot} (учебные пачки и мерные наборы)")
-a, b, ti, y = sets[0]; ctl = {}
-for nm_bad, f in (("ответ + 1", lambda j: (y[j] + 1) % 10), ("ответ другой задачи", lambda j: truth2(so.NAMES[(ti[j] + 1) % so.NT], a[:, j], b[:, j]))):
-    ctl[nm_bad] = float(np.mean([truth2(so.NAMES[ti[j]], a[:, j], b[:, j]) != f(j) for j in range(len(y))]))
-check(ctl["ответ + 1"] == 1 and ctl["ответ другой задачи"] > .4, "положительные контроли правды: ответ + 1 — расходится всегда; ответ соседней задачи — " + f"в доле {ctl['ответ другой задачи']:.2f}")
+# положительные контроли: каждая механическая ошибка правды даёт расхождения с kid2 (проверка 9 их видит); «ответ + 1» убран — он расходится по арифметике
+caught = {mu: sum(int(truth2(so.NAMES[ti[j]], a[:, j], b[:, j], mu) != y[j]) for a, b, ti, y in sets for j in range(len(y))) for mu in MUTS}
+check(all(v > 0 for v in caught.values()), "мутанты правды пойманы (расхождений из " + f"{tot}): " + "; ".join(f"{k} — {v}" for k, v in caught.items()))
+a, b, ti, y = sets[0]
+other = float(np.mean([truth2(so.NAMES[ti[j]], a[:, j], b[:, j]) != truth2(so.NAMES[(ti[j] + 1) % so.NT], a[:, j], b[:, j]) for j in range(len(y))]))
+check(other > .4, f"ответ соседней задачи расходится с правдой в доле {other:.2f}")
 print("ИТОГ:", "все проверки прошли" if ok else "ЕСТЬ ПРОВАЛЫ"); sys.exit(0 if ok else 1)
