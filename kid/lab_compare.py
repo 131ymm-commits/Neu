@@ -22,6 +22,7 @@ def load(d):
         r = {"ign": f["ign"], "self": f["self"], "self_T": f["self_T"], "ood10": f["ood10"], "forget": last["forget"],
              "open": s["day_all_open"] if s["day_all_open"] is not None else s["days"] + 1}
         if "ood13" in f: r["ood13"] = f["ood13"]
+        assert len(f["ood10_per"]) == len(FAM), f"{d}: задач {len(f['ood10_per'])}, ожидалось {len(FAM)}"  # волны 1–3 шли с 16 задачами
         for k in KEY:
             r[f"ood10:{k}"] = f["ood10_per"][k]; r[f"ign:{k}"] = 1 - f["per"][k][0]
         out[seed] = r
