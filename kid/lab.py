@@ -224,6 +224,10 @@ def life(cfg, seed, days, out):
                 Xr = X.copy(); Xr[:, np.arange(n), HB + Y] = 1; pr_ = net.fwd(Xr)[1].argmax(1)
                 aw.append(float((pw == Y).mean())); ar.append(float((pr_ == Y).mean())); ch.append(float((pw == hw).mean()))
             extra = {"acc10_wrong": float(np.mean(aw)), "acc10_right": float(np.mean(ar)), "cheat10": float(np.mean(ch)), "acc10_wrong_per": aw, "cheat10_per": ch}
+        if kid2.TASKS == "matmul":  # MATMUL-2: новые задачи по длинам — числа ровно этой длины, свой поток (короткие длины у клеток 2×2 вырождены)
+            mr = np.random.default_rng(4545)
+            extra["mm_len"] = {str(f): {str(d): float((net.fwd(X)[1].argmax(1) == Y).mean()) for d in (1, 2, 3, 4, 5, 6, 7, 10, 13) for X, Y in [batch(mr, [f] * 200, nd=d)]}
+                               for f in range(F - 5, F)}
         return {"ign": float(np.mean([1 - e["acc"] for e in ev])), "self": float(np.mean([e["self"] for e in ev])),
                       "ood": float(np.mean([e["ood"] for e in ev])), "ood10": float(np.mean(o10)), "ood10_per": o10, "ood13": float(np.mean(o13)), "ood13_per": o13,
                       "T": Tb, "self_T": max(0., selfT(Tb)), "per": [[round(e["acc"], 3), round(e["self"], 3), round(e["ood"], 3)] for e in ev], **extra}

@@ -26,6 +26,16 @@ FAM = [("чётность a", lambda a, b: a % 2), ("a > b", lambda a, b: int(a 
        ("a — палиндром", lambda a, b: int(str(a) == str(a)[::-1])), ("цифры a не убывают", lambda a, b: int(list(str(a)) == sorted(str(a)))),
        ("последняя ненулевая цифра a", lambda a, b: int(str(a).rstrip("0")[-1]) if a else 0),
        ("a ≡ b (mod 9)", lambda a, b: int(a % 9 == b % 9)), ("число переносов в a+b, до 9", lambda a, b: carries(a, b))]
+TASKS = os.environ.get("KID_TASKS", "")  # matmul — ступень 4: умножение матриц (MATMUL-2); по умолчанию 24 задачи, как раньше
+assert TASKS in ("", "matmul")
+def mtx(x): return [[x // 1000 % 10, x // 100 % 10], [x // 10 % 10, x % 10]]  # 2×2 из последних 4 цифр: «1234» -> [[1, 2], [3, 4]]
+def mmcell(a, b, i, j): A, Bm = mtx(a), mtx(b); return (A[i][0] * Bm[0][j] + A[i][1] * Bm[1][j]) % 10
+def dotd(a, b):  # строка на столбец: Σ по разрядам aₜ·bₜ mod 10 (разряды выровнены по месту, как в kid/matmul.py, dot)
+    s = 0
+    while a or b: s += (a % 10) * (b % 10); a //= 10; b //= 10
+    return s % 10
+if TASKS == "matmul":  # ступень 4 (слова автора 14.12.2026: «Хм а попробуй научить его матрицы перемножать»)
+    FAM = FAM + [("строка на столбец: Σ aₜ·bₜ mod 10", dotd)] + [(f"2×2: (A·B)[{i}][{j}] mod 10", lambda a, b, i=i, j=j: mmcell(a, b, i, j)) for i in (0, 1) for j in (0, 1)]
 CELL = os.environ.get("KID_CELL", "rnn")  # gru — лучший апгрейд KIDLAB-01 волны 2
 F = len(FAM); IN = 20 + F; H = 90 if CELL == "gru" else 128; C = 10; TRAIN_D = int(os.environ.get("KID_LEN", 3)); OOD_D = 10 if TRAIN_D >= 5 else 5  # KID_LEN=7 — лучшее KIDLAB-01 вместе с GRU
 TEACH = [.4, .6, .8]
