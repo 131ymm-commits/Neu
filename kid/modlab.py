@@ -257,7 +257,10 @@ def select(r):
 
 def p_rule_vs_rand(A, seeds, rule, draws=100000, seed=0):
     """Тест «правило выбирает как случайный кандидат»: при нуле набор правила у сида — случайное подмножество кандидатов того же размера.
-    Статистика — среднее по сидам (доля решённых у набора правила − доля решённых среди кандидатов). Двусторонний p, оценка Монте-Карло."""
+    Статистика — среднее по сидам (доля решённых у набора правила − доля решённых среди кандидатов); p — оценка Монте-Карло.
+    Нуль скошен, когда почти все кандидаты решены (q близко к 1): частые малые плюсы и редкие большие минусы. Поэтому решение — по хвостам
+    (p_upper — P(нуль ≥ набл.), p_lower — P(нуль ≤ набл.), p_two_sided_doubled = min(1, 2·min)); прежний p_two_sided_mc (|нуль| ≥ |набл.|)
+    при скошенном нуле даёт p ≈ 1 и при наибольшем возможном эффекте (ERRORS № 403) — оставлен для сверки."""
     rng = np.random.default_rng(seed)
     obs = float(np.mean([A[s][rule]["solved"] - A[s]["rand"]["solved"] for s in seeds]))
     null = np.zeros(draws)
@@ -270,7 +273,9 @@ def p_rule_vs_rand(A, seeds, rule, draws=100000, seed=0):
                 idx = np.argpartition(rng.random((min(10000, draws - j), len(c))), k - 1, axis=1)[:, :k]
                 null[j:j + len(idx)] += c[idx].mean(1) - q
     null /= len(seeds)
-    return {"stat": round(obs, 4), "p_two_sided_mc": float((np.abs(null) >= abs(obs) - 1e-12).mean()), "draws": draws}
+    up = float((null >= obs - 1e-12).mean()); lo = float((null <= obs + 1e-12).mean())
+    return {"stat": round(obs, 4), "p_upper_mc": up, "p_lower_mc": lo, "p_two_sided_doubled": min(1., 2 * min(up, lo)),
+            "p_two_sided_mc": float((np.abs(null) >= abs(obs) - 1e-12).mean()), "draws": draws}
 
 
 def p_sign_exact(d):
@@ -285,8 +290,9 @@ def p_sign_exact(d):
 
 def summary_ckpt(out, C):
     """MODLAB-6: по плечу wd — доля решённых (каждая длина 17–28 ≥ 0,9) и среднее 17–28 по правилам выбора снимка.
-    Решения (план docs/2026-12-14_modlab6.md): P1 probe_nll − rand, P2 probe_tie − rand — тест «как случайный кандидат» (Монте-Карло);
-    P3 final при wd w* − при wd 0 — точный тест знаков. Описательно: разности с интервалом бутстрепа (точка ± 1,96·ст. откл.) и парным t (№ 402)."""
+    Решения (план docs/2026-12-14_modlab6.md, редакция после пилота): P1 probe_nll − rand — тест «как случайный кандидат» (Монте-Карло, удвоенный
+    меньший хвост, № 403); P2 probe_nll − final и P3 final при wd w* − при wd 0 — точный тест знаков. Описательно: probe_tie − rand (при насыщении
+    зонда вырождается в rand), разности с интервалом бутстрепа (точка ± 1,96·ст. откл.) и парным t (№ 402)."""
     assert len({r["m"] for r in C}) == 1 and len({r["steps"] for r in C}) == 1 and len({r.get("tmax") for r in C}) == 1, "в папке разные m, шаги или длины"
     rng = np.random.default_rng(0); res = {}; lines = []
     def ci(d):
@@ -319,9 +325,13 @@ def summary_ckpt(out, C):
                     x[f"{a}_minus_{b}_{f}"] = ci(d); x[f"{a}_minus_{b}_{f}_pt"] = paired_t(d)
         for a in ("probe_tie", "probe_nll", "probe_acc", "probe_first", "first_cand", "last_cand"):
             x[f"test_{a}_vs_rand"] = p_rule_vs_rand(A, seeds, a)
+        for a, b in (("probe_nll", "final"), ("first_cand", "final"), ("probe_nll", "first_cand"), ("probe_nll", "last_cand")):
+            x[f"test_{a}_minus_{b}_sign"] = p_sign_exact([A[s][a]["solved"] - A[s][b]["solved"] for s in seeds])
         lines.append(f"   P1 probe_nll − rand: решено {x['probe_nll_minus_rand_solved']}, тест {x['test_probe_nll_vs_rand']}")
-        lines.append(f"   P2 probe_tie − rand: решено {x['probe_tie_minus_rand_solved']}, тест {x['test_probe_tie_vs_rand']}")
-        for a in ("probe_acc", "probe_first", "first_cand", "last_cand"):
+        lines.append(f"   P2 probe_nll − final: решено {x['probe_nll_minus_final_solved']}, точный тест знаков {x['test_probe_nll_minus_final_sign']}")
+        lines.append(f"   описательно: first_cand − final {x['test_first_cand_minus_final_sign']}; probe_nll − first_cand {x['test_probe_nll_minus_first_cand_sign']}; "
+                     f"probe_nll − last_cand {x['test_probe_nll_minus_last_cand_sign']}")
+        for a in ("probe_tie", "probe_acc", "probe_first", "first_cand", "last_cand"):
             lines.append(f"   {a} − rand (описательно): решено {x[f'{a}_minus_rand_solved']}, тест {x[f'test_{a}_vs_rand']}")
         res[w] = x
     base = arms.get("0.0")

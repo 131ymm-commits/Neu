@@ -77,16 +77,25 @@ assert abs(M.p_sign_exact([1, 1, -1, 0])["p_two_sided_exact"] - 1.0) < 1e-12   #
 # «как случайный кандидат»: правило всегда берёт решённый снимок при доле решённых кандидатов 0,5 у 10 сидов — p ≈ 2/1024 (Монте-Карло)
 A = {s: {"r1": {"solved": 1., "n_set": 1}, "rand": {"solved": .5}, "_cand_sol": [1., 0.]} for s in range(10)}
 t = M.p_rule_vs_rand(A, list(range(10)), "r1", draws=200000)
-assert t["stat"] == .5 and t["p_two_sided_mc"] < .005, t
+assert t["stat"] == .5 and t["p_two_sided_mc"] < .005 and abs(t["p_upper_mc"] - 2 ** -10) < 5e-4 and t["p_two_sided_doubled"] < .005, t
+# скошенный нуль (№ 403): у 10 сидов q = 0,99, у одного 0,6; правило всегда решено — наибольший возможный эффект.
+# Верхний хвост = P(все случайные выборы решены) = 0,99¹⁰·0,6; прежний |нуль| ≥ |набл.| даёт 1,0 — поэтому решение по хвостам
+A = {s: {"r1": {"solved": 1., "n_set": 1}, "rand": {"solved": .99}, "_cand_sol": [1.] * 99 + [0.]} for s in range(10)}
+A[10] = {"r1": {"solved": 1., "n_set": 1}, "rand": {"solved": .6}, "_cand_sol": [1.] * 6 + [0.] * 4}
+t = M.p_rule_vs_rand(A, list(range(11)), "r1", draws=200000)
+assert abs(t["p_upper_mc"] - .99 ** 10 * .6) < .005 and t["p_two_sided_mc"] > .99 and t["p_lower_mc"] == 1., t
+A = {s: {"r1": {"solved": 1., "n_set": 1}, "rand": {"solved": .6}, "_cand_sol": [1.] * 6 + [0.] * 4} for s in range(12)}
+t = M.p_rule_vs_rand(A, list(range(12)), "r1", draws=200000)   # 0,6¹² = 0,0022: удвоенный хвост 0,0044
+assert abs(t["p_two_sided_doubled"] - 2 * .6 ** 12) < .001, t
 # при нуле (правило = случайный кандидат) ложный уровень около 0,05 (оценка Монте-Карло по 400 наборам)
-rng = np.random.default_rng(3); fa = 0
+rng = np.random.default_rng(3); fa = fd = 0
 for rep in range(400):
     A = {}
     for s in range(20):
         c = list((rng.random(rng.integers(5, 40)) < rng.random()).astype(float)); i = rng.integers(0, len(c))
         A[s] = {"r": {"solved": c[i], "n_set": 1}, "rand": {"solved": float(np.mean(c))}, "_cand_sol": c}
-    fa += M.p_rule_vs_rand(A, list(range(20)), "r", draws=4000, seed=rep)["p_two_sided_mc"] < .05
-assert fa / 400 < .09, fa / 400   # 0,05 ± шум 400 наборов
+    t = M.p_rule_vs_rand(A, list(range(20)), "r", draws=4000, seed=rep); fa += t["p_two_sided_mc"] < .05; fd += t["p_two_sided_doubled"] < .05
+assert fa / 400 < .09 and fd / 400 < .09, (fa / 400, fd / 400)   # 0,05 ± шум 400 наборов
 
 # 9. Правда: заглушки-сети через ту же меру (наборы tests_count, функция acc) — положительные контроли
 T = M.tests_count(8)
