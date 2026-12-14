@@ -1,0 +1,12 @@
+cellsh M 12 2500 in 0.414 ood 0.344
+cellsh M 12 5000 in 0.496 ood 0.422
+cellsh M 12 7500 in 0.517 ood 0.417
+cellsh M 12 10000 in 0.538 ood 0.431
+cellsh M 12 12500 in 0.568 ood 0.473
+cellsh M 12 15000 in 0.613 ood 0.499
+cellsh M 12 17500 in 0.656 ood 0.546
+cellsh M 12 20000 in 0.686 ood 0.576
+cellsh M 12 22500 in 0.729 ood 0.610
+cellsh M 12 25000 in 0.738 ood 0.642
+cellsh M 12 27500 in 0.768 ood 0.659
+cellsh M 12 30000 in 0.800 ood 0.693 loss 0.319 mute 0.417
