@@ -157,7 +157,7 @@ def summary_clocks(out, R):
             lines.append(f"{m:3d} {rs[0]['period']} | {k:6s} {x['n']:2d}: {x['acc1_3']:.3f} / {x[f'acc{MID}']:.3f} / {x[f'acc{INMAX}']:.3f} / "
                          f"{x[f'acc{KEY}']:.3f} / {x[f'acc{FAR}']:.3f}, решено {x[f'solved{KEY}']:.1f}, угадывание {x[f'guess{KEY}']:.3f}; "
                          f"{INMAX} цифр ≥ 0,9 у {x[f'n_acc{INMAX}_ge_09']}, из них {KEY} ≥ 0,9 у {x[f'n_acc{KEY}_ge_09_of_those']}")
-        for a, b in (("phase", "noise"), ("weight", "noise"), ("phase", "none"), ("noise", "none")):
+        for a, b in (("phase", "noise"), ("weight", "noise"), ("phase", "none"), ("noise", "none"), ("weight", "phase")):  # weight − phase — с MODLAB-5, в конце: прежние поля бит в бит
             common = sorted(set(by[a]) & set(by[b]))
             if not common: continue
             for L in (MID, INMAX, KEY, FAR):
