@@ -163,8 +163,9 @@ def main():
             for s in runs:
                 if s["seed"] in bl and s["final"]["dup"]["days"]:
                     d0 = s["final"]["dup"]["days"][0]
-                    a = [json.dumps({k: v for k, v in r.items() if k != "dup"}, sort_keys=True) for r in s["log"][:d0]]
-                    b = [json.dumps(r, sort_keys=True) for r in bl[s["seed"]][:d0]]
+                    # без ключей, которых нет в коде пилота (834cf39e): mm_len раз в 100 дней добавлен в f68afe48, dup — в edee6730
+                    drop = lambda r: json.dumps({k: v for k, v in r.items() if k not in ("dup", "mm_len")}, sort_keys=True)
+                    a = [drop(r) for r in s["log"][:d0]]; b = [drop(r) for r in bl[s["seed"]][:d0]]
                     same.append((s["seed"], a == b))
             print(f"  журнал до дня удвоения совпадает с базой того же сида бит в бит: {sum(x for _, x in same)} из {len(same)} {same}")
             res["predup_same"] = same
