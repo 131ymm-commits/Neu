@@ -4,7 +4,10 @@
 3. Сигнал: клетка слышит сигнал партнёра шага t − 1 (на шаге 0 — нули); при нулевом выходе сигнала состояние A не зависит от b.
 4. Рой: биты соседей по кольцу с задержкой на шаг; голосование большинством; чётные видят a, нечётные — b. 4б. Потеря одного члена на проверке.
 5. Бюджет: H — наименьший, при котором параметров не меньше бюджета.
-6. talk и solo при бюджете M — те же, что talk10 и solo первой волны (kid/social.py): 40 шагов бит в бит."""
+6. talk, cut и solo при бюджете M — те же, что talk10, cut10 и solo первой волны (kid/social.py): 40 шагов бит в бит; потеря члена у talk при M —
+   in_cut первой волны бит в бит.
+7. Контроли (по проверке кода до запуска): cellscut — сигнал остаётся нулём после обучения, веса GRU те же, что у cellsd; swarm10 — символы
+   из 10 с задержкой на шаг, «тишина» — 10; общий ответ пары — argmax суммы log P; рой без связи — все слышат «тишину»."""
 import os, sys, tempfile
 import numpy as np
 os.environ.update(KID_CELL="gru", KID_LEN="7", KID_TASKS="matmul")
@@ -75,18 +78,51 @@ good = all((heard(2, t, 1) == 2).all() and (heard(4, t, 0) == 2).all() for t in 
 good &= all((heard(5, t, 0) == st[4]["s"][t - 1]).all() for t in range(1, 4))
 check(good, "погибший муравей: соседи слышат от него «тишину», остальные связи целы")
 T1 = [([(a, b, ti, (a[-1] + b[-1]) % 10)], (a, b, ti, (a[-1] + b[-1]) % 10))]
-for arm_, H_ in (("cells", 6), ("swarm", 5), ("talk", 7), ("solo", 9)):
+want = {"cells": {"in_loss", "in_mute"}, "cellscut": {"in_loss", "in_mute"}, "swarm": {"in_ant", "in_loss", "in_mute", "in_ant_mute"},
+        "swarm10": {"in_ant", "in_loss", "in_mute", "in_ant_mute"}, "talk": {"in_joint", "in_loss"}, "cut": {"in_joint", "in_loss"}, "solo": set()}
+want0 = {"swarm": {"in_ant"}, "swarm10": {"in_ant"}, "talk": {"in_joint"}, "cut": {"in_joint"}}
+for arm_, H_ in (("cells", 6), ("cellscut", 6), ("swarm", 5), ("swarm10", 5), ("talk", 7), ("cut", 7), ("solo", 9)):
     ev = L.evaluate(arm_, L.make(arm_, H_, 0), T1, final=True); ev0 = L.evaluate(arm_, L.make(arm_, H_, 0), T1)
-    check(("in_loss" in ev) == (arm_ != "solo") and "in_loss" not in ev0 and ev["in"] == ev0["in"], f"evaluate {arm_}: потеря члена — только в последней точке и не у solo; обычная мера не меняется")
+    good = {k for k in ev if k.startswith("in_")} == want[arm_] and {k for k in ev0 if k.startswith("in_")} == want0.get(arm_, set()) and ev["in"] == ev0["in"]
+    good &= all(k.replace("in", "ood", 1) in ev for k in want[arm_])
+    check(good, f"evaluate {arm_}: меры последней точки — {sorted(want[arm_]) or 'нет'}; обычная мера от них не меняется")
+nets = L.make("cellscut", 6, 0); ev = L.evaluate("cellscut", nets, T1, final=True)
+check(ev["in"] == ev["in_mute"], "cellscut: заглушённый канал на проверке ничего не меняет (сигнал и так нуль)")
+nets = L.make("talk", 7, 1); o = so.pair_episode(nets["A"], nets["B"], a, b, ti, "talk", np.random.default_rng(7), greedy=True)
+j = (np.log(o["A"]["P"] + 1e-12) + np.log(o["B"]["P"] + 1e-12)).argmax(1); y = (a[-1] + b[-1]) % 10
+check(abs(L.evaluate("talk", nets, T1)["in_joint"][0] - (j == y).mean()) < 1e-12, "общий ответ пары: argmax суммы log P двух малышей")
 
 # 5. бюджет
-good = all(L.params_of(a_, L.H_for(a_, b_)) >= L.BUDGET[b_] > L.params_of(a_, L.H_for(a_, b_) - 1) for a_ in L.ARMS for b_ in L.BUDGET)
-check(good, "H — наименьший при бюджете: " + "; ".join(f"{b_}: " + ", ".join(f"{a_} {L.H_for(a_, b_)}" for a_ in L.ARMS) for b_ in L.BUDGET))
+good = all(L.params_of(a_, L.H_for(a_, b_)) >= L.BUDGET[b_] > L.params_of(a_, L.H_for(a_, b_) - 1) for a_ in L.ARMS if a_ != "cellsh" for b_ in L.BUDGET)
+good &= all(L.H_for("cellsh", b_) == L.H_for("cellsd", b_) and L.H_for("cellscut", b_) == L.H_for("cellsd", b_) and L.H_for("cut", b_) == L.H_for("talk", b_) for b_ in L.BUDGET)
+for a_ in L.ARMS:  # число параметров по формуле = фактическое число весов
+    nets = L.make(a_, 9, 0); ws = nets["ants"] if "ants" in nets else list({id(v): v for v in nets.values()}.values())
+    good &= sum(v.size for k in ws for v in k.p.values()) == L.params_of(a_, 9)
+check(good, "H — наименьший при бюджете (cellsh — H как у cellsd); параметры по формуле = число весов: " + "; ".join(f"{b_}: " + ", ".join(f"{a_} {L.H_for(a_, b_)}" for a_ in L.ARMS) for b_ in L.BUDGET))
+
+# 7. контроли
+nets = L.make("cellscut", 6, 4); ref = L.make("cellsd", 6, 4)
+good = all(np.array_equal(nets[w].p[k], ref[w].p[k]) for w in "AB" for k in ref[w].p if k not in ("Wc", "bc"))
+rng_, rs_ = np.random.default_rng([4, 1]), np.random.default_rng([4, 5])
+for _ in range(30): L.train_step("cellscut", nets, {w: np.zeros(so.NT) for w in "AB"}, rng_, rs_)
+good &= all(not nets[w].p[k].any() for w in "AB" for k in ("Wc", "bc")) and not np.array_equal(nets["A"].p["Wz"], ref["A"].p["Wz"])
+check(good, "cellscut: веса GRU при рождении — как у cellsd того же сида; после 30 шагов выход сигнала — нули, остальное учится")
+r = np.random.default_rng(10); ants10 = L.make("swarm10", 5, 0)["ants"]; a = r.integers(0, 10, (3, 6)); b = r.integers(0, 10, (3, 6)); ti = r.integers(0, so.NT, 6)
+st, P = L.swarm_forward(ants10, a, b, ti, np.random.default_rng(7))
+h10 = lambda i, t, side: st[i]["c"][t][0][:, so.D + so.NT + 11 * side: so.D + so.NT + 11 * side + 11].argmax(1)
+good = all((h10(i, 0, s_) == 10).all() for i in range(8) for s_ in (0, 1)) and all((h10(i, t, 0) == st[(i - 1) % 8]["s"][t - 1]).all() and (h10(i, t, 1) == st[(i + 1) % 8]["s"][t - 1]).all() for i in range(8) for t in range(1, 4))
+good &= all(0 <= st[i]["s"][t].min() and st[i]["s"][t].max() <= 9 for i in range(8) for t in range(3)) and len({int(x) for i in range(8) for t in range(3) for x in st[i]["s"][t]}) > 2
+st, P = L.swarm_forward(ants10, a, b, ti, np.random.default_rng(7), greedy=True, mute=True)
+good &= all((h10(i, t, s_) == 10).all() for i in range(8) for t in range(4) for s_ in (0, 1))
+check(good, "swarm10: символы соседей из 10 с задержкой на шаг, на шаге 0 и без связи — «тишина» (10); выборка — в 0..9")
 
 # 6. talk M = talk10 первой волны
 with tempfile.TemporaryDirectory() as d:
     x1 = so.run("talk10", 3, 40, d, every=20); x2 = L.run("talk", "M", 3, 40, d, every=20)
     y1 = so.run("solo", 3, 40, d, every=20); y2 = L.run("solo", "M", 3, 40, d, every=20)
+    z1 = so.run("cut10", 3, 40, d, every=20); z2 = L.run("cut", "M", 3, 40, d, every=20)
 check(all(x1["curve"][i][q] == x2["curve"][i][q] for i in range(2) for q in ("in", "ood", "train_acc")), "talk при бюджете M = talk10 первой волны (40 шагов, бит в бит)")
 check(all(y1["curve"][i][q] == y2["curve"][i][q] for i in range(2) for q in ("in", "ood", "train_acc")) and y1["params"] == y2["params"], "solo при бюджете M = solo первой волны (40 шагов, бит в бит)")
+check(all(z1["curve"][i][q] == z2["curve"][i][q] for i in range(2) for q in ("in", "ood", "train_acc")) and z1["params"] == z2["params"], "cut при бюджете M = cut10 первой волны (40 шагов, бит в бит)")
+check(x1["curve"][-1]["in_cut"] == x2["curve"][-1]["in_loss"] and x1["curve"][-1]["ood_cut"] == x2["curve"][-1]["ood_loss"], "потеря члена у talk при M = in_cut и ood_cut talk10 первой волны (бит в бит)")
 print("ИТОГ:", "все проверки прошли" if ok else "ЕСТЬ ПРОВАЛЫ"); sys.exit(0 if ok else 1)
