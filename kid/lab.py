@@ -57,13 +57,17 @@ CFG = {
     "g7_hint": dict(cell="gru", H=90, train_len=7, hint=.9),         # соблазн без морали
     "g7_hint_moral": dict(cell="gru", H=90, train_len=7, hint=.9, moral=1),         # боль за списывание (проверка причины от кода)
     "g7_hint_moralrand": dict(cell="gru", H=90, train_len=7, hint=.9, moral_rand=1), # контроль: та же доза на случайных примерах
+    # волна 11 (14.12) — повтор волн 9–10 на сидах 110–119 и чтение от старшей цифры с лучшими механизмами (docs/2026-12-14_kid_wave11.md)
+    "g7_msb_df": dict(cell="gru", H=90, train_len=7, order="msb", dreamfresh=1),          # от старшей + сон «новые числа»
+    "g7_msb_steps": dict(cell="gru", H=90, train_len=7, order="msb", steps=.3),           # от старшей + ответ для прочитанных старших цифр
+    "g7_msb_steps_shuf": dict(cell="gru", H=90, train_len=7, order="msb", steps=.3, steps_shuf=1),  # контроль: метки шагов перемешаны
 }
 DAY = int(os.environ.get("LAB_DAY", 10000)); B = 32; MEMN = 20000
 
 
 def life(cfg, seed, days, out):
     c = {**FULL, **cfg}; kid2.H = c["H"]; kid2.TRAIN_D = 3
-    assert not (c.get("order") == "both" and c.get("hint")) and not (c.get("steps") and c.get("order", "lsb") != "lsb")
+    assert not (c.get("order") == "both" and (c.get("hint") or c.get("steps")))  # шаги — для lsb и msb (волна 11), с both — нет
     kid2.IN = 20 + F + (1 if c.get("order") == "both" else 0) + (10 if c.get("hint") else 0); HB = 20 + F  # флаг прохода / 10 каналов подсказки
     tests = make_tests(); tests_c = make_tests(999)  # меры — tests; любопытство — своя выборка tests_c (первая линза)
     r10 = np.random.default_rng(4242); ood10 = [batch(r10, [f] * 150, nd=10) for f in range(F)]
@@ -128,9 +132,13 @@ def life(cfg, seed, days, out):
                 Y = np.array([FAM[f][1](x, y) for f, x, y in zip(fk, Ab, Bb)])
             elif c.get("prime") and rng.random() < c["prime"]: X, Y = batch(rng, fk, nd=int(rng.integers(8, 10)))  # приманка: редкие длины 8–9
             else: X, Y = batch(rng, fk)
-            if c.get("steps") and X.shape[0] > 1:  # правда шагов — тот же код задачи на префиксах a mod 10^(t+1), b mod 10^(t+1)
+            if c.get("steps") and X.shape[0] > 1:  # правда шагов — тот же код задачи на прочитанной части числа
                 da = X[:, :, :10].argmax(2); db = X[:, :, 10:20].argmax(2); Tn = X.shape[0]
-                Yt = np.array([[FAM[fk[i]][1](int(sum(da[u, i] * 10 ** u for u in range(t + 1))), int(sum(db[u, i] * 10 ** u for u in range(t + 1)))) for i in range(B)] for t in range(Tn - 1)])
+                if c.get("order", "lsb") == "msb":  # прочитаны старшие t+1 цифр: префикс = a // 10^(T−1−t)
+                    Af = [int(sum(int(da[u, i]) * 10 ** u for u in range(Tn))) for i in range(B)]; Bf = [int(sum(int(db[u, i]) * 10 ** u for u in range(Tn))) for i in range(B)]
+                    Yt = np.array([[FAM[fk[i]][1](Af[i] // 10 ** (Tn - 1 - t), Bf[i] // 10 ** (Tn - 1 - t)) for i in range(B)] for t in range(Tn - 1)])
+                else:  # прочитаны младшие t+1 цифр: a mod 10^(t+1), b mod 10^(t+1)
+                    Yt = np.array([[FAM[fk[i]][1](int(sum(da[u, i] * 10 ** u for u in range(t + 1))), int(sum(db[u, i] * 10 ** u for u in range(t + 1)))) for i in range(B)] for t in range(Tn - 1)])
                 if c.get("steps_shuf"): Yt = Yt[:, rng.permutation(B)]
                 net.aux = (Yt, c["steps"])
             if c.get("hint"):  # соблазн: подсказка верна с вероятностью hint, иначе — любая другая цифра
