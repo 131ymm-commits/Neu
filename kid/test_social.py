@@ -4,7 +4,9 @@
 3. Канал: talk — B на шаге t слышит символ A шага t − 1, на шаге 0 — «тишину»; cut — всегда «тишину»; shuffle — символы чужого примера
    той же пачки (сдвиг один на весь разговор); бит «кто я» — 0 у A, 1 у B; шаг «дослушать» — без цифры.
 4. Клоны — один мозг: за шаг обучения один шаг Adam; у пары talk — по шагу у каждого.
-5. Одиночка (solo): параметров не меньше, чем у пары talk, и меньше, чем с H + 1 больше."""
+5. Одиночка (solo): параметров не меньше, чем у пары talk, и меньше, чем с H + 1 больше.
+6. Взаимная информация — на известных значениях. 7. cutq10: голова речи не учится; у ветвей пары есть MI и словарь речи.
+8. Правка проверки (после запуска первой волны) не меняет обучения: cut10_mi и talk10 — бит в бит как в коде первой волны."""
 import os, sys
 import numpy as np
 os.environ.update(KID_CELL="gru", KID_LEN="7", KID_TASKS="matmul")
@@ -69,4 +71,32 @@ for name in ("clone10", "talk10"):
 # 5. бюджет одиночки
 pair = 2 * so.nparams(so.pin(10), so.HP, 10); hs_ = so.solo_H(10); solo = so.nparams(2 * so.D + so.NT, hs_, 0)
 check(pair <= solo < so.nparams(2 * so.D + so.NT, hs_ + 1, 0), f"solo: H {hs_}, параметров {solo} при {pair} у пары talk")
+# 6. взаимная информация (S8, S12): известные значения
+d = np.random.default_rng(12).integers(0, 10, 20000)
+mi = (so.mi_bits(d, d, 10), so.mi_bits(d % 2, d, 10), so.mi_bits(np.zeros_like(d), d, 10), so.mi_bits(np.random.default_rng(13).integers(0, 10, 20000), d, 10))
+check(abs(mi[0] - np.log2(10)) < .01 and abs(mi[1] - 1) < .01 and mi[2] == 0 and mi[3] < .01, f"MI: символ = цифра {mi[0]:.3f}, чётность {mi[1]:.3f}, константа {mi[2]:.3f}, независимый {mi[3]:.4f}")
+
+# 7. cutq10: речь не учится (голова речи не меняется), остальное учится; у ветвей пары — MI и словарь речи
+arm = so.ARMS["cutq10"]; nets = {"A": so.Kid(np.random.default_rng(8), so.pin(10), 8, 10), "B": so.Kid(np.random.default_rng(9), so.pin(10), 8, 10)}
+W0 = {w: {k: v.copy() for k, v in nets[w].p.items()} for w in "AB"}; base = {w: np.zeros(so.NT) for w in "AB"}
+for _ in range(5): so.train_step(arm, nets, base, np.random.default_rng(10), np.random.default_rng(11))
+check(all((nets[w].p[k] == W0[w][k]).all() for w in "AB" for k in ("Ws", "bs")) and all((nets[w].p["Uz"] != W0[w]["Uz"]).any() for w in "AB"),
+      "cutq10: голова речи не меняется, мозг учится")
+ev = so.evaluate(so.ARMS["cut10"], nets, so.tests())
+n_sp = sum(T * 40 for T in range(1, so.TRAIN_D + 1)) * so.NT
+check({"mi_A", "mi_B"} <= set(ev) and all(np.sum(ev["code"][w]) == n_sp for w in "AB"), f"cut10: MI и словарь речи есть; символов в словаре {n_sp} у каждого")
+
+# 8. правка проверки не меняет обучения: cut10 нового кода = cut10 кода первой волны (коммит a6984341), бит в бит
+import subprocess, importlib.util, tempfile
+src = subprocess.run(["git", "show", "a6984341:kid/social.py"], capture_output=True, text=True, cwd=os.path.dirname(os.path.abspath(__file__))).stdout
+if src:
+    with tempfile.TemporaryDirectory() as tmp:
+        open(os.path.join(tmp, "social_w1.py"), "w").write(src); sp_ = importlib.util.spec_from_file_location("social_w1", os.path.join(tmp, "social_w1.py"))
+        w1 = importlib.util.module_from_spec(sp_); sp_.loader.exec_module(w1)
+        a1 = w1.run("cut10", 3, 40, tmp, every=20); a2 = so.run("cut10_mi", 3, 40, tmp, every=20)
+        a3 = w1.run("talk10", 3, 40, tmp, every=20); a4 = so.run("talk10", 3, 40, tmp, every=20)
+    same = all(a1["curve"][i][k] == a2["curve"][i][k] for i in range(2) for k in a1["curve"][i] if k != "sec") and \
+           all(a3["curve"][i][k] == a4["curve"][i][k] for i in range(2) for k in a3["curve"][i] if k != "sec")
+    check(same, "cut10_mi и talk10 нового кода совпадают с кодом первой волны (40 шагов, все поля первой волны)")
+else: print("пропуск 8: нет git-истории (коммит a6984341)")
 print("ИТОГ:", "все проверки прошли" if ok else "ЕСТЬ ПРОВАЛЫ"); sys.exit(0 if ok else 1)

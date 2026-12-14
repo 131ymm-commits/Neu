@@ -12,6 +12,8 @@
 складываются — как parameter sharing у Foerster и др. 2016 и клональные группы у West и др. 2015), cut (канал перерезан: партнёр всегда «молчит»),
 shuffle (слышит речь партнёра из чужого примера той же пачки — те же символы, но не про его числа; контроль Lowe и др. 2019),
 solo (один малыш видит обе цифры; H подобран, чтобы параметров было не меньше, чем у пары talk).
+После запуска первой волны, по проверке кода агентом: cutq10 (как cut10, но речь не учится — без шума REINFORCE в мозге), cut10_mi и shuffle10_mi
+(повтор cut10 и shuffle10: информация речи о своей цифре теперь считается у всех ветвей пары — контроль для talk).
 python3 kid/social.py <ветвь> <сид0> <сид1> <out> [шагов]; LAB_PAR — сидов параллельно, SOC_EVERY — шагов между проверками (10 000)."""
 import json, os, sys, time
 import numpy as np
@@ -24,7 +26,10 @@ NAMES = ["(a+b) mod 10", "(a·b) mod 10", "(a−b) mod 10", "a > b", "a ≡ b (m
 TASKS = [[n for n, _ in kid2.FAM].index(x) for x in NAMES]
 NT, C, D = len(TASKS), 10, 10
 ARMS = {"talk10": dict(mode="talk", K=10), "clone10": dict(mode="talk", K=10, clone=1), "talk2": dict(mode="talk", K=2),
-        "cut10": dict(mode="cut", K=10), "shuffle10": dict(mode="shuffle", K=10), "solo": dict(mode="solo", K=10)}
+        "cut10": dict(mode="cut", K=10), "shuffle10": dict(mode="shuffle", K=10), "solo": dict(mode="solo", K=10),
+        # добавлены после запуска первой волны, по проверке кода агентом (docs/2026-12-14_kid_social.md, «Проверка кода»):
+        "cutq10": dict(mode="cut", K=10, quiet=1),  # как cut10, но речь не учится: шум REINFORCE не идёт в мозг (S11)
+        "cut10_mi": dict(mode="cut", K=10), "shuffle10_mi": dict(mode="shuffle", K=10)}  # повтор cut10 и shuffle10 ради контроля речи (S12)
 HP = int(os.environ.get("SOC_H", 64)); LR = 1e-3; BETA = .01; EMA = .99; B = 32; TRAIN_D = 7; OOD_D = 10
 sig = lambda x: 1 / (1 + np.exp(-x))
 
@@ -138,6 +143,7 @@ def train_step(arm, nets, base, rng, rs):
         adv = lp[partner] - base[w][ti]  # награда за речь — успех партнёра минус бегущее среднее по задаче
         for j in np.unique(ti): base[w][j] = EMA * base[w][j] + (1 - EMA) * lp[partner][ti == j].mean()
         dQ = []
+        if arm.get("quiet"): gs[w] = k.backward(o[w]["c"], o[w]["hs"], (o[w]["P"] - ey) / n, [None] * len(o[w]["c"])); continue
         for Q, s in zip(o[w]["Q"], o[w]["s"]):
             H_ = -(Q * np.log(Q + 1e-12)).sum(1, keepdims=True)
             dQ.append((adv[:, None] * (Q - onehot(s, k.K)) + BETA * Q * (np.log(Q + 1e-12) + H_)) / n)
@@ -167,7 +173,8 @@ def mi_bits(s, d, K):
 
 def evaluate(arm, nets, T_):
     """По задаче (длины 1–7 вместе; 10 цифр отдельно): точность пары — средняя двух малышей; _A, _B — каждого; _or — «оракул» (верен хоть один).
-    Для talk — ещё при перерезанном (_cut) и перемешанном (_shuf) канале на проверке; mi_A, mi_B — взаимная информация символа и своей цифры (биты)."""
+    Для talk — ещё при перерезанном (_cut) и перемешанном (_shuf) канале на проверке. У всех ветвей пары: mi_A, mi_B — взаимная информация символа
+    и своей цифры (биты; речь в режиме своей ветви), code — словарь (символ × своя цифра, счёт; в json — только в последней точке)."""
     res = {}; solo = arm["mode"] == "solo"; extra = arm["mode"] == "talk"; sp = {"A": [], "B": []}; dg = {"A": [], "B": []}
     for ins, oo in T_:
         for part, sets in (("in", ins), ("ood", [oo])):
@@ -179,13 +186,15 @@ def evaluate(arm, nets, T_):
                     o = pair_episode(nets["A"], nets["B"], a, b, ti, mode, np.random.default_rng(7), greedy=True)
                     okA, okB = o["A"]["P"].argmax(1) == y, o["B"]["P"].argmax(1) == y
                     c["A"] += int(okA.sum()); c["B"] += int(okB.sum()); c["or"] += int((okA | okB).sum())
-                    if mode == "talk" and part == "in":
+                    if mode == arm["mode"] and part == "in":  # речь — у всех ветвей пары (контроль S12), в своём режиме
                         for w, own in (("A", a), ("B", b)): sp[w] += list(o[w]["s"]); dg[w] += list(own)
                 if solo: res.setdefault(key, []).append(c["A"] / n); continue
                 res.setdefault(key, []).append((c["A"] + c["B"]) / 2 / n)
                 for w in ("A", "B", "or"): res.setdefault(key + "_" + w, []).append(c[w] / n)
-    if extra:
-        for w in "AB": res["mi_" + w] = mi_bits(np.concatenate(sp[w]), np.concatenate(dg[w]), nets[w].K)
+    if not solo:
+        for w in "AB":
+            res["mi_" + w] = mi_bits(np.concatenate(sp[w]), np.concatenate(dg[w]), nets[w].K)
+            j = np.zeros((nets[w].K, D), int); np.add.at(j, (np.concatenate(sp[w]), np.concatenate(dg[w])), 1); res.setdefault("code", {})[w] = j.tolist()  # словарь: символ × своя цифра
     return res
 
 
@@ -201,6 +210,7 @@ def run(arm_name, seed, steps, out, every=5000):
             ev = evaluate(arm, nets, T_); rec = {"step": step, "train_acc": float(np.mean(acc[-every:])), "sec": round(time.time() - t0, 1), **ev}
             curve.append(rec); print(arm_name, seed, step, f"in {np.mean(ev['in']):.3f} ood {np.mean(ev['ood']):.3f}" +
                                       (f" cut {np.mean(ev['in_cut']):.3f} shuf {np.mean(ev['in_shuf']):.3f} mi {ev.get('mi_A', 0):.2f}" if "in_cut" in ev else ""), flush=True)
+    for c in curve[:-1]: c.pop("code", None)  # словарь речи — только в последней точке
     info = {"arm": arm_name, **arm, "seed": seed, "steps": steps, "H_pair": HP, "H_solo": solo_H(K) if arm["mode"] == "solo" else None,
             "params": nparams(2 * D + NT, solo_H(K), 0) if arm["mode"] == "solo" else (1 if arm.get("clone") else 2) * nparams(pin(K), HP, K), "tasks": NAMES, "curve": curve}
     json.dump(info, open(os.path.join(out, f"{arm_name}_s{seed}.json"), "w"), ensure_ascii=False)
