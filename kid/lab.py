@@ -66,6 +66,11 @@ CFG = {
     # MATMUL-2, вторая разведка (14.12, после пилота): ветви для уроков матриц (KID_TASKS=matmul), каждая меняет одно против g7_msb_df
     "g7h180_msb_df": dict(cell="gru", H=180, train_len=7, order="msb", dreamfresh=1),                    # мозг вдвое шире
     "g7_msb_df_ms60": dict(cell="gru", H=90, train_len=7, order="msb", dreamfresh=1, maxstage_new=60),   # новые уроки (ступени ≥ 24) — до 60 дней вместо 15
+    # DUP — удвоение мозга ×2, как удвоение генов (слова автора 14.12.2026; kid/dup.py, docs/2026-12-14_kid_dup.md): на входе в ступень из dup_at
+    "g7_msb_df_dup": dict(cell="gru", H=90, train_len=7, order="msb", dreamfresh=1, dup_at=(24,), dup_split="rand"),       # 90 → 180 на уроке матриц
+    "g7_msb_df_dup0": dict(cell="gru", H=90, train_len=7, order="msb", dreamfresh=1, dup_at=(24,), dup_split="half"),      # контроль: копии одинаковы
+    "g7h45_msb_df_dup2": dict(cell="gru", H=45, train_len=7, order="msb", dreamfresh=1, dup_at=(12, 24), dup_split="rand"), # два удвоения: 45 → 90 → 180
+    "g7_msb_df_grow": dict(cell="gru", H=90, train_len=7, order="msb", dreamfresh=1, dup_at=(24,), dup_split="fresh"),     # контроль: +90 новых нейронов, не копии
     # волна 13 (14.12) — поиск апгрейдов 14.12, № 17 (LAWA/EMA): тень весов только для считывания в конце жизни, обучение то же, что у g7_msb;
     # в одном прогоне три считывания: сырые веса, тень (EMA, β = 0,999) и контроль — один снимок с тем же средним лагом (~1000 шагов)
     "g7_msb_ema": dict(cell="gru", H=90, train_len=7, order="msb", ema=.999),
@@ -125,7 +130,9 @@ def life(cfg, seed, days, out):
             if net.t % 100 == 0: lagq.append((net.t, {k: v.copy() for k, v in net.p.items()})); del lagq[:-nlag]
         return P
     net.step = step
-    hist = []
+    hist = []; dups = []
+    if c.get("dup_at"):
+        import dup; assert c["cell"] == "gru" and not c.get("ema") and not c["noise"], "DUP — только для GRU без тени и шума"
     stage = sd = 0; mood = 0.; best = [0.] * F; mem, prio = [], []; log = []; first_all = None
     def mmlen():  # MATMUL-2: точность новых задач (24–28) на числах ровно этой длины; зерно 4545 заново — те же числа в каждом замере; обучение не трогает
         mr = np.random.default_rng(4545)
@@ -204,6 +211,10 @@ def life(cfg, seed, days, out):
         if stage < F - 1 and (ev[stage]["acc"] >= .9 or sd >= (c.get("maxstage_new", 15) if stage >= 24 else 15)):  # maxstage_new — MATMUL-2, ветвь ms60
             stage += 1; sd = 0; rec["unlocked_day"] = day
             if hasattr(net, "grow") and not c.get("onion_free"): net.grow()
+            if stage in c.get("dup_at", ()):  # DUP: удвоение на входе в ступень; α — свой поток (seed, ступень), потоки обучения не трогает
+                Xp, _ = batch(np.random.default_rng(4547), list(range(F)) * 4, nd=7); P0 = net.fwd(Xp)[1]
+                dup.double(net, np.random.default_rng([seed, stage, 4548]), c["dup_split"]); dups.append(day)
+                rec["dup"] = {"H": kid2.H, "maxdP": float(np.abs(net.fwd(Xp)[1] - P0).max())}  # проверка: функция сохранена
         elif stage == F - 1 and first_all is None: first_all = day
     def fin():  # итог в конце жизни по текущим весам net.p (волна 13: тот же расчёт для тени и снимка)
         ev = evaluate(net, tests)
@@ -252,6 +263,23 @@ def life(cfg, seed, days, out):
                         X, Y = enc([x for x, _ in pr], [y for _, y in pr], f, L)
                         ms.setdefault(str(f), {})[f"{kind}{L}"] = float((net.fwd(X)[1].argmax(1) == Y).mean())
             extra["mm_struct"] = ms
+        if c.get("dup_at"):  # DUP: расхождение копий последнего удвоения и сжатие на одну копию (что она одна несёт из старого и нового)
+            def oldnew():
+                e = evaluate(net, tests); ml = mmlen()
+                return {"old": float(np.mean([e[f]["acc"] for f in range(F - 5)])) if kid2.TASKS == "matmul" else float(np.mean([x["acc"] for x in e])),
+                        "new47": {f: float(np.mean([ml[f][str(d)] for d in (4, 5, 6, 7)])) for f in ml} if kid2.TASKS == "matmul" else {}}
+            dd = {"days": dups, "H": kid2.H}
+            if dups:
+                H2 = kid2.H // 2; dd["full"] = oldnew(); raw = net.p
+                if c["dup_split"] == "fresh":  # что несут старые нейроны без новых
+                    net.p = dup.old_only(raw); kid2.H = H2; dd["old_only"] = oldnew(); kid2.H = 2 * H2
+                else:  # копии последнего удвоения: расхождение входов и состояний, плоский канал, сжатие на копию A и на B
+                    Xp, _ = batch(np.random.default_rng(4549), list(range(F)) * 20, nd=7); hT = net.fwd(Xp)[0][1]
+                    dd["wdiv"] = dup.wdiv(raw); dd["sdiv"] = float(np.abs(hT[:, :H2] - hT[:, H2:]).mean() / (np.abs(hT).mean() + 1e-12)); dd["canc"] = dup.canc(raw)
+                    for nm, h in (("A", 0), ("B", 1)):
+                        net.p = dup.collapse(raw, h); kid2.H = H2; dd[nm] = oldnew(); kid2.H = 2 * H2
+                net.p = raw
+            extra["dup"] = dd
         return {"ign": float(np.mean([1 - e["acc"] for e in ev])), "self": float(np.mean([e["self"] for e in ev])),
                       "ood": float(np.mean([e["ood"] for e in ev])), "ood10": float(np.mean(o10)), "ood10_per": o10, "ood13": float(np.mean(o13)), "ood13_per": o13,
                       "T": Tb, "self_T": max(0., selfT(Tb)), "per": [[round(e["acc"], 3), round(e["self"], 3), round(e["ood"], 3)] for e in ev], **extra}

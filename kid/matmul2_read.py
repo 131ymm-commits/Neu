@@ -3,7 +3,7 @@ python3 kid/matmul2_read.py ПАПКИ_С_МАТРИЦАМИ... --base ПАПК�
 Читает summary_s*.json и log_s*.jsonl из kid/lab.py. Задачи 0–23 — прежние, 24–28 — новые (строка на столбец, 4 клетки 2×2).
 Печатает: дни открытия и освоения новых задач, итог по новым задачам (решено = точность ≥ 0,9 на обычном тесте),
 точность по длинам (mm_len), динамику через каждые 25 дней, прежние 24 задачи против архива (незнание, самообман, 10 и 13 цифр),
-и мощность сравнения «с матрицами против без» для наименьших интересных эффектов (симуляция t-критерия Уэлча на разбросе пилота и архива).
+раздел 7 — удвоение мозга (DUP, kid/dup.py), если оно было, и мощность сравнения «с матрицами против без» для наименьших интересных эффектов (симуляция t-критерия Уэлча на разбросе пилота и архива).
 """
 import glob, json, os, sys
 import numpy as np
@@ -131,6 +131,43 @@ def main():
                     p = welch_power(e, s_, s_, n, n); pw[f"{k}_d{e}_n{n}"] = p
                     print(f"  {k}: эффект {e}, ст. откл. {s_:.4f} (большее из двух), сидов {n}+{n}: мощность {p:.2f}")
         res["power"] = pw
+    # 7. DUP — удвоение мозга (kid/dup.py; docs/2026-12-14_kid_dup.md): копии последнего удвоения, сжатие на копию, контроль «новые нейроны»
+    if any("dup" in s["final"] for s in runs):
+        print("\n7. Удвоение (DUP): дни удвоения, проверка функции, расхождение копий, плоский канал, сжатие на копию A / B:")
+        nf = lambda d: float(np.mean(list(d["new47"].values())))
+        rows = []; neo = 0
+        for s in runs:
+            dd = s["final"]["dup"]; mx = [r["dup"]["maxdP"] for r in s["log"] if "dup" in r]
+            row = {"seed": s["seed"], "days": dd["days"], "H": dd["H"], "maxdP": max(mx) if mx else None, "full_old": dd.get("full", {}).get("old"),
+                   "full_new47": nf(dd["full"]) if "full" in dd else None}
+            if "A" in dd:
+                row.update({k: dd[k] for k in ("wdiv", "sdiv")}); row["canc_mean"], row["canc_max"] = dd["canc"]
+                for nm in ("A", "B"): row[f"{nm}_old"] = dd[nm]["old"]; row[f"{nm}_new47"] = nf(dd[nm])
+                do = {nm: row["full_old"] - row[f"{nm}_old"] for nm in "AB"}; dn = {nm: row["full_new47"] - row[f"{nm}_new47"] for nm in "AB"}
+                keep_old = lambda x: do[x] <= .05 and dn[x] >= .2; keep_new = lambda x: dn[x] <= .05 and do[x] >= .2
+                row["neo"] = bool((keep_old("A") and keep_new("B")) or (keep_old("B") and keep_new("A"))); neo += row["neo"]
+                print(f"  сид {s['seed']}: удвоения на днях {dd['days']} → H {dd['H']}; max|ΔP| {row['maxdP']:.1e}; расхождение входов {row['wdiv']:.3e}, состояний {row['sdiv']:.3e}; "
+                      f"канал ср. {row['canc_mean']:.2f} наиб. {row['canc_max']:.2f}; целиком: старые {row['full_old']:.3f}, новые 4–7 {row['full_new47']:.3f}; "
+                      f"копия A: {row['A_old']:.3f} / {row['A_new47']:.3f}; копия B: {row['B_old']:.3f} / {row['B_new47']:.3f}; неофункц. {row['neo']}")
+            elif "old_only" in dd:
+                row["oo_old"] = dd["old_only"]["old"]; row["oo_new47"] = nf(dd["old_only"])
+                print(f"  сид {s['seed']}: рост на днях {dd['days']} → H {dd['H']}; max|ΔP| {row['maxdP']:.1e}; целиком: старые {row['full_old']:.3f}, новые 4–7 {row['full_new47']:.3f}; "
+                      f"только старые нейроны: {row['oo_old']:.3f} / {row['oo_new47']:.3f}")
+            else: print(f"  сид {s['seed']}: удвоения не было (ступень не открыта)")
+            rows.append(row)
+        if any("A" in s["final"]["dup"] for s in runs):
+            print(f"  неофункционализация (одна копия держит старое и теряет новое ≥ 0,2, другая наоборот): {neo} сидов из {len(runs)}")
+        res["dup"] = rows
+        if base:  # до удвоения жизнь та же, что у базы с тем же сидом (если база — тот же малыш без удвоения): бит в бит по журналу
+            bl = {s["seed"]: s["log"] for s in load(base)}; same = []
+            for s in runs:
+                if s["seed"] in bl and s["final"]["dup"]["days"]:
+                    d0 = s["final"]["dup"]["days"][0]
+                    a = [json.dumps({k: v for k, v in r.items() if k != "dup"}, sort_keys=True) for r in s["log"][:d0]]
+                    b = [json.dumps(r, sort_keys=True) for r in bl[s["seed"]][:d0]]
+                    same.append((s["seed"], a == b))
+            print(f"  журнал до дня удвоения совпадает с базой того же сида бит в бит: {sum(x for _, x in same)} из {len(same)} {same}")
+            res["predup_same"] = same
     if jout: json.dump(res, open(jout, "w"), ensure_ascii=False, indent=1)
 
 
