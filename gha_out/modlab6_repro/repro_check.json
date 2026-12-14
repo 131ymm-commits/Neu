@@ -1,0 +1,45 @@
+{
+ "by_seed": {
+  "10": {
+   "final_equal": false,
+   "curve_equal": false
+  },
+  "11": {
+   "final_equal": false,
+   "curve_equal": false
+  },
+  "12": {
+   "final_equal": false,
+   "curve_equal": true
+  },
+  "13": {
+   "final_equal": true,
+   "curve_equal": true
+  },
+  "14": {
+   "final_equal": false,
+   "curve_equal": false
+  },
+  "15": {
+   "final_equal": true,
+   "curve_equal": true
+  },
+  "16": {
+   "final_equal": false,
+   "curve_equal": false
+  },
+  "17": {
+   "final_equal": true,
+   "curve_equal": true
+  },
+  "18": {
+   "final_equal": false,
+   "curve_equal": false
+  },
+  "19": {
+   "final_equal": true,
+   "curve_equal": true
+  }
+ },
+ "all_final_equal": false
+}
