@@ -216,10 +216,21 @@ def life(cfg, seed, days, out):
     return summ
 
 
+def _one(job):  # один сид в отдельном процессе (LAB_PAR); числа те же, что при последовательном прогоне — сид задаёт все потоки случайных чисел
+    name, s, days, out = job
+    return s, life(CFG[name], s, days, out)["final"]
+
+
 if __name__ == "__main__":
     name, s0, s1, days, out = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
     os.makedirs(out, exist_ok=True); t0 = time.time()
-    for s in range(s0, s1 + 1):
-        if os.path.exists(os.path.join(out, f"summary_s{s}.json")): continue
-        r = life(CFG[name], s, days, out)["final"]
+    todo = [(name, s, days, out) for s in range(s0, s1 + 1) if not os.path.exists(os.path.join(out, f"summary_s{s}.json"))]
+    par = int(os.environ.get("LAB_PAR", 1))  # 14.12: на раннере 4 ядра, сид — один поток; задание ставит OPENBLAS_NUM_THREADS=1
+    def report(s, r):
         print(f"{name} сид {s}: незн {r['ign']:.3f} самообм {r['self']:.3f} 5-значные {r['ood']:.3f}  ({time.time() - t0:.0f} с)", flush=True)
+    if par > 1:  # пул закрывается при выходе из with — результаты читаются внутри
+        from multiprocessing import get_context
+        with get_context("fork").Pool(par) as pool:
+            for s, r in pool.imap_unordered(_one, todo): report(s, r)
+    else:
+        for job in todo: report(*_one(job))
