@@ -1,0 +1,15 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+Traceback (most recent call last):
+  File "/home/runner/work/Neu/Neu/kid/lab_compare.py", line 80, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/Neu/Neu/kid/lab_compare.py", line 40, in main
+    D = {os.path.basename(d.rstrip("/")): load(d) for d in dirs}
+                                          ~~~~^^^
+  File "/home/runner/work/Neu/Neu/kid/lab_compare.py", line 26, in load
+    r[f"ood10:{k}"] = f["ood10_per"][k]; r[f"ign:{k}"] = 1 - f["per"][k][0]
+                      ~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+задание lab567_compare завершилось с ошибкой
