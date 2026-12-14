@@ -44,6 +44,9 @@ DAY = int(os.environ.get("KID_DAY", 20000)); NIGHT = DAY; B = 32; MASTER = .9; M
 # KID_EMA — тень весов для считывания (волна 13): обучение и потоки чисел не трогает. Без этих ключей рост идёт бит в бит как прежде.
 ORDER = os.environ.get("KID_ORDER", "lsb"); DREAMFRESH = int(os.environ.get("KID_DREAMFRESH", 0)); EMA = float(os.environ.get("KID_EMA", 0))
 assert ORDER in ("lsb", "msb") and DREAMFRESH in (0, 1) and 0 <= EMA < 1
+# KID_GROW — ступень, на входе в которую мозг дорастает +H новых нейронов (слова автора 14.12.2026: «давай новые уроки. давай растить дальше»):
+# как ветвь grow волны DUP (kid/lab.py, dup_split="fresh"; R на матрицах 0,597 против 0,386 без роста, docs/2026-12-14_kid_dup.md). Без ключа — бит в бит как прежде.
+GROW = int(os.environ.get("KID_GROW", -1))
 
 
 def batch(rng, fams, nd=None, lo_d=1):
@@ -157,6 +160,27 @@ def grow(a, k):  # дорастить входные строки Wx под но
     return a
 
 
+def _setH(h):
+    """H — и в этом модуле, и в импортированном kid2 (его читают gru.GRU и kid/dup.py; при запуске python3 kid2.py это разные объекты модуля)."""
+    global H
+    import kid2; H = kid2.H = int(h)
+
+
+def grow_brain(nets, meta):
+    """KID_GROW: малыш и близнец дорастают +H новых нейронов на входе в ступень — kid/dup.py, double(split="fresh"), как ветвь grow волны DUP:
+    случайные входы, нулевые выходы, функция сохраняется (проверка — max|ΔP| на зонде 4547, как в kid/lab.py). Зёрна — свои потоки
+    [день, ступень, 4548] у малыша и [день, ступень, 4549] у близнеца; потоки обучения не трогает. Тень весов (KID_EMA) растёт теми же новыми нейронами."""
+    import dup
+    Xp, _ = batch(np.random.default_rng(4547), list(range(F)) * 4, nd=7); out = {}
+    for who, salt in (("kid", 4548), ("twin", 4549)):
+        n = nets[who]; H0 = n.p["Wo"].shape[0]; _setH(H0); P0 = n.fwd(Xp)[1]  # H — свой у каждой сети: малыш уже вырос, близнец ещё нет
+        dup.double(n, np.random.default_rng([meta["day"], meta["stage"], salt]), "fresh"); _setH(2 * H0)
+        if hasattr(n, "ema"): n.ema = dup._fresh(n.ema, {k: n.p[k][:, H0:] for k in dup.IN_K + dup.U_K})
+        out[who] = {"H": int(n.p["Wo"].shape[0]), "maxdP": float(np.abs(n.fwd(Xp)[1] - P0).max())}
+    _setH(out["kid"]["H"]); meta["H"] = H; meta["grown"] = {"day": meta["day"], "stage": meta["stage"], "split": "fresh", **out}
+    return out
+
+
 def _net():
     if CELL == "gru":
         from gru import GRU; return GRU
@@ -167,6 +191,7 @@ def load(path):
     Net = _net()
     z0 = np.load(os.path.join(path, "state.npz")); meta = json.load(open(os.path.join(path, "meta.json"))); nets = {}
     z = {k: grow(z0[k], k) for k in z0.files}
+    if "kid.Wo" in z: _setH(z["kid.Wo"].shape[0])  # мозг, выросший по KID_GROW, — H из состояния
     for who in ("kid", "twin"): meta["best"][who] += [0] * (F - len(meta["best"][who]))
     for who in ("kid", "twin"):
         n = Net(np.random.default_rng(0)); n.p = {k: z[f"{who}.{k}"] for k in Net.K}
@@ -230,6 +255,7 @@ def run(days, out, state, budget):
             tot = sum(T["n"]); ucb = [(T["r"][j] / T["n"][j] + .3 * np.sqrt(np.log(tot + 1) / T["n"][j])) if T["n"][j] else 9 for j in range(len(T["arms"]))]
             T["cur"] = int(np.argmax(ucb)); rec["teacher"] = {"arm_used": T["arms"][i], "days": meta["sd"], "next_arm": T["arms"][T["cur"]]}
             meta["stage"] += 1; meta["sd"] = 0; rec["unlocked"] = FAM[meta["stage"]][0]
+            if meta["stage"] == GROW and "grown" not in meta: rec["grow"] = grow_brain(nets, meta)
         open(logp, "a").write(json.dumps(rec, ensure_ascii=False) + "\n")
         k, t = rec["kid"], rec["twin"]
         print(f"день {rec['day']:4d} «{rec['stage_name']}»: малыш незн {k['ignorance']:.3f} самообм {k['self_deception']:.3f} вне {k['ood']:.3f} забыв {k['forgetting']:.3f}"
