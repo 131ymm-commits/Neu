@@ -40,6 +40,9 @@ def load(spec):
     return name, out
 
 
+from tstat import paired_t
+
+
 def ci(a, b, rng):
     a, b = np.array(a, float), np.array(b, float); pt = a.mean() - b.mean()
     bs = [rng.choice(a, len(a)).mean() - rng.choice(b, len(b)).mean() for _ in range(4000)]
@@ -72,6 +75,9 @@ def main():
                   "median_open": float(np.median(vals["open"]))}
         if n != base:
             res[n]["minus_base"] = {m: ci(vals[m], [D[base][s][m] for s in sorted(D[base])], rng) for m in metrics}
+            common = sorted(set(rows) & set(D[base]))  # ERRORS № 402: парный t-интервал по общим сидам (ddof 1, t₀,₉₇₅); прежнее поле не меняется
+            res[n]["minus_base_pt"] = {m: paired_t([rows[s][m] - D[base][s][m] for s in common]) for m in metrics}
+            res[n]["n_paired"] = len(common)
     g = guess10(); res["_base"] = base; res["_key_tasks"] = {str(k): FAM[k][0] for k in KEY}; res["_guess10"] = g
     json.dump(res, open(outp, "w"), ensure_ascii=False, indent=1)
     show = [m for m in SCAL[:-1] if m in metrics]
@@ -82,6 +88,7 @@ def main():
         print(line)
         if n != base:
             print("    Δ " + "; ".join(f"{m} {r['minus_base'][m]}" for m in show + ["open"]))
+            print(f"    Δ парный t (сидов {r['n_paired']}; № 402) " + "; ".join(f"{m} {r['minus_base_pt'][m]}" for m in show + ["open"]))
     print("трудные задачи (среднее по сидам): 10 цифр / 5 цифр / незнание на 1–3")
     for k in KEY:
         print(f"  {FAM[k][0]:28s} угадывание {g[k]:.3f} | " + " ".join(

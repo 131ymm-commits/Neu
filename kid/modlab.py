@@ -17,6 +17,7 @@ import argparse, glob, json, os, sys, time
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kid2
+from tstat import paired_t
 
 LENS = (1, 2, 3, 5, 7, 10, 13)  # обучение — длины 1–7; 10 и 13 — вне обучения
 B = 32
@@ -75,8 +76,8 @@ def tests_count(m):  # не зависят от сида; 200 чисел на д
     return out
 
 
-def probe_count(m):  # MODLAB-6: зонд снимков; свой поток (7000 + m), не 5000 + m и не 6000 + m; 200 чисел на длину
-    r = np.random.default_rng(7000 + m)
+def probe_count(m, seed=None):  # MODLAB-6: зонд снимков; свой поток (7000 + m), не 5000 + m и не 6000 + m; 200 чисел на длину
+    r = np.random.default_rng(7000 + m if seed is None else seed)  # второй, независимый зонд (№ 401, п. 5.3 проверки) — поток 7500 + m
     out = {}
     for L in PROBE:
         X, _ = batch(r, 200, m, nd=L); out[L] = (X, count_labels(X, m))
@@ -136,7 +137,7 @@ def run(job):
     rc = np.random.default_rng([seed, m, 2])           # только для контроля noise; потоки инициализации и чисел не трогает
     T = {L: (add_clock(flip(X, order), clock, m, rc), Y) for L, (X, Y) in tests(m).items()}
     if task == "count": T = tests_count(m)
-    if ck: Pr = probe_count(m)
+    if ck: Pr = probe_count(m); Pr2 = probe_count(m, 7500 + m)
     curve = []; snaps = []
     for it in range(1, steps + 1):
         X, Y = batch(rng, B, m)
@@ -148,6 +149,7 @@ def run(job):
         if ck and it % ck == 0:  # снимок: только чтение весов; потоки чисел и веса не трогает
             snaps.append({"step": it, "in": [acc(net, *T[L]) for L in range(1, TMAX + 1)],
                           "probe_acc": [acc(net, *Pr[L]) for L in PROBE], "probe_nll": [nll(net, *Pr[L]) for L in PROBE],
+                          "probe2_acc": [acc(net, *Pr2[L]) for L in PROBE],
                           "meas": [acc(net, *T[L]) for L in MEAS]})
         if it % (steps // 10) == 0:
             curve.append({"step": it, **{f"acc{L}": acc(net, *T[L]) for L in CURVE}})
@@ -189,6 +191,7 @@ def summary_clocks(out, R):
                 d = np.array([by[a][s]["final"][f"acc{L}"] - by[b][s]["final"][f"acc{L}"] for s in common])
                 sd = float(np.std([rng.choice(d, len(d)).mean() for _ in range(4000)]))
                 row[f"{a}_minus_{b}{L}"] = [round(float(d.mean()), 4), round(float(d.mean()) - 1.96 * sd, 4), round(float(d.mean()) + 1.96 * sd, 4)]
+                row[f"{a}_minus_{b}{L}_pt"] = paired_t(d)  # ERRORS № 402: парный t (ddof 1); прежнее поле не меняется
             lines.append(f"      {a} − {b} (пары по сиду, n = {len(common)}): " + "; ".join(f"{L} цифр {row[f'{a}_minus_{b}{L}']}" for L in (MID, INMAX, KEY, FAR)))
         res[str(m)] = row
     json.dump(res, open(os.path.join(out, "summary.json"), "w"), ensure_ascii=False, indent=1)
@@ -215,32 +218,76 @@ def summary_count(out, R):
     open(os.path.join(out, "summary.txt"), "w").write("\n".join(lines) + "\n"); print("\n".join(lines))
 
 
-RULES = ("final", "probe_acc", "probe_first", "probe_nll", "rand", "oracle")
+RULES = ("final", "probe_tie", "probe_nll", "probe_acc", "probe_first", "first_cand", "last_cand", "rand", "oracle")
 
 
 def select(r):
     """MODLAB-6: правила выбора снимка одного прогона. Кандидаты — снимки с точностью ≥ 0,99 на каждой длине 1–13 (только длины обучения).
-    Правила видят только зонд 14–16 и длины обучения; мера 17–28 читается после выбора (первая линза). Без кандидатов все правила = final."""
+    Правила видят только зонд 14–16 и длины обучения; мера 17–28 в выбор не входит (первая линза).
+    probe_tie — все кандидаты с наибольшим числом верных на зонде (равенства — по целым, № 401), мера — среднее по ним; probe_acc и probe_first —
+    поздний и ранний из них (описательно: при насыщении зонда probe_acc ≈ final); probe_nll — наименьший NLL зонда (из равных — поздний);
+    first_cand, last_cand — контроли по времени; rand — все кандидаты (ожидание случайного выбора); oracle — лучший по мере (граница, только по кандидатам).
+    Без кандидатов все правила = final."""
     S = r["snaps"]; sol = [float(min(x["meas"]) >= .9) for x in S]; mm = [float(np.mean(x["meas"])) for x in S]
-    pa = [float(np.mean(x["probe_acc"])) for x in S]; pn = [float(np.mean(x["probe_nll"])) for x in S]
+    pc = [int(round(sum(x["probe_acc"]) * 200)) for x in S]; pa = [c / (200 * len(PROBE)) for c in pc]
+    pn = [float(np.mean(x["probe_nll"])) for x in S]
+    p2 = [float(np.mean(x["probe2_acc"])) for x in S] if "probe2_acc" in S[0] else None
     cand = [i for i, x in enumerate(S) if min(x["in"]) >= .99]
     assert S[-1]["step"] == r["steps"] and S[-1]["meas"] == [r["final"][f"acc{L}"] for L in MEAS]  # последний снимок — это итог
-    pick = {"final": len(S) - 1}
+    last = len(S) - 1
     if cand:
-        b = max(pa[i] for i in cand); pick["probe_acc"] = max(i for i in cand if pa[i] == b); pick["probe_first"] = min(i for i in cand if pa[i] == b)
-        bn = min(pn[i] for i in cand); pick["probe_nll"] = max(i for i in cand if pn[i] == bn)
+        b = max(pc[i] for i in cand); tie = [i for i in cand if pc[i] == b]; bn = min(pn[i] for i in cand)
+        pick = {"final": [last], "probe_tie": tie, "probe_nll": [max(i for i in cand if pn[i] == bn)], "probe_acc": [tie[-1]], "probe_first": [tie[0]],
+                "first_cand": [cand[0]], "last_cand": [cand[-1]], "rand": cand}
     else:
-        pick.update(probe_acc=len(S) - 1, probe_first=len(S) - 1, probe_nll=len(S) - 1)
-    out = {k: {"solved": sol[i], "mean": mm[i], "step": S[i]["step"], "promise": pa[i], "gap": pa[i] - mm[i]} for k, i in pick.items()}
-    C = cand or [len(S) - 1]  # ожидание случайного кандидата и граница «оракул» — по тем же кандидатам
-    out["rand"] = {"solved": float(np.mean([sol[i] for i in C])), "mean": float(np.mean([mm[i] for i in C])), "n_cand": len(cand)}
+        pick = {k: [last] for k in RULES if k != "oracle"}
+    out = {}
+    for k, I in pick.items():
+        x = {"solved": float(np.mean([sol[i] for i in I])), "mean": float(np.mean([mm[i] for i in I])), "promise": float(np.mean([pa[i] for i in I])),
+             "gap": float(np.mean([pa[i] - mm[i] for i in I])), "n_set": len(I), "is_final": I == [last]}
+        if len(I) == 1: x["step"] = S[I[0]]["step"]
+        if p2 is not None:  # проклятие победителя самого зонда: зонд у выбранного минус свежий зонд тех же длин
+            x["promise2"] = float(np.mean([p2[i] for i in I])); x["curse"] = float(np.mean([pa[i] - p2[i] for i in I]))
+        out[k] = x
+    C = cand or [last]
     out["oracle"] = {"solved": max(sol[i] for i in C), "mean": max(mm[i] for i in C)}
+    out["rand"]["n_cand"] = len(cand); out["_cand_sol"] = [sol[i] for i in C]; out["_tie_n"] = len(pick["probe_tie"])
     return out
 
 
+def p_rule_vs_rand(A, seeds, rule, draws=100000, seed=0):
+    """Тест «правило выбирает как случайный кандидат»: при нуле набор правила у сида — случайное подмножество кандидатов того же размера.
+    Статистика — среднее по сидам (доля решённых у набора правила − доля решённых среди кандидатов). Двусторонний p, оценка Монте-Карло."""
+    rng = np.random.default_rng(seed)
+    obs = float(np.mean([A[s][rule]["solved"] - A[s]["rand"]["solved"] for s in seeds]))
+    null = np.zeros(draws)
+    for s in seeds:
+        c = np.asarray(A[s]["_cand_sol"], float); k = A[s][rule]["n_set"]; q = c.mean()
+        if k >= len(c) or q in (0., 1.): continue  # набор = все кандидаты или все одинаковы: вклад при нуле 0
+        if k == 1: null += c[rng.integers(0, len(c), draws)] - q
+        else:  # случайные k из кандидатов без возвращения: k наименьших случайных ключей, по 10 000 повторов за раз
+            for j in range(0, draws, 10000):
+                idx = np.argpartition(rng.random((min(10000, draws - j), len(c))), k - 1, axis=1)[:, :k]
+                null[j:j + len(idx)] += c[idx].mean(1) - q
+    null /= len(seeds)
+    return {"stat": round(obs, 4), "p_two_sided_mc": float((np.abs(null) >= abs(obs) - 1e-12).mean()), "draws": draws}
+
+
+def p_sign_exact(d):
+    """Точный двусторонний тест знаков для разностей из {−1, 0, 1} (полный перебор биномиального распределения ненулевых)."""
+    from math import comb
+    d = [int(round(x)) for x in d]; assert set(d) <= {-1, 0, 1}
+    n = sum(1 for x in d if x); k = sum(1 for x in d if x > 0)
+    if n == 0: return {"n_discordant": 0, "plus": 0, "p_two_sided_exact": 1.0}
+    tail = sum(comb(n, i) for i in range(0, min(k, n - k) + 1)) / 2 ** n
+    return {"n_discordant": n, "plus": k, "p_two_sided_exact": min(1., 2 * tail)}
+
+
 def summary_ckpt(out, C):
-    """MODLAB-6: по плечу wd — доля решённых (каждая длина 17–28 ≥ 0,9) и среднее 17–28 по правилам выбора снимка;
-    парные разности по сиду (правило − rand, правило − final; плечо wd − плечо 0 при одном правиле); интервал — точка ± 1,96·ст. откл. бутстрепа по сидам."""
+    """MODLAB-6: по плечу wd — доля решённых (каждая длина 17–28 ≥ 0,9) и среднее 17–28 по правилам выбора снимка.
+    Решения (план docs/2026-12-14_modlab6.md): P1 probe_nll − rand, P2 probe_tie − rand — тест «как случайный кандидат» (Монте-Карло);
+    P3 final при wd w* − при wd 0 — точный тест знаков. Описательно: разности с интервалом бутстрепа (точка ± 1,96·ст. откл.) и парным t (№ 402)."""
+    assert len({r["m"] for r in C}) == 1 and len({r["steps"] for r in C}) == 1 and len({r.get("tmax") for r in C}) == 1, "в папке разные m, шаги или длины"
     rng = np.random.default_rng(0); res = {}; lines = []
     def ci(d):
         d = np.asarray(d, float); sd = float(np.std([rng.choice(d, len(d)).mean() for _ in range(4000)]))
@@ -249,30 +296,45 @@ def summary_ckpt(out, C):
     for r in C:
         arms.setdefault(str(r.get("wd", 0.)), {})[r["seed"]] = select(r)
     for w in sorted(arms, key=float):
-        A = arms[w]; seeds = sorted(A); x = {"n": len(seeds), "seeds": seeds}
-        lines.append(f"wd {w}, сидов {len(seeds)}: правило — доля решённых 17–28 / среднее 17–28 / медиана шага снимка / обещание зонда − мера")
+        A = arms[w]; seeds = sorted(A); x = {"n": len(seeds), "seeds": seeds, "n_no_cand": sum(A[s]["rand"]["n_cand"] == 0 for s in seeds),
+                                         "n_cand_median": float(np.median([A[s]["rand"]["n_cand"] for s in seeds])),
+                                         "tie_n_by_seed": [A[s]["_tie_n"] for s in seeds]}
+        lines.append(f"wd {w}, сидов {len(seeds)} (без кандидатов {x['n_no_cand']}): правило — доля решённых 17–28 / среднее 17–28 / "
+                     f"медиана шага / обещание зонда − мера / совпал с итогом у сидов")
         for k in RULES:
-            x[k] = {"solved": float(np.mean([A[s][k]["solved"] for s in seeds])), "mean": float(np.mean([A[s][k]["mean"] for s in seeds])),
-                    "by_seed_solved": [A[s][k]["solved"] for s in seeds]}
-            if "step" in A[seeds[0]][k]:
-                x[k]["median_step"] = float(np.median([A[s][k]["step"] for s in seeds])); x[k]["gap"] = float(np.mean([A[s][k]["gap"] for s in seeds]))
-            lines.append(f"   {k:11s} {x[k]['solved']:.3f} / {x[k]['mean']:.3f}" + (f" / {x[k]['median_step']:.0f} / {x[k]['gap']:+.3f}" if "gap" in x[k] else ""))
-        x["n_cand_median"] = float(np.median([A[s]["rand"]["n_cand"] for s in seeds]))
-        for a in ("probe_nll", "probe_acc", "probe_first", "oracle"):
+            y = {"solved": float(np.mean([A[s][k]["solved"] for s in seeds])), "mean": float(np.mean([A[s][k]["mean"] for s in seeds])),
+                 "by_seed_solved": [A[s][k]["solved"] for s in seeds]}
+            if k != "oracle":
+                y["gap"] = float(np.mean([A[s][k]["gap"] for s in seeds])); y["n_is_final"] = sum(A[s][k]["is_final"] for s in seeds)
+                st = [A[s][k].get("step") for s in seeds]; y["by_seed_step"] = st
+                if all(v is not None for v in st): y["median_step"] = float(np.median(st))
+                if "curse" in A[seeds[0]][k]: y["curse"] = float(np.mean([A[s][k]["curse"] for s in seeds]))
+            x[k] = y
+            lines.append(f"   {k:11s} {y['solved']:.3f} / {y['mean']:.3f}" + (f" / {y.get('median_step', float('nan')):.0f} / {y['gap']:+.3f} / {y['n_is_final']}" if k != "oracle" else "")
+                         + (f"; проклятие победителя зонда {y['curse']:+.4f}" if "curse" in y else ""))
+        for a in ("probe_tie", "probe_nll", "probe_acc", "probe_first", "first_cand", "last_cand", "oracle"):
             for b in ("rand", "final"):
                 for f in ("solved", "mean"):
-                    x[f"{a}_minus_{b}_{f}"] = ci([A[s][a][f] - A[s][b][f] for s in seeds])
-            lines.append(f"   {a} − rand: решено {x[f'{a}_minus_rand_solved']}, среднее {x[f'{a}_minus_rand_mean']}; "
-                         f"{a} − final: решено {x[f'{a}_minus_final_solved']}, среднее {x[f'{a}_minus_final_mean']}")
+                    d = [A[s][a][f] - A[s][b][f] for s in seeds]
+                    x[f"{a}_minus_{b}_{f}"] = ci(d); x[f"{a}_minus_{b}_{f}_pt"] = paired_t(d)
+        for a in ("probe_tie", "probe_nll", "probe_acc", "probe_first", "first_cand", "last_cand"):
+            x[f"test_{a}_vs_rand"] = p_rule_vs_rand(A, seeds, a)
+        lines.append(f"   P1 probe_nll − rand: решено {x['probe_nll_minus_rand_solved']}, тест {x['test_probe_nll_vs_rand']}")
+        lines.append(f"   P2 probe_tie − rand: решено {x['probe_tie_minus_rand_solved']}, тест {x['test_probe_tie_vs_rand']}")
+        for a in ("probe_acc", "probe_first", "first_cand", "last_cand"):
+            lines.append(f"   {a} − rand (описательно): решено {x[f'{a}_minus_rand_solved']}, тест {x[f'test_{a}_vs_rand']}")
         res[w] = x
     base = arms.get("0.0")
     for w in sorted(arms, key=float):
         if w == "0.0" or base is None: continue
         common = sorted(set(arms[w]) & set(base))
-        for k in ("final", "probe_nll"):
+        for k in ("final", "probe_tie", "probe_nll"):
             for f in ("solved", "mean"):
-                res[w][f"{k}_wd_minus_0_{f}"] = ci([arms[w][s][k][f] - base[s][k][f] for s in common])
-            lines.append(f"   wd {w} − wd 0 ({k}, пары по сиду, n = {len(common)}): решено {res[w][f'{k}_wd_minus_0_solved']}, среднее {res[w][f'{k}_wd_minus_0_mean']}")
+                d = [arms[w][s][k][f] - base[s][k][f] for s in common]
+                res[w][f"{k}_wd_minus_0_{f}"] = ci(d); res[w][f"{k}_wd_minus_0_{f}_pt"] = paired_t(d)
+        res[w]["test_P3_final_wd_minus_0"] = p_sign_exact([arms[w][s]["final"]["solved"] - base[s]["final"]["solved"] for s in common])
+        lines.append(f"   P3 wd {w} − wd 0 (final, пары по сиду, n = {len(common)}): решено {res[w]['final_wd_minus_0_solved']}, "
+                     f"точный тест знаков {res[w]['test_P3_final_wd_minus_0']}; среднее {res[w]['final_wd_minus_0_mean']}")
     json.dump(res, open(os.path.join(out, "summary.json"), "w"), ensure_ascii=False, indent=1)
     open(os.path.join(out, "summary.txt"), "w").write("\n".join(lines) + "\n"); print("\n".join(lines))
 
@@ -307,6 +369,7 @@ def summary(out):
             Bm = {r["seed"]: r["final"][f"acc{KEY}"] for r in R if r["m"] == m and r["order"] == "msb"}
             d = np.array([Bm[s] - A[s] for s in sorted(set(A) & set(Bm))]); sd = float(np.std([rng.choice(d, len(d)).mean() for _ in range(4000)]))
             row[f"msb_minus_lsb{KEY}"] = [round(float(d.mean()), 4), round(float(d.mean()) - 1.96 * sd, 4), round(float(d.mean()) + 1.96 * sd, 4)]
+            row[f"msb_minus_lsb{KEY}_pt"] = paired_t(d)  # ERRORS № 402
             lines.append(f"      msb − lsb, {KEY} цифр (пары по сиду): {row[f'msb_minus_lsb{KEY}']}")
         res[str(m)] = row
     json.dump(res, open(os.path.join(out, "summary.json"), "w"), ensure_ascii=False, indent=1)
@@ -325,6 +388,7 @@ def main():
     ap.add_argument("--wd", default="0", help="MODLAB-6: развязанное затухание весов через запятую (0 — без него), только --count")
     ap.add_argument("--ckpt", type=int, default=0, help="MODLAB-6: снимок раз в N шагов (зонд 14–16, мера 17–28), только --count --tmax 13")
     a = ap.parse_args()
+    assert a.count or (a.wd == "0" and not a.ckpt), "--wd и --ckpt — только с --count (MODLAB-6; проверка MODLAB-6, п. 2.5)"
     s0, s1 = map(int, a.seeds.split("-")); mods = [int(x) for x in a.mods.split(",")]
     os.makedirs(a.out, exist_ok=True)
     if a.count:
