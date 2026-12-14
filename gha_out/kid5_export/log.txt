@@ -1,0 +1,6 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+numpy 2.5.5 python 3.13.18
+мозг мира 2, день 2216 | порядок msb | веса сами
+день 2216 урок 23 порядок msb сон 1 веса raw
