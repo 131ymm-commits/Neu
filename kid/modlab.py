@@ -24,6 +24,8 @@ TMAX, MID, INMAX, KEY, FAR, CURVE = 7, 5, 7, 10, 13, (5, 7, 10)
 # MODLAB-4 (--tmax 13): обучение на длинах 1–13; ключевая длина вне обучения 20, дальняя 26; счётчик — длины 14–28.
 REGIMES = {7: dict(LENS=(1, 2, 3, 5, 7, 10, 13), MID=5, INMAX=7, KEY=10, FAR=13, CURVE=(5, 7, 10), CLENS=tuple(range(1, 17)), CEXT=tuple(range(8, 17))),
            13: dict(LENS=(1, 2, 3, 5, 7, 10, 13, 20, 26), MID=10, INMAX=13, KEY=20, FAR=26, CURVE=(5, 10, 13, 20), CLENS=tuple(range(1, 29)), CEXT=tuple(range(14, 29)))}
+# MODLAB-6 (--ckpt): снимки счётчика раз в ckpt шагов; зонд — длины 14–16 (свой поток чисел), мера — 17–28; только режим 13
+PROBE, MEAS = (14, 15, 16), tuple(range(17, 29))
 # 5 и 7 цифр в режиме 13 добавлены после пилота MODLAB-4 (коммит 7dd7babc): у lsb на 10 цифрах было угадывание, и не было видно, докуда он учится внутри длин
 
 
@@ -73,6 +75,19 @@ def tests_count(m):  # не зависят от сида; 200 чисел на д
     return out
 
 
+def probe_count(m):  # MODLAB-6: зонд снимков; свой поток (7000 + m), не 5000 + m и не 6000 + m; 200 чисел на длину
+    r = np.random.default_rng(7000 + m)
+    out = {}
+    for L in PROBE:
+        X, _ = batch(r, 200, m, nd=L); out[L] = (X, count_labels(X, m))
+    return out
+
+
+def nll(net, X, Y):
+    P = net.fwd(X)[1]
+    return float(-np.log(np.maximum(P[np.arange(len(Y)), Y], 1e-12)).mean())
+
+
 def best_const(m):  # доля длин вне обучения (8–16 или 14–28), где верен лучший постоянный ответ
     return max(sum(L % m == c for L in CEXT) for c in range(m)) / len(CEXT)
 
@@ -105,6 +120,8 @@ def acc(net, X, Y):
 def run(job):
     m, order, seed, steps, out = job[:5]; clock = job[5] if len(job) > 5 else "none"; task = job[6] if len(job) > 6 else "mod"
     tmax = job[7] if len(job) > 7 else 7; set_regime(tmax); tt = "" if tmax == 7 else f"_t{tmax}"
+    wd = job[8] if len(job) > 8 else 0.; ck = job[9] if len(job) > 9 else 0  # MODLAB-6: развязанное затухание (как ветвь wd в lab.py), период снимков
+    assert not ck or (task == "count" and tmax == 13); tt += f"_wd{wd:g}" if wd else ""
     assert clock == "none" or order == "lsb"; assert task == "mod" or clock == "none"
     path = os.path.join(out, f"m{m}_{order}{tt}_s{seed}.json" if clock == "none" else f"m{m}_{order}_{clock}{tt}_s{seed}.json")
     if task == "count": path = os.path.join(out, f"count{m}_{order}{tt}_s{seed}.json")
@@ -119,11 +136,19 @@ def run(job):
     rc = np.random.default_rng([seed, m, 2])           # только для контроля noise; потоки инициализации и чисел не трогает
     T = {L: (add_clock(flip(X, order), clock, m, rc), Y) for L, (X, Y) in tests(m).items()}
     if task == "count": T = tests_count(m)
-    curve = []
+    if ck: Pr = probe_count(m)
+    curve = []; snaps = []
     for it in range(1, steps + 1):
         X, Y = batch(rng, B, m)
         if task == "count": Y = count_labels(X, m)
-        net.step(add_clock(flip(X, order), clock, m, rc), Y, np.ones(B, np.float32), 1e-3 if it <= .7 * steps else 3e-4)
+        lr = 1e-3 if it <= .7 * steps else 3e-4
+        net.step(add_clock(flip(X, order), clock, m, rc), Y, np.ones(B, np.float32), lr)
+        if wd:
+            for k in net.p: net.p[k] *= (1 - lr * wd)
+        if ck and it % ck == 0:  # снимок: только чтение весов; потоки чисел и веса не трогает
+            snaps.append({"step": it, "in": [acc(net, *T[L]) for L in range(1, TMAX + 1)],
+                          "probe_acc": [acc(net, *Pr[L]) for L in PROBE], "probe_nll": [nll(net, *Pr[L]) for L in PROBE],
+                          "meas": [acc(net, *T[L]) for L in MEAS]})
         if it % (steps // 10) == 0:
             curve.append({"step": it, **{f"acc{L}": acc(net, *T[L]) for L in CURVE}})
     per = period(m) if task == "mod" else None
@@ -132,7 +157,7 @@ def run(job):
                final={f"acc{L}": acc(net, *T[L]) for L in (CLENS if task == "count" else LENS)},
                guess=({f"best_const_{CEXT[0]}_{CEXT[-1]}": best_const(m)} if task == "count" else
                       {f"guess{L}": float(np.bincount(T[L][1], minlength=m).max() / len(T[L][1])) for L in LENS}),
-               curve=curve, seconds=round(time.time() - t0, 1))
+               curve=curve, **({"wd": wd} if wd else {}), **({"ckpt": ck, "snaps": snaps} if ck else {}), seconds=round(time.time() - t0, 1))
     json.dump(res, open(path, "w"))
     return res
 
@@ -190,11 +215,76 @@ def summary_count(out, R):
     open(os.path.join(out, "summary.txt"), "w").write("\n".join(lines) + "\n"); print("\n".join(lines))
 
 
+RULES = ("final", "probe_acc", "probe_first", "probe_nll", "rand", "oracle")
+
+
+def select(r):
+    """MODLAB-6: правила выбора снимка одного прогона. Кандидаты — снимки с точностью ≥ 0,99 на каждой длине 1–13 (только длины обучения).
+    Правила видят только зонд 14–16 и длины обучения; мера 17–28 читается после выбора (первая линза). Без кандидатов все правила = final."""
+    S = r["snaps"]; sol = [float(min(x["meas"]) >= .9) for x in S]; mm = [float(np.mean(x["meas"])) for x in S]
+    pa = [float(np.mean(x["probe_acc"])) for x in S]; pn = [float(np.mean(x["probe_nll"])) for x in S]
+    cand = [i for i, x in enumerate(S) if min(x["in"]) >= .99]
+    assert S[-1]["step"] == r["steps"] and S[-1]["meas"] == [r["final"][f"acc{L}"] for L in MEAS]  # последний снимок — это итог
+    pick = {"final": len(S) - 1}
+    if cand:
+        b = max(pa[i] for i in cand); pick["probe_acc"] = max(i for i in cand if pa[i] == b); pick["probe_first"] = min(i for i in cand if pa[i] == b)
+        bn = min(pn[i] for i in cand); pick["probe_nll"] = max(i for i in cand if pn[i] == bn)
+    else:
+        pick.update(probe_acc=len(S) - 1, probe_first=len(S) - 1, probe_nll=len(S) - 1)
+    out = {k: {"solved": sol[i], "mean": mm[i], "step": S[i]["step"], "promise": pa[i], "gap": pa[i] - mm[i]} for k, i in pick.items()}
+    C = cand or [len(S) - 1]  # ожидание случайного кандидата и граница «оракул» — по тем же кандидатам
+    out["rand"] = {"solved": float(np.mean([sol[i] for i in C])), "mean": float(np.mean([mm[i] for i in C])), "n_cand": len(cand)}
+    out["oracle"] = {"solved": max(sol[i] for i in C), "mean": max(mm[i] for i in C)}
+    return out
+
+
+def summary_ckpt(out, C):
+    """MODLAB-6: по плечу wd — доля решённых (каждая длина 17–28 ≥ 0,9) и среднее 17–28 по правилам выбора снимка;
+    парные разности по сиду (правило − rand, правило − final; плечо wd − плечо 0 при одном правиле); интервал — точка ± 1,96·ст. откл. бутстрепа по сидам."""
+    rng = np.random.default_rng(0); res = {}; lines = []
+    def ci(d):
+        d = np.asarray(d, float); sd = float(np.std([rng.choice(d, len(d)).mean() for _ in range(4000)]))
+        return [round(float(d.mean()), 4), round(float(d.mean()) - 1.96 * sd, 4), round(float(d.mean()) + 1.96 * sd, 4)]
+    arms = {}
+    for r in C:
+        arms.setdefault(str(r.get("wd", 0.)), {})[r["seed"]] = select(r)
+    for w in sorted(arms, key=float):
+        A = arms[w]; seeds = sorted(A); x = {"n": len(seeds), "seeds": seeds}
+        lines.append(f"wd {w}, сидов {len(seeds)}: правило — доля решённых 17–28 / среднее 17–28 / медиана шага снимка / обещание зонда − мера")
+        for k in RULES:
+            x[k] = {"solved": float(np.mean([A[s][k]["solved"] for s in seeds])), "mean": float(np.mean([A[s][k]["mean"] for s in seeds])),
+                    "by_seed_solved": [A[s][k]["solved"] for s in seeds]}
+            if "step" in A[seeds[0]][k]:
+                x[k]["median_step"] = float(np.median([A[s][k]["step"] for s in seeds])); x[k]["gap"] = float(np.mean([A[s][k]["gap"] for s in seeds]))
+            lines.append(f"   {k:11s} {x[k]['solved']:.3f} / {x[k]['mean']:.3f}" + (f" / {x[k]['median_step']:.0f} / {x[k]['gap']:+.3f}" if "gap" in x[k] else ""))
+        x["n_cand_median"] = float(np.median([A[s]["rand"]["n_cand"] for s in seeds]))
+        for a in ("probe_nll", "probe_acc", "probe_first", "oracle"):
+            for b in ("rand", "final"):
+                for f in ("solved", "mean"):
+                    x[f"{a}_minus_{b}_{f}"] = ci([A[s][a][f] - A[s][b][f] for s in seeds])
+            lines.append(f"   {a} − rand: решено {x[f'{a}_minus_rand_solved']}, среднее {x[f'{a}_minus_rand_mean']}; "
+                         f"{a} − final: решено {x[f'{a}_minus_final_solved']}, среднее {x[f'{a}_minus_final_mean']}")
+        res[w] = x
+    base = arms.get("0.0")
+    for w in sorted(arms, key=float):
+        if w == "0.0" or base is None: continue
+        common = sorted(set(arms[w]) & set(base))
+        for k in ("final", "probe_nll"):
+            for f in ("solved", "mean"):
+                res[w][f"{k}_wd_minus_0_{f}"] = ci([arms[w][s][k][f] - base[s][k][f] for s in common])
+            lines.append(f"   wd {w} − wd 0 ({k}, пары по сиду, n = {len(common)}): решено {res[w][f'{k}_wd_minus_0_solved']}, среднее {res[w][f'{k}_wd_minus_0_mean']}")
+    json.dump(res, open(os.path.join(out, "summary.json"), "w"), ensure_ascii=False, indent=1)
+    open(os.path.join(out, "summary.txt"), "w").write("\n".join(lines) + "\n"); print("\n".join(lines))
+
+
 def summary(out):
     C = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(out, "count*_s*.json")))]
     R = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(out, "m*_s*.json")))]
     tm = {r.get("tmax", 7) for r in C + R}; assert len(tm) == 1, f"в одной папке разные длины обучения: {tm}"; set_regime(tm.pop())
+    if C and all("snaps" in r for r in C):
+        return summary_ckpt(out, C)
     if C:
+        assert not any("snaps" in r or "wd" in r for r in C), "в одной папке прогоны со снимками и без или с затуханием"
         return summary_count(out, C)
     if any(r.get("clock", "none") != "none" for r in R):
         return summary_clocks(out, R)
@@ -232,11 +322,13 @@ def main():
     ap.add_argument("--clocks", default="", help="MODLAB-2: через запятую из phase, weight, noise, none — только lsb")
     ap.add_argument("--count", action="store_true", help="MODLAB-3: ответ = число цифр по модулю m (чистый счётчик), только lsb")
     ap.add_argument("--tmax", type=int, default=7, choices=sorted(REGIMES), help="MODLAB-4: длины обучения 1–tmax (7 или 13)")
+    ap.add_argument("--wd", default="0", help="MODLAB-6: развязанное затухание весов через запятую (0 — без него), только --count")
+    ap.add_argument("--ckpt", type=int, default=0, help="MODLAB-6: снимок раз в N шагов (зонд 14–16, мера 17–28), только --count --tmax 13")
     a = ap.parse_args()
     s0, s1 = map(int, a.seeds.split("-")); mods = [int(x) for x in a.mods.split(",")]
     os.makedirs(a.out, exist_ok=True)
     if a.count:
-        jobs = [(m, "lsb", s, a.steps, a.out, "none", "count", a.tmax) for s in range(s0, s1 + 1) for m in mods]
+        jobs = [(m, "lsb", s, a.steps, a.out, "none", "count", a.tmax, float(w), a.ckpt) for s in range(s0, s1 + 1) for m in mods for w in a.wd.split(",")]
     elif a.clocks:
         jobs = [(m, "lsb", s, a.steps, a.out, c, "mod", a.tmax) for s in range(s0, s1 + 1) for m in mods for c in a.clocks.split(",")]
     else:
@@ -245,7 +337,7 @@ def main():
     def report(r):
         mid, key = REGIMES[r.get("tmax", 7)]["MID"], REGIMES[r.get("tmax", 7)]["KEY"]
         lvl = list(r["guess"].values())[-1] if r.get("task") == "count" else r["guess"][f"guess{REGIMES[r.get('tmax', 7)]['KEY']}"]
-        print(f"m={r['m']:3d} {r['order']} {r.get('clock', 'none')} {r.get('task', 'mod')} t{r.get('tmax', 7)} сид {r['seed']}: "
+        print(f"m={r['m']:3d} {r['order']} {r.get('clock', 'none')} {r.get('task', 'mod')} t{r.get('tmax', 7)}" + (f" wd {r['wd']:g}" if "wd" in r else "") + f" сид {r['seed']}: "
               f"{mid} цифр {r['final'][f'acc{mid}']:.3f} {key} цифр {r['final'][f'acc{key}']:.3f} "
               f"(уровень {lvl:.3f}) {r['seconds']:.0f} с, всего {time.time() - t0:.0f} с", flush=True)
     if a.par > 1:
