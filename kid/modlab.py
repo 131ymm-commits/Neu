@@ -23,7 +23,8 @@ B = 32
 TMAX, MID, INMAX, KEY, FAR, CURVE = 7, 5, 7, 10, 13, (5, 7, 10)
 # MODLAB-4 (--tmax 13): обучение на длинах 1–13; ключевая длина вне обучения 20, дальняя 26; счётчик — длины 14–28.
 REGIMES = {7: dict(LENS=(1, 2, 3, 5, 7, 10, 13), MID=5, INMAX=7, KEY=10, FAR=13, CURVE=(5, 7, 10), CLENS=tuple(range(1, 17)), CEXT=tuple(range(8, 17))),
-           13: dict(LENS=(1, 2, 3, 10, 13, 20, 26), MID=10, INMAX=13, KEY=20, FAR=26, CURVE=(10, 13, 20), CLENS=tuple(range(1, 29)), CEXT=tuple(range(14, 29)))}
+           13: dict(LENS=(1, 2, 3, 5, 7, 10, 13, 20, 26), MID=10, INMAX=13, KEY=20, FAR=26, CURVE=(5, 10, 13, 20), CLENS=tuple(range(1, 29)), CEXT=tuple(range(14, 29)))}
+# 5 и 7 цифр в режиме 13 добавлены после пилота MODLAB-4 (коммит 7dd7babc): у lsb на 10 цифрах было угадывание, и не было видно, докуда он учится внутри длин
 
 
 def set_regime(tmax):
