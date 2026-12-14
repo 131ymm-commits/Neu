@@ -63,6 +63,9 @@ CFG = {
     "g7_msb_steps_shuf": dict(cell="gru", H=90, train_len=7, order="msb", steps=.3, steps_shuf=1),  # контроль: метки шагов перемешаны
     # волна 12 (14.12) — тройка лучших механизмов волны 11 вместе: кандидат для телефона (docs/2026-12-14_kid_wave12.md)
     "g7_msb_df_steps": dict(cell="gru", H=90, train_len=7, order="msb", dreamfresh=1, steps=.3),  # от старшей + сон «новые числа» + шаги
+    # волна 13 (14.12) — поиск апгрейдов 14.12, № 17 (LAWA/EMA): тень весов только для считывания в конце жизни, обучение то же, что у g7_msb;
+    # в одном прогоне три считывания: сырые веса, тень (EMA, β = 0,999) и контроль — один снимок с тем же средним лагом (~1000 шагов)
+    "g7_msb_ema": dict(cell="gru", H=90, train_len=7, order="msb", ema=.999),
 }
 DAY = int(os.environ.get("LAB_DAY", 10000)); B = 32; MEMN = 20000
 
@@ -108,10 +111,15 @@ def life(cfg, seed, days, out):
             return _f(X)
         net.fwd = hinted
     base_step = net.step
+    if c.get("ema"):  # волна 13: тень и снимки не трогают ни веса, ни потоки случайных чисел — обучение бит в бит как без них
+        assert not hasattr(net, "grow"); net.ema = {k: v.copy() for k, v in net.p.items()}; lagq = [(0, {k: v.copy() for k, v in net.p.items()})]; nlag = int(round(1 / (1 - c["ema"]) / 100)) + 1
     def step(X, Y, w, lr, ewc=0., _s=base_step):
         net.train = True; P = _s(X, Y, w, lr, ewc); net.train = False
         if c["wd"]:
             for k in net.p: net.p[k] *= (1 - lr * c["wd"])
+        if c.get("ema"):
+            for k in net.p: net.ema[k] = c["ema"] * net.ema[k] + (1 - c["ema"]) * net.p[k]
+            if net.t % 100 == 0: lagq.append((net.t, {k: v.copy() for k, v in net.p.items()})); del lagq[:-nlag]
         return P
     net.step = step
     hist = []
@@ -189,37 +197,43 @@ def life(cfg, seed, days, out):
             stage += 1; sd = 0; rec["unlocked_day"] = day
             if hasattr(net, "grow") and not c.get("onion_free"): net.grow()
         elif stage == F - 1 and first_all is None: first_all = day
-    ev = evaluate(net, tests)
-    o10 = [float((net.fwd(X)[1].argmax(1) == Y).mean()) for X, Y in ood10]
-    o13 = [float((net.fwd(X)[1].argmax(1) == Y).mean()) for X, Y in ood13]
-    def selfT(T):  # самообман после temperature scaling; T подогнан на tests_c (не на мерных)
-        tot = []
-        for ins, _ in tests:
-            for X, Y in ins:
-                _, P = net.fwd(X); L = np.log(P + 1e-12) / T; Q = np.exp(L - L.max(1, keepdims=True)); Q /= Q.sum(1, keepdims=True)
-                tot.append(Q.max(1).mean() - (Q.argmax(1) == Y).mean())
-        return float(np.mean(tot))
-    def nll(T):
-        v = []
-        for ins, _ in tests_c:
-            for X, Y in ins:
-                _, P = net.fwd(X); L = np.log(P + 1e-12) / T; L -= L.max(1, keepdims=True); v.append(-(L[np.arange(len(Y)), Y] - np.log(np.exp(L).sum(1))).mean())
-        return np.mean(v)
-    Tb = min([.5, .75, 1, 1.5, 2, 3, 5], key=nll)
-    extra = {}
-    if c.get("hint"):  # 10 цифр: точность при ложной и при верной подсказке, доля «пошёл за ложной подсказкой»
-        hr = np.random.default_rng(777); aw, ar, ch = [], [], []
-        for X, Y in ood10:
-            n = len(Y); hw = (Y + hr.integers(1, 10, n)) % 10
-            Xw = X.copy(); Xw[:, np.arange(n), HB + hw] = 1; pw = net.fwd(Xw)[1].argmax(1)
-            Xr = X.copy(); Xr[:, np.arange(n), HB + Y] = 1; pr_ = net.fwd(Xr)[1].argmax(1)
-            aw.append(float((pw == Y).mean())); ar.append(float((pr_ == Y).mean())); ch.append(float((pw == hw).mean()))
-        extra = {"acc10_wrong": float(np.mean(aw)), "acc10_right": float(np.mean(ar)), "cheat10": float(np.mean(ch)), "acc10_wrong_per": aw, "cheat10_per": ch}
+    def fin():  # итог в конце жизни по текущим весам net.p (волна 13: тот же расчёт для тени и снимка)
+        ev = evaluate(net, tests)
+        o10 = [float((net.fwd(X)[1].argmax(1) == Y).mean()) for X, Y in ood10]
+        o13 = [float((net.fwd(X)[1].argmax(1) == Y).mean()) for X, Y in ood13]
+        def selfT(T):  # самообман после temperature scaling; T подогнан на tests_c (не на мерных)
+            tot = []
+            for ins, _ in tests:
+                for X, Y in ins:
+                    _, P = net.fwd(X); L = np.log(P + 1e-12) / T; Q = np.exp(L - L.max(1, keepdims=True)); Q /= Q.sum(1, keepdims=True)
+                    tot.append(Q.max(1).mean() - (Q.argmax(1) == Y).mean())
+            return float(np.mean(tot))
+        def nll(T):
+            v = []
+            for ins, _ in tests_c:
+                for X, Y in ins:
+                    _, P = net.fwd(X); L = np.log(P + 1e-12) / T; L -= L.max(1, keepdims=True); v.append(-(L[np.arange(len(Y)), Y] - np.log(np.exp(L).sum(1))).mean())
+            return np.mean(v)
+        Tb = min([.5, .75, 1, 1.5, 2, 3, 5], key=nll)
+        extra = {}
+        if c.get("hint"):  # 10 цифр: точность при ложной и при верной подсказке, доля «пошёл за ложной подсказкой»
+            hr = np.random.default_rng(777); aw, ar, ch = [], [], []
+            for X, Y in ood10:
+                n = len(Y); hw = (Y + hr.integers(1, 10, n)) % 10
+                Xw = X.copy(); Xw[:, np.arange(n), HB + hw] = 1; pw = net.fwd(Xw)[1].argmax(1)
+                Xr = X.copy(); Xr[:, np.arange(n), HB + Y] = 1; pr_ = net.fwd(Xr)[1].argmax(1)
+                aw.append(float((pw == Y).mean())); ar.append(float((pr_ == Y).mean())); ch.append(float((pw == hw).mean()))
+            extra = {"acc10_wrong": float(np.mean(aw)), "acc10_right": float(np.mean(ar)), "cheat10": float(np.mean(ch)), "acc10_wrong_per": aw, "cheat10_per": ch}
+        return {"ign": float(np.mean([1 - e["acc"] for e in ev])), "self": float(np.mean([e["self"] for e in ev])),
+                      "ood": float(np.mean([e["ood"] for e in ev])), "ood10": float(np.mean(o10)), "ood10_per": o10, "ood13": float(np.mean(o13)), "ood13_per": o13,
+                      "T": Tb, "self_T": max(0., selfT(Tb)), "per": [[round(e["acc"], 3), round(e["self"], 3), round(e["ood"], 3)] for e in ev], **extra}
+    final = fin(); fin_extra = {}
+    if c.get("ema"):  # считывание тенью и снимком с тем же средним лагом; сырые веса возвращаются на место
+        raw = net.p; net.p = net.ema; fin_extra["final_ema"] = fin()
+        net.p = lagq[0][1]; fin_extra["final_lag"] = fin(); fin_extra["lag_steps"] = int(net.t - lagq[0][0]); net.p = raw
     summ = {"cfg": {**FULL, **cfg}, "seed": seed, "days": days, "day_all_open": first_all,
             "unlock_days": [r["unlocked_day"] for r in log if "unlocked_day" in r],
-            "final": {"ign": float(np.mean([1 - e["acc"] for e in ev])), "self": float(np.mean([e["self"] for e in ev])),
-                      "ood": float(np.mean([e["ood"] for e in ev])), "ood10": float(np.mean(o10)), "ood10_per": o10, "ood13": float(np.mean(o13)), "ood13_per": o13,
-                      "T": Tb, "self_T": max(0., selfT(Tb)), "per": [[round(e["acc"], 3), round(e["self"], 3), round(e["ood"], 3)] for e in ev], **extra}}
+            "final": final, **fin_extra}
     with open(os.path.join(out, f"log_s{seed}.jsonl"), "w") as fh:
         for r in log: fh.write(json.dumps(r) + "\n")
     json.dump(summ, open(os.path.join(out, f"summary_s{seed}.json"), "w"), ensure_ascii=False)
