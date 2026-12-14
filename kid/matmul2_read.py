@@ -3,7 +3,7 @@ python3 kid/matmul2_read.py ПАПКИ_С_МАТРИЦАМИ... --base ПАПК�
 Читает summary_s*.json и log_s*.jsonl из kid/lab.py. Задачи 0–23 — прежние, 24–28 — новые (строка на столбец, 4 клетки 2×2).
 Печатает: дни открытия и освоения новых задач, итог по новым задачам (решено = точность ≥ 0,9 на обычном тесте),
 точность по длинам (mm_len), динамику через каждые 25 дней, прежние 24 задачи против архива (незнание, самообман, 10 и 13 цифр),
-раздел 7 — удвоение мозга (DUP, kid/dup.py), если оно было, и мощность сравнения «с матрицами против без» для наименьших интересных эффектов (симуляция t-критерия Уэлча на разбросе пилота и архива).
+раздел 7 — удвоение мозга (DUP, kid/dup.py), раздел 8 — имитации удвоений генома (GENOME, kid/genome.py), если они были, и мощность сравнения «с матрицами против без» для наименьших интересных эффектов (симуляция t-критерия Уэлча на разбросе пилота и архива).
 """
 import glob, json, os, sys
 import numpy as np
@@ -169,6 +169,43 @@ def main():
                     same.append((s["seed"], a == b))
             print(f"  журнал до дня удвоения совпадает с базой того же сида бит в бит: {sum(x for _, x in same)} из {len(same)} {same}")
             res["predup_same"] = same
+    # 8. GENOME — имитации удвоений генома (kid/genome.py; docs/2026-12-14_kid_genome.md)
+    if any("genome" in s["final"] for s in runs):
+        print("\n8. Геном (GENOME): события, пары, «экспрессия», канал, сжатие на копию, мутации, связность сохранённых генов:")
+        rows = []
+        for s in runs:
+            g = s["final"]["genome"]; ev = g["events"]; cnt = {}
+            for e in ev: cnt[e["type"]] = cnt.get(e["type"], 0) + 1
+            fo, fn = float(np.mean(g["full"]["old"])), float(np.mean(list(g["full"]["new47"].values())))
+            row = {"seed": s["seed"], "H": g["H"], "pairs": g["pairs"], "events": cnt, "maxdP": max([e["maxdP"] for e in ev] + [0.]), "full_old": fo, "full_new47": fn}
+            if "knocked" in g: row["knocked"] = g["knocked"]
+            msg = f"  сид {s['seed']}: H {g['H']}, пар {g['pairs']}, события {cnt}, max|ΔP| {row['maxdP']:.1e}; целиком: старые {fo:.3f}, новые 4–7 {fn:.3f}"
+            if g["pairs"]:
+                row["expr_div"] = float(np.mean(g["expr_div"])); row["canc_mean"], row["canc_max"] = g["canc"]
+                full = np.array(g["full"]["old"] + list(g["full"]["new47"].values()))
+                ab = {nm: np.array(g[nm]["old"] + list(g[nm]["new47"].values())) for nm in "AB"}
+                for nm in "AB": row[f"{nm}_old"] = float(np.mean(g[nm]["old"])); row[f"{nm}_new47"] = float(np.mean(list(g[nm]["new47"].values())))
+                # задача «у одной копии»: сжатие на неё держит задачу (падение ≤ 0,05), на другую — теряет (≥ 0,2); по всем 29 задачам
+                exA = int(((full - ab["A"] <= .05) & (full - ab["B"] >= .2)).sum()); exB = int(((full - ab["B"] <= .05) & (full - ab["A"] >= .2)).sum())
+                row["excl_A"], row["excl_B"] = exA, exB
+                msg += (f"; экспрессия {row['expr_div']:.3f}; канал {row['canc_mean']:.2f}/{row['canc_max']:.2f}; копия A {row['A_old']:.3f}/{row['A_new47']:.3f}, "
+                        f"B {row['B_old']:.3f}/{row['B_new47']:.3f}; задач только у A {exA}, только у B {exB}")
+                if "conn0" in g:
+                    c0 = np.array(g["conn0"]); kept = sorted({l for l in g["pair_labels"] if l < 1000})
+                    row["conn_kept"] = float(c0[kept].mean()) if kept else None; row["conn_all"] = float(c0.mean())
+                    msg += f"; связность сохранённых {row['conn_kept']:.3f} против всех {row['conn_all']:.3f}"
+            if "knocked" in g: msg += f"; выключено связей {g['knocked']:.3f}"
+            print(msg); rows.append(row)
+        res["genome"] = rows
+        if base:  # до первого события генома (или удвоения) жизнь та же, что у базы того же сида
+            bl = {s["seed"]: s["log"] for s in load(base)}; same = []
+            for s in runs:
+                firsts = [e["day"] for e in s["final"]["genome"]["events"]] + [r["day"] for r in s["log"] if "dup" in r]
+                if s["seed"] in bl and firsts:
+                    d0 = min(firsts); drop = lambda r: json.dumps({k: v for k, v in r.items() if k not in ("dup", "mm_len", "genome")}, sort_keys=True)
+                    same.append((s["seed"], [drop(r) for r in s["log"][:d0]] == [drop(r) for r in bl[s["seed"]][:d0]]))
+            print(f"  журнал до первого события совпадает с базой того же сида бит в бит: {sum(x for _, x in same)} из {len(same)}")
+            res["pre_same"] = same
     if jout: json.dump(res, open(jout, "w"), ensure_ascii=False, indent=1)
 
 
