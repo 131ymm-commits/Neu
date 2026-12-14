@@ -1,0 +1,67 @@
+{
+ "10": {
+  "old=new": true,
+  "new=new_ckpt": true,
+  "old=archive_modlab4": false,
+  "new_ckpt=modlab6_repro": true,
+  "solved_17_28": {
+   "archive_modlab4": false,
+   "modlab6_repro": true,
+   "old": true,
+   "new": true,
+   "new_ckpt": true
+  }
+ },
+ "11": {
+  "old=new": true,
+  "new=new_ckpt": true,
+  "old=archive_modlab4": false,
+  "new_ckpt=modlab6_repro": true,
+  "solved_17_28": {
+   "archive_modlab4": false,
+   "modlab6_repro": false,
+   "old": false,
+   "new": false,
+   "new_ckpt": false
+  }
+ },
+ "12": {
+  "old=new": true,
+  "new=new_ckpt": true,
+  "old=archive_modlab4": false,
+  "new_ckpt=modlab6_repro": true,
+  "solved_17_28": {
+   "archive_modlab4": true,
+   "modlab6_repro": true,
+   "old": true,
+   "new": true,
+   "new_ckpt": true
+  }
+ },
+ "13": {
+  "old=new": true,
+  "new=new_ckpt": true,
+  "old=archive_modlab4": true,
+  "new_ckpt=modlab6_repro": true,
+  "solved_17_28": {
+   "archive_modlab4": true,
+   "modlab6_repro": true,
+   "old": true,
+   "new": true,
+   "new_ckpt": true
+  }
+ },
+ "14": {
+  "old=new": true,
+  "new=new_ckpt": true,
+  "old=archive_modlab4": false,
+  "new_ckpt=modlab6_repro": true,
+  "solved_17_28": {
+   "archive_modlab4": false,
+   "modlab6_repro": true,
+   "old": true,
+   "new": true,
+   "new_ckpt": true
+  }
+ }
+}
