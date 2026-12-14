@@ -42,7 +42,10 @@ def welch_power(d, sa, sb, na, nb, alpha=.05, sims=20000, rng=None):
 
 def main():
     args = sys.argv[1:]; base = None; jout = None
-    if "--base" in args: i = args.index("--base"); base = args[i + 1]; del args[i:i + 2]
+    if "--base" in args:  # одна или несколько папок базы — до следующего ключа
+        i = args.index("--base"); j = i + 1
+        while j < len(args) and not args[j].startswith("--"): j += 1
+        base = args[i + 1:j]; del args[i:j]
     if "--json" in args: i = args.index("--json"); jout = args[i + 1]; del args[i:i + 2]
     runs = load(args); res = {"seeds": [s["seed"] for s in runs]}
     print(f"сидов с матрицами: {len(runs)} — {res['seeds']}")
@@ -113,8 +116,8 @@ def main():
     for k, v in mo.items(): print(f"  {k}: ср. {v.mean():.4f}, ст. откл. {v.std(ddof=1):.4f}")
     res["old_with"] = {k: v.tolist() for k, v in mo.items()}
     if base:
-        bs = load([base]); mb = {k: np.array([old_stats(s)[k] for s in bs]) for k in ("ign", "self", "ood10", "ood13")}  # тот же расчёт по per, что у плеча с матрицами
-        print(f"  архив без матриц ({base}, {len(bs)} сидов):")
+        bs = load(base); mb = {k: np.array([old_stats(s)[k] for s in bs]) for k in ("ign", "self", "ood10", "ood13")}  # тот же расчёт по per, что у плеча с матрицами
+        print(f"  база ({' '.join(base)}, {len(bs)} сидов):")
         for k, v in mb.items():
             print(f"  {k}: ср. {v.mean():.4f}, ст. откл. {v.std(ddof=1):.4f}; разность (с − без) {mo[k].mean() - v.mean():+.4f}")
         res["old_base"] = {k: v.tolist() for k, v in mb.items()}
