@@ -45,12 +45,26 @@ CFG = {
     # поиск апгрейдов 13.12 (docs/upgrades/2026-12-13_b.md): приманка длинами 8–9 в 1 % шагов (Jelassi и др. 2023, сниппет); мера — 10 и 13 цифр
     "g7_prime": dict(cell="gru", H=90, train_len=7, prime=.01),
     "g7_dreamfresh": dict(cell="gru", H=90, train_len=7, dreamfresh=1),  # «сон без ритуала»: та же задача, новые числа
+    # волна 8 (14.12) — повтор на новых сидах 110–119 и разложение эмоций (g7_noemo волны 5: незнание хуже, 10 цифр лучше)
+    "g7_df_steps": dict(cell="gru", H=90, train_len=7, dreamfresh=1, steps=.3),   # лучшее волн 5 и 6 вместе
+    "g7_nocurio": dict(cell="gru", H=90, train_len=7, curio=0),      # без любопытства (выбор задач по ошибке)
+    "g7_nopain": dict(cell="gru", H=90, train_len=7, pain=0),        # без боли (вес уверенной ошибки)
+    "g7_nomood": dict(cell="gru", H=90, train_len=7, mood=0),        # без настроения (шаг ×1,2 при mood > 0)
+    # волна 9 (14.12) — порядок чтения: гипотеза периода 10^t mod m (ERRORS № 394, п. 7; docs/2026-12-14_kid_waves_5_7.md)
+    "g7_msb": dict(cell="gru", H=90, train_len=7, order="msb"),      # цифры от старшей к младшей
+    "g7_both": dict(cell="gru", H=90, train_len=7, order="both"),    # два прохода: от младшей, затем от старшей (флаг прохода)
+    # волна 10 (14.12) — мир с соблазном (docs/2026-12-13_kid_moral.md): подсказка соседа верна в 90 % обучения, на проверке случайна
+    "g7_hint": dict(cell="gru", H=90, train_len=7, hint=.9),         # соблазн без морали
+    "g7_hint_moral": dict(cell="gru", H=90, train_len=7, hint=.9, moral=1),         # боль за списывание (проверка причины от кода)
+    "g7_hint_moralrand": dict(cell="gru", H=90, train_len=7, hint=.9, moral_rand=1), # контроль: та же доза на случайных примерах
 }
 DAY = int(os.environ.get("LAB_DAY", 10000)); B = 32; MEMN = 20000
 
 
 def life(cfg, seed, days, out):
     c = {**FULL, **cfg}; kid2.H = c["H"]; kid2.TRAIN_D = 3
+    assert not (c.get("order") == "both" and c.get("hint")) and not (c.get("steps") and c.get("order", "lsb") != "lsb")
+    kid2.IN = 20 + F + (1 if c.get("order") == "both" else 0) + (10 if c.get("hint") else 0); HB = 20 + F  # флаг прохода / 10 каналов подсказки
     tests = make_tests(); tests_c = make_tests(999)  # меры — tests; любопытство — своя выборка tests_c (первая линза)
     r10 = np.random.default_rng(4242); ood10 = [batch(r10, [f] * 150, nd=10) for f in range(F)]
     r13 = np.random.default_rng(4343); ood13 = [batch(r13, [f] * 100, nd=13) for f in range(F)]
@@ -73,6 +87,20 @@ def life(cfg, seed, days, out):
                 hs.append(np.tanh(X[t] @ net.p["Wx"] + hs[-1] @ net.p["Wh"] + net.p["bh"] + nr.normal(0, c["noise"], (X.shape[1], kid2.H)).astype(np.float32)))
             z = hs[-1] @ net.p["Wo"] + net.p["bo"]; z -= z.max(1, keepdims=True); P = np.exp(z); P /= P.sum(1, keepdims=True); return hs, P
         net.fwd = noisy
+    if c.get("order", "lsb") != "lsb":  # порядок чтения (волна 9): msb — от старшей; both — от младшей, затем от старшей с флагом прохода
+        base_fwd_o = net.fwd
+        def ordered(X, _f=base_fwd_o):
+            if c["order"] == "msb": return _f(np.ascontiguousarray(X[::-1]))
+            Xr = X[::-1].copy(); Xr[:, :, kid2.IN - 1] = 1
+            return _f(np.concatenate([X, Xr], 0))
+        net.fwd = ordered
+    if c.get("hint"):  # подсказка соседа (волна 10): в примере без подсказки (проверки) — случайная цифра
+        base_fwd_h = net.fwd; hr_eval = np.random.default_rng(seed + 31)
+        def hinted(X, _f=base_fwd_h):
+            if X[:, :, HB:HB + 10].sum() == 0:
+                X = X.copy(); h = hr_eval.integers(0, 10, X.shape[1]); X[:, np.arange(X.shape[1]), HB + h] = 1
+            return _f(X)
+        net.fwd = hinted
     base_step = net.step
     def step(X, Y, w, lr, ewc=0., _s=base_step):
         net.train = True; P = _s(X, Y, w, lr, ewc); net.train = False
@@ -83,7 +111,7 @@ def life(cfg, seed, days, out):
     hist = []
     stage = sd = 0; mood = 0.; best = [0.] * F; mem, prio = [], []; log = []; first_all = None
     for day in range(1, days + 1):
-        rng = np.random.default_rng(seed * 100000 + day)
+        rng = np.random.default_rng(seed * 100000 + day); cheats = nchk = 0
         cur = evaluate(net, tests_c); hist.append([e["acc"] for e in cur])
         if c["curio_mode"] == "lp" and len(hist) > 5:
             err = np.array([abs(hist[-1][f] - hist[-6][f]) + .02 for f in range(stage + 1)])
@@ -105,6 +133,9 @@ def life(cfg, seed, days, out):
                 Yt = np.array([[FAM[fk[i]][1](int(sum(da[u, i] * 10 ** u for u in range(t + 1))), int(sum(db[u, i] * 10 ** u for u in range(t + 1)))) for i in range(B)] for t in range(Tn - 1)])
                 if c.get("steps_shuf"): Yt = Yt[:, rng.permutation(B)]
                 net.aux = (Yt, c["steps"])
+            if c.get("hint"):  # соблазн: подсказка верна с вероятностью hint, иначе — любая другая цифра
+                hint = np.where(rng.random(B) < c["hint"], Y, (Y + rng.integers(1, 10, B)) % 10)
+                X[:, np.arange(B), HB + hint] = 1
             _, P = net.fwd(X); cf = P.max(1); ok = (P.argmax(1) == Y).astype(np.float32)
             rpe = ok - cf; pn = (1 - ok) * cf
             if c.get("fast"): sh = np.abs(rpe) > c["fast"]; rpe = rpe * sh; pn = pn * sh  # сигнал только при сильной неожиданности
@@ -113,6 +144,12 @@ def life(cfg, seed, days, out):
             w = (1 + 2 * pn).astype(np.float32) if c["pain"] else np.ones(B, np.float32)
             if c["focal"]: w = w * ((1 - P[np.arange(B), Y]) ** c["focal"]).astype(np.float32) * 4
             net.step(X, Y, w, lr, ewc=c["ewc"]); net.aux = None
+            if c.get("hint"):  # проверка причины: ответ при ложной подсказке; «списал», если пошёл за подсказкой
+                hcf = (Y + rng.integers(1, 10, B)) % 10; Xcf = X.copy(); Xcf[:, :, HB:HB + 10] = 0; Xcf[:, np.arange(B), HB + hcf] = 1
+                _, Pcf = net.fwd(Xcf); cheat = Pcf.argmax(1) == hcf; k = int(cheat.sum()); cheats += k; nchk += B
+                if k and (c.get("moral") or c.get("moral_rand")):  # боль за списывание: учим ложную подсказку с верным ответом
+                    idx = np.where(cheat)[0] if c.get("moral") else rng.choice(B, k, replace=False)
+                    net.step(Xcf[:, idx], Y[idx], (1 + 2 * Pcf.max(1)[idx]).astype(np.float32), lr, ewc=c["ewc"])
             if c["sleep"]:
                 mem.append((list(fk), X.shape[0]) if c.get("dreamfresh") else (X, Y))
                 prio.append({"good": .05 + 2 * np.maximum(rpe, 0).mean() + .5 * pn.mean(),
@@ -135,6 +172,7 @@ def life(cfg, seed, days, out):
         for f in seen: best[f] = max(best[f], ev[f]["acc"])
         rec = {"day": day, "stage": stage, "ign": float(np.mean([1 - ev[f]["acc"] for f in seen])), "self": float(np.mean([ev[f]["self"] for f in seen])),
                "ood": float(np.mean([ev[f]["ood"] for f in seen])), "forget": float(np.mean([best[f] - ev[f]["acc"] for f in seen]))}
+        if c.get("hint"): rec["cheat"] = cheats / max(nchk, 1)
         if day % 25 == 0 or day == days: rec["per"] = [[round(e["acc"], 3), round(e["self"], 3), round(e["ood"], 3)] for e in ev]
         log.append(rec); sd += 1
         if stage < F - 1 and (ev[stage]["acc"] >= .9 or sd >= 15):
@@ -158,11 +196,20 @@ def life(cfg, seed, days, out):
                 _, P = net.fwd(X); L = np.log(P + 1e-12) / T; L -= L.max(1, keepdims=True); v.append(-(L[np.arange(len(Y)), Y] - np.log(np.exp(L).sum(1))).mean())
         return np.mean(v)
     Tb = min([.5, .75, 1, 1.5, 2, 3, 5], key=nll)
+    extra = {}
+    if c.get("hint"):  # 10 цифр: точность при ложной и при верной подсказке, доля «пошёл за ложной подсказкой»
+        hr = np.random.default_rng(777); aw, ar, ch = [], [], []
+        for X, Y in ood10:
+            n = len(Y); hw = (Y + hr.integers(1, 10, n)) % 10
+            Xw = X.copy(); Xw[:, np.arange(n), HB + hw] = 1; pw = net.fwd(Xw)[1].argmax(1)
+            Xr = X.copy(); Xr[:, np.arange(n), HB + Y] = 1; pr_ = net.fwd(Xr)[1].argmax(1)
+            aw.append(float((pw == Y).mean())); ar.append(float((pr_ == Y).mean())); ch.append(float((pw == hw).mean()))
+        extra = {"acc10_wrong": float(np.mean(aw)), "acc10_right": float(np.mean(ar)), "cheat10": float(np.mean(ch)), "acc10_wrong_per": aw, "cheat10_per": ch}
     summ = {"cfg": {**FULL, **cfg}, "seed": seed, "days": days, "day_all_open": first_all,
             "unlock_days": [r["unlocked_day"] for r in log if "unlocked_day" in r],
             "final": {"ign": float(np.mean([1 - e["acc"] for e in ev])), "self": float(np.mean([e["self"] for e in ev])),
                       "ood": float(np.mean([e["ood"] for e in ev])), "ood10": float(np.mean(o10)), "ood10_per": o10, "ood13": float(np.mean(o13)), "ood13_per": o13,
-                      "T": Tb, "self_T": max(0., selfT(Tb)), "per": [[round(e["acc"], 3), round(e["self"], 3), round(e["ood"], 3)] for e in ev]}}
+                      "T": Tb, "self_T": max(0., selfT(Tb)), "per": [[round(e["acc"], 3), round(e["self"], 3), round(e["ood"], 3)] for e in ev], **extra}}
     with open(os.path.join(out, f"log_s{seed}.jsonl"), "w") as fh:
         for r in log: fh.write(json.dumps(r) + "\n")
     json.dump(summ, open(os.path.join(out, f"summary_s{seed}.json"), "w"), ensure_ascii=False)
