@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ной-малыш</title>
-<meta name="claude:search" content="Научная установка Ной-малыш на телефоне: рекуррентная нейросеть, выращенная на сервере, читает числа по цифрам и продолжает учиться в браузере на задачах с правдой от кода. Дофамин как ошибка ожидания, боль как уверенная ошибка, любопытство, сны с удачами. Таблица незнания, самообмана и обобщения на 5-значные числа, журнал по дням.">
+<meta name="claude:search" content="Научная установка Ной-малыш на телефоне: рекуррентная нейросеть, выращенная на сервере, читает числа по цифрам и продолжает учиться в браузере на задачах с правдой от кода. Дофамин как ошибка ожидания, боль как уверенная ошибка, любопытство, сны с удачами. Таблица незнания, самообмана и обобщения на 10-значные числа, журнал по дням.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mut:light-dark(#5a6070,#9aa0b0);--red:#c1121f;--blue:light-dark(#0b4f8a,#5aa0e0);--line:light-dark(#dde0e6,#262b35);--card:light-dark(#f4f5f8,#161a21)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -23,17 +23,17 @@ input{width:7em}
 </style></head><body><main>
 <h1>Ной-малыш</h1>
 <div class="mut" id="who"></div>
-<div class="k"><div><b id="kI">—</b><span>незнание</span></div><div><b id="kS">—</b><span>самообман</span></div><div><b id="kO">—</b><span>на 5-значных</span></div><div><b id="kD">—</b><span>дофамин / боль</span></div></div>
+<div class="k"><div><b id="kI">—</b><span>незнание</span></div><div><b id="kS">—</b><span>самообман</span></div><div><b id="kO">—</b><span>на 10-значных</span></div><div><b id="kD">—</b><span>дофамин / боль</span></div></div>
 <div class="row"><button class="p" id="go">Прожить день</button><button id="auto">Жить без остановки</button><button id="rep">Отчёт для Claude</button></div>
 <div class="bar"><i id="pg"></i></div><div class="mut" id="st"></div>
 <h2>Знания по задачам</h2>
-<div style="overflow-x:auto"><table><thead><tr><th>Задача</th><th>незнание</th><th>самообман</th><th>на 5-значных</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Задача</th><th>незнание</th><th>самообман</th><th>на 10-значных</th></tr></thead><tbody id="tb"></tbody></table></div>
 <h2>Журнал на телефоне</h2><canvas id="cv"></canvas>
-<div class="mut">Красная — незнание (до 3 цифр), синяя — доля ошибок на 5-значных числах.</div>
+<div class="mut">Красная — незнание (до 7 цифр), синяя — доля ошибок на 10-значных числах.</div>
 <h2>Спросить</h2>
 <div class="row"><select id="qf"></select><input id="qa" type="number" value="48213" aria-label="a"><input id="qb" type="number" value="907" aria-label="b"><button id="ask">Ответ</button></div>
 <p id="ans"></p>
-<p class="mut">Мир 2: числа читаются по цифрам, от младшей; одни и те же веса на каждой цифре. Учится на числах до 3 цифр, проверяется и на 5-значных. Мозг растёт на сервере (GitHub Actions, kid/kid2.py), приложение при запуске берёт самый свежий из репозитория и учится дальше здесь: днём — задачи с правдой от кода, боль усиливает урок, любопытство выбирает, где он слабее; ночью снятся в основном удачи. Состояние хранится в браузере этого телефона. Разработка, не опыт с вердиктом.</p>
+<p class="mut">Мир 2: числа читаются по цифрам, от младшей; одни и те же веса на каждой цифре. Учится на числах до 7 цифр, проверяется и на 10-значных. Мозг растёт на сервере (GitHub Actions, kid/kid2.py), приложение при запуске берёт самый свежий из репозитория и учится дальше здесь: днём — задачи с правдой от кода, боль усиливает урок, любопытство выбирает, где он слабее; ночью снятся в основном удачи. Состояние хранится в браузере этого телефона. Разработка, не опыт с вердиктом.</p>
 </main>
 <script>{
 const SRC='https://raw.githubusercontent.com/131ymm-commits/Neu/claude/practical-pasteur-86vf4h/gha_out/kid4_export/brain.json';
@@ -128,7 +128,7 @@ $('ask').onclick=()=>{const f=+$('qf').value,a=Math.max(0,Math.min(99999,+$('qa'
  for(let t=0;t<T;t++)xs.push([Math.floor(a/10**t)%10,10+Math.floor(b/10**t)%10,20+f]);const{P}=fwd(xs),k=am(P),y=FAM[f][1](a,b);
  $('ans').textContent=`Малыш: ${k} (уверен на ${Math.round(P[k]*100)}%). Правда от кода: ${y}. ${k==y?'Верно.':'Ошибся.'}${T>TD?' Числа длиннее, чем в обучении.':''}`};
 $('go').onclick=live;$('auto').onclick=e=>{auto=!auto;e.target.textContent=auto?'Остановить':'Жить без остановки';if(auto)live()};
-$('rep').onclick=async()=>{const L=S.log.slice(-10),t=`Ной-малыш (мир 2), отчёт телефона: мозг сервера день ${S.brainDay}, дней на телефоне ${S.day}, урок ${S.stage}.\n`+L.map(p=>`д${p.d}: незн ${p.ig.toFixed(3)} самообм ${p.sd.toFixed(3)} 5-значные ${p.ood.toFixed(3)} забыв ${p.fg.toFixed(3)} по задачам ${p.per.join(' ')}`).join('\n');
+$('rep').onclick=async()=>{const L=S.log.slice(-10),t=`Ной-малыш (мир 2), отчёт телефона: мозг сервера день ${S.brainDay}, дней на телефоне ${S.day}, урок ${S.stage}.\n`+L.map(p=>`д${p.d}: незн ${p.ig.toFixed(3)} самообм ${p.sd.toFixed(3)} 10-значные ${p.ood.toFixed(3)} забыв ${p.fg.toFixed(3)} по задачам ${p.per.join(' ')}`).join('\n');
  try{await navigator.clipboard.writeText(t);$('st').textContent='Отчёт скопирован — вставьте его в чат с Claude.'}catch(e){$('ans').textContent=t}};
 (async()=>{$('st').textContent='Связываюсь с сервером…';try{const r=await fetch(SRC+'?t='+Date.now(),{cache:'no-store'});if(r.ok)BRAIN=await r.json()}catch(e){}
  init();mkTests();draw();$('st').textContent=BRAIN?`Связь есть: мозг сервера — день ${BRAIN.day}.`:'Сервер недоступен: живу на своём.';
