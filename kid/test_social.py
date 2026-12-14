@@ -6,7 +6,9 @@
 4. Клоны — один мозг: за шаг обучения один шаг Adam; у пары talk — по шагу у каждого.
 5. Одиночка (solo): параметров не меньше, чем у пары talk, и меньше, чем с H + 1 больше.
 6. Взаимная информация — на известных значениях. 7. cutq10: голова речи не учится; у ветвей пары есть MI и словарь речи.
-8. Правка проверки (после запуска первой волны) не меняет обучения: cut10_mi и talk10 — бит в бит как в коде первой волны."""
+8. Правка проверки (после запуска первой волны) не меняет обучения: cut10_mi и talk10 — бит в бит как в коде первой волны.
+9. Правда задач — вторым способом (до повтора SOCIAL-01): ответы kid2.batch для 8 задач пересчитаны независимо из массивов цифр (от старшей):
+   сравнение по модулю 9 — суммой цифр, переносы — сложением столбиком, Σ aₜ·bₜ и 2×2 — по разрядам массивов; учебные пачки и мерные наборы."""
 import os, sys
 import numpy as np
 os.environ.update(KID_CELL="gru", KID_LEN="7", KID_TASKS="matmul")
@@ -99,4 +101,32 @@ if src:
            all(a3["curve"][i][k] == a4["curve"][i][k] for i in range(2) for k in a3["curve"][i] if k != "sec")
     check(same, "cut10_mi и talk10 нового кода совпадают с кодом первой волны (40 шагов, все поля первой волны)")
 else: print("пропуск 8: нет git-истории (коммит a6984341)")
+# 9. правда вторым способом
+def truth2(name, da, db):
+    """da, db — цифры одного примера от старшей (одной длины, с ведущими нулями)."""
+    A = int("".join(map(str, da))); B = int("".join(map(str, db))); la, lb = list(da)[::-1], list(db)[::-1]  # la — от младшей
+    if name == "(a+b) mod 10": return (la[0] + lb[0]) % 10
+    if name == "(a·b) mod 10": return (la[0] * lb[0]) % 10
+    if name == "(a−b) mod 10": return (A - B) % 10
+    if name == "a > b": return int(A > B)
+    if name == "a ≡ b (mod 9)": return int(sum(da) % 9 == sum(db) % 9)
+    if name.startswith("число переносов"):
+        c = n = 0
+        for x, y in zip(la, lb): c = int(x + y + c >= 10); n += c
+        return min(n, 9)
+    if name.startswith("строка на столбец"): return sum(x * y for x, y in zip(da, db)) % 10
+    if name.startswith("2×2"):
+        pa, pb = ([0] * 4 + list(da))[-4:], ([0] * 4 + list(db))[-4:]  # последние 4 цифры: [[тысячи, сотни], [десятки, единицы]]
+        return (pa[0] * pb[0] + pa[1] * pb[2]) % 10
+    raise ValueError(name)
+r = np.random.default_rng(31); bad = tot = 0; seen = set()
+sets = [so.data(r, 400) for _ in range(5)] + [x for ins, oo in so.tests() for x in ins + [oo]]
+for a, b, ti, y in sets:
+    for j in range(len(y)):
+        nm = so.NAMES[ti[j]]; seen.add(nm); tot += 1; bad += truth2(nm, a[:, j], b[:, j]) != y[j]
+check(bad == 0 and len(seen) == so.NT, f"правда 8 задач вторым способом: расхождений {bad} из {tot} (учебные пачки и мерные наборы)")
+a, b, ti, y = sets[0]; ctl = {}
+for nm_bad, f in (("ответ + 1", lambda j: (y[j] + 1) % 10), ("ответ другой задачи", lambda j: truth2(so.NAMES[(ti[j] + 1) % so.NT], a[:, j], b[:, j]))):
+    ctl[nm_bad] = float(np.mean([truth2(so.NAMES[ti[j]], a[:, j], b[:, j]) != f(j) for j in range(len(y))]))
+check(ctl["ответ + 1"] == 1 and ctl["ответ другой задачи"] > .4, "положительные контроли правды: ответ + 1 — расходится всегда; ответ соседней задачи — " + f"в доле {ctl['ответ другой задачи']:.2f}")
 print("ИТОГ:", "все проверки прошли" if ok else "ЕСТЬ ПРОВАЛЫ"); sys.exit(0 if ok else 1)
