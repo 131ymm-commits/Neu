@@ -33,11 +33,11 @@ input{width:7em}
 <h2>Спросить</h2>
 <div class="row"><select id="qf"></select><input id="qa" type="number" value="48213" aria-label="a"><input id="qb" type="number" value="907" aria-label="b"><button id="ask">Ответ</button></div>
 <p id="ans"></p>
-<p class="mut">Мир 2: числа читаются по цифрам — в том порядке, в каком рос мозг на сервере (строка вверху: от младшей или от старшей цифры); одни и те же веса на каждой цифре. Учится на числах до 7 цифр, проверяется и на 10-значных. Мозг растёт на сервере (GitHub Actions, kid/kid2.py), приложение при запуске берёт самый свежий из репозитория и учится дальше здесь: днём — задачи с правдой от кода, боль усиливает урок, любопытство выбирает, где он слабее; ночью снятся в основном удачи — у мозга со сном «новые числа» те же задачи той же длины, но с новыми числами. Состояние хранится в браузере этого телефона. Разработка, не опыт с вердиктом.</p>
+<p class="mut">Мир 2: числа читаются по цифрам — в том порядке, в каком рос мозг на сервере (строка вверху: от младшей или от старшей цифры); одни и те же веса на каждой цифре. Учится на числах до 7 цифр, проверяется и на 10-значных. С kid6 уроков 29: к прежним 24 добавлено умножение матриц (строка на столбец и клетки 2×2 — матрица из последних 4 цифр числа), а мозг на входе в эти уроки дорос новыми нейронами с 90 до 180. Мозг растёт на сервере (GitHub Actions, kid/kid2.py), приложение при запуске берёт самый свежий из репозитория и учится дальше здесь: днём — задачи с правдой от кода, боль усиливает урок, любопытство выбирает, где он слабее; ночью снятся в основном удачи — у мозга со сном «новые числа» те же задачи той же длины, но с новыми числами. Состояние хранится в браузере этого телефона. Разработка, не опыт с вердиктом.</p>
 </main>
 <script>{
-const SRC='https://raw.githubusercontent.com/131ymm-commits/Neu/claude/practical-pasteur-86vf4h/gha_out/kid5_export/brain.json';
-const H=90,C=10,TD=7,OD=10,DAY=1000,B=16,KEY='noy-kid5-msb',ORD0='msb',DF0=1; // GRU + длины 1–7 (KIDLAB-01); вне обучения — 10 цифр; ORD0, DF0 — порядок чтения и сон этой линии мозга, если сервер недоступен
+const SRC='https://raw.githubusercontent.com/131ymm-commits/Neu/claude/practical-pasteur-86vf4h/gha_out/kid6_export/brain.json';
+let H=90;const C=10,TD=7,OD=10,DAY=1000,B=16,KEY='noy-kid6-mm',ORD0='msb',DF0=1; // H — число нейронов: из мозга (kid6 вырос до 180, kid/kid2.py KID_GROW), иначе 90; // GRU + длины 1–7 (KIDLAB-01); вне обучения — 10 цифр; ORD0, DF0 — порядок чтения и сон этой линии мозга, если сервер недоступен
 const isPr=a=>{if(a<2)return 0;for(let d=2;d*d<=a;d++)if(a%d==0)return 0;return 1},ds=a=>String(a).split('').reduce((s,c)=>s+ +c,0);
 const FAM=[['чётность a',(a,b)=>a%2],['a > b',(a,b)=>+(a>b)],['a mod 3',(a,b)=>a%3],['(a+b) mod 10',(a,b)=>(a+b)%10],['сумма цифр a mod 10',(a,b)=>ds(a)%10],['a mod 9',(a,b)=>a%9],['(a·b) mod 10',(a,b)=>(a%10)*(b%10)%10],['a простое',(a,b)=>isPr(a)],
  ['(a−b) mod 10',(a,b)=>((a-b)%10+10)%10],['a mod 4',(a,b)=>a%4],['наибольшая цифра a',(a,b)=>Math.max(...String(a).split('').map(Number))],
@@ -46,11 +46,14 @@ const FAM=[['чётность a',(a,b)=>a%2],['a > b',(a,b)=>+(a>b)],['a mod 3',
  ['a + b ≥ 10^длины',(a,b)=>+(a+b>=10**Math.max(String(a).length,String(b).length))],
  ['a mod 7',(a,b)=>a%7],['(a+b) mod 9',(a,b)=>(a+b)%9],['a mod 8',(a,b)=>a%8],['a — палиндром',(a,b)=>+(String(a)==String(a).split('').reverse().join(''))],
  ['цифры a не убывают',(a,b)=>+(String(a)==String(a).split('').sort().join(''))],['последняя ненулевая цифра a',(a,b)=>a?+String(a).replace(/0+$/,'').slice(-1):0],
- ['a ≡ b (mod 9)',(a,b)=>+(a%9==b%9)],['число переносов в a+b, до 9',(a,b)=>{let c=0,n=0;while(a||b){c=Math.floor((a%10+b%10+c)/10);n+=c;a=Math.floor(a/10);b=Math.floor(b/10)}return Math.min(n,9)}]];
+ ['a ≡ b (mod 9)',(a,b)=>+(a%9==b%9)],['число переносов в a+b, до 9',(a,b)=>{let c=0,n=0;while(a||b){c=Math.floor((a%10+b%10+c)/10);n+=c;a=Math.floor(a/10);b=Math.floor(b/10)}return Math.min(n,9)}],
+ // ступень 4 — умножение матриц (MATMUL-2; kid/kid2.py, KID_TASKS=matmul): строка на столбец и клетки 2×2; матрица — последние 4 цифры числа: «1234» → [[1, 2], [3, 4]]
+ ['строка на столбец: Σ aₜ·bₜ mod 10',(a,b)=>{let s=0;while(a||b){s+=(a%10)*(b%10);a=Math.floor(a/10);b=Math.floor(b/10)}return s%10}],
+ ...[[0,0],[0,1],[1,0],[1,1]].map(([i,j])=>['2×2: (A·B)['+i+']['+j+'] mod 10',(a,b)=>{const M=x=>[[Math.floor(x/1000)%10,Math.floor(x/100)%10],[Math.floor(x/10)%10,x%10]],A=M(a),Q=M(b);return(A[i][0]*Q[0][j]+A[i][1]*Q[1][j])%10}])];
 const F=FAM.length,IN=20+F,$=id=>document.getElementById(id);
 const mul=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const ri=(r,lo,hi)=>lo+Math.floor(r()*(hi-lo));
-const SH={Wz:[IN,H],Uz:[H,H],bz:[H],Wr:[IN,H],Ur:[H,H],br:[H],Wn:[IN,H],Un:[H,H],bn:[H],Wo:[H,C],bo:[C]};
+let SH;const shapes=()=>{SH={Wz:[IN,H],Uz:[H,H],bz:[H],Wr:[IN,H],Ur:[H,H],br:[H],Wn:[IN,H],Un:[H,H],bn:[H],Wo:[H,C],bo:[C]}};
 // цифры чисел длины T в порядке чтения мозга: lsb — от младшей, msb — от старшей (как kid2.orient: время перевёрнуто)
 function seq(a,b,f,T){const xs=[];for(let t=0;t<T;t++)xs.push([Math.floor(a/10**t)%10,10+Math.floor(b/10**t)%10,20+f]);return S&&S.order=='msb'?xs.reverse():xs}
 function ex(r,f,T,exact){const lo=exact?10**(T-1):0;let a=ri(r,lo,10**T),b=ri(r,lo,10**T);if(f==7&&r()<.5)while(!isPr(a))a=ri(r,Math.max(lo,2),10**T);
@@ -63,11 +66,12 @@ let S,BRAIN=null;
 const fit=(k,a)=>{const n=SH[k].reduce((x,y)=>x*y,1);if(a.length>=n)return a;const b=new Float32Array(n);b.set(a);return b}; // новые задачи — новые строки Wz/Wr/Wn нулями, как kid2.grow
 function init(){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  const bo=BRAIN?BRAIN.order||'lsb':null,bdf=BRAIN?BRAIN.dreamfresh|0:null; // состояние, выросшее в другом порядке чтения, не подхватывать
- if(saved&&(!BRAIN||(saved.order||'lsb')==bo&&saved.brainDay>=BRAIN.day)){S=saved;for(const k in SH)S.p[k]=fit(k,dec({d:S.p[k]}))}
+ const own=saved&&(!BRAIN||(saved.order||'lsb')==bo&&saved.brainDay>=BRAIN.day);H=own?saved.H||90:BRAIN?BRAIN.w.Wo.s[0]:H;shapes(); // H — из своего состояния или из мозга сервера
+ if(own){S=saved;for(const k in SH)S.p[k]=fit(k,dec({d:S.p[k]}))}
  else{S={brainDay:BRAIN?BRAIN.day:0,stage:BRAIN?BRAIN.stage:0,sd:0,day:0,log:[],best:Array(F).fill(0),mood:0,p:{},order:bo||ORD0,df:bdf??DF0};const r=mul(1);
   for(const k in SH){const n=SH[k].reduce((a,b)=>a*b,1);S.p[k]=BRAIN?fit(k,dec(BRAIN.w[k])):Float32Array.from({length:n},(_,i)=>k[0]=='b'?0:(r()*2-1)*Math.sqrt(3/SH[k][0]))}}
  S.order=S.order||'lsb';S.df=S.df|0;S.m={};S.v={};S.t=0;for(const k in SH){S.m[k]=new Float32Array(S.p[k].length);S.v[k]=new Float32Array(S.p[k].length)}S.mem=[]}
-function save(){try{const p={};for(const k in SH)p[k]=enc64(S.p[k]);localStorage.setItem(KEY,JSON.stringify({brainDay:S.brainDay,stage:S.stage,sd:S.sd,day:S.day,log:S.log,best:S.best,mood:S.mood,order:S.order,df:S.df,p}))}catch(e){$('st').textContent='Браузер не дал сохранить состояние.'}}
+function save(){try{const p={};for(const k in SH)p[k]=enc64(S.p[k]);localStorage.setItem(KEY,JSON.stringify({brainDay:S.brainDay,stage:S.stage,sd:S.sd,day:S.day,log:S.log,best:S.best,mood:S.mood,order:S.order,df:S.df,H,p}))}catch(e){$('st').textContent='Браузер не дал сохранить состояние.'}}
 const sg=v=>1/(1+Math.exp(-v));
 // GRU как kid/gru.py: z=σ(xWz+hUz+bz), r=σ(xWr+hUr+br), n=tanh(xWn+(r·h)Un+bn), h'=(1−z)n+zh; x — три единицы (цифра a, цифра b, задача)
 function fwd(xs){const p=S.p;let h=new Float32Array(H);const cache=[];
@@ -117,7 +121,7 @@ async function live(){if(busy)return;busy=true;const r=mul(Date.now()),st=S.stag
  $('pg').style.width='0';busy=false;save();draw(ev);if(auto)setTimeout(live,50)}
 const f3=v=>v.toFixed(3);
 function draw(ev=evalAll()){const st=S.stage,L=S.log[S.log.length-1];
- $('who').textContent=`Мир 2. Мозг с сервера: день ${S.brainDay}. На телефоне: день ${S.day}. Урок: «${FAM[st][0]}». Читает ${S.order=='msb'?'от старшей':'от младшей'} цифры${S.df?', во сне — новые числа':''}.`;
+ $('who').textContent=`Мир 2. Мозг с сервера: день ${S.brainDay}, нейронов ${H}. На телефоне: день ${S.day}. Урок: «${FAM[st][0]}». Читает ${S.order=='msb'?'от старшей':'от младшей'} цифры${S.df?', во сне — новые числа':''}.`;
  const seen=ev.slice(0,st+1),m=k=>seen.reduce((s,e)=>s+e[k],0)/seen.length;
  $('kI').textContent=f3(1-m('acc'));$('kS').textContent=f3(m('self'));$('kO').textContent=Math.round(m('ood')*100)+'%';$('kD').textContent=L?`${L.dop.toFixed(2)} / ${L.pain.toFixed(2)}`:'—';
  $('tb').innerHTML=ev.map((e,f)=>f>st?`<tr><td>${FAM[f][0]}</td><td colspan="3" class="mut">ещё не открыта</td></tr>`:`<tr><td>${FAM[f][0]}</td><td>${f3(1-e.acc)}</td><td>${f3(e.self)}</td><td>${Math.round(e.ood*100)}%</td></tr>`).join('');
