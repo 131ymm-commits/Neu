@@ -61,6 +61,8 @@ CFG = {
     "g7_msb_df": dict(cell="gru", H=90, train_len=7, order="msb", dreamfresh=1),          # от старшей + сон «новые числа»
     "g7_msb_steps": dict(cell="gru", H=90, train_len=7, order="msb", steps=.3),           # от старшей + ответ для прочитанных старших цифр
     "g7_msb_steps_shuf": dict(cell="gru", H=90, train_len=7, order="msb", steps=.3, steps_shuf=1),  # контроль: метки шагов перемешаны
+    # волна 12 (14.12) — тройка лучших механизмов волны 11 вместе: кандидат для телефона (docs/2026-12-14_kid_wave12.md)
+    "g7_msb_df_steps": dict(cell="gru", H=90, train_len=7, order="msb", dreamfresh=1, steps=.3),  # от старшей + сон «новые числа» + шаги
 }
 DAY = int(os.environ.get("LAB_DAY", 10000)); B = 32; MEMN = 20000
 
