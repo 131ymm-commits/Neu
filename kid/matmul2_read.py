@@ -75,6 +75,22 @@ def main():
         m = np.array([[s["final"]["mm_len"][str(k)][L] for L in lens] for s in runs]); ml[n] = m.tolist()
         print(f"  {n}: " + "  ".join(f"{L}:{v:.2f}" for L, v in zip(lens, m.mean(0))) + f"   (мин. по сидам на 13: {m[:, -1].min():.2f})")
     res["mm_len"] = ml
+    # мера после пилота: настоящие матрицы — длины 4–7 (на 1–3 цифрах клетки 2×2 вырождены); решено = среднее 4–7 ≥ 0,9
+    print("\n3б. Настоящие длины 4–7 (среднее по длинам у каждого сида; решено — ≥ 0,9):")
+    real = {}
+    for n, k in zip(NAMES, NEW):
+        v = np.array([np.mean([s["final"]["mm_len"][str(k)][L] for L in ("4", "5", "6", "7")]) for s in runs]); real[n] = v.tolist()
+        print(f"  {n}: среднее по сидам {v.mean():.4f}; решено {int((v >= .9).sum())} из {len(v)}; по сидам {np.round(v, 3).tolist()}")
+    res["real47"] = real
+    curve = {}
+    for s in runs:
+        for r in s["log"]:
+            if "mm_len" in r: curve.setdefault(r["day"], []).append([np.mean([r["mm_len"][str(k)][L] for L in ("4", "5", "6", "7")]) for k in NEW])
+    if curve:
+        print("\n3в. Кривая на длинах 4–7 по журналу (раз в 100 дней; среднее по сидам; день: dot c00 c01 c10 c11):")
+        for d in sorted(curve):
+            print(f"  день {d:4d} (сидов {len(curve[d])}): " + " ".join(f"{x:.3f}" for x in np.mean(curve[d], 0)))
+        res["curve47"] = {str(d): np.mean(v, 0).tolist() for d, v in curve.items()}
     if all("mm_struct" in s["final"] for s in runs):  # структурированные входы (с 14.12, после пилота): rep — повторы, one — одна ненулевая цифра, short — 4 цифры с ведущими нулями
         print("\n3а. Структурированные входы (среднее по сидам; rep — все цифры одинаковы, one — одна ненулевая цифра, short — числа < 10⁴ с ведущими нулями):")
         kinds = [f"{k}{L}" for L in (7, 10, 13) for k in ("rep", "one", "short")]; mst = {}

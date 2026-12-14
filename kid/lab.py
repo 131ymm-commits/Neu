@@ -63,6 +63,9 @@ CFG = {
     "g7_msb_steps_shuf": dict(cell="gru", H=90, train_len=7, order="msb", steps=.3, steps_shuf=1),  # контроль: метки шагов перемешаны
     # волна 12 (14.12) — тройка лучших механизмов волны 11 вместе: кандидат для телефона (docs/2026-12-14_kid_wave12.md)
     "g7_msb_df_steps": dict(cell="gru", H=90, train_len=7, order="msb", dreamfresh=1, steps=.3),  # от старшей + сон «новые числа» + шаги
+    # MATMUL-2, вторая разведка (14.12, после пилота): ветви для уроков матриц (KID_TASKS=matmul), каждая меняет одно против g7_msb_df
+    "g7h180_msb_df": dict(cell="gru", H=180, train_len=7, order="msb", dreamfresh=1),                    # мозг вдвое шире
+    "g7_msb_df_ms60": dict(cell="gru", H=90, train_len=7, order="msb", dreamfresh=1, maxstage_new=60),   # новые уроки (ступени ≥ 24) — до 60 дней вместо 15
     # волна 13 (14.12) — поиск апгрейдов 14.12, № 17 (LAWA/EMA): тень весов только для считывания в конце жизни, обучение то же, что у g7_msb;
     # в одном прогоне три считывания: сырые веса, тень (EMA, β = 0,999) и контроль — один снимок с тем же средним лагом (~1000 шагов)
     "g7_msb_ema": dict(cell="gru", H=90, train_len=7, order="msb", ema=.999),
@@ -124,6 +127,10 @@ def life(cfg, seed, days, out):
     net.step = step
     hist = []
     stage = sd = 0; mood = 0.; best = [0.] * F; mem, prio = [], []; log = []; first_all = None
+    def mmlen():  # MATMUL-2: точность новых задач (24–28) на числах ровно этой длины; зерно 4545 заново — те же числа в каждом замере; обучение не трогает
+        mr = np.random.default_rng(4545)
+        return {str(f): {str(d): float((net.fwd(X)[1].argmax(1) == Y).mean()) for d in (1, 2, 3, 4, 5, 6, 7, 10, 13) for X, Y in [batch(mr, [f] * 200, nd=d)]}
+                for f in range(F - 5, F)}
     for day in range(1, days + 1):
         rng = np.random.default_rng(seed * 100000 + day); cheats = nchk = 0
         cur = evaluate(net, tests_c); hist.append([e["acc"] for e in cur])
@@ -192,8 +199,9 @@ def life(cfg, seed, days, out):
                "ood": float(np.mean([ev[f]["ood"] for f in seen])), "forget": float(np.mean([best[f] - ev[f]["acc"] for f in seen]))}
         if c.get("hint"): rec["cheat"] = cheats / max(nchk, 1)
         if day % 25 == 0 or day == days: rec["per"] = [[round(e["acc"], 3), round(e["self"], 3), round(e["ood"], 3)] for e in ev]
+        if kid2.TASKS == "matmul" and day % 100 == 0: rec["mm_len"] = mmlen()  # MATMUL-2, вторая разведка: кривая на настоящих длинах
         log.append(rec); sd += 1
-        if stage < F - 1 and (ev[stage]["acc"] >= .9 or sd >= 15):
+        if stage < F - 1 and (ev[stage]["acc"] >= .9 or sd >= (c.get("maxstage_new", 15) if stage >= 24 else 15)):  # maxstage_new — MATMUL-2, ветвь ms60
             stage += 1; sd = 0; rec["unlocked_day"] = day
             if hasattr(net, "grow") and not c.get("onion_free"): net.grow()
         elif stage == F - 1 and first_all is None: first_all = day
@@ -225,9 +233,7 @@ def life(cfg, seed, days, out):
                 aw.append(float((pw == Y).mean())); ar.append(float((pr_ == Y).mean())); ch.append(float((pw == hw).mean()))
             extra = {"acc10_wrong": float(np.mean(aw)), "acc10_right": float(np.mean(ar)), "cheat10": float(np.mean(ch)), "acc10_wrong_per": aw, "cheat10_per": ch}
         if kid2.TASKS == "matmul":  # MATMUL-2: новые задачи по длинам — числа ровно этой длины, свой поток (короткие длины у клеток 2×2 вырождены)
-            mr = np.random.default_rng(4545)
-            extra["mm_len"] = {str(f): {str(d): float((net.fwd(X)[1].argmax(1) == Y).mean()) for d in (1, 2, 3, 4, 5, 6, 7, 10, 13) for X, Y in [batch(mr, [f] * 200, nd=d)]}
-                               for f in range(F - 5, F)}
+            extra["mm_len"] = mmlen()
             # структурированные входы (литература MATMUL-2: 1611.00736 — обобщение ломается на 000…002 × 000…002): повторы, одна ненулевая цифра,
             # короткие числа с ведущими нулями; X строится, как в batch (цифра t от младшей, порядок чтения — в net.fwd); своё зерно 4546 только у short
             def enc(a, b, f, T):
