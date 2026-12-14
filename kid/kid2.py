@@ -30,6 +30,10 @@ CELL = os.environ.get("KID_CELL", "rnn")  # gru — лучший апгрейд 
 F = len(FAM); IN = 20 + F; H = 90 if CELL == "gru" else 128; C = 10; TRAIN_D = int(os.environ.get("KID_LEN", 3)); OOD_D = 10 if TRAIN_D >= 5 else 5  # KID_LEN=7 — лучшее KIDLAB-01 вместе с GRU
 TEACH = [.4, .6, .8]
 DAY = int(os.environ.get("KID_DAY", 20000)); NIGHT = DAY; B = 32; MASTER = .9; MAXSTAGE = 15; MEMN = 20000
+# правило телефона по волнам 11–12 (KIDLAB-01): чтение от старшей цифры (msb) и сон «та же задача, новые числа» (dreamfresh) — как ветви kid/lab.py;
+# KID_EMA — тень весов для считывания (волна 13): обучение и потоки чисел не трогает. Без этих ключей рост идёт бит в бит как прежде.
+ORDER = os.environ.get("KID_ORDER", "lsb"); DREAMFRESH = int(os.environ.get("KID_DREAMFRESH", 0)); EMA = float(os.environ.get("KID_EMA", 0))
+assert ORDER in ("lsb", "msb") and DREAMFRESH in (0, 1) and 0 <= EMA < 1
 
 
 def batch(rng, fams, nd=None, lo_d=1):
@@ -105,12 +109,32 @@ def evaluate(net, tests):
     return res
 
 
+def orient(n):
+    """KID_ORDER=msb: цифры подаются от старшей к младшей — обёртка fwd, как order="msb" в kid/lab.py; обучение (grads) и проверки идут через неё."""
+    if ORDER == "msb":
+        f = n.fwd; n.fwd = lambda X, _f=f: _f(np.ascontiguousarray(X[::-1]))
+    return n
+
+
+def shadow(n, ema=None):
+    """KID_EMA = β: тень весов, как ema в kid/lab.py — после каждого шага ema ← β·ema + (1 − β)·p. Ни веса, ни потоки чисел не трогает."""
+    if not EMA: return n
+    n.ema = ema if ema is not None else {k: v.copy() for k, v in n.p.items()}
+    def step(X, Y, w, lr, ewc=0., _s=n.step):
+        P = _s(X, Y, w, lr, ewc)
+        for k in n.p: n.ema[k] = EMA * n.ema[k] + (1 - EMA) * n.p[k]
+        return P
+    n.step = step
+    return n
+
+
 def save(path, nets, meta, mem):
     arr = {}
     for who, n in nets.items():
         for k in type(n).K:
             arr[f"{who}.{k}"] = n.p[k]; arr[f"{who}.m.{k}"] = n.m[k]; arr[f"{who}.v.{k}"] = n.v[k]
             if n.fisher is not None: arr[f"{who}.F.{k}"] = n.fisher[k]; arr[f"{who}.A.{k}"] = n.anchor[k]
+            if hasattr(n, "ema"): arr[f"{who}.ema.{k}"] = n.ema[k]
         meta[who + "_t"] = n.t
     np.savez_compressed(os.path.join(path, "state.npz"), **arr)
     json.dump(meta, open(os.path.join(path, "meta.json"), "w"), ensure_ascii=False, indent=1)
@@ -138,7 +162,9 @@ def load(path):
         n = Net(np.random.default_rng(0)); n.p = {k: z[f"{who}.{k}"] for k in Net.K}
         n.m = {k: z[f"{who}.m.{k}"] for k in Net.K}; n.v = {k: z[f"{who}.v.{k}"] for k in Net.K}; n.t = meta[who + "_t"]
         if f"{who}.F.Wo" in z: n.fisher = {k: z[f"{who}.F.{k}"] for k in Net.K}; n.anchor = {k: z[f"{who}.A.{k}"] for k in Net.K}
-        nets[who] = n
+        nets[who] = orient(n)
+    assert (meta.get("order", "lsb"), meta.get("dreamfresh", 0), meta.get("ema", 0.)) == (ORDER, DREAMFRESH, EMA), "состояние выращено с другими KID_ORDER / KID_DREAMFRESH / KID_EMA"
+    nets["kid"] = shadow(nets["kid"], {k: z[f"kid.ema.{k}"] for k in Net.K} if "kid.ema.Wo" in z else None)
     return nets, meta
 
 
@@ -147,11 +173,12 @@ def run(days, out, state, budget):
     os.makedirs(out, exist_ok=True); os.makedirs(state, exist_ok=True); tests = make_tests()
     if os.path.exists(os.path.join(state, "state.npz")): nets, meta = load(state)
     else:
-        nets = {"kid": Net(np.random.default_rng(1)), "twin": Net(np.random.default_rng(1))}
+        nets = {"kid": shadow(orient(Net(np.random.default_rng(1)))), "twin": orient(Net(np.random.default_rng(1)))}
         meta = {"world": 2, "day": 0, "stage": 0, "sd": 0, "mood": 0., "best": {"kid": [0] * F, "twin": [0] * F}}
+        if (ORDER, DREAMFRESH, EMA) != ("lsb", 0, 0.): meta.update(order=ORDER, dreamfresh=DREAMFRESH, ema=EMA)
     # учитель учится учить: стратегия урока = доля новой задачи; выбор по UCB, награда = 1 / дни до освоения урока
     meta.setdefault("teacher", {"arms": TEACH, "n": [0] * len(TEACH), "r": [0.] * len(TEACH), "cur": 1, "hist": []})
-    mem, prio = [], []; t0 = time.time(); logp = os.path.join(state, "log.jsonl")
+    mem, prio = [], []; t0 = time.time(); logp = os.path.join(state, "log.jsonl"); d0 = meta["day"]
     for _ in range(days):
         if time.time() - t0 > budget: print("стоп по времени", flush=True); break
         rng = np.random.default_rng(1000 + meta["day"]); meta["day"] += 1; st = meta["stage"]; kid, twin = nets["kid"], nets["twin"]
@@ -164,22 +191,28 @@ def run(days, out, state, budget):
             rpe = ok - cf; pn = (1 - ok) * cf; dop = .95 * dop + .05 * rpe.mean(); pain = .95 * pain + .05 * pn.mean()
             meta["mood"] = .995 * meta["mood"] + .005 * float(rpe.mean())
             kid.step(X, Y, (1 + 2 * pn).astype(np.float32), 1e-3 * (1 - .5 * i / DAY) * (1.2 if meta["mood"] > 0 else 1), ewc=20.)
-            mem.append((X, Y)); prio.append(float(.05 + 2 * np.maximum(rpe, 0).mean() + .5 * pn.mean()))
+            mem.append((list(fk), X.shape[0]) if DREAMFRESH else (X, Y)); prio.append(float(.05 + 2 * np.maximum(rpe, 0).mean() + .5 * pn.mean()))
             ft = [st if rng.random() < .6 else int(rng.integers(0, st + 1)) for _ in range(B)]
             Xt, Yt = batch(rng, ft); twin.step(Xt, Yt, np.ones(B, np.float32), 1e-3)
         if len(mem) > MEMN // B:
             keep = sorted(np.argsort(-np.array(prio) * rng.random(len(prio)))[:MEMN // B]); mem = [mem[i] for i in keep]; prio = [prio[i] for i in keep]
         pr = np.array(prio); pr /= pr.sum()
         for i in range(0, NIGHT, B):
-            j = int(rng.choice(len(mem), p=pr)); X, Y = mem[j]; kid.step(X, Y, np.ones(len(Y), np.float32), 5e-4, ewc=20.)
+            j = int(rng.choice(len(mem), p=pr)); X, Y = mem[j]
+            if DREAMFRESH: X, Y = batch(rng, X, nd=Y)  # та же задача и длина, новые числа (как dreamfresh в kid/lab.py)
+            kid.step(X, Y, np.ones(len(Y), np.float32), 5e-4, ewc=20.)
             Xt, Yt = batch(rng, [st] * B); twin.step(Xt, Yt, np.ones(B, np.float32), 1e-3)
-        kid.consolidate(mem, rng)
+        kid.consolidate([batch(rng, m[0], nd=m[1]) for m in mem] if DREAMFRESH else mem, rng)
         rec = {"day": meta["day"], "stage": st, "stage_name": FAM[st][0], "dopamine": round(float(dop), 4), "pain": round(float(pain), 4), "mood": round(meta["mood"], 4)}
         for who in ("kid", "twin"):
             ev = evaluate(nets[who], tests); seen = range(st + 1)
             for f in seen: meta["best"][who][f] = max(meta["best"][who][f], ev[f]["acc"])
             rec[who] = {"per": ev, "ignorance": float(np.mean([1 - ev[f]["acc"] for f in seen])), "self_deception": float(np.mean([ev[f]["self"] for f in seen])),
                         "ood": float(np.mean([ev[f]["ood"] for f in seen])), "forgetting": float(np.mean([meta["best"][who][f] - ev[f]["acc"] for f in seen]))}
+        if EMA and (meta["day"] % 10 == 0 or meta["day"] == d0 + days):  # тень — проверка раз в 10 дней (считывание, не обучение)
+            sh = orient(Net(np.random.default_rng(0))); sh.p = kid.ema; ev = evaluate(sh, tests); seen = range(st + 1)
+            rec["kid_ema"] = {"ignorance": float(np.mean([1 - ev[f]["acc"] for f in seen])), "self_deception": float(np.mean([ev[f]["self"] for f in seen])),
+                              "ood": float(np.mean([ev[f]["ood"] for f in seen]))}
         meta["sd"] += 1
         if st < F - 1 and (rec["kid"]["per"][st]["acc"] >= MASTER or meta["sd"] >= MAXSTAGE):
             T = meta["teacher"]; i = T["cur"]; T["n"][i] += 1; T["r"][i] += 1 / meta["sd"]
