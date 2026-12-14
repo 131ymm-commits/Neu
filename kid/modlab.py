@@ -304,7 +304,7 @@ def summary_ckpt(out, C):
     for w in sorted(arms, key=float):
         A = arms[w]; seeds = sorted(A); x = {"n": len(seeds), "seeds": seeds, "n_no_cand": sum(A[s]["rand"]["n_cand"] == 0 for s in seeds),
                                          "n_cand_median": float(np.median([A[s]["rand"]["n_cand"] for s in seeds])),
-                                         "tie_n_by_seed": [A[s]["_tie_n"] for s in seeds]}
+                                         "tie_n_by_seed": [A[s]["_tie_n"] for s in seeds], "n_cand_by_seed": [A[s]["rand"]["n_cand"] for s in seeds]}
         lines.append(f"wd {w}, сидов {len(seeds)} (без кандидатов {x['n_no_cand']}): правило — доля решённых 17–28 / среднее 17–28 / "
                      f"медиана шага / обещание зонда − мера / совпал с итогом у сидов")
         for k in RULES:
