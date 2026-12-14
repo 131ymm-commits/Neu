@@ -1,0 +1,112 @@
+"""MATMUL-2: разбор пилота (и потом теста) — малыш g7_msb_df с уроками матриц (KID_TASKS=matmul) против архива без них.
+python3 kid/matmul2_read.py ПАПКИ_С_МАТРИЦАМИ... --base ПАПКА_АРХИВА [--json out.json]
+Читает summary_s*.json и log_s*.jsonl из kid/lab.py. Задачи 0–23 — прежние, 24–28 — новые (строка на столбец, 4 клетки 2×2).
+Печатает: дни открытия и освоения новых задач, итог по новым задачам (решено = точность ≥ 0,9 на обычном тесте),
+точность по длинам (mm_len), динамику через каждые 25 дней, прежние 24 задачи против архива (незнание, самообман, 10 и 13 цифр),
+и мощность сравнения «с матрицами против без» для наименьших интересных эффектов (симуляция t-критерия Уэлча на разбросе пилота и архива).
+"""
+import glob, json, os, sys
+import numpy as np
+
+NEW = list(range(24, 29)); OLD = list(range(24))
+NAMES = ["dot", "c00", "c01", "c10", "c11"]
+
+
+def load(dirs):
+    out = []
+    for d in dirs:
+        for p in sorted(glob.glob(os.path.join(d, "summary_s*.json"))):
+            s = json.load(open(p)); lp = os.path.join(d, f"log_s{s['seed']}.jsonl")
+            s["log"] = [json.loads(l) for l in open(lp)] if os.path.exists(lp) else []
+            out.append(s)
+    return sorted(out, key=lambda s: s["seed"])
+
+
+def old_stats(s):
+    f = s["final"]; per = f["per"]
+    return {"ign": float(np.mean([1 - per[i][0] for i in OLD])), "self": float(np.mean([per[i][1] for i in OLD])),
+            "ood10": float(np.mean([f["ood10_per"][i] for i in OLD])), "ood13": float(np.mean([f["ood13_per"][i] for i in OLD]))}
+
+
+def welch_power(d, sa, sb, na, nb, alpha=.05, sims=20000, rng=None):
+    """Мощность двустороннего t-критерия Уэлча (оценка Монте-Карло, нормальные выборки) для разности средних d."""
+    rng = rng or np.random.default_rng(7)
+    a = rng.normal(0, sa, (sims, na)); b = rng.normal(d, sb, (sims, nb))
+    va, vb = a.var(1, ddof=1) / na, b.var(1, ddof=1) / nb; t = (b.mean(1) - a.mean(1)) / np.sqrt(va + vb)
+    df = (va + vb) ** 2 / (va ** 2 / (na - 1) + vb ** 2 / (nb - 1))
+    # порог t по df: квантиль Стьюдента через симуляцию не нужен — берём табличный приближённо (Корниш — Фишер для t)
+    z = 1.959963984540054; g1 = (z ** 3 + z) / 4; g2 = (5 * z ** 5 + 16 * z ** 3 + 3 * z) / 96
+    crit = z + g1 / df + g2 / df ** 2
+    return float((np.abs(t) > crit).mean())
+
+
+def main():
+    args = sys.argv[1:]; base = None; jout = None
+    if "--base" in args: i = args.index("--base"); base = args[i + 1]; del args[i:i + 2]
+    if "--json" in args: i = args.index("--json"); jout = args[i + 1]; del args[i:i + 2]
+    runs = load(args); res = {"seeds": [s["seed"] for s in runs]}
+    print(f"сидов с матрицами: {len(runs)} — {res['seeds']}")
+    assert runs and all(len(s["final"]["per"]) == 29 for s in runs), "ожидались 29 задач"
+    # 1. открытие и освоение
+    print("\n1. Дни открытия новых задач (ступень открывается, когда прошлая ≥ 0,9 или прошло 15 дней):")
+    rows = []
+    for s in runs:
+        u = s["unlock_days"]; op = [u[k - 1] if k - 1 < len(u) else None for k in NEW]  # u[k-1] — день, после которого открыта задача k; None — не открыта
+        stay = [op[i + 1] - op[i] if op[i + 1] is not None and op[i] is not None else None for i in range(4)]
+        rows.append({"seed": s["seed"], "open": op, "days_in_stage": stay, "all_open": s["day_all_open"]})
+        print(f"  сид {s['seed']}: открыты на днях {op}; дней на ступени 24–27 {stay} (15 — не освоил за срок); все открыты {s['day_all_open']}")
+    res["unlock"] = rows
+    # 2. итог по новым задачам
+    print("\n2. Итог по новым задачам (точность обычного теста; самообман; 10 и 13 цифр):")
+    fin = {n: {"acc": [], "self": [], "ood10": [], "ood13": []} for n in NAMES}
+    for s in runs:
+        f = s["final"]
+        for n, k in zip(NAMES, NEW):
+            fin[n]["acc"].append(f["per"][k][0]); fin[n]["self"].append(f["per"][k][1])
+            fin[n]["ood10"].append(f["ood10_per"][k]); fin[n]["ood13"].append(f["ood13_per"][k])
+    for n in NAMES:
+        a = np.array(fin[n]["acc"]); print(f"  {n}: решено (≥0,9) {int((a >= .9).sum())} из {len(a)}; точность {np.round(a, 3).tolist()}; "
+                                         f"самообман ср. {np.mean(fin[n]['self']):.3f}; 10 цифр ср. {np.mean(fin[n]['ood10']):.3f}; 13 цифр ср. {np.mean(fin[n]['ood13']):.3f}")
+    res["final_new"] = fin
+    # 3. по длинам
+    print("\n3. Точность по длинам (mm_len, 200 примеров ровно этой длины; угадывание ≈ 0,1):")
+    lens = ["1", "2", "3", "4", "5", "6", "7", "10", "13"]; ml = {}
+    for n, k in zip(NAMES, NEW):
+        m = np.array([[s["final"]["mm_len"][str(k)][L] for L in lens] for s in runs]); ml[n] = m.tolist()
+        print(f"  {n}: " + "  ".join(f"{L}:{v:.2f}" for L, v in zip(lens, m.mean(0))) + f"   (мин. по сидам на 13: {m[:, -1].min():.2f})")
+    res["mm_len"] = ml
+    # 4. динамика
+    print("\n4. Динамика новых задач (точность обычного теста; среднее по сидам; день: dot c00 c01 c10 c11):")
+    days = sorted({r["day"] for s in runs for r in s["log"] if "per" in r}); dyn = {}
+    for d in days:
+        v = [[r["per"][k][0] for k in NEW] for s in runs for r in s["log"] if r["day"] == d and "per" in r]
+        if v: dyn[d] = np.mean(v, 0).tolist()
+    for d in [x for x in days if x % 100 == 0 or x in (25, 50, 75, 125, 150, 175, 200, 250)]:
+        if d in dyn: print(f"  день {d:4d}: " + " ".join(f"{x:.2f}" for x in dyn[d]))
+    res["dyn"] = {str(k): v for k, v in dyn.items()}
+    # 5. прежние 24 задачи против архива
+    mo = {k: np.array([old_stats(s)[k] for s in runs]) for k in ("ign", "self", "ood10", "ood13")}
+    print("\n5. Прежние 24 задачи (с матрицами):")
+    for k, v in mo.items(): print(f"  {k}: ср. {v.mean():.4f}, ст. откл. {v.std(ddof=1):.4f}")
+    res["old_with"] = {k: v.tolist() for k, v in mo.items()}
+    if base:
+        bs = load([base]); mb = {k: np.array([old_stats(s)[k] for s in bs]) for k in ("ign", "self", "ood10", "ood13")}  # тот же расчёт по per, что у плеча с матрицами
+        print(f"  архив без матриц ({base}, {len(bs)} сидов):")
+        for k, v in mb.items():
+            print(f"  {k}: ср. {v.mean():.4f}, ст. откл. {v.std(ddof=1):.4f}; разность (с − без) {mo[k].mean() - v.mean():+.4f}")
+        res["old_base"] = {k: v.tolist() for k, v in mb.items()}
+        # 6. мощность: наименьшие интересные эффекты — забывание прежних задач
+        print("\n6. Мощность сравнения прежних задач «с матрицами против без» (Уэлч, α = 0,05 двусторонний, оценка Монте-Карло 20 000):")
+        pw = {}
+        for k, effs in (("ood10", (.005, .01, .02)), ("ood13", (.005, .01, .02)), ("ign", (.0025, .005, .01))):
+            sa, sb = mb[k].std(ddof=1), mo[k].std(ddof=1); s_ = max(sa, sb)
+            for n in (10, 20, 30):
+                for e in effs:
+                    p = welch_power(e, s_, s_, n, n); pw[f"{k}_d{e}_n{n}"] = p
+                    print(f"  {k}: эффект {e}, ст. откл. {s_:.4f} (большее из двух), сидов {n}+{n}: мощность {p:.2f}")
+        res["power"] = pw
+    if jout: json.dump(res, open(jout, "w"), ensure_ascii=False, indent=1)
+
+
+if __name__ == "__main__":
+    main()
