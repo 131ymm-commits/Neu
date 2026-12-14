@@ -123,4 +123,34 @@ assert PW.power_rule(A0n, 40, .3, reps=100) == 0.
 assert PW.power_sign(40, .1, .1) < .035                              # ноль: точный тест знаков, одна сторона ≤ 0,025
 exact20 = 1 - sum(comb(20, i) * .2 ** i * .8 ** (20 - i) for i in range(6))   # (0,2; 0): нужно ≥ 6 расхождений, все «+»
 assert abs(PW.power_sign(20, .2, 0.) - exact20) < .03, exact20
+# 11. Ворота 5 (вторая проверка, после пилота): оценщик (зонд) может поймать мутанта; границы правды (меры); ошибка по примерам.
+class Conf:  # верный ответ с уверенностью c, остальные поровну
+    def __init__(s, c): s.c = c
+    def fwd(s, X):
+        P = np.full((X.shape[1], 8), (1 - s.c) / 7); P[:, X.shape[0] % 8] = s.c; return None, P
+class Every:  # ошибка у каждого k-го примера на длинах ≥ L0
+    def __init__(s, k, L0): s.k, s.L0 = k, L0
+    def fwd(s, X):
+        L, n = X.shape[:2]; y = np.full(n, L % 8)
+        if L >= s.L0: y[::s.k] = (L + 1) % 8
+        P = np.full((n, 8), 1e-6); P[np.arange(n), y] = 1; return None, P
+pnll = lambda net: [M.nll(net, *T[L]) for L in M.PROBE]
+solved = lambda net: min(meas(net)) >= .9
+# (а) мутанты, которых ловит оценщик: неверна только длина 15 или только 16 — зонд видит, мера (17–28) решена
+w15, w16 = Stub(lambda L: L + 1 if L == 15 else L), Stub(lambda L: L + 1 if L == 16 else L)
+assert probe(w15) == [1., 0., 1.] and probe(w16) == [1., 1., 0.] and solved(w15) and solved(w16)
+assert np.mean(pnll(w15)) > 4 and np.mean(pnll(w16)) > 4 and np.mean(pnll(exact)) < 1e-5
+c6, c99 = Conf(.6), Conf(.99)  # одна точность, разная уверенность: NLL различает, точность — нет
+assert probe(c6) == probe(c99) == [1., 1., 1.] and abs(np.mean(pnll(c6)) - .5108) < 1e-3 and abs(np.mean(pnll(c99)) - .01005) < 1e-4
+# (б) границы меры: неверна только 17 или только 28 — не решено при среднем 11/12; только 16 — решено (16 не в мере)
+w17, w28 = Stub(lambda L: L + 1 if L == 17 else L), Stub(lambda L: L + 1 if L == 28 else L)
+assert not solved(w17) and not solved(w28) and abs(np.mean(meas(w17)) - 11 / 12) < 1e-9 and solved(w16)
+# (в) ошибка по примерам на длинах 20–28: каждый 9-й неверен — точность 0,885 < 0,9, не решено; каждый 20-й — 0,95, решено
+e9, e20 = Every(9, 20), Every(20, 20)
+assert abs(min(meas(e9)) - .885) < 1e-9 and not solved(e9) and abs(min(meas(e20)) - .95) < 1e-9 and solved(e20) and probe(e9) == [1., 1., 1.]
+# (г) выбор по NLL зонда берёт снимок без мутанта: кандидаты — точный, «неверна 15» и уверенность 0,6
+nets = [w15, c6, exact, w16]; rr = run([snap(1000 * (i + 1), 1., probe(n_), float(np.mean(pnll(n_))), meas(n_)) for i, n_ in enumerate(nets)])
+rr["snaps"][-1]["probe_nll"] = pnll(w16); sel = M.select(rr)
+assert sel["probe_nll"]["step"] == 3000 and sel["final"]["step"] == 4000 and sel["probe_acc"]["step"] in (2000, 3000)
+print("MODLAB-6: ворота 5 — 4 мутанта для оценщика (15, 16, уверенность 0,6, выбор), 3 границы меры, 2 контроля ошибки по примерам")
 print("MODLAB-6: правила, тесты, мера и мощность — все положительные контроли прошли")

@@ -327,6 +327,8 @@ def summary_ckpt(out, C):
             x[f"test_{a}_vs_rand"] = p_rule_vs_rand(A, seeds, a)
         for a, b in (("probe_nll", "final"), ("first_cand", "final"), ("probe_nll", "first_cand"), ("probe_nll", "last_cand")):
             x[f"test_{a}_minus_{b}_sign"] = p_sign_exact([A[s][a]["solved"] - A[s][b]["solved"] for s in seeds])
+            if f"{a}_minus_{b}_solved_pt" not in x:  # D4 и контроль по времени (вторая проверка): только парный t — поток бутстрепа ci не сдвигается
+                x[f"{a}_minus_{b}_solved_pt"] = paired_t([A[s][a]["solved"] - A[s][b]["solved"] for s in seeds])
         lines.append(f"   P1 probe_nll − rand: решено {x['probe_nll_minus_rand_solved']}, тест {x['test_probe_nll_vs_rand']}")
         lines.append(f"   P2 probe_nll − final: решено {x['probe_nll_minus_final_solved']}, точный тест знаков {x['test_probe_nll_minus_final_sign']}")
         lines.append(f"   описательно: first_cand − final {x['test_first_cand_minus_final_sign']}; probe_nll − first_cand {x['test_probe_nll_minus_first_cand_sign']}; "
