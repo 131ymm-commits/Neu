@@ -33,4 +33,21 @@ f = X[0, :, 20:].argmax(1)
 for aa, bb, ff, yy in zip(a, b, f, Y):
     want = dot2(int(aa), int(bb)) if ff == 24 else int(mat2(int(aa), int(bb)).reshape(4)[ff - 25])
     assert yy == want
+# ворота 5 (мутанты до прогона): одна механическая правка верной правды — второй способ обязан её поймать
+def mt(x): return [[x // 1000 % 10, x // 100 % 10], [x // 10 % 10, x % 10]]
+MUT = {"клетка: B без транспонирования индекса (B[j][k])": lambda a, b: (mt(a)[0][0] * mt(b)[0][0] + mt(a)[0][1] * mt(b)[0][1]) % 10,
+       "клетка: матрица из цифр в обратном порядке": lambda a, b: (mt(int(str(a % 10000).zfill(4)[::-1]))[0][0] * mt(int(str(b % 10000).zfill(4)[::-1]))[0][0] + mt(int(str(a % 10000).zfill(4)[::-1]))[0][1] * mt(int(str(b % 10000).zfill(4)[::-1]))[1][0]) % 10,
+       "клетка: mod 9 вместо mod 10": lambda a, b: (mt(a)[0][0] * mt(b)[0][0] + mt(a)[0][1] * mt(b)[1][0]) % 9,
+       "клетка: одно слагаемое": lambda a, b: (mt(a)[0][0] * mt(b)[0][0]) % 10,
+       "строка на столбец: разряды со сдвигом на один": lambda a, b: kid2.dotd(a, b // 10),
+       "строка на столбец: без mod 10": lambda a, b: sum((a // 10 ** t % 10) * (b // 10 ** t % 10) for t in range(14)),
+       "строка на столбец: сумма цифр вместо произведений": lambda a, b: sum((a // 10 ** t % 10) + (b // 10 ** t % 10) for t in range(14)) % 10}
+pairs = [(int(r.integers(0, 10 ** L)), int(r.integers(0, 10 ** L))) for L in r.integers(1, 14, 3000)]
+kills = {}
+for name, m in MUT.items():
+    ref = (lambda a, b: dot2(a, b)) if name.startswith("строка") else (lambda a, b: int(mat2(a, b)[0, 0]))
+    kills[name] = sum(m(a, b) != ref(a, b) for a, b in pairs)
+    assert kills[name] > 0, name  # мутант не пойман — второй способ ничего не меряет
+assert sum(NEW[1][1](a, b) != int(mat2(a, b)[0, 0]) for a, b in pairs) == 0 and sum(NEW[0][1](a, b) != dot2(a, b) for a, b in pairs) == 0
+print("мутанты правды (расхождений со вторым способом из 3000):", "; ".join(f"{k} — {v}" for k, v in kills.items()))
 print(f"MATMUL-2: правда 5 новых задач сверена вторым способом на {n} парах длиной 1–13; контроль с ошибкой расходится в {bad} из 2000, копия — в 0")
