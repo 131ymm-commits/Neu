@@ -1,0 +1,58 @@
+{
+ "P1 probe_nll − rand, решено, wd 0": {
+  "n_pilot": 10,
+  "mean_pilot": 0.049,
+  "sd_pilot": 0.1058,
+  "sd_used": 0.3,
+  "power_d02_n10": 0.559,
+  "power_d02_n20": 0.846,
+  "power_d02_n30": 0.955,
+  "power_d02_n40": 0.988,
+  "power_d03_n10": 0.885,
+  "power_d03_n20": 0.994,
+  "power_d03_n30": 1.0,
+  "power_d03_n40": 1.0
+ },
+ "P2 probe_acc − rand, решено, wd 0": {
+  "n_pilot": 10,
+  "mean_pilot": -0.151,
+  "sd_pilot": 0.3646,
+  "sd_used": 0.3646,
+  "power_d02_n10": 0.411,
+  "power_d02_n20": 0.689,
+  "power_d02_n30": 0.852,
+  "power_d02_n40": 0.934,
+  "power_d03_n10": 0.739,
+  "power_d03_n20": 0.957,
+  "power_d03_n30": 0.995,
+  "power_d03_n40": 0.999
+ },
+ "rand − final, решено, wd 0 (описательно)": {
+  "n_pilot": 10,
+  "mean_pilot": 0.151,
+  "sd_pilot": 0.3646,
+  "sd_used": 0.3646,
+  "power_d02_n10": 0.411,
+  "power_d02_n20": 0.689,
+  "power_d02_n30": 0.852,
+  "power_d02_n40": 0.934,
+  "power_d03_n10": 0.739,
+  "power_d03_n20": 0.957,
+  "power_d03_n30": 0.995,
+  "power_d03_n40": 0.999
+ },
+ "P3 final wd 0.05 − wd 0, решено": {
+  "n_pilot": 10,
+  "mean_pilot": 0.2,
+  "sd_pilot": 0.4216,
+  "sd_used": 0.4216,
+  "power_d02_n10": 0.323,
+  "power_d02_n20": 0.564,
+  "power_d02_n30": 0.738,
+  "power_d02_n40": 0.851,
+  "power_d03_n10": 0.614,
+  "power_d03_n20": 0.889,
+  "power_d03_n30": 0.974,
+  "power_d03_n40": 0.994
+ }
+}

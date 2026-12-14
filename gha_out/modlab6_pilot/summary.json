@@ -1,0 +1,422 @@
+{
+ "0.0": {
+  "n": 10,
+  "seeds": [
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99
+  ],
+  "final": {
+   "solved": 0.8,
+   "mean": 0.9022083333333333,
+   "by_seed_solved": [
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "median_step": 100000.0,
+   "gap": 0.09779166666666667
+  },
+  "probe_acc": {
+   "solved": 0.8,
+   "mean": 0.9022083333333333,
+   "by_seed_solved": [
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "median_step": 100000.0,
+   "gap": 0.09779166666666667
+  },
+  "probe_first": {
+   "solved": 1.0,
+   "mean": 1.0,
+   "by_seed_solved": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "median_step": 1000.0,
+   "gap": 0.0
+  },
+  "probe_nll": {
+   "solved": 1.0,
+   "mean": 1.0,
+   "by_seed_solved": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "median_step": 77500.0,
+   "gap": 0.0
+  },
+  "rand": {
+   "solved": 0.951,
+   "mean": 0.9685737373737373,
+   "by_seed_solved": [
+    1.0,
+    1.0,
+    0.99,
+    1.0,
+    1.0,
+    0.66,
+    0.92,
+    1.0,
+    0.95,
+    0.99
+   ]
+  },
+  "oracle": {
+   "solved": 1.0,
+   "mean": 1.0,
+   "by_seed_solved": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "n_cand_median": 100.0,
+  "probe_nll_minus_rand_solved": [
+   0.049,
+   -0.0149,
+   0.1129
+  ],
+  "probe_nll_minus_rand_mean": [
+   0.0314,
+   -0.0232,
+   0.0861
+  ],
+  "probe_nll_minus_final_solved": [
+   0.2,
+   -0.0508,
+   0.4508
+  ],
+  "probe_nll_minus_final_mean": [
+   0.0978,
+   -0.0707,
+   0.2663
+  ],
+  "probe_acc_minus_rand_solved": [
+   -0.151,
+   -0.3669,
+   0.0649
+  ],
+  "probe_acc_minus_rand_mean": [
+   -0.0664,
+   -0.1756,
+   0.0428
+  ],
+  "probe_acc_minus_final_solved": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "probe_acc_minus_final_mean": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "probe_first_minus_rand_solved": [
+   0.049,
+   -0.0122,
+   0.1102
+  ],
+  "probe_first_minus_rand_mean": [
+   0.0314,
+   -0.0248,
+   0.0877
+  ],
+  "probe_first_minus_final_solved": [
+   0.2,
+   -0.0472,
+   0.4472
+  ],
+  "probe_first_minus_final_mean": [
+   0.0978,
+   -0.0685,
+   0.2641
+  ],
+  "oracle_minus_rand_solved": [
+   0.049,
+   -0.0134,
+   0.1114
+  ],
+  "oracle_minus_rand_mean": [
+   0.0314,
+   -0.0234,
+   0.0862
+  ],
+  "oracle_minus_final_solved": [
+   0.2,
+   -0.0484,
+   0.4484
+  ],
+  "oracle_minus_final_mean": [
+   0.0978,
+   -0.0684,
+   0.264
+  ]
+ },
+ "0.05": {
+  "n": 10,
+  "seeds": [
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99
+  ],
+  "final": {
+   "solved": 1.0,
+   "mean": 1.0,
+   "by_seed_solved": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "median_step": 100000.0,
+   "gap": 0.0
+  },
+  "probe_acc": {
+   "solved": 1.0,
+   "mean": 1.0,
+   "by_seed_solved": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "median_step": 100000.0,
+   "gap": 0.0
+  },
+  "probe_first": {
+   "solved": 1.0,
+   "mean": 1.0,
+   "by_seed_solved": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "median_step": 1000.0,
+   "gap": 0.0
+  },
+  "probe_nll": {
+   "solved": 1.0,
+   "mean": 1.0,
+   "by_seed_solved": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "median_step": 99500.0,
+   "gap": 0.0
+  },
+  "rand": {
+   "solved": 1.0,
+   "mean": 1.0,
+   "by_seed_solved": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "oracle": {
+   "solved": 1.0,
+   "mean": 1.0,
+   "by_seed_solved": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "n_cand_median": 100.0,
+  "probe_nll_minus_rand_solved": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "probe_nll_minus_rand_mean": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "probe_nll_minus_final_solved": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "probe_nll_minus_final_mean": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "probe_acc_minus_rand_solved": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "probe_acc_minus_rand_mean": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "probe_acc_minus_final_solved": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "probe_acc_minus_final_mean": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "probe_first_minus_rand_solved": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "probe_first_minus_rand_mean": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "probe_first_minus_final_solved": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "probe_first_minus_final_mean": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "oracle_minus_rand_solved": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "oracle_minus_rand_mean": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "oracle_minus_final_solved": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "oracle_minus_final_mean": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "final_wd_minus_0_solved": [
+   0.2,
+   -0.0457,
+   0.4457
+  ],
+  "final_wd_minus_0_mean": [
+   0.0978,
+   -0.0684,
+   0.264
+  ],
+  "probe_nll_wd_minus_0_solved": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "probe_nll_wd_minus_0_mean": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+}
