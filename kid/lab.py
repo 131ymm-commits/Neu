@@ -82,6 +82,7 @@ CFG = {
     "g_ssd_drip": dict(cell="gru", H=90, train_len=7, order="msb", dreamfresh=1, ssd_every=(50, 10)),        # капельные удвоения: по 10 случайных раз в 50 дней с урока матриц
     "g_dup_early": dict(cell="gru", H=90, train_len=7, order="msb", dreamfresh=1, dup_at=(6,), dup_split="rand"),           # удвоение задолго до вызова (ступень 6)
     "g_dup3": dict(cell="gru", H=24, train_len=7, order="msb", dreamfresh=1, dup_at=(8, 16, 24), dup_split="rand"),        # три раунда: 24 → 48 → 96 → 192
+    "g_grow_mut": dict(cell="gru", H=90, train_len=7, order="msb", dreamfresh=1, dup_at=(24,), dup_split="fresh", mut=8e-4), # контроль к dup_mut (совет 7 литературы): +90 новых нейронов, не копий, те же мутации — ширина или копии
     # волна 13 (14.12) — поиск апгрейдов 14.12, № 17 (LAWA/EMA): тень весов только для считывания в конце жизни, обучение то же, что у g7_msb;
     # в одном прогоне три считывания: сырые веса, тень (EMA, β = 0,999) и контроль — один снимок с тем же средним лагом (~1000 шагов)
     "g7_msb_ema": dict(cell="gru", H=90, train_len=7, order="msb", ema=.999),
@@ -237,7 +238,7 @@ def life(cfg, seed, days, out):
                 if G: conn0 = genome.conn(net.p).tolist()  # связность генов-оригиналов до удвоения (баланс доз: кого сохранит отбор)
                 dup.double(net, np.random.default_rng([seed, stage, 4548]), c["dup_split"]); dups.append(day)
                 rec["dup"] = {"H": kid2.H, "maxdP": float(np.abs(net.fwd(Xp)[1] - P0).max())}  # проверка: функция сохранена
-                if G: H0 = kid2.H // 2; pairs = [(j, j + H0) for j in range(H0)]; labels = list(range(H0)) + [1000 + j for j in range(H0)]
+                if G and c["dup_split"] != "fresh": H0 = kid2.H // 2; pairs = [(j, j + H0) for j in range(H0)]; labels = list(range(H0)) + [1000 + j for j in range(H0)]  # у fresh пар нет: новые нейроны — не копии
             if G and c.get("ssd_at") and stage == c["ssd_at"][0]:  # малое удвоение: k нейронов — самых связанных или случайных
                 k, pick = c["ssd_at"][1], c["ssd_at"][2]; cn = genome.conn(net.p); conn0 = cn.tolist(); P0 = net.fwd(Xprobe)[1]
                 idx = np.sort(np.argsort(-cn, kind="stable")[:k] if pick == "imp" else np.random.default_rng([seed, stage, 4553]).choice(kid2.H, k, replace=False))
