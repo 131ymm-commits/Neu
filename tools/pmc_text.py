@@ -7,7 +7,8 @@
 в отчёты и репозиторий идут только цитаты и номера разделов, а не файлы статьи.
   python3 -I tools/pmc_text.py PMC1460548 OUT_DIR        → OUT_DIR/PMC1460548.txt
   python3 -I tools/pmc_text.py --search 'запрос' OUT_DIR  → первый PMCID выдачи с заголовком, затем его текст
-Статус «полный текст» в записке — только после чтения нужных мест в тексте, а не по факту скачивания."""
+Статус «полный текст» в записке — только после чтения нужных мест в тексте, а не по факту скачивания.
+Запросы к PMC — последовательно: параллельные получают короткие страницы-заглушки (14.12.2026, волна LEVELS; ERRORS № 414)."""
 import html
 import os
 import re
@@ -32,9 +33,14 @@ def text(page):
 
 def search(q):
     s = get(f"{BASE}/search/?term=" + urllib.parse.quote(q))
-    m = re.search(r'class="docsum-title"[^>]*>(.*?)</a>.*?PMCID: (PMC\d+)', s, re.S)
+    return parse_search(s)
+
+
+def parse_search(s):
+    """Первая статья выдачи: ссылка класса «… docsum-title …» с адресом /articles/PMC…/ (ERRORS № 414: прежнее выражение ждало class="docsum-title" ровно)."""
+    m = re.search(r'<a\s+class="[^"]*\bdocsum-title\b[^"]*"[^>]*?href="[^"]*/articles/(PMC\d+)/?"[^>]*>(.*?)</a>', s, re.S)
     if not m: sys.exit("в выдаче PMC нет совпадения")
-    return m.group(2), html.unescape(" ".join(re.sub(r"<[^>]+>", "", m.group(1)).split()))
+    return m.group(1), html.unescape(" ".join(re.sub(r"<[^>]+>", "", m.group(2)).split()))
 
 
 def main(argv):
