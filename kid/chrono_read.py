@@ -304,7 +304,7 @@ def selftest():
     one["chronoc: лишний ключ ema, сид 99"] = (99, "chronoc", "ema", lockx(99, ["chronoc"], lambda cf: cf.update(ema=1)))
     one["chrono: нет ключа wd, сид 90"] = (90, "chrono", "wd", lockx(90, ["chrono"], lambda cf: cf.pop("wd")))
     # сверка ветвей между собой заменена полной сверкой cfg с CFG_REG (находка B2-1): ждём причину «<ветвь>, сид <s>: малыш не тот» с именем ключа
-    chk(len(other) == 12 and all(x["исходы"] == NONE and any(w.startswith(f"{a}, сид {s}: малыш не тот") and repr(k) in w for w in x["замок"])
+    chk(len(other) == 12 and all(x["исходы"] == NONE and x["замок"] == [f"{a}, сид {s}: малыш не тот — cfg не как в регистрации по ключам {[k]}"]
                                  for s, a, k, x in one.values()),
         f"сверка ветвей сида по каждому прочему ключу cfg lab.py ({len(other)}), лишнему и пропавшему ключу; сиды 90 и 99")
     # --- полная сверка cfg с CFG_REG (находки B2-1, B2-2; мои проверки, 15.12): общая правка каждого прочего ключа у всех трёх ветвей разом,
@@ -322,6 +322,11 @@ def selftest():
     chk(len(allk) == 15 and all(x["исходы"] == NONE and sorted(x["замок"]) == sorted(f"{a}, сид {s}: малыш не тот — cfg не как в регистрации по ключам {[k]}" for a in ARMS)
                                 for s, k, x in allk.values()),
         f"полная сверка cfg: общая правка у всех ветвей по каждому прочему ключу ({len(other)}), лишний и пропавший ключ, ms60 — у каждой ветви ровно одна причина с этим ключом")
+    multi = lockx(95, ["chronoc"], lambda cf: (cf.update(lr=.002, H=180, ema=1), cf.pop("wd")))
+    empty = lockx(94, ["base"], lambda cf: cf.clear())
+    chk(multi["замок"] == [f"chronoc, сид 95: малыш не тот — cfg не как в регистрации по ключам {['H', 'ema', 'lr', 'wd']}"]
+        and empty["замок"] == [f"base, сид 94: малыш не тот — cfg не как в регистрации по ключам {sorted(CFG_REG)}"] and empty["исходы"] == NONE,
+        "причина замка: все несовпавшие ключи ветви, по алфавиту (четыре ключа сразу; пустой cfg — все 17)")  # проверяющий, B3
     Rf = load([w1]); Pf = load([pil], sub=False)["pilot"]
     def pil_x(fn):
         Px = {s: json.loads(json.dumps(Pf[s])) for s in S10}; fn(Px); return vs_pilot(Rf, Px)
@@ -329,6 +334,7 @@ def selftest():
         Rx = load([w1]); fn(Rx["base"]); return vs_pilot(Rx, Pf)
     v0 = {"пилот ms60, сид 97": (pil_x(lambda Px: Px[97]["cfg"].update(maxstage_new=60)), [("пилот", 97)]),
           "пилот день 700, сид 90": (pil_x(lambda Px: Px[90].update(days=700)), [("пилот", 90)]),
+          "пилот день 900, сид 98": (pil_x(lambda Px: Px[98].update(days=900)), [("пилот", 98)]),
           "весь пилот с lr 0,002": (pil_x(lambda Px: [Px[s]["cfg"].update(lr=.002) for s in S10]), [("пилот", s) for s in S10]),
           "пилот с chrono, сид 99": (pil_x(lambda Px: Px[99]["cfg"].update(chrono=10)), [("пилот", 99)]),
           "база без ewc, сид 99": (base_x(lambda B: B[99]["cfg"].pop("ewc")), [("база", 99)]),

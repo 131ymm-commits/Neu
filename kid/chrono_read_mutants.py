@@ -2,7 +2,8 @@
 (всё до «def selftest():»); самопроверка мутанта должна упасть.
 A — мои (автор кода, 15.12). Урок № 417: мутанты автора повторяют его слепые пятна; поэтому рядом — набор B, который написал проверяющий
 агент (Opus), не видя набора A; его патч к самопроверке внесён (docs/2026-12-15_kid_chrono.md, §6). A2 — мои к правкам после проверки
-(находки 8–11), B2 — проверяющего к тем же правкам (его файл дословно), A3 — мои к полной сверке cfg (его находки B2-1, B2-2).
+(находки 8–11), B2 — проверяющего к тем же правкам (его файл дословно), A3 — мои к полной сверке cfg (его находки B2-1, B2-2);
+B3 — проверяющего к той же сверке, B3G — его же: снятые мутанты, переложенные на новый код (оба файла дословно).
 Снятые (GONE) — мутанты A2 и B2 к строкам, которые полная сверка cfg заменила; неприменимы по построению и в счёт убитых не идут.
 python3 kid/chrono_read_mutants.py [--src путь/chrono_read.py] [--jobs 4] [--only подстрока] [--list] — --list печатает только применимость;
 иначе сначала контроль (код без правки проходит самопроверку во временной папке, иначе выход 2), затем «убит / ЖИВ» по каждому; код выхода 1,
@@ -215,7 +216,70 @@ GONE = {n: "строки заменены полной сверкой cfg (на�
     "B2 KID-петля без сида 90", "B2 KID только у базы", "B2 maxstage_new не виден", "B2 strip: только base и chrono",
     "B2 strip: убирает ещё ewc", "B2 strip: убирает ещё lr", "B2 strip-петля без сида 99")}
 
-todo = [m for m in A + A2 + A3 + B + B2 if ONLY in m[0]]
+# набор B3 проверяющего — его файл scratchpad review/B3.py (md5 2815a72e…, записан 15.12 в 12:06 UTC до чтения A3) дословно:
+B3 = [
+    # CFG_REG и CHRONO
+    ("B3 CFG_REG: ewc 10", '"ewc": 20.0, "lr": 0.001', '"ewc": 10.0, "lr": 0.001'),
+    ("B3 CFG_REG без dream", '"sleep": 1, "dream": "good", "ewc"', '"sleep": 1, "ewc"'),
+    ("B3 CFG_REG без KID", '"curio_mode": "ign", **KID}', '"curio_mode": "ign"}'),
+    ("B3 CFG_REG: поверх KID H 180", '"curio_mode": "ign", **KID}', '"curio_mode": "ign", **KID, "H": 180}'),
+    ("B3 CHRONO без chrono_const", 'CHRONO = ("chrono", "chrono_const")', 'CHRONO = ("chrono",)'),
+    ("B3 CHRONO плюс maxstage_new", 'CHRONO = ("chrono", "chrono_const")', 'CHRONO = ("chrono", "chrono_const", "maxstage_new")'),
+    # cfg_off
+    ("B3 cfg_off: лишний ключ не виден", 'k not in cf or k not in CFG_REG or cf[k] != CFG_REG[k]', 'k not in cf or (k in CFG_REG and cf[k] != CFG_REG[k])'),
+    ("B3 cfg_off: пропавший ключ не виден", 'k not in cf or k not in CFG_REG or cf[k] != CFG_REG[k]', 'k in cf and (k not in CFG_REG or cf[k] != CFG_REG[k])'),
+    ("B3 cfg_off: только ключи cf", 'for k in set(cf) | set(CFG_REG) if', 'for k in set(cf) if'),
+    ("B3 cfg_off: только ключи CFG_REG", 'for k in set(cf) | set(CFG_REG) if', 'for k in set(CFG_REG) if'),
+    ("B3 cfg_off: & вместо |", 'for k in set(cf) | set(CFG_REG) if', 'for k in set(cf) & set(CFG_REG) if'),
+    ("B3 cfg_off: ключи chrono не исключены", 'if k not in CHRONO and (k not in cf', 'if (k not in cf'),
+    ("B3 cfg_off: исключён только chrono", 'if k not in CHRONO and (k not in cf', 'if k != "chrono" and (k not in cf'),
+    ("B3 cfg_off: and → or", 'if k not in CHRONO and (k not in cf', 'if k not in CHRONO or (k not in cf'),
+    ("B3 cfg_off: list вместо sorted", 'return sorted(k for k in set(cf)', 'return list(k for k in set(cf)'),
+    ("B3 cfg_off: только первый ключ", 'cf[k] != CFG_REG[k]))', 'cf[k] != CFG_REG[k]))[:1]'),
+    # строка замка
+    ("B3 замок: cfg базы у всех ветвей", 'if s in R[a] and cfg_off(R[a][s]["cfg"]):', 'if s in R[a] and cfg_off(R["base"][s]["cfg"]):'),
+    ("B3 замок: только при двух ключах", 'if s in R[a] and cfg_off(R[a][s]["cfg"]):', 'if s in R[a] and len(cfg_off(R[a][s]["cfg"])) > 1:'),
+    ("B3 замок: без сида 90", '        for s in SEEDS:\n            if s in R[a] and cfg_off(', '        for s in SEEDS[1:]:\n            if s in R[a] and cfg_off('),
+    ("B3 замок: без сида 99", '        for s in SEEDS:\n            if s in R[a] and cfg_off(', '        for s in SEEDS[:-1]:\n            if s in R[a] and cfg_off('),
+    ("B3 замок: причина по cfg базы", "по ключам {cfg_off(R[a][s]['cfg'])}", "по ключам {cfg_off(R['base'][s]['cfg'])}"),
+    # vs_pilot
+    ("B3 Ch0: день не смотрит", 'if x["days"] != DAYS or x["cfg"] != CFG_REG]', 'if x["cfg"] != CFG_REG]'),
+    ("B3 Ch0: cfg не смотрит", 'if x["days"] != DAYS or x["cfg"] != CFG_REG]', 'if x["days"] != DAYS]'),
+    ("B3 Ch0: день только меньше", 'if x["days"] != DAYS or x["cfg"] != CFG_REG]', 'if x["days"] < DAYS or x["cfg"] != CFG_REG]'),
+    ("B3 Ch0: cfg без ключей chrono (cfg_off)", 'if x["days"] != DAYS or x["cfg"] != CFG_REG]', 'if x["days"] != DAYS or cfg_off(x["cfg"])]'),
+    ("B3 Ch0: только пилот", 'for w, x in (("пилот", P[s]), ("база", R["base"][s]))', 'for w, x in (("пилот", P[s]),)'),
+    ("B3 Ch0: только база", 'for w, x in (("пилот", P[s]), ("база", R["base"][s]))', 'for w, x in (("база", R["base"][s]),)'),
+    ("B3 Ch0: база → chrono", 'for w, x in (("пилот", P[s]), ("база", R["base"][s]))', 'for w, x in (("пилот", P[s]), ("база", R["chrono"][s]))'),
+    ("B3 Ch0: без сида 90", '    off = [(w, s) for s in SEEDS for', '    off = [(w, s) for s in SEEDS[1:] for'),
+    ("B3 Ch0: без сида 99", '    off = [(w, s) for s in SEEDS for', '    off = [(w, s) for s in SEEDS[:-1] for'),
+    ("B3 Ch0: off только при двух", '    if off: return {"Ch0": None', '    if len(off) > 1: return {"Ch0": None'),
+    ("B3 Ch0: off не запирает", '    if off: return {"Ch0": None, "почему": f"день или cfg не как в регистрации: {off}"}', '    pass'),
+    ("B3 Ch0: off до проверки сидов",
+     '    if not all(s in P for s in SEEDS) or not all(s in R["base"] for s in SEEDS) or P.get("_dup"): return {"Ch0": None, "почему": "не все сиды"}\n'
+     '    off = [(w, s) for s in SEEDS for w, x in (("пилот", P[s]), ("база", R["base"][s])) if x["days"] != DAYS or x["cfg"] != CFG_REG]\n',
+     '    off = [(w, s) for s in SEEDS for w, x in (("пилот", P[s]), ("база", R["base"][s])) if x["days"] != DAYS or x["cfg"] != CFG_REG]\n'
+     '    if not all(s in P for s in SEEDS) or not all(s in R["base"] for s in SEEDS) or P.get("_dup"): return {"Ch0": None, "почему": "не все сиды"}\n'),
+]
+
+# набор B3G проверяющего — его файл review/B3G.py (md5 75dd3fa0…) дословно: снятые мутанты A2 и B2, переложенные на новый код
+B3G = [  # снятые (GONE) мутанты A2 и B2, переложенные на новый код как аналоги
+    ("B3G ← A2 замок малыша выключен", 'if s in R[a] and cfg_off(R[a][s]["cfg"]):', 'if False:'),
+    ("B3G ← A2 без maxstage_new, B2 maxstage_new не виден", 'if k not in CHRONO and (k not in cf', 'if k not in CHRONO + ("maxstage_new",) and (k not in cf'),
+    ("B3G ← A2 any → all (все ключи KID разом)", 'if s in R[a] and cfg_off(R[a][s]["cfg"]):', 'if s in R[a] and set(KID) <= set(cfg_off(R[a][s]["cfg"])):'),
+    ("B3G ← A2 сверка ветвей выключена, B2 KID только у базы", 'if s in R[a] and cfg_off(R[a][s]["cfg"]):', 'if a == "base" and s in R[a] and cfg_off(R[a][s]["cfg"]):'),
+    ("B3G ← A2 без chronoc, B2 strip только base и chrono", 'if s in R[a] and cfg_off(R[a][s]["cfg"]):', 'if s in R[a] and a != "chronoc" and cfg_off(R[a][s]["cfg"]):'),
+    ("B3G ← A2 пропускает lr, B2 strip убирает lr", 'if k not in CHRONO and (k not in cf', 'if k not in CHRONO + ("lr",) and (k not in cf'),
+    ("B3G ← B2 strip убирает ewc", 'if k not in CHRONO and (k not in cf', 'if k not in CHRONO + ("ewc",) and (k not in cf'),
+    ("B3G ← B2 KID только order", 'or cf[k] != CFG_REG[k]))', 'or (k not in KID or k == "order") and cf[k] != CFG_REG[k]))'),
+    ("B3G ← B2 KID нет ключа как верный", '(k not in cf or k not in CFG_REG or cf[k] != CFG_REG[k])', '(k not in CFG_REG or cf.get(k, CFG_REG[k]) != CFG_REG[k])'),
+    ("B3G регресс: сверка только ключей KID", 'for k in set(cf) | set(CFG_REG) if', 'for k in set(KID) if'),
+]
+
+# B3X — разовый мутант проверяющего из review/adhoc/one_mut.py (дословно): жил на моей адаптации его проверки «одна ветвь, прочий ключ»
+B3X = [("B3X одна ветвь не так — названы все ветви сида", 'if s in R[a] and cfg_off(R[a][s]["cfg"]):',
+        'if s in R[a] and any(cfg_off(R[x][s]["cfg"]) for x in ARMS if s in R[x]):')]
+
+todo = [m for m in A + A2 + A3 + B + B2 + B3 + B3G + B3X if ONLY in m[0]]
 if "--list" in argv:
     for m in todo: print(("снят  " if head.count(m[1]) != 1 and m[0] in GONE else "НЕПРИМЕНИМ  " if head.count(m[1]) != 1 else "") + m[0])
     print(f"мутантов {len(todo)}; неприменимых {sum(head.count(m[1]) != 1 for m in todo)}, из них снятых {sum(head.count(m[1]) != 1 and m[0] in GONE for m in todo)}"); sys.exit(0)
@@ -229,5 +293,5 @@ for name, killed, why in res:
     if killed is None: print(f"НЕПРИМЕНИМ  {name} ({why})"); alive.append(name); continue
     print(("убит   " if killed else "ЖИВ    ") + name + ("  — " + why if why else ""))
     if not killed: alive.append(name)
-print(f"источник {SRC}; мутантов {len(todo)} (A {sum(m in A for m in todo)}, A2 {sum(m in A2 for m in todo)}, A3 {sum(m in A3 for m in todo)}, B {sum(m in B for m in todo)}, B2 {sum(m in B2 for m in todo)}); снятых (строки заменены): {len(gone)}; живых или неприменимых: {len(alive)}", alive)
+print(f"источник {SRC}; мутантов {len(todo)} (A {sum(m in A for m in todo)}, A2 {sum(m in A2 for m in todo)}, A3 {sum(m in A3 for m in todo)}, B {sum(m in B for m in todo)}, B2 {sum(m in B2 for m in todo)}, B3 {sum(m in B3 for m in todo)}, B3G {sum(m in B3G for m in todo)}, B3X {sum(m in B3X for m in todo)}); снятых (строки заменены): {len(gone)}; живых или неприменимых: {len(alive)}", alive)
 sys.exit(1 if alive else 0)
