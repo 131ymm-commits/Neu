@@ -1,0 +1,4 @@
+numpy 2.5.5
+ядер 4
+Model name:                              Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+55f7153a82bd4c301b105fb6169867c1cde21d6d
