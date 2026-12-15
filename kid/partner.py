@@ -23,11 +23,16 @@
 - scratch — свежий мозг размера выросшего, видит всё (v = 1), без детства (что даёт старый мозг).
 - scratchcells — свежая пара клеток размеров ветви cells, без детства.
 Оптимизатор A (Adam) на новых уроках у всех ветвей начинается заново (моменты и счётчик — нули).
+По проверке кода до запуска (docs/2026-12-15_kid_partner.md, «Проверка кода»): маски видимости на проверке — свои на задачу × длину
+и 16 повторов (eval_mask; прежде одна маска на форму набора); все ветви сида — в одном задании с одним детством (run_seed, ветвь "all");
+у talk и cut — общий ответ пары (_joint); в json — сохранение функции при сборке (preserve), процессор, версия numpy, точность по длинам
+(new_len) и у роста — на примерах, где видны все цифры b (new_len_full).
 Потоки случайных чисел (одинаковы у всех ветвей одного сида): детство — данные [сид, 1], веса A [сид, 2]; новые уроки — данные [сид, 11],
 B [сид, 3], свежий мозг (и клетка A у scratchcells) [сид, 4], речь [сид, 5], новые части A (рост, выход сигнала, речь) [сид, 6],
-маска видимости [сид, 8]; на проверке маска — свой поток 7 на каждый набор (одна для всех точек кривой и сидов).
-python3 kid/partner.py <ветвь> <сид0> <сид1> <out> [шагов детства] [шагов новых уроков]; LAB_PAR — сидов параллельно, SOC_EVERY — шагов между проверками."""
-import hashlib, json, os, sys, time
+маска видимости [сид, 8]; на проверке маски — поток [7, задача, длина, повтор] (одни для всех точек кривой и сидов).
+python3 kid/partner.py <ветвь|all> <сид0> <сид1> <out> [шагов детства] [шагов новых уроков]; LAB_PAR — сидов (у "all" — ветвей) параллельно,
+SOC_EVERY — шагов между проверками, PART_REPS — масок на проверке."""
+import copy, hashlib, json, os, sys, time
 import numpy as np
 os.environ.setdefault("KID_TASKS", "matmul"); os.environ.setdefault("KID_LEN", "7")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -52,6 +57,7 @@ GROW = {"grow100": (1., True, "zero"), "grow95": (.95, True, "zero"), "grow90": 
         "growr100": (1., True, "rand"),   # (видимость b, новые нейроны, старт новых связей)
         "see100": (1., False, "zero")}
 CELLS = ("cells", "cellscut", "scratchcells"); TALK = ("talk", "cut")
+R_EVAL = int(os.environ.get("PART_REPS", 16))  # маски видимости на проверке при 0 < v < 1 (по проверке кода до запуска)
 ARMS = list(GROW) + ["cells", "cellscut", "talk", "cut", "scratch", "scratchcells"]
 STEPS1, STEPS2 = 100000, 300000
 def vis(arm): return GROW[arm][0] if arm in GROW else 1.
@@ -100,10 +106,18 @@ def tests_old(seed=12346):
 
 
 def bview(b, v, rng):
-    """Что выросший мозг видит из b: цифра с вероятностью v, иначе «не видно» (D)."""
+    """Что выросший мозг видит из b на обучении: цифра с вероятностью v, иначе «не видно» (D). Равномерные числа потока [сид, 8] берутся
+    одинаково при любом v (по пачке на шаг), поэтому маски ветвей роста одного сида вложены по v."""
     if v >= 1: return b
     if v <= 0: return np.full_like(b, D)
     return np.where(rng.random(b.shape) < v, b, D)
+
+
+def eval_mask(b, v, task, r):
+    """Маска видимости на проверке (по проверке кода до запуска: прежде одна маска на форму набора — одна у всех задач, она оказалась
+    труднее номинала): свои равномерные числа на каждую пару «задача × длина» и повтор r — поток [7, задача, длина, r]; цифра видна,
+    если число < v, поэтому маски вложены по v. Одни и те же для всех сидов и точек кривой."""
+    return np.random.default_rng([7, int(task), int(b.shape[0]), int(r)]).random(b.shape) < v
 
 
 # --- рост и новые входы ------------------------------------------------------------------------------------------------------------
@@ -154,10 +168,10 @@ def new_cell(rng, IN, H):
 
 
 # --- проходы ------------------------------------------------------------------------------------------------------------------------
-def solo_fwd(S, a, b, ti, v, rng, see_b=True):
-    """Один мозг: шаги 0..T (T — «дослушать»). see_b — есть ли вход b (у A в детстве — нет)."""
+def solo_fwd(S, a, b, ti, v, rng, see_b=True, mask=None):
+    """Один мозг: шаги 0..T (T — «дослушать»). see_b — есть ли вход b (у A в детстве — нет). mask — маска видимости на проверке (иначе bview)."""
     T, n = a.shape; task = onehot(ti, NT); hs = [np.zeros((n, S.H), np.float32)]; cs = []
-    bv = bview(b, v, rng) if see_b else None
+    bv = (np.where(mask, b, D) if mask is not None else bview(b, v, rng)) if see_b else None
     for t in range(T + 1):
         parts = [onehot(a[t], D) if t < T else np.zeros((n, D), np.float32), task]
         if see_b: parts.append(onehot(bv[t], D + 1) if t < T else np.zeros((n, D + 1), np.float32))
@@ -278,14 +292,18 @@ def train_step(arm, nets, base, rng, rs, rv):
 
 
 # --- меры --------------------------------------------------------------------------------------------------------------------------
-def answers(arm, nets, a, b, ti):
-    """Ответы на проверке: {мера: вероятности}. Один мозг — "grp"; клетки — "grp" (организм), "A" и "B" (логиты каждой), "mute" (организм,
-    обе клетки слышат нули); talk и cut — "A" и "B" (группа — среднее их точностей), у talk ещё "cutA", "cutB" — канал перерезан на проверке."""
-    if "S" in nets: return {"grp": solo_fwd(nets["S"], a, b, ti, vis(arm), np.random.default_rng(7))["P"]}
+def answers(arm, nets, a, b, ti, r=0):
+    """Ответы на проверке: {мера: вероятности}. Один мозг — "grp" (маска видимости — повтор r); клетки — "grp" (организм), "A" и "B" (логиты
+    каждой), "mute" (организм, обе клетки слышат нули); talk и cut — "A" и "B" (группа — среднее их точностей), "joint" — общий ответ пары
+    на проверке (argmax суммы log P, как в kid/levels.py; по проверке кода до запуска), у talk ещё "cutA", "cutB" — канал перерезан на проверке."""
+    if "S" in nets:
+        v = vis(arm); m = eval_mask(b, v, ti[0], r) if 0 < v < 1 else None
+        return {"grp": solo_fwd(nets["S"], a, b, ti, v, None, mask=m)["P"]}
     if arm in CELLS:
         _, lg, P = cells_fwd(nets["A"], nets["B"], a, b, ti); _, _, Pm = cells_fwd(nets["A"], nets["B"], a, b, ti, mute=True)
         return {"grp": P, "A": Kid.soft(lg["A"]), "B": Kid.soft(lg["B"]), "mute": Pm}
     o = talk_fwd(nets["A"], nets["B"], a, b, ti, arm, np.random.default_rng(7), greedy=True); res = {"A": o["A"]["P"], "B": o["B"]["P"]}
+    res["joint"] = Kid.soft(np.log(o["A"]["P"] + 1e-12) + np.log(o["B"]["P"] + 1e-12))
     if arm == "talk": oc = talk_fwd(nets["A"], nets["B"], a, b, ti, "cut", np.random.default_rng(7), greedy=True); res["cutA"], res["cutB"] = oc["A"]["P"], oc["B"]["P"]
     return res
 
@@ -298,47 +316,82 @@ def acc_of(res, y):
     return out
 
 
+def reps(arm): return R_EVAL if 0 < vis(arm) < 1 else 1
+
+
 def evaluate(arm, nets, TN, TO):
-    """Новые задачи — по задаче: new_in (длины 1–7 вместе), new_ood (10 цифр); с суффиксом — части (_A, _B, _mute, _cut). Старые — eval_old."""
-    res = {}
-    for ins, oo in TN:
+    """Новые задачи — по задаче: new_in (длины 1–7 вместе), new_ood (10 цифр); с суффиксом — части (_A, _B, _mute, _cut, _joint).
+    new_len — точность по задаче и длине 1–7. У роста при 0 < v < 1 — среднее по R_EVAL маскам; new_len_full — [верных, всего] на примерах,
+    где видны все цифры b (по задаче и длине, по всем маскам). Старые — eval_old."""
+    res = {}; R = reps(arm); lens = [[0.] * so.TRAIN_D for _ in TN]; full = [[[0, 0] for _ in range(so.TRAIN_D)] for _ in TN]
+    for j, (ins, oo) in enumerate(TN):
         for part, sets in (("new_in", ins), ("new_ood", [oo])):
             tot = {}; n = 0
             for a, b, ti, y in sets:
-                for k, x in acc_of(answers(arm, nets, a, b, ti), y).items(): tot[k] = tot.get(k, 0.) + x * len(y)
+                for r in range(R):
+                    ans = answers(arm, nets, a, b, ti, r); acc = acc_of(ans, y)
+                    for k, x in acc.items(): tot[k] = tot.get(k, 0.) + x * len(y) / R
+                    if part == "new_in":
+                        lens[j][a.shape[0] - 1] += acc["grp"] / R
+                        if R > 1:
+                            hit = ans["grp"].argmax(1) == y; f = eval_mask(b, vis(arm), ti[0], r).all(0)
+                            full[j][a.shape[0] - 1][0] += int(hit[f].sum()); full[j][a.shape[0] - 1][1] += int(f.sum())
                 n += len(y)
             for k, x in tot.items(): res.setdefault(part if k == "grp" else f"{part}_{k}", []).append(x / n)
+    res["new_len"] = [[round(x, 6) for x in row] for row in lens]
+    if R > 1: res["new_len_full"] = full
     res.update(eval_old(arm, nets, TO)); return res
 
 
-def old_answer(arm, nets, a, b, ti):
+def old_answer(arm, nets, a, b, ti, r=0):
     """Ответ старого малыша A на старой задаче: в детстве — A; выросший — весь мозг (видит b, как учился); клетки — логиты клетки A;
     собеседники — ответ A (в режиме своей ветви). У scratch и scratchcells детства нет — их число только для сравнения."""
     if arm == "child": return solo_fwd(nets["A"], a, b, ti, 0., None, see_b=False)["P"]
-    if "S" in nets: return solo_fwd(nets["S"], a, b, ti, vis(arm), np.random.default_rng(7))["P"]
+    if "S" in nets: return answers(arm, nets, a, b, ti, r)["grp"]
     if arm in CELLS: return Kid.soft(cells_fwd(nets["A"], nets["B"], a, b, ti)[1]["A"])
     return talk_fwd(nets["A"], nets["B"], a, b, ti, arm, np.random.default_rng(7), greedy=True)["A"]["P"]
 
 
 def eval_old(arm, nets, TO):
-    res = {}
+    """Старые задачи: old_in (длины 1–7), old_ood (10 цифр); у роста при 0 < v < 1 — среднее по R_EVAL маскам."""
+    res = {}; R = reps(arm) if arm != "child" else 1
     for ins, oo in TO:
         for part, sets in (("old_in", ins), ("old_ood", [oo])):
             c = n = 0
-            for a, b, ti, y in sets: c += int((old_answer(arm, nets, a, b, ti).argmax(1) == y).sum()); n += len(y)
+            for a, b, ti, y in sets:
+                for r in range(R): c += int((old_answer(arm, nets, a, b, ti, r).argmax(1) == y).sum()) / R
+                n += len(y)
             res.setdefault(part, []).append(c / n)
     return res
+
+
+def preserve(arm, nets, A0, TO):
+    """Сохранилась ли функция A при сборке (по проверке кода до запуска): наибольшее |ΔP| ответа на старых задачах против A в конце
+    детства и число смен ответа (argmax) — по всем старым мерным наборам (маска — повтор 0)."""
+    dp = 0.; flips = 0
+    for ins, oo in TO:
+        for a, b, ti, y in ins + [oo]:
+            P0 = old_answer("child", {"A": A0}, a, b, ti); P1 = old_answer(arm, nets, a, b, ti)
+            dp = max(dp, float(np.abs(P1 - P0).max())); flips += int((P1.argmax(1) != P0.argmax(1)).sum())
+    return {"maxdp": dp, "flips": flips}
+
+
+def cpu():
+    try: return next(l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name"))
+    except Exception: return None
 
 
 def nparams_arm(nets):
     return int(sum(v.size for k in ("S", "A", "B") if k in nets for v in nets[k].p.values()))
 
 
-def run(arm, seed, steps1, steps2, out, every=10000):
-    assert arm in ARMS; t0 = time.time(); log = lambda s: print(arm, seed, s, flush=True)
+def run(arm, seed, steps1, steps2, out, every=10000, kid=None):
+    """Одна ветвь одного сида. kid — готовое детство (A, кривая) из run_seed; иначе детство считается здесь."""
+    assert arm in ARMS; t0 = time.time(); log = lambda s: print(arm, seed, s, flush=True); TN, TO = tests_new(), tests_old()
     if arm in ("scratch", "scratchcells"): A, child, csha = None, [], None
-    else: A, child = childhood(seed, steps1, every, log); csha = sha(A)
-    nets = build(arm, seed, A); TN, TO = tests_new(), tests_old()
+    else:
+        A, child = (copy.deepcopy(kid[0]), kid[1]) if kid is not None else childhood(seed, steps1, every, log); csha = sha(A)
+    A0 = copy.deepcopy(A); nets = build(arm, seed, A); pres = preserve(arm, nets, A0, TO) if A0 is not None else None
     rng, rs, rv = np.random.default_rng([seed, 11]), np.random.default_rng([seed, 5]), np.random.default_rng([seed, 8])
     base = {w: np.zeros(NT) for w in "AB"}; curve = [{"step": 0, **evaluate(arm, nets, TN, TO)}]; acc = []
     for step in range(1, steps2 + 1):
@@ -348,17 +401,32 @@ def run(arm, seed, steps1, steps2, out, every=10000):
             log(f"{step} new {np.mean(ev['new_in']):.3f} ood {np.mean(ev['new_ood']):.3f} old {np.mean(ev['old_in']):.3f}" +
                 "".join(f" {k[7:]} {np.mean(ev[k]):.3f}" for k in ("new_in_mute", "new_in_cut", "new_in_A", "new_in_B") if k in ev))
     info = {"arm": arm, "seed": seed, "v": vis(arm), "steps1": 0 if A is None else steps1, "steps2": steps2, "H_A": H_A, **sizes(),
-            "params": nparams_arm(nets), "child_sha": csha, "old": OLD, "new": NEW, "child": child, "curve": curve}
+            "params": nparams_arm(nets), "child_sha": csha, "preserve": pres, "reps": reps(arm), "cpu": cpu(), "numpy": np.__version__,
+            "old": OLD, "new": NEW, "child": child, "curve": curve}
     json.dump(info, open(os.path.join(out, f"{arm}_s{seed}.json"), "w"), ensure_ascii=False)
     return info
+
+
+def run_seed(seed, arms, steps1, steps2, out, every=10000, par=1):
+    """Все ветви одного сида в одном задании (по проверке кода до запуска: «бит в бит» обещать только на одной машине, ERRORS № 406):
+    детство считается один раз и раздаётся ветвям; ветви — по par одновременно."""
+    kid = childhood(seed, steps1, every, lambda s: print("сид", seed, s, flush=True)) if any(not a.startswith("scratch") for a in arms) else None
+    jobs = [(a, seed, steps1, steps2, out, every, None if a.startswith("scratch") else kid) for a in arms]
+    if par > 1:
+        from multiprocessing import Pool
+        with Pool(par) as pool: pool.starmap(run, jobs)
+    else:
+        for j in jobs: run(*j)
 
 
 if __name__ == "__main__":
     arm, s0, s1, out = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
     st1 = int(sys.argv[5]) if len(sys.argv) > 5 else STEPS1; st2 = int(sys.argv[6]) if len(sys.argv) > 6 else STEPS2
-    assert arm in ARMS
+    assert arm in ARMS or arm == "all"
     os.makedirs(out, exist_ok=True); par = int(os.environ.get("LAB_PAR", 1)); every = int(os.environ.get("SOC_EVERY", 10000)); seeds = list(range(s0, s1 + 1))
-    if par > 1:
+    if arm == "all":  # все ветви сида в одном задании, детство одно
+        for s in seeds: run_seed(s, ARMS, st1, st2, out, every, par)
+    elif par > 1:
         from multiprocessing import Pool
         with Pool(par) as pool: pool.starmap(run, [(arm, s, st1, st2, out, every) for s in seeds])
     else:

@@ -12,7 +12,14 @@
 8. Правда 8 старых задач — вторым способом из массивов цифр (от старшей); положительные контроли — 9 мутантов правды (у каждой задачи свой), каждый даёт расхождения.
 9. cellscut: выход сигнала остаётся нулём после обучения; веса GRU клетки B — как у cells того же сида. cut: состояния A не зависят от b;
    talk после обучения — зависят (канал работает).
-10. json прогона: поля, отпечаток детства, параметры."""
+10. json прогона: поля, отпечаток детства, параметры.
+Добавлены по проверке кода до запуска (docs/2026-12-15_kid_partner.md, «Проверка кода»):
+11. Маски на проверке: вложены по v; свои у разных задач, длин и повторов; одни и те же при повторном вызове; доля примеров, где видны все цифры,
+    по 16 маскам — около номинала.
+12. Рост при 0 < v < 1: точность на проверке — среднее по маскам (сверка с ручным счётом); счёт примеров, где видны все цифры (new_len_full), —
+    как по маскам напрямую; new_len — по длинам.
+13. Общий ответ пары (_joint) — argmax суммы log P. 14. preserve: у ветвей с сохранением функции |ΔP| = 0 и смен ответа нет, у growr100 — есть.
+15. run_seed: детство одно, ветви — бит в бит как отдельные прогоны с своим детством, и при параллельном счёте тоже; в json — процессор и numpy."""
 import os, sys, tempfile, json
 import numpy as np
 os.environ.update(KID_CELL="gru", KID_LEN="7", KID_TASKS="matmul")
@@ -179,4 +186,45 @@ need = {"grow100": ["new_in", "new_ood", "old_in", "old_ood"], "cells": ["new_in
 check(all(all(k in runs[arm]["curve"][-1] and len(runs[arm]["curve"][-1][k]) == 8 for k in ks) for arm, ks in need.items())
       and [c["step"] for c in runs["cells"]["curve"]] == [0, 20] and runs["cells"]["params"] == want["cells"] and runs["talk"]["v"] == 1.
       and runs["grow50"]["v"] == .5, "json: поля по ветвям, по 8 задач; точки 0 и 20; параметры; видимость")
+# 11. маски на проверке
+bb = np.random.default_rng(16).integers(0, 10, (5, 40))
+m = {v: pa.eval_mask(bb, v, 9, 3) for v in (.5, .75, .9, .95)}
+nested = all((m[x] <= m[y]).all() for x, y in ((.5, .75), (.75, .9), (.9, .95)))
+differ = not np.array_equal(pa.eval_mask(bb, .5, 9, 3), pa.eval_mask(bb, .5, 10, 3)) and not np.array_equal(pa.eval_mask(bb, .5, 9, 3), pa.eval_mask(bb, .5, 9, 4)) \
+    and not np.array_equal(pa.eval_mask(bb[:4], .5, 9, 3), pa.eval_mask(bb, .5, 9, 3)[:4])
+same = np.array_equal(pa.eval_mask(bb, .5, 9, 3), pa.eval_mask(bb, .5, 9, 3))
+fullfr = {v: float(np.mean([np.mean([pa.eval_mask(np.zeros((T, 40), int), v, t, r).all(0).mean() for T in range(1, 8)]) for t in range(8, 16) for r in range(16)])) for v in (.5, .75, .9)}
+nom = {v: float(np.mean([v ** T for T in range(1, 8)])) for v in fullfr}
+check(nested and differ and same and all(abs(fullfr[v] - nom[v]) < .02 for v in fullfr),
+      "маски на проверке: вложены по v, свои у задачи, повтора и длины, повторяемы; все цифры видны — " + ", ".join(f"{v}: {fullfr[v]:.3f} (номинал {nom[v]:.3f})" for v in fullfr))
+# 12. рост при 0 < v < 1: среднее по маскам, примеры с полной видимостью, точность по длинам
+R0 = pa.R_EVAL; pa.R_EVAL = 3
+G5 = pa.build("grow50", 5, copy.deepcopy(A0)); TNs = pa.tests_new(); TOs = pa.tests_old()
+ev = pa.evaluate("grow50", G5, TNs, TOs)
+j = 2; ins = TNs[j][0]; man = []; fh = [[0, 0] for _ in range(7)]
+for a, b, ti, y in ins:
+    for r in range(3):
+        mk = pa.eval_mask(b, .5, ti[0], r); P = pa.solo_fwd(G5["S"], a, b, ti, .5, None, mask=mk)["P"]; h = P.argmax(1) == y; man.append(h.mean() / 3); f = mk.all(0)
+        fh[a.shape[0] - 1][0] += int(h[f].sum()); fh[a.shape[0] - 1][1] += int(f.sum())
+manual = sum(man) / 7
+check(abs(ev["new_in"][j] - manual) < 1e-9 and ev["new_len_full"][j] == fh and abs(np.mean(ev["new_len"][j]) - manual) < 1e-9 and len(ev["new_len"]) == 8,
+      f"рост при v = ½: точность — среднее по 3 маскам ({ev['new_in'][j]:.4f} = {manual:.4f}); примеры с полной видимостью и точность по длинам сходятся")
+pa.R_EVAL = R0
+# 13. общий ответ пары
+x = TNs[1][0][3]; ans = pa.answers("talk", nt, *x[:3])
+check(np.array_equal(ans["joint"].argmax(1), (np.log(ans["A"] + 1e-12) + np.log(ans["B"] + 1e-12)).argmax(1)), "общий ответ пары — argmax суммы log P")
+# 14. сохранение функции при сборке
+check(all(runs[a]["preserve"]["maxdp"] == 0 and runs[a]["preserve"]["flips"] == 0 for a in runs if a != "growr100") and runs["growr100"]["preserve"]["flips"] > 0,
+      "preserve: " + ", ".join(f"{a} {runs[a]['preserve']['maxdp']:.0e}/{runs[a]['preserve']['flips']}" for a in runs))
+# 15. все ветви сида в одном задании
+with tempfile.TemporaryDirectory() as t1, tempfile.TemporaryDirectory() as t2, tempfile.TemporaryDirectory() as t3:
+    pa.run_seed(7, ["grow50", "cells", "scratch", "talk"], 30, 20, t1, every=10, par=1)
+    pa.run_seed(7, ["grow50", "cells", "scratch", "talk"], 30, 20, t2, every=10, par=2)
+    for a in ("grow50", "cells", "scratch", "talk"): pa.run(a, 7, 30, 20, t3, every=10)
+    J = {t: {a: json.load(open(os.path.join(t, f"{a}_s7.json"))) for a in ("grow50", "cells", "scratch", "talk")} for t in (t1, t2, t3)}
+strip = lambda d: [{k: v for k, v in c.items() if k != "sec"} for c in d["curve"]]
+same = all(strip(J[t1][a]) == strip(J[t][a]) and J[t1][a]["child"] == J[t][a]["child"] and J[t1][a]["child_sha"] == J[t][a]["child_sha"] for a in J[t1] for t in (t2, t3))
+check(same and J[t1]["grow50"]["child_sha"] == J[t1]["cells"]["child_sha"] and J[t1]["scratch"]["child_sha"] is None and J[t1]["cells"]["cpu"] is not None
+      and J[t1]["cells"]["numpy"] == np.__version__ and J[t1]["grow50"]["reps"] == pa.R_EVAL and J[t1]["cells"]["reps"] == 1,
+      "run_seed: детство одно; ветви бит в бит как отдельные прогоны, и при параллельном счёте; в json — процессор, numpy, число масок")
 print("ИТОГ:", "все проверки прошли" if ok else "ЕСТЬ ПРОВАЛЫ"); sys.exit(0 if ok else 1)
