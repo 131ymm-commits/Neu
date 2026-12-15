@@ -1,19 +1,26 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Послужной список Независимого проверяющего (reviewer/track.jsonl): раунды, находки, вердикты, его калибровка.
-Слова автора 15.12.2026: «Мне нравится независимый проверяющий. Сделай его постоянно живущей сущностью.»
-и «Правило про мутантов запиши. И вообще мне нравится этот подход. Его нужно реализовывать постоянно.»
+"""Послужной список Независимого проверяющего (reviewer/track.jsonl): раунды, находки, вердикты, предсказания, его калибровка.
+Слова автора 15.12.2026: «Мне нравится независимый проверяющий. Сделай его постоянно живущей сущностью.»,
+«Правило про мутантов запиши. И вообще мне нравится этот подход. Его нужно реализовывать постоянно.»
+и (вечер) «Сделать независимого проверяющего постоянно действующим участником каждого эксперимента, а не приглашённым аудитором.»
 
 Строки (только дописываются):
-  op=round   — пишет проверяющий: находки с его уверенностью p (что находка верна);
+  op=round   — пишет проверяющий: находки с его уверенностью p (что находка верна); этап опыта `stage`;
+               на регистрации — число его предсказаний `predictions`, сами они — в <dir>/predictions.json;
   op=verdict — пишет автор кода после проверки находки: верно | частично | неверно | не проверено;
+  op=outcome — пишет автор кода после итогов: исход предсказания проверяющего (1 — критерий выполнен, 0 — нет);
   op=history — раунды до 15.12.2026, собранные из отчётов; уверенности p там нет, вердикт — как записан в отчёте.
-Брайер его уверенности: верно = 1, частично = 0,5, неверно = 0; «не проверено» и находки без вердикта не считаются.
+Брайер находок: верно = 1, частично = 0,5, неверно = 0; «не проверено» и находки без вердикта не считаются.
+Брайер предсказаний — отдельно, только по предсказаниям с исходом. Предсказания без исхода не печатаются:
+автор кода их не открывает до итогов (CLAUDE.md, «Работа с собой»).
 
-  python3 tools/reviewer_track.py            сводка
-  python3 tools/reviewer_track.py --brief    одна строка (хук начала сессии)
-  python3 tools/reviewer_track.py --open     находки без вердикта
-  python3 tools/reviewer_track.py --json F   сводка в json (числа отчёта — из json)"""
+  python3 tools/reviewer_track.py                     сводка
+  python3 tools/reviewer_track.py --brief             одна строка (хук начала сессии)
+  python3 tools/reviewer_track.py --open              находки без вердикта
+  python3 tools/reviewer_track.py --stage ОПЫТ ЭТАП   замок этапа: закрыт (код 0) или нет (код 1) и чего не хватает
+  python3 tools/reviewer_track.py --json F            сводка в json (числа отчёта — из json)
+  --track F                                           другой файл списка (для проверки на заглушках)"""
 import json
 import os
 import sys
@@ -22,6 +29,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 TRACK = os.path.join(ROOT, 'reviewer', 'track.jsonl')
 SCORE = {'верно': 1.0, 'частично': 0.5, 'неверно': 0.0}
 VERDICTS = ('верно', 'частично', 'неверно', 'не проверено')
+STAGES = ('замысел', 'пилот', 'регистрация', 'итог', 'отчёт', 'разбор', 'обход')
 
 
 def load(path=TRACK):
@@ -53,6 +61,64 @@ def build(rows):
     return rounds, finds
 
 
+def read_predictions(r):
+    """Предсказания раунда из <dir>/predictions.json: список {id, prediction, criterion, p}.
+    Возвращает (список, ошибка). Текст предсказаний в ошибку не попадает."""
+    d = r.get('dir')
+    if not d:
+        return [], 'у раунда нет dir'
+    path = os.path.join(ROOT, d, 'predictions.json')
+    name = os.path.relpath(path, ROOT)
+    if not os.path.exists(path):
+        return [], f'нет файла {name}'
+    try:
+        preds = json.load(open(path, encoding='utf-8'))
+    except ValueError:
+        return [], f'{name}: не json'
+    if not isinstance(preds, list) or not preds:
+        return [], f'{name}: не список или пусто'
+    ids = []
+    for i, p in enumerate(preds):
+        ok = (isinstance(p, dict) and str(p.get('id', '')).strip() and str(p.get('prediction', '')).strip()
+              and str(p.get('criterion', '')).strip() and isinstance(p.get('p'), (int, float))
+              and not isinstance(p.get('p'), bool) and 0 <= p['p'] <= 1)
+        if not ok:
+            return [], f'{name}: запись {i + 1} не по формату (id, prediction, criterion, p от 0 до 1)'
+        ids.append(str(p['id']))
+    if len(set(ids)) != len(ids):
+        return [], f'{name}: повторяются id'
+    return preds, None
+
+
+def outcomes(rows):
+    out = {}
+    for r in rows:
+        if r.get('op') == 'outcome':
+            assert r.get('outcome') in (0, 1) and not isinstance(r.get('outcome'), bool), \
+                f"исход {r.get('outcome')!r}: нужен 0 или 1"
+            out[key(r.get('experiment'), r.get('round'), r.get('id'))] = r['outcome']
+    return out
+
+
+def predictions(rows):
+    """Все предсказания раундов op=round с полем predictions > 0; исход — последняя строка op=outcome."""
+    oc = outcomes(rows)
+    res, errors = [], []
+    for r in rows:
+        if r.get('op') != 'round' or not r.get('predictions'):
+            continue
+        preds, err = read_predictions(r)
+        if err:
+            errors.append(f"{r.get('experiment')} раунд {r.get('round')}: {err}")
+            continue
+        if len(preds) != int(r['predictions']):
+            errors.append(f"{r.get('experiment')} раунд {r.get('round')}: в строке раунда {r['predictions']}, в файле {len(preds)}")
+        for p in preds:
+            res.append(dict(experiment=r.get('experiment'), round=r.get('round'), id=str(p['id']), p=float(p['p']),
+                            outcome=oc.get(key(r.get('experiment'), r.get('round'), p['id']))))
+    return res, errors
+
+
 def summary(rows):
     rounds, finds = build(rows)
     judged = [f for f in finds if f['verdict'] in SCORE]
@@ -72,17 +138,87 @@ def summary(rows):
         out['находок с уверенностью и вердиктом'] = len(scored)
         out['средняя уверенность'] = round(sum(f['p'] for f in scored) / len(scored), 4)
         out['средний исход'] = round(sum(SCORE[f['verdict']] for f in scored) / len(scored), 4)
+    preds, errors = predictions(rows)
+    if preds or errors:
+        done = [p for p in preds if p['outcome'] is not None]
+        out['предсказаний'] = len(preds)
+        out['предсказаний с исходом'] = len(done)
+        if done:
+            out['Брайер предсказаний'] = round(sum((p['p'] - p['outcome']) ** 2 for p in done) / len(done), 4)
+            out['средняя уверенность предсказаний'] = round(sum(p['p'] for p in done) / len(done), 4)
+            out['доля сбывшихся'] = round(sum(p['outcome'] for p in done) / len(done), 4)
+        if errors:
+            out['ошибки файлов предсказаний'] = errors
     return out, finds
 
 
+def stage_check(rows, exp, stage):
+    """Замок этапа (CLAUDE.md, «Работа с собой»): есть раунд этапа и вердикты по всем его находкам;
+    на регистрации — его предсказания по формату; на отчёте — исход у каждого предсказания опыта.
+    Возвращает (закрыт ли, строки отчёта). Текст предсказаний не печатается."""
+    assert stage in STAGES, f'этап {stage!r} не из {STAGES}'
+    rounds, finds = build(rows)
+    mine = [r for r in rounds if r.get('op') == 'round' and str(r.get('experiment')) == str(exp) and r.get('stage') == stage]
+    if not mine:
+        return False, [f'{exp}, этап «{stage}»: нет раунда проверяющего (op=round, stage="{stage}")', '  НЕ закрыт']
+    lines, ok = [f"{exp}, этап «{stage}»: раунды {', '.join(str(r.get('round')) for r in mine)}"], True
+    keys = {(str(r.get('experiment')), str(r.get('round'))) for r in mine}
+    own = [f for f in finds if (str(f['experiment']), str(f['round'])) in keys]
+    nover = [f for f in own if f['verdict'] is None]
+    lines.append(f'  находок {len(own)}, без вердикта {len(nover)}')
+    lines.extend(f"    раунд {f['round']} № {f['id']}: {f['short']}" for f in nover)
+    ok &= not nover
+    if stage == 'регистрация':
+        n = 0
+        for r in mine:
+            if not r.get('predictions'):
+                continue
+            preds, err = read_predictions(r)
+            if err:
+                lines.append(f"  раунд {r.get('round')}: {err}")
+                ok = False
+            elif len(preds) != int(r['predictions']):
+                lines.append(f"  раунд {r.get('round')}: в строке раунда {r['predictions']}, в файле {len(preds)}")
+                ok = False
+            n += len(preds)
+        lines.append(f'  предсказаний проверяющего: {n} (текст не открывается до итогов)')
+        if not n:
+            lines.append('  нет предсказаний: на регистрации он пишет predictions.json и их число в строке раунда')
+            ok = False
+    if stage == 'отчёт':
+        preds, errors = predictions(rows)
+        mine_p = [p for p in preds if str(p['experiment']) == str(exp)]
+        miss = [p for p in mine_p if p['outcome'] is None]
+        lines.append(f'  предсказаний опыта {len(mine_p)}, без исхода {len(miss)}')
+        lines.extend(f"    раунд {p['round']} {p['id']}: нет строки op=outcome" for p in miss)
+        errs = [e for e in errors if e.startswith(f'{exp} раунд ')]
+        lines.extend(f'  {e}' for e in errs)
+        ok &= not miss and not errs
+    lines.append('  закрыт' if ok else '  НЕ закрыт')
+    return ok, lines
+
+
 def main(argv):
-    rows = load()
+    path = TRACK
+    if '--track' in argv:
+        i = argv.index('--track')
+        path = argv[i + 1]
+        argv = argv[:i] + argv[i + 2:]
+    rows = load(path)
+    if '--stage' in argv:
+        i = argv.index('--stage')
+        ok, lines = stage_check(rows, argv[i + 1], argv[i + 2])
+        print('\n'.join(lines))
+        sys.exit(0 if ok else 1)
     s, finds = summary(rows)
     if '--brief' in argv:
         if not rows:
             print('  проверяющий: послужной список пуст (reviewer/track.jsonl)')
             return
         b = f", Брайер {s['Брайер уверенности']} на {s['находок с уверенностью и вердиктом']}" if 'Брайер уверенности' in s else ''
+        if 'предсказаний' in s:
+            b += f", предсказаний {s['предсказаний']} (с исходом {s['предсказаний с исходом']}"
+            b += f", Брайер {s['Брайер предсказаний']})" if 'Брайер предсказаний' in s else ')'
         print(f"  проверяющий: раундов {s['раундов']}, находок {s['находок']}, верно {s['вердикты']['верно']}, "
               f"неверно {s['вердикты']['неверно']}, без вердикта {s['без вердикта']}{b} (reviewer/track.jsonl)")
         return
