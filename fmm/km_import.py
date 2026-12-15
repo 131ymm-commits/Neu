@@ -23,8 +23,10 @@ def parse_factor(txt, letter):
 
 
 def split_term(line):
-    """Строка → три множителя: снять общий знак и внешние скобки вокруг всего произведения, разрезать по «*» верхнего уровня."""
-    line = line.strip()
+    """Строка → три множителя: снять общий знак и внешние скобки вокруг всего произведения, разрезать по «*» верхнего уровня.
+    Нулевой множитель код KM 2023 пишет как «)» (writeMatrix, mm.cpp: «(» затирается seekp(-1)): «)*(b11)*(c11)», «(a11)*)*(c11)»,
+    «(a11)*(b11)*)» — читается как пустой множитель «()», то есть нуль (правка р2 проверяющего, находка 1)."""
+    line = re.sub(r'(^|\*)\s*\)', r'\1()', line.strip())
     while True:
         line = line.lstrip('+-').strip()
         if not line.startswith('('): break
@@ -42,7 +44,7 @@ def split_term(line):
         else: cur += ch
     parts.append(cur)
     parts = [x.strip() for x in parts if x.strip()]
-    if len(parts) != 3 or not all(re.search(L, x) for x, L in zip(parts, 'abc')):
+    if len(parts) != 3 or not all(re.search(L, x) or x.replace(' ', '') == '()' for x, L in zip(parts, 'abc')):
         raise ValueError(f"не три множителя a, b, c: {line!r}")
     return parts
 
