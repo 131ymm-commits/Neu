@@ -10,8 +10,9 @@ import scheme as S
 def parse(text):
     """Вывод flip.c → траектория лучших (ранг, flip, секунды), сводка, лучшая и текущая схемы."""
     lines = text.strip().split("\n"); traj = []; k = 0
-    while k < len(lines) and lines[k].startswith("B "):
-        _, r, f, sec = lines[k].split(); traj.append((int(r), int(f), float(sec))); k += 1
+    while k < len(lines) and lines[k][:2] in ("B ", "P "):  # P — уровень пула (fmm/pool.c): ранг, размер, попыток
+        if lines[k].startswith("B "): _, r, f, sec = lines[k].split(); traj.append((int(r), int(f), float(sec)))
+        k += 1
     head = lines[k].split(); assert head[0] == "S", head
     best_r = int(head[1]); summ = dict(zip(["best", "flips", "sec", "tries", "plus", "reverts", "reductions", "stuck"],
                                            [int(head[1]), int(head[2]), float(head[3])] + [int(x) for x in head[4:9]]))
