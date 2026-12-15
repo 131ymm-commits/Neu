@@ -150,7 +150,10 @@ for a in A:
     alt = np.array([area_my(next(r for r in d["refs"] if r["arm"] == "R90alt" and r["area"] == a)["curve"], kf) for d in Ld])
     if not close(g[f"neg|{a}"]["FT"], my_ft(alt.mean(), r90.mean())): bad.append(f"neg|{a}")
     for k, npts in ((2, 61), (4, 31)):
-        got = np.array([area_my(next(r for r in d["refs"] if r["arm"] == f"R90slow{k}" and r["area"] == a)["curve"], kf) for d in Ld])
+        # с патчем проверяющего (функция slow_gate) got — по каждой k-й точке замедленной кривой (та же сетка, что у префикса);
+        # без него — по всем точкам, как в коде 361a8dc3 (ошибка сетки — находка р2)
+        sub = slice(None, None, k) if hasattr(R, "slow_gate") else slice(None)
+        got = np.array([area_my(np.asarray(next(r for r in d["refs"] if r["arm"] == f"R90slow{k}" and r["area"] == a)["curve"])[sub], kf) for d in Ld])
         exp = np.array([area_my(np.asarray(next(r for r in d["refs"] if r["arm"] == "R90" and r["area"] == a)["curve"])[:npts], kf) for d in Ld])
         o = g[f"slow{k}|{a}"]
         if not (close(o["FT_got"], my_ft(got.mean(), r90.mean())) and close(o["FT_exp"], my_ft(exp.mean(), r90.mean())) and close(o["dev_auc"][0], (got - exp).mean())): bad.append(f"slow{k}|{a}")

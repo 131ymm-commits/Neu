@@ -1,6 +1,6 @@
 --- a/kid/ladder_read.py
 +++ b/kid/ladder_read.py
-@@ -16,6 +16,15 @@
+@@ -16,6 +16,21 @@
  
  
  def ft(ao, ar): return (ao - ar) / (1 - ar)
@@ -13,10 +13,16 @@
 +    y_r = np.asarray(y_r, float); a = auc(y_o); g = np.linspace(0, 1, fine); yr = np.interp(g, np.linspace(0, 1, len(y_r)), y_r)
 +    m = np.cumsum((yr[1:] + yr[:-1]) / 2) / (fine - 1) / g[1:]
 +    k = np.where(m >= a)[0]; return float(1 / g[1:][k[0]]) if len(k) else 1.
++def slow_gate(r90, slow, k, idx):
++    """Ворота R90slow-k: (got, exp) в AUC. exp — префикс R90 [0, бюджет/k]; got — каждая k-я точка замедленной кривой:
++    та же сетка времени R90, что у префикса. По всем точкам сетки разные в k раз, и у вогнутой кривой ошибка трапеции
++    даёт got − exp > 0 без всякого отклонения (заглушка проверяющего, р2: до +0,096 на 13 точках, до +0,002 на 121)."""
++    r90 = np.asarray(r90, float); slow = np.asarray(slow, float)
++    return area_auc(slow[::k], idx), area_auc(r90[: (len(r90) - 1) // k + 1], idx)
  def d_ft(ao, ar, delta=DELTA): return ao - (1 + delta) * ar + delta          # > 0 ⟺ FT ≥ −δ
  def d_ret(r, rjj, c, thr=RET_THR): return (r - c) - thr * (rjj - c)          # > 0 ⟺ доля прироста ≥ thr
  
-@@ -63,8 +72,8 @@
+@@ -63,8 +78,8 @@
      L = [json.load(open(f)) for f in life_files]; Cz = [json.load(open(f)) for f in cause_files]; out = {"seeds_life": [d["seed"] for d in L], "seeds_cause": [d["seed"] for d in Cz]}
      d0 = (L or Cz)[0]; areas = {int(k): v for k, v in d0["areas"].items()}; ch = d0["chance"]; child = d0["child_tasks"]
      # исключения по R90 «жизни»
@@ -27,15 +33,23 @@
          refs = [next(r for r in d["refs"] if r["arm"] == "R90" and r["area"] == a)["curve"] for d in L]
          kf, ka, tab = exclusions(refs, [ch[str(c)] for c in codes]); meas[a] = (kf, ka)
          out.setdefault("exclusions", {})[str(a)] = {"in_FT": [codes[j] for j in kf], "in_all": [codes[j] for j in ka],
-@@ -100,6 +109,7 @@
-         for d in L:
-             c = np.asarray(ref(d, "R90", a)["curve"]); p0 = max(1, int(round(.1 * (len(c) - 1))))
-             pre.append((area_auc(c[p0:], kf), area_auc(c[: len(c) - p0], kf)))
-+        if not pre: continue  # без файлов «жизни» ворот нет
-         pre = np.array(pre); gates[f"pretrain_up|{a}"] = {"FT": round(ft(pre[:, 0].mean(), pre[:, 1].mean()), 4), "sign_ok": bool(ft(pre[:, 0].mean(), pre[:, 1].mean()) > 0)}
-     if L and any(r["arm"] == "R90dmg" for r in L[0]["refs"]):
-         gates["dmg_desc|1"] = summary_ft([area_auc(ref(d, "R90dmg", 1)["curve"], meas[1][0]) for d in L], [area_auc(ref(d, "R90", 1)["curve"], meas[1][0]) for d in L])
-@@ -143,15 +153,24 @@
+@@ -87,13 +102,12 @@
+             ftab[f"{arm}|{a}"] = summary_ft(ao, ar); Dvec.setdefault(arm, {})[f"FT{a}"] = list(d_ft(np.array(ao), np.array(ar)))
+     out["FT"] = ftab
+     gates = {}
+-    for a in areas:
++    for a in (areas if L else []):  # без файлов «жизни» ворот нет
+         kf = meas[a][0]
+         r90 = [area_auc(ref(d, "R90", a)["curve"], kf) for d in L]
+         gates[f"neg|{a}"] = summary_ft([area_auc(ref(d, "R90alt", a)["curve"], kf) for d in L], r90)
+         for k in (2, 4):
+-            got = np.array([area_auc(ref(d, f"R90slow{k}", a)["curve"], kf) for d in L])
+-            exp = np.array([area_auc(np.asarray(ref(d, "R90", a)["curve"])[: (len(ref(d, "R90", a)["curve"]) - 1) // k + 1], kf) for d in L])
++            ge = np.array([slow_gate(ref(d, "R90", a)["curve"], ref(d, f"R90slow{k}", a)["curve"], k, kf) for d in L]); got, exp = ge[:, 0], ge[:, 1]
+             gates[f"slow{k}|{a}"] = {"FT_got": round(ft(got.mean(), np.mean(r90)), 4), "FT_exp": round(ft(exp.mean(), np.mean(r90)), 4),
+                                      "dev_auc": paired_t(got - exp), "dev_sd": round(float((got - exp).std(ddof=1)), 4) if len(got) > 1 else None}
+         pre = []
+@@ -143,15 +157,24 @@
      out["power"] = pw
      # причина: разрыв обучаемости и доли закрытия (описательно в пилоте)
      if Cz:
@@ -63,13 +77,19 @@
          out["closure"] = cl
          pz = {}
          for d in Cz:
-@@ -188,6 +207,9 @@
+@@ -188,6 +211,15 @@
      chk("6б. мощность растёт с n", pb > pa, f"{pa:.3f} → {pb:.3f}")
      c = np.asarray(y(t)); p0_ = 12
      chk("7. перенос вверх из кривой ссылки: FT > 0", ft(auc(c[p0_:]), auc(c[: 121 - p0_])) > 0)
 +    kb = kappa(y(t / 2), y(t)); kn = kappa(y(1.5 * t / 2), y(1.5 * t))
 +    chk("8. κ: ветвь вдвое медленнее → κ = 2 (±1 %); ускорение правила ×1,5 у обеих κ не меняет (доля закрытия по log κ ≈ 0)",
 +        abs(kb - 2) < .02 and abs(1 - math.log(kn) / math.log(kb)) < .03, f"{kb:.3f}, {kn:.3f}")
++    dv = []
++    for n_ in (13, 121):  # точное растяжение без шума: отклонение ворот 0 на сетке сухого прогона и пилота, и у быстрой задачи
++        tt = np.linspace(0, 1, n_); yf = lambda x: .1 + .85 * (1 - np.exp(-x / .01))
++        for k in (2, 4):
++            g_, e_ = slow_gate(yf(tt)[:, None], yf(tt / k)[:, None], k, [0]); dv.append(abs(g_ - e_))
++    chk("9. ворота R90slow: точное растяжение времени → got = exp (сетки совпадают), 13 и 121 точек, k = 2 и 4", max(dv) < 1e-12, f"{max(dv):.1e}")
      print("ИТОГ:", "всё прошло" if ok else "ЕСТЬ ПРОВАЛЫ"); return ok
  
  
