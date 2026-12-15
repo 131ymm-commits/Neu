@@ -95,7 +95,7 @@ def selftest():
                 for r in range(2):
                     ENUM = 10 ** 6; he, _ = ceil_set(a, b, ti, y, v, r, 300); ENUM = 0; hm, _ = ceil_set(a, b, ti, y, v, r, 300); diffs.append(hm.mean() - he.mean())
     ENUM = old; dm, se = float(np.mean(diffs)), float(np.std(diffs, ddof=1) / np.sqrt(len(diffs)))
-    chk(dm < 0 and abs(dm) < .02, f"Монте-Карло (300) против чистого перебора, длины 3–5, v = 0,4–0,75: «МК − перебор» в среднем {dm:+.4f} (ст. ош. {se:.4f}) по {len(diffs)} наборам×маскам — ниже перебора")
+    chk(dm + 2 * se < 0 and abs(dm) < .02, f"Монте-Карло (300) против чистого перебора, длины 3–5, v = 0,4–0,75: «МК − перебор» в среднем {dm:+.4f} (ст. ош. {se:.4f}) по {len(diffs)} наборам×маскам — ниже перебора на две ст. ош.")
     # 4. (a+b) mod 10, одна цифра, скрыта: старшая цифра 1..9 — потолок 1/9
     r = np.random.default_rng(3); a = r.integers(0, 10, (1, 900)); b = r.integers(1, 10, (1, 900)); ti = np.full(900, 8); y = (a[0] + b[0]) % 10
     h, e = ceil_set(a, b, ti, y, 0., 0, 50); chk(abs(h.mean() - 1 / 9) < .03 and e == 900, f"(a+b) mod 10, длина 1, b скрыто: потолок {h.mean():.3f} (ждём 1/9), всё перебором")

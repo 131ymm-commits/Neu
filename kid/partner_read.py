@@ -3,7 +3,7 @@ python3 kid/partner_read.py <папки с {ветвь}_s{сид}.json ...> [--c
 шаги, отличные от PREREG, — только с --seeds]
 python3 kid/partner_read.py --selftest
 «Точность» — средняя по 8 новым задачам на длинах 1–7 (new_in) в последней точке; последняя точка должна быть шагом --final.
-Интервал — парный t по сидам 0–11 (ddof 1, t₀,₉₇₅; kid/tstat.py): у ветвей одного сида одно детство (отпечаток child_sha; все ветви сида —
+Интервал — парный t по сидам 0–11 (своя paired_t: ddof 1, квантиль t₀,₉₇₅ из kid/tstat.py, 10 знаков): у ветвей одного сида одно детство (отпечаток child_sha; все ветви сида —
 в одном задании) и один поток данных новых уроков. Берутся только сиды 0–11.
 Исход ожидания — из трёх значений (по проверке кода до запуска): 1 — весь интервал на предсказанной стороне порога, 0 — весь на другой,
 None — интервал накрывает порог или нет всех сидов. Исход решается по неокруглённому интервалу (10 знаков — только чтобы снять шум плавающей
@@ -12,8 +12,10 @@ None — интервал накрывает порог или нет всех �
 +∞, «ниже 0» — −∞): 1 — интервал внутри окна, 0 — весь вне окна по одну сторону, иначе None; V2 — по парным повторам (те же выборки сидов):
 1 — «сильные выше слабых» в ≥ 97,5 % повторов, 0 — «не выше» в ≥ 97,5 %, иначе None. Исход по точке v* печатается рядом, описательно.
 Замок — все исходы None: отпечатки детства у сида расходятся, у разных сидов одно детство, ветвь и сид есть в двух файлах или цепочка (шаги,
-маски, v, порядок задач) не как в PREREG. При замке, не той последней точке или неполных сидах исходы в калибровку не идут (calib_ok), прогон
-повторяется (проверка кода, находка 10). Проверки исправности (S1–S4) — не в калибровку.
+маски, v, порядок задач) не как в PREREG. Исходы в калибровку не идут (calib_ok) при замке, не той последней точке, неполных сидах (проверка
+кода, находка 10), сухом прогоне (сиды не 0–11), без потолка (второй раунд проверки, находки 1–2) и при ложной посылке ожиданий: сборка
+не сохранила функцию A (S2) или детство не выучено (S3 — среднее по сидам ниже 0,8; находка 3). Тогда прогон повторяется под новыми именами
+заданий, а при ложной посылке — после исправления и новой регистрации. Проверки исправности (S1–S4) — не в калибровку; S1 и S4 на неё не влияют.
 Типы задач заданы до запуска:
 - по тому, что нужно из b одиночке (по проверке кода): последняя цифра — (a+b), (a·b), (a−b) mod 10; часть цифр — a > b, 2×2; все цифры —
   переносы, Σ aₜbₜ; a ≡ b (mod 9) — отдельно (в лестнице у всех ступеней на уровне угадывания 0,91);
@@ -87,6 +89,7 @@ def val(d, key="new_in", step=None, tasks=ALL8):
 
 
 def full(runs, arms): return all(set(SEEDS) <= set(runs.get(a, {})) for a in arms)
+def child_end(runs): return [float(np.mean(runs["grow100"][s]["child"][-1]["old_in"])) for s in SEEDS]  # S3: старые 1–7 в конце детства, по сидам
 def mean(runs, arm, key="new_in", step=None, tasks=ALL8): return float(np.mean([val(runs[arm][s], key, step, tasks) for s in SEEDS]))
 
 
@@ -235,11 +238,13 @@ def gates(runs):
     return c, why, final_ok
 
 
-def calib_ok(runs):
+def calib_ok(runs, ceil=None):
     """Исходы идут в калибровку, только если замков нет, последняя точка — FINAL и у всех 14 ветвей все сиды (проверка кода, находка 10);
-    иначе прогон повторяется (под новыми именами заданий)."""
+    иначе прогон повторяется (под новыми именами заданий). Сухой прогон (--seeds) и сводка без потолка (N1 не решается, в калибровке
+    стал бы 0) — тоже нет (второй раунд проверки, находки 1–2). Посылки ожиданий (находка 3): сборка сохранила функцию A у всех 11 ветвей
+    (как S2) и детство выучено (как S3: среднее по сидам ≥ 0,8) — иначе нет; S1 и S4 — сами исходы на тех же данных, на калибровку не влияют."""
     c, why, final_ok = gates(runs)
-    return not why and final_ok and full(runs, ARMS)
+    return not why and final_ok and full(runs, ARMS) and SEEDS == list(range(12)) and ceil is not None and not c["функция A не сохранилась (ветвь, сид, preserve)"] and float(np.mean(child_end(runs))) >= .8
 
 
 def expectations(runs, ceil=None):
@@ -255,7 +260,7 @@ def expectations(runs, ceil=None):
     have = full(runs, PRESERVE); put("S2", int(not c["функция A не сохранилась (ветвь, сид, preserve)"]) if have else None, вид="проверка исправности",
                                      нарушения=c["функция A не сохранилась (ветвь, сид, preserve)"])
     if full(runs, ["grow100"]):
-        ch = [float(np.mean(runs["grow100"][s]["child"][-1]["old_in"])) for s in SEEDS]
+        ch = child_end(runs)
         put("S3", int(np.mean(ch) >= .8), вид="проверка исправности", **{"детство: старые 1–7 в конце, среднее по сидам": round(float(np.mean(ch)), 4), "наименьший сид": round(min(ch), 4)})
     else: put("S3", None, вид="проверка исправности")
     # точка перехода: исход по интервалу бутстрепа (V1, V3) и по парным повторам (V2); по точке — описательно
@@ -263,7 +268,7 @@ def expectations(runs, ceil=None):
                                         **{"по точке (описательно)": None if X is None else int(isinstance(X["v*"], float) and .9 < X["v*"] <= 1)})
     xs, xw = cross_stats(runs, "cells", PARTNER["партнёр силён"], keep=True), cross_stats(runs, "cells", PARTNER["партнёр слаб"], keep=True)
     rs, rw = (xs.pop("_повторы") if xs else None), (xw.pop("_повторы") if xw else None)
-    g2 = None if rs is None or rw is None else [gt(a, b) for a, b in zip(rs, rw)]
+    g2 = None if rs is None or rw is None else [gt(a, b) for a, b in zip(rs, rw, strict=True)]  # парность: те же выборки сидов, длины равны
     put("V2", None if g2 is None else share3(g2), **{"v*, партнёр силён": xs, "v*, партнёр слаб": xw},
         **({} if g2 is None else {"доля повторов: сильные выше": round(g2.count(1) / len(g2), 4), "не выше": round(g2.count(0) / len(g2), 4),
                                   "по точке (описательно)": gt(xs["v*"], xw["v*"])}))
@@ -333,8 +338,8 @@ def main(argv):
     for k, v in E.items(): print(k, json.dumps(r4(v), ensure_ascii=False))
     cal = [v["исход"] for k, v in E.items() if v.get("вид") != "проверка исправности" and "исход" in v]
     print(f"ожиданий для калибровки {len(cal)}: решено {sum(x is not None for x in cal)}, сбылось {sum(x == 1 for x in cal)}, не сбылось {sum(x == 0 for x in cal)}")
-    CO = calib_ok(runs)
-    print("в калибровку:", "да" if CO else "НЕТ — замок, не та последняя точка или неполные сиды; исходы не вносить, прогон повторить")
+    CO = calib_ok(runs, ceil)
+    print("в калибровку:", "да" if CO else "НЕТ — замок, не та последняя точка, неполные сиды, сухой прогон или нет потолка; исходы не вносить, прогон повторить")
     if "--json" in opts:
         json.dump({"table": T, "checks": C, "crossover": X, "crossover_types": XG, "crossover_tasks": XT, "full_vis": FV, "ceiling": CE, "expectations": E,
                    "final": FINAL, "early": EARLY, "guess": guess, "calib_ok": CO}, open(opts["--json"], "w"), ensure_ascii=False, indent=1)
@@ -346,8 +351,8 @@ def selftest():
     модуля; константы — как в PREREG (задачи — по именам); границы decide и crossover; val, point, diff, ceil_of на ручных данных; preserve по
     каждой из 11 ветвей; бутстреп v* вторым способом; миры в памяти с разными задачами и с ранней точкой, не похожей на последнюю (world):
     все их исходы выведены из формул в комментариях."""
-    import tempfile, inspect
-    global FINAL, EARLY
+    import tempfile, inspect, shutil
+    global FINAL, EARLY, SEEDS
     F0, E0 = FINAL, EARLY  # значения по умолчанию (их берёт main без --final и --early) — до сброса ниже
     FINAL, EARLY = 300000, 30000
     NEW8 = ["(a+b) mod 10", "(a·b) mod 10", "(a−b) mod 10", "a > b", "a ≡ b (mod 9)", "число переносов в a+b, до 9",
@@ -405,6 +410,15 @@ def selftest():
         "window3: внутри окна (lo, hi] — 1, весь вне — 0, через границу — None; «выше 1» — +∞, «ниже 0» — −∞")
     chk(share3([1] * 975 + [0] * 25) == 1 and share3([1] * 974 + [0] * 26) is None and share3([0] * 975 + [None] * 25) == 0
         and share3([0] * 974 + [1] * 26) is None and share3([1] * 500 + [None] * 500) is None, "share3: доля ≥ 0,975 единиц — 1, нулей — 0, иначе None")
+    # добавлено во втором раунде проверки (мутанты проверяющего): None — ни в единицы, ни в нули; цензура в обе стороны; край окна; печать; 6 знаков
+    chk(share3([0] * 974 + [None] * 26) is None and share3([1] * 974 + [None] * 26) is None and share3([1] * 975 + [None] * 25) == 1,
+        "share3: пара с одинаковой цензурой (None) не идёт ни в «выше», ни в «не выше»: 974 нуля и 26 None — None")
+    chk(cens("выше 1") == np.inf and cens("ниже 0") == -np.inf and cens(.3) == .3 and uncens(np.inf) == "выше 1" and uncens(-np.inf) == "ниже 0" and uncens(.3) == .3
+        and window3([1., "выше 1"], .9, 1.) is None and window3([.75, .8], .5, .75) is None,
+        "cens и uncens: «выше 1» ↔ +∞, «ниже 0» ↔ −∞, число — как есть; window3: интервал от верхнего края окна вверх — None, не 0 (окно (lo; hi])")
+    chk(r4({"a": [.123456, {"b": (.987654, "выше 1")}], "c": 3, "d": None}) == {"a": [.1235, {"b": [.9877, "выше 1"]}], "c": 3, "d": None},
+        "r4 (печать): числа — 4 знака, словари и списки — насквозь, строки, целые и None — как есть")
+    chk(decide(paired_t([.2 - 3e-7] * 12), ">=", .2) == 0, "paired_t: решение по 10 знакам — 0,2 − 3·10⁻⁷ не «≥ 0,2» (при 6 знаках было бы 1)")
     # val: последняя точка [0, 0, 0, 0, 0, 0,3, 0,9, 1] — среднее 0,275 (медиана 0), задачи 6–7 — 0,95; забывание 0,95 − 0,2 = 0,75 (не 0,5 − 0,2)
     dv = {"child": [{"step": 10000, "old_in": [.5] * 8}, {"step": 100000, "old_in": [.95] * 8}],
           "curve": [{"step": 0, "new_in": [0.] * 8, "old_in": [.95] * 8}, {"step": 30000, "new_in": [.1] * 8, "old_in": [.6] * 8},
@@ -496,6 +510,8 @@ def selftest():
     gB = {k: v.get("исход", k) for k, v in EB.items()}
     chk(gB == dict(S1=1, S2=None, S3=0, V1=0, V2=1, V3=1, C1=0, C2=1, C3=0, C4=0, G1=0, G2=1, G3=1, G4=0, G5=None, G6=1, G7=0, S4=0, F2=1, N1=None)
         and EB["V1"]["v* против cells (8 задач)"]["доля «выше 1»"] == 1., "мир B (пороги с запасом снизу, «выше 1», нет сида у see100): " + " ".join(f"{k}={v}" for k, v in gB.items()))
+    chk(EB["V1"]["v* против cells (8 задач)"]["интервал 95 % (цензура ±∞)"] == ["выше 1", "выше 1"] and EB["V1"]["по точке (описательно)"] == 0,
+        "мир B: интервал v* — [«выше 1», «выше 1»] (метки, не числа); по точке «выше 1» — вне окна (0)")
     # мир C: без сдвига сидов; talk = G(0,78) → V3 0; C3 ровно 0,2 и C4 ровно 0,1 — «≥» выполняется (1)
     EC = expectations(world(*arms(.62, G(.78), .1, .2), old_end={"cells": .75, "grow100": .69, "grow50": .79}, child_end=.81, eps=False))
     gC = {k: v.get("исход", k) for k, v in EC.items()}
@@ -508,10 +524,37 @@ def selftest():
     # V2: сильные v* = 0,9375 + сдвиг/0,08, слабые 0,935 + сдвиг/0,1 → разность 0,0025 + 2,5·сдвиг: k = 0 — −0,0066 («не выше», 0,35 повторов),
     # k = 1, 2 — «выше» (0,58), k ≥ 3 — обе или сильные «выше 1» (на слабых 0,6595 + 0,0073 > 0,666 у роста) → None; по точке +0,0025 — 1.
     fE, eE = arms(.62, G(.72), .12, .25); fE["cells"] = [.975] * 4 + [.91, .975, .6595, .6595]
-    EE = expectations(world(fE, eE, old_end={"cells": .75, "grow100": .69, "grow50": .79}, noisy=("cells", "talk"), dl=.04))
+    WE = world(fE, eE, old_end={"cells": .75, "grow100": .69, "grow50": .79}, noisy=("cells", "talk"), dl=.04); EE = expectations(WE)
     chk(all(EE[k]["исход"] is None and EE[k]["по точке (описательно)"] == 1 for k in ("V1", "V2", "V3")) and 0 < EE["V2"]["не выше"] < .975 and 0 < EE["V2"]["доля повторов: сильные выше"] < .975,
         "мир E: точка в окне, интервал бутстрепа через границу — V1, V2, V3 None, по точке 1: " + " ".join(f"{k}={EE[k]['исход']}/{EE[k]['по точке (описательно)']}" for k in ("V1", "V2", "V3"))
         + f"; V2: доля «выше» {EE['V2']['доля повторов: сильные выше']}, «не выше» {EE['V2']['не выше']}")
+    def shares2(W, B=2000):
+        """Доли V2 вторым способом: те же выборки сидов (поток 0, B повторов), v* сильных и слабых в одном повторе — vstar; одинаковая цензура
+        у обоих — ни «выше», ни «не выше»; иначе «выше 1» как 1, «ниже 0» как 0 (как в gt)."""
+        def per(a, ts): return np.array([np.mean([W[a][s]["curve"][-1]["new_in"][j] for j in ts]) for s in range(12)])
+        gs = [({v: per(a, ts) for a, v in VGRID.items()}, per("cells", ts)) for ts in ([0, 1, 2, 3, 5], [6, 7])]
+        rb = np.random.default_rng(0); one = zero = 0; lab = {"выше 1": 1., "ниже 0": 0.}
+        for _ in range(B):
+            ss = rb.choice(list(range(12)), 12); a_, b_ = (vstar({v: float(m[ss].mean()) for v, m in g.items()}, float(c[ss].mean())) for g, c in gs)
+            if isinstance(a_, str) and a_ == b_: continue
+            x, y = (lab[q] if isinstance(q, str) else q for q in (a_, b_)); one += x > y; zero += not x > y
+        return round(one / B, 4), round(zero / B, 4)
+    chk((EE["V2"]["доля повторов: сильные выше"], EE["V2"]["не выше"]) == shares2(WE) and all("_повторы" not in EE[k][q] for k, q in
+        (("V1", "v* против cells (8 задач)"), ("V2", "v*, партнёр силён"), ("V2", "v*, партнёр слаб"))) and "_повторы" not in xb,
+        f"мир E: доли V2 по парным повторам — вторым способом {shares2(WE)}; повторы бутстрепа в вывод не попадают")
+    # мир F (парность повторов V2): шум cells на сильных задачах — от сида 0, на слабых — от сида 1 (почти независимы); рост без шума.
+    # Сильные: cells 0,976 + сдвиг → v* = 0,95 + сдвиг/0,08; слабые: 0,656 + сдвиг → v* = 0,9 + сдвиг/0,1; сдвиг 0,04·(k − 1)/11 при k копиях
+    # своего сида: сильные 0,9045 / 0,95 / 0,9955 / «выше 1» (k₀ = 0, 1, 2, ≥ 3), слабые 0,8636 / 0,9 / 0,9364 / 0,9727 / «выше 1» (k₁ = 0…3, ≥ 4).
+    # По парам «не выше» ≈ 0,35·0,26 + 0,38·0,07 ≈ 0,12 → V2 None; при сравнении по рангам (не по парам) «выше» 0,987 → было бы 1.
+    fF, eF = arms(.62, G(.72), .12, .25); fF["cells"] = [.976] * 4 + [.91, .976, .656, .656]
+    WF = world(fF, eF, old_end={"cells": .75, "grow100": .69, "grow50": .79}, eps=False)
+    for s in range(12):
+        c = WF["cells"][s]["curve"][-1]["new_in"]
+        for j in (0, 1, 2, 3, 5): c[j] += .04 if s == 0 else -.04 / 11
+        for j in (6, 7): c[j] += .04 if s == 1 else -.04 / 11
+    EF = expectations(WF); sF = shares2(WF)
+    chk(EF["V2"]["исход"] is None and (EF["V2"]["доля повторов: сильные выше"], EF["V2"]["не выше"]) == sF and .8 < sF[0] < .95,
+        f"мир F: v* сильных и слабых от разных сидов — V2 None, доли по парам вторым способом {sF} (по рангам было бы 0,987 — 1)")
     ED = expectations(world(*arms(.62, G(.72), .12, .25), cut_last=[("talk", 4)]))
     chk(all(v["исход"] is None for v in ED.values() if "исход" in v) and "шаги" in ED, "у одной ветви одного сида нет последней точки — все исходы None")
     runs["talk"][4]["child_sha"] = "y"; E2 = expectations(runs, ceil)
@@ -534,11 +577,41 @@ def selftest():
         and cr["одно детство у разных сидов"] == [[6, 7]] and not cr["детство расходится (ветвь, сид)"] and "замок" in expectations(rr, ceil),
         "цепочка: маски, v, длина детства, порядок задач — замок; одно детство у сидов 6 и 7 (внутри сида всё сходится) — замок")
     def calib_with(arm, s, **kw):
-        rr = {a: dict(r_) for a, r_ in R0.items()}; rr[arm][s] = {**R0[arm][s], **kw}; return calib_ok(rr)
+        rr = {a: dict(r_) for a, r_ in R0.items()}; rr[arm][s] = {**R0[arm][s], **kw}; return calib_ok(rr, ceil)
     rr5 = {a: dict(r_) for a, r_ in R0.items()}; del rr5["scratch"][5]
-    chk(calib_ok(R0) and not calib_with("talk", 4, child_sha="y") and not calib_with("grow75", 2, reps=1) and not calib_ok(rr5)
+    chk(calib_ok(R0, ceil) and not calib_with("talk", 4, child_sha="y") and not calib_with("grow75", 2, reps=1) and not calib_ok(rr5, ceil)
         and not calib_with("cells", 2, curve=R0["cells"][2]["curve"][:-1]),
         "calib_ok: без замков, с последней точкой 300 000 и всеми сидами у 14 ветвей — да; детство, цепочка, нет сида у scratch, нет последней точки — нет")
+    SEEDS = [0, 1, 2]; dry = calib_ok(R0, ceil); SEEDS = list(range(12))
+    chk(not dry and not calib_ok(R0) and calib_ok(R0, ceil), "calib_ok: сухой прогон (сиды не 0–11) и сводка без потолка — нет")
+    # посылки ожиданий (находка 3 второго раунда; проверки и мутанты к ним — мои): S2 у одной ветви одного сида — нет; детство (старые 1–7 в конце,
+    # по сидам): все 0,79 — нет, все 0,81 — да; сид 0 — 0,9, прочие 0,79 — среднее 0,7992 — нет; сид 0 — 0,1, прочие 0,9 — 0,8333 — да (среднее, а не сид 0)
+    def calib_child(qs):
+        rr = {a: dict(r_) for a, r_ in R0.items()}
+        for s, q in enumerate(qs): rr["grow100"][s] = {**R0["grow100"][s], "child": R0["grow100"][s]["child"][:-1] + [{**R0["grow100"][s]["child"][-1], "old_in": [q] * 8}]}
+        return calib_ok(rr, ceil)
+    chk(not calib_with("cells", 3, preserve={"maxdp": .01, "flips": 1}) and not calib_with("grow0", 7, preserve=None) and calib_with("growr100", 3, preserve={"maxdp": .5, "flips": 9})
+        and not calib_child([.79] * 12) and calib_child([.81] * 12) and not calib_child([.9] + [.79] * 11) and calib_child([.1] + [.9] * 11),
+        "calib_ok: сборка не сохранила функцию (cells, сид 3; нет записи у grow0) — нет, у growr100 не проверяется; детство по среднему сидов: 0,79 — нет, 0,81 — да")
+    # main на заглушке: строка «в калибровку» и calib_ok в json (угадывание — заглушка: guess_in читает kid/social.py, которого нет в папке мутантов)
+    import io, contextlib
+    cf, jf = os.path.join(tmp2, "ceil.json"), os.path.join(tmp2, "sum.json"); json.dump(ceil, open(cf, "w")); g0 = globals()["guess_in"]; buf = io.StringIO()
+    globals()["guess_in"] = lambda: [.1] * 8
+    try:
+        with contextlib.redirect_stdout(buf): main([tmp, "--ceiling", cf, "--json", jf])
+    finally: globals()["guess_in"] = g0
+    out = buf.getvalue(); js = json.load(open(jf))
+    chk("в калибровку: да" in out and js["calib_ok"] is True and {k: v.get("исход", k) for k, v in js["expectations"].items()} == want and SEEDS == list(range(12)),
+        "main на заглушке с потолком: «в калибровку: да», calib_ok в json, исходы — как у expectations")
+    tmp3 = tempfile.mkdtemp(); jf3 = os.path.join(tmp3, "sum.json"); buf = io.StringIO()  # только grow100 и cells: бутстрепа нет, быстро
+    for a in ("grow100", "cells"):
+        for s in range(12): shutil.copy(os.path.join(tmp, f"{a}_s{s}.json"), tmp3)
+    globals()["guess_in"] = lambda: [.1] * 8
+    try:
+        with contextlib.redirect_stdout(buf): main([tmp3, "--ceiling", cf, "--json", jf3])
+    finally: globals()["guess_in"] = g0
+    chk("в калибровку: НЕТ" in buf.getvalue() and json.load(open(jf3))["calib_ok"] is False, "main на неполных ветвях: «в калибровку: НЕТ», calib_ok false в json")
+    shutil.rmtree(tmp, ignore_errors=True); shutil.rmtree(tmp2, ignore_errors=True); shutil.rmtree(tmp3, ignore_errors=True)  # заглушки ~10 МБ на запуск — не оставлять во временной папке
     print("ИТОГ:", "самопроверка прошла" if good else "ЕСТЬ ПРОВАЛЫ"); return good
 
 
