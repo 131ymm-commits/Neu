@@ -1,19 +1,24 @@
 #!/bin/bash
 # FMM-01, пилот (15.12.2026; слова автора: «хм умножение больших матриц. давай пробовать»): задание fmm_p3a — П3а: плюс-переходы Arai на 4×4×4, L = 5·10³ и L = 0, сиды 3001–3010.
 # План, критерии, сиды и время — experiments/2026-12-15_FMM-01/README.md, §5. Пилот — не тест: его сиды в попытку не входят.
-# Замок: файлы fmm/ сверяются с коммитом кода f21b237f236d295cc6321b27efb7b27b31a38e2d; код KM — клон github.com/jakobmoosbauer/flips на коммите
+# Замок: файлы fmm/ сверяются с коммитом кода f5a74aa86ad3c503def4f1335c84329efb2a5768; код KM — клон github.com/jakobmoosbauer/flips на коммите
 # e31a0a0f0d2577cee5da047ca7dcae0c61992e40, sha256 семи файлов updated_code сверены с прочитанными автором кода; до счёта —
-# самопроверки fmm/test_fmm.py (со всеми схемами KM) и fmm/test_fmm_c.py --b. Ключ API заданию не нужен и снимается.
+# самопроверки fmm/test_fmm.py (со всеми схемами KM), fmm/test_fmm_c.py --b и fmm/test_fmm_r2.py (самопроверка проверяющего, р2).
+# Ключ API заданию не нужен и снимается.
 set -euo pipefail
 unset ANTHROPIC_API_KEY
-OUT="$(realpath "$1")"; CODE=f21b237f236d295cc6321b27efb7b27b31a38e2d; KMC=e31a0a0f0d2577cee5da047ca7dcae0c61992e40
+OUT="$(realpath "$1")"; CODE=f5a74aa86ad3c503def4f1335c84329efb2a5768; KMC=e31a0a0f0d2577cee5da047ca7dcae0c61992e40
 pip install -q numpy==2.5.3
-{ echo "numpy $(python3 -c 'import numpy; print(numpy.__version__)')"; echo "gcc $(gcc -dumpfullversion)"; echo "c++ $( (clang++ --version || g++ --version) 2>/dev/null | head -1)"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; } | tee "$OUT/revision.txt"
+{ echo "numpy $(python3 -c 'import numpy; print(numpy.__version__)')"; echo "gcc $(gcc -dumpfullversion)"; echo "c++ $( (clang++ --version || g++ --version) 2>/dev/null | head -1)"; echo "$(python3 --version)"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; } | tee "$OUT/revision.txt"
 git cat-file -e "$CODE^{commit}" || { echo "нет коммита кода $CODE — задание остановлено" | tee "$OUT/lock.txt"; exit 1; }
 for f in $(git ls-tree -r --name-only "$CODE" -- fmm/); do
   if git diff --quiet "$CODE" -- "$f"; then echo "$f — как в $CODE" | tee -a "$OUT/lock.txt"; else echo "$f ИЗМЕНЁН после $CODE — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
 done
 if [ -n "$(git diff --name-only "$CODE" -- fmm/)" ]; then echo "в fmm/ есть файлы, которых нет в $CODE — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
+# правка р2 проверяющего (находка 4): само задание — то, что записано в папке опыта; его хеш и коммит — в lock.txt
+J="experiments/2026-12-15_FMM-01/jobs/$(basename "$0")"
+cmp -s "$0" "$J" && git diff --quiet HEAD -- "$J" || { echo "задание $0 отличается от $J — остановлено" | tee -a "$OUT/lock.txt"; exit 1; }
+echo "задание: $(sha256sum "$0" | cut -c1-64), последний коммит $J: $(git log -1 --format=%H -- "$J")" | tee -a "$OUT/lock.txt"
 KM="$(mktemp -d)/flips"
 git clone -q --no-checkout https://github.com/jakobmoosbauer/flips.git "$KM"
 git -C "$KM" -c advice.detachedHead=false checkout -q "$KMC"
@@ -30,4 +35,5 @@ SHA
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 FMM_KM_DIR="$KM/solutions" python3 fmm/test_fmm.py > "$OUT/test_fmm.txt" 2>&1
 python3 fmm/test_fmm_c.py --b > "$OUT/test_fmm_c.txt" 2>&1
+python3 fmm/test_fmm_r2.py > "$OUT/test_fmm_r2.txt" 2>&1
 python3 fmm/pilot.py p3a "$OUT" --workers 4
