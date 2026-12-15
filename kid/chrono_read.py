@@ -16,7 +16,8 @@ python3 kid/chrono_read.py --selftest
 Ch0 (с --pilot): перезапуск базы против пилота MATMUL-2 по r4 — 1, если интервал накрывает 0 (повтор по существу), иначе 0; рядом — число сидов,
 у которых итог совпал бит в бит по полям итога пилота (у нынешнего кода есть ещё mm_struct — замер добавлен после пилота).
 Замок (все исходы Ch1–Ch5 None): не у всех трёх ветвей все сиды 90–99, день не 800, ветвь не та (chrono, chrono_const), малыш не тот
-(cell, H, train_len, order, dreamfresh, нет maxstage_new), ветви сида различаются не только chrono, или один сид в двух файлах.
+(весь cfg ветви без ключей chrono не равен CFG_REG — 17 ключей cfg пилота MATMUL-2; причина называет несовпавшие ключи), или один сид
+в двух файлах. Ch0 — None, если у пилота или базы не все сиды, сид в двух файлах, день не 800 или cfg не равен CFG_REG.
 Решение — по интервалу, округлённому tstat до 4 знаков: при верхнем крае в (0; 5·10⁻⁵) выходит 0, а не None (находка 18; записано в плане)."""
 import contextlib, glob, io, json, os, sys
 import numpy as np
@@ -25,8 +26,11 @@ from tstat import paired_t
 
 ARMS = {"base": "g7_msb_df", "chrono": "g7_msb_df_chrono", "chronoc": "g7_msb_df_chronoc"}
 SEEDS = list(range(90, 100)); DAYS = 800; LENS = (4, 5, 6, 7); SOLVED = .9
-HUMP = .8  # середина пустого зазора между горбами [1][1] в пилоте и ms60 (0,69; 0,899) — находка 8 проверяющего
+HUMP = .8  # круглое число в пустом зазоре между горбами [1][1] в пилоте и ms60 (0,69; 0,899; середина — 0,7945) — находки 8 и B2-3
 KID = {"cell": "gru", "H": 90, "train_len": 7, "order": "msb", "dreamfresh": 1}  # малыш всех трёх ветвей (g7_msb_df) — находка 9
+CFG_REG = {"curio": 1, "pain": 1, "mood": 1, "decay": 1, "sleep": 1, "dream": "good", "ewc": 20.0, "lr": 0.001, "noise": 0.0, "wd": 0.0,
+           "focal": 0.0, "curio_mode": "ign", **KID}  # весь cfg базы (17 ключей) = {**FULL, **CFG["g7_msb_df"]} kid/lab.py = cfg пилота MATMUL-2 — находка B2-1
+CHRONO = ("chrono", "chrono_const")
 NEW = {"dot": "24", "c00": "25", "c01": "26", "c10": "27", "c11": "28"}
 R4 = ("dot", "c00", "c01", "c10")
 KEYS = list(NEW) + ["r4", "new", "old10", "ign", "self", "r4_10", "r4_13"]
@@ -71,13 +75,15 @@ def locks(R):
                               or bool(R[a][s]["cfg"].get("chrono_const")) != (a == "chronoc")):
                 why.append(f"{a}, сид {s}: день {R[a][s]['days']} или ветвь не та ({R[a][s]['cfg'].get('chrono')}, {R[a][s]['cfg'].get('chrono_const')})")
         for s in SEEDS:
-            if s in R[a] and (any(R[a][s]["cfg"].get(k) != v for k, v in KID.items()) or "maxstage_new" in R[a][s]["cfg"]):
-                why.append(f"{a}, сид {s}: малыш не тот ({ {k: R[a][s]['cfg'].get(k) for k in KID} })")
-    strip = lambda cf: {k: v for k, v in cf.items() if k not in ("chrono", "chrono_const")}
-    for s in SEEDS:
-        if all(s in R[a] for a in ARMS) and not strip(R["base"][s]["cfg"]) == strip(R["chrono"][s]["cfg"]) == strip(R["chronoc"][s]["cfg"]):
-            why.append(f"сид {s}: ветви различаются не только chrono")
+            if s in R[a] and cfg_off(R[a][s]["cfg"]):
+                why.append(f"{a}, сид {s}: малыш не тот — cfg не как в регистрации по ключам {cfg_off(R[a][s]['cfg'])}")
     return why
+
+
+def cfg_off(cf):
+    """Ключи cfg без ключей chrono, где он расходится с CFG_REG: другое значение, лишний или пропавший ключ (находки B2-1 и B2-2;
+    заменяет прежние замок по KID, maxstage_new и сверку ветвей сида между собой)."""
+    return sorted(k for k in set(cf) | set(CFG_REG) if k not in CHRONO and (k not in cf or k not in CFG_REG or cf[k] != CFG_REG[k]))
 
 
 def diffs(R, x, y, key):
@@ -102,6 +108,8 @@ def vs_pilot(R, P):
     """Ch0: база этой волны против пилота MATMUL-2 (тот же код ветви; машины могут быть разными — ERRORS № 406)."""
     if R["base"].get("_dup"): return {"Ch0": None, "почему": "сид базы в двух файлах"}
     if not all(s in P for s in SEEDS) or not all(s in R["base"] for s in SEEDS) or P.get("_dup"): return {"Ch0": None, "почему": "не все сиды"}
+    off = [(w, s) for s in SEEDS for w, x in (("пилот", P[s]), ("база", R["base"][s])) if x["days"] != DAYS or x["cfg"] != CFG_REG]
+    if off: return {"Ch0": None, "почему": f"день или cfg не как в регистрации: {off}"}
     same = sum(all(R["base"][s]["final"].get(k) == v for k, v in P[s]["final"].items()) for s in SEEDS)
     ci = paired_t([meas(R["base"][s])["r4"] - meas(P[s])["r4"] for s in SEEDS])
     return {"сидов бит в бит (поля итога пилота)": int(same), "r4: база − пилот": ci, "Ch0": 1 if ci[1] <= 0 <= ci[2] else 0}
@@ -135,7 +143,8 @@ def selftest():
         не входят). Прежние 24 на 10 цифрах — old ± 0,01 по кругу (среднее — old), новые 5 — 0,1."""
         mm = {t: {str(L): v[k] - (.1 if L == 10 else .2 if L == 13 else 0.) for L in (1, 2, 3, 4, 5, 6, 7, 10, 13)} for k, t in NEW.items()}
         mm[NEW["c11"]]["4"] = v["c11"] + l4; mm[NEW["c11"]]["3"] = .99
-        cfg = {"curio": 1, "ewc": 20.0, "H": 90, "lr": 0.001, "cell": "gru", "train_len": 7, "order": "msb", "dreamfresh": 1,
+        cfg = {"curio": 1, "pain": 1, "mood": 1, "decay": 1, "sleep": 1, "dream": "good", "ewc": 20.0, "H": 90, "lr": 0.001, "cell": "gru",
+               "noise": 0.0, "wd": 0.0, "focal": 0.0, "curio_mode": "ign", "train_len": 7, "order": "msb", "dreamfresh": 1,
                **({} if a == "base" else {"chrono": 10}), **({"chrono_const": 1} if a == "chronoc" else {})}  # как cfg в summary lab.py
         return {"cfg": cfg, "seed": s, "days": 800, "final": {"mm_len": mm, "ood10_per": [old + .01 * (i % 3 - 1) for i in range(24)] + [.1] * 5,
                                                                "ign": .05, "self": .01, "mm_struct": {"z": .5}}}
@@ -264,6 +273,68 @@ def selftest():
     lines = buf3.getvalue().splitlines()
     chk(A5["исходы"] == js["исходы"] and A5["замок"] == [] and json.load(open(out3))["база против пилота MATMUL-2"] == js["база против пилота MATMUL-2"]
         and all(any(l.startswith(k + " ") for l in lines) for k in A5), "main: три папки заданий и три папки пилота — как одна; печатается каждый раздел")
+    # --- проверки проверяющего (набор B2, 15.12): r4 на 10 и 13 цифрах при неравных задачах и в сравнениях; замок малыша по каждому ключу KID
+    # у всех трёх ветвей разом (сиды 90 и 99; ключа нет — тоже «не тот»), с именем каждой ветви в причине; сверка ветвей по каждому прочему ключу cfg
+    so2 = json.loads(json.dumps(R["base"][90]))
+    for k, t in NEW.items():
+        so2["final"]["mm_len"][t]["10"] = {"dot": .11, "c00": .23, "c01": .37, "c10": .41, "c11": .97}[k]
+        so2["final"]["mm_len"][t]["13"] = {"dot": .05, "c00": .13, "c01": .29, "c10": .31, "c11": .83}[k]
+    m2 = meas(so2)
+    chk(abs(m2["r4_10"] - .28) < 1e-12 and abs(m2["r4_13"] - .195) < 1e-12 and m2["r4"] == m["r4"],
+        f"meas: r4 на 10 и 13 цифрах — среднее задач 24–27 своей длины при неравных задачах ({m2['r4_10']:.4f} и {m2['r4_13']:.4f}; ждём 0,28 и 0,195)")
+    chk(all(k in c["chrono − base"] and abs(c["chrono − base"][k][0] - .1125) < 1e-9 for k in ("r4_10", "r4_13"))
+        and all(k in A["средние"][a] and abs(A["средние"][a][k] - A["средние"][a]["r4"] + d) < 1.5e-4 for a in ARMS for k, d in (("r4_10", .1), ("r4_13", .2))),
+        "мир 1: r4 на 10 и 13 цифрах — в средних (r4 − 0,1 и r4 − 0,2) и в сравнениях (chrono − base 0,1125)")
+    def lockx(s, arms, fn):
+        Rx = load([w1])
+        for ax in arms: fn(Rx[ax][s]["cfg"])
+        return analyse(Rx)
+    NONE = {k: None for k in ("Ch1", "Ch2", "Ch3", "Ch4", "Ch5")}
+    ALT = {"cell": "rnn", "H": 180, "train_len": 3, "order": "lsb", "dreamfresh": 0}  # значения соседних ветвей и FULL lab.py
+    kid = {f"все ветви {k} {v}, сид 90": (90, lockx(90, ARMS, lambda cf, k=k, v=v: cf.update({k: v}))) for k, v in ALT.items()}
+    kid.update({f"все ветви без ключа {k}, сид 99": (99, lockx(99, ARMS, lambda cf, k=k: cf.pop(k))) for k in KID})
+    kid["все ветви ms60, сид 99"] = (99, lockx(99, ARMS, lambda cf: cf.update(maxstage_new=60)))
+    chk(set(ALT) == set(KID) and all(x["исходы"] == NONE and all(any(w.startswith(f"{a}, сид {s}: малыш не тот") for w in x["замок"]) for a in ARMS)
+                                     for s, x in kid.values()), f"замок малыша по каждому ключу у всех ветвей разом, причина названа у каждой ветви ({', '.join(kid)})")
+    other = [k for k in summ("base", 90, B1, .8, 0.)["cfg"] if k not in KID]
+    one = {}
+    for i, k in enumerate(other):
+        s, a = (90, 99)[i % 2], list(ARMS)[i % 3]
+        one[f"{a}: {k} другой, сид {s}"] = (s, a, k, lockx(s, [a], lambda cf, k=k: cf.update({k: cf[k] + 1 if isinstance(cf[k], (int, float)) else cf[k] + "_x"})))
+    one["chronoc: лишний ключ ema, сид 99"] = (99, "chronoc", "ema", lockx(99, ["chronoc"], lambda cf: cf.update(ema=1)))
+    one["chrono: нет ключа wd, сид 90"] = (90, "chrono", "wd", lockx(90, ["chrono"], lambda cf: cf.pop("wd")))
+    # сверка ветвей между собой заменена полной сверкой cfg с CFG_REG (находка B2-1): ждём причину «<ветвь>, сид <s>: малыш не тот» с именем ключа
+    chk(len(other) == 12 and all(x["исходы"] == NONE and any(w.startswith(f"{a}, сид {s}: малыш не тот") and repr(k) in w for w in x["замок"])
+                                 for s, a, k, x in one.values()),
+        f"сверка ветвей сида по каждому прочему ключу cfg lab.py ({len(other)}), лишнему и пропавшему ключу; сиды 90 и 99")
+    # --- полная сверка cfg с CFG_REG (находки B2-1, B2-2; мои проверки, 15.12): общая правка каждого прочего ключа у всех трёх ветвей разом,
+    # лишний и пропавший ключ у всех ветвей, ms60 у всех; у каждой ветви — ровно одна причина «малыш не тот» с именем ровно этого ключа
+    chk(CFG_REG == {"curio": 1, "pain": 1, "mood": 1, "decay": 1, "sleep": 1, "dream": "good", "ewc": 20.0, "H": 90, "lr": 0.001, "cell": "gru",
+                    "noise": 0.0, "wd": 0.0, "focal": 0.0, "curio_mode": "ign", "train_len": 7, "order": "msb", "dreamfresh": 1} and CHRONO == ("chrono", "chrono_const"),
+        "CFG_REG — 17 ключей cfg пилота MATMUL-2 (= {**FULL, **CFG['g7_msb_df']} kid/lab.py; сверка с lab.py — в задании проверки)")
+    allk = {}
+    for i, k in enumerate(other):
+        s = (99, 90)[i % 2]
+        allk[f"все ветви: {k} другой, сид {s}"] = (s, k, lockx(s, ARMS, lambda cf, k=k: cf.update({k: cf[k] + 1 if isinstance(cf[k], (int, float)) else cf[k] + "_x"})))
+    allk["все ветви: лишний ключ ema, сид 90"] = (90, "ema", lockx(90, ARMS, lambda cf: cf.update(ema=1)))
+    allk["все ветви: нет ключа wd, сид 99"] = (99, "wd", lockx(99, ARMS, lambda cf: cf.pop("wd")))
+    allk["все ветви ms60, сид 99"] = (99, "maxstage_new", kid["все ветви ms60, сид 99"][1])
+    chk(len(allk) == 15 and all(x["исходы"] == NONE and sorted(x["замок"]) == sorted(f"{a}, сид {s}: малыш не тот — cfg не как в регистрации по ключам {[k]}" for a in ARMS)
+                                for s, k, x in allk.values()),
+        f"полная сверка cfg: общая правка у всех ветвей по каждому прочему ключу ({len(other)}), лишний и пропавший ключ, ms60 — у каждой ветви ровно одна причина с этим ключом")
+    Rf = load([w1]); Pf = load([pil], sub=False)["pilot"]
+    def pil_x(fn):
+        Px = {s: json.loads(json.dumps(Pf[s])) for s in S10}; fn(Px); return vs_pilot(Rf, Px)
+    def base_x(fn):
+        Rx = load([w1]); fn(Rx["base"]); return vs_pilot(Rx, Pf)
+    v0 = {"пилот ms60, сид 97": (pil_x(lambda Px: Px[97]["cfg"].update(maxstage_new=60)), [("пилот", 97)]),
+          "пилот день 700, сид 90": (pil_x(lambda Px: Px[90].update(days=700)), [("пилот", 90)]),
+          "весь пилот с lr 0,002": (pil_x(lambda Px: [Px[s]["cfg"].update(lr=.002) for s in S10]), [("пилот", s) for s in S10]),
+          "пилот с chrono, сид 99": (pil_x(lambda Px: Px[99]["cfg"].update(chrono=10)), [("пилот", 99)]),
+          "база без ewc, сид 99": (base_x(lambda B: B[99]["cfg"].pop("ewc")), [("база", 99)]),
+          "база день 799, сид 93": (base_x(lambda B: B[93].update(days=799)), [("база", 93)])}
+    chk(all(v["Ch0"] is None and v["почему"] == f"день или cfg не как в регистрации: {who}" for v, who in v0.values()) and vs_pilot(Rf, Pf)["Ch0"] == 1,
+        f"Ch0: пилот или база не как в регистрации (день, cfg, ключ chrono) — None с перечнем ({', '.join(v0)}); верный пилот — 1")
     shutil.rmtree(tmp)
     print("ИТОГ:", "самопроверка прошла" if good else "ЕСТЬ ПРОВАЛЫ"); return good
 
