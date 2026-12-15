@@ -1,0 +1,15 @@
+== Проверки цепочки
+сид 12: отпечатков детства 2 — ДЕТСТВО РАСХОДИТСЯ между заданиями
+  8088bfd8b062: grow100 (kpartp_1; AMD EPYC 7763 64-Core Processor), grow75 (kpartp_1; AMD EPYC 7763 64-Core Processor), grow90 (kpartp_1; AMD EPYC 7763 64-Core Processor), grow95 (kpartp_1; AMD EPYC 7763 64-Core Processor)
+    точка 0, новые 1–7 у grow100, grow75, grow90, grow95: одинаковы (0.0830…0.0830)
+    точка 0, старые 1–7 против конца детства: совпадают
+  dd220f638f0e: grow0 (kpartp_2; Intel(R) Xeon(R) 6975P-C), grow50 (kpartp_2; Intel(R) Xeon(R) 6975P-C), growr100 (kpartp_2; Intel(R) Xeon(R) 6975P-C), see100 (kpartp_2; Intel(R) Xeon(R) 6975P-C), cells (kpartp_3; INTEL(R) XEON(R) PLATINUM 8573C), cellscut (kpartp_3; INTEL(R) XEON(R) PLATINUM 8573C), cut (kpartp_3; INTEL(R) XEON(R) PLATINUM 8573C), talk (kpartp_3; INTEL(R) XEON(R) PLATINUM 8573C)
+    точка 0, новые 1–7 у grow0, grow50, see100: одинаковы (0.0906…0.0906)
+    точка 0, старые 1–7 против конца детства: совпадают
+  время, мин: grow100 20.8, grow75 20.8, grow90 20.6, grow95 20.7, grow0 10.1, grow50 10.1, growr100 9.6, see100 8.3, cells 22.4, cellscut 22.5, cut 28.2, talk 28.1, scratch 8.7, scratchcells 15.6
+  архив: cells 0.9183 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — в размахе
+  архив: cellscut 0.4839 против cellscut_M (сидов 12: 0.4754…0.4964, среднее 0.4832) — в размахе
+  архив: cut 0.3902 против cut_M (сидов 12: 0.3761…0.3967, среднее 0.3891) — в размахе
+  архив: talk 0.6665 против talk_M (сидов 12: 0.6502…0.7246, среднее 0.6794) — в размахе
+  архив: scratch 0.9621 против solo_M (сидов 12: 0.9585…0.9786, среднее 0.9656) — в размахе
+  архив: scratchcells 0.8746 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — в размахе
