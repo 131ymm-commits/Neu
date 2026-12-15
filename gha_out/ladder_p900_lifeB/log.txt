@@ -1,0 +1,16 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+numpy 2.5.5
+ядер 4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+32e3d7184015a743a460e795f95c35cfb5f7acad
+kid/ladder.py — как в 1c7e97b0b395dbfbf1b6be3e0f6f4c9fba282d12
+kid/kid2.py — как в 1c7e97b0b395dbfbf1b6be3e0f6f4c9fba282d12
+kid/gru.py — как в 1c7e97b0b395dbfbf1b6be3e0f6f4c9fba282d12
+kid/tstat.py — как в 1c7e97b0b395dbfbf1b6be3e0f6f4c9fba282d12
+kid/ladder_read.py — как в 1c7e97b0b395dbfbf1b6be3e0f6f4c9fba282d12
+kid/test_ladder.py — как в 1c7e97b0b395dbfbf1b6be3e0f6f4c9fba282d12
+kid/test_ladder_wiring.py — как в 1c7e97b0b395dbfbf1b6be3e0f6f4c9fba282d12
+kid/test_ladder_read.py — как в 1c7e97b0b395dbfbf1b6be3e0f6f4c9fba282d12
+lifeB сид 900 масштаб 1: 4081 с
