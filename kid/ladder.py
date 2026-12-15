@@ -2,7 +2,7 @@
 Машинерия — как в лаборатории (kid/lab.py, ветвь g7_msb_df без эмоций): GRU с формулами kid/gru.py и kid2.RNN.step/consolidate,
 чтение от старшей цифры, длины 1–7, день и ночь (сон «новые числа», приоритет «good»), EWC λ 20, спад шага. Своя копия сети —
 без глобальных kid2.H/kid2.IN (ветви разного размера идут в одном процессе); совпадение формул проверяет kid/test_ladder.py.
-python3 kid/ladder.py <life|cause> <сид> <out.json> [масштаб=1] [процессов=4]
+python3 kid/ladder.py <life|lifeA|lifeB|cause> <сид> <out.json> [масштаб=1] [процессов=4]   (lifeA + lifeB = life; деление — ради запаса по времени)
 Масштаб 10 — сухой прогон: детство и бюджет области ÷10 (сутки, замеры и формулы те же)."""
 import hashlib, json, os, sys, time
 import numpy as np
@@ -76,10 +76,12 @@ class Net:
     K = ("Wz", "Uz", "bz", "Wr", "Ur", "br", "Wn", "Un", "bn", "Wo", "bo")
     def __init__(s, rng=None, H=90, p=None):
         s.p = p if p is not None else init_p(rng, H)
-        s.reset_adam(); s.fisher = s.anchor = None; s.mask = s.frozen = None
+        s.reset_adam(); s.fisher = s.anchor = None; s.mask = s.frozen = None; s.te = None
     @property
     def H(s): return s.p["Wo"].shape[0]
-    def reset_adam(s): s.m = {k: np.zeros_like(v) for k, v in s.p.items()}; s.v = {k: np.zeros_like(v) for k, v in s.p.items()}; s.t = 0
+    def reset_adam(s): s.m = {k: np.zeros_like(v) for k, v in s.p.items()}; s.v = {k: np.zeros_like(v) for k, v in s.p.items()}; s.t = 0; s.te = None
+    # te — свой счётчик шагов Adam у записей (только после reinit_units, L_int4/L_int4_rand): сброшенная запись получает поправку
+    # на смещение как у свежей сети; у остальных te = t, и их шаг тот же, что по общему счётчику (проверяющий, р2 № 10)
     def fwd(s, X):
         X = np.ascontiguousarray(X[::-1])  # чтение от старшей цифры (как order="msb" лаборатории)
         p = s.p; h = np.zeros((X.shape[1], s.H), np.float32); cache = []
@@ -110,7 +112,12 @@ class Net:
             if ewc and s.fisher is not None: g[k] = g[k] + ewc * s.fisher[k] * (s.p[k] - s.anchor[k])
             if s.mask is not None: g[k] = g[k] * s.mask[k]
             s.m[k] = .9 * s.m[k] + .1 * g[k]; s.v[k] = .999 * s.v[k] + .001 * g[k] ** 2
-            s.p[k] -= lr * (s.m[k] / (1 - .9 ** s.t)) / (np.sqrt(s.v[k] / (1 - .999 ** s.t)) + 1e-8)
+            if s.te is None: s.p[k] -= lr * (s.m[k] / (1 - .9 ** s.t)) / (np.sqrt(s.v[k] / (1 - .999 ** s.t)) + 1e-8)
+            else:
+                s.te[k] += 1  # float32, как у скаляра общего счётчика: у записей с te = t шаг бит в бит тот же
+                c1 = np.where(s.te[k] == s.t, 1 - .9 ** s.t, 1 - .9 ** s.te[k]).astype(np.float32)
+                c2 = np.where(s.te[k] == s.t, 1 - .999 ** s.t, 1 - .999 ** s.te[k]).astype(np.float32)
+                s.p[k] -= lr * (s.m[k] / c1) / (np.sqrt(s.v[k] / c2) + 1e-8)
             if s.mask is not None: s.p[k] = np.where(s.mask[k] > 0, s.p[k], s.frozen[k])  # страховка: замороженные возвращаются
         return P
     def consolidate(s, mem, r, make=None):
@@ -127,6 +134,7 @@ class Net:
 
 def copy_net(n):
     q = Net(p={k: v.copy() for k, v in n.p.items()}); q.m = {k: v.copy() for k, v in n.m.items()}; q.v = {k: v.copy() for k, v in n.v.items()}; q.t = n.t
+    if n.te is not None: q.te = {k: v.copy() for k, v in n.te.items()}
     if n.fisher is not None: q.fisher = {k: v.copy() for k, v in n.fisher.items()}; q.anchor = {k: v.copy() for k, v in n.anchor.items()}
     if n.mask is not None: q.mask = {k: v.copy() for k, v in n.mask.items()}; q.frozen = {k: v.copy() for k, v in n.frozen.items()}
     return q
@@ -273,7 +281,7 @@ def sat_score(net, probe):
 
 def reinit_units(net, rng, idx):
     """Переинициализация нейронов idx: входы заново (N(0, 49^−½), N(0, H^−½)), смещения 0; выходы (строки U и Wo) 0.
-    Моменты Adam и важность EWC этих записей 0; якорь = веса."""
+    Моменты Adam и важность EWC этих записей 0, их счётчик поправки Adam 0 (net.te; р2 № 10); якорь = веса."""
     H = net.H; idx = np.asarray(idx); p = {k: v.copy() for k, v in net.p.items()}; k_ = len(idx)
     for kk in IN_K: p[kk][:, idx] = rng.normal(0, IN_SCALE ** -.5, (IN, k_)).astype(np.float32)
     for kk in U_K: p[kk][:, idx] = rng.normal(0, H ** -.5, (H, k_)).astype(np.float32)
@@ -285,8 +293,9 @@ def reinit_units(net, rng, idx):
     for kk in U_K: touched[kk][idx, :] = True
     for kk in B_K: touched[kk][idx] = True
     touched["Wo"][idx, :] = True
+    net.te = {kk: np.full(net.p[kk].shape, net.t, np.int64) for kk in Net.K}
     for kk in Net.K:
-        net.m[kk][touched[kk]] = 0; net.v[kk][touched[kk]] = 0
+        net.m[kk][touched[kk]] = 0; net.v[kk][touched[kk]] = 0; net.te[kk][touched[kk]] = 0
         if net.fisher is not None: net.fisher[kk][touched[kk]] = 0
     net.p = p
     if net.fisher is not None: net.anchor = {k: v.copy() for k, v in net.p.items()}
@@ -393,7 +402,9 @@ def period(net, st, seed, aid, arm, ndays, new, old, s, brakes=True, slow=1, eve
     """Период уроков; кривая — точность по задачам new в сутки 0 и каждые every суток."""
     curve = [curve_point(net, new)] if new else []
     for d in range(ndays):
-        live_day(net, st, seed, aid, arm, d, new, old, s, brakes, slow)
+        # замедленная ссылка (R90slow2/4) учится целыми сутками — каждые slow-е сутки (день, ночь, консолидация): тогда она —
+        # тот же процесс R90 во времени t/slow (по распределению), и ожидаемый FT из префикса R90 известен (проверяющий, р2)
+        if d % slow == 0: live_day(net, st, seed, aid, arm, d, new, old, s, brakes)
         if new and (d + 1) % every == 0: curve.append(curve_point(net, new))
     return curve
 
@@ -423,7 +434,7 @@ def entry(arm, net, st, seed, area, seen):
     """Вмешательство на входе в область (ветви «жизни»). Возвращает событие для журнала."""
     pr = probe_set(seen); P0 = [net.fwd(X)[1] for X, _ in pr]; ev = {"H0": net.H}
     if arm in ("a_freeze", "a_grow"):
-        grow_fresh(net, np.random.default_rng([seed, 5, ARM[arm], area]), 30, freeze=(arm == "a_freeze"))
+        grow_fresh(net, np.random.default_rng([seed, 5, area]), 30, freeze=(arm == "a_freeze"))  # общий поток (р2 № 15)
     elif arm == "a_dup":
         ev["idx"] = grow_dup(net, np.random.default_rng([seed, 5, ARM[arm], area]), 30).tolist()
     elif arm in ("g_sp", "g_sp_noarea"):
@@ -440,9 +451,11 @@ def entry(arm, net, st, seed, area, seen):
 def run_chain(seed, sc, arm, snap):
     t0 = time.time(); D = days(sc); net, st = copy_net(snap[0]), copy_state(snap[1]); out = []; seen = list(CHILD)
     for area in (1, 2, 3):
+        rp = evaluate(net, REPL[area], "ret") if arm == "base" else None  # новизна замены — до входа, как новизна области (р2 № 13)
         ev = entry(arm, net, st, seed, area, seen)
         r0 = ret(net); cur = period(net, st, seed, area, arm, D["area"], AREAS[area], seen, .5)
         out.append({"area": area, "event": ev, "curve": cur, "ret_start": r0, "ret_end": ret(net), "diag": diag(net, probe_set(seen + AREAS[area])), "fp": fp(net)})
+        if rp is not None: out[-1]["repl_start"] = rp
         seen = seen + AREAS[area]
     return {"arm": arm, "areas": out, "sec": time.time() - t0}
 
@@ -519,17 +532,26 @@ def _job(args):
     return f(*a)
 
 
-def part_life(seed, sc, procs):
+# «Жизнь» целиком (life) или двумя заданиями (lifeA, lifeB): ветви, которые сравниваются парно (способ и его контроль, ветвь и её ссылка),
+# — в одном задании; детство каждое задание считает само, отпечатки — запись, а не остановка (р2 № 16; README, сухой прогон).
+LIFE_PARTS = {"life": (("base", "a_freeze", "a_grow", "a_dup", "g_sp", "g_dmg"), ("g_sp_noarea", "base_noarea"),
+                       ("R90", "R90alt", "Rsize", "R90slow2", "R90slow4"), True),
+              "lifeA": (("a_freeze", "a_grow", "a_dup"), (), ("Rsize",), False),
+              "lifeB": (("base", "g_sp", "g_dmg"), ("g_sp_noarea", "base_noarea"), ("R90", "R90alt", "R90slow2", "R90slow4"), True)}
+
+
+def part_life(seed, sc, procs, part="life"):
     from multiprocessing import Pool
+    arms, noar, kinds, dmg = LIFE_PARTS[part]
     D = days(sc); res = {"refs": [], "chains": [], "noarea": []}
     with Pool(procs) as pool:
         child = pool.apply_async(_job, ((run_child, (seed, sc, True)),))
         refs = [pool.apply_async(_job, ((run_ref, (seed, sc, a, H, kind)),)) for a in (1, 2, 3)
-                for kind, H in (("R90", 90), ("R90alt", 90), ("Rsize", 90 + 30 * a), ("R90slow2", 90), ("R90slow4", 90))]
-        refs.append(pool.apply_async(_job, ((run_ref, (seed, sc, 1, 90, "R90dmg")),)))
+                for kind, H in (("R90", 90), ("R90alt", 90), ("Rsize", 90 + 30 * a), ("R90slow2", 90), ("R90slow4", 90)) if kind in kinds]
+        if dmg: refs.append(pool.apply_async(_job, ((run_ref, (seed, sc, 1, 90, "R90dmg")),)))
         c = child.get(); snap = c["snaps"]["L3"]
-        chains = [pool.apply_async(_job, ((run_chain, (seed, sc, arm, snap)),)) for arm in ("base", "a_freeze", "a_grow", "a_dup", "g_sp", "g_dmg")]
-        noarea = [pool.apply_async(_job, ((run_noarea, (seed, sc, arm, snap)),)) for arm in ("g_sp_noarea", "base_noarea")]
+        chains = [pool.apply_async(_job, ((run_chain, (seed, sc, arm, snap)),)) for arm in arms]
+        noarea = [pool.apply_async(_job, ((run_noarea, (seed, sc, arm, snap)),)) for arm in noar]
         res["refs"] = [r.get() for r in refs]; res["chains"] = [r.get() for r in chains]; res["noarea"] = [r.get() for r in noarea]
     res["child"] = {k: v for k, v in c.items() if k != "snaps"}; res["child"]["fp"] = {L: fp(n) for L, (n, _) in c["snaps"].items()}
     return res
@@ -556,9 +578,11 @@ def part_cause(seed, sc, procs):
 def main():
     part, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]
     sc = int(sys.argv[4]) if len(sys.argv) > 4 else 1; procs = int(sys.argv[5]) if len(sys.argv) > 5 else 4
-    t0 = time.time(); res = (part_life if part == "life" else part_cause)(seed, sc, procs)
-    res.update(part=part, seed=seed, scale=sc, days=days(sc), areas={str(k): v for k, v in AREAS.items()}, child_tasks=CHILD,
-               chance=chance(ALL), names={str(c): TASK_NAMES[c] for c in ALL}, numpy=np.__version__, sec=time.time() - t0)
+    t0 = time.time(); res = part_life(seed, sc, procs, part) if part in LIFE_PARTS else part_cause(seed, sc, procs)
+    cpu = next((ln.split(":", 1)[1].strip() for ln in open("/proc/cpuinfo") if ln.startswith("model name")), "?") if os.path.exists("/proc/cpuinfo") else "?"
+    res.update(part=part, seed=seed, scale=sc, days=days(sc), areas={str(k): v for k, v in AREAS.items()}, child_tasks=CHILD, repl={str(k): v for k, v in REPL.items()},
+               chance=chance(ALL + sum(REPL.values(), [])), names={str(c): TASK_NAMES[c] for c in ALL + sum(REPL.values(), [])}, numpy=np.__version__, cpu=cpu,
+               sec=time.time() - t0)
     json.dump(res, open(out, "w"), ensure_ascii=False)
     print(f"{part} сид {seed} масштаб {sc}: {res['sec']:.0f} с")
 

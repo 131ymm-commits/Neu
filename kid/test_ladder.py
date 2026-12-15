@@ -126,9 +126,13 @@ check("11. переинициализация по правилу", c1 and c2 an
 
 # 12. Повтор бит в бит; 13. замедленная копия делает 1/k шагов; 14. без тормозов важности нет; 15. маска R90dmg держит половину весов
 a, _ = trained(91, days=2); b, _ = trained(91, days=2); check("12. два прогона совпадают бит в бит", L.fp(a) == L.fp(b))
-for k_ in (2, 4):
-    net = L.Net(np.random.default_rng(92), 90); st = L.new_state(); L.live_day(net, st, 92, 1, "R90", 0, L.AREAS[1], L.CHILD, .5, slow=k_)
-    check(f"13. замедленная копия k = {k_}: шагов {net.t} из {2 * (L.DAY // L.B)}", net.t == 2 * (L.DAY // L.B) // k_)
+for k_ in (2, 4):  # замедление — целыми сутками: за 4 суток учатся 4/k, на каждую консолидацию — полные сутки шагов
+    ncons = [0]; _c = L.Net.consolidate
+    def _sc(s_, mem, r_, make=None, _c=_c): ncons[0] += 1; return _c(s_, mem, r_, make)
+    L.Net.consolidate = _sc; net = L.Net(np.random.default_rng(92), 90); st = L.new_state()
+    L.period(net, st, 92, 1, "R90", 4, L.AREAS[1], L.CHILD, .5, slow=k_); L.Net.consolidate = _c
+    check(f"13. замедленная копия k = {k_}: шагов {net.t} = {4 // k_} суток × {2 * (L.DAY // L.B)}, консолидаций {ncons[0]}",
+          net.t == (4 // k_) * 2 * (L.DAY // L.B) and ncons[0] == 4 // k_)
 net = L.Net(np.random.default_rng(93), 90); L.live_day(net, L.new_state(), 93, 11, "LR90nb", 0, L.AREAS[1], [], 1., brakes=False)
 check("14. без тормозов важность EWC не копится", net.fisher is None)
 net = L.Net(np.random.default_rng(94), 90); rm = np.random.default_rng(95); net.mask = {k: (rm.random(v.shape) < .5).astype(np.float32) for k, v in net.p.items()}
@@ -144,6 +148,27 @@ ch = L.chance([1, 19]); check("16б. угадывание: a > b около ½, 
 L.DAY = old_day
 net = L.Net(np.random.default_rng(96), 90); cz = L.probe(net, 96, 400)
 check("17. зонд: точность заучивания растёт", cz[-1] > cz[0] + .1, f"{cz[0]:.3f} → {cz[-1]:.3f}")
+
+# 18. Свой счётчик поправки Adam после reinit_units (р2 № 10): несброшенные записи — тот же шаг бит в бит, что по общему счётчику;
+#     сброшенная запись на первом шаге сдвигается на lr (как у свежей сети), а не на ≈ 3,16·lr
+net, st = trained(98, days=1); L.DAY = old_day; X, Y = L.batch(np.random.default_rng(99), [3] * 40)
+idx = np.array([1, 5]); a_ = L.copy_net(net); L.reinit_units(a_, np.random.default_rng(100), idx)
+b_ = L.copy_net(a_); b_.te = None  # тот же сброс, но поправка по общему счётчику
+pa0 = {k: v.copy() for k, v in a_.p.items()}; a_.step(X, Y, np.ones(40, np.float32), 1e-3); b_.step(X, Y, np.ones(40, np.float32), 1e-3)
+same = all(np.array_equal(a_.p[k][a_.te[k] == a_.t], b_.p[k][a_.te[k] == a_.t]) for k in L.Net.K)
+dW = np.abs(a_.p["Wo"][idx, :] - pa0["Wo"][idx, :]); moved = dW[dW > 0]  # выходы сброшенных: у входов градиента ещё нет (выходы 0)
+check("18. reinit: несброшенные записи — шаг бит в бит как без своего счётчика; сброшенные — первый шаг ≈ lr", same and len(moved) > 0 and np.abs(moved / 1e-3 - 1).max() < .01,
+      f"сдвиг сброшенных / lr: {moved.min() / 1e-3:.3f}–{moved.max() / 1e-3:.3f}; без своего счётчика: {np.abs(b_.p['Wo'][idx, :] - pa0['Wo'][idx, :]).max() / 1e-3:.2f}")
+c_ = L.copy_net(a_); check("18б. copy_net копирует свой счётчик", c_.te is not None and all(np.array_equal(c_.te[k], a_.te[k]) for k in L.Net.K))
+# 19. Один поток роста у a_freeze и a_grow (р2 № 15): новые нейроны одинаковы, разница — только заморозка
+nf, nfs = L.copy_net(net), L.copy_state(st); ng, ngs = L.copy_net(net), L.copy_state(st)
+L.entry("a_freeze", nf, nfs, 7, 1, list(L.CHILD)); L.entry("a_grow", ng, ngs, 7, 1, list(L.CHILD))
+check("19. a_freeze и a_grow получают одних и тех же новых нейронов", all(np.array_equal(nf.p[k], ng.p[k]) for k in L.Net.K) and nf.mask is not None and ng.mask is None)
+# 20. lifeA + lifeB = life: те же ветви, ссылки и ветви без области, без повторов
+A, B, F = L.LIFE_PARTS["lifeA"], L.LIFE_PARTS["lifeB"], L.LIFE_PARTS["life"]
+check("20. деление «жизни»: lifeA ∪ lifeB = life, пересечений нет; R90dmg — в lifeB",
+      sorted(A[0] + B[0]) == sorted(F[0]) and not set(A[0]) & set(B[0]) and sorted(A[1] + B[1]) == sorted(F[1]) and sorted(A[2] + B[2]) == sorted(F[2])
+      and not set(A[2]) & set(B[2]) and B[3] and not A[3] and B[0][0] == "base")
 
 # время шага (для оценки задания; не проверка)
 net = L.Net(np.random.default_rng(97), 90); st = L.new_state(); t0 = time.time(); L.live_day(net, st, 97, 1, "R90", 0, L.AREAS[1], L.CHILD, .5)
