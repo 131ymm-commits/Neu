@@ -8,6 +8,8 @@
 Строки (только дописываются):
   op=round   — пишет проверяющий: находки с его уверенностью p (что находка верна); этап опыта `stage`;
                на регистрации — число его предсказаний `predictions`, сами они — в <dir>/predictions.json;
+               `after_pilot` — предсказания написаны после пилота (сравнивать с моими строками «(после пилота)», KID-ARCH р1, № 18);
+               раунды до правила (коммит 8b9007f9) поля `stage` не имеют, и замок их не проверяет;
   op=verdict — пишет автор кода после проверки находки: верно | частично | неверно | не проверено;
   op=outcome — пишет автор кода после итогов: исход предсказания проверяющего (1 — критерий выполнен, 0 — нет);
   op=history — раунды до 15.12.2026, собранные из отчётов; уверенности p там нет, вердикт — как записан в отчёте.
@@ -19,10 +21,13 @@
   python3 tools/reviewer_track.py --brief             одна строка (хук начала сессии)
   python3 tools/reviewer_track.py --open              находки без вердикта
   python3 tools/reviewer_track.py --stage ОПЫТ ЭТАП   замок этапа: закрыт (код 0) или нет (код 1) и чего не хватает
+  --accept-unchecked                                  к --stage: закрыть этап и при вердиктах «не проверено» (они печатаются)
   python3 tools/reviewer_track.py --json F            сводка в json (числа отчёта — из json)
-  --track F                                           другой файл списка (для проверки на заглушках)"""
+  --track F                                           другой файл списка (для проверки на заглушках)
+Самопроверка — tools/test_reviewer_track.py; замок «регистрация» вызывает и крюк .githooks/pre-commit при добавлении PREREG."""
 import json
 import os
+import subprocess
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -90,6 +95,31 @@ def read_predictions(r):
     return preds, None
 
 
+def _git(args):
+    """Только читающие команды git, без необязательных замков (код, вывод)."""
+    try:
+        r = subprocess.run(['git', '--no-optional-locks', '-C', ROOT] + args, capture_output=True, text=True)
+    except OSError as e:
+        return 1, str(e)
+    return r.returncode, r.stdout
+
+
+def committed_once(path):
+    """Файл предсказаний закоммичен ровно одним коммитом и в рабочей копии не менялся; иначе — строка ошибки.
+    Замок против правки предсказаний после итогов: автор коммитит папку проверяющего, не читая её (находка KID-ARCH р1)."""
+    rel = os.path.relpath(path, ROOT)
+    code, out = _git(['log', '--format=%H', '--', rel])
+    if code:
+        return f'{rel}: git log не прошёл'
+    commits = [h for h in out.split() if h]
+    if len(commits) != 1:
+        return f'{rel}: коммитов с этим файлом {len(commits)}, нужен ровно 1 (добавлен при регистрации и не менялся)'
+    code, out = _git(['status', '--porcelain', '--', rel])
+    if code or out.strip():
+        return f'{rel}: в рабочей копии отличается от закоммиченного'
+    return None
+
+
 def outcomes(rows):
     out = {}
     for r in rows:
@@ -138,6 +168,10 @@ def summary(rows):
         out['находок с уверенностью и вердиктом'] = len(scored)
         out['средняя уверенность'] = round(sum(f['p'] for f in scored) / len(scored), 4)
         out['средний исход'] = round(sum(SCORE[f['verdict']] for f in scored) / len(scored), 4)
+    keys = [(str(r.get('experiment')), str(r.get('round'))) for r in rounds]
+    dup = sorted({k for k in keys if keys.count(k) > 1})
+    if dup:   # вердикт и исход ищутся по (опыт, раунд, id): у повторов они смешиваются (находка KID-ARCH р1)
+        out['повторы ключа (опыт, раунд)'] = [f'{e} раунд {n}' for e, n in dup]
     preds, errors = predictions(rows)
     if preds or errors:
         done = [p for p in preds if p['outcome'] is not None]
@@ -152,7 +186,7 @@ def summary(rows):
     return out, finds
 
 
-def stage_check(rows, exp, stage):
+def stage_check(rows, exp, stage, accept_unchecked=False):
     """Замок этапа (CLAUDE.md, «Работа с собой»): есть раунд этапа и вердикты по всем его находкам;
     на регистрации — его предсказания по формату; на отчёте — исход у каждого предсказания опыта.
     Возвращает (закрыт ли, строки отчёта). Текст предсказаний не печатается."""
@@ -160,14 +194,27 @@ def stage_check(rows, exp, stage):
     rounds, finds = build(rows)
     mine = [r for r in rounds if r.get('op') == 'round' and str(r.get('experiment')) == str(exp) and r.get('stage') == stage]
     if not mine:
-        return False, [f'{exp}, этап «{stage}»: нет раунда проверяющего (op=round, stage="{stage}")', '  НЕ закрыт']
+        old = [r for r in rounds if r.get('op') == 'round' and str(r.get('experiment')) == str(exp) and 'stage' not in r]
+        note = ([f'  раунды до правила (коммит 8b9007f9, без поля stage): {len(old)} — замок к ним не применяется, этап — по полю kind; '
+                 'поле задним числом не дописывается (KID-ARCH р1, № 22)'] if old else [])
+        return False, [f'{exp}, этап «{stage}»: нет раунда проверяющего (op=round, stage="{stage}")'] + note + ['  НЕ закрыт']
     lines, ok = [f"{exp}, этап «{stage}»: раунды {', '.join(str(r.get('round')) for r in mine)}"], True
     keys = {(str(r.get('experiment')), str(r.get('round'))) for r in mine}
+    # ключ вердикта и исхода — (опыт, раунд, id): номер раунда должен быть один на опыт по всем этапам (находка KID-ARCH р1)
+    same = [r for r in rounds if (str(r.get('experiment')), str(r.get('round'))) in keys]
+    if len(same) != len(mine):
+        lines.append(f"  номер раунда повторяется в опыте {exp}: вердикты и исходы другого раунда легли бы на этот")
+        ok = False
     own = [f for f in finds if (str(f['experiment']), str(f['round'])) in keys]
     nover = [f for f in own if f['verdict'] is None]
     lines.append(f'  находок {len(own)}, без вердикта {len(nover)}')
     lines.extend(f"    раунд {f['round']} № {f['id']}: {f['short']}" for f in nover)
     ok &= not nover
+    unchecked = [f for f in own if f['verdict'] == 'не проверено']
+    if unchecked:
+        lines.append(f"  «не проверено»: {len(unchecked)}" + (' (приняты флагом --accept-unchecked)' if accept_unchecked else ' — этап не закрыт без --accept-unchecked'))
+        lines.extend(f"    раунд {f['round']} № {f['id']}: {f['short']}" for f in unchecked)
+        ok &= accept_unchecked
     if stage == 'регистрация':
         n = 0
         for r in mine:
@@ -194,6 +241,13 @@ def stage_check(rows, exp, stage):
         errs = [e for e in errors if e.startswith(f'{exp} раунд ')]
         lines.extend(f'  {e}' for e in errs)
         ok &= not miss and not errs
+    if stage in ('итог', 'отчёт'):
+        for r in rows:
+            if r.get('op') == 'round' and str(r.get('experiment')) == str(exp) and r.get('predictions') and r.get('dir'):
+                err = committed_once(os.path.join(ROOT, r['dir'], 'predictions.json'))
+                if err:
+                    lines.append(f"  раунд {r.get('round')}: {err}")
+                    ok = False
     lines.append('  закрыт' if ok else '  НЕ закрыт')
     return ok, lines
 
@@ -205,9 +259,11 @@ def main(argv):
         path = argv[i + 1]
         argv = argv[:i] + argv[i + 2:]
     rows = load(path)
+    acc = '--accept-unchecked' in argv
+    argv = [a for a in argv if a != '--accept-unchecked']
     if '--stage' in argv:
         i = argv.index('--stage')
-        ok, lines = stage_check(rows, argv[i + 1], argv[i + 2])
+        ok, lines = stage_check(rows, argv[i + 1], argv[i + 2], acc)
         print('\n'.join(lines))
         sys.exit(0 if ok else 1)
     s, finds = summary(rows)
