@@ -1,0 +1,60 @@
+--- da/fmm/pilot.py	2026-12-15 23:21:10.658702197 +0000
++++ db/fmm/pilot.py	2026-12-15 23:21:10.679835714 +0000
+@@ -72,7 +72,7 @@
+ 
+ def p1(exe, out, workers):
+     tasks, meta = [], {}
+-    seeds, steps = (range(1001, 1005), 2 * 10**5) if DRY else (range(1001, 1101), 10**7)
++    seeds, steps = (range(91001, 91005), 2 * 10**5) if DRY else (range(1001, 1101), 10**7)  # сухой прогон — сиды вне пилота (р2 проверяющего, находка 2)
+     for kind in (1, 0):
+         for seed in seeds:
+             k = f"w{kind}_s{seed}"; o = os.path.join(out, k + ".txt")
+@@ -95,9 +95,10 @@
+ def p2(exe, out, workers, formats, seconds):
+     tasks, meta = [], {}
+     for fmt in formats:
+-        idx = FORMATS.index(fmt); seed = 2001 + idx; tgt = MUST.get(fmt, 0); n, m, p = fmt
++        idx = FORMATS.index(fmt); seed = (92001 if DRY else 2001) + idx; tgt = MUST.get(fmt, 0); n, m, p = fmt  # сухой прогон — сиды вне пилота
+         k = f"f{fmt}_s{seed}"; o = os.path.join(out, k + ".txt")
+-        tasks.append((k, [exe["pool"], n, m, p, seed, 10**6, 200, tgt, seconds], o, seconds + 600)); meta[k] = (fmt, seed, tgt, o)
++        ell, s_ = (10**4, 4) if DRY else (10**6, 200)
++        tasks.append((k, [exe["pool"], n, m, p, seed, ell, s_, tgt, seconds], o, seconds + 600)); meta[k] = (fmt, seed, tgt, o)
+     res = par(tasks, workers); runs = []
+     for k, (fmt, seed, tgt, o) in sorted(meta.items()):
+         rec = {"key": k, "format": fmt, "seed": seed, "target": tgt, "km_from_standard": KM_FROM_STANDARD.get(fmt), **res[k], **check_out(o, fmt)}
+@@ -106,7 +107,7 @@
+     truth = all(r.get("ok") and r["rc"] == 0 for r in runs)
+     crit = {"rule": "форматы с n·m·p ≤ 27: достигнут известный ранг (MUST) в пределах времени; все схемы прошли правду",
+             "must": {r["format"]: (r.get("best"), MUST[r["format"]]) for r in must}, "truth": truth,
+-            "passed": truth and all(r.get("best") == MUST[r["format"]] for r in must) if must else None}
++            "passed": None if DRY else (truth and all(r.get("best") == MUST[r["format"]] for r in must) if must else None)}
+     return {"runs": runs, "criterion": crit}
+ 
+ 
+@@ -119,7 +120,7 @@
+ 
+ def p3a(exe, out, workers):
+     tasks, meta = [], {}
+-    seeds, T, Lp = (range(3001, 3003), 2 * 10**5, 500) if DRY else (range(3001, 3011), 10**8, 5000)
++    seeds, T, Lp = (range(93001, 93003), 2 * 10**5, 500) if DRY else (range(3001, 3011), 10**8, 5000)  # сухой прогон — сиды вне пилота
+     for L in (Lp, 0):
+         for seed in seeds:
+             k = f"L{L}_s{seed}"; o = os.path.join(out, k + ".txt")
+@@ -181,7 +182,7 @@
+         with cf.ThreadPoolExecutor(4) as ex:
+             futs = []
+             for q in range(2):
+-                seed_ours = 3101 + 2 * rnd + q; seed_km = 3201 + 2 * rnd + q
++                seed_ours = (93101 if DRY else 3101) + 2 * rnd + q; seed_km = (93201 if DRY else 3201) + 2 * rnd + q  # сухой прогон — вне пилота
+                 o = os.path.join(out, f"ours_s{seed_ours}.txt")
+                 futs.append(("ours", seed_ours, o, ex.submit(run1, [exe["flip"], n, m, p, seed_ours, 10**15, L, 0, 0, seconds], o, seconds + 600)))
+                 futs.append(("km", seed_km, None, ex.submit(km_loop, kmbin, fmt, seconds, L, seed_km, os.path.join(ktmp, f"km_s{seed_km}"),
+@@ -202,7 +203,7 @@
+         n, m, p = fmt
+         for kind in (0, 1):
+             k = f"f{fmt}_w{kind}"; o = os.path.join(out, k + ".txt")
+-            tasks.append((k, [exe["flip"], n, m, p, 4001, 10**15, 0, kind, 0, seconds], o, seconds + 600)); meta[k] = (fmt, kind, o)
++            tasks.append((k, [exe["flip"], n, m, p, 94001 if DRY else 4001, 10**15, 0, kind, 0, seconds], o, seconds + 600)); meta[k] = (fmt, kind, o)
+     res = par(tasks, workers); runs = []
+     for k, (fmt, kind, o) in sorted(meta.items()):
+         runs.append({"key": k, "format": fmt, "walk": kind, **res[k], **check_out(o, fmt)})

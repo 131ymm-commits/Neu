@@ -1,0 +1,373 @@
+{
+ "rows": [
+  {
+   "id": "K04",
+   "file": "flipcore.h",
+   "what": "reduce_one: сведение группы без возврата 1 (молча, сколько угодно)",
+   "alive_author": false,
+   "killed_by": [
+    "test_fmm_c.py: A16. закреплённый вывод (без секунд) совпадает с закреплённым (test_fm"
+   ],
+   "changed": null,
+   "diff": [],
+   "n_diff": 0
+  },
+  {
+   "id": "K08",
+   "file": "flipcore.h",
+   "what": "pairs_update: последнее слагаемое не добавляется",
+   "alive_author": false,
+   "killed_by": [
+    "test_fmm_c.py: A4. сила: 3×3 за 2·10⁵ flip — все ≤ 25 и хотя бы один 23; 4×4 за 3·10⁵"
+   ],
+   "changed": null,
+   "diff": [],
+   "n_diff": 0
+  },
+  {
+   "id": "K12",
+   "file": "flipcore.h",
+   "what": "group_h: в группе не больше двух — группы из трёх и больше не видны",
+   "alive_author": false,
+   "killed_by": [
+    "test_fmm_c.py: A11. ядро: после flip и плюс-переходов схема верна и несводима (провер"
+   ],
+   "changed": null,
+   "diff": [],
+   "n_diff": 0
+  },
+  {
+   "id": "K16",
+   "file": "flipcore.h",
+   "what": "touched_h: позиция 2 не смотрится",
+   "alive_author": false,
+   "killed_by": [
+    "test_fmm_c.py: A11. ядро: после flip и плюс-переходов схема верна и несводима (провер"
+   ],
+   "changed": null,
+   "diff": [],
+   "n_diff": 0
+  },
+  {
+   "id": "K20",
+   "file": "flipcore.h",
+   "what": "step_fast: последняя пара не выбирается никогда",
+   "alive_author": false,
+   "killed_by": [
+    "test_fmm_c.py: A12. ядро: iterate(0) и iterate(1) достигают всех соседей школьной схе"
+   ],
+   "changed": null,
+   "diff": [],
+   "n_diff": 0
+  },
+  {
+   "id": "K24",
+   "file": "flipcore.h",
+   "what": "step_km: первый сводимый сосед, а не случайный (как в коде KM, но не как названо)",
+   "alive_author": false,
+   "killed_by": [
+    "test_fmm_c.py: A16. закреплённый вывод (без секунд) совпадает с закреплённым (test_fm"
+   ],
+   "changed": null,
+   "diff": [],
+   "n_diff": 0
+  },
+  {
+   "id": "K28",
+   "file": "flipcore.h",
+   "what": "iterate: одно сведение вместо каскада",
+   "alive_author": false,
+   "killed_by": [
+    "test_fmm_c.py: A16. закреплённый вывод (без секунд) совпадает с закреплённым (test_fm"
+   ],
+   "changed": null,
+   "diff": [],
+   "n_diff": 0
+  },
+  {
+   "id": "K32",
+   "file": "flipcore.h",
+   "what": "plus_once: без сведения после плюса",
+   "alive_author": false,
+   "killed_by": [
+    "test_fmm_c.py: A11. ядро: после flip и плюс-переходов схема верна и несводима (провер"
+   ],
+   "changed": null,
+   "diff": [],
+   "n_diff": 0
+  },
+  {
+   "id": "K36",
+   "file": "flipcore.h",
+   "what": "km_alg1: срок проверяется раз в 2^20 шагов",
+   "alive_author": true,
+   "killed_by": [],
+   "changed": true,
+   "diff": [
+    "/runs/time pool 555/over"
+   ],
+   "n_diff": 1
+  },
+  {
+   "id": "K40",
+   "file": "flipcore.h",
+   "what": "km_alg1: на шаг короче ℓ",
+   "alive_author": false,
+   "killed_by": [
+    "test_fmm_c.py: A16. закреплённый вывод (без секунд) совпадает с закреплённым (test_fm"
+   ],
+   "changed": null,
+   "diff": [],
+   "n_diff": 0
+  },
+  {
+   "id": "F01",
+   "file": "flip.c",
+   "what": "итерация без flip считается как flip",
+   "alive_author": false,
+   "killed_by": [
+    "test_fmm_c.py: A1. flip.c, pool.c и test_flipcore.c собираются\n"
+   ],
+   "changed": null,
+   "diff": [],
+   "n_diff": 0
+  },
+  {
+   "id": "F05",
+   "file": "flip.c",
+   "what": "пропуск на одну итерацию короче",
+   "alive_author": true,
+   "killed_by": [],
+   "changed": false,
+   "diff": [],
+   "n_diff": 0
+  },
+  {
+   "id": "F09",
+   "file": "flip.c",
+   "what": "плюс на итерацию раньше (l ≥ L)",
+   "alive_author": false,
+   "killed_by": [
+    "test_fmm_c.py: A16. закреплённый вывод (без секунд) совпадает с закреплённым (test_fm"
+   ],
+   "changed": null,
+   "diff": [],
+   "n_diff": 0
+  },
+  {
+   "id": "F13",
+   "file": "flip.c",
+   "what": "начальная схема не сводится",
+   "alive_author": false,
+   "killed_by": [
+    "test_fmm_c.py: A13. сведение (KM Def. 2): 13 верных сводимых схем сводятся, итог вере"
+   ],
+   "changed": null,
+   "diff": [],
+   "n_diff": 0
+  },
+  {
+   "id": "F17",
+   "file": "flip.c",
+   "what": "при L = 0 плюс-переход на каждой итерации",
+   "alive_author": false,
+   "killed_by": [
+    "test_fmm_c.py: A3. flip 333 1 200000 0 1 0 0: верна, несводима, трасса, остановка, сч"
+   ],
+   "changed": null,
+   "diff": [],
+   "n_diff": 0
+  },
+  {
+   "id": "P04",
+   "file": "pool.c",
+   "what": "идёт и ниже цели",
+   "alive_author": false,
+   "killed_by": [
+    "test_fmm_c.py: A15. пул: другой сид — другой путь; попыток в сводке = сумма по уровня"
+   ],
+   "changed": null,
+   "diff": [],
+   "n_diff": 0
+  },
+  {
+   "id": "P08",
+   "file": "pool.c",
+   "what": "ℓ вдвое меньше",
+   "alive_author": false,
+   "killed_by": [
+    "test_fmm_c.py: A16. закреплённый вывод (без секунд) совпадает с закреплённым (test_fm"
+   ],
+   "changed": null,
+   "diff": [],
+   "n_diff": 0
+  },
+  {
+   "id": "V01",
+   "file": "verify.py",
+   "what": "consistent без min (кандидат в эквивалентные: строгий спад ⇒ min = последний)",
+   "alive_author": true,
+   "killed_by": [],
+   "changed": false,
+   "diff": [],
+   "n_diff": 0
+  },
+  {
+   "id": "V05",
+   "file": "verify.py",
+   "what": "irreducible: пары не проверяются",
+   "alive_author": true,
+   "killed_by": [],
+   "changed": true,
+   "diff": [
+    "/verify/irr"
+   ],
+   "n_diff": 1
+  },
+  {
+   "id": "V09",
+   "file": "verify.py",
+   "what": "сводка с лишними полями проходит",
+   "alive_author": true,
+   "killed_by": [],
+   "changed": true,
+   "diff": [
+    "/verify/S_extra"
+   ],
+   "n_diff": 1
+  },
+  {
+   "id": "V13",
+   "file": "verify.py",
+   "what": "in_format: ширины b и c переставлены",
+   "alive_author": false,
+   "killed_by": [
+    "test_fmm_c.py: A3. flip 234 5 100000 1000000 0 0 0: верна, несводима, трасса, останов"
+   ],
+   "changed": null,
+   "diff": [],
+   "n_diff": 0
+  },
+  {
+   "id": "I03",
+   "file": "km_import.py",
+   "what": "проверка формата c перепутана",
+   "alive_author": false,
+   "killed_by": [
+    "test_fmm.py"
+   ],
+   "changed": null,
+   "diff": [],
+   "n_diff": 0
+  },
+  {
+   "id": "I07",
+   "file": "km_import.py",
+   "what": "init_text: множители десятичные, а flip.c читает шестнадцатеричные",
+   "alive_author": true,
+   "killed_by": [],
+   "changed": true,
+   "diff": [
+    "/km_import/init"
+   ],
+   "n_diff": 1
+  },
+  {
+   "id": "Q02",
+   "file": "pilot.py",
+   "what": "П1: критерий по равномерному шагу",
+   "alive_author": true,
+   "killed_by": [],
+   "changed": true,
+   "diff": [
+    "/pilot/p1/A/crit/passed"
+   ],
+   "n_diff": 1
+  },
+  {
+   "id": "Q06",
+   "file": "pilot.py",
+   "what": "П1: пути 10⁶ вместо 10⁷",
+   "alive_author": true,
+   "killed_by": [],
+   "changed": true,
+   "diff": [
+    "/pilot/p1/A/cmds",
+    "/pilot/p1/B/cmds"
+   ],
+   "n_diff": 2
+  },
+  {
+   "id": "Q10",
+   "file": "pilot.py",
+   "what": "П2: s = 20",
+   "alive_author": true,
+   "killed_by": [],
+   "changed": true,
+   "diff": [
+    "/pilot/p2/cmds"
+   ],
+   "n_diff": 1
+  },
+  {
+   "id": "Q14",
+   "file": "pilot.py",
+   "what": "П3а: не требует 10 прогонов в каждой ветви",
+   "alive_author": true,
+   "killed_by": [],
+   "changed": false,
+   "diff": [],
+   "n_diff": 0
+  },
+  {
+   "id": "Q18",
+   "file": "pilot.py",
+   "what": "check_out: ok всегда истинно",
+   "alive_author": true,
+   "killed_by": [],
+   "changed": true,
+   "diff": [
+    "/pilot/check_out"
+   ],
+   "n_diff": 1
+  },
+  {
+   "id": "Q22",
+   "file": "pilot.py",
+   "what": "выход 0 и при провале правды",
+   "alive_author": false,
+   "killed_by": [
+    "сухой прогон: p3b: выход 0"
+   ],
+   "changed": null,
+   "diff": [],
+   "n_diff": 0
+  },
+  {
+   "id": "Q26",
+   "file": "pilot.py",
+   "what": "П3б: коду KM вдвое меньше времени",
+   "alive_author": true,
+   "killed_by": [],
+   "changed": true,
+   "diff": [
+    "/pilot/km_loop/6/time_ok",
+    "/pilot/km_loop/7/time_ok"
+   ],
+   "n_diff": 2
+  },
+  {
+   "id": "Q30",
+   "file": "pilot.py",
+   "what": "П3б: второй круг KM повторяет сиды первого",
+   "alive_author": true,
+   "killed_by": [],
+   "changed": true,
+   "diff": [
+    "/pilot/p3b/km"
+   ],
+   "n_diff": 1
+  }
+ ],
+ "wall_s": 198.0
+}
