@@ -6,7 +6,7 @@ python3 kid/partner_read.py --selftest
 в одном задании) и один поток данных новых уроков. Берутся только сиды 0–11.
 Исход ожидания — из трёх значений (по проверке кода до запуска): 1 — весь интервал на предсказанной стороне порога, 0 — весь на другой,
 None — интервал накрывает порог или нет всех сидов. Ожидания о точке перехода — по точечной оценке v*. Если отпечатки детства у сида
-расходятся, все исходы None. Проверки исправности (S1–S3) — не в калибровку.
+расходятся, все исходы None. Проверки исправности (S1–S4) — не в калибровку.
 Типы задач заданы до запуска:
 - по тому, что нужно из b одиночке (по проверке кода): последняя цифра — (a+b), (a·b), (a−b) mod 10; часть цифр — a > b, 2×2; все цифры —
   переносы, Σ aₜbₜ; a ≡ b (mod 9) — отдельно (в лестнице у всех ступеней на уровне угадывания 0,91);
@@ -151,7 +151,7 @@ def ceil_of(ceil, v, tasks=ALL8):
 def full_vis(runs, arm, ref="grow100"):
     """Рост при 0 < v < 1 на примерах, где видны все цифры b (по всем маскам) против grow100 на тех же задачах и длинах с теми же весами;
     по сидам: [среднее, нижняя, верхняя] парного t разности, и обе точности."""
-    if not full(runs, [arm, ref]) or "new_len_full" not in runs[arm][0]["curve"][-1]: return None
+    if not full(runs, [arm, ref]) or "new_len_full" not in runs[arm][SEEDS[0]]["curve"][-1]: return None
     xs, ys = [], []
     for s in SEEDS:
         F = runs[arm][s]["curve"][-1]["new_len_full"]; L = runs[ref][s]["curve"][-1]["new_len"]
@@ -186,8 +186,9 @@ def expectations(runs, ceil=None):
     sign("G1", "grow100", "growr100", ">"); sign("G2", "grow100", "growr100", ">", step=EARLY); sign("G3", "grow100", "scratch", ">")
     sign("G4", "grow100", "scratch", ">", step=EARLY); sign("G5", "grow100", "see100", ">"); sign("G6", "cells", "scratchcells", ">")
     sign("G7", "cells", "scratchcells", ">", step=EARLY)
-    if full(runs, ["grow100"]): f = paired_t([val(runs["grow100"][s], "forget") for s in SEEDS]); put("F1", decide(f, ">=", .1), **{"забывание grow100 (старые 1–7: конец детства − конец уроков)": f})
-    else: put("F1", None)
+    # S4 — бывшее F1: после пилота (сид 12: забывание grow100 0,76) — проверка исправности, не в калибровку
+    if full(runs, ["grow100"]): f = paired_t([val(runs["grow100"][s], "forget") for s in SEEDS]); put("S4", decide(f, ">=", .1), вид="проверка исправности", **{"забывание grow100 (старые 1–7: конец детства − конец уроков)": f})
+    else: put("S4", None, вид="проверка исправности")
     sign("F2", "cells", "grow100", ">", key="old_in")
     if ceil is not None and full(runs, ["grow75", "grow100"]):
         g = paired_t([(ceil_of(ceil, .75) - val(runs["grow75"][s])) - (1 - val(runs["grow100"][s])) for s in SEEDS])
@@ -209,7 +210,7 @@ def main(argv):
     runs = load(argv); guess = guess_in(); T = table(runs, guess); C = checks(runs); E = expectations(runs, ceil)
     X = {p: cross_stats(runs, p) for p in ("cells", "talk", "cellscut", "cut", "scratchcells")}
     for name, k in (("talk, общий ответ пары", "new_in_joint"), ("talk, ответ A", "new_in_A")):
-        X[name] = cross_stats(runs, "talk", pkey=k) if full(runs, ["talk"]) and k in runs["talk"][0]["curve"][-1] else None
+        X[name] = cross_stats(runs, "talk", pkey=k) if full(runs, ["talk"]) and k in runs["talk"][SEEDS[0]]["curve"][-1] else None
     XG = {f"{g} против {p}": cross_stats(runs, p, ts) for g, ts in {**TYPES, **PARTNER}.items() for p in ("cells", "talk")}
     XT = {}
     for p in ("cells", "talk"):
@@ -282,7 +283,7 @@ def selftest():
     ceil = {"v": [0., .5, .75, .9, .95, 1.], "ceiling": {str(v): {"task": [.4 + .6 * v] * 8} for v in (0., .5, .75, .9, .95, 1.)}}
     E = expectations(runs, ceil)
     want = {"S1": 1, "S2": 1, "S3": 1, "V1": 0, "V2": 0, "V3": 0, "C1": 1, "C2": 1, "C3": 1, "C4": 1, "G1": 1, "G2": 1, "G3": 1, "G4": 1, "G5": 1,
-            "G6": None, "G7": None, "F1": 1, "F2": 1, "N1": 0}
+            "G6": None, "G7": None, "S4": 1, "F2": 1, "N1": 0}
     got = {k: v["исход"] for k, v in E.items()}
     chk(got == want, "ожидания на заглушке: " + " ".join(f"{k}={v}" for k, v in got.items()))
     fv = full_vis(runs, "grow50"); g100 = float(np.mean([runs["grow100"][s]["curve"][-1]["new_in"][0] for s in SEEDS])) + .01
