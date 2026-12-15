@@ -1,0 +1,12 @@
+ok   H1 PREREG без раунда регистрации — block
+ok   H2 PREREG при закрытом этапе — pass
+     статус в индексе: R097	experiments/2026-12-15_B-1/DRAFT.md	experiments/2026-12-15_B-1/PREREG-B-1.md
+ok   H3 PREREG переименованием черновика, этап не закрыт — block
+     имя в выводе git: "experiments/2026-12-15_\320\233\320\225\320\241/PREREG-\320\233\320\225\320\241-1.md"
+ok   H4 PREREG в папке с кириллицей, этапа нет — block
+     в коммите: experiments/2026-12-15_D-1/PREREG-D-1.md
+ok   H5 этап закрыт только в незакоммиченной рабочей копии списка (в коммит не идёт) — block
+FAIL H6 правка PREREG, этап E-1 не закрыт — ждал block, вышло pass
+FAIL H7 Prereg-F-1.md (регистр), этапа нет — ждал block, вышло pass
+ok   H8 закрытие этапа и PREREG в одном коммите — pass
+крюк: проверено
