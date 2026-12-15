@@ -18,7 +18,9 @@
     по 16 маскам — около номинала.
 12. Рост при 0 < v < 1: точность на проверке — среднее по маскам (сверка с ручным счётом); счёт примеров, где видны все цифры (new_len_full), —
     как по маскам напрямую; new_len — по длинам.
-13. Общий ответ пары (_joint) — argmax суммы log P. 14. preserve: у ветвей с сохранением функции |ΔP| = 0 и смен ответа нет, у growr100 — есть.
+13. Общий ответ пары (_joint) — argmax суммы log P. 14. preserve: у ветвей с сохранением функции |ΔP| < 1e-6 и смен ответа нет, у growr100 — есть
+    (до 15.12, 11:30 UTC — |ΔP| = 0 ровно: на AMD EPYC 7763 сборка даёт 9e-8 — округление float32 в другом порядке сложения; ERRORS № 424;
+    сводка kid/partner_read.py берёт порог 1e-4 и смены ответа, она не менялась).
 15. run_seed: детство одно, ветви — бит в бит как отдельные прогоны с своим детством, и при параллельном счёте тоже; в json — процессор и numpy."""
 import os, sys, tempfile, json
 import numpy as np
@@ -214,8 +216,8 @@ pa.R_EVAL = R0
 x = TNs[1][0][3]; ans = pa.answers("talk", nt, *x[:3])
 check(np.array_equal(ans["joint"].argmax(1), (np.log(ans["A"] + 1e-12) + np.log(ans["B"] + 1e-12)).argmax(1)), "общий ответ пары — argmax суммы log P")
 # 14. сохранение функции при сборке
-check(all(runs[a]["preserve"]["maxdp"] == 0 and runs[a]["preserve"]["flips"] == 0 for a in runs if a != "growr100") and runs["growr100"]["preserve"]["flips"] > 0,
-      "preserve: " + ", ".join(f"{a} {runs[a]['preserve']['maxdp']:.0e}/{runs[a]['preserve']['flips']}" for a in runs))
+check(all(runs[a]["preserve"]["maxdp"] < 1e-6 and runs[a]["preserve"]["flips"] == 0 for a in runs if a != "growr100") and runs["growr100"]["preserve"]["flips"] > 0,
+      "preserve (|ΔP| < 1e-6, смен нет; у growr100 смены есть): " + ", ".join(f"{a} {runs[a]['preserve']['maxdp']:.0e}/{runs[a]['preserve']['flips']}" for a in runs))
 # 15. все ветви сида в одном задании
 with tempfile.TemporaryDirectory() as t1, tempfile.TemporaryDirectory() as t2, tempfile.TemporaryDirectory() as t3:
     pa.run_seed(7, ["grow50", "cells", "scratch", "talk"], 30, 20, t1, every=10, par=1)
