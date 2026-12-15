@@ -1,0 +1,73 @@
+gha_out/chrono_a/base/log_s90.jsonl (другой вид вывода): {"bytes": 133089}
+gha_out/chrono_a/base/log_s91.jsonl (другой вид вывода): {"bytes": 136238}
+gha_out/chrono_a/base/log_s92.jsonl (другой вид вывода): {"bytes": 136048}
+gha_out/chrono_a/base/log_s93.jsonl (другой вид вывода): {"bytes": 135118}
+gha_out/chrono_a/base/summary_s90.json (другой вид вывода): {"bytes": 3102, "fields": {}, "json": "читается"}
+gha_out/chrono_a/base/summary_s91.json (другой вид вывода): {"bytes": 3281, "fields": {}, "json": "читается"}
+gha_out/chrono_a/base/summary_s92.json (другой вид вывода): {"bytes": 3191, "fields": {}, "json": "читается"}
+gha_out/chrono_a/base/summary_s93.json (другой вид вывода): {"bytes": 3208, "fields": {}, "json": "читается"}
+gha_out/chrono_a/chrono/log_s90.jsonl (другой вид вывода): {"bytes": 132831}
+gha_out/chrono_a/chrono/log_s91.jsonl (другой вид вывода): {"bytes": 135108}
+gha_out/chrono_a/chrono/log_s92.jsonl (другой вид вывода): {"bytes": 136064}
+gha_out/chrono_a/chrono/log_s93.jsonl (другой вид вывода): {"bytes": 135719}
+gha_out/chrono_a/chrono/summary_s90.json (другой вид вывода): {"bytes": 3173, "fields": {}, "json": "читается"}
+gha_out/chrono_a/chrono/summary_s91.json (другой вид вывода): {"bytes": 3170, "fields": {}, "json": "читается"}
+gha_out/chrono_a/chrono/summary_s92.json (другой вид вывода): {"bytes": 3162, "fields": {}, "json": "читается"}
+gha_out/chrono_a/chrono/summary_s93.json (другой вид вывода): {"bytes": 3311, "fields": {}, "json": "читается"}
+gha_out/chrono_a/chronoc/log_s90.jsonl (другой вид вывода): {"bytes": 134759}
+gha_out/chrono_a/chronoc/log_s91.jsonl (другой вид вывода): {"bytes": 134101}
+gha_out/chrono_a/chronoc/log_s92.jsonl (другой вид вывода): {"bytes": 135719}
+gha_out/chrono_a/chronoc/log_s93.jsonl (другой вид вывода): {"bytes": 135019}
+gha_out/chrono_a/chronoc/summary_s90.json (другой вид вывода): {"bytes": 3145, "fields": {}, "json": "читается"}
+gha_out/chrono_a/chronoc/summary_s91.json (другой вид вывода): {"bytes": 3151, "fields": {}, "json": "читается"}
+gha_out/chrono_a/chronoc/summary_s92.json (другой вид вывода): {"bytes": 3291, "fields": {}, "json": "читается"}
+gha_out/chrono_a/chronoc/summary_s93.json (другой вид вывода): {"bytes": 3181, "fields": {}, "json": "читается"}
+gha_out/chrono_a/lock.txt (другой вид вывода): {"bytes": 559}
+gha_out/chrono_a/log.txt (другой вид вывода): {"bytes": 2835, "marker_job_failed": false, "marker_partial": false}
+gha_out/chrono_a/revision.txt (другой вид вывода): {"bytes": 151}
+gha_out/chrono_a/test_matmul_tasks.txt (другой вид вывода): {"bytes": 862}
+gha_out/chrono_b/base/log_s94.jsonl (другой вид вывода): {"bytes": 136459}
+gha_out/chrono_b/base/log_s95.jsonl (другой вид вывода): {"bytes": 136081}
+gha_out/chrono_b/base/log_s96.jsonl (другой вид вывода): {"bytes": 135646}
+gha_out/chrono_b/base/summary_s94.json (другой вид вывода): {"bytes": 3167, "fields": {}, "json": "читается"}
+gha_out/chrono_b/base/summary_s95.json (другой вид вывода): {"bytes": 3168, "fields": {}, "json": "читается"}
+gha_out/chrono_b/base/summary_s96.json (другой вид вывода): {"bytes": 3165, "fields": {}, "json": "читается"}
+gha_out/chrono_b/chrono/log_s94.jsonl (другой вид вывода): {"bytes": 135305}
+gha_out/chrono_b/chrono/log_s95.jsonl (другой вид вывода): {"bytes": 132510}
+gha_out/chrono_b/chrono/log_s96.jsonl (другой вид вывода): {"bytes": 135686}
+gha_out/chrono_b/chrono/summary_s94.json (другой вид вывода): {"bytes": 3148, "fields": {}, "json": "читается"}
+gha_out/chrono_b/chrono/summary_s95.json (другой вид вывода): {"bytes": 3246, "fields": {}, "json": "читается"}
+gha_out/chrono_b/chrono/summary_s96.json (другой вид вывода): {"bytes": 3187, "fields": {}, "json": "читается"}
+gha_out/chrono_b/chronoc/log_s94.jsonl (другой вид вывода): {"bytes": 136265}
+gha_out/chrono_b/chronoc/log_s95.jsonl (другой вид вывода): {"bytes": 131971}
+gha_out/chrono_b/chronoc/log_s96.jsonl (другой вид вывода): {"bytes": 136178}
+gha_out/chrono_b/chronoc/summary_s94.json (другой вид вывода): {"bytes": 3230, "fields": {}, "json": "читается"}
+gha_out/chrono_b/chronoc/summary_s95.json (другой вид вывода): {"bytes": 3149, "fields": {}, "json": "читается"}
+gha_out/chrono_b/chronoc/summary_s96.json (другой вид вывода): {"bytes": 3253, "fields": {}, "json": "читается"}
+gha_out/chrono_b/lock.txt (другой вид вывода): {"bytes": 559}
+gha_out/chrono_b/log.txt (другой вид вывода): {"bytes": 2538, "marker_job_failed": false, "marker_partial": false}
+gha_out/chrono_b/revision.txt (другой вид вывода): {"bytes": 151}
+gha_out/chrono_b/test_matmul_tasks.txt (другой вид вывода): {"bytes": 862}
+gha_out/chrono_c/base/log_s97.jsonl (другой вид вывода): {"bytes": 136086}
+gha_out/chrono_c/base/log_s98.jsonl (другой вид вывода): {"bytes": 135848}
+gha_out/chrono_c/base/log_s99.jsonl (другой вид вывода): {"bytes": 136192}
+gha_out/chrono_c/base/summary_s97.json (другой вид вывода): {"bytes": 3171, "fields": {}, "json": "читается"}
+gha_out/chrono_c/base/summary_s98.json (другой вид вывода): {"bytes": 3122, "fields": {}, "json": "читается"}
+gha_out/chrono_c/base/summary_s99.json (другой вид вывода): {"bytes": 3178, "fields": {}, "json": "читается"}
+gha_out/chrono_c/chrono/log_s97.jsonl (другой вид вывода): {"bytes": 132933}
+gha_out/chrono_c/chrono/log_s98.jsonl (другой вид вывода): {"bytes": 135389}
+gha_out/chrono_c/chrono/log_s99.jsonl (другой вид вывода): {"bytes": 136536}
+gha_out/chrono_c/chrono/summary_s97.json (другой вид вывода): {"bytes": 3229, "fields": {}, "json": "читается"}
+gha_out/chrono_c/chrono/summary_s98.json (другой вид вывода): {"bytes": 3136, "fields": {}, "json": "читается"}
+gha_out/chrono_c/chrono/summary_s99.json (другой вид вывода): {"bytes": 3103, "fields": {}, "json": "читается"}
+gha_out/chrono_c/chronoc/log_s97.jsonl (другой вид вывода): {"bytes": 136358}
+gha_out/chrono_c/chronoc/log_s98.jsonl (другой вид вывода): {"bytes": 135649}
+gha_out/chrono_c/chronoc/log_s99.jsonl (другой вид вывода): {"bytes": 131688}
+gha_out/chrono_c/chronoc/summary_s97.json (другой вид вывода): {"bytes": 3175, "fields": {}, "json": "читается"}
+gha_out/chrono_c/chronoc/summary_s98.json (другой вид вывода): {"bytes": 3270, "fields": {}, "json": "читается"}
+gha_out/chrono_c/chronoc/summary_s99.json (другой вид вывода): {"bytes": 3270, "fields": {}, "json": "читается"}
+gha_out/chrono_c/lock.txt (другой вид вывода): {"bytes": 559}
+gha_out/chrono_c/log.txt (другой вид вывода): {"bytes": 2538, "marker_job_failed": false, "marker_partial": false}
+gha_out/chrono_c/revision.txt (другой вид вывода): {"bytes": 151}
+gha_out/chrono_c/test_matmul_tasks.txt (другой вид вывода): {"bytes": 862}
+файлов: 72; с полем error: 0; без вывода: 0; другого вида: 72; с меткой сбоя задания: 0
