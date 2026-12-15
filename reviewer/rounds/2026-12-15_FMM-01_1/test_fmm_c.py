@@ -8,8 +8,9 @@
 python3 test_fmm_c.py [папка_кода] [--b] [--json out.json]
   папка_кода — где лежат flip.c, pool.c, flipcore.h, scheme.py, verify.py (по умолчанию — папка этого файла);
   --b — ещё и часть Б: проверки находок раунда (на коде 2a9c9469 они проваливаются, после патчей проходят);
-  --json — записать нормированный вывод прогонов (без секунд) для сравнения мутантов с исходным кодом.
-Код выхода 1 — провал. Время — около 3 с процессора."""
+  --json — записать нормированный вывод прогонов (без секунд) для сравнения мутантов с исходным кодом;
+  --c — только перебор на C (A1–A7, A10–A16), без A8, A9, A17, A18 (scheme.py, verify.py, flip.py); так раннер гоняет мутантов C.
+Код выхода 1 — провал. Время — около 5 с процессора (с частью Б)."""
 import json, os, random, subprocess, sys, tempfile, time
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -18,6 +19,9 @@ PART_B = "--b" in sys.argv
 JSON_OUT = sys.argv[sys.argv.index("--json") + 1] if "--json" in sys.argv else None
 if JSON_OUT in ARGS: ARGS.remove(JSON_OUT)
 sys.path.insert(0, CODE)
+HERE = os.path.dirname(os.path.abspath(__file__))
+PINS = os.path.join(HERE, "test_fmm_c_pins.json")
+WRITE_PINS = "--write-pins" in sys.argv
 
 ok_all = True
 def check(name, cond, extra=""):
@@ -111,8 +115,10 @@ built = {}
 for prog in ("flip", "pool"):
     r = subprocess.run(["gcc", "-O2", "-o", os.path.join(BUILD, prog), os.path.join(CODE, prog + ".c")], capture_output=True, text=True)
     built[prog] = r.returncode == 0
-check("A1. flip.c и pool.c собираются", built["flip"] and built["pool"])
-if not (built["flip"] and built["pool"]):
+r = subprocess.run(["gcc", "-O2", "-I", CODE, "-o", os.path.join(BUILD, "tfc"), os.path.join(HERE, "test_flipcore.c")], capture_output=True, text=True)
+built["tfc"] = r.returncode == 0
+check("A1. flip.c, pool.c и test_flipcore.c собираются", built["flip"] and built["pool"] and built["tfc"])
+if not (built["flip"] and built["pool"] and built["tfc"]):
     print("ИТОГ: ЕСТЬ ПРОВАЛЫ"); sys.exit(1)
 
 
@@ -202,6 +208,10 @@ txt, sec, rc = run("flip", [3, 3, 3, 9, 10**12, 10**6, 0, 0, 0.15])
 ok5a = rc == 0 and sec < 3 and "S " in txt and strict_parse(txt)["S"]["flips"] < 10**12
 txt, sec2, rc2 = run("pool", [3, 3, 3, 1, 100000, 5, 1, 0.15])
 ok5b = rc2 == 0 and sec2 < 5 and "S " in txt and strict_parse(txt)["S"]["best"] >= 23
+if ok5b:
+    d5 = strict_parse(txt); lv5 = [b[0] for b in d5["B"]]
+    ok5b = (len(d5["best"]) == d5["S"]["best"] and len(d5["cur"]) == d5["crank"] == d5["S"]["best"] and brent_ok(d5["best"], 3, 3, 3)
+            and brent_ok(d5["cur"], 3, 3, 3) and all(lv5[i] > lv5[i + 1] for i in range(len(lv5) - 1)) and lv5[-1] == d5["S"]["best"])
 check("A5. предел времени: flip и pool выходят и печатают сводку", ok5a and ok5b, f"flip {sec:.2f} с, pool {sec2:.2f} с")
 record["A5"] = [bool(ok5a), bool(ok5b)]
 
@@ -209,7 +219,7 @@ record["A5"] = [bool(ok5a), bool(ok5b)]
 txt, sec, rc = run("flip", [2, 2, 2, 1, 1000, 10, 0, 0, 0], init=sfile)
 d = strict_parse(txt) if "S " in txt else None
 check("A6. изолированная схема без плюс-переходов: тупик, 0 flip, ранг 7", d is not None and d["S"]["stuck"] == 1 and d["S"]["flips"] == 0
-      and d["S"]["best"] == 7 and brent_ok(d["best"], 2, 2, 2), f"{sec:.2f} с")
+      and d["S"]["best"] == 7 and d["S"]["tries"] == 10**7 + 1 and brent_ok(d["best"], 2, 2, 2), f"{sec:.2f} с")
 record["A6"] = norm(txt)
 
 # A7. старт из файла: схема ранга 23 из A3
@@ -220,6 +230,112 @@ d = strict_parse(txt)
 check("A7. старт из файла: первая строка B — 23, итог верен и несводим", d["B"][0] == (23, 0) and brent_ok(d["best"], 3, 3, 3)
       and brent_ok(d["cur"], 3, 3, 3) and irreducible(d["cur"]))
 record["init23"] = norm(txt)
+
+# A10. ГСЧ: xoshiro256** с затравкой splitmix64 против эталона (Blackman–Vigna), и rndn
+M64 = (1 << 64) - 1
+def _seed(x):
+    st = []
+    for _ in range(4):
+        x = (x + 0x9E3779B97F4A7C15) & M64; z = x
+        z = ((z ^ (z >> 30)) * 0xBF58476D1CE4E5B9) & M64; z = ((z ^ (z >> 27)) * 0x94D049BB133111EB) & M64; st.append(z ^ (z >> 31))
+    return st
+_rotl = lambda x, k: ((x << k) | (x >> (64 - k))) & M64
+def _next(st):
+    r = (_rotl((st[1] * 5) & M64, 7) * 9) & M64; t = (st[1] << 17) & M64
+    st[2] ^= st[0]; st[3] ^= st[1]; st[1] ^= st[2]; st[0] ^= st[3]; st[2] ^= t; st[3] = _rotl(st[3], 45); return r
+ok10 = True
+for sd in (0, 42, 2**63 + 5):
+    out, _, rc = run("tfc", ["rng", sd, 6]); L_ = out.split()
+    st = _seed(sd); want = ["%x" % _next(st) for _ in range(6)]; st = _seed(sd)
+    want2 = [str((_next(st) * nn) >> 64) for _ in range(6) for nn in (3, 7, 27)]
+    ok10 &= rc == 0 and L_[:6] == want and L_[6:] == want2
+check("A10. ГСЧ: rnd() и rndn() совпадают с эталоном splitmix64 + xoshiro256**", ok10)
+
+# A11. инвариант ядра на каждом шаге: несводимость (KM Def. 2) и уравнения Брента, своими функциями обвязки
+res11 = {}
+for args in (["walk", 3, 3, 3, 1, 50000, 25, 0], ["walk", 2, 3, 4, 7, 30000, 25, 0], ["walk", 3, 3, 3, 3, 30000, 50, 1500],
+             ["walk", 4, 4, 4, 1, 20000, 100, 0], ["walk", 2, 3, 4, 4, 20000, 20, 700]):
+    out, _, rc = run("tfc", args); res11[" ".join(map(str, args[1:]))] = out.strip()
+    record["inv " + " ".join(map(str, args[1:]))] = out.strip()
+check("A11. ядро: после flip и плюс-переходов схема верна и несводима (проверка каждые 20–100 шагов)",
+      all(v.startswith("OK") for v in res11.values()), "; ".join(f"{k}: {v}" for k, v in res11.items() if not v.startswith("OK")))
+
+# A12. полнота соседей: из школьной схемы достижимы все flip (пары с общим множителем × 2 роли)
+def n_flips(n, m, p):
+    st = [(1 << (i * m + j), 1 << (j * p + k), 1 << (i * p + k)) for i in range(n) for j in range(m) for k in range(p)]
+    return 2 * sum(1 for a in range(len(st)) for b in range(a + 1, len(st)) for q in range(3) if st[a][q] == st[b][q])
+ok12 = []
+for f_ in ((3, 3, 3), (2, 3, 4)):
+    out, _, rc = run("tfc", ["cover", *f_, 20000]); ok12.append((out.strip(), str(n_flips(*f_))))
+check("A12. ядро: flip_once достигает всех соседей школьной схемы (3×3×3 — 162, 2×3×4 — 144)", all(a == b for a, b in ok12), str(ok12))
+
+# A13. сведение (full_reduce через flip.c, steps 0) на верных сводимых схемах, собранных вручную
+def std(n, m, p): return [(1 << (i * m + j), 1 << (j * p + k), 1 << (i * p + k)) for i in range(n) for j in range(m) for k in range(p)]
+def put3(t, x, y, z, X, Y, Z): u = [0, 0, 0]; u[x], u[y], u[z] = X, Y, Z; return tuple(u)
+cases = []
+s2 = std(2, 2, 2)
+for zpos in range(3):  # пара с двумя общими множителями: слагаемое расщеплено по позиции zpos
+    t0 = list(s2[0]); other = s2[7][zpos]; a_ = list(t0); b_ = list(t0); a_[zpos] = other; b_[zpos] = t0[zpos] ^ other
+    cases.append((f"расщепление по {zpos}", (2, 2, 2), s2[1:] + [tuple(a_), tuple(b_)], 8))
+for x in range(3):  # группа из трёх с зависимыми множителями: (X,Y1,Z1+Z3), (X,Y2,Z2+Z3), (X,Y1+Y2,Z3)
+    for y in range(3):
+        if y == x: continue
+        z = 3 - x - y
+        pair = next((i, j) for i in range(8) for j in range(i + 1, 8) if s2[i][x] == s2[j][x])
+        t1, t2 = s2[pair[0]], s2[pair[1]]; Z3 = next(c for c in (1, 2, 4, 8) if c not in (t1[z], t2[z]))
+        new = [put3(None, x, y, z, t1[x], t1[y], t1[z] ^ Z3), put3(None, x, y, z, t1[x], t2[y], t2[z] ^ Z3), put3(None, x, y, z, t1[x], t1[y] ^ t2[y], Z3)]
+        cases.append((f"три в группе x={x}, y={y}", (2, 2, 2), [t for k, t in enumerate(s2) if k not in pair] + new, 8))
+for zpos in range(3):  # нулевой множитель у слагаемого с остальными множителями, которых нет в схеме
+    u = [0x3, 0x3, 0x3]; u[zpos] = 0
+    cases.append((f"нуль в позиции {zpos}", (2, 2, 2), s2 + [tuple(u)], 8))
+s4 = std(4, 4, 4); t1, t2 = s4[0], s4[1]  # группа a11 из пяти: зависимость видна только с пятым слагаемым
+cases.append(("группа из пяти, 4×4", (4, 4, 4), s4[2:] + [(t1[0], t1[1], t1[2] ^ (1 << 4)), (t1[0], t2[1], t2[2] ^ (1 << 4)), (t1[0], t1[1] ^ t2[1], 1 << 4)], 64))
+bad13 = []
+for name, f_, sch, want in cases:
+    assert brent_ok(sch, *f_) and not irreducible(sch), name
+    fn = os.path.join(BUILD, "red.txt"); open(fn, "w").write("%d\n" % len(sch) + "".join("%x %x %x\n" % t for t in sch))
+    out, _, rc = run("flip", [*f_, 1, 0, 10**6, 0, 0, 0], init=fn)
+    try:
+        d = strict_parse(out); good = d["B"][0][0] <= want and len(sch) > d["B"][0][0] >= want - 1 and brent_ok(d["best"], *f_) and irreducible(d["best"])
+    except Exception:  # noqa: BLE001
+        good = False
+    record["red " + name] = norm(out) if rc == 0 else "rc %d" % rc
+    if not good: bad13.append(name)
+check("A13. сведение (KM Def. 2): 13 верных сводимых схем сводятся, итог верен и несводим", not bad13, ", ".join(bad13))
+
+# A14. возврат к лучшей, L без плюс-переходов, путь длиннее 10⁷ попыток
+o_a, _, _ = run("flip", [3, 3, 3, 11, 100000, 1000, 0, 0, 0]); o_b, _, _ = run("flip", [3, 3, 3, 11, 100000, 10**6, 0, 0, 0])
+da = strict_parse(o_a)
+ok14a = norm(o_a) == norm(o_b) and da["S"]["reverts"] == 0
+o_r, _, _ = run("flip", [3, 3, 3, 12, 100000, 50, 1, 0, 0]); dr = strict_parse(o_r); record["revert"] = norm(o_r)
+ok14b = (dr["S"]["reverts"] > 0 and dr["S"]["plus"] > 0 and brent_ok(dr["cur"], 3, 3, 3) and irreducible(dr["cur"])
+         and dr["crank"] <= dr["S"]["best"] + 1 and len(dr["cur"]) == dr["crank"])
+SPARSE23 = [(0x3f, 0xc0, 0x5), (0x1b0, 0x36, 0x18), (0x1f8, 0x96, 0x2d), (0x1b, 0x1c7, 0x90), (0x80, 0x168, 0x40), (0x189, 0x24, 0x158), (0x1c0, 0x1, 0xdb), (0x3b, 0xe0, 0xd), (0xd8, 0x90, 0x80), (0x39, 0xb6, 0x35), (0x3, 0x7, 0x92), (0x1c1, 0x92, 0x36), (0x4, 0x1c0, 0x4), (0x6, 0x80, 0x3), (0x180, 0x145, 0xd8), (0x2, 0x3f, 0x9), (0x109, 0x120, 0x160), (0x1c3, 0x97, 0x9b), (0x19b, 0x157, 0x98), (0x9, 0x104, 0x168), (0x12, 0x11f, 0x8), (0x1c0, 0x4, 0x1b6), (0x120, 0x120, 0x20)]
+fs = os.path.join(BUILD, "sparse.txt"); open(fs, "w").write("23\n" + "".join("%x %x %x\n" % t for t in SPARSE23))
+o_l, sec_l, _ = run("flip", [3, 3, 3, 1, 700000, 10**6, 0, 0, 0], init=fs); dl = strict_parse(o_l)
+ok14c = dl["S"]["flips"] == 700000 and dl["S"]["stuck"] == 0 and dl["S"]["tries"] > 10**7 and brent_ok(dl["cur"], 3, 3, 3)
+check("A14. flip.c: без плюс-переходов L не влияет; возврат к лучшей даёт верную текущую; путь > 10⁷ попыток не «тупик»",
+      ok14a and ok14b and ok14c, f"L {ok14a}, возврат {ok14b} (reverts {dr['S']['reverts']}), длинный {ok14c} (попыток {dl['S']['tries']}, {sec_l:.2f} с)")
+
+# A15. пул: сид, счётчики, «последняя» схема пула
+p1, _, _ = run("pool", [2, 3, 3, 1, 100000, 5, 15, 2]); p2, _, _ = run("pool", [2, 3, 3, 2, 100000, 5, 15, 2])
+d1 = strict_parse(p1); record["pool seed2"] = norm(p2)
+ok15 = (norm(p1) != norm(p2) and d1["S"]["tries"] == sum(q[2] for q in d1["P"]) and d1["S"]["flips"] > 0
+        and d1["S"]["flips"] == d1["B"][-1][1] and (d1["P"][-1][1] == 1 or d1["cur"] != d1["best"]))
+check("A15. пул: другой сид — другой путь; попыток в сводке = сумма по уровням; flip > 0; текущая ≠ лучшей при пуле > 1", ok15)
+
+# A16. закреплённый вывод (характеризационная проверка): прогоны с плюс-переходами, возвратом и пулом — как на коммите 2a9c9469
+PIN_KEYS = ["flip 333 6 200000 2000 2 0 0", "flip 234 9 100000 500 3 0 0", "revert", "pool 233 1 100000 5 15 2", "pool 333 2 200000 5 24 2", "pool seed2"]
+if WRITE_PINS:
+    json.dump({k: record[k] for k in PIN_KEYS}, open(PINS, "w"), ensure_ascii=False, indent=0)
+pins = json.load(open(PINS)) if os.path.exists(PINS) else {}
+check("A16. закреплённый вывод (без секунд) совпадает с выводом коммита 2a9c9469 — при сознательной правке алгоритма обновить",
+      bool(pins) and all(record.get(k) == pins.get(k) for k in PIN_KEYS), ", ".join(k for k in PIN_KEYS if record.get(k) != pins.get(k)))
+
+C_ONLY = "--c" in sys.argv  # раннер мутантов: у мутантов C части A8, A9, A17, A18 проверяют неизменённые scheme.py, verify.py, flip.py
+if C_ONLY:
+    if JSON_OUT: json.dump(record, open(JSON_OUT, "w"), ensure_ascii=False)
+    print("ИТОГ:", "всё прошло" if ok_all else "ЕСТЬ ПРОВАЛЫ"); sys.exit(0 if ok_all else 1)
 
 # A8. положительные контроли verify.py на настоящем выводе
 base = outs["flip 333 1 200000 1000000 0 0 0"]; L0 = base.rstrip("\n").split("\n")
@@ -287,6 +403,34 @@ res = {
 check("A9. правда: знак над Z, пустая схема, настоящие схемы и их однобитные порчи, прямоугольный формат", all(res.values()),
       ", ".join(k for k, v in res.items() if not v))
 
+# A17. ворота ok в verify.py: каждый способ необходим (второй подменён «всегда верно» — порча всё равно не ok, и наоборот)
+corrupt = []
+for q in range(8):
+    Lq = list(L0); Lq[iS + 1 + q] = flipbit(Lq[iS + 1 + q], q % 3, (q * 2) % 9); corrupt.append(Lq)
+saved = (SCH.check_z2, SCH.check_z2_random); res17 = {}
+try:
+    SCH.check_z2_random = lambda *a, **k: True
+    res17["второй способ «всегда верно»"] = all(not rep_of(Lq)["ok"] for Lq in corrupt)
+    SCH.check_z2_random = saved[1]; SCH.check_z2 = lambda *a, **k: True
+    res17["первый способ «всегда верно»"] = all(not rep_of(Lq)["ok"] for Lq in corrupt)
+finally:
+    SCH.check_z2, SCH.check_z2_random = saved
+check("A17. verify.py: ok требует оба способа — при подмене любого «всегда верно» 8 порченых схем не ok", all(res17.values()),
+      ", ".join(k for k, v in res17.items() if not v))
+
+# A18. to_z2 (чётный коэффициент — нуль над Z2) и эталон fmm/flip.py (сведение пар по всем трём парам позиций, нулевой c)
+U3 = U.copy(); U3[0, 0] = 2
+ok18 = SCH.to_z2(U3, V, W)[0][0] == SCH.to_z2(U, V, W)[0][0] ^ 1
+try:
+    import flip as FP
+    ok18 = ok18 and FP._reduce([(1, 2, 4), (1, 2, 8), (16, 32, 64)]) == [(1, 2, 12), (16, 32, 64)]
+    ok18 = ok18 and FP._reduce([(1, 2, 4), (1, 8, 4), (16, 32, 64)]) == [(1, 10, 4), (16, 32, 64)]
+    ok18 = ok18 and FP._reduce([(1, 2, 4), (8, 2, 4), (16, 32, 64)]) == [(9, 2, 4), (16, 32, 64)]
+    ok18 = ok18 and FP._reduce([(1, 2, 0), (16, 32, 64)]) == [(16, 32, 64)]
+except Exception:  # noqa: BLE001
+    ok18 = False
+check("A18. to_z2: коэффициент 2 — нуль; flip.py: сведение пар (a,b), (a,c), (b,c) и нулевой c", ok18)
+
 # ---------- часть Б: находки раунда (на 2a9c9469 проваливаются) ----------
 if PART_B:
     Lt = list(L0); Lt.insert(iS, "B %d %s 0.1" % (int(L0[iS].split()[1]) - 1, L0[iS].split()[2]))
@@ -297,7 +441,7 @@ if PART_B:
     check("Б3. verify: множитель с битом вне формата — не ok", not rep_of(Lh)["ok"])
     txt, sec, rc = run("flip", [2, 2, 2, 1, 1000, 10, 3, 0, 5], init=sfile)
     d = strict_parse(txt) if "S " in txt else None
-    check("Б4. flip.c: изолированная схема при plusmax > 0 — плюс-переход, а не выход «тупик» (Arai, Alg. 1 стр. 2–5 и Alg. 3)",
+    check("Б4. flip.c: изолированная схема при plusmax > 0 — плюс-переход, а не выход «тупик» (Arai, Alg. 1, шаги 2–5, и Alg. 3; у MP, Alg. 1, шаги 3–4 — «⊥», см. находку 4)",
           d is not None and d["S"]["plus"] > 0 and brent_ok(d["best"], 2, 2, 2) and brent_ok(d["cur"], 2, 2, 2), f"{sec:.2f} с")
 
 if JSON_OUT:

@@ -18,8 +18,8 @@ M = [
     ("S13", "scheme.py", "if not np.array_equal(apply_z2(terms, A, B, n, m, p), (A @ B) % 2): return False", "if not np.array_equal(apply_z2(terms, A, B, n, m, p)[0], ((A @ B) % 2)[0]): return False", "способ 2 сверяет только первую строку C"),
     ("S14", "scheme.py", "np.asarray(U, np.int64), np.asarray(V, np.int64)", "np.asarray(U, np.int64) % 2, np.asarray(V, np.int64)", "над Z: U по модулю 2"),
     ("S15", "scheme.py", "def check_int(U, V, W, n, m, p): return bool(np.array_equal(tensor_int(U, V, W), target(n, m, p)))", "def check_int(U, V, W, n, m, p): return bool(np.array_equal(tensor_int(U, V, W) % 2, target(n, m, p)))", "над Z сверка по модулю 2"),
-    ("S16", "scheme.py", "if x % 2) for u, v, w", "if x) for u, v, w", "to_z2: любой ненулевой коэффициент — бит"),
-    ("S17", "scheme.py", "[1, 0, 0, 0], [0, 1, 0, -1]]", "[1, 0, 0, 0], [0, 1, 0, 1]]", "Штрассен: знак в U"),
+    ("S16", "scheme.py", "enumerate(row) if x % 2)", "enumerate(row) if x)", "to_z2: любой ненулевой коэффициент — бит"),
+    ("S17", "scheme.py", "[-1, 0, 1, 0], [0, 1, 0, -1]]", "[-1, 0, 1, 0], [0, 1, 0, 1]]", "Штрассен: знак в U"),
     ("S18", "scheme.py", "b = B.reshape(-1) % 2", "b = B.T.reshape(-1) % 2", "способ 2: B транспонирована"),
     ("S19", "scheme.py", "W = np.array([bits(c, n * p) for _, _, c in terms])", "W = np.array([bits(c, m * p) for _, _, c in terms])", "тензор: ширина c = m·p"),
     # ---- правда: verify.py ----
