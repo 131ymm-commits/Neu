@@ -1,0 +1,214 @@
+"""LADDER-01, раунд 2 проверяющего: самопроверка read() из kid/ladder_read.py на мире настоящей формы (патч к --selftest).
+python3 selftest_read.py <папка kid> — код выхода 1 при провале. Мир: 10 сидов, 121 точка кривой, 3 области (8, 5, 6 задач),
+все ветви «жизни» и «причины», задачи у потолка, у пола, на границах порогов, угадывание 0,911, неравные разности по сидам.
+Ожидаемые значения считает этот файл своими формулами; пороги — литералами из PILOT_PLAN.md (δ 0,1; удержание 0,9;
+потолок 0,95; пол 0,1; α 0,025 на проверку; мощность 0,8; n в [20, 60]) и таблицы t, а не из констант модуля."""
+import json, math, os, sys, tempfile
+sys.path.insert(0, os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "kid"))
+import numpy as np
+import ladder_read as R
+
+OK = True
+def check(name, cond, extra=""):
+    global OK; OK &= bool(cond); print(("OK  " if cond else "ПРОВАЛ ") + name + (f"  [{extra}]" if extra else ""))
+def close(a, b, tol=1.5e-4): return a is not None and b is not None and abs(float(a) - float(b)) <= tol
+
+SEEDS = list(range(900, 910)); CHILD = list(range(16)); A = {1: list(range(16, 24)), 2: list(range(24, 29)), 3: list(range(29, 35))}
+ALL = CHILD + A[1] + A[2] + A[3]; t = np.linspace(0, 1, 121)
+# угадывание по задаче; область 1: 18 — пол (плато 0,55 при c 0,5), 20 — плато ровно c + 0,15, 22 — c 0,911 (плато 1,0: прирост 0,089 < 0,1)
+CH = {c: .1 for c in ALL}; CH.update({18: .5, 21: .3, 22: .911, 3: .2, 5: .3, 9: .5, 25: .2, 30: .4})
+# (плато, τ) ссылки R90 по задаче
+REF = {16: (.9, .10), 17: (1., .004), 18: (.55, .1), 19: (.95, .025), 20: (.25, .05), 21: (.8, .15), 22: (1., .05), 23: (.85, .2),
+       24: (.9, .12), 25: (.8, .2), 26: (.95, .08), 27: (.7, .3), 28: (.9, .1), 29: (.9, .1), 30: (.85, .15), 31: (.95, .06), 32: (.75, .25), 33: (.9, .09), 34: (.8, .12)}
+
+
+def curve(c, P, tau, tt=t): return c + (P - c) * (1 - np.exp(-tt / tau))
+def my_auc(y): y = np.asarray(y, float); return float(np.sum((y[1:] + y[:-1]) / 2) / (len(y) - 1))
+def my_ft(ao, ar): return (ao - ar) / (1 - ar)
+
+
+def world(rs, kind_mul, task_tau_mul=None):
+    """Матрица кривой [121 × задачи] области: τ задачи × множитель ветви × сидовый множитель."""
+    out = {}
+    for a, codes in A.items():
+        cols = []
+        for c in codes:
+            P, tau = REF[c]; m = kind_mul(a) * (task_tau_mul(c) if task_tau_mul else 1.)
+            cols.append(curve(CH[c], P, tau * m * rs))
+        out[a] = np.stack(cols, 1)
+    return out
+
+
+rg = np.random.default_rng(0)
+seed_mul = {s: float(np.exp(rg.normal(0, .25))) for s in SEEDS}      # сидовый разброс скорости
+arm_mul = {"base": lambda a: 1.6 + .1 * a, "a_freeze": lambda a: 1.3 + .2 * a, "a_grow": lambda a: 1.1 + .05 * a, "a_dup": lambda a: 1.2,
+           "g_sp": lambda a: 1.25 - .05 * a, "g_dmg": lambda a: 1.5}
+noise = {(s, arm, a): float(rg.normal(0, .15)) for s in SEEDS for arm in list(arm_mul) + ["R90alt", "slow2", "slow4"] for a in A}
+first_hi = {19: .55}  # у первого сида задача 19 у потолка (AUC ≥ 0,95), в среднем — нет
+
+
+def life(s):
+    rs = seed_mul[s]; d = {"seed": s, "areas": {str(a): v for a, v in A.items()}, "child_tasks": CHILD, "chance": {str(c): CH[c] for c in ALL}, "sec": 3000. + s}
+    ttm = (lambda c: first_hi.get(c, 1.)) if s == SEEDS[0] else None
+    R90 = world(rs, lambda a: 1., ttm); refs = []
+    for a in A:
+        refs.append({"arm": "R90", "area": a, "curve": R90[a].tolist()})
+        refs.append({"arm": "R90alt", "area": a, "curve": world(rs, lambda a_: 1. + noise[(s, "R90alt", a_)] / 3, ttm)[a].tolist()})
+        refs.append({"arm": "Rsize", "area": a, "curve": world(rs, lambda a_: .8 - .05 * a_, ttm)[a].tolist()})
+        for k in (2, 4):
+            refs.append({"arm": f"R90slow{k}", "area": a, "curve": world(rs, lambda a_: k * (1 + noise[(s, f"slow{k}", a_)] / 10), ttm)[a].tolist()})
+    refs.append({"arm": "R90dmg", "area": 1, "curve": world(rs, lambda a_: 3., ttm)[1].tolist()})
+    d["refs"] = refs
+    # удержание: точность в конце детства и после каждой области; доля прироста падает по ветви и области
+    acc0 = {c: CH[c] + (1 - CH[c]) * (.95 - .03 * (c % 5)) for c in ALL}
+    d["child"] = {"info": {"L3": {"ret": {"in": {str(c): [round(acc0[c] if c in CHILD else CH[c], 6), .5] for c in ALL}}}}}
+    chains = []
+    for j, arm in enumerate(arm_mul):
+        W = world(rs, lambda a_: arm_mul[arm](a_) * (1 + noise[(s, arm, a_)] / 5), ttm); areas = []
+        for a in A:
+            def acc_after(c, i):  # точность задачи c после области i
+                if c in CHILD: return CH[c] + (acc0[c] - CH[c]) * (1 - (.02 + .01 * j + .002 * (c % 7)) * i)
+                ac = [x for x in A if c in A[x]][0]
+                if ac > i: return CH[c] + .1 + .05 * (c % 3)  # будущие: до уроков (новизна)
+                learned = CH[c] + (REF[c][0] - CH[c]) * (.97 - .01 * (c % 4))
+                return CH[c] + (learned - CH[c]) * (1 - (.03 + .02 * j + .01 * (c % 3) + .003 * (s - 900)) * (i - ac))
+            start = {str(c): [round(acc_after(c, a - 1), 6), .5] for c in ALL}; end = {str(c): [round(acc_after(c, a), 6), .5] for c in ALL}
+            areas.append({"area": a, "curve": W[a].tolist(), "ret_start": {"in": start}, "ret_end": {"in": end}})
+        chains.append({"arm": arm, "areas": areas})
+    d["chains"] = chains
+    d["noarea"] = [{"arm": arm, "ret_end": {"in": {str(c): [round(CH[c] + (acc0[c] - CH[c]) * f, 6), .5] for c in ALL}}} for arm, f in (("g_sp_noarea", .9), ("base_noarea", .97))]
+    return d
+
+
+CAUSE_MUL = {"LR90": 1., "LR90nb": .6, "L_base_L1": 1.3, "L_base_L2": 1.6, "L_base_L3": 2., "L_int1": .9, "L_int2": .8, "L_int3": 1.4, "L_int3_dmg": 1.9,
+             "L_int3_up": 2.2, "L_int4": 1.2, "L_int4_rand": 1.8, "L_int5": 1.95}
+
+
+def cause(s, flat=False):
+    rs = seed_mul[s]; d = {"seed": s, "areas": {str(a): v for a, v in A.items()}, "child_tasks": CHILD, "chance": {str(c): CH[c] for c in ALL}, "sec": 5000. + s}
+    def cur(name):
+        m = CAUSE_MUL[name] * (1 + noise[(s, "base", 1)] / 4 if name != "LR90" else 1.)
+        if flat and name == "L_base_L3": m = 1. + noise[(s, "g_dmg", 2)] * 1.5  # разрыв около 0 с большим разбросом
+        return world(rs, lambda a: m)[1].tolist()
+    pz = lambda name: list(np.linspace(.1, .1 + .5 / CAUSE_MUL[name], 21))
+    d["refs"] = [{"arm": n, "curve": cur(n), "probe": pz(n)} for n in ("LR90", "LR90nb")]
+    d["arms"] = [{"arm": n, "curve": cur(n), "probe": pz(n)} for n in CAUSE_MUL if n not in ("LR90", "LR90nb")]
+    d["child_nb"] = {"probe": list(np.linspace(.1, .4, 21))}
+    return d
+
+
+tmp = tempfile.mkdtemp(prefix="ladread_")
+LF = [];  CF = []; CF2 = []
+for s in SEEDS:
+    for lst, nm, obj in ((LF, "life", life(s)), (CF, "cause", cause(s)), (CF2, "cflat", cause(s, True))):
+        p = os.path.join(tmp, f"{nm}_{s}.json"); json.dump(obj, open(p, "w")); lst.append(p)
+out = R.read(LF, CF)
+Ld = [json.load(open(p)) for p in LF]; Cd = [json.load(open(p)) for p in CF]
+
+# ---------------------------------------------------------------- 1. формулы литералами
+check("R1. трапеция: [0; 0,5; 1] → 0,5; правая сумма дала бы 0,75", close(R.auc([0, .5, 1]), .5, 1e-12))
+check("R2. FT(0,8; 0,75) = 0,2; контраст D(0,7; 0,75) = 0,7 − 1,1·0,75 + 0,1 = −0,025", close(R.ft(.8, .75), .2, 1e-12) and close(R.d_ft(.7, .75), -.025, 1e-12))
+check("R3. удержание: доля 0,91 → D > 0, доля 0,89 → D < 0 (порог 0,9)", R.d_ret(.1 + .91 * .8, .9, .1) > 0 and R.d_ret(.1 + .89 * .8, .9, .1) < 0)
+check("R4. плато — среднее последних 13 из 121 точки", close(R.tail(np.arange(121.)), np.mean(np.arange(108., 121.)), 1e-12))
+
+# ---------------------------------------------------------------- 2. исключения по средней по сидам ссылке R90
+excl = {}
+for a, codes in A.items():
+    Am = np.mean([[my_auc(np.asarray(next(r for r in d["refs"] if r["arm"] == "R90" and r["area"] == a)["curve"])[:, j]) for j in range(len(codes))] for d in Ld], 0)
+    Pm = np.mean([[np.asarray(next(r for r in d["refs"] if r["arm"] == "R90" and r["area"] == a)["curve"])[-13:, j].mean() for j in range(len(codes))] for d in Ld], 0)
+    ka = [j for j in range(len(codes)) if Pm[j] - CH[codes[j]] >= .1]; kf = [j for j in ka if Am[j] < .95]; excl[a] = (kf, ka, Am, Pm)
+e1 = out["exclusions"]["1"]
+check("R5. исключения области 1: у потолка 17 — вне FT; пол 18 и 22 (угадывание 0,911) — вне всего; 19 (AUC ≈ 0,92) и 20 (прирост 0,15) — в мере",
+      e1["in_FT"] == [A[1][j] for j in excl[1][0]] == [16, 19, 20, 21, 23] and e1["in_all"] == [A[1][j] for j in excl[1][1]] == [16, 17, 19, 20, 21, 23],
+      f"{e1['in_FT']} / {e1['in_all']}; AUC 19 = {excl[1][2][3]:.4f}, прирост 20 = {excl[1][3][4] - .1:.4f}")
+check("R6. таблица исключений: AUC ссылки и плато — средние по 10 сидам (задача 19: у первого сида AUC ≥ 0,95)",
+      all(close(e1["tasks"][str(c)]["auc_ref"], excl[1][2][j]) and close(e1["tasks"][str(c)]["plateau"], excl[1][3][j]) for j, c in enumerate(A[1])))
+for a in (2, 3): check(f"R5{a}. исключения области {a}", out["exclusions"][str(a)]["in_FT"] == [A[a][j] for j in excl[a][0]] and out["exclusions"][str(a)]["in_all"] == [A[a][j] for j in excl[a][1]])
+
+# ---------------------------------------------------------------- 3. новизна: base до уроков минус угадывание; замена при > 0,1
+for a, codes in A.items():
+    g = np.mean([[d["chains"][0]["areas"][a - 1]["ret_start"]["in"][str(c)][0] - CH[c] for c in codes] for d in Ld], 0)
+    check(f"R7. новизна области {a}: среднее {g.mean():.4f}, замена {g.mean() > .1}", close(out["novelty"][str(a)]["mean"], g.mean()) and out["novelty"][str(a)]["replace"] == bool(g.mean() > .1))
+
+# ---------------------------------------------------------------- 4. FT ветвей: своя ссылка (Rsize у (а)), своя область, задачи в FT, отношение средних
+def area_my(curve_, idx): c = np.asarray(curve_); return float(np.mean([my_auc(c[:, j]) for j in idx]))
+bad = []
+for arm in ("base", "a_freeze", "a_grow", "a_dup", "g_sp", "g_dmg"):
+    for a in A:
+        kf = excl[a][0]; rk = "Rsize" if arm.startswith("a_") else "R90"
+        ao = np.array([area_my(next(x for x in d["chains"] if x["arm"] == arm)["areas"][a - 1]["curve"], kf) for d in Ld])
+        ar = np.array([area_my(next(r for r in d["refs"] if r["arm"] == rk and r["area"] == a)["curve"], kf) for d in Ld])
+        o = out["FT"][f"{arm}|{a}"]; D = ao - 1.1 * ar + .1; h = 2.262 * D.std(ddof=1) / math.sqrt(10)
+        if not (close(o["FT"], my_ft(ao.mean(), ar.mean())) and close(o["auc_o"], ao.mean()) and close(o["auc_r"], ar.mean()) and close(o["D"][0], D.mean())
+                and close(o["D"][1], D.mean() - h, 2e-4) and close(o["D_sd"], D.std(ddof=1))): bad.append(f"{arm}|{a}")
+check("R8. FT и контраст D каждой ветви и области (t₀,₉₇₅ при 9 ст. св. = 2,262)", not bad, f"расхождения: {bad}")
+
+# ---------------------------------------------------------------- 5. ворота: свежая против свежей, замедленные, перенос вверх
+g = out["gates"]; bad = []
+for a in A:
+    kf = excl[a][0]; r90 = np.array([area_my(next(r for r in d["refs"] if r["arm"] == "R90" and r["area"] == a)["curve"], kf) for d in Ld])
+    alt = np.array([area_my(next(r for r in d["refs"] if r["arm"] == "R90alt" and r["area"] == a)["curve"], kf) for d in Ld])
+    if not close(g[f"neg|{a}"]["FT"], my_ft(alt.mean(), r90.mean())): bad.append(f"neg|{a}")
+    for k, npts in ((2, 61), (4, 31)):
+        got = np.array([area_my(next(r for r in d["refs"] if r["arm"] == f"R90slow{k}" and r["area"] == a)["curve"], kf) for d in Ld])
+        exp = np.array([area_my(np.asarray(next(r for r in d["refs"] if r["arm"] == "R90" and r["area"] == a)["curve"])[:npts], kf) for d in Ld])
+        o = g[f"slow{k}|{a}"]
+        if not (close(o["FT_got"], my_ft(got.mean(), r90.mean())) and close(o["FT_exp"], my_ft(exp.mean(), r90.mean())) and close(o["dev_auc"][0], (got - exp).mean())): bad.append(f"slow{k}|{a}")
+    pre = np.array([(area_my(np.asarray(next(r for r in d["refs"] if r["arm"] == "R90" and r["area"] == a)["curve"])[12:], kf),
+                     area_my(np.asarray(next(r for r in d["refs"] if r["arm"] == "R90" and r["area"] == a)["curve"])[:109], kf)) for d in Ld])
+    if not (close(g[f"pretrain_up|{a}"]["FT"], my_ft(pre[:, 0].mean(), pre[:, 1].mean())) and g[f"pretrain_up|{a}"]["sign_ok"]): bad.append(f"pre|{a}")
+check("R9. ворота: R90alt против R90, R90slow2/4 против префикса R90 из 61 и 31 точки, перенос вверх на 12 точек", not bad, f"расхождения: {bad}")
+
+# ---------------------------------------------------------------- 6. удержание после области 3: детство (16 задач), области 1 и 2 (задачи «в мере»)
+bad = []; groups = {0: CHILD, 1: [A[1][j] for j in excl[1][1]], 2: [A[2][j] for j in excl[2][1]]}
+for arm in ("base", "a_freeze", "a_grow", "a_dup", "g_sp", "g_dmg"):
+    for j, codes in groups.items():
+        cj = float(np.mean([CH[c] for c in codes])); Rv, Rjj = [], []
+        for d in Ld:
+            cc = next(x for x in d["chains"] if x["arm"] == arm); e3 = cc["areas"][2]["ret_end"]["in"]
+            b = d["child"]["info"]["L3"]["ret"]["in"] if j == 0 else cc["areas"][j - 1]["ret_end"]["in"]
+            Rv.append(np.mean([e3[str(c)][0] for c in codes])); Rjj.append(np.mean([b[str(c)][0] for c in codes]))
+        Rv, Rjj = np.array(Rv), np.array(Rjj); D = (Rv - cj) - .9 * (Rjj - cj); o = out["retention"][f"{arm}|{j}"]
+        if not (close(o["share"], (Rv.mean() - cj) / (Rjj.mean() - cj)) and close(o["D"][0], D.mean()) and close(o["D_sd"], D.std(ddof=1))): bad.append(f"{arm}|{j}")
+check("R10. удержание: доля прироста над угадыванием и контраст (порог 0,9) по трём группам", not bad, f"расхождения: {bad}")
+
+# ---------------------------------------------------------------- 7. мощность правила: ключи, μ при FT = 0 и доле удержания 0,95, разбросы
+bad = []
+for arm in ("a_freeze", "g_sp"):
+    pw = out["power"][arm]; keys = ["FT1", "FT2", "FT3", "R0", "R1", "R2"]
+    mu = [.1 * (1 - out["FT"][f"{arm}|{a}"]["auc_r"]) for a in (1, 2, 3)]
+    for j, codes in groups.items():
+        cj = float(np.mean([CH[c] for c in codes]))
+        Rjj = [np.mean([(d["child"]["info"]["L3"]["ret"]["in"] if j == 0 else next(x for x in d["chains"] if x["arm"] == arm)["areas"][j - 1]["ret_end"]["in"])[str(c)][0] for c in codes]) for d in Ld]
+        mu.append(.05 * (np.mean(Rjj) - cj))
+    if not (pw["keys"] == keys and all(close(x, y) for x, y in zip(pw["mu_alt"], mu)) and 20 <= pw["n"] <= 60): bad.append(arm)
+check("R11. мощность: шесть проверок, μ = 0,1·(1 − AUC ссылки) и 0,05·(R_jj − c)", not bad, f"{bad}; {[out['power'][a]['mu_alt'] for a in ('a_freeze', 'g_sp')]}")
+
+# ---------------------------------------------------------------- 8. мощность и выбор n на простых случаях (одна проверка, α = 0,025 односторонне)
+p0, _ = R.power_iu([0.], [[1.]], 20, sims=20000)
+check("R12. уровень одной проверки при нулевом эффекте — 0,025 (Монте-Карло 20 000, допуск 0,006)", abs(p0 - .025) < .006, f"{p0:.4f}")
+nb, pb, _ = R.choose_n([2.], [[1.]]); ns, ps, _ = R.choose_n([.2], [[1.]]); nm, pm, _ = R.choose_n([.55], [[1.]])
+pm_1, _ = R.power_iu([.55], [[1.]], nm - 1)
+check("R13. выбор n: большой эффект → 20 (нижняя граница); малый → 60 (верхняя), мощность < 0,8; средний — первое n с мощностью ≥ 0,8",
+      nb == 20 and ns == 60 and ps < .8 and pm >= .8 and (nm == 20 or pm_1 < .8) and 20 < nm < 60, f"{nb}, {ns} ({ps:.2f}), {nm} ({pm:.3f}; при n − 1 {pm_1:.3f})")
+
+# ---------------------------------------------------------------- 9. причина: разрыв на L3, доза, доли закрытия, своя ссылка int1/int2
+kf1 = excl[1][0]
+def aa(d, name): return area_my(next(x for x in d["refs"] + d["arms"] if x["arm"] == name)["curve"], kf1)
+G = np.array([aa(d, "LR90") - aa(d, "L_base_L3") for d in Cd]); hG = 2.262 * G.std(ddof=1) / math.sqrt(10)
+check("R14. разрыв G = AUC LR90 − AUC L_base_L3 (задачи FT области 1), интервал t", close(out["gap_L3"]["G"][0], G.mean()) and close(out["gap_L3"]["G"][1], G.mean() - hG, 2e-4)
+      and out["gap_L3"]["no_gap"] == bool(G.mean() - hG <= 0))
+check("R15. доза: разрыв по L1, L2, L3", all(close(out["gap_dose"][Lx][0], np.mean([aa(d, "LR90") - aa(d, f"L_base_{Lx}") for d in Cd])) for Lx in ("L1", "L2", "L3")))
+bad = []
+for name, rn in (("L_int1", "LR90nb"), ("L_int2", "LR90nb"), ("L_int3", "LR90"), ("L_int3_dmg", "LR90"), ("L_int3_up", "LR90"), ("L_int4", "LR90"), ("L_int4_rand", "LR90"), ("L_int5", "LR90")):
+    Gi = np.array([aa(d, rn) - aa(d, name) for d in Cd]); o = out["closure"][name]
+    if not (close(o["closure"], 1 - Gi.mean() / G.mean()) and close(o["D_half"][0], (.5 * G - Gi).mean())): bad.append(name)
+check("R16. доля закрытия 1 − G_i/G и контраст ½·G − G_i; у int1 и int2 — ссылка без тормозов", not bad, f"расхождения: {bad}")
+out2 = R.read(LF, CF2)  # read([], CF2) падает в исключениях (находка раунда)
+G2 = np.array([aa(json.load(open(p)), "LR90") - aa(json.load(open(p)), "L_base_L3") for p in CF2])
+check("R17. «разрыва нет» по нижней границе интервала: среднее > 0, граница ≤ 0 → «нет»", G2.mean() > 0 and G2.mean() - 2.262 * G2.std(ddof=1) / math.sqrt(10) <= 0 and out2["gap_L3"]["no_gap"] is True,
+      f"G {G2.mean():.4f}, граница {G2.mean() - 2.262 * G2.std(ddof=1) / math.sqrt(10):.4f}")
+pzv = {n: np.mean([my_auc(np.linspace(.1, .1 + .5 / CAUSE_MUL[n], 21)) for _ in Cd]) for n in CAUSE_MUL if n != "LR90nb"}
+check("R18. зонд: AUC по ветвям и детству без тормозов", all(close(out["probe_auc"][n], v) for n, v in pzv.items()) and close(out["probe_auc"]["child_nb_L3"], my_auc(np.linspace(.1, .4, 21))))
+print("ИТОГ:", "всё прошло" if OK else "ЕСТЬ ПРОВАЛЫ")
+sys.exit(0 if OK else 1)
