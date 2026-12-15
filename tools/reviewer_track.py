@@ -67,7 +67,8 @@ def build(rows):
 
 
 def read_predictions(r):
-    """Предсказания раунда из <dir>/predictions.json: список {id, prediction, criterion, p}.
+    """Предсказания раунда из <dir>/predictions.json: список {id, prediction, criterion, p}. Id без пробелов по краям:
+    исход ищется по точному id (обход 1, № 1, мутант T28).
     Возвращает (список, ошибка). Текст предсказаний в ошибку не попадает."""
     d = r.get('dir')
     if not d:
@@ -84,11 +85,12 @@ def read_predictions(r):
         return [], f'{name}: не список или пусто'
     ids = []
     for i, p in enumerate(preds):
-        ok = (isinstance(p, dict) and str(p.get('id', '')).strip() and str(p.get('prediction', '')).strip()
+        ok = (isinstance(p, dict) and str(p.get('id', '')).strip() and str(p.get('id')) == str(p.get('id')).strip()
+              and str(p.get('prediction', '')).strip()
               and str(p.get('criterion', '')).strip() and isinstance(p.get('p'), (int, float))
               and not isinstance(p.get('p'), bool) and 0 <= p['p'] <= 1)
         if not ok:
-            return [], f'{name}: запись {i + 1} не по формату (id, prediction, criterion, p от 0 до 1)'
+            return [], f'{name}: запись {i + 1} не по формату (id без пробелов по краям, prediction, criterion, p от 0 до 1)'
         ids.append(str(p['id']))
     if len(set(ids)) != len(ids):
         return [], f'{name}: повторяются id'
@@ -104,14 +106,30 @@ def _git(args):
     return r.returncode, r.stdout
 
 
-def committed_once(path):
-    """Файл предсказаний закоммичен ровно одним коммитом и в рабочей копии не менялся; иначе — строка ошибки.
-    Замок против правки предсказаний после итогов: автор коммитит папку проверяющего, не читая её (находка KID-ARCH р1)."""
+def committed_once(path, exp=None):
+    """Файл предсказаний не менялся после регистрации и в рабочей копии не менялся; иначе — строка ошибки.
+    Замок против правки предсказаний после итогов: автор коммитит папку проверяющего, не читая её (находка KID-ARCH р1).
+    Коммит регистрации — тот, что добавил experiments/*/PREREG-<exp>.md. Если он один, промежуточные коммиты папки раунда
+    до него допустимы (обход 15.12.2026: черновик, закоммиченный посреди раунда, иначе навсегда закрывал бы итог).
+    Без такого коммита (регистрации в docs/*.md) — прежнее правило: ровно один коммит с файлом."""
     rel = os.path.relpath(path, ROOT)
     code, out = _git(['log', '--format=%H', '--', rel])
     if code:
         return f'{rel}: git log не прошёл'
     commits = [h for h in out.split() if h]
+    if len(commits) > 1 and exp is not None:
+        code, out = _git(['log', '--diff-filter=AR', '--format=%H', '--', f'experiments/*/PREREG-{exp}.md'])
+        reg = [h for h in out.split() if h] if not code else []
+        if len(reg) == 1:
+            code_a, after = _git(['log', '--format=%H', f'{reg[0]}..HEAD', '--', rel])
+            code_c, at_reg = _git(['ls-tree', '--name-only', reg[0], '--', rel])
+            if code_a:
+                return f'{rel}: git log после регистрации не прошёл'
+            if after.split():
+                return f'{rel}: менялся после коммита регистрации {reg[0][:8]} ({len(after.split())} коммитов)'
+            if code_c or not at_reg.strip():
+                return f'{rel}: в коммите регистрации {reg[0][:8]} файла нет'
+            commits = [reg[0]]
     if len(commits) != 1:
         return f'{rel}: коммитов с этим файлом {len(commits)}, нужен ровно 1 (добавлен при регистрации и не менялся)'
     code, out = _git(['status', '--porcelain', '--', rel])
@@ -244,7 +262,7 @@ def stage_check(rows, exp, stage, accept_unchecked=False):
     if stage in ('итог', 'отчёт'):
         for r in rows:
             if r.get('op') == 'round' and str(r.get('experiment')) == str(exp) and r.get('predictions') and r.get('dir'):
-                err = committed_once(os.path.join(ROOT, r['dir'], 'predictions.json'))
+                err = committed_once(os.path.join(ROOT, r['dir'], 'predictions.json'), exp)
                 if err:
                     lines.append(f"  раунд {r.get('round')}: {err}")
                     ok = False

@@ -8,9 +8,13 @@
 Случаи 27–41 — проверяющего, из `reviewer/rounds/2026-12-15_KID-ARCH_1/patch/test_patch.py` (там 15); перенесены сюда
 без его заглушек на диске; три сравнения «байт в байт с исходным инструментом» заменены проверками настоящего списка.
 Случаи 28а и 42 — мои: флаг из командной строки; раунды до правила без поля stage.
-Мутанты замка (7, по одной правке): все убиты этой самопроверкой 15.12.2026 — ERRORS № 428.
+Мутанты замка (7, по одной правке): все убиты этой самопроверкой 15.12.2026 — ERRORS № 428. Но из 63 мутантов проверяющего
+(обход 1, reviewer/rounds/2026-12-15_TOUR_1/) эта самопроверка оставила живыми 37, из них 34 меняют поведение (ERRORS № 435).
+Поэтому рядом — его ловушки tools/test_reviewer_track_traps.py (55): регистрация в р3, этап «итог» на настоящем git,
+вердикт в строке раунда, числа сводки. Гонять обе. Случай 43 — мой: id с пробелом по краю (его мутант T28).
 
-Запуск: python3 tools/test_reviewer_track.py   (код 0 — всё прошло; проверки настоящего git пропускаются в мелком клоне)."""
+Запуск: python3 tools/test_reviewer_track.py && python3 tools/test_reviewer_track_traps.py .
+(код 0 — всё прошло; проверки настоящего git пропускаются в мелком клоне)."""
 import contextlib
 import importlib.util
 import io
@@ -105,7 +109,8 @@ def main():
                                   ('p — bool', [dict(id='a', prediction='СЕКРЕТ-XYZ', criterion='КРИТЕРИЙ-XYZ', p=True)], 'не по формату'),
                                   ('нет критерия', [dict(id='a', prediction='СЕКРЕТ-XYZ', criterion=' ', p=0.5)], 'не по формату'),
                                   ('повтор id', [dict(id='a', prediction='СЕКРЕТ-XYZ', criterion='КРИТЕРИЙ-XYZ', p=0.5)] * 2, 'повторяются id'),
-                                  ('пусто', [], 'пусто')]:
+                                  ('пусто', [], 'пусто'),
+                                  ('id с пробелом по краю (43)', [dict(id='a ', prediction='СЕКРЕТ-XYZ', criterion='КРИТЕРИЙ-XYZ', p=0.5)], 'не по формату')]:
             json.dump(bad, open(os.path.join(S, 'r9', 'predictions.json'), 'w', encoding='utf-8'), ensure_ascii=False)
             write(T, [dict(op='round', experiment='T-9', round=1, stage='регистрация', predictions=1, dir=os.path.join(S, 'r9'), findings=[])])
             rc, o = run(T, '--stage', 'T-9', 'регистрация'); outs.append(o)

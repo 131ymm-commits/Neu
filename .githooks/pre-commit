@@ -6,16 +6,24 @@
 cd "$(git rev-parse --show-toplevel)" || exit 1
 if ! python3 tools/ledger.py verify-plans > /tmp/neu_verify.txt 2>&1; then
   echo "✗ verify-plans: предрегистрация нарушена:"; grep -E "✗|⚠" /tmp/neu_verify.txt
-  echo "  Отклонение — в DEVIATIONS.md опыта; обойти осознанно: git commit --no-verify (видно в истории)."; exit 1
+  echo "  Отклонение — в DEVIATIONS.md опыта; обойти осознанно: git commit --no-verify. Git следа обхода не хранит (советы 28 и 30): обход записать в journal/DECISIONS.md."; exit 1
 fi
 # 3) Новая предрегистрация — только после закрытого этапа «регистрация» у Независимого проверяющего
 #    (CLAUDE.md, «Работа с собой»; KID-ARCH р1, № 19): его раунд, мои вердикты по всем находкам, его предсказания.
-for f in $(git diff --cached --name-only --diff-filter=A | grep -E '^experiments/[^/]+/PREREG-[^/]+\.md$'); do
+#    Обход 15.12.2026: переименование черновика в PREREG (R) — тоже новая регистрация; имена — через NUL без экранирования
+#    (иначе путь с кириллицей приходит в кавычках и мимо шаблона); замок читает список и предсказания из индекса —
+#    из того, что уходит в коммит, а не из рабочей копии.
+NEU_IDX=$(mktemp -d)
+git checkout-index --prefix="$NEU_IDX/" -- tools/reviewer_track.py reviewer/track.jsonl 2>/dev/null
+git ls-files -z -- 'reviewer/rounds/*/predictions.json' | xargs -0 -r git checkout-index --prefix="$NEU_IDX/" --
+while IFS= read -r -d '' f; do
+  [[ "$f" =~ ^experiments/[^/]+/PREREG-[^/]+\.md$ ]] || continue
   id=$(basename "$f" .md); id=${id#PREREG-}
-  if ! python3 tools/reviewer_track.py --stage "$id" регистрация > /tmp/neu_stage.txt 2>&1; then
-    echo "✗ $f: этап «регистрация» опыта $id не закрыт:"; cat /tmp/neu_stage.txt
-    echo "  Обойти осознанно: git commit --no-verify (видно в истории)."; exit 1
+  if ! python3 "$NEU_IDX/tools/reviewer_track.py" --stage "$id" регистрация > /tmp/neu_stage.txt 2>&1; then
+    echo "✗ $f: этап «регистрация» опыта $id не закрыт (по содержимому индекса):"; cat /tmp/neu_stage.txt
+    echo "  Обойти осознанно: git commit --no-verify. Git следа обхода не хранит: обход записать в journal/DECISIONS.md."; rm -rf "$NEU_IDX"; exit 1
   fi
-done
+done < <(git -c core.quotePath=false diff --cached --name-only -z --diff-filter=AR)
+rm -rf "$NEU_IDX"
 if [ -f claims.jsonl ]; then python3 tools/ledger.py render > /dev/null 2>&1 && git add CLAIMS.md; fi
 exit 0
