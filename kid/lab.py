@@ -86,6 +86,12 @@ CFG = {
     # волна 13 (14.12) — поиск апгрейдов 14.12, № 17 (LAWA/EMA): тень весов только для считывания в конце жизни, обучение то же, что у g7_msb;
     # в одном прогоне три считывания: сырые веса, тень (EMA, β = 0,999) и контроль — один снимок с тем же средним лагом (~1000 шагов)
     "g7_msb_ema": dict(cell="gru", H=90, train_len=7, order="msb", ema=.999),
+    # волна chrono (15.12) — поиск апгрейдов 15.12, № 36 (chrono, Tallec и Ollivier 2018 — по памяти): смещение ворот обновления GRU
+    # bz = log U(1, T_max − 1), T_max = 10 — память нейрона 1 + e^bz от 2 до 10 шагов вместо 2 у bz = 0; свой поток [сид, 3636], прочее — как g7_msb_df.
+    # Контроль на неспецифичность: у всех нейронов одно смещение — среднее chrono ((T−1)·ln(T−1) − (T−2))/(T−2) = 1,4719 при T = 10, без разброса.
+    # Уроки матриц (KID_TASKS=matmul); docs/2026-12-15_kid_chrono.md
+    "g7_msb_df_chrono": dict(cell="gru", H=90, train_len=7, order="msb", dreamfresh=1, chrono=10),
+    "g7_msb_df_chronoc": dict(cell="gru", H=90, train_len=7, order="msb", dreamfresh=1, chrono=10, chrono_const=1),
 }
 DAY = int(os.environ.get("LAB_DAY", 10000)); B = 32; MEMN = 20000
 
@@ -104,6 +110,10 @@ def life(cfg, seed, days, out):
         if c.get("onion_free"): net._fix = lambda: None  # контроль: та же структура роста, без масок и заморозки
     elif c["cell"] == "gru":
         from gru import GRU; net = GRU(rng0)
+        if c.get("chrono"):  # волна chrono: только bz; поток rng0 не тронут — прочие розыгрыши жизни те же, что у ветви без chrono
+            Tm = c["chrono"]
+            net.p["bz"] = (np.full(kid2.H, ((Tm - 1) * np.log(Tm - 1) - (Tm - 2)) / (Tm - 2)) if c.get("chrono_const")
+                           else np.log(np.random.default_rng([seed, 3636]).uniform(1, Tm - 1, kid2.H))).astype(np.float32)
     else:
         net = RNN(rng0)
         if c["cell"] == "irnn": net.p["Wh"] = (np.eye(c["H"]) + rng0.normal(0, .01, (c["H"], c["H"]))).astype(np.float32)
