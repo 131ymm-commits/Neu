@@ -203,12 +203,14 @@ ok5a = rc == 0 and sec < 3 and "S " in txt and strict_parse(txt)["S"]["flips"] <
 txt, sec2, rc2 = run("pool", [3, 3, 3, 1, 100000, 5, 1, 0.15])
 ok5b = rc2 == 0 and sec2 < 5 and "S " in txt and strict_parse(txt)["S"]["best"] >= 23
 check("A5. предел времени: flip и pool выходят и печатают сводку", ok5a and ok5b, f"flip {sec:.2f} с, pool {sec2:.2f} с")
+record["A5"] = [bool(ok5a), bool(ok5b)]
 
 # A6. тупик без плюс-переходов: схема Штрассена изолирована (ни одна пара не делит множитель)
 txt, sec, rc = run("flip", [2, 2, 2, 1, 1000, 10, 0, 0, 0], init=sfile)
 d = strict_parse(txt) if "S " in txt else None
 check("A6. изолированная схема без плюс-переходов: тупик, 0 flip, ранг 7", d is not None and d["S"]["stuck"] == 1 and d["S"]["flips"] == 0
       and d["S"]["best"] == 7 and brent_ok(d["best"], 2, 2, 2), f"{sec:.2f} с")
+record["A6"] = norm(txt)
 
 # A7. старт из файла: схема ранга 23 из A3
 d23 = strict_parse(outs["flip 333 1 200000 1000000 0 0 0"])
