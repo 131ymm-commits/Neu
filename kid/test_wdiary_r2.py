@@ -1,7 +1,7 @@
 """Самопроверка правок kid/wdiary.py после пилота WEIGHTS-01 (раунд проверяющего р1, № 2–5, 9, 11–14; до PREREG) на заглушках.
 Положительные контроли с правдой по построению. Моя (автора), 16.12.2026. Обучение — не дольше 200 шагов, только как проверка кода.
 Запуск: python3 kid/test_wdiary_r2.py — последняя строка «ИТОГ: всё прошло»."""
-import os, shutil, sys, tempfile
+import json, os, shutil, sys, tempfile
 os.environ.update(KID_CELL="gru", KID_ORDER="msb", KID_LEN="7")
 for v in ("NOAH_SUBJ", "NOAH_GROWS", "NOAH_FINAL", "KID_TASKS", "KID_EMA", "KID_DREAMFRESH", "KID_GROW"): os.environ.pop(v, None)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -27,7 +27,7 @@ def orth_to(x, *others):
     return x
 
 
-r = np.random.default_rng(1)
+r = np.random.default_rng(1); r2 = np.random.default_rng(101)  # r2 — для проверок, дописанных после мутантов (поток r не сдвигается)
 
 # R1. М1 в единицах lr·√(Δt·N): точное значение по построению
 p1 = rand_p(44, 12, r); lrs = (2e-3, 5e-3); dt = 3000
@@ -76,6 +76,16 @@ for g in W.GATES:
 og = W.m2_null(Dg, 44, 12, np.random.default_rng(4))
 check("R2е чистый калибровочный Δ: доля 1, а со случайными знаками — меньше 0,5", abs(W.gauge_share(Dg, 44)["share_S"] - 1) < 1e-9 and og["signs_S"] < .5, f"{og['signs_S']:.3f}")
 check("R2ё Δ = 0: нули М2 без деления на ноль (None)", W.m2_null({k: np.zeros_like(v) for k, v in Dr.items()}, 44, 12, np.random.default_rng(5))["signs_S"] is None)
+# второй способ для нулей М2 (после мутантов n3, n4): те же случайные знаки (повтор потока), проекция на явный базис наименьшими квадратами
+Dm = rand_p(44, 12, r2); Dm["Uz"] *= 3.  # U вне калибровки: share_S заметно больше share_all
+om = W.m2_null(Dm, 44, 12, np.random.default_rng(6), reps=3); rr6 = np.random.default_rng(6); sS, sA = [], []
+for _ in range(3):
+    fl = {k: Dm[k] * np.where(rr6.random(Dm[k].shape) < .5, -1., 1.) for k in W.KEYS}
+    x = np.concatenate([fl[k].ravel() for k in W.KEYS]); c_, *_ = np.linalg.lstsq(Bg.T, x, rcond=None); pj = Bg.T @ c_
+    xs = np.concatenate([fl[k].ravel() for k in W.GKEYS]); sS.append(pj @ pj / (xs @ xs)); sA.append(pj @ pj / (x @ x))
+check("R2ж нули М2 вторым способом: знаки по S и по всем (повтор потока, базис МНК); случай по всем — k/N_all (IN 55, H 210)",
+      abs(om["signs_S"] - np.mean(sS)) < 1e-10 and abs(om["signs_all"] - np.mean(sA)) < 1e-10 and om["signs_S"] > 1.5 * om["signs_all"]
+      and abs(oz["chance_all"] - 2101 / (NS + 3 * 210 * 210)) < 1e-15, f"{om['signs_S']:.4f} / {om['signs_all']:.4f}")
 
 # R3. Базы М4: знак веса и знак p − ema
 pa = rand_p(44, 12, r)
@@ -96,6 +106,14 @@ ov = np.mean([W.overlap(r.normal(size=(H4, H4)), r.normal(size=(H4, H4)))["left"
 check("R4в независимые гауссовы — около 10/H (0,15–0,35 при H 40)", .15 < ov < .35, f"{ov:.3f}")
 pa4 = rand_p(44, 12, r); D4 = {k: 2 * v for k, v in pa4.items()}
 s4 = W.m3_spec(pa4, D4)
+o4t = W.overlap(X4.T, Y4.T)
+check("R4д транспонированные (после мутанта o2): левые одни — 1, правые общие 5 из 10 — 0,5", abs(o4t["left"] - 1) < 1e-9 and abs(o4t["right"] - .5) < 1e-9)
+e12 = np.eye(12); fq = np.linalg.qr(r2.normal(size=(12, 12)))[0]; sv12 = np.arange(20, 10, -1.); pa4e = rand_p(44, 12, r2); D4e = rand_p(44, 12, r2)
+for g in W.GATES:
+    pa4e["U" + g] = sum(sv12[j] * np.outer(e12[j], fq[:, j]) for j in range(10)); D4e["U" + g] = sum(sv12[j] * np.outer(e12[j + 2], fq[:, j]) for j in range(10))
+s4e = W.m3_spec(pa4e, D4e)
+check("R4е М3 (после мутанта o4): перекрытие ΔU с U_A, а не U_A с собой — общие 8 левых из 10 — 0,8, правые одни — 1",
+      all(abs(s4e[g]["overlap"]["left"] - .8) < 1e-9 and abs(s4e[g]["overlap"]["right"] - 1) < 1e-9 for g in W.GATES))
 check("R4г М3: ΔU = 2·U_A — перекрытие 1 у всех ворот, спектр U_A = спектр ΔU", all(abs(s4[g]["overlap"]["left"] - 1) < 1e-9 and abs(s4[g]["UA"]["top10"] - W.lowrank(D4["U" + g])["top10"]) < 1e-12 for g in W.GATES))
 
 # R5. М5 без радиальной составляющей
@@ -143,28 +161,40 @@ check("R7б W_0 + ортогональное — доля 1; 2·W_0 — 2; cos(�
 
 # R8. М3ф по задачам: замыкание «все большие R держат», выбор и проверка на разных наборах, худшая задача
 pa8 = {k: np.asarray(v, np.float64) for k, v in rand_p(44, 12, r).items()}; pb8 = {k: v.astype(np.float32) for k, v in rand_p(44, 12, r).items()}
-seq = []
+seq = []; seen8 = []; SS8, SC8 = {}, {}
 def fake_accs(p, S, order):
-    return seq.pop(0)
+    seen8.append("s" if S is SS8 else "c" if S is SC8 else "?"); return seq.pop(0)
 B_ = {"t1": .9, "t2": .8}
 sel = [B_, {"t1": .5, "t2": .8}, {"t1": .9, "t2": .8}, {"t1": .9, "t2": .75}, {"t1": .91, "t2": .8}, {"t1": .9, "t2": .8}, {"t1": .9, "t2": .8}]
 Bc = {"t1": .92, "t2": .8}
 con = [Bc, {"t1": .5, "t2": .8}, Bc, Bc, {"t1": .85, "t2": .8}, Bc, Bc]
 seq[:] = sel + con + [{"t1": .3, "t2": .2}]
 orig = W.accs; W.accs = fake_accs
-try: o8 = W.m3f_task({k: pa8[k][:12, :12] if k[0] == "U" else pa8[k] for k in pa8}, pb8, {}, {}, "msb", np.random.default_rng(8))
+try: o8 = W.m3f_task({k: pa8[k][:12, :12] if k[0] == "U" else pa8[k] for k in pa8}, pb8, SS8, SC8, "msb", np.random.default_rng(8))
 finally: W.accs = orig
 check("R8а сетка при H 12 — 0, 1, 2, 4, 8 и полный 12", o8["grid"] == [0, 1, 2, 4, 8, 12])
 check("R8б R = 1 держит, R = 2 нет, дальше держат — ранг 4, а не 1 (замыкание); худшая на R = 2 — t2",
       o8["select"]["func_rank"] == 4 and o8["select"]["rows"][2]["worst"] == "t2" and not o8["select"]["rows"][2]["holds"] and o8["select"]["rows"][1]["holds"])
 check("R8в проверка на другом наборе: на R = 4 не держит (0,07 > 0,02), её ранг — 8; перемешанный — от базы проверочного набора, 0,62",
       o8["confirm"]["holds_at_select_rank"] is False and o8["confirm"]["func_rank"] == 8 and abs(o8["shuffled_full_max_dev"] - .62) < 1e-12)
+check("R8е (после мутанта f3) выбор — на Ssel (база и 6 рангов), проверка и перемешанный — на Scon", "".join(seen8) == "s" * 7 + "c" * 8, "".join(seen8))
 check("R8г отклонение 0,01 на R = 4 держит (допуск 0,02)", o8["select"]["rows"][3]["R"] == 4 and o8["select"]["rows"][3]["holds"] and abs(o8["select"]["rows"][3]["max_dev"] - .01) < 1e-12)
 
 seq[:] = [B_, B_, B_, B_, B_, {"t1": .92, "t2": .8}, B_] + [B_] * 7 + [B_]; W.accs = fake_accs
 try: o8b = W.m3f_task({k: pa8[k][:12, :12] if k[0] == "U" else pa8[k] for k in pa8}, pb8, {}, {}, "msb", np.random.default_rng(9))
 finally: W.accs = orig
 check("R8д граница: отклонение 0,02 (во float — чуть больше) держит", o8b["select"]["rows"][4]["holds"] and o8b["select"]["func_rank"] == 0)
+# B(R) по значению (после мутанта f8): ΔU полного ранга, усечение вторым способом — SVD в тесте
+UW = []; owu = W.with_U; pc8 = {k: pa8[k][:12, :12] if k[0] == "U" else pa8[k] for k in pa8}
+W.with_U = lambda pb, pa_c, newU: (UW.append({g: np.array(v) for g, v in newU.items()}), owu(pb, pa_c, newU))[1]; W.accs = lambda p, S, order: dict(B_)
+try: W.m3f_task(pc8, pb8, SS8, SC8, "msb", np.random.default_rng(10))
+finally: W.accs, W.with_U = orig, owu
+def svd_trunc(D, R):
+    u, s, vt = np.linalg.svd(D); return (u[:, :R] * s[:R]) @ vt[:R]
+D8 = {g: np.asarray(pb8["U" + g][:12, :12], np.float64) - pc8["U" + g] for g in W.GATES}
+check("R8ж B(R) = U_A + ΔU, усечённое ровно до R сетки (SVD в тесте), на выборе и на проверке",
+      len(UW) == 13 and all(np.allclose(UW[j][g], pc8["U" + g] + svd_trunc(D8[g], R), rtol=0, atol=1e-9) for j, R in enumerate([0, 1, 2, 4, 8, 12]) for g in W.GATES)
+      and all(np.array_equal(UW[6 + j][g], UW[j][g]) for j in range(6) for g in W.GATES), str(len(UW)))
 
 # R9. М3ф по задачам на настоящей сети: ΔU ранга 2 — ранг ≤ 2 на обоих наборах
 def stub(seed, H, IN=44):
@@ -210,6 +240,12 @@ check("R11а σ = 0: восстановление живых 1, ответы т�
 check("R11б σ растёт — М10 растёт, восстановление не растёт", L[0]["m10_aligned"] < L[1]["m10_aligned"] < L[2]["m10_aligned"]
       and L[2]["recovered_live"] <= L[0]["recovered_live"], str([(x["recovered_live"], round(x["m10_aligned"], 3)) for x in L]))
 
+p11d = {k: np.array(v) for k, v in p11.items()}
+for i in (3, 8): p11d["Wn"][:, i] = 0; p11d["Un"][:, i] = 0; p11d["bn"][i] = 0  # кандидат tanh(0) = 0, h₀ = 0 — нейрон всегда 0
+Ld = W.truth_ladder(p11d, pr11, pr11b, "msb", 44, 33, sig=(0.,)); nd = int((W.acts(p11d, pr11, "msb")[0].std(0) < W.CONST).sum())
+check("R11г (после мутанта l4) два постоянных нейрона: общее восстановление < 1 (их можно переставить), живых — 1",
+      nd == 2 and Ld[0]["recovered"] < 1 and Ld[0]["recovered_live"] == 1., f"{nd}, {Ld[0]['recovered']:.3f}")
+
 # R13. Наборы М3ф по задачам и точное усечение
 S13 = W.acc_sets_task(K, [3, 4], 54, n=40)
 shp = {k: [(X.shape[0], X.shape[1]) for X, _ in v] for k, v in S13.items()}
@@ -243,6 +279,9 @@ def grow_in(n, rows, seed):
 kk = train(stub(70, 12, 42), 30, 71, list(range(6))); tt = train(stub(70, 12, 42), 30, 72, list(range(6))); save(kk, tt, dirs[0], 10)
 kk = train(kk, 30, 73, list(range(6))); tt = train(tt, 30, 74, list(range(6))); save(kk, tt, dirs[1], 20)
 kk = train(grow_in(kk, 2, 75), 30, 76, list(range(6))); tt = train(grow_in(tt, 2, 77), 30, 78, list(range(6))); save(kk, tt, dirs[2], 30)
+for d, add in zip(dirs, (0, 500, 1500)):  # у близнеца свой счёт шагов (после мутантов y4, q8): Δt близнеца = Δt малыша + разность прибавок
+    fm = os.path.join(d, "meta.json"); m_ = json.load(open(fm, encoding="utf-8")); m_["twin_t"] = int(m_["kid_t"]) + add
+    json.dump(m_, open(fm, "w", encoding="utf-8"), ensure_ascii=False)
 calls = {"rg": [], "sets": []}; org, oset = W.rg, W.acc_sets_task
 W.rg = lambda seed, *k: (calls["rg"].append((seed, *k)), org(seed, *k))[1]
 W.acc_sets_task = lambda K_, cur, seed, n=W.N_T: (calls["sets"].append((list(cur), seed)), oset(K_, cur, seed, n))[1]
@@ -278,6 +317,9 @@ check("R12д второй способ: ответы малыш↔близнец
       and pk["nulls"]["m3_spec"]["n"]["UA"] == W.lowrank(cA["Un"])
       and o3["triples"][0]["kid"]["radial"] == W.m5_radial(cA, cB, cC, np.random.default_rng([44, 5, 0, 0]))
       and abs([q for q in o3["gamma"]["kid"]["pairs"] if (q["s"], q["t"]) == (0, 2)][0]["dist"] - W.norm(W.sub(cC, cA))) < 1e-9)
+tk = [x["kid"]["t"] for x in (sA, sB, sC)]; g02 = lambda who: [q for q in o3["gamma"][who]["pairs"] if (q["s"], q["t"]) == (0, 2)][0]["dt"]
+check("R12ж Δt — свой у каждого (у близнеца +500 и +1500 шагов): γ и нули Adam", g02("kid") == tk[2] - tk[0] and g02("twin") == tk[2] - tk[0] + 1500
+      and pk["nulls"]["adam_units"]["dt"] == tk[1] - tk[0] and o3["pairs"][0]["twin"]["nulls"]["adam_units"]["dt"] == tk[1] - tk[0] + 500)
 check("R12е малыш и близнец — разные потоки контролей", o3["pairs"][0]["kid"]["m3"]["z"]["gauss"] != o3["pairs"][0]["twin"]["m3"]["z"]["gauss"])
 for d in dirs: shutil.rmtree(d, ignore_errors=True)
 
