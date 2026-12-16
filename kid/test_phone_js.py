@@ -11,7 +11,11 @@
      у новой страницы входы новых задач дорастают нулями и не учатся, поэтому сравниваются строки прежних задач.
   8. школа Ноя (16.12.2026): страница знает 35 задач (предмет 1, kid/subjects.py) — запуск с NOAH_SUBJ=1, тогда Python берёт те же 35
      (kid/noah.py); без NOAH_SUBJ имена задач страницы и Python расходятся (35 против 29), и сверка падает на п. 1.
-NOAH_SUBJ=1 python3 kid/test_phone_js.py [--old старая_index.html]"""
+  9. Г5 на самом мозге (README школы §8.9; 16.12.2026): --brain <папка состояния> — веса выгружаются настоящим export_phone2.py,
+     ответы и градиент JS против Python на этих весах (задачи, которые мозг знает: входов − 20; длины 1–13), строки входов
+     задач сверх знаний мозга получают нулевой градиент; день на телефоне идёт, H и число задач мозга (nb) хранятся, урок
+     за пределом nb не открывается.
+NOAH_SUBJ=1 python3 kid/test_phone_js.py [--old старая_index.html] [--brain папка_состояния]"""
 import base64, json, os, subprocess, sys, tempfile
 os.environ.update(KID_CELL="gru", KID_LEN="7", KID_TASKS="matmul")
 for k in ("KID_ORDER", "KID_DREAMFRESH", "KID_EMA"): os.environ.pop(k, None)
@@ -61,6 +65,43 @@ def decode(X):
     T, n, _ = X.shape; a = np.zeros(n, np.int64); b = np.zeros(n, np.int64)
     for t in range(T): a += X[t, :, :10].argmax(1).astype(np.int64) * 10 ** t; b += X[t, :, 10:20].argmax(1).astype(np.int64) * 10 ** t
     return a, b, X[0, :, 20:].argmax(1)
+
+
+def real_brain(st):
+    """Г5 на самом выгружаемом мозге (п. 9): сами веса из state, как выгрузка; сверка JS с Python и день на телефоне."""
+    z = np.load(os.path.join(st, "state.npz")); meta = json.load(open(os.path.join(st, "meta.json")))
+    KEYS = ("Wz", "Uz", "bz", "Wr", "Ur", "br", "Wn", "Un", "bn", "Wo", "bo")
+    H, IN = z["kid.Uz"].shape[0], z["kid.Wz"].shape[0]; nb = IN - 20; order = meta.get("order", "lsb")
+    assert 0 < nb <= kid2.F, ("мозг знает задач больше, чем страница", nb, kid2.F)
+    out = os.path.join(TMP, "real_brain.json")
+    subprocess.run([sys.executable, os.path.join(HERE, "export_phone2.py"), st, out], check=True, capture_output=True)
+    rng = np.random.default_rng(11); groups, cases, W = [], [], []
+    for T in (1, 2, 3, 5, 7, 10, 13):  # только задачи, которые мозг знает: у страницы входы прочих задач — нулевые строки
+        fams = [int(f) for f in rng.integers(0, nb, 16)]; groups.append(kid2.batch(rng, fams, nd=T))
+    for X, Y in groups:
+        a, b, f = decode(X); w = (1 + 2 * rng.random(len(Y))).astype(np.float32); W.append(w)
+        cases.append({"T": int(X.shape[0]), "items": [[int(aa), int(bb), int(ff)] for aa, bb, ff in zip(a, b, f)], "y": [int(v) for v in Y], "w": [float(v) for v in w]})
+    kid2.H = H
+    o = node(HTML, out, {"cases": cases})
+    assert o["order"] == order, ("порядок чтения", o["order"], order)
+    kid2.ORDER = order; pn = kid2.orient(gru.GRU(np.random.default_rng(0))); kid2.ORDER = "lsb"
+    pn.p = {k: z[f"kid.{k}"].astype("<f4").astype(np.float64) for k in KEYS}  # выгрузка — float32
+    dP = dg = 0.; zero = True
+    for (X, Y), w, Pj, gj in zip(groups, W, o["P"], o["g"]):
+        Xs = X[:, :, :IN]; _, P = pn.fwd(Xs); dP = max(dP, float(np.abs(np.array(Pj) - P).max()))
+        g, _ = pn.grads(Xs, Y, w); num = den = 0.
+        for k, v in g.items():
+            a = np.array(gj[k])
+            if k in ("Wz", "Wr", "Wn"): zero &= not np.any(a[IN * H:]); a = a[:IN * H]  # строки идут подряд
+            num += float(((a.reshape(v.shape) - v) ** 2).sum()); den += float((v ** 2).sum())
+        dg = max(dg, (num / den) ** .5)
+    assert dP < 1e-4 and dg < 1e-4 and zero, ("Г5 на мозге: ответы, градиент, нулевые строки", dP, dg, zero)
+    o2 = node(HTML, out, {"days": 1}); sv = json.loads(o2["store"][o2["key"]])
+    assert sv["H"] == H and sv["day"] == 1 and f"нейронов {H}" in o2["who"] and len(o2["log"]) == 1, ("Г5 на мозге: день", sv.get("H"), sv.get("day"), o2["who"])
+    assert sv.get("nb") == nb and sv["stage"] <= nb - 1, ("Г5 на мозге: число задач мозга и урок", sv.get("nb"), sv.get("stage"), nb)
+    kid2.H = 90
+    return {"H": H, "inputs": IN, "tasks": nb, "order": order, "day": meta["day"], "stage": meta["stage"], "max_dP": dP, "max_rel_grad": dg,
+            "phone_day": {"stage": sv["stage"], "ood": o2["log"][-1]["ood"], "ig": o2["log"][-1]["ig"]}}
 
 
 def main():
@@ -157,6 +198,7 @@ def main():
     o8 = node(HTML, "-", {"saved": {KEY: s7}})
     assert "Сервер недоступен" in o8["status"] and "нейронов 180" in o8["who"] and "На телефоне: день 1" in o8["who"] and o8["p"] == o7["p"]
     res["H180_day"] = {"ood": o7["log"][-1]["ood"], "ig": o7["log"][-1]["ig"]}
+    if "--brain" in sys.argv: res["brain"] = real_brain(sys.argv[sys.argv.index("--brain") + 1])  # п. 9
     print(json.dumps({"ok": True, **res, "truth_checked": len(truth), "day_old_brain": "веса бит в бит", "ood_day1_new_vs_old": [ood_new, ood_old], "key": KEY, "ord0": ORD0, "df0": DF0}, ensure_ascii=False))
 
 
