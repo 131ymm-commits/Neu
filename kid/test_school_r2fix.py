@@ -12,7 +12,8 @@ meta.json kid6 (ступень 28, sd 795), а не из проверяемог�
  F6. Награда учителя (№ 10): жизнь с kid6 при NOAH_SUBJ=1 (KID_DAY 64) — открытие 28 → 29 при sd 796 без награды (n, r не тронуты,
      no_reward в hist); следующее открытие по сроку (15 дней) — награда 1/15 рычагу, без no_reward.
  F7. make_day.py --chain (№ 6): параметры дня 3 — сходится; каждый неверный параметр — код 1; в песочнице — смена предмета, рост, страница.
- F8. Длина дня (№ 7): в шаблоне — noah.py 450 и запись причины остановки; строка days.txt на 450 и 300 строках журнала."""
+ F8. Длина дня (№ 7): в шаблоне — noah.py 450 и запись причины остановки; строка days.txt на 450 и 300 строках журнала.
+ F9. Тень весов в мере (апгрейд № 50 поиска 16.12, описательно): kid_ema на мозге конца дня 2 — пересчётом."""
 import json, os, re, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 ENV = {k: v for k, v in os.environ.items() if not k.startswith(("NOAH_", "KID_"))}
@@ -134,6 +135,20 @@ print(json.dumps({"codes": codes, "n": len(FS), "shape": [len(FS[0][0]), len(FS[
 """, {"NOAH_SUBJ": "2"})
 check("F4б. свежие наборы при двух предметах — задачи текущего предмета 35–40: на задачу 7 длин 1–7 по 100, 4 длины 4–7 по 200, 10 цифр 300",
       q == {"codes": list(range(35, 41)), "n": 6, "shape": [7, 4, 300], "y17": [100] * 7, "y47": [200] * 4}, q or r.stderr[-400:])
+
+# F9. Тень весов в мере (апгрейд № 50, описательно): на мозге конца дня 2 — пересчётом задачи 0 и 32 по kid2 (как проверка тени в жизни)
+q, r = sub(r"""
+import json, sys
+import numpy as np
+sys.path.insert(0, sys.argv[1]); import school_read as SR
+K = SR.K; S = SR.sets(); m = SR.measure(sys.argv[2], S)
+nets, meta = K.load(sys.argv[2]); sh = K.orient(K._net()(np.random.default_rng(0))); sh.p = nets["kid"].ema
+acc = lambda f: float((sh.fwd(S[f][2][0])[1].argmax(1) == S[f][2][1]).mean())
+print(json.dumps({"has": "kid_ema" in m, "n": len(m["kid_ema"]["per"]), "a0": [m["kid_ema"]["per"][0]["acc10"], acc(0)], "a32": [m["kid_ema"]["per"][32]["acc10"], acc(32)],
+                  "differs": any(m["kid_ema"]["per"][f] != m["kid"]["per"][f] for f in range(len(m["kid"]["per"]))), "grp": sorted(m["kid_ema"]["groups"])}))
+""", {"NOAH_SUBJ": "1"}, D2)
+check("F9. тень весов: в мере есть kid_ema по всем 35 задачам; задачи 0 и 32 (10 цифр) — пересчётом тенью; тень не равна сырым весам",
+      q is not None and q["has"] and q["n"] == 35 and q["a0"][0] == q["a0"][1] and q["a32"][0] == q["a32"][1] and q["differs"] and "subj1" in q["grp"], q or r.stderr[-400:])
 
 # F5. Дни на последней ступени всего (заглушки мер)
 q, r = sub(STUB + r"""

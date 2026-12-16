@@ -41,6 +41,8 @@ M = [
     ("A31", TP, '"kid/test_school_r2fix.py --all"', '"kid/test_noah.py"', "моя самопроверка не в задании"),
     ("A32", TP, "sed 's/^school_d0*//'", "sed 's/^school_d//'", "номер дня с нулём (для make_day эквивалент: int('04') = 4)"),
     ("A33", TP, "sed 's/^school_d0*//'", "sed 's/^school_//'", "номер дня с буквой d"),
+    ("A34", SR, 'sh.p = nets["kid"].ema', 'sh.p = nets["kid"].p', "тень = сырые веса"),
+    ("A35", SR, 'sh = K.orient(K._net()(np.random.default_rng(0)))', 'sh = K._net()(np.random.default_rng(0))', "тень без порядка чтения msb"),
 ]
 ENV = {k: v for k, v in os.environ.items() if not k.startswith(("NOAH_", "KID_"))}
 ENV.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", PYTHONDONTWRITEBYTECODE="1")

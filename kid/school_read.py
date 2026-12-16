@@ -86,6 +86,9 @@ def measure(path, S):
     res = {"day": meta["day"], "stage": meta["stage"], "H": int(K.H), "subj": meta.get("subj", 0), "grows": meta.get("grows", {}), "sd": meta.get("sd")}
     for who in ("kid", "twin"):
         per = per_task(nets[who], S); res[who] = {"per": per, "groups": groups(per, meta["stage"])}
+    if hasattr(nets["kid"], "ema"):  # апгрейд № 50 (16.12.2026): тень весов EMA на тех же наборах — описательно, решений по ней нет
+        sh = K.orient(K._net()(np.random.default_rng(0))); sh.p = nets["kid"].ema
+        pe = per_task(sh, S); res["kid_ema"] = {"per": pe, "groups": groups(pe, meta["stage"])}
     codes, FS = fresh_sets()
     if codes:  # SCHOOL р2 № 9: подтверждение освоения на свежих наборах (малыш, задачи текущего предмета)
         pf = per_task(nets["kid"], FS); res["kid_fresh"] = {"codes": codes, "over_len": [x["acc47"] - x["guess47_len"] for x in pf]}
@@ -188,6 +191,12 @@ def show(o):
     for c in o["curve"]:
         print(f"  {c['day']}: " + " ".join("—" if v is None else f"{v:.2f}" for v in c["new_acc17"]) + f"; {c['old_ood10']:.4f}; {c['ignorance']:.4f}; {c['self_deception']:.4f}")
     print(f"Забывание в последний день (лучшее − нынешнее; смещено вверх колебаниями): малыш {o['forgetting_last']['kid']:.4f}, близнец {o['forgetting_last']['twin']:.4f}")
+    if "kid_ema" in b:  # апгрейд № 50: тень весов против сырых — описательно
+        e, y = b["kid_ema"]["groups"], b["kid"]["groups"]; cur = max(o["subj_codes"], key=int) if o["subj_codes"] else None
+        print(f"Тень весов (EMA, конец дня; описательно): прежние 24 на 10 цифрах {e['old']['acc10']:.4f} (сырые {y['old']['acc10']:.4f}); "
+              f"матрицы 4–7 {e['mm']['acc47']:.4f} ({y['mm']['acc47']:.4f}); самообман {e['self_open']:.4f} ({y['self_open']:.4f})"
+              + (f"; предмет {cur}: над угадыванием по длинам {e[f'subj{cur}']['over_len']:.4f} ({y[f'subj{cur}']['over_len']:.4f}),"
+                 f" минимум {e[f'subj{cur}']['min_over_len']:.4f} ({y[f'subj{cur}']['min_over_len']:.4f})" if cur else ""))
     g = o["gate"]; print("Ворота телефона:", "ПРОЙДЕНЫ" if g["pass"] else "НЕ ПРОЙДЕНЫ")
     for k, v in g["checks"].items(): print(f"  {'да ' if v else 'нет'} {k}")
     for u in o["unlocks"]: print(f"Открыт урок «{u['name']}» в день {u['day']}: {u['reason']} (проверка учителя {u['acc']:.3f}, дней на ступени {u['days_on_stage']})")
