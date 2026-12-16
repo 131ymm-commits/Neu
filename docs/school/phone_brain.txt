@@ -1,0 +1,5 @@
+# Мозг на телефоне — опора ворот школы (README §8.1) и параметр REF учебного дня (make_day.py --chain, SCHOOL р2 № 6).
+# Строка 1 — состояние мозга; строка 2 — его выгрузка, которую читает страница (apps/phone/index.html, SRC).
+# Меняется тем же коммитом, что SRC страницы, после выгрузки мозга школы (docs/school/jobs/noah_phone.sh).
+gha_out/kid6_grow/state
+gha_out/kid6_export/brain.json

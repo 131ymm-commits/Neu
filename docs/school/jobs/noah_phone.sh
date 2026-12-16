@@ -10,11 +10,17 @@ pip install -q numpy
 # Ворота второй редакции (README §8.1, поле gate_phone): опора — мозг, который сейчас на телефоне. __SUMDIR__ — папка сводки с этим полем
 # (с дня 2 — gha_out/__DAY__; день 1 шёл со сводкой первой редакции — для него папка задания пересчёта gha_out/school_d01_v2).
 python3 -c "import json; g=json.load(open('__SUMDIR__/summary.json'))['gate_phone']; print('ворота второй редакции:', g['pass'], g['checks']); assert g['pass']"
+# SCHOOL р2: сводка — того самого мозга, который выгружается (день и урок конца сводки = meta.json выгружаемого состояния)
+python3 -c "import json; s=json.load(open('__SUMDIR__/summary.json'))['end']; m=json.load(open('$ST/meta.json')); print('сводка: день', s['day'], 'урок', s['stage'], '; мозг: день', m['day'], 'урок', m['stage']); assert (s['day'], s['stage']) == (m['day'], m['stage']), 'сводка не того мозга'"
 # Г6 (README §4) механически: этап «замысел» школы закрыт (раунд проверяющего и вердикты автора), и код, давший мозг (ревизия дня),
 # и код, посчитавший ворота (ревизия сводки), совпадают по хешам файлов с кодом, который проверял раунд (hashes.txt в папках раундов
 # SCHOOL). Иначе — новый раунд, затем выгрузка.
 python3 tools/reviewer_track.py --stage SCHOOL замысел | tee "$OUT/g6_lock.txt"
-for D in gha_out/__DAY__ __SUMDIR__; do
+# SCHOOL р2: мозг — итог всех учебных дней от kid6, а не одного последнего: хеши сверяются для каждого дня школы до __DAY__ включительно
+N=$(echo __DAY__ | grep -oE '[0-9]+$')
+for D in gha_out/school_d[0-9][0-9] __SUMDIR__; do
+  n=$(basename "$D" | grep -oE '^school_d[0-9]+$' | grep -oE '[0-9]+$' || true)
+  if [ -n "$n" ] && [ "$((10#$n))" -gt "$((10#$N))" ]; then continue; fi
   REV=$(grep -E '^[0-9a-f]{40}$' "$D/revision.txt" | tail -1)
   for f in kid/noah.py kid/kid2.py kid/gru.py kid/dup.py kid/subjects.py kid/school_read.py; do
     h=$(git rev-parse "$REV:$f"); grep -qs "^$h $f\$" reviewer/rounds/*_SCHOOL_*/hashes.txt || { echo "Г6: $f ($h, ревизия $D) в раундах проверяющего не значится"; exit 1; }

@@ -1,0 +1,22 @@
+--- a/docs/school/jobs/school_day.sh	2026-12-16 11:44:57.980242853 +0000
++++ b/docs/school/jobs/school_day.sh	2026-12-16 11:44:57.997393107 +0000
+@@ -6,7 +6,7 @@
+ # задачи нынешнего предмета по их ошибке, а не одна последняя задача (находка 4 SCHOOL р1).
+ # Сводка: ход дня — против начала дня; ворота второй редакции (README §8.1) — против мозга на телефоне (__REF__);
+ # правило смены предмета (README §8.2) — со сводкой прошлого дня (__PREVSUM__).
+-# Самопроверки: kid/test_noah.py и дополнение проверяющего kid/test_noah_r1.py (копия reviewer/rounds/2026-12-16_SCHOOL_1/test_noah_r1.py).
++# Самопроверки: kid/test_noah.py и дополнения проверяющего kid/test_noah_r1.py, kid/test_noah_r2.py (копии из reviewer/rounds/2026-12-16_SCHOOL_1 и _2).
+ # Бюджет жизни __MIN__ минут: жизнь, две самопроверки и сводка вместе — не больше половины предела шага 340 минут (правило запаса вдвое).
+ set -euo pipefail
+ OUT="$1"; ST="$OUT/state"; PREV=__PREV__; REF=__REF__; PREVSUM=__PREVSUM__
+@@ -18,6 +18,10 @@
+ tail -1 "$OUT/test_noah.txt"
+ env -u NOAH_SUBJ -u NOAH_GROWS -u NOAH_FINAL OMP_NUM_THREADS=1 python3 kid/test_noah_r1.py --all > "$OUT/test_noah_r1.txt" 2>&1 || { echo "дополнение самопроверки не прошло"; tail -25 "$OUT/test_noah_r1.txt"; exit 1; }
+ tail -1 "$OUT/test_noah_r1.txt"
++# SCHOOL р2: дополнение проверяющего kid/test_noah_r2.py (копия reviewer/rounds/2026-12-16_SCHOOL_2/test_noah_r2.py; ~50 с) —
++# жизнь с NOAH_FINAL на последней ступени, проводка сводки, ворота второй редакции и смена на заглушках настоящей формы
++env -u NOAH_SUBJ -u NOAH_GROWS -u NOAH_FINAL OMP_NUM_THREADS=1 python3 kid/test_noah_r2.py --all > "$OUT/test_noah_r2.txt" 2>&1 || { echo "дополнение самопроверки р2 не прошло"; tail -25 "$OUT/test_noah_r2.txt"; exit 1; }
++tail -1 "$OUT/test_noah_r2.txt"
+ export NOAH_SUBJ=__SUBJ__ NOAH_GROWS=__GROWS__ NOAH_FINAL=subject
+ mkdir -p "$ST"; cp "$PREV/state.npz" "$PREV/meta.json" "$ST/"
+ date -u +"жизнь с %H:%M:%S UTC"

@@ -125,8 +125,9 @@ def run(days, out, state, budget):
                               "ood": float(np.mean([ev[f]["ood"] for f in seen]))}
         meta["sd"] += 1
         if st < K.F - 1 and (rec["kid"]["per"][st]["acc"] >= K.MASTER or meta["sd"] >= K.MAXSTAGE):
-            T = meta["teacher"]; i = T["cur"]; T["n"][i] += 1; T["r"][i] += 1 / meta["sd"]
-            T["hist"].append({"stage": st, "arm": T["arms"][i], "days": meta["sd"]})
+            T = meta["teacher"]; i = T["cur"]; paid = not SUBJ or meta["sd"] <= K.MAXSTAGE  # NOAH: SCHOOL р2 № 10 — в школе ступень дольше срока
+            if paid: T["n"][i] += 1; T["r"][i] += 1 / meta["sd"]  # NOAH: была последней до нового предмета; её длину задаёт школа, а не рычаг — без награды (без NOAH_SUBJ — как kid2)
+            T["hist"].append({"stage": st, "arm": T["arms"][i], "days": meta["sd"], **({} if paid else {"no_reward": True})})  # NOAH
             tot = sum(T["n"]); ucb = [(T["r"][j] / T["n"][j] + .3 * np.sqrt(np.log(tot + 1) / T["n"][j])) if T["n"][j] else 9 for j in range(len(T["arms"]))]
             T["cur"] = int(np.argmax(ucb)); rec["teacher"] = {"arm_used": T["arms"][i], "days": meta["sd"], "next_arm": T["arms"][T["cur"]]}
             meta["stage"] += 1; meta["sd"] = 0; rec["unlocked"] = K.FAM[meta["stage"]][0]

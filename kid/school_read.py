@@ -28,6 +28,8 @@ GATE = {"old10_drop": .02, "mm47_drop": .02, "self_max": .01, "new_over_guess": 
 GATE2 = {"old10_drop": .02, "old10_task_drop": .1, "mm47_drop": .02, "mm47_task_drop": .1, "self_max": .01, "cur_over_len": .2,
          "cur_task_over_len": .05, "prev_subj_drop": .02}  # README §8.1
 SWITCH = {"mastery_min": .2, "stall_delta": .01}  # README §8.2
+EPS = 1e-9  # SCHOOL р2: доли — кратные 1/300, 1/800, 1/200; «≥ / ≤» README на точной границе не должны решаться ошибкой округления float
+FRESH_SEED = 16122027  # SCHOOL р2 № 9: освоение подтверждается на свежих наборах задач текущего предмета (README §8.2)
 
 
 def sets(seed=16122026):
@@ -36,6 +38,13 @@ def sets(seed=16122026):
     for f in range(K.F):
         out.append(([K.batch(r, [f] * 100, nd=d) for d in range(1, 8)], [K.batch(r, [f] * 200, nd=d) for d in range(4, 8)], K.batch(r, [f] * 300, nd=10)))
     return out
+
+
+def fresh_sets(seed=FRESH_SEED):
+    """Свежие наборы задач текущего предмета (SCHOOL р2 № 9): то же устройство, что sets(), другое зерно; только коды предмета."""
+    if not SUBJ_CODES: return [], []
+    codes = SUBJ_CODES[max(SUBJ_CODES)]; r = np.random.default_rng(seed)
+    return codes, [([K.batch(r, [f] * 100, nd=d) for d in range(1, 8)], [K.batch(r, [f] * 200, nd=d) for d in range(4, 8)], K.batch(r, [f] * 300, nd=10)) for f in codes]
 
 
 def major(ys): ys = np.concatenate(ys); return float(np.bincount(ys, minlength=K.C).max() / len(ys))
@@ -74,9 +83,12 @@ def groups(per, stage):
 
 def measure(path, S):
     nets, meta = K.load(path)  # H — из состояния; мерить сразу после загрузки (у начала и конца дня H может быть разным)
-    res = {"day": meta["day"], "stage": meta["stage"], "H": int(K.H), "subj": meta.get("subj", 0), "grows": meta.get("grows", {})}
+    res = {"day": meta["day"], "stage": meta["stage"], "H": int(K.H), "subj": meta.get("subj", 0), "grows": meta.get("grows", {}), "sd": meta.get("sd")}
     for who in ("kid", "twin"):
         per = per_task(nets[who], S); res[who] = {"per": per, "groups": groups(per, meta["stage"])}
+    codes, FS = fresh_sets()
+    if codes:  # SCHOOL р2 № 9: подтверждение освоения на свежих наборах (малыш, задачи текущего предмета)
+        pf = per_task(nets["kid"], FS); res["kid_fresh"] = {"codes": codes, "over_len": [x["acc47"] - x["guess47_len"] for x in pf]}
     return res
 
 
@@ -98,20 +110,22 @@ def gate(a, b):
     return {"checks": g, "pass": all(g.values()), "rule": GATE}
 
 
-def gate_phone(r, b):
-    """Вторая редакция ворот (README §8.1): r — опора (мозг на телефоне), b — конец дня. Средние, худшая задача, угадывание по длинам."""
+def gate_phone(r, b, left=None):
+    """Вторая редакция ворот (README §8.1): r — опора (мозг на телефоне), b — конец дня. Средние, худшая задача, угадывание по длинам.
+    left — уровни прежних предметов в день ухода {"k": разность} (SCHOOL р2 № 1): пол Г4п — max(опора, уровень ухода) − 0,02."""
     pr, pb = r["kid"]["per"], b["kid"]["per"]; gr, gb = r["kid"]["groups"], b["kid"]["groups"]; cur = max(SUBJ_CODES) if SUBJ_CODES else None
     wo = max(pr[f]["acc10"] - pb[f]["acc10"] for f in OLD); wm = max(pr[f]["acc47"] - pb[f]["acc47"] for f in MM)
+    floor = {k: max([gr[f"subj{k}"]["over_len"]] + ([float(left[str(k)])] if left and str(k) in left else [])) - GATE2["prev_subj_drop"] for k in SUBJ_CODES if k != cur}
     g = {"Г1 прежние 24 на 10 цифрах: среднее не ниже опоры больше чем на 0,02, ни одна задача — больше чем на 0,1":
-             gb["old"]["acc10"] >= gr["old"]["acc10"] - GATE2["old10_drop"] and wo <= GATE2["old10_task_drop"],
+             gb["old"]["acc10"] >= gr["old"]["acc10"] - GATE2["old10_drop"] - EPS and wo <= GATE2["old10_task_drop"] + EPS,
          "Г2 матрицы на длинах 4–7: среднее не ниже опоры больше чем на 0,02, ни одна задача — больше чем на 0,1":
-             gb["mm"]["acc47"] >= gr["mm"]["acc47"] - GATE2["mm47_drop"] and wm <= GATE2["mm47_task_drop"],
-         "Г3 самообман на открытых задачах не больше 0,01": gb["self_open"] <= GATE2["self_max"],
+             gb["mm"]["acc47"] >= gr["mm"]["acc47"] - GATE2["mm47_drop"] - EPS and wm <= GATE2["mm47_task_drop"] + EPS,
+         "Г3 самообман на открытых задачах не больше 0,01": gb["self_open"] <= GATE2["self_max"] + EPS,
          "Г4 текущий предмет: точность 4–7 выше угадывания по длинам — в среднем на 0,2, у каждой задачи на 0,05":
-             cur is not None and gb[f"subj{cur}"]["over_len"] >= GATE2["cur_over_len"] and gb[f"subj{cur}"]["min_over_len"] >= GATE2["cur_task_over_len"],
-         "Г4п прежние предметы школы: не ниже опоры больше чем на 0,02":
-             all(gb[f"subj{k}"]["over_len"] >= gr[f"subj{k}"]["over_len"] - GATE2["prev_subj_drop"] for k in SUBJ_CODES if k != cur)}
-    return {"checks": g, "pass": all(g.values()), "rule": GATE2, "worst_old10_drop": wo, "worst_mm47_drop": wm,
+             cur is not None and gb[f"subj{cur}"]["over_len"] >= GATE2["cur_over_len"] - EPS and gb[f"subj{cur}"]["min_over_len"] >= GATE2["cur_task_over_len"] - EPS,
+         "Г4п прежние предметы школы: не ниже опоры и уровня в день ухода больше чем на 0,02":
+             all(gb[f"subj{k}"]["over_len"] >= floor[k] - EPS for k in floor)}
+    return {"checks": g, "pass": all(g.values()), "rule": GATE2, "prev_subj_floor": {str(k): v for k, v in floor.items()}, "worst_old10_drop": wo, "worst_mm47_drop": wm,
             "worst_old10_task": OLD[int(np.argmax([pr[f]["acc10"] - pb[f]["acc10"] for f in OLD]))], "self_open_signed": gb["self_open_s"]}
 
 
@@ -121,8 +135,10 @@ def switch(a, b, prev=None):
     if not SUBJ_CODES: return None
     cur = max(SUBJ_CODES); sa, sb = a["kid"]["groups"][f"subj{cur}"], b["kid"]["groups"][f"subj{cur}"]; d = sb["over_len"] - sa["over_len"]
     ps = (prev or {}).get("switch") or {}; stall_prev = ps.get("stall_today") if ps.get("subject") == cur else None
-    mastery = sb["min_over_len"] >= SWITCH["mastery_min"]; stall = d < SWITCH["stall_delta"]
-    return {"subject": cur, "min_over_len": sb["min_over_len"], "mean_over_len": sb["over_len"], "delta": d, "mastery": bool(mastery),
+    fr = b.get("kid_fresh"); fresh_min = min(fr["over_len"]) if fr and fr.get("codes") == SUBJ_CODES[cur] else None  # SCHOOL р2 № 9
+    mastery = sb["min_over_len"] >= SWITCH["mastery_min"] - EPS and (fresh_min is None or fresh_min >= SWITCH["mastery_min"] - EPS)
+    stall = d < SWITCH["stall_delta"] - EPS
+    return {"subject": cur, "min_over_len": sb["min_over_len"], "fresh_min_over_len": fresh_min, "mean_over_len": sb["over_len"], "delta": d, "mastery": bool(mastery),
             "stall_today": bool(stall), "stall_prev": stall_prev, "switch": bool(mastery or (stall and stall_prev is True)), "rule": SWITCH}
 
 
@@ -134,6 +150,9 @@ def unlocks(log):
 
 def summary(start, end, logp, ref=None, prev=None):
     S = sets(); a = measure(start, S); b = measure(end, S); r = measure(ref, S) if ref and ref != start else a
+    left = dict((prev or {}).get("subjects_left") or {}); psw = (prev or {}).get("switch") or {}
+    if psw.get("switch") and (prev or {}).get("end"):  # SCHOOL р2 № 1: вчера предмет сменился — его уровень на конец вчерашнего дня
+        left[str(psw["subject"])] = prev["end"]["kid"]["groups"][f"subj{psw['subject']}"]["over_len"]
     log = [json.loads(x) for x in open(logp)]; codes = SUBJ_CODES[max(SUBJ_CODES)] if SUBJ_CODES else MM
     last = [r_["day"] for r_ in log if r_["stage"] == K.F - 1]
     return {"start": a, "end": b, "names": [n for n, _ in K.FAM], "subj_codes": {str(k): v for k, v in SUBJ_CODES.items()},
@@ -142,8 +161,10 @@ def summary(start, end, logp, ref=None, prev=None):
             "forgetting_last": {"kid": log[-1]["kid"]["forgetting"], "twin": log[-1]["twin"]["forgetting"]} if log else None,
             "curve": curve(log, codes), "gate": gate(a, b),
             "ref": {"path": ref or start, "day": r["day"], "H": r["H"]} if r is not a else {"path": start, "day": a["day"], "H": a["H"], "is_start": True},
-            "ref_measure": r if r is not a else None, "gate_phone": gate_phone(r, b), "switch": switch(a, b, prev), "unlocks": unlocks(log),
-            "last_stage": {"first_day": last[0] if last else None, "days": len(last)}}
+            "ref_measure": r if r is not a else None, "gate_phone": gate_phone(r, b, left), "switch": switch(a, b, prev), "unlocks": unlocks(log),
+            "subjects_left": left, "last_stage": {"first_day": last[0] if last else None, "days": len(last)},
+            # SCHOOL р2 № 11: last_stage — сегодняшние дни на последней ступени; всего на ней (README §8.4) — по meta.sd конца дня
+            "last_stage_total": {"opened_day": b["day"] - b["sd"] + 1, "days": b["sd"]} if b.get("sd") and b["stage"] == K.F - 1 else None}
 
 
 def show(o):
@@ -170,9 +191,11 @@ def show(o):
     g = o["gate"]; print("Ворота телефона:", "ПРОЙДЕНЫ" if g["pass"] else "НЕ ПРОЙДЕНЫ")
     for k, v in g["checks"].items(): print(f"  {'да ' if v else 'нет'} {k}")
     for u in o["unlocks"]: print(f"Открыт урок «{u['name']}» в день {u['day']}: {u['reason']} (проверка учителя {u['acc']:.3f}, дней на ступени {u['days_on_stage']})")
-    ls = o["last_stage"]; print(f"Последняя ступень: с дня {ls['first_day']}, дней на ней {ls['days']}")
+    ls = o["last_stage"]; lt = o.get("last_stage_total")
+    print(f"Последняя ступень: сегодня с дня {ls['first_day']}, дней {ls['days']}" + (f"; всего — с дня {lt['opened_day']}, дней {lt['days']}" if lt else ""))
     sw = o["switch"]
     if sw: print(f"Смена предмета {sw['subject']} (README §8.2): минимум по задачам {sw['min_over_len']:.4f}, среднее {sw['mean_over_len']:.4f} (за день {sw['delta']:+.4f});"
+                 f" на свежих наборах {('—' if sw.get('fresh_min_over_len') is None else format(sw['fresh_min_over_len'], '.4f'))};"
                  f" освоение — {'да' if sw['mastery'] else 'нет'}, застой сегодня — {'да' if sw['stall_today'] else 'нет'}, вчера — {sw['stall_prev']}; менять — {'да' if sw['switch'] else 'нет'}")
     g2 = o["gate_phone"]; print(f"Ворота телефона, вторая редакция (README §8.1; опора — день {o['ref']['day']}, H {o['ref']['H']}):", "ПРОЙДЕНЫ" if g2["pass"] else "НЕ ПРОЙДЕНЫ")
     for k, v in g2["checks"].items(): print(f"  {'да ' if v else 'нет'} {k}")
