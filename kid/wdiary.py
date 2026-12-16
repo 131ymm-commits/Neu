@@ -31,7 +31,7 @@
 сырое ‖малыш − близнец‖ / ‖малыш‖ и после калибровки без перестановки.
 Пробы — свои зёрна (не наборы ворот школы и не проверка учителя): задачи, открытые у A (коды до min(stage, F − 1) включительно), длины 1–7.
 """
-import argparse, json, os, sys
+import argparse, ast, json, os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wsym
@@ -83,6 +83,16 @@ def sub(pb, pa):
 
 def norm(d, keys=KEYS):
     return float(np.sqrt(sum(float((d[k] ** 2).sum()) for k in keys)))
+
+
+def meta_bounds(meta):
+    """Границы роста из meta.json снимка (раунд проверяющего WEIGHTS-01 р1, № 7): цепочка без kid5 иначе теряет блоки.
+    grown — удвоение H (dup.double: прежние H/2 нейронов, новые в конец); grows — +k нейронов в конец на каждой ступени."""
+    b = set(); g = meta.get("grown"); gs = meta.get("grows") or {}
+    if isinstance(g, dict) and isinstance(g.get("kid"), dict): b.add(int(g["kid"]["H"]) // 2)
+    if isinstance(gs, str): gs = ast.literal_eval(gs)
+    for v in gs.values(): b.add(int(v["kid"]["H"]) - int(v["k"]))
+    return b
 
 
 def hblocks(chainH, H):
@@ -381,7 +391,7 @@ def cur_codes(meta, F):
 
 def run(paths, K, n_probes=2000, seed=16122028, who=("kid", "twin"), do3f=True):
     S = [snap(p) for p in paths]; order = K.ORDER; rng = np.random.default_rng(seed)
-    chainH = [dims(s["kid"]["p"])[1] for s in S]
+    chainH = sorted({dims(s["kid"]["p"])[1] for s in S}.union(*[meta_bounds(s["meta"]) for s in S]))
     out = {"seed": seed, "n_probes": n_probes, "order": order, "chain": [], "norms": [], "pairs": [], "triples": [], "same_day": []}
     for s in S:
         IN, H = dims(s["kid"]["p"]); m = s["meta"]
