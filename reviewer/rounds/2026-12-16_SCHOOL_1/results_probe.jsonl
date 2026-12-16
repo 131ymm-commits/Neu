@@ -21,3 +21,4 @@
 {"id": "N54", "file": "kid/noah.py", "parts": ["P1", "P2", "P3", "P4", "P7"], "diff": [], "detail": {}}
 {"id": "L06", "file": "kid/noah.py", "parts": ["P1", "P2", "P3", "P4", "P7"], "diff": [], "detail": {}}
 {"id": "L08", "file": "kid/noah.py", "parts": ["P1", "P2", "P3", "P4", "P7"], "diff": ["P3"], "detail": {"P3": {"H": 180, "arrays": "203556ade87c92db", "log": "3dd510c9e97d5541", "log_lines": 2, "meta": "e4c64975c08e27fd", "out_files": ["log.jsonl"], "sd": 1, "stage": 28}}}
+{"id": "L10", "file": "kid/noah.py", "parts": ["P1", "P2", "P3", "P4", "P7"], "diff": ["P4"], "detail": {"P4": {"budget_days": 3, "memn64": {"H": 210, "arrays": "60276bf45d1a1039", "log": "0b8e2ff028e069b1", "log_lines": 3, "meta": "59b143036686082c", "sd": 2, "stage": 29}}}}
