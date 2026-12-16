@@ -247,14 +247,18 @@ check("8е. отказы: NOAH_FINAL без предмета школы; NOAH_FI
       (r12.stderr[-150:], r13.stderr[-150:]))
 if r5.returncode == 0:
     js2, js3 = os.path.join(tmp, "sum_ref.json"), os.path.join(tmp, "sum_empty.json"); empty = os.path.join(tmp, "empty.jsonl"); open(empty, "w").close()
-    r14 = subprocess.run([sys.executable, os.path.join(HERE, "school_read.py"), st5, st5, os.path.join(st5, "log.jsonl"), "--json", js2, "--ref", KID6], cwd=ROOT,
+    # SCHOOL р4 № 2: сводка сверяет журнал с днями мер начала и конца — начало теперь копия kid6 (день 5640) в другой папке, конец — st5
+    # (к этому месту — 3 дня: 5а и 5е), журнал — его дни; опора --ref — сам kid6 (другой путь — мерится отдельно). Было: начало = конец = st5
+    k6s = os.path.join(tmp, "k6_start"); os.makedirs(k6s, exist_ok=True)
+    for fn in ("state.npz", "meta.json"): shutil.copy(os.path.join(KID6, fn), k6s)
+    r14 = subprocess.run([sys.executable, os.path.join(HERE, "school_read.py"), k6s, st5, os.path.join(st5, "log.jsonl"), "--json", js2, "--ref", KID6], cwd=ROOT,
                          env=dict(ENV, **S1), capture_output=True, text=True, timeout=1800)
     o2 = json.load(open(js2)) if r14.returncode == 0 else {}
     check("8ж. опора --ref: ворота второй редакции считаются против kid6 (день 5640), начало дня — отдельно; текст обеих редакций в печати",
-          r14.returncode == 0 and o2["ref"]["day"] == 5640 and o2["ref_measure"] is not None and o2["start"]["day"] == o2["end"]["day"]
+          r14.returncode == 0 and o2["ref"]["day"] == 5640 and o2["ref_measure"] is not None and o2["start"]["day"] == 5640 and o2["end"]["day"] == json.load(open(os.path.join(st5, "meta.json")))["day"] > 5640
           and "Ворота телефона, вторая редакция" in r14.stdout and ("Ворота телефона: ПРОЙДЕНЫ" in r14.stdout) != ("Ворота телефона: НЕ ПРОЙДЕНЫ" in r14.stdout),
           r14.stderr[-300:])
-    r15 = subprocess.run([sys.executable, os.path.join(HERE, "school_read.py"), KID6, st5, empty, "--json", js3], cwd=ROOT,
+    r15 = subprocess.run([sys.executable, os.path.join(HERE, "school_read.py"), st5, st5, empty, "--json", js3], cwd=ROOT,  # SCHOOL р4 № 2: пустой журнал — при начале = конец
                          env=dict(ENV, **S1), capture_output=True, text=True, timeout=1800)
     check("8з. json пишется до печати: пустой журнал роняет печать, а сводка есть", r15.returncode != 0 and os.path.exists(js3) and "gate_phone" in json.load(open(js3)),
           r15.stderr[-200:])

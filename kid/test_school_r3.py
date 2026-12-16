@@ -21,7 +21,9 @@
 (README §8.11), каждая помечена «копия автора»:
  - заглушка python3 знает и новые самопроверки задания (kid/test_school_retry_r3.py, kid/test_school_r3fix.py);
  - сводка получает --days с числом дней жизни (SCHOOL р3 № 6): E8а ждёт «--days 450»;
- - E8б проверяет остановку и на трёх новых самопроверках (было шесть, стало девять)."""
+ - E8б проверяет остановку и на трёх новых самопроверках (было шесть, стало девять).
+Правки автора по SCHOOL р4 (16.12.2026), помечены «копия автора»: заглушка python3 в E8 знает kid/test_school_r4.py и kid/test_school_r4fix.py,
+E8б проверяет остановку и на них (стало одиннадцать); журнал E5 — дни 6290–6782 (сводка сверяет журнал с днями мер начала и конца, р4 № 2)."""
 import gzip, json, os, re, shutil, stat, subprocess, sys, tempfile
 from fractions import Fraction as Fr
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -124,9 +126,9 @@ import copy, os
 MS = {"A": meas(day=6289, sd=608), "B": meas(day=6782, sd=0)}
 SR.measure = lambda path, S: copy.deepcopy(MS[path]); SR.sets = lambda seed=16122026: None
 lg = os.path.join(sys.argv[2], "log_e5.jsonl")
-rec = {"day": 6782, "stage": F - 1, "kid": {"per": [{"acc": .9, "ood": .9}] * F, "ignorance": .1, "self_deception": 0., "forgetting": 0.},
-       "twin": {"per": [{"acc": .9, "ood": .9}] * F, "ignorance": .1, "self_deception": 0., "forgetting": 0.}}
-open(lg, "w").write(json.dumps(rec) + "\n")
+rec = lambda d: {"day": d, "stage": F - 1, "kid": {"per": [{"acc": .9, "ood": .9}] * F, "ignorance": .1, "self_deception": 0., "forgetting": 0.},
+                 "twin": {"per": [{"acc": .9, "ood": .9}] * F, "ignorance": .1, "self_deception": 0., "forgetting": 0.}}
+open(lg, "w").write("".join(json.dumps(rec(d)) + "\n" for d in range(6290, 6783)))  # копия автора (SCHOOL р4 № 2): журнал — дни 6290–6782, как дни мер; было одна строка дня 6782
 print(json.dumps({"floor_keys": sorted(g["prev_subj_floor"]), "g4p": chk(g, "Г4п"), "g4": chk(g, "Г4 "), "lst0": SR.summary("A", "B", lg)["last_stage_total"]}))
 """, {"NOAH_SUBJ": "2"}, tmp)
 check("E4. Г4п — только прежние предметы: пол — предмет 1; падение текущего предмета 2 против опоры Г4п не решает (его решает Г4)",
@@ -197,7 +199,7 @@ echo "$PWD|$*|SUBJ=${NOAH_SUBJ-unset}|GROWS=${NOAH_GROWS-unset}|FINAL=${NOAH_FIN
 case "$1" in
   -c) echo "numpy 0 python 0"; exit 0;;
   docs/school/jobs/make_day.py) echo "цепочка (заглушка)"; exit ${SHIM_CHAIN_RC:-0};;
-  kid/test_noah.py|kid/test_noah_r1.py|kid/test_noah_r2.py|kid/test_school_boundary_r2.py|docs/school/jobs/test_make_day.py|kid/test_school_r2fix.py|kid/test_school_r3.py|kid/test_school_retry_r3.py|kid/test_school_r3fix.py)
+  kid/test_noah.py|kid/test_noah_r1.py|kid/test_noah_r2.py|kid/test_school_boundary_r2.py|docs/school/jobs/test_make_day.py|kid/test_school_r2fix.py|kid/test_school_r3.py|kid/test_school_retry_r3.py|kid/test_school_r3fix.py|kid/test_school_r4.py|kid/test_school_r4fix.py)
     n=$(basename "$1" .py); if [ "${SHIM_FAIL:-}" = "$n" ]; then echo "ИТОГ: ЕСТЬ ПРОВАЛЫ"; exit 1; fi; echo "ИТОГ: всё прошло"; exit 0;;
   noah.py) for i in $(seq 1 ${SHIM_DAYS:-450}); do echo "{}" >> "$4/log.jsonl"; done; cp "$4/log.jsonl" "$3/log.jsonl"; cat "$4/state.npz" > "$3/noah_saw.txt"; exit 0;;
   kid/school_read.py) a=("$@"); for i in "${!a[@]}"; do if [ "${a[$i]}" = "--json" ]; then echo "{}" > "${a[$((i+1))]}"; fi; done; echo "сводка (заглушка)"; exit ${SHIM_SR_RC:-0};;
@@ -242,10 +244,10 @@ check("E8а. шаблон на стенде: цепочка → шесть са�
 stops = {}
 for name, sh in (("цепочка", {"SHIM_CHAIN_RC": 1}), ("сводка", {"SHIM_SR_RC": 1}),
                  *((t, {"SHIM_FAIL": t}) for t in ("test_noah", "test_noah_r1", "test_noah_r2", "test_school_boundary_r2", "test_make_day", "test_school_r2fix",
-                                                   "test_school_r3", "test_school_retry_r3", "test_school_r3fix"))):  # копия автора: и три новые
+                                                   "test_school_r3", "test_school_retry_r3", "test_school_r3fix", "test_school_r4", "test_school_r4fix"))):  # копия автора: и три новые; с SCHOOL р4 — и две его/мои
     rc_, calls_, _ = stand(**sh); stops[name] = [rc_ != 0, name == "сводка" or not any(c[1].startswith("noah.py") for c in calls_)]
-check("E8б. провал цепочки или любой из девяти самопроверок — задание падает до жизни; провал сводки — код ≠ 0",
-      all(v == [True, True] for v in stops.values()) and len(stops) == 11, stops)  # копия автора: было 6 самопроверок и 8 случаев
+check("E8б. провал цепочки или любой из одиннадцати самопроверок — задание падает до жизни; провал сводки — код ≠ 0",
+      all(v == [True, True] for v in stops.values()) and len(stops) == 13, stops)  # копия автора: было 6 самопроверок и 8 случаев; с р4 — 11 и 13
 dd = {}
 for n in (449, 400):
     _, _, rd_ = stand(SHIM_DAYS=n); dd[n] = (rd_("days.txt") or "").strip()

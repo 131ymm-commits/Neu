@@ -16,7 +16,9 @@ python3 kid/test_noah_r2.py [--all]   (без --all — до первого пр
  S5. сводка из командной строки на настоящих состояниях (начало — конец дня 1, конец — конец дня 2, опора kid6, --prev со вчерашним застоем):
      ворота v2 против опоры, первая редакция против начала, смена против начала и с --prev, последняя ступень по журналу, печать = json;
  S6. проводка summary на заглушках мер: какая мера идёт в какие ворота и в смену (опора, начало, конец различны и меняют решения);
- S7. точно на пороге (значения float ровно равны порогу): «≤» и «≥» README, а не строгие (рост ровно 0,01 — не застой)."""
+ S7. точно на пороге (значения float ровно равны порогу): «≤» и «≥» README, а не строгие (рост ровно 0,01 — не застой).
+Копия автора: правки 16.12.2026 (SCHOOL р4 № 2), помечены. S5 — «вчера застой» задаётся и через delta вчерашней сводки (сводка его пересчитывает).
+S6 — учебный день заглушки 450 дней (конец — день 460, журнал 11–460): порог застоя берёт дни мер, при 10 днях рост 0,005 застоем не был бы."""
 import gzip, json, os, shutil, subprocess, sys, tempfile
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
@@ -191,12 +193,12 @@ def meas(day, old10, mm47, s1, stage=34):
     p = per(old10, mm47, s1); g = SR.groups(p, stage)
     return {"day": day, "stage": stage, "H": 210, "subj": 1, "grows": {}, "kid": {"per": p, "groups": g}, "twin": {"per": p, "groups": g}}
 MS = {"START": meas(10, .90, .50, [.35, .5, .5, .5, .5, .47]), "REF": meas(1, .96, .60, [.35] + [.3] * 5, 28),
-      "END": meas(20, .91, .55, [.35] + [.5] * 5)}   # предмет 1 «точность 4–7 − угадывание по длинам»: начало 0,22; опора 0,0583; конец 0,225 (минимум 0,1)
+      "END": meas(460, .91, .55, [.35] + [.5] * 5)}  # копия автора (SCHOOL р4 № 2): конец — день 460 (учебный день 450 дней; было 20)   # предмет 1 «точность 4–7 − угадывание по длинам»: начало 0,22; опора 0,0583; конец 0,225 (минимум 0,1)
 SR.measure = lambda path, S: copy.deepcopy(MS[path]); SR.sets = lambda seed=16122026: None   # как настоящая мера: каждый раз новый объект
 lg = os.path.join(sys.argv[2], "log_s6.jsonl")
 rec = lambda d, st: {"day": d, "stage": st, "kid": {"per": [{"acc": .9, "ood": .9}] * 35, "ignorance": .1, "self_deception": 0., "forgetting": 0.},
                      "twin": {"per": [{"acc": .9, "ood": .9}] * 35, "ignorance": .1, "self_deception": 0., "forgetting": 0.}}
-open(lg, "w").write("\n".join(json.dumps(rec(d, 33 if d < 13 else 34)) for d in range(11, 21)) + "\n")
+open(lg, "w").write("\n".join(json.dumps(rec(d, 33 if d < 13 else 34)) for d in range(11, 461)) + "\n")  # копия автора: дни 11–460 (было 11–20)
 o = SR.summary("START", "END", lg, ref="REF", prev={"switch": {"subject": 1, "stall_today": True}})
 o2 = SR.summary("START", "END", lg, ref="START", prev=None)   # опора = начало дня (день 1 школы): мера не повторяется, поле помечено
 print(json.dumps({"gate": list(o["gate"]["checks"].values()), "gp": list(o["gate_phone"]["checks"].values()),
@@ -204,10 +206,10 @@ print(json.dumps({"gate": list(o["gate"]["checks"].values()), "gp": list(o["gate
                   "gp_start": list(o2["gate_phone"]["checks"].values())}))
 """, {"NOAH_SUBJ": "1"}, tmp)
 check("S6. проводка сводки (заглушки мер): первая редакция — против начала [да×4]; вторая — против опоры [нет, нет, да, да, да]; смена — против начала "
-      "(+0,005, застой; против опоры было бы +0,167) и с вчерашним застоем того же предмета — смена; поле опоры; последняя ступень — дни 13–20; "
+      "(+0,005, застой; против опоры было бы +0,167) и с вчерашним застоем того же предмета — смена; поле опоры; последняя ступень — дни 13–460 (копия автора: было 13–20); "
       "опора = начало: мера не повторяется, поле ref помечено is_start, вторая редакция против начала",
       q == {"gate": [True, True, True, True], "gp": [False, False, True, True, True], "sw": [True, True, .005], "ref": {"path": "REF", "day": 1, "H": 210},
-            "last": {"first_day": 13, "days": 8}, "ref_start": {"path": "START", "day": 10, "H": 210, "is_start": True}, "ref_measure_none": True,
+            "last": {"first_day": 13, "days": 448}, "ref_start": {"path": "START", "day": 10, "H": 210, "is_start": True}, "ref_measure_none": True,
             "gp_start": [True, True, True, True, True]}, q or r.stderr[-300:])
 
 # S7. ровно на границе (float точно равен порогу): «≤ 0,1», «≥ 0,05», «≥ 0,2» — пройдено; рост ровно 0,01 — не застой (README §8.1–8.2)
@@ -240,7 +242,7 @@ check("S7б. знаковый самообман открытых — по за�
 # S5. сводка из командной строки на настоящих состояниях: начало — конец дня 1, конец — конец дня 2, опора kid6, --prev — пересчёт дня 1
 # с «вчера застой» (того же предмета); журнал — журнал дня 2
 lg = os.path.join(tmp, "log2.jsonl"); open(lg, "w").write(gzip.open(LOG2, "rt").read())
-pv = json.load(open(V2)); pv["switch"]["stall_today"] = True; pvp = os.path.join(tmp, "prev.json"); json.dump(pv, open(pvp, "w"))
+pv = json.load(open(V2)); pv["switch"]["stall_today"] = True; pv["switch"]["delta"] = 0.0; pvp = os.path.join(tmp, "prev.json"); json.dump(pv, open(pvp, "w"))  # копия автора (SCHOOL р4 № 2): вчерашний застой сводка пересчитывает из delta и дней мер — «вчера застой» задаётся и через delta
 js = os.path.join(tmp, "s5.json")
 r = subprocess.run([sys.executable, os.path.join(HERE, "school_read.py"), D1, D2, lg, "--ref", KID6, "--prev", pvp, "--json", js], cwd=ROOT,
                    env=dict(ENV, NOAH_SUBJ="1"), capture_output=True, text=True, timeout=1800)

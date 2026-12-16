@@ -141,19 +141,34 @@ def gate_phone(r, b, left=None, left_tasks=None):
             "worst_old10_task": OLD[int(np.argmax([pr[f]["acc10"] - pb[f]["acc10"] for f in OLD]))], "self_open_signed": gb["self_open_s"]}
 
 
+def prev_stall(prev, cur):
+    """SCHOOL р4 № 2 (README §8.11): застой вчера — заново, сегодняшним правилом: delta вчерашней сводки против 0,01 · (end.day − start.day) / 450
+    её же мер, а не булево поле, посчитанное вчерашним правилом и вчерашним n. Другой предмет вчера — None (смена сбрасывает застой).
+    Поле вчерашней сводки берётся, только если в prev нет мер начала и конца или delta: так бывает лишь у заглушек самопроверок —
+    у настоящих сводок они есть всегда (summary пишет start, end и switch.delta)."""
+    ps = (prev or {}).get("switch") or {}
+    if ps.get("subject") != cur: return None, None
+    if not ("start" in prev and "end" in prev and ps.get("delta") is not None):
+        return ps.get("stall_today"), {"from": "поле вчерашней сводки", "stored": ps.get("stall_today")}
+    n = prev["end"]["day"] - prev["start"]["day"]; assert n > 0, ("вчерашняя сводка: дни мер не растут", n)
+    thr = SWITCH["stall_delta"] * n / SCHOOL_DAY
+    return bool(ps["delta"] < thr - EPS), {"from": "пересчёт", "delta": ps["delta"], "days": n, "threshold": thr, "stored": ps.get("stall_today")}
+
+
 def switch(a, b, prev=None, life_days=None):
     """Смена предмета (README §8.2): освоение — минимум по задачам «точность 4–7 минус угадывание по длинам» ≥ 0,2; застой — рост среднего
     за день меньше 0,01 два учебных дня подряд (прошлый день — из сводки --prev того же предмета). SCHOOL р3 № 6 (README §8.11): порог
-    застоя — 0,01 на 450 дней жизни, то есть 0,01 · life_days / 450, если учебный день остановил предохранитель; без life_days — 0,01."""
+    застоя — 0,01 на 450 дней жизни, то есть 0,01 · life_days / 450; без life_days — 0,01. SCHOOL р4 № 2: summary передаёт сюда дни между
+    мерами начала и конца (end.day − start.day), а не дни из командной строки; застой вчера — пересчёт сегодняшним правилом (prev_stall)."""
     if not SUBJ_CODES: return None
     cur = max(SUBJ_CODES); sa, sb = a["kid"]["groups"][f"subj{cur}"], b["kid"]["groups"][f"subj{cur}"]; d = sb["over_len"] - sa["over_len"]
-    ps = (prev or {}).get("switch") or {}; stall_prev = ps.get("stall_today") if ps.get("subject") == cur else None
+    stall_prev, prev_rule = prev_stall(prev, cur)
     fr = b.get("kid_fresh"); fresh_min = min(fr["over_len"]) if fr and fr.get("codes") == SUBJ_CODES[cur] else None  # SCHOOL р2 № 9
     mastery = sb["min_over_len"] >= SWITCH["mastery_min"] - EPS and (fresh_min is None or fresh_min >= SWITCH["mastery_min"] - EPS)
     thr = SWITCH["stall_delta"] * (life_days / SCHOOL_DAY if life_days else 1.); stall = d < thr - EPS
     return {"subject": cur, "min_over_len": sb["min_over_len"], "fresh_min_over_len": fresh_min, "mean_over_len": sb["over_len"], "delta": d, "mastery": bool(mastery),
             "stall_today": bool(stall), "stall_prev": stall_prev, "switch": bool(mastery or (stall and stall_prev is True)), "rule": SWITCH,
-            "life_days": life_days, "stall_threshold": thr}
+            "life_days": life_days, "stall_threshold": thr, "stall_prev_rule": prev_rule}
 
 
 def unlocks(log):
@@ -166,6 +181,11 @@ def summary(start, end, logp, ref=None, prev=None, life_days=None):
     log = [json.loads(x) for x in open(logp)]  # журнал — до мер: расхождение с --days видно сразу (SCHOOL р3 № 6)
     assert life_days is None or life_days == len(log), ("дни жизни задания и строки журнала расходятся", life_days, len(log))
     S = sets(); a = measure(start, S); b = measure(end, S); r = measure(ref, S) if ref and ref != start else a
+    # SCHOOL р4 № 2: дни учебного дня — между мерами начала и конца; журнал — ровно дни a.day + 1 … b.day по одному (смешанный журнал,
+    # пропуск или сдвиг — отказ). --days сверяется со строками журнала до мер (выше), строки — с днями мер здесь; порог застоя берёт дни мер
+    # и от пути вызова сводки (с --days или без) не зависит.
+    n_days = b["day"] - a["day"]; got = [r_["day"] for r_ in log]
+    assert got == list(range(a["day"] + 1, b["day"] + 1)), ("журнал не совпадает с днями мер начала и конца", a["day"], b["day"], len(got), got[:2], got[-2:])
     left = dict((prev or {}).get("subjects_left") or {}); psw = (prev or {}).get("switch") or {}
     left_tasks = dict((prev or {}).get("subjects_left_tasks") or {})
     if psw.get("switch") and (prev or {}).get("end"):  # SCHOOL р2 № 1: вчера предмет сменился — его уровень на конец вчерашнего дня
@@ -180,7 +200,7 @@ def summary(start, end, logp, ref=None, prev=None, life_days=None):
             "forgetting_last": {"kid": log[-1]["kid"]["forgetting"], "twin": log[-1]["twin"]["forgetting"]} if log else None,
             "curve": curve(log, codes), "gate": gate(a, b),
             "ref": {"path": ref or start, "day": r["day"], "H": r["H"]} if r is not a else {"path": start, "day": a["day"], "H": a["H"], "is_start": True},
-            "ref_measure": r if r is not a else None, "gate_phone": gate_phone(r, b, left, left_tasks), "switch": switch(a, b, prev, life_days), "unlocks": unlocks(log),
+            "ref_measure": r if r is not a else None, "gate_phone": gate_phone(r, b, left, left_tasks), "switch": switch(a, b, prev, n_days), "unlocks": unlocks(log),
             "subjects_left": left, "subjects_left_tasks": left_tasks, "last_stage": {"first_day": last[0] if last else None, "days": len(last)},
             # SCHOOL р2 № 11: last_stage — сегодняшние дни на последней ступени; всего на ней (README §8.4) — по meta.sd конца дня
             # SCHOOL р3 № 12: first_day — первый день на ступени; unlock_day — день, в конце которого урок открыт (как unlocks[].day)
@@ -223,7 +243,10 @@ def show(o):
     if sw: print(f"Смена предмета {sw['subject']} (README §8.2): минимум по задачам {sw['min_over_len']:.4f}, среднее {sw['mean_over_len']:.4f} (за день {sw['delta']:+.4f});"
                  f" на свежих наборах {('—' if sw.get('fresh_min_over_len') is None else format(sw['fresh_min_over_len'], '.4f'))};"
                  f" освоение — {'да' if sw['mastery'] else 'нет'}, застой сегодня — {'да' if sw['stall_today'] else 'нет'} (порог {sw['stall_threshold']:.5f}"
-                 f"{'' if sw.get('life_days') is None else ', дней жизни ' + str(sw['life_days'])}), вчера — {sw['stall_prev']}; менять — {'да' if sw['switch'] else 'нет'}")
+                 f"{'' if sw.get('life_days') is None else ', дней жизни ' + str(sw['life_days'])}), вчера — {sw['stall_prev']}"
+                 + ("" if not sw.get("stall_prev_rule") else f" ({sw['stall_prev_rule']['from']}" + (f": рост {sw['stall_prev_rule']['delta']:+.6f} против порога"
+                    f" {sw['stall_prev_rule']['threshold']:.5f} на {sw['stall_prev_rule']['days']} днях; в сводке вчера — {sw['stall_prev_rule']['stored']}"
+                    if sw['stall_prev_rule']['from'] == "пересчёт" else "") + ")") + f"; менять — {'да' if sw['switch'] else 'нет'}")
     g2 = o["gate_phone"]; print(f"Ворота телефона, вторая редакция (README §8.1; опора — день {o['ref']['day']}, H {o['ref']['H']}):", "ПРОЙДЕНЫ" if g2["pass"] else "НЕ ПРОЙДЕНЫ")
     for k, v in g2["checks"].items(): print(f"  {'да ' if v else 'нет'} {k}")
     print(f"  худшая прежняя задача на 10 цифрах — «{N[g2['worst_old10_task']]}», потеря {g2['worst_old10_drop']:+.4f}; худшая матрица — потеря {g2['worst_mm47_drop']:+.4f};"
