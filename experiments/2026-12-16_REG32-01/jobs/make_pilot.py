@@ -10,7 +10,8 @@ SEEDS = range(90, 100)
 JOBS = {"p": ("base", "reg", "regshuf", "regb"), "q": ("base2", "think", "thinkpre", "endmark"), "l": ("base3", "reg1", "regshuf1", "regb1")}  # A — reg32_pNN, B — reg32_qNN, C — reg32_lNN
 LOCK = ("kid/reg32.py", "kid/reg32_read.py", "kid/gru.py", "kid/kid2.py", "kid/subjects.py", "kid/probe32.py", "kid/tstat.py",
         "kid/construct_gru.py", "kid/test_reg32_r1.py", "kid/test_reg32_read_r1.py", "kid/test_reg32_boundary_r1.py",
-        "kid/test_reg32_r2.py", "kid/test_reg32_read_r2.py")  # р1 № 7–10, р2 № 4: проверки проверяющего — тоже под замком (13 файлов)
+        "kid/test_reg32_r2.py", "kid/test_reg32_read_r2.py",
+        "kid/test_reg32_r3.py", "kid/test_reg32_read_r3.py", "experiments/2026-12-16_REG32-01/jobs/test_make_pilot_r3.py")  # р1 № 7–10, р2 № 4, р3 № 4: проверки проверяющего — тоже под замком (16 файлов)
 
 HEAD = """#!/bin/bash
 # REG32-01, {what} (план — experiments/2026-12-16_REG32-01/README.md §5; задания сделаны генератором jobs/make_pilot.py).
@@ -34,6 +35,8 @@ python3 kid/test_reg32_r1.py > "$OUT/test_r1.txt" 2>&1 || {{ echo "провер�
 tail -1 "$OUT/test_r1.txt"
 python3 kid/test_reg32_r2.py > "$OUT/test_r2.txt" 2>&1 || {{ echo "проверка проверяющего (р2) не прошла"; cat "$OUT/test_r2.txt"; exit 1; }}
 tail -1 "$OUT/test_r2.txt"
+python3 kid/test_reg32_r3.py > "$OUT/test_r3.txt" 2>&1 || {{ echo "проверка проверяющего (р3) не прошла"; cat "$OUT/test_r3.txt"; exit 1; }}
+tail -1 "$OUT/test_r3.txt"
 date -u +"жизни с %H:%M:%S UTC"
 pids=()
 for arm in {arms}; do python3 kid/reg32.py "$OUT/runs" --arm $arm --seeds {s}-{s} --steps {steps} --mseed {mseed} > "$OUT/$arm.txt" 2>&1 & pids+=($!); done
@@ -45,8 +48,9 @@ for arm in {arms}; do cat "$OUT/$arm.txt"; done
 
 SUM = HEAD + """python3 kid/reg32_read.py --selftest > "$OUT/selftest_read.txt" 2>&1 || {{ echo "самопроверка сводки не прошла"; cat "$OUT/selftest_read.txt"; exit 1; }}
 tail -1 "$OUT/selftest_read.txt"
-for t in test_reg32_read_r1 test_reg32_boundary_r1 test_reg32_read_r2; do python3 kid/$t.py > "$OUT/$t.txt" 2>&1 || {{ echo "проверка $t не прошла"; cat "$OUT/$t.txt"; exit 1; }}; tail -1 "$OUT/$t.txt"; done
+for t in test_reg32_read_r1 test_reg32_boundary_r1 test_reg32_read_r2 test_reg32_read_r3; do python3 kid/$t.py > "$OUT/$t.txt" 2>&1 || {{ echo "проверка $t не прошла"; cat "$OUT/$t.txt"; exit 1; }}; tail -1 "$OUT/$t.txt"; done
 for s in {seeds}; do for f in {need}; do [ -f "$f" ] || {{ echo "нет $f — задание остановлено"; exit 1; }}; done; done
+for s in {seeds}; do for j in p q l; do echo "reg32_$j$s: $(grep -m1 'Model name' gha_out/reg32_$j$s/revision.txt || echo 'процессор не записан')"; done; done | tee "$OUT/machines.txt"  # р3 № 8: строка 11 — рядом с моделями процессоров заданий
 python3 kid/reg32_read.py "$OUT/pilot_sum.json" {dirs} --mseed {mseed} | tee "$OUT/pilot_sum.txt"
 """
 

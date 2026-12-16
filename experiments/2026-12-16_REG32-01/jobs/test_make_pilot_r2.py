@@ -12,7 +12,8 @@ ST = os.path.join(TMP, f"stand2_{os.getpid()}"); shutil.rmtree(ST, ignore_errors
 JOBS = {"p": ("base", "reg", "regshuf", "regb"), "q": ("base2", "think", "thinkpre", "endmark"), "l": ("base3", "reg1", "regshuf1", "regb1")}  # README §5
 LOCK = ("kid/reg32.py", "kid/reg32_read.py", "kid/gru.py", "kid/kid2.py", "kid/subjects.py", "kid/probe32.py", "kid/tstat.py",
         "kid/construct_gru.py", "kid/test_reg32_r1.py", "kid/test_reg32_read_r1.py", "kid/test_reg32_boundary_r1.py",
-        "kid/test_reg32_r2.py", "kid/test_reg32_read_r2.py")  # копия автора (р2 № 4): замок — 13 файлов
+        "kid/test_reg32_r2.py", "kid/test_reg32_read_r2.py",
+        "kid/test_reg32_r3.py", "kid/test_reg32_read_r3.py", "experiments/2026-12-16_REG32-01/jobs/test_make_pilot_r3.py")  # копия автора (р2 № 4): замок — 13 файлов; (р3 № 4) — 16
 STUB = r'''import json, os, sys
 a = sys.argv[1:]
 if a[:1] == ["--selftest"]: print("ИТОГ: всё прошло"); sys.exit(0)
@@ -26,7 +27,9 @@ def sh(cmd, cwd, env=None, timeout=60):
     return subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, timeout=timeout, shell=isinstance(cmd, str))
 try:
     os.makedirs(os.path.join(ST, "kid")); os.makedirs(os.path.join(ST, "bin"))
-    for f in LOCK: open(os.path.join(ST, f), "w").write(STUB if f == "kid/reg32.py" else (OKT if "test_" in f else "# заглушка\n"))
+    for f in LOCK:
+        os.makedirs(os.path.dirname(os.path.join(ST, f)), exist_ok=True)  # копия автора (р3 № 4): в замке есть файл из experiments/…/jobs/
+        open(os.path.join(ST, f), "w").write(STUB if f == "kid/reg32.py" else (OKT if "test_" in f else "# заглушка\n"))
     open(os.path.join(ST, "bin", "pip"), "w").write("#!/bin/bash\nexit 0\n"); os.chmod(os.path.join(ST, "bin", "pip"), 0o755)
     G = ["git", "-c", "user.name=stand", "-c", "user.email=stand@example.invalid", "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false"]
     assert sh(["git", "init", "-q"], ST).returncode == 0 and sh(G + ["add", "-A"], ST).returncode == 0 and sh(G + ["commit", "-qm", "стенд"], ST).returncode == 0
