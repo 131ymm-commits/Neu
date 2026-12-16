@@ -53,6 +53,14 @@ def tost_gate(got, exp, r90, rho):
     Контрасты по сидам, парный t, 90 %. Проверяющий, р3."""
     got, exp, r90 = (np.asarray(v, float) for v in (got, exp, r90)); dev = got - exp; w = rho * (r90 - exp)
     a, b = paired_t(dev + w, .95), paired_t(dev - w, .95); return bool(a[1] > 0 and b[2] < 0), a, b
+GRID_N = (20, 34, 36, 38, 40, 60)
+def tost_power(V, mu, n, sims=4000, seed=0):
+    """Мощность ворот TOST по пилоту: доля моделированных опытов из n сидов, где оба контраста по разные стороны от 0 (90 %, как tost_ft).
+    V — пилотные значения пары контрастов по сидам (ковариация); mu — их средние в мире без смещения меры."""
+    r = np.random.default_rng(seed); V = np.asarray(V, float)
+    X = r.multivariate_normal(np.asarray(mu, float), np.cov(V, rowvar=False), size=(sims, n), method="svd")
+    m = X.mean(1); h = tq(.95, n - 1) * X.std(1, ddof=1) / math.sqrt(n)
+    return float(((m[:, 0] - h[:, 0] > 0) & (m[:, 1] + h[:, 1] < 0)).mean())
 def d_ret(r, rjj, c, thr=RET_THR): return (r - c) - thr * (rjj - c)          # > 0 ⟺ доля прироста ≥ thr
 
 
@@ -110,14 +118,16 @@ def pool_run(phases, procs=4):
 CUTS = {1: ("L_base_L1", "L_base_L2"), 2: ("g_sp_noarea", "base_noarea"), 3: ("R90slow4",), 4: ("R90dmg",), 5: ("child_nb", "L_int2")}  # план §6 п. 5
 
 
-def job_phases(d, cut=(), longfirst=False, te_fix=False):
-    """Фазы задания по его json (порядок подачи — как в part_life / part_cause)."""
+def job_phases(d, cut=(), longfirst=False, te_fix=False, alt=False):
+    """Фазы задания по его json (порядок подачи — как в part_life / part_cause). alt — в «причине» нет LR90alt (код пилота):
+    добавить её с временем LR90, как в коде теста (р3)."""
     m = lambda x: x["sec"] / 60; drop = {a for k in cut for a in CUTS[k]}
     if d.get("part", "life") == "cause":
         dur = {x["arm"]: m(x) for x in d["refs"] + d["arms"]}
         if te_fix and "L_int3" in dur:
             for a in ("L_int4", "L_int4_rand"): dur[a] = dur["L_int3"]
         first = [("child", m(d["child"]))] + ([] if "child_nb" in drop else [("child_nb", m(d["child_nb"]))]) + [(x["arm"], dur[x["arm"]]) for x in d["refs"]]
+        if alt and "LR90alt" not in dur and "LR90" in dur: first.append(("LR90alt", dur["LR90"]))
         arms = [x["arm"] for x in d["arms"] if x["arm"] != "L_int2" and x["arm"] not in drop]
         if longfirst: arms = sorted(arms, key=lambda a: -dur[a])
         ph = [(None, first), ("child", [(a, dur[a]) for a in arms])]
@@ -129,7 +139,7 @@ def job_phases(d, cut=(), longfirst=False, te_fix=False):
     return [(None, [("child", m(d["child"]))] + refs), ("child", rest)]
 
 
-def time_model(raw, roof_min=7200.):
+def time_model(raw, roof_min=7200., job_times=None):
     """Минуты раннера на сид (сумма заданий сида) по модели пула: как есть, с отсечениями §6 п. 5 нарастающим итогом, с подачей длинных
     первыми и с поправкой te (L_int4, L_int4_rand — как L_int3). Сверка модели с json — наибольшая разница по заданиям."""
     items = lambda d: [d["child"]] + d["refs"] + d.get("arms", []) + d.get("chains", []) + d.get("noarea", []) + ([d["child_nb"]] if "child_nb" in d else [])
@@ -141,9 +151,17 @@ def time_model(raw, roof_min=7200.):
     rows = {"as_is": per_seed()}
     for k in CUTS: rows[f"cut_1_{k}"] = per_seed(cut=tuple(range(1, k + 1)))
     rows.update(longfirst=per_seed(longfirst=True), te_fix=per_seed(te_fix=True), te_fix_longfirst=per_seed(te_fix=True, longfirst=True),
-                te_fix_cut_1_5=per_seed(te_fix=True, cut=(1, 2, 3, 4, 5)))
-    return {"model_err_min": round(err, 2), "jobs": len(raw), "seeds": len(by_seed),
-            "per_seed_min": {k: round(v, 1) for k, v in rows.items()}, "seeds_under_roof": {k: int(roof_min // v) for k, v in rows.items()}}
+                te_fix_cut_1_5=per_seed(te_fix=True, cut=(1, 2, 3, 4, 5)), te_fix_alt=per_seed(te_fix=True, alt=True))  # te_fix_alt — код теста
+    out = {"model_err_min": round(err, 2), "jobs": len(raw), "seeds": len(by_seed),
+           "per_seed_min": {k: round(v, 1) for k, v in rows.items()}, "seeds_under_roof": {k: int(roof_min // v) for k, v in rows.items()}}
+    if job_times:  # время заданий раннера (GitHub, начало—конец) минус время счёта в json: накладные расходы задания
+        ov = [job_times[f"{d['seed']}|{d.get('part', 'life')}"] - d["sec"] / 60 for d in raw if f"{d['seed']}|{d.get('part', 'life')}" in job_times]
+        if ov:
+            jps = len(raw) / len(by_seed); o = float(np.median(ov))
+            out["overhead"] = {"jobs": len(ov), "median_min": round(o, 2), "min_min": round(min(ov), 2), "max_min": round(max(ov), 2), "jobs_per_seed": jps}
+            out["per_seed_min_with_overhead"] = {k: round(v + o * jps, 1) for k, v in rows.items()}
+            out["seeds_under_roof_with_overhead"] = {k: int(roof_min // (v + o * jps)) for k, v in rows.items()}
+    return out
 
 
 def area_auc(curve, idx):
@@ -268,12 +286,28 @@ def extra(out, L, Cz, meas, areas, ch, child, ftab, Dvec, gates):
             up = math.sqrt((len(L) - 1) / chi2_q(.2, len(L) - 1))
             sd_up = np.array([v * up if k.startswith("FT") else v for k, v in zip(keys, sd)])
             sd_null = np.array([gates[f"neg|{k[2]}"]["D_sd"] if k.startswith("FT") else v for k, v in zip(keys, sd)])
-            grid = (20, 34, 36, 38, 40, 60)
+            grid = GRID_N
             ps[arm] = {"keys": keys, "sd_factor_up80": round(up, 3),
                        "pilot_cov": {str(n): round(power_iu(mu, S, n)[0], 3) for n in grid},
                        "sd_up80": {str(n): round(power_iu(mu, rescale(sd_up), n)[0], 3) for n in grid},
                        "sd_null": {str(n): round(power_iu(mu, rescale(sd_null), n)[0], 3) for n in grid}}
         out["power_sens"] = ps
+        # (а) с исключением «у потолка» по своей ссылке Rsize (р3 № 4): FT по задачам FT, где AUC Rsize < CEIL; удержание — как есть
+        if len(L) > 2 and "a_freeze" in Dvec:
+            kown = {a: [j for j in meas[a][0] if tl[str(a)][str(codes[j])]["auc_Rsize"] < CEIL] for a, codes in areas.items()}
+            keys = [k for k in ("FT1", "FT2", "FT3", "R0", "R1", "R2") if k in Dvec["a_freeze"]]; cols, mu = [], []
+            for k in keys:
+                if k.startswith("FT"):
+                    a = int(k[2]); ao = np.array([area_auc(ch_(d, "a_freeze", a), kown[a]) for d in L]); ar = np.array([area_auc(ref(d, "Rsize", a), kown[a]) for d in L])
+                    cols.append(d_ft(ao, ar)); mu.append(DELTA * (1 - ar.mean()))
+                else: cols.append(np.array(Dvec["a_freeze"][k])); mu.append(.05 * float(np.mean(Dvec["a_freeze"][f"Rjj{k[1]}"])))
+            M = np.array(cols).T
+            if np.isfinite(M).all():
+                S = np.cov(M, rowvar=False)
+                out["power_own_ceiling"] = {"a_freeze": {"in_FT": {str(a): [areas[a][j] for j in v] for a, v in kown.items()}, "keys": keys,
+                                                         "mu_alt": [round(float(v), 4) for v in mu], "D_mean": [round(float(v), 4) for v in M.mean(0)],
+                                                         "sd": [round(float(v), 4) for v in np.sqrt(np.diag(S))],
+                                                         "pilot_cov": {str(n): round(power_iu(mu, S, n)[0], 3) for n in GRID_N}}}
     if Cz:
         kf = meas[1][0]; codes1 = areas[1]
         def cur(d, name): return np.asarray(next(x for x in d["refs"] + d["arms"] if x["arm"] == name)["curve"], float)
@@ -311,7 +345,7 @@ def extra(out, L, Cz, meas, areas, ch, child, ftab, Dvec, gates):
                                                               "cpu": d.get("cpu")} for d in Cz if d["seed"] in lf}
 
 
-def read(life_files, cause_files, fixed_exclusions=None):
+def read(life_files, cause_files, fixed_exclusions=None, job_times=None):
     """fixed_exclusions — {область: {"in_FT": [коды], "in_all": [коды]}} из PREREG: в тесте исключения не пересчитываются по сидам теста (р3)."""
     raw_life = [json.load(open(f)) for f in life_files]; L = merge_life(raw_life); Cz = [json.load(open(f)) for f in cause_files]
     out = {"seeds_life": [d["seed"] for d in L], "seeds_cause": [d["seed"] for d in Cz]}
@@ -379,12 +413,21 @@ def read(life_files, cause_files, fixed_exclusions=None):
         alt = [area_auc(ref(d, "R90alt", a)["curve"], kf) for d in L]; gates[f"neg|{a}"] = summary_ft(alt, r90)
         if len(L) > 1:
             ok, lo_, hi_ = tost_ft(alt, r90, EPS_NEG); gates[f"neg|{a}"]["tost"] = {"eps": EPS_NEG, "pass": ok, "lo90": lo_, "hi90": hi_}
+        if len(L) > 2:  # мощность ворот при допусках сетки: мир без смещения меры (E alt = E r90), ковариация пилота
+            al_, rr_ = np.array(alt), np.array(r90)
+            gates[f"neg|{a}"]["tost_power"] = {str(e): {str(n): round(tost_power(np.c_[al_ - (1 + e) * rr_ + e, al_ - (1 - e) * rr_ - e],
+                                                                                      [e * (1 - rr_.mean()), -e * (1 - rr_.mean())], n), 3) for n in GRID_N}
+                                               for e in (DELTA / 4, DELTA / 2, DELTA)}
         for k in (2, 4):
             ge = np.array([slow_gate(ref(d, "R90", a)["curve"], ref(d, f"R90slow{k}", a)["curve"], k, kf) for d in L]); got, exp = ge[:, 0], ge[:, 1]
             gates[f"slow{k}|{a}"] = {"FT_got": round(ft(got.mean(), np.mean(r90)), 4), "FT_exp": round(ft(exp.mean(), np.mean(r90)), 4),
                                      "dev_auc": paired_t(got - exp), "dev_sd": round(float((got - exp).std(ddof=1)), 4) if len(got) > 1 else None}
             if len(got) > 1:
                 ok, lo_, hi_ = tost_gate(got, exp, r90, RHO_GATE); gates[f"slow{k}|{a}"]["tost"] = {"rho": RHO_GATE, "pass": ok, "lo90": lo_, "hi90": hi_}
+            if len(got) > 2:  # мощность ворот: мир, где got = exp в среднем; ковариация пилота
+                b_ = np.array(r90) - exp
+                gates[f"slow{k}|{a}"]["tost_power"] = {str(ro): {str(n): round(tost_power(np.c_[got - exp + ro * b_, got - exp - ro * b_], [ro * b_.mean(), -ro * b_.mean()], n), 3)
+                                                                 for n in GRID_N} for ro in (.05, .1, .2)}
         pre = []
         for d in L:
             c = np.asarray(ref(d, "R90", a)["curve"]); p0 = max(1, int(round(.1 * (len(c) - 1))))
@@ -467,7 +510,7 @@ def read(life_files, cause_files, fixed_exclusions=None):
         out["probe_auc"] = {k: round(float(np.mean(v)), 4) for k, v in pz.items()}
     extra(out, L, Cz, meas, areas, ch, child, ftab, Dvec, gates)
     # время
-    out["time_model"] = time_model(raw_life + Cz)
+    out["time_model"] = time_model(raw_life + Cz, job_times=job_times)
     out["time_min"] = {"life": [round(d["sec"] / 60, 1) for d in L], "cause": [round(d["sec"] / 60, 1) for d in Cz]}
     if any("sec_parts" in d for d in L): out["time_min"]["life_parts"] = [{k: round(v / 60, 1) for k, v in d["sec_parts"].items()} for d in L if "sec_parts" in d]
     out["cpu"] = sorted({str(c) for d in L + Cz for c in ((d.get("cpu") or {}).values() if isinstance(d.get("cpu"), dict) else [d.get("cpu")])})
@@ -549,15 +592,23 @@ def selftest():
     v = tm["per_seed_min"]
     chk("19. модель времени: сверка с json 0; поправка te короче; отсечение 1 не длиннее; длинные первыми не длиннее",
         tm["model_err_min"] == 0 and v["te_fix"] < v["as_is"] and v["cut_1_1"] <= v["as_is"] and v["longfirst"] <= v["as_is"], str(v))
+    # мощность ворот TOST: контрасты пары — x + c и x − c (полная корреляция); проходит ⟺ |x̄| < c − t·s/√n; формула 2Φ(c√n/σ − t) − 1
+    rr2 = np.random.default_rng(7); x = rr2.normal(0, .02, 30); V = np.c_[x + .01, x - .01]; sg = float(x.std(ddof=1))
+    Phi = lambda z: .5 * (1 + math.erf(z / math.sqrt(2)))
+    pw = tost_power(V, [.01, -.01], 40, sims=20000); pf = 2 * Phi(.01 * math.sqrt(40) / sg - tq(.95, 39)) - 1
+    p0 = tost_power(V, [0., 0.], 40); p1 = tost_power(V * .01, [.01, -.01], 40)
+    chk("20. мощность ворот TOST: формула 2Φ(c√n/σ − t) − 1 (±0,03); без допуска — 0; малый разброс — 1", abs(pw - pf) < .03 and p0 == 0. and p1 > .999, f"{pw:.3f} / {pf:.3f}")
     print("ИТОГ:", "всё прошло" if ok else "ЕСТЬ ПРОВАЛЫ"); return ok
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--life", nargs="*", default=[]); ap.add_argument("--cause", nargs="*", default=[])
     ap.add_argument("--json"); ap.add_argument("--selftest", action="store_true")
-    ap.add_argument("--fixed-exclusions", help="json {область: {in_FT: [коды], in_all: [коды]}} из PREREG (тест: исключения не пересчитываются)"); a = ap.parse_args()
+    ap.add_argument("--fixed-exclusions", help="json {область: {in_FT: [коды], in_all: [коды]}} из PREREG (тест: исключения не пересчитываются)")
+    ap.add_argument("--job-times", help="json {\"jobs\": {\"<сид>|<часть>\": минуты задания раннера}} — накладные расходы в модели времени"); a = ap.parse_args()
     if a.selftest: sys.exit(0 if selftest() else 1)
     fx = json.load(open(a.fixed_exclusions)) if a.fixed_exclusions else None
-    res = read(a.life, a.cause, fx.get("exclusions", fx) if fx else None)
+    jt = json.load(open(a.job_times))["jobs"] if a.job_times else None
+    res = read(a.life, a.cause, fx.get("exclusions", fx) if fx else None, jt)
     if a.json: json.dump(res, open(a.json, "w"), ensure_ascii=False, indent=1)
     print(json.dumps(res, ensure_ascii=False, indent=1))

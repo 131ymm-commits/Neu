@@ -299,5 +299,106 @@ o5 = R.read(LF5, CF)["null_logkappa_life"]["1"]
 ls = np.mean([math.log(mt[A[1][j]]) for j in excl[1][0]]); lt = np.mean([max(0., math.log(mt[A[1][j]])) for j in excl[1][0]])
 check("R26. нуль шкалы на ссылках «жизни» — по задачам FT своей области: растяжение по задачам ×2 и ×0,5 (±0,01)",
       abs(o5["sym"][0] - ls) < .01 and abs(o5["trunc"][0] - lt) < .01, f"симм. {o5['sym'][0]} / {ls:.4f}, усеч. {o5['trunc'][0]} / {lt:.4f}")
+# мощность ворот R90alt: контрасты почти полностью коррелированы, формула 2Φ(c√n/σ − t) − 1, c = ε·(1 − среднее AUC R90), σ — ст. откл. alt − R90
+Phi = lambda z: .5 * (1 + math.erf(z / math.sqrt(2))); bad = []
+for a in A:
+    kf = excl[a][0]; r90 = np.array([area_my(next(r for r in d["refs"] if r["arm"] == "R90" and r["area"] == a)["curve"], kf) for d in Ld])
+    alt = np.array([area_my(next(r for r in d["refs"] if r["arm"] == "R90alt" and r["area"] == a)["curve"], kf) for d in Ld]); sg = float((alt - r90).std(ddof=1))
+    tp = out["gates"][f"neg|{a}"]["tost_power"]
+    for e, key in ((.025, "0.025"), (.05, "0.05"), (.1, "0.1")):
+        for n, t_ in ((20, 1.729), (40, 1.685), (60, 1.671)):
+            f_ = max(0., 2 * Phi(e * (1 - r90.mean()) * math.sqrt(n) / sg - t_) - 1)
+            if abs(tp[key][str(n)] - f_) > .05: bad.append(f"{a}|{key}|{n}: {tp[key][str(n)]} / {f_:.3f}")
+check("R27. мощность ворот R90alt по допускам ε и n — у формулы для коррелированных контрастов (±0,05)", not bad, f"расхождения: {bad[:4]}")
+bad = []  # то же у замедленных ссылок: c = ρ·среднее (R90 − exp), σ — ст. откл. got − exp; got — каждая k-я точка, exp — префикс R90
+for a in A:
+    kf = excl[a][0]; r90 = np.array([area_my(next(r for r in d["refs"] if r["arm"] == "R90" and r["area"] == a)["curve"], kf) for d in Ld])
+    for k, npts in ((2, 61), (4, 31)):
+        got = np.array([area_my(np.asarray(next(r for r in d["refs"] if r["arm"] == f"R90slow{k}" and r["area"] == a)["curve"])[::k], kf) for d in Ld])
+        exp = np.array([area_my(np.asarray(next(r for r in d["refs"] if r["arm"] == "R90" and r["area"] == a)["curve"])[:npts], kf) for d in Ld])
+        sg = float((got - exp).std(ddof=1)); tp = out["gates"][f"slow{k}|{a}"]["tost_power"]
+        for ro, key in ((.05, "0.05"), (.1, "0.1"), (.2, "0.2")):
+            for n, t_ in ((20, 1.729), (40, 1.685)):
+                f_ = max(0., 2 * Phi(ro * (r90 - exp).mean() * math.sqrt(n) / sg - t_) - 1)
+                if abs(tp[key][str(n)] - f_) > .05: bad.append(f"slow{k}|{a}|{key}|{n}: {tp[key][str(n)]} / {f_:.3f}")
+check("R27б. мощность ворот R90slow2/4 по допускам ρ и n — у формулы (±0,05)", not bad, f"расхождения: {bad[:4]}")
+# мощность ворот в мире с промежуточной мощностью (≈ 0,7 при n = 20): R90alt = R90 + сдвиг сида δ, R90slow_k — префикс R90 + сдвиг (каждая k-я точка)
+rg8 = np.random.default_rng(8); z8 = {(s_, g_): float(rg8.normal()) for s_ in SEEDS for g_ in ("alt", "slow2", "slow4")}; sig8 = {}
+for a in A:
+    kf = excl[a][0]; r90m = np.mean([area_my(next(r for r in d["refs"] if r["arm"] == "R90" and r["area"] == a)["curve"], kf) for d in Ld])
+    sig8[("alt", a)] = .05 * (1 - r90m) * math.sqrt(20) / (1.729 + 1)
+    for k, npts in ((2, 61), (4, 31)):
+        em = np.mean([area_my(np.asarray(next(r for r in d["refs"] if r["arm"] == "R90" and r["area"] == a)["curve"])[:npts], kf) for d in Ld])
+        sig8[(f"slow{k}", a)] = .1 * (r90m - em) * math.sqrt(20) / (1.729 + 1)
+LF8 = []
+for d in Ld:
+    rf = []
+    for r in d["refs"]:
+        a = r.get("area"); c = np.asarray(r["curve"])
+        if r["arm"] == "R90alt":
+            c = np.asarray(next(x for x in d["refs"] if x["arm"] == "R90" and x["area"] == a)["curve"]) + sig8[("alt", a)] * z8[(d["seed"], "alt")]
+        elif r["arm"] in ("R90slow2", "R90slow4"):
+            k = int(r["arm"][-1]); npts = 120 // k + 1; r9 = np.asarray(next(x for x in d["refs"] if x["arm"] == "R90" and x["area"] == a)["curve"])
+            c = np.repeat(r9[:npts] + sig8[(f"slow{k}", a)] * z8[(d["seed"], f"slow{k}")], k, axis=0)[:121]
+        rf.append(dict(r, curve=c.tolist()))
+    q = os.path.join(tmp, f"lg8_{d['seed']}.json"); json.dump(dict(d, refs=rf), open(q, "w")); LF8.append(q)
+g8 = R.read(LF8, CF)["gates"]; bad = []; mids = 0
+for a in A:
+    kf = excl[a][0]; L8 = [json.load(open(q)) for q in LF8]
+    r90 = np.array([area_my(next(r for r in d["refs"] if r["arm"] == "R90" and r["area"] == a)["curve"], kf) for d in L8])
+    alt = np.array([area_my(next(r for r in d["refs"] if r["arm"] == "R90alt" and r["area"] == a)["curve"], kf) for d in L8]); sg = float((alt - r90).std(ddof=1))
+    for e, key in ((.025, "0.025"), (.05, "0.05"), (.1, "0.1")):
+        for n, t_ in ((20, 1.729), (40, 1.685)):
+            f_ = max(0., 2 * Phi(e * (1 - r90.mean()) * math.sqrt(n) / sg - t_) - 1); mids += .2 < f_ < .9
+            if abs(g8[f"neg|{a}"]["tost_power"][key][str(n)] - f_) > .05: bad.append(f"neg|{a}|{key}|{n}: {g8[f'neg|{a}']['tost_power'][key][str(n)]} / {f_:.3f}")
+    for k, npts in ((2, 61), (4, 31)):
+        got = np.array([area_my(np.asarray(next(r for r in d["refs"] if r["arm"] == f"R90slow{k}" and r["area"] == a)["curve"])[::k], kf) for d in L8])
+        exp = np.array([area_my(np.asarray(next(r for r in d["refs"] if r["arm"] == "R90" and r["area"] == a)["curve"])[:npts], kf) for d in L8])
+        sg = float((got - exp).std(ddof=1))
+        for ro, key in ((.05, "0.05"), (.1, "0.1"), (.2, "0.2")):
+            for n, t_ in ((20, 1.729), (40, 1.685)):
+                f_ = max(0., 2 * Phi(ro * (r90 - exp).mean() * math.sqrt(n) / sg - t_) - 1); mids += .2 < f_ < .9
+                if abs(g8[f"slow{k}|{a}"]["tost_power"][key][str(n)] - f_) > .05: bad.append(f"slow{k}|{a}|{key}|{n}: {g8[f'slow{k}|{a}']['tost_power'][key][str(n)]} / {f_:.3f}")
+check("R27в. мощность ворот в мире с промежуточной мощностью: R90alt и R90slow2/4 — у формулы (±0,05)", not bad and mids >= 6, f"промежуточных случаев {mids}; расхождения: {bad[:4]}")
+# модель времени с накладными расходами заданий: медиана (время раннера − счёт), на сид — × заданий на сид
+mkd = lambda s_: {"part": "cause", "seed": s_, "child": {"sec": 600.}, "child_nb": {"sec": 540.}, "refs": [{"arm": n, "sec": 240.} for n in ("LR90", "LR90nb")],
+                  "arms": [{"arm": n, "sec": (1200. if n.startswith("L_int4") else 300.)} for n in
+                           ("L_base_L1", "L_base_L2", "L_base_L3", "L_int1", "L_int3", "L_int3_dmg", "L_int3_up", "L_int4", "L_int4_rand", "L_int5", "L_int2")]}
+mkl = lambda s_: {"part": "lifeA", "seed": s_, "child": {"sec": 600.}, "refs": [{"arm": "Rsize", "area": a, "sec": 240.} for a in (1, 2, 3)],
+                  "chains": [{"arm": x, "sec": 300.} for x in ("a_freeze", "a_grow", "a_dup")], "noarea": []}
+raw = [f(s_) for s_ in (1, 2, 3) for f in (mkd, mkl)]
+for d in raw: d["sec"] = R.pool_run(R.job_phases(d)) * 60
+jt = {f"{d['seed']}|{d['part']}": d["sec"] / 60 + o_ for d, o_ in zip(raw, (1., 4., 2., 2., 9., 1.))}  # медиана 2,0; среднее 3,17
+tm = R.time_model(raw, job_times=jt); alt_ = np.mean([sum(R.pool_run(R.job_phases(d, te_fix=True, alt=True)) for d in raw if d["seed"] == s_) for s_ in (1, 2, 3)])
+check("R28. модель времени: накладные расходы — медиана 2,0 мин; на сид +4,0 (два задания на сид); LR90alt в коде теста — с временем LR90",
+      tm["overhead"]["median_min"] == 2. and tm["overhead"]["jobs_per_seed"] == 2. and close(tm["per_seed_min_with_overhead"]["as_is"], tm["per_seed_min"]["as_is"] + 4., .051)
+      and close(tm["per_seed_min"]["te_fix_alt"], alt_, .051) and ("LR90alt", 4.) in R.job_phases(raw[0], alt=True)[0][1]
+      and not any(x[0] == "LR90alt" for x in R.job_phases(raw[0])[0][1]), str(tm.get("overhead")))
+dl = mkd(9); dl["refs"] = [{"arm": n, "sec": 1800.} for n in ("LR90", "LR90nb")]; dl["sec"] = R.pool_run(R.job_phases(dl)) * 60  # первая фаза занята: LR90alt удлиняет задание
+tl = R.time_model([dl])["per_seed_min"]
+check("R28б. модель времени: при занятой первой фазе код теста (с LR90alt) дольше; te_fix_alt — по фазам с LR90alt",
+      tl["te_fix_alt"] > tl["te_fix"] and close(tl["te_fix_alt"], R.pool_run(R.job_phases(dl, te_fix=True, alt=True)), .051), str(tl))
+# мощность (а) с исключением «у потолка» по своей ссылке Rsize: списки задач и среднее контраста FT
+LF6 = []; L6 = []  # у Rsize области 1 задачи 16 и 19 — плато 1,0 и впятеро быстрее: у своей ссылки они у потолка, у R90 — нет
+# задача 17 (вне FT по потолку R90, в мерах «всех») у своей ссылки медленная (τ 0,5): правило берёт задачи FT, а не «всех» — 17 не входит
+for p_, d in zip(LF, Ld):
+    old_ = np.asarray(next(r for r in d["refs"] if r["arm"] == "Rsize" and r["area"] == 1)["curve"])
+    fast = np.stack([curve(CH[c], 1., REF[c][1] * .2 * seed_mul[d["seed"]]) if c in (16, 19) else
+                     curve(CH[c], 1., .5 * seed_mul[d["seed"]]) if c == 17 else old_[:, j] for j, c in enumerate(A[1])], 1).tolist()
+    d6 = dict(d, refs=[dict(r, curve=fast) if (r["arm"] == "Rsize" and r["area"] == 1) else r for r in d["refs"]]); L6.append(d6)
+    q = os.path.join(tmp, f"lsz_{d['seed']}.json"); json.dump(d6, open(q, "w")); LF6.append(q)
+po = R.read(LF6, CF)["power_own_ceiling"]["a_freeze"]; bad = []; diff_lists = False; diff_all = False
+for a, codes in A.items():
+    own = [j for j in excl[a][0] if np.mean([my_auc(np.asarray(next(r for r in d["refs"] if r["arm"] == "Rsize" and r["area"] == a)["curve"])[:, j]) for d in L6]) < .95]
+    own_all = [j for j in excl[a][1] if np.mean([my_auc(np.asarray(next(r for r in d["refs"] if r["arm"] == "Rsize" and r["area"] == a)["curve"])[:, j]) for d in L6]) < .95]
+    diff_lists |= own != excl[a][0]; diff_all |= own_all != own  # стенд различает «из FT» и «из всех»
+    if po["in_FT"][str(a)] != [codes[j] for j in own]: bad.append(f"{a}: {po['in_FT'][str(a)]} / {[codes[j] for j in own]}")
+    ao = np.array([area_my(next(x for x in d["chains"] if x["arm"] == "a_freeze")["areas"][a - 1]["curve"], own) for d in L6])
+    ar = np.array([area_my(next(r for r in d["refs"] if r["arm"] == "Rsize" and r["area"] == a)["curve"], own) for d in L6])
+    if not close(po["D_mean"][a - 1], (ao - 1.1 * ar + .1).mean()): bad.append(f"D{a}")
+out6 = R.read(LF6, CF)
+for j in (0, 1, 2):  # удержание — как в правиле (те же контрасты, что в retention)
+    if not close(po["D_mean"][3 + j], out6["retention"][f"a_freeze|{j}"]["D"][0]): bad.append(f"R{j}")
+check("R29. (а) с потолком по своей ссылке: задачи FT без тех, где AUC Rsize ≥ 0,95; контраст FT по ним (списки отличаются от списков по R90 и от «всех» без потолка)", not bad and diff_lists and diff_all, f"{bad}")
 print("ИТОГ:", "всё прошло" if OK else "ЕСТЬ ПРОВАЛЫ")
 sys.exit(0 if OK else 1)
