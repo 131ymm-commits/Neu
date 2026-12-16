@@ -76,7 +76,8 @@ def chain(NN, PREV, PREVSUM, REF, SUBJ, GROWS, MIN):
          "сводка дня — того же мозга: день и урок конца = meta.json PREV": bool(s and m) and (s["end"]["day"], s["end"]["stage"]) == (m["day"], m["stage"]),
          "SUBJ — предмет и смена из сводки прошлого дня (README §8.2)": bool(sw) and SUBJ == str(sw["subject"] + int(bool(sw["switch"]))),
          f"REF — мозг на телефоне ({PHONE})": len(L) >= 2 and REF == L[0],
-         f"страница ({PAGE}) читает выгрузку этого мозга (строка const SRC, одна)": len(L) >= 2 and len(src) == 1 and src[0].endswith("/" + L[1]),
+         f"страница ({PAGE}) читает выгрузку этого мозга (строка const SRC, одна)": len(L) >= 2 and len(src) == 1 and src[0].endswith("/" + L[1])
+             and (len(L) < 3 or src[0] == L[2].rstrip("/") + "/" + L[1]),  # арбитр 5, B (S4): репозиторий и ветка — строка 3 phone_brain.txt
          "GROWS — вчерашний рост целиком; новый — только на входе в открытые предметы, при том же предмете — без нового":
              g is not None and yg is not None and SUBJ.isdigit() and all(g.get(k) == v for k, v in yg.items())
              and all(k in [subjects.first_code(j) for j in range(1, int(SUBJ) + 1)] for k in g)

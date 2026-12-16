@@ -13,7 +13,8 @@
  H5. Застой на 450 дней жизни (№ 6): порог 0,01 · дни / 450; без дней — 0,01; дни и строки журнала расходятся — отказ до мер;
      сводка из командной строки берёт --days.
  H6. Цепочка (№ 10, 11): задание пересчёта прошлого дня без его сводки — расхождение; путь выгрузки только в комментарии, две строки
-     SRC или SRC на другой мозг — расхождение.
+     SRC или SRC на другой мозг — расхождение; тот же путь в чужом форке или в другой ветке того же репозитория — расхождение
+     (арбитр 5, находка B, случай S4: строка 3 phone_brain.txt — адрес репозитория и ветки).
  H7. Шаблон дня: повтор без следов прошлого прогона (rm до копии состояния), сводка с --days "$n" после подсчёта дней, три новые
      самопроверки в цикле задания."""
 import copy, gzip, json, os, re, shutil, subprocess, sys, tempfile
@@ -219,14 +220,21 @@ for nm, txt in (("comment_only", page.replace(f"const SRC='{src[0]}';", f"const 
                 ("two_src", page.replace(f"const SRC='{src[0]}';", f"const SRC='{src[0]}';\nconst SRC='{other}';")),
                 ("other_src", page.replace(f"const SRC='{src[0]}';", f"const SRC='{other}';")),
                 ("comment_right", page.replace(f"const SRC='{src[0]}';", f"const SRC = '{other}';\n// const SRC='{src[0]}';")),  # мутант C03
-                ("suffix", page.replace(f"const SRC='{src[0]}';", f"const SRC='{src[0]}.old';"))):  # мутант C05
+                ("suffix", page.replace(f"const SRC='{src[0]}';", f"const SRC='{src[0]}.old';")),  # мутант C05
+                ("fork", page.replace(f"const SRC='{src[0]}';", f"const SRC='https://raw.githubusercontent.com/other/Neu/main/{L[1]}';")),  # арбитр 5, S4
+                ("branch", page.replace(f"const SRC='{src[0]}';", f"const SRC='{'/'.join(L[2].rstrip('/').split('/')[:5])}/main/{L[1]}';") if len(L) >= 3 else page),
+                ("middle", page.replace(f"const SRC='{src[0]}';", f"const SRC='{L[2].rstrip('/')}/old/{L[1]}';") if len(L) >= 3 else page),
+                ("prefix", page.replace(f"const SRC='{src[0]}';", f"const SRC='x{src[0]}';"))):
     open(os.path.join(SB, "apps/phone/index.html"), "w", encoding="utf-8").write(txt); res[nm] = chain(P3)
 open(os.path.join(SB, "apps/phone/index.html"), "w", encoding="utf-8").write(page); res["restored"] = chain(P3)
 check("H6. цепочка: день 3 — 0; есть задание пересчёта дня 2, а сводки нет — 1; сводка пересчёта есть — PREVSUM старой сводки 1, пересчёта 0;"
       " страница: путь выгрузки только в комментарии — 1, две строки SRC — 1, SRC на другой мозг — 1; верный путь — только в закомментированной"
-      " строке const SRC='…', а действующая записана иначе — 1; путь с хвостом (.old) — 1; страница как была — 0",
-      len(src) == 1 and res == {"real": 0, "v2job_no_sum": 1, "v2_old_prevsum": 1, "v2_new_prevsum": 0, "comment_only": 1, "two_src": 1, "other_src": 1,
-                                "comment_right": 1, "suffix": 1, "restored": 0}, res)
+      " строке const SRC='…', а действующая записана иначе — 1; путь с хвостом (.old) — 1; тот же путь в чужом форке — 1, в ветке main того же"
+      " репозитория — 1; лишний сегмент между адресом и путём — 1; мусор перед адресом — 1; страница как была — 0;"
+      " phone_brain.txt — три строки, SRC страницы = строка 3 + строка 2",
+      len(src) == 1 and len(L) >= 3 and src[0] == L[2].rstrip("/") + "/" + L[1]
+      and res == {"real": 0, "v2job_no_sum": 1, "v2_old_prevsum": 1, "v2_new_prevsum": 0, "comment_only": 1, "two_src": 1, "other_src": 1,
+                  "comment_right": 1, "suffix": 1, "fork": 1, "branch": 1, "middle": 1, "prefix": 1, "restored": 0}, res)
 
 # H7. Шаблон дня (текст как правило записи; поведение — E8 kid/test_school_r3.py и kid/test_school_retry_r3.py)
 tpl = open(os.path.join(ROOT, "docs/school/jobs/school_day.sh"), encoding="utf-8").read(); T = [x for x in tpl.split("\n") if not x.startswith("#")]
