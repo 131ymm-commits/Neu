@@ -5,7 +5,7 @@ python3 kid/ladder_read.py --selftest — заглушки известного 
 import argparse, json, math, os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from tstat import paired_t, tq
+from tstat import paired_t, tq, _cdf
 
 DELTA = .1; RET_THR = .9; CEIL = .95; FLOOR = .1; ALPHA = .025
 EPS_NEG = DELTA / 2; RHO_GATE = .1  # предложение проверяющего (р3): ε R90alt = δ/2; ρ ворот = 0,1 (при FT = −δ ошибка ≤ δ/10). Числа — решение PREREG
@@ -62,6 +62,51 @@ def tost_power(V, mu, n, sims=4000, seed=0):
     m = X.mean(1); h = tq(.95, n - 1) * X.std(1, ddof=1) / math.sqrt(n)
     return float(((m[:, 0] - h[:, 0] > 0) & (m[:, 1] + h[:, 1] < 0)).mean())
 def d_ret(r, rjj, c, thr=RET_THR): return (r - c) - thr * (rjj - c)          # > 0 ⟺ доля прироста ≥ thr
+# В3 (решение автора 16.12: «В3 в log κ»): вмешательство, его ссылка, его контроль (К10: у сжатия — равная порча, у переинициализации —
+# случайные 25 %; у тормозов и сброса Adam контроль — база, проверки контроля нет). Ссылки — как в цикле долей закрытия.
+CAUSE_ARMS = (("L_int1", "LR90nb"), ("L_int2", "LR90nb"), ("L_int3", "LR90"), ("L_int3_dmg", "LR90"), ("L_int3_up", "LR90"),
+              ("L_int4", "LR90"), ("L_int4_rand", "LR90"), ("L_int5", "LR90"))
+B3_HYP = (("L_int1", None), ("L_int2", None), ("L_int3", "L_int3_dmg"), ("L_int4", "L_int4_rand"), ("L_int5", None))
+ALPHA_B3 = .05 / len(B3_HYP)  # Холм на 0,05 по пяти гипотезам; мощность — на уровне первого шага (у Холма не меньше)
+def p_upper(x, n):
+    """Односторонний p (H1: среднее > 0) парного t по сидам; x — вектор контраста. Постоянный контраст (разброс 0; на стендах бывает,
+    на сидах теста нет) — предел t → ±∞: p 0 при среднем > 0, иначе 1 (до R31 давал NaN). Меньше двух сидов — NaN (проверки нет)."""
+    x = np.asarray(x, float)
+    if len(x) < 2: return float("nan")
+    if not x.std(ddof=1) > 0: return 0. if x.mean() > 0 else 1.
+    t = float(x.mean() / (x.std(ddof=1) / math.sqrt(len(x)))); df = len(x) - 1
+    return (1 - _cdf(t, df)) if t >= 0 else _cdf(-t, df)
+def holm(ps, alpha=.05):
+    """Холм: по возрастанию p, порог alpha/(m − i); первая неотвергнутая останавливает. Возвращает список отвергнутых по исходному порядку."""
+    m = len(ps); rej = [False] * m
+    for i, j in enumerate(sorted(range(m), key=lambda k: ps[k])):
+        if ps[j] <= alpha / (m - i): rej[j] = True
+        else: break
+    return rej
+def decide_b2(Dvec, gates, areas, arms=("a_freeze", "g_sp"), alpha=ALPHA):
+    """В2 (PREREG): способ проходит ⟺ во всех областях прошли ворота (neg — TOST ε, slow2/slow4 — TOST ρ, перенос вверх — знак) и
+    все шесть контрастов (FT1–3, R0–R2) значимы: односторонний p < alpha (= нижняя граница 95 % > 0 при alpha 0,025)."""
+    out = {}
+    for arm in arms:
+        bad_g = [k for a in areas for k in (f"neg|{a}", f"slow2|{a}", f"slow4|{a}")
+                 if not gates.get(k, {}).get("tost", {}).get("pass", False)] + [f"pretrain_up|{a}" for a in areas if not gates.get(f"pretrain_up|{a}", {}).get("sign_ok", False)]
+        ps = {k: p_upper(Dvec[arm][k], len(Dvec[arm][k])) for k in ("FT1", "FT2", "FT3", "R0", "R1", "R2") if k in Dvec.get(arm, {})}
+        fail = [k for k, v in ps.items() if not v < alpha]; ps = {k: round(v, 6) for k, v in ps.items()}  # сравнение — до округления
+        verdict = "мера не прошла ворота" if bad_g else ("проходит" if len(ps) == 6 and not fail else "не проходит")
+        out[arm] = {"verdict": verdict, "p_one_sided": ps, "fail": fail, "gates_failed": bad_g, "alpha": alpha}
+    return out
+def power_b3(G, X, C, n, close_x=1., close_c=0., alpha=ALPHA_B3, sims=4000, seed=0, means=None):
+    """Мощность правила В3 (К7) по ковариации сидов пилота. G — log κ разрыва (L_base_L3 против LR90) по сидам; X — log κ вмешательства
+    против своей ссылки; C — его контроля или None. Мир: разрыв — среднее пилота g; у вмешательства остаток (1 − close_x)·g, у контроля
+    (1 − close_c)·g; means=True — средние самих G, X, C (пилот). Причина — все проверки (односторонний t, уровень alpha): разрыв > 0;
+    0,5·разрыв − X > 0 (закрывает ≥ ½); 0,5·разрыв − C < 0 (контроль закрывает < ½)."""
+    V = np.column_stack([G, X] + ([C] if C is not None else [])); g = float(np.mean(G))
+    mu = list(V.mean(0)) if means else [g, (1 - close_x) * g] + ([(1 - close_c) * g] if C is not None else [])
+    Z = np.random.default_rng(seed).multivariate_normal(np.asarray(mu, float), np.cov(V, rowvar=False), size=(sims, n), method="svd")
+    crit = tq(1 - alpha, n - 1); tst = lambda A: A.mean(1) / (A.std(1, ddof=1) / math.sqrt(n))
+    gap = Z[..., 0]; ok = (tst(gap) > crit) & (tst(.5 * gap - Z[..., 1]) > crit)
+    if C is not None: ok &= tst(.5 * gap - Z[..., 2]) < -crit
+    return float(ok.mean())
 
 
 def tail(y, q=.1):
@@ -474,6 +519,7 @@ def read(life_files, cause_files, fixed_exclusions=None, job_times=None):
             else: mu.append(.05 * float(np.mean(Dvec[arm][f"Rjj{k[1]}"])))
         n, p, one = choose_n(mu, S); pw[arm] = {"keys": keys, "mu_alt": [round(v, 4) for v in mu], "sd": [round(float(v), 4) for v in np.sqrt(np.diag(S))], "n": n, "power": round(p, 3), "power_one": one}
     out["power"] = pw
+    if L: out["decision_b2"] = decide_b2(Dvec, gates, areas)
     # причина: разрыв обучаемости и доли закрытия (описательно в пилоте)
     if Cz:
         kf = meas[1][0]
@@ -495,14 +541,33 @@ def read(life_files, cause_files, fixed_exclusions=None, job_times=None):
         out["gap_L3"] = {"G": paired_t(G), "lower_raw": lo, "no_gap": bool(not lo > 0)}
         out["gap_dose"] = {Lx: paired_t([arm_auc(d, "LR90") - arm_auc(d, f"L_base_{Lx}") for d in Cz]) for Lx in ("L1", "L2", "L3")}
         cl = {}
-        for name, rname in (("L_int1", "LR90nb"), ("L_int2", "LR90nb"), ("L_int3", "LR90"), ("L_int3_dmg", "LR90"), ("L_int3_up", "LR90"),
-                            ("L_int4", "LR90"), ("L_int4_rand", "LR90"), ("L_int5", "LR90")):
+        for name, rname in CAUSE_ARMS:
             Gi = np.array([arm_auc(d, rname) - arm_auc(d, name) for d in Cz])
             Ki = np.array([arm_logk(d, name, rname) for d in Cz]); Kis = np.array([arm_logk_sym(d, name, rname) for d in Cz])
             cl[name] = {"closure": round(float(1 - Gi.mean() / G.mean()), 4) if G.mean() else None, "D_half": paired_t(.5 * G - Gi),
                         "closure_kappa": round(float(1 - Ki.mean() / LK.mean()), 4) if LK.mean() else None, "D_half_kappa": paired_t(.5 * LK - Ki),
                         "closure_kappa_sym": round(float(1 - Kis.mean() / LKs.mean()), 4) if LKs.mean() else None, "D_half_kappa_sym": paired_t(.5 * LKs - Kis)}
         out["closure"] = cl
+        # мощность В3 (план §6 п. 9; шкала — симметричный log κ, решение автора 16.12): «чистая причина» — закрытие 1, контроль 0;
+        # описательно — при средних пилота
+        ref_of = dict(CAUSE_ARMS); Kz = {nm: np.array([arm_logk_sym(d, nm, rf) for d in Cz]) for nm, rf in CAUSE_ARMS}
+        pb = {}
+        for nm, cn in B3_HYP:
+            Cv = Kz[cn] if cn else None
+            pb[nm] = {"ref": ref_of[nm], "control": cn,
+                      "alt": {str(n): round(power_b3(LKs, Kz[nm], Cv, n), 3) for n in GRID_N},
+                      "pilot_means": {str(n): round(power_b3(LKs, Kz[nm], Cv, n, means=True), 3) for n in GRID_N}}
+        out["power_b3"] = {"alpha_one_sided": ALPHA_B3, "scale": "log κ симметричный, задачи FT области 1", "hyp": pb}
+        # решение В3 (PREREG): гипотеза X — разрыв > 0, 0,5·разрыв − K_X > 0, у пары К10 ещё 0,5·разрыв − K_C < 0; p_X — наибольший из
+        # односторонних p (пересечение); Холм на 0,05 по пяти гипотезам
+        hyp = {}; pX = []
+        for nm, cn in B3_HYP:
+            comp = {"gap": p_upper(LKs, len(LKs)), "close_half": p_upper(.5 * LKs - Kz[nm], len(LKs))}
+            if cn: comp["control_below_half"] = p_upper(Kz[cn] - .5 * LKs, len(LKs))
+            pX.append(max(comp.values())); hyp[nm] = {"control": cn, "p": {k: round(v, 6) for k, v in comp.items()}, "p_X": round(pX[-1], 6)}
+        rej = holm(pX)  # Холм — по p до округления
+        for (nm, _), r_ in zip(B3_HYP, rej): hyp[nm]["verdict"] = "причина" if r_ else "не доказано"
+        out["decision_b3"] = {"alpha_family": .05, "method": "Холм", "scale": "log κ симметричный, задачи FT области 1", "hyp": hyp}
         pz = {}
         for d in Cz:
             for x in d["refs"][:1] + d["arms"]: pz.setdefault(x["arm"], []).append(auc(x["probe"]))
@@ -598,6 +663,64 @@ def selftest():
     pw = tost_power(V, [.01, -.01], 40, sims=20000); pf = 2 * Phi(.01 * math.sqrt(40) / sg - tq(.95, 39)) - 1
     p0 = tost_power(V, [0., 0.], 40); p1 = tost_power(V * .01, [.01, -.01], 40)
     chk("20. мощность ворот TOST: формула 2Φ(c√n/σ − t) − 1 (±0,03); без допуска — 0; малый разброс — 1", abs(pw - pf) < .03 and p0 == 0. and p1 > .999, f"{pw:.3f} / {pf:.3f}")
+    # мощность В3 (К7): разрыв точный (g ≈ 1, σ 0,05), разброс вмешательства и контроля 0,69 — контрасты почти независимы.
+    # Одна проверка — точный нецентральный t: P(T > c) = ∫ (1 − Φ(c·√(v/df) − λ)) f_χ²(v) dv (квадратура); две — произведение
+    def nct_sf(c, df, lam):
+        v = np.linspace(1e-9, df + 60 * math.sqrt(2 * df), 40001)
+        f = np.exp((df / 2 - 1) * np.log(v) - v / 2 - (df / 2) * math.log(2) - math.lgamma(df / 2))
+        y = (1 - np.array([Phi(c * math.sqrt(x / df) - lam) for x in v])) * f
+        return float(np.sum((y[1:] + y[:-1]) / 2 * np.diff(v)))
+    rr3 = np.random.default_rng(11); G3 = 1 + rr3.normal(0, .05, 40); X3 = rr3.normal(0, .69, 40); C3 = rr3.normal(0, .69, 40); X6 = rr3.normal(0, .3, 40)
+    ex = lambda Xv, n_: nct_sf(tq(1 - ALPHA_B3, n_ - 1), n_ - 1, .5 * float(G3.mean()) * math.sqrt(n_) / float(np.std(.5 * G3 - Xv, ddof=1)))
+    fx, fc, f6 = ex(X3, 20), ex(C3, 20), ex(X6, 6)
+    px = power_b3(G3, X3, None, 20, sims=40000); pxc = power_b3(G3, X3, C3, 20, sims=40000); p6 = power_b3(G3, X6, None, 6, sims=40000)
+    ph = power_b3(G3, X3, None, 20, close_x=.5, sims=40000); pch = power_b3(G3, X3, C3, 20, close_c=.5, sims=40000)
+    Xm = X3 - X3.mean(); Cm = C3 - C3.mean() + G3.mean()
+    same = power_b3(G3, Xm, Cm, 20, means=True) == power_b3(G3, Xm, Cm, 20); neg = power_b3(-G3, X3, None, 20)
+    gate = power_b3(-G3, X3 - X3.mean() - 1, None, 20, means=True)  # разрыв −1, остаток −1: 0,5·разрыв − остаток = +0,5 > 0, но разрыва нет
+    chk("21. мощность В3: одна проверка — точный нецентральный t при n = 20 и n = 6 (±0,012); с контролем — произведение (±0,02); закрытие ровно ½ "
+        "у вмешательства или у контроля — не выше уровня 0,01 (+0,005); средние пилота = мир «чистой причины» при тех же средних; разрыв < 0 — 0, "
+        "даже когда остаток проходит",
+        abs(px - fx) < .012 and abs(p6 - f6) < .012 and abs(pxc - fx * fc) < .02 and ph <= .015 and pch <= .015 and same and neg == 0. and gate == 0.,
+        f"{px:.3f} / {fx:.3f}; n 6: {p6:.3f} / {f6:.3f}; {pxc:.3f} / {fx * fc:.3f}; ½: {ph:.4f}, {pch:.4f}; {same}; {neg}; {gate}")
+    # p односторонний — вторым способом: P(T > t) = ½·I_{df/(df+t²)}(df/2, ½) (неполная бета, цепная дробь Лентца)
+    def betainc(a, b, x):
+        if x <= 0 or x >= 1: return float(x >= 1)
+        lb = math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b) + a * math.log(x) + b * math.log(1 - x)
+        if x > (a + 1) / (a + b + 2): return 1 - betainc(b, a, 1 - x)
+        f, c, d = 1., 1., 0.
+        for i in range(400):
+            m = i // 2
+            num = 1. if i == 0 else (m * (b - m) * x / ((a + 2 * m - 1) * (a + 2 * m)) if i % 2 == 0 else -(a + m) * (a + b + m) * x / ((a + 2 * m) * (a + 2 * m + 1)))
+            d = 1 + num * d; d = 1 / (d if abs(d) > 1e-300 else 1e-300); c = 1 + num / c; c = c if abs(c) > 1e-300 else 1e-300; f *= c * d
+            if abs(1 - c * d) < 1e-15: break
+        return math.exp(lb) * (f - 1) / a
+    rr4 = np.random.default_rng(5); worst = 0.
+    for n_, m_ in ((10, .3), (10, -.2), (60, .05), (60, -.4), (20, 0.), (5, 1.5)):
+        z = rr4.normal(0, 1, n_); z = (z - z.mean()) / z.std(ddof=1); x = m_ + .7 * z; t = m_ * math.sqrt(n_) / .7; df = n_ - 1
+        ref = .5 * betainc(df / 2, .5, df / (df + t * t)); ref = ref if t >= 0 else 1 - ref; worst = max(worst, abs(p_upper(x, n_) - ref))
+    hl = (holm([.01, .04, .03, .005, .2]), holm([.001, .02, .011, .5, .0124]), holm([.011, .012, .04, .045, .05]))
+    chk("22. p односторонний = неполная бета (до 1e-8); Холм: остановка на первой неотвергнутой, пороги 0,05/(m − i)", worst < 1e-8 and
+        hl == ([True, False, False, True, False], [True, True, True, False, True], [False] * 5), f"{worst:.2e}; {hl}")
+    # В2: проходит ⟺ ворота и шесть контрастов; p < 0,025 ⟺ нижняя граница 95 % > 0
+    rr5 = np.random.default_rng(6); Dg = {"m": {k: list(.05 + rr5.normal(0, .01, 30)) for k in ("FT1", "FT2", "FT3", "R0", "R1", "R2")}}
+    Gt = {f"{g}|{a}": {"tost": {"pass": True}} for a in (1, 2, 3) for g in ("neg", "slow2", "slow4")} | {f"pretrain_up|{a}": {"sign_ok": True} for a in (1, 2, 3)}
+    v1 = decide_b2(Dg, Gt, (1, 2, 3), arms=("m",))["m"]["verdict"]
+    z2 = rr5.normal(0, 1, 30); z2 = (z2 - z2.mean()) / z2.std(ddof=1)  # среднее ровно 0 → p = ½ (случайное N(0; 0,01) давало p 0,022 < 0,025)
+    Dg2 = {"m": dict(Dg["m"], FT2=list(.01 * z2))}; d2 = decide_b2(Dg2, Gt, (1, 2, 3), arms=("m",))["m"]
+    Gt2 = dict(Gt, **{"slow4|3": {"tost": {"pass": False}}}); v3 = decide_b2(Dg, Gt2, (1, 2, 3), arms=("m",))["m"]
+    Gt3 = dict(Gt, **{"pretrain_up|2": {"sign_ok": False}}); v4 = decide_b2(Dg, Gt3, (1, 2, 3), arms=("m",))["m"]["verdict"]
+    v5 = decide_b2(Dg, {}, (1, 2, 3), arms=("m",))["m"]  # ворот нет вовсе — не прошли (а не «прошли по умолчанию»)
+    v6 = decide_b2({"m": {k: v for k, v in Dg["m"].items() if k != "R2"}}, Gt, (1, 2, 3), arms=("m",))["m"]["verdict"]  # нет контраста — не проходит
+    eqv = True
+    for _ in range(400):
+        x = rr5.normal(rr5.uniform(-.01, .02), .02, 20); h_ = tq(.975, 19) * x.std(ddof=1) / math.sqrt(20); lo = x.mean() - h_
+        if abs(lo) > 1e-9: eqv &= (p_upper(x, 20) < ALPHA) == (lo > 0)
+    chk("23. В2: всё значимо и ворота — «проходит»; FT2 около 0 — «не проходит» с FT2; провал ворот slow4|3 или переноса вверх — «мера не прошла ворота»; "
+        "ворот нет — все 12 не прошли; нет контраста R2 — «не проходит»; p < 0,025 ⟺ нижняя граница 95 % > 0 (400 случаев)",
+        v1 == "проходит" and d2["verdict"] == "не проходит" and "FT2" in d2["fail"] and v3["verdict"] == "мера не прошла ворота" and v3["gates_failed"] == ["slow4|3"]
+        and v4 == "мера не прошла ворота" and v5["verdict"] == "мера не прошла ворота" and len(v5["gates_failed"]) == 12 and v6 == "не проходит" and eqv,
+        f"{v1}; {d2['verdict']} {d2['fail']}; {v3['verdict']} {v3['gates_failed']}; {v4}; {v5['verdict']} {len(v5['gates_failed'])}; {v6}; {eqv}")
     print("ИТОГ:", "всё прошло" if ok else "ЕСТЬ ПРОВАЛЫ"); return ok
 
 

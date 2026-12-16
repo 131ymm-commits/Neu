@@ -400,5 +400,165 @@ out6 = R.read(LF6, CF)
 for j in (0, 1, 2):  # удержание — как в правиле (те же контрасты, что в retention)
     if not close(po["D_mean"][3 + j], out6["retention"][f"a_freeze|{j}"]["D"][0]): bad.append(f"R{j}")
 check("R29. (а) с потолком по своей ссылке: задачи FT без тех, где AUC Rsize ≥ 0,95; контраст FT по ним (списки отличаются от списков по R90 и от «всех» без потолка)", not bad and diff_lists and diff_all, f"{bad}")
+# мощность В3 (решение автора 16.12: «В3 в log κ»): у каждой ветви «причины» свой множитель скорости по сиду exp(0,6·z) — мощность
+# промежуточная, и неверная ссылка, контроль или шкала меняют числа. Пары — по К10, независимо от кода сводки
+rg9 = np.random.default_rng(9); z9 = {(s_, n_): float(rg9.normal()) for s_ in SEEDS for n_ in CAUSE_MUL}
+CF9 = []
+for s_ in SEEDS:
+    d9 = cause(s_)
+    for x in d9["refs"] + d9["arms"]:
+        if x["arm"] != "LR90": m9 = CAUSE_MUL[x["arm"]] * math.exp(.6 * z9[(s_, x["arm"])]); x["curve"] = world(seed_mul[s_], lambda a: m9)[1].tolist()
+    q = os.path.join(tmp, f"c9_{s_}.json"); json.dump(d9, open(q, "w")); CF9.append(q)
+o9 = R.read(LF, CF9)["power_b3"]; C9 = [json.load(open(q)) for q in CF9]; kf1 = excl[1][0]
+def lk9(d, nm, rn):
+    c = np.asarray(next(x for x in d["refs"] + d["arms"] if x["arm"] == nm)["curve"], float); r = np.asarray(next(x for x in d["refs"] + d["arms"] if x["arm"] == rn)["curve"], float)
+    return float(np.mean([math.log(R.kappa(c[:, j], r[:, j], sym=True)) for j in kf1]))
+PAIRS = {"L_int1": ("LR90nb", None), "L_int2": ("LR90nb", None), "L_int3": ("LR90", "L_int3_dmg"), "L_int4": ("LR90", "L_int4_rand"), "L_int5": ("LR90", None)}
+G9 = np.array([lk9(d, "L_base_L3", "LR90") for d in C9]); bad = []; mids = 0
+for nm, (rn, cn) in PAIRS.items():
+    X9 = np.array([lk9(d, nm, rn) for d in C9]); Cv9 = None if cn is None else np.array([lk9(d, cn, "LR90") for d in C9]); h = o9["hyp"].get(nm, {})
+    if h.get("ref") != rn or h.get("control") != cn: bad.append(f"{nm}: пара {h.get('ref')}/{h.get('control')}")
+    for n in (20, 60):
+        a9 = round(R.power_b3(G9, X9, Cv9, n), 3); p9 = round(R.power_b3(G9, X9, Cv9, n, means=True), 3); mids += .1 < a9 < .9
+        if h.get("alt", {}).get(str(n)) != a9 or h.get("pilot_means", {}).get(str(n)) != p9: bad.append(f"{nm}|{n}: {h.get('alt', {}).get(str(n))}/{a9}, {h.get('pilot_means', {}).get(str(n))}/{p9}")
+check("R30. мощность В3: пары К10, ссылки, симметричный log κ по задачам FT области 1, уровень 0,05/5; на стенде с разбросом — промежуточные значения",
+      not bad and mids >= 3 and set(o9["hyp"]) == set(PAIRS) and o9["alpha_one_sided"] == .01, f"промежуточных {mids}; {bad[:4]}")
+# мощность В3 на стенде, где снимок L3 у части сидов быстрее LR90 (множитель 1,3·exp(0,25·z)): усечённая шкала разрыва расходится с
+# симметричной, и мощность обязана идти по симметричной (живой мутант R-M37: разрыв мира «чистой причины» в усечённой шкале)
+rg11 = np.random.default_rng(11); z11 = {s_: float(rg11.normal()) for s_ in SEEDS}; C11 = []
+for p_ in CF9:
+    d11 = json.load(open(p_)); s_ = d11["seed"]; x = next(y for y in d11["arms"] if y["arm"] == "L_base_L3")
+    x["curve"] = world(seed_mul[s_], lambda a: 1.3 * math.exp(.25 * z11[s_]))[1].tolist()
+    q = os.path.join(tmp, f"c11_{s_}.json"); json.dump(d11, open(q, "w")); C11.append(q)
+o11 = R.read(LF, C11)["power_b3"]; D11 = [json.load(open(q)) for q in C11]
+def lk11(d, nm, rn, sym):
+    c = np.asarray(next(x for x in d["refs"] + d["arms"] if x["arm"] == nm)["curve"], float); r = np.asarray(next(x for x in d["refs"] + d["arms"] if x["arm"] == rn)["curve"], float)
+    return float(np.mean([math.log(R.kappa(c[:, j], r[:, j], sym=sym)) for j in kf1]))
+G11 = np.array([lk11(d, "L_base_L3", "LR90", True) for d in D11]); G11t = np.array([lk11(d, "L_base_L3", "LR90", False) for d in D11]); bad = []; mids = 0
+for nm, (rn, cn) in PAIRS.items():
+    X11 = np.array([lk11(d, nm, rn, True) for d in D11]); Cv11 = None if cn is None else np.array([lk11(d, cn, "LR90", True) for d in D11])
+    for n in (20, 60):
+        a11 = round(R.power_b3(G11, X11, Cv11, n), 3); p11 = round(R.power_b3(G11, X11, Cv11, n, means=True), 3); mids += .05 < a11 < .95
+        if o11["hyp"][nm]["alt"][str(n)] != a11 or o11["hyp"][nm]["pilot_means"][str(n)] != p11: bad.append(f"{nm}|{n}: {o11['hyp'][nm]['alt'][str(n)]}/{a11}")
+check("R30б. мощность В3 — по симметричному log κ и там, где у части сидов снимок быстрее ссылки (усечённый разрыв другой)",
+      not bad and mids >= 2 and abs(G11.mean() - G11t.mean()) > .01 and (G11 < 0).any(), f"разрыв симм. {G11.mean():.4f}, усеч. {G11t.mean():.4f}; промежуточных {mids}; {bad[:3]}")
+# ---------------------------------------------------------------- автор, 16.12.2026: правила решения В2 и В3 (PREREG) вторым способом
+def t_sf(t_, nu):  # P(T > t) при целом nu — конечные ряды Стьюдента (Абрамовиц — Стиган 26.7.3 и 26.7.4), не неполная бета и не код модуля
+    th = math.atan(abs(t_) / math.sqrt(nu)); c_, s_ = math.cos(th), math.sin(th)
+    if nu % 2:
+        sm = term = (0. if nu == 1 else c_)
+        for k in range(3, nu - 1, 2): term *= (k - 1) / k * c_ * c_; sm += term
+        A_ = 2 / math.pi * (th + s_ * sm)
+    else:
+        sm = term = 1.
+        for k in range(2, nu - 1, 2): term *= (k - 1) / k * c_ * c_; sm += term
+        A_ = s_ * sm
+    p_ = (1 - A_) / 2; return p_ if t_ >= 0 else 1 - p_
+def p_one(x): x = np.asarray(x, float); return t_sf(x.mean() / (x.std(ddof=1) / math.sqrt(len(x))), len(x) - 1)
+def holm_adj(ps, alpha=.05):  # Холм через поправленные p: p̃_(i) = max по j ≤ i от min(1, (m − j)·p_(j)), j с нуля; отвергнуть ⟺ p̃ ≤ alpha
+    m_ = len(ps); adj = [0.] * m_; run = 0.
+    for i, j in enumerate(sorted(range(m_), key=lambda k: ps[k])): run = max(run, min(1., (m_ - i) * ps[j])); adj[j] = run
+    return [v <= alpha for v in adj]
+lit = (t_sf(2.262, 9), t_sf(1.833, 9), t_sf(1., 1), t_sf(1., 2), t_sf(-1., 2), t_sf(0., 9))
+check("R31а. t-хвост вторым способом: таблица t (2,262 и 1,833 при 9 ст. св.), Коши P(T > 1) = ¼, ν = 2: ½ − 1/(2√3)",
+      abs(lit[0] - .025) < 2e-4 and abs(lit[1] - .05) < 2e-4 and abs(lit[2] - .25) < 1e-12 and abs(lit[3] - (.5 - 1 / (2 * math.sqrt(3)))) < 1e-12
+      and abs(lit[4] - (.5 + 1 / (2 * math.sqrt(3)))) < 1e-12 and lit[5] == .5, f"{[round(v, 6) for v in lit]}")
+VALS = (.003, .009, .0115, .013, .0135, .02, .024, .026, .04, .06, .3)  # без порогов 0,05/k (k = 1…6): равенство на пороге не проверяется
+rgh = np.random.default_rng(31); hb = [ps_ for ps_ in ([float(rgh.choice(VALS)) for _ in range(int(rgh.integers(1, 7)))] for _ in range(4000)) if R.holm(ps_) != holm_adj(ps_)]
+check("R31б. Холм модуля = Холм через поправленные p (4000 наборов из 1–6 p, с повторами)", not hb, f"{hb[:3]}")
+# В2 вторым способом: ворота (TOST ε 0,05 и ρ 0,1 при 90 %, перенос вверх — знак), шесть контрастов, односторонний p < 0,025
+def ref_c(d, kind, a): return next(r for r in d["refs"] if r["arm"] == kind and r["area"] == a)["curve"]
+def tost_ok(lo_v, hi_v):
+    lo_v, hi_v = np.asarray(lo_v), np.asarray(hi_v); t9 = 1.8331129  # t₀,₉₅ при 9 ст. св.
+    return lo_v.mean() - t9 * lo_v.std(ddof=1) / math.sqrt(len(lo_v)) > 0 and hi_v.mean() + t9 * hi_v.std(ddof=1) / math.sqrt(len(hi_v)) < 0
+def my_b2(Lx):
+    bad_g, pre_bad = [], []
+    for a in A:
+        kf = excl[a][0]; r90 = np.array([area_my(ref_c(d, "R90", a), kf) for d in Lx]); alt = np.array([area_my(ref_c(d, "R90alt", a), kf) for d in Lx])
+        if not tost_ok(alt - 1.05 * r90 + .05, alt - .95 * r90 - .05): bad_g.append(f"neg|{a}")
+        for k, npts in ((2, 61), (4, 31)):
+            got = np.array([area_my(np.asarray(ref_c(d, f"R90slow{k}", a))[::k], kf) for d in Lx]); exp = np.array([area_my(np.asarray(ref_c(d, "R90", a))[:npts], kf) for d in Lx])
+            if not tost_ok(got - exp + .1 * (r90 - exp), got - exp - .1 * (r90 - exp)): bad_g.append(f"slow{k}|{a}")
+        pre = np.array([(area_my(np.asarray(ref_c(d, "R90", a))[12:], kf), area_my(np.asarray(ref_c(d, "R90", a))[:109], kf)) for d in Lx])
+        if not my_ft(pre[:, 0].mean(), pre[:, 1].mean()) > 0: pre_bad.append(f"pretrain_up|{a}")
+    res = {}
+    for arm, rk in (("a_freeze", "Rsize"), ("g_sp", "R90")):
+        Dv = {}
+        for a in A:
+            kf = excl[a][0]; ao = np.array([area_my(next(x for x in d["chains"] if x["arm"] == arm)["areas"][a - 1]["curve"], kf) for d in Lx])
+            Dv[f"FT{a}"] = ao - 1.1 * np.array([area_my(ref_c(d, rk, a), kf) for d in Lx]) + .1
+        for j, codes in groups.items():
+            cj = float(np.mean([CH[c] for c in codes])); cc = [next(x for x in d["chains"] if x["arm"] == arm) for d in Lx]
+            Rv = np.array([np.mean([q["areas"][2]["ret_end"]["in"][str(c)][0] for c in codes]) for q in cc])
+            Rjj = np.array([np.mean([(d["child"]["info"]["L3"]["ret"]["in"] if j == 0 else q["areas"][j - 1]["ret_end"]["in"])[str(c)][0] for c in codes]) for d, q in zip(Lx, cc)])
+            Dv[f"R{j}"] = (Rv - cj) - .9 * (Rjj - cj)
+        ps = {k: p_one(v) for k, v in Dv.items()}; fail = [k for k in ("FT1", "FT2", "FT3", "R0", "R1", "R2") if not ps[k] < .025]
+        res[arm] = (ps, fail, bad_g + pre_bad, "мера не прошла ворота" if bad_g + pre_bad else ("не проходит" if fail else "проходит"))
+    return res
+def gsp_pass(d):  # мир, где ворота проходят (R90alt и R90slow-k — сама R90 ± 1e-4), а g_sp идёт как R90 и держит ≥ 95 % прироста
+    d = json.loads(json.dumps(d)); s_ = d["seed"]; f_ = .03 + .002 * (s_ - 900); zz = np.random.default_rng(s_)
+    acc0 = {c: CH[c] + (1 - CH[c]) * (.95 - .03 * (c % 5)) for c in ALL}; lrn = {c: CH[c] + (REF[c][0] - CH[c]) * (.97 - .01 * (c % 4)) for c in ALL if c not in CHILD}
+    for r in d["refs"]:
+        if r["arm"] == "R90alt": r["curve"] = (np.asarray(ref_c(d, "R90", r["area"])) + 1e-4 * zz.normal()).tolist()
+        elif r["arm"] in ("R90slow2", "R90slow4"):
+            k = int(r["arm"][-1]); r9 = np.asarray(ref_c(d, "R90", r["area"])); r["curve"] = (np.repeat(r9[: 120 // k + 1], k, axis=0)[:121] + 1e-4 * zz.normal()).tolist()
+    q = next(x for x in d["chains"] if x["arm"] == "g_sp")
+    for i, ar_ in enumerate(q["areas"], 1):
+        ar_["curve"] = ref_c(d, "R90", i); e = {}
+        for c in ALL:
+            if c in CHILD: v = CH[c] + (acc0[c] - CH[c]) * (1 - f_ * i / 3)
+            else: ac = [x for x in A if c in A[x]][0]; v = CH[c] + (lrn[c] - CH[c]) * (1 - f_ * (i - ac) / 3) if ac <= i else CH[c] + .1
+            e[str(c)] = [round(v, 6), .5]
+        ar_["ret_end"] = {"in": e}
+    return d
+LF31, LF32 = [], []  # LF32: R90alt области 2 медленнее R90 в 1,5 раза — ворота neg|2 не проходят
+for d in Ld:
+    q = os.path.join(tmp, f"l31_{d['seed']}.json"); json.dump(gsp_pass(d), open(q, "w")); LF31.append(q)
+    d32 = json.loads(json.dumps(d)); r32 = next(r for r in d32["refs"] if r["arm"] == "R90alt" and r["area"] == 2); r32["curve"] = world(seed_mul[d["seed"]], lambda a: 1.5)[2].tolist()
+    q = os.path.join(tmp, f"l32_{d['seed']}.json"); json.dump(d32, open(q, "w")); LF32.append(q)
+bad = []; seen = set()
+for Lfiles in (LF, LF31, LF32):
+    ob = R.read(Lfiles, CF)["decision_b2"]; mine = my_b2([json.load(open(p)) for p in Lfiles])
+    for arm, (ps, fail, gf, vd) in mine.items():
+        o = ob[arm]; seen.add(vd)
+        if not (o["verdict"] == vd and o["fail"] == fail and o["gates_failed"] == gf and o["alpha"] == .025 and all(close(o["p_one_sided"][k], ps[k], 2e-6) for k in ps)):
+            bad.append(f"{arm}: {o['verdict']}/{vd}, {o['fail']}/{fail}, {o['gates_failed']}/{gf}, p {[(k, o['p_one_sided'][k], round(ps[k], 6)) for k in ps if not close(o['p_one_sided'][k], ps[k], 2e-6)]}")
+check("R31в. решение В2 вторым способом: ворота, шесть p, список провалов и вердикт; на стендах встречаются все три вердикта",
+      not bad and seen == {"мера не прошла ворота", "не проходит", "проходит"}, f"вердикты {sorted(seen)}; {bad[:3]}")
+# В3 вторым способом: p_X — наибольший из односторонних p (разрыв; 0,5·разрыв − K_X; у пары К10 K_C − 0,5·разрыв), Холм на 0,05
+def my_b3(Cx):
+    G_ = np.array([lk9(d, "L_base_L3", "LR90") for d in Cx]); res = {}
+    for nm, (rn, cn) in PAIRS.items():
+        X_ = np.array([lk9(d, nm, rn) for d in Cx]); comp = {"gap": p_one(G_), "close_half": p_one(.5 * G_ - X_)}
+        if cn: comp["control_below_half"] = p_one(np.array([lk9(d, cn, "LR90") for d in Cx]) - .5 * G_)
+        res[nm] = [comp, max(comp.values())]
+    for nm, r_ in zip(res, holm_adj([v[1] for v in res.values()])): res[nm].append("причина" if r_ else "не доказано")
+    return res
+C10 = []  # контроль пары int4 закрывает больше половины разрыва (множитель 1,1 вместо 1,8): int4 — «не доказано»
+for p_, d in zip(CF, Cd):
+    d10 = json.loads(json.dumps(d)); x = next(y for y in d10["arms"] if y["arm"] == "L_int4_rand"); s_ = d["seed"]
+    x["curve"] = world(seed_mul[s_], lambda a: 1.1 * (1 + noise[(s_, "base", 1)] / 4))[1].tolist()
+    q = os.path.join(tmp, f"c10_{s_}.json"); json.dump(d10, open(q, "w")); C10.append(q)
+bad = []; vd = {}; vp = {}
+# C12: у int2 контраст 0,5·разрыв − K подобран так, что t ≈ 2,47 (9 ст. св.; замер: p 0,0176): p в середине окна (0,0125; 0,025) — второй шаг Холма на 0,05 его
+# не отвергает, а на 0,1 или без Холма отверг бы (живые мутанты R-M64, R-M66). int4 отвергается первым (p ≈ 0)
+zc = np.random.default_rng(12).normal(0, 1, len(Cd)); zc = (zc - zc.mean()) / zc.std(ddof=1); C12 = []
+for p_, d, z_ in zip(CF, Cd, zc):
+    d12 = json.loads(json.dumps(d)); s_ = d["seed"]; g_ = lk9(d, "L_base_L3", "LR90"); K_ = .5 * g_ - (.0274 + .0387 * z_)
+    x = next(y for y in d12["arms"] if y["arm"] == "L_int2"); m_nb = CAUSE_MUL["LR90nb"] * (1 + noise[(s_, "base", 1)] / 4)
+    x["curve"] = world(seed_mul[s_], lambda a: m_nb * math.exp(K_))[1].tolist()
+    q = os.path.join(tmp, f"c12_{s_}.json"); json.dump(d12, open(q, "w")); C12.append(q)
+for tag, Cfiles in (("CF", CF), ("C10", C10), ("CF9", CF9), ("C11", C11), ("C12", C12)):
+    ob = R.read(LF, Cfiles)["decision_b3"]; mine = my_b3([json.load(open(p)) for p in Cfiles])
+    if not (ob["alpha_family"] == .05 and set(ob["hyp"]) == set(PAIRS)): bad.append(f"{tag}: уровень или гипотезы")
+    for nm, (comp, px, v) in mine.items():
+        o = ob["hyp"].get(nm, {}); vd[(tag, nm)] = v; vp[(tag, nm)] = px
+        if not (o.get("control") == PAIRS[nm][1] and o.get("verdict") == v and close(o.get("p_X"), px, 2e-6) and set(o.get("p", {})) == set(comp)
+                and all(close(o["p"][k], comp[k], 2e-6) for k in comp)): bad.append(f"{tag}|{nm}: {o.get('verdict')}/{v}, p_X {o.get('p_X')}/{px:.6f}")
+mix = {v for (t_, _), v in vd.items() if t_ == "CF"}
+check("R31г. решение В3 вторым способом: p разрыва, закрытия и контроля, p_X — наибольший, Холм; на стенде есть «причина» и «не доказано»; "
+      "int4 — «причина», пока контроль закрывает меньше половины, и «не доказано», когда больше", not bad and mix == {"причина", "не доказано"}
+      and vd[("CF", "L_int4")] == "причина" and vd[("C10", "L_int4")] == "не доказано" and .0125 < vp[("C12", "L_int2")] < .025 and vp[("C12", "L_int4")] < .001
+      and vd[("C12", "L_int2")] == "не доказано", f"{ {k: v for k, v in vd.items() if k[0] in ('CF', 'C10')} }; C12 int2 p_X {vp[('C12', 'L_int2')]:.4f}; {bad[:3]}")
 print("ИТОГ:", "всё прошло" if OK else "ЕСТЬ ПРОВАЛЫ")
 sys.exit(0 if OK else 1)
