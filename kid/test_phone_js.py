@@ -81,7 +81,8 @@ def main():
         assert all(kid2.FAM[int(ff)][1](int(aa), int(bb)) == int(yy) for aa, bb, ff, yy in zip(a, b, f, Y)), "decode"
         cases.append({"T": int(X.shape[0]), "items": [[int(aa), int(bb), int(ff)] for aa, bb, ff in zip(a, b, f)], "y": [int(v) for v in Y], "w": [float(v) for v in w]})
     edge = [(0, 0), (7, 0), (0, 5), (77, 7), (12321, 121), (1000, 10), (99999, 99999), (2, 3), (13, 13), (9999999999, 9999999999),
-            (1234567891, 1987654321), (3000000007, 7000000003), (7777777777, 1), (1000000000, 999999999), (9876543210123, 1234567890987)]
+            (1234567891, 1987654321), (3000000007, 7000000003), (7777777777, 1), (1000000000, 999999999), (9876543210123, 1234567890987),
+            (1999999999999, 5), (9111111111111, 6)]  # SCHOOL р1 № 16: наименьшая и наибольшая цифра в разряде 12 — обрезка «место ≤ 9»
     truth = [[a, b, f] for a, b in edge for f in range(kid2.F)]
     for X, _ in groups:
         a, b, _f = decode(X); truth += [[int(aa), int(bb), f] for aa, bb in zip(a, b) for f in range(kid2.F)]

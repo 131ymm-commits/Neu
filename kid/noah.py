@@ -8,6 +8,8 @@
   Новые уроки открываются тем же правилом kid2 (освоение 0,9 или 15 дней), входы под новые коды дорастают нулями (kid2.grow).
 - NOAH_GROWS="ступень:k,…" — на входе в ступень малыш и близнец дорастают +k свежих нейронов: как kid2.grow_brain
   (kid/dup.py, double(split="fresh")), но k любое; при k = H — бит в бит double (kid/test_noah.py). Функция сохраняется.
+- NOAH_FINAL=subject (README §8.4, с дня 2) — на последней ступени (открыты все уроки текущего предмета) доля «нового» идёт
+  на задачи текущего предмета по их ошибке на проверке учителя, а не одной последней задаче. Без него — бит в бит прежнее.
 kid/kid2.py, kid/gru.py и kid/ladder.py не меняются: они в замке теста LADDER-01.
 python3 kid/noah.py <дней> <out> <state> [бюджет_с]   (окружение — как у роста kid6: KID_CELL=gru KID_LEN=7 KID_ORDER=msb
 KID_DREAMFRESH=1 KID_EMA=0.999 KID_TASKS=matmul KID_GROW=24)"""
@@ -19,10 +21,22 @@ import kid2, dup, subjects
 K = kid2
 SUBJ = int(os.environ.get("NOAH_SUBJ", 0))
 GROWS = {int(s): int(k) for s, k in (x.split(":") for x in os.environ.get("NOAH_GROWS", "").split(",") if x)}
+FINAL = os.environ.get("NOAH_FINAL", "")
+assert FINAL in ("", "subject"), "NOAH_FINAL — пусто или subject"
+assert not FINAL or SUBJ, "NOAH_FINAL — только в школе (NOAH_SUBJ ≥ 1)"
 if SUBJ:
     assert K.TASKS == "matmul" and K.F == 29, "школа продолжает kid6: нужен KID_TASKS=matmul"
     K.FAM = K.FAM + subjects.tasks(SUBJ); K.F = len(K.FAM); K.IN = 20 + K.F
 assert all(29 <= s < K.F and k > 0 for s, k in GROWS.items()), "рост — только на входе в предмет школы"
+CUR = list(range(subjects.first_code(SUBJ), K.F)) if SUBJ else []  # коды текущего (последнего открытого) предмета
+
+
+def new_task(rng, st, err):
+    """Задача доли «нового» (README §8.4). При NOAH_FINAL=subject на последней ступени — задача текущего предмета с вероятностью,
+    пропорциональной её ошибке err (проверка учителя, та же, что у повторения); иначе — сама ступень st, без вызова rng (бит в бит kid2)."""
+    if FINAL and st == K.F - 1:
+        c = np.array(CUR); w = err[c]; return int(rng.choice(c, p=w / w.sum()))
+    return st
 
 
 def _fresh_k(p, R, k, zero=False):
@@ -82,7 +96,7 @@ def run(days, out, state, budget):
         dop = pain = 0.
         for i in range(0, K.DAY, K.B):
             pnew = meta["teacher"]["arms"][meta["teacher"]["cur"]]
-            fk = [st if rng.random() < pnew else int(rng.choice(st + 1, p=err / err.sum())) for _ in range(K.B)]
+            fk = [new_task(rng, st, err) if rng.random() < pnew else int(rng.choice(st + 1, p=err / err.sum())) for _ in range(K.B)]  # NOAH
             X, Y = K.batch(rng, fk); _, P = kid.fwd(X); cf = P.max(1); ok = (P.argmax(1) == Y).astype(np.float32)
             rpe = ok - cf; pn = (1 - ok) * cf; dop = .95 * dop + .05 * rpe.mean(); pain = .95 * pain + .05 * pn.mean()
             meta["mood"] = .995 * meta["mood"] + .005 * float(rpe.mean())

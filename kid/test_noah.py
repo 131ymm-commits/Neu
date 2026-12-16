@@ -89,7 +89,7 @@ check("3д. якорь новых = их веса; входы новых слу�
 # 4–6. жизнь: noah.py против kid2.py (подпроцессы, окружение роста kid6)
 ENV = dict(os.environ, KID_CELL="gru", KID_LEN="7", KID_ORDER="msb", KID_DREAMFRESH="1", KID_EMA="0.999", KID_TASKS="matmul", KID_GROW="24",
            KID_DAY="64", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", PYTHONDONTWRITEBYTECODE="1")
-for k in ("NOAH_SUBJ", "NOAH_GROWS"): ENV.pop(k, None)
+for k in ("NOAH_SUBJ", "NOAH_GROWS", "NOAH_FINAL"): ENV.pop(k, None)
 KID6 = os.path.join(ROOT, "gha_out", "kid6_grow", "state")
 tmp = tempfile.mkdtemp(prefix="noah_")
 def life(prog, days, st, env_add=None, src=None):
@@ -149,8 +149,9 @@ if r5.returncode == 0:
               and o["unlocked"][0][1] == "место наибольшей цифры a" and len(o["names"]) == 35 and len(o["end"]["kid"]["per"]) == 35
               and o["subj_codes"] == {"1": [29, 30, 31, 32, 33, 34]} and "subj1" in g1 and len(o["curve"]) >= 2)
         p29 = o["end"]["kid"]["per"][29]
-        check("7в. угадывание и точности в [0, 1]; у «места наибольшей цифры» на 10 цифрах ответы 0–9", all(0 <= p[k] <= 1 for p in o["end"]["kid"]["per"] for k in p)
-              and 0 < p29["guess10"] < 1)
+        check("7в. угадывание и точности в [0, 1], знаковый самообман в [−1, 1]; у «места наибольшей цифры» на 10 цифрах ответы 0–9",
+              all(0 <= p[k] <= 1 for p in o["end"]["kid"]["per"] for k in p if k != "self17s")
+              and all(-1 <= p["self17s"] <= 1 for p in o["end"]["kid"]["per"]) and 0 < p29["guess10"] < 1)
         # второй способ для одной задачи и ворота на границах — в подпроцессе с окружением дня (kid2 читает KID_* при импорте)
         code = r"""
 import json, sys, numpy as np
@@ -173,6 +174,75 @@ print(json.dumps({"one": one, "maj": maj, "gate": [SR.gate(A, B)["pass"] == w fo
         check("7д. угадывание (задача 29, 10 цифр) = доля самого частого ответа", bool(q) and abs(q["maj"] - p29["guess10"]) < 1e-12)
         check("7е. ворота Г1–Г4 на границах (−0,02 проходит, −0,0201 нет; самообман 0,01 проходит; 0,2 над угадыванием проходит)",
               bool(q) and all(q["gate"]), f"{q.get('gate')}")
+# 8. поправки SCHOOL р1 (README §8): доля «нового» на последней ступени, угадывание по длинам, ворота второй редакции, смена предмета,
+# причины открытия уроков, json до печати. Пороги — литералы README §8.1–8.2 (0,02; 0,1; 0,01; 0,2; 0,05; 0,02; смена — 0,2 и 0,01), не из кода.
+code8 = r"""
+import json, sys, numpy as np
+sys.path.insert(0, sys.argv[1]); import noah, school_read as SR
+K = noah.K; out = {}
+err = np.linspace(.1, 1., 41); r = np.random.default_rng(5); draws = [noah.new_task(r, 40, err) for _ in range(60000)]
+w = err[35:41] / err[35:41].sum(); fr = np.bincount(draws, minlength=41)[35:41] / len(draws)
+r2 = np.random.default_rng(5); s0 = json.dumps(r2.bit_generator.state); same = noah.new_task(r2, 37, err) == 37 and json.dumps(r2.bit_generator.state) == s0
+out["8a"] = [set(draws) <= set(range(35, 41)), float(np.abs(fr - w).max()), same, noah.CUR == list(range(35, 41)), K.F == 41]
+out["8b"] = [SR.major_len([np.array([1, 1, 2]), np.array([3, 3, 3, 4])]), SR.major([np.array([1, 1, 2]), np.array([3, 3, 3, 4])])]
+def mkper(old10=.9, drop=0., mm=.5, mmdrop=0., sv=0., s1=None, s2=None, gl=.25):
+    per = [{"acc17": .9, "self17": sv, "self17s": sv, "acc47": .5, "guess47": .3, "guess47_len": gl, "acc10": old10, "guess10": .3} for _ in range(41)]
+    per[0]["acc10"] = old10 - drop
+    for f in range(24, 29): per[f]["acc47"] = mm
+    per[24]["acc47"] = mm - mmdrop
+    for f, v in zip(range(29, 35), s1 or [.5] * 6): per[f]["acc47"] = v
+    for f, v in zip(range(35, 41), s2 or [.5] * 6): per[f]["acc47"] = v
+    return per
+M = lambda per: {"kid": {"per": per, "groups": SR.groups(per, 40)}}
+R = M(mkper())
+cases = [(mkper(), True), (mkper(old10=.9 - .0199), True), (mkper(old10=.9 - .0201), False), (mkper(drop=.099), True), (mkper(drop=.101), False),
+         (mkper(mm=.5 - .0199), True), (mkper(mm=.5 - .0201), False), (mkper(mm=.53, mmdrop=.129), True), (mkper(mm=.53, mmdrop=.131), False),
+         (mkper(sv=.0099), True), (mkper(sv=.0101), False), (mkper(s2=[.4501] * 6), True), (mkper(s2=[.4499] * 6), False),
+         (mkper(s2=[.3001] + [.7] * 5), True), (mkper(s2=[.2999] + [.7] * 5), False), (mkper(s1=[.5 - .0199] * 6), True), (mkper(s1=[.5 - .0201] * 6), False)]
+out["8c"] = [SR.gate_phone(R, M(per))["pass"] == want for per, want in cases]
+g = SR.gate_phone(R, M(mkper(drop=.05))); out["8c_worst"] = [g["worst_old10_task"], round(g["worst_old10_drop"], 6)]
+keep = SR.SUBJ_CODES; SR.SUBJ_CODES = {}; g0 = SR.gate_phone(R, M(mkper())); SR.SUBJ_CODES = keep
+out["8c_none"] = [list(g0["checks"].values())[3], list(g0["checks"].values())[4]]
+A = M(mkper(s2=[.2955] * 6)); B = M(mkper(s2=[.30] * 6)); Bm = M(mkper(s2=[.4501] * 6)); Bd = M(mkper(s2=[.2899 + .0101 + .0001] * 6))
+sw = lambda a, b, prev: SR.switch(a, b, prev)
+P2 = {"switch": {"subject": 2, "stall_today": True}}; P1 = {"switch": {"subject": 1, "stall_today": True}}; P2n = {"switch": {"subject": 2, "stall_today": False}}
+out["8d"] = [sw(A, Bm, None)["switch"], sw(A, B, P2)["switch"], sw(A, B, P1)["switch"], sw(A, B, None)["switch"], sw(A, B, P2n)["switch"],
+             sw(M(mkper(s2=[.2899] * 6)), M(mkper(s2=[.30] * 6)), P2)["stall_today"], sw(M(mkper(s2=[.31] * 6)), B, None)["stall_today"]]
+log = [{"day": 5, "stage": 30, "unlocked": "u31", "kid": {"per": [{"acc": .5}] * 30 + [{"acc": .9}]}, "teacher": {"days": 3}},
+       {"day": 6, "stage": 31},
+       {"day": 21, "stage": 31, "unlocked": "u32", "kid": {"per": [{"acc": .5}] * 31 + [{"acc": .8999}]}, "teacher": {"days": 15}}]
+out["8e"] = [[u["reason"], u["days_on_stage"], u["from_stage"]] for u in SR.unlocks(log)]
+print(json.dumps(out))
+"""
+r11 = subprocess.run([sys.executable, "-c", code8, HERE], cwd=ROOT, env=dict(ENV, NOAH_SUBJ="2", NOAH_FINAL="subject"), capture_output=True, text=True, timeout=1800)
+q8 = json.loads(r11.stdout.strip().splitlines()[-1]) if r11.returncode == 0 else {}
+check("8а. NOAH_FINAL=subject: на последней ступени (40) доля «нового» — задачи 35–40 по ошибке (частоты ±0,01 на 60 000); не на последней — сама ступень, rng не тронут",
+      bool(q8) and q8["8a"][0] and q8["8a"][1] < .01 and q8["8a"][2] and q8["8a"][3] and q8["8a"][4], f"{q8.get('8a')}; {r11.stderr[-300:]}")
+check("8б. угадывание по длинам: [1,1,2] и [3,3,3,4] → (2/3 + 3/4)/2 = 17/24; слитое — 3/7", bool(q8) and abs(q8["8b"][0] - 17 / 24) < 1e-12 and abs(q8["8b"][1] - 3 / 7) < 1e-12, f"{q8.get('8b')}")
+check("8в. ворота второй редакции на границах: средние −0,0199 / −0,0201; худшая задача 0,099 / 0,101; самообман 0,0099 / 0,0101; Г4 среднее 0,2 и минимум 0,05; Г4п −0,02",
+      bool(q8) and all(q8["8c"]) and q8["8c_worst"] == [0, .05], f"{q8.get('8c')}; {q8.get('8c_worst')}")
+check("8в2. без предмета Г4 не проходит, Г4п пуст — проходит", bool(q8) and q8["8c_none"] == [False, True], f"{q8.get('8c_none')}")
+check("8г. смена предмета: освоение; застой два дня того же предмета; другой предмет вчера, нет вчера, вчера рост — нет смены; рост 0,0101 — не застой; падение — застой",
+      bool(q8) and q8["8d"] == [True, True, False, False, False, False, True], f"{q8.get('8d')}")
+check("8д. причины открытия уроков: 0,9 — освоение, 0,8999 на 15-й день — срок; записи без открытия пропущены",
+      bool(q8) and q8["8e"] == [["освоение", 3, 30], ["срок", 15, 31]], f"{q8.get('8e')}")
+r12 = life("noah.py", 1, os.path.join(tmp, "n_fin_bad"), {"NOAH_FINAL": "subject"}, src=KID6)
+r13 = life("noah.py", 1, os.path.join(tmp, "n_fin_bad2"), {"NOAH_SUBJ": "1", "NOAH_FINAL": "all"}, src=KID6)
+check("8е. отказы: NOAH_FINAL без предмета школы; NOAH_FINAL не subject", r12.returncode != 0 and "NOAH_FINAL" in r12.stderr and r13.returncode != 0 and "NOAH_FINAL" in r13.stderr,
+      (r12.stderr[-150:], r13.stderr[-150:]))
+if r5.returncode == 0:
+    js2, js3 = os.path.join(tmp, "sum_ref.json"), os.path.join(tmp, "sum_empty.json"); empty = os.path.join(tmp, "empty.jsonl"); open(empty, "w").close()
+    r14 = subprocess.run([sys.executable, os.path.join(HERE, "school_read.py"), st5, st5, os.path.join(st5, "log.jsonl"), "--json", js2, "--ref", KID6], cwd=ROOT,
+                         env=dict(ENV, **S1), capture_output=True, text=True, timeout=1800)
+    o2 = json.load(open(js2)) if r14.returncode == 0 else {}
+    check("8ж. опора --ref: ворота второй редакции считаются против kid6 (день 5640), начало дня — отдельно; текст обеих редакций в печати",
+          r14.returncode == 0 and o2["ref"]["day"] == 5640 and o2["ref_measure"] is not None and o2["start"]["day"] == o2["end"]["day"]
+          and "Ворота телефона, вторая редакция" in r14.stdout and ("Ворота телефона: ПРОЙДЕНЫ" in r14.stdout) != ("Ворота телефона: НЕ ПРОЙДЕНЫ" in r14.stdout),
+          r14.stderr[-300:])
+    r15 = subprocess.run([sys.executable, os.path.join(HERE, "school_read.py"), KID6, st5, empty, "--json", js3], cwd=ROOT,
+                         env=dict(ENV, **S1), capture_output=True, text=True, timeout=1800)
+    check("8з. json пишется до печати: пустой журнал роняет печать, а сводка есть", r15.returncode != 0 and os.path.exists(js3) and "gate_phone" in json.load(open(js3)),
+          r15.stderr[-200:])
 shutil.rmtree(tmp, ignore_errors=True)
 print("ИТОГ:", "всё прошло" if ok else "ЕСТЬ ПРОВАЛЫ")
 sys.exit(0 if ok else 1)
