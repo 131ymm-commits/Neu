@@ -32,6 +32,7 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 TRACK = os.path.join(ROOT, 'reviewer', 'track.jsonl')
+DOCS = os.path.join(ROOT, 'docs')  # записки арбитров docs/*_arbiter_N.json (поле population)
 SCORE = {'верно': 1.0, 'частично': 0.5, 'неверно': 0.0}
 VERDICTS = ('верно', 'частично', 'неверно', 'не проверено')
 STAGES = ('замысел', 'пилот', 'регистрация', 'итог', 'отчёт', 'разбор', 'обход')
@@ -167,6 +168,23 @@ def predictions(rows):
     return res, errors
 
 
+def arbiter_gap(rows, docs=None):
+    """Раунды проверяющего после последнего захода арбитра (каденция — каждые 3 раунда; ERRORS № 459: пропуск на 7 раундов).
+    Совокупности заходов — поле population в docs/*_arbiter_N.json; раунд покрыт, если его (опыт, раунд) есть хоть в одной.
+    Считаются живые раунды (op=round) после последнего покрытого по порядку списка. (номер последнего захода, раундов после)."""
+    import glob
+    import re
+    covered, last = set(), None
+    for path in glob.glob(os.path.join(docs or DOCS, '*_arbiter_*.json')):
+        n = int(re.search(r'_arbiter_(\d+)\.json$', path).group(1))
+        pop = json.load(open(path, encoding='utf-8')).get('population') or []
+        covered |= {(str(e), str(r)) for e, r, *_ in pop}
+        last = n if last is None or n > last else last
+    live = [r for r in rows if r.get('op') == 'round']
+    pos = max((i for i, r in enumerate(live) if (str(r.get('experiment')), str(r.get('round'))) in covered), default=-1)
+    return last, len(live) - 1 - pos
+
+
 def summary(rows):
     rounds, finds = build(rows)
     judged = [f for f in finds if f['verdict'] in SCORE]
@@ -190,6 +208,7 @@ def summary(rows):
     dup = sorted({k for k in keys if keys.count(k) > 1})
     if dup:   # вердикт и исход ищутся по (опыт, раунд, id): у повторов они смешиваются (находка KID-ARCH р1)
         out['повторы ключа (опыт, раунд)'] = [f'{e} раунд {n}' for e, n in dup]
+    out['последний арбитр'], out['раундов после последнего арбитра'] = arbiter_gap(rows)
     preds, errors = predictions(rows)
     if preds or errors:
         done = [p for p in preds if p['outcome'] is not None]
@@ -295,6 +314,9 @@ def main(argv):
             b += f", Брайер {s['Брайер предсказаний']})" if 'Брайер предсказаний' in s else ')'
         print(f"  проверяющий: раундов {s['раундов']}, находок {s['находок']}, верно {s['вердикты']['верно']}, "
               f"неверно {s['вердикты']['неверно']}, без вердикта {s['без вердикта']}{b} (reviewer/track.jsonl)")
+        g = s['раундов после последнего арбитра']
+        print(f"  арбитр: последний заход {s['последний арбитр']}, раундов после него {g} (каденция — 3)"
+              + (" — АРБИТР ПРОСРОЧЕН (ERRORS № 459)" if g >= 3 else ""))
         return
     if '--open' in argv:
         for f in finds:

@@ -186,6 +186,15 @@ def main():
                dict(op='verdict', experiment='Z', round=1, id='1', verdict='верно')]
         ok, lines = m.stage_check(old, 'Z', 'разбор')
         chk('42 раунд до правила: не закрыт, назван «до правила»', not ok and any('до правила' in l for l in lines))
+        # 44. раунды после последнего арбитра (ERRORS № 459): заглушка docs с двумя заходами
+        with tempfile.TemporaryDirectory() as dd:
+            json.dump({'population': [['A', 1, '1'], ['A', 2, '1']]}, open(os.path.join(dd, 'x_arbiter_1.json'), 'w'))
+            json.dump({'population': [['B', 1, '1']]}, open(os.path.join(dd, 'x_arbiter_2.json'), 'w'))
+            json.dump({'note': 'без совокупности'}, open(os.path.join(dd, 'x_arbiter_3.json'), 'w'))
+            rr = [dict(op='round', experiment=e, round=n, findings=[]) for e, n in (('A', 1), ('B', 1), ('A', 2), ('C', 1), ('C', 2), ('D', 1))]
+            chk('44 после последнего покрытого раунда (A 2) — три раунда; последний заход — 3', m.arbiter_gap(rr, dd) == (3, 3))
+            chk('44а без заходов — все раунды', m.arbiter_gap(rr, os.path.join(dd, 'нет')) == (None, 6))
+            chk('44б history не считается', m.arbiter_gap(rr + [dict(op='history', experiment='E', round=1)], dd) == (3, 3))
     n_ok = sum(c for _, c in res)
     print(f'{n_ok} из {len(res)}' + (f'; пропущено: {", ".join(skipped)}' if skipped else ''))
     return 0 if n_ok == len(res) else 1
