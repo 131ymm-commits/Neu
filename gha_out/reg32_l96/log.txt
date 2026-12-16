@@ -1,0 +1,34 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+numpy 2.5.5 python 3.13.18
+ядер 4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+a342598eba636af0ca99ef432108090bdc1b3025
+замок: попытка 2026-12-16T19:59:05Z
+kid/reg32.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/reg32_read.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/gru.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/kid2.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/subjects.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/probe32.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/tstat.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/construct_gru.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/test_reg32_r1.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/test_reg32_read_r1.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/test_reg32_boundary_r1.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/test_reg32_r2.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/test_reg32_read_r2.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/test_reg32_r3.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+kid/test_reg32_read_r3.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+experiments/2026-12-16_REG32-01/jobs/test_make_pilot_r3.py — как в ea0939023aa00dc9715995464beb9040a05bdf0b
+ИТОГ: всё прошло
+ИТОГ: всё прошло
+ИТОГ: всё прошло
+ИТОГ: всё прошло
+жизни с 19:59:15 UTC
+конец 20:48:32 UTC
+base3 s96: 1–7 1.00 1.00 1.00 1.00 1.00 1.00 1.00; 10 0.23; 2393.3 с
+reg1 s96: 1–7 1.00 1.00 1.00 1.00 1.00 1.00 1.00; 10 0.52; 2860.3 с
+regshuf1 s96: 1–7 1.00 1.00 1.00 1.00 1.00 1.00 1.00; 10 0.24; 2739.0 с
+regb1 s96: 1–7 1.00 1.00 1.00 1.00 1.00 1.00 1.00; 10 0.59; 2956.5 с
