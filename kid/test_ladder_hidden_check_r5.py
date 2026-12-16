@@ -22,8 +22,10 @@ k1, k2 = H.kappa_agree(x, y), my_kappa(x, y); k3, k4 = H.kappa_agree(x, (x + 1) 
 check("1. κ = (p_o − p_e)/(1 − p_e) своей формулой (несимметричные частоты, ответ 9) до 1e-12", abs(k1 - k2) < 1e-12 and abs(k3 - k4) < 1e-12, f"{k1:.6f}/{k2:.6f}; {k3:.6f}/{k4:.6f}")
 
 # стенды: хорошие кандидаты, как у автора; кандидат 0 подменяется
+# Правка автора 16.12.2026 (ERRORS № 450): множитель (i + 2) заменён на (2 * i + 3), как в kid/test_ladder_hidden_check.py. При i = 8 прежний
+# стенд терял член a mod 7, и кандидат 8 был перемаркировкой задачи 8 «(a−b) mod 10» — новое правило проверки (предсказуемость) его не пускает.
 GOOD = '''
-CANDIDATES = [(f"k{i}", (lambda i: lambda a, b: (3 * (a // 10 ** (i % 4)) + 7 * (b // 10 ** ((i + 1) % 3)) + i * i + (a % 7) * (i + 2)) % 10)(i)) for i in range(9)]
+CANDIDATES = [(f"k{i}", (lambda i: lambda a, b: (3 * (a // 10 ** (i % 4)) + 7 * (b // 10 ** ((i + 1) % 3)) + i * i + (a % 7) * (2 * i + 3)) % 10)(i)) for i in range(9)]
 def choose(novelty, chance): return [0, 1, 2]
 '''
 VAR = {
