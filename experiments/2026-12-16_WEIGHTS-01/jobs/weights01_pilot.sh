@@ -1,5 +1,5 @@
 #!/bin/bash
-# WEIGHTS-01 (линия ВЕСА-1), пилот: дневник весов по цепочке одной жизни малыша — kid5 → kid6 → школа d01…d05 (и d06, если готов).
+# WEIGHTS-01 (линия ВЕСА-1), пилот: дневник весов по цепочке одной жизни малыша — kid5 → kid6 → школа d01…d06 (цепочка явная, WEIGHTS-01 р1).
 # Все снимки видены: всё по ним — пост-хок и описательно (README §6). Числа PREREG — только из лога и json этого задания.
 # Копия в gha_par/ — после раунда проверяющего «замысел» (README §7); пуш gha_par/weights01_pilot.sh запускает задание.
 set -euo pipefail
@@ -16,8 +16,8 @@ python3 kid/test_wsym.py | tee "$OUT/selftest_wsym.txt"
 grep -q '^ИТОГ: всё прошло' "$OUT/selftest_wsym.txt"
 python3 kid/test_wdiary_r1.py | tee "$OUT/selftest_r1.txt"
 grep -q '^ИТОГ: всё прошло' "$OUT/selftest_r1.txt"
-CHAIN="gha_out/kid5_msb_df_grow/state gha_out/kid6_grow/state"
-for d in 01 02 03 04 05 06; do [ -f "gha_out/school_d$d/state/meta.json" ] && CHAIN="$CHAIN gha_out/school_d$d/state"; done
+CHAIN="gha_out/kid5_msb_df_grow/state gha_out/kid6_grow/state gha_out/school_d01/state gha_out/school_d02/state gha_out/school_d03/state gha_out/school_d04/state gha_out/school_d05/state gha_out/school_d06/state"
+for p in $CHAIN; do [ -f "$p/meta.json" ] || { echo "нет $p/meta.json — цепочка неполна"; exit 1; }; done
 NOAH_SUBJ=$(python3 -c "import json, sys; print(max(int(json.load(open(p + '/meta.json')).get('subj', 0) or 0) for p in sys.argv[1:]))" $CHAIN)
 export NOAH_SUBJ
 echo "цепочка: $CHAIN; NOAH_SUBJ=$NOAH_SUBJ" | tee "$OUT/chain.txt"
