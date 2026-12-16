@@ -6,7 +6,7 @@ python3 kid/test_noah_r1.py [--all]   (без --all — до первого пр
  A. tasks(n) на n = 0…4;  B. add_fresh на настоящих формах (IN 55, H 180, k 30): новые веса по формуле, t Adam прежний, порядок ключей;
  C. grow_more на настоящем kid6: зёрна, тень, H в meta, запись роста при втором росте;  D. жизнь с NOAH_GROWS=29:20, журнал в out;
  E. предмет 2 (коды 35–40) и сводка по нему;  F. отказы роста и предметов с текстом;  G. ветвь открытия урока (учитель) и тень дня 5630 —
- бит в бит с kid2.py;  H. в процессе: отбор памяти (KID_DAY 320, MEMN 320) и бюджет по поддельным часам — бит в бит с kid2.run;
+ бит в бит с kid2.py;  G2. вход в ступень 24 без записи grown (рост kid2) — бит в бит с kid2.py;  H. в процессе: отбор памяти (KID_DAY 320, MEMN 320) и бюджет по поддельным часам — бит в бит с kid2.run;
  I. правила открытия урока на границах (точно 0,9; 15 дней) и три открытия за 3 дня — сводка по ним;
  J. сводка: независимый пересчёт всех мер, групп и ворот; ход дня на 24 точках журнала; текст ворот; ворота с двумя предметами и без."""
 import json, os, shutil, subprocess, sys, tempfile
@@ -239,6 +239,16 @@ a = prep("g_k", {"stage": 27, "sd": 20, "day": 5628}); b = prep("g_n", {"stage":
 r1, r2 = life("kid2.py", 3, a), life("noah.py", 3, b)
 s = same_state(a, b) if r1.returncode == 0 and r2.returncode == 0 else (False, False, False)
 check("G. открытие урока 28 (учитель: n, r, UCB, история, sd) и тень на дне 5630 — noah.py = kid2.py бит в бит", all(s), (s, (r1.stderr + r2.stderr)[-300:]))
+
+# G2. вход в ступень 24 без записи grown (строка роста kid2 в копии жизни; живой мутант L30 раунда 1): noah.py = kid2.py бит в бит
+def prep_nogrown(name):
+    st = prep(name, {"stage": 23, "sd": 14, "day": 5628}); m = json.load(open(os.path.join(st, "meta.json"))); m.pop("grown", None)
+    json.dump(m, open(os.path.join(st, "meta.json"), "w"), ensure_ascii=False, indent=1); return st
+a, b = prep_nogrown("g2_k"), prep_nogrown("g2_n")
+r1, r2 = life("kid2.py", 1, a), life("noah.py", 1, b)
+s = same_state(a, b) if r1.returncode == 0 and r2.returncode == 0 else (False, False, False)
+H2 = json.load(open(os.path.join(b, "meta.json"))).get("H") if r2.returncode == 0 else None
+check("G2. вход в ступень 24 без записи grown (рост kid2, H 180 → 360): noah.py = kid2.py бит в бит", all(s) and H2 == 360, (s, H2, (r1.stderr + r2.stderr)[-300:]))
 
 # H. в процессе: отбор памяти (KID_DAY 320, MEMN 320) и бюджет по поддельным часам — noah.run = kid2.run бит в бит
 q, r = sub(r"""

@@ -34,7 +34,7 @@ def probe(mid):
 
 if __name__ == "__main__":
     mode = sys.argv[1]; procs = int(sys.argv[sys.argv.index("--procs") + 1]); ids = [a for a in sys.argv[2:] if a != "--procs" and not a.isdigit()]
-    fn, out = (selfcheck, "results_r1_selfcheck.jsonl") if mode == "selfcheck" else (probe, "results_probe.jsonl")
+    fn, out = {"selfcheck": (selfcheck, "results_r1_selfcheck.jsonl"), "selfcheck3": (selfcheck, "results_r1_selfcheck_v3.jsonl"), "selfcheck4": (selfcheck, "results_r1_selfcheck_v4.jsonl"), "probe": (probe, "results_probe.jsonl")}[mode]  # selfcheck3/4 — повторы версий v3 (H на KID_DAY 320) и v4 (+G2) самопроверки
     with ThreadPoolExecutor(procs) as ex, open(os.path.join(HERE, out), "a") as fo:
         for r in ex.map(fn, ids):
             fo.write(json.dumps(r, ensure_ascii=False) + "\n"); fo.flush(); print(r["id"], r.get("status", r.get("diff")), flush=True)
