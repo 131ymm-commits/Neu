@@ -6,7 +6,9 @@ python3 test_make_pilot_r3.py [<корень с experiments/>]     (≈ 3 с)
 падает — например, зерно мер жизней не то, что в плане (README §5: «Зерно мер жизней она сверяет с планом»; р2 № 9 д), или нарушен
 парный план. Тогда задание сводки должно упасть, а не отчитаться кодом 0 с пустой сводкой.
 Убивает мой живой мутант р3 G13 («| tee … || true»: падение сводки не валит задание).
-Копия автора (16.12.2026, после вердиктов р3): замок — 16 файлов (р3 № 4), заглушки — с папками; правки помечены «копия автора»."""
+Копия автора (16.12.2026, после вердиктов р3): замок — 16 файлов (р3 № 4), заглушки — с папками; правки помечены «копия автора».
+Р4 проверяющего: проверка 2б — мой живой мутант K10 (machines.txt не в логе раннера).
+Копия автора (16.12.2026, после вердиктов р4): патч р4 проверяющего (reviewer/rounds/2026-12-16_REG32-01_4/patch/) внесён без изменений."""
 import json, os, shutil, subprocess, sys
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 GEN = os.path.join(ROOT, "experiments", "2026-12-16_REG32-01", "jobs", "make_pilot.py")
@@ -58,6 +60,8 @@ try:
     chk("2 (копия автора, р3 № 8) задание сводки пишет machines.txt: 30 строк, по одной на задание; у reg32_q93 — модель из revision.txt, у прочих — «не записан»",
         len(mt) == 30 and "reg32_q93: Model name: ЗАГЛУШКА-ПРОЦ 9000" in mt and sum("процессор не записан" in l for l in mt) == 29
         and sorted(l.split(":")[0] for l in mt) == sorted(f"reg32_{j}{s}" for j in JOBS for s in SEEDS))
+    chk("2б (р4 проверяющего, мой K10) строки machines.txt — и в выводе задания сводки (лог раннера), а не только в файле",
+        "reg32_q93: Model name: ЗАГЛУШКА-ПРОЦ 9000" in r1.stdout and "reg32_p90: процессор не записан" in r1.stdout)
 finally:
     shutil.rmtree(ST, ignore_errors=True)
 for nm, v in ok: print(("✓ " if v else "✗ ") + nm)
