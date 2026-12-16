@@ -3,8 +3,8 @@
 [notice] To update, run: pip install --upgrade pip
 numpy 2.5.5
 ядер 4
-Model name:                              AMD EPYC 9V45 96-Core Processor
-b1ff0f1f72954e90cb2aacc0d5c941f8f02733d5
+Model name:                              Intel(R) Xeon(R) 6975P-C
+c90c0190fe34f74afcafa1dba02a30047f9962e9
 kid/ladder_read.py — как в 0bb13d11a53c9bc069eef49692ec439bef1bedea
 kid/tstat.py — как в 0bb13d11a53c9bc069eef49692ec439bef1bedea
 kid/test_ladder_read.py — как в 0bb13d11a53c9bc069eef49692ec439bef1bedea
@@ -13,9 +13,9 @@ tools/raw_status.py — как в 0bb13d11a53c9bc069eef49692ec439bef1bedea
 tools/test_raw_status.py — как в 0bb13d11a53c9bc069eef49692ec439bef1bedea
 experiments/2026-12-15_LADDER-01/exclusions_pilot.json — как в 0bb13d11a53c9bc069eef49692ec439bef1bedea
 experiments/2026-12-15_LADDER-01/pilot_job_times.json — как в 0bb13d11a53c9bc069eef49692ec439bef1bedea
-ladder_read_selftest: 1.2 с, код выхода 0
-test_ladder_read: 103.7 с, код выхода 0
-test_ladder_read_r4: 14.8 с, код выхода 0
+ladder_read_selftest: 1.3 с, код выхода 0
+test_ladder_read: 105.3 с, код выхода 0
+test_ladder_read_r4: 14.1 с, код выхода 0
 test_raw_status: 0.1 с, код выхода 0
 самопроверки и проверка проверяющего: всё прошло
 файлов: life 20, cause 10
@@ -26,7 +26,12 @@ decision_b3.hyp = сводка 4 (p до 5e-6): да
 decision_b3: ворота применены False ; провалы []
 ожидание: на пилоте ворота В3 не применены (LR90alt нет): да
 gates_b3 (пилот, описательно): {"applied": false, "eps": 0.05, "rho": 0.1, "note": "нет LR90alt в «причине» или R90slow2/4 области 1 в «жизни» — ворота не применены"}
-Traceback (most recent call last):
-  File "<stdin>", line 7, in <module>
-KeyError: '1'
-задание ladder_pilot_sum5 завершилось с ошибкой
+сверка: средний разрыв log κ здесь 0.2306 = сводка 0.2306 : да
+L_int1 контроль None | c* (0,8) при контроле 0: 0.69 ; мощность при ½: 0.011 ; при 1: 1.0
+L_int2 контроль None | c* (0,8) при контроле 0: 0.71 ; мощность при ½: 0.01 ; при 1: 1.0
+L_int3 контроль L_int3_dmg | c* (0,8) при контроле 0: 0.63 ; мощность при ½: 0.01 ; при 1: 1.0 | при пилотном закрытии контроля -0.7117 : c* 0.63 ; при 1: 1.0
+L_int4 контроль L_int4_rand | c* (0,8) при контроле 0: 0.68 ; мощность при ½: 0.0088 ; при 1: 1.0 | при пилотном закрытии контроля 0.3251 : c* 0.71 ; при 1: 0.894
+L_int5 контроль None | c* (0,8) при контроле 0: 0.61 ; мощность при ½: 0.0097 ; при 1: 1.0
+мощность ворот В3 (TOST 90 %, мир без смещения): {"null_source": "R90alt против R90, «жизнь», область 1 (замена LR90alt)", "null": {"20": 0.908, "60": 1.0}, "slow2": {"20": 1.0, "60": 1.0}, "slow2_pilot_dev": [-0.0123, 0.0485], "slow4": {"20": 1.0, "60": 1.0}, "slow4_pilot_dev": [-0.0124, 0.0545], "null_pilot": [-0.0089, 0.0642]}
+сверка: разрыв и мощность при закрытии 1 = сводка (по всем пяти): да
+сводка: /home/runner/work/Neu/Neu/gha_out/ladder_pilot_sum5/pilot_sum5.json; мощность: /home/runner/work/Neu/Neu/gha_out/ladder_pilot_sum5/power_cstar.json
