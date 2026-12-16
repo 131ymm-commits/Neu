@@ -7,15 +7,17 @@
 Ветви (одна инициализация общих весов и одни числа обучения у всех ветвей одного сида — парный план):
   base     — только ответ задачи в конце (выход Wo из h_T, как у малыша);
   reg      — + 7 голов регистра: после каждой прочитанной цифры голова k учит цифру k (от младшей) уже прочитанной части a, k = 0…6;
-             в конце числа головы требуют ровно то, что нужно задаче: 7 младших цифр a;
+             в конце числа головы требуют 7 младших цифр a; решающей сети на h_T нужны 6 (р1 № 13), головы просят лишнего;
   regshuf  — контроль: те же головы и тот же вес, метки — от другого примера той же пачки (одна перестановка на пачку и шаг);
   regb     — reg + голова «прочитанная часть b по модулю 7» (№ 43b, добавлена после диагностики: b mod 7 в h_T не читался);
   base2    — то же, что base: опора для ветвей шагов на второй машине (пары сида — на одной машине, ERRORS № 406) и повтор base между машинами;
-  think    — № 49, «шаг на размышление»: THINK пустых шагов (нулевой вход) после числа, ответ — после них. Довод (не проверен):
-             без конца числа ответ должен быть готов на каждом шаге, а за один шаг GRU надо и досчитать b mod 7, и выбрать по нему разряд;
+  think    — № 49, «шаг на размышление»: THINK пустых шагов (нулевой вход) после числа, ответ — после них. Довод о глубине («за один
+             шаг GRU не досчитать b mod 7 и не выбрать разряд») снят построением (р1 № 1): think проверяет обучаемость и конец числа;
   thinkpre — контроль к think: те же пустые шаги перед числом. Первый шаг на нулевом входе от h_0 = 0 от числа не зависит, так что
-             thinkpre — это base с обучаемым начальным состоянием (связанным со смещениями сети), а не «шаг не на том месте» (р1 № 2);
-  endmark  — маркер конца без ступени (р1 № 2): последняя цифра подаётся с весом MARK (2), лишнего шага нет;
+             thinkpre — это base с начальным состоянием из смещений шага h_0 = (1 − σ(b_z)) ⊙ tanh(b_n), при инициализации 0; свободного
+             h_0 нет, и пустой шаг в начале меняет обучение смещений на всех шагах (р2 № 5);
+  endmark  — маркер конца без ступени (р1 № 2): у последней цифры ко всем 20 входам добавлено MARK (0,32) — флаг, общий для всех чисел
+             (сдвиг c·ΣW), лишнего шага нет (р2 № 2). До р2 — вес последней цифры ×2: это усиление цифр, 90 % его сдвига зависело от них;
   base3, reg1, regshuf1, regb1 — задание C: второе значение λ (р1 № 5), λ = 1 задаёт сама ветвь (ARM_LAM), base3 — опора на машине C.
 regshuf учит то же, что reg, на общих метках «разряд ещё не прочитан» (64 % веса голов): контроль содержания цифр при общем счётчике
 прочитанных разрядов, а не «градиент без сведений» (р1 № 3). Перестановка — без неподвижных точек.
@@ -39,9 +41,9 @@ ARMS = {"base": "", "reg": "a", "regshuf": "a", "regb": "ab", "base2": "", "thin
 ARM_LAM = {"reg1": 1.0, "regshuf1": 1.0, "regb1": 1.0}  # р1 № 5: задание C — λ = 1 задаёт ветвь, --lam для неё не действует
 SHUF = ("regshuf", "regshuf1")  # ветви с чужими метками голов
 PAUSE = {"think": "post", "thinkpre": "pre"}  # где пустые шаги
-MARK = {"endmark": 2.0}  # р1 № 2: маркер конца без ступени — вес входа последней цифры
+MARK = {"endmark": 0.32}  # р2 № 2: маркер конца — добавка c ко всем 20 входам последней цифры (c — норма сдвига как у ×2, endmark_shift.txt р2)
 MSEED = 3240  # зерно мерных наборов пилота (пробник — MSEED + 1); на тесте — новое (р1 № 12)
-THINK = 1  # число пустых шагов (№ 49; довод: для выбора разряда хватает одного шага после числа)
+THINK = 1  # число пустых шагов (№ 49; довод о глубине снят построением, р1 № 1 — think проверяет обучаемость)
 TRAIN_D, B = 7, 32
 LENS = (1, 2, 3, 4, 5, 6, 7, 10, 13)  # 10 и 13 — вне обучения
 CURVE = (5, 7, 10)
@@ -69,9 +71,9 @@ def encode(a, b, T):
 
 def pad(arm, X):
     """Шаги на размышление: THINK пустых шагов (нулевой вход — у цифр вход всегда с двумя единицами) после числа (think) или перед ним (thinkpre).
-    endmark: тот же вход, но последняя цифра — с весом MARK (маркер конца без лишнего шага)."""
+    endmark: тот же вход, но у последней цифры ко всем входам добавлено MARK (флаг конца без лишнего шага; при 0 — base)."""
     if arm in MARK:
-        X = np.array(X, copy=True); X[-1] *= MARK[arm]; return X
+        X = np.array(X, copy=True); X[-1] += MARK[arm]; return X
     w = PAUSE.get(arm)
     if not w or not THINK: return X
     Z = np.zeros((THINK,) + X.shape[1:], X.dtype)
@@ -230,7 +232,7 @@ def run(job):
             curve.append({"step": it, **{f"acc{L}": acc(net, pad(arm, TS[L][0]), TS[L][1]) for L in CURVE}})
     PS = probe_set(mseed); PSp = (pad(arm, PS[0]), PS[1], PS[2]); CS = {L: conf_self(net, pad(arm, TS[L][0]), TS[L][1]) for L in LENS}
     res = dict(arm=arm, seed=seed, steps=steps, lam=lam if ARMS[arm] else 0., H=H, task=TASK, think=THINK if arm in PAUSE else 0, zero_rows=zrows, T_first=int(T0),
-               mseed=mseed, mark=MARK.get(arm, 1.0), conf={f"conf{L}": CS[L][0] for L in LENS}, self={f"self{L}": CS[L][1] for L in LENS}, probe_prev=probe_prev(net, arm, PSp),
+               mseed=mseed, mark=MARK.get(arm, 0.0), conf={f"conf{L}": CS[L][0] for L in LENS}, self={f"self{L}": CS[L][1] for L in LENS}, probe_prev=probe_prev(net, arm, PSp),
                final={f"acc{L}": acc(net, pad(arm, TS[L][0]), TS[L][1]) for L in LENS},
                guess={f"guess{L}": float(np.bincount(TS[L][1], minlength=10).max() / NTEST) for L in LENS},
                probe=probe(net, PSp), curve=curve, data_hash=dhash, init_hash=ihash, len_hist=lens[1:], **({"tgt_own": round(float(np.mean(match)), 4)} if match else {}), seconds=round(time.time() - t0, 1))
@@ -339,8 +341,9 @@ def selftest():
                Xp.shape[0] == T + THINK and Xq.shape[0] == T + THINK and np.array_equal(Xp[:T], X) and np.array_equal(Xq[THINK:], X)
                and not Xp[T:].any() and not Xq[:THINK].any() and all(np.array_equal(pad(a_, X), X) and pad(a_, X).shape == X.shape for a_ in ARMS if a_ not in PAUSE and a_ not in MARK)))
     Xm = pad("endmark", X)
-    ok.append(("pad: endmark — вход той же длины, последняя цифра с весом 2, прочие шаги и сам X не меняются (р1 № 2)", MARK == {"endmark": 2.0} and Xm.shape == X.shape
-               and np.array_equal(Xm[:-1], X[:-1]) and np.array_equal(Xm[-1], 2 * X[-1]) and X[-1].max() == 1))
+    ok.append(("pad: endmark — вход той же длины, у последней цифры ко всем 20 входам добавлено 0,32 (флаг, р2 № 2), прочие шаги и сам X не меняются",
+               MARK == {"endmark": 0.32} and Xm.shape == X.shape and Xm.dtype == X.dtype and np.array_equal(Xm[:-1], X[:-1])
+               and np.array_equal(Xm[-1], X[-1] + np.float32(0.32)) and X[-1].max() == 1 and X[-1].min() == 0 and X[-1].sum() == 2 * X.shape[1]))
     ok.append(("пустые шаги в обучении (из run): think — после числа, thinkpre — перед, у прочих — нет",
                R["think"]["zero_rows"] == list(range(R["think"]["T_first"], R["think"]["T_first"] + THINK)) and R["thinkpre"]["zero_rows"] == list(range(THINK))
                and all(R[a_]["zero_rows"] == [] for a_ in ARMS if a_ not in PAUSE) and len({R[a_]["T_first"] for a_ in ARMS}) == 1))
@@ -363,10 +366,10 @@ def selftest():
     try: R0 = {a_: run((a_, 3, 40, .3, 12, out0)) for a_ in ("think", "thinkpre")}
     finally: THINK = T_save
     ok.append(("при THINK = 0 think и thinkpre = base бит в бит (пустые шаги — единственное отличие)", same(R0["think"], R["base"]) and same(R0["thinkpre"], R["base"])))
-    out1 = out + "_m1"; os.makedirs(out1, exist_ok=True); M_save = dict(MARK); MARK["endmark"] = 1.0
+    out1 = out + "_m1"; os.makedirs(out1, exist_ok=True); M_save = dict(MARK); MARK["endmark"] = 0.0
     try: Rm = run(("endmark", 3, 40, .3, 12, out1))
     finally: MARK.clear(); MARK.update(M_save)
-    ok.append(("при весе маркера 1 endmark = base бит в бит (маркер — единственное отличие)", same(Rm, R["base"])))
+    ok.append(("при маркере 0 endmark = base бит в бит (маркер — единственное отличие)", same(Rm, R["base"])))
     # р1 № 5: λ задаёт ветвь задания C; р1 № 12: зерно мерных наборов — параметр жизни; р1 № 18: уверенность и самообман
     ok.append(("ARM_LAM: reg1, regshuf1, regb1 — λ 1,0 (в json и у сети), даже если задание передало 0,3", ARM_LAM == {"reg1": 1.0, "regshuf1": 1.0, "regb1": 1.0}
                and all(R[a_]["lam"] == 1.0 and _LAST[(a_, 3)].lam == 1.0 for a_ in ("reg1", "regshuf1", "regb1"))
@@ -412,7 +415,7 @@ def selftest():
     pm_ = subprocess.run([sys.executable, os.path.abspath(__file__), om, "--arm", "endmark", "--seeds", "5-5", "--steps", "3", "--H", "12", "--mseed", "3250"],
                          capture_output=True, text=True, timeout=120)
     jm = json.load(open(os.path.join(om, "endmark_s5.json"))) if pm_.returncode == 0 and os.path.exists(os.path.join(om, "endmark_s5.json")) else {}
-    ok.append(("main: --mseed 3250 доходит до жизни (json: mseed 3250, вес маркера 2, угадывание — наборов 3250)", jm.get("mseed") == 3250 and jm.get("mark") == 2.0
+    ok.append(("main: --mseed 3250 доходит до жизни (json: mseed 3250, маркер 0,32, угадывание — наборов 3250)", jm.get("mseed") == 3250 and jm.get("mark") == 0.32
                and all(abs(jm["guess"][f"guess{L}"] - float(np.bincount(TS50[L][1], minlength=10).max() / NTEST)) < 1e-12 for L in LENS)))
     for nm, v in ok: print(("✓ " if v else "✗ ") + nm)
     print("ИТОГ: всё прошло" if all(v for _, v in ok) else "ИТОГ: ЕСТЬ ПРОВАЛЫ"); return all(v for _, v in ok)

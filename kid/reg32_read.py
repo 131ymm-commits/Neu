@@ -2,7 +2,8 @@
 и пишет таблицу по ветвям и парные разности по сидам. Описательно: пилот ничего не решает, он даёт форму кривых, долю решённых
 и разброс для мощности теста.
 
-python3 kid/reg32_read.py <out.json> <папка> [<папка> …]   — все *.json жизней в папках (рекурсивно по runs/)
+python3 kid/reg32_read.py <out.json> <папка> [<папка> …] [--mseed N]   — все *.json жизней в папках (рекурсивно по runs/);
+    --mseed: зерно мерных наборов, записанное в плане (пилот — 3240, тест — из PREREG); у жизней другое — стоп (р2 № 9 д)
 python3 kid/reg32_read.py --selftest
 
 Меры (README §3):
@@ -11,8 +12,10 @@ python3 kid/reg32_read.py --selftest
   М3 — длина 10 (вне обучения): точность − угадывание;
   кривая — точность на длине 7 в последних точках: прирост за последние 25 % шагов (обрыв, если ≥ 0,02);
   проверка вмешательства — точность голов на h_T и пробник h_T (разряды 0–6 a, b mod 7).
-Парные разности — только по сидам, которые есть у обеих ветвей; интервал — парный t (kid/tstat.py), 95 % двусторонний."""
-import glob, json, os, sys
+Парные разности — только по сидам, которые есть у обеих ветвей; интервал — парный t (kid/tstat.py), 95 % двусторонний.
+Таблица исходов (README §5 после р2 № 1, 3, 9) — функция table() этой сводки: вердикты по вопросам, λ и задания теста, строка машин.
+Пилот описательный: строка таблицы называет кандидата для теста, а не механизм (ложный уровень серии — README §5)."""
+import glob, json, math, os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tstat import paired_t
@@ -29,6 +32,14 @@ SOLVED = .9
 TAIL = .25  # доля последних шагов для проверки плато
 GROW = .02
 EPS = 1e-9  # REG32-01 р1 № 10: рост — доли k/1000; разность ровно 0,02 во float бывает 0,019999999999999997 (278 из 981 пар)
+MORE = 3  # README §5 (после Монте-Карло table_null, р2 № 3 г): М1 «помогает» — ≥ 3 сида решил только X и ни одного только Y,
+SIGN = .025  # или точный односторонний знаковый критерий по несовпавшим сидам p ≤ 0,025 (8 из 9, 9 из 10); прежнее «на ≥ 3 больше» давало до 0,13 на разность
+SPEED_PTS, SPEED_N = 2, 4  # р2 № 3: «ускоряет» — первая точка с длиной 7 ≥ 0,9 раньше на ≥ 2 точки кривой у ≥ 4 сидов, где дошли обе ветви
+DRIFT_M1 = 2  # строка 11: машины расходятся — base2 − base или base3 − base по М1 на ≥ 2 сида или интервал М2 не задевает 0
+BREAK_N = 3  # «обрыв» ветви — у ≥ 3 сидов длина 7 выросла за последнюю четверть шагов на ≥ 0,02 (still_growing)
+OPP = {"reg": "base", "regshuf": "base", "regb": "base", "think": "base2", "thinkpre": "base2", "endmark": "base2",
+       "reg1": "base3", "regshuf1": "base3", "regb1": "base3"}  # опора своей машины (README §3)
+JOB = {"A": ("base", "reg", "regshuf", "regb"), "B": ("base2", "think", "thinkpre", "endmark"), "C": ("base3", "reg1", "regshuf1", "regb1")}
 
 
 def m2(r): return float(np.mean([r["final"][f"acc{L}"] - r["guess"][f"guess{L}"] for L in (4, 5, 6, 7)]))
@@ -56,10 +67,11 @@ def load(dirs):
     return R
 
 
-def summary(R):
+def summary(R, mseed=None):
     steps = sorted({r["steps"] for r in R.values()}); lam = sorted({r["lam"] for r in R.values() if r["lam"]})
     assert len(steps) == 1, f"разное число шагов: {steps}"
     ms = sorted({r.get("mseed", 3240) for r in R.values()}); assert len(ms) == 1, f"разные зёрна мерных наборов: {ms}"  # р1 № 12
+    assert mseed is None or ms[0] == mseed, f"зерно мерных наборов жизней {ms[0]}, а в плане {mseed}"  # р2 № 9 д
     out = {"steps": steps[0], "lam": lam, "mseed": ms[0], "arms": {}, "pairs": {}}
     for a in ARMS:
         rs = [R[k] for k in sorted(R) if k[0] == a]
@@ -88,6 +100,74 @@ def summary(R):
             "M1_only_first": int(sum(solved(a_) and not solved(b_) for a_, b_ in zip(bx, by))),
             "M1_only_second": int(sum(solved(b_) and not solved(a_) for a_, b_ in zip(bx, by))),
             "same_final": int(sum(a_["final"] == b_["final"] for a_, b_ in zip(bx, by)))}  # сидов с бит в бит теми же ответами (для base2 − base: повтор между машинами)
+    if set(out["arms"]) == set(ARMS) and all(f"{x}−{y}" in out["pairs"] for x, y in PAIRS): out["table"] = table(out)
+    return out
+
+
+def sign_p(k, n):
+    """Точный односторонний знаковый критерий: P(Bin(n, 1/2) ≥ k)."""
+    return sum(math.comb(n, i) for i in range(k, n + 1)) / 2 ** n
+
+
+def m1_helps(n10, n01):
+    """М1 «помогает» (README §5): только X решил ≥ MORE сидов, только Y — ни одного; или знаковый p ≤ SIGN по несовпавшим сидам.
+    Уровень одной разности при ρ 0 — не выше 0,052 при любой доле решённых (точный перебор, table_null_mc.py); прежнее правило — до 0,132."""
+    return (n01 == 0 and n10 >= MORE) or (n10 + n01 > 0 and sign_p(n10, n10 + n01) <= SIGN)
+
+
+def helps(S, x, y):
+    """README §5: X помогает против Y своей машины — М1 по m1_helps или парный 95 % интервал М2 целиком выше 0."""
+    p = S["pairs"][f"{x}−{y}"]
+    return m1_helps(p["M1_only_first"], p["M1_only_second"]) or p["M2"][1] > 0
+
+
+def faster(S, x, y):
+    """р2 № 3: X ускоряет Y — у ≥ SPEED_N сидов, где обе ветви дошли до 0,9 на кривой, X дошла раньше на ≥ SPEED_PTS точек кривой."""
+    ax, ay = S["arms"][x], S["arms"][y]; gap = SPEED_PTS * max(1, S["steps"] // 20); fy = dict(zip(ay["seeds"], ay["first090"]))
+    return sum(1 for s, f in zip(ax["seeds"], ax["first090"]) if f is not None and fy.get(s) is not None and f <= fy[s] - gap) >= SPEED_N
+
+
+def table(S):
+    """Таблица исходов пилота (README §5 после р2 № 1, 3, 9) — функция сводки, без суждения задним числом.
+    Строка 11 (машины) — всегда отдельно. Строка 1 (база решает) — первой: остальное тогда не смотрится. Иначе — по вопросам:
+    головы a (2о, 2, 3, 2н) и голова b (4) по каждой λ, затем выбор λ; шаги и маркер (5, 6, 7, 5н); 8 — сработали обе группы;
+    10 — не сработало ничего: обрыв (10о) или плато (10п). Строка 9 снята: её условие — то же «помогает» по М2 (р2 № 3 а).
+    «Решает» (М1 ≥ 5 из 10) — только у опоры (строка 1). У добавки само «решает» без перевеса над своей опорой не в счёт: без эффекта
+    ветвей при доле решённых 0,3 оно срабатывало часто (table_null_mc_more3.txt)."""
+    A = S["arms"]; sol = lambda x: A[x]["solves"]; hp = lambda x, y: helps(S, x, y)
+    out = {"rows": [], "lam": [], "jobs": [], "faster": [], "machines": [], "breaks": [x for x in ARMS if A[x]["still_growing"] >= BREAK_N]}
+    for b in ("base2", "base3"):
+        p = S["pairs"][f"{b}−base"]
+        if abs(p["M1_only_first"] - p["M1_only_second"]) >= DRIFT_M1 or p["M2"][1] > 0 or p["M2"][2] < 0: out["machines"].append(b)
+    if any(sol(b) for b in ("base", "base2", "base3")):
+        out["rows"] = [1]; out["faster"] = [x for x, y in OPP.items() if faster(S, x, y)]
+        out["jobs"] = sorted({j for j, arms in JOB.items() for x in out["faster"] if x in arms}); return out
+    G = {}
+    for lam, (r, sh, b, rb) in ((.3, ("reg", "regshuf", "base", "regb")), (1., ("reg1", "regshuf1", "base3", "regb1"))):
+        h, c, k = hp(r, b), hp(r, sh), hp(sh, b); g = []
+        if h and c and k: g.append("2о")
+        elif h and c: g.append(2)
+        elif k: g.append(3)
+        elif h: g.append("2н")
+        if hp(rb, r): g.append(4)
+        G[lam] = g
+    fired = [lam for lam in G if G[lam]]
+    if len(fired) == 2:  # р2 № 9 а, б: λ — по прямым разностям своей машины; «расходятся» — по интервалам
+        pa, pc = S["pairs"]["reg−base"], S["pairs"]["reg1−base3"]; ga, gc = pa["M1_only_first"] - pa["M1_only_second"], pc["M1_only_first"] - pc["M1_only_second"]
+        qa, qc = S["pairs"]["reg−regshuf"]["M2"], S["pairs"]["reg1−regshuf1"]["M2"]
+        split = (qa[1] > 0 and qc[2] < 0) or (qa[2] < 0 and qc[1] > 0)
+        one = .3 if ga > gc else 1. if gc > ga else .3 if pa["M2"][0] > pc["M2"][0] else 1. if pc["M2"][0] > pa["M2"][0] else None
+        fired = [.3, 1.] if split or one is None else [one]
+    out["lam"] = fired
+    for lam in fired: out["rows"] += [(x, lam) for x in G[lam]]
+    out["jobs"] = [{.3: "A", 1.: "C"}[lam] for lam in fired]
+    th, tp, te = hp("think", "base2"), hp("think", "thinkpre"), hp("think", "endmark")
+    gb = ([5] if th and tp and te else []) + ([6] if hp("endmark", "base2") else []) + ([7] if hp("thinkpre", "base2") else [])
+    if th and not gb: gb = ["5н"]
+    out["rows"] += gb
+    if gb: out["jobs"].append("B")
+    if fired and gb: out["rows"].append(8)
+    if not out["rows"]: out["rows"] = ["10о" if out["breaks"] else "10п"]; out["jobs"] = sorted({j for j, arms in JOB.items() for x in out["breaks"] if x in arms})
     return out
 
 
@@ -102,6 +182,10 @@ def show(S):
         if "self_mean" in v: L.append(f"   самообман со знаком (уверенность − точность), длины 4, 7, 10: " + " ".join(f"{x}" for x in v["self_mean"].values()))
     for p, v in S["pairs"].items():
         L.append(f"{p}: М2 {v['M2']}, М3 {v['M3']}; решил только первый {v['M1_only_first']}, только второй {v['M1_only_second']}; бит в бит {v['same_final']} (сиды {v['seeds'][0]}–{v['seeds'][-1]})")
+    if "table" in S:
+        t = S["table"]
+        L.append(f"таблица исходов (README §5): строки {t['rows']}; λ теста {t['lam']}; задания теста {t['jobs']}; ускоряют свою опору {t['faster']}; "
+                 f"обрыв (≥ {BREAK_N} сидов растут в конце) {t['breaks']}; машины расходятся (строка 11): {t['machines'] or 'нет'}")
     return "\n".join(L)
 
 
@@ -183,10 +267,74 @@ def selftest():
     R4 = dict(R); R4[("base", 90)] = dict(R[("base", 90)], steps=500)
     try: summary(R4); ok.append(("разное число шагов останавливает сводку", False))
     except AssertionError: ok.append(("разное число шагов останавливает сводку", True))
+    # р2 № 1, 3, 9: таблица исходов — функция сводки. Сводка S строится вручную (мимо summary); литералы — README §5
+    def mkS(sol=(), pairs=None, f090=None, grow=None):
+        arms = {a_: {"solves": a_ in sol, "seeds": list(range(90, 100)), "first090": (f090 or {}).get(a_, [None] * 10), "still_growing": (grow or {}).get(a_, 0)} for a_ in ARMS}
+        pr = {f"{x}−{y}": {"M1_only_first": 0, "M1_only_second": 0, "M2": [0., -.1, .1]} for x, y in PAIRS}
+        for k, v in (pairs or {}).items(): pr[k] = dict(pr[k], **v)
+        return {"steps": 1000000, "arms": arms, "pairs": pr}
+    up, dn = {"M2": [.05, .01, .09]}, {"M2": [-.05, -.09, -.01]}; tb = lambda **k: table(mkS(**k))
+    hb = [helps(mkS(pairs={"reg−base": v}), "reg", "base") for v in ({"M1_only_first": 3}, {"M1_only_first": 2}, {"M1_only_first": 4, "M1_only_second": 2},
+                                                                    {"M2": [.05, 0., .1]}, {"M2": [.05, .0001, .1]})]
+    ok.append(("«помогает»: только X решил 3, только Y 0 — да; 2 — нет; 4 против 2 — нет; нижняя граница М2 ровно 0 — нет, 0,0001 — да", hb == [True, False, False, False, True]))
+    hs = [m1_helps(a_, b_) for a_, b_ in ((4, 1), (6, 1), (7, 1), (8, 1), (8, 2), (9, 1), (6, 0), (10, 0), (0, 0), (0, 3))]
+    ok.append(("М1 «помогает»: 4:1, 6:1, 7:1 (p 0,035), 8:2 (p 0,055) — нет; 8:1 (p 0,0195), 9:1, 6:0, 10:0 — да; 0:0 и 0:3 — нет; знаковый p 3:0 — 0,125, 8:1 — 10/512",
+               hs == [False, False, False, True, False, True, True, True, False, False] and sign_p(3, 3) == .125 and sign_p(8, 9) == 10 / 512 and sign_p(0, 4) == 1.))
+    f4 = {"reg": [100000] * 4 + [None] * 6, "base": [200000] * 4 + [None] * 6}
+    fb = [faster(mkS(f090=f4), "reg", "base"), faster(mkS(f090={"reg": [100000] * 3 + [None] * 7, "base": [200000] * 10}), "reg", "base"),
+          faster(mkS(f090={"reg": [100000] * 4 + [None] * 6, "base": [150000] * 10}), "reg", "base"), faster(mkS(f090={"reg": [100000] * 10, "base": [None] * 10}), "reg", "base")]
+    ok.append(("«ускоряет»: на 2 точки кривой (100 000 шагов) у 4 сидов — да; у 3 — нет; на 1 точку — нет; опора не дошла — не в счёт", fb == [True, False, False, False]))
+    t1 = tb(sol={"base2"}, f090=f4); t1b = tb(sol={"base3", "reg"}, pairs={"reg−regshuf": up})
+    ok.append(("строка 1: база (любая из трёх) решает — только строка 1; задания — по ускоряющим добавкам", t1["rows"] == [1] and t1["faster"] == ["reg"] and t1["jobs"] == ["A"]
+               and t1b["rows"] == [1] and t1b["faster"] == [] and t1b["jobs"] == []))
+    six = {"M1_only_first": 6}
+    rw = [tb(pairs={"reg−base": six, "reg−regshuf": up})["rows"], tb(pairs={"reg−base": six, "reg−regshuf": up, "regshuf−base": up})["rows"], tb(pairs={"regshuf−base": up})["rows"],
+          tb(pairs={"reg−base": six, "regshuf−base": six})["rows"], tb(pairs={"reg−base": up})["rows"], tb(pairs={"regb−reg": up})["rows"], tb(pairs={"regb−reg": six})["rows"],
+          tb(pairs={"reg−base": six, "regb−base": six})["rows"], tb(pairs={"reg−regshuf": up})["rows"],
+          tb(sol={"reg", "regshuf", "regb"}, pairs={"reg−base": {"M1_only_first": 1}, "regshuf−base": {"M1_only_first": 2}})["rows"]]
+    ok.append(("головы: содержание (2), оба (2о), счётчик (3; и когда обе ветви решают против base, а друг друга — нет), не различено (2н), голова b (4; по М1 и М2), "
+               "regb и reg обе против base без regb − reg — 2н; reg − regshuf без помощи против base — ничего; «решает» без перевеса над base — не в счёт",
+               rw == [[(2, .3)], [("2о", .3)], [(3, .3)], [(3, .3)], [("2н", .3)], [(4, .3)], [(4, .3)], [("2н", .3)], ["10п"], ["10п"]]))
+    la = [tb(pairs={"reg−base": {"M1_only_first": 3}, "reg1−base3": {"M1_only_first": 4}}), tb(pairs={"reg−base": {"M2": [.05, .01, .09]}, "reg1−base3": {"M2": [.03, .01, .05]}}),
+          tb(pairs={"reg−base": up, "reg1−base3": up}), tb(pairs={"reg−base": {"M1_only_first": 3}, "reg1−base3": {"M1_only_first": 4}, "reg−regshuf": up, "reg1−regshuf1": dn}),
+          tb(pairs={"reg1−base3": up})]
+    ok.append(("λ теста: по М1 своей машины (3 против 4 — λ 1), затем по М2 (0,05 против 0,03 — λ 0,3), ничья — оба; reg − regshuf и reg1 − regshuf1 расходятся по интервалам — оба; одна λ — она",
+               [x["lam"] for x in la] == [[1.], [.3], [.3, 1.], [.3, 1.], [1.]] and la[0]["rows"] == [("2н", 1.)] and la[0]["jobs"] == ["C"] and la[2]["jobs"] == ["A", "C"]
+               and la[3]["rows"] == [(2, .3), ("2н", 1.)]))
+    bw = [tb(pairs={"think−base2": up, "think−thinkpre": up, "think−endmark": up})["rows"], tb(pairs={"endmark−base2": up})["rows"], tb(pairs={"thinkpre−base2": {"M1_only_first": 5}})["rows"],
+          tb(pairs={"think−base2": up})["rows"], tb(pairs={"think−base2": up, "think−thinkpre": up})["rows"], tb(pairs={"think−base2": up, "endmark−base2": up})["rows"],
+          tb(pairs={"think−thinkpre": up, "think−endmark": up})["rows"], tb(sol={"think", "thinkpre", "endmark"}, pairs={"think−base2": {"M1_only_first": 2}})["rows"]]
+    ok.append(("шаг и маркер: ступень сверх флага и смещений (5), флаг (6), начальное состояние из смещений (7; М1 5:0), think без различения (5н); think − контроли без помощи против base2 — ничего; "
+               "«решает» без перевеса над base2 — не в счёт", bw == [[5], [6], [7], ["5н"], ["5н"], [6], ["10п"], ["10п"]]))
+    # мои мутанты правок р2 (run_mut_r2fix.py: Q13, Q37, Q39 жили): «решает» у regb без перевеса над reg, задание B без голов, печать таблицы
+    q13 = [tb(sol={"regb"}, pairs={"regb−reg": {"M1_only_first": 1}, "regb−base": {"M1_only_first": 1}})["rows"], tb(sol={"regb1"}, pairs={"regb1−reg1": {"M1_only_first": 1}})["rows"]]
+    ok.append(("строка 4: regb (regb1) решает 5, reg — 4 на тех же сидах (перевес 1:0) — не в счёт", q13 == [["10п"], ["10п"]]))
+    ok.append(("задание B — и без голов: флаг конца (6) — [B], think без различения (5н) — [B]", tb(pairs={"endmark−base2": up})["jobs"] == ["B"] and tb(pairs={"think−base2": up})["jobs"] == ["B"]))
+    t8 = tb(pairs={"reg−base": six, "reg−regshuf": up, "think−base2": up})
+    ok.append(("строка 8: головы и шаг вместе — обе группы, задания A и B", t8["rows"] == [(2, .3), "5н", 8] and t8["jobs"] == ["A", "B"]))
+    t10 = [tb(), tb(grow={"reg": 3}), tb(grow={"reg": 2}), tb(grow={"think": 3, "regb1": 4})]
+    ok.append(("строка 10: ничего не сработало — плато (10п) или обрыв (10о: у ветви ≥ 3 сидов растут в конце), задания — с ветвями обрыва",
+               [x["rows"] for x in t10] == [["10п"], ["10о"], ["10п"], ["10о"]] and t10[1]["breaks"] == ["reg"] and t10[1]["jobs"] == ["A"] and t10[3]["jobs"] == ["B", "C"] and t10[0]["jobs"] == []))
+    mc = [tb(pairs={"base2−base": {"M1_only_first": 2}})["machines"], tb(pairs={"base2−base": {"M1_only_first": 1}})["machines"], tb(pairs={"base3−base": dn})["machines"],
+          tb(pairs={"base3−base": {"M2": [0., -.01, .01]}})["machines"], tb(sol={"base"}, pairs={"base2−base": {"M1_only_second": 3}})["machines"]]
+    ok.append(("строка 11 — отдельно и всегда: base2 − base по М1 на 2 — да, на 1 — нет; base3 − base, интервал М2 ниже 0 — да, задевает 0 — нет; и при строке 1",
+               mc == [["base2"], [], ["base3"], [], ["base2"]]))
+    try: summary(R, 3250); m_bad = False
+    except AssertionError: m_bad = True
+    ok.append(("печать сводки несёт строку таблицы: номера строк, λ и задания теста", f"таблица исходов (README §5): строки {SC['table']['rows']}; λ теста {SC['table']['lam']}; задания теста {SC['table']['jobs']}" in show(SC)))
+    ok.append(("зерно в плане (--mseed) другое, чем у жизней — стоп; то же — сводка (р2 № 9 д); таблица — только при всех 12 ветвях",
+               m_bad and summary(R, 3240)["mseed"] == 3240 and "table" not in S and "table" in SC))
+    import subprocess, tempfile  # командная строка: --mseed доходит до сводки
+    td = tempfile.mkdtemp(); [json.dump(v, open(os.path.join(td, f"{k[0]}_s{k[1]}.json"), "w")) for k, v in RC.items()]
+    cl = [subprocess.run([sys.executable, os.path.abspath(__file__), os.path.join(td, "o.json"), td, "--mseed", m], capture_output=True, text=True, timeout=60).returncode for m in ("3250", "3240")]
+    oj = json.load(open(os.path.join(td, "o.json"))) if os.path.exists(os.path.join(td, "o.json")) else {}
+    ok.append(("командная строка: --mseed 3250 при жизнях 3240 — отказ, --mseed 3240 — сводка с таблицей", cl[0] != 0 and cl[1] == 0 and oj.get("mseed") == 3240 and "table" in oj))
     for nm, v in ok: print(("✓ " if v else "✗ ") + nm)
     print("ИТОГ: всё прошло" if all(v for _, v in ok) else "ИТОГ: ЕСТЬ ПРОВАЛЫ"); return all(v for _, v in ok)
 
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--selftest"]: sys.exit(0 if selftest() else 1)
-    S = summary(load(sys.argv[2:])); json.dump(S, open(sys.argv[1], "w"), ensure_ascii=False, indent=1); print(show(S))
+    a = sys.argv[2:]; ms = None
+    if "--mseed" in a: i = a.index("--mseed"); ms = int(a[i + 1]); a = a[:i] + a[i + 2:]
+    S = summary(load(a), ms); json.dump(S, open(sys.argv[1], "w"), ensure_ascii=False, indent=1); print(show(S))

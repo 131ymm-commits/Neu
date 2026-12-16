@@ -12,7 +12,8 @@ TMP = os.environ.get("TMPDIR") or os.path.join(os.path.dirname(os.path.abspath(_
 ST = os.path.join(TMP, f"stand_{os.getpid()}"); shutil.rmtree(ST, ignore_errors=True); os.makedirs(ST)
 SEEDS = list(range(90, 100)); A = ("base", "reg", "regshuf", "regb"); B = ("base2", "think", "thinkpre", "endmark"); C = ("base3", "reg1", "regshuf1", "regb1")
 LOCK7 = {"kid/reg32.py", "kid/reg32_read.py", "kid/gru.py", "kid/kid2.py", "kid/subjects.py", "kid/probe32.py", "kid/tstat.py",
-         "kid/construct_gru.py", "kid/test_reg32_r1.py", "kid/test_reg32_read_r1.py", "kid/test_reg32_boundary_r1.py"}  # README §5 после р1: 11 файлов
+         "kid/construct_gru.py", "kid/test_reg32_r1.py", "kid/test_reg32_read_r1.py", "kid/test_reg32_boundary_r1.py",
+         "kid/test_reg32_r2.py", "kid/test_reg32_read_r2.py"}  # README §5 после р1: 11 файлов; копия автора (р2 № 4): + 2 проверки р2 — 13
 STUBT = "import os, sys\nif os.environ.get('STUB_TEST_FAIL') == os.path.basename(__file__): print('ИТОГ: ЕСТЬ ПРОВАЛЫ'); sys.exit(1)\nprint('ИТОГ: всё прошло')\n"
 ok = []
 def chk(name, cond): ok.append((name, bool(cond)))
@@ -61,7 +62,7 @@ try:
     shutil.copy(os.path.join(J, "hold", "reg32_pilot_sum.sh"), os.path.join(J, "reg32_pilot_sum.sh"))  # для сценариев сводки ниже
     names = sorted(n for n in os.listdir(J) if n.endswith(".sh")); txt = {n: open(os.path.join(J, n)).read() for n in names}
     lockline = [l for l in txt.get("reg32_p90.sh", "").splitlines() if l.startswith("for f in ")]
-    chk("2 замок — ровно 11 файлов кода и проверок README §5", len(lockline) == 1 and set(lockline[0].split(";")[0].split()[3:]) == LOCK7)
+    chk("2 замок — ровно 13 файлов кода и проверок README §5 (копия автора: было 11, р2 № 4)", len(lockline) == 1 and set(lockline[0].split(";")[0].split()[3:]) == LOCK7)
     chk("2б numpy закреплён: pip install -q numpy==2.5.5 в каждом задании, другой установки нет", all(t_.count("pip install") == 1 and "pip install -q numpy==2.5.5\n" in t_ for t_ in txt.values()))
     chk("3 у всех заданий set -euo pipefail", all("set -euo pipefail" in t for t in txt.values()))
     g2 = sh([sys.executable, GEN, CODE[:12], os.path.join(ST, "jobs_short")], ROOT)
@@ -86,6 +87,8 @@ try:
     chk("8б задание C сида 96: base3, reg1, regshuf1, regb1", r.returncode == 0 and runsl == sorted(f"{a}_s96.json" for a in C))
     o = os.path.join(ST, "gha_out", "x_t1"); r = job("reg32_q94.sh", o, {"STUB_TEST_FAIL": "test_reg32_r1.py"})
     chk("9б провал проверки проверяющего (test_reg32_r1) останавливает задание до жизней", r.returncode != 0 and not os.path.isdir(os.path.join(o, "runs")))
+    o = os.path.join(ST, "gha_out", "x_t2"); r = job("reg32_l93.sh", o, {"STUB_TEST_FAIL": "test_reg32_r2.py"})  # копия автора (р2 № 4)
+    chk("9в провал проверки проверяющего р2 (test_reg32_r2) останавливает задание до жизней (копия автора)", r.returncode != 0 and not os.path.isdir(os.path.join(o, "runs")))
     o = os.path.join(ST, "gha_out", "x_self"); r = job("reg32_p90.sh", o, {"STUB_SELFTEST_FAIL": "1"})
     chk("9 провал самопроверки останавливает задание до жизней", r.returncode != 0 and not os.path.isdir(os.path.join(o, "runs")))
     o = os.path.join(ST, "gha_out", "x_fail"); r = job("reg32_p91.sh", o, {"STUB_FAIL_ARM": "reg"})
@@ -113,7 +116,8 @@ try:
     o = os.path.join(ST, "gha_out", "reg32_pilot_sum"); r = job("reg32_pilot_sum.sh", o)
     sj = json.load(open(os.path.join(o, "pilot_sum.json"))) if os.path.exists(os.path.join(o, "pilot_sum.json")) else {}
     want_dirs = sorted(f"gha_out/reg32_{jn}{s}/runs" for jn in "pql" for s in SEEDS)
-    chk("13 сводка: код 0, все 30 папок runs заданий A, B и C", r.returncode == 0 and sorted(sj.get("argv", [])[1:]) == want_dirs)
+    chk("13 сводка: код 0, все 30 папок runs заданий A, B и C; зерно плана — --mseed 3240 (копия автора, р2 № 9 д)", r.returncode == 0
+        and sorted(sj.get("argv", [])[1:-2]) == want_dirs and sj.get("argv", [])[-2:] == ["--mseed", "3240"])  # копия автора: было argv[1:] == папки
     miss = True
     for s, a, jn in ((97, "regb", "p"), (90, "thinkpre", "q"), (99, "base", "p"), (92, "endmark", "q"), (95, "regshuf1", "l")):
         p = os.path.join(ST, "gha_out", f"reg32_{jn}{s}", "runs", f"{a}_s{s}.json"); os.rename(p, p + ".x")
@@ -123,10 +127,10 @@ try:
     o = os.path.join(ST, "gha_out", "x_sumself"); r = job("reg32_pilot_sum.sh", o, {"STUB_READ_FAIL": "1"})
     chk("15 провал самопроверки сводки — стоп", r.returncode != 0 and not os.path.exists(os.path.join(o, "pilot_sum.json")))
     tf = True
-    for tn in ("test_reg32_read_r1.py", "test_reg32_boundary_r1.py"):
+    for tn in ("test_reg32_read_r1.py", "test_reg32_boundary_r1.py", "test_reg32_read_r2.py"):  # копия автора (р2 № 4): + read_r2
         o = os.path.join(ST, "gha_out", "x_sumt"); shutil.rmtree(o, ignore_errors=True); r = job("reg32_pilot_sum.sh", o, {"STUB_TEST_FAIL": tn})
         tf &= r.returncode != 0 and not os.path.exists(os.path.join(o, "pilot_sum.json"))
-    chk("15б провал проверок проверяющего у сводки (read_r1, boundary) — стоп", tf)
+    chk("15б провал проверок проверяющего у сводки (read_r1, boundary, read_r2) — стоп", tf)
 finally:
     shutil.rmtree(ST, ignore_errors=True)
 for nm, v in ok: print(("✓ " if v else "✗ ") + nm)
