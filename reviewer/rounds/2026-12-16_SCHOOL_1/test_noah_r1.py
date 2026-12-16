@@ -6,7 +6,7 @@ python3 kid/test_noah_r1.py [--all]   (без --all — до первого пр
  A. tasks(n) на n = 0…4;  B. add_fresh на настоящих формах (IN 55, H 180, k 30): новые веса по формуле, t Adam прежний, порядок ключей;
  C. grow_more на настоящем kid6: зёрна, тень, H в meta, запись роста при втором росте;  D. жизнь с NOAH_GROWS=29:20, журнал в out;
  E. предмет 2 (коды 35–40) и сводка по нему;  F. отказы роста и предметов с текстом;  G. ветвь открытия урока (учитель) и тень дня 5630 —
- бит в бит с kid2.py;  H. в процессе: отбор памяти (KID_DAY 320, MEMN 192) и бюджет по поддельным часам — бит в бит с kid2.run;
+ бит в бит с kid2.py;  H. в процессе: отбор памяти (KID_DAY 320, MEMN 320) и бюджет по поддельным часам — бит в бит с kid2.run;
  I. правила открытия урока на границах (точно 0,9; 15 дней) и три открытия за 3 дня — сводка по ним;
  J. сводка: независимый пересчёт всех мер, групп и ворот; ход дня на 24 точках журнала; текст ворот; ворота с двумя предметами и без."""
 import json, os, shutil, subprocess, sys, tempfile
@@ -240,14 +240,14 @@ r1, r2 = life("kid2.py", 3, a), life("noah.py", 3, b)
 s = same_state(a, b) if r1.returncode == 0 and r2.returncode == 0 else (False, False, False)
 check("G. открытие урока 28 (учитель: n, r, UCB, история, sd) и тень на дне 5630 — noah.py = kid2.py бит в бит", all(s), (s, (r1.stderr + r2.stderr)[-300:]))
 
-# H. в процессе: отбор памяти (KID_DAY 320, MEMN 192) и бюджет по поддельным часам — noah.run = kid2.run бит в бит
+# H. в процессе: отбор памяти (KID_DAY 320, MEMN 320) и бюджет по поддельным часам — noah.run = kid2.run бит в бит
 q, r = sub(r"""
 import json, os, sys, shutil
 sys.path.insert(0, sys.argv[1]); import kid2, noah; K = noah.K; tmp, kid6 = sys.argv[2], sys.argv[3]
 assert K is kid2
 def prep(name):
     st = os.path.join(tmp, name); os.makedirs(st); [shutil.copy(os.path.join(kid6, f), st) for f in ("state.npz", "meta.json")]; return st
-K.MEMN = 192; a, b = prep("h_k"), prep("h_n"); K.run(3, a + "_out", a, 1e9); noah.run(3, b + "_out", b, 1e9)
+K.MEMN = 320; a, b = prep("h_k"), prep("h_n"); K.run(3, a + "_out", a, 1e9); noah.run(3, b + "_out", b, 1e9)
 class FT:
     def __init__(s): s.t = 0.
     def time(s): s.t += 1.; return s.t
@@ -257,7 +257,7 @@ print(json.dumps({"a": a, "b": b, "c": c, "d": d}))
 if q:
     s1, s2 = same_state(q["a"], q["b"]), same_state(q["c"], q["d"])
     nd = [sum(1 for _ in open(os.path.join(q[x], "log.jsonl"))) for x in ("c", "d")]
-check("H. отбор памяти (KID_DAY 320, MEMN 192: 10 записей в сутки, хранится 6) и стоп по бюджету (поддельные часы, 3,5 с → 3 дня) — noah.run = kid2.run бит в бит",
+check("H. отбор памяти (KID_DAY 320, MEMN 320: 10 записей в сутки, хранится 10: равенство в 1-е сутки, отбор со 2-х) и стоп по бюджету (поддельные часы, 3,5 с → 3 дня) — noah.run = kid2.run бит в бит",
       q is not None and all(s1) and all(s2) and nd == [3, 3], (q, r.stderr[-300:]))
 
 shutil.rmtree(tmp, ignore_errors=True)
