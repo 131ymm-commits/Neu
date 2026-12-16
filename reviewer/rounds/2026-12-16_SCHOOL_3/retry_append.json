@@ -1,0 +1,27 @@
+{
+ "noah_rc": 0,
+ "log_lines": 5,
+ "days": [
+  6290,
+  6291,
+  6292,
+  6783,
+  6784
+ ],
+ "duplicates_or_gaps": true,
+ "days_txt": "дней жизни 5 из 450: стоп по часам (предохранитель 155 минут)",
+ "summary_days_field": [
+  6290,
+  6784
+ ],
+ "curve_days": [
+  6290,
+  6291,
+  6292,
+  6784
+ ],
+ "last_stage_today": {
+  "first_day": 6290,
+  "days": 5
+ }
+}
