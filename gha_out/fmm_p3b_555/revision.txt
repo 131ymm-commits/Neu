@@ -1,0 +1,7 @@
+numpy 2.5.3
+gcc 15.2.0
+c++ Ubuntu clang version 21.1.8 (6ubuntu1)
+Python 3.13.18
+ядер 4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+2759daf7e9a694bcf05d2cc9bee1e1dd909e35a0
