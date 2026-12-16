@@ -1,0 +1,11 @@
+# Хеши проверяемых файлов (git hash-object), голова 386e917e0e20522070728d17e0e8c57eb2c59b35
+7d963611d8668437237a6d4e4ccd5f5146561899  experiments/2026-12-15_LADDER-01/PILOT_PLAN.md
+5f6a5f93735a9b6a8513af99f0a340d856aabe04  experiments/2026-12-15_LADDER-01/PILOT_RESULTS.md
+20da263c233827e278eeab69673a81465107b5da  experiments/2026-12-15_LADDER-01/pilot_results_md.py
+d35754298069ac960312d6cb7b9eb4c2281c8651  experiments/2026-12-15_LADDER-01/README.md
+341d087cb4f4c88be5545fabd0fa7e1fd7b01aa9  kid/ladder.py
+b4bc4db16b096e38e7f5fe7f7e3ae19c62e8ce38  kid/ladder_read.py
+c7a72d38cd6e5bdf97c0936a9bd0972f8e01b65d  kid/tstat.py
+6a8add1e6c9d80253d71f0291bdab0719e4599a7  kid/test_ladder.py
+b9be54aef0a4604afbd427aa8ba48eb4baa88d7e  gha_par/ladder_pilot_sum.sh
+2b4ec8708784f1058673b495328d71130b6540ca  gha_out/ladder_pilot_sum/pilot_sum.json
