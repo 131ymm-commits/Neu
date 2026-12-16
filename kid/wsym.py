@@ -65,6 +65,32 @@ def transform_net(n, perm, sign):
     return n
 
 
+BLOCKS = ((0, 10), (10, 20))  # цифра a, цифра b (kid2.batch); третий блок — код урока, строки 20..IN−1 — добавляет blocks()
+
+
+def blocks(IN):
+    """Всегда горящие one-hot блоки входа малыша (kid2.batch): в каждом шаге — одна цифра a, одна цифра b и код урока."""
+    return BLOCKS + ((20, IN),)
+
+
+def gauge_fix(p, IN=None):
+    """Калибровка (литература ВЕСА-1, С1, канон κ шаг 1; вывод агента-исследователя, проверен kid/test_wsym.py):
+    функция на входах малыша не меняется при W_g[B, i] += c, b_g[i] −= c (g ∈ z, r, n; B — блок) и при W_o[i, :] += u_i, b_o += k.
+    Здесь: среднее строк каждого блока — в смещение ворот, у W_o — среднее по классам в каждой строке и у b_o — в ноль.
+    Итог единственный на орбите калибровок; знаковые перестановки с ним перестановочны. Возвращает новый словарь."""
+    q = {k: np.asarray(v, np.float64).copy() for k, v in p.items()}; IN = IN or q["Wz"].shape[0]
+    for g in ("z", "r", "n"):
+        for lo, hi in blocks(IN):
+            c = q["W" + g][lo:hi].mean(0); q["W" + g][lo:hi] -= c; q["b" + g] += c
+    q["Wo"] -= q["Wo"].mean(1, keepdims=True); q["bo"] -= q["bo"].mean()
+    return {k: q[k].astype(np.asarray(p[k]).dtype) for k in q}
+
+
+def gauge_part(p, IN=None):
+    """Калибровочная часть весов: p − gauge_fix(p) по каждому ключу (движение, которое функцию не меняет)."""
+    f = gauge_fix(p, IN); return {k: np.asarray(p[k], np.float64) - f[k] for k in p}
+
+
 def group_log10(H):
     """log10 порядка группы знаковых перестановок H нейронов: 2^H · H!."""
     from math import lgamma, log
