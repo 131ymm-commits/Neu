@@ -17,8 +17,10 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tstat import paired_t
 
-ARMS = ("base", "reg", "regshuf", "regb")
-PAIRS = (("reg", "base"), ("reg", "regshuf"), ("regb", "reg"), ("regb", "base"), ("regshuf", "base"))
+ARMS = ("base", "reg", "regshuf", "regb", "base2", "think", "thinkpre")
+# пары одной машины: задание A — base, reg, regshuf, regb; задание B — base2, think, thinkpre. base2 − base — повтор base между машинами
+PAIRS = (("reg", "base"), ("reg", "regshuf"), ("regb", "reg"), ("regb", "base"), ("regshuf", "base"),
+         ("think", "base2"), ("think", "thinkpre"), ("thinkpre", "base2"), ("base2", "base"))
 SOLVED = .9
 TAIL = .25  # доля последних шагов для проверки плато
 GROW = .02
@@ -47,7 +49,7 @@ def load(dirs):
 
 
 def summary(R):
-    steps = sorted({r["steps"] for r in R.values()}); lam = sorted({r["lam"] for r in R.values() if r["arm"] != "base"})
+    steps = sorted({r["steps"] for r in R.values()}); lam = sorted({r["lam"] for r in R.values() if r["lam"]})
     assert len(steps) == 1, f"разное число шагов: {steps}"
     out = {"steps": steps[0], "lam": lam, "arms": {}, "pairs": {}}
     for a in ARMS:
@@ -72,7 +74,8 @@ def summary(R):
         out["pairs"][f"{x}−{y}"] = {"seeds": common,
             "M2": paired_t([m2(a_) - m2(b_) for a_, b_ in zip(bx, by)]), "M3": paired_t([m3(a_) - m3(b_) for a_, b_ in zip(bx, by)]),
             "M1_only_first": int(sum(solved(a_) and not solved(b_) for a_, b_ in zip(bx, by))),
-            "M1_only_second": int(sum(solved(b_) and not solved(a_) for a_, b_ in zip(bx, by)))}
+            "M1_only_second": int(sum(solved(b_) and not solved(a_) for a_, b_ in zip(bx, by))),
+            "same_final": int(sum(a_["final"] == b_["final"] for a_, b_ in zip(bx, by)))}  # сидов с бит в бит теми же ответами (для base2 − base: повтор между машинами)
     return out
 
 
@@ -83,7 +86,7 @@ def show(S):
                  f"растут в конце {v['still_growing']}; длина 7: {v['acc7']} (угадывание {v['guess7']})")
         L.append(f"   пробник h_T: " + " ".join(f"{k} {x}" for k, x in v["probe_mean"].items()) + ("; головы: " + " ".join(f"{k} {x}" for k, x in v["heads_mean"].items()) if "heads_mean" in v else ""))
     for p, v in S["pairs"].items():
-        L.append(f"{p}: М2 {v['M2']}, М3 {v['M3']}; решил только первый {v['M1_only_first']}, только второй {v['M1_only_second']} (сиды {v['seeds'][0]}–{v['seeds'][-1]})")
+        L.append(f"{p}: М2 {v['M2']}, М3 {v['M3']}; решил только первый {v['M1_only_first']}, только второй {v['M1_only_second']}; бит в бит {v['same_final']} (сиды {v['seeds'][0]}–{v['seeds'][-1]})")
     return "\n".join(L)
 
 
@@ -92,10 +95,10 @@ def selftest():
     def fake(arm, seed, acc7, base_curve=None, heads=False, steps=1000):
         g = {f"guess{L}": .1 for L in (1, 2, 3, 4, 5, 6, 7, 10, 13)}; f = {f"acc{L}": .5 for L in (1, 2, 3, 4, 5, 6, 7, 10, 13)}; f["acc7"] = acc7; f["acc10"] = acc7 - .1
         c = base_curve or [{"step": s, "acc5": .5, "acc7": acc7, "acc10": .3} for s in range(50, steps + 1, 50)]
-        r = {"arm": arm, "seed": seed, "steps": steps, "lam": 0. if arm == "base" else .3, "final": f, "guess": g, "curve": c,
+        r = {"arm": arm, "seed": seed, "steps": steps, "lam": .3 if arm in ("reg", "regshuf", "regb") else 0., "final": f, "guess": g, "curve": c,
              "probe": {**{f"a{k}": {"acc": .5, "major": .1} for k in range(7)}, "bmod7": {"acc": .15, "major": .15}},
              "data_hash": seed * 7, "init_hash": seed * 3., "seconds": 10.}
-        if arm != "base": r["heads"] = {f"a{k}": .9 for k in range(7)}
+        if arm in ("reg", "regshuf", "regb"): r["heads"] = {f"a{k}": .9 for k in range(7)}
         return r
     R = {}
     for s in range(90, 100):
@@ -117,6 +120,18 @@ def selftest():
     except AssertionError: ok.append(("нарушение парного плана останавливает сводку", True))
     R3 = {k: v for k, v in R.items() if not (k[0] == "regshuf" and k[1] > 94)}
     S3 = summary(R3); ok.append(("пары — только по общим сидам", S3["pairs"]["reg−regshuf"]["seeds"] == [90, 91, 92, 93, 94]))
+    RT = dict(R)
+    for s in range(90, 100):  # задание B: base2 = base у сидов 90–94 (та же машина), у 95–99 — другие ответы; think решает у 90–97, thinkpre — нет
+        RT[("base2", s)] = fake("base2", s, .3 + .01 * (s - 90) if s < 95 else .31 + .01 * (s - 90)); RT[("think", s)] = fake("think", s, .95 if s < 98 else .4)
+        RT[("thinkpre", s)] = fake("thinkpre", s, .3)
+    for s in (95, 96):  # длина 7 та же, что у base, а длина 5 другая: «бит в бит» — по всем длинам, не только по 7
+        b2 = fake("base2", s, .3 + .01 * (s - 90)); b2["final"]["acc5"] = .51; RT[("base2", s)] = b2
+    ST = summary(RT)
+    ok.append(("ветви шагов: think решил 8, thinkpre 0; think − base2: только think 8, только base2 0", ST["arms"]["think"]["M1_solved"] == 8 and ST["arms"]["thinkpre"]["M1_solved"] == 0
+               and ST["pairs"]["think−base2"]["M1_only_first"] == 8 and ST["pairs"]["think−base2"]["M1_only_second"] == 0 and "heads_mean" not in ST["arms"]["think"]))
+    ok.append(("повтор base между машинами: base2 − base — бит в бит 5 сидов из 10 (у 95, 96 та же длина 7, другая 5), у прочих пар — 0", ST["pairs"]["base2−base"]["same_final"] == 5
+               and ST["pairs"]["think−thinkpre"]["same_final"] == 0 and ST["pairs"]["think−thinkpre"]["M2"] == paired_t([m2(RT[("think", s)]) - m2(RT[("thinkpre", s)]) for s in range(90, 100)])))
+    ok.append(("λ голов — только у ветвей с головами: [0,3]", ST["lam"] == [.3]))
     R4 = dict(R); R4[("base", 90)] = dict(R[("base", 90)], steps=500)
     try: summary(R4); ok.append(("разное число шагов останавливает сводку", False))
     except AssertionError: ok.append(("разное число шагов останавливает сводку", True))

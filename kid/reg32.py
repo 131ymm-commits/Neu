@@ -9,7 +9,11 @@
   reg      — + 7 голов регистра: после каждой прочитанной цифры голова k учит цифру k (от младшей) уже прочитанной части a, k = 0…6;
              в конце числа головы требуют ровно то, что нужно задаче: 7 младших цифр a;
   regshuf  — контроль: те же головы и тот же вес, метки — от другого примера той же пачки (одна перестановка на пачку и шаг);
-  regb     — reg + голова «прочитанная часть b по модулю 7» (№ 43b, добавлена после диагностики: b mod 7 в h_T не читался).
+  regb     — reg + голова «прочитанная часть b по модулю 7» (№ 43b, добавлена после диагностики: b mod 7 в h_T не читался);
+  base2    — то же, что base: опора для ветвей шагов на второй машине (пары сида — на одной машине, ERRORS № 406) и повтор base между машинами;
+  think    — № 49, «шаг на размышление»: THINK пустых шагов (нулевой вход) после числа, ответ — после них. Довод (не проверен):
+             без конца числа ответ должен быть готов на каждом шаге, а за один шаг GRU надо и досчитать b mod 7, и выбрать по нему разряд;
+  thinkpre — контроль к think: те же пустые шаги перед числом (столько же шагов GRU, но после числа — ни одного).
 Головы есть только при обучении: ответ берётся тем же линейным выходом из h_T, что у малыша (gru.py), телефон не меняется.
 Вес голов: каждая голова на каждом шаге — λ / (число голов · T) от веса примера, то есть все головы вместе весят λ, как `steps`.
 
@@ -23,12 +27,15 @@ from gru import GRU, sig
 
 TASK = "цифра a в разряде (b mod 7)"
 FN = next(f for nm, f in subjects.tasks(1) if nm == TASK)  # правда — та же функция, что в школе
-ARMS = {"base": "", "reg": "a", "regshuf": "a", "regb": "ab"}
+ARMS = {"base": "", "reg": "a", "regshuf": "a", "regb": "ab", "base2": "", "think": "", "thinkpre": ""}
+PAUSE = {"think": "post", "thinkpre": "pre"}  # где пустые шаги
+THINK = 1  # число пустых шагов (№ 49; довод: для выбора разряда хватает одного шага после числа)
 TRAIN_D, B = 7, 32
 LENS = (1, 2, 3, 4, 5, 6, 7, 10, 13)  # 10 и 13 — вне обучения
 CURVE = (5, 7, 10)
 NTEST, NPROBE = 1000, 6000  # мерные наборы на длину; пробник: 4000 обучение + 2000 проверка (как kid/probe32.py)
 LAM = 1.0  # пробник: λ на признак, как kid/probe32.py
+_LAST = {}  # (ветвь, сид) → сеть после run(): только для самопроверки
 
 
 def setup(H):  # одна задача: вход — 10 цифр a и 10 цифр b, кода задачи нет; ответ 0–9
@@ -46,6 +53,14 @@ def encode(a, b, T):
     for t in range(T):
         X[t, np.arange(n), (a // 10 ** t) % 10] = 1; X[t, np.arange(n), 10 + (b // 10 ** t) % 10] = 1
     return np.ascontiguousarray(X[::-1])
+
+
+def pad(arm, X):
+    """Шаги на размышление: THINK пустых шагов (нулевой вход — у цифр вход всегда с двумя единицами) после числа (think) или перед ним (thinkpre)."""
+    w = PAUSE.get(arm)
+    if not w or not THINK: return X
+    Z = np.zeros((THINK,) + X.shape[1:], X.dtype)
+    return np.ascontiguousarray(np.concatenate([X, Z] if w == "post" else [Z, X]))
 
 
 def truth(a, b):
@@ -146,7 +161,9 @@ def acc(net, X, Y):
 
 def make_net(arm, seed, lam):
     ri = np.random.default_rng([seed, 32])  # инициализация: общие веса одни у всех ветвей сида
-    return GRU(ri) if arm == "base" else RegGRU(ri, ARMS[arm], lam)
+    if not ARMS[arm]: return GRU(ri)  # base, base2, think, thinkpre — та же GRU малыша, те же веса
+    assert arm not in PAUSE, "головы и пустые шаги в одной ветви не встречаются (головы ставятся на каждом шаге числа)"
+    return RegGRU(ri, ARMS[arm], lam)
 
 
 def run(job):
@@ -159,10 +176,11 @@ def run(job):
     TS = tests(); curve = []; dhash = 0; lens = [0] * (TRAIN_D + 1); match = []
     ihash = round(float(sum(np.abs(net.p[k].astype(np.float64)).sum() for k in GRU.K)), 6)  # общие веса до обучения
     for it in range(1, steps + 1):
-        T, a, b = numbers(rng, B); X = encode(a, b, T); Y = truth(a, b)
+        T, a, b = numbers(rng, B); X = pad(arm, encode(a, b, T)); Y = truth(a, b)
+        if it == 1: zrows, T0 = [int(t) for t in range(X.shape[0]) if not X[t].any()], T  # где пустые шаги и длина первой пачки (самопроверка)
         dhash = (dhash * 1000003 + int(a.sum()) * 7919 + int(b.sum()) * 31 + T) % (2 ** 61 - 1)  # поток чисел обучения
         lens[T] += 1
-        if arm != "base":
+        if ARMS[arm]:
             tg = head_targets(a, b, T, ARMS[arm])
             if arm == "regshuf":
                 pm = rp.permutation(B); tg = {k: v[:, pm] for k, v in tg.items()}
@@ -171,14 +189,16 @@ def run(job):
             net.tgt = tg
         lr = 1e-3 if it <= .7 * steps else 3e-4
         net.step(X, Y, np.ones(B, np.float32), lr)
-        if arm != "base": net.tgt = None
+        if ARMS[arm]: net.tgt = None
         if it % max(1, steps // 20) == 0:
-            curve.append({"step": it, **{f"acc{L}": acc(net, *TS[L][:2]) for L in CURVE}})
-    res = dict(arm=arm, seed=seed, steps=steps, lam=lam if arm != "base" else 0., H=H, task=TASK,
-               final={f"acc{L}": acc(net, *TS[L][:2]) for L in LENS},
+            curve.append({"step": it, **{f"acc{L}": acc(net, pad(arm, TS[L][0]), TS[L][1]) for L in CURVE}})
+    PS = probe_set()
+    res = dict(arm=arm, seed=seed, steps=steps, lam=lam if ARMS[arm] else 0., H=H, task=TASK, think=THINK if arm in PAUSE else 0, zero_rows=zrows, T_first=int(T0),
+               final={f"acc{L}": acc(net, pad(arm, TS[L][0]), TS[L][1]) for L in LENS},
                guess={f"guess{L}": float(np.bincount(TS[L][1], minlength=10).max() / NTEST) for L in LENS},
-               probe=probe(net, probe_set()), curve=curve, data_hash=dhash, init_hash=ihash, len_hist=lens[1:], **({"tgt_own": round(float(np.mean(match)), 4)} if match else {}), seconds=round(time.time() - t0, 1))
-    if arm != "base": res["heads"] = net.head_acc(*[TS[7][i] for i in (0, 2, 3)])
+               probe=probe(net, (pad(arm, PS[0]), PS[1], PS[2])), curve=curve, data_hash=dhash, init_hash=ihash, len_hist=lens[1:], **({"tgt_own": round(float(np.mean(match)), 4)} if match else {}), seconds=round(time.time() - t0, 1))
+    if ARMS[arm]: res["heads"] = net.head_acc(*[TS[7][i] for i in (0, 2, 3)])
+    _LAST[(arm, seed)] = net
     json.dump(res, open(path, "w"))
     return res
 
@@ -236,7 +256,8 @@ def selftest():
     out = os.path.join(os.environ.get("TMPDIR", "/tmp"), f"reg32_selftest_{os.getpid()}"); os.makedirs(out, exist_ok=True)
     R = {arm: run((arm, 3, 40, .3, 12, out)) for arm in ARMS}
     ok.append(("все ветви: json с полями final, guess, probe, curve", all(set(r) >= {"final", "guess", "probe", "curve"} for r in R.values())))
-    ok.append(("ветви с головами пишут точность голов; base — нет", all(("heads" in R[a_]) == (a_ != "base") for a_ in ARMS) and "bmod7" in R["regb"]["heads"] and "bmod7" not in R["reg"]["heads"]))
+    ok.append(("ветви с головами пишут точность голов; base, base2, think, thinkpre — нет", all(("heads" in R[a_]) == bool(ARMS[a_]) for a_ in ARMS) and "bmod7" in R["regb"]["heads"] and "bmod7" not in R["reg"]["heads"]
+               and [a_ for a_ in ARMS if "heads" in R[a_]] == ["reg", "regshuf", "regb"]))
     ok.append(("угадывание одно у всех ветвей (мерные наборы не зависят от сида и ветви)", len({json.dumps(r["guess"], sort_keys=True) for r in R.values()}) == 1))
     TSr = tests(); gref = {f"guess{L}": max(np.sum(TSr[L][1] == c_) for c_ in range(10)) / NTEST for L in LENS}
     ok.append(("угадывание = доля самого частого ответа мерного набора (счёт мимо bincount)", all(abs(R["base"]["guess"][k] - v) < 1e-12 for k, v in gref.items())))
@@ -268,6 +289,37 @@ def selftest():
     pr = probe(Reg(), probe_set()); pn = probe(Noise(), probe_set())
     ok.append(("пробник читает явный регистр (разряды 0–6 и b mod 7) ≥ 0,95", all(v["acc"] >= .95 for v in pr.values())))
     ok.append(("пробник не читает шум: ≤ частый класс + 0,05", all(v["acc"] <= v["major"] + .05 for v in pn.values())))
+    # 7. шаги на размышление (№ 49): think — пустые шаги после числа, thinkpre — перед; base2 — копия base
+    global THINK
+    ok.append(("THINK = 1 (README §3), PAUSE: think после, thinkpre перед", THINK == 1 and PAUSE == {"think": "post", "thinkpre": "pre"}))
+    T, a, b = numbers(np.random.default_rng(13), 5, nd=4); X = encode(a, b, T); Xp, Xq = pad("think", X), pad("thinkpre", X)
+    ok.append(("pad: think — THINK нулевых шагов после цифр, thinkpre — перед; цифры те же; у прочих ветвей вход не меняется",
+               Xp.shape[0] == T + THINK and Xq.shape[0] == T + THINK and np.array_equal(Xp[:T], X) and np.array_equal(Xq[THINK:], X)
+               and not Xp[T:].any() and not Xq[:THINK].any() and all(np.array_equal(pad(a_, X), X) and pad(a_, X).shape == X.shape for a_ in ARMS if a_ not in PAUSE)))
+    ok.append(("пустые шаги в обучении (из run): think — после числа, thinkpre — перед, у прочих — нет",
+               R["think"]["zero_rows"] == list(range(R["think"]["T_first"], R["think"]["T_first"] + THINK)) and R["thinkpre"]["zero_rows"] == list(range(THINK))
+               and all(R[a_]["zero_rows"] == [] for a_ in ARMS if a_ not in PAUSE) and len({R[a_]["T_first"] for a_ in ARMS}) == 1))
+    ok.append(("λ в json: у ветвей с головами — 0,3, у прочих — 0; think пишет THINK", all(R[a_]["lam"] == (.3 if ARMS[a_] else 0.) for a_ in ARMS)
+               and R["think"]["think"] == THINK and R["thinkpre"]["think"] == THINK and R["base"]["think"] == 0))
+    same = lambda x, y: all(json.dumps(x[k], sort_keys=True) == json.dumps(y[k], sort_keys=True) for k in ("final", "curve", "probe", "data_hash", "init_hash"))
+    ok.append(("base2 = base бит в бит на одной машине (ответы, кривая, пробник, хеши)", same(R["base2"], R["base"])))
+    ok.append(("think и thinkpre не равны base (пустой шаг меняет обучение)", not same(R["think"], R["base"]) and not same(R["thinkpre"], R["base"]) and not same(R["think"], R["thinkpre"])))
+    nt = _LAST[("think", 3)]; X7, Y7, a7_, b7_ = TS7 = tests()[7]
+    Pp = nt.fwd(pad("think", X7))[1]; Pn = nt.fwd(X7)[1]
+    ok.append(("think: итог и последняя точка кривой — по входу с пустым шагом (пересчёт сетью из run; без шага ответы другие)",
+               abs(float((Pp.argmax(1) == Y7).mean()) - R["think"]["final"]["acc7"]) < 1e-12 and R["think"]["curve"][-1]["acc7"] == R["think"]["final"]["acc7"]
+               and not np.array_equal(Pp, Pn)))
+    PSr = probe_set(); pr_t = probe(nt, (pad("think", PSr[0]), PSr[1], PSr[2]))
+    ok.append(("think: пробник — по состоянию после пустого шага (пересчёт = json)", json.dumps(pr_t, sort_keys=True) == json.dumps(R["think"]["probe"], sort_keys=True)))
+    out0 = out + "_t0"; os.makedirs(out0, exist_ok=True); T_save = THINK; THINK = 0
+    try: R0 = {a_: run((a_, 3, 40, .3, 12, out0)) for a_ in ("think", "thinkpre")}
+    finally: THINK = T_save
+    ok.append(("при THINK = 0 think и thinkpre = base бит в бит (пустые шаги — единственное отличие)", same(R0["think"], R["base"]) and same(R0["thinkpre"], R["base"])))
+    P_save = dict(PAUSE); PAUSE["reg"] = "post"
+    try: make_net("reg", 3, .3); mix = False
+    except AssertionError: mix = True
+    finally: PAUSE.clear(); PAUSE.update(P_save)
+    ok.append(("головы с пустыми шагами в одной ветви — отказ", mix))
     for nm, v in ok: print(("✓ " if v else "✗ ") + nm)
     print("ИТОГ: всё прошло" if all(v for _, v in ok) else "ИТОГ: ЕСТЬ ПРОВАЛЫ"); return all(v for _, v in ok)
 
