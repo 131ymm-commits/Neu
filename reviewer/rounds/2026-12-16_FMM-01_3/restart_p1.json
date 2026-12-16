@@ -1,0 +1,16 @@
+{
+ "walk1": {
+  "no_restart_flips_per_success": 478688,
+  "restart_100000": 66317,
+  "restart_200000": 69686,
+  "restart_500000": 82855,
+  "restart_1000000": 103688
+ },
+ "walk0": {
+  "no_restart_flips_per_success": 708170,
+  "restart_100000": 90197,
+  "restart_200000": 101297,
+  "restart_500000": 130135,
+  "restart_1000000": 168273
+ }
+}

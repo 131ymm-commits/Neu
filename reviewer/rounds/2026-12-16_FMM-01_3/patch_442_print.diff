@@ -1,0 +1,11 @@
+--- a/fmm/pilot.py	2026-12-16 20:03:27.804914195 +0000
++++ b/fmm/pilot.py	2026-12-16 20:03:27.820881697 +0000
+@@ -234,5 +234,7 @@
+     res["part"] = a.part; res["wall_total"] = round(time.time() - t0, 1)
+     c = res["criterion"]; res["dry"] = DRY
+     json.dump(res, open(os.path.join(a.out, a.part + ".json"), "w"), ensure_ascii=False, indent=1)
+-    print(a.part, "критерий:", c["rule"], "→", {True: "прошёл", False: "НЕ прошёл", None: "не оценивается (сухой прогон)"}[c["passed"]])
++    # ERRORS № 442 (р3 проверяющего): «нет вердикта» бывает по двум причинам — сухой прогон или часть без цели; надпись — по причине
++    label = {True: "прошёл", False: "НЕ прошёл", None: "не оценивается (сухой прогон)" if DRY else "описательно, цели нет"}[c["passed"]]
++    print(a.part, "критерий:", c["rule"], "→", label, "| правда:", "цела" if c["truth"] else "ПРОВАЛЕНА (выход 1)")
+     sys.exit(0 if c["truth"] else 1)
