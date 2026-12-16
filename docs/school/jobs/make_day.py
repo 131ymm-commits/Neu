@@ -13,8 +13,10 @@ python3 docs/school/jobs/make_day.py --chain NN PREV PREVSUM REF SUBJ GROWS MIN 
   MIN      бюджет жизни в минутах.
 
 Строка 3 шаблона (как заполнять шаблон) заменяется пометкой генератора; --check её не сверяет.
---chain: PREV — конец дня NN−1, PREVSUM — его сводка (пересчёт _v2, если есть) того же мозга; SUBJ — предмет и смена из сводки
-(README §8.2); REF — мозг на телефоне из docs/school/phone_brain.txt, и страница читает его выгрузку; GROWS — вчерашний рост,
+--chain: PREV — конец дня NN−1, PREVSUM — его сводка (пересчёт _v2, если есть; если задание пересчёта есть, а сводки нет — расхождение,
+SCHOOL р3 № 10) того же мозга; SUBJ — предмет и смена из сводки
+(README §8.2); REF — мозг на телефоне из docs/school/phone_brain.txt, и страница читает его выгрузку (ровно одна строка const SRC='…'
+страницы оканчивается путём выгрузки; SCHOOL р3 № 11); GROWS — вчерашний рост,
 новые — только на входе в открытые предметы; MIN — от 60 до 155 (предохранитель; день — 450 дней жизни).
 Дни 2 и 3 сделаны той же логикой из черновика сессии (пометка в их строке 3 — «scratchpad make_day.py»);
 --check с их параметрами из журнала даёт «совпадает» (16.12.2026).
@@ -55,10 +57,12 @@ def chain(NN, PREV, PREVSUM, REF, SUBJ, GROWS, MIN):
     p = f"gha_out/school_d{n - 1:02d}"
     v2 = f"{p}_v2/summary.json"
     want = v2 if os.path.exists(v2) else f"{p}/summary.json"
+    v2job = f"gha_par/school_d{n - 1:02d}_v2.sh"  # SCHOOL р3 № 10: пересчёт прошлого дня задан, но его сводки ещё нет — выбор зависел бы от времени коммита
     m = json.load(open(f"{PREV}/meta.json", encoding="utf-8")) if os.path.exists(f"{PREV}/meta.json") else None
     s = json.load(open(PREVSUM, encoding="utf-8")) if os.path.exists(PREVSUM) else None
     sw = (s or {}).get("switch") or {}
     L = [x.strip() for x in open(PHONE, encoding="utf-8") if x.strip() and not x.startswith("#")]
+    src = re.findall(r"^const SRC='([^'\n]*)';", open(PAGE, encoding="utf-8").read(), re.M)  # SCHOOL р3 № 11: ровно одна строка SRC страницы
     job = f"gha_par/school_d{n - 1:02d}.sh"
     yj = open(job, encoding="utf-8").read() if os.path.exists(job) else ""
     y = re.search(r"^export NOAH_SUBJ=(\d+) NOAH_GROWS=(\S+)", yj, re.M)  # строка жизни вчерашнего задания, не комментарий
@@ -68,10 +72,11 @@ def chain(NN, PREV, PREVSUM, REF, SUBJ, GROWS, MIN):
         g = yg = None
     c = {f"PREV — конец дня {n - 1} ({p}/state)": PREV == f"{p}/state" and m is not None,
          f"PREVSUM — сводка дня {n - 1} ({want})": PREVSUM == want and s is not None,
+         f"пересчёт дня {n - 1} ({v2job}), если задан, уже дал сводку": not os.path.exists(v2job) or os.path.exists(v2),
          "сводка дня — того же мозга: день и урок конца = meta.json PREV": bool(s and m) and (s["end"]["day"], s["end"]["stage"]) == (m["day"], m["stage"]),
          "SUBJ — предмет и смена из сводки прошлого дня (README §8.2)": bool(sw) and SUBJ == str(sw["subject"] + int(bool(sw["switch"]))),
          f"REF — мозг на телефоне ({PHONE})": len(L) >= 2 and REF == L[0],
-         f"страница ({PAGE}) читает выгрузку этого мозга": len(L) >= 2 and f"/{L[1]}'" in open(PAGE, encoding="utf-8").read(),
+         f"страница ({PAGE}) читает выгрузку этого мозга (строка const SRC, одна)": len(L) >= 2 and len(src) == 1 and src[0].endswith("/" + L[1]),
          "GROWS — вчерашний рост целиком; новый — только на входе в открытые предметы, при том же предмете — без нового":
              g is not None and yg is not None and SUBJ.isdigit() and all(g.get(k) == v for k, v in yg.items())
              and all(k in [subjects.first_code(j) for j in range(1, int(SUBJ) + 1)] for k in g)

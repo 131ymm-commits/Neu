@@ -7,7 +7,8 @@
 # Сводка: ход дня — против начала дня; ворота второй редакции (README §8.1) — против мозга на телефоне (__REF__);
 # правило смены предмета (README §8.2) — со сводкой прошлого дня (__PREVSUM__).
 # Самопроверки: kid/test_noah.py и дополнения проверяющего kid/test_noah_r1.py, kid/test_noah_r2.py (копии из reviewer/rounds/2026-12-16_SCHOOL_1 и _2),
-# его же kid/test_school_boundary_r2.py и docs/school/jobs/test_make_day.py, моя kid/test_school_r2fix.py (правки по SCHOOL р2).
+# его же kid/test_school_boundary_r2.py и docs/school/jobs/test_make_day.py, моя kid/test_school_r2fix.py (правки по SCHOOL р2);
+# с SCHOOL р3 — его kid/test_school_r3.py (E1–E8) и kid/test_school_retry_r3.py (повтор дня), моя kid/test_school_r3fix.py (правки по р3).
 # Учебный день — 450 дней жизни (SCHOOL р2 № 7: остановка по часам делала длину дня зависящей от машины раннера: 649 и 493 дня).
 # Бюджет жизни __MIN__ минут — только предохранитель; причина остановки — в days.txt. Жизнь, самопроверки (около 10 минут) и сводка вместе — не больше
 # половины предела шага 340 минут (правило запаса вдвое).
@@ -28,17 +29,21 @@ tail -1 "$OUT/test_noah_r1.txt"
 env -u NOAH_SUBJ -u NOAH_GROWS -u NOAH_FINAL OMP_NUM_THREADS=1 python3 kid/test_noah_r2.py --all > "$OUT/test_noah_r2.txt" 2>&1 || { echo "дополнение самопроверки р2 не прошло"; tail -25 "$OUT/test_noah_r2.txt"; exit 1; }
 tail -1 "$OUT/test_noah_r2.txt"
 # SCHOOL р2: граница float и генератор задания (его, копии kid/test_school_boundary_r2.py и test_make_day.py) и правки автора по р2 (моя)
-for t in "kid/test_school_boundary_r2.py" "docs/school/jobs/test_make_day.py --all" "kid/test_school_r2fix.py --all"; do
+for t in "kid/test_school_boundary_r2.py" "docs/school/jobs/test_make_day.py --all" "kid/test_school_r2fix.py --all" \
+         "kid/test_school_r3.py --all" "kid/test_school_retry_r3.py" "kid/test_school_r3fix.py --all"; do
   f="$OUT/$(basename "${t%% *}" .py).txt"
   env -u NOAH_SUBJ -u NOAH_GROWS -u NOAH_FINAL OMP_NUM_THREADS=1 python3 $t > "$f" 2>&1 || { echo "самопроверка $t не прошла"; tail -25 "$f"; exit 1; }
   tail -1 "$f"
 done
 export NOAH_SUBJ=__SUBJ__ NOAH_GROWS=__GROWS__ NOAH_FINAL=subject
-mkdir -p "$ST"; cp "$PREV/state.npz" "$PREV/meta.json" "$ST/"
+# SCHOOL р3 № 5 (патч проверяющего): повтор дня под тем же именем (после коммита частичного вывода) — без следов прошлого прогона:
+# noah.py дописывает $ST/log.jsonl, gzip не перезаписывает log.jsonl.gz
+rm -rf "$ST" "$OUT/log.jsonl" "$OUT/log.jsonl.gz"; mkdir -p "$ST"; cp "$PREV/state.npz" "$PREV/meta.json" "$ST/"
 date -u +"жизнь с %H:%M:%S UTC"
 (cd kid && python3 noah.py 450 "../$OUT" "../$ST" $((__MIN__*60)))
 n=$(wc -l < "$OUT/log.jsonl"); { if [ "$n" -eq 450 ]; then echo "дней жизни $n из 450: полный учебный день"; else echo "дней жизни $n из 450: стоп по часам (предохранитель __MIN__ минут)"; fi; } | tee "$OUT/days.txt"
 date -u +"сводка с %H:%M:%S UTC"
-python3 kid/school_read.py "$PREV" "$ST" "$OUT/log.jsonl" --ref "$REF" --prev "$PREVSUM" --json "$OUT/summary.json" | tee "$OUT/summary.txt"
+# SCHOOL р3 № 6: --days — дни жизни учебного дня; порог застоя — 0,01 на 450 дней жизни (README §8.11)
+python3 kid/school_read.py "$PREV" "$ST" "$OUT/log.jsonl" --ref "$REF" --prev "$PREVSUM" --days "$n" --json "$OUT/summary.json" | tee "$OUT/summary.txt"
 date -u +"конец %H:%M:%S UTC"
 rm -f "$ST/log.jsonl"; gzip -9 "$OUT/log.jsonl"

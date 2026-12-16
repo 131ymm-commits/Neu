@@ -161,8 +161,8 @@ open(lg, "w").write("\n".join(json.dumps(rec(d, F - 1)) for d in range(6290, 678
 o = SR.summary("A", "B", lg); o28 = SR.summary("A", "B28", lg); o0 = SR.summary("A", "B0", lg)
 print(json.dumps({"total": o["last_stage_total"], "today": o["last_stage"], "t28": o28["last_stage_total"], "t0": o0["last_stage_total"]}))
 """, {"NOAH_SUBJ": "1"}, tmp)
-check("F5. последняя ступень: всего — с дня 5682, 1101 день (конец дня 2); сегодня — 6290, 493; не на последней ступени и без sd — поля нет",
-      q == {"total": {"opened_day": 5682, "days": 1101}, "today": {"first_day": 6290, "days": 493}, "t28": None, "t0": None}, q or r.stderr[-400:])
+check("F5. последняя ступень: всего — с дня 5682 (урок открыт в конце дня 5681; SCHOOL р3 № 12), 1101 день (конец дня 2); сегодня — 6290, 493; не на последней ступени и без sd — поля нет",
+      q == {"total": {"first_day": 5682, "unlock_day": 5681, "days": 1101}, "today": {"first_day": 6290, "days": 493}, "t28": None, "t0": None}, q or r.stderr[-400:])
 
 # F6. Награда учителя: жизнь с kid6 (ступень 28, sd 795) при NOAH_SUBJ=1
 st = os.path.join(tmp, "life"); os.makedirs(st)

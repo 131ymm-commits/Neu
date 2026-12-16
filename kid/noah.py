@@ -10,6 +10,9 @@
   (kid/dup.py, double(split="fresh")), но k любое; при k = H — бит в бит double (kid/test_noah.py). Функция сохраняется.
 - NOAH_FINAL=subject (README §8.4, с дня 2) — на последней ступени (открыты все уроки текущего предмета) доля «нового» идёт
   на задачи текущего предмета по их ошибке на проверке учителя, а не одной последней задаче. Без него — бит в бит прежнее.
+- Учитель в школе (SCHOOL р2 № 10): переход со ступени, стоявшей дольше срока 15 дней, награды рычагу не даёт. С SCHOOL р3 № 1 —
+  и переход, записанный до этого правила (день 1 школы, ступень 28, 796 дней): при старте дня награда снимается, рычаг
+  пересчитывается (retro_no_reward). Без NOAH_SUBJ не действует.
 kid/kid2.py, kid/gru.py и kid/ladder.py не меняются: они в замке теста LADDER-01.
 python3 kid/noah.py <дней> <out> <state> [бюджет_с]   (окружение — как у роста kid6: KID_CELL=gru KID_LEN=7 KID_ORDER=msb
 KID_DREAMFRESH=1 KID_EMA=0.999 KID_TASKS=matmul KID_GROW=24)"""
@@ -76,6 +79,26 @@ def grow_more(nets, meta, k):
     return out
 
 
+def retro_no_reward(meta):
+    """SCHOOL р3 № 1: правило № 10 (в школе ступень дольше срока рычагу награды не даёт) — и для переходов, записанных до него.
+    Переход, открывший урок школы (ступень ≥ первый код − 1 = 28; до школы таких не было: у kid6 ступень 28 — последняя), с днями
+    больше срока и без no_reward: n − 1, r − 1/дни, no_reward и пометка retro; рычаг — заново по UCB той же формулы, что при переходе.
+    Переходы до школы (kid6, ступень 23 → 24, 4708 дней) не трогает. Повторный вызов ничего не меняет. Возвращает снятые записи."""
+    T = meta["teacher"]; fixed = []
+    for h in T["hist"]:
+        if h["stage"] + 1 >= subjects.first_code(1) and h["days"] > K.MAXSTAGE and not h.get("no_reward"):
+            j = T["arms"].index(h["arm"]); T["n"][j] -= 1; T["r"][j] -= 1 / h["days"]
+            h["no_reward"] = True; h["retro"] = "SCHOOL р3 № 1"; fixed.append(dict(h))
+    if fixed:
+        cur0 = T["cur"]; tot = sum(T["n"])
+        ucb = [(T["r"][j] / T["n"][j] + .3 * np.sqrt(np.log(tot + 1) / T["n"][j])) if T["n"][j] else 9 for j in range(len(T["arms"]))]
+        T["cur"] = int(np.argmax(ucb))
+        T.setdefault("retro", []).append({"day": meta["day"], "fixed": fixed, "cur_before": cur0, "cur_after": T["cur"], "ucb": [float(u) for u in ucb]})
+        print(f"учитель (SCHOOL р3 № 1): сняты награды переходов дольше срока — {[(h['stage'], h['days']) for h in fixed]};"
+              f" рычаг {T['arms'][cur0]} → {T['arms'][T['cur']]}", flush=True)
+    return fixed
+
+
 def run(days, out, state, budget):
     """Копия kid2.run (модульные имена — через K); добавки — только строки с NOAH (subj и рост grow_more)."""
     Net = K._net()
@@ -88,6 +111,7 @@ def run(days, out, state, budget):
     assert meta.get("subj", 0) <= SUBJ, "состояние уже училось большему числу предметов"  # NOAH
     if SUBJ: meta["subj"] = SUBJ  # NOAH
     meta.setdefault("teacher", {"arms": K.TEACH, "n": [0] * len(K.TEACH), "r": [0.] * len(K.TEACH), "cur": 1, "hist": []})
+    if SUBJ: retro_no_reward(meta)  # NOAH: SCHOOL р3 № 1 — награда перехода дня 1 (796 дней) снимается задним числом
     mem, prio = [], []; t0 = time.time(); logp = os.path.join(state, "log.jsonl"); d0 = meta["day"]
     for _ in range(days):
         if time.time() - t0 > budget: print("стоп по времени", flush=True); break
