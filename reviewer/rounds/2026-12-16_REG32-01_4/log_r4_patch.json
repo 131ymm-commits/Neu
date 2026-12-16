@@ -1,0 +1,660 @@
+{
+ "extra": [
+  "/home/user/Neu/reviewer/rounds/2026-12-16_REG32-01_4/patch/test_reg32_read_r3.py",
+  "/home/user/Neu/reviewer/rounds/2026-12-16_REG32-01_4/patch/test_make_pilot_r3.py"
+ ],
+ "orig": {
+  "r3_pilot": [
+   true,
+   [],
+   0.9
+  ],
+  "r1_pilot": [
+   true,
+   [],
+   12.1
+  ],
+  "r2_pilot": [
+   true,
+   [],
+   10.6
+  ],
+  "mine:test_make_pilot_r3.py": [
+   true,
+   [],
+   0.9
+  ],
+  "author_read": [
+   true,
+   [],
+   1.0
+  ],
+  "r3_read": [
+   true,
+   [],
+   3.6
+  ],
+  "r2_read": [
+   true,
+   [],
+   0.3
+  ],
+  "r1_boundary": [
+   true,
+   [],
+   0.4
+  ],
+  "r1_read": [
+   true,
+   [],
+   0.5
+  ],
+  "mine:test_reg32_read_r3.py": [
+   true,
+   [],
+   3.2
+  ]
+ },
+ "mutants": {
+  "U04": {
+   "note": "SIGN .025 → .02 (знаковый p при n ≤ 10 в (0,02; 0,025] не бывает — ожидаю эквивалент)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_mine": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.2
+    ],
+    "r3_read": [
+     true,
+     [],
+     3.7
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.5
+    ],
+    "mine:test_reg32_read_r3.py": [
+     true,
+     [],
+     3.4
+    ]
+   }
+  },
+  "U11": {
+   "note": "BASES в другом порядке (ожидаю эквивалент)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_mine": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.2
+    ],
+    "r3_read": [
+     true,
+     [],
+     4.3
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.5
+    ],
+    "mine:test_reg32_read_r3.py": [
+     true,
+     [],
+     3.2
+    ]
+   }
+  },
+  "U14": {
+   "note": "сильный: ≤ SIGN → < SIGN (ожидаю эквивалент, как Q07 автора)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_mine": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.6
+    ],
+    "r3_read": [
+     true,
+     [],
+     4.3
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.5
+    ],
+    "mine:test_reg32_read_r3.py": [
+     true,
+     [],
+     3.5
+    ]
+   }
+  },
+  "U21": {
+   "note": "кандидат, ослабление: ещё «только X решил ≥ 5» без перевеса 3 (5:3, 6:4)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_mine": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.2
+    ],
+    "r3_read": [
+     true,
+     [],
+     4.0
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.5
+    ],
+    "mine:test_reg32_read_r3.py": [
+     false,
+     [
+      "✗ 9 (р4, U21) «кандидат»: 5:3, 6:4, 5:4 — нет; 6:3, 7:3, 5:2 — да; reg − base 5:3 — строки голов нет (10п), 6:3 — 2н при λ 0,3"
+     ],
+     3.5
+    ]
+   }
+  },
+  "U22": {
+   "note": "helps: умолчание strong=False (T05 автора; ожидаю эквивалент)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_mine": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.8
+    ],
+    "r3_read": [
+     true,
+     [],
+     3.3
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.5
+    ],
+    "mine:test_reg32_read_r3.py": [
+     true,
+     [],
+     3.7
+    ]
+   }
+  },
+  "U28": {
+   "note": "faster: сиды опоры от X (ожидаю эквивалент при тех же сидах)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_mine": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.9
+    ],
+    "r3_read": [
+     true,
+     [],
+     3.4
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "mine:test_reg32_read_r3.py": [
+     true,
+     [],
+     3.5
+    ]
+   }
+  },
+  "U36": {
+   "note": "faster: раньше или позже (аналог R40)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_mine": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.8
+    ],
+    "r3_read": [
+     true,
+     [],
+     3.2
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.5
+    ],
+    "mine:test_reg32_read_r3.py": [
+     false,
+     [
+      "✗ 8 (р4, U36) «ускоряет»: раньше у 3 сидов и позже у 1 — нет (раньше < 4), при строке 1 заданий нет; раньше у 4 и позже у 1 — да, задание A"
+     ],
+     3.7
+    ]
+   }
+  },
+  "U41": {
+   "note": "3н и не h (ожидаю эквивалент: 2о раньше)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_mine": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.0
+    ],
+    "r3_read": [
+     true,
+     [],
+     3.5
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.5
+    ],
+    "mine:test_reg32_read_r3.py": [
+     true,
+     [],
+     3.3
+    ]
+   }
+  },
+  "U43": {
+   "note": "3 и не c (T37 автора; ожидаю эквивалент)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_mine": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.0
+    ],
+    "r3_read": [
+     true,
+     [],
+     3.4
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.5
+    ],
+    "mine:test_reg32_read_r3.py": [
+     true,
+     [],
+     3.0
+    ]
+   }
+  },
+  "U44": {
+   "note": "2н и не k (ожидаю эквивалент: 3 раньше)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_mine": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.9
+    ],
+    "r3_read": [
+     true,
+     [],
+     3.0
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "mine:test_reg32_read_r3.py": [
+     true,
+     [],
+     3.1
+    ]
+   }
+  },
+  "U47": {
+   "note": "λ голов a и по строке 4",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_mine": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.9
+    ],
+    "r3_read": [
+     true,
+     [],
+     3.0
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.5
+    ],
+    "mine:test_reg32_read_r3.py": [
+     false,
+     [
+      "✗ 10 (р4, U47) головы a только при λ 0,3, строка 4 только при λ 1 (reg1 − base3 2:0 — не кандидат): λ голов a [0,3], λ головы b [1], задания A и C",
+      "✗ 12 (р4, V10) только строка 4 при λ 0,3, голов a нет ни при одной λ: λ голов a [], λ головы b [0,3], задания [A]"
+     ],
+     3.0
+    ]
+   }
+  },
+  "U70": {
+   "note": "npool = 30 литералом (ожидаю эквивалент в плане)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_mine": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.8
+    ],
+    "r3_read": [
+     true,
+     [],
+     3.3
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "mine:test_reg32_read_r3.py": [
+     true,
+     [],
+     3.3
+    ]
+   }
+  },
+  "U72": {
+   "note": "строка 1: pool ≥ 15 литералом (ожидаю эквивалент в плане)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_mine": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.9
+    ],
+    "r3_read": [
+     true,
+     [],
+     3.6
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.5
+    ],
+    "mine:test_reg32_read_r3.py": [
+     true,
+     [],
+     4.6
+    ]
+   }
+  },
+  "U96": {
+   "note": "печать: строка 1 всегда «да» (аналог R84–R86)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "killed_with_mine": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.9
+    ],
+    "r3_read": [
+     true,
+     [],
+     3.5
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.6
+    ],
+    "mine:test_reg32_read_r3.py": [
+     false,
+     [
+      "✗ 11 (р4, U96) печать строки 1: 15 из 30 — «да»; 14 из 30 и 0 из 30 — «нет»"
+     ],
+     4.4
+    ]
+   }
+  },
+  "K10": {
+   "note": "machines: не в лог (печать)",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "killed_with_mine": true,
+   "checks": {
+    "r3_pilot": [
+     true,
+     [],
+     0.8
+    ],
+    "r1_pilot": [
+     true,
+     [],
+     12.2
+    ],
+    "r2_pilot": [
+     true,
+     [],
+     10.3
+    ],
+    "mine:test_make_pilot_r3.py": [
+     false,
+     [
+      "✗ 2б (р4 проверяющего, мой K10) строки machines.txt — и в выводе задания сводки (лог раннера), а не только в файле"
+     ],
+     0.9
+    ]
+   }
+  },
+  "K14": {
+   "note": "machines: другой порядок строк (ожидаю эквивалент)",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "killed_with_mine": false,
+   "checks": {
+    "r3_pilot": [
+     true,
+     [],
+     1.0
+    ],
+    "r1_pilot": [
+     true,
+     [],
+     12.8
+    ],
+    "r2_pilot": [
+     true,
+     [],
+     10.3
+    ],
+    "mine:test_make_pilot_r3.py": [
+     true,
+     [],
+     0.9
+    ]
+   }
+  }
+ },
+ "wall_s": 53.2
+}
