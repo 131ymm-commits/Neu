@@ -49,7 +49,14 @@ const FAM=[['чётность a',(a,b)=>a%2],['a > b',(a,b)=>+(a>b)],['a mod 3',
  ['a ≡ b (mod 9)',(a,b)=>+(a%9==b%9)],['число переносов в a+b, до 9',(a,b)=>{let c=0,n=0;while(a||b){c=Math.floor((a%10+b%10+c)/10);n+=c;a=Math.floor(a/10);b=Math.floor(b/10)}return Math.min(n,9)}],
  // ступень 4 — умножение матриц (MATMUL-2; kid/kid2.py, KID_TASKS=matmul): строка на столбец и клетки 2×2; матрица — последние 4 цифры числа: «1234» → [[1, 2], [3, 4]]
  ['строка на столбец: Σ aₜ·bₜ mod 10',(a,b)=>{let s=0;while(a||b){s+=(a%10)*(b%10);a=Math.floor(a/10);b=Math.floor(b/10)}return s%10}],
- ...[[0,0],[0,1],[1,0],[1,1]].map(([i,j])=>['2×2: (A·B)['+i+']['+j+'] mod 10',(a,b)=>{const M=x=>[[Math.floor(x/1000)%10,Math.floor(x/100)%10],[Math.floor(x/10)%10,x%10]],A=M(a),Q=M(b);return(A[i][0]*Q[0][j]+A[i][1]*Q[1][j])%10}])];
+ ...[[0,0],[0,1],[1,0],[1,1]].map(([i,j])=>['2×2: (A·B)['+i+']['+j+'] mod 10',(a,b)=>{const M=x=>[[Math.floor(x/1000)%10,Math.floor(x/100)%10],[Math.floor(x/10)%10,x%10]],A=M(a),Q=M(b);return(A[i][0]*Q[0][j]+A[i][1]*Q[1][j])%10}]),
+ // школа Ноя, предмет 1 «место и счёт» (kid/subjects.py; коды 29–34 мира LADDER): цифры — по строке, от младшей; место — от младшей цифры, до 9
+ ['место наибольшей цифры a',(a,b)=>{const d=String(a).split('').reverse().map(Number);return Math.min(9,d.indexOf(Math.max(...d)))}],
+ ['сколько разрядов, где цифра a больше цифры b',(a,b)=>{const x=String(a).split('').reverse(),y=String(b).split('').reverse(),n=Math.max(x.length,y.length);let c=0;for(let t=0;t<n;t++)if(+(x[t]||0)>+(y[t]||0))c++;return Math.min(9,c)}],
+ ['число различных цифр a',(a,b)=>Math.min(9,new Set(String(a)).size)],
+ ['цифра a в разряде (b mod 7)',(a,b)=>{const s=String(a),k=b%7;return k<s.length?+s[s.length-1-k]:0}],
+ ['самая частая цифра a',(a,b)=>{const s=String(a);let best=0,bc=-1;for(let d=0;d<10;d++){const c=s.split(String(d)).length-1;if(c>bc){bc=c;best=d}}return best}],
+ ['место наименьшей цифры a',(a,b)=>{const d=String(a).split('').reverse().map(Number);return Math.min(9,d.indexOf(Math.min(...d)))}]];
 const F=FAM.length,IN=20+F,$=id=>document.getElementById(id);
 const mul=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const ri=(r,lo,hi)=>lo+Math.floor(r()*(hi-lo));

@@ -9,13 +9,16 @@
   7. kid6 (14.12.2026): 29 задач (KID_TASKS=matmul — правда задач матриц в п. 1) и мозг на 180 нейронов: ответы и градиент как в Python,
      день на телефоне идёт, H хранится в состоянии и возвращается без сервера. Прежние страницы (п. 4) — с мозгом прежней линии (24 задачи, H 90):
      у новой страницы входы новых задач дорастают нулями и не учатся, поэтому сравниваются строки прежних задач.
-python3 kid/test_phone_js.py [--old старая_index.html]"""
+  8. школа Ноя (16.12.2026): страница знает 35 задач (предмет 1, kid/subjects.py) — запуск с NOAH_SUBJ=1, тогда Python берёт те же 35
+     (kid/noah.py); без NOAH_SUBJ имена задач страницы и Python расходятся (35 против 29), и сверка падает на п. 1.
+NOAH_SUBJ=1 python3 kid/test_phone_js.py [--old старая_index.html]"""
 import base64, json, os, subprocess, sys, tempfile
 os.environ.update(KID_CELL="gru", KID_LEN="7", KID_TASKS="matmul")
 for k in ("KID_ORDER", "KID_DREAMFRESH", "KID_EMA"): os.environ.pop(k, None)
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 import numpy as np
 import kid2, gru
+if os.environ.get("NOAH_SUBJ"): import noah  # школа Ноя (16.12.2026): NOAH_SUBJ=n — задачи n предметов kid/subjects.py дописываются к 29 (kid/noah.py)
 
 HTML = os.path.join(ROOT, "apps/phone/index.html"); HARN = os.path.join(HERE, "phone_harness.js"); OLD_COMMIT = "4d31c97e"; OLD_MSB = "0b3f44e1"  # страница kid5
 IN24 = 20 + 24  # входы прежних линий мозга: 20 цифр + 24 задачи
