@@ -1,5 +1,6 @@
 """Проверки школы Ноя на заглушках (kid/noah.py, kid/subjects.py). Запуск из корня: python3 kid/test_noah.py
-1. Правда предметов: имена и ответы kid/subjects.py = kid/ladder.py (коды 29–50) на длинах 1–10 и краях; ответы 0–9.
+1. Правда предметов: имена и ответы kid/subjects.py = kid/ladder.py (коды 29–50, кроме 44 — ERRORS № 448) на длинах 1–10 и краях; ответы 0–9;
+   1д — страж от дублей: ни одна задача школы не предсказуема по ответу одной задачи kid6 (0–28) или другой задачи школы.
 2. Второй способ: ответы на числах, посчитанных вручную (литералы).
 3. add_fresh при k = H — бит в бит dup.double(split="fresh"); при k = 30 — функция сохраняется, старые веса прежние,
    новые → старые и выходы новых = 0, моменты и важность новых = 0, якорь новых = их веса.
@@ -19,7 +20,9 @@ def check(name, cond, extra=""):
 import subjects, ladder, kid2, dup
 # 1. правда предметов = kid/ladder.py
 ST = subjects.tasks(4); r = np.random.default_rng(20261216); bad = []; outr = []
-check("1а. 22 задачи, коды 29–50, имена как в kid/ladder.py", len(ST) == 22 and [n for n, _ in ST] == ladder.TASK_NAMES[29:51])
+NEW44 = "след (A+B) mod 10"  # код 44 школы (ERRORS № 448): в kid/ladder.py «(A+B)[1][1] mod 10» = задача 3 «(a+b) mod 10»
+check("1а. 22 задачи, коды 29–50, имена как в kid/ladder.py, кроме 44", len(ST) == 22 and [n for n, _ in ST] == [NEW44 if c == 44 else ladder.TASK_NAMES[c] for c in range(29, 51)]
+      and ladder.TASK_NAMES[44] == "(A+B)[1][1] mod 10")
 for c, (nm, f) in enumerate(ST, 29):
     pairs = [(0, 0), (0, 7), (7, 0), (10 ** 9, 1), (9999999999, 9999999999), (1000000007, 12)]
     for T in range(1, 11):
@@ -27,11 +30,22 @@ for c, (nm, f) in enumerate(ST, 29):
         pairs += list(zip(a.tolist(), b.tolist()))
     for a, b in pairs:
         y = f(a, b)
-        if y != ladder.TASK[c](a, b): bad.append((c, a, b))
+        if c != 44 and y != ladder.TASK[c](a, b): bad.append((c, a, b))
         if not 0 <= y <= 9: outr.append((c, a, b, y))
-check("1б. ответы = kid/ladder.py на длинах 1–10 и краях", not bad, f"расхождений {len(bad)}")
+check("1б. ответы = kid/ladder.py на длинах 1–10 и краях (коды 29–50, кроме 44)", not bad, f"расхождений {len(bad)}")
 check("1в. ответы в 0–9", not outr, f"вне диапазона {len(outr)}")
 check("1г. первые коды предметов 29, 35, 41, 46", [subjects.first_code(k) for k in (1, 2, 3, 4)] == [29, 35, 41, 46])
+# 1д. страж от дублей (арбитр 4, ERRORS № 448): предсказуемость задачи j по ответу задачи i — точность лучшего отображения ответ_i → ответ_j;
+# задача школы не годна, если по одной задаче kid6 (0–28) или по другой задаче школы она предсказуема с точностью ≥ 0,95 и выше угадывания > 0,05
+KN = list(kid2.FAM); assert len(KN) == 29, "kid6 — 29 задач (KID_TASKS=matmul)"
+rd = np.random.default_rng(1612); Td = rd.integers(1, 8, 20000); ad = [int(rd.integers(0, 10 ** t)) for t in Td]; bd = [int(rd.integers(0, 10 ** t)) for t in Td]
+YK = [np.array([f(x, z) for x, z in zip(ad, bd)]) for _, f in KN]; YS = [np.array([f(x, z) for x, z in zip(ad, bd)]) for _, f in ST]
+def pred(yi, yj): return sum(np.bincount(yj[yi == v], minlength=10).max() for v in np.unique(yi)) / len(yj)
+def gss(y): return np.bincount(y, minlength=10).max() / len(y)
+dups = [(29 + j, i) for j, yj in enumerate(YS) for i, yi in enumerate(YK + YS) if i != 29 + j and pred(yi, yj) >= .95 and pred(yi, yj) > gss(yj) + .05]
+check("1д. ни одна задача школы не предсказуема по одной задаче kid6 или школы (≥ 0,95 и выше угадывания > 0,05)", not dups, f"{dups[:5]}")
+old44 = np.array([ladder.TASK[44](x, z) for x, z in zip(ad, bd)])
+check("1е. страж видит прежний код 44 (= задача 3): контроль", pred(YK[3], old44) == 1.0 and (YK[3] == old44).all())
 
 # 2. второй способ: литералы, посчитанные вручную
 F = {nm: f for nm, f in ST}
@@ -47,14 +61,15 @@ lit = [("место наибольшей цифры a", 5190, 0, 1),           #
        ("(a+b) mod 7", 12, 9, 0), ("(a·b) mod 9", 12, 15, 0), ("(a·b) mod 9", 7, 8, 2), ("|a−b| mod 10", 3, 18, 5),
        ("(a+2b) mod 10", 7, 9, 5), ("a mod 6", 47, 0, 5), ("(a+b) mod 4", 7, 6, 1),
        ("(A+B)[0][0] mod 10", 1234, 5678, 6), ("(A+B)[0][1] mod 10", 1234, 5678, 8), ("(A+B)[1][0] mod 10", 1234, 5678, 0),
-       ("(A+B)[1][1] mod 10", 1234, 5678, 2), ("(A+B)[0][0] mod 10", 34, 5678, 5),   # у 34 верхняя строка 0, 0
+       ("след (A+B) mod 10", 1234, 5678, 8), ("(A+B)[0][0] mod 10", 34, 5678, 5),   # след: (1 + 5) + (4 + 8) = 18; у 34 верхняя строка 0, 0
+       ("след (A+B) mod 10", 7, 5, 2),      # у однозначных [0][0] = 0: след = (7 + 5) mod 10
        ("след A·B mod 10", 1234, 5678, 9),  # A = [[1,2],[3,4]], B = [[5,6],[7,8]]: (A·B)[0][0] = 19, [1][1] = 50; 19 + 50 = 69
        ("число цифр a", 1234567890, 0, 9), ("число цифр a", 0, 0, 1), ("число нулей a", 1002003, 0, 4), ("число нулей a", 0, 0, 1),
        ("число чётных цифр a", 2468135, 0, 4), ("число совпадений цифр a и b по разрядам", 1234, 1294, 3),
        ("число совпадений цифр a и b по разрядам", 7, 1007, 3),  # разряды 0–3: 7=7, 0=0, 0=0, 0≠1
        ("число цифр a больше 4", 5160972, 0, 4)]
 badl = [(nm, a, b, F[nm](a, b), y) for nm, a, b, y in lit if F[nm](a, b) != y]
-check("2. литералы, посчитанные вручную (35 примеров, все 22 задачи)", not badl and len({nm for nm, *_ in lit}) == 22, f"{badl[:3]}")
+check(f"2. литералы, посчитанные вручную ({len(lit)} примеров, все 22 задачи)", not badl and len({nm for nm, *_ in lit}) == 22, f"{badl[:3]}")
 
 # 3. add_fresh
 import noah
