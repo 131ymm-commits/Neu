@@ -170,6 +170,38 @@ check("20. деление «жизни»: lifeA ∪ lifeB = life, пересеч
       sorted(A[0] + B[0]) == sorted(F[0]) and not set(A[0]) & set(B[0]) and sorted(A[1] + B[1]) == sorted(F[1]) and sorted(A[2] + B[2]) == sorted(F[2])
       and not set(A[2]) & set(B[2]) and B[3] and not A[3] and B[0][0] == "base")
 
+# 21. Поправка Adam двумя скалярами (проверяющий, р3 № 6) — бит в бит как прежняя степень по каждой записи (код до р3, дословно ниже).
+#     Идёт в каждом задании, то есть на том процессоре, что достался раннеру (на AMD патч проверяющий не сверял).
+def old_step(s_, X_, Y_, w_, lr_, ewc=0.):
+    g_, P_ = s_.grads(X_, Y_, w_); s_.t += 1
+    for k in s_.p:
+        if ewc and s_.fisher is not None: g_[k] = g_[k] + ewc * s_.fisher[k] * (s_.p[k] - s_.anchor[k])
+        if s_.mask is not None: g_[k] = g_[k] * s_.mask[k]
+        s_.m[k] = .9 * s_.m[k] + .1 * g_[k]; s_.v[k] = .999 * s_.v[k] + .001 * g_[k] ** 2
+        s_.te[k] += 1
+        c1 = np.where(s_.te[k] == s_.t, 1 - .9 ** s_.t, 1 - .9 ** s_.te[k]).astype(np.float32)
+        c2 = np.where(s_.te[k] == s_.t, 1 - .999 ** s_.t, 1 - .999 ** s_.te[k]).astype(np.float32)
+        s_.p[k] -= lr_ * (s_.m[k] / c1) / (np.sqrt(s_.v[k] / c2) + 1e-8)
+    return P_
+res21 = []
+for t0 in (None, 901440, 1201440):
+    base_, _ = trained(101, days=1); L.DAY = old_day
+    if t0 is not None: base_.t = t0
+    L.reinit_units(base_, np.random.default_rng(102), np.arange(0, 90, 4)); na, nb = L.copy_net(base_), L.copy_net(base_)
+    for i in range(300):
+        Xi, Yi = L.batch(np.random.default_rng([103, i]), [int(c) for c in np.random.default_rng([104, i]).choice(L.CHILD + L.AREAS[1], 32)])
+        na.step(Xi, Yi, L.ONES, 1e-3, 20. if na.fisher is not None else 0.); old_step(nb, Xi, Yi, L.ONES, 1e-3, 20. if nb.fisher is not None else 0.)
+    res21.append(all(np.array_equal(na.p[k], nb.p[k]) and np.array_equal(na.m[k], nb.m[k]) and np.array_equal(na.v[k], nb.v[k]) for k in L.Net.K) and na.t == nb.t)
+check("21. поправка Adam двумя скалярами = прежняя степень по записям, бит в бит (300 шагов; t сброса — после суток, 901 440, 1 201 440)", all(res21), str(res21))
+# 22. LR90alt (нуль шкалы В3 в «причине»): своё зерно и свой поток ночи; LR90 и LR90nb — прежнее зерно
+f90, f90nb, falt = (L.fp(L.fresh_learn_net(5, a_)) for a_ in ("LR90", "LR90nb", "LR90alt"))
+check("22. свежие сети «причины»: LR90 = LR90nb (прежнее зерно), LR90alt — другая; номера ветвей ARM не повторяются",
+      f90 == f90nb and falt != f90 and len(set(L.ARM.values())) == len(L.ARM) and "LR90alt" in L.ARM)
+# 23. Угадывание на наборе вне диапазона (10 цифр) считается своим набором
+cho = L.chance([1, 19], "ood"); chr_ = L.chance([1, 19])
+check("23. угадывание ood — свой набор: доли в (0, 1]; палиндром на 10 цифрах угадывается чаще, чем на длинах 1–7",
+      all(0 < v <= 1 for v in cho.values()) and set(cho) == set(chr_) and cho["19"] > chr_["19"], f"ood {cho}, ret {chr_}")
+
 # время шага (для оценки задания; не проверка)
 net = L.Net(np.random.default_rng(97), 90); st = L.new_state(); t0 = time.time(); L.live_day(net, st, 97, 1, "R90", 0, L.AREAS[1], L.CHILD, .5)
 print(f"время суток (626 шагов, H 90): {time.time() - t0:.2f} с → {1000 * (time.time() - t0) / 626:.2f} мс на шаг")

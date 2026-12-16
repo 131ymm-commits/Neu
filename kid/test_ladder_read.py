@@ -214,5 +214,90 @@ check("R17. «разрыва нет» по нижней границе инте�
       f"G {G2.mean():.4f}, граница {G2.mean() - 2.262 * G2.std(ddof=1) / math.sqrt(10):.4f}")
 pzv = {n: np.mean([my_auc(np.linspace(.1, .1 + .5 / CAUSE_MUL[n], 21)) for _ in Cd]) for n in CAUSE_MUL if n != "LR90nb"}
 check("R18. зонд: AUC по ветвям и детству без тормозов", all(close(out["probe_auc"][n], v) for n, v in pzv.items()) and close(out["probe_auc"]["child_nb_L3"], my_auc(np.linspace(.1, .4, 21))))
+# ---------------------------------------------------------------- автор, по р3 № 10 проверяющего: списки задач из PREREG, без пересчёта по сидам
+ex0 = out["exclusions"]; fx = {a: {"in_FT": v["in_FT"][:-1] or v["in_FT"], "in_all": v["in_all"]} for a, v in ex0.items()}  # другой список: без последней задачи FT
+out_fx = R.read(LF, CF, fx)
+same_lists = all(out_fx["exclusions"][a]["in_FT"] == fx[a]["in_FT"] and out_fx["exclusions"][a]["in_all"] == fx[a]["in_all"] for a in fx)
+moved = any(out_fx["FT"][k]["auc_r"] != out["FT"][k]["auc_r"] for k in out["FT"] if fx[k.split("|")[1]]["in_FT"] != ex0[k.split("|")[1]]["in_FT"])
+check("R19. исключения из PREREG: списки берутся как заданы, мера FT считается по ним (а не по пересчёту на данных сидах)", same_lists and moved)
+# ---------------------------------------------------------------- автор, по своим живым мутантам R-M9, R-M11…R-M14 (ворота 5, 16.12.2026)
+AR = {"a_freeze", "a_grow", "a_dup"}; LF3 = []
+for p_, d in zip(LF, Ld):  # склейка: lifeA — (а) и Rsize, детство ниже на 0,05 по задачам детства; lifeB — остальное
+    cA = json.loads(json.dumps(d["child"])); cA["fp"] = {"L3": "fa"}
+    for c in CHILD: cA["info"]["L3"]["ret"]["in"][str(c)][0] -= .05
+    hA = dict(d, part="lifeA", cpu="X", child=cA, chains=[x for x in d["chains"] if x["arm"] in AR], refs=[r for r in d["refs"] if r["arm"] == "Rsize"], noarea=[])
+    hB = dict(d, part="lifeB", cpu="Y", child=dict(d["child"], fp={"L3": "fb"}), chains=[x for x in d["chains"] if x["arm"] not in AR], refs=[r for r in d["refs"] if r["arm"] != "Rsize"])
+    for nm, h in (("lifeA", hA), ("lifeB", hB)):
+        q = os.path.join(tmp, f"{nm}_{d['seed']}.json"); json.dump(h, open(q, "w")); LF3.append(q)
+out3 = R.read(LF3, CF); bad = []
+for arm in ("a_freeze", "base"):
+    cj = float(np.mean([CH[c] for c in CHILD])); Rv, Rjj = [], []
+    for d in Ld:
+        e3 = next(x for x in d["chains"] if x["arm"] == arm)["areas"][2]["ret_end"]["in"]; b = d["child"]["info"]["L3"]["ret"]["in"]
+        Rv.append(np.mean([e3[str(c)][0] for c in CHILD])); Rjj.append(np.mean([b[str(c)][0] - (.05 if arm in AR else 0.) for c in CHILD]))
+    if not close(out3["retention"][f"{arm}|0"]["share"], (np.mean(Rv) - cj) / (np.mean(Rjj) - cj)): bad.append(arm)
+check("R20. склейка половин: R0 у (а) — от детства lifeA (здесь ниже на 0,05), у base — от детства lifeB", not bad, f"расхождения: {bad}")
+# скорость: порог c + 0,9·(плато ссылки − c), плато — среднее по сидам последних 13 точек своей ссылки; доля бюджета до первой точки ≥ порога
+bad = []
+for arm, rk in (("base", "R90"), ("a_freeze", "Rsize")):
+    for j in excl[1][1]:
+        c = A[1][j]; P = np.mean([np.asarray(next(r for r in d["refs"] if r["arm"] == rk and r["area"] == 1)["curve"])[-13:, j].mean() for d in Ld]); thr = CH[c] + .9 * (P - CH[c])
+        fr, so = [], []
+        for d in Ld:
+            y = np.asarray(next(x for x in d["chains"] if x["arm"] == arm)["areas"][0]["curve"])[:, j]; k = [i for i in range(len(y)) if y[i] >= thr]
+            fr.append(k[0] / 120 if k else 1.); so.append(1. if k else 0.)
+        o = out["speed"][f"{arm}|1"]["per_task"][str(c)]
+        if not (close(o[0], np.mean(fr)) and close(o[1], np.mean(so))): bad.append(f"{arm}|{c}")
+check("R21. скорость: порог 0,9 пути от угадывания до плато своей ссылки (Rsize у (а)), доля бюджета и доля решённых", not bad, f"расхождения: {bad}")
+# разрыв «без задачи»: среднее по задачам FT области 1, кроме одной
+bad = []
+for j in excl[1][0]:
+    for Lx in ("L1", "L3"):
+        v = [np.mean([my_auc(np.asarray(next(x for x in d["refs"] + d["arms"] if x["arm"] == "LR90")["curve"])[:, i]) -
+                      my_auc(np.asarray(next(x for x in d["refs"] + d["arms"] if x["arm"] == f"L_base_{Lx}")["curve"])[:, i]) for i in excl[1][0] if i != j]) for d in Cd]
+        if not close(out["gap_without"][str(A[1][j])][Lx][0], np.mean(v)): bad.append(f"{A[1][j]}|{Lx}")
+check("R22. разрыв без одной задачи FT: среднее по остальным задачам", not bad, f"расхождения: {bad}")
+# ИОИ: по замеру в конце области i (ret_end), незнание 1 − точность, самообман max(0, уверенность − точность)
+bad = []
+for arm in ("base", "g_sp"):
+    for i in (1, 3):
+        for j, codes in ((0, CHILD), (1, [A[1][k] for k in excl[1][1]])):
+            e = [next(x for x in d["chains"] if x["arm"] == arm)["areas"][i - 1]["ret_end"]["in"] for d in Ld]
+            ig = np.mean([np.mean([1 - ee[str(c)][0] for c in codes]) for ee in e]); sd_ = np.mean([np.mean([max(0., ee[str(c)][1] - ee[str(c)][0]) for c in codes]) for ee in e])
+            o = out["ioi"][f"{arm}|after{i}|{j}"]
+            if not (close(o[0], ig) and close(o[1], sd_)): bad.append(f"{arm}|after{i}|{j}")
+check("R23. ИОИ: незнание и самообман по замеру в конце области (не в начале)", not bad, f"расхождения: {bad}")
+# нуль шкалы: LR90alt — точное растяжение LR90 по задачам (×0,5 и ×2 через одну); симметричный и усечённый log κ
+mt = {c: (.5 if k % 2 else 2.) for k, c in enumerate(A[1])}; CF4 = []
+for p_, d in zip(CF, Cd):
+    alt = world(seed_mul[d["seed"]], lambda a: 1., lambda c: mt.get(c, 1.))[1].tolist()
+    q = os.path.join(tmp, f"calt_{d['seed']}.json"); json.dump(dict(d, refs=d["refs"] + [{"arm": "LR90alt", "curve": alt, "probe": d["refs"][0]["probe"]}]), open(q, "w")); CF4.append(q)
+out4 = R.read(LF, CF4); C4 = [json.load(open(q)) for q in CF4]
+def lk(d, sym):
+    c = np.asarray(next(x for x in d["refs"] if x["arm"] == "LR90alt")["curve"]); r = np.asarray(next(x for x in d["refs"] if x["arm"] == "LR90")["curve"])
+    return np.mean([math.log(R.kappa(c[:, j], r[:, j], sym=sym)) for j in excl[1][0]])
+es, et = np.mean([lk(d, True) for d in C4]), np.mean([lk(d, False) for d in C4])
+ls = np.mean([math.log(mt[A[1][j]]) for j in excl[1][0]]); lt = np.mean([max(0., math.log(mt[A[1][j]])) for j in excl[1][0]])  # растяжение известно: κ = множитель τ
+check("R24. нуль шкалы log κ (LR90alt против LR90): симметричный и усечённый — каждый своей формулой, оба у известного растяжения (±0,02), и они различаются",
+      "null_logkappa_sym" in out4 and close(out4["null_logkappa_sym"][0], es) and close(out4["null_logkappa_trunc"][0], et) and abs(es - et) > .05
+      and abs(es - ls) < .02 and abs(et - lt) < .02, f"симм. {es:.4f} (растяжение {ls:.4f}), усеч. {et:.4f} (растяжение {lt:.4f})")
+# нуль шкалы на ссылках «жизни»: R90alt мира — растяжение R90 одним множителем (1 + шум/3) на все задачи области и сида, κ = множитель
+bad = []; gap = []; rows = []
+for a in A:
+    if not excl[a][0]: continue
+    ls = np.mean([math.log(1. + noise[(d["seed"], "R90alt", a)] / 3) for d in Ld]); lt = np.mean([max(0., math.log(1. + noise[(d["seed"], "R90alt", a)] / 3)) for d in Ld])
+    o = out["null_logkappa_life"][str(a)]; gap.append(abs(ls - lt)); rows.append(f"{a}: {o['sym'][0]} / {ls:.4f}, {o['trunc'][0]} / {lt:.4f}")
+    if not (abs(o["sym"][0] - ls) < .004 and abs(o["trunc"][0] - lt) < .004): bad.append(rows[-1])
+check("R25. нуль шкалы log κ на ссылках «жизни»: симметричный и усечённый — у известного растяжения (±0,004; разница шкал больше 0,016 хотя бы в одной области)",
+      not bad and max(gap) > .016, "; ".join(rows))
+LF5 = []  # R90alt области 1 — растяжение по задачам (×2 и ×0,5 через одну): среднее берётся по задачам FT, а не по всем в мере
+for p_, d in zip(LF, Ld):
+    rs = seed_mul[d["seed"]]; ttm = (lambda c: first_hi.get(c, 1.)) if d["seed"] == SEEDS[0] else (lambda c: 1.)
+    alt1 = world(rs, lambda a: 1., lambda c: mt.get(c, 1.) * ttm(c))[1].tolist()
+    q = os.path.join(tmp, f"lalt_{d['seed']}.json"); json.dump(dict(d, refs=[dict(r, curve=alt1) if (r["arm"] == "R90alt" and r["area"] == 1) else r for r in d["refs"]]), open(q, "w")); LF5.append(q)
+o5 = R.read(LF5, CF)["null_logkappa_life"]["1"]
+ls = np.mean([math.log(mt[A[1][j]]) for j in excl[1][0]]); lt = np.mean([max(0., math.log(mt[A[1][j]])) for j in excl[1][0]])
+check("R26. нуль шкалы на ссылках «жизни» — по задачам FT своей области: растяжение по задачам ×2 и ×0,5 (±0,01)",
+      abs(o5["sym"][0] - ls) < .01 and abs(o5["trunc"][0] - lt) < .01, f"симм. {o5['sym'][0]} / {ls:.4f}, усеч. {o5['trunc'][0]} / {lt:.4f}")
 print("ИТОГ:", "всё прошло" if OK else "ЕСТЬ ПРОВАЛЫ")
 sys.exit(0 if OK else 1)

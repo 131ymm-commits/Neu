@@ -108,15 +108,17 @@ class Net:
         return g, P
     def step(s, X, Y, w, lr, ewc=0.):
         g, P = s.grads(X, Y, w); s.t += 1
+        if s.te is not None:  # у записей ровно два значения te: t и t − te0 (reinit_units) — поправка двумя скалярами (р3: шаг L_int4 был в 2–6 раз дольше)
+            a1, a2 = np.float32(1 - .9 ** s.t), np.float32(1 - .999 ** s.t)
+            b1, b2 = np.float32(1 - .9 ** (s.t - s.te0)), np.float32(1 - .999 ** (s.t - s.te0))
         for k in s.p:
             if ewc and s.fisher is not None: g[k] = g[k] + ewc * s.fisher[k] * (s.p[k] - s.anchor[k])
             if s.mask is not None: g[k] = g[k] * s.mask[k]
             s.m[k] = .9 * s.m[k] + .1 * g[k]; s.v[k] = .999 * s.v[k] + .001 * g[k] ** 2
             if s.te is None: s.p[k] -= lr * (s.m[k] / (1 - .9 ** s.t)) / (np.sqrt(s.v[k] / (1 - .999 ** s.t)) + 1e-8)
             else:
-                s.te[k] += 1  # float32, как у скаляра общего счётчика: у записей с te = t шаг бит в бит тот же
-                c1 = np.where(s.te[k] == s.t, 1 - .9 ** s.t, 1 - .9 ** s.te[k]).astype(np.float32)
-                c2 = np.where(s.te[k] == s.t, 1 - .999 ** s.t, 1 - .999 ** s.te[k]).astype(np.float32)
+                s.te[k] += 1; same = s.te[k] == s.t  # te — int64 (не float32, р3): у записей с te = t поправка — тот же скаляр, что у общего счётчика
+                c1 = np.where(same, a1, b1); c2 = np.where(same, a2, b2)
                 s.p[k] -= lr * (s.m[k] / c1) / (np.sqrt(s.v[k] / c2) + 1e-8)
             if s.mask is not None: s.p[k] = np.where(s.mask[k] > 0, s.p[k], s.frozen[k])  # страховка: замороженные возвращаются
         return P
@@ -134,7 +136,7 @@ class Net:
 
 def copy_net(n):
     q = Net(p={k: v.copy() for k, v in n.p.items()}); q.m = {k: v.copy() for k, v in n.m.items()}; q.v = {k: v.copy() for k, v in n.v.items()}; q.t = n.t
-    if n.te is not None: q.te = {k: v.copy() for k, v in n.te.items()}
+    if n.te is not None: q.te = {k: v.copy() for k, v in n.te.items()}; q.te0 = n.te0
     if n.fisher is not None: q.fisher = {k: v.copy() for k, v in n.fisher.items()}; q.anchor = {k: v.copy() for k, v in n.anchor.items()}
     if n.mask is not None: q.mask = {k: v.copy() for k, v in n.mask.items()}; q.frozen = {k: v.copy() for k, v in n.frozen.items()}
     return q
@@ -293,7 +295,7 @@ def reinit_units(net, rng, idx):
     for kk in U_K: touched[kk][idx, :] = True
     for kk in B_K: touched[kk][idx] = True
     touched["Wo"][idx, :] = True
-    net.te = {kk: np.full(net.p[kk].shape, net.t, np.int64) for kk in Net.K}
+    net.te = {kk: np.full(net.p[kk].shape, net.t, np.int64) for kk in Net.K}; net.te0 = net.t  # момент сброса (р3)
     for kk in Net.K:
         net.m[kk][touched[kk]] = 0; net.v[kk][touched[kk]] = 0; net.te[kk][touched[kk]] = 0
         if net.fisher is not None: net.fisher[kk][touched[kk]] = 0
@@ -346,11 +348,11 @@ def evaluate(net, codes, kind):
     return {str(c): [round(ok[c] / nn[c], 6), round(cf[c] / nn[c], 6)] for c in codes}
 
 
-def chance(codes):
-    """Угадывание по задаче — доля самого частого ответа набора удержания."""
+def chance(codes, kind="ret"):
+    """Угадывание по задаче — доля самого частого ответа набора (удержания или, kind="ood", вне диапазона: 10 цифр)."""
     out = {}
     for c in codes:
-        Y = np.concatenate([Y_[cs == c] for _, Y_, cs in _evalset("ret", codes)]); out[str(c)] = float(np.bincount(Y, minlength=10).max() / len(Y))
+        Y = np.concatenate([Y_[cs == c] for _, Y_, cs in _evalset(kind, codes)]); out[str(c)] = float(np.bincount(Y, minlength=10).max() / len(Y))
     return out
 
 
@@ -361,7 +363,7 @@ def curve_point(net, codes): return [v[0] for v in evaluate(net, codes, "curve")
 ARM = {"child": 0, "child_nb": 1, "base": 10, "a_freeze": 11, "a_grow": 12, "a_dup": 13, "g_sp": 14, "g_dmg": 15, "g_sp_noarea": 16,
        "base_noarea": 17, "R90": 20, "R90alt": 21, "Rsize": 22, "R90slow2": 23, "R90slow4": 24, "R90dmg": 25,
        "L_base_L1": 30, "L_base_L2": 31, "L_base_L3": 32, "L_int1": 33, "L_int2": 34, "L_int3": 35, "L_int3_dmg": 36, "L_int3_up": 37,
-       "L_int4": 38, "L_int4_rand": 39, "L_int5": 40, "LR90": 45, "LR90nb": 46}
+       "L_int4": 38, "L_int4_rand": 39, "L_int5": 40, "LR90": 45, "LR90nb": 46, "LR90alt": 47}
 AID = {"child": 0, "noarea": 9, "learn1": 11}  # потоки уроков: детство, период без области, обучаемость (область 1, s = 1); области «жизни» — 1, 2, 3
 
 
@@ -498,10 +500,16 @@ def learn_entry(arm, net, seed):
     return ev
 
 
+def fresh_learn_net(seed, arm):
+    """Свежая сеть «обучаемости»: LR90 и LR90nb — зерно [сид, 4, 3, 1, 90]; LR90alt — своё зерно [сид, 4, 4, 1, 90] (нуль шкалы В3
+    «свежая против свежей» в той же постановке s = 1, проверяющий р3 № 2). Ночь и консолидация — свои потоки по ARM."""
+    return Net(np.random.default_rng([seed, 4, 4 if arm == "LR90alt" else 3, 1, 90]), 90)
+
+
 def run_learn(seed, sc, arm, snap, brakes=True):
     """«Обучаемость»: копия снимка (или свежая сеть при snap=None) учит только область 1 (s = 1), память опустошена на входе."""
     t0 = time.time(); D = days(sc)
-    if snap is None: net = Net(np.random.default_rng([seed, 4, 3, 1, 90]), 90); ev = {}
+    if snap is None: net = fresh_learn_net(seed, arm); ev = {}
     else: net = copy_net(snap[0]); ev = learn_entry(arm, net, seed)
     st = new_state(); d0 = diag(net, probe_set(CHILD)); pz = probe(net, seed, D["probe"])
     cur = period(net, st, seed, AID["learn1"], arm, D["area"], AREAS[1], [], 1., brakes)
@@ -562,7 +570,7 @@ def part_cause(seed, sc, procs):
     D = days(sc); res = {}
     with Pool(procs) as pool:
         ch = pool.apply_async(_job, ((run_child, (seed, sc, True)),)); chn = pool.apply_async(_job, ((run_child, (seed, sc, False)),))
-        lr = [pool.apply_async(_job, ((run_learn, (seed, sc, name, None, b)),)) for name, b in (("LR90", True), ("LR90nb", False))]
+        lr = [pool.apply_async(_job, ((run_learn, (seed, sc, name, None, b)),)) for name, b in (("LR90", True), ("LR90nb", False), ("LR90alt", True))]
         c = ch.get(); jobs = [(f"L_base_{L}", c["snaps"][L], True) for L in ("L1", "L2", "L3")]
         jobs += [("L_int1", c["snaps"]["L3"], False)] + [(a, c["snaps"]["L3"], True) for a in ("L_int3", "L_int3_dmg", "L_int3_up", "L_int4", "L_int4_rand", "L_int5")]
         arms = [pool.apply_async(_job, ((run_learn, (seed, sc, name, snap, b)),)) for name, snap, b in jobs]
@@ -581,7 +589,7 @@ def main():
     t0 = time.time(); res = part_life(seed, sc, procs, part) if part in LIFE_PARTS else part_cause(seed, sc, procs)
     cpu = next((ln.split(":", 1)[1].strip() for ln in open("/proc/cpuinfo") if ln.startswith("model name")), "?") if os.path.exists("/proc/cpuinfo") else "?"
     res.update(part=part, seed=seed, scale=sc, days=days(sc), areas={str(k): v for k, v in AREAS.items()}, child_tasks=CHILD, repl={str(k): v for k, v in REPL.items()},
-               chance=chance(ALL + sum(REPL.values(), [])), names={str(c): TASK_NAMES[c] for c in ALL + sum(REPL.values(), [])}, numpy=np.__version__, cpu=cpu,
+               chance=chance(ALL + sum(REPL.values(), [])), chance_ood=chance(ALL + sum(REPL.values(), []), "ood"), names={str(c): TASK_NAMES[c] for c in ALL + sum(REPL.values(), [])}, numpy=np.__version__, cpu=cpu,
                sec=time.time() - t0)
     json.dump(res, open(out, "w"), ensure_ascii=False)
     print(f"{part} сид {seed} масштаб {sc}: {res['sec']:.0f} с")

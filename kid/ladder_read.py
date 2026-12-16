@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tstat import paired_t, tq
 
 DELTA = .1; RET_THR = .9; CEIL = .95; FLOOR = .1; ALPHA = .025
+EPS_NEG = DELTA / 2; RHO_GATE = .1  # предложение проверяющего (р3): ε R90alt = δ/2; ρ ворот = 0,1 (при FT = −δ ошибка ≤ δ/10). Числа — решение PREREG
 
 
 def auc(y):
@@ -18,13 +19,23 @@ def auc(y):
 def ft(ao, ar): return (ao - ar) / (1 - ar)
 
 
-def kappa(y_o, y_r, fine=12001):
+def _first_mean(y, target, fine):
+    """Наименьшее g сетки (0, 1], где средняя кусочно-линейной кривой y на [0, g] ≥ target; нет — None."""
+    y = np.asarray(y, float); g = np.linspace(0, 1, fine); yy = np.interp(g, np.linspace(0, 1, len(y)), y)
+    m = np.cumsum((yy[1:] + yy[:-1]) / 2) / (fine - 1) / g[1:]; k = np.where(m >= target)[0]
+    return float(g[1:][k[0]]) if len(k) else None
+
+
+def kappa(y_o, y_r, fine=12001, sym=False):
     """Растяжение времени κ: средняя кривой ссылки на [0, 1/κ] бюджета равна AUC ветви (ворота R90slow наоборот).
     κ > 1 — ветвь медленнее. Равномерное ускорение правила у ветви и ссылки κ не меняет (заглушка проверяющего, р2).
-    Если ветвь не медленнее ссылки ни на каком префиксе — 1,0 (κ < 1 не оценивается: нужна кривая ссылки за бюджетом)."""
-    y_r = np.asarray(y_r, float); a = auc(y_o); g = np.linspace(0, 1, fine); yr = np.interp(g, np.linspace(0, 1, len(y_r)), y_r)
-    m = np.cumsum((yr[1:] + yr[:-1]) / 2) / (fine - 1) / g[1:]
-    k = np.where(m >= a)[0]; return float(1 / g[1:][k[0]]) if len(k) else 1.
+    sym=False: если ветвь не медленнее ссылки — 1,0 (усечение; на нуле «свежая против свежей» пилота среднее log κ
+    +0,03…+0,08, интервал выше 0 во всех трёх областях — проверяющий, р3). sym=True: ветвь быстрее — растягивается ветвь:
+    средняя кривой ветви на [0, κ] равна AUC ссылки (та же модель y_o(t) = y_r(t/κ)), κ < 1, log κ(o, r) = −log κ(r, o)."""
+    g1 = _first_mean(y_r, auc(y_o), fine)
+    if g1 is not None and g1 < 1: return 1 / g1
+    if not sym: return 1.
+    g2 = _first_mean(y_o, auc(y_r), fine); return g2 if g2 is not None else 1.
 def slow_gate(r90, slow, k, idx):
     """Ворота R90slow-k: (got, exp) в AUC. exp — префикс R90 [0, бюджет/k]; got — каждая k-я точка замедленной кривой:
     та же сетка времени R90, что у префикса. По всем точкам сетки разные в k раз, и у вогнутой кривой ошибка трапеции
@@ -32,6 +43,16 @@ def slow_gate(r90, slow, k, idx):
     r90 = np.asarray(r90, float); slow = np.asarray(slow, float)
     return area_auc(slow[::k], idx), area_auc(r90[: (len(r90) - 1) // k + 1], idx)
 def d_ft(ao, ar, delta=DELTA): return ao - (1 + delta) * ar + delta          # > 0 ⟺ FT ≥ −δ
+def tost_ft(ao, ar, eps):
+    """Эквивалентность FT средних: FT > −ε ⟺ среднее d_lo > 0; FT < ε ⟺ среднее d_hi < 0 (два линейных контраста, парный t).
+    Возвращает (проходит при 90 % (α = 0,05 на сторону), интервалы 90 % обоих контрастов). Проверяющий, р3."""
+    ao, ar = np.asarray(ao, float), np.asarray(ar, float); lo = ao - (1 + eps) * ar + eps; hi = ao - (1 - eps) * ar - eps
+    a, b = paired_t(lo, .95), paired_t(hi, .95); return bool(a[1] > 0 and b[2] < 0), a, b
+def tost_gate(got, exp, r90, rho):
+    """Ворота известной величины: |FT_got − FT_exp| < ρ·|FT_exp| ⟺ (got − exp) ± ρ·(r90 − exp) по разные стороны от 0 (exp < r90).
+    Контрасты по сидам, парный t, 90 %. Проверяющий, р3."""
+    got, exp, r90 = (np.asarray(v, float) for v in (got, exp, r90)); dev = got - exp; w = rho * (r90 - exp)
+    a, b = paired_t(dev + w, .95), paired_t(dev - w, .95); return bool(a[1] > 0 and b[2] < 0), a, b
 def d_ret(r, rjj, c, thr=RET_THR): return (r - c) - thr * (rjj - c)          # > 0 ⟺ доля прироста ≥ thr
 
 
@@ -47,6 +68,82 @@ def exclusions(ref_curves, chance):
     keep_all = [j for j in range(len(A)) if Pl[j] - chance[j] >= FLOOR]
     keep_ft = [j for j in keep_all if A[j] < CEIL]
     return keep_ft, keep_all, [{"auc_ref": round(float(A[j]), 4), "plateau": round(float(Pl[j]), 4), "chance": round(chance[j], 4)} for j in range(len(A))]
+
+
+def speed(curve, thr):
+    """План §3: доля бюджета до первой точки кривой ≥ thr; не дошла — 1,0 и цензура. Возвращает (доля, решена)."""
+    c = np.asarray(curve, float); k = np.where(c >= thr)[0]
+    return (float(k[0] / (len(c) - 1)), True) if len(k) else (1.0, False)
+
+
+def ioi_of(e, codes):
+    """ИОИ по набору (план §3): (незнание, самообман) = средние по задачам 1 − точность и max(0, уверенность − точность). e — {код: [точность, уверенность]}."""
+    return (float(np.mean([1 - e[str(c)][0] for c in codes])), float(np.mean([max(0., e[str(c)][1] - e[str(c)][0]) for c in codes])))
+
+
+def chi2_q(p, df):
+    """Квантиль χ² (нижний хвост p) без scipy: биссекция по регуляризованной неполной гамма-функции (ряд)."""
+    def cdf(x):
+        a, z = df / 2, x / 2
+        if z <= 0: return 0.
+        term = s_ = 1 / a; k = 0
+        while term > 1e-15 * s_ and k < 10000: k += 1; term *= z / (a + k); s_ += term
+        return s_ * math.exp(-z + a * math.log(z) - math.lgamma(a))
+    lo, hi = 0., max(1., 4. * df)
+    while cdf(hi) < p: hi *= 2
+    for _ in range(100):
+        mid = (lo + hi) / 2; lo, hi = (mid, hi) if cdf(mid) < p else (lo, mid)
+    return (lo + hi) / 2
+
+
+def pool_run(phases, procs=4):
+    """Модель пула процессов kid/ladder.py: phases — [(ждать | None, [(имя, мин)])]; пачка подаётся, когда готово «ждать»
+    (главный процесс стоит на .get()); свободный процесс берёт задачу из очереди по порядку подачи. Возвращает конец последней."""
+    free = [0.] * procs; done = {}; t_sub = 0.
+    for wait, items in phases:
+        if wait is not None: t_sub = max(t_sub, done[wait])
+        for name, dur in items:
+            i = int(np.argmin(free)); st_ = max(free[i], t_sub); done[name] = st_ + dur; free[i] = st_ + dur
+    return max(done.values())
+
+
+CUTS = {1: ("L_base_L1", "L_base_L2"), 2: ("g_sp_noarea", "base_noarea"), 3: ("R90slow4",), 4: ("R90dmg",), 5: ("child_nb", "L_int2")}  # план §6 п. 5
+
+
+def job_phases(d, cut=(), longfirst=False, te_fix=False):
+    """Фазы задания по его json (порядок подачи — как в part_life / part_cause)."""
+    m = lambda x: x["sec"] / 60; drop = {a for k in cut for a in CUTS[k]}
+    if d.get("part", "life") == "cause":
+        dur = {x["arm"]: m(x) for x in d["refs"] + d["arms"]}
+        if te_fix and "L_int3" in dur:
+            for a in ("L_int4", "L_int4_rand"): dur[a] = dur["L_int3"]
+        first = [("child", m(d["child"]))] + ([] if "child_nb" in drop else [("child_nb", m(d["child_nb"]))]) + [(x["arm"], dur[x["arm"]]) for x in d["refs"]]
+        arms = [x["arm"] for x in d["arms"] if x["arm"] != "L_int2" and x["arm"] not in drop]
+        if longfirst: arms = sorted(arms, key=lambda a: -dur[a])
+        ph = [(None, first), ("child", [(a, dur[a]) for a in arms])]
+        if "L_int2" not in drop and any(x["arm"] == "L_int2" for x in d["arms"]): ph.append(("child_nb", [("L_int2", dur["L_int2"])]))
+        return ph
+    refs = [(f"{r['arm']}|{r['area']}", m(r)) for r in d["refs"] if r["arm"] not in drop]
+    rest = [(x["arm"], m(x)) for x in d["chains"]] + [(x["arm"], m(x)) for x in d.get("noarea", []) if x["arm"] not in drop]
+    if longfirst: rest = sorted(rest, key=lambda a: -a[1])
+    return [(None, [("child", m(d["child"]))] + refs), ("child", rest)]
+
+
+def time_model(raw, roof_min=7200.):
+    """Минуты раннера на сид (сумма заданий сида) по модели пула: как есть, с отсечениями §6 п. 5 нарастающим итогом, с подачей длинных
+    первыми и с поправкой te (L_int4, L_int4_rand — как L_int3). Сверка модели с json — наибольшая разница по заданиям."""
+    items = lambda d: [d["child"]] + d["refs"] + d.get("arms", []) + d.get("chains", []) + d.get("noarea", []) + ([d["child_nb"]] if "child_nb" in d else [])
+    if not raw or not all("sec" in d and all("sec" in x for x in items(d)) for d in raw): return {"note": "нет времени по ветвям (sec) — модель не считается"}
+    by_seed = {}
+    for d in raw: by_seed.setdefault(d["seed"], []).append(d)
+    err = max(abs(pool_run(job_phases(d)) - d["sec"] / 60) for d in raw)
+    def per_seed(**kw): return float(np.mean([sum(pool_run(job_phases(d, **kw)) for d in ds) for ds in by_seed.values()]))
+    rows = {"as_is": per_seed()}
+    for k in CUTS: rows[f"cut_1_{k}"] = per_seed(cut=tuple(range(1, k + 1)))
+    rows.update(longfirst=per_seed(longfirst=True), te_fix=per_seed(te_fix=True), te_fix_longfirst=per_seed(te_fix=True, longfirst=True),
+                te_fix_cut_1_5=per_seed(te_fix=True, cut=(1, 2, 3, 4, 5)))
+    return {"model_err_min": round(err, 2), "jobs": len(raw), "seeds": len(by_seed),
+            "per_seed_min": {k: round(v, 1) for k, v in rows.items()}, "seeds_under_roof": {k: int(roof_min // v) for k, v in rows.items()}}
 
 
 def area_auc(curve, idx):
@@ -87,13 +184,136 @@ def merge_life(ds):
         a, b = h["lifeA"], h["lifeB"]; m = dict(b)
         m.update(part="life", refs=b["refs"] + a["refs"], chains=b["chains"] + a["chains"], noarea=b["noarea"], sec=max(a["sec"], b["sec"]),
                  sec_parts={"lifeA": a["sec"], "lifeB": b["sec"]}, cpu={"lifeA": a.get("cpu"), "lifeB": b.get("cpu")},
-                 child_fp_match=a["child"]["fp"] == b["child"]["fp"])
+                 child_fp_match=a["child"]["fp"] == b["child"]["fp"], child_A=a["child"])  # R0 у (а) — от детства своей половины (р3)
         out.append(m)
     return out
 
 
-def read(life_files, cause_files):
-    L = merge_life([json.load(open(f)) for f in life_files]); Cz = [json.load(open(f)) for f in cause_files]
+def extra(out, L, Cz, meas, areas, ch, child, ftab, Dvec, gates):
+    """Описательные меры и разбивки по задачам (р3 проверяющего, находки 1, 3, 4, 5, 8, 11). Решений по ним нет — только запись."""
+    def ref(d, kind, a): return np.asarray(next(r for r in d["refs"] if r["arm"] == kind and r["area"] == a)["curve"], float)
+    def ch_(d, arm, a): return np.asarray(next(x for x in d["chains"] if x["arm"] == arm)["areas"][a - 1]["curve"], float)
+    rng3 = lambda v: [round(float(np.min(v)), 4), round(float(np.mean(v)), 4), round(float(np.max(v)), 4)]
+    life_arms = [x["arm"] for x in L[0]["chains"]] if L else []
+    if L:
+        # задачи ссылок: AUC и хвост (прирост за последние 13 замеров) по задаче; потолок Rsize у (а) по правилу CEIL
+        tl, ceil_a = {}, {}
+        for a, codes in areas.items():
+            for j, c in enumerate(codes):
+                row = {}
+                for kind in ("R90", "Rsize"):
+                    cur = [ref(d, kind, a)[:, j] for d in L]
+                    row[f"auc_{kind}"] = round(float(np.mean([auc(y) for y in cur])), 4)
+                    row[f"tail_{kind}"] = round(float(np.mean([np.polyfit(np.arange(13), y[-13:], 1)[0] * 12 for y in cur])), 4)
+                    row[f"end_{kind}"] = rng3([y[-1] for y in cur])
+                tl.setdefault(str(a), {})[str(c)] = row
+            ceil_a[str(a)] = [codes[j] for j in meas[a][0] if tl[str(a)][str(codes[j])]["auc_Rsize"] >= CEIL]
+        out["tasks_ref"] = tl; out["ceil_Rsize_in_FT"] = ceil_a
+        # нуль шкалы log κ на ссылках «жизни» (р3 № 2): R90alt против R90, задачи FT своей области; симметричный и с усечением
+        out["null_logkappa_life"] = {str(a): {nm: paired_t([float(np.mean([math.log(kappa(ref(d, "R90alt", a)[:, j], ref(d, "R90", a)[:, j], sym=sy)) for j in meas[a][0]]))
+                                                              for d in L]) for nm, sy in (("sym", True), ("trunc", False))}
+                                     for a in areas if meas[a][0] and all(any(r["arm"] == "R90alt" and r["area"] == a for r in d["refs"]) for d in L)}
+        # концы кривых ветвей по задаче (мин, среднее, макс по сидам)
+        out["ends"] = {f"{arm}|{a}": {str(c): rng3([ch_(d, arm, a)[-1, j] for d in L]) for j, c in enumerate(codes)} for arm in life_arms for a, codes in areas.items()}
+        # скорость (план §3): порог c + 0,9·(плато ссылки − c), плато — средний по сидам хвост ссылки своей ветви
+        sp = {}
+        for a, codes in areas.items():
+            ka = meas[a][1]
+            for arm in life_arms + ["R90", "R90alt", "Rsize"]:
+                rk = "Rsize" if arm.startswith("a_") or arm == "Rsize" else "R90"; per = {}
+                for j in ka:
+                    c0 = ch[str(codes[j])]; P = np.mean([tail(ref(d, rk, a)[:, j]) for d in L]); thr = c0 + .9 * (P - c0)
+                    v = [speed(ch_(d, arm, a)[:, j] if arm in life_arms else ref(d, arm, a)[:, j], thr) for d in L]
+                    per[str(codes[j])] = [round(float(np.mean([x[0] for x in v])), 4), round(float(np.mean([x[1] for x in v])), 4)]
+                if per: sp[f"{arm}|{a}"] = {"t": round(float(np.mean([v[0] for v in per.values()])), 4), "solved": round(float(np.mean([v[1] for v in per.values()])), 4), "per_task": per}
+        out["speed"] = sp
+        # ИОИ (план §3): незнание 1 − точность, самообман max(0, уверенность − точность), по задаче, затем средние; набор удержания
+        groups = {0: list(child)} | {a: [areas[a][j] for j in meas[a][1]] for a in areas}
+        io = {}
+        for arm in life_arms:
+            for i in areas:
+                for j, codes in groups.items():
+                    if not codes or j > i: continue
+                    v = np.array([ioi_of(next(x for x in d["chains"] if x["arm"] == arm)["areas"][i - 1]["ret_end"]["in"], codes) for d in L])
+                    io[f"{arm}|after{i}|{j}"] = [round(float(v[:, 0].mean()), 4), round(float(v[:, 1].mean()), 4)]
+        out["ioi"] = io
+        # удержание вне диапазона (10 цифр; описательно): доля прироста над угадыванием набора ood после области 3
+        cho = L[0].get("chance_ood"); ood = {}
+        has_ood = all("ood" in d["child"]["info"]["L3"]["ret"] and "ood" in x["areas"][0]["ret_end"] for d in L for x in d["chains"])
+        for arm in (life_arms if has_ood else []):
+            for j, codes in groups.items():
+                if j == 3 or not codes: continue
+                R, Rjj = [], []
+                for d in L:
+                    cc = next(x for x in d["chains"] if x["arm"] == arm); own = d.get("child_A", d["child"]) if arm.startswith("a_") else d["child"]
+                    base = own["info"]["L3"]["ret"]["ood"] if j == 0 else cc["areas"][j - 1]["ret_end"]["ood"]
+                    R.append(np.mean([cc["areas"][2]["ret_end"]["ood"][str(c)][0] for c in codes])); Rjj.append(np.mean([base[str(c)][0] for c in codes]))
+                cj = float(np.mean([cho[str(c)] for c in codes])) if cho else 0.
+                ood[f"{arm}|{j}"] = {"share": round(float((np.mean(R) - cj) / (np.mean(Rjj) - cj)), 4), "R": round(float(np.mean(R)), 4), "Rjj": round(float(np.mean(Rjj)), 4),
+                                     "chance": round(cj, 4) if cho else None}
+        out["ood_retention"] = {"note": ("угадывание набора ood есть" if cho else "в json нет chance_ood: доля без поправки на угадывание") if has_ood else "в json нет замеров ood",
+                                "rows": ood}
+        # чувствительность мощности (находка 5): n из сетки; ст. откл. FT × верхняя 80-процентная граница по n сидов; ст. откл. FT как у нуля R90alt
+        ps = {}
+        for arm in ("a_freeze", "g_sp"):
+            keys = [k for k in ("FT1", "FT2", "FT3", "R0", "R1", "R2") if k in Dvec.get(arm, {})]
+            if len(L) < 3 or not keys: continue
+            M = np.array([Dvec[arm][k] for k in keys]).T
+            if not np.isfinite(M).all(): continue
+            S = np.cov(M, rowvar=False); sd = np.sqrt(np.diag(S))
+            def rescale(sd_new):  # та же корреляция, новые ст. откл.; у компоненты с нулевым разбросом — только дисперсия
+                f = np.where(sd > 0, sd_new / np.where(sd > 0, sd, 1.), 0.); S2 = S * np.outer(f, f)
+                return S2 + np.diag(np.where(sd > 0, 0., np.asarray(sd_new, float) ** 2))
+            mu = [DELTA * (1 - ftab[f"{arm}|{k[2]}"]["auc_r"]) if k.startswith("FT") else .05 * float(np.mean(Dvec[arm][f"Rjj{k[1]}"])) for k in keys]
+            up = math.sqrt((len(L) - 1) / chi2_q(.2, len(L) - 1))
+            sd_up = np.array([v * up if k.startswith("FT") else v for k, v in zip(keys, sd)])
+            sd_null = np.array([gates[f"neg|{k[2]}"]["D_sd"] if k.startswith("FT") else v for k, v in zip(keys, sd)])
+            grid = (20, 34, 36, 38, 40, 60)
+            ps[arm] = {"keys": keys, "sd_factor_up80": round(up, 3),
+                       "pilot_cov": {str(n): round(power_iu(mu, S, n)[0], 3) for n in grid},
+                       "sd_up80": {str(n): round(power_iu(mu, rescale(sd_up), n)[0], 3) for n in grid},
+                       "sd_null": {str(n): round(power_iu(mu, rescale(sd_null), n)[0], 3) for n in grid}}
+        out["power_sens"] = ps
+    if Cz:
+        kf = meas[1][0]; codes1 = areas[1]
+        def cur(d, name): return np.asarray(next(x for x in d["refs"] + d["arms"] if x["arm"] == name)["curve"], float)
+        # разрыв по задачам (находки 1 и 3): G, log κ с усечением и симметричный
+        gt = {}
+        for j in kf:
+            G = [auc(cur(d, "LR90")[:, j]) - auc(cur(d, "L_base_L3")[:, j]) for d in Cz]
+            Kt = [math.log(kappa(cur(d, "L_base_L3")[:, j], cur(d, "LR90")[:, j])) for d in Cz]
+            Ks = [math.log(kappa(cur(d, "L_base_L3")[:, j], cur(d, "LR90")[:, j], sym=True)) for d in Cz]
+            gt[str(codes1[j])] = {"G": paired_t(G), "G_sd": round(float(np.std(G, ddof=1)), 4) if len(G) > 1 else None, "logk_trunc": paired_t(Kt), "logk_sym": paired_t(Ks),
+                                  "trunc_zeros": int(sum(abs(x) < 1e-12 for x in Kt))}
+        out["gap_by_task"] = gt
+        # чувствительность «без задачи»: G по L1, L2, L3 без одной задачи FT
+        out["gap_without"] = {str(codes1[j]): {Lx: paired_t([np.mean([auc(cur(d, "LR90")[:, i]) - auc(cur(d, f"L_base_{Lx}")[:, i]) for i in kf if i != j]) for d in Cz])
+                                               for Lx in ("L1", "L2", "L3")} for j in kf} if len(kf) > 1 else {}
+        # порядок усреднения: κ средней по задачам кривой
+        mc = lambda d, name: cur(d, name)[:, kf].mean(1)
+        out["gap_L3_logkappa_meancurve"] = {"trunc": paired_t([math.log(kappa(mc(d, "L_base_L3"), mc(d, "LR90"))) for d in Cz]),
+                                            "sym": paired_t([math.log(kappa(mc(d, "L_base_L3"), mc(d, "LR90"), sym=True)) for d in Cz])}
+        # скорость и доля решённых по задачам (план §3; двугорбые задачи — доля решённых, CLAUDE.md): порог от плато своей ссылки
+        spc = {}
+        for name in [x["arm"] for x in Cz[0]["refs"] + Cz[0]["arms"]]:
+            rname = "LR90nb" if name in ("L_int1", "L_int2", "LR90nb") else "LR90"; per = {}
+            for j in meas[1][1]:
+                c0 = ch[str(codes1[j])]; P = np.mean([tail(cur(d, rname)[:, j]) for d in Cz]); thr = c0 + .9 * (P - c0)
+                v = [speed(cur(d, name)[:, j], thr) for d in Cz]
+                per[str(codes1[j])] = [round(float(np.mean([x[0] for x in v])), 4), round(float(np.mean([x[1] for x in v])), 4)]
+            spc[name] = {"t": round(float(np.mean([v[0] for v in per.values()])), 4), "solved": round(float(np.mean([v[1] for v in per.values()])), 4), "per_task": per}
+        out["speed_cause"] = spc
+        out["ends_cause"] = {name: {str(codes1[j]): rng3([cur(d, name)[-1, j] for d in Cz]) for j in kf} for name in [x["arm"] for x in Cz[0]["refs"] + Cz[0]["arms"]]}
+        # детство «причины» против «жизни» (находка 9): отпечатки L3 по сиду
+        if L and all("fp" in d.get("child", {}) for d in L + Cz):
+            lf = {d["seed"]: (d.get("child_A", d["child"])["fp"], d["child"]["fp"]) for d in L}
+            out["child_fp_cause_vs_life"] = {str(d["seed"]): {"vs_lifeA": d["child"]["fp"] == lf[d["seed"]][0], "vs_lifeB": d["child"]["fp"] == lf[d["seed"]][1],
+                                                              "cpu": d.get("cpu")} for d in Cz if d["seed"] in lf}
+
+
+def read(life_files, cause_files, fixed_exclusions=None):
+    """fixed_exclusions — {область: {"in_FT": [коды], "in_all": [коды]}} из PREREG: в тесте исключения не пересчитываются по сидам теста (р3)."""
+    raw_life = [json.load(open(f)) for f in life_files]; L = merge_life(raw_life); Cz = [json.load(open(f)) for f in cause_files]
     out = {"seeds_life": [d["seed"] for d in L], "seeds_cause": [d["seed"] for d in Cz]}
     if any("child_fp_match" in d for d in L): out["child_fp_match"] = {str(d["seed"]): d.get("child_fp_match") for d in L}
     d0 = (L or Cz)[0]; areas = {int(k): v for k, v in d0["areas"].items()}; ch = d0["chance"]; child = d0["child_tasks"]
@@ -101,7 +321,10 @@ def read(life_files, cause_files):
     meas = {a: (list(range(len(codes))), list(range(len(codes)))) for a, codes in areas.items()}  # без «жизни» — все задачи
     for a, codes in (areas.items() if L else []):
         refs = [next(r for r in d["refs"] if r["arm"] == "R90" and r["area"] == a)["curve"] for d in L]
-        kf, ka, tab = exclusions(refs, [ch[str(c)] for c in codes]); meas[a] = (kf, ka)
+        kf, ka, tab = exclusions(refs, [ch[str(c)] for c in codes])
+        if fixed_exclusions is not None:
+            fx = fixed_exclusions[str(a)]; kf = [codes.index(c) for c in fx["in_FT"]]; ka = [codes.index(c) for c in fx["in_all"]]
+        meas[a] = (kf, ka)
         out.setdefault("exclusions", {})[str(a)] = {"in_FT": [codes[j] for j in kf], "in_all": [codes[j] for j in ka],
                                                      "tasks": {str(codes[j]): t for j, t in enumerate(tab)}}
     # новизна: точность base до уроков области минус угадывание
@@ -153,11 +376,15 @@ def read(life_files, cause_files):
     for a in (areas if L else []):  # без файлов «жизни» ворот нет
         kf = meas[a][0]
         r90 = [area_auc(ref(d, "R90", a)["curve"], kf) for d in L]
-        gates[f"neg|{a}"] = summary_ft([area_auc(ref(d, "R90alt", a)["curve"], kf) for d in L], r90)
+        alt = [area_auc(ref(d, "R90alt", a)["curve"], kf) for d in L]; gates[f"neg|{a}"] = summary_ft(alt, r90)
+        if len(L) > 1:
+            ok, lo_, hi_ = tost_ft(alt, r90, EPS_NEG); gates[f"neg|{a}"]["tost"] = {"eps": EPS_NEG, "pass": ok, "lo90": lo_, "hi90": hi_}
         for k in (2, 4):
             ge = np.array([slow_gate(ref(d, "R90", a)["curve"], ref(d, f"R90slow{k}", a)["curve"], k, kf) for d in L]); got, exp = ge[:, 0], ge[:, 1]
             gates[f"slow{k}|{a}"] = {"FT_got": round(ft(got.mean(), np.mean(r90)), 4), "FT_exp": round(ft(exp.mean(), np.mean(r90)), 4),
                                      "dev_auc": paired_t(got - exp), "dev_sd": round(float((got - exp).std(ddof=1)), 4) if len(got) > 1 else None}
+            if len(got) > 1:
+                ok, lo_, hi_ = tost_gate(got, exp, r90, RHO_GATE); gates[f"slow{k}|{a}"]["tost"] = {"rho": RHO_GATE, "pass": ok, "lo90": lo_, "hi90": hi_}
         pre = []
         for d in L:
             c = np.asarray(ref(d, "R90", a)["curve"]); p0 = max(1, int(round(.1 * (len(c) - 1))))
@@ -175,7 +402,8 @@ def read(life_files, cause_files):
             cj = float(np.mean([ch[str(c)] for c in codes])); R, Rjj = [], []
             for d in L:
                 cc = next(x for x in d["chains"] if x["arm"] == arm)
-                end3 = cc["areas"][2]["ret_end"]["in"]; base = d["child"]["info"]["L3"]["ret"]["in"] if j == 0 else cc["areas"][j - 1]["ret_end"]["in"]
+                own = d.get("child_A", d["child"]) if arm.startswith("a_") else d["child"]  # парное сравнение — внутри половины (р3)
+                end3 = cc["areas"][2]["ret_end"]["in"]; base = own["info"]["L3"]["ret"]["in"] if j == 0 else cc["areas"][j - 1]["ret_end"]["in"]
                 R.append(np.mean([end3[str(c)][0] for c in codes])); Rjj.append(np.mean([base[str(c)][0] for c in codes]))
             R, Rjj = np.array(R), np.array(Rjj); dd = d_ret(R, Rjj, cj)
             rtab[f"{arm}|{j}"] = {"share": round(float((R.mean() - cj) / (Rjj.mean() - cj)), 4), "D": paired_t(dd), "D_sd": round(float(dd.std(ddof=1)), 4) if len(dd) > 1 else None}
@@ -211,7 +439,14 @@ def read(life_files, cause_files):
             c = np.asarray(next(x for x in d["refs"] + d["arms"] if x["arm"] == name)["curve"], float)
             r = np.asarray(next(x for x in d["refs"] + d["arms"] if x["arm"] == rname)["curve"], float)
             return float(np.mean([math.log(kappa(c[:, j], r[:, j])) for j in kf]))
+        def arm_logk_sym(d, name, rname):
+            c = np.asarray(next(x for x in d["refs"] + d["arms"] if x["arm"] == name)["curve"], float)
+            r = np.asarray(next(x for x in d["refs"] + d["arms"] if x["arm"] == rname)["curve"], float)
+            return float(np.mean([math.log(kappa(c[:, j], r[:, j], sym=True)) for j in kf]))
         LK = np.array([arm_logk(d, "L_base_L3", "LR90") for d in Cz]); out["gap_L3_logkappa"] = paired_t(LK)
+        LKs = np.array([arm_logk_sym(d, "L_base_L3", "LR90") for d in Cz]); out["gap_L3_logkappa_sym"] = paired_t(LKs)
+        if all(any(x["arm"] == "LR90alt" for x in d["refs"]) for d in Cz):  # нуль шкалы в той же постановке (р3)
+            out["null_logkappa_sym"] = paired_t([arm_logk_sym(d, "LR90alt", "LR90") for d in Cz]); out["null_logkappa_trunc"] = paired_t([arm_logk(d, "LR90alt", "LR90") for d in Cz])
         G = np.array([arm_auc(d, "LR90") - arm_auc(d, "L_base_L3") for d in Cz])
         lo = float(G.mean() - tq(.975, len(G) - 1) * G.std(ddof=1) / math.sqrt(len(G))) if len(G) > 1 else float("nan")
         out["gap_L3"] = {"G": paired_t(G), "lower_raw": lo, "no_gap": bool(not lo > 0)}
@@ -220,16 +455,19 @@ def read(life_files, cause_files):
         for name, rname in (("L_int1", "LR90nb"), ("L_int2", "LR90nb"), ("L_int3", "LR90"), ("L_int3_dmg", "LR90"), ("L_int3_up", "LR90"),
                             ("L_int4", "LR90"), ("L_int4_rand", "LR90"), ("L_int5", "LR90")):
             Gi = np.array([arm_auc(d, rname) - arm_auc(d, name) for d in Cz])
-            Ki = np.array([arm_logk(d, name, rname) for d in Cz])
+            Ki = np.array([arm_logk(d, name, rname) for d in Cz]); Kis = np.array([arm_logk_sym(d, name, rname) for d in Cz])
             cl[name] = {"closure": round(float(1 - Gi.mean() / G.mean()), 4) if G.mean() else None, "D_half": paired_t(.5 * G - Gi),
-                        "closure_kappa": round(float(1 - Ki.mean() / LK.mean()), 4) if LK.mean() else None, "D_half_kappa": paired_t(.5 * LK - Ki)}
+                        "closure_kappa": round(float(1 - Ki.mean() / LK.mean()), 4) if LK.mean() else None, "D_half_kappa": paired_t(.5 * LK - Ki),
+                        "closure_kappa_sym": round(float(1 - Kis.mean() / LKs.mean()), 4) if LKs.mean() else None, "D_half_kappa_sym": paired_t(.5 * LKs - Kis)}
         out["closure"] = cl
         pz = {}
         for d in Cz:
             for x in d["refs"][:1] + d["arms"]: pz.setdefault(x["arm"], []).append(auc(x["probe"]))
             pz.setdefault("child_nb_L3", []).append(auc(d["child_nb"]["probe"]))
         out["probe_auc"] = {k: round(float(np.mean(v)), 4) for k, v in pz.items()}
+    extra(out, L, Cz, meas, areas, ch, child, ftab, Dvec, gates)
     # время
+    out["time_model"] = time_model(raw_life + Cz)
     out["time_min"] = {"life": [round(d["sec"] / 60, 1) for d in L], "cause": [round(d["sec"] / 60, 1) for d in Cz]}
     if any("sec_parts" in d for d in L): out["time_min"]["life_parts"] = [{k: round(v / 60, 1) for k, v in d["sec_parts"].items()} for d in L if "sec_parts" in d]
     out["cpu"] = sorted({str(c) for d in L + Cz for c in ((d.get("cpu") or {}).values() if isinstance(d.get("cpu"), dict) else [d.get("cpu")])})
@@ -281,13 +519,45 @@ def selftest():
     try: merge_life([A]); lone = False
     except ValueError: lone = True
     chk("10. склейка lifeA + lifeB: все ветви и ссылки, base первой; разное детство — запись; одна половина — ошибка", good and lone)
+    # р3 проверяющего: симметричный κ, TOST, детство своей половины
+    kf2 = kappa(y(2 * t), y(t), sym=True); kr = kappa(y(t), y(2 * t), sym=True); kt = kappa(y(2 * t), y(t))
+    chk("11. κ симметричный: ветвь вдвое быстрее → 0,5 (±1 %); log κ(o, r) = −log κ(r, o); с усечением — 1,0",
+        abs(kf2 - .5) < .005 and abs(math.log(kf2) + math.log(kr)) < .02 and kt == 1., f"{kf2:.4f}, {kr:.4f}")
+    rr = np.random.default_rng(3); ar_ = rr.uniform(.5, .7, 30)
+    p_eq, _, _ = tost_ft(ar_ + rr.normal(0, .002, 30), ar_, .05); p_far, _, _ = tost_ft(ar_ - .1 * (1 - ar_), ar_, .05)
+    p_wide, _, _ = tost_ft(ar_ + rr.normal(0, .2, 30), ar_, .05)
+    chk("12. TOST FT: FT ≈ 0 узко — проходит; FT = −0,1 — нет; шумный (накрывает 0, но широк) — нет", p_eq and not p_far and not p_wide)
+    ex = .6 - .1 * (1 - .6); g_ok, _, _ = tost_gate(np.full(10, ex) + rr.normal(0, 1e-4, 10), np.full(10, ex), np.full(10, .6), .1)
+    g_bad, _, _ = tost_gate(np.full(10, ex) + .02 + rr.normal(0, 1e-4, 10), np.full(10, ex), np.full(10, .6), .1)
+    chk("13. ворота TOST: got = exp — проходит; got − exp = 0,02 при |exp − r90| = 0,04 (50 %) — нет", g_ok and not g_bad)
+    cA = {"fp": {"L3": "fa"}, "info": {"L3": {"ret": {"in": {"0": [.5, .5]}}}}}; cB = {"fp": {"L3": "fb"}, "info": {"L3": {"ret": {"in": {"0": [.9, .9]}}}}}
+    mm = merge_life([dict(Bd, child=cB), dict(A, child=cA)])[0]
+    chk("14. склейка: детство lifeA сохранено (child_A) — R0 у (а) берётся от своей половины", mm.get("child_A") is cA and mm["child"] is cB)
+    # автор, по р3 проверяющего: скорость, ИОИ, χ², модель пула
+    chk("15. скорость: прямая 0→1 на 11 точках, порог 0,55 → 0,6 бюджета, решена; порог выше максимума → 1,0, цензура",
+        speed(np.linspace(0, 1, 11), .55) == (.6, True) and speed(np.linspace(0, .5, 11), .55) == (1., False))
+    chk("16. ИОИ: точность 0,8 и 0,5, уверенность 0,9 и 0,3 → незнание 0,35, самообман 0,05",
+        all(abs(x - y) < 1e-12 for x, y in zip(ioi_of({"1": [.8, .9], "2": [.5, .3]}, [1, 2]), (.35, .05))))
+    q = (chi2_q(.2, 9), chi2_q(.95, 9), chi2_q(.5, 1))
+    chk("17. квантиль χ²: 5,380 (0,2; 9), 16,919 (0,95; 9), 0,455 (0,5; 1) — таблица", abs(q[0] - 5.380) < 2e-3 and abs(q[1] - 16.919) < 2e-3 and abs(q[2] - .455) < 2e-3, str([round(v, 3) for v in q]))
+    ph = [(None, [("child", 10.), ("r1", 3.), ("r2", 3.), ("r3", 3.), ("r4", 3.)]), ("child", [("a", 5.), ("b", 5.)])]
+    chk("18. модель пула: 4 процесса → 15 мин, 2 процесса → 17 мин (подача после .get(), очередь по порядку)", pool_run(ph) == 15. and pool_run(ph, 2) == 17.)
+    mkc = lambda: {"part": "cause", "seed": 1, "child": {"sec": 600.}, "child_nb": {"sec": 540.}, "refs": [{"arm": n, "sec": 240.} for n in ("LR90", "LR90nb")],
+                   "arms": [{"arm": n, "sec": (1200. if n.startswith("L_int4") else 300.)} for n in
+                            ("L_base_L1", "L_base_L2", "L_base_L3", "L_int1", "L_int3", "L_int3_dmg", "L_int3_up", "L_int4", "L_int4_rand", "L_int5", "L_int2")]}
+    dc = mkc(); dc["sec"] = pool_run(job_phases(dc)) * 60; tm = time_model([dc])
+    v = tm["per_seed_min"]
+    chk("19. модель времени: сверка с json 0; поправка te короче; отсечение 1 не длиннее; длинные первыми не длиннее",
+        tm["model_err_min"] == 0 and v["te_fix"] < v["as_is"] and v["cut_1_1"] <= v["as_is"] and v["longfirst"] <= v["as_is"], str(v))
     print("ИТОГ:", "всё прошло" if ok else "ЕСТЬ ПРОВАЛЫ"); return ok
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--life", nargs="*", default=[]); ap.add_argument("--cause", nargs="*", default=[])
-    ap.add_argument("--json"); ap.add_argument("--selftest", action="store_true"); a = ap.parse_args()
+    ap.add_argument("--json"); ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--fixed-exclusions", help="json {область: {in_FT: [коды], in_all: [коды]}} из PREREG (тест: исключения не пересчитываются)"); a = ap.parse_args()
     if a.selftest: sys.exit(0 if selftest() else 1)
-    res = read(a.life, a.cause)
+    fx = json.load(open(a.fixed_exclusions)) if a.fixed_exclusions else None
+    res = read(a.life, a.cause, fx.get("exclusions", fx) if fx else None)
     if a.json: json.dump(res, open(a.json, "w"), ensure_ascii=False, indent=1)
     print(json.dumps(res, ensure_ascii=False, indent=1))

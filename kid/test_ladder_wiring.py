@@ -101,11 +101,11 @@ def w3():
     try: L.part_cause(5, 10, 4)
     finally: multiprocessing.Pool = mp; restore()
     got = {a: (s, b) for a, s, b in calls}; K, N = kids[True], kids[False]
-    want = {"LR90": (None, True), "LR90nb": (None, False), "L_base_L1": (K["L1"], True), "L_base_L2": (K["L2"], True), "L_base_L3": (K["L3"], True),
+    want = {"LR90": (None, True), "LR90nb": (None, False), "LR90alt": (None, True), "L_base_L1": (K["L1"], True), "L_base_L2": (K["L2"], True), "L_base_L3": (K["L3"], True),
             "L_int1": (K["L3"], False), "L_int2": (N["L3"], False), "L_int3": (K["L3"], True), "L_int3_dmg": (K["L3"], True), "L_int3_up": (K["L3"], True),
             "L_int4": (K["L3"], True), "L_int4_rand": (K["L3"], True), "L_int5": (K["L3"], True)}
     bad = [a for a in want if a not in got or got[a][0] is not want[a][0] or got[a][1] != want[a][1]]
-    return not bad and len(calls) == 13, f"расхождения: {bad}"
+    return not bad and len(calls) == 14, f"расхождения: {bad}"  # 14 с LR90alt (автор, по р3 № 2 проверяющего)
 
 
 # ---------------------------------------------------------------- W4. run_child: сутки снимков, тормоза, поток детства
@@ -319,7 +319,7 @@ def w13():
 
 
 for name, fn in (("W1. run_ref: зёрна ссылок, размер, замедление, маска R90dmg", w1), ("W2. part_life: 16 ссылок, размер Rsize 90 + 30·a, цепочки от L3", w2),
-                 ("W3. part_cause: снимок и тормоза каждой из 13 ветвей", w3), ("W4. run_child: снимки L1/L2/L3 в свои сутки, тормоза детства", w4),
+                 ("W3. part_cause: снимок и тормоза каждой из 14 ветвей", w3), ("W4. run_child: снимки L1/L2/L3 в свои сутки, тормоза детства", w4),
                  ("W5. copy_net копирует всё состояние", w5), ("W6. вход в область: рост, копии, сжатие, равная порча (своя KL)", w6),
                  ("W7. вмешательства В3 по плану (своя насыщенность)", w7), ("W8. run_learn: память пуста, поток 11, s = 1, тормоза", w8),
                  ("W9. зонд: шаг 10⁻³, без EWC, Adam как есть", w9), ("W10. сутки: шаг днём и ночью, консолидация, сон, память, замедление", w10),
