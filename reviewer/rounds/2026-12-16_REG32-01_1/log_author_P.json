@@ -1,0 +1,161 @@
+{
+ "kind": "author",
+ "orig": {
+  "author_reg32": [
+   true,
+   [],
+   2.0
+  ],
+  "author_read": [
+   true,
+   [],
+   0.2
+  ]
+ },
+ "mutants": {
+  "P01": {
+   "note": "без сида 99",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  },
+  "P02": {
+   "note": "A без regb",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  },
+  "P03": {
+   "note": "B с base вместо base2",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  },
+  "P04": {
+   "note": "замок без kid2.py",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  },
+  "P05": {
+   "note": "без -e",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  },
+  "P06": {
+   "note": "замок не останавливает",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  },
+  "P07": {
+   "note": "нет коммита — не останавливает",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  },
+  "P08": {
+   "note": "самопроверка не останавливает",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  },
+  "P09": {
+   "note": "сиды 90…s в каждом задании",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  },
+  "P10": {
+   "note": "100 000 шагов в заданиях",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  },
+  "P11": {
+   "note": "упавшая жизнь не видна",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  },
+  "P12": {
+   "note": "упавшая жизнь не останавливает",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  },
+  "P13": {
+   "note": "сводка без всех json",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  },
+  "P14": {
+   "note": "самопроверка сводки не останавливает",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  },
+  "P15": {
+   "note": "сводка без заданий B",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  },
+  "P16": {
+   "note": "наличие — только первой ветви",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  },
+  "P17": {
+   "note": "хеш любой длины",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  },
+  "P18": {
+   "note": "по умолчанию 100 000 шагов",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  },
+  "P19": {
+   "note": "ветви по очереди",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  },
+  "P20": {
+   "note": "многопоточный BLAS",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  },
+  "P22": {
+   "note": "замок против HEAD",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  },
+  "P25": {
+   "note": "имя задания без .sh",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  },
+  "P26": {
+   "note": "задание сида гоняет не ту самопроверку",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  },
+  "P27": {
+   "note": "json не в runs/",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {}
+  }
+ }
+}

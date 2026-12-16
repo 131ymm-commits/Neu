@@ -1,0 +1,1094 @@
+{
+ "kind": "patch",
+ "orig": {
+  "mine_reg32": [
+   true,
+   [],
+   7.5
+  ],
+  "mine_read": [
+   true,
+   [],
+   0.5
+  ],
+  "mine_pilot": [
+   true,
+   [],
+   4.0
+  ]
+ },
+ "mutants": {
+  "G01": {
+   "note": "regb без голов a",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ A1 ветви и головы: base, base2, think, thinkpre — без голов; reg, regshuf — головы a; regb — a и b",
+      "✗ D7 головы: reg и regshuf — a0…a6, regb — a0…a6 и bmod7"
+     ],
+     7.6
+    ]
+   }
+  },
+  "G02": {
+   "note": "regshuf с головой b",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ A1 ветви и головы: base, base2, think, thinkpre — без голов; reg, regshuf — головы a; regb — a и b",
+      "✗ D7 головы: reg и regshuf — a0…a6, regb — a0…a6 и bmod7"
+     ],
+     8.1
+    ]
+   }
+  },
+  "G05": {
+   "note": "длины обучения 1–6",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ A2 длины обучения 1–7, пачка 32",
+      "✗ D2 пачка 32 примера, длины 1–7 (base)"
+     ],
+     7.9
+    ]
+   }
+  },
+  "G06": {
+   "note": "пачка 16",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ A2 длины обучения 1–7, пачка 32",
+      "✗ D2 пачка 32 примера, длины 1–7 (base)"
+     ],
+     8.0
+    ]
+   }
+  },
+  "G07": {
+   "note": "длина 12 вместо 13",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "KeyError: 13"
+     ],
+     0.2
+    ]
+   }
+  },
+  "G09": {
+   "note": "мерные наборы по 500",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ A4 по 1000 чисел на длину; пробник 4000 + 2000",
+      "✗ B1 мерные наборы: зерно 3240, по 1000 чисел ровно L цифр (L = 1–7, 10, 13), вход от старшей, правда (a // 10^(b mod 7)) mod 10"
+     ],
+     4.7
+    ]
+   }
+  },
+  "G10": {
+   "note": "пробник 4000 + 1000",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ A4 по 1000 чисел на длину; пробник 4000 + 2000",
+      "✗ B2 набор пробника: зерно 3241, 6000 чисел ровно 7 цифр"
+     ],
+     7.8
+    ]
+   }
+  },
+  "G11": {
+   "note": "λ пробника 0,1",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ A5 λ пробника = 1,0 и = LAM в kid/probe32.py"
+     ],
+     8.0
+    ]
+   }
+  },
+  "G14": {
+   "note": "обучение без ведущих нулей",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ D3 обучение с ведущими нулями: у части чисел a старшая цифра 0 (числа от 0 до 10^T − 1)"
+     ],
+     7.9
+    ]
+   }
+  },
+  "G19": {
+   "note": "без проверки THINK",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "checks": {
+    "mine_reg32": [
+     true,
+     [],
+     7.8
+    ]
+   }
+  },
+  "G39": {
+   "note": "зерно мерных наборов 3242",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ B1 мерные наборы: зерно 3240, по 1000 чисел ровно L цифр (L = 1–7, 10, 13), вход от старшей, правда (a // 10^(b mod 7)) mod 10"
+     ],
+     7.9
+    ]
+   }
+  },
+  "G40": {
+   "note": "пробник на зерне мерных наборов",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ B2 набор пробника: зерно 3241, 6000 чисел ровно 7 цифр"
+     ],
+     7.8
+    ]
+   }
+  },
+  "G41": {
+   "note": "длины 10 и 13 — числа из 7 цифр",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ B1 мерные наборы: зерно 3240, по 1000 чисел ровно L цифр (L = 1–7, 10, 13), вход от старшей, правда (a // 10^(b mod 7)) mod 10"
+     ],
+     7.8
+    ]
+   }
+  },
+  "G44": {
+   "note": "ключи пробника a0…a6 в обратном порядке",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ C1 пробник: a0 — младшая цифра (регистр младшей → a0 ≥ 0,95, a6 ≤ 0,2; регистр старшей → a6 ≥ 0,95, a0 ≤ 0,2)"
+     ],
+     8.0
+    ]
+   }
+  },
+  "G63": {
+   "note": "точность голов на длине 5",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ D6 точность голов в json — на мерном наборе длины 7 (пересчёт сетью из run)"
+     ],
+     7.7
+    ]
+   }
+  },
+  "G53": {
+   "note": "спад шага на 80 %",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ D1 шаг 1e-3 до 70 % шагов (28 из 40), затем 3e-4"
+     ],
+     7.7
+    ]
+   }
+  },
+  "G54": {
+   "note": "второй шаг 1e-4",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ D1 шаг 1e-3 до 70 % шагов (28 из 40), затем 3e-4"
+     ],
+     7.9
+    ]
+   }
+  },
+  "G55": {
+   "note": "первый шаг 2e-3",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ D1 шаг 1e-3 до 70 % шагов (28 из 40), затем 3e-4"
+     ],
+     7.4
+    ]
+   }
+  },
+  "G57": {
+   "note": "кривая каждые 10 %",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ D5 кривая — 20 точек, каждые 5 % шагов (2, 4, …, 40)"
+     ],
+     5.2
+    ]
+   }
+  },
+  "G94": {
+   "note": "метки голов не сбрасываются (без последствий)",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "checks": {
+    "mine_reg32": [
+     true,
+     [],
+     7.8
+    ]
+   }
+  },
+  "G66": {
+   "note": "λ по умолчанию 0,1",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ E1 main: --seeds 5-6 → жизни сидов 5 и 6; λ по умолчанию 0,3; H по умолчанию 210"
+     ],
+     7.4
+    ]
+   }
+  },
+  "G67": {
+   "note": "H по умолчанию 180",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ E1 main: --seeds 5-6 → жизни сидов 5 и 6; λ по умолчанию 0,3; H по умолчанию 210"
+     ],
+     6.3
+    ]
+   }
+  },
+  "G68": {
+   "note": "сиды без последнего",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ E1 main: --seeds 5-6 → жизни сидов 5 и 6; λ по умолчанию 0,3; H по умолчанию 210",
+      "✗ E3 main: --lam 1 --H 12 доходят до жизни (json: λ 1,0, H 12)"
+     ],
+     4.5
+    ]
+   }
+  },
+  "R01": {
+   "note": "порог решения 0,8",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "✗ 1 М1: base — 1 решён (0,95), reg — 6 (0,95 0,9 0,97 0,92 0,99 0,91; 0,85 — нет)",
+      "✗ 7 доля решённых при 9 сидах = 5/9 (сид 99 reg решён — убран)"
+     ],
+     0.5
+    ]
+   }
+  },
+  "R03": {
+   "note": "порог роста 0,05",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "✗ 3 растут в конце: 5 из 10 (хвост 0,03 у чётных, 0,01 у нечётных)",
+      "✗ 3б рост ровно 0,02 (во float — ровно 0,02) — «растёт» (README: обрыв, если ≥ 0,02)"
+     ],
+     0.4
+    ]
+   }
+  },
+  "R05": {
+   "note": "М3 на длине 13",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "✗ 2 base: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1",
+      "✗ 2 reg: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1",
+      "✗ 2 think: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1",
+      "✗ 5б reg − base: М2 и М3 — парный t разностей «первый − второй»",
+      "✗ 5б think − thinkpre: М2 и М3 — парный t разностей «первый − второй»"
+     ],
+     0.4
+    ]
+   }
+  },
+  "R09": {
+   "note": "повтор жизни молча заменяет",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "✗ 8в повтор жизни (ветвь, сид) останавливает чтение"
+     ],
+     0.5
+    ]
+   }
+  },
+  "R12": {
+   "note": "доля решённых из 10 всегда",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "✗ 7 доля решённых при 9 сидах = 5/9 (сид 99 reg решён — убран)"
+     ],
+     0.4
+    ]
+   }
+  },
+  "R13": {
+   "note": "ст. откл. М2 с ddof 0",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "✗ 2 base: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1",
+      "✗ 2 reg: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1",
+      "✗ 2 think: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1"
+     ],
+     0.5
+    ]
+   }
+  },
+  "R14": {
+   "note": "М2 — медиана",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "✗ 2 base: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1",
+      "✗ 2 reg: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1",
+      "✗ 2 think: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1"
+     ],
+     0.5
+    ]
+   }
+  },
+  "R15": {
+   "note": "М3 = М2",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "✗ 2 base: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1",
+      "✗ 2 reg: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1",
+      "✗ 2 think: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1"
+     ],
+     0.4
+    ]
+   }
+  },
+  "R16": {
+   "note": "растёт: > вместо ≥",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "✗ 3б рост ровно 0,02 (во float — ровно 0,02) — «растёт» (README: обрыв, если ≥ 0,02)"
+     ],
+     0.4
+    ]
+   }
+  },
+  "R17": {
+   "note": "пробник — частый класс",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "✗ 4 пробник: среднее acc по сидам"
+     ],
+     0.4
+    ]
+   }
+  },
+  "R18": {
+   "note": "головы — только первый сид",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "✗ 4б головы: среднее по сидам; regb — с bmod7"
+     ],
+     0.4
+    ]
+   }
+  },
+  "R19": {
+   "note": "время — минимум",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "✗ 4в время — наибольшее по сидам"
+     ],
+     0.4
+    ]
+   }
+  },
+  "R22": {
+   "note": "парный план без init_hash",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "✗ 6 парный план: другой init_hash останавливает сводку"
+     ],
+     0.5
+    ]
+   }
+  },
+  "R24": {
+   "note": "знак пары М3",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "✗ 5б reg − base: М2 и М3 — парный t разностей «первый − второй»",
+      "✗ 5б think − thinkpre: М2 и М3 — парный t разностей «первый − второй»"
+     ],
+     0.5
+    ]
+   }
+  },
+  "R28": {
+   "note": "нет пары regshuf − base",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "✗ 5 пары: все пары README §3 и regshuf − base"
+     ],
+     0.4
+    ]
+   }
+  },
+  "R30": {
+   "note": "base2 нет в списке ветвей",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "KeyError: 'base2'"
+     ],
+     0.2
+    ]
+   }
+  },
+  "R33": {
+   "note": "сводка без первой папки",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "✗ 8г main: все 20 папок прочитаны (по 10 сидов у каждой из 7 ветвей)"
+     ],
+     0.4
+    ]
+   }
+  },
+  "R39": {
+   "note": "М2: угадывание длины 7 на всех длинах",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "✗ 2 base: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1",
+      "✗ 2 reg: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1",
+      "✗ 2 think: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1"
+     ],
+     0.4
+    ]
+   }
+  },
+  "R40": {
+   "note": "М3: угадывание длины 7",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "✗ 2 base: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1",
+      "✗ 2 reg: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1",
+      "✗ 2 think: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1"
+     ],
+     0.4
+    ]
+   }
+  },
+  "R41": {
+   "note": "угадывание 7 из длины 10",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "✗ 2 base: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1",
+      "✗ 2 reg: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1",
+      "✗ 2 think: М2 = среднее по 4–7 (точность − угадывание своей длины), М3 = длина 10 − угадывание 10; среднее, ст. откл. ddof 1"
+     ],
+     0.4
+    ]
+   }
+  },
+  "P01": {
+   "note": "без сида 99",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 1 генератор: 20 заданий reg32_p90…p99, reg32_q90…q99 и сводка; все исполняемые",
+      "✗ 13 сводка: код 0, все 20 папок runs заданий A и B",
+      "✗ 14 сводка без любого одного json (regb s97, thinkpre s90, base s99) — стоп до сводки"
+     ],
+     5.0
+    ]
+   }
+  },
+  "P02": {
+   "note": "A без regb",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 5 задание A сида 93: код 0; json ветвей base, reg, regshuf, regb сида 93 в runs/, 1 000 000 шагов, без --lam и --H",
+      "✗ 14 сводка без любого одного json (regb s97, thinkpre s90, base s99) — стоп до сводки"
+     ],
+     5.1
+    ]
+   }
+  },
+  "P03": {
+   "note": "B с base вместо base2",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 8 задание B сида 95: base2, think, thinkpre",
+      "✗ 13 сводка: код 0, все 20 папок runs заданий A и B"
+     ],
+     4.8
+    ]
+   }
+  },
+  "P04": {
+   "note": "замок без kid2.py",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 2 замок — ровно 7 файлов кода README §5",
+      "✗ 11 правка любого из 7 файлов замка в рабочей копии останавливает задание до жизней"
+     ],
+     5.4
+    ]
+   }
+  },
+  "P05": {
+   "note": "без -e",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 3 у всех заданий set -euo pipefail"
+     ],
+     4.8
+    ]
+   }
+  },
+  "P06": {
+   "note": "замок не останавливает",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 11 правка любого из 7 файлов замка в рабочей копии останавливает задание до жизней",
+      "✗ 11б закоммиченная правка файла замка после коммита кода (HEAD ≠ CODE) останавливает задание"
+     ],
+     8.9
+    ]
+   }
+  },
+  "P07": {
+   "note": "нет коммита — не останавливает",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {
+    "mine_pilot": [
+     true,
+     [],
+     4.8
+    ]
+   }
+  },
+  "P08": {
+   "note": "самопроверка не останавливает",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 9 провал самопроверки останавливает задание до жизней"
+     ],
+     4.8
+    ]
+   }
+  },
+  "P09": {
+   "note": "сиды 90…s в каждом задании",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 5 задание A сида 93: код 0; json ветвей base, reg, regshuf, regb сида 93 в runs/, 1 000 000 шагов, без --lam и --H",
+      "✗ 8 задание B сида 95: base2, think, thinkpre"
+     ],
+     4.0
+    ]
+   }
+  },
+  "P10": {
+   "note": "100 000 шагов в заданиях",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 5 задание A сида 93: код 0; json ветвей base, reg, regshuf, regb сида 93 в runs/, 1 000 000 шагов, без --lam и --H"
+     ],
+     4.0
+    ]
+   }
+  },
+  "P11": {
+   "note": "упавшая жизнь не видна",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 10 падение одной жизни — код задания не 0"
+     ],
+     4.1
+    ]
+   }
+  },
+  "P12": {
+   "note": "упавшая жизнь не останавливает",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 10 падение одной жизни — код задания не 0"
+     ],
+     4.6
+    ]
+   }
+  },
+  "P13": {
+   "note": "сводка без всех json",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 14 сводка без любого одного json (regb s97, thinkpre s90, base s99) — стоп до сводки"
+     ],
+     4.3
+    ]
+   }
+  },
+  "P14": {
+   "note": "самопроверка сводки не останавливает",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 15 провал самопроверки сводки — стоп"
+     ],
+     4.2
+    ]
+   }
+  },
+  "P15": {
+   "note": "сводка без заданий B",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 13 сводка: код 0, все 20 папок runs заданий A и B"
+     ],
+     4.0
+    ]
+   }
+  },
+  "P16": {
+   "note": "наличие — только первой ветви",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 14 сводка без любого одного json (regb s97, thinkpre s90, base s99) — стоп до сводки"
+     ],
+     4.0
+    ]
+   }
+  },
+  "P17": {
+   "note": "хеш любой длины",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 4 короткий хеш отвергается (нужен полный)"
+     ],
+     3.9
+    ]
+   }
+  },
+  "P18": {
+   "note": "по умолчанию 100 000 шагов",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 5 задание A сида 93: код 0; json ветвей base, reg, regshuf, regb сида 93 в runs/, 1 000 000 шагов, без --lam и --H"
+     ],
+     4.0
+    ]
+   }
+  },
+  "P19": {
+   "note": "ветви по очереди",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 5 задание A сида 93: код 0; json ветвей base, reg, regshuf, regb сида 93 в runs/, 1 000 000 шагов, без --lam и --H",
+      "✗ 8 задание B сида 95: base2, think, thinkpre"
+     ],
+     3.9
+    ]
+   }
+  },
+  "P20": {
+   "note": "многопоточный BLAS",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 6 потоки BLAS — по одному (OMP и OPENBLAS = 1)"
+     ],
+     3.9
+    ]
+   }
+  },
+  "P22": {
+   "note": "замок против HEAD",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 11б закоммиченная правка файла замка после коммита кода (HEAD ≠ CODE) останавливает задание"
+     ],
+     4.4
+    ]
+   }
+  },
+  "P25": {
+   "note": "имя задания без .sh",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 1 генератор: 20 заданий reg32_p90…p99, reg32_q90…q99 и сводка; все исполняемые",
+      "✗ 2 замок — ровно 7 файлов кода README §5",
+      "✗ 5 задание A сида 93: код 0; json ветвей base, reg, regshuf, regb сида 93 в runs/, 1 000 000 шагов, без --lam и --H",
+      "✗ 6 потоки BLAS — по одному (OMP и OPENBLAS = 1)",
+      "✗ 7 ветви задания идут параллельно (интервалы жизней перекрываются)",
+      "✗ 8 задание B сида 95: base2, think, thinkpre"
+     ],
+     1.0
+    ]
+   }
+  },
+  "P26": {
+   "note": "задание сида гоняет не ту самопроверку",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 9 провал самопроверки останавливает задание до жизней"
+     ],
+     4.4
+    ]
+   }
+  },
+  "P27": {
+   "note": "json не в runs/",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "mine_pilot": [
+     false,
+     [
+      "✗ 5 задание A сида 93: код 0; json ветвей base, reg, regshuf, regb сида 93 в runs/, 1 000 000 шагов, без --lam и --H",
+      "✗ 6 потоки BLAS — по одному (OMP и OPENBLAS = 1)",
+      "✗ 7 ветви задания идут параллельно (интервалы жизней перекрываются)",
+      "✗ 8 задание B сида 95: base2, think, thinkpre"
+     ],
+     3.9
+    ]
+   }
+  },
+  "W01": {
+   "note": "λ из аргумента не доходит до голов",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ E2 run(λ = 1,0): головы сети учатся с λ 1,0, в json — 1,0"
+     ],
+     7.2
+    ]
+   }
+  },
+  "W02": {
+   "note": "main: --lam не передаётся",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ E3 main: --lam 1 --H 12 доходят до жизни (json: λ 1,0, H 12)"
+     ],
+     7.3
+    ]
+   }
+  },
+  "W03": {
+   "note": "текст сводки: М3 пары = М2",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "✗ 9 текст: строка пары reg − base печатает М3 пары"
+     ],
+     0.4
+    ]
+   }
+  },
+  "W04": {
+   "note": "текст сводки: «из 10» всегда",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "✗ 9б текст: «решено … из 9» у ветви с 9 сидами"
+     ],
+     0.4
+    ]
+   }
+  },
+  "W06": {
+   "note": "json: шагов вдвое меньше",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ E1 main: --seeds 5-6 → жизни сидов 5 и 6; λ по умолчанию 0,3; H по умолчанию 210"
+     ],
+     7.2
+    ]
+   }
+  },
+  "W12": {
+   "note": "итог без длины 13",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ E4 итог и угадывание в json — на всех длинах README (1–7, 10, 13)"
+     ],
+     7.1
+    ]
+   }
+  },
+  "W14": {
+   "note": "пробник без a6",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "KeyError: 'a6'"
+     ],
+     0.2
+    ]
+   }
+  }
+ }
+}
