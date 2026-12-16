@@ -160,6 +160,10 @@ for rel in ("docs/school/jobs/make_day.py", "docs/school/phone_brain.txt", "kid/
 for rel in ("gha_out/school_d02b/state/meta.json", "gha_out/school_d02b/summary.json"):
     os.makedirs(os.path.dirname(os.path.join(sb, rel)), exist_ok=True); shutil.copy(os.path.join(ROOT, rel.replace("d02b", "d02")), os.path.join(sb, rel))
 sp, jp, pg = (os.path.join(sb, x) for x in ("gha_out/school_d02/summary.json", "gha_par/school_d02.sh", "apps/phone/index.html"))
+# копия автора (16.12.2026, телефон сменён на мозг конца дня 4): песочница E7 — с мозгом телефона дней 2–3 (kid6), литералы ниже — его
+open(os.path.join(sb, "docs/school/phone_brain.txt"), "w", encoding="utf-8").write("gha_out/kid6_grow/state\ngha_out/kid6_export/brain.json\n")  # копия автора
+_g = open(pg, encoding="utf-8").read(); _s = re.findall(r"^const SRC='[^'\n]*';", _g, re.M); assert len(_s) == 1  # копия автора
+open(pg, "w", encoding="utf-8").write(_g.replace(_s[0], "const SRC='https://raw.githubusercontent.com/131ymm-commits/Neu/claude/practical-pasteur-86vf4h/gha_out/kid6_export/brain.json';"))  # копия автора
 S0, J0, G0 = open(sp).read(), open(jp).read(), open(pg).read()
 def run7(a, sw=None, job=None, page=None):
     sm = json.loads(S0)

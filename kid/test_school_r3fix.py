@@ -204,14 +204,16 @@ SB = os.path.join(tmp, "sb")
 for rel in ("docs/school/jobs/make_day.py", "kid/subjects.py", "docs/school/phone_brain.txt", "apps/phone/index.html", "gha_par/school_d02.sh",
             "gha_out/school_d02/state/meta.json", "gha_out/school_d02/summary.json"):
     os.makedirs(os.path.dirname(os.path.join(SB, rel)), exist_ok=True); shutil.copy(os.path.join(ROOT, rel), os.path.join(SB, rel))
-P3 = ["3", "gha_out/school_d02/state", "gha_out/school_d02/summary.json", "gha_out/kid6_grow/state", "1", "29:30", "155"]
+# REF — мозг на телефоне из phone_brain.txt (дни 2–3 шли с kid6_grow; с 16.12 на телефоне конец дня 4): цепочка сверяет его, а не номер дня
+L = [x.strip() for x in open(os.path.join(SB, "docs/school/phone_brain.txt"), encoding="utf-8") if x.strip() and not x.startswith("#")]
+P3 = ["3", "gha_out/school_d02/state", "gha_out/school_d02/summary.json", L[0], "1", "29:30", "155"]
 chain = lambda P: subprocess.run([sys.executable, "docs/school/jobs/make_day.py", "--chain"] + P, cwd=SB, env=ENV, capture_output=True, text=True, timeout=120).returncode
 res = {"real": chain(P3)}
 open(os.path.join(SB, "gha_par/school_d02_v2.sh"), "w").write("# пересчёт\n"); res["v2job_no_sum"] = chain(P3)
 os.makedirs(os.path.join(SB, "gha_out/school_d02_v2")); shutil.copy(os.path.join(ROOT, "gha_out/school_d02/summary.json"), os.path.join(SB, "gha_out/school_d02_v2/summary.json"))
 res["v2_old_prevsum"] = chain(P3); res["v2_new_prevsum"] = chain(P3[:2] + ["gha_out/school_d02_v2/summary.json"] + P3[3:])
 os.remove(os.path.join(SB, "gha_par/school_d02_v2.sh")); shutil.rmtree(os.path.join(SB, "gha_out/school_d02_v2"))
-page = open(os.path.join(ROOT, "apps/phone/index.html"), encoding="utf-8").read(); L = [x.strip() for x in open(os.path.join(ROOT, "docs/school/phone_brain.txt")) if x.strip() and not x.startswith("#")]
+page = open(os.path.join(ROOT, "apps/phone/index.html"), encoding="utf-8").read()
 src = re.findall(r"^const SRC='([^'\n]*)';", page, re.M); other = src[0].replace(L[1], "gha_out/kid5_export/brain.json") if len(src) == 1 else None
 for nm, txt in (("comment_only", page.replace(f"const SRC='{src[0]}';", f"const SRC='{other}'; // прежний: '{src[0]}'")),
                 ("two_src", page.replace(f"const SRC='{src[0]}';", f"const SRC='{src[0]}';\nconst SRC='{other}';")),

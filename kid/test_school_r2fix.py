@@ -182,8 +182,10 @@ check("F6. учитель: открытие 28 → 29 при sd 796 — без �
 
 # F7. make_day.py --chain на настоящих днях (только чтение)
 GEN = [sys.executable, os.path.join("docs", "school", "jobs", "make_day.py"), "--chain"]
-D3 = ["3", "gha_out/school_d02/state", "gha_out/school_d02/summary.json", "gha_out/kid6_grow/state", "1", "29:30", "155"]
-D2c = ["2", "gha_out/school_d01/state", "gha_out/school_d01_v2/summary.json", "gha_out/kid6_grow/state", "1", "29:30", "155"]
+# REF — мозг на телефоне из phone_brain.txt (дни 2–3 шли с kid6_grow; 16.12 телефон сменён на конец дня 4, README школы §8.1)
+PB = [x.strip() for x in open(os.path.join(ROOT, "docs", "school", "phone_brain.txt"), encoding="utf-8") if x.strip() and not x.startswith("#")]
+D3 = ["3", "gha_out/school_d02/state", "gha_out/school_d02/summary.json", PB[0], "1", "29:30", "155"]
+D2c = ["2", "gha_out/school_d01/state", "gha_out/school_d01_v2/summary.json", PB[0], "1", "29:30", "155"]
 bad = {1: "gha_out/school_d01/state", 2: "gha_out/school_d01_v2/summary.json", 3: "gha_out/school_d02/state", 4: "2", 5: "29:30,35:30", 6: "160"}
 run = lambda a: subprocess.run(GEN + a, cwd=ROOT, env=ENV, capture_output=True, text=True, timeout=120).returncode
 rc_good = [run(D3), run(D2c)]; rc_bad = {k: run(D3[:k] + [v] + D3[k + 1:]) for k, v in bad.items()}
@@ -199,14 +201,15 @@ for rel in ("docs/school/jobs/make_day.py", "docs/school/phone_brain.txt", "kid/
 sp = os.path.join(sb, "gha_out/school_d02/summary.json"); jp = os.path.join(sb, "gha_par/school_d02.sh"); pp = os.path.join(sb, "docs/school/phone_brain.txt")
 mp = os.path.join(sb, "gha_out/school_d02/state/meta.json")
 S0, J0, P0, M0 = open(sp).read(), open(jp).read(), open(pp).read(), open(mp).read()
+PL = [x.strip() for x in P0.splitlines() if x.strip() and not x.startswith("#")]; assert P0.count(PL[1]) == 1  # строка выгрузки — одна
 def sb_run(a, sw=None, subj=None, page=None, end=None):
     sm = json.loads(S0)
     if sw: sm["switch"].update(sw)
     if end: sm["end"].update(end)
     open(sp, "w").write(json.dumps(sm)); open(jp, "w").write(J0.replace("export NOAH_SUBJ=1 ", f"export NOAH_SUBJ={subj} ") if subj else J0)
-    open(pp, "w").write(P0.replace("kid6_export/brain.json", page) if page else P0)
+    open(pp, "w").write(P0.replace(PL[1], "gha_out/" + page) if page else P0)
     return subprocess.run([sys.executable, "docs/school/jobs/make_day.py", "--chain"] + a, cwd=sb, env=ENV, capture_output=True, text=True, timeout=120).returncode
-A = lambda subj, gr: ["3", "gha_out/school_d02/state", "gha_out/school_d02/summary.json", "gha_out/kid6_grow/state", subj, gr, "155"]
+A = lambda subj, gr: ["3", "gha_out/school_d02/state", "gha_out/school_d02/summary.json", PL[0], subj, gr, "155"]
 rb = [sb_run(A("2", "29:30,35:30"), {"switch": True}), sb_run(A("1", "29:30"), {"switch": True}), sb_run(A("2", "29:30"), {"switch": True}),
       sb_run(A("2", "29:30,35:30"), {"subject": 2, "switch": False}, subj=2), sb_run(A("2", "29:30"), {"subject": 2, "switch": False}, subj=2),
       sb_run(A("1", "29:30")), sb_run(A("1", "29:30"), page="kid5_export/brain.json"), sb_run(A("2", "29:30,36:30"), {"switch": True}),
