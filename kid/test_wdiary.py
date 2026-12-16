@@ -300,11 +300,11 @@ check("13э текущий предмет: предмет k — его коды;
       and W.cur_codes({}, 29) == list(range(24, 29)) and W.cur_codes({"subj": 0}, 24) == list(range(24)))
 check("13ю общий блок — копия в float64 (f64=False — dtype снимка)", W.common(n.p, 44, 12)["Wz"].dtype == np.float64 and W.common(n.p, 44, 12, f64=False)["Wz"].dtype == np.float32)
 calls = {"probes": [], "open": [], "cur": [], "untr": [], "pf": [], "m4": []}
-orig = {f: getattr(W, f) for f in ("make_probes", "open_codes", "cur_codes", "untrained", "probe_fisher", "m4")}
+orig = {f: getattr(W, f) for f in ("make_probes", "open_codes", "cur_codes", "untrained_in", "probe_fisher", "m4")}  # необученная — untrained_in (р1 № 14а)
 W.make_probes = lambda K_, codes, n_, seed: (calls["probes"].append((list(codes), n_, seed)), orig["make_probes"](K_, codes, n_, seed))[1]
 W.open_codes = lambda meta, F: (calls["open"].append((meta["day"], F)), orig["open_codes"](meta, F))[1]
 W.cur_codes = lambda meta, F: (calls["cur"].append((meta["day"], F)), orig["cur_codes"](meta, F))[1]
-W.untrained = lambda K_, IN, H, seed: (calls["untr"].append((IN, H, seed)), orig["untrained"](K_, IN, H, seed))[1]
+W.untrained_in = lambda K_, IN, H, seed: (calls["untr"].append((IN, H, seed)), orig["untrained_in"](K_, IN, H, seed))[1]
 W.probe_fisher = lambda p, K_, b: (calls["pf"].append(W.dims(p)), orig["probe_fisher"](p, K_, b))[1]
 W.m4 = lambda m_, v, t, IN, H, D, rng_: (calls["m4"].append(t), orig["m4"](m_, v, t, IN, H, D, rng_))[1]
 try: out2 = W.run(dirs, K, n_probes=100, seed=44)
@@ -312,8 +312,9 @@ finally:
     for f, v in orig.items(): setattr(W, f, v)
 c6, c8 = list(range(6)), list(range(8))
 check("13я шпион run(): пробы, Фишер и открытые задачи — у A; предмет М3ф — у B; необученная — форма B; зёрна по паре и дню",
-      calls["open"] == [(10, 20), (10, 20), (20, 24), (20, 24), (10, 20), (20, 24), (30, 24)] and calls["cur"] == [(20, 24), (30, 24)]
-      and calls["probes"] == [(c6, 100, 1044), (c8, 100, 1045), (c6, 100, 5044), (c8, 100, 5045), (c8, 100, 5046)]
+      calls["open"] == [(10, 20), (10, 20), (20, 24), (20, 24), (10, 20), (10, 20), (20, 24), (20, 24), (30, 24), (30, 24)]
+      and calls["cur"] == [(20, 24)] * 3 + [(30, 24)] * 3  # М3ф: общий набор и два набора по задачам (выбор и проверка ранга) — у B
+      and calls["probes"] == [(c6, 100, 1044), (c8, 100, 1045), (c6, 100, 5044), (c6, 100, 7044), (c8, 100, 5045), (c8, 100, 7045), (c8, 100, 5046), (c8, 100, 7046)]
       and calls["untr"] == [(44, 16, 4044), (44, 16, 4044), (44, 16, 4045), (44, 16, 4045), (40, 12, 6044), (44, 16, 6045), (44, 16, 6046)]
       and calls["pf"] == [(40, 12), (40, 12), (44, 16), (44, 16)] and calls["m4"] == [k1.t, t1.t, k2.t, t2.t] and k1.t != k2.t, f"{calls['m4']}, {calls['untr']}")
 sA, sB, sC = (W.snap(d) for d in dirs)
@@ -323,5 +324,7 @@ cat13 = lambda d: np.concatenate([d[k].ravel() for k in W.KEYS])
 check("13Ж М5 тройки: косинус Δ_AB и Δ_BC на общем блоке A (второй способ); у неподвижного близнеца — нет",
       abs(out["triples"][0]["kid"]["all_raw"] - W.cos(cat13(W.sub(cB, cA)), cat13(W.sub(cC, cB)))) < 1e-12 and out["triples"][0]["twin"]["all_raw"] is None)
 
+import shutil  # временные папки теста — убрать (р1 № 14б)
+for d in [tmp, *dirs]: shutil.rmtree(d, ignore_errors=True)
 print("ИТОГ: всё прошло" if not FAILS else f"ИТОГ: сбои — {', '.join(FAILS)}")
 sys.exit(1 if FAILS else 0)
