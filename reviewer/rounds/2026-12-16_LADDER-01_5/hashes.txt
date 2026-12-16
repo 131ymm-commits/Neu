@@ -17,3 +17,8 @@ b865cd9b44079f822ca03f9fdc1b947ee0c62526  gha_out/ladder_pilot_sum5/lock.txt  (H
 b3c62fe0ca24f7a6052b38b307057e9e50f60d42  gha_out/ladder_pilot_sum5/revision.txt  (HEAD: b3c62fe0ca24f7a6052b38b307057e9e50f60d42)
 38d3caed40a1ab5952f235582be626a943a0d4c4  kid/ladder.py  (HEAD: 38d3caed40a1ab5952f235582be626a943a0d4c4)
 c7a72d38cd6e5bdf97c0936a9bd0972f8e01b65d  kid/tstat.py  (HEAD: c7a72d38cd6e5bdf97c0936a9bd0972f8e01b65d)
+Дополнительно сверено (голова к концу раунда ce13400f; коммиты 3b4109d8, bafc5dc7, ce13400f проверяемых файлов не меняют):
+3e7ef3f8b3739d591950af7382dfa90d6323542e  experiments/2026-12-15_LADDER-01/jobs_test/README.md
+07badeea15c4827330ee50a79308a7c46b55f0f4  experiments/2026-12-15_LADDER-01/mutants_author_r5/run_mut7.py (открыт после моих двух волн)
+c2733114d357820443c5ef4dd1327b68668ae21b  experiments/2026-12-15_LADDER-01/mutants_author_r5/README.md
+0bf6050d30ae5e0a9871d1885f523415603bbd2e  .github/workflows/neu-par.yml

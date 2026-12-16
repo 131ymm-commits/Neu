@@ -5,8 +5,9 @@ REG, OUTD = sys.argv[1], sys.argv[2]; os.makedirs(OUTD, exist_ok=True)
 assert len(REG) == 40 and all(c in "0123456789abcdef" for c in REG), "REG — полный хеш коммита"
 E = "experiments/2026-12-15_LADDER-01"
 LOCK = ("kid/ladder.py kid/kid2.py kid/gru.py kid/tstat.py kid/ladder_read.py kid/test_ladder.py kid/test_ladder_wiring.py kid/test_ladder_read.py "
-        "kid/test_ladder_read_r4.py "
-        f"{E}/PREREG-LADDER-01.md {E}/exclusions_pilot.json {E}/jobs_test/gen_test_jobs.py")  # генератор — в замке (проверяющий, р4 № 4)
+        "kid/test_ladder_read_r4.py kid/test_ladder_read_r5.py kid/ladder_hidden_check.py kid/test_ladder_hidden_check.py kid/test_ladder_hidden_check_r5.py "
+        f"{E}/PREREG-LADDER-01.md {E}/exclusions_pilot.json {E}/jobs_test/gen_test_jobs.py {E}/jobs_test/test_gen_test_jobs.py")
+# генератор — в замке (проверяющий, р4 № 4); проверка р5 кода сводки, проверка файла области 4 и стенд генератора — тоже (р5 № 1, 2, 6, 12)
 JOB = r'''#!/bin/bash
 # LADDER-01, тест: сид __SEED__, часть «__PART__». Регистрация — коммит __REG__ (__E__/PREREG-LADDER-01.md).
 # До счёта — самопроверки и проверки проверяющего; файлы кода, сводки, проверок и PREREG сверяются с коммитом регистрации.
@@ -14,18 +15,21 @@ set -euo pipefail
 OUT="$(realpath "$1")"; REG=__REG__
 pip install -q numpy==2.5.5
 { echo "numpy $(python3 -c 'import numpy; print(numpy.__version__)')"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; echo "начало $(date -u +%FT%TZ)"; } | tee "$OUT/revision.txt"
-git cat-file -e "$REG^{commit}" || { echo "нет коммита регистрации $REG — задание остановлено" | tee "$OUT/lock.txt"; exit 1; }
+echo "замок: попытка $(date -u +%FT%TZ)" | tee "$OUT/lock.txt"  # замок — только этой попытки; прежняя — в истории git (проверяющий, р5 № 4)
+git cat-file -e "$REG^{commit}" || { echo "нет коммита регистрации $REG — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; }
 for f in __LOCK__; do
   if git diff --quiet "$REG" -- "$f"; then echo "$f — как в $REG" | tee -a "$OUT/lock.txt"; else echo "$f ИЗМЕНЁН после $REG — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
 done
-# само задание — как из генератора регистрации (сид, часть, аргументы ladder.py, порядок проверок); имя файла задания может быть другим (повтор)
+# само задание — как из генератора регистрации (сид, часть, аргументы ladder.py, порядок проверок); имя — то же, что из генератора:
+# сводка читает только gha_out/ladder_t<сид>_<часть>/, поэтому повтор — под тем же именем (PREREG §2; рецепт — jobs_test/README.md; проверяющий, р5 № 5)
 SEED=__SEED__; PART=__PART__; G="$(mktemp -d)"; python3 __E__/jobs_test/gen_test_jobs.py "$REG" "$G" > /dev/null
+[ "$(basename "$0")" = "ladder_t${SEED}_${PART}.sh" ] || { echo "имя задания $(basename "$0") — не ladder_t${SEED}_${PART}.sh — остановлено" | tee -a "$OUT/lock.txt"; exit 1; }
 if cmp -s "$0" "$G/ladder_t${SEED}_${PART}.sh"; then echo "задание — как из генератора $REG" | tee -a "$OUT/lock.txt"; else echo "задание ОТЛИЧАЕТСЯ от генератора $REG — остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 python3 kid/test_ladder.py > "$OUT/test_ladder.txt"
 python3 kid/test_ladder_wiring.py kid > "$OUT/test_ladder_wiring.txt"
 python3 kid/ladder_read.py --selftest > "$OUT/ladder_read_selftest.txt"
-# test_ladder_read.py и test_ladder_read_r4.py (≈ 3 мин) проверяют код сводки — они в задании сводки, не здесь (проверяющий, р4 № 6)
+# test_ladder_read.py, test_ladder_read_r4.py и test_ladder_read_r5.py проверяют код сводки — они в задании сводки, не здесь (проверяющий, р4 № 6)
 python3 kid/ladder.py __PART__ __SEED__ "$OUT/__PART__.json" 1 4
 echo "конец $(date -u +%FT%TZ)" | tee -a "$OUT/revision.txt"
 '''
@@ -47,6 +51,7 @@ python3 tools/test_raw_status.py > "$OUT/test_raw_status.txt" 2>&1
 python3 kid/ladder_read.py --selftest > "$OUT/ladder_read_selftest.txt" 2>&1
 python3 kid/test_ladder_read.py kid > "$OUT/test_ladder_read.txt" 2>&1
 python3 kid/test_ladder_read_r4.py kid > "$OUT/test_ladder_read_r4.txt" 2>&1
+python3 kid/test_ladder_read_r5.py kid > "$OUT/test_ladder_read_r5.txt" 2>&1
 L=(); C=(); miss=()
 for s in $(seq 1000 1059); do
   ok=1; for p in lifeA lifeB; do f="gha_out/ladder_t${s}_${p}/${p}.json"; [ -f "$f" ] || { ok=0; miss+=("$f"); }; done
