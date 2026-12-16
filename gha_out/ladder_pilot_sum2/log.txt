@@ -1,0 +1,16 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+numpy 2.5.5
+ядер 4
+Model name:                              AMD EPYC 7763 64-Core Processor
+14b4db3f3a1b24dc4a73b7ce8c6c48eee6d82e49
+kid/ladder_read.py — как в 4404a1b0de3045fda0901a04bb498b042ab32141
+kid/tstat.py — как в 4404a1b0de3045fda0901a04bb498b042ab32141
+kid/test_ladder_read.py — как в 4404a1b0de3045fda0901a04bb498b042ab32141
+tools/raw_status.py — как в 4404a1b0de3045fda0901a04bb498b042ab32141
+tools/test_raw_status.py — как в 4404a1b0de3045fda0901a04bb498b042ab32141
+experiments/2026-12-15_LADDER-01/exclusions_pilot.json — как в 4404a1b0de3045fda0901a04bb498b042ab32141
+файлов: life 20, cause 10
+сводка со списками exclusions_pilot.json = сводка с исключениями по пилоту: да
+сводка: /home/runner/work/Neu/Neu/gha_out/ladder_pilot_sum2/pilot_sum2.json
