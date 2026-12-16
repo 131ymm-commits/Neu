@@ -5,7 +5,8 @@ REG, OUTD = sys.argv[1], sys.argv[2]; os.makedirs(OUTD, exist_ok=True)
 assert len(REG) == 40 and all(c in "0123456789abcdef" for c in REG), "REG — полный хеш коммита"
 E = "experiments/2026-12-15_LADDER-01"
 LOCK = ("kid/ladder.py kid/kid2.py kid/gru.py kid/tstat.py kid/ladder_read.py kid/test_ladder.py kid/test_ladder_wiring.py kid/test_ladder_read.py "
-        f"{E}/PREREG-LADDER-01.md {E}/exclusions_pilot.json")
+        "kid/test_ladder_read_r4.py "
+        f"{E}/PREREG-LADDER-01.md {E}/exclusions_pilot.json {E}/jobs_test/gen_test_jobs.py")  # генератор — в замке (проверяющий, р4 № 4)
 JOB = r'''#!/bin/bash
 # LADDER-01, тест: сид __SEED__, часть «__PART__». Регистрация — коммит __REG__ (__E__/PREREG-LADDER-01.md).
 # До счёта — самопроверки и проверки проверяющего; файлы кода, сводки, проверок и PREREG сверяются с коммитом регистрации.
@@ -17,11 +18,14 @@ git cat-file -e "$REG^{commit}" || { echo "нет коммита регистр�
 for f in __LOCK__; do
   if git diff --quiet "$REG" -- "$f"; then echo "$f — как в $REG" | tee -a "$OUT/lock.txt"; else echo "$f ИЗМЕНЁН после $REG — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
 done
+# само задание — как из генератора регистрации (сид, часть, аргументы ladder.py, порядок проверок); имя файла задания может быть другим (повтор)
+SEED=__SEED__; PART=__PART__; G="$(mktemp -d)"; python3 __E__/jobs_test/gen_test_jobs.py "$REG" "$G" > /dev/null
+if cmp -s "$0" "$G/ladder_t${SEED}_${PART}.sh"; then echo "задание — как из генератора $REG" | tee -a "$OUT/lock.txt"; else echo "задание ОТЛИЧАЕТСЯ от генератора $REG — остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 python3 kid/test_ladder.py > "$OUT/test_ladder.txt"
 python3 kid/test_ladder_wiring.py kid > "$OUT/test_ladder_wiring.txt"
 python3 kid/ladder_read.py --selftest > "$OUT/ladder_read_selftest.txt"
-python3 kid/test_ladder_read.py kid > "$OUT/test_ladder_read.txt"
+# test_ladder_read.py и test_ladder_read_r4.py (≈ 3 мин) проверяют код сводки — они в задании сводки, не здесь (проверяющий, р4 № 6)
 python3 kid/ladder.py __PART__ __SEED__ "$OUT/__PART__.json" 1 4
 echo "конец $(date -u +%FT%TZ)" | tee -a "$OUT/revision.txt"
 '''
@@ -36,10 +40,13 @@ git cat-file -e "$REG^{commit}" || { echo "нет коммита регистр�
 for f in __LOCK__ tools/raw_status.py tools/test_raw_status.py; do
   if git diff --quiet "$REG" -- "$f"; then echo "$f — как в $REG" | tee -a "$OUT/lock.txt"; else echo "$f ИЗМЕНЁН после $REG — задание остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
 done
+G="$(mktemp -d)"; python3 $E/jobs_test/gen_test_jobs.py "$REG" "$G" > /dev/null
+if cmp -s "$0" "$G/ladder_test_sum.sh"; then echo "задание сводки — как из генератора $REG" | tee -a "$OUT/lock.txt"; else echo "задание сводки ОТЛИЧАЕТСЯ от генератора $REG — остановлено" | tee -a "$OUT/lock.txt"; exit 1; fi
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 python3 tools/test_raw_status.py > "$OUT/test_raw_status.txt" 2>&1
 python3 kid/ladder_read.py --selftest > "$OUT/ladder_read_selftest.txt" 2>&1
 python3 kid/test_ladder_read.py kid > "$OUT/test_ladder_read.txt" 2>&1
+python3 kid/test_ladder_read_r4.py kid > "$OUT/test_ladder_read_r4.txt" 2>&1
 L=(); C=(); miss=()
 for s in $(seq 1000 1059); do
   ok=1; for p in lifeA lifeB; do f="gha_out/ladder_t${s}_${p}/${p}.json"; [ -f "$f" ] || { ok=0; miss+=("$f"); }; done
@@ -47,13 +54,29 @@ for s in $(seq 1000 1059); do
   f="gha_out/ladder_t${s}_cause/cause.json"; if [ -f "$f" ]; then C+=("$f"); else miss+=("$f"); fi
 done
 { echo "файлов: life ${#L[@]}, cause ${#C[@]}"; echo "нет: ${#miss[@]}"; printf '%s\n' "${miss[@]}"; } | tee -a "$OUT/lock.txt"
+# json и замки заданий: сид, часть и масштаб 1 в json — как в пути и в задании; замок задания — с тем же REG и без изменённых файлов (проверяющий, р4 № 4)
+python3 - "$REG" <<'PY' | tee -a "$OUT/lock.txt"
+import json, os, sys
+reg = sys.argv[1]; bad = []
+for s in range(1000, 1060):
+    for p in ("lifeA", "lifeB", "cause"):
+        d = f"gha_out/ladder_t{s}_{p}"; f = f"{d}/{p}.json"
+        if not os.path.exists(f): continue
+        j = json.load(open(f))
+        if j.get("seed") != s or j.get("part") != p or j.get("scale") != 1: bad.append(f"{f}: сид {j.get('seed')}, часть {j.get('part')}, масштаб {j.get('scale')}")
+        lk = open(f"{d}/lock.txt", encoding="utf-8").read() if os.path.exists(f"{d}/lock.txt") else ""
+        if "ИЗМЕНЁН" in lk or "ОТЛИЧАЕТСЯ" in lk or f"как в {reg}" not in lk: bad.append(f"{d}/lock.txt: замок не {reg}")
+print("сверка json и замков заданий:", "да" if not bad else "НЕТ"); print("\n".join(bad))
+sys.exit(1 if bad else 0)
+PY
 python3 kid/ladder_read.py --life "${L[@]}" --cause "${C[@]}" --fixed-exclusions $E/exclusions_pilot.json --json "$OUT/test_sum.json" > /dev/null
 python3 - "$OUT" <<'PY' | tee "$OUT/verdicts.txt"
 import json, sys
 d = json.load(open(sys.argv[1] + "/test_sum.json"))
 print("сиды «жизни»:", len(d["seeds_life"]), "; «причины»:", len(d["seeds_cause"]))
 for arm, v in d["decision_b2"].items(): print("В2", arm, v["verdict"], "провалы", v["fail"], "ворота", v["gates_failed"])
-for nm, v in d["decision_b3"]["hyp"].items(): print("В3", nm, v["verdict"], "p_X", v["p_X"])
+b3 = d["decision_b3"]; print("В3 ворота: применены", b3["gates_applied"], "; провалы", b3["gates_failed"])
+for nm, v in b3["hyp"].items(): print("В3", nm, v["verdict"] if b3["gates_applied"] else "нет вердикта (ворота В3 не применены, PREREG §3.3)", "p_X", v["p_X"])
 PY
 python3 - "$OUT" <<'PY' | tee "$OUT/job_minutes.txt"
 import json, sys, datetime as dt

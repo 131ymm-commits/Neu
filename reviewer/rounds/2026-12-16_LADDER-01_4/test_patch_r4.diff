@@ -1,6 +1,6 @@
 --- /dev/null
 +++ b/kid/test_ladder_read_r4.py
-@@ -0,0 +1,365 @@
+@@ -0,0 +1,369 @@
 +"""Проверяющий, LADDER-01 р4: патч самопроверки к kid/ladder_read.py — правила решения В2 и В3, ворота TOST, мощность ворот и В3.
 +python3 test_r4_patch.py <папка kid> — код выхода 1 при провале. Убивает живых мутантов проверяющего (раунд 4), модуль не меняет.
 +Ожидаемые числа — свои формулы: t-хвост конечными рядами Стьюдента (Абрамовиц — Стиган 26.7.3, 26.7.4), квантиль t — биссекцией по нему,
@@ -274,7 +274,7 @@
 +    K = {"LR90": 0., "LR90nb": nb, "L_base_L1": .3 + .1 * ZC["L1"][i], "L_base_L2": .5 + .1 * ZC["L2"][i], "L_base_L3": G_,
 +         "L_int3": .5 * G_ - (.1 + .02 * ZC["i3"][i]), "L_int3_dmg": .5 * G_ + .1 + .02 * ZC["c3"][i], "L_int3_up": G_ + .1,
 +         "L_int4": .5 * G_ - (.1 + .02 * ZC["i4"][i]), "L_int4_rand": .5 * G_ + .1 + .02 * ZC["c4"][i],
-+         "L_int1": nb + .5 * G_ - (MU1 + .05 * ZC["i1"][i]), "L_int2": nb + .5 * G_ - (MU2 + .05 * ZC["i2"][i]), "L_int5": .5 * G_ - .4 * ZC["i5"][i]}
++         "L_int1": nb + .5 * G_ - (MU1 + .05 * ZC["i1"][i]), "L_int2": nb + .5 * G_ - (MU2 + .05 * ZC["i2"][i]), "L_int5": .5 * G_ - (.35 + .1 * ZC["i5"][i])}
 +    for x in d["refs"] + d["arms"]: x["curve"] = world(rs, lambda a, m_=math.exp(K[x["arm"]]): m_)[1].tolist()
 +    return d
 +tmp = tempfile.mkdtemp(prefix="ladread_r4_")
@@ -300,11 +300,14 @@
 +            lo_, hi_ = got - exp + .1 * (r90 - exp), got - exp - .1 * (r90 - exp); bl, bh = ci(lo_, .95), ci(hi_, .95)
 +            res[f"slow{k}|{a}"] = bl[1] > 0 and bh[2] < 0; bounds[f"slow{k}|{a}"] = (bl, bh)
 +        c0 = [np.asarray(rref(d, "R90", a)["curve"], float) for d in Lx]
-+        if not my_ft(np.mean([a_auc(c[12:], IDX[a]) for c in c0]), np.mean([a_auc(c[:109], IDX[a]) for c in c0])) > 0: pre_bad.append(f"pretrain_up|{a}")
++        fp = my_ft(np.mean([a_auc(c[12:], IDX[a]) for c in c0]), np.mean([a_auc(c[:109], IDX[a]) for c in c0])); bounds[f"pretrain_up|{a}"] = fp
++        if not fp > 0: pre_bad.append(f"pretrain_up|{a}")
 +    failed = [f"{g}|{a}" for a in A for g in ("neg", "slow2", "slow4") if not res[f"{g}|{a}"]] + pre_bad
 +    return res, failed, bounds
 +mg, mfail, mb = my_gates(Ld); mg2, mfail2, _ = my_gates(Ld2)
 +want = {"neg|1": True, "neg|2": True, "neg|3": False, "slow2|1": True, "slow4|1": True, "slow2|2": False, "slow4|2": False, "slow2|3": False, "slow4|3": True}
++mpre = {k: mb.pop(k) for k in [k for k in mb if k.startswith("pretrain_up")]}; _, _, mb2 = my_gates(Ld2)
++bad_pre = [k for L_, o_ in ((mpre, out), ({k: v for k, v in mb2.items() if k.startswith("pretrain_up")}, out2)) for k, v in L_.items() if not close(o_["gates"][k]["FT"], v, 6e-5)]
 +margin = min(min(abs(bl[1]), abs(bh[2])) for bl, bh in mb.values())
 +bad = [k for k in want if out["gates"].get(k, {}).get("tost", {}).get("pass") != mg[k]]
 +bad += [f"{k} интервалы" for k, (bl, bh) in mb.items() if not all(close(u, v, 6e-5) for u, v in zip(out["gates"][k]["tost"]["lo90"] + out["gates"][k]["tost"]["hi90"], bl + bh))]
@@ -315,8 +318,9 @@
 +      "проходит / нет как TOST по определению; интервалы lo90 и hi90 — те же контрасты",
 +      not bad and mg == want and margin > 1e-4 and alt_hi > 1e-4, f"{bad[:4]}; запас {margin:.5f}; средняя R90: {alt_hi:.5f}")
 +db = out["decision_b2"]; db2 = out2["decision_b2"]
-+check("9б. В2 на стенде ворот: «мера не прошла ворота» у обоих способов, список провалов — все области (и область 3); убывающая R90 области 3 (FT переноса < 0) — провал переноса вверх",
-+      all(db[m]["verdict"] == "мера не прошла ворота" and db[m]["gates_failed"] == mfail for m in ("a_freeze", "g_sp")) and mfail == ["slow2|2", "slow4|2", "neg|3", "slow2|3"]
++check("9б. В2 на стенде ворот: «мера не прошла ворота» у обоих способов, список провалов — все области (и область 3); убывающая R90 области 3 (FT переноса < 0) — провал переноса вверх; "
++      "FT переноса вверх — сдвиг на 10 % бюджета (12 замеров из 120) по задачам FT",
++      not bad_pre and all(db[m]["verdict"] == "мера не прошла ворота" and db[m]["gates_failed"] == mfail for m in ("a_freeze", "g_sp")) and mfail == ["slow2|2", "slow4|2", "neg|3", "slow2|3"]
 +      and all(db2[m]["gates_failed"] == mfail2 for m in ("a_freeze", "g_sp")) and "pretrain_up|3" in mfail2 and out2["gates"]["pretrain_up|3"]["sign_ok"] is False
 +      and -.05 < out2["gates"]["pretrain_up|3"]["FT"] < 0, f"{db['g_sp']['gates_failed']} / {mfail}; {db2['g_sp']['gates_failed']} / {mfail2}; FT {out2['gates']['pretrain_up|3']['FT']}")
 +# мощность ворот в отчёте: мир без смещения меры, ковариация стенда, тот же поток — своё правило
@@ -352,9 +356,9 @@
 +    if not (o.get("control") == PAIRS[nm][1] and o.get("verdict") == v and close(o.get("p_X"), px, 2e-6) and set(o.get("p", {})) == set(comp)
 +            and all(close(o["p"][k], comp[k], 2e-6) for k in comp)): bad.append(f"{nm}: {o.get('verdict')}/{v}, p_X {o.get('p_X')}/{px:.6f}")
 +vd = {nm: mine[nm][3] for nm in mine}; p1 = mine["L_int1"][1]
-+check("9г. В3 на стенде: p_X int1 между 0,01 и 0,0167 — третий шаг Холма отвергает (первый шаг 0,01 — нет); у int5 часть сидов быстрее ссылки; "
-+      "вердикты, p и контроли — вторым способом", not bad and .0105 < p1 < .016 and vd == {"L_int1": "причина", "L_int2": "не доказано", "L_int3": "причина",
-+                                                    "L_int4": "причина", "L_int5": "не доказано"} and (Kx["L_int5"] < 0).any(),
++check("9г. В3 на стенде: int3, int4, int5 — p ≈ 0; p_X int1 между 0,01 и 0,016 — четвёртый шаг Холма (порог 0,025) отвергает, а уровень первого шага 0,01 — нет; "
++      "int5 в семье из пяти; у int5 часть сидов быстрее ссылки; вердикты, p и контроли — вторым способом", not bad and .0105 < p1 < .016 and vd == {"L_int1": "причина",
++      "L_int2": "не доказано", "L_int3": "причина", "L_int4": "причина", "L_int5": "причина"} and (Kx["L_int5"] < 0).any(),
 +      f"p_X int1 {p1:.5f}; {vd}; {bad[:3]}")
 +bad = []
 +for nm, (comp, px, Kc, v) in mine.items():

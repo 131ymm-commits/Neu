@@ -560,5 +560,71 @@ check("R31г. решение В3 вторым способом: p разрыва
       "int4 — «причина», пока контроль закрывает меньше половины, и «не доказано», когда больше", not bad and mix == {"причина", "не доказано"}
       and vd[("CF", "L_int4")] == "причина" and vd[("C10", "L_int4")] == "не доказано" and .0125 < vp[("C12", "L_int2")] < .025 and vp[("C12", "L_int4")] < .001
       and vd[("C12", "L_int2")] == "не доказано", f"{ {k: v for k, v in vd.items() if k[0] in ('CF', 'C10')} }; C12 int2 p_X {vp[('C12', 'L_int2')]:.4f}; {bad[:3]}")
+# R32. ворота В3 (проверяющий, р4 № 3): нуль — LR90alt против LR90 «причины», TOST |log κ| < 0,05; калибровка — R90slow2/4 области 1 «жизни»
+# против R90, TOST |log κ − log k| < 0,1·log k; симметричный log κ по задачам FT области 1, 90 %. Провал — у всех пяти «мера не прошла ворота»;
+# без LR90alt хоть в одной «причине» — ворота не применены, вердикты как без ворот. Задачи вне FT растянуты сильнее (+0,15 и +0,3): подключение списка
+zg = np.random.default_rng(32).normal(0, 1, len(Cd)); zg = (zg - zg.mean()) / zg.std(ddof=1); NF1 = [c for j, c in enumerate(A[1]) if j not in kf1]
+def cause_alt(m0, sd=.01, drop=None, tag=""):  # LR90alt = LR90 «причины», растянутая в e^(m0 + sd·z) раз (log κ ≈ m0 + sd·z) на задачах FT
+    fs = []
+    for d, z_ in zip(Cd, zg):
+        dd = json.loads(json.dumps(d)); m_ = math.exp(m0 + sd * z_)
+        if d["seed"] != drop:
+            dd["refs"].append({"arm": "LR90alt", "curve": world(seed_mul[d["seed"]], lambda a: m_, lambda c: math.exp(.15) if c in NF1 else 1.)[1].tolist(), "probe": d["refs"][0]["probe"]})
+        q = os.path.join(tmp, f"g32{tag}_{d['seed']}.json"); json.dump(dd, open(q, "w")); fs.append(q)
+    return fs
+def life_slow(devs, tag=""):  # R90slow-k области 1 «жизни» = R90, растянутая в k·e^dev·(1 + шум/10) раз на задачах FT (вне FT ещё e^0,3)
+    fs = []
+    for d in Ld:
+        dd = json.loads(json.dumps(d)); s_ = d["seed"]
+        for k, dev in devs.items():
+            m_ = k * math.exp(dev) * (1 + noise[(s_, f"slow{k}", 1)] / 10)
+            tm = lambda c, s_=s_: (first_hi.get(c, 1.) if s_ == SEEDS[0] else 1.) * (math.exp(.3) if c in NF1 else 1.)
+            next(x for x in dd["refs"] if x["arm"] == f"R90slow{k}" and x["area"] == 1)["curve"] = world(seed_mul[s_], lambda a_: m_, tm)[1].tolist()
+        q = os.path.join(tmp, f"s32{tag}_{s_}.json"); json.dump(dd, open(q, "w")); fs.append(q)
+    return fs
+def lks1(c, r): return float(np.mean([math.log(R.kappa(np.asarray(c, float)[:, j], np.asarray(r, float)[:, j], sym=True)) for j in kf1]))
+def my_g3(Lx, Cx):  # вторым способом: свой TOST (t₀,₉₅ при 9 ст. св.), пороги PREREG литералами
+    x0 = np.array([lks1(next(x for x in d["refs"] if x["arm"] == "LR90alt")["curve"], next(x for x in d["refs"] if x["arm"] == "LR90")["curve"]) for d in Cx])
+    v = {"null": x0}; res = {"null": tost_ok(x0 + .05, x0 - .05)}
+    for k in (2, 4):
+        v[f"slow{k}"] = np.array([lks1(ref_c(d, f"R90slow{k}", 1), ref_c(d, "R90", 1)) for d in Lx]) - math.log(k); w = .1 * math.log(k)
+        res[f"slow{k}"] = tost_ok(v[f"slow{k}"] + w, v[f"slow{k}"] - w)
+    return [g for g in ("null", "slow2", "slow4") if not res[g]], v
+def b90(x, q):  # границы двустороннего интервала уровня q по своему t (9 ст. св.)
+    tq_ = {.9: 1.8331129, .95: 2.2621572}[q] * np.std(x, ddof=1) / math.sqrt(len(x)); return np.mean(x) - tq_, np.mean(x) + tq_
+mine3 = my_b3(Cd); base_v = {nm: v[2] for nm, v in mine3.items()}; base_p = {nm: v[1] for nm, v in mine3.items()}
+F0, Fpos, LS0 = cause_alt(0., tag="0"), cause_alt(.08, tag="p"), life_slow({2: 0., 4: 0.}, tag="0")
+o_b, o_0, o_p = (R.read(Lx, Cx) for Lx, Cx in ((LF, CF), (LS0, F0), (LS0, Fpos)))
+L0 = [json.load(open(q)) for q in LS0]; C0 = [json.load(open(q)) for q in F0]; Cp = [json.load(open(q)) for q in Fpos]
+# сид без LR90alt в «причине» или без R90slow4 области 1 в «жизни» — прямым вызовом (описательные блоки сводки ждут одинаковых ветвей у всех сидов)
+Cd_ = [json.load(open(q)) for q in cause_alt(0., drop=SEEDS[3], tag="d")]; Ld_ = json.loads(json.dumps(L0))
+Ld_[5]["refs"] = [r for r in Ld_[5]["refs"] if not (r["arm"] == "R90slow4" and r["area"] == 1)]
+na = [R.gates_b3(L0, Cd_, kf1)["applied"], R.gates_b3(Ld_, C0, kf1)["applied"], R.gates_b3([], C0, kf1)["applied"], R.gates_b3(L0, C0, kf1)["applied"]]
+f0, v0 = my_g3(L0, C0); fp, _ = my_g3(L0, Cp)
+vd_ = lambda o: {nm: o["decision_b3"]["hyp"][nm]["verdict"] for nm in PAIRS}; px_ = lambda o: {nm: o["decision_b3"]["hyp"][nm]["p_X"] for nm in PAIRS}
+g0 = o_0["gates_b3"]; ci_own = [round(float(np.mean(v0["null"])), 4)] + [round(float(x), 4) for x in b90(v0["null"], .9)]
+check("R32а. ворота В3 в сводке: без LR90alt — не применены, вердикты как без ворот; с LR90alt (нуль 0) и растяжением ×2, ×4 — применены и прошли, "
+      "вердикты те же; провалы и интервал нуля — вторым способом (задачи FT области 1)",
+      o_b["decision_b3"]["gates_applied"] is False and o_b["decision_b3"]["gates_failed"] == [] and vd_(o_b) == base_v
+      and o_0["decision_b3"]["gates_applied"] is True and o_0["decision_b3"]["gates_failed"] == f0 == [] and vd_(o_0) == base_v
+      and all(close(px_(o_0)[nm], base_p[nm], 2e-6) for nm in PAIRS) and all(close(u, w_, 1.5e-4) for u, w_ in zip(g0["null"]["ci90"], ci_own))
+      and g0["eps"] == .05 and g0["rho"] == .1, f"{o_b['decision_b3']['gates_applied']}; {o_0['decision_b3']['gates_failed']}/{f0}; {g0['null']['ci90']}/{ci_own}")
+check("R32б. провал нуля (log κ LR90alt +0,08) — у всех пяти «мера не прошла ворота», p_X те же; хоть одна «причина» без LR90alt, хоть одна «жизнь» без R90slow4 "
+      "области 1 или без «жизни» — ворота не применены", o_p["decision_b3"]["gates_failed"] == fp == ["null"] and set(vd_(o_p).values()) == {"мера не прошла ворота"}
+      and all(close(px_(o_p)[nm], base_p[nm], 2e-6) for nm in PAIRS) and na == [False, False, False, True], f"{o_p['decision_b3']['gates_failed']}/{fp}; {vd_(o_p)}; {na}")
+# у границ — прямым вызовом (те же задачи FT): нуль −0,08 (симметричный κ: усечение дало бы 0); граница 90/95 %; ρ·log k у k = 2 и 4
+cases = {"neg": (L0, [json.load(open(q)) for q in cause_alt(-.08, tag="n")]), "mid": (L0, [json.load(open(q)) for q in cause_alt(.0435, tag="m")]),
+         "s2": ([json.load(open(q)) for q in life_slow({2: .085, 4: 0.}, tag="a")], C0), "s4": ([json.load(open(q)) for q in life_slow({2: 0., 4: .1}, tag="b")], C0),
+         "s4f": ([json.load(open(q)) for q in life_slow({2: 0., 4: .2}, tag="c")], C0)}
+want = {"neg": ["null"], "mid": [], "s2": ["slow2"], "s4": [], "s4f": ["slow4"]}; bad = []; band = []
+for nm, (Lx, Cx) in cases.items():
+    g = R.gates_b3(Lx, Cx, kf1); f_, v_ = my_g3(Lx, Cx)
+    if not (g["applied"] and g["failed"] == f_ == want[nm]): bad.append(f"{nm}: {g.get('failed')}/{f_}/{want[nm]}")
+    if nm == "mid": band.append(b90(v_["null"], .9)[1] < .05 < b90(v_["null"], .95)[1])          # 90 % проходит, 95 % — нет
+    if nm == "s2": band.append(b90(v_["slow2"], .9)[0] > .1 * math.log(2) and b90(v_["slow2"], .9)[1] < .1)   # ρ·log 2 — провал, ρ без log k — прошло бы
+    if nm == "s4": band.append(b90(v_["slow4"], .9)[1] < .1 * math.log(4) and b90(v_["slow4"], .9)[1] > .1 * math.log(2))  # ρ·log 4 — проходит, ρ·log 2 — нет
+check("R32в. ворота В3 у границ: нуль −0,08 — провал (симметричный κ); граница между 90 % и 95 % — проходит (90 %); калибровка ×2 с отклонением 0,085 — провал "
+      "(ρ·log 2 = 0,069), ×4 с отклонением 0,1 — проходит (ρ·log 4 = 0,139), 0,2 — провал; провалы — вторым способом; стенды у своих границ",
+      not bad and band == [True, True, True], f"{bad}; стенды у границ {band}")
 print("ИТОГ:", "всё прошло" if OK else "ЕСТЬ ПРОВАЛЫ")
 sys.exit(0 if OK else 1)

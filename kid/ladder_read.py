@@ -9,6 +9,7 @@ from tstat import paired_t, tq, _cdf
 
 DELTA = .1; RET_THR = .9; CEIL = .95; FLOOR = .1; ALPHA = .025
 EPS_NEG = DELTA / 2; RHO_GATE = .1  # предложение проверяющего (р3): ε R90alt = δ/2; ρ ворот = 0,1 (при FT = −δ ошибка ≤ δ/10). Числа — решение PREREG
+EPS_B3 = .05; RHO_B3 = .1  # ворота В3 в симметричном log κ (проверяющий, р4 № 3): нуль |log κ| < ε, калибровка |log κ − log k| < ρ·log k. Числа — решение PREREG
 
 
 def auc(y):
@@ -43,16 +44,26 @@ def slow_gate(r90, slow, k, idx):
     r90 = np.asarray(r90, float); slow = np.asarray(slow, float)
     return area_auc(slow[::k], idx), area_auc(r90[: (len(r90) - 1) // k + 1], idx)
 def d_ft(ao, ar, delta=DELTA): return ao - (1 + delta) * ar + delta          # > 0 ⟺ FT ≥ −δ
+def ci_raw(d, p=.95):
+    """[среднее, нижняя, верхняя] двустороннего интервала уровня 2p − 1 (парный t) без округления. Решения ворот — по нему: paired_t
+    округляет до 4 знаков, и граница из (0; 5·10⁻⁵) становилась нулём — ложное «не прошли» (проверяющий, р4 № 7). Округление — только в json."""
+    d = np.asarray(d, float); n = len(d); m = float(d.mean())
+    if n < 2: return [m, float("nan"), float("nan")]
+    h = tq(p, n - 1) * float(d.std(ddof=1)) / math.sqrt(n); return [m, m - h, m + h]
+def tost_two(lo, hi):
+    """TOST по двум контрастам: нижняя граница 90 % lo > 0 и верхняя граница 90 % hi < 0 (α = 0,05 на сторону), по неокруглённым границам.
+    Возвращает (проходит, интервалы 90 % обоих контрастов, округлённые для json)."""
+    a, b = ci_raw(lo), ci_raw(hi); return bool(a[1] > 0 and b[2] < 0), paired_t(lo, .95), paired_t(hi, .95)
 def tost_ft(ao, ar, eps):
     """Эквивалентность FT средних: FT > −ε ⟺ среднее d_lo > 0; FT < ε ⟺ среднее d_hi < 0 (два линейных контраста, парный t).
     Возвращает (проходит при 90 % (α = 0,05 на сторону), интервалы 90 % обоих контрастов). Проверяющий, р3."""
     ao, ar = np.asarray(ao, float), np.asarray(ar, float); lo = ao - (1 + eps) * ar + eps; hi = ao - (1 - eps) * ar - eps
-    a, b = paired_t(lo, .95), paired_t(hi, .95); return bool(a[1] > 0 and b[2] < 0), a, b
+    return tost_two(lo, hi)
 def tost_gate(got, exp, r90, rho):
     """Ворота известной величины: |FT_got − FT_exp| < ρ·|FT_exp| ⟺ (got − exp) ± ρ·(r90 − exp) по разные стороны от 0 (exp < r90).
     Контрасты по сидам, парный t, 90 %. Проверяющий, р3."""
     got, exp, r90 = (np.asarray(v, float) for v in (got, exp, r90)); dev = got - exp; w = rho * (r90 - exp)
-    a, b = paired_t(dev + w, .95), paired_t(dev - w, .95); return bool(a[1] > 0 and b[2] < 0), a, b
+    return tost_two(dev + w, dev - w)
 GRID_N = (20, 34, 36, 38, 40, 60)
 def tost_power(V, mu, n, sims=4000, seed=0):
     """Мощность ворот TOST по пилоту: доля моделированных опытов из n сидов, где оба контраста по разные стороны от 0 (90 %, как tost_ft).
@@ -68,6 +79,39 @@ CAUSE_ARMS = (("L_int1", "LR90nb"), ("L_int2", "LR90nb"), ("L_int3", "LR90"), ("
               ("L_int4", "LR90"), ("L_int4_rand", "LR90"), ("L_int5", "LR90"))
 B3_HYP = (("L_int1", None), ("L_int2", None), ("L_int3", "L_int3_dmg"), ("L_int4", "L_int4_rand"), ("L_int5", None))
 ALPHA_B3 = .05 / len(B3_HYP)  # Холм на 0,05 по пяти гипотезам; мощность — на уровне первого шага (у Холма не меньше)
+def _betainc(a, b, x):
+    """Регуляризованная неполная бета I_x(a, b): цепная дробь Лентца (перенесена из selftest 22, проверяющий, р4 № 1)."""
+    if x <= 0 or x >= 1: return float(x >= 1)
+    lb = math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b) + a * math.log(x) + b * math.log(1 - x)
+    if x > (a + 1) / (a + b + 2): return 1 - _betainc(b, a, 1 - x)
+    f, c, d = 1., 1., 0.
+    for i in range(400):
+        m = i // 2
+        num = 1. if i == 0 else (m * (b - m) * x / ((a + 2 * m - 1) * (a + 2 * m)) if i % 2 == 0 else -(a + m) * (a + b + m) * x / ((a + 2 * m) * (a + 2 * m + 1)))
+        d = 1 + num * d; d = 1 / (d if abs(d) > 1e-300 else 1e-300); c = 1 + num / c; c = c if abs(c) > 1e-300 else 1e-300; f *= c * d
+        if abs(1 - c * d) < 1e-15: break
+    return math.exp(lb) * (f - 1) / a
+def logk_sym_mean(c, r, kf):
+    """Средний по задачам kf симметричный log κ кривой c против кривой r (матрицы [точки × задачи]) — шкала решения В3."""
+    c, r = np.asarray(c, float), np.asarray(r, float); return float(np.mean([math.log(kappa(c[:, j], r[:, j], sym=True)) for j in kf]))
+def gates_b3(L, Cz, kf, eps=EPS_B3, rho=RHO_B3):
+    """Ворота В3 (проверяющий, р4 № 3) в шкале решения — симметричный log κ по задачам FT области 1 (kf), TOST 90 %, границы без округления:
+    нуль — LR90alt против LR90 «причины» по сидам, |среднее| < ε; калибровка — R90slow-k области 1 «жизни» против R90, |среднее − log k| < ρ·log k
+    (k = 2, 4: известное растяжение времени). Без LR90alt во всех «причинах» или R90slow2/4 области 1 во всех «жизнях» — ворота не применены
+    (applied = False); в тесте задание сводки тогда вердиктов В3 не пишет (PREREG §3.3)."""
+    def cur(d, name, area=None): return next(x for x in d["refs"] + d.get("arms", []) if x["arm"] == name and (area is None or x.get("area") == area))["curve"]
+    has0 = bool(Cz) and all(any(x["arm"] == "LR90alt" for x in d["refs"]) for d in Cz)
+    hask = bool(L) and all(any(r["arm"] == f"R90slow{k}" and r.get("area") == 1 for r in d["refs"]) for d in L for k in (2, 4))
+    g = {"applied": bool(has0 and hask), "eps": eps, "rho": rho}
+    if not g["applied"]:
+        g["note"] = "нет LR90alt в «причине» или R90slow2/4 области 1 в «жизни» — ворота не применены"; return g
+    x0 = np.array([logk_sym_mean(cur(d, "LR90alt"), cur(d, "LR90"), kf) for d in Cz]); ok, lo_, hi_ = tost_two(x0 + eps, x0 - eps)
+    g["null"] = {"ci90": paired_t(x0, .95), "pass": ok, "lo90": lo_, "hi90": hi_}
+    for k in (2, 4):
+        xk = np.array([logk_sym_mean(cur(d, f"R90slow{k}", 1), cur(d, "R90", 1), kf) for d in L]) - math.log(k); w = rho * math.log(k)
+        ok, lo_, hi_ = tost_two(xk + w, xk - w)
+        g[f"slow{k}"] = {"dev_ci90": paired_t(xk, .95), "log_k": round(math.log(k), 4), "pass": ok, "lo90": lo_, "hi90": hi_}
+    g["failed"] = [nm for nm in ("null", "slow2", "slow4") if not g[nm]["pass"]]; return g
 def p_upper(x, n):
     """Односторонний p (H1: среднее > 0) парного t по сидам; x — вектор контраста. Постоянный контраст (разброс 0; на стендах бывает,
     на сидах теста нет) — предел t → ±∞: p 0 при среднем > 0, иначе 1 (до R31 давал NaN). Меньше двух сидов — NaN (проверки нет)."""
@@ -75,7 +119,11 @@ def p_upper(x, n):
     if len(x) < 2: return float("nan")
     if not x.std(ddof=1) > 0: return 0. if x.mean() > 0 else 1.
     t = float(x.mean() / (x.std(ddof=1) / math.sqrt(len(x)))); df = len(x) - 1
-    return (1 - _cdf(t, df)) if t >= 0 else _cdf(-t, df)
+    if math.isnan(t): return float("nan")
+    # точный хвост: P(T > t) = ½·I_{df/(df+t²)}(df/2, ½). Прежнее 1 − _cdf(t) (Симпсон по 4001 точке на [0, t]) при t > 4000 росло
+    # до 0,1 и уходило ниже нуля; у постоянного контраста из непредставимых чисел t ~ 1e16 давало p = ±3·10¹¹ (проверяющий, р4 № 1)
+    p = .5 * _betainc(df / 2, .5, df / (df + t * t)) if math.isfinite(t) else 0.
+    return p if t >= 0 else 1 - p
 def holm(ps, alpha=.05):
     """Холм: по возрастанию p, порог alpha/(m − i); первая неотвергнутая останавливает. Возвращает список отвергнутых по исходному порядку."""
     m = len(ps); rej = [False] * m
@@ -566,8 +614,10 @@ def read(life_files, cause_files, fixed_exclusions=None, job_times=None):
             if cn: comp["control_below_half"] = p_upper(Kz[cn] - .5 * LKs, len(LKs))
             pX.append(max(comp.values())); hyp[nm] = {"control": cn, "p": {k: round(v, 6) for k, v in comp.items()}, "p_X": round(pX[-1], 6)}
         rej = holm(pX)  # Холм — по p до округления
-        for (nm, _), r_ in zip(B3_HYP, rej): hyp[nm]["verdict"] = "причина" if r_ else "не доказано"
-        out["decision_b3"] = {"alpha_family": .05, "method": "Холм", "scale": "log κ симметричный, задачи FT области 1", "hyp": hyp}
+        gb3 = gates_b3(L, Cz, kf); out["gates_b3"] = gb3; blocked = gb3["applied"] and bool(gb3["failed"])  # р4 № 3: провал ворот — вердиктов нет
+        for (nm, _), r_ in zip(B3_HYP, rej): hyp[nm]["verdict"] = "мера не прошла ворота" if blocked else ("причина" if r_ else "не доказано")
+        out["decision_b3"] = {"alpha_family": .05, "method": "Холм", "scale": "log κ симметричный, задачи FT области 1", "gates_applied": gb3["applied"],
+                              "gates_failed": gb3.get("failed", []), "hyp": hyp}
         pz = {}
         for d in Cz:
             for x in d["refs"][:1] + d["arms"]: pz.setdefault(x["arm"], []).append(auc(x["probe"]))
@@ -684,23 +734,12 @@ def selftest():
         abs(px - fx) < .012 and abs(p6 - f6) < .012 and abs(pxc - fx * fc) < .02 and ph <= .015 and pch <= .015 and same and neg == 0. and gate == 0.,
         f"{px:.3f} / {fx:.3f}; n 6: {p6:.3f} / {f6:.3f}; {pxc:.3f} / {fx * fc:.3f}; ½: {ph:.4f}, {pch:.4f}; {same}; {neg}; {gate}")
     # p односторонний — вторым способом: P(T > t) = ½·I_{df/(df+t²)}(df/2, ½) (неполная бета, цепная дробь Лентца)
-    def betainc(a, b, x):
-        if x <= 0 or x >= 1: return float(x >= 1)
-        lb = math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b) + a * math.log(x) + b * math.log(1 - x)
-        if x > (a + 1) / (a + b + 2): return 1 - betainc(b, a, 1 - x)
-        f, c, d = 1., 1., 0.
-        for i in range(400):
-            m = i // 2
-            num = 1. if i == 0 else (m * (b - m) * x / ((a + 2 * m - 1) * (a + 2 * m)) if i % 2 == 0 else -(a + m) * (a + b + m) * x / ((a + 2 * m) * (a + 2 * m + 1)))
-            d = 1 + num * d; d = 1 / (d if abs(d) > 1e-300 else 1e-300); c = 1 + num / c; c = c if abs(c) > 1e-300 else 1e-300; f *= c * d
-            if abs(1 - c * d) < 1e-15: break
-        return math.exp(lb) * (f - 1) / a
     rr4 = np.random.default_rng(5); worst = 0.
     for n_, m_ in ((10, .3), (10, -.2), (60, .05), (60, -.4), (20, 0.), (5, 1.5)):
         z = rr4.normal(0, 1, n_); z = (z - z.mean()) / z.std(ddof=1); x = m_ + .7 * z; t = m_ * math.sqrt(n_) / .7; df = n_ - 1
-        ref = .5 * betainc(df / 2, .5, df / (df + t * t)); ref = ref if t >= 0 else 1 - ref; worst = max(worst, abs(p_upper(x, n_) - ref))
+        ref = (1 - _cdf(t, df)) if t >= 0 else _cdf(-t, df); worst = max(worst, abs(p_upper(x, n_) - ref))  # опора — прежний путь (точен при |t| < 1000)
     hl = (holm([.01, .04, .03, .005, .2]), holm([.001, .02, .011, .5, .0124]), holm([.011, .012, .04, .045, .05]))
-    chk("22. p односторонний = неполная бета (до 1e-8); Холм: остановка на первой неотвергнутой, пороги 0,05/(m − i)", worst < 1e-8 and
+    chk("22. p односторонний = интеграл плотности t (до 1e-8); Холм: остановка на первой неотвергнутой, пороги 0,05/(m − i)", worst < 1e-8 and
         hl == ([True, False, False, True, False], [True, True, True, False, True], [False] * 5), f"{worst:.2e}; {hl}")
     # В2: проходит ⟺ ворота и шесть контрастов; p < 0,025 ⟺ нижняя граница 95 % > 0
     rr5 = np.random.default_rng(6); Dg = {"m": {k: list(.05 + rr5.normal(0, .01, 30)) for k in ("FT1", "FT2", "FT3", "R0", "R1", "R2")}}
@@ -721,6 +760,20 @@ def selftest():
         v1 == "проходит" and d2["verdict"] == "не проходит" and "FT2" in d2["fail"] and v3["verdict"] == "мера не прошла ворота" and v3["gates_failed"] == ["slow4|3"]
         and v4 == "мера не прошла ворота" and v5["verdict"] == "мера не прошла ворота" and len(v5["gates_failed"]) == 12 and v6 == "не проходит" and eqv,
         f"{v1}; {d2['verdict']} {d2['fail']}; {v3['verdict']} {v3['gates_failed']}; {v4}; {v5['verdict']} {len(v5['gates_failed'])}; {v6}; {eqv}")
+    zz = np.random.default_rng(8).normal(0, 1, 10); zz = (zz - zz.mean()) / zz.std(ddof=1); pl = [p_upper(tv / math.sqrt(10) + zz, 10) for tv in (1e3, 4.5e3, 9.7e3, 1.5e4, 1e7)]
+    pc = (p_upper([.2] * 3, 3), p_upper([-.2] * 3, 3))
+    chk("24. p односторонний при большом t: не растёт, в [0, 1], < 1e-9 при t ≥ 1000; постоянный контраст из 0,2 (разброс ~1e-17) — p 0 и 1 (проверяющий, р4 № 1)",
+        all(0 <= v < 1e-9 for v in pl) and all(b_ <= a_ + 1e-12 for a_, b_ in zip(pl, pl[1:])) and pc[0] < 1e-9 and 1 - 1e-9 < pc[1] <= 1, f"{pl}; {pc}")
+    # решения ворот — по неокруглённым границам (проверяющий, р4 № 7): граница 90 % ровно ±1e-5; 90 %, а не 95 %; интервалы в json — округлённые
+    zz = np.random.default_rng(9).normal(0, 1, 20); zz = (zz - zz.mean()) / zz.std(ddof=1); h90, h95 = (tq(q_, 19) * .01 / math.sqrt(20) for q_ in (.95, .975))
+    lo_b = lambda b: b + h90 + .01 * zz; hi_b = lambda b: b - h90 + .01 * zz; far = -1 + .01 * zz          # нижняя (верхняя) граница 90 % ровно b
+    tt_ = [tost_two(lo_b(1e-5), far)[0], tost_two(lo_b(-1e-5), far)[0], tost_two(-far, hi_b(-1e-5))[0], tost_two(-far, hi_b(1e-5))[0],
+           tost_two(lo_b(.5 * (h95 - h90)), far)[0]]
+    ar_ = .5 + .02 * zz; ft_ = [tost_ft(lo_b(b_) + 1.05 * ar_ - .05, ar_, .05)[0] for b_ in (1e-5, -1e-5)]  # нижний контраст FT > −ε у границы
+    js = tost_two(lo_b(1e-5), far); rnd = js[1] == paired_t(lo_b(1e-5), .95) and js[2] == paired_t(far, .95) and abs(ci_raw(lo_b(1e-5))[1] - 1e-5) < 1e-12
+    chk("25. ворота TOST — по неокруглённым границам: нижняя 90 % +1e-5 проходит, −1e-5 нет; верхняя −1e-5 проходит, +1e-5 нет; между 90 % и 95 % — "
+        "проходит (уровень 90 %); tost_ft у границы так же; в json — интервалы paired_t (р4 № 7)", tt_ == [True, False, True, False, True] and ft_ == [True, False] and rnd,
+        f"{tt_}; {ft_}; {rnd}")
     print("ИТОГ:", "всё прошло" if ok else "ЕСТЬ ПРОВАЛЫ"); return ok
 
 
