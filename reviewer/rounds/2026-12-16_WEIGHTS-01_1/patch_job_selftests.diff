@@ -1,0 +1,15 @@
+--- a/experiments/2026-12-16_WEIGHTS-01/jobs/weights01_pilot.sh
++++ b/experiments/2026-12-16_WEIGHTS-01/jobs/weights01_pilot.sh
+@@ -10,6 +10,12 @@
+ export KID_CELL=gru KID_LEN=7 KID_ORDER=msb KID_DREAMFRESH=1 KID_EMA=0.999 KID_TASKS=matmul KID_GROW=24
+ python3 kid/test_wdiary.py | tee "$OUT/selftest.txt"
+ grep -q '^ИТОГ: всё прошло' "$OUT/selftest.txt"
++# Раунд проверяющего WEIGHTS-01 р1 «замысел», № 5: мутанты wsym.py, которые ловит только kid/test_wsym.py (S14 меняет дневник),
++# и дополнение самопроверки (P1–P19: 45 живых мутантов проверяющего, меняющих поведение).
++python3 kid/test_wsym.py | tee "$OUT/selftest_wsym.txt"
++grep -q '^ИТОГ: всё прошло' "$OUT/selftest_wsym.txt"
++python3 kid/test_wdiary_r1.py | tee "$OUT/selftest_r1.txt"
++grep -q '^ИТОГ: всё прошло' "$OUT/selftest_r1.txt"
+ CHAIN="gha_out/kid5_msb_df_grow/state gha_out/kid6_grow/state"
+ for d in 01 02 03 04 05 06; do [ -f "gha_out/school_d$d/state/meta.json" ] && CHAIN="$CHAIN gha_out/school_d$d/state"; done
+ NOAH_SUBJ=$(python3 -c "import json, sys; print(max(int(json.load(open(p + '/meta.json')).get('subj', 0) or 0) for p in sys.argv[1:]))" $CHAIN)
