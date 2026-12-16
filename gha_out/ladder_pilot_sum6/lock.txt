@@ -1,0 +1,16 @@
+замок: попытка 2026-12-16T11:01:32Z
+kid/ladder_read.py — как в 30307740fb97926678276b9b29b85d62809c7393
+kid/tstat.py — как в 30307740fb97926678276b9b29b85d62809c7393
+kid/test_ladder_read.py — как в 30307740fb97926678276b9b29b85d62809c7393
+kid/test_ladder_read_r4.py — как в 30307740fb97926678276b9b29b85d62809c7393
+kid/test_ladder_read_r5.py — как в 30307740fb97926678276b9b29b85d62809c7393
+kid/ladder_hidden_check.py — как в 30307740fb97926678276b9b29b85d62809c7393
+kid/test_ladder_hidden_check.py — как в 30307740fb97926678276b9b29b85d62809c7393
+kid/test_ladder_hidden_check_r5.py — как в 30307740fb97926678276b9b29b85d62809c7393
+tools/raw_status.py — как в 30307740fb97926678276b9b29b85d62809c7393
+tools/test_raw_status.py — как в 30307740fb97926678276b9b29b85d62809c7393
+experiments/2026-12-15_LADDER-01/exclusions_pilot.json — как в 30307740fb97926678276b9b29b85d62809c7393
+experiments/2026-12-15_LADDER-01/jobs_test/gen_test_jobs.py — как в 30307740fb97926678276b9b29b85d62809c7393
+experiments/2026-12-15_LADDER-01/jobs_test/test_gen_test_jobs.py — как в 30307740fb97926678276b9b29b85d62809c7393
+gha_out/ladder_pilot_sum5/pilot_sum5.json — как в 30307740fb97926678276b9b29b85d62809c7393
+gha_out/ladder_pilot_sum5/power_cstar.json — как в 30307740fb97926678276b9b29b85d62809c7393

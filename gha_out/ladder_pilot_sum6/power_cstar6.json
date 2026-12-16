@@ -1,0 +1,442 @@
+{
+ "alpha_one_sided": 0.01,
+ "n": 60,
+ "grid_c": [
+  0.5,
+  0.51,
+  0.52,
+  0.53,
+  0.54,
+  0.55,
+  0.56,
+  0.57,
+  0.58,
+  0.59,
+  0.6,
+  0.61,
+  0.62,
+  0.63,
+  0.64,
+  0.65,
+  0.66,
+  0.67,
+  0.68,
+  0.69,
+  0.7,
+  0.71,
+  0.72,
+  0.73,
+  0.74,
+  0.75,
+  0.76,
+  0.77,
+  0.78,
+  0.79,
+  0.8,
+  0.81,
+  0.82,
+  0.83,
+  0.84,
+  0.85,
+  0.86,
+  0.87,
+  0.88,
+  0.89,
+  0.9,
+  0.91,
+  0.92,
+  0.93,
+  0.94,
+  0.95,
+  0.96,
+  0.97,
+  0.98,
+  0.99,
+  1.0
+ ],
+ "g_pilot": 0.2306,
+ "g_sd_pilot": 0.1388,
+ "c_star_registered": {
+  "L_int1": 0.69,
+  "L_int2": 0.71,
+  "L_int3": 0.63,
+  "L_int4": 0.68,
+  "L_int5": 0.61
+ },
+ "named": {
+  "пилот": {
+   "g": 0.2306,
+   "hyp": {
+    "L_int1": {
+     "c_star": 0.69,
+     "power_at_1": 1.0,
+     "power_at_c_star_registered": 0.823
+    },
+    "L_int2": {
+     "c_star": 0.71,
+     "power_at_1": 1.0,
+     "power_at_c_star_registered": 0.83
+    },
+    "L_int3": {
+     "c_star": 0.63,
+     "power_at_1": 1.0,
+     "power_at_c_star_registered": 0.814
+    },
+    "L_int4": {
+     "c_star": 0.68,
+     "power_at_1": 1.0,
+     "power_at_c_star_registered": 0.81
+    },
+    "L_int5": {
+     "c_star": 0.61,
+     "power_at_1": 1.0,
+     "power_at_c_star_registered": 0.854
+    }
+   }
+  },
+  "нижняя одностор. 90 % пилота": {
+   "g": 0.1699,
+   "hyp": {
+    "L_int1": {
+     "c_star": 0.76,
+     "power_at_1": 1.0,
+     "power_at_c_star_registered": 0.52
+    },
+    "L_int2": {
+     "c_star": 0.78,
+     "power_at_1": 1.0,
+     "power_at_c_star_registered": 0.541
+    },
+    "L_int3": {
+     "c_star": 0.68,
+     "power_at_1": 1.0,
+     "power_at_c_star_registered": 0.519
+    },
+    "L_int4": {
+     "c_star": 0.75,
+     "power_at_1": 1.0,
+     "power_at_c_star_registered": 0.509
+    },
+    "L_int5": {
+     "c_star": 0.65,
+     "power_at_1": 1.0,
+     "power_at_c_star_registered": 0.565
+    }
+   }
+  },
+  "¾ пилота": {
+   "g": 0.1729,
+   "hyp": {
+    "L_int1": {
+     "c_star": 0.75,
+     "power_at_1": 1.0,
+     "power_at_c_star_registered": 0.537
+    },
+    "L_int2": {
+     "c_star": 0.78,
+     "power_at_1": 1.0,
+     "power_at_c_star_registered": 0.558
+    },
+    "L_int3": {
+     "c_star": 0.68,
+     "power_at_1": 1.0,
+     "power_at_c_star_registered": 0.537
+    },
+    "L_int4": {
+     "c_star": 0.74,
+     "power_at_1": 1.0,
+     "power_at_c_star_registered": 0.529
+    },
+    "L_int5": {
+     "c_star": 0.64,
+     "power_at_1": 1.0,
+     "power_at_c_star_registered": 0.584
+    }
+   }
+  },
+  "нижняя одностор. 97,5 % пилота": {
+   "g": 0.1313,
+   "hyp": {
+    "L_int1": {
+     "c_star": 0.83,
+     "power_at_1": 0.993,
+     "power_at_c_star_registered": 0.317
+    },
+    "L_int2": {
+     "c_star": 0.86,
+     "power_at_1": 0.98,
+     "power_at_c_star_registered": 0.328
+    },
+    "L_int3": {
+     "c_star": 0.73,
+     "power_at_1": 1.0,
+     "power_at_c_star_registered": 0.315
+    },
+    "L_int4": {
+     "c_star": 0.82,
+     "power_at_1": 0.997,
+     "power_at_c_star_registered": 0.301
+    },
+    "L_int5": {
+     "c_star": 0.69,
+     "power_at_1": 1.0,
+     "power_at_c_star_registered": 0.348
+    }
+   }
+  },
+  "½ пилота": {
+   "g": 0.1153,
+   "hyp": {
+    "L_int1": {
+     "c_star": 0.87,
+     "power_at_1": 0.971,
+     "power_at_c_star_registered": 0.241
+    },
+    "L_int2": {
+     "c_star": 0.91,
+     "power_at_1": 0.939,
+     "power_at_c_star_registered": 0.25
+    },
+    "L_int3": {
+     "c_star": 0.76,
+     "power_at_1": 1.0,
+     "power_at_c_star_registered": 0.24
+    },
+    "L_int4": {
+     "c_star": 0.86,
+     "power_at_1": 0.98,
+     "power_at_c_star_registered": 0.227
+    },
+    "L_int5": {
+     "c_star": 0.71,
+     "power_at_1": 1.0,
+     "power_at_c_star_registered": 0.261
+    }
+   }
+  }
+ },
+ "grid": {
+  "0.08": {
+   "L_int1": null,
+   "L_int2": null,
+   "L_int3": 0.88,
+   "L_int4": null,
+   "L_int5": 0.81
+  },
+  "0.10": {
+   "L_int1": 0.93,
+   "L_int2": 0.97,
+   "L_int3": 0.8,
+   "L_int4": 0.93,
+   "L_int5": 0.74
+  },
+  "0.12": {
+   "L_int1": 0.86,
+   "L_int2": 0.89,
+   "L_int3": 0.75,
+   "L_int4": 0.85,
+   "L_int5": 0.7
+  },
+  "0.14": {
+   "L_int1": 0.81,
+   "L_int2": 0.84,
+   "L_int3": 0.72,
+   "L_int4": 0.8,
+   "L_int5": 0.68
+  },
+  "0.16": {
+   "L_int1": 0.77,
+   "L_int2": 0.8,
+   "L_int3": 0.69,
+   "L_int4": 0.76,
+   "L_int5": 0.65
+  },
+  "0.18": {
+   "L_int1": 0.74,
+   "L_int2": 0.76,
+   "L_int3": 0.67,
+   "L_int4": 0.73,
+   "L_int5": 0.64
+  },
+  "0.20": {
+   "L_int1": 0.72,
+   "L_int2": 0.74,
+   "L_int3": 0.65,
+   "L_int4": 0.71,
+   "L_int5": 0.62
+  },
+  "0.22": {
+   "L_int1": 0.7,
+   "L_int2": 0.72,
+   "L_int3": 0.64,
+   "L_int4": 0.69,
+   "L_int5": 0.61
+  },
+  "0.24": {
+   "L_int1": 0.68,
+   "L_int2": 0.7,
+   "L_int3": 0.63,
+   "L_int4": 0.68,
+   "L_int5": 0.6
+  },
+  "0.26": {
+   "L_int1": 0.67,
+   "L_int2": 0.68,
+   "L_int3": 0.62,
+   "L_int4": 0.66,
+   "L_int5": 0.6
+  },
+  "0.28": {
+   "L_int1": 0.66,
+   "L_int2": 0.67,
+   "L_int3": 0.61,
+   "L_int4": 0.65,
+   "L_int5": 0.59
+  },
+  "0.30": {
+   "L_int1": 0.65,
+   "L_int2": 0.66,
+   "L_int3": 0.6,
+   "L_int4": 0.64,
+   "L_int5": 0.58
+  },
+  "0.32": {
+   "L_int1": 0.64,
+   "L_int2": 0.65,
+   "L_int3": 0.6,
+   "L_int4": 0.63,
+   "L_int5": 0.58
+  },
+  "0.34": {
+   "L_int1": 0.63,
+   "L_int2": 0.64,
+   "L_int3": 0.59,
+   "L_int4": 0.63,
+   "L_int5": 0.58
+  },
+  "0.36": {
+   "L_int1": 0.62,
+   "L_int2": 0.63,
+   "L_int3": 0.59,
+   "L_int4": 0.62,
+   "L_int5": 0.57
+  },
+  "0.38": {
+   "L_int1": 0.62,
+   "L_int2": 0.63,
+   "L_int3": 0.58,
+   "L_int4": 0.61,
+   "L_int5": 0.57
+  },
+  "0.40": {
+   "L_int1": 0.61,
+   "L_int2": 0.62,
+   "L_int3": 0.58,
+   "L_int4": 0.61,
+   "L_int5": 0.56
+  }
+ },
+ "check_n20": {
+  "L_int1": [
+   0.992,
+   0.992
+  ],
+  "L_int2": [
+   0.974,
+   0.974
+  ],
+  "L_int3": [
+   1.0,
+   1.0
+  ],
+  "L_int4": [
+   0.993,
+   0.993
+  ],
+  "L_int5": [
+   1.0,
+   1.0
+  ]
+ },
+ "null_margin": {
+  "null_pilot": [
+   -0.0089,
+   0.0642
+  ],
+  "mult": {
+   "1.0": {
+    "20": {
+     "sim": 0.908,
+     "formula": 0.92
+    },
+    "60": {
+     "sim": 1.0,
+     "formula": 1.0
+    }
+   },
+   "1.5": {
+    "20": {
+     "sim": 0.449,
+     "formula": 0.446
+    },
+    "60": {
+     "sim": 0.979,
+     "formula": 0.981
+    }
+   },
+   "2.0": {
+    "20": {
+     "sim": 0.106,
+     "formula": 0.009
+    },
+    "60": {
+     "sim": 0.819,
+     "formula": 0.821
+    }
+   },
+   "2.5": {
+    "20": {
+     "sim": 0.014,
+     "formula": 0.0
+    },
+    "60": {
+     "sim": 0.539,
+     "formula": 0.541
+    }
+   },
+   "3.0": {
+    "20": {
+     "sim": 0.002,
+     "formula": 0.0
+    },
+    "60": {
+     "sim": 0.273,
+     "formula": 0.265
+    }
+   }
+  },
+  "sd_at_power_0.8_n60": {
+   "sd": 0.1312,
+   "mult": 2.04,
+   "sim": 0.795
+  }
+ },
+ "null_pilot_ci": {
+  "90": [
+   -0.0461,
+   0.0283
+  ],
+  "95": [
+   -0.0549,
+   0.037
+  ],
+  "inside_eps_90": true
+ },
+ "checks": {
+  "разрыв = сводка 5": true,
+  "c* при разрыве пилота = сводка 5": true,
+  "мощность n = 20 = power_b3 сводки 5": true,
+  "нуль замены = сводка 5": true,
+  "мощность нуля ×1 = сводка 5": true
+ }
+}
