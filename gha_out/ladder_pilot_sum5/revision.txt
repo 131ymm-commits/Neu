@@ -1,0 +1,4 @@
+numpy 2.5.5
+ядер 4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+b1ff0f1f72954e90cb2aacc0d5c941f8f02733d5

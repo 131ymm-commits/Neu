@@ -1,0 +1,32 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+numpy 2.5.5
+ядер 4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+b1ff0f1f72954e90cb2aacc0d5c941f8f02733d5
+kid/ladder_read.py — как в 0bb13d11a53c9bc069eef49692ec439bef1bedea
+kid/tstat.py — как в 0bb13d11a53c9bc069eef49692ec439bef1bedea
+kid/test_ladder_read.py — как в 0bb13d11a53c9bc069eef49692ec439bef1bedea
+kid/test_ladder_read_r4.py — как в 0bb13d11a53c9bc069eef49692ec439bef1bedea
+tools/raw_status.py — как в 0bb13d11a53c9bc069eef49692ec439bef1bedea
+tools/test_raw_status.py — как в 0bb13d11a53c9bc069eef49692ec439bef1bedea
+experiments/2026-12-15_LADDER-01/exclusions_pilot.json — как в 0bb13d11a53c9bc069eef49692ec439bef1bedea
+experiments/2026-12-15_LADDER-01/pilot_job_times.json — как в 0bb13d11a53c9bc069eef49692ec439bef1bedea
+ladder_read_selftest: 1.2 с, код выхода 0
+test_ladder_read: 103.7 с, код выхода 0
+test_ladder_read_r4: 14.8 с, код выхода 0
+test_raw_status: 0.1 с, код выхода 0
+самопроверки и проверка проверяющего: всё прошло
+файлов: life 20, cause 10
+ключи, отличные от сводки 4 (списки exclusions_pilot.json): ['decision_b3', 'gates_b3']
+прочие ключи — бит в бит: да
+decision_b2 = сводка 4 (p до 5e-6): да
+decision_b3.hyp = сводка 4 (p до 5e-6): да
+decision_b3: ворота применены False ; провалы []
+ожидание: на пилоте ворота В3 не применены (LR90alt нет): да
+gates_b3 (пилот, описательно): {"applied": false, "eps": 0.05, "rho": 0.1, "note": "нет LR90alt в «причине» или R90slow2/4 области 1 в «жизни» — ворота не применены"}
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+KeyError: '1'
+задание ladder_pilot_sum5 завершилось с ошибкой

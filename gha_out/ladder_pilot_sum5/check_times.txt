@@ -1,0 +1,5 @@
+ladder_read_selftest: 1.2 с, код выхода 0
+test_ladder_read: 103.7 с, код выхода 0
+test_ladder_read_r4: 14.8 с, код выхода 0
+test_raw_status: 0.1 с, код выхода 0
+самопроверки и проверка проверяющего: всё прошло
