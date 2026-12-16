@@ -1,0 +1,20 @@
+#!/bin/bash
+# WEIGHTS-01 (линия ВЕСА-1), пилот: дневник весов по цепочке одной жизни малыша — kid5 → kid6 → школа d01…d05 (и d06, если готов).
+# Все снимки видены: всё по ним — пост-хок и описательно (README §6). Числа PREREG — только из лога и json этого задания.
+# Копия в gha_par/ — после раунда проверяющего «замысел» (README §7); пуш gha_par/weights01_pilot.sh запускает задание.
+set -euo pipefail
+OUT=gha_out/weights01_pilot; mkdir -p "$OUT"
+pip install -q numpy==2.5.5 scipy==1.18.1
+{ echo "ревизия $(git rev-parse HEAD)"; lscpu | grep 'Model name'; nproc; python3 -c "import numpy, scipy; print('numpy', numpy.__version__, 'scipy', scipy.__version__)"; } | tee "$OUT/machine.txt"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export KID_CELL=gru KID_LEN=7 KID_ORDER=msb KID_DREAMFRESH=1 KID_EMA=0.999 KID_TASKS=matmul KID_GROW=24
+python3 kid/test_wdiary.py | tee "$OUT/selftest.txt"
+grep -q '^ИТОГ: всё прошло' "$OUT/selftest.txt"
+CHAIN="gha_out/kid5_msb_df_grow/state gha_out/kid6_grow/state"
+for d in 01 02 03 04 05 06; do [ -f "gha_out/school_d$d/state/meta.json" ] && CHAIN="$CHAIN gha_out/school_d$d/state"; done
+NOAH_SUBJ=$(python3 -c "import json, sys; print(max(int(json.load(open(p + '/meta.json')).get('subj', 0) or 0) for p in sys.argv[1:]))" $CHAIN)
+export NOAH_SUBJ
+echo "цепочка: $CHAIN; NOAH_SUBJ=$NOAH_SUBJ" | tee "$OUT/chain.txt"
+s=$(date +%s)
+python3 kid/wdiary.py --json "$OUT/wdiary.json" --probes 2000 --seed 16122028 $CHAIN | tee "$OUT/run.txt"
+echo "время $(( $(date +%s) - s )) с" | tee -a "$OUT/run.txt"
