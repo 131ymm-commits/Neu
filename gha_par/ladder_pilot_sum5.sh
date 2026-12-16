@@ -1,5 +1,5 @@
 #!/bin/bash
-# LADDER-01, сводка 5 пилота (16.12.2026) — числа PREREG после раунда 4 проверяющего (регистрация):
+# LADDER-01, сводка 5 пилота (16.12.2026; прогон 2 — прогон 1 упал на ключе файла исключений, 9097ff60) — числа PREREG после раунда 4 проверяющего (регистрация):
 # 1) время проверок кода сводки на раннере (р4 № 6); 2) пилот новым кодом (p_upper точным хвостом — № 1; ворота по неокруглённым
 # границам — № 7; ворота В3 — № 3): все прежние ключи сводки 4 — те же, кроме decision_b3 (новые поля ворот) и нового gates_b3;
 # 3) мощность В3 у границы утверждения (№ 2): закрытие c* (мощность 0,8 при n = 60) по каждой гипотезе, контроль 0 и на пилотном
@@ -56,7 +56,7 @@ python3 - "$OUT" <<'PY' | tee "$OUT/power_cstar.txt"
 import json, math, sys
 import numpy as np
 sys.path.insert(0, "kid"); import ladder_read as R
-o = sys.argv[1]; fx = json.load(open("experiments/2026-12-15_LADDER-01/exclusions_pilot.json"))
+o = sys.argv[1]; fx = json.load(open("experiments/2026-12-15_LADDER-01/exclusions_pilot.json"))["exclusions"]  # {"source", "exclusions": {"1": …}} (прогон 1 упал на fx["1"])
 Cz = [json.load(open(f"gha_out/ladder_p{s}_cause/cause.json")) for s in range(900, 910)]
 L = R.merge_life([json.load(open(f"gha_out/ladder_p{s}_{p}/{p}.json")) for s in range(900, 910) for p in ("lifeA", "lifeB")])
 codes1 = Cz[0]["areas"]["1"]; kf = [codes1.index(c) for c in fx["1"]["in_FT"]]
@@ -75,6 +75,8 @@ for nm, cn in R.B3_HYP:
         cs = next((c for c, p in zip(grid, pw) if p >= .8), None)
         row[tag] = {"power": {str(c): round(p, 3) for c, p in zip(grid, pw) if round(c * 10, 6) == round(c * 10) or c == .55 or c == .65 or c == .75},
                     "c_star_0.8": cs, "power_at_half": round(pw[0], 4), "power_at_1": round(pw[-1], 3)}
+    # вторая сверка: мощность при закрытии 1 и контроле 0 здесь = power_b3.hyp[X].alt["60"] сводки (те же сид, sims и входы)
+    row["check_alt60"] = s5["power_b3"]["hyp"][nm]["alt"]["60"]; chk = chk and abs(row["ctl0"]["power_at_1"] - row["check_alt60"]) < 1e-9
     res["hyp"][nm] = row
     print(nm, "контроль", cn, "| c* (0,8) при контроле 0:", row["ctl0"]["c_star_0.8"], "; мощность при ½:", row["ctl0"]["power_at_half"], "; при 1:", row["ctl0"]["power_at_1"],
           *( ["| при пилотном закрытии контроля", row["control_closure_pilot"], ": c*", row["ctl_pilot"]["c_star_0.8"], "; при 1:", row["ctl_pilot"]["power_at_1"]] if cn else []))
@@ -90,6 +92,7 @@ for k in (2, 4):
     gp[f"slow{k}_pilot_dev"] = [round(float(xk.mean()), 4), round(float(xk.std(ddof=1)), 4)]
 gp["null_pilot"] = [round(float(x0.mean()), 4), round(float(x0.std(ddof=1)), 4)]
 res["gates_b3_power"] = gp; print("мощность ворот В3 (TOST 90 %, мир без смещения):", json.dumps(gp, ensure_ascii=False))
+print("сверка: разрыв и мощность при закрытии 1 = сводка (по всем пяти):", "да" if chk else "НЕТ")
 json.dump(res, open(f"{o}/power_cstar.json", "w"), ensure_ascii=False, indent=1); sys.exit(0 if chk else 1)
 PY
 echo "сводка: $OUT/pilot_sum5.json; мощность: $OUT/power_cstar.json"
