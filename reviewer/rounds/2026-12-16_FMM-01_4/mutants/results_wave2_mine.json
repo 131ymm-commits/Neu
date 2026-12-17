@@ -1,0 +1,62 @@
+{
+ "ORIG": {
+  "id": "ORIG",
+  "killed_by": null,
+  "info": ""
+ },
+ "F02_m2": {
+  "id": "F02_m2",
+  "killed_by": "test_escape_r4.py",
+  "info": "ValueError: бит вне формата"
+ },
+ "F04_m2": {
+  "id": "F04_m2",
+  "killed_by": "test_escape_r4.py",
+  "info": "ОТКАЗ 4г D: следующая фаза — от текущей схемы прошлой фазы (8 → 7 внутри, затем 7 + 4) — [8, 7, 10]"
+ },
+ "F07_m2": {
+  "id": "F07_m2",
+  "killed_by": "test_escape_r4.py",
+  "info": "RuntimeError: итераций 778 при steps 777"
+ },
+ "F09_m2": {
+  "id": "F09_m2",
+  "killed_by": "test_escape_r4.py",
+  "info": "ОТКАЗ 3а первое ≤ 48 — первая строка трассы первого вызова, не перезаписано — {'call': 0, 'iters_before': 0, 'sec_in_call': 5}"
+ },
+ "F12_m2": {
+  "id": "F12_m2",
+  "killed_by": "test_escape_r4.py",
+  "info": "ОТКАЗ 3д конец: best — длина лучшей (46), а не последней текущей (50) — 50"
+ },
+ "F16_m2": {
+  "id": "F16_m2",
+  "killed_by": "test_escape_r4.py",
+  "info": "ОТКАЗ 4б2 C: конец — по последней текущей (1 пара), не по школьной — 288"
+ },
+ "F17_m2": {
+  "id": "F17_m2",
+  "killed_by": "test_escape_r4.py",
+  "info": "ОТКАЗ 4в D: сиды фаз s·10⁴ + k, k по всем вызовам"
+ },
+ "F19_m2": {
+  "id": "F19_m2",
+  "killed_by": "test_escape_r4.py",
+  "info": "KeyError: 'call'"
+ },
+ "F20_m2": {
+  "id": "F20_m2",
+  "killed_by": "test_escape_r4.py",
+  "info": "ОТКАЗ 5б медиана чётного числа — среднее двух средних (48,5)"
+ },
+ "F21_m2": {
+  "id": "F21_m2",
+  "killed_by": "test_escape_r4.py",
+  "info": "KeyError: 'best'"
+ },
+ "F22_m2": {
+  "id": "F22_m2",
+  "killed_by": "test_escape_r4.py",
+  "info": "ОТКАЗ 7б настоящий: сиды 5001–5010, бюджет 10⁹"
+ }
+}

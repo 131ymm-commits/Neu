@@ -120,14 +120,20 @@ check("R4г М3: ΔU = 2·U_A — перекрытие 1 у всех ворот,
 pa5 = rand_p(44, 12, r); n1, n2 = {}, {}
 for k, v in pa5.items():
     a_ = orth_to(r.normal(size=v.shape), v); b_ = orth_to(r.normal(size=v.shape), v, a_); n1[k], n2[k] = a_, b_
-pb5 = {k: pa5[k] + 3 * pa5[k] + n1[k] for k in pa5}; pc5 = {k: pb5[k] + 2 * pa5[k] + n2[k] for k in pa5}
+pb5 = {k: pa5[k] + 3 * pa5[k] + n1[k] for k in pa5}; pc5 = {k: pb5[k] + 2 * pb5[k] + n2[k] for k in pa5}  # р2 № 1: второй день растёт к W_B
 o5 = W.m5_radial(pa5, pb5, pc5, np.random.default_rng(6)); raw5 = W.m5(pa5, pb5, pc5, 44)["all_raw"]
-check("R5а радиальный рост + ортогональный шум: сырой косинус > 0,5, без радиальной — 0 (матрицы и всё)",
+check("R5а (р2 № 1) рост к W_A, затем к W_B, + ортогональный шум (n2 ⟂ W_A, n1): сырой косинус > 0,5, без радиальной — 0 (матрицы и всё)",
       raw5 > .5 and abs(o5["all"]) < 1e-9 and all(abs(o5[k]) < 1e-9 for k in W.KEYS), f"{raw5:.3f}, {o5['all']:.2e}")
 pb5b = {k: pa5[k] + .5 * pa5[k] + n1[k] for k in pa5}; pc5b = {k: pb5b[k] + .3 * pa5[k] + n1[k] for k in pa5}
 o5b = W.m5_radial(pa5, pb5b, pc5b, np.random.default_rng(7))
-check("R5б одна нерадиальная часть дважды — косинус без радиальной 1; нуль знаков — около 0",
-      abs(o5b["all"] - 1) < 1e-9 and abs(o5b["signs_null_all"]) < 4 / np.sqrt(sum(v.size for v in pa5.values())), f"{o5b['signs_null_all']:.4f}")
+def perp_ls(d, b):  # второй способ: коэффициент проекции — lstsq на один столбец
+    d, b = np.asarray(d, np.float64).ravel(), np.asarray(b, np.float64).ravel(); return d - np.linalg.lstsq(b[:, None], d, rcond=None)[0][0] * b
+cs_ = lambda x, y: float(x @ y / np.linalg.norm(x) / np.linalg.norm(y)); cat_ = lambda d: np.concatenate([np.asarray(d[k], np.float64).ravel() for k in W.KEYS])
+d1b, d2b = {k: pb5b[k] - pa5[k] for k in pa5}, {k: pc5b[k] - pb5b[k] for k in pa5}
+e5 = {k: cs_(perp_ls(d1b[k], pa5[k]), perp_ls(d2b[k], pb5b[k])) for k in W.KEYS}; e5all = cs_(perp_ls(cat_(d1b), cat_(pa5)), perp_ls(cat_(d2b), cat_(pb5b)))
+check("R5б (р2 № 1) одна нерадиальная часть дважды: без радиальной — как у второго способа (d1 ⟂ W_A, d2 ⟂ W_B), а не 1 (проекция на W_A); нуль знаков — около 0",
+      abs(o5b["all"] - e5all) < 1e-9 and all(abs(o5b[k] - e5[k]) < 1e-9 for k in W.KEYS) and e5all < .95
+      and abs(o5b["signs_null_all"]) < 4 / np.sqrt(sum(v.size for v in pa5.values())), f"{o5b['all']:.4f} {e5all:.4f} {o5b['signs_null_all']:.4f}")
 
 # R6. γ: точные ½ и 1 по построению
 IN6, H6 = 44, 8; t6 = [0, 3, 7, 20, 41]; base6 = rand_p(IN6, H6, r); Q = np.linalg.qr(r.normal(size=(H6 * H6, 4)))[0]
@@ -168,7 +174,7 @@ B_ = {"t1": .9, "t2": .8}
 sel = [B_, {"t1": .5, "t2": .8}, {"t1": .9, "t2": .8}, {"t1": .9, "t2": .75}, {"t1": .91, "t2": .8}, {"t1": .9, "t2": .8}, {"t1": .9, "t2": .8}]
 Bc = {"t1": .92, "t2": .8}
 con = [Bc, {"t1": .5, "t2": .8}, Bc, Bc, {"t1": .85, "t2": .8}, Bc, Bc]
-seq[:] = sel + con + [{"t1": .3, "t2": .2}]
+seq[:] = sel + con + [{"t1": .3, "t2": .2}] + [{"t1": .5, "t2": .8}, Bc, {"t1": .9, "t2": .8}, Bc, Bc, {"t1": .92, "t2": .77}]  # нуль остатка: R 4 и 8 по 3
 orig = W.accs; W.accs = fake_accs
 try: o8 = W.m3f_task({k: pa8[k][:12, :12] if k[0] == "U" else pa8[k] for k in pa8}, pb8, SS8, SC8, "msb", np.random.default_rng(8))
 finally: W.accs = orig
@@ -177,10 +183,14 @@ check("R8б R = 1 держит, R = 2 нет, дальше держат — ра
       o8["select"]["func_rank"] == 4 and o8["select"]["rows"][2]["worst"] == "t2" and not o8["select"]["rows"][2]["holds"] and o8["select"]["rows"][1]["holds"])
 check("R8в проверка на другом наборе: на R = 4 не держит (0,07 > 0,02), её ранг — 8; перемешанный — от базы проверочного набора, 0,62",
       o8["confirm"]["holds_at_select_rank"] is False and o8["confirm"]["func_rank"] == 8 and abs(o8["shuffled_full_max_dev"] - .62) < 1e-12)
-check("R8е (после мутанта f3) выбор — на Ssel (база и 6 рангов), проверка и перемешанный — на Scon", "".join(seen8) == "s" * 7 + "c" * 8, "".join(seen8))
+check("R8е (после мутанта f3) выбор — на Ssel (база и 6 рангов), проверка и перемешанный — на Scon", "".join(seen8) == "s" * 7 + "c" * 14, "".join(seen8))
+rn8 = o8["resid_null"]
+check("R8з (р2 № 3) нуль остатка: два верхних узла ниже H (4, 8), по 3 повтора на проверочном наборе, отклонение — от его базы",
+      [x["R"] for x in rn8] == [4, 8] and np.allclose(rn8[0]["max_dev"], [.42, 0, .02], rtol=0, atol=1e-12) and np.allclose(rn8[1]["max_dev"], [0, 0, .03], rtol=0, atol=1e-12)
+      and rn8[0]["holds"] == [False, True, True] and rn8[1]["holds"] == [True, True, False], str(rn8))
 check("R8г отклонение 0,01 на R = 4 держит (допуск 0,02)", o8["select"]["rows"][3]["R"] == 4 and o8["select"]["rows"][3]["holds"] and abs(o8["select"]["rows"][3]["max_dev"] - .01) < 1e-12)
 
-seq[:] = [B_, B_, B_, B_, B_, {"t1": .92, "t2": .8}, B_] + [B_] * 7 + [B_]; W.accs = fake_accs
+seq[:] = [B_, B_, B_, B_, B_, {"t1": .92, "t2": .8}, B_] + [B_] * 7 + [B_] + [B_] * 6; W.accs = fake_accs
 try: o8b = W.m3f_task({k: pa8[k][:12, :12] if k[0] == "U" else pa8[k] for k in pa8}, pb8, {}, {}, "msb", np.random.default_rng(9))
 finally: W.accs = orig
 check("R8д граница: отклонение 0,02 (во float — чуть больше) держит", o8b["select"]["rows"][4]["holds"] and o8b["select"]["func_rank"] == 0)
@@ -193,8 +203,16 @@ def svd_trunc(D, R):
     u, s, vt = np.linalg.svd(D); return (u[:, :R] * s[:R]) @ vt[:R]
 D8 = {g: np.asarray(pb8["U" + g][:12, :12], np.float64) - pc8["U" + g] for g in W.GATES}
 check("R8ж B(R) = U_A + ΔU, усечённое ровно до R сетки (SVD в тесте), на выборе и на проверке",
-      len(UW) == 13 and all(np.allclose(UW[j][g], pc8["U" + g] + svd_trunc(D8[g], R), rtol=0, atol=1e-9) for j, R in enumerate([0, 1, 2, 4, 8, 12]) for g in W.GATES)
+      len(UW) == 19 and all(np.allclose(UW[j][g], pc8["U" + g] + svd_trunc(D8[g], R), rtol=0, atol=1e-9) for j, R in enumerate([0, 1, 2, 4, 8, 12]) for g in W.GATES)
       and all(np.array_equal(UW[6 + j][g], UW[j][g]) for j in range(6) for g in W.GATES), str(len(UW)))
+r10 = np.random.default_rng(10); ok8 = all(np.allclose(UW[12][g], pc8["U" + g] + r10.permutation(D8[g].ravel()).reshape(12, 12), rtol=0, atol=1e-12) for g in W.GATES)
+for j, R in enumerate([4, 4, 4, 8, 8, 8]):  # тот же поток: перемешивание, затем остатки (числа перемешанного контроля — как во втором пилоте)
+    nr_ = {g: float(np.sqrt((np.linalg.svd(D8[g], compute_uv=False)[R:] ** 2).sum())) for g in W.GATES}
+    E_ = {g: r10.normal(size=(12, 12)) for g in W.GATES}
+    for g in W.GATES:
+        E_[g] = E_[g] * (nr_[g] / np.linalg.norm(E_[g])); res_ = D8[g] - svd_trunc(D8[g], R)
+        ok8 = ok8 and np.allclose(UW[13 + j][g], pc8["U" + g] + svd_trunc(D8[g], R) + E_[g], rtol=0, atol=1e-9) and abs(cs_(E_[g].ravel(), res_.ravel())) < .5
+check("R8и (р2 № 3) перемешанный — первым из потока; остаток — случайный, норма ‖ΔU − ΔU_R‖ по SVD, к U_A + ΔU_R (поток и значения вторым способом)", ok8)
 
 # R9. М3ф по задачам на настоящей сети: ΔU ранга 2 — ранг ≤ 2 на обоих наборах
 def stub(seed, H, IN=44):
@@ -294,12 +312,12 @@ check("R12а пара: day_a, day_b, рост входа без роста H, п
       and pk["m4"]["frac_abs_gt_0p5"] == pk["m4"]["frac_abs_gt_0.5"] and pk["m8"]["next"]["frac_rho_ge_0p9"] == pk["m8"]["next"]["frac_rho_ge_0.9"])
 check("R12б нули пары: Adam (lr близнеца — 1e-3), базы М4 (тень есть), спектр М3; М5 без радиальной; γ, доля начала, лестница",
       pk["nulls"]["adam_units"]["at_lr_lo"]["all"] is not None and o3["pairs"][0]["twin"]["nulls"]["adam_units"]["lr"] == [1e-3, 1e-3]
-      and pk["nulls"]["adam_units"]["lr"] == [.625e-3, .7e-3] and pk["nulls"]["m4_bases"]["sign_p_minus_ema"] is not None
+      and pk["nulls"]["adam_units"]["lr"] == [.6457e-3, .7385e-3] and pk["nulls"]["m4_bases"]["sign_p_minus_ema"] is not None
       and set(pk["nulls"]["m3_spec"]) == set(W.GATES) and "radial" in o3["triples"][0]["kid"] and o3["gamma"]["kid"]["gamma"] is not None
       and len(o3["start"]["rows"]) == 3 and len(o3["truth_ladder"]["rows"]) == len(W.LADDER_SIG) and "m3f_task" in pk)
 want_rg = []
 for i in range(2):
-    for wi in range(2): want_rg += [(44, 3, i, wi), (44, 4, i, wi), (44, 2, i, wi), (44, 31, i, wi), (44, 32, i, wi)]
+    for wi in range(2): want_rg += [(44, 3, i, wi), (44, 4, i, wi), (44, 2, i, wi), (44, 8, i), (44, 31, i, wi), (44, 32, i, wi)]  # (44, 8, i) — бутстреп CKA, одно зерно на пару (р2 № 6)
 want_rg += [(44, 5, 0, 0), (44, 5, 0, 1), (44, 9, 0), (44, 9, 1), (44, 9, 2), (44, 77)]
 check("R12в потоки: (мера, пара, кто) — каждый свой, в порядке кода; наборы М3ф выбора и проверки — разные зёрна, предмет B",
       calls["rg"] == want_rg and calls["sets"] == [(list(range(22)), 8044), (list(range(22)), 9044), (list(range(24)), 8045), (list(range(24)), 9045)],  # F у B: 22, затем 24

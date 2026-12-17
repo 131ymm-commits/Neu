@@ -380,12 +380,14 @@ def m10(pk, pt, perm, sign, IN):
 
 # ---------- правки после пилота (WEIGHTS-01 р1, № 2–5, 9, 11–14; до PREREG) ----------
 
-LR_EFF = {"kid": (0.625e-3, 0.70e-3), "twin": (1e-3, 1e-3)}
+LR_EFF = {"kid": (0.6457e-3, 0.7385e-3), "twin": (1e-3, 1e-3)}  # среднеквадратичный lr суток: ‖Δ‖ блуждания ∝ √Σlr² (р2 № 4)
 # Средний lr по коду (noah.py: день 1e-3·(1 − 0,5 i/DAY)·(1,2 при mood > 0), ночь 5e-4; DAY = NIGHT, kid2.py:42; близнец — 1e-3 днём и ночью).
-RANKS_T = (0, 1, 2, 4, 8, 16, 32, 64, 128)  # М3ф по задачам; к сетке добавляется полный ранг H_A (пилот: сетка до 64 цензурировала 10 строк из 14)
+RANKS_T = (0, 1, 2, 4, 8, 16, 32, 64, 128, 160, 192, 224)  # узлы 160–224 — р2 № 3  # М3ф по задачам; к сетке добавляется полный ранг H_A (пилот: сетка до 64 цензурировала 10 строк из 14)
 TOL_T = .02  # допуск М3ф на задачу
 N_T = 400    # примеров на задачу в каждом наборе М3ф (текущий предмет — по 100 на длину 4–7; прежние 24 — 10 цифр)
 LADDER_SIG = (0., .02, .05, .1, .2, .5, 1.)
+RESID_REPS = 3  # нуль М3ф: случайный остаток той же нормы (р2 № 3)
+BOOT_B = 100  # бутстреп CKA М8 по пачкам проб (р2 № 6)
 
 
 def rg(seed, *k):
@@ -429,6 +431,9 @@ def m4_bases(pa, ema_a, D):
     """Базы М4 (р1 № 3): знак самого веса (радиальный рост) и знак p_A − ema_A (тень 0,999 — сдвиг примерно за последние 1000 шагов)."""
     out = {"sign_p": sign_agree({k: -pa[k] for k in KEYS}, D)}
     out["sign_p_minus_ema"] = sign_agree({k: -(pa[k] - ema_a[k]) for k in KEYS}, D) if ema_a is not None else None
+    c = float((cat(D) * cat(pa)).sum() / (cat(pa) ** 2).sum())  # общий радиальный коэффициент (р2 № 2)
+    out["sign_p_perp"] = sign_agree({k: -pa[k] for k in KEYS}, {k: D[k] - c * pa[k] for k in KEYS})
+    out["radial_coef"] = c
     return out
 
 
@@ -452,10 +457,11 @@ def nulls_pair(pa, pb, ema_a, IN, H, dt, lrs, seed, i, wi):
 
 
 def m5_radial(pa, pb, pc, rng):
-    """М5 без радиальной составляющей (проекция на W_A, р1 № 3): по матрицам и всё вместе; нуль — случайные знаки второго сдвига."""
+    """М5 без радиальной составляющей (р1 № 3): у каждого дня своя — d1 ⟂ W_A, d2 ⟂ W_B (р2 № 1: проекция d2 на W_A оставляла
+    рост второго дня вдоль d1⊥ и смещала меру вверх); по матрицам и всё вместе; нуль — случайные знаки второго сдвига."""
     d1, d2 = sub(pb, pa), sub(pc, pb); out = {}
-    for k in KEYS: out[k] = cos(radial(d1[k], pa[k]), radial(d2[k], pa[k]))
-    x, y, a = cat(d1), cat(d2), cat(pa); x, y = radial(x, a), radial(y, a)
+    for k in KEYS: out[k] = cos(radial(d1[k], pa[k]), radial(d2[k], pb[k]))
+    x, y, a, b = cat(d1), cat(d2), cat(pa), cat(pb); x, y = radial(x, a), radial(y, b)
     out["all"] = cos(x, y); out["signs_null_all"] = cos(x, y * np.where(rng.random(y.shape) < .5, -1., 1.))
     out["chance_2_over_sqrtN_all"] = float(2 / np.sqrt(x.size))
     return out
@@ -468,14 +474,15 @@ def gamma_fit(S, who, IN0, H0):
     for s in range(len(S)):
         for t in range(s + 1, len(S)):
             ps, pt = common(S[s][who]["p"], IN0, H0), common(S[t][who]["p"], IN0, H0)
+            d = cat(sub(pt, ps)); a = cat(ps)
             pts.append({"s": s, "t": t, "dt": int(S[t][who]["t"] - S[s][who]["t"]), "dist": norm(sub(pt, ps)),
-                        "dist_Un": float(np.linalg.norm(pt["Un"] - ps["Un"]))})
-    ok = [q for q in pts if q["dt"] > 0 and q["dist"] > 0 and q["dist_Un"] > 0]
+                        "dist_Un": float(np.linalg.norm(pt["Un"] - ps["Un"])), "dist_perp": float(np.linalg.norm(radial(d, a)))})  # р2 № 10
+    ok = [q for q in pts if q["dt"] > 0 and q["dist"] > 0 and q["dist_Un"] > 0 and q["dist_perp"] > 0]
     def fit(key):
         if len(ok) < 2: return None
         x = np.log([q["dt"] for q in ok]); y = np.log([q[key] for q in ok])
         return float(np.polyfit(x, y, 1)[0]) if np.ptp(x) > 0 else None
-    return {"pairs": pts, "gamma": fit("dist"), "gamma_Un": fit("dist_Un")}
+    return {"pairs": pts, "gamma": fit("dist"), "gamma_Un": fit("dist_Un"), "gamma_perp": fit("dist_perp")}
 
 
 def birth(K, IN0, H0):
@@ -489,12 +496,18 @@ def birth(K, IN0, H0):
 
 def start_share(S, W0, IN0, H0):
     """Доля начала ⟨W_t, W_0⟩ / ‖W_0‖² у малыша и близнеца и cos(W_малыш − W_0, W_близнец − W_0) — на блоке рождения (р1 № 13)."""
-    n0 = norm(W0) ** 2; rows = []
+    n0 = norm(W0) ** 2; rows = []; w0 = cat(W0); prev = None
     for i, s in enumerate(S):
         pk, pt = common(s["kid"]["p"], IN0, H0), common(s["twin"]["p"], IN0, H0)
         assert all(pk[k].shape == W0[k].shape for k in KEYS), "блок рождения не совпал с первым снимком"
-        rows.append({"i": i, "kid": float((cat(pk) * cat(W0)).sum() / n0), "twin": float((cat(pt) * cat(W0)).sum() / n0),
-                     "cos_kid_twin_from_W0": cos(cat(sub(pk, W0)), cat(sub(pt, W0)))})
+        row = {"i": i, "kid": float((cat(pk) * w0).sum() / n0), "twin": float((cat(pt) * w0).sum() / n0),
+               "cos_kid_twin_from_W0": cos(cat(sub(pk, W0)), cat(sub(pt, W0))), "cos_W0": {"kid": cos(cat(pk), w0), "twin": cos(cat(pt), w0)}}
+        if prev is not None:  # р2 № 2: радиальный рост шага ρ = ⟨W_t − W_{t−1}, W_{t−1}⟩/‖W_{t−1}‖² на блоке рождения и прирост доли сверх него
+            row["rho_step"], row["excess"] = {}, {}
+            for w, cur in (("kid", pk), ("twin", pt)):
+                a, b = cat(prev[0][w]), cat(cur); rho = float(((b - a) * a).sum() / (a * a).sum())
+                row["rho_step"][w] = rho; row["excess"][w] = row[w] - (1 + rho) * prev[1][w]
+        rows.append(row); prev = ({"kid": pk, "twin": pt}, row)
     return rows
 
 
@@ -527,10 +540,32 @@ def m3f_task(pa_c, pb, Ssel, Scon, order, rng):
         return base, rows, rank
     bs, rs, rk = one(Ssel); bc, rc, rkc = one(Scon)
     sh = accs(with_U(pb, pa_c, {g: pa_c["U" + g] + rng.permutation(D[g].ravel()).reshape(D[g].shape) for g in GATES}), Scon, order)
+    resid = []
+    for R in [x for x in grid if x < H][-2:]:  # р2 № 3: та же норма остатка ΔU − ΔU_R, случайное направление
+        T = {g: trunc_full(D[g], R) for g in GATES}; nr = {g: float(np.linalg.norm(D[g] - T[g])) for g in GATES}; devs = []
+        for _ in range(RESID_REPS):
+            E = {g: rng.normal(size=D[g].shape) for g in GATES}; E = {g: E[g] * (nr[g] / np.linalg.norm(E[g])) for g in GATES}
+            a = accs(with_U(pb, pa_c, {g: pa_c["U" + g] + T[g] + E[g] for g in GATES}), Scon, order)
+            devs.append(float(max(abs(a[k] - bc[k]) for k in bc if bc[k] is not None)))
+        resid.append({"R": int(R), "resid_norm": nr, "max_dev": devs, "holds": [bool(d <= TOL_T + 1e-12) for d in devs]})
     return {"grid": [int(x) for x in grid], "tol": TOL_T, "n_per_task": N_T,
             "select": {"rows": rs, "func_rank": rk}, "confirm": {"rows": rc, "func_rank": rkc,
             "holds_at_select_rank": next((x["holds"] for x in rc if x["R"] == rk), None)},
-            "shuffled_full_max_dev": float(max(abs(sh[k] - bc[k]) for k in bc if bc[k] is not None))}
+            "shuffled_full_max_dev": float(max(abs(sh[k] - bc[k]) for k in bc if bc[k] is not None)), "resid_null": resid}
+
+
+def boot_cka(hA, hB, probes, rng, B=BOOT_B):
+    """Бутстреп линейной CKA по пачкам проб (пачка — единица: строки пачки — все шаги её последовательностей). Суммы по пачкам считаются
+    один раз: Aᶜᵀ Aᶜ = Σ w_b A_bᵀ A_b − n μ μᵀ. Точка — веса 1 (= cka). Веса пачек берутся из rng; одно зерно у малыша и близнеца — парная разность."""
+    rows = [X.shape[0] * X.shape[1] for X in probes]; off = np.cumsum([0] + rows); assert off[-1] == len(hA) == len(hB), (off[-1], len(hA), len(hB))
+    G = [(hA[a:b].T @ hA[a:b], hB[a:b].T @ hA[a:b], hB[a:b].T @ hB[a:b], hA[a:b].sum(0), hB[a:b].sum(0), b - a) for a, b in zip(off[:-1], off[1:])]
+    def ck(w):
+        AA, BA, BB = (sum(x * g[j] for x, g in zip(w, G) if x) for j in range(3)); sa, sb = (sum(x * g[j] for x, g in zip(w, G) if x) for j in (3, 4))
+        n = float(sum(x * g[5] for x, g in zip(w, G))); ma, mb = sa / n, sb / n
+        AA = AA - n * np.outer(ma, ma); BA = BA - n * np.outer(mb, ma); BB = BB - n * np.outer(mb, mb)
+        den = np.linalg.norm(AA) * np.linalg.norm(BB); return float(np.linalg.norm(BA) ** 2 / den) if den > 0 else None
+    nb = len(G); reps = [ck(np.bincount(rng.integers(0, nb, nb), minlength=nb)) for _ in range(B)]
+    return {"point": ck(np.ones(nb)), "B": int(B), "units": int(nb), "reps": reps}
 
 
 def untrained_in(K, IN, H, seed):
@@ -553,7 +588,9 @@ def truth_ladder(p, probes, probes2, order, IN, seed, sig=LADDER_SIG):
     for s in sig:
         q = {k: (v + s * v.std() * r.normal(size=v.shape)).astype(p[k].dtype) for k, v in q0.items()}
         hT, _ = acts(q, probes, order); _, aT2 = acts(q, probes2, order); C = corr(hK, hT); m = hungarian(C)
+        mr = np.abs(C[np.arange(H), m])  # р2 № 5: сила сопоставления — та же мера, что matched_abs_rho у М9
         rows.append({"sigma": float(s), "recovered": float((m == inv).mean()), "recovered_live": float((m == inv)[live].mean()) if live.any() else None,
+                     "matched_abs_rho_mean": float(mr.mean()), "matched_abs_rho_live_mean": float(mr[live].mean()) if live.any() else None,
                      "answers_agree": float((aK2 == aT2).mean()), "cka": cka(hK, hT),
                      "m10_aligned": m10(p, q, m, np.where(C[np.arange(H), m] < 0, -1, 1), IN)["aligned_fixed"]})
     return rows
@@ -601,6 +638,7 @@ def run(paths, K, n_probes=2000, seed=16122028, who=("kid", "twin"), do3f=True):
         INb, Hb = dims(B["kid"]["p"])
         row = {"a": i, "b": i + 1, "day_a": A["meta"].get("day"), "day_b": B["meta"].get("day"),  # тип дня из meta (р1 № 7, 12)
                "grows_in_pair": bool(Hb > H or INb > IN), "subj_a": A["meta"].get("subj", 0), "subj_b": B["meta"].get("subj", 0)}
+        boots = {}
         for w in who:
             wi = ("kid", "twin").index(w)  # номер потока не зависит от состава who
             pa, pb = common(A[w]["p"], IN, H), common(B[w]["p"], IN, H); D = sub(pb, pa)
@@ -613,10 +651,15 @@ def run(paths, K, n_probes=2000, seed=16122028, who=("kid", "twin"), do3f=True):
             hA, _ = acts(A[w]["p"], probes, order); hB, _ = acts(B[w]["p"], probes, order)
             hU, _ = acts(untrained_in(K, *dims(B[w]["p"]), seed + 4000 + i), probes, order)
             r["m8"] = m8(hA, hB, hU)
+            bt = boot_cka(hA, hB[:, :hA.shape[1]], probes, rg(seed, 8, i))  # одно зерно на пару — парная разность малыш − близнец (р2 № 6)
+            r["m8"]["boot_cka_common"] = {k: bt[k] for k in ("point", "B", "units")} | {"sd": float(np.std(bt["reps"], ddof=1))}; boots[w] = bt["reps"]
             if do3f:
                 r["m3f"] = m3f(common(A[w]["p"], IN, H), B[w]["p"], Sacc, order, rg(seed, 31, i, wi))
                 r["m3f_task"] = m3f_task(common(A[w]["p"], IN, H), B[w]["p"], Ssel, Scon, order, rg(seed, 32, i, wi))
             row[w] = r
+        if set(boots) >= {"kid", "twin"}:
+            dd = np.subtract(boots["kid"], boots["twin"]); pt_ = row["kid"]["m8"]["boot_cka_common"]["point"] - row["twin"]["m8"]["boot_cka_common"]["point"]
+            row["m8_kid_minus_twin"] = {"point": float(pt_), "sd": float(np.std(dd, ddof=1)), "q025": float(np.quantile(dd, .025)), "q975": float(np.quantile(dd, .975))}
         out["pairs"].append(row)
     for i in range(len(S) - 2):
         A, B, C = S[i], S[i + 1], S[i + 2]; IN, H = dims(A["kid"]["p"])
