@@ -14,7 +14,7 @@ def pair(i, ok=True):
     w = lambda kid: {"nulls": {"m2": {"mc_ge_S": 0, "mc_B": 199}, "adam_units": {"at_lr_lo": {"all": .9 if kid else .7}},
                                "m4_bases": {"sign_p": {"agree": .56, "n": 200000}, "sign_p_perp": {"agree": .51}}},
                      "m6": {"probe_F": {"z_perm": -40., "spearman_F_absD": -.1 if kid else .05}},
-                     "m3": {"n": {"delta": {"eff_rank": 60.}, "gauss": {"eff_rank": 120.}}}, "m3f_task": {"select": {"func_rank": 192}}}
+                     "m3": {"n": {"delta": {"eff_rank": 60.}, "gauss": {"eff_rank": 120.}, "shuffled": {"eff_rank": 110.}}}, "m3f_task": {"select": {"func_rank": 192}}}
     return {"a": i, "b": i + 1, "day_a": 1000 + i, "day_b": 1001 + i, "grows_in_pair": False, "kid": w(True), "twin": w(False),
             "m8_kid_minus_twin": {"point": .02, "sd": .001}}
 
@@ -56,9 +56,10 @@ cases = [
     ("З3 n = 0 — не пройден, без исключения", "З3", P + ["kid", "nulls", "m4_bases", "sign_p", "n"], n3, 0),
     ("З4 z перестановки −3,719 — да, −3,718 — нет", "З4", P + ["kid", "m6", "probe_F", "z_perm"], -3.719, -3.718),
     ("З5 точка − 3,719·ст. откл. > 0 — да, = 0 — нет", "З5", P + ["m8_kid_minus_twin", "point"], .00372, .003719),
-    ("З6 малыш: 0,8 гаусса — да, чуть выше — нет", "З6", P + ["kid", "m3", "n", "delta", "eff_rank"], 96., 96.001),
-    ("З6 близнец", "З6", P + ["twin", "m3", "n", "delta", "eff_rank"], 96., 96.001),
-    ("З6 гаусс входит в порог", "З6", P + ["kid", "m3", "n", "gauss", "eff_rank"], 75., 74.99),
+    ("З6 малыш: 0,8 меньшего нуля (перемешанный 110) — да, чуть выше — нет", "З6", P + ["kid", "m3", "n", "delta", "eff_rank"], 88., 88.001),
+    ("З6 близнец", "З6", P + ["twin", "m3", "n", "delta", "eff_rank"], 88., 88.001),
+    ("З6 гаусс ниже перемешанного — порог по гауссу", "З6", P + ["kid", "m3", "n", "gauss", "eff_rank"], 75., 74.99),
+    ("З6 перемешанный входит в порог", "З6", P + ["kid", "m3", "n", "shuffled", "eff_rank"], 75., 74.99),
     ("П1 малыш: границы коридора 0,75 и 1,10 — да", "П1", P + ["kid", "nulls", "adam_units", "at_lr_lo", "all"], .75, .7499),
     ("П1 малыш: верх 1,10", "П1", P + ["kid", "nulls", "adam_units", "at_lr_lo", "all"], 1.10, 1.1001),
     ("П1 близнец: низ 0,60", "П1", P + ["twin", "nulls", "adam_units", "at_lr_lo", "all"], .60, .5999),

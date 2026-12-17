@@ -22,7 +22,8 @@ M = [
  ("A34", '"m6", "probe_F", "z_perm"', '"m6", "ewc_F", "z_perm"'), ("A35", '"adam_units", "at_lr_lo", "all"', '"adam_units", "at_lr_hi", "all"'),
  ("A36", '"З1": math.exp(-Z_H ** 2 / 2)', '"З1": math.exp(-Z_H ** 2)'), ("A37", "return x if isinstance(x, (int, float))", "return x if isinstance(x, (float,))"),
  ("A38", 'num(g(P, "m8_kid_minus_twin", "sd"))', 'num(g(P, "m8_kid_minus_twin", "point"))'),
- ("A39", 'v[w + "_n"] > 0 and', ""), ("A40", '"pass": (None if any(v is None for v in vals.values()) else bool(ok(vals)))', '"pass": (False if any(v is None for v in vals.values()) else bool(ok(vals)))'),
+ ("A39", 'v[w + "_n"] > 0 and', ""), ("A41", 'RANK_FRAC * min(v[w + "_gauss"], v[w + "_shuf"])', 'RANK_FRAC * v[w + "_gauss"]'),
+ ("A42", 'RANK_FRAC * min(v[w + "_gauss"], v[w + "_shuf"])', 'RANK_FRAC * max(v[w + "_gauss"], v[w + "_shuf"])'), ("A40", '"pass": (None if any(v is None for v in vals.values()) else bool(ok(vals)))', '"pass": (False if any(v is None for v in vals.values()) else bool(ok(vals)))'),
 ]
 EQUIV = {"A13": "граница Хёфдинга — иррациональное число; «≥» и «>» различаются только на точном равенстве с плавающей точкой"}
 if __name__ == "__main__":

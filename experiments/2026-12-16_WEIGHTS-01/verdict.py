@@ -9,7 +9,8 @@ import json, math, sys
 Z_H = 4.3          # З1: по Хёфдингу P(z ≥ 4,3) ≤ exp(−4,3²/2) ≈ 9,7e-5
 ALPHA_H = 1e-4     # З3: по Хёфдингу P(agree − ½ ≥ t) ≤ exp(−2nt²); t = √(ln(1/α)/(2n)) даёт α = 1e-4
 Z_N = 3.719        # З4, З5: нормальное приближение, Φ(−3,719) ≈ 1,0e-4
-RANK_FRAC = 0.8    # З6: эффективный ранг ΔU_n не больше 0,8 эффективного ранга гауссовой матрицы той же формы
+RANK_FRAC = 0.8    # З6: эффективный ранг ΔU_n не больше 0,8 меньшего из двух нулей той же формы — гаусса и перемешанных элементов ΔU_n
+                   # (тяжёлые хвосты элементов снижают эффективный ранг и без структуры: t₃ при H 270 — 67,5 против 134,8 у гаусса)
 MC_B = 199         # З2: выборок случайных знаков; «ни одна не выше» даёт p = 1/200
 CORR = {"kid": (0.75, 1.10), "twin": (0.60, 0.88)}  # П1: коридор М1 в единицах lr·√(Δt·N) (у малыша — при lr 0,6457e-3)
 RANK_MIN = 128     # П2: функциональный ранг выбора выше 128
@@ -47,8 +48,9 @@ def items(o, k):
         lambda v: all(v[w + "_n"] > 0 and v[w] - .5 >= math.sqrt(math.log(1 / ALPHA_H) / (2 * v[w + "_n"])) for w in W2))
     law("З4", {"kid": num(g(P, "kid", "m6", "probe_F", "z_perm"))}, lambda v: v["kid"] <= -Z_N)
     law("З5", {"point": num(g(P, "m8_kid_minus_twin", "point")), "sd": num(g(P, "m8_kid_minus_twin", "sd"))}, lambda v: v["point"] - Z_N * v["sd"] > 0)
-    law("З6", {**{w: num(g(P, w, "m3", "n", "delta", "eff_rank")) for w in W2}, **{w + "_gauss": num(g(P, w, "m3", "n", "gauss", "eff_rank")) for w in W2}},
-        lambda v: all(v[w] <= RANK_FRAC * v[w + "_gauss"] for w in W2))
+    law("З6", {**{w: num(g(P, w, "m3", "n", "delta", "eff_rank")) for w in W2}, **{w + "_gauss": num(g(P, w, "m3", "n", "gauss", "eff_rank")) for w in W2},
+               **{w + "_shuf": num(g(P, w, "m3", "n", "shuffled", "eff_rank")) for w in W2}},
+        lambda v: all(v[w] <= RANK_FRAC * min(v[w + "_gauss"], v[w + "_shuf"]) for w in W2))
     law("П1", {w: num(g(P, w, "nulls", "adam_units", "at_lr_lo", "all")) for w in W2}, lambda v: all(CORR[w][0] <= v[w] <= CORR[w][1] for w in W2))
     law("П2", {"kid": num(g(P, "kid", "m3f_task", "select", "func_rank"))}, lambda v: v["kid"] > RANK_MIN)
     law("П3", {"a": num(g(SD, k, "m10", "aligned_fixed")), "b": num(g(SD, k + 1, "m10", "aligned_fixed"))}, lambda v: v["b"] > v["a"])
