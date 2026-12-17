@@ -1,0 +1,2 @@
+снимков 12, пар 11, троек 10; вывод — gha_out/weights01_pilot5/wdiary_c.json
+время 290 с
