@@ -218,9 +218,14 @@ def spearman(x, y):
 
 
 def m6(F, D):
+    """М6. Перестановочный нуль ρ (WEIGHTS-01, четвёртый пилот): при случайной перестановке одной из двух неизменных выборок
+    E ρ = 0 и Var ρ = 1/(n − 1) точно — для корреляции Пирсона любых двух выборок, значит, и рангов со средними для равных;
+    z_perm = ρ·√(n − 1)."""
     f = np.concatenate([np.asarray(F[k], np.float64).ravel() for k in KEYS]); d2 = np.concatenate([D[k].ravel() ** 2 for k in KEYS])
     sf = ((f * d2).sum() / f.sum()) / (d2.sum() / d2.size) if f.sum() > 0 and d2.sum() > 0 else None
-    return {"spearman_F_absD": spearman(f, np.sqrt(d2)), "S_F": float(sf) if sf is not None else None}
+    rho = spearman(f, np.sqrt(d2)); n = int(f.size)
+    return {"spearman_F_absD": rho, "S_F": float(sf) if sf is not None else None, "n": n,
+            "z_perm": float(rho * np.sqrt(n - 1)) if rho is not None and n > 1 else None}
 
 
 def fisher_batches(K, rng, codes, nb=40, bs=32):
@@ -419,12 +424,20 @@ def gauge_dim(IN, H):
     return (3 * len(wsym.blocks(IN)) + 1) * H + 1
 
 
-def m2_null(D, IN, H, rng, reps=5):
-    """Нули М2 (р1 № 4): уровень случая k/N для изотропного Δ и доля при случайных знаках тех же |Δ| (среднее по reps)."""
+def m2_null(D, IN, H, rng, reps=5, mc=199):
+    """Нули М2 (р1 № 4): уровень случая k/N для изотропного Δ и доля при случайных знаках тех же |Δ| (среднее по первым reps).
+    Монте-Карло (WEIGHTS-01, четвёртый пилот): mc выборок случайных знаков — первые reps те же, что прежде, дальше тот же поток;
+    mc_ge_* — сколько выборок не меньше наблюдённой доли; p = (1 + mc_ge)/(1 + mc) — точное p перестановочного теста знаков."""
     k = gauge_dim(IN, H); nS = sum(D[x].size for x in GKEYS); nA = sum(D[x].size for x in KEYS)
-    fl = [gauge_share({x: D[x] * np.where(rng.random(D[x].shape) < .5, -1., 1.) for x in KEYS}, IN) for _ in range(reps)]
-    mean = lambda key: float(np.mean([f[key] for f in fl])) if all(f[key] is not None for f in fl) else None  # Δ = 0 — доли нет
-    return {"chance_S": k / nS, "chance_all": k / nA, "k": int(k), "signs_S": mean("share_S"), "signs_all": mean("share_all")}
+    fl = [gauge_share({x: D[x] * np.where(rng.random(D[x].shape) < .5, -1., 1.) for x in KEYS}, IN) for _ in range(max(reps, mc))]
+    mean = lambda key, n: float(np.mean([f[key] for f in fl[:n]])) if all(f[key] is not None for f in fl[:n]) else None  # Δ = 0 — доли нет
+    out = {"chance_S": k / nS, "chance_all": k / nA, "k": int(k), "signs_S": mean("share_S", reps), "signs_all": mean("share_all", reps), "mc_B": int(mc)}
+    obs = gauge_share(D, IN)
+    for key, s in (("share_S", "S"), ("share_all", "all")):
+        v = [f[key] for f in fl[:mc]]
+        if obs[key] is None or any(x is None for x in v): out.update({f"mc_ge_{s}": None, f"mc_max_{s}": None, f"mc_sd_{s}": None}); continue
+        out.update({f"mc_ge_{s}": int(sum(x >= obs[key] for x in v)), f"mc_max_{s}": float(max(v)), f"mc_sd_{s}": float(np.std(v))})
+    return out
 
 
 def m4_bases(pa, ema_a, D):
@@ -464,6 +477,11 @@ def m5_radial(pa, pb, pc, rng):
     x, y, a, b = cat(d1), cat(d2), cat(pa), cat(pb); x, y = radial(x, a), radial(y, b)
     out["all"] = cos(x, y); out["signs_null_all"] = cos(x, y * np.where(rng.random(y.shape) < .5, -1., 1.))
     out["chance_2_over_sqrtN_all"] = float(2 / np.sqrt(x.size))
+    # Нуль случайных знаков второго сдвига (WEIGHTS-01, четвёртый пилот): cos(x, ε∘y) = Σ ε_i x_i y_i / (‖x‖‖y‖), E = 0,
+    # ст. откл. s = √(Σ x_i² y_i²) / (‖x‖‖y‖); по Хёфдингу P(cos ≥ z·s) ≤ exp(−z²/2) при любых |x_i|, |y_i|.
+    nx, ny = float(np.linalg.norm(x)), float(np.linalg.norm(y))
+    s = float(np.sqrt(((x * y) ** 2).sum())) / (nx * ny) if nx > 0 and ny > 0 else None
+    out["sd_signs_all"] = s; out["z_all"] = (out["all"] / s) if s and out["all"] is not None else None
     return out
 
 

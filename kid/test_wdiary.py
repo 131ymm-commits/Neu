@@ -324,6 +324,65 @@ cat13 = lambda d: np.concatenate([d[k].ravel() for k in W.KEYS])
 check("13Ж М5 тройки: косинус Δ_AB и Δ_BC на общем блоке A (второй способ); у неподвижного близнеца — нет",
       abs(out["triples"][0]["kid"]["all_raw"] - W.cos(cat13(W.sub(cB, cA)), cat13(W.sub(cC, cB)))) < 1e-12 and out["triples"][0]["twin"]["all_raw"] is None)
 
+# 14. Нули четвёртого пилота (WEIGHTS-01): М5⊥ — ст. откл. нуля знаков и z; М2 — 199 выборок знаков; М6 — n и z перестановки
+r14 = np.random.default_rng(140); cat14 = lambda d: np.concatenate([np.asarray(d[k], np.float64).ravel() for k in W.KEYS])
+G14 = {k: r14.normal(size=np.shape(pa[k])) for k in W.KEYS}; pb14 = {k: pa[k] + G14[k] for k in W.KEYS}
+pc14 = {k: pb14[k] + r14.normal(size=np.shape(pa[k])) for k in W.KEYS}
+o14 = W.m5_radial(pa, pb14, pc14, np.random.default_rng(141))
+x14 = W.radial(cat14(G14), cat14(pa)); y14 = W.radial(cat14(W.sub(pc14, pb14)), cat14(pb14))
+s14 = np.sqrt(((x14 * y14) ** 2).sum()) / (np.linalg.norm(x14) * np.linalg.norm(y14))
+check("14а М5⊥: ст. откл. нуля = √(Σx²y²)/(‖x‖‖y‖), z = cos/ст. откл. (второй способ)", abs(o14["sd_signs_all"] - s14) < 1e-12 * max(s14, 1)
+      and abs(o14["z_all"] - (x14 @ y14) / (np.linalg.norm(x14) * np.linalg.norm(y14)) / s14) < 1e-9, f"{o14['sd_signs_all']:.5f} {o14['z_all']:.3f}")
+o14p = W.m5_radial(pa, pb14, {k: pb14[k] + G14[k] for k in W.KEYS}, np.random.default_rng(142))
+check("14б положительный контроль: тот же сдвиг второй день → z ≥ 4,3", o14p["z_all"] >= 4.3, f"z {o14p['z_all']:.1f}")
+zs = []
+for j in range(300):
+    # сдвиг дня мал против весов, как в жизни (М1: 0,13–0,27 ‖W‖); при сдвиге больше весов W_B ≈ d1, и радиальная часть второго дня
+    # уносит общее с первым — cos сжимается к 0 (заглушка с шумом 1 это показала: ст. откл. z 0,20)
+    rj = np.random.default_rng(1400 + j); pbj = {k: pa[k] + .01 * rj.normal(size=np.shape(pa[k])) for k in W.KEYS}
+    zs.append(W.m5_radial(pa, pbj, {k: pbj[k] + .01 * rj.normal(size=np.shape(pa[k])) for k in W.KEYS}, rj)["z_all"])
+zs = np.array(zs)
+check("14в отрицательный контроль: 300 независимых пар → z ≥ 4,3 ни разу, ст. откл. z около 1", (zs >= 4.3).sum() == 0 and .8 < zs.std() < 1.2, f"max {zs.max():.2f}, ст. откл. {zs.std():.3f}")
+mh = np.abs(r14.standard_cauchy(5000)); xh = mh * r14.normal(size=5000); yh = mh * r14.normal(size=5000)  # одни и те же координаты двигаются сильно оба дня: 1/√N здесь неверно, формула — верна
+sh = np.sqrt(((xh * yh) ** 2).sum()) / (np.linalg.norm(xh) * np.linalg.norm(yh))
+ch = np.array([(xh * yh * np.where(r14.random(5000) < .5, -1., 1.)).sum() for _ in range(4000)]) / (np.linalg.norm(xh) * np.linalg.norm(yh))
+check("14г тяжёлые хвосты: эмпирическое ст. откл. нуля знаков = формуле (±10 %), а не 1/√N", abs(ch.std() / sh - 1) < .1 and sh > 3 / np.sqrt(5000),
+      f"эмп. {ch.std():.4f}, формула {sh:.4f}, 1/√N {1 / np.sqrt(5000):.4f}; доля ≥ 3·ст. откл. {np.mean(ch >= 3 * sh):.4f} ≤ e^−4,5 {np.exp(-4.5):.4f}")
+check("14г′ Хёфдинг на тех же выборках: доля cos ≥ 3·s не больше exp(−4,5)", np.mean(ch >= 3 * sh) <= np.exp(-4.5))
+Dg = W.sub(gauge_shift(pa, np.random.default_rng(143), 44), pa); o2g = W.m2_null(Dg, 44, 12, np.random.default_rng(144))
+check("14д М2 положительный контроль: чистый калибровочный сдвиг → ни одна из 199 выборок не выше", o2g["mc_B"] == 199 and o2g["mc_ge_S"] == 0
+      and abs(W.gauge_share(Dg, 44)["share_S"] - 1) < 1e-9, f"{o2g['mc_ge_S']} {o2g['mc_max_S']:.3f}")
+Dn = {k: r14.normal(size=np.shape(pa[k])) for k in W.KEYS}
+def old_m2(D, rng, reps=5):  # прежний код (ревизия 522b17b2) — первые 5 выборок и среднее не изменились
+    fl = [W.gauge_share({x: D[x] * np.where(rng.random(D[x].shape) < .5, -1., 1.) for x in W.KEYS}, 44) for _ in range(reps)]
+    return float(np.mean([f["share_S"] for f in fl]))
+check("14е М2: signs_S — как в прежнем коде (тот же поток, первые 5 выборок)", W.m2_null(Dn, 44, 12, np.random.default_rng(145))["signs_S"] == old_m2(Dn, np.random.default_rng(145)))
+pv = []
+for j in range(60):
+    rj = np.random.default_rng(1500 + j); Dj = {k: rj.normal(size=np.shape(pa[k])) for k in W.KEYS}; oj = W.m2_null(Dj, 44, 12, np.random.default_rng(1600 + j))
+    pv.append((1 + oj["mc_ge_S"]) / 200)
+check("14ж М2 отрицательный контроль: 60 изотропных сдвигов → p около равномерного (среднее 0,5 ± 0,12; p ≤ 0,005 не чаще 2 раз)",
+      abs(np.mean(pv) - .5) < .12 and sum(p <= .005 for p in pv) <= 2, f"среднее {np.mean(pv):.3f}, p ≤ 0,005: {sum(p <= .005 for p in pv)}")
+Dz = {k: r14.normal(size=np.shape(pa[k])) for k in W.KEYS}  # сдвиг, ортогональный калибровочным направлениям: доля 0
+for g_ in W.GATES:
+    for lo, hi in wsym.blocks(44): Dz["W" + g_][lo:hi] -= Dz["W" + g_][lo:hi].mean(0)
+    Dz["b" + g_][:] = 0.
+Dz["Wo"] -= Dz["Wo"].mean(1, keepdims=True); Dz["bo"] -= Dz["bo"].mean()
+o2z = W.m2_null(Dz, 44, 12, np.random.default_rng(146), mc=37)
+check("14к М2: доля 0 → все mc выборок не меньше; mc передаётся (37)", abs(W.gauge_share(Dz, 44)["share_S"]) < 1e-20 and o2z["mc_B"] == 37 and o2z["mc_ge_S"] == 37,
+      f"{W.gauge_share(Dz, 44)['share_S']:.2e} {o2z['mc_ge_S']}")
+rr = np.random.default_rng(147); dr = [W.gauge_share({x: Dn[x] * np.where(rr.random(Dn[x].shape) < .5, -1., 1.) for x in W.KEYS}, 44)["share_S"] for _ in range(199)]
+o2r = W.m2_null(Dn, 44, 12, np.random.default_rng(147)); ob = W.gauge_share(Dn, 44)["share_S"]
+check("14л М2: 199 выборок тем же потоком — max, ст. откл. и счёт не меньших совпадают (второй способ)",
+      o2r["mc_max_S"] == max(dr) and abs(o2r["mc_sd_S"] - np.std(dr)) < 1e-15 and o2r["mc_ge_S"] == sum(x >= ob for x in dr), f"{o2r['mc_ge_S']}")
+F14 = {k: np.where(r14.random(np.shape(pa[k])) < .5, 0., r14.exponential(size=np.shape(pa[k]))) for k in W.KEYS}  # половина — равные нули
+D14 = {k: r14.normal(size=np.shape(pa[k])) for k in W.KEYS}; o6z = W.m6(F14, D14); n14 = sum(np.size(pa[k]) for k in W.KEYS)
+check("14з М6: n — число координат, z_perm = ρ·√(n − 1)", o6z["n"] == n14 and abs(o6z["z_perm"] - o6z["spearman_F_absD"] * np.sqrt(n14 - 1)) < 1e-9)
+f14, d14 = cat14(F14), np.sqrt(cat14({k: D14[k] ** 2 for k in W.KEYS}))
+rp = np.array([W.spearman(f14, d14[r14.permutation(n14)]) for _ in range(400)])
+check("14и М6: перестановочная дисперсия ρ = 1/(n − 1) и при равных значениях (±15 %)", abs(rp.var() * (n14 - 1) - 1) < .15 and abs(rp.mean()) < 3 / np.sqrt(n14 * 400),
+      f"var·(n−1) {rp.var() * (n14 - 1):.3f}")
+
 import shutil  # временные папки теста — убрать (р1 № 14б)
 for d in [tmp, *dirs]: shutil.rmtree(d, ignore_errors=True)
 print("ИТОГ: всё прошло" if not FAILS else f"ИТОГ: сбои — {', '.join(FAILS)}")
