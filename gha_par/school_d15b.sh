@@ -1,7 +1,7 @@
 #!/bin/bash
 # Школа Ноя, учебный день 15 (план, ворота телефона и цикл — docs/school/README.md; журнал — docs/school/journal.md).
 # Задание сделано из шаблона docs/school/jobs/school_day.sh (docs/school/jobs/make_day.py).
-# День продолжает жизнь с конца прошлого дня (gha_out/school_d14/state). Предметов открыто 3; рост на входе в предмет — NOAH_GROWS=29:30,35:30,41:30
+# День продолжает жизнь с конца прошлого дня (gha_out/school_d14/state). Предметов открыто 4; рост на входе в предмет — NOAH_GROWS=29:30,35:30,41:30,46:30
 # (рост прошлых дней записан в meta.grows и не повторяется). NOAH_FINAL=subject (README §8.4): на последней ступени «новое» —
 # задачи нынешнего предмета по их ошибке, а не одна последняя задача (находка 4 SCHOOL р1).
 # Сводка: ход дня — против начала дня; ворота второй редакции (README §8.1) — против мозга на телефоне (gha_out/school_d04/state);
@@ -19,7 +19,7 @@ OUT="$1"; ST="$OUT/state"; PREV=gha_out/school_d14/state; REF=gha_out/school_d04
 pip install -q numpy
 { python3 -c "import numpy, sys; print('numpy', numpy.__version__, 'python', sys.version.split()[0])"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; } | tee "$OUT/revision.txt"
 # SCHOOL р2 № 6: смысл параметров — цепочка дней, предмет по правилу смены §8.2, опора — мозг на телефоне, рост, бюджет (номер дня — из имени папки)
-python3 docs/school/jobs/make_day.py --chain "$(basename "$OUT" | sed 's/^school_d0*//')" "$PREV" "$PREVSUM" "$REF" 3 29:30,35:30,41:30 155 | tee "$OUT/chain.txt"
+python3 docs/school/jobs/make_day.py --chain "$(basename "$OUT" | sed 's/^school_d0*//')" "$PREV" "$PREVSUM" "$REF" 4 29:30,35:30,41:30,46:30 155 | tee "$OUT/chain.txt"
 export KID_CELL=gru KID_LEN=7 KID_ORDER=msb KID_DREAMFRESH=1 KID_EMA=0.999 KID_TASKS=matmul KID_GROW=24
 date -u +"самопроверки с %H:%M:%S UTC"
 env -u NOAH_SUBJ -u NOAH_GROWS -u NOAH_FINAL OMP_NUM_THREADS=1 python3 kid/test_noah.py > "$OUT/test_noah.txt" 2>&1 || { echo "самопроверка школы не прошла"; tail -25 "$OUT/test_noah.txt"; exit 1; }
@@ -38,7 +38,7 @@ for t in "kid/test_school_boundary_r2.py" "docs/school/jobs/test_make_day.py --a
   env -u NOAH_SUBJ -u NOAH_GROWS -u NOAH_FINAL OMP_NUM_THREADS=1 python3 $t > "$f" 2>&1 || { echo "самопроверка $t не прошла"; tail -25 "$f"; exit 1; }
   tail -1 "$f"
 done
-export NOAH_SUBJ=3 NOAH_GROWS=29:30,35:30,41:30 NOAH_FINAL=subject
+export NOAH_SUBJ=4 NOAH_GROWS=29:30,35:30,41:30,46:30 NOAH_FINAL=subject
 # SCHOOL р3 № 5 (патч проверяющего): повтор дня под тем же именем (после коммита частичного вывода) — без следов прошлого прогона:
 # noah.py дописывает $ST/log.jsonl, gzip не перезаписывает log.jsonl.gz
 rm -rf "$ST" "$OUT/log.jsonl" "$OUT/log.jsonl.gz"; mkdir -p "$ST"; cp "$PREV/state.npz" "$PREV/meta.json" "$ST/"
