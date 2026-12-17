@@ -2,21 +2,28 @@
 §5, «П5»). Пилот — не тест: сиды 5001–5040 в попытку не входят; цели нет, всё описательно.
 Общее: Z2, 4×4×4, старт — школьная схема, fmm/flip.c (код не меняется), walk 0, плюс-флаг L = 5·10³, бюджет прогона —
 10⁹ итераций flip.c (поле «итерации» строки S; итерации, а не flip — р3, № 6).
-  A — одно блуждание 10⁹;
-  B — 10 блужданий по 10⁸ от школьной схемы, лучшая из 10;
+  A — одно блуждание 10⁹ кусками по 10⁷ с продолжением от текущей (р4, № 2: «C без перезапуска», контрольные точки);
+  B — 10 блужданий по 10⁸ от школьной схемы (каждое — куски по 10⁷ с продолжением), лучшая из 10;
   C — куски по 10⁷: если у текущей схемы в конце куска 0 пар слагаемых с общим множителем (схема изолирована) — новый
       старт от школьной, иначе продолжение от текущей;
   D — 10 лестниц рёберных ограничений (Arai, Ichikawa, Hukushima, 2312.16960, Alg. 4 и §6.3); своё чтение, названо в README:
       фаза (n′, m′, p′) — вызов flip.c на этом формате, init — слагаемые, у которых все три множителя внутри подформата,
       в его раскладке; после фазы — вложение обратно, внешние слагаемые не трогаются; фазы (2,2,2) → … → (4,4,4) по Alg. 4
       (на шаг +1 к наименьшему измерению ниже предела, при равенстве — к первому); границы фаз t_i = round(T^(i/k))
-      (равномерно по логарифму, Arai §6.2); в следующую фазу — текущая схема, в следующую лестницу — лучшая полная схема.
+      равные T_i (р4, № 3: прежнее «по логарифму» отдавало полной фазе 92,8 %), T пропущенной фазы переходит к следующей (р4, № 4);
+      в следующую фазу — текущая схема, в следующую лестницу — лучшая полная схема прошлой лестницы, при ничьей — последняя
+      найденная (р4, № 5; своё чтение Arai §6.3);
+  E — контроль D′ (р4, № 3б): те же 10 лестниц без подфаз — только полная фаза 10⁸ (куски по 10⁷ с продолжением) от того же
+      старта, что у D. Отделяет лестницу от перезапуска от лучшей.
+Меры (р4, № 1, 2): первое ≤ 48 — вызов, итерации и flip до вызова, flip и секунды внутри вызова, итерации по доле вызова;
+изолированность — доля контрольных точек (конец каждого вызова: у A, B, C, E — каждые 10⁷ итераций, у D — конец фазы,
+≈ 1,43·10⁷) с текущей полной схемой без пар.
 Правда: каждая полная схема — лучшая и текущая после каждого вызова (у D — после вложения) — verify.check (два способа,
 биты в формате, ненулевые множители). Провал правды — провал ветви, выход 1.
-python3 fmm/escape.py ВЕТВЬ OUT [--workers 4] [--dry]
+python3 fmm/escape.py ВЕТВЬ OUT [--workers 4] [--dry]; flip.c сверяется с замком f5a74aa8 по sha256 (р4, № 8).
   --dry — сухой прогон цепочки: сиды +90 000, 2 сида, малый бюджет.
 Вывод: OUT/p5_<ветвь>/ — сырой вывод вызовов; OUT/p5_<ветвь>.json — записи прогонов и сводка."""
-import argparse, concurrent.futures as cf, json, os, statistics, subprocess, sys, tempfile, time
+import argparse, concurrent.futures as cf, hashlib, json, math, os, statistics, subprocess, sys, tempfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -24,7 +31,8 @@ import verify as V, scheme as S  # noqa: E402
 
 FULL = (4, 4, 4)
 L_PLUS = 5000
-SEEDS = {"A": range(5001, 5011), "B": range(5011, 5021), "C": range(5021, 5031), "D": range(5031, 5041)}
+SEEDS = {"A": range(5001, 5011), "B": range(5011, 5021), "C": range(5021, 5031), "D": range(5031, 5041), "E": range(5041, 5051)}
+FLIP_SHA = "cbe3b353b457664f9cca07bdcb013aafa2e4a1c958f5394487316b3d93c85011"  # fmm/flip.c на коммите замка f5a74aa8
 DRY_SHIFT = 90000
 REAL = {"budget": 10**9, "walks": 10, "chunk": 10**7, "ladders": 10}
 DRYP = {"budget": 2 * 10**5, "walks": 4, "chunk": 2 * 10**4, "ladders": 2}
@@ -89,9 +97,8 @@ def ladder_formats(n, m, p):
 
 
 def splits(total, k):
-    """Итерации фаз: границы t_i = round(total^(i/k)), t_0 = 0, t_k = total (равномерно по логарифму; своё чтение Arai §6.2)."""
-    t = [0] + [round(total ** (i / k)) for i in range(1, k)] + [total]
-    T = [t[i] - t[i - 1] for i in range(1, k + 1)]
+    """Итерации фаз: равные T_i = total // k, остаток — последней фазе (р4, № 3а; прежние границы round(total^(i/k)) отдавали полной фазе 92,8 %)."""
+    T = [total // k] * (k - 1) + [total - (total // k) * (k - 1)]
     assert sum(T) == total and all(x > 0 for x in T), T
     return T
 
@@ -120,9 +127,9 @@ def run_flip(exe, fmt, seed, steps, init, path, timeout=3600):
 class Run:
     """Учёт прогона: лучшая полная схема, правда, итерации, первое достижение ≤ 48 (вызов, итерации до вызова, секунды)."""
     def __init__(self, branch, seed):
-        self.r = {"branch": branch, "seed": seed, "calls": [], "iters": 0, "wall": 0.0, "truth": True, "first48": None,
-                  "restarts": 0, "skipped_phases": 0}
-        self.best = None
+        self.r = {"branch": branch, "seed": seed, "calls": [], "iters": 0, "flips": 0, "wall": 0.0, "truth": True, "first48": None,
+                  "restarts": 0, "skipped_phases": 0, "carried_iters": 0, "ladders": []}
+        self.best = None; self.full = []; self.cur_last = None
 
     def call(self, res, outs, fmt, tseed):
         """res — вывод flip.c на формате fmt; outs — внешние слагаемые (полная раскладка), их число — добавка к рангу."""
@@ -130,14 +137,18 @@ class Run:
         cur_full = outs + embed(res["cur"], fmt)
         ok = truth(best_full, tseed) and truth(cur_full, tseed + 1)
         k = len(self.r["calls"])
-        if self.r["first48"] is None:
-            hit = [(rk, sec) for rk, _, sec in res["traj"] if len(outs) + rk <= 48]
-            if hit: self.r["first48"] = {"call": k, "iters_before": self.r["iters"], "sec_in_call": hit[0][1]}
+        if self.r["first48"] is None:  # р4, № 1: ход внутри вызова — по трассе flip.c (ранг, flip, секунды)
+            hit = [(fl, sec) for rk, fl, sec in res["traj"] if len(outs) + rk <= 48]
+            if hit:
+                tries, flips = res["summ"]["tries"], res["summ"]["flips"]
+                self.r["first48"] = {"call": k, "iters_before": self.r["iters"], "flips_before": self.r["flips"], "flips_in_call": hit[0][0],
+                                     "sec_in_call": hit[0][1], "iters_est": self.r["iters"] + (round(tries * hit[0][0] / flips) if flips > 0 else 0)}
         self.r["calls"].append({"fmt": "".join(map(str, fmt)), "iters": res["summ"]["tries"], "best": len(best_full),
                                 "cur": len(cur_full), "cur_pairs": npairs(cur_full), "plus": res["summ"]["plus"],
                                 "wall": round(res["wall"], 3), "truth": ok})
-        self.r["iters"] += res["summ"]["tries"]; self.r["wall"] += res["wall"]; self.r["truth"] &= ok
+        self.r["iters"] += res["summ"]["tries"]; self.r["flips"] += res["summ"]["flips"]; self.r["wall"] += res["wall"]; self.r["truth"] &= ok
         if self.best is None or len(best_full) < len(self.best): self.best = best_full
+        self.full.append((best_full, cur_full)); self.cur_last = cur_full
         return cur_full
 
     def done(self, last_cur):
@@ -145,21 +156,33 @@ class Run:
         self.r["best_pairs"] = npairs(self.best)
         self.r["end_pairs"] = npairs(last_cur)
         self.r["end_isolated"] = self.r["end_pairs"] == 0
+        cp = [c["cur_pairs"] == 0 for c in self.r["calls"]]  # контрольные точки — концы вызовов (р4, № 2)
+        self.r["frac_iso_checkpoints"] = sum(cp) / len(cp) if cp else None
         self.r["best_scheme"] = [[f"{x:x}" for x in t] for t in self.best]
         self.r["wall"] = round(self.r["wall"], 3)
         return self.r
 
 
+def walk(R, exe, s, total, chunk, start, k0, work, tag, runner):
+    """Блуждание total итераций кусками по chunk с продолжением от текущей; start — схема или None (школьная). Возвращает текущую и k."""
+    cur, used, k = start, 0, k0
+    while used < total:
+        steps = min(chunk, total - used)
+        cur = R.call(runner(exe, FULL, s * 10**4 + k, steps, cur, os.path.join(work, f"{tag}_{s}_{k}.txt")), [], FULL, s + k)
+        used += steps; k += 1
+    return cur, k
+
+
 def run_A(exe, s, P, work, runner=run_flip):
     R = Run("A", s)
-    cur = R.call(runner(exe, FULL, s * 10**4, P["budget"], None, os.path.join(work, f"A_{s}.txt")), [], FULL, s)
+    cur, _ = walk(R, exe, s, P["budget"], P["chunk"], None, 0, work, "A", runner)
     return R.done(cur)
 
 
 def run_B(exe, s, P, work, runner=run_flip):
-    R = Run("B", s); per = P["budget"] // P["walks"]; iso = 0
-    for k in range(P["walks"]):
-        cur = R.call(runner(exe, FULL, s * 10**4 + k, per, None, os.path.join(work, f"B_{s}_{k}.txt")), [], FULL, s + k)
+    R = Run("B", s); per = P["budget"] // P["walks"]; iso = 0; k = 0
+    for _ in range(P["walks"]):
+        cur, k = walk(R, exe, s, per, P["chunk"], None, k, work, "B", runner)
         iso += npairs(cur) == 0
     R.r["isolated_walks"] = iso
     return R.done(cur)
@@ -176,30 +199,62 @@ def run_C(exe, s, P, work, runner=run_flip):
     return R.done(cur if cur is not None else S.standard(*FULL))
 
 
+def ladder_best(R, n0):
+    """Лучшая полная схема среди вызовов лестницы (с вызова n0): лучшая и текущая каждого вызова; при ничьей — последняя найденная (р4, № 5)."""
+    out = None
+    for c in R.full[n0:]:
+        for t in c:
+            if out is None or len(t) <= len(out): out = t
+    return out
+
+
 def run_D(exe, s, P, work, runner=run_flip):
     R = Run("D", s); phases = ladder_formats(*FULL); per = P["budget"] // P["ladders"]; Ts = splits(per, len(phases)); k = 0
     cur = S.standard(*FULL)
     for lad in range(P["ladders"]):
-        if lad > 0: cur = list(R.best)  # следующая лестница — от лучшей полной схемы (Arai, §6.3)
+        n0 = len(R.full); carry = 0; R.r["ladders"].append({"start": len(cur)})
         for sub, T in zip(phases, Ts):
             ins, outs = split(cur, sub)
-            if not ins:
-                R.r["skipped_phases"] += 1; continue
-            res = runner(exe, sub, s * 10**4 + k, T, ins, os.path.join(work, f"D_{s}_{lad}_{''.join(map(str, sub))}.txt"))
+            if not ins:  # р4, № 4: итерации пропущенной фазы переходят к следующей
+                R.r["skipped_phases"] += 1; carry += T; continue
+            res = runner(exe, sub, s * 10**4 + k, T + carry, ins, os.path.join(work, f"D_{s}_{lad}_{''.join(map(str, sub))}.txt"))
+            R.r["carried_iters"] += carry; carry = 0
             cur = R.call(res, outs, sub, s + k); k += 1
-    return R.done(cur)
+        assert carry == 0, "итерации пропущенной полной фазы потеряны"
+        lb = ladder_best(R, n0); R.r["ladders"][-1]["best"] = len(lb); cur = list(lb)  # следующая лестница — от лучшей этой
+    return R.done(R.cur_last)
 
 
-RUNNERS = {"A": run_A, "B": run_B, "C": run_C, "D": run_D}
+def run_E(exe, s, P, work, runner=run_flip):
+    """Контроль D′ (р4, № 3б): 10 лестниц без подфаз — только полная фаза (куски по chunk), старт — по правилу D."""
+    R = Run("E", s); per = P["budget"] // P["ladders"]; k = 0; cur = S.standard(*FULL)
+    for _ in range(P["ladders"]):
+        n0 = len(R.full); R.r["ladders"].append({"start": len(cur)})
+        _, k = walk(R, exe, s, per, P["chunk"], list(cur), k, work, "E", runner)
+        lb = ladder_best(R, n0); R.r["ladders"][-1]["best"] = len(lb); cur = list(lb)
+    return R.done(R.cur_last)
+
+
+RUNNERS = {"A": run_A, "B": run_B, "C": run_C, "D": run_D, "E": run_E}
+
+
+def cens_median(xs):
+    """Медиана с цензурой (р4, № 1): не дошедшие — +∞ («> бюджета»); если дошли не больше половины — None."""
+    v = sorted(math.inf if x is None else x for x in xs); m = statistics.median(v) if v else math.inf
+    return None if math.isinf(m) else m
 
 
 def summary(recs):
     best = [r["best"] for r in recs]
-    f48 = [r["first48"]["iters_before"] for r in recs if r["first48"]]
+    f48 = [r["first48"] for r in recs]
+    iso = [r["frac_iso_checkpoints"] for r in recs if r["frac_iso_checkpoints"] is not None]   # None — прогон без вызовов
     return {"runs": len(recs), "frac_le48": sum(b <= 48 for b in best) / len(best), "frac_le47": sum(b <= 47 for b in best) / len(best),
             "median_best": statistics.median(best), "best_min": min(best), "frac_end_isolated": sum(r["end_isolated"] for r in recs) / len(recs),
-            "frac_best_isolated": sum(r["best_pairs"] == 0 for r in recs) / len(recs), "reached48": len(f48),
-            "median_iters_before_first48_call": statistics.median(f48) if f48 else None,
+            "frac_best_isolated": sum(r["best_pairs"] == 0 for r in recs) / len(recs),
+            "mean_frac_iso_checkpoints": (statistics.mean(iso) if iso else None),
+            "reached48": sum(f is not None for f in f48), "frac_reached48": sum(f is not None for f in f48) / len(recs),
+            "median_iters_to_48_cens": cens_median([f["iters_est"] if f else None for f in f48]),
+            "median_flips_to_48_cens": cens_median([f["flips_before"] + f["flips_in_call"] if f else None for f in f48]),
             "iters_total": [r["iters"] for r in recs], "truth": all(r["truth"] for r in recs)}
 
 
@@ -210,6 +265,8 @@ def main():
     P = DRYP if a.dry else REAL
     seeds = [s + DRY_SHIFT for s in SEEDS[a.branch]][:2] if a.dry else list(SEEDS[a.branch])
     work = os.path.join(a.out, "p5_" + a.branch); os.makedirs(work, exist_ok=True)
+    sha = hashlib.sha256(open(os.path.join(HERE, "flip.c"), "rb").read()).hexdigest()
+    if sha != FLIP_SHA: print(f"flip.c не совпадает с замком f5a74aa8: {sha}"); sys.exit(1)
     tmp = tempfile.mkdtemp(); exe = os.path.join(tmp, "flip")
     subprocess.run(["gcc", "-O2", "-o", exe, os.path.join(HERE, "flip.c")], check=True)
     t0 = time.time(); recs = []
@@ -225,7 +282,7 @@ def main():
     good = [r for r in recs if "error" not in r]
     summ = summary(good) if good else {"runs": 0, "truth": False}
     summ["truth"] = summ["truth"] and len(good) == len(recs)
-    doc = {"part": "p5_" + a.branch, "dry": a.dry, "params": P, "L": L_PLUS, "seeds": seeds, "records": recs, "summary": summ,
+    doc = {"part": "p5_" + a.branch, "dry": a.dry, "params": P, "L": L_PLUS, "seeds": seeds, "flip_sha256": sha, "records": recs, "summary": summ,
            "wall": round(time.time() - t0, 1)}
     json.dump(doc, open(os.path.join(a.out, f"p5_{a.branch}.json"), "w"), ensure_ascii=False, indent=1)
     label = "не оценивается (сухой прогон)" if a.dry else "описательно, цели нет"
