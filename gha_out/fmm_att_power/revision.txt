@@ -1,0 +1,4 @@
+ревизия bb2c30c920c23929a0f3c42a6861071b40ad8c5d
+Model name:                              Intel(R) Xeon(R) 6973P-C
+Python 3.13.18
+power_attempt.py: 4ad0638ecb4daeb34dff34e10719faac1a369f6f8e6842ade48dcee51a8ca9c7, коммит bb2c30c920c23929a0f3c42a6861071b40ad8c5d
