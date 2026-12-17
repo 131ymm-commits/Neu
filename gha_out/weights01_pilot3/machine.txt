@@ -1,0 +1,4 @@
+ревизия 522b17b2837bf073bb488c73dbe937a4566101ac
+Model name:                              Intel(R) Xeon(R) 6975P-C
+4
+numpy 2.5.5 scipy 1.18.1
