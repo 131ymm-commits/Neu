@@ -11,14 +11,14 @@
 import json, os, sys
 import numpy as np
 
-KEYS = ("Wz", "Wr", "Wh", "Uz", "Ur", "Uh", "bz", "br", "bh", "Wo")
+KEYS = ("Wz", "Uz", "bz", "Wr", "Ur", "br", "Wn", "Un", "bn", "Wo", "bo")  # как kid/wdiary.py
 
 
 def neurons(z, who, IN, H):
     cols = []
-    for k in ("Wz", "Wr", "Wh"): cols.append(z[f"{who}.{k}"][:IN, :H])
-    for k in ("Uz", "Ur", "Uh"): cols.append(z[f"{who}.{k}"][:H, :H])
-    for k in ("bz", "br", "bh"): cols.append(z[f"{who}.{k}"][:H][None, :])
+    for k in ("Wz", "Wr", "Wn"): cols.append(z[f"{who}.{k}"][:IN, :H])
+    for k in ("Uz", "Ur", "Un"): cols.append(z[f"{who}.{k}"][:H, :H])
+    for k in ("bz", "br", "bn"): cols.append(z[f"{who}.{k}"][:H][None, :])
     wo = z[f"{who}.Wo"][:H]; cols.append(wo.reshape(H, -1).T)
     return np.concatenate(cols, 0).T.astype(np.float64)  # H × признаки
 
