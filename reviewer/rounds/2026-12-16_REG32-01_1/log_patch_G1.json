@@ -1,0 +1,194 @@
+{
+ "kind": "patch",
+ "orig": {
+  "mine_reg32": [
+   true,
+   [],
+   7.2
+  ],
+  "mine_read": [
+   true,
+   [],
+   0.5
+  ],
+  "mine_pilot": [
+   true,
+   [],
+   4.8
+  ]
+ },
+ "mutants": {
+  "G01": {
+   "note": "regb без голов a",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ A1 ветви и головы: base, base2, think, thinkpre — без голов; reg, regshuf — головы a; regb — a и b",
+      "✗ D7 головы: reg и regshuf — a0…a6, regb — a0…a6 и bmod7"
+     ],
+     7.2
+    ]
+   }
+  },
+  "G02": {
+   "note": "regshuf с головой b",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ A1 ветви и головы: base, base2, think, thinkpre — без голов; reg, regshuf — головы a; regb — a и b",
+      "✗ D7 головы: reg и regshuf — a0…a6, regb — a0…a6 и bmod7"
+     ],
+     7.2
+    ]
+   }
+  },
+  "G05": {
+   "note": "длины обучения 1–6",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ A2 длины обучения 1–7, пачка 32",
+      "✗ D2 пачка 32 примера, длины 1–7 (base)"
+     ],
+     6.9
+    ]
+   }
+  },
+  "G06": {
+   "note": "пачка 16",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ A2 длины обучения 1–7, пачка 32",
+      "✗ D2 пачка 32 примера, длины 1–7 (base)"
+     ],
+     7.0
+    ]
+   }
+  },
+  "G07": {
+   "note": "длина 12 вместо 13",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "KeyError: 13"
+     ],
+     0.1
+    ]
+   }
+  },
+  "G09": {
+   "note": "мерные наборы по 500",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ A4 по 1000 чисел на длину; пробник 4000 + 2000",
+      "✗ B1 мерные наборы: зерно 3240, по 1000 чисел ровно L цифр (L = 1–7, 10, 13), вход от старшей, правда (a // 10^(b mod 7)) mod 10"
+     ],
+     4.2
+    ]
+   }
+  },
+  "G10": {
+   "note": "пробник 4000 + 1000",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ A4 по 1000 чисел на длину; пробник 4000 + 2000",
+      "✗ B2 набор пробника: зерно 3241, 6000 чисел ровно 7 цифр"
+     ],
+     7.0
+    ]
+   }
+  },
+  "G11": {
+   "note": "λ пробника 0,1",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ A5 λ пробника = 1,0 и = LAM в kid/probe32.py"
+     ],
+     7.1
+    ]
+   }
+  },
+  "G14": {
+   "note": "обучение без ведущих нулей",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ D3 обучение с ведущими нулями: у части чисел a старшая цифра 0 (числа от 0 до 10^T − 1)"
+     ],
+     7.2
+    ]
+   }
+  },
+  "G19": {
+   "note": "без проверки THINK",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "checks": {
+    "mine_reg32": [
+     true,
+     [],
+     7.2
+    ]
+   }
+  },
+  "G39": {
+   "note": "зерно мерных наборов 3242",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ B1 мерные наборы: зерно 3240, по 1000 чисел ровно L цифр (L = 1–7, 10, 13), вход от старшей, правда (a // 10^(b mod 7)) mod 10"
+     ],
+     7.4
+    ]
+   }
+  },
+  "G40": {
+   "note": "пробник на зерне мерных наборов",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ B2 набор пробника: зерно 3241, 6000 чисел ровно 7 цифр"
+     ],
+     7.4
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{"status": "alive", "first_fail": null, "sec": 128.5, "id": "N31", "file": "kid/noah.py"}
+{"status": "alive", "first_fail": null, "sec": 129.1, "id": "N38", "file": "kid/noah.py"}
+{"status": "alive", "first_fail": null, "sec": 129.6, "id": "N50", "file": "kid/noah.py"}
+{"status": "alive", "first_fail": null, "sec": 129.5, "id": "N52", "file": "kid/noah.py"}
+{"status": "alive", "first_fail": null, "sec": 140.3, "id": "L06", "file": "kid/noah.py"}
+{"status": "killed", "first_fail": "ПРОВАЛ H. отбор памяти (KID_DAY 320, MEMN 320: 10 записей в сутки, хранится 10: равенство в 1-е сутки, отбор со 2-х) и стоп по бюджету (поддельные часы, 3,5 с → 3 дня) — noah.run = kid2.run бит в бит ", "sec": 141.0, "id": "L08", "file": "kid/noah.py"}
+{"status": "killed", "first_fail": "ПРОВАЛ H. отбор памяти (KID_DAY 320, MEMN 320: 10 записей в сутки, хранится 10: равенство в 1-е сутки, отбор со 2-х) и стоп по бюджету (поддельные часы, 3,5 с → 3 дня) — noah.run = kid2.run бит в бит ", "sec": 136.0, "id": "L10", "file": "kid/noah.py"}
+{"status": "killed", "first_fail": "ПРОВАЛ H. отбор памяти (KID_DAY 320, MEMN 320: 10 записей в сутки, хранится 10: равенство в 1-е сутки, отбор со 2-х) и стоп по бюджету (поддельные часы, 3,5 с → 3 дня) — noah.run = kid2.run бит в бит ", "sec": 135.1, "id": "L11", "file": "kid/noah.py"}
+{"status": "killed", "first_fail": "ПРОВАЛ G2. вход в ступень 24 без записи grown (рост kid2, H 180 → 360): noah.py = kid2.py бит в бит  [((False, False, False), 180, '/tmp/claude-0/s/165575337334/scratchpad/mut/r1_L30/kid/gru.py:4: Run", "sec": 88.1, "id": "L30", "file": "kid/noah.py"}
+{"status": "alive", "first_fail": null, "sec": 127.0, "id": "L31", "file": "kid/noah.py"}
+{"status": "alive", "first_fail": null, "sec": 127.7, "id": "L36", "file": "kid/noah.py"}

@@ -1,0 +1,187 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+numpy 2.5.5
+ядер 4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+f7f1102d3498ff8cd9d21c577f736a0e1b206c14
+kid/chrono_read.py — как в регистрации 90e1fa1d2d2460dd84eb248df8a2a600e5ed9048
+kid/tstat.py — как в регистрации 90e1fa1d2d2460dd84eb248df8a2a600e5ed9048
+✓ filtered: только ключи белого списка
+✓ filtered: в versions только номера версий пакетов
+✓ сводка не содержит метку acc (0,987654321)
+✓ сводка не содержит метку acc (0.987654321)
+✓ сводка не содержит метку acc (0.9877)
+✓ сводка не содержит метку n (24681357)
+✓ сводка не содержит метку none (13579)
+✓ сводка не содержит метку logp (-7.123456789)
+✓ сводка не содержит метку logp (-7,123456789)
+✓ сводка не содержит метку logp (-7.1235)
+✓ сводка не содержит метку ans (97531)
+✓ сводка не содержит поле correct
+✓ сводка не содержит поле answer
+✓ сводка не содержит поле logp
+✓ сводка не содержит поле text_none
+✓ сводка не содержит поле accuracy
+✓ сводка не содержит поле acc_id
+✓ сводка не содержит поле n_none
+✓ сводка не содержит поле n_correct
+✓ сводка не содержит поле n
+✓ сводка не содержит поле idx
+✓ сводка не содержит поле keys
+✓ сводка не содержит поле extra_acc
+✓ сводка не содержит поле pip_freeze
+✓ сводка не содержит поле cpu_model
+✓ сводка не содержит поле cols
+✓ сводка не содержит поле envs
+✓ сводка показывает модель, ревизию, версии и время
+✓ сводка показывает поле error
+✓ сводка показывает папку без вывода
+✓ другой вид: сводка не содержит метку acc (0,987654321)
+✓ другой вид: сводка не содержит метку acc (0.987654321)
+✓ другой вид: сводка не содержит метку n (24681357)
+✓ другой вид: сводка не содержит метку none (13579)
+✓ другой вид: сводка не содержит метку logp (-7.123456789)
+✓ другой вид: сводка не содержит метку logp (-7,123456789)
+✓ другой вид: сводка не содержит метку ans (97531)
+✓ другой вид: сводка не содержит «верен»
+✓ другой вид: сводка не содержит «correct»
+✓ другой вид: сводка не содержит «mismatches»
+✓ другой вид: сводка не содержит «modules»
+✓ другой вид: сводка не содержит «heads»
+✓ другой вид: сводка не содержит «mode»
+✓ другой вид: сводка не содержит «rustc»
+✓ другой вид: сводка не содержит «расхождений»
+✓ другой вид: сводка показывает файлы, размеры, error, время и метку сбоя
+провалов: 0
+gha_out/chrono_a/base/log_s90.jsonl (другой вид вывода): {"bytes": 133089}
+gha_out/chrono_a/base/log_s91.jsonl (другой вид вывода): {"bytes": 136238}
+gha_out/chrono_a/base/log_s92.jsonl (другой вид вывода): {"bytes": 136048}
+gha_out/chrono_a/base/log_s93.jsonl (другой вид вывода): {"bytes": 135118}
+gha_out/chrono_a/base/summary_s90.json (другой вид вывода): {"bytes": 3102, "fields": {}, "json": "читается"}
+gha_out/chrono_a/base/summary_s91.json (другой вид вывода): {"bytes": 3281, "fields": {}, "json": "читается"}
+gha_out/chrono_a/base/summary_s92.json (другой вид вывода): {"bytes": 3191, "fields": {}, "json": "читается"}
+gha_out/chrono_a/base/summary_s93.json (другой вид вывода): {"bytes": 3208, "fields": {}, "json": "читается"}
+gha_out/chrono_a/chrono/log_s90.jsonl (другой вид вывода): {"bytes": 132831}
+gha_out/chrono_a/chrono/log_s91.jsonl (другой вид вывода): {"bytes": 135108}
+gha_out/chrono_a/chrono/log_s92.jsonl (другой вид вывода): {"bytes": 136064}
+gha_out/chrono_a/chrono/log_s93.jsonl (другой вид вывода): {"bytes": 135719}
+gha_out/chrono_a/chrono/summary_s90.json (другой вид вывода): {"bytes": 3173, "fields": {}, "json": "читается"}
+gha_out/chrono_a/chrono/summary_s91.json (другой вид вывода): {"bytes": 3170, "fields": {}, "json": "читается"}
+gha_out/chrono_a/chrono/summary_s92.json (другой вид вывода): {"bytes": 3162, "fields": {}, "json": "читается"}
+gha_out/chrono_a/chrono/summary_s93.json (другой вид вывода): {"bytes": 3311, "fields": {}, "json": "читается"}
+gha_out/chrono_a/chronoc/log_s90.jsonl (другой вид вывода): {"bytes": 134759}
+gha_out/chrono_a/chronoc/log_s91.jsonl (другой вид вывода): {"bytes": 134101}
+gha_out/chrono_a/chronoc/log_s92.jsonl (другой вид вывода): {"bytes": 135719}
+gha_out/chrono_a/chronoc/log_s93.jsonl (другой вид вывода): {"bytes": 135019}
+gha_out/chrono_a/chronoc/summary_s90.json (другой вид вывода): {"bytes": 3145, "fields": {}, "json": "читается"}
+gha_out/chrono_a/chronoc/summary_s91.json (другой вид вывода): {"bytes": 3151, "fields": {}, "json": "читается"}
+gha_out/chrono_a/chronoc/summary_s92.json (другой вид вывода): {"bytes": 3291, "fields": {}, "json": "читается"}
+gha_out/chrono_a/chronoc/summary_s93.json (другой вид вывода): {"bytes": 3181, "fields": {}, "json": "читается"}
+gha_out/chrono_a/lock.txt (другой вид вывода): {"bytes": 559}
+gha_out/chrono_a/log.txt (другой вид вывода): {"bytes": 2835, "marker_job_failed": false, "marker_partial": false}
+gha_out/chrono_a/revision.txt (другой вид вывода): {"bytes": 151}
+gha_out/chrono_a/test_matmul_tasks.txt (другой вид вывода): {"bytes": 862}
+gha_out/chrono_b/base/log_s94.jsonl (другой вид вывода): {"bytes": 136459}
+gha_out/chrono_b/base/log_s95.jsonl (другой вид вывода): {"bytes": 136081}
+gha_out/chrono_b/base/log_s96.jsonl (другой вид вывода): {"bytes": 135646}
+gha_out/chrono_b/base/summary_s94.json (другой вид вывода): {"bytes": 3167, "fields": {}, "json": "читается"}
+gha_out/chrono_b/base/summary_s95.json (другой вид вывода): {"bytes": 3168, "fields": {}, "json": "читается"}
+gha_out/chrono_b/base/summary_s96.json (другой вид вывода): {"bytes": 3165, "fields": {}, "json": "читается"}
+gha_out/chrono_b/chrono/log_s94.jsonl (другой вид вывода): {"bytes": 135305}
+gha_out/chrono_b/chrono/log_s95.jsonl (другой вид вывода): {"bytes": 132510}
+gha_out/chrono_b/chrono/log_s96.jsonl (другой вид вывода): {"bytes": 135686}
+gha_out/chrono_b/chrono/summary_s94.json (другой вид вывода): {"bytes": 3148, "fields": {}, "json": "читается"}
+gha_out/chrono_b/chrono/summary_s95.json (другой вид вывода): {"bytes": 3246, "fields": {}, "json": "читается"}
+gha_out/chrono_b/chrono/summary_s96.json (другой вид вывода): {"bytes": 3187, "fields": {}, "json": "читается"}
+gha_out/chrono_b/chronoc/log_s94.jsonl (другой вид вывода): {"bytes": 136265}
+gha_out/chrono_b/chronoc/log_s95.jsonl (другой вид вывода): {"bytes": 131971}
+gha_out/chrono_b/chronoc/log_s96.jsonl (другой вид вывода): {"bytes": 136178}
+gha_out/chrono_b/chronoc/summary_s94.json (другой вид вывода): {"bytes": 3230, "fields": {}, "json": "читается"}
+gha_out/chrono_b/chronoc/summary_s95.json (другой вид вывода): {"bytes": 3149, "fields": {}, "json": "читается"}
+gha_out/chrono_b/chronoc/summary_s96.json (другой вид вывода): {"bytes": 3253, "fields": {}, "json": "читается"}
+gha_out/chrono_b/lock.txt (другой вид вывода): {"bytes": 559}
+gha_out/chrono_b/log.txt (другой вид вывода): {"bytes": 2538, "marker_job_failed": false, "marker_partial": false}
+gha_out/chrono_b/revision.txt (другой вид вывода): {"bytes": 151}
+gha_out/chrono_b/test_matmul_tasks.txt (другой вид вывода): {"bytes": 862}
+gha_out/chrono_c/base/log_s97.jsonl (другой вид вывода): {"bytes": 136086}
+gha_out/chrono_c/base/log_s98.jsonl (другой вид вывода): {"bytes": 135848}
+gha_out/chrono_c/base/log_s99.jsonl (другой вид вывода): {"bytes": 136192}
+gha_out/chrono_c/base/summary_s97.json (другой вид вывода): {"bytes": 3171, "fields": {}, "json": "читается"}
+gha_out/chrono_c/base/summary_s98.json (другой вид вывода): {"bytes": 3122, "fields": {}, "json": "читается"}
+gha_out/chrono_c/base/summary_s99.json (другой вид вывода): {"bytes": 3178, "fields": {}, "json": "читается"}
+gha_out/chrono_c/chrono/log_s97.jsonl (другой вид вывода): {"bytes": 132933}
+gha_out/chrono_c/chrono/log_s98.jsonl (другой вид вывода): {"bytes": 135389}
+gha_out/chrono_c/chrono/log_s99.jsonl (другой вид вывода): {"bytes": 136536}
+gha_out/chrono_c/chrono/summary_s97.json (другой вид вывода): {"bytes": 3229, "fields": {}, "json": "читается"}
+gha_out/chrono_c/chrono/summary_s98.json (другой вид вывода): {"bytes": 3136, "fields": {}, "json": "читается"}
+gha_out/chrono_c/chrono/summary_s99.json (другой вид вывода): {"bytes": 3103, "fields": {}, "json": "читается"}
+gha_out/chrono_c/chronoc/log_s97.jsonl (другой вид вывода): {"bytes": 136358}
+gha_out/chrono_c/chronoc/log_s98.jsonl (другой вид вывода): {"bytes": 135649}
+gha_out/chrono_c/chronoc/log_s99.jsonl (другой вид вывода): {"bytes": 131688}
+gha_out/chrono_c/chronoc/summary_s97.json (другой вид вывода): {"bytes": 3175, "fields": {}, "json": "читается"}
+gha_out/chrono_c/chronoc/summary_s98.json (другой вид вывода): {"bytes": 3270, "fields": {}, "json": "читается"}
+gha_out/chrono_c/chronoc/summary_s99.json (другой вид вывода): {"bytes": 3270, "fields": {}, "json": "читается"}
+gha_out/chrono_c/lock.txt (другой вид вывода): {"bytes": 559}
+gha_out/chrono_c/log.txt (другой вид вывода): {"bytes": 2538, "marker_job_failed": false, "marker_partial": false}
+gha_out/chrono_c/revision.txt (другой вид вывода): {"bytes": 151}
+gha_out/chrono_c/test_matmul_tasks.txt (другой вид вывода): {"bytes": 862}
+файлов: 72; с полем error: 0; без вывода: 0; другого вида: 72; с меткой сбоя задания: 0
+kid/lab.py — как в регистрации 90e1fa1d2d2460dd84eb248df8a2a600e5ed9048
+kid/kid2.py — как в регистрации 90e1fa1d2d2460dd84eb248df8a2a600e5ed9048
+kid/gru.py — как в регистрации 90e1fa1d2d2460dd84eb248df8a2a600e5ed9048
+kid/tstat.py — как в регистрации 90e1fa1d2d2460dd84eb248df8a2a600e5ed9048
+kid/chrono_read.py — как в регистрации 90e1fa1d2d2460dd84eb248df8a2a600e5ed9048
+kid/test_matmul_tasks.py — как в регистрации 90e1fa1d2d2460dd84eb248df8a2a600e5ed9048
+kid/lab.py — как в регистрации 90e1fa1d2d2460dd84eb248df8a2a600e5ed9048
+kid/kid2.py — как в регистрации 90e1fa1d2d2460dd84eb248df8a2a600e5ed9048
+kid/gru.py — как в регистрации 90e1fa1d2d2460dd84eb248df8a2a600e5ed9048
+kid/tstat.py — как в регистрации 90e1fa1d2d2460dd84eb248df8a2a600e5ed9048
+kid/chrono_read.py — как в регистрации 90e1fa1d2d2460dd84eb248df8a2a600e5ed9048
+kid/test_matmul_tasks.py — как в регистрации 90e1fa1d2d2460dd84eb248df8a2a600e5ed9048
+kid/lab.py — как в регистрации 90e1fa1d2d2460dd84eb248df8a2a600e5ed9048
+kid/kid2.py — как в регистрации 90e1fa1d2d2460dd84eb248df8a2a600e5ed9048
+kid/gru.py — как в регистрации 90e1fa1d2d2460dd84eb248df8a2a600e5ed9048
+kid/tstat.py — как в регистрации 90e1fa1d2d2460dd84eb248df8a2a600e5ed9048
+kid/chrono_read.py — как в регистрации 90e1fa1d2d2460dd84eb248df8a2a600e5ed9048
+kid/test_matmul_tasks.py — как в регистрации 90e1fa1d2d2460dd84eb248df8a2a600e5ed9048
+numpy 2.5.5
+Model name:                              AMD EPYC 7763 64-Core Processor
+LAB_DAY 10000
+numpy 2.5.5
+Model name:                              AMD EPYC 9V45 96-Core Processor
+LAB_DAY 10000
+numpy 2.5.5
+Model name:                              AMD EPYC 9V45 96-Core Processor
+LAB_DAY 10000
+tstat: квантили t совпали с таблицей (df 1, 4, 9, 19, 39, 99)
+OK  постоянные — как в docs/2026-12-15_kid_chrono.md
+OK  meas: средняя по длинам 4–7 (3, 10, 13 не входят), r4 — по 24–27, new — по пяти, прежние — первые 24; r4 на 10 и 13 цифрах — свои длины
+OK  мир 1: исходы {'Ch1': 1, 'Ch2': 1, 'Ch3': 1, 'Ch4': 1, 'Ch5': None}; r4 chrono − base [0.1125, 0.1125, 0.1125] (ждём 0,1125), c00 0,15, прежние −0,015, [1][1] −0,6, new −0,03
+OK  мир 2: исходы {'Ch1': 1, 'Ch2': 0, 'Ch3': 0, 'Ch4': 0, 'Ch5': 1}; [1][1] решена {'base': 0, 'chrono': 4, 'chronoc': 0}
+OK  decide: строго выше порога — 1, верхний край не выше — 0, иначе None; nan и не «>» — None
+OK  замки (сид в двух файлах, нет сида, контроль без постоянного смещения, день 700, база с chrono, chrono без chrono, chrono с T 5, chrono с постоянным, нет сида 90 у базы, день 900, chrono с H 180, база с ms60, chronoc с другим lr, база lsb, chrono без сна dreamfresh, все ветви lsb, все ветви ms60) — все исходы None; без них замка нет
+OK  Ch0: {'сидов бит в бит (поля итога пилота)': 9, 'r4: база − пилот': [0.0, 0.0, 0.0], 'Ch0': 1}; пилот ниже на 0,05 по задаче 24 — 0; без сида 99 — None
+OK  main: --json пишет те же исходы, --pilot даёт Ch0
+OK  decide: порог по умолчанию — 0 (нижний край 0,0001 — уже 1)
+OK  meas: прежние — среднее первых 24 (не медиана)
+OK  исходы Ch1–Ch5: свои пары, меры и пороги [([('chrono − base', 'r4')], '>', None), ([('chrono − chronoc', 'r4')], '>', None), ([('chrono − base', 'old10')], '>', -0.02), ([('chrono − base', 'c00')], '>', None), ([('chronoc − base', 'r4')], '>', None)]
+OK  мир 3: неравные разности — 95-процентный интервал по всем 10 сидам [0.02, -0.0017, 0.0417] (ждём 0,02 ± 0.0217); [1][1] решена у сидов 90 и 99
+OK  Ch0: неравные разности — 95-процентный интервал по 10 сидам [0.01, -0.0117, 0.0317]; повтор сида в пилоте и нет сида базы — None
+OK  main: три папки заданий и три папки пилота — как одна; печатается каждый раздел
+OK  meas: r4 на 10 и 13 цифрах — среднее задач 24–27 своей длины при неравных задачах (0.2800 и 0.1950; ждём 0,28 и 0,195)
+OK  мир 1: r4 на 10 и 13 цифрах — в средних (r4 − 0,1 и r4 − 0,2) и в сравнениях (chrono − base 0,1125)
+OK  замок малыша по каждому ключу у всех ветвей разом, причина названа у каждой ветви (все ветви cell rnn, сид 90, все ветви H 180, сид 90, все ветви train_len 3, сид 90, все ветви order lsb, сид 90, все ветви dreamfresh 0, сид 90, все ветви без ключа cell, сид 99, все ветви без ключа H, сид 99, все ветви без ключа train_len, сид 99, все ветви без ключа order, сид 99, все ветви без ключа dreamfresh, сид 99, все ветви ms60, сид 99)
+OK  сверка ветвей сида по каждому прочему ключу cfg lab.py (12), лишнему и пропавшему ключу; сиды 90 и 99
+OK  CFG_REG — 17 ключей cfg пилота MATMUL-2 (= {**FULL, **CFG['g7_msb_df']} kid/lab.py; сверка с lab.py — в задании проверки)
+OK  полная сверка cfg: общая правка у всех ветвей по каждому прочему ключу (12), лишний и пропавший ключ, ms60 — у каждой ветви ровно одна причина с этим ключом
+OK  причина замка: все несовпавшие ключи ветви, по алфавиту (четыре ключа сразу; пустой cfg — все 17)
+OK  Ch0: пилот или база не как в регистрации (день, cfg, ключ chrono) — None с перечнем (пилот ms60, сид 97, пилот день 700, сид 90, пилот день 900, сид 98, весь пилот с lr 0,002, пилот с chrono, сид 99, база без ewc, сид 99, база день 799, сид 93); верный пилот — 1
+ИТОГ: самопроверка прошла
+замок []
+средние {"base": {"dot": 0.2346, "c00": 0.253, "c01": 0.2591, "c10": 0.3866, "c11": 0.8231, "r4": 0.2833, "new": 0.3913, "old10": 0.8568, "ign": 0.0635, "self": 0.0012, "r4_10": 0.264, "r4_13": 0.2551}, "chrono": {"dot": 0.2384, "c00": 0.2505, "c01": 0.2533, "c10": 0.3717, "c11": 0.785, "r4": 0.2785, "new": 0.3798, "old10": 0.8458, "ign": 0.063, "self": 0.0005, "r4_10": 0.2497, "r4_13": 0.2465}, "chronoc": {"dot": 0.2278, "c00": 0.2635, "c01": 0.26, "c10": 0.3729, "c11": 0.8063, "r4": 0.281, "new": 0.3861, "old10": 0.8431, "ign": 0.0653, "self": 0.0006, "r4_10": 0.263, "r4_13": 0.2455}}
+c11 решена (≥ 0,9 на длинах 4–7), сидов из 10 {"base": 4, "chrono": 3, "chronoc": 4}
+c11 в верхнем горбе (> 0,8 на длинах 4–7), сидов из 10 {"base": 5, "chrono": 3, "chronoc": 4}
+сравнения {"chrono − base": {"dot": [0.0037, -0.0206, 0.0281], "c00": [-0.0025, -0.0244, 0.0194], "c01": [-0.0059, -0.0418, 0.03], "c10": [-0.0149, -0.0464, 0.0167], "c11": [-0.0381, -0.2309, 0.1546], "r4": [-0.0049, -0.0231, 0.0133], "new": [-0.0115, -0.0504, 0.0273], "old10": [-0.011, -0.0236, 0.0016], "ign": [-0.0006, -0.0059, 0.0048], "self": [-0.0006, -0.0014, 0.0001], "r4_10": [-0.0142, -0.0368, 0.0083], "r4_13": [-0.0086, -0.029, 0.0117]}, "chronoc − base": {"dot": [-0.0069, -0.0249, 0.0112], "c00": [0.0105, -0.0137, 0.0347], "c01": [0.0009, -0.0375, 0.0392], "c10": [-0.0138, -0.0538, 0.0263], "c11": [-0.0169, -0.1717, 0.138], "r4": [-0.0023, -0.0217, 0.0171], "new": [-0.0052, -0.0348, 0.0243], "old10": [-0.0137, -0.0238, -0.0037], "ign": [0.0017, -0.0046, 0.0081], "self": [-0.0006, -0.0013, 0.0001], "r4_10": [-0.001, -0.0293, 0.0273], "r4_13": [-0.0096, -0.0386, 0.0193]}, "chrono − chronoc": {"dot": [0.0106, -0.0081, 0.0293], "c00": [-0.013, -0.0372, 0.0112], "c01": [-0.0067, -0.0305, 0.017], "c10": [-0.0011, -0.0263, 0.0241], "c11": [-0.0212, -0.1429, 0.1004], "r4": [-0.0026, -0.0126, 0.0074], "new": [-0.0063, -0.0345, 0.0219], "old10": [0.0027, -0.0122, 0.0177], "ign": [-0.0023, -0.0075, 0.0029], "self": [-0.0, -0.0007, 0.0006], "r4_10": [-0.0132, -0.0393, 0.0128], "r4_13": [0.001, -0.0249, 0.0269]}}
+исходы {"Ch1": null, "Ch2": null, "Ch3": null, "Ch4": null, "Ch5": null}
+база против пилота MATMUL-2 {"сидов бит в бит (поля итога пилота)": 6, "r4: база − пилот": [-0.0053, -0.0171, 0.0064], "Ch0": 1}

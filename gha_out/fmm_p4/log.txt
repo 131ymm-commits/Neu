@@ -1,0 +1,33 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+numpy 2.5.3
+gcc 15.2.0
+c++ Ubuntu clang version 21.1.8 (6ubuntu1)
+Python 3.13.18
+ядер 4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+2759daf7e9a694bcf05d2cc9bee1e1dd909e35a0
+fmm/flip.c — как в f5a74aa86ad3c503def4f1335c84329efb2a5768
+fmm/flip.py — как в f5a74aa86ad3c503def4f1335c84329efb2a5768
+fmm/flipcore.h — как в f5a74aa86ad3c503def4f1335c84329efb2a5768
+fmm/km_import.py — как в f5a74aa86ad3c503def4f1335c84329efb2a5768
+fmm/pilot.py — как в f5a74aa86ad3c503def4f1335c84329efb2a5768
+fmm/pool.c — как в f5a74aa86ad3c503def4f1335c84329efb2a5768
+fmm/scheme.py — как в f5a74aa86ad3c503def4f1335c84329efb2a5768
+fmm/test_flipcore.c — как в f5a74aa86ad3c503def4f1335c84329efb2a5768
+fmm/test_fmm.py — как в f5a74aa86ad3c503def4f1335c84329efb2a5768
+fmm/test_fmm_c.py — как в f5a74aa86ad3c503def4f1335c84329efb2a5768
+fmm/test_fmm_c_pins.json — как в f5a74aa86ad3c503def4f1335c84329efb2a5768
+fmm/test_fmm_r2.py — как в f5a74aa86ad3c503def4f1335c84329efb2a5768
+fmm/test_fmm_r2_pins.json — как в f5a74aa86ad3c503def4f1335c84329efb2a5768
+fmm/verify.py — как в f5a74aa86ad3c503def4f1335c84329efb2a5768
+задание: b455e5d0969ce9149564ec7c145f55d109165ccd3a1db06b71dd5e9d86fc1c36, последний коммит experiments/2026-12-15_FMM-01/jobs/fmm_p4.sh: 386e917e0e20522070728d17e0e8c57eb2c59b35
+main_mm.cpp: OK
+mm.cpp: OK
+pairSet.cpp: OK
+tensor.cpp: OK
+mm.hpp: OK
+pairSet.hpp: OK
+tensor.hpp: OK
+p4 критерий: описательно; все схемы прошли правду → прошёл

@@ -1,0 +1,12 @@
+cut S 12 2500 in 0.379 ood 0.301 joint 0.389
+cut S 12 5000 in 0.387 ood 0.320 joint 0.416
+cut S 12 7500 in 0.378 ood 0.311 joint 0.412
+cut S 12 10000 in 0.383 ood 0.315 joint 0.431
+cut S 12 12500 in 0.386 ood 0.317 joint 0.446
+cut S 12 15000 in 0.384 ood 0.319 joint 0.443
+cut S 12 17500 in 0.382 ood 0.325 joint 0.446
+cut S 12 20000 in 0.390 ood 0.315 joint 0.442
+cut S 12 22500 in 0.384 ood 0.311 joint 0.459
+cut S 12 25000 in 0.388 ood 0.312 joint 0.454
+cut S 12 27500 in 0.386 ood 0.319 joint 0.434
+cut S 12 30000 in 0.392 ood 0.318 joint 0.434 loss 0.392

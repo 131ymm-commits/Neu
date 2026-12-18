@@ -1,0 +1,10 @@
+points 31 steps 0.0 300000.0
+(a+b) mod 10                 AUCref 0.985 finref 1.000 | dFin -0.000 dAUC +0.000 FT +0.009 sdFT 0.038 sd_dAUC 0.001
+(a·b) mod 10                 AUCref 0.983 finref 1.000 | dFin +0.000 dAUC +0.002 FT +0.100 sdFT 0.067 sd_dAUC 0.001
+(a−b) mod 10                 AUCref 0.985 finref 1.000 | dFin +0.000 dAUC -0.000 FT -0.022 sdFT 0.034 sd_dAUC 0.001
+a > b                        AUCref 0.983 finref 1.000 | dFin -0.000 dAUC +0.000 FT +0.003 sdFT 0.127 sd_dAUC 0.002
+a ≡ b (mod 9)                AUCref 0.901 finref 0.914 | dFin +0.001 dAUC -0.000 FT -0.003 sdFT 0.037 sd_dAUC 0.003
+число переносов в a+b, до 9  AUCref 0.976 finref 0.998 | dFin -0.001 dAUC -0.007 FT -0.317 sdFT 0.142 sd_dAUC 0.003
+строка на столбец: Σ aₜ·bₜ m AUCref 0.843 finref 0.999 | dFin -0.008 dAUC -0.178 FT -1.341 sdFT 0.953 sd_dAUC 0.090
+2×2: (A·B)[0][0] mod 10      AUCref 0.696 finref 0.895 | dFin -0.207 dAUC -0.137 FT -0.486 sdFT 0.288 sd_dAUC 0.058
+mean8: dFin -0.0269 dAUC -0.0401 FT -0.2572

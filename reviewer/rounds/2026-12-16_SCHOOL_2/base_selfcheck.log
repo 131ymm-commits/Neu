@@ -1,0 +1,5 @@
+{"a": {"status": "alive", "first_fail": null, "sec": 82.1}, "r1": {"status": "alive", "first_fail": null, "sec": 131.6}}
+
+real	3m33.800s
+user	3m4.133s
+sys	0m26.575s

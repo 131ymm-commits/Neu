@@ -1,0 +1,1260 @@
+{
+ "n_pairs": 10,
+ "types": {
+  "False": 7,
+  "True": 3
+ },
+ "rows": {
+  "З1": {
+   "days": [
+    {
+     "k": 1,
+     "day_b": 6289,
+     "grows": true,
+     "pass": true,
+     "margin": 12.507938718013182
+    },
+    {
+     "k": 2,
+     "day_b": 6782,
+     "grows": false,
+     "pass": true,
+     "margin": 36.473211788066756
+    },
+    {
+     "k": 3,
+     "day_b": 7414,
+     "grows": false,
+     "pass": true,
+     "margin": 48.87291479323395
+    },
+    {
+     "k": 4,
+     "day_b": 7864,
+     "grows": false,
+     "pass": true,
+     "margin": 47.78045166663985
+    },
+    {
+     "k": 5,
+     "day_b": 8177,
+     "grows": true,
+     "pass": true,
+     "margin": 17.91998789721578
+    },
+    {
+     "k": 6,
+     "day_b": 8601,
+     "grows": false,
+     "pass": true,
+     "margin": 14.696851212684852
+    },
+    {
+     "k": 7,
+     "day_b": 8964,
+     "grows": false,
+     "pass": true,
+     "margin": 28.109922819537157
+    },
+    {
+     "k": 8,
+     "day_b": 9414,
+     "grows": true,
+     "pass": true,
+     "margin": 27.65022687346808
+    },
+    {
+     "k": 9,
+     "day_b": 9741,
+     "grows": false,
+     "pass": true,
+     "margin": 30.48311752696549
+    },
+    {
+     "k": 10,
+     "day_b": 10191,
+     "grows": false,
+     "pass": true,
+     "margin": 33.42816994760047
+    }
+   ],
+   "type_False": {
+    "k": 7,
+    "n": 7,
+    "raw": 1.0,
+    "jeff": 0.9375
+   },
+   "type_True": {
+    "k": 3,
+    "n": 3,
+    "raw": 1.0,
+    "jeff": 0.875
+   },
+   "all": {
+    "k": 10,
+    "n": 10,
+    "raw": 1.0,
+    "jeff": 0.9545454545454546
+   },
+   "alpha_day": 9.659341372218401e-05,
+   "power_both": {
+    "False-False": 0.87890625,
+    "False-True": 0.8203125,
+    "True-False": 0.8203125,
+    "True-True": 0.765625
+   },
+   "alpha_both": 9.330287574505005e-09,
+   "bits": {
+    "False-False": 26.48921249725397,
+    "False-True": 26.389676823703052,
+    "True-False": 26.389676823703052,
+    "True-True": 26.290141150152138
+   },
+   "margin_min": 12.507938718013182
+  },
+  "З2": {
+   "days": [
+    {
+     "k": 1,
+     "day_b": 6289,
+     "grows": true,
+     "pass": true,
+     "margin": 0
+    },
+    {
+     "k": 2,
+     "day_b": 6782,
+     "grows": false,
+     "pass": true,
+     "margin": 0
+    },
+    {
+     "k": 3,
+     "day_b": 7414,
+     "grows": false,
+     "pass": true,
+     "margin": 0
+    },
+    {
+     "k": 4,
+     "day_b": 7864,
+     "grows": false,
+     "pass": true,
+     "margin": 0
+    },
+    {
+     "k": 5,
+     "day_b": 8177,
+     "grows": true,
+     "pass": false,
+     "margin": -1
+    },
+    {
+     "k": 6,
+     "day_b": 8601,
+     "grows": false,
+     "pass": true,
+     "margin": 0
+    },
+    {
+     "k": 7,
+     "day_b": 8964,
+     "grows": false,
+     "pass": true,
+     "margin": 0
+    },
+    {
+     "k": 8,
+     "day_b": 9414,
+     "grows": true,
+     "pass": true,
+     "margin": 0
+    },
+    {
+     "k": 9,
+     "day_b": 9741,
+     "grows": false,
+     "pass": true,
+     "margin": 0
+    },
+    {
+     "k": 10,
+     "day_b": 10191,
+     "grows": false,
+     "pass": true,
+     "margin": 0
+    }
+   ],
+   "type_False": {
+    "k": 7,
+    "n": 7,
+    "raw": 1.0,
+    "jeff": 0.9375
+   },
+   "type_True": {
+    "k": 2,
+    "n": 3,
+    "raw": 0.6666666666666666,
+    "jeff": 0.625
+   },
+   "all": {
+    "k": 9,
+    "n": 10,
+    "raw": 0.9,
+    "jeff": 0.8636363636363636
+   },
+   "alpha_day": 0.005,
+   "power_both": {
+    "False-False": 0.87890625,
+    "False-True": 0.5859375,
+    "True-False": 0.5859375,
+    "True-True": 0.390625
+   },
+   "alpha_both": 2.5e-05,
+   "bits": {
+    "False-False": 15.101493570766486,
+    "False-True": 14.51653107004533,
+    "True-False": 14.51653107004533,
+    "True-True": 13.931568569324174
+   },
+   "margin_min": -1
+  },
+  "З3": {
+   "days": [
+    {
+     "k": 1,
+     "day_b": 6289,
+     "grows": true,
+     "pass": true,
+     "margin": 0.0300505900580611
+    },
+    {
+     "k": 2,
+     "day_b": 6782,
+     "grows": false,
+     "pass": true,
+     "margin": 0.04753091131986787
+    },
+    {
+     "k": 3,
+     "day_b": 7414,
+     "grows": false,
+     "pass": true,
+     "margin": 0.054955652044165366
+    },
+    {
+     "k": 4,
+     "day_b": 7864,
+     "grows": false,
+     "pass": true,
+     "margin": 0.0539534956815459
+    },
+    {
+     "k": 5,
+     "day_b": 8177,
+     "grows": true,
+     "pass": true,
+     "margin": 0.02874505217499696
+    },
+    {
+     "k": 6,
+     "day_b": 8601,
+     "grows": false,
+     "pass": true,
+     "margin": 0.03794297174797778
+    },
+    {
+     "k": 7,
+     "day_b": 8964,
+     "grows": false,
+     "pass": true,
+     "margin": 0.04193507757256871
+    },
+    {
+     "k": 8,
+     "day_b": 9414,
+     "grows": true,
+     "pass": true,
+     "margin": 0.03477396181267543
+    },
+    {
+     "k": 9,
+     "day_b": 9741,
+     "grows": false,
+     "pass": true,
+     "margin": 0.037724122826352666
+    },
+    {
+     "k": 10,
+     "day_b": 10191,
+     "grows": false,
+     "pass": true,
+     "margin": 0.040777483524463254
+    }
+   ],
+   "type_False": {
+    "k": 7,
+    "n": 7,
+    "raw": 1.0,
+    "jeff": 0.9375
+   },
+   "type_True": {
+    "k": 3,
+    "n": 3,
+    "raw": 1.0,
+    "jeff": 0.875
+   },
+   "all": {
+    "k": 10,
+    "n": 10,
+    "raw": 1.0,
+    "jeff": 0.9545454545454546
+   },
+   "alpha_day": 0.0001,
+   "power_both": {
+    "False-False": 0.87890625,
+    "False-True": 0.8203125,
+    "True-False": 0.8203125,
+    "True-True": 0.765625
+   },
+   "alpha_both": 1e-08,
+   "bits": {
+    "False-False": 26.389205950315937,
+    "False-True": 26.289670276765023,
+    "True-False": 26.289670276765023,
+    "True-True": 26.19013460321411
+   },
+   "margin_min": 0.02874505217499696
+  },
+  "З4": {
+   "days": [
+    {
+     "k": 1,
+     "day_b": 6289,
+     "grows": true,
+     "pass": true,
+     "margin": 45.5911702456601
+    },
+    {
+     "k": 2,
+     "day_b": 6782,
+     "grows": false,
+     "pass": true,
+     "margin": 69.81850334389901
+    },
+    {
+     "k": 3,
+     "day_b": 7414,
+     "grows": false,
+     "pass": true,
+     "margin": 69.13209406623754
+    },
+    {
+     "k": 4,
+     "day_b": 7864,
+     "grows": false,
+     "pass": true,
+     "margin": 63.05891215555089
+    },
+    {
+     "k": 5,
+     "day_b": 8177,
+     "grows": true,
+     "pass": true,
+     "margin": 17.772157144055996
+    },
+    {
+     "k": 6,
+     "day_b": 8601,
+     "grows": false,
+     "pass": true,
+     "margin": 22.46863828186025
+    },
+    {
+     "k": 7,
+     "day_b": 8964,
+     "grows": false,
+     "pass": true,
+     "margin": 27.81932217058752
+    },
+    {
+     "k": 8,
+     "day_b": 9414,
+     "grows": true,
+     "pass": false,
+     "margin": -16.996424195004124
+    },
+    {
+     "k": 9,
+     "day_b": 9741,
+     "grows": false,
+     "pass": false,
+     "margin": -1.907174675215493
+    },
+    {
+     "k": 10,
+     "day_b": 10191,
+     "grows": false,
+     "pass": true,
+     "margin": 1.9119239555587924
+    }
+   ],
+   "type_False": {
+    "k": 6,
+    "n": 7,
+    "raw": 0.8571428571428571,
+    "jeff": 0.8125
+   },
+   "type_True": {
+    "k": 2,
+    "n": 3,
+    "raw": 0.6666666666666666,
+    "jeff": 0.625
+   },
+   "all": {
+    "k": 8,
+    "n": 10,
+    "raw": 0.8,
+    "jeff": 0.7727272727272727
+   },
+   "alpha_day": 0.0001,
+   "power_both": {
+    "False-False": 0.66015625,
+    "False-True": 0.5078125,
+    "True-False": 0.5078125,
+    "True-True": 0.390625
+   },
+   "alpha_both": 1e-08,
+   "bits": {
+    "False-False": 25.976304195381083,
+    "False-True": 25.597792572127354,
+    "True-False": 25.597792572127354,
+    "True-True": 25.219280948873624
+   },
+   "margin_min": -16.996424195004124
+  },
+  "З5": {
+   "days": [
+    {
+     "k": 1,
+     "day_b": 6289,
+     "grows": true,
+     "pass": true,
+     "margin": 0.013279948285385547
+    },
+    {
+     "k": 2,
+     "day_b": 6782,
+     "grows": false,
+     "pass": true,
+     "margin": 0.009702541467131462
+    },
+    {
+     "k": 3,
+     "day_b": 7414,
+     "grows": false,
+     "pass": true,
+     "margin": 0.01793975454616081
+    },
+    {
+     "k": 4,
+     "day_b": 7864,
+     "grows": false,
+     "pass": true,
+     "margin": 0.012255815496397399
+    },
+    {
+     "k": 5,
+     "day_b": 8177,
+     "grows": true,
+     "pass": true,
+     "margin": 0.014954035925161792
+    },
+    {
+     "k": 6,
+     "day_b": 8601,
+     "grows": false,
+     "pass": true,
+     "margin": 0.024525703952701833
+    },
+    {
+     "k": 7,
+     "day_b": 8964,
+     "grows": false,
+     "pass": true,
+     "margin": 0.021249834299634233
+    },
+    {
+     "k": 8,
+     "day_b": 9414,
+     "grows": true,
+     "pass": true,
+     "margin": 0.029875729909041065
+    },
+    {
+     "k": 9,
+     "day_b": 9741,
+     "grows": false,
+     "pass": true,
+     "margin": 0.017631623307056414
+    },
+    {
+     "k": 10,
+     "day_b": 10191,
+     "grows": false,
+     "pass": true,
+     "margin": 0.014410922833077856
+    }
+   ],
+   "type_False": {
+    "k": 7,
+    "n": 7,
+    "raw": 1.0,
+    "jeff": 0.9375
+   },
+   "type_True": {
+    "k": 3,
+    "n": 3,
+    "raw": 1.0,
+    "jeff": 0.875
+   },
+   "all": {
+    "k": 10,
+    "n": 10,
+    "raw": 1.0,
+    "jeff": 0.9545454545454546
+   },
+   "alpha_day": 0.0001,
+   "power_both": {
+    "False-False": 0.87890625,
+    "False-True": 0.8203125,
+    "True-False": 0.8203125,
+    "True-True": 0.765625
+   },
+   "alpha_both": 1e-08,
+   "bits": {
+    "False-False": 26.389205950315937,
+    "False-True": 26.289670276765023,
+    "True-False": 26.289670276765023,
+    "True-True": 26.19013460321411
+   },
+   "margin_min": 0.009702541467131462
+  },
+  "З6": {
+   "days": [
+    {
+     "k": 1,
+     "day_b": 6289,
+     "grows": true,
+     "pass": true,
+     "margin": 0.15359376601555652
+    },
+    {
+     "k": 2,
+     "day_b": 6782,
+     "grows": false,
+     "pass": true,
+     "margin": 0.19852072799500053
+    },
+    {
+     "k": 3,
+     "day_b": 7414,
+     "grows": false,
+     "pass": true,
+     "margin": 0.295291906113471
+    },
+    {
+     "k": 4,
+     "day_b": 7864,
+     "grows": false,
+     "pass": true,
+     "margin": 0.21922128056671975
+    },
+    {
+     "k": 5,
+     "day_b": 8177,
+     "grows": true,
+     "pass": true,
+     "margin": 0.12448260716160642
+    },
+    {
+     "k": 6,
+     "day_b": 8601,
+     "grows": false,
+     "pass": true,
+     "margin": 0.29573215534018094
+    },
+    {
+     "k": 7,
+     "day_b": 8964,
+     "grows": false,
+     "pass": true,
+     "margin": 0.24085660022218358
+    },
+    {
+     "k": 8,
+     "day_b": 9414,
+     "grows": true,
+     "pass": true,
+     "margin": 0.27907032525099895
+    },
+    {
+     "k": 9,
+     "day_b": 9741,
+     "grows": false,
+     "pass": true,
+     "margin": 0.2863464325939751
+    },
+    {
+     "k": 10,
+     "day_b": 10191,
+     "grows": false,
+     "pass": true,
+     "margin": 0.29689211304579144
+    }
+   ],
+   "type_False": {
+    "k": 7,
+    "n": 7,
+    "raw": 1.0,
+    "jeff": 0.9375
+   },
+   "type_True": {
+    "k": 3,
+    "n": 3,
+    "raw": 1.0,
+    "jeff": 0.875
+   },
+   "all": {
+    "k": 10,
+    "n": 10,
+    "raw": 1.0,
+    "jeff": 0.9545454545454546
+   },
+   "alpha_day": 0.0005,
+   "power_both": {
+    "False-False": 0.87890625,
+    "False-True": 0.8203125,
+    "True-False": 0.8203125,
+    "True-True": 0.765625
+   },
+   "alpha_both": 2.5e-07,
+   "bits": {
+    "False-False": 21.74534976054121,
+    "False-True": 21.645814086990296,
+    "True-False": 21.645814086990296,
+    "True-True": 21.54627841343938
+   },
+   "margin_min": 0.12448260716160642
+  },
+  "П1": {
+   "days": [
+    {
+     "k": 1,
+     "day_b": 6289,
+     "grows": true,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 2,
+     "day_b": 6782,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 3,
+     "day_b": 7414,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 4,
+     "day_b": 7864,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 5,
+     "day_b": 8177,
+     "grows": true,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 6,
+     "day_b": 8601,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 7,
+     "day_b": 8964,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 8,
+     "day_b": 9414,
+     "grows": true,
+     "pass": false,
+     "margin": null
+    },
+    {
+     "k": 9,
+     "day_b": 9741,
+     "grows": false,
+     "pass": false,
+     "margin": null
+    },
+    {
+     "k": 10,
+     "day_b": 10191,
+     "grows": false,
+     "pass": false,
+     "margin": null
+    }
+   ],
+   "type_False": {
+    "k": 5,
+    "n": 7,
+    "raw": 0.7142857142857143,
+    "jeff": 0.6875
+   },
+   "type_True": {
+    "k": 2,
+    "n": 3,
+    "raw": 0.6666666666666666,
+    "jeff": 0.625
+   },
+   "all": {
+    "k": 7,
+    "n": 10,
+    "raw": 0.7,
+    "jeff": 0.6818181818181818
+   },
+   "alpha_day": null,
+   "power_both": {
+    "False-False": 0.47265625,
+    "False-True": 0.4296875,
+    "True-False": 0.4296875,
+    "True-True": 0.390625
+   },
+   "margin_min": null
+  },
+  "П2": {
+   "days": [
+    {
+     "k": 1,
+     "day_b": 6289,
+     "grows": true,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 2,
+     "day_b": 6782,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 3,
+     "day_b": 7414,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 4,
+     "day_b": 7864,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 5,
+     "day_b": 8177,
+     "grows": true,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 6,
+     "day_b": 8601,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 7,
+     "day_b": 8964,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 8,
+     "day_b": 9414,
+     "grows": true,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 9,
+     "day_b": 9741,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 10,
+     "day_b": 10191,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    }
+   ],
+   "type_False": {
+    "k": 7,
+    "n": 7,
+    "raw": 1.0,
+    "jeff": 0.9375
+   },
+   "type_True": {
+    "k": 3,
+    "n": 3,
+    "raw": 1.0,
+    "jeff": 0.875
+   },
+   "all": {
+    "k": 10,
+    "n": 10,
+    "raw": 1.0,
+    "jeff": 0.9545454545454546
+   },
+   "alpha_day": null,
+   "power_both": {
+    "False-False": 0.87890625,
+    "False-True": 0.8203125,
+    "True-False": 0.8203125,
+    "True-True": 0.765625
+   },
+   "margin_min": null
+  },
+  "П3": {
+   "days": [
+    {
+     "k": 1,
+     "day_b": 6289,
+     "grows": true,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 2,
+     "day_b": 6782,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 3,
+     "day_b": 7414,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 4,
+     "day_b": 7864,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 5,
+     "day_b": 8177,
+     "grows": true,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 6,
+     "day_b": 8601,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 7,
+     "day_b": 8964,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 8,
+     "day_b": 9414,
+     "grows": true,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 9,
+     "day_b": 9741,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 10,
+     "day_b": 10191,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    }
+   ],
+   "type_False": {
+    "k": 7,
+    "n": 7,
+    "raw": 1.0,
+    "jeff": 0.9375
+   },
+   "type_True": {
+    "k": 3,
+    "n": 3,
+    "raw": 1.0,
+    "jeff": 0.875
+   },
+   "all": {
+    "k": 10,
+    "n": 10,
+    "raw": 1.0,
+    "jeff": 0.9545454545454546
+   },
+   "alpha_day": null,
+   "power_both": {
+    "False-False": 0.87890625,
+    "False-True": 0.8203125,
+    "True-False": 0.8203125,
+    "True-True": 0.765625
+   },
+   "margin_min": null
+  },
+  "П4": {
+   "days": [
+    {
+     "k": 1,
+     "day_b": 6289,
+     "grows": true,
+     "pass": false,
+     "margin": null
+    },
+    {
+     "k": 2,
+     "day_b": 6782,
+     "grows": false,
+     "pass": false,
+     "margin": null
+    },
+    {
+     "k": 3,
+     "day_b": 7414,
+     "grows": false,
+     "pass": false,
+     "margin": null
+    },
+    {
+     "k": 4,
+     "day_b": 7864,
+     "grows": false,
+     "pass": false,
+     "margin": null
+    },
+    {
+     "k": 5,
+     "day_b": 8177,
+     "grows": true,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 6,
+     "day_b": 8601,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 7,
+     "day_b": 8964,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 8,
+     "day_b": 9414,
+     "grows": true,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 9,
+     "day_b": 9741,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 10,
+     "day_b": 10191,
+     "grows": false,
+     "pass": false,
+     "margin": null
+    }
+   ],
+   "type_False": {
+    "k": 3,
+    "n": 7,
+    "raw": 0.42857142857142855,
+    "jeff": 0.4375
+   },
+   "type_True": {
+    "k": 2,
+    "n": 3,
+    "raw": 0.6666666666666666,
+    "jeff": 0.625
+   },
+   "all": {
+    "k": 5,
+    "n": 10,
+    "raw": 0.5,
+    "jeff": 0.5
+   },
+   "alpha_day": null,
+   "power_both": {
+    "False-False": 0.19140625,
+    "False-True": 0.2734375,
+    "True-False": 0.2734375,
+    "True-True": 0.390625
+   },
+   "margin_min": null
+  },
+  "П5": {
+   "days": [
+    {
+     "k": 1,
+     "day_b": 6289,
+     "grows": true,
+     "pass": false,
+     "margin": null
+    },
+    {
+     "k": 2,
+     "day_b": 6782,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 3,
+     "day_b": 7414,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 4,
+     "day_b": 7864,
+     "grows": false,
+     "pass": false,
+     "margin": null
+    },
+    {
+     "k": 5,
+     "day_b": 8177,
+     "grows": true,
+     "pass": false,
+     "margin": null
+    },
+    {
+     "k": 6,
+     "day_b": 8601,
+     "grows": false,
+     "pass": false,
+     "margin": null
+    },
+    {
+     "k": 7,
+     "day_b": 8964,
+     "grows": false,
+     "pass": false,
+     "margin": null
+    },
+    {
+     "k": 8,
+     "day_b": 9414,
+     "grows": true,
+     "pass": false,
+     "margin": null
+    },
+    {
+     "k": 9,
+     "day_b": 9741,
+     "grows": false,
+     "pass": false,
+     "margin": null
+    },
+    {
+     "k": 10,
+     "day_b": 10191,
+     "grows": false,
+     "pass": false,
+     "margin": null
+    }
+   ],
+   "type_False": {
+    "k": 2,
+    "n": 7,
+    "raw": 0.2857142857142857,
+    "jeff": 0.3125
+   },
+   "type_True": {
+    "k": 0,
+    "n": 3,
+    "raw": 0.0,
+    "jeff": 0.125
+   },
+   "all": {
+    "k": 2,
+    "n": 10,
+    "raw": 0.2,
+    "jeff": 0.22727272727272727
+   },
+   "alpha_day": null,
+   "power_both": {
+    "False-False": 0.09765625,
+    "False-True": 0.0390625,
+    "True-False": 0.0390625,
+    "True-True": 0.015625
+   },
+   "margin_min": null
+  },
+  "П6": {
+   "days": [
+    {
+     "k": 1,
+     "day_b": 6289,
+     "grows": true,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 2,
+     "day_b": 6782,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 3,
+     "day_b": 7414,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 4,
+     "day_b": 7864,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 5,
+     "day_b": 8177,
+     "grows": true,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 6,
+     "day_b": 8601,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 7,
+     "day_b": 8964,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 8,
+     "day_b": 9414,
+     "grows": true,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 9,
+     "day_b": 9741,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    },
+    {
+     "k": 10,
+     "day_b": 10191,
+     "grows": false,
+     "pass": true,
+     "margin": null
+    }
+   ],
+   "type_False": {
+    "k": 7,
+    "n": 7,
+    "raw": 1.0,
+    "jeff": 0.9375
+   },
+   "type_True": {
+    "k": 3,
+    "n": 3,
+    "raw": 1.0,
+    "jeff": 0.875
+   },
+   "all": {
+    "k": 10,
+    "n": 10,
+    "raw": 1.0,
+    "jeff": 0.9545454545454546
+   },
+   "alpha_day": null,
+   "power_both": {
+    "False-False": 0.87890625,
+    "False-True": 0.8203125,
+    "True-False": 0.8203125,
+    "True-True": 0.765625
+   },
+   "margin_min": null
+  }
+ },
+ "series_alpha_both": 2.5289330287574507e-05,
+ "laws_with_level": [
+  "З1",
+  "З2",
+  "З3",
+  "З4",
+  "З5",
+  "З6"
+ ]
+}

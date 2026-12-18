@@ -1,0 +1,19 @@
+--- a/kid/test_ladder.py
++++ b/kid/test_ladder.py
+@@ -126,9 +126,13 @@
+ 
+ # 12. Повтор бит в бит; 13. замедленная копия делает 1/k шагов; 14. без тормозов важности нет; 15. маска R90dmg держит половину весов
+ a, _ = trained(91, days=2); b, _ = trained(91, days=2); check("12. два прогона совпадают бит в бит", L.fp(a) == L.fp(b))
+-for k_ in (2, 4):
+-    net = L.Net(np.random.default_rng(92), 90); st = L.new_state(); L.live_day(net, st, 92, 1, "R90", 0, L.AREAS[1], L.CHILD, .5, slow=k_)
+-    check(f"13. замедленная копия k = {k_}: шагов {net.t} из {2 * (L.DAY // L.B)}", net.t == 2 * (L.DAY // L.B) // k_)
++for k_ in (2, 4):  # замедление — целыми сутками: за 4 суток учатся 4/k, на каждую консолидацию — полные сутки шагов
++    ncons = [0]; _c = L.Net.consolidate
++    def _sc(s_, mem, r_, make=None, _c=_c): ncons[0] += 1; return _c(s_, mem, r_, make)
++    L.Net.consolidate = _sc; net = L.Net(np.random.default_rng(92), 90); st = L.new_state()
++    L.period(net, st, 92, 1, "R90", 4, L.AREAS[1], L.CHILD, .5, slow=k_); L.Net.consolidate = _c
++    check(f"13. замедленная копия k = {k_}: шагов {net.t} = {4 // k_} суток × {2 * (L.DAY // L.B)}, консолидаций {ncons[0]}",
++          net.t == (4 // k_) * 2 * (L.DAY // L.B) and ncons[0] == 4 // k_)
+ net = L.Net(np.random.default_rng(93), 90); L.live_day(net, L.new_state(), 93, 11, "LR90nb", 0, L.AREAS[1], [], 1., brakes=False)
+ check("14. без тормозов важность EWC не копится", net.fisher is None)
+ net = L.Net(np.random.default_rng(94), 90); rm = np.random.default_rng(95); net.mask = {k: (rm.random(v.shape) < .5).astype(np.float32) for k, v in net.p.items()}

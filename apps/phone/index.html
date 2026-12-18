@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ной-малыш</title>
+<meta name="claude:search" content="Научная установка Ной-малыш на телефоне: рекуррентная нейросеть, выращенная на сервере, читает числа по цифрам и продолжает учиться в браузере на задачах с правдой от кода. Дофамин как ошибка ожидания, боль как уверенная ошибка, любопытство, сны с удачами. Таблица незнания, самообмана и обобщения на 10-значные числа, журнал по дням.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mut:light-dark(#5a6070,#9aa0b0);--red:#c1121f;--blue:light-dark(#0b4f8a,#5aa0e0);--line:light-dark(#dde0e6,#262b35);--card:light-dark(#f4f5f8,#161a21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Georgia,serif;overflow-x:clip}
+main{max-width:720px;margin:auto;padding:12px 14px 24px}
+h1{font-size:28px;line-height:1.05;margin:4px 0}h2{font-size:18px;margin:18px 0 6px}
+.mut{color:var(--mut);font-size:14px}
+.k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}.k div{background:var(--card);border-radius:10px;padding:8px}.k b{display:block;font-size:20px}.k span{font-size:13px;color:var(--mut)}
+button,select,input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button.p{background:var(--red);color:#fff;border-color:var(--red)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:start}td+td,th+th{text-align:end}
+canvas{width:100%;height:160px;display:block;background:var(--card);border-radius:12px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--red);width:0}
+input{width:7em}
+</style></head><body><main>
+<h1>Ной-малыш</h1>
+<div class="mut" id="who"></div>
+<div class="k"><div><b id="kI">—</b><span>незнание</span></div><div><b id="kS">—</b><span>самообман</span></div><div><b id="kO">—</b><span>на 10-значных</span></div><div><b id="kD">—</b><span>дофамин / боль</span></div></div>
+<div class="row"><button class="p" id="go">Прожить день</button><button id="auto">Жить без остановки</button><button id="rep">Отчёт для Claude</button></div>
+<div class="bar"><i id="pg"></i></div><div class="mut" id="st"></div>
+<h2>Знания по задачам</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Задача</th><th>незнание</th><th>самообман</th><th>на 10-значных</th></tr></thead><tbody id="tb"></tbody></table></div>
+<h2>Журнал на телефоне</h2><canvas id="cv"></canvas>
+<div class="mut">Красная — незнание (до 7 цифр), синяя — доля ошибок на 10-значных числах.</div>
+<h2>Спросить</h2>
+<div class="row"><select id="qf"></select><input id="qa" type="number" value="48213" aria-label="a"><input id="qb" type="number" value="907" aria-label="b"><button id="ask">Ответ</button></div>
+<p id="ans"></p>
+<p class="mut">Мир 2: числа читаются по цифрам — в том порядке, в каком рос мозг на сервере (строка вверху: от младшей или от старшей цифры); одни и те же веса на каждой цифре. Учится на числах до 7 цифр, проверяется и на 10-значных. С kid6 уроков 29: к прежним 24 добавлено умножение матриц (строка на столбец и клетки 2×2 — матрица из последних 4 цифр числа), а мозг на входе в эти уроки дорос новыми нейронами с 90 до 180. Мозг растёт на сервере (GitHub Actions, kid/kid2.py), приложение при запуске берёт самый свежий из репозитория и учится дальше здесь: днём — задачи с правдой от кода, боль усиливает урок, любопытство выбирает, где он слабее; ночью снятся в основном удачи — у мозга со сном «новые числа» те же задачи той же длины, но с новыми числами. Состояние хранится в браузере этого телефона. Разработка, не опыт с вердиктом.</p>
+</main>
+<script>{
+const SRC='https://raw.githubusercontent.com/131ymm-commits/Neu/claude/practical-pasteur-86vf4h/gha_out/noah_phone/brain.json';
+let H=90;const C=10,TD=7,OD=10,DAY=1000,B=16,KEY='noy-kid6-mm',ORD0='msb',DF0=1; // H — число нейронов: из мозга (kid6 вырос до 180, kid/kid2.py KID_GROW), иначе 90; // GRU + длины 1–7 (KIDLAB-01); вне обучения — 10 цифр; ORD0, DF0 — порядок чтения и сон этой линии мозга, если сервер недоступен
+const isPr=a=>{if(a<2)return 0;for(let d=2;d*d<=a;d++)if(a%d==0)return 0;return 1},ds=a=>String(a).split('').reduce((s,c)=>s+ +c,0);
+const FAM=[['чётность a',(a,b)=>a%2],['a > b',(a,b)=>+(a>b)],['a mod 3',(a,b)=>a%3],['(a+b) mod 10',(a,b)=>(a+b)%10],['сумма цифр a mod 10',(a,b)=>ds(a)%10],['a mod 9',(a,b)=>a%9],['(a·b) mod 10',(a,b)=>(a%10)*(b%10)%10],['a простое',(a,b)=>isPr(a)],
+ ['(a−b) mod 10',(a,b)=>((a-b)%10+10)%10],['a mod 4',(a,b)=>a%4],['наибольшая цифра a',(a,b)=>Math.max(...String(a).split('').map(Number))],
+ ['сколько семёрок в a, до 9',(a,b)=>Math.min(9,String(a).split('7').length-1)],['a mod 11',(a,b)=>a%11<10?a%11:9],
+ ['a делится на b',(a,b)=>+(b>0&&a%b==0)],['НОД(a,b) = 1',(a,b)=>{let x=a,y=b;while(y){[x,y]=[y,x%y]}return +(x==1)}],
+ ['a + b ≥ 10^длины',(a,b)=>+(a+b>=10**Math.max(String(a).length,String(b).length))],
+ ['a mod 7',(a,b)=>a%7],['(a+b) mod 9',(a,b)=>(a+b)%9],['a mod 8',(a,b)=>a%8],['a — палиндром',(a,b)=>+(String(a)==String(a).split('').reverse().join(''))],
+ ['цифры a не убывают',(a,b)=>+(String(a)==String(a).split('').sort().join(''))],['последняя ненулевая цифра a',(a,b)=>a?+String(a).replace(/0+$/,'').slice(-1):0],
+ ['a ≡ b (mod 9)',(a,b)=>+(a%9==b%9)],['число переносов в a+b, до 9',(a,b)=>{let c=0,n=0;while(a||b){c=Math.floor((a%10+b%10+c)/10);n+=c;a=Math.floor(a/10);b=Math.floor(b/10)}return Math.min(n,9)}],
+ // ступень 4 — умножение матриц (MATMUL-2; kid/kid2.py, KID_TASKS=matmul): строка на столбец и клетки 2×2; матрица — последние 4 цифры числа: «1234» → [[1, 2], [3, 4]]
+ ['строка на столбец: Σ aₜ·bₜ mod 10',(a,b)=>{let s=0;while(a||b){s+=(a%10)*(b%10);a=Math.floor(a/10);b=Math.floor(b/10)}return s%10}],
+ ...[[0,0],[0,1],[1,0],[1,1]].map(([i,j])=>['2×2: (A·B)['+i+']['+j+'] mod 10',(a,b)=>{const M=x=>[[Math.floor(x/1000)%10,Math.floor(x/100)%10],[Math.floor(x/10)%10,x%10]],A=M(a),Q=M(b);return(A[i][0]*Q[0][j]+A[i][1]*Q[1][j])%10}]),
+ // школа Ноя, предмет 1 «место и счёт» (kid/subjects.py; коды 29–34 мира LADDER): цифры — по строке, от младшей; место — от младшей цифры, до 9
+ ['место наибольшей цифры a',(a,b)=>{const d=String(a).split('').reverse().map(Number);return Math.min(9,d.indexOf(Math.max(...d)))}],
+ ['сколько разрядов, где цифра a больше цифры b',(a,b)=>{const x=String(a).split('').reverse(),y=String(b).split('').reverse(),n=Math.max(x.length,y.length);let c=0;for(let t=0;t<n;t++)if(+(x[t]||0)>+(y[t]||0))c++;return Math.min(9,c)}],
+ ['число различных цифр a',(a,b)=>Math.min(9,new Set(String(a)).size)],
+ ['цифра a в разряде (b mod 7)',(a,b)=>{const s=String(a),k=b%7;return k<s.length?+s[s.length-1-k]:0}],
+ ['самая частая цифра a',(a,b)=>{const s=String(a);let best=0,bc=-1;for(let d=0;d<10;d++){const c=s.split(String(d)).length-1;if(c>bc){bc=c;best=d}}return best}],
+ ['место наименьшей цифры a',(a,b)=>{const d=String(a).split('').reverse().map(Number);return Math.min(9,d.indexOf(Math.min(...d)))}]];
+const F=FAM.length,IN=20+F,$=id=>document.getElementById(id);
+const mul=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const ri=(r,lo,hi)=>lo+Math.floor(r()*(hi-lo));
+let SH;const shapes=()=>{SH={Wz:[IN,H],Uz:[H,H],bz:[H],Wr:[IN,H],Ur:[H,H],br:[H],Wn:[IN,H],Un:[H,H],bn:[H],Wo:[H,C],bo:[C]}};
+// цифры чисел длины T в порядке чтения мозга: lsb — от младшей, msb — от старшей (как kid2.orient: время перевёрнуто)
+function seq(a,b,f,T){const xs=[];for(let t=0;t<T;t++)xs.push([Math.floor(a/10**t)%10,10+Math.floor(b/10**t)%10,20+f]);return S&&S.order=='msb'?xs.reverse():xs}
+function ex(r,f,T,exact){const lo=exact?10**(T-1):0;let a=ri(r,lo,10**T),b=ri(r,lo,10**T);if(f==7&&r()<.5)while(!isPr(a))a=ri(r,Math.max(lo,2),10**T);
+ return{xs:seq(a,b,f,T),y:FAM[f][1](a,b),a,b}}
+// сон «новые числа» (dreamfresh, как kid/kid2.py и kid/lab.py): та же задача и длина, числа ровно этой длины; память без чисел только у мозга с dreamfresh
+const dream=(r,m)=>m.xs?m:Object.assign(ex(r,m.f,m.T,true),{w:1});
+const dec=o=>{const s=atob(o.d),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Float32Array(u.buffer)};
+const enc64=a=>{const u=new Uint8Array(a.buffer);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
+let S,BRAIN=null;
+const fit=(k,a)=>{const n=SH[k].reduce((x,y)=>x*y,1);if(a.length>=n)return a;const b=new Float32Array(n);b.set(a);return b}; // новые задачи — новые строки Wz/Wr/Wn нулями, как kid2.grow
+function init(){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ const bo=BRAIN?BRAIN.order||'lsb':null,bdf=BRAIN?BRAIN.dreamfresh|0:null; // состояние, выросшее в другом порядке чтения, не подхватывать
+ const own=saved&&(!BRAIN||(saved.order||'lsb')==bo&&saved.brainDay>=BRAIN.day);H=own?saved.H||90:BRAIN?BRAIN.w.Wo.s[0]:H;shapes(); // H — из своего состояния или из мозга сервера
+ if(own){S=saved;for(const k in SH)S.p[k]=fit(k,dec({d:S.p[k]}))}
+ else{S={brainDay:BRAIN?BRAIN.day:0,stage:BRAIN?BRAIN.stage:0,sd:0,day:0,log:[],best:Array(F).fill(0),mood:0,p:{},order:bo||ORD0,df:bdf??DF0};const r=mul(1);
+  for(const k in SH){const n=SH[k].reduce((a,b)=>a*b,1);S.p[k]=BRAIN?fit(k,dec(BRAIN.w[k])):Float32Array.from({length:n},(_,i)=>k[0]=='b'?0:(r()*2-1)*Math.sqrt(3/SH[k][0]))}}
+ S.nb=S.nb||(own?(S.best||[]).length:(BRAIN?BRAIN.w.Wz.s[0]-20:F))||F;S.best=(S.best||[]).concat(Array(Math.max(0,F-(S.best||[]).length)).fill(0));S.order=S.order||'lsb';S.df=S.df|0;S.m={};S.v={};S.t=0;for(const k in SH){S.m[k]=new Float32Array(S.p[k].length);S.v[k]=new Float32Array(S.p[k].length)}S.mem=[]}
+function save(){try{const p={};for(const k in SH)p[k]=enc64(S.p[k]);localStorage.setItem(KEY,JSON.stringify({brainDay:S.brainDay,stage:S.stage,sd:S.sd,day:S.day,log:S.log,best:S.best,mood:S.mood,order:S.order,df:S.df,nb:S.nb,H,p}))}catch(e){$('st').textContent='Браузер не дал сохранить состояние.'}}
+const sg=v=>1/(1+Math.exp(-v));
+// GRU как kid/gru.py: z=σ(xWz+hUz+bz), r=σ(xWr+hUr+br), n=tanh(xWn+(r·h)Un+bn), h'=(1−z)n+zh; x — три единицы (цифра a, цифра b, задача)
+function fwd(xs){const p=S.p;let h=new Float32Array(H);const cache=[];
+ for(const x of xs){const z=new Float32Array(H),r=new Float32Array(H),n=new Float32Array(H),rh=new Float32Array(H),hn=new Float32Array(H);
+  for(let j=0;j<H;j++){let a=p.bz[j],c=p.br[j];for(const q of x){a+=p.Wz[q*H+j];c+=p.Wr[q*H+j]}for(let i=0;i<H;i++)if(h[i]){a+=h[i]*p.Uz[i*H+j];c+=h[i]*p.Ur[i*H+j]}z[j]=sg(a);r[j]=sg(c)}
+  for(let i=0;i<H;i++)rh[i]=r[i]*h[i];
+  for(let j=0;j<H;j++){let a=p.bn[j];for(const q of x)a+=p.Wn[q*H+j];for(let i=0;i<H;i++)if(rh[i])a+=rh[i]*p.Un[i*H+j];n[j]=Math.tanh(a);hn[j]=(1-z[j])*n[j]+z[j]*h[j]}
+  cache.push({x,h,z,r,n,rh});h=hn}
+ const z=new Float32Array(C);let mx=-1e9;for(let c=0;c<C;c++){let s=p.bo[c];for(let i=0;i<H;i++)s+=h[i]*p.Wo[i*C+c];z[c]=s;if(s>mx)mx=s}
+ let t=0;for(let c=0;c<C;c++){z[c]=Math.exp(z[c]-mx);t+=z[c]}for(let c=0;c<C;c++)z[c]/=t;return{cache,hT:h,P:z}}
+function grads(batch){const g={};for(const k in SH)g[k]=new Float32Array(S.p[k].length);const p=S.p,n_=batch.length;
+ const mv=(d,U,out)=>{for(let i=0;i<H;i++){let s=0;for(let j=0;j<H;j++)s+=d[j]*U[i*H+j];out[i]+=s}};
+ const outer=(a,d,G)=>{for(let i=0;i<H;i++){const ai=a[i];if(ai)for(let j=0;j<H;j++)G[i*H+j]+=ai*d[j]}};
+ for(const e of batch){const{cache,hT,P}=fwd(e.xs),d=P.map((q,c)=>(q-(c==e.y))*e.w/n_);let dh=new Float32Array(H);
+  for(let i=0;i<H;i++){let s=0;for(let c=0;c<C;c++){g.Wo[i*C+c]+=hT[i]*d[c];s+=d[c]*p.Wo[i*C+c]}dh[i]=s}for(let c=0;c<C;c++)g.bo[c]+=d[c];
+  for(let t=cache.length-1;t>=0;t--){const{x,h,z,r,n,rh}=cache[t],dhp=new Float32Array(H),dan=new Float32Array(H),daz=new Float32Array(H),dar=new Float32Array(H),drh=new Float32Array(H);
+   for(let j=0;j<H;j++){dhp[j]=dh[j]*z[j];dan[j]=dh[j]*(1-z[j])*(1-n[j]*n[j]);daz[j]=dh[j]*(h[j]-n[j])*z[j]*(1-z[j])}
+   for(let j=0;j<H;j++){g.bn[j]+=dan[j];g.bz[j]+=daz[j];for(const q of x){g.Wn[q*H+j]+=dan[j];g.Wz[q*H+j]+=daz[j]}}
+   outer(rh,dan,g.Un);outer(h,daz,g.Uz);mv(dan,p.Un,drh);
+   for(let i=0;i<H;i++){dar[i]=drh[i]*h[i]*r[i]*(1-r[i]);dhp[i]+=drh[i]*r[i]}
+   for(let j=0;j<H;j++){g.br[j]+=dar[j];for(const q of x)g.Wr[q*H+j]+=dar[j]}
+   outer(h,dar,g.Ur);mv(daz,p.Uz,dhp);mv(dar,p.Ur,dhp);dh=dhp}}
+ return g}
+function step(batch,lr){const g=grads(batch);
+ let nr=0;for(const k in g)for(const v of g[k])nr+=v*v;nr=Math.sqrt(nr);const sc=nr>5?5/nr:1;
+ S.t++;const c1=1-.9**S.t,c2=1-.999**S.t;for(const k in SH){const p=S.p[k],m=S.m[k],v=S.v[k],gk=g[k];for(let i=0;i<p.length;i++){const gi=gk[i]*sc;m[i]=.9*m[i]+.1*gi;v[i]=.999*v[i]+.001*gi*gi;p[i]-=lr*(m[i]/c1)/(Math.sqrt(v[i]/c2)+1e-8)}}}
+let TESTS;function mkTests(){const r=mul(12345);TESTS=FAM.map((_,f)=>({in:[1,2,3,4,5,6,7].flatMap(T=>Array.from({length:15},()=>ex(r,f,T,true))),out:Array.from({length:50},()=>ex(r,f,OD,true))}))}
+const am=P=>{let a=0;for(let k=1;k<C;k++)if(P[k]>P[a])a=k;return a};
+function evalAll(){return TESTS.map(T=>{let ok=0,c=0,o=0;for(const e of T.in){const{P}=fwd(e.xs),a=am(P);ok+=a==e.y;c+=P[a]}for(const e of T.out)o+=am(fwd(e.xs).P)==e.y;
+ const acc=ok/T.in.length;return{acc,self:Math.max(0,c/T.in.length-acc),ood:o/T.out.length}})}
+const tick=()=>new Promise(r=>setTimeout(r,0));let busy=false,auto=false,dop=0,pain=0;
+async function live(){if(busy)return;busy=true;const r=mul(Date.now()),st=S.stage;let ev=evalAll();
+ const err=ev.slice(0,st+1).map(e=>1-e.acc+e.self+.02),tot=err.reduce((a,b)=>a+b,0);
+ const pick=()=>{if(r()<.6)return st;let u=r()*tot;for(let f=0;f<=st;f++){u-=err[f];if(u<=0)return f}return st};
+ for(let i=0;i<DAY;i+=B){const T=1+Math.floor(r()*TD),batch=[];for(let j=0;j<B;j++){const f=pick(),e=ex(r,f,T),{P}=fwd(e.xs),a=am(P),ok=+(a==e.y),cf=P[a],rpe=ok-cf,pn=(1-ok)*cf;
+   dop=.98*dop+.02*rpe;pain=.98*pain+.02*pn;S.mood=.999*S.mood+.001*rpe;e.w=1+2*pn;batch.push(e);const pr=.05+2*Math.max(0,rpe)+.5*pn;S.mem.push(S.df?{f,T,w:1,pr}:{xs:e.xs,y:e.y,w:1,pr})}
+  step(batch,2e-4*(1-.5*i/DAY)*(S.mood>0?1.2:1));if(i%(B*4)==0){$('pg').style.width=(50*i/DAY)+'%';$('st').textContent='День: решает задачи…';await tick()}}
+ if(S.mem.length>4000)S.mem=S.mem.sort((a,b)=>b.pr*Math.random()-a.pr*Math.random()).slice(0,4000);
+ const tp=S.mem.reduce((s,m)=>s+m.pr,0);
+ for(let i=0;i<DAY;i+=B){const batch=[];for(let j=0;j<B;j++){let u=r()*tp,m;for(m of S.mem){u-=m.pr;if(u<=0)break}batch.push(dream(r,m));m.pr*=.9}
+  step(batch,1e-4);if(i%(B*4)==0){$('pg').style.width=(50+50*i/DAY)+'%';$('st').textContent=S.df?'Ночь: снятся задачи удач с новыми числами…':'Ночь: снятся удачи…';await tick()}}
+ ev=evalAll();S.day++;for(let f=0;f<=st;f++)S.best[f]=Math.max(S.best[f],ev[f].acc);
+ const seen=ev.slice(0,st+1),m=k=>seen.reduce((s,e)=>s+e[k],0)/seen.length;
+ S.log.push({d:S.day,ig:1-m('acc'),sd:m('self'),ood:m('ood'),fg:seen.reduce((s,e,f)=>s+S.best[f]-e.acc,0)/seen.length,dop,pain,per:seen.map(e=>+(1-e.acc).toFixed(3))});
+ if(S.log.length>2000)S.log.shift();
+ S.sd=(S.sd||0)+1;if(st<Math.min(F,S.nb)-1&&(ev[st].acc>=.9||S.sd>=15)){S.stage++;S.sd=0}
+ $('pg').style.width='0';busy=false;save();draw(ev);if(auto)setTimeout(live,50)}
+const f3=v=>v.toFixed(3);
+function draw(ev=evalAll()){const st=S.stage,L=S.log[S.log.length-1];
+ $('who').textContent=`Мир 2. Мозг с сервера: день ${S.brainDay}, нейронов ${H}. На телефоне: день ${S.day}. Урок: «${FAM[st][0]}». Читает ${S.order=='msb'?'от старшей':'от младшей'} цифры${S.df?', во сне — новые числа':''}.`;
+ const seen=ev.slice(0,st+1),m=k=>seen.reduce((s,e)=>s+e[k],0)/seen.length;
+ $('kI').textContent=f3(1-m('acc'));$('kS').textContent=f3(m('self'));$('kO').textContent=Math.round(m('ood')*100)+'%';$('kD').textContent=L?`${L.dop.toFixed(2)} / ${L.pain.toFixed(2)}`:'—';
+ $('tb').innerHTML=ev.map((e,f)=>f>st?`<tr><td>${FAM[f][0]}</td><td colspan="3" class="mut">ещё не открыта</td></tr>`:`<tr><td>${FAM[f][0]}</td><td>${f3(1-e.acc)}</td><td>${f3(e.self)}</td><td>${Math.round(e.ood*100)}%</td></tr>`).join('');
+ if(!busy&&!/Связь|Сервер/.test($('st').textContent))$('st').textContent='Готов.';chart()}
+function chart(){const cv=$('cv'),w=cv.clientWidth,h=cv.clientHeight;if(!w||!S)return;const d=devicePixelRatio||1;cv.width=w*d;cv.height=h*d;const g=cv.getContext('2d');g.scale(d,d);
+ const L=S.log,n=Math.max(5,L.length),X=i=>34+(w-44)*i/(n-1),Y=v=>10+(h-30)*(1-v);
+ g.font='12px serif';g.fillStyle=getComputedStyle(document.body).color;g.fillText('1',0,14);g.fillText('0',0,h-20);g.fillText(L.length?'дни на телефоне':'Ещё ни одного дня на телефоне.',40,h-5);
+ for(const[f,c]of[[p=>p.ig,'#c1121f'],[p=>1-p.ood,'#3b82c4']]){g.strokeStyle=c;g.lineWidth=2;g.beginPath();L.forEach((p,i)=>g[i?'lineTo':'moveTo'](X(i),Y(f(p))));g.stroke()}}
+new ResizeObserver(chart).observe($('cv'));
+$('qf').innerHTML=FAM.map((f,i)=>`<option value="${i}">${f[0]}</option>`).join('');
+$('ask').onclick=()=>{const f=+$('qf').value,a=Math.max(0,Math.min(99999,+$('qa').value|0)),b=Math.max(0,Math.min(99999,+$('qb').value|0)),T=Math.max(String(a).length,String(b).length),xs=seq(a,b,f,T);
+ const{P}=fwd(xs),k=am(P),y=FAM[f][1](a,b);
+ $('ans').textContent=`Малыш: ${k} (уверен на ${Math.round(P[k]*100)}%). Правда от кода: ${y}. ${k==y?'Верно.':'Ошибся.'}${T>TD?' Числа длиннее, чем в обучении.':''}`};
+$('go').onclick=live;$('auto').onclick=e=>{auto=!auto;e.target.textContent=auto?'Остановить':'Жить без остановки';if(auto)live()};
+$('rep').onclick=async()=>{const L=S.log.slice(-10),t=`Ной-малыш (мир 2), отчёт телефона: мозг сервера день ${S.brainDay}, дней на телефоне ${S.day}, урок ${S.stage}, чтение ${S.order}, сон ${S.df?'новые числа':'повтор'}.\n`+L.map(p=>`д${p.d}: незн ${p.ig.toFixed(3)} самообм ${p.sd.toFixed(3)} 10-значные ${p.ood.toFixed(3)} забыв ${p.fg.toFixed(3)} по задачам ${p.per.join(' ')}`).join('\n');
+ try{await navigator.clipboard.writeText(t);$('st').textContent='Отчёт скопирован — вставьте его в чат с Claude.'}catch(e){$('ans').textContent=t}};
+(async()=>{$('st').textContent='Связываюсь с сервером…';try{const r=await fetch(SRC+'?t='+Date.now(),{cache:'no-store'});if(r.ok)BRAIN=await r.json()}catch(e){}
+ init();mkTests();draw();$('st').textContent=BRAIN?`Связь есть: мозг сервера — день ${BRAIN.day}.`:'Сервер недоступен: живу на своём.';
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}})()}</script></body></html>

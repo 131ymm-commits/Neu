@@ -1,0 +1,45 @@
+--- a/fmm/km_import.py	2026-12-15 23:16:50.428372141 +0000
++++ b/fmm/km_import.py	2026-12-15 23:16:50.439766151 +0000
+@@ -23,8 +23,10 @@
+ 
+ 
+ def split_term(line):
+-    """Строка → три множителя: снять общий знак и внешние скобки вокруг всего произведения, разрезать по «*» верхнего уровня."""
+-    line = line.strip()
++    """Строка → три множителя: снять общий знак и внешние скобки вокруг всего произведения, разрезать по «*» верхнего уровня.
++    Нулевой множитель код KM 2023 пишет как «)» (writeMatrix, mm.cpp: «(» затирается seekp(-1)): «)*(b11)*(c11)», «(a11)*)*(c11)»,
++    «(a11)*(b11)*)» — читается как пустой множитель «()», то есть нуль (правка р2 проверяющего, находка 1)."""
++    line = re.sub(r'(^|\*)\s*\)', r'\1()', line.strip())
+     while True:
+         line = line.lstrip('+-').strip()
+         if not line.startswith('('): break
+@@ -42,7 +44,7 @@
+         else: cur += ch
+     parts.append(cur)
+     parts = [x.strip() for x in parts if x.strip()]
+-    if len(parts) != 3 or not all(re.search(L, x) for x, L in zip(parts, 'abc')):
++    if len(parts) != 3 or not all(re.search(L, x) or x.replace(' ', '') == '()' for x, L in zip(parts, 'abc')):
+         raise ValueError(f"не три множителя a, b, c: {line!r}")
+     return parts
+ 
+--- a/fmm/pilot.py	2026-12-15 23:16:50.428381582 +0000
++++ b/fmm/pilot.py	2026-12-15 23:16:50.439983633 +0000
+@@ -160,10 +160,15 @@
+         name, rank = lines[-1].rsplit(",", 1); prev = cur; cur = os.path.join(work, name.strip()); rank = int(rank)
+         if rank < best: best, best_file = rank, cur; traj.append((rank, round(time.time() - t0, 3), calls))
+         if prev not in (best_file, cur) and os.path.basename(prev) != "start.exp": os.remove(prev)
+-    terms = [t for t in K.load_exp(best_file, n, m, p) if all(t)]
+-    ok = S.check_z2(terms, n, m, p) and S.check_z2_random(terms, n, m, p) and len(terms) == best
++    try:  # правка р2 проверяющего, находка 1: неразборный вывод KM — провал правды этого прогона, а не падение всей части без json
++        allt = K.load_exp(best_file, n, m, p)
++    except Exception as e:  # noqa: BLE001
++        allt, err = [], (err + " | разбор: " + repr(e))[-300:]
++    terms = [t for t in allt if all(t)]  # нулевые строки KM (их ранг их считает) — не слагаемые
++    ok = bool(allt) and S.check_z2(terms, n, m, p) and S.check_z2_random(terms, n, m, p) and len(allt) == best
+     shutil.copy(best_file, keep)
+-    return {"code": "KM2023", "seed": seed0, "calls": calls, "wall": round(time.time() - t0, 3), "best": best, "ok": ok,
++    return {"code": "KM2023", "seed": seed0, "calls": calls, "wall": round(time.time() - t0, 3), "best": len(terms) if ok else best,
++            "best_reported": best, "zero_rows": len(allt) - len(terms), "ok": ok,
+             "best_irreducible": V.irreducible(terms), "traj_rank_sec_calls": traj, "error": err}
+ 
+ 

@@ -1,0 +1,2 @@
+ревизия b02823ecdb7ae041785ac86edb42e27675577e7f
+Model name:                              Intel(R) Xeon(R) 6975P-C

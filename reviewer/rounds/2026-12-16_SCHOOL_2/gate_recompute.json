@@ -1,0 +1,71 @@
+{
+ "day1_v2": {
+  "gates_mine": [
+   true,
+   true,
+   true,
+   false,
+   true
+  ],
+  "gates_code": [
+   true,
+   true,
+   true,
+   false,
+   true
+  ],
+  "same": true,
+  "switch_mine": {
+   "mastery": false,
+   "stall_today": false,
+   "stall_prev": null,
+   "switch": false,
+   "delta": 0.710625,
+   "min": 0.03749999999999998
+  },
+  "switch_same": true
+ },
+ "day2": {
+  "gates_mine": [
+   true,
+   true,
+   true,
+   false,
+   true
+  ],
+  "gates_code": [
+   true,
+   true,
+   true,
+   false,
+   true
+  ],
+  "same": true,
+  "switch_mine": {
+   "mastery": false,
+   "stall_today": false,
+   "stall_prev": false,
+   "switch": false,
+   "delta": 0.048125000000000084,
+   "min": 0.048750000000000016
+  },
+  "switch_same": true
+ },
+ "kid6_subj1_over_len": {
+  "mean": -0.18416666666666667,
+  "per_task": [
+   -0.1225,
+   -0.2213,
+   -0.3425,
+   -0.2,
+   -0.0613,
+   -0.1575
+  ]
+ },
+ "G4p_floor_vs_kid6": -0.20416666666666666,
+ "day2_subj1_over_len_mean": 0.5745833333333333,
+ "day1_old_fields_equal": {
+  "mismatches": 0,
+  "first": []
+ }
+}

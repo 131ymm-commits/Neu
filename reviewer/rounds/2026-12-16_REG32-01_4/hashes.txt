@@ -1,0 +1,35 @@
+# Хеши проверяемых файлов (git hash-object по снимку git archive f9b1f8b7; код = ea093902)
+# предмет: f9b1f8b7dfedfc8bee9bda1588e05468c718277d (README), ea0939023aa00dc9715995464beb9040a05bdf0b (код), efa8608d1783fec9e96c23a144aa98ca2d95b29c (задания сида 90)
+7cea80cfccf07e365589c5d5c18e9cb8a0e9205f  experiments/2026-12-16_REG32-01/README.md
+344abcb9ce3504c714e5d768b9db921974548de3  kid/reg32.py
+70531681d428108f3916dfdf4ba8e792979ab4dc  kid/reg32_read.py
+6b6b1d07828d9a6299d3d0bd5408a9a881ece1e5  kid/test_reg32_r1.py
+d56177018dde3bd9336716646321044b27b06676  kid/test_reg32_r2.py
+c02f544f4f13989fbfaf8e57bf87f1eabbeb118a  kid/test_reg32_r3.py
+69ddb8d1c6d7b28e1407001285bbda967aebc0b6  kid/test_reg32_read_r1.py
+6793afbb588aeb2030116fd845583c268789b147  kid/test_reg32_read_r2.py
+9555142f81d68bdc8e5692e75dd0bf1c6e2720e1  kid/test_reg32_read_r3.py
+73bcb59a9b8f8356ef0ae4b17d83ad63d58d3f8d  kid/test_reg32_boundary_r1.py
+f89a073070ff15cc6207f5bc103328df7c991eb7  kid/gru.py
+c7a72d38cd6e5bdf97c0936a9bd0972f8e01b65d  kid/tstat.py
+9975576a29d7d5b79f2e440f393e36a14a0a695a  kid/probe32.py
+b711db0aa34e5e7d8a93aa33be8992bf802c9949  kid/subjects.py
+3bccbcf595a287a91b92672383a87d5ee801c4e6  experiments/2026-12-16_REG32-01/jobs/make_pilot.py
+ca20ad3d6f25562ab28bf07c5a4753d92281b1ee  experiments/2026-12-16_REG32-01/jobs/test_make_pilot_r1.py
+c8b1cb10e5f127026a12ddf0e486adde641c937e  experiments/2026-12-16_REG32-01/jobs/test_make_pilot_r2.py
+1af759e86547e6f72b09021da1851a97f379e14c  experiments/2026-12-16_REG32-01/jobs/test_make_pilot_r3.py
+82dcf10640bff87b0e940b04d3f9d19519afde67  experiments/2026-12-16_REG32-01/table_null/table_null_mc.py
+c94bbd713a324b9595f09ff0a8c0492c8c0afe25  gha_out/reg32_tnull3/table_null_mc_r3.txt
+5ba075671bdc8e048ca19ab74daf329a25b1e68c  gha_out/reg32_tnull3/log.txt
+753e40c98c1b66b1ab323208ce22daa03e7f459e  gha_out/reg32_tnull3/revision.txt
+48ae1ef615051bb1fc6a8be237606491262bc3e2  gha_out/reg32_tnull3/selftest_read.txt
+0592c844b7f9e18d97b23e9b2e969036b1caa2f5  gha_par/reg32_p90.sh
+b4a2ee313f1704d0815658f913f88f539041928a  gha_par/reg32_q90.sh
+edaace8a9e37886195dfc71a940aeb755b94b0ad  gha_par/reg32_l90.sh
+e94c0cdc043c58c238fa44fd722518e31a586673  gha_par/reg32_tnull3.sh
+b5fdd1eceaa69cf9c42abfffad5c8121b1a6b559  journal/ERRORS.md
+0bf6050d30ae5e0a9871d1885f523415603bbd2e  .github/workflows/neu-par.yml
+4740e0c0684096f3e1c813eda0ad9cdfe59b85ea  experiments/2026-12-16_REG32-01/mutants_z1/run_mut_r3fix.py
+5a81928b0bacb0bac15db11cf980c8e1b1e15d93  experiments/2026-12-16_REG32-01/mutants_z1/log_r3fix_gen.txt
+35945f003deedfd979e362e7a1ccd22fa37aa1f9  experiments/2026-12-16_REG32-01/mutants_z1/log_r3fix_read.txt
+53e746b043dc977c99e8346cf6f828cc73f37917  experiments/2026-12-16_REG32-01/mutants_z1/log_r3fix_read_v2.txt

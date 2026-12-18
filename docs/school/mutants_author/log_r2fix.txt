@@ -1,0 +1,33 @@
+A01	убит	свежие наборы = основные	test_school_r2fix: F4
+A02	убит	свежие — первого предмета	test_school_r2fix: F4б
+A03	убит	свежие — слитое угадывание	test_school_r2fix: F4
+A04	убит	освоение: или вместо и	test_school_r2fix: F3
+A05	убит	свежие чужих кодов считаются	test_school_r2fix: F3
+A06	убит	свежие — среднее, а не минимум	test_school_r2fix: F3
+A07	убит	пол — min(опора, уход)	test_school_r2fix: F1,F2
+A08	убит	пол без 0,02	test_school_r2fix: F1,F2
+A09	убит	уровень ухода не находится (ключ-число)	test_school_r2fix: F1,F2
+A10	убит	уход пишется под текущим предметом	test_school_r2fix: F2
+A11	убит	уровни ухода не переносятся	test_school_r2fix: F2
+A12	убит	уход по застою дня, а не по смене	test_school_r2fix: F2
+A13	убит	первый день на ступени на 1 раньше	test_school_r2fix: F5
+A14	убит	всего дней — и не на последней ступени	test_school_r2fix: F5
+A15	убит	Г4п по минимуму	test_noah_r2.py: S2г (моя жива)
+A16	убит	награда всегда	test_school_r2fix: F6
+A17	убит	срок 15 дней — без награды	test_school_r2fix: F6
+A18	убит	без пометки no_reward	test_school_r2fix: F6
+A19	убит	правило и без школы (не как kid2)	test_noah_r1.py: G (моя жива)
+A20	убит	пересчёт _v2 не нужен	test_school_r2fix: F7
+A21	убит	смена предмета не учитывается	test_school_r2fix: F7б
+A22	убит	бюджет до 170	test_school_r2fix: F7
+A23	убит	опора не сверяется	test_school_r2fix: F7
+A24	убит	новый рост при том же предмете	test_school_r2fix: F7б
+A25	убит	страница не сверяется	test_school_r2fix: F7б
+A26	убит	сводка того мозга — без урока	test_school_r2fix: F7б
+A27	убит	рост проверяется по вчерашнему	test_school_r2fix: F7б
+A28	убит	день снова по часам	test_school_r2fix: F8
+A29	убит	любой день — полный	test_school_r2fix: F8
+A30	убит	цепочка не останавливает	test_school_r2fix: F8б
+A31	убит	моя самопроверка не в задании	test_school_r2fix: F8б
+A32	ЖИВ	номер дня с нулём	
+итог: мутантов 32, убиты 31, живы 1 ['A32'], не применены 0 []

@@ -1,0 +1,1 @@
+папки ветвей: gha_out/ksoc01_talk10 gha_out/ksoc01_cut10 gha_out/ksoc01_shuffle10 gha_out/ksoc01_solo

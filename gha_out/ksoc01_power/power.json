@@ -1,0 +1,43 @@
+{
+ "alpha_each": 0.0125,
+ "n": 12,
+ "t_quantile": 2.5930926825393508,
+ "hyp": {
+  "H1 синергия: talk10 − cut10 (длины 1–7)": {
+   "wave1_mean": 0.29038318452380957,
+   "wave1_sd": 0.023087593366358763,
+   "n_wave1": 12,
+   "threshold": 0.1,
+   "sie": 0.15,
+   "power_at_sie": 0.999995,
+   "power_at_wave1": 1.0
+  },
+  "H2 опора на смысл: talk10 − он же с речью чужого примера": {
+   "wave1_mean": 0.3117745535714285,
+   "wave1_sd": 0.022609569817577765,
+   "n_wave1": 12,
+   "threshold": 0.1,
+   "sie": 0.15,
+   "power_at_sie": 1.0,
+   "power_at_wave1": 1.0
+  },
+  "H3 неспецифичность: shuffle10 − cut10": {
+   "wave1_mean": -0.001767113095238096,
+   "wave1_sd": 0.00373928094325579,
+   "n_wave1": 12,
+   "threshold": 0.02,
+   "sie": 0.0,
+   "power_at_sie": 1.0,
+   "power_at_wave1": 1.0
+  },
+  "H4 цена уровня: solo − talk10": {
+   "wave1_mean": 0.28617931547619047,
+   "wave1_sd": 0.023408678617379164,
+   "n_wave1": 12,
+   "threshold": 0.1,
+   "sie": 0.15,
+   "power_at_sie": 0.999985,
+   "power_at_wave1": 1.0
+  }
+ }
+}

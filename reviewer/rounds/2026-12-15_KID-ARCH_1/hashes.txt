@@ -1,0 +1,17 @@
+Предмет раунда KID-ARCH 1 (ветка claude/practical-pasteur-86vf4h, HEAD 35797432f61b425a3cfc6def88145043ba15f3ba), git hash-object:
+8752f83d2d0d7c5acafb4dddb9e08f31a30da4f1  docs/2026-12-15_kid_architecture.md
+f3530473bab8d18e9cbf63d6d23b2364f620634d  CLAUDE.md
+802c7b33a0ffadb990059bb1a0eab15dda5fbe66  PROTOCOL.md
+848563ec3998952fb60dab255b077801058fccaf  .claude/skills/research-journal/SKILL.md
+085cf5133914c8d9ea9f28bf37d650ffc646199b  .claude/agents/reviewer.md
+758c0d7cd62b0b715d58bb551d1c5a397a5b3fe5  tools/reviewer_track.py
+9db2da8eb5f7f0defde098013c1a3debc79669c7  docs/2026-12-15_kid_synthesis.md
+d23d3d8a36da07fec6afffe7ad2e55415c6b86a0  docs/upgrades/2026-12-15.md
+Источники чисел (готовые сводки раннера; сырой вывод SOCIAL-3 по сидам читан после итогов и отчёта, только для пост-хок разбивки по задачам):
+gha_out/kpart_sum/partner_sum.json, gha_out/kpart_s{0..11}[r]/*_s*.json, gha_out/kdup_sum/{compare,grow,dup}.json,
+gha_out/matmul2_x_sum/*.json, gha_out/kid6_grow/summary.json, gha_out/lab23_summary/summary2.json
+cd8e76ff8a1a5e6db0cd8116376cb9df60370901  gha_out/kpart_sum/partner_sum.json
+fcdd34d53513f539da7e62faeda70514c1f79421  gha_out/kdup_sum/compare.json
+ee141b194a2e6e98e3df46467eb3b51461202f8a  gha_out/kdup_sum/grow.json
+4f587d5f9feefad5f85cee78076caa80c5c533ea  gha_out/kdup_sum/dup.json
+daece4c1d3a32de3fab4cfb3dc2c2505eb1cac3e  gha_out/kid6_grow/summary.json

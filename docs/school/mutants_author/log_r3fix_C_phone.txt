@@ -1,0 +1,6 @@
+# 16.12.2026, 15:58 UTC по date: повтор мутантов цепочки C01–C05 после смены мозга телефона (ERRORS № 455) — самопроверки берут REF из phone_brain.txt
+C01 убит kid/test_school_r3fix.py (31 с) — задание пересчёта без сводки не ловится
+C02 убит kid/test_school_r3fix.py (32 с) — задание пересчёта — не того дня
+C03 убит kid/test_school_r3fix.py (33 с) — строка SRC — где угодно, не с начала строки
+C04 убит kid/test_school_r3fix.py (38 с) — две строки SRC проходят
+C05 убит kid/test_school_r3fix.py (43 с) — путь — подстрока SRC

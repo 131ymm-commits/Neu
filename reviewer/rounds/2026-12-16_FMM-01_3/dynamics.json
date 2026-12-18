@@ -1,0 +1,1091 @@
+{
+ "p3b": {
+  "444": [
+   {
+    "code": "ours",
+    "seed": 3101,
+    "best": 49,
+    "first_reduction_s": 0.025,
+    "last_improve_s": 1509.872,
+    "share_after_last": 0.161,
+    "rank_at_min": {
+     "5": 51,
+     "10": 51,
+     "15": 51,
+     "20": 50,
+     "25": 50,
+     "30": 49
+    },
+    "flips": 6057111366,
+    "iters": 7420009525311,
+    "plus": 7419682,
+    "pairs_best": 0
+   },
+   {
+    "code": "KM2023",
+    "seed": 3201,
+    "best": 50,
+    "first_reduction_s": 0.328,
+    "last_improve_s": 444.725,
+    "share_after_last": 0.753,
+    "rank_at_min": {
+     "5": 51,
+     "10": 50,
+     "15": 50,
+     "20": 50,
+     "25": 50,
+     "30": 50
+    },
+    "calls": 10777
+   },
+   {
+    "code": "ours",
+    "seed": 3102,
+    "best": 52,
+    "first_reduction_s": 0.003,
+    "last_improve_s": 977.234,
+    "share_after_last": 0.457,
+    "rank_at_min": {
+     "5": 53,
+     "10": 53,
+     "15": 53,
+     "20": 52,
+     "25": 52,
+     "30": 52
+    },
+    "flips": 6306422783,
+    "iters": 6306422783,
+    "plus": 6294,
+    "pairs_best": 10
+   },
+   {
+    "code": "KM2023",
+    "seed": 3202,
+    "best": 52,
+    "first_reduction_s": 0.32,
+    "last_improve_s": 84.479,
+    "share_after_last": 0.953,
+    "rank_at_min": {
+     "5": 52,
+     "10": 52,
+     "15": 52,
+     "20": 52,
+     "25": 52,
+     "30": 52
+    },
+    "calls": 10722
+   },
+   {
+    "code": "ours",
+    "seed": 3103,
+    "best": 49,
+    "first_reduction_s": 0.004,
+    "last_improve_s": 367.021,
+    "share_after_last": 0.796,
+    "rank_at_min": {
+     "5": 53,
+     "10": 49,
+     "15": 49,
+     "20": 49,
+     "25": 49,
+     "30": 49
+    },
+    "flips": 3904765677,
+    "iters": 33677428439167,
+    "plus": 33675960,
+    "pairs_best": 0
+   },
+   {
+    "code": "KM2023",
+    "seed": 3203,
+    "best": 49,
+    "first_reduction_s": 0.392,
+    "last_improve_s": 1208.332,
+    "share_after_last": 0.329,
+    "rank_at_min": {
+     "5": 53,
+     "10": 53,
+     "15": 52,
+     "20": 51,
+     "25": 49,
+     "30": 49
+    },
+    "calls": 144592
+   },
+   {
+    "code": "ours",
+    "seed": 3104,
+    "best": 49,
+    "first_reduction_s": 0.046,
+    "last_improve_s": 380.032,
+    "share_after_last": 0.789,
+    "rank_at_min": {
+     "5": 51,
+     "10": 49,
+     "15": 49,
+     "20": 49,
+     "25": 49,
+     "30": 49
+    },
+    "flips": 4791862283,
+    "iters": 27913927771391,
+    "plus": 27912707,
+    "pairs_best": 0
+   },
+   {
+    "code": "KM2023",
+    "seed": 3204,
+    "best": 50,
+    "first_reduction_s": 0.57,
+    "last_improve_s": 1071.745,
+    "share_after_last": 0.405,
+    "rank_at_min": {
+     "5": 53,
+     "10": 52,
+     "15": 51,
+     "20": 50,
+     "25": 50,
+     "30": 50
+    },
+    "calls": 11710
+   }
+  ],
+  "445": [
+   {
+    "code": "ours",
+    "seed": 3101,
+    "best": 65,
+    "first_reduction_s": 18.944,
+    "last_improve_s": 272.058,
+    "share_after_last": 0.849,
+    "rank_at_min": {
+     "5": 65,
+     "10": 65,
+     "15": 65,
+     "20": 65,
+     "25": 65,
+     "30": 65
+    },
+    "flips": 4228648959,
+    "iters": 4228648959,
+    "plus": 4209,
+    "pairs_best": 9
+   },
+   {
+    "code": "KM2023",
+    "seed": 3201,
+    "best": 65,
+    "first_reduction_s": 0.346,
+    "last_improve_s": 249.9,
+    "share_after_last": 0.861,
+    "rank_at_min": {
+     "5": 65,
+     "10": 65,
+     "15": 65,
+     "20": 65,
+     "25": 65,
+     "30": 65
+    },
+    "calls": 6594
+   },
+   {
+    "code": "ours",
+    "seed": 3102,
+    "best": 66,
+    "first_reduction_s": 3.603,
+    "last_improve_s": 482.435,
+    "share_after_last": 0.732,
+    "rank_at_min": {
+     "5": 67,
+     "10": 66,
+     "15": 66,
+     "20": 66,
+     "25": 66,
+     "30": 66
+    },
+    "flips": 4227547135,
+    "iters": 4227547135,
+    "plus": 4205,
+    "pairs_best": 14
+   },
+   {
+    "code": "KM2023",
+    "seed": 3202,
+    "best": 66,
+    "first_reduction_s": 0.461,
+    "last_improve_s": 302.558,
+    "share_after_last": 0.832,
+    "rank_at_min": {
+     "5": 67,
+     "10": 66,
+     "15": 66,
+     "20": 66,
+     "25": 66,
+     "30": 66
+    },
+    "calls": 6508
+   },
+   {
+    "code": "ours",
+    "seed": 3103,
+    "best": 65,
+    "first_reduction_s": 4.441,
+    "last_improve_s": 551.046,
+    "share_after_last": 0.694,
+    "rank_at_min": {
+     "5": 66,
+     "10": 65,
+     "15": 65,
+     "20": 65,
+     "25": 65,
+     "30": 65
+    },
+    "flips": 4410834943,
+    "iters": 4410834943,
+    "plus": 4395,
+    "pairs_best": 13
+   },
+   {
+    "code": "KM2023",
+    "seed": 3203,
+    "best": 65,
+    "first_reduction_s": 0.703,
+    "last_improve_s": 552.705,
+    "share_after_last": 0.693,
+    "rank_at_min": {
+     "5": 66,
+     "10": 65,
+     "15": 65,
+     "20": 65,
+     "25": 65,
+     "30": 65
+    },
+    "calls": 6597
+   },
+   {
+    "code": "ours",
+    "seed": 3104,
+    "best": 66,
+    "first_reduction_s": 0.063,
+    "last_improve_s": 33.126,
+    "share_after_last": 0.982,
+    "rank_at_min": {
+     "5": 66,
+     "10": 66,
+     "15": 66,
+     "20": 66,
+     "25": 66,
+     "30": 66
+    },
+    "flips": 4177170431,
+    "iters": 4177170431,
+    "plus": 4164,
+    "pairs_best": 18
+   },
+   {
+    "code": "KM2023",
+    "seed": 3204,
+    "best": 64,
+    "first_reduction_s": 13.352,
+    "last_improve_s": 543.931,
+    "share_after_last": 0.698,
+    "rank_at_min": {
+     "5": 66,
+     "10": 64,
+     "15": 64,
+     "20": 64,
+     "25": 64,
+     "30": 64
+    },
+    "calls": 6393
+   }
+  ],
+  "555": [
+   {
+    "code": "ours",
+    "seed": 3101,
+    "best": 111,
+    "first_reduction_s": 1530.915,
+    "last_improve_s": 1778.171,
+    "share_after_last": 0.012,
+    "rank_at_min": {
+     "5": 125,
+     "10": 125,
+     "15": 125,
+     "20": 125,
+     "25": 125,
+     "30": 111
+    },
+    "flips": 3905744895,
+    "iters": 3905744895,
+    "plus": 3890,
+    "pairs_best": 69
+   },
+   {
+    "code": "KM2023",
+    "seed": 3201,
+    "best": 109,
+    "first_reduction_s": 1271.423,
+    "last_improve_s": 1742.015,
+    "share_after_last": 0.032,
+    "rank_at_min": {
+     "5": 125,
+     "10": 125,
+     "15": 125,
+     "20": 125,
+     "25": 116,
+     "30": 109
+    },
+    "calls": 6207
+   },
+   {
+    "code": "ours",
+    "seed": 3102,
+    "best": 106,
+    "first_reduction_s": 299.675,
+    "last_improve_s": 1069.635,
+    "share_after_last": 0.406,
+    "rank_at_min": {
+     "5": 124,
+     "10": 108,
+     "15": 108,
+     "20": 106,
+     "25": 106,
+     "30": 106
+    },
+    "flips": 4323921919,
+    "iters": 4323921919,
+    "plus": 4302,
+    "pairs_best": 42
+   },
+   {
+    "code": "KM2023",
+    "seed": 3202,
+    "best": 102,
+    "first_reduction_s": 774.503,
+    "last_improve_s": 1792.382,
+    "share_after_last": 0.004,
+    "rank_at_min": {
+     "5": 125,
+     "10": 125,
+     "15": 117,
+     "20": 107,
+     "25": 103,
+     "30": 102
+    },
+    "calls": 6519
+   },
+   {
+    "code": "ours",
+    "seed": 3103,
+    "best": 115,
+    "first_reduction_s": 1365.287,
+    "last_improve_s": 1408.089,
+    "share_after_last": 0.218,
+    "rank_at_min": {
+     "5": 125,
+     "10": 125,
+     "15": 125,
+     "20": 125,
+     "25": 115,
+     "30": 115
+    },
+    "flips": 3947413503,
+    "iters": 3947413503,
+    "plus": 3936,
+    "pairs_best": 77
+   },
+   {
+    "code": "KM2023",
+    "seed": 3203,
+    "best": 103,
+    "first_reduction_s": 413.222,
+    "last_improve_s": 1512.962,
+    "share_after_last": 0.159,
+    "rank_at_min": {
+     "5": 125,
+     "10": 116,
+     "15": 106,
+     "20": 104,
+     "25": 104,
+     "30": 103
+    },
+    "calls": 6895
+   },
+   {
+    "code": "ours",
+    "seed": 3104,
+    "best": 103,
+    "first_reduction_s": 30.204,
+    "last_improve_s": 839.549,
+    "share_after_last": 0.534,
+    "rank_at_min": {
+     "5": 116,
+     "10": 104,
+     "15": 103,
+     "20": 103,
+     "25": 103,
+     "30": 103
+    },
+    "flips": 4982423551,
+    "iters": 4982423551,
+    "plus": 4956,
+    "pairs_best": 28
+   },
+   {
+    "code": "KM2023",
+    "seed": 3204,
+    "best": 103,
+    "first_reduction_s": 0.32,
+    "last_improve_s": 883.053,
+    "share_after_last": 0.509,
+    "rank_at_min": {
+     "5": 104,
+     "10": 104,
+     "15": 103,
+     "20": 103,
+     "25": 103,
+     "30": 103
+    },
+    "calls": 7080
+   }
+  ]
+ },
+ "km3203": {
+  "rank": 49,
+  "t49": 1208.332,
+  "calls49": 6658,
+  "calls_total": 144592,
+  "rate_before": 5.51,
+  "rate_after": 233.1,
+  "ms_per_call_after": 4.29
+ },
+ "km_ms_per_call": [
+  12.4,
+  153.7,
+  167.0,
+  167.9,
+  254.3,
+  261.1,
+  272.9,
+  273.0,
+  276.2,
+  276.6,
+  281.6,
+  290.0
+ ],
+ "p1": {
+  "walk1": {
+   "n_ok": 96,
+   "fail": [
+    [
+     1025,
+     24,
+     10000000
+    ],
+    [
+     1066,
+     24,
+     10000000
+    ],
+    [
+     1069,
+     24,
+     10000000
+    ],
+    [
+     1070,
+     24,
+     10000000
+    ]
+   ],
+   "reached_by": {
+    "10000": 6,
+    "30000": 39,
+    "100000": 78,
+    "300000": 95,
+    "500000": 96,
+    "1000000": 96,
+    "3000000": 96,
+    "10000000": 96
+   },
+   "share_flips_on_fail": 0.87,
+   "gap_last_success_to_1e7": 462321
+  },
+  "walk0": {
+   "n_ok": 95,
+   "fail": [
+    [
+     1006,
+     24,
+     10000000
+    ],
+    [
+     1058,
+     24,
+     10000000
+    ],
+    [
+     1065,
+     24,
+     10000000
+    ],
+    [
+     1081,
+     24,
+     10000000
+    ],
+    [
+     1084,
+     24,
+     10000000
+    ]
+   ],
+   "reached_by": {
+    "10000": 2,
+    "30000": 24,
+    "100000": 68,
+    "300000": 88,
+    "500000": 91,
+    "1000000": 93,
+    "3000000": 94,
+    "10000000": 95
+   },
+   "share_flips_on_fail": 0.743,
+   "gap_last_success_to_1e7": 7618147
+  }
+ },
+ "p2_levels": {
+  "222": {
+   "levels": 1,
+   "first_level_success": "200/200",
+   "last": {
+    "rank": 7,
+    "t": 0.112,
+    "pool": 200,
+    "tries": 200
+   },
+   "level_times": [
+    0.1
+   ]
+  },
+  "223": {
+   "levels": 1,
+   "first_level_success": "200/200",
+   "last": {
+    "rank": 11,
+    "t": 0.466,
+    "pool": 200,
+    "tries": 200
+   },
+   "level_times": [
+    0.5
+   ]
+  },
+  "224": {
+   "levels": 2,
+   "first_level_success": "200/200",
+   "last": {
+    "rank": 14,
+    "t": 4.37,
+    "pool": 200,
+    "tries": 201
+   },
+   "level_times": [
+    1.8,
+    2.6
+   ]
+  },
+  "225": {
+   "levels": 2,
+   "first_level_success": "200/200",
+   "last": {
+    "rank": 18,
+    "t": 13.477,
+    "pool": 200,
+    "tries": 200
+   },
+   "level_times": [
+    8.8,
+    4.7
+   ]
+  },
+  "233": {
+   "levels": 3,
+   "first_level_success": "200/200",
+   "last": {
+    "rank": 15,
+    "t": 115.523,
+    "pool": 200,
+    "tries": 298
+   },
+   "level_times": [
+    1.4,
+    1.5,
+    112.6
+   ]
+  },
+  "234": {
+   "levels": 4,
+   "first_level_success": "200/200",
+   "last": {
+    "rank": 20,
+    "t": 294.906,
+    "pool": 200,
+    "tries": 406
+   },
+   "level_times": [
+    11.1,
+    4.0,
+    11.4,
+    268.4
+   ]
+  },
+  "333": {
+   "levels": 4,
+   "first_level_success": "200/200",
+   "last": {
+    "rank": 23,
+    "t": 58.754,
+    "pool": 200,
+    "tries": 214
+   },
+   "level_times": [
+    2.7,
+    2.7,
+    3.7,
+    49.6
+   ]
+  },
+  "235": {
+   "levels": 5,
+   "first_level_success": "200/200",
+   "last": {
+    "rank": 25,
+    "t": 3600.0,
+    "pool": 50,
+    "tries": 1298
+   },
+   "level_times": [
+    250.1,
+    32.8,
+    33.6,
+    98.5,
+    3184.9
+   ]
+  },
+  "244": {
+   "levels": 6,
+   "first_level_success": "200/226",
+   "last": {
+    "rank": 26,
+    "t": 3600.001,
+    "pool": 166,
+    "tries": 1745
+   },
+   "level_times": [
+    692.7,
+    51.8,
+    31.9,
+    28.5,
+    717.3,
+    2077.8
+   ]
+  },
+  "245": {
+   "levels": 1,
+   "first_level_success": "21/407",
+   "last": {
+    "rank": 39,
+    "t": 3600.003,
+    "pool": 21,
+    "tries": 407
+   },
+   "level_times": [
+    3600.0
+   ]
+  },
+  "255": {
+   "levels": 1,
+   "first_level_success": "1/384",
+   "last": {
+    "rank": 49,
+    "t": 3600.003,
+    "pool": 1,
+    "tries": 384
+   },
+   "level_times": [
+    3600.0
+   ]
+  },
+  "334": {
+   "levels": 7,
+   "first_level_success": "200/200",
+   "last": {
+    "rank": 29,
+    "t": 3600.001,
+    "pool": 21,
+    "tries": 1713
+   },
+   "level_times": [
+    10.8,
+    8.5,
+    11.0,
+    19.4,
+    97.0,
+    839.2,
+    2614.1
+   ]
+  },
+  "335": {
+   "levels": 8,
+   "first_level_success": "200/200",
+   "last": {
+    "rank": 37,
+    "t": 3600.002,
+    "pool": 111,
+    "tries": 1132
+   },
+   "level_times": [
+    83.7,
+    36.5,
+    43.9,
+    68.9,
+    137.6,
+    239.7,
+    499.1,
+    2490.6
+   ]
+  },
+  "344": {
+   "levels": 9,
+   "first_level_success": "200/200",
+   "last": {
+    "rank": 39,
+    "t": 3600.001,
+    "pool": 136,
+    "tries": 746
+   },
+   "level_times": [
+    228.8,
+    76.9,
+    41.6,
+    38.1,
+    101.1,
+    241.6,
+    462.3,
+    1262.6,
+    1147.1
+   ]
+  },
+  "345": {
+   "levels": 1,
+   "first_level_success": "40/248",
+   "last": {
+    "rank": 59,
+    "t": 3600.009,
+    "pool": 40,
+    "tries": 248
+   },
+   "level_times": [
+    3600.0
+   ]
+  },
+  "355": {
+   "levels": 1,
+   "first_level_success": "5/213",
+   "last": {
+    "rank": 74,
+    "t": 3600.008,
+    "pool": 5,
+    "tries": 213
+   },
+   "level_times": [
+    3600.0
+   ]
+  },
+  "444": {
+   "levels": 10,
+   "first_level_success": "200/200",
+   "last": {
+    "rank": 54,
+    "t": 3600.002,
+    "pool": 184,
+    "tries": 421
+   },
+   "level_times": [
+    141.3,
+    105.3,
+    97.6,
+    110.0,
+    115.5,
+    136.2,
+    221.3,
+    198.1,
+    608.8,
+    1865.9
+   ]
+  },
+  "445": {
+   "levels": 1,
+   "first_level_success": "82/234",
+   "last": {
+    "rank": 79,
+    "t": 3600.014,
+    "pool": 82,
+    "tries": 234
+   },
+   "level_times": [
+    3600.0
+   ]
+  },
+  "455": {
+   "levels": 1,
+   "first_level_success": "21/199",
+   "last": {
+    "rank": 99,
+    "t": 3600.003,
+    "pool": 21,
+    "tries": 199
+   },
+   "level_times": [
+    3600.0
+   ]
+  },
+  "555": {
+   "levels": 1,
+   "first_level_success": "39/170",
+   "last": {
+    "rank": 124,
+    "t": 3600.02,
+    "pool": 39,
+    "tries": 170
+   },
+   "level_times": [
+    3600.0
+   ]
+  }
+ },
+ "p3a_trap": [
+  {
+   "key": "L0_s3001",
+   "best": 52,
+   "flips": 100000000,
+   "iters": 100000000,
+   "flips_at_best": 1968684,
+   "pairs_best": 11,
+   "pairs_cur": 10,
+   "cur": 52,
+   "iters_per_s": 3803149
+  },
+  {
+   "key": "L0_s3002",
+   "best": 53,
+   "flips": 100000000,
+   "iters": 100000000,
+   "flips_at_best": 6108448,
+   "pairs_best": 10,
+   "pairs_cur": 9,
+   "cur": 53,
+   "iters_per_s": 3526093
+  },
+  {
+   "key": "L0_s3003",
+   "best": 53,
+   "flips": 100000000,
+   "iters": 100000000,
+   "flips_at_best": 36794079,
+   "pairs_best": 14,
+   "pairs_cur": 13,
+   "cur": 53,
+   "iters_per_s": 3401129
+  },
+  {
+   "key": "L0_s3004",
+   "best": 54,
+   "flips": 100000000,
+   "iters": 100000000,
+   "flips_at_best": 3460134,
+   "pairs_best": 21,
+   "pairs_cur": 18,
+   "cur": 54,
+   "iters_per_s": 3080999
+  },
+  {
+   "key": "L0_s3005",
+   "best": 53,
+   "flips": 100000000,
+   "iters": 100000000,
+   "flips_at_best": 3881737,
+   "pairs_best": 16,
+   "pairs_cur": 13,
+   "cur": 53,
+   "iters_per_s": 3169170
+  },
+  {
+   "key": "L0_s3006",
+   "best": 56,
+   "flips": 100000000,
+   "iters": 100000000,
+   "flips_at_best": 679721,
+   "pairs_best": 24,
+   "pairs_cur": 26,
+   "cur": 56,
+   "iters_per_s": 3042380
+  },
+  {
+   "key": "L0_s3007",
+   "best": 54,
+   "flips": 100000000,
+   "iters": 100000000,
+   "flips_at_best": 1717792,
+   "pairs_best": 18,
+   "pairs_cur": 20,
+   "cur": 54,
+   "iters_per_s": 3333889
+  },
+  {
+   "key": "L0_s3008",
+   "best": 55,
+   "flips": 100000000,
+   "iters": 100000000,
+   "flips_at_best": 695944,
+   "pairs_best": 20,
+   "pairs_cur": 20,
+   "cur": 55,
+   "iters_per_s": 3290231
+  },
+  {
+   "key": "L0_s3009",
+   "best": 55,
+   "flips": 100000000,
+   "iters": 100000000,
+   "flips_at_best": 20487690,
+   "pairs_best": 17,
+   "pairs_cur": 21,
+   "cur": 55,
+   "iters_per_s": 3957731
+  },
+  {
+   "key": "L0_s3010",
+   "best": 55,
+   "flips": 100000000,
+   "iters": 100000000,
+   "flips_at_best": 1210169,
+   "pairs_best": 22,
+   "pairs_cur": 19,
+   "cur": 55,
+   "iters_per_s": 3413319
+  },
+  {
+   "key": "L5000_s3001",
+   "best": 51,
+   "flips": 100000000,
+   "iters": 100000000,
+   "flips_at_best": 56241752,
+   "pairs_best": 11,
+   "pairs_cur": 27,
+   "cur": 53,
+   "iters_per_s": 3359538
+  },
+  {
+   "key": "L5000_s3002",
+   "best": 49,
+   "flips": 8071380,
+   "iters": 100000000,
+   "flips_at_best": 7298793,
+   "pairs_best": 0,
+   "pairs_cur": 0,
+   "cur": 49,
+   "iters_per_s": 32030750
+  },
+  {
+   "key": "L5000_s3003",
+   "best": 52,
+   "flips": 100000000,
+   "iters": 100000000,
+   "flips_at_best": 1710842,
+   "pairs_best": 13,
+   "pairs_cur": 22,
+   "cur": 52,
+   "iters_per_s": 3667302
+  },
+  {
+   "key": "L5000_s3004",
+   "best": 49,
+   "flips": 33831634,
+   "iters": 100000000,
+   "flips_at_best": 33296105,
+   "pairs_best": 0,
+   "pairs_cur": 0,
+   "cur": 49,
+   "iters_per_s": 8619947
+  },
+  {
+   "key": "L5000_s3005",
+   "best": 49,
+   "flips": 10376213,
+   "iters": 100000000,
+   "flips_at_best": 9586890,
+   "pairs_best": 0,
+   "pairs_cur": 0,
+   "cur": 49,
+   "iters_per_s": 25799794
+  },
+  {
+   "key": "L5000_s3006",
+   "best": 49,
+   "flips": 6663417,
+   "iters": 100000000,
+   "flips_at_best": 5875137,
+   "pairs_best": 0,
+   "pairs_cur": 0,
+   "cur": 49,
+   "iters_per_s": 37778617
+  },
+  {
+   "key": "L5000_s3007",
+   "best": 52,
+   "flips": 100000000,
+   "iters": 100000000,
+   "flips_at_best": 12275305,
+   "pairs_best": 16,
+   "pairs_cur": 16,
+   "cur": 52,
+   "iters_per_s": 3130772
+  },
+  {
+   "key": "L5000_s3008",
+   "best": 49,
+   "flips": 30899365,
+   "iters": 100000000,
+   "flips_at_best": 28824276,
+   "pairs_best": 1,
+   "pairs_cur": 0,
+   "cur": 49,
+   "iters_per_s": 10750376
+  },
+  {
+   "key": "L5000_s3009",
+   "best": 49,
+   "flips": 4522486,
+   "iters": 100000000,
+   "flips_at_best": 3782833,
+   "pairs_best": 0,
+   "pairs_cur": 0,
+   "cur": 49,
+   "iters_per_s": 51867220
+  },
+  {
+   "key": "L5000_s3010",
+   "best": 52,
+   "flips": 100000000,
+   "iters": 100000000,
+   "flips_at_best": 6104498,
+   "pairs_best": 12,
+   "pairs_cur": 14,
+   "cur": 52,
+   "iters_per_s": 3192033
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+numpy 2.5.5
+ядер 4
+Model name:                              Intel(R) Xeon(R) 6975P-C
+ccf256cc9d766b19b43d8ad33c0e95413485fe53

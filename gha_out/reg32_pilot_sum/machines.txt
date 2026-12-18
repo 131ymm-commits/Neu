@@ -1,0 +1,30 @@
+reg32_p90: Model name:                              AMD EPYC 9V45 96-Core Processor
+reg32_q90: Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+reg32_l90: Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+reg32_p91: Model name:                              AMD EPYC 7763 64-Core Processor
+reg32_q91: Model name:                              Intel(R) Xeon(R) 6975P-C
+reg32_l91: Model name:                              AMD EPYC 7763 64-Core Processor
+reg32_p92: Model name:                              AMD EPYC 9V74 80-Core Processor
+reg32_q92: Model name:                              AMD EPYC 9V74 80-Core Processor
+reg32_l92: Model name:                              AMD EPYC 9V74 80-Core Processor
+reg32_p93: Model name:                              AMD EPYC 9V45 96-Core Processor
+reg32_q93: Model name:                              AMD EPYC 9V74 80-Core Processor
+reg32_l93: Model name:                              AMD EPYC 9V45 96-Core Processor
+reg32_p94: Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+reg32_q94: Model name:                              AMD EPYC 7763 64-Core Processor
+reg32_l94: Model name:                              AMD EPYC 9V45 96-Core Processor
+reg32_p95: Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+reg32_q95: Model name:                              AMD EPYC 9V74 80-Core Processor
+reg32_l95: Model name:                              AMD EPYC 9V74 80-Core Processor
+reg32_p96: Model name:                              AMD EPYC 7763 64-Core Processor
+reg32_q96: Model name:                              AMD EPYC 9V45 96-Core Processor
+reg32_l96: Model name:                              AMD EPYC 9V45 96-Core Processor
+reg32_p97: Model name:                              AMD EPYC 7763 64-Core Processor
+reg32_q97: Model name:                              AMD EPYC 9V45 96-Core Processor
+reg32_l97: Model name:                              AMD EPYC 9V74 80-Core Processor
+reg32_p98: Model name:                              AMD EPYC 9V74 80-Core Processor
+reg32_q98: Model name:                              AMD EPYC 9V74 80-Core Processor
+reg32_l98: Model name:                              AMD EPYC 9V45 96-Core Processor
+reg32_p99: Model name:                              AMD EPYC 9V45 96-Core Processor
+reg32_q99: Model name:                              AMD EPYC 9V74 80-Core Processor
+reg32_l99: Model name:                              AMD EPYC 7763 64-Core Processor

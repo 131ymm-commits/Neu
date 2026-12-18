@@ -1,0 +1,2 @@
+{"a_mixed": {"n_wc": 453, "assert": "прошла", "end_minus_start": 450, "thr": 0.010066666666666666, "days_in_log_unique": 450}, "b_short": {"with_days": {"thr": 0.006666666666666666, "stall_today": false}, "without_days": {"thr": 0.01, "stall_today": true}}, "c_chain": {"yesterday_without_days": {"stall_prev": true, "switch": true}, "yesterday_with_days": {"stall_prev": false, "switch": false}}}
+{"v2_job_summary_call_has_days": false, "chain_prefers_v2": true}

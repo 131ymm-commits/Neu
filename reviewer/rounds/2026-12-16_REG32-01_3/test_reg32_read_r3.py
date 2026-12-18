@@ -1,0 +1,102 @@
+"""REG32-01 р3, проверяющий: патч к проверкам kid/reg32_read.py — то, чего не видят --selftest, kid/test_reg32_read_r1.py,
+kid/test_reg32_boundary_r1.py и kid/test_reg32_read_r2.py после правок р2 (таблица исходов — функция сводки).
+python3 test_reg32_read_r3.py [<корень с kid/>]     (≈ 1 с)
+Ожидания — литералы README (§3: задания и ветви, «сравнение — только с ветвью своей машины»; §5: слова таблицы, порядок, строки 1, 5, 5н,
+11, выбор λ), а не константы кода. Таблица строится и по ручной сводке (мимо summary), и через summary() по поддельным жизням.
+Убивает мои живые мутанты р3: R14–R18 (опоры и задания), R40 («ускоряет» — раньше или позже), R42 (строка 11 без «М2 выше 0»),
+R45 и R87 (строка 1 от base и от base3), R58 (расхождение интервалов в обратную сторону), R61 (М1 выбора λ без вычета второго),
+R68 (строка 5 без think − thinkpre), R84–R86 (печать строки таблицы)."""
+import os, sys
+ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+sys.path.insert(0, os.path.join(ROOT, "kid"))
+import reg32_read as RD
+ok = []
+def chk(name, cond): ok.append((name, bool(cond)))
+
+# README §3: задания и ветви; опора добавки — база её задания (сравнения «только внутри задания одной машины»)
+JOBS = {"A": ("base", "reg", "regshuf", "regb"), "B": ("base2", "think", "thinkpre", "endmark"), "C": ("base3", "reg1", "regshuf1", "regb1")}
+ALL = [a for v in JOBS.values() for a in v]
+ADD = {a: (j, v[0]) for j, v in JOBS.items() for a in v[1:]}  # добавка → (задание, опора)
+PAIRS = [("reg", "base"), ("reg", "regshuf"), ("regb", "reg"), ("regb", "base"), ("regshuf", "base"), ("think", "base2"), ("think", "thinkpre"),
+         ("thinkpre", "base2"), ("endmark", "base2"), ("think", "endmark"), ("reg1", "base3"), ("reg1", "regshuf1"), ("regb1", "reg1"),
+         ("regb1", "base3"), ("regshuf1", "base3"), ("base2", "base"), ("base3", "base")]  # README §3: A, B, C и между машинами
+ZERO = [0., -.1, .1]; UP = [.05, .01, .09]; DN = [-.05, -.09, -.01]
+
+
+def mkS(sol=(), pairs=None, f090=None, grow=None, steps=1000000):
+    arms = {a: {"solves": a in sol, "seeds": list(range(90, 100)), "first090": (f090 or {}).get(a, [None] * 10), "still_growing": (grow or {}).get(a, 0)} for a in ALL}
+    pr = {f"{x}−{y}": {"M1_only_first": 0, "M1_only_second": 0, "M2": list(ZERO)} for x, y in PAIRS}
+    for k, v in (pairs or {}).items(): pr[k] = dict(pr[k], **v)
+    return {"steps": steps, "arms": arms, "pairs": pr}
+T = lambda **k: RD.table(mkS(**k))
+
+# 1. опоры и задания (R14–R18): «Добавки — те, что ускоряют свою опору; в тест — их задания» (строка 1)
+r_own, r_alien = {}, {}
+for x, (j, b) in ADD.items():
+    f = {x: [100000] * 10, b: [300000] * 10}          # x дошла до 0,9 на 2 точки раньше своей опоры у 10 сидов; прочие не дошли
+    t = T(sol={"base"}, f090=f); r_own[x] = (t["rows"], t["faster"], t["jobs"])
+    f = {a: [300000] * 10 for a in ALL}; f[x] = [100000] * 10; f[b] = [100000] * 10   # своя опора — вместе с x; чужие базы и прочие — позже
+    t = T(sol={"base"}, f090=f); r_alien[x] = t["faster"]
+chk("1 строка 1: каждая из 9 добавок, ускорившая свою опору (базу своего задания, README §3), — в «ускоряют», её задание — в тест",
+    all(v == ([1], [x], [ADD[x][0]]) for x, v in r_own.items()))
+chk("1б добавка не «ускоряет», если раньше она лишь чужой базы или другой ветви своего задания, а своей опоры — нет", all(v == [] for v in r_alien.values()))
+
+# 2. «ускоряет» — раньше, а не позже (R40)
+fl = [RD.faster(mkS(f090={"reg": [300000] * 10, "base": [100000] * 10}), "reg", "base"),
+      RD.faster(mkS(f090={"think": [500000] * 10, "base2": [100000] * 10}), "think", "base2")]
+t = T(sol={"base2"}, f090={a: ([500000] * 10 if a in ADD else [100000] * 10) for a in ALL})
+chk("2 «ускоряет»: X дошла до 0,9 позже опоры на 2 и на 8 точек у всех 10 сидов — нет; в строке 1 все добавки позже своих опор — «ускоряют» пусто, заданий нет",
+    fl == [False, False] and t["rows"] == [1] and t["faster"] == [] and t["jobs"] == [])
+
+# 3. строка 11 (R42): «по М1 разница на ≥ 2 сида или интервал М2 не задевает 0» — в обе стороны, для base2 и base3
+mc = [T(pairs={"base2−base": {"M2": UP}})["machines"], T(pairs={"base3−base": {"M2": UP}})["machines"], T(pairs={"base2−base": {"M2": DN}})["machines"],
+      T(pairs={"base2−base": {"M2": [.01, 0., .02]}})["machines"]]
+chk("3 строка 11: интервал М2 base2 − base (base3 − base) целиком выше 0 — да; ниже 0 — да; нижняя граница ровно 0 — нет",
+    mc == [["base2"], ["base3"], ["base2"], []])
+
+# 4. λ теста (R58, R61): «по прямым разностям своей машины: сначала М1 (решил только первый минус только второй)»; «интервалы … по разные стороны от 0 — обе λ»
+l1 = T(pairs={"reg−base": {"M1_only_first": 3}, "reg−regshuf": {"M2": DN}, "reg1−base3": {"M1_only_first": 4}, "reg1−regshuf1": {"M2": UP}})
+l2 = T(pairs={"reg−base": {"M1_only_first": 4, "M1_only_second": 2, "M2": UP}, "reg1−base3": {"M1_only_first": 3}})
+l3 = T(pairs={"reg−base": {"M1_only_first": 3}, "reg1−base3": {"M1_only_first": 5, "M1_only_second": 2, "M2": UP}})
+chk("4 λ: интервалы reg − regshuf (ниже 0) и reg1 − regshuf1 (выше 0) по разные стороны — обе λ, задания A и C", l1["lam"] == [.3, 1.] and l1["jobs"] == ["A", "C"])
+chk("4б λ по М1 «только первый минус только второй»: reg − base 4:2 (2) против reg1 − base3 3:0 (3) — λ 1; 3:0 (3) против 5:2 (3) — ничья, по точке М2 (0 против 0,05) — λ 1",
+    l2["lam"] == [1.] and l2["jobs"] == ["C"] and l3["lam"] == [1.])
+l4 = T(pairs={"reg−base": {"M1_only_first": 3}, "reg−regshuf": {"M2": [.02, -.03, .07]}, "reg1−base3": {"M1_only_first": 4}, "reg1−regshuf1": {"M2": [-.02, -.07, .03]}})
+chk("4в λ: точки М2 reg − regshuf (0,02) и reg1 − regshuf1 (−0,02) разного знака, но оба интервала задевают 0 — не «расходятся»: λ по М1 (3 против 4) — λ 1 "
+    "(второй заход р3, мой S06: до р2 «расходятся» решалось по точкам)", l4["lam"] == [1.] and l4["jobs"] == ["C"])
+
+# 5. строка 5 (R68): «think − base2, think − thinkpre и think − endmark — все помогают»; без think − thinkpre — 5н
+b5 = [T(pairs={"think−base2": {"M2": UP}, "think−endmark": {"M2": UP}}), T(pairs={"think−base2": {"M2": UP}, "think−thinkpre": {"M2": UP}, "think−endmark": {"M2": UP}})]
+chk("5 строка 5 — только при всех трёх разностях think; think − base2 и think − endmark без think − thinkpre — 5н (задание B)",
+    b5[0]["rows"] == ["5н"] and b5[0]["jobs"] == ["B"] and b5[1]["rows"] == [5])
+
+
+# 6–7. через summary() по поддельным жизням: «решает» — М1 ≥ 5 из 10 у каждой ветви; строка 1 — от любой из трёх баз (R45, R87); печать (R84–R86)
+def life(arm, seed, acc7, c7=None, steps=1000000):
+    lam = 1. if arm in ("reg1", "regshuf1", "regb1") else .3 if arm in ("reg", "regshuf", "regb") else 0.
+    pts = list(range(steps // 20, steps + 1, steps // 20)); c7 = c7 or [.3] * len(pts)
+    return {"arm": arm, "seed": seed, "steps": steps, "lam": lam, "mseed": 3240,
+            "final": {**{f"acc{L}": .5 for L in (1, 2, 3, 4, 5, 6, 10, 13)}, "acc7": acc7}, "guess": {f"guess{L}": .1 for L in (1, 2, 3, 4, 5, 6, 7, 10, 13)},
+            "curve": [{"step": s, "acc5": .5, "acc7": v, "acc10": .3} for s, v in zip(pts, c7)],
+            "probe": {**{f"a{k}": {"acc": .5, "major": .1} for k in range(7)}, "bmod7": {"acc": .15, "major": .15}},
+            "data_hash": seed * 11, "init_hash": seed * 5., "seconds": 1.}
+def lives(acc=None, curves=None):
+    return {(a, s): life(a, s, (acc or {}).get((a, s), .3), (curves or {}).get((a, s))) for a in ALL for s in range(90, 100)}
+sv = {}
+for a in ALL:
+    S5 = RD.summary(lives({(a, s): .95 for s in range(90, 95)})); S4 = RD.summary(lives({(a, s): .95 for s in range(90, 94)}))
+    sv[a] = (S5["arms"][a]["solves"], S4["arms"][a]["solves"], S5["table"]["rows"] if a in ("base", "base2", "base3") else None,
+             S4["table"]["rows"] if a in ("base", "base2", "base3") else None)
+chk("6 «решает» (М1 ≥ 5 из 10) — у каждой из 12 ветвей: 5 решённых сидов — да, 4 — нет", all(v[0] is True and v[1] is False for v in sv.values()))
+chk("6б строка 1 — когда решает base, base2 или base3 (каждая по отдельности, через summary): строки [1]; при 4 решённых — не [1]",
+    all(sv[b][2] == [1] and sv[b][3] != [1] for b in ("base", "base2", "base3")))
+up9 = [.3] + [.95] * 19; up5 = [.3] * 5 + [.95] * 15; grow = [.3] * 19 + [.4]   # think дошла до 0,9 на шаге 100 000, base2 — на 300 000; regb1 растёт в конце
+L = lives({("base", s): .95 for s in range(90, 95)},
+          {**{("think", s): up9 for s in range(90, 100)}, **{("base2", s): up5 for s in range(90, 100)}, **{("regb1", s): grow for s in range(90, 100)}})
+S = RD.summary(L); t = S["table"]; line = next((l for l in RD.show(S).splitlines() if l.startswith("таблица исходов")), "")
+chk("7 через summary: строка 1 (base решает 5), «ускоряют» [think], задания [B], обрыв [regb1], строка 11 [base2, base3]",
+    t["rows"] == [1] and t["faster"] == ["think"] and t["jobs"] == ["B"] and t["breaks"] == ["regb1"] and t["machines"] == ["base2", "base3"])
+chk("7б печать строки таблицы несёт «ускоряют» (think), обрыв (regb1) и строку 11 (base2, base3), а не пустые списки и не «нет»",
+    "'think'" in line and "'regb1'" in line and "'base2'" in line and "'base3'" in line)
+for nm, v in ok: print(("✓ " if v else "✗ ") + nm)
+print("ИТОГ: всё прошло" if all(v for _, v in ok) else "ИТОГ: ЕСТЬ ПРОВАЛЫ"); sys.exit(0 if all(v for _, v in ok) else 1)

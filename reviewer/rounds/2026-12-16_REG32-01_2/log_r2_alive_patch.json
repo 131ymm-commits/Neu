@@ -1,0 +1,791 @@
+{
+ "extra": [
+  "/home/user/Neu/reviewer/rounds/2026-12-16_REG32-01_2/test_reg32_r2.py",
+  "/home/user/Neu/reviewer/rounds/2026-12-16_REG32-01_2/test_reg32_read_r2.py",
+  "/home/user/Neu/reviewer/rounds/2026-12-16_REG32-01_2/test_make_pilot_r2.py"
+ ],
+ "orig": {
+  "author_reg32": [
+   true,
+   [],
+   4.2
+  ],
+  "r1_reg32": [
+   true,
+   [],
+   12.1
+  ],
+  "r2_reg32": [
+   true,
+   [],
+   2.1
+  ],
+  "author_read": [
+   true,
+   [],
+   0.5
+  ],
+  "r1_read": [
+   true,
+   [],
+   0.5
+  ],
+  "r1_boundary": [
+   true,
+   [],
+   0.5
+  ],
+  "r2_read": [
+   true,
+   [],
+   0.4
+  ],
+  "r1_pilot": [
+   true,
+   [],
+   8.7
+  ],
+  "r2_pilot": [
+   true,
+   [],
+   9.1
+  ]
+ },
+ "mutants": {
+  "N12": {
+   "note": "маркер только при THINK > 0",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     6.7
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     17.4
+    ],
+    "r2_reg32": [
+     true,
+     [],
+     3.0
+    ]
+   }
+  },
+  "N19": {
+   "note": "осл.: self13 = self10",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     6.8
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     16.8
+    ],
+    "r2_reg32": [
+     false,
+     [
+      "✗ 3 уверенность и самообман: все 9 длин, вход своей ветви (пересчёт = json)"
+     ],
+     3.1
+    ]
+   }
+  },
+  "N20": {
+   "note": "h_{T−1} у thinkpre — на шаг раньше",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     7.3
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     17.5
+    ],
+    "r2_reg32": [
+     false,
+     [
+      "✗ 2в thinkpre: пробник h_{T−1} — состояние после префикса без последней цифры, проверка на строках 4000–5999 (пересчёт = json)"
+     ],
+     2.8
+    ]
+   }
+  },
+  "N23": {
+   "note": "пробник h_{T−1} проверяется на обучающей части",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     7.0
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     15.0
+    ],
+    "r2_reg32": [
+     false,
+     [
+      "✗ 2в base: пробник h_{T−1} — состояние после префикса без последней цифры, проверка на строках 4000–5999 (пересчёт = json)",
+      "✗ 2в think: пробник h_{T−1} — состояние после префикса без последней цифры, проверка на строках 4000–5999 (пересчёт = json)",
+      "✗ 2в thinkpre: пробник h_{T−1} — состояние после префикса без последней цифры, проверка на строках 4000–5999 (пересчёт = json)",
+      "✗ 2в endmark: пробник h_{T−1} — состояние после префикса без последней цифры, проверка на строках 4000–5999 (пересчёт = json)"
+     ],
+     2.7
+    ]
+   }
+  },
+  "N45": {
+   "note": "main: зерно по умолчанию 3241",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     6.9
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     15.0
+    ],
+    "r2_reg32": [
+     false,
+     [
+      "✗ 5 main без --mseed: зерно мерных наборов 3240"
+     ],
+     2.3
+    ]
+   }
+  },
+  "N47": {
+   "note": "json: вес маркера 2 у всех",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     6.3
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     16.4
+    ],
+    "r2_reg32": [
+     false,
+     [
+      "✗ 4 json: mark = 2 у endmark и 1 у прочих ветвей"
+     ],
+     2.4
+    ]
+   }
+  },
+  "N54": {
+   "note": "осл.: пробники endmark без маркера",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     7.0
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     14.8
+    ],
+    "r2_reg32": [
+     false,
+     [
+      "✗ 2б endmark: пробник h_T — по входу своей ветви (пересчёт = json)"
+     ],
+     3.4
+    ]
+   }
+  },
+  "O06": {
+   "note": "поток инициализации 33",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     8.6
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     15.9
+    ],
+    "r2_reg32": [
+     false,
+     [
+      "✗ 1а инициализация — поток [сид, 32]; init_hash = сумма |w| всех 11 общих весов (пересчёт)"
+     ],
+     2.4
+    ]
+   }
+  },
+  "O07": {
+   "note": "поток чисел [сид, 32, 3]",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     5.6
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     15.3
+    ],
+    "r2_reg32": [
+     false,
+     [
+      "✗ 1б числа — поток [сид, 32, 1] (T из 1–7, затем a, затем b); data_hash по a, b и T (пересчёт)",
+      "✗ 1г tgt_own regshuf — доля примеров со своими метками по первым 200 пачкам (здесь — все 40; пересчёт)"
+     ],
+     2.4
+    ]
+   }
+  },
+  "O08": {
+   "note": "поток перестановок = поток чисел (отдельный объект)",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     5.3
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     15.0
+    ],
+    "r2_reg32": [
+     false,
+     [
+      "✗ 1в перестановки regshuf — поток [сид, 32, 2], циклический сдвиг 1…31 на каждой пачке (пересчёт)",
+      "✗ 1г tgt_own regshuf — доля примеров со своими метками по первым 200 пачкам (здесь — все 40; пересчёт)"
+     ],
+     3.0
+    ]
+   }
+  },
+  "O09": {
+   "note": "tgt_own по 2 пачкам",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     5.7
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     13.2
+    ],
+    "r2_reg32": [
+     false,
+     [
+      "✗ 1г tgt_own regshuf — доля примеров со своими метками по первым 200 пачкам (здесь — все 40; пересчёт)"
+     ],
+     2.5
+    ]
+   }
+  },
+  "O18": {
+   "note": "сиды по умолчанию 90–98",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     5.5
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     13.9
+    ],
+    "r2_reg32": [
+     true,
+     [],
+     2.9
+    ]
+   }
+  },
+  "O24": {
+   "note": "головы и при λ = 0 (эквивалент?)",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     6.2
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     15.7
+    ],
+    "r2_reg32": [
+     true,
+     [],
+     2.5
+    ]
+   }
+  },
+  "O28": {
+   "note": "хеш данных без b",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     6.4
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     13.8
+    ],
+    "r2_reg32": [
+     false,
+     [
+      "✗ 1б числа — поток [сид, 32, 1] (T из 1–7, затем a, затем b); data_hash по a, b и T (пересчёт)"
+     ],
+     2.3
+    ]
+   }
+  },
+  "O29": {
+   "note": "хеш инициализации по трём ключам",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     5.8
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     16.8
+    ],
+    "r2_reg32": [
+     false,
+     [
+      "✗ 1а инициализация — поток [сид, 32]; init_hash = сумма |w| всех 11 общих весов (пересчёт)"
+     ],
+     2.8
+    ]
+   }
+  },
+  "Q09": {
+   "note": "сводка пишет зерно пилота всегда",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.8
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.8
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ],
+    "r2_read": [
+     false,
+     [
+      "✗ 1 сводка пишет зерно мер жизней (3250 на тесте), а не зерно пилота"
+     ],
+     0.6
+    ]
+   }
+  },
+  "Q10": {
+   "note": "зерно по умолчанию 0 (эквивалент?)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.3
+    ]
+   }
+  },
+  "Q18": {
+   "note": "ключи h_{T−1} из пробника h_T (эквивалент?)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.9
+    ],
+    "r1_read": [
+     true,
+     [],
+     1.1
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.5
+    ]
+   }
+  },
+  "Q19": {
+   "note": "h_{T−1}: наличие по первому сиду",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.9
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.6
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.4
+    ]
+   }
+  },
+  "Q22": {
+   "note": "самообман — медиана по сидам",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.8
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.8
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.7
+    ],
+    "r2_read": [
+     false,
+     [
+      "✗ 3 самообман по ветви — среднее по сидам на длинах 4, 7, 10 (пересчёт sum/len)"
+     ],
+     0.7
+    ]
+   }
+  },
+  "Q23": {
+   "note": "h_{T−1} — медиана по сидам",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.8
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.9
+    ],
+    "r2_read": [
+     false,
+     [
+      "✗ 4 пробник h_{T−1} по ветви — среднее acc по сидам, все ключи (пересчёт sum/len)"
+     ],
+     0.6
+    ]
+   }
+  },
+  "Q25": {
+   "note": "решён с EPS (эквивалент?)",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.7
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.9
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.6
+    ]
+   }
+  },
+  "Q28": {
+   "note": "пары от 3 общих сидов",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.0
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.8
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.5
+    ],
+    "r2_read": [
+     true,
+     [],
+     0.4
+    ]
+   }
+  },
+  "Q29": {
+   "note": "скорость только у решённых сидов (список короче)",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.8
+    ],
+    "r1_read": [
+     true,
+     [],
+     0.9
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.7
+    ],
+    "r2_read": [
+     false,
+     [
+      "✗ 5 скорость: по одной записи на каждый сид ветви, в порядке сидов; первая точка с длиной 7 ≥ 0,9 — и у сидов с итогом ниже 0,9"
+     ],
+     0.6
+    ]
+   }
+  },
+  "Q33": {
+   "note": "λ в сводке — только первое",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.9
+    ],
+    "r1_read": [
+     true,
+     [],
+     1.0
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.6
+    ],
+    "r2_read": [
+     false,
+     [
+      "✗ 2 λ голов в сводке — оба значения: [0,3; 1,0]"
+     ],
+     0.5
+    ]
+   }
+  },
+  "Q34": {
+   "note": "текст: h_{T−1} печатает h_T",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.6
+    ],
+    "r1_read": [
+     true,
+     [],
+     1.0
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.4
+    ],
+    "r2_read": [
+     false,
+     [
+      "✗ 6 текст: строка «пробник h_T−1» печатает средние probe_prev своей ветви"
+     ],
+     0.4
+    ]
+   }
+  },
+  "Q35": {
+   "note": "текст: самообман без длины 10",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     1.0
+    ],
+    "r1_read": [
+     true,
+     [],
+     1.0
+    ],
+    "r1_boundary": [
+     true,
+     [],
+     0.3
+    ],
+    "r2_read": [
+     false,
+     [
+      "✗ 7 текст: строка самообмана печатает три числа — длины 4, 7, 10"
+     ],
+     0.5
+    ]
+   }
+  },
+  "P21": {
+   "note": "осл.: B и C — 100 000 шагов",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     true,
+     [],
+     10.8
+    ],
+    "r2_pilot": [
+     false,
+     [
+      "✗ 2 все 30 заданий: ветви своего задания и сида; у каждой жизни ровно --arm, --seeds s-s, --steps 1000000, --mseed 3240 (без --lam и --H)"
+     ],
+     9.9
+    ]
+   }
+  },
+  "P22": {
+   "note": "осл.: C на зерне 3250",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     true,
+     [],
+     10.5
+    ],
+    "r2_pilot": [
+     false,
+     [
+      "✗ 2 все 30 заданий: ветви своего задания и сида; у каждой жизни ровно --arm, --seeds s-s, --steps 1000000, --mseed 3240 (без --lam и --H)"
+     ],
+     9.8
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,26 @@
+--- a/gha_par/ladder_dry.sh
++++ b/gha_par/ladder_dry.sh
+@@ -8,11 +8,23 @@
+ { echo "numpy $(python3 -c 'import numpy; print(numpy.__version__)')"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; } | tee "$OUT/revision.txt"
+ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+ python3 kid/test_ladder.py | tee "$OUT/test_ladder.txt"
++# проверяющий, р2: обвязка лестницы и сводка на мире настоящей формы (файлы раунда, перенесённые в kid/), самопроверка сводки
++python3 kid/test_ladder_wiring.py kid | tee "$OUT/test_ladder_wiring.txt"
++python3 kid/ladder_read.py --selftest | tee "$OUT/ladder_read_selftest.txt"
++python3 kid/test_ladder_read.py kid | tee "$OUT/test_ladder_read.txt"
+ for part in life cause; do
+   for rep in a b; do
+     python3 kid/ladder.py $part 899 "$OUT/${part}_${rep}.json" 10 4 | tee -a "$OUT/runs.txt"
+   done
+ done
++# сводка пилота на настоящем выводе (один сид: интервалы — NaN, мощность не считается) — дважды; ответы без времени должны совпасть
++for rep in a b; do python3 kid/ladder_read.py --life "$OUT/life_${rep}.json" --cause "$OUT/cause_${rep}.json" --json "$OUT/read_${rep}.json" > /dev/null; done
++python3 - "$OUT" <<'PY' | tee "$OUT/read_check.txt"
++import json, sys
++a, b = (json.load(open(f"{sys.argv[1]}/read_{r}.json")) for r in "ab")
++for x in (a, b): x.pop("time_min", None)
++print("сводка на выводе сухого прогона: повтор", "да" if a == b else "НЕТ", "; разделы:", sorted(a))
++PY
+ python3 - "$OUT" <<'PY' | tee "$OUT/dry_check.txt"
+ import json, sys
+ o = sys.argv[1]

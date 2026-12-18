@@ -1,0 +1,71 @@
+--- a/kid/ladder_read.py
++++ b/kid/ladder_read.py
+@@ -68,6 +68,18 @@
+               ("L_int4", "LR90"), ("L_int4_rand", "LR90"), ("L_int5", "LR90"))
+ B3_HYP = (("L_int1", None), ("L_int2", None), ("L_int3", "L_int3_dmg"), ("L_int4", "L_int4_rand"), ("L_int5", None))
+ ALPHA_B3 = .05 / len(B3_HYP)  # Холм на 0,05 по пяти гипотезам; мощность — на уровне первого шага (у Холма не меньше)
++def _betainc(a, b, x):
++    """Регуляризованная неполная бета I_x(a, b): цепная дробь Лентца (перенесена из selftest 22, проверяющий, р4 № 1)."""
++    if x <= 0 or x >= 1: return float(x >= 1)
++    lb = math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b) + a * math.log(x) + b * math.log(1 - x)
++    if x > (a + 1) / (a + b + 2): return 1 - _betainc(b, a, 1 - x)
++    f, c, d = 1., 1., 0.
++    for i in range(400):
++        m = i // 2
++        num = 1. if i == 0 else (m * (b - m) * x / ((a + 2 * m - 1) * (a + 2 * m)) if i % 2 == 0 else -(a + m) * (a + b + m) * x / ((a + 2 * m) * (a + 2 * m + 1)))
++        d = 1 + num * d; d = 1 / (d if abs(d) > 1e-300 else 1e-300); c = 1 + num / c; c = c if abs(c) > 1e-300 else 1e-300; f *= c * d
++        if abs(1 - c * d) < 1e-15: break
++    return math.exp(lb) * (f - 1) / a
+ def p_upper(x, n):
+     """Односторонний p (H1: среднее > 0) парного t по сидам; x — вектор контраста. Постоянный контраст (разброс 0; на стендах бывает,
+     на сидах теста нет) — предел t → ±∞: p 0 при среднем > 0, иначе 1 (до R31 давал NaN). Меньше двух сидов — NaN (проверки нет)."""
+@@ -75,7 +87,11 @@
+     if len(x) < 2: return float("nan")
+     if not x.std(ddof=1) > 0: return 0. if x.mean() > 0 else 1.
+     t = float(x.mean() / (x.std(ddof=1) / math.sqrt(len(x)))); df = len(x) - 1
+-    return (1 - _cdf(t, df)) if t >= 0 else _cdf(-t, df)
++    if math.isnan(t): return float("nan")
++    # точный хвост: P(T > t) = ½·I_{df/(df+t²)}(df/2, ½). Прежнее 1 − _cdf(t) (Симпсон по 4001 точке на [0, t]) при t > 4000 росло
++    # до 0,1 и уходило ниже нуля; у постоянного контраста из непредставимых чисел t ~ 1e16 давало p = ±3·10¹¹ (проверяющий, р4 № 1)
++    p = .5 * _betainc(df / 2, .5, df / (df + t * t)) if math.isfinite(t) else 0.
++    return p if t >= 0 else 1 - p
+ def holm(ps, alpha=.05):
+     """Холм: по возрастанию p, порог alpha/(m − i); первая неотвергнутая останавливает. Возвращает список отвергнутых по исходному порядку."""
+     m = len(ps); rej = [False] * m
+@@ -684,23 +700,12 @@
+         abs(px - fx) < .012 and abs(p6 - f6) < .012 and abs(pxc - fx * fc) < .02 and ph <= .015 and pch <= .015 and same and neg == 0. and gate == 0.,
+         f"{px:.3f} / {fx:.3f}; n 6: {p6:.3f} / {f6:.3f}; {pxc:.3f} / {fx * fc:.3f}; ½: {ph:.4f}, {pch:.4f}; {same}; {neg}; {gate}")
+     # p односторонний — вторым способом: P(T > t) = ½·I_{df/(df+t²)}(df/2, ½) (неполная бета, цепная дробь Лентца)
+-    def betainc(a, b, x):
+-        if x <= 0 or x >= 1: return float(x >= 1)
+-        lb = math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b) + a * math.log(x) + b * math.log(1 - x)
+-        if x > (a + 1) / (a + b + 2): return 1 - betainc(b, a, 1 - x)
+-        f, c, d = 1., 1., 0.
+-        for i in range(400):
+-            m = i // 2
+-            num = 1. if i == 0 else (m * (b - m) * x / ((a + 2 * m - 1) * (a + 2 * m)) if i % 2 == 0 else -(a + m) * (a + b + m) * x / ((a + 2 * m) * (a + 2 * m + 1)))
+-            d = 1 + num * d; d = 1 / (d if abs(d) > 1e-300 else 1e-300); c = 1 + num / c; c = c if abs(c) > 1e-300 else 1e-300; f *= c * d
+-            if abs(1 - c * d) < 1e-15: break
+-        return math.exp(lb) * (f - 1) / a
+     rr4 = np.random.default_rng(5); worst = 0.
+     for n_, m_ in ((10, .3), (10, -.2), (60, .05), (60, -.4), (20, 0.), (5, 1.5)):
+         z = rr4.normal(0, 1, n_); z = (z - z.mean()) / z.std(ddof=1); x = m_ + .7 * z; t = m_ * math.sqrt(n_) / .7; df = n_ - 1
+-        ref = .5 * betainc(df / 2, .5, df / (df + t * t)); ref = ref if t >= 0 else 1 - ref; worst = max(worst, abs(p_upper(x, n_) - ref))
++        ref = (1 - _cdf(t, df)) if t >= 0 else _cdf(-t, df); worst = max(worst, abs(p_upper(x, n_) - ref))  # опора — прежний путь (точен при |t| < 1000)
+     hl = (holm([.01, .04, .03, .005, .2]), holm([.001, .02, .011, .5, .0124]), holm([.011, .012, .04, .045, .05]))
+-    chk("22. p односторонний = неполная бета (до 1e-8); Холм: остановка на первой неотвергнутой, пороги 0,05/(m − i)", worst < 1e-8 and
++    chk("22. p односторонний = интеграл плотности t (до 1e-8); Холм: остановка на первой неотвергнутой, пороги 0,05/(m − i)", worst < 1e-8 and
+         hl == ([True, False, False, True, False], [True, True, True, False, True], [False] * 5), f"{worst:.2e}; {hl}")
+     # В2: проходит ⟺ ворота и шесть контрастов; p < 0,025 ⟺ нижняя граница 95 % > 0
+     rr5 = np.random.default_rng(6); Dg = {"m": {k: list(.05 + rr5.normal(0, .01, 30)) for k in ("FT1", "FT2", "FT3", "R0", "R1", "R2")}}
+@@ -721,6 +726,10 @@
+         v1 == "проходит" and d2["verdict"] == "не проходит" and "FT2" in d2["fail"] and v3["verdict"] == "мера не прошла ворота" and v3["gates_failed"] == ["slow4|3"]
+         and v4 == "мера не прошла ворота" and v5["verdict"] == "мера не прошла ворота" and len(v5["gates_failed"]) == 12 and v6 == "не проходит" and eqv,
+         f"{v1}; {d2['verdict']} {d2['fail']}; {v3['verdict']} {v3['gates_failed']}; {v4}; {v5['verdict']} {len(v5['gates_failed'])}; {v6}; {eqv}")
++    zz = np.random.default_rng(8).normal(0, 1, 10); zz = (zz - zz.mean()) / zz.std(ddof=1); pl = [p_upper(tv / math.sqrt(10) + zz, 10) for tv in (1e3, 4.5e3, 9.7e3, 1.5e4, 1e7)]
++    pc = (p_upper([.2] * 3, 3), p_upper([-.2] * 3, 3))
++    chk("24. p односторонний при большом t: не растёт, в [0, 1], < 1e-9 при t ≥ 1000; постоянный контраст из 0,2 (разброс ~1e-17) — p 0 и 1 (проверяющий, р4 № 1)",
++        all(0 <= v < 1e-9 for v in pl) and all(b_ <= a_ + 1e-12 for a_, b_ in zip(pl, pl[1:])) and pc[0] < 1e-9 and 1 - 1e-9 < pc[1] <= 1, f"{pl}; {pc}")
+     print("ИТОГ:", "всё прошло" if ok else "ЕСТЬ ПРОВАЛЫ"); return ok
+ 
+ 

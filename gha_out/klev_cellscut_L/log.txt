@@ -1,0 +1,406 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+numpy 2.5.5
+ядер 4
+Model name:                              Intel(R) Xeon(R) 6975P-C
+f30e38034faa5d5adb134a28f13aac8750c263c1
+OK  step_back: градиенты как у Kid.backward
+OK  многоклеточность (свои веса): градиент против конечных разностей, отн. 6.0e-07
+OK  многоклеточность (общий геном): градиент против конечных разностей, отн. 3.4e-07
+OK  сигнал: на шаге t слышен сигнал партнёра шага t − 1, на шаге 0 — нули
+OK  без сигнала состояние A не зависит от b (утечки мимо канала нет)
+OK  рой: биты левого и правого соседа шага t − 1 (на шаге 0 — «тишина»); чётные видят a, нечётные — b
+OK  голосование большинством
+OK  погибшая клетка: живая слышит нули, ответ организма — по живой клетке
+OK  погибший муравей: соседи слышат от него «тишину», остальные связи целы
+OK  evaluate cells: меры последней точки — ['in_loss', 'in_mute']; обычная мера от них не меняется
+OK  evaluate cellscut: меры последней точки — ['in_loss', 'in_mute']; обычная мера от них не меняется
+OK  evaluate swarm: меры последней точки — ['in_ant', 'in_ant_mute', 'in_loss', 'in_mute']; обычная мера от них не меняется
+OK  evaluate swarm10: меры последней точки — ['in_ant', 'in_ant_mute', 'in_loss', 'in_mute']; обычная мера от них не меняется
+OK  evaluate talk: меры последней точки — ['in_joint', 'in_loss']; обычная мера от них не меняется
+OK  evaluate cut: меры последней точки — ['in_joint', 'in_loss']; обычная мера от них не меняется
+OK  evaluate solo: меры последней точки — нет; обычная мера от них не меняется
+OK  cellscut: заглушённый канал на проверке ничего не меняет (сигнал и так нуль)
+OK  общий ответ пары: argmax суммы log P двух малышей
+OK  H — наименьший при бюджете (cellsh — H как у cellsd); параметры по формуле = число весов: S: solo 44, talk 27, cut 27, clone 42, cells 43, cellsd 27, cellscut 27, cellsh 27, swarm 11, swarm10 8; M: solo 100, talk 64, cut 64, clone 97, cells 98, cellsd 65, cellscut 65, cellsh 65, swarm 29, swarm10 23; L: solo 213, talk 144, cut 144, clone 210, cells 211, cellsd 144, cellscut 144, cellsh 144, swarm 67, swarm10 60
+OK  cellscut: веса GRU при рождении — как у cellsd того же сида; после 30 шагов выход сигнала — нули, остальное учится
+OK  swarm10: символы соседей из 10 с задержкой на шаг, на шаге 0 и без связи — «тишина» (10); выборка — в 0..9
+talk10 3 20 in 0.160 ood 0.156 cut 0.132 shuf 0.166 mi 0.38
+talk10 3 40 in 0.289 ood 0.251 cut 0.290 shuf 0.291 mi 0.36
+talk M 3 20 in 0.160 ood 0.156 joint 0.214
+talk M 3 40 in 0.289 ood 0.251 joint 0.309 loss 0.290
+solo 3 20 in 0.305 ood 0.268
+solo 3 40 in 0.329 ood 0.270
+solo M 3 20 in 0.305 ood 0.268
+solo M 3 40 in 0.329 ood 0.270
+cut10 3 20 in 0.222 ood 0.195
+cut10 3 40 in 0.298 ood 0.264
+cut M 3 20 in 0.222 ood 0.195 joint 0.208
+cut M 3 40 in 0.298 ood 0.264 joint 0.323 loss 0.298
+OK  talk при бюджете M = talk10 первой волны (40 шагов, бит в бит)
+OK  solo при бюджете M = solo первой волны (40 шагов, бит в бит)
+OK  cut при бюджете M = cut10 первой волны (40 шагов, бит в бит)
+OK  потеря члена у talk при M = in_cut и ood_cut talk10 первой волны (бит в бит)
+ИТОГ: все проверки прошли
+levels_read: самопроверка на заглушке прошла (L1–L16, парный t, None при неполных сидах, повтор бит в бит, обратные знаки L4 и L15)
+cellscut L 3 10000 in 0.476 ood 0.404
+cellscut L 2 10000 in 0.479 ood 0.385
+cellscut L 1 10000 in 0.479 ood 0.392
+cellscut L 0 10000 in 0.479 ood 0.388
+cellscut L 3 20000 in 0.485 ood 0.397
+cellscut L 2 20000 in 0.482 ood 0.400
+cellscut L 0 20000 in 0.476 ood 0.388
+cellscut L 1 20000 in 0.491 ood 0.390
+cellscut L 3 30000 in 0.482 ood 0.398
+cellscut L 0 30000 in 0.485 ood 0.413
+cellscut L 2 30000 in 0.484 ood 0.399
+cellscut L 1 30000 in 0.481 ood 0.399
+cellscut L 3 40000 in 0.476 ood 0.406
+cellscut L 2 40000 in 0.483 ood 0.387
+cellscut L 0 40000 in 0.486 ood 0.398
+cellscut L 1 40000 in 0.493 ood 0.407
+cellscut L 3 50000 in 0.481 ood 0.399
+cellscut L 2 50000 in 0.476 ood 0.397
+cellscut L 0 50000 in 0.488 ood 0.405
+cellscut L 1 50000 in 0.493 ood 0.391
+cellscut L 3 60000 in 0.486 ood 0.407
+cellscut L 0 60000 in 0.479 ood 0.397
+cellscut L 2 60000 in 0.482 ood 0.403
+cellscut L 1 60000 in 0.485 ood 0.400
+cellscut L 0 70000 in 0.489 ood 0.419
+cellscut L 3 70000 in 0.492 ood 0.385
+cellscut L 2 70000 in 0.480 ood 0.406
+cellscut L 1 70000 in 0.481 ood 0.401
+cellscut L 3 80000 in 0.492 ood 0.395
+cellscut L 2 80000 in 0.486 ood 0.383
+cellscut L 0 80000 in 0.486 ood 0.394
+cellscut L 1 80000 in 0.486 ood 0.389
+cellscut L 3 90000 in 0.487 ood 0.387
+cellscut L 2 90000 in 0.486 ood 0.412
+cellscut L 0 90000 in 0.482 ood 0.391
+cellscut L 1 90000 in 0.483 ood 0.394
+cellscut L 3 100000 in 0.480 ood 0.396
+cellscut L 2 100000 in 0.481 ood 0.386
+cellscut L 0 100000 in 0.481 ood 0.398
+cellscut L 1 100000 in 0.489 ood 0.401
+cellscut L 3 110000 in 0.483 ood 0.393
+cellscut L 0 110000 in 0.490 ood 0.401
+cellscut L 2 110000 in 0.491 ood 0.387
+cellscut L 1 110000 in 0.483 ood 0.396
+cellscut L 3 120000 in 0.488 ood 0.385
+cellscut L 2 120000 in 0.482 ood 0.389
+cellscut L 0 120000 in 0.483 ood 0.406
+cellscut L 1 120000 in 0.492 ood 0.393
+cellscut L 3 130000 in 0.495 ood 0.390
+cellscut L 0 130000 in 0.476 ood 0.404
+cellscut L 2 130000 in 0.479 ood 0.378
+cellscut L 1 130000 in 0.490 ood 0.381
+cellscut L 3 140000 in 0.487 ood 0.391
+cellscut L 0 140000 in 0.477 ood 0.386
+cellscut L 2 140000 in 0.490 ood 0.392
+cellscut L 1 140000 in 0.487 ood 0.411
+cellscut L 3 150000 in 0.480 ood 0.404
+cellscut L 0 150000 in 0.478 ood 0.400
+cellscut L 2 150000 in 0.487 ood 0.386
+cellscut L 1 150000 in 0.475 ood 0.404
+cellscut L 3 160000 in 0.484 ood 0.393
+cellscut L 0 160000 in 0.484 ood 0.403
+cellscut L 2 160000 in 0.482 ood 0.404
+cellscut L 1 160000 in 0.485 ood 0.387
+cellscut L 3 170000 in 0.482 ood 0.399
+cellscut L 0 170000 in 0.480 ood 0.397
+cellscut L 2 170000 in 0.481 ood 0.386
+cellscut L 1 170000 in 0.483 ood 0.394
+cellscut L 3 180000 in 0.488 ood 0.397
+cellscut L 0 180000 in 0.490 ood 0.402
+cellscut L 2 180000 in 0.491 ood 0.406
+cellscut L 1 180000 in 0.492 ood 0.393
+cellscut L 3 190000 in 0.485 ood 0.389
+cellscut L 0 190000 in 0.478 ood 0.403
+cellscut L 2 190000 in 0.495 ood 0.392
+cellscut L 1 190000 in 0.472 ood 0.406
+cellscut L 3 200000 in 0.482 ood 0.400
+cellscut L 0 200000 in 0.480 ood 0.397
+cellscut L 2 200000 in 0.474 ood 0.392
+cellscut L 1 200000 in 0.483 ood 0.406
+cellscut L 3 210000 in 0.475 ood 0.389
+cellscut L 0 210000 in 0.488 ood 0.402
+cellscut L 2 210000 in 0.496 ood 0.394
+cellscut L 1 210000 in 0.495 ood 0.387
+cellscut L 3 220000 in 0.475 ood 0.397
+cellscut L 0 220000 in 0.487 ood 0.400
+cellscut L 2 220000 in 0.493 ood 0.402
+cellscut L 1 220000 in 0.496 ood 0.393
+cellscut L 3 230000 in 0.485 ood 0.386
+cellscut L 0 230000 in 0.487 ood 0.405
+cellscut L 2 230000 in 0.481 ood 0.389
+cellscut L 1 230000 in 0.488 ood 0.406
+cellscut L 3 240000 in 0.495 ood 0.399
+cellscut L 0 240000 in 0.485 ood 0.393
+cellscut L 2 240000 in 0.484 ood 0.380
+cellscut L 1 240000 in 0.493 ood 0.389
+cellscut L 3 250000 in 0.486 ood 0.399
+cellscut L 0 250000 in 0.484 ood 0.397
+cellscut L 2 250000 in 0.489 ood 0.389
+cellscut L 1 250000 in 0.481 ood 0.393
+cellscut L 3 260000 in 0.486 ood 0.404
+cellscut L 0 260000 in 0.483 ood 0.389
+cellscut L 2 260000 in 0.487 ood 0.396
+cellscut L 1 260000 in 0.486 ood 0.396
+cellscut L 3 270000 in 0.490 ood 0.397
+cellscut L 0 270000 in 0.485 ood 0.393
+cellscut L 2 270000 in 0.488 ood 0.380
+cellscut L 1 270000 in 0.483 ood 0.397
+cellscut L 3 280000 in 0.489 ood 0.376
+cellscut L 0 280000 in 0.487 ood 0.400
+cellscut L 2 280000 in 0.482 ood 0.392
+cellscut L 1 280000 in 0.482 ood 0.392
+cellscut L 3 290000 in 0.487 ood 0.392
+cellscut L 0 290000 in 0.484 ood 0.403
+cellscut L 1 290000 in 0.483 ood 0.398
+cellscut L 2 290000 in 0.473 ood 0.398
+cellscut L 3 300000 in 0.495 ood 0.394 loss 0.335 mute 0.495
+cellscut L 0 300000 in 0.481 ood 0.392 loss 0.329 mute 0.481
+cellscut L 1 300000 in 0.491 ood 0.388 loss 0.329 mute 0.491
+cellscut L 2 300000 in 0.487 ood 0.391 loss 0.327 mute 0.487
+cellscut L 4 10000 in 0.482 ood 0.399
+cellscut L 5 10000 in 0.471 ood 0.386
+cellscut L 6 10000 in 0.482 ood 0.394
+cellscut L 7 10000 in 0.478 ood 0.393
+cellscut L 4 20000 in 0.483 ood 0.408
+cellscut L 5 20000 in 0.484 ood 0.406
+cellscut L 6 20000 in 0.485 ood 0.409
+cellscut L 7 20000 in 0.480 ood 0.394
+cellscut L 4 30000 in 0.485 ood 0.383
+cellscut L 5 30000 in 0.483 ood 0.399
+cellscut L 6 30000 in 0.485 ood 0.390
+cellscut L 7 30000 in 0.484 ood 0.393
+cellscut L 4 40000 in 0.475 ood 0.410
+cellscut L 5 40000 in 0.491 ood 0.394
+cellscut L 6 40000 in 0.479 ood 0.380
+cellscut L 7 40000 in 0.486 ood 0.404
+cellscut L 4 50000 in 0.489 ood 0.397
+cellscut L 5 50000 in 0.501 ood 0.407
+cellscut L 6 50000 in 0.487 ood 0.406
+cellscut L 7 50000 in 0.486 ood 0.391
+cellscut L 4 60000 in 0.497 ood 0.392
+cellscut L 5 60000 in 0.473 ood 0.405
+cellscut L 6 60000 in 0.484 ood 0.411
+cellscut L 7 60000 in 0.502 ood 0.397
+cellscut L 4 70000 in 0.499 ood 0.398
+cellscut L 5 70000 in 0.483 ood 0.384
+cellscut L 6 70000 in 0.479 ood 0.398
+cellscut L 7 70000 in 0.489 ood 0.397
+cellscut L 4 80000 in 0.488 ood 0.408
+cellscut L 5 80000 in 0.486 ood 0.393
+cellscut L 6 80000 in 0.497 ood 0.405
+cellscut L 7 80000 in 0.486 ood 0.400
+cellscut L 4 90000 in 0.487 ood 0.411
+cellscut L 5 90000 in 0.485 ood 0.400
+cellscut L 6 90000 in 0.483 ood 0.391
+cellscut L 7 90000 in 0.478 ood 0.398
+cellscut L 4 100000 in 0.493 ood 0.402
+cellscut L 5 100000 in 0.488 ood 0.378
+cellscut L 7 100000 in 0.475 ood 0.401
+cellscut L 6 100000 in 0.483 ood 0.396
+cellscut L 4 110000 in 0.487 ood 0.394
+cellscut L 5 110000 in 0.483 ood 0.386
+cellscut L 7 110000 in 0.483 ood 0.400
+cellscut L 6 110000 in 0.489 ood 0.396
+cellscut L 4 120000 in 0.481 ood 0.392
+cellscut L 5 120000 in 0.488 ood 0.397
+cellscut L 7 120000 in 0.493 ood 0.402
+cellscut L 6 120000 in 0.489 ood 0.402
+cellscut L 4 130000 in 0.490 ood 0.394
+cellscut L 5 130000 in 0.483 ood 0.406
+cellscut L 7 130000 in 0.484 ood 0.386
+cellscut L 6 130000 in 0.483 ood 0.383
+cellscut L 4 140000 in 0.482 ood 0.391
+cellscut L 5 140000 in 0.475 ood 0.399
+cellscut L 7 140000 in 0.475 ood 0.392
+cellscut L 6 140000 in 0.489 ood 0.412
+cellscut L 4 150000 in 0.485 ood 0.407
+cellscut L 5 150000 in 0.481 ood 0.411
+cellscut L 7 150000 in 0.486 ood 0.394
+cellscut L 6 150000 in 0.486 ood 0.411
+cellscut L 4 160000 in 0.485 ood 0.394
+cellscut L 5 160000 in 0.492 ood 0.397
+cellscut L 7 160000 in 0.490 ood 0.398
+cellscut L 6 160000 in 0.491 ood 0.397
+cellscut L 4 170000 in 0.486 ood 0.405
+cellscut L 5 170000 in 0.486 ood 0.402
+cellscut L 7 170000 in 0.482 ood 0.390
+cellscut L 6 170000 in 0.486 ood 0.393
+cellscut L 4 180000 in 0.488 ood 0.401
+cellscut L 5 180000 in 0.484 ood 0.400
+cellscut L 7 180000 in 0.484 ood 0.395
+cellscut L 6 180000 in 0.487 ood 0.381
+cellscut L 4 190000 in 0.488 ood 0.378
+cellscut L 5 190000 in 0.482 ood 0.411
+cellscut L 7 190000 in 0.475 ood 0.401
+cellscut L 6 190000 in 0.486 ood 0.395
+cellscut L 4 200000 in 0.483 ood 0.393
+cellscut L 5 200000 in 0.473 ood 0.401
+cellscut L 7 200000 in 0.488 ood 0.410
+cellscut L 6 200000 in 0.477 ood 0.386
+cellscut L 4 210000 in 0.486 ood 0.389
+cellscut L 5 210000 in 0.485 ood 0.410
+cellscut L 7 210000 in 0.492 ood 0.397
+cellscut L 6 210000 in 0.487 ood 0.404
+cellscut L 4 220000 in 0.478 ood 0.393
+cellscut L 5 220000 in 0.487 ood 0.387
+cellscut L 7 220000 in 0.479 ood 0.398
+cellscut L 6 220000 in 0.488 ood 0.401
+cellscut L 4 230000 in 0.477 ood 0.386
+cellscut L 5 230000 in 0.491 ood 0.383
+cellscut L 7 230000 in 0.486 ood 0.390
+cellscut L 6 230000 in 0.481 ood 0.401
+cellscut L 4 240000 in 0.480 ood 0.403
+cellscut L 5 240000 in 0.488 ood 0.395
+cellscut L 7 240000 in 0.486 ood 0.401
+cellscut L 6 240000 in 0.477 ood 0.388
+cellscut L 4 250000 in 0.485 ood 0.403
+cellscut L 5 250000 in 0.484 ood 0.388
+cellscut L 7 250000 in 0.490 ood 0.399
+cellscut L 6 250000 in 0.492 ood 0.395
+cellscut L 4 260000 in 0.483 ood 0.406
+cellscut L 5 260000 in 0.489 ood 0.385
+cellscut L 7 260000 in 0.480 ood 0.405
+cellscut L 6 260000 in 0.484 ood 0.398
+cellscut L 4 270000 in 0.471 ood 0.398
+cellscut L 5 270000 in 0.483 ood 0.392
+cellscut L 7 270000 in 0.496 ood 0.391
+cellscut L 6 270000 in 0.479 ood 0.388
+cellscut L 4 280000 in 0.472 ood 0.404
+cellscut L 5 280000 in 0.480 ood 0.394
+cellscut L 7 280000 in 0.487 ood 0.398
+cellscut L 6 280000 in 0.480 ood 0.404
+cellscut L 4 290000 in 0.487 ood 0.389
+cellscut L 5 290000 in 0.485 ood 0.404
+cellscut L 7 290000 in 0.481 ood 0.388
+cellscut L 6 290000 in 0.482 ood 0.403
+cellscut L 4 300000 in 0.485 ood 0.414 loss 0.332 mute 0.485
+cellscut L 5 300000 in 0.480 ood 0.386 loss 0.326 mute 0.480
+cellscut L 7 300000 in 0.477 ood 0.399 loss 0.321 mute 0.477
+cellscut L 6 300000 in 0.475 ood 0.384 loss 0.325 mute 0.475
+cellscut L 8 10000 in 0.482 ood 0.386
+cellscut L 9 10000 in 0.475 ood 0.387
+cellscut L 10 10000 in 0.482 ood 0.406
+cellscut L 11 10000 in 0.484 ood 0.385
+cellscut L 8 20000 in 0.480 ood 0.394
+cellscut L 9 20000 in 0.485 ood 0.402
+cellscut L 10 20000 in 0.486 ood 0.397
+cellscut L 11 20000 in 0.475 ood 0.401
+cellscut L 8 30000 in 0.475 ood 0.388
+cellscut L 9 30000 in 0.488 ood 0.412
+cellscut L 10 30000 in 0.487 ood 0.387
+cellscut L 11 30000 in 0.486 ood 0.399
+cellscut L 9 40000 in 0.477 ood 0.388
+cellscut L 8 40000 in 0.483 ood 0.389
+cellscut L 10 40000 in 0.487 ood 0.394
+cellscut L 11 40000 in 0.478 ood 0.382
+cellscut L 9 50000 in 0.481 ood 0.392
+cellscut L 8 50000 in 0.493 ood 0.387
+cellscut L 10 50000 in 0.476 ood 0.393
+cellscut L 11 50000 in 0.484 ood 0.394
+cellscut L 9 60000 in 0.480 ood 0.398
+cellscut L 8 60000 in 0.492 ood 0.401
+cellscut L 10 60000 in 0.485 ood 0.406
+cellscut L 11 60000 in 0.480 ood 0.384
+cellscut L 9 70000 in 0.483 ood 0.383
+cellscut L 8 70000 in 0.477 ood 0.391
+cellscut L 10 70000 in 0.482 ood 0.395
+cellscut L 11 70000 in 0.480 ood 0.397
+cellscut L 9 80000 in 0.479 ood 0.414
+cellscut L 8 80000 in 0.493 ood 0.407
+cellscut L 10 80000 in 0.494 ood 0.397
+cellscut L 11 80000 in 0.487 ood 0.388
+cellscut L 9 90000 in 0.492 ood 0.393
+cellscut L 8 90000 in 0.480 ood 0.401
+cellscut L 10 90000 in 0.484 ood 0.394
+cellscut L 11 90000 in 0.493 ood 0.384
+cellscut L 9 100000 in 0.482 ood 0.397
+cellscut L 8 100000 in 0.475 ood 0.401
+cellscut L 10 100000 in 0.483 ood 0.406
+cellscut L 11 100000 in 0.485 ood 0.395
+cellscut L 9 110000 in 0.488 ood 0.385
+cellscut L 8 110000 in 0.474 ood 0.403
+cellscut L 10 110000 in 0.488 ood 0.402
+cellscut L 11 110000 in 0.487 ood 0.393
+cellscut L 9 120000 in 0.496 ood 0.393
+cellscut L 8 120000 in 0.478 ood 0.386
+cellscut L 10 120000 in 0.481 ood 0.395
+cellscut L 11 120000 in 0.488 ood 0.382
+cellscut L 9 130000 in 0.480 ood 0.412
+cellscut L 8 130000 in 0.493 ood 0.388
+cellscut L 10 130000 in 0.486 ood 0.405
+cellscut L 11 130000 in 0.499 ood 0.388
+cellscut L 9 140000 in 0.483 ood 0.394
+cellscut L 8 140000 in 0.490 ood 0.392
+cellscut L 10 140000 in 0.482 ood 0.396
+cellscut L 11 140000 in 0.485 ood 0.386
+cellscut L 9 150000 in 0.489 ood 0.395
+cellscut L 8 150000 in 0.480 ood 0.374
+cellscut L 10 150000 in 0.494 ood 0.396
+cellscut L 11 150000 in 0.488 ood 0.404
+cellscut L 9 160000 in 0.479 ood 0.384
+cellscut L 8 160000 in 0.481 ood 0.384
+cellscut L 10 160000 in 0.475 ood 0.386
+cellscut L 11 160000 in 0.490 ood 0.402
+cellscut L 9 170000 in 0.479 ood 0.381
+cellscut L 8 170000 in 0.483 ood 0.394
+cellscut L 10 170000 in 0.482 ood 0.383
+cellscut L 11 170000 in 0.482 ood 0.395
+cellscut L 9 180000 in 0.494 ood 0.397
+cellscut L 8 180000 in 0.480 ood 0.399
+cellscut L 10 180000 in 0.495 ood 0.391
+cellscut L 11 180000 in 0.487 ood 0.405
+cellscut L 9 190000 in 0.482 ood 0.383
+cellscut L 8 190000 in 0.482 ood 0.412
+cellscut L 10 190000 in 0.484 ood 0.391
+cellscut L 11 190000 in 0.478 ood 0.395
+cellscut L 9 200000 in 0.488 ood 0.393
+cellscut L 8 200000 in 0.487 ood 0.391
+cellscut L 10 200000 in 0.487 ood 0.390
+cellscut L 11 200000 in 0.481 ood 0.401
+cellscut L 9 210000 in 0.481 ood 0.408
+cellscut L 8 210000 in 0.478 ood 0.398
+cellscut L 10 210000 in 0.483 ood 0.386
+cellscut L 11 210000 in 0.486 ood 0.410
+cellscut L 9 220000 in 0.476 ood 0.410
+cellscut L 8 220000 in 0.479 ood 0.396
+cellscut L 10 220000 in 0.477 ood 0.376
+cellscut L 11 220000 in 0.496 ood 0.393
+cellscut L 9 230000 in 0.493 ood 0.404
+cellscut L 8 230000 in 0.491 ood 0.400
+cellscut L 10 230000 in 0.491 ood 0.382
+cellscut L 11 230000 in 0.493 ood 0.391
+cellscut L 9 240000 in 0.484 ood 0.399
+cellscut L 8 240000 in 0.487 ood 0.409
+cellscut L 10 240000 in 0.486 ood 0.399
+cellscut L 11 240000 in 0.472 ood 0.394
+cellscut L 9 250000 in 0.484 ood 0.401
+cellscut L 8 250000 in 0.484 ood 0.392
+cellscut L 10 250000 in 0.485 ood 0.382
+cellscut L 11 250000 in 0.479 ood 0.389
+cellscut L 9 260000 in 0.482 ood 0.392
+cellscut L 8 260000 in 0.480 ood 0.397
+cellscut L 10 260000 in 0.486 ood 0.400
+cellscut L 11 260000 in 0.487 ood 0.403
+cellscut L 9 270000 in 0.486 ood 0.393
+cellscut L 8 270000 in 0.500 ood 0.397
+cellscut L 10 270000 in 0.469 ood 0.378
+cellscut L 11 270000 in 0.482 ood 0.406
+cellscut L 9 280000 in 0.491 ood 0.406
+cellscut L 8 280000 in 0.494 ood 0.395
+cellscut L 10 280000 in 0.482 ood 0.402
+cellscut L 11 280000 in 0.496 ood 0.383
+cellscut L 9 290000 in 0.484 ood 0.386
+cellscut L 8 290000 in 0.495 ood 0.393
+cellscut L 10 290000 in 0.498 ood 0.394
+cellscut L 11 290000 in 0.479 ood 0.399
+cellscut L 9 300000 in 0.488 ood 0.400 loss 0.328 mute 0.488
+cellscut L 8 300000 in 0.481 ood 0.401 loss 0.329 mute 0.481
+cellscut L 10 300000 in 0.491 ood 0.396 loss 0.326 mute 0.491
+cellscut L 11 300000 in 0.492 ood 0.397 loss 0.333 mute 0.492

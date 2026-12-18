@@ -1,0 +1,22 @@
+--- a/apps/phone/index.html	2026-12-16 05:43:24.962953356 +0000
++++ b/apps/phone/index.html	2026-12-16 05:43:24.995203058 +0000
+@@ -77,8 +77,8 @@
+  if(own){S=saved;for(const k in SH)S.p[k]=fit(k,dec({d:S.p[k]}))}
+  else{S={brainDay:BRAIN?BRAIN.day:0,stage:BRAIN?BRAIN.stage:0,sd:0,day:0,log:[],best:Array(F).fill(0),mood:0,p:{},order:bo||ORD0,df:bdf??DF0};const r=mul(1);
+   for(const k in SH){const n=SH[k].reduce((a,b)=>a*b,1);S.p[k]=BRAIN?fit(k,dec(BRAIN.w[k])):Float32Array.from({length:n},(_,i)=>k[0]=='b'?0:(r()*2-1)*Math.sqrt(3/SH[k][0]))}}
+- S.order=S.order||'lsb';S.df=S.df|0;S.m={};S.v={};S.t=0;for(const k in SH){S.m[k]=new Float32Array(S.p[k].length);S.v[k]=new Float32Array(S.p[k].length)}S.mem=[]}
+-function save(){try{const p={};for(const k in SH)p[k]=enc64(S.p[k]);localStorage.setItem(KEY,JSON.stringify({brainDay:S.brainDay,stage:S.stage,sd:S.sd,day:S.day,log:S.log,best:S.best,mood:S.mood,order:S.order,df:S.df,H,p}))}catch(e){$('st').textContent='Браузер не дал сохранить состояние.'}}
++ S.nb=S.nb||(own?(S.best||[]).length:(BRAIN?BRAIN.w.Wz.s[0]-20:F))||F;S.best=(S.best||[]).concat(Array(Math.max(0,F-(S.best||[]).length)).fill(0));S.order=S.order||'lsb';S.df=S.df|0;S.m={};S.v={};S.t=0;for(const k in SH){S.m[k]=new Float32Array(S.p[k].length);S.v[k]=new Float32Array(S.p[k].length)}S.mem=[]}
++function save(){try{const p={};for(const k in SH)p[k]=enc64(S.p[k]);localStorage.setItem(KEY,JSON.stringify({brainDay:S.brainDay,stage:S.stage,sd:S.sd,day:S.day,log:S.log,best:S.best,mood:S.mood,order:S.order,df:S.df,nb:S.nb,H,p}))}catch(e){$('st').textContent='Браузер не дал сохранить состояние.'}}
+ const sg=v=>1/(1+Math.exp(-v));
+ // GRU как kid/gru.py: z=σ(xWz+hUz+bz), r=σ(xWr+hUr+br), n=tanh(xWn+(r·h)Un+bn), h'=(1−z)n+zh; x — три единицы (цифра a, цифра b, задача)
+ function fwd(xs){const p=S.p;let h=new Float32Array(H);const cache=[];
+@@ -124,7 +124,7 @@
+  const seen=ev.slice(0,st+1),m=k=>seen.reduce((s,e)=>s+e[k],0)/seen.length;
+  S.log.push({d:S.day,ig:1-m('acc'),sd:m('self'),ood:m('ood'),fg:seen.reduce((s,e,f)=>s+S.best[f]-e.acc,0)/seen.length,dop,pain,per:seen.map(e=>+(1-e.acc).toFixed(3))});
+  if(S.log.length>2000)S.log.shift();
+- S.sd=(S.sd||0)+1;if(st<F-1&&(ev[st].acc>=.9||S.sd>=15)){S.stage++;S.sd=0}
++ S.sd=(S.sd||0)+1;if(st<Math.min(F,S.nb)-1&&(ev[st].acc>=.9||S.sd>=15)){S.stage++;S.sd=0}
+  $('pg').style.width='0';busy=false;save();draw(ev);if(auto)setTimeout(live,50)}
+ const f3=v=>v.toFixed(3);
+ function draw(ev=evalAll()){const st=S.stage,L=S.log[S.log.length-1];
