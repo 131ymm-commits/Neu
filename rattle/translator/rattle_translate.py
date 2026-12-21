@@ -77,7 +77,7 @@ SCHEMA = {
 }
 
 
-def system_prompt(rattle_repo: Path) -> str:
+def system_prompt(rattle_repo: Path, vocab: Path | None = None) -> str:
     parts = [
         (HERE / "prompts" / "system.md").read_text(encoding="utf-8"),
         "# Канон\n\n" + (ROOT / "docs" / "КАНОН.md").read_text(encoding="utf-8"),
@@ -87,6 +87,15 @@ def system_prompt(rattle_repo: Path) -> str:
         "# Справка по AnTT (skills/antt/SKILL.md из anthropics/rattle, Apache-2.0)\n\n"
         + (rattle_repo / "skills" / "antt" / "SKILL.md").read_text(encoding="utf-8"),
     ]
+    if vocab is not None:
+        parts.append(
+            "# Режим закона\n\nЭто статья закона. Действует канон для законов ниже, он важнее общего канона "
+            "там, где они расходятся. Файл `src/Vocab.antt` с общим словарём уже лежит в проекте; не повторяй его. "
+            "Твой `src/Lib.antt` начинается строками `pub mod Vocab` и `from text.Vocab use Словарь`, затем "
+            "`pub record Статья (с : Словарь) : Type 0`. Записи `Мир` и модели не нужно.\n\n"
+            + (ROOT / "docs" / "КАНОН_ЗАКОНЫ.md").read_text(encoding="utf-8")
+            + "\n\n## Словарь (src/Vocab.antt)\n\n```antt\n" + vocab.read_text(encoding="utf-8") + "```"
+        )
     return "\n\n".join(parts)
 
 
@@ -120,8 +129,10 @@ def ask(client, system: str, messages: list, schema: dict | None, budget: Budget
     return message
 
 
-def write_project(out: Path, rattle_repo: Path, result: dict, checked: str) -> None:
+def write_project(out: Path, rattle_repo: Path, result: dict, checked: str, vocab: Path | None = None) -> None:
     (out / "src").mkdir(parents=True, exist_ok=True)
+    if vocab is not None:
+        shutil.copyfile(vocab, out / "src" / "Vocab.antt")
     lib = os.path.relpath(rattle_repo / "antt" / "lib", out)
     (out / "antt-project.json").write_text(
         json.dumps(
@@ -155,6 +166,7 @@ def main() -> int:
                     help="клон github.com/anthropics/rattle")
     ap.add_argument("--antt", default=None, help="путь к собранному antt (по умолчанию ищется в репо и PATH)")
     ap.add_argument("--rounds", type=int, default=4, help="сколько раз исправлять по ошибкам проверки")
+    ap.add_argument("--vocab", type=Path, default=None, help="словарь закона (Vocab.antt): включает режим закона")
     ap.add_argument("--max-usd", type=float, default=3.0, help="остановиться, если потрачено больше (долларов)")
     args = ap.parse_args()
 
@@ -172,24 +184,24 @@ def main() -> int:
     out = args.out.resolve()
     client = anthropic.Anthropic()
     budget = Budget(args.max_usd)
-    system = system_prompt(rattle_repo)
+    system = system_prompt(rattle_repo, args.vocab)
     messages = [{"role": "user", "content": f"Переведи этот текст по канону.\n\n<текст>\n{text}\n</текст>"}]
 
     status = "НЕ ПРОВЕРЕНО (antt не найден)"
     for round_no in range(args.rounds + 1):
         message = ask(client, system, messages, SCHEMA, budget)
         result = json.loads(last_text(message))
-        write_project(out, rattle_repo, result, status)
+        write_project(out, rattle_repo, result, status, args.vocab)
         if antt is None:
             break
         code, log = antt_check(antt, out)
         print(f"[раунд {round_no}] antt check: код {code}")
         if code == 0:
             status = "ПРИНЯТО antt check"
-            write_project(out, rattle_repo, result, status)
+            write_project(out, rattle_repo, result, status, args.vocab)
             break
         status = f"ОТВЕРГНУТО antt check (код {code})"
-        write_project(out, rattle_repo, result, status)
+        write_project(out, rattle_repo, result, status, args.vocab)
         (out / "antt-check.log").write_text(log, encoding="utf-8")
         messages += [
             {"role": "assistant", "content": message.content},
