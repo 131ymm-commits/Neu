@@ -77,7 +77,7 @@ SCHEMA = {
 }
 
 
-def system_prompt(rattle_repo: Path, vocab: Path | None = None) -> str:
+def system_prompt(rattle_repo: Path, vocab: Path | None = None, disputes: Path | None = None) -> str:
     parts = [
         (HERE / "prompts" / "system.md").read_text(encoding="utf-8"),
         "# Канон\n\n" + (ROOT / "docs" / "КАНОН.md").read_text(encoding="utf-8"),
@@ -95,6 +95,12 @@ def system_prompt(rattle_repo: Path, vocab: Path | None = None) -> str:
             "`pub record Статья (с : Словарь) : Type 0`. Записи `Мир` и модели не нужно.\n\n"
             + (ROOT / "docs" / "КАНОН_ЗАКОНЫ.md").read_text(encoding="utf-8")
             + "\n\n## Словарь (src/Vocab.antt)\n\n```antt\n" + vocab.read_text(encoding="utf-8") + "```"
+        )
+    if disputes is not None:
+        parts.append(
+            "# Спорные места этой статьи\n\nПо правилу 7 канона для законов переведи статью отдельной записью "
+            "`Статья_<метка>` для каждого прочтения ниже (вместо одной записи `Статья`).\n\n"
+            + disputes.read_text(encoding="utf-8")
         )
     return "\n\n".join(parts)
 
@@ -167,6 +173,7 @@ def main() -> int:
     ap.add_argument("--antt", default=None, help="путь к собранному antt (по умолчанию ищется в репо и PATH)")
     ap.add_argument("--rounds", type=int, default=4, help="сколько раз исправлять по ошибкам проверки")
     ap.add_argument("--vocab", type=Path, default=None, help="словарь закона (Vocab.antt): включает режим закона")
+    ap.add_argument("--disputes", type=Path, default=None, help="файл спорных мест: переводить вариантами")
     ap.add_argument("--max-usd", type=float, default=3.0, help="остановиться, если потрачено больше (долларов)")
     args = ap.parse_args()
 
@@ -184,7 +191,7 @@ def main() -> int:
     out = args.out.resolve()
     client = anthropic.Anthropic()
     budget = Budget(args.max_usd)
-    system = system_prompt(rattle_repo, args.vocab)
+    system = system_prompt(rattle_repo, args.vocab, args.disputes)
     messages = [{"role": "user", "content": f"Переведи этот текст по канону.\n\n<текст>\n{text}\n</текст>"}]
 
     status = "НЕ ПРОВЕРЕНО (antt не найден)"
