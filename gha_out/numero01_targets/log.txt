@@ -1,0 +1,21 @@
+версии: python 3.13.18 scipy 1.18.1
+
+             Fundamental Physical Constants --- Complete Listing
+             2022 CODATA adjustment
+
+
+  From:  http://physics.nist.gov/constants
+
+
+
+  Quantity                                                       Value                 Uncertainty           Unit
+-----------------------------------------------------------------------------------------------------------------------------
+alpha particle-electron mass ratio                          7294.299 541 71          0.000 000 17             
+77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67  /home/runner/work/Neu/Neu/gha_out/numero01_targets/allascii.txt
+5285f5165e4e5ae2c040171dd313233ed53ec57bd160a21ed000a0cffb853afe  experiments/2026-12-21_NUMERO-01/verify_targets.py
+Traceback (most recent call last):
+  File "/home/runner/work/Neu/Neu/experiments/2026-12-21_NUMERO-01/verify_targets.py", line 21, in <module>
+    val = abs(sv) * scale; rel = abs(su / sv)
+                                     ~~~^~~~
+TypeError: unsupported operand type(s) for /: 'str' and 'float'
+задание numero01_targets завершилось с ошибкой
