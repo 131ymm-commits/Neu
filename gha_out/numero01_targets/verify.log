@@ -1,5 +1,8 @@
-Traceback (most recent call last):
-  File "/home/runner/work/Neu/Neu/experiments/2026-12-21_NUMERO-01/verify_targets.py", line 21, in <module>
-    val = abs(sv) * scale; rel = abs(su / sv)
-                                     ~~~^~~~
-TypeError: unsupported operand type(s) for /: 'str' and 'float'
+mup_muN 2.79284734463 2.936071681743259e-10 0.0 ok
+mun_muN 1.91304276 2.3522736104445465e-07 0.0 ok
+ge_half 1.00115965218046 1.7979150438990604e-13 0.0 ok
+md_me 3670.482967655 1.7163953778063564e-11 0.0 ok
+mh_me 5495.88527984 2.9112689194389084e-11 0.0 ok
+ma_me 7294.29954171 2.330587043045218e-11 0.0 ok
+mt_me 5496.92153551 3.8203201308842474e-11 0.0 ok
+mud_muN 0.8574382335 2.5657824832696825e-09 0.0 ok
