@@ -1,0 +1,3 @@
+stub: код 0
+select: код 0
+calib: код 0

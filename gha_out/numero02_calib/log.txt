@@ -1,0 +1,9 @@
+версии: python 3.13.18 numpy 2.5.3
+начало: 19:42:35
+GITHUB_SHA=81d460e8eedee9644c637a51e17fa263fd3ded94
+fe1336a1bf864fc752cabba880110c8858fa5e9453f2bab15756718ce7fa13f3  experiments/2026-12-21_NUMERO-02/numero2.py
+97fb24c42ce89e559d45d7cf75be5753802bf216b2d03d85f4d99e31188997eb  experiments/2026-12-21_NUMERO-01/numero.py
+stub: код 0
+select: код 0
+calib: код 0
+конец: 19:42:37
