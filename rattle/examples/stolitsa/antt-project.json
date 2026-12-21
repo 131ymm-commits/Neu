@@ -1,0 +1,1 @@
+{"name": "stolitsa", "mounts": {"std": "../../vendor/anthropic-rattle/antt/lib", "native": "../../vendor/anthropic-rattle/antt/lib/native"}, "native-extensions": ["nat"]}
