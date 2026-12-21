@@ -1,0 +1,30 @@
+-- Статус проверки: ПРИНЯТО antt check
+pub mod Vocab
+from text.Vocab use Сверхурочные
+from std.Logic use ◌⊎◌
+
+-- Подпункт F, (1)–(3): «(1) Agricultural produce; (2) Meat and fish products; and (3) Perishable foods.»
+abbrev pub продукт_F : (с : Сверхурочные) → с.Продукт → Type 0
+продукт_F с п = с.сельхозпродукция п ⊎ (с.мясо_или_рыба п ⊎ с.скоропортящийся п)
+
+-- Подпункт F, прочтение А: «distribution» — отдельный, девятый вид деятельности.
+-- «The canning, processing, preserving, freezing, drying, marketing, storing, packing for shipment or distribution of:»
+abbrev pub занятие_F_А : (с : Сверхурочные) → с.Работник → с.Продукт → Type 0
+занятие_F_А с р п = с.консервирует р п ⊎ (с.перерабатывает р п ⊎ (с.сохраняет р п ⊎ (с.замораживает р п ⊎ (с.сушит р п ⊎ (с.сбывает р п ⊎ (с.хранит р п ⊎ (с.упаковывает_для_отгрузки р п ⊎ с.распределяет р п)))))))
+
+-- Подпункт F, прочтение Б: «packing for shipment or distribution» — одна деятельность, упаковка для отгрузки или для распределения.
+-- «The canning, processing, preserving, freezing, drying, marketing, storing, packing for shipment or distribution of:»
+abbrev pub занятие_F_Б : (с : Сверхурочные) → с.Работник → с.Продукт → Type 0
+занятие_F_Б с р п = с.консервирует р п ⊎ (с.перерабатывает р п ⊎ (с.сохраняет р п ⊎ (с.замораживает р п ⊎ (с.сушит р п ⊎ (с.сбывает р п ⊎ (с.хранит р п ⊎ (с.упаковывает_для_отгрузки р п ⊎ с.упаковывает_для_распределения р п)))))))
+
+-- Прочтение А («distribution» — отдельное освобождённое занятие).
+pub record Статья_А (с : Сверхурочные) : Type 0 where
+  -- п1: «An employer may not require an employee to work more than 40 hours in any one week unless 1 1/2 times the regular hourly rate is paid for all hours actually worked in excess of 40 hours in that week.»
+  -- с изъятием: «The overtime provision of this subsection does not apply to: F. …»
+  pub п1 : (р : с.Работник) → с.больше_40_часов р → ((п : с.Продукт) → продукт_F с п → ¬ занятие_F_А с р п) → с.положена_полуторная_оплата р
+
+-- Прочтение Б («packing for shipment or distribution» — одно занятие).
+pub record Статья_Б (с : Сверхурочные) : Type 0 where
+  -- п1: «An employer may not require an employee to work more than 40 hours in any one week unless 1 1/2 times the regular hourly rate is paid for all hours actually worked in excess of 40 hours in that week.»
+  -- с изъятием: «The overtime provision of this subsection does not apply to: F. …»
+  pub п1 : (р : с.Работник) → с.больше_40_часов р → ((п : с.Продукт) → продукт_F с п → ¬ занятие_F_Б с р п) → с.положена_полуторная_оплата р

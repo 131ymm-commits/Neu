@@ -1,0 +1,56 @@
+== слепая LLM htst 1
+[траты] $0.083 из $0.50
+Находок: 15, потрачено $0.083
+== слепая LLM htst 2
+[траты] $0.096 из $0.50
+Находок: 14, потрачено $0.096
+== слепая LLM htst 3
+[траты] $0.092 из $0.50
+Находок: 16, потрачено $0.092
+== слепая LLM maine 1
+[траты] $0.072 из $0.50
+Находок: 14, потрачено $0.072
+== слепая LLM maine 2
+[траты] $0.066 из $0.50
+Находок: 14, потрачено $0.066
+== слепая LLM maine 3
+[траты] $0.078 из $0.50
+Находок: 13, потрачено $0.078
+Cloning into 'vendor/anthropic-rattle'...
+Updating files:  24% (14436/59151)Updating files:  25% (14788/59151)Updating files:  26% (15380/59151)Updating files:  27% (15971/59151)Updating files:  28% (16563/59151)Updating files:  29% (17154/59151)Updating files:  30% (17746/59151)Updating files:  31% (18337/59151)Updating files:  32% (18929/59151)Updating files:  33% (19520/59151)Updating files:  34% (20112/59151)Updating files:  35% (20703/59151)Updating files:  36% (21295/59151)Updating files:  37% (21886/59151)Updating files:  38% (22478/59151)Updating files:  39% (23069/59151)Updating files:  40% (23661/59151)Updating files:  41% (24252/59151)Updating files:  42% (24844/59151)Updating files:  42% (25016/59151)Updating files:  43% (25435/59151)Updating files:  44% (26027/59151)Updating files:  45% (26618/59151)Updating files:  46% (27210/59151)Updating files:  47% (27801/59151)Updating files:  48% (28393/59151)Updating files:  49% (28984/59151)Updating files:  50% (29576/59151)Updating files:  51% (30168/59151)Updating files:  52% (30759/59151)Updating files:  53% (31351/59151)Updating files:  54% (31942/59151)Updating files:  55% (32534/59151)Updating files:  56% (33125/59151)Updating files:  57% (33717/59151)Updating files:  58% (34308/59151)Updating files:  59% (34900/59151)Updating files:  60% (35491/59151)Updating files:  61% (36083/59151)Updating files:  62% (36674/59151)Updating files:  63% (37266/59151)Updating files:  64% (37857/59151)Updating files:  65% (38449/59151)Updating files:  66% (39040/59151)Updating files:  67% (39632/59151)Updating files:  68% (40223/59151)Updating files:  69% (40815/59151)Updating files:  70% (41406/59151)Updating files:  71% (41998/59151)Updating files:  72% (42589/59151)Updating files:  73% (43181/59151)Updating files:  73% (43327/59151)Updating files:  74% (43772/59151)Updating files:  75% (44364/59151)Updating files:  76% (44955/59151)Updating files:  77% (45547/59151)Updating files:  78% (46138/59151)Updating files:  79% (46730/59151)Updating files:  80% (47321/59151)Updating files:  81% (47913/59151)Updating files:  82% (48504/59151)Updating files:  83% (49096/59151)Updating files:  84% (49687/59151)Updating files:  85% (50279/59151)Updating files:  86% (50870/59151)Updating files:  87% (51462/59151)Updating files:  88% (52053/59151)Updating files:  89% (52645/59151)Updating files:  90% (53236/59151)Updating files:  91% (53828/59151)Updating files:  92% (54419/59151)Updating files:  93% (55011/59151)Updating files:  94% (55602/59151)Updating files:  94% (55896/59151)Updating files:  95% (56194/59151)Updating files:  96% (56785/59151)Updating files:  97% (57377/59151)Updating files:  98% (57968/59151)Updating files:  99% (58560/59151)Updating files: 100% (59151/59151)Updating files: 100% (59151/59151), done.
+info: syncing channel updates for nightly-2026-08-15-x86_64-unknown-linux-gnu
+info: latest update on 2026-08-15 for version 1.99.0-nightly (d453bdd8f 2026-08-14)
+info: downloading 5 components
+warn: the missing active toolchain `nightly-2026-08-15-x86_64-unknown-linux-gnu` has been auto-installed
+warn: this might cause rustup commands to take longer time to finish than expected
+info: you may opt out with `RUSTUP_AUTO_INSTALL=0` or `rustup set auto-install disable`
+== перевод Мэна a
+[траты] $0.185 из $0.80
+[раунд 0] antt check: код 1
+[траты] $0.279 из $0.80
+[раунд 1] antt check: код 0
+[траты] $0.338 из $0.80
+Готово: /home/runner/work/Neu/Neu/gha_out/rattle_blind/maine_a
+Статус: ПРИНЯТО antt check
+Потрачено: $0.338
+Сравните ИСХОДНИК.txt и ОБРАТНЫЙ_ПЕРЕВОД.md.
+== перевод Мэна b
+[траты] $0.111 из $0.80
+[раунд 0] antt check: код 1
+[траты] $0.197 из $0.80
+[раунд 1] antt check: код 0
+[траты] $0.249 из $0.80
+Готово: /home/runner/work/Neu/Neu/gha_out/rattle_blind/maine_b
+Статус: ПРИНЯТО antt check
+Потрачено: $0.249
+Сравните ИСХОДНИК.txt и ОБРАТНЫЙ_ПЕРЕВОД.md.
+== перевод Мэна c
+[траты] $0.130 из $0.80
+[раунд 0] antt check: код 1
+[траты] $0.227 из $0.80
+[раунд 1] antt check: код 0
+[траты] $0.273 из $0.80
+Готово: /home/runner/work/Neu/Neu/gha_out/rattle_blind/maine_c
+Статус: ПРИНЯТО antt check
+Потрачено: $0.273
+Сравните ИСХОДНИК.txt и ОБРАТНЫЙ_ПЕРЕВОД.md.
