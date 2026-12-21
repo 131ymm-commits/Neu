@@ -1,0 +1,27 @@
+-- Статус проверки: ПРИНЯТО antt check
+pub mod Vocab
+from text.Vocab use Передача
+from std.Logic use ◌≢◌
+
+-- Фрагмент: Windows 11 OEM License Terms, разделы 2(a), 2(b), 2(c)(iii), 4.
+-- Разделы 2(a), 2(b), 2(c)(iii), вводная оговорка о законе в разд. 4 и 4(b) абз. 3, 5
+-- в словаре не выражаются (см. untranslatable).
+-- Оговорка разд. 4 «The provisions of this section do not apply if you acquired the software
+-- in Germany or in any of the countries listed on this site https://aka.ms/transfer»
+-- стоит посылкой «¬ с.исключённая_страна» в каждом поле.
+pub record Статья (с : Передача) : Type 0 where
+  -- п4_а_абз1: «If you acquired the software preinstalled on a device (and also if you upgraded from software preinstalled on a device), you may transfer the license to use the software directly to another user, only with the licensed device.»
+  -- Условия из следующих предложений 4(a) (наклейка, согласие) включены в посылку разрешения.
+  pub п4_а_абз1 : ¬ с.исключённая_страна → с.предустановлено → (u : с.Лицо) (d : с.Устройство) → u ≢ с.вы → с.лицензированное d → с.согласен u → (с.наклейка_была → с.наклейка_передана) → с.разрешена_передача_с_устройством u d
+  -- п4_а_только: «only with the licensed device»
+  pub п4_а_только : ¬ с.исключённая_страна → с.предустановлено → (u : с.Лицо) (d : с.Устройство) → с.разрешена_передача_с_устройством u d → с.лицензированное d
+  -- п4_а_абз2: «The transfer must include the software and, if provided with the device, an authentic Windows label including the product key.»
+  pub п4_а_абз2 : ¬ с.исключённая_страна → с.предустановлено → (u : с.Лицо) (d : с.Устройство) → с.разрешена_передача_с_устройством u d → с.наклейка_была → с.наклейка_передана
+  -- п4_а_абз3: «Before any permitted transfer, the other party must agree that this agreement applies to the transfer and use of the software.»
+  pub п4_а_абз3 : ¬ с.исключённая_страна → с.предустановлено → (u : с.Лицо) (d : с.Устройство) → с.разрешена_передача_с_устройством u d → с.согласен u
+  -- п4_б_абз1: «If you acquired the software as stand-alone software (and also if you upgraded from software you acquired as stand-alone software), you may transfer the software to another device that belongs to you.»
+  pub п4_б_абз1 : ¬ с.исключённая_страна → с.отдельно → (d : с.Устройство) → ¬ с.лицензированное d → с.принадлежит d с.вы → с.разрешён_перенос d
+  -- п4_б_абз2: «You may also transfer the software to a device owned by someone else if (i) you are the first licensed user of the software and (ii) the new user agrees to the terms of this agreement.»
+  pub п4_б_абз2 : ¬ с.исключённая_страна → с.отдельно → (d : с.Устройство) (u : с.Лицо) → с.принадлежит d u → u ≢ с.вы → с.первый_лицензиат с.вы → с.согласен u → с.разрешён_перенос d
+  -- п4_б_абз4: «Every time you transfer the software to a new device, you must remove the software from the prior device.»
+  pub п4_б_абз4 : ¬ с.исключённая_страна → с.отдельно → (d : с.Устройство) → с.обязан_удалить_с_прежнего d
