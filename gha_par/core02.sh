@@ -2,7 +2,7 @@
 # CORE-02 (разведка): малыш собирает программу из шагов ядра Lean (machine), 8 задач, 10 сидов.
 # Слова автора 21.12.2026: «Да» (пилот программы из шагов ядра Lean)
 set -euo pipefail
-OUT=gha_out/core01b; mkdir -p "$OUT"; D=experiments/2026-12-21_CORE-02
+OUT=gha_out/core02; mkdir -p "$OUT"; D=experiments/2026-12-21_CORE-02
 pip install -q numpy==2.5.5
 { echo "ревизия $(git rev-parse HEAD)"; lscpu | grep 'Model name'; } | tee "$OUT/machine.txt"
 curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain stable >/dev/null
