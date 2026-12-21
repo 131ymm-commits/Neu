@@ -1,0 +1,7 @@
+начало: 19:34:05
+GITHUB_SHA=013b76850d59b9068d18a96aaf5b40680ba1368f
+97fb24c42ce89e559d45d7cf75be5753802bf216b2d03d85f4d99e31188997eb  experiments/2026-12-21_NUMERO-01/numero.py
+643590bbd28b03164005dd2f291c7354e1e40adb5ef9e80f11bef9a76f645e88  experiments/2026-12-21_NUMERO-01/PREREG-NUMERO-01.md
+77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67  /home/runner/work/Neu/Neu/gha_out/numero01_test/allascii.txt
+b6b5e56b1f9c88645e803f504aa7423cd8e3e6755933998750e29d15dc27f2c4  gha_out/numero01_calib/calib_pools.json
+конец: 19:34:05
