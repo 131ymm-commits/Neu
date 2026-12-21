@@ -1,0 +1,2 @@
+ревизия 3d0bc827d50560d7d780f9cfd7152e2ebd218ee6
+Model name:                              AMD EPYC 9V74 80-Core Processor
