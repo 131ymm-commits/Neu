@@ -91,8 +91,9 @@ def system_prompt(rattle_repo: Path, vocab: Path | None = None, disputes: Path |
         parts.append(
             "# Режим закона\n\nЭто статья закона. Действует канон для законов ниже, он важнее общего канона "
             "там, где они расходятся. Файл `src/Vocab.antt` с общим словарём уже лежит в проекте; не повторяй его. "
-            "Твой `src/Lib.antt` начинается строками `pub mod Vocab` и `from text.Vocab use Словарь`, затем "
-            "`pub record Статья (с : Словарь) : Type 0`. Записи `Мир` и модели не нужно.\n\n"
+            "Тип словаря — первая запись `pub record` в нём (ниже он назван ТИП). Твой `src/Lib.antt` начинается строками "
+            "`pub mod Vocab` и `from text.Vocab use ТИП`, затем `pub record Статья (с : ТИП) : Type 0`. "
+            "Записи `Мир` и модели не нужно.\n\n"
             + (ROOT / "docs" / "КАНОН_ЗАКОНЫ.md").read_text(encoding="utf-8")
             + "\n\n## Словарь (src/Vocab.antt)\n\n```antt\n" + vocab.read_text(encoding="utf-8") + "```"
         )
