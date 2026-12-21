@@ -15,7 +15,7 @@ for line in open(sys.argv[1], encoding="utf-8", errors="replace"):
             nist[k] = (v, None if u.startswith("(exact") else float(u))
 out, bad = {}, 0
 for k, n in NAMES.items():
-    sv, su, srel = C.physical_constants[n]
+    sv, _unit, su = C.physical_constants[n]
     nv, nu = nist[k]
     scale = 0.5 if k == "ge_half" else 1.0  # g_e/2; знак у mu_n и g_e — берём модуль
     val = abs(sv) * scale; rel = abs(su / sv)
