@@ -1,0 +1,53 @@
+experiments/2026-12-21_CORE-01/lean/Core.lean:18:60: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a % ?n % ?n
+in the target expression
+  List.foldl (fun r d => (10 * r + d) % m) ((10 * x + d) % m) ds =
+    List.foldl (fun r d => (10 * r + d) % m) ((10 * x + d) % m) ds
+
+case cons
+m d : Nat
+ds : List Nat
+ih : ∀ (x : Nat), List.foldl (fun r d => (10 * r + d) % m) (x % m) ds = List.foldl (fun x d => 10 * x + d) x ds % m
+x : Nat
+⊢ List.foldl (fun r d => (10 * r + d) % m) ((10 * x + d) % m) ds =
+    List.foldl (fun r d => (10 * r + d) % m) ((10 * x + d) % m) ds
+experiments/2026-12-21_CORE-01/lean/Core.lean:29:16: error(lean.invalidField): Invalid field `trim`: The environment does not contain `String.trim`, so it is not possible to project the field `trim` from an expression
+  line
+of type `String`
+experiments/2026-12-21_CORE-01/lean/Core.lean:30:34: error(lean.invalidField): Invalid field notation: Type of
+  ms
+is not known; cannot resolve field `toNat!`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `String.toNat!`
+  • `String.Slice.toNat!`
+experiments/2026-12-21_CORE-01/lean/Core.lean:30:45: error(lean.invalidField): Invalid field notation: Type of
+  s
+is not known; cannot resolve field `toList`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `Array.toList`
+  • `ByteArray.toList`
+  • `FloatArray.toList`
+  • `ForIn.toList`
+  • `Option.toList`
+  • `String.toList`
+  • `Vector.toList`
+  • `Array.Perm.toList`
+  • `Std.Iter.toList`
+  • `Std.IterM.toList`
+  • `Std.Rcc.toList`
+  • `Std.Rci.toList`
+  • `Std.Rco.toList`
+  • `Std.Ric.toList`
+  • `Std.Rii.toList`
+  • `Std.Rio.toList`
+  • `Std.Roc.toList`
+  • `Std.Roi.toList`
+  • `Std.Roo.toList`
+  • `Std.Slice.toList`
+  • `Vector.Perm.toList`
+  • `Lean.Omega.Coeffs.toList`
+  • `Std.Iter.Total.toList`
+  • `Std.IterM.Total.toList`
+  • `Lean.Data.AC.Expr.toList`

@@ -1,0 +1,12 @@
+cellscut L 12 2500 in 0.458 ood 0.402
+cellscut L 12 5000 in 0.476 ood 0.389
+cellscut L 12 7500 in 0.475 ood 0.375
+cellscut L 12 10000 in 0.473 ood 0.389
+cellscut L 12 12500 in 0.481 ood 0.404
+cellscut L 12 15000 in 0.488 ood 0.389
+cellscut L 12 17500 in 0.466 ood 0.386
+cellscut L 12 20000 in 0.495 ood 0.386
+cellscut L 12 22500 in 0.481 ood 0.400
+cellscut L 12 25000 in 0.495 ood 0.394
+cellscut L 12 27500 in 0.484 ood 0.403
+cellscut L 12 30000 in 0.490 ood 0.403 loss 0.329 mute 0.490

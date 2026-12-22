@@ -1,0 +1,21 @@
+# SCHOOL, раунд 1, этап «замысел». Предмет — коммит e044474bd0e9243a315a1550a029e1249442f50c
+# (ветка claude/practical-pasteur-86vf4h; HEAD при чтении — ffcef027, файлы предмета не менялись после e044474b).
+# git rev-parse e044474b:<путь> == git hash-object <путь> в рабочей копии (сверено 16.12.2026).
+2883e406b69957337e7d85859d9d563d62d8f1a1 docs/school/README.md
+a9bb0fc982d5afa6cbadb06903b48fdf66a499bc docs/school/journal.md
+5c366c17a4d41a631c518c4c0b5b82c0fc6fabb0 kid/noah.py
+f14f41f974e1134cddcaa28f8562186c5d54c402 kid/subjects.py
+546cd3af53fc107936e7bad1ecf3e29faf523d7a kid/school_read.py
+17d4d07b887dc92b1be514e6bc549877ecfdf26b kid/test_noah.py
+c34d783f92277056162da26dca3da5a1e2923029 gha_par/school_d01.sh
+# Сверка «так же, как в X»:
+1df2e053767390c33ad27ba439c1a45889941c1e kid/kid2.py
+38d3caed40a1ab5952f235582be626a943a0d4c4 kid/ladder.py
+3416f563e3e782ff79eb1043785320898bf91fd2 kid/dup.py
+f89a073070ff15cc6207f5bc103328df7c991eb7 kid/gru.py
+ec899617ada697a5f209731263091a744da1623e journal/SELF_CALIBRATION.md
+665691ec21d47249c2ebe3a2e25427ce34c33625 tools/self_calibration.py
+# Дополнение координатора (в ходе раунда): коммит 24748b792ac6d655a1c119ffe02b22526ed474f0 — часть ворот Г5.
+bd0fc0e6501a0febff543c1a734e85002cd5619a apps/phone/index.html
+55da517f45feacc4e815f8c0e6abb7e71f59bb61 docs/school/jobs/noah_phone.sh
+37b96de29e24e570b8f0e5578d81c39a415320de kid/test_phone_js.py

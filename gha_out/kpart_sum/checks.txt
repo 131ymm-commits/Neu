@@ -1,0 +1,145 @@
+== Проверки цепочки
+сид 0: отпечатков детства 1
+  5f2f9677aeb5: cells (kpart_s0r; AMD EPYC 9V74 80-Core Processor), cellscut (kpart_s0r; AMD EPYC 9V74 80-Core Processor), cut (kpart_s0r; AMD EPYC 9V74 80-Core Processor), grow0 (kpart_s0r; AMD EPYC 9V74 80-Core Processor), grow100 (kpart_s0r; AMD EPYC 9V74 80-Core Processor), grow50 (kpart_s0r; AMD EPYC 9V74 80-Core Processor), grow75 (kpart_s0r; AMD EPYC 9V74 80-Core Processor), grow90 (kpart_s0r; AMD EPYC 9V74 80-Core Processor), grow95 (kpart_s0r; AMD EPYC 9V74 80-Core Processor), growr100 (kpart_s0r; AMD EPYC 9V74 80-Core Processor), see100 (kpart_s0r; AMD EPYC 9V74 80-Core Processor), talk (kpart_s0r; AMD EPYC 9V74 80-Core Processor)
+    точка 0, новые 1–7 у grow0, grow100, grow50, grow75, grow90, grow95, see100: одинаковы (0.0920…0.0920)
+    точка 0, старые 1–7 против конца детства: совпадают
+    preserve (|ΔP| / смен ответа): cells 0.0e+00/0, cellscut 0.0e+00/0, cut 0.0e+00/0, grow0 0.0e+00/0, grow100 0.0e+00/0, grow50 0.0e+00/0, grow75 0.0e+00/0, grow90 0.0e+00/0, grow95 0.0e+00/0, growr100 1.0e+00/65, see100 0.0e+00/0, talk 0.0e+00/0
+  время, мин: cells 17.0, cellscut 17.1, cut 24.6, grow0 9.9, grow100 10.0, grow50 11.2, grow75 11.5, grow90 11.5, grow95 11.5, growr100 9.9, scratch 9.7, scratchcells 13.1, see100 7.7, talk 24.7
+  архив: cells 0.8594 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — ВНЕ размаха
+  архив: cellscut 0.4888 против cellscut_M (сидов 12: 0.4754…0.4964, среднее 0.4832) — в размахе
+  архив: cut 0.3975 против cut_M (сидов 12: 0.3761…0.3967, среднее 0.3891) — ВНЕ размаха
+  архив: scratch 0.9643 против solo_M (сидов 12: 0.9585…0.9786, среднее 0.9656) — в размахе
+  архив: scratchcells 0.8853 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — в размахе
+  архив: talk 0.6944 против talk_M (сидов 12: 0.6502…0.7246, среднее 0.6794) — в размахе
+сид 1: отпечатков детства 1
+  88ddab467fcf: cells (kpart_s1; AMD EPYC 9V45 96-Core Processor), cellscut (kpart_s1; AMD EPYC 9V45 96-Core Processor), cut (kpart_s1; AMD EPYC 9V45 96-Core Processor), grow0 (kpart_s1; AMD EPYC 9V45 96-Core Processor), grow100 (kpart_s1; AMD EPYC 9V45 96-Core Processor), grow50 (kpart_s1; AMD EPYC 9V45 96-Core Processor), grow75 (kpart_s1; AMD EPYC 9V45 96-Core Processor), grow90 (kpart_s1; AMD EPYC 9V45 96-Core Processor), grow95 (kpart_s1; AMD EPYC 9V45 96-Core Processor), growr100 (kpart_s1; AMD EPYC 9V45 96-Core Processor), see100 (kpart_s1; AMD EPYC 9V45 96-Core Processor), talk (kpart_s1; AMD EPYC 9V45 96-Core Processor)
+    точка 0, новые 1–7 у grow0, grow100, grow50, grow75, grow90, grow95, see100: одинаковы (0.0911…0.0911)
+    точка 0, старые 1–7 против конца детства: совпадают
+    preserve (|ΔP| / смен ответа): cells 0.0e+00/0, cellscut 0.0e+00/0, cut 0.0e+00/0, grow0 0.0e+00/0, grow100 0.0e+00/0, grow50 0.0e+00/0, grow75 0.0e+00/0, grow90 0.0e+00/0, grow95 0.0e+00/0, growr100 1.0e+00/13, see100 0.0e+00/0, talk 0.0e+00/0
+  время, мин: cells 11.2, cellscut 11.2, cut 16.0, grow0 6.3, grow100 6.3, grow50 7.0, grow75 7.3, grow90 7.3, grow95 7.2, growr100 6.3, scratch 6.1, scratchcells 8.8, see100 5.1, talk 16.0
+  архив: cells 0.8687 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — ВНЕ размаха
+  архив: cellscut 0.4839 против cellscut_M (сидов 12: 0.4754…0.4964, среднее 0.4832) — в размахе
+  архив: cut 0.3893 против cut_M (сидов 12: 0.3761…0.3967, среднее 0.3891) — в размахе
+  архив: scratch 0.9848 против solo_M (сидов 12: 0.9585…0.9786, среднее 0.9656) — ВНЕ размаха
+  архив: scratchcells 0.9397 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — в размахе
+  архив: talk 0.6752 против talk_M (сидов 12: 0.6502…0.7246, среднее 0.6794) — в размахе
+сид 2: отпечатков детства 1
+  bf38de2c81ed: cells (kpart_s2r; AMD EPYC 9V74 80-Core Processor), cellscut (kpart_s2r; AMD EPYC 9V74 80-Core Processor), cut (kpart_s2r; AMD EPYC 9V74 80-Core Processor), grow0 (kpart_s2r; AMD EPYC 9V74 80-Core Processor), grow100 (kpart_s2r; AMD EPYC 9V74 80-Core Processor), grow50 (kpart_s2r; AMD EPYC 9V74 80-Core Processor), grow75 (kpart_s2r; AMD EPYC 9V74 80-Core Processor), grow90 (kpart_s2r; AMD EPYC 9V74 80-Core Processor), grow95 (kpart_s2r; AMD EPYC 9V74 80-Core Processor), growr100 (kpart_s2r; AMD EPYC 9V74 80-Core Processor), see100 (kpart_s2r; AMD EPYC 9V74 80-Core Processor), talk (kpart_s2r; AMD EPYC 9V74 80-Core Processor)
+    точка 0, новые 1–7 у grow0, grow100, grow50, grow75, grow90, grow95, see100: одинаковы (0.1116…0.1116)
+    точка 0, старые 1–7 против конца детства: совпадают
+    preserve (|ΔP| / смен ответа): cells 0.0e+00/0, cellscut 0.0e+00/0, cut 0.0e+00/0, grow0 0.0e+00/0, grow100 0.0e+00/0, grow50 0.0e+00/0, grow75 0.0e+00/0, grow90 0.0e+00/0, grow95 0.0e+00/0, growr100 1.0e+00/16, see100 0.0e+00/0, talk 0.0e+00/0
+  время, мин: cells 17.0, cellscut 17.1, cut 24.7, grow0 9.9, grow100 10.0, grow50 11.1, grow75 11.5, grow90 11.5, grow95 11.5, growr100 9.8, scratch 9.8, scratchcells 13.2, see100 7.7, talk 24.7
+  архив: cells 0.8763 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — в размахе
+  архив: cellscut 0.4933 против cellscut_M (сидов 12: 0.4754…0.4964, среднее 0.4832) — в размахе
+  архив: cut 0.3949 против cut_M (сидов 12: 0.3761…0.3967, среднее 0.3891) — в размахе
+  архив: scratch 0.9862 против solo_M (сидов 12: 0.9585…0.9786, среднее 0.9656) — ВНЕ размаха
+  архив: scratchcells 0.8759 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — в размахе
+  архив: talk 0.7337 против talk_M (сидов 12: 0.6502…0.7246, среднее 0.6794) — ВНЕ размаха
+сид 3: отпечатков детства 1
+  67d461dea8bd: cells (kpart_s3; AMD EPYC 9V45 96-Core Processor), cellscut (kpart_s3; AMD EPYC 9V45 96-Core Processor), cut (kpart_s3; AMD EPYC 9V45 96-Core Processor), grow0 (kpart_s3; AMD EPYC 9V45 96-Core Processor), grow100 (kpart_s3; AMD EPYC 9V45 96-Core Processor), grow50 (kpart_s3; AMD EPYC 9V45 96-Core Processor), grow75 (kpart_s3; AMD EPYC 9V45 96-Core Processor), grow90 (kpart_s3; AMD EPYC 9V45 96-Core Processor), grow95 (kpart_s3; AMD EPYC 9V45 96-Core Processor), growr100 (kpart_s3; AMD EPYC 9V45 96-Core Processor), see100 (kpart_s3; AMD EPYC 9V45 96-Core Processor), talk (kpart_s3; AMD EPYC 9V45 96-Core Processor)
+    точка 0, новые 1–7 у grow0, grow100, grow50, grow75, grow90, grow95, see100: одинаковы (0.0942…0.0942)
+    точка 0, старые 1–7 против конца детства: совпадают
+    preserve (|ΔP| / смен ответа): cells 0.0e+00/0, cellscut 0.0e+00/0, cut 0.0e+00/0, grow0 0.0e+00/0, grow100 0.0e+00/0, grow50 0.0e+00/0, grow75 0.0e+00/0, grow90 0.0e+00/0, grow95 0.0e+00/0, growr100 1.0e+00/29, see100 0.0e+00/0, talk 0.0e+00/0
+  время, мин: cells 11.3, cellscut 11.4, cut 16.4, grow0 6.1, grow100 6.4, grow50 6.8, grow75 7.3, grow90 7.3, grow95 7.3, growr100 6.1, scratch 6.3, scratchcells 9.1, see100 4.9, talk 16.4
+  архив: cells 0.8821 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — в размахе
+  архив: cellscut 0.4830 против cellscut_M (сидов 12: 0.4754…0.4964, среднее 0.4832) — в размахе
+  архив: cut 0.3846 против cut_M (сидов 12: 0.3761…0.3967, среднее 0.3891) — в размахе
+  архив: scratch 0.9888 против solo_M (сидов 12: 0.9585…0.9786, среднее 0.9656) — ВНЕ размаха
+  архив: scratchcells 0.9187 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — в размахе
+  архив: talk 0.6518 против talk_M (сидов 12: 0.6502…0.7246, среднее 0.6794) — в размахе
+сид 4: отпечатков детства 1
+  bdb30e6f54a4: cells (kpart_s4r; AMD EPYC 9V74 80-Core Processor), cellscut (kpart_s4r; AMD EPYC 9V74 80-Core Processor), cut (kpart_s4r; AMD EPYC 9V74 80-Core Processor), grow0 (kpart_s4r; AMD EPYC 9V74 80-Core Processor), grow100 (kpart_s4r; AMD EPYC 9V74 80-Core Processor), grow50 (kpart_s4r; AMD EPYC 9V74 80-Core Processor), grow75 (kpart_s4r; AMD EPYC 9V74 80-Core Processor), grow90 (kpart_s4r; AMD EPYC 9V74 80-Core Processor), grow95 (kpart_s4r; AMD EPYC 9V74 80-Core Processor), growr100 (kpart_s4r; AMD EPYC 9V74 80-Core Processor), see100 (kpart_s4r; AMD EPYC 9V74 80-Core Processor), talk (kpart_s4r; AMD EPYC 9V74 80-Core Processor)
+    точка 0, новые 1–7 у grow0, grow100, grow50, grow75, grow90, grow95, see100: одинаковы (0.0888…0.0888)
+    точка 0, старые 1–7 против конца детства: совпадают
+    preserve (|ΔP| / смен ответа): cells 0.0e+00/0, cellscut 0.0e+00/0, cut 0.0e+00/0, grow0 0.0e+00/0, grow100 0.0e+00/0, grow50 0.0e+00/0, grow75 0.0e+00/0, grow90 0.0e+00/0, grow95 0.0e+00/0, growr100 1.0e+00/31, see100 0.0e+00/0, talk 0.0e+00/0
+  время, мин: cells 16.9, cellscut 16.9, cut 24.5, grow0 9.8, grow100 10.0, grow50 11.1, grow75 11.6, grow90 11.5, grow95 11.5, growr100 9.9, scratch 9.7, scratchcells 13.2, see100 7.7, talk 24.4
+  архив: cells 0.8804 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — в размахе
+  архив: cellscut 0.4888 против cellscut_M (сидов 12: 0.4754…0.4964, среднее 0.4832) — в размахе
+  архив: cut 0.3902 против cut_M (сидов 12: 0.3761…0.3967, среднее 0.3891) — в размахе
+  архив: scratch 0.9804 против solo_M (сидов 12: 0.9585…0.9786, среднее 0.9656) — ВНЕ размаха
+  архив: scratchcells 0.8719 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — ВНЕ размаха
+  архив: talk 0.7087 против talk_M (сидов 12: 0.6502…0.7246, среднее 0.6794) — в размахе
+сид 5: отпечатков детства 1
+  4f5d82af8830: cells (kpart_s5; Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz), cellscut (kpart_s5; Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz), cut (kpart_s5; Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz), grow0 (kpart_s5; Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz), grow100 (kpart_s5; Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz), grow50 (kpart_s5; Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz), grow75 (kpart_s5; Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz), grow90 (kpart_s5; Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz), grow95 (kpart_s5; Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz), growr100 (kpart_s5; Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz), see100 (kpart_s5; Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz), talk (kpart_s5; Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz)
+    точка 0, новые 1–7 у grow0, grow100, grow50, grow75, grow90, grow95, see100: одинаковы (0.1009…0.1009)
+    точка 0, старые 1–7 против конца детства: совпадают
+    preserve (|ΔP| / смен ответа): cells 0.0e+00/0, cellscut 0.0e+00/0, cut 0.0e+00/0, grow0 0.0e+00/0, grow100 0.0e+00/0, grow50 0.0e+00/0, grow75 0.0e+00/0, grow90 0.0e+00/0, grow95 0.0e+00/0, growr100 1.0e+00/12, see100 0.0e+00/0, talk 0.0e+00/0
+  время, мин: cells 26.0, cellscut 26.1, cut 38.2, grow0 14.9, grow100 14.9, grow50 16.6, grow75 17.0, grow90 17.0, grow95 17.0, growr100 14.8, scratch 14.7, scratchcells 20.4, see100 11.7, talk 38.4
+  архив: cells 0.8946 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — в размахе
+  архив: cellscut 0.4960 против cellscut_M (сидов 12: 0.4754…0.4964, среднее 0.4832) — в размахе
+  архив: cut 0.4004 против cut_M (сидов 12: 0.3761…0.3967, среднее 0.3891) — ВНЕ размаха
+  архив: scratch 0.9576 против solo_M (сидов 12: 0.9585…0.9786, среднее 0.9656) — ВНЕ размаха
+  архив: scratchcells 0.8812 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — в размахе
+  архив: talk 0.6453 против talk_M (сидов 12: 0.6502…0.7246, среднее 0.6794) — ВНЕ размаха
+сид 6: отпечатков детства 1
+  6580ddda53f3: cells (kpart_s6; Intel(R) Xeon(R) 6975P-C), cellscut (kpart_s6; Intel(R) Xeon(R) 6975P-C), cut (kpart_s6; Intel(R) Xeon(R) 6975P-C), grow0 (kpart_s6; Intel(R) Xeon(R) 6975P-C), grow100 (kpart_s6; Intel(R) Xeon(R) 6975P-C), grow50 (kpart_s6; Intel(R) Xeon(R) 6975P-C), grow75 (kpart_s6; Intel(R) Xeon(R) 6975P-C), grow90 (kpart_s6; Intel(R) Xeon(R) 6975P-C), grow95 (kpart_s6; Intel(R) Xeon(R) 6975P-C), growr100 (kpart_s6; Intel(R) Xeon(R) 6975P-C), see100 (kpart_s6; Intel(R) Xeon(R) 6975P-C), talk (kpart_s6; Intel(R) Xeon(R) 6975P-C)
+    точка 0, новые 1–7 у grow0, grow100, grow50, grow75, grow90, grow95, see100: одинаковы (0.0978…0.0978)
+    точка 0, старые 1–7 против конца детства: совпадают
+    preserve (|ΔP| / смен ответа): cells 0.0e+00/0, cellscut 0.0e+00/0, cut 0.0e+00/0, grow0 0.0e+00/0, grow100 0.0e+00/0, grow50 0.0e+00/0, grow75 0.0e+00/0, grow90 0.0e+00/0, grow95 0.0e+00/0, growr100 1.0e+00/13, see100 0.0e+00/0, talk 0.0e+00/0
+  время, мин: cells 13.5, cellscut 13.5, cut 20.1, grow0 8.2, grow100 8.1, grow50 9.2, grow75 9.3, grow90 9.3, grow95 9.3, growr100 8.0, scratch 8.1, scratchcells 10.8, see100 6.0, talk 20.0
+  архив: cells 0.8585 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — ВНЕ размаха
+  архив: cellscut 0.4884 против cellscut_M (сидов 12: 0.4754…0.4964, среднее 0.4832) — в размахе
+  архив: cut 0.3902 против cut_M (сидов 12: 0.3761…0.3967, среднее 0.3891) — в размахе
+  архив: scratch 0.9607 против solo_M (сидов 12: 0.9585…0.9786, среднее 0.9656) — в размахе
+  архив: scratchcells 0.8750 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — в размахе
+  архив: talk 0.6937 против talk_M (сидов 12: 0.6502…0.7246, среднее 0.6794) — в размахе
+сид 7: отпечатков детства 1
+  ec7de10abddc: cells (kpart_s7; Intel(R) Xeon(R) 6973P-C), cellscut (kpart_s7; Intel(R) Xeon(R) 6973P-C), cut (kpart_s7; Intel(R) Xeon(R) 6973P-C), grow0 (kpart_s7; Intel(R) Xeon(R) 6973P-C), grow100 (kpart_s7; Intel(R) Xeon(R) 6973P-C), grow50 (kpart_s7; Intel(R) Xeon(R) 6973P-C), grow75 (kpart_s7; Intel(R) Xeon(R) 6973P-C), grow90 (kpart_s7; Intel(R) Xeon(R) 6973P-C), grow95 (kpart_s7; Intel(R) Xeon(R) 6973P-C), growr100 (kpart_s7; Intel(R) Xeon(R) 6973P-C), see100 (kpart_s7; Intel(R) Xeon(R) 6973P-C), talk (kpart_s7; Intel(R) Xeon(R) 6973P-C)
+    точка 0, новые 1–7 у grow0, grow100, grow50, grow75, grow90, grow95, see100: одинаковы (0.1018…0.1018)
+    точка 0, старые 1–7 против конца детства: совпадают
+    preserve (|ΔP| / смен ответа): cells 0.0e+00/0, cellscut 0.0e+00/0, cut 0.0e+00/0, grow0 0.0e+00/0, grow100 0.0e+00/0, grow50 0.0e+00/0, grow75 0.0e+00/0, grow90 0.0e+00/0, grow95 0.0e+00/0, growr100 1.0e+00/16, see100 0.0e+00/0, talk 0.0e+00/0
+  время, мин: cells 14.1, cellscut 14.2, cut 21.2, grow0 8.5, grow100 8.6, grow50 9.6, grow75 9.8, grow90 9.8, grow95 9.8, growr100 8.4, scratch 8.6, scratchcells 11.1, see100 6.3, talk 21.2
+  архив: cells 0.8670 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — ВНЕ размаха
+  архив: cellscut 0.4772 против cellscut_M (сидов 12: 0.4754…0.4964, среднее 0.4832) — в размахе
+  архив: cut 0.3801 против cut_M (сидов 12: 0.3761…0.3967, среднее 0.3891) — в размахе
+  архив: scratch 0.9594 против solo_M (сидов 12: 0.9585…0.9786, среднее 0.9656) — в размахе
+  архив: scratchcells 0.8719 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — ВНЕ размаха
+  архив: talk 0.6779 против talk_M (сидов 12: 0.6502…0.7246, среднее 0.6794) — в размахе
+сид 8: отпечатков детства 1
+  fa5f7a8df8ba: cells (kpart_s8r; Intel(R) Xeon(R) 6973P-C), cellscut (kpart_s8r; Intel(R) Xeon(R) 6973P-C), cut (kpart_s8r; Intel(R) Xeon(R) 6973P-C), grow0 (kpart_s8r; Intel(R) Xeon(R) 6973P-C), grow100 (kpart_s8r; Intel(R) Xeon(R) 6973P-C), grow50 (kpart_s8r; Intel(R) Xeon(R) 6973P-C), grow75 (kpart_s8r; Intel(R) Xeon(R) 6973P-C), grow90 (kpart_s8r; Intel(R) Xeon(R) 6973P-C), grow95 (kpart_s8r; Intel(R) Xeon(R) 6973P-C), growr100 (kpart_s8r; Intel(R) Xeon(R) 6973P-C), see100 (kpart_s8r; Intel(R) Xeon(R) 6973P-C), talk (kpart_s8r; Intel(R) Xeon(R) 6973P-C)
+    точка 0, новые 1–7 у grow0, grow100, grow50, grow75, grow90, grow95, see100: одинаковы (0.0946…0.0946)
+    точка 0, старые 1–7 против конца детства: совпадают
+    preserve (|ΔP| / смен ответа): cells 0.0e+00/0, cellscut 0.0e+00/0, cut 0.0e+00/0, grow0 0.0e+00/0, grow100 0.0e+00/0, grow50 0.0e+00/0, grow75 0.0e+00/0, grow90 0.0e+00/0, grow95 0.0e+00/0, growr100 1.0e+00/18, see100 0.0e+00/0, talk 0.0e+00/0
+  время, мин: cells 14.0, cellscut 14.0, cut 20.9, grow0 8.4, grow100 8.4, grow50 9.7, grow75 9.7, grow90 9.6, grow95 9.6, growr100 8.4, scratch 8.4, scratchcells 11.1, see100 6.3, talk 20.7
+  архив: cells 0.8705 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — ВНЕ размаха
+  архив: cellscut 0.4853 против cellscut_M (сидов 12: 0.4754…0.4964, среднее 0.4832) — в размахе
+  архив: cut 0.3862 против cut_M (сидов 12: 0.3761…0.3967, среднее 0.3891) — в размахе
+  архив: scratch 0.9670 против solo_M (сидов 12: 0.9585…0.9786, среднее 0.9656) — в размахе
+  архив: scratchcells 0.9085 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — в размахе
+  архив: talk 0.6935 против talk_M (сидов 12: 0.6502…0.7246, среднее 0.6794) — в размахе
+сид 9: отпечатков детства 1
+  72eb88277d48: cells (kpart_s9r; INTEL(R) XEON(R) PLATINUM 8573C), cellscut (kpart_s9r; INTEL(R) XEON(R) PLATINUM 8573C), cut (kpart_s9r; INTEL(R) XEON(R) PLATINUM 8573C), grow0 (kpart_s9r; INTEL(R) XEON(R) PLATINUM 8573C), grow100 (kpart_s9r; INTEL(R) XEON(R) PLATINUM 8573C), grow50 (kpart_s9r; INTEL(R) XEON(R) PLATINUM 8573C), grow75 (kpart_s9r; INTEL(R) XEON(R) PLATINUM 8573C), grow90 (kpart_s9r; INTEL(R) XEON(R) PLATINUM 8573C), grow95 (kpart_s9r; INTEL(R) XEON(R) PLATINUM 8573C), growr100 (kpart_s9r; INTEL(R) XEON(R) PLATINUM 8573C), see100 (kpart_s9r; INTEL(R) XEON(R) PLATINUM 8573C), talk (kpart_s9r; INTEL(R) XEON(R) PLATINUM 8573C)
+    точка 0, новые 1–7 у grow0, grow100, grow50, grow75, grow90, grow95, see100: одинаковы (0.0955…0.0955)
+    точка 0, старые 1–7 против конца детства: совпадают
+    preserve (|ΔP| / смен ответа): cells 0.0e+00/0, cellscut 0.0e+00/0, cut 0.0e+00/0, grow0 0.0e+00/0, grow100 0.0e+00/0, grow50 0.0e+00/0, grow75 0.0e+00/0, grow90 0.0e+00/0, grow95 0.0e+00/0, growr100 1.0e+00/89, see100 0.0e+00/0, talk 0.0e+00/0
+  время, мин: cells 17.5, cellscut 17.6, cut 25.9, grow0 10.2, grow100 10.1, grow50 11.4, grow75 11.6, grow90 11.6, grow95 11.6, growr100 10.2, scratch 10.2, scratchcells 13.7, see100 7.8, talk 25.8
+  архив: cells 0.8705 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — ВНЕ размаха
+  архив: cellscut 0.4848 против cellscut_M (сидов 12: 0.4754…0.4964, среднее 0.4832) — в размахе
+  архив: cut 0.3862 против cut_M (сидов 12: 0.3761…0.3967, среднее 0.3891) — в размахе
+  архив: scratch 0.9879 против solo_M (сидов 12: 0.9585…0.9786, среднее 0.9656) — ВНЕ размаха
+  архив: scratchcells 0.9290 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — в размахе
+  архив: talk 0.6556 против talk_M (сидов 12: 0.6502…0.7246, среднее 0.6794) — в размахе
+сид 10: отпечатков детства 1
+  66c091dec6af: cells (kpart_s10; INTEL(R) XEON(R) PLATINUM 8573C), cellscut (kpart_s10; INTEL(R) XEON(R) PLATINUM 8573C), cut (kpart_s10; INTEL(R) XEON(R) PLATINUM 8573C), grow0 (kpart_s10; INTEL(R) XEON(R) PLATINUM 8573C), grow100 (kpart_s10; INTEL(R) XEON(R) PLATINUM 8573C), grow50 (kpart_s10; INTEL(R) XEON(R) PLATINUM 8573C), grow75 (kpart_s10; INTEL(R) XEON(R) PLATINUM 8573C), grow90 (kpart_s10; INTEL(R) XEON(R) PLATINUM 8573C), grow95 (kpart_s10; INTEL(R) XEON(R) PLATINUM 8573C), growr100 (kpart_s10; INTEL(R) XEON(R) PLATINUM 8573C), see100 (kpart_s10; INTEL(R) XEON(R) PLATINUM 8573C), talk (kpart_s10; INTEL(R) XEON(R) PLATINUM 8573C)
+    точка 0, новые 1–7 у grow0, grow100, grow50, grow75, grow90, grow95, see100: одинаковы (0.0978…0.0978)
+    точка 0, старые 1–7 против конца детства: совпадают
+    preserve (|ΔP| / смен ответа): cells 0.0e+00/0, cellscut 0.0e+00/0, cut 0.0e+00/0, grow0 0.0e+00/0, grow100 0.0e+00/0, grow50 0.0e+00/0, grow75 0.0e+00/0, grow90 0.0e+00/0, grow95 0.0e+00/0, growr100 1.0e+00/16, see100 0.0e+00/0, talk 0.0e+00/0
+  время, мин: cells 18.0, cellscut 18.1, cut 26.5, grow0 10.2, grow100 10.3, grow50 11.5, grow75 11.8, grow90 11.8, grow95 11.8, growr100 10.2, scratch 10.4, scratchcells 13.9, see100 7.8, talk 26.4
+  архив: cells 0.8777 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — в размахе
+  архив: cellscut 0.4942 против cellscut_M (сидов 12: 0.4754…0.4964, среднее 0.4832) — в размахе
+  архив: cut 0.3879 против cut_M (сидов 12: 0.3761…0.3967, среднее 0.3891) — в размахе
+  архив: scratch 0.9866 против solo_M (сидов 12: 0.9585…0.9786, среднее 0.9656) — ВНЕ размаха
+  архив: scratchcells 0.9036 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — в размахе
+  архив: talk 0.7335 против talk_M (сидов 12: 0.6502…0.7246, среднее 0.6794) — ВНЕ размаха
+сид 11: отпечатков детства 1
+  a9edb6ddbdc3: cells (kpart_s11; AMD EPYC 9V74 80-Core Processor), cellscut (kpart_s11; AMD EPYC 9V74 80-Core Processor), cut (kpart_s11; AMD EPYC 9V74 80-Core Processor), grow0 (kpart_s11; AMD EPYC 9V74 80-Core Processor), grow100 (kpart_s11; AMD EPYC 9V74 80-Core Processor), grow50 (kpart_s11; AMD EPYC 9V74 80-Core Processor), grow75 (kpart_s11; AMD EPYC 9V74 80-Core Processor), grow90 (kpart_s11; AMD EPYC 9V74 80-Core Processor), grow95 (kpart_s11; AMD EPYC 9V74 80-Core Processor), growr100 (kpart_s11; AMD EPYC 9V74 80-Core Processor), see100 (kpart_s11; AMD EPYC 9V74 80-Core Processor), talk (kpart_s11; AMD EPYC 9V74 80-Core Processor)
+    точка 0, новые 1–7 у grow0, grow100, grow50, grow75, grow90, grow95, see100: одинаковы (0.0897…0.0897)
+    точка 0, старые 1–7 против конца детства: совпадают
+    preserve (|ΔP| / смен ответа): cells 0.0e+00/0, cellscut 0.0e+00/0, cut 0.0e+00/0, grow0 0.0e+00/0, grow100 0.0e+00/0, grow50 0.0e+00/0, grow75 0.0e+00/0, grow90 0.0e+00/0, grow95 0.0e+00/0, growr100 1.0e+00/17, see100 0.0e+00/0, talk 0.0e+00/0
+  время, мин: cells 16.8, cellscut 16.9, cut 24.5, grow0 9.9, grow100 10.0, grow50 11.0, grow75 11.5, grow90 11.5, grow95 11.5, growr100 9.8, scratch 9.7, scratchcells 13.2, see100 7.7, talk 24.5
+  архив: cells 0.8696 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — ВНЕ размаха
+  архив: cellscut 0.4884 против cellscut_M (сидов 12: 0.4754…0.4964, среднее 0.4832) — в размахе
+  архив: cut 0.3862 против cut_M (сидов 12: 0.3761…0.3967, среднее 0.3891) — в размахе
+  архив: scratch 0.9853 против solo_M (сидов 12: 0.9585…0.9786, среднее 0.9656) — ВНЕ размаха
+  архив: scratchcells 0.8804 против cellsd_M (сидов 12: 0.8732…0.9496, среднее 0.8982) — в размахе
+  архив: talk 0.6618 против talk_M (сидов 12: 0.6502…0.7246, среднее 0.6794) — в размахе

@@ -1,0 +1,180 @@
+{
+ "per_task": {
+  "29": {
+   "name": "место наибольшей цифры a",
+   "guess47_pooled": 0.23,
+   "guess47_by_length": 0.25,
+   "gap": 0.02,
+   "guess10": 0.15
+  },
+  "30": {
+   "name": "сколько разрядов, где цифра a больше цифры b",
+   "guess47_pooled": 0.3075,
+   "guess47_by_length": 0.3463,
+   "gap": 0.0388,
+   "guess10": 0.25
+  },
+  "31": {
+   "name": "число различных цифр a",
+   "guess47_pooled": 0.3962,
+   "guess47_by_length": 0.4838,
+   "gap": 0.0875,
+   "guess10": 0.38
+  },
+  "32": {
+   "name": "цифра a в разряде (b mod 7)",
+   "guess47_pooled": 0.3088,
+   "guess47_by_length": 0.3125,
+   "gap": 0.0037,
+   "guess10": 0.12
+  },
+  "33": {
+   "name": "самая частая цифра a",
+   "guess47_pooled": 0.1787,
+   "guess47_by_length": 0.2025,
+   "gap": 0.0238,
+   "guess10": 0.18
+  },
+  "34": {
+   "name": "место наименьшей цифры a",
+   "guess47_pooled": 0.2587,
+   "guess47_by_length": 0.2612,
+   "gap": 0.0025,
+   "guess10": 0.1733
+  },
+  "35": {
+   "name": "(a+b) mod 7",
+   "guess47_pooled": 0.1512,
+   "guess47_by_length": 0.1688,
+   "gap": 0.0175,
+   "guess10": 0.1667
+  },
+  "36": {
+   "name": "(a·b) mod 9",
+   "guess47_pooled": 0.3025,
+   "guess47_by_length": 0.3025,
+   "gap": 0.0,
+   "guess10": 0.3133
+  },
+  "37": {
+   "name": "|a−b| mod 10",
+   "guess47_pooled": 0.1187,
+   "guess47_by_length": 0.1313,
+   "gap": 0.0125,
+   "guess10": 0.12
+  },
+  "38": {
+   "name": "(a+2b) mod 10",
+   "guess47_pooled": 0.125,
+   "guess47_by_length": 0.14,
+   "gap": 0.015,
+   "guess10": 0.1167
+  },
+  "39": {
+   "name": "a mod 6",
+   "guess47_pooled": 0.1775,
+   "guess47_by_length": 0.1937,
+   "gap": 0.0162,
+   "guess10": 0.2
+  },
+  "40": {
+   "name": "(a+b) mod 4",
+   "guess47_pooled": 0.2612,
+   "guess47_by_length": 0.2812,
+   "gap": 0.02,
+   "guess10": 0.28
+  },
+  "41": {
+   "name": "(A+B)[0][0] mod 10",
+   "guess47_pooled": 0.1325,
+   "guess47_by_length": 0.1375,
+   "gap": 0.005,
+   "guess10": 0.1233
+  },
+  "42": {
+   "name": "(A+B)[0][1] mod 10",
+   "guess47_pooled": 0.1075,
+   "guess47_by_length": 0.13,
+   "gap": 0.0225,
+   "guess10": 0.1267
+  },
+  "43": {
+   "name": "(A+B)[1][0] mod 10",
+   "guess47_pooled": 0.1163,
+   "guess47_by_length": 0.1425,
+   "gap": 0.0263,
+   "guess10": 0.1133
+  },
+  "44": {
+   "name": "(A+B)[1][1] mod 10",
+   "guess47_pooled": 0.1125,
+   "guess47_by_length": 0.1275,
+   "gap": 0.015,
+   "guess10": 0.1433
+  },
+  "45": {
+   "name": "след A·B mod 10",
+   "guess47_pooled": 0.1125,
+   "guess47_by_length": 0.1325,
+   "gap": 0.02,
+   "guess10": 0.13
+  },
+  "46": {
+   "name": "число цифр a",
+   "guess47_pooled": 0.25,
+   "guess47_by_length": 1.0,
+   "gap": 0.75,
+   "guess10": 1.0
+  },
+  "47": {
+   "name": "число нулей a",
+   "guess47_pooled": 0.62,
+   "guess47_by_length": 0.62,
+   "gap": -0.0,
+   "guess10": 0.42
+  },
+  "48": {
+   "name": "число чётных цифр a",
+   "guess47_pooled": 0.2963,
+   "guess47_by_length": 0.3638,
+   "gap": 0.0675,
+   "guess10": 0.2533
+  },
+  "49": {
+   "name": "число совпадений цифр a и b по разрядам",
+   "guess47_pooled": 0.565,
+   "guess47_by_length": 0.565,
+   "gap": 0.0,
+   "guess10": 0.3833
+  },
+  "50": {
+   "name": "число цифр a больше 4",
+   "guess47_pooled": 0.2875,
+   "guess47_by_length": 0.3337,
+   "gap": 0.0463,
+   "guess10": 0.2433
+  }
+ },
+ "by_subject": {
+  "1": {
+   "mean_gap": 0.0294,
+   "mean_pooled": 0.28,
+   "mean_by_length": 0.3094
+  },
+  "2": {
+   "mean_gap": 0.0135,
+   "mean_pooled": 0.1893,
+   "mean_by_length": 0.2029
+  },
+  "3": {
+   "mean_gap": 0.0178,
+   "mean_pooled": 0.1163,
+   "mean_by_length": 0.134
+  },
+  "4": {
+   "mean_gap": 0.1728,
+   "mean_pooled": 0.4038,
+   "mean_by_length": 0.5765
+  }
+ }
+}

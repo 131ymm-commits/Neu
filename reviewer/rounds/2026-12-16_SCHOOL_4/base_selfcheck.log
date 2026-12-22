@@ -1,0 +1,18 @@
+kid/test_noah.py rc=0 86.8s
+kid/test_noah_r1.py rc=0 133.2s
+kid/test_noah_r2.py rc=0 39.9s
+kid/test_school_boundary_r2.py rc=0 0.1s
+docs/school/jobs/test_make_day.py rc=0 0.6s
+kid/test_school_r2fix.py rc=0 67.2s
+kid/test_school_r3.py rc=0 20.9s
+kid/test_school_retry_r3.py rc=0 0.2s
+kid/test_school_r3fix.py rc=0 32.6s
+test_make_day.txt: 6 OK, 0 ПРОВАЛ; ИТОГ: всё прошло
+test_noah.txt: 39 OK, 0 ПРОВАЛ; ИТОГ: всё прошло
+test_noah_r1.txt: 17 OK, 0 ПРОВАЛ; ИТОГ: всё прошло
+test_noah_r2.txt: 18 OK, 0 ПРОВАЛ; ИТОГ: всё прошло
+test_school_boundary_r2.txt: 4 OK, 0 ПРОВАЛ; ИТОГ: всё прошло
+test_school_r2fix.txt: 12 OK, 0 ПРОВАЛ; ИТОГ: всё прошло
+test_school_r3.txt: 10 OK, 0 ПРОВАЛ; ИТОГ: всё прошло
+test_school_r3fix.txt: 7 OK, 0 ПРОВАЛ; ИТОГ: всё прошло
+test_school_retry_r3.txt: 1 OK, 0 ПРОВАЛ; ИТОГ: всё прошло

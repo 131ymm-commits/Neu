@@ -1,0 +1,1290 @@
+{
+ "L01": {
+  "what": "чтение от младшей цифры",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 3а. fwd совпадает",
+   "ПРОВАЛ 3б. grads совпадают",
+   "ПРОВАЛ 3в. пять шагов Adam с EWC совпадают (веса, m, v)",
+   "ПРОВАЛ 3г. консолидация совпадает (важность, якорь)"
+  ]
+ },
+ "L02": {
+  "what": "градиент Un без вентиля r",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 3б. grads совпадают",
+   "ПРОВАЛ 3в. пять шагов Adam с EWC совпадают (веса, m, v)",
+   "ПРОВАЛ 3г. консолидация совпадает (важность, якорь)"
+  ]
+ },
+ "L03": {
+  "what": "порог отсечения нормы 50",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "L04": {
+  "what": "маска не до отсечения нормы",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "L05": {
+  "what": "знак EWC",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 3в. пять шагов Adam с EWC совпадают (веса, m, v)",
+   "ПРОВАЛ 3г. консолидация совпадает (важность, якорь)"
+  ]
+ },
+ "L06": {
+  "what": "β2 Adam 0,99",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 3в. пять шагов Adam с EWC совпадают (веса, m, v)",
+   "ПРОВАЛ 3г. консолидация совпадает (важность, якорь)"
+  ]
+ },
+ "L07": {
+  "what": "поправка на смещение m",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 3в. пять шагов Adam с EWC совпадают (веса, m, v)",
+   "ПРОВАЛ 3г. консолидация совпадает (важность, якорь)"
+  ]
+ },
+ "L08": {
+  "what": "без страховки заморозки (ожидаю эквивалент)",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "L09": {
+  "what": "EWC замороженных в m, v (ожидаю эквивалент по весам)",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "L10": {
+  "what": "важность: среднее вместо ½·старая + новая",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 3г. консолидация совпадает (важность, якорь)"
+  ]
+ },
+ "L11": {
+  "what": "делитель важности 25",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 3г. консолидация совпадает (важность, якорь)"
+  ]
+ },
+ "L12": {
+  "what": "якорь EWC не обновляется ночью",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 3г. консолидация совпадает (важность, якорь)"
+  ]
+ },
+ "L13": {
+  "what": "125 пачек важности вместо 25",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 3г. консолидация совпадает (важность, якорь)"
+  ]
+ },
+ "C01": {
+  "what": "снимок L1 на сутки раньше",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "C02": {
+  "what": "детство без тормозов идёт с тормозами",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "C04": {
+  "what": "копия без важности и якоря EWC",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "C05": {
+  "what": "копия без счётчика Adam",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "G01": {
+  "what": "выходы новых нейронов не 0",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 5г. связи новые → старые и выходы новых — 0"
+  ]
+ },
+ "G02": {
+  "what": "связи новые → старые не 0",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 5а. рост сохраняет функцию  [max|ΔP| 5.07e-03]",
+   "ПРОВАЛ 5г. связи новые → старые и выходы новых — 0",
+   "ПРОВАЛ 6а. заморозка: старые записи бит в бит, новые учатся"
+  ]
+ },
+ "G03": {
+  "what": "заморозка: строки вместо столбцов",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 6а. заморозка: старые записи бит в бит, новые учатся"
+  ]
+ },
+ "G04": {
+  "what": "заморозка: старые строки Wo учатся",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 6а. заморозка: старые записи бит в бит, новые учатся",
+   "ПРОВАЛ 6б. второй рост морозит нейроны первого роста"
+  ]
+ },
+ "G05": {
+  "what": "заморозка: старые смещения учатся",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 6а. заморозка: старые записи бит в бит, новые учатся"
+  ]
+ },
+ "G06": {
+  "what": "new_entries: строки новых в U не новые",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "G07": {
+  "what": "_pad_fisher без обнуления (ожидаю эквивалент)",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "G08": {
+  "what": "сброс Adam не сбрасывает t",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 5б. Adam сброшен по новой форме (t = 0, m = v = 0)",
+   "ПРОВАЛ 7б. важность копий 0, Adam сброшен",
+   "ПРОВАЛ 8. сжатие с шумом по формуле, Adam сброшен, якорь = веса"
+  ]
+ },
+ "G09": {
+  "what": "масштаб входов новых 1",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "G10": {
+  "what": "dup: якорь не делится α",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "G11": {
+  "what": "dup: первые k нейронов",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "G12": {
+  "what": "dup: важность копий не 0",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 7б. важность копий 0, Adam сброшен"
+  ]
+ },
+ "G13": {
+  "what": "dup: функция не сохраняется",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 7а. копии сохраняют функцию  [max|ΔP| 1.25e-01]"
+  ]
+ },
+ "G14": {
+  "what": "dup: t Adam не сброшен",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 7б. важность копий 0, Adam сброшен"
+  ]
+ },
+ "S01": {
+  "what": "λ 0,8",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 8. сжатие с шумом по формуле, Adam сброшен, якорь = веса"
+  ]
+ },
+ "S02": {
+  "what": "σ 0,1",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 8. сжатие с шумом по формуле, Adam сброшен, якорь = веса"
+  ]
+ },
+ "S03": {
+  "what": "сжатие без сброса Adam",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 8. сжатие с шумом по формуле, Adam сброшен, якорь = веса"
+  ]
+ },
+ "S04": {
+  "what": "сжатие: якорь EWC старый — EWC тянет назад",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 8. сжатие с шумом по формуле, Adam сброшен, якорь = веса"
+  ]
+ },
+ "D01": {
+  "what": "порча без сохранения нормы",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 9б. нормы тензоров сохранены"
+  ]
+ },
+ "D02": {
+  "what": "шум без масштаба rms",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "D03": {
+  "what": "деление пополам наоборот",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 9а. равная порча: KL совпал с целью (±2 %)  [цель 0.0286, вышло -0.0000, σ 0.000]"
+  ]
+ },
+ "D04": {
+  "what": "итог по lo (ожидаю эквивалент)",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "D05": {
+  "what": "g_dmg: KL вдвое больше сжатия",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "D06": {
+  "what": "g_dmg без сброса Adam",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "D07": {
+  "what": "KL в другую сторону",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "D08": {
+  "what": "KL без нормы на пример (σ тот же)",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "D09": {
+  "what": "σ не выше 1",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "R01": {
+  "what": "дневные уроки свои у ветви",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 4. дневные пачки одинаковы у ветвей разного размера и состояния"
+  ]
+ },
+ "R03": {
+  "what": "доля новой области 0,6 у цепочек",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "R06": {
+  "what": "замедленная ссылка: ночь целиком",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 13. замедленная копия k = 2: шагов 30 из 40",
+   "ПРОВАЛ 13. замедленная копия k = 4: шагов 25 из 40"
+  ]
+ },
+ "R07": {
+  "what": "замедленная: уроки после пропуска (поток расходится)",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "R08": {
+  "what": "спад шага днём вдвое меньше",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "R09": {
+  "what": "ночью шаг без ×0,5",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "R10": {
+  "what": "память хранит худшие",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "R11": {
+  "what": "память 312 пачек",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "R12": {
+  "what": "приоритет: rpe вместо pn",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ValueError: Probabilities are not non-negative"
+  ]
+ },
+ "R14": {
+  "what": "без тормозов EWC остаётся",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 14. без тормозов важность EWC не копится"
+  ]
+ },
+ "R15": {
+  "what": "консолидация через сутки",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "R16": {
+  "what": "сон: длина случайная",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "E01": {
+  "what": "точность по чужим задачам",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "E02": {
+  "what": "набор кривой 5 на длину",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "E03": {
+  "what": "набор кривой = часть набора удержания",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "E04": {
+  "what": "угадывание по редкому ответу",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 16б. угадывание: a > b около ½, палиндром — доля самого частого  [{'1': 0.0, '19': 0.0}]"
+  ]
+ },
+ "E05": {
+  "what": "кривая — уверенность",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "E06": {
+  "what": "кривая без точки 0",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "E07": {
+  "what": "замер до уроков дня (сдвиг на сутки)",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "E08": {
+  "what": "одни числа у всех задач",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "H01": {
+  "what": "прежние — только детство",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "H03": {
+  "what": "a_grow тоже заморожен",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "H04": {
+  "what": "рост на 20",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "H06": {
+  "what": "base_noarea тоже сжат",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "H07": {
+  "what": "R90alt с зерном R90",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "H08": {
+  "what": "ссылка размера всегда 120",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "H09": {
+  "what": "slow4 учится через пачку",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "H10": {
+  "what": "R90dmg: четверть весов",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "P01": {
+  "what": "цепочки от L2",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "K01": {
+  "what": "int3 = обратная доза",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "K02": {
+  "what": "доза наоборот",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 10а. матрицы — к норме свежей сети, смещения не тронуты",
+   "ПРОВАЛ 10б. обратная доза: норма вверх во столько же раз"
+  ]
+ },
+ "K03": {
+  "what": "смещения тоже к норме свежей (обнуляются)",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 10а. матрицы — к норме свежей сети, смещения не тронуты"
+  ]
+ },
+ "K04": {
+  "what": "int4: наименее насыщенные",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "K05": {
+  "what": "int4: 10 %",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "K06": {
+  "what": "int4: выходы в ответ не 0",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 11. переинициализация по правилу"
+  ]
+ },
+ "K07": {
+  "what": "int4: моменты Adam не 0",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 11. переинициализация по правилу"
+  ]
+ },
+ "K08": {
+  "what": "int4: важность не 0",
+  "file": "kid/ladder.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 11. переинициализация по правилу"
+  ]
+ },
+ "K09": {
+  "what": "int5 без сброса",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "K10": {
+  "what": "обучаемость: память не опустошена",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "K12": {
+  "what": "int1 с тормозами",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "K13": {
+  "what": "int2 от детства с тормозами",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "K14": {
+  "what": "зонд: шаг вдвое",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "K15": {
+  "what": "зонд: Adam сброшен",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "K16": {
+  "what": "насыщение по 0,9",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "K17": {
+  "what": "int3_dmg: KL от обратной дозы",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "K19": {
+  "what": "LR90nb с тормозами",
+  "file": "kid/ladder.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A01": {
+  "what": "правая сумма вместо трапеции",
+  "file": "kid/ladder_read.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 1. трапеция: [0, 1] → 0,5; постоянная 0,7 → 0,7",
+   "ПРОВАЛ 1б. точка шага 0 входит: [0, 1, 1, 1, 1] → 0,875",
+   "ПРОВАЛ 3б. ожидаемая AUC замедленной ×2 по префиксу ссылки (до 10⁻³)  [4.0e-03]",
+   "ПРОВАЛ 3б. ожидаемая AUC замедленной ×4 по префиксу ссылки (до 10⁻³)  [1.0e-02]"
+  ]
+ },
+ "A03": {
+  "what": "FT: знаменатель по ветви",
+  "file": "kid/ladder_read.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 2. контраст D > 0 ⟺ FT средних ≥ −δ (2000 случаев)"
+  ]
+ },
+ "A04": {
+  "what": "контраст без (1 + δ)",
+  "file": "kid/ladder_read.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 2. контраст D > 0 ⟺ FT средних ≥ −δ (2000 случаев)"
+  ]
+ },
+ "A05": {
+  "what": "δ 0,12",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A06": {
+  "what": "порог удержания 0,92",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A07": {
+  "what": "потолок 0,9",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A08": {
+  "what": "пол 0,2",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A09": {
+  "what": "α 0,05 на проверку",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A10": {
+  "what": "плато — последние 20 %",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A11": {
+  "what": "плато — первые 10 %",
+  "file": "kid/ladder_read.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 4. исключения: у потолка — вне FT, у пола — вне всего  [[{'auc_ref': 0.9917, 'plateau': 0.9038, 'chance': 0.5}, {'auc_ref': 0.125, 'plateau': 0.1025, 'ch"
+  ]
+ },
+ "A12": {
+  "what": "AUC ссылки по первому сиду",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A13": {
+  "what": "в FT и задачи у пола",
+  "file": "kid/ladder_read.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 4. исключения: у потолка — вне FT, у пола — вне всего  [[{'auc_ref': 0.9917, 'plateau': 1.0, 'chance': 0.5}, {'auc_ref': 0.125, 'plateau': 0.1475, 'chanc"
+  ]
+ },
+ "A14": {
+  "what": "пол без угадывания",
+  "file": "kid/ladder_read.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 4. исключения: у потолка — вне FT, у пола — вне всего  [[{'auc_ref': 0.9917, 'plateau': 1.0, 'chance': 0.5}, {'auc_ref': 0.125, 'plateau': 0.1475, 'chanc"
+  ]
+ },
+ "A15": {
+  "what": "мощность: любая проверка",
+  "file": "kid/ladder_read.py",
+  "killed": true,
+  "rc": [
+   1
+  ],
+  "fail": [
+   "ПРОВАЛ 6. мощность: большой эффект → ≈1, нулевой → ≤ α  [1.000, 0.0762]"
+  ]
+ },
+ "A16": {
+  "what": "двусторонняя проверка",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A17": {
+  "what": "критическое t на α/2",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A18": {
+  "what": "мощность 0,5",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A19": {
+  "what": "n от 10",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A20": {
+  "what": "n до 40",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A21": {
+  "what": "новизна: порог 0,2",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A22": {
+  "what": "новизна после уроков",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A23": {
+  "what": "(а) против R90, не своего размера",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A24": {
+  "what": "FT ветви всегда по области 1",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A25": {
+  "what": "FT без исключения потолка",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A26": {
+  "what": "slow: префикс на точку короче",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A27": {
+  "what": "перенос вверх: 20 %",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A28": {
+  "what": "R_jj — конец следующей области",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A29": {
+  "what": "удержание после области 2",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A30": {
+  "what": "удержание области 1 — без задач у потолка",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A31": {
+  "what": "удержание без угадывания",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A32": {
+  "what": "мощность: μ FT неверно",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A33": {
+  "what": "мощность: доля удержания 1,0",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A34": {
+  "what": "мощность без удержания",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A35": {
+  "what": "разрыв по точке, не по границе",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A36": {
+  "what": "разрыв по L1",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A37": {
+  "what": "int1 против ссылки с тормозами",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A38": {
+  "what": "контраст «половины» без ½",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A39": {
+  "what": "доля закрытия наоборот",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A41": {
+  "what": "угадывание чужих задач",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A43": {
+  "what": "удержание детства по 8 задачам",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A44": {
+  "what": "FT — среднее отношений (Йенсен)",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ },
+ "A45": {
+  "what": "отрицательный контроль сам с собой",
+  "file": "kid/ladder_read.py",
+  "killed": false,
+  "rc": [
+   0
+  ],
+  "fail": []
+ }
+}

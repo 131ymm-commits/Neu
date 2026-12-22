@@ -1,0 +1,15 @@
+--- a/docs/school/jobs/noah_phone.sh
++++ b/docs/school/jobs/noah_phone.sh
+@@ -8,5 +8,12 @@
+ pip install -q numpy
+ { python3 -c "import numpy, sys; print('numpy', numpy.__version__, 'python', sys.version.split()[0])"; node --version; git rev-parse HEAD; } | tee "$OUT/revision.txt"
+ python3 -c "import json; g=json.load(open('gha_out/__DAY__/summary.json'))['gate']; print('ворота Г1–Г4:', g['pass']); assert g['pass']"
++# Г6 (README §4) механически: этап «замысел» школы закрыт (раунд проверяющего и вердикты автора), и код, давший мозг (ревизия дня),
++# совпадает по хешам файлов с кодом, который проверял раунд (hashes.txt в папках раундов SCHOOL). Иначе — новый раунд, затем выгрузка.
++python3 tools/reviewer_track.py --stage SCHOOL замысел | tee "$OUT/g6_lock.txt"
++REV=$(grep -E '^[0-9a-f]{40}$' gha_out/__DAY__/revision.txt | tail -1)
++for f in kid/noah.py kid/kid2.py kid/gru.py kid/dup.py kid/subjects.py kid/school_read.py; do
++  h=$(git rev-parse "$REV:$f"); grep -qs "^$h $f\$" reviewer/rounds/*_SCHOOL_*/hashes.txt || { echo "Г6: $f ($h) в раундах проверяющего не значится"; exit 1; }
++done
+ NOAH_SUBJ=__SUBJ__ python3 kid/test_phone_js.py | tee "$OUT/test_phone_js.txt"
+ python3 kid/export_phone2.py "$ST" "$OUT/brain.json"

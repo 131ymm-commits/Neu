@@ -1,0 +1,8 @@
+kid/ladder.py — как в 1c7e97b0b395dbfbf1b6be3e0f6f4c9fba282d12
+kid/kid2.py — как в 1c7e97b0b395dbfbf1b6be3e0f6f4c9fba282d12
+kid/gru.py — как в 1c7e97b0b395dbfbf1b6be3e0f6f4c9fba282d12
+kid/tstat.py — как в 1c7e97b0b395dbfbf1b6be3e0f6f4c9fba282d12
+kid/ladder_read.py — как в 1c7e97b0b395dbfbf1b6be3e0f6f4c9fba282d12
+kid/test_ladder.py — как в 1c7e97b0b395dbfbf1b6be3e0f6f4c9fba282d12
+kid/test_ladder_wiring.py — как в 1c7e97b0b395dbfbf1b6be3e0f6f4c9fba282d12
+kid/test_ladder_read.py — как в 1c7e97b0b395dbfbf1b6be3e0f6f4c9fba282d12

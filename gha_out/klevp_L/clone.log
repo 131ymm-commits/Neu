@@ -1,0 +1,12 @@
+clone L 12 2500 in 0.381 ood 0.323 joint 0.398
+clone L 12 5000 in 0.421 ood 0.354 joint 0.442
+clone L 12 7500 in 0.449 ood 0.376 joint 0.466
+clone L 12 10000 in 0.463 ood 0.378 joint 0.479
+clone L 12 12500 in 0.503 ood 0.413 joint 0.523
+clone L 12 15000 in 0.505 ood 0.413 joint 0.519
+clone L 12 17500 in 0.518 ood 0.427 joint 0.537
+clone L 12 20000 in 0.519 ood 0.447 joint 0.537
+clone L 12 22500 in 0.536 ood 0.440 joint 0.550
+clone L 12 25000 in 0.547 ood 0.453 joint 0.578
+clone L 12 27500 in 0.557 ood 0.468 joint 0.576
+clone L 12 30000 in 0.577 ood 0.479 joint 0.617 loss 0.371

@@ -1,0 +1,28 @@
+B01 убит kid/test_school_r3fix.py (0 с) — переход 28 → 29 не считается школьным
+B02 убит kid/test_school_r3fix.py (0 с) — снимаются и ступени ровно 15 дней
+B03 убит kid/test_school_r3fix.py (0 с) — снимается 1/15 вместо 1/дни
+B04 убит kid/test_school_r3fix.py (0 с) — рычаг не пересчитывается
+B05 убит kid/test_school_r3fix.py (0 с) — другой вес разведки в пересчёте
+B06 убит kid/test_school_r3fix.py (17 с) — снятие и без школы
+B07 убит kid/test_school_r3fix.py (17 с) — снятия нет
+B08 убит kid/test_school_r3fix.py (0 с) — без пометки no_reward — снимается каждый день заново
+S01 ЖИВ (418 с) — Г4 на свежих — по лучшей, не по среднему
+S02 убит kid/test_school_r3fix.py (20 с) — Г4 всегда пройден
+S03 убит kid/test_school_r3fix.py (20 с) — без допуска у среднего свежих
+S04 убит kid/test_school_r3fix.py (20 с) — свежие наборы чужих кодов в счёт
+S05 убит kid/test_school_r3fix.py (22 с) — уровень задачи — без опоры
+S06 убит kid/test_school_r3fix.py (24 с) — без допуска у падения задачи
+S07 убит kid/test_school_r3fix.py (22 с) — порог задачи 0,02 вместо 0,1
+S08 убит kid/test_school_r3fix.py (19 с) — худшая задача — по наименьшему падению
+S09 убит kid/test_school_r3fix.py (21 с) — уровни задач не переносятся
+S10 убит kid/test_school_r3fix.py (21 с) — уровни задач — по кодам текущего предмета
+S11 убит kid/test_school_r3fix.py (39 с) — порог обратно пропорционален дням
+S12 убит kid/test_school_r3fix.py (41 с) — сводка не передаёт дни
+S13 убит kid/test_school_r3fix.py (56 с) — нет сверки дней со строками журнала
+S14 убит kid/test_school_r3fix.py (48 с) — --days не читается
+S15 убит kid/test_school_r3fix.py (22 с) — ворота без уровней задач
+S16 убит kid/test_school_r2fix.py (478 с) — день открытия = первый день
+S17 убит kid/test_school_r3fix.py (37 с) — порог пишется, а застой — по 0,01
+C01 убит kid/test_school_r3fix.py (34 с) — задание пересчёта без сводки не ловится
+C02 убит kid/test_school_r3fix.py (33 с) — задание пересчёта — не того дня
+# (прогон остановлен пределом времени фоновой команды на C03; C03–T05 — перезапуск двумя процессами, 15:20 UTC, logs log_r3fix_C.txt и log_r3fix_T.txt)

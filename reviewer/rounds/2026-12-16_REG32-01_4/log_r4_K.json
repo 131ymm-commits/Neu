@@ -1,0 +1,322 @@
+{
+ "extra": [],
+ "orig": {
+  "r3_pilot": [
+   true,
+   [],
+   0.9
+  ],
+  "r1_pilot": [
+   true,
+   [],
+   10.2
+  ],
+  "r2_pilot": [
+   true,
+   [],
+   10.1
+  ]
+ },
+ "mutants": {
+  "K01": {
+   "note": "замок без test_reg32_r3",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_mine": true,
+   "checks": {
+    "r3_pilot": [
+     true,
+     [],
+     1.0
+    ],
+    "r1_pilot": [
+     false,
+     [
+      "✗ 2 замок — ровно 16 файлов кода и проверок README §5 (копия автора: было 11, р2 № 4 — 13, р3 № 4 — 16)",
+      "✗ 11 правка любого из 7 файлов замка в рабочей копии останавливает задание до жизней"
+     ],
+     16.5
+    ]
+   }
+  },
+  "K02": {
+   "note": "замок без test_reg32_read_r3",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_mine": true,
+   "checks": {
+    "r3_pilot": [
+     true,
+     [],
+     1.0
+    ],
+    "r1_pilot": [
+     false,
+     [
+      "✗ 2 замок — ровно 16 файлов кода и проверок README §5 (копия автора: было 11, р2 № 4 — 13, р3 № 4 — 16)",
+      "✗ 11 правка любого из 7 файлов замка в рабочей копии останавливает задание до жизней"
+     ],
+     17.0
+    ]
+   }
+  },
+  "K03": {
+   "note": "замок без test_make_pilot_r3",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_mine": true,
+   "checks": {
+    "r3_pilot": [
+     true,
+     [],
+     0.9
+    ],
+    "r1_pilot": [
+     false,
+     [
+      "✗ 2 замок — ровно 16 файлов кода и проверок README §5 (копия автора: было 11, р2 № 4 — 13, р3 № 4 — 16)",
+      "✗ 11 правка любого из 7 файлов замка в рабочей копии останавливает задание до жизней"
+     ],
+     16.9
+    ]
+   }
+  },
+  "K04": {
+   "note": "SEED без test_reg32_r3",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_mine": true,
+   "checks": {
+    "r3_pilot": [
+     true,
+     [],
+     0.9
+    ],
+    "r1_pilot": [
+     false,
+     [
+      "✗ 9г провал проверки проверяющего р3 (test_reg32_r3) останавливает задание до жизней (копия автора)"
+     ],
+     16.4
+    ]
+   }
+  },
+  "K05": {
+   "note": "SEED: провал test_reg32_r3 без exit (ослабление)",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_mine": true,
+   "checks": {
+    "r3_pilot": [
+     true,
+     [],
+     1.1
+    ],
+    "r1_pilot": [
+     false,
+     [
+      "✗ 9г провал проверки проверяющего р3 (test_reg32_r3) останавливает задание до жизней (копия автора)"
+     ],
+     17.1
+    ]
+   }
+  },
+  "K06": {
+   "note": "SUM без test_reg32_read_r3",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_mine": true,
+   "checks": {
+    "r3_pilot": [
+     true,
+     [],
+     1.0
+    ],
+    "r1_pilot": [
+     false,
+     [
+      "✗ 15б провал проверок проверяющего у сводки (read_r1, boundary, read_r2, read_r3 — копия автора) — стоп"
+     ],
+     16.5
+    ]
+   }
+  },
+  "K07": {
+   "note": "machines: процессор задания сводки вместо заданий сидов",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_mine": true,
+   "checks": {
+    "r3_pilot": [
+     false,
+     [
+      "✗ 2 (копия автора, р3 № 8) задание сводки пишет machines.txt: 30 строк, по одной на задание; у reg32_q93 — модель из revision.txt, у прочих — «не записан»"
+     ],
+     1.2
+    ]
+   }
+  },
+  "K08": {
+   "note": "machines: без заданий C",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_mine": true,
+   "checks": {
+    "r3_pilot": [
+     false,
+     [
+      "✗ 2 (копия автора, р3 № 8) задание сводки пишет machines.txt: 30 строк, по одной на задание; у reg32_q93 — модель из revision.txt, у прочих — «не записан»"
+     ],
+     1.1
+    ]
+   }
+  },
+  "K09": {
+   "note": "machines: регистр (всё «не записан»)",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_mine": true,
+   "checks": {
+    "r3_pilot": [
+     false,
+     [
+      "✗ 2 (копия автора, р3 № 8) задание сводки пишет machines.txt: 30 строк, по одной на задание; у reg32_q93 — модель из revision.txt, у прочих — «не записан»"
+     ],
+     1.1
+    ]
+   }
+  },
+  "K10": {
+   "note": "machines: не в лог (печать)",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "killed_with_mine": false,
+   "checks": {
+    "r3_pilot": [
+     true,
+     [],
+     1.2
+    ],
+    "r1_pilot": [
+     true,
+     [],
+     16.4
+    ],
+    "r2_pilot": [
+     true,
+     [],
+     13.5
+    ]
+   }
+  },
+  "K11": {
+   "note": "machines: пусто вместо «не записан»",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_mine": true,
+   "checks": {
+    "r3_pilot": [
+     false,
+     [
+      "✗ 2 (копия автора, р3 № 8) задание сводки пишет machines.txt: 30 строк, по одной на задание; у reg32_q93 — модель из revision.txt, у прочих — «не записан»"
+     ],
+     1.1
+    ]
+   }
+  },
+  "K12": {
+   "note": "machines: только сид 90",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_mine": true,
+   "checks": {
+    "r3_pilot": [
+     false,
+     [
+      "✗ 2 (копия автора, р3 № 8) задание сводки пишет machines.txt: 30 строк, по одной на задание; у reg32_q93 — модель из revision.txt, у прочих — «не записан»"
+     ],
+     1.2
+    ]
+   }
+  },
+  "K13": {
+   "note": "SEED: test_reg32_r3 в фоне, не ждём (ослабление)",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_mine": true,
+   "checks": {
+    "r3_pilot": [
+     true,
+     [],
+     1.3
+    ],
+    "r1_pilot": [
+     false,
+     [
+      "✗ 9г провал проверки проверяющего р3 (test_reg32_r3) останавливает задание до жизней (копия автора)"
+     ],
+     15.6
+    ]
+   }
+  },
+  "K14": {
+   "note": "machines: другой порядок строк (ожидаю эквивалент)",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "killed_with_mine": false,
+   "checks": {
+    "r3_pilot": [
+     true,
+     [],
+     1.3
+    ],
+    "r1_pilot": [
+     true,
+     [],
+     14.0
+    ],
+    "r2_pilot": [
+     true,
+     [],
+     10.2
+    ]
+   }
+  },
+  "K15": {
+   "note": "SUM: падение сводки не валит задание (G13 р3 — повтор на новом коде)",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_mine": true,
+   "checks": {
+    "r3_pilot": [
+     false,
+     [
+      "✗ 1 сама сводка упала (код 1; например, зерно мер жизней не то, что в плане) — задание сводки падает (код не 0), а не отчитывается кодом 0"
+     ],
+     1.2
+    ]
+   }
+  },
+  "K16": {
+   "note": "SUM: провал проверок проверяющего без exit (ослабление)",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "killed_with_mine": true,
+   "checks": {
+    "r3_pilot": [
+     true,
+     [],
+     1.3
+    ],
+    "r1_pilot": [
+     false,
+     [
+      "✗ 15б провал проверок проверяющего у сводки (read_r1, boundary, read_r2, read_r3 — копия автора) — стоп"
+     ],
+     14.0
+    ]
+   }
+  }
+ },
+ "wall_s": 60.6
+}

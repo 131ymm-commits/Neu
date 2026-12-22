@@ -1,0 +1,22 @@
+--- a/kid/wdiary.py
++++ b/kid/wdiary.py
+@@ -380,7 +380,7 @@
+ 
+ # ---------- правки после пилота (WEIGHTS-01 р1, № 2–5, 9, 11–14; до PREREG) ----------
+ 
+-LR_EFF = {"kid": (0.625e-3, 0.70e-3), "twin": (1e-3, 1e-3)}
++LR_EFF = {"kid": (0.6457e-3, 0.7385e-3), "twin": (1e-3, 1e-3)}  # среднеквадратичный lr сутки + ночь (noah.py; р2 № 4): ‖Δ‖ ∝ √Σlr²
+ # Средний lr по коду (noah.py: день 1e-3·(1 − 0,5 i/DAY)·(1,2 при mood > 0), ночь 5e-4; DAY = NIGHT, kid2.py:42; близнец — 1e-3 днём и ночью).
+ RANKS_T = (0, 1, 2, 4, 8, 16, 32, 64, 128)  # М3ф по задачам; к сетке добавляется полный ранг H_A (пилот: сетка до 64 цензурировала 10 строк из 14)
+ TOL_T = .02  # допуск М3ф на задачу
+@@ -454,8 +454,8 @@
+ def m5_radial(pa, pb, pc, rng):
+     """М5 без радиальной составляющей (проекция на W_A, р1 № 3): по матрицам и всё вместе; нуль — случайные знаки второго сдвига."""
+     d1, d2 = sub(pb, pa), sub(pc, pb); out = {}
+-    for k in KEYS: out[k] = cos(radial(d1[k], pa[k]), radial(d2[k], pa[k]))
+-    x, y, a = cat(d1), cat(d2), cat(pa); x, y = radial(x, a), radial(y, a)
++    for k in KEYS: out[k] = cos(radial(d1[k], pa[k]), radial(d2[k], pb[k]))  # у каждого дня своя радиальная: d1 ⟂ W_A, d2 ⟂ W_B (р2 № 1)
++    x, y, a, b = cat(d1), cat(d2), cat(pa), cat(pb); x, y = radial(x, a), radial(y, b)
+     out["all"] = cos(x, y); out["signs_null_all"] = cos(x, y * np.where(rng.random(y.shape) < .5, -1., 1.))
+     out["chance_2_over_sqrtN_all"] = float(2 / np.sqrt(x.size))
+     return out

@@ -1,0 +1,409 @@
+{
+ "extra": [],
+ "orig": {
+  "author_reg32": [
+   true,
+   [],
+   3.9
+  ],
+  "r1_reg32": [
+   true,
+   [],
+   9.8
+  ],
+  "author_read": [
+   true,
+   [],
+   0.6
+  ],
+  "r1_read": [
+   true,
+   [],
+   0.5
+  ],
+  "r1_boundary": [
+   true,
+   [],
+   0.3
+  ],
+  "r1_pilot": [
+   true,
+   [],
+   8.4
+  ]
+ },
+ "mutants": {
+  "P01": {
+   "note": "C: regb вместо regb1",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 8б задание C сида 96: base3, reg1, regshuf1, regb1",
+      "✗ 13 сводка: код 0, все 30 папок runs заданий A, B и C"
+     ],
+     13.7
+    ]
+   }
+  },
+  "P02": {
+   "note": "B: base вместо endmark",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 8 задание B сида 95: base2, think, thinkpre, endmark",
+      "✗ 13 сводка: код 0, все 30 папок runs заданий A, B и C"
+     ],
+     13.5
+    ]
+   }
+  },
+  "P03": {
+   "note": "замок без construct_gru",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 2 замок — ровно 11 файлов кода и проверок README §5",
+      "✗ 11 правка любого из 7 файлов замка в рабочей копии останавливает задание до жизней"
+     ],
+     14.1
+    ]
+   }
+  },
+  "P04": {
+   "note": "замок без проверки границы",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 2 замок — ровно 11 файлов кода и проверок README §5",
+      "✗ 11 правка любого из 7 файлов замка в рабочей копии останавливает задание до жизней"
+     ],
+     14.1
+    ]
+   }
+  },
+  "P05": {
+   "note": "жизни с --lam 1",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 5 задание A сида 93: код 0; json ветвей base, reg, regshuf, regb сида 93 в runs/, 1 000 000 шагов, без --lam и --H, зерно мерных наборов 3240"
+     ],
+     13.6
+    ]
+   }
+  },
+  "P06": {
+   "note": "жизни без --mseed",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "ValueError: '--mseed' is not in list"
+     ],
+     1.0
+    ]
+   }
+  },
+  "P07": {
+   "note": "сводка без проверки границы",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 15б провал проверок проверяющего у сводки (read_r1, boundary) — стоп"
+     ],
+     12.9
+    ]
+   }
+  },
+  "P08": {
+   "note": "сводка не ждёт json задания C",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 14 сводка без любого одного json (regb s97, thinkpre s90, base s99, endmark s92, regshuf1 s95) — стоп до сводки"
+     ],
+     13.7
+    ]
+   }
+  },
+  "P09": {
+   "note": "сводка без папок C",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 13 сводка: код 0, все 30 папок runs заданий A, B и C"
+     ],
+     13.2
+    ]
+   }
+  },
+  "P10": {
+   "note": "сводка не в hold/",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/Neu/reviewer/rounds/2026-12-16_REG32-01_2/_tmp/m_P10/_t/stand_7760/jobs/hold/reg32_pilot_sum.sh'"
+     ],
+     0.2
+    ]
+   }
+  },
+  "P11": {
+   "note": "генератор: зерно по умолчанию 3241",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 5 задание A сида 93: код 0; json ветвей base, reg, regshuf, regb сида 93 в runs/, 1 000 000 шагов, без --lam и --H, зерно мерных наборов 3240"
+     ],
+     13.6
+    ]
+   }
+  },
+  "P12": {
+   "note": "генератор: 100 000 шагов по умолчанию",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 5 задание A сида 93: код 0; json ветвей base, reg, regshuf, regb сида 93 в runs/, 1 000 000 шагов, без --lam и --H, зерно мерных наборов 3240"
+     ],
+     13.4
+    ]
+   }
+  },
+  "P13": {
+   "note": "задания сидов: зерно + 1",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 5 задание A сида 93: код 0; json ветвей base, reg, regshuf, regb сида 93 в runs/, 1 000 000 шагов, без --lam и --H, зерно мерных наборов 3240"
+     ],
+     12.8
+    ]
+   }
+  },
+  "P14": {
+   "note": "провал test_reg32_r1 не останавливает",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 9б провал проверки проверяющего (test_reg32_r1) останавливает задание до жизней"
+     ],
+     14.0
+    ]
+   }
+  },
+  "P16": {
+   "note": "numpy не закреплён",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 2б numpy закреплён: pip install -q numpy==2.5.5 в каждом задании, другой установки нет"
+     ],
+     13.5
+    ]
+   }
+  },
+  "P17": {
+   "note": "замок против HEAD",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 11б закоммиченная правка файла замка после коммита кода (HEAD ≠ CODE) останавливает задание"
+     ],
+     14.3
+    ]
+   }
+  },
+  "P18": {
+   "note": "провал самопроверки сводки не останавливает",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 15 провал самопроверки сводки — стоп"
+     ],
+     13.9
+    ]
+   }
+  },
+  "P19": {
+   "note": "сиды s…99 в каждом задании",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 5 задание A сида 93: код 0; json ветвей base, reg, regshuf, regb сида 93 в runs/, 1 000 000 шагов, без --lam и --H, зерно мерных наборов 3240",
+      "✗ 8 задание B сида 95: base2, think, thinkpre, endmark",
+      "✗ 8б задание C сида 96: base3, reg1, regshuf1, regb1"
+     ],
+     13.1
+    ]
+   }
+  },
+  "P20": {
+   "note": "упавшая жизнь не видна",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 10 падение одной жизни — код задания не 0"
+     ],
+     12.7
+    ]
+   }
+  },
+  "P21": {
+   "note": "осл.: B и C — 100 000 шагов",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {
+    "r1_pilot": [
+     true,
+     [],
+     13.0
+    ]
+   }
+  },
+  "P22": {
+   "note": "осл.: C на зерне 3250",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": false,
+   "checks": {
+    "r1_pilot": [
+     true,
+     [],
+     12.4
+    ]
+   }
+  },
+  "P23": {
+   "note": "сводка не останавливается без json",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 14 сводка без любого одного json (regb s97, thinkpre s90, base s99, endmark s92, regshuf1 s95) — стоп до сводки"
+     ],
+     12.8
+    ]
+   }
+  },
+  "P24": {
+   "note": "OPENBLAS не ограничен",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 6 потоки BLAS — по одному (OMP и OPENBLAS = 1)"
+     ],
+     12.5
+    ]
+   }
+  },
+  "P25": {
+   "note": "замок — один файл",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 2 замок — ровно 11 файлов кода и проверок README §5",
+      "✗ 11 правка любого из 7 файлов замка в рабочей копии останавливает задание до жизней",
+      "✗ 11б закоммиченная правка файла замка после коммита кода (HEAD ≠ CODE) останавливает задание"
+     ],
+     15.7
+    ]
+   }
+  },
+  "P26": {
+   "note": "осл.: провал самопроверки не останавливает",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 9 провал самопроверки останавливает задание до жизней"
+     ],
+     12.2
+    ]
+   }
+  },
+  "P27": {
+   "note": "без сида 90",
+   "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+   "killed": true,
+   "checks": {
+    "r1_pilot": [
+     false,
+     [
+      "✗ 1 генератор: 30 заданий reg32_p90…p99, reg32_q90…q99, reg32_l90…l99 и папка hold со сводкой; все исполняемые",
+      "✗ 2 замок — ровно 11 файлов кода и проверок README §5",
+      "✗ 12 нет коммита кода — задание остановлено до жизней",
+      "✗ 13 сводка: код 0, все 30 папок runs заданий A, B и C",
+      "✗ 14 сводка без любого одного json (regb s97, thinkpre s90, base s99, endmark s92, regshuf1 s95) — стоп до сводки"
+     ],
+     11.9
+    ]
+   }
+  }
+ }
+}

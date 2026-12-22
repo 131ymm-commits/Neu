@@ -1,0 +1,10 @@
+3c7dee370a264f68b57612d089c70d036f711bd2  experiments/2026-12-15_FMM-01/README.md
+6db40181cf1d71b0bb66baae1aa359a77965bf92  docs/PRIORITY.md
+454e7629d4dca70faf2eca48310a20126c90a859  journal/DECISIONS.md
+71478335b7d1955530bfe44361363ee530865840  fmm/scheme.py
+ae93dbfbfa3f61bf96fca736216bbaaf52cafc2f  fmm/verify.py
+8ba5efee5e7e649106db6e61e609e29e0008ae0a  fmm/flipcore.h
+91653377d3acafae51c3a23dc87c1cc43f262f14  fmm/flip.c
+8a33e94f8126d5cdacb43039718ccf28b1e39434  fmm/pool.c
+0f3ac3a58400aefe6e8a462720ad8a3d30411799  fmm/flip.py
+015378c865ffee7d8cb7563958985663092f7d45  fmm/test_fmm.py

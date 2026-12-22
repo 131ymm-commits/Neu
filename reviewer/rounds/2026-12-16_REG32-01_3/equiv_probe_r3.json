@@ -1,0 +1,866 @@
+{
+ "R04": {
+  "file": "kid/reg32_read.py",
+  "note": "знаковый p ≤ 0,02 (при n ≤ 10 эквивалентен?)",
+  "table_worlds": 3000,
+  "table_diff": 0,
+  "example": null,
+  "summary_worlds": 60,
+  "summary_diff": 0,
+  "show_diff": 0
+ },
+ "R14": {
+  "file": "kid/reg32_read.py",
+  "note": "опора endmark — base (другая машина)",
+  "table_worlds": 3000,
+  "table_diff": 164,
+  "example": {
+   "orig": {
+    "rows": [
+     1
+    ],
+    "lam": [],
+    "jobs": [],
+    "faster": [],
+    "machines": [
+     "base3"
+    ]
+   },
+   "mut": {
+    "rows": [
+     1
+    ],
+    "lam": [],
+    "jobs": [
+     "B"
+    ],
+    "faster": [
+     "endmark"
+    ],
+    "machines": [
+     "base3"
+    ],
+    "error": null
+   }
+  },
+  "summary_worlds": 60,
+  "summary_diff": 0,
+  "show_diff": 0
+ },
+ "R15": {
+  "file": "kid/reg32_read.py",
+  "note": "опора think — thinkpre",
+  "table_worlds": 3000,
+  "table_diff": 146,
+  "example": {
+   "orig": {
+    "rows": [
+     1
+    ],
+    "lam": [],
+    "jobs": [],
+    "faster": [],
+    "machines": [
+     "base2",
+     "base3"
+    ]
+   },
+   "mut": {
+    "rows": [
+     1
+    ],
+    "lam": [],
+    "jobs": [
+     "B"
+    ],
+    "faster": [
+     "think"
+    ],
+    "machines": [
+     "base2",
+     "base3"
+    ],
+    "error": null
+   }
+  },
+  "summary_worlds": 60,
+  "summary_diff": 0,
+  "show_diff": 0
+ },
+ "R16": {
+  "file": "kid/reg32_read.py",
+  "note": "regb1 без опоры (не проверяется на ускорение)",
+  "table_worlds": 3000,
+  "table_diff": 81,
+  "example": {
+   "orig": {
+    "rows": [
+     1
+    ],
+    "lam": [],
+    "jobs": [
+     "C"
+    ],
+    "faster": [
+     "regb1"
+    ],
+    "machines": [
+     "base2",
+     "base3"
+    ]
+   },
+   "mut": {
+    "rows": [
+     1
+    ],
+    "lam": [],
+    "jobs": [],
+    "faster": [],
+    "machines": [
+     "base2",
+     "base3"
+    ],
+    "error": null
+   }
+  },
+  "summary_worlds": 60,
+  "summary_diff": 0,
+  "show_diff": 0
+ },
+ "R17": {
+  "file": "kid/reg32_read.py",
+  "note": "опора reg1 — base (другая машина)",
+  "table_worlds": 3000,
+  "table_diff": 138,
+  "example": {
+   "orig": {
+    "rows": [
+     1
+    ],
+    "lam": [],
+    "jobs": [
+     "A",
+     "B"
+    ],
+    "faster": [
+     "reg",
+     "endmark"
+    ],
+    "machines": [
+     "base3"
+    ]
+   },
+   "mut": {
+    "rows": [
+     1
+    ],
+    "lam": [],
+    "jobs": [
+     "A",
+     "B",
+     "C"
+    ],
+    "faster": [
+     "reg",
+     "endmark",
+     "reg1"
+    ],
+    "machines": [
+     "base3"
+    ],
+    "error": null
+   }
+  },
+  "summary_worlds": 60,
+  "summary_diff": 0,
+  "show_diff": 0
+ },
+ "R18": {
+  "file": "kid/reg32_read.py",
+  "note": "задание B без endmark",
+  "table_worlds": 3000,
+  "table_diff": 63,
+  "example": {
+   "orig": {
+    "rows": [
+     1
+    ],
+    "lam": [],
+    "jobs": [
+     "A",
+     "B"
+    ],
+    "faster": [
+     "reg",
+     "endmark"
+    ],
+    "machines": [
+     "base3"
+    ]
+   },
+   "mut": {
+    "rows": [
+     1
+    ],
+    "lam": [],
+    "jobs": [
+     "A"
+    ],
+    "faster": [
+     "reg",
+     "endmark"
+    ],
+    "machines": [
+     "base3"
+    ],
+    "error": null
+   }
+  },
+  "summary_worlds": 60,
+  "summary_diff": 0,
+  "show_diff": 0
+ },
+ "R26": {
+  "file": "kid/reg32_read.py",
+  "note": "строгое < (эквивалент?)",
+  "table_worlds": 3000,
+  "table_diff": 0,
+  "example": null,
+  "summary_worlds": 60,
+  "summary_diff": 0,
+  "show_diff": 0
+ },
+ "R28": {
+  "file": "kid/reg32_read.py",
+  "note": "без стража n > 0 (эквивалент?)",
+  "table_worlds": 3000,
+  "table_diff": 0,
+  "example": null,
+  "summary_worlds": 60,
+  "summary_diff": 0,
+  "show_diff": 0
+ },
+ "R38": {
+  "file": "kid/reg32_read.py",
+  "note": "сиды опоры — по списку X (эквивалент в плане?)",
+  "table_worlds": 3000,
+  "table_diff": 0,
+  "example": null,
+  "summary_worlds": 60,
+  "summary_diff": 0,
+  "show_diff": 0
+ },
+ "R40": {
+  "file": "kid/reg32_read.py",
+  "note": "раньше или позже — всё равно",
+  "table_worlds": 3000,
+  "table_diff": 1590,
+  "example": {
+   "orig": {
+    "rows": [
+     1
+    ],
+    "lam": [],
+    "jobs": [],
+    "faster": [],
+    "machines": [
+     "base3"
+    ]
+   },
+   "mut": {
+    "rows": [
+     1
+    ],
+    "lam": [],
+    "jobs": [
+     "B"
+    ],
+    "faster": [
+     "think",
+     "endmark"
+    ],
+    "machines": [
+     "base3"
+    ],
+    "error": null
+   }
+  },
+  "summary_worlds": 60,
+  "summary_diff": 7,
+  "show_diff": 7
+ },
+ "R42": {
+  "file": "kid/reg32_read.py",
+  "note": "строка 11: без «М2 выше 0»",
+  "table_worlds": 3000,
+  "table_diff": 66,
+  "example": {
+   "orig": {
+    "rows": [
+     1
+    ],
+    "lam": [],
+    "jobs": [],
+    "faster": [],
+    "machines": [
+     "base2",
+     "base3"
+    ]
+   },
+   "mut": {
+    "rows": [
+     1
+    ],
+    "lam": [],
+    "jobs": [],
+    "faster": [],
+    "machines": [
+     "base2"
+    ],
+    "error": null
+   }
+  },
+  "summary_worlds": 60,
+  "summary_diff": 0,
+  "show_diff": 0
+ },
+ "R45": {
+  "file": "kid/reg32_read.py",
+  "note": "строка 1 без base",
+  "table_worlds": 3000,
+  "table_diff": 444,
+  "example": {
+   "orig": {
+    "rows": [
+     1
+    ],
+    "lam": [],
+    "jobs": [],
+    "faster": [],
+    "machines": [
+     "base2",
+     "base3"
+    ]
+   },
+   "mut": {
+    "rows": [
+     [
+      4,
+      0.3
+     ],
+     [
+      2,
+      1.0
+     ],
+     6,
+     7,
+     8
+    ],
+    "lam": [
+     0.3,
+     1.0
+    ],
+    "jobs": [
+     "A",
+     "C",
+     "B"
+    ],
+    "faster": [],
+    "machines": [
+     "base2",
+     "base3"
+    ],
+    "error": null
+   }
+  },
+  "summary_worlds": 60,
+  "summary_diff": 7,
+  "show_diff": 7
+ },
+ "R49": {
+  "file": "kid/reg32_read.py",
+  "note": "задания строки 1 без сортировки",
+  "table_worlds": 3000,
+  "table_diff": 58,
+  "example": {
+   "orig": {
+    "rows": [
+     1
+    ],
+    "lam": [],
+    "jobs": [
+     "A",
+     "B"
+    ],
+    "faster": [
+     "reg",
+     "endmark"
+    ],
+    "machines": [
+     "base3"
+    ]
+   },
+   "mut": {
+    "rows": [
+     1
+    ],
+    "lam": [],
+    "jobs": [
+     "B",
+     "A"
+    ],
+    "faster": [
+     "reg",
+     "endmark"
+    ],
+    "machines": [
+     "base3"
+    ],
+    "error": null
+   }
+  },
+  "summary_worlds": 60,
+  "summary_diff": 0,
+  "show_diff": 0
+ },
+ "R53": {
+  "file": "kid/reg32_read.py",
+  "note": "строка 3 только без c (буква README)",
+  "table_worlds": 3000,
+  "table_diff": 0,
+  "example": null,
+  "summary_worlds": 60,
+  "summary_diff": 0,
+  "show_diff": 0
+ },
+ "R58": {
+  "file": "kid/reg32_read.py",
+  "note": "расходятся — только в одну сторону",
+  "table_worlds": 3000,
+  "table_diff": 15,
+  "example": {
+   "orig": {
+    "rows": [
+     [
+      4,
+      0.3
+     ],
+     [
+      "2о",
+      1.0
+     ],
+     6,
+     7,
+     8
+    ],
+    "lam": [
+     0.3,
+     1.0
+    ],
+    "jobs": [
+     "A",
+     "C",
+     "B"
+    ],
+    "faster": [],
+    "machines": [
+     "base2",
+     "base3"
+    ]
+   },
+   "mut": {
+    "rows": [
+     [
+      "2о",
+      1.0
+     ],
+     6,
+     7,
+     8
+    ],
+    "lam": [
+     1.0
+    ],
+    "jobs": [
+     "C",
+     "B"
+    ],
+    "faster": [],
+    "machines": [
+     "base2",
+     "base3"
+    ],
+    "error": null
+   }
+  },
+  "summary_worlds": 60,
+  "summary_diff": 0,
+  "show_diff": 0
+ },
+ "R61": {
+  "file": "kid/reg32_read.py",
+  "note": "М1 выбора λ без вычета «только опора»",
+  "table_worlds": 3000,
+  "table_diff": 13,
+  "example": {
+   "orig": {
+    "rows": [
+     [
+      3,
+      1.0
+     ],
+     5,
+     8
+    ],
+    "lam": [
+     1.0
+    ],
+    "jobs": [
+     "C",
+     "B"
+    ],
+    "faster": [],
+    "machines": [
+     "base2",
+     "base3"
+    ]
+   },
+   "mut": {
+    "rows": [
+     [
+      4,
+      0.3
+     ],
+     5,
+     8
+    ],
+    "lam": [
+     0.3
+    ],
+    "jobs": [
+     "A",
+     "B"
+    ],
+    "faster": [],
+    "machines": [
+     "base2",
+     "base3"
+    ],
+    "error": null
+   }
+  },
+  "summary_worlds": 60,
+  "summary_diff": 0,
+  "show_diff": 0
+ },
+ "R68": {
+  "file": "kid/reg32_read.py",
+  "note": "строка 5 без think − thinkpre",
+  "table_worlds": 3000,
+  "table_diff": 53,
+  "example": {
+   "orig": {
+    "rows": [
+     [
+      3,
+      1.0
+     ],
+     6,
+     7,
+     8
+    ],
+    "lam": [
+     1.0
+    ],
+    "jobs": [
+     "C",
+     "B"
+    ],
+    "faster": [],
+    "machines": [
+     "base2"
+    ]
+   },
+   "mut": {
+    "rows": [
+     [
+      3,
+      1.0
+     ],
+     5,
+     6,
+     7,
+     8
+    ],
+    "lam": [
+     1.0
+    ],
+    "jobs": [
+     "C",
+     "B"
+    ],
+    "faster": [],
+    "machines": [
+     "base2"
+    ],
+    "error": null
+   }
+  },
+  "summary_worlds": 60,
+  "summary_diff": 0,
+  "show_diff": 0
+ },
+ "R81": {
+  "file": "kid/reg32_read.py",
+  "note": "таблица без проверки пар (эквивалент в плане?)",
+  "table_worlds": 3000,
+  "table_diff": 0,
+  "example": null,
+  "summary_worlds": 60,
+  "summary_diff": 0,
+  "show_diff": 0
+ },
+ "R82": {
+  "file": "kid/reg32_read.py",
+  "note": "--mseed съедает хвост (эквивалент в плане: флаг последний)",
+  "table_worlds": 3000,
+  "table_diff": 0,
+  "example": null,
+  "summary_worlds": 60,
+  "summary_diff": 0,
+  "show_diff": 0
+ },
+ "R84": {
+  "file": "kid/reg32_read.py",
+  "note": "печать: строка 11 всегда «нет»",
+  "table_worlds": 3000,
+  "table_diff": 0,
+  "example": null,
+  "summary_worlds": 60,
+  "summary_diff": 0,
+  "show_diff": 56
+ },
+ "R85": {
+  "file": "kid/reg32_read.py",
+  "note": "печать: «ускоряют» всегда пусто",
+  "table_worlds": 3000,
+  "table_diff": 0,
+  "example": null,
+  "summary_worlds": 60,
+  "summary_diff": 0,
+  "show_diff": 0
+ },
+ "R86": {
+  "file": "kid/reg32_read.py",
+  "note": "печать: обрыв всегда пусто",
+  "table_worlds": 3000,
+  "table_diff": 0,
+  "example": null,
+  "summary_worlds": 60,
+  "summary_diff": 0,
+  "show_diff": 60
+ },
+ "R87": {
+  "file": "kid/reg32_read.py",
+  "note": "base3 никогда не «решает» (строка 1); первая версия падала NameError — переписана",
+  "table_worlds": 3000,
+  "table_diff": 0,
+  "example": null,
+  "summary_worlds": 60,
+  "summary_diff": 28,
+  "show_diff": 28
+ },
+ "E11": {
+  "file": "kid/reg32.py",
+  "note": "флаг только при THINK > 0",
+  "differs_on": [],
+  "keys": {}
+ },
+ "E15": {
+  "file": "kid/reg32.py",
+  "note": "кривая endmark без флага",
+  "differs_on": [
+   "endmark"
+  ],
+  "keys": {
+   "endmark": [
+    "curve"
+   ]
+  }
+ },
+ "E16": {
+  "file": "kid/reg32.py",
+  "note": "кривая thinkpre без пустого шага",
+  "differs_on": [
+   "thinkpre"
+  ],
+  "keys": {
+   "thinkpre": [
+    "curve"
+   ]
+  }
+ },
+ "E20": {
+  "file": "kid/reg32.py",
+  "note": "обучение с флагом 0,64, меры — с 0,32",
+  "differs_on": [
+   "endmark"
+  ],
+  "keys": {
+   "endmark": [
+    "conf",
+    "curve",
+    "final",
+    "probe",
+    "probe_prev",
+    "self"
+   ]
+  }
+ },
+ "E23": {
+  "file": "kid/reg32.py",
+  "note": "головы с флагом не отвергаются (вне плана)",
+  "differs_on": [],
+  "keys": {}
+ },
+ "G08": {
+  "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+  "note": "сводка: --mseed литералом (эквивалент в плане?)",
+  "job_texts_differ": {
+   "без --mseed": [],
+   "--mseed 3240": [],
+   "--mseed 3250 (вне плана)": [
+    "hold/reg32_pilot_sum.sh"
+   ]
+  }
+ },
+ "G11": {
+  "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+  "note": "main: зерно по умолчанию 3250 (CLI всегда передаёт — эквивалент?)",
+  "job_texts_differ": {
+   "без --mseed": [],
+   "--mseed 3240": [],
+   "--mseed 3250 (вне плана)": []
+  }
+ },
+ "G13": {
+  "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+  "note": "сводка: падение не валит задание",
+  "job_texts_differ": {
+   "без --mseed": [
+    "hold/reg32_pilot_sum.sh"
+   ],
+   "--mseed 3240": [
+    "hold/reg32_pilot_sum.sh"
+   ],
+   "--mseed 3250 (вне плана)": [
+    "hold/reg32_pilot_sum.sh"
+   ]
+  }
+ },
+ "G14": {
+  "file": "experiments/2026-12-16_REG32-01/jobs/make_pilot.py",
+  "note": "замок: файл дважды (эквивалент?)",
+  "job_texts_differ": {
+   "без --mseed": [
+    "hold/reg32_pilot_sum.sh",
+    "reg32_l90.sh",
+    "reg32_l91.sh",
+    "reg32_l92.sh",
+    "reg32_l93.sh",
+    "reg32_l94.sh",
+    "reg32_l95.sh",
+    "reg32_l96.sh",
+    "reg32_l97.sh",
+    "reg32_l98.sh",
+    "reg32_l99.sh",
+    "reg32_p90.sh",
+    "reg32_p91.sh",
+    "reg32_p92.sh",
+    "reg32_p93.sh",
+    "reg32_p94.sh",
+    "reg32_p95.sh",
+    "reg32_p96.sh",
+    "reg32_p97.sh",
+    "reg32_p98.sh",
+    "reg32_p99.sh",
+    "reg32_q90.sh",
+    "reg32_q91.sh",
+    "reg32_q92.sh",
+    "reg32_q93.sh",
+    "reg32_q94.sh",
+    "reg32_q95.sh",
+    "reg32_q96.sh",
+    "reg32_q97.sh",
+    "reg32_q98.sh",
+    "reg32_q99.sh"
+   ],
+   "--mseed 3240": [
+    "hold/reg32_pilot_sum.sh",
+    "reg32_l90.sh",
+    "reg32_l91.sh",
+    "reg32_l92.sh",
+    "reg32_l93.sh",
+    "reg32_l94.sh",
+    "reg32_l95.sh",
+    "reg32_l96.sh",
+    "reg32_l97.sh",
+    "reg32_l98.sh",
+    "reg32_l99.sh",
+    "reg32_p90.sh",
+    "reg32_p91.sh",
+    "reg32_p92.sh",
+    "reg32_p93.sh",
+    "reg32_p94.sh",
+    "reg32_p95.sh",
+    "reg32_p96.sh",
+    "reg32_p97.sh",
+    "reg32_p98.sh",
+    "reg32_p99.sh",
+    "reg32_q90.sh",
+    "reg32_q91.sh",
+    "reg32_q92.sh",
+    "reg32_q93.sh",
+    "reg32_q94.sh",
+    "reg32_q95.sh",
+    "reg32_q96.sh",
+    "reg32_q97.sh",
+    "reg32_q98.sh",
+    "reg32_q99.sh"
+   ],
+   "--mseed 3250 (вне плана)": [
+    "hold/reg32_pilot_sum.sh",
+    "reg32_l90.sh",
+    "reg32_l91.sh",
+    "reg32_l92.sh",
+    "reg32_l93.sh",
+    "reg32_l94.sh",
+    "reg32_l95.sh",
+    "reg32_l96.sh",
+    "reg32_l97.sh",
+    "reg32_l98.sh",
+    "reg32_l99.sh",
+    "reg32_p90.sh",
+    "reg32_p91.sh",
+    "reg32_p92.sh",
+    "reg32_p93.sh",
+    "reg32_p94.sh",
+    "reg32_p95.sh",
+    "reg32_p96.sh",
+    "reg32_p97.sh",
+    "reg32_p98.sh",
+    "reg32_p99.sh",
+    "reg32_q90.sh",
+    "reg32_q91.sh",
+    "reg32_q92.sh",
+    "reg32_q93.sh",
+    "reg32_q94.sh",
+    "reg32_q95.sh",
+    "reg32_q96.sh",
+    "reg32_q97.sh",
+    "reg32_q98.sh",
+    "reg32_q99.sh"
+   ]
+  }
+ }
+}

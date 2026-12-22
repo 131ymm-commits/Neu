@@ -1,0 +1,3 @@
+numpy 2.5.5
+ядер 4
+d42f88f07219721a6d758d9f800fb1eca6b5dabe

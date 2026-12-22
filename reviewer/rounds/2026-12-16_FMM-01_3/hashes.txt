@@ -1,0 +1,198 @@
+# Хеши предмета FMM-01 р3 (этап «пилот»), записаны 2026-12-16T19:30:36Z
+# HEAD при начале раунда: 84621f056e56cce664767ee9ee1f2fbbb7dfb4ae
+# README — коммит 4511b612; задания — 386e917e; код fmm/ — f5a74aa8; вывод — 4511b612
+## README (4511b612) и ERRORS.md (4511b612)
+100644 blob 37f74907b1590238b0278cf978343af767f1f41c	experiments/2026-12-15_FMM-01/README.md
+100644 blob 8aedc8c5f02b928ba9800c2913bd1bc64399a8ef	journal/ERRORS.md
+## задания (386e917e)
+100644 blob 0780876c46ec5941bfc4910a54f8ff1a5b76b2ff	experiments/2026-12-15_FMM-01/jobs/fmm_p1.sh
+100644 blob 454f66730817346bfb169715dfde92a295d69aa2	experiments/2026-12-15_FMM-01/jobs/fmm_p2a.sh
+100644 blob 836b98c24faf21f1c43db67f0ffc44c91726650b	experiments/2026-12-15_FMM-01/jobs/fmm_p2b.sh
+100644 blob 119424c0ebc1baf8a283d6321a7e3fe286a5e190	experiments/2026-12-15_FMM-01/jobs/fmm_p2c.sh
+100644 blob 7c27d7efad6d809c4fe5077be13b103225949be0	experiments/2026-12-15_FMM-01/jobs/fmm_p3a.sh
+100644 blob e932747ad8e8a3ac0b5af5261b3cfd76fad2d92c	experiments/2026-12-15_FMM-01/jobs/fmm_p3b_444.sh
+100644 blob 1aae02e1b958e1b77899c98737680eab76f5e984	experiments/2026-12-15_FMM-01/jobs/fmm_p3b_445.sh
+100644 blob 62a35ee47dcd2d707e14c37b5da83a2c7fd6a8fb	experiments/2026-12-15_FMM-01/jobs/fmm_p3b_555.sh
+100644 blob 9cdbd4abefd462094231ecd855b7d4bd1573900a	experiments/2026-12-15_FMM-01/jobs/fmm_p4.sh
+## копии gha_par (4511b612)
+100644 blob 0780876c46ec5941bfc4910a54f8ff1a5b76b2ff	gha_par/fmm_p1.sh
+100644 blob 454f66730817346bfb169715dfde92a295d69aa2	gha_par/fmm_p2a.sh
+100644 blob 836b98c24faf21f1c43db67f0ffc44c91726650b	gha_par/fmm_p2b.sh
+100644 blob 119424c0ebc1baf8a283d6321a7e3fe286a5e190	gha_par/fmm_p2c.sh
+100644 blob 7c27d7efad6d809c4fe5077be13b103225949be0	gha_par/fmm_p3a.sh
+100644 blob e932747ad8e8a3ac0b5af5261b3cfd76fad2d92c	gha_par/fmm_p3b_444.sh
+100644 blob 1aae02e1b958e1b77899c98737680eab76f5e984	gha_par/fmm_p3b_445.sh
+100644 blob 62a35ee47dcd2d707e14c37b5da83a2c7fd6a8fb	gha_par/fmm_p3b_555.sh
+100644 blob 9cdbd4abefd462094231ecd855b7d4bd1573900a	gha_par/fmm_p4.sh
+## код fmm/ (f5a74aa8)
+100644 blob 99ac1676d5b4b98a2a7a400165708ef14850bcb8	fmm/flip.c
+100644 blob b794566f829da2d0694dda549a046a9b2e169c23	fmm/flip.py
+100644 blob a19718037b883deb91c384134d1ab57abbba01a8	fmm/flipcore.h
+100644 blob 43c6540402e5440ceed80fb93bad80381bcc8ab6	fmm/km_import.py
+100644 blob 80c198c2528e54a9cdc9be8cb33a3357d4d5216f	fmm/pilot.py
+100644 blob 299385aa9b9bcfbda44e5de4d53dd18c11efc1ba	fmm/pool.c
+100644 blob 71478335b7d1955530bfe44361363ee530865840	fmm/scheme.py
+100644 blob b375d7869631a98031744f8629850ac4fe9ac888	fmm/test_flipcore.c
+100644 blob f00735cf824b741d8de4477ff107b9e52c82fe64	fmm/test_fmm.py
+100644 blob fc3196238b49ee63536969522d6699390d83f0f3	fmm/test_fmm_c.py
+100644 blob b12746a083917356c75905a3239adf41a4cbf43e	fmm/test_fmm_c_pins.json
+100644 blob 22f54d72a2d36bd066f798f5e1c2050d76925be5	fmm/test_fmm_r2.py
+100644 blob 4ce3e89c5c7c589ffacb4755c5141df713f66380	fmm/test_fmm_r2_pins.json
+100644 blob 81316f85bfdb84b8c494de6cbf46568c28334cba	fmm/verify.py
+## вывод пилота (4511b612)
+100644 blob 4431ffcd07d5d6b22c079ff22b34410443bdee2e	gha_out/fmm_p1/lock.txt
+100644 blob eb6389603975b0f18b7f845b5cb13a3bc1f45435	gha_out/fmm_p1/log.txt
+100644 blob 58740369a3e14185acfcb826e3c7849f1ca6faa2	gha_out/fmm_p1/p1.json
+100644 blob f92b02a913fd23b71d34f24ac1ad98f1d170a99c	gha_out/fmm_p1/revision.txt
+100644 blob e5180eac78c8be53ce8771d3e8cd5c4d46dc2ed7	gha_out/fmm_p1/test_fmm.txt
+100644 blob cab5649f4742dfd9ef98dc354d224a34ce0554a0	gha_out/fmm_p1/test_fmm_c.txt
+100644 blob da87504b4b226b3454d47e7bda66bc46dbc7b500	gha_out/fmm_p1/test_fmm_r2.txt
+100644 blob 6b97485068bc1319dbae81a41b4aa72e6d479c2c	gha_out/fmm_p2a/lock.txt
+100644 blob a75473ccd1a5dbe523deffed6cc692d0f8490cf9	gha_out/fmm_p2a/log.txt
+100644 blob 2ee3470ecff188e428102069e110d2ad80496431	gha_out/fmm_p2a/p2.json
+100644 blob a3e4ac8e7d538502fdb3e72790363621976a725c	gha_out/fmm_p2a/p2/f222_s2001.txt
+100644 blob 9e4aa9406291fc2e416045bd3f51efbe4b58d2a7	gha_out/fmm_p2a/p2/f223_s2002.txt
+100644 blob 552693b7e0c14c4e41dac78da6c1385d05203c49	gha_out/fmm_p2a/p2/f224_s2003.txt
+100644 blob f0ff01eff9629269357fc7d967ae7f1f3d502597	gha_out/fmm_p2a/p2/f225_s2005.txt
+100644 blob 52c7a7fbaa3b80d13f0232f0be7cbbee8960b07a	gha_out/fmm_p2a/p2/f233_s2004.txt
+100644 blob e449e21180d9b7b5c5e3906dcc94c2bbb5fae39b	gha_out/fmm_p2a/p2/f234_s2006.txt
+100644 blob 31330bede789cbd1542cbd1cc5f451f0629df181	gha_out/fmm_p2a/p2/f333_s2007.txt
+100644 blob 078ee6c54bf4b5d5a64ef20fb04b432f0277754f	gha_out/fmm_p2a/revision.txt
+100644 blob 68dac9bc3224e304895d3d38b47d5ffec782d104	gha_out/fmm_p2a/test_fmm.txt
+100644 blob 1a5682ab8f4e6b2a43c075eca46826b88a94950d	gha_out/fmm_p2a/test_fmm_c.txt
+100644 blob da87504b4b226b3454d47e7bda66bc46dbc7b500	gha_out/fmm_p2a/test_fmm_r2.txt
+100644 blob d565b558ba9260a552aba00eed0afd1ea00e8e34	gha_out/fmm_p2b/lock.txt
+100644 blob 791e3ff679e2a0a3d86dd7b67906a56b1ed815cf	gha_out/fmm_p2b/log.txt
+100644 blob 4d74695201dff5b884bde1bc290eb3836d5e8732	gha_out/fmm_p2b/p2.json
+100644 blob 761d6a06182879529561953bba1b3b37d98369f3	gha_out/fmm_p2b/p2/f235_s2008.txt
+100644 blob f6e1e81de7e8a97e1a8b3c28d187ef0311e7d8bc	gha_out/fmm_p2b/p2/f244_s2009.txt
+100644 blob 3b323c04d38afc1b9a3460a9d1ba675e55accbde	gha_out/fmm_p2b/p2/f245_s2011.txt
+100644 blob 7b9c7da8884dbfb09a7d10e5961d151bccb606cb	gha_out/fmm_p2b/p2/f255_s2013.txt
+100644 blob f4d76700405831303af48c402d85609a6f9709de	gha_out/fmm_p2b/p2/f334_s2010.txt
+100644 blob 93272202d753f0ef98379a2d6f0afa66b3fd4a36	gha_out/fmm_p2b/p2/f335_s2012.txt
+100644 blob 9f78af333c75f0170243823b23851b61acd85cf1	gha_out/fmm_p2b/p2/f344_s2014.txt
+100644 blob 078ee6c54bf4b5d5a64ef20fb04b432f0277754f	gha_out/fmm_p2b/revision.txt
+100644 blob 13fc5f546a8d89b00fced0e83d09968f6932e034	gha_out/fmm_p2b/test_fmm.txt
+100644 blob 1a5682ab8f4e6b2a43c075eca46826b88a94950d	gha_out/fmm_p2b/test_fmm_c.txt
+100644 blob da87504b4b226b3454d47e7bda66bc46dbc7b500	gha_out/fmm_p2b/test_fmm_r2.txt
+100644 blob 83485390a922b153e09481e84cf89f12df2c5561	gha_out/fmm_p2c/lock.txt
+100644 blob ccc78d35e5a0e02fc3768b8270dea294c1bde552	gha_out/fmm_p2c/log.txt
+100644 blob 1b6b4495f4f2da6376bd1e758b9b100c1b896300	gha_out/fmm_p2c/p2.json
+100644 blob da614aa5d654cb32723ef2abe41df85eb530640f	gha_out/fmm_p2c/p2/f345_s2015.txt
+100644 blob 14f2c97c991be241844f31682568f871dafc27e1	gha_out/fmm_p2c/p2/f355_s2016.txt
+100644 blob a631cbb2f70fad28590adb82377334782b507c10	gha_out/fmm_p2c/p2/f444_s2017.txt
+100644 blob 80449293f75e9317ccd34d82458adedb28d11ab0	gha_out/fmm_p2c/p2/f445_s2018.txt
+100644 blob 0495c20cd8f65173cbf32c04d44daaf45556b3bd	gha_out/fmm_p2c/p2/f455_s2019.txt
+100644 blob cfa2d405f55474cf9489e78de13aaa9b9d2e97a9	gha_out/fmm_p2c/p2/f555_s2020.txt
+100644 blob b86c9f3f76f6efe67e2d29f552e2a5bcb5de090c	gha_out/fmm_p2c/revision.txt
+100644 blob c7533263a83e046b0929c73724950322f4ff3a1a	gha_out/fmm_p2c/test_fmm.txt
+100644 blob 83353b6b6e38c995cd5c621d1c426a544db0aed2	gha_out/fmm_p2c/test_fmm_c.txt
+100644 blob da87504b4b226b3454d47e7bda66bc46dbc7b500	gha_out/fmm_p2c/test_fmm_r2.txt
+100644 blob c3929c7b936bf0bf78ca59708dd16f542a57644e	gha_out/fmm_p3a/lock.txt
+100644 blob c5d655714edda5ce931ddec4844e8815588c2045	gha_out/fmm_p3a/log.txt
+100644 blob 88131eaa33a8596367a68d051fae592a2946004c	gha_out/fmm_p3a/p3a.json
+100644 blob 22475f44cf7ef34322248ecee36b172968820728	gha_out/fmm_p3a/p3a/L0_s3001.txt
+100644 blob 47c2f4c29b6e08ec594dd6f3f88792340b918231	gha_out/fmm_p3a/p3a/L0_s3002.txt
+100644 blob 25d33f2ef5ad136831218cc5f6d1920314be712a	gha_out/fmm_p3a/p3a/L0_s3003.txt
+100644 blob 9726210e1c14851b661cd7c21f83d70e5bbda6d4	gha_out/fmm_p3a/p3a/L0_s3004.txt
+100644 blob 62e2961bd774487a16cc42e708460c806df12f83	gha_out/fmm_p3a/p3a/L0_s3005.txt
+100644 blob 96f62f4e48008ee61379a37e12b99ff4501bcefd	gha_out/fmm_p3a/p3a/L0_s3006.txt
+100644 blob e31c144b98805e4d0e32110e2ae03ea995e0d746	gha_out/fmm_p3a/p3a/L0_s3007.txt
+100644 blob aa42bb4dbbf425d06500e2811f13f483b956aeff	gha_out/fmm_p3a/p3a/L0_s3008.txt
+100644 blob 229f36fb46d74f72876e49507c2a6da9b0a1c5c8	gha_out/fmm_p3a/p3a/L0_s3009.txt
+100644 blob 79962f5721bc5e15df0a041b745e0a9a7f5080c9	gha_out/fmm_p3a/p3a/L0_s3010.txt
+100644 blob 6535cc399c77ce571b2d5da60352bf5f2e7ef9ae	gha_out/fmm_p3a/p3a/L5000_s3001.txt
+100644 blob 05ac63d0f328fe6f79ed7e0df6e805472d31298f	gha_out/fmm_p3a/p3a/L5000_s3002.txt
+100644 blob 8ecea9917683699bc2d33f55e6cda7d57971981e	gha_out/fmm_p3a/p3a/L5000_s3003.txt
+100644 blob 68826c3037a553cc06b90662a9aae8ea0dbd966b	gha_out/fmm_p3a/p3a/L5000_s3004.txt
+100644 blob 0b97a9bcb239fd82377d677cdf5887ad0f45c111	gha_out/fmm_p3a/p3a/L5000_s3005.txt
+100644 blob d7157aa0afaff4a9fdac6684d8dc000478bb6151	gha_out/fmm_p3a/p3a/L5000_s3006.txt
+100644 blob 96facd1a1b7c9b60f6af67669fc591bd0f79cc0b	gha_out/fmm_p3a/p3a/L5000_s3007.txt
+100644 blob b6487a9f4afd509cdc57e066006871da228800b2	gha_out/fmm_p3a/p3a/L5000_s3008.txt
+100644 blob 4c5d225999b024a345253d189921d86e8dc41a37	gha_out/fmm_p3a/p3a/L5000_s3009.txt
+100644 blob 5f60268f2faafc798767fa4d1e81424241774037	gha_out/fmm_p3a/p3a/L5000_s3010.txt
+100644 blob 078ee6c54bf4b5d5a64ef20fb04b432f0277754f	gha_out/fmm_p3a/revision.txt
+100644 blob 1660921ff46d31e347624ad6a74ae0b6d1bfbdb2	gha_out/fmm_p3a/test_fmm.txt
+100644 blob 1a5682ab8f4e6b2a43c075eca46826b88a94950d	gha_out/fmm_p3a/test_fmm_c.txt
+100644 blob da87504b4b226b3454d47e7bda66bc46dbc7b500	gha_out/fmm_p3a/test_fmm_r2.txt
+100644 blob 9105721eaa57347ded2aa74afbbd6f360817d209	gha_out/fmm_p3b_444/lock.txt
+100644 blob 9545dd4ae4d2d52241dfb2ddde660f5025b461ee	gha_out/fmm_p3b_444/log.txt
+100644 blob 57c84953f055b2f6054ab390e928a5f824f06654	gha_out/fmm_p3b_444/p3b.json
+100644 blob 9a3fa29f4302ee83cf621e53b0f760b5b59621d1	gha_out/fmm_p3b_444/p3b/km_s3201_best.exp
+100644 blob fbce5b2cacd2eff3814f9de7bc2e874a86b3cd42	gha_out/fmm_p3b_444/p3b/km_s3202_best.exp
+100644 blob c64923349589adc542b74f6045100dc33e0ec837	gha_out/fmm_p3b_444/p3b/km_s3203_best.exp
+100644 blob a644ab1fd5a150a84148135efe638715eb9316ca	gha_out/fmm_p3b_444/p3b/km_s3204_best.exp
+100644 blob c73f284a05171b013a750b04b2e2cdae30022043	gha_out/fmm_p3b_444/p3b/ours_s3101.txt
+100644 blob d771b3026d5f3c7c2e2b4c5e361323d547d488ca	gha_out/fmm_p3b_444/p3b/ours_s3102.txt
+100644 blob ce25d5d0113b26625e02967916a1be96c2a1193b	gha_out/fmm_p3b_444/p3b/ours_s3103.txt
+100644 blob 90f28461c797944fc5d2505a0662ff8e660e5b59	gha_out/fmm_p3b_444/p3b/ours_s3104.txt
+100644 blob b659a0af803460802ea5d279bc89f4f1314a008c	gha_out/fmm_p3b_444/revision.txt
+100644 blob 2fda5c8eaf72643ca6d6cefa780bb55368bd5b45	gha_out/fmm_p3b_444/test_fmm.txt
+100644 blob 1a5682ab8f4e6b2a43c075eca46826b88a94950d	gha_out/fmm_p3b_444/test_fmm_c.txt
+100644 blob da87504b4b226b3454d47e7bda66bc46dbc7b500	gha_out/fmm_p3b_444/test_fmm_r2.txt
+100644 blob 31fd0afa2b006c11d4505fb614432a337186e012	gha_out/fmm_p3b_445/lock.txt
+100644 blob d62f78018081f8b3f512b92ef8212ea0b1080419	gha_out/fmm_p3b_445/log.txt
+100644 blob 9abaefcafe6231a53d90bcb55f44f62e5e7a45f5	gha_out/fmm_p3b_445/p3b.json
+100644 blob 4cd9afde81dc12e0d12ba8696f6f020c0cd6ae7f	gha_out/fmm_p3b_445/p3b/km_s3201_best.exp
+100644 blob 20d80359ab9785358a7f925f68e542d43bd00198	gha_out/fmm_p3b_445/p3b/km_s3202_best.exp
+100644 blob f3cff4b227b66b711662e96437d1c2fa16c89c3a	gha_out/fmm_p3b_445/p3b/km_s3203_best.exp
+100644 blob 924f1efe2e664b6da0efaf92230d36e4a907eadf	gha_out/fmm_p3b_445/p3b/km_s3204_best.exp
+100644 blob 91f5ff097d2cb2c2e47666c1347d510b8d4367d6	gha_out/fmm_p3b_445/p3b/ours_s3101.txt
+100644 blob 6d158eed8da1357df4eef175b0a8785496df910e	gha_out/fmm_p3b_445/p3b/ours_s3102.txt
+100644 blob 573c25ad7a3e8b7f2cdc54125002b28121b9bf6e	gha_out/fmm_p3b_445/p3b/ours_s3103.txt
+100644 blob fb37d3c8f3fc2be825b0498563403faa31e4beda	gha_out/fmm_p3b_445/p3b/ours_s3104.txt
+100644 blob b86c9f3f76f6efe67e2d29f552e2a5bcb5de090c	gha_out/fmm_p3b_445/revision.txt
+100644 blob 0c93ba455bc150887a57c3d49ef6c292a46cdd85	gha_out/fmm_p3b_445/test_fmm.txt
+100644 blob 83353b6b6e38c995cd5c621d1c426a544db0aed2	gha_out/fmm_p3b_445/test_fmm_c.txt
+100644 blob da87504b4b226b3454d47e7bda66bc46dbc7b500	gha_out/fmm_p3b_445/test_fmm_r2.txt
+100644 blob 343a888bcd4ebdc32c06832e6d18eba7c0aced6d	gha_out/fmm_p3b_555/lock.txt
+100644 blob a9480b548c63cf7658a232aa16a4cdda9e448a33	gha_out/fmm_p3b_555/log.txt
+100644 blob 0ef5f2c2b56f9c721bb34b9661e8078d534709fa	gha_out/fmm_p3b_555/p3b.json
+100644 blob f0b08fbe0d37ee02d659c6ab62c2a2fe10741a76	gha_out/fmm_p3b_555/p3b/km_s3201_best.exp
+100644 blob 03997eea258e72bafddcf35d27b509341d3f3ab2	gha_out/fmm_p3b_555/p3b/km_s3202_best.exp
+100644 blob ac16aa46a1527bd665ab8214fa0bea46decd91b0	gha_out/fmm_p3b_555/p3b/km_s3203_best.exp
+100644 blob 5b56078644809c51de29892faf2d4b277ad408a7	gha_out/fmm_p3b_555/p3b/km_s3204_best.exp
+100644 blob cb479f08c72bc0877bc4c9578c27f1988a499334	gha_out/fmm_p3b_555/p3b/ours_s3101.txt
+100644 blob 9c3f3061e6e8a3455442e69d037d84bc9c63450a	gha_out/fmm_p3b_555/p3b/ours_s3102.txt
+100644 blob 7d2e787cd3c2d21e1d77ec3c1969da2b62d3d2a0	gha_out/fmm_p3b_555/p3b/ours_s3103.txt
+100644 blob 7c24a98f2c7f129c41a65c16eec021a52e53d50e	gha_out/fmm_p3b_555/p3b/ours_s3104.txt
+100644 blob f92b02a913fd23b71d34f24ac1ad98f1d170a99c	gha_out/fmm_p3b_555/revision.txt
+100644 blob 1b780e68dbc62538ec4ca33f776406852df81766	gha_out/fmm_p3b_555/test_fmm.txt
+100644 blob cab5649f4742dfd9ef98dc354d224a34ce0554a0	gha_out/fmm_p3b_555/test_fmm_c.txt
+100644 blob da87504b4b226b3454d47e7bda66bc46dbc7b500	gha_out/fmm_p3b_555/test_fmm_r2.txt
+100644 blob c00ef0818604c8589a6fe32d51edc57d51dc2585	gha_out/fmm_p4/lock.txt
+100644 blob 7db766fcfc759dd3b6b8e5ae17fa828dad6cfd7a	gha_out/fmm_p4/log.txt
+100644 blob ba5baa1f4640557ea42bdf003b790dc528abecaa	gha_out/fmm_p4/p4.json
+100644 blob 94f02719618df1e3ccae2f12c84428fa26d52ebf	gha_out/fmm_p4/p4/f333_w0.txt
+100644 blob babea38d0fe984ef5749e3b0e462d70240cace2d	gha_out/fmm_p4/p4/f333_w1.txt
+100644 blob 9e6ef4bb2d0c32d84ac4c737bed6f9d0d10b78b2	gha_out/fmm_p4/p4/f444_w0.txt
+100644 blob 84bd7053f2045f75f8a7235c376d721b1b682c0a	gha_out/fmm_p4/p4/f444_w1.txt
+100644 blob eae77a8ac5754a315cca0d097c3bd52c5b3fb645	gha_out/fmm_p4/p4/f455_w0.txt
+100644 blob 604e04d9678b3ba707f5b59937e492a473f62c86	gha_out/fmm_p4/p4/f455_w1.txt
+100644 blob 3b1d7b82d0d5e81bdc18a29757b5bd64e7c54682	gha_out/fmm_p4/p4/f555_w0.txt
+100644 blob 2c59073ae877be16f4bce2225c1518b504a4d418	gha_out/fmm_p4/p4/f555_w1.txt
+100644 blob 73f960f5d6230701e5b51f8e9fec25d050e5d2bc	gha_out/fmm_p4/p4/f666_w0.txt
+100644 blob 1d2d175c2e87faae796bd5af80f73c3d2fec457f	gha_out/fmm_p4/p4/f666_w1.txt
+100644 blob 078ee6c54bf4b5d5a64ef20fb04b432f0277754f	gha_out/fmm_p4/revision.txt
+100644 blob 52f8e0fd9157ac5ad0895ce0eef96df468a503b4	gha_out/fmm_p4/test_fmm.txt
+100644 blob 1a5682ab8f4e6b2a43c075eca46826b88a94950d	gha_out/fmm_p4/test_fmm_c.txt
+100644 blob da87504b4b226b3454d47e7bda66bc46dbc7b500	gha_out/fmm_p4/test_fmm_r2.txt
+## p1/*.txt (200 файлов) — сводный хеш списка:
+712036c63b10413cf6c8c0ffe4544baac63acc33e9a8bc59161715c5f6c5c82a  -
+
+# Опубликованные схемы KM (клон /tmp/tmp.phEJH4AlxB/flips, HEAD e31a0a0f; только чтение файлов) — sha256, вход trap/published_isolation.py и trap/trap_check.py
+3f7d141d494a93fd4a674bae2a31e96e413a8eaa05a224d986afd98641e8051e  solutions/444-47-mod2.exp
+6780ba5155168647d2d5bde8348e1c854d44ff046616815f7c0a82d76f09425b  solutions/444-49-mod0.exp
+3b134ae7c85225084185dc02d98c3889b11038b796bd37b85f7913472b0e15b7  solutions/445-60-mod2.exp
+6d548486de3b3f7ee250eab7132c765da0358a1ff614010fd8446b19d816add8  solutions/445-62-mod0.exp
+1ba4f15d64f5385580ca15fd40c849950c6d831e44528e203c80d92079d627e8  solutions/455-76-mod0.exp
+b40354f5ee16172665e9f60a8fa92777f9993ae824aad69d0321c4b11021e13f  solutions/555-95-mod2.exp
+c61cb3465bea8f5291ea1ed3777b522ac3abcd68ddcb62bbe58680fc3bd79355  solutions/555-97-mod0.exp
+a1a0643a46643c56740c5ea9c932c9adde95566076eece3aff98ab989e53e7ff  solutions/555-97-mod0a.exp
+7ad8d8006657bee413ca5028a61981bf9871de14f30a781a220491e10bcf66e2  solutions/345-47-mod0.exp
+321fa23a1726922ea3ec5183248a3168833e7b3d2b794f5458c09a1cb09cbf1d  solutions/355-58-mod0.exp
+1ebf846a14f8116cecc08f6fdea438149d75df523a096eff4746047c9adb602a  solutions/255-40-mod0.exp
+2dc86ebad83a99e33b405e026f764ded5f20d24ba6b7ded5493168a8c78406ef  solutions/245-33-mod0.exp
+0bd4c1d1ff9863f5f4e498cddfc267a9f515fa0e7b55dd50a74f8c9b05d6db19  solutions/344-38-mod0.exp
+14f4d5df285039607a53187cd1e2ce0cbb1bc4c83f8d57a43e121a9f41e5b4e3  solutions/335-36-mod0.exp
+a88c9e2578df59ef27344e52e625db145e6df0f2384f624266b86f3f1418c5b3  updated_code/main_mm.cpp (строки 31, 42, 60–66 — сид)

@@ -50,3 +50,5 @@ games/ключ.txt
 games/ключ.txt.txt
 games/key.txt
 games/key.txt.txt
+# временные папки проверяющего (стенды и копии состояний мозга для мутантов) — не в git; итоги раунда коммитятся без них
+reviewer/rounds/*/_tmp/

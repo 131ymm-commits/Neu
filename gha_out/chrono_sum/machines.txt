@@ -1,0 +1,9 @@
+numpy 2.5.5
+Model name:                              AMD EPYC 7763 64-Core Processor
+LAB_DAY 10000
+numpy 2.5.5
+Model name:                              AMD EPYC 9V45 96-Core Processor
+LAB_DAY 10000
+numpy 2.5.5
+Model name:                              AMD EPYC 9V45 96-Core Processor
+LAB_DAY 10000

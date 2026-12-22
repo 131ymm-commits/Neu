@@ -1,0 +1,13 @@
+--- a/gha_par/school_d01.sh
++++ b/gha_par/school_dNN.sh
+@@ -10,6 +10,8 @@
+ { python3 -c "import numpy, sys; print('numpy', numpy.__version__, 'python', sys.version.split()[0])"; echo "ядер $(nproc --all)"; lscpu | grep -m1 'Model name' || true; git rev-parse HEAD; } | tee "$OUT/revision.txt"
+ export KID_CELL=gru KID_LEN=7 KID_ORDER=msb KID_DREAMFRESH=1 KID_EMA=0.999 KID_TASKS=matmul KID_GROW=24
+ env -u NOAH_SUBJ -u NOAH_GROWS OMP_NUM_THREADS=1 python3 kid/test_noah.py > "$OUT/test_noah.txt" 2>&1 || { echo "самопроверка школы не прошла"; tail -25 "$OUT/test_noah.txt"; exit 1; }
+ tail -1 "$OUT/test_noah.txt"
++# дополнение проверяющего (SCHOOL р1): kid/test_noah_r1.py — копия reviewer/rounds/2026-12-16_SCHOOL_1/test_noah_r1.py, ~2 мин процессора
++env -u NOAH_SUBJ -u NOAH_GROWS OMP_NUM_THREADS=1 python3 kid/test_noah_r1.py --all > "$OUT/test_noah_r1.txt" 2>&1 || { echo "дополнение самопроверки не прошло"; tail -25 "$OUT/test_noah_r1.txt"; exit 1; }
++tail -1 "$OUT/test_noah_r1.txt"
+ export NOAH_SUBJ=1 NOAH_GROWS=29:30
+ mkdir -p "$ST"; cp "$PREV/state.npz" "$PREV/meta.json" "$ST/"
+ (cd kid && python3 noah.py 4000 "../$OUT" "../$ST" $((170*60)))

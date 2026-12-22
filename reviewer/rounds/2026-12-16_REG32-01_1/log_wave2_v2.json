@@ -1,0 +1,92 @@
+{
+ "kind": "patch",
+ "orig": {
+  "mine_reg32": [
+   true,
+   [],
+   7.8
+  ],
+  "mine_read": [
+   true,
+   [],
+   0.5
+  ],
+  "mine_pilot": [
+   true,
+   [],
+   5.0
+  ]
+ },
+ "mutants": {
+  "W01": {
+   "note": "λ из аргумента не доходит до голов",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ E2 run(λ = 1,0): головы сети учатся с λ 1,0, в json — 1,0"
+     ],
+     7.9
+    ]
+   }
+  },
+  "W02": {
+   "note": "main: --lam не передаётся",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ E3 main: --lam 1 --H 12 доходят до жизни (json: λ 1,0, H 12)"
+     ],
+     7.5
+    ]
+   }
+  },
+  "W03": {
+   "note": "текст сводки: М3 пары = М2",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "✗ 9 текст: строка пары reg − base печатает М3 пары"
+     ],
+     0.5
+    ]
+   }
+  },
+  "W04": {
+   "note": "текст сводки: «из 10» всегда",
+   "file": "kid/reg32_read.py",
+   "killed": true,
+   "checks": {
+    "mine_read": [
+     false,
+     [
+      "✗ 9б текст: «решено … из 9» у ветви с 9 сидами"
+     ],
+     0.5
+    ]
+   }
+  },
+  "W12": {
+   "note": "итог без длины 13",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "mine_reg32": [
+     false,
+     [
+      "✗ E4 итог и угадывание в json — на всех длинах README (1–7, 10, 13)"
+     ],
+     7.4
+    ]
+   }
+  }
+ }
+}

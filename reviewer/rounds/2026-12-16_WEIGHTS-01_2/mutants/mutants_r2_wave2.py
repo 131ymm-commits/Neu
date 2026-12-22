@@ -1,0 +1,20 @@
+"""Вторая волна (WEIGHTS-01 р2): новые одиночные правки того же кода, не из первой волны — проверка, не подогнан ли мой патч к своим мутантам."""
+M2 = [
+ ("V01", '(z * np.sqrt(D[k].size))', '(z * np.sqrt(D[k].shape[0]))'),
+ ("V02", 'ok = [q for q in pts if q["dt"] > 0 and', 'ok = [q for q in pts if q["dt"] >= 0 and'),
+ ("V03", 'dev = abs(a[w] - base[w])', 'dev = a[w] - base[w]'),
+ ("V04", 'w = max(keys, key=lambda k: abs(a[k] - base[k]))', 'w = max(keys, key=lambda k: a[k] - base[k])'),
+ ("V05", '- pa_c["U" + g] for g in GATES}\n    grid = sorted', '- 0 * pa_c["U" + g] for g in GATES}\n    grid = sorted'),
+ ("V06", 'r = np.random.default_rng(seed); out = {}', 'r = np.random.default_rng(seed + 1); out = {}'),
+ ("V07", '_, aT2 = acts(q, probes2, order)', '_, aT2 = acts(q0, probes2, order)'),
+ ("V08", 'float((aK2 == aT2).mean()), "cka": cka(hK, hT)', 'float((aK2 == aT2).mean()), "cka": cka(hT, hT)'),
+ ("V09", 'live = hK.std(0) >= CONST; rows = []', 'live = hK.std(0) >= 10 * CONST; rows = []'),
+ ("V10", 'for k in KEYS}, D) if ema_a is not None else None', 'for k in KEYS}, D) if ema_a is not None and False else None'),
+ ("V11", '((ux[:, :r].T @ uy[:, :r]) ** 2)', '((ux[:, :r].T @ uy[:, 1:r + 1]) ** 2)'),
+ ("V13", 'out["gamma"] = {w: gamma_fit(S, w, IN0, H0) for w in who}', 'out["gamma"] = {w: gamma_fit(S[1:], w, IN0, H0) for w in who}'),
+ ("V14", '    for s in range(len(S)):\n        for t in range(s + 1, len(S)):', '    for s in range(len(S) - 2):\n        for t in range(s + 1, len(S)):'),
+ ("V15", 'pk, pt = common(s["kid"]["p"], IN0, H0), common(s["twin"]["p"], IN0, H0)', 'pk, pt = common(s["kid"]["p"], IN0, H0), common(s["kid"]["p"], IN0, H0)'),
+ ("V16", 'r9["answers_agree_sep"] = float((aK2 == aT2).mean())', 'r9["answers_agree_sep"] = float((aK2 == aK2).mean())'),
+ ("V17", 'r = rg(seed, 77); H = dims(p)[1]', 'r = rg(seed, 78); H = dims(p)[1]'),
+ ("V18", 'D[x] * np.where(rng.random(D[x].shape) < .5, -1., 1.)', 'D[x] * np.where(rng.random(D[x].shape) < .9, -1., 1.)'),
+]

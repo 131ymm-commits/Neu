@@ -1,0 +1,12 @@
+Время test_ladder_read.py одним потоком (OMP 1), эта машина, 16.12.2026; запуск рядом с двумя процессами мутантов.
+Код пилота 1c7e97b0 (ladder_read.py, tstat.py, test_ladder_read.py из git show):
+
+real	0m3.495s
+user	0m3.369s
+sys	0m0.092s
+Код теста 4c3386ce (= голова 347979a7):
+
+real	2m34.876s
+user	2m29.932s
+sys	0m3.054s
+Оба — «ИТОГ: всё прошло».

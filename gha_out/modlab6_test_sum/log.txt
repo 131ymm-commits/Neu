@@ -1,0 +1,46 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+numpy 2.5.5 python 3.13.18
+revision c944c6c936801e2fee3a94cb951b0ff4e450c2c2
+nproc 1
+MODLAB-6: ворота 5 — 4 мутанта для оценщика (15, 16, уверенность 0,6, выбор), 3 границы меры, 2 контроля ошибки по примерам
+MODLAB-6: правила, тесты, мера и мощность — все положительные контроли прошли
+прогонов 200: сиды 100–199 × wd 0 и 0,05, 100 000 шагов, снимки раз в 1000, второй зонд есть
+wd 0.0, сидов 100 (без кандидатов 0): правило — доля решённых 17–28 / среднее 17–28 / медиана шага / обещание зонда − мера / совпал с итогом у сидов
+   final       0.510 / 0.678 / 100000 / +0.101 / 100; проклятие победителя зонда +0.0004
+   probe_tie   0.955 / 0.982 / nan / +0.018 / 0; проклятие победителя зонда +0.0000
+   probe_nll   1.000 / 1.000 / 60500 / +0.000 / 11; проклятие победителя зонда +0.0000
+   probe_acc   0.730 / 0.888 / 100000 / +0.112 / 64; проклятие победителя зонда +0.0001
+   probe_first 1.000 / 1.000 / 2000 / +0.000 / 0; проклятие победителя зонда +0.0000
+   first_cand  1.000 / 1.000 / 2000 / +0.000 / 0; проклятие победителя зонда +0.0000
+   last_cand   0.510 / 0.678 / 100000 / +0.101 / 100; проклятие победителя зонда +0.0004
+   rand        0.824 / 0.886 / nan / +0.027 / 0; проклятие победителя зонда +0.0000
+   oracle      1.000 / 1.000
+   P1 probe_nll − rand: решено [0.1756, 0.1366, 0.2147], тест {'stat': 0.1756, 'p_upper_mc': 0.0, 'p_lower_mc': 1.0, 'p_two_sided_doubled': 0.0, 'p_two_sided_mc': 0.0, 'draws': 100000}
+   P2 probe_nll − final: решено [0.49, 0.3914, 0.5886], точный тест знаков {'n_discordant': 49, 'plus': 49, 'p_two_sided_exact': 3.552713678800501e-15}
+   описательно: first_cand − final {'n_discordant': 49, 'plus': 49, 'p_two_sided_exact': 3.552713678800501e-15}; probe_nll − first_cand {'n_discordant': 0, 'plus': 0, 'p_two_sided_exact': 1.0}; probe_nll − last_cand {'n_discordant': 49, 'plus': 49, 'p_two_sided_exact': 3.552713678800501e-15}
+   probe_tie − rand (описательно): решено [0.1308, 0.0934, 0.1682], тест {'stat': 0.1308, 'p_upper_mc': 0.0, 'p_lower_mc': 1.0, 'p_two_sided_doubled': 0.0, 'p_two_sided_mc': 0.0, 'draws': 100000}
+   probe_acc − rand (описательно): решено [-0.0944, -0.1749, -0.0138], тест {'stat': -0.0944, 'p_upper_mc': 0.99856, 'p_lower_mc': 0.00351, 'p_two_sided_doubled': 0.00702, 'p_two_sided_mc': 0.00503, 'draws': 100000}
+   probe_first − rand (описательно): решено [0.1756, 0.1367, 0.2146], тест {'stat': 0.1756, 'p_upper_mc': 0.0, 'p_lower_mc': 1.0, 'p_two_sided_doubled': 0.0, 'p_two_sided_mc': 0.0, 'draws': 100000}
+   first_cand − rand (описательно): решено [0.1756, 0.1371, 0.2142], тест {'stat': 0.1756, 'p_upper_mc': 0.0, 'p_lower_mc': 1.0, 'p_two_sided_doubled': 0.0, 'p_two_sided_mc': 0.0, 'draws': 100000}
+   last_cand − rand (описательно): решено [-0.3144, -0.3839, -0.2448], тест {'stat': -0.3144, 'p_upper_mc': 1.0, 'p_lower_mc': 0.0, 'p_two_sided_doubled': 0.0, 'p_two_sided_mc': 0.0, 'draws': 100000}
+wd 0.05, сидов 100 (без кандидатов 0): правило — доля решённых 17–28 / среднее 17–28 / медиана шага / обещание зонда − мера / совпал с итогом у сидов
+   final       1.000 / 1.000 / 100000 / +0.000 / 100; проклятие победителя зонда +0.0000
+   probe_tie   1.000 / 1.000 / nan / +0.000 / 0; проклятие победителя зонда +0.0000
+   probe_nll   1.000 / 1.000 / 100000 / +0.000 / 60; проклятие победителя зонда +0.0000
+   probe_acc   1.000 / 1.000 / 100000 / +0.000 / 100; проклятие победителя зонда +0.0000
+   probe_first 1.000 / 1.000 / 2000 / +0.000 / 0; проклятие победителя зонда +0.0000
+   first_cand  1.000 / 1.000 / 2000 / +0.000 / 0; проклятие победителя зонда +0.0000
+   last_cand   1.000 / 1.000 / 100000 / +0.000 / 100; проклятие победителя зонда +0.0000
+   rand        1.000 / 1.000 / nan / +0.000 / 0; проклятие победителя зонда +0.0000
+   oracle      1.000 / 1.000
+   P1 probe_nll − rand: решено [0.0, 0.0, 0.0], тест {'stat': 0.0, 'p_upper_mc': 1.0, 'p_lower_mc': 1.0, 'p_two_sided_doubled': 1.0, 'p_two_sided_mc': 1.0, 'draws': 100000}
+   P2 probe_nll − final: решено [0.0, 0.0, 0.0], точный тест знаков {'n_discordant': 0, 'plus': 0, 'p_two_sided_exact': 1.0}
+   описательно: first_cand − final {'n_discordant': 0, 'plus': 0, 'p_two_sided_exact': 1.0}; probe_nll − first_cand {'n_discordant': 0, 'plus': 0, 'p_two_sided_exact': 1.0}; probe_nll − last_cand {'n_discordant': 0, 'plus': 0, 'p_two_sided_exact': 1.0}
+   probe_tie − rand (описательно): решено [0.0, 0.0, 0.0], тест {'stat': 0.0, 'p_upper_mc': 1.0, 'p_lower_mc': 1.0, 'p_two_sided_doubled': 1.0, 'p_two_sided_mc': 1.0, 'draws': 100000}
+   probe_acc − rand (описательно): решено [0.0, 0.0, 0.0], тест {'stat': 0.0, 'p_upper_mc': 1.0, 'p_lower_mc': 1.0, 'p_two_sided_doubled': 1.0, 'p_two_sided_mc': 1.0, 'draws': 100000}
+   probe_first − rand (описательно): решено [0.0, 0.0, 0.0], тест {'stat': 0.0, 'p_upper_mc': 1.0, 'p_lower_mc': 1.0, 'p_two_sided_doubled': 1.0, 'p_two_sided_mc': 1.0, 'draws': 100000}
+   first_cand − rand (описательно): решено [0.0, 0.0, 0.0], тест {'stat': 0.0, 'p_upper_mc': 1.0, 'p_lower_mc': 1.0, 'p_two_sided_doubled': 1.0, 'p_two_sided_mc': 1.0, 'draws': 100000}
+   last_cand − rand (описательно): решено [0.0, 0.0, 0.0], тест {'stat': 0.0, 'p_upper_mc': 1.0, 'p_lower_mc': 1.0, 'p_two_sided_doubled': 1.0, 'p_two_sided_mc': 1.0, 'draws': 100000}
+   P3 wd 0.05 − wd 0 (final, пары по сиду, n = 100): решено [0.49, 0.3907, 0.5893], точный тест знаков {'n_discordant': 49, 'plus': 49, 'p_two_sided_exact': 3.552713678800501e-15}; среднее [0.3216, 0.244, 0.3992]

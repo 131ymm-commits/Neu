@@ -1,0 +1,4 @@
+numpy 2.5.5 python 3.13.18
+ядер 4
+model name	: AMD EPYC 7763 64-Core Processor
+5dac8e85b9bbd1aee6c4a45e2e75ae5dd433fe37

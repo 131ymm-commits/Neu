@@ -1,0 +1,10 @@
+4d8ba9fa1c1da3701581535fb08afcdc311ac831  docs/2026-12-15_kid_synthesis.md
+67b5a7d29bbf4077f3b76ea2f80af9e4127d21cd  docs/2026-12-15_kid_synthesis_calib.json
+a08f53f30908c984a0e325455eab3e37946060d2  tools/calib_split.py
+222d8f64c7b6c3226f839a2c6edac6e504f055e1  docs/2026-12-15_kid_synthesis_errors.json
+deab902d3d9fa298228319560adeb05818105a9a  tools/errors_markup.py
+5348fd076de852547c04721a1576720893a18df8  .claude/skills/kid-teacher/SKILL.md
+fe1cc44815bef35b7967dc37153c0a89b2a5c196  docs/PROJECT_MAP.md
+17519ed6c48028768bb0104eb06b8e629472f109  tools/self_calibration.py
+c7d7eff9785fa8b054b613134b67e638e454a7bc  claims.jsonl
+ae1a21fb10651d632f07da3630b0eeb7d48ca847  journal/ERRORS.md

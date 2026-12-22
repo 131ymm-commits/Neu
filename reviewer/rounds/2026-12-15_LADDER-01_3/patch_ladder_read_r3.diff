@@ -1,0 +1,160 @@
+--- a/kid/ladder_read.py
++++ b/kid/ladder_read.py
+@@ -8,6 +8,7 @@
+ from tstat import paired_t, tq
+ 
+ DELTA = .1; RET_THR = .9; CEIL = .95; FLOOR = .1; ALPHA = .025
++EPS_NEG = DELTA / 2; RHO_GATE = .1  # предложение проверяющего (р3): ε R90alt = δ/2; ρ ворот = 0,1 (при FT = −δ ошибка ≤ δ/10). Числа — решение PREREG
+ 
+ 
+ def auc(y):
+@@ -18,13 +19,23 @@
+ def ft(ao, ar): return (ao - ar) / (1 - ar)
+ 
+ 
+-def kappa(y_o, y_r, fine=12001):
++def _first_mean(y, target, fine):
++    """Наименьшее g сетки (0, 1], где средняя кусочно-линейной кривой y на [0, g] ≥ target; нет — None."""
++    y = np.asarray(y, float); g = np.linspace(0, 1, fine); yy = np.interp(g, np.linspace(0, 1, len(y)), y)
++    m = np.cumsum((yy[1:] + yy[:-1]) / 2) / (fine - 1) / g[1:]; k = np.where(m >= target)[0]
++    return float(g[1:][k[0]]) if len(k) else None
++
++
++def kappa(y_o, y_r, fine=12001, sym=False):
+     """Растяжение времени κ: средняя кривой ссылки на [0, 1/κ] бюджета равна AUC ветви (ворота R90slow наоборот).
+     κ > 1 — ветвь медленнее. Равномерное ускорение правила у ветви и ссылки κ не меняет (заглушка проверяющего, р2).
+-    Если ветвь не медленнее ссылки ни на каком префиксе — 1,0 (κ < 1 не оценивается: нужна кривая ссылки за бюджетом)."""
+-    y_r = np.asarray(y_r, float); a = auc(y_o); g = np.linspace(0, 1, fine); yr = np.interp(g, np.linspace(0, 1, len(y_r)), y_r)
+-    m = np.cumsum((yr[1:] + yr[:-1]) / 2) / (fine - 1) / g[1:]
+-    k = np.where(m >= a)[0]; return float(1 / g[1:][k[0]]) if len(k) else 1.
++    sym=False: если ветвь не медленнее ссылки — 1,0 (усечение; на нуле «свежая против свежей» пилота среднее log κ
++    +0,03…+0,08, интервал выше 0 во всех трёх областях — проверяющий, р3). sym=True: ветвь быстрее — растягивается ветвь:
++    средняя кривой ветви на [0, κ] равна AUC ссылки (та же модель y_o(t) = y_r(t/κ)), κ < 1, log κ(o, r) = −log κ(r, o)."""
++    g1 = _first_mean(y_r, auc(y_o), fine)
++    if g1 is not None and g1 < 1: return 1 / g1
++    if not sym: return 1.
++    g2 = _first_mean(y_o, auc(y_r), fine); return g2 if g2 is not None else 1.
+ def slow_gate(r90, slow, k, idx):
+     """Ворота R90slow-k: (got, exp) в AUC. exp — префикс R90 [0, бюджет/k]; got — каждая k-я точка замедленной кривой:
+     та же сетка времени R90, что у префикса. По всем точкам сетки разные в k раз, и у вогнутой кривой ошибка трапеции
+@@ -32,6 +43,16 @@
+     r90 = np.asarray(r90, float); slow = np.asarray(slow, float)
+     return area_auc(slow[::k], idx), area_auc(r90[: (len(r90) - 1) // k + 1], idx)
+ def d_ft(ao, ar, delta=DELTA): return ao - (1 + delta) * ar + delta          # > 0 ⟺ FT ≥ −δ
++def tost_ft(ao, ar, eps):
++    """Эквивалентность FT средних: FT > −ε ⟺ среднее d_lo > 0; FT < ε ⟺ среднее d_hi < 0 (два линейных контраста, парный t).
++    Возвращает (проходит при 90 % (α = 0,05 на сторону), интервалы 90 % обоих контрастов). Проверяющий, р3."""
++    ao, ar = np.asarray(ao, float), np.asarray(ar, float); lo = ao - (1 + eps) * ar + eps; hi = ao - (1 - eps) * ar - eps
++    a, b = paired_t(lo, .95), paired_t(hi, .95); return bool(a[1] > 0 and b[2] < 0), a, b
++def tost_gate(got, exp, r90, rho):
++    """Ворота известной величины: |FT_got − FT_exp| < ρ·|FT_exp| ⟺ (got − exp) ± ρ·(r90 − exp) по разные стороны от 0 (exp < r90).
++    Контрасты по сидам, парный t, 90 %. Проверяющий, р3."""
++    got, exp, r90 = (np.asarray(v, float) for v in (got, exp, r90)); dev = got - exp; w = rho * (r90 - exp)
++    a, b = paired_t(dev + w, .95), paired_t(dev - w, .95); return bool(a[1] > 0 and b[2] < 0), a, b
+ def d_ret(r, rjj, c, thr=RET_THR): return (r - c) - thr * (rjj - c)          # > 0 ⟺ доля прироста ≥ thr
+ 
+ 
+@@ -87,12 +108,13 @@
+         a, b = h["lifeA"], h["lifeB"]; m = dict(b)
+         m.update(part="life", refs=b["refs"] + a["refs"], chains=b["chains"] + a["chains"], noarea=b["noarea"], sec=max(a["sec"], b["sec"]),
+                  sec_parts={"lifeA": a["sec"], "lifeB": b["sec"]}, cpu={"lifeA": a.get("cpu"), "lifeB": b.get("cpu")},
+-                 child_fp_match=a["child"]["fp"] == b["child"]["fp"])
++                 child_fp_match=a["child"]["fp"] == b["child"]["fp"], child_A=a["child"])  # R0 у (а) — от детства своей половины (р3)
+         out.append(m)
+     return out
+ 
+ 
+-def read(life_files, cause_files):
++def read(life_files, cause_files, fixed_exclusions=None):
++    """fixed_exclusions — {область: {"in_FT": [коды], "in_all": [коды]}} из PREREG: в тесте исключения не пересчитываются по сидам теста (р3)."""
+     L = merge_life([json.load(open(f)) for f in life_files]); Cz = [json.load(open(f)) for f in cause_files]
+     out = {"seeds_life": [d["seed"] for d in L], "seeds_cause": [d["seed"] for d in Cz]}
+     if any("child_fp_match" in d for d in L): out["child_fp_match"] = {str(d["seed"]): d.get("child_fp_match") for d in L}
+@@ -101,7 +123,10 @@
+     meas = {a: (list(range(len(codes))), list(range(len(codes)))) for a, codes in areas.items()}  # без «жизни» — все задачи
+     for a, codes in (areas.items() if L else []):
+         refs = [next(r for r in d["refs"] if r["arm"] == "R90" and r["area"] == a)["curve"] for d in L]
+-        kf, ka, tab = exclusions(refs, [ch[str(c)] for c in codes]); meas[a] = (kf, ka)
++        kf, ka, tab = exclusions(refs, [ch[str(c)] for c in codes])
++        if fixed_exclusions is not None:
++            fx = fixed_exclusions[str(a)]; kf = [codes.index(c) for c in fx["in_FT"]]; ka = [codes.index(c) for c in fx["in_all"]]
++        meas[a] = (kf, ka)
+         out.setdefault("exclusions", {})[str(a)] = {"in_FT": [codes[j] for j in kf], "in_all": [codes[j] for j in ka],
+                                                      "tasks": {str(codes[j]): t for j, t in enumerate(tab)}}
+     # новизна: точность base до уроков области минус угадывание
+@@ -153,11 +178,15 @@
+     for a in (areas if L else []):  # без файлов «жизни» ворот нет
+         kf = meas[a][0]
+         r90 = [area_auc(ref(d, "R90", a)["curve"], kf) for d in L]
+-        gates[f"neg|{a}"] = summary_ft([area_auc(ref(d, "R90alt", a)["curve"], kf) for d in L], r90)
++        alt = [area_auc(ref(d, "R90alt", a)["curve"], kf) for d in L]; gates[f"neg|{a}"] = summary_ft(alt, r90)
++        if len(L) > 1:
++            ok, lo_, hi_ = tost_ft(alt, r90, EPS_NEG); gates[f"neg|{a}"]["tost"] = {"eps": EPS_NEG, "pass": ok, "lo90": lo_, "hi90": hi_}
+         for k in (2, 4):
+             ge = np.array([slow_gate(ref(d, "R90", a)["curve"], ref(d, f"R90slow{k}", a)["curve"], k, kf) for d in L]); got, exp = ge[:, 0], ge[:, 1]
+             gates[f"slow{k}|{a}"] = {"FT_got": round(ft(got.mean(), np.mean(r90)), 4), "FT_exp": round(ft(exp.mean(), np.mean(r90)), 4),
+                                      "dev_auc": paired_t(got - exp), "dev_sd": round(float((got - exp).std(ddof=1)), 4) if len(got) > 1 else None}
++            if len(got) > 1:
++                ok, lo_, hi_ = tost_gate(got, exp, r90, RHO_GATE); gates[f"slow{k}|{a}"]["tost"] = {"rho": RHO_GATE, "pass": ok, "lo90": lo_, "hi90": hi_}
+         pre = []
+         for d in L:
+             c = np.asarray(ref(d, "R90", a)["curve"]); p0 = max(1, int(round(.1 * (len(c) - 1))))
+@@ -175,7 +204,8 @@
+             cj = float(np.mean([ch[str(c)] for c in codes])); R, Rjj = [], []
+             for d in L:
+                 cc = next(x for x in d["chains"] if x["arm"] == arm)
+-                end3 = cc["areas"][2]["ret_end"]["in"]; base = d["child"]["info"]["L3"]["ret"]["in"] if j == 0 else cc["areas"][j - 1]["ret_end"]["in"]
++                own = d.get("child_A", d["child"]) if arm.startswith("a_") else d["child"]  # парное сравнение — внутри половины (р3)
++                end3 = cc["areas"][2]["ret_end"]["in"]; base = own["info"]["L3"]["ret"]["in"] if j == 0 else cc["areas"][j - 1]["ret_end"]["in"]
+                 R.append(np.mean([end3[str(c)][0] for c in codes])); Rjj.append(np.mean([base[str(c)][0] for c in codes]))
+             R, Rjj = np.array(R), np.array(Rjj); dd = d_ret(R, Rjj, cj)
+             rtab[f"{arm}|{j}"] = {"share": round(float((R.mean() - cj) / (Rjj.mean() - cj)), 4), "D": paired_t(dd), "D_sd": round(float(dd.std(ddof=1)), 4) if len(dd) > 1 else None}
+@@ -211,7 +241,14 @@
+             c = np.asarray(next(x for x in d["refs"] + d["arms"] if x["arm"] == name)["curve"], float)
+             r = np.asarray(next(x for x in d["refs"] + d["arms"] if x["arm"] == rname)["curve"], float)
+             return float(np.mean([math.log(kappa(c[:, j], r[:, j])) for j in kf]))
++        def arm_logk_sym(d, name, rname):
++            c = np.asarray(next(x for x in d["refs"] + d["arms"] if x["arm"] == name)["curve"], float)
++            r = np.asarray(next(x for x in d["refs"] + d["arms"] if x["arm"] == rname)["curve"], float)
++            return float(np.mean([math.log(kappa(c[:, j], r[:, j], sym=True)) for j in kf]))
+         LK = np.array([arm_logk(d, "L_base_L3", "LR90") for d in Cz]); out["gap_L3_logkappa"] = paired_t(LK)
++        LKs = np.array([arm_logk_sym(d, "L_base_L3", "LR90") for d in Cz]); out["gap_L3_logkappa_sym"] = paired_t(LKs)
++        if all(any(x["arm"] == "LR90alt" for x in d["refs"]) for d in Cz):  # нуль шкалы в той же постановке (р3)
++            out["null_logkappa_sym"] = paired_t([arm_logk_sym(d, "LR90alt", "LR90") for d in Cz]); out["null_logkappa_trunc"] = paired_t([arm_logk(d, "LR90alt", "LR90") for d in Cz])
+         G = np.array([arm_auc(d, "LR90") - arm_auc(d, "L_base_L3") for d in Cz])
+         lo = float(G.mean() - tq(.975, len(G) - 1) * G.std(ddof=1) / math.sqrt(len(G))) if len(G) > 1 else float("nan")
+         out["gap_L3"] = {"G": paired_t(G), "lower_raw": lo, "no_gap": bool(not lo > 0)}
+@@ -220,9 +257,10 @@
+         for name, rname in (("L_int1", "LR90nb"), ("L_int2", "LR90nb"), ("L_int3", "LR90"), ("L_int3_dmg", "LR90"), ("L_int3_up", "LR90"),
+                             ("L_int4", "LR90"), ("L_int4_rand", "LR90"), ("L_int5", "LR90")):
+             Gi = np.array([arm_auc(d, rname) - arm_auc(d, name) for d in Cz])
+-            Ki = np.array([arm_logk(d, name, rname) for d in Cz])
++            Ki = np.array([arm_logk(d, name, rname) for d in Cz]); Kis = np.array([arm_logk_sym(d, name, rname) for d in Cz])
+             cl[name] = {"closure": round(float(1 - Gi.mean() / G.mean()), 4) if G.mean() else None, "D_half": paired_t(.5 * G - Gi),
+-                        "closure_kappa": round(float(1 - Ki.mean() / LK.mean()), 4) if LK.mean() else None, "D_half_kappa": paired_t(.5 * LK - Ki)}
++                        "closure_kappa": round(float(1 - Ki.mean() / LK.mean()), 4) if LK.mean() else None, "D_half_kappa": paired_t(.5 * LK - Ki),
++                        "closure_kappa_sym": round(float(1 - Kis.mean() / LKs.mean()), 4) if LKs.mean() else None, "D_half_kappa_sym": paired_t(.5 * LKs - Kis)}
+         out["closure"] = cl
+         pz = {}
+         for d in Cz:
+@@ -281,6 +319,20 @@
+     try: merge_life([A]); lone = False
+     except ValueError: lone = True
+     chk("10. склейка lifeA + lifeB: все ветви и ссылки, base первой; разное детство — запись; одна половина — ошибка", good and lone)
++    # р3 проверяющего: симметричный κ, TOST, детство своей половины
++    kf2 = kappa(y(2 * t), y(t), sym=True); kr = kappa(y(t), y(2 * t), sym=True); kt = kappa(y(2 * t), y(t))
++    chk("11. κ симметричный: ветвь вдвое быстрее → 0,5 (±1 %); log κ(o, r) = −log κ(r, o); с усечением — 1,0",
++        abs(kf2 - .5) < .005 and abs(math.log(kf2) + math.log(kr)) < .02 and kt == 1., f"{kf2:.4f}, {kr:.4f}")
++    rr = np.random.default_rng(3); ar_ = rr.uniform(.5, .7, 30)
++    p_eq, _, _ = tost_ft(ar_ + rr.normal(0, .002, 30), ar_, .05); p_far, _, _ = tost_ft(ar_ - .1 * (1 - ar_), ar_, .05)
++    p_wide, _, _ = tost_ft(ar_ + rr.normal(0, .2, 30), ar_, .05)
++    chk("12. TOST FT: FT ≈ 0 узко — проходит; FT = −0,1 — нет; шумный (накрывает 0, но широк) — нет", p_eq and not p_far and not p_wide)
++    ex = .6 - .1 * (1 - .6); g_ok, _, _ = tost_gate(np.full(10, ex) + rr.normal(0, 1e-4, 10), np.full(10, ex), np.full(10, .6), .1)
++    g_bad, _, _ = tost_gate(np.full(10, ex) + .02 + rr.normal(0, 1e-4, 10), np.full(10, ex), np.full(10, .6), .1)
++    chk("13. ворота TOST: got = exp — проходит; got − exp = 0,02 при |exp − r90| = 0,04 (50 %) — нет", g_ok and not g_bad)
++    cA = {"fp": {"L3": "fa"}, "info": {"L3": {"ret": {"in": {"0": [.5, .5]}}}}}; cB = {"fp": {"L3": "fb"}, "info": {"L3": {"ret": {"in": {"0": [.9, .9]}}}}}
++    mm = merge_life([dict(Bd, child=cB), dict(A, child=cA)])[0]
++    chk("14. склейка: детство lifeA сохранено (child_A) — R0 у (а) берётся от своей половины", mm.get("child_A") is cA and mm["child"] is cB)
+     print("ИТОГ:", "всё прошло" if ok else "ЕСТЬ ПРОВАЛЫ"); return ok
+ 
+ 

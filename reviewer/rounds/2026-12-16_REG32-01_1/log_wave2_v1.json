@@ -1,0 +1,176 @@
+{
+ "kind": "mine",
+ "orig": {
+  "author_reg32": [
+   true,
+   [],
+   1.6
+  ],
+  "author_read": [
+   true,
+   [],
+   0.2
+  ],
+  "mine_reg32": [
+   true,
+   [],
+   7.1
+  ],
+  "mine_read": [
+   true,
+   [],
+   0.5
+  ],
+  "mine_pilot": [
+   true,
+   [],
+   4.9
+  ]
+ },
+ "mutants": {
+  "W01": {
+   "note": "λ из аргумента не доходит до голов",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     1.7
+    ],
+    "mine_reg32": [
+     true,
+     [],
+     7.0
+    ]
+   }
+  },
+  "W02": {
+   "note": "main: --lam не передаётся",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     1.7
+    ],
+    "mine_reg32": [
+     true,
+     [],
+     7.4
+    ]
+   }
+  },
+  "W03": {
+   "note": "текст сводки: М3 пары = М2",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.2
+    ],
+    "mine_read": [
+     true,
+     [],
+     0.5
+    ]
+   }
+  },
+  "W04": {
+   "note": "текст сводки: «из 10» всегда",
+   "file": "kid/reg32_read.py",
+   "killed": false,
+   "checks": {
+    "author_read": [
+     true,
+     [],
+     0.2
+    ],
+    "mine_read": [
+     true,
+     [],
+     0.4
+    ]
+   }
+  },
+  "W06": {
+   "note": "json: шагов вдвое меньше",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     1.7
+    ],
+    "mine_reg32": [
+     false,
+     [
+      "✗ E1 main: --seeds 5-6 → жизни сидов 5 и 6; λ по умолчанию 0,3; H по умолчанию 210"
+     ],
+     7.2
+    ]
+   }
+  },
+  "W12": {
+   "note": "итог без длины 13",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     1.7
+    ],
+    "mine_reg32": [
+     true,
+     [],
+     7.2
+    ]
+   }
+  },
+  "W14": {
+   "note": "пробник без a6",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     1.6
+    ],
+    "mine_reg32": [
+     false,
+     [
+      "KeyError: 'a6'"
+     ],
+     0.2
+    ]
+   }
+  },
+  "W15": {
+   "note": "точность голов без a6",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ точность голов = прямой счёт по строке (разряд k, b mod 7)"
+     ],
+     1.7
+    ],
+    "mine_reg32": [
+     false,
+     [
+      "✗ D7 головы: reg и regshuf — a0…a6, regb — a0…a6 и bmod7"
+     ],
+     7.2
+    ]
+   }
+  }
+ }
+}

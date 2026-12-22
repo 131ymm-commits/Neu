@@ -1,0 +1,4 @@
+numpy 2.5.5
+ядер 4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+905451978971cf946b582aaf61cb52b665910c1b

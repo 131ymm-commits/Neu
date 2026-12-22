@@ -1,0 +1,4 @@
+revision 4529a0fa4672511a4234d57271f12a8f711d59b7
+nproc 4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+numpy 2.5.5

@@ -1,0 +1,38 @@
+--- a/fmm/flip.c
++++ b/fmm/flip.c
+@@ -14,7 +14,8 @@
+    - steps: предел длины пути — числа сделанных flip (как «длина пути» у Kauers–Moosbauer); попытка без партнёра — не шаг;
+    - L: flip без нового лучшего до плюс-перехода (если ранг < лучший + plusmax) или до возврата к лучшей схеме
+      (если ранг выше лучшего); plusmax 0 — без плюс-переходов (как у Kauers–Moosbauer);
+-   - тупик: 10^7 попыток подряд без flip — выход (у схемы нет соседей);
++   - тупик: 10^7 попыток подряд без flip (у схемы нет соседей) — выход при plusmax 0; при plusmax > 0 — плюс-переход
++     или возврат к лучшей, как после L flip без сведения (Arai, Alg. 1 и 3);
+    - target: остановка при ранге ≤ target (0 — нет); seconds: предел времени (0 — нет);
+    - init: файл «R», затем R строк «a b c» (шестнадцатеричные); без него — школьная схема n·m·p.
+    Вывод: «B ранг flip секунды» при каждом новом лучшем; в конце «S лучший flips секунд попыток plus reverts reductions тупик»,
+@@ -35,14 +36,22 @@
+     full_reduce();
+     memcpy(B, T, sizeof(u64) * 3 * R); BR = R;
+     double t0 = now(); printf("B %d 0 0\n", BR); fflush(stdout);
+-    long long tries = 0, since = 0, flips = 0, plus = 0, reverts = 0, idle = 0; int stuck = 0;
++    long long tries = 0, since = 0, flips = 0, plus = 0, reverts = 0, idle = 0, escapes = 0; int stuck = 0;
+     while (flips < steps) {
+         tries++;
+         if ((tries & 0xFFFF) == 0 && secs > 0 && now() - t0 > secs) break;
+         if (R < 2) break;
+-        if (++idle > 10000000LL) { stuck = 1; break; }
++        if (++idle > 10000000LL) {  /* у схемы нет соседей по flip */
++            /* Arai, Alg. 1, шаги 2–5: итерация без flip — итерация без сведения; Alg. 3: после L таких — плюс-переход.
++               Без плюс-переходов — тупик, как у KM, Alg. 1, шаг 1 (и MP, Alg. 1, шаги 3–4). Предохранитель — 1000 выходов подряд без flip. */
++            if (plusmax > 0 && ++escapes <= 1000) {
++                idle = 0; since = 0;
++                if (R < BR + plusmax) { if (plus_once()) plus++; else { stuck = 1; break; } }
++                else if (R > BR) { memcpy(T, B, sizeof(u64) * 3 * BR); R = BR; reverts++; }
++            } else { stuck = 1; break; }
++        }
+         int before = R;
+-        if (flip_once()) { flips++; since++; idle = 0; }
++        if (flip_once()) { flips++; since++; idle = 0; escapes = 0; }
+         if (R < before) since = 0;  /* сведение — счёт L заново (Arai, Alg. 3: l = 0 после сведения) */
+         if (since > L) {
+             since = 0;

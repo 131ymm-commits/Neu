@@ -1,0 +1,482 @@
+{
+ "extra": [],
+ "orig": {
+  "author_reg32": [
+   true,
+   [],
+   3.6
+  ],
+  "r2_reg32": [
+   true,
+   [],
+   3.3
+  ],
+  "r1_reg32": [
+   true,
+   [],
+   9.7
+  ]
+ },
+ "mutants": {
+  "E01": {
+   "note": "добавка 0,3",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ pad: endmark — вход той же длины, у последней цифры ко всем 20 входам добавлено 0,32 (флаг, р2 № 2), прочие шаги и сам X не меняются",
+      "✗ main: --mseed 3250 доходит до жизни (json: mseed 3250, маркер 0,32, угадывание — наборов 3250)"
+     ],
+     10.3
+    ]
+   }
+  },
+  "E02": {
+   "note": "добавка 0 (endmark = base)",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ pad: endmark — вход той же длины, у последней цифры ко всем 20 входам добавлено 0,32 (флаг, р2 № 2), прочие шаги и сам X не меняются",
+      "✗ think, thinkpre и endmark не равны base (пустой шаг и маркер меняют обучение)",
+      "✗ endmark учится с маркером: веса после обучения не равны весам base (у base и endmark одни данные и начальные веса)",
+      "✗ main: --mseed 3250 доходит до жизни (json: mseed 3250, маркер 0,32, угадывание — наборов 3250)"
+     ],
+     10.5
+    ]
+   }
+  },
+  "E03": {
+   "note": "флаг только в каналах a",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ pad: endmark — вход той же длины, у последней цифры ко всем 20 входам добавлено 0,32 (флаг, р2 № 2), прочие шаги и сам X не меняются"
+     ],
+     10.7
+    ]
+   }
+  },
+  "E04": {
+   "note": "флаг на первой цифре",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ pad: endmark — вход той же длины, у последней цифры ко всем 20 входам добавлено 0,32 (флаг, р2 № 2), прочие шаги и сам X не меняются"
+     ],
+     10.1
+    ]
+   }
+  },
+  "E05": {
+   "note": "масштаб 1,32 вместо добавки",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ pad: endmark — вход той же длины, у последней цифры ко всем 20 входам добавлено 0,32 (флаг, р2 № 2), прочие шаги и сам X не меняются"
+     ],
+     12.6
+    ]
+   }
+  },
+  "E06": {
+   "note": "флаг портит вход на месте (без копии)",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ pad: endmark — вход той же длины, у последней цифры ко всем 20 входам добавлено 0,32 (флаг, р2 № 2), прочие шаги и сам X не меняются",
+      "✗ think и endmark: уверенность, самообман и итог — по входу с пустым шагом и маркером (пересчёт сетью из run; без них числа другие)"
+     ],
+     11.7
+    ]
+   }
+  },
+  "E07": {
+   "note": "вход endmark во float64",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ pad: endmark — вход той же длины, у последней цифры ко всем 20 входам добавлено 0,32 (флаг, р2 № 2), прочие шаги и сам X не меняются"
+     ],
+     13.2
+    ]
+   }
+  },
+  "E08": {
+   "note": "добавка только на единицах (усиление цифры)",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ pad: endmark — вход той же длины, у последней цифры ко всем 20 входам добавлено 0,32 (флаг, р2 № 2), прочие шаги и сам X не меняются"
+     ],
+     13.1
+    ]
+   }
+  },
+  "E09": {
+   "note": "флаг на двух последних шагах",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ pad: endmark — вход той же длины, у последней цифры ко всем 20 входам добавлено 0,32 (флаг, р2 № 2), прочие шаги и сам X не меняются"
+     ],
+     11.8
+    ]
+   }
+  },
+  "E10": {
+   "note": "нет флага у длины 1",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     13.3
+    ],
+    "r2_reg32": [
+     false,
+     [
+      "✗ 3 уверенность и самообман: все 9 длин, вход своей ветви (пересчёт = json)"
+     ],
+     9.6
+    ]
+   }
+  },
+  "E11": {
+   "note": "флаг только при THINK > 0",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "killed_with_r3": false,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     11.4
+    ],
+    "r2_reg32": [
+     true,
+     [],
+     11.5
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     22.0
+    ]
+   }
+  },
+  "E12": {
+   "note": "json: mark 1 у прочих ветвей",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     12.8
+    ],
+    "r2_reg32": [
+     false,
+     [
+      "✗ 4 json: mark = 0,32 у endmark и 0 у прочих ветвей"
+     ],
+     11.8
+    ]
+   }
+  },
+  "E13": {
+   "note": "json: mark 0,32 у всех ветвей",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     14.1
+    ],
+    "r2_reg32": [
+     false,
+     [
+      "✗ 4 json: mark = 0,32 у endmark и 0 у прочих ветвей"
+     ],
+     11.4
+    ]
+   }
+  },
+  "E14": {
+   "note": "json: mark как float32 (0,31999999)",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ main: --mseed 3250 доходит до жизни (json: mseed 3250, маркер 0,32, угадывание — наборов 3250)"
+     ],
+     11.6
+    ]
+   }
+  },
+  "E15": {
+   "note": "кривая endmark без флага",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "killed_with_r3": false,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     11.9
+    ],
+    "r2_reg32": [
+     true,
+     [],
+     6.3
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     19.1
+    ]
+   }
+  },
+  "E16": {
+   "note": "кривая thinkpre без пустого шага",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "killed_with_r3": false,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     7.6
+    ],
+    "r2_reg32": [
+     true,
+     [],
+     5.0
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     21.0
+    ]
+   }
+  },
+  "E17": {
+   "note": "пробники endmark без флага",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     7.2
+    ],
+    "r2_reg32": [
+     false,
+     [
+      "✗ 2б endmark: пробник h_T — по входу своей ветви (пересчёт = json)"
+     ],
+     4.9
+    ]
+   }
+  },
+  "E18": {
+   "note": "уверенность endmark без флага",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ think и endmark: уверенность, самообман и итог — по входу с пустым шагом и маркером (пересчёт сетью из run; без них числа другие)"
+     ],
+     6.8
+    ]
+   }
+  },
+  "E19": {
+   "note": "обучение endmark без флага",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ endmark учится с маркером: веса после обучения не равны весам base (у base и endmark одни данные и начальные веса)"
+     ],
+     9.0
+    ]
+   }
+  },
+  "E20": {
+   "note": "обучение с флагом 0,64, меры — с 0,32",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "killed_with_r3": false,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     9.7
+    ],
+    "r2_reg32": [
+     true,
+     [],
+     7.8
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     17.3
+    ]
+   }
+  },
+  "E21": {
+   "note": "итог endmark без флага",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ think и endmark: уверенность, самообман и итог — по входу с пустым шагом и маркером (пересчёт сетью из run; без них числа другие)"
+     ],
+     9.7
+    ]
+   }
+  },
+  "E22": {
+   "note": "h_{T−1} у endmark — на шаг раньше",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     9.5
+    ],
+    "r2_reg32": [
+     false,
+     [
+      "✗ 2в endmark: пробник h_{T−1} — состояние после префикса без последней цифры, проверка на строках 4000–5999 (пересчёт = json)"
+     ],
+     7.3
+    ]
+   }
+  },
+  "E23": {
+   "note": "головы с флагом не отвергаются (вне плана)",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "killed_with_r3": false,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     9.4
+    ],
+    "r2_reg32": [
+     true,
+     [],
+     5.8
+    ],
+    "r1_reg32": [
+     true,
+     [],
+     10.9
+    ]
+   }
+  },
+  "E24": {
+   "note": "добавка float64-скаляром (вычисление во float64)",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ pad: endmark — вход той же длины, у последней цифры ко всем 20 входам добавлено 0,32 (флаг, р2 № 2), прочие шаги и сам X не меняются"
+     ],
+     10.0
+    ]
+   }
+  },
+  "E25": {
+   "note": "флаг только в каналах b",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ pad: endmark — вход той же длины, у последней цифры ко всем 20 входам добавлено 0,32 (флаг, р2 № 2), прочие шаги и сам X не меняются"
+     ],
+     5.8
+    ]
+   }
+  },
+  "E26": {
+   "note": "осл.: добавка 0,16",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "killed_with_r3": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ pad: endmark — вход той же длины, у последней цифры ко всем 20 входам добавлено 0,32 (флаг, р2 № 2), прочие шаги и сам X не меняются"
+     ],
+     5.2
+    ]
+   }
+  }
+ }
+}

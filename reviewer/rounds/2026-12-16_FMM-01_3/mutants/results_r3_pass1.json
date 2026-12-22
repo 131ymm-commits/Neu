@@ -1,0 +1,599 @@
+{
+ "n": 40,
+ "sec": 163.7,
+ "results": {
+  "C01": {
+   "line": 56,
+   "what": "лучшая → текущая схема",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [
+    "/p3a/runs/L5000_s3001/best",
+    "/p3b_444/runs",
+    "/p3b_444/summary/ours"
+   ],
+   "main_change": [],
+   "world_change": [],
+   "changes_behavior": true
+  },
+  "C02": {
+   "line": 57,
+   "what": "трасса (ранг, flip) переставлена",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [
+    "/p1/runs/w0_s1001/iters_to_23",
+    "/p1/runs/w0_s1002/iters_to_23",
+    "/p1/runs/w0_s1003/iters_to_23",
+    "/p1/runs/w0_s1004/iters_to_23",
+    "/p1/runs/w0_s1005/iters_to_23",
+    "/p1/runs/w0_s1007/iters_to_23",
+    "/p1/runs/w0_s1008/iters_to_23",
+    "/p1/runs/w0_s1009/iters_to_23",
+    "/p1/runs/w0_s1010/iters_to_23",
+    "/p1/runs/w0_s1011/iters_to_23",
+    "/p1/runs/w0_s1012/iters_to_23",
+    "/p1/runs/w0_s1013/iters_to_23"
+   ],
+   "main_change": [],
+   "world_change": [],
+   "changes_behavior": true
+  },
+  "C03": {
+   "line": 58,
+   "what": "скорость по итерациям, а не по flip",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [
+    "/fmm_p2a/runs/f222_s2001/flips_per_s",
+    "/fmm_p2a/runs/f223_s2002/flips_per_s",
+    "/fmm_p2a/runs/f224_s2003/flips_per_s",
+    "/fmm_p2a/runs/f225_s2005/flips_per_s",
+    "/fmm_p2a/runs/f233_s2004/flips_per_s",
+    "/fmm_p2a/runs/f234_s2006/flips_per_s",
+    "/fmm_p2a/runs/f333_s2007/flips_per_s",
+    "/fmm_p2b/runs/f235_s2008/flips_per_s",
+    "/fmm_p2b/runs/f244_s2009/flips_per_s",
+    "/fmm_p2b/runs/f245_s2011/flips_per_s",
+    "/fmm_p2b/runs/f255_s2013/flips_per_s",
+    "/fmm_p2b/runs/f334_s2010/flips_per_s"
+   ],
+   "main_change": [],
+   "world_change": [],
+   "changes_behavior": true
+  },
+  "C04": {
+   "line": 56,
+   "what": "ослабление ok",
+   "killed_author": true,
+   "author_fails": [
+    "Q17. check_out: верный вывод — ok; неверная схема — не ok; неразборный вывод — не ok"
+   ],
+   "full_check_killed": true,
+   "real_change": [],
+   "main_change": [],
+   "world_change": [],
+   "changes_behavior": false
+  },
+  "A01": {
+   "line": 79,
+   "what": "таймаут пути П1 10 с",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [
+    "/timeouts",
+    "/timeouts_killing_real_runs"
+   ],
+   "main_change": [],
+   "world_change": [
+    "/W17/p1"
+   ],
+   "changes_behavior": true
+  },
+  "A02": {
+   "line": 83,
+   "what": "итерации до 23: ранг ≤ 23",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [],
+   "main_change": [],
+   "world_change": [
+    "/W1/it1001",
+    "/W1/summ/walk1/iters_to_23_sorted"
+   ],
+   "changes_behavior": true
+  },
+  "A03": {
+   "line": 86,
+   "what": "дошли до 23 без правды",
+   "killed_author": true,
+   "author_fails": [
+    "Q5. П1: «23» без правды не засчитывается, одна схема без правды — правда провалена"
+   ],
+   "real_change": [],
+   "main_change": [],
+   "world_change": [],
+   "changes_behavior": false
+  },
+  "A04": {
+   "line": 87,
+   "what": "≤ 24 → < 24",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [
+    "/p1/summary/walk0/reached_24_or_less",
+    "/p1/summary/walk1/reached_24_or_less"
+   ],
+   "main_change": [],
+   "world_change": [
+    "/W1/summ/walk1/reached_24_or_less"
+   ],
+   "changes_behavior": true
+  },
+  "A05": {
+   "line": 87,
+   "what": "≤ 24 без правды",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [],
+   "main_change": [],
+   "world_change": [
+    "/W1/summ/walk1/reached_24_or_less"
+   ],
+   "changes_behavior": true
+  },
+  "A06": {
+   "line": 88,
+   "what": "список не отсортирован",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [
+    "/p1/summary/walk0/iters_to_23_sorted",
+    "/p1/summary/walk1/iters_to_23_sorted"
+   ],
+   "main_change": [],
+   "world_change": [
+    "/W1/summ/walk0/iters_to_23_sorted",
+    "/W1/summ/walk1/iters_to_23_sorted"
+   ],
+   "changes_behavior": true
+  },
+  "A07": {
+   "line": 89,
+   "what": "П1: правда без кода выхода",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [],
+   "main_change": [],
+   "world_change": [],
+   "changes_behavior": false
+  },
+  "A08": {
+   "line": 91,
+   "what": "≥ 90 → > 90",
+   "killed_author": true,
+   "author_fails": [
+    "Q2. П1: ровно 90 из 100 у walk 1 (граница) — критерий выполнен"
+   ],
+   "full_check_killed": true,
+   "real_change": [],
+   "main_change": [],
+   "world_change": [],
+   "changes_behavior": false
+  },
+  "A09": {
+   "line": 91,
+   "what": "П1: критерий и в сухом прогоне",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [],
+   "main_change": [],
+   "world_change": [
+    "/W5_p1"
+   ],
+   "changes_behavior": true
+  },
+  "B01": {
+   "line": 101,
+   "what": "таймаут пула = предел",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [
+    "/timeouts",
+    "/timeouts_killing_real_runs"
+   ],
+   "main_change": [],
+   "world_change": [
+    "/W17/p2"
+   ],
+   "changes_behavior": true
+  },
+  "B02": {
+   "line": 107,
+   "what": "П2: правда без кода выхода",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [],
+   "main_change": [],
+   "world_change": [
+    "/W4_p2/passed",
+    "/W4_p2/truth"
+   ],
+   "changes_behavior": true
+  },
+  "B03": {
+   "line": 110,
+   "what": "П2 без цели → passed True",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [
+    "/fmm_p2b/criterion/passed",
+    "/fmm_p2c/criterion/passed"
+   ],
+   "main_change": [],
+   "world_change": [
+    "/W6"
+   ],
+   "changes_behavior": true
+  },
+  "B04": {
+   "line": 110,
+   "what": "== → <= (рекорд ниже известного)",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [],
+   "main_change": [],
+   "world_change": [
+    "/W7"
+   ],
+   "changes_behavior": true
+  },
+  "B05": {
+   "line": 110,
+   "what": "all → any",
+   "killed_author": true,
+   "author_fails": [
+    "Q8. П2а: 2×3×4 не дошёл (21 при 20) — критерий не выполнен"
+   ],
+   "full_check_killed": true,
+   "real_change": [],
+   "main_change": [],
+   "world_change": [
+    "/W7"
+   ],
+   "changes_behavior": true
+  },
+  "D01": {
+   "line": 117,
+   "what": "граница T строго",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [],
+   "main_change": [],
+   "world_change": [
+    "/W8/1000000",
+    "/W8/10000000"
+   ],
+   "changes_behavior": true
+  },
+  "D02": {
+   "line": 134,
+   "what": "медиана без сортировки",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [
+    "/p3a/criterion/median_noplus"
+   ],
+   "main_change": [],
+   "world_change": [
+    "/W9/median_plus",
+    "/W9/passed"
+   ],
+   "changes_behavior": true
+  },
+  "D03": {
+   "line": 134,
+   "what": "верхняя медиана",
+   "killed_author": true,
+   "author_fails": [
+    "Q10. П3а: медианы чётного числа — среднее двух средних (50 против 50,5) — критерий выполнен"
+   ],
+   "full_check_killed": true,
+   "real_change": [
+    "/p3a/criterion/median_noplus",
+    "/p3a/criterion/median_plus"
+   ],
+   "main_change": [],
+   "world_change": [
+    "/W10/median_noplus",
+    "/W10/median_plus",
+    "/W11/median_noplus",
+    "/W11/median_plus",
+    "/W4_p3a/median_noplus",
+    "/W4_p3a/median_plus",
+    "/W9/median_noplus",
+    "/W9/median_plus"
+   ],
+   "changes_behavior": true
+  },
+  "D04": {
+   "line": 135,
+   "what": "с плюсами — текущая, а не лучшая",
+   "killed_author": true,
+   "author_fails": [
+    "Q10. П3а: медианы чётного числа — среднее двух средних (50 против 50,5) — критерий выполнен",
+    "Q11. П3а: наименьший ранг на T по трассе (10⁶ → 64, 10⁷ → v + 3, 10⁸ → v)",
+    "Q12. П3а: равные медианы — критерий не выполнен (строго ниже)"
+   ],
+   "real_change": [],
+   "main_change": [],
+   "world_change": [
+    "/W10/median_plus",
+    "/W10/passed"
+   ],
+   "changes_behavior": true
+  },
+  "D05": {
+   "line": 139,
+   "what": "без проверки числа прогонов",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [],
+   "main_change": [],
+   "world_change": [],
+   "changes_behavior": false
+  },
+  "D06": {
+   "line": 139,
+   "what": "< → <=",
+   "killed_author": true,
+   "author_fails": [
+    "Q12. П3а: равные медианы — критерий не выполнен (строго ниже)"
+   ],
+   "real_change": [],
+   "main_change": [],
+   "world_change": [],
+   "changes_behavior": false
+  },
+  "D07": {
+   "line": 127,
+   "what": "таймаут П3а 30 с",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [
+    "/timeouts",
+    "/timeouts_killing_real_runs"
+   ],
+   "main_change": [],
+   "world_change": [
+    "/W17/p3a"
+   ],
+   "changes_behavior": true
+  },
+  "D08": {
+   "line": 131,
+   "what": "без точки 10⁸",
+   "killed_author": true,
+   "author_fails": [
+    "Q11. П3а: наименьший ранг на T по трассе (10⁶ → 64, 10⁷ → v + 3, 10⁸ → v)"
+   ],
+   "real_change": [
+    "/p3a/runs/L0_s3001/min_rank_at/100000000",
+    "/p3a/runs/L0_s3002/min_rank_at/100000000",
+    "/p3a/runs/L0_s3003/min_rank_at/100000000",
+    "/p3a/runs/L0_s3004/min_rank_at/100000000",
+    "/p3a/runs/L0_s3005/min_rank_at/100000000",
+    "/p3a/runs/L0_s3006/min_rank_at/100000000",
+    "/p3a/runs/L0_s3007/min_rank_at/100000000",
+    "/p3a/runs/L0_s3008/min_rank_at/100000000",
+    "/p3a/runs/L0_s3009/min_rank_at/100000000",
+    "/p3a/runs/L0_s3010/min_rank_at/100000000",
+    "/p3a/runs/L5000_s3001/min_rank_at/100000000",
+    "/p3a/runs/L5000_s3002/min_rank_at/100000000"
+   ],
+   "main_change": [],
+   "world_change": [
+    "/W8/100000000"
+   ],
+   "changes_behavior": true
+  },
+  "D09": {
+   "line": 136,
+   "what": "П3а: правда без кода выхода",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [],
+   "main_change": [],
+   "world_change": [
+    "/W4_p3a/passed",
+    "/W4_p3a/truth"
+   ],
+   "changes_behavior": true
+  },
+  "E01": {
+   "line": 200,
+   "what": "П3б: all → any",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [],
+   "main_change": [],
+   "world_change": [
+    "/W12/crit/passed",
+    "/W12/crit/truth"
+   ],
+   "changes_behavior": true
+  },
+  "E02": {
+   "line": 202,
+   "what": "сводка П3б не отсортирована",
+   "killed_author": false,
+   "author_fails": [],
+   "full_check_killed": false,
+   "real_change": [
+    "/p3b_444/summary/KM2023",
+    "/p3b_444/summary/ours",
+    "/p3b_445/summary/KM2023",
+    "/p3b_445/summary/ours",
+    "/p3b_555/summary/KM2023",
+    "/p3b_555/summary/ours"
+   ],
+   "main_change": [],
+   "world_change": [
+    "/W12/summ/KM2023",
+    "/W12/summ/ours"
+   ],
+   "changes_behavior": true
+  },
+  "E03": {
+   "line": 203,
+   "what": "П3б passed = None",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [
+    "/p3b_444/criterion/passed",
+    "/p3b_445/criterion/passed",
+    "/p3b_555/criterion/passed"
+   ],
+   "main_change": [],
+   "world_change": [
+    "/W12/crit/passed"
+   ],
+   "changes_behavior": true
+  },
+  "E04": {
+   "line": 163,
+   "what": "KM: при равном ранге берётся новая схема",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [],
+   "main_change": [],
+   "world_change": [
+    "/W13/kept_first_line_is_call0"
+   ],
+   "changes_behavior": true
+  },
+  "E05": {
+   "line": 170,
+   "what": "KM: сверка ранга по ненулевым",
+   "killed_author": true,
+   "author_fails": [
+    "Q18. km_loop: схема KM 2×2×4 ранга 14 (верна по правде) и нулевая строка «)», KM сообщает 15 — ok, best 14, best_reported 15, zero_rows 1"
+   ],
+   "real_change": [],
+   "main_change": [],
+   "world_change": [],
+   "changes_behavior": false
+  },
+  "F01": {
+   "line": 216,
+   "what": "П4: правда без кода выхода",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [],
+   "main_change": [],
+   "world_change": [
+    "/W4_p4/passed",
+    "/W4_p4/truth"
+   ],
+   "changes_behavior": true
+  },
+  "F02": {
+   "line": 212,
+   "what": "П4 без предела времени",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [],
+   "main_change": [],
+   "world_change": [
+    "/W16"
+   ],
+   "changes_behavior": true
+  },
+  "G01": {
+   "line": 237,
+   "what": "печать: метки переставлены",
+   "killed_author": false,
+   "author_fails": [],
+   "full_check_killed": false,
+   "real_change": [],
+   "main_change": [
+    "/p1|dry=False|passed=False|truth=True/label",
+    "/p1|dry=False|passed=True|truth=True/label",
+    "/p3b|dry=False|passed=False|truth=False/label",
+    "/p4|dry=False|passed=True|truth=True/label"
+   ],
+   "world_change": [],
+   "changes_behavior": true
+  },
+  "G02": {
+   "line": 237,
+   "what": "печать: truth вместо passed",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [],
+   "main_change": [
+    "/p1|dry=False|passed=False|truth=True/label",
+    "/p1|dry=True|passed=dry|truth=True/label",
+    "/p2|dry=False|passed=None|truth=True/label",
+    "/p3a|dry=True|passed=dry|truth=True/label"
+   ],
+   "world_change": [],
+   "changes_behavior": true
+  },
+  "G03": {
+   "line": 238,
+   "what": "выход по passed",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [],
+   "main_change": [
+    "/p1|dry=False|passed=False|truth=True/exit",
+    "/p1|dry=True|passed=dry|truth=True/exit",
+    "/p2|dry=False|passed=None|truth=True/exit",
+    "/p3a|dry=True|passed=dry|truth=True/exit"
+   ],
+   "world_change": [],
+   "changes_behavior": true
+  },
+  "G04": {
+   "line": 238,
+   "what": "выход всегда 0",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [],
+   "main_change": [
+    "/p3b|dry=False|passed=False|truth=False/exit"
+   ],
+   "world_change": [],
+   "changes_behavior": true
+  },
+  "G05": {
+   "line": 235,
+   "what": "в json dry всегда false",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [],
+   "main_change": [
+    "/p1|dry=True|passed=dry|truth=True/json_dry",
+    "/p3a|dry=True|passed=dry|truth=True/json_dry"
+   ],
+   "world_change": [],
+   "changes_behavior": true
+  },
+  "G06": {
+   "line": 226,
+   "what": "--dry не действует",
+   "killed_author": false,
+   "author_fails": [],
+   "real_change": [],
+   "main_change": [
+    "/p1|dry=True|passed=dry|truth=True/json_dry",
+    "/p1|dry=True|passed=dry|truth=True/label",
+    "/p3a|dry=True|passed=dry|truth=True/json_dry",
+    "/p3a|dry=True|passed=dry|truth=True/label"
+   ],
+   "world_change": [],
+   "changes_behavior": true
+  }
+ }
+}

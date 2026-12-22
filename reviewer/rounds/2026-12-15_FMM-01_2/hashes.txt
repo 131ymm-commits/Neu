@@ -1,0 +1,26 @@
+# Хеши предмета (git hash-object из коммитов; рабочее дерево не читалось)
+# код: f21b237f236d295cc6321b27efb7b27b31a38e2d; задания и README: a616f8aa5bbc51cce0df151169fb76faa5683756
+# fmm/ в f21b237f и a616f8aa совпадает: git diff f21b237f a616f8aa -- fmm/ пуст
+# проверено: diff пуст
+de9ddd014d39909355f90a661462adea29001ad6 experiments/2026-12-15_FMM-01/README.md
+ef3d95640bb7803ce4ce11405eaf2c1a12eb79f4 experiments/2026-12-15_FMM-01/jobs/fmm_p1.sh
+1ec1e237f7c7ea7f1e57d80fc5101f47a9dcb470 experiments/2026-12-15_FMM-01/jobs/fmm_p2a.sh
+d4b3d22c0ff1e2ca1c85bc8edad52f924b9cf504 experiments/2026-12-15_FMM-01/jobs/fmm_p2b.sh
+3c4878596b66d39ef99964f2f63c13d4a5c00cde experiments/2026-12-15_FMM-01/jobs/fmm_p2c.sh
+ce559145196ac9c6ce978269aaf44c8f8334800a experiments/2026-12-15_FMM-01/jobs/fmm_p3a.sh
+6f4a009bf1220cb1ac2799b7e529a0404cb232d4 experiments/2026-12-15_FMM-01/jobs/fmm_p3b_444.sh
+9df187f3e16739ddb5922fe232eb73999f04070c experiments/2026-12-15_FMM-01/jobs/fmm_p3b_445.sh
+fb6c5a8db31fa9f0829da77b6f029783525add0b experiments/2026-12-15_FMM-01/jobs/fmm_p3b_555.sh
+b0f782183f8098c5b6109aa25d0f6801eb36c88b experiments/2026-12-15_FMM-01/jobs/fmm_p4.sh
+99ac1676d5b4b98a2a7a400165708ef14850bcb8 fmm/flip.c
+b794566f829da2d0694dda549a046a9b2e169c23 fmm/flip.py
+a19718037b883deb91c384134d1ab57abbba01a8 fmm/flipcore.h
+f0e588e855bf2ea4c9f2393b454b0ca8f8b8024a fmm/km_import.py
+cd89a0424de7b1fc180d57d0d3e2fccca64a4839 fmm/pilot.py
+299385aa9b9bcfbda44e5de4d53dd18c11efc1ba fmm/pool.c
+71478335b7d1955530bfe44361363ee530865840 fmm/scheme.py
+b375d7869631a98031744f8629850ac4fe9ac888 fmm/test_flipcore.c
+f00735cf824b741d8de4477ff107b9e52c82fe64 fmm/test_fmm.py
+fc3196238b49ee63536969522d6699390d83f0f3 fmm/test_fmm_c.py
+b12746a083917356c75905a3239adf41a4cbf43e fmm/test_fmm_c_pins.json
+81316f85bfdb84b8c494de6cbf46568c28334cba fmm/verify.py

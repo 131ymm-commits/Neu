@@ -1,0 +1,471 @@
+{
+ "kind": "author",
+ "orig": {
+  "author_reg32": [
+   true,
+   [],
+   1.7
+  ],
+  "author_read": [
+   true,
+   [],
+   0.2
+  ]
+ },
+ "mutants": {
+  "G01": {
+   "note": "regb без голов a",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     1.7
+    ]
+   }
+  },
+  "G02": {
+   "note": "regshuf с головой b",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     1.7
+    ]
+   }
+  },
+  "G03": {
+   "note": "base2 с головами",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ ветви с головами пишут точность голов; base, base2, think, thinkpre — нет",
+      "✗ base2 = base бит в бит на одной машине (ответы, кривая, пробник, хеши)"
+     ],
+     1.7
+    ]
+   }
+  },
+  "G04": {
+   "note": "два пустых шага",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ THINK = 1 (README §3), PAUSE: think после, thinkpre перед"
+     ],
+     1.8
+    ]
+   }
+  },
+  "G05": {
+   "note": "длины обучения 1–6",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     1.6
+    ]
+   }
+  },
+  "G06": {
+   "note": "пачка 16",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     1.7
+    ]
+   }
+  },
+  "G07": {
+   "note": "длина 12 вместо 13",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     1.8
+    ]
+   }
+  },
+  "G08": {
+   "note": "кривая на 6 вместо 7",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "KeyError: 'acc7'"
+     ],
+     1.4
+    ]
+   }
+  },
+  "G09": {
+   "note": "мерные наборы по 500",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     1.3
+    ]
+   }
+  },
+  "G10": {
+   "note": "пробник 4000 + 1000",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     1.7
+    ]
+   }
+  },
+  "G11": {
+   "note": "λ пробника 0,1",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     1.7
+    ]
+   }
+  },
+  "G13": {
+   "note": "T из 1…6",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ длины обучения — все 1–7 и только они (гистограмма из run)"
+     ],
+     1.8
+    ]
+   }
+  },
+  "G14": {
+   "note": "обучение без ведущих нулей",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     1.7
+    ]
+   }
+  },
+  "G16": {
+   "note": "порядок lsb",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ вход: шаг 0 — старшая цифра, a и b восстанавливаются",
+      "✗ пробник читает явный регистр (разряды 0–6 и b mod 7) ≥ 0,95"
+     ],
+     1.7
+    ]
+   }
+  },
+  "G17": {
+   "note": "в канале b — цифры a",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ вход: шаг 0 — старшая цифра, a и b восстанавливаются",
+      "✗ пробник читает явный регистр (разряды 0–6 и b mod 7) ≥ 0,95"
+     ],
+     1.7
+    ]
+   }
+  },
+  "G18": {
+   "note": "пустой шаг не на своём месте",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ pad: think — THINK нулевых шагов после цифр, thinkpre — перед; цифры те же; у прочих ветвей вход не меняется",
+      "✗ пустые шаги в обучении (из run): think — после числа, thinkpre — перед, у прочих — нет"
+     ],
+     1.7
+    ]
+   }
+  },
+  "G19": {
+   "note": "без проверки THINK",
+   "file": "kid/reg32.py",
+   "killed": false,
+   "checks": {
+    "author_reg32": [
+     true,
+     [],
+     1.7
+    ]
+   }
+  },
+  "G20": {
+   "note": "пустой шаг не нулевой",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ pad: think — THINK нулевых шагов после цифр, thinkpre — перед; цифры те же; у прочих ветвей вход не меняется",
+      "✗ пустые шаги в обучении (из run): think — после числа, thinkpre — перед, у прочих — нет"
+     ],
+     1.7
+    ]
+   }
+  },
+  "G21": {
+   "note": "правда с переставленными a, b",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ правда = цифра a в разряде (b mod 7) по строке"
+     ],
+     1.7
+    ]
+   }
+  },
+  "G93": {
+   "note": "think — два пустых шага",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ pad: think — THINK нулевых шагов после цифр, thinkpre — перед; цифры те же; у прочих ветвей вход не меняется",
+      "✗ пустые шаги в обучении (из run): think — после числа, thinkpre — перед, у прочих — нет"
+     ],
+     1.7
+    ]
+   }
+  },
+  "G22": {
+   "note": "метки a сдвинуты на шаг",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ головы a: цифра k прочитанной части (за её пределами — 0)",
+      "✗ в конце числа головы a = 7 младших цифр a",
+      "✗ точность голов = прямой счёт по строке (разряд k, b mod 7)"
+     ],
+     1.8
+    ]
+   }
+  },
+  "G23": {
+   "note": "голова b учит a mod 7",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ голова b: прочитанная часть b по модулю 7",
+      "✗ точность голов = прямой счёт по строке (разряд k, b mod 7)"
+     ],
+     1.6
+    ]
+   }
+  },
+  "G24": {
+   "note": "b mod 6",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ голова b: прочитанная часть b по модулю 7",
+      "✗ точность голов = прямой счёт по строке (разряд k, b mod 7)"
+     ],
+     1.7
+    ]
+   }
+  },
+  "G25": {
+   "note": "метки голов в обратном времени",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ головы a: цифра k прочитанной части (за её пределами — 0)",
+      "✗ в конце числа головы a = 7 младших цифр a",
+      "✗ точность голов = прямой счёт по строке (разряд k, b mod 7)"
+     ],
+     1.8
+    ]
+   }
+  },
+  "G28": {
+   "note": "вес голов a ×7",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ градиент = численный (головы a и b, общие веса), наибольшая отн. ошибка 6.0e-01 < 1e-5"
+     ],
+     1.7
+    ]
+   }
+  },
+  "G29": {
+   "note": "вес голов без /T",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ градиент = численный (головы a и b, общие веса), наибольшая отн. ошибка 5.0e-01 < 1e-5"
+     ],
+     1.7
+    ]
+   }
+  },
+  "G89": {
+   "note": "вес голов /7 вместо /T",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ градиент = численный (головы a и b, общие веса), наибольшая отн. ошибка 4.0e-01 < 1e-5"
+     ],
+     1.7
+    ]
+   }
+  },
+  "G30": {
+   "note": "знак градиента голов a",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ градиент = численный (головы a и b, общие веса), наибольшая отн. ошибка 3.1e-01 < 1e-5"
+     ],
+     1.7
+    ]
+   }
+  },
+  "G31": {
+   "note": "головы a не влияют на сеть",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ градиент = численный (головы a и b, общие веса), наибольшая отн. ошибка 1.1e-01 < 1e-5"
+     ],
+     1.7
+    ]
+   }
+  },
+  "G32": {
+   "note": "голова b не влияет на сеть",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ градиент = численный (головы a и b, общие веса), наибольшая отн. ошибка 1.5e-01 < 1e-5"
+     ],
+     1.8
+    ]
+   }
+  },
+  "G33": {
+   "note": "градиент Ra только с одного шага",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ градиент = численный (головы a и b, общие веса), наибольшая отн. ошибка 1.0e+00 < 1e-5"
+     ],
+     1.7
+    ]
+   }
+  },
+  "G34": {
+   "note": "головы на h_t (до шага)",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ градиент = численный (головы a и b, общие веса), наибольшая отн. ошибка 1.0e+00 < 1e-5"
+     ],
+     1.7
+    ]
+   }
+  },
+  "G35": {
+   "note": "на последнем шаге голов нет",
+   "file": "kid/reg32.py",
+   "killed": true,
+   "checks": {
+    "author_reg32": [
+     false,
+     [
+      "✗ градиент = численный (головы a и b, общие веса), наибольшая отн. ошибка 2.1e-01 < 1e-5"
+     ],
+     1.7
+    ]
+   }
+  }
+ }
+}
