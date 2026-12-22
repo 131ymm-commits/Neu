@@ -1,0 +1,88 @@
+{
+ "generations_in_100_years": 3.72,
+ "allele": [
+  {
+   "s": 0.015,
+   "note": "нижняя оценка для гена усвоения молока [сн.]",
+   "generations_10_to_50pct": 148,
+   "years_10_to_50pct": 3970.0,
+   "years_10_to_50pct_dominant": 5600.0,
+   "share_after_100_years_from_10pct": 0.105
+  },
+  {
+   "s": 0.06,
+   "note": "верхняя оценка по древней ДНК, Burger и др. 2020 [сн.]",
+   "generations_10_to_50pct": 38,
+   "years_10_to_50pct": 1010.0,
+   "years_10_to_50pct_dominant": 1450.0,
+   "share_after_100_years_from_10pct": 0.121
+  },
+  {
+   "s": 0.1,
+   "note": "очень сильный отбор [доп.]",
+   "generations_10_to_50pct": 23,
+   "years_10_to_50pct": 620.0,
+   "years_10_to_50pct_dominant": 890.0,
+   "share_after_100_years_from_10pct": 0.137
+  },
+  {
+   "s": 0.19,
+   "note": "самая высокая из найденных оценок: Финляндия и Швеция, Bersaglieri и др. 2004, по слайдам Ségurel 2019 [сн.]",
+   "generations_10_to_50pct": 13,
+   "years_10_to_50pct": 340.0,
+   "years_10_to_50pct_dominant": 480.0,
+   "share_after_100_years_from_10pct": 0.175
+  }
+ ],
+ "polygenic_sd_per_century": {
+  "score": 0.1,
+  "component_x2": 0.2,
+  "component_x3": 0.3
+ },
+ "trait_sd_per_century": {
+  "low": 0.11,
+  "high": 0.19
+ },
+ "pisa_maths_sd": {
+  "y2015_2025": -0.22,
+  "y2018_2022": -0.15,
+  "y2022_2025": -0.09,
+  "y2015_2018_by_subtraction": 0.02,
+  "share_of_fall_2018_2022": 0.68
+ },
+ "partner_generations_per_human_generation": {
+  "wheat": 27,
+  "ai_model_every_12_months": 27,
+  "ai_model_every_6_months": 54
+ },
+ "weekly_users_share_of_world": 0.145,
+ "farewell_manipulation": {
+  "five_retention_apps": 0.374,
+  "wellness_app_Flourish": 0.0
+ },
+ "blind_fill": {
+  "rows": 11,
+  "fillers_agree": 6,
+  "agree": [
+   "собака",
+   "одежда",
+   "табак",
+   "машина",
+   "язык",
+   "ИИ"
+  ],
+  "partners_with_outcome": 10,
+  "hits_both": [
+   "собака",
+   "табак",
+   "язык"
+  ],
+  "hits_one": [
+   "письмо"
+  ]
+ },
+ "engels_pause_wage_share_of_growth": {
+  "allen_2009": 0.26,
+  "crafts_2020_with_allen_index": 0.47
+ }
+}
