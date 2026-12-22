@@ -70,7 +70,10 @@ same = [n for n, a, b in zip(names, model_a, model_b) if a == b]
 became = dict(орудия='Т', собака='Л', пшеница='Т', корова='Т', овца='Т', одежда='Ж', табак='З', машина='Ж', письмо='УН', язык='УК')
 hit_both = [n for n, a, b in zip(names, model_a, model_b) if n in became and a == became[n] == b]
 hit_one = [n for n, a, b in zip(names, model_a, model_b) if n in became and (a == became[n]) != (b == became[n])]
-out['blind_fill'] = dict(rows=len(names), fillers_agree=len(same), agree=same, partners_with_outcome=len(became), hits_both=hit_both, hits_one=hit_one)
+# Замечание арбитра № 1: Т и Ж среди ответов не предлагались, поэтому эти исходы не могли совпасть ни при каком ответе
+offered = {'П', 'Л', 'З', 'УК', 'УН'}
+could = [n for n, c in became.items() if c in offered]
+out['blind_fill'] = dict(rows=len(names), fillers_agree=len(same), agree=same, partners_with_outcome=len(became), could_match=could, hits_both=hit_both, hits_one=hit_one)
 
 # 7. Отставание заработка от выработки, Британия 1780–1840: Allen 2009 [сн.]; Crafts 2020 — мягче [сн.]
 out['engels_pause_wage_share_of_growth'] = dict(allen_2009=round(12 / 46, 2), crafts_2020_with_allen_index=round(18 / 38.4, 2))
