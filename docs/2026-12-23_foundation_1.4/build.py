@@ -111,13 +111,21 @@ def обязанности():
         р = int(m.group(1)) if m else р
         if re.match(r'\d+\. ', s):
             счёт[р] = счёт.get(р, 0) + 1
-    m = re.search(r'сверх закона — (\d+)\*\*.*?возьмите ([\d, и]+):.*?Обязанностей тогда (\d+)', л)
+    m = re.search(r'сверх закона — (\d+)\*\*.*?откажитесь от ([\d, и]+)\..*?Обязанностей тогда (\d+)', л)
     if not m or not счёт:
         return ['README: нет строки о числе новых обязанностей']
-    набор = [int(x) for x in re.findall(r'\d+', m.group(2))]
-    надо = (sum(счёт.values()), sum(счёт.get(x, 0) for x in набор))
+    долой = [int(x) for x in re.findall(r'\d+', m.group(2))]
+    надо = (sum(счёт.values()), sum(k for x, k in счёт.items() if x not in долой))
     есть = (int(m.group(1)), int(m.group(3)))
     return [] if надо == есть else [f'README: обязанностей {есть}, а в списке {надо}']
+
+
+def мысли_в_листе():
+    """Каждая правка решения 17 названа в README по месту: правка мысли не прячется."""
+    with open(os.path.join(ЗДЕСЬ, 'README.md'), encoding='utf8') as f:
+        л = f.read()
+    нет = sorted({п['место'] for п in ПРАВКИ if п['реш'] == 17 and f"`{п['место']}`" not in л})
+    return [f'README: решение 17, не названы места {нет}'] if нет else []
 
 
 def счёт_в_листе():
@@ -225,7 +233,7 @@ def main():
     p.add_argument('--odin', action='store_true')
     p.add_argument('--bez', default='', help='номера отвергнутых решений через запятую')
     a = p.parse_args()
-    беда = проверка() + ([] if a.pravki else лист()) + цитаты() + обязанности()
+    беда = проверка() + ([] if a.pravki else лист()) + цитаты() + обязанности() + мысли_в_листе()
     for б in беда:
         print('ОШИБКА', б)
     if беда:
