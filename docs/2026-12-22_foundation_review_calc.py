@@ -50,8 +50,12 @@ def fertility():
             if keep == 1.0:
                 r[f"удержание {keep}, поколений {g}: группа, человек"] = a
                 r[f"поколений {g}: осталось от 100 млн, человек"] = b
-    for g in (4, 5):  # два ребёнка на женщину: столько у светских евреек Израиля (1,96 в 2020–2022, сниппет)
-        r[f"2.0, поколений {g}: группа, человек из {start}"] = start * f(2.0) ** g
+    # 2,0 — светские израильтянки (1,96 в 2020–2022, сниппет); 2,5 — если исполнится каждое желание:
+    # личный идеал женщин 42–50 лет в десяти странах 2,19–2,65 (Lazzari и Beaujouan 2026)
+    for tfr in (2.0, 2.19, 2.5, 2.65):
+        r[f"{tfr}: во сколько раз за поколение"] = f(tfr)
+        for g in (4, 5):
+            r[f"{tfr}, поколений {g}: группа, человек из {start}"] = start * f(tfr) ** g
     # сколько поколений до половины страны, если удержание полное и соседи всё время на 0,7
     ratio, g = around / start, 0
     while ratio > 1:
@@ -173,11 +177,21 @@ def child_growth():
 
 
 def outsiders():
-    """Пятая дыра: двое взрослых из двух узлов-партнёров у каждого ребёнка. Дети — «десятки тысяч» (16:216), взято 30 000.
+    """Пятая дыра: двое внешних взрослых у каждого ребёнка. Дети — «десятки тысяч» (16:216), взято 30 000.
     Допущение: взрослых в сети столько же, сколько детей, встреча раз в квартал."""
     kids = 30_000
     return {"мест на 30 000 детей": 2 * kids, "встреч в год": 2 * kids * 4, "подопечных на одного взрослого": 2 * kids / kids,
             "усыновление, Германия 2025: заявок на одного ребёнка (3187 и 642, Destatis, сниппет)": 3187 / 642}
+
+
+def village():
+    """Приложение И. Цена: Квинсленд, ответ парламента № 784-2023 (сниппет), австралийских долларов на ребёнка в год.
+    Шансы родить троих и больше против светских: exp(коэффициент) из таблицы 3 Okun 2017, модели 1 и 6 (модель 6 учитывает идеальный размер семьи и возраст начала).
+    Донор яйцеклетки: госпитализации на 4052 процедуры, Bodri и др. 2008 (аннотация): 14 после забора и 11 от гиперстимуляции."""
+    return {"дом с персоналом против семьи, раз": 420_548 / 30_660,
+            "ультраортодоксальные: шансы, раз": math.exp(3.54), "они же, если учесть идеал семьи": math.exp(2.28),
+            "религиозные: шансы, раз": math.exp(1.77), "они же, если учесть идеал семьи (религиозные)": math.exp(0.69),
+            "донор яйцеклетки: госпитализаций": 14 + 11, "донор яйцеклетки: доля процедур": (14 + 11) / 4052}
 
 
 def reply_speed():
@@ -243,6 +257,31 @@ def donor_share():
             "множитель цены, чтобы держать 10 %": 1 / 0.10}
 
 
+def homeless(d, ids):
+    """У каждой находки, чужой и моей, есть судьба: место в текстах, и оно существует, — или «снято» с причиной."""
+    app, main, second = (open(os.path.join(HERE, f), encoding="utf8").read() for f in (
+        "2026-12-22_foundation_review/appendix.md", "2026-12-22_foundation_review.md", "2026-12-22_foundation_second_measure.md"))
+    rows = app[app.index("## Е. Строки"):app.index("## Ж. Факты")]
+    for x in ids:
+        fate = d["судьба"][x]
+        if fate.startswith("снято: "):
+            continue
+        for place in fate.split(", снято")[0].split("; "):
+            m = re.fullmatch(r"разбор §(\d)(?:, п\. (\d))?|дополнение §(\d+)|([А-М])(?:(\d+)|, мелочи)?", place)
+            assert m, f"находка {x}: не понял место «{place}»"
+            sec, item, extra, letter, num = m.groups()
+            if sec:
+                body = re.split(r"(?m)^## ", main)[int(sec)]
+                ok = body.startswith(sec + ".") and (item is None or re.search(rf"(?m)^{item}\. \*\*", body))
+            elif extra:
+                ok = f"## {extra}. " in second
+            elif num:
+                ok = f"| {num} |" in rows if letter == "Е" else f"### {letter}{num}. " in app or f"**{letter}{num}. " in app
+            else:
+                ok = f"## {letter}. " in app
+            assert ok, f"находка {x}: в текстах нет места «{place}»"
+
+
 def readers():
     """Приложение, «Против меня»: кто что пропустил. Совпадения — вручную, в compare.json; здесь только счёт."""
     d = json.load(open(os.path.join(HERE, "2026-12-22_foundation_review", "compare.json"), encoding="utf8"))
@@ -253,6 +292,7 @@ def readers():
         part = [x for x in items if x not in full and items[x].get(key + "~")]
         return len(full), len(part), len(items) - len(full) - len(part)
 
+    homeless(d, [*logic, *mech, *(f"K{i}" for i in range(1, 70))])
     back = {e: {k: [x for x in logic if e in logic[x].get(k, [])] for k in ("E", "E~")} for e in mech}
     a, b = missed(logic, "K"), missed(mech, "K")
     e_missed, l_missed = missed(logic, "E")[2], missed(back, "E")[2]
@@ -271,7 +311,7 @@ def build():
     return {"кто что пропустил": readers(), "порог перколяции": percolation(), "скорость ответа": reply_speed(), "календарь M9": long_trace(), "падение узла": node_falls(), "узлов на методику": nodes_per_method(),
             "стирание": erased(), "доля донора": donor_share(),
             "рождаемость": fertility(), "возраст вершины": apex(), "медленный сигнал": slow_signal(),
-            "выборка": sample(), "одеяло": blanket(), "предел фильтра": filter_limit(), "два замера": two_measures(), "сколько нужно детей": within_child(), "рост без ИИ": child_growth(), "внешние взрослые": outsiders()}
+            "выборка": sample(), "одеяло": blanket(), "предел фильтра": filter_limit(), "два замера": two_measures(), "сколько нужно детей": within_child(), "рост без ИИ": child_growth(), "внешние взрослые": outsiders(), "деревня: цена и дети": village()}
 
 
 def close(a, b):
