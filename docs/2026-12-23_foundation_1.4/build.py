@@ -19,7 +19,7 @@ import sys
 ЗДЕСЬ = os.path.dirname(os.path.abspath(__file__))
 КОРЕНЬ = os.path.dirname(os.path.dirname(ЗДЕСЬ))
 КНИГА = os.path.join(КОРЕНЬ, 'examples/2026-09-24_linguistics_zipf/sources/foundation_1.3/ru')
-ЗАМЕР = os.path.join(КОРЕНЬ, 'docs/2026-12-22_foundation_second_measure.md')
+ЗАМЕР = os.path.join(ЗДЕСЬ, 'A1_SECOND_MEASURE.md')
 sys.path.insert(0, ЗДЕСЬ)
 sys.dont_write_bytecode = True
 from edits import ПРАВКИ, РЕШЕНИЯ  # noqa: E402
@@ -66,6 +66,30 @@ def проверка():
                 беда.append(f"{п['место']}: правки {j} и {i} пересекаются")
         занято.setdefault(п['место'], []).append((a, b, i))
     return беда
+
+
+def лист():
+    """Число правок в таблице README совпадает с edits.py."""
+    беда = []
+    with open(os.path.join(ЗДЕСЬ, 'README.md'), encoding='utf8') as f:
+        t = f.read()
+    for р in РЕШЕНИЯ:
+        if р:
+            n = sum(п['реш'] == р for п in ПРАВКИ)
+            if not re.search(rf'^\| \*\*{р}\*\* \|.*\| {n} \|$', t, flags=re.M):
+                беда.append(f'README: у решения {р} должно стоять {n} правок')
+    return беда
+
+
+def счёт_в_листе():
+    f = os.path.join(ЗДЕСЬ, 'README.md')
+    with open(f, encoding='utf8') as r:
+        t = r.read()
+    for р in РЕШЕНИЯ:
+        n = sum(п['реш'] == р for п in ПРАВКИ)
+        t = re.sub(rf'^(\| \*\*{р}\*\* \|.*\|) \d+ \|$', rf'\g<1> {n} |', t, flags=re.M)
+    with open(f, 'w', encoding='utf8') as w:
+        w.write(t)
 
 
 def собрать_главу(гл, решения):
@@ -148,7 +172,7 @@ def main():
     p.add_argument('--out')
     p.add_argument('--bez', default='', help='номера отвергнутых решений через запятую')
     a = p.parse_args()
-    беда = проверка()
+    беда = проверка() + ([] if a.pravki else лист())
     for б in беда:
         print('ОШИБКА', б)
     if беда:
@@ -158,7 +182,8 @@ def main():
     print(f'Правок {len(ПРАВКИ)}, решений {len(РЕШЕНИЯ) - 1}; все старые куски на месте, пересечений нет.')
     if a.pravki:
         правки_md()
-        print('pravki.md обновлён')
+        счёт_в_листе()
+        print('pravki.md и числа в README.md обновлены')
     if a.out:
         папка = собрать(a.out, решения)
         h = hashlib.sha256()
