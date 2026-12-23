@@ -82,6 +82,21 @@ def лист():
     return беда
 
 
+def цитаты():
+    """«Цитата» (`глава:строка`) в наших текстах стоит в книге дословно; «…» внутри цитаты — пропуск."""
+    гладко = lambda t: re.sub(r'\s+', ' ', re.sub(r'[*`]', '', t)).lower()
+    беда = []
+    for имя in ('README.md', 'zakon.md', 'smeta.md'):
+        with open(os.path.join(ЗДЕСЬ, имя), encoding='utf8') as f:
+            t = f.read()
+        for m in re.finditer(r'«([^«»]+)»[^«»`\n]{0,40}\(`(\d\d):(\d+)`', t):
+            строка = гладко(строки(m.group(2))[int(m.group(3)) - 1])
+            куски = [гладко(x).strip(' .,;:') for x in m.group(1).split('…') if x.strip()]
+            if not all(x in строка for x in куски):
+                беда.append(f'{имя}: в {m.group(2)}:{m.group(3)} нет слов «{m.group(1)[:70]}»')
+    return беда
+
+
 def счёт_в_листе():
     f = os.path.join(ЗДЕСЬ, 'README.md')
     with open(f, encoding='utf8') as r:
@@ -187,7 +202,7 @@ def main():
     p.add_argument('--odin', action='store_true')
     p.add_argument('--bez', default='', help='номера отвергнутых решений через запятую')
     a = p.parse_args()
-    беда = проверка() + ([] if a.pravki else лист())
+    беда = проверка() + ([] if a.pravki else лист()) + цитаты()
     for б in беда:
         print('ОШИБКА', б)
     if беда:
