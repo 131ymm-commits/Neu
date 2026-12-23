@@ -99,6 +99,27 @@ def цитаты():
     return беда
 
 
+def обязанности():
+    """Число новых обязанностей в README совпадает со списком в zakon.md, §4."""
+    with open(os.path.join(ЗДЕСЬ, 'zakon.md'), encoding='utf8') as f:
+        t = f.read().split('## 4. ')[1]
+    with open(os.path.join(ЗДЕСЬ, 'README.md'), encoding='utf8') as f:
+        л = f.read()
+    счёт, р = {}, None
+    for s in t.split('\n'):
+        m = re.match(r'\*\*Решение (\d+)\.\*\*', s)
+        р = int(m.group(1)) if m else р
+        if re.match(r'\d+\. ', s):
+            счёт[р] = счёт.get(р, 0) + 1
+    m = re.search(r'сверх закона — (\d+)\*\*.*?возьмите ([\d, и]+):.*?Обязанностей тогда (\d+)', л)
+    if not m or not счёт:
+        return ['README: нет строки о числе новых обязанностей']
+    набор = [int(x) for x in re.findall(r'\d+', m.group(2))]
+    надо = (sum(счёт.values()), sum(счёт.get(x, 0) for x in набор))
+    есть = (int(m.group(1)), int(m.group(3)))
+    return [] if надо == есть else [f'README: обязанностей {есть}, а в списке {надо}']
+
+
 def счёт_в_листе():
     f = os.path.join(ЗДЕСЬ, 'README.md')
     with open(f, encoding='utf8') as r:
@@ -204,7 +225,7 @@ def main():
     p.add_argument('--odin', action='store_true')
     p.add_argument('--bez', default='', help='номера отвергнутых решений через запятую')
     a = p.parse_args()
-    беда = проверка() + ([] if a.pravki else лист()) + цитаты()
+    беда = проверка() + ([] if a.pravki else лист()) + цитаты() + обязанности()
     for б in беда:
         print('ОШИБКА', б)
     if беда:
