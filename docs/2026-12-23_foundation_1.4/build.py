@@ -3,6 +3,7 @@
 python3 build.py --check                    — проверка всех правок, книгу не трогает
 python3 build.py --out ПАПКА                — все решения
 python3 build.py --out ПАПКА --bez 4,9      — все, кроме 4 и 9
+python3 build.py --out ПАПКА --odin         — ещё и вся книга одним файлом, чтобы читать
 python3 build.py --pravki                   — обновить pravki.md («было — стало»)
 
 Папка назначения не может лежать внутри репозитория: до согласия автора книга
@@ -133,6 +134,19 @@ def собрать(папка, решения):
     return папка
 
 
+def одним_файлом(папка):
+    """Вся книга подряд: удобно читать с телефона."""
+    куски = []
+    for f in sorted(os.listdir(папка), key=lambda f: (f.startswith('A'), f)):
+        if re.match(r'(\d\d|A1)_.*\.md$', f):
+            with open(os.path.join(папка, f), encoding='utf8') as r:
+                куски.append(r.read().strip())
+    имя = os.path.join(папка, 'Основание_1.4_черновик.md')
+    with open(имя, 'w', encoding='utf8') as w:
+        w.write('\n\n---\n\n'.join(куски) + '\n')
+    return имя
+
+
 def правки_md():
     имя = {гл: os.path.basename(f) for гл, f in ГЛАВЫ.items()}
     вых = ['# «Основание» 1.4: что было и что стало',
@@ -170,6 +184,7 @@ def main():
     p.add_argument('--check', action='store_true')
     p.add_argument('--pravki', action='store_true')
     p.add_argument('--out')
+    p.add_argument('--odin', action='store_true')
     p.add_argument('--bez', default='', help='номера отвергнутых решений через запятую')
     a = p.parse_args()
     беда = проверка() + ([] if a.pravki else лист())
@@ -187,9 +202,11 @@ def main():
     if a.out:
         папка = собрать(a.out, решения)
         h = hashlib.sha256()
-        for f in sorted(os.listdir(папка)):
+        for f in sorted(f for f in os.listdir(папка) if re.match(r'(\d\d|A1)_', f)):
             with open(os.path.join(папка, f), 'rb') as r:
                 h.update(r.read())
+        if a.odin:
+            print('Одним файлом:', одним_файлом(папка))
         print('Собрано:', папка, 'sha256', h.hexdigest()[:16], '· без решений', sorted(без) or 'нет')
 
 
