@@ -1,0 +1,172 @@
+"""Собирает «Основание» 1.4 из 1.3 по принятым решениям и проверяет правки.
+
+python3 build.py --check                    — проверка всех правок, книгу не трогает
+python3 build.py --out ПАПКА                — все решения
+python3 build.py --out ПАПКА --bez 4,9      — все, кроме 4 и 9
+python3 build.py --pravki                   — обновить pravki.md («было — стало»)
+
+Папка назначения не может лежать внутри репозитория: до согласия автора книга
+собирается только наружу.
+"""
+import argparse
+import glob
+import hashlib
+import os
+import re
+import shutil
+import sys
+
+ЗДЕСЬ = os.path.dirname(os.path.abspath(__file__))
+КОРЕНЬ = os.path.dirname(os.path.dirname(ЗДЕСЬ))
+КНИГА = os.path.join(КОРЕНЬ, 'examples/2026-09-24_linguistics_zipf/sources/foundation_1.3/ru')
+ЗАМЕР = os.path.join(КОРЕНЬ, 'docs/2026-12-22_foundation_second_measure.md')
+sys.path.insert(0, ЗДЕСЬ)
+sys.dont_write_bytecode = True
+from edits import ПРАВКИ, РЕШЕНИЯ  # noqa: E402
+
+ГЛАВЫ = {os.path.basename(f)[:2]: f for f in sorted(glob.glob(КНИГА + '/*.md'))}
+
+
+def строки(гл):
+    with open(ГЛАВЫ[гл], encoding='utf8') as f:
+        return f.read().split('\n')
+
+
+def место(п):
+    гл, н = п['место'].split(':')
+    return гл, int(н)
+
+
+def проверка():
+    """Каждый старый кусок стоит в своей строке ровно один раз, куски не пересекаются."""
+    беда, занято = [], {}
+    for i, п in enumerate(ПРАВКИ):
+        гл, н = место(п)
+        L = строки(гл)
+        if п['реш'] not in РЕШЕНИЯ:
+            беда.append(f"{п['место']}: решения {п['реш']} нет в списке")
+        if not 1 <= н <= len(L):
+            беда.append(f"{п['место']}: такой строки нет")
+            continue
+        s = L[н - 1]
+        if п['вид'] == 'вставка':
+            if not s.strip():
+                беда.append(f"{п['место']}: вставка после пустой строки")
+            continue
+        k = s.count(п['было'])
+        if k != 1:
+            беда.append(f"{п['место']}: кусок найден {k} раз: «{п['было'][:70]}»")
+            continue
+        if п['было'] == п['стало']:
+            беда.append(f"{п['место']}: замена ничего не меняет")
+        a = s.index(п['было'])
+        b = a + len(п['было'])
+        for a2, b2, j in занято.get(п['место'], []):
+            if a < b2 and a2 < b:
+                беда.append(f"{п['место']}: правки {j} и {i} пересекаются")
+        занято.setdefault(п['место'], []).append((a, b, i))
+    return беда
+
+
+def собрать_главу(гл, решения):
+    L = строки(гл)
+    замены, вставки = {}, {}
+    for п in ПРАВКИ:
+        if п['реш'] not in решения or место(п)[0] != гл:
+            continue
+        (замены if п['вид'] == 'замена' else вставки).setdefault(место(п)[1], []).append(п)
+    вых = []
+    for н, s in enumerate(L, 1):
+        for п in sorted(замены.get(н, []), key=lambda п: -s.index(п['было'])):
+            a = L[н - 1].index(п['было'])
+            s = s[:a] + п['стало'] + s[a + len(п['было']):]
+        вых.append(s)
+        пред = None
+        for п in вставки.get(н, []):
+            if п['сплошь']:
+                вых.append(п['стало'])
+            else:
+                рядом = пред and пред.startswith('- ') and п['стало'].startswith('- ')
+                if not рядом:
+                    вых.append('')
+                вых.extend(п['стало'].split('\n'))
+            пред = п['стало']
+        if вставки.get(н) and not вставки[н][-1]['сплошь'] and н < len(L) and L[н].strip():
+            вых.append('')
+    return '\n'.join(вых)
+
+
+def собрать(папка, решения):
+    папка = os.path.abspath(папка)
+    if os.path.commonpath([папка, КОРЕНЬ]) == КОРЕНЬ:
+        sys.exit('Папка внутри репозитория: до согласия автора книга собирается только наружу.')
+    os.makedirs(папка, exist_ok=True)
+    for гл, f in ГЛАВЫ.items():
+        with open(os.path.join(папка, os.path.basename(f)), 'w', encoding='utf8') as w:
+            w.write(собрать_главу(гл, решения))
+    if 11 in решения:
+        shutil.copy(ЗАМЕР, os.path.join(папка, 'A1_SECOND_MEASURE.md'))
+    return папка
+
+
+def правки_md():
+    имя = {гл: os.path.basename(f) for гл, f in ГЛАВЫ.items()}
+    вых = ['# «Основание» 1.4: что было и что стало',
+           '',
+           'Файл собран из `edits.py` командой `python3 build.py --pravki`; руками не править. '
+           'Число перед правкой — глава и строка русской версии 1.3. Многоточие значит, что строка '
+           'показана не вся: остальное в ней не меняется.', '']
+    for р, назв in РЕШЕНИЯ.items():
+        свои = [п for п in ПРАВКИ if п['реш'] == р]
+        свои.sort(key=lambda п: место(п))
+        вых += [f'## {р}. {назв}', '', f'Правок: {len(свои)}.', '']
+        for п in свои:
+            гл, н = место(п)
+            s = строки(гл)[н - 1]
+            вых.append(f"**{имя[гл][:-3]}, строка {н}** — {п['зачем']}.")
+            вых.append('')
+            if п['вид'] == 'замена':
+                лево = '' if s.startswith(п['было']) else '… '
+                право = '' if s.endswith(п['было']) else ' …'
+                стало = п['стало'] or '(убрано)'
+                вых.append(f"> *Было:* {лево}{п['было']}{право}".replace('> *Было:* > ', '> *Было:* '))
+                вых.append('>')
+                вых.append(f"> *Стало:* {лево}{стало}{право}".replace('> *Стало:* > ', '> *Стало:* '))
+            else:
+                вых.append('> *Новое, после этой строки:*')
+                вых.append('>')
+                вых += ['> ' + t if t else '>' for t in п['стало'].split('\n')]
+            вых.append('')
+    with open(os.path.join(ЗДЕСЬ, 'pravki.md'), 'w', encoding='utf8') as w:
+        w.write('\n'.join(вых))
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--check', action='store_true')
+    p.add_argument('--pravki', action='store_true')
+    p.add_argument('--out')
+    p.add_argument('--bez', default='', help='номера отвергнутых решений через запятую')
+    a = p.parse_args()
+    беда = проверка()
+    for б in беда:
+        print('ОШИБКА', б)
+    if беда:
+        sys.exit(1)
+    без = {int(x) for x in re.findall(r'\d+', a.bez)}
+    решения = set(РЕШЕНИЯ) - без
+    print(f'Правок {len(ПРАВКИ)}, решений {len(РЕШЕНИЯ) - 1}; все старые куски на месте, пересечений нет.')
+    if a.pravki:
+        правки_md()
+        print('pravki.md обновлён')
+    if a.out:
+        папка = собрать(a.out, решения)
+        h = hashlib.sha256()
+        for f in sorted(os.listdir(папка)):
+            with open(os.path.join(папка, f), 'rb') as r:
+                h.update(r.read())
+        print('Собрано:', папка, 'sha256', h.hexdigest()[:16], '· без решений', sorted(без) or 'нет')
+
+
+if __name__ == '__main__':
+    main()
