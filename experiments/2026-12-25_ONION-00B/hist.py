@@ -81,13 +81,13 @@ def is_platform(name):
 
 def imports(lang, line, inner):
     """внешние имена в строке импорта: для Kotlin и Java - полное имя, для остальных - имя модуля; свои отбрасываются.
-    inner: pk - корни пакетов Kotlin и Java, man - имена из файлов сборки, fs - имена своих папок и файлов"""
+    inner: pk - корни пакетов Kotlin и Java, decl - объявленные пакеты целиком (нужны, когда свой код лежит под корнем платформы, например com.android.launcher3), man - имена из файлов сборки, fs - имена своих папок и файлов"""
     if lang == 'jvm':
         m = JVM.match(line)
         if not m or '.' not in m[2]: return []
         n = m[2]
         if m[1] and not m[3]: n = n.rsplit('.', 1)[0]          # import static a.B.c -> a.B
-        return [] if root2(n) in inner['pk'] else [n + ('.*' if m[3] else '')]
+        s = n.split('.'); return [] if root2(n) in inner['pk'] or any('.'.join(s[:k]) in inner['decl'] for k in range(2, len(s) + bool(m[3]))) else [n + ('.*' if m[3] else '')]
     if lang == 'go':
         m = re.match(r'^\s*(?:import\s+)?(?:[\w.]+\s+)?"([\w.\-/~]+)"\s*(?://.*)?$', line)
         if not m or any(m[1] == i or m[1].startswith(i + '/') for i in inner['man']): return []
@@ -137,7 +137,7 @@ def tree(repo, rev):
 full = lambda l: bool(l.strip())
 def scan(repo, rev, inner=None):
     """состав дерева: непустые строки каждого файла кода, порождённые файлы по заголовку, скрипты без расширения, пакеты, внешние имена"""
-    fs = tree(repo, rev); want = {}; o = dict(n={}, gen=set(), extra=set(), pk=set(), sym=set(), names=set())
+    fs = tree(repo, rev); want = {}; o = dict(n={}, gen=set(), extra=set(), pk=set(), decl=set(), sym=set(), names=set())
     for p, s, n in fs:
         q = p.split('/'); o['names'].update(q[:-1]); o['names'].add(os.path.splitext(q[-1])[0]); k = kind(p)
         if n > MAX_BLOB: continue
@@ -152,7 +152,9 @@ def scan(repo, rev, inner=None):
         if kind(p, extra={p}) == 'own' and any(GENHEAD.search(x) for x in [x for x in t[:12] if full(x)][:5]): o['gen'].add(p)
         o['n'][p] = sum(map(full, t)); g = lang_of(p)
         if kind(p, extra={p}) != 'own' or p in o['gen']: continue
-        if g == 'jvm': o['pk'].update(root2(m[1]) for m in [next(filter(None, map(PKG.match, t[:60])), None)] if m)
+        if g == 'jvm':
+            m = next(filter(None, map(PKG.match, t[:60])), None)
+            if m: o['pk'].add(root2(m[1])); o['decl'].add(m[1])
         if inner:
             for x in t: o['sym'].update(imports(g, x, inner))
     return o
@@ -168,9 +170,9 @@ def sizes(sc, gen, extra):
 
 def inner_names(repo, revs, scans):
     """свои имена: корни пакетов из объявлений package; имена из go.mod, pubspec.yaml, Cargo.toml, package.json; папки и файлы"""
-    I = dict(pk=set(), man=set(), fs=set())
+    I = dict(pk=set(), decl=set(), man=set(), fs=set())
     for sc in scans:
-        I['pk'] |= {k for k in sc['pk'] if not is_platform(k)}; I['fs'] |= {n.replace('-', '_') for n in sc['names']} - {'std', 'core', 'alloc'}
+        I['pk'] |= {k for k in sc['pk'] if not is_platform(k)}; I['decl'] |= sc['decl']; I['fs'] |= {n.replace('-', '_') for n in sc['names']} - {'std', 'core', 'alloc'}
     for rev in revs:
         for p, s, n in tree(repo, rev):
             b = os.path.basename(p)
