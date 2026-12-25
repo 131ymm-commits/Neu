@@ -1,0 +1,238 @@
+начало: 2026-12-25T14:15:52Z
+GITHUB_SHA=663f132b8b38caf3988c343971edb478f7a8f72a GITHUB_RUN_ID=51798059556
+git version 2.56.1
+Python 3.13.18
+4
+/dev/root       145G   61G   85G  42% /
+660a83457eb1938c39d38b6f29ca134c77aa17e1bfa0723834da7a7745249c04  ./analyze.py
+dfe732389369695eefc601e207fd7b0a8233f0c582512fe3d8a9ddbc6d42feb1  ./catalog.py
+1d32b454433b88d0d9126e7d96521a2811d09856e6f965e6b75aba05278258d0  ./coverage.py
+1e40f540fa833e7e31cd853f5f3c7d07cae1c03590d12f70e975b36a8038b1d1  ./expect.py
+2d48b07c3d2e5318edabd0afc9854e86f2524f681f0ae5f999ccb81981ee73c8  ./hist.py
+adbd78df77db837280343918d6801dc9989f894f04a915ef2dd691c35200701b  ./look.py
+89a8b6023a0fc332f70863f385e46e44f62037659d5f5b00335284bfc330bb8d  ./make_sample.py
+9d499ee6dd70ed677cfee17ba2556fccc054a47dc5dd50e30999f0826c964dfb  ./marked.py
+91fc7bfe95dd5cb46728fa1c5cd9f99ca266299a91ee90b59787487c952aee00  ./mutants.py
+76a720f43792a5a8dedbfa7d4d3693b4eb81bb2da5aea47f16e81cbcee04bb41  ./run_shard.py
+1248587cd398004e762f1645838943e0e13c2fb31c19e28563a79a7fa7907266  ./second.py
+261c21c8031986e54c07e1426d1fbdf52b9e56f24612be0e5748ed0776988612  ./tables.py
+278a90e8f2c8e2e1d16c581bc1aca98d6f4e0df376dbcf9574431644a870e5be  ./test_analyze.py
+b05a32f63526be8951b3521b19809cce52b117800f5341091184f2359d75671a  ./test_hist.py
+36135f28ce2c16fea3dadd949fc82d71208e5ecf0a7f6e07e2a1c58034aacdbe  ./sample.json
+094758ee44dd29948f8748e7d2f21a9c7565e564ecc47bbbd11255b569d1bda6  ./sample_pilot.json
+9b3019ee95c8b7275591399392799269889e18f6b2ee7a5c0e61d3c6d3ce8723  ./sets.json
+aadce275baba1fbc3a213ec822b198e0906dea74427add40cf5ab5a532df61be  PLAN.md
+всё сошлось: 199 сверок
+всё сошлось: 83 сверок; накрытие 55/60
+1/210 android org.billthefarmer.specie: сочтено, 0.6 с
+2/210 cli intermodal: сочтено, 0.6 с
+3/210 cli xdelta: размер вне границ, 1.2 с
+4/210 android com.apps.adrcotfas.goodtime: размер вне границ, 2.8 с
+5/210 cli generate-json-schema: сочтено, 0.4 с
+6/210 android com.guozhigq.pilipala: сочтено, 3.3 с
+7/210 android com.frabon.captainslog: нет истории до начала окна, 0.3 с
+8/210 cli vuls: размер вне границ, 2.0 с
+9/210 android com.leestarb.fourthtools: сочтено, 0.8 с
+10/210 android com.github.notizklotz.derbunddownloader: сочтено, 0.9 с
+11/210 android io.github.xtratter.appshelf: нет истории до начала окна, 0.4 с
+12/210 android de.leverbursche.meinegleitzeitapp: нет истории до начала окна, 0.6 с
+13/210 android org.difft.temptalk: сбой: RuntimeError: clone: fatal: could not read Username for 'https://github.com': terminal prompts disabled, 0.2 с
+14/210 cli docker-compose: сочтено, 11.4 с
+15/210 android me.gloeckl.fallasleep: размер вне границ, 0.3 с
+16/210 android com.aaronroberts.naturesmusic: нет истории до начала окна, 4.6 с
+17/210 cli hashcat: размер вне границ, 16.3 с
+18/210 android com.minimalisticapps.priceconverter: сочтено, 0.7 с
+19/210 android com.cweb.messenger: сочтено, 6.4 с
+20/210 cli fprettify: сочтено, 1.6 с
+21/210 android com.garfiec.librechat: нет истории до начала окна, 6.1 с
+22/210 android com.googlecode.gogodroid: сочтено, 1.1 с
+23/210 android daniel_32.flexiblewallpaper: размер вне границ, 0.7 с
+24/210 android io.github.nofuturekid.nova: нет истории до начала окна, 0.7 с
+25/210 cli git-cinnabar: сочтено, 2.4 с
+26/210 cli inadyn: сочтено, 1.4 с
+27/210 cli tombi: сочтено, 27.5 с
+28/210 android org.forthecommunity.torrentsdigger: сочтено, 2.4 с
+29/210 android com.fpf.smartscan: сочтено, 7.3 с
+30/210 android com.lfjsoftworks.drift: нет истории до начала окна, 0.7 с
+31/210 android com.skohscripts.kairos: нет истории до начала окна, 3.2 с
+32/210 android eu.imouto.hupl: сочтено, 1.0 с
+33/210 android io.github.Prestgg.oxu: нет истории до начала окна, 0.6 с
+34/210 android com.paranoiaworks.unicus.android.sse: сочтено, 4.9 с
+35/210 android io.github.dcmcand.gymlog: нет истории до начала окна, 0.2 с
+36/210 android de.moekadu.metronome: сочтено, 1.1 с
+37/210 android de.cyb3rko.pincredible: сочтено, 0.6 с
+38/210 android org.tfv.deskflow: сочтено, 1.0 с
+39/210 android indi.dmzz_yyhyy.lightnovelreader: сочтено, 8.0 с
+40/210 android it.fast4x.rimusic: сочтено, 35.2 с
+41/210 cli tabiew: сочтено, 5.8 с
+42/210 android com.twoeightnine.root.xvii: сочтено, 2.3 с
+43/210 android com.adilhanney.no_more_background: сочтено, 7.1 с
+44/210 cli technitium-dns: размер вне границ, 2.4 с
+45/210 cli gita: сочтено, 0.6 с
+46/210 android com.akansh.fileserversuit: сочтено, 4.1 с
+47/210 android de.stephanlindauer.criticalmaps: сочтено, 2.1 с
+48/210 android com.willian.willdo: нет истории до начала окна, 0.6 с
+49/210 cli imapsync: сочтено, 2.1 с
+50/210 cli mdfried: размер вне границ, 1.4 с
+51/210 cli libcyaml: сочтено, 0.9 с
+52/210 cli splint: размер вне границ, 2.7 с
+53/210 android com.saad_khan_rind.atmosphere_effect: нет истории до начала окна, 2.1 с
+54/210 cli cqlkit: сочтено, 0.3 с
+55/210 android net.viggers.zade.wallpaper: сочтено, 0.5 с
+56/210 cli subliminal: сочтено, 3.2 с
+57/210 cli jqfmt: сочтено, 0.4 с
+58/210 cli kew: сочтено, 10.4 с
+59/210 android net.kaltner.LoanPro: нет истории до начала окна, 0.4 с
+60/210 android ca.rmen.android.frenchcalendar: сочтено, 0.7 с
+61/210 android org.fossify.calendar: сочтено, 7.7 с
+62/210 android co.xplat.husk: нет истории до начала окна, 0.4 с
+63/210 android com.muslimtechnet.lanelexicon: нет истории до начала окна, 0.4 с
+64/210 android dev.encgallery: нет истории до начала окна, 0.8 с
+65/210 android com.folio.reader: нет истории до начала окна, 0.5 с
+66/210 android com.komodoplatform.komodowallet: сочтено, 7.9 с
+67/210 android com.celzero.bravedns: сочтено, 23.6 с
+68/210 android com.al.countforme: нет истории до начала окна, 1.0 с
+69/210 cli gopass: размер вне границ, 1.9 с
+70/210 android io.github.z3r0c00l_2k.aquadroid: сочтено, 0.3 с
+71/210 android com.goushik.upiwallet: нет истории до начала окна, 1.3 с
+72/210 cli qo: сочтено, 1.0 с
+73/210 android com.drip: сочтено, 2.7 с
+74/210 android com.teakids.app: нет истории до начала окна, 0.5 с
+75/210 android webtor.app: нет истории до начала окна, 2.2 с
+76/210 cli asdf: сочтено, 1.5 с
+77/210 cli fnm: сочтено, 1.2 с
+78/210 android org.zamedev.gloomydungeons2.opensource: сочтено, 2.9 с
+79/210 cli operator-sdk: размер вне границ, 3.7 с
+80/210 cli bup: сочтено, 3.6 с
+81/210 cli logswan: сочтено, 0.3 с
+82/210 android com.jordanadema.nebula: нет истории до начала окна, 0.5 с
+83/210 android org.crazydan.studio.app.ime.kuaizi: сочтено, 5.3 с
+84/210 android com.nextcloud.android.beta: сочтено, 61.9 с
+85/210 android com.buge.appmanager: нет истории до начала окна, 4.2 с
+86/210 cli miller: размер вне границ, 16.5 с
+87/210 android com.kryptos.android: нет истории до начала окна, 2.0 с
+88/210 cli go-librespot: сочтено, 2.6 с
+89/210 android org.andstatus.todoagenda: сочтено, 3.9 с
+90/210 android com.theskillapp.skillapp: сочтено, 3.9 с
+91/210 cli dnsglobe: нет истории до начала окна, 0.5 с
+92/210 cli jtbl: размер вне границ, 0.8 с
+93/210 android com.vicolo.chrono: сочтено, 3.9 с
+94/210 android com.prof18.feedflow: сочтено, 53.5 с
+95/210 android org.softcatala.traductor: сочтено, 0.5 с
+96/210 android com.best.deskclock: сочтено, 27.2 с
+97/210 cli nvimpager: сочтено, 0.5 с
+98/210 android me.proton.echophenomena.recordplayreverse: размер вне границ, 0.3 с
+99/210 cli mailcatcher: сочтено, 0.7 с
+100/210 android com.opencamera_sensors.app: сочтено, 4.6 с
+101/210 android com.improvement_roll: сочтено, 1.0 с
+102/210 cli phoronix-test-suite: размер вне границ, 7.8 с
+103/210 android org.qownnotes.mobile: нет истории до начала окна, 1.0 с
+104/210 android io.librehealth.toolkit.cost_of_care: сбой: RuntimeError: clone: fatal: could not read Username for 'https://gitlab.com': terminal prompts disabled, 0.5 с
+105/210 cli csvtk: сочтено, 2.3 с
+106/210 cli scalariform: сочтено, 1.2 с
+107/210 android de.qso.again: нет истории до начала окна, 3.0 с
+108/210 cli ugrep: размер вне границ, 13.4 с
+109/210 cli dive: сочтено, 3.0 с
+110/210 android de.micmun.android.deufeitage: сочтено, 4.9 с
+111/210 cli sqlfmt: сочтено, 4.6 с
+112/210 android io.github.halilkhrmn.dpimech: нет истории до начала окна, 0.9 с
+113/210 android net.carcoop.app: нет истории до начала окна, 1.5 с
+114/210 android com.geecee.escapelauncher: сочтено, 12.0 с
+115/210 android cat.naval.florae: сочтено, 0.9 с
+116/210 cli csshx: сочтено, 0.5 с
+117/210 android hpl.apps.android.math: нет истории до начала окна, 0.3 с
+118/210 android felixwiemuth.simplereminder: сочтено, 1.3 с
+119/210 cli sqlc: размер вне границ, 5.3 с
+120/210 cli kustomize: размер вне границ, 8.6 с
+121/210 android com.sunilpaulmathew.translator: сочтено, 0.7 с
+122/210 cli snakefmt: сочтено, 1.2 с
+123/210 android org.sasehash.burgerwp: сочтено, 1.1 с
+124/210 cli python-yq: сочтено, 0.7 с
+125/210 cli keychain: сочтено, 1.5 с
+126/210 cli reveal-md: сочтено, 0.8 с
+127/210 cli cargo-generate: сочтено, 2.5 с
+128/210 android com.nicolasbrailo.vlcfreemote: сочтено, 0.5 с
+129/210 android uk.openvk.android.legacy: сочтено, 13.1 с
+130/210 cli difftastic: размер вне границ, 135.5 с
+131/210 android io.github.starboardhome.nomaddays: нет истории до начала окна, 0.8 с
+132/210 android com.dynamite.heaterrc: сочтено, 0.4 с
+133/210 android com.plexer0.nitter: сбой: RuntimeError: clone: fatal: could not read Username for 'https://gitlab.com': terminal prompts disabled, 0.3 с
+134/210 cli sdns: сочтено, 5.3 с
+135/210 cli torf-cli: сочтено, 0.4 с
+136/210 android net.micode.soundrecorder: сочтено, 0.3 с
+137/210 android me.mudkip.moememos: сочтено, 1.7 с
+138/210 cli ormolu: сочтено, 1.2 с
+139/210 android com.vakarux.instadownload: сочтено, 0.8 с
+140/210 cli hawkeye: сочтено, 1.1 с
+141/210 android es.usc.citius.servando.calendula: сочтено, 1.5 с
+142/210 android com.GTP.eveminer: сбой: RuntimeError: clone: fatal: could not read Username for 'https://github.com': terminal prompts disabled, 0.3 с
+143/210 android com.theforeveriris.simplevoicetool: нет истории до начала окна, 1.0 с
+144/210 cli pocsuite3: сочтено, 0.9 с
+145/210 android app.status.mobile: сочтено, 110.8 с
+146/210 android com.poppingmoon.aria: сочтено, 29.4 с
+147/210 android de.huppke.questlog: нет истории до начала окна, 1.1 с
+148/210 android net.pgaskin.cmus.android: нет истории до начала окна, 0.5 с
+149/210 android ua.com.radiokot.lnaddr2invoice: сочтено, 0.5 с
+150/210 android org.astonbitecode.rustkeylock: сочтено, 0.7 с
+151/210 cli steampipe: размер вне границ, 1.9 с
+152/210 android com.kitsumed.shizucallrecorder: нет истории до начала окна, 0.6 с
+153/210 android com.ivanovsky.passnotes: сочтено, 3.0 с
+154/210 android fr.luteal.app: нет истории до начала окна, 2.4 с
+155/210 cli dockcheck: размер вне границ, 0.5 с
+156/210 cli fail2ban: сочтено, 3.2 с
+157/210 android com.github.stsaz.phiola: сочтено, 3.6 с
+158/210 cli xc: сочтено, 0.5 с
+159/210 android dev.mage.age: нет истории до начала окна, 0.3 с
+160/210 android com.imgedt.app: нет истории до начала окна, 1.3 с
+161/210 cli rapidyaml: сочтено, 6.9 с
+162/210 android open.com.permissionsmanager: сочтено, 0.8 с
+163/210 android org.sugr.gearshift: сочтено, 1.1 с
+164/210 cli docker-gen: сочтено, 1.4 с
+165/210 android org.arkikeskus.launcher: нет истории до начала окна, 1.4 с
+166/210 android com.akdev.nofbeventscraper: сочтено, 0.5 с
+167/210 cli mbw: размер вне границ, 0.3 с
+168/210 android net.pgaskin.windy: сочтено, 1.5 с
+169/210 android com.trapplab.nfc_radio: нет истории до начала окна, 0.6 с
+170/210 android ai.susi: сочтено, 1.2 с
+171/210 android de.bernd.bikalo: размер вне границ, 2.0 с
+172/210 android app.weave: нет истории до начала окна, 10.0 с
+173/210 android dev.xitee.sleeptimer: нет истории до начала окна, 0.3 с
+174/210 android pc.javier.seguime: сочтено, 1.0 с
+175/210 cli mox: размер вне границ, 2.5 с
+176/210 android com.rr.numio: нет истории до начала окна, 0.8 с
+177/210 android com.github.howeyc.crocgui: сочтено, 1.5 с
+178/210 android de.huttersoft.mightyalarmclock: сочтено, 11.8 с
+179/210 android org.billthefarmer.accordion: сочтено, 1.2 с
+180/210 cli pass-import: сочтено, 1.3 с
+181/210 android com.hardbacknutter.sshd: сочтено, 11.5 с
+182/210 cli freetds: размер вне границ, 6.3 с
+183/210 cli zns: размер вне границ, 0.8 с
+184/210 android com.example.journal: сочтено, 0.9 с
+185/210 android com.claha.showtimeremote: сочтено, 0.3 с
+186/210 android org.equeim.tremotesf: сочтено, 3.5 с
+187/210 cli mail-deduplicate: сочтено, 3.2 с
+188/210 android fr.miximum.napply: сочтено, 0.3 с
+189/210 android org.schabi.newpipe.localserver: сочтено, 15.8 с
+190/210 cli pass-otp: размер вне границ, 0.3 с
+191/210 android org.sirekanyan.outline: сочтено, 1.0 с
+192/210 android com.nvllz.piggsy: сочтено, 1.1 с
+193/210 cli cjson: сочтено, 0.7 с
+194/210 android org.billthefarmer.diary: сочтено, 0.7 с
+195/210 android com.nvllz.stepsy: сочтено, 2.0 с
+196/210 cli upmd: нет истории до начала окна, 0.4 с
+197/210 android com.bote.app: нет истории до начала окна, 0.3 с
+198/210 android com.procrastimax.birthdaybuddy: сочтено, 0.9 с
+199/210 cli percol: сочтено, 0.3 с
+200/210 cli discount: сочтено, 0.7 с
+201/210 cli dfmt: сочтено, 0.8 с
+202/210 android com.example.poleidoscope: сочтено, 1.0 с
+203/210 android com.mkulesh.onpc: сочтено, 4.0 с
+204/210 android io.github.dorumrr.de1984: сочтено, 3.6 с
+205/210 cli feishu2md: сочтено, 0.6 с
+206/210 cli falco: размер вне границ, 2.5 с
+207/210 android kshib.raven: сочтено, 1.4 с
+208/210 android com.bluesound.bluesoundplayer: сочтено, 9.6 с
+209/210 android neth.iecal.curbox: сочтено, 8.0 с
+210/210 cli teleport: размер вне границ, 40.9 с
+итог части 7 из 12 {'нет истории до начала окна': 45, 'сочтено за 3 г.': 113, 'сочтено за 1 г.': 9, 'размер вне границ': 29, 'сочтено за 2 г.': 10, 'сбой': 4} | время программ, с: 1050 | файл, байт: 710912
+конец: 2026-12-25T14:20:45Z
