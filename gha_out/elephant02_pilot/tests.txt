@@ -8,4 +8,6 @@
 сошлось: verdict 
 сошлось: stat 
 сошлось: margin 
+сошлось: outlier 
+сошлось: level 
 сошлось: ask 
