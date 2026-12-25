@@ -314,6 +314,20 @@ class Chain(unittest.TestCase):
             self.assertEqual(self.run_stub('ideal', d), 0)
             self.assertEqual(A.analyze(self.CFG, d)['incomplete'], {})
 
+    def test_share(self):
+        """Сторож лимита подписки: при доле ниже предела и без сообщения CLI прогон идёт, на пределе новые вызовы не начинаются."""
+        with tempfile.TemporaryDirectory() as d:
+            ok = dict(status='ответ', result='x', out=1, inp=1, cost=0.0, models=[])
+            c = R.Calls(d, 100, 'm', 2, lambda key, prompt, effort: dict(ok))
+            for share in ({}, {'five_hour': None}, {'five_hour': 0.84, 'seven_day': 0.99}):
+                c.guard(share, 0.85)
+            self.assertEqual(c.call('1|1|one:low|1', 'p', 'low'), 'x')
+            c.guard({'five_hour': 0.85}, 0.85)
+            with self.assertRaises(R.Stop):
+                c.call('2|1|one:low|1', 'p', 'low')
+            self.assertEqual(c.call('1|1|one:low|1', 'p', 'low'), 'x')            # готовый ответ отдаётся и после остановки
+            self.assertEqual(keys_of(d), ['1|1|one:low|1'])
+
     def test_status_blind(self):
         """Сводка до анализа не меняется, если подменить все ответы: точность и уверенность через неё не видны."""
         with tempfile.TemporaryDirectory() as d:

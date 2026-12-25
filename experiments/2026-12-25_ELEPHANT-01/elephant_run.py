@@ -17,7 +17,9 @@ drop — председатель без записки j (drop1…drop4) для
 повторяются: продолжение с места — та же команда. Счётчик: сумма цен всех строк DIR; при сумме не меньше --limit новые вызовы не начинаются.
 Сбой связи или лимита (нет ни одного токена выхода) — до четырёх попыток с паузой. Ответ, который остановила защита модели (stop_reason
 refusal или вторая реплика CLI, где нет ни записки, ни JSON), — тоже не ответ на поручение: та же попытка заново, без паузы, до четырёх
-раз; каждая такая остановка остаётся в журнале и в счётчике трат. Любой другой ответ с токенами окончателен, даже если он негодный."""
+раз; каждая такая остановка остаётся в журнале и в счётчике трат. Любой другой ответ с токенами окончателен, даже если он негодный.
+Сторож лимита подписки (--share 0.85): каждые две минуты крошечный вызов, в ответ на который CLI сообщает долю пятичасового окна; дошла до предела —
+новые вызовы не начинаются, начатые доводятся до конца, код 3. Ответов голов сторож не читает."""
 import argparse
 import concurrent.futures as cf
 import itertools
@@ -42,6 +44,20 @@ QUOTA = re.compile(r"hit your .{0,20}limit|usage limit reached", re.I)
 
 class Stop(Exception):
     pass
+
+
+def usage(env, cwd, model):
+    """Доли лимита подписки по сообщению CLI: {'five_hour': 0.16, 'seven_day': 0.6}. CLI ничего не сообщил — пустой словарь."""
+    cmd = ['claude', '-p', '--tools', '', '--setting-sources', '', '--strict-mcp-config', '--no-session-persistence', '--model', model,
+           '--output-format', 'stream-json', '--verbose']
+    try:
+        p = subprocess.run(cmd, input='Reply with the word ok.', capture_output=True, text=True, cwd=cwd, env=env, timeout=60)
+    except subprocess.TimeoutExpired:
+        return {}
+    for x in p.stdout.splitlines():
+        if '"rate_limit_event"' in x:
+            return {k: v.get('utilization') for k, v in (json.loads(x)['rate_limit_info'].get('unifiedWindows') or {}).items()}
+    return {}
 
 
 class Calls:
@@ -110,6 +126,12 @@ class Calls:
             # запиской или с JSON (так же CLI продолжает ответ длиннее предела выхода) — обычный ответ.
             return dict(rec, status='остановлен защитой', reason=str(d.get('result'))[:120])
         return dict(rec, status='ответ')
+
+    def guard(self, share, top):
+        """Остановиться до исчерпания лимита подписки: доля пятичасового окна дошла до top."""
+        if (share.get('five_hour') or 0) >= top:
+            with LOCK:
+                self.stopped = self.stopped or f"доля пятичасового лимита подписки {share['five_hour']} при пределе {top}"
 
     def call(self, key, prompt, effort):
         if key in self.done:
@@ -221,6 +243,7 @@ def main(argv=None):
     ap.add_argument('--workers', type=int, default=8)
     ap.add_argument('--model', default='claude-haiku-5-5')
     ap.add_argument('--stub')
+    ap.add_argument('--share', type=float, help='предельная доля пятичасового лимита подписки, например 0.85')
     a = ap.parse_args(argv)
     tasks = plan(a)
     for _, _, _, arms in tasks:
@@ -233,7 +256,17 @@ def main(argv=None):
         assert all(x[2] == tasks[0][2] for x in tasks), 'заглушка знает один мир'
     c = Calls(a.out, a.limit, a.model, a.workers, stub)
     print(f'задач: {len(tasks)} | готовых вызовов: {len(c.done)} | потрачено до старта: {c.spent:.4f} $ | предел: {a.limit} $ | CLI: {c.cli}', flush=True)
-    t0, bad = time.time(), []
+    t0, bad, end = time.time(), [], threading.Event()
+
+    def watch():
+        while True:
+            u = usage(c.env, c.cwd, a.model)
+            print(f'{time.time() - t0:7.0f} с | лимит подписки: {u} | вызовов {len(c.done)} | {c.spent:.4f} $', flush=True)
+            c.guard(u, a.share)
+            if end.wait(120):
+                return
+    if a.share and not stub:
+        threading.Thread(target=watch, daemon=True).start()
     # внешний пул — задачи, внутренний — вызовы; число одновременных вызовов держит семафор
     with cf.ThreadPoolExecutor(64) as pool, cf.ThreadPoolExecutor(max(2, a.workers)) as outer:
         fs = {outer.submit(lambda s, f, w, arms: task_jobs(c, pool, W.make(s, fill=f, **w), arms), *x): x[:2] for x in tasks}
@@ -244,6 +277,7 @@ def main(argv=None):
                 bad.append((fs[f], str(e)))
             if n % 10 == 0 or n == len(fs):
                 print(f'{time.time() - t0:7.0f} с | задач {n}/{len(fs)} | вызовов {len(c.done)} | {c.spent:.4f} $', flush=True)
+    end.set()
     if bad:
         print('ОСТАНОВКА:', len(bad), 'задач не закончены; причина:', bad[0][1], flush=True)
     return 3 if bad else 0
