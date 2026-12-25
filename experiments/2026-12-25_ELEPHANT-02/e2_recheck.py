@@ -173,6 +173,21 @@ def main():
         wt = WEIGHTS['T7'][1]
         left = np.array([[1.0, sum((1 if c == 'order' else -1) * x[c, r]['g'] / 2 for c in Q.CUTS for r in ('none1', 'none2'))] for x in full])
         need(close(more['T7_equal_gap']['rest'], float(np.linalg.lstsq(left, np.array([sum(w * x[cell]['p'] for cell, w in wt.items()) for x in full]), rcond=None)[0][0])), 'T7 при равных отрывах')
+    # T7 при равной исходной уверенности: общий наклон внутри групп (Фриш — Во), коэффициент — разность средних подъёмов с поправкой на разность уровней
+    got = []
+    for a_, b_ in (('none1', 'none2'), ('none2', 'none1')):
+        L_, U_ = {c: arr(c, a_, 'p') for c in Q.CUTS}, {c: arr(c, 'whole', 'p') - arr(c, b_, 'p') for c in Q.CUTS}
+        down = sum(((L_[c] - L_[c].mean()) ** 2).sum() for c in Q.CUTS)
+        k_ = sum(((L_[c] - L_[c].mean()) * (U_[c] - U_[c].mean())).sum() for c in Q.CUTS) / down if down else 0.0
+        got.append(U_['link'].mean() - U_['order'].mean() - k_ * (L_['link'].mean() - L_['order'].mean()))
+    need(not down or close(more['T7_equal_level']['diff'], float(np.mean(got)), 1e-5), 'T7 при равной исходной уверенности')
+    pull = lambda c, r, z: np.array([x[c, r][z] for x in full])
+    rho = lambda u_, v_: float(np.cov(u_, v_)[0, 1] / math.sqrt(np.var(u_, ddof=1) * np.var(v_, ddof=1))) if np.ptp(u_) > 0 and np.ptp(v_) > 0 else 0.0
+    for c in Q.CUTS:
+        need(close(more['T8_within'][c]['diff'], rho(pull(c, 'none1', 'p') + pull(c, 'none2', 'p'), pull(c, 'none1', 'g') + pull(c, 'none2', 'g'))), f'связь с отрывом внутри {c}')
+    for a_, b_ in (('none1', 'none2'), ('none2', 'none1')):
+        need(close(more['T8_cross'][f'{a_}/{b_}'] or 0.0, rho(pull('order', a_, 'p') - pull('link', a_, 'p'), pull('order', b_, 'g') - pull('link', b_, 'g'))), f'перекрёстная связь {a_}/{b_}')
+    need(close(more['T7_other_phrase']['diff'], float((arr('link', 'cut', 'p') - arr('order', 'cut', 'p')).mean() - (arr('link', 'none1', 'p') + arr('link', 'none2', 'p') - arr('order', 'none1', 'p') - arr('order', 'none2', 'p')).mean() / 2)), 'T7 для фразы «разрезаны»')
     cue = {c: np.array([sum(re.split(r'[^a-z]+', P.parse_note(first[f'{s}|{Q.FILL}|{c}:{Q.EFFORT}|h{j}']['result'])[0].lower()).count(z) for j in range(1, 5) for z in ('if', 'unless')) for s in rows]) for c in Q.CUTS}
     need(close(more['cue']['right'], float(((cue['order'] >= cfg['cue_threshold']).mean() + (cue['link'] < cfg['cue_threshold']).mean()) / 2)), f'счёт if/unless: {cue}')
     solo = []

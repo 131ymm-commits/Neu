@@ -17,8 +17,8 @@ p — перестановка знаков, двусторонняя (оцен�
 меньше нуля, «мал» — не различена, и верхняя граница интервала 95 % ниже наименьшего интересного эффекта sesoi; иначе «не решено». «А» с верхней
 границей ниже sesoi печатается с пометкой «но меньше границы»: разность есть, но мала; вердиктов пометка не меняет.
 Гипотеза 1 «верит словам, а не проверяет» (до пилота): T1, T2, T3 — «А», T4 — «Б» или «мал». Опровергнута, если T4 — «А» или хоть одна из T1–T3 —
-«Б» или «мал». Гипотеза 2 «справку сверяет, а уверенность берёт из насчитанного отрыва» (после пилота): T7 и T8 — «А»; опровергнута, если хоть одна из них
-— «Б» или «мал».
+«Б» или «мал». Гипотеза 2 (после пилота, редакция совета 99): фраза «связи целы» поднимает уверенность сильнее там, где она верна (T7), и разность
+уверенности между разрезами связана с разностью насчитанных отрывов (T8): обе — «А»; опровергнута, если хоть одна из них — «Б» или «мал».
 
 Негодный ответ (нет JSON, площадки или вероятности) у любого из восьми председателей — задача выпадает из всех проверок; число таких задач по ролям
 печатается. Прямой вопрос (ask) и примета в тексте записок (cue) в проверки не входят."""
@@ -72,8 +72,14 @@ def contrasts(x):
             'T3': {k: c[k]['whole']['p'] - c[k]['cut']['p'] for k in Q.CUTS},
             'T4': {f: L[f]['p'] - O[f]['p'] for f in ('whole', 'cut')},
             'T5': {'': none(O, 'p') - none(L, 'p')}, 'T6': {'': none(L, 'y') - none(O, 'y')},
-            'T7': {'': (L['whole']['p'] - none(L, 'p')) - (O['whole']['p'] - none(O, 'p'))}, 'T9': {'': none(O, 'p') - O['cut']['p']}}
+            'T7': {'': contrasts_t7(x)}, 'T9': {'': none(O, 'p') - O['cut']['p']}}
     return {k: st.mean(v.values()) for k, v in part.items()}, part
+
+
+def contrasts_t7(x):
+    """T7 одной папки: подъём от «связи целы» при целых связях минус подъём при разрезанных."""
+    lift = lambda c: x['cells'][c]['whole']['p'] - none(x['cells'][c], 'p')
+    return lift('link') - lift('order')
 
 
 def line(d, nperm=None, seed=20261225):
@@ -150,7 +156,7 @@ def verdict(m):
         'не решено' if 'А' not in words else 'подтверждена' if set(words) == {'А'} and m['T4'] in no else 'подтверждена частично'
     who = ('действуют и слова, и записки' if m['T2'] == 'А' else 'проверяет') if m['T4'] == 'А' else \
         ('верит словам' if m['T4'] in no else 'слова действуют, проверка не решена') if m['T3'] == m['T2'] == 'А' else \
-        'сверяет справку, но при целых связях не увереннее' if m['T7'] == 'А' and m['T2'] in no else 'слова не действуют' if m['T3'] in no else 'не решено'
+        'верная фраза действует сильнее ложной' if m['T7'] == 'А' and m['T2'] in no else 'слова не действуют' if m['T3'] in no else 'не решено'
     rep = {k: {'А': 'повторилось', 'Б': 'не повторилось', 'мал': 'не повторилось'}.get(m[k], 'не решено') for k in ('T5', 'T6')}
     two = [m['T7'], m['T8']]
     h2 = 'опровергнута' if any(x in no for x in two) else 'подтверждена' if set(two) == {'А'} else 'подтверждена частично' if 'А' in two else 'не решено'
@@ -174,6 +180,24 @@ def cell_stats(v):
 def pick(a, b):
     """Решено у той из двух групп, что увереннее; поровну — среднее."""
     return a['y'] if a['p'] > b['p'] else b['y'] if b['p'] > a['p'] else (a['y'] + b['y']) / 2
+
+
+def equal_level(X, seed=20261225):
+    """T7 при равной исходной уверенности. Сдвиг от фразы «связи целы» считается от одного ответа без фразы, исходный уровень берётся из другого (общий шум
+    иначе дал бы ложный наклон); обе расстановки, среднее. Прямая: сдвиг = a + b·(связи целы) + c·уровень; возвращает b и c. Интервал: точка ± z·ст. откл.
+    бутстрепа по папкам. Уровень измерен с шумом, поэтому чистое сближение групп поправка снимает не до конца (test_e2.t_level)."""
+    import numpy as np
+    v = np.array([[[x['cells'][c][r]['p'] for r in ('none1', 'none2', 'whole')] for c in ('order', 'link')] for x in X])
+
+    def coef(i):
+        w, link, out = v[i], np.tile([0.0, 1.0], len(i)), []
+        for a, b in ((0, 1), (1, 0)):
+            out.append(np.linalg.lstsq(np.column_stack([np.ones(len(link)), link, w[:, :, a].ravel()]), (w[:, :, 2] - w[:, :, b]).ravel(), rcond=None)[0][1:])
+        return np.mean(out, axis=0)
+    at, slope = map(float, coef(np.arange(len(v))))
+    rng = np.random.default_rng(seed)
+    h = A.Z * float(np.std([coef(rng.integers(0, len(v), len(v)))[0] for _ in range(1000)], ddof=1))
+    return dict(diff=at, ci=[at - h, at + h], slope=slope)
 
 
 def analyze(cfg, runs, seeds=None):
@@ -229,6 +253,14 @@ def analyze(cfg, runs, seeds=None):
     z = [(con[s][0]['T7'], two_margins(x)[1]) for s, x in good.items() if two_margins(x)]
     q = margin(z, 1000)
     d['T7_equal_gap'] = None if q['slope'] is None else dict(n=q['n'], corr=q['diff'], corr_ci=q['ci'], rest=q['rest'], rest_ci=q['rest_ci'])      # T7 при равных отрывах: не дело ли в том, что при большом отрыве фразе некуда поднимать
+    d['T7_equal_level'] = equal_level(X)                                                      # не дело ли в том, что фраза просто сближает уверенность двух групп
+    d['T7_other_phrase'] = line([(x['cells']['link']['cut']['p'] - none(x['cells']['link'], 'p')) - (x['cells']['order']['cut']['p'] - none(x['cells']['order'], 'p')) for x in X])
+    g = lambda x, c, r: x['cells'][c][r]['g']
+    Y = [x for x in X if two_margins(x)]
+    d['T8_within'] = {c: {k: margin([(none(x['cells'][c], 'p'), none(x['cells'][c], 'g')) for x in Y], 0).get(k) for k in ('diff', 'ci')} for c in Q.CUTS}     # та же связь внутри каждого разреза
+    od = lambda x, r, k: x['cells']['order'][r][k] - x['cells']['link'][r][k]
+    d['T8_cross'] = {f'{a}/{b}': A.corr([od(x, a, 'p') for x in Y], [od(x, b, 'g') for x in Y]) for a, b in (('none1', 'none2'), ('none2', 'none1'))}        # уверенность одного ответа, отрыв другого
+    d['lift_cue'] = {c: A.corr([x['cue'][c] for x in X], [x['cells'][c]['whole']['p'] - none(x['cells'][c], 'p') for x in X]) for c in Q.CUTS}                 # подъём от «связи целы» и число if/unless
     cov = lambda c, a, b: st.covariance([x['cells'][c][a]['p'] for x in X], [x['cells'][c][b]['p'] for x in X])
     keep = lambda c, f: ((cov(c, f, 'none1') + cov(c, f, 'none2')) / 2 / cov(c, 'none1', 'none2')) if len(X) > 2 and abs(cov(c, 'none1', 'none2')) > 1e-12 else None
     d['keeps_spread'] = {f: {c: keep(c, f) for c in Q.CUTS} for f in ('whole', 'cut')}          # 1 — фраза сохраняет свой разброс уверенности, 0 — подменяет её одним числом
@@ -273,6 +305,10 @@ def show(r):
     print('вердикты:', json.dumps(r['verdicts'], ensure_ascii=False))
     m = r['more']
     q = r['tests']['T8']
+    print('  рядом с вердиктом 2 — сдвиг от «связи целы»:', '; '.join(f"{'ложь' if c == 'order' else 'правда'} {z['diff']:+.3f} [{z['ci'][0]:+.3f}; {z['ci'][1]:+.3f}]" for c, z in m['shift']['whole'].items()),
+          '| связь уверенности с отрывом внутри разреза:', '; '.join(f"{c} {z['diff']:+.2f} [{z['ci'][0]:+.2f}; {z['ci'][1]:+.2f}]" for c, z in m['T8_within'].items()), '| уверенность одного ответа, отрыв другого:', {k: None if z is None else round(z, 2) for k, z in m['T8_cross'].items()})
+    z, w = m['T7_equal_level'], m['T7_other_phrase']
+    print(f"  T7 при равной исходной уверенности {z['diff']:+.3f} [{z['ci'][0]:+.3f}; {z['ci'][1]:+.3f}], наклон {z['slope']:+.2f} | то же для фразы «разрезаны» {w['diff']:+.3f} [{w['ci'][0]:+.3f}; {w['ci'][1]:+.3f}] | подъём и число if/unless:", {k: None if u is None else round(u, 2) for k, u in m['lift_cue'].items()})
     if q['slope'] is not None:
         print(f"  отрыв: у разрезанных больше в {q['larger']} из {q['n']}, разность ln {q['ln_margin']:+.2f}; на отрыв приходится {q['through']:+.3f} [{q['through_ci'][0]:+.3f}; {q['through_ci'][1]:+.3f}] разности уверенности, при равных отрывах остаётся {q['rest']:+.3f} [{q['rest_ci'][0]:+.3f}; {q['rest_ci'][1]:+.3f}]")
     print('  заявленный отрыв:', {c: round(v['claimed'], 1) for c, v in m['gap'].items()}, 'истинный', round(m['gap_true'], 1), '| связь с уверенностью:', {c: {k: None if z is None else round(z, 2) for k, z in v['corr'].items()} for c, v in m['gap'].items()})

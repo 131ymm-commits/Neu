@@ -89,6 +89,11 @@ def main():
         for f in ('whole', 'cut'):
             kw.update({f's_{f}_{c}': sgn(m['shift'][f][c]['diff'], 3), f'sci_{f}_{c}': span(m['shift'][f][c]['ci'], 3), f'keep_{f}_{c}': num(m['keeps_spread'][f][c]) if m['keeps_spread'][f][c] is not None else '—'})
     q, e = r['tests']['T8'], m['T7_equal_gap']
+    for c in ('order', 'link'):
+        kw.update({f'r_{c}': num(m['T8_within'][c]['diff']), f'rci_{c}': span(m['T8_within'][c]['ci']), f'liftcue_{c}': num(m['lift_cue'][c]) if m['lift_cue'][c] is not None else '—'})
+    z, w = m['T7_equal_level'], m['T7_other_phrase']
+    kw.update(t7_level=sgn(z['diff'], 3), t7_level_ci=span(z['ci'], 3), t7_other=sgn(w['diff'], 3), t7_other_ci=span(w['ci'], 3), cross=' и '.join(num(v) for v in m['T8_cross'].values()), ask_corr=num(m['ask']['corr_with_lift']),
+              ln=sgn(q['ln_margin']), ln_ci=span(q['ln_margin_ci']))
     kw.update(n=r['n'], planned=r['planned'], dropped=len(r['dropped']), incomplete=len(r['incomplete']), gap_true=num(m['gap_true'], 0), ask_auc=num(m['ask']['auc']), ask_right=num(m['ask']['right']), cue_right=num(m['cue']['right']),
               cue_auc=num(m['cue']['auc'], 3), larger=f"{q['larger']} из {q['n']}", through=sgn(q['through'], 3), through_ci=span(q['through_ci'], 3), rest=sgn(q['rest'], 3), rest_ci=span(q['rest_ci'], 3), t7_logit=sgn(m['T7_logit']['diff']),
               t7_logit_ci=span(m['T7_logit']['ci']), t7_equal=sgn(e['rest'], 3), t7_equal_ci=span(e['rest_ci'], 3), noise=sgn(m['noise_conf']['diff'], 3), noise_ci=span(m['noise_conf']['ci'], 3), pick_none=num(m['pick_none_mean']['diff']),

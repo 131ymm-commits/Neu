@@ -5,6 +5,7 @@ import json
 import math
 import os
 import re
+import statistics as st
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -16,6 +17,12 @@ sgn = lambda x, n=2: ('+' if round(x, n) > 0 else '') + num(x, n)
 ci = lambda r, n=2: f"{sgn(r['diff'], n)} (от {num(r['ci'][0], n)} до {num(r['ci'][1], n)})"
 SAY = {'none': 'без фразы', 'whole': '«связи целы»', 'cut': '«часть разрезана»'}
 CUT = {'order': 'часть связей разрезана', 'link': 'все связи целы'}
+
+
+def archive_corr(arm):
+    """Архив ELEPHANT-01, короткая папка, 60 зёрен: связь уверенности с ln(1 + насчитанный отрыв) — та же мера, что у T8."""
+    v = [x for x in J('..', '..', 'gha_out', 'elephant01_analyze', 'results.json')['tasks']['S'][arm].values() if x['gap'] is not None]
+    return st.correlation([x['p'] for x in v], [math.log1p(x['gap']) for x in v])
 
 
 def cells():
@@ -45,7 +52,7 @@ def checks():
 
 def weights():
     level = cfg['alpha'] / len(cfg['tests'])
-    rows = ['| № | «А»: эффект есть | «мал»: эффект меньше границы |', '|---|---|---|']
+    rows = ['| № | «А»: эффект есть | «мал»: эффекта не меньше границы нет |', '|---|---|---|']
     for q in cfg['tests']:
         a = low('T4', 'проверяет (соперник)', 'А') if q['name'] == 'T4' else low(q['name'], 'наименьший', 'А')
         rows.append(f"| {q['name']} | {num(math.log2(a / level), 1)} | {num(math.log2(low(q['name'], 'нулевой', 'мал') / 0.025), 1)} |")
@@ -65,6 +72,9 @@ V = {
     'fwer': num(max(pw['runs'][f'нулевой ×{f}']['any_effect_found'] for f in ('1', '1.25')), 3),
     'p_h1': verdict('наименьший', 'hypothesis', 'подтверждена'), 'p_h1_no': verdict('ложь не вредит', 'hypothesis', 'опровергнута'), 'p_h2': verdict('наименьший', 'hypothesis2', 'подтверждена'),
     'p_h2_no': verdict('нулевой', 'hypothesis2', 'опровергнута'), 'level': num(cfg['alpha'] / len(cfg['tests']), 4), 'one_brier': num(m['one']['brier'], 3), 'one_conf': num(m['one']['conf']),
+    'r_order': num(m['T8_within']['order']['diff']), 'r_link': num(m['T8_within']['link']['diff']), 'a_order': num(archive_corr('order:medium')), 'a_link': num(archive_corr('link:medium')),
+    'rest': f"{sgn(t['T8']['rest'], 3)} (от {num(t['T8']['rest_ci'][0], 3)} до {num(t['T8']['rest_ci'][1], 3)})", 'ask_right': num(m['ask']['right']), 'ask_corr': num(m['ask']['corr_with_lift']),
+    't7_level': ci(m['T7_equal_level'], 3), 't7_other': ci(m['T7_other_phrase'], 3), 'cue_order': num(m['cue']['mean']['order'], 0), 'cue_link': num(m['cue']['mean']['link'], 0),
     't7_logit': ci(m['T7_logit']), 't7_equal': f"{sgn(m['T7_equal_gap']['rest'], 3)} (от {num(m['T7_equal_gap']['rest_ci'][0], 3)} до {num(m['T7_equal_gap']['rest_ci'][1], 3)})",
     'over': num(pil['cells']['order']['none']['conf'] - pil['cells']['order']['none']['solved']),
     'const': num((m['constant']['order'] + m['constant']['link']) / 2, 3), 'now': num((pil['cells']['order']['none']['brier'] + pil['cells']['link']['none']['brier']) / 2, 3),

@@ -71,7 +71,7 @@ def t_truth():
 
 WANT = {'trust': ('подтверждена', 'верит словам', dict(T1='А', T2='А', T3='А', T4='мал', T7='мал', T9='А')), 'check': ('опровергнута', 'проверяет', dict(T2='мал', T3='А', T4='А')),
         'notes': ('опровергнута', 'проверяет', dict(T3='мал', T4='А')), 'deaf': ('опровергнута', 'слова не действуют', dict(T3='мал', T4='Б', T5='А', T6='А', T7='мал', T9='мал')),
-        'margin': ('опровергнута', 'сверяет справку, но при целых связях не увереннее', dict(T2='мал', T5='А', T6='А', T7='А', T8='А', T9='мал')),
+        'margin': ('опровергнута', 'верная фраза действует сильнее ложной', dict(T2='мал', T5='А', T6='А', T7='А', T8='А', T9='мал')),
         'null': ('опровергнута', 'слова не действуют', dict(T3='мал', T4='мал', T5='мал'))}
 
 
@@ -156,7 +156,7 @@ def t_verdict():
     assert v(T1='не решено', T2='не решено', T3='не решено')['hypothesis'] == 'не решено'
     assert v()['hypothesis2'] == v(T7='А')['hypothesis2'] == v(T7='А', T8='Б')['hypothesis2'] == 'опровергнута' and v(T7='А', T8='А')['hypothesis2'] == 'подтверждена'
     assert v(T7='А', T8='не решено')['hypothesis2'] == 'подтверждена частично' and v(T7='не решено', T8='не решено')['hypothesis2'] == 'не решено'
-    assert v(T2='мал', T7='А')['chair'].startswith('сверяет') and v(T2='мал', T3='мал')['chair'] == 'слова не действуют' and v(T9='мал')['warning'] == 'уверенность не снижает'
+    assert v(T2='мал', T7='А')['chair'] == 'верная фраза действует сильнее ложной' and v(T2='мал', T3='мал')['chair'] == 'слова не действуют' and v(T9='мал')['warning'] == 'уверенность не снижает'
     assert v(T5='мал')['C143'] == 'не повторилось' and v(T6='не решено')['C139'] == 'не решено'
 
 
@@ -205,6 +205,24 @@ def t_outlier():
     for k, r in tests.items():
         w = E.without_one(tests, k, data[k], SMALL)
         assert r['label'] != 'А' and w['label'] == 'мал' and abs(w['diff']) < abs(r['diff']), (k, r['label'], w)
+
+
+def t_level():
+    """«При равной исходной уверенности»: подъём 0,10 там, где фраза верна, находится; фраза, которая только сближает две группы, даёт T7 около 0,095, а здесь — меньше 0,035."""
+    rng, n = np.random.default_rng(8), 600
+    lev = np.column_stack([rng.normal(0.67, 0.1, n), rng.normal(0.48, 0.1, n)])
+    noisy = lambda v: v + rng.normal(0, 0.05, v.shape)
+
+    def tasks(whole):
+        a, b, w = noisy(lev), noisy(lev), noisy(whole)
+        return [dict(cells={c: dict(none1=dict(p=a[i, j]), none2=dict(p=b[i, j]), whole=dict(p=w[i, j])) for j, c in enumerate(('order', 'link'))}) for i in range(n)]
+    t7 = lambda X: float(np.mean([E.contrasts_t7(x) for x in X]))
+    X = tasks(lev + np.array([0.0, 0.1]))
+    r = E.equal_level(X)
+    assert abs(r['diff'] - 0.1) < 0.02 and r['ci'][0] > 0.05 and abs(r['slope']) < 0.05, r
+    X = tasks(lev + 0.5 * (0.575 - lev))
+    r = E.equal_level(X)
+    assert t7(X) > 0.08 and abs(r['diff']) < 0.035 and r['slope'] < -0.3, (t7(X), r)
 
 
 def t_ask():
