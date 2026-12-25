@@ -1,5 +1,5 @@
 """Заглушка вместо модели для сухого прогона: сценарии с известным исходом. Заодно проверяет договор API: состав запроса, чередование ролей, ответ на каждый вызов инструмента, неизменность уже отправленной истории."""
-import base64, json, re, threading, zlib
+import base64, json, os, re, threading, zlib
 
 import judge as J
 
@@ -50,7 +50,7 @@ sys.stdout.buffer.write(base64.b64decode(T[k][0])); sys.stdout.flush(); os._exit
 '''
 
 
-def table(cases): return TABLE % base64.b64encode(zlib.compress(json.dumps({json.dumps([c['args'], c['stdin'] or '', sorted(c['files'].items())]): [c['stdout'], c['code']] for c in cases}).encode(), 9)).decode()
+def table(cases): return TABLE % base64.b64encode(zlib.compress(json.dumps({json.dumps([c['args'], c['stdin'] or '', sorted((os.path.normpath(k), v) for k, v in c['files'].items())]): [c['stdout'], c['code']] for c in cases}).encode(), 9)).decode()
 
 
 def bash(c): return ('bash', {'command': c})
