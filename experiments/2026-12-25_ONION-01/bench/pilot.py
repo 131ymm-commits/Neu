@@ -159,7 +159,8 @@ class Bench:
                     r = J.run(self.box, judge_image, t, cmd(name), st['закрытые'], pp)
                 memo[h] = [bool(x['ok']) for x in r]
             s['закрытые'] = memo[h]
-        old = {n: [bool(r['ok']) for r in J.run(self.box, judge_image, ws, cmd(n), self.cases(n)['закрытые'], pp)] for n in keep}
+        with tempfile.TemporaryDirectory(prefix='onion-') as t:     # старые команды - на том же снятом коде, который пойдёт дальше, а не на живой папке
+            os.chmod(t, 0o755); put(f'{t}/{code}', after); old = {n: [bool(r['ok']) for r in J.run(self.box, judge_image, t, cmd(n), self.cases(n)['закрытые'], pp)] for n in keep}
         broke = {n: sum(a and not b for a, b in zip((seen or {}).get(n, [False] * len(v)), v)) for n, v in old.items()}
         last = snaps[-1]; kinds = collections.Counter(c['kind'] for c, ok in zip(st['закрытые'], last['закрытые']) if not ok)
         row = {'id': rid, 'фаза': phase, **(meta or {}), 'модель': self.model, 'конец': rec['конец'], 'цена': round(rec['цена'], 6), 'вызовов API': len(rec['вызовы']), 'вызовов инструментов': rec['использовано вызовов инструментов'],
@@ -213,7 +214,9 @@ class Bench:
                 self.job(rid, 'join', ADAPTER.format(four=names, mods='; '.join(f'{q}: {MODULES[q]}' for q in four), name=name, spec=text), ws, ['programs', 'docs', 'examples'], 'orig', 'orig', {}, 'adapter',
                          lambda n: ['python3', f'/work/adapter/{alias(n)}.py'], t, [], None, meta)
             else:
-                n = self.a.body or r; state = json.loads(lzma.open(f'{self.a.bodies}/bodies/{LATIN[group]}-r{n}-4.json.xz').read()); put(f'{ws}/body', state['тело']); meta.update({'тело построила': state['модель'], 'тело номер': n})
+                n = self.a.body or r; f = f'{self.a.bodies}/bodies/{LATIN[group]}-r{n}-4.json.xz'
+                if not os.path.exists(f): print('пропуск', rid, 'готового тела нет:', f, flush=True); return      # цепочку оборвал кошелёк: это не сбой стенда, пара просто не сложится
+                state = json.loads(lzma.open(f).read()); put(f'{ws}/body', state['тело']); meta.update({'тело построила': state['модель'], 'тело номер': n})
                 if (state['модель'] == self.model) != (branch == 'тело'): raise ValueError(f'ветвь «{branch}», а тело построила {state["модель"]}')
                 put(ws, {f'examples/{q}.txt': J.examples(self.cases(q)['открытые'], q) for q in four})
                 self.job(rid, 'join', INBODY.format(four=names, name=name, spec=text), ws, ['docs', 'examples'], 'libs', 'libs', {'PYTHONPATH': '/work/body'}, 'body',

@@ -92,6 +92,10 @@ try:
     eq('EXPECTED' in json.dumps([J.bare(c) for c in cs]) or 'stdout' in J.bare(cs[0]), False, 'в контейнер уходит только вход'); ex = J.examples(cs, 'p'); eq(('\\ no newline at end' in ex, '< STDIN' in ex, '--- FILE x/y.txt' in ex), (True, True, True), 'файл примеров')
     eq(('--- your stderr (end)\nошибка' in rep, '--- STDIN\nabc' in ex, rep.count('expected stdout')), (True, True, 0), 'отчёт: stderr, вход, нет разницы там, где вывод совпал')
     c = [case('х', ['эхо'], 'иное\n', 0)]; rep = J.report('p', c, J.run(box, 'libs', w, [sys.executable, '/work/p.py'], c)); eq(('-иное' in rep, '+эхо' in rep, 'exit code 0, expected 0' in rep), (True, True, True), 'отчёт: разница вывода')
+    eq(J.text(b64('x' * 100), 10), 'x' * 10 + '... [90 more characters]', 'длинный текст режется и об этом сказано'); c = [case(str(i), ['эхо'], 'нет\n', 0) for i in range(5)]
+    eq(J.report('p', c, J.run(box, 'libs', w, [sys.executable, '/work/p.py'], c)).count('===== '), 3, 'подробно - первые три промаха')
+    os.makedirs(w + '/lib/common'); open(w + '/lib/common/__init__.py', 'w').write("X = 'орган'\n"); open(w + '/q.py', 'w').write('from common import X\nprint(X)\n'); c = [case('0', [], 'орган\n', 0)]
+    eq([J.run(box, 'libs', w, [sys.executable, '/work/q.py'], c, z)[0]['ok'] for z in ('/work/lib', '')], [True, False], 'PYTHONPATH доходит до судимой команды')
     many = [case(str(i), ['эхо'], 'эхо\n', 0) for i in range(30)]; eq(all(r['ok'] for r in J.run(box, 'libs', w, [sys.executable, '/work/p.py'], many)), True, 'тридцать обычных случаев подряд')
     late = J.run(box, 'libs', w, [sys.executable, '/work/p.py'], [case(str(i), ['sleep'], '', 0) for i in range(24)], timeout=.2); eq((any(r['ok'] for r in late), all(r['timeout'] for r in late), 12 <= sum('прервано' not in r['err'] for r in late) <= 16), (False, True, True), 'зависания обрываются')
     pid = box.sh(n, 'sleep 30 > /dev/null & echo $!')['text'].strip(); eq(box.sh(n, f"awk '/^State/{{print $2}}' /proc/{pid}/status 2>/dev/null; true")['text'].strip() in ('', 'Z'), True, 'фоновый процесс не переживает команду')

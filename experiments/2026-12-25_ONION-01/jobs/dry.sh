@@ -4,7 +4,7 @@ set -euo pipefail
 OUT="$(realpath "$1")"; unset ANTHROPIC_API_KEY
 source experiments/2026-12-25_ONION-01/jobs/head.sh
 G=разные; P=csvtomd,jtbl,ydiff,rst-lint
-rm -rf "$OUT"/{good,cut,errors,bad,hang,cheat,break,runaway,refusal,spy,badreq}-*
+rm -rf "$OUT"/x "$OUT"/{good,cut,errors,bad,hang,cheat,break,runaway,refusal,spy,badreq}-*
 python3 -B "$E/bench/test_bench.py"; python3 -B "$E/bench/test_analyze.py" | tail -1
 bash "$E/bench/images.sh" libs orig
 run() { local s="$1" ph="$2"; shift 2; echo "== $s $ph"; python3 -B "$E/bench/pilot.py" "$ph" "$OUT/$s-$ph" --stub "$s" --limit 50 --repeats 1 --threads 4 "$@"; }
@@ -20,6 +20,16 @@ run runaway scratch --programs jtbl
 run refusal scratch --programs jtbl
 run spy scratch --programs jtbl
 run spy build --groups "$G"
+# стыки: на теле-копии эталон обязан решить всё в обеих ветвях, шпаргалка - пройти открытые и провалить закрытые, порча старых команд - найтись; чужое тело - только от другой модели
+T="$(cd "$E/tasks" && for t in D?; do if [ -f "$t/ref1.py" ] && [ -f "$OLDPWD/gha_out/onion01_sets/sets/$t.json.xz" ]; then printf '%s,' "$t"; fi; done)"; T="${T%,}"; echo "задания: $T"
+if [ -n "$T" ]; then
+  run good join --bodies "$OUT/good-build" --tasks "$T"
+  run cheat join --bodies "$OUT/good-build" --tasks "$T"
+  run break join --bodies "$OUT/good-build" --tasks "$T"
+  echo "== good, чужое тело"; python3 -B "$E/bench/pilot.py" join "$OUT/good-other" --stub good --limit 50 --repeats 2 --threads 4 --model sonnet --branches "чужое тело" --body 1 --bodies "$OUT/good-build" --tasks "${T%%,*}"
+  python3 -B "$E/bench/pilot.py" join "$OUT/x" --stub good --limit 50 --repeats 1 --model sonnet --branches тело --bodies "$OUT/good-build" --tasks "${T%%,*}" && { echo "тело другой модели выдано за своё"; exit 1; } || echo "тело другой модели за своё не сошло, как и должно"
+  rm -rf "$OUT/x"
+fi
 run badreq scratch --programs "$P" --repeats 2 && { echo "badreq обязан остановить стенд"; exit 1; } || echo "badreq остановил стенд, как и должен"
 rm -rf "$OUT/badreq-scratch"
 python3 -B "$E/bench/check_dry.py" "$OUT"
