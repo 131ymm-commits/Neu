@@ -14,7 +14,14 @@ def env():
     R = J(G, 'onion00b_analysis', 'summary.json'); a, c, A, C = R['android'], R['cli'], R['android живые к концу'], R['cli живые к концу']; import expect
     recs = [r for p in sorted(glob.glob(os.path.join(G, 'onion00b_run_*', 'programs_*.json.xz'))) for r in json.loads(lzma.open(p).read())]
     top = lambda x, q='все_вместе', v='все': x['верх'][v][q]; com = lambda x, m='версии', q='доля', who='того же назначения', g='общее': x[g][m][who][q]
-    return dict(R=R, a=a, c=c, A=A, C=C, f=f, iv=iv, pc=pc, n=n, top=top, com=com, recs=recs, T=J(G, 'onion00b_analysis', 'programs.json'), rc=J(G, 'onion00b_recount', 'recount.json'), mk=J(G, 'onion00b_marked', 'marked.json'), rd=J(H, 'blind', 'readers.json'), kp=J(H, 'kappa.json'), ex=expect.table(R), Q=('по_наборам', 'по_программам', 'все_вместе'),
+    SZ = lambda x: n(sum(v for t, v in x['отсев'].items() if t.startswith(('меньше', 'больше')))); BAD = lambda x: n(sum(v for t, v in x['отсев'].items() if t.startswith('сбой')))
+    import analyze
+    ans = lambda v: analyze.verdict([v[q] for q in ('по_наборам', 'по_программам', 'все_вместе')], [[None] * 3] * 3); ph, nc = J(G, 'onion00b_posthoc', 'posthoc.json'), J(G, 'onion00b_noc', 'noc_study.json'); mk = J(G, 'onion00b_marked', 'marked.json')
+    way = lambda name, v, w: f"| {name} | " + ' | '.join('— | —' if x is None else f"{f(max(x[q][2] for q in ('по_наборам', 'по_программам', 'все_вместе')))} | {ans(x)}" for x in (v, w)) + ' |'
+    NAMES = {'новые': 'без переездов и отступов', 'шаги главной ветви': 'слияние — одна правка', 'итоговая разница': 'только итоговая разница за три года', 'без правок больше половины программы': 'без правок крупнее половины программы', 'темп последнего года ×3': 'темп последнего года, умноженный на три', 'с разметкой экранов': 'вместе с разметкой экранов', 'с тестами': 'вместе с тестами', 'вместе со спящими': 'вместе с теми, кто замолчал ещё до окна'}
+    ways = lambda: '\n'.join([way('**главный счёт**', a['верх']['все'], c['верх']['все'])] + [way(t, a['верх'][k], c['верх'][k]) for k, t in NAMES.items()] + [way('прежний отбор: живые к концу окна', A['верх']['все'], C['верх']['все']), way('без файлов, которые читатели сочли чужими или порождёнными', mk['android']['верх'], mk['cli']['верх']),
+                              way('без кода на C и C++ †', nc['верх']['все'] if nc else None, None), way('без одной самой большой программы †', ph['android']['без_самой_большой'], ph['cli']['без_самой_большой']), way('без десяти самых больших †', ph['android']['без_десяти_самых_больших'], ph['cli']['без_десяти_самых_больших'])])
+    return dict(SZ=SZ, BAD=BAD, ans=ans, ways=ways, ph=ph, nc=nc, R=R, a=a, c=c, A=A, C=C, f=f, iv=iv, pc=pc, n=n, top=top, com=com, recs=recs, T=J(G, 'onion00b_analysis', 'programs.json'), rc=J(G, 'onion00b_recount', 'recount.json'), mk=J(G, 'onion00b_marked', 'marked.json'), rd=J(H, 'blind', 'readers.json'), kp=J(H, 'kappa.json'), ex=expect.table(R), Q=('по_наборам', 'по_программам', 'все_вместе'),
                 SITES=(2.9 - 1) / (1 - 380 / 936), PAPERS=(1.7 - 1) / (1 - 380 / 936), J=J, G=G, H=H)
 
 def render(t, E):
