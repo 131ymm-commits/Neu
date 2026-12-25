@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 800" width="1080" height="800" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-label="Слои телефона по доверию и состав кода приложения">
+<defs><marker id="h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#191919"/></marker></defs><rect width="1080" height="800" fill="#ffffff"/>
+<text x="40" y="46" font-size="24" fill="#191919" font-weight="600" text-anchor="start">Телефон как лук: чем глубже, тем больше доверия</text>
+<circle cx="270" cy="322" r="238" fill="#e9e9e9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="270" cy="322" r="180" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="270" cy="322" r="122" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="270" cy="322" r="62" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<text x="270" y="118" font-size="16" fill="#191919" font-weight="600" text-anchor="middle">оболочка: чужое</text>
+<text x="270" y="176" font-size="16" fill="#191919" font-weight="600" text-anchor="middle">рецепты</text>
+<text x="270" y="235" font-size="16" fill="#ffffff" font-weight="600" text-anchor="middle">органы</text>
+<text x="270" y="318" font-size="15" fill="#ffffff" font-weight="600" text-anchor="middle">судья,</text>
+<text x="270" y="338" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle">версии, права</text>
+<path d="M270 584L270 480" stroke="#191919" stroke-width="2.5" fill="none" marker-end="url(#h)"/>
+<text x="270" y="604" font-size="14" fill="#191919" font-weight="400" text-anchor="middle">новая программа входит целиком и переваривается по частям</text>
+<rect x="560" y="120" width="16" height="16" rx="4" fill="#191919"/>
+<text x="590" y="134" font-size="18" fill="#191919" font-weight="600" text-anchor="start">Сердцевина</text>
+<text x="590" y="158" font-size="15" fill="#666666" font-weight="400" text-anchor="start">судья сверяет с исходной программой,</text>
+<text x="590" y="179" font-size="15" fill="#666666" font-weight="400" text-anchor="start">память версий умеет откатить, права у владельца</text>
+<rect x="560" y="224" width="16" height="16" rx="4" fill="#257de0"/>
+<text x="590" y="238" font-size="18" fill="#191919" font-weight="600" text-anchor="start">Органы</text>
+<text x="590" y="262" font-size="15" fill="#666666" font-weight="400" text-anchor="start">по одному исполнителю на дело:</text>
+<text x="590" y="283" font-size="15" fill="#666666" font-weight="400" text-anchor="start">экран, сеть, хранилище, картинки, текст, звук</text>
+<rect x="560" y="328" width="16" height="16" rx="4" fill="#f47230"/>
+<text x="590" y="342" font-size="18" fill="#191919" font-weight="600" text-anchor="start">Рецепты</text>
+<text x="590" y="366" font-size="15" fill="#666666" font-weight="400" text-anchor="start">переваренные программы: своя логика</text>
+<text x="590" y="387" font-size="15" fill="#666666" font-weight="400" text-anchor="start">поверх общих органов</text>
+<rect x="560" y="432" width="16" height="16" rx="4" fill="#e9e9e9"/>
+<text x="590" y="446" font-size="18" fill="#191919" font-weight="600" text-anchor="start">Оболочка</text>
+<text x="590" y="470" font-size="15" fill="#666666" font-weight="400" text-anchor="start">непереваренные программы, браузер, кодеки,</text>
+<text x="590" y="491" font-size="15" fill="#666666" font-weight="400" text-anchor="start">закрытые драйверы; внутрь доступа нет</text>
+<text x="40" y="662" font-size="20" fill="#191919" font-weight="600" text-anchor="start">Из чего состоит код приложения</text>
+<text x="40" y="686" font-size="14" fill="#666666" font-weight="400" text-anchor="start">164 открытых приложения Android, где имена функций читаются; доли по объёму байт-кода</text>
+<rect x="40.0" y="700" width="766.5" height="28" rx="4.0" fill="#1757ac"/>
+<text x="46.0" y="719" font-size="13" fill="#ffffff" font-weight="600" text-anchor="start">77 %</text>
+<rect x="40" y="744" width="12" height="12" rx="3" fill="#1757ac"/>
+<text x="58" y="755" font-size="13" fill="#191919" font-weight="400" text-anchor="start">точная копия есть в чужих программах</text>
+<rect x="808.5" y="700" width="125.5" height="28" rx="4.0" fill="#257de0"/>
+<text x="814.5" y="719" font-size="13" fill="#ffffff" font-weight="600" text-anchor="start">13 %</text>
+<rect x="342" y="744" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="360" y="755" font-size="13" fill="#191919" font-weight="400" text-anchor="start">та же функция, тело другое</text>
+<rect x="936.0" y="700" width="52.8" height="28" rx="4.0" fill="#6aabf1"/>
+<text x="942.0" y="719" font-size="13" fill="#191919" font-weight="600" text-anchor="start">5 %</text>
+<rect x="571" y="744" width="12" height="12" rx="3" fill="#6aabf1"/>
+<text x="589" y="755" font-size="13" fill="#191919" font-weight="400" text-anchor="start">библиотека без повтора</text>
+<rect x="990.8" y="700" width="37.5" height="28" rx="4.0" fill="#f47230"/>
+<text x="996.8" y="719" font-size="13" fill="#191919" font-weight="600" text-anchor="start">4 %</text>
+<rect x="771" y="744" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="789" y="755" font-size="13" fill="#191919" font-weight="400" text-anchor="start">своё</text>
+<rect x="1030.3" y="700" width="9.7" height="28" rx="4.0" fill="#b9b9b9"/>
+<rect x="840" y="744" width="12" height="12" rx="3" fill="#b9b9b9"/>
+<text x="858" y="755" font-size="13" fill="#191919" font-weight="400" text-anchor="start">прочее, 1 %</text>
+<text x="40" y="784" font-size="14" fill="#666666" font-weight="400" text-anchor="start">Синее заменяют общие органы. Оранжевое становится рецептом: это то, что написал сам автор программы.</text>
+</svg>
