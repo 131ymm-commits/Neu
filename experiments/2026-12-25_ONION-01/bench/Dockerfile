@@ -6,6 +6,8 @@ COPY inside /opt/bench
 
 FROM libs AS orig
 COPY src /src
+# Файлы VERSION без расширения шаг скачивания не сохранил; без них setup.py не работает. Номер версии нигде не проверяется, поэтому ставится 0.
+RUN for f in yamale/yamale/VERSION rst-lint/restructuredtext_lint/VERSION; do test -f "/src/$f" || printf '0\n' > "/src/$f"; done
 RUN pip install -q --no-cache-dir --no-deps --root-user-action=ignore /src/cfn-flip /src/remarshal /src/yamale /src/jtbl /src/ydiff /src/rst-lint \
  && S=$(python3 -c "import site; print(site.getsitepackages()[0])") \
  && cp /src/shyaml/shyaml.py "$S/shyaml.py" && cp -r /src/csvtomd/csvtomd "$S/csvtomd" \
