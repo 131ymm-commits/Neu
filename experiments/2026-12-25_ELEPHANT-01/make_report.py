@@ -9,6 +9,7 @@ import argparse
 import json
 import math
 import os
+import gzip
 import re
 import statistics as st
 
@@ -203,6 +204,21 @@ def main():
         out.append(line)
     with open(a.out, 'w', encoding='utf-8') as f:
         f.write('\n'.join(out).rstrip() + '\n')
+    # неокруглённые числа отчёта одним файлом рядом с ним: по нему сверяется ledger.py (сами json лежат в gha_out/)
+    slim = lambda d: {k: v for k, v in d.items() if k not in ('eg', 'gg')}
+    calc = dict(wilson={c: {m: wilson(cells[c][m]['solved_n'], cells[c][m]['n']) for m in main_arms} for c in cells},
+                out_thousands={c: {m: s['out'] / 1000 for m, s in x.items()} for c, x in cells.items()},
+                ratios={k: dict(cost=q['cost_a'] / q['cost_b'], cost_inverse=q['cost_b'] / q['cost_a'], base=q['base_a'] / q['base_b'], out=q['out_a'] / q['out_b']) for k, q in tests.items()},
+                weights={k: bits(power[k].get('А', 0), alpha) for k in tests}, bets_brier=sum(score) / len(score))
+    # счёт сверок — из текста раннера; длина двух оборванных ответов (§4) — из сырого вывода
+    calc['checks'] = {n: [int(x) for x in re.findall(r'\d+', open(os.path.join(a.job, n + '.txt'), encoding='utf-8').read())] for n in ('recheck', 'truth')}
+    with gzip.open(os.path.join(HERE, 'test', 'calls.jsonl.gz'), 'rt', encoding='utf-8') as f:
+        calc['two_turns_out_thousands'] = {x['key']: x['out'] / 1000 for x in map(json.loads, f) if (x['turns'] or 0) > 1 and '|one:high|' in x['key']}
+    if a.posthoc:
+        calc['p'] = {k: float(kw[k].replace(',', '.')) for k in ('p_one_lost', 'p_two_long')}
+    with open(os.path.join(HERE, 'report_numbers.json'), 'w', encoding='utf-8') as f:
+        json.dump(dict(note='Собрано make_report.py из json раннера; источники — ' + ', '.join(x for x in (a.job, a.posthoc) if x), cells={c: {m: slim(s) for m, s in x.items()} for c, x in cells.items()},
+                       tests=tests, same=r['same'], removal=removal, calls=r['calls'], posthoc=load(os.path.dirname(a.posthoc), os.path.basename(a.posthoc)) if a.posthoc else None, computed=calc), f, ensure_ascii=False, indent=1)
     print('записано', a.out, 'строк', len(out))
 
 
