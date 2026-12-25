@@ -1,0 +1,6 @@
+truth: код 0, 6 с
+phrases: код 0, 7 с
+tests: код 0, 45 с
+analysis: код 0, 0 с
+recheck: код 0, 1 с
+power: код 0, 1 с
