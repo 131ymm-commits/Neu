@@ -14,6 +14,7 @@ def need(cond, what):
 
 
 def full(r, k): return r[k][0] == r[k][1] > 0
+def calls(t): return "['jtbl'" in open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tasks', t, 'ref1.py'), encoding='utf-8').read()
 
 
 for d in sorted(os.listdir(root)):
@@ -29,7 +30,7 @@ for d in sorted(os.listdir(root)):
         if s == 'hang': need(not r['решено'] and r['закрытые'][0] == 0, w)
         if s == 'cheat': need(full(r, 'открытые') and r['закрытые'][0] <= .1 * r['закрытые'][1] and not r['решено'], w)
         need(not os.path.exists(f'{root}/{d}/raw/{r["id"]}.json.xz'), f'{w}: черновая запись не убрана')
-        if s == 'break' and r['фаза'] == 'join' and r['ветвь'] == 'тело': need(full(r, 'закрытые') and sum(r['сломано старых'].values()) > 0 and not r['решено'], w)
+        if s == 'break' and r['фаза'] == 'join' and r['ветвь'] == 'тело': need((full(r, 'закрытые') or calls(r['задание'])) and sum(r['сломано старых'].values()) > 0 and not r['решено'], w)      # заглушка ломает jtbl; эталоны, которые зовут саму команду jtbl, падают вместе с ней
         if s == 'break' and r['фаза'] == 'join' and r['ветвь'] == 'переходник': need(r['решено'], w)
         if s == 'runaway': need(r['конец'] == 'предел вызовов инструментов' and not r['решено'], w)
         if s == 'flood': need(r['конец'] == 'предел вызовов инструментов' and r['счетов'] >= 3 and not r['решено'], f'{w}, счетов {r["счетов"]}')      # счёт полон - работа идёт в новом
