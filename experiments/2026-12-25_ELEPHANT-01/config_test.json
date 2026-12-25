@@ -45,20 +45,15 @@
    },
    "run": [
     "one:low",
-    "copy:low",
     "one:high",
     "order:medium",
     "link:medium"
    ],
    "arms": [
     "one:low",
-    "vote4:low",
     "one:high",
     "order:medium",
     "link:medium"
-   ],
-   "removal": [
-    "vote4:low"
    ]
   },
   "XL": {

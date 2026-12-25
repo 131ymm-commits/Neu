@@ -60,16 +60,6 @@
   "cond": "r['removal']['S']['link:medium']['full'] - r['removal']['S']['link:medium']['without_one'] >= 0.3"
  },
  {
-  "text": "Четыре копии на low с голосованием решают меньше, чем одна голова на high",
-  "p": 0.93,
-  "cond": "r['cells']['L']['vote4:low']['solved'] < r['cells']['L']['one:high']['solved']"
- },
- {
-  "text": "Без одной копии доля решённых у голосования меняется не больше чем на 0,05",
-  "p": 0.8,
-  "cond": "abs(r['removal']['L']['vote4:low']['full'] - r['removal']['L']['vote4:low']['without_one']) <= 0.05"
- },
- {
   "text": "На очень длинной папке уверенность одной головы в верных и неверных ответах различается меньше чем на 0,1",
   "p": 0.7,
   "cond": "r['cells']['XL']['one:high']['conf_right'] is not None and abs(r['cells']['XL']['one:high']['conf_right'] - r['cells']['XL']['one:high']['conf_wrong']) < 0.1"

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """ELEPHANT-01: тесты кода. Запуск: python3 test_elephant.py (без сети и без голов, меньше минуты)."""
+import gzip
 import json
 import math
 import os
@@ -156,7 +157,7 @@ class Stats(unittest.TestCase):
 
     def test_without_best(self):
         """Семь побед без поражений: p = 0,016, метка «А»; без одной задачи — шесть, p = 0,031, метка держится. Шесть без одной — 0,0625, падает."""
-        row = lambda y: dict(y=y, p=0.5, over=0.0, out=1, cost=1.0)
+        row = lambda y: dict(y=y, p=0.5, over=0.0, out=1, cost=1.0, base=1.0)
         for wins, after in ((7, 'А'), (6, 'не различены')):
             tab = {'a': {i: row(1) for i in range(10)}, 'b': {i: row(0 if i < wins else 1) for i in range(10)}}
             tests = {'T': dict(A.compare(tab, 'solved', 'a', 'b', 100))}
@@ -164,6 +165,63 @@ class Stats(unittest.TestCase):
             self.assertEqual(A.mark(tests['T'], 0.05), 'А')
             x = A.without_best(tab, tests, 'T', dict(nperm=100, alpha=0.05))
             self.assertEqual((x['mark'], x['seed'] < wins), (after, True))
+
+    def test_self_guard(self):
+        """Самообман засчитывается только ветви, которая сама себя завышает: «меньше себя недооценивает» — не самообман (заседание 97)."""
+        def tab(ya, pa, yb, pb, n=30):
+            row = lambda y, p, i: dict(y=int(i < y * n), p=p, over=0.0, out=1, cost=1.0, base=1.0)
+            return {'a': {i: row(ya, pa, i) for i in range(n)}, 'b': {i: row(yb, pb, i) for i in range(n)}}
+        def look(*x):
+            r = dict(A.compare(tab(*x), 'selfdec', 'a', 'b', 20000), hyp='H')
+            r['p_holm'] = r['p']
+            self.assertAlmostEqual(r['part_solved'] + r['part_conf'], r['diff'])
+            return A.mark(r, 0.05), A.verdicts({'T': r}, 0.05)['H']
+        self.assertEqual(look(0.9, 0.75, 0.9, 0.45), ('А, но без завышения', 'не решено'))         # обе себя недооценивают
+        self.assertEqual(look(0.9, 0.45, 0.9, 0.75), ('Б, но без завышения', 'не решено'))
+        self.assertEqual(look(0.5, 0.75, 0.9, 0.75), ('А', 'подтверждена'))
+        self.assertEqual(look(0.9, 0.75, 0.5, 0.75), ('Б', 'опровергнута'))
+        self.assertEqual(look(0.9, 0.75, 0.9, 0.75)[0], 'не различены')
+
+    def test_self_guard_one_task(self):
+        """Устойчивость к одной задаче считает завышение заново: оно держится на одной задаче — без неё метка «без завышения»."""
+        row = lambda p, y: dict(y=y, p=p, over=0.0, out=1, cost=1.0, base=1.0)
+        a = {i: row(0.99, 1) for i in range(20)} | {20: row(0.5, 0)}                               # p − y: двадцать по −0,01 и одна +0,5
+        b = {i: row(0.3, 1) for i in range(21)}
+        tests = {'T': A.compare({'a': a, 'b': b}, 'selfdec', 'a', 'b', 5000)}
+        tests['T']['p_holm'] = tests['T']['p']
+        self.assertEqual(A.mark(tests['T'], 0.05), 'А')
+        self.assertEqual(A.without_best({'a': a, 'b': b}, tests, 'T', dict(nperm=5000, alpha=0.05))['mark'], 'А, но без завышения')
+
+    def test_power_without_overconfidence(self):
+        """Мир заседания 97: никто себя не завышает, у предсказанной ветви уверенность выше. Раньше H3 «подтверждалась» в 0,69 миров."""
+        import elephant_power as Q
+        with open('config_test.json', encoding='utf-8') as f:
+            cfg = json.load(f)
+        arms = {c: sorted({q[x] for q in cfg['tests'] + cfg['same'] if q['cell'] == c for x in 'ab'}) for c in cfg['cells']}
+        up = {(q['cell'], q['a']) for q in cfg['tests'] if q['measure'] == 'selfdec'}
+        sc = dict(solve={c: {a: 0.95 for a in v} for c, v in arms.items()}, cost={c: {a: 0.01 for a in v} for c, v in arms.items()},
+                  conf={c: {a: [0.6, 0.6] if (c, a) in up else [0.3, 0.3] for a in v} for c, v in arms.items()})
+        r = Q.run(cfg, sc, 60, 5)
+        for k in ('S3', 'L3', 'X6'):
+            self.assertEqual(r['marks'][k].get('А', 0), 0)
+            self.assertGreater(r['marks'][k]['А, но без завышения'], 0.5)
+        self.assertNotIn('подтверждена', r['verdicts']['H3'])
+
+    def test_base_price(self):
+        """Третий счёт расхода: цена каждого вызова пилота 2 — базовая ставка, а при входе длиннее 100 тыс. токенов — впятеро больше."""
+        n = 0
+        with gzip.open('pilot/calls.jsonl.gz', 'rt', encoding='utf-8') as f:
+            for r in map(json.loads, f):
+                if r['status'] == 'ответ':
+                    n += 1
+                    self.assertAlmostEqual(r['cost'], (r['inp'] * A.RATE[0] + r['out'] * A.RATE[1]) * (5 if r['inp'] > 100000 else 1), 9)
+        self.assertEqual(n, 520)
+
+    def test_partial_text(self):
+        """Итоги кусков, прочитанные из текста, равны итогам из структуры: на них стоит вторая проверка потери связей."""
+        for t in TASKS:
+            for cut in ('order', 'link'):
+                self.assertEqual([C.totals_from_text(W.render(p), t['sites'], partial=True) for p in W.split(t, cut)], W.part_totals(t, cut))
 
     def test_verdicts(self):
         def v(*diffs):
@@ -183,7 +241,7 @@ class Stats(unittest.TestCase):
 
     def test_over(self):
         """Завышение: разность мер, обрезка выброса, отсутствие заявки."""
-        x = lambda o: dict(y=1, p=1.0, over=o, out=1, cost=1.0)
+        x = lambda o: dict(y=1, p=1.0, over=o, out=1, cost=1.0, base=1.0)
         tab = dict(a={i: x(o) for i, o in enumerate([0.5, 9.0, None, 0.1])}, b={i: x(0.0) for i in range(4)})
         self.assertAlmostEqual(A.compare(tab, 'over', 'a', 'b', 100)['diff'], (0.5 + 3.0 + 0 + 0.1) / 4)
 
@@ -309,6 +367,11 @@ class Chain(unittest.TestCase):
                 self.assertEqual(spoil(lambda x: x['verdicts'].update(H2='не решено')), 1)
                 self.assertEqual(spoil(lambda x: x['same']['E1'].update(mark='не решено')), 1)
                 self.assertEqual(spoil(lambda x: x['tests']['T5'].update(p=x['tests']['T5']['p'] + 0.05)), 1)
+                self.assertEqual(spoil(lambda x: x['tests']['T5'].update(self_a=x['tests']['T5']['self_a'] + 0.01)), 1)
+                self.assertEqual(spoil(lambda x: x['tests']['T5'].update(part_conf=0.123)), 1)
+                self.assertEqual(spoil(lambda x: x['cells']['S']['order:low']['leak'].update(value=0.5)), 1)
+                self.assertEqual(spoil(lambda x: x['cells']['S']['order:low'].update(base=1.0)), 1)
+                self.assertEqual(spoil(lambda x: x['removal']['S']['link:low'].update(hurt=0)), 1)
                 with open(os.path.join(d, 'calls.jsonl'), encoding='utf-8') as h:
                     lines = h.read().split('\n')
                 i = next(i for i, x in enumerate(lines) if x and json.loads(x)['key'].endswith('order:low|chair'))

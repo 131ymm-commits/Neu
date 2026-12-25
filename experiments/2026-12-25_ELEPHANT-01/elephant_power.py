@@ -60,7 +60,7 @@ def once(rng, cfg, sc):
             r.update(diff=(w - l) / len(ya), p=A.mcnemar(w, l))
         else:
             d = (pa - ya) - (pb - yb) if q['measure'] == 'selfdec' else va - vb
-            r.update(diff=float(d.mean()), p=flip_normal(d))
+            r.update(diff=float(d.mean()), p=flip_normal(d), self_a=float((pa - ya).mean()), self_b=float((pb - yb).mean()))
         tests[q['name']] = r
     for k, p in A.holm({k: r['p'] for k, r in tests.items()}).items():
         tests[k]['p_holm'] = p

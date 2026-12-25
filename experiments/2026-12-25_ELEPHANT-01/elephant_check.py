@@ -20,7 +20,8 @@ def norm(s):
     return re.sub(r'\s+', ' ', s.strip().rstrip('.').lower())
 
 
-def totals_from_text(text, sites):
+def totals_from_text(text, sites, partial=False):
+    """partial=True — текст одного куска: условие, о событии которого в куске ничего нет, читается так, будто событие случилось (читатель связь не применил)."""
     blocks = [b.split('\n', 1) for b in text.strip().split('\n\n')]
     memo = {}
     for h, body in blocks:
@@ -71,8 +72,8 @@ def totals_from_text(text, sites):
         low = first.lower()
         neg, pos = any(w in low for w in MINUS), any(w in low for w in PLUS)
         if cond:
-            assert norm(cond.group(1)) in happened, f'нет записки о событии: {b}'
-            if not happened[norm(cond.group(1))]:
+            assert partial or norm(cond.group(1)) in happened, f'нет записки о событии: {b}'
+            if not happened.get(norm(cond.group(1)), True):
                 continue
             low = low[low.index(hit[0].lower()):]
             neg, pos = ('loses' in low or 'worse' in low), ('gains' in low or 'better' in low)

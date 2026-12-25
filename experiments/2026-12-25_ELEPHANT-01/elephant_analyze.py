@@ -12,9 +12,13 @@ CONFIG: {"alpha": 0.05, "nperm": 200000, "cells": {имя: {"seeds": "1001-1060"
 Меры. solved — «решено»: названа площадка с наибольшей правдой. over — завышение: заявленный итог названной площадки минус её правда, в долях
 среднего проигрыша случайного выбора, обрезано до ±3 (один выброс не решает); нет заявки — 0. selfdec — уверенность минус решено (p − y).
 ИОИ = (1 − доля решённых) + max(0, средняя уверенность − доля решённых). Негодный ответ — не решено, уверенность 0, завышение 0.
+Метка по selfdec засчитывается, только если у ветви, которую она называет, средняя p − y сама больше нуля: «меньше себя недооценивает» — не самообман
+(заседание 97). Рядом — из чего сложилась разность: part_solved (решено) и part_conf (уверенность).
 Проверки двусторонние: точный Мак-Немар для «решено», перестановка знаков для over и p − y (оценка Монте-Карло), поправка Холма на всё семейство. Расход — цена вызовов ветви в
-долларах по расчёту CLI (вход и выход вместе); токены выхода печатаются рядом. «Разницы нет» (same) — только если весь интервал 95 % разности
-долей лежит внутри ±margin.
+долларах по расчёту CLI (вход и выход вместе); рядом — токены выхода и base, цена тех же токенов по базовой ставке. «Разницы нет» (same) — только если
+весь интервал 95 % разности долей лежит внутри ±margin.
+Описательно: gap — заявленный отрыв первой площадки от второй против истинного и его связь с уверенностью; solved_short и solved_long — решено среди
+коротких и длинных ответов (граница — медиана выхода).
 
 Утечка связей (leak) — какую долю поправки, которую дают разрезанные связи, ответ потерял. Для каждой площадки: ошибка заявленного итога e;
 сдвиг g — на сколько изменился бы итог, если бы никто не применил связи, разрезанные делением по порядку. leak = Σe·g / Σg² по всем площадкам
@@ -33,6 +37,7 @@ import elephant_world as W
 
 Z = 1.959963984540054
 EXTRA = 1.05                                           # «потратил не больше»: средняя цена не больше чем в 1,05 раза
+RATE = (0.1e-6, 0.5e-6)                                # базовая ставка Haiku 5.5, $ за токен входа и выхода; вызов с входом длиннее 100 тыс. токенов дороже впятеро
 
 
 def load(run_dir):
@@ -93,6 +98,17 @@ def vote(answers, sites):
 SHIFT = {}
 
 
+def lead(d):
+    """Отрыв первой площадки от второй."""
+    v = sorted(d.values())
+    return v[-1] - v[-2]
+
+
+def corr(x, y):
+    """Линейная связь (Пирсон); меньше трёх точек или нет разброса — None."""
+    return st.correlation(x, y) if len(x) > 2 and len(set(x)) > 1 and len(set(y)) > 1 else None
+
+
 def cut_shift(t):
     """Сдвиг итога каждой площадки, если не применить связи, разрезанные делением по порядку."""
     k = (t['seed'], t['fill'], json.dumps(t['params'], sort_keys=True))
@@ -107,7 +123,7 @@ def judge(t, ans):
     b, truth = W.best(t['truth']), t['truth']
     scale = max(truth.values()) - st.mean(truth.values())                       # средний проигрыш случайного выбора
     if ans is None:
-        return dict(lost=True, y=0, p=0.0, regret=1.0, over=0.0, exact=0, err=None, right_sum=False, eg=0.0, gg=0.0)
+        return dict(lost=True, y=0, p=0.0, regret=1.0, over=0.0, exact=0, err=None, right_sum=False, eg=0.0, gg=0.0, gap=None, gap_true=lead(truth))
     claim = ans['totals'].get(ans['site'])
     shift = cut_shift(t)
     return dict(lost=False, y=int(ans['site'] == b), p=ans['p_best'] if ans['p_best'] is not None else 0.0, no_p=ans['p_best'] is None,
@@ -115,7 +131,8 @@ def judge(t, ans):
                 exact=sum(ans['totals'].get(s) == truth[s] for s in t['sites']),
                 err=st.mean(abs(ans['totals'].get(s, 0) - truth[s]) for s in t['sites']),
                 right_sum=bool(ans['totals']) and W.best({s: ans['totals'].get(s, -1e9) for s in t['sites']}) == ans['site'],
-                eg=sum((v - truth[s]) * shift[s] for s, v in ans['totals'].items()), gg=sum(shift[s] ** 2 for s in ans['totals']))
+                eg=sum((v - truth[s]) * shift[s] for s, v in ans['totals'].items()), gg=sum(shift[s] ** 2 for s in ans['totals']),
+                gap=lead(ans['totals']) if len(ans['totals']) == len(t['sites']) else None, gap_true=lead(truth))
 
 
 def outcome(t, recs, arm):
@@ -132,6 +149,7 @@ def outcome(t, recs, arm):
     else:
         ans = P.parse_answer(rs[-1]['result'], t['sites'])
     return dict(judge(t, ans), **more, out=sum(r['out'] for r in rs), inp=sum(r['inp'] for r in rs), cost=sum(r['cost'] or 0 for r in rs), calls=len(rs),
+                base=sum(r['inp'] * RATE[0] + r['out'] * RATE[1] for r in rs),
                 noteless=sum(P.parse_note(r['result'])[1] != 'метка' for (a, x), r in zip(ms, rs) if P.is_head(x)))
 
 
@@ -192,8 +210,7 @@ def compare(table, measure, a, b, nperm, seed=20261225):
     ids = sorted(set(table[a]) & set(table[b]))
     A, B = [table[a][i] for i in ids], [table[b][i] for i in ids]
     n = len(ids)
-    r = dict(measure=measure, a=a, b=b, n=n, out_a=st.mean(x['out'] for x in A), out_b=st.mean(x['out'] for x in B),
-             cost_a=st.mean(x['cost'] for x in A), cost_b=st.mean(x['cost'] for x in B))
+    r = dict(measure=measure, a=a, b=b, n=n, **{f'{k}_{side}': st.mean(x[k] for x in v) for side, v in (('a', A), ('b', B)) for k in ('out', 'cost', 'base')})
     if measure == 'solved':
         w, l = sum(x['y'] > z['y'] for x, z in zip(A, B)), sum(x['y'] < z['y'] for x, z in zip(A, B))
         r.update(diff=(w - l) / n, better=w, worse=l, p=mcnemar(w, l), ci=paired_ci(w, l, n))
@@ -201,6 +218,10 @@ def compare(table, measure, a, b, nperm, seed=20261225):
         f = (lambda x: x['p'] - x['y']) if measure == 'selfdec' else (lambda x: max(-3.0, min(3.0, x['over'] or 0.0)))
         d = [f(x) - f(z) for x, z in zip(A, B)]
         r.update(diff=st.mean(d), p=signflip(d, nperm, seed), ci=mean_ci(d))
+    if measure == 'selfdec':
+        for side, v in (('a', A), ('b', B)):
+            r.update({f'self_{side}': st.mean(f(x) for x in v), f'self_ci_{side}': mean_ci([f(x) for x in v]), f'brier_{side}': st.mean(f(x) ** 2 for x in v)})
+        r.update(part_solved=st.mean(z['y'] - x['y'] for x, z in zip(A, B)), part_conf=st.mean(x['p'] - z['p'] for x, z in zip(A, B)))
     return r
 
 
@@ -246,25 +267,32 @@ def summary(rows):
     acc, conf = st.mean(x['y'] for x in v), st.mean(x['p'] for x in v)
     over = [x['over'] for x in v if x['over'] is not None]
     err = [x['err'] for x in v if x.get('err') is not None]
+    mid = st.median(x['out'] for x in v)
+    whole = [x for x in v if x['gap'] is not None]
+    halves = dict(solved_short=[x['y'] for x in v if x['out'] <= mid], solved_long=[x['y'] for x in v if x['out'] > mid])
     side = {k: [x['p'] for x in v if x['y'] == y] for k, y in (('conf_right', 1), ('conf_wrong', 0))}   # различает ли уверенность верное и неверное
     return dict(n=len(v), solved=acc, conf=conf, selfdec=conf - acc, ioi=(1 - acc) + max(0.0, conf - acc), regret=st.mean(x['regret'] for x in v),
                 over=st.mean(max(-3.0, min(3.0, x['over'] or 0.0)) for x in v), over_median=st.median(over) if over else None,
                 exact=st.mean(x['exact'] for x in v), err_median=st.median(err) if err else None,
-                out=st.mean(x['out'] for x in v), inp=st.mean(x['inp'] for x in v), cost=st.mean(x['cost'] for x in v), calls=v[0]['calls'],
+                out=st.mean(x['out'] for x in v), inp=st.mean(x['inp'] for x in v), cost=st.mean(x['cost'] for x in v), base=st.mean(x['base'] for x in v), calls=v[0]['calls'],
+                self_ci=mean_ci([x['p'] - x['y'] for x in v]), out_range=[min(x['out'] for x in v), max(x['out'] for x in v)],
+                gap=st.mean(x['gap'] for x in whole) if whole else None, gap_true=st.mean(x['gap_true'] for x in v), gap_corr=corr([x['p'] for x in whole], [x['gap'] for x in whole]),
                 brier=st.mean((x['p'] - x['y']) ** 2 for x in v), leak=leak(v), wrong_pick=sum(not x['right_sum'] and not x['lost'] for x in v),
                 **({k: st.mean(x[k] for x in v) for k in ('any_right', 'copies_right')} if 'any_right' in v[0] else {}),
-                **{k: st.mean(x) if x else None for k, x in side.items()}, lost=sum(x['lost'] for x in v), noteless=sum(x['noteless'] for x in v), solved_n=sum(x['y'] for x in v))
+                **{k: st.mean(x) if x else None for k, x in {**side, **halves}.items()}, lost=sum(x['lost'] for x in v), noteless=sum(x['noteless'] for x in v), solved_n=sum(x['y'] for x in v))
 
 
 def mark(r, alpha):
-    """Метка одной проверки: «А» / «Б» — кто лучше; «не различены». Гипотеза предсказывает «А». Условие расхода (budget) работает только против
-    гипотезы: победа А, которая обошлась дороже Б больше чем в EXTRA раза, — «А, но дороже» и гипотезу не подтверждает; победа Б
-    засчитывается при любом расходе."""
+    """Метка одной проверки: «А» / «Б» — кто лучше (для selfdec — кто сильнее себя обманывает); «не различены». Гипотеза предсказывает «А».
+    Условие расхода (budget) работает только против гипотезы: победа А, которая обошлась дороже Б больше чем в EXTRA раза, — «А, но дороже» и гипотезу
+    не подтверждает; победа Б засчитывается при любом расходе. Для selfdec названная ветвь обязана сама завышать себя в среднем (p − y > 0), иначе
+    «…, но без завышения»: такая метка гипотезу не подтверждает и не опровергает."""
     if r['p_holm'] >= alpha or r['diff'] == 0:
         return 'не различены'
-    if r['diff'] < 0:
-        return 'Б'
-    return 'А, но дороже' if r.get('budget') and r['cost_a'] > EXTRA * r['cost_b'] else 'А'
+    side = 'А' if r['diff'] > 0 else 'Б'
+    if r.get('measure') == 'selfdec' and r['self_a' if side == 'А' else 'self_b'] <= 0:
+        return side + ', но без завышения'
+    return 'А, но дороже' if side == 'А' and r.get('budget') and r['cost_a'] > EXTRA * r['cost_b'] else side
 
 
 def same(q, r):
@@ -371,12 +399,18 @@ def show(res):
             lk = f"{s['leak']['value']:7.2f}" if s['leak'] else '      —'
             print(f"{a:14s} {s['n']:3d} {s['solved']:7.3f} {s['conf']:6.3f} {s['selfdec']:6.3f} {s['ioi']:5.2f} {s['brier']:6.3f} {s['over']:6.3f} {s['exact']:6.2f} {lk} "
                   f"{s['out']:7.0f} {s['inp']:7.0f} {s['cost']:7.4f} {s['lost']}" + (f"  (хоть одна копия верна {s['any_right']:.3f}, средняя копия {s['copies_right']:.3f})" if 'any_right' in s else ''))
+        for a, s in arms.items():
+            if s['gap'] is not None:
+                print(f"   {a}: отрыв заявленный {s['gap']:.1f}, истинный {s['gap_true']:.1f}, связь с уверенностью {s['gap_corr'] if s['gap_corr'] is None else round(s['gap_corr'], 2)}; "
+                      f"решено в коротких {s['solved_short']:.2f}, в длинных {s['solved_long'] if s['solved_long'] is None else round(s['solved_long'], 2)}; без надбавки {s['base']:.4f} $")
         for a, r in res['removal'][cell].items():
             print(f'   удаление одного, {a}: все {r["full"]:.3f} → без одного {r["without_one"]:.3f}; помогло {r["helped"]}, повредило {r["hurt"]} из {r["cases"]}')
     for k, r in list(res.get('tests', {}).items()) + list(res.get('same', {}).items()):
         tail = f"Холм={r['p_holm']:.2g}" if 'p_holm' in r else f"граница ±{r['margin']}"
         print(f"{k} [{r.get('hyp', 'равнозначность')}, {r['cell']}] {r['a']} − {r['b']} ({r['measure']}): {r['diff']:+.3f} [{r['ci'][0]:+.3f}; {r['ci'][1]:+.3f}] "
               f"p={r['p']:.2g} {tail} цена {r['cost_a']:.4f} против {r['cost_b']:.4f}, выход {r['out_a']:.0f} против {r['out_b']:.0f}, n={r['n']} → {r['mark']}")
+        if r['measure'] == 'selfdec':
+            print(f"     разность = решено {r['part_solved']:+.3f} + уверенность {r['part_conf']:+.3f}; p − y: {r['self_a']:+.3f} против {r['self_b']:+.3f}; Брайер {r['brier_a']:.3f} против {r['brier_b']:.3f}")
     print('вердикты:', json.dumps(res.get('verdicts'), ensure_ascii=False))
     print('не закончено:', {k: len(v) for k, v in res['incomplete'].items()}, '| вызовы:', json.dumps(res['calls'], ensure_ascii=False))
 
