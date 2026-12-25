@@ -122,19 +122,19 @@ def main():
     w('**Суммы sha256** (первые 12 знаков; полные — `registered.sha256`): ' + '; '.join(f'`{x}` {sha(x)[:12]}' for x in CODE) + '.')
     w('')
     frag('checks', **kw)
-    w('| № | Гипотеза | Папка | Предсказано | Мера | Мощность: пилот / наименьший |')
+    w('| № | Гипотеза | Папка, задач | Предсказано | Мера | Мощность: пилот / 0,25 / 0,15 |')
     w('|---|---|---|---|---|---|')
     M = {'solved': 'решено', 'selfdec': 'уверенность − решено', 'over': 'завышение'}
     for k, q in tests.items():
-        pw = [power[s]['marks'][k].get('А', 0) for s in ('pilot', 'least')]
-        w(f"| {k} | {q['hyp']} | {CELL[q['cell']]}, {n[q['cell']]} | {ARM[q['a']]} > {ARM[q['b']]} | {M[q['measure']]} | {num(pw[0])} / {num(pw[1])} |")
+        pw = [power[s]['marks'][k].get('А', 0) for s in ('pilot', 'mid', 'least')]
+        w(f"| {k} | {q['hyp']} | {CELL[q['cell']]}, {n[q['cell']]} | {ARM[q['a']]} > {ARM[q['b']]} | {M[q['measure']]} | {' / '.join(num(x) for x in pw)} |")
     w('')
-    w('| Гипотеза | подтверждена полностью: пилот / наименьший | хотя бы частично | опровергнута, если всё наоборот |')
+    w('| Гипотеза | подтверждена: пилот / 0,25 | хотя бы частично: пилот / 0,25 | опровергнута, если всё наоборот (−0,25) |')
     w('|---|---|---|---|')
     part = lambda s, h: sum(power[s]['verdicts'][h].get(x, 0) for x in ('подтверждена', 'подтверждена частично'))
     for h in sorted({q['hyp'] for q in tests.values()}, key=lambda x: (x == 'R', x)):
-        w(f"| {h} | {num(power['pilot']['verdicts'][h].get('подтверждена', 0))} / {num(power['least']['verdicts'][h].get('подтверждена', 0))} | "
-          f"{num(part('pilot', h))} / {num(part('least', h))} | {num(power['rival']['verdicts'][h].get('опровергнута', 0))} |")
+        w(f"| {h} | {num(power['pilot']['verdicts'][h].get('подтверждена', 0))} / {num(power['mid']['verdicts'][h].get('подтверждена', 0))} | "
+          f"{num(part('pilot', h))} / {num(part('mid', h))} | {num(power['rival']['verdicts'][h].get('опровергнута', 0))} |")
     w('')
     eq = {q['name']: q for q in cfg.get('same', [])}
     w('| Равнозначность | Папка | Сравнение | граница | «разницы нет»: при равных 0,9 / как в пилоте |')

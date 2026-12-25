@@ -34,7 +34,7 @@
    ]
   },
   "L": {
-   "seeds": "2001-2040",
+   "seeds": "2001-2032",
    "fill": 12,
    "world": {
     "per_site": 20,
@@ -46,7 +46,6 @@
    "run": [
     "one:low",
     "copy:low",
-    "one:medium",
     "one:high",
     "order:medium",
     "link:medium"
@@ -54,7 +53,6 @@
    "arms": [
     "one:low",
     "vote4:low",
-    "one:medium",
     "one:high",
     "order:medium",
     "link:medium"
@@ -64,7 +62,7 @@
    ]
   },
   "XL": {
-   "seeds": "2001-2024",
+   "seeds": "2001-2032",
    "fill": 44,
    "world": {
     "per_site": 20,
@@ -123,15 +121,6 @@
    "budget": false
   },
   {
-   "name": "X2",
-   "hyp": "H2",
-   "cell": "XL",
-   "measure": "solved",
-   "a": "link:medium",
-   "b": "order:medium",
-   "budget": false
-  },
-  {
    "name": "S3",
    "hyp": "H3",
    "cell": "S",
@@ -184,14 +173,7 @@
    "a": "link:medium",
    "b": "one:high",
    "margin": 0.15
-  },
-  {
-   "name": "L=",
-   "cell": "L",
-   "a": "link:medium",
-   "b": "one:high",
-   "margin": 0.15
   }
  ],
- "limit": 45
+ "limit": 40
 }

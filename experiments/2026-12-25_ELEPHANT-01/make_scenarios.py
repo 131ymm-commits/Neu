@@ -5,10 +5,12 @@
   python3 make_scenarios.py --pilot results.json --config config_test.json --out scenarios.json
 
 pilot  — доли решённых как в пилоте, со сглаживанием (k + 1)/(n + 2): 10 из 10 не значит 1;
-least  — наименьший интересный эффект: у каждой проверки долей предсказанная гипотезой ветвь выше другой на 0,15; завышение — на 0,10 размаха;
-rival  — всё наоборот: предсказания гипотез перевёрнуты на те же 0,15 и 0,10 (как часто опыт опровергнет меня);
+least  — наименьший интересный эффект: предсказанная гипотезой ветвь решает 0,95 задач, другая 0,80; завышение — на 0,10 размаха;
+mid    — средний эффект: 0,90 против 0,65;
+rival  — всё наоборот: предсказания гипотез перевёрнуты, 0,65 против 0,90 (как часто опыт опровергнет меня);
 null90, null50 — разницы нет нигде, доля решённых 0,9 или 0,5: ложный уровень.
-Уверенность, цена и разброс завышения во всех мирах — из пилота."""
+Уверенность: в мире pilot — у каждой ветви своя, из пилота; в остальных мирах — одна на все ветви папки (средняя по ветвям пилота), иначе
+«разницы нет» не выполнялось бы для меры «уверенность − решено». Цена и разброс завышения во всех мирах — из пилота."""
 import argparse
 import json
 import statistics as st
@@ -37,24 +39,26 @@ def main():
             over[c][arm] = [round(st.mean(o), 4), round(st.stdev(o), 4)]
             cost[c][arm] = round(st.mean(x['cost'] for x in v), 5)
 
-    def shifted(sign):
-        """Одна база на папку; у ветви, которую гипотезы ставят ниже, доля меньше на 0,15 (sign = 1) или больше (sign = −1)."""
+    def shifted(sign, top, bottom):
+        """Одна база на папку; ветвь, которую гипотезы ставят ниже, решает bottom задач, остальные top (sign = 1) или наоборот (sign = −1)."""
         s, o = {c: {} for c in use}, {c: {} for c in use}
         for c, arms in use.items():
             low = {q['b'] for q in cfg['tests'] if q['cell'] == c and q['measure'] == 'solved'}
             for arm in arms:
-                s[c][arm] = 0.80 if (arm in low) == (sign > 0) else 0.95
+                s[c][arm] = bottom if (arm in low) == (sign > 0) else top
                 up = arm in {q['a'] for q in cfg['tests'] if q['cell'] == c and q['measure'] == 'over'}
                 o[c][arm] = [0.10 * sign if up else 0.0, over[c][arm][1]]
         return s, o
 
     flat = lambda x: {c: {arm: x for arm in arms} for c, arms in use.items()}
     zero = {c: {arm: [0.0, over[c][arm][1]] for arm in arms} for c, arms in use.items()}
-    base = dict(conf=conf, cost=cost, rho=0.3)
-    (s1, o1), (s2, o2) = shifted(1), shifted(-1)
-    out = dict(pilot=dict(base, solve=solve, over=over, note='как в пилоте, доли сглажены (k + 1)/(n + 2)'),
+    common = {c: {arm: [round(st.mean(v[i] for v in conf[c].values()), 4) for i in (0, 1)] for arm in arms} for c, arms in use.items()}
+    base = dict(conf=common, cost=cost, rho=0.3)
+    (s1, o1), (s2, o2), (s3, o3) = shifted(1, 0.95, 0.80), shifted(-1, 0.90, 0.65), shifted(1, 0.90, 0.65)
+    out = dict(pilot=dict(base, conf=conf, solve=solve, over=over, note='как в пилоте, доли сглажены (k + 1)/(n + 2)'),
                least=dict(base, solve=s1, over=o1, note='наименьший интересный эффект: 0,95 против 0,80; завышение на 0,10 размаха'),
-               rival=dict(base, solve=s2, over=o2, note='всё наоборот: 0,80 против 0,95; завышение −0,10'),
+               mid=dict(base, solve=s3, over=o3, note='средний эффект: 0,90 против 0,65'),
+               rival=dict(base, solve=s2, over=o2, note='всё наоборот: 0,65 против 0,90'),
                null90=dict(base, solve=flat(0.9), over=zero, note='разницы нет, решено 0,9'),
                null50=dict(base, solve=flat(0.5), over=zero, note='разницы нет, решено 0,5'))
     with open(a.out, 'w', encoding='utf-8') as f:
