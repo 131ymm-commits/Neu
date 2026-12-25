@@ -1,0 +1,30 @@
+коммит dd58ed08946dbf24ed8318603379dd7fe401b383
+прогон 51849053024
+model name	: AMD EPYC 9V74 80-Core Processor
+4
+Docker version 29.4.2, build 055a478
+Python 3.13.18
+2026-12-25T21:16:04Z
+образ libs sha256:58f6e4cb89381978851ed55b8abc930a654ae65723534f554afa22d8a217ab87
+образ orig sha256:91ab7024161942b3a35501f45d5c475c2d0410cdbb67a152133895317286c355
+Python 3.13.18
+cbor2==5.9.0 click==8.5.1 colorama==0.4.6 docutils==0.23.2 pip==26.2.2 PyYAML==6.0.5 ruamel.yaml==0.19.1 six==1.17.0 starlark==0.5.0 tabulate==0.10.0 termcolor==3.4.0 tomli==2.5.0 tomlkit==0.15.3 u-msgpack-python==2.9.0 
+/usr/local/bin/shyaml
+/usr/local/bin/cfn-flip
+/usr/local/bin/remarshal
+/usr/local/bin/yamale
+/usr/local/bin/csvtomd
+/usr/local/bin/jtbl
+/usr/local/bin/ydiff
+/usr/local/bin/rst-lint
+модули импортируются
+17cb99a70cd31300d129679286663b28524aff57e8a6a9ab246987ee924ad375  gha_out/onion01_sets/sets/cfn-flip.json.xz
+83dd7f60ffa42dd7d265a5b9c9dd351d6bee575f629b812d015b70f90afbb0fe  gha_out/onion01_sets/sets/csvtomd.json.xz
+362c781dfa19d68294f73c04aeb1c00e7152ebbf8fbdf92ca0442bcbb86c236b  gha_out/onion01_sets/sets/jtbl.json.xz
+667b36daf925ee2d6c0702c5e0493b40b2045b842d591fb1c0e559426b4a2cff  gha_out/onion01_sets/sets/remarshal.json.xz
+3d69f1e7d8386569954a408321d10ff24ae1aaf329fa824e4aa5eff90a4828b9  gha_out/onion01_sets/sets/rst-lint.json.xz
+c4ca10d769b4f1709af8fb1a9bab686a93902ef0a2e01c2bb2cbd0071f68117e  gha_out/onion01_sets/sets/shyaml.json.xz
+4bf6dad18e85cafdd8ad1478f47850fe5a80babcc3a4b0bb66ebac1be6ad21dc  gha_out/onion01_sets/sets/yamale.json.xz
+adb10cb3bfc77209875019a28b3282f1d09c410085001b929a81dc9665707f53  gha_out/onion01_sets/sets/ydiff.json.xz
+cfn-flip {"мутантов": 40, "ловит хоть кто-то": 32, "открытые": 27, "закрытые": 31, "запас": 29, "открытые да, закрытые нет": 0, "запас да, закрытые нет": 1, "копия не прошла": 0}
+jtbl {"мутантов": 40, "ловит хоть кто-то": 33, "открытые": 31, "закрытые": 30, "запас": 29, "открытые да, закрытые нет": 3, "запас да, закрытые нет": 0, "копия не прошла": 0}
