@@ -31,7 +31,7 @@ A = [("k in ['/'.join(r['url'].lower()", "k in ['/'.join(r['url']"), ("+ (r.get(
 def one(m):
     f, t, a, b = m; W = tempfile.mkdtemp(prefix='mut_')
     try:
-        for x in ('hist.py', 'analyze.py', 'run_shard.py', 'marked.py', 'test_hist.py', 'test_analyze.py'): shutil.copy(os.path.join(D, x), W)
+        for x in ('hist.py', 'analyze.py', 'run_shard.py', 'marked.py', 'recount.py', 'test_hist.py', 'test_analyze.py', 'test_recount.py'): shutil.copy(os.path.join(D, x), W)
         s = open(os.path.join(W, f)).read()
         if a not in s: return 'нет такого места'
         if a == b: return None
@@ -41,8 +41,11 @@ def one(m):
         return 'ВЫЖИЛ' if r.returncode == 0 else 'пойман'
     finally: shutil.rmtree(W, ignore_errors=True)
 
+RC = [("'rev-list', '--no-merges', f'{b}..{h}'", "'rev-list', '--no-merges', '--first-parent', f'{b}..{h}'"), ("i += 1 + r\n", "i += 1\n"), ("and mode != '120000' ", ""), ("bool(x[1:].decode('utf-8', 'replace').strip())", "1"), ("bool(x.strip()) for x in b[", "1 for x in b["),
+      ("path = name(l[4:])[2:] ", "path = l[6:].decode() "), ("abs(o['размер'] - o['размер2']) > .005 * o['размер']", "False"), ("abs(o['строк'] - o['строк2']) > .005 * max(o['строк'], o['строк2'])", "False"), ("not o['сбитых'] and not all(o['границы'])", "False"),
+      ("not o['чужая'] and abs", "abs"), ("if o.get('err'): return ['не пересчитана']", "if o.get('err'): return []"), ("r.get('окно_лет') == 3", "True"), ("[:40]})", "[:20]})"), ("if K(p) in ('vendor', 'gen', 'docs')", "if K(p) in OUT"), ("(-max(Z.get(p, 0), T.get(p, 0)), p)", "p")]
 if __name__ == '__main__':
-    L = [('hist.py', 'test_hist.py', a, b) for a, b in H if a != b] + [('run_shard.py', 'test_hist.py', a, b) for a, b in RUN] + [('marked.py', 'test_analyze.py', a, b) for a, b in MK] + [('analyze.py', 'test_analyze.py', a, b) for a, b in A]
+    L = [('recount.py', 'test_recount.py', a, b) for a, b in RC] + [('hist.py', 'test_hist.py', a, b) for a, b in H if a != b] + [('run_shard.py', 'test_hist.py', a, b) for a, b in RUN] + [('marked.py', 'test_analyze.py', a, b) for a, b in MK] + [('analyze.py', 'test_analyze.py', a, b) for a, b in A]
     gone = [(f, a) for f, _, a, _ in L if a not in open(os.path.join(D, f)).read()]        # устаревшие порчи видны сразу, до прогона
     if gone: print('нет такого места:', *gone, sep='\n'); sys.exit(2)
     if '--места' in sys.argv: print('все места на месте:', len(L)); sys.exit()
