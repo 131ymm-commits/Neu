@@ -1,0 +1,2 @@
+find: ‘tasks’: No such file or directory
+задание onion01_sets завершилось с ошибкой
