@@ -21,11 +21,9 @@ NAME = {'T1': 'верная фраза улучшает самооценку (Б
         'T8': 'больше насчитанный отрыв — выше уверенность (r)', 'T9': 'верное предупреждение снижает уверенность'}
 
 
-def bet(key, r):
-    """Сбылось ли ожидание bets.json."""
-    t, m = {k: v['label'] for k, v in r['tests'].items()}, r['more']
-    return {'h1': r['verdicts']['hypothesis'] == 'опровергнута', 'T2': t['T2'] == 'мал', 'T1': t['T1'] == 'А', 'T4': t['T4'] != 'А', 'T5': t['T5'] == 'А', 'T6': t['T6'] == 'А', 'T7': t['T7'] == 'А', 'T8': t['T8'] == 'А',
-            'T9': t['T9'] == 'мал', 'ask': m['ask']['auc'] >= 0.8, 'cue': m['cue']['right'] >= 0.95, 'T1order': r['tests']['T1']['parts']['order']['diff'] < 0.03}[key]
+def bet(cond, r):
+    """Сбылось ли ожидание: условие — выражение из зарегистрированного bets.json; t — метки проверок, v — вердикты, m — описательные числа."""
+    return bool(eval(cond, {'__builtins__': {}}, dict(r=r, m=r['more'], v=r['verdicts'], t={k: x['label'] for k, x in r['tests'].items()})))
 
 
 def weight(q):
@@ -56,8 +54,8 @@ def tables(r, bets):
     t = ['| Связи на самом деле | Отрыв, который насчитал председатель | Истинный | Связь отрыва с уверенностью |', '|---|---|---|---|']
     tab['gap'] = t + [f"| {CUT[c]} | {num(m['gap'][c]['claimed'], 0)} | {num(m['gap_true'], 0)} | {num((m['gap'][c]['corr']['none1'] + m['gap'][c]['corr']['none2']) / 2)} |" for c in ('order', 'link')]
     t, score = ['| Ожидание до теста | Вероятность | Сбылось |', '|---|---|---|'], []
-    for text, p, key in bets:
-        y = bool(bet(key, r))
+    for text, p, cond in bets:
+        y = bet(cond, r)
         score.append((p - y) ** 2)
         t.append(f"| {text} | {num(p)} | {'да' if y else 'нет'} |")
     tab['bets'] = t
