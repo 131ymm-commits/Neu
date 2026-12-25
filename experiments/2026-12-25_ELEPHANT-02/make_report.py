@@ -104,6 +104,33 @@ def posthoc(root, tab, r):
     return kw
 
 
+def council(root, tab):
+    """Числа, появившиеся после совета 100: posthoc4 — проверка его замечаний одним кодом; archive — закрывающая проверка по правилу ARCHIVE-CHECK.md."""
+    with open(os.path.join(root, 'elephant02_posthoc4', 'posthoc4.json'), encoding='utf-8') as f:
+        d = json.load(f)
+    with open(os.path.join(root, 'elephant02_archive', 'archive.json'), encoding='utf-8') as f:
+        w = json.load(f)
+    a, b = d['const']['без фразы'], d['const']['с верной фразой']
+    kw = dict(one=num(d['one'], 3), one_b=num(a['one'], 3), one_told=num(b['one'], 3), now_one=num(a['own_minus_one']['diff'], 3), told_one=num(b['own_minus_one']['diff'], 3), told_one_ci=span(b['own_minus_one']['ci'], 3),
+              one_code=num(a['one_minus_code']['diff'], 3), one_code_ci=span(a['one_minus_code']['ci'], 3), one_share=num(a['share_of_code_gain']), add_shift=num(d['add']['shift'], 3), add_b=num(d['add']['plus'], 3), add_told=num(d['add']['told'], 3),
+              half_want=num(d['half']['believed'], 3), half_seen=sgn(d['half']['seen']['diff'], 3), half_ci=span(d['half']['seen']['ci'], 3), half_diff=num(d['half']['diff']['diff'], 3), half_diff_ci=span(d['half']['diff']['ci'], 3))
+    for k in ('pooled', 'order', 'link', 'own'):
+        kw.update({f'lv_{k}': num(d['level']['at_' + k]['diff'], 3), f'lvci_{k}': span(d['level']['at_' + k]['ci'], 3)})
+    kw.update(tw_order=num(d['level']['twins']['order']), tw_link=num(d['level']['twins']['link']))
+    t = ['| Папка, тыс. токенов | Одно число | Код | Председатель | Одно число − код (95 %) | Узнано разрезов: связи разрезаны, целы | Слов if и unless: связи разрезаны, целы |', '|---|---|---|---|---|---|---|']
+    for k, size in (('S', '8, здесь выбран порог'), ('L', '89'), ('XL', '329')):
+        x = w[k]
+        z, n, u = x['one_minus_code'], x['known'], x['cue']
+        t.append(f"| {size} | {num(x['brier']['one'], 3)} | {num(x['brier']['code'], 3)} | {num(x['brier']['chair'], 3)} | {sgn(z['diff'], 3)} ({span(z['ci'], 3)}) | {num(n['order'])}, {num(n['link'])} | {num(u['order']['mean'], 0)}, {num(u['link']['mean'], 0)} |")
+        kw.update({f'ar_{k}': sgn(z['diff'], 3), f'arci_{k}': span(z['ci'], 3), f'ark_{k}_order': num(n['order']), f'ark_{k}_link': num(n['link']), f'arauc_{k}': num(x['auc'], 3),
+                   **{f'arw_{k}_{c}': f"{num(u[c]['mean'], 0)} (от {u[c]['low']} до {u[c]['high']})" for c in u}, **{f'arch_{k}': sgn(x['chair_minus_one']['diff'], 3), f'archci_{k}': span(x['chair_minus_one']['ci'], 3)}})
+        if k in w['clean']:
+            kw.update({f'arcl_{k}': sgn(w['clean'][k]['diff'], 3), f'arclci_{k}': span(w['clean'][k]['ci'], 3)})
+    tab['archive'] = t
+    kw['ar_passed'] = 'да' if w['passed'] else 'нет'
+    return kw
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--job', required=True)
@@ -143,6 +170,7 @@ def main():
               cost=num(r['calls']['cost'], 2), answers=r['calls']['answers'], failed=r['calls'].get('failed'), models=', '.join(r['calls']['models']), cli=', '.join(r['calls']['cli']),
               bets_n=len(bets), bets_yes=sum('| да |' in x for x in tab['bets']), bets_brier=num(sum(score) / len(score), 3), **{'v_' + k: v for k, v in r['verdicts'].items()})
     kw.update(posthoc(os.path.dirname(os.path.abspath(a.job)), tab, r))
+    kw.update(council(os.path.dirname(os.path.abspath(a.job)), tab))
     if a.keys or not a.text:
         print(json.dumps(kw, ensure_ascii=False, indent=0))
         print('\n\n'.join('\n'.join(v) for v in tab.values()))
@@ -158,9 +186,9 @@ def main():
         f.write(text)
     with open(os.path.join(HERE, 'report_numbers.json'), 'w', encoding='utf-8') as f:
         root = os.path.dirname(os.path.abspath(a.job))
-        raw = {k: json.load(open(os.path.join(root, 'elephant02_' + k, k + '.json'), encoding='utf-8')) for k in ('posthoc', 'posthoc2', 'posthoc3')}
+        raw = {k: json.load(open(os.path.join(root, 'elephant02_' + k, k + '.json'), encoding='utf-8')) for k in ('posthoc', 'posthoc2', 'posthoc3', 'posthoc4', 'archive')}
         said = {k: float(str(v).replace('−', '-').replace('+', '').replace(',', '.')) for k, v in kw.items() if re.fullmatch(r'[+−]?\d+(,\d+)?', str(v))}
-        json.dump(dict(note='Собрано make_report.py из json раннера: gha_out/elephant02_analyze, elephant02_posthoc, elephant02_posthoc2, elephant02_posthoc3; text — как напечатано, printed — то же числом', text={k: kw[k] for k in sorted(kw)}, printed=said,
+        json.dump(dict(note='Собрано make_report.py из json раннера: gha_out/elephant02_analyze, elephant02_posthoc, elephant02_posthoc2, elephant02_posthoc3, elephant02_posthoc4, elephant02_archive; text — как напечатано, printed — то же числом', text={k: kw[k] for k in sorted(kw)}, printed=said,
                        odds={k: odds(q) for k, q in r['tests'].items()}, **{k: r[k] for k in ('n', 'planned', 'tests', 'verdicts', 'cells', 'more', 'calls')}, **raw), f, ensure_ascii=False, indent=1)
     print('собрано; меток', len(used))
 
