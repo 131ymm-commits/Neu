@@ -1,0 +1,2830 @@
+[
+{
+"род": "cli",
+"программа": "nlohmann-json",
+"правка": 465,
+"строк_в_правке": 2046,
+"путь": "single_include/nlohmann/json_view.hpp",
+"строк_в_файле": 1185,
+"размер_программы": 15844,
+"что": "правка",
+"почему": "порождённый: single_include собирается из своих же заголовков"
+},
+{
+"род": "android",
+"программа": "com.github.niqdev.ipcam",
+"путь": "mjpeg-view/src/main/jni/jpeg8d/jfdctint.c",
+"строк": 3595,
+"размер_программы": 43544,
+"что": "файл",
+"почему": "чужой: libjpeg jfdctint в jpeg8d"
+},
+{
+"род": "android",
+"программа": "org.cimbar.camerafilecopy",
+"путь": "app/src/cpp/libcimbar/src/third_party_lib/zstd/compress/zstd_compress.c",
+"строк": 3817,
+"размер_программы": 63704,
+"что": "файл",
+"почему": "чужой: zstd в third_party_lib"
+},
+{
+"род": "android",
+"программа": "com.windscribe.vpn",
+"правка": 459,
+"строк_в_правке": 443940,
+"путь": "openvpn/src/main/cpp/openssl/crypto/ec/ecp_sm2p256_table.c",
+"строк_в_файле": 16384,
+"размер_программы": 1195228,
+"что": "правка",
+"почему": "чужой: OpenSSL, вложенная копия"
+},
+{
+"род": "android",
+"программа": "troop.com.freedcam",
+"путь": "app/src/main/jni/LibRaw/internal/dcraw_common.cpp",
+"строк": 19451,
+"размер_программы": 205484,
+"что": "файл",
+"почему": "чужой: LibRaw в jni"
+},
+{
+"род": "android",
+"программа": "cc.kafuu.bilidownload",
+"правка": 3,
+"строк_в_правке": 29171,
+"путь": "app/src/main/cpp/ffmpeg/libavcodec/avcodec.h",
+"строк_в_файле": 3797,
+"размер_программы": 34210,
+"что": "правка",
+"почему": "чужой: FFmpeg libavcodec"
+},
+{
+"род": "android",
+"программа": "app.status.mobile",
+"правка": 1510,
+"строк_в_правке": 24282,
+"путь": "ui/i18n/qml_ko.ts",
+"строк_в_файле": 24282,
+"размер_программы": 604444,
+"что": "правка",
+"почему": "порождённый: файл переводов Qt .ts"
+},
+{
+"род": "android",
+"программа": "org.bibledit.android",
+"путь": "gradle/app/src/main/cpp/quill/quill.js",
+"строк": 9697,
+"размер_программы": 338464,
+"что": "файл",
+"почему": "чужой: редактор Quill на JS"
+},
+{
+"род": "android",
+"программа": "org.xbmc.kodi",
+"путь": "addons/webinterface.default/lib/video-js/video.js",
+"строк": 21557,
+"размер_программы": 898413,
+"что": "файл",
+"почему": "чужой: video.js внутри Kodi"
+},
+{
+"род": "android",
+"программа": "troop.com.freedcam",
+"путь": "app/src/main/jni/LibRaw/src/libraw_cxx.cpp",
+"строк": 6262,
+"размер_программы": 205484,
+"что": "файл",
+"почему": "чужой: LibRaw"
+},
+{
+"род": "android",
+"программа": "net.chlup.myshare",
+"правка": 61,
+"строк_в_правке": 1798,
+"путь": "web/myshare-qr/qrcode-generator.js",
+"строк_в_файле": 1798,
+"размер_программы": 871,
+"что": "правка",
+"почему": "чужой: qrcode-generator (Arase)"
+},
+{
+"род": "android",
+"программа": "com.unwrappedapps.android.wallpaper.creative",
+"путь": "TrulyCreative/jni/rss/lattice_textures.c",
+"строк": 4991,
+"размер_программы": 26019,
+"что": "файл",
+"почему": "чужой: Really Slick Screensavers"
+},
+{
+"род": "android",
+"программа": "app.motionui.android",
+"путь": "www/libs/PHPMailer/PHPMailer.php",
+"строк": 4744,
+"размер_программы": 16555,
+"что": "файл",
+"почему": "чужой: PHPMailer"
+},
+{
+"род": "android",
+"программа": "com.nextcloud.android.beta",
+"правка": 4961,
+"строк_в_правке": 17808,
+"путь": "app/src/main/cpp/openssl_headers/openssl/evp.h",
+"строк_в_файле": 1744,
+"размер_программы": 104323,
+"что": "правка",
+"почему": "чужой: заголовок OpenSSL"
+},
+{
+"род": "android",
+"программа": "ch.protonvpn.android.reproducible",
+"правка": 857,
+"строк_в_правке": 183401,
+"путь": "openvpn/src/main/cpp/openssl/crypto/ec/ecp_sm2p256_table.c",
+"строк_в_файле": 16384,
+"размер_программы": 1264146,
+"что": "правка",
+"почему": "чужой: OpenSSL, таблица sm2"
+},
+{
+"род": "android",
+"программа": "io.github.petlyh.jsdict",
+"путь": "lib/packages/radical_search/kanji_radicals.dart",
+"строк": 6357,
+"размер_программы": 10523,
+"что": "файл",
+"почему": "порождённый: таблица данных радикалов в коде"
+},
+{
+"род": "android",
+"программа": "com.waist.line",
+"путь": "www/assets/framework7/framework7-bundle.js",
+"строк": 42983,
+"размер_программы": 157954,
+"что": "файл",
+"почему": "чужой: Framework7 bundle"
+},
+{
+"род": "android",
+"программа": "troop.com.freedcam",
+"путь": "app/src/main/jni/tiff/libtiff/tif_dirread.c",
+"строк": 5619,
+"размер_программы": 205484,
+"что": "файл",
+"почему": "чужой: libtiff"
+},
+{
+"род": "android",
+"программа": "io.ente.locker.fdroid",
+"правка": 16812,
+"строк_в_правке": 25859,
+"путь": "mobile/packages/strings/lib/l10n/strings_localizations.dart",
+"строк_в_файле": 1522,
+"размер_программы": 21394,
+"что": "правка",
+"почему": "порождённый: gen-l10n Flutter"
+},
+{
+"род": "cli",
+"программа": "yaml-cpp",
+"правка": 20,
+"строк_в_правке": 3952,
+"путь": "include/yaml-cpp/contrib/dragonbox.h",
+"строк_в_файле": 3768,
+"размер_программы": 9841,
+"что": "правка",
+"почему": "чужой: dragonbox в contrib, сторонняя библиотека"
+},
+{
+"род": "android",
+"программа": "mobi.maptrek",
+"путь": "app/src/main/java/com/ibm/icu/util/ULocale.java",
+"строк": 3954,
+"размер_программы": 158893,
+"что": "файл",
+"почему": "чужой: ICU ULocale"
+},
+{
+"род": "android",
+"программа": "humer.uvc_camera",
+"путь": "app/src/main/cpp/libyuv/source/row_win.cc",
+"строк": 5721,
+"размер_программы": 191859,
+"что": "файл",
+"почему": "чужой: libyuv"
+},
+{
+"род": "android",
+"программа": "com.lyonbros.turtl",
+"путь": "app/assets/www/app/lib/vnd/bluebird.js",
+"строк": 4685,
+"размер_программы": 89063,
+"что": "файл",
+"почему": "чужой: Bluebird"
+},
+{
+"род": "android",
+"программа": "com.wqar.quran_mem_helper",
+"правка": 13,
+"строк_в_правке": 5948,
+"путь": "lib/quran_data/ayah_offsets.dart",
+"строк_в_файле": 5948,
+"размер_программы": 11378,
+"что": "правка",
+"почему": "порождённый: таблица смещений аятов в коде"
+},
+{
+"род": "android",
+"программа": "com.btcontract.wallet",
+"правка": 20,
+"строк_в_правке": 54509,
+"путь": "app/libnode/include/node/v8.h",
+"строк_в_файле": 8702,
+"размер_программы": 33294,
+"что": "правка",
+"почему": "чужой: заголовок V8 из node"
+},
+{
+"род": "android",
+"программа": "mobi.maptrek",
+"путь": "app/src/main/java/com/ibm/icu/lang/UCharacter.java",
+"строк": 6286,
+"размер_программы": 158893,
+"что": "файл",
+"почему": "чужой: ICU UCharacter"
+},
+{
+"род": "android",
+"программа": "com.hardbacknutter.sshd",
+"правка": 29,
+"строк_в_правке": 29042,
+"путь": "app/src/main/cpp/dropbear/src/loginrec.c",
+"строк_в_файле": 1178,
+"размер_программы": 305047,
+"что": "правка",
+"почему": "чужой: dropbear"
+},
+{
+"род": "android",
+"программа": "io.github.vibhor1102.macrion",
+"правка": 124,
+"строк_в_правке": 2963,
+"путь": "core/detection/src/debug/opencv/include/opencv2/core/hal/intrin_lsx.hpp",
+"строк_в_файле": 2151,
+"размер_программы": 122002,
+"что": "правка",
+"почему": "чужой: заголовки OpenCV"
+},
+{
+"род": "android",
+"программа": "org.elijaxapps.androidxmrigminer",
+"путь": "libuv/libuv-1.23.1/build/gyp/pylib/gyp/generator/msvs.py",
+"строк": 3114,
+"размер_программы": 110724,
+"что": "файл",
+"почему": "чужой: libuv, gyp"
+},
+{
+"род": "android",
+"программа": "org.joinmastodon.android.moshinda",
+"путь": "mastodon/src/main/java/org/joinmastodon/android/ui/tabs/TabLayout.java",
+"строк": 3073,
+"размер_программы": 43254,
+"что": "файл",
+"почему": "чужой: копия TabLayout из Material Components"
+},
+{
+"род": "android",
+"программа": "com.foobnix.pro.pdf.reader",
+"правка": 799,
+"строк_в_правке": 38700,
+"путь": "Builder/jni/~mupdf-1.28.4/j2k.c",
+"строк_в_файле": 11686,
+"размер_программы": 497149,
+"что": "правка",
+"почему": "чужой: MuPDF"
+},
+{
+"род": "android",
+"программа": "com.albertobonacina.wassword",
+"правка": 9,
+"строк_в_правке": 2050,
+"путь": "lib/utils/wordlist.dart",
+"строк_в_файле": 2050,
+"размер_программы": 1510,
+"что": "правка",
+"почему": "порождённый: список слов в виде кода"
+},
+{
+"род": "android",
+"программа": "com.github.niqdev.ipcam",
+"путь": "mjpeg-view/src/main/jni/jpeg8d/jidctint.c",
+"строк": 4257,
+"размер_программы": 43544,
+"что": "файл",
+"почему": "чужой: libjpeg jidctint"
+},
+{
+"род": "android",
+"программа": "com.wqar.quran_mem_helper",
+"правка": 225,
+"строк_в_правке": 12865,
+"путь": "lib/quran_data/thirteen_line_indopak_layout.dart",
+"строк_в_файле": 12692,
+"размер_программы": 11378,
+"что": "правка",
+"почему": "порождённый: таблица раскладки страниц в коде"
+},
+{
+"род": "android",
+"программа": "org.servalproject",
+"путь": "app/src/main/jni/wireless_tools.29/iwlib.c",
+"строк": 2924,
+"размер_программы": 149860,
+"что": "файл",
+"почему": "чужой: wireless_tools iwlib"
+},
+{
+"род": "android",
+"программа": "org.cimbar.camerafilecopy",
+"путь": "app/src/cpp/libcimbar/src/third_party_lib/wirehair/WirehairCodec.cpp",
+"строк": 3448,
+"размер_программы": 63704,
+"что": "файл",
+"почему": "чужой: библиотека wirehair"
+},
+{
+"род": "android",
+"программа": "app.status.mobile",
+"путь": "ui/i18n/qml_tl.ts",
+"строк": 19767,
+"размер_программы": 604444,
+"что": "файл",
+"почему": "порождённый: файл переводов Qt .ts"
+},
+{
+"род": "android",
+"программа": "com.unwrappedapps.android.wallpaper.creative",
+"путь": "TrulyCreative/jni/rss/hufo_tunnel_textures.cpp",
+"строк": 7109,
+"размер_программы": 26019,
+"что": "файл",
+"почему": "чужой: Really Slick Screensavers"
+},
+{
+"род": "android",
+"программа": "humer.uvc_camera",
+"путь": "app/src/main/cpp/libjpeg-version-9/libjpeg9/jidctint.c",
+"строк": 4257,
+"размер_программы": 191859,
+"что": "файл",
+"почему": "чужой: libjpeg 9 jidctint"
+},
+{
+"род": "android",
+"программа": "net.sourceforge.dibdib.android.dib2qm",
+"путь": "app/src/main/java/com/sun/mail/imap/IMAPFolder.java",
+"строк": 3838,
+"размер_программы": 69651,
+"что": "файл",
+"почему": "чужой: JavaMail IMAPFolder"
+},
+{
+"род": "android",
+"программа": "com.junkfood.seal",
+"правка": 292,
+"строк_в_правке": 6466,
+"путь": "app/src/main/java/com/junkfood/seal/ui/svg/drawablevectors/Coder.kt",
+"строк_в_файле": 1430,
+"размер_программы": 22802,
+"что": "правка",
+"почему": "порождённый: значок SVG, переведённый в ImageVector"
+},
+{
+"род": "android",
+"программа": "net.taler.wallet.fdroid",
+"путь": "wallet/src/main/java/net/taler/wallet/backend/TalerErrorCode.kt",
+"строк": 2925,
+"размер_программы": 20466,
+"что": "файл",
+"почему": "порождённый: коды ошибок из реестра GANA"
+},
+{
+"род": "android",
+"программа": "net.sourceforge.dibdib.android.dib2qm",
+"путь": "app/src/main/java/com/sun/mail/imap/protocol/IMAPProtocol.java",
+"строк": 2942,
+"размер_программы": 69651,
+"что": "файл",
+"почему": "чужой: JavaMail IMAPProtocol"
+},
+{
+"род": "android",
+"программа": "humer.uvc_camera",
+"путь": "app/src/main/cpp/libyuv/source/row_gcc.cc",
+"строк": 6663,
+"размер_программы": 191859,
+"что": "файл",
+"почему": "чужой: libyuv row_gcc"
+},
+{
+"род": "android",
+"программа": "app.status.mobile",
+"путь": "ui/i18n/qml_pl.ts",
+"строк": 19727,
+"размер_программы": 604444,
+"что": "файл",
+"почему": "порождённый: файл переводов Qt .ts"
+},
+{
+"род": "cli",
+"программа": "legba",
+"правка": 100,
+"строк_в_правке": 11151,
+"путь": "crates/rust-mcp-sdk/crates/rmcp/src/model.rs",
+"строк_в_файле": 1178,
+"размер_программы": 6721,
+"что": "правка",
+"почему": "чужой: rmcp, Rust MCP SDK"
+},
+{
+"род": "android",
+"программа": "org.atalk.android",
+"путь": "aTalk/jni/ffmpeg/android/arm64-v8a/include/libavcodec/avcodec.h",
+"строк": 2871,
+"размер_программы": 660237,
+"что": "файл",
+"почему": "чужой: FFmpeg libavcodec"
+},
+{
+"род": "android",
+"программа": "com.eanema.graph89",
+"путь": "app/src/main/jni/tiemu-3.03/src/core/uae/cputbl.h",
+"строк": 7462,
+"размер_программы": 334059,
+"что": "файл",
+"почему": "чужой: вложенный эмулятор tiemu"
+},
+{
+"род": "android",
+"программа": "com.hardbacknutter.sshd",
+"путь": "app/src/main/cpp/openssh/ssh-keygen.c",
+"строк": 3649,
+"размер_программы": 305047,
+"что": "файл",
+"почему": "чужой: OpenSSH"
+},
+{
+"род": "cli",
+"программа": "legba",
+"правка": 28,
+"строк_в_правке": 23661,
+"путь": "crates/rust-url/idna/src/uts46_mapping_table.rs",
+"строк_в_файле": 15252,
+"размер_программы": 6721,
+"что": "правка",
+"почему": "порождённый: таблица UTS46 из данных Unicode"
+},
+{
+"род": "android",
+"программа": "com.eanema.graph89",
+"путь": "app/src/main/jni/tiemu-3.03/src/core/uae/cpuemu.c",
+"строк": 64273,
+"размер_программы": 334059,
+"что": "файл",
+"почему": "чужой: вложенный эмулятор tiemu"
+},
+{
+"род": "android",
+"программа": "com.terokarvinen.x54ask",
+"путь": "app/src/main/java/com/mobeta/android/dslv/DragSortListView.java",
+"строк": 2605,
+"размер_программы": 16487,
+"что": "файл",
+"почему": "чужой: DragSortListView"
+},
+{
+"род": "android",
+"программа": "org.bibledit.android",
+"путь": "gradle/app/src/main/cpp/utf8proc/utf8proc_data.c",
+"строк": 16738,
+"размер_программы": 338464,
+"что": "файл",
+"почему": "чужой: вложенная utf8proc"
+},
+{
+"род": "cli",
+"программа": "discordchatexporter",
+"путь": "DiscordChatExporter.Core/Discord/Data/EmojiIndex.cs",
+"строк": 8884,
+"размер_программы": 16702,
+"что": "файл",
+"почему": "порождённый: таблица эмодзи"
+},
+{
+"род": "android",
+"программа": "com.uraroji.garage.android.mp3recvoice",
+"путь": "jni/lame-3.98.4_libmp3lame/psymodel.c",
+"строк": 2656,
+"размер_программы": 22292,
+"что": "файл",
+"почему": "чужой: LAME psymodel"
+},
+{
+"род": "android",
+"программа": "com.hardbacknutter.sshd",
+"правка": 100,
+"строк_в_правке": 15387,
+"путь": "app/src/main/cpp/openssh/libcrux_mlkem768_sha3.h",
+"строк_в_файле": 11556,
+"размер_программы": 305047,
+"что": "правка",
+"почему": "чужой: вложенный libcrux"
+},
+{
+"род": "android",
+"программа": "com.hardbacknutter.sshd",
+"путь": "app/src/main/cpp/rsync/flist.c",
+"строк": 3051,
+"размер_программы": 305047,
+"что": "файл",
+"почему": "чужой: rsync flist"
+},
+{
+"род": "android",
+"программа": "org.jwz.xscreensaver",
+"правка": 4,
+"строк_в_правке": 10230,
+"путь": "hacks/fonts/gallant12x22-bsd.c",
+"строк_в_файле": 5939,
+"размер_программы": 417994,
+"что": "правка",
+"почему": "чужой: шрифт X11, лицензия BSD"
+},
+{
+"род": "android",
+"программа": "com.faltenreich.diaguard",
+"путь": "pdfjet/src/main/java/com/pdfjet/ICCBlackScaled.java",
+"строк": 2582,
+"размер_программы": 43009,
+"что": "файл",
+"почему": "чужой: вложенный PDFjet"
+},
+{
+"род": "android",
+"программа": "org.atalk.android",
+"путь": "aTalk/jni/ffmpeg/android/x86/include/libavcodec/avcodec.h",
+"строк": 2871,
+"размер_программы": 660237,
+"что": "файл",
+"почему": "чужой: FFmpeg libavcodec"
+},
+{
+"род": "android",
+"программа": "com.gmail.cn.leetao94.rssaid",
+"путь": "assets/js/radar-rules.js",
+"строк": 2626,
+"размер_программы": 7811,
+"что": "файл",
+"почему": "чужой: правила RSSHub"
+},
+{
+"род": "android",
+"программа": "com.paranoiaworks.unicus.android.sse",
+"правка": 28,
+"строк_в_правке": 45015,
+"путь": "MainApp/jni-pwncenc/ppc_simd.h",
+"строк_в_файле": 2537,
+"размер_программы": 107609,
+"что": "правка",
+"почему": "чужой: заголовок Crypto++"
+},
+{
+"род": "android",
+"программа": "com.terokarvinen.x54ask",
+"правка": 13,
+"строк_в_правке": 1603,
+"путь": "app/src/main/java/com/mobeta/android/dslv/DragSortListView.java",
+"строк_в_файле": 1250,
+"размер_программы": 16487,
+"что": "правка",
+"почему": "чужой: DragSortListView"
+},
+{
+"род": "cli",
+"программа": "rapidyaml",
+"правка": 360,
+"строк_в_правке": 21511,
+"путь": "ext/c4core.src/c4/ext/fast_float_all.h",
+"строк_в_файле": 4531,
+"размер_программы": 15052,
+"что": "правка",
+"почему": "чужой: fast_float, Lemire"
+},
+{
+"род": "android",
+"программа": "com.zeusln.zeus",
+"правка": 230,
+"строк_в_правке": 3180,
+"путь": "utils/Bip39Utils.ts",
+"строк_в_файле": 2051,
+"размер_программы": 74719,
+"что": "правка",
+"почему": "порождённый: список слов BIP39"
+},
+{
+"род": "android",
+"программа": "org.asafonov.spass",
+"правка": 4,
+"строк_в_правке": 10207,
+"путь": "app/src/main/assets/jsQR.js",
+"строк_в_файле": 10050,
+"размер_программы": 690,
+"что": "правка",
+"почему": "чужой: jsQR"
+},
+{
+"род": "android",
+"программа": "com.ero.kinoko",
+"путь": "plugins/glib/thirdparties/sqlite3/vdbe.c",
+"строк": 6982,
+"размер_программы": 197253,
+"что": "файл",
+"почему": "чужой: sqlite vdbe.c"
+},
+{
+"род": "android",
+"программа": "oss.krtirtho.spotube",
+"правка": 835,
+"строк_в_правке": 4636,
+"путь": "composeApp/src/commonMain/kotlin/org/spotube/spotube/core/ui/theming/engine/GeneratedThemeProps.kt",
+"строк_в_файле": 1225,
+"размер_программы": 26969,
+"что": "правка",
+"почему": "порождённый: файл Generated... в имени"
+},
+{
+"род": "android",
+"программа": "info.plateaukao.einkbro",
+"правка": 355,
+"строк_в_правке": 1600,
+"путь": "app/src/main/assets/taketori.js",
+"строк_в_файле": 1600,
+"размер_программы": 21104,
+"что": "правка",
+"почему": "чужой: библиотека taketori.js"
+},
+{
+"род": "android",
+"программа": "io.github.phora.aeondroid",
+"путь": "swissephcompile/src/swisseph/TCHouses.java",
+"строк": 9177,
+"размер_программы": 134152,
+"что": "файл",
+"почему": "чужой: Swiss Ephemeris"
+},
+{
+"род": "android",
+"программа": "com.daih.psychphinder",
+"правка": 17,
+"строк_в_правке": 14939,
+"путь": "web/drift_worker.js",
+"строк_в_файле": 13328,
+"размер_программы": 5463,
+"что": "правка",
+"почему": "чужой: drift worker JS"
+},
+{
+"род": "cli",
+"программа": "naabu",
+"правка": 515,
+"строк_в_правке": 4247,
+"путь": "pkg/prediction/default_model.go",
+"строк_в_файле": 4130,
+"размер_программы": 5049,
+"что": "правка",
+"почему": "порождённый: обученная модель в виде кода"
+},
+{
+"род": "android",
+"программа": "app.motionui.android",
+"правка": 28,
+"строк_в_правке": 9054,
+"путь": "www/public/resources/js/select2/select2.js",
+"строк_в_файле": 5076,
+"размер_программы": 16555,
+"что": "правка",
+"почему": "чужой: select2"
+},
+{
+"род": "cli",
+"программа": "blocky",
+"путь": "web/static/rapidoc-min.js",
+"строк": 3716,
+"размер_программы": 13547,
+"что": "файл",
+"почему": "чужой: RapiDoc"
+},
+{
+"род": "android",
+"программа": "io.github.vibhor1102.macrion",
+"путь": "core/detection/src/debug/opencv/include/opencv2/imgproc.hpp",
+"строк": 4045,
+"размер_программы": 122002,
+"что": "файл",
+"почему": "чужой: OpenCV вложен в хранилище"
+},
+{
+"род": "cli",
+"программа": "kew",
+"правка": 1996,
+"строк_в_правке": 6300,
+"путь": "include/libmp4/src/mp4_box_reader.c",
+"строк_в_файле": 2727,
+"размер_программы": 9775,
+"что": "правка",
+"почему": "чужой: libmp4 компании Parrot"
+},
+{
+"род": "android",
+"программа": "io.github.sds100.keymapper",
+"правка": 1316,
+"строк_в_правке": 5751,
+"путь": "evdev/src/main/rust/evdev/src/enums.rs",
+"строк_в_файле": 2660,
+"размер_программы": 36643,
+"что": "правка",
+"почему": "чужой: вложенный evdev-rs"
+},
+{
+"род": "android",
+"программа": "rkr.simplekeyboard.inputmethod",
+"путь": "app/src/main/java/rkr/simplekeyboard/inputmethod/keyboard/internal/KeyboardTextsTable.java",
+"строк": 4366,
+"размер_программы": 22256,
+"что": "файл",
+"почему": "порождённый: KeyboardTextsTable собирает make-keyboard-text из AOSP"
+},
+{
+"род": "android",
+"программа": "cc.occm.app",
+"путь": "mastodon/src/main/java/org/joinmastodon/android/ui/tabs/TabLayout.java",
+"строк": 3075,
+"размер_программы": 59761,
+"что": "файл",
+"почему": "чужой: копия TabLayout из Material Components"
+},
+{
+"род": "android",
+"программа": "org.bibledit.android",
+"путь": "gradle/app/src/main/cpp/pugixml/pugixml.cpp",
+"строк": 10365,
+"размер_программы": 338464,
+"что": "файл",
+"почему": "чужой: pugixml вложен в cpp"
+},
+{
+"род": "android",
+"программа": "cc.kafuu.bilidownload",
+"путь": "app/src/main/cpp/ffmpeg/libavformat/avformat.h",
+"строк": 2744,
+"размер_программы": 34210,
+"что": "файл",
+"почему": "чужой: ffmpeg вложен в jni"
+},
+{
+"род": "android",
+"программа": "net.sourceforge.dibdib.android.dib2qm",
+"путь": "app/src/main/java/com/sun/mail/smtp/SMTPTransport.java",
+"строк": 2582,
+"размер_программы": 69651,
+"что": "файл",
+"почему": "чужой: JavaMail com.sun.mail вложен"
+},
+{
+"род": "android",
+"программа": "org.elijaxapps.androidxmrigminer",
+"путь": "libuv/libuv-1.23.1/build/gyp/build/lib.linux-x86_64-2.7/gyp/generator/msvs.py",
+"строк": 3114,
+"размер_программы": 110724,
+"что": "файл",
+"почему": "чужой: gyp внутри libuv"
+},
+{
+"род": "android",
+"программа": "troop.com.freedcam",
+"путь": "app/src/main/jni/tiff/tools/tiffcrop.c",
+"строк": 8472,
+"размер_программы": 205484,
+"что": "файл",
+"почему": "чужой: libtiff tools вложен"
+},
+{
+"род": "android",
+"программа": "com.kwasow.musekit",
+"правка": 16,
+"строк_в_правке": 23628,
+"путь": "app/src/main/java/be/tarsos/dsp/util/fft/FloatFFT.java",
+"строк_в_файле": 6277,
+"размер_программы": 1076,
+"что": "правка",
+"почему": "чужой: TarsosDSP библиотека вложена"
+},
+{
+"род": "android",
+"программа": "io.github.phora.aeondroid",
+"путь": "swissephcompile/src/swisseph/SwissEph.java",
+"строк": 8129,
+"размер_программы": 134152,
+"что": "файл",
+"почему": "чужой: Swiss Ephemeris вложен"
+},
+{
+"род": "android",
+"программа": "com.eanema.graph89",
+"путь": "app/src/main/jni/glib/glib/pcre/pcre_compile.c",
+"строк": 4394,
+"размер_программы": 334059,
+"что": "файл",
+"почему": "чужой: glib/pcre вложены"
+},
+{
+"род": "android",
+"программа": "org.cimbar.camerafilecopy",
+"правка": 58,
+"строк_в_правке": 5707,
+"путь": "src/third_party_lib/fmt/base.h",
+"строк_в_файле": 2629,
+"размер_программы": 63704,
+"что": "правка",
+"почему": "чужой: библиотека fmt вложена"
+},
+{
+"род": "android",
+"программа": "io.github.phora.aeondroid",
+"путь": "swissephcompile/src/swesrc/Swecl.java",
+"строк": 6413,
+"размер_программы": 134152,
+"что": "файл",
+"почему": "чужой: Swiss Ephemeris вложен"
+},
+{
+"род": "android",
+"программа": "org.forkgram.messenger",
+"правка": 115,
+"строк_в_правке": 298052,
+"путь": "TMessagesProj/jni/twidget/twidget/Sources/LiteHTML/litehtml/src/gumbo/char_ref.c",
+"строк_в_файле": 23014,
+"размер_программы": 2186581,
+"что": "правка",
+"почему": "чужой: gumbo вложен в litehtml"
+},
+{
+"род": "android",
+"программа": "io.open_biking",
+"правка": 1,
+"строк_в_правке": 13943,
+"путь": "frontend/src/routes/sverdle/words.server.js",
+"строк_в_файле": 12979,
+"размер_программы": 1832,
+"что": "правка",
+"почему": "чужой: учебный пример SvelteKit"
+},
+{
+"род": "android",
+"программа": "com.foobnix.pro.pdf.reader",
+"путь": "Builder/jni/libhqx-1.2/hq3x.c",
+"строк": 3763,
+"размер_программы": 497149,
+"что": "файл",
+"почему": "чужой: libhqx вложен"
+},
+{
+"род": "android",
+"программа": "com.mkulesh.micromath.plus",
+"путь": "app/src/main/java/com/caverock/androidsvg/SVGParser.java",
+"строк": 3893,
+"размер_программы": 53045,
+"что": "файл",
+"почему": "чужой: AndroidSVG вложен"
+},
+{
+"род": "android",
+"программа": "info.plateaukao.einkbro",
+"правка": 324,
+"строк_в_правке": 11078,
+"путь": "ad-filter/scriptlets_src/scriptlets.js",
+"строк_в_файле": 8748,
+"размер_программы": 21104,
+"что": "правка",
+"почему": "чужой: скриптлеты AdGuard/uBO, вероятно"
+},
+{
+"род": "android",
+"программа": "com.hardbacknutter.sshd",
+"правка": 252,
+"строк_в_правке": 29473,
+"путь": "app/src/main/cpp/openssh/libcrux_internal.h",
+"строк_в_файле": 25396,
+"размер_программы": 305047,
+"что": "правка",
+"почему": "чужой: libcrux вложен в openssh"
+},
+{
+"род": "android",
+"программа": "io.github.vibhor1102.macrion",
+"путь": "core/detection/src/debug/opencv/include/opencv2/core/hal/intrin_rvv.hpp",
+"строк": 3023,
+"размер_программы": 122002,
+"что": "файл",
+"почему": "чужой: OpenCV вложен"
+},
+{
+"род": "android",
+"программа": "app.status.mobile",
+"путь": "ui/i18n/qml_base.ts",
+"строк": 20025,
+"размер_программы": 604444,
+"что": "файл",
+"почему": "порождённый: Qt .ts — файл переводов"
+},
+{
+"род": "android",
+"программа": "pan.alexander.tordnscrypt.stable",
+"правка": 321,
+"строк_в_правке": 14652,
+"путь": "tordnscrypt/src/main/jni/invizible/neon2sse.h",
+"строк_в_файле": 14646,
+"размер_программы": 57696,
+"что": "правка",
+"почему": "чужой: neon2sse вложен"
+},
+{
+"род": "android",
+"программа": "com.unwrappedapps.android.wallpaper.creative",
+"путь": "TrulyCreative/jni/rss/jwzgles.c",
+"строк": 3419,
+"размер_программы": 26019,
+"что": "файл",
+"почему": "чужой: jwzgles (jwz) вложен"
+},
+{
+"род": "android",
+"программа": "io.github.vibhor1102.macrion",
+"путь": "core/detection/src/debug/opencv/include/opencv2/core/mat.hpp",
+"строк": 3252,
+"размер_программы": 122002,
+"что": "файл",
+"почему": "чужой: OpenCV вложен"
+},
+{
+"род": "android",
+"программа": "com.hardbacknutter.sshd",
+"правка": 143,
+"строк_в_правке": 14921,
+"путь": "app/src/main/cpp/dropbear/src/libcrux_mlkem768_sha3.h",
+"строк_в_файле": 11557,
+"размер_программы": 305047,
+"что": "правка",
+"почему": "чужой: libcrux/dropbear вложены"
+},
+{
+"род": "android",
+"программа": "com.foobnix.pro.pdf.reader",
+"путь": "Builder/jni/libdjvu-3.5.28/src/ddjvuapi.cpp",
+"строк": 3804,
+"размер_программы": 497149,
+"что": "файл",
+"почему": "чужой: DjVuLibre вложен"
+},
+{
+"род": "android",
+"программа": "de.drhoffmannsoftware.xearth",
+"путь": "tools/mapdata.c",
+"строк": 6048,
+"размер_программы": 8665,
+"что": "файл",
+"почему": "порождённый: карта мира в виде кода"
+},
+{
+"род": "cli",
+"программа": "nlohmann-json",
+"правка": 460,
+"строк_в_правке": 5457,
+"путь": "single_include/nlohmann/json_view.hpp",
+"строк_в_файле": 2710,
+"размер_программы": 15844,
+"что": "правка",
+"почему": "порождённый: single_include — амальгама из исходников"
+},
+{
+"род": "cli",
+"программа": "turso",
+"правка": 13618,
+"строк_в_правке": 28302,
+"путь": "perf/tatp/upstream/source/src/control.c",
+"строк_в_файле": 6113,
+"размер_программы": 1982,
+"что": "правка",
+"почему": "чужой: upstream-источник TATP вложен"
+},
+{
+"род": "android",
+"программа": "org.forkgram.messenger",
+"правка": 27,
+"строк_в_правке": 392475,
+"путь": "TMessagesProj/jni/boringssl/crypto/fipsmodule/ec/p256-nistz-table.h",
+"строк_в_файле": 9499,
+"размер_программы": 2186581,
+"что": "правка",
+"почему": "чужой: BoringSSL вложен"
+},
+{
+"род": "android",
+"программа": "org.atalk.android",
+"правка": 27,
+"строк_в_правке": 54315,
+"путь": "aTalk/jni/openssl/android/arm64-v8a/include/openssl/cryptoerr_legacy.h",
+"строк_в_файле": 1428,
+"размер_программы": 660237,
+"что": "правка",
+"почему": "чужой: OpenSSL вложен"
+},
+{
+"род": "android",
+"программа": "gallery.memories",
+"правка": 2295,
+"строк_в_правке": 3996,
+"путь": "android/subscaleview/src/main/java/com/davemorrissey/labs/subscaleview/SubsamplingScaleImageView.java",
+"строк_в_файле": 2922,
+"размер_программы": 54158,
+"что": "правка",
+"почему": "чужой: SubsamplingScaleImageView вложен"
+},
+{
+"род": "android",
+"программа": "com.daih.psychphinder",
+"правка": 34,
+"строк_в_правке": 4491,
+"путь": "web/drift_worker.js",
+"строк_в_файле": 4447,
+"размер_программы": 5463,
+"что": "правка",
+"почему": "чужой: drift_worker.js из пакета drift"
+},
+{
+"род": "android",
+"программа": "com.zoffcc.applications.trifama",
+"правка": 131,
+"строк_в_правке": 58706,
+"путь": "android-refimpl-app/native-audio-jni/src/main/cpp/rnnoise1/src/models/mp.c",
+"строк_в_файле": 11079,
+"размер_программы": 238753,
+"что": "правка",
+"почему": "чужой: вложенная rnnoise"
+},
+{
+"род": "android",
+"программа": "site.leos.apps.lespas",
+"правка": 13,
+"строк_в_правке": 21662,
+"путь": "app/src/main/java/site/leos/apps/lespas/gpx/TimezoneMapper.kt",
+"строк_в_файле": 21662,
+"размер_программы": 24015,
+"что": "правка",
+"почему": "чужой: TimezoneMapper - известный порождённый файл чужой библиотеки"
+},
+{
+"род": "android",
+"программа": "org.bibledit.android",
+"правка": 8,
+"строк_в_правке": 42640,
+"путь": "gradle/app/src/main/cpp/gumbo/char_ref.c",
+"строк_в_файле": 23014,
+"размер_программы": 338464,
+"что": "правка",
+"почему": "чужой: gumbo вложен"
+},
+{
+"род": "android",
+"программа": "com.wqar.quran_mem_helper",
+"правка": 214,
+"строк_в_правке": 30837,
+"путь": "lib/quran_data/fifteen_line_indopak_layout.dart",
+"строк_в_файле": 10353,
+"размер_программы": 11378,
+"что": "правка",
+"почему": "порождённый: таблица вёрстки страниц"
+},
+{
+"род": "android",
+"программа": "ch.protonvpn.android.reproducible",
+"правка": 12,
+"строк_в_правке": 2337,
+"путь": "app/src/main/assets/open_source_licenses.js",
+"строк_в_файле": 2320,
+"размер_программы": 1264146,
+"что": "правка",
+"почему": "порождённый: список лицензий, генерируется сборкой"
+},
+{
+"род": "android",
+"программа": "ch.protonvpn.android.reproducible",
+"путь": "openvpn/src/main/cpp/openvpn/src/openvpn/tun.c",
+"строк": 6252,
+"размер_программы": 1264146,
+"что": "файл",
+"почему": "чужой: OpenVPN вложен"
+},
+{
+"род": "android",
+"программа": "io.github.droidapps.pdfreader",
+"путь": "jni/freetype/src/tools/glnames.py",
+"строк": 5272,
+"размер_программы": 278384,
+"что": "файл",
+"почему": "чужой: FreeType вложен"
+},
+{
+"род": "android",
+"программа": "com.junkfood.seal",
+"правка": 132,
+"строк_в_правке": 3592,
+"путь": "app/src/main/java/com/junkfood/seal/ui/svg/drawablevectors/Coder.kt",
+"строк_в_файле": 2340,
+"размер_программы": 22802,
+"что": "правка",
+"почему": "порождённый: значок SVG, переведённый в ImageVector"
+},
+{
+"род": "android",
+"программа": "net.bible.android.activity",
+"путь": "app/bibleview-js/src/lib/en_bcv_parser.js",
+"строк": 7461,
+"размер_программы": 66039,
+"что": "файл",
+"почему": "чужой: bcv_parser библиотека вложена"
+},
+{
+"род": "android",
+"программа": "io.github.sds100.keymapper",
+"правка": 822,
+"строк_в_правке": 5152,
+"путь": "priv/src/main/cpp/libevdev/libevdev.h",
+"строк_в_файле": 2277,
+"размер_программы": 36643,
+"что": "правка",
+"почему": "чужой: libevdev вложен"
+},
+{
+"род": "cli",
+"программа": "gobuster",
+"путь": "libgobuster/useragents.go",
+"строк": 4673,
+"размер_программы": 8730,
+"что": "файл",
+"почему": "порождённый: список строк браузеров"
+},
+{
+"род": "android",
+"программа": "org.atalk.android",
+"путь": "aTalk/jni/ffmpeg/android/armeabi-v7a/include/libavcodec/avcodec.h",
+"строк": 2871,
+"размер_программы": 660237,
+"что": "файл",
+"почему": "чужой: FFmpeg вложен"
+},
+{
+"род": "android",
+"программа": "jp.yhonda",
+"путь": "app/src/main/assets/MathJax-2.7.5/unpacked/MathJax.js",
+"строк": 3133,
+"размер_программы": 205526,
+"что": "файл",
+"почему": "чужой: MathJax вложен"
+},
+{
+"род": "android",
+"программа": "com.hardbacknutter.sshd",
+"путь": "app/src/main/cpp/openssh/sshkey.c",
+"строк": 4533,
+"размер_программы": 305047,
+"что": "файл",
+"почему": "чужой: OpenSSH вложен"
+},
+{
+"род": "android",
+"программа": "io.gitlab.pycpim.marxist",
+"путь": "folioreader/src/main/java/com/folioreader/ui/view/DirectionalViewpager.java",
+"строк": 3732,
+"размер_программы": 34411,
+"что": "файл",
+"почему": "чужой: FolioReader вложен"
+},
+{
+"род": "android",
+"программа": "pw.faraday.faraday",
+"путь": "vector/src/main/java/de/spiritcroc/recyclerview/widget/BetterLinearLayoutManager.java",
+"строк": 2589,
+"размер_программы": 310238,
+"что": "файл",
+"почему": "чужой: правленая копия LinearLayoutManager"
+},
+{
+"род": "android",
+"программа": "com.superproductivity.superproductivity",
+"правка": 3131,
+"строк_в_правке": 16347,
+"путь": "src/assets/sync-md-plugin/index.js",
+"строк_в_файле": 1939,
+"размер_программы": 58131,
+"что": "правка",
+"почему": "порождённый: собранный сценарий дополнения"
+},
+{
+"род": "android",
+"программа": "com.eanema.graph89",
+"путь": "app/src/main/jni/tiemu-3.03/src/core/uae/cpustbl.c",
+"строк": 10292,
+"размер_программы": 334059,
+"что": "файл",
+"почему": "чужой: вложенный эмулятор tiemu"
+},
+{
+"род": "android",
+"программа": "com.ero.kinoko",
+"путь": "plugins/glib/thirdparties/sqlite3/os_unix.c",
+"строк": 7186,
+"размер_программы": 197253,
+"что": "файл",
+"почему": "чужой: sqlite3 вложен"
+},
+{
+"род": "android",
+"программа": "com.sadellie.unitto",
+"правка": 152,
+"строк_в_правке": 24923,
+"путь": "kt-math/src/commonMain/kotlin/org/gciatto/kt/math/CommonBigInteger.kt",
+"строк_в_файле": 4734,
+"размер_программы": 26527,
+"что": "правка",
+"почему": "чужой: kt-math библиотека вложена"
+},
+{
+"род": "android",
+"программа": "io.github.phora.aeondroid",
+"путь": "swissephcompile/src/swesrc/SwissEph.java",
+"строк": 10211,
+"размер_программы": 134152,
+"что": "файл",
+"почему": "чужой: Swiss Ephemeris вложен"
+},
+{
+"род": "android",
+"программа": "org.bibledit.android",
+"путь": "gradle/app/src/main/cpp/quill/quill.core.js",
+"строк": 7427,
+"размер_программы": 338464,
+"что": "файл",
+"почему": "чужой: Quill вложен"
+},
+{
+"род": "android",
+"программа": "ch.threema.app.libre",
+"путь": "app/src/main/java/ch/threema/app/emojis/EmojiParser.java",
+"строк": 5352,
+"размер_программы": 282974,
+"что": "файл",
+"почему": "порождённый: разбор эмодзи, собран инструментом"
+},
+{
+"род": "android",
+"программа": "com.ariwilson.seismowallpaper",
+"путь": "Interesaint/feedparser.py",
+"строк": 3505,
+"размер_программы": 9530,
+"что": "файл",
+"почему": "чужой: feedparser вложен"
+},
+{
+"род": "android",
+"программа": "net.ebt.muzei.miyazaki",
+"путь": "server/static/bower_components/polymer-test-tools/mocha/mocha.js",
+"строк": 4796,
+"размер_программы": 24184,
+"что": "файл",
+"почему": "чужой: mocha вложен"
+},
+{
+"род": "android",
+"программа": "org.bibledit.android",
+"правка": 1,
+"строк_в_правке": 237793,
+"путь": "gradle/app/src/main/cpp/mbedtls_2.x/ssl_tls.c",
+"строк_в_файле": 8407,
+"размер_программы": 338464,
+"что": "правка",
+"почему": "чужой: mbedtls вложен"
+},
+{
+"род": "android",
+"программа": "io.github.droidapps.pdfreader",
+"путь": "jni/jpeg/jidctint.c",
+"строк": 4257,
+"размер_программы": 278384,
+"что": "файл",
+"почему": "чужой: libjpeg вложен"
+},
+{
+"род": "android",
+"программа": "com.foobnix.pro.pdf.reader",
+"правка": 869,
+"строк_в_правке": 37731,
+"путь": "Builder/jni/libarchive-3.8.10/libarchive/archive_read_support_format_zip.c",
+"строк_в_файле": 4391,
+"размер_программы": 497149,
+"что": "правка",
+"почему": "чужой: libarchive вложен"
+},
+{
+"род": "android",
+"программа": "com.agoradesk.app",
+"путь": "lib/core/packages/socks_proxy/http_impl.dart",
+"строк": 3378,
+"размер_программы": 66180,
+"что": "файл",
+"почему": "чужой: пакет socks_proxy с правленой копией http из Dart"
+},
+{
+"род": "android",
+"программа": "com.albertobonacina.wassword",
+"правка": 15,
+"строк_в_правке": 10384,
+"путь": "lib/wordlist/wordlist_eff_long.dart",
+"строк_в_файле": 7778,
+"размер_программы": 1510,
+"что": "правка",
+"почему": "чужой: список слов EFF"
+},
+{
+"род": "android",
+"программа": "com.foobnix.pro.pdf.reader",
+"правка": 722,
+"строк_в_правке": 38315,
+"путь": "Builder/jni/~mupdf-1.28.3/j2k.c",
+"строк_в_файле": 11686,
+"размер_программы": 497149,
+"что": "правка",
+"почему": "чужой: MuPDF вложен"
+},
+{
+"род": "android",
+"программа": "com.hardbacknutter.sshd",
+"путь": "app/src/main/cpp/openssh/readconf.c",
+"строк": 3193,
+"размер_программы": 305047,
+"что": "файл",
+"почему": "чужой: OpenSSH вложен"
+},
+{
+"род": "android",
+"программа": "com.wqar.quran_mem_helper",
+"путь": "lib/quran_data/ayah_offsets.dart",
+"строк": 6262,
+"размер_программы": 11378,
+"что": "файл",
+"почему": "порождённый: таблица смещений"
+},
+{
+"род": "android",
+"программа": "com.waist.line",
+"путь": "www/activities/foodlist/assets/test-off-result.js",
+"строк": 10461,
+"размер_программы": 157954,
+"что": "файл",
+"почему": "порождённый: снимок ответа сервера"
+},
+{
+"род": "android",
+"программа": "app.status.mobile",
+"правка": 2432,
+"строк_в_правке": 19740,
+"путь": "ui/i18n/qml_uk.ts",
+"строк_в_файле": 19740,
+"размер_программы": 604444,
+"что": "правка",
+"почему": "порождённый: Qt .ts — файл переводов"
+},
+{
+"род": "android",
+"программа": "com.keylesspalace.tusky",
+"правка": 195,
+"строк_в_правке": 1947,
+"путь": "app/src/main/java/com/keylesspalace/tusky/util/twittertext/TldLists.java",
+"строк_в_файле": 1588,
+"размер_программы": 42437,
+"что": "правка",
+"почему": "чужой: TLD-список из библиотеки twitter-text"
+},
+{
+"род": "android",
+"программа": "cc.occm.app",
+"правка": 111,
+"строк_в_правке": 23252,
+"путь": "mastodon/src/main/java/name/fraser/neil/plaintext/diff_match_patch.java",
+"строк_в_файле": 2333,
+"размер_программы": 59761,
+"что": "правка",
+"почему": "чужой: diff_match_patch, Neil Fraser"
+},
+{
+"род": "android",
+"программа": "com.mkulesh.micromath.plus",
+"путь": "app/src/main/java/com/caverock/androidsvg/SVGAndroidRenderer.java",
+"строк": 3706,
+"размер_программы": 53045,
+"что": "файл",
+"почему": "чужой: AndroidSVG, вложенная библиотека"
+},
+{
+"род": "android",
+"программа": "com.paranoiaworks.unicus.android.sse",
+"правка": 58,
+"строк_в_правке": 33045,
+"путь": "MainApp/jni-pwncenc/wirehair/codec/WirehairV2Solve.cpp",
+"строк_в_файле": 5936,
+"размер_программы": 107609,
+"что": "правка",
+"почему": "чужой: wirehair, чужой кодек"
+},
+{
+"род": "android",
+"программа": "app.status.mobile",
+"правка": 1366,
+"строк_в_правке": 38771,
+"путь": "ui/i18n/qml_cs.ts",
+"строк_в_файле": 19093,
+"размер_программы": 604444,
+"что": "правка",
+"почему": "порождённый: файл переводов Qt .ts"
+},
+{
+"род": "android",
+"программа": "com.foobnix.pro.pdf.reader",
+"путь": "Builder/jni/libmobi-0.11/src/util.c",
+"строк": 3258,
+"размер_программы": 497149,
+"что": "файл",
+"почему": "чужой: libmobi, вложенная библиотека"
+},
+{
+"род": "cli",
+"программа": "zpaqfranz",
+"путь": "ZSFX/libzpaq.cpp",
+"строк": 6058,
+"размер_программы": 9630,
+"что": "файл",
+"почему": "чужой: libzpaq, Matt Mahoney"
+},
+{
+"род": "android",
+"программа": "app.smallthingz.reverb",
+"правка": 808,
+"строк_в_правке": 16187,
+"путь": "native-ui/src/main/kotlin/app/smallthingz/nativeui/graphics/colorspace/Rgb.kt",
+"строк_в_файле": 1177,
+"размер_программы": 4143,
+"что": "правка",
+"почему": "чужой: Rgb.kt из Compose"
+},
+{
+"род": "android",
+"программа": "com.lyonbros.turtl",
+"путь": "app/assets/www/app/lib/vnd/markdown-it.js",
+"строк": 6346,
+"размер_программы": 89063,
+"что": "файл",
+"почему": "чужой: markdown-it в папке vnd"
+},
+{
+"род": "android",
+"программа": "com.anysoftkeyboard.languagepack.coptic",
+"правка": 503,
+"строк_в_правке": 6833,
+"путь": "ime/dictionaries/jnidictionaryv2/src/main/jni/source/char_utils.cpp",
+"строк_в_файле": 2382,
+"размер_программы": 43383,
+"что": "правка",
+"почему": "чужой: char_utils.cpp из AOSP LatinIME"
+},
+{
+"род": "android",
+"программа": "net.ebt.muzei.miyazaki",
+"путь": "server/static/bower_components/polymer-test-tools/chai/chai.js",
+"строк": 4174,
+"размер_программы": 24184,
+"что": "файл",
+"почему": "чужой: chai.js в bower_components"
+},
+{
+"род": "android",
+"программа": "dev.linwood.flow.nightly",
+"путь": "app/web/sqflite_sw.js",
+"строк": 11549,
+"размер_программы": 24409,
+"что": "файл",
+"почему": "чужой: sqflite web worker, плагин"
+},
+{
+"род": "android",
+"программа": "org.cimbar.camerafilecopy",
+"путь": "app/src/cpp/libcimbar/src/third_party_lib/concurrentqueue/concurrentqueue.h",
+"строк": 3290,
+"размер_программы": 63704,
+"что": "файл",
+"почему": "чужой: concurrentqueue в third_party_lib"
+},
+{
+"род": "android",
+"программа": "io.github.vibhor1102.macrion",
+"путь": "core/detection/src/debug/opencv/include/opencv2/core.hpp",
+"строк": 2876,
+"размер_программы": 122002,
+"что": "файл",
+"почему": "чужой: OpenCV, include/opencv2"
+},
+{
+"род": "android",
+"программа": "org.atalk.android",
+"путь": "aTalk/jni/ffmpeg/android/x86_64/include/libavcodec/avcodec.h",
+"строк": 2871,
+"размер_программы": 660237,
+"что": "файл",
+"почему": "чужой: заголовок FFmpeg libavcodec"
+},
+{
+"род": "android",
+"программа": "it.greenaddress.cordova",
+"путь": "plugins-src/cordova-plugin-greenaddress/touchid/Keychain.swift",
+"строк": 2689,
+"размер_программы": 8731,
+"что": "файл",
+"почему": "чужой: KeychainAccess одним файлом"
+},
+{
+"род": "android",
+"программа": "app.murinelauncher",
+"правка": 11,
+"строк_в_правке": 57729,
+"путь": "wmshell/src/com/android/wm/shell/desktopmode/DesktopTasksController.kt",
+"строк_в_файле": 2951,
+"размер_программы": 148420,
+"что": "правка",
+"почему": "чужой: wmshell - модуль Android, вложенный копией"
+},
+{
+"род": "android",
+"программа": "com.byagowi.persiancalendar",
+"правка": 4564,
+"строк_в_правке": 10622,
+"путь": "shared/src/commonMain/kotlin/io/github/cosinekitty/astronomy/astronomy.kt",
+"строк_в_файле": 10076,
+"размер_программы": 19799,
+"что": "правка",
+"почему": "чужой: Astronomy Engine, cosinekitty"
+},
+{
+"род": "android",
+"программа": "com.albertobonacina.wassword",
+"правка": 13,
+"строк_в_правке": 2211,
+"путь": "lib/wordlist/wordlist_it.dart",
+"строк_в_файле": 2050,
+"размер_программы": 1510,
+"что": "правка",
+"почему": "порождённый: словарь слов в коде"
+},
+{
+"род": "android",
+"программа": "jp.yhonda",
+"путь": "app/src/main/assets/MathJax-2.7.5/unpacked/jax/output/HTML-CSS/jax.js",
+"строк": 3180,
+"размер_программы": 205526,
+"что": "файл",
+"почему": "чужой: MathJax, вложенная копия"
+},
+{
+"род": "android",
+"программа": "ch.protonvpn.android.reproducible",
+"правка": 1021,
+"строк_в_правке": 45523,
+"путь": "openvpn/src/main/cpp/openssl/crypto/aes/asm/aesni-xts-avx512.pl",
+"строк_в_файле": 2488,
+"размер_программы": 1264146,
+"что": "правка",
+"почему": "чужой: OpenSSL, asm-генератор"
+},
+{
+"род": "android",
+"программа": "com.waist.line",
+"путь": "www/assets/framework7/framework7.js",
+"строк": 12318,
+"размер_программы": 157954,
+"что": "файл",
+"почему": "чужой: framework7.js в assets"
+},
+{
+"род": "android",
+"программа": "io.github.droidapps.pdfreader",
+"путь": "jni/freetype/include/freetype/freetype.h",
+"строк": 3667,
+"размер_программы": 278384,
+"что": "файл",
+"почему": "чужой: FreeType, include"
+},
+{
+"род": "android",
+"программа": "com.samco.trackandgraph",
+"правка": 910,
+"строк_в_правке": 27135,
+"путь": "lua/src/community/shared-translations-data.lua",
+"строк_в_файле": 5358,
+"размер_программы": 28711,
+"что": "правка",
+"почему": "порождённый: общие переводы, данные в коде"
+},
+{
+"род": "android",
+"программа": "org.cimbar.camerafilecopy",
+"путь": "app/src/cpp/libcimbar/src/third_party_lib/fmt/format.h",
+"строк": 2765,
+"размер_программы": 63704,
+"что": "файл",
+"почему": "чужой: библиотека fmt в third_party_lib"
+},
+{
+"род": "android",
+"программа": "io.github.droidapps.pdfreader",
+"путь": "jni/freetype/src/truetype/ttinterp.c",
+"строк": 6714,
+"размер_программы": 278384,
+"что": "файл",
+"почему": "чужой: FreeType, ttinterp.c"
+},
+{
+"род": "android",
+"программа": "org.joinmastodon.android",
+"путь": "mastodon/src/main/java/org/joinmastodon/android/ui/tabs/TabLayout.java",
+"строк": 3073,
+"размер_программы": 43254,
+"что": "файл",
+"почему": "чужой: копия TabLayout из Material Components"
+},
+{
+"род": "cli",
+"программа": "discordchatexporter",
+"правка": 56,
+"строк_в_правке": 8877,
+"путь": "DiscordChatExporter.Core/Discord/Data/EmojiIndex.cs",
+"строк_в_файле": 8845,
+"размер_программы": 16702,
+"что": "правка",
+"почему": "порождённый: индекс эмодзи, данные"
+},
+{
+"род": "android",
+"программа": "de.bitsharesmunich.wallet",
+"путь": "platforms/ios/BitShares Wallet/Plugins/phonegap-plugin-barcodescanner/zxing-all-in-one.cpp",
+"строк": 10508,
+"размер_программы": 179806,
+"что": "файл",
+"почему": "чужой: ZXing, вложен в плагин"
+},
+{
+"род": "android",
+"программа": "com.seafile.seadroid2",
+"правка": 166,
+"строк_в_правке": 12152,
+"путь": "app/src/main/cpp/libheif/include/libjpeg/turbojpeg.h",
+"строк_в_файле": 2635,
+"размер_программы": 44397,
+"что": "правка",
+"почему": "чужой: libjpeg-turbo, заголовок"
+},
+{
+"род": "android",
+"программа": "com.wqar.quran_mem_helper",
+"правка": 204,
+"строк_в_правке": 10414,
+"путь": "lib/quran_data/fifteen_line_indopak_layout.dart",
+"строк_в_файле": 10414,
+"размер_программы": 11378,
+"что": "правка",
+"почему": "порождённый: таблица раскладки страниц в коде"
+},
+{
+"род": "android",
+"программа": "com.eanema.graph89",
+"путь": "app/src/main/jni/glib/glib/gmain.c",
+"строк": 3563,
+"размер_программы": 334059,
+"что": "файл",
+"почему": "чужой: GLib, gmain.c"
+},
+{
+"род": "android",
+"программа": "org.bibledit.android",
+"путь": "gradle/app/src/main/cpp/mbedtls/ssl_tls.c",
+"строк": 8407,
+"размер_программы": 338464,
+"что": "файл",
+"почему": "чужой: mbedtls, вложенная копия"
+},
+{
+"род": "cli",
+"программа": "nlohmann-json",
+"правка": 536,
+"строк_в_правке": 2314,
+"путь": "single_include/nlohmann/json_view.hpp",
+"строк_в_файле": 1327,
+"размер_программы": 15844,
+"что": "правка",
+"почему": "порождённый: single_include собирается из своих же заголовков"
+},
+{
+"род": "android",
+"программа": "com.windscribe.vpn",
+"путь": "openvpn/src/main/cpp/mbedtls/library/ssl_tls.c",
+"строк": 6447,
+"размер_программы": 1195228,
+"что": "файл",
+"почему": "чужой: mbedtls, вложенная копия"
+},
+{
+"род": "android",
+"программа": "io.gitlab.pycpim.marxist",
+"путь": "folioreader/src/main/assets/js/rangy-core.js",
+"строк": 3258,
+"размер_программы": 34411,
+"что": "файл",
+"почему": "чужой: rangy-core.js, библиотека"
+},
+{
+"род": "android",
+"программа": "com.ero.kinoko",
+"путь": "plugins/glib/src/gcore/script/v8/include/v8.h",
+"строк": 10202,
+"размер_программы": 197253,
+"что": "файл",
+"почему": "чужой: заголовок V8"
+},
+{
+"род": "android",
+"программа": "com.windscribe.vpn",
+"путь": "openvpn/src/main/cpp/openssl/crypto/ec/ecp_nistz256_table.c",
+"строк": 9540,
+"размер_программы": 1195228,
+"что": "файл",
+"почему": "чужой: OpenSSL, таблица ecp_nistz256"
+},
+{
+"род": "android",
+"программа": "com.windscribe.vpn",
+"путь": "openvpn/src/main/cpp/openvpn/src/openvpn/tun.c",
+"строк": 6123,
+"размер_программы": 1195228,
+"что": "файл",
+"почему": "чужой: OpenVPN, tun.c"
+},
+{
+"род": "android",
+"программа": "org.forkgram.messenger",
+"правка": 87,
+"строк_в_правке": 42487,
+"путь": "TMessagesProj/jni/prebuild/include/wallet-engine/wallet_engine.hpp",
+"строк_в_файле": 6224,
+"размер_программы": 2186581,
+"что": "правка",
+"почему": "чужой: заголовок wallet-engine в prebuild"
+},
+{
+"род": "android",
+"программа": "jp.yhonda",
+"путь": "app/src/main/assets/MathJax-2.7.5/unpacked/jax/output/CommonHTML/jax.js",
+"строк": 2690,
+"размер_программы": 205526,
+"что": "файл",
+"почему": "чужой: MathJax, вложенная копия"
+},
+{
+"род": "android",
+"программа": "de.bitsharesmunich.wallet",
+"путь": "plugins/phonegap-plugin-barcodescanner/src/ios/zxing-all-in-one.cpp",
+"строк": 10508,
+"размер_программы": 179806,
+"что": "файл",
+"почему": "чужой: ZXing, вложен в плагин"
+},
+{
+"род": "android",
+"программа": "com.kwasow.musekit",
+"правка": 4,
+"строк_в_правке": 24405,
+"путь": "app/src/main/java/be/tarsos/dsp/util/fft/FloatFFT.java",
+"строк_в_файле": 6277,
+"размер_программы": 1076,
+"что": "правка",
+"почему": "чужой: TarsosDSP, FloatFFT"
+},
+{
+"род": "android",
+"программа": "dev.linwood.flow.nightly",
+"правка": 84,
+"строк_в_правке": 6909,
+"путь": "app/web/sqflite_sw.js",
+"строк_в_файле": 6909,
+"размер_программы": 24409,
+"что": "правка",
+"почему": "чужой: sqflite web worker, плагин"
+},
+{
+"род": "android",
+"программа": "com.windscribe.vpn",
+"правка": 37,
+"строк_в_правке": 16633,
+"путь": "wgtunnel/tools/wireguard-tools/contrib/embeddable-wg-library/wireguard.c",
+"строк_в_файле": 1518,
+"размер_программы": 1195228,
+"что": "правка",
+"почему": "чужой: wireguard-tools"
+},
+{
+"род": "android",
+"программа": "org.ironrabbit.bhoboard",
+"путь": "TibReader/jni/expat-2.0.1/lib/xmlparse.c",
+"строк": 5944,
+"размер_программы": 136215,
+"что": "файл",
+"почему": "чужой: expat, xmlparse.c"
+},
+{
+"род": "android",
+"программа": "com.wqar.quran_mem_helper",
+"правка": 200,
+"строк_в_правке": 32853,
+"путь": "lib/quran_data/fifteen_line_uthmani_layout.dart",
+"строк_в_файле": 10317,
+"размер_программы": 11378,
+"что": "правка",
+"почему": "порождённый: таблица раскладки страниц в коде"
+},
+{
+"род": "android",
+"программа": "com.gmail.cn.leetao94.rssaid",
+"путь": "assets/js/radar-rules-ios.js",
+"строк": 3107,
+"размер_программы": 7811,
+"что": "файл",
+"почему": "чужой: правила RSSHub"
+},
+{
+"род": "android",
+"программа": "org.mozc.android.inputmethod.japanese",
+"путь": "src/gui/base/sjis_to_ucs2_table.h",
+"строк": 11315,
+"размер_программы": 171824,
+"что": "файл",
+"почему": "порождённый: таблица преобразования кодировок"
+},
+{
+"род": "cli",
+"программа": "yamlfmt",
+"правка": 32,
+"строк_в_правке": 10432,
+"путь": "pkg/yaml/scannerc.go",
+"строк_в_файле": 2720,
+"размер_программы": 1913,
+"что": "правка",
+"почему": "чужой: вендорная копия go-yaml"
+},
+{
+"род": "android",
+"программа": "humer.uvc_camera",
+"путь": "app/src/main/cpp/libyuv/source/row_mmi.cc",
+"строк": 7141,
+"размер_программы": 191859,
+"что": "файл",
+"почему": "чужой: libyuv"
+},
+{
+"род": "android",
+"программа": "com.zhangke.fread",
+"правка": 1103,
+"строк_в_правке": 6687,
+"путь": "androidx/core/view/WindowInsetsCompat.java",
+"строк_в_файле": 2170,
+"размер_программы": 16888,
+"что": "правка",
+"почему": "чужой: androidx, копия"
+},
+{
+"род": "android",
+"программа": "site.leos.apps.lespas",
+"правка": 15,
+"строк_в_правке": 21662,
+"путь": "app/src/main/java/site/leos/apps/lespas/gpx/TimezoneMapper.kt",
+"строк_в_файле": 21662,
+"размер_программы": 24015,
+"что": "правка",
+"почему": "чужой: TimezoneMapper - известный порождённый файл чужой библиотеки"
+},
+{
+"род": "cli",
+"программа": "rapidfuzz-cpp",
+"путь": "extras/rapidfuzz_amalgamated.hpp",
+"строк": 9177,
+"размер_программы": 18692,
+"что": "файл",
+"почему": "порождённый: сборка из своих же заголовков"
+},
+{
+"род": "android",
+"программа": "org.futo.circles",
+"путь": "auth/src/main/cpp/monocypher.c",
+"строк": 2733,
+"размер_программы": 30422,
+"что": "файл",
+"почему": "чужой: monocypher"
+},
+{
+"род": "android",
+"программа": "org.bibledit.android",
+"правка": 37,
+"строк_в_правке": 427576,
+"путь": "kotlin/app/src/main/cpp/gumbo/char_ref.c",
+"строк_в_файле": 23014,
+"размер_программы": 338464,
+"что": "правка",
+"почему": "чужой: gumbo-parser, char_ref"
+},
+{
+"род": "android",
+"программа": "app.murinelauncher",
+"правка": 136,
+"строк_в_правке": 2444685,
+"путь": "framework-stubs/framework-16/com/android/internal/util/FrameworkStatsLog.java",
+"строк_в_файле": 7058,
+"размер_программы": 148420,
+"что": "правка",
+"почему": "порождённый: FrameworkStatsLog, генерируется сборкой AOSP"
+},
+{
+"род": "android",
+"программа": "io.github.phora.aeondroid",
+"путь": "swissephcompile/src/swesrc/TCHouses.java",
+"строк": 9219,
+"размер_программы": 134152,
+"что": "файл",
+"почему": "чужой: Swiss Ephemeris, TCHouses"
+},
+{
+"род": "android",
+"программа": "humer.uvc_camera",
+"путь": "app/src/main/cpp/libyuv/include/libyuv/row.h",
+"строк": 4253,
+"размер_программы": 191859,
+"что": "файл",
+"почему": "чужой: libyuv"
+},
+{
+"род": "android",
+"программа": "net.seqular.network",
+"правка": 111,
+"строк_в_правке": 23252,
+"путь": "mastodon/src/main/java/name/fraser/neil/plaintext/diff_match_patch.java",
+"строк_в_файле": 2333,
+"размер_программы": 59761,
+"что": "правка",
+"почему": "чужой: diff_match_patch"
+},
+{
+"род": "cli",
+"программа": "nlohmann-json",
+"правка": 464,
+"строк_в_правке": 3493,
+"путь": "single_include/nlohmann/json_view.hpp",
+"строк_в_файле": 1941,
+"размер_программы": 15844,
+"что": "правка",
+"почему": "порождённый: single_include собирается из своих же заголовков"
+},
+{
+"род": "android",
+"программа": "org.cimbar.camerafilecopy",
+"путь": "app/src/cpp/libcimbar/src/third_party_lib/fmt/core.h",
+"строк": 2817,
+"размер_программы": 63704,
+"что": "файл",
+"почему": "чужой: библиотека fmt"
+},
+{
+"род": "android",
+"программа": "hashengineering.groestlcoin.wallet_test",
+"путь": "wallet/cpp/groestl.c",
+"строк": 2965,
+"размер_программы": 27304,
+"что": "файл",
+"почему": "чужой: groestl.c из sphlib"
+},
+{
+"род": "android",
+"программа": "clavirom.keyboard",
+"путь": "app/src/main/java/org/dslul/openboard/inputmethod/keyboard/internal/KeyboardTextsTable.java",
+"строк": 4397,
+"размер_программы": 85123,
+"что": "файл",
+"почему": "порождённый: KeyboardTextsTable собирает make-keyboard-text из AOSP"
+},
+{
+"род": "android",
+"программа": "com.hardbacknutter.sshd",
+"путь": "app/src/main/cpp/openssh/channels.c",
+"строк": 4705,
+"размер_программы": 305047,
+"что": "файл",
+"почему": "чужой: OpenSSH, channels.c"
+},
+{
+"род": "android",
+"программа": "app.status.mobile",
+"путь": "ui/i18n/qml_ru.ts",
+"строк": 19779,
+"размер_программы": 604444,
+"что": "файл",
+"почему": "порождённый: файл переводов Qt .ts"
+},
+{
+"род": "android",
+"программа": "com.paranoiaworks.unicus.android.sse",
+"правка": 36,
+"строк_в_правке": 7006,
+"путь": "MainApp/jni-pwncenc/zstd.h",
+"строк_в_файле": 2872,
+"размер_программы": 107609,
+"что": "правка",
+"почему": "чужой: zstd.h"
+},
+{
+"род": "android",
+"программа": "com.hardbacknutter.sshd",
+"правка": 264,
+"строк_в_правке": 20088,
+"путь": "app/src/main/cpp/rsync/testsuite/rsyncfns.py",
+"строк_в_файле": 2487,
+"размер_программы": 305047,
+"что": "правка",
+"почему": "чужой: тесты rsync, вложенная копия"
+},
+{
+"род": "android",
+"программа": "dev.linwood.flow.nightly",
+"правка": 152,
+"строк_в_правке": 5672,
+"путь": "app/web/sqflite_sw.js",
+"строк_в_файле": 5651,
+"размер_программы": 24409,
+"что": "правка",
+"почему": "чужой: sqflite web worker, плагин"
+},
+{
+"род": "android",
+"программа": "com.btcontract.wallet",
+"правка": 31,
+"строк_в_правке": 46762,
+"путь": "app/src/main/assets/biconomy.js",
+"строк_в_файле": 46758,
+"размер_программы": 33294,
+"что": "правка",
+"почему": "чужой: biconomy.js, SDK в assets"
+},
+{
+"род": "android",
+"программа": "superfreeze.tool.android",
+"путь": "src/superfreeze/tool/android/database/FDroidPackages.kt",
+"строк": 4078,
+"размер_программы": 7333,
+"что": "файл",
+"почему": "порождённый: список пакетов F-Droid"
+},
+{
+"род": "android",
+"программа": "ch.protonvpn.android.reproducible",
+"правка": 408,
+"строк_в_правке": 1455,
+"путь": "app/src/main/assets/open_source_licenses.js",
+"строк_в_файле": 1452,
+"размер_программы": 1264146,
+"что": "правка",
+"почему": "порождённый: список лицензий, собран инструментом"
+},
+{
+"род": "android",
+"программа": "de.fff.ccgt",
+"путь": "app/src/main/java/be/tarsos/dsp/util/fft/FloatFFT.java",
+"строк": 6277,
+"размер_программы": 24258,
+"что": "файл",
+"почему": "чужой: TarsosDSP, библиотека DSP внутри хранилища"
+},
+{
+"род": "android",
+"программа": "ch.protonvpn.android.reproducible",
+"путь": "openvpn/src/main/cpp/openvpn/src/openvpn/options.c",
+"строк": 8916,
+"размер_программы": 1264146,
+"что": "файл",
+"почему": "чужой: OpenVPN внутри хранилища"
+},
+{
+"род": "android",
+"программа": "de.bitsharesmunich.wallet",
+"путь": "plugins/phonegap-plugin-barcodescanner/src/ios/zxing-all-in-one.h",
+"строк": 4115,
+"размер_программы": 179806,
+"что": "файл",
+"почему": "чужой: ZXing внутри плагина"
+},
+{
+"род": "android",
+"программа": "com.windscribe.vpn",
+"правка": 964,
+"строк_в_правке": 123960,
+"путь": "openvpn/src/main/cpp/openssl/crypto/ec/ecp_nistz256_table.c",
+"строк_в_файле": 14894,
+"размер_программы": 1195228,
+"что": "правка",
+"почему": "чужой: OpenSSL, таблица ec в каталоге openssl"
+},
+{
+"род": "android",
+"программа": "ch.protonvpn.android.reproducible",
+"путь": "openvpn/src/main/cpp/mbedtls/library/ssl_tls.c",
+"строк": 6447,
+"размер_программы": 1264146,
+"что": "файл",
+"почему": "чужой: mbedTLS внутри хранилища"
+},
+{
+"род": "android",
+"программа": "com.foobnix.pro.pdf.reader",
+"правка": 920,
+"строк_в_правке": 95612,
+"путь": "Builder/jni/libtiff-4.7.2/libtiff/tif_dirread.c",
+"строк_в_файле": 8321,
+"размер_программы": 497149,
+"что": "правка",
+"почему": "чужой: libtiff в jni"
+},
+{
+"род": "android",
+"программа": "com.hassaneltantawy.hisnelmoslem",
+"правка": 767,
+"строк_в_правке": 15613,
+"путь": "hisnelmoslem/packages/material_design_icons_flutter/lib/material_design_icons_flutter.dart",
+"строк_в_файле": 8162,
+"размер_программы": 11267,
+"что": "правка",
+"почему": "чужой: пакет material_design_icons_flutter"
+},
+{
+"род": "android",
+"программа": "com.lyonbros.turtl",
+"путь": "app/assets/www/app/lib/vnd/mootools-core-1.5.2.js",
+"строк": 4089,
+"размер_программы": 89063,
+"что": "файл",
+"почему": "чужой: mootools в lib/vnd"
+},
+{
+"род": "android",
+"программа": "io.github.vibhor1102.macrion",
+"правка": 618,
+"строк_в_правке": 8979,
+"путь": "core/smart/detection/src/debug/ncnn/include/simplevk.h",
+"строк_в_файле": 2036,
+"размер_программы": 122002,
+"что": "правка",
+"почему": "чужой: ncnn, сторонняя библиотека"
+},
+{
+"род": "android",
+"программа": "org.elijaxapps.androidxmrigminer",
+"путь": "libuv/libuv-1.23.1/src/win/winapi.h",
+"строк": 3614,
+"размер_программы": 110724,
+"что": "файл",
+"почему": "чужой: libuv внутри хранилища"
+},
+{
+"род": "android",
+"программа": "org.sufficientlysecure.viewer",
+"путь": "document-viewer/src/main/java/org/emdev/utils/FastMath.java",
+"строк": 9281,
+"размер_программы": 64649,
+"что": "файл",
+"почему": "чужой: пакет org.emdev, код EBookDroid"
+},
+{
+"род": "android",
+"программа": "mobi.maptrek",
+"путь": "app/src/main/java/com/ibm/icu/text/UnicodeSet.java",
+"строк": 4604,
+"размер_программы": 158893,
+"что": "файл",
+"почему": "чужой: ICU4J внутри хранилища"
+},
+{
+"род": "android",
+"программа": "de.bitsharesmunich.wallet",
+"путь": "platforms/ios/BitShares Wallet/Plugins/phonegap-plugin-barcodescanner/zxing-all-in-one.h",
+"строк": 4115,
+"размер_программы": 179806,
+"что": "файл",
+"почему": "чужой: ZXing, копия из другого хранилища"
+},
+{
+"род": "android",
+"программа": "io.gitlab.pycpim.marxist",
+"путь": "folioreader/src/main/assets/js/readium-cfi.umd.js",
+"строк": 11747,
+"размер_программы": 34411,
+"что": "файл",
+"почему": "чужой: readium-cfi, библиотека"
+},
+{
+"род": "android",
+"программа": "org.ttrssreader",
+"путь": "ttrssreader/src/main/assets/Hyphenator.js",
+"строк": 2619,
+"размер_программы": 20188,
+"что": "файл",
+"почему": "чужой: Hyphenator.js, сторонняя библиотека"
+},
+{
+"род": "android",
+"программа": "com.gitlab.mudlej.MjPdfReader",
+"правка": 145,
+"строк_в_правке": 2833,
+"путь": "AndroidPdfViewer/android-pdf-viewer/src/main/java/com/github/barteksc/pdfviewer/PDFView.java",
+"строк_в_файле": 2711,
+"размер_программы": 20878,
+"что": "правка",
+"почему": "чужой: android-pdf-viewer, вложенный модуль"
+},
+{
+"род": "android",
+"программа": "io.github.droidapps.pdfreader",
+"путь": "jni/freetype/src/psnames/pstables.h",
+"строк": 4127,
+"размер_программы": 278384,
+"что": "файл",
+"почему": "чужой: FreeType внутри jni"
+},
+{
+"род": "android",
+"программа": "com.ero.kinoko",
+"путь": "plugins/glib/thirdparties/sqlite3/pager.c",
+"строк": 7108,
+"размер_программы": 197253,
+"что": "файл",
+"почему": "чужой: sqlite3 в thirdparties"
+},
+{
+"род": "android",
+"программа": "com.paranoiaworks.unicus.android.sse",
+"правка": 40,
+"строк_в_правке": 25184,
+"путь": "CompressLibs/src/main/java/io/github/flanglet/kanzi/transform/DivSufSort.java",
+"строк_в_файле": 1899,
+"размер_программы": 107609,
+"что": "правка",
+"почему": "чужой: kanzi, библиотека сжатия"
+},
+{
+"род": "android",
+"программа": "org.sufficientlysecure.viewer",
+"путь": "art/drawables/sources/External Sources/File Question_book.svg_files/index_005.php",
+"строк": 3011,
+"размер_программы": 64649,
+"что": "файл",
+"почему": "чужой: сохранённая чужая страница"
+},
+{
+"род": "android",
+"программа": "net.koofr.vault",
+"правка": 93,
+"строк_в_правке": 18286,
+"путь": "vault-web/public/pdfjs-4.2.67/web/viewer.mjs",
+"строк_в_файле": 18010,
+"размер_программы": 82825,
+"что": "правка",
+"почему": "чужой: pdf.js, вложенная копия"
+},
+{
+"род": "android",
+"программа": "de.j4velin.pedometer",
+"правка": 1,
+"строк_в_правке": 4462,
+"путь": "eazegraph/src/main/java/org/eazegraph/lib/charts/PieChart.java",
+"строк_в_файле": 1156,
+"размер_программы": 2863,
+"что": "правка",
+"почему": "чужой: eazegraph, библиотека графиков"
+},
+{
+"род": "android",
+"программа": "com.foobnix.pro.pdf.reader",
+"путь": "Builder/jni/libhqx-1.2/hq4x.c",
+"строк": 5217,
+"размер_программы": 497149,
+"что": "файл",
+"почему": "чужой: hqx, библиотека апскейла"
+},
+{
+"род": "android",
+"программа": "com.windscribe.vpn",
+"путь": "openvpn/src/main/cpp/lzo/minilzo/minilzo.c",
+"строк": 6103,
+"размер_программы": 1195228,
+"что": "файл",
+"почему": "чужой: minilzo, библиотека сжатия"
+},
+{
+"род": "android",
+"программа": "net.cozic.joplin",
+"путь": "packages/app-desktop/utils/checkForUpdatesUtilsTestData.ts",
+"строк": 5154,
+"размер_программы": 173198,
+"что": "файл",
+"почему": "порождённый: снимок ответа сервера для проверок"
+},
+{
+"род": "android",
+"программа": "com.paranoiaworks.unicus.android.sse",
+"правка": 38,
+"строк_в_правке": 25181,
+"путь": "CompressLibs/src/main/java/io/github/flanglet/kanzi/transform/DivSufSort.java",
+"строк_в_файле": 1899,
+"размер_программы": 107609,
+"что": "правка",
+"почему": "чужой: kanzi, копия в другом хранилище"
+},
+{
+"род": "android",
+"программа": "com.ero.kinoko",
+"путь": "plugins/glib/thirdparties/sqlite3/btree.c",
+"строк": 9480,
+"размер_программы": 197253,
+"что": "файл",
+"почему": "чужой: sqlite3 btree в thirdparties"
+},
+{
+"род": "cli",
+"программа": "jansson",
+"правка": 3,
+"строк_в_правке": 6169,
+"путь": "src/dtoa.c",
+"строк_в_файле": 6062,
+"размер_программы": 4880,
+"что": "правка",
+"почему": "чужой: dtoa Гэя, вложен в jansson"
+},
+{
+"род": "android",
+"программа": "org.primftpd",
+"путь": "primitiveFTPd/src/org/primftpd/util/StringUtils.java",
+"строк": 3785,
+"размер_программы": 54395,
+"что": "файл",
+"почему": "чужой: StringUtils из Apache Commons Lang"
+},
+{
+"род": "android",
+"программа": "io.github.sds100.keymapper",
+"правка": 839,
+"строк_в_правке": 4868,
+"путь": "sysbridge/src/main/cpp/android/input/InputEventLabels.cpp",
+"строк_в_файле": 1379,
+"размер_программы": 36643,
+"что": "правка",
+"почему": "чужой: копия AOSP InputEventLabels"
+},
+{
+"род": "android",
+"программа": "ch.threema.app.libre",
+"правка": 29,
+"строк_в_правке": 47363,
+"путь": "app/src/main/java/ch/threema/app/emojis/EmojiParser.kt",
+"строк_в_файле": 5146,
+"размер_программы": 282974,
+"что": "правка",
+"почему": "порождённый: разбор эмодзи, собран инструментом"
+},
+{
+"род": "android",
+"программа": "net.seqular.network",
+"путь": "mastodon/src/main/java/org/joinmastodon/android/ui/tabs/TabLayout.java",
+"строк": 3075,
+"размер_программы": 59761,
+"что": "файл",
+"почему": "чужой: копия TabLayout из Material Components"
+},
+{
+"род": "android",
+"программа": "com.seafile.seadroid2",
+"правка": 174,
+"строк_в_правке": 13773,
+"путь": "app/src/main/cpp/libheif/include/libjpeg/turbojpeg.h",
+"строк_в_файле": 2635,
+"размер_программы": 44397,
+"что": "правка",
+"почему": "чужой: libjpeg-turbo, вложен в include"
+},
+{
+"род": "android",
+"программа": "app.murinelauncher",
+"правка": 9,
+"строк_в_правке": 160793,
+"путь": "wmshell/src/com/android/wm/shell/splitscreen/StageCoordinator.java",
+"строк_в_файле": 3416,
+"размер_программы": 148420,
+"что": "правка",
+"почему": "чужой: wmshell - модуль Android, вложенный копией"
+},
+{
+"род": "android",
+"программа": "com.kazumaproject.markdownhelperkeyboard",
+"правка": 1068,
+"строк_в_правке": 3900,
+"путь": "zenz/src/main/cpp/ggml.h",
+"строк_в_файле": 1872,
+"размер_программы": 20045,
+"что": "правка",
+"почему": "чужой: ggml, библиотека из llama.cpp"
+},
+{
+"род": "android",
+"программа": "se.arctosoft.vault",
+"правка": 60,
+"строк_в_правке": 4227,
+"путь": "app/src/main/java/se/arctosoft/vault/subsampling/MySubsamplingScaleImageView.java",
+"строк_в_файле": 3091,
+"размер_программы": 5311,
+"что": "правка",
+"почему": "чужой: модифицированная копия SubsamplingScaleImageView"
+},
+{
+"род": "android",
+"программа": "app.status.mobile",
+"путь": "ui/i18n/qml_ar.ts",
+"строк": 19769,
+"размер_программы": 604444,
+"что": "файл",
+"почему": "порождённый: файл переводов .ts"
+},
+{
+"род": "android",
+"программа": "ch.protonvpn.android.reproducible",
+"путь": "openvpn/src/main/cpp/lzo/minilzo/minilzo.c",
+"строк": 6103,
+"размер_программы": 1264146,
+"что": "файл",
+"почему": "чужой: minilzo, библиотека сжатия"
+},
+{
+"род": "android",
+"программа": "com.seafile.seadroid2",
+"правка": 161,
+"строк_в_правке": 12657,
+"путь": "app/src/main/cpp/libheif/include/libjpeg/turbojpeg.h",
+"строк_в_файле": 2635,
+"размер_программы": 44397,
+"что": "правка",
+"почему": "чужой: libjpeg-turbo, turbojpeg.h"
+},
+{
+"род": "android",
+"программа": "io.github.bropines.tailscaled",
+"правка": 428,
+"строк_в_правке": 5807,
+"путь": "app/src/main/jni/byedpi/byedpi_core/main.c",
+"строк_в_файле": 1256,
+"размер_программы": 549,
+"что": "правка",
+"почему": "чужой: byedpi, сторонняя программа в jni"
+},
+{
+"род": "android",
+"программа": "com.foobnix.pro.pdf.reader",
+"правка": 814,
+"строк_в_правке": 38648,
+"путь": "Builder/jni/~mupdf-1.28.5/j2k.c",
+"строк_в_файле": 11686,
+"размер_программы": 497149,
+"что": "правка",
+"почему": "чужой: MuPDF внутри Builder"
+},
+{
+"род": "android",
+"программа": "com.dd3boh.outertune",
+"правка": 1069,
+"строк_в_правке": 8804,
+"путь": "material-color-utilities/src/main/java/com/google/material/color/dynamiccolor/ColorSpec2025.java",
+"строк_в_файле": 1798,
+"размер_программы": 28139,
+"что": "правка",
+"почему": "чужой: material-color-utilities от Google"
+},
+{
+"род": "android",
+"программа": "ch.threema.app.libre",
+"путь": "app/src/main/java/ch/threema/app/utils/ExifInterface.java",
+"строк": 6713,
+"размер_программы": 282974,
+"что": "файл",
+"почему": "чужой: ExifInterface из AOSP"
+},
+{
+"род": "android",
+"программа": "com.btcontract.wallet",
+"правка": 96,
+"строк_в_правке": 54389,
+"путь": "app/libnode/include/node/v8.h",
+"строк_в_файле": 8702,
+"размер_программы": 33294,
+"что": "правка",
+"почему": "чужой: заголовки V8 в libnode"
+},
+{
+"род": "android",
+"программа": "io.github.vibhor1102.macrion",
+"путь": "core/detection/src/debug/opencv/include/opencv2/core/hal/intrin_sse.hpp",
+"строк": 3079,
+"размер_программы": 122002,
+"что": "файл",
+"почему": "чужой: OpenCV, вложенный заголовок"
+},
+{
+"род": "android",
+"программа": "askanimus.arbeitszeiterfassung2",
+"путь": "app/src/main/java/com/pdfjet/ICCBlackScaled.java",
+"строк": 2582,
+"размер_программы": 69080,
+"что": "файл",
+"почему": "чужой: pdfjet, библиотека"
+},
+{
+"род": "android",
+"программа": "com.mirfatif.permissionmanagerx",
+"правка": 21,
+"строк_в_правке": 6045,
+"путь": "help/assets/javascripts/lunr/wordcut.js",
+"строк_в_файле": 5719,
+"размер_программы": 17355,
+"что": "правка",
+"почему": "чужой: lunr и wordcut, сторонние библиотеки"
+},
+{
+"род": "android",
+"программа": "net.bible.android.activity",
+"правка": 3708,
+"строк_в_правке": 1889,
+"путь": "app/src/main/java/net/bible/service/format/HtmlEntityData.kt",
+"строк_в_файле": 1866,
+"размер_программы": 66039,
+"что": "правка",
+"почему": "порождённый: таблица HTML-сущностей, имя Data"
+},
+{
+"род": "android",
+"программа": "troop.com.freedcam",
+"путь": "app/src/main/jni/LibRaw/dcraw/dcraw.c",
+"строк": 21524,
+"размер_программы": 205484,
+"что": "файл",
+"почему": "чужой: dcraw Дэйва Коффина внутри LibRaw"
+},
+{
+"род": "android",
+"программа": "org.joinmastodon.android.moshinda",
+"правка": 365,
+"строк_в_правке": 2341,
+"путь": "mastodon/src/main/java/name/fraser/neil/plaintext/diff_match_patch.java",
+"строк_в_файле": 2341,
+"размер_программы": 43254,
+"что": "правка",
+"почему": "чужой: diff-match-patch от Google"
+},
+{
+"род": "android",
+"программа": "org.xbmc.kodi",
+"путь": "addons/webinterface.default/js/kodi-webinterface.js",
+"строк": 20477,
+"размер_программы": 898413,
+"что": "файл",
+"почему": "порождённый: собранный сценарий веб-интерфейса"
+},
+{
+"род": "android",
+"программа": "com.windscribe.vpn",
+"путь": "openvpn/src/main/cpp/openvpn/src/openvpn/options.c",
+"строк": 8382,
+"размер_программы": 1195228,
+"что": "файл",
+"почему": "чужой: OpenVPN внутри хранилища"
+},
+{
+"род": "android",
+"программа": "com.nononsenseapps.feeder.play",
+"правка": 389,
+"строк_в_правке": 6075,
+"путь": "app/src/main/assets/bergamot/worker/bergamot-translator-worker.js",
+"строк_в_файле": 2633,
+"размер_программы": 30836,
+"что": "правка",
+"почему": "чужой: Bergamot translator, воркер Mozilla"
+},
+{
+"род": "android",
+"программа": "superfreeze.tool.android",
+"правка": 2,
+"строк_в_правке": 1403,
+"путь": "src/superfreeze/tool/android/database/FDroidPackages.kt",
+"строк_в_файле": 1403,
+"размер_программы": 7333,
+"что": "правка",
+"почему": "порождённый: список пакетов F-Droid"
+},
+{
+"род": "android",
+"программа": "net.koofr.vault",
+"путь": "vault-web/public/pdfjs-3.5.141/web/viewer.js",
+"строк": 13702,
+"размер_программы": 82825,
+"что": "файл",
+"почему": "чужой: pdf.js 3.5, вложенная копия"
+},
+{
+"род": "android",
+"программа": "ch.protonvpn.android.reproducible",
+"путь": "openvpn/src/main/cpp/openssl/crypto/ec/ecp_nistz256_table.c",
+"строк": 9540,
+"размер_программы": 1264146,
+"что": "файл",
+"почему": "чужой: OpenSSL, таблица ec"
+},
+{
+"род": "android",
+"программа": "com.kwasow.musekit",
+"правка": 26,
+"строк_в_правке": 23198,
+"путь": "app/src/main/java/be/tarsos/dsp/util/fft/FloatFFT.java",
+"строк_в_файле": 6277,
+"размер_программы": 1076,
+"что": "правка",
+"почему": "чужой: TarsosDSP, FloatFFT"
+},
+{
+"род": "android",
+"программа": "ch.threema.app.libre",
+"правка": 21,
+"строк_в_правке": 155122,
+"путь": "app/src/main/java/ch/threema/app/emojis/EmojiParser.java",
+"строк_в_файле": 5028,
+"размер_программы": 282974,
+"что": "правка",
+"почему": "порождённый: разбор эмодзи, собран инструментом"
+},
+{
+"род": "android",
+"программа": "app.status.mobile",
+"правка": 1511,
+"строк_в_правке": 24403,
+"путь": "ui/i18n/qml_es.ts",
+"строк_в_файле": 24403,
+"размер_программы": 604444,
+"что": "правка",
+"почему": "порождённый: файл переводов .ts"
+},
+{
+"род": "android",
+"программа": "ch.threema.app.libre",
+"путь": "app/src/main/java/ch/threema/app/emojis/EmojiSpritemap.java",
+"строк": 22014,
+"размер_программы": 282974,
+"что": "файл",
+"почему": "порождённый: таблица спрайтов эмодзи"
+},
+{
+"род": "android",
+"программа": "cc.kafuu.bilidownload",
+"путь": "app/src/main/cpp/ffmpeg/libavcodec/avcodec.h",
+"строк": 3797,
+"размер_программы": 34210,
+"что": "файл",
+"почему": "чужой: FFmpeg, заголовок libavcodec"
+},
+{
+"род": "android",
+"программа": "ch.threema.app.libre",
+"правка": 13,
+"строк_в_правке": 51636,
+"путь": "app/src/main/java/ch/threema/app/emojis/EmojiSpritemap.java",
+"строк_в_файле": 18924,
+"размер_программы": 282974,
+"что": "правка",
+"почему": "порождённый: таблица спрайтов эмодзи"
+},
+{
+"род": "cli",
+"программа": "ngrep",
+"путь": "regex-0.12/regex.c",
+"строк": 4030,
+"размер_программы": 6149,
+"что": "файл",
+"почему": "чужой: regex 0.12, библиотека GNU"
+},
+{
+"род": "android",
+"программа": "net.ebt.muzei.miyazaki",
+"путь": "server/static/bower_components/web-animations-js/web-animations.js",
+"строк": 5164,
+"размер_программы": 24184,
+"что": "файл",
+"почему": "чужой: web-animations-js, полифил"
+},
+{
+"род": "android",
+"программа": "org.cimbar.camerafilecopy",
+"правка": 0,
+"строк_в_правке": 19277,
+"путь": "src/third_party_lib/zstd/compress/zstd_compress.c",
+"строк_в_файле": 3532,
+"размер_программы": 63704,
+"что": "правка",
+"почему": "чужой: zstd в third_party_lib"
+},
+{
+"род": "android",
+"программа": "com.zeusln.zeus",
+"путь": "zeus_modules/@lightninglabs/lnc-core/lib/types/proto/lnd/lightning.ts",
+"строк": 4327,
+"размер_программы": 74719,
+"что": "файл",
+"почему": "порождённый: типы из protobuf lnd"
+},
+{
+"род": "android",
+"программа": "app.status.mobile",
+"правка": 699,
+"строк_в_правке": 66539,
+"путь": "ui/StatusQ/src/StatusQ/Core/Utils/emojiList.js",
+"строк_в_файле": 66532,
+"размер_программы": 604444,
+"что": "правка",
+"почему": "порождённый: данные списка эмодзи"
+},
+{
+"род": "android",
+"программа": "org.atalk.android",
+"правка": 56,
+"строк_в_правке": 20707,
+"путь": "aTalk/jni/openssl/android/arm64-v8a/include/openssl/cryptoerr_legacy.h",
+"строк_в_файле": 1290,
+"размер_программы": 660237,
+"что": "правка",
+"почему": "чужой: заголовки OpenSSL"
+},
+{
+"род": "android",
+"программа": "com.lyonbros.turtl",
+"путь": "app/assets/www/app/lib/vnd/markdown-it-katex.js",
+"строк": 7630,
+"размер_программы": 89063,
+"что": "файл",
+"почему": "чужой: markdown-it-katex, сторонняя библиотека"
+},
+{
+"род": "android",
+"программа": "com.keylesspalace.tusky",
+"правка": 555,
+"строк_в_правке": 13307,
+"путь": "app/src/main/java/com/keylesspalace/tusky/ui/statuscomponents/text/html/HtmlEntities.kt",
+"строк_в_файле": 4267,
+"размер_программы": 42437,
+"что": "правка",
+"почему": "порождённый: таблица сущностей HTML"
+}
+]
