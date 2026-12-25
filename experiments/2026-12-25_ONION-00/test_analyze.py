@@ -77,6 +77,19 @@ eq('своё в единицах', [W['своё_в_единицах']['един�
 eq('сборки', {k: (v['приложений'], v['единиц']['медиана'], v['повтор_B']['макс'], v['переименовано']['макс'], v['своё']['макс']) for k, v in W['по_сборке'].items()}, {'R8': (2, 200.0, 0.75, 0.0, 0.5), 'без R8': (2, 150.0, 1.0, 1.0, 0.15), 'R8, читаемые': (2, 200.0, 0.75, 0.0, 0.5)})
 eq('строки', [(x['id'], x['единиц'], x['своё'], x['повтор_B'], x['повтор_M'], x['читаемое'], x['r8']) for x in R['_по_приложениям']], [('com.a1.x', 200, 50, 150, 150, True, True), ('com.b1.x', 200, 30, 50, 170, True, False), ('com.c1.x', 200, 100, 100, 100, True, True), ('com.d1.x', 100, 0, 100, None, False, False)])
 
+# свой код в пакете с чужим именем (org.other у com.a1.x) остаётся «редким», даже если две переименованные программы несут одну его короткую функцию;
+# до третьего прогона приписанные по отпечатку программы шли в счёт семейств, и весь пакет становился «общей библиотекой»
+FOR = [('com.a1.x', [('Lorg/other/Big;', 1000, 1, 10, 1), ('Lorg/other/Tiny;', 20, 2, 20, 2)], []), ('com.b1.x', [('La/a;', 20, 3, 20, 3), ('Lb/b;', 100, 4, 30, 4)], []), ('com.c1.x', [('La/c;', 20, 5, 20, 5), ('Lb/d;', 200, 6, 40, 6)], []),
+       ('com.d1.x', [('Lokhttp3/A;', 60, 7, 50, 7), ('Lcom/d1/x/O;', 40, 8, 60, 8)], []), ('com.e1.x', [('Lokhttp3/A;', 60, 7, 50, 7)], []), ('com.f1.x', [('Lokhttp3/B;', 50, 9, 70, 9), ('Lokhttp3/A;', 50, 7, 51, 7)], [])]
+with tempfile.TemporaryDirectory() as wd: build(wd, FOR); R = an.run(wd, ORG, None, 5, 2)
+eq('чужое имя: состав', {k: v['всего'] for k, v in R['B']['состав'].items()}, {'общие библиотеки': round(220 / 1620, 4), 'своё': round(40 / 1620, 4), 'редкое': round(1060 / 1620, 4), 'неопознанное переименованное': round(300 / 1620, 4)})
+eq('чужое имя: корни', {x['корень']: (x['приложений'], x['семейств']) for x in R['B']['крупнейшие_корни']}, {'org.other': (3, 1), 'okhttp3': (3, 3)})
+# не найдено по имени: a1 — 1020 редкого из 1020; d1 — 40 своего из 100; e1 — 0; f1 — 50 библиотечного из 100. R8 — чётные номера (a1, e1)
+Z = R['ступени']['нет_по_имени']; eq('нет по имени: все', (Z['все']['приложений'], Z['все']['всего']), (4, round(1110 / 1280, 4))); eq('нет по имени: сборки', {k: (Z[k]['приложений'], Z[k]['доля']['мин'], Z[k]['доля']['макс'], Z[k]['всего']) for k in ('R8', 'без R8')}, {'R8': (2, 0.0, 1.0, round(1020 / 1080, 4)), 'без R8': (2, 0.4, 0.5, round(90 / 200, 4))})
+eq('нет по имени: виды', {k: (Z['все'][k]['медиана'], Z['все'][k]['макс']) for k in ('общие_библиотеки', 'своё', 'редкое', 'неопознанное')}, {'общие_библиотеки': (0.0, 0.5), 'своё': (0.0, 0.4), 'редкое': (0.0, 1.0), 'неопознанное': (0.0, 0.0)})
+eq('нет по имени: своё и редкое', (Z['без R8']['своё_и_редкое']['макс'], Z['R8']['своё_и_редкое']['макс'], Z['все']['единиц']['макс']), (0.4, 1.0, 1020.0))
+eq('нет по имени: строки', [x['нет_по_имени'] for x in R['_по_приложениям']][3:], [dict(общие_библиотеки=0, своё=40, редкое=0, неопознанное=0), dict(общие_библиотеки=0, своё=0, редкое=0, неопознанное=0), dict(общие_библиотеки=50, своё=0, редкое=0, неопознанное=0)])
+
 # две программы одного семейства с одной функцией (тела разные) повтором не считаются
 FAM = [('com.a1.x', [('Lokhttp3/A;', 100, 1, 1, 1)], []), ('com.a1.y', [('Lokhttp3/A;', 100, 2, 2, 1)], []), ('com.b1.z', [('Lcom/b1/z/O;', 100, 3, 5)], [])]
 with tempfile.TemporaryDirectory() as wd: build(wd, FAM); R = an.run(wd, ORG, None, 5, 2)
@@ -90,7 +103,9 @@ for trial in range(3):
         aid = f"{rng.choice(['com', 'org'])}.f{rng.randrange(9)}.app{i}"; own = 'L' + '/'.join(an.family(aid).split('.')) + '/M;'
         ms = []
         for _ in range(120):
-            b = rng.randrange(260); n = 5 + (b * 7919) % 90; c = CL[b % 8] if rng.random() < .8 else rng.choice(CL); ms.append((c or own, n, b * 10 + rng.randrange(2), b, zlib.crc32(f'{c or own}{b % 97}'.encode())))
+            b = rng.randrange(260); n = 5 + (b * 7919) % 90; c = CL[b % 8] if rng.random() < .8 else rng.choice(CL)
+            if c == 'Lorg/rare/G;' and i > 2: c = 'La/b/H;'   # читаемое имя org.rare — только у первых трёх программ, у прочих тот же код переименован
+            ms.append((c or own, n, b * 10 + rng.randrange(2), b, zlib.crc32(f'{c or own}{b % 97}'.encode())))
         apps.append((aid, ms, []))
     with tempfile.TemporaryDirectory() as wd: build(wd, apps); R = an.run(wd, ORG, None, 20, 3)
     N = len(apps); T = 16; fam = [an.family(a[0]) for a in apps]; whoF, whoA = collections.defaultdict(set), collections.defaultdict(set); rootc = collections.defaultdict(collections.Counter)
@@ -113,7 +128,9 @@ for trial in range(3):
             if k == 2: r = min(rootc[b], key=lambda z: (-rootc[b][z], allroots.index(z))) if rootc[b] else None
             fin.append((i, n, k, r, x))
             if k == 1: o1 += n; o2 += n * x
-            elif r: rootF[r].add(fam[i]); org[i][r] += n
+            elif r:
+                org[i][r] += n
+                if k == 0: rootF[r].add(fam[i])
         sh.append(d / t); tot += t; dup += d
         if ren / t < .1 and o1: on += o1; od += o2
     for i, n, k, r, x in fin: comp['своё' if k == 1 else 'неопознанное переименованное' if r is None else 'общие библиотеки' if len(rootF[r]) >= 3 else 'редкое'] += n
@@ -126,10 +143,12 @@ for trial in range(3):
     for p in range(20):
         seen = set(); V, S, v, s = [], [], 0, 0
         for pos, i in enumerate(g.permutation(N)):
-            new = sum(n for b, n in mine[i].items() if b not in seen); seen |= set(mine[i]); z = sum(mine[i].values()); num[pos + 1] += new; den[pos + 1] += z; v += new; s += z; V.append(v); S.append(s)
+            new = sum(n for b, n in mine[i].items() if b not in seen); seen |= set(mine[i]); z = sum(mine[i].values()); num[pos + 1] += new; den[pos + 1] += z; num['R8' if i % 2 == 0 else 'D8', pos + 1] += new; den['R8' if i % 2 == 0 else 'D8', pos + 1] += z; v += new; s += z; V.append(v); S.append(s)
         k0 = min(19, N // 2); x, y = np.log(S[k0:]), np.log(V[k0:]); betas.append(((x - x.mean()) * (y - y.mean())).sum() / ((x - x.mean()) ** 2).sum())
     c = R['B']['кривая_усвоения']; eq(f'случайные {trial}: 1-е', c['доля_нового']['1'], 1.0)
     for a, b, k in ((2, 2, '2'), (5, 5, '5'), (9, 11, '9–11')): eq(f'случайные {trial}: кривая {k}', c['доля_нового'][k], sum(num[j] for j in range(a, b + 1)) / sum(den[j] for j in range(a, b + 1)))
+    for gr, nm_ in (('R8', 'доля_нового_R8'), ('D8', 'доля_нового_без_R8')):
+        for a, b, k in ((2, 2, '2'), (5, 5, '5'), (9, 11, '9–11')): eq(f'случайные {trial}: кривая {gr} {k}', c[nm_][k], sum(num[gr, j] for j in range(a, b + 1)) / sum(den[gr, j] for j in range(a, b + 1)))
     eq(f'случайные {trial}: показатель', c['показатель_степени']['среднее'], float(np.mean(betas)))
     # по имени, вторым способом: только читаемые, первое тело приложения под этим именем
     cl = [i for i, (_, ms, _) in enumerate(apps) if sum(m[1] for m in ms if m[1] >= T and an.place(m[0], fam[i])[1] == 2) / sum(m[1] for m in ms if m[1] >= T) < .1]; M = R['по_имени']
@@ -151,6 +170,15 @@ for trial in range(3):
                 if pos == 1: num += sum(n for k, (n, _) in first[j].items() if k not in seen); den += sum(n for n, _ in first[j].values())
                 seen |= set(first[j])
         eq(f'случайные {trial}: имя, кривая 2', M['кривая_усвоения']['доля_нового']['2'], num / den)
+        lon = collections.defaultdict(collections.Counter)   # не найдено по имени: чей код
+        for i in cl:
+            for c_, n, _, b, k in apps[i][1]:
+                if n < T: continue
+                r_, kd = an.place(c_, fam[i]); lb = (r_ if kd == 0 else (min(rootc[b], key=lambda y: (-rootc[b][y], allroots.index(y))) if rootc[b] else None)) if kd != 1 else None
+                lon[i]['всего'] += n
+                if len(F1[k]) < 2: lon[i]['нет'] += n; lon[i]['своё' if kd == 1 else 'неопознанное' if not lb else 'общие_библиотеки' if len(rootF[lb]) >= 3 else 'редкое'] += n
+        Y = R['ступени']['нет_по_имени']['все']; eq(f'случайные {trial}: нет по имени', Y['доля']['медиана'], st.median(v['нет'] / v['всего'] for v in lon.values()))
+        for k in ('общие_библиотеки', 'своё', 'редкое', 'неопознанное'): eq(f'случайные {trial}: нет по имени, {k}', Y[k]['медиана'], st.median(v[k] / v['всего'] for v in lon.values()))
         z = collections.Counter(); ownu = []
         for i in cl:
             ou = 0

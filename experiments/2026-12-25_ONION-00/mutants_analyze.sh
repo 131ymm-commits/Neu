@@ -37,6 +37,13 @@ s/('без R8', ~r8)/('без R8', r8)/
 s/единиц=q(V\['своё'\]\[clear\])/единиц=q(V['своё'])/
 s/multi_flag(o, st, fam_id\[app\[ca\]\])\[g\]; left/multi_flag(o, st, app[ca])[g]; left/
 s/своё=E\['mine'\]/своё=E['rare']/
+s/rf = np.unique(root\[rd\] \* N + fam_id\[app\[rd\]\])/rf = np.unique(fin[fin >= 0] * N + fam_id[app[fin >= 0]])/
+s/at\[p\] = grp\[order\]/at[p] = grp/
+s/доля_нового_без_R8=points(~at)/доля_нового_без_R8=points(at)/
+s/vol(f \& ca \& ~same)/vol(f \& ca \& ~dup)/
+s/('R8', clear \& r8), ('без R8', clear \& ~r8)/('R8', clear \& r8), ('без R8', clear)/
+s/доля=q((1 - Vm \/ tot)\[k\])/доля=q((1 - Vd \/ tot)[k])/
+s/(V\['своё'\] + V\['редкое'\])/(V['своё'])/
 M
 echo "мутантов $n, непойманных или негодных: $(grep -vc '^пойман' "$1")" | tee -a "$1"
 rm -rf "$W"; exit $bad
