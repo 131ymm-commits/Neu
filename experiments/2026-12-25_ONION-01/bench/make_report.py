@@ -58,9 +58,18 @@ def curves(c, names):
     return '\n'.join(out)
 
 
+def own(job='onion01_own'): return json.load(open(os.path.join(G, job, 'own.json')))      # bench/own.py: строки без файлов, скопированных из установленных библиотек
+
+
 def scratch(rows):
-    out = ['| программа | цена, центов | открытые | закрытые | строк |', '|---|---|---|---|---|']
-    return '\n'.join(out + [f"| {r['программа']} | {f(100 * r['цена'], 1)} | {r['открытые'][0]} из {r['открытые'][1]} | {r['закрытые'][0]} из {r['закрытые'][1]} | {r['строки']['строк стало']} |" for r in rows if r.get('фаза') == 'scratch'])
+    o = own(); out = ['| программа | цена, центов | открытые | закрытые | своих строк | скопировано из библиотек |', '|---|---|---|---|---|---|']
+    return '\n'.join(out + [f"| {r['программа']} | {f(100 * r['цена'], 1)} | {r['открытые'][0]} из {r['открытые'][1]} | {r['закрытые'][0]} из {r['закрытые'][1]} | {n(q['своих строк'])} | {n(sum(q['чужие файлы'].values()))} |" for r in rows if r.get('фаза') == 'scratch' for q in [o[f"{r['модель']} {r['id']}"]]])
+
+
+def per_line(c, model=HAIKU):
+    """Доллары на тысячу добавленных строк; «с нуля» - по своим строкам."""
+    v = [r for k, r in own().items() if r['фаза'] == 'scratch' and k.startswith(model)]; x = dict(c['за тысячу добавленных строк']); x['с нуля'] = 1000 * sum(r['цена'] for r in v) / sum(r['своих строк'] for r in v)
+    return '; '.join(f'{k} — {f(q)}' for k, q in x.items())
 
 
 def tasks(j, other='тело'):
@@ -102,7 +111,7 @@ def env(folder):
     spent = {os.path.relpath(p, G): json.load(open(p))['потрачено'] for p in sorted(glob.glob(os.path.join(G, 'onion01_*', '**', 'purse.json'), recursive=True)) if not os.path.relpath(p, G).startswith('onion01_dry')}
     lost = os.path.join(H, 'bench', 'lost.json'); lost = sum(json.load(open(lost)).values()) if os.path.exists(lost) else 0.0
     return dict(P=P, M=M, h=h, s=s, C=C, spent=spent, total=sum(spent.values()) + lost, lost=lost, f=f, pc=pc, n=n, iv=iv, usd=usd, branches=branches, tasks=tasks, bodies=bodies, math=math, HAIKU=HAIKU, SONNET=SONNET,
-                equal=equal, payback=payback, power=power, places=places, curves=curves, scratch=scratch, rows=lambda job: [r for p in sorted(glob.glob(os.path.join(G, job, '**', 'summary.json'), recursive=True)) for r in json.load(open(p))], gap=lambda ph, m=None: ((m or h)['кривые'][ph]), J=(h or s)['стыки'], rules=rules, gates=gates, organs=organs, G=G)
+                equal=equal, payback=payback, power=power, places=places, curves=curves, scratch=scratch, per_line=per_line, rows=lambda job: [r for p in sorted(glob.glob(os.path.join(G, job, '**', 'summary.json'), recursive=True)) for r in json.load(open(p))], gap=lambda ph, m=None: ((m or h)['кривые'][ph]), J=(h or s)['стыки'], rules=rules, gates=gates, organs=organs, G=G)
 
 
 def render(t, E):
