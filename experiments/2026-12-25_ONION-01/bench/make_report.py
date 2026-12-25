@@ -83,6 +83,14 @@ def rules(bodies='onion01_build/build', joined='onion01_join1/join'):
     return R.repeats(os.path.join(G, bodies), os.path.join(G, joined))
 
 
+def organs(job='onion01_organs'):
+    """Общие органы: мера 1 по телам, мера 2 по стыкам (bench/organs.py, план §10)."""
+    j = json.load(open(os.path.join(G, job, 'organs.json'))); out = ['| тело | функций в common | строк в них, без разбора командной строки | общих для двух команд и больше, строк | мера 1 | строк, куда никто не вошёл |', '|---|---|---|---|---|---|']
+    for k, r in j['тела'].items(): out.append(f"| {k} | {n(r['функций'])} | {n(r['строк в функциях'] - r['строк разбора командной строки'])} | {n(r['строк общих'])} | {f(r['мера 1'])} | {n(r['строк, куда никто не вошёл'])} |")
+    v = [r['мера 2'] for r in j['стыки'].values() if r['ветвь'] == 'тело' and r.get('мера 2') is not None]
+    return '\n'.join(out) + (f"\n\nМера 2 — какую долю строк common, которые исполняет новая команда, она взяла из органов, общих для старых: в среднем {f(sum(v) / len(v))} по {len(v)} стыкам (от {f(min(v))} до {f(max(v))})." if v else '\n\nМера 2 не считалась: стыков с новой командой нет.')
+
+
 def gates(**k):
     w, q, pay = rules(**k); own = lambda x: 'платить' if x['платить повторы'] else 'не платить'
     return ('- Ворота по телам. ' + '; '.join(f"{g}: целых пар «задание — тело» {x['целых пар']} из {x['из']}, повторы {own(x)}" for g, x in w.items()) + '.\n'
@@ -94,7 +102,7 @@ def env(folder):
     spent = {os.path.relpath(p, G): json.load(open(p))['потрачено'] for p in sorted(glob.glob(os.path.join(G, 'onion01_*', '**', 'purse.json'), recursive=True)) if not os.path.relpath(p, G).startswith('onion01_dry')}
     lost = os.path.join(H, 'bench', 'lost.json'); lost = sum(json.load(open(lost)).values()) if os.path.exists(lost) else 0.0
     return dict(P=P, M=M, h=h, s=s, C=C, spent=spent, total=sum(spent.values()) + lost, lost=lost, f=f, pc=pc, n=n, iv=iv, usd=usd, branches=branches, tasks=tasks, bodies=bodies, math=math, HAIKU=HAIKU, SONNET=SONNET,
-                equal=equal, payback=payback, power=power, places=places, curves=curves, scratch=scratch, rows=lambda job: [r for p in sorted(glob.glob(os.path.join(G, job, '**', 'summary.json'), recursive=True)) for r in json.load(open(p))], gap=lambda ph, m=None: ((m or h)['кривые'][ph]), J=(h or s)['стыки'], rules=rules, gates=gates, G=G)
+                equal=equal, payback=payback, power=power, places=places, curves=curves, scratch=scratch, rows=lambda job: [r for p in sorted(glob.glob(os.path.join(G, job, '**', 'summary.json'), recursive=True)) for r in json.load(open(p))], gap=lambda ph, m=None: ((m or h)['кривые'][ph]), J=(h or s)['стыки'], rules=rules, gates=gates, organs=organs, G=G)
 
 
 def render(t, E):
