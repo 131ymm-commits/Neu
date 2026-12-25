@@ -10,6 +10,7 @@ import json
 import math
 import os
 import re
+import statistics as st
 
 import elephant_world as W
 from make_prereg import ARM, CELL, bits, num
@@ -164,6 +165,16 @@ def main():
         kw.update({f'{k}_{m.split(":")[0]}': x[f'{k}_cases'] for m, x in h['removal'].items() for k in ('wrong', 'right')})
         t = ['| Папка | разность уверенности | при равном заявленном отрыве (95 %) | то же, сравнение внутри полос отрыва |', '|---|---|---|---|']
         tab['equal'] = t + [f"| {CELL[c]} | {num(x['raw'])} | {num(x['at_equal'])} ({lo(x['ci'])}) | {num(x['in_bands'])} |" for c in cells for x in [h['at_equal_gap'][c]]]
+        q = h['council']
+        t = ['| Папка | уверенность: одна голова минус разрез поперёк (95 %) | выбор по уверенности из этих двух | всегда одна голова | разность (95 %) |', '|---|---|---|---|---|']
+        tab['reverse'] = t + [f"| {CELL[c]} | {num(x['diff'])} ({lo(x['ci'])}) | {num(y['by_conf'], 3)} | {num(y['first'], 3)} | {num(y['vs_best'], 3)} (от {num(y['ci'][0], 3)} до {num(y['ci'][1], 3)}) |" for c in cells
+                              for x, y in [(q[f'{c}: одна голова минус разрез поперёк, уверенность'], h['pick'][f'{c}: one:high и order:medium'])]]
+        x = q['цена X5 без зёрен 2012 и 2024']
+        kw.update(c_one=num(x['one'], 3), c_two=num(st.mean(x['these_two'])), c_ratio=num(x['base_ratio']), seeds_n=q['разных зёрен там, где права только группа по связям']['seeds_n'], pw05=num(q['X5 на уровне 0,05']['power']), bits05=num(q['X5 на уровне 0,05']['bits'], 1))
+        for m in ('order', 'link'):
+            x = q[f'председатель без одной записки, {m}:medium']
+            kw.update({f'less_conf_{m}': num(x['conf_less']), f'fall_{m}': num(-x['change']), f'fallci_{m}': f"от {num(-x['change_ci'][1])} до {num(-x['change_ci'][0])}"})
+        kw.update({f'surer_{c}': f"{h['conf'][c]['order_surer_there']} из {h['conf'][c]['only_link_right']}" for c in cells})
         s = h['signs']['S: order:medium']
         kw.update(gapr_s=num(s['gap_right'], 0), gapw_s=num(s['gap_wrong'], 0))
         s = h['signs']['XL: link:medium']
