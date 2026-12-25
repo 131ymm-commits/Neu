@@ -9,7 +9,7 @@ SRC = {'shyaml': ('shyaml.py',), 'cfn-flip': ('cfn_flip', 'cfn_clean', 'cfn_tool
 
 def sources(name):
     """Тексты установленной программы - из самого образа, чтобы мутировать ровно то, что судит."""
-    code = "import json,os,site,sys\nS=site.getsitepackages()[0];o={}\nfor t in sys.argv[1:]:\n  p=os.path.join(S,t)\n  for r,d,fs in (os.walk(p) if os.path.isdir(p) else [(S,[],[t])]):\n    for f in fs:\n      q=os.path.join(r,f); k=os.path.relpath(q,S)\n      if f.endswith('.pyc') or '/tests/' in k: continue\n      try: o[k]=open(q,encoding='utf-8').read()\n      except UnicodeDecodeError: pass\nprint(json.dumps(o))"
+    code = "import json,os,site,sys\nS=site.getsitepackages()[0];o={}\nfor t in sys.argv[1:]:\n  p=os.path.join(S,t)\n  for r,d,fs in (os.walk(p) if os.path.isdir(p) else [(S,[],[t])]):\n    for f in fs:\n      q=os.path.join(r,f); k=os.path.relpath(q,S)\n      if f.endswith('.pyc') or '/tests/' in k or '/test/' in k: continue\n      try: o[k]=open(q,encoding='utf-8').read()\n      except UnicodeDecodeError: pass\nprint(json.dumps(o))"
     r = subprocess.run(['docker', 'run', '--rm', '--network', 'none', 'onion01:orig', 'python3', '-c', code, *SRC[name]], capture_output=True, check=True, env=B.CLEAN)
     return json.loads(r.stdout)
 

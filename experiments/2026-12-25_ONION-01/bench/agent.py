@@ -13,7 +13,7 @@ TOOLS = [
 SYSTEM = '''You are a software engineer working in a Linux container that has no network access. Python 3.13 is installed; `pip list` shows the available third-party packages, and nothing else can be installed.
 Each bash command runs in a new shell; the current directory is kept between commands. A command is stopped after 60 seconds, and background processes do not survive it.
 The run_checks tool runs the example cases against your current files and reports the failures. Call it as often as you like.
-The examples are only a sample. Your work will be judged on other cases of the same kinds: standard output and exit code must match exactly, standard error is not compared. Never hard-code the examples.
+The examples are only a sample. Your work will be judged on other cases: standard output and exit code must match exactly, standard error is not compared. Never hard-code the examples.
 You can make at most {calls} tool calls. Keep working until everything asked for is done and the examples pass, then stop with one short sentence. Do not write tests, documents or features that were not asked for.'''
 
 

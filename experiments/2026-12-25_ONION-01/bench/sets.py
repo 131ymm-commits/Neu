@@ -1,5 +1,5 @@
 """Наборы случаев. Правда - вывод исходной программы (для команд) или эталона ref1 поверх исходных программ (для заданий на стыке).
-Каждый случай гоняется дважды с разным PYTHONHASHSEED; что не повторилось - выбрасывается. Открытые и закрытые - случайные из одного котла, по видам.
+Каждый случай гоняется дважды с разным PYTHONHASHSEED; что не повторилось - выбрасывается. Открытые и закрытые - случайные из одного котла (у заданий - по видам).
 Запуск на раннере: python3 sets.py ПАПКА [--only имя,имя]"""
 import argparse, base64, collections, hashlib, json, lzma, os, random, subprocess, sys
 
@@ -44,9 +44,11 @@ def truth(box, image, ws, cmd, cases, name):
 
 
 def split(cases, kind, rng):
-    """Случаев с ошибкой и пустым выводом - не больше 15 %; в открытых - каждый вид, пока хватает места."""
+    """Случаев с ошибкой и пустым выводом - не больше 15 %. У программы видов больше сотни, многие по одному случаю: открытые - простая случайная выборка.
+    У задания видов 6-10: в открытых есть каждый вид (кроме видов из одного случая), остальное случайно."""
     no, nh = SIZE[kind]; empty = [c for c in cases if c['code'] and not c['stdout']]; full = [c for c in cases if not (c['code'] and not c['stdout'])]
     rng.shuffle(empty); keep = full + empty[:int(0.15 * (no + nh))]; rng.shuffle(keep)
+    if kind == 'программа': return keep[:no], keep[no:no + nh], keep[no + nh:]
     by = collections.defaultdict(list)
     for c in keep: by[c['kind']].append(c)
     kinds = sorted(by); rng.shuffle(kinds); op = []
@@ -97,7 +99,7 @@ def cover(name, cases):
         json.dump({'name': name, 'pkgs': PKGS[name], 'cases': [J.bare(c) for c in cases]}, open(t + '/cases/job.json', 'w'))
         r = subprocess.run(['docker', 'run', '--rm', '--init', *B.Docker().flags([(t + '/cases', '/cases', 'ro'), (t + '/out', '/out', 'rw')], None), 'onion01:cover', 'python3', '/opt/bench/cover.py'], capture_output=True, env=B.CLEAN)
         if r.returncode: return {'ошибка': {'строк': 0, 'пройдено': 0, 'мимо': [], 'пройденные': [], 'текст': r.stderr.decode('utf-8', 'replace')[-600:]}}
-        return {f.split('site-packages/')[-1]: v for f, v in json.load(open(t + '/out/results.json')).items()}
+        return {k: v for f, v in json.load(open(t + '/out/results.json')).items() if '/test' not in (k := f.split('site-packages/')[-1])}
 
 
 if __name__ == '__main__': main()
