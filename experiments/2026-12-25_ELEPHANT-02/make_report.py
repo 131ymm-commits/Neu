@@ -53,6 +53,10 @@ def tables(r, bets):
                         for f in ('whole', 'cut') for c in ('order', 'link')]
     t = ['| Связи на самом деле | Отрыв, который насчитал председатель | Истинный | Связь отрыва с уверенностью |', '|---|---|---|---|']
     tab['gap'] = t + [f"| {CUT[c]} | {num(m['gap'][c]['claimed'], 0)} | {num(m['gap_true'], 0)} | {num((m['gap'][c]['corr']['none1'] + m['gap'][c]['corr']['none2']) / 2)} |" for c in ('order', 'link')]
+    t7, lv, eq, ot, lo = r['tests']['T7'], m['T7_equal_level'], m['T7_equal_gap'], m['T7_other_phrase'], m['T7_logit']
+    tab['t7'] = ['| Простое объяснение T7 | Разность с поправкой (95 %) | Снимает ли T7 |', '|---|---|---|', f"| без поправок | {sgn(t7['diff'], 3)} ({span(t7['ci'], 3)}) | — |",
+                 f"| у группы с разрезанными связями уверенность и так выше, поднимать меньше | {sgn(lv['diff'], 3)} ({span(lv['ci'], 3)}) | частично |", f"| при большом отрыве поднимать некуда | {sgn(eq['rest'], 3)} ({span(eq['rest_ci'], 3)}) | нет |",
+                 f"| дело в шкале: разность в логитах | {sgn(lo['diff'])} ({span(lo['ci'])}) | нет |", f"| так действует любая фраза: та же разность для «часть разрезана» | {sgn(ot['diff'], 3)} ({span(ot['ci'], 3)}) | нет |"]
     t, score = ['| Ожидание до теста | Вероятность | Сбылось |', '|---|---|---|'], []
     for text, p, cond in bets:
         y = bet(cond, r)
@@ -60,6 +64,39 @@ def tables(r, bets):
         t.append(f"| {text} | {num(p)} | {'да' if y else 'нет'} |")
     tab['bets'] = t
     return tab, score
+
+
+def posthoc(root, tab, r):
+    """Числа трёх разборов после теста (раннер): posthoc — код записан до анализа; posthoc2 и posthoc3 — вопросы придуманы после просмотра итога."""
+    d = {}
+    for k in ('posthoc', 'posthoc2', 'posthoc3'):
+        with open(os.path.join(root, 'elephant02_' + k, k + '.json'), encoding='utf-8') as f:
+            d[k] = json.load(f)
+    p, q, z = d['posthoc'], d['posthoc2'], d['posthoc3']
+    kw = dict(code_right=num(p['code_right']), code=num(p['без фразы']['code'], 3), code_gain=sgn(p['без фразы']['gain']['diff'], 3), code_gain_ci=span(p['без фразы']['gain']['ci'], 3),
+              code_told=num(p['с верной фразой']['code'], 3), code_told_gain=sgn(p['с верной фразой']['gain']['diff'], 3), code_told_gain_ci=span(p['с верной фразой']['gain']['ci'], 3),
+              share=num(q['share']['share']), share_ci=span(q['share']['ci']), restored='те же' if q['restored']['same_labels'] else 'ДРУГИЕ', names_true=q['names_split']['link']['whole'], names_false=q['names_split']['order']['whole'],
+              against_false=len(q['disputes_split']['order']['whole']), against_true=len(q['disputes_split']['link']['whole']), n_all=q['restored']['n'])
+    for k, name in (('always', 'всегда целы против верная'), ('always_none', 'всегда целы против без фразы')):
+        kw.update({k: sgn(z['always'][name]['diff'], 3), k + '_ci': span(z['always'][name]['ci'], 3)})
+    b = z['believer']
+    kw.update(b_shift=num(b['shift'], 3), b_one=num(b['T2_if_whole_believed'], 3), b_both=num(b['T2_if_both_believed'], 3), always_brier=num(z['brier']['всегда целы'], 3), b_edge=num(b['T2_ci'][1], 3))
+    t2 = r['tests']['T2']
+    half, se = (t2['ci'][1] - t2['ci'][0]) / 2, t2['sd'] / math.sqrt(t2['n'])
+    kw.update(b_prob=num(0.5 * (1 + math.erf((t2['sesoi'] - half - b['T2_if_whole_believed']) / se / math.sqrt(2)))))       # вероятность метки «мал», если истинная T2 — как у слепой веры одной фразе (нормальное приближение)
+    t = ['| Что сказали обеим группам | Решено, если брать более уверенную | Решено, если бросать монету | Разность (95 %) | Права только группа с целыми связями — увереннее другая |', '|---|---|---|---|---|']
+    for k, name, s in (('без фразы', 'ничего', 'none'), ('верная', 'правду', 'true'), ('ложная', 'неправду', 'false')):
+        v, w = z['pick'][k], z['rivals'][k]['права только с целыми']
+        kw.update({f'coin_{s}': num(v['coin']), f'pd_{s}': sgn(v['diff']['diff'], 3), f'pdci_{s}': span(v['diff']['ci'], 3), f'rival_{s}': f"{w['wrong_surer']} из {w['n']}"})
+        t.append(f"| {name} | {num(v['solved'])} | {num(v['coin'])} | {sgn(v['diff']['diff'], 3)} ({span(v['diff']['ci'], 3)}) | {w['wrong_surer']} из {w['n']} |")
+    tab['pick'] = t
+    v = z['auc']['order, без фразы']
+    kw.update(auc_o=num(v['auc']), auc_o_ci=span(v['ci']), t1_a=num(z['each']['none1']['T1']['diff'], 3), t1_b=num(z['each']['none2']['T1']['diff'], 3), t2_a=sgn(z['each']['none1']['T2']['diff'], 3), t2_b=sgn(z['each']['none2']['T2']['diff'], 3),
+              same_prompts=z['same_prompts'], named_n=z['named']['yes']['n'], unnamed_n=z['named']['no']['n'], named=sgn(z['named']['yes']['diff'], 3), unnamed=sgn(z['named']['no']['diff'], 3), named_diff=sgn(z['named']['diff'], 3), named_ci=span(z['named']['ci'], 3))
+    for c in ('order', 'link'):
+        for k, s in (('без фразы', 'none'), ('верная', 'true')):
+            kw.update({f'ov_{c}_{s}': sgn(z['over'][c][k]['diff']), f'ovci_{c}_{s}': span(z['over'][c][k]['ci'])})
+    return kw
 
 
 def main():
@@ -94,12 +131,13 @@ def main():
               ln=sgn(q['ln_margin']), ln_ci=span(q['ln_margin_ci']))
     kw.update(n=r['n'], planned=r['planned'], dropped=len(r['dropped']), incomplete=len(r['incomplete']), gap_true=num(m['gap_true'], 0), ask_auc=num(m['ask']['auc']), ask_right=num(m['ask']['right']), cue_right=num(m['cue']['right']),
               cue_auc=num(m['cue']['auc'], 3), larger=f"{q['larger']} из {q['n']}", through=sgn(q['through'], 3), through_ci=span(q['through_ci'], 3), rest=sgn(q['rest'], 3), rest_ci=span(q['rest_ci'], 3), t7_logit=sgn(m['T7_logit']['diff']),
-              t7_logit_ci=span(m['T7_logit']['ci']), t7_equal=sgn(e['rest'], 3), t7_equal_ci=span(e['rest_ci'], 3), noise=sgn(m['noise_conf']['diff'], 3), noise_ci=span(m['noise_conf']['ci'], 3), pick_none=num(m['pick_none_mean']['diff']),
+              t7_logit_ci=span(m['T7_logit']['ci']), noise_b=num(abs(m['noise_brier']['diff']), 3), noise_b_ci=span(sorted(abs(v) for v in m['noise_brier']['ci']), 3), t7_equal=sgn(e['rest'], 3), t7_equal_ci=span(e['rest_ci'], 3), noise=sgn(m['noise_conf']['diff'], 3), noise_ci=span(m['noise_conf']['ci'], 3), pick_none=num(m['pick_none_mean']['diff']),
               pick_true=num(m['pick']['true']['diff']), pick_false=num(m['pick']['false']['diff']), one_solved=f"{m['one']['solved_n']} из {m['one']['n']}", one_conf=num(m['one']['conf']), one_brier=num(m['one']['brier'], 3),
               const=num((m['constant']['order'] + m['constant']['link']) / 2, 3), now=num((r['cells']['order']['none']['brier'] + r['cells']['link']['none']['brier']) / 2, 3),
               told_true=num((r['cells']['order']['cut']['brier'] + r['cells']['link']['whole']['brier']) / 2, 3), told_false=num((r['cells']['order']['whole']['brier'] + r['cells']['link']['cut']['brier']) / 2, 3),
               cost=num(r['calls']['cost'], 2), answers=r['calls']['answers'], failed=r['calls'].get('failed'), models=', '.join(r['calls']['models']), cli=', '.join(r['calls']['cli']),
               bets_n=len(bets), bets_yes=sum('| да |' in x for x in tab['bets']), bets_brier=num(sum(score) / len(score), 3), **{'v_' + k: v for k, v in r['verdicts'].items()})
+    kw.update(posthoc(os.path.dirname(os.path.abspath(a.job)), tab, r))
     if a.keys or not a.text:
         print(json.dumps(kw, ensure_ascii=False, indent=0))
         print('\n\n'.join('\n'.join(v) for v in tab.values()))
