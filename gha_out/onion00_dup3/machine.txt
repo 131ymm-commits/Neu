@@ -1,0 +1,16 @@
+начало: 2026-12-25T10:28:56Z
+GITHUB_SHA=fcb016afb2e8eef5cd448fc1244ffa46ded77259 GITHUB_RUN_ID=51770493061
+Model name:                              Intel(R) Xeon(R) 6975P-C
+4
+/dev/mapper/cow-root  145G   57G   88G  40% /
+build-tools: /usr/local/lib/android/sdk/build-tools/37.0.0/
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+javac 25.0.5.1
+64f8ee9471868db334819c341b5b18abcdf22a8a6f2b1607d5c40d7aa35c13f2  dexhash.c
+deaa79329d6e1bc421f8dcd625a18a120f647629f9db7845dd7defb39ee59062  fetch_apps.py
+8082b9c5c501f4c28e40e0b4f755fe5947e55bc4a32ac2a2a903daad73f50046  analyze.py
+c713c79fa7b117f65a6e9b3d078d2d9bd119b678524759040647647edff659d9  organs.json
+f8ebc989a8d5d6c25297b95218240716469aeefafc15badc37fa4c34128a875c  test_dexhash.py
+734898220c9ba952625246b8c39b23032e57948bd6817b9738bbc7ba04f21d96  test_analyze.py
+e86f06f74063da804d7d267cb0033de3bf936ca53228e4da617062663c00ca57  controls/make_controls.py
+конец: 2026-12-25T10:35:23Z
