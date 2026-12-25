@@ -1,0 +1,311 @@
+[
+ {
+  "id": "scratch-ydiff-r1",
+  "фаза": "scratch",
+  "программа": "ydiff",
+  "повтор": 1,
+  "модель": "claude-haiku-5-5",
+  "конец": "модель закончила",
+  "цена": 0.006328,
+  "вызовов API": 5,
+  "вызовов инструментов": 5,
+  "проверок": 2,
+  "перезапусков контейнера": 0,
+  "токены": {
+   "input_tokens": 15,
+   "cache_creation_input_tokens": 1754,
+   "cache_read_input_tokens": 39655,
+   "output_tokens": 11421
+  },
+  "секунд": 3.1,
+  "открытые": [
+   40,
+   40
+  ],
+  "закрытые": [
+   160,
+   160
+  ],
+  "сломано старых": {},
+  "старые закрытые": {},
+  "решено": true,
+  "виды промахов": {},
+  "кривая": [
+   [
+    0.0,
+    0.0125
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "строки": {
+   "добавлено": 695,
+   "убрано": 0,
+   "строк было": 0,
+   "строк стало": 695
+  }
+ },
+ {
+  "id": "scratch-rst-lint-r1",
+  "фаза": "scratch",
+  "программа": "rst-lint",
+  "повтор": 1,
+  "модель": "claude-haiku-5-5",
+  "конец": "модель закончила",
+  "цена": 0.002345,
+  "вызовов API": 5,
+  "вызовов инструментов": 8,
+  "проверок": 2,
+  "перезапусков контейнера": 0,
+  "токены": {
+   "input_tokens": 15,
+   "cache_creation_input_tokens": 1054,
+   "cache_read_input_tokens": 15496,
+   "output_tokens": 4113
+  },
+  "секунд": 3.0,
+  "открытые": [
+   18,
+   18
+  ],
+  "закрытые": [
+   160,
+   160
+  ],
+  "сломано старых": {},
+  "старые закрытые": {},
+  "решено": true,
+  "виды промахов": {},
+  "кривая": [
+   [
+    0.0,
+    0.0125
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "строки": {
+   "добавлено": 194,
+   "убрано": 0,
+   "строк было": 0,
+   "строк стало": 194
+  }
+ },
+ {
+  "id": "scratch-jtbl-r1",
+  "фаза": "scratch",
+  "программа": "jtbl",
+  "повтор": 1,
+  "модель": "claude-haiku-5-5",
+  "конец": "модель закончила",
+  "цена": 0.003029,
+  "вызовов API": 5,
+  "вызовов инструментов": 6,
+  "проверок": 2,
+  "перезапусков контейнера": 0,
+  "токены": {
+   "input_tokens": 15,
+   "cache_creation_input_tokens": 3190,
+   "cache_read_input_tokens": 20127,
+   "output_tokens": 4854
+  },
+  "секунд": 4.0,
+  "открытые": [
+   0,
+   40
+  ],
+  "закрытые": [
+   8,
+   160
+  ],
+  "сломано старых": {},
+  "старые закрытые": {},
+  "решено": false,
+  "виды промахов": {
+   "gen-array-plain-cols": 14,
+   "gen-array-nd": 1,
+   "gen-array-mn": 1,
+   "gen-obj-dn": 1,
+   "gen-obj-plain": 5,
+   "gen-obj-f": 1,
+   "gen-array-plain": 10,
+   "gen-jsonl-d-cols": 1,
+   "wrap-truncate-fancy": 1,
+   "gen-array-t": 1,
+   "gen-jsonl-c-cols": 1,
+   "gen-jsonl-dq": 1,
+   "gen-array-dq": 1,
+   "json-tab-in-value": 1,
+   "gen-jsonl-Hn": 1,
+   "json-empty-string": 1,
+   "gen-array-dn-cols": 1,
+   "gen-jsonl-plain-cols": 6,
+   "gen-array-d": 2,
+   "rotate-scalars": 1,
+   "gen-array-f-cols": 1,
+   "out-html": 1,
+   "gen-obj-dm": 1,
+   "combo-fancy-no-wrap-nested": 1,
+   "gen-array-mr": 1,
+   "gen-array-m-cols": 1,
+   "gen-obj-plain-cols": 1,
+   "gen-jsonl-plain": 5,
+   "gen-array-Hn": 1,
+   "json-newline-in-value": 1,
+   "gen-array-Hf": 1,
+   "gen-array-cd": 1,
+   "gen-array-nf": 1,
+   "gen-array-md": 1,
+   "jsonl": 1,
+   "gen-jsonl-c": 1,
+   "json-array": 1,
+   "gen-jsonl-mt-cols": 1,
+   "gen-array-n-cols": 1,
+   "gen-array-H": 1,
+   "gen-array-r-cols": 1,
+   "gen-array-Hm-cols": 1,
+   "gen-obj-mq-cols": 1,
+   "wrap-truncate": 1,
+   "wrap-cols-10": 1,
+   "wrap-truncate-unicode": 1,
+   "gen-obj-c": 1,
+   "gen-array-d-cols": 1,
+   "gen-obj-r": 1,
+   "gen-obj-fq": 1,
+   "gen-obj-H": 1,
+   "gen-array-ct": 1,
+   "wrap-cols-20": 1,
+   "combo-html-no-wrap": 1,
+   "json-empty-array": 1,
+   "wrap-cols-zero": 1,
+   "rotate-empty-array": 1,
+   "json-nested": 1,
+   "json-unicode": 1,
+   "gen-jsonl-H-cols": 1,
+   "json-empty-object": 1,
+   "out-fancy-long-key": 1,
+   "gen-obj-t": 1,
+   "out-dokuwiki-long": 1,
+   "gen-obj-H-cols": 1,
+   "gen-obj-q-cols": 1,
+   "gen-jsonl-q": 1,
+   "gen-jsonl-qn-cols": 1,
+   "gen-array-dq-cols": 1,
+   "out-csv-jsonl": 1,
+   "gen-array-f": 1,
+   "gen-array-c-cols": 1,
+   "out-csv": 1,
+   "gen-jsonl-rd-cols": 1,
+   "gen-array-H-cols": 1,
+   "json-mixed-keys": 1,
+   "gen-array-ft": 1,
+   "gen-array-nH-cols": 1,
+   "gen-obj-q": 1,
+   "gen-array-q": 1,
+   "rotate-jsonl": 1,
+   "json-missing-key-first": 1,
+   "jsonl-one-line": 1,
+   "json-object": 1,
+   "gen-obj-tf": 1,
+   "gen-array-rH": 1,
+   "gen-array-fq": 1,
+   "json-duplicate-key": 1,
+   "out-markdown-nested": 1,
+   "combo-quiet-nothing": 1,
+   "json-wide-key": 1,
+   "rotate-no-wrap-markdown": 1,
+   "json-nested-empty": 1,
+   "rotate-cols-30-long": 1,
+   "gen-obj-fH": 1,
+   "gen-array-fn": 1,
+   "gen-array-nr": 1,
+   "wrap-markdown-truncate": 1,
+   "wrap-no-wrap-fancy": 1,
+   "gen-array-Hm": 1,
+   "gen-jsonl-fd": 1,
+   "gen-obj-qd": 1,
+   "gen-jsonl-df-cols": 1,
+   "gen-obj-n": 1,
+   "combo-csv-over-fancy": 1,
+   "gen-jsonl-n": 1,
+   "wrap-cols-bare": 1,
+   "rotate-object": 1,
+   "gen-obj-qm": 1,
+   "gen-array-nm": 1,
+   "jsonl-crlf": 1,
+   "gen-array-n": 1,
+   "combo-rotate-over-csv": 1,
+   "out-fancy": 1,
+   "gen-array-c": 1,
+   "wrap-truncate-cols-60": 1
+  },
+  "кривая": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.05
+   ]
+  ],
+  "строки": {
+   "добавлено": 340,
+   "убрано": 0,
+   "строк было": 0,
+   "строк стало": 340
+  }
+ },
+ {
+  "id": "scratch-csvtomd-r1",
+  "фаза": "scratch",
+  "программа": "csvtomd",
+  "повтор": 1,
+  "модель": "claude-haiku-5-5",
+  "конец": "модель закончила",
+  "цена": 0.001549,
+  "вызовов API": 5,
+  "вызовов инструментов": 6,
+  "проверок": 2,
+  "перезапусков контейнера": 0,
+  "токены": {
+   "input_tokens": 15,
+   "cache_creation_input_tokens": 1617,
+   "cache_read_input_tokens": 12276,
+   "output_tokens": 2446
+  },
+  "секунд": 4.0,
+  "открытые": [
+   40,
+   40
+  ],
+  "закрытые": [
+   160,
+   160
+  ],
+  "сломано старых": {},
+  "старые закрытые": {},
+  "решено": true,
+  "виды промахов": {},
+  "кривая": [
+   [
+    0.0,
+    0.0125
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "строки": {
+   "добавлено": 134,
+   "убрано": 0,
+   "строк было": 0,
+   "строк стало": 134
+  }
+ }
+]
