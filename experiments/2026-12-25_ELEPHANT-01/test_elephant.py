@@ -68,6 +68,12 @@ class Prompts(unittest.TestCase):
                 b = P.head(t, 'link', j).replace(W.render(W.split(t, 'link')[j - 1]), '#').replace(f"the {len(W.split(t, 'link')[j - 1])} memos", 'the N memos')
                 self.assertEqual(a, b)
 
+    def test_no_request_for_reasoning(self):
+        """Просьбы показать ход работы нет ни в одном поручении (защита модели останавливает такие ответы)."""
+        t = TASKS[0]
+        for x in (P.one(t), P.head(t, 'order', 1), P.head2(t, 'order', 1, ['a'] * 4), P.chair(t, ['a'] * 4)):
+            self.assertIsNone(re.search(r'step by step|think aloud|show your (work|reasoning)|scratch', x, flags=re.I))
+
     def test_copies_same_memos(self):
         t = TASKS[0]
         for i in (2, 3, 4):
@@ -87,6 +93,8 @@ class Prompts(unittest.TestCase):
         self.assertEqual(P.parse_note('a <note>one'), ('one', 'не закрыта'))
         self.assertEqual(P.parse_note('plain'), ('plain', 'без метки'))
         self.assertTrue(P.is_head('h1') and not P.is_head('high') and not P.is_head('chair'))
+        self.assertTrue(P.formatted('h1', 'a <note>x</note>') and not P.formatted('h1', "I can't continue") and not P.formatted('h2', 'x <note> y'))
+        self.assertTrue(P.formatted('chair', ok) and not P.formatted('1', 'I cannot continue') and not P.formatted('drop1', None))
 
 
 class Stats(unittest.TestCase):
@@ -189,6 +197,12 @@ class Chain(unittest.TestCase):
             r = A.analyze(self.CFG, d)
             self.assertEqual(r['incomplete'], {})
             self.assertGreater(r['calls']['lines'], r['calls']['answers'])
+            self.assertGreater(r['calls']['failed'], 0)
+            self.assertGreater(sum(r['calls']['blocked'].values()), 10)
+            self.assertEqual(r['calls']['gave_up'], 3)                             # h1 задачи 3 у order, link и talk
+            with open(os.path.join(d, 'calls.jsonl'), encoding='utf-8') as f:
+                total = sum(json.loads(x).get('cost') or 0 for x in f)
+            self.assertAlmostEqual(r['calls']['cost'], total)                      # расход считает и остановленные попытки
             self.assertGreater(r['cells']['S']['one:low']['lost'], 0)
 
 

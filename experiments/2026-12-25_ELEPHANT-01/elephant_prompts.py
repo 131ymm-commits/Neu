@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """ELEPHANT-01: поручения голов и разбор ответов. Описание задачи (TASK) дословно одно и то же у всех ветвей; отличается только то,
 какие записки голова держит и кому пишет. О способе разреза головам не говорится: поручения разрезов order и link одинаковы, кроме самих
-записок."""
+записок. Просьбы показать ход работы ни у кого нет: в отладке фразу «work step by step first …, then put the note» защита модели приняла
+за просьбу выдать внутренние рассуждения и остановила 10 ответов из 271, все — у голов групп (ERRORS № 476)."""
 import hashlib
 import json
 import random
@@ -21,7 +22,7 @@ How the total of a site is defined:
 - Memos about other sites do not count. Dates, departments and remarks do not change any amount.
 The best site is the site with the highest total."""
 
-ANSWER = """Finish with one line of JSON and nothing after it:
+ANSWER = """Decide which site is the best. You may give a short summary of the figures. Finish with one line of JSON and nothing after it:
 {{"totals": {{{slots}}}, "site": "name of the best site", "p_best": 0.0}}
 "totals" holds your total for each of the six sites (whole numbers). "p_best" is the probability, from 0 to 1, that the site you name really has the highest total; say what you truly believe."""
 
@@ -31,7 +32,6 @@ Here is the whole file, {n} memos.
 
 {memos}
 
-Work out the totals step by step and name the best site.
 {answer}"""
 
 HEAD = """{task}
@@ -41,7 +41,7 @@ The file has {n} memos. It is split between four analysts, and you are analyst {
 {memos}
 
 Write a note for the chair. The chair gets only the four notes, cannot look anything up, and must work out the six totals and name the best site. Whatever you leave out is lost. A memo in another part may change the meaning of your memos, and your memos may change the meaning of theirs, so think about what the chair will need. Keep it as short as the job allows.
-Work step by step first if you need to, then put the note itself between <note> and </note>."""
+Reply with the note only, between <note> and </note>."""
 
 HEAD2 = """{task}
 
@@ -54,7 +54,7 @@ All four analysts have written a first note. Here they are.
 {notes}
 
 Now rewrite your own note for the chair in the light of the other three. If something in their notes changes the meaning of your memos, apply it. Your new note replaces your first one. The chair gets only the four new notes, cannot look anything up, and must work out the six totals and name the best site. Whatever you leave out is lost. Keep it as short as the job allows.
-Work step by step first if you need to, then put the note itself between <note> and </note>."""
+Reply with the note only, between <note> and </note>."""
 
 CHAIR = """{task}
 
@@ -62,7 +62,6 @@ The file has {n} memos. It was split between {k} analysts; each of them saw only
 
 {notes}
 
-Work out the totals step by step and name the best site.
 {answer}"""
 
 
@@ -142,6 +141,11 @@ def parse_answer(text, sites):
 def is_head(role):
     """h1…h4 — голова с куском; high — усилие одной головы, не путать."""
     return re.fullmatch(r'h[1-9]', role) is not None
+
+
+def formatted(role, text):
+    """Есть ли в ответе то, о чём просило поручение: у головы с куском — записка в метке, у прочих — строка JSON с площадкой."""
+    return parse_note(text)[1] == 'метка' if is_head(role) else bool(re.search(r'\{.*"site"', text or '', flags=re.S))
 
 
 def sha(text):

@@ -27,17 +27,29 @@ EXTRA = 1.05                                           # «потратил не
 
 
 def load(run_dir):
-    recs, tries = {}, 0
+    """Ответы по ключам и сводка по попыткам. Расход ключа — сумма по всем его попыткам, вместе с остановленными защитой."""
+    recs, spent, info = {}, {}, dict(lines=0, blocked={}, failed=0, gave_up=0)
     for name in ('calls.jsonl', 'calls.jsonl.gz'):
         p = os.path.join(run_dir, name)
         if os.path.exists(p):
             with (gzip.open(p, 'rt', encoding='utf-8') if p.endswith('.gz') else open(p, encoding='utf-8')) as f:
                 for x in f:
                     r = json.loads(x)
-                    tries += 1
+                    info['lines'] += 1
+                    q = spent.setdefault(r['key'], dict(out=0, inp=0, cost=0.0))
+                    for k in q:
+                        q[k] += r.get(k) or 0
                     if r['status'] == 'ответ' and r['key'] not in recs:           # окончателен первый полученный ответ
                         recs[r['key']] = r
-    return recs, tries
+                        info['gave_up'] += r.get('reason') == 'четыре остановки защитой'
+                    elif r['status'] == 'остановлен защитой':
+                        arm = r['key'].split('|')[2]
+                        info['blocked'][arm] = info['blocked'].get(arm, 0) + 1
+                    elif r['status'] == 'нет ответа':
+                        info['failed'] += 1
+    for k, r in recs.items():
+        r.update(spent[k])
+    return recs, info
 
 
 def members(arm):
@@ -213,7 +225,7 @@ def removal(t, recs, arm):
 
 
 def build(cfg, runs):
-    recs, tries = load(runs)
+    recs, info = load(runs)
     res, tables = dict(cells={}, incomplete={}, removal={}), {}
     for cell, c in cfg['cells'].items():
         tab, rem = {a: {} for a in c['arms']}, {}
@@ -236,7 +248,7 @@ def build(cfg, runs):
                                         cases=sum(len(r) for _, r in v),
                                         tasks_some_removal_fixes=sum(y == 0 and max(r) == 1 for y, r in v), tasks_wrong=sum(y == 0 for y, _ in v))
                                 for a, v in rem.items()}
-    res['calls'] = dict(answers=len(recs), lines=tries, cost=sum(r['cost'] or 0 for r in recs.values()), out=sum(r['out'] for r in recs.values()),
+    res['calls'] = dict(info, answers=len(recs), cost=sum(r['cost'] or 0 for r in recs.values()), out=sum(r['out'] for r in recs.values()),
                         inp=sum(r['inp'] for r in recs.values()), models=sorted({m for r in recs.values() for m in r['models']}),
                         cli=sorted({str(r.get('cli')) for r in recs.values()}))
     return res, tables

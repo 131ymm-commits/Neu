@@ -7,7 +7,8 @@ make(вид, мир) → функция (ключ, поручение, усил�
             складывает итоги записок; второй круг применяет все связи. Уверенность — 0,9 у всех;
   equal   — нулевой мир: ответ любой ветви верен с вероятностью 0,7 независимо от разреза, уверенность 0,7;
   single  — как equal, но одна голова верна с вероятностью 0,95;
-  broken  — как ideal, но каждый седьмой вызов сначала даёт сбой связи, а каждый одиннадцатый ответ негодный (без JSON и без метки).
+  broken  — как ideal, но каждый седьмой вызов сначала даёт сбой связи, каждый пятый — остановку защитой, каждый одиннадцатый ответ
+            негодный (без JSON и без метки), а записку h1 задачи с зерном 3 защита останавливает всегда.
 Случай — от ключа, поэтому прогон повторяем и не зависит от порядка вызовов."""
 import json
 import random
@@ -53,6 +54,8 @@ def make(kind, world):
             h = rng.randrange(77)
             if h % 7 == 0 and seen[key] == 1:
                 return dict(status='нет ответа', reason='заглушка: сбой связи', seconds=0.0, returncode=1)
+            if (h % 5 == 0 and seen[key] == 1) or (seed == '3' and role == 'h1'):
+                return dict(base, status='остановлен защитой', result='API Error: заглушка', cost=0.0005, out=500)
             if h % 11 == 0:
                 return dict(base, result='I am not sure what to say.')
         if P.is_head(role):
@@ -65,10 +68,10 @@ def make(kind, world):
             site = b if ok else rng.choice([s for s in t['sites'] if s != b])
             return dict(base, result=_answer(t['truth'], site, 0.7))
         if arm == 'one':
-            tot = C.totals_from_text(prompt[prompt.index('Memo '):prompt.index('\n\nWork out the totals step by step')], t['sites'])
+            tot = C.totals_from_text(prompt[prompt.index('Memo '):prompt.index('\n\nDecide which site is the best.')], t['sites'])
         else:
             tot = {s: 0 for s in t['sites']}
-            for x in re.findall(r'\{[^{}]*\}', prompt.split('Work out the totals step by step')[0]):
+            for x in re.findall(r'\{[^{}]*\}', prompt.split('Decide which site is the best.')[0]):
                 for s, v in json.loads(x).items():
                     tot[s] += v
         return dict(base, result=_answer(tot, W.best(tot), 0.9))

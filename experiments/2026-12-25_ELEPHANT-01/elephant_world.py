@@ -19,6 +19,7 @@
 
   python3 elephant_world.py show --seed 1 [--fill 1] [--cut order|link] [--part 0]
   python3 elephant_world.py stats --seeds 1-200            — свойства мира без вызовов голов
+  python3 elephant_world.py mutants --seeds 1-200          — читатели, не замечающие один вид связей: как часто ошибаются
 """
 import argparse
 import json
@@ -308,6 +309,22 @@ def part_totals(t, cut, known='own'):
     return out
 
 
+LINKS = {'rule': 'plain', 'event': 'cond', 'fix': 'fixed'}
+
+
+def without(t, kinds):
+    """Итоги читателя-мутанта, который не замечает связи данных видов (остальное читает верно)."""
+    skip = {LINKS[k] for k in kinds}
+    return {s: sum(m['naive'] if m['kind'] in skip else m['value'] for m in t['memos'] if m.get('site') == s) for s in t['sites']}
+
+
+def mutants(seeds, **kw):
+    """Доля задач, где мутант называет не ту площадку: меняет ли каждый вид связи ответ."""
+    ts = [make(s, **kw) for s in seeds]
+    return {'+'.join(k): round(st.mean(best(without(t, k)) != best(t['truth']) for t in ts), 3)
+            for k in ((), ('rule',), ('event',), ('fix',), ('rule', 'event', 'fix'))}
+
+
 def stats(seeds, **kw):
     rows = []
     for s in seeds:
@@ -335,7 +352,7 @@ def parse_seeds(s):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['show', 'stats'])
+    ap.add_argument('cmd', choices=['show', 'stats', 'mutants'])
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--seeds', default='1-200')
     ap.add_argument('--fill', type=int, default=1)
@@ -347,5 +364,7 @@ if __name__ == '__main__':
         t = make(a.seed, fill=a.fill, per_site=a.per_site)
         print(render(split(t, a.cut)[a.part] if a.cut else t['memos']))
         print('\nПРАВДА', json.dumps(t['truth']), '| без связей', json.dumps(t['naive']))
+    elif a.cmd == 'mutants':
+        print(json.dumps(mutants(parse_seeds(a.seeds), fill=a.fill, per_site=a.per_site), ensure_ascii=False))
     else:
         print(json.dumps(stats(parse_seeds(a.seeds), fill=a.fill, per_site=a.per_site), ensure_ascii=False, indent=1))

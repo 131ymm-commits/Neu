@@ -6,6 +6,7 @@
 
   python3 elephant_run.py --out DIR --seeds 1001-1010 --fills 1,20 --arms one:low,one:medium,copy:low,order:low,link:low,talk:low,drop:low
                           --world JSON --limit USD [--workers 8] [--model ID] [--stub ВИД]
+  python3 elephant_run.py --out DIR --config CONFIG.json [--cells S,L] --limit USD …   — зёрна, длина, мир и ветви (run) из настройки
 
 Ветви, у каждой своё усилие головы после двоеточия (low, medium, high, xhigh, max):
 one  — одна голова со всем материалом, роль 1; copy — ещё три такие же головы, роли 2–4 (тот же материал, свой порядок записок);
@@ -14,9 +15,12 @@ drop — председатель без записки j (drop1…drop4) для
 Ключ вызова: зерно|длина|ветвь:усилие|роль; копии пишутся в ветвь one.
 Пишет DIR/calls.jsonl (строка на вызов: ключ, sha256 поручения, полный ответ, расход, цена, модель, время). Готовые ключи не
 повторяются: продолжение с места — та же команда. Счётчик: сумма цен всех строк DIR; при сумме не меньше --limit новые вызовы не начинаются.
-Сбой связи или лимита (нет ни одного токена выхода) — до четырёх попыток с паузой; ответ с токенами окончателен, даже если он негодный."""
+Сбой связи или лимита (нет ни одного токена выхода) — до четырёх попыток с паузой. Ответ, который остановила защита модели (stop_reason
+refusal или вторая реплика CLI, где нет ни записки, ни JSON), — тоже не ответ на поручение: та же попытка заново, без паузы, до четырёх
+раз; каждая такая остановка остаётся в журнале и в счётчике трат. Любой другой ответ с токенами окончателен, даже если он негодный."""
 import argparse
 import concurrent.futures as cf
+import itertools
 import json
 import os
 import re
@@ -79,7 +83,7 @@ class Calls:
             if rec['status'] == 'ответ':
                 self.done[rec['key']] = rec
 
-    def _once(self, prompt, effort):
+    def _once(self, role, prompt, effort):
         cmd = ['claude', '-p', '--tools', '', '--setting-sources', '', '--strict-mcp-config', '--no-session-persistence',
                '--system-prompt', P.SYSTEM, '--model', self.model, '--effort', effort, '--output-format', 'json']
         t0 = time.time()
@@ -100,6 +104,10 @@ class Calls:
                    thinking=(u.get('output_tokens_details') or {}).get('thinking_tokens'))
         if d.get('is_error') and not rec['out']:
             return dict(rec, status='нет ответа', reason=str(d.get('result'))[:300])
+        if d.get('stop_reason') == 'refusal' or ((d.get('num_turns') or 1) > 1 and not P.formatted(role, d.get('result'))):
+            # защита модели остановила ответ, и CLI отдаёт её сообщение или вторую реплику без того, о чём просили. Вторая реплика с
+            # запиской или с JSON (так же CLI продолжает ответ длиннее предела выхода) — обычный ответ.
+            return dict(rec, status='остановлен защитой', reason=str(d.get('result'))[:120])
         return dict(rec, status='ответ')
 
     def call(self, key, prompt, effort):
@@ -114,13 +122,19 @@ class Calls:
                         self.stopped = f'предел трат: {self.spent:.3f} из {self.limit}'
                         raise Stop(self.stopped)
                 ts = datetime.now(timezone.utc).isoformat(timespec='seconds')
-                rec = self.stub(key, prompt, effort) if self.stub else self._once(prompt, effort)
+                rec = self.stub(key, prompt, effort) if self.stub else self._once(key.split('|')[3], prompt, effort)
             self._write(dict(key=key, effort=effort, model=self.model, cli=self.cli, ts=ts, attempt=attempt, prompt_sha256=P.sha(prompt),
                              prompt_chars=len(prompt), **rec))
             if rec['status'] == 'ответ':
                 return rec['result'] or ''
+            if rec['status'] == 'остановлен защитой':
+                continue
             if attempt < 4:
                 time.sleep(0 if self.stub else (20, 90, 300)[attempt - 1])
+        if rec['status'] == 'остановлен защитой':                         # четыре остановки подряд: ответа нет, задача идёт дальше
+            self._write(dict(key=key, effort=effort, model=self.model, cli=self.cli, ts=ts, attempt=5, prompt_sha256=P.sha(prompt),
+                             prompt_chars=len(prompt), status='ответ', result='', out=0, inp=0, cost=0.0, models=[], reason='четыре остановки защитой'))
+            return ''
         with LOCK:
             self.stopped = f'четыре сбоя подряд: {key}: {rec.get("reason")}'
         raise Stop(self.stopped)
@@ -148,32 +162,47 @@ def task_jobs(c, pool, t, arms):
         f.result()
 
 
+def plan(a):
+    """Список задач: (зерно, длина, мир, ветви) — из настройки (--config, --cells) или из аргументов."""
+    if a.config:
+        with open(a.config, encoding='utf-8') as f:
+            cfg = json.load(f)
+        cells = a.cells.split(',') if a.cells else list(cfg['cells'])
+        per = [[(s, cfg['cells'][c]['fill'], cfg['cells'][c]['world'], cfg['cells'][c]['run']) for s in W.parse_seeds(cfg['cells'][c]['seeds'])] for c in cells]
+        return [x for row in itertools.zip_longest(*per) for x in row if x]             # папки идут вперемежку, а не одна за другой
+    world = json.loads(a.world)
+    return [(s, int(f), world, a.arms.split(',')) for s in W.parse_seeds(a.seeds) for f in a.fills.split(',')]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
-    ap.add_argument('--seeds', required=True)
+    ap.add_argument('--config')
+    ap.add_argument('--cells')
+    ap.add_argument('--seeds')
     ap.add_argument('--fills', default='1')
-    ap.add_argument('--arms', required=True)
+    ap.add_argument('--arms')
     ap.add_argument('--world', default='{}')
     ap.add_argument('--limit', type=float, required=True)
     ap.add_argument('--workers', type=int, default=8)
     ap.add_argument('--model', default='claude-haiku-5-5')
     ap.add_argument('--stub')
     a = ap.parse_args(argv)
+    tasks = plan(a)
+    for _, _, _, arms in tasks:
+        assert all(re.fullmatch(r'(one|copy|order|link|talk|drop):(low|medium|high|xhigh|max)', x) for x in arms), arms
+        assert all('order:' + x[5:] in arms for x in arms if x.startswith('talk:')), 'talk нужен order того же усилия'
     stub = None
     if a.stub:
         import elephant_stub as S
-        stub = S.make(a.stub, json.loads(a.world))
+        stub = S.make(a.stub, tasks[0][2])
+        assert all(x[2] == tasks[0][2] for x in tasks), 'заглушка знает один мир'
     c = Calls(a.out, a.limit, a.model, a.workers, stub)
-    arms, world = a.arms.split(','), json.loads(a.world)
-    assert all(re.fullmatch(r'(one|copy|order|link|talk|drop):(low|medium|high|xhigh|max)', x) for x in arms), arms
-    assert all('order:' + x[5:] in arms for x in arms if x.startswith('talk:')), 'talk нужен order того же усилия'
-    tasks = [(s, int(f)) for s in W.parse_seeds(a.seeds) for f in a.fills.split(',')]
     print(f'задач: {len(tasks)} | готовых вызовов: {len(c.done)} | потрачено до старта: {c.spent:.4f} $ | предел: {a.limit} $ | CLI: {c.cli}', flush=True)
     t0, bad = time.time(), []
     # внешний пул — задачи, внутренний — вызовы; число одновременных вызовов держит семафор
     with cf.ThreadPoolExecutor(64) as pool, cf.ThreadPoolExecutor(max(2, a.workers)) as outer:
-        fs = {outer.submit(lambda s, f: task_jobs(c, pool, W.make(s, fill=f, **world), arms), s, f): (s, f) for s, f in tasks}
+        fs = {outer.submit(lambda s, f, w, arms: task_jobs(c, pool, W.make(s, fill=f, **w), arms), *x): x[:2] for x in tasks}
         for n, f in enumerate(cf.as_completed(fs), 1):
             try:
                 f.result()
