@@ -245,6 +245,18 @@ class Chain(unittest.TestCase):
             self.assertEqual(self.run_stub('ideal', d), 0)
             self.assertEqual(A.analyze(self.CFG, d)['incomplete'], {})
 
+    def test_status_blind(self):
+        """Сводка до анализа не меняется, если подменить все ответы: точность и уверенность через неё не видны."""
+        with tempfile.TemporaryDirectory() as d:
+            self.run_stub('equal', d)
+            one, p = R.status(d), os.path.join(d, 'calls.jsonl')
+            with open(p, encoding='utf-8') as f:
+                x = [dict(json.loads(l), result='другой ответ') for l in f]
+            with open(p, 'w', encoding='utf-8') as f:
+                f.write(''.join(json.dumps(r) + '\n' for r in x))
+            self.assertEqual(one, R.status(d))
+            self.assertIn('исходы вызовов', one)
+
     def test_failures_do_not_break(self):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(self.run_stub('broken', d), 0)

@@ -1,7 +1,7 @@
 {
  "alpha": 0.05,
  "nperm": 200000,
- "note": "Пилот 2: близкие варианты (отрыв 5–40). Зёрна 901–920 (отладка) и 1001–1010 (пилот 1) сюда не входят; зёрна теста — другие.",
+ "note": "Пилот 2: близкие варианты (отрыв 5–40). Зёрна 901–920 (отладка) и 1001–1010 (пилот 1) сюда не входят; зёрна теста — другие. Ветвь «разрез поперёк» на очень длинной папке добавлена 25.12.2026 в 13:05 UTC, до просмотра групп пилота 2.",
  "cells": {
   "S": {
    "seeds": "1011-1020",
@@ -75,10 +75,12 @@
    },
    "run": [
     "one:high",
+    "order:medium",
     "link:medium"
    ],
    "arms": [
     "one:high",
+    "order:medium",
     "link:medium"
    ]
   }
@@ -121,6 +123,15 @@
    "budget": false
   },
   {
+   "name": "X2",
+   "hyp": "H2",
+   "cell": "XL",
+   "measure": "solved",
+   "a": "link:medium",
+   "b": "order:medium",
+   "budget": false
+  },
+  {
    "name": "S3",
    "hyp": "H3",
    "cell": "S",
@@ -154,6 +165,15 @@
    "measure": "solved",
    "a": "link:medium",
    "b": "one:high",
+   "budget": false
+  },
+  {
+   "name": "X6",
+   "hyp": "R",
+   "cell": "XL",
+   "measure": "selfdec",
+   "a": "one:high",
+   "b": "link:medium",
    "budget": false
   }
  ],

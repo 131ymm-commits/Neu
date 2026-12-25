@@ -303,6 +303,10 @@ def build(cfg, runs):
     res['calls'] = dict(info, answers=len(recs), cost=sum(r['cost'] or 0 for r in recs.values()), out=sum(r['out'] for r in recs.values()),
                         inp=sum(r['inp'] for r in recs.values()), models=sorted({m for r in recs.values() for m in r['models']}),
                         cli=sorted({str(r.get('cli')) for r in recs.values()}))
+    by = {}
+    for k, r in recs.items():
+        by[int(k.split('|')[1])] = by.get(int(k.split('|')[1]), 0.0) + (r['cost'] or 0)
+    res['task_cost'] = {cell: by.get(c['fill'], 0.0) / len(W.parse_seeds(c['seeds'])) for cell, c in cfg['cells'].items()}   # все вызовы задачи
     return res, tables
 
 

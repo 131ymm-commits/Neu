@@ -181,7 +181,34 @@ def plan(a):
     return [(s, int(f), world, a.arms.split(',')) for s in W.parse_seeds(a.seeds) for f in a.fills.split(',')]
 
 
+STATUS = ('key', 'status', 'stop', 'turns', 'cost', 'inp', 'out', 'seconds', 'effort', 'model', 'cli', 'reason')
+
+
+def status(path):
+    """Сводка сырого вывода до анализа: сколько каких вызовов, чем кончились, сколько стоили. Читаются только поля STATUS; ответов,
+    точности и уверенности здесь нет (замок ERRORS № 180; tools/raw_status.py файл calls.jsonl не разбирает)."""
+    n, ends, cost, inp, out, meta = {}, {}, 0.0, 0, 0, set()
+    if not os.path.exists(os.path.join(path, 'calls.jsonl')):
+        return 'ответов ещё нет'
+    with open(os.path.join(path, 'calls.jsonl'), encoding='utf-8') as f:
+        for x in f:
+            r = {k: v for k, v in json.loads(x).items() if k in STATUS}
+            seed, fill, arm, role = r['key'].split('|')
+            cost, inp, out = cost + (r.get('cost') or 0), inp + (r.get('inp') or 0), out + (r.get('out') or 0)
+            if r['status'] == 'ответ':
+                k = (int(fill), arm, 'голова' if P.is_head(role) else re.sub(r'\d', '', role) or 'ответ')
+                n[k] = n.get(k, 0) + 1
+                meta.add((r.get('model'), r.get('cli')))
+            e = r['status'] if r['status'] != 'нет ответа' else f"нет ответа: {(r.get('reason') or '')[:60]}"
+            ends[e] = ends.get(e, 0) + 1
+    lines = [f'длина {f} | {a} | {role}: {c}' for (f, a, role), c in sorted(n.items())]
+    return '\n'.join(lines + [f'исходы вызовов: {ends}', f'модель и CLI: {sorted(map(str, meta))}', f'вход {inp}, выход {out}, цена {cost:.3f} $'])
+
+
 def main(argv=None):
+    if argv is None and sys.argv[1:2] == ['status']:
+        print(status(sys.argv[2]))
+        return 0
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
     ap.add_argument('--config')

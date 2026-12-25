@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """ELEPHANT-01: собирает PREREG-ELEPHANT-01.md. Все числа — из json раннера, ни одного руками.
 
-  python3 make_prereg.py --job ../../gha_out/elephant01_pilot --check ../../gha_out/elephant01_check --out PREREG-ELEPHANT-01.md
+  python3 make_prereg.py --job ../../gha_out/elephant01_pilot --check ../../gha_out/elephant01_check2 --out PREREG-ELEPHANT-01.md
 """
 import argparse
 import hashlib
@@ -85,10 +85,14 @@ def main():
               mS=len(sizes['S']['memos']), mL=len(sizes['L']['memos']), mXL=len(sizes['XL']['memos']),
               tS=round(inp['S'] / 1000), tL=round(inp['L'] / 1000), tXL=round(inp['XL'] / 1000), reps=reps,
               tests=len(tests), alpha=num(cfg['alpha']), limit=cfg['limit'])
-    price = lambda c: sum(pilot['cells'][c][x]['cost'] * (1 if x != 'vote4:low' else 0.75) for x in pilot['cells'][c])
-    for c in cfg['cells']:                                                     # копия 1 входит и в «четыре копии», и в «одну голову low»
-        kw['price' + c] = num(price(c), 2)
-    kw['price'] = round(sum(price(c) * n[c] for c in cfg['cells']) + n['S'] * 8 / 9 * pilot['cells']['S']['order:medium']['cost'])
+    for c in cfg['cells']:
+        kw['price' + c] = num(pilot['task_cost'][c], 2)
+    kw['price'] = round(sum(pilot['task_cost'][c] * n[c] for c in cfg['cells']))
+    truth = [re.findall(r'задач (\d+), расхождений (\d+)', open(os.path.join(a.check, f'truth_{x}.txt'), encoding='utf-8').read())[-1] for x in ('short', 'long', 'xl')]
+    mut, cue = load(a.check, 'mutants.txt'), load(a.check, 'cues.txt')
+    kw.update(check_line=f'{sum(int(x) for x, _ in truth)} задач трёх длин, расхождений {sum(int(y) for _, y in truth)}', reps_perm=cfg['nperm'],
+              mut_rule=num(mut['rule']), mut_event=num(mut['event']), mut_fix=num(mut['fix']), cue_n=cue['n'],
+              cue_lo=num(min(cue['place'] + [cue['first'], cue['last']])), cue_hi=num(max(cue['place'] + [cue['first'], cue['last']])))
     leak = {c: {arm: s['leak']['value'] if s['leak'] else None for arm, s in x.items()} for c, x in pilot['cells'].items()}
     for c in leak:
         for arm, v in leak[c].items():
