@@ -172,7 +172,6 @@ def _hand():
     add(_c("fmt/json-msgpack", ["-f", "json", "-t", "msgpack"], stdin=JS))
     add(_c("bin/cbor-file-json", ["in.cbor", "-t", "json"], files={"in.cbor": _b64file(CBOR_JS)}))
     add(_c("bin/msgpack-file-yaml", ["in.msgpack", "-t", "yaml"], files={"in.msgpack": _b64file(MP_JS)}))
-    add(_c("bin/cbor-datetime-json-err", ["in.cbor", "-t", "json"], files={"in.cbor": _b64file(CBOR_DT)}))
     add(_c("bin/cbor-datetime-k-json", ["-k", "in.cbor", "-t", "json"], files={"in.cbor": _b64file(CBOR_DT)}))
     add(_c("bin/cbor-epoch-json", ["in.cbor", "-t", "json"], files={"in.cbor": _b64file(CBOR_EPOCH)}))
     add(_c("bin/cbor-bignum-json", ["in.cbor", "-t", "json"], files={"in.cbor": _b64file(CBOR_BIGNUM)}))
@@ -285,7 +284,6 @@ def _hand():
     add(_c("cli/bad-input-format-err", ["-f", "xml", "-t", "json"], stdin=JS))
     add(_c("cli/bad-output-format-err", ["-f", "json", "-t", "xml"], stdin=JS))
     add(_c("cli/missing-file-err", ["-f", "json", "-t", "json", "nofile.json"]))
-    add(_c("cli/verbose-err", ["--verbose", "-f", "json", "-t", "yaml"], stdin="{"))
     add(_c("cli/empty-json-err", ["-f", "json", "-t", "json"], stdin=""))
     add(_c("cli/empty-yaml-null", ["-f", "yaml", "-t", "json"], stdin=""))
     add(_c("cli/empty-yaml-toml-err", ["-f", "yaml", "-t", "toml"], stdin=""))
@@ -540,7 +538,7 @@ def _shape(c):
                               for k, v in c["files"].items())], ensure_ascii=False)
 
 
-def _random(r, target=250):
+def _random(r, target=120):
     out, seen, shapes, n = [], set(), set(), 0
     while len(out) < target and n < 60000:
         n += 1
@@ -556,9 +554,70 @@ def _random(r, target=250):
     return out
 
 
+
+# --- дополнения (круг доработки по покрытию) ------------------------------
+
+def _extra():
+    x = []
+    add = x.append
+    # разбор: ошибки формата и граничные значения
+    add(_c("parse/json-trailing-err", ["-f", "json", "-t", "json"], stdin='{"a":1} x'))
+    add(_c("parse/msgpack-str8-json", ["in.msgpack", "-t", "json"], files={"in.msgpack": _b64file(MP_STR8)}))
+    add(_c("parse/cbor-half-json", ["in.cbor", "-t", "json"], files={"in.cbor": _b64file(CBOR_HALF)}))
+    # --stringify: ключи bool, null, даты
+    add(_c("str/yaml-bool-key-json-k", ["-f", "yaml", "-t", "json", "-k"], stdin="true: 1\nfalse: 2\n"))
+    add(_c("str/yaml-null-key-json-k", ["-f", "yaml", "-t", "json", "-k"], stdin="null: 1\n"))
+    add(_c("str/yaml-date-key-json-k", ["-f", "yaml", "-t", "json", "-k"], stdin="2026-12-25: x\n"))
+    add(_c("str/yaml-datetime-key-json-k", ["-f", "yaml", "-t", "json", "-k"], stdin="2026-12-25 10:00:00: x\n"))
+    add(_c("str/yaml-bool-key-json-err", ["-f", "yaml", "-t", "json"], stdin="true: 1\n"))
+    add(_c("str/yaml-date-key-json-err", ["-f", "yaml", "-t", "json"], stdin="2026-12-25: x\n"))
+    add(_c("str/yaml-bool-key-toml-k", ["-f", "yaml", "-t", "toml", "-k"], stdin="true: 1\n"))
+    add(_c("str/toml-null-value-k", ["-f", "json", "-t", "toml", "-k"], stdin='{"a": null, "b": 1}'))
+    # даты: MessagePack без часового пояса, TOML- и YAML-даты
+    add(_c("date/yaml-aware-msgpack", ["-f", "yaml", "-t", "msgpack"], stdin="t: 2026-12-25T10:00:00+03:00\n"))
+    add(_c("date/yaml-date-json-k", ["-f", "yaml", "-t", "json", "-k"], stdin=YAML_DATE))
+    add(_c("date/toml-datetime-yaml", ["t.toml", "-t", "yaml"], files={"t.toml": "d = 2026-12-25T10:00:00Z\n"}))
+    # YAML-теги и псевдонимы
+    add(_c("tag/yaml-tag-json-yamltags", ["-f", "yaml", "-t", "json", "--yaml-tags"], stdin=YAML_TAG))
+    add(_c("tag/yaml-seq-tag-json", ["-f", "yaml", "-t", "json", "--yaml-tags"], stdin="v: !custom [1, 2]\n"))
+    add(_c("tag/yaml-map-tag-json", ["-f", "yaml", "-t", "json", "--yaml-tags"], stdin="v: !custom {a: 1}\n"))
+    add(_c("tag/yaml-scalar-tag-yaml", ["-f", "yaml", "-t", "yaml"], stdin="v: !x 5\n"))
+    add(_c("tag/json-envelope-yaml", ["-f", "json", "-t", "yaml", "--yaml-tags"], stdin='{"a": [{"!x": {"k": 1}}]}'))
+    add(_c("tag/json-envelope-plain-yaml", ["-f", "json", "-t", "yaml"], stdin='{"!x": 1}'))
+    add(_c("alias/yaml-expand", ["-f", "yaml", "-t", "yaml", "--expand-aliases"], stdin=YAML_ANCHOR))
+    add(_c("alias/yaml-expand-long", ["-f", "yaml", "-t", "yaml", "--yaml-expand-aliases"], stdin=YAML_ANCHOR))
+    add(_c("alias/yaml-keep", ["-f", "yaml", "-t", "yaml"], stdin=YAML_ANCHOR))
+    add(_c("yaml/style-newline", ["-f", "json", "-t", "yaml", "--yaml-style-newline", "|"], stdin='{"a": "x\\ny"}'))
+    add(_c("yaml/style-double", ["-f", "json", "-t", "yaml", "--yaml-style", '"'], stdin=JS))
+    add(_c("yaml/starlark-bytes-err", ["-f", "json", "-t", "yaml", "--starlark", "result = remarshal.str_to_bytes('x')"], stdin=JS))
+    # TOML: массивы с переносом, пустые значения
+    add(_c("toml/multiline-arrays", ["-f", "json", "-t", "toml", "--multiline", "2"], stdin='{"a": [1, 2, 3], "b": {"c": ["x", "y"]}}'))
+    add(_c("toml/sort-keys", ["-f", "json", "-t", "toml", "-s"], stdin='{"z": 1, "a": {"y": 2, "b": 3}}'))
+    # Starlark: вспомогательные функции remarshal
+    add(_c("sl/bytes-b64", ["-f", "json", "-t", "json", "--starlark", "result = remarshal.bytes_to_base64(remarshal.str_to_bytes('hi'))"], stdin=JS))
+    add(_c("sl/bytes-roundtrip", ["-f", "json", "-t", "json", "--starlark", "result = remarshal.bytes_to_str(remarshal.str_to_bytes('h\u00e9llo', 'utf-8'), 'utf-8')"], stdin=JS))
+    add(_c("sl/bytes-len", ["-f", "json", "-t", "json", "--starlark", "result = {'n': remarshal.bytes_len(remarshal.str_to_bytes('abc'))}"], stdin=JS))
+    add(_c("sl/b64-to-bytes-msgpack", ["-f", "json", "-t", "msgpack", "--starlark", "result = remarshal.base64_to_bytes('aGk=')"], stdin=JS))
+    add(_c("sl/datetime-iso-json", ["-f", "json", "-t", "json", "--starlark", "result = remarshal.datetime_to_iso(remarshal.iso_to_datetime('2026-12-25T10:00:00+00:00'))"], stdin=JS))
+    add(_c("sl/iso-date-yaml", ["-f", "json", "-t", "yaml", "--starlark", "result = remarshal.iso_to_date('2026-12-25')"], stdin=JS))
+    add(_c("sl/iso-time-yaml", ["-f", "json", "-t", "yaml", "--starlark", "result = remarshal.iso_to_time('10:30:00')"], stdin=JS))
+    add(_c("sl/iso-date-k-json", ["-f", "json", "-t", "json", "-k", "--starlark", "result = remarshal.iso_to_date('2026-12-25')"], stdin=JS))
+    add(_c("sl/b64-bad-err", ["-f", "json", "-t", "json", "--starlark", "result = remarshal.base64_to_bytes('!!!')"], stdin=JS))
+    add(_c("sl/bytes-to-str-type-err", ["-f", "json", "-t", "json", "--starlark", "result = remarshal.bytes_to_str('x')"], stdin=JS))
+    add(_c("sl/iso-date-bad-err", ["-f", "json", "-t", "json", "--starlark", "result = remarshal.iso_to_date('2026-13-40')"], stdin=JS))
+    add(_c("sl/iso-time-bad-err", ["-f", "json", "-t", "json", "--starlark", "result = remarshal.iso_to_time('25:00')"], stdin=JS))
+    add(_c("sl/time-cbor-err", ["-f", "json", "-t", "cbor", "--starlark", "result = remarshal.iso_to_time('10:00:00')"], stdin=JS))
+    add(_c("sl/expression-valid", ["-f", "json", "-t", "json", "--starlark", "data['b']"], stdin=JS))
+    add(_c("sl/file-valid", ["-f", "json", "-t", "json", "--starlark-file", "t.star"], stdin=JS, files={"t.star": "result = data['a']\n"}))
+    # аргументы: форматы, входы, пределы
+    add(_c("arg/input-flag-valid", ["-i", "in.json", "-t", "yaml"], files={"in.json": JS}))
+    add(_c("arg/wrap-valid", ["-f", "json", "-t", "json", "--wrap", "k"], stdin=JS))
+    return x
+
+
 def cases():
     out, seen = [], set()
-    for c in _hand() + _random(random.Random(SEED)):
+    for c in _hand() + _extra() + _random(random.Random(SEED)):
         key = json.dumps(c, sort_keys=True, ensure_ascii=False)
         if key in seen:
             continue

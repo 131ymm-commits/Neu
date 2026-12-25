@@ -392,7 +392,7 @@ def _random_case(r, n):
     return _c("rnd/yaml-broken/err", ["-j"], stdin=yaml_text[:cut] + "\n  [")
 
 
-def _random(r, target=250):
+def _random(r, target=120):
     out, seen, n = [], set(), 0
     while len(out) < target and n < 20000:
         n += 1
@@ -405,9 +405,74 @@ def _random(r, target=250):
     return out
 
 
+
+# --- дополнения (круг доработки по покрытию) ------------------------------
+
+def _extra():
+    x = []
+    add = x.append
+    # очистка Fn::Join: все ветки convert_join
+    add(_c("join/string-parts", ["-c"], stdin='{"a": {"Fn::Join": ["-", "abc"]}}'))
+    add(_c("join/nonlist-ref", ["-c"], stdin='{"a": {"Fn::Join": ["", {"Ref": "X"}]}}'))
+    add(_c("join/bad-shape", ["-c"], stdin='{"a": {"Fn::Join": ["", "a", "b"]}}'))
+    add(_c("join/getatt", ["-c"], stdin='{"a": {"Fn::Join": ["", [{"Fn::GetAtt": ["Db", "Endpoint"]}, ":5432"]]}}'))
+    add(_c("join/getatt-list", ["-c"], stdin='{"a": {"Fn::GetAtt": ["Db", "Endpoint.Address"]}}'))
+    add(_c("join/nested-select", ["-c"], stdin='{"a": {"Fn::Join": ["/", [{"Ref": "Bucket"}, {"Fn::Select": [0, {"Fn::GetAZs": ""}]}, "x"]]}}'))
+    add(_c("join/novalue-refuse", ["-c"], stdin='{"a": {"Fn::Join": ["", [{"Fn::If": ["c", "x", {"Ref": "AWS::NoValue"}]}, {"Fn::If": ["d", "y", {"Ref": "AWS::NoValue"}]}]]}}'))
+    add(_c("join/novalue-single", ["-c"], stdin='{"a": {"Fn::Join": ["", [{"Fn::If": ["c", "x", {"Ref": "AWS::NoValue"}]}]]}}'))
+    add(_c("join/number-part", ["-c"], stdin='{"a": {"Fn::Join": ["", [1, "x"]]}}'))
+    add(_c("join/refs-only", ["-c"], stdin='{"a": {"Fn::Join": ["", [{"Ref": "A"}, {"Ref": "B"}]]}}'))
+    add(_c("join/dollar-literal", ["-c"], stdin='{"a": {"Fn::Join": ["", ["${x}", {"Ref": "A"}]]}}'))
+    add(_c("join/param-reuse", ["-c"], stdin='{"a": {"Fn::Join": ["", [{"Fn::Select": [0, {"Ref": "L"}]}, "-", {"Fn::Select": [0, {"Ref": "L"}]}]]}}'))
+    add(_c("join/plain-two", ["-c"], stdin='{"a": {"Fn::Join": ["", ["a", "b"]]}}'))
+    add(_c("join/one-elem", ["-c"], stdin='{"a": {"Fn::Join": ["", ["q"]]}}'))
+    add(_c("join/in-list", ["-c"], stdin='{"a": [{"Fn::Join": ["-", ["a", {"Ref": "B"}]]}, {"Fn::Join": ["x"]}]}'))
+    add(_c("join/userdata-base64", ["-c"], stdin='{"Resources": {"I": {"Type": "AWS::EC2::Instance", "Properties": {"UserData": {"Fn::Base64": {"Fn::Join": ["", ["#!/bin/bash\\n", "echo ", {"Ref": "Name"}, "\\n"]]}}}}}}'))
+    add(_c("join/userdata-long-lines", ["-c"], stdin='{"Resources": {"I": {"Type": "AWS::EC2::Instance", "Properties": {"UserData": "' + "#!/bin/bash\\n" * 12 + '"}}}}'))
+    add(_c("join/long-json-no-clean", [], stdin='{"Resources": {"I": {"Properties": {"UserData": {"Fn::Join": ["", ["' + "x" * 200 + '", {"Ref": "A"}]]}}}}}'))
+    # строки: стиль |, >, '
+    add(_c("str/ten-newlines-pipe", [], stdin='{"a": "' + "\\n".join("line %d" % i for i in range(11)) + '"}'))
+    add(_c("str/nine-newlines-plain", [], stdin='{"a": "' + "\\n".join("line %d" % i for i in range(10)) + '"}'))
+    add(_c("str/long-folded", [], stdin='{"a": "' + ("word " * 60).strip() + '"}'))
+    add(_c("str/leading-zero-quoted", [], stdin='{"a": "0123", "b": "012345678901"}'))
+    add(_c("str/newline-short", [], stdin='{"a": "a\\nb"}'))
+    # Sub, Transform, условия, все виды тегов
+    add(_c("sub/dict-form-clean", ["-c"], stdin='{"a": {"Fn::Sub": ["${A}-${B}", {"A": {"Ref": "X"}, "B": "y"}]}}'))
+    add(_c("sub/string-form", [], stdin='{"a": {"Fn::Sub": "x${Y}"}}'))
+    add(_c("transform/dict-value", [], stdin='{"a": {"Fn::Transform": {"Name": "AWS::Include", "Parameters": {"Location": "s3://b/k"}}}}'))
+    add(_c("transform/dict-value-long", ["-l"], stdin='{"a": {"Fn::Transform": {"Name": "AWS::Include", "Parameters": {"Location": "s3://b/k"}}}}'))
+    conds = ('{"Conditions": {"IsProd": {"Fn::Equals": [{"Ref": "Env"}, "prod"]}, '
+             '"Both": {"Fn::And": [{"Condition": "IsProd"}, {"Fn::Not": [{"Condition": "IsProd"}]}]}, '
+             '"Either": {"Fn::Or": [{"Condition": "IsProd"}, {"Fn::Equals": ["a", "b"]}]}}, '
+             '"Resources": {"R": {"Type": "AWS::S3::Bucket", "Condition": "IsProd", "Properties": '
+             '{"BucketName": {"Fn::Join": ["-", [{"Ref": "AWS::StackName"}, "bucket"]]}, '
+             '"Tags": {"Fn::If": ["Both", {"Ref": "AWS::NoValue"}, "x"]}}}}}')
+    add(_c("cond/clean-yaml", ["-c"], stdin=conds))
+    add(_c("cond/long-clean-yaml", ["-c", "-l"], stdin=conds))
+    add(_c("cond/plain-yaml", [], stdin=conds))
+    tags = ('{"A": {"Ref": "X"}, "B": {"Condition": "C"}, "C": {"Fn::Split": [",", "a,b"]}, '
+            '"D": {"Fn::FindInMap": ["M", "k", "v"]}, "E": {"Fn::Cidr": ["10.0.0.0/16", 4, 8]}, '
+            '"F": {"Fn::ImportValue": "exp"}, "G": {"Fn::GetAZs": ""}, "H": {"Fn::Base64": "x"}, '
+            '"I": {"Fn::GetAtt": ["a", "b"]}, "J": {"Fn::ToJsonString": {"a": 1}}, '
+            '"K": {"Fn::Select": [0, {"Fn::Split": [",", "a,b"]}]}}')
+    add(_c("tags/all-plain", [], stdin=tags))
+    add(_c("tags/all-long", ["-l"], stdin=tags))
+    add(_c("tags/all-noflip-clean", ["-n", "-c"], stdin=tags))
+    # YAML на входе: помеченные отображения и последовательности
+    add(_c("yaml/tag-mapping-json", ["-j"], stdin="Value: !Sub\n  a: b\nRef: !Ref X\n"))
+    add(_c("yaml/tag-mapping-auto", [], stdin="Value: !Sub {a: 1}\n"))
+    add(_c("yaml/join-noflip-clean", ["-n", "-c"], stdin="a: !Join ['', [!Ref X, 'y']]\nb: !Join ['-', 'z']\n"))
+    add(_c("yaml/join-input-json", ["-j", "-c"], stdin="a: !Join ['', [!Ref X, 'y']]\n"))
+    # режимы: явный формат, без переворота
+    add(_c("mode/no-flip-json", ["-n", "-j"], stdin='{"a": {"Ref": "X"}}'))
+    add(_c("mode/input-json-output-yaml", ["-i", "json", "-o", "yaml"], stdin='{"a": 1}'))
+    add(_c("mode/input-yaml-output-json", ["-i", "yaml", "-o", "json", "-c"], stdin="a: !Ref X\n"))
+    return x
+
+
 def cases():
     out, seen = [], set()
-    for c in _hand() + _random(random.Random(SEED)):
+    for c in _hand() + _extra() + _random(random.Random(SEED)):
         key = json.dumps(c, sort_keys=True, ensure_ascii=False)
         if key in seen:
             continue

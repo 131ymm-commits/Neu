@@ -6,5 +6,5 @@ source experiments/2026-12-25_ONION-01/jobs/head.sh
 rm -rf "$OUT/sets"
 bash "$E/bench/images.sh" libs orig cover
 python3 "$E/bench/sets.py" "$OUT" --only shyaml,cfn-flip,remarshal,yamale,csvtomd,jtbl,ydiff,rst-lint
-python3 "$E/bench/mutants.py" "$OUT" "$OUT" csvtomd --n 6
-# четвёртый запуск 25.12.2026: в первом не было папки tasks, во втором и третьем у двух программ не было файла VERSION
+rm -f "$OUT/mutants.json"
+# пятый запуск 25.12.2026: случаи remarshal, yamale и cfn-flip доработаны по покрытию, деление у программ - простая случайная выборка; мутанты - отдельными заданиями
