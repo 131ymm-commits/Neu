@@ -104,6 +104,13 @@ def posthoc(root, tab, r):
     return kw
 
 
+def sizes():
+    """Длина папки в тыс. токенов — вход одной головы в ELEPHANT-01; у самой длинной без двух дважды посчитанных оборванных ответов, как в том отчёте."""
+    with open(os.path.join(HERE, '..', '2026-12-25_ELEPHANT-01', 'report_numbers.json'), encoding='utf-8') as f:
+        d = json.load(f)
+    return dict(S=d['cells']['S']['one:high']['inp'] / 1000, L=d['cells']['L']['one:high']['inp'] / 1000, XL=d['posthoc']['council']['цена X5 без зёрен 2012 и 2024']['input_rest'] / 1000)
+
+
 def council(root, tab):
     """Числа, появившиеся после совета 100: posthoc4 — проверка его замечаний одним кодом; posthoc5 — уверенность по ответу на прямой вопрос; archive — закрывающая
     проверка по правилу ARCHIVE-CHECK.md."""
@@ -125,7 +132,8 @@ def council(root, tab):
     at = next(i for i, s in enumerate(tab['t7']) if 'и так выше' in s)
     tab['t7'].insert(at + 1, f"| то же, с поправкой ещё и на шум исходного уровня (разбор после теста) | {sgn(x['diff'], 3)} ({span(x['ci'], 3)}) | не исключено |")
     t = ['| Папка, тыс. токенов | Одно число | Код | Председатель | Одно число − код (95 %) | Узнано разрезов: разрезаны / целы | Слов if и unless: разрезаны / целы |', '|---|---|---|---|---|---|---|']
-    for k, size in (('S', '8, здесь выбран порог'), ('L', '89'), ('XL', '329')):
+    for k, size in sizes().items():
+        size = num(size, 0) + (', здесь выбран порог' if k == 'S' else '')
         x = w[k]
         z, n, u = x['one_minus_code'], x['known'], x['cue']
         t.append(f"| {size} | {num(x['brier']['one'], 3)} | {num(x['brier']['code'], 3)} | {num(x['brier']['chair'], 3)} | {sgn(z['diff'], 3)} ({span(z['ci'], 3)}) | {num(n['order'])} / {num(n['link'])} | {num(u['order']['mean'], 0)} / {num(u['link']['mean'], 0)} |")
@@ -195,7 +203,7 @@ def main():
         root = os.path.dirname(os.path.abspath(a.job))
         raw = {k: json.load(open(os.path.join(root, 'elephant02_' + k, k + '.json'), encoding='utf-8')) for k in ('posthoc', 'posthoc2', 'posthoc3', 'posthoc4', 'posthoc5', 'archive')}
         said = {k: float(str(v).replace('−', '-').replace('+', '').replace(',', '.')) for k, v in kw.items() if re.fullmatch(r'[+−]?\d+(,\d+)?', str(v))}
-        json.dump(dict(note='Собрано make_report.py из json раннера: gha_out/elephant02_analyze, elephant02_posthoc, elephant02_posthoc2, elephant02_posthoc3, elephant02_posthoc4, elephant02_posthoc5, elephant02_archive; text — как напечатано, printed — то же числом', text={k: kw[k] for k in sorted(kw)}, printed=said,
+        json.dump(dict(sizes=sizes(), arxiv=[2512.16030, 2606.05403], note='Собрано make_report.py из json раннера: gha_out/elephant02_analyze, elephant02_posthoc, elephant02_posthoc2, elephant02_posthoc3, elephant02_posthoc4, elephant02_posthoc5, elephant02_archive; text — как напечатано, printed — то же числом', text={k: kw[k] for k in sorted(kw)}, printed=said,
                        odds={k: odds(q) for k, q in r['tests'].items()}, **{k: r[k] for k in ('n', 'planned', 'tests', 'verdicts', 'cells', 'more', 'calls')}, **raw), f, ensure_ascii=False, indent=1)
     print('собрано; меток', len(used))
 

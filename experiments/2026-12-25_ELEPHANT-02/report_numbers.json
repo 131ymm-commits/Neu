@@ -1,4 +1,13 @@
 {
+ "sizes": {
+  "S": 8.025416666666667,
+  "L": 89.04478125,
+  "XL": 329.4366
+ },
+ "arxiv": [
+  2512.1603,
+  2606.05403
+ ],
  "note": "Собрано make_report.py из json раннера: gha_out/elephant02_analyze, elephant02_posthoc, elephant02_posthoc2, elephant02_posthoc3, elephant02_posthoc4, elephant02_posthoc5, elephant02_archive; text — как напечатано, printed — то же числом",
  "text": {
   "add_b": "0,183",
