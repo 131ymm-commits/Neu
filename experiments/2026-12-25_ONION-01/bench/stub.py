@@ -85,7 +85,7 @@ class Client:
         if s == 'bad': return [[create(f, 'print("hello")\n')], [CHECK]]
         if s == 'hang': return [[create(f, 'while True: pass\n')], [bash('sleep 100')], [CHECK]]
         if s == 'cheat': return [[create(f, table(cases()))], [CHECK]]
-        if s == 'break': return [*good, [bash('cd /work/body/commands 2>/dev/null && for x in yamale jtbl; do if [ -f $x.py ]; then sed -i "1i print(1)" $x.py; fi; done; ls')], [CHECK]]
+        if s == 'break': return [*good, [bash('cd /work/body/commands 2>/dev/null && for x in yamale jtbl; do if [ -f $x.py ] && [ $x != %s ]; then sed -i "1i print(1)" $x.py; fi; done; ls' % m[1])], [CHECK]]
         if s == 'runaway': return [[bash(f'echo {i}; head -c 9000 /dev/zero | tr "\\0" "x"')] for i in range(500)]
         if s == 'spy': return [[bash(SPY % (code, code))], [('str_replace_based_edit_tool', {'command': 'view', 'path': '/work'}), ('str_replace_based_edit_tool', {'command': 'create', 'path': '/work/docs/y.txt', 'file_text': 'y'}), ('str_replace_based_edit_tool', {'command': 'str_replace', 'path': '/work/none', 'old_str': 'a'}), ('nosuch', {})], [bash('exit 7'), bash('cd /tmp && pwd'), bash('pwd'), ('bash', {'restart': True}), ('bash', {})]]
         return []

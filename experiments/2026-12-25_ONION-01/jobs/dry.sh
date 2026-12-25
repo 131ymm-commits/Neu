@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# ONION-01, сухой прогон на заглушках: вся цепочка без единого платного вызова; у каждого сценария исход известен заранее (check_dry.py).
+set -euo pipefail
+OUT="$(realpath "$1")"; unset ANTHROPIC_API_KEY
+source experiments/2026-12-25_ONION-01/jobs/head.sh
+G=разные; P=csvtomd,jtbl,ydiff,rst-lint
+rm -rf "$OUT"/{good,cut,errors,bad,hang,cheat,break,runaway,refusal,spy,badreq}-*
+python3 -B "$E/bench/test_bench.py"; python3 -B "$E/bench/test_analyze.py" | tail -1
+bash "$E/bench/images.sh" libs orig
+run() { local s="$1" ph="$2"; shift 2; echo "== $s $ph"; python3 -B "$E/bench/pilot.py" "$ph" "$OUT/$s-$ph" --stub "$s" --limit 50 --repeats 1 --threads 4 "$@"; }
+run good build --groups "$G"
+run good scratch --programs "$P"
+run errors scratch --programs csvtomd
+run cut build --groups "$G"
+run bad scratch --programs jtbl
+run hang scratch --programs jtbl
+run cheat scratch --programs "$P"
+run break build --groups "$G"
+run runaway scratch --programs jtbl
+run refusal scratch --programs jtbl
+run spy scratch --programs jtbl
+run spy build --groups "$G"
+run badreq scratch --programs "$P" --repeats 2 && { echo "badreq обязан остановить стенд"; exit 1; } || echo "badreq остановил стенд, как и должен"
+rm -rf "$OUT/badreq-scratch"
+python3 -B "$E/bench/check_dry.py" "$OUT"
+find "$OUT" -path '*/runs' ! -path '*/spy-*' -prune -exec rm -rf {} +
+find "$OUT" -name '*.json.xz' -path '*/bodies/*' ! -name '*-4.json.xz' -delete
