@@ -12,6 +12,7 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import sys
 
 import numpy as np
@@ -159,6 +160,30 @@ def main():
     if 'ask' in res['more'] and asks['order'] and asks['link']:
         o, li = np.array(asks['order']), np.array(asks['link'])
         need(close(res['more']['ask']['auc'], float((np.sign(o[:, None] - li[None, :]).mean() + 1) / 2)), 'прямой вопрос: AUC')
+    # описательные числа, на которые ссылается отчёт: сдвиги от фраз, T7 в логитах и при равных отрывах, счёт if/unless, одна голова
+    arr, more = lambda c, r, z: np.array([x[c, r][z] for x in rows.values()]), res['more']
+    logit = lambda v: np.log(np.clip(v, 0.02, 0.98)) - np.log(1 - np.clip(v, 0.02, 0.98))
+    for f in ('whole', 'cut'):
+        for c in Q.CUTS:
+            need(close(more['shift'][f][c]['diff'], float((2 * arr(c, f, 'p') - arr(c, 'none1', 'p') - arr(c, 'none2', 'p')).mean() / 2)), f'сдвиг уверенности {f} {c}')
+    up = {c: logit(arr(c, 'whole', 'p')) - logit(arr(c, 'none1', 'p')) / 2 - logit(arr(c, 'none2', 'p')) / 2 for c in Q.CUTS}
+    need(close(more['T7_logit']['diff'], float((up['link'] - up['order']).mean())), 'T7 в логитах')
+    full = [x for x in rows.values() if all(x[c, r]['g'] is not None for c in Q.CUTS for r in ('none1', 'none2'))]
+    if more['T7_equal_gap']:
+        wt = WEIGHTS['T7'][1]
+        left = np.array([[1.0, sum((1 if c == 'order' else -1) * x[c, r]['g'] / 2 for c in Q.CUTS for r in ('none1', 'none2'))] for x in full])
+        need(close(more['T7_equal_gap']['rest'], float(np.linalg.lstsq(left, np.array([sum(w * x[cell]['p'] for cell, w in wt.items()) for x in full]), rcond=None)[0][0])), 'T7 при равных отрывах')
+    cue = {c: np.array([sum(re.split(r'[^a-z]+', P.parse_note(first[f'{s}|{Q.FILL}|{c}:{Q.EFFORT}|h{j}']['result'])[0].lower()).count(z) for j in range(1, 5) for z in ('if', 'unless')) for s in rows]) for c in Q.CUTS}
+    need(close(more['cue']['right'], float(((cue['order'] >= cfg['cue_threshold']).mean() + (cue['link'] < cfg['cue_threshold']).mean()) / 2)), f'счёт if/unless: {cue}')
+    solo = []
+    for s in rows:
+        q = first.get(f'{s}|{Q.FILL}|one:high|1')
+        t = Q.task(s)
+        g = R1.answer(q['result'], t['sites']) if q else None
+        if g and g[2] is not None:
+            solo.append((float(g[0] == R1.argmax(R1.truth_of(t))), g[2]))
+    if 'one' in more:
+        need(len(solo) == more['one']['n'] and close(more['one']['solved'], sum(y for y, _ in solo) / len(solo)) and close(more['one']['brier'], sum((y - z) ** 2 for y, z in solo) / len(solo)), 'одна голова')
     print(f'задач {n}, поручений сверено {sha}, точные p: {({k: float(f"{v:.3g}") for k, v in p.items()})}, метки {lab}, вердикты «{h}» и «{h2}»; расхождений {len(bad)}')
     return 1 if bad else 0
 
