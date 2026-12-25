@@ -1,0 +1,227 @@
+{
+"android": [
+{
+"id": "foss.cnugteren.nlweer",
+"url": "https://github.com/CNugteren/NLWeer",
+"наборы": [
+"Weather"
+],
+"живая": true,
+"размер": 1518,
+"добавлено": 982,
+"верх": 0.6469,
+"новые": 924,
+"язык": "jvm"
+},
+{
+"id": "de.kaffeemitkoffein.tinyweatherforecastgermany",
+"url": "https://codeberg.org/Starfish/TinyWeatherForecastGermany",
+"наборы": [
+"Weather"
+],
+"живая": true,
+"размер": 29198,
+"добавлено": 8194,
+"верх": 0.2806,
+"новые": 6879,
+"язык": "jvm"
+},
+{
+"id": "cz.jirkovsky.lukas.chmupocasi",
+"url": "https://gitlab.com/stativ/chmupocasi",
+"наборы": [
+"Weather"
+],
+"живая": true,
+"размер": 2952,
+"добавлено": 213,
+"верх": 0.0722,
+"новые": 202,
+"язык": "jvm"
+},
+{
+"id": "com.ominous.quickweather",
+"url": "https://github.com/TylerWilliamson/QuickWeather",
+"наборы": [
+"Weather"
+],
+"живая": true,
+"размер": 9766,
+"добавлено": 7116,
+"верх": 0.7287,
+"новые": 5986,
+"язык": "jvm"
+},
+{
+"id": "com.cyb3rko.flashdim",
+"url": "https://github.com/cyb3rko/flashdim",
+"наборы": [
+"Flashlight"
+],
+"живая": true,
+"размер": 1760,
+"добавлено": 1297,
+"верх": 0.7369,
+"новые": 1004,
+"язык": "jvm"
+},
+{
+"id": "com.pdb82.flashlighttiramisu",
+"url": "https://github.com/polodarb/Flashlight-Tiramisu",
+"наборы": [
+"Flashlight"
+],
+"живая": false,
+"размер": 659,
+"добавлено": 0,
+"верх": 0.0,
+"новые": 0,
+"язык": "jvm"
+},
+{
+"id": "app.weatheroverview",
+"url": "https://github.com/HenriDellal/weather-overview",
+"наборы": [
+"Weather"
+],
+"живая": false,
+"размер": 544,
+"добавлено": 0,
+"верх": 0.0,
+"новые": 0,
+"язык": "jvm"
+},
+{
+"id": "in.blogspot.anselmbros.torchie",
+"url": "https://github.com/anselm94/Torchie-Android",
+"наборы": [
+"Flashlight"
+],
+"живая": false,
+"размер": 5145,
+"добавлено": 0,
+"верх": 0.0,
+"новые": 0,
+"язык": "jvm"
+},
+{
+"id": "com.secuso.torchlight2",
+"url": "https://github.com/SecUSo/privacy-friendly-torchlight",
+"наборы": [
+"Flashlight"
+],
+"живая": true,
+"размер": 657,
+"добавлено": 401,
+"верх": 0.6104,
+"новые": 394,
+"язык": "jvm"
+}
+],
+"cli": [
+{
+"id": "hexyl",
+"url": "https://github.com/sharkdp/hexyl",
+"наборы": [
+"шестнадцатеричный просмотр"
+],
+"живая": true,
+"размер": 1710,
+"добавлено": 1766,
+"верх": 1.0327,
+"новые": 1382,
+"язык": "rust"
+},
+{
+"id": "hexgui",
+"url": "https://github.com/apetresc/hexgui",
+"наборы": [
+"шестнадцатеричный просмотр"
+],
+"живая": false,
+"размер": 12049,
+"добавлено": 0,
+"верх": 0.0,
+"новые": 0,
+"язык": "jvm"
+},
+{
+"id": "subnetcalc",
+"url": "https://github.com/dreibh/subnetcalc",
+"наборы": [
+"калькулятор"
+],
+"живая": true,
+"размер": 2648,
+"добавлено": 1317,
+"верх": 0.4974,
+"новые": 1226,
+"язык": "other"
+},
+{
+"id": "pcalc",
+"url": "https://github.com/alt-romes/programmer-calculator",
+"наборы": [
+"калькулятор"
+],
+"живая": true,
+"размер": 1492,
+"добавлено": 3,
+"верх": 0.002,
+"новые": 3,
+"язык": "c"
+},
+{
+"id": "hexcurse",
+"url": "https://github.com/LonnyGomes/hexcurse",
+"наборы": [
+"шестнадцатеричный просмотр"
+],
+"живая": false,
+"размер": 3271,
+"добавлено": 0,
+"верх": 0.0,
+"новые": 0,
+"язык": "c"
+},
+{
+"id": "eva",
+"url": "https://github.com/oppiliappan/eva",
+"наборы": [
+"калькулятор"
+],
+"живая": true,
+"размер": 1165,
+"добавлено": 7,
+"верх": 0.006,
+"новые": 7,
+"язык": "rust"
+},
+{
+"id": "biodiff",
+"url": "https://github.com/8051Enthusiast/biodiff",
+"наборы": [
+"шестнадцатеричный просмотр"
+],
+"живая": false,
+"размер": 6968,
+"добавлено": 11358,
+"верх": 1.63,
+"новые": 10523,
+"язык": "rust"
+},
+{
+"id": "heksa",
+"url": "https://github.com/raspi/heksa",
+"наборы": [
+"шестнадцатеричный просмотр"
+],
+"живая": false,
+"размер": 2795,
+"добавлено": 0,
+"верх": 0.0,
+"новые": 0,
+"язык": "go"
+}
+]
+}
