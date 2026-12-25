@@ -1,5 +1,5 @@
 """Песочница. Docker - на раннере: без сети, без прав, корень только для чтения, ключа в окружении нет. Local - без контейнера, только для заглушек в проверках стенда."""
-import json, os, shutil, subprocess, sys, tempfile, uuid
+import json, os, shutil, subprocess, sys, tempfile, threading, uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 INSIDE = os.path.join(HERE, 'inside')
@@ -12,6 +12,7 @@ def _run(cmd, data=None, timeout=300, env=None):
 
 class Docker:
     kind = 'docker'
+    gate = threading.Semaphore(2)     # одновременно судят не больше двух контейнеров: иначе случаи тормозят друг друга и выходят за время
 
     def flags(self, mounts, env):
         f = ['--network', 'none', '--memory', '1500m', '--pids-limit', '256', '--read-only', '--tmpfs', '/tmp:exec,size=400m,mode=1777', '--cap-drop', 'ALL',
@@ -45,7 +46,7 @@ class Docker:
             os.makedirs(t + '/cases'); os.makedirs(t + '/out'); os.chmod(t, 0o755)
             json.dump(job, open(t + '/cases/job.json', 'w'))
             m = [(t + '/cases', '/cases', 'ro'), (t + '/out', '/out', 'rw')] + ([(ws, '/work', 'ro')] if ws else [])
-            r = _run(['docker', 'run', '--rm', '--init', *self.flags(m, None), f'onion01:{image}', 'python3', '-I', '/opt/bench/run_cases.py', '/cases/job.json', '/out/results.json'], timeout=timeout)
+            with self.gate: r = _run(['docker', 'run', '--rm', '--init', *self.flags(m, None), f'onion01:{image}', 'python3', '-I', '/opt/bench/run_cases.py', '/cases/job.json', '/out/results.json'], timeout=timeout)
             if r.returncode or not os.path.exists(t + '/out/results.json'): raise RuntimeError('исполнитель случаев: ' + r.stderr.decode('utf-8', 'replace')[-800:])
             return json.load(open(t + '/out/results.json'))
 

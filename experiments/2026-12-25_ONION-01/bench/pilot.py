@@ -61,6 +61,7 @@ def put(root, files):
 def grab(root):
     """Обычные файлы папки как текст; ссылки не открываются, крупное и двоичное не берётся."""
     out = {}
+    if os.path.islink(root): return out
     for r, ds, fs in os.walk(root):
         ds[:] = sorted(d for d in ds if d != '__pycache__' and not os.path.islink(os.path.join(r, d)))
         for f in sorted(fs):
@@ -91,7 +92,7 @@ def verbatim(files, src):
 
 class Bench:
     def __init__(self, a, client):
-        self.a, self.client, self.model = a, client, MODELS[a.model]; self.box = B.Local() if a.stub == 'local' else B.Docker()
+        self.a, self.client, self.model = a, client, MODELS[a.model]; self.box = B.Docker()
         self.purse = P.Purse(a.limit, a.out + '/purse.json'); self.sets = {}; self.src = {}; self.lock = threading.Lock(); self.rows = []; self.errors = 0
         os.makedirs(a.out + '/runs', exist_ok=True)
 
@@ -156,7 +157,9 @@ class Bench:
                'решено': all(last['закрытые']) and not any(broke.values()), 'виды промахов': dict(kinds), 'кривая': [[sum(s['открытые']) / len(s['открытые']), sum(s['закрытые']) / len(s['закрытые'])] for s in snaps], 'строки': delta(before, after)}
         full = {**row, 'прогон': rec, 'снимки': [{k: v for k, v in s.items() if k != 'файлы'} for s in snaps], 'код': after}
         open(f'{self.a.out}/runs/{rid}.json.xz', 'wb').write(lzma.compress(json.dumps(full, ensure_ascii=False).encode(), preset=6))
-        self.note(row); return row, after, {name: last['закрытые'], **old}
+        if rec['конец'] == 'сбой API':
+            with self.lock: self.errors += 1     # пять таких - стоп: ошибка в запросе или в счёте, а не в модели
+        self.note({**row, **({'ошибка': rec['ошибка']} if 'ошибка' in rec else {})}); return row, after, {name: last['закрытые'], **old}
 
     def note(self, row):
         with self.lock:
@@ -224,7 +227,7 @@ def main():
     ap.add_argument('--branches', default='переходник,тело'); ap.add_argument('--repeats', type=int, default=3); ap.add_argument('--threads', type=int, default=6); ap.add_argument('--effort', default='medium'); ap.add_argument('--stub', default=None, help='сценарий заглушки')
     a = ap.parse_args(); a.sleep = time.sleep; os.makedirs(a.out, exist_ok=True)
     if a.stub:
-        import stub; client = stub.Client(a.stub); a.sleep = lambda s: None
+        import stub; client = stub.Client(a.stub, a.sets); a.sleep = lambda s: None
     else:
         import anthropic; client = anthropic.Anthropic(max_retries=0, timeout=600.0)
     b = Bench(a, client); print('фаза', a.phase, 'модель', b.model, 'предел', a.limit, 'заглушка', a.stub, flush=True)

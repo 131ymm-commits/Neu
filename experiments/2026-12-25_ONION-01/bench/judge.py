@@ -10,9 +10,10 @@ def load_set(path): return json.loads(lzma.open(path).read())
 def bare(c): return {k: c[k] for k in ('id', 'args', 'stdin', 'files')}   # в контейнер - только вход, без ожидаемого ответа
 
 
-def run(box, image, ws, cmd, cases, pythonpath='', procs=4, timeout=5):
+def run(box, image, ws, cmd, cases, pythonpath='', procs=4, timeout=10):
+    """PYTHONHASHSEED=0: приговор повторяется, даже если программа модели печатает множество в случайном порядке."""
     if not cases: return []
-    env = {'PYTHONPATH': pythonpath} if pythonpath else {}
+    env = {'PYTHONHASHSEED': '0', **({'PYTHONPATH': pythonpath} if pythonpath else {})}
     res = box.cases(image, ws, {'cmd': cmd, 'env': env, 'procs': procs, 'timeout': timeout, 'cases': [bare(c) for c in cases]})
     by = {r['id']: r for r in res}
     return [{**by[c['id']], 'ok': (not by[c['id']]['timeout']) and by[c['id']]['code'] == c['code'] and by[c['id']]['out'] == c['stdout']} for c in cases]
