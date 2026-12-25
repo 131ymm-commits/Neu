@@ -86,6 +86,14 @@ class Prompts(unittest.TestCase):
             self.assertNotEqual(x, P.one(t))
             self.assertEqual(sorted(x.split('\n\n')), sorted(P.one(t).split('\n\n')))
 
+    def test_drop(self):
+        """Без одной записки: её текста нет, остальные на месте, о пропаже сказано; с полным составом о пропаже не говорится."""
+        t, notes = TASKS[0], ['alpha', 'beta', 'gamma', 'delta']
+        x = P.chair(t, notes, drop=2)
+        self.assertNotIn('beta', x)
+        self.assertTrue(all(q in x for q in ('alpha', 'gamma', 'delta', 'note_of_analyst_4', 'The note of analyst 2 is not available')))
+        self.assertNotIn('not available', P.chair(t, notes))
+
     def test_parse(self):
         s = TASKS[0]['sites']
         ok = 'text {"x": 1}\n' + json.dumps({'totals': {x: i for i, x in enumerate(s)}, 'site': s[5], 'p_best': 0.6})
@@ -225,6 +233,17 @@ class Chain(unittest.TestCase):
             keys = keys_of(d)
             self.assertEqual(len(keys), len(set(keys)))
             self.assertEqual(len(keys), 40 * (4 + 9 + 9 + 5))                    # одна и копии; два разреза с удалениями; второй круг
+
+    def test_quota(self):
+        """Лимит подписки: остановка без повторов, готовые ответы целы, та же команда продолжает с места."""
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(self.run_stub('quota', d), 3)
+            with open(os.path.join(d, 'calls.jsonl'), encoding='utf-8') as f:
+                x = [json.loads(l)['status'] for l in f]
+            self.assertEqual(x.count('ответ'), 100)
+            self.assertLessEqual(x.count('нет ответа'), 8)                         # не больше одного на каждый одновременный вызов
+            self.assertEqual(self.run_stub('ideal', d), 0)
+            self.assertEqual(A.analyze(self.CFG, d)['incomplete'], {})
 
     def test_failures_do_not_break(self):
         with tempfile.TemporaryDirectory() as d:

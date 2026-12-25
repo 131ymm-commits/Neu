@@ -124,7 +124,7 @@
    "name": "S3",
    "hyp": "H3",
    "cell": "S",
-   "measure": "over",
+   "measure": "selfdec",
    "a": "order:medium",
    "b": "one:high",
    "budget": false
@@ -133,7 +133,7 @@
    "name": "L3",
    "hyp": "H3",
    "cell": "L",
-   "measure": "over",
+   "measure": "selfdec",
    "a": "order:medium",
    "b": "one:high",
    "budget": false

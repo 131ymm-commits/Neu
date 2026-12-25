@@ -3,7 +3,8 @@
 """ELEPHANT-01: вторая проверка правды. Читает ТОЛЬКО текст папки (то же, что видит голова) и считает итоги заново, без структур
 elephant_world.py: из него берётся лишь готовый текст. Смысл фраз разбирается по словам, а не по шаблонам генератора.
 
-  python3 elephant_check.py --seeds 1-300 --fills 1,12 --world JSON      — сверка с правдой; код 1 при первом расхождении
+  python3 elephant_check.py --seeds 1-300 --fills 1,12 --world JSON      — сверка с правдой; код 1 при расхождении
+  python3 elephant_check.py --config CONFIG.json                         — то же на всех задачах опыта
 """
 import argparse
 import json
@@ -86,16 +87,22 @@ if __name__ == '__main__':
     ap.add_argument('--seeds', default='1-300')
     ap.add_argument('--fills', default='1')
     ap.add_argument('--world', default='{}')
+    ap.add_argument('--config', help='настройка опыта: проверить все задачи всех её папок')
     a = ap.parse_args()
+    if a.config:
+        with open(a.config, encoding='utf-8') as f:
+            todo = [(c['seeds'], c['fill'], c['world']) for c in json.load(f)['cells'].values()]
+    else:
+        todo = [(a.seeds, int(f), json.loads(a.world)) for f in a.fills.split(',')]
     bad = n = 0
-    for f in a.fills.split(','):
-        for s in W.parse_seeds(a.seeds):
-            t = W.make(s, fill=int(f), **json.loads(a.world))
+    for seeds, fill, world in todo:
+        for s in W.parse_seeds(seeds):
+            t = W.make(s, fill=fill, **world)
             got = totals_from_text(W.render(t['memos']), t['sites'])
             n += 1
             if got != t['truth']:
                 bad += 1
-                print('РАСХОЖДЕНИЕ', s, f, got, t['truth'])
+                print('РАСХОЖДЕНИЕ', s, fill, got, t['truth'])
                 if bad > 5:
                     sys.exit(1)
     print(f'задач {n}, расхождений {bad}')

@@ -8,7 +8,8 @@ make(вид, мир) → функция (ключ, поручение, усил�
   equal   — нулевой мир: ответ любой ветви верен с вероятностью 0,7 независимо от разреза, уверенность 0,7;
   single  — как equal, но одна голова верна с вероятностью 0,95;
   broken  — как ideal, но каждый седьмой вызов сначала даёт сбой связи, каждый пятый — остановку защитой, каждый одиннадцатый ответ
-            негодный (без JSON и без метки), а записку h1 задачи с зерном 3 защита останавливает всегда.
+            негодный (без JSON и без метки), а записку h1 задачи с зерном 3 защита останавливает всегда;
+  quota   — как ideal, но после 100 ответов кончается лимит подписки.
 Случай — от ключа, поэтому прогон повторяем и не зависит от порядка вызовов."""
 import json
 import random
@@ -49,6 +50,10 @@ def make(kind, world):
         rng = random.Random(f'stub|{kind}|{key}')
         base = dict(seconds=0.0, returncode=0, is_error=False, subtype='success', stop='end_turn', turns=1, cost=0.001, models=['stub'],
                     inp=len(prompt) // 3, cached=0, out=1000 if P.is_head(role) else 2000, thinking=0, status='ответ')
+        if kind == 'quota':
+            seen['n'] = seen.get('n', 0) + 1
+            if seen['n'] > 100:
+                return dict(status='нет ответа', reason="You've hit your 5-hour limit · resets 12:20pm (UTC)", seconds=0.0, returncode=1)
         if kind == 'broken':
             seen[key] = seen.get(key, 0) + 1
             h = rng.randrange(77)

@@ -20,6 +20,7 @@
   python3 elephant_world.py show --seed 1 [--fill 1] [--cut order|link] [--part 0]
   python3 elephant_world.py stats --seeds 1-200            — свойства мира без вызовов голов
   python3 elephant_world.py mutants --seeds 1-200          — читатели, не замечающие один вид связей: как часто ошибаются
+  python3 elephant_world.py cues --seeds 1-1000            — есть ли у лучшей площадки посторонняя примета
 """
 import argparse
 import json
@@ -327,6 +328,19 @@ def mutants(seeds, **kw):
             for k in ((), ('rule',), ('event',), ('fix',), ('rule', 'event', 'fix'))}
 
 
+def cues(seeds, **kw):
+    """Посторонние приметы лучшей площадки: место в списке, первая и последняя записка о площадках из списка (случай — 1/6)."""
+    place, first, last = [0] * K, 0, 0
+    for s in seeds:
+        t = make(s, **kw)
+        b, m = best(t['truth']), [x for x in t['memos'] if x.get('site')]
+        place[t['sites'].index(b)] += 1
+        first += m[0]['site'] == b
+        last += m[-1]['site'] == b
+    n = len(seeds)
+    return dict(n=n, place=[round(x / n, 3) for x in place], first=round(first / n, 3), last=round(last / n, 3))
+
+
 def stats(seeds, **kw):
     rows = []
     for s in seeds:
@@ -354,7 +368,7 @@ def parse_seeds(s):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['show', 'stats', 'mutants'])
+    ap.add_argument('cmd', choices=['show', 'stats', 'mutants', 'cues'])
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--seeds', default='1-200')
     ap.add_argument('--fill', type=int, default=1)
@@ -368,6 +382,8 @@ if __name__ == '__main__':
         t = make(a.seed, **kw)
         print(render(split(t, a.cut)[a.part] if a.cut else t['memos']))
         print('\nПРАВДА', json.dumps(t['truth']), '| без связей', json.dumps(t['naive']))
+    elif a.cmd == 'cues':
+        print(json.dumps(cues(parse_seeds(a.seeds), **kw), ensure_ascii=False))
     elif a.cmd == 'mutants':
         print(json.dumps(mutants(parse_seeds(a.seeds), **kw), ensure_ascii=False))
     else:

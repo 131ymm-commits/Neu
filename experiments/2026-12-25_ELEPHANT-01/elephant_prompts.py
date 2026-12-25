@@ -59,7 +59,7 @@ Reply with the note only, between <note> and </note>."""
 
 CHAIR = """{task}
 
-The file has {n} memos. It was split between {k} analysts; each of them saw only their own part and wrote a note. You are the chair. You see only the notes.
+The file has {n} memos. It was split between four analysts; each of them saw only their own part and wrote a note.{gap} You are the chair. You see only the notes.
 
 {notes}
 
@@ -97,9 +97,9 @@ def head2(t, cut, j, notes):
 
 
 def chair(t, notes, drop=None):
-    """drop — номер головы, чью записку не показывать; номера остальных сохраняются, а число аналитиков — сколько осталось записок."""
-    keep = [(j, x) for j, x in enumerate(notes, 1) if j != drop]
-    return CHAIR.format(task=_task(t), n=len(t['memos']), k=len(keep), notes=_notes(keep), answer=_answer(t))
+    """drop — номер головы, чью записку не показывать; председателю прямо сказано, что этой записки нет."""
+    gap = f' The note of analyst {drop} is not available, and nobody can replace it.' if drop else ''
+    return CHAIR.format(task=_task(t), n=len(t['memos']), gap=gap, notes=_notes([(j, x) for j, x in enumerate(notes, 1) if j != drop]), answer=_answer(t))
 
 
 def parse_note(text):

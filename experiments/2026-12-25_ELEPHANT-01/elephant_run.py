@@ -37,6 +37,7 @@ import elephant_prompts as P                                             # noqa:
 import elephant_world as W                                               # noqa: E402
 
 LOCK = threading.Lock()
+QUOTA = re.compile(r"hit your .{0,20}limit|usage limit reached", re.I)
 
 
 class Stop(Exception):
@@ -123,12 +124,18 @@ class Calls:
                         raise Stop(self.stopped)
                 ts = datetime.now(timezone.utc).isoformat(timespec='seconds')
                 rec = self.stub(key, prompt, effort) if self.stub else self._once(key.split('|')[3], prompt, effort)
+                quota = rec['status'] == 'нет ответа' and QUOTA.search(rec.get('reason') or '')
+                if quota:                                                     # лимит подписки: повторы бесполезны, та же команда продолжит с места
+                    with LOCK:
+                        self.stopped = self.stopped or 'лимит подписки: ' + rec['reason'][:100]
             self._write(dict(key=key, effort=effort, model=self.model, cli=self.cli, ts=ts, attempt=attempt, prompt_sha256=P.sha(prompt),
                              prompt_chars=len(prompt), **rec))
             if rec['status'] == 'ответ':
                 return rec['result'] or ''
             if rec['status'] == 'остановлен защитой':
                 continue
+            if quota:
+                raise Stop(self.stopped)
             if attempt < 4:
                 time.sleep(0 if self.stub else (20, 90, 300)[attempt - 1])
         if rec['status'] == 'остановлен защитой':                         # четыре остановки подряд: ответа нет, задача идёт дальше
