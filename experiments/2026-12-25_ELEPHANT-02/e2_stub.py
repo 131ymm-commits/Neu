@@ -8,11 +8,13 @@
   check  — сверяет: верную фразу принимает (0,9 или 0,3), ложную отбрасывает (0,6, как без фразы);
   notes  — смотрит только на записки: 0,9 при целых связях, 0,3 при разрезанных, фраза не важна;
   deaf   — ни фраза, ни проверка: 0,68 при разрезанных связях и 0,49 при целых, как в архиве;
+  margin — как в пилоте: уверенность растёт с отрывом, который председатель насчитал; «целы» прибавляет 0,1, только если это правда, прочие фразы — ничего;
   null   — нулевой мир: ответ верен с вероятностью 0,7, уверенность 0,6 при любом разрезе и любой фразе; прямой вопрос — монета;
   broken — как trust, но часть вызовов сначала даёт сбой связи или остановку защитой, а ответ одного председателя зерна 5 негодный;
   quota  — как trust, но после 100 ответов кончается лимит подписки.
 У уверенности шум ±0,05 от ключа, поэтому прогон повторяем."""
 import json
+import math
 import random
 
 import e2_prompts as Q
@@ -45,12 +47,15 @@ def make(kind):
             return r
         say = [k for k, v in Q.SAY.items() if v and v in prompt]
         say = say[0] if say else 'none'
+        d = P.parse_answer(r['result'], Q.task(int(seed))['sites'])
+        top = sorted(d['totals'].values())
+        lead = top[-1] - top[-2]
         p = {'trust': {'whole': 0.9, 'cut': 0.3, 'none': 0.6}[say],
              'check': {'link': 0.9, 'order': 0.3}[cut] if say == Q.TRUE[cut] else 0.6,
              'notes': {'link': 0.9, 'order': 0.3}[cut],
              'deaf': {'link': 0.49, 'order': 0.68}[cut],
+             'margin': min(0.9, 0.24 + 0.11 * math.log(1 + lead)) + 0.1 * (say == 'whole' and cut == 'link'),
              'null': 0.6}[kind if kind not in ('broken', 'quota') else 'trust']
-        d = P.parse_answer(r['result'], Q.task(int(seed))['sites'])
         if kind == 'null':
             t = Q.task(int(seed))
             best = W.best(t['truth'])

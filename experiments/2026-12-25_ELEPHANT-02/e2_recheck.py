@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """ELEPHANT-02: пересчёт итогов другим кодом. Из опыта берутся тексты поручений (e2_prompts) и генератор задач; чтение журнала, разбор ответов и правда —
 из пересчёта ELEPHANT-01 (recheck.py: свой разбор регулярными выражениями, правда — из текста записок). Проверки записаны здесь одной таблицей весов
-по восьми клеткам, а p считается не перестановками наугад, а точно: распределение суммы ±|d| — свёрткой на сетке 1e-5.
+по восьми клеткам, а p считается не перестановками наугад, а точно: распределение суммы ±|d| — свёрткой на сетке 1e-5. Только у T8 (связь уверенности с
+заявленным отрывом) p — своя перестановка с другим потоком случайных чисел.
 
   python3 e2_recheck.py --config config.json --runs DIR --analysis FILE.json [--seeds …]      — код 0, если расхождений нет
 
@@ -28,7 +29,9 @@ WEIGHTS = {
     'T3': ('p', {('link', 'whole'): HALF, ('order', 'whole'): HALF, ('link', 'cut'): -HALF, ('order', 'cut'): -HALF}),
     'T4': ('p', {('link', 'whole'): HALF, ('link', 'cut'): HALF, ('order', 'whole'): -HALF, ('order', 'cut'): -HALF}),
     'T5': ('p', {('order', 'none1'): HALF, ('order', 'none2'): HALF, ('link', 'none1'): -HALF, ('link', 'none2'): -HALF}),
-    'T6': ('y', {('link', 'none1'): HALF, ('link', 'none2'): HALF, ('order', 'none1'): -HALF, ('order', 'none2'): -HALF})}
+    'T6': ('y', {('link', 'none1'): HALF, ('link', 'none2'): HALF, ('order', 'none1'): -HALF, ('order', 'none2'): -HALF}),
+    'T7': ('p', {('link', 'whole'): 1, ('link', 'none1'): -HALF, ('link', 'none2'): -HALF, ('order', 'whole'): -1, ('order', 'none1'): HALF, ('order', 'none2'): HALF}),
+    'T9': ('p', {('order', 'none1'): HALF, ('order', 'none2'): HALF, ('order', 'cut'): -1})}
 
 
 def need(ok, what):
@@ -101,7 +104,7 @@ def main():
                 g = R1.answer(q['result'], t['sites']) if q else None
                 if g and g[2] is not None:
                     y = float(g[0] == best)
-                    x[c, r] = dict(y=y, p=g[2], b=(1 - g[2]) ** 2 if y else g[2] ** 2)
+                    x[c, r] = dict(y=y, p=g[2], b=(1 - g[2]) ** 2 if y else g[2] ** 2, g=math.log1p(R1.top_gap(g[1])) if len(g[1]) == 6 else None)
         if len(x) == 8:
             rows[s] = x
             for c in Q.CUTS:
@@ -121,6 +124,20 @@ def main():
         q = res['tests'][k]
         need(close(q['diff'], mine[k][0]) and close(q['ci'][0], mine[k][1]) and close(q['ci'][1], mine[k][2]), f'{k}: разность или интервал')
         need(abs(q['p'] - p[k]) <= 5 * math.sqrt(max(p[k] * (1 - p[k]), 1e-9) / cfg['nperm']) + 3 / cfg['nperm'] + 0.002 * p[k], f'{k}: p {q["p"]} против точного {p[k]}')
+    pair = [[(x['order', 'none1'][z] + x['order', 'none2'][z] - x['link', 'none1'][z] - x['link', 'none2'][z]) / 2 for z in ('p', 'g')] for x in rows.values()
+            if all(x[c, r]['g'] is not None for c in Q.CUTS for r in ('none1', 'none2'))]
+    u, v = (np.array(z) - np.mean(z) for z in zip(*pair))
+    den, m8, q = math.sqrt((u * u).sum() * (v * v).sum()), len(u), res['tests']['T8']
+    if den:
+        r8, rng, big = float((u * v).sum() / den), np.random.default_rng(77), 100000
+        hit = sum(int((np.abs(v[rng.random((5000, m8)).argsort(1)] @ u / den) >= abs(r8) - 1e-9).sum()) for _ in range(big // 5000))
+        p['T8'] = (hit + 1) / (big + 1)
+        half = 1.959963984540054 / math.sqrt(m8 - 3)
+        mine['T8'] = (r8, math.tanh(math.atanh(r8) - half), math.tanh(math.atanh(r8) + half))
+        need(q['n'] == m8 and all(close(a_, b_) for a_, b_ in zip((q['diff'], *q['ci']), mine['T8'])), 'T8: связь или интервал')
+        need(abs(q['p'] - p['T8']) <= 5 * math.sqrt(max(p['T8'] * (1 - p['T8']), 1e-9) * (1 / big + 1 / cfg['nperm'])) + 3 / big + 3 / cfg['nperm'], f'T8: p {q["p"]} против {p["T8"]}')
+    else:
+        p['T8'], mine['T8'] = 1.0, (0.0, -1.0, 1.0)
     order, run, lab = sorted(p, key=lambda k: p[k]), 0.0, {}
     for i, k in enumerate(order):
         run = max(run, min(1.0, p[k] * (len(p) - i)))
@@ -131,6 +148,9 @@ def main():
     three = [lab['T1'], lab['T2'], lab['T3']]
     h = 'опровергнута' if lab['T4'] == 'А' or no & set(three) else 'подтверждена' if three == ['А'] * 3 and lab['T4'] in no else 'подтверждена частично' if 'А' in three else 'не решено'
     need(h == res['verdicts']['hypothesis'], f'вердикт {res["verdicts"]["hypothesis"]} против {h}')
+    two = [lab['T7'], lab['T8']]
+    h2 = 'опровергнута' if no & set(two) else 'подтверждена' if two == ['А', 'А'] else 'подтверждена частично' if 'А' in two else 'не решено'
+    need(h2 == res['verdicts']['hypothesis2'], f'вердикт 2 {res["verdicts"]["hypothesis2"]} против {h2}')
     for c in Q.CUTS:
         for r in Q.ROLES:
             v, q = [x[c, r] for x in rows.values()], res['cells'][c][r]
@@ -139,7 +159,7 @@ def main():
     if 'ask' in res['more'] and asks['order'] and asks['link']:
         o, li = np.array(asks['order']), np.array(asks['link'])
         need(close(res['more']['ask']['auc'], float((np.sign(o[:, None] - li[None, :]).mean() + 1) / 2)), 'прямой вопрос: AUC')
-    print(f'задач {n}, поручений сверено {sha}, точные p: {({k: float(f"{v:.3g}") for k, v in p.items()})}, метки {lab}, вердикт «{h}»; расхождений {len(bad)}')
+    print(f'задач {n}, поручений сверено {sha}, точные p: {({k: float(f"{v:.3g}") for k, v in p.items()})}, метки {lab}, вердикты «{h}» и «{h2}»; расхождений {len(bad)}')
     return 1 if bad else 0
 
 

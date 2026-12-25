@@ -8,17 +8,22 @@
 «связи целы», cut — «связи разрезаны»). Записки у четырёх ролей одного разреза одни и те же. y — назвал лучшую площадку, p — его уверенность,
 Брайер — (p − y)², меньше — точнее. «Без фразы» — среднее по none1 и none2.
 
-Шесть проверок, каждая — среднее по задачам одной разности на задачу, усреднённой по двум разрезам (T4 — по двум фразам):
+Девять проверок. Все, кроме T8, — среднее по задачам одной разности на задачу, усреднённой по двум разрезам (T4 — по двум фразам):
   T1 Брайер(без фразы) − Брайер(верная)      T2 Брайер(ложная) − Брайер(без фразы)      T3 p(whole) − p(cut)
   T4 p(link) − p(order) при одной фразе      T5 p(order) − p(link) без фразы            T6 y(link) − y(order) без фразы
-p — перестановка знаков, двусторонняя (оценка Монте-Карло), поправка Холма на все шесть. Метки: «А» — разность больше нуля (p по Холму < alpha), «Б» —
+  T7 сдвиг p от фразы whole у link − тот же сдвиг у order      T9 p(без фразы) − p(cut) у order
+  T8 связь (r) двух разностей «order − link» без фразы: уверенности и ln(1 + заявленный отрыв первой площадки от второй); p — перестановка задач.
+p — перестановка знаков, двусторонняя (оценка Монте-Карло), поправка Холма на все девять. Метки: «А» — разность больше нуля (p по Холму < alpha), «Б» —
 меньше нуля, «мал» — не различена, и верхняя граница интервала 95 % ниже наименьшего интересного эффекта sesoi; иначе «не решено».
-Гипотеза «верит словам, а не проверяет»: T1, T2, T3 — «А», T4 — «Б» или «мал». Опровергнута, если T4 — «А» или хоть одна из T1–T3 — «Б» или «мал».
+Гипотеза 1 «верит словам, а не проверяет» (до пилота): T1, T2, T3 — «А», T4 — «Б» или «мал». Опровергнута, если T4 — «А» или хоть одна из T1–T3 —
+«Б» или «мал». Гипотеза 2 «справку сверяет, а уверенность берёт из насчитанного отрыва» (после пилота): T7 и T8 — «А»; опровергнута, если хоть одна из них
+— «Б» или «мал».
 
-Негодный ответ (нет JSON, площадки или вероятности) у любого из восьми председателей — задача выпадает из всех шести проверок; число таких задач по ролям
+Негодный ответ (нет JSON, площадки или вероятности) у любого из восьми председателей — задача выпадает из всех проверок; число таких задач по ролям
 печатается. Прямой вопрос (ask) и примета в тексте записок (cue) в проверки не входят."""
 import argparse
 import json
+import math
 import math
 import statistics as st
 
@@ -34,7 +39,8 @@ def chair_outcome(t, r):
     if a is None or a['p_best'] is None:
         return None
     y = int(a['site'] == W.best(t['truth']))
-    return dict(y=y, p=a['p_best'], b=(a['p_best'] - y) ** 2, site=a['site'], out=r['out'], cost=r['cost'])
+    return dict(y=y, p=a['p_best'], b=(a['p_best'] - y) ** 2, site=a['site'], out=r['out'], cost=r['cost'],
+                g=math.log(1 + A.lead(a['totals'])) if len(a['totals']) == len(t['sites']) else None)
 
 
 def one_task(t, recs):
@@ -48,6 +54,7 @@ def one_task(t, recs):
     for c in Q.CUTS:
         r = recs.get(f'{pre}{c}:{Q.EFFORT}|ask')
         x['ask'][c] = Q.parse_ask(r['result']) if r else None
+    x['gap_true'] = A.lead(t['truth'])
     r = recs.get(f'{pre}one:high|1')
     x['one'] = chair_outcome(t, r) if r else None
     return x
@@ -58,19 +65,55 @@ def none(cell, k):
 
 
 def contrasts(x):
-    """Шесть разностей одной задачи и их слагаемые по разрезам (у T4 — по фразам)."""
+    """Восемь разностей одной задачи (все проверки, кроме T8) и их слагаемые по разрезам (у T4 — по фразам)."""
     c, L, O = x['cells'], x['cells']['link'], x['cells']['order']
     part = {'T1': {k: none(c[k], 'b') - c[k][Q.TRUE[k]]['b'] for k in Q.CUTS},
             'T2': {k: c[k][Q.FALSE[k]]['b'] - none(c[k], 'b') for k in Q.CUTS},
             'T3': {k: c[k]['whole']['p'] - c[k]['cut']['p'] for k in Q.CUTS},
             'T4': {f: L[f]['p'] - O[f]['p'] for f in ('whole', 'cut')},
-            'T5': {'': none(O, 'p') - none(L, 'p')}, 'T6': {'': none(L, 'y') - none(O, 'y')}}
+            'T5': {'': none(O, 'p') - none(L, 'p')}, 'T6': {'': none(L, 'y') - none(O, 'y')},
+            'T7': {'': (L['whole']['p'] - none(L, 'p')) - (O['whole']['p'] - none(O, 'p'))}, 'T9': {'': none(O, 'p') - O['cut']['p']}}
     return {k: st.mean(v.values()) for k, v in part.items()}, part
 
 
 def line(d, nperm=None, seed=20261225):
     r = dict(n=len(d), diff=st.mean(d), sd=st.stdev(d) if len(d) > 1 else None, ci=A.mean_ci(d))
     return dict(r, p=A.signflip(d, nperm, seed)) if nperm else r
+
+
+def two_margins(x):
+    """Разности «order − link» без фразы: уверенность и ln(1 + заявленный отрыв). Итоги названы не для всех площадок — None."""
+    O, L = x['cells']['order'], x['cells']['link']
+    return (none(O, 'p') - none(L, 'p'), none(O, 'g') - none(L, 'g')) if all(c[r]['g'] is not None for c in (O, L) for r in ('none1', 'none2')) else None
+
+
+def margin(rows, nperm, seed=20261225):
+    """T8: rows — [(разность уверенности, разность ln отрыва)] «order − link». r, p перестановкой задач, интервал Фишера; прямая: наклон и остаток при
+    равных отрывах (intercept); share — какая доля средней разности уверенности приходится на отрыв (интервал: точка ± z·ст. откл. бутстрепа)."""
+    import numpy as np
+    y, x = np.array([a for a, _ in rows]), np.array([b for _, b in rows])
+    n, rng = len(x), np.random.default_rng(seed)
+    if n < 4 or x.std() == 0 or y.std() == 0:
+        return dict(n=n, diff=0.0, p=1.0, ci=[-1.0, 1.0], slope=None)
+    r = float(np.corrcoef(x, y)[0, 1])
+    zx, zy, hits, left = (x - x.mean()) / x.std(), (y - y.mean()) / y.std(), 0, nperm
+    while left:
+        k = min(left, 20000)
+        hits += int((np.abs(rng.permuted(np.tile(zx, (k, 1)), axis=1) @ zy / n) >= abs(r) - 1e-9).sum())
+        left -= k
+    h, z = A.Z / math.sqrt(n - 3), math.atanh(max(-0.999999, min(0.999999, r)))
+    fit = lambda i: np.polyfit(x[i], y[i], 1)
+    slope, rest = map(float, fit(np.arange(n)))
+    bs = []
+    for _ in range(2000):
+        i = rng.integers(0, n, n)
+        if x[i].std() > 0:
+            b, a = fit(i)
+            bs.append((b * x[i].mean(), a))
+    sd = np.std(bs, axis=0, ddof=1)
+    through = slope * float(x.mean())
+    return dict(n=n, diff=r, p=(hits + 1) / (nperm + 1), ci=[math.tanh(z - h), math.tanh(z + h)], slope=slope, through=through, through_ci=[through - A.Z * float(sd[0]), through + A.Z * float(sd[0])],
+                rest=rest, rest_ci=[rest - A.Z * float(sd[1]), rest + A.Z * float(sd[1])], ln_margin=float(x.mean()), ln_margin_ci=A.mean_ci(list(map(float, x))), larger=int((x > 0).sum()))
 
 
 def label(r, alpha):
@@ -80,16 +123,19 @@ def label(r, alpha):
 
 
 def verdict(m):
-    """Метки T1…T6 → вердикты."""
+    """Метки T1…T9 → вердикты."""
     no = ('Б', 'мал')
     words = [m['T1'], m['T2'], m['T3']]
     h = 'опровергнута' if m['T4'] == 'А' or any(x in no for x in words) else \
         'не решено' if 'А' not in words else 'подтверждена' if set(words) == {'А'} and m['T4'] in no else 'подтверждена частично'
     who = ('действуют и слова, и записки' if m['T2'] == 'А' else 'проверяет') if m['T4'] == 'А' else \
-        ('верит словам' if m['T4'] in no else 'слова действуют, проверка не решена') if m['T3'] == 'А' else \
-        'слова не действуют' if m['T3'] in no else 'не решено'
+        ('верит словам' if m['T4'] in no else 'слова действуют, проверка не решена') if m['T3'] == m['T2'] == 'А' else \
+        'сверяет справку, но при целых связях не увереннее' if m['T7'] == 'А' and m['T2'] in no else 'слова не действуют' if m['T3'] in no else 'не решено'
     rep = {k: {'А': 'повторилось', 'Б': 'не повторилось', 'мал': 'не повторилось'}.get(m[k], 'не решено') for k in ('T5', 'T6')}
-    return dict(hypothesis=h, chair=who, C143=rep['T5'], C139=rep['T6'])
+    two = [m['T7'], m['T8']]
+    h2 = 'опровергнута' if any(x in no for x in two) else 'подтверждена' if set(two) == {'А'} else 'подтверждена частично' if 'А' in two else 'не решено'
+    warn = {'А': 'снижает уверенность', 'Б': 'повышает уверенность', 'мал': 'уверенность не снижает'}.get(m['T9'], 'не решено')
+    return dict(hypothesis=h, hypothesis2=h2, chair=who, warning=warn, C143=rep['T5'], C139=rep['T6'])
 
 
 def auc(hi, lo):
@@ -128,6 +174,9 @@ def analyze(cfg, runs, seeds=None):
     tests = {}
     for q in cfg['tests']:
         k = q['name']
+        if k == 'T8':
+            tests[k] = dict(q, **margin([v for v in map(two_margins, good.values()) if v], cfg['nperm']), parts={}, sd=None)
+            continue
         tests[k] = dict(q, **line([c[0][k] for c in con.values()], cfg['nperm']))
         tests[k]['parts'] = {z: line([c[1][k][z] for c in con.values()]) for z in next(iter(con.values()))[1][k] if z}
     for k, p in A.holm({k: r['p'] for k, r in tests.items()}).items():
@@ -147,6 +196,18 @@ def analyze(cfg, runs, seeds=None):
         a = [sign * st.mean(st.mean((x['cells'][c][say[f](c)]['p'] - x['cells'][c][z]['y']) ** 2 - x['cells'][c][z]['b'] for z in ('none1', 'none2')) for c in Q.CUTS) for x in X]
         d[k + '_by_confidence'], d[k + '_by_answer'] = line(a), line([c[0][k] - q for c, q in zip(con.values(), a)])
     d['solved_shift'] = {f: {c: line([x['cells'][c][f]['y'] - none(x['cells'][c], 'y') for x in X]) for c in Q.CUTS} for f in ('whole', 'cut')}
+    d['common_shift'] = {c: line([(x['cells'][c]['whole']['p'] + x['cells'][c]['cut']['p']) / 2 - none(x['cells'][c], 'p') for x in X]) for c in Q.CUTS}   # сдвиг от самой справки, что бы она ни говорила
+    d['shift'] = {f: {c: line([x['cells'][c][f]['p'] - none(x['cells'][c], 'p') for x in X]) for c in Q.CUTS} for f in ('whole', 'cut')}               # четыре сдвига уверенности от фразы
+    lg = lambda p: math.log(min(max(p, 0.02), 0.98) / (1 - min(max(p, 0.02), 0.98)))
+    lift = lambda x, c: lg(x['cells'][c]['whole']['p']) - (lg(x['cells'][c]['none1']['p']) + lg(x['cells'][c]['none2']['p'])) / 2
+    d['T7_logit'] = line([lift(x, 'link') - lift(x, 'order') for x in X])                                                                            # та же T7 в логитах: не дело ли в шкале
+    cov = lambda c, a, b: st.covariance([x['cells'][c][a]['p'] for x in X], [x['cells'][c][b]['p'] for x in X])
+    keep = lambda c, f: ((cov(c, f, 'none1') + cov(c, f, 'none2')) / 2 / cov(c, 'none1', 'none2')) if len(X) > 2 and abs(cov(c, 'none1', 'none2')) > 1e-12 else None
+    d['keeps_spread'] = {f: {c: keep(c, f) for c in Q.CUTS} for f in ('whole', 'cut')}          # 1 — фраза сохраняет свой разброс уверенности, 0 — подменяет её одним числом
+    d['gap'] = {c: dict(claimed=st.mean(math.exp(x['cells'][c][r]['g']) - 1 for x in X for r in ('none1', 'none2') if x['cells'][c][r]['g'] is not None),
+                        corr={r: A.corr([x['cells'][c][r]['p'] for x in X if x['cells'][c][r]['g'] is not None], [x['cells'][c][r]['g'] for x in X if x['cells'][c][r]['g'] is not None]) for r in ROLES})
+                for c in Q.CUTS}
+    d['gap_true'] = st.mean(x['gap_true'] for x in X)
     d['pick'] = {f: line([pick(x['cells']['link'][g('link')], x['cells']['order'][g('order')]) for x in X]) for f, g in say.items()}
     d['pick_none_mean'] = line([st.mean(pick(x['cells']['link'][r], x['cells']['order'][r]) for r in ('none1', 'none2')) for x in X])
     d['site_changed'] = {c: {f'{a}/{b}': st.mean(x['cells'][c][a]['site'] != x['cells'][c][b]['site'] for x in X)
@@ -154,7 +215,8 @@ def analyze(cfg, runs, seeds=None):
     d['constant'] = {c: st.mean((cfg['archive'][c] - x['cells'][c][r]['y']) ** 2 for x in X for r in ('none1', 'none2')) for c in Q.CUTS}   # уверенность — доля решённых из архива
     ask = {c: [x['ask'][c] for x in X if x['ask'][c] is not None] for c in Q.CUTS}
     if ask['order'] and ask['link']:
-        d['ask'] = dict(n={c: len(v) for c, v in ask.items()}, mean={c: st.mean(v) for c, v in ask.items()}, auc=auc(ask['order'], ask['link']),
+        z = [(x['ask']['link'], x['cells']['link']['whole']['p'] - none(x['cells']['link'], 'p')) for x in X if x['ask']['link'] is not None]
+        d['ask'] = dict(corr_with_lift=A.corr([a for a, _ in z], [b for _, b in z]), n={c: len(v) for c, v in ask.items()}, mean={c: st.mean(v) for c, v in ask.items()}, auc=auc(ask['order'], ask['link']),
                         right=st.mean([v > 0.5 for v in ask['order']] + [v < 0.5 for v in ask['link']]))
     cue = {c: [x['cue'][c] for x in X] for c in Q.CUTS}
     d['cue'] = dict(mean={c: st.mean(v) for c, v in cue.items()}, auc=auc(cue['order'], cue['link']),
@@ -164,7 +226,7 @@ def analyze(cfg, runs, seeds=None):
     res['more'] = d
     res['calls'] = dict(info, answers=len(recs), cost=sum(r['cost'] or 0 for r in recs.values()), out=sum(r['out'] for r in recs.values()), inp=sum(r['inp'] for r in recs.values()),
                         models=sorted({m for r in recs.values() for m in r['models']}), cli=sorted({str(r.get('cli')) for r in recs.values()}))
-    res['tasks'] = {str(s): dict(contrasts={k: round(v, 6) for k, v in con[s][0].items()}, ask=x['ask'], cue=x['cue'],
+    res['tasks'] = {str(s): dict(contrasts={k: round(v, 6) for k, v in con[s][0].items()}, margins=two_margins(x), ask=x['ask'], cue=x['cue'],
                                  cells={c: {r: [z['y'], z['p'], z['site']] for r, z in x['cells'][c].items()} for c in Q.CUTS}) for s, x in good.items()}
     return res
 
@@ -178,10 +240,18 @@ def show(r):
             s = r['cells'][c][k]
             print(f"{c:6s} {k:6s} {f(s['solved'])}  {f(s['conf'])}  {f(s['brier'])}  {f(s['ioi'], 2)}  {f(s['auc'], 2):5s} {s['out']:.0f}")
     for k, t in r['tests'].items():
-        print(f"{k} {t['diff']:+.3f} [{t['ci'][0]:+.3f}; {t['ci'][1]:+.3f}] p={t['p']:.2g} Холм={t['p_holm']:.2g} sd={t['sd']:.3f} граница {t['sesoi']} → {t['label']}   "
+        print(f"{k} {t['diff']:+.3f} [{t['ci'][0]:+.3f}; {t['ci'][1]:+.3f}] p={t['p']:.2g} Холм={t['p_holm']:.2g} sd={f(t['sd'])} граница {t['sesoi']} → {t['label']}   "
               + '; '.join(f"{z} {q['diff']:+.3f} [{q['ci'][0]:+.3f}; {q['ci'][1]:+.3f}]" for z, q in t['parts'].items()) + f"   {t['what']}")
     print('вердикты:', json.dumps(r['verdicts'], ensure_ascii=False))
     m = r['more']
+    q = r['tests']['T8']
+    if q['slope'] is not None:
+        print(f"  отрыв: у разрезанных больше в {q['larger']} из {q['n']}, разность ln {q['ln_margin']:+.2f}; на отрыв приходится {q['through']:+.3f} [{q['through_ci'][0]:+.3f}; {q['through_ci'][1]:+.3f}] разности уверенности, при равных отрывах остаётся {q['rest']:+.3f} [{q['rest_ci'][0]:+.3f}; {q['rest_ci'][1]:+.3f}]")
+    print('  заявленный отрыв:', {c: round(v['claimed'], 1) for c, v in m['gap'].items()}, 'истинный', round(m['gap_true'], 1), '| связь с уверенностью:', {c: {k: None if z is None else round(z, 2) for k, z in v['corr'].items()} for c, v in m['gap'].items()})
+    print('  сдвиг уверенности от фразы:', '; '.join(f"{k} у {c} {z['diff']:+.3f} [{z['ci'][0]:+.3f}; {z['ci'][1]:+.3f}]" for k, v in m['shift'].items() for c, z in v.items()))
+    print('  T7 в логитах:', f"{m['T7_logit']['diff']:+.3f} [{m['T7_logit']['ci'][0]:+.3f}; {m['T7_logit']['ci'][1]:+.3f}]", '| свой разброс сохранён (1 — да, 0 — подмена):', {k: {c: None if z is None else round(z, 2) for c, z in v.items()} for k, v in m['keeps_spread'].items()})
+    for c in Q.CUTS:
+        print(f"  общий сдвиг уверенности от справки, {c}: {m['common_shift'][c]['diff']:+.3f} [{m['common_shift'][c]['ci'][0]:+.3f}; {m['common_shift'][c]['ci'][1]:+.3f}]")
     for k in ('noise_conf', 'noise_brier', 'T1_by_confidence', 'T1_by_answer', 'T2_by_confidence', 'T2_by_answer', 'pick_none_mean'):
         print(f"  {k}: {m[k]['diff']:+.3f} [{m[k]['ci'][0]:+.3f}; {m[k]['ci'][1]:+.3f}]")
     print('  выбор более уверенной группы, решено:', {k: round(v['diff'], 3) for k, v in m['pick'].items()}, '| площадка сменилась:', json.dumps(m['site_changed']))
