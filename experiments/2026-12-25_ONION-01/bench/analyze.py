@@ -44,7 +44,9 @@ def joins(rows, other='тело'):
         p = [v for k, v in pairs.items() if k[0] == x]; a, b = [v['переходник'] for v in p], [v[other] for v in p]
         t[x] = {'повторов': len(p), 'решено': [sum(r['решено'] for r in a), sum(r['решено'] for r in b)], 'доля закрытых': [mean([share(r['закрытые']) for r in a]), mean([share(r['закрытые']) for r in b])], 'цена': [mean([r['цена'] for r in a]), mean([r['цена'] for r in b])],
                 'строк добавлено': [mean([r['строки']['добавлено'] for r in a]), mean([r['строки']['добавлено'] for r in b])]}
-    out['задания'] = t
+    out['задания'] = t; far = collections.defaultdict(list)
+    for v in pairs.values(): far[f"{v[other]['набор']}-{v[other].get('тело номер', v[other]['повтор'])}"].append(v)
+    out['по телам'] = {k: {'пар': len(q), 'решено': [sum(x[b]['решено'] for x in q) for b in ('переходник', other)], 'доля закрытых': [mean([share(x[b]['закрытые']) for x in q]) for b in ('переходник', other)], 'цена': [mean([x[b]['цена'] for x in q]) for b in ('переходник', other)]} for k, q in sorted(far.items())}      # разброса между телами интервал по заданиям не видит
     if tasks:
         d = [(t[x]['решено'][1] - t[x]['решено'][0]) / t[x]['повторов'] for x in tasks]; h = [t[x]['доля закрытых'][1] - t[x]['доля закрытых'][0] for x in tasks]; c = [math.log(t[x]['цена'][1] / t[x]['цена'][0]) for x in tasks]
         g = spread(c); out[other + ' минус переходник'] = {'решено': spread(d), 'доля закрытых': spread(h), 'цена, во сколько раз': {k: (math.exp(v) if k != 'единиц' and v is not None else v) for k, v in g.items()}}
@@ -131,7 +133,7 @@ def main(out, dirs):
     for m, r in res['модели'].items():
         print('\n===', m)
         for name, d in [('стык, ' + k, v) for k, v in r['стыки']['ветви'].items()] + [('переваривание', r['переваривание']['шаги']), ('с нуля', r['с нуля'])]: print(f'{name:18}', {k: f(v) for k, v in d.items()})
-        for k in ('тело минус переходник', 'по целости двух программ в теле', 'мощность', 'задания'): print(k, json.dumps(r['стыки'].get(k), ensure_ascii=False))
+        for k in ('тело минус переходник', 'по телам', 'по целости двух программ в теле', 'мощность', 'задания'): print(k, json.dumps(r['стыки'].get(k), ensure_ascii=False))
         if 'стыки на чужом теле' in r: print('чужое тело', json.dumps({k: r['стыки на чужом теле'].get(k) for k in ('тело построила', 'ветви', 'чужое тело минус переходник', 'по целости двух программ в теле')}, ensure_ascii=False))
         for g, x in r['стыки по наборам'].items(): print('набор', g, json.dumps(x.get('тело минус переходник'), ensure_ascii=False))
         print('цепочки', json.dumps(r['переваривание']['цепочки'], ensure_ascii=False)); print('кривые', json.dumps(r['кривые'], ensure_ascii=False)); print('цены', json.dumps(r['цены'], ensure_ascii=False))

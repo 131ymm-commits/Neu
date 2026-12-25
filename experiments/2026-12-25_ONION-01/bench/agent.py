@@ -90,8 +90,8 @@ def run(client, purse, model, who, task, tools, max_calls=60, max_cost=0.25, max
     t0 = time.monotonic(); used = 0; told = set()
 
     def start(text):
-        """Новый счёт. upper - вход в токенах с запасом (байт на токен) для кошелька; guess - ожидаемый (2,5 байта на токен) для пределов прогона."""
-        rec['счетов'] += 1; n = base + len(text.encode()); return [{'role': 'user', 'content': text}], n, n * 2 // 5
+        """Новый счёт. upper - вход в токенах с запасом (байт на токен) для кошелька; guess - ожидаемый (2 байта на токен; счёт токенов 25.12.2026: исходники и справка 2,5-3, примеры 1,6-2,8) для пределов прогона."""
+        rec['счетов'] += 1; n = base + len(text.encode()); return [{'role': 'user', 'content': text}], n, n // 2
 
     messages, upper, guess = start(task)
     try:
@@ -117,7 +117,7 @@ def run(client, purse, model, who, task, tools, max_calls=60, max_cost=0.25, max
                     except (KeyError, TypeError, ValueError) as e: txt, bad = f'bad input: {type(e).__name__} {e}', True
                 results.append({'type': 'tool_result', 'tool_use_id': b.id, 'content': visible(txt) or '(no output)', **({'is_error': True} if bad else {})})
             content = results or [{'type': 'text', 'text': 'Your last message was cut off at the output limit. Go on.'}]
-            context = sum(u.values()); size = len(json.dumps(content, ensure_ascii=False).encode()) + 500; upper, guess = context + size, context + size * 2 // 5
+            context = sum(u.values()); size = len(json.dumps(content, ensure_ascii=False).encode()) + 500; upper, guess = context + size, context + size // 2
             if used >= max_calls: rec['конец'] = 'предел вызовов инструментов'; break
             if guess > max_context:
                 old += clean(messages) + [{'role': 'счёт полон', 'content': content}]

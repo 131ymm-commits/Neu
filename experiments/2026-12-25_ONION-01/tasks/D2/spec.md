@@ -21,6 +21,6 @@ Both files are read as `csvtomd FILE.csv` reads them; `-p` and `-d` are the opti
 
 - 0, and nothing is printed: both tables have the same lines.
 - 1: there are differences.
-- 2, and nothing is printed: a file is missing or empty, or COLUMN is not in the headers of both files.
+- 2, and nothing is printed: a file is missing or empty, or COLUMN is missing from at least one of the two headers.
 
 Standard error is not checked.
