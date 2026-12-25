@@ -175,7 +175,7 @@ finally: shutil.rmtree(d)
 # --- задания раннера: сумма пределов вызовов равна LIMIT, который видит общий счётчик; общий счётчик складывает всё
 import re, subprocess, total as Q
 JOBS = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/jobs'
-for f in ('probe', 'micro', 'build', 'join'):
+for f in ('probe', 'micro', 'build', 'join1', 'join2'):
     s = open(f'{JOBS}/{f}.sh', encoding='utf-8').read(); near(float(re.search(r'LIMIT=([\d.]+);', s)[1]), round(sum(map(float, re.findall(r'--limit ([\d.]+)', s))), 6), f'{f}.sh: сумма пределов')
 d = tempfile.mkdtemp(prefix='onion-test-')
 try:
