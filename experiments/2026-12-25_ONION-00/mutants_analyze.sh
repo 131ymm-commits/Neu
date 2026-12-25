@@ -31,6 +31,12 @@ s/groups(A\['m'\]\[s\])/groups(A['b'][s])/
 s/bodies = np.bincount(gb, minlength=G)/bodies = c/
 s/k = fams >= min_fam/k = fams >= 1/
 s/(n \* (f & ca)).sum()/(n * f).sum()/
+s/('та же функция у других, тело другое', ~dup & same)/('та же функция у других, тело другое', same)/
+s/left & E\['lib'\])/~dup \& E['lib'])/
+s/('без R8', ~r8)/('без R8', r8)/
+s/единиц=q(V\['своё'\]\[clear\])/единиц=q(V['своё'])/
+s/multi_flag(o, st, fam_id\[app\[ca\]\])\[g\]; left/multi_flag(o, st, app[ca])[g]; left/
+s/своё=E\['mine'\]/своё=E['rare']/
 M
 echo "мутантов $n, непойманных или негодных: $(grep -vc '^пойман' "$1")" | tee -a "$1"
 rm -rf "$W"; exit $bad

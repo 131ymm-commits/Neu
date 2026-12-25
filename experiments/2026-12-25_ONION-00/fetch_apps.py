@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """ONION-00: случайная выборка открытых приложений Android из каталога F-Droid и отпечатки их кода.
-Вызов: fetch_apps.py <рабочая папка> <dexhash> --n 400 --seed 20261225 [--workers 4] [--max-mb 80]
+Вызов: fetch_apps.py <рабочая папка> <dexhash> --n 400 --seed 20261225 [--workers 4] [--max-mb 80] [--list apps.json]
+С --list берутся те же файлы, что в готовом apps.json (имя и сумма sha256), каталог не читается: повтор на той же выборке.
 Пишет в рабочую папку: catalog.json (сколько в каталоге программ по видам и лицензиям), apps.json (по строке на приложение),
 h/<номер>.bin и .cls (отпечатки), dex/<номер>/ (файлы DEX — для поиска имён). Сами APK удаляются.
 Ничего из скачанного не исполняется: APK читается как архив zip, DEX — своим разборщиком. Сбои не прячутся: каждый — строка в apps.json."""
@@ -44,9 +45,10 @@ def one(job):
                    res_bytes=sum(x.file_size for x in rest if x.filename.startswith('res/') or x.filename == 'resources.arsc'),
                    assets_bytes=sum(x.file_size for x in rest if x.filename.startswith('assets/')),
                    other_bytes=sum(x.file_size for x in rest if not x.filename.startswith(('res/', 'assets/')) and x.filename != 'resources.arsc'))
-        d = os.path.join(wd, 'dex', str(i)); os.makedirs(d, exist_ok=True); fs = []
+        d = os.path.join(wd, 'dex', str(i)); os.makedirs(d, exist_ok=True); fs = []; app['r8'] = app['d8'] = False
         for x in dex:
-            q = os.path.join(d, x.filename); open(q, 'wb').write(z.read(x)); fs.append(q)
+            q = os.path.join(d, x.filename); raw = z.read(x); open(q, 'wb').write(raw); fs.append(q)
+            app['r8'] |= b'~~R8{' in raw; app['d8'] |= b'~~D8{' in raw   # метка сборщика: R8 сжимает и оптимизирует, D8 только переводит
         if not fs: raise ValueError('в APK нет DEX')
         r = subprocess.run([dx, os.path.join(wd, 'h', str(i))] + fs, capture_output=True, text=True)
         if r.returncode: raise ValueError('разбор DEX: ' + r.stderr.strip()[:200])
@@ -60,9 +62,13 @@ def one(job):
 
 def main():
     a = argparse.ArgumentParser(); a.add_argument('wd'); a.add_argument('dx'); a.add_argument('--n', type=int, required=True); a.add_argument('--seed', type=int, required=True)
-    a.add_argument('--workers', type=int, default=4); a.add_argument('--max-mb', type=float, default=80); a = a.parse_args()
+    a.add_argument('--workers', type=int, default=4); a.add_argument('--max-mb', type=float, default=80); a.add_argument('--list'); a = a.parse_args()
     for d in ('apk', 'h', 'dex'): os.makedirs(os.path.join(a.wd, d), exist_ok=True)
-    t0 = time.time(); raw = get(REPO + '/index-v2.json'); idx = json.loads(raw); pk = idx['packages']
+    t0 = time.time()
+    if a.list:
+        take = [{k: r[k] for k in ('id', 'version', 'code', 'file', 'sha256', 'size', 'license', 'categories', 'updated')} for r in json.load(open(a.list))][:a.n]
+        print(f'по готовому списку: {len(take)}', flush=True); return load(a, take, t0)
+    raw = get(REPO + '/index-v2.json'); idx = json.loads(raw); pk = idx['packages']
     live, big = [], 0; cat_all, cat_live, lic_live = collections.Counter(), collections.Counter(), collections.Counter()
     for name in sorted(pk):
         md, vs = pk[name]['metadata'], pk[name]['versions']; cats = md.get('categories') or ['(нет)']; cat_all.update(cats)
@@ -76,7 +82,9 @@ def main():
                виды_все=dict(cat_all.most_common()), виды_живые=dict(cat_live.most_common()), лицензии_живые=dict(lic_live.most_common()), n=a.n, seed=a.seed)
     json.dump(cat, open(os.path.join(a.wd, 'catalog.json'), 'w'), ensure_ascii=False, indent=1)
     print(f"каталог: программ {len(pk)}, живых {len(live) + big}, крупнее {a.max_mb:g} МБ {big}; {time.time() - t0:.0f} с", flush=True)
-    random.Random(a.seed).shuffle(live); take = live[:a.n]
+    random.Random(a.seed).shuffle(live); load(a, live[:a.n], t0)
+
+def load(a, take, t0):
     with ThreadPoolExecutor(a.workers) as ex:
         out = []
         for k, r in enumerate(ex.map(one, [(i, x, a.wd, a.dx) for i, x in enumerate(take)])):

@@ -124,8 +124,21 @@ def level(A, h, T, fam_id, N, roots, organs, full, perms):
         c = sum(x.astype(int) for x in P.values())
         R['органы'][organ] = dict(реализаций_встретилось=sum(bool(x.any()) for x in P.values()), доля_приложений_хоть_одна=round(float((c >= 1).mean()), 4), доля_приложений_две_и_больше=round(float((c >= 2).mean()), 4),
                                   по_реализациям={v: int(x.sum()) for v, x in sorted(P.items(), key=lambda t: -t[1].sum()) if x.any()})
-    R['_для_примеров'] = dict(clear=clear, g=g, app=app, own=own & dup, two=dup & (nroots[g] >= 2), st=st, o=o, hash=A[h][s])
+    R['_для_примеров'] = dict(clear=clear, ren=ren, n=n, dup=dup, lib=lib, rare=rare, unk=unk, mine=own, g=g, app=app, own=own & dup, two=dup & (nroots[g] >= 2), st=st, o=o, hash=A[h][s])
     return R
+
+def steps(A, E, T, fam_id, N, r8):
+    """добавлено после данных: из чего складывается повтор (ступени), сколько своего кода в единицах, сборки с R8 и без"""
+    app, n, clear, dup = E['app'], E['n'], E['clear'], E['dup']; ca = clear[app]; m = A['m'][A['n'] >= T][ca]; o, st, g = groups(m)
+    same = np.zeros(len(app), bool); same[ca] = multi_flag(o, st, fam_id[app[ca]])[g]; left = ~dup & ~same
+    L = (('точная копия есть у других', dup), ('та же функция у других, тело другое', ~dup & same), ('общая библиотека, повтора нет', left & E['lib']), ('своё, повтора нет', left & E['mine']), ('прочее', left & ~E['lib'] & ~E['mine']))
+    vol = lambda f: np.bincount(app, n * f, N); tot = vol(np.ones(len(app))); kinds = dict(общие_библиотеки=E['lib'], своё=E['mine'], редкое=E['rare'], неопознанное=E['unk']); V = {k: vol(f) for k, f in kinds.items()}; Vd, Vm = vol(dup), vol(same)
+    own_m = np.bincount(app, E['mine'], N); R = dict(ступени_в_читаемых={k: dict(всего=round(float((n * (f & ca)).sum() / (n * ca).sum()), 4), в_приложении=q((vol(f) / tot)[clear])) for k, f in L})
+    R['своё_в_единицах'] = dict(единиц=q(V['своё'][clear]), методов=q(own_m[clear])); R['по_сборке'] = {}
+    for nm, k in (('R8', r8), ('без R8', ~r8), ('R8, читаемые', r8 & clear), ('без R8, читаемые', ~r8 & clear)):
+        if k.sum() > 1: R['по_сборке'][nm] = dict(приложений=int(k.sum()), единиц=q(tot[k]), повтор_B=q((Vd / tot)[k]), переименовано=q(E['ren'][k]), **{x: q((v / tot)[k]) for x, v in V.items()}, своё_в_единицах=q(V['своё'][k]))
+    rows = [dict(единиц=int(tot[i]), **{x: int(v[i]) for x, v in V.items()}, повтор_B=int(Vd[i]), повтор_M=int(Vm[i]) if clear[i] else None, методов_своих=int(own_m[i]), переименовано=round(float(E['ren'][i]), 4), читаемое=bool(clear[i]), r8=bool(r8[i])) for i in range(N)]
+    return R, rows
 
 def native(apps, fam_id):
     so = collections.defaultdict(set); names = collections.defaultdict(lambda: [0, 0])
@@ -161,9 +174,11 @@ def run(wd, organs, dx=None, perms=200, min_fam=10):
     A, roots = load_all(wd, apps); assert sum(d['methods'] for r in apps for d in r['dex_parsed']) == len(A['n']) and sum(d['units'] for r in apps for d in r['dex_parsed']) == int(A['n'].sum()), 'записи не сошлись с разборщиком'
     out = dict(приложений_взято=len(allapps), приложений_разобрано=N, семейств=len(fi), сбои=[dict(id=r['id'], error=r['error']) for r in allapps if not r['ok']], методов=len(A['n']), единиц=int(A['n'].sum()), T=T0)
     main = level(A, 'b', T0, fam_id, N, roots, organs, True, perms)
-    ex = examples(main, wd, apps, dx, 20261225) if dx else None; clear = main.pop('_для_примеров')['clear']
+    ex = examples(main, wd, apps, dx, 20261225) if dx else None; E = main.pop('_для_примеров'); clear = E['clear']
     out['B'] = main; strict = level(A, 'a', T0, fam_id, N, roots, organs, True, perms); strict.pop('_для_примеров'); out['A'] = {k: strict[k] for k in ('доля_повтора_в_приложении', 'доля_повтора_всего', 'уникального_всего', 'кривая_усвоения')}
     out['по_имени'] = named(A, T0, fam_id, clear, perms, min_fam) if clear.sum() > 1 else None
+    if clear.sum() > 1 and all('r8' in r for r in apps):
+        out['ступени'], rows = steps(A, E, T0, fam_id, N, np.array([r['r8'] for r in apps])); out['_по_приложениям'] = [dict(id=r['id'], **x) for r, x in zip(apps, rows)]
     out['чувствительность'] = {f'{h.upper()}, T={T}': level(A, h, T, fam_id, N, roots, organs, False, perms) for h in 'ba' for T in TS if T != T0}
     out['машинный_код'] = native(apps, fam_id)
     out['размеры_МБ'] = {k: q([r[f] / 1e6 for r in apps]) for k, f in (('APK', 'apk_bytes'), ('dex', 'dex_bytes'), ('ресурсы', 'res_bytes'), ('assets', 'assets_bytes'), ('прочее', 'other_bytes'))}
@@ -172,5 +187,7 @@ def run(wd, organs, dx=None, perms=200, min_fam=10):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('wd'); p.add_argument('organs'); p.add_argument('out'); p.add_argument('--dexhash'); p.add_argument('--perms', type=int, default=200); a = p.parse_args()
-    r = run(a.wd, json.load(open(a.organs)), a.dexhash, a.perms); json.dump(r, open(a.out, 'w'), ensure_ascii=False, indent=1)
+    r = run(a.wd, json.load(open(a.organs)), a.dexhash, a.perms); rows = r.pop('_по_приложениям', None)
+    if rows: open(os.path.join(os.path.dirname(os.path.abspath(a.out)), 'per_app.json'), 'w').write('[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in rows) + '\n]\n')
+    json.dump(r, open(a.out, 'w'), ensure_ascii=False, indent=1)
     b = r['B']; print(json.dumps({k: b[k] for k in ('доля_повтора_в_приложении', 'доля_повтора_всего', 'уникального_всего', 'кривая_усвоения', 'состав_читаемых', 'своё_в_читаемых')} | dict(по_имени=r['по_имени']), ensure_ascii=False, indent=1))

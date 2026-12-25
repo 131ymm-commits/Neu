@@ -1,11 +1,11 @@
 #!/bin/bash
 # ONION-00: замер повторов кода в открытых приложениях Android. Описательный, вердикта нет (PLAN.md).
-# Вызов: bash jobs/onion00.sh <папка вывода> <сколько приложений> <seed>
+# Вызов: bash jobs/onion00.sh <папка вывода> <сколько приложений> <seed> [<готовый apps.json — взять те же файлы>]
 # Шаги: сборка разборщика -> контроли на настоящем компиляторе -> выборка F-Droid -> проверка разборщика и его мутанты ->
 # сверка с dexdump -> проверка разбора и её мутанты -> разбор. После первой ошибки остальные шаги не идут; код выхода 1.
 # APK и DEX в репозиторий не попадают: только сводка, список приложений и журнал.
 set -euo pipefail
-OUT="$(realpath "$1")"; N="$2"; SEED="$3"
+OUT="$(realpath "$1")"; N="$2"; SEED="$3"; LIST=(); [ -n "${4:-}" ] && LIST=(--list "$(realpath "$4")")
 D="$(cd "$(dirname "$0")/.." && pwd)"; W="$(mktemp -d)"
 BT="$(ls -d "${ANDROID_HOME:-/usr/local/lib/android/sdk}"/build-tools/*/ | sort -V | tail -1)"
 {
@@ -36,7 +36,7 @@ P
   done; return $r; }
 step "сборка разборщика" gcc -O2 -Wall -Wextra -Werror -o "$W/dexhash" "$D/dexhash.c"
 step "контроли на компиляторе" to_file "$OUT/controls.txt" python3 "$D/controls/make_controls.py" "$BT/d8" "$W/dexhash" "$W/ctl" "$OUT/controls.json"
-step "выборка" python3 -u "$D/fetch_apps.py" "$W/w" "$W/dexhash" --n "$N" --seed "$SEED"
+step "выборка" python3 -u "$D/fetch_apps.py" "$W/w" "$W/dexhash" --n "$N" --seed "$SEED" "${LIST[@]}"
 S=""; [ "$fail" = 0 ] && S="$(smallest)"
 step "проверка разборщика" to_file "$OUT/test_dexhash.txt" python3 -I "$D/test_dexhash.py" "$W/dexhash" "$S" "$OUT/test_dexhash.json"
 step "мутанты разборщика" bash "$D/mutants_dexhash.sh" "$S" "$OUT/mutants_dexhash.txt"

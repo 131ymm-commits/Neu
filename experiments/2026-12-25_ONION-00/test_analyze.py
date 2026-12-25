@@ -23,7 +23,7 @@ def build(wd, apps):
         cl = sorted({m[0] for m in ms}); ix = {c: k for k, c in enumerate(cl)}
         open(os.path.join(wd, 'h', f'{i}.cls'), 'w').write(''.join(c + '\n' for c in cl))
         open(os.path.join(wd, 'h', f'{i}.bin'), 'wb').write(b''.join(struct.pack('<IIQQQ', ix[m[0]], m[1], m[2], m[3], nm(m)) for m in ms))
-        rows.append(dict(id=aid, n=i, ok=True, license='MIT', native=so, dex_bytes=1000, apk_bytes=5000, res_bytes=1, assets_bytes=2, other_bytes=3, dex_parsed=[dict(classes=len(cl), methods=len(ms), units=sum(m[1] for m in ms))]))
+        rows.append(dict(id=aid, n=i, ok=True, r8=i % 2 == 0, license='MIT', native=so, dex_bytes=1000, apk_bytes=5000, res_bytes=1, assets_bytes=2, other_bytes=3, dex_parsed=[dict(classes=len(cl), methods=len(ms), units=sum(m[1] for m in ms))]))
     json.dump(rows + [dict(id='x.y', n=99, ok=False, error='нарочно')], open(os.path.join(wd, 'apps.json'), 'w'))
 
 HAND = [('com.alpha.one', [('Lokhttp3/Foo;', 100, 1000, 100), ('Lokhttp3/Bar;', 300, 1010, 101), ('Lcom/alpha/one/M;', 300, 2000, 200)], [['libx.so', 10, 1], ['liby.so', 30, 2]]),
@@ -70,6 +70,17 @@ M = R['по_имени']; eq('имя: приложений', M['приложен
 eq('имя: доли', [M['доля_повтора_в_приложении'][k] for k in ('мин', 'медиана', 'макс')], [0.5, 0.75, 0.85])
 D = M['разные_тела']; eq('тела: функций', D['функций'], 2); eq('тела: медиана', D['тел_на_функцию']['медиана'], 1.5); eq('тела: одинаковые', D['два_приложения_одно_тело'], (320 / 3 * (1 / 3) + 50) / (320 / 3 + 50))
 eq('тела: порог семейств', an.run.__defaults__[-1], 10)
+# ступени на том же примере: точных копий 150 + 50 + 100 = 300 из 600; только по имени — 120 (функция 1 у второго приложения); своё 180
+W = R['ступени']; eq('ступени', {k: v['всего'] for k, v in W['ступени_в_читаемых'].items()}, {'точная копия есть у других': 0.5, 'та же функция у других, тело другое': 0.2, 'общая библиотека, повтора нет': 0.0, 'своё, повтора нет': 0.3, 'прочее': 0.0})
+eq('ступени: приложения', [W['ступени_в_читаемых']['точная копия есть у других']['в_приложении'][k] for k in ('мин', 'медиана', 'макс')], [0.25, 0.5, 0.75])
+eq('своё в единицах', [W['своё_в_единицах']['единиц'][k] for k in ('мин', 'медиана', 'макс')] + [W['своё_в_единицах']['методов']['макс']], [30.0, 50.0, 100.0, 1.0])
+eq('сборки', {k: (v['приложений'], v['единиц']['медиана'], v['повтор_B']['макс'], v['переименовано']['макс'], v['своё']['макс']) for k, v in W['по_сборке'].items()}, {'R8': (2, 200.0, 0.75, 0.0, 0.5), 'без R8': (2, 150.0, 1.0, 1.0, 0.15), 'R8, читаемые': (2, 200.0, 0.75, 0.0, 0.5)})
+eq('строки', [(x['id'], x['единиц'], x['своё'], x['повтор_B'], x['повтор_M'], x['читаемое'], x['r8']) for x in R['_по_приложениям']], [('com.a1.x', 200, 50, 150, 150, True, True), ('com.b1.x', 200, 30, 50, 170, True, False), ('com.c1.x', 200, 100, 100, 100, True, True), ('com.d1.x', 100, 0, 100, None, False, False)])
+
+# две программы одного семейства с одной функцией (тела разные) повтором не считаются
+FAM = [('com.a1.x', [('Lokhttp3/A;', 100, 1, 1, 1)], []), ('com.a1.y', [('Lokhttp3/A;', 100, 2, 2, 1)], []), ('com.b1.z', [('Lcom/b1/z/O;', 100, 3, 5)], [])]
+with tempfile.TemporaryDirectory() as wd: build(wd, FAM); R = an.run(wd, ORG, None, 5, 2)
+eq('ступени: одно семейство', {k: v['всего'] for k, v in R['ступени']['ступени_в_читаемых'].items()}, {'точная копия есть у других': 0.0, 'та же функция у других, тело другое': 0.0, 'общая библиотека, повтора нет': 0.0, 'своё, повтора нет': 0.3333, 'прочее': 0.6667})
 
 # второй способ на случайных данных
 rng = random.Random(7); CL = ['Lokhttp3/A;', 'Lio/ktor/B;', 'Landroidx/room/C;', 'Lkotlin/D;', 'La/b/E;', 'Lq/F;', 'Lorg/rare/G;', None]
@@ -140,6 +151,16 @@ for trial in range(3):
                 if pos == 1: num += sum(n for k, (n, _) in first[j].items() if k not in seen); den += sum(n for n, _ in first[j].values())
                 seen |= set(first[j])
         eq(f'случайные {trial}: имя, кривая 2', M['кривая_усвоения']['доля_нового']['2'], num / den)
+        z = collections.Counter(); ownu = []
+        for i in cl:
+            ou = 0
+            for c, n, _, b, k in apps[i][1]:
+                if n < T: continue
+                r_, kd = an.place(c, fam[i]); libr = kd != 1 and (r_ if kd == 0 else (min(rootc[b], key=lambda y: (-rootc[b][y], allroots.index(y))) if rootc[b] else None)); ou += n * (kd == 1)
+                z['точная копия есть у других' if len(whoF[b]) > 1 else 'та же функция у других, тело другое' if len(F1[k]) > 1 else 'своё, повтора нет' if kd == 1 else 'общая библиотека, повтора нет' if libr and len(rootF[libr]) >= 3 else 'прочее'] += n
+            ownu.append(ou)
+        W = R['ступени']; eq(f'случайные {trial}: своё в единицах', W['своё_в_единицах']['единиц']['медиана'], float(st.median(ownu)))
+        for k, v in W['ступени_в_читаемых'].items(): eq(f'случайные {trial}: ступень {k}', v['всего'], z[k] / tt)
         a = b_ = 0; nd = []
         for k, fs in F1.items():
             if len(fs) >= 3:
