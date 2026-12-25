@@ -4,13 +4,24 @@ set -euo pipefail
 OUT="$(realpath "$1")"; unset ANTHROPIC_API_KEY
 source experiments/2026-12-25_ONION-01/jobs/head.sh
 G=разные; P=csvtomd,jtbl,ydiff,rst-lint
-rm -rf "$OUT"/x "$OUT"/{good,cut,errors,bad,hang,cheat,break,runaway,flood,refusal,spy,badreq}-*
+rm -rf "$OUT"/x "$OUT"/{good,resume,cut,errors,bad,hang,cheat,break,runaway,flood,refusal,spy,badreq,probe}-*
 python3 -B "$E/bench/test_bench.py"; python3 -B "$E/bench/test_analyze.py" | tail -1
 bash "$E/bench/images.sh" libs orig
 Z="$(mktemp -d)"; mkdir "$Z/sets"; cp gha_out/onion01_sets/sets/*.xz "$Z/sets/"; if ls gha_out/onion01_tasks/sets/*.xz > /dev/null 2>&1; then cp gha_out/onion01_tasks/sets/*.xz "$Z/sets/"; fi; ls "$Z/sets" | tr "\n" " "; echo
-run() { local s="$1" ph="$2"; shift 2; echo "== $s $ph"; python3 -B "$E/bench/pilot.py" "$ph" "$OUT/$s-$ph" --stub "$s" --sets "$Z" --limit 50 --repeats 1 --threads 4 "$@"; }
+run() { local s="$1" ph="$2"; shift 2; echo "== $s $ph"; python3 -B "$E/bench/pilot.py" "$ph" "$OUT/$s-$ph" --stub "$s" --sets "$Z" --limit 50 --repeats 1 --threads 4 --flight 0 "$@"; }
+run probe probe
 run good build --groups "$G"
-run good scratch --programs "$P"
+run good scratch --programs "$P" --flight 1
+# продолжение: три шага уже есть - новый прогон делает только четвёртый
+mkdir -p "$Z/prior/bodies"; cp "$OUT"/good-build/bodies/*-r1-3.json.xz "$Z/prior/bodies/"; echo "== good, продолжение цепочки"
+python3 -B "$E/bench/pilot.py" build "$OUT/resume-build" --stub good --sets "$Z" --limit 50 --repeats 1 --groups "$G" --prior "$Z/prior" --flight 0
+# испорченная правда: один закрытый ответ другой - стенд обязан отказаться до первого вызова
+mkdir -p "$Z/bad/sets"; python3 -B - "$Z" <<"PY"
+import json, lzma, sys
+z = sys.argv[1]; s = json.loads(lzma.open(z + "/sets/jtbl.json.xz").read()); s["закрытые"][7]["code"] += 1; open(z + "/bad/sets/jtbl.json.xz", "wb").write(lzma.compress(json.dumps(s).encode()))
+PY
+python3 -B "$E/bench/pilot.py" scratch "$OUT/x" --stub good --sets "$Z/bad" --limit 50 --repeats 1 --programs jtbl && { echo "испорченная правда не замечена"; exit 1; } || echo "испорченная правда остановила стенд, как и должна"
+test ! -e "$OUT/x/purse.json" || { echo "стенд платил до проверки правды"; exit 1; }; rm -rf "$OUT/x"
 run errors scratch --programs csvtomd
 run cut build --groups "$G"
 run bad scratch --programs jtbl
@@ -25,11 +36,12 @@ run spy build --groups "$G"
 # стыки: на теле-копии эталон обязан решить всё в обеих ветвях, шпаргалка - пройти открытые и провалить закрытые, порча старых команд - найтись; чужое тело - только от другой модели
 T="$(cd "$E/tasks" && for t in D?; do if [ -f "$t/ref1.py" ] && [ -f "$Z/sets/$t.json.xz" ]; then printf '%s,' "$t"; fi; done)"; T="${T%,}"; echo "задания: $T"
 if [ -n "$T" ]; then
-  run good join --bodies "$OUT/good-build" --tasks "$T"
+  run good join --bodies "$OUT/good-build" --tasks "$T" --flight 1
+  run spy join --bodies "$OUT/good-build" --tasks "${T%%,*}"
   run cheat join --bodies "$OUT/good-build" --tasks "$T"
   run break join --bodies "$OUT/good-build" --tasks "$T"
-  echo "== good, чужое тело"; python3 -B "$E/bench/pilot.py" join "$OUT/good-other" --stub good --sets "$Z" --limit 50 --repeats 2 --threads 4 --model sonnet --branches "чужое тело" --body 1 --bodies "$OUT/good-build" --tasks "${T%%,*}"
-  python3 -B "$E/bench/pilot.py" join "$OUT/x" --stub good --sets "$Z" --limit 50 --repeats 1 --model sonnet --branches тело --bodies "$OUT/good-build" --tasks "${T%%,*}" && { echo "тело другой модели выдано за своё"; exit 1; } || echo "тело другой модели за своё не сошло, как и должно"
+  echo "== good, чужое тело"; python3 -B "$E/bench/pilot.py" join "$OUT/good-other" --stub good --sets "$Z" --limit 50 --repeats 2 --threads 4 --flight 0 --model sonnet --branches "чужое тело" --body 1 --bodies "$OUT/good-build" --tasks "${T%%,*}"
+  python3 -B "$E/bench/pilot.py" join "$OUT/x" --stub good --sets "$Z" --limit 50 --repeats 1 --flight 0 --model sonnet --branches тело --bodies "$OUT/good-build" --tasks "${T%%,*}" && { echo "тело другой модели выдано за своё"; exit 1; } || echo "тело другой модели за своё не сошло, как и должно"
   rm -rf "$OUT/x"
 fi
 run badreq scratch --programs "$P" --repeats 2 && { echo "badreq обязан остановить стенд"; exit 1; } || echo "badreq остановил стенд, как и должен"

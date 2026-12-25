@@ -1,7 +1,7 @@
 """Внутри контейнера orig: сила проверок. Мутант - одна механическая правка исходной программы (или эталона) в строке, которую случаи проходят.
 Для каждого мутанта: ловят ли его открытые, закрытые и запасные случаи. Контроль: та же программа после ast.unparse без правки обязана пройти всё.
 Вход: /cases/job.json {"files": {путь: текст}, "covered": {путь: [строки]} | null, "cmd": [...], "sets": {"открытые": [...], ...}, "n", "seed"}; в cmd ROOT - папка с копией."""
-import ast, copy, json, os, random, shutil, sys
+import ast, base64, copy, json, os, random, shutil, sys
 
 sys.path.insert(0, '/opt/bench')
 from concurrent.futures import ThreadPoolExecutor
@@ -60,11 +60,12 @@ def lay(root, files, path=None, text=None):
 
 
 def caught(root, job, cases, full=False):
-    cmd = [x.replace('ROOT', root) for x in job['cmd']]; env = {**ENV, 'PYTHONPATH': root}; state = {'late': 0, 'stop': False}; bad = []
+    cmd = [x.replace('ROOT', root) for x in job['cmd']]; env = {**ENV, 'PYTHONPATH': root, 'PYTHONHASHSEED': '0'}; state = {'late': 0, 'stop': False}; bad = []
     for a in range(0, len(cases), 8):
         part = cases[a:a + 8]
         with ThreadPoolExecutor(4) as ex: res = list(ex.map(lambda c: one(c, cmd, env, 10, root + '_t', state), part))
-        bad += [c['id'] for c, r in zip(part, res) if r['timeout'] or r['code'] != c['code'] or r['out'] != c['stdout']]
+        same = lambda r: base64.b64encode(base64.b64decode(r['out']).replace(f'{root}_t/c/'.encode(), b'/tmp/c/')).decode()      # судья гоняет случаи в /tmp/c, а мутанты - в своих папках: программа, которая печатает полный путь, иначе «поймана» всегда
+        bad += [c['id'] for c, r in zip(part, res) if r['timeout'] or r['code'] != c['code'] or same(r) != c['stdout']]
         if bad and not full: return True
     return bad if full else False
 

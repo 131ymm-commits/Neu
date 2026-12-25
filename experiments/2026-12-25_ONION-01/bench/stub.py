@@ -101,11 +101,15 @@ class Client:
         if s == 'errors' and n % 3 == 1: raise (RateLimitError, OverloadedError, InternalServerError, APIConnectionError)[(n // 3) % 4]('сбой заглушки')
         with self.lock: st = self.seen[id(m)]
         if 'план' not in st: st['план'] = self.plan(m[0]['content']); st['шаг'] = 0
-        if s == 'cut' and step == 0: return self.reply(kw, [Obj(type='tool_use', id='cut1', name='bash', input={})], 'max_tokens')
+        if s == 'cut' and step == 0: return self.reply(kw, [Obj(type='tool_use', id='cut0', name='bash', input={'command': 'echo whole'}), Obj(type='tool_use', id='cut1', name='bash', input={})], 'max_tokens')      # первый вызов цел, обрезан последний
         if s == 'cut' and step == 1: return self.reply(kw, [Obj(type='text', text='...')], 'max_tokens')
         if st['шаг'] >= len(st['план']): return self.reply(kw, [Obj(type='text', text='Done.')], 'end_turn')
         k = st['шаг']; st['шаг'] += 1
         return self.reply(kw, [Obj(type='thinking', thinking='', signature='подпись')] + [Obj(type='tool_use', id=f't{step}_{i}', name=a, input=b) for i, (a, b) in enumerate(st['план'][k])], 'tool_use')
+
+    def count_tokens(self, **kw):
+        assert set(kw) == {'model', 'system', 'tools', 'thinking', 'output_config', 'messages'} and kw['messages'][0]['content'], set(kw)
+        return Obj(input_tokens=100 + len(json.dumps(kw['messages'], ensure_ascii=False).encode()) // self.per)
 
     # ---- договор API
 

@@ -26,7 +26,15 @@ class Broke(Exception): pass
 
 class Purse:
     def __init__(self, limit, path=None):
-        self.limit, self.path, self.spent, self.held, self.rows, self.lock = float(limit), path, 0.0, 0.0, [], threading.Lock()
+        self.limit, self.path, self.spent, self.held, self.rows, self.lock, self.quiet = float(limit), path, 0.0, 0.0, [], threading.Lock(), 0.0
+
+    def trouble(self, seconds):
+        """Обрыв с неизвестной платой: ждёт весь стенд, иначе каждый поток заплатит за тот же перебой."""
+        with self.lock: self.quiet = max(self.quiet, time.monotonic() + seconds)
+
+    def calm(self, sleep):
+        wait = self.quiet - time.monotonic()
+        if wait > 0: sleep(wait)
 
     def hold(self, amount, who=''):
         with self.lock:
@@ -37,7 +45,7 @@ class Purse:
     def settle(self, amount, actual, who, kind, usage=None):
         with self.lock:
             self.held -= amount; self.spent += actual
-            self.rows.append({'t': round(time.time(), 1), 'кто': who, 'вид': kind, 'цена': round(actual, 8), 'резерв': round(amount, 8), 'usage': usage})
+            self.rows.append({'t': round(time.time(), 1), 'кто': who, 'вид': kind, 'цена': round(actual, 10), 'резерв': round(amount, 10), 'usage': usage})
             if self.path:
                 tmp = self.path + '.tmp'
                 with open(tmp, 'w') as f: json.dump({'предел': self.limit, 'потрачено': round(self.spent, 6), 'вызовов': len(self.rows), 'строки': self.rows}, f, ensure_ascii=False)

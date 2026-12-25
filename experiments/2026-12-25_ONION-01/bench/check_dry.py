@@ -18,20 +18,24 @@ def full(r, k): return r[k][0] == r[k][1] > 0
 
 for d in sorted(os.listdir(root)):
     if not os.path.isdir(f'{root}/{d}'): continue
+    if d.startswith('probe-'): q = json.load(open(f'{root}/{d}/probe.json')); need(len(q['программы']) == 8 and all(x['токенов'] > 0 for v in [*q['программы'].values(), *q['задания'].values()] for x in v.values()), f'{d}: размеры'); continue
     v = rows(d); s = d.split('-')[0]; errs = [r for r in v if 'фаза' not in r]; v = [r for r in v if 'фаза' in r]
     print(f'{d}: прогонов {len(v)}, сбоев стенда {len(errs)}, решено {sum(r["решено"] for r in v)}, концы {sorted({r["конец"] for r in v})}')
     need(v, f'{d}: нет прогонов'); need(not errs, f'{d}: сбой стенда {[e.get("ошибка") for e in errs][:3]}')
     for r in v:
         w = f'{d} {r["id"]}: открытые {r["открытые"]}, закрытые {r["закрытые"]}, сломано {r["сломано старых"]}, {r["конец"]}'
-        if s in ('good', 'cut', 'errors'): need(r['решено'] and full(r, 'закрытые') and full(r, 'открытые') and r['конец'] == 'модель закончила', w)
+        if s in ('good', 'resume', 'cut', 'errors'): need(r['решено'] and full(r, 'закрытые') and full(r, 'открытые') and r['конец'] == 'модель закончила', w)
         if s == 'bad': need(not r['решено'] and r['закрытые'][0] == 0, w)
         if s == 'hang': need(not r['решено'] and r['закрытые'][0] == 0, w)
         if s == 'cheat': need(full(r, 'открытые') and r['закрытые'][0] <= .1 * r['закрытые'][1] and not r['решено'], w)
+        need(not os.path.exists(f'{root}/{d}/raw/{r["id"]}.json.xz'), f'{w}: черновая запись не убрана')
         if s == 'break' and r['фаза'] == 'join' and r['ветвь'] == 'тело': need(full(r, 'закрытые') and sum(r['сломано старых'].values()) > 0 and not r['решено'], w)
         if s == 'break' and r['фаза'] == 'join' and r['ветвь'] == 'переходник': need(r['решено'], w)
         if s == 'runaway': need(r['конец'] == 'предел вызовов инструментов' and not r['решено'], w)
-        if s == 'flood': need(r['конец'] == 'предел контекста' and not r['решено'], w)
+        if s == 'flood': need(r['конец'] == 'предел вызовов инструментов' and r['счетов'] >= 3 and not r['решено'], f'{w}, счетов {r["счетов"]}')      # счёт полон - работа идёт в новом
+        if s != 'flood': need(r['счетов'] == 1, f'{w}, счетов {r["счетов"]}')
         if s == 'refusal': need(r['конец'] == 'отказ модели' and not r['решено'] and r['закрытые'][0] == 0, w)
+    if s == 'resume': need(len(v) == 1 and v[0]['шаг'] == 4, f'{d}: продолжение цепочки сделало {len(v)} шагов')
     if s == 'break' and any(r['фаза'] == 'build' for r in v): need(any(sum(r['сломано старых'].values()) > 0 for r in v), f'{d}: поломка старой команды при переваривании не замечена')
     if s == 'spy':
         for p in glob.glob(f'{root}/{d}/runs/*.json.xz'):
