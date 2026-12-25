@@ -1,13 +1,13 @@
-коммит d763e212bc959c8aab430797938297dbd8d37bd1
-прогон 51846522161
-model name	: AMD EPYC 7763 64-Core Processor
+коммит 5f16aeaf2a0190b647b3149b4b1f9c5a70aa4f97
+прогон 51848265683
+model name	: AMD EPYC 9V74 80-Core Processor
 4
 Docker version 29.4.2, build 055a478
 Python 3.13.18
-2026-12-25T20:54:34Z
-образ libs sha256:1a328a6b30574afe6bb24924f0e78df59a2b8441fe9c9d0b334843468d039c1b
-образ orig sha256:00c07ff1b1fbcf5dc77532f8231059b71a8033536e2af4662949ac84ed76efe8
-образ cover sha256:0341eb99c11324d094b280b6d981e6b90bf108253c13dd7b3f51683b3fd76d53
+2026-12-25T21:09:30Z
+образ libs sha256:25183c5e9360b9b19ca2d8cb317280b36f1562441cc04b1333aa8437f84df7b9
+образ orig sha256:718c9cbb6686d4e95e6314ca4a8376c69cba2811a7838ad0ffc75531e7d13a0a
+образ cover sha256:8c374458ff1f0d8d5c80bd984be3d5b60ed6f907442d1c2936d3895d153b69e5
 Python 3.13.18
 cbor2==5.9.0 click==8.5.1 colorama==0.4.6 docutils==0.23.2 pip==26.2.2 PyYAML==6.0.5 ruamel.yaml==0.19.1 six==1.17.0 starlark==0.5.0 tabulate==0.10.0 termcolor==3.4.0 tomli==2.5.0 tomlkit==0.15.3 u-msgpack-python==2.9.0 
 /usr/local/bin/shyaml
@@ -20,19 +20,18 @@ cbor2==5.9.0 click==8.5.1 colorama==0.4.6 docutils==0.23.2 pip==26.2.2 PyYAML==6
 /usr/local/bin/rst-lint
 модули импортируются
 shyaml {"род": "программа", "случаев у автора": 358, "выброшено": {}, "годных": 358, "открытых": 40, "закрытых": 160, "запас": 158, "видов": 113, "коды": {"0": 330, "1": 28}, "пустых с ошибкой": 28, "сбои Python": 0, "мс медиана": 66}
-   покрытие {'shyaml.py': '220/247'}
-cfn-flip {"род": "программа", "случаев у автора": 357, "выброшено": {}, "годных": 357, "открытых": 40, "закрытых": 160, "запас": 157, "видов": 119, "коды": {"0": 330, "1": 22, "2": 5}, "пустых с ошибкой": 27, "сбои Python": 0, "мс медиана": 116}
-   покрытие {'cfn_clean/__init__.py': '49/76', 'cfn_clean/yaml_dumper.py': '6/6', 'cfn_flip/__init__.py': '39/49', 'cfn_flip/main.py': '34/36', 'cfn_flip/yaml_dumper.py': '54/57', 'cfn_tools/__init__.py': '13/14', 'cfn_tools/_config.py': '42/72', 'cfn_tools/json_encoder.py': '6/7', 'cfn_tools/odict.py': '18/20', 'cfn_tools/yaml_dumper.py': '35/36', 'cfn_tools/yaml_loader.py': '33/37'}
-remarshal {"род": "программа", "случаев у автора": 361, "выброшено": {}, "годных": 361, "открытых": 40, "закрытых": 160, "запас": 153, "видов": 163, "коды": {"0": 323, "1": 33, "2": 5}, "пустых с ошибкой": 38, "сбои Python": 0, "мс медиана": 216}
-   покрытие {'remarshal/codec.py': '35/44', 'remarshal/codecs/__init__.py': '24/24', 'remarshal/codecs/cbor.py': '20/23', 'remarshal/codecs/json.py': '29/38', 'remarshal/codecs/msgpack.py': '21/30', 'remarshal/codecs/python.py': '14/14', 'remarshal/codecs/toml.py': '43/56', 'remarshal/codecs/yaml.py': '59/72', 'remarshal/document.py': '55/91', 'remarshal/main.py': '181/217', 'remarshal/options.py': '49/49', 'remarshal/starlark_transform.py': '45/103'}
-yamale {"род": "программа", "случаев у автора": 361, "выброшено": {}, "годных": 361, "открытых": 40, "закрытых": 160, "запас": 161, "видов": 138, "коды": {"0": 313, "1": 48}, "пустых с ошибкой": 0, "сбои Python": 0, "мс медиана": 166}
-   покрытие {'yamale/__init__.py': '4/4', 'yamale/command_line.py': '101/110', 'yamale/readers/yaml_reader.py': '21/25', 'yamale/schema/datapath.py': '10/11', 'yamale/schema/schema.py': '125/141', 'yamale/schema/validationresults.py': '23/24', 'yamale/syntax/parser.py': '29/29', 'yamale/util.py': '27/30', 'yamale/validators/base.py': '42/49', 'yamale/validators/constraints.py': '139/179', 'yamale/validators/validators.py': '146/153', 'yamale/version.py': '5/5', 'yamale/yamale.py': '30/32', 'yamale/yamale_error.py': '5/5', 'yamale/yamale_testcase.py': '10/28'}
+   покрытие {'shyaml.py': '226/247'}
+cfn-flip {"род": "программа", "случаев у автора": 267, "выброшено": {}, "годных": 267, "открытых": 40, "закрытых": 160, "запас": 67, "видов": 159, "коды": {"0": 245, "1": 17, "2": 5}, "пустых с ошибкой": 22, "сбои Python": 0, "мс медиана": 116}
+   покрытие {'cfn_clean/__init__.py': '56/76', 'cfn_clean/yaml_dumper.py': '6/6', 'cfn_flip/__init__.py': '39/49', 'cfn_flip/main.py': '34/36', 'cfn_flip/yaml_dumper.py': '56/57', 'cfn_tools/__init__.py': '13/14', 'cfn_tools/_config.py': '42/72', 'cfn_tools/json_encoder.py': '7/7', 'cfn_tools/odict.py': '18/20', 'cfn_tools/yaml_dumper.py': '35/36', 'cfn_tools/yaml_loader.py': '35/37'}
+remarshal {"род": "программа", "случаев у автора": 274, "выброшено": {"повтор": 8}, "годных": 266, "открытых": 40, "закрытых": 160, "запас": 51, "видов": 191, "коды": {"0": 221, "1": 40, "2": 5}, "пустых с ошибкой": 45, "сбои Python": 4, "мс медиана": 217}
+   покрытие {'remarshal/codec.py': '35/44', 'remarshal/codecs/__init__.py': '24/24', 'remarshal/codecs/cbor.py': '23/23', 'remarshal/codecs/json.py': '36/38', 'remarshal/codecs/msgpack.py': '25/30', 'remarshal/codecs/python.py': '14/14', 'remarshal/codecs/toml.py': '41/56', 'remarshal/codecs/yaml.py': '67/72', 'remarshal/document.py': '82/91', 'remarshal/main.py': '183/217', 'remarshal/options.py': '49/49', 'remarshal/starlark_transform.py': '72/103'}
+yamale {"род": "программа", "случаев у автора": 261, "выброшено": {}, "годных": 261, "открытых": 40, "закрытых": 160, "запас": 61, "видов": 146, "коды": {"0": 222, "1": 39}, "пустых с ошибкой": 0, "сбои Python": 0, "мс медиана": 166}
+   покрытие {'yamale/__init__.py': '4/4', 'yamale/command_line.py': '103/110', 'yamale/readers/yaml_reader.py': '21/25', 'yamale/schema/datapath.py': '10/11', 'yamale/schema/schema.py': '133/141', 'yamale/schema/validationresults.py': '23/24', 'yamale/syntax/parser.py': '28/29', 'yamale/util.py': '27/30', 'yamale/validators/base.py': '43/49', 'yamale/validators/constraints.py': '160/179', 'yamale/validators/validators.py': '144/153', 'yamale/version.py': '5/5', 'yamale/yamale.py': '32/32', 'yamale/yamale_error.py': '5/5', 'yamale/yamale_testcase.py': '10/28'}
 csvtomd {"род": "программа", "случаев у автора": 260, "выброшено": {}, "годных": 260, "открытых": 40, "закрытых": 160, "запас": 60, "видов": 127, "коды": {"0": 250, "2": 2, "1": 8}, "пустых с ошибкой": 10, "сбои Python": 1, "мс медиана": 65}
-   покрытие {'csvtomd/csvtomd.py': '75/76'}
+   покрытие {'csvtomd/csvtomd.py': '73/76'}
 jtbl {"род": "программа", "случаев у автора": 260, "выброшено": {"повтор": 1}, "годных": 259, "открытых": 40, "закрытых": 160, "запас": 59, "видов": 174, "коды": {"0": 245, "1": 14}, "пустых с ошибкой": 14, "сбои Python": 0, "мс медиана": 116}
-   покрытие {'jtbl/cli.py': '193/211'}
+   покрытие {'jtbl/cli.py': '196/211'}
 ydiff {"род": "программа", "случаев у автора": 260, "выброшено": {}, "годных": 260, "открытых": 40, "закрытых": 160, "запас": 60, "видов": 120, "коды": {"0": 251, "1": 6, "2": 3}, "пустых с ошибкой": 8, "сбои Python": 0, "мс медиана": 65}
-   покрытие {'ydiff.py': '384/424'}
-rst-lint {"род": "программа", "случаев у автора": 260, "выброшено": {"повтор": 4}, "годных": 256, "открытых": 18, "закрытых": 160, "запас": 78, "видов": 238, "коды": {"0": 95, "2": 158, "1": 3}, "пустых с ошибкой": 5, "сбои Python": 0, "мс медиана": 165}
-   покрытие {'restructuredtext_lint/__init__.py': '4/4', 'restructuredtext_lint/cli.py': '55/60', 'restructuredtext_lint/lint.py': '47/47', 'restructuredtext_lint/test/test.py': '0/111'}
-csvtomd {"мутантов": 6, "ловит хоть кто-то": 6, "открытые": 6, "закрытые": 6, "запас": 6, "открытые да, закрытые нет": 0, "запас да, закрытые нет": 0, "копия не прошла": 0}
+   покрытие {'ydiff.py': '382/424'}
+rst-lint {"род": "программа", "случаев у автора": 260, "выброшено": {"повтор": 4}, "годных": 256, "открытых": 40, "закрытых": 160, "запас": 56, "видов": 238, "коды": {"0": 95, "2": 158, "1": 3}, "пустых с ошибкой": 5, "сбои Python": 0, "мс медиана": 166}
+   покрытие {'restructuredtext_lint/__init__.py': '4/4', 'restructuredtext_lint/cli.py': '58/60', 'restructuredtext_lint/lint.py': '47/47'}

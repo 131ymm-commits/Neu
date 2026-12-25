@@ -1,7 +1,7 @@
-коммит d763e212bc959c8aab430797938297dbd8d37bd1
-прогон 51846522161
-model name	: AMD EPYC 7763 64-Core Processor
+коммит 5f16aeaf2a0190b647b3149b4b1f9c5a70aa4f97
+прогон 51848265683
+model name	: AMD EPYC 9V74 80-Core Processor
 4
 Docker version 29.4.2, build 055a478
 Python 3.13.18
-2026-12-25T20:54:34Z
+2026-12-25T21:09:30Z
