@@ -115,12 +115,31 @@ class Stats(unittest.TestCase):
         self.assertGreater(A.signflip([1.0, -1.0] * 6, 20000, 1), 0.9)
 
     def test_mark(self):
-        r = dict(p_holm=0.01, diff=0.2, budget=True, out_a=100, out_b=200)
+        r = dict(p_holm=0.01, diff=0.2, budget=True, cost_a=0.01, cost_b=0.02)
         self.assertEqual(A.mark(r, 0.05), 'А')
-        self.assertEqual(A.mark(dict(r, out_a=300), 0.05), 'А, но дороже')
-        self.assertEqual(A.mark(dict(r, out_a=300, budget=False), 0.05), 'А')
-        self.assertEqual(A.mark(dict(r, diff=-0.2, out_b=90), 0.05), 'Б')
+        self.assertEqual(A.mark(dict(r, cost_a=0.0209), 0.05), 'А')                       # в пределах 1,05
+        self.assertEqual(A.mark(dict(r, cost_a=0.03), 0.05), 'А, но дороже')
+        self.assertEqual(A.mark(dict(r, cost_a=0.03, budget=False), 0.05), 'А')
+        self.assertEqual(A.mark(dict(r, diff=-0.2), 0.05), 'Б')                           # победа Б засчитана, хотя Б дороже
         self.assertEqual(A.mark(dict(r, p_holm=0.2), 0.05), 'не различены')
+
+    def test_same(self):
+        q = dict(margin=0.15)
+        self.assertEqual(A.same(q, dict(ci=[-0.1, 0.1])), 'разницы нет')
+        self.assertEqual(A.same(q, dict(ci=[-0.2, 0.1])), 'не решено')
+        self.assertEqual(A.same(q, dict(ci=[0.05, 0.3])), 'разница есть')
+
+    def test_leak(self):
+        """Читатель, который теряет долю w поправки от разрезанных связей, даёт утечку w; точный — 0."""
+        for w in (0.0, 0.5, 1.0):
+            rows = []
+            for t in TASKS:
+                g = A.cut_shift(t)
+                self.assertGreater(sum(abs(x) for x in g.values()), 0)
+                rows.append(A.judge(t, dict(site=t['sites'][0], p_best=0.5, totals={s: t['truth'][s] + w * g[s] for s in t['sites']})))
+            self.assertAlmostEqual(A.leak(rows)['value'], w)
+        rows = [A.judge(t, dict(site=t['sites'][0], p_best=0.5, totals={s: t['truth'][s] + 7 for s in t['sites']})) for t in TASKS]
+        self.assertLess(abs(A.leak(rows)['value']), 0.15)                                   # ошибка, не связанная со связями
 
     def test_verdicts(self):
         def v(*diffs):
@@ -137,6 +156,12 @@ class Stats(unittest.TestCase):
         self.assertEqual(A.vote([mk('A', 0.5), mk('B', 0.9)], s)['site'], 'B')              # поровну голосов → больше уверенность
         self.assertAlmostEqual(A.vote([mk('A', 0.8), mk('B', 0.5), mk('A', 0.6)], s)['p_best'], (0.8 + 0.1 + 0.6) / 3)
         self.assertIsNone(A.vote([None, None], s))
+
+    def test_over(self):
+        """Завышение: разность мер, обрезка выброса, отсутствие заявки."""
+        x = lambda o: dict(y=1, p=1.0, over=o, out=1, cost=1.0)
+        tab = dict(a={i: x(o) for i, o in enumerate([0.5, 9.0, None, 0.1])}, b={i: x(0.0) for i in range(4)})
+        self.assertAlmostEqual(A.compare(tab, 'over', 'a', 'b', 100)['diff'], (0.5 + 3.0 + 0 + 0.1) / 4)
 
     def test_judge(self):
         t = TASKS[0]
@@ -161,7 +186,8 @@ class Chain(unittest.TestCase):
                                                                arms=['one:low', 'vote4:low', 'order:low', 'link:low', 'talk:low'])},
            'tests': [dict(name='T1', hyp='H1', cell='S', measure='solved', a='one:low', b='order:low', budget=True),
                      dict(name='T3', hyp='H2', cell='S', measure='solved', a='link:low', b='order:low', budget=False),
-                     dict(name='T5', hyp='H3', cell='S', measure='selfdec', a='order:low', b='one:low', budget=False)]}
+                     dict(name='T5', hyp='H3', cell='S', measure='selfdec', a='order:low', b='one:low', budget=False)],
+           'same': [dict(name='E1', cell='S', a='link:low', b='one:low', margin=0.15)]}
     ARGS = ['--seeds', '1-40', '--arms', 'one:low,copy:low,order:low,link:low,talk:low,drop:low', '--world', '{"per_site": 20}']
 
     def run_stub(self, kind, d, limit='100'):
@@ -175,7 +201,11 @@ class Chain(unittest.TestCase):
             self.assertEqual(r['cells']['S']['link:low']['solved'], 1.0)
             self.assertEqual(r['cells']['S']['talk:low']['solved'], 1.0)
             self.assertEqual(r['incomplete'], {})
+            self.assertEqual(r['same']['E1']['mark'], 'разницы нет')
             self.assertEqual(r['removal']['S']['vote4:low']['hurt'], 0)
+            self.assertAlmostEqual(r['cells']['S']['link:low']['leak']['value'], 0)
+            self.assertGreater(r['cells']['S']['order:low']['leak']['value'], 0.8)     # заглушка связи чужого куска не применяет
+            self.assertEqual(r['cells']['S']['vote4:low']['any_right'], 1.0)
 
     def test_null_world(self):
         with tempfile.TemporaryDirectory() as d:
