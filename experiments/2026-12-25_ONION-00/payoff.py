@@ -5,6 +5,9 @@
 сколько строка, написанная с нуля. Если строка перемены дороже в k раз, порог ниже в k раз.
 Порог: сколько общих перемен окупают постройку. "Объём" - эти перемены в строках без
 библиотеки, делённые на размер программ.
+
+Дополнение 25.12.2026 (ERRORS № 479): в таблице 15 два набора, а первая редакция взяла цены одного.
+У второго набора (код научных работ, по четыре программы) перемен не вносили, экономия взята у сайтов.
 """
 SIZE, PATCH0 = 9393, 936          # строк во всех восьми сайтах; строк на одну общую перемену без библиотеки
 WAYS = {                          # способ: (цена постройки, строк на ту же перемену)
@@ -12,27 +15,31 @@ WAYS = {                          # способ: (цена постройки, 
     'SLA-Full': (8.30, 256), 'SLA-Full, один круг': (4.93, 256),   # во втором перемену не мерили
 }
 
+PAPERS = {'Librarian': 3.2, 'Naive-Implicit': 1.7, 'Naive-Ward': 1.7, 'SLA-Full': 3.1}      # цена постройки второго набора, таблица 15
+WAYS2 = {w: (c, WAYS[w][1]) for w, c in PAPERS.items()}
+
 def threshold(cost, patch, k=1.0):
     n = cost / ((PATCH0 - patch) * k / SIZE)
     return n, n * PATCH0 / SIZE
 
-def table():
+def table(ways=WAYS):
     out = []
-    for w, (c, p) in WAYS.items():
+    for w, (c, p) in ways.items():
         full, part = threshold(c, p), threshold(c - 1, p)
         out.append((w, c, p, 1 - p / PATCH0, part[0], full[0], part[1], full[1]))
     return out
 
-def span():
+def span(ways=WAYS):
     """Крайние значения по четырём способам, где перемену мерили."""
-    t = [r for r in table() if 'круг' not in r[0]]
+    t = [r for r in table(ways) if 'круг' not in r[0]]
     return dict(цена=(min(r[1] for r in t), max(r[1] for r in t)), экономия=(min(r[3] for r in t), max(r[3] for r in t)),
                 перемен=(min(r[4] for r in t), max(r[5] for r in t)), объём=(min(r[6] for r in t), max(r[7] for r in t)),
                 доля_одной=PATCH0 / SIZE)
 
 if __name__ == '__main__':
-    print('| способ | цена постройки | строк на перемену | экономия | перемен до окупаемости: только вынос общего / вместе с письмом программ | то же в размерах программ |')
-    print('|---|---|---|---|---|---|')
-    for w, c, p, s, n1, n2, v1, v2 in table():
-        print(f'| {w} | {c} | {p} | {100*s:.0f} % | {n1:.0f} / {n2:.0f} | {v1:.1f} / {v2:.1f} |'.replace('.', ','))
-    print({k: (tuple(round(x, 3) for x in v) if isinstance(v, tuple) else round(v, 4)) for k, v in span().items()})
+    for name, ways in (('сайты: цена и экономия', WAYS), ('код научных работ: цена своя, экономия сайтов', WAYS2)):
+        print(f'\n### {name}\n| способ | цена постройки | строк на перемену | экономия | перемен до окупаемости: только вынос общего / вместе с письмом программ | то же в размерах программ |')
+        print('|---|---|---|---|---|---|')
+        for w, c, p, s, n1, n2, v1, v2 in table(ways):
+            print(f'| {w} | {c} | {p} | {100*s:.0f} % | {n1:.0f} / {n2:.0f} | {v1:.1f} / {v2:.1f} |'.replace('.', ','))
+        print({k: (tuple(round(x, 3) for x in v) if isinstance(v, tuple) else round(v, 4)) for k, v in span(ways).items()})

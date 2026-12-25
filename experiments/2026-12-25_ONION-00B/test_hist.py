@@ -82,7 +82,12 @@ eq(H.history(r.bare(), lo=3).get('размер_не_тот'), True, 'меньш�
 r = Repo('d'); r.commit('2023-12-01', {'a.py': nl('x = 1')})
 try: H.history(r.bare()); eq(1, 0, 'программа моложе окна должна отсеяться')
 except H.Unfit as e: eq('нет истории' in str(e), True, 'программа моложе окна')
-import run_shard as RS; r.commit('2024-06-01', {'a.py': nl('x = 1', 'x = 2')}); r.commit('2025-06-01', {'a.py': nl('x = 1', 'x = 2', 'x = 3', 'x = 4')}); q = r.bare(); L, RS.LIM = RS.LIM, dict(android=(0, 99), cli=(0, 99)); h = RS.span(q, 'android'); eq((h['окно_лет'], own(h), h['Ly'], h['commits'][0][0]), (2, [2], [2, 4, 4], 182), 'программа моложе трёх лет: окно в два года')
+import run_shard as RS
+def work(x):
+    if x['id'] == 'b': os.kill(os.getpid(), 9)                # так система убивает процесс при нехватке памяти
+    return dict(id=x['id'], kind=x['род'])
+X = [dict(id=i, n=k, url=i, род='cli', наборы=[], назначения=[], живая=True) for k, i in enumerate('abc')]; Q = {x['id']: x.get('err') for x in RS.gather(work, X, 3, 2)}; eq(Q, dict(a=None, b='сбой: процесс не ответил', c=None), 'убитый процесс - сбой одной программы, а не зависшая часть')
+r.commit('2024-06-01', {'a.py': nl('x = 1', 'x = 2')}); r.commit('2025-06-01', {'a.py': nl('x = 1', 'x = 2', 'x = 3', 'x = 4')}); q = r.bare(); L, RS.LIM = RS.LIM, dict(android=(0, 99), cli=(0, 99)); h = RS.span(q, 'android'); eq((h['окно_лет'], own(h), h['Ly'], h['commits'][0][0]), (2, [2], [2, 4, 4], 182), 'программа моложе трёх лет: окно в два года')
 r = Repo('d2'); r.commit('2025-12-01', {'a.py': nl('x = 1')})
 try: RS.span(r.bare(), 'cli'); eq(1, 0, 'моложе года')
 except H.Unfit as e: eq('нет истории' in str(e), True, 'программа моложе года')
