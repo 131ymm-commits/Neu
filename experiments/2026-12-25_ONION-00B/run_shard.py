@@ -11,11 +11,11 @@ def span(d, k):
     lo, hi = LIM[k]
     for j in range(3):
         try: return dict(H.history(d, t0=H.YEARS[j], years=H.YEARS[j:], lo=lo, hi=hi, titles=k == 'cli'), окно_лет=3 - j)
-        except ValueError:
+        except H.Unfit:
             if j == 2: raise
 
 def one(x, end, W):
-    t = time.time(); d = os.path.join(W, f"{x['род']}_{x['n']}"); r = dict(id=x['id'], n=x['n'], url=x['url'], kind=x['род'], наборы=x['наборы'], назначения=x['назначения'], живая=x['живая'])
+    t = time.time(); d = os.path.join(W, f"{x['род']}_{x['n']}"); r = dict(id=x['id'], n=x['n'], url=x['url'], kind=x['род'], наборы=x['наборы'], назначения=x['назначения'], живая=x['живая'], снята=x.get('снята', False))
     try:
         if t > end: raise RuntimeError('не успели: вышло время задания')
         for k in range(3):
@@ -24,7 +24,7 @@ def one(x, end, W):
                 if k == 2 or re.search(r'not found|not exist|Authentication|could not read Username|terminal prompts', str(e)) or 'TimeoutExpired' in type(e).__name__: raise
                 time.sleep(20 * (k + 1))
         r['с_скачивание'] = round(time.time() - t, 1); r.update(span(d, x['род']))
-    except ValueError as e: r['err'] = str(e)
+    except H.Unfit as e: r['err'] = str(e)
     except Exception as e: r['err'] = 'сбой: ' + type(e).__name__ + ': ' + re.sub(r'\s+', ' ', str(e))[:160]
     shutil.rmtree(d, ignore_errors=True); r['с'] = round(time.time() - t, 1); return r
 

@@ -7,12 +7,14 @@
 
 Ничего из скачанного не исполняется: хранилище берётся «голым» (без рабочей копии), читается командами git.
 Имена и адреса авторов правок не читаются и не сохраняются."""
-import collections, datetime, json, os, re, shutil, subprocess, sys, threading, time, tomllib
+import bisect, collections, datetime, json, os, re, shutil, subprocess, sys, threading, time, tomllib
 
 T0, T1 = '2023-12-01T00:00:00Z', '2026-12-01T00:00:00Z'
 YEARS = [T0, '2024-12-01T00:00:00Z', '2025-12-01T00:00:00Z', T1]
 CLONE_S, LOG_S, MAX_BLOB = 900, 1500, 2_000_000
 ts = lambda iso: int(datetime.datetime.fromisoformat(iso.replace('Z', '+00:00')).timestamp())
+class Unfit(ValueError):
+    """программа не подходит под замер; это не сбой"""
 
 # ---------------------------------------------------------------- git
 def env():
@@ -32,8 +34,40 @@ def clone(url, dst):
     r = subprocess.run(['git', 'clone', '--quiet', '--bare', '--single-branch', '--no-tags', url, dst], capture_output=True, timeout=CLONE_S, env=env())
     if r.returncode: raise RuntimeError('clone: ' + r.stderr.decode('utf-8', 'replace').strip()[:200])
 
-def last_before(repo, when):
-    return git(repo, 'rev-list', '-1', '--first-parent', f'--before={ts(when) - 1}', 'HEAD').decode().strip() or None
+def chain(repo):
+    """главная цепочка от старых коммитов к новым: [(отпечаток, время, надёжна ли дата)]"""
+    C = [l.split() for l in git(repo, 'log', '--first-parent', '--reverse', '--format=%H %ct', 'HEAD').decode().splitlines()]; good = steady([int(t) for _, t in C])
+    return [(h, int(t), i in good) for i, (h, t) in enumerate(C)]
+
+def steady(T):
+    """номера надёжных дат: самая длинная неубывающая подпоследовательность; остальные - сбитые часы"""
+    last, at, prev = [], [], []
+    for i, t in enumerate(T):
+        k = bisect.bisect_right(last, t); prev.append(at[k - 1] if k else -1); last[k:k + 1], at[k:k + 1] = [t], [i]
+    good = set(); i = at[-1] if at else -1
+    while i >= 0: good.add(i); i = prev[i]
+    return good
+
+def cut(C, when):
+    """граница окна: (последний коммит цепочки до этой даты, время последней надёжной правки до неё, сколько коммитов стоит не на своей стороне).
+    Граница проходит перед первым коммитом с надёжной датой не раньше заданной: первая попавшаяся старая дата её не двигает"""
+    T = ts(when); n = next((i for i, (_, t, ok) in enumerate(C) if ok and t >= T), len(C))
+    return (C[n - 1][0] if n else None), next((t for _, t, ok in reversed(C[:n]) if ok), 0), sum(t >= T for _, t, _ in C[:n]) + sum(t < T for _, t, _ in C[n:])
+
+def graph(repo, base, head):
+    """коммиты окна и чужая история, влитая внутри окна (поддерево библиотеки, склейка хранилищ): от неё по родителям не дойти до того, что было до окна. У таких коммитов пути считаются от чужого корня.
+    Ответ: {коммит: родители}, верхушки чужой истории, [(слияние, которое её принесло, его первый свой родитель)], сколько в ней коммитов"""
+    P = {}; kids = collections.defaultdict(list)
+    for l in git(repo, 'log', '--format=%H %P', f'{base}..{head}').decode().split('\n'):
+        if l: h, *P[h] = l.split()
+    near = {h for h, q in P.items() if any(x not in P for x in q)}; todo = list(near)
+    for h, q in P.items():
+        for x in q: kids[x].append(h)
+    while todo:
+        for k in kids[todo.pop()]:
+            if k not in near: near.add(k); todo.append(k)
+    mine = lambda x: x in near or x not in P; J = [h for h in P if h in near and not all(map(mine, P[h]))]
+    return P, sorted({x for h in J for x in P[h] if not mine(x)}), [(h, next(filter(mine, P[h]))) for h in J], len(P) - len(near)
 
 # ---------------------------------------------------------------- какой это файл
 LANG = {'.kt': 'jvm', '.java': 'jvm', '.dart': 'dart', '.js': 'js', '.jsx': 'js', '.mjs': 'js', '.cjs': 'js', '.ts': 'js', '.tsx': 'js', '.vue': 'js', '.svelte': 'js',
@@ -42,15 +76,17 @@ LANG = {'.kt': 'jvm', '.java': 'jvm', '.dart': 'dart', '.js': 'js', '.jsx': 'js'
         '.php': 'other', '.ex': 'other', '.exs': 'other', '.hs': 'other', '.ml': 'other', '.nim': 'other', '.zig': 'other', '.cr': 'other', '.d': 'other', '.v': 'other',
         '.pl': 'other', '.pm': 'other', '.awk': 'other', '.clj': 'other', '.gleam': 'other', '.odin': 'other', '.jl': 'other', '.groovy': 'other'}
 VENDOR = set('vendor vendors third_party third-party thirdparty 3rdparty 3rd-party external externals extern node_modules bundled deps pods carthage godeps .yarn'.split())
-GEN = set('generated gen autogen _generated build dist out target .dart_tool .gradle'.split())
+GEN = set('generated gen autogen _generated __generated__ .dart_tool .gradle'.split())
+BUILT = set('build dist out target'.split())                 # папка сборки - только первая в пути; у JavaScript и JVM - любая: internal/build/x.go - обычный код
 DOCS = set('docs doc example examples sample samples demo demos website site .github .ci ci hack scripts fastlane'.split())
-TESTDIR = re.compile(r'^((android|common|jvm|js|ios|native|shared|unit|integration|instrumentation|functional)?[-_]?tests?|androidtest\w+|test(debug|release|foss|full|ing|[-_]?(data|fixtures?|utils?|helpers?|driver))|__tests__|specs?|e2e|fixtures?|benches|benchmarks?)$')
+TESTDIR = re.compile(r'^((android|common|jvm|js|ios|native|shared|unit|integration|instrumentation|functional)?[-_]?tests?|androidtest\w+|test(debug|release|foss|full|ing|[-_]?(data|fixtures?|utils?|helpers?|driver))|__tests__|specs?|e2e|fixtures?)$'); BENCH = {'benches', 'bench', 'benchmark', 'benchmarks'}
 TESTFILE = re.compile(r'(_test\.(go|py|dart|rs|c|cc|cpp)|^test_.*\.py|(Test|Tests|IT)\.(kt|java)|\.(test|spec)\.(js|jsx|ts|tsx|mjs)|_spec\.rb)$')
 GENFILE = re.compile(r'(^gradlew|^mvnw|^configure|^ltmain\.sh|^config\.(guess|sub)|^install-sh|^depcomp|^missing|\.g\.dart|\.freezed\.dart|\.gr\.dart|\.mocks\.dart|\.pb\.(go|cc|h|dart)|\.pbjson\.dart|\.pbenum\.dart|_pb2(_grpc)?\.py|\.min\.js|\.bundle\.js|[_.]generated\.\w+|^zz_generated.*|^bindata\.go|^BuildConfig\.java|^R\.java|_string\.go|\.(gen|config|tailor|chopper|swagger|mapper)\.dart|^(app_)?localizations(_[a-z]{2,3}(_[A-Z]\w+)?)?\.dart|^messages_(all|[a-z]{2,3}(_\w+)?)\.dart)$')
 # чужое, вложенное поштучно: ходовые библиотеки одним файлом и пакеты библиотек внутри своего корня исходников
 LIBFILE = re.compile(r'^(sqlite3(ext)?\.[ch]|stb_\w+\.h|miniz\.[ch]|cJSON\.[ch]|lodepng\.(c|cpp|h)|uthash\.h|khash\.h|xxhash\.[ch]|json\.hpp|catch(_amalgamated)?\.(hpp|cpp)|doctest\.h|httplib\.h|linenoise\.[ch]|(jquery|bootstrap|highlight|d3|three|hls|mermaid|katex|marked|moment|lodash|vue|react)([-.][\w.\-]*)?\.js)$')
 LIBPKG = re.compile(r'^(android/support|androidx|javax|kotlin|okhttp3|okio|retrofit2|junit|org/(apache|bouncycastle|spongycastle|json|jsoup|slf4j|hamcrest|junit|xmlpull|kxml2)|com/(squareup|bumptech|fasterxml)|com/google/(zxing|common|gson|protobuf|crypto|android/(exoplayer2|flexbox|material))|io/reactivex|net/sqlcipher)/')
 GENHEAD = re.compile(r'webpackBootstrap|auto-?generated|automatically generated|generated (by|from|code|file|with|using)|code generated|do not (edit|modify)', re.I)
+GENMARK = re.compile(r'^\W*(code generated\b.*\bdo not edit|@generated\b)', re.I)      # принятая пометка порождённого: бывает и после длинной лицензии
 LAYOUT = re.compile(r'(^|/)res/(layout|menu|navigation)[^/]*/[^/]+\.xml$')
 BUILD = re.compile(r'(^|/)([\w.\-]*\.gradle(\.kts)?|[\w.\-]+\.gradle|gradle\.properties|[\w.\-]+\.versions\.toml|package\.json|pubspec\.yaml|Cargo\.toml|go\.mod|pyproject\.toml|requirements[\w.\-]*\.txt)$')
 SPEC = ['*' + e for e in LANG] + [f':(glob)**/res/{x}*/**' for x in ('layout', 'menu', 'navigation')] + ['*.gradle', '*.gradle.kts', '*gradle.properties', '*.versions.toml', '*package.json', '*pubspec.yaml', '*Cargo.toml', '*go.mod', '*pyproject.toml', '*requirements*.txt']
@@ -62,15 +98,16 @@ def kind(path, gen=(), extra=()):
     if LAYOUT.search(path): return 'layout'
     ext = os.path.splitext(name)[1]
     if ext not in LANG and path not in extra: return None
-    d = [x.lower() for x in p[:-1]]; lib = bool(LIBFILE.match(name))
-    if LANG.get(ext) == 'jvm':        # имена пакетов не судим: смотрим только папки до корня исходников
+    d = [x.lower() for x in p[:-1]]; g = LANG.get(ext); lib = bool(LIBFILE.match(name)) and not ('src' in d and name in ('bootstrap.js', 'highlight.js'))
+    if g == 'jvm':        # имена пакетов не судим: смотрим только папки до корня исходников
         for r in ('java', 'kotlin'):
             if r in d: lib = bool(LIBPKG.match('/'.join(d[d.index(r) + 1:]) + '/')); d = d[:d.index(r)]; break
     if any(x in ('buildsrc', 'build-logic', 'buildlogic') for x in d): return 'build' if BUILD.search(path) else None
     if lib or any(x in VENDOR for x in d): return 'vendor'
-    if any(x in GEN for x in d) or GENFILE.search(name) or path in gen: return 'gen'
-    if any(TESTDIR.search(x) for x in d) or TESTFILE.search(name): return 'test'
-    if any(x in DOCS for x in d): return 'docs'
+    if any(x in GEN for x in d) or any(x in BUILT for x in (d if g in ('js', 'jvm') else d[:1])) or GENFILE.search(name) or path in gen: return 'gen'
+    r = 'lib' if g == 'dart' else 'src'; up = d[:d.index(r)] if r in d else d                # ниже src - сама программа: «benchmark», «demo» и «docs» там - её части
+    if any(TESTDIR.search(x) for x in d) or any(x in BENCH for x in up) or TESTFILE.search(name): return 'test'
+    if any(x in DOCS for x in up): return 'docs'
     return 'own'
 
 # ---------------------------------------------------------------- внешние имена (импорты)
@@ -83,6 +120,7 @@ def root2(name):
 def is_platform(name):
     s = name.split('.'); return s[0] in WIDE1 or '.'.join(s[:2]) in WIDE1
 
+GOSTD = set('archive bufio bytes cmp compress container context crypto database debug embed encoding errors expvar flag fmt go hash html image index io iter log maps math mime net os path plugin reflect regexp runtime slices sort strconv strings structs sync syscall testing text time unicode unique unsafe weak'.split())
 def imports(lang, line, inner):
     """внешние имена в строке импорта: для Kotlin и Java - полное имя, для остальных - имя модуля; свои отбрасываются.
     inner: pk - корни пакетов Kotlin и Java, decl - объявленные пакеты целиком (нужны, когда свой код лежит под корнем платформы, например com.android.launcher3), man - имена из файлов сборки, fs - имена своих папок и файлов"""
@@ -93,9 +131,9 @@ def imports(lang, line, inner):
         if m[1] and not m[3]: n = n.rsplit('.', 1)[0]          # import static a.B.c -> a.B
         s = n.split('.'); return [] if root2(n) in inner['pk'] or any('.'.join(s[:k]) in inner['decl'] for k in range(2, len(s) + bool(m[3]))) else [n + ('.*' if m[3] else '')]
     if lang == 'go':
-        m = re.match(r'^\s*(?:import\s+)?(?:[\w.]+\s+)?"([\w.\-/~]+)"\s*(?://.*)?$', line)
+        m = re.match(r'^\s*(?:import\s+)?(?:(?!return\b)[\w.]+\s+)?"([\w.\-/~]+)"\s*(?://.*)?$', line)
         if not m or any(m[1] == i or m[1].startswith(i + '/') for i in inner['man']): return []
-        s = m[1].split('/'); return ['/'.join(s[:3]) if '.' in s[0] else m[1]]
+        s = m[1].split('/'); return ['/'.join(s[:3])] if '.' in s[0] else [m[1]] if s[0] in GOSTD else []
     if lang == 'rust':
         m = re.match(r'^\s*(?:pub(?:\([\w ]+\))?\s+)?use\s+(?:::)?([\w]+)(?:::(\w+))?', line)
         if not m or m[1] in ('crate', 'self', 'super') or m[1] in inner['man'] or m[1] in inner['fs']: return []
@@ -106,7 +144,7 @@ def imports(lang, line, inner):
         n = m[1].split('.')[0]; return [] if n in inner['fs'] or n in inner['man'] else [n]
     if lang == 'js':
         m = re.search(r'''(?:\bfrom\s+|\brequire\(\s*|^\s*import\s+|\bimport\(\s*)["']([^"']+)["']''', line)
-        if not m or m[1][0] in './~#' or m[1].startswith('@/'): return []
+        if not m or m[1][0] in './~#' or m[1].startswith('@/') or re.match(r'\s*(//|/?\*)', line): return []
         n = m[1].removeprefix('node:'); s = n.split('/'); n = '/'.join(s[:2]) if n[0] == '@' else s[0]; return [] if n in inner['man'] else [n]
     if lang == 'dart':
         m = re.match(r'''^\s*(?:import|export)\s+["'](package:([\w]+)|dart:[\w.]+)''', line)
@@ -139,7 +177,7 @@ def tree(repo, rev):
     return o
 
 full = lambda l: bool(l.strip())
-made = lambda t: any(GENHEAD.search(x) for x in [x for x in t[:12] if full(x)][:5])          # порождённый файл выдаёт себя в первых строках
+made = lambda t: any(GENHEAD.search(x) for x in [x for x in t[:12] if full(x)][:5]) or any(map(GENMARK.search, t[:60]))          # порождённый файл выдаёт себя в первых строках
 def scan(repo, rev, inner=None):
     """состав дерева: непустые строки каждого файла кода, порождённые файлы по заголовку, скрипты без расширения, пакеты, внешние имена"""
     fs = tree(repo, rev); want = {}; o = dict(n={}, gen=set(), extra=set(), pk=set(), decl=set(), sym=set(), names=set())
@@ -164,9 +202,9 @@ def scan(repo, rev, inner=None):
             for x in t: o['sym'].update(imports(g, x, inner))
     return o
 
-def born(repo, base, head):
+def born(repo, rng, joins=()):
     """порождённые по заголовку и неподъёмные файлы, которые появились внутри окна: снимки начала и конца могут их не застать"""
-    o = git(repo, 'log', '--no-merges', '--format=', '--raw', '--no-abbrev', '-z', '-M', f'{base}..{head}', '--', *SPEC).split(b'\0'); i = 0; new, allb = {}, {}
+    look = ['--raw', '--no-abbrev', '-z', '-M']; o = b'\0'.join([git(repo, 'log', '--no-merges', '--full-history', '--format=', *look, *rng, '--', *SPEC), *(git(repo, 'diff', *look, q, j, '--', *SPEC) for j, q in joins)]).split(b'\0'); i = 0; new, allb = {}, {}
     while i < len(o):
         t = o[i].strip()
         if not t.startswith(b':'): i += 1; continue
@@ -210,13 +248,16 @@ def inner_names(repo, revs, scans):
 # ---------------------------------------------------------------- версии библиотек и системы
 def vt(v):
     m = re.search(r'\d+(?:\.\d+)*', str(v)); return tuple((list(map(int, m[0].split('.')[:3])) + [0, 0])[:3]) if m else None
-OWNVER = re.compile(r'^(my|the)?(app|application|lib|library|project|plugin|module|package|release|base|current|publish|artifact)?version(code|name|major|minor|patch|build|number|string)?$')
+OWNVER = re.compile(r'version(code|name|major|minor|patch|build|number|string)$|^(my|the|app|application|lib|library|project|plugin|module|package|release|base|current|publish|artifact|major|minor|patch|build|ver|wear|mobile|fdroid|play|db|database|schema|min|minsdk)*version$')          # своя версия, а не библиотеки
 def canon(k):
     """одна вещь под разными именами: сборщик Android и язык Kotlin"""
     if re.match(r'plugin:com\.android\.(application|library|test|dynamic-feature)$|com\.android\.tools\.build:gradle$|var:(agp|androidgradleplugin|androidgradle|androidplugin)version$', k): return 'agp'
     if re.match(r'plugin:org\.jetbrains\.kotlin\.|org\.jetbrains\.kotlin:|var:kotlinversion$', k): return 'kotlin'
     return k
-SDKKEY = {'compilesdk': 'sdk:compile', 'compilesdkversion': 'sdk:compile', 'sdkcompile': 'sdk:compile', 'targetsdk': 'sdk:target', 'targetsdkversion': 'sdk:target', 'sdktarget': 'sdk:target'}
+def sdk(k):
+    """compileSdk и targetSdk под любой приставкой: android-compileSdk, projectTargetSdkVersion, sdk-compile"""
+    m = re.search(r'(compile|target)sdk(?:version)?$|^(?:android)?sdk(compile|target)(?:version)?$', re.sub(r'[^a-z0-9]', '', k.lower())); return m and 'sdk:' + (m[1] or m[2])
+ECO = {'Cargo.toml': 'cargo:', 'package.json': 'npm:', 'pubspec.yaml': 'dart:', 'go.mod': 'go:', 'pyproject.toml': 'py:'}      # http у Rust и http у Dart - разные вещи
 def deps(path, text):
     """что от чего зависит и какой версии: {имя: версия}; незнакомое молча пропускается"""
     b = os.path.basename(path); D = {}
@@ -226,8 +267,7 @@ def deps(path, text):
         if b.endswith('.versions.toml'):
             V = {k: (v if isinstance(v, str) else (v.get('strictly') or v.get('require') or v.get('prefer') or '')) for k, v in t.get('versions', {}).items() if isinstance(v, (str, dict))}
             for k, v in V.items():
-                n = SDKKEY.get(re.sub(r'[^a-z]', '', k.lower()))
-                if n: D[n] = v
+                if sdk(k): D[sdk(k)] = v
             for sec, pre in (('libraries', ''), ('plugins', 'plugin:')):
                 for v in t.get(sec, {}).values():
                     if isinstance(v, str): q = v.rsplit(':', 1); D[pre + q[0]] = q[1] if len(q) > 1 else ''; continue
@@ -241,7 +281,7 @@ def deps(path, text):
                 for s in ('dependencies', 'dev-dependencies', 'build-dependencies'):
                     if isinstance(x.get(s), dict): tab(x[s])
             e = (t.get('package') or {}).get('edition') if b == 'Cargo.toml' else None
-            if isinstance(e, str): D['rust:edition'] = e
+            if isinstance(e, str): D['edition'] = e
             for s in (t.get('project') or {}).get('dependencies') or []:
                 m = re.match(r'\s*([\w.\-]+)[^\d]*([\d.]+)?', s if isinstance(s, str) else '')
                 if m: D[m[1].lower()] = m[2] or ''
@@ -253,11 +293,11 @@ def deps(path, text):
             v = m[3]; q = re.search(r'\$\{?(?:[\w.]+\.)?(\w+)\}?', v); D[f'{m[1]}:{m[2]}'] = var.get(q[1], '') if q else v
         for m in re.finditer(r'''\bid\s*\(?\s*["']([\w.\-]+)["']\s*\)?\s*version\s*\(?\s*["']([\w.\-]+)["']''', text): D['plugin:' + m[1]] = m[2]
         for m in re.finditer(r'''\bkotlin\s*\(\s*["']([\w.\-]+)["']\s*\)\s*version\s*\(?\s*["']([\w.\-]+)["']''', text): D['plugin:org.jetbrains.kotlin.' + m[1]] = m[2]
-        for m in re.finditer(r'''\b(compileSdk|targetSdk)(?:Version)?\s*(?:=|\(|\s)\s*["']?(?:android-)?(\d+)''', text): D[SDKKEY[m[1].lower()]] = m[2]
+        for m in re.finditer(r'''\b(compileSdk|targetSdk)(?:Version)?\s*(?:=|\(|\s)\s*["']?(?:android-)?(\d+)''', text): D[sdk(m[1])] = m[2]
         for k, v in var.items():
             n = re.sub(r'[^a-z0-9]', '', k.lower())
-            if n in SDKKEY: D[SDKKEY[n]] = v
-            elif 'version' in n and not OWNVER.match(n): D['var:' + n] = v
+            if sdk(n): D[sdk(n)] = v
+            elif 'version' in n and not OWNVER.search(n): D['var:' + n] = v
     elif b == 'package.json':
         try: t = json.loads(text)
         except Exception: return {}
@@ -271,14 +311,14 @@ def deps(path, text):
             m = re.match(r'^  ([\w]+):\s*["\']?[\^>=~<]*\s*(\d[\w.\-+]*)', l)
             if m and sec in ('dependencies', 'dev_dependencies'): D[m[1]] = m[2]
     elif b == 'go.mod':
-        for m in re.finditer(r'^\s*(?:require\s+)?([\w.\-]+\.[\w.\-]+/[\w.\-/~]+)\s+v([\d.]+)', text, re.M): D[m[1]] = m[2]
+        for m in re.finditer(r'^\s*(?:require\s+)?([\w.\-]+\.[\w.\-]+/[\w.\-/~]+)\s+v([\d.]+)', text, re.M): k = re.sub(r'(/v|\.v)\d+$', '', m[1]); D[k] = m[2] if k not in D or vt(m[2]) > vt(D[k]) else D[k]          # старшая версия у Go стоит в самом имени
         m = re.search(r'^go\s+([\d.]+)', text, re.M)
         if m: D['go'] = m[1]
     elif b.startswith('requirements'):
         for m in re.finditer(r'^\s*([\w.\-]+)\s*[=<>~!]=\s*([\d.]+)', text, re.M): D[m[1].lower()] = m[2]
-    o = {}
+    o = {}; eco = 'py:' if b.startswith('requirements') else ECO.get(b, '')
     for k, v in D.items():
-        k, v = canon(k), vt(v)
+        k, v = eco + k if eco else canon(k), vt(v)
         if v: o[k] = max(v, o.get(k, v))
     return o
 
@@ -295,31 +335,39 @@ AI = re.compile(r'^\W*(co-authored-by|generated (with|by)|assisted[- ]by|ai[- ]a
 solid = lambda l: len(re.sub(r'\W', '', l)) >= 8        # содержательная строка: не одна скобка
 HUNK = re.compile(rb'^@@ -\d+(?:,(\d+))? \+\d+(?:,(\d+))? @@')
 
-def patches(repo, base, head, extra=()):
-    """поток правок: ('commit', время, текст, отпечаток) ... ('file', путь, было, стало, [добавленные], [убранные])"""
-    a = ['git', '-C', repo, *OPT, 'log', '--reverse', '--topo-order', '--no-merges', '--format=%x01%ct %H%x02%B%x03', '-p', '-U0', '-M',
-         '--full-index', '--no-color', '--no-ext-diff', '--no-textconv', '--src-prefix=a/', '--dst-prefix=b/', f'{base}..{head}', '--', *SPEC, *(':(literal)' + x for x in sorted(extra))]
-    p = subprocess.Popen(a, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env(), bufsize=1 << 20); f = p.stdout; cur = None
+LOOK = ['-p', '-U0', '-M', '--full-index', '--no-color', '--no-ext-diff', '--no-textconv', '--src-prefix=a/', '--dst-prefix=b/']; HEADER = '--format=%x01%ct %H%x02%B%x00'      # ноль в сообщении коммита невозможен
+paths = lambda extra: ['--', *SPEC, *(':(literal)' + x for x in sorted(extra))]
+def patches(repo, rng, joins=(), extra=()):
+    """правки по порядку. --full-history: без него git выбрасывает ветви, чей итог не изменил дерево. Слияние, принёсшее чужую историю, - одна правка: то, что оно изменило у своего родителя"""
+    at = {h: n for n, h in enumerate(git(repo, 'rev-list', '--topo-order', '--reverse', *rng).decode().split())} if joins else {}; J = sorted(joins, key=lambda t: at[t[0]])
+    def joined(j, q): yield from events(repo, ['log', '-1', '-s', HEADER, j]); yield from events(repo, ['diff', *LOOK, q, j, *paths(extra)])
+    for e in events(repo, ['log', '--reverse', '--topo-order', '--no-merges', '--full-history', HEADER, *LOOK, *rng, *paths(extra)]):
+        while J and e[0] == 'commit' and at[J[0][0]] < at[e[3]]: yield from joined(*J.pop(0))
+        yield e
+    while J: yield from joined(*J.pop(0))
+
+def events(repo, a):
+    """вывод git: ('commit', время, текст, отпечаток) ... ('file', путь, было, стало, [добавленные], [убранные], прежний путь)"""
+    p = subprocess.Popen(['git', '-C', repo, *OPT, *a], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env(), bufsize=1 << 20); f = p.stdout; cur = None
     guard = threading.Timer(LOG_S, p.kill); guard.start(); line = f.readline()
     dec = lambda b: b.decode('utf-8', 'replace').rstrip('\n').rstrip('\r')
     while line:
         if line.startswith(b'\x01'):
             if cur: yield cur; cur = None
             buf = line
-            while b'\x03' not in buf:
+            while b'\0' not in buf:
                 line = f.readline()
                 if not line: break
                 buf += line
-            h = buf[1:].split(b'\x02', 1); t = h[0].split(); yield ('commit', int(t[0]), h[1].split(b'\x03')[0].decode('utf-8', 'replace'), t[1].decode())
+            h = buf[1:].split(b'\x02', 1); t = h[0].split(); yield ('commit', int(t[0]), h[1].split(b'\0')[0].decode('utf-8', 'replace'), t[1].decode())
         elif line.startswith(b'diff --git '):
             if cur: yield cur
-            cur = ('file', None, None, None, [], [])
+            cur = ('file', None, None, None, [], [], None)
         elif cur and line.startswith(b'index '):
             m = re.match(rb'index ([0-9a-f]+)\.\.([0-9a-f]+)', line); cur = cur[:2] + (m[1].decode(), m[2].decode()) + cur[4:]
-        elif cur and line.startswith(b'--- '):
-            q = dec(line[4:]).rstrip('\t')
-            if q != '/dev/null': cur = ('file', unquote(q)[2:]) + cur[2:]
-        elif cur and line.startswith(b'+++ '):
+        elif cur and line.startswith(b'rename from '): cur = cur[:6] + (unquote(dec(line[12:])),)
+        elif cur and line.startswith(b'rename to '): cur = ('file', unquote(dec(line[10:]))) + cur[2:]
+        elif cur and line.startswith((b'--- ', b'+++ ')):
             q = dec(line[4:]).rstrip('\t')
             if q != '/dev/null': cur = ('file', unquote(q)[2:]) + cur[2:]
         elif cur and line.startswith(b'@@ '):
@@ -339,27 +387,26 @@ def patches(repo, base, head, extra=()):
     rc = p.wait(); guard.cancel()
     if rc: raise RuntimeError(f'git log: код {rc} (отрицательный - остановлен по времени)')
 
-def steps(repo, base, head):
-    """{коммит: шаг главной цепочки, который его принёс}: слияние приносит всё, чего на цепочке ещё не было"""
-    P = {}; o = {}
-    for l in git(repo, 'log', '--format=%H %P', f'{base}..{head}').decode().split('\n'):
-        if l: h, *q = l.split(); P[h] = q
-    chain = []; h = head
-    while h in P: chain.append(h); h = P[h][0] if P[h] else None
-    for n, h in enumerate(reversed(chain)):
+def steps(P, head):
+    """{коммит: шаг главной цепочки, который его принёс}: слияние приносит всё, чего на цепочке ещё не было. P - родители коммитов окна"""
+    o = {}; line = []; h = head
+    while h in P: line.append(h); h = P[h][0] if P[h] else None
+    for n, h in enumerate(reversed(line)):
         todo = [h]
         while todo:
             x = todo.pop()
             if x in P and x not in o: o[x] = n; todo += P[x][1:] if x == h else P[x]
     return o
 
+ESC = {b'a': b'\a', b'b': b'\b', b't': b'\t', b'n': b'\n', b'v': b'\v', b'f': b'\f', b'r': b'\r'}
 def unquote(q):
-    if q.startswith('"') and q.endswith('"'): return q[1:-1].encode('latin-1', 'backslashreplace').decode('unicode_escape').encode('latin-1', 'replace').decode('utf-8', 'replace')
-    return q
+    """имя файла из вывода git: с кавычкой, обратной чертой или управляющим знаком оно стоит в кавычках"""
+    if len(q) < 2 or q[0] != '"' or q[-1] != '"': return q
+    return re.sub(rb'\\([0-7]{3}|.)', lambda m: bytes([int(m[1], 8)]) if len(m[1]) == 3 else ESC.get(m[1], m[1]), q[1:-1].encode('utf-8', 'replace'), flags=re.S).decode('utf-8', 'replace')
 
 def numstat(repo, how, own, extra=()):
     """счёт самого git: сколько строк (вместе с пустыми) добавлено в собственный код. how - какие правки считать"""
-    o = git(repo, *how[:1], '--numstat', '-z', '-M', '--no-ext-diff', '--no-textconv', *how[1:], '--', *SPEC, *(':(literal)' + x for x in sorted(extra))).split(b'\0'); s = i = 0
+    o = git(repo, *how[:1], '--numstat', '-z', '-M', '--no-ext-diff', '--no-textconv', *how[1:], *paths(extra)).split(b'\0'); s = i = 0
     while i < len(o):
         m = re.match(rb'^\s*(\d+|-)\t(\d+|-)\t(.*)$', o[i], re.S)
         if not m: i += 1; continue
@@ -372,37 +419,39 @@ TOL = 0.005                                                  # на какую �
 title = lambda t: re.sub(r'\S*@\S+', '', next(filter(full, t.split('\n')), '')).strip()[:90]      # первая строка сообщения без адресов и имён с @
 
 def history(repo, t0=T0, t1=T1, years=YEARS, lo=0, hi=10 ** 9, titles=False):
-    """всё, что нужно разбору, по одной программе. ValueError - программа не подходит, причина в тексте; lo, hi - границы размера в начале окна;
+    """всё, что нужно разбору, по одной программе. Unfit - программа не подходит, причина в тексте; lo, hi - границы размера в начале окна;
     titles - сохранить отпечаток и заголовок каждой правки своего кода (из них потом берутся перемены для ONION-01)"""
-    base, head = last_before(repo, t0), last_before(repo, t1)
-    if not base: raise ValueError('нет истории до начала окна')
+    C = chain(repo); (base, tb, b0), (head, th, b1) = cut(C, t0), cut(C, t1)
+    if not base: raise Unfit('нет истории до начала окна')
+    P, far, joins, strange = graph(repo, base, head); rng = [f'{base}..{head}', *('^' + x for x in far)]
     sc = {r: scan(repo, r) for r in {base, head}}; gen = sc[base]['gen'] | sc[head]['gen']; extra = sc[base]['extra'] | sc[head]['extra']; K = lambda p: kind(p, gen, extra)
-    when = lambda c: int(git(repo, 'show', '-s', '--format=%ct', c)); out = dict(base=base, head=head, t_base=when(base), t_head=when(head), gen=len(gen), roots=sorted(git(repo, 'rev-list', '--max-parents=0', 'HEAD').decode().split())); big0 = lambda: [[n, p] for n, p in sorted(((n, p) for p, n in sc[base]['n'].items() if K(p) == 'own'), reverse=True)[:5]]
+    out = dict(base=base, head=head, t_base=tb, t_head=th, сбитых_дат=b0 + b1, чужая_история=strange, gen=len(gen), roots=sorted(git(repo, 'rev-list', '--max-parents=0', 'HEAD').decode().split())); big0 = lambda: [[n, p] for n, p in sorted(((n, p) for p, n in sc[base]['n'].items() if K(p) == 'own'), reverse=True)[:5]]
     for again in (0, 1):                                      # второй раз - вместе с порождённым, жившим только внутри окна
         (L0, G0), (L1, _) = sizes(sc[base], gen, extra), sizes(sc[head], gen, extra); out.update(L0=L0, L1=L1, langs=G0, большие=big0())
         if not lo <= L0.get('own', 0) <= hi: return dict(out, размер_не_тот=True)
-        if not again: inside = born(repo, base, head) if base != head else set(); out['порождено_в_окне'] = len(inside - gen); gen |= inside
-    out['Ly'] = [L0.get('own', 0)] + [sizes(scan(repo, last_before(repo, y)), gen, extra)[0].get('own', 0) for y in years[1:-1]] + [L1.get('own', 0)]
-    ST = steps(repo, base, head); inner = inner_names(repo, {base, head}, sc.values()); sym0 = scan(repo, base, inner)['sym']
-    commits, first, hits, bl, seen, allown, big, heads = [], {}, collections.Counter(), [], {}, 0, [], []; lines = collections.defaultdict(list); newin = collections.defaultdict(set); c = None; pend = []
+        if not again: inside = born(repo, rng, joins) if base != head else set(); out['порождено_в_окне'] = len(inside - gen); gen |= inside
+    out['Ly'] = [L0.get('own', 0)] + [sizes(scan(repo, cut(C, y)[0]), gen, extra)[0].get('own', 0) for y in years[1:-1]] + [L1.get('own', 0)]
+    ST = steps(P, head); inner = inner_names(repo, {base, head}, sc.values()); sym0 = scan(repo, base, inner)['sym']
+    commits, first, hits, bl, seen, allown, big, heads = [], {}, collections.Counter(), [], {}, 0, [], []; lines = collections.defaultdict(list); newin = collections.defaultdict(dict); c = None; pend = []
+    def read(p, h):
+        if not h or set(h) == {'0'}: return {}
+        if (p, h) not in seen: seen[p, h] = deps(p, git(repo, 'cat-file', 'blob', h).decode('utf-8', 'replace'))
+        return seen[p, h]
     def close():
         nonlocal c, pend
         if c is None: return
-        B, A = {}, {}
-        for p, x, y in pend:
-            for h, D in ((x, B), (y, A)):
-                if h and set(h) != {'0'}:
-                    if (p, h) not in seen: seen[p, h] = deps(p, git(repo, 'cat-file', 'blob', h).decode('utf-8', 'replace'))
-                    D.update(seen[p, h])
-        bl.extend([len(commits), k, list(x), list(y)] for k, x, y in bumps(B, A))
+        V = [(read(p, x), read(p, y)) for p, x, y in pend]; U = {}          # подъём ищется в каждом файле сборки и ещё раз по старшей версии во всех: зависимость могла переехать в другой файл
+        top = lambda j: {k: max(d[j][k] for d in V if k in d[j]) for k in {k for d in V for k in d[j]}}
+        for k, x, y in (z for d in V + [(top(0), top(1))] for z in bumps(*d)): a, b = U.get(k, (x, y)); U[k] = min(a, x), max(b, y)
+        bl.extend([len(commits), k, list(x), list(y)] for k, (x, y) in sorted(U.items()))
         sa, sr = collections.Counter(c['sa']), collections.Counter(c['sr']); n = sum(sa.values()); mv = sum(min(v, sr[l]) for l, v in sa.items())
         big.append((c['own'], len(commits), c['bp'], c['bn']))
         if titles and c['own']: heads.append([len(commits), c['h'], c['title']])
         commits.append([(c['t'] - ts(t0)) // 86400, c['own'], round(c['own'] * (1 - mv / n)) if n else c['own'], c['rem'], c['test'], c['layout'], c['ai'], c['step']]); c = None; pend = []
-    for e in patches(repo, base, head, extra) if base != head else ():
+    for e in patches(repo, rng, joins, extra) if base != head else ():
         if e[0] == 'commit': close(); c = dict(t=e[1], h=e[3][:12], title=title(e[2]), step=ST[e[3]], own=0, rem=0, test=0, layout=0, ai=int(bool(AI.search(e[2]))), sa=[], sr=[], bp=None, bn=0); continue
-        _, p, x, y, add, rem = e
-        if p is None: continue                                # переименование без правки или пустой файл
+        _, p, x, y, add, rem, o = e
+        if p is None: continue                                # пустой файл или смена прав
         k = K(p)
         if k == 'build': pend.append((p, x, y)); continue
         if k not in ('own', 'test', 'layout'): continue
@@ -411,24 +460,25 @@ def history(repo, t0=T0, t1=T1, years=YEARS, lo=0, hi=10 ** 9, titles=False):
         if n > c['bn']: c['bp'], c['bn'] = p, n
         allown += len(add); c['rem'] += sum(map(full, rem)); c['sa'] += [l.strip() for l in add if solid(l)]; c['sr'] += [l.strip() for l in rem if solid(l)]
         g = lang_of(p); i = len(commits)
+        if o: newin[p] = newin.get(o, {}) | newin.get(p, {})          # файл переименован: ввоз остался в нём
         for l in add:
             for s in imports(g, l, inner):
-                if s not in sym0: first.setdefault(s, i); newin[p].add(s)
+                if s not in sym0: first.setdefault(s, i); newin[p].setdefault(s, i)
             if g == 'jvm' and full(l): lines[p].append((i, l))
     close()
     ids = {s: i for i, s in enumerate(sorted(first))}; bc = {b[0] for b in bl}
-    for p, ss in newin.items():                               # строки, где новое внешнее имя названо (только Kotlin и Java)
+    for p, ss in newin.items():                               # строки, где новое внешнее имя названо (только Kotlin и Java), начиная с правки, которая ввезла его в этот файл
         nm = collections.defaultdict(list)
-        for s in ss:
-            if not s.endswith('.*'): nm[s.rsplit('.', 1)[-1]].append(ids[s])
+        for s, j in ss.items():
+            if not s.endswith('.*'): nm[s.rsplit('.', 1)[-1]].append((ids[s], j))
         for i, l in lines.get(p, ()):
-            w = tuple(sorted({j for q in set(re.findall(r'\w+', l)) for j in nm.get(q, ())}))
+            w = tuple(sorted({n for q in set(re.findall(r'\w+', l)) for n, j in nm.get(q, ()) if i >= j}))
             if w: hits[i if i in bc else -1, w] += 1
-    own = lambda p: K(p) == 'own'; rng = f'{base}..{head}'; ns = numstat(repo, ('log', '--no-merges', '--format=', rng), own, extra)
+    own = lambda p: K(p) == 'own'; ns = numstat(repo, ('log', '--no-merges', '--full-history', '--format=', *rng), own, extra) + sum(numstat(repo, ('diff', q, j), own, extra) for j, q in joins)
     if abs(ns - allown) > TOL * ns: raise RuntimeError(f'два счёта разошлись: git {ns}, разбор {allown}')
     if titles: out['заголовки'] = heads
     return dict(out, расхождение=allown - ns, commits=commits, syms=sorted(first), first=[first[s] for s in sorted(first)], hits=[[i, list(w), n] for (i, w), n in sorted(hits.items())], bumps=bl, sym0=sorted(sym0), строк_git=ns,
-                строк_ветви=numstat(repo, ('log', '--first-parent', '--diff-merges=first-parent', '--format=', rng), own, extra), строк_итога=numstat(repo, ('diff', base, head), own, extra),
+                строк_ветви=numstat(repo, ('log', '--first-parent', '--diff-merges=first-parent', '--format=', f'{base}..{head}'), own, extra), строк_итога=numstat(repo, ('diff', base, head), own, extra),
                 крупные=[[i, n, p, m] for n, i, p, m in sorted(big, reverse=True)[:5] if n])
 
 if __name__ == '__main__':

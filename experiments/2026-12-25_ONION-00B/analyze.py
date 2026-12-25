@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ONION-00B, ступень 3: разбор. Вызов: analyze.py <папка вывода> <programs_*.json.xz ...>
+"""ONION-00B, ступень 3: разбор. Вызов: analyze.py <папка вывода> <список.json> <programs_*.json.xz ...>
 Определения и правило чтения - PLAN.md. Из выводов этой программы ничего не выбирается: все сводки печатаются целиком."""
 import collections, json, lzma, os, sys
 import numpy as np
@@ -16,6 +16,11 @@ def load(files):
     R = []
     for f in files: R += json.loads(lzma.open(f).read())
     return R
+
+def complete(R, L):
+    """программа списка, о которой нет записи (не пришла часть, задание прервано), - сбой, а не пустое место"""
+    have = {(r['kind'], r['url']) for r in R}; assert len(have) == len(R), 'одна программа встретилась дважды'; assert have <= {(x['род'], x['url']) for x in L}, 'запись о программе не из списка'
+    return R + [dict(id=x['id'], n=x['n'], url=x['url'], kind=x['род'], наборы=x['наборы'], назначения=x['назначения'], живая=x['живая'], снята=x.get('снята', False), err='сбой: записи нет') for x in L if (x['род'], x['url']) not in have]
 
 def families(R):
     """семья - один владелец хранилища или общий корень истории (ответвление)"""
@@ -163,6 +168,7 @@ def study(kind, All, rng, end=False):
     All3 = [r for r in All if r.get('окно_лет', 3) == 3]; st = collections.Counter(status(r) or 'в разборе' for r in All3); R = [r for r in All3 if status(r) is None]; fam = families(R); live = [alive(r, end) for r in R]; n = len(R)
     out = dict(программ_взято=len(All), моложе_окна=len(All) - len(All3) + sum(v for t, v in st.items() if t.startswith('нет истории')), отсев=dict(st.most_common()), в_разборе=n, живых=int(sum(live)))
     bad = sum(v for t, v in st.items() if t.startswith('сбой')); out['доля_сбоев'] = bad / max(1, bad + n); off = [(r['расхождение'], r['строк_git']) for r in R if r.get('расхождение')]; out['счёты_разошлись'] = dict(программ=len(off), наибольшая_доля=max((abs(a) / max(b, 1) for a, b in off), default=0.))
+    out['особые'] = dict(снятых_с_каталога=sum(bool(r.get('снята')) for r in R), с_чужой_историей=sum(bool(r.get('чужая_история')) for r in R), со_сбитыми_датами=sum(bool(r.get('сбитых_дат')) for r in R))
     pr = [pairs(r) for r in R]; purposes = sorted({p for r in R for p in r['наборы']}); sets = sets_of(R, fam, range(n), purposes, live); lv = np.flatnonzero(live)
     if not len(lv): return out, {}
     W = np.zeros((BOOT, n)); W[:, lv] = rng.multinomial(len(lv), np.full(len(lv), 1 / len(lv)), BOOT); WA = rng.multinomial(n, np.full(n, 1 / n), BOOT).astype(float); one = np.array(live, float)
@@ -178,6 +184,7 @@ def study(kind, All, rng, end=False):
     out['порог'] = {t: {q: dict(K=[c / v[0] if v[0] else None, c / v[2] if v[2] else None], доля_общего=c / v[0] if v[0] else None, лет=3 * c / v[0] if v[0] else None) for q, v in out['верх']['все'].items()} for t, c in PRICE.items()}
     out['доли'] = {f'программ выше {t:g}': float((r[lv] > t).mean()) for t in (1, LO, HI)} | {f'наборов выше {t:g}': float((RP > t).mean()) if len(S) else None for t in (1, LO, HI)}
     out['четверти_по_программам'] = [float(x) for x in np.quantile(r[lv], [.1, .25, .5, .75, .9])]
+    gone = [i for i in lv if R[i].get('снята')]; out['снятые_с_каталога'] = dict(живых_на_начало=len(gone), медиана=float(np.median(r[gone])) if gone else None, остальные=float(np.median(r[[i for i in lv if i not in set(gone)]])) if len(gone) < len(lv) else None)
     q = np.quantile(den[lv], [1 / 3, 2 / 3]); g = np.digitize(den, q); out['по_размеру'] = {t: dict(программ=int(len(k)), строк=[float(den[k].min()), float(den[k].max())], медиана=float(np.median(r[k])), вместе=float(num[k].sum() / den[k].sum())) for t, k in zip(('малые', 'средние', 'большие'), [lv[g[lv] == j] for j in range(3)]) if len(k)}
     out['по_годам'] = [dict(вместе=float(sum(pr[i][1][y][0] for i in lv) / max(1, sum(pr[i][1][y][1] for i in lv))), медиана=float(np.median([pr[i][1][y][0] / pr[i][1][y][1] for i in lv if pr[i][1][y][1] > 0])),
                             доля_строк_с_пометкой_ИИ=float(sum(pr[i][2][y][0] for i in lv) / max(1, sum(pr[i][2][y][1] for i in lv))), программ_с_пометкой_ИИ=float(np.mean([pr[i][2][y][0] > 0 for i in lv]))) for y in range(3)]
@@ -217,14 +224,13 @@ def largest(All, top=300):
     return dict(правки=[dict(род=k, программа=x, правка=i, строк_в_правке=n, путь=p, строк_в_файле=m, размер_программы=z) for m, k, x, i, n, p, z in C], файлы=[dict(род=k, программа=x, путь=p, строк=n, размер_программы=z) for n, k, x, p, z in F])
 
 if __name__ == '__main__':
-    O, files = sys.argv[1], sys.argv[2:]; A = load(files); rng = np.random.default_rng(SEED); res, tab = {}, {}
-    assert len({(r['kind'], r['url']) for r in A}) == len(A), 'одна программа встретилась дважды'
+    O, lst, files = sys.argv[1], sys.argv[2], sys.argv[3:]; A = complete(load(files), json.load(open(lst))); rng = np.random.default_rng(SEED); res, tab = {}, {}
     for k in ('android', 'cli'):
         X = sorted((r for r in A if r['kind'] == k), key=lambda r: r['n'])
         if X: res[k], tab[k] = study(k, X, rng); res[k + ' живые к концу'], _ = study(k, X, rng, True); res[k]['молодые'] = young(X)
     J = lambda f, x, i: json.dump(x, open(os.path.join(O, f), 'w'), ensure_ascii=False, indent=i); J('summary.json', res, 1); J('programs.json', tab, 0); J('largest.json', largest(A), 0)
     print('постоянные:', dict(MIN_S=MIN_S, MAX_CLI=MAX_CLI, MIN_SET=MIN_SET, MATES=MATES, DRAWS=DRAWS, BOOT=BOOT, SEED=SEED, LO=LO, HI=HI, порог={k: round(v, 2) for k, v in PRICE.items()}))
     for k, x in res.items():
-        print('=====', k, {q: x.get(q) for q in ('программ_взято', 'моложе_окна', 'в_разборе', 'живых', 'наборов', 'доля_сбоев', 'счёты_разошлись', 'правило', 'молодые', 'выпавшие_наборы') if q in x})
+        print('=====', k, {q: x.get(q) for q in ('программ_взято', 'моложе_окна', 'в_разборе', 'живых', 'наборов', 'доля_сбоев', 'счёты_разошлись', 'особые', 'снятые_с_каталога', 'правило', 'молодые', 'выпавшие_наборы') if q in x})
         for v, y in x.get('верх', {}).items(): print(f'{v:40s}', *(f'{a}: ' + ' '.join('-' if z is None else f'{z:.2f}' for z in b) for a, b in y.items()), sep=' | ')
         for v, y in x.get('общее', {}).items(): print(f'{v:20s}', *(f"{a}: " + ' '.join('-' if z is None else f'{z:.3f}' for z in (b['доля'] if isinstance(b, dict) else b)) for a, b in y.items()), sep=' | ')
