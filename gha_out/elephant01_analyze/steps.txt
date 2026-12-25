@@ -1,0 +1,5 @@
+sums: код 0, 0 с
+truth: код 0, 15 с
+tests: код 0, 26 с
+analysis: код 0, 10 с
+recheck: код 0, 18 с
