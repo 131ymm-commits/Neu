@@ -57,5 +57,5 @@
 <text x="343" y="805" font-size="13" fill="#191919" font-weight="400" text-anchor="start">функции общих библиотек, которых больше ни у кого нет</text>
 <rect x="736" y="794" width="12" height="12" rx="3" fill="#f47230"/>
 <text x="754" y="805" font-size="13" fill="#191919" font-weight="400" text-anchor="start">собственный код и редкие библиотеки</text>
-<text x="40" y="836" font-size="14" fill="#666666" font-weight="400" text-anchor="start">Синее заменяют общие органы. Оранжевое придётся переваривать: оно становится рецептом.</text>
+<text x="40" y="836" font-size="14" fill="#666666" font-weight="400" text-anchor="start">Синее — общие библиотеки: их можно держать в одном экземпляре. Оранжевое придётся переваривать: оно становится рецептом.</text>
 </svg>
