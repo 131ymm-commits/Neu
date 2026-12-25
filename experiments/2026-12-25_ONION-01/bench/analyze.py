@@ -32,20 +32,21 @@ def describe(rows):
             'выход, токенов': mean([r['токены']['output_tokens'] for r in rows]), 'конец': dict(collections.Counter(r['конец'] for r in rows))}
 
 
-def joins(rows):
-    """Пары по заданию: у задания - средние по повторам, где есть обе ветви."""
+def joins(rows, other='тело'):
+    """Пары по заданию: у задания - средние по повторам, где есть обе ветви. other - с чем сравнивается переходник: тело своей модели или чужое."""
+    rows = [r for r in rows if r['ветвь'] in ('переходник', other)]
     ok = [r for r in rows if r['конец'] not in OUT_OF]; by = collections.defaultdict(dict)
     for r in ok: by[r['задание'], r['повтор']][r['ветвь']] = r
-    pairs = {k: v for k, v in by.items() if len(v) == 2}; tasks = sorted({k[0] for k in pairs}); out = {'ветви': {b: describe([r for r in ok if r['ветвь'] == b]) for b in ('переходник', 'тело')}, 'пар': len(pairs), 'оборвано стендом': len(rows) - len(ok)}
+    pairs = {k: v for k, v in by.items() if len(v) == 2}; tasks = sorted({k[0] for k in pairs}); out = {'ветви': {b: describe([r for r in ok if r['ветвь'] == b]) for b in ('переходник', other)}, 'пар': len(pairs), 'оборвано стендом': len(rows) - len(ok)}
     t = {}
     for x in tasks:
-        p = [v for k, v in pairs.items() if k[0] == x]; a, b = [v['переходник'] for v in p], [v['тело'] for v in p]
+        p = [v for k, v in pairs.items() if k[0] == x]; a, b = [v['переходник'] for v in p], [v[other] for v in p]
         t[x] = {'повторов': len(p), 'решено': [sum(r['решено'] for r in a), sum(r['решено'] for r in b)], 'доля закрытых': [mean([share(r['закрытые']) for r in a]), mean([share(r['закрытые']) for r in b])], 'цена': [mean([r['цена'] for r in a]), mean([r['цена'] for r in b])],
                 'строк добавлено': [mean([r['строки']['добавлено'] for r in a]), mean([r['строки']['добавлено'] for r in b])]}
     out['задания'] = t
     if tasks:
         d = [(t[x]['решено'][1] - t[x]['решено'][0]) / t[x]['повторов'] for x in tasks]; h = [t[x]['доля закрытых'][1] - t[x]['доля закрытых'][0] for x in tasks]; c = [math.log(t[x]['цена'][1] / t[x]['цена'][0]) for x in tasks]
-        g = boot(c); out['тело минус переходник'] = {'решено': boot(d), 'доля закрытых': boot(h), 'цена, во сколько раз': {k: (math.exp(v) if k != 'единиц' and v is not None else v) for k, v in g.items()}}
+        g = boot(c); out[other + ' минус переходник'] = {'решено': boot(d), 'доля закрытых': boot(h), 'цена, во сколько раз': {k: (math.exp(v) if k != 'единиц' and v is not None else v) for k, v in g.items()}}
         if len(tasks) > 1:
             sd, sc = st.stdev(d), st.stdev(c); out['мощность'] = {'разброс разницы решённых по заданиям': sd, 'заданий нужно на разницу': {str(e): need(sd, e) for e in (.1, .15, .2, .3)}, 'разброс логарифма цены': sc, 'заданий нужно на разницу цены в': {str(e): need(sc, math.log(e)) for e in (1.1, 1.25, 1.5, 2.0)}}
         out['заданий без различия (все или ни одного в обеих ветвях)'] = sum(t[x]['решено'] in ([0, 0], [t[x]['повторов']] * 2) for x in tasks)
@@ -112,13 +113,15 @@ def main(out, dirs):
     rows, bodies = load(dirs); good = [r for r in rows if 'фаза' in r]; res = {'модели': {}}
     for m in sorted({r['модель'] for r in good}):
         v = [r for r in good if r['модель'] == m]; j = joins([r for r in v if r['фаза'] == 'join']); b = builds([r for r in v if r['фаза'] == 'build'], bodies)
-        res['модели'][m] = {'стыки': j, 'стыки по наборам': {g: joins([r for r in v if r['фаза'] == 'join' and r['набор'] == g]) for g in sorted({r['набор'] for r in v if r['фаза'] == 'join'})}, 'переваривание': b,
+        x = [r for r in v if r['фаза'] == 'join']; far = {r['тело построила'] for r in x if r['ветвь'] == 'чужое тело'}; assert len(far) <= 1, far
+        res['модели'][m] = {'стыки': j, **({'стыки на чужом теле': {'тело построила': far.pop(), **joins([r for r in x if r['ветвь'] != 'переходник' or r['набор'] in {q['набор'] for q in x if q['ветвь'] == 'чужое тело'}], 'чужое тело')}} if far else {}), 'стыки по наборам': {g: joins([r for r in v if r['фаза'] == 'join' and r['набор'] == g]) for g in sorted({r['набор'] for r in v if r['фаза'] == 'join'})}, 'переваривание': b,
                             'с нуля': describe([r for r in v if r['фаза'] == 'scratch']), 'кривые': curves(v), 'цены': prices([r for r in v if r['конец'] not in OUT_OF], j, b)}
     res['целость'] = integrity(dirs, rows); json.dump(res, open(out, 'w'), ensure_ascii=False, indent=1); f = lambda x: '-' if x is None else f'{x:.4f}' if isinstance(x, float) else str(x)
     for m, r in res['модели'].items():
         print('\n===', m)
         for name, d in [('стык, ' + k, v) for k, v in r['стыки']['ветви'].items()] + [('переваривание', r['переваривание']['шаги']), ('с нуля', r['с нуля'])]: print(f'{name:18}', {k: f(v) for k, v in d.items()})
         for k in ('тело минус переходник', 'мощность', 'задания'): print(k, json.dumps(r['стыки'].get(k), ensure_ascii=False))
+        if 'стыки на чужом теле' in r: print('чужое тело', json.dumps({k: r['стыки на чужом теле'][k] for k in ('тело построила', 'ветви', 'чужое тело минус переходник')}, ensure_ascii=False))
         for g, x in r['стыки по наборам'].items(): print('набор', g, json.dumps(x.get('тело минус переходник'), ensure_ascii=False))
         print('цепочки', json.dumps(r['переваривание']['цепочки'], ensure_ascii=False)); print('кривые', json.dumps(r['кривые'], ensure_ascii=False)); print('цены', json.dumps(r['цены'], ensure_ascii=False))
     print('целость', json.dumps(res['целость'], ensure_ascii=False))

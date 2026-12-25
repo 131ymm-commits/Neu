@@ -19,14 +19,15 @@ assert j['пар'] == 36 and j['заданий без различия (все �
 swap = Z.joins([{**x, 'ветвь': 'тело' if x['ветвь'] == 'переходник' else 'переходник'} for x in rows])['тело минус переходник']; assert abs(swap['решено']['точка'] + .25) < 1e-12 and abs(swap['цена, во сколько раз']['точка'] - 2) < 1e-9
 cut = [dict(x) for x in rows]; cut[0]['конец'] = 'кошелёк'; k = Z.joins(cut); assert k['пар'] == 35 and k['оборвано стендом'] == 1 and k['ветви']['переходник']['прогонов'] == 35
 assert Z.need(.45, .25) == math.ceil((2.8 * .45 / .25) ** 2) == 26
+far = [{**x, 'ветвь': 'чужое тело', 'id': x['id'] + 'S', 'тело построила': 'С', 'решено': True, 'цена': x['цена'] / 2} for x in rows if x['ветвь'] == 'тело']; e = Z.joins(rows + far, 'чужое тело'); assert abs(e['чужое тело минус переходник']['решено']['точка'] - 8 / 12) < 1e-12 and abs(e['чужое тело минус переходник']['цена, во сколько раз']['точка'] - .25) < 1e-9 and Z.joins(rows + far) == j, e['чужое тело минус переходник']
 c = Z.curves(rows)['join']; assert c['первая проверка'] == [.5, .4] and c['все открытые прошли, закрытые не все'] == 72 - 33 and c['все открытые прошли'] == 72, c
 b = [row(p, None, 1, True, .5, phase='build', набор='yaml', шаг=i + 1, программа=p) for i, p in enumerate('абвг')]; body = {('yaml', 1, 4): {'закрытые': {'а': [True, True], 'б': [True, False], 'в': [True], 'г': [True]}, 'строк тела': 300, 'строк common': 200, 'строк исходников': 400, 'дословно из исходников': .1}}
 u = Z.builds(b, body); assert u['цена тела'] == 2.0 and u['тело к исходникам'] == .75 and u['программ в телах, прошедших все закрытые'] == [3, 4], u
 p = Z.prices(rows + b, j, u); a = .04 * 6.5; assert abs(p['окупаемость']['стыков до окупаемости'] - 2 / (a / 2)) < 1e-9 and abs(p['за тысячу добавленных строк']['переваривание'] - 5) < 1e-9, p
 assert Z.prices(rows + b, Z.joins([{**x, 'цена': .1} for x in rows]), u)['окупаемость']['стыков до окупаемости'] is None
 with tempfile.TemporaryDirectory() as t:
-    json.dump(rows + b, open(t + '/summary.json', 'w')); json.dump({'предел': 1, 'потрачено': .3, 'строки': [{'вид': 'вызов', 'цена': .1, 'резерв': .2, 'usage': {'input_tokens': 1, 'cache_creation_input_tokens': 2, 'cache_read_input_tokens': 3, 'output_tokens': 4}}, {'вид': 'связь', 'цена': .2, 'резерв': .2, 'usage': None}]}, open(t + '/purse.json', 'w'))
-    Z.main(t + '/pilot.json', [t]); z = json.load(open(t + '/pilot.json')); assert z['целость']['папки'][t]['цена выше резерва'] == 0 and z['целость']['папки'][t]['сумма строк'] == .3
+    json.dump(rows + far + b, open(t + '/summary.json', 'w')); json.dump({'предел': 1, 'потрачено': .3, 'строки': [{'вид': 'вызов', 'цена': .1, 'резерв': .2, 'usage': {'input_tokens': 1, 'cache_creation_input_tokens': 2, 'cache_read_input_tokens': 3, 'output_tokens': 4}}, {'вид': 'связь', 'цена': .2, 'резерв': .2, 'usage': None}]}, open(t + '/purse.json', 'w'))
+    Z.main(t + '/pilot.json', [t]); z = json.load(open(t + '/pilot.json')); assert z['модели']['м']['стыки на чужом теле']['тело построила'] == 'С' and z['модели']['м']['стыки']['пар'] == 36; assert z['целость']['папки'][t]['цена выше резерва'] == 0 and z['целость']['папки'][t]['сумма строк'] == .3
     os.mkdir(t + '/2'); json.dump(rows[:1], open(t + '/2/summary.json', 'w'))
     try: Z.load([t]); raise SystemExit('двойной прогон не пойман')
     except AssertionError as e: assert 'дважды' in str(e)

@@ -7,6 +7,7 @@ import agent as A, box as B, judge as J, purse as P
 ROOT = os.path.dirname(B.HERE); REPO = os.path.dirname(os.path.dirname(ROOT)); FETCH = f'{REPO}/gha_out/onion01_fetch'
 MODELS = {'haiku': 'claude-haiku-5-5', 'sonnet': 'claude-sonnet-5-6'}
 SETS = {'yaml': ['shyaml', 'cfn-flip', 'remarshal', 'yamale'], 'разные': ['csvtomd', 'jtbl', 'ydiff', 'rst-lint']}
+KINDS = {'переходник': 'adapter', 'тело': 'body', 'чужое тело': 'otherbody'}      # чужое тело - построено другой моделью, задание решает эта
 LATIN = {'yaml': 'yaml', 'разные': 'mixed'}
 PAIRS = {'Y1': ('shyaml', 'cfn-flip'), 'Y2': ('shyaml', 'remarshal'), 'Y3': ('shyaml', 'yamale'), 'Y4': ('cfn-flip', 'remarshal'), 'Y5': ('cfn-flip', 'yamale'), 'Y6': ('remarshal', 'yamale'),
          'D1': ('csvtomd', 'jtbl'), 'D2': ('csvtomd', 'ydiff'), 'D3': ('csvtomd', 'rst-lint'), 'D4': ('jtbl', 'ydiff'), 'D5': ('jtbl', 'rst-lint'), 'D6': ('ydiff', 'rst-lint')}
@@ -190,7 +191,7 @@ class Bench:
                 row, body, seen = self.job(rid, 'build', task, ws, ['source', 'docs', 'examples'], 'orig', 'libs', {'PYTHONPATH': '/work/body'}, 'body', lambda n: ['python3', f'/work/body/commands/{mod(n)}.py'], p, done, seen,
                                            {'набор': group, 'повтор': r, 'шаг': k + 1, 'программа': p, 'строк исходника': sum(map(len, loc(self.source(p)).values()))})
             src = {f'{q}/{f}': s for q in order[:k + 1] for f, s in self.source(q).items()}
-            state = {'набор': group, 'повтор': r, 'порядок': order, 'готово': k + 1, 'тело': body, 'закрытые': seen, 'дословно из исходников': verbatim(body, src), 'строк тела': sum(map(len, loc(body).values())),
+            state = {'набор': group, 'повтор': r, 'модель': self.model, 'порядок': order, 'готово': k + 1, 'тело': body, 'закрытые': seen, 'дословно из исходников': verbatim(body, src), 'строк тела': sum(map(len, loc(body).values())),
                      'строк common': sum(len(v) for f, v in loc(body).items() if f.startswith('common/')), 'строк исходников': sum(map(len, loc(src).values()))}
             os.makedirs(self.a.out + '/bodies', exist_ok=True); open(f'{self.a.out}/bodies/{LATIN[group]}-r{r}-{k + 1}.json.xz', 'wb').write(lzma.compress(json.dumps(state, ensure_ascii=False).encode()))
             if row['конец'] in ('кошелёк', 'сбой API'): return
@@ -201,7 +202,7 @@ class Bench:
             self.job(f'scratch-{p}-r{r}', 'scratch', SCRATCH.format(p=p, f=mod(p)), ws, ['docs', 'examples'], 'libs', 'libs', {}, 'program', lambda n: ['python3', f'/work/program/{mod(n)}.py'], p, [], None, {'программа': p, 'повтор': r})
 
     def join(self, t, branch, r):
-        group = 'yaml' if t[0] == 'Y' else 'разные'; four = SETS[group]; name, text = spec(t); rid = f'join-{t}-{"body" if branch == "тело" else "adapter"}-r{r}'
+        group = 'yaml' if t[0] == 'Y' else 'разные'; four = SETS[group]; name, text = spec(t); rid = f'join-{t}-{KINDS[branch]}-r{r}'
         names = ', '.join(f'`{q}`' for q in four); meta = {'набор': group, 'задание': t, 'ветвь': branch, 'повтор': r, 'команда': name}
         alias = lambda n: name if n == t else mod(n)
         with tempfile.TemporaryDirectory(prefix='onion-') as ws:
@@ -212,7 +213,8 @@ class Bench:
                 self.job(rid, 'join', ADAPTER.format(four=names, mods='; '.join(f'{q}: {MODULES[q]}' for q in four), name=name, spec=text), ws, ['programs', 'docs', 'examples'], 'orig', 'orig', {}, 'adapter',
                          lambda n: ['python3', f'/work/adapter/{alias(n)}.py'], t, [], None, meta)
             else:
-                state = json.loads(lzma.open(f'{self.a.bodies}/bodies/{LATIN[group]}-r{r}-4.json.xz').read()); put(f'{ws}/body', state['тело'])
+                n = self.a.body or r; state = json.loads(lzma.open(f'{self.a.bodies}/bodies/{LATIN[group]}-r{n}-4.json.xz').read()); put(f'{ws}/body', state['тело']); meta.update({'тело построила': state['модель'], 'тело номер': n})
+                if (state['модель'] == self.model) != (branch == 'тело'): raise ValueError(f'ветвь «{branch}», а тело построила {state["модель"]}')
                 put(ws, {f'examples/{q}.txt': J.examples(self.cases(q)['открытые'], q) for q in four})
                 self.job(rid, 'join', INBODY.format(four=names, name=name, spec=text), ws, ['docs', 'examples'], 'libs', 'libs', {'PYTHONPATH': '/work/body'}, 'body',
                          lambda n: ['python3', f'/work/body/commands/{alias(n)}.py'], t, four, state['закрытые'], meta)
@@ -233,7 +235,7 @@ def orders(group, repeats):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('phase', choices=['build', 'scratch', 'join']); ap.add_argument('out'); ap.add_argument('--model', choices=list(MODELS), default='haiku'); ap.add_argument('--limit', type=float, required=True)
-    ap.add_argument('--sets', default=f'{REPO}/gha_out/onion01_sets'); ap.add_argument('--bodies', default=None); ap.add_argument('--groups', default='yaml,разные'); ap.add_argument('--tasks', default=','.join(PAIRS)); ap.add_argument('--programs', default=','.join(J.PROGS))
+    ap.add_argument('--sets', default=f'{REPO}/gha_out/onion01_sets'); ap.add_argument('--bodies', default=None); ap.add_argument('--body', type=int, default=0, help='одно тело на все повторы; 0 - тело с номером повтора'); ap.add_argument('--groups', default='yaml,разные'); ap.add_argument('--tasks', default=','.join(PAIRS)); ap.add_argument('--programs', default=','.join(J.PROGS))
     ap.add_argument('--branches', default='переходник,тело'); ap.add_argument('--repeats', type=int, default=3); ap.add_argument('--threads', type=int, default=6); ap.add_argument('--effort', default='medium'); ap.add_argument('--stub', default=None, help='сценарий заглушки')
     a = ap.parse_args(); a.sleep = time.sleep; os.makedirs(a.out, exist_ok=True)
     if a.stub:
