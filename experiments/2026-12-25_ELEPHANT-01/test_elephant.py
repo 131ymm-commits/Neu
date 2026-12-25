@@ -154,6 +154,17 @@ class Stats(unittest.TestCase):
         rows = [A.judge(t, dict(site=t['sites'][0], p_best=0.5, totals={s: t['truth'][s] + 7 for s in t['sites']})) for t in TASKS]
         self.assertLess(abs(A.leak(rows)['value']), 0.15)                                   # ошибка, не связанная со связями
 
+    def test_without_best(self):
+        """Семь побед без поражений: p = 0,016, метка «А»; без одной задачи — шесть, p = 0,031, метка держится. Шесть без одной — 0,0625, падает."""
+        row = lambda y: dict(y=y, p=0.5, over=0.0, out=1, cost=1.0)
+        for wins, after in ((7, 'А'), (6, 'не различены')):
+            tab = {'a': {i: row(1) for i in range(10)}, 'b': {i: row(0 if i < wins else 1) for i in range(10)}}
+            tests = {'T': dict(A.compare(tab, 'solved', 'a', 'b', 100))}
+            tests['T']['p_holm'] = tests['T']['p']
+            self.assertEqual(A.mark(tests['T'], 0.05), 'А')
+            x = A.without_best(tab, tests, 'T', dict(nperm=100, alpha=0.05))
+            self.assertEqual((x['mark'], x['seed'] < wins), (after, True))
+
     def test_verdicts(self):
         def v(*diffs):
             return A.verdicts({i: dict(hyp='H', p_holm=0.01 if d else 1.0, diff=d, budget=False) for i, d in enumerate(diffs)}, 0.05)['H']

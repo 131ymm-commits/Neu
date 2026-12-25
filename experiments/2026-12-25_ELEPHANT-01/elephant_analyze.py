@@ -204,6 +204,27 @@ def compare(table, measure, a, b, nperm, seed=20261225):
     return r
 
 
+def gain(x, z, measure):
+    """Вклад одной задачи в разность «а минус б»."""
+    if measure == 'solved':
+        return x['y'] - z['y']
+    f = (lambda q: q['p'] - q['y']) if measure == 'selfdec' else (lambda q: max(-3.0, min(3.0, q['over'] or 0.0)))
+    return f(x) - f(z)
+
+
+def without_best(tab, tests, name, cfg):
+    """Устойчивость к одной задаче: метка проверки, если убрать задачу, самую выгодную для её нынешнего знака. Прочие проверки — как есть."""
+    r = tests[name]
+    ids, s = sorted(set(tab[r['a']]) & set(tab[r['b']])), 1 if r['diff'] >= 0 else -1
+    if len(ids) < 3:
+        return None
+    drop = max(ids, key=lambda i: (s * gain(tab[r['a']][i], tab[r['b']][i], r['measure']), -i))
+    small = {a: {i: x for i, x in tab[a].items() if i != drop} for a in (r['a'], r['b'])}
+    q = compare(small, r['measure'], r['a'], r['b'], cfg['nperm'])
+    p = holm({k: q['p'] if k == name else x['p'] for k, x in tests.items()})[name]
+    return dict(seed=drop, diff=q['diff'], p=q['p'], p_holm=p, mark=mark(dict(r, **q, p_holm=p), cfg['alpha']))
+
+
 def leak(v, reps=2000, seed=20261225):
     """Доля потерянной поправки от разрезанных связей: Σe·g / Σg²; интервал — бутстреп по задачам, точка ± z·ст. откл. повторов."""
     gg = sum(x['gg'] for x in v)
@@ -322,6 +343,8 @@ def analyze(cfg, runs):
         tests[k]['p_holm'] = p
     for r in tests.values():
         r['mark'] = mark(r, cfg['alpha'])
+    for k, r in tests.items():
+        r['loo'] = without_best(tables[r['cell']], tests, k, cfg)
     res.update(tests=tests, verdicts=verdicts(tests, cfg['alpha']), same={})
     for q in cfg.get('same', []):
         tab = tables[q['cell']]
