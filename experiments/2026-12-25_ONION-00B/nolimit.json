@@ -1,0 +1,2371 @@
+[
+{
+"n": 902,
+"род": "android",
+"id": "com.skycoin.skywire",
+"url": "https://github.com/skycoin/skywire",
+"живая": true,
+"снята": false,
+"наборы": [
+"Messaging",
+"VPN & Proxy",
+"Wallet"
+],
+"назначения": [
+"Messaging",
+"VPN & Proxy",
+"Wallet"
+]
+},
+{
+"n": 688,
+"род": "android",
+"id": "io.ente.locker.fdroid",
+"url": "https://github.com/ente-io/ente",
+"живая": true,
+"снята": false,
+"наборы": [
+"Cloud Storage & File Sync",
+"File Encryption & Vault",
+"Gallery",
+"Password & 2FA"
+],
+"назначения": [
+"Cloud Storage & File Sync",
+"File Encryption & Vault"
+]
+},
+{
+"n": 690,
+"род": "android",
+"id": "app.status.mobile",
+"url": "https://github.com/status-im/status-app",
+"живая": true,
+"снята": false,
+"наборы": [
+"Messaging",
+"Wallet"
+],
+"назначения": [
+"Messaging",
+"Wallet"
+]
+},
+{
+"n": 52,
+"род": "android",
+"id": "org.forkgram.messenger",
+"url": "https://github.com/Forkgram/TelegramAndroid",
+"живая": true,
+"снята": false,
+"наборы": [
+"Messaging"
+],
+"назначения": [
+"Messaging"
+]
+},
+{
+"n": 463,
+"род": "android",
+"id": "net.mullvad.mullvadvpn",
+"url": "https://github.com/mullvad/mullvadvpn-app",
+"живая": true,
+"снята": false,
+"наборы": [
+"VPN & Proxy"
+],
+"назначения": [
+"VPN & Proxy"
+]
+},
+{
+"n": 462,
+"род": "cli",
+"id": "turso",
+"url": "https://github.com/tursodatabase/turso",
+"живая": true,
+"снята": false,
+"наборы": [
+"базы данных"
+],
+"назначения": [
+"базы данных"
+]
+},
+{
+"n": 219,
+"род": "android",
+"id": "com.zeusln.zeus",
+"url": "https://github.com/ZeusLN/zeus",
+"живая": false,
+"снята": true,
+"наборы": [
+"Wallet"
+],
+"назначения": [
+"Wallet"
+]
+},
+{
+"n": 482,
+"род": "android",
+"id": "com.kazumaproject.markdownhelperkeyboard",
+"url": "https://github.com/KazumaProject/JapaneseKeyboard",
+"живая": true,
+"снята": true,
+"наборы": [
+"Keyboard & IME"
+],
+"назначения": [
+"Keyboard & IME"
+]
+},
+{
+"n": 719,
+"род": "cli",
+"id": "cve-bin-tool",
+"url": "https://github.com/ossf/cve-bin-tool",
+"живая": true,
+"снята": false,
+"наборы": [
+"уязвимости"
+],
+"назначения": [
+"уязвимости"
+]
+},
+{
+"n": 396,
+"род": "cli",
+"id": "zpaqfranz",
+"url": "https://github.com/fcorbelli/zpaqfranz",
+"живая": true,
+"снята": false,
+"наборы": [
+"копии"
+],
+"назначения": [
+"копии"
+]
+},
+{
+"n": 515,
+"род": "android",
+"id": "dev.linwood.butterfly.nightly",
+"url": "https://github.com/LinwoodDev/Butterfly",
+"живая": true,
+"снята": false,
+"наборы": [
+"Note"
+],
+"назначения": [
+"Draw",
+"Note"
+]
+},
+{
+"n": 796,
+"род": "android",
+"id": "com.zoffcc.applications.trifama",
+"url": "https://github.com/zoff99/trifa_ma",
+"живая": true,
+"снята": false,
+"наборы": [
+"Messaging"
+],
+"назначения": [
+"Messaging",
+"Voice & Video Chat"
+]
+},
+{
+"n": 376,
+"род": "android",
+"id": "com.greenaddress.greenbits_android_wallet",
+"url": "https://github.com/blockstream/green_android",
+"живая": true,
+"снята": false,
+"наборы": [
+"Wallet"
+],
+"назначения": [
+"Wallet"
+]
+},
+{
+"n": 1399,
+"род": "android",
+"id": "com.samco.trackandgraph",
+"url": "https://github.com/SamAmco/track-and-graph",
+"живая": true,
+"снята": false,
+"наборы": [
+"Habit Tracker",
+"Time Tracker"
+],
+"назначения": [
+"Habit Tracker",
+"Time Tracker"
+]
+},
+{
+"n": 622,
+"род": "cli",
+"id": "kew",
+"url": "https://github.com/ravachol/kew",
+"живая": true,
+"снята": false,
+"наборы": [
+"музыка"
+],
+"назначения": [
+"музыка"
+]
+},
+{
+"n": 641,
+"род": "android",
+"id": "org.jwz.xscreensaver",
+"url": "https://github.com/Zygo/xscreensaver",
+"живая": true,
+"снята": false,
+"наборы": [
+"Wallpaper"
+],
+"назначения": [
+"Wallpaper"
+]
+},
+{
+"n": 451,
+"род": "cli",
+"id": "go-jsonnet",
+"url": "https://github.com/google/go-jsonnet",
+"живая": true,
+"снята": false,
+"наборы": [
+"json"
+],
+"назначения": [
+"json"
+]
+},
+{
+"n": 767,
+"род": "android",
+"id": "mobi.maptrek",
+"url": "https://github.com/andreynovikov/trekarta",
+"живая": false,
+"снята": true,
+"наборы": [
+"Location Tracker & Sharer"
+],
+"назначения": [
+"Location Tracker & Sharer"
+]
+},
+{
+"n": 1264,
+"род": "android",
+"id": "site.leos.apps.lespas",
+"url": "https://github.com/scubajeff/lespas",
+"живая": true,
+"снята": false,
+"наборы": [
+"Cloud Storage & File Sync",
+"Gallery",
+"Wallpaper"
+],
+"назначения": [
+"Cloud Storage & File Sync",
+"Gallery",
+"Wallpaper"
+]
+},
+{
+"n": 522,
+"род": "android",
+"id": "com.paranoiaworks.unicus.android.sse",
+"url": "https://gitlab.com/paranoia-works/secret-space-encryptor-for-android",
+"живая": true,
+"снята": false,
+"наборы": [
+"File Encryption & Vault",
+"Password & 2FA"
+],
+"назначения": [
+"File Encryption & Vault",
+"Password & 2FA",
+"Text Encryption"
+]
+},
+{
+"n": 316,
+"род": "android",
+"id": "de.bitsharesmunich.wallet",
+"url": "https://github.com/kenCode-de/bitshares-wallet",
+"живая": false,
+"снята": true,
+"наборы": [
+"Wallet"
+],
+"назначения": [
+"Wallet"
+]
+},
+{
+"n": 107,
+"род": "cli",
+"id": "netfetch",
+"url": "https://github.com/deggja/netfetch",
+"живая": true,
+"снята": false,
+"наборы": [
+"kubernetes"
+],
+"назначения": [
+"kubernetes"
+]
+},
+{
+"n": 0,
+"род": "cli",
+"id": "jd",
+"url": "https://github.com/josephburnett/jd",
+"живая": true,
+"снята": false,
+"наборы": [
+"json",
+"сравнение"
+],
+"назначения": [
+"json",
+"сравнение"
+]
+},
+{
+"n": 1506,
+"род": "android",
+"id": "io.trezor.app",
+"url": "https://github.com/trezor/trezor-android",
+"живая": false,
+"снята": true,
+"наборы": [
+"Wallet"
+],
+"назначения": [
+"Wallet"
+]
+},
+{
+"n": 231,
+"род": "android",
+"id": "ademar.textlauncher",
+"url": "https://gitlab.com/ademar111190/textlauncher",
+"живая": false,
+"снята": false,
+"наборы": [
+"Launcher"
+],
+"назначения": [
+"Launcher"
+]
+},
+{
+"n": 262,
+"род": "android",
+"id": "app.tujice.jergasColombia",
+"url": "https://gitlab.com/tulius/jergas-colombia",
+"живая": false,
+"снята": false,
+"наборы": [
+"Translation & Dictionary"
+],
+"назначения": [
+"Translation & Dictionary"
+]
+},
+{
+"n": 857,
+"род": "android",
+"id": "ca.cmetcalfe.locationshare",
+"url": "https://github.com/pR0Ps/LocationShare",
+"живая": false,
+"снята": false,
+"наборы": [
+"Location Tracker & Sharer"
+],
+"назначения": [
+"Location Tracker & Sharer"
+]
+},
+{
+"n": 1451,
+"род": "android",
+"id": "com.FireFart.Permissions2",
+"url": "https://github.com/FireFart/Permissions",
+"живая": false,
+"снята": true,
+"наборы": [
+"App Manager"
+],
+"назначения": [
+"App Manager"
+]
+},
+{
+"n": 1461,
+"род": "android",
+"id": "com.android.adbkeyboard",
+"url": "https://github.com/senzhk/ADBKeyBoard",
+"живая": false,
+"снята": false,
+"наборы": [
+"Keyboard & IME"
+],
+"назначения": [
+"Keyboard & IME"
+]
+},
+{
+"n": 1659,
+"род": "android",
+"id": "com.androidfromfrankfurt.workingtimealert",
+"url": "https://github.com/spidgorny/workingtimealert",
+"живая": false,
+"снята": false,
+"наборы": [
+"Time Tracker"
+],
+"назначения": [
+"Time Tracker"
+]
+},
+{
+"n": 1277,
+"род": "android",
+"id": "com.antonok.warpclock",
+"url": "https://gitlab.com/antonok/warpclock",
+"живая": false,
+"снята": false,
+"наборы": [
+"Alarm Clock"
+],
+"назначения": [
+"Alarm Clock"
+]
+},
+{
+"n": 768,
+"род": "android",
+"id": "com.anysoftkeyboard.languagepack.neo",
+"url": "https://github.com/kertase/neo_anysoftkeyboard",
+"живая": false,
+"снята": true,
+"наборы": [
+"Keyboard & IME"
+],
+"назначения": [
+"Keyboard & IME"
+]
+},
+{
+"n": 438,
+"род": "android",
+"id": "com.apps.adrcotfas.goodtime",
+"url": "https://github.com/adrcotfas/goodtime",
+"живая": true,
+"снята": false,
+"наборы": [
+"Timer"
+],
+"назначения": [
+"Timer"
+]
+},
+{
+"n": 1592,
+"род": "android",
+"id": "com.borneq.heregpslocation",
+"url": "https://github.com/borneq/HereGPSLocation",
+"живая": false,
+"снята": true,
+"наборы": [
+"Location Tracker & Sharer"
+],
+"назначения": [
+"Location Tracker & Sharer"
+]
+},
+{
+"n": 970,
+"род": "android",
+"id": "com.bringyour.network",
+"url": "https://github.com/urnetwork/android",
+"живая": true,
+"снята": false,
+"наборы": [
+"VPN & Proxy"
+],
+"назначения": [
+"VPN & Proxy"
+]
+},
+{
+"n": 82,
+"род": "android",
+"id": "com.cohenchris.weeklybudget",
+"url": "https://github.com/cohenchris/WeeklyBudget",
+"живая": false,
+"снята": true,
+"наборы": [
+"Finance Manager"
+],
+"назначения": [
+"Finance Manager"
+]
+},
+{
+"n": 1745,
+"род": "android",
+"id": "com.concealnetwork.concealmobile",
+"url": "https://github.com/ConcealNetwork/conceal-wallet-cordova",
+"живая": true,
+"снята": false,
+"наборы": [
+"Wallet"
+],
+"назначения": [
+"Wallet"
+]
+},
+{
+"n": 229,
+"род": "android",
+"id": "com.diblui.fullcolemak",
+"url": "https://github.com/diblui/fullcolemak",
+"живая": false,
+"снята": false,
+"наборы": [
+"Keyboard & IME"
+],
+"назначения": [
+"Keyboard & IME"
+]
+},
+{
+"n": 1563,
+"род": "android",
+"id": "com.dosse.clock31",
+"url": "https://github.com/adolfintel/Clock31",
+"живая": false,
+"снята": false,
+"наборы": [
+"Alarm Clock"
+],
+"назначения": [
+"Alarm Clock",
+"Calendar & Agenda",
+"Clock"
+]
+},
+{
+"n": 610,
+"род": "android",
+"id": "com.ebaschiera.triplecamel",
+"url": "https://github.com/ebaschiera/TripleCamel",
+"живая": false,
+"снята": false,
+"наборы": [
+"Market & Price"
+],
+"назначения": [
+"Market & Price"
+]
+},
+{
+"n": 1297,
+"род": "android",
+"id": "com.elsewhat.android.currentwallpaper",
+"url": "https://github.com/elsewhat/com.elsewhat.android.currentwallpaper",
+"живая": false,
+"снята": true,
+"наборы": [
+"Wallpaper"
+],
+"назначения": [
+"Wallpaper"
+]
+},
+{
+"n": 1370,
+"род": "android",
+"id": "com.eneko.hexcolortimewallpaper",
+"url": "https://github.com/urtxintxa/HexColorTime",
+"живая": false,
+"снята": false,
+"наборы": [
+"Wallpaper"
+],
+"назначения": [
+"Wallpaper"
+]
+},
+{
+"n": 563,
+"род": "android",
+"id": "com.example.android.monthcalendarwidget",
+"url": "https://github.com/romannurik/Android-MonthCalendarWidget",
+"живая": false,
+"снята": true,
+"наборы": [
+"Calendar & Agenda"
+],
+"назначения": [
+"Calendar & Agenda"
+]
+},
+{
+"n": 1474,
+"род": "android",
+"id": "com.example.dozencalc",
+"url": "https://gitlab.com/dgoodmaniii/dozencalc",
+"живая": false,
+"снята": false,
+"наборы": [
+"Calculator"
+],
+"назначения": [
+"Calculator"
+]
+},
+{
+"n": 1374,
+"род": "android",
+"id": "com.example.ismael.downloadfilesweb",
+"url": "https://gitlab.com/ismo/DownloadFilesWeb",
+"живая": false,
+"снята": true,
+"наборы": [
+"Download"
+],
+"назначения": [
+"Download"
+]
+},
+{
+"n": 25,
+"род": "android",
+"id": "com.example.muzei.muzeiapod",
+"url": "https://github.com/provokateurin/muzei-apod",
+"живая": true,
+"снята": false,
+"наборы": [
+"Wallpaper"
+],
+"назначения": [
+"Wallpaper"
+]
+},
+{
+"n": 532,
+"род": "android",
+"id": "com.example.muzei.muzeiartvee",
+"url": "https://codeberg.org/pkal/ArtveeMuzei",
+"живая": true,
+"снята": false,
+"наборы": [
+"Wallpaper"
+],
+"назначения": [
+"Wallpaper"
+]
+},
+{
+"n": 683,
+"род": "android",
+"id": "com.git.amarradi.leafpad",
+"url": "https://github.com/amarradi/leafpad",
+"живая": true,
+"снята": false,
+"наборы": [
+"Note"
+],
+"назначения": [
+"Note"
+]
+},
+{
+"n": 697,
+"род": "android",
+"id": "com.github.ktsr42.rsyncserver",
+"url": "https://github.com/ktsr42/RsyncServerApp",
+"живая": true,
+"снята": false,
+"наборы": [
+"Cloud Storage & File Sync"
+],
+"назначения": [
+"Cloud Storage & File Sync"
+]
+},
+{
+"n": 1201,
+"род": "android",
+"id": "com.github.rsteube.t4",
+"url": "https://github.com/rsteube/t4-launcher",
+"живая": false,
+"снята": false,
+"наборы": [
+"Launcher"
+],
+"назначения": [
+"Launcher"
+]
+},
+{
+"n": 479,
+"род": "android",
+"id": "com.github.shadowsocks.plugin.ck_client",
+"url": "https://github.com/cbeuw/Cloak-android",
+"живая": true,
+"снята": false,
+"наборы": [
+"VPN & Proxy"
+],
+"назначения": [
+"VPN & Proxy"
+]
+},
+{
+"n": 1648,
+"род": "android",
+"id": "com.gnethomelinux.midistrum",
+"url": "https://github.com/guysoft/midistrum",
+"живая": true,
+"снята": false,
+"наборы": [
+"Music Practice Tool"
+],
+"назначения": [
+"Music Practice Tool"
+]
+},
+{
+"n": 12,
+"род": "android",
+"id": "com.jherkenhoff.qalculate",
+"url": "https://github.com/jherkenhoff/qalculate-android",
+"живая": true,
+"снята": false,
+"наборы": [
+"Calculator"
+],
+"назначения": [
+"Calculator",
+"Unit Convertor"
+]
+},
+{
+"n": 1697,
+"род": "android",
+"id": "com.kolktech.linxshare",
+"url": "https://github.com/tuxx/LinxShare",
+"живая": true,
+"снята": false,
+"наборы": [
+"File Transfer"
+],
+"назначения": [
+"File Transfer"
+]
+},
+{
+"n": 1407,
+"род": "android",
+"id": "com.mua.unmukto",
+"url": "https://github.com/maifeeulasad/unmukto",
+"живая": true,
+"снята": false,
+"наборы": [
+"Keyboard & IME"
+],
+"назначения": [
+"Keyboard & IME"
+]
+},
+{
+"n": 1538,
+"род": "android",
+"id": "com.mustupid.pitch_pipe",
+"url": "https://github.com/yuanyelele/mustupid_pitch_pipe",
+"живая": false,
+"снята": false,
+"наборы": [
+"Music Practice Tool"
+],
+"назначения": [
+"Music Practice Tool"
+]
+},
+{
+"n": 595,
+"род": "android",
+"id": "com.mzhang.cleantimer",
+"url": "https://github.com/mzhang/cleanTimer",
+"живая": false,
+"снята": false,
+"наборы": [
+"Timer"
+],
+"назначения": [
+"Timer"
+]
+},
+{
+"n": 175,
+"род": "android",
+"id": "com.notriddle.null_launcer",
+"url": "https://github.com/notriddle/null-launcher",
+"живая": false,
+"снята": true,
+"наборы": [
+"Launcher"
+],
+"назначения": [
+"Launcher"
+]
+},
+{
+"n": 1092,
+"род": "android",
+"id": "com.paranoid.ParanoidWallpapers",
+"url": "https://github.com/ParanoidAndroid/android_packages_apps_ParanoidWallpapers",
+"живая": false,
+"снята": true,
+"наборы": [
+"Wallpaper"
+],
+"назначения": [
+"Wallpaper"
+]
+},
+{
+"n": 1716,
+"род": "android",
+"id": "com.pavelsikun.runinbackgroundpermissionsetter",
+"url": "https://github.com/MrBIMC/RunInBackgroundPermissionSetter",
+"живая": false,
+"снята": true,
+"наборы": [
+"App Manager"
+],
+"назначения": [
+"App Manager"
+]
+},
+{
+"n": 1373,
+"род": "android",
+"id": "com.pjuu.otterdroid",
+"url": "https://github.com/pjuu/droidotter",
+"живая": false,
+"снята": true,
+"наборы": [
+"Social Network"
+],
+"назначения": [
+"Social Network"
+]
+},
+{
+"n": 985,
+"род": "android",
+"id": "com.polar.mirror",
+"url": "https://github.com/Andrewerr/Mirror",
+"живая": false,
+"снята": false,
+"наборы": [
+"Camera"
+],
+"назначения": [
+"Camera"
+]
+},
+{
+"n": 1047,
+"род": "android",
+"id": "com.pvcodes.debtcalc",
+"url": "https://gitlab.com/pvcodes/debtcalc",
+"живая": false,
+"снята": false,
+"наборы": [
+"Calculator"
+],
+"назначения": [
+"Calculator"
+]
+},
+{
+"n": 188,
+"род": "android",
+"id": "com.selesca.xkcdmuzei",
+"url": "https://github.com/vipsy/xkcd-muzei",
+"живая": false,
+"снята": true,
+"наборы": [
+"Wallpaper"
+],
+"назначения": [
+"Wallpaper"
+]
+},
+{
+"n": 1325,
+"род": "android",
+"id": "com.sleeptimer",
+"url": "https://gitlab.com/onestepb/sleeptimer",
+"живая": true,
+"снята": false,
+"наборы": [
+"Timer"
+],
+"назначения": [
+"Timer"
+]
+},
+{
+"n": 283,
+"род": "android",
+"id": "com.spisoft.quicknote",
+"url": "https://github.com/CarnetApp/CarnetFdroid",
+"живая": false,
+"снята": false,
+"наборы": [
+"Note"
+],
+"назначения": [
+"Note"
+]
+},
+{
+"n": 1280,
+"род": "android",
+"id": "com.ssaurel.clocklw",
+"url": "https://github.com/ssaurel/android-clock-livewallpaper",
+"живая": false,
+"снята": true,
+"наборы": [
+"Wallpaper"
+],
+"назначения": [
+"Clock",
+"Wallpaper"
+]
+},
+{
+"n": 794,
+"род": "android",
+"id": "com.tananaev.calculator",
+"url": "https://github.com/tananaev/calculator-notification",
+"живая": false,
+"снята": false,
+"наборы": [
+"Calculator"
+],
+"назначения": [
+"Calculator"
+]
+},
+{
+"n": 771,
+"род": "android",
+"id": "com.th.XenonWallpapers",
+"url": "https://github.com/TeamHorizon/android_packages_apps_XenonWallpapers",
+"живая": false,
+"снята": true,
+"наборы": [
+"Wallpaper"
+],
+"назначения": [
+"Wallpaper"
+]
+},
+{
+"n": 1547,
+"род": "android",
+"id": "com.tjm.stripepaper",
+"url": "https://github.com/tjmolinski/stripepaper",
+"живая": false,
+"снята": true,
+"наборы": [
+"Wallpaper"
+],
+"назначения": [
+"Wallpaper"
+]
+},
+{
+"n": 1106,
+"род": "android",
+"id": "com.willianveiga.countdowntimer",
+"url": "https://github.com/willianveiga/CountdownTimer",
+"живая": false,
+"снята": true,
+"наборы": [
+"Timer"
+],
+"назначения": [
+"Timer"
+]
+},
+{
+"n": 61,
+"род": "android",
+"id": "daniel_32.flexiblewallpaper",
+"url": "https://gitlab.com/danielmeek32/FlexibleWallpaper",
+"живая": false,
+"снята": true,
+"наборы": [
+"Wallpaper"
+],
+"назначения": [
+"Wallpaper"
+]
+},
+{
+"n": 172,
+"род": "android",
+"id": "de.Cherubin7th.blackscreenpresentationremote",
+"url": "https://github.com/Cherubin7th/BlackSCREENpREsENtAtIONremote",
+"живая": false,
+"снята": true,
+"наборы": [
+"Remote Controller"
+],
+"назначения": [
+"Remote Controller"
+]
+},
+{
+"n": 1258,
+"род": "android",
+"id": "de.beowulf.libretranslater",
+"url": "https://codeberg.org/BeoCode/LibreTranslator",
+"живая": false,
+"снята": true,
+"наборы": [
+"Translation & Dictionary"
+],
+"назначения": [
+"Translation & Dictionary"
+]
+},
+{
+"n": 1485,
+"род": "android",
+"id": "de.bernd.bikalo",
+"url": "https://gitlab.com/y1273/bibelkapitellosung",
+"живая": false,
+"снята": false,
+"наборы": [
+"Religion"
+],
+"назначения": [
+"Religion"
+]
+},
+{
+"n": 908,
+"род": "android",
+"id": "de.cryptobitch.muelli.vouchercalc",
+"url": "https://gitlab.com/muelli/vouchercalc",
+"живая": false,
+"снята": false,
+"наборы": [
+"Calculator"
+],
+"назначения": [
+"Calculator"
+]
+},
+{
+"n": 1625,
+"род": "android",
+"id": "de.laxu.apps.nachtlagerdownloader",
+"url": "https://github.com/allo-/NachtlagerDownloader",
+"живая": false,
+"снята": true,
+"наборы": [
+"Download"
+],
+"назначения": [
+"Download"
+]
+},
+{
+"n": 1273,
+"род": "android",
+"id": "de.lukaspieper.truvark",
+"url": "https://github.com/lukaspieper/Truvark",
+"живая": true,
+"снята": false,
+"наборы": [
+"File Encryption & Vault"
+],
+"назначения": [
+"File Encryption & Vault"
+]
+},
+{
+"n": 71,
+"род": "android",
+"id": "de.viatorus.neo2externalkeyboard",
+"url": "https://github.com/Viatorus/neo2-external-keyboard",
+"живая": false,
+"снята": false,
+"наборы": [
+"Keyboard & IME"
+],
+"назначения": [
+"Keyboard & IME"
+]
+},
+{
+"n": 1503,
+"род": "android",
+"id": "dev.randombits.intervaltimer",
+"url": "https://github.com/randombits-dev/interval-timer",
+"живая": true,
+"снята": false,
+"наборы": [
+"Workout"
+],
+"назначения": [
+"Timer",
+"Workout"
+]
+},
+{
+"n": 758,
+"род": "android",
+"id": "es.ideotec.t16fling",
+"url": "https://gitlab.com/ideotec/t16fling",
+"живая": false,
+"снята": false,
+"наборы": [
+"Keyboard & IME"
+],
+"назначения": [
+"Keyboard & IME"
+]
+},
+{
+"n": 957,
+"род": "android",
+"id": "eu.quelltext.gita",
+"url": "https://github.com/niccokunzmann/bhagavad-gita-android",
+"живая": false,
+"снята": false,
+"наборы": [
+"Religion"
+],
+"назначения": [
+"Religion"
+]
+},
+{
+"n": 1404,
+"род": "android",
+"id": "fr.rhaz.ipfs.sweet",
+"url": "https://github.com/RHazDev/Sweet-IPFS",
+"живая": false,
+"снята": false,
+"наборы": [
+"File Transfer"
+],
+"назначения": [
+"File Transfer"
+]
+},
+{
+"n": 1256,
+"род": "android",
+"id": "gal.sli.singal",
+"url": "https://github.com/xavier-gz/singal",
+"живая": false,
+"снята": false,
+"наборы": [
+"Translation & Dictionary"
+],
+"назначения": [
+"Translation & Dictionary"
+]
+},
+{
+"n": 549,
+"род": "android",
+"id": "hsware.HSTempo",
+"url": "https://github.com/hsaito/hstempo_android",
+"живая": false,
+"снята": true,
+"наборы": [
+"Music Practice Tool"
+],
+"назначения": [
+"Music Practice Tool"
+]
+},
+{
+"n": 77,
+"род": "android",
+"id": "io.bmaupin.pitchpipe",
+"url": "https://github.com/bmaupin/android-pitchpipe",
+"живая": false,
+"снята": false,
+"наборы": [
+"Music Practice Tool"
+],
+"назначения": [
+"Music Practice Tool"
+]
+},
+{
+"n": 404,
+"род": "android",
+"id": "io.github.colemakmods.mod_dh",
+"url": "https://github.com/ColemakMods/mod-dh",
+"живая": false,
+"снята": false,
+"наборы": [
+"Keyboard & IME"
+],
+"назначения": [
+"Keyboard & IME"
+]
+},
+{
+"n": 1005,
+"род": "android",
+"id": "io.github.dergenaue.brownianparticles",
+"url": "https://github.com/DerGenaue/BrownianParticles",
+"живая": true,
+"снята": false,
+"наборы": [
+"Wallpaper"
+],
+"назначения": [
+"Wallpaper"
+]
+},
+{
+"n": 1355,
+"род": "android",
+"id": "io.github.dkter.aaaaa",
+"url": "https://github.com/dkter/aaaaa",
+"живая": false,
+"снята": false,
+"наборы": [
+"Keyboard & IME"
+],
+"назначения": [
+"Keyboard & IME"
+]
+},
+{
+"n": 696,
+"род": "android",
+"id": "io.github.karino2.texttl",
+"url": "https://github.com/karino2/TextTL",
+"живая": true,
+"снята": false,
+"наборы": [
+"Note"
+],
+"назначения": [
+"Note"
+]
+},
+{
+"n": 338,
+"род": "android",
+"id": "io.github.saeeddev94.xray",
+"url": "https://github.com/SaeedDev94/Xray",
+"живая": true,
+"снята": false,
+"наборы": [
+"VPN & Proxy"
+],
+"назначения": [
+"VPN & Proxy"
+]
+},
+{
+"n": 892,
+"род": "android",
+"id": "me.gloeckl.fallasleep",
+"url": "https://github.com/moritzgloeckl/FallASleep",
+"живая": false,
+"снята": false,
+"наборы": [
+"Timer"
+],
+"назначения": [
+"Timer"
+]
+},
+{
+"n": 1173,
+"род": "android",
+"id": "net.alexbarry.calc_android",
+"url": "https://github.com/alexbarry/AlexCalc",
+"живая": true,
+"снята": false,
+"наборы": [
+"Calculator"
+],
+"назначения": [
+"Calculator"
+]
+},
+{
+"n": 546,
+"род": "android",
+"id": "net.ralphbroenink.muzei.unsplash",
+"url": "https://github.com/ralphje/muzei-unsplash",
+"живая": false,
+"снята": true,
+"наборы": [
+"Wallpaper"
+],
+"назначения": [
+"Wallpaper"
+]
+},
+{
+"n": 616,
+"род": "android",
+"id": "net.rocboronat.android.wallpaper.npe",
+"url": "https://github.com/rocboronat/NullBlackWallpaper",
+"живая": false,
+"снята": true,
+"наборы": [
+"Wallpaper"
+],
+"назначения": [
+"Wallpaper"
+]
+},
+{
+"n": 64,
+"род": "android",
+"id": "net.yukh.xui",
+"url": "https://github.com/yukh975/3X-UI-Manager",
+"живая": true,
+"снята": false,
+"наборы": [
+"VPN & Proxy"
+],
+"назначения": [
+"Remote Access",
+"VPN & Proxy"
+]
+},
+{
+"n": 1520,
+"род": "android",
+"id": "norayr.am.photolightmeter",
+"url": "https://github.com/norayr/photolightmeter",
+"живая": true,
+"снята": false,
+"наборы": [
+"Calculator",
+"Camera"
+],
+"назначения": [
+"Calculator",
+"Camera"
+]
+},
+{
+"n": 1564,
+"род": "android",
+"id": "one.zagura.CodeRainWall",
+"url": "https://codeberg.org/zagura/code-rain-wallpaper",
+"живая": false,
+"снята": false,
+"наборы": [
+"Wallpaper"
+],
+"назначения": [
+"Wallpaper"
+]
+},
+{
+"n": 377,
+"род": "android",
+"id": "org.androidfromfrankfurt.archnews",
+"url": "https://github.com/Lesik/open-archnews",
+"живая": false,
+"снята": true,
+"наборы": [
+"News"
+],
+"назначения": [
+"News"
+]
+},
+{
+"n": 45,
+"род": "android",
+"id": "org.basic.lg",
+"url": "https://gitlab.com/basic_app/remote_lg",
+"живая": false,
+"снята": false,
+"наборы": [
+"Remote Controller"
+],
+"назначения": [
+"Remote Controller"
+]
+},
+{
+"n": 57,
+"род": "android",
+"id": "org.cyanogenmod.great.freedom",
+"url": "https://github.com/elelinux/GreatFreedom",
+"живая": false,
+"снята": true,
+"наборы": [
+"Wallpaper"
+],
+"назначения": [
+"Wallpaper"
+]
+},
+{
+"n": 1573,
+"род": "android",
+"id": "org.dash.electrum.electrum_dash",
+"url": "https://github.com/akhavr/electrum-dash",
+"живая": false,
+"снята": true,
+"наборы": [
+"Wallet"
+],
+"назначения": [
+"Wallet"
+]
+},
+{
+"n": 260,
+"род": "android",
+"id": "org.dgtale.icsimport",
+"url": "https://github.com/danielegobbetti/ICSImport",
+"живая": false,
+"снята": true,
+"наборы": [
+"Calendar & Agenda"
+],
+"назначения": [
+"Calendar & Agenda"
+]
+},
+{
+"n": 83,
+"род": "android",
+"id": "org.diekaiju.duckassist",
+"url": "https://github.com/diekaiju/duckAssist",
+"живая": true,
+"снята": true,
+"наборы": [
+"AI Chat"
+],
+"назначения": [
+"AI Chat"
+]
+},
+{
+"n": 572,
+"род": "android",
+"id": "org.hekmatof.chesswatch",
+"url": "https://github.com/esahekmat/ChessWatch",
+"живая": false,
+"снята": true,
+"наборы": [
+"Timer"
+],
+"назначения": [
+"Timer"
+]
+},
+{
+"n": 1072,
+"род": "android",
+"id": "org.ligi.materialteatimer",
+"url": "https://github.com/ligi/MaterialTeaTimer",
+"живая": false,
+"снята": false,
+"наборы": [
+"Timer"
+],
+"назначения": [
+"Timer"
+]
+},
+{
+"n": 457,
+"род": "android",
+"id": "org.mcxa.vortaro",
+"url": "https://codeberg.org/boxedtoast/vortaro",
+"живая": false,
+"снята": false,
+"наборы": [
+"Translation & Dictionary"
+],
+"назначения": [
+"Translation & Dictionary"
+]
+},
+{
+"n": 1744,
+"род": "android",
+"id": "org.scoutant.rpn",
+"url": "https://github.com/scoutant/rpn",
+"живая": false,
+"снята": false,
+"наборы": [
+"Calculator"
+],
+"назначения": [
+"Calculator"
+]
+},
+{
+"n": 943,
+"род": "android",
+"id": "org.shano.assistral",
+"url": "https://github.com/shano/assistral",
+"живая": true,
+"снята": false,
+"наборы": [
+"AI Chat"
+],
+"назначения": [
+"AI Chat"
+]
+},
+{
+"n": 1255,
+"род": "android",
+"id": "org.woheller69.hugassist",
+"url": "https://github.com/woheller69/huggingassist",
+"живая": true,
+"снята": false,
+"наборы": [
+"AI Chat"
+],
+"назначения": [
+"AI Chat"
+]
+},
+{
+"n": 464,
+"род": "android",
+"id": "pro.rudloff.muzei.commons",
+"url": "https://github.com/Rudloff/muzei-commons",
+"живая": false,
+"снята": true,
+"наборы": [
+"Wallpaper"
+],
+"назначения": [
+"Wallpaper"
+]
+},
+{
+"n": 1136,
+"род": "android",
+"id": "tmendes.com.analyticalbalancedroid",
+"url": "https://gitlab.com/tmendes/FoodScaleDroid",
+"живая": false,
+"снята": false,
+"наборы": [
+"Market & Price"
+],
+"назначения": [
+"Market & Price"
+]
+},
+{
+"n": 691,
+"род": "android",
+"id": "ua.bossly.tools.translit",
+"url": "https://github.com/bossly/uaTranslit",
+"живая": true,
+"снята": false,
+"наборы": [
+"Translation & Dictionary"
+],
+"назначения": [
+"Translation & Dictionary"
+]
+},
+{
+"n": 717,
+"род": "android",
+"id": "ua.gardenapple.trylbry",
+"url": "https://gitlab.com/gardenappl/try-lbry",
+"живая": false,
+"снята": false,
+"наборы": [
+"Online Media Player"
+],
+"назначения": [
+"Online Media Player"
+]
+},
+{
+"n": 726,
+"род": "cli",
+"id": "ahoy",
+"url": "https://github.com/ahoy-cli/ahoy",
+"живая": true,
+"снята": false,
+"наборы": [
+"yaml"
+],
+"назначения": [
+"yaml"
+]
+},
+{
+"n": 490,
+"род": "cli",
+"id": "asimov",
+"url": "https://github.com/AsimovMac/asimov",
+"живая": true,
+"снята": false,
+"наборы": [
+"копии"
+],
+"назначения": [
+"копии"
+]
+},
+{
+"n": 237,
+"род": "cli",
+"id": "bench",
+"url": "https://github.com/Gabriella439/bench",
+"живая": true,
+"снята": false,
+"наборы": [
+"замер скорости"
+],
+"назначения": [
+"замер скорости"
+]
+},
+{
+"n": 550,
+"род": "cli",
+"id": "bgrep",
+"url": "https://github.com/tmbinc/bgrep",
+"живая": true,
+"снята": false,
+"наборы": [
+"поиск"
+],
+"назначения": [
+"поиск"
+]
+},
+{
+"n": 298,
+"род": "cli",
+"id": "checkpwn",
+"url": "https://github.com/brycx/checkpwn",
+"живая": true,
+"снята": false,
+"наборы": [
+"пароли"
+],
+"назначения": [
+"пароли"
+]
+},
+{
+"n": 273,
+"род": "cli",
+"id": "csvtomd",
+"url": "https://github.com/mplewis/csvtomd",
+"живая": true,
+"снята": true,
+"наборы": [
+"markdown",
+"таблицы csv"
+],
+"назначения": [
+"markdown",
+"таблицы csv"
+]
+},
+{
+"n": 310,
+"род": "cli",
+"id": "dnsgen",
+"url": "https://github.com/AlephNullSK/dnsgen",
+"живая": true,
+"снята": false,
+"наборы": [
+"dns"
+],
+"назначения": [
+"dns"
+]
+},
+{
+"n": 417,
+"род": "cli",
+"id": "dockcheck",
+"url": "https://github.com/mag37/dockcheck",
+"живая": true,
+"снята": false,
+"наборы": [
+"картинки",
+"контейнеры"
+],
+"назначения": [
+"картинки",
+"контейнеры"
+]
+},
+{
+"n": 529,
+"род": "cli",
+"id": "docker-machine-driver-vultr",
+"url": "https://github.com/vultr/docker-machine-driver-vultr",
+"живая": true,
+"снята": false,
+"наборы": [
+"контейнеры"
+],
+"назначения": [
+"контейнеры"
+]
+},
+{
+"n": 687,
+"род": "cli",
+"id": "erlfmt",
+"url": "https://github.com/WhatsApp/erlfmt",
+"живая": true,
+"снята": false,
+"наборы": [
+"форматирование"
+],
+"назначения": [
+"форматирование"
+]
+},
+{
+"n": 131,
+"род": "cli",
+"id": "fierce",
+"url": "https://github.com/mschwager/fierce",
+"живая": true,
+"снята": false,
+"наборы": [
+"dns"
+],
+"назначения": [
+"dns"
+]
+},
+{
+"n": 449,
+"род": "cli",
+"id": "fmdiff",
+"url": "https://github.com/brunodefraine/fmscripts",
+"живая": true,
+"снята": false,
+"наборы": [
+"сравнение"
+],
+"назначения": [
+"сравнение"
+]
+},
+{
+"n": 260,
+"род": "cli",
+"id": "fuzzy-find",
+"url": "https://github.com/silentbicycle/ff",
+"живая": true,
+"снята": false,
+"наборы": [
+"поиск"
+],
+"назначения": [
+"поиск"
+]
+},
+{
+"n": 137,
+"род": "cli",
+"id": "git-annex-remote-rclone",
+"url": "https://github.com/git-annex-remote-rclone/git-annex-remote-rclone",
+"живая": true,
+"снята": false,
+"наборы": [
+"git"
+],
+"назначения": [
+"git"
+]
+},
+{
+"n": 67,
+"род": "cli",
+"id": "git-fresh",
+"url": "https://github.com/imsky/git-fresh",
+"живая": true,
+"снята": false,
+"наборы": [
+"git"
+],
+"назначения": [
+"git"
+]
+},
+{
+"n": 211,
+"род": "cli",
+"id": "git-grab",
+"url": "https://codeberg.org/wezm/git-grab",
+"живая": true,
+"снята": false,
+"наборы": [
+"git"
+],
+"назначения": [
+"git"
+]
+},
+{
+"n": 594,
+"род": "cli",
+"id": "github-keygen",
+"url": "https://github.com/dolmen/github-keygen",
+"живая": true,
+"снята": false,
+"наборы": [
+"ssh"
+],
+"назначения": [
+"ssh"
+]
+},
+{
+"n": 24,
+"род": "cli",
+"id": "gitu",
+"url": "https://github.com/altsem/gitu",
+"живая": true,
+"снята": false,
+"наборы": [
+"git"
+],
+"назначения": [
+"git"
+]
+},
+{
+"n": 130,
+"род": "cli",
+"id": "gitwatch",
+"url": "https://github.com/gitwatch/gitwatch",
+"живая": true,
+"снята": false,
+"наборы": [
+"git"
+],
+"назначения": [
+"git"
+]
+},
+{
+"n": 500,
+"род": "cli",
+"id": "go-md2man",
+"url": "https://github.com/cpuguy83/go-md2man",
+"живая": true,
+"снята": false,
+"наборы": [
+"markdown"
+],
+"назначения": [
+"markdown"
+]
+},
+{
+"n": 203,
+"род": "cli",
+"id": "golangci-lint-langserver",
+"url": "https://github.com/nametake/golangci-lint-langserver",
+"живая": true,
+"снята": false,
+"наборы": [
+"проверка стиля"
+],
+"назначения": [
+"проверка стиля"
+]
+},
+{
+"n": 258,
+"род": "cli",
+"id": "gssh",
+"url": "https://github.com/int128/gradle-ssh-plugin",
+"живая": true,
+"снята": true,
+"наборы": [
+"ssh"
+],
+"назначения": [
+"ssh"
+]
+},
+{
+"n": 471,
+"род": "cli",
+"id": "hcl2json",
+"url": "https://github.com/tmccombs/hcl2json",
+"живая": true,
+"снята": false,
+"наборы": [
+"json"
+],
+"назначения": [
+"json"
+]
+},
+{
+"n": 270,
+"род": "cli",
+"id": "jsmn",
+"url": "https://github.com/zserge/jsmn",
+"живая": true,
+"снята": false,
+"наборы": [
+"json"
+],
+"назначения": [
+"json"
+]
+},
+{
+"n": 293,
+"род": "cli",
+"id": "jtbl",
+"url": "https://github.com/kellyjonbrazil/jtbl",
+"живая": true,
+"снята": false,
+"наборы": [
+"json",
+"markdown",
+"таблицы csv"
+],
+"назначения": [
+"json",
+"markdown",
+"таблицы csv"
+]
+},
+{
+"n": 71,
+"род": "cli",
+"id": "kubectl-explore",
+"url": "https://github.com/keisku/kubectl-explore",
+"живая": true,
+"снята": false,
+"наборы": [
+"поиск"
+],
+"назначения": [
+"поиск"
+]
+},
+{
+"n": 636,
+"род": "cli",
+"id": "mailsy",
+"url": "https://github.com/BalliAsghar/Mailsy",
+"живая": true,
+"снята": false,
+"наборы": [
+"почта"
+],
+"назначения": [
+"почта"
+]
+},
+{
+"n": 612,
+"род": "cli",
+"id": "mbw",
+"url": "https://github.com/raas/mbw",
+"живая": true,
+"снята": false,
+"наборы": [
+"замер скорости"
+],
+"назначения": [
+"замер скорости"
+]
+},
+{
+"n": 183,
+"род": "cli",
+"id": "melt",
+"url": "https://github.com/charmbracelet/melt",
+"живая": true,
+"снята": false,
+"наборы": [
+"копии"
+],
+"назначения": [
+"копии",
+"ssh"
+]
+},
+{
+"n": 327,
+"род": "cli",
+"id": "onlykey-agent",
+"url": "https://github.com/trustcrypto/onlykey-agent",
+"живая": true,
+"снята": false,
+"наборы": [
+"ssh"
+],
+"назначения": [
+"ssh"
+]
+},
+{
+"n": 433,
+"род": "cli",
+"id": "overdrive",
+"url": "https://github.com/chbrown/overdrive",
+"живая": true,
+"снята": false,
+"наборы": [
+"загрузка"
+],
+"назначения": [
+"загрузка"
+]
+},
+{
+"n": 209,
+"род": "cli",
+"id": "pass-otp",
+"url": "https://github.com/tadfisher/pass-otp",
+"живая": true,
+"снята": false,
+"наборы": [
+"пароли"
+],
+"назначения": [
+"пароли"
+]
+},
+{
+"n": 239,
+"род": "cli",
+"id": "psgrep",
+"url": "https://github.com/jvz/psgrep",
+"живая": true,
+"снята": false,
+"наборы": [
+"поиск"
+],
+"назначения": [
+"поиск"
+]
+},
+{
+"n": 611,
+"род": "cli",
+"id": "psql2csv",
+"url": "https://github.com/fphilipe/psql2csv",
+"живая": true,
+"снята": false,
+"наборы": [
+"таблицы csv"
+],
+"назначения": [
+"таблицы csv"
+]
+},
+{
+"n": 196,
+"род": "cli",
+"id": "rmate",
+"url": "https://github.com/textmate/rmate",
+"живая": true,
+"снята": false,
+"наборы": [
+"ssh"
+],
+"назначения": [
+"ssh"
+]
+},
+{
+"n": 554,
+"род": "cli",
+"id": "rst-lint",
+"url": "https://github.com/twolfson/restructuredtext-lint",
+"живая": true,
+"снята": false,
+"наборы": [
+"проверка стиля"
+],
+"назначения": [
+"проверка стиля"
+]
+},
+{
+"n": 567,
+"род": "cli",
+"id": "sf-pwgen",
+"url": "https://github.com/anders/pwgen",
+"живая": true,
+"снята": false,
+"наборы": [
+"пароли"
+],
+"назначения": [
+"пароли"
+]
+},
+{
+"n": 326,
+"род": "cli",
+"id": "shpotify",
+"url": "https://github.com/hnarayanan/shpotify",
+"живая": true,
+"снята": false,
+"наборы": [
+"музыка"
+],
+"назначения": [
+"музыка"
+]
+},
+{
+"n": 522,
+"род": "cli",
+"id": "sleek",
+"url": "https://github.com/nrempel/sleek",
+"живая": true,
+"снята": false,
+"наборы": [
+"базы данных"
+],
+"назначения": [
+"базы данных"
+]
+},
+{
+"n": 332,
+"род": "cli",
+"id": "smlfmt",
+"url": "https://github.com/shwestrick/smlfmt",
+"живая": true,
+"снята": false,
+"наборы": [
+"форматирование"
+],
+"назначения": [
+"форматирование"
+]
+},
+{
+"n": 132,
+"род": "cli",
+"id": "spaceman-diff",
+"url": "https://github.com/holman/spaceman-diff",
+"живая": true,
+"снята": false,
+"наборы": [
+"картинки",
+"сравнение"
+],
+"назначения": [
+"сравнение",
+"картинки"
+]
+},
+{
+"n": 125,
+"род": "cli",
+"id": "sshs",
+"url": "https://github.com/quantumsheep/sshs",
+"живая": true,
+"снята": false,
+"наборы": [
+"ssh"
+],
+"назначения": [
+"ssh"
+]
+},
+{
+"n": 407,
+"род": "cli",
+"id": "standard",
+"url": "https://github.com/standard/standard",
+"живая": true,
+"снята": false,
+"наборы": [
+"проверка стиля"
+],
+"назначения": [
+"проверка стиля"
+]
+},
+{
+"n": 737,
+"род": "cli",
+"id": "tfk8s",
+"url": "https://github.com/jrhouston/tfk8s",
+"живая": true,
+"снята": false,
+"наборы": [
+"yaml"
+],
+"назначения": [
+"kubernetes",
+"yaml"
+]
+},
+{
+"n": 558,
+"род": "cli",
+"id": "tgenv",
+"url": "https://github.com/tgenv/tgenv",
+"живая": true,
+"снята": false,
+"наборы": [
+"версии языков"
+],
+"назначения": [
+"версии языков"
+]
+},
+{
+"n": 596,
+"род": "cli",
+"id": "tmpmail",
+"url": "https://github.com/sdushantha/tmpmail",
+"живая": true,
+"снята": true,
+"наборы": [
+"почта"
+],
+"назначения": [
+"почта"
+]
+},
+{
+"n": 164,
+"род": "cli",
+"id": "toml2json",
+"url": "https://github.com/woodruffw/toml2json",
+"живая": true,
+"снята": false,
+"наборы": [
+"json"
+],
+"назначения": [
+"json"
+]
+},
+{
+"n": 263,
+"род": "cli",
+"id": "tpix",
+"url": "https://github.com/jesvedberg/tpix",
+"живая": true,
+"снята": false,
+"наборы": [
+"картинки"
+],
+"назначения": [
+"картинки"
+]
+},
+{
+"n": 736,
+"род": "cli",
+"id": "whatmp3",
+"url": "https://github.com/RecursiveForest/whatmp3",
+"живая": true,
+"снята": false,
+"наборы": [
+"торренты"
+],
+"назначения": [
+"торренты"
+]
+},
+{
+"n": 184,
+"род": "cli",
+"id": "wifi-password",
+"url": "https://github.com/rauchg/wifi-password",
+"живая": true,
+"снята": true,
+"наборы": [
+"пароли"
+],
+"назначения": [
+"пароли"
+]
+},
+{
+"n": 98,
+"род": "cli",
+"id": "yaml2json",
+"url": "https://github.com/bronze1man/yaml2json",
+"живая": true,
+"снята": false,
+"наборы": [
+"json",
+"yaml"
+],
+"назначения": [
+"json",
+"yaml"
+]
+},
+{
+"n": 268,
+"род": "cli",
+"id": "yh",
+"url": "https://github.com/andreazorzetto/yh",
+"живая": true,
+"снята": false,
+"наборы": [
+"yaml"
+],
+"назначения": [
+"yaml"
+]
+}
+]
