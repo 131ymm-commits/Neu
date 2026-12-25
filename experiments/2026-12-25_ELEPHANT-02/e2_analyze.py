@@ -93,6 +93,9 @@ def margin(rows, nperm, seed=20261225):
     import numpy as np
     y, x = np.array([a for a, _ in rows]), np.array([b for _, b in rows])
     n, rng = len(x), np.random.default_rng(seed)
+    if n >= 4 and x.std() and y.std() and not nperm:                     # для проверки без одной задачи: только связь и интервал
+        z = math.atanh(max(-0.999999, min(0.999999, float(np.corrcoef(x, y)[0, 1]))))
+        return dict(n=n, diff=math.tanh(z), ci=[math.tanh(z - A.Z / math.sqrt(n - 3)), math.tanh(z + A.Z / math.sqrt(n - 3))])
     if n < 4 or x.std() == 0 or y.std() == 0:
         return dict(n=n, diff=0.0, p=1.0, ci=[-1.0, 1.0], slope=None)
     r = float(np.corrcoef(x, y)[0, 1])
@@ -120,6 +123,23 @@ def label(r, alpha):
     if r['p_holm'] < alpha and r['diff']:
         return 'А' if r['diff'] > 0 else 'Б'
     return 'мал' if r['ci'][1] is not None and r['ci'][1] < r['sesoi'] else 'не решено'
+
+
+def without_one(tests, name, d, cfg):
+    """Устойчивость к одной задаче: метка проверки, если убрать задачу, которая сильнее всех тянет её в нынешнюю сторону; прочие проверки — как есть.
+    d — разности по задачам, у T8 — пары."""
+    r, n = tests[name], min(cfg['nperm'], 20000)
+    if len(d) < 6:
+        return None
+    if name == 'T8':
+        s = 1 if r['diff'] >= 0 else -1
+        q = min((margin(d[:i] + d[i + 1:], 0) for i in range(len(d))), key=lambda z: s * z['diff'])
+        q['p'] = math.erfc(abs(math.atanh(max(-0.999999, min(0.999999, q['diff'])))) * math.sqrt(q['n'] - 3) / math.sqrt(2))       # приближение Фишера
+    else:
+        i = d.index(max(d) if r['diff'] >= 0 else min(d))
+        q = line(d[:i] + d[i + 1:], n)
+    q['p_holm'] = A.holm({k: q['p'] if k == name else x['p'] for k, x in tests.items()})[name]
+    return dict(diff=q['diff'], ci=q['ci'], p_holm=q['p_holm'], label=label(dict(r, **q), cfg['alpha']))
 
 
 def verdict(m):
@@ -171,18 +191,22 @@ def analyze(cfg, runs, seeds=None):
     good = {s: x for s, x in full.items() if s not in lost}
     res.update(n=len(good), dropped=sorted(lost))
     con = {s: contrasts(x) for s, x in good.items()}
-    tests = {}
+    tests, data = {}, {}
     for q in cfg['tests']:
         k = q['name']
         if k == 'T8':
-            tests[k] = dict(q, **margin([v for v in map(two_margins, good.values()) if v], cfg['nperm']), parts={}, sd=None)
+            data[k] = [v for v in map(two_margins, good.values()) if v]
+            tests[k] = dict(q, **margin(data[k], cfg['nperm']), parts={}, sd=None)
             continue
-        tests[k] = dict(q, **line([c[0][k] for c in con.values()], cfg['nperm']))
+        data[k] = [c[0][k] for c in con.values()]
+        tests[k] = dict(q, **line(data[k], cfg['nperm']))
         tests[k]['parts'] = {z: line([c[1][k][z] for c in con.values()]) for z in next(iter(con.values()))[1][k] if z}
     for k, p in A.holm({k: r['p'] for k, r in tests.items()}).items():
         tests[k]['p_holm'] = p
     for r in tests.values():
         r['label'] = label(r, cfg['alpha'])
+    for k in tests:
+        tests[k]['without_one'] = without_one(tests, k, data[k], cfg)
     res.update(tests=tests, verdicts=verdict({k: r['label'] for k, r in tests.items()}))
     cell = {c: {r: [x['cells'][c][r] for x in good.values()] for r in ROLES} for c in Q.CUTS}
     res['cells'] = {c: {**{r: cell_stats(v) for r, v in cell[c].items()}, 'none': cell_stats(cell[c]['none1'] + cell[c]['none2'])} for c in Q.CUTS}
@@ -240,7 +264,7 @@ def show(r):
             s = r['cells'][c][k]
             print(f"{c:6s} {k:6s} {f(s['solved'])}  {f(s['conf'])}  {f(s['brier'])}  {f(s['ioi'], 2)}  {f(s['auc'], 2):5s} {s['out']:.0f}")
     for k, t in r['tests'].items():
-        print(f"{k} {t['diff']:+.3f} [{t['ci'][0]:+.3f}; {t['ci'][1]:+.3f}] p={t['p']:.2g} Холм={t['p_holm']:.2g} sd={f(t['sd'])} граница {t['sesoi']} → {t['label']}   "
+        print(f"{k} {t['diff']:+.3f} [{t['ci'][0]:+.3f}; {t['ci'][1]:+.3f}] p={t['p']:.2g} Холм={t['p_holm']:.2g} sd={f(t['sd'])} граница {t['sesoi']} → {t['label']} (без одной задачи: {t['without_one']['label'] if t['without_one'] else '—'})   "
               + '; '.join(f"{z} {q['diff']:+.3f} [{q['ci'][0]:+.3f}; {q['ci'][1]:+.3f}]" for z, q in t['parts'].items()) + f"   {t['what']}")
     print('вердикты:', json.dumps(r['verdicts'], ensure_ascii=False))
     m = r['more']
