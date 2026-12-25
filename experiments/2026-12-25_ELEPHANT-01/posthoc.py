@@ -8,7 +8,8 @@
 3. Видна ли ошибка по заявленному отрыву и по уверенности (AUROC: верный ответ получает большее число чаще неверного).
 4. Одна голова на очень длинной папке: где она сама сказала, что не посчитала (уверенность не выше 0,2), и где работала долго.
 5. Удаление участника: доли с интервалами по задачам.
-6. Объясняет ли заявленный отрыв разницу уверенности двух групп: разность при равном отрыве (прямая «уверенность ~ отрыв + группа» и сравнение внутри полос отрыва)."""
+6. Объясняет ли заявленный отрыв разницу уверенности двух групп: разность при равном отрыве (прямая «уверенность ~ отрыв + группа» и сравнение внутри полос отрыва).
+7. Проверка замечаний заседания 98: пара «одна голова и разрез поперёк», разные зёрна, цена без двух оборванных ответов, мощность X5 на уровне 0,05, уверенность председателя, которому сказали, что записки нет."""
 import argparse
 import json
 import os
@@ -18,6 +19,7 @@ import statistics as st
 import numpy as np
 
 import elephant_analyze as A
+import elephant_prompts as P
 import elephant_world as W
 
 REPS = int(os.environ.get('REPS', 20000))
@@ -122,6 +124,34 @@ def main():
         res['removal'][m] = dict(wrong_cases=sum(len(d) for f, d in v if not f), fixed=fix(v), fixed_ci=boot(v, fix, 5), right_cases=sum(len(d) for f, d in v if f), spoiled=hurt(v), spoiled_ci=boot(v, hurt, 6),
                                  same_as_registered=[sum(d[j] > f for f, d in v for j in range(W.PARTS)) == r['removal']['S'][m]['helped'], sum(d[j] < f for f, d in v for j in range(W.PARTS)) == r['removal']['S'][m]['hurt']],
                                  net=net(v), net_ci=boot(v, net, 7), each=[[sum(d[j] for f, d in v if not f), sum(1 - d[j] for f, d in v if f)] for j in range(W.PARTS)])
+    # 7. по замечаниям совета
+    res['council'] = q = {}
+    for c in T:
+        ids = sorted(T[c][H])
+        d = [T[c][H][i]['p'] - T[c][O][i]['p'] for i in ids]
+        w = [i for i in ids if T[c][H][i]['y'] and not T[c][O][i]['y']]
+        q[f'{c}: одна голова минус разрез поперёк, уверенность'] = dict(diff=st.mean(d), ci=boot(d, st.mean, 1), only_one_right=len(w), order_surer_there=sum(T[c][O][i]['p'] > T[c][H][i]['p'] for i in w))
+    q['разных зёрен там, где права только группа по связям'] = dict(cases=sum(x['only_link_right'] for x in res['conf'].values()), seeds_n=len({i for c in T for i in T[c][O] if T[c][L][i]['y'] and not T[c][O][i]['y']}))
+    long2 = ('2012', '2024')
+    rest = [one[i] for i in one if i not in long2]
+    lk = [link[i] for i in link if i not in long2]
+    q['цена X5 без зёрен 2012 и 2024'] = dict(one=st.mean(x['cost'] for x in rest), link=st.mean(x['cost'] for x in lk), one_base=st.mean(x['base'] for x in rest), link_base=st.mean(x['base'] for x in lk),
+                                              base_ratio=st.mean(x['base'] for x in lk) / st.mean(x['base'] for x in rest), these_two=[one[i]['cost'] for i in long2], their_input=[one[i]['inp'] for i in long2], input_rest=st.mean(x['inp'] for x in rest))
+    from math import comb, log2
+    n, pb, pc = 32, .95 * .20, .80 * .05
+    pw = sum(comb(n, b) * comb(n - b, c) * pb ** b * pc ** c * (1 - pb - pc) ** (n - b - c) for b in range(n + 1) for c in range(n + 1 - b) if b > c and A.mcnemar(b, c) <= .05)
+    q['X5 на уровне 0,05'] = dict(power=pw, bits=log2(pw / .05))
+    for m in (O, L):
+        v = []
+        for s in W.parse_seeds(cell['seeds']):
+            t, full = W.make(s, fill=cell['fill'], **cell['world']), T['S'][m][str(s)]
+            v.append((full['p'], full['y'], [(x['p'], x['y']) for x in (A.judge(t, P.parse_answer(recs[f"{s}|{cell['fill']}|{m}|drop{j}"]['result'], t['sites'])) for j in range(1, W.PARTS + 1))]))
+        ch = lambda u, k: (lambda z: st.mean(z) if z else None)([p - f for f, y, ds in u for p, g in ds if k(y, g)])
+        r_ = dict(conf_all=st.mean(f for f, _, _ in v), conf_less=st.mean(p for _, _, ds in v for p, _ in ds), solved_less=st.mean(g for _, _, ds in v for _, g in ds))
+        for name, k in (('change', lambda y, g: True), ('still_right', lambda y, g: y and g), ('became_wrong', lambda y, g: y and not g)):
+            r_[name], r_[name + '_ci'], r_[name + '_n'] = ch(v, k), boot(v, lambda u: ch(u, k), 9), sum(bool(k(y, g)) for _, y, ds in v for _, g in ds)
+        q[f'председатель без одной записки, {m}'] = r_
+
     with open(a.out, 'w', encoding='utf-8') as f:
         json.dump(res, f, ensure_ascii=False, indent=1)
     for k, x in res.items():
