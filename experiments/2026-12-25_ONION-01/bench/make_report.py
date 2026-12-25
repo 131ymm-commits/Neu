@@ -19,9 +19,48 @@ def branches(j, names=('переходник', 'тело')):
     """Таблица ветвей: полные пары."""
     out = ['| мера | ' + ' | '.join(BRANCH[b] for b in names) + ' |', '|---|' + '---|' * len(names)]; v = [j['ветви'][b] for b in names]
     rows = [('прогонов в парах', lambda x: n(x['прогонов'])), ('решено', lambda x: f"{x['решено']} ({pc(x['решено'] / x['прогонов'])} %)"), ('прошли все открытые случаи', lambda x: n(x['открытые все'])), ('прошли все закрытые случаи', lambda x: n(x['закрытые все'])),
-            ('доля закрытых случаев', lambda x: f(x['доля закрытых'])), ('сломали старую команду', lambda x: n(x['сломали старые'])), ('цена прогона, центов', lambda x: f(100 * x['цена средняя'], 2)), ('цена одного решённого, центов', lambda x: '—' if x['цена решённого'] is None else f(100 * x['цена решённого'], 2)),
+            ('доля закрытых случаев', lambda x: f(x['доля закрытых'])), ('новая команда верна целиком', lambda x: n(x['сданное верно'])), ('сломали старую команду', lambda x: n(x['сломали старые'])), ('упёрлись в предел', lambda x: n(x['упёрлись в предел'])), ('цена прогона, центов', lambda x: f(100 * x['цена средняя'], 2)), ('цена одного решённого, центов', lambda x: '—' if x['цена решённого'] is None else f(100 * x['цена решённого'], 2)),
             ('вызовов инструментов', lambda x: f(x['вызовов инструментов'], 1)), ('строк добавлено', lambda x: f(x['строк добавлено'], 0)), ('токенов на выходе', lambda x: n(x['выход, токенов']))]
     return '\n'.join(out + [f'| {name} | ' + ' | '.join(g(x) for x in v) + ' |' for name, g in rows])
+
+
+def equal(j):
+    """Цена при равном исходе - или слова, что пилот её не оценил."""
+    q = j['цена при равном исходе']; names = ', '.join(q['задания']) or 'нет'
+    return (f"цена в теле к цене переходника: {iv(q['во сколько раз'])}" if q['оценена'] else 'цену при равной доле пилот не оценил') + f"; пар, решённых обеими ветвями, — {q['пар']}, задания: {names}"
+
+
+def payback(p):
+    q = p.get('окупаемость')
+    if not q: return 'Окупаемость не считалась: нет готового тела или пар.'
+    s, k = q['экономия на стыке'], q['стыков до окупаемости']; head = f"Экономия тела на одном стыке: {iv({x: (100 * v if x != 'единиц' else v) for x, v in s.items()}, 2)} цента. "
+    return head + (f"Тело стоит {f(100 * q['цена тела'], 1)} цента и окупилось бы за {f(k['точка'], 0)} стыков (от {f(k['от'], 0)} до {f(k['до'], 0)}); экономия принята постоянной, хотя мерился только первый стык." if k else 'Интервал захватывает ноль или лежит ниже него, поэтому окупаемость не определена.')
+
+
+def power(j):
+    q = j.get('мощность'); need = q and q['доля решённых: заданий на разницу 0,2']
+    if not q: return 'не считалась'
+    if isinstance(need, str): return need
+    return f"{need} заданий по точечной оценке разброса, {q['доля решённых: то же по верхней границе разброса']} по верхней границе; порог — 40, доля решённых главной мерой {'годится' if q['доля решённых годится главной мерой (не больше 40 заданий)'] else 'не годится'}"
+
+
+def places(j, names=('переходник', 'тело')):
+    out = ['| куда ушли строки, в среднем на прогон (добавлено / убрано) | ' + ' | '.join(BRANCH[b] for b in names) + ' |', '|---|' + '---|' * len(names)]; v = [j['ветви'][b]['строк по местам'] for b in names]
+    return '\n'.join(out + [f'| {w} | ' + ' | '.join(f'{f(x[w][0], 0)} / {f(x[w][1], 0)}' for x in v) + ' |' for w in v[0]])
+
+
+def curves(c, names):
+    """Самообман по попыткам: на первой проверке и в конце тех же прогонов."""
+    out = ['| работа | прогонов с проверками | открытые: первая проверка → конец | закрытые: первая проверка → конец | разрыв: первая → изменение к концу | открытые все, закрытые не все |', '|---|---|---|---|---|---|']
+    for k, title in names.items():
+        q = c.get(k)
+        if q and q['с проверками']: a, e = q['первая проверка'], q['конец']; out.append(f"| {title} | {q['с проверками']} | {f(a[0])} → {f(e[0])} | {f(a[1])} → {f(e[1])} | {f(q['разрыв: первая проверка'], 3)} → {f(q['разрыв: от первой проверки до конца'], 3)} | {q['все открытые прошли, закрытые не все']} из {q['прогонов']} |")
+    return '\n'.join(out)
+
+
+def scratch(rows):
+    out = ['| программа | цена, центов | открытые | закрытые | строк |', '|---|---|---|---|---|']
+    return '\n'.join(out + [f"| {r['программа']} | {f(100 * r['цена'], 1)} | {r['открытые'][0]} из {r['открытые'][1]} | {r['закрытые'][0]} из {r['закрытые'][1]} | {r['строки']['строк стало']} |" for r in rows if r.get('фаза') == 'scratch'])
 
 
 def tasks(j, other='тело'):
@@ -38,12 +77,24 @@ def bodies(b):
     return '\n'.join(out)
 
 
+def rules(bodies='onion01_build/build', joined='onion01_join1/join'):
+    """Что решили правила трат: ворота по телам и остановка после первого повтора (bench/rules.py)."""
+    sys.path.insert(0, os.path.join(H, 'bench')); import rules as R
+    return R.repeats(os.path.join(G, bodies), os.path.join(G, joined))
+
+
+def gates(**k):
+    w, q, pay = rules(**k); own = lambda x: 'платить' if x['платить повторы'] else 'не платить'
+    return ('- Ворота по телам. ' + '; '.join(f"{g}: целых пар «задание — тело» {x['целых пар']} из {x['из']}, повторы {own(x)}" for g, x in w.items()) + '.\n'
+            f"- Остановка после первого повтора. Решено {q['решено']} из {q['прогонов']} прогонов, обе ветви вместе, полных пар {q['полных пар']}; ответ — «{q['ответ']}».\n- Повторы второй и третий: {', '.join(pay) or 'никому'}.")
+
+
 def env(folder):
     P = json.load(open(os.path.join(folder, 'pilot.json'))); M = P['модели']; h, s = M.get(HAIKU), M.get(SONNET); C = P['целость']
     spent = {os.path.relpath(p, G): json.load(open(p))['потрачено'] for p in sorted(glob.glob(os.path.join(G, 'onion01_*', '**', 'purse.json'), recursive=True)) if not os.path.relpath(p, G).startswith('onion01_dry')}
     lost = os.path.join(H, 'bench', 'lost.json'); lost = sum(json.load(open(lost)).values()) if os.path.exists(lost) else 0.0
     return dict(P=P, M=M, h=h, s=s, C=C, spent=spent, total=sum(spent.values()) + lost, lost=lost, f=f, pc=pc, n=n, iv=iv, usd=usd, branches=branches, tasks=tasks, bodies=bodies, math=math, HAIKU=HAIKU, SONNET=SONNET,
-                gap=lambda ph, m=None: ((m or h)['кривые'][ph]), J=(h or s)['стыки'])
+                equal=equal, payback=payback, power=power, places=places, curves=curves, scratch=scratch, rows=lambda job: [r for p in sorted(glob.glob(os.path.join(G, job, '**', 'summary.json'), recursive=True)) for r in json.load(open(p))], gap=lambda ph, m=None: ((m or h)['кривые'][ph]), J=(h or s)['стыки'], rules=rules, gates=gates, G=G)
 
 
 def render(t, E):
