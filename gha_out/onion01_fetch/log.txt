@@ -1,0 +1,64 @@
+начало 20:33:01 9ce881264ce3b0f1a567a44cdaca1501985bfdfd
+shyaml 4d3762f55de90708cb20e3b38fc8be042667d1fe 2026-01-30T06:40:05+01:00 14 файлов
+cfn-flip fc94a189a69a413ebd1bd76e5a66f70d7588ae7d 2026-08-12T11:42:38+01:00 55 файлов
+remarshal 2300f5dfc39411020c86ade0d202aaea2897ccf0 2026-08-01T07:13:10Z 113 файлов
+yamale 5ca71e93940b991564348b2b740c56ad5a9dd1c5 2026-11-18T08:14:30-05:00 176 файлов
+csvtomd 1a23a5b37a973a1dc69ad4c69e81edea5d096ac9 2018-09-30T14:33:54-06:00 18 файлов
+jtbl 0018aaddf5a76cc03a761ef01b065ff2183f9d17 2023-12-11T16:57:16-08:00 23 файлов
+ydiff bbb183556496cb964649f637f585e7f3f9ab84b7 2026-09-30T12:35:28+02:00 114 файлов
+rst-lint 8af5fc2396a8efbfcc129bd6d9ed7a74326ff42f 2025-11-23T00:05:13-08:00 33 файлов
+sha256:3697fad24e5585079f18b7b95deee5f1f24738ae527f2da0a5e0dd227aec135c
+cbor2==5.9.0
+cfn_flip @ file:///src/cfn-flip
+click==8.5.1
+colorama==0.4.6
+coverage==7.18.0
+docutils==0.23.2
+jtbl @ file:///src/jtbl
+pip==26.2.2
+PyYAML==6.0.5
+remarshal @ file:///src/remarshal
+restructuredtext_lint @ file:///src/rst-lint
+ruamel.yaml==0.19.1
+six==1.17.0
+starlark==0.5.0
+tabulate==0.10.0
+termcolor==3.4.0
+tomli==2.5.0
+tomlkit==0.15.3
+u-msgpack-python==2.9.0
+yamale @ file:///src/yamale
+ydiff @ file:///src/ydiff
+== shyaml
+код выхода справки 127
+скопировано 8
+== cfn-flip
+/usr/local/bin/cfn-flip
+Usage: cfn-flip [OPTIONS] [INPUT] [OUTPUT]
+скопировано 50
+== remarshal
+/usr/local/bin/remarshal
+usage: remarshal [-h] [-v]
+скопировано 99
+== yamale
+/usr/local/bin/yamale
+usage: yamale [-h] [-s SCHEMA] [-e PATTERN] [-p PARSER] [-n CPU_NUM] [-x] [-v]
+скопировано 169
+== csvtomd
+код выхода справки 127
+скопировано 17
+== jtbl
+код выхода справки 1
+/usr/local/bin/jtbl
+jtbl:   Converts JSON and JSON Lines to a table
+скопировано 14
+== ydiff
+/usr/local/bin/ydiff
+usage: ydiff [options] [file|dir ...]
+скопировано 10
+== rst-lint
+/usr/local/bin/rst-lint
+usage: rst-lint [-h] [--version] [--format {text,json}]
+скопировано 27
+2.2M	/home/runner/work/Neu/Neu/gha_out/onion01_fetch/src
+конец 20:33:35

@@ -1,0 +1,18 @@
+/usr/local/bin/jtbl
+jtbl:   Converts JSON and JSON Lines to a table
+
+Usage:  <JSON Data> | jtbl [OPTIONS]
+
+        --cols=n           manually configure the terminal width
+        -c, --csv          CSV table output
+        -d, --dokuwiki     DokuWiki table output
+        -f, --fancy        fancy table output
+        -h, --help         help
+        -H, --html         HTML table output
+        -m, --markdown     markdown table output
+        -n, --no-wrap      do not try to wrap if too wide for the terminal
+        -q, --quiet        quiet - don't print error messages
+        -r, --rotate       rotate table output
+        -t, --truncate     truncate data if too wide for the terminal
+        -v, --version      version info
+

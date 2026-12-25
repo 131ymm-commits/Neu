@@ -1,0 +1,21 @@
+cbor2==5.9.0
+cfn_flip @ file:///src/cfn-flip
+click==8.5.1
+colorama==0.4.6
+coverage==7.18.0
+docutils==0.23.2
+jtbl @ file:///src/jtbl
+pip==26.2.2
+PyYAML==6.0.5
+remarshal @ file:///src/remarshal
+restructuredtext_lint @ file:///src/rst-lint
+ruamel.yaml==0.19.1
+six==1.17.0
+starlark==0.5.0
+tabulate==0.10.0
+termcolor==3.4.0
+tomli==2.5.0
+tomlkit==0.15.3
+u-msgpack-python==2.9.0
+yamale @ file:///src/yamale
+ydiff @ file:///src/ydiff
