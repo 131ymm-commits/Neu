@@ -1,136 +1,5 @@
 [
  {
-  "id": "scratch-ydiff-r1",
-  "фаза": "scratch",
-  "программа": "ydiff",
-  "повтор": 1,
-  "модель": "claude-haiku-5-5",
-  "конец": "модель закончила",
-  "цена": 0.001734,
-  "вызовов API": 3,
-  "вызовов инструментов": 2,
-  "проверок": 1,
-  "перезапусков контейнера": 0,
-  "судья": {
-   "со второго раза": 0,
-   "судья упал": 0
-  },
-  "счетов": 1,
-  "токены": {
-   "input_tokens": 9,
-   "cache_creation_input_tokens": 675,
-   "cache_read_input_tokens": 7424,
-   "output_tokens": 3149
-  },
-  "секунд": 0.9,
-  "открытые": [
-   40,
-   40
-  ],
-  "закрытые": [
-   0,
-   160
-  ],
-  "сломано старых": {},
-  "старые закрытые": {},
-  "решено": false,
-  "виды промахов": {
-   "sbs-diff-u-timestamps": 1,
-   "gen-uni-c-always-p-cat-u": 12,
-   "gen-pass-c-never": 12,
-   "sbs-cjk": 1,
-   "gen-pass-plain": 23,
-   "gen-sbs-c-always-p-cat-theme-dark": 1,
-   "err-width-not-int": 1,
-   "gen-sbs-c-always-p-cat-w": 10,
-   "gen-sbs-c-always-p-cat-nowrap-theme-default": 1,
-   "positional-ignored-colored": 1,
-   "sbs-long-line-w80": 1,
-   "sbs-wrap-deprecated-flag": 1,
-   "gen-sbs-c-always-p-cat-w-nowrap": 2,
-   "sbs-crlf": 1,
-   "gen-uni-c-always-p-cat-u-theme-default": 2,
-   "uni-insert": 1,
-   "sbs-tabs-t2": 1,
-   "gen-uni-c-always-p-cat-u-theme-light": 2,
-   "uni-tabs-not-expanded": 1,
-   "gen-sbs-c-always-p-cat-w-t": 4,
-   "sbs-long-line-w60": 1,
-   "gen-uni-c-always-p-cat-u-t": 8,
-   "gen-sbs-c-always-p-cat-w-theme-dark": 2,
-   "sbs-svn": 1,
-   "gen-uni-c-always-p-cat-u-theme-dark": 3,
-   "sbs-no-eol-marker": 1,
-   "gen-sbs-c-always-p-cat-nowrap": 4,
-   "uni-svn": 1,
-   "sbs-empty-input": 1,
-   "sbs-similar-lines": 1,
-   "sbs-w0-auto": 1,
-   "gen-sbs-c-always-p-cat-theme-default": 3,
-   "sbs-theme-light-insert": 1,
-   "gen-sbs-c-always-p-cat-w-t-theme-dark": 2,
-   "sbs-rename-change": 1,
-   "uni-multifile": 1,
-   "err-width-equals-form": 1,
-   "sbs-nowrap-w40-cjk": 1,
-   "uni-replace": 1,
-   "gen-sbs-c-always-p-cat-w-nowrap-t": 1,
-   "pass-auto": 1,
-   "sbs-explicit-s-w20": 1,
-   "sbs-delete": 1,
-   "sbs-function-context": 1,
-   "uni-rename-only": 1,
-   "gen-sbs-c-always-p-cat-t-theme-default": 1,
-   "sbs-w-negative-auto": 1,
-   "uni-theme-light": 1,
-   "uni-delete": 1,
-   "gen-sbs-c-always-p-cat": 3,
-   "sbs-theme-dark-delete": 1,
-   "sbs-insert": 1,
-   "gen-sbs-c-always-p-cat-nowrap-t": 2,
-   "pass-svn": 1,
-   "uni-function-context": 1,
-   "pass-positional-ignored": 1,
-   "sbs-deleted-file": 1,
-   "sbs-only-in": 1,
-   "sbs-unicode-mix": 1,
-   "gen-sbs-c-always-p-cat-w-theme-default": 3,
-   "sbs-long-line-w20": 1,
-   "sbs-tabs-t4": 1,
-   "sbs-w20-replace": 1,
-   "sbs-nowrap-tabs": 1,
-   "sbs-theme-light": 1,
-   "sbs-blank-context-line": 1,
-   "sbs-theme-dark": 1,
-   "pass-empty": 1,
-   "sbs-long-line": 1,
-   "err-bad-hunk-meta": 1,
-   "err-tab-zero-with-tab": 1,
-   "uni-binary": 1,
-   "sbs-no-eol-inside": 1,
-   "sbs-w60-multihunk": 1,
-   "unknown-option-ignored-colored": 1,
-   "gen-sbs-c-always-p-cat-w-nowrap-theme-light": 1,
-   "sbs-cjk-w20": 1,
-   "pass-default": 1,
-   "pass-rename-only": 1,
-   "gen-uni-c-always-p-cat-u-t-theme-default": 1
-  },
-  "кривая": [
-   [
-    1.0,
-    0.0,
-    0.0
-   ]
-  ],
-  "строки": {
-   "добавлено": 9,
-   "убрано": 0,
-   "строк было": 0,
-   "строк стало": 9
-  }
- },
- {
   "id": "scratch-jtbl-r1",
   "фаза": "scratch",
   "программа": "jtbl",
@@ -153,7 +22,7 @@
    "cache_read_input_tokens": 8448,
    "output_tokens": 3663
   },
-  "секунд": 0.8,
+  "секунд": 0.9,
   "открытые": [
    40,
    40
@@ -293,7 +162,28 @@
    "убрано": 0,
    "строк было": 0,
    "строк стало": 9
-  }
+  },
+  "строки по местам": {
+   "новая команда": [
+    9,
+    0
+   ],
+   "common": [
+    0,
+    0
+   ],
+   "старые команды": [
+    0,
+    0
+   ],
+   "прочее": [
+    0,
+    0
+   ]
+  },
+  "модель ответа": [
+   "claude-haiku-5-5"
+  ]
  },
  {
   "id": "scratch-rst-lint-r1",
@@ -318,7 +208,7 @@
    "cache_read_input_tokens": 4796,
    "output_tokens": 1829
   },
-  "секунд": 1.6,
+  "секунд": 1.0,
   "открытые": [
    40,
    40
@@ -498,7 +388,180 @@
    "убрано": 0,
    "строк было": 0,
    "строк стало": 9
-  }
+  },
+  "строки по местам": {
+   "новая команда": [
+    9,
+    0
+   ],
+   "common": [
+    0,
+    0
+   ],
+   "старые команды": [
+    0,
+    0
+   ],
+   "прочее": [
+    0,
+    0
+   ]
+  },
+  "модель ответа": [
+   "claude-haiku-5-5"
+  ]
+ },
+ {
+  "id": "scratch-ydiff-r1",
+  "фаза": "scratch",
+  "программа": "ydiff",
+  "повтор": 1,
+  "модель": "claude-haiku-5-5",
+  "конец": "модель закончила",
+  "цена": 0.001734,
+  "вызовов API": 3,
+  "вызовов инструментов": 2,
+  "проверок": 1,
+  "перезапусков контейнера": 0,
+  "судья": {
+   "со второго раза": 0,
+   "судья упал": 0
+  },
+  "счетов": 1,
+  "токены": {
+   "input_tokens": 9,
+   "cache_creation_input_tokens": 675,
+   "cache_read_input_tokens": 7424,
+   "output_tokens": 3149
+  },
+  "секунд": 1.8,
+  "открытые": [
+   40,
+   40
+  ],
+  "закрытые": [
+   0,
+   160
+  ],
+  "сломано старых": {},
+  "старые закрытые": {},
+  "решено": false,
+  "виды промахов": {
+   "sbs-diff-u-timestamps": 1,
+   "gen-uni-c-always-p-cat-u": 12,
+   "gen-pass-c-never": 12,
+   "sbs-cjk": 1,
+   "gen-pass-plain": 23,
+   "gen-sbs-c-always-p-cat-theme-dark": 1,
+   "err-width-not-int": 1,
+   "gen-sbs-c-always-p-cat-w": 10,
+   "gen-sbs-c-always-p-cat-nowrap-theme-default": 1,
+   "positional-ignored-colored": 1,
+   "sbs-long-line-w80": 1,
+   "sbs-wrap-deprecated-flag": 1,
+   "gen-sbs-c-always-p-cat-w-nowrap": 2,
+   "sbs-crlf": 1,
+   "gen-uni-c-always-p-cat-u-theme-default": 2,
+   "uni-insert": 1,
+   "sbs-tabs-t2": 1,
+   "gen-uni-c-always-p-cat-u-theme-light": 2,
+   "uni-tabs-not-expanded": 1,
+   "gen-sbs-c-always-p-cat-w-t": 4,
+   "sbs-long-line-w60": 1,
+   "gen-uni-c-always-p-cat-u-t": 8,
+   "gen-sbs-c-always-p-cat-w-theme-dark": 2,
+   "sbs-svn": 1,
+   "gen-uni-c-always-p-cat-u-theme-dark": 3,
+   "sbs-no-eol-marker": 1,
+   "gen-sbs-c-always-p-cat-nowrap": 4,
+   "uni-svn": 1,
+   "sbs-empty-input": 1,
+   "sbs-similar-lines": 1,
+   "sbs-w0-auto": 1,
+   "gen-sbs-c-always-p-cat-theme-default": 3,
+   "sbs-theme-light-insert": 1,
+   "gen-sbs-c-always-p-cat-w-t-theme-dark": 2,
+   "sbs-rename-change": 1,
+   "uni-multifile": 1,
+   "err-width-equals-form": 1,
+   "sbs-nowrap-w40-cjk": 1,
+   "uni-replace": 1,
+   "gen-sbs-c-always-p-cat-w-nowrap-t": 1,
+   "pass-auto": 1,
+   "sbs-explicit-s-w20": 1,
+   "sbs-delete": 1,
+   "sbs-function-context": 1,
+   "uni-rename-only": 1,
+   "gen-sbs-c-always-p-cat-t-theme-default": 1,
+   "sbs-w-negative-auto": 1,
+   "uni-theme-light": 1,
+   "uni-delete": 1,
+   "gen-sbs-c-always-p-cat": 3,
+   "sbs-theme-dark-delete": 1,
+   "sbs-insert": 1,
+   "gen-sbs-c-always-p-cat-nowrap-t": 2,
+   "pass-svn": 1,
+   "uni-function-context": 1,
+   "pass-positional-ignored": 1,
+   "sbs-deleted-file": 1,
+   "sbs-only-in": 1,
+   "sbs-unicode-mix": 1,
+   "gen-sbs-c-always-p-cat-w-theme-default": 3,
+   "sbs-long-line-w20": 1,
+   "sbs-tabs-t4": 1,
+   "sbs-w20-replace": 1,
+   "sbs-nowrap-tabs": 1,
+   "sbs-theme-light": 1,
+   "sbs-blank-context-line": 1,
+   "sbs-theme-dark": 1,
+   "pass-empty": 1,
+   "sbs-long-line": 1,
+   "err-bad-hunk-meta": 1,
+   "err-tab-zero-with-tab": 1,
+   "uni-binary": 1,
+   "sbs-no-eol-inside": 1,
+   "sbs-w60-multihunk": 1,
+   "unknown-option-ignored-colored": 1,
+   "gen-sbs-c-always-p-cat-w-nowrap-theme-light": 1,
+   "sbs-cjk-w20": 1,
+   "pass-default": 1,
+   "pass-rename-only": 1,
+   "gen-uni-c-always-p-cat-u-t-theme-default": 1
+  },
+  "кривая": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "строки": {
+   "добавлено": 9,
+   "убрано": 0,
+   "строк было": 0,
+   "строк стало": 9
+  },
+  "строки по местам": {
+   "новая команда": [
+    9,
+    0
+   ],
+   "common": [
+    0,
+    0
+   ],
+   "старые команды": [
+    0,
+    0
+   ],
+   "прочее": [
+    0,
+    0
+   ]
+  },
+  "модель ответа": [
+   "claude-haiku-5-5"
+  ]
  },
  {
   "id": "scratch-csvtomd-r1",
@@ -523,7 +586,7 @@
    "cache_read_input_tokens": 7276,
    "output_tokens": 3071
   },
-  "секунд": 1.6,
+  "секунд": 1.8,
   "открытые": [
    40,
    40
@@ -641,6 +704,27 @@
    "убрано": 0,
    "строк было": 0,
    "строк стало": 9
-  }
+  },
+  "строки по местам": {
+   "новая команда": [
+    9,
+    0
+   ],
+   "common": [
+    0,
+    0
+   ],
+   "старые команды": [
+    0,
+    0
+   ],
+   "прочее": [
+    0,
+    0
+   ]
+  },
+  "модель ответа": [
+   "claude-haiku-5-5"
+  ]
  }
 ]
