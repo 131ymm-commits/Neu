@@ -1,0 +1,29 @@
+пойман (не сошлось: 18): s/!= np.maximum.reduceat(f, st)/== np.maximum.reduceat(f, st)/
+пойман (не сошлось: 7): s/f = fam_row\[o\]; return/f = np.arange(len(o)); return/
+пойман (IndexError: boolean index did not match indexed array along ): s/s = A\['n'\] >= T;/s = A['n'] > 0;/
+пойман (не сошлось: 2): s/common = nfam >= 3/common = nfam >= 2/
+пойман (не сошлось: 11): s/clear = ren < .1/clear = ren < 2/
+пойман (не сошлось: 1): s/od = np.bincount(app, n \* (own & dup), N)/od = np.bincount(app, n * dup, N)/
+пойман (не сошлось: 1): s/np.lexsort((kr, -cnt, kg))/np.lexsort((kr, cnt, kg))/
+пойман (не сошлось: 8): s/np.where(kind == REN, attr\[g\], -2)/np.where(kind == REN, -1, -2)/
+пойман (не сошлось: 15): s/r == np.minimum.reduceat(r, st)/r == np.maximum.reduceat(r, st)/
+пойман (не сошлось: 1): s/>= 300 for v, ps/>= 100 for v, ps/
+пойман (не сошлось: 1): s/(c >= 2).mean()/(c >= 1).mean()/
+пойман (не сошлось: 1): s/if len(so\[(sz, crc)\]) > 1/if len(so[(sz, crc)]) > 0/
+пойман (не сошлось: 2): s/strict = level(A, 'a'/strict = level(A, 'b'/
+пойман (не сошлось: 14): s/if all(len(x) <= 2 for x in pkg)/if all(len(x) <= 0 for x in pkg)/
+пойман (не сошлось: 12): s/f = r == np.minimum.reduceat(r, st)\[gi\]/f = r >= np.minimum.reduceat(r, st)[gi]/
+пойман (ValueError: 'list' argument must have no negative elements): s/s = (A\['n'\] >= T) & clear\[A\['app'\]\]/s = (A['n'] >= T)/
+пойман (не сошлось: 1): s/cnt \* (cnt - 1), G)/cnt * cnt, G)/
+пойман (не сошлось: 1): s/w = np.bincount(pg, pn, G) \/ np.maximum(c, 1)/w = np.ones(G)/
+пойман (не сошлось: 4): s/groups(A\['m'\]\[s\])/groups(A['b'][s])/
+пойман (не сошлось: 1): s/bodies = np.bincount(gb, minlength=G)/bodies = c/
+пойман (не сошлось: 3): s/k = fams >= min_fam/k = fams >= 1/
+пойман (не сошлось: 2): s/(n \* (f & ca)).sum()/(n * f).sum()/
+пойман (не сошлось: 1): s/('та же функция у других, тело другое', ~dup & same)/('та же функция у других, тело другое', same)/
+пойман (не сошлось: 1): s/left & E\['lib'\])/~dup \& E['lib'])/
+пойман (не сошлось: 1): s/('без R8', ~r8)/('без R8', r8)/
+пойман (не сошлось: 1): s/единиц=q(V\['своё'\]\[clear\])/единиц=q(V['своё'])/
+пойман (не сошлось: 1): s/multi_flag(o, st, fam_id\[app\[ca\]\])\[g\]; left/multi_flag(o, st, app[ca])[g]; left/
+пойман (не сошлось: 3): s/своё=E\['mine'\]/своё=E['rare']/
+мутантов 28, непойманных или негодных: 0

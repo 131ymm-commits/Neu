@@ -1,0 +1,6 @@
+org.woheller69.eggtimer методов 59111 единиц 1534750 | dexdump 59111 1534750 | сошлось
+com.eden.alarmplus методов 22678 единиц 1359235 | dexdump 22678 1359235 | сошлось
+biz.binarysolutions.weatherusa методов 17544 единиц 479691 | dexdump 17544 479691 | сошлось
+dev.henriquecouto.calsync методов 9183 единиц 413400 | dexdump 9183 413400 | сошлось
+com.keithvassallo.ncmediaprovider методов 13559 единиц 814450 | dexdump 13559 814450 | сошлось
+de.drmaxnix.futharkboard методов 47702 единиц 1229927 | dexdump 47702 1229927 | сошлось
