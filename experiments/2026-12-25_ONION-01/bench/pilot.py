@@ -96,6 +96,13 @@ def delta(a, b):
     return {'добавлено': add, 'убрано': dele, 'строк было': sum(map(len, a.values())), 'строк стало': sum(map(len, b.values()))}
 
 
+def places(a, b, main):
+    """То же по местам: новая команда (её файл), общая библиотека, старые команды, прочее (вспомогательные модули). Ремонт тела так виден отдельно от самой новой команды."""
+    where = lambda k: 'новая команда' if k == main else 'common' if k.startswith('common/') else 'старые команды' if k.startswith('commands/') and k in a else 'прочее'; out = {}
+    for w in ('новая команда', 'common', 'старые команды', 'прочее'): d = delta({k: s for k, s in a.items() if where(k) == w}, {k: s for k, s in b.items() if where(k) == w}); out[w] = [d['добавлено'], d['убрано']]
+    return out
+
+
 def verbatim(files, src):
     """Доля строк тела (от 12 знаков), которые дословно стоят в исходниках программ: насколько программа скопирована, а не разобрана."""
     known = {x.strip() for s in src.values() for x in s.split('\n')}; mine = [x.strip() for v in loc(files).values() for x in v if len(x.strip()) >= 12]
@@ -214,7 +221,7 @@ class Bench:
 
         try:
             rec = A.run(self.client, self.purse, self.model, rid, task, {'bash': bash, 'str_replace_based_edit_tool': edit, 'run_checks': checks},
-                        max_cost=COST[self.a.model][phase], max_context=CONTEXT[self.a.model], effort=self.a.effort, sleep=self.a.sleep, **CAPS[phase])
+                        max_cost=self.a.step_cost or COST[self.a.model][phase], max_context=CONTEXT[self.a.model], effort=self.a.effort, sleep=self.a.sleep, **CAPS[phase])
         finally: self.box.stop(live['имя'])
         raw = f'{self.a.out}/raw/{rid}.json.xz'; pack(raw, {'id': rid, 'прогон': rec, 'снимки': snaps})      # оплаченное - на диск сразу: если суд упадёт, запись цела
         after = grab(f'{ws}/{code}')
@@ -231,7 +238,7 @@ class Bench:
         row = {'id': rid, 'фаза': phase, **(meta or {}), 'модель': self.model, 'конец': rec['конец'], 'цена': round(rec['цена'], 6), 'вызовов API': len(rec['вызовы']), 'вызовов инструментов': rec['использовано вызовов инструментов'],
                'проверок': sum(1 for s in snaps if not s.get('итоговый')), 'перезапусков контейнера': live['перезапусков'], 'судья': tally, 'счетов': rec['счетов'], 'токены': {k: sum(v[k] for v in rec['вызовы']) for k in P.FIELDS}, 'секунд': rec['секунд'],
                'открытые': [sum(last['открытые']), len(last['открытые'])], 'закрытые': [sum(last['закрытые']), len(last['закрытые'])], 'сломано старых': broke, 'старые закрытые': {n: [sum(v), len(v)] for n, v in old.items()},
-               'решено': all(last['открытые']) and all(last['закрытые']) and not any(broke.values()), 'виды промахов': dict(kinds), 'кривая': [[sum(s['открытые']) / len(s['открытые']), sum(s['закрытые']) / len(s['закрытые']), alike(st, s['закрытые'])] for s in snaps], 'строки': delta(before, after)}
+               'решено': all(last['открытые']) and all(last['закрытые']) and not any(broke.values()), 'виды промахов': dict(kinds), 'кривая': [[sum(s['открытые']) / len(s['открытые']), sum(s['закрытые']) / len(s['закрытые']), alike(st, s['закрытые'])] for s in snaps], 'строки': delta(before, after), 'строки по местам': places(before, after, os.path.relpath(cmd(name)[1], f'/work/{code}')), 'модель ответа': sorted({str(v['модель ответа']) for v in rec['вызовы']})}
         pack(f'{self.a.out}/runs/{rid}.json.xz', {**row, 'прогон': rec, 'снимки': snaps, 'код': after}); os.unlink(raw)
         if rec['конец'] == 'сбой API':
             with self.lock: self.errors += 1     # пять таких - стоп: ошибка в запросе или в счёте, а не в модели
@@ -257,6 +264,7 @@ class Bench:
                 row, body, seen = self.job(rid, 'build', task, ws, ['source', 'docs', 'examples'], 'orig', 'libs', {'PYTHONPATH': '/work/body'}, 'body', lambda n: ['python3', f'/work/body/commands/{mod(n)}.py'], p, done, seen,
                                            {'набор': group, 'повтор': r, 'шаг': k + 1, 'программа': p, 'строк исходника': sum(map(len, loc(self.source(p)).values()))})
             if row['конец'] in CUT: return      # оборванный шаг телом не считается: цепочку можно продолжить с прежнего
+            if self.a.model == 'sonnet' and row['конец'] == 'предел цены прогона': self.note({'id': f'build-{LATIN[group]}-r{r}', 'пропуск': f'тело не достроено: шаг {k + 1} упёрся в предел цены'}); return      # совет 100, п. 11: тело Sonnet одно, недостроенное дальше не идёт; у Haiku это исход пробы, и цепочка продолжается
             src = {f'{q}/{f}': s for q in order[:k + 1] for f, s in self.source(q).items()}
             state = {'набор': group, 'повтор': r, 'модель': self.model, 'порядок': order, 'наборы': {q: self.sha(q) for q in order[:k + 1]}, 'готово': k + 1, 'тело': body, 'закрытые': seen, 'дословно из исходников': verbatim(body, src), 'строк тела': sum(map(len, loc(body).values())),
                      'строк common': sum(len(v) for f, v in loc(body).items() if f.startswith('common/')), 'строк исходников': sum(map(len, loc(src).values()))}
@@ -314,7 +322,7 @@ def orders(group, repeats):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('phase', choices=['build', 'scratch', 'join', 'probe']); ap.add_argument('out'); ap.add_argument('--model', choices=list(MODELS), default='haiku'); ap.add_argument('--limit', type=float, required=True)
     ap.add_argument('--sets', default=f'{REPO}/gha_out/onion01_sets'); ap.add_argument('--bodies', default=None, help='папки с готовыми телами через запятую'); ap.add_argument('--prior', default=None, help='папки прежних прогонов через запятую: готовое не повторяется, цепочки продолжаются'); ap.add_argument('--body', type=int, default=0, help='одно тело на все повторы; 0 - тело с номером повтора'); ap.add_argument('--groups', default='yaml,разные'); ap.add_argument('--tasks', default=','.join(PAIRS)); ap.add_argument('--programs', default=','.join(J.PROGS))
-    ap.add_argument('--branches', default='переходник,тело'); ap.add_argument('--repeats', type=int, default=3); ap.add_argument('--threads', type=int, default=6); ap.add_argument('--effort', default='medium'); ap.add_argument('--stub', default=None, help='сценарий заглушки'); ap.add_argument('--flight', type=int, default=1, help='0 - без бесплатной проверки правды перед тратами (только для заглушек)')
+    ap.add_argument('--branches', default='переходник,тело'); ap.add_argument('--repeats', type=int, default=3); ap.add_argument('--threads', type=int, default=6); ap.add_argument('--effort', default='medium'); ap.add_argument('--step-cost', type=float, default=0.0, help='предел цены одного прогона вместо записанного в COST'); ap.add_argument('--stub', default=None, help='сценарий заглушки'); ap.add_argument('--flight', type=int, default=1, help='0 - без бесплатной проверки правды перед тратами (только для заглушек)')
     a = ap.parse_args(); a.sleep = time.sleep; os.makedirs(a.out, exist_ok=True)
     if a.stub:
         import stub; client = stub.Client(a.stub, a.sets); a.sleep = lambda s: None

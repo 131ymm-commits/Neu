@@ -1,5 +1,5 @@
 """Проверки стенда без Docker и без сети: счётчик трат, цикл агента, договор API, судья, правка файлов, счёт строк. Запуск: python3 -I -B test_bench.py"""
-import base64, json, os, shutil, sys, tempfile
+import base64, json, os, re, shutil, subprocess, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import agent as A, box as B, judge as J, purse as P, stub
@@ -172,10 +172,44 @@ try:
     eq((refuses(w.preflight, ['jtbl', 'D1']), sorted(seen, key=str)), ('прошло', sorted([('orig', None, ['jtbl']), ('orig', 'D1', ['python3', '/work/ref1.py'])], key=str)), 'правда повторилась'); eq(("('ydiff', 2, ['1']" in refuses(w.preflight, ['jtbl', 'ydiff']), 'нет наборов' in refuses(w.preflight, ['Y9'])), (True, True), 'правда не повторилась или её нет - платить нельзя'); X.J.run = keep
     os.makedirs(d + '/real'); open(d + '/real/a.py', 'w').write('1'); os.symlink('/etc', d + '/real/etc'); os.symlink('/etc/hostname', d + '/real/h.py'); os.symlink(d + '/real', d + '/link'); eq((X.grab(d + '/real'), X.grab(d + '/link')), ({'a.py': '1'}, {}), 'ссылки не открываются')
 finally: shutil.rmtree(d)
+# --- строки по местам: новая команда, общая библиотека, старые команды, прочее; в сумме - весь счёт строк
+was = {'commands/a.py': '1\n2\n', 'commands/b.py': '1\n', 'common/x.py': 'q\nw\n', 'BODY.md': 'карта\n'}; now = {'commands/a.py': '1\n3\n', 'common/x.py': 'q\nw\ne\n', 'common/y.py': '7\n', 'commands/new.py': 'n\nm\n', 'commands/_help.py': 'h\n', 'BODY.md': 'другая\nкарта\n'}
+q = X.places(was, now, 'commands/new.py'); eq(q, {'новая команда': [2, 0], 'common': [2, 0], 'старые команды': [1, 2], 'прочее': [1, 0]}, 'строки по местам'); t = X.delta(was, now); eq([sum(v[i] for v in q.values()) for i in (0, 1)], [t['добавлено'], t['убрано']], 'места складываются в целое')
+eq(X.places({}, {'new.py': 'n\n', 'util.py': 'u\n'}, 'new.py'), {'новая команда': [1, 0], 'common': [0, 0], 'старые команды': [0, 0], 'прочее': [1, 0]}, 'строки по местам у переходника')
+# --- правила трат между заданиями (план, §8)
+import rules as R
+d = tempfile.mkdtemp(prefix='onion-test-')
+try:
+    held = lambda k: [True] * k + [False] * (160 - k)
+    def bodies(name, bad, gone=()):
+        for g in X.SETS:
+            for r in (1, 2, 3):
+                if (g, r) not in gone: X.pack(f'{d}/{name}/bodies/{X.LATIN[g]}-r{r}-4.json.xz', {'закрытые': {p: held(bad.get((r, p), bad.get(p, 160))) for p in X.SETS[g]}})
+        return {g: tuple(v.values()) for g, v in R.whole(f'{d}/{name}').items()}
+    eq(bodies('a', {}), {'yaml': (18, 18, True), 'разные': (18, 18, True)}, 'ворота: целые тела'); eq(bodies('b', {'yamale': 151, 'jtbl': 152}), {'yaml': (9, 18, True), 'разные': (18, 18, True)}, 'ворота: 151 из 160 - не цела, 152 - цела; девяти пар хватает')
+    eq(bodies('c', {'yamale': 151, (1, 'shyaml'): 0, 'jtbl': 0, 'ydiff': 0}), {'yaml': (7, 18, False), 'разные': (3, 18, False)}, 'ворота закрыты'); eq(bodies('e', {}, [('yaml', 1), ('yaml', 3)]), {'yaml': (6, 18, False), 'разные': (18, 18, True)}, 'тела, которого нет, целых пар не даёт')
+    def joined(name, solved, tasks=12, more=()):
+        n = 0; rows = [{'id': 'join-X', 'пропуск': 'нет готового тела'}, {'фаза': 'join', 'задание': 'Y1', 'ветвь': 'тело', 'повтор': 2, 'конец': 'модель закончила', 'решено': True}]
+        for t in list(X.PAIRS)[:tasks]:
+            for z in ('переходник', 'тело'): rows.append({'фаза': 'join', 'задание': t, 'ветвь': z, 'повтор': 1, 'конец': 'модель закончила', 'решено': n < solved}); n += 1
+        for i in more: rows[i + 2]['конец'] = 'кошелёк'
+        os.makedirs(f'{d}/{name}'); json.dump(rows, open(f'{d}/{name}/summary.json', 'w')); return R.first(R.rows_of(f'{d}/{name}'))
+    say = lambda *q, **k: (lambda x: (x['полных пар'], x['решено'], x['ответ']))(joined(*q, **k))
+    eq([say(f'j{i}', i) for i in (2, 3, 21, 22)], [(12, 2, 'почти ничего не решено'), (12, 3, 'трудность годится'), (12, 21, 'трудность годится'), (12, 22, 'почти всё решено')], 'остановка: 2 и 22 из 24')
+    eq([say('k8', 8, 8), say('k9', 1, 9), say('k9b', 2, 9), say('k9c', 17, 9)], [(8, 8, 'не определено: достроить первый повтор'), (9, 1, 'почти ничего не решено'), (9, 2, 'трудность годится'), (9, 17, 'почти всё решено')], 'остановка: доля от полных пар')
+    eq(say('m', 24, 12, more=(0, 3, 4)), (9, 18, 'почти всё решено'), 'оборванный прогон снимает всю пару'); eq(say('m4', 24, 12, more=(0, 3, 4, 6)), (8, 16, 'не определено: достроить первый повтор'), 'восьми пар мало')
+    pay = lambda b, j: ','.join(R.repeats(f'{d}/{b}', f'{d}/{j}')[2]); eq((pay('a', 'j3'), pay('e', 'j3'), pay('c', 'j3'), pay('a', 'j22'), pay('a', 'k8')), (','.join(X.PAIRS), 'D1,D2,D3,D4,D5,D6', '', '', ''), 'кому платить повторы')
+    run = lambda b, j: (lambda p: (p.returncode, p.stdout.strip()))(subprocess.run([sys.executable, '-B', R.__file__, 'repeats', f'{d}/{b}', f'{d}/{j}'], capture_output=True, text=True)); eq((run('e', 'j3'), run('c', 'j3'), run('a', 'k8')), ((0, 'D1,D2,D3,D4,D5,D6'), (0, ''), (3, '')), 'правило из командной строки')
+    # тело Sonnet: токены цепочек Haiku по ценам Sonnet - руками; шаг, оборванный стендом, не в счёт
+    tok = lambda *v: dict(zip(P.FIELDS, v)); near(R.at(S, tok(1000, 2000, 300_000, 4000)), P.cost(S, tok(1000, 2000, 300_000, 4000)), 'пересчёт токенов в цены Sonnet'); near(R.at(H, tok(0, 0, 200_000, 0)), .002, 'без правила о 100 тысячах')
+    step = lambda r, out, end='модель закончила': {'фаза': 'build', 'набор': 'yaml', 'повтор': r, 'конец': end, 'токены': tok(0, 0, 0, out)}; os.makedirs(d + '/z1'); json.dump([step(1, 50_000), step(1, 100_000), step(2, 40_000), step(2, 90_000), step(3, 900_000, 'кошелёк'), {**step(1, 990_000), 'набор': 'разные'}], open(d + '/z1/summary.json', 'w'))
+    os.makedirs(d + '/z2'); json.dump([{'фаза': 'join', 'набор': 'yaml', 'задание': 'Y1', 'ветвь': z, 'повтор': r, 'конец': 'модель закончила', 'цена': c} for z, r, c in (('тело', 1, .02), ('тело', 2, .04), ('переходник', 1, 9), ('переходник', 2, 9))], open(d + '/z2/summary.json', 'w'))
+    q = R.sonnet(d + '/z1', [d + '/z2'], 'yaml', 3.0); near(q['P'], 1.5, 'самая дорогая цепочка: 150 тысяч выхода по 10 долларов'); near(q['H'], round(.03 * 6 * 2 * 1.3, 4), 'стыки Haiku в новом теле'); eq((q['начинать'], q['повторов у чужого тела'], q['предел шага'], q['предел цепочки'], R.sonnet(d + '/z1', [d + '/z2'], 'yaml', 2.72)['начинать']), (True, 2, 2.0, 2.53, True), 'остатка хватает: нужно 2,718'); eq(R.sonnet(d + '/z1', [d + '/z2'], 'yaml', 2.71)['начинать'], False, 'остатка мало')
+finally: shutil.rmtree(d)
 # --- задания раннера: сумма пределов вызовов равна LIMIT, который видит общий счётчик; общий счётчик складывает всё
-import re, subprocess, total as Q
+import total as Q
 JOBS = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/jobs'
-for f in ('probe', 'micro', 'build', 'join1', 'join2'):
+for f in ('probe', 'micro', 'build', 'join1', 'join2', 'adapters'):
     s = open(f'{JOBS}/{f}.sh', encoding='utf-8').read(); near(float(re.search(r'LIMIT=([\d.]+);', s)[1]), round(sum(map(float, re.findall(r'--limit ([\d.]+)', s))), 6), f'{f}.sh: сумма пределов')
 d = tempfile.mkdtemp(prefix='onion-test-')
 try:

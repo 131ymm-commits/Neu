@@ -4,10 +4,10 @@ set -euo pipefail
 OUT="$(realpath "$1")"; unset ANTHROPIC_API_KEY
 source experiments/2026-12-25_ONION-01/jobs/head.sh
 G=разные; P=csvtomd,jtbl,ydiff,rst-lint
-rm -rf "$OUT"/x "$OUT"/{mix,good,resume,cut,errors,bad,hang,cheat,break,runaway,flood,refusal,spy,badreq,probe}-*
+rm -rf "$OUT"/x "$OUT"/{mix,good,resume,cut,errors,bad,hang,cheat,break,runaway,flood,refusal,spy,strict,badreq,probe}-*
 python3 -B "$E/bench/test_bench.py"; python3 -B "$E/bench/test_analyze.py" | tail -1
 bash "$E/bench/images.sh" libs orig
-Z="$(mktemp -d)"; mkdir "$Z/sets"; cp gha_out/onion01_sets/sets/*.xz "$Z/sets/"; if ls gha_out/onion01_tasks/sets/*.xz > /dev/null 2>&1; then cp gha_out/onion01_tasks/sets/*.xz "$Z/sets/"; fi; ls "$Z/sets" | tr "\n" " "; echo
+Z="$(mktemp -d)"; mkdir "$Z/sets"; cp gha_out/onion01_sets/sets/*.xz "$Z/sets/"; ls "$Z/sets" | tr "\n" " "; echo
 run() { local s="$1" ph="$2"; shift 2; echo "== $s $ph"; python3 -B "$E/bench/pilot.py" "$ph" "$OUT/$s-$ph" --stub "$s" --sets "$Z" --limit 50 --repeats 1 --threads 4 --flight 0 "$@"; }
 run probe probe
 run good build --groups "$G"
@@ -30,6 +30,8 @@ run cheat scratch --programs "$P"
 run break build --groups "$G"
 run runaway scratch --programs jtbl
 run flood scratch --programs jtbl
+# шаг Sonnet, упёршийся в предел цены, прекращает цепочку: тело недостроено, дальше не идёт (совет 100, п. 11); предел шага - ключом
+echo "== strict build"; python3 -B "$E/bench/pilot.py" build "$OUT/strict-build" --stub runaway --sets "$Z" --limit 50 --repeats 1 --groups "$G" --flight 0 --model sonnet --step-cost 0.05
 run refusal scratch --programs jtbl
 run spy scratch --programs jtbl
 run spy build --groups "$G"
@@ -47,6 +49,9 @@ fi
 run badreq scratch --programs "$P" --repeats 2 && { echo "badreq обязан остановить стенд"; exit 1; } || echo "badreq остановил стенд, как и должен"
 rm -rf "$OUT/badreq-scratch"
 python3 -B "$E/bench/check_dry.py" "$OUT"
+# правила трат на настоящих файлах стенда: одно тело из трёх - ворота закрыты; шесть заданий из двенадцати - первый повтор не полон, код 3
+python3 -B "$E/bench/rules.py" repeats "$OUT/good-build" "$OUT/good-join" && { echo "неполный первый повтор сошёл за полный"; exit 1; } || test $? = 3
+python3 -B "$E/bench/rules.py" sonnet "$OUT/good-build" "$OUT/good-join" "$G" --left 5
 # разбор и второй счёт на настоящих записях стенда: нечётные задания решены обеими ветвями, у чётных тело сломало старую команду, поэтому разница известна заранее
 if [ -n "$T" ]; then
   python3 -B - "$OUT" <<"PY"

@@ -135,4 +135,4 @@ class Client:
     def reply(self, kw, content, stop):
         st = self.seen[id(kw['messages'])]; size = (len((kw['system'] + json.dumps(kw['tools'])).encode()) + sum(len(x.encode()) for x in st['история'])) // self.per; prev = st.get('кеш', 0); out = 40 + len(json.dumps([b.model_dump() for b in content])) // self.per
         assert out <= kw['max_tokens'], ('заглушка пишет больше предела', out); st['кеш'] = size + out
-        return Obj(content=content, stop_reason=stop, stop_details=None, usage=Obj(input_tokens=3, cache_creation_input_tokens=max(0, size - prev), cache_read_input_tokens=min(prev, size), output_tokens=out))
+        return Obj(id=f'msg_stub_{self.calls}', model=kw['model'], content=content, stop_reason=stop, stop_details=None, usage=Obj(input_tokens=3, cache_creation_input_tokens=max(0, size - prev), cache_read_input_tokens=min(prev, size), output_tokens=out))

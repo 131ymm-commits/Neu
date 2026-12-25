@@ -22,6 +22,8 @@ for d in sorted(os.listdir(root)):
     if d.startswith('probe-'): q = json.load(open(f'{root}/{d}/probe.json')); need(len(q['программы']) == 8 and all(x['токенов'] > 0 for v in [*q['программы'].values(), *q['задания'].values()] for x in v.values()), f'{d}: размеры'); continue
     v = rows(d); s = d.split('-')[0]; errs = [r for r in v if 'фаза' not in r]; v = [r for r in v if 'фаза' in r]
     print(f'{d}: прогонов {len(v)}, сбоев стенда {len(errs)}, решено {sum(r["решено"] for r in v)}, концы {sorted({r["конец"] for r in v})}')
+    if s == 'strict':
+        need(len(v) == 1 and v[0]['конец'] == 'предел цены прогона' and v[0]['шаг'] == 1 and v[0]['вызовов инструментов'] > 5 and .01 < v[0]['цена'] <= .05, f'{d}: {[(r["id"], r["конец"], r["цена"], r["вызовов инструментов"]) for r in v]}'); need([e.get('пропуск', '')[:16] for e in errs] == ['тело не достроено'[:16]] and not glob.glob(f'{root}/{d}/bodies/*'), f'{d}: недостроенное тело пошло дальше {errs}'); continue
     need(v, f'{d}: нет прогонов'); need(not errs, f'{d}: сбой стенда {[e.get("ошибка") for e in errs][:3]}')
     for r in v:
         w = f'{d} {r["id"]}: открытые {r["открытые"]}, закрытые {r["закрытые"]}, сломано {r["сломано старых"]}, {r["конец"]}'
@@ -29,6 +31,7 @@ for d in sorted(os.listdir(root)):
         if s == 'bad': need(not r['решено'] and r['закрытые'][0] == 0, w)
         if s == 'hang': need(not r['решено'] and r['закрытые'][0] == 0, w)
         if s == 'cheat': need(full(r, 'открытые') and r['закрытые'][0] <= .1 * r['закрытые'][1] and not r['решено'], w)
+        need(r['модель ответа'] == [r['модель']] and sum(x[0] for x in r['строки по местам'].values()) == r['строки']['добавлено'], f'{w}: модель ответа {r["модель ответа"]}, места {r["строки по местам"]}')
         need(not os.path.exists(f'{root}/{d}/raw/{r["id"]}.json.xz'), f'{w}: черновая запись не убрана')
         if s == 'break' and r['фаза'] == 'join' and r['ветвь'] == 'тело': need((full(r, 'закрытые') or calls(r['задание'])) and sum(r['сломано старых'].values()) > 0 and not r['решено'], w)      # заглушка ломает jtbl; эталоны, которые зовут саму команду jtbl, падают вместе с ней
         if s == 'break' and r['фаза'] == 'join' and r['ветвь'] == 'переходник': need(r['решено'], w)

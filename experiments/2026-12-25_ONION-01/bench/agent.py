@@ -99,7 +99,7 @@ def run(client, purse, model, who, task, tools, max_calls=60, max_cost=0.25, max
             if rec['цена'] + worst(model, guess, max_tokens) > max_cost + worst(model, 0, max_tokens): rec['конец'] = 'предел цены прогона'; break
             r, u, c = call(client, purse, model, who, {'system': system, 'messages': messages, 'tools': TOOLS, 'max_tokens': max_tokens, 'thinking': {'type': 'adaptive'},
                                                        'output_config': {'effort': effort}, 'cache_control': {'type': 'ephemeral'}}, upper, sleep)
-            rec['цена'] += c; rec['вызовы'].append({**u, 'цена': c, 'стоп': r.stop_reason, 'с': round(time.monotonic() - t0, 1), 'счёт': rec['счетов']})
+            rec['цена'] += c; rec['вызовы'].append({**u, 'цена': c, 'стоп': r.stop_reason, 'с': round(time.monotonic() - t0, 1), 'счёт': rec['счетов'], 'модель ответа': getattr(r, 'model', None), 'id ответа': getattr(r, 'id', None)})
             cut = r.stop_reason == 'max_tokens'
             if r.content: messages.append({'role': 'assistant', 'content': r.content})
             if r.stop_reason == 'refusal': rec['конец'] = 'отказ модели'; rec['отказ'] = str(getattr(r, 'stop_details', None)); break
