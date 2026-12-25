@@ -10,3 +10,4 @@ python3 -B "$E/bench/sets.py" "$OUT" --only "$T"
 R="$(python3 -c "import json,sys; r=json.load(open('$OUT/report.json')); print(','.join(k for k,v in r.items() if 'ошибка' not in v))")"; echo "годны: $R"
 [ -z "$R" ] || python3 -B "$E/bench/mutants.py" "$OUT" "$OUT" "$R" --n 12
 # первый запуск 25.12.2026: первые готовые задания, чтобы вернуть замечания авторам раньше
+# второй запуск 25.12.2026: шесть готовых заданий
