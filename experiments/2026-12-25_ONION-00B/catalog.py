@@ -21,23 +21,24 @@ def repo_url(*urls):
     return None
 
 def fdroid():
-    raw = get('https://f-droid.org/repo/index-v2.json'); idx = json.loads(raw); out, cnt = [], collections.Counter()
-    for name in sorted(idx['packages']):
-        md = idx['packages'][name]['metadata']; cnt['всего'] += 1
+    """снятые с каталога приложения лежат в отдельном архиве; без них список смотрел бы на исход: умершие программы выпали бы"""
+    raw = [get(f'https://f-droid.org/{x}/index-v2.json') for x in ('repo', 'archive')]; idx = [json.loads(x) for x in raw]; out, cnt = [], collections.Counter(); P = {n: (v, True) for n, v in idx[1]['packages'].items()} | {n: (v, False) for n, v in idx[0]['packages'].items()}
+    for name in sorted(P):
+        v, gone = P[name]; md = v['metadata']; cnt['всего'] += 1; cnt['только в архиве'] += gone
         live = md.get('lastUpdated', 0) >= SINCE; cnt['живых'] += live; u = repo_url(md.get('sourceCode'))
         if not u: cnt['адрес исходников не на трёх узлах'] += 1; continue
-        out.append(dict(id=name, url=u, виды=md.get('categories') or [], живая=live, лицензия=md.get('license')))
-    return out, dict(cnt, sha256=hashlib.sha256(raw).hexdigest(), метка=idx['repo'].get('timestamp'))
+        out.append(dict(id=name, url=u, виды=md.get('categories') or [], живая=live, снята=gone, лицензия=md.get('license')))
+    return out, dict(cnt, sha256=[hashlib.sha256(x).hexdigest() for x in raw], метка=[x['repo'].get('timestamp') for x in idx])
 
 def brew(rules):
     raw = get('https://formulae.brew.sh/api/formula.json'); out, cnt = [], collections.Counter(); rx = {k: re.compile(v, re.I) for k, v in rules.items()}
     for f in sorted(json.loads(raw), key=lambda f: f['name']):
         cnt['всего'] += 1
-        if f.get('deprecated') or f.get('disabled'): cnt['снято'] += 1; continue
+        gone = bool(f.get('deprecated') or f.get('disabled')); cnt['снято'] += gone          # снятые остаются в списке: их пропуск - отбор по исходу
         us = f.get('urls') or {}; u = repo_url((us.get('head') or {}).get('url'), (us.get('stable') or {}).get('url'), f.get('homepage'))
         if not u: cnt['адрес исходников не на трёх узлах'] += 1; continue
         k = [n for n, r in rx.items() if r.search(f.get('desc') or '')]
-        if k: out.append(dict(id=f['name'], url=u, виды=k, лицензия=f.get('license'), описание=f.get('desc')))
+        if k: cnt['снято из взятых'] += gone; out.append(dict(id=f['name'], url=u, виды=k, снята=gone, лицензия=f.get('license'), описание=f.get('desc')))
     return out, dict(cnt, sha256=hashlib.sha256(raw).hexdigest())
 
 if __name__ == '__main__':
