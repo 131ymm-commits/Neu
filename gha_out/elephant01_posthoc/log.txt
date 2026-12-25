@@ -1,4 +1,4 @@
-18077c8bc6e7cb4f2679a93e36d9505ae2c554e4ede8a2c79157d3c581e6654d  posthoc.py
+77c908783dfeb0f528f0bcdc153e9a4940be187a758b107b71894c7035b37709  posthoc.py
 95b5e346cbb25d425dd1c9acd69574826bf22baf202d5075bb3e4dbfbef8003b  ../../gha_out/elephant01_analyze/results.json
 18b012a573ab6936f82c6695310b47d0e68bfec7ceadf1d15fdd611cdc4719f3  test/calls.jsonl.gz
 == conf
@@ -23,6 +23,10 @@
   XL: link:medium {"right": 27, "wrong": 5, "conf": 0.663, "conf_ci": [0.389, 0.893], "small_gap": 0.837, "small_gap_ci": [0.679, 0.964], "gap_right": 22.0, "gap_wrong": 106.0}
   XL: one:high {"right": 17, "wrong": 15, "conf": 0.724, "conf_ci": [0.518, 0.902], "small_gap": 0.45, "small_gap_ci": [0.243, 0.671], "gap_right": 32.0, "gap_wrong": 43.5}
   XL: order:medium {"right": 10, "wrong": 22, "conf": 0.516, "conf_ci": [0.3, 0.721], "small_gap": 0.532, "small_gap_ci": [0.312, 0.745], "gap_right": 49.0, "gap_wrong": 73.0}
+== at_equal_gap
+  L {"n": 32, "raw": 0.309, "per_10": 0.019, "at_equal": 0.176, "ci": [0.121, 0.227], "in_bands": 0.167, "bands": [[0, 2, 0.3, 8, 0.29], [15, 3, 0.52, 18, 0.39], [30, 8, 0.6, 6, 0.33], [60, 19, 0.75, 0, null]]}
+  S {"n": 60, "raw": 0.184, "per_10": 0.016, "at_equal": 0.08, "ci": [0.028, 0.128], "in_bands": 0.067, "bands": [[0, 9, 0.44, 17, 0.42], [15, 8, 0.55, 29, 0.52], [30, 11, 0.67, 13, 0.51], [60, 32, 0.78, 1, 0.8]]}
+  XL {"n": 32, "raw": 0.233, "per_10": 0.007, "at_equal": 0.214, "ci": [0.129, 0.287], "in_bands": 0.223, "bands": [[0, 3, 0.4, 6, 0.38], [15, 6, 0.65, 10, 0.36], [30, 6, 0.49, 6, 0.38], [60, 17, 0.66, 10, 0.35]]}
 == xl
   сказала, что не посчитала (уверенность не выше 0,2) {"n": 7, "one": 0, "link": 6, "only_link": 6, "only_one": 0, "p": 0.031, "out": 7716, "conf": 0.149}
   остальные {"n": 25, "one": 17, "link": 21, "only_link": 8, "only_one": 4, "p": 0.388, "out": 83544, "conf": 0.548}
