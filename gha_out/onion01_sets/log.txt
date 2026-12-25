@@ -1,2 +1,22 @@
-find: ‘tasks’: No such file or directory
+коммит 4acb30e86c31cda3f19269219345e6f10e21ac23
+прогон 51845948280
+model name	: Intel(R) Xeon(R) 6975P-C
+1
+Docker version 29.4.2, build 055a478
+Python 3.13.18
+2026-12-25T20:49:37Z
+sha256:db047bc9432f558c7c7cb476401e484e2a741b698aebb2aaeb65101bd05e6aa6
+Dockerfile:9
+--------------------
+   8 |     COPY src /src
+   9 | >>> RUN pip install -q --no-cache-dir --no-deps --root-user-action=ignore /src/cfn-flip /src/remarshal /src/yamale /src/jtbl /src/ydiff /src/rst-lint \
+  10 | >>>  && S=$(python3 -c "import site; print(site.getsitepackages()[0])") \
+  11 | >>>  && cp /src/shyaml/shyaml.py "$S/shyaml.py" && cp -r /src/csvtomd/csvtomd "$S/csvtomd" \
+  12 | >>>  && test "$(grep -c "open(filename, 'rU')" "$S/csvtomd/csvtomd.py")" = 1 && sed -i "s/open(filename, 'rU')/open(filename, 'r')/" "$S/csvtomd/csvtomd.py" \
+  13 | >>>  && printf '#!/usr/local/bin/python3\nimport sys\nfrom shyaml import entrypoint\nsys.argv[0] = "shyaml"\nentrypoint()\n' > /usr/local/bin/shyaml \
+  14 | >>>  && printf '#!/usr/local/bin/python3\nimport sys\nfrom csvtomd.csvtomd import main\nsys.argv[0] = "csvtomd"\nmain()\n' > /usr/local/bin/csvtomd \
+  15 | >>>  && chmod 755 /usr/local/bin/shyaml /usr/local/bin/csvtomd && rm -rf /src
+  16 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c pip install -q --no-cache-dir --no-deps --root-user-action=ignore /src/cfn-flip /src/remarshal /src/yamale /src/jtbl /src/ydiff /src/rst-lint  && S=$(python3 -c \"import site; print(site.getsitepackages()[0])\")  && cp /src/shyaml/shyaml.py \"$S/shyaml.py\" && cp -r /src/csvtomd/csvtomd \"$S/csvtomd\"  && test \"$(grep -c \"open(filename, 'rU')\" \"$S/csvtomd/csvtomd.py\")\" = 1 && sed -i \"s/open(filename, 'rU')/open(filename, 'r')/\" \"$S/csvtomd/csvtomd.py\"  && printf '#!/usr/local/bin/python3\\nimport sys\\nfrom shyaml import entrypoint\\nsys.argv[0] = \"shyaml\"\\nentrypoint()\\n' > /usr/local/bin/shyaml  && printf '#!/usr/local/bin/python3\\nimport sys\\nfrom csvtomd.csvtomd import main\\nsys.argv[0] = \"csvtomd\"\\nmain()\\n' > /usr/local/bin/csvtomd  && chmod 755 /usr/local/bin/shyaml /usr/local/bin/csvtomd && rm -rf /src" did not complete successfully: exit code: 1
 задание onion01_sets завершилось с ошибкой
