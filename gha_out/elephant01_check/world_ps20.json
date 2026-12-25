@@ -1,0 +1,18 @@
+{
+ "n": 1000,
+ "memos": 136.0,
+ "chars": 17300.277,
+ "naive_ok": 0.478,
+ "own_ok": 0.508,
+ "part_ok": 0.284,
+ "attempt": 2.015,
+ "cut_order": 0.754,
+ "cut_link": 0.0,
+ "dep": 52.066,
+ "margin": 55.48,
+ "spread": 260.978,
+ "sizes_link_minmax": [
+  33,
+  35
+ ]
+}
