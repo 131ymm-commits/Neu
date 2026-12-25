@@ -1,0 +1,33 @@
+18077c8bc6e7cb4f2679a93e36d9505ae2c554e4ede8a2c79157d3c581e6654d  posthoc.py
+95b5e346cbb25d425dd1c9acd69574826bf22baf202d5075bb3e4dbfbef8003b  ../../gha_out/elephant01_analyze/results.json
+18b012a573ab6936f82c6695310b47d0e68bfec7ceadf1d15fdd611cdc4719f3  test/calls.jsonl.gz
+== conf
+  L {"n": 32, "order": 0.66, "link": 0.351, "diff": 0.309, "ci": [0.261, 0.355], "order_surer": 31, "ties": 0, "only_link_right": 17, "order_when_wrong": 0.639, "link_when_right": 0.355, "order_surer_there": 17}
+  S {"n": 60, "order": 0.678, "link": 0.494, "diff": 0.184, "ci": [0.137, 0.231], "order_surer": 46, "ties": 3, "only_link_right": 34, "order_when_wrong": 0.659, "link_when_right": 0.454, "order_surer_there": 28}
+  XL {"n": 32, "order": 0.601, "link": 0.368, "diff": 0.233, "ci": [0.152, 0.306], "order_surer": 29, "ties": 0, "only_link_right": 17, "order_when_wrong": 0.604, "link_when_right": 0.379, "order_surer_there": 15}
+== pick
+  L: order:medium и link:medium {"n": 32, "by_conf": 0.469, "first": 0.469, "second": 1, "any_right": 1, "best": "link:medium", "vs_best": -0.531, "ci": [-0.688, -0.344], "split": 17}
+  L: one:high и link:medium {"n": 32, "by_conf": 1, "first": 1, "second": 1, "any_right": 1, "best": "one:high", "vs_best": 0, "ci": [0, 0], "split": 0}
+  L: one:high и order:medium {"n": 32, "by_conf": 0.641, "first": 1, "second": 0.469, "any_right": 1, "best": "one:high", "vs_best": -0.359, "ci": [-0.516, -0.219], "split": 17}
+  S: order:medium и link:medium {"n": 60, "by_conf": 0.475, "first": 0.417, "second": 0.95, "any_right": 0.983, "best": "link:medium", "vs_best": -0.475, "ci": [-0.6, -0.35], "split": 36}
+  S: one:high и link:medium {"n": 60, "by_conf": 1.0, "first": 1, "second": 0.95, "any_right": 1, "best": "one:high", "vs_best": 0.0, "ci": [0.0, 0.0], "split": 3}
+  S: one:high и order:medium {"n": 60, "by_conf": 0.925, "first": 1, "second": 0.417, "any_right": 1, "best": "one:high", "vs_best": -0.075, "ci": [-0.142, -0.025], "split": 35}
+  XL: order:medium и link:medium {"n": 32, "by_conf": 0.375, "first": 0.312, "second": 0.844, "any_right": 0.844, "best": "link:medium", "vs_best": -0.469, "ci": [-0.656, -0.312], "split": 17}
+  XL: one:high и link:medium {"n": 32, "by_conf": 0.75, "first": 0.531, "second": 0.844, "any_right": 0.969, "best": "link:medium", "vs_best": -0.094, "ci": [-0.281, 0.094], "split": 18}
+  XL: one:high и order:medium {"n": 32, "by_conf": 0.375, "first": 0.531, "second": 0.312, "any_right": 0.688, "best": "one:high", "vs_best": -0.156, "ci": [-0.375, 0.062], "split": 17}
+== signs
+  L: one:low {"right": 18, "wrong": 14, "conf": 0.778, "conf_ci": [0.569, 0.953], "small_gap": 0.675, "small_gap_ci": [0.44, 0.885], "gap_right": 26.0, "gap_wrong": 90.0}
+  L: order:medium {"right": 15, "wrong": 17, "conf": 0.59, "conf_ci": [0.374, 0.789], "small_gap": 0.422, "small_gap_ci": [0.215, 0.641], "gap_right": 68.0, "gap_wrong": 64.0}
+  S: one:low {"right": 55, "wrong": 5, "conf": 0.249, "conf_ci": [0.018, 0.611], "small_gap": 0.611, "small_gap_ci": [0.335, 0.931], "gap_right": 23.0, "gap_wrong": 22.0}
+  S: order:medium {"right": 25, "wrong": 35, "conf": 0.579, "conf_ci": [0.42, 0.731], "small_gap": 0.379, "small_gap_ci": [0.231, 0.535], "gap_right": 97.0, "gap_wrong": 48.0}
+  XL: link:medium {"right": 27, "wrong": 5, "conf": 0.663, "conf_ci": [0.389, 0.893], "small_gap": 0.837, "small_gap_ci": [0.679, 0.964], "gap_right": 22.0, "gap_wrong": 106.0}
+  XL: one:high {"right": 17, "wrong": 15, "conf": 0.724, "conf_ci": [0.518, 0.902], "small_gap": 0.45, "small_gap_ci": [0.243, 0.671], "gap_right": 32.0, "gap_wrong": 43.5}
+  XL: order:medium {"right": 10, "wrong": 22, "conf": 0.516, "conf_ci": [0.3, 0.721], "small_gap": 0.532, "small_gap_ci": [0.312, 0.745], "gap_right": 49.0, "gap_wrong": 73.0}
+== xl
+  сказала, что не посчитала (уверенность не выше 0,2) {"n": 7, "one": 0, "link": 6, "only_link": 6, "only_one": 0, "p": 0.031, "out": 7716, "conf": 0.149}
+  остальные {"n": 25, "one": 17, "link": 21, "only_link": 8, "only_one": 4, "p": 0.388, "out": 83544, "conf": 0.548}
+  короткие ответы {"n": 16, "one": 6, "link": 13, "only_link": 9, "only_one": 2, "p": 0.065, "out": 21267.0, "conf": 0.465}
+  длинные ответы {"n": 16, "one": 11, "link": 14, "only_link": 5, "only_one": 2, "p": 0.453, "out": 106436.5, "conf": 0.456}
+== removal
+  order:medium {"wrong_cases": 140, "fixed": 0.243, "fixed_ci": [0.186, 0.3], "right_cases": 100, "spoiled": 0.4, "spoiled_ci": [0.308, 0.492], "same_as_registered": [true, true], "net": -0.025, "net_ci": [-0.121, 0.067], "each": [[11, 7], [6, 14], [9, 10], [8, 9]]}
+  link:medium {"wrong_cases": 12, "fixed": 0.25, "fixed_ci": [0, 0.5], "right_cases": 228, "spoiled": 0.592, "spoiled_ci": [0.543, 0.64], "same_as_registered": [true, true], "net": -0.55, "net_ci": [-0.613, -0.479], "each": [[2, 35], [0, 36], [0, 32], [1, 32]]}
