@@ -86,7 +86,9 @@ def main():
               tS=round(inp['S'] / 1000), tL=round(inp['L'] / 1000), tXL=round(inp['XL'] / 1000), reps=reps,
               tests=len(tests), alpha=num(cfg['alpha']), limit=cfg['limit'])
     # цена задачи — все её вызовы в пилоте без ветвей, которых в тесте нет
-    price = {c: pilot['task_cost'][c] - sum(s['cost'] for x, s in pilot['cells'][c].items() if x not in cfg['cells'][c]['arms']) for c in cfg['cells']}
+    # (в цену голосования входит первая копия — «одна голова, low»; она в тесте остаётся)
+    gone = lambda c: [x for x in pilot['cells'][c] if x not in cfg['cells'][c]['arms']]
+    price = {c: pilot['task_cost'][c] - sum(pilot['cells'][c][x]['cost'] - (pilot['cells'][c]['one:low']['cost'] if x.startswith('vote') else 0) for x in gone(c)) for c in cfg['cells']}
     kw.update({'price' + c: num(x) for c, x in price.items()}, price=round(sum(price[c] * n[c] for c in price)))
     truth = [re.findall(r'задач (\d+), расхождений (\d+)', open(os.path.join(a.check, f'truth_{x}.txt'), encoding='utf-8').read())[-1] for x in ('short', 'long', 'xl')]
     mut, cue, cuts = load(a.check, 'mutants.txt'), load(a.check, 'cues.txt'), load(a.job, 'cuts.txt')
@@ -97,7 +99,16 @@ def main():
               cue_lo=num(min(cue['place'] + [cue['first'], cue['last']])), cue_hi=num(max(cue['place'] + [cue['first'], cue['last']])))
     xl = pilot['cells']['XL']
     for k, arm in (('link', 'link:medium'), ('one', 'one:high')):
-        kw.update({f'costXL_{k}': num(xl[arm]['cost'], 3), f'outXL_{k}': f"{round(xl[arm]['out'] / 1000)} тыс."})
+        kw.update({f'costXL_{k}': num(xl[arm]['cost'], 3), f'baseXL_{k}': num(xl[arm]['base'], 3), f'outXL_{k}': f"{round(xl[arm]['out'] / 1000)} тыс.",
+                   f'brier_{k}': num(xl[arm]['brier'], 3), f'gap_{k}': num(xl[arm]['gap'], 0), f'corr_{k}': num(xl[arm]['gap_corr'])})
+    one, big = xl['one:high'], [r for c in cfg['cells'] for x, s in pilot['cells'][c].items() if x in cfg['cells'][c]['arms'] for r in [(c, x, s['cost'] / s['base'])] if r[2] > 1.01]
+    assert [r[:2] for r in big] == [('XL', 'one:high')], big                                  # надбавку платит только одна голова на очень длинной папке
+    kw.update(n_order=xl['order:medium']['solved_n'], n_one=one['solved_n'], gap_true=num(one['gap_true'], 0), short=num(one['solved_short']), long=num(one['solved_long']),
+              out_min=round(one['out_range'][0] / 1000), out_max=round(one['out_range'][1] / 1000))
+    sign = lambda x: ('+' if x > 0 else '') + num(x)
+    for k in ('S3', 'L3', 'X6'):
+        q = pilot['tests'][k]
+        kw.update({f'd_{k}': sign(q['diff']), f'ps_{k}': sign(q['part_solved']), f'pc_{k}': sign(q['part_conf']), f'self_{k}': sign(q['self_a'])})
     with open(os.path.join(a.job, 'recheck.txt'), encoding='utf-8') as f:
         kw['recheck_line'] = f.read().strip().splitlines()[-1].replace('пересчёт другим кодом: ', '')
     kw['council'] = open(os.path.join(HERE, 'council_note.md'), encoding='utf-8').read().strip()
