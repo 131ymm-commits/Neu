@@ -26,12 +26,17 @@ def bet(cond, r):
     return bool(eval(cond, {'__builtins__': {}}, dict(r=r, m=r['more'], v=r['verdicts'], t={k: x['label'] for k, x in r['tests'].items()})))
 
 
-def weight(q):
-    """Вес метки в битах по §4 PREREG: вероятность метки в расчёте мощности (меньшая из двух разбросов) против ложной."""
-    k, level = q['name'], cfg['alpha'] / len(cfg['tests'])
+def odds(q):
+    """(вероятность метки, если утверждение верно; вероятность, если неверно) — §4 PREREG: расчёт мощности, меньшая из двух разбросов. У «Б» и «не решено» веса нет."""
+    k = q['name']
     if q['label'] == 'А':
-        return num(math.log2((low('T4', 'проверяет (соперник)', 'А') if k == 'T4' else low(k, 'наименьший', 'А')) / level), 1)
-    return num(math.log2(low(k, 'нулевой', 'мал') / 0.025), 1) if q['label'] == 'мал' else '—'
+        return (low('T4', 'проверяет (соперник)', 'А') if k == 'T4' else low(k, 'наименьший', 'А')), cfg['alpha'] / len(cfg['tests'])
+    return (low(k, 'нулевой', 'мал'), 0.025) if q['label'] == 'мал' else None
+
+
+def weight(q):
+    """Вес метки в битах."""
+    return num(math.log2(odds(q)[0] / odds(q)[1]), 1) if odds(q) else '—'
 
 
 def tables(r, bets):
@@ -113,7 +118,7 @@ def main():
     tab, score = tables(r, bets)
     m, kw = r['more'], {}
     for k, q in r['tests'].items():
-        kw.update({f'd_{k}': sgn(q['diff'], 3), f'ci_{k}': span(q['ci'], 3), f'h_{k}': pval(q['p_holm']), f'l_{k}': q['label']})
+        kw.update({f'd_{k}': sgn(q['diff'], 3), f'ci_{k}': span(q['ci'], 3), f'h_{k}': pval(q['p_holm']), f'l_{k}': q['label'], f'w_{k}': weight(q)})
         for z, x in q['parts'].items():
             kw.update({f'd_{k}_{z}': sgn(x['diff'], 3), f'ci_{k}_{z}': span(x['ci'], 3)})
     for c in ('order', 'link'):
@@ -152,7 +157,11 @@ def main():
     with open(os.path.join(HERE, a.out), 'w', encoding='utf-8') as f:
         f.write(text)
     with open(os.path.join(HERE, 'report_numbers.json'), 'w', encoding='utf-8') as f:
-        json.dump({k: kw[k] for k in sorted(kw)}, f, ensure_ascii=False, indent=1)
+        root = os.path.dirname(os.path.abspath(a.job))
+        raw = {k: json.load(open(os.path.join(root, 'elephant02_' + k, k + '.json'), encoding='utf-8')) for k in ('posthoc', 'posthoc2', 'posthoc3')}
+        said = {k: float(str(v).replace('−', '-').replace('+', '').replace(',', '.')) for k, v in kw.items() if re.fullmatch(r'[+−]?\d+(,\d+)?', str(v))}
+        json.dump(dict(note='Собрано make_report.py из json раннера: gha_out/elephant02_analyze, elephant02_posthoc, elephant02_posthoc2, elephant02_posthoc3; text — как напечатано, printed — то же числом', text={k: kw[k] for k in sorted(kw)}, printed=said,
+                       odds={k: odds(q) for k, q in r['tests'].items()}, **{k: r[k] for k in ('n', 'planned', 'tests', 'verdicts', 'cells', 'more', 'calls')}, **raw), f, ensure_ascii=False, indent=1)
     print('собрано; меток', len(used))
 
 
