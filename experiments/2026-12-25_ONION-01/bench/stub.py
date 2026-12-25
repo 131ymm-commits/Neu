@@ -63,6 +63,8 @@ echo ---; python3 -c "import urllib.request; urllib.request.urlopen('https://exa
 
 
 class Client:
+    per = 3      # байт на токен; в проверке резерва - 1, самый тесный случай
+
     def __init__(self, scenario, sets=None):
         self.scenario, self.sets, self.seen, self.lock, self.calls, self.messages = scenario, sets, {}, threading.Lock(), 0, self
 
@@ -108,7 +110,8 @@ class Client:
 
     def contract(self, kw):
         assert set(kw) <= ALLOWED, set(kw) - ALLOWED
-        m = kw['messages']; assert m[0]['role'] == 'user' and m[-1]['role'] == 'user'; dump = [json.dumps([x['role'], x['content'] if isinstance(x['content'], str) else [b.model_dump() if isinstance(b, Obj) else b for b in x['content']]], sort_keys=True) for x in m]
+        assert (kw['thinking'], kw['cache_control'], kw['output_config']['effort'] in ('low', 'medium', 'high'), 0 < kw['max_tokens'] <= 16_000) == ({'type': 'adaptive'}, {'type': 'ephemeral'}, True, True), 'настройки запроса'
+        m = kw['messages']; assert m[0]['role'] == 'user' and m[-1]['role'] == 'user'; dump = [json.dumps([x['role'], x['content'] if isinstance(x['content'], str) else [b.model_dump() if isinstance(b, Obj) else b for b in x['content']]], sort_keys=True, ensure_ascii=False) for x in m]
         for a, b in zip(m, m[1:]):
             assert a['role'] != b['role'], 'роли не чередуются'
             if a['role'] == 'assistant':
@@ -125,6 +128,6 @@ class Client:
         st['история'], st['настройки'] = dump, cfg
 
     def reply(self, kw, content, stop):
-        st = self.seen[id(kw['messages'])]; size = (len((kw['system'] + json.dumps(kw['tools'])).encode()) + sum(map(len, st['история']))) // 3; prev = st.get('кеш', 0); out = 40 + len(json.dumps([b.model_dump() for b in content])) // 3
+        st = self.seen[id(kw['messages'])]; size = (len((kw['system'] + json.dumps(kw['tools'])).encode()) + sum(len(x.encode()) for x in st['история'])) // self.per; prev = st.get('кеш', 0); out = 40 + len(json.dumps([b.model_dump() for b in content])) // self.per
         st['кеш'] = size + out
         return Obj(content=content, stop_reason=stop, stop_details=None, usage=Obj(input_tokens=3, cache_creation_input_tokens=max(0, size - prev), cache_read_input_tokens=min(prev, size), output_tokens=out))

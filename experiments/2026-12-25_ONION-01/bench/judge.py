@@ -1,6 +1,7 @@
 """Судья: сравнивает вывод с ожидаемым (stdout байт в байт и код выхода) и пишет отчёт о промахах для модели. Ожидаемые ответы в контейнер не попадают."""
-import base64, difflib, json, lzma, os, re, shlex
+import base64, difflib, json, lzma, os, re, shlex, subprocess
 
+FELL = []       # падения контейнера судьи: печатаются в конце и попадают в целость разбора
 PROGS = ('shyaml', 'cfn-flip', 'remarshal', 'yamale', 'csvtomd', 'jtbl', 'ydiff', 'rst-lint')
 
 
@@ -14,7 +15,11 @@ def run(box, image, ws, cmd, cases, pythonpath='', procs=4, timeout=10):
     """PYTHONHASHSEED=0: приговор повторяется, даже если программа модели печатает множество в случайном порядке."""
     if not cases: return []
     env = {'PYTHONHASHSEED': '0', **({'PYTHONPATH': pythonpath} if pythonpath else {})}
-    res = box.cases(image, ws, {'cmd': cmd, 'env': env, 'procs': procs, 'timeout': timeout, 'cases': [bare(c) for c in cases]})
+    for last in (False, True):      # контейнер судьи упал (например, программа съела всю память): вторая попытка, потом - промах во всех случаях, с пометкой
+        try: res = box.cases(image, ws, {'cmd': cmd, 'env': env, 'procs': procs, 'timeout': timeout, 'cases': [bare(c) for c in cases]}); break
+        except (RuntimeError, subprocess.TimeoutExpired) as e:
+            FELL.append(f'{cmd}: {str(e)[:300]}')
+            if last: res = [{'id': c['id'], 'code': None, 'out': '', 'err': 'the checker was killed: too much memory or time', 'ms': 0, 'timeout': True} for c in cases]
     by = {r['id']: r for r in res}
     return [{**by[c['id']], 'ok': (not by[c['id']]['timeout']) and by[c['id']]['code'] == c['code'] and by[c['id']]['out'] == c['stdout']} for c in cases]
 
@@ -43,6 +48,13 @@ def examples(cases, name):
         exp = text(c['stdout'], 8000)
         out.append(f'===== EXAMPLE {c["id"]}\n{show(c, name)}\n--- EXPECTED EXIT CODE {c["code"]}\n--- EXPECTED STDOUT\n{exp}' + ('' if exp.endswith('\n') or not exp else '\n\\ no newline at end'))
     return '\n'.join(out) + '\n'
+
+
+def kept(name, cases, res, base):
+    """Отчёт о старой команде: только то, что модель сломала сама. Промахи, которые были до её работы, не показываются как её дело."""
+    lost = [(c, r) for c, r, b in zip(cases, res, base) if b and not r['ok']]; now = sum(r['ok'] for r in res)
+    if not lost: return f'{name}: {now} of {len(cases)} examples pass, nothing that passed before your work is broken'
+    return f'{name}: {len(lost)} examples that passed before your work now fail\n' + report(name, [c for c, _ in lost], [r for _, r in lost], 2)
 
 
 def report(name, cases, res, show_n=3):

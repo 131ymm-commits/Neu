@@ -90,7 +90,7 @@ def prices(rows, j, b):
 
 
 def integrity(dirs, rows):
-    out = {'папки': {}, 'обрывы и сбои': [{k: r.get(k) for k in ('id', 'конец', 'ошибка')} for r in rows if 'фаза' not in r or r['конец'] in OUT_OF]}
+    out = {'падений контейнера судьи': sum(len(json.load(open(p))) for d in dirs for p in glob.glob(d + '/**/judge_fell.json', recursive=True)), 'перезапусков контейнера модели': sum(r.get('перезапусков контейнера', 0) for r in rows), 'папки': {}, 'обрывы и сбои': [{k: r.get(k) for k in ('id', 'конец', 'ошибка')} for r in rows if 'фаза' not in r or r['конец'] in OUT_OF]}
     for d in dirs:
         for p in sorted(glob.glob(d + '/**/purse.json', recursive=True)):
             j = json.load(open(p)); x = j['строки']; calls = [r for r in x if r['вид'] == 'вызов']

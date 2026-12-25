@@ -1,12 +1,13 @@
 """ONION-01, пилот. Фазы: build (переваривание четырёх программ в общее тело, по одной), scratch (программа с нуля по документации), join (новая команда на стыке двух программ:
 ветвь «переходник» - поверх нетронутых программ, ветвь «тело» - внутри общего тела). Запуск на раннере: python3 pilot.py ФАЗА ВЫХОД --model haiku --limit 1.5 [--stub]"""
-import argparse, collections, concurrent.futures as cf, difflib, hashlib, json, lzma, os, random, re, shutil, sys, tempfile, threading, time, traceback
+import argparse, collections, concurrent.futures as cf, difflib, hashlib, json, lzma, os, random, re, shutil, subprocess, sys, tempfile, threading, time, traceback
 
 import agent as A, box as B, judge as J, purse as P
 
 ROOT = os.path.dirname(B.HERE); REPO = os.path.dirname(os.path.dirname(ROOT)); FETCH = f'{REPO}/gha_out/onion01_fetch'
 MODELS = {'haiku': 'claude-haiku-5-5', 'sonnet': 'claude-sonnet-5-6'}
 SETS = {'yaml': ['shyaml', 'cfn-flip', 'remarshal', 'yamale'], 'разные': ['csvtomd', 'jtbl', 'ydiff', 'rst-lint']}
+LATIN = {'yaml': 'yaml', 'разные': 'mixed'}
 PAIRS = {'Y1': ('shyaml', 'cfn-flip'), 'Y2': ('shyaml', 'remarshal'), 'Y3': ('shyaml', 'yamale'), 'Y4': ('cfn-flip', 'remarshal'), 'Y5': ('cfn-flip', 'yamale'), 'Y6': ('remarshal', 'yamale'),
          'D1': ('csvtomd', 'jtbl'), 'D2': ('csvtomd', 'ydiff'), 'D3': ('csvtomd', 'rst-lint'), 'D4': ('jtbl', 'ydiff'), 'D5': ('jtbl', 'rst-lint'), 'D6': ('ydiff', 'rst-lint')}
 MODULES = {'shyaml': 'shyaml', 'cfn-flip': 'cfn_flip, cfn_clean, cfn_tools', 'remarshal': 'remarshal', 'yamale': 'yamale', 'csvtomd': 'csvtomd', 'jtbl': 'jtbl', 'ydiff': 'ydiff', 'rst-lint': 'restructuredtext_lint'}
@@ -109,31 +110,40 @@ class Bench:
 
     def job(self, rid, phase, task, ws, ro, image, judge_image, env, code, cmd, name, keep, seen=None, meta=None):
         """Один прогон модели. code - папка кода внутри ws; cmd(имя) - как звать команду; name - что судят; keep - уже живущие команды, которые нельзя сломать."""
-        st = self.cases(name); before = grab(f'{ws}/{code}'); snaps = []; pp = env.get('PYTHONPATH', '')
+        st = self.cases(name); before = grab(f'{ws}/{code}'); snaps = []; pp = env.get('PYTHONPATH', ''); opened = lambda n: J.run(self.box, judge_image, ws, cmd(n), self.cases(n)['открытые'], pp)
+        base = {n: [bool(r['ok']) for r in opened(n)] for n in keep}
 
         def check(_=None):
             rows, res = [], {}
-            for n in [name, *keep]:
-                c = self.cases(n)['открытые']; res[n] = J.run(self.box, judge_image, ws, cmd(n), c, pp)
-                bad = sum(not r['ok'] for r in res[n]); rows.append(J.report(n, c, res[n]) if n == name or bad else f'{n}: {len(c)} of {len(c)} examples pass')
+            for n in [name, *keep]: c = self.cases(n)['открытые']; res[n] = opened(n); rows.append(J.report(n, c, res[n]) if n == name else J.kept(n, c, res[n], base[n]))
             snaps.append({'файлы': grab(f'{ws}/{code}'), 'открытые': [bool(r['ok']) for r in res[name]], 'старые': {n: sum(r['ok'] for r in res[n]) for n in keep}, 'после вызовов': len(rec_calls)})
             return '\n\n'.join(rows)[:14_000], False
 
-        rec_calls = []; box_name = self.box.start(image, ws, env, ro)
+        rec_calls = []; live = {'имя': self.box.start(image, ws, env, ro), 'перезапусков': 0}
+
+        def safe(f, *a):
+            """Контейнер умер (память, убитая оболочка): поднять новый, модели сказать об этом. Файлы в /work целы."""
+            try: return f(live['имя'], *a), None
+            except (RuntimeError, subprocess.TimeoutExpired):
+                live['перезапусков'] += 1; self.box.stop(live['имя']); live['имя'] = self.box.start(image, ws, env, ro)
+                return None, ('The command used too much memory or killed the shell, so the container was restarted. Files in /work are kept, files in /tmp are lost.', True)
 
         def bash(i):
             rec_calls.append('bash')
             if i.get('restart'): return 'The shell is restarted.', False
-            r = self.box.sh(box_name, str(i['command'])); return r['text'] + ('' if r['code'] == 0 else f'\n[stopped after 60 seconds]' if r['late'] else f'\n[exit code {r["code"]}]'), False
+            r, dead = safe(self.box.sh, str(i['command']))
+            if dead: return dead
+            return r['text'] + ('' if r['code'] == 0 else f'\n[stopped after 60 seconds]' if r['late'] else f'\n[exit code {r["code"]}]'), False
 
-        def edit(i): rec_calls.append('edit'); r = self.box.edit(box_name, i); return r['text'], not r['ok']
+        def edit(i):
+            rec_calls.append('edit'); r, dead = safe(self.box.edit, i); return dead or (r['text'], not r['ok'])
 
         def checks(i): rec_calls.append('checks'); return check()
 
         try:
             rec = A.run(self.client, self.purse, self.model, rid, task, {'bash': bash, 'str_replace_based_edit_tool': edit, 'run_checks': checks},
                         max_cost=COST[self.a.model][phase], effort=self.a.effort, sleep=self.a.sleep, **CAPS[phase])
-        finally: self.box.stop(box_name)
+        finally: self.box.stop(live['имя'])
         after = grab(f'{ws}/{code}')
         if not snaps or snaps[-1]['файлы'] != after: check(); snaps[-1]['итоговый'] = True
         # закрытый суд - после конца работы модели, по снимкам; одинаковые снимки судятся один раз
@@ -152,7 +162,7 @@ class Bench:
         broke = {n: sum(a and not b for a, b in zip((seen or {}).get(n, [False] * len(v)), v)) for n, v in old.items()}
         last = snaps[-1]; kinds = collections.Counter(c['kind'] for c, ok in zip(st['закрытые'], last['закрытые']) if not ok)
         row = {'id': rid, 'фаза': phase, **(meta or {}), 'модель': self.model, 'конец': rec['конец'], 'цена': round(rec['цена'], 6), 'вызовов API': len(rec['вызовы']), 'вызовов инструментов': rec['использовано вызовов инструментов'],
-               'проверок': sum(1 for s in snaps if not s.get('итоговый')), 'токены': {k: sum(v[k] for v in rec['вызовы']) for k in P.FIELDS}, 'секунд': rec['секунд'],
+               'проверок': sum(1 for s in snaps if not s.get('итоговый')), 'перезапусков контейнера': live['перезапусков'], 'токены': {k: sum(v[k] for v in rec['вызовы']) for k in P.FIELDS}, 'секунд': rec['секунд'],
                'открытые': [sum(last['открытые']), len(last['открытые'])], 'закрытые': [sum(last['закрытые']), len(last['закрытые'])], 'сломано старых': broke, 'старые закрытые': {n: [sum(v), len(v)] for n, v in old.items()},
                'решено': all(last['закрытые']) and not any(broke.values()), 'виды промахов': dict(kinds), 'кривая': [[sum(s['открытые']) / len(s['открытые']), sum(s['закрытые']) / len(s['закрытые'])] for s in snaps], 'строки': delta(before, after)}
         full = {**row, 'прогон': rec, 'снимки': [{k: v for k, v in s.items() if k != 'файлы'} for s in snaps], 'код': after}
@@ -172,7 +182,7 @@ class Bench:
         """Цепочка: программы перевариваются по одной, каждая - свежим счётом модели; тело переходит дальше как есть, даже если примеры прошли не все."""
         body = {'BODY.md': '# Map of the shared library\n', 'common/__init__.py': '', 'commands/README': 'One file for each command.\n'}; seen = {}
         for k, p in enumerate(order):
-            rid = f'build-{group}-r{r}-{k + 1}-{p}'; done = order[:k]
+            rid = f'build-{LATIN[group]}-r{r}-{k + 1}-{p}'; done = order[:k]
             with tempfile.TemporaryDirectory(prefix='onion-') as ws:
                 os.chmod(ws, 0o755); put(f'{ws}/body', body); put(f'{ws}/source/{p}', self.source(p))
                 put(ws, {f'docs/{q}.txt': docs(q) for q in [*done, p]}); put(ws, {f'examples/{q}.txt': J.examples(self.cases(q)['открытые'], q) for q in [*done, p]})
@@ -182,7 +192,7 @@ class Bench:
             src = {f'{q}/{f}': s for q in order[:k + 1] for f, s in self.source(q).items()}
             state = {'набор': group, 'повтор': r, 'порядок': order, 'готово': k + 1, 'тело': body, 'закрытые': seen, 'дословно из исходников': verbatim(body, src), 'строк тела': sum(map(len, loc(body).values())),
                      'строк common': sum(len(v) for f, v in loc(body).items() if f.startswith('common/')), 'строк исходников': sum(map(len, loc(src).values()))}
-            os.makedirs(self.a.out + '/bodies', exist_ok=True); open(f'{self.a.out}/bodies/{group}-r{r}-{k + 1}.json.xz', 'wb').write(lzma.compress(json.dumps(state, ensure_ascii=False).encode()))
+            os.makedirs(self.a.out + '/bodies', exist_ok=True); open(f'{self.a.out}/bodies/{LATIN[group]}-r{r}-{k + 1}.json.xz', 'wb').write(lzma.compress(json.dumps(state, ensure_ascii=False).encode()))
             if row['конец'] in ('кошелёк', 'сбой API'): return
 
     def scratch(self, p, r):
@@ -202,7 +212,7 @@ class Bench:
                 self.job(rid, 'join', ADAPTER.format(four=names, mods='; '.join(f'{q}: {MODULES[q]}' for q in four), name=name, spec=text), ws, ['programs', 'docs', 'examples'], 'orig', 'orig', {}, 'adapter',
                          lambda n: ['python3', f'/work/adapter/{alias(n)}.py'], t, [], None, meta)
             else:
-                state = json.loads(lzma.open(f'{self.a.bodies}/bodies/{group}-r{r}-4.json.xz').read()); put(f'{ws}/body', state['тело'])
+                state = json.loads(lzma.open(f'{self.a.bodies}/bodies/{LATIN[group]}-r{r}-4.json.xz').read()); put(f'{ws}/body', state['тело'])
                 put(ws, {f'examples/{q}.txt': J.examples(self.cases(q)['открытые'], q) for q in four})
                 self.job(rid, 'join', INBODY.format(four=names, name=name, spec=text), ws, ['docs', 'examples'], 'libs', 'libs', {'PYTHONPATH': '/work/body'}, 'body',
                          lambda n: ['python3', f'/work/body/commands/{alias(n)}.py'], t, four, state['закрытые'], meta)
@@ -240,7 +250,8 @@ def main():
             for _, t in part:
                 br = a.branches.split(','); rng.shuffle(br); work += [(b.join, t, x, r + 1) for x in br]
     with cf.ThreadPoolExecutor(a.threads) as ex: list(ex.map(lambda w: b.guard(*w), work))
-    print('потрачено', round(b.purse.spent, 4), 'прогонов', len(b.rows), 'сбоев стенда', b.errors)
+    json.dump(J.FELL, open(a.out + '/judge_fell.json', 'w'), ensure_ascii=False)
+    print('потрачено', round(b.purse.spent, 4), 'прогонов', len(b.rows), 'сбоев стенда', b.errors, 'падений судьи', len(J.FELL), J.FELL[:3])
     if b.errors: sys.exit(3)
 
 
