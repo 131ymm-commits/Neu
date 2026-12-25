@@ -57,6 +57,7 @@ eq(h['L0'], {'own': 12 + 2, 'test': 4, 'layout': 2, 'gen': 2}, 'размер д�
 eq(sorted(own(h)), sorted([5, 0, 1, 4, 2, 2, 1, 1, 0, 3]), 'добавлено по коммитам (слияние и правка после окна не в счёт)')
 eq(sum(new(h)), 5 + 0 + 1 + 1 + 0 + 2 + 1 + 1 + 0 + 3, 'новые строки: без переездов и отступов')
 eq(sum(c[4] for c in h['commits']), 3, 'тесты отдельно'); eq(sum(c[5] for c in h['commits']), 1, 'разметка отдельно'); eq([c[6] for c in h['commits']].count(1), 1, 'пометка ИИ')
+eq(sorted(c[0] for c in h['commits']), [-61, 1, 31, 62, 91, 122, 152, 153, 183, 397], 'дни от начала окна'); eq(sorted(c[3] for c in h['commits']), sorted([0, 0, 0, 3, 2, 0, 1, 0, 0, 2]), 'убранные строки')
 eq(h['строк_git'], 19 + 1, 'счёт git: те же строки и одна пустая')
 eq(h['строк_ветви'], 19 + 1 - 1, 'по шагам главной ветви: правка внутри боковой ветви (d2) не видна отдельно')
 eq(h['L1'], {'own': 14 + 5 + 1 + 1 + 1 + 3, 'test': 7, 'layout': 3, 'gen': 3}, 'размер после')
@@ -66,25 +67,33 @@ eq(h['roots'], [r.g('rev-list', '--max-parents=0', 'HEAD').strip()], 'корен
 eq(h['крупные'][0][1:], [5, A, 5], 'крупнейшая правка'); eq(min(c[0] for c in h['commits']) < 0, True, 'правка, сделанная до окна, но влитая в окне, в счёт идёт')
 
 # ------------------------------------------------------------ 2. трудные места разбора
-r = Repo('b'); r.commit('2023-01-10', {'a.py': nl('x = 1'), 'b.go': 'package main', 'c.rs': 'fn a() {}\r\nfn b() {}\r\n'})
+r = Repo('b'); r.commit('2023-01-10', {'bin0.py': b'\x00\n\x01\n', 'a.py': nl('x = 1'), 'b.go': 'package main', 'c.rs': 'fn a() {}\r\nfn b() {}\r\n'})
 r.commit('2024-01-01', {'a.py': nl('x = 1', '-- a', '++ b', '@@ -1 +1 @@', 'diff --git a/x b/x', '\x01oops', 'index 0..1'), 'b.go': 'package main\nvar q = 1', 'c.rs': 'fn a() {}\r\nfn b() {}\r\nfn c() {}\r\n'})
 r.commit('2024-02-01', {'имя с пробелом.py': nl('y = 2'), 'q"uote.py': nl('z = 3'), 'tab\tx.py': nl('w = 3'), 'empty.py': '', 'bin.py': b'\x00\x01\n\xff\xfe\n'})
 r.commit('2024-03-01', {'a.py': 'x = 1'}); r.commit('2024-04-01', {'.gitattributes': '*.py -diff\n'}, rm=['b.go'])
-h = H.history(r.bare()); eq(own(h), [6 + 2 + 1, 1 + 1 + 1, 1, 0], 'строки, похожие на разметку правки, конец без перевода строки, CRLF, имена с пробелом, кавычкой, табуляцией; двоичный файл не в счёт')
+h = H.history(r.bare()); eq(h['L0'], {'own': 1 + 1 + 2}, 'двоичный файл не входит и в размер'); eq(own(h), [6 + 2 + 1, 1 + 1 + 1, 1, 0], 'строки, похожие на разметку правки, конец без перевода строки, CRLF, имена с пробелом, кавычкой, табуляцией; двоичный файл не в счёт')
 
 # ------------------------------------------------------------ 3. границы: нет правок, нет истории, размер
 r = Repo('c'); r.commit('2023-01-10', {'a.py': nl('x = 1', 'y = 2')}); h = H.history(r.bare()); eq((own(h), h['Ly'], h['строк_git']), ([], [2, 2, 2, 2], 0), 'программа без правок даёт ноль, а не выпадает')
-eq(H.history(r.bare(), lo=3).get('размер_не_тот'), True, 'меньше нижней границы'); eq(H.history(r.bare(), hi=1).get('размер_не_тот'), True, 'больше верхней')
+eq(H.history(r.bare(), lo=3).get('размер_не_тот'), True, 'меньше нижней границы'); eq(H.history(r.bare(), hi=1).get('размер_не_тот'), True, 'больше верхней'); eq(H.history(r.bare(), lo=2, hi=2).get('размер_не_тот'), None, 'сами границы подходят')
 r = Repo('d'); r.commit('2023-12-01', {'a.py': nl('x = 1')})
 try: H.history(r.bare()); eq(1, 0, 'программа моложе окна должна отсеяться')
 except ValueError as e: eq('нет истории' in str(e), True, 'программа моложе окна')
+
+r = Repo('f'); r.commit('2023-01-10', {'a.py': nl('x = 1'), 'g.py': nl('# auto-generated', 'q = 1'), 'src/std/m.rs': nl('fn a() {}')}); r.g('checkout', '-q', '-b', 'side'); r.commit('2023-11-20', {'b.py': nl('y = 1', 'y = 2', 'y = 3')})
+r.g('checkout', '-q', 'main'); r.g('merge', '-q', '--no-ff', '-m', 'merge', 'side', date='2024-01-05'); r.commit('2024-02-01', {'g.py': nl('q = 1', 'q = 2'), 'new': nl('#!/bin/bash', 'echo 1'), 'src/std/m.rs': nl('use std::fs::File;', 'fn a() {}')}); q = r.bare(); h = H.history(q)
+eq(own(h), [3, 2 + 1], 'боковая ветвь новее главной цепочки: «до» берётся с главной; порождённое на любом конце - не своё; новый скрипт без расширения - своё'); eq(h['L0'], {'own': 1 + 1, 'gen': 2}, 'размер: порождённое отдельно'); eq(h['syms'], ['std::fs'], 'std - внешнее, даже если есть папка std')
+N, H.numstat = H.numstat, lambda *a: N(*a) + 1
+try: H.history(q); eq(1, 0, 'расхождение двух счётов обязано остановить')
+except RuntimeError as e: eq('разошлись' in str(e), True, 'расхождение двух счётов замечено')
+H.numstat = N
 
 # ------------------------------------------------------------ 4. версии и новые имена
 r = Repo('e'); K1 = ['package org.we.app', 'import android.os.Bundle', 'import org.we.app.util.Z', 'class A {', '}']
 r.commit('2023-01-10', {A: nl(*K1), 'app/build.gradle.kts': G(33, '2.5.1')})
 r.commit('2024-01-01', {'app/build.gradle.kts': G(33, '2.5.9')})                                                                # только третья цифра
 r.commit('2024-02-01', {'app/build.gradle.kts': G(34, '2.6.0'), A: nl(K1[0], 'import android.os.Bundle', 'import androidx.room.Room', 'import org.we.lib.Q', K1[2], 'class A {', '  val db = Room.build(Bundle())', '  val z = 1', '}')})
-r.commit('2024-03-01', {A: nl(K1[0], 'import android.os.Bundle', 'import androidx.room.Room', 'import org.we.lib.Q', K1[2], 'class A {', '  val db = Room.build(Bundle())', '  val z = 1', '  val y = Room.other()', '}')})
+r.commit('2024-03-01', {'app/src/main/java/org/we/app/Q.kt': nl('package org.we.app', 'import android.os.Bundle'), A: nl(K1[0], 'import android.os.Bundle', 'import androidx.room.Room', 'import org.we.lib.Q', K1[2], 'class A {', '  val db = Room.build(Bundle())', '  val z = 1', '  val y = Room.other()', '}')})
 h = H.history(r.bare())
 eq(h['bumps'], [[1, 'androidx.room:room-runtime', [2, 5, 9], [2, 6, 0]], [1, 'sdk:compile', [33, 0, 0], [34, 0, 0]]], 'подъёмы версий')
 eq((h['syms'], h['first'], h['sym0']), (['androidx.room.Room'], [1], ['android.os.Bundle']), 'новое внешнее имя; свои пакеты (org.we) не в счёт')
@@ -107,7 +116,7 @@ eq(d('Cargo.toml', '[package]\nname="x"\nversion="1.0.0"\nedition="2021"\n[depen
 eq(d('go.mod', 'module github.com/a/b\n\ngo 1.21\n\nrequire (\n\tgithub.com/spf13/cobra v1.8.0\n\tgolang.org/x/sys v0.15.0 // indirect\n)'), {'go': (1, 21, 0), 'github.com/spf13/cobra': (1, 8, 0), 'golang.org/x/sys': (0, 15, 0)}, 'go.mod')
 eq(d('pubspec.yaml', 'name: x\nversion: 1.0.0+3\nenvironment:\n  sdk: ">=3.0.0"\ndependencies:\n  flutter:\n    sdk: flutter\n  http: ^1.1.0\ndev_dependencies:\n  lints: 3.0.0'), {'http': (1, 1, 0), 'lints': (3, 0, 0)}, 'pubspec.yaml')
 eq(d('package.json', '{"name":"x","version":"9.0.0","dependencies":{"react":"^18.2.0"},"devDependencies":{"typescript":"~5.3.2","a":"workspace:*"}}'), {'react': (18, 2, 0), 'typescript': (5, 3, 2)}, 'package.json')
-eq(d('pyproject.toml', '[project]\nname="x"\ndependencies=["rich>=13.7","click"]\n[tool.poetry.dependencies]\npython="^3.10"'), {'rich': (13, 7, 0), 'python': (3, 10, 0)}, 'pyproject.toml'); eq(d('Cargo.toml', 'сломано = = 1'), {}, 'сломанный файл не роняет счёт')
+eq(d('pyproject.toml', '[project]\nname="x"\ndependencies=["rich>=13.7","click"]\n[tool.poetry.dependencies]\npython="^3.10"'), {'rich': (13, 7, 0), 'python': (3, 10, 0)}, 'pyproject.toml'); eq(d('Cargo.toml', 'сломано = = 1'), {}, 'сломанный файл не роняет счёт'); eq([d('build.gradle', f'classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:{a}"\nimplementation "org.jetbrains.kotlin:kotlin-stdlib:{b}"') for a, b in (('1.9.0', '1.8.0'), ('1.8.0', '1.9.0'))], [{'kotlin': (1, 9, 0)}] * 2, 'две версии одной вещи: берётся старшая')
 eq(H.bumps({'a': (1, 0, 0), 'b': (1, 2, 0), 'c': (2, 0, 0), 'd': (1, 0, 0)}, {'a': (1, 0, 5), 'b': (1, 3, 0), 'c': (1, 9, 0), 'e': (1, 0, 0)}), [('b', (1, 2, 0), (1, 3, 0))], 'подъём: растёт первая или вторая цифра')
 I = dict(pk={'com.me'}, man={'github.com/me/tool', 'mypkg'}, fs={'util'})
 for g, l, w in [('jvm', 'import androidx.room.Room', ['androidx.room.Room']), ('jvm', 'import static org.junit.Assert.assertEquals;', ['org.junit.Assert']), ('jvm', 'import androidx.compose.material3.*', ['androidx.compose.material3.*']), ('jvm', 'import a.b.C as D', ['a.b.C']), ('jvm', 'import com.me.x.Y', []),
@@ -115,6 +124,6 @@ for g, l, w in [('jvm', 'import androidx.room.Room', ['androidx.room.Room']), ('
                 ('rust', 'use serde::{Deserialize, Serialize};', ['serde']), ('rust', 'pub(crate) use std::fs::File;', ['std::fs']), ('rust', 'use crate::x;', []), ('rust', 'use util::x;', []), ('py', 'from rich.table import Table', ['rich']), ('py', 'from .x import y', []), ('py', 'import util', []),
                 ('js', "import {x} from '@scope/pkg/deep'", ['@scope/pkg']), ('js', "const fs = require('node:fs/promises')", ['fs']), ('js', "import a from './b'", []), ('js', "import a from 'mypkg'", []), ('dart', "import 'package:http/http.dart';", ['http']), ('dart', "import 'dart:io';", ['dart:io']), ('dart', "import 'package:mypkg/a.dart';", []),
                 ('c', '#include <curl/curl.h>', ['curl/curl.h']), ('c', '#include "x.h"', []), ('rb', "require 'json'", ['json'])]: eq(H.imports(g, l, I), w, f'ввоз {g}: {l}')
-for t, w in [('x\n\nCo-Authored-By: Claude <a@b>', 1), ('🤖 Generated with [Claude Code](x)', 1), ('Co-authored-by: Copilot <x@y>', 1), ('Co-authored-by: Ivan <x@y>', 0), ('fix cursor position', 0), ('add gemini support', 0)]: eq(int(bool(H.AI.search(t))), w, 'пометка ИИ: ' + t[:30])
-e = H.env(); eq([k for k in e if 'TOKEN' in k or 'KEY' in k], [], 'ключи не передаются git')
+for t, w in [('x\n\nCo-Authored-By: Claude <a@b>', 1), ('🤖 Generated with [Claude Code](x)', 1), ('Co-authored-by: Copilot <x@y>', 1), ('Co-authored-by: Ivan <x@y>', 0), ('fix cursor position', 0), ('add gemini support', 0), ('drop the text generated with claude', 0)]: eq(int(bool(H.AI.search(t))), w, 'пометка ИИ: ' + t[:30])
+os.environ.update(X_TOKEN='1', X_API_KEY='1'); e = H.env(); eq([k for k in e if 'TOKEN' in k or 'KEY' in k], [], 'ключи не передаются git')
 shutil.rmtree(TMP); print('всё сошлось:', n_ok, 'сверок')

@@ -5,6 +5,7 @@ import collections, json, lzma, os, sys
 import numpy as np
 
 MIN_S, MAX_CLI, MIN_SET, MATES, DRAWS, BOOT, SEED, LO, HI, Z = 500, 20_000, 8, 7, 100, 2000, 20261225, 3.0, 13.0, 1.96
+MIN_SET, MATES = int(os.environ.get('O00B_MIN_SET', MIN_SET)), int(os.environ.get('O00B_MATES', MATES))      # меньше - только в пробе
 LIVE_FROM = 1735689600                       # 01.01.2025: живая программа командной строки имеет правку не раньше (для Android - пометка каталога)
 YEAR_ENDS = [366, 731]                       # дни от начала окна: 01.12.2024 и 01.12.2025
 VARIANTS = ['все', 'новые', 'шаги главной ветви', 'итоговая разница', 'без правок больше половины программы', 'темп последнего года ×3', 'с разметкой экранов', 'с тестами']
@@ -51,13 +52,13 @@ def wmedian(x, w):
     c = np.cumsum(w, 1); n = c[:, -1:]; lo = (c > (n - 1) // 2).argmax(1); hi = (c > n // 2).argmax(1); return (x[lo] + x[hi]) / 2
 
 def summaries(num, den, sets, W):
-    """две сводки: медиана по наборам (сумма добавленного на сумму размеров) и медиана по программам; точка и повторы бутстрепа"""
+    """три сводки: медиана по наборам (в наборе - сумма добавленного на сумму размеров), медиана по программам, все программы вместе; точка и повторы бутстрепа"""
     num, den = np.asarray(num, float), np.asarray(den, float); M = np.zeros((len(sets), len(num))); [M.__setitem__((k, s), 1) for k, s in enumerate(sets)]
     ok = den > 0; r = np.where(ok, num / np.where(ok, den, 1), 0); o = np.flatnonzero(ok)[np.argsort(r[ok], kind='stable')]
     with np.errstate(invalid='ignore', divide='ignore'):
         P = (M @ num) / (M @ den); B = (W * num) @ M.T / ((W * den) @ M.T)
         a = (float(np.median(P)), np.nanmedian(B, 1)) if len(sets) else (float('nan'), np.full(len(W), np.nan))
-    return a, (float(np.median(r[ok])), wmedian(r[o], W[:, o])), P
+    return a, (float(np.median(r[ok])), wmedian(r[o], W[:, o])), (float(num[ok].sum() / den[ok].sum()), (W @ (num * ok)) / (W @ den)), P
 
 def interval(pt, reps, log=True):
     """точка ± 1,96 стандартного отклонения повторов; для отношений - в логарифмах (решение CLAUDE.md, M4)"""
@@ -67,7 +68,7 @@ def interval(pt, reps, log=True):
     d = Z * np.log(reps).std(ddof=1); return [pt, float(pt * np.exp(-d)), float(pt * np.exp(d))]
 
 def verdict(top, low):
-    """правило чтения, назначенное до данных. top, low - пары сводок (по наборам, по программам), каждая [точка, низ, верх]"""
+    """правило чтения, назначенное до данных. top, low - сводки (по наборам, по программам, все вместе), каждая [точка, низ, верх]"""
     if all(x[2] is not None and x[2] < LO for x in top): return 'закрыт'
     if all(x[1] is not None and x[1] > HI for x in low): return 'правдоподобен'
     return 'решает цена переваривания'
@@ -127,7 +128,7 @@ def study(kind, All, rng):
     W = np.zeros((BOOT, n)); W[:, lv] = rng.multinomial(len(lv), np.full(len(lv), 1 / len(lv)), BOOT); WA = rng.multinomial(n, np.full(n, 1 / n), BOOT).astype(float); one = np.array(live, float)
     S = list(sets.values()); out['наборов'] = len(S); out['верх'] = {}
     def both(num, den, W=W, keep=one, log=True, T=S):
-        num, den = np.asarray(num, float), np.asarray(den, float) * keep; a, b, P = summaries(num, den, T, W); return dict(по_наборам=interval(*a, log), по_программам=interval(*b, log)), P
+        num, den = np.asarray(num, float), np.asarray(den, float) * keep; a, b, t, P = summaries(num, den, T, W); return dict(по_наборам=interval(*a, log), по_программам=interval(*b, log), все_вместе=interval(*t, log)), P
     for v in VARIANTS:
         out['верх'][v], P = both([p[0][v][0] for p in pr], [p[0][v][1] for p in pr])
         if v == 'все': RP = P
@@ -162,14 +163,14 @@ def study(kind, All, rng):
             if not S or not all(sel): continue
             (p0, z0), (p1, z1) = frac(np.ones((1, n))), frac(W); res[who] = dict(доля=interval(float(np.nanmedian(p0)), np.nanmedian(p1, 0), False), размеров=interval(float(np.nanmedian(z0)), np.nanmedian(z1, 0), False), _p=(p0, p1))
             if who == 'того же назначения':
-                x = np.array([np.mean([mates[p, i][k] for p, s in sets.items() if i in s]) / den[i] for i in used]); o = np.argsort(x, kind='stable'); res[who]['размеров_по_программам'] = interval(float(np.median(x)), wmedian(x[o], W[:, np.array(used)[o]]), False)
+                u = np.array(used); m = np.array([np.mean([mates[p, i][k] for p, s in sets.items() if i in s]) for i in used]); x = m / den[u]; o = np.argsort(x, kind='stable'); res[who]['размеров_по_программам'] = interval(float(np.median(x)), wmedian(x[o], W[:, u[o]]), False); res[who]['размеров_все_вместе'] = interval(float(m.sum() / den[u].sum()), (W[:, u] @ m) / (W[:, u] @ den[u]), False)
                 for (p, s), x, y in zip(sets.items(), p0[:, 0], z0[:, 0]): table[p][k] = dict(доля=float(x), размеров=float(y))
         if 'того же назначения' in res and 'других назначений' in res:
             a, b = res['того же назначения']['_p'], res['других назначений']['_p']; res['разность долей'] = interval(float(np.nanmedian(a[0] - b[0])), np.nanmedian(a[1] - b[1], 0), False)
         [x.pop('_p', None) for x in res.values() if isinstance(x, dict)]; out['общее'][k] = res
     if S: out['строк_с_новым_именем'] = float(np.median([sum(mates[p, i]['имена_всего'] for i in s) / max(1, num[s].sum()) for p, s in sets.items()]))
     low = out['общее']['версии'].get('того же назначения') or {}; none = [None] * 3
-    out['правило'] = verdict([out['верх']['все']['по_наборам'], out['верх']['все']['по_программам']], [low.get('размеров', none), low.get('размеров_по_программам', none)]) if S else 'наборов нет'; out['наборы'] = dict(sorted(table.items(), key=lambda t: -t[1]['верх']))
+    out['правило'] = verdict(list(out['верх']['все'].values()), [low.get(q, none) for q in ('размеров', 'размеров_по_программам', 'размеров_все_вместе')]) if S else 'наборов нет'; out['наборы'] = dict(sorted(table.items(), key=lambda t: -t[1]['верх']))
     # самые частые общие перемены: в скольких семьях
     fams = lambda I: len({fam[i] for i in I if live[i]}); jump = {k: fams({x[0] for x in L}) for k, L in sh.by.items()}
     out['частые_подъёмы'] = [[k, v] for k, v in sorted(jump.items(), key=lambda t: (-t[1], t[0]))[:40]]; grp = collections.defaultdict(set)
@@ -186,6 +187,7 @@ if __name__ == '__main__':
         X = sorted((r for r in A if r['kind'] == k), key=lambda r: r['n'])
         if X: res[k], tab[k] = study(k, X, rng)
     json.dump(res, open(os.path.join(O, 'summary.json'), 'w'), ensure_ascii=False, indent=1); json.dump(tab, open(os.path.join(O, 'programs.json'), 'w'), ensure_ascii=False, indent=0)
+    print('постоянные:', dict(MIN_S=MIN_S, MAX_CLI=MAX_CLI, MIN_SET=MIN_SET, MATES=MATES, DRAWS=DRAWS, BOOT=BOOT, SEED=SEED, LO=LO, HI=HI))
     for k, x in res.items():
         print('=====', k, {q: x.get(q) for q in ('программ_взято', 'в_разборе', 'живых', 'наборов', 'правило')})
         for v, y in x.get('верх', {}).items(): print(f'{v:40s}', *(f'{a}: ' + ' '.join('-' if z is None else f'{z:.2f}' for z in b) for a, b in y.items()), sep=' | ')
