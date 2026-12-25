@@ -105,23 +105,30 @@ def posthoc(root, tab, r):
 
 
 def council(root, tab):
-    """Числа, появившиеся после совета 100: posthoc4 — проверка его замечаний одним кодом; archive — закрывающая проверка по правилу ARCHIVE-CHECK.md."""
+    """Числа, появившиеся после совета 100: posthoc4 — проверка его замечаний одним кодом; posthoc5 — уверенность по ответу на прямой вопрос; archive — закрывающая
+    проверка по правилу ARCHIVE-CHECK.md."""
     with open(os.path.join(root, 'elephant02_posthoc4', 'posthoc4.json'), encoding='utf-8') as f:
         d = json.load(f)
     with open(os.path.join(root, 'elephant02_archive', 'archive.json'), encoding='utf-8') as f:
         w = json.load(f)
+    with open(os.path.join(root, 'elephant02_posthoc5', 'posthoc5.json'), encoding='utf-8') as f:
+        v = json.load(f)
     a, b = d['const']['без фразы'], d['const']['с верной фразой']
     kw = dict(one=num(d['one'], 3), one_b=num(a['one'], 3), one_told=num(b['one'], 3), now_one=num(a['own_minus_one']['diff'], 3), told_one=num(b['own_minus_one']['diff'], 3), told_one_ci=span(b['own_minus_one']['ci'], 3),
               one_code=num(a['one_minus_code']['diff'], 3), one_code_ci=span(a['one_minus_code']['ci'], 3), one_share=num(a['share_of_code_gain']), add_shift=num(d['add']['shift'], 3), add_b=num(d['add']['plus'], 3), add_told=num(d['add']['told'], 3),
               half_want=num(d['half']['believed'], 3), half_seen=sgn(d['half']['seen']['diff'], 3), half_ci=span(d['half']['seen']['ci'], 3), half_diff=num(d['half']['diff']['diff'], 3), half_diff_ci=span(d['half']['diff']['ci'], 3))
     for k in ('pooled', 'order', 'link', 'own'):
         kw.update({f'lv_{k}': num(d['level']['at_' + k]['diff'], 3), f'lvci_{k}': span(d['level']['at_' + k]['ci'], 3)})
-    kw.update(tw_order=num(d['level']['twins']['order']), tw_link=num(d['level']['twins']['link']))
-    t = ['| Папка, тыс. токенов | Одно число | Код | Председатель | Одно число − код (95 %) | Узнано разрезов: связи разрезаны, целы | Слов if и unless: связи разрезаны, целы |', '|---|---|---|---|---|---|---|']
+    kw.update(tw_order=num(d['level']['twins']['order']), tw_link=num(d['level']['twins']['link']), qu_b=num(v['brier']['ask'], 3), qu_thr=num(v['pilot']['threshold'], 3), qu_pilot=num(v['pilot']['right']), qu_order=num(v['known']['order']),
+              qu_link=num(v['known']['link']), qu_one=num(v['one_minus_ask']['diff'], 3), qu_one_ci=span(v['one_minus_ask']['ci'], 3))
+    x = d['level']['at_pooled']
+    at = next(i for i, s in enumerate(tab['t7']) if 'и так выше' in s)
+    tab['t7'].insert(at + 1, f"| то же, с поправкой ещё и на шум исходного уровня (разбор после теста) | {sgn(x['diff'], 3)} ({span(x['ci'], 3)}) | не исключено |")
+    t = ['| Папка, тыс. токенов | Одно число | Код | Председатель | Одно число − код (95 %) | Узнано разрезов: разрезаны / целы | Слов if и unless: разрезаны / целы |', '|---|---|---|---|---|---|---|']
     for k, size in (('S', '8, здесь выбран порог'), ('L', '89'), ('XL', '329')):
         x = w[k]
         z, n, u = x['one_minus_code'], x['known'], x['cue']
-        t.append(f"| {size} | {num(x['brier']['one'], 3)} | {num(x['brier']['code'], 3)} | {num(x['brier']['chair'], 3)} | {sgn(z['diff'], 3)} ({span(z['ci'], 3)}) | {num(n['order'])}, {num(n['link'])} | {num(u['order']['mean'], 0)}, {num(u['link']['mean'], 0)} |")
+        t.append(f"| {size} | {num(x['brier']['one'], 3)} | {num(x['brier']['code'], 3)} | {num(x['brier']['chair'], 3)} | {sgn(z['diff'], 3)} ({span(z['ci'], 3)}) | {num(n['order'])} / {num(n['link'])} | {num(u['order']['mean'], 0)} / {num(u['link']['mean'], 0)} |")
         kw.update({f'ar_{k}': sgn(z['diff'], 3), f'arci_{k}': span(z['ci'], 3), f'ark_{k}_order': num(n['order']), f'ark_{k}_link': num(n['link']), f'arauc_{k}': num(x['auc'], 3),
                    **{f'arw_{k}_{c}': f"{num(u[c]['mean'], 0)} (от {u[c]['low']} до {u[c]['high']})" for c in u}, **{f'arch_{k}': sgn(x['chair_minus_one']['diff'], 3), f'archci_{k}': span(x['chair_minus_one']['ci'], 3)}})
         if k in w['clean']:
@@ -186,9 +193,9 @@ def main():
         f.write(text)
     with open(os.path.join(HERE, 'report_numbers.json'), 'w', encoding='utf-8') as f:
         root = os.path.dirname(os.path.abspath(a.job))
-        raw = {k: json.load(open(os.path.join(root, 'elephant02_' + k, k + '.json'), encoding='utf-8')) for k in ('posthoc', 'posthoc2', 'posthoc3', 'posthoc4', 'archive')}
+        raw = {k: json.load(open(os.path.join(root, 'elephant02_' + k, k + '.json'), encoding='utf-8')) for k in ('posthoc', 'posthoc2', 'posthoc3', 'posthoc4', 'posthoc5', 'archive')}
         said = {k: float(str(v).replace('−', '-').replace('+', '').replace(',', '.')) for k, v in kw.items() if re.fullmatch(r'[+−]?\d+(,\d+)?', str(v))}
-        json.dump(dict(note='Собрано make_report.py из json раннера: gha_out/elephant02_analyze, elephant02_posthoc, elephant02_posthoc2, elephant02_posthoc3, elephant02_posthoc4, elephant02_archive; text — как напечатано, printed — то же числом', text={k: kw[k] for k in sorted(kw)}, printed=said,
+        json.dump(dict(note='Собрано make_report.py из json раннера: gha_out/elephant02_analyze, elephant02_posthoc, elephant02_posthoc2, elephant02_posthoc3, elephant02_posthoc4, elephant02_posthoc5, elephant02_archive; text — как напечатано, printed — то же числом', text={k: kw[k] for k in sorted(kw)}, printed=said,
                        odds={k: odds(q) for k, q in r['tests'].items()}, **{k: r[k] for k in ('n', 'planned', 'tests', 'verdicts', 'cells', 'more', 'calls')}, **raw), f, ensure_ascii=False, indent=1)
     print('собрано; меток', len(used))
 
