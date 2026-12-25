@@ -61,11 +61,17 @@ def main():
             kw.update({f'n_{k}': f"{s['solved_n']} из {s['n']}", f'solved_{k}': num(s['solved']), f'conf_{k}': num(s['conf']), f'self_{k}': num(s['selfdec']),
                        f'ioi_{k}': num(s['ioi']), f'brier_{k}': num(s['brier'], 3), f'cost_{k}': num(s['cost'], 3), f'out_{k}': str(round(s['out'] / 1000)),
                        f'right_{k}': num(s['conf_right']), f'wrong_{k}': num(s['conf_wrong']), f'exact_{k}': num(s['exact'], 1),
-                       f'leak_{k}': num(s['leak']['value']) if s['leak'] else '—', f'leakci_{k}': span(s['leak']['ci']) if s['leak'] else '—'})
+                       f'leak_{k}': num(s['leak']['value']) if s['leak'] else '—', f'leakci_{k}': span(s['leak']['ci']) if s['leak'] else '—',
+                       f'base_{k}': num(s['base'], 3), f'selfci_{k}': span(s['self_ci']), f'gap_{k}': num(s['gap'], 0), f'gaptrue_{k}': num(s['gap_true'], 0), f'corr_{k}': num(s['gap_corr']),
+                       f'short_{k}': num(s['solved_short']), f'long_{k}': num(s['solved_long']), f'outmin_{k}': str(round(s['out_range'][0] / 1000)), f'outmax_{k}': str(round(s['out_range'][1] / 1000)),
+                       f'over_{k}': 'завышает себя' if s['self_ci'][0] > 0 else 'недооценивает себя' if s['self_ci'][1] < 0 else 'завышения не показано'})
             if 'any_right' in s:
                 kw.update({f'any_{k}': num(s['any_right']), f'copy_{k}': num(s['copies_right'])})
     for k, q in {**tests, **r['same']}.items():
-        kw.update({f'd_{k}': num(q['diff']), f'ci_{k}': span(q['ci']), f'p_{k}': pval(q['p']), f'mark_{k}': q['mark'], f'ratio_{k}': num(q['cost_a'] / q['cost_b'], 1)})
+        kw.update({f'd_{k}': num(q['diff']), f'ci_{k}': span(q['ci']), f'p_{k}': pval(q['p']), f'mark_{k}': q['mark'], f'ratio_{k}': num(q['cost_a'] / q['cost_b'], 1),
+                   f'dearer_{k}': num(q['cost_b'] / q['cost_a'], 1), f'rbase_{k}': num(q['base_a'] / q['base_b']), f'rout_{k}': num(q['out_a'] / q['out_b'])})
+        if q['measure'] == 'selfdec':
+            kw.update({f'ps_{k}': num(q['part_solved']), f'pc_{k}': num(q['part_conf']), f'sa_{k}': num(q['self_a']), f'sb_{k}': num(q['self_b'])})
         if 'p_holm' in q:
             kw[f'h_{k}'] = pval(q['p_holm'])
     for k, q in r['more'].items():
@@ -101,6 +107,15 @@ def main():
             t.append(f"| {q['name']} ({q['hyp']}) | {CELL[q['cell']]}: {ARM[q['a']]} > {ARM[q['b']]}, {M[q['measure']]} | {num(x['diff'])} ({span(x['ci'])}) | {pval(x['p'])} | "
                      f"{pval(x['p_holm'])} | **{x['mark']}** | {x['loo']['mark'] if x['loo'] else '—'} | {num(x['cost_a'], 3)} / {num(x['cost_b'], 3)} |")
     tab['tests'] = t
+    t = ['| № | Разность | из неё «решено» | из неё уверенность | первая ветвь: уверенность − решено (95 %) | Брайер: первая / вторая |', '|---|---|---|---|---|---|']
+    tab['parts'] = t + [f"| {k} | {num(x['diff'])} | {num(x['part_solved'])} | {num(x['part_conf'])} | {num(x['self_a'])} ({span(x['self_ci_a'])}) | {num(x['brier_a'], 3)} / {num(x['brier_b'], 3)} |"
+                        for k, x in tests.items() if x['measure'] == 'selfdec']
+    t = ['| Папка, ветвь | по CLI, $ | по базовой ставке, $ | выход, тыс. токенов |', '|---|---|---|---|']
+    tab['price'] = t + [f"| {CELL[c]}, {ARM[arm]} | {num(cells[c][arm]['cost'], 3)} | {num(cells[c][arm]['base'], 3)} | {num(cells[c][arm]['out'] / 1000, 0)} |" for c in cells for arm in ARM if arm in cells[c]]
+    t = ['| Папка, ветвь | отрыв заявленный | истинный | связь с уверенностью |', '|---|---|---|---|']
+    tab['gap'] = t + [f"| {CELL[c]}, {ARM[arm]} | {num(cells[c][arm]['gap'], 0)} | {num(cells[c][arm]['gap_true'], 0)} | {num(cells[c][arm]['gap_corr'])} |" for c in cells for arm in ARM if arm in cells[c]]
+    v = r['tasks']['XL']['one:high']
+    tab['early'] = ['; '.join(f"{s} — {'да' if x['y'] else 'нет'}, {round(x['out'] / 1000)}" for s, x in sorted(v.items(), key=lambda kv: kv[1]['out'])) + '.']
     t = ['| Гипотеза | Вердикт |', '|---|---|']
     tab['verdicts'] = t + [f'| {h} | **{v}** |' for h, v in sorted(r['verdicts'].items(), key=lambda kv: (kv[0] == 'R', kv[0]))]
     for c, x in cells.items():

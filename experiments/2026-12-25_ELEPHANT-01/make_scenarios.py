@@ -9,8 +9,9 @@ least  — наименьший интересный эффект: предск�
 mid    — средний эффект: 0,90 против 0,65;
 rival  — всё наоборот: предсказания гипотез перевёрнуты, 0,65 против 0,90 (как часто опыт опровергнет меня);
 null90, null50 — разницы нет нигде, доля решённых 0,9 или 0,5: ложный уровень.
-Уверенность: в мире pilot — у каждой ветви своя, из пилота; в остальных мирах — одна на все ветви папки (средняя по ветвям пилота), иначе
-«разницы нет» не выполнялось бы для меры «уверенность − решено». Цена и разброс завышения во всех мирах — из пилота."""
+Уверенность. pilot — у каждой ветви своя, из пилота. least, mid, rival — у всех ветвей одна, равная доле решённых у лучшей: лучшая откалибрована, другая
+завышает себя ровно на разность долей, то есть самообман в этих мирах есть. null90 — 0,9: все откалиброваны; null50 — 0,8: все завышают себя одинаково,
+на 0,3 (условие метки «сама завышает себя» там ничего не отсекает). Цена и разброс завышения во всех мирах — из пилота."""
 import argparse
 import json
 import statistics as st
@@ -52,15 +53,14 @@ def main():
 
     flat = lambda x: {c: {arm: x for arm in arms} for c, arms in use.items()}
     zero = {c: {arm: [0.0, over[c][arm][1]] for arm in arms} for c, arms in use.items()}
-    common = {c: {arm: [round(st.mean(v[i] for v in conf[c].values()), 4) for i in (0, 1)] for arm in arms} for c, arms in use.items()}
-    base = dict(conf=common, cost=cost, rho=0.3)
+    base = dict(cost=cost, rho=0.3)
     (s1, o1), (s2, o2), (s3, o3) = shifted(1, 0.95, 0.80), shifted(-1, 0.90, 0.65), shifted(1, 0.90, 0.65)
     out = dict(pilot=dict(base, conf=conf, solve=solve, over=over, note='как в пилоте, доли сглажены (k + 1)/(n + 2)'),
-               least=dict(base, solve=s1, over=o1, note='наименьший интересный эффект: 0,95 против 0,80; завышение на 0,10 размаха'),
-               mid=dict(base, solve=s3, over=o3, note='средний эффект: 0,90 против 0,65'),
-               rival=dict(base, solve=s2, over=o2, note='всё наоборот: 0,65 против 0,90'),
-               null90=dict(base, solve=flat(0.9), over=zero, note='разницы нет, решено 0,9'),
-               null50=dict(base, solve=flat(0.5), over=zero, note='разницы нет, решено 0,5'))
+               least=dict(base, conf=flat([0.95, 0.95]), solve=s1, over=o1, note='наименьший интересный эффект: 0,95 против 0,80, уверенность 0,95 у всех'),
+               mid=dict(base, conf=flat([0.9, 0.9]), solve=s3, over=o3, note='средний эффект: 0,90 против 0,65, уверенность 0,90 у всех'),
+               rival=dict(base, conf=flat([0.9, 0.9]), solve=s2, over=o2, note='всё наоборот: 0,65 против 0,90, уверенность 0,90 у всех'),
+               null90=dict(base, conf=flat([0.9, 0.9]), solve=flat(0.9), over=zero, note='разницы нет, решено 0,9, уверенность 0,9'),
+               null50=dict(base, conf=flat([0.8, 0.8]), solve=flat(0.5), over=zero, note='разницы нет, решено 0,5, уверенность 0,8'))
     with open(a.out, 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     for k, x in out.items():
