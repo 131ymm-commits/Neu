@@ -7,12 +7,15 @@
 2. Что будет, если выбирать между двумя ветвями по заявленной уверенности.
 3. Видна ли ошибка по заявленному отрыву и по уверенности (AUROC: верный ответ получает большее число чаще неверного).
 4. Одна голова на очень длинной папке: где она сама сказала, что не посчитала (уверенность не выше 0,2), и где работала долго.
-5. Удаление участника: доли с интервалами по задачам."""
+5. Удаление участника: доли с интервалами по задачам.
+6. Объясняет ли заявленный отрыв разницу уверенности двух групп: разность при равном отрыве (прямая «уверенность ~ отрыв + группа» и сравнение внутри полос отрыва)."""
 import argparse
 import json
 import os
 import random
 import statistics as st
+
+import numpy as np
 
 import elephant_analyze as A
 import elephant_world as W
@@ -80,6 +83,25 @@ def main():
             res['signs'][f'{c}: {m}'] = dict(right=right, wrong=wrong, conf=auroc(p), conf_ci=boot(p, auroc, 3), small_gap=auroc(g), small_gap_ci=boot(g, auroc, 4),
                                              gap_right=st.median(x['gap'] for x in v if x['y'] and x['gap'] is not None), gap_wrong=st.median(x['gap'] for x in v if not x['y'] and x['gap'] is not None))
 
+    res['at_equal_gap'] = {}
+    band = (0, 15, 30, 60, 1e9)
+    for c in T:
+        ids = [i for i in sorted(T[c][O]) if T[c][O][i]['gap'] is not None and T[c][L][i]['gap'] is not None]
+        x = np.array([[[T[c][m][i]['gap'], T[c][m][i]['p']] for m in (O, L)] for i in ids], float)                 # задача × (поперёк, по связям) × (отрыв, уверенность)
+        def adj(v):
+            g, y, d = v[:, :, 0].ravel(), v[:, :, 1].ravel(), np.tile([1.0, 0.0], len(v))
+            return np.linalg.lstsq(np.column_stack([np.ones_like(g), g, d]), y, rcond=None)[0]
+        rng = np.random.default_rng(8)
+        reps = np.array([adj(x[rng.integers(0, len(x), len(x))]) for _ in range(min(REPS, 5000))])
+        b, rows = adj(x), []
+        for lo, hi in zip(band, band[1:]):
+            q = [x[(x[:, j, 0] >= lo) & (x[:, j, 0] < hi), j, 1] for j in (0, 1)]
+            rows.append([lo, len(q[0]), float(q[0].mean()) if len(q[0]) else None, len(q[1]), float(q[1].mean()) if len(q[1]) else None])
+        both = [k for k in rows if k[1] and k[3]]
+        w = [k[1] * k[3] / (k[1] + k[3]) for k in both]
+        res['at_equal_gap'][c] = dict(n=len(ids), raw=float((x[:, 0, 1] - x[:, 1, 1]).mean()), per_10=float(b[1] * 10), at_equal=float(b[2]), ci=[float(z) for z in np.quantile(reps[:, 2], [.025, .975])],
+                                      in_bands=float(np.average([k[2] - k[4] for k in both], weights=w)), bands=rows)
+
     one, link = T['XL'][H], T['XL'][L]
     ids, mid = sorted(one), st.median(x['out'] for x in one.values())
     parts = {'сказала, что не посчитала (уверенность не выше 0,2)': [i for i in ids if one[i]['p'] <= .2], 'остальные': [i for i in ids if one[i]['p'] > .2],
@@ -105,7 +127,7 @@ def main():
     for k, x in res.items():
         print('==', k)
         for n, q in x.items():
-            print(' ', n, json.dumps({i: (round(j, 3) if isinstance(j, float) else [round(z, 3) if isinstance(z, float) else z for z in j] if isinstance(j, list) else j) for i, j in q.items() if i != 'seeds'}, ensure_ascii=False))
+            print(' ', n, json.dumps({i: (round(j, 3) if isinstance(j, float) else [round(z, 3) if isinstance(z, float) else [round(y, 2) if isinstance(y, float) else y for y in z] if isinstance(z, list) else z for z in j] if isinstance(j, list) else j) for i, j in q.items() if i != 'seeds'}, ensure_ascii=False))
 
 
 if __name__ == '__main__':
