@@ -3,6 +3,6 @@
 set -euo pipefail
 OUT="$(realpath "$1")"; unset ANTHROPIC_API_KEY
 source experiments/2026-12-25_ONION-01/jobs/head.sh
-bash "$E/bench/images.sh" libs > /dev/null
+bash "$E/bench/images.sh" libs orig > /dev/null
 D=""; for d in onion01_micro; do [ -d "gha_out/$d" ] && D="$D gha_out/$d"; done; echo "папки:$D"
 python3 -B "$E/bench/own.py" "$OUT/own.json" $D
