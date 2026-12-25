@@ -45,6 +45,7 @@ def main():
     ap.add_argument('--config', required=True)
     ap.add_argument('--text', required=True)
     ap.add_argument('--out', required=True)
+    ap.add_argument('--posthoc', help='posthoc.json — разбор после просмотра итога')
     ap.add_argument('--keys', action='store_true')
     a = ap.parse_args()
     cfg, r, bets = load(HERE, a.config), load(a.job, 'results.json'), load(HERE, 'bets.json')
@@ -133,7 +134,8 @@ def main():
     t = ['| № | Метка | Вес, бит |', '|---|---|---|']
     for k, x in tests.items():
         b = bits(power[k].get('А', 0), alpha)
-        t.append(f"| {k} | {x['mark']} | {num(b[0] if x['mark'] in ('А', 'Б') else b[1], 1)}{' (против гипотезы)' if x['mark'] == 'Б' else ''} |")
+        w = '0 (по §3 не за и не против)' if ', но ' in x['mark'] else num(b[0] if x['mark'] in ('А', 'Б') else b[1], 1) + (' (против гипотезы)' if x['mark'] == 'Б' else '')
+        t.append(f"| {k} | {x['mark']} | {w} |")
     tab['weights'] = t
     t, score = ['| Ожидание до теста | Вероятность | Сбылось |', '|---|---|---|'], []
     for b in bets:
@@ -142,6 +144,38 @@ def main():
         t.append(f"| {b['text']} | {num(b['p'])} | {'да' if y else 'нет'} |")
     tab['bets'] = t
     kw.update(bets_n=len(bets), bets_yes=sum('| да |' in x for x in t), bets_brier=num(sum(score) / len(score), 3))
+    if a.posthoc:
+        h, lo = load(os.path.dirname(a.posthoc), os.path.basename(a.posthoc)), lambda v: f'от {num(v[0])} до {num(v[1])}'
+        q = h['conf']
+        t = ['| Папка | поперёк: уверенность / решено | по связям: уверенность / решено | разность уверенности (95 %) | права только группа по связям | из них увереннее та, что ошиблась |', '|---|---|---|---|---|---|']
+        tab['sure'] = t + [f"| {CELL[c]} | {num(q[c]['order'])} / {num(cells[c]['order:medium']['solved'])} | {num(q[c]['link'])} / {num(cells[c]['link:medium']['solved'])} | "
+                           f"{num(q[c]['diff'])} ({lo(q[c]['ci'])}) | {q[c]['only_link_right']} | {q[c]['order_surer_there']} |" for c in cells]
+        kw.update(ph_only=sum(q[c]['only_link_right'] for c in cells), ph_surer=sum(q[c]['order_surer_there'] for c in cells))
+        t = ['| Папка | берём ответ той группы, что увереннее | всегда группа по связям | хоть одна из двух права |', '|---|---|---|---|']
+        tab['pick'] = t + [f"| {CELL[c]} | {num(x['by_conf'])} | {num(x['second'])} | {num(x['any_right'])} |" for c in cells for x in [h['pick'][f'{c}: order:medium и link:medium']]]
+        x = h['pick']['XL: one:high и link:medium']
+        kw.update(pick_xl=num(x['by_conf']), pick_xl_any=num(x['any_right']))
+        t = ['| Ответы одной головы, очень длинная папка | задач | решила она | решила группа по связям | её выход (медиана), тыс. токенов |', '|---|---|---|---|---|']
+        tab['xlparts'] = t + [f"| {k} | {x['n']} | {x['one']} | {x['link']} | {num(x['out'] / 1000, 0)} |" for k, x in h['xl'].items()]
+        g, o = h['xl']['сказала, что не посчитала (уверенность не выше 0,2)'], h['xl']['остальные']
+        kw.update(gave_n=g['n'], gave_link=g['link'], rest_n=o['n'], rest_one=o['one'], rest_link=o['link'], rest_p=num(o['p']))
+        t = ['| Группа, короткая папка | из неверных ответов исправило (95 %) | из верных испортило (95 %) | доля решённых изменилась на (95 %) |', '|---|---|---|---|']
+        tab['drop'] = t + [f"| {ARM[m]} | {num(x['fixed'])} ({lo(x['fixed_ci'])}) | {num(x['spoiled'])} ({lo(x['spoiled_ci'])}) | {num(x['net'])} ({lo(x['net_ci'])}) |" for m, x in h['removal'].items()]
+        kw.update({f'{k}_{m.split(":")[0]}': x[f'{k}_cases'] for m, x in h['removal'].items() for k in ('wrong', 'right')})
+        t = ['| Папка | разность уверенности | при равном заявленном отрыве (95 %) | то же, сравнение внутри полос отрыва |', '|---|---|---|---|']
+        tab['equal'] = t + [f"| {CELL[c]} | {num(x['raw'])} | {num(x['at_equal'])} ({lo(x['ci'])}) | {num(x['in_bands'])} |" for c in cells for x in [h['at_equal_gap'][c]]]
+        s = h['signs']['S: order:medium']
+        kw.update(gapr_s=num(s['gap_right'], 0), gapw_s=num(s['gap_wrong'], 0))
+        s = h['signs']['XL: link:medium']
+        kw.update(gapr_xl=num(s['gap_right'], 0), gapw_xl=num(s['gap_wrong'], 0), gapn_xl=s['wrong'])
+        s = h['signs']['XL: one:high']
+        kw.update(auc_xl=num(s['conf']), auc_xl_ci=lo(s['conf_ci']), auc_ord_s=num(h['signs']['S: order:medium']['conf']), auc_ord_l=num(h['signs']['L: order:medium']['conf']), auc_ord_xl=num(h['signs']['XL: order:medium']['conf']))
+        # X5, если бы два ответа, прерванные на пределе длины, оказались верными
+        import elephant_analyze as A
+        one, link = ({s: v['y'] for s, v in r['tasks']['XL'][m].items()} for m in ('one:high', 'link:medium'))
+        kw['p_one_lost'] = num(A.mcnemar(sum(link[s] > (one[s] or s == '2012') for s in one), sum(link[s] < (one[s] or s == '2012') for s in one)), 3)
+        kw['p_two_long'] = num(A.mcnemar(sum(link[s] > (one[s] or s in ('2012', '2024')) for s in one), sum(link[s] < (one[s] or s in ('2012', '2024')) for s in one)), 3)
+        kw.update(only_link=sum(link[s] > one[s] for s in one), only_one=sum(link[s] < one[s] for s in one), loo_p=num(tests['X5']['loo']['p'], 3))
     if a.keys:
         print(json.dumps(kw, ensure_ascii=False, indent=0))
         return
