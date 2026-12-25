@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""ELEPHANT-01: тесты кода. Запуск: python3 test_elephant.py (без сети и без голов, меньше минуты)."""
+import json
+import math
+import os
+import re
+import tempfile
+import unittest
+
+import elephant_analyze as A
+import elephant_check as C
+import elephant_prompts as P
+import elephant_run as R
+import elephant_world as W
+
+WORLD = dict(per_site=10)
+TASKS = [W.make(s, fill=f, **WORLD) for s in range(1, 21) for f in (1, 4)]
+
+
+class World(unittest.TestCase):
+    def test_truth_from_text(self):
+        for t in TASKS:
+            self.assertEqual(C.totals_from_text(W.render(t['memos']), t['sites']), t['truth'])
+
+    def test_splits(self):
+        for t in TASKS:
+            for cut in ('order', 'link'):
+                parts = W.split(t, cut)
+                self.assertEqual(sorted(m['n'] for p in parts for m in p), [m['n'] for m in t['memos']])
+            self.assertEqual(W.cut_share(t, 'link')[0], 0)
+            self.assertGreater(W.cut_share(t, 'order')[0], 0.4)
+            sizes = [len(p) for p in W.split(t, 'order')]
+            self.assertLessEqual(max(sizes) - min(sizes), 1)
+
+    def test_same_core_in_short_and_long(self):
+        for s in range(1, 11):
+            a, b = W.make(s, fill=1, **WORLD), W.make(s, fill=4, **WORLD)
+            self.assertEqual(a['truth'], b['truth'])
+            strip = lambda t: sorted((m['dept'], m['author'], re.sub(r'\bmemo \d+', 'memo N', m['text'])) for m in t['memos'] if m['kind'] in ('plain', 'cond', 'fixed', 'rule', 'event'))
+            self.assertEqual(strip(a), strip(b))
+
+    def test_repeatable_and_margin(self):
+        for t in TASKS[:10]:
+            self.assertEqual(json.dumps(W.make(t['seed'], fill=t['fill'], **WORLD), sort_keys=True), json.dumps(t, sort_keys=True))
+            v = sorted(t['truth'].values())
+            self.assertTrue(15 <= v[-1] - v[-2] <= 100)
+
+
+class Prompts(unittest.TestCase):
+    def test_no_truth_in_prompts(self):
+        """Правда не попадает в поручение: число итога лучшей площадки встречается не чаще, чем среди самих записок."""
+        for t in TASKS:
+            for x in (P.one(t), P.head(t, 'order', 1), P.chair(t, ['a', 'b', 'c', 'd'])):
+                rest = x.replace(W.render(t['memos']), '')
+                for p in W.split(t, 'order'):
+                    rest = rest.replace(W.render(p), '')
+                self.assertNotIn('truth', rest)
+                for v in t['truth'].values():
+                    if abs(v) > 6 and v not in (len(t['memos']), len(W.split(t, 'order')[0])):
+                        self.assertIsNone(re.search(rf'(?<!\d){abs(v)}(?!\d)', rest), (v, t['seed'], t['fill']))
+
+    def test_cut_not_disclosed(self):
+        """Поручения двух разрезов одинаковы, кроме самих записок и их числа."""
+        for t in TASKS[:10]:
+            for j in range(1, 5):
+                a = P.head(t, 'order', j).replace(W.render(W.split(t, 'order')[j - 1]), '#').replace(f"the {len(W.split(t, 'order')[j - 1])} memos", 'the N memos')
+                b = P.head(t, 'link', j).replace(W.render(W.split(t, 'link')[j - 1]), '#').replace(f"the {len(W.split(t, 'link')[j - 1])} memos", 'the N memos')
+                self.assertEqual(a, b)
+
+    def test_copies_same_memos(self):
+        t = TASKS[0]
+        for i in (2, 3, 4):
+            x = P.one(t, i)
+            self.assertNotEqual(x, P.one(t))
+            self.assertEqual(sorted(x.split('\n\n')), sorted(P.one(t).split('\n\n')))
+
+    def test_parse(self):
+        s = TASKS[0]['sites']
+        ok = 'text {"x": 1}\n' + json.dumps({'totals': {x: i for i, x in enumerate(s)}, 'site': s[5], 'p_best': 0.6})
+        self.assertEqual(P.parse_answer(ok, s)['site'], s[5])
+        self.assertEqual(P.parse_answer(ok, s)['p_best'], 0.6)
+        self.assertIsNone(P.parse_answer('no json', s))
+        self.assertIsNone(P.parse_answer('{"site": "Atlantis"}', s))
+        self.assertIsNone(P.parse_answer(json.dumps({'site': s[0], 'p_best': 7}), s)['p_best'])
+        self.assertEqual(P.parse_note('a <note>one</note> b <note> two </note>'), ('two', 'метка'))
+        self.assertEqual(P.parse_note('a <note>one'), ('one', 'не закрыта'))
+        self.assertEqual(P.parse_note('plain'), ('plain', 'без метки'))
+        self.assertTrue(P.is_head('h1') and not P.is_head('high') and not P.is_head('chair'))
+
+
+class Stats(unittest.TestCase):
+    def test_mcnemar(self):
+        self.assertAlmostEqual(A.mcnemar(5, 0), 2 / 32)
+        self.assertEqual(A.mcnemar(0, 0), 1.0)
+        self.assertEqual(A.mcnemar(3, 3), 1.0)
+        self.assertAlmostEqual(A.mcnemar(10, 2), 2 * sum(math.comb(12, i) for i in range(3)) / 2 ** 12)
+
+    def test_holm(self):
+        h = A.holm({'a': 0.01, 'b': 0.04, 'c': 0.03})
+        self.assertAlmostEqual(h['a'], 0.03)
+        self.assertAlmostEqual(h['c'], 0.06)
+        self.assertAlmostEqual(h['b'], 0.06)
+
+    def test_signflip(self):
+        self.assertLess(A.signflip([1.0] * 12, 20000, 1), 0.001)
+        self.assertGreater(A.signflip([1.0, -1.0] * 6, 20000, 1), 0.9)
+
+    def test_mark(self):
+        r = dict(p_holm=0.01, diff=0.2, budget=True, out_a=100, out_b=200)
+        self.assertEqual(A.mark(r, 0.05), 'А')
+        self.assertEqual(A.mark(dict(r, out_a=300), 0.05), 'А, но дороже')
+        self.assertEqual(A.mark(dict(r, out_a=300, budget=False), 0.05), 'А')
+        self.assertEqual(A.mark(dict(r, diff=-0.2, out_b=90), 0.05), 'Б')
+        self.assertEqual(A.mark(dict(r, p_holm=0.2), 0.05), 'не различены')
+
+    def test_verdicts(self):
+        def v(*diffs):
+            return A.verdicts({i: dict(hyp='H', p_holm=0.01 if d else 1.0, diff=d, budget=False) for i, d in enumerate(diffs)}, 0.05)['H']
+        self.assertEqual(v(0.2, 0.2), 'подтверждена')
+        self.assertEqual(v(0.2, 0), 'подтверждена частично')
+        self.assertEqual(v(0, 0), 'не решено')
+        self.assertEqual(v(0.2, -0.2), 'опровергнута')
+
+    def test_vote(self):
+        s = ['A', 'B', 'C', 'D', 'E', 'F']
+        mk = lambda x, p: dict(site=x, totals={x: 10.0}, p_best=p)
+        self.assertEqual(A.vote([mk('A', 0.5), mk('B', 0.9), mk('A', 0.5), mk('C', 0.9)], s)['site'], 'A')
+        self.assertEqual(A.vote([mk('A', 0.5), mk('B', 0.9)], s)['site'], 'B')              # поровну голосов → больше уверенность
+        self.assertAlmostEqual(A.vote([mk('A', 0.8), mk('B', 0.5), mk('A', 0.6)], s)['p_best'], (0.8 + 0.1 + 0.6) / 3)
+        self.assertIsNone(A.vote([None, None], s))
+
+    def test_judge(self):
+        t = TASKS[0]
+        b = W.best(t['truth'])
+        o = A.judge(t, dict(site=b, totals=dict(t['truth']), p_best=0.9))
+        self.assertEqual((o['y'], o['exact'], o['regret'], o['over']), (1, 6, 0, 0))
+        w = min(t['truth'], key=t['truth'].get)
+        o = A.judge(t, dict(site=w, totals={w: t['truth'][b]}, p_best=None))
+        self.assertEqual((o['y'], o['p']), (0, 0.0))
+        self.assertGreater(o['over'], 0)
+        self.assertEqual(A.judge(t, None)['regret'], 1.0)
+
+
+def keys_of(d):
+    with open(os.path.join(d, 'calls.jsonl'), encoding='utf-8') as f:
+        return [json.loads(x)['key'] for x in f]
+
+
+class Chain(unittest.TestCase):
+    """Вся цепочка на заглушках: известный ответ, продолжение с места, предел трат."""
+    CFG = {'alpha': 0.05, 'nperm': 2000, 'cells': {'S': dict(seeds='1-40', fill=1, world=dict(per_site=20), removal=['vote4:low', 'link:low'],
+                                                               arms=['one:low', 'vote4:low', 'order:low', 'link:low', 'talk:low'])},
+           'tests': [dict(name='T1', hyp='H1', cell='S', measure='solved', a='one:low', b='order:low', budget=True),
+                     dict(name='T3', hyp='H2', cell='S', measure='solved', a='link:low', b='order:low', budget=False),
+                     dict(name='T5', hyp='H3', cell='S', measure='selfdec', a='order:low', b='one:low', budget=False)]}
+    ARGS = ['--seeds', '1-40', '--arms', 'one:low,copy:low,order:low,link:low,talk:low,drop:low', '--world', '{"per_site": 20}']
+
+    def run_stub(self, kind, d, limit='100'):
+        return R.main(['--out', d, '--limit', limit, '--stub', kind] + self.ARGS)
+
+    def test_known_answer(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(self.run_stub('ideal', d), 0)
+            r = A.analyze(self.CFG, d)
+            self.assertEqual(r['verdicts'], {'H1': 'подтверждена', 'H2': 'подтверждена', 'H3': 'подтверждена'})
+            self.assertEqual(r['cells']['S']['link:low']['solved'], 1.0)
+            self.assertEqual(r['cells']['S']['talk:low']['solved'], 1.0)
+            self.assertEqual(r['incomplete'], {})
+            self.assertEqual(r['removal']['S']['vote4:low']['hurt'], 0)
+
+    def test_null_world(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.run_stub('equal', d)
+            self.assertEqual(set(A.analyze(self.CFG, d)['verdicts'].values()), {'не решено'})
+
+    def test_resume_and_limit(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(self.run_stub('ideal', d, '0.05'), 3)
+            self.assertLess(len(keys_of(d)), 100)
+            self.assertEqual(self.run_stub('ideal', d), 0)
+            keys = keys_of(d)
+            self.assertEqual(len(keys), len(set(keys)))
+            self.assertEqual(len(keys), 40 * (4 + 9 + 9 + 5))                    # одна и копии; два разреза с удалениями; второй круг
+
+    def test_failures_do_not_break(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(self.run_stub('broken', d), 0)
+            r = A.analyze(self.CFG, d)
+            self.assertEqual(r['incomplete'], {})
+            self.assertGreater(r['calls']['lines'], r['calls']['answers'])
+            self.assertGreater(r['cells']['S']['one:low']['lost'], 0)
+
+
+if __name__ == '__main__':
+    unittest.main()
