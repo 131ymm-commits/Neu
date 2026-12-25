@@ -9,6 +9,7 @@ cd "$E"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 # миры для мощности: файл в репозитории обязан совпасть с пересчитанным здесь из ответов пилота
 python3 make_scenarios.py --pilot "$OUT/results.json" --config config_test.json --out "$OUT/scenarios.json" > "$OUT/scenarios.txt"
+python3 elephant_world.py cuts --seeds 1-500 > "$OUT/cuts.txt"
 cmp "$OUT/scenarios.json" scenarios.json && echo "миры: совпали с репозиторием" | tee -a "$OUT/steps.txt"
 for s in $(python3 -c "import json; print(' '.join(json.load(open('scenarios.json'))))"); do
   python3 elephant_power.py --config config_test.json --scenarios scenarios.json --only "$s" --reps 4000 --out "$OUT/power_$s.json" > "$OUT/power_$s.txt" 2>&1 &

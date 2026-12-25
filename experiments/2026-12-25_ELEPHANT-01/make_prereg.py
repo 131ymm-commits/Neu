@@ -15,17 +15,17 @@ import elephant_prompts as P
 import elephant_world as W
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ARM = {'one:low': 'одна голова, low', 'one:medium': 'одна голова, medium', 'one:high': 'одна голова, high', 'vote4:low': 'четыре копии, low',
-       'order:medium': 'группа, разрез поперёк', 'link:medium': 'группа, разрез по связям', 'talk:medium': 'группа с обменом'}
+ARM = {'one:high': 'одна голова, high', 'order:medium': 'группа, разрез поперёк', 'link:medium': 'группа, разрез по связям',
+       'talk:medium': 'группа с обменом', 'one:medium': 'одна голова, medium', 'one:low': 'одна голова, low', 'vote4:low': 'четыре копии, low'}
 CELL = {'S': 'короткая', 'L': 'длинная', 'XL': 'очень длинная'}
 CODE = ['elephant_world.py', 'elephant_check.py', 'elephant_prompts.py', 'elephant_run.py', 'elephant_analyze.py', 'recheck.py', 'elephant_stub.py',
-        'elephant_power.py', 'make_scenarios.py', 'test_elephant.py', 'analyze_job.sh', 'config_test.json', 'scenarios.json']
+        'elephant_power.py', 'make_scenarios.py', 'test_elephant.py', 'analyze_job.sh', 'config_test.json', 'scenarios.json', 'bets.json']
 
 
 def num(x, k=2):
     if x is None:
         return '—'
-    s = f'{x:.{k}f}'.replace('.', ',').replace('-', '−')
+    s = f'{0.0 if round(x, k) == 0 else x:.{k}f}'.replace('.', ',').replace('-', '−')
     return s
 
 
@@ -73,10 +73,10 @@ def main():
         w('')
 
     def pilot_table(cell):
-        w(f'| {CELL[cell]} | решено | уверенность | точных итогов из 6 | цена, $ |')
+        w(f'| {CELL[cell]} папка | решено | уверенность | потеря связей | цена, $ |')
         w('|---|---|---|---|---|')
-        for arm, s in pilot['cells'][cell].items():
-            w(f"| {ARM[arm]} | {s['solved_n']} из {s['n']} | {num(s['conf'])} | {num(s['exact'], 1)} | {num(s['cost'], 3)} |")
+        for arm, s in ((x, pilot['cells'][cell][x]) for x in ARM if x in pilot['cells'][cell]):
+            w(f"| {ARM[arm]} | {s['solved_n']} из {s['n']} | {num(s['conf'])} | {num(s['leak']['value'])} | {num(s['cost'], 3)} |")
         w('')
 
     sizes = {c: W.make(W.parse_seeds(x['seeds'])[0], fill=x['fill'], **x['world']) for c, x in cfg['cells'].items()}
@@ -85,14 +85,22 @@ def main():
               mS=len(sizes['S']['memos']), mL=len(sizes['L']['memos']), mXL=len(sizes['XL']['memos']),
               tS=round(inp['S'] / 1000), tL=round(inp['L'] / 1000), tXL=round(inp['XL'] / 1000), reps=reps,
               tests=len(tests), alpha=num(cfg['alpha']), limit=cfg['limit'])
-    for c in cfg['cells']:
-        kw['price' + c] = num(pilot['task_cost'][c], 2)
-    kw['price'] = round(sum(pilot['task_cost'][c] * n[c] for c in cfg['cells']))
+    # цена задачи — все её вызовы в пилоте без ветвей, которых в тесте нет
+    price = {c: pilot['task_cost'][c] - sum(s['cost'] for x, s in pilot['cells'][c].items() if x not in cfg['cells'][c]['arms']) for c in cfg['cells']}
+    kw.update({'price' + c: num(x) for c, x in price.items()}, price=round(sum(price[c] * n[c] for c in price)))
     truth = [re.findall(r'задач (\d+), расхождений (\d+)', open(os.path.join(a.check, f'truth_{x}.txt'), encoding='utf-8').read())[-1] for x in ('short', 'long', 'xl')]
-    mut, cue = load(a.check, 'mutants.txt'), load(a.check, 'cues.txt')
+    mut, cue, cuts = load(a.check, 'mutants.txt'), load(a.check, 'cues.txt'), load(a.job, 'cuts.txt')
+    for k in ('order', 'link'):
+        kw.update({f'cut_{k}': f"{cuts[k]['size'][0]}–{cuts[k]['size'][1]} записок, {cuts[k]['core'][0]}–{cuts[k]['core'][1]} о площадках, {num(cuts[k]['one'])}"}, cut_n=cuts[k]['n'])
     kw.update(check_line=f'{sum(int(x) for x, _ in truth)} задач трёх длин, расхождений {sum(int(y) for _, y in truth)}', reps_perm=cfg['nperm'],
-              mut_rule=num(mut['rule']), mut_event=num(mut['event']), mut_fix=num(mut['fix']), cue_n=cue['n'],
+              mut_rule=round(100 * mut['rule']), mut_event=round(100 * mut['event']), mut_fix=round(100 * mut['fix']), cue_n=cue['n'],
               cue_lo=num(min(cue['place'] + [cue['first'], cue['last']])), cue_hi=num(max(cue['place'] + [cue['first'], cue['last']])))
+    xl = pilot['cells']['XL']
+    for k, arm in (('link', 'link:medium'), ('one', 'one:high')):
+        kw.update({f'costXL_{k}': num(xl[arm]['cost'], 3), f'outXL_{k}': f"{round(xl[arm]['out'] / 1000)} тыс."})
+    with open(os.path.join(a.job, 'recheck.txt'), encoding='utf-8') as f:
+        kw['recheck_line'] = f.read().strip().splitlines()[-1].replace('пересчёт другим кодом: ', '')
+    kw['council'] = open(os.path.join(HERE, 'council_note.md'), encoding='utf-8').read().strip()
     leak = {c: {arm: s['leak']['value'] if s['leak'] else None for arm, s in x.items()} for c, x in pilot['cells'].items()}
     for c in leak:
         for arm, v in leak[c].items():
@@ -142,6 +150,7 @@ def main():
     for k, q in eq.items():
         w(f"| {k} | {CELL[q['cell']]} | {ARM[q['a']]} и {ARM[q['b']]} | ±{num(q['margin'])} | {num(power['null90']['same'][k].get('разницы нет', 0))} / {num(power['pilot']['same'][k].get('разницы нет', 0))} |")
     w('')
+    frag('power_note', **kw)
     frag('false_level', any90=num(power['null90']['any_mark'], 3), any50=num(power['null50']['any_mark'], 3), **kw)
     frag('weights', **kw)
     w('| № | «А» | «не различены» |')

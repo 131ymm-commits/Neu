@@ -21,6 +21,7 @@
   python3 elephant_world.py stats --seeds 1-200            — свойства мира без вызовов голов
   python3 elephant_world.py mutants --seeds 1-200          — читатели, не замечающие один вид связей: как часто ошибаются
   python3 elephant_world.py cues --seeds 1-1000            — есть ли у лучшей площадки посторонняя примета
+  python3 elephant_world.py cuts --seeds 1-1000            — одинаковы ли два разреза во всём, кроме связей
 """
 import argparse
 import json
@@ -341,6 +342,25 @@ def cues(seeds, **kw):
     return dict(n=n, place=[round(x / n, 3) for x in place], first=round(first / n, 3), last=round(last / n, 3))
 
 
+def cuts(seeds, **kw):
+    """Чем два разреза отличаются, кроме связей: наименьший и наибольший кусок по запискам и по знакам, записок о площадках в куске и какая
+    доля записок одной площадки попала в один кусок (0,25 — рассыпаны поровну, 1 — площадка целиком у одной головы)."""
+    out = {}
+    for cut in ('order', 'link'):
+        size, chars, core, one = [], [], [], []
+        for s in seeds:
+            t = make(s, **kw)
+            parts = split(t, cut)
+            size += [len(p) for p in parts]
+            chars += [len(render(p)) for p in parts]
+            core += [sum(m.get('site') in t['sites'] for m in p) for p in parts]
+            for site in t['sites']:
+                c = [sum(m.get('site') == site for m in p) for p in parts]
+                one.append(max(c) / sum(c))
+        out[cut] = dict(n=len(seeds), size=[min(size), max(size)], chars=[min(chars), max(chars)], core=[min(core), max(core)], one=round(sum(one) / len(one), 3))
+    return out
+
+
 def stats(seeds, **kw):
     rows = []
     for s in seeds:
@@ -368,7 +388,7 @@ def parse_seeds(s):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['show', 'stats', 'mutants', 'cues'])
+    ap.add_argument('cmd', choices=['show', 'stats', 'mutants', 'cues', 'cuts'])
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--seeds', default='1-200')
     ap.add_argument('--fill', type=int, default=1)
@@ -382,6 +402,8 @@ if __name__ == '__main__':
         t = make(a.seed, **kw)
         print(render(split(t, a.cut)[a.part] if a.cut else t['memos']))
         print('\nПРАВДА', json.dumps(t['truth']), '| без связей', json.dumps(t['naive']))
+    elif a.cmd == 'cuts':
+        print(json.dumps(cuts(parse_seeds(a.seeds), **kw), ensure_ascii=False))
     elif a.cmd == 'cues':
         print(json.dumps(cues(parse_seeds(a.seeds), **kw), ensure_ascii=False))
     elif a.cmd == 'mutants':

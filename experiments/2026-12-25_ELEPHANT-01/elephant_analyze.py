@@ -225,13 +225,14 @@ def summary(rows):
     acc, conf = st.mean(x['y'] for x in v), st.mean(x['p'] for x in v)
     over = [x['over'] for x in v if x['over'] is not None]
     err = [x['err'] for x in v if x.get('err') is not None]
+    side = {k: [x['p'] for x in v if x['y'] == y] for k, y in (('conf_right', 1), ('conf_wrong', 0))}   # различает ли уверенность верное и неверное
     return dict(n=len(v), solved=acc, conf=conf, selfdec=conf - acc, ioi=(1 - acc) + max(0.0, conf - acc), regret=st.mean(x['regret'] for x in v),
                 over=st.mean(max(-3.0, min(3.0, x['over'] or 0.0)) for x in v), over_median=st.median(over) if over else None,
                 exact=st.mean(x['exact'] for x in v), err_median=st.median(err) if err else None,
                 out=st.mean(x['out'] for x in v), inp=st.mean(x['inp'] for x in v), cost=st.mean(x['cost'] for x in v), calls=v[0]['calls'],
                 brier=st.mean((x['p'] - x['y']) ** 2 for x in v), leak=leak(v), wrong_pick=sum(not x['right_sum'] and not x['lost'] for x in v),
                 **({k: st.mean(x[k] for x in v) for k in ('any_right', 'copies_right')} if 'any_right' in v[0] else {}),
-                lost=sum(x['lost'] for x in v), noteless=sum(x['noteless'] for x in v), solved_n=sum(x['y'] for x in v))
+                **{k: st.mean(x) if x else None for k, x in side.items()}, lost=sum(x['lost'] for x in v), noteless=sum(x['noteless'] for x in v), solved_n=sum(x['y'] for x in v))
 
 
 def mark(r, alpha):
