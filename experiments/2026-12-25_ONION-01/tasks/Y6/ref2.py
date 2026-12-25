@@ -37,7 +37,7 @@ def accepts(schema, validators, value, strict):
         try:
             if not schema._validate(validator, value, DataPath(), strict):
                 return True
-        except TypeError:  # yamale падает, сравнивая дату с датой и временем: это не «принял»
+        except Exception:  # yamale сам падает, например сравнивая дату со временем
             pass
     return False
 

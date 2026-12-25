@@ -69,15 +69,16 @@ def choose(node, item):
     return node
 
 
+def is_function(node):
+    """Правило 2: отображение из одной записи, ключ которой — Ref или начинается с Fn::."""
+    return len(node) == 1 and all(key == "Ref" or key.startswith("Fn::") for key in node)
+
+
 def settle(node):
-    """Правило 4: убрать всё, что равно AWS::NoValue; оставшиеся функции пометить."""
+    """Правило 4: убрать всё, что равно AWS::NoValue; функции, какие остались, пометить."""
     if isinstance(node, dict):
         node = {key: settle(value) for key, value in node.items() if value != NO_VALUE}
-        if len(node) == 1 and next(iter(node)).startswith(("Ref", "Fn::")):
-            [key] = node
-            if key == "Ref" or key.startswith("Fn::"):
-                return Function(node)
-        return node
+        return Function(node) if is_function(node) else node
     if isinstance(node, list):
         return [settle(value) for value in node if value != NO_VALUE]
     return node
