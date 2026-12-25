@@ -1,0 +1,16 @@
+начало: 2026-12-25T09:34:01Z
+GITHUB_SHA=dc6ef551d7f24fb5918a77132b0c598ce5421b05 GITHUB_RUN_ID=51763669155
+Model name:                              AMD EPYC 9V74 80-Core Processor
+4
+/dev/root       145G   61G   85G  42% /
+build-tools: /usr/local/lib/android/sdk/build-tools/37.0.0/
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+javac 25.0.5.1
+64f8ee9471868db334819c341b5b18abcdf22a8a6f2b1607d5c40d7aa35c13f2  dexhash.c
+f176f38eb4b9d48fc3539e119cdf0cd249a7c511867a6fb7728f02adf31e2668  fetch_apps.py
+09ae35f803b17f6ee68a8139f6aa95440a69461c8e090b287ab18d09d863e4e0  analyze.py
+c713c79fa7b117f65a6e9b3d078d2d9bd119b678524759040647647edff659d9  organs.json
+f8ebc989a8d5d6c25297b95218240716469aeefafc15badc37fa4c34128a875c  test_dexhash.py
+ce336260dbcfd34a7f0e743e90f5b49086bcc01f8957baf41d3595769f713fa5  test_analyze.py
+e86f06f74063da804d7d267cb0033de3bf936ca53228e4da617062663c00ca57  controls/make_controls.py
+конец: 2026-12-25T09:34:57Z
