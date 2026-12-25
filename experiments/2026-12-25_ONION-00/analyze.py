@@ -3,11 +3,13 @@
 Вызов: analyze.py <рабочая папка> <organs.json> <выход.json> [--dexhash путь] [--perms 200]
 Повтор = метод длиной не меньше T единиц байт-кода (единица — 2 байта), чей отпечаток есть хотя бы в одном приложении ДРУГОГО семейства
 (семейство — первые два сегмента идентификатора, у io.github.* и подобных — три). Доли — по объёму кода методов не короче T.
-Отпечаток B не видит имён (кроме имён платформы), A требует совпадения всех имён. T основное — 16; рядом 8, 32, 64."""
+Отпечаток B не видит имён (кроме имён платформы), A требует совпадения всех имён. T основное — 16; рядом 8, 32, 64.
+Мера «по имени» (M): та же функция — тот же класс, имя и типы; тело может быть другим (другая версия или другая сборка).
+Считается только по читаемым приложениям, где переименовано меньше 10 % кода."""
 import argparse, collections, json, os, random, subprocess, sys
 import numpy as np
 
-REC = np.dtype([('c', '<u4'), ('n', '<u4'), ('a', '<u8'), ('b', '<u8')])
+REC = np.dtype([('c', '<u4'), ('n', '<u4'), ('a', '<u8'), ('b', '<u8'), ('m', '<u8')])
 T0, TS = 16, (8, 16, 32, 64)
 HOST = {'github', 'gitlab', 'codeberg', 'bitbucket', 'sourceforge', 'gitea', 'googlecode', 'fdroid'}
 SINGLE = {'kotlin', 'okhttp3', 'okio', 'retrofit2', 'retrofit', 'coil', 'coil3', 'timber', 'dagger', 'rx', 'bolts', 'toothpick', 'zxingcpp', 'j$'}
@@ -44,7 +46,7 @@ def load_all(wd, apps):
                 if ro not in rid: rid[ro] = len(roots); roots.append(ro)
                 cache[key] = (rid[ro], kd)
             cr[i], ck[i] = cache[key]
-        A['app'].append(np.full(len(rec), k, 'u2')); A['root'].append(cr[rec['c']]); A['kind'].append(ck[rec['c']]); A['n'].append(rec['n']); A['a'].append(rec['a']); A['b'].append(rec['b'])
+        A['app'].append(np.full(len(rec), k, 'u2')); A['root'].append(cr[rec['c']]); A['kind'].append(ck[rec['c']]); A['n'].append(rec['n']); A['a'].append(rec['a']); A['b'].append(rec['b']); A['m'].append(rec['m'])
     return {k: np.concatenate(v) for k, v in A.items()}, roots
 
 def groups(h):
@@ -62,20 +64,32 @@ def q(x):
     x = np.asarray(x, float); x = x[~np.isnan(x)]
     return dict(медиана=round(float(np.median(x)), 4), кв25=round(float(np.quantile(x, .25)), 4), кв75=round(float(np.quantile(x, .75)), 4), мин=round(float(x.min()), 4), макс=round(float(x.max()), 4), n=len(x))
 
-def curve(g, app, n_g, N, perms, seed):
+def curve(g, app, n, N, perms, seed):
     """доля нового кода у k-го приложения в случайном порядке; внутри приложения каждый метод считается один раз"""
-    key = np.unique(g * N + app); ug, ua = key // N, (key % N).astype('i8'); st = np.flatnonzero(np.r_[True, ug[1:] != ug[:-1]]); gu = ug[st]
-    size = np.bincount(ua, n_g[ug], N); rng = np.random.default_rng(seed); new = np.zeros((perms, N)); siz = np.zeros((perms, N)); beta = []
+    key, ix = np.unique(g * N + app, return_index=True); ug, ua, un = key // N, (key % N).astype('i8'), n[ix]; new_g = np.r_[True, ug[1:] != ug[:-1]]; st = np.flatnonzero(new_g); gi = np.cumsum(new_g) - 1
+    size = np.bincount(ua, un, N); rng = np.random.default_rng(seed); new = np.zeros((perms, N)); siz = np.zeros((perms, N)); beta = []
     for p in range(perms):
-        order = rng.permutation(N); rank = np.empty(N, 'i8'); rank[order] = np.arange(N)
-        new[p] = np.bincount(np.minimum.reduceat(rank[ua], st), n_g[gu], N); siz[p] = size[order]
+        order = rng.permutation(N); rank = np.empty(N, 'i8'); rank[order] = np.arange(N); r = rank[ua]; f = r == np.minimum.reduceat(r, st)[gi]
+        new[p] = np.bincount(r[f], un[f], N); siz[p] = size[order]
         V, S = np.cumsum(new[p]), np.cumsum(siz[p]); k0 = min(19, N // 2)
         if N - k0 >= 3: beta.append(np.polyfit(np.log(S[k0:]), np.log(V[k0:]), 1)[0])
     pts = {}
     for lo, hi in ((1, 1), (2, 2), (5, 5), (9, 11), (18, 22), (45, 55), (90, 110), (180, 220), (N - 40, N)):
         if 1 <= lo <= hi <= N: pts[f'{lo}' if lo == hi else f'{lo}–{hi}'] = round(float(new[:, lo - 1:hi].sum() / siz[:, lo - 1:hi].sum()), 4)
     return dict(доля_нового=pts, показатель_степени=dict(среднее=round(float(np.mean(beta)), 4), sd_по_порядкам=round(float(np.std(beta)), 4)) if beta else None,
-                уникальное_к_сумме=round(float(n_g[gu].sum() / size.sum()), 4), порядков=perms)
+                уникальное_к_сумме=round(float(new.sum() / siz.sum()), 4), порядков=perms)
+
+def named(A, T, fam_id, clear, perms, min_fam):
+    """та же функция по полному имени, только читаемые приложения; сколько у неё разных тел"""
+    ids = np.flatnonzero(clear); K = len(ids); to = np.full(len(clear), -1, 'i8'); to[ids] = np.arange(K); s = (A['n'] >= T) & clear[A['app']]
+    app, n, body, fam = to[A['app'][s]], A['n'][s].astype(float), A['b'][s], fam_id[ids]; o, st, g = groups(A['m'][s]); dup = multi_flag(o, st, fam[app])[g]
+    R = dict(приложений=K, единиц=int(n.sum()), доля_повтора_в_приложении=q(share(app, n, dup, K)), доля_повтора_всего=round(float((n * dup).sum() / n.sum()), 4), кривая_усвоения=curve(g, app, n, K, perms, 20261225))
+    _, ix = np.unique(g * K + app, return_index=True); G = len(st); pg, pn, pb = g[ix], n[ix], np.unique(body[ix], return_inverse=True)[1].astype('i8'); nb = int(pb.max()) + 1
+    F = int(fam_id.max()) + 1; fams = np.bincount(np.unique(pg * F + fam[app[ix]]) // F, minlength=G)
+    gb, cnt = np.unique(pg * nb + pb, return_counts=True); gb //= nb; c = np.bincount(pg, minlength=G); bodies = np.bincount(gb, minlength=G); same = np.bincount(gb, cnt * (cnt - 1), G); w = np.bincount(pg, pn, G) / np.maximum(c, 1)
+    k = fams >= min_fam
+    R['разные_тела'] = dict(функций=int(k.sum()), в_семействах_не_меньше=min_fam, приложений_на_функцию=q(c[k]), тел_на_функцию=q(bodies[k]), два_приложения_одно_тело=round(float((w[k] * same[k] / (c[k] * (c[k] - 1))).sum() / w[k].sum()), 4)) if k.any() else None
+    return R
 
 def level(A, h, T, fam_id, N, roots, organs, full, perms):
     s = A['n'] >= T; app, n, root, kind = A['app'][s].astype('i8'), A['n'][s].astype(float), A['root'][s].astype('i8'), A['kind'][s]
@@ -83,7 +97,7 @@ def level(A, h, T, fam_id, N, roots, organs, full, perms):
     R = dict(методов=int(s.sum()), единиц=int(n.sum()), доля_повтора_в_приложении=q(share(app, n, dup, N)), доля_повтора_всего=round(float((n * dup).sum() / n.sum()), 4),
              уникального_всего=round(float(n_g.sum() / n.sum()), 4), доля_кода_короче_T=round(float(1 - n.sum() / A['n'].sum()), 4))
     if not full: return R
-    R['кривая_усвоения'] = curve(g, app, n_g, N, perms, 20261225)
+    R['кривая_усвоения'] = curve(g, app, n, N, perms, 20261225)
     # чьё это: переименованному коду корень даёт самый частый читаемый (не свой) тёзка по отпечатку
     M = len(roots); rd = kind == LIB; key, cnt = np.unique(g[rd] * M + root[rd], return_counts=True); kg, kr = key // M, key % M
     oo = np.lexsort((kr, -cnt, kg)); first = np.r_[True, kg[oo][1:] != kg[oo][:-1]] if len(oo) else np.zeros(0, bool)
@@ -91,8 +105,10 @@ def level(A, h, T, fam_id, N, roots, organs, full, perms):
     fin = np.where(kind == LIB, root, np.where(kind == REN, attr[g], -2))
     rf = np.unique(fin[fin >= 0] * N + fam_id[app[fin >= 0]]); nfam = np.bincount(rf // N, minlength=M); common = nfam >= 3
     lib = (fin >= 0) & common[np.maximum(fin, 0)]; rare = (fin >= 0) & ~lib; own = fin == -2; unk = fin == -1
-    R['состав'] = {k: dict(всего=round(float((n * f).sum() / n.sum()), 4), в_приложении=q(share(app, n, f, N))) for k, f in (('общие библиотеки', lib), ('своё', own), ('редкое', rare), ('неопознанное переименованное', unk))}
-    ren = share(app, n, kind == REN, N); clear = ren < .1
+    KINDS = (('общие библиотеки', lib), ('своё', own), ('редкое', rare), ('неопознанное переименованное', unk))
+    R['состав'] = {k: dict(всего=round(float((n * f).sum() / n.sum()), 4), в_приложении=q(share(app, n, f, N))) for k, f in KINDS}
+    ren = share(app, n, kind == REN, N); clear = ren < .1; ca = clear[app]
+    R['состав_читаемых'] = {k: dict(всего=round(float((n * (f & ca)).sum() / (n * ca).sum()), 4), в_приложении=q(share(app, n, f, N)[clear])) for k, f in KINDS} if clear.any() else None
     R['переименовано_в_приложении'] = q(ren); R['читаемых_приложений'] = int(clear.sum())
     on = np.bincount(app, n * own, N); od = np.bincount(app, n * (own & dup), N); has = clear & (on > 0)
     R['своё_в_читаемых'] = dict(приложений=int(has.sum()), доля_своего=q((on / np.bincount(app, n, N))[has]), повтор_своего=q((od / np.maximum(on, 1))[has]), повтор_своего_всего=round(float(od[has].sum() / on[has].sum()), 4)) if has.any() else None
@@ -108,7 +124,7 @@ def level(A, h, T, fam_id, N, roots, organs, full, perms):
         c = sum(x.astype(int) for x in P.values())
         R['органы'][organ] = dict(реализаций_встретилось=sum(bool(x.any()) for x in P.values()), доля_приложений_хоть_одна=round(float((c >= 1).mean()), 4), доля_приложений_две_и_больше=round(float((c >= 2).mean()), 4),
                                   по_реализациям={v: int(x.sum()) for v, x in sorted(P.items(), key=lambda t: -t[1].sum()) if x.any()})
-    R['_для_примеров'] = dict(g=g, app=app, own=own & dup, two=dup & (nroots[g] >= 2), st=st, o=o, hash=A[h][s])
+    R['_для_примеров'] = dict(clear=clear, g=g, app=app, own=own & dup, two=dup & (nroots[g] >= 2), st=st, o=o, hash=A[h][s])
     return R
 
 def native(apps, fam_id):
@@ -120,7 +136,7 @@ def native(apps, fam_id):
                 точный_повтор_файлов=round(sum(dup) / max(sum(tot), 1), 4), частые_имена=[dict(имя=k, приложений=v[0], МБ=round(v[1] / 1e6, 1)) for k, v in sorted(names.items(), key=lambda t: -t[1][1])[:25]])
 
 def examples(R, wd, apps, dx, seed, k=40):
-    E = R.pop('_для_примеров'); rng = random.Random(seed); out = {}
+    E = R['_для_примеров']; rng = random.Random(seed); out = {}
     for name, flag in (('повтор_своего_кода', E['own']), ('разные_корни', E['two'])):
         gs = sorted(set(np.unique(E['g'][flag]).tolist())); pickd = rng.sample(gs, min(k, len(gs))); L = {}
         need = collections.defaultdict(list)
@@ -131,21 +147,23 @@ def examples(R, wd, apps, dx, seed, k=40):
         for a, hs in need.items():
             d = os.path.join(wd, 'dex', str(apps[a]['n'])); f = os.path.join(wd, 'want.txt'); open(f, 'w').write('\n'.join(hs))
             r = subprocess.run([dx, '--find', f] + sorted(os.path.join(d, x) for x in os.listdir(d)), capture_output=True, text=True, errors='replace', check=True)
-            seen = set()
+            best = {}; fam = family(apps[a]['id'])
             for l in r.stdout.splitlines():
-                h, nm, u = l.split('\t')
-                if h in L and h not in seen: L[h]['где'].append(f"{apps[a]['id']}: {nm}"); L[h]['единиц'] = int(u); seen.add(h)
+                h, nm, u = l.split('\t'); own = place(nm.split('->')[0], fam)[1] == OWN
+                if h in L and (h not in best or own > best[h][0]): best[h] = (own, nm, int(u))
+            for h, (_, nm, u) in best.items(): L[h]['где'].append(f"{apps[a]['id']}: {nm}"); L[h]['единиц'] = u
         out[name] = list(L.values())
     return out
 
-def run(wd, organs, dx=None, perms=200):
+def run(wd, organs, dx=None, perms=200, min_fam=10):
     allapps = json.load(open(os.path.join(wd, 'apps.json'))); apps = [r for r in allapps if r['ok']]; N = len(apps)
     fams = [family(r['id']) for r in apps]; fi = {f: i for i, f in enumerate(sorted(set(fams)))}; fam_id = np.array([fi[f] for f in fams])
     A, roots = load_all(wd, apps); assert sum(d['methods'] for r in apps for d in r['dex_parsed']) == len(A['n']) and sum(d['units'] for r in apps for d in r['dex_parsed']) == int(A['n'].sum()), 'записи не сошлись с разборщиком'
     out = dict(приложений_взято=len(allapps), приложений_разобрано=N, семейств=len(fi), сбои=[dict(id=r['id'], error=r['error']) for r in allapps if not r['ok']], методов=len(A['n']), единиц=int(A['n'].sum()), T=T0)
     main = level(A, 'b', T0, fam_id, N, roots, organs, True, perms)
-    ex = examples(main, wd, apps, dx, 20261225) if dx else (main.pop('_для_примеров') and None)
+    ex = examples(main, wd, apps, dx, 20261225) if dx else None; clear = main.pop('_для_примеров')['clear']
     out['B'] = main; strict = level(A, 'a', T0, fam_id, N, roots, organs, True, perms); strict.pop('_для_примеров'); out['A'] = {k: strict[k] for k in ('доля_повтора_в_приложении', 'доля_повтора_всего', 'уникального_всего', 'кривая_усвоения')}
+    out['по_имени'] = named(A, T0, fam_id, clear, perms, min_fam) if clear.sum() > 1 else None
     out['чувствительность'] = {f'{h.upper()}, T={T}': level(A, h, T, fam_id, N, roots, organs, False, perms) for h in 'ba' for T in TS if T != T0}
     out['машинный_код'] = native(apps, fam_id)
     out['размеры_МБ'] = {k: q([r[f] / 1e6 for r in apps]) for k, f in (('APK', 'apk_bytes'), ('dex', 'dex_bytes'), ('ресурсы', 'res_bytes'), ('assets', 'assets_bytes'), ('прочее', 'other_bytes'))}
@@ -155,4 +173,4 @@ def run(wd, organs, dx=None, perms=200):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('wd'); p.add_argument('organs'); p.add_argument('out'); p.add_argument('--dexhash'); p.add_argument('--perms', type=int, default=200); a = p.parse_args()
     r = run(a.wd, json.load(open(a.organs)), a.dexhash, a.perms); json.dump(r, open(a.out, 'w'), ensure_ascii=False, indent=1)
-    b = r['B']; print(json.dumps({k: b[k] for k in ('доля_повтора_в_приложении', 'доля_повтора_всего', 'уникального_всего', 'кривая_усвоения', 'состав', 'своё_в_читаемых')}, ensure_ascii=False, indent=1))
+    b = r['B']; print(json.dumps({k: b[k] for k in ('доля_повтора_в_приложении', 'доля_повтора_всего', 'уникального_всего', 'кривая_усвоения', 'состав_читаемых', 'своё_в_читаемых')} | dict(по_имени=r['по_имени']), ensure_ascii=False, indent=1))

@@ -20,8 +20,8 @@ public class {cls} {{
 }}
 '''
 BASE = dict(pkg='lib.shared', cls='Shared', fld='bias', m1='mixSum', m2='joinAll', m3='step', c0=17, c1=100000, op='+', fn='max', st='<list>')
-V = {'та же библиотека в другой программе': ({}, 'AB', 'AB', 'AB'), 'переименованы пакет, класс, методы и поле': (dict(pkg='q.z', cls='A', fld='a', m1='a', m2='b', m3='c'), 'B', 'AB', 'B'),
-     'другая константа': (dict(c0=18), '', 'AB', 'AB'), 'другая функция платформы': (dict(fn='min'), '', 'AB', 'AB'), 'другой знак действия': (dict(op='-'), '', 'AB', 'AB'), 'другая строка': (dict(st='<list]'), 'AB', '', 'AB')}
+V = {'та же библиотека в другой программе': ({}, 'ABM', 'ABM', 'ABM'), 'переименованы пакет, класс, методы и поле': (dict(pkg='q.z', cls='A', fld='a', m1='a', m2='b', m3='c'), 'B', 'AB', 'B'),
+     'другая константа': (dict(c0=18), 'M', 'ABM', 'ABM'), 'другая функция платформы': (dict(fn='min'), 'M', 'ABM', 'ABM'), 'другой знак действия': (dict(op='-'), 'M', 'ABM', 'ABM'), 'другая строка': (dict(st='<list]'), 'ABM', 'M', 'ABM')}
 def build(name, kw, extra):
     d = os.path.join(W, name); src = os.path.join(d, 'src'); out = os.path.join(d, 'cls'); os.makedirs(src, exist_ok=True); os.makedirs(out, exist_ok=True); p = {**BASE, **kw}
     open(os.path.join(src, p['cls'] + '.java'), 'w').write(SRC.format(**p))
@@ -29,7 +29,7 @@ def build(name, kw, extra):
     subprocess.run(['javac', '--release', '8', '-nowarn', '-d', out] + [os.path.join(src, f) for f in os.listdir(src)], check=True, stderr=subprocess.DEVNULL)
     cl = [os.path.join(r, f) for r, _, fs in os.walk(out) for f in fs]; subprocess.run([D8, '--release', '--min-api', '24', '--output', d] + cl, check=True, stderr=subprocess.DEVNULL)
     pre = os.path.join(d, 'h'); dex = os.path.join(d, 'classes.dex'); subprocess.run([DX, pre, dex], check=True, stdout=subprocess.DEVNULL)
-    raw = open(pre + '.bin', 'rb').read(); allb = {f'{struct.unpack_from("<IIQQ", raw, i)[3]:016x}': struct.unpack_from('<IIQQ', raw, i) for i in range(0, len(raw), 24)}
+    raw = open(pre + '.bin', 'rb').read(); allb = {f'{struct.unpack_from("<IIQQQ", raw, i)[3]:016x}': struct.unpack_from('<IIQQQ', raw, i) for i in range(0, len(raw), 32)}
     open(os.path.join(d, 'want'), 'w').write('\n'.join(allb)); r = subprocess.run([DX, '--find', os.path.join(d, 'want'), dex], check=True, capture_output=True, text=True).stdout
     return {l.split('\t')[1].split('->')[1]: allb[l.split('\t')[0]] for l in r.splitlines() if '/' + p['cls'] + ';' in l}, p
 extra0 = 'public static int f(int a) { return a * 3 + 1; }'
@@ -38,6 +38,6 @@ b, p0 = build('v0', {}, extra0); rows, ok = [], True
 for i, (nm, (kw, *want)) in enumerate(V.items(), 1):
     h, p = build(f'v{i}', kw, extra1)
     for key, w in zip(('m1', 'm2', 'm3'), want):
-        x, y = b[p0[key]], h[p[key]]; got = ('A' if x[2] == y[2] else '') + ('B' if x[3] == y[3] else ''); good = got == w; ok &= good
+        x, y = b[p0[key]], h[p[key]]; got = ('A' if x[2] == y[2] else '') + ('B' if x[3] == y[3] else '') + ('M' if x[4] == y[4] else ''); good = got == w; ok &= good
         rows.append(dict(случай=nm, метод=BASE[key], единиц=x[1], совпали=got, ожидали=w, верно=good)); print(('верно   ' if good else 'НЕВЕРНО '), nm, BASE[key], 'совпали', got or 'никакие', 'ожидали', w or 'никакие')
 json.dump(dict(строки=rows, все_верны=ok), open(OUT, 'w'), ensure_ascii=False, indent=1); sys.exit(0 if ok else 1)

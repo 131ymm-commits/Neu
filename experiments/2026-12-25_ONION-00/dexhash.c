@@ -1,6 +1,7 @@
 /* ONION-00: разбор DEX и отпечатки методов. Вызов: dexhash <выход-префикс> <файл.dex> [<файл.dex> ...]
  * Пишет <префикс>.bin — по записи на метод с кодом: u32 класс (номер строки в .cls), u32 размер кода в 16-битных единицах,
- * u64 отпечаток A (строгий: все имена полностью), u64 отпечаток B (без имён: имена остаются только у классов платформы Android/Java);
+ * u64 отпечаток A (строгий: все имена полностью), u64 отпечаток B (без имён: имена остаются только у классов платформы Android/Java),
+ * u64 отпечаток полного имени M (класс, имя метода, типы параметров и результата; код метода в него не входит);
  * <префикс>.cls — дескриптор класса на строку. На stdout — по строке на файл: файл, классов, методов с кодом, единиц кода.
  * Режим поиска имён: dexhash --find <файл с отпечатками B, по одному hex на строку> <файл.dex> ... печатает hex<TAB>класс->метод<TAB>единиц.
  * В отпечаток входят: опкод, регистры, литералы, смещения переходов, содержимое строк, имена по уровню A или B.
@@ -132,9 +133,9 @@ int main(int argc, char **argv) {
       for (u32 k = 0; k < sf + inf; k++) { uleb(&p); uleb(&p); }
       for (int part = 0; part < 2; part++) { u32 m = 0, cnt = part ? vm : dm;
         for (u32 k = 0; k < cnt; k++) { m += uleb(&p); uleb(&p); u32 co = uleb(&p); if (!co) continue;
-          u32 un; u64 ha, hb; code(co, &un, &ha, &hb); methods++; total += un;
-          if (find) { if (bsearch(&hb, want, nwant, 8, cmp64)) { if (m >= nmth) die("метод", NULL); printf("%016llx\t%s->%s\t%u\n", (unsigned long long)hb, cn, str(r32(omth + 8 * (size_t)m + 4)), un); } }
-          else { u32 rec[2] = { cbase + i, un }; u64 r2[2] = { ha, hb }; fwrite(rec, 4, 2, fb); fwrite(r2, 8, 2, fb); }
+          u32 un; u64 ha, hb; code(co, &un, &ha, &hb); methods++; total += un; if (m >= nmth) die("метод", NULL);
+          if (find) { if (bsearch(&hb, want, nwant, 8, cmp64)) { printf("%016llx\t%s->%s\t%u\n", (unsigned long long)hb, cn, str(r32(omth + 8 * (size_t)m + 4)), un); } }
+          else { u32 rec[2] = { cbase + i, un }; u64 r2[3] = { ha, hb, MA[m] }; fwrite(rec, 4, 2, fb); fwrite(r2, 8, 3, fb); }
         } }
     }
     if (!find) printf("%s\t%u\t%llu\t%llu\n", argv[q], ncls, (unsigned long long)methods, (unsigned long long)total);

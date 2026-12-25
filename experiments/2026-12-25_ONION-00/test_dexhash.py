@@ -9,6 +9,8 @@
  К6, К7 переименован метод (поле) библиотеки: B не меняется нигде, A меняется хотя бы у одного метода.
  К8 изменён номер регистра или малый литерал в первом слове инструкции const/4: меняются A и B ровно у этого метода.
  К9 переименован класс библиотеки, названный в методе только инструкцией с прямой ссылкой на тип: B не меняется, A у этого метода меняется.
+ К10 отпечаток имени M: одинаков ровно у методов с одинаковым полным именем (имена собраны здесь, вторым кодом); правка литерала его не меняет.
+ К11 переименован класс: M меняется ровно у методов, в полном имени которых есть этот класс.
 """
 import json, os, struct, subprocess, sys, tempfile
 from collections import Counter
@@ -29,7 +31,7 @@ def hashes(buf):
         p = os.path.join(t, 'x.dex'); open(p, 'wb').write(buf)
         subprocess.run([DX, os.path.join(t, 'o'), p], check=True, stdout=subprocess.DEVNULL)
         r = open(os.path.join(t, 'o.bin'), 'rb').read()
-    return [struct.unpack_from('<IIQQ', r, i) for i in range(0, len(r), 24)]
+    return [struct.unpack_from('<IIQQQ', r, i) for i in range(0, len(r), 32)]
 
 nstr, ostr, ntyp, otyp = u32(D0, 56), u32(D0, 60), u32(D0, 64), u32(D0, 68)
 nmth, omth, ncls, ocls = u32(D0, 88), u32(D0, 92), u32(D0, 96), u32(D0, 100)
@@ -166,5 +168,30 @@ for i, co in enumerate(CO):
             a, b = diff(patch(u32(D0, otyp + 4 * t), len(d) - 3)); got = (d, i in a, len(a), b); break
     if got: break
 rec('К9 класс библиотеки в инструкции', got and got[1] and not got[3], класс=got and got[0].decode('utf8', 'replace'), A=got and got[2], B=got and len(got[3]))
+# К10, К11: полное имя собирается вторым кодом
+def names():
+    for i in range(ncls):
+        p = u32(D0, ocls + 32 * i + 24)
+        if not p: continue
+        a, p = uleb(D0, p); b, p = uleb(D0, p); c, p = uleb(D0, p); d, p = uleb(D0, p)
+        for _ in range(a + b): _, p = uleb(D0, p); _, p = uleb(D0, p)
+        for n in (c, d):
+            m = 0
+            for _ in range(n):
+                x, p = uleb(D0, p); m += x; _, p = uleb(D0, p); co, p = uleb(D0, p)
+                if co:
+                    o = omth + 8 * m; q = u32(D0, 76) + 12 * u16(D0, o + 2); po = u32(D0, q + 8)
+                    yield (u16(D0, o), S[u32(D0, o + 4)][1], u32(D0, q + 4)) + tuple(u16(D0, po + 4 + 2 * k) for k in range(u32(D0, po) if po else 0))
+NM = list(names()); m0 = [h[4] for h in H0]; one = len(set(NM)) == len(set(m0)) == len(set(zip(NM, m0)))
+k2 = next(((i, co + 16 + 2 * (p + 1)) for i, co in enumerate(CO) for p, op in walk(co) if op == 0x13), None)
+if k2: x = bytearray(D0); x[k2[1]] ^= 1; same = [h[4] for h in hashes(bytes(x))] == m0
+rec('К10 имя метода', one and len(NM) == len(m0) and k2 and same, имён=len(set(NM)))
+cnt = Counter(t for nm in NM for t in {nm[0], *nm[2:]}); arr = {x.lstrip(b'[') for x in T if x.startswith(b'[')}
+got = None
+for t, k in cnt.items():
+    d = T[t]
+    if d.startswith(b'L') and not d.startswith(PLAT) and len(d) > 8 and 1 < k < len(NM) and d not in arr:
+        h = hashes(patch(u32(D0, otyp + 4 * t), len(d) - 3)); want = [i for i, nm in enumerate(NM) if t in (nm[0], *nm[2:])]; got = (d, [i for i in range(len(H0)) if h[i][4] != m0[i]] == want, len(want)); break
+rec('К11 класс в имени', got and got[1], класс=got and got[0].decode('utf8', 'replace'), методов=got and got[2])
 json.dump(dict(файл=os.path.basename(SRC), методов=len(H0), проверки=res, все_верны=ok), open(OUT, 'w'), ensure_ascii=False, indent=1)
 sys.exit(0 if ok else 1)

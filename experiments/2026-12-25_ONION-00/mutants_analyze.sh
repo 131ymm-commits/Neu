@@ -17,13 +17,20 @@ s/clear = ren < .1/clear = ren < 2/
 s/od = np.bincount(app, n \* (own & dup), N)/od = np.bincount(app, n * dup, N)/
 s/np.lexsort((kr, -cnt, kg))/np.lexsort((kr, cnt, kg))/
 s/np.where(kind == REN, attr\[g\], -2)/np.where(kind == REN, -1, -2)/
-s/np.minimum.reduceat(rank\[ua\], st)/np.maximum.reduceat(rank[ua], st)/
+s/r == np.minimum.reduceat(r, st)/r == np.maximum.reduceat(r, st)/
 s/>= 300 for v, ps/>= 100 for v, ps/
 s/(c >= 2).mean()/(c >= 1).mean()/
 s/if len(so\[(sz, crc)\]) > 1/if len(so[(sz, crc)]) > 0/
 s/strict = level(A, 'a'/strict = level(A, 'b'/
 s/if all(len(x) <= 2 for x in pkg)/if all(len(x) <= 0 for x in pkg)/
-s/key = np.unique(g \* N + app)/key = np.unique(g * N + app)[::2]/
+s/f = r == np.minimum.reduceat(r, st)\[gi\]/f = r >= np.minimum.reduceat(r, st)[gi]/
+s/s = (A\['n'\] >= T) & clear\[A\['app'\]\]/s = (A['n'] >= T)/
+s/cnt \* (cnt - 1), G)/cnt * cnt, G)/
+s/w = np.bincount(pg, pn, G) \/ np.maximum(c, 1)/w = np.ones(G)/
+s/groups(A\['m'\]\[s\])/groups(A['b'][s])/
+s/bodies = np.bincount(gb, minlength=G)/bodies = c/
+s/k = fams >= min_fam/k = fams >= 1/
+s/(n \* (f & ca)).sum()/(n * f).sum()/
 M
 echo "мутантов $n, непойманных или негодных: $(grep -vc '^пойман' "$1")" | tee -a "$1"
 rm -rf "$W"; exit $bad

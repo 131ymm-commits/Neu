@@ -22,6 +22,9 @@ s/a = mix(a, w); c = mix(c, w);/a = mix(a, op); c = mix(c, op);/
 s/ra = TA\[ix\]; rb/ra = 3; rb/
 s/ra = MA\[ix\]; rb/ra = 3; rb/
 s/ra = FA\[ix\]; rb/ra = 3; rb/
+s/{ ha, hb, MA\[m\] }/{ ha, hb, SA[r32(omth + 8 * (size_t)m + 4)] }/
+s/{ ha, hb, MA\[m\] }/{ ha, hb, MB[m] }/
+s/{ ha, hb, MA\[m\] }/{ ha, hb, ha }/
 M
 echo "мутантов $n, непойманных или негодных: $(grep -vc '^пойман' "$2")" | tee -a "$2"
 rm -rf "$W"; exit $bad
