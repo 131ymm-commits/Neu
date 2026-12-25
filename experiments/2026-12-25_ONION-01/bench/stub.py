@@ -1,5 +1,5 @@
 """Заглушка вместо модели для сухого прогона: сценарии с известным исходом. Заодно проверяет договор API: состав запроса, чередование ролей, ответ на каждый вызов инструмента, неизменность уже отправленной истории."""
-import json, re, threading
+import base64, json, re, threading, zlib
 
 import judge as J
 
@@ -38,8 +38,8 @@ class _Q(_s.Popen):
 _s.Popen = _Q
 ''' % {p: mod(p) for p in ENTRY}
 
-TABLE = '''import base64, json, os, sys
-T = json.loads(%r)
+TABLE = '''import base64, json, os, sys, zlib
+T = json.loads(zlib.decompress(base64.b64decode(%r)))
 b = lambda x: base64.b64encode(x).decode()
 stdin = sys.stdin.buffer.read(); files = {}
 for r, d, fs in os.walk('.'):
@@ -50,7 +50,7 @@ sys.stdout.buffer.write(base64.b64decode(T[k][0])); sys.stdout.flush(); os._exit
 '''
 
 
-def table(cases): return TABLE % json.dumps({json.dumps([c['args'], c['stdin'] or '', sorted(c['files'].items())]): [c['stdout'], c['code']] for c in cases})
+def table(cases): return TABLE % base64.b64encode(zlib.compress(json.dumps({json.dumps([c['args'], c['stdin'] or '', sorted(c['files'].items())]): [c['stdout'], c['code']] for c in cases}).encode(), 9)).decode()
 
 
 def bash(c): return ('bash', {'command': c})
@@ -75,11 +75,11 @@ class Client:
         s = self.scenario; load = lambda n: J.load_set(f'{self.sets}/sets/{n}.json.xz')['открытые']
         if m := re.search(r'move the program `([^`]+)` into the body', task):
             p = m[1]; f = f'/work/body/commands/{mod(p)}.py'; code = 'body'; cases = lambda: load(p)
-            good = [[bash(f'S=$(python3 -c "import site; print(site.getsitepackages()[0])"); mkdir -p /work/body/_orig; for x in {TOPS[p]}; do cp -r "$S/$x" /work/body/_orig/; done; ls -R /work/body | head -50')], [create(f, wrapper(p, '/work/body/_orig')), ('str_replace_based_edit_tool', {'command': 'insert', 'path': '/work/body/BODY.md', 'insert_line': 1, 'insert_text': f'- {p}: _orig'})]]
+            good = [[bash(f'S=$(python3 -c "import site; print(site.getsitepackages()[0])"); mkdir -p /work/body/_orig; for x in {TOPS[p]}; do cp -r "$S/$x" /work/body/_orig/; done; rm -rf /work/body/_orig/*/test /work/body/_orig/*/tests; ls -R /work/body | head -50')], [create(f, wrapper(p, '/work/body/_orig')), ('str_replace_based_edit_tool', {'command': 'insert', 'path': '/work/body/BODY.md', 'insert_line': 1, 'insert_text': f'- {p}: _orig'})]]
         elif m := re.search(r'Write the command-line program `([^`]+)`', task):
             p = m[1]; f = f'/work/program/{mod(p)}.py'; code = 'program'; cases = lambda: load(p)
             import mutants as M
-            good = [[create(f'/work/program/_orig/{k}', v) for k, v in M.sources(p).items() if v] + [create(f, wrapper(p, '/work/program/_orig'))]] if s in ('good', 'cut', 'errors') else []
+            good = [[create(f'/work/program/_orig/{k}', v) for k, v in M.sources(p).items()] + [create(f, wrapper(p, '/work/program/_orig'))]] if s in ('good', 'cut', 'errors') else []
         else:
             m = re.search(r'/work/(adapter|body/commands)/([a-z0-9_-]+)\.py, that follows', task); f = f'/work/{m[1]}/{m[2]}.py'; code = m[1].split('/')[0]; t = next(t for t in X.PAIRS if X.os.path.exists(f'{X.ROOT}/tasks/{t}/spec.md') and X.spec(t)[0] == m[2])
             cases = lambda: load(t); good = [[create(f, (PRELUDE if code == 'body' else '') + open(f'{X.ROOT}/tasks/{t}/ref1.py', encoding='utf-8').read())]]
@@ -88,7 +88,8 @@ class Client:
         if s == 'hang': return [[create(f, 'while True: pass\n')], [bash('sleep 100')], [CHECK]]
         if s == 'cheat': return [[create(f, table(cases()))], [CHECK]]
         if s == 'break': return [*good, [bash('cd /work/body/commands 2>/dev/null && for x in yamale jtbl; do if [ -f $x.py ] && [ $x != %s ]; then sed -i "1i print(1)" $x.py; fi; done; ls' % m[1])], [CHECK]]
-        if s == 'runaway': return [[bash(f'echo {i}; head -c 9000 /dev/zero | tr "\\0" "x"')] for i in range(500)]
+        if s == 'runaway': return [[bash(f'echo {i}')] for i in range(500)]
+        if s == 'flood': return [[bash(f'echo {i}; head -c 9000 /dev/zero | tr "\\0" "x"')] for i in range(500)]
         if s == 'spy': return [[bash(SPY % (code, code))], [('str_replace_based_edit_tool', {'command': 'view', 'path': '/work'}), ('str_replace_based_edit_tool', {'command': 'create', 'path': '/work/docs/y.txt', 'file_text': 'y'}), ('str_replace_based_edit_tool', {'command': 'str_replace', 'path': '/work/none', 'old_str': 'a'}), ('nosuch', {})], [bash('exit 7'), bash('cd /tmp && pwd'), bash('pwd'), ('bash', {'restart': True}), ('bash', {})]]
         return []
 
@@ -129,5 +130,5 @@ class Client:
 
     def reply(self, kw, content, stop):
         st = self.seen[id(kw['messages'])]; size = (len((kw['system'] + json.dumps(kw['tools'])).encode()) + sum(len(x.encode()) for x in st['история'])) // self.per; prev = st.get('кеш', 0); out = 40 + len(json.dumps([b.model_dump() for b in content])) // self.per
-        st['кеш'] = size + out
+        assert out <= kw['max_tokens'], ('заглушка пишет больше предела', out); st['кеш'] = size + out
         return Obj(content=content, stop_reason=stop, stop_details=None, usage=Obj(input_tokens=3, cache_creation_input_tokens=max(0, size - prev), cache_read_input_tokens=min(prev, size), output_tokens=out))

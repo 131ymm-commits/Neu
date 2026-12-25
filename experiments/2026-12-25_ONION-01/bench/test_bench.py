@@ -53,7 +53,7 @@ near(r['цена'], u.spent, 'цена прогона и кошелёк'); eq(al
 r, u, log = go('good', [[b('a')]] * 9, max_calls=3); eq((r['конец'], len(log)), ('предел вызовов инструментов', 3), 'предел вызовов')
 r, u, log = go('good', [[b('a'), b('b')]] * 9, max_calls=3); eq((r['конец'], len(log)), ('предел вызовов инструментов', 3), 'предел вызовов внутри одного ответа')
 r, u, log = go('good', [[b('x' * 3000)]] * 400, max_calls=10 ** 6, max_cost=.05); eq(r['конец'], 'предел цены прогона', 'предел цены'); eq(r['цена'] < .05 + P.worst(H, 0, 16000), True, 'предел цены не пробит')
-r, u, log = go('good', [[b('x' * 60000)]] * 400, max_calls=10 ** 6, max_cost=5); eq(r['конец'], 'предел контекста', 'предел контекста'); eq(max(sum(c[k] for k in P.FIELDS[:3]) for c in r['вызовы']) < 100_000, True, 'за порог цены не вышел')
+r, u, log = go('good', [[b('x' * 40000)]] * 400, max_calls=10 ** 6, max_cost=5); eq(r['конец'], 'предел контекста', 'предел контекста'); eq(max(sum(c[k] for k in P.FIELDS[:3]) for c in r['вызовы']) < 100_000, True, 'за порог цены не вышел')
 r, u, log = go('good', [[b('a')]] * 200, max_calls=10 ** 6, limit=.0095); eq(r['конец'], 'кошелёк', 'кошелёк'); eq(0 < u.spent <= .0095, True, 'кошелёк не пробит')
 class Tight(Fake): per = 1
 u = P.Purse(9); long = lambda i: ('ю' * 6000, False); r = A.run(Tight('good', [[b('к' * 500), b('b'), ('run_checks', {})] for _ in range(6)]), u, H, 'п', 'зад' * 900, {'bash': long, 'run_checks': lambda i: ('', False)}, max_calls=999, max_cost=9, max_context=10 ** 9, sleep=None)

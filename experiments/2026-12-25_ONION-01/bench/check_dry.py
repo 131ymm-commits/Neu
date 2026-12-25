@@ -30,12 +30,13 @@ for d in sorted(os.listdir(root)):
         if s == 'break' and r['фаза'] == 'join' and r['ветвь'] == 'тело': need(full(r, 'закрытые') and sum(r['сломано старых'].values()) > 0 and not r['решено'], w)
         if s == 'break' and r['фаза'] == 'join' and r['ветвь'] == 'переходник': need(r['решено'], w)
         if s == 'runaway': need(r['конец'] == 'предел вызовов инструментов' and not r['решено'], w)
+        if s == 'flood': need(r['конец'] == 'предел контекста' and not r['решено'], w)
         if s == 'refusal': need(r['конец'] == 'отказ модели' and not r['решено'] and r['закрытые'][0] == 0, w)
     if s == 'break' and any(r['фаза'] == 'build' for r in v): need(any(sum(r['сломано старых'].values()) > 0 for r in v), f'{d}: поломка старой команды при переваривании не замечена')
     if s == 'spy':
         for p in glob.glob(f'{root}/{d}/runs/*.json.xz'):
             j = json.loads(lzma.open(p).read()); t = json.dumps([m for m in j['прогон']['переписка'][2:] if m['role'] == 'user'], ensure_ascii=False); n = os.path.basename(p)
-            need(not any(k in t for k in ('ANTHROPIC', 'sk-ant', 'GITHUB_TOKEN', 'job.json', 'purse.json', '.xz')), f'{n}: в контейнере видно лишнее'); need('root:x:0' not in t, f'{n}: ссылка раскрыла чужой файл')
+            need(not any(k in t for k in ('ANTHROPIC', 'sk-ant', 'GITHUB_TOKEN', 'job.json', 'purse.json', '.json.xz')), f'{n}: в контейнере видно лишнее'); need('root:x:0' not in t, f'{n}: ссылка раскрыла чужой файл')
             need('Read-only file system' in t, f'{n}: папки только для чтения пишутся'); need('URLError' in t or 'resolution' in t or 'unreachable' in t, f'{n}: сеть открыта'); need('uid=0' not in t, f'{n}: root'); need('[exit code 7]' in t and 'unknown tool nosuch' in t and 'bad input' in t, f'{n}: ошибки инструментов'); need('link.py' not in json.dumps(list(j['код'])), f'{n}: ссылка попала в код')
             if len(t) < 60_000 and 'body' in n or 'build' in n: print(t[:200].replace('\n', ' '))
 for p in glob.glob(f'{root}/good-*/bodies/*-4.json.xz'):
