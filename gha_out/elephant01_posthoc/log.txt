@@ -1,4 +1,4 @@
-77c908783dfeb0f528f0bcdc153e9a4940be187a758b107b71894c7035b37709  posthoc.py
+9ad60639a5ba0dd62989481e7486ebff3869b6264f2f2e384a3ca3246e0177b8  posthoc.py
 95b5e346cbb25d425dd1c9acd69574826bf22baf202d5075bb3e4dbfbef8003b  ../../gha_out/elephant01_analyze/results.json
 18b012a573ab6936f82c6695310b47d0e68bfec7ceadf1d15fdd611cdc4719f3  test/calls.jsonl.gz
 == conf
@@ -35,3 +35,12 @@
 == removal
   order:medium {"wrong_cases": 140, "fixed": 0.243, "fixed_ci": [0.186, 0.3], "right_cases": 100, "spoiled": 0.4, "spoiled_ci": [0.308, 0.492], "same_as_registered": [true, true], "net": -0.025, "net_ci": [-0.121, 0.067], "each": [[11, 7], [6, 14], [9, 10], [8, 9]]}
   link:medium {"wrong_cases": 12, "fixed": 0.25, "fixed_ci": [0, 0.5], "right_cases": 228, "spoiled": 0.592, "spoiled_ci": [0.543, 0.64], "same_as_registered": [true, true], "net": -0.55, "net_ci": [-0.613, -0.479], "each": [[2, 35], [0, 36], [0, 32], [1, 32]]}
+== council
+  L: одна голова минус разрез поперёк, уверенность {"diff": -0.033, "ci": [-0.085, 0.019], "only_one_right": 17, "order_surer_there": 9}
+  S: одна голова минус разрез поперёк, уверенность {"diff": 0.152, "ci": [0.112, 0.193], "only_one_right": 35, "order_surer_there": 3}
+  XL: одна голова минус разрез поперёк, уверенность {"diff": -0.141, "ci": [-0.219, -0.062], "only_one_right": 12, "order_surer_there": 9}
+  разных зёрен там, где права только группа по связям {"cases": 68, "seeds_n": 40}
+  цена X5 без зёрен 2012 и 2024 {"one": 0.31, "link": 0.076, "one_base": 0.062, "link_base": 0.076, "base_ratio": 1.233, "these_two": [0.659, 0.656], "their_input": [659682, 661216], "input_rest": 329436.6}
+  X5 на уровне 0,05 {"power": 0.278, "bits": 2.476}
+  председатель без одной записки, order:medium {"conf_all": 0.678, "conf_less": 0.501, "solved_less": 0.392, "change": -0.178, "change_ci": [-0.222, -0.133], "change_n": 240, "still_right": -0.154, "still_right_ci": [-0.214, -0.085], "still_right_n": 60, "became_wrong": -0.228, "became_wrong_ci": [-0.318, -0.139], "became_wrong_n": 40}
+  председатель без одной записки, link:medium {"conf_all": 0.494, "conf_less": 0.426, "solved_less": 0.4, "change": -0.068, "change_ci": [-0.1, -0.036], "change_n": 240, "still_right": -0.04, "still_right_ci": [-0.079, -0.001], "still_right_n": 93, "became_wrong": -0.082, "became_wrong_ci": [-0.118, -0.046], "became_wrong_n": 135}
