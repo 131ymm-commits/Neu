@@ -58,6 +58,7 @@ eq(sorted(own(h)), sorted([5, 0, 1, 4, 2, 2, 1, 1, 0, 3]), 'добавлено �
 eq(sum(new(h)), 5 + 0 + 1 + 1 + 0 + 2 + 1 + 1 + 0 + 3, 'новые строки: без переездов и отступов')
 eq(sum(c[4] for c in h['commits']), 3, 'тесты отдельно'); eq(sum(c[5] for c in h['commits']), 1, 'разметка отдельно'); eq([c[6] for c in h['commits']].count(1), 1, 'пометка ИИ')
 eq(sorted(c[0] for c in h['commits']), [-61, 1, 31, 62, 91, 122, 152, 153, 183, 397], 'дни от начала окна'); eq(sorted(c[3] for c in h['commits']), sorted([0, 0, 0, 3, 2, 0, 1, 0, 0, 2]), 'убранные строки')
+st = {}; [st.setdefault(c[7], []).append(c[1]) for c in h['commits']]; eq(sorted(map(sorted, st.values())), sorted([[5], [0], [1], [4], [2], [1], [1, 2], [0], [3]]), 'шаги главной ветви: слияние - один шаг из двух правок')
 eq(h['строк_git'], 19 + 1, 'счёт git: те же строки и одна пустая')
 eq(h['строк_ветви'], 19 + 1 - 1, 'по шагам главной ветви: правка внутри боковой ветви (d2) не видна отдельно')
 eq(h['L1'], {'own': 14 + 5 + 1 + 1 + 1 + 3, 'test': 7, 'layout': 3, 'gen': 3}, 'размер после')
@@ -103,7 +104,9 @@ eq(h['hits'], [[-1, [0], 1], [1, [0], 2]], 'строки с новым имен�
 for p, k in {'app/src/main/kotlin/com/x/test/Foo.kt': 'own', 'app/src/androidTest/java/a/F.kt': 'test', 'shared/src/commonTest/kotlin/F.kt': 'test', 'app/src/testFoss/java/F.kt': 'test', 'app/src/main/java/x/FooTest.kt': 'test', 'pkg/x/a_test.go': 'test',
              'vendor/a/b.go': 'vendor', 'app/src/main/java/com/x/vendor/B.java': 'own', 'third_party/q.c': 'vendor', 'lib/m.g.dart': 'gen', 'api/v1/zz_generated.deepcopy.go': 'gen', 'docs/x.py': 'docs', 'buildSrc/src/main/kotlin/V.kt': None,
              'build.gradle': 'build', 'gradle/libs.versions.toml': 'build', 'node_modules/x/package.json': None, 'Cargo.toml': 'build', 'app/src/main/res/layout-land/a.xml': 'layout', 'app/src/main/res/values/a.xml': None, 'a.txt': None,
-             'src/special/x.py': 'own', 'specs/x.py': 'test', 'src/metadata/x.go': 'own', 'gradlew': None, 'requirements-dev.txt': 'build', 'src/greatest/x.rs': 'own', 'internal/testing/x.go': 'test', 'testdata/x.go': 'test', 'test_helpers/x.py': 'test'}.items(): eq(H.kind(p), k, 'вид файла ' + p)
+             'src/special/x.py': 'own', 'specs/x.py': 'test', 'src/metadata/x.go': 'own', 'gradlew': None, 'requirements-dev.txt': 'build', 'src/greatest/x.rs': 'own', 'internal/testing/x.go': 'test', 'testdata/x.go': 'test', 'test_helpers/x.py': 'test',
+             'app/src/main/cpp/sqlite3.c': 'vendor', 'src/sqlite3_util.c': 'own', '.yarn/releases/yarn-4.cjs': 'vendor', 'web/jquery-3.6.0.js': 'vendor', 'web/reactive.js': 'own', 'app/src/main/java/org/apache/commons/A.java': 'vendor', 'app/src/main/java/org/apachefan/A.java': 'own',
+             'app/src/main/kotlin/androidx/x/A.kt': 'vendor', 'app/src/main/java/com/google/zxing/A.java': 'vendor', 'app/src/main/java/com/google/android/apps/A.java': 'own', 'lib/l10n/app_localizations_de.dart': 'gen', 'lib/l10n/localizations_helper.dart': 'own', 'lib/l10n/app_localizations_zh_Hant.dart': 'gen', 'lib/l10n/app_localizations.dart': 'gen', 'lib/messages_list.dart': 'own', 'lib/gen/assets.gen.dart': 'gen'}.items(): eq(H.kind(p), k, 'вид файла ' + p)
 eq(H.kind('tool', extra={'tool'}), 'own', 'скрипт без расширения'); eq(H.kind('gradlew', extra={'gradlew'}), 'gen', 'обёртка сборщика')
 d = lambda p, t: H.deps(p, t)
 eq(d('gradle/libs.versions.toml', '[versions]\nagp="8.2.0"\nroom="2.6.1"\ncompile-sdk="34"\nk={strictly="1.9.20"}\n[libraries]\nroom={module="androidx.room:room-ktx",version.ref="room"}\nx="a.b:c:1.2"\ny={group="g.h",name="n",version="3.1"}\nz={module="no.v:er"}\n[plugins]\na={id="com.android.application",version.ref="agp"}\nk={id="org.jetbrains.kotlin.android",version.ref="k"}'),

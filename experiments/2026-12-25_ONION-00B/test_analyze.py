@@ -10,7 +10,7 @@ def eq(a, b, what, tol=1e-9):
     if not ok: print('НЕ СОШЛОСЬ:', what, '\n  вышло ', a, '\n  должно', b); sys.exit(1)
     n_ok += 1
 def prog(i, S=1000, C=(), syms=(), first=(), hits=(), bumps=(), sym0=(), kind='android', sets=('A',), aims=None, owner=None, roots=None, live=True, Ly=None, t_head=Z.LIVE_FROM, **k):
-    C = [list(c) for c in C]; g = sum(c[1] for c in C)
+    C = [(list(c) + [k])[:8] for k, c in enumerate(C)]; g = sum(c[1] for c in C)
     return dict(dict(id=f'p{i}', n=i, url=f'https://github.com/{owner or "o%d" % i}/p{i}', kind=kind, наборы=list(sets), назначения=list(aims or sets), живая=live, t_head=t_head, roots=roots or [f'r{i}'], L0=dict(own=S, test=100, layout=50), Ly=Ly or [S, S, S, S], langs=dict(jvm=S),
                      commits=C, syms=list(syms), first=list(first), hits=[list(h) for h in hits], bumps=[list(b) for b in bumps], sym0=list(sym0), строк_git=g, строк_ветви=g, строк_итога=g), **k)
 rng = lambda: np.random.default_rng(1)
@@ -40,7 +40,9 @@ eq(o['версии'], 100., 'версии: переход x 1→3 накрыва
 eq(o['имена'], 5. + 7 + 11 + 17, 'имена: строки с a.A и a.B, строка с двумя именами считается один раз, a.C и a.D - нет'); eq(o['имена_всего'], 55., 'все строки с новыми именами')
 eq(o['готово'], 5. + 7 + 11 + 17 + 2, 'готово: плюс a.D, которое у соседа было с самого начала'); eq(o['версии_или_имена'], 100. + 5 + 7 + 17, 'объединение: строки внутри общей правки второй раз не считаются')
 eq(o['правки_с_именем'], 150., 'правки, где впервые появилось общее имя'); eq(o['широко'], 150., 'широко: правки с общей версией или общим именем'); eq(o['все'], 180., 'все строки')
-o = s.lines(1, [0, 2, 3, 4, 5, 6, 7], rng()); eq((o['версии'], o['имена']), (10., 1.), 'со стороны соседа'); eq(s.lines(3, [0, 1, 2, 4, 5, 6, 7], rng())['версии'], 0., 'переход 3→4 с 1→3 не пересекается')
+eq(o['версии по шагам'], 100., 'каждая правка - свой шаг: то же число')
+Q = [dict(r, commits=[c[:7] + [0 if n == 0 and k in (0, 1) else k] for k, c in enumerate(r['commits'])]) for n, r in enumerate(R)]; eq(Z.Shared(Q).lines(0, list(range(1, 8)), rng())['версии по шагам'], 150., 'подъём и вынужденная правка в одном слиянии: считаются обе')
+Q[2] = dict(Q[2], commits=[c[:7] + [0] for c in Q[2]['commits']]); eq(Z.Shared(Q[:1] + Q[2:3] + [prog(k, C=[c(10)]) for k in range(3, 9)]).lines(0, list(range(1, 8)), rng())['версии по шагам'], 150., 'у соседа правка кода - в том же слиянии, что и подъём'); o = s.lines(1, [0, 2, 3, 4, 5, 6, 7], rng()); eq((o['версии'], o['имена']), (10., 1.), 'со стороны соседа'); eq(s.lines(3, [0, 1, 2, 4, 5, 6, 7], rng())['версии'], 0., 'переход 3→4 с 1→3 не пересекается')
 # случайные спутники: доля = вероятность, что нужный сосед попал в семёрку из 14
 R2 = [prog(0, C=[c(100)], syms=['a.A'], first=[0], hits=[[-1, [0], 100]]), prog(1, C=[c(1)], syms=['a.A'], first=[0])] + [prog(k, C=[c(1)]) for k in range(2, 15)]
 D, Z.DRAWS = Z.DRAWS, 20000; eq(Z.Shared(R2).lines(0, list(range(1, 15)), rng())['имена'], 50., 'семь спутников из четырнадцати: половина', 1.5); 

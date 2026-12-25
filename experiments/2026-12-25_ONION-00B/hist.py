@@ -40,12 +40,15 @@ LANG = {'.kt': 'jvm', '.java': 'jvm', '.dart': 'dart', '.js': 'js', '.jsx': 'js'
         '.sh': 'other', '.bash': 'other', '.zsh': 'other', '.fish': 'other', '.lua': 'other', '.swift': 'other', '.m': 'other', '.mm': 'other', '.cs': 'other', '.scala': 'other',
         '.php': 'other', '.ex': 'other', '.exs': 'other', '.hs': 'other', '.ml': 'other', '.nim': 'other', '.zig': 'other', '.cr': 'other', '.d': 'other', '.v': 'other',
         '.pl': 'other', '.pm': 'other', '.awk': 'other', '.clj': 'other', '.gleam': 'other', '.odin': 'other', '.jl': 'other', '.groovy': 'other'}
-VENDOR = set('vendor vendors third_party third-party thirdparty 3rdparty 3rd-party external externals extern node_modules bundled deps pods carthage godeps'.split())
+VENDOR = set('vendor vendors third_party third-party thirdparty 3rdparty 3rd-party external externals extern node_modules bundled deps pods carthage godeps .yarn'.split())
 GEN = set('generated gen autogen _generated build dist out target .dart_tool .gradle'.split())
 DOCS = set('docs doc example examples sample samples demo demos website site .github .ci ci hack scripts fastlane'.split())
 TESTDIR = re.compile(r'^((android|common|jvm|js|ios|native|shared|unit|integration|instrumentation|functional)?[-_]?tests?|androidtest\w+|test(debug|release|foss|full|ing|[-_]?(data|fixtures?|utils?|helpers?|driver))|__tests__|specs?|e2e|fixtures?|benches|benchmarks?)$')
 TESTFILE = re.compile(r'(_test\.(go|py|dart|rs|c|cc|cpp)|^test_.*\.py|(Test|Tests|IT)\.(kt|java)|\.(test|spec)\.(js|jsx|ts|tsx|mjs)|_spec\.rb)$')
-GENFILE = re.compile(r'(^gradlew|^mvnw|^configure|^ltmain\.sh|^config\.(guess|sub)|^install-sh|^depcomp|^missing|\.g\.dart|\.freezed\.dart|\.gr\.dart|\.mocks\.dart|\.pb\.(go|cc|h|dart)|\.pbjson\.dart|\.pbenum\.dart|_pb2(_grpc)?\.py|\.min\.js|\.bundle\.js|[_.]generated\.\w+|^zz_generated.*|^bindata\.go|^BuildConfig\.java|^R\.java|_string\.go)$')
+GENFILE = re.compile(r'(^gradlew|^mvnw|^configure|^ltmain\.sh|^config\.(guess|sub)|^install-sh|^depcomp|^missing|\.g\.dart|\.freezed\.dart|\.gr\.dart|\.mocks\.dart|\.pb\.(go|cc|h|dart)|\.pbjson\.dart|\.pbenum\.dart|_pb2(_grpc)?\.py|\.min\.js|\.bundle\.js|[_.]generated\.\w+|^zz_generated.*|^bindata\.go|^BuildConfig\.java|^R\.java|_string\.go|\.(gen|config|tailor|chopper|swagger|mapper)\.dart|^(app_)?localizations(_[a-z]{2,3}(_[A-Z]\w+)?)?\.dart|^messages_(all|[a-z]{2,3}(_\w+)?)\.dart)$')
+# чужое, вложенное поштучно: ходовые библиотеки одним файлом и пакеты библиотек внутри своего корня исходников
+LIBFILE = re.compile(r'^(sqlite3(ext)?\.[ch]|stb_\w+\.h|miniz\.[ch]|cJSON\.[ch]|lodepng\.(c|cpp|h)|uthash\.h|khash\.h|xxhash\.[ch]|json\.hpp|catch(_amalgamated)?\.(hpp|cpp)|doctest\.h|httplib\.h|linenoise\.[ch]|(jquery|bootstrap|highlight|d3|three|hls|mermaid|katex|marked|moment|lodash|vue|react)([-.][\w.\-]*)?\.js)$')
+LIBPKG = re.compile(r'^(android/support|androidx|javax|kotlin|okhttp3|okio|retrofit2|junit|org/(apache|bouncycastle|spongycastle|json|jsoup|slf4j|hamcrest|junit|xmlpull|kxml2)|com/(squareup|bumptech|fasterxml)|com/google/(zxing|common|gson|protobuf|crypto|android/(exoplayer2|flexbox|material))|io/reactivex|net/sqlcipher)/')
 GENHEAD = re.compile(r'auto-?generated|automatically generated|generated (by|from|code|file|with|using)|code generated|do not (edit|modify)', re.I)
 LAYOUT = re.compile(r'(^|/)res/(layout|menu|navigation)[^/]*/[^/]+\.xml$')
 BUILD = re.compile(r'(^|/)([\w.\-]*\.gradle(\.kts)?|[\w.\-]+\.gradle|gradle\.properties|[\w.\-]+\.versions\.toml|package\.json|pubspec\.yaml|Cargo\.toml|go\.mod|pyproject\.toml|requirements[\w.\-]*\.txt)$')
@@ -58,12 +61,12 @@ def kind(path, gen=(), extra=()):
     if LAYOUT.search(path): return 'layout'
     ext = os.path.splitext(name)[1]
     if ext not in LANG and path not in extra: return None
-    d = [x.lower() for x in p[:-1]]
+    d = [x.lower() for x in p[:-1]]; lib = bool(LIBFILE.match(name))
     if LANG.get(ext) == 'jvm':        # имена пакетов не судим: смотрим только папки до корня исходников
         for r in ('java', 'kotlin'):
-            if r in d: d = d[:d.index(r)]; break
+            if r in d: lib = bool(LIBPKG.match('/'.join(d[d.index(r) + 1:]) + '/')); d = d[:d.index(r)]; break
     if any(x in ('buildsrc', 'build-logic', 'buildlogic') for x in d): return 'build' if BUILD.search(path) else None
-    if any(x in VENDOR for x in d): return 'vendor'
+    if lib or any(x in VENDOR for x in d): return 'vendor'
     if any(x in GEN for x in d) or GENFILE.search(name) or path in gen: return 'gen'
     if any(TESTDIR.search(x) for x in d) or TESTFILE.search(name): return 'test'
     if any(x in DOCS for x in d): return 'docs'
@@ -271,8 +274,8 @@ solid = lambda l: len(re.sub(r'\W', '', l)) >= 8        # содержатель
 HUNK = re.compile(rb'^@@ -\d+(?:,(\d+))? \+\d+(?:,(\d+))? @@')
 
 def patches(repo, base, head, extra=()):
-    """поток правок: ('commit', время, текст) ... ('file', путь, было, стало, [добавленные], [убранные])"""
-    a = ['git', '-C', repo, *OPT, 'log', '--reverse', '--topo-order', '--no-merges', '--format=%x01%ct%x02%B%x03', '-p', '-U0', '-M',
+    """поток правок: ('commit', время, текст, отпечаток) ... ('file', путь, было, стало, [добавленные], [убранные])"""
+    a = ['git', '-C', repo, *OPT, 'log', '--reverse', '--topo-order', '--no-merges', '--format=%x01%ct %H%x02%B%x03', '-p', '-U0', '-M',
          '--full-index', '--no-color', '--no-ext-diff', '--no-textconv', '--src-prefix=a/', '--dst-prefix=b/', f'{base}..{head}', '--', *SPEC, *(':(literal)' + x for x in sorted(extra))]
     p = subprocess.Popen(a, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env(), bufsize=1 << 20); f = p.stdout; cur = None
     guard = threading.Timer(LOG_S, p.kill); guard.start(); line = f.readline()
@@ -285,7 +288,7 @@ def patches(repo, base, head, extra=()):
                 line = f.readline()
                 if not line: break
                 buf += line
-            h = buf[1:].split(b'\x02', 1); yield ('commit', int(h[0]), h[1].split(b'\x03')[0].decode('utf-8', 'replace'))
+            h = buf[1:].split(b'\x02', 1); t = h[0].split(); yield ('commit', int(t[0]), h[1].split(b'\x03')[0].decode('utf-8', 'replace'), t[1].decode())
         elif line.startswith(b'diff --git '):
             if cur: yield cur
             cur = ('file', None, None, None, [], [])
@@ -314,6 +317,20 @@ def patches(repo, base, head, extra=()):
     rc = p.wait(); guard.cancel()
     if rc: raise RuntimeError(f'git log: код {rc} (отрицательный - остановлен по времени)')
 
+def steps(repo, base, head):
+    """{коммит: шаг главной цепочки, который его принёс}: слияние приносит всё, чего на цепочке ещё не было"""
+    P = {}; o = {}
+    for l in git(repo, 'log', '--format=%H %P', f'{base}..{head}').decode().split('\n'):
+        if l: h, *q = l.split(); P[h] = q
+    chain = []; h = head
+    while h in P: chain.append(h); h = P[h][0] if P[h] else None
+    for n, h in enumerate(reversed(chain)):
+        todo = [h]
+        while todo:
+            x = todo.pop()
+            if x in P and x not in o: o[x] = n; todo += P[x][1:] if x == h else P[x]
+    return o
+
 def unquote(q):
     if q.startswith('"') and q.endswith('"'): return q[1:-1].encode('latin-1', 'backslashreplace').decode('unicode_escape').encode('latin-1', 'replace').decode('utf-8', 'replace')
     return q
@@ -337,7 +354,7 @@ def history(repo, t0=T0, t1=T1, years=YEARS, lo=0, hi=10 ** 9):
     L0, G0 = sizes(sc[base], gen, extra); L1, G1 = sizes(sc[head], gen, extra); out = dict(base=base, head=head, t_head=int(git(repo, 'show', '-s', '--format=%ct', head)), L0=L0, L1=L1, langs=G0, gen=len(gen), roots=sorted(git(repo, 'rev-list', '--max-parents=0', 'HEAD').decode().split()))
     if not lo <= L0.get('own', 0) <= hi: return dict(out, размер_не_тот=True)
     out['Ly'] = [L0.get('own', 0)] + [sizes(scan(repo, last_before(repo, y)), gen, extra)[0].get('own', 0) for y in years[1:-1]] + [L1.get('own', 0)]
-    inner = inner_names(repo, {base, head}, sc.values()); sym0 = scan(repo, base, inner)['sym']
+    ST = steps(repo, base, head); inner = inner_names(repo, {base, head}, sc.values()); sym0 = scan(repo, base, inner)['sym']
     commits, first, hits, bl, seen, allown, big = [], {}, collections.Counter(), [], {}, 0, []; lines = collections.defaultdict(list); newin = collections.defaultdict(set); c = None; pend = []
     def close():
         nonlocal c, pend
@@ -350,9 +367,9 @@ def history(repo, t0=T0, t1=T1, years=YEARS, lo=0, hi=10 ** 9):
                     D.update(seen[p, h])
         bl.extend([len(commits), k, list(x), list(y)] for k, x, y in bumps(B, A))
         sa, sr = collections.Counter(c['sa']), collections.Counter(c['sr']); n = sum(sa.values()); mv = sum(min(v, sr[l]) for l, v in sa.items())
-        big.append((c['own'], len(commits), c['bp'], c['bn'])); commits.append([(c['t'] - ts(t0)) // 86400, c['own'], round(c['own'] * (1 - mv / n)) if n else c['own'], c['rem'], c['test'], c['layout'], c['ai']]); c = None; pend = []
+        big.append((c['own'], len(commits), c['bp'], c['bn'])); commits.append([(c['t'] - ts(t0)) // 86400, c['own'], round(c['own'] * (1 - mv / n)) if n else c['own'], c['rem'], c['test'], c['layout'], c['ai'], c['step']]); c = None; pend = []
     for e in patches(repo, base, head, extra) if base != head else ():
-        if e[0] == 'commit': close(); c = dict(t=e[1], own=0, rem=0, test=0, layout=0, ai=int(bool(AI.search(e[2]))), sa=[], sr=[], bp=None, bn=0); continue
+        if e[0] == 'commit': close(); c = dict(t=e[1], step=ST[e[3]], own=0, rem=0, test=0, layout=0, ai=int(bool(AI.search(e[2]))), sa=[], sr=[], bp=None, bn=0); continue
         _, p, x, y, add, rem = e
         if p is None: continue                                # переименование без правки или пустой файл
         k = K(p)

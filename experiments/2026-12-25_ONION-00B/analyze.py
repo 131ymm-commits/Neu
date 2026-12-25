@@ -41,7 +41,7 @@ def alive(r): return bool(r['живая']) if r['kind'] == 'android' else r['t_h
 
 def pairs(r):
     """по каждому способу: (добавлено, размер)"""
-    C = np.array(r['commits'], float).reshape(-1, 7); S = float(r['L0']['own']); a = C[:, 1]; A = a.sum(); g = r['строк_git'] or 1; y = np.digitize(C[:, 0], YEAR_ENDS); L = r['Ly']
+    C = np.array(r['commits'], float).reshape(-1, 8); S = float(r['L0']['own']); a = C[:, 1]; A = a.sum(); g = r['строк_git'] or 1; y = np.digitize(C[:, 0], YEAR_ENDS); L = r['Ly']
     o = {'все': (A, S), 'новые': (C[:, 2].sum(), S), 'шаги главной ветви': (A * r['строк_ветви'] / g, S), 'итоговая разница': (A * r['строк_итога'] / g, S), 'без правок больше половины программы': (a[a <= S / 2].sum(), S),
          'темп последнего года ×3': (3 * a[y == 2].sum(), float(L[2])), 'с разметкой экранов': (A + C[:, 5].sum(), S + r['L0'].get('layout', 0)), 'с тестами': (A + C[:, 4].sum(), S + r['L0'].get('test', 0))}
     return o, [(a[y == k].sum(), float(L[k])) for k in range(3)], [(a[(y == k) & (C[:, 6] > 0)].sum(), a[y == k].sum()) for k in range(3)]
@@ -78,23 +78,29 @@ code = lambda v: v[0] * 10 ** 7 + v[1]
 class Shared:
     """что у программы общего со спутниками. Программы R уже отобраны; fam - их семьи"""
     def __init__(s, R):
-        s.R = R; ids = {n: k for k, n in enumerate(sorted({x for r in R for x in r['syms']}))}; s.names = sorted(ids)
-        s.new = np.zeros((len(R), len(ids)), bool); s.had = np.zeros((len(R), len(ids)), bool); by = collections.defaultdict(list)
-        for i, r in enumerate(R):
-            s.new[i, [ids[x] for x in r['syms']]] = 1; s.had[i, [ids[x] for x in r['sym0'] if x in ids]] = 1
-            for c, k, a, b in r['bumps']:
-                if r['commits'][c][1] > 0: by[k].append((i, c, code(a), code(b)))
-        s.ids = ids; s.by = by; s.vec = [[] for _ in R]        # у программы i: (правка, у кого ещё тот же переход)
-        for k, L in by.items():
-            I, a, b = np.array([x[0] for x in L]), np.array([x[2] for x in L]), np.array([x[3] for x in L])
-            for i, c, x, y in L:
-                v = np.zeros(len(R), bool); v[I[np.maximum(a, x) < np.minimum(b, y)]] = 1; s.vec[i].append((c, v))
+        s.R = R; ids = {n: k for k, n in enumerate(sorted({x for r in R for x in r['syms']}))}; s.names = sorted(ids); s.ids = ids
+        s.new = np.zeros((len(R), len(ids)), bool); s.had = np.zeros((len(R), len(ids)), bool)
+        for i, r in enumerate(R): s.new[i, [ids[x] for x in r['syms']]] = 1; s.had[i, [ids[x] for x in r['sym0'] if x in ids]] = 1
+        s.own, s.vec = {}, {}                                  # единица - правка (коммит) или шаг главной ветви (слияние целиком)
+        for u, at in (('версии', lambda r: range(len(r['commits']))), ('версии по шагам', lambda r: [c[7] for c in r['commits']])):
+            own = [np.bincount(list(at(r)) or [0], [c[1] for c in r['commits']] or [0], minlength=len(r['commits'])).astype(float) for r in R]; by = collections.defaultdict(list); vec = [[] for _ in R]
+            for i, r in enumerate(R):
+                w = list(at(r))
+                for c, k, a, b in r['bumps']:
+                    if own[i][w[c]] > 0: by[k].append((i, w[c], code(a), code(b)))
+            for k, L in by.items():                            # у программы i: (единица, у кого ещё тот же переход)
+                I, a, b = np.array([x[0] for x in L]), np.array([x[2] for x in L]), np.array([x[3] for x in L])
+                for i, c, x, y in L: v = np.zeros(len(R), bool); v[I[np.maximum(a, x) < np.minimum(b, y)]] = 1; vec[i].append((c, v))
+            s.own[u], s.vec[u] = own, vec
+            if u == 'версии': s.by = by
     def lines(s, i, pool, rng):
         """ожидаемое число строк программы i, общих хотя бы с одним из MATES случайных спутников из pool"""
-        r = s.R[i]; own = np.array([c[1] for c in r['commits']], float); D = rng.random((DRAWS, len(pool))).argpartition(MATES - 1, 1)[:, :MATES]; n = len(own); pool = np.asarray(pool)
-        V = np.zeros((DRAWS, n + 1), bool)                     # правки с общим подъёмом версии; последний столбец - «ни в одной»
-        for c, v in s.vec[i]: V[:, c] |= v[pool][D].any(1)
-        N = np.zeros((DRAWS, n + 1), bool); o = dict(все=own.sum(), имён=0., имена_всего=0., готово=0., имена=0., версии_или_имена=0.)
+        r = s.R[i]; own = s.own['версии'][i]; D = rng.random((DRAWS, len(pool))).argpartition(MATES - 1, 1)[:, :MATES]; n = len(own); pool = np.asarray(pool)
+        def joint(u):                                          # единицы с общим подъёмом версии; последний столбец - «ни в одной»
+            V = np.zeros((DRAWS, len(s.own[u][i]) + 1), bool)
+            for c, v in s.vec[u][i]: V[:, c] |= v[pool][D].any(1)
+            return V, (V @ np.append(s.own[u][i], 0)).mean()
+        V, ver = joint('версии'); N = np.zeros((DRAWS, n + 1), bool); o = dict(все=own.sum(), имена_всего=0., готово=0., имена=0., версии_или_имена=0.)
         loc = np.array([s.ids[x] for x in r['syms']], int)
         if len(loc):
             Q = s.new[np.ix_(pool, loc)]; sn = Q[D].any(1); rd = (Q | s.had[np.ix_(pool, loc)])[D].any(1); np.logical_or.at(N.T, np.array(r['first']), sn.T)
@@ -102,10 +108,10 @@ class Shared:
                 w = np.array([h[2] for h in r['hits']], float); at = np.array([h[0] if h[0] >= 0 else n for h in r['hits']]); cat = np.concatenate([h[1] for h in r['hits']]); off = np.cumsum([0] + [len(h[1]) for h in r['hits']])[:-1]
                 gs, gr = np.logical_or.reduceat(sn[:, cat], off, 1), np.logical_or.reduceat(rd[:, cat], off, 1)
                 o.update(имена_всего=w.sum(), имена=(gs @ w).mean(), готово=(gr @ w).mean(), версии_или_имена=((gs & ~V[:, at]) @ w).mean())
-        a = np.append(own, 0); o['версии'] = (V @ a).mean(); o['версии_или_имена'] += o['версии']; o['правки_с_именем'] = (N @ a).mean(); o['широко'] = ((V | N) @ a).mean(); o['имён'] = float(len(loc))
+        a = np.append(own, 0); o['версии'] = ver; o['версии по шагам'] = joint('версии по шагам')[1]; o['версии_или_имена'] += ver; o['правки_с_именем'] = (N @ a).mean(); o['широко'] = ((V | N) @ a).mean()
         return {k: float(v) for k, v in o.items()}
 
-KINDS = ['версии', 'имена', 'версии_или_имена', 'правки_с_именем', 'широко', 'готово']
+KINDS = ['версии', 'версии по шагам', 'имена', 'версии_или_имена', 'правки_с_именем', 'широко', 'готово']
 def sets_of(R, fam, order, purposes, live):
     """наборы одного назначения: живые программы в порядке выборки, из одной семьи - первая"""
     o = {}
