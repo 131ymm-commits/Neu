@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""ELEPHANT-01, ПОСТ-ХОК: придуман после того, как я увидел итог теста и прочитал ответы одной головы на очень длинной папке. Вердиктов не меняет, опорой не считается.
+
+  python3 posthoc.py --results ../../gha_out/elephant01_analyze/results.json --runs test --config config_test.json --out posthoc.json
+1. Уверенность двух групп на одних и тех же задачах: ошибается ли увереннее та, у которой связи разрезаны.
+2. Что будет, если выбирать между двумя ветвями по заявленной уверенности.
+3. Видна ли ошибка по заявленному отрыву и по уверенности (AUROC: верный ответ получает большее число чаще неверного).
+4. Одна голова на очень длинной папке: где она сама сказала, что не посчитала (уверенность не выше 0,2), и где работала долго.
+5. Удаление участника: доли с интервалами по задачам."""
+import argparse
+import json
+import os
+import random
+import statistics as st
+
+import elephant_analyze as A
+import elephant_world as W
+
+REPS = int(os.environ.get('REPS', 20000))
+
+
+def boot(units, f, seed):
+    """Процентильный интервал 95 % бутстрепа по задачам."""
+    rng, v = random.Random(seed), []
+    for _ in range(REPS):
+        x = f([units[rng.randrange(len(units))] for _ in units])
+        if x is not None:
+            v.append(x)
+    v.sort()
+    return [v[int(.025 * len(v))], v[int(.975 * len(v)) - 1]] if v else None
+
+
+def auroc(rows):
+    """rows — (число, верно ли). Доля пар «верный, неверный», где у верного число больше; равные — пополам."""
+    a, b = [x for x, y in rows if y], [x for x, y in rows if not y]
+    if not a or not b:
+        return None
+    return sum((x > z) + .5 * (x == z) for x in a for z in b) / (len(a) * len(b))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    for k in ('results', 'runs', 'config', 'out'):
+        ap.add_argument('--' + k, required=True)
+    a = ap.parse_args()
+    r = json.load(open(a.results, encoding='utf-8'))
+    T, res = r['tasks'], {}
+
+    O, L, H = 'order:medium', 'link:medium', 'one:high'
+    res['conf'] = {}
+    for c in T:
+        o, k = T[c][O], T[c][L]
+        ids = sorted(o)
+        d = [o[i]['p'] - k[i]['p'] for i in ids]
+        w = [i for i in ids if k[i]['y'] and not o[i]['y']]
+        res['conf'][c] = dict(n=len(ids), order=st.mean(o[i]['p'] for i in ids), link=st.mean(k[i]['p'] for i in ids), diff=st.mean(d), ci=boot(d, st.mean, 1),
+                              order_surer=sum(x > 0 for x in d), ties=sum(x == 0 for x in d), only_link_right=len(w),
+                              order_when_wrong=st.mean(o[i]['p'] for i in w), link_when_right=st.mean(k[i]['p'] for i in w), order_surer_there=sum(o[i]['p'] > k[i]['p'] for i in w))
+
+    res['pick'] = {}
+    for c in T:
+        for x, z in ((O, L), (H, L), (H, O)):
+            u = [((T[c][x][i]['p'], T[c][x][i]['y']), (T[c][z][i]['p'], T[c][z][i]['y'])) for i in sorted(T[c][x])]
+            pick = [s[1] if s[0] > q[0] else q[1] if q[0] > s[0] else (s[1] + q[1]) / 2 for s, q in u]
+            best = max((x, z), key=lambda m: st.mean(T[c][m][i]['y'] for i in T[c][m]))
+            res['pick'][f'{c}: {x} и {z}'] = dict(n=len(u), by_conf=st.mean(pick), first=st.mean(s[1] for s, _ in u), second=st.mean(q[1] for _, q in u), any_right=st.mean(max(s[1], q[1]) for s, q in u),
+                                                  best=best, vs_best=st.mean(p - T[c][best][i]['y'] for p, i in zip(pick, sorted(T[c][x]))),
+                                                  ci=boot([p - T[c][best][i]['y'] for p, i in zip(pick, sorted(T[c][x]))], st.mean, 2), split=sum(s[1] != q[1] for s, q in u))
+
+    res['signs'] = {}
+    for c in T:
+        for m in T[c]:
+            v = [T[c][m][i] for i in sorted(T[c][m])]
+            right, wrong = sum(x['y'] for x in v), sum(not x['y'] for x in v)
+            if min(right, wrong) < 5:
+                continue
+            g = [(-x['gap'], x['y']) for x in v if x['gap'] is not None]
+            p = [(x['p'], x['y']) for x in v]
+            res['signs'][f'{c}: {m}'] = dict(right=right, wrong=wrong, conf=auroc(p), conf_ci=boot(p, auroc, 3), small_gap=auroc(g), small_gap_ci=boot(g, auroc, 4),
+                                             gap_right=st.median(x['gap'] for x in v if x['y'] and x['gap'] is not None), gap_wrong=st.median(x['gap'] for x in v if not x['y'] and x['gap'] is not None))
+
+    one, link = T['XL'][H], T['XL'][L]
+    ids, mid = sorted(one), st.median(x['out'] for x in one.values())
+    parts = {'сказала, что не посчитала (уверенность не выше 0,2)': [i for i in ids if one[i]['p'] <= .2], 'остальные': [i for i in ids if one[i]['p'] > .2],
+             'короткие ответы': [i for i in ids if one[i]['out'] < mid], 'длинные ответы': [i for i in ids if one[i]['out'] >= mid]}
+    res['xl'] = {k: dict(n=len(v), one=sum(one[i]['y'] for i in v), link=sum(link[i]['y'] for i in v), only_link=sum(link[i]['y'] > one[i]['y'] for i in v), only_one=sum(link[i]['y'] < one[i]['y'] for i in v),
+                         p=A.mcnemar(sum(link[i]['y'] > one[i]['y'] for i in v), sum(link[i]['y'] < one[i]['y'] for i in v)), out=st.median(one[i]['out'] for i in v), conf=st.mean(one[i]['p'] for i in v), seeds=v) for k, v in parts.items()}
+
+    cfg = json.load(open(a.config, encoding='utf-8'))
+    (recs, _), cell = A.load(a.runs), cfg['cells']['S']
+    res['removal'] = {}
+    for m in (O, L):
+        v = []
+        for s in W.parse_seeds(cell['seeds']):
+            v.append((T['S'][m][str(s)]['y'], A.removal(W.make(s, fill=cell['fill'], **cell['world']), recs, m)))
+        fix = lambda u: (lambda q: st.mean(q) if q else None)([y for f, d in u if not f for y in d])
+        hurt = lambda u: (lambda q: 1 - st.mean(q) if q else None)([y for f, d in u if f for y in d])
+        net = lambda u: st.mean(st.mean(d) - f for f, d in u)
+        res['removal'][m] = dict(wrong_cases=sum(len(d) for f, d in v if not f), fixed=fix(v), fixed_ci=boot(v, fix, 5), right_cases=sum(len(d) for f, d in v if f), spoiled=hurt(v), spoiled_ci=boot(v, hurt, 6),
+                                 same_as_registered=[sum(d[j] > f for f, d in v for j in range(W.PARTS)) == r['removal']['S'][m]['helped'], sum(d[j] < f for f, d in v for j in range(W.PARTS)) == r['removal']['S'][m]['hurt']],
+                                 net=net(v), net_ci=boot(v, net, 7), each=[[sum(d[j] for f, d in v if not f), sum(1 - d[j] for f, d in v if f)] for j in range(W.PARTS)])
+    with open(a.out, 'w', encoding='utf-8') as f:
+        json.dump(res, f, ensure_ascii=False, indent=1)
+    for k, x in res.items():
+        print('==', k)
+        for n, q in x.items():
+            print(' ', n, json.dumps({i: (round(j, 3) if isinstance(j, float) else [round(z, 3) if isinstance(z, float) else z for z in j] if isinstance(j, list) else j) for i, j in q.items() if i != 'seeds'}, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()
