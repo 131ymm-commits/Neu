@@ -6,7 +6,7 @@ A patch can break a document far from the changed lines: it deletes a link targe
 
 ## Input
 
-- Standard input is a patch as `git diff` writes it, with any number of context lines; paths have no spaces. It is split into files and hunks as `ydiff` does it (so the lines of a pure rename or mode change go with the next file).
+- Standard input is a patch as `git diff` writes it, with any number of context lines; paths are ASCII and have no spaces. It is split into files and hunks as `ydiff` does it (so the lines of a pure rename or mode change go with the next file).
 - In the current directory the patch is already applied.
 
 ## Rules

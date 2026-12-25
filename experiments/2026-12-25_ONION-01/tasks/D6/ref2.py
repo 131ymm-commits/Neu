@@ -21,17 +21,17 @@ import ydiff
 from restructuredtext_lint import lint
 from restructuredtext_lint.cli import DEFAULT_LEVEL_KEY, LEVEL_MAP
 
-NOWHERE = object()  # место добавленной строки в прежнем тексте
+ADDED = 'added'  # место добавленной строки: в прежнем тексте такого нет
+END = 'end'  # место проблемы без номера строки или с номером за последней
 
 
 def path_of(diff):
     """Правило 1: путь файла из строки `+++`.
 
-    К имени с пробелом git прибавляет табуляцию, а имя с кавычкой или не из
-    ASCII пишет в кавычках, байты — восьмеричными числами. Это не часть пути.
+    Имя не из ASCII git пишет в кавычках, байты — восьмеричными числами;
+    это не часть пути.
     """
     name = diff._new_path.removesuffix('\n').removeprefix('+++ ')
-    name = name.removesuffix('\t')
     if len(name) > 1 and name[0] == name[-1] == '"':
         name = os.fsdecode(name[1:-1].encode().decode('unicode_escape')
                            .encode('latin1'))
@@ -39,11 +39,7 @@ def path_of(diff):
 
 
 def take_back(present, hunks):
-    """Правила 2 и 4: прежние строки и номера, под которыми в них стояли нынешние.
-
-    Во втором ответе есть все нынешние строки, кроме добавленных, и место после
-    последней строки.
-    """
+    """Правила 2 и 4: прежние строки и место в них каждой нынешней строки."""
     old, origin = [], {}
     done = 0  # сколько нынешних строк пройдено
 
@@ -63,10 +59,10 @@ def take_back(present, hunks):
                 old.append(line.removesuffix('\n'))
             elif mark == '+':
                 done += 1
+                origin[done] = ADDED
             else:
                 keep(done + 1)
     keep(len(present))
-    origin[len(present) + 1] = len(old) + 1
     return old, origin
 
 
@@ -97,16 +93,23 @@ def lint_alone(text, path, level):
     return [tuple(problem) for problem in json.loads(answer)]
 
 
-def find_new(present, before, origin, path):
-    """Правило 5: нынешние проблемы, которых прежний текст не объясняет."""
-    spare = collections.Counter(before)
-    new = []
-    for problem in present:
+def find_new(present, before, origin, length, path):
+    """Правило 5: нынешние проблемы, которых прежний текст не объясняет.
+
+    origin — место каждой нынешней строки в прежнем тексте, length — его длина.
+    """
+    def locate(problem, places):
         kind, source, line, message = problem
         # Строки включённого файла (директива include) патч этого не сдвигает.
-        if line is not None and source == path:
-            line = origin.get(line, NOWHERE)
-        twin = kind, source, line, message
+        if source == path:
+            line = places.get(line, END)
+        return kind, source, line, message
+
+    own = {number: number for number in range(1, length + 1)}
+    spare = collections.Counter(locate(problem, own) for problem in before)
+    new = []
+    for problem in present:
+        twin = locate(problem, origin)
         if spare[twin]:
             spare[twin] -= 1
         else:
@@ -146,7 +149,8 @@ def main():
         old_lines, origin = take_back(lines, diff._hunks)
         old_text = ''.join(line + '\n' for line in old_lines)
         present = lint_alone(text, path, level)
-        new = find_new(present, lint_alone(old_text, path, level), origin, path)
+        new = find_new(present, lint_alone(old_text, path, level),
+                       origin, len(old_lines), path)
         new_count += len(new)
         old_count += len(present) - len(new)
         if new:
