@@ -48,7 +48,7 @@
 {
 "род": "android",
 "программа": "com.ominous.quickweather",
-"правка": 21,
+"правка": 22,
 "строк_в_правке": 1538,
 "путь": "app/src/main/java/com/ominous/quickweather/util/DialogHelper.java",
 "строк_в_файле": 504,
@@ -210,7 +210,7 @@
 {
 "род": "android",
 "программа": "com.ominous.quickweather",
-"правка": 15,
+"правка": 17,
 "строк_в_правке": 530,
 "путь": "app/src/main/java/com/ominous/quickweather/activity/BaseActivity.java",
 "строк_в_файле": 189,
@@ -219,7 +219,7 @@
 {
 "род": "android",
 "программа": "com.ominous.quickweather",
-"правка": 28,
+"правка": 29,
 "строк_в_правке": 1020,
 "путь": "app/src/main/java/com/ominous/quickweather/view/WeatherMapView.java",
 "строк_в_файле": 175,
@@ -273,7 +273,7 @@
 {
 "род": "cli",
 "программа": "subnetcalc",
-"правка": 44,
+"правка": 45,
 "строк_в_правке": 136,
 "путь": "src/subnetcalc.cc",
 "строк_в_файле": 136,
@@ -309,7 +309,7 @@
 {
 "род": "cli",
 "программа": "subnetcalc",
-"правка": 43,
+"правка": 44,
 "строк_в_правке": 106,
 "путь": "src/subnetcalc.cc",
 "строк_в_файле": 104,
