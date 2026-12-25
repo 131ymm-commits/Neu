@@ -3,7 +3,7 @@
 Порядок внутри назначения - по отпечатку «seed + id»; отбор идёт сверху вниз, один владелец в наборе не больше одного раза.
 Android: берём, пока не наберётся PER живых; спящие, попавшиеся по пути, берутся тоже (их доля - как в каталоге). Командная строка: PER подряд."""
 import collections, gzip, hashlib, json, os, sys
-SEED, PER, MIN_A, MIN_C = '20261225', 20, 30, 20
+SEED, PER, MIN_A, MIN_C = '20261225', 40, 30, 20         # PER было 20; увеличено после пробы, до чтения историй замера (PLAN.md)
 key = lambda x: hashlib.sha256((SEED + '|' + x['id']).encode()).hexdigest(); owner = lambda x: '/'.join(x['url'].lower().split('/')[2:4])
 
 def draw(X, purposes, per, skip=()):

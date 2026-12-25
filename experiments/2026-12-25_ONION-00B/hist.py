@@ -20,7 +20,8 @@ def env():
     e.update(GIT_TERMINAL_PROMPT='0', GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL='/dev/null', GIT_LFS_SKIP_SMUDGE='1', TZ='UTC', LC_ALL='C.UTF-8')
     return e
 
-OPT = ['-c', 'core.quotePath=false', '-c', 'diff.renameLimit=3000', '-c', 'attr.tree=4b825dc642cb6eb9a060e54bf8d69288fbee4904']      # пометки .gitattributes не читаем: пустое дерево
+OPT = ['-c', 'core.quotePath=false', '-c', 'diff.renameLimit=3000', '-c', 'attr.tree=4b825dc642cb6eb9a060e54bf8d69288fbee4904',      # пометки .gitattributes не читаем: пустое дерево
+       '-c', 'diff.context=0']                                       # при нулевом контексте git ищет общие куски чуть иначе; оба счёта обязаны делать это одинаково
 def git(repo, *a, timeout=LOG_S, data=None):
     r = subprocess.run(['git', '-C', repo, *OPT, *a], input=data, capture_output=True, timeout=timeout, env=env())
     if r.returncode: raise RuntimeError('git ' + a[0] + ': ' + r.stderr.decode('utf-8', 'replace').strip()[:200])
@@ -49,7 +50,7 @@ GENFILE = re.compile(r'(^gradlew|^mvnw|^configure|^ltmain\.sh|^config\.(guess|su
 # чужое, вложенное поштучно: ходовые библиотеки одним файлом и пакеты библиотек внутри своего корня исходников
 LIBFILE = re.compile(r'^(sqlite3(ext)?\.[ch]|stb_\w+\.h|miniz\.[ch]|cJSON\.[ch]|lodepng\.(c|cpp|h)|uthash\.h|khash\.h|xxhash\.[ch]|json\.hpp|catch(_amalgamated)?\.(hpp|cpp)|doctest\.h|httplib\.h|linenoise\.[ch]|(jquery|bootstrap|highlight|d3|three|hls|mermaid|katex|marked|moment|lodash|vue|react)([-.][\w.\-]*)?\.js)$')
 LIBPKG = re.compile(r'^(android/support|androidx|javax|kotlin|okhttp3|okio|retrofit2|junit|org/(apache|bouncycastle|spongycastle|json|jsoup|slf4j|hamcrest|junit|xmlpull|kxml2)|com/(squareup|bumptech|fasterxml)|com/google/(zxing|common|gson|protobuf|crypto|android/(exoplayer2|flexbox|material))|io/reactivex|net/sqlcipher)/')
-GENHEAD = re.compile(r'auto-?generated|automatically generated|generated (by|from|code|file|with|using)|code generated|do not (edit|modify)', re.I)
+GENHEAD = re.compile(r'webpackBootstrap|auto-?generated|automatically generated|generated (by|from|code|file|with|using)|code generated|do not (edit|modify)', re.I)
 LAYOUT = re.compile(r'(^|/)res/(layout|menu|navigation)[^/]*/[^/]+\.xml$')
 BUILD = re.compile(r'(^|/)([\w.\-]*\.gradle(\.kts)?|[\w.\-]+\.gradle|gradle\.properties|[\w.\-]+\.versions\.toml|package\.json|pubspec\.yaml|Cargo\.toml|go\.mod|pyproject\.toml|requirements[\w.\-]*\.txt)$')
 SPEC = ['*' + e for e in LANG] + [f':(glob)**/res/{x}*/**' for x in ('layout', 'menu', 'navigation')] + ['*.gradle', '*.gradle.kts', '*gradle.properties', '*.versions.toml', '*package.json', '*pubspec.yaml', '*Cargo.toml', '*go.mod', '*pyproject.toml', '*requirements*.txt']
@@ -138,6 +139,7 @@ def tree(repo, rev):
     return o
 
 full = lambda l: bool(l.strip())
+made = lambda t: any(GENHEAD.search(x) for x in [x for x in t[:12] if full(x)][:5])          # порождённый файл выдаёт себя в первых строках
 def scan(repo, rev, inner=None):
     """состав дерева: непустые строки каждого файла кода, порождённые файлы по заголовку, скрипты без расширения, пакеты, внешние имена"""
     fs = tree(repo, rev); want = {}; o = dict(n={}, gen=set(), extra=set(), pk=set(), decl=set(), sym=set(), names=set())
@@ -152,7 +154,7 @@ def scan(repo, rev, inner=None):
         if kind(p) is None:
             if not re.match(r'^#!.*\b(sh|bash|zsh|fish|python[\d.]*|perl|ruby|node|awk|lua)\b', t[0]): continue
             o['extra'].add(p)
-        if kind(p, extra={p}) == 'own' and any(GENHEAD.search(x) for x in [x for x in t[:12] if full(x)][:5]): o['gen'].add(p)
+        if kind(p, extra={p}) == 'own' and made(t): o['gen'].add(p)
         o['n'][p] = sum(map(full, t)); g = lang_of(p)
         if kind(p, extra={p}) != 'own' or p in o['gen']: continue
         if g == 'jvm':
@@ -161,6 +163,26 @@ def scan(repo, rev, inner=None):
         if inner:
             for x in t: o['sym'].update(imports(g, x, inner))
     return o
+
+def born(repo, base, head):
+    """порождённые по заголовку и неподъёмные файлы, которые появились внутри окна: снимки начала и конца могут их не застать"""
+    o = git(repo, 'log', '--no-merges', '--format=', '--raw', '--no-abbrev', '-z', '-M', f'{base}..{head}', '--', *SPEC).split(b'\0'); i = 0; new, allb = {}, {}
+    while i < len(o):
+        t = o[i].strip()
+        if not t.startswith(b':'): i += 1; continue
+        f = t.split(); two = f[4][:1] in b'RC'; p = o[i + 1 + two].decode('utf-8', 'replace'); i += 2 + two
+        if f[1] not in (b'100644', b'100755') or kind(p) != 'own': continue
+        allb.setdefault(f[3].decode(), set()).add(p)
+        if f[4][:1] != b'M': new.setdefault(f[3].decode(), set()).add(p)
+    size = {}
+    for l in (git(repo, 'cat-file', '--batch-check', data=('\n'.join(sorted(allb)) + '\n').encode()) if allb else b'').decode().split('\n'):
+        x = l.split()
+        if len(x) == 3: size[x[0]] = int(x[2])
+    out = {p for s, n in size.items() if n > MAX_BLOB for p in allb[s]}; todo = sorted(s for s in new if size.get(s, MAX_BLOB + 1) <= MAX_BLOB)
+    for k in range(0, len(todo), 1000):
+        for s, b in blobs(repo, todo[k:k + 1000]):
+            if b is not None and made(b[:20_000].decode('utf-8', 'replace').split('\n')): out |= new[s]
+    return out
 
 def sizes(sc, gen, extra):
     """строки по видам файлов и по языкам собственного кода"""
@@ -346,16 +368,23 @@ def numstat(repo, how, own, extra=()):
         if m[1] != b'-' and own(p.decode('utf-8', 'replace')): s += int(m[1])
     return s
 
-def history(repo, t0=T0, t1=T1, years=YEARS, lo=0, hi=10 ** 9):
-    """всё, что нужно разбору, по одной программе. ValueError - программа не подходит, причина в тексте; lo, hi - границы размера в начале окна"""
+TOL = 0.005                                                  # на какую долю два счёта вправе разойтись; расхождение сохраняется
+title = lambda t: re.sub(r'\S*@\S+', '', next(filter(full, t.split('\n')), '')).strip()[:90]      # первая строка сообщения без адресов и имён с @
+
+def history(repo, t0=T0, t1=T1, years=YEARS, lo=0, hi=10 ** 9, titles=False):
+    """всё, что нужно разбору, по одной программе. ValueError - программа не подходит, причина в тексте; lo, hi - границы размера в начале окна;
+    titles - сохранить отпечаток и заголовок каждой правки своего кода (из них потом берутся перемены для ONION-01)"""
     base, head = last_before(repo, t0), last_before(repo, t1)
     if not base: raise ValueError('нет истории до начала окна')
     sc = {r: scan(repo, r) for r in {base, head}}; gen = sc[base]['gen'] | sc[head]['gen']; extra = sc[base]['extra'] | sc[head]['extra']; K = lambda p: kind(p, gen, extra)
-    L0, G0 = sizes(sc[base], gen, extra); L1, G1 = sizes(sc[head], gen, extra); out = dict(base=base, head=head, t_head=int(git(repo, 'show', '-s', '--format=%ct', head)), L0=L0, L1=L1, langs=G0, gen=len(gen), roots=sorted(git(repo, 'rev-list', '--max-parents=0', 'HEAD').decode().split()))
-    if not lo <= L0.get('own', 0) <= hi: return dict(out, размер_не_тот=True)
+    when = lambda c: int(git(repo, 'show', '-s', '--format=%ct', c)); out = dict(base=base, head=head, t_base=when(base), t_head=when(head), gen=len(gen), roots=sorted(git(repo, 'rev-list', '--max-parents=0', 'HEAD').decode().split())); big0 = lambda: [[n, p] for n, p in sorted(((n, p) for p, n in sc[base]['n'].items() if K(p) == 'own'), reverse=True)[:5]]
+    for again in (0, 1):                                      # второй раз - вместе с порождённым, жившим только внутри окна
+        (L0, G0), (L1, _) = sizes(sc[base], gen, extra), sizes(sc[head], gen, extra); out.update(L0=L0, L1=L1, langs=G0, большие=big0())
+        if not lo <= L0.get('own', 0) <= hi: return dict(out, размер_не_тот=True)
+        if not again: inside = born(repo, base, head) if base != head else set(); out['порождено_в_окне'] = len(inside - gen); gen |= inside
     out['Ly'] = [L0.get('own', 0)] + [sizes(scan(repo, last_before(repo, y)), gen, extra)[0].get('own', 0) for y in years[1:-1]] + [L1.get('own', 0)]
     ST = steps(repo, base, head); inner = inner_names(repo, {base, head}, sc.values()); sym0 = scan(repo, base, inner)['sym']
-    commits, first, hits, bl, seen, allown, big = [], {}, collections.Counter(), [], {}, 0, []; lines = collections.defaultdict(list); newin = collections.defaultdict(set); c = None; pend = []
+    commits, first, hits, bl, seen, allown, big, heads = [], {}, collections.Counter(), [], {}, 0, [], []; lines = collections.defaultdict(list); newin = collections.defaultdict(set); c = None; pend = []
     def close():
         nonlocal c, pend
         if c is None: return
@@ -367,9 +396,11 @@ def history(repo, t0=T0, t1=T1, years=YEARS, lo=0, hi=10 ** 9):
                     D.update(seen[p, h])
         bl.extend([len(commits), k, list(x), list(y)] for k, x, y in bumps(B, A))
         sa, sr = collections.Counter(c['sa']), collections.Counter(c['sr']); n = sum(sa.values()); mv = sum(min(v, sr[l]) for l, v in sa.items())
-        big.append((c['own'], len(commits), c['bp'], c['bn'])); commits.append([(c['t'] - ts(t0)) // 86400, c['own'], round(c['own'] * (1 - mv / n)) if n else c['own'], c['rem'], c['test'], c['layout'], c['ai'], c['step']]); c = None; pend = []
+        big.append((c['own'], len(commits), c['bp'], c['bn']))
+        if titles and c['own']: heads.append([len(commits), c['h'], c['title']])
+        commits.append([(c['t'] - ts(t0)) // 86400, c['own'], round(c['own'] * (1 - mv / n)) if n else c['own'], c['rem'], c['test'], c['layout'], c['ai'], c['step']]); c = None; pend = []
     for e in patches(repo, base, head, extra) if base != head else ():
-        if e[0] == 'commit': close(); c = dict(t=e[1], step=ST[e[3]], own=0, rem=0, test=0, layout=0, ai=int(bool(AI.search(e[2]))), sa=[], sr=[], bp=None, bn=0); continue
+        if e[0] == 'commit': close(); c = dict(t=e[1], h=e[3][:12], title=title(e[2]), step=ST[e[3]], own=0, rem=0, test=0, layout=0, ai=int(bool(AI.search(e[2]))), sa=[], sr=[], bp=None, bn=0); continue
         _, p, x, y, add, rem = e
         if p is None: continue                                # переименование без правки или пустой файл
         k = K(p)
@@ -394,8 +425,9 @@ def history(repo, t0=T0, t1=T1, years=YEARS, lo=0, hi=10 ** 9):
             w = tuple(sorted({j for q in set(re.findall(r'\w+', l)) for j in nm.get(q, ())}))
             if w: hits[i if i in bc else -1, w] += 1
     own = lambda p: K(p) == 'own'; rng = f'{base}..{head}'; ns = numstat(repo, ('log', '--no-merges', '--format=', rng), own, extra)
-    if ns != allown: raise RuntimeError(f'два счёта разошлись: git {ns}, разбор {allown}')
-    return dict(out, commits=commits, syms=sorted(first), first=[first[s] for s in sorted(first)], hits=[[i, list(w), n] for (i, w), n in sorted(hits.items())], bumps=bl, sym0=sorted(sym0), строк_git=ns,
+    if abs(ns - allown) > TOL * ns: raise RuntimeError(f'два счёта разошлись: git {ns}, разбор {allown}')
+    if titles: out['заголовки'] = heads
+    return dict(out, расхождение=allown - ns, commits=commits, syms=sorted(first), first=[first[s] for s in sorted(first)], hits=[[i, list(w), n] for (i, w), n in sorted(hits.items())], bumps=bl, sym0=sorted(sym0), строк_git=ns,
                 строк_ветви=numstat(repo, ('log', '--first-parent', '--diff-merges=first-parent', '--format=', rng), own, extra), строк_итога=numstat(repo, ('diff', base, head), own, extra),
                 крупные=[[i, n, p, m] for n, i, p, m in sorted(big, reverse=True)[:5] if n])
 

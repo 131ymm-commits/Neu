@@ -6,7 +6,8 @@ import numpy as np
 
 MIN_S, MAX_CLI, MIN_SET, MATES, DRAWS, BOOT, SEED, LO, HI, Z = 500, 20_000, 8, 7, 100, 2000, 20261225, 3.0, 13.0, 1.96
 MIN_SET, MATES = int(os.environ.get('O00B_MIN_SET', MIN_SET)), int(os.environ.get('O00B_MATES', MATES))      # меньше - только в пробе
-LIVE_FROM = 1735689600                       # 01.01.2025: живая программа командной строки имеет правку не раньше (для Android - пометка каталога)
+ALIVE0, LIVE_FROM = 1640995200, 1735689600     # 01.01.2022 и 01.01.2025: за 23 месяца до начала и до конца окна
+PRICE = {'сайты': (2.9 - 1) / (1 - 380 / 936), 'код статей': (1.7 - 1) / (1 - 380 / 936)}      # 3,20 и 1,18: порог при самой дешёвой постройке (2608.29310, таблицы 2 и 15); экономию мерили на сайтах
 YEAR_ENDS = [366, 731]                       # дни от начала окна: 01.12.2024 и 01.12.2025
 VARIANTS = ['все', 'новые', 'шаги главной ветви', 'итоговая разница', 'без правок больше половины программы', 'темп последнего года ×3', 'с разметкой экранов', 'с тестами']
 
@@ -37,7 +38,10 @@ def status(r):
     if r['kind'] == 'cli' and s > MAX_CLI: return f'больше {MAX_CLI} строк в начале окна'
     return None
 
-def alive(r): return bool(r['живая']) if r['kind'] == 'android' else r['t_head'] >= LIVE_FROM
+def alive(r, end=False):
+    """живая на начало окна - последняя правка не старше 23 месяцев; end - живая к концу окна (первая редакция плана: отбор по исходу, завышает)"""
+    if not end: return r['t_base'] >= ALIVE0
+    return bool(r['живая']) if r['kind'] == 'android' else r['t_head'] >= LIVE_FROM
 
 def pairs(r):
     """по каждому способу: (добавлено, размер)"""
@@ -67,11 +71,12 @@ def interval(pt, reps, log=True):
     if not log or pt <= 0 or (reps <= 0).any(): d = Z * reps.std(ddof=1); return [pt, pt - d, pt + d]
     d = Z * np.log(reps).std(ddof=1); return [pt, float(pt * np.exp(-d)), float(pt * np.exp(d))]
 
-def verdict(top, low):
-    """правило чтения, назначенное до данных. top, low - сводки (по наборам, по программам, все вместе), каждая [точка, низ, верх]"""
+def verdict(top, low, lost=0.):
+    """правило чтения, назначенное до данных. top, low - сводки (по наборам, по программам, все вместе), каждая [точка, низ, верх]; lost - доля сбоев"""
+    if lost > .25: return 'замер неполный'
     if all(x[2] is not None and x[2] < LO for x in top): return 'закрыт'
     if all(x[1] is not None and x[1] > HI for x in low): return 'правдоподобен'
-    return 'решает цена переваривания'
+    return 'не хватило точности' if all(x[0] < LO for x in top) else 'решают цена и доля общего'
 
 # ---------------------------------------------------------------- общие перемены
 code = lambda v: v[0] * 10 ** 7 + v[1]
@@ -126,37 +131,14 @@ def spearman(x, y):
     rk = lambda v: (lambda o, u: np.array([(o < q).sum() + ((o == q).sum() + 1) / 2 for q in v]))(np.asarray(v), None); a, b = rk(x), rk(y)
     return float(np.corrcoef(a, b)[0, 1]) if len(a) > 2 and a.std() and b.std() else None
 
-def study(kind, All, rng):
-    """весь разбор одного рода программ"""
-    st = collections.Counter(status(r) or 'в разборе' for r in All); R = [r for r in All if status(r) is None]; fam = families(R); live = [alive(r) for r in R]; n = len(R); out = dict(программ_взято=len(All), отсев=dict(st.most_common()), в_разборе=n, живых=int(sum(live)))
-    pr = [pairs(r) for r in R]; sets = sets_of(R, fam, range(n), sorted({p for r in R for p in r['наборы']}), live); lv = np.flatnonzero(live)
-    if not len(lv): return out, {}
-    W = np.zeros((BOOT, n)); W[:, lv] = rng.multinomial(len(lv), np.full(len(lv), 1 / len(lv)), BOOT); WA = rng.multinomial(n, np.full(n, 1 / n), BOOT).astype(float); one = np.array(live, float)
-    S = list(sets.values()); out['наборов'] = len(S); out['верх'] = {}
-    def both(num, den, W=W, keep=one, log=True, T=S):
-        num, den = np.asarray(num, float), np.asarray(den, float) * keep; a, b, t, P = summaries(num, den, T, W); return dict(по_наборам=interval(*a, log), по_программам=interval(*b, log), все_вместе=interval(*t, log)), P
-    for v in VARIANTS:
-        out['верх'][v], P = both([p[0][v][0] for p in pr], [p[0][v][1] for p in pr])
-        if v == 'все': RP = P
-    num, den = np.array([p[0]['все'][0] for p in pr]), np.array([p[0]['все'][1] for p in pr]); r = num / den
-    allsets = list(sets_of(R, fam, range(n), list(sets), [True] * n).values()); out['верх']['вместе со спящими'] = both(num, den, WA, np.ones(n), T=allsets)[0]
-    out['доли'] = {f'программ выше {t:g}': float((r[lv] > t).mean()) for t in (1, LO, HI)} | {f'наборов выше {t:g}': float((RP > t).mean()) if len(S) else None for t in (1, LO, HI)}
-    out['четверти_по_программам'] = [float(x) for x in np.quantile(r[lv], [.1, .25, .5, .75, .9])]; out['лет_до_3'] = {k: 3 * LO / v[0] if v[0] else None for k, v in out['верх']['все'].items()}
-    q = np.quantile(den[lv], [1 / 3, 2 / 3]); g = np.digitize(den, q); out['по_размеру'] = {t: dict(программ=int(len(k)), строк=[float(den[k].min()), float(den[k].max())], медиана=float(np.median(r[k])), вместе=float(num[k].sum() / den[k].sum())) for t, k in zip(('малые', 'средние', 'большие'), [lv[g[lv] == j] for j in range(3)]) if len(k)}
-    out['по_годам'] = [dict(вместе=float(sum(pr[i][1][y][0] for i in lv) / max(1, sum(pr[i][1][y][1] for i in lv))), медиана=float(np.median([pr[i][1][y][0] / pr[i][1][y][1] for i in lv if pr[i][1][y][1] > 0])),
-                            доля_строк_с_пометкой_ИИ=float(sum(pr[i][2][y][0] for i in lv) / max(1, sum(pr[i][2][y][1] for i in lv))), программ_с_пометкой_ИИ=float(np.mean([pr[i][2][y][0] > 0 for i in lv]))) for y in range(3)]
-    ok = [i for i in lv if min(pr[i][1][k][1] for k in range(3)) > 0]; y1 = np.array([pr[i][1][0][0] / pr[i][1][0][1] for i in ok]); later = [(1.5 * (pr[i][1][1][0] + pr[i][1][2][0]), pr[i][1][1][1]) for i in ok]; rest = np.array([a / b for a, b in later]); fast = y1 >= np.quantile(y1, .75)
-    out['быстрые'] = dict(связь_1го_и_следующих_лет=spearman(y1, rest), четверть_быстрых_дальше=dict(медиана=float(np.median(rest[fast])), вместе=float(sum(a for (a, _), f in zip(later, fast) if f) / sum(b for (_, b), f in zip(later, fast) if f)), выше_3=float((rest[fast] > LO).mean())), остальные_дальше=dict(медиана=float(np.median(rest[~fast])) if (~fast).any() else None))
-    table = {p: dict(программ=len(s), верх=float(x), размер=float(den[s].sum()), добавлено=float(num[s].sum())) for (p, s), x in zip(sets.items(), RP)}
-    # общие перемены: у каждой программы семь спутников того же назначения, других назначений, того же языка
-    sh = Shared(R); tongue = [max(r['langs'], key=r['langs'].get) if r['langs'] else '' for r in R]; mates = {}
-    for p, s in sets.items():
-        for i in s: mates[p, i] = sh.lines(i, [j for j in s if j != i], rng)
-    used = sorted({i for s in S for i in s}); rnd, lng = {}, {}
+def common(sets, R, fam, lv, tongue, W, num, den, sh, rng, only=None):
+    """общие перемены: у каждой программы семь спутников того же назначения, других назначений, того же языка. only - брать только программы этого языка"""
+    if only: sets = {p: t for p, s in sets.items() if len(t := [i for i in s if tongue[i] == only]) >= MIN_SET}; lv = [i for i in lv if tongue[i] == only]
+    S = list(sets.values()); mates = {(p, i): sh.lines(i, [j for j in s if j != i], rng) for p, s in sets.items() for i in s}; used = sorted({i for s in S for i in s}); rnd, lng, out = {}, {}, {}; n = len(R)
     for i in used:
         a = [j for j in lv if fam[j] != fam[i] and not set(R[j]['назначения']) & set(R[i]['назначения'])]; b = [j for j in lv if fam[j] != fam[i] and tongue[j] == tongue[i]]
         rnd[i] = sh.lines(i, a, rng) if len(a) >= MATES else None; lng[i] = sh.lines(i, b, rng) if len(b) >= MATES else None
-    out['общее'] = {}
+    med = lambda x, ax=None: np.nanmedian(x, ax) if x.size and not np.isnan(x).all() else np.full(x.shape[1], np.nan) if ax == 0 else float('nan')
     for k in KINDS:
         res = {}
         for who, get in (('того же назначения', lambda p, i: mates[p, i]), ('других назначений', lambda p, i: rnd[i]), ('того же языка', lambda p, i: lng[i])):
@@ -167,34 +149,82 @@ def study(kind, All, rng):
                     x = np.array([get(p, i)[k] for i in t]); f.append(((W[:, t] * x).sum(1), (W[:, t] * num[t]).sum(1), (W[:, t] * den[t]).sum(1)))
                 with np.errstate(invalid='ignore', divide='ignore'): return np.array([a / b for a, b, c in f]), np.array([a / c for a, b, c in f])
             if not S or not all(sel): continue
-            (p0, z0), (p1, z1) = frac(np.ones((1, n))), frac(W); res[who] = dict(доля=interval(float(np.nanmedian(p0)), np.nanmedian(p1, 0), False), размеров=interval(float(np.nanmedian(z0)), np.nanmedian(z1, 0), False), _p=(p0, p1))
+            (p0, z0), (p1, z1) = frac(np.ones((1, n))), frac(W); res[who] = dict(доля=interval(float(med(p0)), med(p1, 0), False), размеров=interval(float(med(z0)), med(z1, 0), False), _p=(p0, p1))
             if who == 'того же назначения':
                 u = np.array(used); m = np.array([np.mean([mates[p, i][k] for p, s in sets.items() if i in s]) for i in used]); x = m / den[u]; o = np.argsort(x, kind='stable'); res[who]['размеров_по_программам'] = interval(float(np.median(x)), wmedian(x[o], W[:, u[o]]), False); res[who]['размеров_все_вместе'] = interval(float(m.sum() / den[u].sum()), (W[:, u] @ m) / (W[:, u] @ den[u]), False)
-                for (p, s), x, y in zip(sets.items(), p0[:, 0], z0[:, 0]): table[p][k] = dict(доля=float(x), размеров=float(y))
+                res['_наборы'] = {p: dict(доля=float(x), размеров=float(y)) for p, x, y in zip(sets, p0[:, 0], z0[:, 0])}
         if 'того же назначения' in res and 'других назначений' in res:
-            a, b = res['того же назначения']['_p'], res['других назначений']['_p']; res['разность долей'] = interval(float(np.nanmedian(a[0] - b[0])), np.nanmedian(a[1] - b[1], 0), False)
-        [x.pop('_p', None) for x in res.values() if isinstance(x, dict)]; out['общее'][k] = res
-    if S: out['строк_с_новым_именем'] = float(np.median([sum(mates[p, i]['имена_всего'] for i in s) / max(1, num[s].sum()) for p, s in sets.items()]))
+            a, b = res['того же назначения']['_p'], res['других назначений']['_p']; res['разность долей'] = interval(float(med(a[0] - b[0])), med(a[1] - b[1], 0), False)
+        [x.pop('_p', None) for x in res.values() if isinstance(x, dict)]; out[k] = res
+    return out, dict(наборов=len(S), программ=len(used), строк_с_новым_именем=float(np.median([sum(mates[p, i]['имена_всего'] for i in s) / max(1, num[s].sum()) for p, s in sets.items()])) if S else None)
+
+def study(kind, All, rng, end=False):
+    """весь разбор одного рода программ; end - отбор живых по концу окна"""
+    All3 = [r for r in All if r.get('окно_лет', 3) == 3]; st = collections.Counter(status(r) or 'в разборе' for r in All3); R = [r for r in All3 if status(r) is None]; fam = families(R); live = [alive(r, end) for r in R]; n = len(R)
+    out = dict(программ_взято=len(All), моложе_окна=len(All) - len(All3) + sum(v for t, v in st.items() if t.startswith('нет истории')), отсев=dict(st.most_common()), в_разборе=n, живых=int(sum(live)))
+    bad = sum(v for t, v in st.items() if t.startswith('сбой')); out['доля_сбоев'] = bad / max(1, bad + n); off = [(r['расхождение'], r['строк_git']) for r in R if r.get('расхождение')]; out['счёты_разошлись'] = dict(программ=len(off), наибольшая_доля=max((abs(a) / max(b, 1) for a, b in off), default=0.))
+    pr = [pairs(r) for r in R]; purposes = sorted({p for r in R for p in r['наборы']}); sets = sets_of(R, fam, range(n), purposes, live); lv = np.flatnonzero(live)
+    if not len(lv): return out, {}
+    W = np.zeros((BOOT, n)); W[:, lv] = rng.multinomial(len(lv), np.full(len(lv), 1 / len(lv)), BOOT); WA = rng.multinomial(n, np.full(n, 1 / n), BOOT).astype(float); one = np.array(live, float)
+    S = list(sets.values()); out['наборов'] = len(S); out['верх'] = {}; out['выпавшие_наборы'] = {p: len({fam[i] for i in range(n) if live[i] and p in R[i]['наборы']}) for p in purposes if p not in sets}
+    def both(num, den, W=W, keep=one, log=True, T=S):
+        num, den = np.asarray(num, float), np.asarray(den, float) * keep; a, b, t, P = summaries(num, den, T, W); return dict(по_наборам=interval(*a, log), по_программам=interval(*b, log), все_вместе=interval(*t, log)), P
+    for v in VARIANTS:
+        out['верх'][v], P = both([p[0][v][0] for p in pr], [p[0][v][1] for p in pr])
+        if v == 'все': RP = P
+    num, den = np.array([p[0]['все'][0] for p in pr]), np.array([p[0]['все'][1] for p in pr]); r = num / den
+    allsets = list(sets_of(R, fam, range(n), list(sets), [True] * n).values()); out['верх']['вместе со спящими'] = both(num, den, WA, np.ones(n), T=allsets)[0]
+    out['рост'] = dict(прибавка_размера=both([x['L1'].get('own', 0) - x['L0']['own'] for x in R], den, log=False)[0], убрано=both([sum(c[3] for c in x['commits']) for x in R], den)[0])
+    out['порог'] = {t: {q: dict(K=[c / v[0] if v[0] else None, c / v[2] if v[2] else None], доля_общего=c / v[0] if v[0] else None, лет=3 * c / v[0] if v[0] else None) for q, v in out['верх']['все'].items()} for t, c in PRICE.items()}
+    out['доли'] = {f'программ выше {t:g}': float((r[lv] > t).mean()) for t in (1, LO, HI)} | {f'наборов выше {t:g}': float((RP > t).mean()) if len(S) else None for t in (1, LO, HI)}
+    out['четверти_по_программам'] = [float(x) for x in np.quantile(r[lv], [.1, .25, .5, .75, .9])]
+    q = np.quantile(den[lv], [1 / 3, 2 / 3]); g = np.digitize(den, q); out['по_размеру'] = {t: dict(программ=int(len(k)), строк=[float(den[k].min()), float(den[k].max())], медиана=float(np.median(r[k])), вместе=float(num[k].sum() / den[k].sum())) for t, k in zip(('малые', 'средние', 'большие'), [lv[g[lv] == j] for j in range(3)]) if len(k)}
+    out['по_годам'] = [dict(вместе=float(sum(pr[i][1][y][0] for i in lv) / max(1, sum(pr[i][1][y][1] for i in lv))), медиана=float(np.median([pr[i][1][y][0] / pr[i][1][y][1] for i in lv if pr[i][1][y][1] > 0])),
+                            доля_строк_с_пометкой_ИИ=float(sum(pr[i][2][y][0] for i in lv) / max(1, sum(pr[i][2][y][1] for i in lv))), программ_с_пометкой_ИИ=float(np.mean([pr[i][2][y][0] > 0 for i in lv]))) for y in range(3)]
+    ok = [i for i in lv if min(pr[i][1][k][1] for k in range(2)) > 0]; y1 = np.array([pr[i][1][0][0] / pr[i][1][0][1] for i in ok]); later = [(1.5 * (pr[i][1][1][0] + pr[i][1][2][0]), pr[i][1][1][1]) for i in ok]; rest = np.array([a / b for a, b in later]); fast = y1 >= np.quantile(y1, .75)
+    out['быстрые'] = dict(связь_1го_и_следующих_лет=spearman(y1, rest), четверть_быстрых_дальше=dict(медиана=float(np.median(rest[fast])), вместе=float(sum(a for (a, _), f in zip(later, fast) if f) / sum(b for (_, b), f in zip(later, fast) if f)), выше_3=float((rest[fast] > LO).mean())), остальные_дальше=dict(медиана=float(np.median(rest[~fast])) if (~fast).any() else None))
+    table = {p: dict(программ=len(s), верх=float(x), размер=float(den[s].sum()), добавлено=float(num[s].sum())) for (p, s), x in zip(sets.items(), RP)}
+    sh = Shared(R); tongue = [max(r['langs'], key=r['langs'].get) if r['langs'] else '' for r in R]
+    out['общее'], out['общее_состав'] = common(sets, R, fam, lv, tongue, W, num, den, sh, rng)
+    for k, res in out['общее'].items():
+        for p, x in res.pop('_наборы', {}).items(): table[p][k] = x
+    if kind == 'android':                                     # имена узнаются только у Kotlin и Java: программы на других языках тянули бы разность к нулю
+        out['общее_kotlin_java'], out['общее_kotlin_java_состав'] = common(sets, R, fam, lv, tongue, W, num, den, sh, rng, 'jvm'); [res.pop('_наборы', None) for res in out['общее_kotlin_java'].values()]
     low = out['общее']['версии'].get('того же назначения') or {}; none = [None] * 3
-    out['правило'] = verdict(list(out['верх']['все'].values()), [low.get(q, none) for q in ('размеров', 'размеров_по_программам', 'размеров_все_вместе')]) if S else 'наборов нет'; out['наборы'] = dict(sorted(table.items(), key=lambda t: -t[1]['верх']))
+    out['правило'] = verdict(list(out['верх']['все'].values()), [low.get(q, none) for q in ('размеров', 'размеров_по_программам', 'размеров_все_вместе')], out['доля_сбоев']) if S else 'наборов нет'; out['наборы'] = dict(sorted(table.items(), key=lambda t: -t[1]['верх']))
     # самые частые общие перемены: в скольких семьях
     fams = lambda I: len({fam[i] for i in I if live[i]}); jump = {k: fams({x[0] for x in L}) for k, L in sh.by.items()}
     out['частые_подъёмы'] = [[k, v] for k, v in sorted(jump.items(), key=lambda t: (-t[1], t[0]))[:40]]; grp = collections.defaultdict(set)
     for g, name in enumerate(sh.names):
         for i in np.flatnonzero(sh.new[:, g]): grp['.'.join(name.split('.')[:3]) if kind == 'android' else name].add(i)
     out['частые_новые_имена'] = [[k, v] for k, v in sorted(((k, fams(I)) for k, I in grp.items()), key=lambda t: (-t[1], t[0]))[:60]]
-    T = [dict(id=r['id'], url=r['url'], наборы=r['наборы'], живая=bool(l), размер=int(b), добавлено=int(a), верх=round(float(a / b), 4), новые=int(p[0]['новые'][0]), язык=t) for r, l, a, b, p, t in zip(R, live, num, den, pr, tongue)]
+    T = [dict(id=r['id'], url=r['url'], наборы=r['наборы'], живая=bool(l), размер=int(b), стало=int(r['L1'].get('own', 0)), добавлено=int(a), верх=round(float(a / b), 4), новые=int(p[0]['новые'][0]), язык=t) for r, l, a, b, p, t in zip(R, live, num, den, pr, tongue)]
     return out, T
+
+def young(All):
+    """программы моложе окна: темп с начала их собственного окна (два года или один), пересчитанный на три. Живые по построению; в главные числа не входят"""
+    o = {}
+    for y in (2, 1):
+        R = [r for r in All if r.get('окно_лет') == y and status(r) is None]
+        if not R: continue
+        a, b = np.array([sum(c[1] for c in r['commits']) for r in R], float), np.array([r['L0']['own'] for r in R], float); x = 3 / y * a / b
+        o[f'{y} г.'] = dict(программ=len(R), четверти=[float(q) for q in np.quantile(x, [.1, .25, .5, .75, .9])], все_вместе=float(3 / y * a.sum() / b.sum()), выше_3=float((x > LO).mean()))
+    return dict(o, моложе_года=sum(str(r.get('err', '')).startswith('нет истории') for r in All))
+
+def largest(All, top=300):
+    """крупнейшие правки и крупнейшие файлы начала окна с путями: по ним отдельный читатель ищет чужой код"""
+    R = [r for r in All if status(r) is None and r.get('окно_лет', 3) == 3]; C = sorted(((m, r['kind'], r['id'], i, n, p, r['L0']['own']) for r in R for i, n, p, m in r['крупные'] if p), key=lambda t: (-t[0], t[2]))[:top]; F = sorted(((n, r['kind'], r['id'], p, r['L0']['own']) for r in R for n, p in r['большие']), key=lambda t: (-t[0], t[2]))[:top]
+    return dict(правки=[dict(род=k, программа=x, правка=i, строк_в_правке=n, путь=p, строк_в_файле=m, размер_программы=z) for m, k, x, i, n, p, z in C], файлы=[dict(род=k, программа=x, путь=p, строк=n, размер_программы=z) for n, k, x, p, z in F])
 
 if __name__ == '__main__':
     O, files = sys.argv[1], sys.argv[2:]; A = load(files); rng = np.random.default_rng(SEED); res, tab = {}, {}
     assert len({(r['kind'], r['url']) for r in A}) == len(A), 'одна программа встретилась дважды'
     for k in ('android', 'cli'):
         X = sorted((r for r in A if r['kind'] == k), key=lambda r: r['n'])
-        if X: res[k], tab[k] = study(k, X, rng)
-    json.dump(res, open(os.path.join(O, 'summary.json'), 'w'), ensure_ascii=False, indent=1); json.dump(tab, open(os.path.join(O, 'programs.json'), 'w'), ensure_ascii=False, indent=0)
-    print('постоянные:', dict(MIN_S=MIN_S, MAX_CLI=MAX_CLI, MIN_SET=MIN_SET, MATES=MATES, DRAWS=DRAWS, BOOT=BOOT, SEED=SEED, LO=LO, HI=HI))
+        if X: res[k], tab[k] = study(k, X, rng); res[k + ' живые к концу'], _ = study(k, X, rng, True); res[k]['молодые'] = young(X)
+    J = lambda f, x, i: json.dump(x, open(os.path.join(O, f), 'w'), ensure_ascii=False, indent=i); J('summary.json', res, 1); J('programs.json', tab, 0); J('largest.json', largest(A), 0)
+    print('постоянные:', dict(MIN_S=MIN_S, MAX_CLI=MAX_CLI, MIN_SET=MIN_SET, MATES=MATES, DRAWS=DRAWS, BOOT=BOOT, SEED=SEED, LO=LO, HI=HI, порог={k: round(v, 2) for k, v in PRICE.items()}))
     for k, x in res.items():
-        print('=====', k, {q: x.get(q) for q in ('программ_взято', 'в_разборе', 'живых', 'наборов', 'правило')})
+        print('=====', k, {q: x.get(q) for q in ('программ_взято', 'моложе_окна', 'в_разборе', 'живых', 'наборов', 'доля_сбоев', 'счёты_разошлись', 'правило', 'молодые', 'выпавшие_наборы') if q in x})
         for v, y in x.get('верх', {}).items(): print(f'{v:40s}', *(f'{a}: ' + ' '.join('-' if z is None else f'{z:.2f}' for z in b) for a, b in y.items()), sep=' | ')
         for v, y in x.get('общее', {}).items(): print(f'{v:20s}', *(f"{a}: " + ' '.join('-' if z is None else f'{z:.3f}' for z in (b['доля'] if isinstance(b, dict) else b)) for a, b in y.items()), sep=' | ')
