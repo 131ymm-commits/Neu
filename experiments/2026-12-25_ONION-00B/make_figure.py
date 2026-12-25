@@ -20,14 +20,14 @@ for k in RU:
         A(f'<path d="M{x0 + lo * px:.1f} {y + 10}H{x0 + hi * px:.1f}M{x0 + lo * px:.1f} {y + 5}v10M{x0 + hi * px:.1f} {y + 5}v10" stroke="{INK}" stroke-width="1.5" fill="none"/>'); t(x0 + hi * px + 9, y + 15, f(v[0]), 14, w=600)
     y += 34
 t(40, y + 15, 'Сколько общих перемен нужно, чтобы окупилось', 15, w=600)
-for name, v in (('постройка как у кода статей', PAPERS), ('постройка как у сайтов', SITES)): y += 24; t(x0 - 12, y + 15, name, 14, INK2, a='end'); bar(x0, y, v * px, 20, MARK); t(x0 + v * px + 9, y + 15, f(v), 14, w=600)
+for name, v in (('постройка за 1,7 обычной цены', PAPERS), ('постройка за 2,9 обычной цены', SITES)): y += 24; t(x0 - 12, y + 15, name, 14, INK2, a='end'); bar(x0, y, v * px, 20, MARK); t(x0 + v * px + 9, y + 15, f(v), 14, w=600)
 # распределение: корзины с границей на пороге сайтов
 E = [0, .03, .1, .3, 1, SITES, 13, 1e9]; N = ['ни строки', 'до 0,03', '0,03–0,1', '0,1–0,3', '0,3–1', f'1–{f(SITES, 1)}', f'{f(SITES, 1)}–13', 'больше 13']; y0 = 452
-t(40, y0, 'Как распределены программы', 20, w=600); t(40, y0 + 22, 'доля программ, живых на начало окна, по объёму набранных перемен', 14, INK2)
+t(40, y0, 'Как распределены программы', 20, w=600); t(40, y0 + 22, 'доля программ, живых на начало окна, по объёму всех набранных перемен', 14, INK2)
 for j, k in enumerate(RU):
     V = [p['добавлено'] / p['размер'] for p in T[k] if p['живая']]; C = [sum(v == 0 for v in V)] + [sum(a < v <= b for v in V) for a, b in zip(E, E[1:])]; assert sum(C) == len(V); gx = 40 + j * 520; base = y0 + 234; step, wide = 60, 52; scale = 130 / max(.2, max(C) / len(V)); t(gx, y0 + 58, f'{RU[k]}: {len(V)}', 15, w=600)
     for i, c in enumerate(C):
         h = c / len(V) * scale; x = gx + i * step; A(f'<path d="M{x} {base}v-{max(h - 4, 0):.1f}q0 -4 4 -4h{wide - 8}q4 0 4 4v{max(h - 4, 0):.1f}z" fill="{MARK if i >= 6 else BLUE}"/>' if h > 5 else f'<rect x="{x}" y="{base - max(h, 1.5):.1f}" width="{wide}" height="{max(h, 1.5):.1f}" fill="{MARK if i >= 6 else BLUE}"/>')
         t(x + wide / 2, base - h - 7, f'{100 * c / len(V):.0f} %', 13, w=600, a='middle'); t(x + wide / 2, base + 18, N[i], 11, INK2, a='middle')
     A(f'<line x1="{gx}" y1="{base}" x2="{gx + 8 * step - 8}" y2="{base}" stroke="{INK2}"/>')
-A(f'<rect x="40" y="{H - 34}" width="14" height="14" rx="3" fill="{MARK}"/>'); t(62, H - 22, f'набрали больше порога сайтов ({f(SITES, 1)} размера)', 14); t(W - 40, H - 22, 'ONION-00B, счёт по истории правок', 13, INK2, a='end'); A('</svg>'); open(OUT, 'w').write('\n'.join(o) + '\n')
+A(f'<rect x="40" y="{H - 34}" width="14" height="14" rx="3" fill="{MARK}"/>'); t(62, H - 22, f'набрали больше {f(SITES, 1)} размера, считая и необщие перемены; нужно столько общих', 14); t(W - 40, H - 22, 'ONION-00B, счёт по истории правок', 13, INK2, a='end'); A('</svg>'); open(OUT, 'w').write('\n'.join(o) + '\n')
