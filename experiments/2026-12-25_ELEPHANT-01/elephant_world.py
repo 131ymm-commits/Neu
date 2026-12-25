@@ -86,16 +86,18 @@ def _amount(rng, even=False):
     return a + (a % 2) if even else a
 
 
-def make(seed, per_site=20, n_rules=4, n_events=6, n_fixes=6, fill=1, authors_per_dept=3, margin=(15, 100)):
+def make(seed, per_site=20, n_rules=4, n_events=6, n_fixes=6, fill=1, authors_per_dept=3, margin=(5, 40)):
     """Задача по зерну. per_site — записок с суммой о каждой из K площадок (обычные + условные + поправленные);
     n_rules, n_events, n_fixes — число связей каждого вида, кратное PARTS поровну по отделам, остаток — по кругу;
     fill — во сколько раз всего записок больше, чем в коротком варианте. Короткий и длинный вариант одного зерна содержат
-    одни и те же записки о шести площадках с теми же суммами; номера и соседство — свои."""
+    одни и те же записки о шести площадках с теми же суммами; номера и соседство — свои.
+    margin — границы отрыва лучшей площадки от второй. 5–40 — близкие варианты: десятая часть размаха в среднем; до пилота 2 было 15–100."""
     for attempt in range(1000):
         t = _make(seed, attempt, per_site, n_rules, n_events, n_fixes, fill, authors_per_dept)
         v = sorted(t['truth'].values(), reverse=True)
         if margin[0] <= v[0] - v[1] <= margin[1]:                         # отбор задач — только по правде: близкие варианты
             t['attempt'] = attempt
+            t['params']['margin'] = list(margin)
             return t
     raise RuntimeError('нет задачи с нужным отрывом')
 
@@ -357,14 +359,16 @@ if __name__ == '__main__':
     ap.add_argument('--seeds', default='1-200')
     ap.add_argument('--fill', type=int, default=1)
     ap.add_argument('--per-site', type=int, default=20)
+    ap.add_argument('--margin', default='5,40')
     ap.add_argument('--cut')
     ap.add_argument('--part', type=int, default=0)
     a = ap.parse_args()
+    kw = dict(fill=a.fill, per_site=a.per_site, margin=[int(x) for x in a.margin.split(',')])
     if a.cmd == 'show':
-        t = make(a.seed, fill=a.fill, per_site=a.per_site)
+        t = make(a.seed, **kw)
         print(render(split(t, a.cut)[a.part] if a.cut else t['memos']))
         print('\nПРАВДА', json.dumps(t['truth']), '| без связей', json.dumps(t['naive']))
     elif a.cmd == 'mutants':
-        print(json.dumps(mutants(parse_seeds(a.seeds), fill=a.fill, per_site=a.per_site), ensure_ascii=False))
+        print(json.dumps(mutants(parse_seeds(a.seeds), **kw), ensure_ascii=False))
     else:
-        print(json.dumps(stats(parse_seeds(a.seeds), fill=a.fill, per_site=a.per_site), ensure_ascii=False, indent=1))
+        print(json.dumps(stats(parse_seeds(a.seeds), **kw), ensure_ascii=False, indent=1))

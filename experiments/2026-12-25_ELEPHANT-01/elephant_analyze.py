@@ -95,7 +95,7 @@ SHIFT = {}
 
 def cut_shift(t):
     """Сдвиг итога каждой площадки, если не применить связи, разрезанные делением по порядку."""
-    k = (t['seed'], t['fill'], tuple(sorted(t['params'].items())))
+    k = (t['seed'], t['fill'], json.dumps(t['params'], sort_keys=True))
     if k not in SHIFT:
         own = W.part_totals(t, 'order')
         SHIFT[k] = {s: sum(p[s] for p in own) - t['truth'][s] for s in t['sites']}

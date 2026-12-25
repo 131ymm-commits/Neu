@@ -5,6 +5,8 @@ import json
 import math
 import os
 import re
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -14,7 +16,7 @@ import elephant_prompts as P
 import elephant_run as R
 import elephant_world as W
 
-WORLD = dict(per_site=10)
+WORLD = dict(per_site=10, margin=(15, 100))
 TASKS = [W.make(s, fill=f, **WORLD) for s in range(1, 21) for f in (1, 4)]
 
 
@@ -45,6 +47,9 @@ class World(unittest.TestCase):
             self.assertEqual(json.dumps(W.make(t['seed'], fill=t['fill'], **WORLD), sort_keys=True), json.dumps(t, sort_keys=True))
             v = sorted(t['truth'].values())
             self.assertTrue(15 <= v[-1] - v[-2] <= 100)
+        for s in range(1, 21):                                                                # мир теста: близкие варианты
+            v = sorted(W.make(s)['truth'].values())
+            self.assertTrue(5 <= v[-1] - v[-2] <= 40)
 
 
 class Prompts(unittest.TestCase):
@@ -72,7 +77,7 @@ class Prompts(unittest.TestCase):
         """Просьбы показать ход работы нет ни в одном поручении (защита модели останавливает такие ответы)."""
         t = TASKS[0]
         for x in (P.one(t), P.head(t, 'order', 1), P.head2(t, 'order', 1, ['a'] * 4), P.chair(t, ['a'] * 4)):
-            self.assertIsNone(re.search(r'step by step|think aloud|show your (work|reasoning)|scratch', x, flags=re.I))
+            self.assertIsNone(re.search(r'step by step|think aloud|show your (work|reasoning)|scratch|as short as', x, flags=re.I))
 
     def test_copies_same_memos(self):
         t = TASKS[0]
@@ -234,6 +239,42 @@ class Chain(unittest.TestCase):
                 total = sum(json.loads(x).get('cost') or 0 for x in f)
             self.assertAlmostEqual(r['calls']['cost'], total)                      # расход считает и остановленные попытки
             self.assertGreater(r['cells']['S']['one:low']['lost'], 0)
+
+    def test_second_code(self):
+        """Пересчёт другим кодом сходится на трёх заглушках и ловит каждую порчу: числа, метки, вердикта, подмены поручения и ответа."""
+        def recheck(d, res):
+            f, c = os.path.join(d, 'a.json'), os.path.join(d, 'c.json')
+            for path, x in ((f, res), (c, self.CFG)):
+                with open(path, 'w', encoding='utf-8') as h:
+                    json.dump(x, h)
+            return subprocess.run([sys.executable, 'recheck.py', '--config', c, '--runs', d, '--analysis', f, '--reps', '4000'],
+                                  capture_output=True, text=True, cwd=os.path.dirname(os.path.abspath(__file__)))
+        for kind in ('ideal', 'equal', 'broken'):
+            with tempfile.TemporaryDirectory() as d:
+                self.run_stub(kind, d)
+                res = A.analyze(self.CFG, d)
+                r = recheck(d, res)
+                self.assertEqual(r.returncode, 0, r.stdout[-600:] + r.stderr[-600:])
+                if kind != 'ideal':
+                    continue
+                def spoil(change):
+                    x = json.loads(json.dumps(res))
+                    change(x)
+                    return recheck(d, x).returncode
+                self.assertEqual(spoil(lambda x: x['cells']['S']['order:low'].update(solved=0.999)), 1)
+                self.assertEqual(spoil(lambda x: x['tests']['T1'].update(better=x['tests']['T1']['better'] + 1)), 1)
+                self.assertEqual(spoil(lambda x: x['tests']['T3'].update(mark='Б')), 1)
+                self.assertEqual(spoil(lambda x: x['verdicts'].update(H2='не решено')), 1)
+                self.assertEqual(spoil(lambda x: x['same']['E1'].update(mark='не решено')), 1)
+                self.assertEqual(spoil(lambda x: x['tests']['T5'].update(p=x['tests']['T5']['p'] + 0.05)), 1)
+                with open(os.path.join(d, 'calls.jsonl'), encoding='utf-8') as h:
+                    lines = h.read().split('\n')
+                i = next(i for i, x in enumerate(lines) if x and json.loads(x)['key'].endswith('order:low|chair'))
+                q = json.loads(lines[i])
+                for name, value in (('prompt_sha256', '0' * 64), ('result', 'no answer')):
+                    with open(os.path.join(d, 'calls.jsonl'), 'w', encoding='utf-8') as h:
+                        h.write('\n'.join(lines[:i] + [json.dumps(dict(q, **{name: value}))] + lines[i + 1:]))
+                    self.assertEqual(recheck(d, res).returncode, 1, name)
 
 
 if __name__ == '__main__':
