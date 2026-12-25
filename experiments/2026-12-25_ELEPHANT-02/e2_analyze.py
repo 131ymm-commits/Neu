@@ -25,7 +25,6 @@ p — перестановка знаков, двусторонняя (оцен�
 import argparse
 import json
 import math
-import math
 import statistics as st
 
 import e2_prompts as Q
@@ -227,6 +226,9 @@ def analyze(cfg, runs, seeds=None):
     lg = lambda p: math.log(min(max(p, 0.02), 0.98) / (1 - min(max(p, 0.02), 0.98)))
     lift = lambda x, c: lg(x['cells'][c]['whole']['p']) - (lg(x['cells'][c]['none1']['p']) + lg(x['cells'][c]['none2']['p'])) / 2
     d['T7_logit'] = line([lift(x, 'link') - lift(x, 'order') for x in X])                                                                            # та же T7 в логитах: не дело ли в шкале
+    z = [(con[s][0]['T7'], two_margins(x)[1]) for s, x in good.items() if two_margins(x)]
+    q = margin(z, 1000)
+    d['T7_equal_gap'] = None if q['slope'] is None else dict(n=q['n'], corr=q['diff'], corr_ci=q['ci'], rest=q['rest'], rest_ci=q['rest_ci'])      # T7 при равных отрывах: не дело ли в том, что при большом отрыве фразе некуда поднимать
     cov = lambda c, a, b: st.covariance([x['cells'][c][a]['p'] for x in X], [x['cells'][c][b]['p'] for x in X])
     keep = lambda c, f: ((cov(c, f, 'none1') + cov(c, f, 'none2')) / 2 / cov(c, 'none1', 'none2')) if len(X) > 2 and abs(cov(c, 'none1', 'none2')) > 1e-12 else None
     d['keeps_spread'] = {f: {c: keep(c, f) for c in Q.CUTS} for f in ('whole', 'cut')}          # 1 — фраза сохраняет свой разброс уверенности, 0 — подменяет её одним числом
@@ -276,6 +278,9 @@ def show(r):
     print('  заявленный отрыв:', {c: round(v['claimed'], 1) for c, v in m['gap'].items()}, 'истинный', round(m['gap_true'], 1), '| связь с уверенностью:', {c: {k: None if z is None else round(z, 2) for k, z in v['corr'].items()} for c, v in m['gap'].items()})
     print('  сдвиг уверенности от фразы:', '; '.join(f"{k} у {c} {z['diff']:+.3f} [{z['ci'][0]:+.3f}; {z['ci'][1]:+.3f}]" for k, v in m['shift'].items() for c, z in v.items()))
     print('  T7 в логитах:', f"{m['T7_logit']['diff']:+.3f} [{m['T7_logit']['ci'][0]:+.3f}; {m['T7_logit']['ci'][1]:+.3f}]", '| свой разброс сохранён (1 — да, 0 — подмена):', {k: {c: None if z is None else round(z, 2) for c, z in v.items()} for k, v in m['keeps_spread'].items()})
+    if m['T7_equal_gap']:
+        q = m['T7_equal_gap']
+        print(f"  T7 при равных отрывах {q['rest']:+.3f} [{q['rest_ci'][0]:+.3f}; {q['rest_ci'][1]:+.3f}], связь T7 с разностью ln отрыва {q['corr']:+.2f} [{q['corr_ci'][0]:+.2f}; {q['corr_ci'][1]:+.2f}], задач {q['n']}")
     for c in Q.CUTS:
         print(f"  общий сдвиг уверенности от справки, {c}: {m['common_shift'][c]['diff']:+.3f} [{m['common_shift'][c]['ci'][0]:+.3f}; {m['common_shift'][c]['ci'][1]:+.3f}]")
     for k in ('noise_conf', 'noise_brier', 'T1_by_confidence', 'T1_by_answer', 'T2_by_confidence', 'T2_by_answer', 'pick_none_mean'):

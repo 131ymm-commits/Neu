@@ -10,7 +10,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 J = lambda *p: json.load(open(os.path.join(HERE, *p), encoding='utf-8'))
 OUT = os.path.join('..', '..', 'gha_out', 'elephant02_pilot')
-cfg, pil, pw, bets = J('config.json'), J(OUT, 'results.json'), J(OUT, 'power.json'), J('bets.json')
+cfg, pil, pw, bets = J('config.json'), J(os.environ.get('E2_PILOT', os.path.join(OUT, 'results.json'))), J(OUT, 'power.json'), J('bets.json')
 num = lambda x, n=2: ('−' if round(x, n) < 0 else '') + f'{abs(x):.{n}f}'.replace('.', ',')
 sgn = lambda x, n=2: ('+' if round(x, n) > 0 else '') + num(x, n)
 ci = lambda r, n=2: f"{sgn(r['diff'], n)} (от {num(r['ci'][0], n)} до {num(r['ci'][1], n)})"
@@ -65,6 +65,7 @@ V = {
     'fwer': num(max(pw['runs'][f'нулевой ×{f}']['any_effect_found'] for f in ('1', '1.25')), 3),
     'p_h1': verdict('наименьший', 'hypothesis', 'подтверждена'), 'p_h1_no': verdict('ложь не вредит', 'hypothesis', 'опровергнута'), 'p_h2': verdict('наименьший', 'hypothesis2', 'подтверждена'),
     'p_h2_no': verdict('нулевой', 'hypothesis2', 'опровергнута'), 'level': num(cfg['alpha'] / len(cfg['tests']), 4), 'one_brier': num(m['one']['brier'], 3), 'one_conf': num(m['one']['conf']),
+    't7_logit': ci(m['T7_logit']), 't7_equal': f"{sgn(m['T7_equal_gap']['rest'], 3)} (от {num(m['T7_equal_gap']['rest_ci'][0], 3)} до {num(m['T7_equal_gap']['rest_ci'][1], 3)})",
     'over': num(pil['cells']['order']['none']['conf'] - pil['cells']['order']['none']['solved']),
     'const': num((m['constant']['order'] + m['constant']['link']) / 2, 3), 'now': num((pil['cells']['order']['none']['brier'] + pil['cells']['link']['none']['brier']) / 2, 3),
 }

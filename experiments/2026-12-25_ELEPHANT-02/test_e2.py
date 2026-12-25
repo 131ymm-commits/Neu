@@ -190,6 +190,23 @@ def t_margin():
     assert E.margin([(0.1, 1.0)] * 5, 100)['p'] == 1.0
 
 
+def t_outlier():
+    """Одна резкая папка на 59 без эффекта: находки она не создаёт, а метка без неё — «мал», и у разностей, и у связи."""
+    rng = np.random.default_rng(11)
+    d = [float(x) for x in rng.normal(0, 0.06, 59)] + [1.0]
+    pairs = [(float(y), float(x)) for y, x in zip(rng.normal(0, 0.1, 59), rng.normal(0, 1, 59))] + [(1.0, 8.0)]
+    data = {q['name']: pairs if q['name'] == 'T8' else d for q in CFG['tests']}
+    tests = {q['name']: dict(q, **(E.margin if q['name'] == 'T8' else E.line)(data[q['name']], 20000)) for q in CFG['tests']}
+    for k, p in E.A.holm({k: r['p'] for k, r in tests.items()}).items():
+        tests[k]['p_holm'] = p
+    for r in tests.values():
+        r['label'] = E.label(r, CFG['alpha'])
+    assert tests['T8']['diff'] > 0.45 and tests['T8']['label'] == 'не решено', tests['T8']                 # связь 0,55 держится на одной папке
+    for k, r in tests.items():
+        w = E.without_one(tests, k, data[k], SMALL)
+        assert r['label'] != 'А' and w['label'] == 'мал' and abs(w['diff']) < abs(r['diff']), (k, r['label'], w)
+
+
 def t_ask():
     assert Q.parse_ask('{"p_cut": 0.3}\n{"p_cut": 1}') == 1.0 and Q.parse_ask('{"p_cut": 7}') is None and Q.parse_ask('') is None
     assert Q.formatted('ask', '{"p_cut": 0.5}') and not Q.formatted('ask', 'no') and Q.formatted('whole', '{"site": "A"}') and not Q.formatted('whole', 'no') and Q.formatted('h1', '<note>x</note>')
