@@ -1,10 +1,10 @@
-коммит 78c9a28103f982e4ba449a7c12b277a50836bbb2
-прогон 51876672116
+коммит 2360bf822f6ee7c04167a611403fd67142bd820c
+прогон 51877281707
 model name	: AMD EPYC 7763 64-Core Processor
 4
 Docker version 29.4.2, build 055a478
 Python 3.13.18
-2026-12-26T01:20:54Z
+2026-12-26T01:26:28Z
 join-Y5-body-r1.json.xz 080 cfn-flip ['-j', 'stack.yaml'] тело отвечает как исходная: False | код 1 0
 join-Y4-body-r1.json.xz 090 cfn-flip ['stack.json'] тело отвечает как исходная: True | код 1 1
 join-Y5-body-r2.json.xz 080 cfn-flip ['-j', 'stack.yaml'] тело отвечает как исходная: False | код 1 0
@@ -13,3 +13,4 @@ join-Y5-body-r3.json.xz 080 cfn-flip ['-j', 'stack.yaml'] тело отвеча�
 join-Y4-body-r3.json.xz 090 cfn-flip ['stack.json'] тело отвечает как исходная: True | код 1 1
 join-D3-body-r1.json.xz 051 rst-lint ['1.rst', '2.rst'] тело отвечает как исходная: True | код 0 0
 join-D3-body-r1.json.xz 051 rst-lint ['2.rst'] тело отвечает как исходная: True | код 2 2
+join-Y3-body-r3.json.xz 018 yamale ['-s', 'schema.yaml', 'data.yaml'] тело отвечает как исходная: False | код 1 1

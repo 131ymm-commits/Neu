@@ -170,5 +170,31 @@
    "ошибка": ""
   },
   "тело отвечает как исходная": true
+ },
+ {
+  "прогон": "gha_out/onion01_join2/join/runs/join-Y3-body-r3.json.xz",
+  "случай": "018",
+  "программа": "yamale",
+  "аргументы": [
+   "-s",
+   "schema.yaml",
+   "data.yaml"
+  ],
+  "вход": null,
+  "файлы": {
+   "schema.yaml": "body: str()\n",
+   "data.yaml": "body: {run: make}\n"
+  },
+  "исходная": {
+   "код": 1,
+   "вывод": "Validating data.yaml...\nValidation failed!\nError validating data '/tmp/c/018/data.yaml' with schema 'schema.yaml'\n\tbody: '{'run': 'make'}' is not a str.\n",
+   "ошибка": ""
+  },
+  "в теле": {
+   "код": 1,
+   "вывод": "Validating data.yaml...\nValidation failed!\nError validating data '/tmp/c/018/data.yaml' with schema 'schema.yaml'\n\tbody: 'ODict({'run': 'make'})' is not a str.\n",
+   "ошибка": ""
+  },
+  "тело отвечает как исходная": false
  }
 ]
