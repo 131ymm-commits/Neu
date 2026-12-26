@@ -233,9 +233,10 @@ def strayed(program=None):
 
 
 def yaml_shared():
-    """Сколько строк чтения и записи YAML стало общими, по телам набора yaml."""
-    v = {k: sum(m for name, m, _ in r['общие, кто входит'] if 'yaml' in name.split(':')[0]) for k, r in sorted(bodies_of().items()) if ' yaml ' in k}; k = max(v, key=v.get)
-    return f"{v[k]}, а в остальных — {', '.join(str(x) for q, x in v.items() if q != k)}"
+    """Строк чтения и записи YAML, которые стали общими: тела yaml-1, yaml-2, yaml-3 у Haiku. Проверяет то, что сказано рядом словами: во втором и третьем общая функция одна, у Sonnet - ни одной, ни одна не служит всем четырём программам."""
+    v = [[(m, who) for name, m, who in r['общие, кто входит'] if 'yaml' in name.split(':')[0]] for k, r in sorted(bodies_of().items()) if ' yaml ' in k]
+    assert [len(x) for x in v[1:]] == [1, 1, 0] and all(len(who) < 4 for x in v for _, who in x), v
+    return [sum(m for m, _ in x) for x in v[:3]]
 
 
 def env(folder):
