@@ -1,1 +1,1 @@
-script contracts.sh
+script native.sh
