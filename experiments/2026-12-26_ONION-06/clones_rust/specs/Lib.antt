@@ -1,0 +1,2 @@
+-- Договор тот же, что у куска базы: своих слов нет.
+pub from Rattle.ids.specs use valid_id

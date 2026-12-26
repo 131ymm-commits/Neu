@@ -1,0 +1,7 @@
+load("//bazel:rules.bzl", "rattle_library")
+
+# Обязана не собраться: у `contains` в диалекте Rust договора нет, и об ответе функций ничего не известно.
+rattle_library(
+    name = "clones_rust",
+    deps = ["//neu/base/ids"],
+)

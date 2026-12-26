@@ -1,3 +1,25 @@
 from RattleGenerated.Prelude use ThisTarget
 mod proofs ⦃this_target : ThisTarget⦄ where
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌
+from Rattle.bytes.specs use field
+from Rattle.clones.crate.needs use
+    numbers-any-le_u16-returns-goal, numbers-light-u32_at-returns-goal, numbers-pdf-u16_at-returns-goal
 pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from native.List use drop, drop-take, take
+from std.List use List
+from std.Path use ap, ◌∙◌, ◌≡◌
+
+-- кусок среза от at до at + width — это поле из договора
+cut : (width at : ℕ) (bytes : List ℕ) → drop at (take (at + width) bytes) ≡ field width bytes at
+cut width at bytes =
+    let same : at + width - at ≡ width = omega in
+    drop-take at (at + width) bytes ∙ ap (λ n. take n (drop at bytes)) same
+
+pub numbers-light-u32_at-returns {𝓁} : numbers-light-u32_at-returns-goal {𝓁}
+numbers-light-u32_at-returns known = grind_qf (cut 4 known.args.at known.args.b.now)
+
+pub numbers-any-le_u16-returns {𝓁} : numbers-any-le_u16-returns-goal {𝓁}
+numbers-any-le_u16-returns known = grind_qf (cut 2 known.args.at known.args.b.now)
+
+pub numbers-pdf-u16_at-returns {𝓁} : numbers-pdf-u16_at-returns-goal {𝓁}
+numbers-pdf-u16_at-returns known = grind_qf (cut 2 known.args.at known.args.bytes.now)

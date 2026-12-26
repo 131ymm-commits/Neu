@@ -1,25 +1,7 @@
-//! Пять функций клонов дословно (издатель storytold, набор ArtCraft; лицензии MIT и Apache-2.0).
+//! Три функции клонов дословно (издатель storytold, набор ArtCraft; лицензии MIT и Apache-2.0): чтение числа из файла.
 //! Добавлена только строка `ensures`: договор куска из базы. Дословность сверяет clones/check.py.
 
 #![dialect(Rust)]
-
-pub mod v_id {
-    // vectorcraft:crates/plugins/src/manifest.rs
-    pub fn valid_id(id: &str) -> bool
-        ensures { result ≡ specs.valid_id id.now }
-    {
-        (1..=64).contains(&id.len()) && id.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-'))
-    }
-}
-
-pub mod a_id {
-    // anicraft:crates/plugins/src/manifest.rs
-    pub fn valid_id(id: &str) -> bool
-        ensures { result ≡ specs.valid_id id.now }
-    {
-        (1..=64).contains(&id.len()) && id.bytes().all(|b| b.is_ascii_alphanumeric() || b"._-".contains(&b))
-    }
-}
 
 pub mod light {
     // lightcraft:crates/denoise-core/src/archive.rs

@@ -1,0 +1,22 @@
+//! Программа зовёт настоящие функции клонов и складывает два прочитанных числа: 40 и 7.
+
+#![targets("x86_64-linux")]
+
+use clones::names::{a_id, v_id};
+use clones::numbers::{any, light, pdf};
+
+fn main() -> u8
+    ensures { result ≡ 47 }
+{
+    if !v_id::valid_id("pen.tool-2") || !a_id::valid_id("walk_cycle") {
+        return 0;
+    }
+    let little = b"\x01\x02\x28\x00\x00\x00";
+    let Some(size) = light::u32_at(little, 2) else { return 0 };
+    let Some(same) = any::le_u16(little, 2) else { return 0 };
+    let Some(version) = pdf::u16_at(b"\x00\x07\x28\x00", 0) else { return 0 };
+    if size != same as u32 {
+        return 0;
+    }
+    (size + version as u32) as u8
+}

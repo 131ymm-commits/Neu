@@ -85,7 +85,7 @@ stays_small i value element small byte =
 
 pub fits_word : (i value : ℕ) → i < 4 → value < 256 ^ i → value * 256 + 255 < 4294967296
 fits_word i value inside small =
-    let top : 256 ^ i ≤ 256 ^ 3 = pow-le-pow_right omega (omega only inside) in
+    let top : 256 ^ i ≤ 256 ^ 3 = pow-le-pow_right {n = 256} omega {i = i} {j = 3} (omega only inside) in
     omega (top, small)
 
 -- ---- конец цикла и выход без ответа

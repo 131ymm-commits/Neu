@@ -1,4 +1,33 @@
 from RattleGenerated.Prelude use ThisTarget
 mod proofs ⦃this_target : ThisTarget⦄ where
 pub mod Digits
+from Prim.Native.Nat use ◌+◌, ◌-◌, ◌≤◌
+from Rattle.bytes.crate.needs use number_at-loop-i-preserved-goal
+from Rattle.bytes.crate.proofs.Digits use digits, next_value, stays_small
 pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Rattle.core.specs.Numbers.Bits use of_big_endian
+from native.List use length, take
+from std.Bool use cond
+from std.Logic use inl, inr
+from std.Path use ap, sym, ◌∙◌, ◌≡◌
+
+-- один оборот цикла прибавляет к числу ещё один байт поля
+pub number_at-loop-i-preserved {𝓁} : number_at-loop-i-preserved-goal {𝓁}
+number_at-loop-i-preserved known =
+    let a = known.args in
+    let i = known.loop-i.i in
+    let element = known.element-bytes.value in
+    let (_, so_far, small) = known.loop-i.invariant in
+    let fits : a.at + a.width ≤ length a.bytes.now =
+      omega (known.len.ensures.value, known.len-2.ensures.value, known.if-at-len.is, known.if-width-len.is) in
+    let is : known.if-big.next ≡ cond a.big i (a.width - 1 - i) =
+      elim known.if-big.branch [
+        | inl way ↦ grind_qf only (way.if-big.is, way.next-is)
+        | inr way ↦ grind_qf only (way.if-big.is, way.next-is, way.next.is)
+      ] in
+    let more = next_value a.width a.at i known.if-big.next known.loop-i.value element a.big a.bytes.now
+        fits known.loop-i-test.is is known.element-bytes.is so_far in
+    let size = stays_small i known.loop-i.value element small (omega known.ranges-bytes.value) in
+    (omega (known.i.is, known.loop-i-test.is),
+      known.value.is ∙ more ∙ ap (λ n. of_big_endian (take n (digits a.width a.big a.bytes.now a.at))) (sym known.i.is),
+      rw (known.value.is, known.i.is) size)
