@@ -1,0 +1,328 @@
+=== script contracts.sh  — код 0, 321 с
+core	0	270	//library/core:core
+table	0	11	//neu/programs/vector:vector //neu/programs/anim:anim
+table	vector	40	79128	db2ba466a0f524c1
+table	anim	7	79128	808b7924f71b119d
+vectorcraft	0	4	//neu/programs/vector:vector //neu/programs/anim:anim
+vectorcraft	vector	40	79048	ac22dc74bc3451a6
+vectorcraft	anim	7	79048	84c0b4a5f58b5924
+anicraft	0	4	//neu/programs/vector:vector //neu/programs/anim:anim
+anicraft	vector	40	79088	00e37f3c71eca673
+anicraft	anim	7	79088	8c353768f291fb26
+back	0	6	//neu/programs/vector:vector //neu/programs/anim:anim
+contract	0	7	//neu/programs/vector:vector //neu/programs/anim:anim
+clones	0	4	//neu/clones:clones
+texts	0	3	//neu/programs/texts:texts
+texts	texts	47	79416	81d9662aebe8777f
+broken	1	2	//neu/base/ids_broken:ids
+wrong41	1	3	//neu/programs/vector41:vector
+off_by_one	1	2	//neu/base/bytes_broken:bytes
+dialect	1	3	//neu/clones_rust:clones_rust
+
+~~~ answers.tsv
+table	vector	40	79128	db2ba466a0f524c1
+table	anim	7	79128	808b7924f71b119d
+vectorcraft	vector	40	79048	ac22dc74bc3451a6
+vectorcraft	anim	7	79048	84c0b4a5f58b5924
+anicraft	vector	40	79088	00e37f3c71eca673
+anicraft	anim	7	79088	8c353768f291fb26
+texts	texts	47	79416	81d9662aebe8777f
+
+~~~ axioms.txt
+
+~~~ contracts.tsv
+core	0	270	//library/core:core
+table	0	11	//neu/programs/vector:vector //neu/programs/anim:anim
+vectorcraft	0	4	//neu/programs/vector:vector //neu/programs/anim:anim
+anicraft	0	4	//neu/programs/vector:vector //neu/programs/anim:anim
+back	0	6	//neu/programs/vector:vector //neu/programs/anim:anim
+contract	0	7	//neu/programs/vector:vector //neu/programs/anim:anim
+clones	0	4	//neu/clones:clones
+texts	0	3	//neu/programs/texts:texts
+broken	1	2	//neu/base/ids_broken:ids
+wrong41	1	3	//neu/programs/vector41:vector
+off_by_one	1	2	//neu/base/bytes_broken:bytes
+dialect	1	3	//neu/clones_rust:clones_rust
+
+~~~ said_anicraft.txt
+
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+
+~~~ said_back.txt
+
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+
+~~~ said_broken.txt
+
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+ERROR: /rattle/rattle/neu/base/ids_broken/BUILD.bazel:4:15: Checking the theorem of //neu/base/ids_broken:ids failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //neu/base/ids_broken:ids) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name ids --output bazel-out/k8-fastbuild/bin/neu/base/ids_broken/ids.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 100 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `valid_id` has goals that its tactic doesn't prove
+ --> neu/base/ids_broken/src/lib.rt:6:1
+6 | pub fn valid_id(id: &[u8]) -> bool
+
+found 1 error
+Target //neu/base/ids_broken:ids failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+ERROR: Build did NOT complete successfully
+
+~~~ said_clones.txt
+
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+Target //neu/clones:clones up-to-date:
+
+~~~ said_contract.txt
+
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+
+~~~ said_core.txt
+Extracting Bazel installation...
+Starting local Bazel server (9.3.1) and connecting to it...
+
+exec > bazel-out/k8-fastbuild/bin/bazel/compiler_logic.hashes
+bash bazel/hash_library.sh std '\''antt/lib/src'\'' Algebra.antt Algebra/Int.antt Algebra/Ring.antt Binary.antt Bool.antt Bool/Negation.antt Circle.antt Circle/LoopSpace.antt Circle/Winding.antt Equiv.antt Fin.antt Former.antt HLevel.antt HLevel/Hierarchy.antt HProp.antt HubSpoke.antt Identity.antt Int.antt Lib.antt List.antt List/Base.antt List/Basic.antt List/Defs.antt List/Defs/Forall2.antt List/Defs/IsChain.antt List/Defs/IsChainCore.antt List/Defs/IsChainMore.antt List/Defs/Lex.antt List/Defs/LexD.antt List/Defs/MemD.antt List/Defs/Nodup.antt List/Defs/Pairwise.antt List/Defs/Perm.antt List/Defs/PermD.antt List/Defs/Sublist.antt List/Defs/SublistD.antt List/Defs/Subperm.antt List/Defs/SubpermCore.antt List/Defs/SubpermMore.antt List/Lemmas.antt List/Membership.antt List/More.antt List/Permutation.antt Logic.antt Logic/Dec.antt Logic/Iff.antt Logic/Or.antt M.antt M/Indexed.antt M/Indexed/Chain.antt M/Indexed/Final.antt M/Indexed/Lambek.antt Mu.antt Nat.antt Nat/Compare.antt Nat/Fin.antt Nat/Identity.antt Option.antt Ordering.antt Path.antt Quot.antt Quot/Defs.antt Quot/Defs/Quotient.antt Quot/Defs/Setoid.antt Quot/FinMap.antt Quot/Int.antt Quot/Lemmas.antt SetTrunc.antt Sip.antt Sip/Binary.antt Sorted.antt Sum.antt Torus.antt Univalence.antt W.antt WellFounded.antt WellFounded/Base.antt WellFounded/Defs.antt WellFounded/Defs/Acc.antt WellFounded/Defs/InvImage.antt WellFounded/Defs/Nat.antt WellFounded/Defs/Subrelation.antt WellFounded/Defs/WellFounded.antt WellFounded/PSigma.antt WellFounded/Prod.antt
+bash bazel/hash_library.sh native '\''antt/lib/native/src'\'' Bits.antt Bool.antt Bridge.antt Compare.antt Decide.antt DivMod.antt Examples.antt Fin.antt Gcd.antt Int.antt Int/Bridge.antt Int/Defs.antt Int/Div.antt Int/Examples.antt Int/Order.antt Int/Parts.antt Int/Ring.antt Int/Universal.antt Laws.antt Lib.antt List.antt Nat.antt Numerals.antt OmegaExamples.antt Rat.antt Rat/Dec.antt Rat/Defs.antt Rat/Examples.antt Rat/FieldLaws.antt Rat/Floor.antt Rat/Frac.antt Rat/LowestTerms.antt Rat/Num.antt Rat/Order.antt Rat/Universal.antt Str.antt
+bash bazel/hash_library.sh collections '\''antt/port/collections/src'\'' AddMonoid.antt Bool.antt BooleanAlgebra.antt BoundedOrder.antt Category.antt Disjoint.antt Embedding.antt Equiv.antt Finset.antt Finsupp.antt Finsupp/Nat.antt Fintype.antt Function.antt Lattice.antt Lib.antt List.antt Logic.antt Multiset.antt Nat.antt Nat/Find.antt Part.antt PartialOrder.antt Quot.antt Set.antt
+bash bazel/hash_library.sh seplogic '\''antt/port/seplogic/src'\'' Bi.antt Bi/Alloc.antt Bi/Assign.antt Bi/Assign/Defs.antt Bi/Assign/Defs/Assigns.antt Bi/BUpd.antt Bi/BUpd/AtPcs.antt Bi/BUpd/AtUra.antt Bi/Basic.antt Bi/Basic/AtOp.antt Bi/Basic/AtPcs.antt Bi/Basic/Defs.antt Bi/Basic/Defs/Entailment.antt Bi/Basic/Defs/Entails.antt Bi/BigOp.antt Bi/Class.antt Bi/Class/Base.antt Bi/Class/Bi.antt Bi/Class/Laws.antt Bi/Class/OverBase.antt Bi/ClassNotation.antt Bi/Classes.antt Bi/Connectives.antt Bi/Connectives/AtOp.antt Bi/Connectives/AtPcs.antt Bi/Connectives/AtUra.antt Bi/Derived.antt Bi/Derived/Defs.antt Bi/Derived/Defs/BiBase.antt Bi/DerivedLaws.antt Bi/DerivedLaws/Defs.antt Bi/DerivedLaws/Defs/BiEntails.antt Bi/DerivedLaws/Entails.antt Bi/DerivedLaws2.antt Bi/DerivedLaws3.antt Bi/FUpd.antt Bi/Instance.antt Bi/Instance/Defs.antt Bi/Instance/Defs/SepProp.antt Bi/Instance/Defs/SepPropCore.antt Bi/Instance/Defs/SepPropMore.antt Bi/Instance/Lemmas.antt Bi/Lift.antt Bi/Lift/Base.antt Bi/Lift/Defs.antt Bi/Lift/Defs/IsFactor.antt Bi/Lift/Defs/Retract.antt Bi/Lift/Defs/SepProp.antt Bi/Lift/Defs/StorableL.antt Bi/Lift/Lemmas.antt Bi/Lift/Storable.antt Bi/Model.antt Bi/Notation.antt Bi/OwnFold.antt Bi/Persistently.antt Bi/Persistently/AtRa.antt Bi/Persistently/AtUra.antt Bi/Region.antt Bi/SProp.antt Bi/SProp/SepProp.antt Bi/Sat.antt Bi/Smoke.antt Bi/Wsat.antt Consistency.antt Consistency/Smoke.antt Lib.antt ProofMode.antt ProofMode/BigOp.antt ProofMode/Classes.antt ProofMode/ClassesMake.antt ProofMode/Expr.antt ProofMode/Instances.antt ProofMode/InstancesFrame.antt ProofMode/InstancesMake.antt ProofMode/InstancesOwn.antt ProofMode/InstancesOwn/IsOp.antt ProofMode/InstancesUpdates.antt ProofMode/Invariants.antt ProofMode/Modalities.antt ProofMode/Modalities/Defs.antt ProofMode/Modalities/Defs/ModalityAction.antt ProofMode/ModalityInstances.antt ProofMode/Region.antt ProofMode/Smoke.antt ProofMode/Tactics.antt ProofMode/Tactics/Apply.antt ProofMode/Tactics/Assumption.antt ProofMode/Tactics/Cases.antt ProofMode/Tactics/Clear.antt ProofMode/Tactics/Combine.antt ProofMode/Tactics/ExFalso.antt ProofMode/Tactics/Exists.antt ProofMode/Tactics/Frame.antt ProofMode/Tactics/Have.antt ProofMode/Tactics/HaveCore.antt ProofMode/Tactics/Induction.antt ProofMode/Tactics/Intro.antt ProofMode/Tactics/LeftRight.antt ProofMode/Tactics/Mod.antt ProofMode/Tactics/ModIntro.antt ProofMode/Tactics/Pure.antt ProofMode/Tactics/Revert.antt ProofMode/Tactics/Specialize.antt ProofMode/Tactics/Split.antt Ra.antt Ra/Auth.antt Ra/Auth/Defs.antt Ra/Auth/Defs/excl_at.antt Ra/Basic.antt Ra/Category.antt Ra/Category/Defs.antt Ra/Category/Defs/RaHom.antt Ra/Category/Defs/UraHom.antt Ra/Category/PEmpty.antt Ra/Category/PUnit.antt Ra/Category/RaCat.antt Ra/Category/UraCat.antt Ra/Cocone.antt Ra/Cocone/Base.antt Ra/Cocone/Defs.antt Ra/Cocone/Defs/CompatibleCocone.antt Ra/Cocone/Defs/ISum.antt Ra/Cocone/Defs/ISumCore.antt Ra/Cocone/Defs/ISumMore.antt Ra/Constructions.antt Ra/Constructions/Defs.antt Ra/Constructions/Defs/Emb.antt Ra/Constructions/Defs/UEmb.antt Ra/Constructions/Opt.antt Ra/Constructions/Prod.antt Ra/Constructions/Sum.antt Ra/Equiv.antt Ra/Equiv/UEmb.antt Ra/IProd.antt Ra/IndexedSum.antt Ra/IndexedSum/Base.antt Ra/IndexedSum/Defs.antt Ra/IndexedSum/Defs/ISum.antt Ra/IndexedSum/Defs/ISumCore.antt Ra/IndexedSum/Defs/ISumMore.antt Ra/IndexedSum/ISumOpt.antt Ra/IndexedSum/Lemmas.antt Ra/Instances.antt Ra/Instances/AsViewRa.antt Ra/Instances/Defs.antt Ra/Instances/Defs/Ag.antt Ra/Instances/Excl.antt Ra/Instances/FinsuppNat.antt Ra/Instances/NatAdd.antt Ra/Instances/OneShot.antt Ra/Pcs.antt Ra/Pcs/Idem.antt Ra/Region.antt Ra/Region/Defs.antt Ra/Region/Defs/Carrier.antt Ra/Region/Defs/KeyMap.antt Ra/Region/Defs/Wb.antt Ra/Share.antt Ra/Share/Defs.antt Ra/Share/Defs/PosShare.antt Ra/Smoke.antt Ra/TreeShare.antt Ra/TreeShare/Base.antt Ra/TreeShare/Defs.antt Ra/TreeShare/Defs/BinTree.antt Ra/TreeShare/Defs/PosShare.antt Ra/TreeShare/Lemmas.antt Ra/Ura.antt Sem.antt Sem/AdequateSem.antt Sem/CallStack.antt Sem/CallStack/Defs.antt Sem/CallStack/Defs/Cfg.antt Sem/CallStack/Defs/Stack.antt Sem/FUpd.antt Sem/Labels.antt Sem/Prog.antt Sem/Prog/Hoare.antt Sem/ProofMode.antt Sem/SmokeFUpd.antt Sem/Wpt.antt Sem/Wpt/Defs.antt Sem/Wpt/Defs/OrdCont.antt Sem/Wpt/Frameable.antt Smoke.antt Util.antt Util/Acc.antt Util/Acc/Option.antt Util/List.antt Util/Minimal.antt Util/Namespace.antt Util/Progress.antt Util/SetAlgebra.antt Util/Smoke.antt
+bash bazel/hash_library.sh RattleIntegers '\''logic/semantics/integers/src'\'' Integer.antt Lib.antt Proofs.antt Proofs/Integer.antt Proofs/Modulo.antt
+bash bazel/hash_library.sh RattleTrees '\''logic/semantics/trees/src'\'' Lib.antt Node.antt Proofs.antt Proofs/Tree.antt Tree.antt Tree/Encoding.antt
+bash bazel/hash_library.sh RattleIeee '\''logic/semantics/ieee/src'\'' Arithmetic.antt Bits.antt Compare.antt Convert.antt Float.antt Lib.antt Round.antt
+bash bazel/hash_library.sh RattleLanguage '\''logic/semantics/language/src'\'' Bits.antt Bytes.antt Floats.antt Layout.antt Layout/Rules.antt Layout/Scalars.antt Layout/Shapes.antt Lib.antt Limits.antt MemoryOp.antt Operators.antt Options.antt Proofs.antt Proofs/Bytes.antt Proofs/Copying.antt Proofs/Copying/Bytes.antt Proofs/Copying/Scalars.antt Proofs/Copying/Shapes.antt Proofs/Copying/Stores.antt Proofs/EveryLayout.antt Proofs/Floats.antt Proofs/Information.antt Proofs/Layout.antt Proofs/Options.antt Proofs/Sizes.antt Proofs/Usable.antt Proofs/Usable/Arrangements.antt Proofs/Usable/Cases.antt Proofs/Usable/Checks.antt Proofs/Usable/Conditions.antt Proofs/Usable/Fields.antt Proofs/Usable/Inputs.antt Proofs/Usable/Layouts.antt Proofs/Usable/Lists.antt Proofs/Usable/NoTag.antt Proofs/Usable/Numbers.antt Proofs/Usable/Plans.antt Proofs/Usable/Sound.antt Proofs/Usable/TagInFront.antt Proofs/Usable/TagInNiche.antt Proofs/Value.antt Syntax.antt Target.antt Types.antt Value.antt
+bash bazel/hash_library.sh RattleTypeCheck '\''logic/guarantees/typecheck/src'\'' Bodies.antt Headers.antt Items.antt Kinds.antt Lib.antt OpenTerms.antt Reports.antt Rvalues.antt Scalars.antt Vectors.antt
+bash bazel/hash_library.sh RattleMemory '\''logic/semantics/memory/src'\'' Lib.antt Memory.antt Proofs.antt Proofs/Memory.antt Result.antt ThreadLocals.antt
+bash bazel/hash_library.sh RattleDenotation '\''logic/semantics/denotation/src'\'' Bulk.antt Constants.antt Context.antt Coroutine.antt Denotation.antt Expressions.antt Intrinsics.antt Lib.antt Operations.antt Platform.antt Program.antt Sha256.antt Tables.antt Vectors.antt
+bash bazel/hash_library.sh RattleMachine '\''logic/semantics/machine/src'\'' Fairness.antt History.antt Lib.antt Machine.antt Proofs.antt Proofs/Fairness.antt Proofs/History.antt Proofs/Messages.antt Proofs/Progress.antt Statics.antt Thread.antt World.antt
+bash bazel/hash_library.sh RattleGuarantees '\''logic/guarantees/src'\'' Calls.antt Crates.antt Guarantee.antt Index.antt Lib.antt Limit.antt Proofs.antt Proofs/Endings.antt Proofs/Termination.antt Proofs/Threads.antt Typed.antt Verified.antt
+bash bazel/hash_library.sh RattleLinuxInputs '\''logic/linux/inputs/src'\'' Inputs.antt Lib.antt
+bash bazel/hash_library.sh RattleAssembly '\''logic/assembly/src'\'' Body.antt Bytes.antt Calls.antt Encoding.antt Floats.antt Forms.antt Lib.antt Machine.antt Mnemonics.antt Mnemonics/Avx512.antt Mnemonics/Floats.antt Mnemonics/General.antt Mnemonics/Places.antt Mnemonics/Registers.antt Mnemonics/Vectors.antt Notation.antt Operands.antt Operations.antt Proofs.antt Proofs/Areas.antt Proofs/Bits.antt Proofs/Fields.antt Proofs/Filling.antt Proofs/Floats.antt Proofs/Lanes.antt Proofs/Masks.antt Proofs/Running.antt Scalar.antt State.antt Vector.antt Wide.antt WideNotation.antt
+bash bazel/hash_library.sh RattleRoutines '\''logic/routines/src'\'' Lib.antt Pointers.antt Tree.antt Verified.antt')
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+exec > bazel-out/k8-fastbuild/bin/bazel/stated_logic.hashes
+cat bazel-out/k8-fastbuild/bin/bazel/compiler_logic.hashes
+bash bazel/hash_library.sh RattleCallTable '\''external/+call_table+call_table/src'\'' Abi/Commands.antt Abi/ElfNumbers.antt Abi/Errno.antt Abi/Flags.antt Abi/Lib.antt Abi/Sysno.antt Abi/Wait.antt Base/Bits.antt Base/Lib.antt Base/Prelude.antt Init.antt Init/Basic.antt Lib.antt Linux/External/Checks.antt Linux/External/Lib.antt Linux/External/Rows.antt Linux/External/Signature.antt Linux/Lib.antt Machine/Interface.antt Machine/Lib.antt Std/BitVec.antt Std/Fin.antt Std/Int.antt Std/Lib.antt Std/List.antt Std/Nat.antt Std/Option.antt
+bash bazel/hash_library.sh RattleLinux '\''logic/linux/calls/src'\'' Attributes.antt Calls.antt Lib.antt Messages.antt Proofs.antt Row.antt Rows.antt SystemCalls.antt Translation.antt Vectored.antt
+bash bazel/hash_library.sh RattleAssertions '\''logic/assertions/src'\'' Algebra.antt Assertion.antt Derived.antt Ghost.antt Lib.antt Quantifiers.antt Shares.antt Views.antt
+bash bazel/hash_library.sh RattleTriples '\''logic/triples/src'\'' Fold.antt Leading.antt Lib.antt Locations.antt Measure.antt Memory.antt Milestones.antt Obligations.antt Outside.antt Permissions.antt Rule.antt State.antt State/Blocks.antt State/Book.antt State/Bytes.antt State/Counting.antt State/Ledger.antt State/Messages.antt State/Reasons.antt State/Roll.antt State/Sleep.antt State/Trace.antt Tests.antt Triple.antt
+bash bazel/hash_library.sh RattleOwnership '\''logic/ownership/src'\'' Alive.antt Atom.antt Builtin.antt Builtin/Simd.antt Ends.antt Formula.antt Formula/Algebras.antt Formula/Binders.antt Formula/Carrying.antt Formula/Forms.antt Lib.antt Lifetime.antt Marking.antt Meaning.antt Model.antt Name.antt Needs.antt Observations.antt Observations/Observing.antt Observations/Tracking.antt Place.antt Place/Alignments.antt Place/Niches.antt Place/OwnTags.antt Place/Pin.antt Proofs.antt Proofs/Lifetime.antt Proofs/Marks.antt References.antt Setting.antt Shift.antt Slice.antt Slice/Masks.antt Source.antt Stage.antt Stored.antt Stored/Marks.antt Stored/Meaning.antt Stored/SameName.antt Stored/Setting.antt Stored/World.antt Tokens.antt Values.antt Word.antt
+bash bazel/hash_library.sh RattleSpecs '\''logic/specs/src'\'' Accounts.antt Ambient.antt Bounds.antt Contract.antt Crate.antt Exports.antt Exports/OneTriple.antt Forms.antt Forms/Constants.antt Forms/Debts.antt Forms/Facts.antt Forms/Header.antt Forms/Needs.antt Forms/Picking.antt Lib.antt Loading.antt Markers.antt Marking.antt Objects.antt Owing.antt Proofs.antt Proofs/Bounds.antt Proofs/Observed.antt Proofs/ObservedAtLevels.antt Proofs/SepAssertion.antt Proofs/SepDerived.antt Proofs/SepFold.antt Proofs/SepGhost.antt Proofs/SepLeads.antt Proofs/SepMilestones.antt Proofs/SepObtaining.antt Proofs/SepOperationsLedger.antt Proofs/SepQuantifiers.antt Proofs/SepRule.antt Proofs/SepScript.antt Proofs/SepStateRoll.antt Proofs/SepTriple.antt Proofs/SepTripleStarting.antt Proofs/SepWeaken.antt Proofs/Spec.antt Proofs/TypesAlive.antt Proofs/TypesStoredWorld.antt Proofs/Updates.antt Runtime.antt Spec.antt Steps.antt SystemCalls.antt Tables.antt Termination.antt ThisTarget.antt Thread.antt Threads.antt Weakening.antt Witness.antt
+bash bazel/hash_library.sh RattleLinuxSignatures '\''logic/linux/signatures/src'\'' Commands.antt Lib.antt Shapes.antt Signatures.antt
+bash bazel/hash_library.sh RattleDescriptions '\''logic/descriptions/src'\'' Callable.antt Calls.antt Changing.antt Clauses.antt Crate.antt DataType.antt Derived.antt Function.antt Futures.antt Generics.antt Generics/Any.antt Generics/ByLifetimes.antt Generics/Ending.antt Generics/Family.antt Generics/GenericMethod.antt Generics/Groups.antt Generics/Hiding.antt Generics/Picked.antt Generics/Promise.antt Heads.antt Io.antt Io/Codec.antt Io/Inputs.antt Io/Known.antt Io/Launched.antt Io/Models.antt Io/Owning.antt Io/Sessions.antt Io/Started.antt Io/Tokens.antt Lib.antt Linking.antt Linking/Builtins.antt Linking/Constant.antt Linking/Crates.antt Linking/Finding.antt Linking/Goals.antt Linking/HostFacts.antt Linking/Main.antt Linking/Marking.antt Linking/Parts.antt Linking/ReadOnly.antt Linking/Refinement.antt Linking/Sorting.antt Linking/Starts.antt Locking.antt Mode.antt Pointers.antt Program.antt Proofs.antt Proofs/IoModels.antt Prototype.antt Reader.antt Rings.antt Rows.antt Spec.antt ThreadLocal.antt Tuple.antt Use.antt Variance.antt
+bash bazel/hash_library.sh RattleGenerated '\''logic/generated/src'\'' Copying.antt Granted.antt Guards.antt Instances.antt Lib.antt Linking.antt Logic.antt Logic/Claims.antt Logic/Conditions.antt Logic/Constants.antt Logic/Contents.antt Logic/Drops.antt Logic/Families.antt Logic/Lifetimes.antt Logic/Marked.antt Logic/Members.antt Logic/OneTriple.antt Logic/Opaque.antt Logic/Shown.antt Logic/Special.antt Logic/Specs.antt Logic/Stages.antt Logic/Types.antt Logic/Types/Code.antt Logic/Types/Forms.antt Logic/Types/Ghosts.antt Logic/Types/Invariants.antt Logic/Types/Kept.antt Logic/Types/Markers.antt Logic/Types/Pointers.antt Logic/Types/Rules.antt Logic/Types/Signatures.antt Logic/Types/Values.antt Marking.antt Never.antt PointerMethods.antt Prelude.antt Prelude/Acquiring.antt Prelude/Allowed.antt Prelude/CallNames.antt Prelude/Locks.antt Prelude/Raising.antt Prelude/Runs.antt Prelude/TotalIf.antt Prelude/Triples.antt Proofs.antt Proofs/FirstValues.antt Ranges.antt Rules.antt Source.antt Source/Claims.antt Source/Code.antt Source/Data.antt Source/Families.antt Source/Functions.antt Source/Futures.antt Source/GenericMethods.antt Source/Generics.antt Source/Lifetimes.antt Source/Main.antt Source/MethodRules.antt Source/Pointers.antt Source/Traits.antt Source/Types.antt StatedFacts.antt Statics.antt Statics/Cells.antt Statics/Constants.antt Statics/FirstValues.antt Statics/Integers.antt Statics/Laws.antt Statics/Shape.antt Tables.antt Terms.antt
+bash bazel/hash_library.sh RattleSep '\''logic/sep/src'\'' Adequate.antt Adequate/Books.antt Adequate/Calls.antt Adequate/Count.antt Adequate/Endless.antt Adequate/Excuses.antt Adequate/Fair.antt Adequate/Findings.antt Adequate/Limits.antt Adequate/Machine.antt Adequate/Mirror.antt Adequate/Plans.antt Adequate/Pool.antt Adequate/Runs.antt Adequate/Seats.antt Adequate/Settled.antt Adequate/Sleepers.antt Adequate/Thread.antt Adequate/Traps.antt Adequate/Watching.antt Assertion.antt Conclusion.antt Cost.antt Derived.antt Fold.antt Ghost.antt Lib.antt Measure.antt Memory.antt Milestones.antt Obtaining.antt Operations.antt Operations/Algebra.antt Operations/Allocation.antt Operations/Atomics.antt Operations/Attributes.antt Operations/Blocking.antt Operations/BufferLists.antt Operations/Fields.antt Operations/Ledger.antt Operations/Ledger/Handing.antt Operations/Ledger/Joining.antt Operations/Ledger/Settling.antt Operations/Messages.antt Operations/Plain.antt Operations/Provenance.antt Operations/Reasons.antt Operations/Reports.antt Operations/Requests.antt Operations/SeqCst.antt Operations/SystemCalls.antt Operations/ThreadLocals.antt Outside.antt Place.antt Places.antt Places/Aggregates.antt Places/Agreement.antt Places/Alignments.antt Places/Arrays.antt Places/BareTags.antt Places/Fields.antt Places/Floats.antt Places/Laws.antt Places/Layouts.antt Places/Niches.antt Places/Offsets.antt Places/OwnTags.antt Places/Padding.antt Places/Plans.antt Places/Restricted.antt Places/Runs.antt Places/Shapes.antt Places/Structs.antt Places/Typing.antt Places/Variants.antt Places/Vectors.antt Proofs.antt Proofs/Adequacy.antt Proofs/Claim.antt Proofs/Closing.antt Proofs/Elements.antt Proofs/FairRuns.antt Proofs/Floats.antt Proofs/Fold.antt Proofs/Ieee.antt Proofs/Ieee/Bits.antt Proofs/Ieee/Chain.antt Proofs/Ieee/Class.antt Proofs/Ieee/Compare.antt Proofs/Ieee/Digits.antt Proofs/Ieee/Exact.antt Proofs/Ieee/Fields.antt Proofs/Ieee/Fits.antt Proofs/Ieee/Kept.antt Proofs/Ieee/Monotone.antt Proofs/Ieee/Nan.antt Proofs/Ieee/Nearest.antt Proofs/Ieee/Numbers.antt Proofs/Ieee/Order.antt Proofs/Ieee/Results.antt Proofs/Ieee/Signs.antt Proofs/Leads.antt Proofs/MainThread.antt Proofs/Model.antt Proofs/OneStep.antt Proofs/Operators.antt Proofs/OrdinaryRuns.antt Proofs/OrdinarySteps.antt Proofs/Possible.antt Proofs/Predicates.antt Proofs/Requests.antt Proofs/Rule.antt Proofs/Runs.antt Proofs/Sleepers.antt Proofs/Solution.antt Proofs/Totality.antt Proofs/Units.antt Proofs/Waking.antt Proofs/Wanted.antt Proofs/Weaken.antt Quantifiers.antt Rule.antt Script.antt Signature.antt State.antt State/Accessing.antt State/Addresses.antt State/Ages.antt State/Allocating.antt State/Blocks.antt State/Blocks/Exposing.antt State/Book.antt State/Buffers.antt State/Bytes.antt State/Calls.antt State/Cells.antt State/Ending.antt State/Finding.antt State/Fresh.antt State/Halves.antt State/Heap.antt State/Initial.antt State/Interpretation.antt State/Locals.antt State/Log.antt State/Messages.antt State/Model.antt State/Roll.antt State/Setbacks.antt State/Sleep.antt State/Spans.antt State/Steps.antt State/Threads.antt State/Trace.antt State/Values.antt State/Wait.antt State/Word.antt Statements.antt Statements/Accesses.antt Statements/Aligned.antt Statements/Constants.antt Statements/Control.antt Statements/Conversions.antt Statements/Copies.antt Statements/Effects.antt Statements/Expressions.antt Statements/Features.antt Statements/Floats.antt Statements/Known.antt Statements/LaneAccesses.antt Statements/Lanes.antt Statements/Loops.antt Statements/Offsets.antt Statements/Operan
+~~~ said_dialect.txt
+
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+ERROR: /rattle/rattle/neu/clones_rust/BUILD.bazel:4:15: Checking the theorem of //neu/clones_rust:clones_rust failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //neu/clones_rust:clones_rust) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name clones_rust --output bazel-out/k8-fastbuild/bin/neu/clones_rust/clones_rust.theorem --threads 12 --logic-hashes ... (remaining 99 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `names-v_id-valid_id` has goals that its tactic doesn't prove
+ --> neu/clones_rust/src/names.rt:8:5
+8 |     pub fn valid_id(id: &str) -> bool
+
+error: `names-a_id-valid_id` has goals that its tactic doesn't prove
+17 |     pub fn valid_id(id: &str) -> bool
+
+found 2 errors
+Target //neu/clones_rust:clones_rust failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+ERROR: Build did NOT complete successfully
+
+~~~ said_off_by_one.txt
+
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+ERROR: /rattle/rattle/neu/base/bytes_broken/BUILD.bazel:4:15: Checking the theorem of //neu/base/bytes_broken:bytes failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //neu/base/bytes_broken:bytes) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name bytes --output bazel-out/k8-fastbuild/bin/neu/base/bytes_broken/bytes.theorem --threads 12 --logic-hashes ... (remaining 99 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `number_at` has goals that its tactic doesn't prove
+31 | pub fn number_at(bytes: &[u8], at: usize, width: usize, big: bool) -> Option<u32>
+
+found 1 error
+Target //neu/base/bytes_broken:bytes failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+ERROR: Build did NOT complete successfully
+
+~~~ said_table.txt
+
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+exec > bazel-out/k8-fastbuild/bin/bazel/linux_logic.hashes
+cat bazel-out/k8-fastbuild/bin/bazel/logic.hashes
+bash bazel/hash_library.sh RattleLinuxHost '\''logic/linux/host/src'\'' Attributes.antt Host.antt Lib.antt Lists.antt Loading.antt Messages.antt Parameters.antt Proofs.antt Queues.antt Statics.antt')
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+cp -RL bazel-out/k8-fastbuild/bin/bazel/checked_logic/. bazel-out/k8-fastbuild/bin/bazel/checked_linux_logic
+chmod -R u+w bazel-out/k8-fastbuild/bin/bazel/checked_linux_logic
+exec bazel-out/k8-fastbuild/bin/rattle "$@"' '' logic --crate-name checked_linux_logic --output bazel-out/k8-fastbuild/bin/bazel/checked_linux_logic --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/linux_logic.hashes --logic 'std=antt/lib/src' --logic 'native=antt/lib/native/src' --logic 'collections=antt/port/collections/src' --logic 'seplogic=antt/port/seplogic/src' --logic 'RattleIntegers=logic/semantics/integers/src' --logic 'RattleTrees=logic/semantics/trees/src' --logic 'RattleIeee=logic/semantics/ieee/src' --logic 'RattleLanguage=logic/semantics/language/src' --logic 'RattleTypeCheck=logic/guarantees/typecheck/src' --logic 'RattleMemory=logic/semantics/memory/src' --logic 'RattleDenotation=logic/semantics/denotation/src' --logic 'RattleMachine=logic/semantics/machine/src' --logic 'RattleGuarantees=logic/guarantees/src' --logic 'RattleLinuxInputs=logic/linux/inputs/src' --logic 'RattleAssembly=logic/assembly/src' --logic 'RattleRoutines=logic/routines/src' --logic 'RattleCallTable=external/+call_table+call_table/src' --logic 'RattleLinux=logic/linux/calls/src' --logic 'RattleAssertions=logic/assertions/src' --logic 'RattleTriples=logic/triples/src' --logic 'RattleOwnership=logic/ownership/src' --logic 'RattleSpecs=logic/specs/src' --logic 'RattleLinuxSignatures=logic/linux/signatures/src' --logic 'RattleDescriptions=logic/descriptions/src' --logic 'RattleGenerated=logic/generated/src' --logic 'RattleSep=logic/sep/src' --logic 'RattleTypes=logic/types/src' --logic 'RattleContracts=logic/contracts/src' --logic 'RattleStatements=logic/statements/src' --logic 'RattleCoroutines=logic/coroutines/src' --logic 'RattleTyping=logic/typing/src' --logic 'RattleFutures=logic/futures/src' --logic 'RattleGlue=logic/glue/src' --logic 'reals=antt/lib/reals/src' --logic 'RattleFloats=logic/floats/src' --logic 'RattleForeign=logic/foreign/src' --logic 'RattleSwapping=logic/swapping/src' --logic 'text=antt/lib/native-text/src' --logic 'RattleChecker=logic/checker/src' --logic 'RattleLinuxDescriptors=logic/linux/descriptors/src' --logic 'RattleReordering=logic/reordering/src' --logic 'RattleLinuxHost=logic/linux/host/src')
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+
+~~~ said_texts.txt
+
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+Target //neu/programs/texts:texts up-to-date:
+
+~~~ said_vectorcraft.txt
+
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+
+~~~ said_what_41_changes.txt
+diff -r neu/programs/vector/proofs/Guarantee.antt neu/programs/vector41/proofs/Guarantee.antt
+14c14
+<   ensures = λ status _. status ≡ 40;
+---
+>   ensures = λ status _. status ≡ 41;
+diff -r neu/programs/vector/src/main.rt neu/programs/vector41/src/main.rt
+7c7
+<     ensures { result ≡ 40 }
+---
+>     ensures { result ≡ 41 }
+
+~~~ said_wrong41.txt
+
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+# Runner: processwrapper-sandbox
+ERROR: /rattle/rattle/neu/programs/vector41/BUILD.bazel:3:14: Checking the theorem of //neu/programs/vector41:vector failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //neu/programs/vector41:vector) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name vector --output bazel-out/k8-fastbuild/bin/neu/programs/vector41/vector.theorem --threads 12 --logic-hashes ... (remaining 99 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `main` has goals that its tactic doesn't prove
+ --> neu/programs/vector41/src/main.rt:6:1
+6 | fn main() -> u8
+
+found 1 error
+# Runner: processwrapper-sandbox
+Target //neu/programs/vector41:vector failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+ERROR: Build did NOT complete successfully
+
+~~~ steps_anicraft.tsv
+
+~~~ steps_back.tsv
+
+~~~ steps_broken.tsv
+
+~~~ steps_clones.tsv
+
+~~~ steps_contract.tsv
+
+~~~ steps_core.tsv
+
+~~~ steps_dialect.tsv
+
+~~~ steps_off_by_one.tsv
+
+~~~ steps_table.tsv
+
+~~~ steps_texts.tsv
+
+~~~ steps_vectorcraft.tsv
+
+~~~ steps_wrong41.tsv
+
+круг 12 закончен в 17:13:29 UTC
