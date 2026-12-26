@@ -1,0 +1,53 @@
+коммит 9ff9bf369f8250e05c68a09e8603ec0aa0fdec51
+прогон 51876346830
+model name	: AMD EPYC 9V74 80-Core Processor
+4
+Docker version 29.4.2, build 055a478
+Python 3.13.18
+2026-12-26T01:17:58Z
+образ libs sha256:ddda0c27988a39e8a6224f1ddd52e1f0fee4aed21ec21b39cef55846ea82941d
+образ orig sha256:6bda2cdfdb6a27c585a52f92bd9bdbb0909ee9933f5e271456c52cec7cabda00
+Python 3.13.18
+cbor2==5.9.0 click==8.5.1 colorama==0.4.6 docutils==0.23.2 pip==26.2.2 PyYAML==6.0.5 ruamel.yaml==0.19.1 six==1.17.0 starlark==0.5.0 tabulate==0.10.0 termcolor==3.4.0 tomli==2.5.0 tomlkit==0.15.3 u-msgpack-python==2.9.0 
+/usr/local/bin/shyaml
+/usr/local/bin/cfn-flip
+/usr/local/bin/remarshal
+/usr/local/bin/yamale
+/usr/local/bin/csvtomd
+/usr/local/bin/jtbl
+/usr/local/bin/ydiff
+/usr/local/bin/rst-lint
+модули импортируются
+папки: gha_out/onion01_build gha_out/onion01_join1 gha_out/onion01_join2
+build-mixed-r3-3-jtbl 1 {'wrap-cols-bare': 1} не повторилось 0
+build-yaml-r1-1-remarshal 5 {'cli/hidden-indent-json': 1, 'cli/hidden-expand-aliases': 1, 'preserve/json-p': 1, 'cli/hidden-yaml-indent': 1, 'cli/hidden-if-of': 1} не повторилось 0
+build-yaml-r1-3-cfn-flip 1 {'join/userdata-base64': 1} не повторилось 0
+build-yaml-r2-3-yamale 2 {'alias/integer-name-valid': 1, 'alias/class-name-valid': 1} не повторилось 0
+build-yaml-r2-4-remarshal 1 {'cli/hidden-if-of': 1} не повторилось 0
+build-yaml-r3-2-yamale 1 {'base/schema-list-top-min-err': 1} не повторилось 0
+scratch-cfn-flip-r1 26 {'tags/all-plain': 1, 'rnd/yaml-no-flip-y': 3, 'rnd/json-default': 3, 'flip/-o-yaml-on-yaml-err': 1, 'join/userdata-long-lines': 1, 'scalar/multiline-double-quote': 1, 'join/getatt': 1, 'rnd/json-y': 1, 'rnd/yaml-to-json': 1, 'str/nine-newlines-plain': 1, 'clean/join-number-kept': 1, 'scalar/yaml-timestamp-json': 1, 'join/userdata-base64': 1, 'flip/j-then-y-last-wins': 1, 'join/novalue-single': 1, 'rnd/json-clean': 1, 'clean/join-dollar': 1, 'rnd/json-clean-long': 1, 'str/newline-short': 1, 'clean/join-string-parts': 1, 'join/number-part': 1, 'scalar/yaml-date-key-err': 1} не повторилось 0
+scratch-csvtomd-r1 3 {'err-empty-input': 1, 'err-pad-neg': 1, 'err-dash-with-file': 1} не повторилось 0
+scratch-jtbl-r1 62 {'combo-dokuwiki-truncate': 1, 'out-dokuwiki': 1, 'gen-array-r-cols': 2, 'json-empty-object': 1, 'gen-jsonl-dt': 1, 'gen-array-plain-cols': 9, 'wrap-cols-bare': 1, 'gen-array-plain': 4, 'gen-obj-q-cols': 1, 'gen-jsonl-plain': 3, 'gen-jsonl-d-cols': 1, 'gen-obj-tf': 1, 'gen-jsonl-plain-cols': 4, 'gen-jsonl-t-cols': 1, 'rotate-empty-array': 1, 'err-quiet-empty': 1, 'gen-array-d': 1, 'gen-obj-dn': 1, 'gen-jsonl-Hn': 1, 'gen-jsonl-d': 1, 'rotate-cols-30-long': 1, 'out-fancy-long-key': 1, 'gen-array-q-cols': 1, 'out-markdown-newline': 1, 'gen-jsonl-dn': 1, 'gen-obj-f-cols': 1, 'rotate-scalars': 1, 'wrap-cols-zero': 1, 'wrap-truncate-fancy': 1, 'gen-array-nd': 1, 'gen-array-nm': 1, 'gen-array-nr': 1, 'gen-array-f': 1, 'gen-array-mr': 1, 'gen-array-rd': 1, 'gen-obj-r': 1, 'gen-obj-dm': 1, 'gen-array-tq': 1, 'wrap-truncate-nested': 1, 'err-spaces-only': 1, 'gen-array-rH': 1, 'json-array-empty-objects': 1, 'err-empty-stdin': 1, 'wrap-cols-20': 1, 'json-newline-in-value': 1} не повторилось 0
+scratch-remarshal-r1 13 {'cli/hidden-indent-json': 1, 'cli/hidden-expand-aliases': 1, 'indent/json-2': 1, 'preserve/json-p': 1, 'cli/hidden-yaml-indent': 1, 'sl/iso-date-yaml': 1, 'date/yaml-aware-msgpack': 1, 'yaml/starlark-bytes-err': 1, 'starlark/date-helper': 1, 'cli/missing-input-format-err': 1, 'yaml/alias-keep': 1, 'sl/bytes-roundtrip': 1, 'cli/hidden-if-of': 1} не повторилось 0
+scratch-rst-lint-r1 3 {'prolog-bad-directive': 1, 'err-binary-not-utf8': 1, 'prolog-json-errors': 1} не повторилось 0
+scratch-shyaml-r1 2 {'type/custom-tag-y': 1, 'type/int-key-err': 1} не повторилось 0
+scratch-yamale-r1 28 {'base/schema-list-top-min-err': 1, 'exclude/verbose-valid': 1, 'base/include-undefined-err': 1, 'map/values-err': 1, 'base/schema-syntax-err': 1, 'subset/err': 1, 'dir/path-missing-err': 1, 'map/not-map-err': 1, 'ip/err': 1, 'ip/cidr-quirk-valid': 1, 'rnd/file+include/err': 1, 'base/strict-nested-err': 1, 'base/schema-empty-err': 1, 'base/parser-unknown-err': 1, 'regex/bad-pattern-err': 1, 'dir/default-path': 1, 'base/data-two-docs-second-err': 1, 'alias/integer-name-valid': 1, 'base/data-two-docs-valid': 1, 'base/schema-nonconst-arg-err': 1, 'regex/alternatives-valid': 1, 'str/matches-multiline-err': 1, 'list/bare-name-quirk-valid': 1, 'base/data-yaml-broken-err': 1, 'base/schema-plain-string-err': 1, 'str/required-string-false-quirk-err': 1, 'list/not-list-err': 1, 'alias/class-name-valid': 1} не повторилось 0
+scratch-ydiff-r1 31 {'gen-sbs-c-always-p-cat-theme-dark': 1, 'err-width-not-int': 1, 'gen-sbs-c-always-p-cat-w-nowrap': 1, 'sbs-crlf': 1, 'gen-sbs-c-always-p-cat-w': 4, 'gen-sbs-c-always-p-cat-w-t': 2, 'gen-uni-c-always-p-cat-u': 4, 'err-width-equals-form': 1, 'sbs-explicit-s-w20': 1, 'uni-rename-only': 1, 'sbs-w-negative-auto': 1, 'gen-sbs-c-always-p-cat': 1, 'sbs-only-in': 1, 'gen-sbs-c-always-p-cat-w-theme-default': 1, 'sbs-long-line-w20': 1, 'sbs-theme-light': 1, 'sbs-blank-context-line': 1, 'gen-sbs-c-always-p-cat-nowrap': 1, 'err-bad-hunk-meta': 1, 'err-tab-zero-with-tab': 1, 'uni-binary': 1, 'sbs-no-eol-inside': 1, 'gen-sbs-c-always-p-cat-w-nowrap-theme-light': 1, 'gen-uni-c-always-p-cat-u-t-theme-default': 1} не повторилось 0
+join-D3-adapter-r1 2 {'apart': 2} не повторилось 0
+join-D3-body-r1 2 {'apart': 2} не повторилось 0
+join-D6-adapter-r1 2 {'files': 1, 'skipped': 1} не повторилось 0
+join-D6-body-r1 1 {'files': 1} не повторилось 0
+join-Y4-adapter-r1 2 {'allowed': 1, 'unreadable': 1} не повторилось 0
+join-Y4-body-r1 1 {'unreadable': 1} не повторилось 0
+join-Y5-body-r1 1 {'unreadable': 1} не повторилось 0
+join-D3-adapter-r2 2 {'apart': 2} не повторилось 0
+join-D3-adapter-r3 2 {'apart': 2} не повторилось 0
+join-D3-body-r2 2 {'apart': 2} не повторилось 0
+join-D3-body-r3 2 {'apart': 2} не повторилось 0
+join-D6-adapter-r2 2 {'files': 1, 'skipped': 1} не повторилось 0
+join-D6-adapter-r3 3 {'files': 1, 'skipped': 1, 'far': 1} не повторилось 0
+join-D6-body-r2 1 {'files': 1} не повторилось 0
+join-D6-body-r3 4 {'edge': 2, 'files': 1, 'far': 1} не повторилось 0
+join-Y3-body-r3 2 {'mixed': 1, 'merge': 1} не повторилось 0
+join-Y4-adapter-r2 1 {'unreadable': 1} не повторилось 0
+join-Y5-body-r2 1 {'unreadable': 1} не повторилось 0
