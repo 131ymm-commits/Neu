@@ -97,5 +97,39 @@
    "schema.yaml": "body: str()\n",
    "data.yaml": "body: {run: make}\n"
   }
+ },
+ {
+  "прогон": "gha_out/onion01_sonnet/haiku/runs/join-Y5-otherbody-r1.json.xz",
+  "случай": "080",
+  "программа": "cfn-flip",
+  "аргументы": [
+   "-j",
+   "stack.yaml"
+  ],
+  "вход": null
+ },
+ {
+  "прогон": "gha_out/onion01_sonnet/haiku/runs/join-Y4-otherbody-r1.json.xz",
+  "случай": "090",
+  "программа": "cfn-flip",
+  "аргументы": [
+   "stack.json"
+  ],
+  "вход": null
+ },
+ {
+  "прогон": "gha_out/onion01_sonnet/haiku/runs/join-Y3-otherbody-r1.json.xz",
+  "случай": "018",
+  "программа": "yamale",
+  "аргументы": [
+   "-s",
+   "schema.yaml",
+   "data.yaml"
+  ],
+  "вход": null,
+  "файлы": {
+   "schema.yaml": "body: str()\n",
+   "data.yaml": "body: {run: make}\n"
+  }
  }
 ]
