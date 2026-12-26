@@ -91,6 +91,12 @@ def needs():
     same(N.main_code([one('read', s=40), one('write', s=60)]), 'write', 'главный код'); near(N.agree(a, b, ix, 'yaml')['согласие'], 0, 'согласие по главному коду'); near(N.agree(a, b, ix, 'разные')['согласие'], 1, 'согласие, второй набор'); same(N.entries(a, ix, 'yaml'), [('C001.1', 'shyaml', 'yaml-in', 'read many'), ('C002.1', 'remarshal', 'toml', 'toml dates'), ('C003.1', 'yamale', 'check', 'need')], 'нужды без ухода')
     key = {'N001': ['C001.1', 'shyaml', 'yaml-in'], 'N002': ['C002.1', 'remarshal', 'toml'], 'N003': ['пересказ C001.1', 'yamale', 'yaml-in'], 'N004': ['чужая C501.1', 'yamale', 'diff-in'], 'N005': ['C003.1', 'yamale', 'check']}
     s = N.strict([['N001', 'N002'], ['N001', 'N003'], ['N005', 'N004']], key, a, ix, 'yaml'); same((s['нужд'], s['строк']), (2, 110.0), 'строгие группы'); near(s['доля'], 110 / 150, 'строго, доля'); same(N.nose([['N001', 'N003'], ['N005', 'N004']], key), {'пересказов': 1, 'найдено': 1, 'чужих': 1, 'чужих в группах': 1}, 'чутьё'); same(N.nose([['N001'], ['N003']], key)['найдено'], 0, 'чутьё, порознь')
+    with tempfile.TemporaryDirectory() as t:                     # приговоры проверяющего: группа устояла, если после него остались две программы
+        for d in ('groups', 'verify'): os.mkdir(f'{t}/{d}')
+        put = lambda f, x: json.dump(x, open(f'{t}/{f}', 'w')); put('groups/key.json', {'A-yaml': key}); put('verify/key.json', {'A-yaml': {'G01': ['группа', ['N001', 'N002', 'N004']], 'G02': ['обманка', ['N001', 'N005']], 'G03': ['группа', ['N002', 'N005']]}})
+        say = lambda *h: {'holds': list(h[0]), 'unsure': list(h[1]) if len(h) > 1 else [], 'why': ''}; put('verify/A-yaml.json', {'G01': say(['N001', 'N002', 'N004']), 'G02': say(['N001', 'N005']), 'G03': say(['N002'], ['N005'])}); v = N.verdicts('A-yaml', 'yaml', 'A', {'A': a}, ix, t)
+        same((v['групп'], v['устояло групп'], v['обманок'], v['обманок устояло'], v['чужих нужд в группах'], v['чужих устояло']), (2, 1, 1, 1, 1, 1), 'приговоры'); same((v['низ']['нужд'], v['низ']['строк'], v['верх']['нужд'], v['верх']['строк']), (2, 110.0, 3, 110.0), 'приговоры, доли')
+        put('verify/A-yaml.json', {'G01': say(['N001']), 'G02': say([]), 'G03': say([], ['N002', 'N005'])}); v = N.verdicts('A-yaml', 'yaml', 'A', {'A': a}, ix, t); same((v['устояло групп'], v['обманок устояло'], v['чужих устояло'], v['низ']['строк'], v['верх']['строк']), (0, 0, 0, 0, 50.0), 'приговоры, отказ')
 
 
 if __name__ == '__main__': history(); script(); lines(); labels(); needs(); print('проверок прошло', n)

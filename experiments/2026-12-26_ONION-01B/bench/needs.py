@@ -2,6 +2,8 @@
 Объём перемены - добавленные непустые строки; доли нужд внутри перемены назвал читатель.
 Запуск: python3 needs.py счёт ВЫХОД.json МЕТКИ INDEX.json [ГРУППЫ]     широкий край, согласие; с папкой групп - и строгий
         python3 needs.py списки ВЫХОД МЕТКИ INDEX.json [ПОДЛОЖЕННЫЕ.json]   списки для поиска одинаковых нужд
+        python3 needs.py сверка ВЫХОД МЕТКИ INDEX.json ГРУППЫ ИСТОРИЯ   предложенные группы вместе с самими правками - проверяющему
+        python3 needs.py строго ВЫХОД.json МЕТКИ INDEX.json LABELS   доля после сверки
         python3 needs.py образцы МЕТКИ INDEX.json      какие нужды пересказать для проверки чутья (по сиду)"""
 import collections, glob, json, os, random, sys
 
@@ -61,6 +63,20 @@ def lists(out, labels, index, planted):
     json.dump(key, open(f'{out}/key.json', 'w'), ensure_ascii=False, indent=0)
 
 
+def verify(out, labels, index, folder, hist):
+    """Списки для проверяющего: группы искателя и шесть обманок (две нужды одного дела из разных программ, которые искатель вместе не поставил), вперемешку; следом - сами правки.
+    Пересказы убраны: правок у них нет. Чужие нужды остаются со своими правками. Ключ - отдельно: что в списке обманка."""
+    key = json.load(open(folder + '/key.json')); real = {}; diff = {x['id']: T.show(x) for v in T.changes(hist).values() for x in v}
+    for r, g in LISTS:
+        name = f'{r}-{short(g)}'; k = key[name]; rng = random.Random(f'{SEED}/сверка/{name}'); line = {x.split(' | ')[0]: x.split(' | ', 3) for x in open(f'{folder}/{name}.txt').read().splitlines()}; true = lambda n: not k[n][0].startswith('пересказ'); prog = lambda n: line[n][1]
+        rows = [(x['need'], [n for n in x['members'] if true(n)]) for x in json.load(open(f'{folder}/{name}.json'))]; rows = [(w, m) for w, m in rows if len({prog(n) for n in m}) >= 2]; near = {frozenset((a, b)) for _, m in rows for a in m for b in m}
+        pairs = [(a, b) for a in line for b in line if a < b and true(a) and true(b) and not k[a][0].startswith('чужая') and not k[b][0].startswith('чужая') and line[a][2] == line[b][2] and prog(a) != prog(b) and frozenset((a, b)) not in near]
+        both = [('группа', w, m) for w, m in rows] + [('обманка', line[a][3], [a, b]) for a, b in rng.sample(pairs, 6)]; rng.shuffle(both); ch = lambda n: k[n][0].replace('чужая ', '').split('.')[0]; real[name] = {f'G{i:02d}': [kind, m] for i, (kind, _, m) in enumerate(both, 1)}
+        text = '\n\n'.join(f'G{i:02d} | {w}\n' + '\n'.join(f'  {n} | {prog(n)} | {ch(n)} | {line[n][3]}' for n in m) for i, (_, w, m) in enumerate(both, 1)); used = sorted({ch(n) for _, _, m in both for n in m})
+        open(f'{out}/{name}.txt', 'w').write('GROUPS\n\n' + text + '\n\nCHANGES\n\n' + '\n\n'.join(diff[c] for c in used) + '\n'); print(name, 'групп', len(rows), 'обманок 6, перемен', len(used), 'знаков', os.path.getsize(f'{out}/{name}.txt'))
+    json.dump(real, open(f'{out}/key.json', 'w'), ensure_ascii=False, indent=0)
+
+
 def strict(groups, key, labels, index, group):
     """groups: проверенные группы списка [[номера]]. Объём - все копии нужды; группа считается, если в ней хотя бы две программы набора."""
     src = sum(len(T.filled(t.split('\n'))) for p in T.JOBS['кому нужно'][group]['программы'] for t in T.original(p).values()); total = sum(index[i][4] for i in labels if index[i][0] == group); took = {}
@@ -80,9 +96,25 @@ def nose(groups, key):
     twins = [v[0] for v in key.values() if v[0].startswith('пересказ')]; alien = [v[0] for v in key.values() if v[0].startswith('чужая')]; return {'пересказов': len(twins), 'найдено': sum(bool(where[t] & where[t.split(' ')[1]]) for t in twins), 'чужих': len(alien), 'чужих в группах': sum(bool(where[t]) for t in alien)}
 
 
+def verdicts(name, group, reader, labels, index, folder):
+    """Приговоры проверяющего по одному списку: строгая доля (низ - только holds, верх - вместе с unsure), сколько обманок и чужих нужд он пропустил."""
+    key = json.load(open(folder + '/groups/key.json'))[name]; real = json.load(open(folder + '/verify/key.json'))[name]; said = json.load(open(f'{folder}/verify/{name}.json')); assert set(said) == set(real), set(real) ^ set(said)
+    for q, v in said.items(): assert set(v['holds']) | set(v['unsure']) <= set(real[q][1]), q
+    own = lambda n: key[n][0].replace('чужая ', '').split('.')[0]; two = lambda m: len({index[own(n)][1] for n in m}) >= 2; prop = {q: v for q, v in real.items() if v[0] == 'группа'}; dec = {q: v for q, v in real.items() if v[0] == 'обманка'}
+    low = [said[q]['holds'] for q in prop]; high = [said[q]['holds'] + said[q]['unsure'] for q in prop]; al = [n for _, m in prop.values() for n in m if key[n][0].startswith('чужая')]
+    return {'групп': len(prop), 'устояло групп': sum(map(two, low)), 'низ': strict(low, key, labels[reader], index, group), 'верх': strict(high, key, labels[reader], index, group), 'обманок': len(dec), 'обманок устояло': sum(two(said[q]['holds']) for q in dec),
+            'чужих нужд в группах': len(al), 'чужих устояло': sum(n in said[q]['holds'] for q, (_, m) in prop.items() for n in m if key[n][0].startswith('чужая') and two(said[q]['holds']))}
+
+
 def main():
     what, *a = sys.argv[1:]; folder, idx = (a[0], a[1]) if what == 'образцы' else (a[1], a[2]); index = json.load(open(idx)); labels = {r: load(folder, r) for r in 'AB'}; assert set(labels['A']) == set(labels['B']) == set(index)
     if what == 'образцы': return print(json.dumps(samples(labels, index), ensure_ascii=False, indent=1))
+    if what == 'сверка': os.makedirs(a[0], exist_ok=True); return verify(a[0], labels, index, a[3], a[4])
+    if what == 'строго':
+        out = {}
+        for r, g in LISTS:
+            n = f'{r}-{short(g)}'; v = out[n] = verdicts(n, g, r, labels, index, a[3]); print(n, 'групп', v['групп'], 'устояло', v['устояло групп'], '| доля', *[f'{100 * v[k]["доля"]:.1f} = {v[k]["в размерах"]:.2f} размера' for k in ('низ', 'верх')], '| обманок', v['обманок устояло'], 'из', v['обманок'], '| чужих', v['чужих устояло'], 'из', v['чужих нужд в группах'])
+        json.dump(out, open(a[0], 'w'), ensure_ascii=False, indent=1); return
     if what == 'списки': os.makedirs(a[0], exist_ok=True); return lists(a[0], labels, index, json.load(open(a[3])) if len(a) > 3 else [])
     res = {g: {'читатели между собой': agree(labels['A'], labels['B'], index, g), **{r: edge(labels[r], index, g) for r in 'AB'}} for g in T.JOBS['кому нужно']}; pc = lambda x: f'{100 * x:.1f}'
     for g, v in res.items():
