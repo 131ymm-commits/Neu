@@ -1,12 +1,12 @@
-коммит 783ae062e7441f0dd68db1affed8e79db5c8366c
-прогон 51882723635
-model name	: INTEL(R) XEON(R) PLATINUM 8573C
+коммит bbd8cfccc11a8244dd5f49ee23a0da4f30711d9b
+прогон 51883011624
+model name	: AMD EPYC 7763 64-Core Processor
 4
 Docker version 29.4.2, build 055a478
 Python 3.13.18
-2026-12-26T02:17:23Z
+2026-12-26T02:19:53Z
 папки: gha_out/onion01_build gha_out/onion01_join1 gha_out/onion01_join2 gha_out/onion01_sonnet gha_out/onion01_sonnet2
-проверок пройдено: 9
+проверок пройдено: 11
 {
 "переходники": {
 "claude-haiku-5-5, yaml": {
@@ -221,6 +221,90 @@ Python 3.13.18
 "цена тела к цене с нуля": {
 "yaml": 1.3648260646175236,
 "разные": 0.42001692709332145
+},
+"чужие библиотеки": {
+"исходные программы": {
+"shyaml": [
+"_yaml",
+"ordereddict",
+"yaml"
+],
+"cfn-flip": [
+"click",
+"six",
+"yaml"
+],
+"remarshal": [
+"cbor2",
+"colorama",
+"ruamel",
+"starlark",
+"termcolor",
+"tomli",
+"tomlkit",
+"umsgpack"
+],
+"yamale": [
+"ruamel",
+"yaml"
+],
+"csvtomd": [],
+"jtbl": [
+"tabulate"
+],
+"ydiff": [],
+"rst-lint": [
+"docutils"
+]
+},
+"готовые тела": {
+"claude-haiku-5-5 yaml-1": [
+"cbor2",
+"ruamel",
+"starlark",
+"tomlkit",
+"umsgpack",
+"yaml"
+],
+"claude-haiku-5-5 yaml-2": [
+"cbor2",
+"ruamel",
+"starlark",
+"tomlkit",
+"umsgpack",
+"yaml"
+],
+"claude-haiku-5-5 yaml-3": [
+"cbor2",
+"ruamel",
+"starlark",
+"tomli",
+"tomlkit",
+"umsgpack",
+"yaml"
+],
+"claude-haiku-5-5 разные-1": [
+"docutils",
+"tabulate"
+],
+"claude-haiku-5-5 разные-2": [
+"docutils",
+"tabulate"
+],
+"claude-haiku-5-5 разные-3": [
+"docutils",
+"tabulate"
+],
+"claude-sonnet-5-6 yaml-1": [
+"cbor2",
+"ruamel",
+"starlark",
+"tomli",
+"tomlkit",
+"umsgpack",
+"yaml"
+]
+}
 },
 "первая проверка написанного кода": {
 "claude-haiku-5-5 переходник": {
