@@ -1,0 +1,97 @@
+"""Чтение чистого прогона по правилам PLAN.md (дополнение «договоры доказывает сам Rattle»).
+Запуск: python3 -B run/read_contracts.py ПАПКА — берёт записи run/contracts.sh, пишет ПАПКА/contracts.json и печатает его."""
+import json, re, sys
+from pathlib import Path
+
+PROOF = {"RattleContracts": "договоры", "RattleTheorem": "теорема", "RattleTyping": "типы", "RattleVerdict": "вердикт"}
+IDS, BYTES, MANIFEST = "//neu/base/ids:ids", "//neu/base/bytes:bytes", "//neu/libraries/manifest:manifest"
+PROGRAMS = {"vector": 40, "anim": 7}
+SWAPS = ["vectorcraft", "anicraft", "back"]
+NUMBERS = ["numbers-light-u32_at", "numbers-any-le_u16", "numbers-pdf-u16_at"]
+NAMES = ["names-v_id-valid_id", "names-a_id-valid_id"]
+
+def program(name):
+    return f"//neu/programs/{name}:{name}"
+
+def rows(path):
+    return [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
+
+def steps(folder, name):
+    """Шаги доказательства, которые в этой сборке действительно шли: (цель, шаг). У куска X есть ещё цель X.tests — он же со своими проверками."""
+    return {(target, step) for target, step in rows(folder / f"steps_{name}.tsv") if step in PROOF}
+
+def refusal(folder, name):
+    """Недоказанные цели, которые назвал отказ: функция → цели. Отказ без цели (опечатка, незнакомое имя) даёт пустой ответ."""
+    path = folder / f"said_{name}.txt"
+    named, function = {}, None
+    for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else []:
+        if found := re.match(r"error: `([^`]+)` has goals that its tactic doesn't prove", line):
+            function = found[1]; named[function] = []
+        elif line.startswith("error"):
+            function = None
+        elif function and (found := re.match(r"\s+goal ([^ ,:]+)(?:, line \d+)? : (.*)", line)):
+            named[function].append(f"{found[1]}: {found[2]}")
+    return {function: goals for function, goals in named.items() if goals}
+
+def read(folder):
+    built = {name: {"код": int(code), "секунд": int(seconds)} for name, code, seconds, _ in rows(folder / "contracts.tsv")}
+    answers = {(name, p): {"ответ": int(answer), "байт": int(size), "отпечаток": mark} for name, p, answer, size, mark in rows(folder / "answers.tsv")}
+    passed = lambda name: built.get(name, {}).get("код") == 0
+    refused = lambda name: name in built and built[name]["код"] != 0
+    asked = (folder / "axioms.txt").read_text(encoding="utf-8").strip() if (folder / "axioms.txt").exists() else "нет записи"
+
+    def proved(name, crates, programs=()):
+        """Сборка прошла, и нужные теоремы и вердикты проверялись в ней самой, а не взяты готовыми."""
+        went = steps(folder, name)
+        return passed(name) and all((crate, "RattleTheorem") in went for crate in crates) and all((program(p), "RattleVerdict") in went for p in programs)
+
+    def right(name):
+        return all(answers.get((name, p), {}).get("ответ") == number for p, number in PROGRAMS.items())
+
+    def above(name):
+        """Что перепроверялось сверх куска ids и вердикта программ."""
+        return sorted(f"{target} — {PROOF[step]}" for target, step in steps(folder, name)
+                      if target.removesuffix(".tests") != IDS and (target, step) not in {(program(p), "RattleVerdict") for p in PROGRAMS})
+
+    core = proved("core", ["//library/core:core"])
+    swaps = {name: {**built.get(name, {}), "доказано": proved(name, [IDS], PROGRAMS), "перепроверено сверх ids и вердикта": above(name)} for name in SWAPS}
+    seen = above("contract")
+    control = passed("contract") and {f"{MANIFEST} — теорема", *(f"{program(p)} — теорема" for p in PROGRAMS)} <= set(seen)
+    bodies = {"таблица": proved("table", [BYTES, IDS, MANIFEST, *map(program, PROGRAMS)], PROGRAMS) and right("table"),
+              "сравнения": swaps["vectorcraft"]["доказано"] and right("vectorcraft"),
+              "знаки в строке": swaps["anicraft"]["доказано"] and right("anicraft")}
+    broken = {name: {"отказ": refused(name), "цели": refusal(folder, name)} for name in ["broken", "wrong41", "off_by_one", "dialect"]}
+    caught = {name: it["отказ"] and bool(it["цели"]) for name, it in broken.items()}
+    # настоящий текст: на диалекте Rust три функции о числах, обе проверки имени там обязаны остаться без доказательства
+    clones, open_ = proved("clones", ["//neu/clones:clones"]), refusal(folder, "clones")
+    in_rust = [name for name in NUMBERS if clones or (refused("clones") and open_ and name not in open_)]
+    in_rust += [name for name in NAMES if passed("dialect") or (refused("dialect") and broken["dialect"]["цели"] and name not in broken["dialect"]["цели"])]
+    in_own = [name for name in NAMES if clones or (refused("clones") and open_ and name not in open_)]
+    no_axioms = asked == ""
+    return {
+        "сборки": built,
+        "ответы": {f"{name}/{p}": it for (name, p), it in answers.items()},
+        "аксиом не просили": no_axioms, "просьбы об аксиомах": asked,
+        "1. цепь замкнута": core and bodies["таблица"] and no_axioms,
+        "2. тела ids доказаны по одному договору": bodies,
+        "2. замены": swaps,
+        "2. замена не трогает остальных": all(it["доказано"] and not it["перепроверено сверх ids и вердикта"] for it in swaps.values()) if control else "мера не годится: контроль не сработал",
+        "2. контроль: сменился договор": {"сработал": control, "перепроверено": seen, **built.get("contract", {})},
+        "3. порча поймана": {"ids с «+»": caught["broken"], "обещание 41": caught["wrong41"], "† ошибка на единицу в bytes": caught["off_by_one"]},
+        "3. что назвал отказ": {name: it["цели"] for name, it in broken.items()},
+        "4. настоящий текст, диалект Rust": f"доказано {len(in_rust)} из 5", "4. какие": in_rust,
+        "4. † имена на своём диалекте": f"доказано {len(in_own)} из 2",
+        "4. † контроль: на диалекте Rust имена отвергнуты": caught["dialect"] and set(NAMES) <= set(broken["dialect"]["цели"]),
+        "4. † программа texts доказана и отвечает 47": proved("texts", [program("texts")], ["texts"]) and answers.get(("texts", "texts"), {}).get("ответ") == 47 and no_axioms,
+        "секунд всего": sum(it["секунд"] for it in built.values()),
+    }
+
+if __name__ == "__main__":
+    folder = Path(sys.argv[1])
+    answer = read(folder)
+    for extra in ["price.json"]:
+        if (folder / extra).exists():
+            answer["5. цена"] = json.loads((folder / extra).read_text(encoding="utf-8"))
+    text = json.dumps(answer, ensure_ascii=False, indent=1)
+    (folder / "contracts.json").write_text(text + "\n", encoding="utf-8")
+    print(text)

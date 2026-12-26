@@ -15,8 +15,9 @@ try() {                 # имя, цели…
   local name=$1 code=0 t; t=$(date +%s); shift
   bz build --subcommands "$@" < /dev/null > "/tmp/$name.txt" 2>&1 || code=$?
   sed -n "s/^SUBCOMMAND: # \([^ ]*\) \[action .*mnemonic: \([A-Za-z]*\).*/\1\t\2/p" "/tmp/$name.txt" | grep -P '\tRattle' | sort | uniq > "$TO/steps_$name.tsv"
-  # строки сборки самого Bazel не нужны; остальное — слова компилятора
-  grep -vE '^(SUBCOMMAND|\(cd |  |Loading|Analyzing|Computing|DEBUG|# Configuration|# Execution|INFO: (Analyzed|From|Elapsed|Found|Running|Build completed|[0-9]+ process))' "/tmp/$name.txt" | head -c 20000 > "$TO/said_$name.txt"
+  # убираю записи о командах и слова самого Bazel; остаётся то, что сказал компилятор
+  awk '/^SUBCOMMAND: / {skip = 1; next} skip {if ($0 !~ /\\$/) skip = 0; next} {print}' "/tmp/$name.txt" \
+    | grep -vE '^(Loading|Analyzing|Computing|DEBUG|# Configuration|# Execution|\[[0-9, /]+\]|INFO: (Analyzed|From|Elapsed|Found|Running|Build completed|[0-9]+ process))' | head -c 40000 > "$TO/said_$name.txt"
   printf '%s\t%s\t%s\t%s\n' "$name" "$code" $(($(date +%s) - t)) "$*" | tee -a "$TO/contracts.tsv"
 }
 ask() {                 # имя, программы…: запустить и записать ответ, размер и отпечаток
