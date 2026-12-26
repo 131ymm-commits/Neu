@@ -25,7 +25,7 @@ def refusal(folder, name):
     path = folder / f"said_{name}.txt"
     named, function = {}, None
     for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else []:
-        if found := re.match(r"error: `([^`]+)` has goals that its tactic doesn't prove", line):
+        if found := re.match(r"error: `([^`]+)` has goals that (?:its tactic doesn't prove|proofs/ doesn't answer)", line):
             function = found[1]; named[function] = []
         elif line.startswith("error"):
             function = None
@@ -53,6 +53,7 @@ def read(folder):
         return sorted(f"{target} — {PROOF[step]}" for target, step in steps(folder, name)
                       if target.removesuffix(".tests") != IDS and (target, step) not in {(program(p), "RattleVerdict") for p in PROGRAMS})
 
+    no_axioms = asked == ""                       # с аксиомой ничего не доказано: правило плана — «без ошибки и не назвала аксиом»
     core = proved("core", ["//library/core:core"])
     swaps = {name: {**built.get(name, {}), "доказано": proved(name, [IDS], PROGRAMS), "перепроверено сверх ids и вердикта": above(name)} for name in SWAPS}
     seen = above("contract")
@@ -60,14 +61,21 @@ def read(folder):
     bodies = {"таблица": proved("table", [BYTES, IDS, MANIFEST, *map(program, PROGRAMS)], PROGRAMS) and right("table"),
               "сравнения": swaps["vectorcraft"]["доказано"] and right("vectorcraft"),
               "знаки в строке": swaps["anicraft"]["доказано"] and right("anicraft")}
+    bodies = {name: ok and no_axioms for name, ok in bodies.items()}
     broken = {name: {"отказ": refused(name), "цели": refusal(folder, name)} for name in ["broken", "wrong41", "off_by_one", "dialect"]}
     caught = {name: it["отказ"] and bool(it["цели"]) for name, it in broken.items()}
     # настоящий текст: на диалекте Rust три функции о числах, обе проверки имени там обязаны остаться без доказательства
-    clones, open_ = proved("clones", ["//neu/clones:clones"]), refusal(folder, "clones")
-    in_rust = [name for name in NUMBERS if clones or (refused("clones") and open_ and name not in open_)]
-    in_rust += [name for name in NAMES if passed("dialect") or (refused("dialect") and broken["dialect"]["цели"] and name not in broken["dialect"]["цели"])]
-    in_own = [name for name in NAMES if clones or (refused("clones") and open_ and name not in open_)]
-    no_axioms = asked == ""
+    # засчитываются только успешной сборкой: отказ мог не дойти до остальных функций и потому их не назвать
+    clones = proved("clones", ["//neu/clones:clones"]) and no_axioms
+    in_rust = [*(NUMBERS if clones else []), *(NAMES if proved("dialect", ["//neu/clones_rust:clones_rust"]) and no_axioms else [])]
+    in_own = NAMES if clones else []
+    # вторая половина договора: порченая u32_at обязана получить отказ именно за это — среди целей есть «когда ей можно
+    # падать» или «цикл убывает», — а без строки #![total] пройти
+    halves = {word: {"отвергнута": refused(name) and any(reason in goal for goal in refusal(folder, name).get("numbers-light-u32_at", [])),
+                     "без #![total] прошла": proved(f"{name}_half", [f"//neu/clones_{name}_half:clones"]),
+                     "что назвал отказ": refusal(folder, name)} for word, name, reason in [("падает", "falls", "-panics_only_if"), ("зависает", "spins", "-smaller: ")]}
+    here = Path(__file__).resolve().parent.parent
+    asks_total = all("#![total]" in (here / path).read_text(encoding="utf-8").splitlines() for path in ["clones/src/lib.rt", "programs/texts/src/main.rt"])
     return {
         "сборки": built,
         "ответы": {f"{name}/{p}": it for (name, p), it in answers.items()},
@@ -81,8 +89,12 @@ def read(folder):
         "3. что назвал отказ": {name: it["цели"] for name, it in broken.items()},
         "4. настоящий текст, диалект Rust": f"доказано {len(in_rust)} из 5", "4. какие": in_rust,
         "4. † имена на своём диалекте": f"доказано {len(in_own)} из 2",
+        "4. что назвал отказ": refusal(folder, "clones"),
+        "4. † дословно в исходниках клонов": f"{sum(': дословно' in line for line, *_ in rows(folder / 'source.txt'))} из 5",
         "4. † контроль: на диалекте Rust имена отвергнуты": caught["dialect"] and set(NAMES) <= set(broken["dialect"]["цели"]),
-        "4. † программа texts доказана и отвечает 47": proved("texts", [program("texts")], ["texts"]) and answers.get(("texts", "texts"), {}).get("ответ") == 47 and no_axioms,
+        "4. † программа texts доказана и отвечает 47": clones and proved("texts", [program("texts")], ["texts"]) and answers.get(("texts", "texts"), {}).get("ответ") == 47,
+        "4. † договор полный: не падает и заканчивается": clones and asks_total and all(it["отвергнута"] for it in halves.values()),
+        "4. † контроль полного договора": halves,
         "секунд всего": sum(it["секунд"] for it in built.values()),
     }
 

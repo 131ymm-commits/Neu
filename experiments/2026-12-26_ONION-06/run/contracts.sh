@@ -53,6 +53,14 @@ diff -r neu/programs/vector neu/programs/vector41 > "$TO/said_what_41_changes.tx
 try wrong41 //neu/programs/vector41:vector
 try off_by_one //neu/base/bytes_broken:bytes
 try dialect //neu/clones_rust:clones_rust
+# вторая половина договора: функция, которая вместо ответа «нет» падает или зависает. С #![total] — отказ, без неё — нет
+source /proba/run/falling.sh
+falling neu/clones_falls; half neu/clones_falls; spinning neu/clones_spins; half neu/clones_spins
+for x in falls spins; do
+  diff neu/clones/src/numbers.rt neu/clones_$x/src/numbers.rt > "$TO/said_what_$x.txt"
+  try ${x}_half //neu/clones_${x}_half:clones
+  try $x //neu/clones_$x:clones
+done
 # допущения без доказательства: ни одна сборка не должна была их просить, и списков их быть не должно
 { grep -o -h -E '\-\-axiom [^ ]+' /tmp/*.txt | sort | uniq -c; find -L bazel-bin/neu -name '*.axioms' 2> /dev/null; grep -rn 'axioms *=' neu --include=BUILD.bazel; } > "$TO/axioms.txt"
 bz shutdown; away

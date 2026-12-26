@@ -1,2 +1,1 @@
-script falls.sh
-# падает и зависает
+script contracts.sh
