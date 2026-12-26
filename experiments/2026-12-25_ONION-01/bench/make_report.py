@@ -92,12 +92,22 @@ def rules(bodies='onion01_build/build', joined='onion01_join1/join'):
     return R.repeats(os.path.join(G, bodies), os.path.join(G, joined))
 
 
-def organs(job='onion01_organs'):
+def organs(jobs=('onion01_organs', 'onion01_organs2')):
     """Общие органы: мера 1 по телам, мера 2 по стыкам (bench/organs.py, план §10)."""
-    j = json.load(open(os.path.join(G, job, 'organs.json'))); out = ['| тело | функций в common | строк в них, без разбора командной строки | общих для двух команд и больше, строк | мера 1 | строк, куда никто не вошёл |', '|---|---|---|---|---|---|']
-    for k, r in j['тела'].items(): out.append(f"| {k} | {n(r['функций'])} | {n(r['строк в функциях'] - r['строк разбора командной строки'])} | {n(r['строк общих'])} | {f(r['мера 1'])} | {n(r['строк, куда никто не вошёл'])} |")
-    v = [r['мера 2'] for r in j['стыки'].values() if r['ветвь'] == 'тело' and r.get('мера 2') is not None]
-    return '\n'.join(out) + (f"\n\nМера 2 — какую долю строк common, которые исполняет новая команда, она взяла из органов, общих для старых: в среднем {f(sum(v) / len(v))} по {len(v)} стыкам (от {f(min(v))} до {f(max(v))})." if v else '\n\nМера 2 не считалась: стыков с новой командой нет.')
+    T, J2 = {}, {}
+    for job in jobs: j = json.load(open(os.path.join(G, job, 'organs.json'))); T |= j['тела']; J2 |= j['стыки']
+    name = lambda k: f"{'Haiku' if k.startswith(HAIKU) else 'Sonnet'}, {'-'.join(k.split()[1:])}"
+    out = ['| тело | функций в общей библиотеке | строк в них | на две команды и больше работают, строк | мера 1 |', '|---|---|---|---|---|'] + [f"| {name(k)} | {n(r['функций'])} | {n(r['строк в функциях'] - r['строк разбора командной строки'])} | {n(r['строк общих'])} | {pc(r['мера 1'])} % |" for k, r in sorted(T.items())]
+    rows = [(k, r['ветвь'], r['мера 2']) for k, r in J2.items() if r.get('мера 2') is not None]; say = []
+    for title, m, b in (('Haiku в своём теле', HAIKU, 'тело'), ('Haiku в теле Sonnet', HAIKU, 'чужое тело'), ('Sonnet в своём теле', SONNET, 'тело')):
+        v = [x for k, w, x in rows if k.startswith(m) and w == b]
+        if v: say.append(f"{title} — {pc(sum(v) / len(v))} % (от {pc(min(v))} до {pc(max(v))}, стыков {len(v)})")
+    return '\n'.join(out) + '\n\n*Мера 2* — какая часть строк общей библиотеки, которые исполняет новая команда, взята из органов, общих для старых команд. В среднем: ' + '; '.join(say) + '.'
+
+
+def share_common(jobs=('onion01_organs', 'onion01_organs2'), model=HAIKU):
+    """Края меры 1 по телам одной модели."""
+    v = [r['мера 1'] for job in jobs for k, r in json.load(open(os.path.join(G, job, 'organs.json')))['тела'].items() if k.startswith(model)]; return min(v), max(v)
 
 
 def gates(**k):
@@ -120,12 +130,37 @@ def place(a):
     return '\n'.join(['| программы | строк добавлено | из них в общую библиотеку | цена |', '|---|---|---|---|'] + [f'| {g} | ' + ' | '.join(iv(v[k]) for k in ('строк добавлено', 'строк добавлено в common', 'цена')) + ' |' for g, v in a['место в цепочке'].items()])
 
 
+def three(h):
+    """Haiku на заданиях yaml в трёх обстановках: переходник, своё тело, тело от Sonnet. Прогоны - из полных пар."""
+    a, x = h['стыки по наборам']['yaml'], h['стыки на чужом теле']; v = [a['ветви']['переходник'], a['ветви']['тело'], x['ветви']['чужое тело']]; assert x['ветви']['переходник'] == v[0], 'переходник у двух сравнений разный'
+    return '\n'.join(['| Haiku, задания Y | переходник | своё тело | тело от Sonnet |', '|---|---|---|---|'] + [f'| {name} | ' + ' | '.join(g(q) for q in v) + ' |' for name, g in (
+        ('прогонов', lambda q: n(q['прогонов'])), ('решено', lambda q: n(q['решено'])), ('доля закрытых случаев', lambda q: f(q['доля закрытых'], 3)), ('цена прогона, центов', lambda q: f(100 * q['цена средняя'])), ('вызовов инструментов', lambda q: f(q['вызовов инструментов'], 1)), ('строк добавлено', lambda q: f(q['строк добавлено'], 0)), ('из них в общую библиотеку', lambda q: f(q['строк по местам']['common'][0], 0)))])
+
+
+SAVED = 1 - 380 / 936      # сколько строк общей перемены сберегает общая библиотека: 2608.29310, способ Naive-Ward (ONION-00/payoff.py)
+
+
+def mean3(h, g): c = [x['цена'] for k, x in h['переваривание']['цепочки'].items() if k.startswith(g + '-')]; return sum(c) / len(c)      # средняя цена тела набора
+
+
+def changes(h, g):
+    """Прикидка: сколько общих перемен, в размерах исходных программ, вернули бы цену переваривания. Строка перемены стоит как строка стыка переходником, сбережение строк - из чужой работы."""
+    c = [x for k, x in h['переваривание']['цепочки'].items() if k.startswith(g + '-')]; line = h['цены']['за тысячу добавленных строк']['стык, переходник'] / 1000
+    return sum(x['цена'] for x in c) / len(c) / (line * SAVED) / c[0]['строк исходников']
+
+
+def measured(way=None):
+    """Сколько перемен набрали за три года программы командной строки, в размерах самой программы (ONION-00B): все или общие по коду, широко."""
+    j = json.load(open(os.path.join(G, 'onion00b_analysis', 'summary.json')))['cli']
+    return dict(zip(('точка', 'от', 'до'), j['общее'][way]['того же назначения']['размеров_все_вместе'] if way else j['верх']['все']['все_вместе']))
+
+
 def env(folder):
     P = json.load(open(os.path.join(folder, 'pilot.json'))); M = P['модели']; h, s = M.get(HAIKU), M.get(SONNET); C = P['целость']
     spent = {os.path.relpath(p, G): json.load(open(p))['потрачено'] for p in sorted(glob.glob(os.path.join(G, 'onion01_*', '**', 'purse.json'), recursive=True)) if not os.path.relpath(p, G).startswith('onion01_dry')}
     lost = os.path.join(H, 'bench', 'lost.json'); lost = sum(json.load(open(lost)).values()) if os.path.exists(lost) else 0.0
-    return dict(P=P, M=M, h=h, s=s, C=C, spent=spent, total=sum(spent.values()) + lost, lost=lost, f=f, pc=pc, n=n, iv=iv, usd=usd, branches=branches, tasks=tasks, bodies=bodies, math=math, HAIKU=HAIKU, SONNET=SONNET,
-                equal=equal, payback=payback, power=power, places=places, curves=curves, scratch=scratch, per_line=per_line, rows=lambda job: [r for p in sorted(glob.glob(os.path.join(G, job, '**', 'summary.json'), recursive=True)) for r in json.load(open(p))], gap=lambda ph, m=None: ((m or h)['кривые'][ph]), J=(h or s)['стыки'], rules=rules, gates=gates, organs=organs, after=after, causes=causes, place=place, A=after(), G=G)
+    return dict(P=P, M=M, h=h, s=s, C=C, X=h.get('стыки на чужом теле'), P3=mean3(h, 'yaml'), spent=spent, total=sum(spent.values()) + lost, lost=lost, f=f, pc=pc, n=n, iv=iv, usd=usd, branches=branches, tasks=tasks, bodies=bodies, math=math, HAIKU=HAIKU, SONNET=SONNET,
+                equal=equal, payback=payback, power=power, places=places, curves=curves, scratch=scratch, per_line=per_line, rows=lambda job: [r for p in sorted(glob.glob(os.path.join(G, job, '**', 'summary.json'), recursive=True)) for r in json.load(open(p))], gap=lambda ph, m=None: ((m or h)['кривые'][ph]), J=(h or s)['стыки'], rules=rules, gates=gates, organs=organs, share_common=share_common, after=after, causes=causes, place=place, three=three, changes=changes, measured=measured, SAVED=SAVED, A=after(), G=G)
 
 
 def render(t, E):
