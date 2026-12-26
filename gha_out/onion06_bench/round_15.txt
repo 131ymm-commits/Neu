@@ -1,0 +1,819 @@
+=== script native.sh  — код 0, 9 с
+
+~~~ answers.tsv
+table	vector	40	79128	db2ba466a0f524c1
+table	anim	7	79128	808b7924f71b119d
+vectorcraft	vector	40	79048	ac22dc74bc3451a6
+vectorcraft	anim	7	79048	84c0b4a5f58b5924
+anicraft	vector	40	79088	00e37f3c71eca673
+anicraft	anim	7	79088	8c353768f291fb26
+texts	texts	47	79416	81d9662aebe8777f
+
+~~~ axioms.txt
+
+~~~ contracts.tsv
+core	0	273	//library/core:core
+table	0	12	//neu/programs/vector:vector //neu/programs/anim:anim
+vectorcraft	0	4	//neu/programs/vector:vector //neu/programs/anim:anim
+anicraft	0	4	//neu/programs/vector:vector //neu/programs/anim:anim
+back	0	5	//neu/programs/vector:vector //neu/programs/anim:anim
+contract	0	7	//neu/programs/vector:vector //neu/programs/anim:anim
+clones	0	5	//neu/clones:clones
+texts	0	2	//neu/programs/texts:texts
+broken	1	3	//neu/base/ids_broken:ids
+wrong41	1	3	//neu/programs/vector41:vector
+off_by_one	1	2	//neu/base/bytes_broken:bytes
+dialect	1	2	//neu/clones_rust:clones_rust
+
+~~~ said.txt
+Starting local Bazel server (9.3.1) and connecting to it...
+
+ERROR: /rattle/rattle/neu/clones_native/BUILD.bazel:4:15: Checking the theorem of //neu/clones_native:clones_native failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //neu/clones_native:clones_native) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name clones_native --output bazel-out/k8-fastbuild/bin/neu/clones_native/clones_native.theorem --threads 12 --logic-hashes ... (remaining 99 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `names-v_id-valid_id` has goals that its tactic doesn't prove
+ --> neu/clones_native/src/names.rt:9:5
+  |
+9 |     pub fn valid_id(id: &str) -> bool
+  |     ^
+    -- the contract of `names-v_id-valid_id-closure-1-FnMut-call_mut`, from its body:
+      this-call : ThisCall
+      args : { self : MutValue names-v_id-valid_id-closure-1-Value; parameter-1 : TupleOf (cons ℕ nil); }
+      requires : ⟦pre self.old arguments⟧ where self = args.self, arguments = args.parameter-1
+      ranges : { parameter-1-field-0 : args.parameter-1 < (2 ^ 8); }
+      is_ascii_alphanumeric : { result : Bool; ensures : { value : ⟦result ≡ specs.char.is_ascii_alphanumeric self.now⟧ where self = { now = args.parameter-1; }, result = is_ascii_alphanumeric.result; }; }
+      after-if-is_ascii_alphanumeric : { value : Bool; branch :
+      | inl way
+        after-if-is_ascii_alphanumeric-2 : { branch :
+        | inl way
+          if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ true; }
+        | inr way
+          if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+          matches!match-b : { value : Bool; branch :
+          | inl way
+            matches!in_46 : { is : IsOneOf (int_sort u8) (46 ∷ (95 ∷ (45 ∷ []))) args.parameter-1; }
+            value-is : matches!match-b.value ≡ true
+          | inr way
+            matches!in_default : { is : IsNoneOf (int_sort u8) (46 ∷ (95 ∷ (45 ∷ []))) args.parameter-1; }
+            value-is : matches!match-b.value ≡ false
+          }
+          matches!if : { is : matches!match-b.value ≡ true; }
+        }
+        value-is : after-if-is_ascii_alphanumeric.value ≡ true
+      | inr way
+        if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+        matches!match-b : { value : Bool; branch :
+        | inl way
+          matches!in_46 : { is : IsOneOf (int_sort u8) (46 ∷ (95 ∷ (45 ∷ []))) args.parameter-1; }
+          value-is : matches!match-b.value ≡ true
+        | inr way
+          matches!in_default : { is : IsNoneOf (int_sort u8) (46 ∷ (95 ∷ (45 ∷ []))) args.parameter-1; }
+          value-is : matches!match-b.value ≡ false
+        }
+        matches!if : { is : matches!match-b.value ≡ false; }
+        value-is : after-if-is_ascii_alphanumeric.value ≡ false
+      }
+      end-value : args.self.new ≡ args.self.old
+    returns, line 12 : after-if-is_ascii_alphanumeric.value
+    -- the goals of `names-v_id-valid_id`:
+      this-call : ThisCall
+      args : { id : str-RefStr-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { id-facts : str-RefStr-facts target args.id; }
+      new : { result : ops-range-RangeInclusive-Value ℕ; ensures : { value : ⟦(result.start ≡ start) × (result.end ≡ end) × (result.is_exhausted ≡ false)⟧ where start = 1, end = 64, result = new.result; }; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.id, result = len.result; }; range : len.result < (address_space target); }
+      contains : { result : Bool; }
+      drop-value : ⟦dropped self⟧ where self = new.result
+      after-if-contains : { value : Bool; branch :
+      | inl way
+        if-contains : { is : contains.result ≡ true; }
+        bytes : { result : str-chars-Bytes-Value; ensures : { value : ⟦result ≡ self.now⟧ where self = args.id, result = bytes.result; }; }
+        borrow-all : { new : str-chars-Bytes-Value; }
+        all : { result : Bool; ensures : { value : ⟦specs.results.Checks Self-Iterator.next_gives P-FnMut.post true self.old predicate result self.new⟧ where self = { old = bytes.result; new = borrow-all.new; }, predicate = { }, result = all.result; }; }
+        drop-value-2 : ⟦dropped self⟧ where self = borrow-all.new
+        if-all : { is : all.result ≡ true; }
+        value-is : after-if-contains.value ≡ true
+      | inr way
+        not-then-contains : { branch :
+        | inl way
+          if-contains : { is : contains.result ≡ false; }
+        | inr way
+          if-contains : { is : contains.result ≡ true; }
+          bytes : { result : str-chars-Bytes-Value; ensures : { value : ⟦result ≡ self.now⟧ where self = args.id, result = bytes.result; }; }
+          borrow-all : { new : str-chars-Bytes-Value; }
+          all : { result : Bool; ensures : { value : ⟦specs.results.Checks Self-Iterator.next_gives P-FnMut.post true self.old predicate result self.new⟧ where self = { old = bytes.result; new = borrow-all.new; }, predicate = { }, result = all.result; }; }
+          drop-value-2 : ⟦dropped self⟧ where self = borrow-all.new
+          if-all : { is : all.result ≡ false; }
+        }
+        value-is : after-if-contains.value ≡ false
+      }
+    goal returns, line 12 : ⟦result ≡ specs.valid_id id.now⟧ where id = args.id, result = after-if-contains.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.clones_native.crate.needs use names-v_id-valid_id-returns-goal
+      pub names-v_id-valid_id-returns {𝓁} : names-v_id-valid_id-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      names-v_id-valid_id-returns known = grind_qf
+
+error: `names-a_id-valid_id` has goals that its tactic doesn't prove
+  --> neu/clones_native/src/names.rt:19:5
+   |
+19 |     pub fn valid_id(id: &str) -> bool
+   |     ^
+    -- the contract of `names-a_id-valid_id-closure-1-FnMut-call_mut`, from its body:
+      this-call : ThisCall
+      args : { self : MutValue names-a_id-valid_id-closure-1-Value; parameter-1 : TupleOf (cons ℕ nil); }
+      requires : ⟦pre self.old arguments⟧ where self = args.self, arguments = args.parameter-1
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { parameter-1-field-0 : args.parameter-1 < (2 ^ 8); }
+      is_ascii_alphanumeric : { result : Bool; ensures : { value : ⟦result ≡ specs.char.is_ascii_alphanumeric self.now⟧ where self = { now = args.parameter-1; }, result = is_ascii_alphanumeric.result; }; }
+      after-if-is_ascii_alphanumeric : { value : Bool; branch :
+      | inl way
+        after-if-is_ascii_alphanumeric-2 : { branch :
+        | inl way
+          if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ true; }
+        | inr way
+          if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+          contains : { result : Bool; }
+          if-contains : { is : contains.result ≡ true; }
+        }
+        value-is : after-if-is_ascii_alphanumeric.value ≡ true
+      | inr way
+        if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+        contains : { result : Bool; }
+        if-contains : { is : contains.result ≡ false; }
+        value-is : after-if-is_ascii_alphanumeric.value ≡ false
+      }
+      end-value : args.self.new ≡ args.self.old
+    returns, line 22 : after-if-is_ascii_alphanumeric.value
+    -- the goals of `names-a_id-valid_id`:
+      this-call : ThisCall
+      args : { id : str-RefStr-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { id-facts : str-RefStr-facts target args.id; }
+      new : { result : ops-range-RangeInclusive-Value ℕ; ensures : { value : ⟦(result.start ≡ start) × (result.end ≡ end) × (result.is_exhausted ≡ false)⟧ where start = 1, end = 64, result = new.result; }; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.id, result = len.result; }; range : len.result < (address_space target); }
+      contains : { result : Bool; }
+      drop-value : ⟦dropped self⟧ where self = new.result
+      after-if-contains : { value : Bool; branch :
+      | inl way
+        if-contains : { is : contains.result ≡ true; }
+        bytes : { result : str-chars-Bytes-Value; ensures : { value : ⟦result ≡ self.now⟧ where self = args.id, result = bytes.result; }; }
+        borrow-all : { new : str-chars-Bytes-Value; }
+        all : { result : Bool; ensures : { value : ⟦specs.results.Checks Self-Iterator.next_gives P-FnMut.post true self.old predicate result self.new⟧ where self = { old = bytes.result; new = borrow-all.new; }, predicate = { }, result = all.result; }; }
+        drop-value-2 : ⟦dropped self⟧ where self = borrow-all.new
+        if-all : { is : all.result ≡ true; }
+        value-is : after-if-contains.value ≡ true
+      | inr way
+        not-then-contains : { branch :
+        | inl way
+          if-contains : { is : contains.result ≡ false; }
+        | inr way
+          if-contains : { is : contains.result ≡ true; }
+          bytes : { result : str-chars-Bytes-Value; ensures : { value : ⟦result ≡ self.now⟧ where self = args.id, result = bytes.result; }; }
+          borrow-all : { new : str-chars-Bytes-Value; }
+          all : { result : Bool; ensures : { value : ⟦specs.results.Checks Self-Iterator.next_gives P-FnMut.post true self.old predicate result self.new⟧ where self = { old = bytes.result; new = borrow-all.new; }, predicate = { }, result = all.result; }; }
+          drop-value-2 : ⟦dropped self⟧ where self = borrow-all.new
+          if-all : { is : all.result ≡ false; }
+        }
+        value-is : after-if-contains.value ≡ false
+      }
+    goal returns, line 22 : ⟦result ≡ specs.valid_id id.now⟧ where id = args.id, result = after-if-contains.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.clones_native.crate.needs use names-a_id-valid_id-returns-goal
+      pub names-a_id-valid_id-returns {𝓁} : names-a_id-valid_id-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      names-a_id-valid_id-returns known = grind_qf
+
+found 2 errors
+Target //neu/clones_native:clones_native failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+ERROR: Build did NOT complete successfully
+код 1
+
+~~~ said_anicraft.txt
+
+
+~~~ said_back.txt
+
+
+~~~ said_broken.txt
+
+ERROR: /rattle/rattle/neu/base/ids_broken/BUILD.bazel:4:15: Checking the theorem of //neu/base/ids_broken:ids failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //neu/base/ids_broken:ids) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name ids --output bazel-out/k8-fastbuild/bin/neu/base/ids_broken/ids.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 100 arguments skipped)
+
+error: `valid_id` has goals that its tactic doesn't prove
+ --> neu/base/ids_broken/src/lib.rt:6:1
+  |
+6 | pub fn valid_id(id: &[u8]) -> bool
+  | ^
+    given loop-b : valid_id-loop-b → Type κ
+      -- valid_id-loop-b is { this-call : ThisCall; args : { id : slice-RefSlice-Value ℕ; }; id : slice-RefSlice-Value ℕ; b-iterator : slice-iter-Iter-Value ℕ; b-iterator-initial : slice-iter-Iter-Value ℕ; target : Target; }
+      this-call : ThisCall
+      args : { id : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.id, result = len.result; }; range : len.result < (address_space target); }
+      after-if-len-lt1-2 : { branch :
+      | inl way
+        if-len-lt1 : { is : len.result < 1; }
+      | inr way
+        if-len-lt1 : { is : 1 ≤ len.result; }
+        len-else-len-lt1 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.id, result = len-else-len-lt1.result; }; range : len-else-len-lt1.result < (address_space target); }
+        if-len-gt64 : { is : 64 < len-else-len-lt1.result; }
+      }
+      -- no longer known: after-if-len-lt1-2
+      if-len-lt1 : { is : 1 ≤ len.result; }
+      len-else-len-lt1 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.id, result = len-else-len-lt1.result; }; range : len-else-len-lt1.result < (address_space target); }
+      if-len-gt64 : { is : len-else-len-lt1.result ≤ 64; }
+      into_iter : { result : slice-iter-Iter-Value ℕ; ensures : { value : ⟦into_iter_gives self result⟧ where self = args.id, result = into_iter.result; }; }
+      loop-b : { b-iterator : slice-iter-Iter-Value ℕ; is-finite : ((slice-iter-impl-Iterator-for-Iter-a-T-members ℕ).remaining.at_most loop-b.b-iterator) < endless; invariant : valid_id.loop-b { this-call = this-call; args = args; id = args.id; b-iterator = loop-b.b-iterator; b-iterator-initial = into_iter.result; target = target; }; }
+      borrow-next : { new : slice-iter-Iter-Value ℕ; }
+      next : { result : option-Option-Value (RefValue ℕ); ensures : { value : ⟦next_gives self.old result self.new⟧ where self = { old = loop-b.b-iterator; new = borrow-next.new; }, result = next.result; }; range-variants : { Some : (this-field-0 : RefValue ℕ) → (next.result ≡ option-Option-make-Some (RefValue ℕ) this-field-0) → this-field-0.now < (2 ^ 8); }; }
+      in-Some : { field-0 : RefValue ℕ; is : next.result ≡ option-Option-make-Some (RefValue ℕ) in-Some.field-0; }
+      ranges-value-field-0 : { b : in-Some.field-0.now < (2 ^ 8); }
+      is_ascii_alphanumeric : { result : Bool; ensures : { value : ⟦result ≡ specs.char.is_ascii_alphanumeric self.now⟧ where self = { now = in-Some.field-0.now; }, result = is_ascii_alphanumeric.result; }; }
+      if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+      contains : { result : Bool; ensures : { value : ⟦result ≡ specs.contains table.now byte⟧ where table = { now = (&valid_id-string-0).now; }, byte = in-Some.field-0.now, result = contains.result; }; }
+      if-contains : { is : contains.result ≡ false; }
+      drop-b-iterator : ⟦dropped self⟧ where self = borrow-next.new
+    goal returns-else-contains, line 14 : ⟦result ≡ specs.valid_id id.now⟧ where id = args.id, result = false
+      -- no longer known: if-is_ascii_alphanumeric, contains, if-contains, drop-b-iterator
+      after-if-is_ascii_alphanumeric-3 : { branch :
+      | inl way
+        if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ true; }
+      | inr way
+        if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+        contains : { result : Bool; ensures : { value : ⟦result ≡ specs.contains table.now byte⟧ where table = { now = (&valid_id-string-0).now; }, byte = in-Some.field-0.now, result = contains.result; }; }
+        if-contains : { is : contains.result ≡ true; }
+      }
+    goal loop-b-preserved, line 12 : valid_id.loop-b { this-call = this-call; args = args; id = args.id; b-iterator = borrow-next.new; b-iterator-initial = into_iter.result; target = target; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ids.crate.needs use valid_id-returns-else-contains-goal
+      pub valid_id-returns-else-contains {𝓁} : valid_id-returns-else-contains-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      valid_id-returns-else-contains known = grind_qf
+
+found 1 error
+Target //neu/base/ids_broken:ids failed to build
+ERROR: Build did NOT complete successfully
+
+~~~ said_clones.txt
+
+Target //neu/clones:clones up-to-date:
+  bazel-bin/library/core/core.rtb
+  bazel-bin/neu/base/bytes/bytes.rtb
+  bazel-bin/neu/base/ids/ids.rtb
+  bazel-bin/neu/clones/clones.rtb
+  bazel-bin/library/core/core.rts
+  bazel-bin/neu/base/bytes/bytes.rts
+  bazel-bin/neu/base/ids/ids.rts
+  bazel-bin/neu/clones/clones.rts
+  bazel-bin/library/core/core.rtg
+  bazel-bin/neu/base/bytes/bytes.rtg
+  bazel-bin/neu/base/ids/ids.rtg
+  bazel-bin/neu/clones/clones.rtg
+  bazel-bin/library/core/core.rto
+  bazel-bin/neu/base/bytes/bytes.rto
+  bazel-bin/neu/base/ids/ids.rto
+  bazel-bin/neu/clones/clones.rto
+  bazel-bin/neu/clones/clones.rti
+  bazel-bin/neu/clones/clones.rtc
+  bazel-bin/library/core/core.tests.theorem
+  bazel-bin/library/core/core.typing
+  bazel-bin/neu/base/bytes/bytes.tests.theorem
+  bazel-bin/neu/base/bytes/bytes.typing
+  bazel-bin/neu/base/ids/ids.tests.theorem
+  bazel-bin/neu/base/ids/ids.typing
+  bazel-bin/neu/clones/clones.tests.theorem
+  bazel-bin/neu/clones/clones.typing
+
+~~~ said_contract.txt
+
+
+~~~ said_core.txt
+Extracting Bazel installation...
+
+exec > bazel-out/k8-fastbuild/bin/bazel/compiler_logic.hashes
+bash bazel/hash_library.sh std '\''antt/lib/src'\'' Algebra.antt Algebra/Int.antt Algebra/Ring.antt Binary.antt Bool.antt Bool/Negation.antt Circle.antt Circle/LoopSpace.antt Circle/Winding.antt Equiv.antt Fin.antt Former.antt HLevel.antt HLevel/Hierarchy.antt HProp.antt HubSpoke.antt Identity.antt Int.antt Lib.antt List.antt List/Base.antt List/Basic.antt List/Defs.antt List/Defs/Forall2.antt List/Defs/IsChain.antt List/Defs/IsChainCore.antt List/Defs/IsChainMore.antt List/Defs/Lex.antt List/Defs/LexD.antt List/Defs/MemD.antt List/Defs/Nodup.antt List/Defs/Pairwise.antt List/Defs/Perm.antt List/Defs/PermD.antt List/Defs/Sublist.antt List/Defs/SublistD.antt List/Defs/Subperm.antt List/Defs/SubpermCore.antt List/Defs/SubpermMore.antt List/Lemmas.antt List/Membership.antt List/More.antt List/Permutation.antt Logic.antt Logic/Dec.antt Logic/Iff.antt Logic/Or.antt M.antt M/Indexed.antt M/Indexed/Chain.antt M/Indexed/Final.antt M/Indexed/Lambek.antt Mu.antt Nat.antt Nat/Compare.antt Nat/Fin.antt Nat/Identity.antt Option.antt Ordering.antt Path.antt Quot.antt Quot/Defs.antt Quot/Defs/Quotient.antt Quot/Defs/Setoid.antt Quot/FinMap.antt Quot/Int.antt Quot/Lemmas.antt SetTrunc.antt Sip.antt Sip/Binary.antt Sorted.antt Sum.antt Torus.antt Univalence.antt W.antt WellFounded.antt WellFounded/Base.antt WellFounded/Defs.antt WellFounded/Defs/Acc.antt WellFounded/Defs/InvImage.antt WellFounded/Defs/Nat.antt WellFounded/Defs/Subrelation.antt WellFounded/Defs/WellFounded.antt WellFounded/PSigma.antt WellFounded/Prod.antt
+bash bazel/hash_library.sh native '\''antt/lib/native/src'\'' Bits.antt Bool.antt Bridge.antt Compare.antt Decide.antt DivMod.antt Examples.antt Fin.antt Gcd.antt Int.antt Int/Bridge.antt Int/Defs.antt Int/Div.antt Int/Examples.antt Int/Order.antt Int/Parts.antt Int/Ring.antt Int/Universal.antt Laws.antt Lib.antt List.antt Nat.antt Numerals.antt OmegaExamples.antt Rat.antt Rat/Dec.antt Rat/Defs.antt Rat/Examples.antt Rat/FieldLaws.antt Rat/Floor.antt Rat/Frac.antt Rat/LowestTerms.antt Rat/Num.antt Rat/Order.antt Rat/Universal.antt Str.antt
+bash bazel/hash_library.sh collections '\''antt/port/collections/src'\'' AddMonoid.antt Bool.antt BooleanAlgebra.antt BoundedOrder.antt Category.antt Disjoint.antt Embedding.antt Equiv.antt Finset.antt Finsupp.antt Finsupp/Nat.antt Fintype.antt Function.antt Lattice.antt Lib.antt List.antt Logic.antt Multiset.antt Nat.antt Nat/Find.antt Part.antt PartialOrder.antt Quot.antt Set.antt
+bash bazel/hash_library.sh seplogic '\''antt/port/seplogic/src'\'' Bi.antt Bi/Alloc.antt Bi/Assign.antt Bi/Assign/Defs.antt Bi/Assign/Defs/Assigns.antt Bi/BUpd.antt Bi/BUpd/AtPcs.antt Bi/BUpd/AtUra.antt Bi/Basic.antt Bi/Basic/AtOp.antt Bi/Basic/AtPcs.antt Bi/Basic/Defs.antt Bi/Basic/Defs/Entailment.antt Bi/Basic/Defs/Entails.antt Bi/BigOp.antt Bi/Class.antt Bi/Class/Base.antt Bi/Class/Bi.antt Bi/Class/Laws.antt Bi/Class/OverBase.antt Bi/ClassNotation.antt Bi/Classes.antt Bi/Connectives.antt Bi/Connectives/AtOp.antt Bi/Connectives/AtPcs.antt Bi/Connectives/AtUra.antt Bi/Derived.antt Bi/Derived/Defs.antt Bi/Derived/Defs/BiBase.antt Bi/DerivedLaws.antt Bi/DerivedLaws/Defs.antt Bi/DerivedLaws/Defs/BiEntails.antt Bi/DerivedLaws/Entails.antt Bi/DerivedLaws2.antt Bi/DerivedLaws3.antt Bi/FUpd.antt Bi/Instance.antt Bi/Instance/Defs.antt Bi/Instance/Defs/SepProp.antt Bi/Instance/Defs/SepPropCore.antt Bi/Instance/Defs/SepPropMore.antt Bi/Instance/Lemmas.antt Bi/Lift.antt Bi/Lift/Base.antt Bi/Lift/Defs.antt Bi/Lift/Defs/IsFactor.antt Bi/Lift/Defs/Retract.antt Bi/Lift/Defs/SepProp.antt Bi/Lift/Defs/StorableL.antt Bi/Lift/Lemmas.antt Bi/Lift/Storable.antt Bi/Model.antt Bi/Notation.antt Bi/OwnFold.antt Bi/Persistently.antt Bi/Persistently/AtRa.antt Bi/Persistently/AtUra.antt Bi/Region.antt Bi/SProp.antt Bi/SProp/SepProp.antt Bi/Sat.antt Bi/Smoke.antt Bi/Wsat.antt Consistency.antt Consistency/Smoke.antt Lib.antt ProofMode.antt ProofMode/BigOp.antt ProofMode/Classes.antt ProofMode/ClassesMake.antt ProofMode/Expr.antt ProofMode/Instances.antt ProofMode/InstancesFrame.antt ProofMode/InstancesMake.antt ProofMode/InstancesOwn.antt ProofMode/InstancesOwn/IsOp.antt ProofMode/InstancesUpdates.antt ProofMode/Invariants.antt ProofMode/Modalities.antt ProofMode/Modalities/Defs.antt ProofMode/Modalities/Defs/ModalityAction.antt ProofMode/ModalityInstances.antt ProofMode/Region.antt ProofMode/Smoke.antt ProofMode/Tactics.antt ProofMode/Tactics/Apply.antt ProofMode/Tactics/Assumption.antt ProofMode/Tactics/Cases.antt ProofMode/Tactics/Clear.antt ProofMode/Tactics/Combine.antt ProofMode/Tactics/ExFalso.antt ProofMode/Tactics/Exists.antt ProofMode/Tactics/Frame.antt ProofMode/Tactics/Have.antt ProofMode/Tactics/HaveCore.antt ProofMode/Tactics/Induction.antt ProofMode/Tactics/Intro.antt ProofMode/Tactics/LeftRight.antt ProofMode/Tactics/Mod.antt ProofMode/Tactics/ModIntro.antt ProofMode/Tactics/Pure.antt ProofMode/Tactics/Revert.antt ProofMode/Tactics/Specialize.antt ProofMode/Tactics/Split.antt Ra.antt Ra/Auth.antt Ra/Auth/Defs.antt Ra/Auth/Defs/excl_at.antt Ra/Basic.antt Ra/Category.antt Ra/Category/Defs.antt Ra/Category/Defs/RaHom.antt Ra/Category/Defs/UraHom.antt Ra/Category/PEmpty.antt Ra/Category/PUnit.antt Ra/Category/RaCat.antt Ra/Category/UraCat.antt Ra/Cocone.antt Ra/Cocone/Base.antt Ra/Cocone/Defs.antt Ra/Cocone/Defs/CompatibleCocone.antt Ra/Cocone/Defs/ISum.antt Ra/Cocone/Defs/ISumCore.antt Ra/Cocone/Defs/ISumMore.antt Ra/Constructions.antt Ra/Constructions/Defs.antt Ra/Constructions/Defs/Emb.antt Ra/Constructions/Defs/UEmb.antt Ra/Constructions/Opt.antt Ra/Constructions/Prod.antt Ra/Constructions/Sum.antt Ra/Equiv.antt Ra/Equiv/UEmb.antt Ra/IProd.antt Ra/IndexedSum.antt Ra/IndexedSum/Base.antt Ra/IndexedSum/Defs.antt Ra/IndexedSum/Defs/ISum.antt Ra/IndexedSum/Defs/ISumCore.antt Ra/IndexedSum/Defs/ISumMore.antt Ra/IndexedSum/ISumOpt.antt Ra/IndexedSum/Lemmas.antt Ra/Instances.antt Ra/Instances/AsViewRa.antt Ra/Instances/Defs.antt Ra/Instances/Defs/Ag.antt Ra/Instances/Excl.antt Ra/Instances/FinsuppNat.antt Ra/Instances/NatAdd.antt Ra/Instances/OneShot.antt Ra/Pcs.antt Ra/Pcs/Idem.antt Ra/Region.antt Ra/Region/Defs.antt Ra/Region/Defs/Carrier.antt Ra/Region/Defs/KeyMap.antt Ra/Region/Defs/Wb.antt Ra/Share.antt Ra/Share/Defs.antt Ra/Share/Defs/PosShare.antt Ra/Smoke.antt Ra/TreeShare.antt Ra/TreeShare/Base.antt Ra/TreeShare/Defs.antt Ra/TreeShare/Defs/BinTree.antt Ra/TreeShare/Defs/PosShare.antt Ra/TreeShare/Lemmas.antt Ra/Ura.antt Sem.antt Sem/AdequateSem.antt Sem/CallStack.antt Sem/CallStack/Defs.antt Sem/CallStack/Defs/Cfg.antt Sem/CallStack/Defs/Stack.antt Sem/FUpd.antt Sem/Labels.antt Sem/Prog.antt Sem/Prog/Hoare.antt Sem/ProofMode.antt Sem/SmokeFUpd.antt Sem/Wpt.antt Sem/Wpt/Defs.antt Sem/Wpt/Defs/OrdCont.antt Sem/Wpt/Frameable.antt Smoke.antt Util.antt Util/Acc.antt Util/Acc/Option.antt Util/List.antt Util/Minimal.antt Util/Namespace.antt Util/Progress.antt Util/SetAlgebra.antt Util/Smoke.antt
+bash bazel/hash_library.sh RattleIntegers '\''logic/semantics/integers/src'\'' Integer.antt Lib.antt Proofs.antt Proofs/Integer.antt Proofs/Modulo.antt
+bash bazel/hash_library.sh RattleTrees '\''logic/semantics/trees/src'\'' Lib.antt Node.antt Proofs.antt Proofs/Tree.antt Tree.antt Tree/Encoding.antt
+bash bazel/hash_library.sh RattleIeee '\''logic/semantics/ieee/src'\'' Arithmetic.antt Bits.antt Compare.antt Convert.antt Float.antt Lib.antt Round.antt
+bash bazel/hash_library.sh RattleLanguage '\''logic/semantics/language/src'\'' Bits.antt Bytes.antt Floats.antt Layout.antt Layout/Rules.antt Layout/Scalars.antt Layout/Shapes.antt Lib.antt Limits.antt MemoryOp.antt Operators.antt Options.antt Proofs.antt Proofs/Bytes.antt Proofs/Copying.antt Proofs/Copying/Bytes.antt Proofs/Copying/Scalars.antt Proofs/Copying/Shapes.antt Proofs/Copying/Stores.antt Proofs/EveryLayout.antt Proofs/Floats.antt Proofs/Information.antt Proofs/Layout.antt Proofs/Options.antt Proofs/Sizes.antt Proofs/Usable.antt Proofs/Usable/Arrangements.antt Proofs/Usable/Cases.antt Proofs/Usable/Checks.antt Proofs/Usable/Conditions.antt Proofs/Usable/Fields.antt Proofs/Usable/Inputs.antt Proofs/Usable/Layouts.antt Proofs/Usable/Lists.antt Proofs/Usable/NoTag.antt Proofs/Usable/Numbers.antt Proofs/Usable/Plans.antt Proofs/Usable/Sound.antt Proofs/Usable/TagInFront.antt Proofs/Usable/TagInNiche.antt Proofs/Value.antt Syntax.antt Target.antt Types.antt Value.antt
+bash bazel/hash_library.sh RattleTypeCheck '\''logic/guarantees/typecheck/src'\'' Bodies.antt Headers.antt Items.antt Kinds.antt Lib.antt OpenTerms.antt Reports.antt Rvalues.antt Scalars.antt Vectors.antt
+bash bazel/hash_library.sh RattleMemory '\''logic/semantics/memory/src'\'' Lib.antt Memory.antt Proofs.antt Proofs/Memory.antt Result.antt ThreadLocals.antt
+bash bazel/hash_library.sh RattleDenotation '\''logic/semantics/denotation/src'\'' Bulk.antt Constants.antt Context.antt Coroutine.antt Denotation.antt Expressions.antt Intrinsics.antt Lib.antt Operations.antt Platform.antt Program.antt Sha256.antt Tables.antt Vectors.antt
+bash bazel/hash_library.sh RattleMachine '\''logic/semantics/machine/src'\'' Fairness.antt History.antt Lib.antt Machine.antt Proofs.antt Proofs/Fairness.antt Proofs/History.antt Proofs/Messages.antt Proofs/Progress.antt Statics.antt Thread.antt World.antt
+bash bazel/hash_library.sh RattleGuarantees '\''logic/guarantees/src'\'' Calls.antt Crates.antt Guarantee.antt Index.antt Lib.antt Limit.antt Proofs.antt Proofs/Endings.antt Proofs/Termination.antt Proofs/Threads.antt Typed.antt Verified.antt
+bash bazel/hash_library.sh RattleLinuxInputs '\''logic/linux/inputs/src'\'' Inputs.antt Lib.antt
+bash bazel/hash_library.sh RattleAssembly '\''logic/assembly/src'\'' Body.antt Bytes.antt Calls.antt Encoding.antt Floats.antt Forms.antt Lib.antt Machine.antt Mnemonics.antt Mnemonics/Avx512.antt Mnemonics/Floats.antt Mnemonics/General.antt Mnemonics/Places.antt Mnemonics/Registers.antt Mnemonics/Vectors.antt Notation.antt Operands.antt Operations.antt Proofs.antt Proofs/Areas.antt Proofs/Bits.antt Proofs/Fields.antt Proofs/Filling.antt Proofs/Floats.antt Proofs/Lanes.antt Proofs/Masks.antt Proofs/Running.antt Scalar.antt State.antt Vector.antt Wide.antt WideNotation.antt
+bash bazel/hash_library.sh RattleRoutines '\''logic/routines/src'\'' Lib.antt Pointers.antt Tree.antt Verified.antt')
+exec > bazel-out/k8-fastbuild/bin/bazel/stated_logic.hashes
+cat bazel-out/k8-fastbuild/bin/bazel/compiler_logic.hashes
+bash bazel/hash_library.sh RattleCallTable '\''external/+call_table+call_table/src'\'' Abi/Commands.antt Abi/ElfNumbers.antt Abi/Errno.antt Abi/Flags.antt Abi/Lib.antt Abi/Sysno.antt Abi/Wait.antt Base/Bits.antt Base/Lib.antt Base/Prelude.antt Init.antt Init/Basic.antt Lib.antt Linux/External/Checks.antt Linux/External/Lib.antt Linux/External/Rows.antt Linux/External/Signature.antt Linux/Lib.antt Machine/Interface.antt Machine/Lib.antt Std/BitVec.antt Std/Fin.antt Std/Int.antt Std/Lib.antt Std/List.antt Std/Nat.antt Std/Option.antt
+bash bazel/hash_library.sh RattleLinux '\''logic/linux/calls/src'\'' Attributes.antt Calls.antt Lib.antt Messages.antt Proofs.antt Row.antt Rows.antt SystemCalls.antt Translation.antt Vectored.antt
+bash bazel/hash_library.sh RattleAssertions '\''logic/assertions/src'\'' Algebra.antt Assertion.antt Derived.antt Ghost.antt Lib.antt Quantifiers.antt Shares.antt Views.antt
+bash bazel/hash_library.sh RattleTriples '\''logic/triples/src'\'' Fold.antt Leading.antt Lib.antt Locations.antt Measure.antt Memory.antt Milestones.antt Obligations.antt Outside.antt Permissions.antt Rule.antt State.antt State/Blocks.antt State/Book.antt State/Bytes.antt State/Counting.antt State/Ledger.antt State/Messages.antt State/Reasons.antt State/Roll.antt State/Sleep.antt State/Trace.antt Tests.antt Triple.antt
+bash bazel/hash_library.sh RattleOwnership '\''logic/ownership/src'\'' Alive.antt Atom.antt Builtin.antt Builtin/Simd.antt Ends.antt Formula.antt Formula/Algebras.antt Formula/Binders.antt Formula/Carrying.antt Formula/Forms.antt Lib.antt Lifetime.antt Marking.antt Meaning.antt Model.antt Name.antt Needs.antt Observations.antt Observations/Observing.antt Observations/Tracking.antt Place.antt Place/Alignments.antt Place/Niches.antt Place/OwnTags.antt Place/Pin.antt Proofs.antt Proofs/Lifetime.antt Proofs/Marks.antt References.antt Setting.antt Shift.antt Slice.antt Slice/Masks.antt Source.antt Stage.antt Stored.antt Stored/Marks.antt Stored/Meaning.antt Stored/SameName.antt Stored/Setting.antt Stored/World.antt Tokens.antt Values.antt Word.antt
+bash bazel/hash_library.sh RattleSpecs '\''logic/specs/src'\'' Accounts.antt Ambient.antt Bounds.antt Contract.antt Crate.antt Exports.antt Exports/OneTriple.antt Forms.antt Forms/Constants.antt Forms/Debts.antt Forms/Facts.antt Forms/Header.antt Forms/Needs.antt Forms/Picking.antt Lib.antt Loading.antt Markers.antt Marking.antt Objects.antt Owing.antt Proofs.antt Proofs/Bounds.antt Proofs/Observed.antt Proofs/ObservedAtLevels.antt Proofs/SepAssertion.antt Proofs/SepDerived.antt Proofs/SepFold.antt Proofs/SepGhost.antt Proofs/SepLeads.antt Proofs/SepMilestones.antt Proofs/SepObtaining.antt Proofs/SepOperationsLedger.antt Proofs/SepQuantifiers.antt Proofs/SepRule.antt Proofs/SepScript.antt Proofs/SepStateRoll.antt Proofs/SepTriple.antt Proofs/SepTripleStarting.antt Proofs/SepWeaken.antt Proofs/Spec.antt Proofs/TypesAlive.antt Proofs/TypesStoredWorld.antt Proofs/Updates.antt Runtime.antt Spec.antt Steps.antt SystemCalls.antt Tables.antt Termination.antt ThisTarget.antt Thread.antt Threads.antt Weakening.antt Witness.antt
+bash bazel/hash_library.sh RattleLinuxSignatures '\''logic/linux/signatures/src'\'' Commands.antt Lib.antt Shapes.antt Signatures.antt
+bash bazel/hash_library.sh RattleDescriptions '\''logic/descriptions/src'\'' Callable.antt Calls.antt Changing.antt Clauses.antt Crate.antt DataType.antt Derived.antt Function.antt Futures.antt Generics.antt Generics/Any.antt Generics/ByLifetimes.antt Generics/Ending.antt Generics/Family.antt Generics/GenericMethod.antt Generics/Groups.antt Generics/Hiding.antt Generics/Picked.antt Generics/Promise.antt Heads.antt Io.antt Io/Codec.antt Io/Inputs.antt Io/Known.antt Io/Launched.antt Io/Models.antt Io/Owning.antt Io/Sessions.antt Io/Started.antt Io/Tokens.antt Lib.antt Linking.antt Linking/Builtins.antt Linking/Constant.antt Linking/Crates.antt Linking/Finding.antt Linking/Goals.antt Linking/HostFacts.antt Linking/Main.antt Linking/Marking.antt Linking/Parts.antt Linking/ReadOnly.antt Linking/Refinement.antt Linking/Sorting.antt Linking/Starts.antt Locking.antt Mode.antt Pointers.antt Program.antt Proofs.antt Proofs/IoModels.antt Prototype.antt Reader.antt Rings.antt Rows.antt Spec.antt ThreadLocal.antt Tuple.antt Use.antt Variance.antt
+bash bazel/hash_library.sh RattleGenerated '\''logic/generated/src'\'' Copying.antt Granted.antt Guards.antt Instances.antt Lib.antt Linking.antt Logic.antt Logic/Claims.antt Logic/Conditions.antt Logic/Constants.antt Logic/Contents.antt Logic/Drops.antt Logic/Families.antt Logic/Lifetimes.antt Logic/Marked.antt Logic/Members.antt Logic/OneTriple.antt Logic/Opaque.antt Logic/Shown.antt Logic/Special.antt Logic/Specs.antt Logic/Stages.antt Logic/Types.antt Logic/Types/Code.antt Logic/Types/Forms.antt Logic/Types/Ghosts.antt Logic/Types/Invariants.antt Logic/Types/Kept.antt Logic/Types/Markers.antt Logic/Types/Pointers.antt Logic/Types/Rules.antt Logic/Types/Signatures.antt Logic/Types/Values.antt Marking.antt Never.antt PointerMethods.antt Prelude.antt Prelude/Acquiring.antt Prelude/Allowed.antt Prelude/CallNames.antt Prelude/Locks.antt Prelude/Raising.antt Prelude/Runs.antt Prelude/TotalIf.antt Prelude/Triples.antt Proofs.antt Proofs/FirstValues.antt Ranges.antt Rules.antt Source.antt Source/Claims.antt Source/Code.antt Source/Data.antt Source/Families.antt Source/Functions.antt Source/Futures.antt Source/GenericMethods.antt Source/Generics.antt Source/Lifetimes.antt Source/Main.antt Source/MethodRules.antt Source/Pointers.antt Source/Traits.antt Source/Types.antt StatedFacts.antt Statics.antt Statics/Cells.antt Statics/Constants.antt Statics/FirstValues.antt Statics/Integers.antt Statics/Laws.antt Statics/Shape.antt Tables.antt Terms.antt
+bash bazel/hash_library.sh RattleSep '\''logic/sep/src'\'' Adequate.antt Adequate/Books.antt Adequate/Calls.antt Adequate/Count.antt Adequate/Endless.antt Adequate/Excuses.antt Adequate/Fair.antt Adequate/Findings.antt Adequate/Limits.antt Adequate/Machine.antt Adequate/Mirror.antt Adequate/Plans.antt Adequate/Pool.antt Adequate/Runs.antt Adequate/Seats.antt Adequate/Settled.antt Adequate/Sleepers.antt Adequate/Thread.antt Adequate/Traps.antt Adequate/Watching.antt Assertion.antt Conclusion.antt Cost.antt Derived.antt Fold.antt Ghost.antt Lib.antt Measure.antt Memory.antt Milestones.antt Obtaining.antt Operations.antt Operations/Algebra.antt Operations/Allocation.antt Operations/Atomics.antt Operations/Attributes.antt Operations/Blocking.antt Operations/BufferLists.antt Operations/Fields.antt Operations/Ledger.antt Operations/Ledger/Handing.antt Operations/Ledger/Joining.antt Operations/Ledger/Settling.antt Operations/Messages.antt Operations/Plain.antt Operations/Provenance.antt Operations/Reasons.antt Operations/Reports.antt Operations/Requests.antt Operations/SeqCst.antt Operations/SystemCalls.antt Operations/ThreadLocals.antt Outside.antt Place.antt Places.antt Places/Aggregates.antt Places/Agreement.antt Places/Alignments.antt Places/Arrays.antt Places/BareTags.antt Places/Fields.antt Places/Floats.antt Places/Laws.antt Places/Layouts.antt Places/Niches.antt Places/Offsets.antt Places/OwnTags.antt Places/Padding.antt Places/Plans.antt Places/Restricted.antt Places/Runs.antt Places/Shapes.antt Places/Structs.antt Places/Typing.antt Places/Variants.antt Places/Vectors.antt Proofs.antt Proofs/Adequacy.antt Proofs/Claim.antt Proofs/Closing.antt Proofs/Elements.antt Proofs/FairRuns.antt Proofs/Floats.antt Proofs/Fold.antt Proofs/Ieee.antt Proofs/Ieee/Bits.antt Proofs/Ieee/Chain.antt Proofs/Ieee/Class.antt Proofs/Ieee/Compare.antt Proofs/Ieee/Digits.antt Proofs/Ieee/Exact.antt Proofs/Ieee/Fields.antt Proofs/Ieee/Fits.antt Proofs/Ieee/Kept.antt Proofs/Ieee/Monotone.antt Proofs/Ieee/Nan.antt Proofs/Ieee/Nearest.antt Proofs/Ieee/Numbers.antt Proofs/Ieee/Order.antt Proofs/Ieee/Results.antt Proofs/Ieee/Signs.antt Proofs/Leads.antt Proofs/MainThread.antt Proofs/Model.antt Proofs/OneStep.antt Proofs/Operators.antt Proofs/OrdinaryRuns.antt Proofs/OrdinarySteps.antt Proofs/Possible.antt Proofs/Predicates.antt Proofs/Requests.antt Proofs/Rule.antt Proofs/Runs.antt Proofs/Sleepers.antt Proofs/Solution.antt Proofs/Totality.antt Proofs/Units.antt Proofs/Waking.antt Proofs/Wanted.antt Proofs/Weaken.antt Quantifiers.antt Rule.antt Script.antt Signature.antt State.antt State/Accessing.antt State/Addresses.antt State/Ages.antt State/Allocating.antt State/Blocks.antt State/Blocks/Exposing.antt State/Book.antt State/Buffers.antt State/Bytes.antt State/Calls.antt State/Cells.antt State/Ending.antt State/Finding.antt State/Fresh.antt State/Halves.antt State/Heap.antt State/Initial.antt State/Interpretation.antt State/Locals.antt State/Log.antt State/Messages.antt State/Model.antt State/Roll.antt State/Setbacks.antt State/Sleep.antt State/Spans.antt State/Steps.antt State/Threads.antt State/Trace.antt State/Values.antt State/Wait.antt State/Word.antt Statements.antt Statements/Accesses.antt Statements/Aligned.antt Statements/Constants.antt Statements/Control.antt Statements/Conversions.antt Statements/Copies.antt Statements/Effects.antt Statements/Expressions.antt Statements/Features.antt Statements/Floats.antt Statements/Known.antt Statements/LaneAccesses.antt Statements/Lanes.antt Statements/Loops.antt Statements/Offsets.antt Statements/Operands.antt Statements/Pointers.antt Statements/Restricted.antt Statements/Rules.antt Statements/Scalars.antt Statements/Scopes.antt Statements/Steps.antt Statements/Switches.antt Statements/Symbolic.antt Statements/Unaligned.antt Statements/Vectors.antt Statements/Waiting.antt Statements/Wide.antt Triple.antt Triple/Closed.antt Triple/Predicates.antt Typing.antt
+bash bazel/hash_library.sh RattleTypes '\''logic/types/src'\'' Alive.antt Binders.antt Builtin.antt Builtin/Chars.antt Builtin/Elastic.antt Builtin/Floats.antt Builtin/Frozen.antt Builtin/Mutable.antt Builtin/Nested.antt Builtin/Niches.antt Builtin/Owned.antt Builtin/Pinned.antt Builtin/PointerSize.antt Builtin/Pointers.antt Builtin/Restricted.antt Builtin/Shared.antt Builtin/SharedPinMut.antt Builtin/SharedPins.antt Builtin/Simd.antt Carrying.antt Carrying/Unchanged.antt FloatSource.antt Forms.antt Formula.antt Lib.antt Lifetime.antt Marking.antt Marks.antt Model.antt Name.antt Observations.antt Observing.antt Pin.antt Rules.antt Rules/Algebras.antt Rules/Borrows.antt Rules/Held.antt Rules/Inclusion.antt Rules/Invariants.antt Rules/Large.antt Rules/Loans.antt Rules/Ownership.antt Rules/Returns.antt Rules/Threadless.antt Rules/Words.antt SameName.antt Setting.antt Slice.antt Slice/Arrays.antt Slice/Buffers.antt Slice/Elements.antt Slice/Lengths.antt Slice/Masks.antt Slice/References.antt Stage.antt Stored.antt Stored/Borrows.antt Stored/Inclusion.antt Stored/Invariants.antt Stored/Loans.antt Stored/Returns.antt Stored/Setting.antt Stored/World.antt Tracking.antt Word.antt World.antt
+bash bazel/hash_library.sh RattleContracts '\''logic/contracts/src'\'' Ambient.antt AtomicSteps.antt Bounds.antt Contract.antt Copy.antt Crate.antt Forms.antt Forms/Constants.antt Forms/Debts.antt Forms/Facts.antt Forms/Header.antt Forms/ImplTrait.antt Forms/Instead.antt Forms/IoClauses.antt Forms/PayingDrop.antt Forms/RunsMain.antt Lib.antt Limits.antt Link.antt Main.antt Markers.antt Objects.antt Opaque.antt Owing.antt Program.antt Proofs.antt Proofs/Declared.antt Proofs/Digits.antt Proofs/Dyn.antt Proofs/Exports.antt Proofs/Fields.antt Proofs/Loading.antt Proofs/Markers.antt Proofs/Marking.antt Proofs/Parts.antt Proofs/Program.antt Proofs/Restricted.antt Proofs/Slices.antt Proofs/Spec.antt Proofs/Start.antt Proofs/Updates.antt Proofs/WordOps.antt Returning.antt Safe.antt Safe/Borrows.antt Safe/Control.antt Safe/Debts.antt Safe/Indirect.antt Safe/Places.antt Safe/TypingContext.antt Spec.antt Steps.antt Theorem.antt Thread.antt Threads.antt Threads/Cells.antt Threads/Escrows.antt Threads/Finish.antt Threads/Joining.antt Threads/Keys.antt Threads/Locals.antt Threads/Spawning.antt Threads/Start.antt Threads/Statics.antt Threads/Winding.antt Weakening.antt Witness.antt
+bash bazel/hash_library.sh RattleStatements '\''logic/statements/src'\'' Any.antt Changing.antt Clauses.antt Crate.antt DataType.antt Generics.antt Generics/Ending.antt Generics/GenericMethod.antt Generics/Promise.antt Goal.antt Io.antt Io/Inputs.antt Io/Known.antt Io/Models.antt Io/Owning.antt Io/Started.antt Lib.antt Linking.antt Linking/Agreeing.antt Linking/Alone.antt Linking/Bare.antt Linking/Builtins.antt Linking/Closing.antt Linking/Crates.antt Linking/Distinct.antt Linking/Executable.antt Linking/Finding.antt Linking/Headers.antt Linking/Holdings.antt Linking/InParts.antt Linking/Indexing.antt Linking/Instances.antt Linking/Launching.antt Linking/Laws.antt Linking/Loading.antt Linking/Main.antt Linking/Marking.antt Linking/Parts.antt Linking/Placing.antt Linking/Programs.antt Linking/Sorting.antt Linking/Splitting.antt Linking/Staged.antt Linking/Staged/Locals.antt Linking/Staged/Program.antt Linking/Starting.antt Linking/Statics.antt Linking/SyncStatics.antt Linking/Tables.antt Linking/ThreadLocals.antt Linking/Variants.antt Locking.antt Mode.antt Pointers.antt Program.antt Proofs.antt Proofs/Allowances.antt Proofs/Callable.antt Proofs/Calls.antt Proofs/Carrying.antt Proofs/Changing.antt Proofs/DataType.antt Proofs/Derived.antt Proofs/Effects.antt Proofs/Ending.antt Proofs/Floors.antt Proofs/Goals.antt Proofs/Handing.antt Proofs/Histories.antt Proofs/HostFacts.antt Proofs/Inherited.antt Proofs/Locking.antt Proofs/Opening.antt Proofs/OwnCalls.antt Proofs/Owning.antt Proofs/PinFields.antt Proofs/Pointers.antt Proofs/Reader.antt Proofs/Refinement.antt Proofs/Rows.antt Proofs/Sessions.antt Proofs/Settled.antt Proofs/Spec.antt Proofs/Supposing.antt Proofs/Tags.antt Proofs/ThreadLocal.antt Proofs/Triples.antt Proofs/Variance.antt Prototype.antt ReadOnly.antt Rings.antt Rows.antt Spec.antt ThisTarget.antt Use.antt
+bash bazel/hash_library.sh RattleCoroutines '\''logic/coroutines/src'\'' Calling.antt Frames.antt Functions.antt Labels.antt Lib.antt Proofs.antt Proofs/Fields.antt Proofs/Frames.antt Proofs/Resuming.antt Steps.antt Suspending.antt Types.antt
+bash bazel/hash_library.sh RattleTyping '\''logic/typing/src'\'' ByHand.antt Cells.antt Context.antt Context/Pieces.antt Context/Releasing.antt Context/Reserves.antt Cursor.antt Entry.antt Facts.antt Givens.antt Holder.antt Holders.antt Holders/Arrays.antt Holders/Data.antt Holders/Elements.antt Holders/Local.antt Holders/Mending.antt Holders/Objects.antt Holders/Pair.antt Holders/Part.antt Holders/Pinned.antt Holders/Reference.antt Holders/Shell.antt Items.antt Items/Copying.antt Items/Fields.antt Items/Markers.antt Items/Stages.antt Lengthening.antt Lib.antt Loans.antt Memory.antt Proofs.antt Proofs/Citations.antt Proofs/Constants.antt Proofs/Context.antt Proofs/FloatLanes.antt Proofs/Formats.antt Proofs/Holder.antt Proofs/Inherited.antt Proofs/Integers.antt Proofs/Lanes.antt Proofs/Loans.antt Proofs/Marked.antt Proofs/Reserves.antt Proofs/Scalars.antt Proofs/Variants.antt Proofs/Vectors.antt Proofs/Wide.antt Ranges.antt Relaxed.antt Rules.antt Rules/Accesses.antt Rules/Calls.antt Rules/Calls/Callees.antt Rules/Calls/Changes.antt Rules/Control.antt Rules/Elements.antt Rules/Elements/Indices.antt Rules/Elements/Repeats.antt Rules/Escapes.antt Rules/Goals.antt Rules/Lending.antt Rules/Lending/Guards.antt Rules/Lending/LentObjects.antt Rules/Lending/Pinned.antt Rules/Lending/Pins.antt Rules/Lifetimes.antt Rules/Locals.antt Rules/Marks.antt Rules/Moves.antt Rules/Objects.antt Rules/Openings.antt Rules/Operators.antt Rules/Operators/Chars.antt Rules/Operators/Wide.antt Rules/Places.antt Rules/Pointers.antt Rules/Sealing.antt Rules/Sequences.antt Rules/Shared.antt Rules/Slices.antt Rules/Stated.antt Rules/StatedFacts.antt Rules/Switches.antt Rules/Variables.antt Rules/VariantFacts.antt Rules/Vectors.antt Rules/Vectors/Arrays.antt Rules/Vectors/Lanes.antt Scalars.antt Shape.antt Shapes.antt Skeleton.antt Values.antt
+bash bazel/hash_library.sh RattleFutures '\''logic/futures/src'\'' Entering.antt Hidden.antt Lib.antt Marking.antt Members.antt Proofs.antt Proofs/Members.antt Proofs/Overlap.antt Proofs/Polling.antt Task.antt
+bash bazel/hash_library.sh RattleGlue '\''logic/glue/src'\'' Cells.antt FirstValues.antt Instances.antt Items.antt Lib.antt Linking.antt Logic.antt Logic/Claims.antt Logic/Conditions.antt Logic/Contents.antt Logic/Specs.antt Logic/Stages.antt Logic/Types.antt Logic/Types/Forms.antt Logic/Types/Markers.antt PointerMethods.antt Proofs.antt Proofs/Claims.antt Proofs/Granted.antt Proofs/HiddenPointers.antt Proofs/Lifetimes.antt Proofs/Narrowing.antt Proofs/PointerMethods.antt Proofs/Rules.antt Proofs/Tokens.antt Proofs/Upcasts.antt Reader.antt Rings.antt Shapes.antt
+bash bazel/hash_library.sh reals '\''antt/lib/reals/src'\'' Analysis.antt Analysis/Atan.antt Analysis/Bisect.antt Analysis/Connected.antt Analysis/Continuous.antt Analysis/Cover.antt Analysis/Deriv.antt Analysis/DerivUnique.antt Analysis/Derivative.antt Analysis/Examples.antt Analysis/Exp.antt Analysis/InfiniteSum.antt Analysis/Integral.antt Analysis/Inverse.antt Analysis/Irrational.antt Analysis/Limits.antt Analysis/Log.antt Analysis/Nets.antt Analysis/Partial.antt Analysis/PartialReal.antt Analysis/Pi.antt Analysis/Power.antt Analysis/Root.antt Analysis/Rules.antt Analysis/Series.antt Analysis/Sqrt.antt Analysis/Subcover.antt Analysis/Taylor.antt Analysis/Trig.antt Dedekind.antt Dedekind/Add.antt Dedekind/AddRat.antt Dedekind/CutOrder.antt Dedekind/Embed.antt Dedekind/Inv.antt Dedekind/InvRat.antt Dedekind/Lattice.antt Dedekind/Lim.antt Dedekind/Mul.antt Dedekind/MulRat.antt Dedekind/Real.antt Dedekind/RealCut.antt Dedekind/RealField.antt Dedekind/SupLocated.antt Dedekind/SupResized.antt Dedekind/Tends.antt Field.antt Field/Approximation.antt Field/CompleteField.antt Field/FieldLaws.antt Field/RatField.antt Field/Sequence.antt Field/Size.antt Field/Solve.antt Field/Stable.antt Field/Strict.antt Field/Sum.antt Lib.antt Rational.antt Rational/Dec.antt Rational/Frac.antt Rational/Rat.antt Rational/RatFacts.antt Rational/RatLaws.antt Solver.antt Solver/Atoms.antt Solver/Examples.antt Solver/Linear.antt Solver/Order.antt Solver/Ordered.antt Solver/Poly.antt Solver/RatSolve.antt Solver/Ring.antt Theorems.antt
+bash bazel/hash_library.sh RattleFloats '\''logic/floats/src'\'' Cited.antt Code.antt Grid.antt Ieee.antt Lib.antt Ordered.antt Proofs.antt Proofs/Bounds.antt Proofs/Closest.antt Proofs/Compare.antt Proofs/ErrorFree.antt Proofs/Exact.antt Proofs/ExactSteps.antt Proofs/FloatOps.antt Proofs/Fractions.antt Proofs/Held.antt Proofs/Narrowing.antt Proofs/Patterns.antt Proofs/Polys.antt Proofs/Powers.antt Proofs/Real.antt Proofs/Results.antt Proofs/Root.antt Proofs/RoundRat.antt Proofs/Rounding.antt Proofs/Rounds.antt Proofs/Scaling.antt Proofs/Shapes.antt Proofs/Signed.antt Proofs/Sizes.antt Proofs/Sqrt.antt Proofs/Tracking.antt Proofs/Twice.antt Proofs/Using.antt Proofs/Weights.antt Proofs/Whole.antt Report.antt Rounds.antt Solve.antt Solve/Rat.antt Solve/Real.antt Solve/Reflect.antt Solve/Stated.antt Support.antt Support/Grid.antt Support/Integers.antt Support/Numbers.antt Support/Scale.antt Support/Sets.antt Tracked.antt Tracking.antt Value.antt
+bash bazel/hash_library.sh RattleForeign '\''logic/foreign/src'\'' Lib.antt Linking.antt Linking/Program.antt Verified.antt
+bash bazel/hash_library.sh RattleSwapping '\''logic/swapping/src'\'' Arguments.antt Bytes.antt Entries.antt Flatness.antt Forwarding.antt Layouts.antt Lib.antt Linking.antt Pieces.antt Places.antt Reading.antt Row.antt Running.antt Scalars.antt Shapes.antt Structs.antt Stub.antt Views.antt')
+exec > bazel-out/k8-fastbuild/bin/bazel/logic.hashes
+cat bazel-out/k8-fastbuild/bin/bazel/stated_logic.hashes
+bash bazel/hash_library.sh text '\''antt/lib/native-text/src'\'' Lib.antt Text.antt TextBridge.antt TextBytes.antt TextEquality.antt TextExamples.antt TextFind.antt TextLaws.antt TextLemmas.antt TextPositions.antt TextStr.antt
+bash bazel/hash_library.sh RattleChecker '\''logic/checker/src'\'' Async.antt Async/Captures.antt Async/Citations.antt Async/Frames.antt Async/Framing.antt Async/Function.antt Async/Hidden.antt Async/Locking.antt Async/Lowering.antt Async/Pins.antt Async/Recursion.antt Async/Resuming.antt Async/Rules.antt Async/Sending.antt Async/States.antt Async/Steps.antt Checking.antt Contracts.antt Function.antt Function/Bodies.antt Function/Io.antt Function/Locking.antt Generics.antt Generics/ByLifetimes.antt Generics/Cycles.antt Generics/Erasing.antt Generics/Evidence.antt Generics/Families.antt Generics/Generic.antt Generics/GenericImpls.antt Generics/GenericRules.antt Generics/HigherRanked.antt Generics/Implied.antt Generics/Inherited.antt Generics/Meets.antt Generics/Openings.antt Generics/Plain.antt Generics/PlainOpened.antt Generics/Provisos.antt Generics/RankedObjects.antt Generics/Related.antt Generics/Stored.antt Generics/Tags.antt Generics/Unpromised.antt Goals.antt Goals/Accounts.antt Goals/Assuming.antt Goals/Checks.antt Goals/Constants.antt Goals/Counters.antt Goals/EachItem.antt Goals/ItemsLeft.antt Goals/Patterns.antt Goals/Splits.antt Goals/Widening.antt Hands.antt Invariant.antt Lib.antt Lowering.antt Meaning.antt Meaning/Keys.antt Meaning/Objects.antt Meaning/Pointers.antt Operators.antt Places.antt Places/Outlines.antt Places/Pinned.antt Proofs.antt Proofs/Access.antt Proofs/Async.antt Proofs/Async/Captures.antt Proofs/Async/Creating.antt Proofs/Async/Earning.antt Proofs/Async/Frames.antt Proofs/Async/Function.antt Proofs/Async/Hidden.antt Proofs/Async/Locals.antt Proofs/Async/Locking.antt Proofs/Async/Overlap.antt Proofs/Async/Pins.antt Proofs/Async/Polls.antt Proofs/Async/Residents.antt Proofs/Async/Resting.antt Proofs/Async/Results.antt Proofs/Async/Resuming.antt Proofs/Async/Sending.antt Proofs/Async/States.antt Proofs/Async/Stops.antt Proofs/Async/Threadless.antt Proofs/Constants.antt Proofs/Constants/Conditions.antt Proofs/Constants/Holding.antt Proofs/Constants/Integers.antt Proofs/Constants/Repeating.antt Proofs/Constants/Tables.antt Proofs/Constants/Wide.antt Proofs/Contracts.antt Proofs/Contracts/NamedCalls.antt Proofs/Contracts/Starred.antt Proofs/Function.antt Proofs/Function/Exits.antt Proofs/Function/Io.antt Proofs/Function/Starting.antt Proofs/Invariant.antt Proofs/Invariant/Retyping.antt Proofs/Invariant/Slots.antt Proofs/Invariant/Snapshots.antt Proofs/Invariant/Stored.antt Proofs/Keyed.antt Proofs/Locking.antt Proofs/Locking/Accounts.antt Proofs/Locking/Changes.antt Proofs/Locking/Debts.antt Proofs/Locking/Guards.antt Proofs/Locking/Held.antt Proofs/Locking/Ledger.antt Proofs/Locking/Limits.antt Proofs/Locking/Paying.antt Proofs/Locking/Returning.antt Proofs/Locking/Swaps.antt Proofs/Objects.antt Proofs/Operators.antt Proofs/Paths.antt Proofs/Paths/Footprints.antt Proofs/Paths/Ghosts.antt Proofs/Paths/Indices.antt Proofs/Paths/Narrowing.antt Proofs/Paths/Pinned.antt Proofs/Paths/Ties.antt Proofs/Paths/Visits.antt Proofs/Paths/Words.antt Proofs/Planting.antt Proofs/Planting/Pinned.antt Proofs/Readers.antt Proofs/Regions.antt Proofs/Soundness.antt Proofs/Soundness/Blocks.antt Proofs/Soundness/Checks.antt Proofs/Soundness/Loops.antt Proofs/Soundness/Scopes.antt Proofs/Steps.antt Proofs/Steps/Addresses.antt Proofs/Steps/ByHand.antt Proofs/Steps/Calls.antt Proofs/Steps/Calls/GhostCalls.antt Proofs/Steps/Calls/GhostDrops.antt Proofs/Steps/Data.antt Proofs/Steps/Drops.antt Proofs/Steps/Dyns.antt Proofs/Steps/Dyns/Boxes.antt Proofs/Steps/Dyns/HiddenFutures.antt Proofs/Steps/Dyns/Hiding.antt Proofs/Steps/Dyns/LentDyns.antt Proofs/Steps/Dyns/Opened.antt Proofs/Steps/Dyns/Openings.antt Proofs/Steps/Dyns/Reseating.antt Proofs/Steps/Escapes.antt Proofs/Steps/Facts.antt Proofs/Steps/Flags.antt Proofs/Steps/Invariants.antt Proofs/Steps/Lifetimes.antt Proofs/Steps/Moves.antt Proofs/Steps/Pins.antt Proofs/Steps/Pins/Drops.antt Proofs/Steps/Pins/Fields.antt Proofs/Steps/Pins/Whole.antt Proofs/Steps/PrivateFields.antt Proofs/Steps/Releases.antt Proofs/Steps/Replanting.antt Proofs/Steps/Retiring.antt Proofs/Steps/Scalars.antt Proofs/Steps/Sealing.antt Proofs/Steps/Shared.antt Proofs/Steps/Slices.antt Proofs/Steps/Slices/Bounds.antt Proofs/Steps/Slices/Elements.antt Proofs/Steps/Slices/InEach.antt Proofs/Steps/Slices/Indexing.antt Proofs/Steps/Slices/Lengths.antt Proofs/Steps/Slices/Lent.antt Proofs/Steps/Slices/Simd.antt Proofs/Steps/Slices/Vectors.antt Proofs/Steps/Statics.antt Proofs/Steps/Statics/StaticCode.antt Proofs/Steps/Statics/StaticObjects.antt Proofs/Steps/Wide.antt Proofs/Steps/Writes.antt Proofs/Tags.antt Proofs/Tests.antt Proofs/Turns.antt Rules.antt Rules/ByHand.antt Rules/Cases.antt Rules/Damage.antt Rules/Dyns.antt Rules/Elementwise.antt Rules/Flags.antt Rules/Joins.antt Rules/Keyed.antt Rules/StepRules.antt Rules/Wide.antt Starred.antt Steps.antt Tables.antt Terms.antt Tests.antt
+bash bazel/hash_library.sh RattleLinuxDescriptors '\''logic/linux/descriptors/src'\'' Lib.antt Proofs.antt Proofs/Checking.antt Proofs/Seen.antt Proofs/Steps.antt Proofs/Streams.antt Proofs/Unique.antt Streams.antt Table.antt
+bash bazel/hash_library.sh RattleReordering '\''logic/reordering/src'\'' Early.antt Lib.antt Proofs.antt Proofs/Actions.antt Proofs/Basics.antt Proofs/Claims.antt Proofs/Paired.antt Proofs/Reordered.antt Proofs/Reports.antt Proofs/Retraced.antt Proofs/Trees.antt Reports.antt')
+exec bazel-out/k8-fastbuild/bin/rattle "$@"' '' logic --crate-name checked_logic --output bazel-out/k8-fastbuild/bin/bazel/checked_logic --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic 'std=antt/lib/src' --logic 'native=antt/lib/native/src' --logic 'collections=antt/port/collections/src' --logic 'seplogic=antt/port/seplogic/src' --logic 'RattleIntegers=logic/semantics/integers/src' --logic 'RattleTrees=logic/semantics/trees/src' --logic 'RattleIeee=logic/semantics/ieee/src' --logic 'RattleLanguage=logic/semantics/language/src' --logic 'RattleTypeCheck=logic/guarantees/typecheck/src' --logic 'RattleMemory=logic/semantics/memory/src' --logic 'RattleDenotation=logic/semantics/denotation/src' --logic 'RattleMachine=logic/semantics/machine/src' --logic 'RattleGuarantees=logic/guarantees/src' --logic 'RattleLinuxInputs=logic/linux/inputs/src' --logic 'RattleAssembly=logic/assembly/src' --logic 'RattleRoutines=logic/routines/src' --logic 'RattleCallTable=external/+call_table+call_table/src' --logic 'RattleLinux=logic/linux/calls/src' --logic 'RattleAssertions=logic/assertions/src' --logic 'RattleTriples=logic/triples/src' --logic 'RattleOwnership=logic/ownership/src' --logic 'RattleSpecs=logic/specs/src' --logic 'RattleLinuxSignatures=logic/linux/signatures/src' --logic 'RattleDescriptions=logic/descriptions/src' --logic 'RattleGenerated=logic/generated/src' --logic 'RattleSep=logic/sep/src' --logic 'RattleTypes=logic/types/src' --logic 'RattleContracts=logic/contracts/src' --logic 'RattleStatements=logic/statements/src' --logic 'RattleCoroutines=logic/coroutines/src' --logic 'RattleTyping=logic/typing/src' --logic 'RattleFutures=logic/futures/src' --logic 'RattleGlue=logic/glue/src' --logic 'reals=antt/lib/reals/src' --logic 'RattleFloats=logic/floats/src' --logic 'RattleForeign=logic/foreign/src' --logic 'RattleSwapping=logic/swapping/src' --logic 'text=antt/lib/native-text/src' --logic 'RattleChecker=logic/checker/src' --logic 'RattleLinuxDescriptors=logic/linux/descriptors/src' --logic 'RattleReordering=logic/reordering/src')
+Target //library/core:core up-to-date:
+  bazel-bin/library/core/core.rtb
+  bazel-bin/library/core/core.rts
+  bazel-bin/library/core/core.rtg
+  bazel-bin/library/core/core.rto
+  bazel-bin/library/core/core.rti
+  bazel-bin/library/core/core.rtc
+  bazel-bin/library/core/core.tests.theorem
+  bazel-bin/library/core/core.typing
+
+~~~ said_dialect.txt
+
+ERROR: /rattle/rattle/neu/clones_rust/BUILD.bazel:4:15: Checking the theorem of //neu/clones_rust:clones_rust failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //neu/clones_rust:clones_rust) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name clones_rust --output bazel-out/k8-fastbuild/bin/neu/clones_rust/clones_rust.theorem --threads 12 --logic-hashes ... (remaining 99 arguments skipped)
+
+error: `names-v_id-valid_id` has goals that its tactic doesn't prove
+ --> neu/clones_rust/src/names.rt:8:5
+  |
+8 |     pub fn valid_id(id: &str) -> bool
+  |     ^
+    -- the contract of `names-v_id-valid_id-closure-1-FnMut-call_mut`, from its body:
+      this-call : ThisCall
+      args : { self : MutValue names-v_id-valid_id-closure-1-Value; parameter-1 : TupleOf (cons ℕ nil); }
+      requires : ⟦pre self.old arguments⟧ where self = args.self, arguments = args.parameter-1
+      ranges : { parameter-1-field-0 : args.parameter-1 < (2 ^ 8); }
+      is_ascii_alphanumeric : { result : Bool; ensures : { value : ⟦result ≡ specs.char.is_ascii_alphanumeric self.now⟧ where self = { now = args.parameter-1; }, result = is_ascii_alphanumeric.result; }; }
+      after-if-is_ascii_alphanumeric : { value : Bool; branch :
+      | inl way
+        after-if-is_ascii_alphanumeric-2 : { branch :
+        | inl way
+          if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ true; }
+        | inr way
+          if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+          matches!match-b : { value : Bool; branch :
+          | inl way
+            matches!in_46 : { is : IsOneOf (int_sort u8) (46 ∷ (95 ∷ (45 ∷ []))) args.parameter-1; }
+            value-is : matches!match-b.value ≡ true
+          | inr way
+            matches!in_default : { is : IsNoneOf (int_sort u8) (46 ∷ (95 ∷ (45 ∷ []))) args.parameter-1; }
+            value-is : matches!match-b.value ≡ false
+          }
+          matches!if : { is : matches!match-b.value ≡ true; }
+        }
+        value-is : after-if-is_ascii_alphanumeric.value ≡ true
+      | inr way
+        if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+        matches!match-b : { value : Bool; branch :
+        | inl way
+          matches!in_46 : { is : IsOneOf (int_sort u8) (46 ∷ (95 ∷ (45 ∷ []))) args.parameter-1; }
+          value-is : matches!match-b.value ≡ true
+        | inr way
+          matches!in_default : { is : IsNoneOf (int_sort u8) (46 ∷ (95 ∷ (45 ∷ []))) args.parameter-1; }
+          value-is : matches!match-b.value ≡ false
+        }
+        matches!if : { is : matches!match-b.value ≡ false; }
+        value-is : after-if-is_ascii_alphanumeric.value ≡ false
+      }
+      end-value : args.self.new ≡ args.self.old
+    returns, line 11 : after-if-is_ascii_alphanumeric.value
+    -- the goals of `names-v_id-valid_id`:
+      this-call : ThisCall
+      args : { id : str-RefStr-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { id-facts : str-RefStr-facts target args.id; }
+      new : { result : ops-range-RangeInclusive-Value ℕ; ensures : { value : ⟦(result.start ≡ start) × (result.end ≡ end) × (result.is_exhausted ≡ false)⟧ where start = 1, end = 64, result = new.result; }; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.id, result = len.result; }; range : len.result < (address_space target); }
+      contains : { result : Bool; }
+      drop-value : ⟦dropped self⟧ where self = new.result
+      after-if-contains : { value : Bool; branch :
+      | inl way
+        if-contains : { is : contains.result ≡ true; }
+        bytes : { result : str-chars-Bytes-Value; ensures : { value : ⟦result ≡ self.now⟧ where self = args.id, result = bytes.result; }; }
+        borrow-all : { new : str-chars-Bytes-Value; }
+        all : { result : Bool; ensures : { value : ⟦specs.results.Checks Self-Iterator.next_gives P-FnMut.post true self.old predicate result self.new⟧ where self = { old = bytes.result; new = borrow-all.new; }, predicate = { }, result = all.result; }; }
+        drop-value-2 : ⟦dropped self⟧ where self = borrow-all.new
+        if-all : { is : all.result ≡ true; }
+        value-is : after-if-contains.value ≡ true
+      | inr way
+        not-then-contains : { branch :
+        | inl way
+          if-contains : { is : contains.result ≡ false; }
+        | inr way
+          if-contains : { is : contains.result ≡ true; }
+          bytes : { result : str-chars-Bytes-Value; ensures : { value : ⟦result ≡ self.now⟧ where self = args.id, result = bytes.result; }; }
+          borrow-all : { new : str-chars-Bytes-Value; }
+          all : { result : Bool; ensures : { value : ⟦specs.results.Checks Self-Iterator.next_gives P-FnMut.post true self.old predicate result self.new⟧ where self = { old = bytes.result; new = borrow-all.new; }, predicate = { }, result = all.result; }; }
+          drop-value-2 : ⟦dropped self⟧ where self = borrow-all.new
+          if-all : { is : all.result ≡ false; }
+        }
+        value-is : after-if-contains.value ≡ false
+      }
+    goal returns, line 11 : ⟦result ≡ specs.valid_id id.now⟧ where id = args.id, result = after-if-contains.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.clones_rust.crate.needs use names-v_id-valid_id-returns-goal
+      pub names-v_id-valid_id-returns {𝓁} : names-v_id-valid_id-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      names-v_id-valid_id-returns known = grind_qf
+
+error: `names-a_id-valid_id` has goals that its tactic doesn't prove
+  --> neu/clones_rust/src/names.rt:17:5
+   |
+17 |     pub fn valid_id(id: &str) -> bool
+   |     ^
+    -- the contract of `names-a_id-valid_id-closure-1-FnMut-call_mut`, from its body:
+      this-call : ThisCall
+      args : { self : MutValue names-a_id-valid_id-closure-1-Value; parameter-1 : TupleOf (cons ℕ nil); }
+      requires : ⟦pre self.old arguments⟧ where self = args.self, arguments = args.parameter-1
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { parameter-1-field-0 : args.parameter-1 < (2 ^ 8); }
+      is_ascii_alphanumeric : { result : Bool; ensures : { value : ⟦result ≡ specs.char.is_ascii_alphanumeric self.now⟧ where self = { now = args.parameter-1; }, result = is_ascii_alphanumeric.result; }; }
+      after-if-is_ascii_alphanumeric : { value : Bool; branch :
+      | inl way
+        after-if-is_ascii_alphanumeric-2 : { branch :
+        | inl way
+          if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ true; }
+        | inr way
+          if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+          contains : { result : Bool; }
+          if-contains : { is : contains.result ≡ true; }
+        }
+        value-is : after-if-is_ascii_alphanumeric.value ≡ true
+      | inr way
+        if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+        contains : { result : Bool; }
+        if-contains : { is : contains.result ≡ false; }
+        value-is : after-if-is_ascii_alphanumeric.value ≡ false
+      }
+      end-value : args.self.new ≡ args.self.old
+    returns, line 20 : after-if-is_ascii_alphanumeric.value
+    -- the goals of `names-a_id-valid_id`:
+      this-call : ThisCall
+      args : { id : str-RefStr-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { id-facts : str-RefStr-facts target args.id; }
+      new : { result : ops-range-RangeInclusive-Value ℕ; ensures : { value : ⟦(result.start ≡ start) × (result.end ≡ end) × (result.is_exhausted ≡ false)⟧ where start = 1, end = 64, result = new.result; }; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.id, result = len.result; }; range : len.result < (address_space target); }
+      contains : { result : Bool; }
+      drop-value : ⟦dropped self⟧ where self = new.result
+      after-if-contains : { value : Bool; branch :
+      | inl way
+        if-contains : { is : contains.result ≡ true; }
+        bytes : { result : str-chars-Bytes-Value; ensures : { value : ⟦result ≡ self.now⟧ where self = args.id, result = bytes.result; }; }
+        borrow-all : { new : str-chars-Bytes-Value; }
+        all : { result : Bool; ensures : { value : ⟦specs.results.Checks Self-Iterator.next_gives P-FnMut.post true self.old predicate result self.new⟧ where self = { old = bytes.result; new = borrow-all.new; }, predicate = { }, result = all.result; }; }
+        drop-value-2 : ⟦dropped self⟧ where self = borrow-all.new
+        if-all : { is : all.result ≡ true; }
+        value-is : after-if-contains.value ≡ true
+      | inr way
+        not-then-contains : { branch :
+        | inl way
+          if-contains : { is : contains.result ≡ false; }
+        | inr way
+          if-contains : { is : contains.result ≡ true; }
+          bytes : { result : str-chars-Bytes-Value; ensures : { value : ⟦result ≡ self.now⟧ where self = args.id, result = bytes.result; }; }
+          borrow-all : { new : str-chars-Bytes-Value; }
+          all : { result : Bool; ensures : { value : ⟦specs.results.Checks Self-Iterator.next_gives P-FnMut.post true self.old predicate result self.new⟧ where self = { old = bytes.result; new = borrow-all.new; }, predicate = { }, result = all.result; }; }
+          drop-value-2 : ⟦dropped self⟧ where self = borrow-all.new
+          if-all : { is : all.result ≡ false; }
+        }
+        value-is : after-if-contains.value ≡ false
+      }
+    goal returns, line 20 : ⟦result ≡ specs.valid_id id.now⟧ where id = args.id, result = after-if-contains.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.clones_rust.crate.needs use names-a_id-valid_id-returns-goal
+      pub names-a_id-valid_id-returns {𝓁} : names-a_id-valid_id-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      names-a_id-valid_id-returns known = grind_qf
+
+found 2 errors
+Target //neu/clones_rust:clones_rust failed to build
+ERROR: Build did NOT complete successfully
+
+~~~ said_off_by_one.txt
+
+ERROR: /rattle/rattle/neu/base/bytes_broken/BUILD.bazel:4:15: Checking the theorem of //neu/base/bytes_broken:bytes failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //neu/base/bytes_broken:bytes) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name bytes --output bazel-out/k8-fastbuild/bin/neu/base/bytes_broken/bytes.theorem --threads 12 --logic-hashes ... (remaining 99 arguments skipped)
+
+error: `number_at` has goals that its tactic doesn't prove
+  --> neu/base/bytes_broken/src/lib.rt:31:1
+   |
+31 | pub fn number_at(bytes: &[u8], at: usize, width: usize, big: bool) -> Option<u32>
+   | ^
+    given loop-i : number_at-loop-i → Type κ
+    given loop-i-measure : number_at-loop-i-measure → ℕ
+      -- number_at-loop-i is { this-call : ThisCall; args : { bytes : slice-RefSlice-Value ℕ; at : ℕ; width : ℕ; big : Bool; }; bytes : slice-RefSlice-Value ℕ; at : ℕ; width : ℕ; big : Bool; value : ℕ; value-initial : ℕ; i : ℕ; i-initial : ℕ; target : Target; }
+      -- number_at-loop-i-measure is { args : { bytes : List ℕ; at : ℕ; width : ℕ; big : Bool; }; bytes : List ℕ; at : ℕ; width : ℕ; big : Bool; value : ℕ; i : ℕ; }
+      this-call : ThisCall
+      args : { bytes : slice-RefSlice-Value ℕ; at : ℕ; width : ℕ; big : Bool; }
+      requires : ⟦width ≤ 4⟧ where width = args.width
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { bytes-length : (2 * (length args.bytes.now)) < (address_space target); bytes-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bytes.now; at : args.at < (address_space target); width : args.width < (address_space target); }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.bytes, result = len.result; }; range : len.result < (address_space target); }
+      if-at-len : { is : len.result < args.at; }
+      -- no longer known: if-at-len
+      if-at-len : { is : args.at ≤ len.result; }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.bytes, result = len-2.result; }; range : len-2.result < (address_space target); }
+      if-width-len : { is : (len-2.result - args.at) ≤ args.width; }
+    goal returns-then-width-len, line 39 : ⟦result ≡ specs.number_at width big bytes.now at⟧ where bytes = args.bytes, at = args.at, width = args.width, big = args.big, result = option-Option-make-None ℕ
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.bytes.crate.needs use number_at-returns-then-width-len-goal
+      pub number_at-returns-then-width-len {𝓁} : number_at-returns-then-width-len-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      number_at-returns-then-width-len known = grind_qf
+
+found 1 error
+Target //neu/base/bytes_broken:bytes failed to build
+ERROR: Build did NOT complete successfully
+
+~~~ said_table.txt
+
+exec > bazel-out/k8-fastbuild/bin/bazel/linux_logic.hashes
+cat bazel-out/k8-fastbuild/bin/bazel/logic.hashes
+bash bazel/hash_library.sh RattleLinuxHost '\''logic/linux/host/src'\'' Attributes.antt Host.antt Lib.antt Lists.antt Loading.antt Messages.antt Parameters.antt Proofs.antt Queues.antt Statics.antt')
+cp -RL bazel-out/k8-fastbuild/bin/bazel/checked_logic/. bazel-out/k8-fastbuild/bin/bazel/checked_linux_logic
+chmod -R u+w bazel-out/k8-fastbuild/bin/bazel/checked_linux_logic
+exec bazel-out/k8-fastbuild/bin/rattle "$@"' '' logic --crate-name checked_linux_logic --output bazel-out/k8-fastbuild/bin/bazel/checked_linux_logic --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/linux_logic.hashes --logic 'std=antt/lib/src' --logic 'native=antt/lib/native/src' --logic 'collections=antt/port/collections/src' --logic 'seplogic=antt/port/seplogic/src' --logic 'RattleIntegers=logic/semantics/integers/src' --logic 'RattleTrees=logic/semantics/trees/src' --logic 'RattleIeee=logic/semantics/ieee/src' --logic 'RattleLanguage=logic/semantics/language/src' --logic 'RattleTypeCheck=logic/guarantees/typecheck/src' --logic 'RattleMemory=logic/semantics/memory/src' --logic 'RattleDenotation=logic/semantics/denotation/src' --logic 'RattleMachine=logic/semantics/machine/src' --logic 'RattleGuarantees=logic/guarantees/src' --logic 'RattleLinuxInputs=logic/linux/inputs/src' --logic 'RattleAssembly=logic/assembly/src' --logic 'RattleRoutines=logic/routines/src' --logic 'RattleCallTable=external/+call_table+call_table/src' --logic 'RattleLinux=logic/linux/calls/src' --logic 'RattleAssertions=logic/assertions/src' --logic 'RattleTriples=logic/triples/src' --logic 'RattleOwnership=logic/ownership/src' --logic 'RattleSpecs=logic/specs/src' --logic 'RattleLinuxSignatures=logic/linux/signatures/src' --logic 'RattleDescriptions=logic/descriptions/src' --logic 'RattleGenerated=logic/generated/src' --logic 'RattleSep=logic/sep/src' --logic 'RattleTypes=logic/types/src' --logic 'RattleContracts=logic/contracts/src' --logic 'RattleStatements=logic/statements/src' --logic 'RattleCoroutines=logic/coroutines/src' --logic 'RattleTyping=logic/typing/src' --logic 'RattleFutures=logic/futures/src' --logic 'RattleGlue=logic/glue/src' --logic 'reals=antt/lib/reals/src' --logic 'RattleFloats=logic/floats/src' --logic 'RattleForeign=logic/foreign/src' --logic 'RattleSwapping=logic/swapping/src' --logic 'text=antt/lib/native-text/src' --logic 'RattleChecker=logic/checker/src' --logic 'RattleLinuxDescriptors=logic/linux/descriptors/src' --logic 'RattleReordering=logic/reordering/src' --logic 'RattleLinuxHost=logic/linux/host/src')
+
+~~~ said_texts.txt
+
+Target //neu/programs/texts:texts up-to-date:
+  bazel-bin/neu/programs/texts/texts
+
+~~~ said_vectorcraft.txt
+
+
+~~~ said_what_41_changes.txt
+diff -r neu/programs/vector/proofs/Guarantee.antt neu/programs/vector41/proofs/Guarantee.antt
+14c14
+<   ensures = λ status _. status ≡ 40;
+---
+>   ensures = λ status _. status ≡ 41;
+diff -r neu/programs/vector/src/main.rt neu/programs/vector41/src/main.rt
+7c7
+<     ensures { result ≡ 40 }
+---
+>     ensures { result ≡ 41 }
+
+~~~ said_wrong41.txt
+
+ERROR: /rattle/rattle/neu/programs/vector41/BUILD.bazel:3:14: Checking the theorem of //neu/programs/vector41:vector failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //neu/programs/vector41:vector) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name vector --output bazel-out/k8-fastbuild/bin/neu/programs/vector41/vector.theorem --threads 12 --logic-hashes ... (remaining 99 arguments skipped)
+
+error: `main` has goals that its tactic doesn't prove
+ --> neu/programs/vector41/src/main.rt:6:1
+  |
+6 | fn main() -> u8
+  | ^
+      this-call : ThisCall
+      lock_limit : main-lock_limit ≤ this-call.lock_limit
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      size_little : { result : option-Option-Value ℕ; ensures : { value : ⟦result ≡ specs.number_at 4 false file.now at⟧ where file = { now = (&main-string-0).now; }, at = 2, result = size_little.result; }; range-variants : { Some : (this-field-0 : ℕ) → (size_little.result ≡ option-Option-make-Some ℕ this-field-0) → this-field-0 < (2 ^ 32); }; }
+      after-match-size_little : { value : ℕ; branch :
+      | inl way
+        in-Some : { field-0 : ℕ; is : size_little.result ≡ option-Option-make-Some ℕ in-Some.field-0; }
+        valid_id : { result : Bool; ensures : { value : ⟦result ≡ specs.valid_id id.now⟧ where id = { now = (&main-string-1).now; }, result = valid_id.result; }; }
+        if-valid_id : { is : valid_id.result ≡ true; }
+        ranges-value-field-0 : { value : in-Some.field-0 < (2 ^ 32); }
+        if-size_little-eq40 : { is : in-Some.field-0 ≡ 40; }
+        value-is : after-match-size_little.value ≡ 40
+      | inr way
+        not-in-Some : { branch :
+        | inl way
+          in-None : { is : size_little.result ≡ option-Option-make-None ℕ; }
+        | inr (inl way)
+          in-Some : { field-0 : ℕ; is : size_little.result ≡ option-Option-make-Some ℕ in-Some.field-0; }
+          valid_id : { result : Bool; ensures : { value : ⟦result ≡ specs.valid_id id.now⟧ where id = { now = (&main-string-1).now; }, result = valid_id.result; }; }
+          if-valid_id : { is : valid_id.result ≡ false; }
+        | inr (inr way)
+          -- as in the way before, through valid_id
+          if-valid_id : { is : valid_id.result ≡ true; }
+          ranges-value-field-0 : { value : in-Some.field-0 < (2 ^ 32); }
+          if-size_little-eq40 : { is : ¬ (in-Some.field-0 ≡ 40); }
+        }
+        value-is : after-match-size_little.value ≡ 0
+      }
+      ranges-after-match-size_little : { value : after-match-size_little.value < (2 ^ 8); }
+    goal returns, line 13 : ⟦result ≡ 41⟧ where result = after-match-size_little.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.vector.crate.needs use main-returns-goal
+      pub main-returns {𝓁} : main-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      main-returns known = grind_qf
+
+found 1 error
+Target //neu/programs/vector41:vector failed to build
+ERROR: Build did NOT complete successfully
+
+~~~ steps_anicraft.tsv
+//neu/base/ids:ids	RattleBodies
+//neu/base/ids:ids	RattleContracts
+//neu/base/ids:ids	RattleInterface
+//neu/base/ids:ids	RattleTheorem
+//neu/base/ids:ids	RattleTyping
+//neu/base/ids:ids.tests	RattleTheorem
+//neu/programs/anim:anim	RattlePublish
+//neu/programs/anim:anim	RattleVerdict
+//neu/programs/vector:vector	RattlePublish
+//neu/programs/vector:vector	RattleVerdict
+
+~~~ steps_back.tsv
+//neu/base/ids:ids	RattleBodies
+//neu/base/ids:ids	RattleContracts
+//neu/base/ids:ids	RattleInterface
+//neu/base/ids:ids	RattleTheorem
+//neu/base/ids:ids	RattleTyping
+//neu/base/ids:ids.tests	RattleTheorem
+//neu/programs/anim:anim	RattlePublish
+//neu/programs/anim:anim	RattleVerdict
+//neu/programs/vector:vector	RattlePublish
+//neu/programs/vector:vector	RattleVerdict
+
+~~~ steps_broken.tsv
+//neu/base/ids_broken:ids	RattleBodies
+//neu/base/ids_broken:ids	RattleContracts
+//neu/base/ids_broken:ids	RattleInterface
+//neu/base/ids_broken:ids	RattleObject
+//neu/base/ids_broken:ids	RattleTheorem
+//neu/base/ids_broken:ids.tests	RattleTheorem
+
+~~~ steps_clones.tsv
+//neu/base/bytes:bytes	RattleObject
+//neu/base/ids:ids	RattleContracts
+//neu/base/ids:ids	RattleObject
+//neu/base/ids:ids	RattleTheorem
+//neu/base/ids:ids	RattleTyping
+//neu/base/ids:ids.tests	RattleTheorem
+//neu/clones:clones	RattleBodies
+//neu/clones:clones	RattleContracts
+//neu/clones:clones	RattleInterface
+//neu/clones:clones	RattleObject
+//neu/clones:clones	RattleTheorem
+//neu/clones:clones	RattleTyping
+//neu/clones:clones.tests	RattleTheorem
+
+~~~ steps_contract.tsv
+//neu/base/ids:ids	RattleContracts
+//neu/base/ids:ids	RattleTheorem
+//neu/base/ids:ids	RattleTyping
+//neu/base/ids:ids.tests	RattleTheorem
+//neu/libraries/manifest:manifest	RattleContracts
+//neu/libraries/manifest:manifest	RattleTheorem
+//neu/libraries/manifest:manifest	RattleTyping
+//neu/libraries/manifest:manifest.tests	RattleTheorem
+//neu/programs/anim:anim	RattleTheorem
+//neu/programs/anim:anim	RattleVerdict
+//neu/programs/anim:anim.tests	RattleTheorem
+//neu/programs/vector:vector	RattleTheorem
+//neu/programs/vector:vector	RattleVerdict
+//neu/programs/vector:vector.tests	RattleTheorem
+
+~~~ steps_core.tsv
+//bazel:checked_logic	RattleLogic
+//library/core:core	RattleBodies
+//library/core:core	RattleContracts
+//library/core:core	RattleInterface
+//library/core:core	RattleObject
+//library/core:core	RattleTheorem
+//library/core:core	RattleTyping
+//library/core:core.tests	RattleTheorem
+
+~~~ steps_dialect.tsv
+//neu/clones_rust:clones_rust	RattleBodies
+//neu/clones_rust:clones_rust	RattleContracts
+//neu/clones_rust:clones_rust	RattleInterface
+//neu/clones_rust:clones_rust	RattleObject
+//neu/clones_rust:clones_rust	RattleTheorem
+//neu/clones_rust:clones_rust.tests	RattleTheorem
+
+~~~ steps_off_by_one.tsv
+//neu/base/bytes_broken:bytes	RattleBodies
+//neu/base/bytes_broken:bytes	RattleContracts
+//neu/base/bytes_broken:bytes	RattleInterface
+//neu/base/bytes_broken:bytes	RattleObject
+//neu/base/bytes_broken:bytes	RattleTheorem
+//neu/base/bytes_broken:bytes.tests	RattleTheorem
+
+~~~ steps_table.tsv
+//bazel:checked_linux_logic	RattleLogic
+//neu/base/bytes:bytes	RattleBodies
+//neu/base/bytes:bytes	RattleContracts
+//neu/base/bytes:bytes	RattleInterface
+//neu/base/bytes:bytes	RattleTheorem
+//neu/base/bytes:bytes	RattleTyping
+//neu/base/bytes:bytes.tests	RattleTheorem
+//neu/base/ids:ids	RattleBodies
+//neu/base/ids:ids	RattleContracts
+//neu/base/ids:ids	RattleInterface
+//neu/base/ids:ids	RattleTheorem
+//neu/base/ids:ids	RattleTyping
+//neu/base/ids:ids.tests	RattleTheorem
+//neu/libraries/manifest:manifest	RattleBodies
+//neu/libraries/manifest:manifest	RattleContracts
+//neu/libraries/manifest:manifest	RattleInterface
+//neu/libraries/manifest:manifest	RattleTheorem
+//neu/libraries/manifest:manifest	RattleTyping
+//neu/libraries/manifest:manifest.tests	RattleTheorem
+//neu/programs/anim:anim	RattleBodies
+//neu/programs/anim:anim	RattlePublish
+//neu/programs/anim:anim	RattleTheorem
+//neu/programs/anim:anim	RattleVerdict
+//neu/programs/anim:anim.tests	RattleTheorem
+//neu/programs/vector:vector	RattleBodies
+//neu/programs/vector:vector	RattlePublish
+//neu/programs/vector:vector	RattleTheorem
+//neu/programs/vector:vector	RattleVerdict
+//neu/programs/vector:vector.tests	RattleTheorem
+
+~~~ steps_texts.tsv
+//neu/programs/texts:texts	RattleBodies
+//neu/programs/texts:texts	RattlePublish
+//neu/programs/texts:texts	RattleTheorem
+//neu/programs/texts:texts	RattleVerdict
+//neu/programs/texts:texts.tests	RattleTheorem
+
+~~~ steps_vectorcraft.tsv
+//neu/base/ids:ids	RattleBodies
+//neu/base/ids:ids	RattleContracts
+//neu/base/ids:ids	RattleInterface
+//neu/base/ids:ids	RattleTheorem
+//neu/base/ids:ids	RattleTyping
+//neu/base/ids:ids.tests	RattleTheorem
+//neu/programs/anim:anim	RattlePublish
+//neu/programs/anim:anim	RattleVerdict
+//neu/programs/vector:vector	RattlePublish
+//neu/programs/vector:vector	RattleVerdict
+
+~~~ steps_wrong41.tsv
+//neu/libraries/manifest:manifest	RattleContracts
+//neu/libraries/manifest:manifest	RattleTheorem
+//neu/libraries/manifest:manifest	RattleTyping
+//neu/libraries/manifest:manifest.tests	RattleTheorem
+//neu/programs/vector41:vector	RattleBodies
+//neu/programs/vector41:vector	RattleTheorem
+//neu/programs/vector41:vector.tests	RattleTheorem
+
+~~~ what_changed.txt
+6a7
+>     use core::lang::rust::native::{Eq, Ord, PartialEq, PartialOrd};
+15a17
+>     use core::lang::rust::native::{Eq, Ord, PartialEq, PartialOrd};
+
+круг 15 закончен в 17:25:00 UTC
