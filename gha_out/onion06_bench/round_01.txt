@@ -1,0 +1,391 @@
+=== dev //neu/base/bytes:bytes  — код 1, 72 с
+
+[12 / 13] [Prepa] runfiles for //neu/base/bytes:bytes.dev
+Target //neu/base/bytes:bytes.dev up-to-date:
+  bazel-bin/neu/base/bytes/bytes.dev
+error: write the implicit argument {j} of `pow-le-pow_right` at 88:35, which no tactic chooses; give that argument by adding `{j = …}` after the arguments that come before it in `pow-le-pow_right`'s type (not straight after `pow-le-pow_right`)
+  --> neu/base/bytes/proofs/Digits.antt:88:59
+   |
+88 |     let top : 256 ^ i ≤ 256 ^ 3 = pow-le-pow_right omega (omega only inside) in
+   |                                                           ^^^^^^^^^^^^^^^^^
+      `omega` is an argument here, so it takes nothing after it: if `(omega only inside)` was meant for it, write `(omega (omega only inside))`
+      `omega`: the goal is not yet determined
+      it mentions ?0 (the implicit argument {j} of `pow-le-pow_right`). `omega` proves a statement that is known where the call stands; here the statement would have to come from its proof. Give that argument, or state the fact by itself, in a `let` with its type or as a lemma
+
+error: `number_at` has goals that its tactic doesn't prove
+  --> neu/base/bytes/src/lib.rt:31:1
+   |
+31 | pub fn number_at(bytes: &[u8], at: usize, width: usize, big: bool) -> Option<u32>
+   | ^
+    given loop-i : number_at-loop-i → Type κ
+    given loop-i-measure : number_at-loop-i-measure → ℕ
+      -- number_at-loop-i is { this-call : ThisCall; args : { bytes : slice-RefSlice-Value ℕ; at : ℕ; width : ℕ; big : Bool; }; bytes : slice-RefSlice-Value ℕ; at : ℕ; width : ℕ; big : Bool; value : ℕ; value-initial : ℕ; i : ℕ; i-initial : ℕ; target : Target; }
+      -- number_at-loop-i-measure is { args : { bytes : List ℕ; at : ℕ; width : ℕ; big : Bool; }; bytes : List ℕ; at : ℕ; width : ℕ; big : Bool; value : ℕ; i : ℕ; }
+      this-call : ThisCall
+      args : { bytes : slice-RefSlice-Value ℕ; at : ℕ; width : ℕ; big : Bool; }
+      requires : ⟦width ≤ 4⟧ where width = args.width
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { bytes-length : (2 * (length args.bytes.now)) < (address_space target); bytes-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bytes.now; at : args.at < (address_space target); width : args.width < (address_space target); }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.bytes, result = len.result; }; range : len.result < (address_space target); }
+      if-at-len : { is : len.result < args.at; }
+      -- no longer known: if-at-len
+      if-at-len : { is : args.at ≤ len.result; }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.bytes, result = len-2.result; }; range : len-2.result < (address_space target); }
+      if-width-len : { is : (len-2.result - args.at) < args.width; }
+      -- no longer known: if-width-len
+      if-width-len : { is : args.width ≤ (len-2.result - args.at); }
+      loop-i : { value : ℕ; i : ℕ; invariant : number_at.loop-i { this-call = this-call; args = args; bytes = args.bytes; at = args.at; width = args.width; big = args.big; value = loop-i.value; i = loop-i.i; value-initial = 0; i-initial = 0; target = target; }; }
+      ranges-loop-i : { value : loop-i.value < (2 ^ 32); i : loop-i.i < (address_space target); }
+      loop-i-test : { is : loop-i.i < args.width; }
+      if-big : { is : args.big ≡ false; }
+      -- no longer known: if-big
+      if-big : { next : ℕ; branch :
+      | inl way
+        if-big : { is : args.big ≡ true; }
+        next-is : if-big.next ≡ loop-i.i
+      | inr way
+        if-big : { is : args.big ≡ false; }
+        next : { result : ℕ; is : next.result ≡ (args.width - 1) - loop-i.i; range : next.result < (address_space target); }
+        next-is : if-big.next ≡ next.result
+      }
+      ranges-if-big : { next : if-big.next < (address_space target); }
+      element-bytes : { value : ℕ; is : get_elem? args.bytes.now (args.at + if-big.next) ≡ Some element-bytes.value; }
+      ranges-bytes : { value : element-bytes.value < (2 ^ 8); }
+      value : { result : ℕ; is : value.result ≡ (loop-i.value * 256) + element-bytes.value; range : value.result < (2 ^ 32); }
+      i : { result : ℕ; is : i.result ≡ loop-i.i + 1; range : i.result < (address_space target); }
+    goal loop-i-preserved, line 43 : number_at.loop-i { this-call = this-call; args = args; bytes = args.bytes; at = args.at; width = args.width; big = args.big; value = value.result; i = i.result; value-initial = 0; i-initial = 0; target = target; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.bytes.crate.needs use number_at-loop-i-preserved-goal
+      pub number_at-loop-i-preserved {𝓁} : number_at-loop-i-preserved-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      number_at-loop-i-preserved known = grind_qf
+
+found 2 errors
+
+=== dev //neu/base/ids:ids  — код 0, 3 с
+
+Target //neu/base/ids:ids.dev up-to-date:
+  bazel-bin/neu/base/ids/ids.dev
+ids passes its trial. Only a build checks the rest, and gives a verdict.
+
+=== dev //neu/base/ids_vectorcraft:ids  — код 0, 2 с
+
+Target //neu/base/ids_vectorcraft:ids.dev up-to-date:
+  bazel-bin/neu/base/ids_vectorcraft/ids.dev
+ids passes its trial. Only a build checks the rest, and gives a verdict.
+
+=== dev //neu/base/ids_anicraft:ids  — код 0, 1 с
+
+Target //neu/base/ids_anicraft:ids.dev up-to-date:
+  bazel-bin/neu/base/ids_anicraft/ids.dev
+ids passes its trial. Only a build checks the rest, and gives a verdict.
+
+=== dev //neu/libraries/manifest:manifest  — код 0, 2 с
+
+Target //neu/libraries/manifest:manifest.dev up-to-date:
+  bazel-bin/neu/libraries/manifest/manifest.dev
+manifest passes its trial. Only a build checks the rest, and gives a verdict.
+
+=== dev //neu/programs/vector:vector  — код 0, 2 с
+
+Target //neu/programs/vector:vector.dev up-to-date:
+  bazel-bin/neu/programs/vector/vector.dev
+vector passes its trial. Only a build checks the rest, and gives a verdict.
+
+=== dev //neu/programs/anim:anim  — код 0, 1 с
+
+Target //neu/programs/anim:anim.dev up-to-date:
+  bazel-bin/neu/programs/anim/anim.dev
+anim passes its trial. Only a build checks the rest, and gives a verdict.
+
+=== dev //neu/clones:clones  — код 1, 3 с
+
+Target //neu/clones:clones.dev up-to-date:
+  bazel-bin/neu/clones/clones.dev
+error: `text-v_id-valid_id` has goals that its tactic doesn't prove
+ --> neu/clones/src/text.rt:8:5
+  |
+8 |     pub fn valid_id(id: &str) -> bool
+  |     ^
+    -- the contract of `text-v_id-valid_id-closure-1-FnMut-call_mut`, from its body:
+      this-call : ThisCall
+      args : { self : MutValue text-v_id-valid_id-closure-1-Value; parameter-1 : TupleOf (cons ℕ nil); }
+      requires : ⟦pre self.old arguments⟧ where self = args.self, arguments = args.parameter-1
+      ranges : { parameter-1-field-0 : args.parameter-1 < (2 ^ 8); }
+      is_ascii_alphanumeric : { result : Bool; ensures : { value : ⟦result ≡ specs.char.is_ascii_alphanumeric self.now⟧ where self = { now = args.parameter-1; }, result = is_ascii_alphanumeric.result; }; }
+      after-if-is_ascii_alphanumeric : { value : Bool; branch :
+      | inl way
+        after-if-is_ascii_alphanumeric-2 : { branch :
+        | inl way
+          if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ true; }
+        | inr way
+          if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+          matches!match-b : { value : Bool; branch :
+          | inl way
+            matches!in_46 : { is : IsOneOf (int_sort u8) (46 ∷ (95 ∷ (45 ∷ []))) args.parameter-1; }
+            value-is : matches!match-b.value ≡ true
+          | inr way
+            matches!in_default : { is : IsNoneOf (int_sort u8) (46 ∷ (95 ∷ (45 ∷ []))) args.parameter-1; }
+            value-is : matches!match-b.value ≡ false
+          }
+          matches!if : { is : matches!match-b.value ≡ true; }
+        }
+        value-is : after-if-is_ascii_alphanumeric.value ≡ true
+      | inr way
+        if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+        matches!match-b : { value : Bool; branch :
+        | inl way
+          matches!in_46 : { is : IsOneOf (int_sort u8) (46 ∷ (95 ∷ (45 ∷ []))) args.parameter-1; }
+          value-is : matches!match-b.value ≡ true
+        | inr way
+          matches!in_default : { is : IsNoneOf (int_sort u8) (46 ∷ (95 ∷ (45 ∷ []))) args.parameter-1; }
+          value-is : matches!match-b.value ≡ false
+        }
+        matches!if : { is : matches!match-b.value ≡ false; }
+        value-is : after-if-is_ascii_alphanumeric.value ≡ false
+      }
+      end-value : args.self.new ≡ args.self.old
+    returns, line 11 : after-if-is_ascii_alphanumeric.value
+    -- the goals of `text-v_id-valid_id`:
+      this-call : ThisCall
+      args : { id : str-RefStr-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { id-facts : str-RefStr-facts target args.id; }
+      new : { result : ops-range-RangeInclusive-Value ℕ; ensures : { value : ⟦(result.start ≡ start) × (result.end ≡ end) × (result.is_exhausted ≡ false)⟧ where start = 1, end = 64, result = new.result; }; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.id, result = len.result; }; range : len.result < (address_space target); }
+      contains : { result : Bool; }
+      drop-value : ⟦dropped self⟧ where self = new.result
+      after-if-contains : { value : Bool; branch :
+      | inl way
+        if-contains : { is : contains.result ≡ true; }
+        bytes : { result : str-chars-Bytes-Value; ensures : { value : ⟦result ≡ self.now⟧ where self = args.id, result = bytes.result; }; }
+        borrow-all : { new : str-chars-Bytes-Value; }
+        all : { result : Bool; ensures : { value : ⟦specs.results.Checks Self-Iterator.next_gives P-FnMut.post true self.old predicate result self.new⟧ where self = { old = bytes.result; new = borrow-all.new; }, predicate = { }, result = all.result; }; }
+        drop-value-2 : ⟦dropped self⟧ where self = borrow-all.new
+        if-all : { is : all.result ≡ true; }
+        value-is : after-if-contains.value ≡ true
+      | inr way
+        not-then-contains : { branch :
+        | inl way
+          if-contains : { is : contains.result ≡ false; }
+        | inr way
+          if-contains : { is : contains.result ≡ true; }
+          bytes : { result : str-chars-Bytes-Value; ensures : { value : ⟦result ≡ self.now⟧ where self = args.id, result = bytes.result; }; }
+          borrow-all : { new : str-chars-Bytes-Value; }
+          all : { result : Bool; ensures : { value : ⟦specs.results.Checks Self-Iterator.next_gives P-FnMut.post true self.old predicate result self.new⟧ where self = { old = bytes.result; new = borrow-all.new; }, predicate = { }, result = all.result; }; }
+          drop-value-2 : ⟦dropped self⟧ where self = borrow-all.new
+          if-all : { is : all.result ≡ false; }
+        }
+        value-is : after-if-contains.value ≡ false
+      }
+    goal returns, line 11 : ⟦result ≡ specs.valid_id id.now⟧ where id = args.id, result = after-if-contains.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.clones.crate.needs use text-v_id-valid_id-returns-goal
+      pub text-v_id-valid_id-returns {𝓁} : text-v_id-valid_id-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      text-v_id-valid_id-returns known = grind_qf
+
+error: `text-a_id-valid_id` has goals that its tactic doesn't prove
+  --> neu/clones/src/text.rt:17:5
+   |
+17 |     pub fn valid_id(id: &str) -> bool
+   |     ^
+    -- the contract of `text-a_id-valid_id-closure-1-FnMut-call_mut`, from its body:
+      this-call : ThisCall
+      args : { self : MutValue text-a_id-valid_id-closure-1-Value; parameter-1 : TupleOf (cons ℕ nil); }
+      requires : ⟦pre self.old arguments⟧ where self = args.self, arguments = args.parameter-1
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { parameter-1-field-0 : args.parameter-1 < (2 ^ 8); }
+      is_ascii_alphanumeric : { result : Bool; ensures : { value : ⟦result ≡ specs.char.is_ascii_alphanumeric self.now⟧ where self = { now = args.parameter-1; }, result = is_ascii_alphanumeric.result; }; }
+      after-if-is_ascii_alphanumeric : { value : Bool; branch :
+      | inl way
+        after-if-is_ascii_alphanumeric-2 : { branch :
+        | inl way
+          if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ true; }
+        | inr way
+          if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+          contains : { result : Bool; }
+          if-contains : { is : contains.result ≡ true; }
+        }
+        value-is : after-if-is_ascii_alphanumeric.value ≡ true
+      | inr way
+        if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+        contains : { result : Bool; }
+        if-contains : { is : contains.result ≡ false; }
+        value-is : after-if-is_ascii_alphanumeric.value ≡ false
+      }
+      end-value : args.self.new ≡ args.self.old
+    returns, line 20 : after-if-is_ascii_alphanumeric.value
+    -- the goals of `text-a_id-valid_id`:
+      this-call : ThisCall
+      args : { id : str-RefStr-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { id-facts : str-RefStr-facts target args.id; }
+      new : { result : ops-range-RangeInclusive-Value ℕ; ensures : { value : ⟦(result.start ≡ start) × (result.end ≡ end) × (result.is_exhausted ≡ false)⟧ where start = 1, end = 64, result = new.result; }; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.id, result = len.result; }; range : len.result < (address_space target); }
+      contains : { result : Bool; }
+      drop-value : ⟦dropped self⟧ where self = new.result
+      after-if-contains : { value : Bool; branch :
+      | inl way
+        if-contains : { is : contains.result ≡ true; }
+        bytes : { result : str-chars-Bytes-Value; ensures : { value : ⟦result ≡ self.now⟧ where self = args.id, result = bytes.result; }; }
+        borrow-all : { new : str-chars-Bytes-Value; }
+        all : { result : Bool; ensures : { value : ⟦specs.results.Checks Self-Iterator.next_gives P-FnMut.post true self.old predicate result self.new⟧ where self = { old = bytes.result; new = borrow-all.new; }, predicate = { }, result = all.result; }; }
+        drop-value-2 : ⟦dropped self⟧ where self = borrow-all.new
+        if-all : { is : all.result ≡ true; }
+        value-is : after-if-contains.value ≡ true
+      | inr way
+        not-then-contains : { branch :
+        | inl way
+          if-contains : { is : contains.result ≡ false; }
+        | inr way
+          if-contains : { is : contains.result ≡ true; }
+          bytes : { result : str-chars-Bytes-Value; ensures : { value : ⟦result ≡ self.now⟧ where self = args.id, result = bytes.result; }; }
+          borrow-all : { new : str-chars-Bytes-Value; }
+          all : { result : Bool; ensures : { value : ⟦specs.results.Checks Self-Iterator.next_gives P-FnMut.post true self.old predicate result self.new⟧ where self = { old = bytes.result; new = borrow-all.new; }, predicate = { }, result = all.result; }; }
+          drop-value-2 : ⟦dropped self⟧ where self = borrow-all.new
+          if-all : { is : all.result ≡ false; }
+        }
+        value-is : after-if-contains.value ≡ false
+      }
+    goal returns, line 20 : ⟦result ≡ specs.valid_id id.now⟧ where id = args.id, result = after-if-contains.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.clones.crate.needs use text-a_id-valid_id-returns-goal
+      pub text-a_id-valid_id-returns {𝓁} : text-a_id-valid_id-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      text-a_id-valid_id-returns known = grind_qf
+
+error: `text-light-u32_at` has goals that its tactic doesn't prove
+  --> neu/clones/src/text.rt:26:5
+   |
+26 |     pub fn u32_at(b: &[u8], at: usize) -> Option<u32>
+   |     ^
+      this-call : ThisCall
+      args : { b : slice-RefSlice-Value ℕ; at : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; at : args.at < (address_space target); }
+      checked_add : { result : option-Option-Value ℕ; ensures : { value : ⟦$at usize_bits λ bits. specs.int.SomeIf result (self + other < 2 ^ bits) (self + other)⟧ where self = args.at, other = 4, result = checked_add.result; }; range-variants : { Some : (this-field-0 : ℕ) → (checked_add.result ≡ option-Option-make-Some ℕ this-field-0) → this-field-0 < (address_space target); }; }
+      in_err-checked_add : { is : checked_add.result ≡ option-Option-make-None ℕ; }
+      -- no longer known: in_err-checked_add
+      in_ok-checked_add : { field-0 : ℕ; is : checked_add.result ≡ option-Option-make-Some ℕ in_ok-checked_add.field-0; }
+      ranges-value-field-0 : { value : in_ok-checked_add.field-0 < (address_space target); }
+      get : { result : option-Option-Value (slice-RefSlice-Value ℕ); ensures : { value : ⟦specs.slice.Gets (I-SliceIndex.fits index self) (I-SliceIndex.picks index self) result⟧ where self = args.b, index = { start = args.at; end = in_ok-checked_add.field-0; }, result = get.result; }; range-variants; }
+      in_err-get : { is : get.result ≡ option-Option-make-None (slice-RefSlice-Value ℕ); }
+      -- no longer known: in_err-get
+      in_ok-get : { field-0 : slice-RefSlice-Value ℕ; is : get.result ≡ option-Option-make-Some (slice-RefSlice-Value ℕ) in_ok-get.field-0; }
+      ranges-value-field-0-2 : { value-length : (2 * (length in_ok-get.field-0.now)) < (address_space target); value-items : EachItem ℕ (λ item. item < (2 ^ 8)) in_ok-get.field-0.now; }
+      try_into : { result : result-Result-Value (List ℕ) array-traits-TryFromSliceError-Value; ensures : { value : ⟦try_into_gives self result⟧ where self = in_ok-get.field-0, result = try_into.result; }; range-variants; }
+      ok : { result : option-Option-Value (List ℕ); ensures : { value : ⟦result ≡ elim self [ Ok value ↦ Some value | Err _ ↦ None ]⟧ where self = try_into.result, result = ok.result; }; range-variants; }
+      in_err-ok : { is : ok.result ≡ option-Option-make-None (List ℕ); }
+      -- no longer known: in_err-ok
+      in_ok-ok : { field-0 : List ℕ; is : ok.result ≡ option-Option-make-Some (List ℕ) in_ok-ok.field-0; }
+      ranges-value-field-0-3 : { value-length; value-items; }
+      from_le_bytes : { result : ℕ; ensures : { value : ⟦(result ≡ specs.bits.of_little_endian bytes) × (specs.bits.little_endian $bytes result ≡ bytes)⟧ where bytes = in_ok-ok.field-0, result = from_le_bytes.result; }; range : from_le_bytes.result < (2 ^ 32); }
+    goal returns, line 29 : ⟦result ≡ specs.number_at 4 false b.now at⟧ where b = args.b, at = args.at, result = option-Option-make-Some ℕ from_le_bytes.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.clones.crate.needs use text-light-u32_at-returns-goal
+      pub text-light-u32_at-returns {𝓁} : text-light-u32_at-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      text-light-u32_at-returns known = grind_qf
+
+error: `text-any-le_u16` has goals that its tactic doesn't prove
+  --> neu/clones/src/text.rt:35:5
+   |
+35 |     pub fn le_u16(b: &[u8], at: usize) -> Option<u16>
+   |     ^
+      this-call : ThisCall
+      args : { b : slice-RefSlice-Value ℕ; at : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; at : args.at < (address_space target); }
+      checked_add : { result : option-Option-Value ℕ; ensures : { value : ⟦$at usize_bits λ bits. specs.int.SomeIf result (self + other < 2 ^ bits) (self + other)⟧ where self = args.at, other = 2, result = checked_add.result; }; range-variants : { Some : (this-field-0 : ℕ) → (checked_add.result ≡ option-Option-make-Some ℕ this-field-0) → this-field-0 < (address_space target); }; }
+      in_err-checked_add : { is : checked_add.result ≡ option-Option-make-None ℕ; }
+      -- no longer known: in_err-checked_add
+      in_ok-checked_add : { field-0 : ℕ; is : checked_add.result ≡ option-Option-make-Some ℕ in_ok-checked_add.field-0; }
+      ranges-value-field-0 : { value : in_ok-checked_add.field-0 < (address_space target); }
+      get : { result : option-Option-Value (slice-RefSlice-Value ℕ); ensures : { value : ⟦specs.slice.Gets (I-SliceIndex.fits index self) (I-SliceIndex.picks index self) result⟧ where self = args.b, index = { start = args.at; end = in_ok-checked_add.field-0; }, result = get.result; }; range-variants; }
+      in_err-get : { is : get.result ≡ option-Option-make-None (slice-RefSlice-Value ℕ); }
+      -- no longer known: in_err-get
+      in_ok-get : { field-0 : slice-RefSlice-Value ℕ; is : get.result ≡ option-Option-make-Some (slice-RefSlice-Value ℕ) in_ok-get.field-0; }
+      ranges-value-field-0-2 : { value-length : (2 * (length in_ok-get.field-0.now)) < (address_space target); value-items : EachItem ℕ (λ item. item < (2 ^ 8)) in_ok-get.field-0.now; }
+      try_into : { result : result-Result-Value (List ℕ) array-traits-TryFromSliceError-Value; ensures : { value : ⟦try_into_gives self result⟧ where self = in_ok-get.field-0, result = try_into.result; }; range-variants; }
+      ok : { result : option-Option-Value (List ℕ); ensures : { value : ⟦result ≡ elim self [ Ok value ↦ Some value | Err _ ↦ None ]⟧ where self = try_into.result, result = ok.result; }; range-variants; }
+      in_err-ok : { is : ok.result ≡ option-Option-make-None (List ℕ); }
+      -- no longer known: in_err-ok
+      in_ok-ok : { field-0 : List ℕ; is : ok.result ≡ option-Option-make-Some (List ℕ) in_ok-ok.field-0; }
+      ranges-value-field-0-3 : { value-length; value-items; }
+      from_le_bytes : { result : ℕ; ensures : { value : ⟦(result ≡ specs.bits.of_little_endian bytes) × (specs.bits.little_endian $bytes result ≡ bytes)⟧ where bytes = in_ok-ok.field-0, result = from_le_bytes.result; }; range : from_le_bytes.result < (2 ^ 16); }
+    goal returns, line 38 : ⟦result ≡ specs.number_at 2 false b.now at⟧ where b = args.b, at = args.at, result = option-Option-make-Some ℕ from_le_bytes.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.clones.crate.needs use text-any-le_u16-returns-goal
+      pub text-any-le_u16-returns {𝓁} : text-any-le_u16-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      text-any-le_u16-returns known = grind_qf
+
+error: `text-pdf-u16_at` has goals that its tactic doesn't prove
+  --> neu/clones/src/text.rt:44:5
+   |
+44 |     pub fn u16_at(bytes: &[u8], at: usize) -> Option<u16>
+   |     ^
+      this-call : ThisCall
+      args : { bytes : slice-RefSlice-Value ℕ; at : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { bytes-length : (2 * (length args.bytes.now)) < (address_space target); bytes-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bytes.now; at : args.at < (address_space target); }
+      checked_add : { result : option-Option-Value ℕ; ensures : { value : ⟦$at usize_bits λ bits. specs.int.SomeIf result (self + other < 2 ^ bits) (self + other)⟧ where self = args.at, other = 2, result = checked_add.result; }; range-variants : { Some : (this-field-0 : ℕ) → (checked_add.result ≡ option-Option-make-Some ℕ this-field-0) → this-field-0 < (address_space target); }; }
+      in_err-checked_add : { is : checked_add.result ≡ option-Option-make-None ℕ; }
+      -- no longer known: in_err-checked_add
+      in_ok-checked_add : { field-0 : ℕ; is : checked_add.result ≡ option-Option-make-Some ℕ in_ok-checked_add.field-0; }
+      ranges-value-field-0 : { value : in_ok-checked_add.field-0 < (address_space target); }
+      get : { result : option-Option-Value (slice-RefSlice-Value ℕ); ensures : { value : ⟦specs.slice.Gets (I-SliceIndex.fits index self) (I-SliceIndex.picks index self) result⟧ where self = args.bytes, index = { start = args.at; end = in_ok-checked_add.field-0; }, result = get.result; }; range-variants; }
+      in_err-get : { is : get.result ≡ option-Option-make-None (slice-RefSlice-Value ℕ); }
+      -- no longer known: in_err-get
+      in_ok-get : { field-0 : slice-RefSlice-Value ℕ; is : get.result ≡ option-Option-make-Some (slice-RefSlice-Value ℕ) in_ok-get.field-0; }
+      ranges-value-field-0-2 : { value-length : (2 * (length in_ok-get.field-0.now)) < (address_space target); value-items : EachItem ℕ (λ item. item < (2 ^ 8)) in_ok-get.field-0.now; }
+      try_into : { result : result-Result-Value (List ℕ) array-traits-TryFromSliceError-Value; ensures : { value : ⟦try_into_gives self result⟧ where self = in_ok-get.field-0, result = try_into.result; }; range-variants; }
+      ok : { result : option-Option-Value (List ℕ); ensures : { value : ⟦result ≡ elim self [ Ok value ↦ Some value | Err _ ↦ None ]⟧ where self = try_into.result, result = ok.result; }; range-variants; }
+      in_err-ok : { is : ok.result ≡ option-Option-make-None (List ℕ); }
+      -- no longer known: in_err-ok
+      in_ok-ok : { field-0 : List ℕ; is : ok.result ≡ option-Option-make-Some (List ℕ) in_ok-ok.field-0; }
+      ranges-value-field-0-3 : { value-length; value-items; }
+      from_be_bytes : { result : ℕ; ensures : { value : ⟦(result ≡ specs.bits.of_big_endian bytes) × (specs.bits.big_endian $bytes result ≡ bytes)⟧ where bytes = in_ok-ok.field-0, result = from_be_bytes.result; }; range : from_be_bytes.result < (2 ^ 16); }
+    goal returns, line 47 : ⟦result ≡ specs.number_at 2 true bytes.now at⟧ where bytes = args.bytes, at = args.at, result = option-Option-make-Some ℕ from_be_bytes.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.clones.crate.needs use text-pdf-u16_at-returns-goal
+      pub text-pdf-u16_at-returns {𝓁} : text-pdf-u16_at-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      text-pdf-u16_at-returns known = grind_qf
+
+found 5 errors
+
+круг 01 закончен в 16:49:01 UTC
