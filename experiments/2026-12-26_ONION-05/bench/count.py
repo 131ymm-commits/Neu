@@ -277,7 +277,7 @@ def main(out, tmp):
         R['пары точных повторов'] = matrix(c, LIBS + APPS + SAME + ALIEN); save(); log('пары')
         d = c.nameless().index(lib); R['доли без имён'] = covers(d, {'библиотека': LIBS, 'другие клоны': APPS, 'чужие': ALIEN, 'чужие восемь': BIG, 'свои восемь': PEERS})[0]; del d; save(); log('без имён')
         R['архив'] = {'клоны с библиотекой': archives(c, LIBS + APPS), 'восемь своих': archives(c, PEERS), 'восемь чужих': archives(c, BIG), 'клоны при готовой библиотеке': archives(c, APPS, LIBS)}; save(); log('архив')
-        R['размер'], jobs = by_size(c, APPS + BIG, rng); save(); log('размер')
+        R['размер'], jobs = by_size(c, APPS + BIG + SAME, rng); save(); log('размер')
         F = [f for f in c.fn if f[3] - f[2] >= T.MINW and c.names[f[0]] in ADOBE]; pool_words = c.t[c.t < c.V]; pick = rng.choice(len(F), min(400, len(F)), replace=False); rates = (0, .05, .1, .2, .3, .4, .5); extra = [(f'копия {r}', [T.mutate(rng, c.t[F[i][2]:F[i][3]], r, pool_words) for i in pick]) for r in rates]
         g = T.Genes(c, ne, os.path.join(tmp, 'bin'), extra, K=4); R['поиск похожих'] = g.log; log(g.log.replace('\n', '; ')); pos = {(f[1], f[2]): i for i, f in enumerate(g.f)}; src = np.array([pos[(F[i][1], F[i][2])] for i in pick]); kk, bb, ss = g.best(); ctl = {}
         for r, k in zip(rates, range(c.P, g.P)):

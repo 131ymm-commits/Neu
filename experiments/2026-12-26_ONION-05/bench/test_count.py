@@ -98,6 +98,15 @@ def whole(tmp):
     else: print('архиватора zstd нет, его проверка пропущена')
 
 
+def analysed(tmp):
+    """Разбор той же заглушки: правила плана срабатывают так, как известно заранее."""
+    import analyze as A
+    f = os.path.join(tmp, 'out', 'count.json'); d = json.load(open(f)); lab = os.path.join(tmp, 'labels.json'); json.dump({'ключ': {'1': 'тёзки', '2': 'тёзки', '3': 'случайные', '4': 'тёзки'}, 'читатели': {'a': {'1': 'other_way', '2': 'same', '3': 'different', '4': 'same'}, 'b': {'1': 'other_way', '2': 'same', '3': 'different', '4': 'different'}, 'c': {'1': 'different', '2': 'other_way', '3': 'different', '4': 'other_way'}}}, open(lab, 'w'))
+    old = sys.argv; sys.argv = ['x', f, '--labels', lab]; A.main(); sys.argv = old; R = json.load(open(os.path.join(tmp, 'out', 'analysis.json'))); p = R['правило 4']['семь_adobe']; w = d['функции']['слов']
+    check('разбор: издатель', R['правило 3']['вывод'] == 'у одного издателя общего намного больше', R['правило 3']); check('разбор: сопоставимо', abs(p['сопоставимо_медиана'] - 2 * 12107 / (w['a'] + w['b'])) < 1e-6 and 0 < p['замен_медиана'] < .02 and R['правило 4']['вывод, свой код'].startswith('внутри сопоставимого'), p); v = R['правило 5']; check('разбор: выигрыш', v['восемь своих']['20']['выигрыш'] > .1 and v['восемь своих']['вывод']['20'] == 'большой' and v['восемь чужих']['20']['выигрыш'] == 0 and v['восемь чужих']['вывод']['20'] == 'малый', v['восемь своих'])
+    check('разбор: метки', R['правило 6']['тёзки'] == {'other_way': 1, 'same': 1, 'спор': 1, 'всего': 3} and abs(R['правило 6']['скрытое родство, доля'] - 1 / 3) < 1e-9, R['правило 6']); check('разбор: ранги', abs(A.spearman([1, 2, 3, 4, 5], [2, 1, 4, 3, 5]) - .8) < 1e-9 and abs(A.spearman([1, 2, 2, 3], [1, 2, 2, 9]) - 1) < 1e-9)
+
+
 def dated(tmp):
     """Две даты: к первой у a и b одно и то же, ко второй общее переехало в библиотеку."""
     import dates as D
@@ -115,7 +124,7 @@ def main(tmp=None):
     with open(f, 'wb') as o: np.array([24, 2, off[-1]], np.int64).tofile(o); np.array([0] * 12 + [1] * 12, np.int32).tofile(o); off.tofile(o); np.concatenate(words).astype(np.uint32).tofile(o)
     subprocess.run([ne, 'find', f, f + 'e', '20', '0', '3000', '100'], check=True, capture_output=True); e = np.fromfile(f + 'e', np.dtype([('a', np.int32), ('b', np.int32), ('s', np.float32)])); check('похожесть против прямого счёта', len(e) > 100 and all(abs(s - (1 - lev(words[a], words[b]) / max(len(words[a]), len(words[b])))) < 1e-5 for a, b, s in e.tolist()), len(e))
     np.stack([e['a'], e['b']], 1).tofile(f + 'p'); subprocess.run([ne, 'align', f, f + 'p', f + 'r'], check=True); r = np.fromfile(f + 'r', np.int32).reshape(-1, 4); check('выравнивание', all(m + s + d == len(words[a]) and m + s + i == len(words[b]) and s + i + d == lev(words[a], words[b]) for (a, b, _), (m, s, i, d) in zip(e.tolist(), r.tolist())))
-    whole(tmp); dated(tmp); print(f'проверок {done}, не сошлось {len(bad)}', *bad)
+    whole(tmp); analysed(tmp); dated(tmp); print(f'проверок {done}, не сошлось {len(bad)}', *bad)
     if own: shutil.rmtree(tmp)
     return len(bad)
 
