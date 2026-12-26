@@ -1,0 +1,75 @@
+часть 1
+4
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          10           0           3          13
+/dev/root        145G   61G   85G  42% /
+3237c1496bb7566637d2bacf51c67d8c984d4e56
+docker.io/library/rust:1-bookworm
+info: syncing channel updates for nightly-2026-08-15-x86_64-unknown-linux-gnu
+info: latest update on 2026-08-15 for version 1.99.0-nightly (d453bdd8f 2026-08-14)
+info: downloading 4 components
+
+  nightly-2026-08-15-x86_64-unknown-linux-gnu installed - rustc 1.99.0-nightly (d453bdd8f 2026-08-14)
+
+info: checking for self-update (current version: 1.29.4)
+info: syncing channel updates for nightly-2026-08-15-x86_64-unknown-linux-gnu
+info: latest update on 2026-08-15 for version 1.99.0-nightly (d453bdd8f 2026-08-14)
+info: downloading 2 components
+rustc 1.99.0-nightly (d453bdd8f 2026-08-14)
+    Updating crates.io index
+     Locking 1 package to highest Rust 1.99.0-nightly compatible version
+      Adding mimalloc v0.1.52 (/rattle/rattle/bootstrap/image/for-antt)
+ Downloading crates ...
+  Downloaded itoa v1.0.18
+  Downloaded autocfg v1.5.0
+  Downloaded memchr v2.8.3
+  Downloaded num-integer v0.1.47
+  Downloaded zmij v1.0.23
+  Downloaded serde_core v1.0.229
+  Downloaded num-traits v0.2.19
+  Downloaded num-bigint v0.4.6
+  Downloaded serde_json v1.0.151
+  Downloaded libc v0.2.189
+   Compiling libc v0.2.189
+   Compiling autocfg v1.5.0
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.151
+   Compiling num-traits v0.2.19
+   Compiling antt-matches v0.0.0 (/rattle/antt/crates/antt-matches)
+   Compiling num-integer v0.1.47
+   Compiling antt-appendvec v0.0.0 (/rattle/antt/crates/antt-appendvec)
+   Compiling num-bigint v0.4.6
+   Compiling antt-bytes v0.0.0 (/rattle/antt/crates/antt-bytes)
+   Compiling antt-ide v0.0.0 (/rattle/antt/crates/antt-ide)
+   Compiling antt-terms v0.0.0 (/rattle/antt/crates/antt-terms)
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.18
+   Compiling antt-judge v0.0.0 (/rattle/antt/kernels/judge)
+   Compiling antt-text v0.0.0 (/rattle/antt/crates/antt-text)
+   Compiling antt-tree v0.0.0 (/rattle/antt/crates/antt-tree)
+   Compiling antt-values v0.0.0 (/rattle/antt/crates/antt-values)
+   Compiling antt-native v0.0.0 (/rattle/antt/crates/antt-native)
+   Compiling antt-proved-wide v0.0.0 (/rattle/antt/kernels/proved/wide)
+   Compiling antt-meter v0.0.0 (/rattle/antt/crates/antt-meter)
+   Compiling antt-proved-store v0.0.0 (/rattle/antt/kernels/proved/store)
+   Compiling antt-elab v0.0.0 (/rattle/antt/crates/antt-elab)
+   Compiling antt-proved-kernel v0.0.0 (/rattle/antt/kernels/proved/kernel)
+   Compiling antt-refiner v0.0.0 (/rattle/antt/crates/antt-refiner)
+   Compiling antt-formats v0.0.0 (/rattle/antt/crates/antt-formats)
+   Compiling mimalloc v0.1.52 (/rattle/rattle/bootstrap/image/for-antt)
+   Compiling antt-core v0.0.0 (/rattle/antt/crates/antt-core)
+   Compiling antt-proved v0.0.0 (/rattle/antt/kernels/proved)
+   Compiling antt-lsp v0.0.0 (/rattle/antt/crates/antt-lsp)
+   Compiling antt-process-sys v0.0.0 (/rattle/antt/crates/antt-process-sys)
+   Compiling antt v0.0.0 (/rattle/antt/crates/antt)
+   Compiling antt-tactics v0.0.0 (/rattle/antt/crates/antt-tactics)
+   Compiling antt-cli v0.0.0 (/rattle/antt/crates/antt-cli)
+    Finished `release` profile [optimized] target(s) in 11m 28s
+AnTT из 3237c1496bb7566637d2bacf51c67d8c984d4e56, сборка 698 с
+vector	0	776	114688	c1952ca76b43a6ca	40
+compare	0	653	126976	13e63e0af946f0cf	194
+compare_broken	0	641	126976	fcdfb0fd78b43086	100
+anim	0	632	114688	37816297eff76926	7
+vector_own	0	670	114688	d2b737c128adbba8	40
+anim_own	0	684	118784	bb11f0866165cb97	7
