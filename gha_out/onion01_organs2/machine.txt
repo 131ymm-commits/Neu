@@ -1,7 +1,7 @@
-коммит 1f6b05b7e3c939fd06d3c2226fbb499c38bf0776
-прогон 51881158649
-model name	: AMD EPYC 9V74 80-Core Processor
+коммит cc7a63b5ac991747025a6ae1fbe86b54ac7cb48b
+прогон 51885717725
+model name	: AMD EPYC 9V45 96-Core Processor
 4
 Docker version 29.4.2, build 055a478
 Python 3.13.18
-2026-12-26T02:02:53Z
+2026-12-26T02:45:03Z

@@ -39,6 +39,42 @@
      2
     ]
    ],
+   "общие, кто входит": [
+    [
+     "cli.py:run",
+     25,
+     [
+      "cfn-flip",
+      "remarshal",
+      "shyaml",
+      "yamale"
+     ]
+    ],
+    [
+     "formats/json_format.py:encode_text",
+     14,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:decode_text",
+     5,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:_isoformat",
+     4,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ]
+   ],
    "с судом расходится": {}
   }
  },
@@ -84,6 +120,42 @@
      "formats/json_format.py:_isoformat",
      4,
      2
+    ]
+   ],
+   "общие, кто входит": [
+    [
+     "cli.py:run",
+     25,
+     [
+      "cfn-flip",
+      "remarshal",
+      "shyaml",
+      "yamale"
+     ]
+    ],
+    [
+     "formats/json_format.py:encode_text",
+     14,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:decode_text",
+     5,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:_isoformat",
+     4,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
     ]
    ],
    "строк исполняет новая": 209,
@@ -133,6 +205,42 @@
      2
     ]
    ],
+   "общие, кто входит": [
+    [
+     "cli.py:run",
+     25,
+     [
+      "cfn-flip",
+      "remarshal",
+      "shyaml",
+      "yamale"
+     ]
+    ],
+    [
+     "formats/json_format.py:encode_text",
+     14,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:decode_text",
+     5,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:_isoformat",
+     4,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ]
+   ],
    "строк исполняет новая": 209,
    "из них общих для старых": 23,
    "мера 2": 0.11004784688995216
@@ -178,6 +286,42 @@
      "formats/json_format.py:_isoformat",
      4,
      2
+    ]
+   ],
+   "общие, кто входит": [
+    [
+     "cli.py:run",
+     25,
+     [
+      "cfn-flip",
+      "remarshal",
+      "shyaml",
+      "yamale"
+     ]
+    ],
+    [
+     "formats/json_format.py:encode_text",
+     14,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:decode_text",
+     5,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:_isoformat",
+     4,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
     ]
    ],
    "строк исполняет новая": 209,
@@ -227,6 +371,42 @@
      2
     ]
    ],
+   "общие, кто входит": [
+    [
+     "cli.py:run",
+     25,
+     [
+      "cfn-flip",
+      "remarshal",
+      "shyaml",
+      "yamale"
+     ]
+    ],
+    [
+     "formats/json_format.py:encode_text",
+     14,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:decode_text",
+     5,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:_isoformat",
+     4,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ]
+   ],
    "строк исполняет новая": 278,
    "из них общих для старых": 43,
    "мера 2": 0.15467625899280577
@@ -272,6 +452,42 @@
      "formats/json_format.py:_isoformat",
      4,
      2
+    ]
+   ],
+   "общие, кто входит": [
+    [
+     "cli.py:run",
+     25,
+     [
+      "cfn-flip",
+      "remarshal",
+      "shyaml",
+      "yamale"
+     ]
+    ],
+    [
+     "formats/json_format.py:encode_text",
+     14,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:decode_text",
+     5,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:_isoformat",
+     4,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
     ]
    ],
    "строк исполняет новая": 209,
@@ -321,6 +537,42 @@
      2
     ]
    ],
+   "общие, кто входит": [
+    [
+     "cli.py:run",
+     25,
+     [
+      "cfn-flip",
+      "remarshal",
+      "shyaml",
+      "yamale"
+     ]
+    ],
+    [
+     "formats/json_format.py:encode_text",
+     14,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:decode_text",
+     5,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:_isoformat",
+     4,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ]
+   ],
    "строк исполняет новая": 209,
    "из них общих для старых": 43,
    "мера 2": 0.20574162679425836
@@ -366,6 +618,42 @@
      "formats/json_format.py:_isoformat",
      4,
      2
+    ]
+   ],
+   "общие, кто входит": [
+    [
+     "cli.py:run",
+     25,
+     [
+      "cfn-flip",
+      "remarshal",
+      "shyaml",
+      "yamale"
+     ]
+    ],
+    [
+     "formats/json_format.py:encode_text",
+     14,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:decode_text",
+     5,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:_isoformat",
+     4,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
     ]
    ],
    "строк исполняет новая": 394,
@@ -415,6 +703,42 @@
      2
     ]
    ],
+   "общие, кто входит": [
+    [
+     "cli.py:run",
+     25,
+     [
+      "cfn-flip",
+      "remarshal",
+      "shyaml",
+      "yamale"
+     ]
+    ],
+    [
+     "formats/json_format.py:encode_text",
+     14,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:decode_text",
+     5,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:_isoformat",
+     4,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ]
+   ],
    "строк исполняет новая": 394,
    "из них общих для старых": 0,
    "мера 2": 0.0
@@ -460,6 +784,42 @@
      "formats/json_format.py:_isoformat",
      4,
      2
+    ]
+   ],
+   "общие, кто входит": [
+    [
+     "cli.py:run",
+     25,
+     [
+      "cfn-flip",
+      "remarshal",
+      "shyaml",
+      "yamale"
+     ]
+    ],
+    [
+     "formats/json_format.py:encode_text",
+     14,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:decode_text",
+     5,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:_isoformat",
+     4,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
     ]
    ],
    "строк исполняет новая": 439,
@@ -509,6 +869,42 @@
      2
     ]
    ],
+   "общие, кто входит": [
+    [
+     "cli.py:run",
+     25,
+     [
+      "cfn-flip",
+      "remarshal",
+      "shyaml",
+      "yamale"
+     ]
+    ],
+    [
+     "formats/json_format.py:encode_text",
+     14,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:decode_text",
+     5,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:_isoformat",
+     4,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ]
+   ],
    "строк исполняет новая": 241,
    "из них общих для старых": 19,
    "мера 2": 0.07883817427385892
@@ -554,6 +950,42 @@
      "formats/json_format.py:_isoformat",
      4,
      2
+    ]
+   ],
+   "общие, кто входит": [
+    [
+     "cli.py:run",
+     25,
+     [
+      "cfn-flip",
+      "remarshal",
+      "shyaml",
+      "yamale"
+     ]
+    ],
+    [
+     "formats/json_format.py:encode_text",
+     14,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:decode_text",
+     5,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:_isoformat",
+     4,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
     ]
    ],
    "строк исполняет новая": 183,
@@ -603,6 +1035,42 @@
      2
     ]
    ],
+   "общие, кто входит": [
+    [
+     "cli.py:run",
+     25,
+     [
+      "cfn-flip",
+      "remarshal",
+      "shyaml",
+      "yamale"
+     ]
+    ],
+    [
+     "formats/json_format.py:encode_text",
+     14,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:decode_text",
+     5,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:_isoformat",
+     4,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ]
+   ],
    "строк исполняет новая": 92,
    "из них общих для старых": 19,
    "мера 2": 0.20652173913043478
@@ -648,6 +1116,42 @@
      "formats/json_format.py:_isoformat",
      4,
      2
+    ]
+   ],
+   "общие, кто входит": [
+    [
+     "cli.py:run",
+     25,
+     [
+      "cfn-flip",
+      "remarshal",
+      "shyaml",
+      "yamale"
+     ]
+    ],
+    [
+     "formats/json_format.py:encode_text",
+     14,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:decode_text",
+     5,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:_isoformat",
+     4,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
     ]
    ],
    "строк исполняет новая": 319,
@@ -697,6 +1201,42 @@
      2
     ]
    ],
+   "общие, кто входит": [
+    [
+     "cli.py:run",
+     25,
+     [
+      "cfn-flip",
+      "remarshal",
+      "shyaml",
+      "yamale"
+     ]
+    ],
+    [
+     "formats/json_format.py:encode_text",
+     14,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:decode_text",
+     5,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:_isoformat",
+     4,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ]
+   ],
    "строк исполняет новая": 487,
    "из них общих для старых": 23,
    "мера 2": 0.04722792607802875
@@ -742,6 +1282,42 @@
      "formats/json_format.py:_isoformat",
      4,
      2
+    ]
+   ],
+   "общие, кто входит": [
+    [
+     "cli.py:run",
+     25,
+     [
+      "cfn-flip",
+      "remarshal",
+      "shyaml",
+      "yamale"
+     ]
+    ],
+    [
+     "formats/json_format.py:encode_text",
+     14,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:decode_text",
+     5,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:_isoformat",
+     4,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
     ]
    ],
    "строк исполняет новая": 414,
@@ -791,6 +1367,42 @@
      2
     ]
    ],
+   "общие, кто входит": [
+    [
+     "cli.py:run",
+     25,
+     [
+      "cfn-flip",
+      "remarshal",
+      "shyaml",
+      "yamale"
+     ]
+    ],
+    [
+     "formats/json_format.py:encode_text",
+     14,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:decode_text",
+     5,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:_isoformat",
+     4,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ]
+   ],
    "строк исполняет новая": 637,
    "из них общих для старых": 19,
    "мера 2": 0.029827315541601257
@@ -838,6 +1450,42 @@
      2
     ]
    ],
+   "общие, кто входит": [
+    [
+     "cli.py:run",
+     25,
+     [
+      "cfn-flip",
+      "remarshal",
+      "shyaml",
+      "yamale"
+     ]
+    ],
+    [
+     "formats/json_format.py:encode_text",
+     14,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:decode_text",
+     5,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:_isoformat",
+     4,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ]
+   ],
    "строк исполняет новая": 644,
    "из них общих для старых": 19,
    "мера 2": 0.029503105590062112
@@ -883,6 +1531,42 @@
      "formats/json_format.py:_isoformat",
      4,
      2
+    ]
+   ],
+   "общие, кто входит": [
+    [
+     "cli.py:run",
+     25,
+     [
+      "cfn-flip",
+      "remarshal",
+      "shyaml",
+      "yamale"
+     ]
+    ],
+    [
+     "formats/json_format.py:encode_text",
+     14,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:decode_text",
+     5,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
+    ],
+    [
+     "formats/json_format.py:_isoformat",
+     4,
+     [
+      "cfn-flip",
+      "remarshal"
+     ]
     ]
    ],
    "строк исполняет новая": 632,
