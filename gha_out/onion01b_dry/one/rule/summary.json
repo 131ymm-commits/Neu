@@ -9,7 +9,7 @@
   "строк исходника": 1445,
   "модель": "claude-haiku-5-5",
   "конец": "модель закончила",
-  "цена": 0.002783,
+  "цена": 0.00262,
   "вызовов API": 6,
   "вызовов инструментов": 10,
   "проверок": 2,
@@ -21,134 +21,23 @@
   "счетов": 1,
   "токены": {
    "input_tokens": 18,
-   "cache_creation_input_tokens": 4112,
-   "cache_read_input_tokens": 22129,
-   "output_tokens": 4092
+   "cache_creation_input_tokens": 2746,
+   "cache_read_input_tokens": 22221,
+   "output_tokens": 4106
   },
-  "секунд": 14.3,
+  "секунд": 7.5,
   "открытые": [
-   3,
+   49,
    49
   ],
   "закрытые": [
-   23,
+   195,
    195
   ],
   "сломано старых": {},
   "старые закрытые": {},
-  "решено": false,
-  "виды промахов": {
-   "cli/ext-json-input-yaml-out": 1,
-   "rnd/json-to-toml": 4,
-   "style/folded": 1,
-   "rnd/yaml-1.1-to-yaml-1.1": 2,
-   "rnd/yaml-to-python": 3,
-   "rnd/json-to-yaml": 2,
-   "rnd/yaml-to-yaml-1.2": 3,
-   "rnd/toml-to-yaml-1.2": 2,
-   "cli/python-bytes": 1,
-   "sl/file-valid": 1,
-   "yaml/tags-from-json": 1,
-   "tag/yaml-seq-tag-json": 1,
-   "toml/multiline-2": 1,
-   "str/yaml-datetime-key-json-k": 1,
-   "str/yaml-bool-key-toml-k": 1,
-   "rnd/cbor-to-yaml-1.1": 2,
-   "style/single": 1,
-   "limit/max-100": 1,
-   "toml/date-from-yaml": 1,
-   "fmt/json-toml-wrap": 1,
-   "rnd/yaml-to-msgpack": 3,
-   "rnd/msgpack-to-yaml-1.1": 2,
-   "str/yaml-null-key-json-k": 1,
-   "rnd/msgpack-to-cbor": 1,
-   "yaml/alias-expand": 1,
-   "bin/cbor-to-msgpack": 1,
-   "tag/yaml-scalar-tag-yaml": 1,
-   "rnd/json-to-yaml-1.1": 2,
-   "rnd/yaml-to-toml": 2,
-   "rnd/json-to-yaml-1.2": 2,
-   "rnd/yaml-to-cbor": 1,
-   "rnd/toml-to-toml": 3,
-   "starlark/file": 1,
-   "rnd/json-to-msgpack": 1,
-   "rnd/msgpack-to-python": 1,
-   "rnd/toml-to-python": 3,
-   "rnd/json-to-json": 3,
-   "date/toml-datetime-yaml": 1,
-   "indent/json-2": 1,
-   "sl/b64-to-bytes-msgpack": 1,
-   "str/toml-null-value-k": 1,
-   "style/width-inf": 1,
-   "rnd/yaml-1.1-to-toml": 2,
-   "rnd/yaml-to-yaml": 3,
-   "rnd/toml-to-json": 2,
-   "rnd/cbor-to-yaml": 1,
-   "fmt/json-python-width": 1,
-   "rnd/msgpack-to-toml": 2,
-   "fmt/json-msgpack": 1,
-   "rnd/toml-to-yaml": 5,
-   "bin/cbor-indef-array": 1,
-   "str/yaml-date-key-json-k": 1,
-   "cli/ext-yml-input": 1,
-   "toml/sort-keys": 1,
-   "limit/max-unlimited": 1,
-   "sl/bytes-b64": 1,
-   "starlark/both-err": 1,
-   "rnd/yaml-1.1-to-yaml-1.2": 1,
-   "cli/empty-yaml-null": 1,
-   "sl/iso-date-yaml": 1,
-   "bin/cbor-indef-map": 1,
-   "date/yaml-aware-msgpack": 1,
-   "stringify/yaml-null-toml-k": 1,
-   "style/literal": 1,
-   "yaml/starlark-bytes-err": 1,
-   "yaml12/bool-json": 1,
-   "fmt/json-yaml": 1,
-   "style/indent-4": 1,
-   "rnd/json-to-python": 2,
-   "tag/json-envelope-yaml": 1,
-   "tag/yaml-map-tag-json": 1,
-   "starlark/date-helper": 1,
-   "rnd/yaml-1.1-to-cbor": 1,
-   "yaml/tags-yaml-keep": 1,
-   "cli/missing-input-format-err": 1,
-   "tag/json-envelope-plain-yaml": 1,
-   "starlark/steps-unlimited": 1,
-   "sort/json": 1,
-   "starlark/expr": 1,
-   "rnd/toml-to-msgpack": 2,
-   "rnd/yaml-1.1-to-yaml": 1,
-   "sl/expression-valid": 1,
-   "rnd/yaml-to-json": 1,
-   "yaml12/out-from-json": 1,
-   "rnd/msgpack-to-json": 1,
-   "rnd/msgpack-to-yaml-1.2": 1,
-   "starlark/bytes-to-cbor": 1,
-   "fmt/toml-unwrap": 1,
-   "rnd/toml-to-cbor": 1,
-   "yaml/alias-keep": 1,
-   "fmt/toml-json-file": 1,
-   "sl/bytes-roundtrip": 1,
-   "bin/cbor-simple-err": 1,
-   "rnd/cbor-to-toml": 1,
-   "style/width-10": 1,
-   "bin/cbor-file-json": 1,
-   "bin/msgpack-bin-cbor": 1,
-   "bin/cbor-half-float": 1,
-   "stringify/yaml-date-json": 1,
-   "yaml/tags-json": 1,
-   "общий/слияние": 4,
-   "общий/слова": 3,
-   "общий/числа": 4,
-   "общий/повтор": 4,
-   "общий/метки": 3,
-   "общий/буквы": 4,
-   "общий/переносы": 4,
-   "общий/списки": 4,
-   "общий/длинное": 4,
-   "общий/обычное": 4
-  },
+  "решено": true,
+  "виды промахов": {},
   "кривая": [
    [
     0.04081632653061224,
@@ -156,9 +45,9 @@
     0.010256410256410256
    ],
    [
-    0.061224489795918366,
-    0.11794871794871795,
-    0.11794871794871795
+    1.0,
+    1.0,
+    1.0
    ]
   ],
   "строки": {
@@ -199,7 +88,7 @@
   "строк исходника": 620,
   "модель": "claude-haiku-5-5",
   "конец": "модель закончила",
-  "цена": 0.00253,
+  "цена": 0.002541,
   "вызовов API": 6,
   "вызовов инструментов": 10,
   "проверок": 2,
@@ -211,11 +100,11 @@
   "счетов": 1,
   "токены": {
    "input_tokens": 18,
-   "cache_creation_input_tokens": 2251,
-   "cache_read_input_tokens": 20242,
+   "cache_creation_input_tokens": 2322,
+   "cache_read_input_tokens": 20458,
    "output_tokens": 4088
   },
-  "секунд": 28.4,
+  "секунд": 14.4,
   "открытые": [
    50,
    50
@@ -229,7 +118,7 @@
   },
   "старые закрытые": {
    "remarshal": [
-    23,
+    195,
     195
    ]
   },
@@ -298,10 +187,10 @@
   "токены": {
    "input_tokens": 18,
    "cache_creation_input_tokens": 2476,
-   "cache_read_input_tokens": 20954,
+   "cache_read_input_tokens": 20952,
    "output_tokens": 4097
   },
-  "секунд": 33.0,
+  "секунд": 18.9,
   "открытые": [
    50,
    50
@@ -316,7 +205,7 @@
   },
   "старые закрытые": {
    "remarshal": [
-    23,
+    195,
     195
    ],
    "shyaml": [
@@ -376,7 +265,7 @@
   "строк исходника": 1017,
   "модель": "claude-haiku-5-5",
   "конец": "модель закончила",
-  "цена": 0.002586,
+  "цена": 0.002587,
   "вызовов API": 6,
   "вызовов инструментов": 10,
   "проверок": 2,
@@ -388,11 +277,11 @@
   "счетов": 1,
   "токены": {
    "input_tokens": 18,
-   "cache_creation_input_tokens": 2569,
-   "cache_read_input_tokens": 21277,
+   "cache_creation_input_tokens": 2575,
+   "cache_read_input_tokens": 21294,
    "output_tokens": 4100
   },
-  "секунд": 41.2,
+  "секунд": 26.3,
   "открытые": [
    50,
    50
@@ -408,7 +297,7 @@
   },
   "старые закрытые": {
    "remarshal": [
-    23,
+    195,
     195
    ],
    "shyaml": [

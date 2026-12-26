@@ -1,8 +1,8 @@
-коммит 7482aff1db4599e113e2810aed59a28d769eeadb
-прогон 51916128312
-model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+коммит ddc64f3c33da984466ffb253ac7cffe229adbcbe
+прогон 51919736440
+model name	: Intel(R) Xeon(R) 6973P-C
 4
 Docker version 29.4.2, build 055a478
 Python 3.13.18
 git version 2.56.1
-2026-12-26T07:34:35Z
+2026-12-26T08:09:41Z
