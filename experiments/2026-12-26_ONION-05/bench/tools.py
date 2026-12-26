@@ -2,6 +2,7 @@
 import collections, ctypes as C, os, subprocess, threading
 import concurrent.futures as cf
 import numpy as np
+import words as W
 
 HERE = os.path.dirname(os.path.abspath(__file__)); LINK = 3; MINW = 50; BINS = np.array([10, 20, 50, 100, 300, 1000], np.int32)
 P = lambda a: None if a is None else a.ctypes.data_as(C.c_void_p); N = C.c_int64
@@ -24,6 +25,8 @@ class Corpus:
         allw = np.concatenate(words) if words else np.zeros(0, np.int64); uniq, ids = np.unique(allw, return_inverse=True); self.kind = (uniq & 3).astype(np.int32); self.V = int(ids.max()) + 1 if len(ids) else 0
         self.t = np.empty(self.n, np.int32); self.line = np.zeros(self.n, bool); sep = np.zeros(self.n, bool); sep[self.start[1:] - 1] = True; self.t[~sep] = ids; self.t[sep] = self.V + np.arange(self.nf); self.line[~sep] = np.concatenate(first) if first else []
         self.file = np.repeat(np.arange(self.nf, dtype=np.int32), self.flen + 1); self.fn = fun; self.span = [(int(self.start[a[0]]), int(self.start[a[-1] + 1])) if len(a) else (0, 0) for a in (np.flatnonzero(self.prog == k) for k in range(self.P))]
+        said = np.isin(uniq, np.array(sorted(W.code(w, ks) for ks in (W.KEYS, W.PYKEYS) for w in ks), np.int64)) | (self.kind == 1); talk = np.ones(self.n, bool); talk[~sep] = said[ids] if len(ids) else False   # слово языка или имя; разделитель файла тоже рвёт ряд
+        edge = np.flatnonzero(np.diff(np.r_[True, talk, True].astype(np.int8))); self.tab = np.zeros(self.n, bool); [self.tab.__setitem__(slice(a, b), True) for a, b in zip(edge[::2], edge[1::2]) if b - a >= MINW]   # таблицы: от 50 слов подряд без единого имени
         self.words = np.array([int(self.flen[self.prog == k].sum()) for k in range(self.P)]); self.lines = np.array([int(self.line[a:b].sum()) for a, b in self.span])
 
     def nameless(self):
@@ -39,6 +42,10 @@ class Corpus:
         L = np.zeros(self.n, np.int32); S = np.zeros(self.n, np.int32) if src else None; ok = ok.astype(np.uint8); self.lib.other(P(self.sa), P(self.lcp), N(self.n), P(self.fr), P(self.prog), P(ok), minl, P(L), P(S)); return L, S
 
     def cover(self, L, k, minl): a, b = self.span[k]; return int(self.lib.cover(P(L), N(a), N(b), minl))
+
+    def cover_code(self, L, k, minl):
+        """То же, что cover, но таблицы чисел и строк не считаются."""
+        a, b = self.span[k]; i = np.arange(b - a, dtype=np.int64); l = L[a:b]; end = np.maximum.accumulate(np.where(l >= minl, i + l, 0)) if b > a else i; return int(((end > i) & ~self.tab[a:b]).sum())
 
     def archive(self, k, minl, L=None, S=None, own=True):
         a, b = self.span[k]; out = np.zeros(6 + len(BINS), np.int64); self.lib.archive(P(self.t), P(self.Ls) if own else None, P(self.Ss) if own else None, P(L), P(S), N(a), N(b), minl, P(BINS), len(BINS), P(out)); assert out[5] == 0, ('ссылка ведёт не туда', self.names[k])

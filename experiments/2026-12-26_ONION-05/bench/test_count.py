@@ -35,6 +35,14 @@ def pieces(lib, n=300):
     check('повторы против перебора', True)
 
 
+def tables(lib):
+    """Одинаковые таблицы чисел дают повтор, но не общий код: счёт без таблиц видит только функцию."""
+    rnd = random.Random(5); same, own = func(rnd), [func(rnd), func(rnd)]; tab = 'static T: [u8; 120] = [' + ', '.join(['0', '7'] * 60) + '];\n'; progs = []
+    for k in range(2): s = own[k] + tab + same; t, first, fs, *_ = W.rust(s); progs.append((f'p{k}', '', [('src/a.rs', 0, np.array([W.code(w, W.KEYS) for w in t], np.int64), first, fs, [], False)]))
+    c = T.Corpus(progs).index(lib); L, _ = c.other(np.ones(c.nf, bool)); n = len(W.rust(same)[0]); m = len(W.rust(tab)[0]); q = 5 + 239 + 2   # после u8: ; 120 ] = [ и числа с запятыми, ] ;
+    check('таблицы узнаны', [int(c.tab[a:b].sum()) for a, b in c.span] == [q, q], c.tab.sum(), q); check('повтор без таблиц', c.cover(L, 0, 50) in (n + m, n + m + 1) and c.cover_code(L, 0, 50) - n in range(m - q, m - q + 2) and c.cover(c.Ls, 0, 50) > 200 and c.cover_code(c.Ls, 0, 50) == 0, c.cover(L, 0, 50), c.cover_code(L, 0, 50), n, m, q)
+
+
 def lev(a, b):
     r = list(range(len(b) + 1))
     for i, x in enumerate(a, 1):
@@ -71,7 +79,7 @@ def commit(d, files, when='2026-12-01T00:00:00Z'):
 def fake_crate(a): return a[0], a[1], (1000, 100) if a[0] != 'gone' else None
 
 
-LOCK = '\n'.join('[[package]]\nname = "%s"\nversion = "%s"\n%s' % (n, v, f'source = "{s}"\n' if s else '') for n, v, s in (('app', '0.1.0', ''), ('serde', '1.0.0', 'registry+https://github.com/rust-lang/crates.io-index'), ('windows-sys', '0.6.0', 'registry+https://github.com/rust-lang/crates.io-index'), ('%s', '2.0.0', 'registry+https://github.com/rust-lang/crates.io-index'), ('craft-one', '0.1.0', 'git+https://github.com/storytold/craft-libs?rev=abc#abc')))
+LOCK = '\n'.join('[[package]]\nname = "%s"\nversion = "%s"\n%s' % (n, v, f'source = "{s}"\n' if s else '') for n, v, s in (('app', '0.1.0', ''), ('serde', '1.0.0', 'registry+https://github.com/rust-lang/crates.io-index'), ('windows-sys', '0.6.0', 'registry+https://github.com/rust-lang/crates.io-index'), ('%s', '2.0.0', 'registry+https://github.com/rust-lang/crates.io-index'), ('craft-one', '0.1.0', 'git+https://github.com/storytold/craft-libs?rev=abc#' + 'abc' * 13 + 'a')))
 
 
 def whole(tmp):
@@ -92,7 +100,7 @@ def whole(tmp):
     got = d['доли']['b']; want = wl(shared); check('точные копии у другого клона', got['другие клоны']['300'] == want and abs(got['другие клоны']['50'] - want - runs) <= .06 * want, got['другие клоны'], want, runs); want = wl(lib_f[:10]); check('точные копии в библиотеке', abs(got['библиотека']['50'] - want) <= .08 * want, got['библиотека'], want); check('у чужих общего нет', all(d['доли'][n]['чужие']['20'] == 0 and d['доли'][n]['тот же издатель, другое']['20'] == 0 for n in 'abc'), d['доли']['b']['чужие']); check('у c общего нет', d['доли']['c']['библиотека и другие клоны']['20'] == 0)
     p = [x for x in d['функции']['взаимно лучшие пары'] if x['A'] == 'a' and x['B'] == 'b'][0]; t = str(d['функции']['порог']); fp = d['функции']['ложных у клонов по порогам']; i = K.TS.index(d['функции']['порог']); check('порог - первый, где ложных не больше сотой', fp[i] <= .01 and all(x > .01 for x in fp[:i]) and i <= 3, fp); check('взаимно лучшие пары', p[t]['пар'] == 50 and p[t]['одинаковых_пар'] == 30, p); z = p[t]; check('замены внутри пар', all(len(x) == len(y) for x, y in twins) and abs(z['заменено'] - subs) <= .03 * subs and z['вставлено'] + z['потеряно'] <= .03 * subs, z, subs)
     s = d['функции']['семьи']; check('семьи', (s['a']['новых'], s['b']['новых'], s['c']['новых']) == (100, 40, 100), s); m = d['пары точных повторов']; check('пары: общее видно только у a и b', m['a']['b']['50'] > 0 and m['c']['b']['50'] == 0 and m['x']['b']['50'] == 0); a = d['архив']['клоны с библиотекой']['b']; alone, both = T.size(a['сама']['20']), T.size(a['с базой']['20']); want = wl(shared) + wl(lib_f[:10]); check('архив снял копии', .95 * want < alone - both < want + wl(mut), alone, both, want)
-    q = {n: [np.mean([r['доля']['b'] for r in d['размер'] if r['B'] == n and r['s'] == x]) for x in K.SIZES] for n in 'ac'}; check('доля растёт с размером второй программы', q['a'][0] < q['a'][1] < q['a'][2] and abs(q['a'][2] / (m['a']['b']['50'] / size['b']) - 20000 / size['a']) < .15 and max(q['c']) == 0, q); h = {n: [np.mean([r['доля']['b'] for r in d['размер, функции'] if r['B'] == n and r['s'] == x]) for x in K.SIZES] for n in 'ac'}; check('то же по функциям', h['a'][0] < h['a'][2] and max(h['c']) < .03, h); w = d['целые программы']; pr = w['пары'][0]; check('целые программы', w['не_найдено'] == ['gone 2.0.0'] and w['программы']['a']['пакеты'][0] == 3 and w['программы']['a']['пакеты_своей_системы'][0] == 2 and pr['все']['те_же_пакеты'] == [2, 200] and pr['своей системы']['те_же_пакеты'] == [1, 100] and w['наборы']['семь клонов Adobe']['пакеты'] == dict(врозь=500, один_раз=300, штук=4), w)
+    q = {n: [np.mean([r['доля']['b'] for r in d['размер'] if r['B'] == n and r['s'] == x]) for x in K.SIZES] for n in 'ac'}; check('доля растёт с размером второй программы', q['a'][0] < q['a'][1] < q['a'][2] and abs(q['a'][2] / (m['a']['b']['50'] / size['b']) - 20000 / size['a']) < .15 and max(q['c']) == 0, q); h = {n: [np.mean([r['доля']['b'] for r in d['размер, функции'] if r['B'] == n and r['s'] == x]) for x in K.SIZES] for n in 'ac'}; check('то же по функциям', h['a'][0] < h['a'][2] and max(h['c']) < .03, h); w = d['целые программы']; pr = w['пары'][0]; check('библиотека в целой программе', w['программы']['a']['библиотека'] == [1, size['lib'], d['размеры']['lib']['строк']] and w['программы']['a']['ревизии_библиотеки'] == ['abcabcabcabc'] and w['программы']['x']['библиотека'][0] == 1 and pr['все']['библиотека'] == [1, d['размеры']['lib']['строк']], w['программы']); check('целые программы', w['не_найдено'] == ['gone 2.0.0'] and w['программы']['a']['пакеты'][0] == 3 and w['программы']['a']['пакеты_своей_системы'][0] == 2 and pr['все']['те_же_пакеты'] == [2, 200] and pr['своей системы']['те_же_пакеты'] == [1, 100] and w['наборы']['семь клонов Adobe']['пакеты'] == dict(врозь=500, один_раз=300, штук=4), w)
     n0 = d['доли без имён']['b']; check('без имён совпадает не меньше', n0['другие клоны']['50'] >= got['другие клоны']['50'] and n0['чужие']['300'] == 0, n0); prs = json.load(open(os.path.join(out, 'pairs.json'))); check('тексты пар', prs and all(x[y]['текст'].startswith('fn ' + x[y]['имя']) and x[y]['текст'].endswith('}') for x in prs for y in 'AB') and d['тёзки']['текстов взято'][0] == d['тёзки']['текстов взято'][1], len(prs)); check('найденные копии', d['вставленные копии']['0']['нашлась_та_самая'] == 1 and d['вставленные копии']['0.3']['нашлась_та_самая'] > .9, d['вставленные копии'])
     if shutil.which('zstd'): z = d['обычный архиватор']; check('архиватор: вместе меньше, если есть общее', z['вместе']['восемь своих'][1] < .9 * sum(z['отдельно'][n][1] for n in ('a', 'b')) and z['вместе']['восемь чужих'][1] > .95 * sum(z['отдельно'][n][1] for n in ('x', 'y')), z)
     else: print('архиватора zstd нет, его проверка пропущена')
@@ -118,7 +126,7 @@ def dated(tmp):
 
 
 def main(tmp=None):
-    own = tmp is None; tmp = tmp or tempfile.mkdtemp(); lib, ne = T.compile_all(os.path.join(tmp, 'bin')); lexer(); pieces(lib); rnd = random.Random(3)
+    own = tmp is None; tmp = tmp or tempfile.mkdtemp(); lib, ne = T.compile_all(os.path.join(tmp, 'bin')); lexer(); pieces(lib); tables(lib); rnd = random.Random(3)
     words = [[rnd.randrange(9) for _ in range(rnd.randint(50, 90))] for _ in range(12)] + [None] * 12; words[12:] = [[rnd.randrange(9) if rnd.random() < .2 else x for x in w if rnd.random() > .1] + [rnd.randrange(9)] * 3 for w in words[:12]]
     f = os.path.join(tmp, 'g.bin'); off = np.r_[0, np.cumsum([len(w) for w in words])].astype(np.int64)
     with open(f, 'wb') as o: np.array([24, 2, off[-1]], np.int64).tofile(o); np.array([0] * 12 + [1] * 12, np.int32).tofile(o); off.tofile(o); np.concatenate(words).astype(np.uint32).tofile(o)

@@ -7,7 +7,7 @@ import tools as T, words as W
 
 # порядок - по дате первого коммита (разведка); первые семь - Photoshop, Illustrator, Premiere, Lightroom, Acrobat, After Effects, InDesign
 APPS = 'photocraft vectorcraft filmcraft lightcraft pdfcraft effectcraft designcraft cadcraft deckcraft gridcraft soundcraft wordcraft craft-launcher figcraft loopcraft texturecraft fontcraft stencilcraft craft-anything materialcraft anicraft boxcraft'.split()
-ADOBE = APPS[:7]; LIBS = ['craft-libs', 'craft-ai-integrations']; SAME = ['artcraft-services', 'artcraft', 'artcraftx']
+ADOBE = APPS[:7]; LIBS = ['craft-libs', 'craft-ai-integrations']; OWN_LIBS = {'storytold/' + x for x in LIBS}; SAME = ['artcraft-services', 'artcraft', 'artcraftx']
 BIG = ['zed-industries/zed', 'rerun-io/rerun', 'bevyengine/bevy', 'servo/servo', 'nushell/nushell', 'GraphiteEditor/Graphite', 'FyroxEngine/Fyrox', 'ruffle-rs/ruffle']   # восемь чужих
 PEERS = ['vectorcraft', 'photocraft', 'effectcraft', 'designcraft', 'pdfcraft', 'figcraft', 'filmcraft', 'soundcraft']                                                # восемь своих, ближайших к ним по размеру
 ALIEN = BIG + ['typst/typst', 'ironcalc/IronCalc', 'lapce/lapce', 'helix-editor/helix', 'gyroflow/gyroflow', 'flxzt/rnote', 'ricosjp/truck']
@@ -35,19 +35,19 @@ def crate_of(path):
 
 
 def sizes(c, raw):
-    return {n: dict(файлов=int((c.prog == k).sum()), строк=int(c.lines[k]), слов=int(c.words[k]), слов_испытаний=int(sum(f[1] for f in raw[n][0])), порождённых_файлов=sum(f[6] for f in raw[n][0]), файлов_испытаний=len(raw[n][1]), функций=sum(1 for f in c.fn if f[0] == k), слов_в_функциях_от_50=int(sum(f[3] - f[2] for f in c.fn if f[0] == k and f[3] - f[2] >= T.MINW))) for k, n in enumerate(c.names)}
+    return {n: dict(файлов=int((c.prog == k).sum()), строк=int(c.lines[k]), слов=int(c.words[k]), слов_в_таблицах=int(c.tab[slice(*c.span[k])].sum()), слов_испытаний=int(sum(f[1] for f in raw[n][0])), порождённых_файлов=sum(f[6] for f in raw[n][0]), файлов_испытаний=len(raw[n][1]), функций=sum(1 for f in c.fn if f[0] == k), слов_в_функциях_от_50=int(sum(f[3] - f[2] for f in c.fn if f[0] == k and f[3] - f[2] >= T.MINW))) for k, n in enumerate(c.names)}
 
 
 def covers(c, groups):
     """Доля слов программы внутри точных повторов не короче m, найденных в группе (самой программы в ней нет)."""
     G = {g: np.isin(c.prog, [c.names.index(x) for x in names]) for g, names in groups.items()}; Ls = dict(zip(G, T.pmap(lambda ok: c.other(ok)[0], list(G.values()), 3)))
     out = {n: {'в себе': {m: c.cover(c.Ls, k, m) for m in MS}, **{g: {m: c.cover(L, k, m) for m in MS} for g, L in Ls.items()}} for k, n in enumerate(c.names)}
-    a, b = 'библиотека', 'другие клоны'
+    a, b = 'библиотека', 'другие клоны'; both = None
     if a in Ls and b in Ls:
         both = np.maximum(Ls[a], Ls[b])
         for k, n in enumerate(c.names): out[n]['библиотека и другие клоны'] = {m: c.cover(both, k, m) for m in MS}
-        return out, both, Ls
-    return out, None, Ls
+    for k, n in enumerate(c.names): out[n]['без таблиц, от 50'] = {'в себе': c.cover_code(c.Ls, k, 50), **{g: c.cover_code(L, k, 50) for g, L in Ls.items()}, **({'библиотека и другие клоны': c.cover_code(both, k, 50)} if both is not None else {})}
+    return out, both, Ls
 
 
 def matrix(c, names, m=50):
@@ -204,18 +204,19 @@ def crate(a):
 
 def bodies(c, repos, pins, pool, sizer=crate):
     """Целая программа: своё + пакеты общей библиотеки + сторонние пакеты по Cargo.lock. Сколько у двух программ одного и того же."""
-    locks = {n: lock_of(show(repos[n], pins[n], 'Cargo.lock') or '') for n in APPS + BIG if n in repos and show(repos[n], pins[n], 'Cargo.lock')}; need = sorted({(a, b) for l in locks.values() for a, b, s in l if s != 'свой' and s != 'storytold/craft-libs'}); size = {(a, b): v for a, b, v in pool.imap_unordered(sizer, need, 8)}
+    text = {n: show(repos[n], pins[n], 'Cargo.lock') for n in APPS + BIG if n in repos}; locks = {n: lock_of(t) for n, t in text.items() if t}; rev = {n: set(re.findall(r'craft-libs(?:\.git)?[^#"]*#([0-9a-f]{12})', t)) for n, t in text.items()}; need = sorted({(a, b) for l in locks.values() for a, b, s in l if s != 'свой' and s not in OWN_LIBS}); size = {(a, b): v for a, b, v in pool.imap_unordered(sizer, need, 8)}
     lib = {}
-    if 'craft-libs' in repos:
-        k = c.names.index('craft-libs'); by = collections.Counter(); ln = collections.Counter()
+    for L in LIBS:
+        if L not in repos: continue
+        k = c.names.index(L); by = collections.Counter(); ln = collections.Counter()
         for f in np.flatnonzero(c.prog == k): d = crate_of(c.paths[f]); by[d] += int(c.flen[f]); ln[d] += int(c.line[c.start[f]:c.start[f] + c.flen[f]].sum())
-        for path, _ in W.listing(repos['craft-libs'], pins['craft-libs'], lambda p: p.endswith('Cargo.toml')):
-            m = re.search(r'^\s*\[package\][^\[]*?^\s*name\s*=\s*"([^"]+)"', show(repos['craft-libs'], pins['craft-libs'], path), re.M | re.S)
+        for path, _ in W.listing(repos[L], pins[L], lambda p: p.endswith('Cargo.toml')):
+            m = re.search(r'^\s*\[package\][^\[]*?^\s*name\s*=\s*"([^"]+)"', show(repos[L], pins[L], path), re.M | re.S)
             if m: d = os.path.dirname(path) or '.'; lib[m[1]] = (by[d], ln[d])
     out = dict(пакетов=len(need), не_найдено=sorted(f'{a} {b}' for (a, b), v in size.items() if v is None)[:80], программы={}, пары=[]); parts = {}
     for n, l in locks.items():
-        k = c.names.index(n); own = {('своё', n): (int(c.words[k]), int(c.lines[k]))}; L = {('библиотека', a): lib.get(a, (0, 0)) for a, b, s in l if s == 'storytold/craft-libs'}; X = {('пакет', a, b): size[(a, b)] or (0, 0) for a, b, s in l if s not in ('свой', 'storytold/craft-libs')}; H = {q: v for q, v in X.items() if not FOREIGN_OS.match(q[1])}; parts[n] = (own, L, X, H)
-        out['программы'][n] = dict(своё=own[('своё', n)], библиотека=[len(L), sum(v[0] for v in L.values()), sum(v[1] for v in L.values())], пакеты=[len(X), sum(v[0] for v in X.values()), sum(v[1] for v in X.values())], пакеты_своей_системы=[len(H), sum(v[0] for v in H.values()), sum(v[1] for v in H.values())])
+        k = c.names.index(n); own = {('своё', n): (int(c.words[k]), int(c.lines[k]))}; L = {('библиотека', a): lib.get(a, (0, 0)) for a, b, s in l if s in OWN_LIBS}; X = {('пакет', a, b): size[(a, b)] or (0, 0) for a, b, s in l if s != 'свой' and s not in OWN_LIBS}; H = {q: v for q, v in X.items() if not FOREIGN_OS.match(q[1])}; parts[n] = (own, L, X, H)
+        out['программы'][n] = dict(своё=own[('своё', n)], ревизии_библиотеки=sorted(rev.get(n, ())), библиотека=[len(L), sum(v[0] for v in L.values()), sum(v[1] for v in L.values())], пакеты=[len(X), sum(v[0] for v in X.values()), sum(v[1] for v in X.values())], пакеты_своей_системы=[len(H), sum(v[0] for v in H.values()), sum(v[1] for v in H.values())])
     for i, a in enumerate(parts):
         for b in list(parts)[i + 1:]:
             r = dict(A=a, B=b)
@@ -229,14 +230,14 @@ def bodies(c, repos, pins, pool, sizer=crate):
     return out
 
 
-def squeeze(repos, pins, raw, sets, d):
+def squeeze(repos, pins, have, sets, d):
     """Второй способ: обычный архиватор (zstd, окно 2 Гб) по тем же файлам: каждую программу отдельно и все вместе."""
     if not shutil.which('zstd'): return None
     def pack(names, tag):
         p = os.path.join(d, tag + '.txt')
         with open(p, 'wb') as o:
             for n in names:
-                have = {f[0] for f in raw[n][0] if not f[6]}; files = [x for x in W.listing(repos[n], pins[n], lambda q: q.endswith('.rs')) if x[0] in have]
+                files = [x for x in W.listing(repos[n], pins[n], lambda q: q.endswith('.rs')) if x[0] in have[n]]
                 for s in W.read_files(repos[n], [b for _, b in files]): o.write(s.encode())
         a = os.path.getsize(p); subprocess.run(['zstd', '-q', '-f', '-19', '--long=31', '-T4', p, '-o', p + '.zst'], check=True); z = os.path.getsize(p + '.zst'); os.remove(p); os.remove(p + '.zst'); return [a, z]
     one = {}
@@ -289,7 +290,8 @@ def main(out, tmp):
             if ta and tb: pairs.append(dict(вид=kind, A=dict(где=f'{c.names[A[0]]}:{c.paths[A[1]]}', имя=A[4], слов=int(g.size[i]), текст=ta), B=dict(где=f'{c.names[B[0]]}:{c.paths[B[1]]}', имя=B[4], слов=int(g.size[j]), текст=tb)))
         json.dump(pairs, open(os.path.join(out, 'pairs.json'), 'w'), ensure_ascii=False, indent=0); R['тёзки']['текстов взято'] = [len(pick), len(pairs)]; save(); log('тёзки'); del g, tops, c.sa, c.lcp, c.fr
         R['целые программы'] = bodies(c, repos, pins, pool); save(); log('целые программы')
-    R['обычный архиватор'] = squeeze(repos, pins, raw, {'клоны с библиотекой': LIBS + APPS, 'восемь своих': PEERS, 'восемь чужих': BIG}, tmp); R['минут'] = round((time.time() - t0) / 60, 1); save(); log('готово')
+    have = {n: {f[0] for f in raw[n][0] if not f[6]} for n in LIBS + APPS + BIG}; del raw, c   # архиватору нужна память
+    R['обычный архиватор'] = squeeze(repos, pins, have, {'клоны с библиотекой': LIBS + APPS, 'восемь своих': PEERS, 'восемь чужих': BIG}, tmp); R['минут'] = round((time.time() - t0) / 60, 1); save(); log('готово')
 
 
 if __name__ == '__main__': main(*sys.argv[1:3])
