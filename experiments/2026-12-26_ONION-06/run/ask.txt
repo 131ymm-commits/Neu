@@ -1,5 +1,3 @@
-dev //neu/base/bytes:bytes
-dev //neu/base/ids:ids
 dev //neu/clones:clones
 dev //neu/clones_rust:clones_rust
-dev //neu/programs/texts:texts
+dev //neu/base/ids_broken:ids

@@ -1,15 +1,23 @@
 from RattleGenerated.Prelude use ThisTarget
 mod proofs ⦃this_target : ThisTarget⦄ where
+pub mod Marks
 from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌
 from Rattle.bytes.specs use field
 from Rattle.clones.crate.needs use
-    numbers-any-le_u16-returns-goal, numbers-light-u32_at-returns-goal, numbers-pdf-u16_at-returns-goal
+    names-a_id-valid_id-returns-goal, names-v_id-valid_id-returns-goal, numbers-any-le_u16-returns-goal,
+    numbers-light-u32_at-returns-goal, numbers-pdf-u16_at-returns-goal
+from Rattle.clones.crate.proofs.Marks use in_marks
 pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Rattle.core.specs.Lemmas.Traits.Listing use all_pass, items
+from Rattle.ids.specs use allowed
+from RattleLanguage.Options use all
 from native.List use drop, drop-take, take
 from std.List use List
+from std.Logic use inl, inr
 from std.Path use ap, ◌∙◌, ◌≡◌
 
--- кусок среза от at до at + width — это поле из договора
+-- ---- числа: кусок среза от at до at + width — это поле из договора
+
 cut : (width at : ℕ) (bytes : List ℕ) → drop at (take (at + width) bytes) ≡ field width bytes at
 cut width at bytes =
     let same : at + width - at ≡ width = omega in
@@ -23,3 +31,39 @@ numbers-any-le_u16-returns known = grind_qf (cut 2 known.args.at known.args.b.no
 
 pub numbers-pdf-u16_at-returns {𝓁} : numbers-pdf-u16_at-returns-goal {𝓁}
 numbers-pdf-u16_at-returns known = grind_qf (cut 2 known.args.at known.args.bytes.now)
+
+-- ---- имена: `all` по байтам спрашивает то же, что правило из договора
+
+pub names-v_id-valid_id-returns {𝓁} : names-v_id-valid_id-returns-goal {𝓁}
+names-v_id-valid_id-returns known =
+    elim known.after-if-contains.branch [
+      | inl way ↦
+          let each : way.all.result ≡ all allowed known.args.id.now =
+            all_pass way.all.ensures.value (items way.bytes.ensures.value) grind in
+          grind_qf
+      | inr way ↦
+          elim way.not-then-contains.branch [
+            | inl off ↦ grind_qf
+            | inr off ↦
+                let each : off.all.result ≡ all allowed known.args.id.now =
+                  all_pass off.all.ensures.value (items off.bytes.ensures.value) grind in
+                grind_qf
+          ]
+    ]
+
+pub names-a_id-valid_id-returns {𝓁} : names-a_id-valid_id-returns-goal {𝓁}
+names-a_id-valid_id-returns known =
+    elim known.after-if-contains.branch [
+      | inl way ↦
+          let each : way.all.result ≡ all allowed known.args.id.now =
+            all_pass way.all.ensures.value (items way.bytes.ensures.value) (grind in_marks) in
+          grind_qf
+      | inr way ↦
+          elim way.not-then-contains.branch [
+            | inl off ↦ grind_qf
+            | inr off ↦
+                let each : off.all.result ≡ all allowed known.args.id.now =
+                  all_pass off.all.ensures.value (items off.bytes.ensures.value) (grind in_marks) in
+                grind_qf
+          ]
+    ]
