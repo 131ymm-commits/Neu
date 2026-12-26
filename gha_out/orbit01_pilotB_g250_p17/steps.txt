@@ -1,0 +1,1 @@
+run_orbit.py pilotB_g250 17/20: код 0, 81 с

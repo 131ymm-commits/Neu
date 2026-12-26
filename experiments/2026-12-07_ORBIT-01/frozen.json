@@ -1,0 +1,27 @@
+{
+ "script": "experiments/2026-12-07_ORBIT-01/make_frozen.py",
+ "note": "Суммы sha256 файлов ORBIT-01 на момент регистрации.",
+ "sha256": {
+  "experiments/2026-12-07_ORBIT-01/orbit_core.py": "af1b70aff0de13d711c0bd824647c7b3cfd75d21a8301969e3599b9458a48585",
+  "experiments/2026-12-07_ORBIT-01/run_orbit.py": "89807668c727d2e145805fad7dbaf710921ebaeec0cc32229ff1d5f10bcf3212",
+  "experiments/2026-12-07_ORBIT-01/make_plan.py": "3c9cc1b7ff56e34046d904db6f7061a0d73069cdc3a7564863d30922084d70a9",
+  "experiments/2026-12-07_ORBIT-01/make_config.py": "9e49aa7a61dc725dc6d524cf6d7b68e4029a74b4d63f399d5ee931b2c63090ee",
+  "experiments/2026-12-07_ORBIT-01/analyze_orbit.py": "0d867dfb0c8e49c13e42dc53e48a012d04675824f699a7df40b65bb1d8fc8509",
+  "experiments/2026-12-07_ORBIT-01/pilot_summary.py": "132e2e61179de6953466371d70eb8b2bdaa244b22366e4f83fdafe24bc58b10e",
+  "experiments/2026-12-07_ORBIT-01/recheck_orbit.py": "acabe221d3bcb1f7ffa755cca847a1f1533a01254efea286ed9302e617a7039a",
+  "experiments/2026-12-07_ORBIT-01/sens_params.py": "a5973b05afc1b716e5c50dabff7b783f7cb38683ea60d1fa0b7a6f43a46650f0",
+  "experiments/2026-12-07_ORBIT-01/outcome_orbit.py": "26fa6963cb2461367236c6f687f060012e8d1839ee9ae52e9b80b447bc8f14e4",
+  "experiments/2026-12-07_ORBIT-01/parts_check.py": "10b609a529f35c04d6afa7942dd2f5430dc8824a63771fa7e54adaab8ef4f710",
+  "experiments/2026-12-07_ORBIT-01/sens_seed.py": "c23f3fec8e88350be37417b9d9012e524493f852d4ed6956a80b8c280fa9e306",
+  "experiments/2026-12-07_ORBIT-01/config_test.json": "079065c9b5a5635876ce7b1d3b691324cd448a89203aefc288468b4279cc9f26",
+  "experiments/2026-12-07_ORBIT-01/plan_test.json": "15fdb9a3dc1fb8feb3b3908bc22797796ef2f19b97ca2cdb0acabf900770b0e2",
+  "experiments/2026-12-07_ORBIT-01/params_test.json": "949ea59eaf3cc9ed56ba3b58a3310d7e2c68fcbeb984e244fdd1e6ff5b8eb073",
+  "experiments/2026-12-07_ORBIT-01/bets.json": "5a1b577c55d9900e063b3d5cc708658a28ae1e1c1577cb07d8478dc2494957c7",
+  "experiments/2026-12-07_ORBIT-01/jobs/run_part.sh": "ca54ed7fad47567e65748d7e2d4041d10173024ebaac9e269fcb20f02a3fcaa3",
+  "experiments/2026-12-07_ORBIT-01/jobs/test_part.sh": "6461e8b9d88567853867c9447c1591bf593fb28ead3e92f6223e29c39df254af",
+  "experiments/2026-12-07_ORBIT-01/jobs/test_an.sh": "fce6c4cf87ddeec8c83d57043d8ce1f71e3d759ac5463fc80593462e92f2ec31",
+  "experiments/2026-12-07_ORBIT-01/make_frozen.py": "8ccb3fb09f602cfc945e61ded77c414ca5f51208e9a22788bbf7084f14738c9f",
+  ".github/workflows/neu-par.yml": "bd636a5014cf5467cfa885369724389c7b3acf4cfc54e7ae996241bc885b9e46",
+  "tools/raw_status.py": "869c52ee1b0d2498f2474c270d32534ff3b81e120df46f38ed6fbcf4c2eaf94c"
+ }
+}

@@ -1,0 +1,602 @@
+{
+"1": {
+"вид": "случайные",
+"A": "vectorcraft:crates/ui-egui/src/sysclip.rs clear_system_clipboard",
+"B": "texturecraft:crates/ui-egui/src/generator_panel.rs attribute"
+},
+"2": {
+"вид": "тёзки",
+"A": "cadcraft:crates/ui-egui/src/palettes.rs shown_part",
+"B": "figcraft:crates/engine/src/design/audit.rs shown_part"
+},
+"3": {
+"вид": "похожие",
+"A": "designcraft:crates/fonts/src/fontdb.rs curve_to",
+"B": "effectcraft:crates/pdf/src/font.rs curve_to"
+},
+"4": {
+"вид": "тёзки",
+"A": "craft-launcher:crates/native/src/nightly_profile.rs clean_downloads",
+"B": "craft-libs:crates/update/src/http.rs clean_downloads"
+},
+"5": {
+"вид": "случайные",
+"A": "texturecraft:crates/automation/src/desktop_prefs.rs settings_folder",
+"B": "vectorcraft:crates/engine/src/cmd/printadvanced.rs reaches_characters"
+},
+"6": {
+"вид": "случайные",
+"A": "vectorcraft:crates/ui-egui/src/panels/actions/model.rs recording_base",
+"B": "gridcraft:crates/ui-egui/src/objects.rs open_object"
+},
+"7": {
+"вид": "тёзки",
+"A": "lightcraft:crates/fetch/src/lib.rs local_path",
+"B": "craft-libs:crates/ipc/src/payload.rs local_path"
+},
+"8": {
+"вид": "тёзки",
+"A": "soundcraft:crates/clap-host/src/registry.rs scan_in_background",
+"B": "designcraft:crates/fonts/src/fontdb/system.rs scan_in_background"
+},
+"9": {
+"вид": "тёзки",
+"A": "photocraft:crates/compose/src/extents.rs layer_bounds",
+"B": "craft-libs:crates/stencilcraft-document/src/lib.rs layer_bounds"
+},
+"10": {
+"вид": "тёзки",
+"A": "craft-launcher:crates/ui-egui/src/theme_fonts.rs cjk_font",
+"B": "cadcraft:crates/ui-egui/src/theme.rs cjk_font"
+},
+"11": {
+"вид": "похожие",
+"A": "photocraft:crates/gpu/src/kit.rs uniform_entry",
+"B": "filmcraft:crates/gpu/src/mask.rs storage"
+},
+"12": {
+"вид": "случайные",
+"A": "figcraft:crates/ui-egui/src/panels/section_panel.rs status_menu",
+"B": "loopcraft:crates/engine/src/steps.rs copy_row"
+},
+"13": {
+"вид": "тёзки",
+"A": "photocraft:crates/ui-egui/src/preset_files_ui.rs run_import",
+"B": "cadcraft:crates/engine/src/cmd/exchange.rs run_import"
+},
+"14": {
+"вид": "тёзки",
+"A": "craft-anything:crates/engine/src/tools/deep.rs error_code",
+"B": "craft-libs:crates/xls/src/formula.rs error_code"
+},
+"15": {
+"вид": "случайные",
+"A": "photocraft:crates/compose/src/shape_split.rs insert",
+"B": "effectcraft:crates/sam2/src/model.rs decode_embedded"
+},
+"16": {
+"вид": "похожие",
+"A": "anicraft:crates/plugins/src/manifest.rs valid_id",
+"B": "vectorcraft:crates/plugins/src/manifest.rs valid_id"
+},
+"17": {
+"вид": "тёзки",
+"A": "craft-libs:crates/objects/src/fixtures.rs clip_group",
+"B": "vectorcraft:crates/engine/src/cmd/links.rs clip_group"
+},
+"18": {
+"вид": "одно слово имени",
+"A": "vectorcraft:crates/three-d/src/solid/inflate.rs might_fit",
+"B": "lightcraft:crates/meta/src/lib.rs might_hold_fuji_recipe"
+},
+"19": {
+"вид": "похожие",
+"A": "vectorcraft:crates/engine/src/cmd/flatten/report.rs parse",
+"B": "filmcraft:crates/edit/src/transitions.rs parse"
+},
+"20": {
+"вид": "тёзки",
+"A": "vectorcraft:crates/engine/src/script/files.rs load_store",
+"B": "boxcraft:apps/boxcraft-server/src/grants.rs load_store"
+},
+"21": {
+"вид": "тёзки",
+"A": "pdfcraft:crates/measure/src/number_format.rs read_one",
+"B": "vectorcraft:crates/freehand/src/records.rs read_one"
+},
+"22": {
+"вид": "тёзки",
+"A": "pdfcraft:crates/optimize/src/external_refs.rs resolve_ref",
+"B": "craft-anything:crates/engine/src/tool.rs resolve_ref"
+},
+"23": {
+"вид": "похожие",
+"A": "photocraft:crates/engine-core/src/cmd/fx_view_cmds.rs opt_bool",
+"B": "designcraft:crates/engine/src/cmd/xml.rs element_param"
+},
+"24": {
+"вид": "тёзки",
+"A": "photocraft:crates/engine-core/src/cmd/type_cmds.rs replace_text",
+"B": "vectorcraft:crates/ui-egui/src/control.rs replace_text"
+},
+"25": {
+"вид": "тёзки",
+"A": "craft-libs:crates/ui-patterns/src/patterns/form_dialogs/export/as_dialog.rs side_range",
+"B": "photocraft:crates/ui-egui/src/dialogs/export_dialog/legacy.rs side_range"
+},
+"26": {
+"вид": "тёзки",
+"A": "photocraft:crates/ui-egui/src/dialogs/vp_ui.rs stamp_ring",
+"B": "craft-libs:crates/imaging/src/ui/vanishing_point/stories.rs stamp_ring"
+},
+"27": {
+"вид": "тёзки",
+"A": "texturecraft:crates/render/src/headless.rs for_tests",
+"B": "filmcraft:crates/codecs/src/hw_frame.rs for_tests"
+},
+"28": {
+"вид": "одно слово имени",
+"A": "craft-anything:crates/engine/src/tools/firmware_tools.rs decompress_into",
+"B": "effectcraft:crates/render/src/disk_cache.rs decompress_checked"
+},
+"29": {
+"вид": "одно слово имени",
+"A": "lightcraft:crates/ui-egui/src/dialogs/frame.rs just_opened",
+"B": "craft-anything:crates/ai/src/rebuild/mod.rs note_with_just_asked"
+},
+"30": {
+"вид": "одно слово имени",
+"A": "designcraft:crates/doc/src/numbering.rs cell_list_starts",
+"B": "vectorcraft:crates/doc/src/symbol_nine_slice.rs cell_scales"
+},
+"31": {
+"вид": "тёзки",
+"A": "craft-libs:crates/docx/src/read/meta.rs free_prefix",
+"B": "designcraft:crates/engine/src/cmd/layout/other_document.rs free_prefix"
+},
+"32": {
+"вид": "случайные",
+"A": "vectorcraft:crates/engine/src/script/files.rs past_line_end",
+"B": "photocraft:crates/ui-egui/src/tools/vector_ui/freeform.rs drag"
+},
+"33": {
+"вид": "одно слово имени",
+"A": "wordcraft:crates/ui-egui/src/ribbon/tabs.rs contextual_tabs",
+"B": "deckcraft:crates/ui-egui/src/canvas/tool.rs contextual_keys"
+},
+"34": {
+"вид": "одно слово имени",
+"A": "filmcraft:crates/engine/src/media_pool.rs audio_source_path",
+"B": "soundcraft:crates/engine/src/io/import.rs unique_audio_rel"
+},
+"35": {
+"вид": "тёзки",
+"A": "stencilcraft:apps/stencilcraft/src/effects.rs effect_command",
+"B": "photocraft:crates/engine-core/src/cmd/atn_cmds/steps_gallery.rs effect_command"
+},
+"36": {
+"вид": "похожие",
+"A": "effectcraft:crates/color/src/lib.rs hsl_to_rgb",
+"B": "materialcraft:crates/nodes/src/ops.rs hsl_to_rgb"
+},
+"37": {
+"вид": "тёзки",
+"A": "photocraft:crates/ui-egui/src/dialogs/find_replace_ui.rs has_match",
+"B": "designcraft:crates/engine/src/cmd/find/all_documents.rs has_match"
+},
+"38": {
+"вид": "случайные",
+"A": "vectorcraft:crates/engine/src/font_feature_io.rs field_char",
+"B": "photocraft:crates/ui-egui/src/canvas/document_area.rs each_pass"
+},
+"39": {
+"вид": "тёзки",
+"A": "pdfcraft:crates/ui-egui/src/panes.rs sync_views",
+"B": "vectorcraft:crates/ui-egui/src/app/view.rs sync_views"
+},
+"40": {
+"вид": "тёзки",
+"A": "anicraft:crates/doc/src/easing.rs cubic_bezier",
+"B": "figcraft:crates/doc/src/proto.rs cubic_bezier"
+},
+"41": {
+"вид": "одно слово имени",
+"A": "gridcraft:crates/ui-egui/src/macro_editor.rs at_home",
+"B": "vectorcraft:crates/engine/src/cmd/findfiles/rules.rs home_below"
+},
+"42": {
+"вид": "тёзки",
+"A": "filmcraft:crates/engine/src/remix.rs check_clip",
+"B": "soundcraft:crates/engine/src/selection_repeat.rs check_clip"
+},
+"43": {
+"вид": "тёзки",
+"A": "stencilcraft:apps/stencilcraft/src/text_tool.rs line_down",
+"B": "craft-libs:crates/pages/src/ui/view.rs line_down"
+},
+"44": {
+"вид": "тёзки",
+"A": "vectorcraft:crates/pdf/src/export/images.rs load_image",
+"B": "designcraft:crates/engine/src/cmd/datamerge/fill.rs load_image"
+},
+"45": {
+"вид": "тёзки",
+"A": "photocraft:crates/engine-core/src/cmd/channel_cmds/targeting.rs parse_target",
+"B": "loopcraft:crates/engine/src/commands.rs parse_target"
+},
+"46": {
+"вид": "одно слово имени",
+"A": "photocraft:crates/ui-egui/src/dialogs/export_dialog.rs generated_export_name",
+"B": "craft-anything:crates/ui-egui/src/widgets.rs name_resize_handle"
+},
+"47": {
+"вид": "тёзки",
+"A": "designcraft:crates/idml/src/import/item.rs clipping_path",
+"B": "vectorcraft:crates/engine/src/cmd/fileio/psdread.rs clipping_path"
+},
+"48": {
+"вид": "похожие",
+"A": "lightcraft:crates/engine/src/cmd/organize.rs in_stack",
+"B": "cadcraft:crates/engine/src/cmd.rs has_selection"
+},
+"49": {
+"вид": "тёзки",
+"A": "vectorcraft:crates/ui-egui/src/canvas.rs show_document",
+"B": "wordcraft:crates/ui-egui/src/documents.rs show_document"
+},
+"50": {
+"вид": "тёзки",
+"A": "vectorcraft:crates/tools/src/addons/contour.rs base_of",
+"B": "craft-libs:crates/doc-binary/src/fmt.rs base_of"
+},
+"51": {
+"вид": "случайные",
+"A": "photocraft:crates/engine-core/src/cmd/image_cmds.rs isolated_merge_scope",
+"B": "pdfcraft:crates/optimize/src/lib.rs discard_search_index"
+},
+"52": {
+"вид": "случайные",
+"A": "effectcraft:crates/ui-egui/src/panels/viewer_text.rs to_layer",
+"B": "vectorcraft:crates/ui-egui/src/panels/character.rs char_align_items"
+},
+"53": {
+"вид": "случайные",
+"A": "effectcraft:crates/keyframe/src/lib.rs effective_ease",
+"B": "fontcraft:apps/fontcraft/src/library/smart_ui.rs save_search_refused"
+},
+"54": {
+"вид": "одно слово имени",
+"A": "vectorcraft:crates/ui-egui/src/shortcut_editor.rs distinct_names",
+"B": "gridcraft:crates/dax/src/storage.rs distinct_count"
+},
+"55": {
+"вид": "тёзки",
+"A": "figcraft:crates/ui-egui/src/panels/layers.rs drop_zone",
+"B": "lightcraft:crates/ui-egui/src/panels/map.rs drop_zone"
+},
+"56": {
+"вид": "похожие",
+"A": "vectorcraft:crates/engine/src/cmd/brushsym/symbols.rs export_type_param",
+"B": "filmcraft:crates/engine/src/essential_sound.rs type_p"
+},
+"57": {
+"вид": "тёзки",
+"A": "pdfcraft:crates/ui-egui/src/tools/comments/tool.rs context_target",
+"B": "designcraft:crates/ui-egui/src/canvas/input.rs context_target"
+},
+"58": {
+"вид": "одно слово имени",
+"A": "filmcraft:crates/tts-text/src/normalize.rs english_below_hundred",
+"B": "photocraft:crates/ui-egui/src/menus/items.rs with_english"
+},
+"59": {
+"вид": "одно слово имени",
+"A": "texturecraft:crates/formats/src/export/mod.rs render_planned_maps_within",
+"B": "vectorcraft:crates/effects/src/revolve.rs side_maps"
+},
+"60": {
+"вид": "похожие",
+"A": "designcraft:crates/ui-egui/src/panels/special_characters.rs cell_has_focus",
+"B": "figcraft:crates/ui-egui/src/present/player.rs hotspot_focused"
+},
+"61": {
+"вид": "тёзки",
+"A": "craft-libs:crates/xml/src/dtd.rs show_children",
+"B": "pdfcraft:crates/organize/src/outline.rs show_children"
+},
+"62": {
+"вид": "случайные",
+"A": "effectcraft:crates/engine/src/cmd/animation.rs selected_animators",
+"B": "vectorcraft:crates/ui-egui/src/panels/image_trace.rs refresh_ignore_sampler"
+},
+"63": {
+"вид": "похожие",
+"A": "pdfcraft:crates/print/src/font_names.rs u16_at",
+"B": "lightcraft:crates/denoise-core/src/archive.rs u32_at"
+},
+"64": {
+"вид": "тёзки",
+"A": "craft-libs:crates/texture/src/decode.rs codec_error",
+"B": "craft-anything:crates/engine/src/tools/web_common.rs codec_error"
+},
+"65": {
+"вид": "тёзки",
+"A": "craft-libs:crates/design-lint/src/test_lint/ui_rules.rs visit_macro",
+"B": "wordcraft:crates/validate/observations/recognizer/src/main.rs visit_macro"
+},
+"66": {
+"вид": "одно слово имени",
+"A": "vectorcraft:crates/engine/src/cmd/flatten/apply.rs flatten_document_noting_undecoded",
+"B": "craft-anything:crates/disasm/src/program.rs undecoded_in"
+},
+"67": {
+"вид": "случайные",
+"A": "vectorcraft:crates/js/src/parser.rs parse_element",
+"B": "effectcraft:crates/engine/src/cmd/scripts.rs setting_name"
+},
+"68": {
+"вид": "похожие",
+"A": "vectorcraft:crates/engine/src/cmd/fileio/encode.rs use_artboards",
+"B": "deckcraft:crates/engine/src/cmd/insert/album.rs album_bool"
+},
+"69": {
+"вид": "случайные",
+"A": "lightcraft:crates/ui-egui/src/panels/unnamed.rs face_of",
+"B": "vectorcraft:crates/ui-egui/src/panels/repeater.rs layout_option"
+},
+"70": {
+"вид": "одно слово имени",
+"A": "materialcraft:crates/nodes/src/atomic/directional_blur.rs oblique_step",
+"B": "cadcraft:crates/io/src/dxf_write/common.rs oblique_52"
+},
+"71": {
+"вид": "тёзки",
+"A": "effectcraft:crates/ui-egui/src/app/frame.rs draw_toast",
+"B": "figcraft:crates/ui-egui/src/app/frame.rs draw_toast"
+},
+"72": {
+"вид": "тёзки",
+"A": "soundcraft:crates/clap-host/src/plugin.rs read_output",
+"B": "filmcraft:crates/gpu/src/lib.rs read_output"
+},
+"73": {
+"вид": "тёзки",
+"A": "vectorcraft:crates/ui-egui/src/dialogs/char_style_options.rs to_fields",
+"B": "pdfcraft:crates/ui-egui/src/workflows/optimize_ui.rs to_fields"
+},
+"74": {
+"вид": "случайные",
+"A": "vectorcraft:crates/engine/src/cmd/retype.rs take",
+"B": "effectcraft:crates/geom/src/lib.rs rotate_y"
+},
+"75": {
+"вид": "тёзки",
+"A": "texturecraft:crates/render/src/gpu_brush/gpu_brush_stroke.rs shifted_coverage",
+"B": "anicraft:crates/render/src/filters.rs shifted_coverage"
+},
+"76": {
+"вид": "одно слово имени",
+"A": "vectorcraft:crates/ui-egui/src/shortcut_editor.rs without_unlisted",
+"B": "pdfcraft:crates/render/src/inspect/annotations.rs unlisted_field"
+},
+"77": {
+"вид": "тёзки",
+"A": "vectorcraft:crates/ui-egui/src/app/control.rs finish_captures",
+"B": "deckcraft:crates/ui-egui/src/control.rs finish_captures"
+},
+"78": {
+"вид": "случайные",
+"A": "vectorcraft:crates/engine/src/cmd/addons/pathtools.rs smooth",
+"B": "filmcraft:crates/tts-text/src/normalize.rs parse_time"
+},
+"79": {
+"вид": "тёзки",
+"A": "wordcraft:crates/ui-egui/src/equation_tab.rs symbol_source",
+"B": "vectorcraft:crates/engine/src/cmd/repeater/symbol_set.rs symbol_source"
+},
+"80": {
+"вид": "одно слово имени",
+"A": "photocraft:crates/ui-egui/src/control/dispatch.rs preset_browsers_param",
+"B": "craft-anything:crates/engine/src/tools/website_tools.rs browsers_own_page"
+},
+"81": {
+"вид": "тёзки",
+"A": "craft-libs:crates/docx/src/smart_art.rs layout_node",
+"B": "figcraft:crates/text/src/lib.rs layout_node"
+},
+"82": {
+"вид": "тёзки",
+"A": "craft-libs:crates/captions/src/lib.rs parse_clock",
+"B": "gridcraft:crates/dax/src/eval/date_time.rs parse_clock"
+},
+"83": {
+"вид": "похожие",
+"A": "effectcraft:crates/engine/src/cmd/edit.rs can_redo",
+"B": "photocraft:crates/engine-core/src/cmd/swatch_cmds.rs has_groups"
+},
+"84": {
+"вид": "похожие",
+"A": "vectorcraft:crates/engine/src/cmd/svgfilter.rs specs",
+"B": "deckcraft:crates/engine/src/cmd/inspect.rs specs"
+},
+"85": {
+"вид": "тёзки",
+"A": "vectorcraft:crates/ui-egui/src/dialogs/export_as.rs export_selection",
+"B": "lightcraft:crates/ui-egui/src/control.rs export_selection"
+},
+"86": {
+"вид": "тёзки",
+"A": "vectorcraft:crates/ui-egui/src/panels/learn.rs open_sample",
+"B": "deckcraft:crates/engine/src/sample.rs open_sample"
+},
+"87": {
+"вид": "похожие",
+"A": "figcraft:crates/render/src/draw.rs ts_path",
+"B": "designcraft:crates/pdf/src/export/common.rs to_path"
+},
+"88": {
+"вид": "тёзки",
+"A": "vectorcraft:crates/eps/src/print/fonts.rs glyph_name",
+"B": "craft-libs:crates/ps/src/read/font.rs glyph_name"
+},
+"89": {
+"вид": "тёзки",
+"A": "vectorcraft:crates/engine/src/script/dom.rs on_doc",
+"B": "photocraft:crates/automation/src/headless.rs on_doc"
+},
+"90": {
+"вид": "тёзки",
+"A": "figcraft:crates/doc/src/props.rs length_label",
+"B": "materialcraft:crates/ui-egui/src/view3d/overlays.rs length_label"
+},
+"91": {
+"вид": "тёзки",
+"A": "filmcraft:crates/ui-egui/src/panels/timeline_automation.rs header_menu",
+"B": "effectcraft:crates/ui-egui/src/panels/text_panels.rs header_menu"
+},
+"92": {
+"вид": "тёзки",
+"A": "lightcraft:crates/engine/src/export/params.rs export_format",
+"B": "materialcraft:apps/materialcraft-cli/src/args.rs export_format"
+},
+"93": {
+"вид": "тёзки",
+"A": "craft-libs:crates/ease/src/custom.rs linear_points",
+"B": "vectorcraft:crates/eps/src/import/graphics/paint.rs linear_points"
+},
+"94": {
+"вид": "одно слово имени",
+"A": "boxcraft:crates/io/src/storage.rs reject_structured_media",
+"B": "gridcraft:crates/formula/src/lexer.rs structured_ref"
+},
+"95": {
+"вид": "случайные",
+"A": "vectorcraft:crates/engine/src/cmd/fileio/load.rs apply_answer",
+"B": "lightcraft:crates/engine/src/segment/paste.rs new"
+},
+"96": {
+"вид": "тёзки",
+"A": "vectorcraft:crates/ui-egui/src/panels/appearance.rs delete_selected",
+"B": "craft-libs:crates/imaging/src/ui/vanishing_point/editor/mod.rs delete_selected"
+},
+"97": {
+"вид": "случайные",
+"A": "figcraft:apps/figcraft/src/xwayland_pen.rs auth_hostname",
+"B": "gridcraft:crates/sandbox/src/linux.rs seccomp"
+},
+"98": {
+"вид": "тёзки",
+"A": "wordcraft:crates/ui-egui/src/table_resize.rs resize_handle",
+"B": "loopcraft:crates/plugins/src/editor.rs resize_handle"
+},
+"99": {
+"вид": "похожие",
+"A": "vectorcraft:crates/engine/src/cmd/interactivity.rs file_param",
+"B": "lightcraft:crates/engine/src/cmd/curves.rs name_param"
+},
+"100": {
+"вид": "случайные",
+"A": "filmcraft:crates/platform/src/vaapi/av1.rs decode_subexp",
+"B": "lightcraft:crates/color/src/transfer.rs dec_lut"
+},
+"101": {
+"вид": "тёзки",
+"A": "photocraft:crates/ui-egui/src/canvas/channel_view.rs mask_px",
+"B": "effectcraft:crates/effects/src/generate3/raster.rs mask_px"
+},
+"102": {
+"вид": "тёзки",
+"A": "designcraft:crates/render/src/fx.rs painted_bounds",
+"B": "photocraft:crates/vector/src/align_edges.rs painted_bounds"
+},
+"103": {
+"вид": "тёзки",
+"A": "designcraft:crates/ui-egui/src/panels/typography.rs show_contents",
+"B": "boxcraft:crates/ui-egui/src/download.rs show_contents"
+},
+"104": {
+"вид": "тёзки",
+"A": "craft-ai-integrations:crates/api/ai-gemini/src/fill.rs lower_bound",
+"B": "vectorcraft:crates/render/src/encode/quantize.rs lower_bound"
+},
+"105": {
+"вид": "похожие",
+"A": "wordcraft:crates/doc/src/section.rs roman",
+"B": "vectorcraft:crates/doc/src/text/tabs_lists.rs roman"
+},
+"106": {
+"вид": "тёзки",
+"A": "craft-libs:crates/automation/src/ui/actions/footer.rs show_footer",
+"B": "craft-anything:crates/ui-egui/src/first_run.rs show_footer"
+},
+"107": {
+"вид": "одно слово имени",
+"A": "craft-launcher:crates/ui-egui/src/settings_theme_library.rs leaving_step",
+"B": "figcraft:crates/collab/src/replica.rs from_snapshot_leaving_out"
+},
+"108": {
+"вид": "тёзки",
+"A": "vectorcraft:crates/engine/src/script/dom/text/styles.rs has_style",
+"B": "designcraft:crates/fonts/src/fontdb/scoped.rs has_style"
+},
+"109": {
+"вид": "похожие",
+"A": "lightcraft:crates/slideshow/src/settings.rs number",
+"B": "vectorcraft:crates/tools/src/option_check.rs finite"
+},
+"110": {
+"вид": "тёзки",
+"A": "boxcraft:crates/host/src/gl.rs parse_devices",
+"B": "craft-anything:crates/engines/src/adb.rs parse_devices"
+},
+"111": {
+"вид": "случайные",
+"A": "photocraft:crates/gpu/src/batch.rs op_words",
+"B": "wordcraft:crates/ui-egui/src/app/commands.rs ask_file_browser"
+},
+"112": {
+"вид": "одно слово имени",
+"A": "photocraft:crates/ui-egui/src/prefs/prefs_ui/fields.rs labelled_choices",
+"B": "anicraft:crates/engine/src/cmds_audio_keys.rs labelled_frame"
+},
+"113": {
+"вид": "похожие",
+"A": "effectcraft:crates/engine/src/cmd/key_transform.rs specs",
+"B": "soundcraft:crates/engine/src/cmd/midi_range.rs specs"
+},
+"114": {
+"вид": "похожие",
+"A": "lightcraft:crates/denoise-core/src/archive.rs u32_at",
+"B": "craft-anything:crates/formats/src/unreal_sound.rs le_u16"
+},
+"115": {
+"вид": "одно слово имени",
+"A": "fontcraft:apps/fontcraft/src/library/activation.rs is_ours",
+"B": "vectorcraft:crates/engine/src/cmd/stylelib/brushes.rs ours_for"
+},
+"116": {
+"вид": "похожие",
+"A": "photocraft:crates/engine-core/src/cmd/channel_cmds.rs can_merge",
+"B": "effectcraft:crates/engine/src/cmd/layer_menu.rs has_multiple_layers"
+},
+"117": {
+"вид": "тёзки",
+"A": "loopcraft:crates/engine/src/commands.rs note_edit",
+"B": "vectorcraft:crates/ui-egui/src/canvas/value_box.rs note_edit"
+},
+"118": {
+"вид": "одно слово имени",
+"A": "designcraft:crates/ui-egui/src/dialogs/relink_forms.rs confirm_extension",
+"B": "lightcraft:crates/ui-egui/src/panels/mask_effects.rs save_confirm"
+},
+"119": {
+"вид": "тёзки",
+"A": "wordcraft:crates/engine/src/cmd/table_draw.rs table_at",
+"B": "lightcraft:crates/pipeline/src/finish.rs table_at"
+},
+"120": {
+"вид": "случайные",
+"A": "photocraft:crates/raw/src/tone.rs linear_fit",
+"B": "vectorcraft:crates/eps/src/ai_editing/writer/envelopes.rs as_read"
+}
+}

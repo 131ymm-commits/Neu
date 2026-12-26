@@ -1,0 +1,10 @@
+{
+ "_readme": "Совпавший номер заседания совета при слиянии main (PR 25, ветка claude/brave-clarke-rov26j) в ветку claude/pensive-franklin-1y9fv5 26.12.2026. Номер 100 раньше взяла brave-clarke (стенограмма 25.12.2026, 20:44 UTC, коммит 8b15b9d7); заседание по пилоту ONION-01 (25.12.2026, 22:06 UTC, коммит dd85461f) стало 101. Файлы стенограммы переименованы, ссылки на них исправлены.",
+ "council": {
+  "branch": "claude/pensive-franklin-1y9fv5",
+  "map": {
+   "100": 101
+  },
+  "where_old_numbers_remain": "experiments/2026-12-25_ONION-01 (план, отчёт, вердикты, код стенда), задания gha_par/onion01_*.sh, текст самой стенограммы, записи journal/ERRORS.md № 485–487 и journal/DECISIONS.md от 25–26.12.2026: «совет 100» в них — это заседание 101"
+ }
+}

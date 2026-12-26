@@ -1,0 +1,11409 @@
+[
+{
+"kind": "android",
+"id": "app.murinelauncher",
+"размер": 148420,
+"строк": 2879344,
+"правок": 335,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 148420,
+"строк2": 2879328,
+"правок2": 335,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+1814
+],
+"gen": [
+25,
+111785
+],
+"docs": [
+0,
+3096
+],
+"test": [
+20463,
+185333
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"framework-stubs/framework-16/com/android/internal/R.java",
+0,
+11811
+],
+[
+"gen",
+"framework-stubs/framework-15/com/android/internal/R.java",
+0,
+11139
+],
+[
+"gen",
+"framework-stubs/framework-14/com/android/internal/R.java",
+0,
+10649
+],
+[
+"gen",
+"framework-stubs/framework-13/com/android/internal/R.java",
+0,
+10157
+],
+[
+"gen",
+"framework-stubs/framework-12/com/android/internal/R.java",
+0,
+9705
+],
+[
+"gen",
+"framework-stubs/framework-11/com/android/internal/R.java",
+0,
+9190
+],
+[
+"gen",
+"framework-stubs/framework-10/com/android/internal/R.java",
+0,
+8934
+],
+[
+"gen",
+"framework-stubs/framework-16/android/R.java",
+0,
+6244
+]
+]
+},
+{
+"kind": "android",
+"id": "app.myzel394.alibi",
+"размер": 7444,
+"строк": 11354,
+"правок": 236,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 7444,
+"строк2": 11354,
+"правок2": 236,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+34,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "app.simple.felicity",
+"размер": 25701,
+"строк": 223677,
+"правок": 1810,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 25701,
+"строк2": 223677,
+"правок2": 1810,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+52
+],
+"test": [
+34,
+649
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"scripts/compress.py",
+0,
+52
+]
+]
+},
+{
+"kind": "android",
+"id": "app.smallthingz.reverb",
+"размер": 4143,
+"строк": 273069,
+"правок": 1041,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 4143,
+"строк2": 273069,
+"правок2": 1041,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+67
+],
+"gen": [
+0,
+3840
+],
+"docs": [
+0,
+1488
+],
+"test": [
+0,
+119129
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"app/src/reliability/java/app/smallthingz/reverb/ReleasedLibraryFilesScreen.kt",
+0,
+1559
+],
+[
+"gen",
+"app/src/reliability/java/app/smallthingz/reverb/ReleasedHomeFixtureOracle.kt",
+0,
+1016
+],
+[
+"gen",
+"app/src/reliability/java/app/smallthingz/reverb/ReleasedMainScreenParityOracle.kt",
+0,
+544
+],
+[
+"gen",
+"app/src/reliability/java/app/smallthingz/reverb/ReleasedOnboardingOracle.kt",
+0,
+415
+],
+[
+"docs",
+"scripts/generate_brand_assets.py",
+0,
+371
+],
+[
+"gen",
+"app/src/reliability/java/app/smallthingz/reverb/ReleasedOnboardingScreenOracle.kt",
+0,
+306
+],
+[
+"docs",
+"scripts/verify_release.py",
+0,
+282
+],
+[
+"docs",
+"scripts/verify_native_boundary.py",
+0,
+209
+]
+]
+},
+{
+"kind": "android",
+"id": "app.status.mobile",
+"размер": 604444,
+"строк": 507018,
+"правок": 2181,
+"чужая": 500,
+"сбитых": 0,
+"размер2": 604444,
+"строк2": 507018,
+"правок2": 2181,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+7812,
+99818
+],
+"gen": [
+1403,
+53739
+],
+"docs": [
+1014,
+7380
+],
+"test": [
+11259,
+131125
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"ui/StatusQ/src/emojitable_data.cpp",
+0,
+26027
+],
+[
+"gen",
+"ui/StatusQ/src/StatusQ/Components/private/chart/Library/Chart.bundle.js",
+0,
+17653
+],
+[
+"vendor",
+"mobile/vendors/pcre-8.45/pcre_jit_compile.c",
+0,
+10607
+],
+[
+"vendor",
+"mobile/vendors/pcre-8.45/ltmain.sh",
+0,
+10071
+],
+[
+"vendor",
+"mobile/vendors/pcre-8.45/sljit/sljitNativeTILEGX-encoder.c",
+0,
+9959
+],
+[
+"vendor",
+"mobile/vendors/pcre-8.45/pcre_compile.c",
+0,
+8246
+],
+[
+"vendor",
+"mobile/vendors/pcre-8.45/pcre_exec.c",
+0,
+6253
+],
+[
+"vendor",
+"mobile/vendors/pcre-8.45/pcretest.c",
+0,
+4915
+]
+]
+},
+{
+"kind": "android",
+"id": "at.zweng.bankomatinfos",
+"размер": 7193,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 7193,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "ca.rmen.android.scrumchatter",
+"размер": 6824,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 6824,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "cash.p.terminal",
+"размер": 116410,
+"строк": 372840,
+"правок": 2123,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 116410,
+"строк2": 372840,
+"правок2": 2123,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+97
+],
+"gen": [
+0,
+122
+],
+"docs": [
+0,
+0
+],
+"test": [
+2677,
+189254
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"core/network/src/commonMain/kotlin/cash/p/terminal/network/data/EncodedSecrets.kt",
+0,
+122
+],
+[
+"vendor",
+"core/market/src/desktopMain/kotlin/androidx/room/util/MarketRoomBlocking.kt",
+0,
+54
+],
+[
+"vendor",
+"core/market/src/desktopMain/kotlin/androidx/room/util/MarketRoomRelations.kt",
+0,
+43
+]
+]
+},
+{
+"kind": "android",
+"id": "ch.protonvpn.android.reproducible",
+"размер": 1264146,
+"строк": 358836,
+"правок": 1502,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 1264146,
+"строк2": 358836,
+"правок2": 1502,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+5387,
+16
+],
+"gen": [
+44130,
+12117
+],
+"docs": [
+0,
+200
+],
+"test": [
+127166,
+58266
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"openvpn/src/main/cpp/lzo/autoconf/ltmain.sh",
+9669,
+0
+],
+[
+"gen",
+"openvpn/src/main/cpp/openssl/crypto/objects/obj_dat.h",
+5965,
+1201
+],
+[
+"gen",
+"openvpn/src/main/cpp/openssl/include/openssl/obj_mac.h",
+4198,
+932
+],
+[
+"gen",
+"openvpn/src/main/cpp/openssl/crypto/params_idx.c",
+0,
+3369
+],
+[
+"gen",
+"app/src/main/assets/oss_licenses/generated_licenses.js",
+0,
+2763
+],
+[
+"gen",
+"openvpn/src/main/cpp/openssl/include/openssl/ssl.h",
+2348,
+324
+],
+[
+"gen",
+"openvpn/src/main/cpp/openssl/include/openssl/x509v3.h",
+1276,
+470
+],
+[
+"gen",
+"openvpn/src/main/cpp/openssl/include/openssl/x509.h",
+1124,
+42
+]
+]
+},
+{
+"kind": "android",
+"id": "ch.threema.app.libre",
+"размер": 282974,
+"строк": 589894,
+"правок": 44,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 282974,
+"строк2": 589893,
+"правок2": 44,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+2561,
+225
+],
+"gen": [
+0,
+28464
+],
+"docs": [
+397,
+4941
+],
+"test": [
+18630,
+110853
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"app/src/main/java/ch/threema/app/emojis/EmojiSpritemap.kt",
+0,
+28394
+],
+[
+"docs",
+"domain/libthreema/lib/examples/bin/data_backup_create.rs",
+0,
+1313
+],
+[
+"vendor",
+"domain/src/main/java/org/json/JSONObject.java",
+762,
+85
+],
+[
+"docs",
+"domain/libthreema/lib/examples/bin/data_backup_restore.rs",
+0,
+646
+],
+[
+"docs",
+"scripts/rustup-init.sh",
+0,
+630
+],
+[
+"docs",
+"domain/libthreema/lib/examples/bin/csp_e2e_receive.rs",
+0,
+612
+],
+[
+"vendor",
+"domain/src/main/java/org/json/JSONArray.java",
+573,
+30
+],
+[
+"vendor",
+"domain/src/main/java/org/json/JSONTokener.java",
+547,
+11
+]
+]
+},
+{
+"kind": "android",
+"id": "chat.schildi.android",
+"размер": 108446,
+"строк": 316019,
+"правок": 5689,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 108446,
+"строк2": 316019,
+"правок2": 5689,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+157,
+121550
+],
+"docs": [
+414,
+696
+],
+"test": [
+27183,
+173840
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"screenshots/html/data.js",
+0,
+121501
+],
+[
+"docs",
+"samples/minimal/src/main/kotlin/io/element/android/samples/minimal/RoomListScreen.kt",
+132,
+165
+],
+[
+"gen",
+"libraries/theme/src/main/kotlin/io/element/android/libraries/theme/compound/generated/TypographyTokens.kt",
+157,
+0
+],
+[
+"docs",
+"tools/docs/generate_toc.py",
+0,
+156
+],
+[
+"docs",
+"samples/minimal/src/main/kotlin/io/element/android/samples/minimal/MainActivity.kt",
+83,
+31
+],
+[
+"docs",
+".github/workflows/scripts/parse_test_failures.py",
+0,
+72
+],
+[
+"docs",
+"upstream_infra/.github/workflows/scripts/recordScreenshots.sh",
+65,
+0
+],
+[
+"docs",
+"samples/minimal/src/main/kotlin/io/element/android/samples/minimal/Singleton.kt",
+57,
+21
+]
+]
+},
+{
+"kind": "android",
+"id": "cloud.pablos.overload",
+"размер": 4822,
+"строк": 2229,
+"правок": 4,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 4822,
+"строк2": 2229,
+"правок2": 4,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "co.electriccoin.zcash.foss",
+"размер": 13301,
+"строк": 303367,
+"правок": 1890,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 13301,
+"строк2": 303367,
+"правок2": 1890,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+23363
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+1309
+],
+"test": [
+7220,
+124159
+]
+},
+"крупнейшее_вне": [
+[
+"vendor",
+"third-party/flexa/spend/src/main/java/com/flexa/spend/main/keypad/InputAmountScreen.kt",
+0,
+909
+],
+[
+"vendor",
+"third-party/flexa/core/src/main/java/com/flexa/core/data/rest/RestRepository.kt",
+0,
+757
+],
+[
+"vendor",
+"third-party/flexa/spend/src/main/java/com/flexa/spend/main/confirm/ConfirmScreen.kt",
+0,
+685
+],
+[
+"vendor",
+"third-party/flexa/spend/src/main/java/com/flexa/spend/main/main_screen/SpendScreen.kt",
+0,
+651
+],
+[
+"vendor",
+"third-party/flexa/core/src/main/java/com/flexa/identity/create_id/CreateIdScreen.kt",
+0,
+583
+],
+[
+"vendor",
+"third-party/flexa/spend/src/main/java/com/flexa/spend/Extensions.kt",
+0,
+529
+],
+[
+"vendor",
+"third-party/flexa/core/src/main/java/com/flexa/identity/main/LoginScreen.kt",
+0,
+507
+],
+[
+"vendor",
+"third-party/flexa/spend/src/main/java/com/flexa/spend/main/main_screen/SpendViewModel.kt",
+0,
+504
+]
+]
+},
+{
+"kind": "android",
+"id": "com.angrydoughnuts.android.alarmclock",
+"размер": 3993,
+"строк": 108,
+"правок": 6,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 3993,
+"строк2": 108,
+"правок2": 6,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "com.app.dailylog",
+"размер": 1817,
+"строк": 1918,
+"правок": 35,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 1817,
+"строк2": 1918,
+"правок2": 35,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+64
+],
+"test": [
+375,
+3248
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+".github/scripts/wait-for-emulator-unlock.sh",
+0,
+42
+],
+[
+"docs",
+".github/scripts/print-emulator-failure.sh",
+0,
+14
+],
+[
+"docs",
+".github/scripts/use-three-button-nav.sh",
+0,
+5
+],
+[
+"docs",
+".github/scripts/record-emulator-logcat.sh",
+0,
+3
+]
+]
+},
+{
+"kind": "android",
+"id": "com.blanyal.remindly",
+"размер": 1728,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 1728,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+23,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "com.blockbasti.justanotherworkouttimer",
+"размер": 2167,
+"строк": 857,
+"правок": 3,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 2167,
+"строк2": 857,
+"правок2": 3,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+73,
+0
+],
+"docs": [
+12,
+4
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"lib/workout.g.dart",
+73,
+0
+],
+[
+"docs",
+"scripts/pre_changelog.js",
+7,
+0
+],
+[
+"docs",
+"scripts/generate_code.sh",
+4,
+4
+],
+[
+"docs",
+"scripts/generate_json.sh",
+1,
+0
+]
+]
+},
+{
+"kind": "android",
+"id": "com.bnyro.clock",
+"размер": 4537,
+"строк": 23983,
+"правок": 429,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 4537,
+"строк2": 23983,
+"правок2": 429,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+34,
+952
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "com.brentpanther.bitcoinwidget",
+"размер": 4444,
+"строк": 2401,
+"правок": 31,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 4444,
+"строк2": 2401,
+"правок2": 31,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+579,
+231
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "com.btcontract.wallet",
+"размер": 33294,
+"строк": 189823,
+"правок": 187,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 33294,
+"строк2": 189823,
+"правок2": 187,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+34566,
+0
+],
+"gen": [
+0,
+6708
+],
+"docs": [
+0,
+21
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"app/libnode/include/node/openssl/obj_mac.h",
+0,
+6430
+],
+[
+"vendor",
+"app/src/main/java/com/google/zxing/pdf417/encoder/PDF417.java",
+720,
+0
+],
+[
+"vendor",
+"app/src/main/java/com/google/zxing/pdf417/decoder/DecodedBitStreamParser.java",
+700,
+0
+],
+[
+"vendor",
+"app/src/main/java/com/google/zxing/oned/rss/expanded/RSSExpandedReader.java",
+672,
+0
+],
+[
+"vendor",
+"app/src/main/java/com/google/zxing/qrcode/detector/FinderPatternFinder.java",
+652,
+0
+],
+[
+"vendor",
+"app/src/main/java/com/google/zxing/pdf417/decoder/PDF417ScanningDecoder.java",
+592,
+0
+],
+[
+"vendor",
+"app/src/main/java/com/google/zxing/qrcode/encoder/Encoder.java",
+551,
+0
+],
+[
+"vendor",
+"app/src/main/java/com/google/zxing/qrcode/decoder/Version.java",
+543,
+0
+]
+]
+},
+{
+"kind": "android",
+"id": "com.celzero.bravedns",
+"размер": 47871,
+"строк": 247227,
+"правок": 2501,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 47871,
+"строк2": 247227,
+"правок2": 2501,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+5,
+1
+],
+"docs": [
+0,
+236
+],
+"test": [
+34,
+33554
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"scripts/sync-upstream.sh",
+0,
+236
+],
+[
+"gen",
+"app/src/headless/java/com/celzero/bravedns/BuildConfig.java",
+5,
+1
+]
+]
+},
+{
+"kind": "android",
+"id": "com.confinement.diconfinement",
+"размер": 1629,
+"строк": 260,
+"правок": 13,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 1629,
+"строк2": 260,
+"правок2": 13,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+120,
+332
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "com.cosmos.candle",
+"размер": 4247,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 4247,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "com.danilkinkin.buckwheat",
+"размер": 20126,
+"строк": 4806,
+"правок": 87,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 20126,
+"строк2": 4806,
+"правок2": 87,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+534,
+1
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "com.dot.gallery",
+"размер": 14342,
+"строк": 506399,
+"правок": 855,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 14342,
+"строк2": 506399,
+"правок2": 855,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+18
+],
+"docs": [
+0,
+15186
+],
+"test": [
+34,
+88699
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"app/docs/showcase/src/commonMain/kotlin/com/dot/gallery/docs/SceneRegistry.kt",
+0,
+939
+],
+[
+"docs",
+"app/docs/showcase/src/androidMain/kotlin/com/dot/gallery/docs/SceneRegistryExploreAndroid.kt",
+0,
+799
+],
+[
+"docs",
+"app/docs/showcase/src/androidMain/kotlin/com/dot/gallery/docs/SceneRegistryAndroid.kt",
+0,
+792
+],
+[
+"docs",
+"app/docs/showcase/src/androidMain/kotlin/com/dot/gallery/docs/SceneRegistryViewerAndroid.kt",
+0,
+705
+],
+[
+"docs",
+"app/docs/showcase/src/commonMain/kotlin/com/dot/gallery/docs/DocsGalleryHost.kt",
+0,
+604
+],
+[
+"docs",
+"website/scripts/check-download.mjs",
+0,
+559
+],
+[
+"docs",
+"website/scripts/check-ui.mjs",
+0,
+527
+],
+[
+"docs",
+"app/docs/showcase/src/commonMain/kotlin/com/dot/gallery/docs/scenes/OrganizeScenes.kt",
+0,
+470
+]
+]
+},
+{
+"kind": "android",
+"id": "com.duckduckgo.mobile.android",
+"размер": 151704,
+"строк": 529838,
+"правок": 3869,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 151704,
+"строк2": 529838,
+"правок2": 3869,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+72559,
+1089773
+],
+"gen": [
+0,
+168347
+],
+"docs": [
+0,
+4979
+],
+"test": [
+89006,
+448113
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+".github/actions/pr-asana-sync/dist/index.js",
+0,
+168345
+],
+[
+"vendor",
+"node_modules/@duckduckgo/privacy-dashboard/build/app/public/js/base.js",
+24976,
+47923
+],
+[
+"vendor",
+"node_modules/@duckduckgo/content-scope-scripts/build/android/contentScope.js",
+10681,
+44076
+],
+[
+"vendor",
+"node_modules/@duckduckgo/autofill/dist/autofill-debug.js",
+17321,
+32644
+],
+[
+"vendor",
+"vendor/bundle/ruby/2.7.0/gems/aws-sdk-s3-1.139.0/lib/aws-sdk-s3/client.rb",
+0,
+31486
+],
+[
+"vendor",
+"vendor/bundle/ruby/2.7.0/gems/aws-sdk-s3-1.139.0/lib/aws-sdk-s3/types.rb",
+0,
+28290
+],
+[
+"vendor",
+"vendor/bundle/ruby/2.7.0/gems/unf_ext-0.0.9.1/ext/unf_ext/unf/table.hh",
+0,
+27230
+],
+[
+"vendor",
+"vendor/bundle/ruby/2.7.0/gems/fastlane-2.217.0/fastlane/swift/Fastlane.swift",
+0,
+26038
+]
+]
+},
+{
+"kind": "android",
+"id": "com.foobnix.pro.pdf.reader",
+"размер": 497149,
+"строк": 493023,
+"правок": 877,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 497149,
+"строк2": 493023,
+"правок2": 877,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+10389,
+4948
+],
+"gen": [
+2798,
+7033
+],
+"docs": [
+0,
+23597
+],
+"test": [
+170,
+11371
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"docs/online-book-reader/lib/mupdf-wasm.js",
+0,
+6537
+],
+[
+"docs",
+"docs/epub-reader/lib/mupdf-wasm.js",
+0,
+6536
+],
+[
+"gen",
+"Builder/jni/libmupdf-1.24.6/mupdf_native.h",
+0,
+5692
+],
+[
+"vendor",
+"Builder/jni/libmobi-0.11/src/miniz.c",
+4819,
+0
+],
+[
+"vendor",
+"Builder/jni/libmobi-0.12/src/miniz.c",
+0,
+4819
+],
+[
+"docs",
+"docs/online-book-reader/lib/mupdf.js",
+0,
+2481
+],
+[
+"docs",
+"docs/epub-reader/lib/mupdf.js",
+0,
+2478
+],
+[
+"gen",
+"Builder/jni/libantiword-1.3.1/fontinfo.h",
+2251,
+0
+]
+]
+},
+{
+"kind": "android",
+"id": "com.github.livingwithhippos.unchained",
+"размер": 15540,
+"строк": 10814,
+"правок": 49,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 15540,
+"строк2": 10814,
+"правок2": 49,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+7296,
+7199
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "com.github.niqdev.ipcam",
+"размер": 43544,
+"строк": 102,
+"правок": 1,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 43544,
+"строк2": 102,
+"правок2": 1,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+8692,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"mjpeg-view/src/main/jni/jpeg8d/ltmain.sh",
+8692,
+0
+]
+]
+},
+{
+"kind": "android",
+"id": "com.github.whyrising.flashyalarm",
+"размер": 1699,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 1699,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "com.greenaddress.greenbits_android_wallet",
+"размер": 50188,
+"строк": 153455,
+"правок": 471,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 121037,
+"строк2": 153455,
+"правок2": 471,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+4
+],
+"gen": [
+27366,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+907,
+3758
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"hardware/src/main/java/com/satoshilabs/trezor/protobuf/TrezorType.java",
+27366,
+0
+],
+[
+"vendor",
+"compose/src/commonMain/kotlin/androidx/compose/desktop/ui/tooling/preview/Preview.kt",
+0,
+4
+]
+]
+},
+{
+"kind": "android",
+"id": "com.kazufukurou.nanji",
+"размер": 1557,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 1557,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+439,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "com.kazumaproject.markdownhelperkeyboard",
+"размер": 20045,
+"строк": 342297,
+"правок": 1954,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 103620,
+"строк2": 342297,
+"правок2": 1954,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+15688
+],
+"gen": [
+0,
+5300
+],
+"docs": [
+0,
+1659
+],
+"test": [
+69,
+125554
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"symbol_keyboard/src/main/java/com/kazumaproject/domain/EmojiCategoryMetadata.kt",
+0,
+5300
+],
+[
+"vendor",
+"flexbox/src/androidTest/java/com/google/android/flexbox/test/FlexboxAndroidTest.kt",
+0,
+3635
+],
+[
+"vendor",
+"flexbox/src/androidTest/java/com/google/android/flexbox/test/FlexboxLayoutManagerTest.kt",
+0,
+3256
+],
+[
+"vendor",
+"flexbox/src/main/java/com/google/android/flexbox/FlexboxLayoutManager.java",
+0,
+2810
+],
+[
+"vendor",
+"flexbox/src/main/java/com/google/android/flexbox/FlexboxHelper.java",
+0,
+1922
+],
+[
+"vendor",
+"flexbox/src/main/java/com/google/android/flexbox/FlexboxLayout.java",
+0,
+1698
+],
+[
+"vendor",
+"flexbox/src/androidTest/java/com/google/android/flexbox/FlexboxHelperTest.kt",
+0,
+571
+],
+[
+"docs",
+".github/scripts/run-zenz-correction-performance.sh",
+0,
+543
+]
+]
+},
+{
+"kind": "android",
+"id": "com.kunzisoft.keyboard.switcher",
+"размер": 1152,
+"строк": 900,
+"правок": 36,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 1152,
+"строк2": 900,
+"правок2": 36,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "com.maxrave.simpmusic",
+"размер": 31342,
+"строк": 288739,
+"правок": 836,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 31342,
+"строк2": 288739,
+"правок2": 836,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+274
+],
+"docs": [
+0,
+2951
+],
+"test": [
+68,
+1357
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+".agents/skills/ui-ux-pro-max/scripts/design_system.py",
+0,
+926
+],
+[
+"gen",
+"composeApp/src/commonMain/kotlin/com/maxrave/simpmusic/ui/icon/SimpIcons.kt",
+0,
+274
+],
+[
+"docs",
+".agents/skills/ui-ux-pro-max/scripts/core.py",
+0,
+210
+],
+[
+"docs",
+".claude/skills/android-emulator-skill/scripts/emu_health_check.sh",
+0,
+170
+],
+[
+"docs",
+".agent/skills/kmp/scripts/suggest-kmp-dependency.sh",
+0,
+154
+],
+[
+"docs",
+".agents/skills/kmp/scripts/suggest-kmp-dependency.sh",
+0,
+154
+],
+[
+"docs",
+".claude/skills/android-emulator-skill/scripts/app_launcher.py",
+0,
+127
+],
+[
+"docs",
+"scripts/wrap-mac-dmg.sh",
+0,
+125
+]
+]
+},
+{
+"kind": "android",
+"id": "com.moaymandev.hadithsearcher",
+"размер": 3561,
+"строк": 18989,
+"правок": 233,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 3561,
+"строк2": 18989,
+"правок2": 233,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+59,
+3042
+],
+"docs": [
+0,
+1001
+],
+"test": [
+24,
+15060
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"lib/core/theme/app_palettes.g.dart",
+0,
+1114
+],
+[
+"gen",
+"lib/l10n/app_localizations.dart",
+0,
+1042
+],
+[
+"gen",
+"lib/l10n/app_localizations_en.dart",
+0,
+444
+],
+[
+"gen",
+"lib/l10n/app_localizations_ar.dart",
+0,
+440
+],
+[
+"docs",
+"scripts/release.py",
+0,
+241
+],
+[
+"docs",
+"scripts/generate_store_screenshots.py",
+0,
+147
+],
+[
+"docs",
+"scripts/generate_colors.py",
+0,
+145
+],
+[
+"docs",
+"scripts/generate_branding.py",
+0,
+103
+]
+]
+},
+{
+"kind": "android",
+"id": "com.newsblur",
+"размер": 157717,
+"строк": 458196,
+"правок": 3646,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 157717,
+"строк2": 458196,
+"правок2": 3646,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+101131,
+9165
+],
+"gen": [
+1213,
+11728
+],
+"docs": [
+0,
+2802
+],
+"test": [
+1529,
+62038
+]
+},
+"крупнейшее_вне": [
+[
+"vendor",
+"media/js/vendor/jquery-3.6.0.js",
+8806,
+0
+],
+[
+"vendor",
+"media/js/vendor/jquery-3.5.1.js",
+8796,
+0
+],
+[
+"vendor",
+"media/js/vendor/jquery-2.2.4.js",
+7990,
+0
+],
+[
+"vendor",
+"media/js/vendor/jquery-ui-1.13.1.js",
+5887,
+0
+],
+[
+"vendor",
+"media/js/vendor/jquery-ui-1.12.1.js",
+5789,
+0
+],
+[
+"vendor",
+"media/js/vendor/jquery.layout.js",
+5709,
+0
+],
+[
+"vendor",
+"media/js/vendor/socket.io-client.4.8.1.js",
+0,
+4804
+],
+[
+"vendor",
+"media/js/mobile/jquery.mobile-1.0b1.js",
+4770,
+0
+]
+]
+},
+{
+"kind": "android",
+"id": "com.nextcloud.android.beta",
+"размер": 104323,
+"строк": 211017,
+"правок": 4826,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 104323,
+"строк2": 211017,
+"правок2": 4826,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+23550
+],
+"docs": [
+1092,
+833
+],
+"test": [
+21545,
+33434
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"app/src/main/cpp/openssl_headers/openssl/obj_mac.h",
+0,
+5161
+],
+[
+"gen",
+"app/src/main/cpp/openssl_headers/openssl/ssl.h",
+0,
+2706
+],
+[
+"gen",
+"app/src/main/cpp/openssl_headers/openssl/x509v3.h",
+0,
+1919
+],
+[
+"gen",
+"app/src/main/cpp/openssl_headers/openssl/x509.h",
+0,
+1269
+],
+[
+"gen",
+"app/src/main/cpp/openssl_headers/openssl/asn1.h",
+0,
+1006
+],
+[
+"gen",
+"app/src/main/cpp/openssl_headers/openssl/bio.h",
+0,
+932
+],
+[
+"gen",
+"app/src/main/cpp/openssl_headers/openssl/x509_vfy.h",
+0,
+885
+],
+[
+"gen",
+"app/src/main/cpp/openssl_headers/openssl/asn1t.h",
+0,
+779
+]
+]
+},
+{
+"kind": "android",
+"id": "com.nextcloudpasswords",
+"размер": 3750,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 3750,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "com.nvllz.stepsy",
+"размер": 972,
+"строк": 25802,
+"правок": 147,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 972,
+"строк2": 25802,
+"правок2": 147,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+113,
+9
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "com.olam",
+"размер": 872,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 872,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "com.pavelsof.wormhole",
+"размер": 844,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 844,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+135,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "com.prof18.feedflow",
+"размер": 11800,
+"строк": 207192,
+"правок": 1380,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 11800,
+"строк2": 207189,
+"правок2": 1379,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+142,
+2525
+],
+"test": [
+934,
+83781
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+".ai/skills/run-maestro-release-tests/scripts/run_maestro_release_tests.py",
+0,
+1382
+],
+[
+"docs",
+".ai/skills/verify-flatpak/scripts/flatpak_vm.py",
+0,
+474
+],
+[
+"docs",
+".ai/skills/run-e2e-release-tests/scripts/run_e2e_release_tests.py",
+0,
+283
+],
+[
+"docs",
+".ai/skills/update-play-listing/scripts/update-play-listing.py",
+0,
+126
+],
+[
+"docs",
+"website/themes/apsho/assets/js/vendor.js",
+80,
+0
+],
+[
+"docs",
+"website/themes/feedflow/assets/js/faq.js",
+0,
+74
+],
+[
+"docs",
+"website/themes/apsho/assets/js/script.js",
+62,
+0
+],
+[
+"docs",
+".ai/skills/run-e2e-release-tests/scripts/desktop_e2e.py",
+0,
+57
+]
+]
+},
+{
+"kind": "android",
+"id": "com.razeeman.util.simpletimetracker",
+"размер": 44706,
+"строк": 120326,
+"правок": 940,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 44706,
+"строк2": 120326,
+"правок2": 940,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+16332,
+27832
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "com.rehanced.lunary",
+"размер": 8515,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 8515,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "com.ruesga.android.wallpapers.photophase",
+"размер": 26085,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 26085,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+450,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"site/receiver.js",
+315,
+0
+],
+[
+"docs",
+"site/weather.js",
+93,
+0
+],
+[
+"docs",
+"site/time.js",
+42,
+0
+]
+]
+},
+{
+"kind": "android",
+"id": "com.securefilemanager.app",
+"размер": 10316,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 10316,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "com.skycoin.skywire",
+"размер": 51114,
+"строк": 832469,
+"правок": 4068,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 51114,
+"строк2": 832469,
+"правок2": 4068,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+918470,
+14204848
+],
+"gen": [
+1712,
+440091
+],
+"docs": [
+876,
+12575
+],
+"test": [
+7007,
+277322
+]
+},
+"крупнейшее_вне": [
+[
+"vendor",
+"vendor/modernc.org/sqlite/lib/sqlite_windows.go",
+0,
+423420
+],
+[
+"vendor",
+"vendor/modernc.org/sqlite/lib/sqlite_windows_386.go",
+0,
+423408
+],
+[
+"vendor",
+"vendor/modernc.org/sqlite/lib/sqlite_linux_s390x.go",
+0,
+286811
+],
+[
+"vendor",
+"vendor/modernc.org/sqlite/lib/sqlite_linux_loong64.go",
+0,
+281697
+],
+[
+"vendor",
+"vendor/modernc.org/sqlite/lib/sqlite_linux_arm.go",
+0,
+274532
+],
+[
+"vendor",
+"vendor/modernc.org/sqlite/lib/sqlite_linux_386.go",
+0,
+273849
+],
+[
+"vendor",
+"vendor/modernc.org/sqlite/lib/sqlite_freebsd_arm64.go",
+0,
+253700
+],
+[
+"vendor",
+"vendor/modernc.org/sqlite/lib/sqlite_freebsd_amd64.go",
+0,
+251524
+]
+]
+},
+{
+"kind": "android",
+"id": "com.superproductivity.superproductivity",
+"размер": 58131,
+"строк": 620384,
+"правок": 7984,
+"чужая": 332,
+"сбитых": 0,
+"размер2": 58131,
+"строк2": 624788,
+"правок2": 8188,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+6,
+2081
+],
+"docs": [
+0,
+14886
+],
+"test": [
+10993,
+833354
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"packages/super-sync-server/scripts/monitor.ts",
+0,
+1487
+],
+[
+"docs",
+"packages/super-sync-server/scripts/deploy.sh",
+0,
+1316
+],
+[
+"docs",
+"packages/super-sync-server/scripts/migrate-deploy.sh",
+0,
+1237
+],
+[
+"docs",
+"packages/super-sync-server/scripts/analyze-storage.ts",
+0,
+1163
+],
+[
+"docs",
+"packages/super-sync-server/scripts/health-alert.sh",
+0,
+862
+],
+[
+"gen",
+"src/app/pfapi/api/pfapi.js",
+0,
+839
+],
+[
+"docs",
+"packages/plugin-dev/scripts/build-all.js",
+0,
+758
+],
+[
+"docs",
+"packages/super-sync-server/scripts/dry-run-old-ops-sweep.ts",
+0,
+625
+]
+]
+},
+{
+"kind": "android",
+"id": "com.tachibana.downloader",
+"размер": 22436,
+"строк": 2,
+"правок": 1,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 22436,
+"строк2": 2,
+"правок2": 1,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+2089,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "com.terokarvinen.x54ask",
+"размер": 16487,
+"строк": 5345,
+"правок": 40,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 16487,
+"строк2": 5345,
+"правок2": 40,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+376,
+172
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "com.theskillapp.skillapp",
+"размер": 9047,
+"строк": 3395,
+"правок": 84,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 9047,
+"строк2": 3390,
+"правок2": 84,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+6
+],
+"test": [
+2639,
+1137
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"scripts/test_all.sh",
+0,
+3
+],
+[
+"docs",
+"scripts/install_debug.sh",
+0,
+1
+],
+[
+"docs",
+"scripts/install_release.sh",
+0,
+1
+],
+[
+"docs",
+"scripts/uninstall_app.sh",
+0,
+1
+]
+]
+},
+{
+"kind": "android",
+"id": "com.tnibler.cryptocam",
+"размер": 3406,
+"строк": 292,
+"правок": 10,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 3406,
+"строк2": 292,
+"правок2": 10,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+1803,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": [
+[
+"vendor",
+"app/src/main/java/androidx/camera/core/VideoStreamCapture.java",
+1492,
+0
+],
+[
+"vendor",
+"app/src/main/java/androidx/camera/core/impl/VideoStreamCaptureConfig.java",
+220,
+0
+],
+[
+"vendor",
+"app/src/main/java/androidx/camera/camera2/MyCamera2Config.java",
+70,
+0
+],
+[
+"vendor",
+"app/src/main/java/androidx/camera/core/EncodedBufferHandler.java",
+21,
+0
+]
+]
+},
+{
+"kind": "android",
+"id": "com.tobykurien.google_news",
+"размер": 628,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 628,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "com.vadimfrolov.duorem",
+"размер": 2196,
+"строк": 2244,
+"правок": 1,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 2196,
+"строк2": 2244,
+"правок2": 1,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+51,
+637
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "com.vecturagames.android.app.passwordmaster",
+"размер": 1705,
+"строк": 250,
+"правок": 9,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 1705,
+"строк2": 250,
+"правок2": 9,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "com.windscribe.vpn",
+"размер": 1195228,
+"строк": 761236,
+"правок": 854,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 1195228,
+"строк2": 761236,
+"правок2": 854,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+8363,
+56
+],
+"gen": [
+47157,
+17739
+],
+"docs": [
+0,
+0
+],
+"test": [
+99954,
+94434
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"openvpn/src/main/cpp/lzo/autoconf/ltmain.sh",
+9669,
+0
+],
+[
+"gen",
+"openvpn/src/main/cpp/openssl/crypto/objects/obj_dat.h",
+5965,
+1247
+],
+[
+"gen",
+"openvpn/src/main/cpp/openssl/include/openssl/obj_mac.h",
+4198,
+1007
+],
+[
+"gen",
+"openvpn/src/main/cpp/openssl/include/openssl/ssl.h",
+2332,
+1797
+],
+[
+"vendor",
+"openvpn/src/main/cpp/openvpn3/deps/polarssl/config.h",
+2071,
+0
+],
+[
+"gen",
+"openvpn/src/main/cpp/openssl/include/openssl/x509v3.h",
+1273,
+894
+],
+[
+"gen",
+"openvpn/src/main/cpp/openssl/include/openssl/x509.h",
+1121,
+401
+],
+[
+"gen",
+"openvpn/src/main/cpp/openssl/include/openssl/asn1.h",
+963,
+350
+]
+]
+},
+{
+"kind": "android",
+"id": "com.wire",
+"размер": 87784,
+"строк": 215082,
+"правок": 1442,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 87784,
+"строк2": 215082,
+"правок2": 1442,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+28,
+7257
+],
+"test": [
+21821,
+159745
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"scripts/qa_android_ui_tests/run_ui_tests.sh",
+0,
+749
+],
+[
+"docs",
+"scripts/release/release_log_report.py",
+0,
+744
+],
+[
+"docs",
+"scripts/release/release_log_contract.py",
+0,
+485
+],
+[
+"docs",
+"scripts/wire_apk_wrapper.sh",
+0,
+439
+],
+[
+"docs",
+"scripts/qa_android_ui_tests/execution_setup.sh",
+0,
+410
+],
+[
+"docs",
+".agents/skills/beta-release/scripts/beta.sh",
+0,
+356
+],
+[
+"docs",
+"scripts/qa_android_ui_tests/reporting.sh",
+0,
+333
+],
+[
+"docs",
+"scripts/qa/android-ui/emulator_pool.py",
+0,
+304
+]
+]
+},
+{
+"kind": "android",
+"id": "com.wqar.quran_mem_helper",
+"размер": 11378,
+"строк": 103878,
+"правок": 311,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 11378,
+"строк2": 103878,
+"правок2": 311,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+56,
+7
+],
+"docs": [
+0,
+0
+],
+"test": [
+109,
+1238
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"macos/Flutter/GeneratedPluginRegistrant.swift",
+15,
+4
+],
+[
+"gen",
+"linux/flutter/generated_plugin_registrant.cc",
+11,
+0
+],
+[
+"gen",
+"linux/flutter/generated_plugin_registrant.h",
+10,
+0
+],
+[
+"gen",
+"windows/flutter/generated_plugin_registrant.cc",
+10,
+3
+],
+[
+"gen",
+"windows/flutter/generated_plugin_registrant.h",
+10,
+0
+]
+]
+},
+{
+"kind": "android",
+"id": "com.yosefario.nclientv3",
+"размер": 16631,
+"строк": 8964,
+"правок": 9,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 16631,
+"строк2": 8964,
+"правок2": 9,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+114
+],
+"test": [
+0,
+146
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"scripts/update_tags.py",
+0,
+114
+]
+]
+},
+{
+"kind": "android",
+"id": "com.zeusln.zeus",
+"размер": 74719,
+"строк": 346351,
+"правок": 4572,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 74719,
+"строк2": 346351,
+"правок2": 4572,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+7,
+4
+],
+"gen": [
+186705,
+205505
+],
+"docs": [
+413,
+214
+],
+"test": [
+1314,
+156479
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"proto/lightning.js",
+109531,
+108380
+],
+[
+"gen",
+"android/app/src/main/java/org/lightningdevkit/ldknode/ldk_node.kt",
+0,
+46337
+],
+[
+"gen",
+"proto/lightning.d.ts",
+46018,
+35666
+],
+[
+"gen",
+"ios/LndMobile/lightning.pb.swift",
+15222,
+0
+],
+[
+"gen",
+"ios/LdkNodeMobile/LDKNode.swift",
+0,
+11146
+],
+[
+"gen",
+"zeus_modules/@lightninglabs/lnc-core/dist/types/proto/lnd/lightning.d.ts",
+4237,
+601
+],
+[
+"gen",
+"zeus_modules/@lightninglabs/lnc-core/dist/types/proto/pool/auctioneerrpc/auctioneer.d.ts",
+1270,
+0
+],
+[
+"gen",
+"zeus_modules/@lightninglabs/lnc-core/dist/types/proto/pool/trader.d.ts",
+1204,
+0
+]
+]
+},
+{
+"kind": "android",
+"id": "de.fff.ccgt",
+"размер": 24258,
+"строк": 7245,
+"правок": 49,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 24258,
+"строк2": 7245,
+"правок2": 49,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+128,
+3472
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "de.freehamburger",
+"размер": 25452,
+"строк": 128,
+"правок": 6,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 25452,
+"строк2": 128,
+"правок2": 6,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+2532,
+59
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "de.huttersoft.mightyalarmclock",
+"размер": 29599,
+"строк": 115566,
+"правок": 786,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 29599,
+"строк2": 115566,
+"правок2": 786,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "de.k3b.android.calef",
+"размер": 879,
+"строк": 4,
+"правок": 1,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 879,
+"строк2": 4,
+"правок2": 1,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+201,
+0
+],
+"test": [
+133,
+23
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"fastlane/fd2fastlane.py",
+201,
+0
+]
+]
+},
+{
+"kind": "android",
+"id": "de.monocles.translator",
+"размер": 6435,
+"строк": 3588,
+"правок": 39,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 6435,
+"строк2": 3588,
+"правок2": 39,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+34,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "de.onyxbits.remotekeyboard",
+"размер": 9727,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 9727,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "de.schildbach.wallet",
+"размер": 21216,
+"строк": 2144,
+"правок": 54,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 21216,
+"строк2": 2144,
+"правок2": 54,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+373,
+6
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "dev.bikram.obtainx",
+"размер": 10188,
+"строк": 231703,
+"правок": 1328,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 10188,
+"строк2": 231703,
+"правок2": 1328,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+1344
+],
+"test": [
+24,
+42788
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+".agents/skills/review-and-merge-prs/scripts/collect.mjs",
+0,
+673
+],
+[
+"docs",
+".agents/skills/review-and-merge-prs/scripts/check-translations.mjs",
+0,
+334
+],
+[
+"docs",
+".agents/skills/review-and-merge-prs/scripts/verify.sh",
+0,
+231
+],
+[
+"docs",
+".agents/skills/dependency-updates/scripts/toolchain-report.sh",
+0,
+72
+],
+[
+"docs",
+".agents/skills/issue-triage/scripts/list-to-check.sh",
+0,
+34
+]
+]
+},
+{
+"kind": "android",
+"id": "dev.corruptedark.diditakemymeds",
+"размер": 5114,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 5114,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+270,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "dev.dimension.flare",
+"размер": 30824,
+"строк": 753452,
+"правок": 3034,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 30824,
+"строк2": 753307,
+"правок2": 3034,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+329
+],
+"gen": [
+9153,
+24790
+],
+"docs": [
+5,
+3555
+],
+"test": [
+68,
+164732
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"web/scripts/generate-presenters.mjs",
+0,
+962
+],
+[
+"gen",
+"iosApp/Generated/Sources/Assets.swift",
+0,
+949
+],
+[
+"docs",
+"feature/plugin/sdk/examples/pixelfed/plugin.js",
+0,
+732
+],
+[
+"gen",
+"shared/src/commonMain/kotlin/dev/dimension/flare/data/network/misskey/api/model/IUpdateRequest.kt",
+546,
+11
+],
+[
+"docs",
+"iosApp/scripts/generate_icon_previews.sh",
+0,
+401
+],
+[
+"docs",
+"web/scripts/patch-kotlin-wasm-import-object.mjs",
+0,
+268
+],
+[
+"docs",
+".github/scripts/test_ci_workflow.rb",
+0,
+245
+],
+[
+"gen",
+"shared/src/commonMain/kotlin/dev/dimension/flare/data/network/xqt/model/InboxUser.kt",
+0,
+241
+]
+]
+},
+{
+"kind": "android",
+"id": "dev.yashgarg.qbit",
+"размер": 5704,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 5704,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+250,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "eu.darken.sdmse",
+"размер": 59412,
+"строк": 187345,
+"правок": 1897,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 59412,
+"строк2": 187345,
+"правок2": 1897,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+11
+],
+"docs": [
+16,
+1082
+],
+"test": [
+19629,
+118265
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+".github/thumbnail/rewrite.js",
+0,
+275
+],
+[
+"docs",
+"tooling/docs/check_translations.py",
+0,
+247
+],
+[
+"docs",
+"tooling/docs/check_links.py",
+0,
+102
+],
+[
+"docs",
+"tools/ci/install-sdk.py",
+0,
+101
+],
+[
+"docs",
+"fastlane/copy_screenshots.sh",
+0,
+97
+],
+[
+"docs",
+"tooling/fastlane/check_metadata_length.sh",
+0,
+80
+],
+[
+"docs",
+"docs/assets/language.js",
+0,
+73
+],
+[
+"docs",
+".github/thumbnail/analyze.js",
+0,
+58
+]
+]
+},
+{
+"kind": "android",
+"id": "eu.imouto.hupl",
+"размер": 2412,
+"строк": 631,
+"правок": 17,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 2412,
+"строк2": 631,
+"правок2": 17,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "felixwiemuth.simplereminder",
+"размер": 3782,
+"строк": 1734,
+"правок": 34,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 3782,
+"строк2": 1734,
+"правок2": 34,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+110,
+334
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "hashengineering.groestlcoin.wallet_test",
+"размер": 27304,
+"строк": 438,
+"правок": 27,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 27304,
+"строк2": 438,
+"правок2": 27,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+373,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "hev.sockstun",
+"размер": 610,
+"строк": 604,
+"правок": 15,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 610,
+"строк2": 604,
+"правок2": 15,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "hk.words.wordshk",
+"размер": 15173,
+"строк": 17509,
+"правок": 326,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 15173,
+"строк2": 17509,
+"правок2": 326,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+1489,
+10631
+],
+"docs": [
+289,
+89
+],
+"test": [
+195,
+155
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"rust/src/frb_generated.rs",
+0,
+2316
+],
+[
+"gen",
+"lib/src/rust/frb_generated.dart",
+0,
+2307
+],
+[
+"gen",
+"lib/src/rust/frb_generated.io.dart",
+0,
+1645
+],
+[
+"gen",
+"rust/src/frb_generated.io.rs",
+0,
+1163
+],
+[
+"gen",
+"lib/bridge_generated.dart",
+971,
+135
+],
+[
+"gen",
+"lib/src/rust/frb_generated.web.dart",
+0,
+869
+],
+[
+"gen",
+"rust/src/frb_generated.web.rs",
+0,
+741
+],
+[
+"gen",
+"lib/src/rust/api/api.dart",
+0,
+691
+]
+]
+},
+{
+"kind": "android",
+"id": "io.element.android.x",
+"размер": 106221,
+"строк": 300363,
+"правок": 5292,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 106221,
+"строк2": 300363,
+"правок2": 5292,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+123997
+],
+"docs": [
+415,
+806
+],
+"test": [
+30673,
+173981
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"screenshots/html/data.js",
+0,
+123948
+],
+[
+"docs",
+"samples/minimal/src/main/kotlin/io/element/android/samples/minimal/RoomListScreen.kt",
+132,
+165
+],
+[
+"docs",
+"tools/docs/generate_toc.py",
+0,
+156
+],
+[
+"docs",
+".github/workflows/scripts/wait_for_artifact.sh",
+0,
+114
+],
+[
+"docs",
+"samples/minimal/src/main/kotlin/io/element/android/samples/minimal/MainActivity.kt",
+83,
+30
+],
+[
+"docs",
+".github/workflows/scripts/parse_test_failures.py",
+0,
+72
+],
+[
+"docs",
+".github/workflows/scripts/recordScreenshots.sh",
+66,
+44
+],
+[
+"docs",
+"samples/minimal/src/main/kotlin/io/element/android/samples/minimal/Singleton.kt",
+57,
+21
+]
+]
+},
+{
+"kind": "android",
+"id": "io.ente.locker.fdroid",
+"размер": 21394,
+"строк": 2192848,
+"правок": 25244,
+"чужая": 22795,
+"сбитых": 0,
+"размер2": 21394,
+"строк2": 2510916,
+"правок2": 40277,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+125194
+],
+"gen": [
+422,
+488367
+],
+"docs": [
+0,
+22509
+],
+"test": [
+113,
+209994
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"lib/generated/l10n.dart",
+0,
+13796
+],
+[
+"gen",
+"mobile/lib/generated/intl/messages_lt.dart",
+0,
+12164
+],
+[
+"gen",
+"mobile/lib/generated/intl/messages_pt.dart",
+0,
+12140
+],
+[
+"gen",
+"mobile/lib/generated/intl/messages_fr.dart",
+0,
+12086
+],
+[
+"gen",
+"mobile/lib/generated/intl/messages_ru.dart",
+0,
+12058
+],
+[
+"gen",
+"mobile/lib/generated/intl/messages_de.dart",
+0,
+11834
+],
+[
+"gen",
+"mobile/lib/generated/intl/messages_es.dart",
+0,
+11830
+],
+[
+"gen",
+"mobile/lib/generated/intl/messages_nl.dart",
+0,
+11519
+]
+]
+},
+{
+"kind": "android",
+"id": "io.github.bropines.tailscaled",
+"размер": 549,
+"строк": 252358,
+"правок": 1384,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 549,
+"строк2": 252358,
+"правок2": 1384,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+47
+],
+"docs": [
+0,
+635
+],
+"test": [
+48,
+47394
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"scripts/licenses/generate.py",
+0,
+320
+],
+[
+"docs",
+"scripts/readme_shots.py",
+0,
+136
+],
+[
+"docs",
+"scripts/bake_world_land.py",
+0,
+87
+],
+[
+"docs",
+".github/workflows/go-tests.sh",
+0,
+50
+],
+[
+"gen",
+"app/src/main/java/io/github/bropines/tailscaled/ui/WorldLandPath.kt",
+0,
+47
+],
+[
+"docs",
+"scripts/release/notes.py",
+0,
+42
+]
+]
+},
+{
+"kind": "android",
+"id": "io.github.dlbeswick.kreuungching",
+"размер": 13024,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 13024,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "io.horizontalsystems.bankwallet",
+"размер": 113468,
+"строк": 246301,
+"правок": 3034,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 113468,
+"строк2": 246301,
+"правок2": 3034,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+1714
+],
+"test": [
+2643,
+9175
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+".github/scripts/translate_strings.py",
+0,
+287
+],
+[
+"docs",
+"maestro/scripts/run-suite.sh",
+0,
+234
+],
+[
+"docs",
+"maestro/scripts/device-prepare.sh",
+0,
+164
+],
+[
+"docs",
+".github/scripts/fdroid_monitor.py",
+0,
+149
+],
+[
+"docs",
+"maestro/scripts/ci-run.sh",
+0,
+115
+],
+[
+"docs",
+"maestro/scripts/notify-telegram.sh",
+0,
+113
+],
+[
+"docs",
+".github/scripts/check_test_tags.py",
+0,
+109
+],
+[
+"docs",
+".github/scripts/check_translations.py",
+0,
+103
+]
+]
+},
+{
+"kind": "android",
+"id": "io.nekohasekai.sfa",
+"размер": 33462,
+"строк": 153419,
+"правок": 1150,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 33462,
+"строк2": 153419,
+"правок2": 1150,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+1338,
+28166
+],
+"docs": [
+58,
+668
+],
+"test": [
+5891,
+20935
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"daemon/started_service.pb.go",
+0,
+10554
+],
+[
+"gen",
+"common/certificate/mozilla.go",
+0,
+6257
+],
+[
+"gen",
+"common/certificate/chrome.go",
+0,
+4362
+],
+[
+"gen",
+"daemon/started_service_grpc.pb.go",
+0,
+2063
+],
+[
+"gen",
+"experimental/boxdd/desktop_service.pb.go",
+0,
+2036
+],
+[
+"gen",
+"experimental/boxdd/desktop_service_grpc.pb.go",
+0,
+1420
+],
+[
+"gen",
+"daemon/helper.pb.go",
+0,
+605
+],
+[
+"gen",
+"experimental/v2rayapi/stats.pb.go",
+600,
+106
+]
+]
+},
+{
+"kind": "android",
+"id": "io.open_biking",
+"размер": 1832,
+"строк": 20611,
+"правок": 42,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 1832,
+"строк2": 20600,
+"правок2": 41,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+59
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"src/schema.rs",
+0,
+59
+]
+]
+},
+{
+"kind": "android",
+"id": "it.fast4x.rimusic",
+"размер": 26814,
+"строк": 229719,
+"правок": 2695,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 26814,
+"строк2": 229719,
+"правок2": 2695,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+222
+],
+"docs": [
+0,
+298
+],
+"test": [
+18,
+12
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"docs/js/multilingual.js",
+0,
+210
+],
+[
+"gen",
+"docs/js/main.min.js",
+0,
+155
+],
+[
+"gen",
+"_composeApp/build/generated/compose/resourceGenerator/kotlin/commonResClass/rimusic/composeapp/generated/resources/Res.kt",
+0,
+40
+],
+[
+"docs",
+"docs/js/reveal.js",
+0,
+34
+],
+[
+"docs",
+"docs/js/loadingScreen.js",
+0,
+32
+],
+[
+"docs",
+"docs/js/additional.js",
+0,
+22
+],
+[
+"gen",
+"_composeApp/build/generated/compose/resourceGenerator/kotlin/desktopMainResourceAccessors/rimusic/composeapp/generated/resources/Drawable0.desktopMain.kt",
+0,
+17
+],
+[
+"gen",
+"docs/dist/js/scrollreveal.min.js",
+0,
+9
+]
+]
+},
+{
+"kind": "android",
+"id": "krillefear.funwithkanji",
+"размер": 3053,
+"строк": 85,
+"правок": 2,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 3053,
+"строк2": 85,
+"правок2": 2,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+1483,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+21,
+0
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"lib/models/learning_progress.g.dart",
+762,
+0
+],
+[
+"gen",
+"lib/models/kanji_hint.g.dart",
+644,
+0
+],
+[
+"gen",
+"android/app/src/main/java/io/flutter/app/FlutterMultiDexApplication.java",
+22,
+0
+],
+[
+"gen",
+"linux/flutter/generated_plugin_registrant.cc",
+19,
+0
+],
+[
+"gen",
+"windows/flutter/generated_plugin_registrant.cc",
+16,
+0
+],
+[
+"gen",
+"linux/flutter/generated_plugin_registrant.h",
+10,
+0
+],
+[
+"gen",
+"windows/flutter/generated_plugin_registrant.h",
+10,
+0
+]
+]
+},
+{
+"kind": "android",
+"id": "mono.hg",
+"размер": 7208,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 7208,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "net.bible.android.activity",
+"размер": 66039,
+"строк": 383957,
+"правок": 5462,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 66039,
+"строк2": 383957,
+"правок2": 5462,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+70
+],
+"gen": [
+0,
+5034
+],
+"docs": [
+0,
+22669
+],
+"test": [
+5447,
+345334
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"scripts/mac-remote.sh",
+0,
+2012
+],
+[
+"docs",
+"scripts/test-mac-remote.sh",
+0,
+1406
+],
+[
+"gen",
+"iosApp/iosAppUITests/FinnishEnglishValues.swift",
+0,
+974
+],
+[
+"docs",
+"website/video/render.py",
+0,
+826
+],
+[
+"docs",
+"scripts/windows-vm.sh",
+0,
+793
+],
+[
+"docs",
+"scripts/andbible-emu.sh",
+0,
+756
+],
+[
+"gen",
+"iosApp/iosAppUITests/FeatureFlowsUITests.swift",
+0,
+754
+],
+[
+"gen",
+"sharedLogic/src/commonMain/kotlin/net/bible/service/legacymigration/schema/generated/SchemaMap_32e8587e3035.kt",
+0,
+699
+]
+]
+},
+{
+"kind": "android",
+"id": "net.chlup.myshare",
+"размер": 871,
+"строк": 18293,
+"правок": 162,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 871,
+"строк2": 18293,
+"правок2": 162,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+2211
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "net.cozic.joplin",
+"размер": 173198,
+"строк": 190407,
+"правок": 2533,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 173198,
+"строк2": 190407,
+"правок2": 2533,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+2725,
+129985
+],
+"gen": [
+2410,
+660
+],
+"docs": [
+2350,
+693
+],
+"test": [
+73131,
+92408
+]
+},
+"крупнейшее_вне": [
+[
+"vendor",
+"packages/app-mobile/android/vendor/whisper.cpp/ggml/src/ggml-cpu/ggml-cpu.c",
+0,
+13277
+],
+[
+"vendor",
+"packages/app-mobile/android/vendor/whisper.cpp/ggml/src/ggml-cpu/ggml-cpu-quants.c",
+0,
+11490
+],
+[
+"vendor",
+"packages/app-mobile/android/vendor/whisper.cpp/ggml/src/ggml-vulkan/ggml-vulkan.cpp",
+0,
+9335
+],
+[
+"vendor",
+"packages/app-mobile/android/vendor/whisper.cpp/src/whisper.cpp",
+0,
+6264
+],
+[
+"vendor",
+"packages/renderer/assets/mermaid/mermaid.min.js",
+1438,
+6005
+],
+[
+"vendor",
+"packages/app-mobile/android/vendor/whisper.cpp/ggml/src/ggml-metal/ggml-metal.m",
+0,
+5531
+],
+[
+"vendor",
+"packages/app-mobile/android/vendor/whisper.cpp/ggml/src/ggml.c",
+0,
+5467
+],
+[
+"vendor",
+"packages/app-mobile/android/vendor/whisper.cpp/ggml/src/ggml-cpu/ggml-cpu-aarch64.cpp",
+0,
+5007
+]
+]
+},
+{
+"kind": "android",
+"id": "net.koofr.vault",
+"размер": 82825,
+"строк": 57569,
+"правок": 243,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 82825,
+"строк2": 57569,
+"правок2": 243,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+80733,
+74646
+],
+"docs": [
+149,
+1570
+],
+"test": [
+7818,
+6177
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"vault-web/public/pdfjs-3.5.141/build/pdf.worker.js",
+64610,
+0
+],
+[
+"gen",
+"vault-web/public/pdfjs-4.2.67/build/pdf.worker.mjs",
+0,
+48519
+],
+[
+"gen",
+"vault-web/public/pdfjs-4.2.67/build/pdf.mjs",
+0,
+23198
+],
+[
+"gen",
+"vault-web/public/pdfjs-3.5.141/build/pdf.js",
+15851,
+0
+],
+[
+"gen",
+"vault-web/public/pdfjs-4.2.67/build/pdf.sandbox.mjs",
+0,
+2882
+],
+[
+"docs",
+"vault-ios/scripts/xcstrings-convert.py",
+0,
+1127
+],
+[
+"docs",
+"scripts/bump-version.py",
+0,
+338
+],
+[
+"gen",
+"vault-web/public/pdfjs-3.5.141/build/pdf.sandbox.js",
+272,
+0
+]
+]
+},
+{
+"kind": "android",
+"id": "net.mullvad.mullvadvpn",
+"размер": 168732,
+"строк": 474605,
+"правок": 6280,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 168732,
+"строк2": 474605,
+"правок2": 6280,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+265
+],
+"gen": [
+80,
+42588
+],
+"docs": [
+2334,
+7522
+],
+"test": [
+20102,
+81014
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"desktop/packages/management-interface/dist/management_interface_pb.js",
+0,
+25672
+],
+[
+"gen",
+"desktop/packages/management-interface/dist/management_interface_pb.d.ts",
+0,
+3391
+],
+[
+"gen",
+"ios/MullvadRustRuntime/generated/mullvad_uniffi.swift",
+0,
+2709
+],
+[
+"gen",
+"desktop/packages/management-interface/dist/relay_selector_pb.js",
+0,
+2427
+],
+[
+"gen",
+"desktop/packages/management-interface/dist/management_interface_grpc_pb.d.ts",
+0,
+1776
+],
+[
+"gen",
+"desktop/packages/management-interface/dist/management_interface_grpc_pb.js",
+0,
+1641
+],
+[
+"gen",
+"ios/MullvadRustRuntime/generated/mullvad_gotatun.swift",
+0,
+1241
+],
+[
+"gen",
+"android/lib/grpc/src/main/kotlin/net/mullvad/mullvadvpn/lib/grpc/mapper/ToDomain.kt",
+0,
+844
+]
+]
+},
+{
+"kind": "android",
+"id": "net.nitratine.priceperunit",
+"размер": 807,
+"строк": 1,
+"правок": 1,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 807,
+"строк2": 1,
+"правок2": 1,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+35,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "net.nymtech.nymvpn",
+"размер": 1925,
+"строк": 482870,
+"правок": 3010,
+"чужая": 156,
+"сбитых": 0,
+"размер2": 1925,
+"строк2": 496777,
+"правок2": 3102,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+6904
+],
+"gen": [
+0,
+77293
+],
+"docs": [
+0,
+4713
+],
+"test": [
+0,
+31102
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"nym-vpn-apple/ServicesMacOS/Sources/GRPCManager/proto/nym/vpn.pb.swift",
+0,
+24115
+],
+[
+"gen",
+"nym-vpn-apple/MixnetLibrary/Sources/MixnetLibrary/nym_vpn_lib.swift",
+0,
+12863
+],
+[
+"gen",
+"nym-vpn-apple/ServicesMacOS/Sources/GRPCManager/proto/nym/vpn.grpc.swift",
+0,
+7637
+],
+[
+"gen",
+"nym-vpn-apple/ServicesMacOS/Sources/GRPCManager/proto/nym/nym_vpn_service.pb.swift",
+0,
+6801
+],
+[
+"gen",
+"nym-vpn-apple/ServicesMacOS/Sources/GRPCManager/proto/nym/account.pb.swift",
+0,
+4294
+],
+[
+"gen",
+"nym-vpn-core/crates/nym-vpn-lib/uniffi/nym_vpn_lib.swift",
+0,
+2337
+],
+[
+"gen",
+"nym-vpn-core/nym-vpn-lib/uniffi/nym_vpn_lib.kt",
+0,
+2288
+],
+[
+"gen",
+"nym-vpn-core/nym-vpn-lib/uniffi/nym_vpn_lib.swift",
+0,
+2030
+]
+]
+},
+{
+"kind": "android",
+"id": "network.mysterium.vpn",
+"размер": 14563,
+"строк": 1127,
+"правок": 17,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 14563,
+"строк2": 1127,
+"правок2": 17,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+337
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "nl.eduvpn.app",
+"размер": 7473,
+"строк": 3608,
+"правок": 111,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 7473,
+"строк2": 3608,
+"правок2": 111,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+1035,
+90
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "open.com.permissionsmanager",
+"размер": 1030,
+"строк": 106,
+"правок": 1,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 1030,
+"строк2": 106,
+"правок2": 1,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+35,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "org.avmedia.gshockGoogleSync",
+"размер": 4550,
+"строк": 382028,
+"правок": 784,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 4550,
+"строк2": 382028,
+"правок2": 784,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+59
+],
+"test": [
+148,
+21979
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+".github/scripts/dex_missing_refs.py",
+0,
+59
+]
+]
+},
+{
+"kind": "android",
+"id": "org.bibledit.android",
+"размер": 338464,
+"строк": 771442,
+"правок": 91,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 338464,
+"строк2": 771442,
+"правок2": 91,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+340608,
+368572
+],
+"gen": [
+21907,
+29153
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+34
+]
+},
+"крупнейшее_вне": [
+[
+"vendor",
+"kotlin/app/src/main/cpp/sqlite/sqlite3.c",
+0,
+222018
+],
+[
+"vendor",
+"gradle/app/src/main/cpp/sqlite/sqlite3.c",
+222017,
+3
+],
+[
+"vendor",
+"kotlin/app/src/main/assets/external/nlohmann/json.hpp",
+0,
+23495
+],
+[
+"vendor",
+"kotlin/app/src/main/cpp/nlohmann/json.hpp",
+0,
+23495
+],
+[
+"gen",
+"gradle/app/src/main/cpp/sqlite/shell.c",
+21440,
+0
+],
+[
+"gen",
+"kotlin/app/src/main/cpp/sqlite/shell.c",
+0,
+21440
+],
+[
+"vendor",
+"gradle/app/src/main/cpp/sqlite/sqlite3.h",
+12161,
+0
+],
+[
+"vendor",
+"kotlin/app/src/main/cpp/sqlite/sqlite3.h",
+0,
+12161
+]
+]
+},
+{
+"kind": "android",
+"id": "org.forkgram.messenger",
+"размер": 2186581,
+"строк": 1428355,
+"правок": 114,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 2186581,
+"строк2": 1428949,
+"правок2": 114,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+1406334,
+181276
+],
+"gen": [
+127866,
+240676
+],
+"docs": [
+0,
+8641
+],
+"test": [
+135300,
+318475
+]
+},
+"крупнейшее_вне": [
+[
+"vendor",
+"TMessagesProj/jni/sqlite/sqlite3.c",
+226152,
+0
+],
+[
+"gen",
+"TMessagesProj/src/main/java/org/telegram/tgnet/TLRPC.java",
+63568,
+66085
+],
+[
+"gen",
+"TMessagesProj/jni/twidget/widget-sandbox/packages/ios/Sources/CQuickJS/quickjs/quickjs.c",
+0,
+61070
+],
+[
+"gen",
+"TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java",
+31626,
+26705
+],
+[
+"vendor",
+"TMessagesProj/jni/twidget/twidget/Sources/Twidget3D/Resources/three.js",
+0,
+31320
+],
+[
+"vendor",
+"TMessagesProj/jni/twidget/widget-sandbox/apps/renderer-litehtml/third_party/litehtml/src/gumbo/char_ref.c",
+0,
+23014
+],
+[
+"gen",
+"TMessagesProj/jni/voip/webrtc/logging/rtc_event_log/rtc_event_log2.pb.h",
+0,
+19736
+],
+[
+"gen",
+"TMessagesProj/jni/voip/webrtc/logging/rtc_event_log/rtc_event_log2.pb.cc",
+0,
+15031
+]
+]
+},
+{
+"kind": "android",
+"id": "org.onionshare.android.fdroid",
+"размер": 3225,
+"строк": 296,
+"правок": 11,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 3225,
+"строк2": 296,
+"правок2": 11,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+6,
+0
+],
+"test": [
+232,
+3
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"fastlane/cmd.sh",
+6,
+0
+]
+]
+},
+{
+"kind": "android",
+"id": "org.sugr.gearshift",
+"размер": 17840,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 17840,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+2038,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "org.talkingpanda.osram_remote",
+"размер": 3202,
+"строк": 897,
+"правок": 12,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 3202,
+"строк2": 897,
+"правок2": 12,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+41,
+22
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+194
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"linux/flutter/generated_plugin_registrant.h",
+10,
+0
+],
+[
+"gen",
+"windows/flutter/generated_plugin_registrant.h",
+10,
+0
+],
+[
+"gen",
+"linux/flutter/generated_plugin_registrant.cc",
+7,
+8
+],
+[
+"gen",
+"macos/Flutter/GeneratedPluginRegistrant.swift",
+7,
+8
+],
+[
+"gen",
+"windows/flutter/generated_plugin_registrant.cc",
+7,
+6
+]
+]
+},
+{
+"kind": "android",
+"id": "org.woheller69.audio_analyzer_for_android",
+"размер": 8223,
+"строк": 149,
+"правок": 5,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 8223,
+"строк2": 149,
+"правок2": 5,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "org.xbmc.android.remote",
+"размер": 82408,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 82408,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "org.xbmc.kodi",
+"размер": 898413,
+"строк": 332332,
+"правок": 5034,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 898413,
+"строк2": 332332,
+"правок2": 5034,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+28397,
+0
+],
+"gen": [
+26911,
+0
+],
+"docs": [
+1712,
+0
+],
+"test": [
+46243,
+106150
+]
+},
+"крупнейшее_вне": [
+[
+"vendor",
+"lib/libUPnP/Neptune/ThirdParty/axTLS/ssl/tls1.c",
+1918,
+0
+],
+[
+"vendor",
+"lib/libUPnP/Neptune/ThirdParty/zlib-1.2.8/deflate.c",
+1762,
+0
+],
+[
+"vendor",
+"lib/libUPnP/Neptune/ThirdParty/zlib-1.2.3/deflate.c",
+1548,
+0
+],
+[
+"vendor",
+"lib/libUPnP/Neptune/ThirdParty/zlib-1.2.8/zlib.h",
+1492,
+0
+],
+[
+"vendor",
+"lib/libUPnP/Neptune/ThirdParty/zlib-1.2.8/inflate.c",
+1418,
+0
+],
+[
+"vendor",
+"lib/libUPnP/Neptune/ThirdParty/axTLS/crypto/bigint.c",
+1304,
+0
+],
+[
+"vendor",
+"lib/libUPnP/Neptune/ThirdParty/zlib-1.2.3/inflate.c",
+1287,
+0
+],
+[
+"vendor",
+"lib/libUPnP/Neptune/ThirdParty/zlib-1.2.3/zlib.h",
+1141,
+0
+]
+]
+},
+{
+"kind": "android",
+"id": "org.xposeddownloader",
+"размер": 1964,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 1964,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+23,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "peanutencryption.peanutencryption",
+"размер": 1017,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 1017,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "pk.contender.earmouse",
+"размер": 4033,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 4033,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "pl.kuben.progressapp",
+"размер": 2772,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 2772,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+69,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "proton.android.pass.fdroid",
+"размер": 113091,
+"строк": 371913,
+"правок": 3850,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 113091,
+"строк2": 371913,
+"правок2": 3850,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+67,
+334
+],
+"test": [
+19897,
+81726
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"scripts/checkVersionConsistency.sh",
+0,
+66
+],
+[
+"docs",
+"scripts/checkConventionalCommit.sh",
+0,
+63
+],
+[
+"docs",
+"scripts/checkUnusedImages.sh",
+0,
+60
+],
+[
+"docs",
+"scripts/checkUnusedStrings.sh",
+52,
+30
+],
+[
+"docs",
+"scripts/mergeStringResources.sh",
+0,
+41
+],
+[
+"docs",
+"scripts/detekt.sh",
+15,
+24
+],
+[
+"docs",
+"scripts/checkCommitMessage.sh",
+0,
+23
+],
+[
+"docs",
+"scripts/versionCode.sh",
+0,
+14
+]
+]
+},
+{
+"kind": "android",
+"id": "rocks.poopjournal.todont",
+"размер": 4081,
+"строк": 15033,
+"правок": 18,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 4081,
+"строк2": 15033,
+"правок2": 18,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+358
+],
+"docs": [
+0,
+0
+],
+"test": [
+34,
+34
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"app/build/generated/source/kapt/debug/rocks/poopjournal/todont/DataBinderMapperImpl.java",
+0,
+113
+],
+[
+"gen",
+"app/build/generated/source/kapt/debug/rocks/poopjournal/todont/databinding/ActivityMainBindingImpl.java",
+0,
+113
+],
+[
+"gen",
+"app/build/generated/source/kapt/debug/rocks/poopjournal/todont/databinding/FragmentDailyBindingImpl.java",
+0,
+94
+],
+[
+"gen",
+"app/build/generated/source/buildConfig/debug/rocks/poopjournal/todont/BuildConfig.java",
+0,
+21
+],
+[
+"gen",
+"app/build/generated/source/kapt/debug/androidx/databinding/DataBinderMapperImpl.java",
+0,
+6
+],
+[
+"gen",
+"app/build/generated/source/kapt/debug/androidx/databinding/library/baseAdapters/BR.java",
+0,
+4
+],
+[
+"gen",
+"app/build/generated/source/kapt/debug/rocks/poopjournal/todont/BR.java",
+0,
+4
+],
+[
+"gen",
+"app/build/generated/source/kapt/debug/androidx/databinding/DataBindingComponent.java",
+0,
+3
+]
+]
+},
+{
+"kind": "android",
+"id": "ru.evgeniy.dpitunnelcli",
+"размер": 3612,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 3612,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+34,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "ru.tech.imageresizershrinker",
+"размер": 98579,
+"строк": 889792,
+"правок": 3823,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 98579,
+"строк2": 889792,
+"правок2": 3823,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+47983
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "android",
+"id": "tech.lolli.toolbox",
+"размер": 16461,
+"строк": 620097,
+"правок": 934,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 16461,
+"строк2": 620097,
+"правок2": 934,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+5454
+],
+"gen": [
+4449,
+384714
+],
+"docs": [
+0,
+17466
+],
+"test": [
+942,
+214714
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"lib/src/rust/frb_generated.dart",
+0,
+63118
+],
+[
+"gen",
+"crates/sbm_ffi/src/frb_generated.rs",
+0,
+34327
+],
+[
+"gen",
+"lib/data/store/db.g.dart",
+0,
+31156
+],
+[
+"gen",
+"monitor/frontend/src/i18n/i18n-types.ts",
+0,
+27081
+],
+[
+"gen",
+"lib/generated/l10n/l10n_zh.dart",
+0,
+16850
+],
+[
+"gen",
+"lib/generated/l10n/l10n.dart",
+0,
+14793
+],
+[
+"gen",
+"lib/data/model/virt/libvirt.freezed.dart",
+0,
+9881
+],
+[
+"gen",
+"lib/generated/l10n/l10n_fr.dart",
+0,
+7531
+]
+]
+},
+{
+"kind": "android",
+"id": "trikita.talalarmo",
+"размер": 1061,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 1061,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "cli",
+"id": "angle-grinder",
+"размер": 8132,
+"строк": 376,
+"правок": 7,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 8132,
+"строк2": 376,
+"правок2": 7,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+40,
+0
+],
+"test": [
+349,
+71
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"ci/build.bash",
+18,
+0
+],
+[
+"docs",
+"ci/test.bash",
+12,
+0
+],
+[
+"docs",
+"ci/common.bash",
+6,
+0
+],
+[
+"docs",
+"ci/set_rust_version.bash",
+4,
+0
+]
+]
+},
+{
+"kind": "cli",
+"id": "animdl",
+"размер": 6193,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 6193,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "cli",
+"id": "ast-grep",
+"размер": 17542,
+"строк": 51938,
+"правок": 1162,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 17546,
+"строк2": 51938,
+"правок2": 1162,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+476,
+1242
+],
+"docs": [
+0,
+2246
+],
+"test": [
+992,
+7392
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"scripts/outline_claude_benchmark.py",
+0,
+1458
+],
+[
+"gen",
+"crates/napi/index.js",
+257,
+857
+],
+[
+"gen",
+"crates/napi/index.d.ts",
+219,
+385
+],
+[
+"docs",
+"crates/napi/scripts/generate-types.ts",
+0,
+297
+],
+[
+"docs",
+"crates/napi/scripts/generateTypes.ts",
+0,
+179
+],
+[
+"docs",
+"crates/napi/scripts/constants.ts",
+0,
+147
+],
+[
+"docs",
+"crates/napi/scripts/rules.ts",
+0,
+90
+],
+[
+"docs",
+"crates/napi/scripts/updateIndexDts.ts",
+0,
+53
+]
+]
+},
+{
+"kind": "cli",
+"id": "bilix",
+"размер": 4042,
+"строк": 203,
+"правок": 14,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 4042,
+"строк2": 203,
+"правок2": 14,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+192,
+0
+],
+"test": [
+300,
+7
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"docs/.vitepress/config.ts",
+78,
+0
+],
+[
+"docs",
+"examples/a_very_simple_example.py",
+23,
+0
+],
+[
+"docs",
+"examples/limit_download_rate.py",
+20,
+0
+],
+[
+"docs",
+"examples/multi_site_download_same_time.py",
+20,
+0
+],
+[
+"docs",
+"examples/multi_type_tasks.py",
+19,
+0
+],
+[
+"docs",
+"examples/use_of_api.py",
+14,
+0
+],
+[
+"docs",
+"examples/download_by_timerange.py",
+13,
+0
+],
+[
+"docs",
+"docs/.vitepress/theme/index.ts",
+5,
+0
+]
+]
+},
+{
+"kind": "cli",
+"id": "blint",
+"размер": 3000,
+"строк": 87718,
+"правок": 388,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 3000,
+"строк2": 87718,
+"правок2": 388,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+13458
+],
+"docs": [
+0,
+123
+],
+"test": [
+26,
+72838
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"blint/cyclonedx/spec.py",
+0,
+11701
+],
+[
+"gen",
+"blint/cyclonedx/spdx.py",
+0,
+1571
+],
+[
+"gen",
+"blint/lib/capabilities.py",
+0,
+186
+],
+[
+"docs",
+"scripts/fp_gate.sh",
+0,
+123
+]
+]
+},
+{
+"kind": "cli",
+"id": "bup",
+"размер": 18387,
+"строк": 15481,
+"правок": 640,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 18387,
+"строк2": 15481,
+"правок2": 640,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+3795,
+3051
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "cli",
+"id": "cargo-deny",
+"размер": 10819,
+"строк": 14350,
+"правок": 110,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 10819,
+"строк2": 14350,
+"правок2": 110,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+176,
+19
+],
+"test": [
+1531,
+2155
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"scripts/check_external.rs",
+86,
+0
+],
+[
+"docs",
+"scripts/build-pages.rs",
+60,
+0
+],
+[
+"docs",
+".github/musl-cross.sh",
+0,
+16
+],
+[
+"docs",
+"examples/10_allow_build_script/src/lib.rs",
+8,
+0
+],
+[
+"docs",
+"scripts/check_external.sh",
+5,
+0
+],
+[
+"docs",
+"examples/06_advisories/src/main.rs",
+3,
+0
+],
+[
+"docs",
+"examples/07_deny_sources/src/main.rs",
+3,
+0
+],
+[
+"docs",
+"examples/08_target_filtering/src/main.rs",
+3,
+0
+]
+]
+},
+{
+"kind": "cli",
+"id": "cgrep",
+"размер": 7788,
+"строк": 34213,
+"правок": 131,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 7788,
+"строк2": 34213,
+"правок2": 131,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+150,
+83559
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "cli",
+"id": "cmark",
+"размер": 8507,
+"строк": 1425,
+"правок": 66,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 8507,
+"строк2": 1425,
+"правок2": 66,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+13584,
+11913
+],
+"docs": [
+0,
+0
+],
+"test": [
+1145,
+206
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"src/scanners.c",
+13584,
+11913
+]
+]
+},
+{
+"kind": "cli",
+"id": "comrak",
+"размер": 9118,
+"строк": 37357,
+"правок": 723,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 9118,
+"строк2": 37357,
+"правок2": 723,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+22916,
+16522
+],
+"docs": [
+375,
+552
+],
+"test": [
+2142,
+20565
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"src/scanners.rs",
+22916,
+16522
+],
+[
+"docs",
+"examples/update-readme.rs",
+53,
+114
+],
+[
+"docs",
+"examples/s-expr.rs",
+97,
+21
+],
+[
+"docs",
+"examples/custom_formatter.rs",
+0,
+79
+],
+[
+"docs",
+"examples/traverse_demo.rs",
+0,
+68
+],
+[
+"docs",
+"examples/custom_formatter_alt_text.rs",
+0,
+64
+],
+[
+"docs",
+"examples/syntax_highlighter.rs",
+61,
+26
+],
+[
+"docs",
+"examples/iterator_replace.rs",
+0,
+59
+]
+]
+},
+{
+"kind": "cli",
+"id": "copa",
+"размер": 2243,
+"строк": 36515,
+"правок": 176,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 2243,
+"строк2": 36515,
+"правок2": 176,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+367,
+2840
+],
+"test": [
+2167,
+59119
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"pkg/pkgmgr/scripts/apt_get_download.sh",
+0,
+1404
+],
+[
+"docs",
+".github/workflows/scripts/chisel/verify-image.sh",
+0,
+241
+],
+[
+"docs",
+"demo/demo-magic.sh",
+201,
+0
+],
+[
+"docs",
+".github/workflows/scripts/singlearch-fixture.sh",
+0,
+199
+],
+[
+"docs",
+"website/src/data/landingPageData.js",
+0,
+102
+],
+[
+"docs",
+".github/workflows/scripts/release/test_validation.sh",
+0,
+92
+],
+[
+"docs",
+"pkg/pkgmgr/scripts/probe_dpkg.sh",
+0,
+90
+],
+[
+"docs",
+"website/docusaurus.config.js",
+79,
+21
+]
+]
+},
+{
+"kind": "cli",
+"id": "cqlkit",
+"размер": 1035,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 1035,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "cli",
+"id": "cyctl",
+"размер": 10494,
+"строк": 45944,
+"правок": 623,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 10494,
+"строк2": 45944,
+"правок2": 623,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+188,
+2460
+],
+"docs": [
+0,
+0
+],
+"test": [
+67,
+1789
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"cyclops-ctrl/pkg/mocks/IKubernetesClient.go",
+0,
+2030
+],
+[
+"gen",
+"cyclops-ctrl/mocks/ITemplateRepo.go",
+0,
+234
+],
+[
+"gen",
+"cyclops-ctrl/api/v1alpha1/zz_generated.deepcopy.go",
+188,
+195
+],
+[
+"gen",
+"cyclops-ctrl/api/v1alpha1/types/zz_generated.deepcopy.go",
+0,
+1
+]
+]
+},
+{
+"kind": "cli",
+"id": "dep-scan",
+"размер": 6366,
+"строк": 88419,
+"правок": 547,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 6366,
+"строк2": 88419,
+"правок2": 547,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+2466
+],
+"gen": [
+0,
+292
+],
+"docs": [
+23,
+152
+],
+"test": [
+2119,
+68637
+]
+},
+"крупнейшее_вне": [
+[
+"vendor",
+"test/data/golem/repos/real-cve-app/vendor/github.com/gorilla/mux/route.go",
+0,
+690
+],
+[
+"vendor",
+"test/data/golem/repos/real-cve-app/vendor/github.com/gorilla/mux/mux.go",
+0,
+528
+],
+[
+"vendor",
+"test/data/golem/repos/real-cve-app/vendor/github.com/gorilla/mux/regexp.go",
+0,
+363
+],
+[
+"vendor",
+"test/data/golem/repos/real-cve-app/vendor/github.com/gorilla/mux/doc.go",
+0,
+224
+],
+[
+"vendor",
+"test/data/golem/repos/real-cve-app/vendor/github.com/satori/go.uuid/generator.go",
+0,
+193
+],
+[
+"gen",
+"build/sea-hooks/verify_versions.py",
+0,
+192
+],
+[
+"vendor",
+"test/data/golem/repos/real-cve-app/vendor/github.com/satori/go.uuid/codec.go",
+0,
+181
+],
+[
+"docs",
+".github/scripts/repotest-project.sh",
+0,
+152
+]
+]
+},
+{
+"kind": "cli",
+"id": "depot",
+"размер": 11946,
+"строк": 45292,
+"правок": 689,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 11946,
+"строк2": 45292,
+"правок2": 689,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+3966,
+101194
+],
+"docs": [
+206,
+19634
+],
+"test": [
+372,
+40643
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"pkg/proto/depot/ci/v1/ci.pb.go",
+0,
+27177
+],
+[
+"gen",
+"pkg/proto/depot/code/v1beta2/merge_request.pb.go",
+0,
+13587
+],
+[
+"gen",
+"pkg/proto/depot/code/v1beta2/service.pb.go",
+0,
+5451
+],
+[
+"gen",
+"pkg/proto/depot/cli/v1/build.pb.go",
+2748,
+5242
+],
+[
+"gen",
+"pkg/proto/depot/core/v1/usage_analytics.pb.go",
+0,
+4998
+],
+[
+"gen",
+"pkg/proto/depot/agent/v1/depot_agent_core.pb.go",
+0,
+4535
+],
+[
+"gen",
+"pkg/proto/depot/agent/v1/claude.pb.go",
+0,
+3817
+],
+[
+"gen",
+"pkg/proto/depot/git/v1/storage.pb.go",
+0,
+3266
+]
+]
+},
+{
+"kind": "cli",
+"id": "dezoomify-rs",
+"размер": 6945,
+"строк": 33632,
+"правок": 156,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 6945,
+"строк2": 33632,
+"правок2": 156,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+7,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+129,
+2788
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"src/encoder/viewer_files/openseadragon.min.js",
+7,
+0
+]
+]
+},
+{
+"kind": "cli",
+"id": "discordchatexporter",
+"размер": 16702,
+"строк": 16392,
+"правок": 162,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 16702,
+"строк2": 16392,
+"правок2": 162,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+1395,
+772
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "cli",
+"id": "dive",
+"размер": 5298,
+"строк": 7837,
+"правок": 9,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 5298,
+"строк2": 7837,
+"правок2": 9,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+410,
+527
+],
+"test": [
+2129,
+11373
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"cmd/dive/cli/internal/command/ci/evaluator.go",
+0,
+293
+],
+[
+"docs",
+"cmd/dive/cli/internal/command/ci/rules.go",
+0,
+190
+],
+[
+"docs",
+"runtime/ci/evaluator.go",
+158,
+1
+],
+[
+"docs",
+"runtime/ci/rule.go",
+149,
+1
+],
+[
+"docs",
+"cmd/dive/cli/internal/command/ci/rule.go",
+0,
+42
+],
+[
+"docs",
+".github/scripts/trigger-release.sh",
+38,
+0
+],
+[
+"docs",
+".github/scripts/coverage.py",
+26,
+0
+],
+[
+"docs",
+".github/scripts/go-mod-tidy-check.sh",
+24,
+0
+]
+]
+},
+{
+"kind": "cli",
+"id": "docker-compose",
+"размер": 18218,
+"строк": 49691,
+"правок": 1152,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 18218,
+"строк2": 49691,
+"правок2": 1152,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+2385,
+4691
+],
+"docs": [
+75,
+587
+],
+"test": [
+8025,
+53728
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"internal/jobsapi/protogen/jobs.pb.go",
+0,
+1841
+],
+[
+"gen",
+"pkg/mocks/mock_docker_api.go",
+1577,
+809
+],
+[
+"gen",
+"internal/jobsapi/protogen/wire.gen.go",
+0,
+1136
+],
+[
+"gen",
+"pkg/mocks/mock_docker_compose_api.go",
+471,
+823
+],
+[
+"docs",
+"docs/examples/provider.go",
+0,
+472
+],
+[
+"gen",
+"pkg/mocks/mock_docker_cli.go",
+258,
+80
+],
+[
+"gen",
+"pkg/prompt/prompt_mock.go",
+79,
+2
+],
+[
+"docs",
+"docs/yaml/main/generate.go",
+75,
+23
+]
+]
+},
+{
+"kind": "cli",
+"id": "dockerize",
+"размер": 573,
+"строк": 561,
+"правок": 48,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 573,
+"строк2": 561,
+"правок2": 48,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+3320
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "cli",
+"id": "duo_unix",
+"размер": 8530,
+"строк": 2837,
+"правок": 67,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 8530,
+"строк2": 2837,
+"правок2": 67,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+24848,
+3429
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "cli",
+"id": "fail2ban",
+"размер": 16928,
+"строк": 1959,
+"правок": 85,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 16928,
+"строк2": 1959,
+"правок2": 85,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+188,
+1
+],
+"test": [
+13151,
+1626
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"doc/conf.py",
+188,
+1
+]
+]
+},
+{
+"kind": "cli",
+"id": "fleet-cli",
+"размер": 17720,
+"строк": 54484,
+"правок": 718,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 17720,
+"строк2": 54484,
+"правок2": 718,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+768315
+],
+"gen": [
+3494,
+8077
+],
+"docs": [
+590,
+1368
+],
+"test": [
+7764,
+96226
+]
+},
+"крупнейшее_вне": [
+[
+"vendor",
+"gitjob/vendor/k8s.io/api/core/v1/generated.pb.go",
+0,
+65160
+],
+[
+"vendor",
+"gitjob/vendor/k8s.io/api/extensions/v1beta1/generated.pb.go",
+0,
+14906
+],
+[
+"vendor",
+"gitjob/vendor/github.com/google/go-github/v28/github/github-accessors.go",
+0,
+11371
+],
+[
+"vendor",
+"gitjob/vendor/k8s.io/apimachinery/pkg/apis/meta/v1/generated.pb.go",
+0,
+10779
+],
+[
+"vendor",
+"gitjob/vendor/golang.org/x/tools/internal/imports/zstdlib.go",
+0,
+10375
+],
+[
+"vendor",
+"gitjob/vendor/k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1beta1/generated.pb.go",
+0,
+8840
+],
+[
+"vendor",
+"gitjob/vendor/k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1/generated.pb.go",
+0,
+8796
+],
+[
+"vendor",
+"gitjob/vendor/k8s.io/api/apps/v1beta2/generated.pb.go",
+0,
+8780
+]
+]
+},
+{
+"kind": "cli",
+"id": "fracturedjson",
+"размер": 2821,
+"строк": 3570,
+"правок": 42,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 2821,
+"строк2": 3570,
+"правок2": 42,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+2054,
+1801
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "cli",
+"id": "git-cinnabar",
+"размер": 17386,
+"строк": 6360,
+"правок": 244,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 17386,
+"строк2": 6360,
+"правок2": 244,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+2035,
+2302
+],
+"test": [
+0,
+1086
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"CI/tools.py",
+438,
+590
+],
+[
+"docs",
+"CI/decision.py",
+448,
+464
+],
+[
+"docs",
+"CI/tasks.py",
+386,
+216
+],
+[
+"docs",
+"CI/docker.py",
+247,
+230
+],
+[
+"docs",
+"CI/hg-serve-exec.py",
+180,
+72
+],
+[
+"docs",
+"CI/package.py",
+0,
+164
+],
+[
+"docs",
+"CI/msys.py",
+138,
+91
+],
+[
+"docs",
+"CI/run.py",
+0,
+131
+]
+]
+},
+{
+"kind": "cli",
+"id": "git-imerge",
+"размер": 4183,
+"строк": 0,
+"правок": 0,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 4183,
+"строк2": 0,
+"правок2": 0,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+523,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"doc/presentations/GitMerge-2013/ui/small-white/slides.js",
+523,
+0
+]
+]
+},
+{
+"kind": "cli",
+"id": "gitlab-ci-linter",
+"размер": 946,
+"строк": 332,
+"правок": 11,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 946,
+"строк2": 332,
+"правок2": 11,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+147,
+0
+],
+"test": [
+72,
+28
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"ci/update-gitlab-release.sh",
+103,
+0
+],
+[
+"docs",
+"ci/make-godoc.sh",
+44,
+0
+]
+]
+},
+{
+"kind": "cli",
+"id": "gittuf",
+"размер": 5402,
+"строк": 45130,
+"правок": 542,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 5402,
+"строк2": 45130,
+"правок2": 542,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+956
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+232
+],
+"test": [
+6145,
+57663
+]
+},
+"крупнейшее_вне": [
+[
+"vendor",
+"internal/third_party/go-securesystemslib/signerverifier/signerverifier.go",
+0,
+185
+],
+[
+"vendor",
+"internal/third_party/go-securesystemslib/signerverifier/utils.go",
+0,
+149
+],
+[
+"vendor",
+"internal/third_party/go-securesystemslib/signerverifier/rsa.go",
+0,
+128
+],
+[
+"vendor",
+"internal/third_party/go-securesystemslib/dsse/verify.go",
+0,
+120
+],
+[
+"docs",
+"docs/sandbox/main.go",
+0,
+92
+],
+[
+"vendor",
+"internal/third_party/go-securesystemslib/signerverifier/ecdsa.go",
+0,
+92
+],
+[
+"vendor",
+"internal/third_party/go-securesystemslib/signerverifier/ed25519.go",
+0,
+81
+],
+[
+"vendor",
+"internal/third_party/go-securesystemslib/dsse/sign.go",
+0,
+71
+]
+]
+},
+{
+"kind": "cli",
+"id": "gopeed",
+"размер": 11165,
+"строк": 91123,
+"правок": 330,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 11165,
+"строк2": 91001,
+"правок2": 330,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+4361,
+3514
+],
+"docs": [
+0,
+851
+],
+"test": [
+2763,
+65490
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"ui/flutter/lib/util/icons.dart",
+2405,
+0
+],
+[
+"gen",
+"ui/flutter/lib/core/ffi/libgopeed_bind.dart",
+831,
+90
+],
+[
+"gen",
+"ui/flutter_old/lib/core/ffi/libgopeed_bind.dart",
+0,
+831
+],
+[
+"gen",
+"ui/flutter/lib/api/model/downloader_config.g.dart",
+83,
+623
+],
+[
+"gen",
+"ui/flutter/lib/generated/locales.g.dart",
+521,
+0
+],
+[
+"docs",
+".github/workflows/scripts/flutter_local_font.dart",
+0,
+391
+],
+[
+"gen",
+"ui/flutter_old/lib/api/model/downloader_config.g.dart",
+0,
+272
+],
+[
+"docs",
+".agent/skills/gopeed-file-category-icons/scripts/build_icon_font.py",
+0,
+265
+]
+]
+},
+{
+"kind": "cli",
+"id": "grype",
+"размер": 18863,
+"строк": 52409,
+"правок": 390,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 18863,
+"строк2": 52409,
+"правок2": 390,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+63,
+769
+],
+"docs": [
+502,
+69
+],
+"test": [
+24561,
+91283
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+".github/scripts/goreleaser-install.sh",
+379,
+0
+],
+[
+"gen",
+"grype/db/internal/provider/unmarshal/nvd/cvss30/cvss30.go",
+0,
+160
+],
+[
+"gen",
+"grype/db/internal/provider/unmarshal/nvd/cvss31/cvss31.go",
+0,
+159
+],
+[
+"gen",
+"grype/db/internal/codename/codenames_generated.go",
+0,
+124
+],
+[
+"gen",
+"grype/db/internal/provider/unmarshal/osvmodel/vulnerability_generated.go",
+0,
+119
+],
+[
+"gen",
+"grype/db/internal/provider/unmarshal/nvd/cvss20/cvss20.go",
+0,
+113
+],
+[
+"gen",
+"grype/db/internal/provider/unmarshal/nvd/cvss40/cvss40.go",
+0,
+48
+],
+[
+"docs",
+".github/scripts/trigger-release.sh",
+38,
+13
+]
+]
+},
+{
+"kind": "cli",
+"id": "himalaya",
+"размер": 6206,
+"строк": 154769,
+"правок": 484,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 6206,
+"строк2": 154769,
+"правок2": 484,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+8810
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "cli",
+"id": "hl",
+"размер": 8768,
+"строк": 46307,
+"правок": 280,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 8768,
+"строк2": 46307,
+"правок2": 280,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+2587,
+3747
+],
+"docs": [
+0,
+3433
+],
+"test": [
+530,
+1359
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"src/index_capnp.rs",
+2587,
+3445
+],
+[
+"docs",
+".specify/scripts/bash/common.sh",
+0,
+983
+],
+[
+"docs",
+".specify/scripts/bash/update-agent-context.sh",
+0,
+680
+],
+[
+"docs",
+"scripts/coverage-diff-analysis.py",
+0,
+666
+],
+[
+"docs",
+".specify/scripts/bash/create-new-feature.sh",
+0,
+607
+],
+[
+"docs",
+".specify/scripts/bash/check-prerequisites.sh",
+0,
+240
+],
+[
+"gen",
+"build/ci/coverage.sh",
+0,
+164
+],
+[
+"gen",
+"build/ci/validate_yaml.py",
+0,
+138
+]
+]
+},
+{
+"kind": "cli",
+"id": "hss",
+"размер": 1121,
+"строк": 74,
+"правок": 2,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 1121,
+"строк2": 74,
+"правок2": 2,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "cli",
+"id": "imapfilter",
+"размер": 7073,
+"строк": 286,
+"правок": 28,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 7073,
+"строк2": 286,
+"правок2": 28,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+246,
+42
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"samples/extend.lua",
+150,
+42
+],
+[
+"docs",
+"samples/config.lua",
+96,
+0
+]
+]
+},
+{
+"kind": "cli",
+"id": "jp2a",
+"размер": 2382,
+"строк": 632,
+"правок": 22,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 2382,
+"строк2": 632,
+"правок2": 22,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+142,
+19
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "cli",
+"id": "keepkey-agent",
+"размер": 4475,
+"строк": 247,
+"правок": 22,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 4475,
+"строк2": 247,
+"правок2": 22,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+758,
+31
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "cli",
+"id": "kew",
+"размер": 9775,
+"строк": 165240,
+"правок": 2315,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 9775,
+"строк2": 165240,
+"правок2": 2315,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+9547,
+9756
+],
+"gen": [
+78985,
+7845
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"include/miniaudio/miniaudio.h",
+78985,
+7845
+],
+[
+"vendor",
+"include/imgtotxt/ext/stb_image_resize2.h",
+0,
+9146
+],
+[
+"vendor",
+"include/imgtotxt/ext/stb_image.h",
+7016,
+280
+],
+[
+"vendor",
+"include/imgtotxt/ext/stb_image_resize.h",
+2531,
+0
+],
+[
+"vendor",
+"include/stb_image/stb_image_resize2.h",
+0,
+330
+]
+]
+},
+{
+"kind": "cli",
+"id": "kube-score",
+"размер": 3628,
+"строк": 1334,
+"правок": 24,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 3628,
+"строк2": 1334,
+"правок2": 24,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+165,
+56
+],
+"test": [
+3927,
+516
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"examples/custom_check.go",
+0,
+56
+],
+[
+"docs",
+"renderer/ci/ci.go",
+56,
+0
+],
+[
+"docs",
+"hack/relnotes.sh",
+43,
+0
+],
+[
+"docs",
+"hack/krew-index.sh",
+29,
+0
+],
+[
+"docs",
+"hack/release-docker.sh",
+28,
+0
+],
+[
+"docs",
+"hack/generate-list-docs.py",
+9,
+0
+]
+]
+},
+{
+"kind": "cli",
+"id": "kubetui",
+"размер": 19420,
+"строк": 36401,
+"правок": 417,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 19420,
+"строк2": 36401,
+"правок2": 417,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+9058
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"src/kube/apis/networking/gateway/v1/httproutes.rs",
+0,
+762
+],
+[
+"gen",
+"src/kube/apis/networking/gateway/v1beta1/httproutes.rs",
+0,
+620
+],
+[
+"gen",
+"src/kube/apis/networking/gateway/v1alpha2/grpcroutes.rs",
+0,
+348
+],
+[
+"gen",
+"src/kube/apis/networking/gateway/v1/http_backend_ref.rs",
+0,
+276
+],
+[
+"gen",
+"src/kube/apis/networking/gateway/v1/listener.rs",
+0,
+231
+],
+[
+"gen",
+"src/kube/apis/networking/gateway/v1/parent_reference.rs",
+0,
+221
+],
+[
+"gen",
+"src/kube/apis/networking/gateway/v1/backend_object_reference.rs",
+0,
+219
+],
+[
+"gen",
+"src/kube/apis/networking/gateway/v1/http_request_redirect_filter.rs",
+0,
+213
+]
+]
+},
+{
+"kind": "cli",
+"id": "legba",
+"размер": 6721,
+"строк": 44041,
+"правок": 176,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 6721,
+"строк2": 44041,
+"правок2": 176,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+3458
+],
+"test": [
+0,
+6233
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"crates/rust-mcp-sdk/examples/servers/src/complex_auth_sse.rs",
+0,
+661
+],
+[
+"docs",
+"crates/rust-mcp-sdk/examples/clients/src/auth/oauth_client.rs",
+0,
+202
+],
+[
+"docs",
+"crates/rust-mcp-sdk/examples/servers/src/common/counter.rs",
+0,
+193
+],
+[
+"docs",
+"crates/rust-mcp-sdk/examples/simple-chat-client/src/chat.rs",
+0,
+161
+],
+[
+"docs",
+"crates/rust-mcp-sdk/examples/servers/src/simple_auth_sse.rs",
+0,
+160
+],
+[
+"docs",
+"crates/rust-mcp-sdk/examples/transport/src/websocket.rs",
+0,
+154
+],
+[
+"docs",
+"crates/rust-mcp-sdk/examples/rig-integration/src/chat.rs",
+0,
+122
+],
+[
+"docs",
+"crates/rust-mcp-sdk/examples/simple-chat-client/src/bin/simple_chat.rs",
+0,
+118
+]
+]
+},
+{
+"kind": "cli",
+"id": "lensfun",
+"размер": 14187,
+"строк": 198,
+"правок": 16,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 14187,
+"строк2": 198,
+"правок2": 16,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+222,
+0
+],
+"test": [
+3730,
+213
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"docs/example/tfun.cpp",
+149,
+0
+],
+[
+"docs",
+"docs/example/example.c",
+70,
+0
+],
+[
+"docs",
+"docs/mathjaxConfiguration.js",
+3,
+0
+]
+]
+},
+{
+"kind": "cli",
+"id": "libjwt",
+"размер": 4057,
+"строк": 36450,
+"правок": 342,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 4057,
+"строк2": 36450,
+"правок2": 342,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+280,
+337
+],
+"test": [
+2544,
+29017
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"examples/main-gen.c",
+139,
+171
+],
+[
+"docs",
+"examples/main-auth.c",
+141,
+166
+]
+]
+},
+{
+"kind": "cli",
+"id": "mailcatcher",
+"размер": 694,
+"строк": 534,
+"правок": 16,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 694,
+"строк2": 534,
+"правок2": 16,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+9894,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+364,
+755
+]
+},
+"крупнейшее_вне": [
+[
+"vendor",
+"vendor/assets/javascripts/jquery.js",
+8610,
+0
+],
+[
+"vendor",
+"vendor/assets/javascripts/url.js",
+581,
+0
+],
+[
+"vendor",
+"vendor/assets/javascripts/modernizr.js",
+261,
+0
+],
+[
+"vendor",
+"vendor/assets/javascripts/keymaster.js",
+254,
+0
+],
+[
+"vendor",
+"vendor/assets/javascripts/date.js",
+104,
+0
+],
+[
+"vendor",
+"vendor/assets/javascripts/favcount.js",
+84,
+0
+]
+]
+},
+{
+"kind": "cli",
+"id": "mairix",
+"размер": 16075,
+"строк": 14,
+"правок": 1,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 16075,
+"строк2": 14,
+"правок2": 1,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+1405,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "cli",
+"id": "mark",
+"размер": 3723,
+"строк": 74738,
+"правок": 1138,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 3723,
+"строк2": 74738,
+"правок2": 1138,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+236,
+80909
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "cli",
+"id": "mmark",
+"размер": 3766,
+"строк": 13,
+"правок": 8,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 3766,
+"строк2": 13,
+"правок2": 8,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+344,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "cli",
+"id": "mydumper",
+"размер": 16276,
+"строк": 47581,
+"правок": 825,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 16276,
+"строк2": 47581,
+"правок2": 825,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+8414
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+2655
+],
+"test": [
+0,
+5508
+]
+},
+"крупнейшее_вне": [
+[
+"vendor",
+"docs/html/_static/jquery.js",
+0,
+8414
+],
+[
+"docs",
+"docs/html/_static/underscore.js",
+0,
+1514
+],
+[
+"docs",
+"docs/html/_static/searchtools.js",
+0,
+435
+],
+[
+"docs",
+"docs/html/_static/doctools.js",
+0,
+290
+],
+[
+"docs",
+"docs/html/_static/language_data.js",
+0,
+269
+],
+[
+"docs",
+"docs/html/_static/sidebar.js",
+0,
+137
+],
+[
+"docs",
+"docs/html/_static/documentation_options.js",
+0,
+10
+]
+]
+},
+{
+"kind": "cli",
+"id": "nlohmann-json",
+"размер": 15844,
+"строк": 55239,
+"правок": 376,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 15844,
+"строк2": 55239,
+"правок2": 376,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+42121,
+42111
+],
+"gen": [
+0,
+0
+],
+"docs": [
+5373,
+9898
+],
+"test": [
+58095,
+64600
+]
+},
+"крупнейшее_вне": [
+[
+"vendor",
+"single_include/nlohmann/json.hpp",
+21595,
+36418
+],
+[
+"vendor",
+"tests/thirdparty/doctest/doctest.h",
+6010,
+41
+],
+[
+"vendor",
+"include/nlohmann/json.hpp",
+4588,
+5528
+],
+[
+"vendor",
+"include/nlohmann/thirdparty/hedley/hedley.hpp",
+1907,
+8
+],
+[
+"docs",
+"docs/mkdocs/scripts/figures/perf_blog.py",
+0,
+757
+],
+[
+"vendor",
+"tests/thirdparty/Fuzzer/FuzzerLoop.cpp",
+708,
+0
+],
+[
+"vendor",
+"tests/thirdparty/Fuzzer/test/FuzzerUnittest.cpp",
+665,
+0
+],
+[
+"docs",
+"docs/mkdocs/docs/js/fig-macros.js",
+0,
+548
+]
+]
+},
+{
+"kind": "cli",
+"id": "oasdiff",
+"размер": 16776,
+"строк": 51264,
+"правок": 636,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 16776,
+"строк2": 51264,
+"правок2": 636,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+860,
+29768
+],
+"docs": [
+19,
+11
+],
+"test": [
+12769,
+39828
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"checker/localizations/localizations.go",
+857,
+29708
+],
+[
+"gen",
+"build/build.go",
+3,
+35
+],
+[
+"gen",
+"build/build_test.go",
+0,
+25
+],
+[
+"docs",
+"scripts/doc_breaking_changes.sh",
+11,
+8
+],
+[
+"docs",
+"scripts/test.sh",
+8,
+3
+]
+]
+},
+{
+"kind": "cli",
+"id": "osv-scanner",
+"размер": 8424,
+"строк": 46095,
+"правок": 671,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 8424,
+"строк2": 46095,
+"правок2": 671,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+125,
+36838
+],
+"gen": [
+0,
+909
+],
+"docs": [
+690,
+1728
+],
+"test": [
+12481,
+37849
+]
+},
+"крупнейшее_вне": [
+[
+"vendor",
+"internal/scalibrextract/filesystem/vendored/testdata/thirdparty/zlib/crc32.h",
+0,
+9383
+],
+[
+"vendor",
+"internal/thirdparty/xml/marshal_test.go",
+0,
+2662
+],
+[
+"vendor",
+"internal/thirdparty/xml/xml.go",
+0,
+2092
+],
+[
+"vendor",
+"internal/scalibrextract/filesystem/vendored/testdata/thirdparty/zlib/deflate.c",
+0,
+1896
+],
+[
+"vendor",
+"internal/scalibrextract/filesystem/vendored/testdata/thirdparty/zlib/zlib.h",
+0,
+1646
+],
+[
+"vendor",
+"internal/thirdparty/xml/xml_test.go",
+0,
+1584
+],
+[
+"vendor",
+"internal/scalibrextract/filesystem/vendored/testdata/thirdparty/zlib/inflate.c",
+0,
+1428
+],
+[
+"vendor",
+"internal/thirdparty/xml/marshal.go",
+0,
+1085
+]
+]
+},
+{
+"kind": "cli",
+"id": "oxker",
+"размер": 4534,
+"строк": 32774,
+"правок": 212,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 4534,
+"строк2": 32774,
+"правок2": 212,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "cli",
+"id": "pixivbiu",
+"размер": 5251,
+"строк": 43429,
+"правок": 196,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 5251,
+"строк2": 43429,
+"правок2": 196,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+23,
+0
+],
+"gen": [
+10,
+17323
+],
+"docs": [
+0,
+2441
+],
+"test": [
+0,
+12612
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"frontend/src/lib/api/schema.gen.ts",
+0,
+8598
+],
+[
+"gen",
+"internal/api/server.gen.go",
+0,
+8485
+],
+[
+"docs",
+"scripts/desktop-release.mjs",
+0,
+419
+],
+[
+"docs",
+"scripts/desktop-chrome-smoke.cjs",
+0,
+365
+],
+[
+"docs",
+"scripts/desktop-mac-install-e2e.cjs",
+0,
+332
+],
+[
+"docs",
+"scripts/desktop-install-e2e.cjs",
+0,
+220
+],
+[
+"docs",
+"scripts/viewer-keyboard-smoke.cjs",
+0,
+195
+],
+[
+"docs",
+"scripts/desktop-perf-probe.mjs",
+0,
+189
+]
+]
+},
+{
+"kind": "cli",
+"id": "plakar",
+"размер": 13582,
+"строк": 174609,
+"правок": 2869,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 13582,
+"строк2": 174609,
+"правок2": 2869,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+9115
+],
+"docs": [
+0,
+0
+],
+"test": [
+130,
+47886
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"connectors/grpc/storage/pkg/store.pb.go",
+0,
+2272
+],
+[
+"gen",
+"connectors/grpc/importer/pkg/importer.pb.go",
+0,
+1735
+],
+[
+"gen",
+"connectors/grpc/exporter/pkg/exporter.pb.go",
+0,
+1534
+],
+[
+"gen",
+"connectors/grpc/storage/pkg/storage.pb.go",
+0,
+994
+],
+[
+"gen",
+"connectors/grpc/storage/pkg/store_grpc.pb.go",
+0,
+906
+],
+[
+"gen",
+"connectors/grpc/importer/pkg/importer_grpc.pb.go",
+0,
+382
+],
+[
+"gen",
+"connectors/grpc/exporter/pkg/exporter_grpc.pb.go",
+0,
+367
+],
+[
+"gen",
+"web/apps/oss/src/routeTree.gen.ts",
+0,
+317
+]
+]
+},
+{
+"kind": "cli",
+"id": "pms",
+"размер": 8039,
+"строк": 88,
+"правок": 9,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 8039,
+"строк2": 88,
+"правок2": 9,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+1228,
+2
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "cli",
+"id": "pqiv",
+"размер": 11634,
+"строк": 1530,
+"правок": 79,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 11634,
+"строк2": 1530,
+"правок2": 79,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "cli",
+"id": "proto",
+"размер": 10224,
+"строк": 61732,
+"правок": 512,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 10224,
+"строк2": 61732,
+"правок2": 512,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+1405
+],
+"docs": [
+18,
+83
+],
+"test": [
+3528,
+37365
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"package/src/api-types.ts",
+0,
+1405
+],
+[
+"docs",
+"docs/shim-test.mjs",
+0,
+41
+],
+[
+"docs",
+"docs/setup-test.sh",
+0,
+20
+],
+[
+"docs",
+".github/actions/delete-target-files.js",
+18,
+4
+],
+[
+"docs",
+"docs/signal-test.mjs",
+0,
+18
+]
+]
+},
+{
+"kind": "cli",
+"id": "prs",
+"размер": 15567,
+"строк": 1563,
+"правок": 49,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 15567,
+"строк2": 1563,
+"правок2": 49,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "cli",
+"id": "rapidfuzz-cpp",
+"размер": 18692,
+"строк": 5391,
+"правок": 49,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 18692,
+"строк2": 4651,
+"правок2": 49,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+24,
+0
+],
+"test": [
+12815,
+1040
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"examples/cmake_installed/main.cpp",
+9,
+0
+],
+[
+"docs",
+"examples/cmake_export/foo_lib.cc",
+6,
+0
+],
+[
+"docs",
+"examples/cmake_export/indirect_app/foo_app.cc",
+6,
+0
+],
+[
+"docs",
+"examples/cmake_export/foo_lib.hpp",
+3,
+0
+]
+]
+},
+{
+"kind": "cli",
+"id": "rapidyaml",
+"размер": 15052,
+"строк": 76129,
+"правок": 410,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 15052,
+"строк2": 76129,
+"правок2": 410,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+4902,
+9383
+],
+"test": [
+26294,
+155323
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"samples/quickstart.cpp",
+4019,
+6465
+],
+[
+"docs",
+"samples/quickstart-ints.cpp",
+0,
+779
+],
+[
+"docs",
+"doc/doxy_serialization_user_types.hpp",
+0,
+552
+],
+[
+"docs",
+".github/setenv.sh",
+411,
+118
+],
+[
+"docs",
+"doc/doxyrest-config.lua",
+0,
+340
+],
+[
+"docs",
+".github/reqs.sh",
+277,
+143
+],
+[
+"docs",
+"doc/doxy_common.hpp",
+0,
+258
+],
+[
+"docs",
+"doc/doxy_serialization_using.hpp",
+0,
+142
+]
+]
+},
+{
+"kind": "cli",
+"id": "rqbit",
+"размер": 11685,
+"строк": 59984,
+"правок": 1164,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 11685,
+"строк2": 59984,
+"правок2": 1164,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+44,
+268
+],
+"docs": [
+120,
+1228
+],
+"test": [
+0,
+1860
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"scripts/rqbit-log-to-postgres/src/main.rs",
+0,
+416
+],
+[
+"docs",
+"crates/librqbit/examples/simulate_traffic.rs",
+0,
+367
+],
+[
+"gen",
+"crates/librqbit/webui/dist/assets/index.js",
+44,
+268
+],
+[
+"docs",
+"crates/librqbit/examples/custom_storage.rs",
+0,
+177
+],
+[
+"docs",
+"crates/upnp-serve/examples/upnp-stub-server.rs",
+0,
+86
+],
+[
+"docs",
+"crates/librqbit/examples/storage.rs",
+0,
+72
+],
+[
+"docs",
+"crates/librqbit/examples/ubuntu.rs",
+60,
+7
+],
+[
+"docs",
+"crates/dht/examples/dht.rs",
+54,
+15
+]
+]
+},
+{
+"kind": "cli",
+"id": "rsync-time-backup",
+"размер": 525,
+"строк": 49,
+"правок": 4,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 525,
+"строк2": 49,
+"правок2": 4,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+23,
+0
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "cli",
+"id": "rustic",
+"размер": 3500,
+"строк": 12947,
+"правок": 197,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 3500,
+"строк2": 12947,
+"правок2": 197,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+2,
+2
+],
+"test": [
+285,
+905
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"scripts/build.sh",
+2,
+2
+]
+]
+},
+{
+"kind": "cli",
+"id": "safety",
+"размер": 4325,
+"строк": 42256,
+"правок": 123,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 4325,
+"строк2": 42256,
+"правок2": 123,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+792
+],
+"test": [
+1912,
+27024
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+".github/scripts/matrix.py",
+0,
+169
+],
+[
+"docs",
+".github/scripts/should_build.py",
+0,
+118
+],
+[
+"docs",
+".github/scripts/smoke_test_binary.sh",
+0,
+98
+],
+[
+"docs",
+".github/scripts/prepare-python-bundle.sh",
+0,
+97
+],
+[
+"docs",
+".github/scripts/install-dependencies.sh",
+0,
+89
+],
+[
+"docs",
+".github/scripts/download-python-dist.sh",
+0,
+88
+],
+[
+"docs",
+"scripts/generate_contributors.py",
+0,
+69
+],
+[
+"docs",
+".github/scripts/ci_pyproject.py",
+0,
+42
+]
+]
+},
+{
+"kind": "cli",
+"id": "sdns",
+"размер": 7400,
+"строк": 75636,
+"правок": 243,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 7400,
+"строк2": 75636,
+"правок2": 243,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+38,
+125
+],
+"docs": [
+0,
+640
+],
+"test": [
+3417,
+112884
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"docs/assets/js/main.js",
+0,
+390
+],
+[
+"docs",
+"docs/check-drift.sh",
+0,
+168
+],
+[
+"gen",
+"middleware/defaults/defaults.go",
+0,
+84
+],
+[
+"docs",
+"docs/schemakeys/main.go",
+0,
+82
+],
+[
+"gen",
+"zregister.go",
+38,
+2
+],
+[
+"gen",
+"snap/hooks/post-refresh",
+0,
+31
+],
+[
+"gen",
+"registry.go",
+0,
+8
+]
+]
+},
+{
+"kind": "cli",
+"id": "sherif",
+"размер": 1931,
+"строк": 1757,
+"правок": 43,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 1931,
+"строк2": 1757,
+"правок2": 43,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+31180
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"action/index.js",
+0,
+31180
+]
+]
+},
+{
+"kind": "cli",
+"id": "sk",
+"размер": 8748,
+"строк": 58772,
+"правок": 335,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 8748,
+"строк2": 58772,
+"правок2": 335,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+276,
+1710
+],
+"test": [
+912,
+15837
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"scripts/plot-bench.py",
+0,
+294
+],
+[
+"docs",
+"scripts/bench-history.py",
+0,
+206
+],
+[
+"docs",
+"examples/custom_action_keybinding.rs",
+0,
+98
+],
+[
+"docs",
+"tuikit/examples/stack.rs",
+0,
+92
+],
+[
+"docs",
+"examples/preview_stream.rs",
+0,
+82
+],
+[
+"docs",
+"tuikit/examples/true_color.rs",
+0,
+67
+],
+[
+"docs",
+"tuikit/examples/termbox.rs",
+0,
+64
+],
+[
+"docs",
+"ci/install.sh",
+60,
+0
+]
+]
+},
+{
+"kind": "cli",
+"id": "sqlcmd",
+"размер": 11001,
+"строк": 1018,
+"правок": 35,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 11001,
+"строк2": 1018,
+"правок2": 35,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+3818,
+9623
+],
+"docs": [
+0,
+0
+],
+"test": [
+5483,
+1327
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"internal/translations/catalog.go",
+3810,
+9620
+],
+[
+"gen",
+"build/build.sh",
+8,
+3
+]
+]
+},
+{
+"kind": "cli",
+"id": "sqruff",
+"размер": 8598,
+"строк": 292288,
+"правок": 2128,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 8598,
+"строк2": 292288,
+"правок2": 2128,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+704
+],
+"docs": [
+0,
+2019
+],
+"test": [
+0,
+12544
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"crates/lib-dialects/src/mariadb_keywords.rs",
+0,
+704
+],
+[
+"docs",
+".hacking/scripts/sqlfluff_port.py",
+0,
+467
+],
+[
+"docs",
+".hacking/scripts/prepare_cargo_hack.py",
+0,
+171
+],
+[
+"docs",
+".hacking/scripts/check_cargo_targets.py",
+0,
+121
+],
+[
+"docs",
+".hacking/scripts/build_python_dist.py",
+0,
+93
+],
+[
+"docs",
+".hacking/scripts/check_sqlfluff_sha_advance.sh",
+0,
+89
+],
+[
+"docs",
+".hacking/scripts/verify_action_shas.sh",
+0,
+80
+],
+[
+"docs",
+".hacking/scripts/pytest_uv.sh",
+0,
+77
+]
+]
+},
+{
+"kind": "cli",
+"id": "ssh-mitm",
+"размер": 6936,
+"строк": 26610,
+"правок": 220,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 6936,
+"строк2": 26610,
+"правок2": 220,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+77,
+257
+],
+"docs": [
+171,
+61
+],
+"test": [
+0,
+3461
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"doc/conf.py",
+150,
+61
+],
+[
+"gen",
+"sshmitm/tutorial/_server_config.py",
+0,
+104
+],
+[
+"gen",
+"sshmitm/plugins/scp/store_file.py",
+77,
+38
+],
+[
+"gen",
+"sshmitm/data/mosh/hostinput_pb2.py",
+0,
+36
+],
+[
+"gen",
+"sshmitm/data/mosh/userinput_pb2.py",
+0,
+34
+],
+[
+"gen",
+"sshmitm/data/mosh/transportinstruction_pb2.py",
+0,
+30
+],
+[
+"docs",
+"doc/_static/assets/js/docs.js",
+21,
+0
+],
+[
+"gen",
+".githooks/commit-msg",
+0,
+15
+]
+]
+},
+{
+"kind": "cli",
+"id": "subliminal",
+"размер": 4423,
+"строк": 14081,
+"правок": 168,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 4423,
+"строк2": 14081,
+"правок2": 168,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+271,
+575
+],
+"test": [
+3112,
+10834
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"docs/conf.py",
+242,
+96
+],
+[
+"docs",
+"scripts/prepare-release-pr.py",
+0,
+163
+],
+[
+"docs",
+"scripts/release.py",
+0,
+115
+],
+[
+"docs",
+"scripts/prepare_tests.py",
+0,
+113
+],
+[
+"docs",
+"scripts/generate-gh-release-notes.py",
+0,
+66
+],
+[
+"docs",
+"docs/conftest.py",
+29,
+22
+]
+]
+},
+{
+"kind": "cli",
+"id": "sysbench",
+"размер": 10570,
+"строк": 6,
+"правок": 1,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 10570,
+"строк2": 6,
+"правок2": 1,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+130575,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+168,
+0
+],
+"test": [
+3935,
+0
+]
+},
+"крупнейшее_вне": [
+[
+"vendor",
+"third_party/luajit/luajit/src/host/minilua.c",
+7771,
+0
+],
+[
+"vendor",
+"third_party/luajit/luajit/src/lj_asm_x86.h",
+2995,
+0
+],
+[
+"vendor",
+"third_party/luajit/luajit/src/lj_asm_mips.h",
+2683,
+0
+],
+[
+"vendor",
+"third_party/luajit/luajit/src/lj_record.c",
+2674,
+0
+],
+[
+"vendor",
+"third_party/luajit/luajit/src/lj_parse.c",
+2567,
+0
+],
+[
+"vendor",
+"third_party/luajit/luajit/src/lj_opt_fold.c",
+2383,
+0
+],
+[
+"vendor",
+"third_party/luajit/luajit/src/lj_asm.c",
+2378,
+0
+],
+[
+"vendor",
+"third_party/luajit/luajit/dynasm/dasm_x86.lua",
+2207,
+0
+]
+]
+},
+{
+"kind": "cli",
+"id": "turso",
+"размер": 1982,
+"строк": 1326797,
+"правок": 13664,
+"чужая": 150,
+"сбитых": 0,
+"размер2": 1982,
+"строк2": 1329961,
+"правок2": 13751,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+23515
+],
+"gen": [
+0,
+58335
+],
+"docs": [
+2,
+12336
+],
+"test": [
+100,
+339752
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"bindings/javascript/packages/wasm-runtime/dist/fs.js",
+0,
+22333
+],
+[
+"gen",
+"postgres/catalog/src/generated.rs",
+0,
+16910
+],
+[
+"vendor",
+"testing/sqlite_test_ext/include/sqlite3.h",
+0,
+13420
+],
+[
+"vendor",
+"vendored/sqlite3-parser/third_party/lemon/lemon.c",
+0,
+5549
+],
+[
+"gen",
+"bindings/dart/lib/src/rust/frb_generated.dart",
+0,
+2160
+],
+[
+"gen",
+"bindings/dart/rust/src/frb_generated.rs",
+0,
+2133
+],
+[
+"gen",
+"bindings/javascript/packages/native/index.js",
+0,
+1812
+],
+[
+"gen",
+"bindings/javascript/sync/packages/native/index.js",
+0,
+1718
+]
+]
+},
+{
+"kind": "cli",
+"id": "vacuum",
+"размер": 13828,
+"строк": 101172,
+"правок": 900,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 13828,
+"строк2": 101172,
+"правок2": 900,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+839,
+62
+],
+"docs": [
+155,
+431
+],
+"test": [
+13713,
+73183
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"html-report/ui/build/static/js/vacuumReport.js",
+835,
+51
+],
+[
+"docs",
+"scripts/test-openlint.mjs",
+0,
+113
+],
+[
+"docs",
+"plugin/sample/js/sentiment_check_batch.js",
+0,
+96
+],
+[
+"docs",
+"plugin/sample/js/sentiment_check.js",
+0,
+66
+],
+[
+"docs",
+"plugin/sample/check_single_path.go",
+35,
+6
+],
+[
+"docs",
+"scripts/build-ui-assets.sh",
+0,
+35
+],
+[
+"docs",
+"scripts/check-repair-plugin.sh",
+0,
+30
+],
+[
+"docs",
+"plugin/sample/useless_func.go",
+27,
+6
+]
+]
+},
+{
+"kind": "cli",
+"id": "vale",
+"размер": 8265,
+"строк": 40433,
+"правок": 573,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 8265,
+"строк2": 40433,
+"правок2": 573,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+4138,
+18665
+]
+},
+"крупнейшее_вне": []
+},
+{
+"kind": "cli",
+"id": "vsd",
+"размер": 6240,
+"строк": 31286,
+"правок": 460,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 6240,
+"строк2": 31286,
+"правок2": 460,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+15,
+605
+],
+"test": [
+0,
+705
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"vsd/examples/vsd-docs.rs",
+0,
+170
+],
+[
+"docs",
+"vsd/examples/docs.rs",
+0,
+164
+],
+[
+"docs",
+"vsd/examples/download.rs",
+0,
+151
+],
+[
+"docs",
+"vsd/examples/file_dl.rs",
+0,
+45
+],
+[
+"docs",
+"vsd/examples/playlist_dl.rs",
+0,
+40
+],
+[
+"docs",
+"mp4decrypt/examples/decrypt.rs",
+15,
+35
+]
+]
+},
+{
+"kind": "cli",
+"id": "xan",
+"размер": 10525,
+"строк": 93664,
+"правок": 2198,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 10525,
+"строк2": 93664,
+"правок2": 2198,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+165,
+487
+],
+"test": [
+4555,
+14912
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"docs/cookbook/img/dataviz/generate-screenshots.sh",
+0,
+244
+],
+[
+"docs",
+"docs/cookbook/img/dataviz/generate-gif.sh",
+0,
+83
+],
+[
+"docs",
+"scripts/docs.sh",
+0,
+55
+],
+[
+"docs",
+"ci/utils.sh",
+51,
+0
+],
+[
+"docs",
+"ci/install.sh",
+46,
+0
+],
+[
+"docs",
+"ci/script.sh",
+43,
+0
+],
+[
+"docs",
+"docs/cookbook/img/dataviz/generate-grid.sh",
+0,
+31
+],
+[
+"docs",
+"docs/cookbook/img/dataviz/generate.sh",
+0,
+26
+]
+]
+},
+{
+"kind": "cli",
+"id": "xcdiff",
+"размер": 4424,
+"строк": 762,
+"правок": 10,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 4424,
+"строк2": 762,
+"правок2": 10,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+0,
+0
+],
+"docs": [
+209,
+1
+],
+"test": [
+8696,
+1017
+]
+},
+"крупнейшее_вне": [
+[
+"docs",
+"Scripts/generate_tests_commands_files.py",
+117,
+0
+],
+[
+"docs",
+"Scripts/Formulas/swiftformat.rb",
+31,
+0
+],
+[
+"docs",
+"Scripts/Formulas/swiftlint.rb",
+30,
+0
+],
+[
+"docs",
+"Scripts/brew.sh",
+21,
+0
+],
+[
+"docs",
+"Scripts/coverage.sh",
+10,
+0
+],
+[
+"docs",
+"Scripts/stub.rb",
+0,
+1
+]
+]
+},
+{
+"kind": "cli",
+"id": "ykdl",
+"размер": 9554,
+"строк": 257,
+"правок": 11,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 9554,
+"строк2": 257,
+"правок2": 11,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+0,
+0
+],
+"gen": [
+4,
+0
+],
+"docs": [
+0,
+0
+],
+"test": [
+0,
+0
+]
+},
+"крупнейшее_вне": [
+[
+"gen",
+"ykdl/extractors/douyu/crypto-js-md5.min.js",
+4,
+0
+]
+]
+},
+{
+"kind": "cli",
+"id": "zsv",
+"размер": 17280,
+"строк": 33597,
+"правок": 207,
+"чужая": 0,
+"сбитых": 0,
+"размер2": 17280,
+"строк2": 33597,
+"правок2": 207,
+"границы": [
+true,
+true
+],
+"вне": {
+"vendor": [
+236658,
+76655
+],
+"gen": [
+0,
+0
+],
+"docs": [
+1213,
+1514
+],
+"test": [
+458,
+3928
+]
+},
+"крупнейшее_вне": [
+[
+"vendor",
+"app/external/sqlite3/sqlite3.c",
+215316,
+0
+],
+[
+"vendor",
+"app/external/simdutf/simdutf.cpp",
+0,
+64543
+],
+[
+"vendor",
+"app/external/sqlite3/sqlite3.h",
+11850,
+0
+],
+[
+"vendor",
+"app/external/simdutf/simdutf.h",
+0,
+6395
+],
+[
+"vendor",
+"app/external/sglib/sglib.h",
+1783,
+0
+],
+[
+"vendor",
+"app/external/toon_writer-1.0/toonwriter.c",
+0,
+1468
+],
+[
+"vendor",
+"app/external/sqlite3/sqlite3_csv_vtab.c",
+955,
+0
+],
+[
+"vendor",
+"app/external/json2toon-1.0/yatl/yatl_parser.c",
+0,
+930
+]
+]
+}
+]

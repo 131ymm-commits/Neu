@@ -1,0 +1,17 @@
+порог: -410.0 {"gap": 25.7227, "below": -420.3892, "above": -394.6665, "midpoint": -407.5279, "window": [-700.0, -200.0], "values": 920, "values_in_window": 379, "share_at_or_above_T": 0.542391, "in_band": 21, "hump_above": 441, "hump_below": 169, "candidate_T": -410.0}
+разбор: условий 29, прогонов 920 -> /tmp/tmp.OFgdJcbD77/arc/pilotB.json, /tmp/tmp.OFgdJcbD77/arc/pilotB.md
+threshold.json: байт в байт равен архиву
+pilotB.json: байт в байт равен архиву
+pilotB.md: байт в байт равен архиву
+dbb84692ae528df39338de49281c7b4d681f7d61a0ac2b7f1ddfb98c3972e44a  /tmp/tmp.OFgdJcbD77/arc/threshold.json
+09d29eb906636f34e55765752946858a4f1cba56d26c93fd99d78c8ab898bf98  /tmp/tmp.OFgdJcbD77/arc/pilotB.json
+108c363f1e71667bd3b61a920a1e6b010132f6e33ac20bfcf32c7107b3d62382  /tmp/tmp.OFgdJcbD77/arc/pilotB.md
+dbb84692ae528df39338de49281c7b4d681f7d61a0ac2b7f1ddfb98c3972e44a  gha_out/orbit01_pilotB_g250_an/threshold.json
+09d29eb906636f34e55765752946858a4f1cba56d26c93fd99d78c8ab898bf98  gha_out/orbit01_pilotB_g250_an/pilotB.json
+108c363f1e71667bd3b61a920a1e6b010132f6e33ac20bfcf32c7107b3d62382  gha_out/orbit01_pilotB_g250_an/pilotB.md
+пересчёт вторым способом на частях пилота Б: код 1
+порог -410 -> -360
+разбор: условий 29, прогонов 920 -> /tmp/tmp.OFgdJcbD77/arc/shift.json, /tmp/tmp.OFgdJcbD77/arc/shift.md
+пересчёт против разбора со сдвинутым порогом: код 1 (ожидается 1)
+пересчёт на архиве: сверено ключей 484 расхождений 1
+пересчёт против сдвинутого порога: расхождений 146

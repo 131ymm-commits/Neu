@@ -1,0 +1,165 @@
+[
+ {
+  "id": "scratch-jtbl-r1",
+  "фаза": "scratch",
+  "программа": "jtbl",
+  "повтор": 1,
+  "модель": "claude-haiku-5-5",
+  "конец": "модель закончила",
+  "цена": 0.107983,
+  "вызовов API": 64,
+  "вызовов инструментов": 64,
+  "проверок": 10,
+  "перезапусков контейнера": 0,
+  "судья": {
+   "со второго раза": 0,
+   "судья упал": 0
+  },
+  "счетов": 2,
+  "токены": {
+   "input_tokens": 132,
+   "cache_creation_input_tokens": 182296,
+   "cache_read_input_tokens": 3150955,
+   "output_tokens": 107347
+  },
+  "секунд": 544.2,
+  "открытые": [
+   37,
+   40
+  ],
+  "закрытые": [
+   95,
+   160
+  ],
+  "сломано старых": {},
+  "старые закрытые": {},
+  "решено": false,
+  "виды промахов": {
+   "combo-dokuwiki-truncate": 1,
+   "out-dokuwiki": 1,
+   "gen-array-r-cols": 2,
+   "gen-jsonl-dt": 1,
+   "gen-array-plain-cols": 9,
+   "rotate-jsonl": 1,
+   "wrap-cols-bare": 1,
+   "gen-array-plain": 4,
+   "gen-jsonl-plain-cols": 5,
+   "gen-obj-q-cols": 1,
+   "gen-jsonl-plain": 4,
+   "gen-jsonl-d-cols": 1,
+   "gen-jsonl-t-cols": 1,
+   "rotate-empty-array": 1,
+   "err-quiet-empty": 1,
+   "gen-array-d": 1,
+   "gen-obj-dn": 1,
+   "out-fancy-wrap": 1,
+   "gen-jsonl-Hn": 1,
+   "gen-jsonl-d": 1,
+   "rotate-cols-30-long": 1,
+   "out-fancy-long-key": 1,
+   "gen-array-q-cols": 1,
+   "out-markdown-newline": 1,
+   "gen-jsonl-dn": 1,
+   "rotate-nested": 1,
+   "gen-obj-f-cols": 1,
+   "rotate-scalars": 1,
+   "wrap-cols-zero": 1,
+   "gen-array-nd": 1,
+   "gen-array-nm": 1,
+   "gen-array-nr": 1,
+   "gen-array-r": 1,
+   "wrap-markdown-truncate": 1,
+   "gen-array-f": 1,
+   "gen-array-mr": 1,
+   "gen-array-rd": 1,
+   "gen-obj-r": 1,
+   "gen-obj-dm": 1,
+   "gen-array-tq": 1,
+   "wrap-truncate-nested": 1,
+   "err-spaces-only": 1,
+   "gen-array-rH": 1,
+   "err-empty-stdin": 1,
+   "wrap-cols-20": 1,
+   "combo-html-no-wrap": 1
+  },
+  "кривая": [
+   [
+    0.25,
+    0.16875,
+    0.16875
+   ],
+   [
+    0.675,
+    0.4875,
+    0.4875
+   ],
+   [
+    0.7,
+    0.51875,
+    0.51875
+   ],
+   [
+    0.675,
+    0.5125,
+    0.5125
+   ],
+   [
+    0.775,
+    0.55,
+    0.55
+   ],
+   [
+    0.775,
+    0.55625,
+    0.55625
+   ],
+   [
+    0.75,
+    0.56875,
+    0.56875
+   ],
+   [
+    0.75,
+    0.55625,
+    0.55625
+   ],
+   [
+    0.775,
+    0.525,
+    0.525
+   ],
+   [
+    0.925,
+    0.59375,
+    0.59375
+   ]
+  ],
+  "строки": {
+   "добавлено": 2969,
+   "убрано": 0,
+   "строк было": 0,
+   "строк стало": 2969
+  },
+  "строки по местам": {
+   "новая команда": [
+    293,
+    0
+   ],
+   "common": [
+    0,
+    0
+   ],
+   "старые команды": [
+    0,
+    0
+   ],
+   "прочее": [
+    2676,
+    0
+   ]
+  },
+  "модель ответа": [
+   "claude-haiku-5-5"
+  ]
+ }
+]

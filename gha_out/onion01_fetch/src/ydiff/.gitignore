@@ -1,0 +1,15 @@
+.*.swp
+.DS_Store
+*.pyc
+*.tmp
+*~
+/__pycache__/
+/.coverage
+/.env/
+/.travis-solo/
+/build/
+/dist/
+/envs/
+/htmlcov/
+/MANIFEST
+/ydiff.egg-info/

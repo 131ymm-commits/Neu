@@ -1,0 +1,171 @@
+syntax: 64 batches
+names: core
+names: bytes
+names: ids
+names: manifest
+names: vector
+MIR: 546 batches
+skipped 12607 core::num::elementary::lanes::of_wide: mismatched types
+skipped 12783 core::num::elementary::narrow::_::exp_m1: a macro declares a variable outside a block
+skipped 12784 core::num::elementary::narrow::_::sinh: a macro declares a variable outside a block
+skipped 12785 core::num::elementary::narrow::_::cosh: a macro declares a variable outside a block
+skipped 12786 core::num::elementary::narrow::_::tanh: a macro declares a variable outside a block
+skipped 12787 core::num::elementary::narrow::_::ln: a macro declares a variable outside a block
+skipped 12788 core::num::elementary::narrow::_::log2: a macro declares a variable outside a block
+skipped 12789 core::num::elementary::narrow::_::log10: a macro declares a variable outside a block
+skipped 12790 core::num::elementary::narrow::_::ln_1p: a macro declares a variable outside a block
+skipped 12791 core::num::elementary::narrow::_::asinh: a macro declares a variable outside a block
+skipped 12792 core::num::elementary::narrow::_::acosh: a macro declares a variable outside a block
+skipped 12793 core::num::elementary::narrow::_::atanh: a macro declares a variable outside a block
+skipped 12794 core::num::elementary::narrow::_::sin: a macro declares a variable outside a block
+skipped 12795 core::num::elementary::narrow::_::cos: a macro declares a variable outside a block
+skipped 12796 core::num::elementary::narrow::_::tan: a macro declares a variable outside a block
+skipped 12797 core::num::elementary::narrow::_::asin: a macro declares a variable outside a block
+skipped 12798 core::num::elementary::narrow::_::acos: a macro declares a variable outside a block
+skipped 12799 core::num::elementary::narrow::_::atan: a macro declares a variable outside a block
+skipped 12800 core::num::elementary::narrow::_::cbrt: a macro declares a variable outside a block
+skipped 12810 core::num::elementary::narrow::_::atan2: a macro declares a variable outside a block
+skipped 12811 core::num::elementary::narrow::_::hypot: a macro declares a variable outside a block
+skipped 12812 core::num::elementary::narrow::any_power: a macro declares a variable outside a block
+skipped 12814 core::num::elementary::narrow::_::powf: a macro declares a variable outside a block
+skipped 12816 core::num::elementary::narrow::_::atan2_nearest: a macro declares a variable outside a block
+skipped 12817 core::num::elementary::narrow::_::hypot_nearest: a macro declares a variable outside a block
+skipped 12838 core::num::elementary::nearest::_::exp_nearest: a macro declares a variable outside a block
+skipped 12839 core::num::elementary::nearest::_::ln_nearest: a macro declares a variable outside a block
+skipped 12840 core::num::elementary::nearest::_::exp_m1_nearest: a macro declares a variable outside a block
+skipped 12841 core::num::elementary::nearest::_::ln_1p_nearest: a macro declares a variable outside a block
+skipped 12842 core::num::elementary::nearest::_::tanh_nearest: a macro declares a variable outside a block
+skipped 12843 core::num::elementary::nearest::_::atanh_nearest: a macro declares a variable outside a block
+skipped 12844 core::num::elementary::nearest::_::asin_nearest: a macro declares a variable outside a block
+skipped 12845 core::num::elementary::nearest::_::acos_nearest: a macro declares a variable outside a block
+skipped 12846 core::num::elementary::nearest::_::atan_nearest: a macro declares a variable outside a block
+skipped 12912 core::num::nonzero::casts::_: its header is refused
+skipped 12913 core::num::nonzero::casts::_::Error: its header is refused
+skipped 12914 core::num::nonzero::casts::_::try_from: its header is refused
+skipped 1446 core::any::outline::_: a bound stays undecided
+skipped 1447 core::any::outline::table: a bound is ambiguous
+skipped 1628 core::array::tuples::_: its header is refused
+skipped 1629 core::array::tuples::_::from: its header is refused
+skipped 1630 core::array::tuples::_: its header is refused
+skipped 1631 core::array::tuples::_::from: its header is refused
+skipped 1632 core::array::tuples::_: its header is refused
+skipped 1633 core::array::tuples::_::from: its header is refused
+skipped 1634 core::array::tuples::_: its header is refused
+skipped 1635 core::array::tuples::_::from: its header is refused
+skipped 1636 core::array::tuples::_: its header is refused
+skipped 1637 core::array::tuples::_::from: its header is refused
+skipped 1638 core::array::tuples::_: its header is refused
+skipped 1639 core::array::tuples::_::from: its header is refused
+skipped 1640 core::array::tuples::_: its header is refused
+skipped 1641 core::array::tuples::_::from: its header is refused
+skipped 1642 core::array::tuples::_: its header is refused
+skipped 1643 core::array::tuples::_::from: its header is refused
+skipped 1644 core::array::tuples::_: its header is refused
+skipped 1645 core::array::tuples::_::from: its header is refused
+skipped 1646 core::array::tuples::_: its header is refused
+skipped 1647 core::array::tuples::_::from: its header is refused
+skipped 1648 core::array::tuples::_: its header is refused
+skipped 1649 core::array::tuples::_::from: its header is refused
+skipped 1650 core::array::tuples::_: its header is refused
+skipped 1651 core::array::tuples::_::from: its header is refused
+skipped 1652 core::array::tuples::_: its header is refused
+skipped 1653 core::array::tuples::_::from: its header is refused
+skipped 1654 core::array::tuples::_: its header is refused
+skipped 1655 core::array::tuples::_::from: its header is refused
+skipped 1656 core::array::tuples::_: its header is refused
+skipped 1657 core::array::tuples::_::from: its header is refused
+skipped 1658 core::array::tuples::_: its header is refused
+skipped 1659 core::array::tuples::_::from: its header is refused
+skipped 1660 core::array::tuples::_: its header is refused
+skipped 1661 core::array::tuples::_::from: its header is refused
+skipped 1662 core::array::tuples::_: its hea
+...
+cro declares a variable outside a block
+skipped 12812 core::num::elementary::narrow::any_power: a macro declares a variable outside a block
+skipped 12814 core::num::elementary::narrow::_::powf: a macro declares a variable outside a block
+skipped 12816 core::num::elementary::narrow::_::atan2_nearest: a macro declares a variable outside a block
+skipped 12817 core::num::elementary::narrow::_::hypot_nearest: a macro declares a variable outside a block
+skipped 12838 core::num::elementary::nearest::_::exp_nearest: a macro declares a variable outside a block
+skipped 12839 core::num::elementary::nearest::_::ln_nearest: a macro declares a variable outside a block
+skipped 12840 core::num::elementary::nearest::_::exp_m1_nearest: a macro declares a variable outside a block
+skipped 12841 core::num::elementary::nearest::_::ln_1p_nearest: a macro declares a variable outside a block
+skipped 12842 core::num::elementary::nearest::_::tanh_nearest: a macro declares a variable outside a block
+skipped 12843 core::num::elementary::nearest::_::atanh_nearest: a macro declares a variable outside a block
+skipped 12844 core::num::elementary::nearest::_::asin_nearest: a macro declares a variable outside a block
+skipped 12845 core::num::elementary::nearest::_::acos_nearest: a macro declares a variable outside a block
+skipped 12846 core::num::elementary::nearest::_::atan_nearest: a macro declares a variable outside a block
+skipped 12912 core::num::nonzero::casts::_: its header is refused
+skipped 12913 core::num::nonzero::casts::_::Error: its header is refused
+skipped 12914 core::num::nonzero::casts::_::try_from: its header is refused
+skipped 1446 core::any::outline::_: a bound stays undecided
+skipped 1447 core::any::outline::table: a bound is ambiguous
+skipped 1628 core::array::tuples::_: its header is refused
+skipped 1629 core::array::tuples::_::from: its header is refused
+skipped 1630 core::array::tuples::_: its header is refused
+skipped 1631 core::array::tuples::_::from: its header is refused
+skipped 1632 core::array::tuples::_: its header is refused
+skipped 1633 core::array::tuples::_::from: its header is refused
+skipped 1634 core::array::tuples::_: its header is refused
+skipped 1635 core::array::tuples::_::from: its header is refused
+skipped 1636 core::array::tuples::_: its header is refused
+skipped 1637 core::array::tuples::_::from: its header is refused
+skipped 1638 core::array::tuples::_: its header is refused
+skipped 1639 core::array::tuples::_::from: its header is refused
+skipped 1640 core::array::tuples::_: its header is refused
+skipped 1641 core::array::tuples::_::from: its header is refused
+skipped 1642 core::array::tuples::_: its header is refused
+skipped 1643 core::array::tuples::_::from: its header is refused
+skipped 1644 core::array::tuples::_: its header is refused
+skipped 1645 core::array::tuples::_::from: its header is refused
+skipped 1646 core::array::tuples::_: its header is refused
+skipped 1647 core::array::tuples::_::from: its header is refused
+skipped 1648 core::array::tuples::_: its header is refused
+skipped 1649 core::array::tuples::_::from: its header is refused
+skipped 1650 core::array::tuples::_: its header is refused
+skipped 1651 core::array::tuples::_::from: its header is refused
+skipped 1652 core::array::tuples::_: its header is refused
+skipped 1653 core::array::tuples::_::from: its header is refused
+skipped 1654 core::array::tuples::_: its header is refused
+skipped 1655 core::array::tuples::_::from: its header is refused
+skipped 1656 core::array::tuples::_: its header is refused
+skipped 1657 core::array::tuples::_::from: its header is refused
+skipped 1658 core::array::tuples::_: its header is refused
+skipped 1659 core::array::tuples::_::from: its header is refused
+skipped 1660 core::array::tuples::_: its header is refused
+skipped 1661 core::array::tuples::_::from: its header is refused
+skipped 1662 core::array::tuples::_: its header is refused
+skipped 1663 core::array::tuples::_::from: its header is refused
+skipped 1664 core::array::tuples::_: its header is refused
+skipped 1665 core::array::tuples::_::from: its header is refused
+skipped 1666 core::array::tuples::_: its header is refused
+skipped 1667 core::array::tuples::_::from: its header is refused
+skipped 1668 core::array::tuples::_: its header is refused
+skipped 1669 core::array::tuples::_::from: its header is refused
+skipped 1670 core::array::tuples::_: its header is refused
+skipped 1671 core::array::tuples::_::from: its header is refused
+skipped 1672 core::array::tuples::_: its header is refused
+skipped 1673 core::array::tuples::_::from: its header is refused
+skipped 1674 core::array::tuples::_: its header is refused
+skipped 1675 core::array::tuples::_::from: its header is refused
+skipped 17060 core::lang::rust::impls::_::eq: a bound doesn't hold
+skipped 17063 core::lang::rust::impls::_::partial_cmp: a bound doesn't hold
+skipped 17065 core::lang::rust::impls::_::cmp: a bound doesn't hold
+skipped 17067 core::lang::rust::impls::_::hash: a bound doesn't hold
+skipped 2896 core::future::references::_::poll: no such method
+skipped 3815 core::iter::traits::_::next: elaboration wrote a body that isn't well formed
+skipped 3816 core::iter::traits::_::size_hint: mismatched types
+skipped 3817 core::iter::traits::_::nth: elaboration wrote a body that isn't well formed
+skipped 3822 core::iter::traits::_::next_back: elaboration wrote a body that isn't well formed
+skipped 3823 core::iter::traits::_::nth_back: elaboration wrote a body that isn't well formed
+skipped 3827 core::iter::traits::_::len: mismatched types
+skipped 8607 core::option::deref::_::to_target: nothing to dereference
+skipped 8610 core::option::deref::_::to_target: nothing to dereference
+skipped 8622 core::option::deref::_::to_target: nothing to dereference
+survey: 493 items
+survey: 1 items
+survey: 2 items
+survey: 3 items
+survey: 4 items
+survey: 1 items
+0 functions aren't compiled, and overflow if they are called; /work/stage0/vector-2f9885ced2dc/stubs lists them
+code: 13 pieces

@@ -1,0 +1,3 @@
+pilot_summary.py pilotA_g500: код 0
+pilot_summary.py pilotA_g500_r2: код 0
+choose_hp.py: код 0

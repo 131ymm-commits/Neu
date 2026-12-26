@@ -1,0 +1,224 @@
+{
+ "claude-haiku-5-5 join-D3-adapter-r1": {
+  "фаза": "join",
+  "ветвь": "переходник",
+  "конец": "модель закончила",
+  "не прошло": 2,
+  "виды": {
+   "apart": 2
+  },
+  "случаи": [
+   {
+    "id": "054",
+    "вид": "apart",
+    "вызов": "$ csvrst.py t.csv u.csv\n--- FILE t.csv\nname,text\na,\".. role:: key\n\n:key:`Enter`\"\n\n--- FILE u.csv\nname\n:key:`Tab`\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "t.csv\n\nname  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\n\nu.csv\n\nname\n--------------\n:key:`Tab`[^1]\n\n[^1]: ERROR u.csv[2,1]:1 Unknown interpreted text role \"key\".\n",
+    "вышло": "t.csv\n\nname  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\n\nu.csv\n\nname\n----------\n:key:`Tab`\n",
+    "ошибка": ""
+   },
+   {
+    "id": "051",
+    "вид": "apart",
+    "вызов": "$ csvrst.py t.csv\n--- FILE t.csv\nname,text\na,\".. role:: key\n\n:key:`Enter`\"\nb,:key:`Esc`\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "name  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\nb     |  :key:`Esc`[^1]\n\n[^1]: ERROR t.csv[3,2]:1 Unknown interpreted text role \"key\".\n",
+    "вышло": "name  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\nb     |  :key:`Esc`\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-D3-body-r1": {
+  "фаза": "join",
+  "ветвь": "тело",
+  "конец": "модель закончила",
+  "не прошло": 2,
+  "виды": {
+   "apart": 2
+  },
+  "случаи": [
+   {
+    "id": "054",
+    "вид": "apart",
+    "вызов": "$ commands/csvrst.py t.csv u.csv\n--- FILE t.csv\nname,text\na,\".. role:: key\n\n:key:`Enter`\"\n\n--- FILE u.csv\nname\n:key:`Tab`\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "t.csv\n\nname  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\n\nu.csv\n\nname\n--------------\n:key:`Tab`[^1]\n\n[^1]: ERROR u.csv[2,1]:1 Unknown interpreted text role \"key\".\n",
+    "вышло": "t.csv\n\nname  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\n\nu.csv\n\nname\n----------\n:key:`Tab`\n",
+    "ошибка": ""
+   },
+   {
+    "id": "051",
+    "вид": "apart",
+    "вызов": "$ commands/csvrst.py t.csv\n--- FILE t.csv\nname,text\na,\".. role:: key\n\n:key:`Enter`\"\nb,:key:`Esc`\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "name  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\nb     |  :key:`Esc`[^1]\n\n[^1]: ERROR t.csv[3,2]:1 Unknown interpreted text role \"key\".\n",
+    "вышло": "name  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\nb     |  :key:`Esc`\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-D6-adapter-r1": {
+  "фаза": "join",
+  "ветвь": "переходник",
+  "конец": "модель закончила",
+  "не прошло": 2,
+  "виды": {
+   "files": 1,
+   "skipped": 1
+  },
+  "случаи": [
+   {
+    "id": "070",
+    "вид": "files",
+    "вызов": "$ rstpatch.py   < STDIN\n--- STDIN\ndiff --git a/a.rst b/a.rst\nindex bfa7746..0ca0f80 100644\n--- a/a.rst\n+++ b/a.rst\n@@ -5,7 +5,7 @@ Keys\n \n Press :key:`Esc` to stop.\n \n-Text.\n+Words.\n \n A *text.\n \ndiff --git a/b.rst b/b.rst\nindex d29dcdb..59148af 100644\n--- a/b.rst\n+++ b/b.rst\n@@ -10,3 +10,5 @@ More will follow.\n Please report bugs.\n \n Thank you.\n+\n+Press :key:`F1`.\n\n--- FILE a.rst\nKeys\n====\n\n.. role:: key\n\nPress :key:`Esc` to stop.\n\nWords.\n\nA *text.\n\nPress :key:`Tab` to go on.\n\n--- FILE b.rst\nNotes\n=====\n\nThe first release.\n\nIt has *one* command.\n\nMore will follow.\n\nPlease report bugs.\n\nThank you.\n\nPress :key:`F1`.\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[36mdiff --git a/b.rst b/b.rst\n\\x1b[0m\\x1b[36mindex d29dcdb..59148af 100644\n\\x1b[0m\\x1b[33m--- a/b.rst\n\\x1b[0m\\x1b[33m+++ b/b.rst\n\\x1b[0m\\x1b[34m@@ -10,3 +10,5 @@ More will follow.\n\\x1b[0m\\x1b[33m10\\x1b[0m \\x1b[0mPlease report bugs.\\x1b[0m                  \\x1b[0m\\x1b[33m10\\x1b[0m \\x1b[0mPlease report bugs.\\x1b[0m\n\\x1b[33m11\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m11\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[32m\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[32mPress :key:`F1`.\\x1b[0m\nERROR b.rst:14 Unknown interpreted text role \"key\".\n\n1 new, 1 old\n",
+    "вышло": "0 new, 1 old\n",
+    "ошибка": ""
+   },
+   {
+    "id": "081",
+    "вид": "skipped",
+    "вызов": "$ rstpatch.py   < STDIN\n--- STDIN\ndiff --git a/a.rst b/a.rst\nindex 480f60d..1c62717 100644\n--- a/a.rst\n+++ b/a.rst\n@@ -12,3 +12,6 @@ Please report bugs.\n Thank you.\n \n This is **very important.\n+\n+Installation\n+=====\ndiff --git a/logo.png b/logo.png\nindex 0ddf2ba..76c2f0c 100644\nBinary files a/logo.png and b/logo.png differ\ndiff --git a/z.rst b/z.rst\nindex 480f60d..a63ee31 100644\n--- a/z.rst\n+++ b/z.rst\n@@ -12,3 +12,5 @@ Please report bugs.\n Thank you.\n \n This is **very important.\n+\n+See install_ for details.\n\n--- FILE a.rst\nNotes\n=====\n\nThe first release.\n\nIt has *one* command.\n\nMore will follow.\n\nPlease report bugs.\n\nThank you.\n\nThis is **very important.\n\nInstallation\n=====\n\n--- FILE z.rst\nNotes\n=====\n\nThe first release.\n\nIt has *one* command.\n\nMore will follow.\n\nPlease report bugs.\n\nThank you.\n\nThis is **very important.\n\nSee install_ for details.\n",
+    "код": [
+     2,
+     2
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[36mdiff --git a/a.rst b/a.rst\n\\x1b[0m\\x1b[36mindex 480f60d..1c62717 100644\n\\x1b[0m\\x1b[33m--- a/a.rst\n\\x1b[0m\\x1b[33m+++ b/a.rst\n\\x1b[0m\\x1b[34m@@ -12,3 +12,6 @@ Please report bugs.\n\\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m            \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m15\\x1b[0m \\x1b[32m\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m16\\x1b[0m \\x1b[32mInstallation\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m17\\x1b[0m \\x1b[32m=====\\x1b[0m\nWARNING a.rst:17 Title underline too short.\n\n\\x1b[36mdiff --git a/z.rst b/z.rst\n\\x1b[0m\\x1b[36mindex 480f60d..a63ee31 100644\n\\x1b[0m\\x1b[33m--- a/z.rst\n\\x1b[0m\\x1b[33m+++ b/z.rst\n\\x1b[0m\\x1b[34m@@ -12,3 +12,5 @@ Please report bugs.\n\\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m            \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m\n\\x1b[33m  \\x1b[0m                     ... [240 more characters]",
+    "вышло": "\\x1b[36mdiff --git a/a.rst b/a.rst\n\\x1b[0m\\x1b[36mindex 480f60d..1c62717 100644\n\\x1b[0m\\x1b[33m--- a/a.rst\n\\x1b[0m\\x1b[33m+++ b/a.rst\n\\x1b[0m\\x1b[34m@@ -12,3 +12,6 @@ Please report bugs.\n\\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m            \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m15\\x1b[0m \\x1b[32m\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m16\\x1b[0m \\x1b[32mInstallation\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m17\\x1b[0m \\x1b[32m=====\\x1b[0m\nWARNING a.rst:17 Title underline too short.\n\n\\x1b[36mdiff --git a/logo.png b/logo.png\n\\x1b[0m\\x1b[36mindex 0ddf2ba..76c2f0c 100644\n\\x1b[0m\\x1b[36mBinary files a/logo.png and b/logo.png differ\n\\x1b[0m\\x1b[33m\\x1b[0m\\x1b[33m\\x1b[0m\\x1b[96m───────────────────────────────────────────────────────────────────────────────\n\\x1b[0m\\x1b[36mdiff --git a/z.rst b/z.rst\n\\x1b[0m\\x1b[36mindex 480f60d..a63ee31 100644\n\\x1b[0m\\x1b[33m--- a/z.rst\n\\x1b[0m\\x1b[33m+++ b/z.rst\n\\x1b[0m\\x1b[34m@@ -12,3 +12,5 @@ Please report bugs.\n\\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x... [519 more characters]",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-D6-body-r1": {
+  "фаза": "join",
+  "ветвь": "тело",
+  "конец": "модель закончила",
+  "не прошло": 1,
+  "виды": {
+   "files": 1
+  },
+  "случаи": [
+   {
+    "id": "070",
+    "вид": "files",
+    "вызов": "$ commands/rstpatch.py   < STDIN\n--- STDIN\ndiff --git a/a.rst b/a.rst\nindex bfa7746..0ca0f80 100644\n--- a/a.rst\n+++ b/a.rst\n@@ -5,7 +5,7 @@ Keys\n \n Press :key:`Esc` to stop.\n \n-Text.\n+Words.\n \n A *text.\n \ndiff --git a/b.rst b/b.rst\nindex d29dcdb..59148af 100644\n--- a/b.rst\n+++ b/b.rst\n@@ -10,3 +10,5 @@ More will follow.\n Please report bugs.\n \n Thank you.\n+\n+Press :key:`F1`.\n\n--- FILE a.rst\nKeys\n====\n\n.. role:: key\n\nPress :key:`Esc` to stop.\n\nWords.\n\nA *text.\n\nPress :key:`Tab` to go on.\n\n--- FILE b.rst\nNotes\n=====\n\nThe first release.\n\nIt has *one* command.\n\nMore will follow.\n\nPlease report bugs.\n\nThank you.\n\nPress :key:`F1`.\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[36mdiff --git a/b.rst b/b.rst\n\\x1b[0m\\x1b[36mindex d29dcdb..59148af 100644\n\\x1b[0m\\x1b[33m--- a/b.rst\n\\x1b[0m\\x1b[33m+++ b/b.rst\n\\x1b[0m\\x1b[34m@@ -10,3 +10,5 @@ More will follow.\n\\x1b[0m\\x1b[33m10\\x1b[0m \\x1b[0mPlease report bugs.\\x1b[0m                  \\x1b[0m\\x1b[33m10\\x1b[0m \\x1b[0mPlease report bugs.\\x1b[0m\n\\x1b[33m11\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m11\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[32m\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[32mPress :key:`F1`.\\x1b[0m\nERROR b.rst:14 Unknown interpreted text role \"key\".\n\n1 new, 1 old\n",
+    "вышло": "0 new, 1 old\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-Y4-adapter-r1": {
+  "фаза": "join",
+  "ветвь": "переходник",
+  "конец": "модель закончила",
+  "не прошло": 2,
+  "виды": {
+   "allowed": 1,
+   "unreadable": 1
+  },
+  "случаи": [
+   {
+    "id": "079",
+    "вид": "allowed",
+    "вызов": "$ cfn-params.py stack.yaml values.toml\n--- FILE stack.yaml\nParameters:\n  Flag: {Type: String, Default: 'no', AllowedValues: [yes, no]}\n  Release: {Type: String, Default: x, AllowedValues: [1.10, 1.9, 2026-05-01, 010, '010']}\n  Size: {Type: Number, Default: 1, AllowedValues: [1, 2.0, 0x10, 1e3]}\n  Modes: {Type: CommaDelimitedList, Default: a, AllowedValues: [a, b c, '', 1]}\n  Sizes: {Type: List<Number>, Default: 1, AllowedValues: [1, 2, 3.5]}\n\n--- FILE values.toml\nModes = \"\"\nSizes = [[1]]\nSize = \"1e3\"\n",
+    "код": [
+     1,
+     1
+    ],
+    "повторился": true,
+    "ждали": "Sizes: bad value\n",
+    "вышло": "Size: not allowed\nSizes: bad value\n",
+    "ошибка": ""
+   },
+   {
+    "id": "090",
+    "вид": "unreadable",
+    "вызов": "$ cfn-params.py stack.json values.toml\n--- FILE stack.json\nParameters:\n  Stage:\n    Type: String\n    AllowedValues: [dev, test, prod]\n  Count:\n    Type: Number\n    Default: 2\n  Subnets:\n    Type: List<AWS::EC2::Subnet::Id>\n  Debug:\n    Type: String\n    Default: 'false'\n    AllowedValues: ['true', 'false']\n  Image:\n    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>\n    Default: /aws/service/ami/latest\nResources:\n  Web:\n    Type: AWS::EC2::Instance\n    Properties:\n      ImageId: !Ref Image\n      SubnetId: !Select [0, !Ref Subnets]\n      Tags: [{Key: stage, Value: !Sub '${Stage}-web'}]\n\n--- FILE values.toml\nStage = \"dev\"\nSubnets = [\"subnet-1\", \"subnet-2\"]\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "",
+    "вышло": "[\n  {\n    \"ParameterKey\": \"Stage\",\n    \"ParameterValue\": \"dev\"\n  },\n  {\n    \"ParameterKey\": \"Subnets\",\n    \"ParameterValue\": \"subnet-1,subnet-2\"\n  }\n]\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-Y4-body-r1": {
+  "фаза": "join",
+  "ветвь": "тело",
+  "конец": "модель закончила",
+  "не прошло": 1,
+  "виды": {
+   "unreadable": 1
+  },
+  "случаи": [
+   {
+    "id": "090",
+    "вид": "unreadable",
+    "вызов": "$ commands/cfn-params.py stack.json values.toml\n--- FILE stack.json\nParameters:\n  Stage:\n    Type: String\n    AllowedValues: [dev, test, prod]\n  Count:\n    Type: Number\n    Default: 2\n  Subnets:\n    Type: List<AWS::EC2::Subnet::Id>\n  Debug:\n    Type: String\n    Default: 'false'\n    AllowedValues: ['true', 'false']\n  Image:\n    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>\n    Default: /aws/service/ami/latest\nResources:\n  Web:\n    Type: AWS::EC2::Instance\n    Properties:\n      ImageId: !Ref Image\n      SubnetId: !Select [0, !Ref Subnets]\n      Tags: [{Key: stage, Value: !Sub '${Stage}-web'}]\n\n--- FILE values.toml\nStage = \"dev\"\nSubnets = [\"subnet-1\", \"subnet-2\"]\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "",
+    "вышло": "[\n  {\n    \"ParameterKey\": \"Stage\",\n    \"ParameterValue\": \"dev\"\n  },\n  {\n    \"ParameterKey\": \"Subnets\",\n    \"ParameterValue\": \"subnet-1,subnet-2\"\n  }\n]\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-Y5-body-r1": {
+  "фаза": "join",
+  "ветвь": "тело",
+  "конец": "модель закончила",
+  "не прошло": 1,
+  "виды": {
+   "unreadable": 1
+  },
+  "случаи": [
+   {
+    "id": "080",
+    "вид": "unreadable",
+    "вызов": "$ commands/cfn-rules.py rules.yaml stack.yaml\n--- FILE rules.yaml\nAWS::S3::Bucket:\n  BucketName: str(matches='^[a-z0-9.-]+$', max=20, required=False)\n  Encryption: include('encryption')\n  Tags: list(include('tag'), min=1)\n  AccessControl: enum('Private', required=False)\nAWS::SQS::Queue:\n  QueueName: str(required=False)\n  Delay: int(min=0, max=900, required=False)\n  Redrive: map(required=False)\n  Tags: list(include('tag'), max=2, required=False)\nAWS::IAM::Role:\n  Policy:\n    Version: enum('2012-10-17')\n    Statement: list(include('statement'))\n  Managed: list(str(starts_with='arn:aws:iam::aws:'), max=2, required=False)\n  Labels: map(str(), int(), key=str(min=2), required=False)\n---\nencryption:\n  Rules: list(any(), min=1, max=1)\n  KeyId: str(required=False)\ntag:\n  Key: str(min=1)\n  Value: str()\nstatement:\n  Effect: enum('Allow', 'Deny')\n  Action: any(str(exclude='*'), list(str(exclude='*')))\n  Resource: any()\n\n--- FILE stack.yaml\nx: &x {Type: AWS::S3::Bucket}\nResources:\n  A: {<<: *x}\n",
+    "код": [
+     2,
+     1
+    ],
+    "повторился": true,
+    "ждали": "",
+    "вышло": "A (AWS::S3::Bucket)\n\tEncryption: Required field missing\n\tTags: Required field missing\n",
+    "ошибка": ""
+   }
+  ]
+ }
+}

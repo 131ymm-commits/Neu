@@ -1,0 +1,11 @@
+начало: 2026-12-25T15:04:32Z
+3c56c0ca6bc436a99936875e03aab8477b45d6ac44699afb47f05e19e8efb5ab  experiments/2026-12-25_ONION-00B/nocmarked.py
+9d499ee6dd70ed677cfee17ba2556fccc054a47dc5dd50e30999f0826c964dfb  experiments/2026-12-25_ONION-00B/marked.py
+660a83457eb1938c39d38b6f29ca134c77aa17e1bfa0723834da7a7745249c04  experiments/2026-12-25_ONION-00B/analyze.py
+9aaf1a4e8870bf8ad961f643e3d6d3f27a448b174aa75a7e72d07007d90ecd96  experiments/2026-12-25_ONION-00B/blind/marks.json
+Traceback (most recent call last):
+  File "/home/runner/work/Neu/Neu/experiments/2026-12-25_ONION-00B/nocmarked.py", line 13, in <module>
+    O, M, lst, files = sys.argv[1], json.load(open(sys.argv[2])), json.load(open(sys.argv[3])), sys.argv[4:]; m = rest(M); R = Z.complete(Z.load(files), lst); N, done = marked.strip(R, m); assert done == len(m), f'пометок {len(m)}, а место нашли {done}'
+                                                                                                                                                                                                    ^^^^^^^^^^^^^^
+AssertionError: пометок 144, а место нашли 143
+задание onion00b_nocmarked завершилось с ошибкой

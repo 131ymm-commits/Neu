@@ -1,0 +1,7 @@
+src/NumbersOrder.antt:10:13: NoProofFound: in `wrong`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `u16_at (a ∷ b ∷ []) 0 ≡ number 2 false (a ∷ b ∷ [])`, at `b` = `258`, `a` = `257`
+src/NumbersOrder.antt:2:26: warning: `suc` is brought in here and nothing in this file uses it: take it off the `use` line
+src/NumbersOrder.antt:4:22: warning: `drop` is brought in here and nothing in this file uses it: take it off the `use` line
+src/NumbersOrder.antt:6:19: warning: `List` is brought in here and nothing in this file uses it: take it off the `use` line
+src/NumbersOrder.antt:7:19: warning: `refl` is brought in here and nothing in this file uses it: take it off the `use` line
+src/NumbersOrder.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes; from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything): 47 of 48 imported module(s) whole (5343 kernel item(s)), 1 module(s) in part (12 declaration group(s)); native code enabled (nat: "native-extensions" in the project file): it answered in none of the checks by which this session admitted an item, and the items admitted on trust had no check in it; 6 module(s) taken from the cache import an extension's module themselves: the runs that cached them, and those that cached what rests on them, checked with native code enabled

@@ -1,0 +1,14 @@
+версии: python 3.13.18 numpy 2.5.3
+начало: 2026-12-07T16:48:34Z
+этап pilotB_g500, часть 4 из 20
+GITHUB_SHA=a67efa6b39a58ccbaeca083248501c4eacb4db9e GITHUB_RUN_ID=47870861568
+процессоров: 4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+af1b70aff0de13d711c0bd824647c7b3cfd75d21a8301969e3599b9458a48585  experiments/2026-12-07_ORBIT-01/orbit_core.py
+89807668c727d2e145805fad7dbaf710921ebaeec0cc32229ff1d5f10bcf3212  experiments/2026-12-07_ORBIT-01/run_orbit.py
+3c9cc1b7ff56e34046d904db6f7061a0d73069cdc3a7564863d30922084d70a9  experiments/2026-12-07_ORBIT-01/make_plan.py
+96361dd53348355eb65dedd2457bfaf2fb74c7c93b5afe27846e3d1d62fdbfdb  experiments/2026-12-07_ORBIT-01/config_pilotB_g500.json
+2561b738df0698a3a2912f42f766650d3bdbbf631c0fe9790aa545fd93b952da  experiments/2026-12-07_ORBIT-01/plan_pilotB_g500.json
+часть 4/20: прогонов 50, с ошибкой 0, 208.3 с -> /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g500_p04/runs_part4of20.json
+run_orbit.py pilotB_g500 4/20: код 0, 208 с
+конец: 2026-12-07T16:52:02Z

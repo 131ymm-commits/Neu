@@ -1,0 +1,18 @@
+src/PointsNumbersBroken.antt:14:9: TypeMismatch: in `wrong`: computed as far as they go, the two types differ only where one has `6827` (expected) and the other has `6826` (found)
+  as printed, the two types differ only where one has `none ∷ none ∷ none ∷ some 6827 ∷ none ∷ some 52502 ∷ none ∷ none ∷ none ∷ some 580…[291 bytes]… none ∷ none ∷ some 18068 ∷ some 53046 ∷ none ∷ []`
+  (expected), right after `map (read u16_at) bytes-3 ≡`, and the other has `map (read u16_at) bytes-3` (found)
+  expected type `map (read u16_at) bytes-3 ≡ none ∷ none ∷ none ∷ some 6827 ∷ none ∷ some 52502 ∷ none ∷ none ∷ none ∷ some 58059 ∷ none ∷ some 59551 ∷ none ∷ none ∷ none ∷ some 55029 ∷ some 12741 ∷ none ∷ none ∷ some 47655 ∷ none ∷ some 17287 ∷ some 25409 ∷ none ∷ none ∷ some 47490 ∷ some 59358 ∷ none ∷ none ∷ some 29441 ∷ none ∷
+    none ∷ none ∷ none ∷ some 49899 ∷ none ∷ none ∷ some 18068 ∷ some 53046 ∷ none ∷ []`
+  but this has type `map (read u16_at) bytes-3 ≡ map (read u16_at) bytes-3`
+src/PointsNumbersBroken.antt:2:24: warning: `le_u16` is brought in here and nothing in this file uses it: take it off the `use` line
+src/PointsNumbersBroken.antt:2:40: warning: `u32_at` is brought in here and nothing in this file uses it: take it off the `use` line
+src/PointsNumbersBroken.antt: 2 declaration(s) admitted, 1 rejected, 0 with holes; from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything): 48 of 48 imported module(s) whole (5373 kernel item(s)); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 1 of the kernel item(s) this session admitted, and the items admitted on trust had no check in it; 7 module(s) taken from the cache import an extension's module themselves: the runs that cached them, and those that cached what rests on them, checked with native code enabled
+
+...
+other has `map (read u16_at) bytes-3` (found)
+  expected type `map (read u16_at) bytes-3 ≡ none ∷ none ∷ none ∷ some 6827 ∷ none ∷ some 52502 ∷ none ∷ none ∷ none ∷ some 58059 ∷ none ∷ some 59551 ∷ none ∷ none ∷ none ∷ some 55029 ∷ some 12741 ∷ none ∷ none ∷ some 47655 ∷ none ∷ some 17287 ∷ some 25409 ∷ none ∷ none ∷ some 47490 ∷ some 59358 ∷ none ∷ none ∷ some 29441 ∷ none ∷
+    none ∷ none ∷ none ∷ some 49899 ∷ none ∷ none ∷ some 18068 ∷ some 53046 ∷ none ∷ []`
+  but this has type `map (read u16_at) bytes-3 ≡ map (read u16_at) bytes-3`
+src/PointsNumbersBroken.antt:2:24: warning: `le_u16` is brought in here and nothing in this file uses it: take it off the `use` line
+src/PointsNumbersBroken.antt:2:40: warning: `u32_at` is brought in here and nothing in this file uses it: take it off the `use` line
+src/PointsNumbersBroken.antt: 2 declaration(s) admitted, 1 rejected, 0 with holes; from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything): 48 of 48 imported module(s) whole (5373 kernel item(s)); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 1 of the kernel item(s) this session admitted, and the items admitted on trust had no check in it; 7 module(s) taken from the cache import an extension's module themselves: the runs that cached them, and those that cached what rests on them, checked with native code enabled

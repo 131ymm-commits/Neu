@@ -1,0 +1,2 @@
+checks_analysis.py: код 0, 50 с
+checks_test_chain.py: код 0, 9 с

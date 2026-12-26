@@ -1,0 +1,1665 @@
+{
+ "приложений_взято": 400,
+ "приложений_разобрано": 400,
+ "семейств": 375,
+ "сбои": [],
+ "методов": 13835272,
+ "единиц": 580413609,
+ "T": 16,
+ "B": {
+  "методов": 5847240,
+  "единиц": 526029119,
+  "доля_повтора_в_приложении": {
+   "медиана": 0.6032,
+   "кв25": 0.4605,
+   "кв75": 0.7812,
+   "мин": 0.0,
+   "макс": 1.0,
+   "n": 400
+  },
+  "доля_повтора_всего": 0.6354,
+  "уникального_всего": 0.4388,
+  "доля_кода_короче_T": 0.0937,
+  "кривая_усвоения": {
+   "доля_нового": {
+    "1": 1.0,
+    "2": 0.9627,
+    "5": 0.8937,
+    "9–11": 0.791,
+    "18–22": 0.7003,
+    "45–55": 0.5677,
+    "90–110": 0.4723,
+    "180–220": 0.4164,
+    "360–400": 0.3639
+   },
+   "показатель_степени": {
+    "среднее": 0.7945,
+    "sd_по_порядкам": 0.0322
+   },
+   "уникальное_к_сумме": 0.4547,
+   "порядков": 200
+  },
+  "состав": {
+   "общие библиотеки": {
+    "всего": 0.7148,
+    "в_приложении": {
+     "медиана": 0.5819,
+     "кв25": 0.4233,
+     "кв75": 0.9544,
+     "мин": 0.0,
+     "макс": 1.0,
+     "n": 400
+    }
+   },
+   "своё": {
+    "всего": 0.0341,
+    "в_приложении": {
+     "медиана": 0.0076,
+     "кв25": 0.001,
+     "кв75": 0.0374,
+     "мин": 0.0,
+     "макс": 1.0,
+     "n": 400
+    }
+   },
+   "редкое": {
+    "всего": 0.0072,
+    "в_приложении": {
+     "медиана": 0.0,
+     "кв25": 0.0,
+     "кв75": 0.0019,
+     "мин": 0.0,
+     "макс": 0.5968,
+     "n": 400
+    }
+   },
+   "неопознанное переименованное": {
+    "всего": 0.2439,
+    "в_приложении": {
+     "медиана": 0.3663,
+     "кв25": 0.0,
+     "кв75": 0.5427,
+     "мин": 0.0,
+     "макс": 0.8605,
+     "n": 400
+    }
+   }
+  },
+  "состав_читаемых": {
+   "общие библиотеки": {
+    "всего": 0.95,
+    "в_приложении": {
+     "медиана": 0.9666,
+     "кв25": 0.8964,
+     "кв75": 0.992,
+     "мин": 0.0,
+     "макс": 1.0,
+     "n": 164
+    }
+   },
+   "своё": {
+    "всего": 0.0393,
+    "в_приложении": {
+     "медиана": 0.0225,
+     "кв25": 0.0061,
+     "кв75": 0.0721,
+     "мин": 0.0,
+     "макс": 1.0,
+     "n": 164
+    }
+   },
+   "редкое": {
+    "всего": 0.0092,
+    "в_приложении": {
+     "медиана": 0.0,
+     "кв25": 0.0,
+     "кв75": 0.0078,
+     "мин": 0.0,
+     "макс": 0.5968,
+     "n": 164
+    }
+   },
+   "неопознанное переименованное": {
+    "всего": 0.0015,
+    "в_приложении": {
+     "медиана": 0.0,
+     "кв25": 0.0,
+     "кв75": 0.0,
+     "мин": 0.0,
+     "макс": 0.0547,
+     "n": 164
+    }
+   }
+  },
+  "переименовано_в_приложении": {
+   "медиана": 0.6157,
+   "кв25": 0.0,
+   "кв75": 0.8875,
+   "мин": 0.0,
+   "макс": 0.9973,
+   "n": 400
+  },
+  "читаемых_приложений": 164,
+  "своё_в_читаемых": {
+   "приложений": 147,
+   "доля_своего": {
+    "медиана": 0.0296,
+    "кв25": 0.0084,
+    "кв75": 0.081,
+    "мин": 0.0001,
+    "макс": 1.0,
+    "n": 147
+   },
+   "повтор_своего": {
+    "медиана": 0.0251,
+    "кв25": 0.005,
+    "кв75": 0.0454,
+    "мин": 0.0,
+    "макс": 0.8695,
+    "n": 147
+   },
+   "повтор_своего_всего": 0.0385
+  },
+  "повтор_по_видам": {
+   "общие библиотеки": 0.8079,
+   "своё": 0.0512,
+   "редкое": 0.0584,
+   "неопознанное переименованное": 0.2285
+  },
+  "разные_корни_у_одного_отпечатка": 0.0832,
+  "крупнейшие_корни": [
+   {
+    "корень": "androidx.compose",
+    "доля_всего_кода": 0.297,
+    "приложений": 274,
+    "семейств": 264
+   },
+   {
+    "корень": "kotlin",
+    "доля_всего_кода": 0.0592,
+    "приложений": 378,
+    "семейств": 355
+   },
+   {
+    "корень": "androidx.core",
+    "доля_всего_кода": 0.0285,
+    "приложений": 376,
+    "семейств": 354
+   },
+   {
+    "корень": "com.google.android.material",
+    "доля_всего_кода": 0.0278,
+    "приложений": 293,
+    "семейств": 280
+   },
+   {
+    "корень": "androidx.appcompat",
+    "доля_всего_кода": 0.0249,
+    "приложений": 324,
+    "семейств": 310
+   },
+   {
+    "корень": "androidx.constraintlayout",
+    "доля_всего_кода": 0.0246,
+    "приложений": 197,
+    "семейств": 188
+   },
+   {
+    "корень": "kotlinx.coroutines",
+    "доля_всего_кода": 0.0236,
+    "приложений": 352,
+    "семейств": 331
+   },
+   {
+    "корень": "androidx.collection",
+    "доля_всего_кода": 0.0184,
+    "приложений": 374,
+    "семейств": 352
+   },
+   {
+    "корень": "androidx.media3",
+    "доля_всего_кода": 0.015,
+    "приложений": 181,
+    "семейств": 178
+   },
+   {
+    "корень": "androidx.recyclerview",
+    "доля_всего_кода": 0.013,
+    "приложений": 305,
+    "семейств": 291
+   },
+   {
+    "корень": "androidx.fragment",
+    "доля_всего_кода": 0.0101,
+    "приложений": 332,
+    "семейств": 315
+   },
+   {
+    "корень": "org.bouncycastle",
+    "доля_всего_кода": 0.0097,
+    "приложений": 83,
+    "семейств": 80
+   },
+   {
+    "корень": "androidx.datastore",
+    "доля_всего_кода": 0.009,
+    "приложений": 208,
+    "семейств": 200
+   },
+   {
+    "корень": "okhttp3",
+    "доля_всего_кода": 0.0062,
+    "приложений": 242,
+    "семейств": 234
+   },
+   {
+    "корень": "androidx.lifecycle",
+    "доля_всего_кода": 0.0052,
+    "приложений": 369,
+    "семейств": 347
+   },
+   {
+    "корень": "j$",
+    "доля_всего_кода": 0.0052,
+    "приложений": 174,
+    "семейств": 170
+   },
+   {
+    "корень": "androidx.work",
+    "доля_всего_кода": 0.0045,
+    "приложений": 213,
+    "семейств": 207
+   },
+   {
+    "корень": "okio",
+    "доля_всего_кода": 0.0043,
+    "приложений": 230,
+    "семейств": 222
+   },
+   {
+    "корень": "com.google.common",
+    "доля_всего_кода": 0.0041,
+    "приложений": 202,
+    "семейств": 196
+   },
+   {
+    "корень": "io.ktor",
+    "доля_всего_кода": 0.004,
+    "приложений": 168,
+    "семейств": 166
+   },
+   {
+    "корень": "kotlinx.serialization",
+    "доля_всего_кода": 0.0037,
+    "приложений": 179,
+    "семейств": 173
+   },
+   {
+    "корень": "androidx.emoji2",
+    "доля_всего_кода": 0.0036,
+    "приложений": 339,
+    "семейств": 323
+   },
+   {
+    "корень": "androidx.room",
+    "доля_всего_кода": 0.0035,
+    "приложений": 238,
+    "семейств": 231
+   },
+   {
+    "корень": "com.google.crypto",
+    "доля_всего_кода": 0.0034,
+    "приложений": 99,
+    "семейств": 99
+   },
+   {
+    "корень": "androidx.transition",
+    "доля_всего_кода": 0.0032,
+    "приложений": 230,
+    "семейств": 220
+   },
+   {
+    "корень": "androidx.glance",
+    "доля_всего_кода": 0.0031,
+    "приложений": 138,
+    "семейств": 132
+   },
+   {
+    "корень": "androidx.navigation",
+    "доля_всего_кода": 0.003,
+    "приложений": 152,
+    "семейств": 150
+   },
+   {
+    "корень": "androidx.activity",
+    "доля_всего_кода": 0.0029,
+    "приложений": 342,
+    "семейств": 326
+   },
+   {
+    "корень": "com.google.zxing",
+    "доля_всего_кода": 0.0026,
+    "приложений": 73,
+    "семейств": 73
+   },
+   {
+    "корень": "androidx.camera",
+    "доля_всего_кода": 0.0026,
+    "приложений": 107,
+    "семейств": 107
+   },
+   {
+    "корень": "com.vitorpamplona",
+    "доля_всего_кода": 0.0026,
+    "приложений": 77,
+    "семейств": 77
+   },
+   {
+    "корень": "android.support",
+    "доля_всего_кода": 0.0025,
+    "приложений": 311,
+    "семейств": 294
+   },
+   {
+    "корень": "org.apache.commons",
+    "доля_всего_кода": 0.0025,
+    "приложений": 62,
+    "семейств": 61
+   },
+   {
+    "корень": "androidx.profileinstaller",
+    "доля_всего_кода": 0.0023,
+    "приложений": 349,
+    "семейств": 330
+   },
+   {
+    "корень": "io.flutter",
+    "доля_всего_кода": 0.0023,
+    "приложений": 117,
+    "семейств": 111
+   },
+   {
+    "корень": "com.fasterxml.jackson",
+    "доля_всего_кода": 0.0022,
+    "приложений": 34,
+    "семейств": 34
+   },
+   {
+    "корень": "androidx.vectordrawable",
+    "доля_всего_кода": 0.0021,
+    "приложений": 197,
+    "семейств": 184
+   },
+   {
+    "корень": "androidx.window",
+    "доля_всего_кода": 0.0021,
+    "приложений": 229,
+    "семейств": 217
+   },
+   {
+    "корень": "com.badlogic.gdx",
+    "доля_всего_кода": 0.0019,
+    "приложений": 21,
+    "семейств": 21
+   },
+   {
+    "корень": "com.google.gson",
+    "доля_всего_кода": 0.0019,
+    "приложений": 102,
+    "семейств": 100
+   }
+  ],
+  "органы": {
+   "интерфейс": {
+    "реализаций_встретилось": 9,
+    "доля_приложений_хоть_одна": 0.9225,
+    "доля_приложений_две_и_больше": 0.5275,
+    "по_реализациям": {
+     "Material/AppCompat": 299,
+     "Compose": 250,
+     "Flutter": 53,
+     "Godot": 7,
+     "React Native": 5,
+     "Cordova": 5,
+     "Capacitor": 4,
+     "SDL": 3,
+     "libGDX": 3
+    }
+   },
+   "сеть (HTTP)": {
+    "реализаций_встретилось": 4,
+    "доля_приложений_хоть_одна": 0.445,
+    "доля_приложений_две_и_больше": 0.11,
+    "по_реализациям": {
+     "OkHttp": 167,
+     "Ktor": 53,
+     "Apache HttpClient": 2,
+     "async-http": 1
+    }
+   },
+   "JSON": {
+    "реализаций_встретилось": 5,
+    "доля_приложений_хоть_одна": 0.455,
+    "доля_приложений_две_и_больше": 0.1075,
+    "по_реализациям": {
+     "kotlinx.serialization": 136,
+     "Gson": 73,
+     "Moshi": 9,
+     "Jackson": 8,
+     "json-smart": 1
+    }
+   },
+   "картинки": {
+    "реализаций_встретилось": 3,
+    "доля_приложений_хоть_одна": 0.1825,
+    "доля_приложений_две_и_больше": 0.0875,
+    "по_реализациям": {
+     "Coil 3": 54,
+     "Coil 2": 49,
+     "Fresco": 5
+    }
+   },
+   "база данных": {
+    "реализаций_встретилось": 3,
+    "доля_приложений_хоть_одна": 0.4525,
+    "доля_приложений_две_и_больше": 0.025,
+    "по_реализациям": {
+     "Room": 179,
+     "SQLCipher": 11,
+     "requery": 1
+    }
+   },
+   "параллельная работа": {
+    "реализаций_встретилось": 5,
+    "доля_приложений_хоть_одна": 0.8575,
+    "доля_приложений_две_и_больше": 0.02,
+    "по_реализациям": {
+     "корутины": 340,
+     "RxJava 2/3": 8,
+     "EventBus": 2,
+     "Bolts": 2,
+     "RxJava 1": 1
+    }
+   },
+   "сборка зависимостей": {
+    "реализаций_встретилось": 3,
+    "доля_приложений_хоть_одна": 0.15,
+    "доля_приложений_две_и_больше": 0.0,
+    "по_реализациям": {
+     "Dagger/Hilt": 38,
+     "Koin": 20,
+     "Kodein": 2
+    }
+   },
+   "звук и видео": {
+    "реализаций_встретилось": 3,
+    "доля_приложений_хоть_одна": 0.155,
+    "доля_приложений_две_и_больше": 0.0025,
+    "по_реализациям": {
+     "Media3": 61,
+     "ExoPlayer 2": 1,
+     "VLC": 1
+    }
+   },
+   "журнал и сбои": {
+    "реализаций_встретилось": 6,
+    "доля_приложений_хоть_одна": 0.16,
+    "доля_приложений_две_и_больше": 0.02,
+    "по_реализациям": {
+     "SLF4J": 40,
+     "Sentry": 13,
+     "ACRA": 10,
+     "Logback": 5,
+     "Kermit": 3,
+     "Timber": 2
+    }
+   },
+   "штрихкоды": {
+    "реализаций_встретилось": 3,
+    "доля_приложений_хоть_одна": 0.105,
+    "доля_приложений_две_и_больше": 0.0525,
+    "по_реализациям": {
+     "ZXing": 41,
+     "ZXing Embedded": 20,
+     "ZXing C++": 2
+    }
+   },
+   "карты": {
+    "реализаций_встретилось": 2,
+    "доля_приложений_хоть_одна": 0.0175,
+    "доля_приложений_две_и_больше": 0.0,
+    "по_реализациям": {
+     "osmdroid": 5,
+     "MapLibre": 2
+    }
+   },
+   "шифрование": {
+    "реализаций_встретилось": 6,
+    "доля_приложений_хоть_одна": 0.1675,
+    "доля_приложений_две_и_больше": 0.06,
+    "по_реализациям": {
+     "Tink": 46,
+     "Bouncy Castle": 19,
+     "androidx.security": 18,
+     "Conscrypt": 7,
+     "Signal": 2,
+     "Lazysodium": 1
+    }
+   },
+   "разметка Markdown": {
+    "реализаций_встретилось": 5,
+    "доля_приложений_хоть_одна": 0.0625,
+    "доля_приложений_две_и_больше": 0.0425,
+    "по_реализациям": {
+     "intellij-markdown": 14,
+     "commonmark-java": 11,
+     "mikepenz markdown": 10,
+     "Markwon": 6,
+     "flexmark": 2
+    }
+   },
+   "дата и время": {
+    "реализаций_встретилось": 4,
+    "доля_приложений_хоть_одна": 0.175,
+    "доля_приложений_две_и_больше": 0.0125,
+    "по_реализациям": {
+     "java.time (дешугаринг)": 48,
+     "kotlinx-datetime": 23,
+     "Joda": 3,
+     "ThreeTen": 1
+    }
+   },
+   "фоновые задачи": {
+    "реализаций_встретилось": 1,
+    "доля_приложений_хоть_одна": 0.3225,
+    "доля_приложений_две_и_больше": 0.0,
+    "по_реализациям": {
+     "WorkManager": 129
+    }
+   }
+  }
+ },
+ "A": {
+  "доля_повтора_в_приложении": {
+   "медиана": 0.081,
+   "кв25": 0.0231,
+   "кв75": 0.5976,
+   "мин": 0.0,
+   "макс": 1.0,
+   "n": 400
+  },
+  "доля_повтора_всего": 0.411,
+  "уникального_всего": 0.6389,
+  "кривая_усвоения": {
+   "доля_нового": {
+    "1": 1.0,
+    "2": 0.9798,
+    "5": 0.9454,
+    "9–11": 0.8719,
+    "18–22": 0.817,
+    "45–55": 0.7183,
+    "90–110": 0.6473,
+    "180–220": 0.6112,
+    "360–400": 0.5797
+   },
+   "показатель_степени": {
+    "среднее": 0.8828,
+    "sd_по_порядкам": 0.0367
+   },
+   "уникальное_к_сумме": 0.641,
+   "порядков": 200
+  }
+ },
+ "по_имени": {
+  "приложений": 164,
+  "единиц": 285344327,
+  "доля_повтора_в_приложении": {
+   "медиана": 0.9489,
+   "кв25": 0.7505,
+   "кв75": 0.9858,
+   "мин": 0.0,
+   "макс": 1.0,
+   "n": 164
+  },
+  "доля_повтора_всего": 0.8862,
+  "кривая_усвоения": {
+   "доля_нового": {
+    "1": 1.0,
+    "2": 0.8076,
+    "5": 0.571,
+    "9–11": 0.3637,
+    "18–22": 0.2436,
+    "45–55": 0.1554,
+    "90–110": 0.1311,
+    "124–164": 0.1207
+   },
+   "показатель_степени": {
+    "среднее": 0.577,
+    "sd_по_порядкам": 0.0656
+   },
+   "уникальное_к_сумме": 0.1763,
+   "порядков": 200
+  },
+  "разные_тела": {
+   "функций": 70828,
+   "в_семействах_не_меньше": 10,
+   "приложений_на_функцию": {
+    "медиана": 23.0,
+    "кв25": 15.0,
+    "кв75": 49.0,
+    "мин": 10.0,
+    "макс": 148.0,
+    "n": 70828
+   },
+   "тел_на_функцию": {
+    "медиана": 3.0,
+    "кв25": 2.0,
+    "кв75": 6.0,
+    "мин": 1.0,
+    "макс": 118.0,
+    "n": 70828
+   },
+   "два_приложения_одно_тело": 0.6158
+  }
+ },
+ "чувствительность": {
+  "B, T=8": {
+   "методов": 8952071,
+   "единиц": 559241855,
+   "доля_повтора_в_приложении": {
+    "медиана": 0.6243,
+    "кв25": 0.4855,
+    "кв75": 0.7969,
+    "мин": 0.0104,
+    "макс": 1.0,
+    "n": 400
+   },
+   "доля_повтора_всего": 0.6532,
+   "уникального_всего": 0.418,
+   "доля_кода_короче_T": 0.0365
+  },
+  "B, T=32": {
+   "методов": 3577364,
+   "единиц": 476011798,
+   "доля_повтора_в_приложении": {
+    "медиана": 0.5703,
+    "кв25": 0.422,
+    "кв75": 0.7587,
+    "мин": 0.0,
+    "макс": 1.0,
+    "n": 400
+   },
+   "доля_повтора_всего": 0.6105,
+   "уникального_всего": 0.466,
+   "доля_кода_короче_T": 0.1799
+  },
+  "B, T=64": {
+   "методов": 1842164,
+   "единиц": 398623126,
+   "доля_повтора_в_приложении": {
+    "медиана": 0.5185,
+    "кв25": 0.3723,
+    "кв75": 0.713,
+    "мин": 0.0,
+    "макс": 1.0,
+    "n": 400
+   },
+   "доля_повтора_всего": 0.5708,
+   "уникального_всего": 0.5069,
+   "доля_кода_короче_T": 0.3132
+  },
+  "A, T=8": {
+   "методов": 8952071,
+   "единиц": 559241855,
+   "доля_повтора_в_приложении": {
+    "медиана": 0.0894,
+    "кв25": 0.0275,
+    "кв75": 0.6195,
+    "мин": 0.0,
+    "макс": 1.0,
+    "n": 400
+   },
+   "доля_повтора_всего": 0.4226,
+   "уникального_всего": 0.6277,
+   "доля_кода_короче_T": 0.0365
+  },
+  "A, T=32": {
+   "методов": 3577364,
+   "единиц": 476011798,
+   "доля_повтора_в_приложении": {
+    "медиана": 0.0721,
+    "кв25": 0.0192,
+    "кв75": 0.5612,
+    "мин": 0.0,
+    "макс": 1.0,
+    "n": 400
+   },
+   "доля_повтора_всего": 0.3973,
+   "уникального_всего": 0.6521,
+   "доля_кода_короче_T": 0.1799
+  },
+  "A, T=64": {
+   "методов": 1842164,
+   "единиц": 398623126,
+   "доля_повтора_в_приложении": {
+    "медиана": 0.059,
+    "кв25": 0.014,
+    "кв75": 0.4864,
+    "мин": 0.0,
+    "макс": 1.0,
+    "n": 400
+   },
+   "доля_повтора_всего": 0.3771,
+   "уникального_всего": 0.6708,
+   "доля_кода_короче_T": 0.3132
+  }
+ },
+ "машинный_код": {
+  "приложений_с_машинным_кодом": 284,
+  "доля_машинного_в_коде": {
+   "медиана": 0.0047,
+   "кв25": 0.0,
+   "кв75": 0.4813,
+   "мин": 0.0,
+   "макс": 0.9997,
+   "n": 400
+  },
+  "байт_всего": 2956963367,
+  "байт_dex_всего": 2986644300,
+  "точный_повтор_файлов": 0.255,
+  "частые_имена": [
+   {
+    "имя": "libflutter.so",
+    "приложений": 49,
+    "МБ": 559.9
+   },
+   {
+    "имя": "libgodot_android.so",
+    "приложений": 7,
+    "МБ": 469.7
+   },
+   {
+    "имя": "libapp.so",
+    "приложений": 49,
+    "МБ": 439.5
+   },
+   {
+    "имя": "libonnxruntime.so",
+    "приложений": 5,
+    "МБ": 127.7
+   },
+   {
+    "имя": "libtorch_client.so",
+    "приложений": 1,
+    "МБ": 105.7
+   },
+   {
+    "имя": "libgojni.so",
+    "приложений": 3,
+    "МБ": 61.7
+   },
+   {
+    "имя": "libtorch_world.so",
+    "приложений": 1,
+    "МБ": 56.2
+   },
+   {
+    "имя": "libffmpeg.zip.so",
+    "приложений": 2,
+    "МБ": 52.3
+   },
+   {
+    "имя": "libc++_shared.so",
+    "приложений": 21,
+    "МБ": 46.9
+   },
+   {
+    "имя": "libvlc.so",
+    "приложений": 1,
+    "МБ": 45.9
+   },
+   {
+    "имя": "liblitertlm_jni.so",
+    "приложений": 2,
+    "МБ": 44.5
+   },
+   {
+    "имя": "libavcodec.so",
+    "приложений": 4,
+    "МБ": 39.4
+   },
+   {
+    "имя": "libggml-vulkan.so",
+    "приложений": 1,
+    "МБ": 34.9
+   },
+   {
+    "имя": "libreactnative.so",
+    "приложений": 5,
+    "МБ": 33.0
+   },
+   {
+    "имя": "libbindings.so",
+    "приложений": 1,
+    "МБ": 32.8
+   },
+   {
+    "имя": "libsqlcipher.so",
+    "приложений": 11,
+    "МБ": 32.4
+   },
+   {
+    "имя": "libpybundle.so",
+    "приложений": 2,
+    "МБ": 28.7
+   },
+   {
+    "имя": "libjingle_peerconnection_so.so",
+    "приложений": 3,
+    "МБ": 27.3
+   },
+   {
+    "имя": "libllm_inference_engine_jni.so",
+    "приложений": 1,
+    "МБ": 26.4
+   },
+   {
+    "имя": "libpython.zip.so",
+    "приложений": 2,
+    "МБ": 26.0
+   },
+   {
+    "имя": "libmeditate_android.so",
+    "приложений": 1,
+    "МБ": 25.7
+   },
+   {
+    "имя": "libmaplibre.so",
+    "приложений": 2,
+    "МБ": 23.6
+   },
+   {
+    "имя": "libruffle_android.so",
+    "приложений": 1,
+    "МБ": 23.2
+   },
+   {
+    "имя": "libshogi_core.so",
+    "приложений": 1,
+    "МБ": 21.0
+   },
+   {
+    "имя": "libtesseract.so",
+    "приложений": 4,
+    "МБ": 19.0
+   }
+  ]
+ },
+ "размеры_МБ": {
+  "APK": {
+   "медиана": 7.3431,
+   "кв25": 3.3759,
+   "кв75": 21.0588,
+   "мин": 0.0508,
+   "макс": 79.6145,
+   "n": 400
+  },
+  "dex": {
+   "медиана": 4.0884,
+   "кв25": 2.168,
+   "кв75": 8.6096,
+   "мин": 0.0094,
+   "макс": 76.3781,
+   "n": 400
+  },
+  "ресурсы": {
+   "медиана": 1.3408,
+   "кв25": 0.5798,
+   "кв75": 2.3165,
+   "мин": 0.0027,
+   "макс": 48.9846,
+   "n": 400
+  },
+  "assets": {
+   "медиана": 0.0324,
+   "кв25": 0.0033,
+   "кв75": 0.9977,
+   "мин": 0.0,
+   "макс": 72.9003,
+   "n": 400
+  },
+  "прочее": {
+   "медиана": 0.1777,
+   "кв25": 0.1143,
+   "кв75": 0.3018,
+   "мин": 0.0045,
+   "макс": 34.7101,
+   "n": 400
+  }
+ },
+ "лицензии_выборки": {
+  "GPL-3.0-only": 122,
+  "GPL-3.0-or-later": 84,
+  "MIT": 80,
+  "Apache-2.0": 57,
+  "AGPL-3.0-or-later": 15,
+  "AGPL-3.0-only": 14,
+  "GPL-2.0-only": 6,
+  "GPL-2.0-or-later": 4,
+  "BSD-3-Clause": 4,
+  "MPL-2.0": 3,
+  "CC0-1.0": 2,
+  "LGPL-2.1-only": 2,
+  "BSD-2-Clause": 2,
+  "ISC": 1,
+  "EUPL-1.2": 1,
+  "Unlicense": 1,
+  "Zlib": 1,
+  "LGPL-3.0-only": 1
+ },
+ "примеры": {
+  "повтор_своего_кода": [
+   {
+    "приложений": 4,
+    "где": [
+     "chromahub.rhythm.app: Lchromahub/rhythm/app/features/streaming/data/provider/JellyfinApiClient$authenticateByName$1;->invokeSuspend",
+     "com.jksalcedo.librefind: Lja5;->o",
+     "com.lostf1sh.pixelplayeross: Lk87;->invokeSuspend"
+    ],
+    "единиц": 27
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "org.joinmastodon.android: Lorg/joinmastodon/android/model/Poll$Option$$Parcelable;->write",
+     "cc.occm.app: Lorg/joinmastodon/android/model/Poll$Option$$Parcelable;->write"
+    ],
+    "единиц": 45
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "com.nononsenseapps.feeder: Lcom/nononsenseapps/feeder/openai/a;->invoke",
+     "org.sunsetware.phocid: Lorg/sunsetware/phocid/ui/views/player/PlayerScreenKt$$ExternalSyntheticLambda0;->invoke",
+     "com.tamimarafat.ferngeist: Lio/ktor/client/plugins/cache/storage/a;->invoke"
+    ],
+    "единиц": 22
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "org.jellyfin.androidtv: Lorg/jellyfin/sdk/model/api/ProfileCondition;->toString",
+     "dev.jdtech.jellyfin: Lorg/jellyfin/sdk/model/api/ProfileCondition;->toString"
+    ],
+    "единиц": 46
+   },
+   {
+    "приложений": 6,
+    "где": [
+     "com.nononsenseapps.feeder: Lcom/nononsenseapps/feeder/ui/compose/material3/SwipeableStateKt;->getOffset",
+     "com.github.enteraname74.soulsearching: Lt57;->h",
+     "com.quantum_prof.phantalandwaittimes: Landroidx/compose/material/SwipeableKt;->getOffset"
+    ],
+    "единиц": 48
+   },
+   {
+    "приложений": 39,
+    "где": [
+     "dev.davidv.translator: Ldev/davidv/translator/ui/components/DisplayRect;->equals",
+     "io.github.mkckr0.audio_share_app: Landroidx/compose/foundation/text/selection/TextSelectionColors;->equals",
+     "com.itsfrz.tictactoe: LN/c0;->equals"
+    ],
+    "единиц": 35
+   },
+   {
+    "приложений": 5,
+    "где": [
+     "com.rk.xededitor: Lcom/rk/color/ColorPickerKt$$ExternalSyntheticLambda3;->invoke",
+     "com.anysoftkeyboard.janus: Landroidx/compose/ui/window/AndroidPopup_androidKt$$ExternalSyntheticLambda7;->invoke",
+     "rs.ruffle: Landroidx/compose/ui/window/AndroidPopup_androidKt$$ExternalSyntheticLambda7;->invoke"
+    ],
+    "единиц": 28
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "com.fsck.k9: Lcom/fsck/k9/preferences/ValidatedSettings$Identity;->equals",
+     "com.a10miaomiao.bilimiao: Lcn/a10miaomiao/bilimiao/compose/common/navigation/BilibiliNavigation$SimpleUri;->equals"
+    ],
+    "единиц": 57
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "io.github.rumcajs.offlinewebsearch: Lio/github/rumcajs/offlinewebsearch/ui/components/SourceSearchBarKt$$ExternalSyntheticLambda2;->invoke",
+     "com.greenart7c3.citrine: Lcom/greenart7c3/citrine/ui/components/TextSpinnerKt$$ExternalSyntheticLambda10;->invoke"
+    ],
+    "единиц": 26
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "com.greenart7c3.citrine: Lcom/vitorpamplona/quartz/nip01Core/relay/client/accessories/NostrClientCountExtKt$count$1;->invokeSuspend",
+     "de.hexenwoche.audiolex: Lde/hexenwoche/audiolex/BackupKt$exportBackup$1;->invokeSuspend"
+    ],
+    "единиц": 22
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "com.rk.xededitor: Lcom/rk/settings/extension/ExtensionActionButtonsKt$$ExternalSyntheticLambda15;->invoke",
+     "adb.captain: Ladb/captain/ui/theme/ExpressiveProgress$$ExternalSyntheticLambda6;->invoke"
+    ],
+    "единиц": 22
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "org.jellyfin.androidtv: Lorg/jellyfin/sdk/model/api/ValidatePathDto;-><init>",
+     "dev.jdtech.jellyfin: Lorg/jellyfin/sdk/model/api/ValidatePathDto;-><init>"
+    ],
+    "единиц": 40
+   },
+   {
+    "приложений": 16,
+    "где": [
+     "org.secuso.privacyfriendlytodolist: Lorg/secuso/privacyfriendlytodolist/model/database/dao/IdNameTuple;->copy$default",
+     "com.pebblerecorder.app: Lcom/pebblerecorder/app/connectivity/WebhookServer$Response;->copy$default",
+     "me.trion.whispertype: Lme/trion/whispertype/ime/EmojiReplacement;->copy$default"
+    ],
+    "единиц": 17
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "org.jellyfin.androidtv: Lorg/jellyfin/sdk/model/api/request/GetSimilarAlbumsRequest;-><init>",
+     "dev.jdtech.jellyfin: Lorg/jellyfin/sdk/model/api/request/GetSimilarAlbumsRequest;-><init>"
+    ],
+    "единиц": 25
+   },
+   {
+    "приложений": 9,
+    "где": [
+     "org.nsh07.pomodoro: Lorg/nsh07/pomodoro/ui/Screen$Timer;-><clinit>",
+     "com.vayunmathur.weather: Lcom/vayunmathur/weather/Route$Settings;-><clinit>",
+     "com.erfangholami.solidshare: Lc75;-><clinit>"
+    ],
+    "единиц": 22
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "net.i2p.android.router: Lnet/i2p/i2ptunnel/I2PTunnelHTTPServer;->addEntry",
+     "org.atalk.android: Lorg/bouncycastle/jsse/provider/DisabledAlgorithmConstraints;->addConstraint"
+    ],
+    "единиц": 21
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "fr.jnda.android.system.smsscheduler: Lfr/jnda/android/system/smsscheduler/databinding/DialogTemplateEditBinding;->inflate",
+     "dev.n4n5.sms2call: Ldev/n4n5/sms2call/databinding/EditCallInfoBinding;->inflate"
+    ],
+    "единиц": 18
+   },
+   {
+    "приложений": 4,
+    "где": [
+     "org.nsh07.pomodoro: Lorg/nsh07/pomodoro/ui/settingsScreen/screens/SocialLink;->hashCode",
+     "com.keithvassallo.ncmediaprovider: Ljr0;->hashCode",
+     "ch.protonvpn.android.reproducible: Lme/proton/core/auth/presentation/compose/sso/o1;->hashCode"
+    ],
+    "единиц": 18
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "com.chess.clock: Lcom/chess/clock/activities/AppSettingsActivity;->onOptionsItemSelected",
+     "com.cg.lrceditor: Lcom/cg/lrceditor/AboutActivity;->onOptionsItemSelected",
+     "dev.appstract.iconpack: Lcandybar/lib/activities/CandyBarWallpaperActivity;->onOptionsItemSelected"
+    ],
+    "единиц": 19
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "org.jellyfin.androidtv: Lorg/jellyfin/sdk/model/api/LibraryUpdateInfo;->copy",
+     "dev.jdtech.jellyfin: Lorg/jellyfin/sdk/model/api/LibraryUpdateInfo;->copy"
+    ],
+    "единиц": 24
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "org.jellyfin.androidtv: Lorg/jellyfin/sdk/model/api/UserConfiguration$$serializer;-><clinit>",
+     "dev.jdtech.jellyfin: Lorg/jellyfin/sdk/model/api/UserConfiguration$$serializer;-><clinit>"
+    ],
+    "единиц": 101
+   },
+   {
+    "приложений": 15,
+    "где": [
+     "com.fsck.k9: Lcom/fsck/k9/mailstore/LocalFolder$12;->get",
+     "ch.protonvpn.android.reproducible: Lsm8;->e",
+     "biz.binarysolutions.weatherusa: Lcom/bumptech/glide/manager/u;->a"
+    ],
+    "единиц": 32
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "de.sesu8642.feudaltactics: Lde/sesu8642/feudaltactics/menu/common/ui/DialogWithButtonGroup;->show",
+     "paper.loop: Lcom/badlogic/gdx/scenes/scene2d/ui/Dialog;->show",
+     "com.agateau.tinywheels.android: Lcom/badlogic/gdx/scenes/scene2d/ui/Dialog;->show"
+    ],
+    "единиц": 62
+   },
+   {
+    "приложений": 4,
+    "где": [
+     "com.quantum_prof.phantalandwaittimes: Lcom/quantum_prof/phantalandwaittimes/MainActivityKt$$ExternalSyntheticLambda6;->invoke",
+     "com.floflacards.app: Lcom/floflacards/app/presentation/component/FlashcardHeaderKt$$ExternalSyntheticLambda0;->invoke",
+     "com.iwadjp.pixeltagdrawer: Landroidx/compose/material3/AppBarKt$$ExternalSyntheticLambda0;->invoke"
+    ],
+    "единиц": 32
+   },
+   {
+    "приложений": 5,
+    "где": [
+     "org.emunix.insteadlauncher: Lorg/emunix/insteadlauncher/services/InstallGame;->generatedComponent",
+     "com.craftworks.music: Lcom/craftworks/music/player/ChoraMediaLibraryService;->a",
+     "app.simple.felicity: Lapp/simple/felicity/dialogs/app/Hilt_AudioInformation;->generatedComponent"
+    ],
+    "единиц": 32
+   },
+   {
+    "приложений": 27,
+    "где": [
+     "com.quantum_prof.phantalandwaittimes: Landroidx/compose/material/ripple/RippleHostMap;-><init>",
+     "com.iwadjp.pixeltagdrawer: Lcom/iwadjp/pixeltagdrawer/ui/TagPageScrollStates;-><init>",
+     "com.baldo.babymonito: Landroidx/compose/material/ripple/RippleHostMap;-><init>"
+    ],
+    "единиц": 22
+   },
+   {
+    "приложений": 6,
+    "где": [
+     "biz.binarysolutions.weatherusa: Lz1/i$g;->b",
+     "com.cheogram.android: Lcom/cheogram/android/ColorResourcesTableCreator$ResTable;->writeTo",
+     "net.canvoki.vokibot: Lcom/google/android/material/color/ColorResourcesTableCreator$ResTable;->writeTo"
+    ],
+    "единиц": 42
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "org.jellyfin.androidtv: Lorg/jellyfin/sdk/model/api/request/GetLatestMediaRequest;->toString",
+     "dev.jdtech.jellyfin: Lorg/jellyfin/sdk/model/api/request/GetLatestMediaRequest;->toString"
+    ],
+    "единиц": 116
+   },
+   {
+    "приложений": 4,
+    "где": [
+     "org.nsh07.pomodoro: Lorg/nsh07/pomodoro/ui/statsScreen/viewModel/StatsViewModel$1;->invoke",
+     "ch.protonvpn.android.reproducible: Lui9;->invoke",
+     "app.simple.felicity: Lapp/simple/felicity/viewmodels/panels/PlayingQueueViewModel$observeQueue$1;->invoke"
+    ],
+    "единиц": 52
+   },
+   {
+    "приложений": 18,
+    "где": [
+     "com.quantum_prof.phantalandwaittimes: Lcom/quantum_prof/phantalandwaittimes/MainActivityKt;->WaitTimeContent$lambda$26",
+     "com.baldo.babymonito: Lcom/baldo/babymonito/feature/settings/ui/SettingsProfileScreenKt;->ProfileForm$lambda$10",
+     "io.github.drumber.kitsune: Lio/github/drumber/kitsune/ui/onboarding/pages/LoginPageKt;->LoginPage$lambda$5"
+    ],
+    "единиц": 25
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "dev.bg.jetbird: Ldev/bg/jetbird/ui/components/SettingsKt$$ExternalSyntheticLambda15;-><init>",
+     "com.jjrapps.bebeagua: Lya2;-><init>"
+    ],
+    "единиц": 16
+   },
+   {
+    "приложений": 12,
+    "где": [
+     "chromahub.rhythm.app: Lchromahub/rhythm/app/shared/data/model/AutoEQProfile;->equals",
+     "com.a10miaomiao.bilimiao: Lcom/a10miaomiao/bilimiao/comm/entity/home/RecommendCardInfo$ThreePointV2Info;->equals",
+     "io.github.drumber.kitsune: Lio/github/drumber/kitsune/preference/CategoryPrefWrapper;->equals"
+    ],
+    "единиц": 57
+   },
+   {
+    "приложений": 13,
+    "где": [
+     "com.vayunmathur.office: Lcom/vayunmathur/office/ui/CommentDialogKt$$ExternalSyntheticLambda5;->invoke",
+     "com.eden.alarmplus: Lw9;->i",
+     "io.github.omegadestroyer.pairfree: Lrs0;->g"
+    ],
+    "единиц": 52
+   },
+   {
+    "приложений": 6,
+    "где": [
+     "com.anysoftkeyboard.janus: Landroidx/compose/animation/EnterExitTransitionKt$$ExternalSyntheticLambda0;->init",
+     "rs.ruffle: Landroidx/compose/animation/EnterExitTransitionKt$$ExternalSyntheticLambda1;->init",
+     "de.hexenwoche.audiolex: Lde/hexenwoche/audiolex/EigeneAufnahmenScreenKt$EigeneAufnahmenScreen$5$$ExternalSyntheticLambda0;->invoke"
+    ],
+    "единиц": 19
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "com.nononsenseapps.feeder: Ld74;->invoke",
+     "org.sunsetware.phocid: Lorg/sunsetware/phocid/ui/components/OverflowMenuKt$$ExternalSyntheticLambda0;->invoke"
+    ],
+    "единиц": 32
+   },
+   {
+    "приложений": 16,
+    "где": [
+     "com.nononsenseapps.feeder: Lcom/nononsenseapps/feeder/ui/compose/material3/NavigationDrawerKt;->NavigationDrawerItem$lambda$2",
+     "com.baldo.babymonito: Landroidx/compose/material3/NavigationDrawerKt;->NavigationDrawerItem$lambda$65",
+     "net.canvoki.vokibot: Landroidx/compose/material3/NavigationDrawerKt;->NavigationDrawerItem$lambda$65"
+    ],
+    "единиц": 31
+   },
+   {
+    "приложений": 112,
+    "где": [
+     "com.nononsenseapps.feeder: Lcom/nononsenseapps/feeder/ui/compose/material3/Strings;->equals-impl",
+     "org.woheller69.eggtimer: Lkotlin/UInt;->equals-impl",
+     "de.drmaxnix.futharkboard: Lkotlin/UInt;->equals-impl"
+    ],
+    "единиц": 17
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "com.rk.xededitor: Lcom/rk/settings/runners/RunnerSettingsKt$$ExternalSyntheticLambda10;-><init>",
+     "spam.blocker: Lqm1;-><init>"
+    ],
+    "единиц": 32
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "org.jellyfin.androidtv: Lorg/jellyfin/sdk/model/extensions/PairExtensionsKt;->toNameGuidPair",
+     "dev.jdtech.jellyfin: Lorg/jellyfin/sdk/model/extensions/PairExtensionsKt;->toNameGuidPair"
+    ],
+    "единиц": 17
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "org.jellyfin.androidtv: Lorg/jellyfin/sdk/model/api/request/GetItemImageByIndexRequest;->equals",
+     "dev.jdtech.jellyfin: Lorg/jellyfin/sdk/model/api/request/GetItemImageByIndexRequest;->equals"
+    ],
+    "единиц": 188
+   }
+  ],
+  "разные_корни": [
+   {
+    "приложений": 16,
+    "где": [
+     "io.github.mkckr0.audio_share_app: Lcom/google/protobuf/LongArrayList;->addLong",
+     "com.baldo.babymonito: Landroidx/datastore/preferences/protobuf/LongArrayList;->addLong",
+     "net.canvoki.vokibot: Landroidx/datastore/preferences/protobuf/LongArrayList;->addLong"
+    ],
+    "единиц": 35
+   },
+   {
+    "приложений": 57,
+    "где": [
+     "com.baldo.babymonito: Landroidx/viewpager/widget/ViewPager;->isDecorView",
+     "com.samebits.beacon.locator: Landroidx/viewpager/widget/ViewPager;->isDecorView",
+     "org.secuso.privacyfriendlytodolist: Landroidx/viewpager/widget/ViewPager;->isDecorView"
+    ],
+    "единиц": 16
+   },
+   {
+    "приложений": 99,
+    "где": [
+     "com.samebits.beacon.locator: Landroidx/core/graphics/drawable/WrappedDrawableApi14;->updateTint",
+     "org.woheller69.eggtimer: Landroidx/core/graphics/drawable/WrappedDrawableApi14;->updateTint",
+     "de.drmaxnix.futharkboard: Landroidx/core/graphics/drawable/WrappedDrawableApi14;->updateTint"
+    ],
+    "единиц": 57
+   },
+   {
+    "приложений": 10,
+    "где": [
+     "com.vladpen.cams: Landroidx/collection/LruCache;->resize",
+     "com.edward.studytracker: Landroidx/collection/LruCache;->resize",
+     "com.cliambrown.pilltime: Landroidx/collection/LruCache;->resize"
+    ],
+    "единиц": 29
+   },
+   {
+    "приложений": 4,
+    "где": [
+     "io.github.mkckr0.audio_share_app: Lorg/slf4j/Logger$-CC;->$default$minIntrinsicWidth",
+     "com.junkfood.seal: Landroidx/compose/ui/Modifier$-CC;->$default$minIntrinsicWidth",
+     "io.github.udonnko.cliprecorder: Lp1/w;->i"
+    ],
+    "единиц": 31
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "com.greenart7c3.citrine: Lcom/google/crypto/tink/shaded/protobuf/BinaryWriter$UnsafeHeapWriter;->writeVarint64TenBytes",
+     "de.monde_diplomatique.android.app.free: Landroidx/datastore/preferences/protobuf/BinaryWriter$UnsafeHeapWriter;->writeVarint64TenBytes"
+    ],
+    "единиц": 190
+   },
+   {
+    "приложений": 99,
+    "где": [
+     "ch.protonvpn.android.reproducible: Ly15;->toArray",
+     "net.retiolus.osm2gmaps: Lxx0;->toArray",
+     "io.github.ukpratik.seniorpath: Le61;->toArray"
+    ],
+    "единиц": 42
+   },
+   {
+    "приложений": 49,
+    "где": [
+     "io.github.ukpratik.seniorpath: Lxa1;->d",
+     "de.godisch.potillus: Lch1;->d",
+     "com.fsck.k9: Landroidx/datastore/preferences/protobuf/MessageSetSchema;->getSerializedSize"
+    ],
+    "единиц": 60
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "de.monde_diplomatique.android.app.free: Landroidx/datastore/preferences/protobuf/FieldType;-><clinit>",
+     "com.github.umer0586.droidpad: Landroidx/datastore/preferences/protobuf/FieldType;-><clinit>",
+     "de.tu_darmstadt.seemoo.nfcgate: Lcom/google/protobuf/FieldType;-><clinit>"
+    ],
+    "единиц": 1086
+   },
+   {
+    "приложений": 17,
+    "где": [
+     "ch.protonvpn.android.reproducible: Lx97;-><init>",
+     "com.itsfrz.tictactoe: Lr2/i;-><init>",
+     "com.kim.oraclemarie: Loh1;-><init>"
+    ],
+    "единиц": 17
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "org.navitproject.navit: Landroid/support/v4/content/res/ResourcesCompat;->getColorStateList",
+     "com.maxistar.textpad: Landroidx/core/content/res/ResourcesCompat;->getColorStateList",
+     "org.secuso.privacyfriendlypin: Landroidx/core/content/res/ResourcesCompat;->getColorStateList"
+    ],
+    "единиц": 16
+   },
+   {
+    "приложений": 58,
+    "где": [
+     "ch.protonvpn.android.reproducible: Llb7;->l",
+     "com.eden.alarmplus: Lgh;->j",
+     "com.github.enteraname74.soulsearching: Lek0;->g"
+    ],
+    "единиц": 47
+   },
+   {
+    "приложений": 57,
+    "где": [
+     "com.samebits.beacon.locator: Landroidx/recyclerview/widget/GridLayoutManager;-><init>",
+     "org.woheller69.eggtimer: Landroidx/recyclerview/widget/GridLayoutManager;-><init>",
+     "de.drmaxnix.futharkboard: Landroidx/recyclerview/widget/GridLayoutManager;-><init>"
+    ],
+    "единиц": 41
+   },
+   {
+    "приложений": 6,
+    "где": [
+     "com.best.deskclock: Lc9;-><init>",
+     "com.aistra.hail: Lwe;-><init>",
+     "com.librecrate.app: LD0/b;-><init>"
+    ],
+    "единиц": 116
+   },
+   {
+    "приложений": 13,
+    "где": [
+     "com.baldo.babymonito: Landroidx/compose/material3/ModalBottomSheetDialogWrapper$PredictiveBackOnBackPressedCallback;->handleOnBackCancelled",
+     "io.github.rumcajs.offlinewebsearch: Landroidx/compose/material3/ModalBottomSheetDialogWrapper$PredictiveBackOnBackPressedCallback;->handleOnBackCancelled",
+     "com.floflacards.app: Lcoil/disk/DiskLruCache;->launchCleanup"
+    ],
+    "единиц": 18
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "de.georgsieber.ballbreak: Landroidx/core/view/MenuItemCompat;->getIconTintMode",
+     "com.jacquesb.planetario_a: Landroidx/core/view/MenuItemCompat;->getIconTintMode",
+     "de.wellenvogel.bonjourbrowser: Landroid/support/v4/view/MenuItemCompat;->getIconTintMode"
+    ],
+    "единиц": 24
+   },
+   {
+    "приложений": 43,
+    "где": [
+     "ch.protonvpn.android.reproducible: Lny2;-><clinit>",
+     "io.github.ukpratik.seniorpath: Lvd0;-><clinit>",
+     "com.erfangholami.solidshare: Lcz1;-><clinit>"
+    ],
+    "единиц": 853
+   },
+   {
+    "приложений": 5,
+    "где": [
+     "com.greenart7c3.citrine: Lcoil3/util/Collections_jvmCommonKt;->toImmutableList",
+     "io.github.rumcajs.offlinewebsearch: Lcoil/util/-Collections;->toImmutableList",
+     "com.floflacards.app: Lcoil/util/-Collections;->toImmutableList"
+    ],
+    "единиц": 37
+   },
+   {
+    "приложений": 17,
+    "где": [
+     "com.eden.alarmplus: Lkj0;->c",
+     "com.github.enteraname74.soulsearching: Llm1;->c",
+     "com.keithvassallo.ncmediaprovider: Lzt;->c"
+    ],
+    "единиц": 146
+   },
+   {
+    "приложений": 25,
+    "где": [
+     "dev.henriquecouto.calsync: Landroidx/datastore/preferences/protobuf/h0;->equals",
+     "com.resurrect.lrc_r: Landroidx/datastore/preferences/protobuf/i0;->equals",
+     "org.pinpoint: Landroidx/datastore/preferences/protobuf/h0;->equals"
+    ],
+    "единиц": 95
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "io.github.drumber.kitsune: Landroidx/glance/appwidget/protobuf/IntArrayList;->add",
+     "org.atalk.android: Ltd1;->add"
+    ],
+    "единиц": 81
+   },
+   {
+    "приложений": 51,
+    "где": [
+     "com.samebits.beacon.locator: Landroidx/appcompat/widget/ActionBarContextView;->onDetachedFromWindow",
+     "org.woheller69.eggtimer: Landroidx/appcompat/widget/ActionBarContextView;->onDetachedFromWindow",
+     "de.drmaxnix.futharkboard: Landroidx/appcompat/widget/ActionBarContextView;->onDetachedFromWindow"
+    ],
+    "единиц": 18
+   },
+   {
+    "приложений": 8,
+    "где": [
+     "com.baldo.babymonito: Landroidx/datastore/preferences/protobuf/Utf8$UnsafeProcessor;->partialIsValidUtf8",
+     "ch.nilsgrob.android.bluemoon: Lcom/google/crypto/tink/shaded/protobuf/Utf8$UnsafeProcessor;->partialIsValidUtf8",
+     "com.pebblerecorder.app: Landroidx/datastore/preferences/protobuf/Utf8$UnsafeProcessor;->partialIsValidUtf8"
+    ],
+    "единиц": 197
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "org.nsh07.wikireader: Lretrofit2/Retrofit;->getValue",
+     "com.geecee.escapelauncher: Landroidx/lifecycle/y0;->getValue"
+    ],
+    "единиц": 88
+   },
+   {
+    "приложений": 4,
+    "где": [
+     "net.canvoki.vokibot: Landroidx/compose/foundation/gestures/b;->k",
+     "com.openjump.app: Lp6;->g",
+     "net.gsantner.markor: Lorg/apache/commons/io/function/IOConsumer$-CC;->m"
+    ],
+    "единиц": 19
+   },
+   {
+    "приложений": 46,
+    "где": [
+     "ch.protonvpn.android.reproducible: Lxs5;->n",
+     "com.github.enteraname74.soulsearching: Lzr1;->J",
+     "com.erfangholami.solidshare: Lfv0;->m"
+    ],
+    "единиц": 39
+   },
+   {
+    "приложений": 15,
+    "где": [
+     "com.samebits.beacon.locator: Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout;->onMeasure",
+     "top.donmor.tiddloid: Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout;->onMeasure",
+     "de.c3nav.droid: Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout;->onMeasure"
+    ],
+    "единиц": 98
+   },
+   {
+    "приложений": 30,
+    "где": [
+     "ch.protonvpn.android.reproducible: Lme/proton/android/payment/capability/model/HttpResponse;->equals",
+     "io.github.ukpratik.seniorpath: Lyu0;->equals",
+     "com.github.enteraname74.soulsearching: Lho0;->equals"
+    ],
+    "единиц": 31
+   },
+   {
+    "приложений": 26,
+    "где": [
+     "com.itsfrz.tictactoe: LF/c0;->u",
+     "eu.frigo.dispensa: Lg8/b;->i",
+     "io.github.h3yk0.cryo: Lb1/i0;->v"
+    ],
+    "единиц": 43
+   },
+   {
+    "приложений": 64,
+    "где": [
+     "com.baldo.babymonito: Landroidx/core/text/BidiFormatter$DirectionalityEstimator;->getEntryDir",
+     "de.drmaxnix.futharkboard: Landroidx/core/text/BidiFormatter$DirectionalityEstimator;->getEntryDir",
+     "com.vladpen.cams: Landroidx/core/text/BidiFormatter$DirectionalityEstimator;->getEntryDir"
+    ],
+    "единиц": 114
+   },
+   {
+    "приложений": 31,
+    "где": [
+     "org.woheller69.eggtimer: Landroidx/viewpager/widget/ViewPager;->addNewItem",
+     "de.drmaxnix.futharkboard: Landroidx/viewpager/widget/ViewPager;->addNewItem",
+     "org.secuso.privacyfriendlyrecknoningskills: Landroidx/viewpager/widget/ViewPager;->addNewItem"
+    ],
+    "единиц": 46
+   },
+   {
+    "приложений": 26,
+    "где": [
+     "org.woheller69.eggtimer: Landroidx/appcompat/graphics/drawable/StateListDrawableCompat;->onStateChange",
+     "de.drmaxnix.futharkboard: Landroidx/appcompat/graphics/drawable/StateListDrawableCompat;->onStateChange",
+     "org.secuso.privacyfriendlyrecknoningskills: Landroidx/appcompat/graphics/drawable/StateListDrawableCompat;->onStateChange"
+    ],
+    "единиц": 33
+   },
+   {
+    "приложений": 8,
+    "где": [
+     "com.katsuyamaki.DroidOSFOSSLauncher: Landroidx/collection/SimpleArrayMap;->indexOfKey",
+     "cloud.valetudo.companion: Landroidx/collection/SimpleArrayMap;->indexOfKey",
+     "infrared.tilematch: Landroidx/compose/ui/text/caches/SimpleArrayMap;->indexOfKey"
+    ],
+    "единиц": 16
+   },
+   {
+    "приложений": 30,
+    "где": [
+     "org.woheller69.eggtimer: Landroidx/appcompat/app/AlertController;->setButton",
+     "de.drmaxnix.futharkboard: Landroidx/appcompat/app/AlertController;->setButton",
+     "biz.binarysolutions.weatherusa: Landroidx/appcompat/app/AlertController;->k"
+    ],
+    "единиц": 48
+   },
+   {
+    "приложений": 5,
+    "где": [
+     "de.behla.daylight: Lcom/google/common/util/concurrent/a;->r",
+     "org.secuso.privacyfriendlyactivitytracker: Landroidx/test/espresso/core/internal/deps/guava/util/concurrent/AbstractFuture;->clearListeners",
+     "org.inretio.bouncinglogo: Lcom/google/common/util/concurrent/AbstractFuture;->clearListeners"
+    ],
+    "единиц": 21
+   },
+   {
+    "приложений": 22,
+    "где": [
+     "ch.protonvpn.android.reproducible: Lcom/google/accompanist/drawablepainter/DrawablePainter;->f",
+     "com.fsck.k9: Lcom/skydoves/landscapist/DrawablePainter;->applyLayoutDirection",
+     "com.github.enteraname74.soulsearching: Lip1;->f"
+    ],
+    "единиц": 24
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "com.k.todo: Lee1$r;->b",
+     "es.wolfi.app.passman: Lcom/google/gson/internal/bind/TypeAdapters$26;->e",
+     "org.y20k.trackbook: Lyr0;->read"
+    ],
+    "единиц": 184
+   },
+   {
+    "приложений": 7,
+    "где": [
+     "org.woheller69.eggtimer: Landroidx/annotation/InspectableProperty$ValueType;->$values",
+     "biz.binarysolutions.weatherusa: Landroidx/lifecycle/g$a;->a",
+     "com.seeker.seekprivacy: Landroidx/annotation/InspectableProperty$ValueType;->$values"
+    ],
+    "единиц": 39
+   },
+   {
+    "приложений": 72,
+    "где": [
+     "ch.protonvpn.android.reproducible: Ly15;->add",
+     "com.eden.alarmplus: Lho1;->add",
+     "com.github.enteraname74.soulsearching: Lcf3;->add"
+    ],
+    "единиц": 31
+   },
+   {
+    "приложений": 12,
+    "где": [
+     "io.github.mkckr0.audio_share_app: Landroidx/datastore/preferences/protobuf/CodedOutputStream$OutputStreamEncoder;->writeInt32",
+     "dev.davidv.translator: Landroidx/datastore/preferences/protobuf/CodedOutputStream$OutputStreamEncoder;->writeInt32",
+     "info.zverev.ilya.every_door: Landroidx/datastore/preferences/protobuf/l;->w1"
+    ],
+    "единиц": 20
+   }
+  ]
+ }
+}

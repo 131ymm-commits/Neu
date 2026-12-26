@@ -1,0 +1,9 @@
+имя дополнения: строк 433, годных 278
+числа из байтов: входов 1000, прочитано lightcraft 160, craft-anything 310, pdfcraft 310
+римские числа: чисел 632, из них больше 50 000 — 53
+b26dee6f166530393fe0add1b9b213cd49dbde43557c45701eab492060f9a94b  PointsIds.antt
+1e675afb22aa0b8b1c8c58b4a26ba3fe5a0d7fe03cbb5ce3af3a4f72cd5d784d  PointsIdsBroken.antt
+9ee92d9878ca8485589f38b3a1293dd80b0a7590d4af6bfbcb2b5b6362b4bf0c  PointsNumbers.antt
+575c88ee16e829f0cf7a91d2a0189df0c9a115f57253cf4101f19fd938f17d8c  PointsNumbersBroken.antt
+6063c855bab0ca6e192ea43750ef6adb91592db4b9ec4278787338f0e391f905  PointsRoman.antt
+a6c171774896efe7430e07251c33ef96dcb51e911dec78cb9b77a01b76110ea4  PointsRomanBroken.antt

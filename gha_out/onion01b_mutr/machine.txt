@@ -1,0 +1,8 @@
+коммит ea9d8a96f8ef3f1e64c72b30c5860c6e0efb1000
+прогон 51921223547
+model name	: AMD EPYC 9V45 96-Core Processor
+4
+Docker version 29.4.2, build 055a478
+Python 3.13.18
+git version 2.56.1
+2026-12-26T08:23:19Z

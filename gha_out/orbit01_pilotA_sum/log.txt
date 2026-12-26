@@ -1,0 +1,30 @@
+версии: python 3.13.18
+начало: 2026-12-07T14:47:51Z
+GITHUB_SHA=8a18b536f8feb592aec241ed4f493f382fae374a GITHUB_RUN_ID=47846061846
+Model name:                              AMD EPYC 9V45 96-Core Processor
+132e2e61179de6953466371d70eb8b2bdaa244b22366e4f83fdafe24bc58b10e  experiments/2026-12-07_ORBIT-01/pilot_summary.py
+ff933877da524e0d463327a8e41acebb9ca5ca321629d51b74d42bd6655b68d2  experiments/2026-12-07_ORBIT-01/choose_hp.py
+3c9cc1b7ff56e34046d904db6f7061a0d73069cdc3a7564863d30922084d70a9  experiments/2026-12-07_ORBIT-01/make_plan.py
+сводка: условий 8, прогонов 2220 -> /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_sum/pilotA_summary.json, /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_sum/pilotA_summary.md
+  iso_l1       лучший s0.2_a0.0003     край: нет
+  iso_l0.25    лучший s0.1_a0.0001     край: нет
+  iso_l4       лучший s0.05_a3e-05     край: нет
+  diag_l1      лучший s0.2_a0.0003     край: нет
+  tanh_l1      лучший s0.05_a0.0001    край: нет
+  smg_l1       лучший s0.03_a3e-06     край: нет
+  mult_l1      лучший s0.1_a0.0003     край: sigma: нижний край
+  norm_l1      лучший s0.4_a0.001      край: нет
+pilot_summary.py pilotA: код 0
+diag_l1      sigma 0.2     alpha 0.0003  среднее    -179.4  край: нет
+iso_l0.25    sigma 0.1     alpha 0.0001  среднее    -168.7  край: нет
+iso_l1       sigma 0.2     alpha 0.0003  среднее    -175.1  край: нет
+iso_l4       sigma 0.05    alpha 3e-05   среднее    -198.2  край: нет
+mult_l1      sigma 0.1     alpha 0.0003  среднее    -439.0  край: sigma: нижний край  -> продление
+norm_l1      sigma 0.4     alpha 0.001   среднее    -361.6  край: нет
+smg_l1       sigma 0.03    alpha 3e-06   среднее    -160.6  край: нет
+tanh_l1      sigma 0.05    alpha 0.0001  среднее    -172.7  край: нет
+продление нужно: True ; новых клеток: 5
+choose_hp.py: код 0
+сверка счётов: общих прогонов 2217; совпало 1108, остановлено правкой раньше 2, расходятся 1107; частей на том же процессоре 4 из 12 -> /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_sum/core_compare.json
+compare_cores.py: код 0 (описательная сверка, на итог задания не влияет)
+конец: 2026-12-07T14:47:51Z

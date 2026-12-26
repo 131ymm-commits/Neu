@@ -1,0 +1,18 @@
+//! Тело по образцу vectorcraft, crates/plugins/src/manifest.rs: знаки перечислены сравнениями.
+
+#![targets("x86_64-linux")]
+#![total]
+
+pub fn valid_id(id: &[u8]) -> bool
+    ensures { result ≡ specs.valid_id id.now }
+{
+    if id.len() < 1 || id.len() > 64 {
+        return false;
+    }
+    for &b in id {
+        if !(b.is_ascii_alphanumeric() || b == b'.' || b == b'_' || b == b'-') {
+            return false;
+        }
+    }
+    true
+}

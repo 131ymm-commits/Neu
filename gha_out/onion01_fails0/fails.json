@@ -1,0 +1,214 @@
+{
+ "claude-haiku-5-5 scratch-jtbl-r1": {
+  "фаза": "scratch",
+  "ветвь": null,
+  "конец": "модель закончила",
+  "не прошло": 65,
+  "виды": {
+   "combo-dokuwiki-truncate": 1,
+   "out-dokuwiki": 1,
+   "gen-array-r-cols": 2,
+   "gen-jsonl-dt": 1,
+   "gen-array-plain-cols": 9,
+   "rotate-jsonl": 1,
+   "wrap-cols-bare": 1,
+   "gen-array-plain": 4,
+   "gen-jsonl-plain-cols": 5,
+   "gen-obj-q-cols": 1,
+   "gen-jsonl-plain": 4,
+   "gen-jsonl-d-cols": 1,
+   "gen-jsonl-t-cols": 1,
+   "rotate-empty-array": 1,
+   "err-quiet-empty": 1,
+   "gen-array-d": 1,
+   "gen-obj-dn": 1,
+   "out-fancy-wrap": 1,
+   "gen-jsonl-Hn": 1,
+   "gen-jsonl-d": 1,
+   "rotate-cols-30-long": 1,
+   "out-fancy-long-key": 1,
+   "gen-array-q-cols": 1,
+   "out-markdown-newline": 1,
+   "gen-jsonl-dn": 1,
+   "rotate-nested": 1,
+   "gen-obj-f-cols": 1,
+   "rotate-scalars": 1,
+   "wrap-cols-zero": 1,
+   "gen-array-nd": 1,
+   "gen-array-nm": 1,
+   "gen-array-nr": 1,
+   "gen-array-r": 1,
+   "wrap-markdown-truncate": 1,
+   "gen-array-f": 1,
+   "gen-array-mr": 1,
+   "gen-array-rd": 1,
+   "gen-obj-r": 1,
+   "gen-obj-dm": 1,
+   "gen-array-tq": 1,
+   "wrap-truncate-nested": 1,
+   "err-spaces-only": 1,
+   "gen-array-rH": 1,
+   "err-empty-stdin": 1,
+   "wrap-cols-20": 1,
+   "combo-html-no-wrap": 1
+  },
+  "случаи": [
+   {
+    "id": "060",
+    "вид": "combo-dokuwiki-truncate",
+    "вызов": "$ jtbl.py -d -t  < STDIN\n--- STDIN\n[{\"id\": 1, \"text\": \"lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet \"}, {\"id\": 2, \"text\": \"short\"}]\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "^   id ^ text                                                                                                        ^\n|    1 | lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet |\n|    2 | short                                                                                                       |\n",
+    "вышло": "^ id   ^ text                                                                                                         ^\n| 1    | lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet  |\n| 2    | short                                                                                                        |\n",
+    "ошибка": ""
+   },
+   {
+    "id": "025",
+    "вид": "out-dokuwiki",
+    "вызов": "$ jtbl.py -d  < STDIN\n--- STDIN\n[{\"id\": 1, \"name\": \"alpha\"}, {\"id\": 2, \"name\": \"beta\"}, {\"id\": 3, \"name\": \"gamma\"}]\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "^   id ^ name   ^\n|    1 | alpha  |\n|    2 | beta   |\n|    3 | gamma  |\n",
+    "вышло": "^ id   ^ name   ^\n| 1    | alpha  |\n| 2    | beta   |\n| 3    | gamma  |\n",
+    "ошибка": ""
+   },
+   {
+    "id": "121",
+    "вид": "gen-array-r-cols",
+    "вызов": "$ jtbl.py -r --cols=10  < STDIN\n--- STDIN\n[{\"long_key_name_here\": [null, 27021], \"ok\": \"42 gamma row x alpha beta x p\\tq a b c 東京 42\", \"score\": null, \"city\": \"\", \"tags\": null}, {\"long_key_name_here\": true, \"score\": 50739, \"city\": 15563}]\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "item: 0\n──────────\nlong  [Non\n_key  e, 2\n_nam  7021\ne_he  ]\nre\nok    42 g\n      amma\n       row\n       x a\n      lpha\n       bet\n      a x\n      p\tq\n      a b\n      c 東京\n       42\nscor\ne\ncity\ntags\n\nitem: 1\n──────────\nlong  True\n_key\n_nam\ne_he\nre\nscor  5073\ne     9\ncity  1556\n      3\n\n",
+    "вышло": "item: 0\n──────────\nlong_key_name_here  [Non\n                    e, 2\n                    7021\n                    ]\nok                  42 g\n                    amma\n                     row\n                     x a\n                    lpha\n                     bet\n                    a x \n                    p\tq \n                    a b \n                    c 東京\n                     42\nscore               \ncity                \ntags                \n\nitem: 1\n──────────\nlong_key_name_here  True\nok                  \nscore               5073\n                    9\ncity                1556\n                    3\ntags                \n\n",
+    "ошибка": ""
+   },
+   {
+    "id": "080",
+    "вид": "gen-jsonl-dt",
+    "вызов": "$ jtbl.py -d -t  < STDIN\n--- STDIN\n{\"ünï\": 27539}\n",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "^   ünï ^\n| 27539 |\n",
+    "вышло": "^ ünï   ^\n| 27539 |\n",
+    "ошибка": ""
+   },
+   {
+    "id": "245",
+    "вид": "gen-array-plain-cols",
+    "вызов": "$ jtbl.py --cols=10  < STDIN\n--- STDIN\n[{\"note\": \"gamma\", \"name\": {\"name\": 31378}, \"city\": 57748, \"tags\": 4.0, \"id\": null}]\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "╒════════╤════════╤════════╤════════╤══════╕\n│ note   │ name   │ city   │   tags │ id   │\n╞════════╪════════╪════════╪════════╪══════╡\n│ gamm   │ {'na   │ 5774   │    4.0 │      │\n│ a      │ me':   │ 8      │        │      │\n│        │  313   │        │        │      │\n│        │ 78}    │        │        │      │\n╘════════╧════════╧════════╧════════╧══════╛\n",
+    "вышло": "╒════════╤═════════════════╤════════╤════════╤══════╕\n│ note   │ name            │   city │   tags │ id   │\n╞════════╪═════════════════╪════════╪════════╪══════╡\n│ gamma  │ {'name': 31378} │  57748 │    4.0 │      │\n╘════════╧═════════════════╧════════╧════════╧══════╛\n",
+    "ошибка": ""
+   },
+   {
+    "id": "161",
+    "вид": "gen-array-plain-cols",
+    "вызов": "$ jtbl.py --cols=10  < STDIN\n--- STDIN\n[{\"score\": \"gamma\", \"city\": \"\"}, {\"tags\": true, \"score\": false}]\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "╒════════╤════════╤════════╕\n│ scor   │ city   │ tags   │\n│ e      │        │        │\n╞════════╪════════╪════════╡\n│ gamm   │        │        │\n│ a      │        │        │\n├────────┼────────┼────────┤\n│ Fals   │        │ True   │\n│ e      │        │        │\n╘════════╧════════╧════════╛\n",
+    "вышло": "╒═════════╤════════╤════════╕\n│ score   │ city   │ tags   │\n╞═════════╪════════╪════════╡\n│ gamma   │        │        │\n├─────────┼────────┼────────┤\n│ False   │        │ True   │\n╘═════════╧════════╧════════╛\n",
+    "ошибка": ""
+   },
+   {
+    "id": "051",
+    "вид": "rotate-jsonl",
+    "вызов": "$ jtbl.py -r  < STDIN\n--- STDIN\n{\"id\": 1, \"v\": \"x\"}\n{\"id\": 2, \"v\": \"y\"}\n",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "item: 0\n────────────────────────────────────────────────────────────────────────────────\nid  1\nv   x\n\nitem: 1\n────────────────────────────────────────────────────────────────────────────────\nid  2\nv   y\n\n",
+    "вышло": "id  1\nv   x\n\nid  2\nv   y\n\n",
+    "ошибка": ""
+   },
+   {
+    "id": "209",
+    "вид": "gen-array-plain-cols",
+    "вызов": "$ jtbl.py --cols=20  < STDIN\n--- STDIN\n[{\"long_key_name_here\": \"beta Zoë x Zoë 東京 beta beta alpha beta row alpha a b c x\", \"note\": 91029}, {\"long_key_name_here\": [], \"note\": 58943, \"tags\": [[], 34235]}, {\"long_key_name_here\": true, \"tags\": null}, {\"long_key_name_here\": \"東京 東京 42 p\\tq alpha 42\", \"tags\": -3.0}, {\"note\": false}, {\"note\": \"東京\", \"tags\": 31606}]\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "╒════════╤════════╤════════╕\n│ long   │ note   │ tags   │\n│ _key   │        │        │\n│ _nam   │        │        │\n│ e_he   │        │        │\n│ re     │        │        │\n╞════════╪════════╪════════╡\n│ beta   │ 9102   │        │\n│  Zoë   │ 9      │        │\n│  x Z   │        │        │\n│ oë 東   │        │        │\n│ 京 be   │        │        │\n│ ta b   │        │        │\n│ eta    │        │        │\n│ alph   │        │        │\n│ a be   │        │        │\n│ ta r   │        │        │\n│ ow a   │        │        │\n│ lpha   │        │        │\n│  a b   │        │        │\n│  c x   │        │        │\n├────────┼────────┼────────┤\n│ []     │ 5894   │ [[],   │\n│        │ 3      │  342   │\n│        │        │ 35]    │\n├────────┼────────┼────────┤\n│ True   │        │        │\n├────────┼────────┼────────┤\n│ 東京 東   │        │ -3.0   │\n│ 京 42   │        │        │\n│  p\tq   │        │        │\n│  alp   │        │        │\n│ ha 4   │        │        │\n│ 2      │        │        │\n├────────┼────────┼────────┤\n│        │ Fals   │        │\n│        │ e      │        │\n├────────┼────────┼────────┤\n│        │ 東京     │ 3160   │\n│        │        │ 6      │\n╘════════╧════════╧════════╛\n",
+    "вышло": "╒══════════════════════════════════════════════════════════╤════════╤═════════════╕\n│ long_key_name_here                                       │ note   │ tags        │\n╞══════════════════════════════════════════════════════════╪════════╪═════════════╡\n│ beta Zoë x Zoë 東京 beta beta alpha beta row alpha a b c x │ 91029  │             │\n├──────────────────────────────────────────────────────────┼────────┼─────────────┤\n│ []                                                       │ 58943  │ [[], 34235] │\n├──────────────────────────────────────────────────────────┼────────┼─────────────┤\n│ True                                                     │        │             │\n├──────────────────────────────────────────────────────────┼────────┼─────────────┤\n│ 東京 東京 42 p\tq alpha 42                                    │        │ -3.0        │\n├──────────────────────────────────────────────────────────┼────────┼─────────────┤\n│                                                          │ False  │             │\n├──────────────────────────────────────────────────────────┼────────┼─────────────┤\n│                                                          │ 東京     │ 31606       │\n╘══════════════════════════════════════════════════════════╧════════╧═════════════╛\n",
+    "ошибка": ""
+   },
+   {
+    "id": "045",
+    "вид": "wrap-cols-bare",
+    "вызов": "$ jtbl.py --cols  < STDIN\n--- STDIN\n[{\"id\": 1, \"text\": \"lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet \"}, {\"id\": 2, \"text\": \"short\"}]\n\\ no newline at end",
+    "код": [
+     0,
+     1
+    ],
+    "повторился": true,
+    "ждали": "╒══════╤══════════════════════════════════════════════════════════════════╕\n│   id │ text                                                             │\n╞══════╪══════════════════════════════════════════════════════════════════╡\n│    1 │ lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsu │\n│      │ m dolor sit amet lorem ipsum dolor sit amet                      │\n├──────┼──────────────────────────────────────────────────────────────────┤\n│    2 │ short                                                            │\n╘══════╧══════════════════════════════════════════════════════════════════╛\n",
+    "вышло": "",
+    "ошибка": "jtbl: --cols requires a value\n"
+   },
+   {
+    "id": "154",
+    "вид": "gen-array-plain",
+    "вызов": "$ jtbl.py   < STDIN\n--- STDIN\n[{\"\\u00fcn\\u00ef\": \"gamma row \\u6771\\u4eac 42 x 42 42 beta Zo\\u00eb x\", \"name\": true, \"tags\": {\"city\": \"row\"}}, {\"\\u00fcn\\u00ef\": \"\", \"name\": 52572, \"tags\": 45327}, {\"\\u00fcn\\u00ef\": \"\", \"name\": \"\\u6771\\u4eac a b c \\u6771\\u4eac gamma row \\u6771\\u4eac\", \"tags\": 96786}, {\"\\u00fcn\\u00ef\": \"\", \"name\": \"42\", \"tags\": \"row x 42 x \\u6771\\u4eac row\"}]\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "╒═════════════════════════╤═════════════════════════╤═══════════════════╕\n│ ünï                     │ name                    │ tags              │\n╞═════════════════════════╪═════════════════════════╪═══════════════════╡\n│ gamma row 東京 42 x 42 42 │ True                    │ {'city': 'row'}   │\n│  beta Zoë x             │                         │                   │\n├─────────────────────────┼─────────────────────────┼───────────────────┤\n│                         │ 52572                   │ 45327             │\n├─────────────────────────┼─────────────────────────┼───────────────────┤\n│                         │ 東京 a b c 東京 gamma row 東 │ 96786             │\n│                         │ 京                       │                   │\n├─────────────────────────┼─────────────────────────┼───────────────────┤\n│                         │ 42                      │ row x 42 x 東京 row │\n╘═════════════════════════╧═════════════════════════╧═══════════════════╛\n",
+    "вышло": "╒═══════════════════════╤═══════════════════════╤═══════════════════╕\n│ ünï                   │ name                  │ tags              │\n╞═══════════════════════╪═══════════════════════╪═══════════════════╡\n│ gamma row 東京 42 x 42  │ True                  │ {'city': 'row'}   │\n│ 42 beta Zoë x         │                       │                   │\n├───────────────────────┼───────────────────────┼───────────────────┤\n│                       │ 52572                 │ 45327             │\n├───────────────────────┼───────────────────────┼───────────────────┤\n│                       │ 東京 a b c 東京 gamma row │ 96786             │\n│                       │  東京                   │                   │\n├───────────────────────┼───────────────────────┼───────────────────┤\n│                       │ 42                    │ row x 42 x 東京 row │\n╘═══════════════════════╧═══════════════════════╧═══════════════════╛\n",
+    "ошибка": ""
+   },
+   {
+    "id": "133",
+    "вид": "gen-jsonl-plain-cols",
+    "вызов": "$ jtbl.py --cols=10  < STDIN\n--- STDIN\n{\"score\": \"row\"}\n{\"score\": \"row\"}\n{\"score\": \"\"}\n",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "score\n-------\nrow\nrow\n\n",
+    "вышло": "╒═════════╕\n│ score   │\n╞═════════╡\n│ row     │\n├─────────┤\n│ row     │\n├─────────┤\n│         │\n╘═════════╛\n",
+    "ошибка": ""
+   },
+   {
+    "id": "247",
+    "вид": "gen-obj-q-cols",
+    "вызов": "$ jtbl.py -q --cols=20  < STDIN\n--- STDIN\n{\"name\": false, \"tags\": \"a b c 東京 Zoë alpha p\\tq a b c p\\tq 東京 gamma 東京 alpha\"}\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "╒════════╤════════╕\n│ name   │ tags   │\n╞════════╪════════╡\n│ False  │ a b c  │\n│        │  東京 Z  │\n│        │ oë al  │\n│        │ pha p  │\n│        │ \tq a   │\n│        │ b c p  │\n│        │ \tq 東京  │\n│        │  gamm  │\n│        │ a 東京   │\n│        │ alpha  │\n╘════════╧════════╛\n",
+    "вышло": "╒════════╤════════════════════════════════════════════════════╕\n│ name   │ tags                                               │\n╞════════╪════════════════════════════════════════════════════╡\n│ False  │ a b c 東京 Zoë alpha p\tq a b c p\tq 東京 gamma 東京 alpha │\n╘════════╧════════════════════════════════════════════════════╛\n",
+    "ошибка": ""
+   }
+  ]
+ }
+}

@@ -1,0 +1,1082 @@
+=== 76 ===
+--- A ---
+fn f_A(keymap: &Keymap) -> Cow<'_, Keymap> {
+    let mut kept = Cow::Borrowed(keymap);
+    for e in snapshot().entries.iter().filter(|e| !listed(keymap, e)) {
+        let command = command_of(&e.key);
+        if !keymap.bindings(&command).is_empty() {
+            kept.to_mut().clear(&command);
+        }
+    }
+    kept
+}
+--- B ---
+fn f_B(&self, id: ObjectId, seen: &HashSet<ObjectId>) -> Option<ObjectId> {
+        let mut top = id;
+        let mut visited = HashSet::from([id]);
+        loop {
+            let o = Object::Reference(top);
+            let d = self.dict(&o)?;
+            // A `/Parent` naming an object the file doesn't hold, or no dictionary, reads as
+            // `null`, the same as no parent (ISO 32000-2 §7.3.9).
+            let parent = match d.get(b"Parent") {
+                Ok(Object::Reference(p)) if self.dict(&Object::Reference(*p)).is_some() => Some(*p),
+                _ => None,
+            };
+            let Some(p) = parent else {
+                return if seen.contains(&top) { None } else { Some(top) };
+            };
+            if !visited.insert(p) || visited.len() > 64 {
+                return None;
+            }
+            if seen.contains(&p) {
+                return None;
+            }
+            top = p;
+        }
+    }
+
+=== 77 ===
+--- A ---
+fn f_A(&mut self, finished: Vec<Finished>) {
+        if finished.is_empty() {
+            return;
+        }
+        let hiding = control::deferred_hiding(self);
+        let roots = self.automation_roots.clone();
+        let write = &mut self.services.write;
+        if let Some(channel) = self.channel.as_mut() {
+            channel.f_A(finished, &mut |path, png| write_automation_file(roots.as_ref(), write, &hiding, path, png));
+        }
+    }
+--- B ---
+fn f_B(app: &SlideApp, channel: &mut ControlChannel, finished: Vec<Finished>) {
+    channel.f_B(finished, &mut |path, bytes| write_capture(app, Path::new(path), bytes).map(|_| ()).map_err(|error| error.to_string()));
+}
+
+=== 78 ===
+--- A ---
+fn f_A(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "addon.pathtools.f_A";
+    let r = ratio(p, C)?;
+    let n = edit_anchors(s, "Make Smooth", C, |sp, i| pt::auto_smooth(sp, i, r))?;
+    Ok(json!({ "anchors": n }))
+}
+--- B ---
+fn f_B(rest: &str) -> Option<(Vec<Token>, usize)> {
+    let hour_end = digit_run(rest, 0, 2)?;
+    if peek(rest, hour_end) != Some(':') {
+        return None;
+    }
+    let minute_start = hour_end + 1;
+    let minute_end = digit_run(rest, minute_start, 2)?;
+    if minute_end - minute_start != 2 {
+        return None;
+    }
+    if peek(rest, minute_end).is_some_and(|c| c.is_ascii_digit()) {
+        return None;
+    }
+    let hour = rest.get(..hour_end)?.parse::<u32>().ok()?;
+    let minute = rest.get(minute_start..minute_end)?.parse::<u32>().ok()?;
+    if hour > 23 || minute > 59 {
+        return None;
+    }
+    let mut used = minute_end;
+    let mut tokens = time_words(hour, minute);
+    let after = rest.get(used..)?;
+    for (lit, letter_pair) in [("am", ['a', 'm']), ("pm", ['p', 'm'])] {
+        // only as a whole word: in "3:30amazing" the letters begin the next word
+        if after.get(..2).is_some_and(|s| s.eq_ignore_ascii_case(lit)) && !peek(after, 2).is_some_and(char::is_alphanumeric) {
+            for letter in letter_pair {
+                // Uppercase "A" so it is read as a letter name, not the article.
+                let letter = if letter == 'a' { 'A' } else { letter };
+                tokens.push(Token::Word(letter.into()));
+            }
+            used += 2;
+            break;
+        }
+    }
+    Some((tokens, used))
+}
+
+=== 79 ===
+--- A ---
+fn f_A(c: char, ink: Color32) -> MathSource {
+    let nodes = vec![MNode::Run(MRun { text: c.to_string(), lit: true, ..Default::default() })];
+    MathSource::new(nodes, false, SYMBOL_PT, [1, 1], ink).fitted()
+}
+--- B ---
+fn f_B(d: &mut Document, source: &Arc<Node>, work: &mut RepeatExpansion, symbols: &mut SymbolNames) -> Result<Arc<Node>> {
+    if is_instance(source) {
+        return Ok(source.clone());
+    }
+    let mut art = (**source).clone();
+    threads::keep_shown_text(d, &mut art);
+    work.expand_nested(d, &mut art, LABEL)?;
+    if art.geometric_bounds().is_none() {
+        return Ok(Arc::new(Node::group(NodeId(0), vec![])));
+    }
+    link_masks(&mut art);
+    // The instance is hidden or locked in place of the art, which other instances draw too.
+    let (visible, locked) = (std::mem::replace(&mut art.visible, true), std::mem::replace(&mut art.locked, false));
+    let (art, size, center) = normalize(art)?;
+    let base = source.name.as_deref().map(str::trim).filter(|name| !name.is_empty()).unwrap_or("New Symbol");
+    let name = symbols.unique(base);
+    store_symbol(d, &art, &name, size);
+    let xf = place_xf(center, size, SymbolRegistration::CENTER);
+    let mut instance = Node::new(NodeId(0), NodeKind::SymbolInstance { symbol: name.clone(), xf });
+    (instance.visible, instance.locked) = (visible, locked);
+    symbols.made.push(name);
+    Ok(Arc::new(instance))
+}
+
+=== 80 ===
+--- A ---
+fn f_A(app: &PhotocraftApp, p: &Value) -> std::result::Result<Vec<Write>, String> {
+    let Some(v) = p.get("presetBrowsers") else { return Ok(Vec::new()) };
+    let Some(panels) = v.as_object() else { return Err("presetBrowsers must be an object".into()) };
+    let mut writes: Vec<Write> = Vec::new();
+    for (panel, patch) in panels {
+        let Some(current) = app.ui.presets_ui.browsers.get(panel.as_str()) else { return Err(format!("unknown preset panel `{panel}`")) };
+        let field = format!("presetBrowsers.{panel}");
+        if let Some(key) = patch.as_object().and_then(|o| o.keys().find(|k| !["view", "zoom"].contains(&k.as_str()))) {
+            return Err(format!("unknown {field} field `{key}` (fields: view, zoom)"));
+        }
+        if patch.get("zoom").is_some_and(|z| !z.as_f64().is_some_and(f64::is_finite)) {
+            return Err(format!("{field}.zoom must be a finite number"));
+        }
+        let Some(merged) = merged_object(current, Some(patch), &field)? else { continue };
+        let panel = panel.clone();
+        writes.push(Box::new(move |app| {
+            if let Some(slot) = app.ui.presets_ui.browsers.get_mut(panel.as_str()) {
+                *slot = merged;
+            }
+        }));
+    }
+    Ok(writes)
+}
+--- B ---
+fn f_B(here: &str, opened: &str) -> bool {
+    // The address's host and the rest after it, lower-cased, and whether that host was written
+    // plainly; `None` for a scheme other than http(s). The host loses the scheme's default port
+    // written exactly and a final dot.
+    let web = |u: &str| {
+        let u = u.trim().to_ascii_lowercase();
+        let (rest, port) = match u.strip_prefix("https://") {
+            Some(r) => (r, ":443"),
+            None => (u.strip_prefix("http://")?, ":80"),
+        };
+        let (authority, path) = rest.split_at(rest.find(['/', '?', '#']).unwrap_or(rest.len()));
+        // A sign-in part is set aside to read the page the browser shows; it makes the address
+        // not plain.
+        let (signed, host) = authority.rsplit_once('@').map_or((false, authority), |(_, h)| (true, h));
+        let host = host.strip_suffix(port).unwrap_or(host);
+        let host = host.strip_suffix('.').unwrap_or(host);
+        // Only letters, digits, dots and hyphens: no backslash, percent sign, other port
+        // spelling, space or control character.
+        let plain = !signed && !host.is_empty() && host.chars().all(|c| c.is_ascii_alphanumeric() || c == '.' || c == '-');
+        Some((host.to_string(), path.to_string(), plain))
+    };
+    let new_tab = |(host, path, _): &(String, String, bool)| WEB_NEW_TAB_PAGES.iter().any(|(h, p)| host == h && path.starts_with(p));
+    match web(here) {
+        None => true,
+        Some(shown) => new_tab(&shown) && !web(opened).is_some_and(|o| o.2 && new_tab(&o)),
+    }
+}
+
+=== 81 ===
+--- A ---
+fn f_A(w: &mut W, node: LayoutNode<'_>, body: impl FnOnce(&mut W)) {
+    let LayoutNode { name, style, alg, params, shape, pres_of } = node;
+    let mut attrs = vec![("name", name)];
+    if let Some(s) = style {
+        attrs.push(("styleLbl", s));
+    }
+    w.open("dgm:layoutNode", &attrs);
+    if params.is_empty() {
+        w.empty("dgm:alg", &[("type", alg)]);
+    } else {
+        w.open("dgm:alg", &[("type", alg)]);
+        for (t, v) in params {
+            w.empty("dgm:param", &[("type", t), ("val", v)]);
+        }
+        w.close("dgm:alg");
+    }
+    let mut sa = vec![("r:blip", "")];
+    if let Some(t) = shape {
+        sa.insert(0, ("type", t));
+    }
+    w.open("dgm:shape", &sa);
+    w.empty("dgm:adjLst", &[]);
+    w.close("dgm:shape");
+    w.empty("dgm:presOf", pres_of);
+    w.empty("dgm:constrLst", &[]);
+    w.empty("dgm:ruleLst", &[]);
+    body(w);
+    w.close("dgm:layoutNode");
+}
+--- B ---
+fn f_B(n: &Node) -> Option<(std::sync::Arc<TextLayout>, f64)> {
+    let NodeKind::Text(t) = &n.kind else { return None };
+    // Text on a path has no box: one line per paragraph, placed by its path.
+    if t.path.is_some() {
+        return Some((layout_cached(t, None, None), 0.0));
+    }
+    let l = layout_cached(t, Some(n.width), Some(n.height));
+    let dy = match (t.auto_resize, t.align_v) {
+        (TextAutoResize::WidthAndHeight | TextAutoResize::Height, _) => 0.0,
+        (_, TextAlignV::Top) => 0.0,
+        (_, TextAlignV::Middle) => (n.height - l.height) / 2.0,
+        (_, TextAlignV::Bottom) => n.height - l.height,
+    };
+    Some((l, dy))
+}
+
+=== 82 ===
+--- A ---
+fn f_A(s: &str) -> Option<Tick> {
+    let s = s.trim();
+    let (hms, frac) = match s.find([',', '.']) {
+        Some(i) => (&s[..i], &s[i + 1..]),
+        None => (s, ""),
+    };
+    let parts: Vec<&str> = hms.split(':').collect();
+    let num = |p: &str| -> Option<i64> { if !p.is_empty() && p.len() <= 9 && p.bytes().all(|b| b.is_ascii_digit()) { p.parse().ok() } else { None } };
+    let (h, m, sec) = match parts.as_slice() {
+        [h, m, s] => (num(h)?, num(m)?, num(s)?),
+        [m, s] => (0, num(m)?, num(s)?),
+        _ => return None,
+    };
+    if m >= 60 || sec >= 60 || h > 9999 {
+        return None;
+    }
+    let mut ticks = ((h * 60 + m) * 60 + sec) * TICKS_PER_SECOND;
+    if !frac.is_empty() {
+        if frac.len() > 9 || !frac.bytes().all(|b| b.is_ascii_digit()) {
+            return None;
+        }
+        let d: i64 = frac.parse().ok()?;
+        ticks += (d as i128 * TICKS_PER_SECOND as i128 / 10i128.pow(frac.len() as u32)) as i64;
+    }
+    Some(Tick(ticks))
+}
+--- B ---
+fn f_B(text: &str) -> Option<f64> {
+    let text = text.trim();
+    if text.is_empty() {
+        return None;
+    }
+    let upper = text.to_ascii_uppercase();
+    let (clock, meridiem) = if let Some(rest) = upper.strip_suffix("PM") {
+        (rest.trim(), Some(true))
+    } else if let Some(rest) = upper.strip_suffix("AM") {
+        (rest.trim(), Some(false))
+    } else {
+        (text, None)
+    };
+    let parts: Vec<&str> = clock.split(':').collect();
+    if parts.len() < 2 || parts.len() > 3 {
+        return None;
+    }
+    let hour: i64 = parts[0].trim().parse().ok()?;
+    let minute: i64 = parts[1].trim().parse().ok()?;
+    let second: f64 = match parts.get(2) {
+        Some(part) => part.trim().parse().ok()?,
+        None => 0.0,
+    };
+    if !(0..=59).contains(&minute) || !(0.0..60.0).contains(&second) {
+        return None;
+    }
+    let hour = match meridiem {
+        Some(pm) => {
+            if !(1..=12).contains(&hour) {
+                return None;
+            }
+            match (hour, pm) {
+                (12, true) => 12,
+                (12, false) => 0,
+                (hour, true) => hour + 12,
+                (hour, false) => hour,
+            }
+        }
+        None => {
+            if !(0..=23).contains(&hour) {
+                return None;
+            }
+            hour
+        }
+    };
+    Some((hour as f64 * 3600.0 + minute as f64 * 60.0 + second) / 86_400.0)
+}
+
+=== 83 ===
+--- A ---
+fn f_A(s: &Session) -> std::result::Result<(), String> {
+    if s.history.redo.is_empty() { Err("nothing to redo".into()) } else { Ok(()) }
+}
+--- B ---
+fn f_B(s: &Session) -> std::result::Result<(), String> {
+    if s.presets().swatches.is_empty() { Err("there are no swatch groups".into()) } else { Ok(()) }
+}
+
+=== 84 ===
+--- A ---
+fn f_A() -> Vec<CommandSpec> {
+    vec![
+        cmd!(
+            query "svgFilter.list",
+            "SVG Filters",
+            [],
+            None,
+            "{} → {filters: [{name, xml}…], defaults: [{name, xml, inDocument}…]} filters: the SVG filters the document holds, in the order they were added; defaults: the default filters every document lists (VectorCraft's own set), with inDocument true when the document holds a filter of that name, which then stands in the default's place. The SVG Filters submenu and Apply SVG Filter list the defaults first, then the document's other filters",
+            has_doc,
+            list
+        ),
+        cmd!(
+            "svgFilter.define",
+            "New SVG Filter",
+            [],
+            None,
+            "{xml: one SVG <filter> element (its id is its name; 1..64 primitives; at most 64 KB), replace?: the name of the filter it replaces and keeps (Edit SVG Filter)} add an SVG filter to the document, after the others, or replace one, as one undo step; every object whose svg.filter effect names it draws with the new definition; a name another filter of the document has is refused and a document holds at most 64 filters; replace with the name of a default filter the document does not hold adds the edited copy to the document under that name, and code equal to the default's adds nothing; a new filter may take a default's name, and then stands in its place → {name, filters}",
+            has_doc,
+            define
+        ),
+        cmd!(
+            "svgFilter.delete",
+            "Delete SVG Filter",
+            [],
+            None,
+            "{name} remove an SVG filter from the document, as one undo step; objects whose svg.filter effect names it keep the effect, which draws nothing until a filter of that name is defined or imported again, or the default of that name is applied; a default filter the document holds no copy of is refused (the defaults are not deleted), and deleting the document's copy of one lists the default again → {filters}",
+            has_doc,
+            delete
+        ),
+        cmd!(
+            "svgFilter.import",
+            "Import SVG Filter…",
+            [],
+            None,
+            "{path?|svg?|dataBase64?} add the <filter> elements of an SVG file (at most 16 MB; not SVGZ; its first 256 filters), SVG text or base64-encoded file bytes to the document's SVG filters, as one undo step; file bytes keep their UTF-8, BOM-marked UTF-16 or declared ISO 8859-1 encoding. A filter whose name the document already has, and one svgFilter.define would refuse, is left out; objects whose effect names an added filter draw with it → {added: [names…], skipped: count, filters}",
+            has_doc,
+            import
+        ),
+        cmd!(
+            "svgFilter.apply",
+            "Apply SVG Filter",
+            [],
+            None,
+            "{name, ids?|id?, item?, index?} apply the document's SVG filter `name`, or the default filter of that name when the document holds none (svgFilter.list), to ids or the selection as a live svg.filter effect, as one undo step, like effect.apply → {ids, index, item}; with index, the filter takes the place of the applied svg.filter effect at index of item, like effect.setParams → {ids}; a default is copied into the document in the same undo step, which is refused when the document already holds 64 filters",
+            has_doc,
+            apply
+        ),
+    ]
+}
+--- B ---
+fn f_B() -> Vec<CommandSpec> {
+    vec![
+        cmd!(query "document.inspect", "Inspect Presentation", [], None, "{} → slides with titles, layouts, shape counts; selection; size; theme", has_doc, document),
+        cmd!(query "slide.inspect", "Inspect Slide", [], None, "{index?} → the slide's shapes with ids, kinds, boxes, text, fills, animations, transition, notes (text, and notesBody with its formatting)", has_doc, slide),
+        cmd!(query "slide.actions", "Inspect Slide Actions", [], None, "{index?} → {index, slideId, actions: [{owner, event, type, target, hyperlink}]}; lists shape click/hover actions and text-run links/hover actions (including table cells) without executing them", has_doc, actions),
+        cmd!(query "shape.inspect", "Inspect Shape", [], None, "{id} → full shape JSON plus its effective box", has_doc, shape),
+        cmd!(query "commands.list", "List Commands", [], None, "{filter?: substring} → [{id, label, params, enabled}]", always, commands),
+    ]
+}
+
+=== 85 ===
+--- A ---
+fn f_A(app: &mut VectorcraftApp) -> Result<Value, String> {
+    let st = app.session.active().ok_or("no document")?;
+    fileio::selection_doc(st, "document.exportSelection", "svg").map_err(|e| e.to_string())?;
+    io::selection_path(app, |app, path| {
+        let f = fileio::writable_format(None, Some(&path))?;
+        let plugin = vectorcraft_plugins::export::by_format(f.id);
+        let pages = Pages { use_artboards: false, all: true, range: String::new(), selection: true };
+        options_or_write(app, f, plugin, path, pages)
+    })
+}
+--- B ---
+fn f_B(app: &mut LightcraftApp) -> Vec<lightcraft_catalog::PhotoId> {
+    if app.session.selection.ids.is_empty() {
+        return app.session.active().into_iter().collect();
+    }
+    // Batch order (and `{seq}`) follows the grid order.
+    let sel: std::collections::HashSet<_> = app.session.selection.ids.iter().copied().collect();
+    let mut ids: Vec<_> = app.session.visible().iter().copied().filter(|id| sel.contains(id)).collect();
+    let shown: std::collections::HashSet<_> = ids.iter().copied().collect();
+    ids.extend(app.session.selection.ids.iter().filter(|id| !shown.contains(id)));
+    ids
+}
+
+=== 86 ===
+--- A ---
+fn f_A(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
+    let (skill, tutorial) = tutorial_param(p)?;
+    let id = tutorial.id;
+    let svg = samples::sample(id).ok_or_else(|| format!("tutorial `{id}` has no practice sample"))?;
+    let name = format!("{id}.svg");
+    let opened = vectorcraft_engine::cmd::fileio::open_template(&mut app.session, &name, svg.as_bytes(), None).map_err(|e| e.to_string())?;
+    app.sync_views();
+    if !app.ui.learn_practice.opened.contains(&id) {
+        app.ui.learn_practice.opened.push(id);
+    }
+    app.ui.learn = View { tab: Tab::Skills, skill: Some(skill.id), tutorial: Some(id) };
+    Ok(json!({"tutorial": id, "index": opened["index"], "title": opened["title"]}))
+}
+--- B ---
+fn f_B(s: &mut Session) -> Result<()> {
+    run(s, "file.new", json!({"theme": "DeckCraft"}))?;
+    let st = s.doc()?;
+    let title = st.current_slide().and_then(|x| x.shapes.first()).map(|x| x.id.0).unwrap_or(0);
+    let sub = st.current_slide().and_then(|x| x.shapes.get(1)).map(|x| x.id.0).unwrap_or(0);
+    run(s, "text.set", json!({"id": title, "text": "Northern Lights"}))?;
+    run(s, "text.set", json!({"id": sub, "text": "A short tour of the aurora — where it comes from, when to look, and how to photograph it"}))?;
+    run(s, "slide.notes", json!({"text": "Welcome everyone. This deck was made in DeckCraft."}))?;
+    // Decorative bands on the title slide.
+    let b = run(s, "shape.insert", json!({"preset": "rect", "rect": [0, 470, 960, 70]}))?;
+    run(s, "shape.fill", json!({"id": last_id(&b), "gradient": {"stops": [[0, "accent1"], [0.5, "accent4"], [1, "accent2"]], "angle": 0}}))?;
+    run(s, "shape.line", json!({"id": last_id(&b), "none": true}))?;
+    run(s, "shape.rename", json!({"id": last_id(&b), "name": "Aurora Band"}))?;
+    run(s, "transition.set", json!({"kind": "fade"}))?;
+
+    // Agenda.
+    run(s, "slide.new", json!({"layout": "titleAndContent", "title": "What we'll cover"}))?;
+    let body = s.doc()?.current_slide().and_then(|x| x.shapes.get(1)).map(|x| x.id.0).unwrap_or(0);
+    run(
+        s,
+        "text.set",
+        json!({"id": body, "text": "The science: solar wind meets the magnetosphere\nWhere and when to see it\n\tHigh latitudes, dark skies, long winter nights\n\tKp index and space-weather forecasts\nPhotographing the aurora\nSafety and etiquette in the field"}),
+    )?;
+    run(s, "transition.set", json!({"kind": "push", "option": "u"}))?;
+    run(s, "edit.select", json!({"ids": [body]}))?;
+    run(s, "animation.set", json!({"effect": "fade", "class": "entrance"}))?;
+    run(s, "animation.options", json!({"textBuild": "byParagraph"}))?;
+
+    // Section header.
+    run(s, "slide.new", json!({"layout": "sectionHeader", "title": "The Science", "body": "Charged particles, magnetic fields and glowing gases"}))?;
+    run(s, "design.background", json!({"color": "dk2"}))?;
+    let st = s.doc()?;
+    let ids: Vec<u64> = st.current_slide().map(|x| x.shapes.iter().map(|s| s.id.0 as u64).collect()).unwrap_or_default();
+    run(s, "edit.select", json!({"ids": ids}))?;
+    run(s, "format.color", json!({"color": "#FFFFFF"}))?;
+    run(s, "transition.set", json!({"kind": "wipe", "option": "r"}))?;
+
+    // Process diagram from shapes.
+    run(s, "slide.new", json!({"layout": "titleOnly", "title": "From the Sun to your sky"}))?;
+    let steps = [("Solar wind", "accent2"), ("Magnetosphere", "accent1"), ("Particles collide", "accent4"), ("Light!", "accent3")];
+    let mut prev: Option<u64> = None;
+    for (i, (label, color)) in steps.iter().enumerate() {
+        let x = 60.0 + i as f64 * 220.0;
+        let v = run(s, "shape.insert", json!({"preset": if i == 3 { "star5" } else { "roundRect" }, "rect": [x, 210, 190, 120], "text": label}))?;
+        let id = last_id(&v);
+        run(s, "shape.fill", json!({"id": id, "color": color}))?;
+        run(s, "shape.line", json!({"id": id, "none": true}))?;
+        run(s, "shape.effects", json!({"id": id, "shadow": "bottom"}))?;
+        run(s, "edit.select", json!({"ids": [id]}))?;
+        run(s, "format.size", json!({"size": 17}))?;
+        run(s, "format.bold", json!({"on": true}))?;
+        run(s, "animation.add", json!({"effect": "zoom", "class": "entrance", "start": if i == 0 { "onClick" } else { "afterPrevious" }}))?;
+        if let Some(p) = prev {
+            let _ = p;
+            let a = run(s, "shape.insert", json!({"preset": "rightArrow", "rect": [x - 36.0, 255, 32, 30]}))?;
+            run(s, "shape.fill", json!({"id": last_id(&a), "color": "tx2"}))?;
+            run(s, "shape.line", json!({"id": last_id(&a), "none": true}))?;
+        }
+        prev = Some(id);
+    }
+    let cap =
+        run(s, "insert.textBox", json!({"rect": [60, 380, 840, 60], "text": "Oxygen glows green and red; nitrogen adds blue and purple fringes."}))?;
+    run(s, "edit.select", json!({"ids": [last_id(&cap)]}))?;
+    run(s, "format.alignCenter", json!({}))?;
+    run(s, "format.size", json!({"size": 20}))?;
+    run(s, "format.italic", json!({"on": true}))?;
+    run(s, "transition.set", json!({"kind": "morph"}))?;
+
+    // Chart.
+    run(s, "slide.new", json!({"layout": "titleOnly", "title": "Best months to look (clear nights)"}))?;
+    run(
+        s,
+        "insert.chart",
+        json!({"type": "column", "rect": [80, 140, 800, 360], "title": "Average clear, dark nights per month", "categories": ["Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar"], "series": [{"name": "Tromsø", "values": [6, 8, 7, 6, 7, 9, 11]}, {"name": "Fairbanks", "values": [9, 10, 8, 9, 11, 12, 13]}, {"name": "Yellowknife", "values": [8, 11, 9, 10, 12, 13, 14]}]}),
+    )?;
+    run(s, "transition.set", json!({"kind": "fade"}))?;
+
+    // Table.
+    run(s, "slide.new", json!({"layout": "titleOnly", "title": "Camera settings that work"}))?;
+    run(
+        s,
+        "insert.table",
+        json!({"rows": 5, "cols": 3, "rect": [100, 150, 760, 260], "data": [["Setting", "Faint aurora", "Bright, active aurora"], ["Aperture", "f/1.4 – f/2.8", "f/2.8"], ["Shutter", "8 – 15 s", "1 – 4 s"], ["ISO", "1600 – 3200", "800 – 1600"], ["Focus", "Manual, on a bright star", "Manual, on a bright star"]]}),
+    )?;
+    run(s, "transition.set", json!({"kind": "cover", "option": "l"}))?;
+
+    // Two content: comparison with shapes.
+    run(s, "slide.new", json!({"layout": "twoContent", "title": "Field checklist"}))?;
+    let st = s.doc()?;
+    let (l, r) =
+        st.current_slide().map(|x| (x.shapes.get(1).map(|s| s.id.0).unwrap_or(0), x.shapes.get(2).map(|s| s.id.0).unwrap_or(0))).unwrap_or((0, 0));
+    run(s, "text.set", json!({"id": l, "text": "Bring\n\tTripod and spare batteries\n\tHeadlamp with a red mode\n\tWarm layers and a thermos"}))?;
+    run(
+        s,
+        "text.set",
+        json!({"id": r, "text": "Remember\n\tCheck the forecast and cloud cover\n\tLet your eyes adapt for 20 minutes\n\tLeave no trace"}),
+    )?;
+    run(s, "transition.set", json!({"kind": "split"}))?;
+
+    // Closing.
+    run(s, "slide.new", json!({"layout": "title", "title": "Clear skies!", "body": "Made with DeckCraft — free and open source"}))?;
+    let moon = run(s, "shape.insert", json!({"preset": "moon", "rect": [820, 40, 80, 120]}))?;
+    run(s, "shape.fill", json!({"id": last_id(&moon), "color": "accent6"}))?;
+    run(s, "shape.line", json!({"id": last_id(&moon), "none": true}))?;
+    run(s, "shape.effects", json!({"id": last_id(&moon), "glow": {"color": "accent6", "radius": 10}}))?;
+    run(s, "transition.set", json!({"kind": "fade"}))?;
+
+    run(s, "section.add", json!({"name": "Introduction", "at": 0}))?;
+    run(s, "section.add", json!({"name": "Science", "at": 2}))?;
+    run(s, "section.add", json!({"name": "In the Field", "at": 5}))?;
+    run(s, "slide.go", json!({"index": 0}))?;
+    run(s, "edit.deselect", json!({}))?;
+    run(s, "edit.deselect", json!({}))?;
+    // The sample opens clean: no undo history, not dirty.
+    if let Some(st) = s.active_mut() {
+        st.history.undo.clear();
+        st.history.redo.clear();
+        st.saved_doc = st.doc.clone();
+        st.title = "Northern Lights".into();
+    }
+    Ok(())
+}
+
+=== 87 ===
+--- A ---
+fn f_A(p: &BezPath) -> Option<tiny_skia::Path> {
+    use figcraft_geom::kurbo::PathEl;
+    let mut b = tiny_skia::PathBuilder::new();
+    for el in p.elements() {
+        match *el {
+            PathEl::MoveTo(p) => b.move_to(p.x as f32, p.y as f32),
+            PathEl::LineTo(p) => b.line_to(p.x as f32, p.y as f32),
+            PathEl::QuadTo(c, p) => b.quad_to(c.x as f32, c.y as f32, p.x as f32, p.y as f32),
+            PathEl::CurveTo(c1, c2, p) => b.cubic_to(c1.x as f32, c1.y as f32, c2.x as f32, c2.y as f32, p.x as f32, p.y as f32),
+            PathEl::ClosePath => b.close(),
+        }
+    }
+    b.finish()
+}
+--- B ---
+fn f_B(bp: &BezPath) -> Option<Path> {
+    let mut pb = PathBuilder::new();
+    for el in bp.elements() {
+        match *el {
+            PathEl::MoveTo(p) => pb.move_to(p.x as f32, p.y as f32),
+            PathEl::LineTo(p) => pb.line_to(p.x as f32, p.y as f32),
+            PathEl::QuadTo(a, p) => pb.quad_to(a.x as f32, a.y as f32, p.x as f32, p.y as f32),
+            PathEl::CurveTo(a, b, p) => pb.cubic_to(a.x as f32, a.y as f32, b.x as f32, b.y as f32, p.x as f32, p.y as f32),
+            PathEl::ClosePath => pb.close(),
+        }
+    }
+    pb.finish()
+}
+
+=== 88 ===
+--- A ---
+fn f_A(&mut self, i: usize, gid: u32) -> Option<String> {
+        if let Some(n) = self.names.get(&(i, gid)) {
+            return n.clone();
+        }
+        let name = self.faces.get(i).and_then(|f| f.face.f_A(gid)).filter(|n| plain_name(n) && n != ".notdef");
+        self.names.insert((i, gid), name.clone());
+        name
+    }
+--- B ---
+fn f_B(font: &PDict, code: u8) -> Vec<u8> {
+    match font.get_name(b"Encoding") {
+        Some(Obj::Array(a, _)) => match a.get(usize::from(code)) {
+            Some(Obj::Name(n, _)) => n.to_vec(),
+            _ => b".notdef".to_vec(),
+        },
+        _ => b".notdef".to_vec(),
+    }
+}
+
+=== 89 ===
+--- A ---
+fn f_A<T>(
+    h: &Host,
+    uid: u64,
+    keep_selection: bool,
+    f: impl FnOnce(&Host) -> std::result::Result<T, HostError>,
+) -> std::result::Result<T, HostError> {
+    on_doc_layer(h, uid, keep_selection, true, f)
+}
+--- B ---
+fn f_B<T>(&mut self, index: Option<usize>, body: impl FnOnce(&mut Self) -> Result<T, AutomationError>) -> Result<T, AutomationError> {
+        let i = self.doc_index(index)?;
+        let previously_active = self.session.active_index();
+        // A call on another document is a visit, not a use of it.
+        let used = (previously_active != Some(i)).then(|| self.session.use_order());
+        if previously_active != Some(i) && !self.session.set_active(i) {
+            return Err(AutomationError::BadRequest(format!("no document at index {i}")));
+        }
+        let result = body(self);
+        if let Some(active) = previously_active.filter(|&active| self.session.active_index() != Some(active)) {
+            self.session.set_active(active);
+        }
+        if let Some(used) = used {
+            self.session.restore_use_order(used);
+        }
+        result
+    }
+
+=== 90 ===
+--- A ---
+fn f_A(pt: f64) -> String {
+        let mm = pt * 25.4 / 72.0;
+        if ((mm * 10.0).round() - mm * 10.0).abs() < 1e-6 {
+            format!("{} mm", crate::text::trim_num((mm * 10.0).round() / 10.0))
+        } else {
+            format!("{} pt", crate::text::trim_num(pt))
+        }
+    }
+--- B ---
+fn f_B(meters: f32) -> String {
+    if meters < 0.01 {
+        trf("{n} mm", &[("n", &format!("{:.0}", meters * 1000.0))])
+    } else if meters < 1.0 {
+        trf("{n} cm", &[("n", &format!("{:.0}", meters * 100.0))])
+    } else {
+        trf("{n} m", &[("n", &format!("{meters:.0}"))])
+    }
+}
+
+=== 91 ===
+--- A ---
+fn f_A(app: &mut FilmcraftApp, ui: &mut Ui, track: TrackId, _anchor: Rect) {
+    let Some((label, lanes)) = app.session.active_sequence().and_then(|seq| {
+        let tr = seq.audio_tracks.iter().find(|t| t.id == track)?;
+        Some((super::timeline::model::track_label(seq, track)?, lane_options(tr)))
+    }) else {
+        return;
+    };
+    let showing = app.ui.timeline.track_lanes.get(&track.0).cloned();
+    let mut chosen: Option<Option<String>> = None;
+    let clip = MenuItem::new(I18N.t(lang(), "Clip Keyframes").to_owned())
+        .radio_mark(showing.is_none())
+        .automation_key(format!("timeline.track.{label}.keyframes.clip"))
+        .show(ui);
+    if clip.ran {
+        chosen = Some(None);
+    }
+    MenuItem::heading(I18N.t(lang(), "Track Keyframes").to_owned()).show(ui);
+    for (key, name) in &lanes {
+        let row = MenuItem::new(craft::keymap::mnemonic::literal(name))
+            .radio_mark(showing.as_deref() == Some(key.as_str()))
+            .automation_key(format!("timeline.track.{label}.keyframes.{key}"))
+            .show(ui);
+        if row.ran {
+            chosen = Some(Some(key.clone()));
+        }
+    }
+    match chosen {
+        Some(Some(lane)) => {
+            app.ui.timeline.track_lanes.insert(track.0, lane);
+        }
+        Some(None) => {
+            app.ui.timeline.track_lanes.remove(&track.0);
+        }
+        None => {}
+    }
+}
+--- B ---
+fn f_B<H, R>(
+    field: &egui::Response,
+    open: &mut bool,
+    height: f32,
+    header: impl FnOnce(&mut egui::Ui) -> H,
+    list: impl FnOnce(&mut egui::Ui, H) -> R,
+) -> Option<R> {
+    egui::Popup::from_response(field)
+        .open_bool(open)
+        .max_height_from_constrain(true)
+        .align_alternatives(&[egui::RectAlign::TOP_START])
+        .width(field.rect.width())
+        .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
+        .show(|ui| {
+            ui.set_min_width(ui.available_width());
+            ui.set_max_height(height.min(ui.available_height()));
+            let header = header(ui);
+            egui::ScrollArea::vertical().max_height(ui.available_height().max(0.0)).show(ui, |ui| list(ui, header)).inner
+        })
+        .map(|shown| shown.inner)
+}
+
+=== 92 ===
+--- A ---
+fn f_A(p: &serde_json::Value, fallback: ExportFormat) -> ExportFormat {
+        use serde_json::Value;
+        match (p.get("format"), p.get("path").and_then(Value::as_str)) {
+            (Some(f), _) => f.as_str().and_then(ExportFormat::parse).unwrap_or_default(),
+            (None, Some(path)) => std::path::Path::new(path).extension().and_then(|e| e.to_str()).and_then(ExportFormat::parse).unwrap_or(fallback),
+            (None, None) => ExportFormat::default(),
+        }
+    }
+--- B ---
+fn f_B(s: &str) -> Result<String, BadFormat> {
+    let ext = s.trim_start_matches('.').to_ascii_lowercase();
+    if ["png", "jpg", "tga", "bmp", "webp", "exr", "hdr"].contains(&ext.as_str()) { Ok(ext) } else { Err(BadFormat(s.to_string())) }
+}
+
+=== 93 ===
+--- A ---
+fn f_A() -> CustomEase {
+        let third = 1.0 / 3.0;
+        CustomEase {
+            points: vec![
+                EasePoint { at: Vec2::ZERO, h_in: Vec2::ZERO, out: Vec2::new(third, third), smooth: false },
+                EasePoint { at: Vec2::new(1.0, 1.0), h_in: Vec2::new(-third, -third), out: Vec2::ZERO, smooth: false },
+            ],
+        }
+    }
+--- B ---
+fn f_B(f: &Obj, depth: u32, visits: &mut usize) -> Option<Vec<f64>> {
+    *visits += 1;
+    if depth > 8 || *visits > 2 * (MAX_STITCH_STOPS + 1) {
+        return None;
+    }
+    let Obj::Dict(d) = f else { return None };
+    let d = d.borrow();
+    let num = |k: &str| d.get(&Key::name(k)).and_then(Obj::as_num);
+    match num("FunctionType")? {
+        2.0 if num("N").unwrap_or(1.0) == 1.0 => Some(vec![]),
+        // A sampled function of one input, interpolated linearly: straight between its samples.
+        0.0 if depth == 0 && num("Order").unwrap_or(1.0) == 1.0 => {
+            let nums = |k: &str| -> Vec<f64> {
+                d.get(&Key::name(k)).and_then(Obj::items).map(|i| i.borrow().iter().filter_map(Obj::as_num).collect()).unwrap_or_default()
+            };
+            let (domain, size, encode) = (nums("Domain"), nums("Size"), nums("Encode"));
+            let ([a, b], [s]) = (<[f64; 2]>::try_from(domain).ok()?, <[f64; 1]>::try_from(size).ok()?);
+            if !(1.0..=MAX_STITCH_STOPS as f64).contains(&s) || !a.is_finite() || !b.is_finite() {
+                return None;
+            }
+            let (e0, e1) = (encode.first().copied().unwrap_or(0.0), encode.get(1).copied().unwrap_or(s - 1.0));
+            if e1 == e0 || !e0.is_finite() || !e1.is_finite() {
+                return None;
+            }
+            // Where each sample index `k` falls in the domain, through `Encode`.
+            Some((0..s as usize).map(|k| a + (k as f64 - e0) * (b - a) / (e1 - e0)).filter(|x| x.is_finite()).collect())
+        }
+        3.0 => {
+            let items = d.get(&Key::name("Functions"))?.items()?;
+            // More pieces than the stop cap allows: sample the function instead (tested before
+            // `to_vec`, so a huge `Functions` array is not copied only to be rejected). Each stop
+            // runs [`Interp::eval`], which reads one piece, so a short `Bounds` with a huge
+            // `Functions` would still be O(stops * Functions) to find each piece without this.
+            if items.len() > MAX_STITCH_STOPS + 1 {
+                return None;
+            }
+            let fs = items.to_vec();
+            if !fs.iter().all(|g| f_B(g, depth + 1, visits).is_some_and(|p| p.is_empty())) {
+                return None;
+            }
+            // The caller samples a function of more bounds than the cap: they aren't read.
+            let bounds = d.get(&Key::name("Bounds"))?.items().filter(|b| b.len() <= MAX_STITCH_STOPS)?;
+            Some(bounds.borrow().iter().filter_map(Obj::as_num).collect())
+        }
+        _ => None,
+    }
+}
+
+=== 94 ===
+--- A ---
+fn f_A(file: &mut File) -> Result<(), Error> {
+        let mut magic = [0; 4];
+        file.read_exact(&mut magic)?;
+        file.seek(IoSeekFrom::Current(-4))?;
+        if &magic == b"QFI\xfb" || &magic == b"KDMV" {
+            return Err(Error::Appliance("The source is declared raw, but the disk appears to be a container"));
+        }
+        Ok(())
+    }
+--- B ---
+fn f_B(
+    src: &str,
+    chars: &[(usize, char)],
+    locale: crate::FormulaLocale,
+    i: usize,
+    start: usize,
+    out: &mut Vec<Token>,
+) -> Result<usize, LexError> {
+    let mut depth = 0;
+    let mut j = i;
+    loop {
+        match char_at(chars, j) {
+            None => return Err(LexError { msg: "unbalanced [".into(), pos: start }),
+            Some('\'') => j += 2,
+            Some('[') => {
+                depth += 1;
+                j += 1;
+            }
+            Some(']') => {
+                depth -= 1;
+                j += 1;
+                if depth == 0 {
+                    break;
+                }
+            }
+            Some(_) => j += 1,
+        }
+    }
+    let inner = src.get(byte_pos(src, chars, i + 1)..byte_pos(src, chars, j.saturating_sub(1))).unwrap_or("");
+    emit(src, chars, out, Tok::Struct(locale.table_reference(inner, false)), start, j);
+    Ok(j)
+}
+
+=== 95 ===
+--- A ---
+fn f_A(&mut self) -> Result<()> {
+        let Some(rest) = self.rest else { return Ok(()) };
+        // One snapshot of the working settings serves the reply and the policies, those of the
+        // images included, and tells later whether they changed.
+        let context = vectorcraft_color::cms::working();
+        let working = context.settings().clone();
+        // The question the answer was given to, for the reply's `profileChoice`.
+        let question = self.decided.clone().or_else(|| self.profile_question(&context));
+        let answered = match (&self.choice, &question) {
+            (Some(c), Some(q)) if c.issue() == q.issue => Some(json!({ "issue": q.issue.id(), "model": q.to_json()["model"], "choice": c.id() })),
+            _ => None,
+        };
+        let tagged = if answered.is_none() { TaggedDocument::of(&self.loaded.doc, &self.loaded.warnings, rest, context) } else { None };
+        // A template asks nothing.
+        let decoded = (self.loaded.format.raster && self.choice.is_none() && !self.as_template)
+            .then(|| Box::g(DecodedImages { doc: self.loaded.doc.clone(), warnings: self.loaded.warnings.clone(), rest }));
+        // A failure leaves the file waiting, unchanged.
+        let (notes, changed) =
+            crate::cmd::colormgmt::apply_open_policies_choosing(&mut self.loaded.doc, question.as_ref(), self.choice.as_ref(), &working)?;
+        self.rest = None;
+        self.linked = None;
+        self.decoded = decoded;
+        self.decided = question.clone().filter(|_| answered.is_some());
+        self.answered = answered;
+        self.loaded.warnings.extend(notes);
+        self.policy_changed = changed;
+        // The images of a raster image file, with the answer in the place of the policy it is about.
+        let images =
+            image_policies(&self.loaded, &working).map(|policies| policies.answered(ImageAnswer::of(question.as_ref(), self.choice.as_ref())));
+        let (cmyk_policy, chosen) = images.as_ref().map_or((working.cmyk_policy, false), |images| (images.cmyk_policy(), images.chosen(true)));
+        let shown_notes = show_embedded_cmyk_profiles(self.loaded.format.id, cmyk_policy, chosen, &mut self.loaded.doc);
+        self.loaded.warnings.extend(shown_notes.iter().cloned());
+        if let Some(mode) = rest.color_mode.filter(|m| *m != self.loaded.doc.color_mode) {
+            let doc = &mut self.loaded.doc;
+            let grays = self.opts.grays;
+            vectorcraft_color::cms::with_active(super::super::colormgmt::doc_cms(doc), || {
+                super::super::colormgmt::set_color_mode(doc, mode, true, None, grays);
+            });
+        }
+        // A raster image file has its images taken in again instead ([`TakenImages`]).
+        self.tagged = tagged.filter(|_| images.is_none());
+        self.left = Some(Left { update_links: rest.update_links, low_res_proxy_eps: rest.low_res_proxy_eps, images, shown_notes });
+        Ok(())
+    }
+--- B ---
+fn f_B(s: &Session, proposed: Vec<(PhotoId, DevelopSettings)>, label: &str) -> std::result::Result<Self, String> {
+        let mut targets = Vec::f_B();
+        let mut queue = VecDeque::f_B();
+        for (id, mut settings) in proposed {
+            let photo = s.catalog.photo(id).ok_or("no such photo")?;
+            for (mask, m) in settings.masks.iter_mut().enumerate() {
+                for (component, c) in m.components.iter_mut().enumerate() {
+                    match &mut c.shape {
+                        MaskShape::Object { hint, exclude, seg, detail, .. } => {
+                            if hint.is_empty() {
+                                return Err(format!(
+                                    "Object mask “{}” needs an include point. Select the object on the source photo before copying it.",
+                                    m.name
+                                ));
+                            }
+                            if hint.len().saturating_add(exclude.len()) > super::MAX_CLICKS {
+                                return Err(format!("an Object selection takes at most {} clicks", super::MAX_CLICKS));
+                            }
+                            *seg = None;
+                            detail.clear();
+                        }
+                        MaskShape::Prompt { text, seg, detail, .. } => {
+                            if text.trim().is_empty() {
+                                return Err(format!("Describe mask “{}” needs a description before it can be pasted.", m.name));
+                            }
+                            *seg = None;
+                            detail.clear();
+                        }
+                        _ => continue,
+                    }
+                    // Bound queued inference work even for a hostile clipboard.
+                    if queue.len() >= MAX_SELECTIONS {
+                        return Err(TOO_MANY.into());
+                    }
+                    queue.push_back(Selection { target: targets.len(), mask, component });
+                }
+            }
+            // Move legacy click coordinates onto the photo after clearing any grids we would resample and discard.
+            if settings.masks.iter().any(|mask| !mask.on_photo) {
+                let drawn = settings.clone();
+                s.attach_masks(id, &drawn, &mut settings);
+            }
+            targets.push(Target { id, before: photo.develop.clone(), content: crate::media::content_key(photo), settings, model: None });
+        }
+        let task = s.activity.start("segment", "Recomputing AI masks", Cancel::Yes);
+        if let Some(photo) = targets.first().and_then(|t| s.catalog.photo(t.id)) {
+            task.detail(&photo.file_name);
+        }
+        let total = queue.len() as u64;
+        task.progress(0, total);
+        Ok(Self {
+            targets,
+            queue,
+            flight: None,
+            label: label.into(),
+            task,
+            total,
+            done: 0,
+            library: s.library_identity.clone(),
+            validated_revision: None,
+            supplied: crate::Supplied::default(),
+            kept_profiles: HashSet::f_B(),
+            failed: Default::default(),
+            #[cfg(test)]
+            targets_checked: std::cell::Cell::f_B(0),
+        })
+    }
+
+=== 96 ===
+--- A ---
+fn f_A(app: &mut VectorcraftApp, node: Option<&Node>, sel: Sel) -> Result<(), String> {
+    let Some(n) = node else { return Ok(()) };
+    match sel {
+        Sel::Opacity => {
+            app.run("transparency.set", json!({"item": null, "opacity": 100, "blend": "Normal"}))?;
+            return Ok(());
+        }
+        Sel::ItemOpacity(i) => {
+            app.run("transparency.set", aligned(app, json!({"item": i, "opacity": 100, "blend": "Normal"})))?;
+            return Ok(());
+        }
+        _ => {}
+    }
+    match selected_effects(app, n, sel) {
+        Some((item, ks)) => app.run("effect.remove", aligned(app, json!({"item": item, "indices": ks})))?,
+        None if matches!(sel, Sel::Item(_)) => app.run("appearance.removeItem", aligned(app, json!({"indices": selected_items(app, n, sel)})))?,
+        None => return Ok(()),
+    };
+    // Removing the active item clears it in the engine; a removed item effect leaves its item
+    // selected.
+    select_row(app, if let Sel::ItemEffect(i, _) = sel { Sel::Item(i) } else { Sel::None });
+    Ok(())
+}
+--- B ---
+fn f_B(&mut self, session: &mut VanishingPointSession, scene: &dyn VanishingScene, step: &str) -> Option<PlaneEdit> {
+        // pc: crates/ui-egui/src/dialogs/vp_ui.rs:398 `f_B`.
+        if self.drag.is_some() {
+            return None;
+        }
+        let i = self.selected.take().filter(|i| *i < session.planes.len())?;
+        let before = PlaneEdit::new(session.planes.clone(), session.torn.clone());
+        session.torn.resize(session.planes.len(), None);
+        session.planes.remove(i);
+        session.torn.remove(i);
+        for t in &mut session.torn {
+            match t {
+                Some(c) if c.from == i => *t = None,
+                Some(c) if c.from > i => c.from -= 1,
+                _ => {}
+            }
+        }
+        if !session.planes.is_empty() {
+            session.planes = scene.resolve(&session.planes, &session.torn);
+        }
+        let edit = PlaneEdit::new(session.planes.clone(), session.torn.clone());
+        self.events.push(VanishingPointEvent::Planes(EditEvent::set(craft_behavior::Mixed::Same(before), edit.clone(), step.into(), None)));
+        Some(edit)
+    }
+
+=== 97 ===
+--- A ---
+fn f_A() -> Vec<u8> {
+    std::env::var_os("XAUTHLOCALHOSTNAME").map(|name| name.into_encoded_bytes()).unwrap_or_else(|| {
+        match std::fs::read_to_string("/proc/sys/kernel/hostname") {
+            Ok(name) => name.trim().as_bytes().to_vec(),
+            Err(e) => {
+                log::info!("xwayland probe: can't read the host name: {e}");
+                Vec::new()
+            }
+        }
+    })
+}
+--- B ---
+fn f_B() -> Result<()> {
+    let arch = arch().ok_or_else(|| SandboxError::Unsupported(format!("no f_B filter for {}", std::env::consts::ARCH)))?;
+    let program = |rules: BTreeMap<i64, Vec<SeccompRule>>, errno: i32| -> Result<BpfProgram> {
+        let errno = u32::try_from(errno).map_err(not_enforced)?;
+        SeccompFilter::new(rules, SeccompAction::Allow, SeccompAction::Errno(errno), arch).and_then(BpfProgram::try_from).map_err(not_enforced)
+    };
+    let clone3 = program(BTreeMap::from([(libc::SYS_clone3, Vec::new())]), libc::ENOSYS)?;
+    let main = program(main_rules(std::process::id())?, libc::EPERM)?;
+    // Landlock already set no_new_privs, which installing a filter without privileges needs.
+    if std::env::consts::ARCH == "x86_64" {
+        seccompiler::apply_filter(&x32_filter()).map_err(not_enforced)?;
+    }
+    seccompiler::apply_filter(&clone3).map_err(not_enforced)?;
+    seccompiler::apply_filter(&main).map_err(not_enforced)?;
+    Ok(())
+}
+
+=== 98 ===
+--- A ---
+fn f_A(draw: &craft::ui::primitives::Draw<'_>, r: Rect, style: &TableBordersStyle) {
+    let shape = PaintShape::Rect(r, CornerRadius::ZERO);
+    draw.fill(&shape, style.face);
+    draw.stroke(&shape, StrokeWidth::Thin, style.edge);
+}
+--- B ---
+fn f_B(handle: *mut c_void, width: u32, height: u32) {
+        use windows_sys::Win32::UI::WindowsAndMessaging::{GWL_STYLE, GetWindowLongW};
+        // SAFETY: a query and a resize of one of our own windows.
+        unsafe {
+            let style = GetWindowLongW(handle, GWL_STYLE) as u32;
+            let (w, h) = outer(style, width, height);
+            SetWindowPos(handle, std::ptr::null_mut(), 0, 0, w, h, SWP_NOMOVE | SWP_NOZORDER);
+        }
+    }
+
+=== 99 ===
+--- A ---
+fn f_A(p: &Value, cmd: &str) -> Result<String> {
+    let f = str_param(p, "file").map(str::trim).filter(|f| !f.is_empty());
+    f.map(str::to_string).ok_or_else(|| bad(cmd, "give `file`, the JavaScript file's path or URL"))
+}
+--- B ---
+fn f_B(p: &Value, c: &str) -> Result<String> {
+    str_param(p, "name").map(str::trim).filter(|n| !n.is_empty()).map(str::to_string).ok_or_else(|| bad(c, "missing `name`"))
+}
+
+=== 100 ===
+--- A ---
+fn f_A(r: &mut BitReader, num_syms: i32) -> Result<i32> {
+    let (mut i, mut mk) = (0u32, 0i32);
+    const K: u32 = 3;
+    loop {
+        let b2 = if i > 0 { K + i - 1 } else { K };
+        let a = 1i32 << b2;
+        if num_syms <= mk + 3 * a {
+            return Ok(ns(r, (num_syms - mk) as u32)? as i32 + mk);
+        }
+        if flag(r)? {
+            i += 1;
+            mk += a;
+        } else {
+            return Ok(f(r, b2)? as i32 + mk);
+        }
+    }
+}
+--- B ---
+fn f_B() -> &'static [f32; 256] {
+    static LUT: OnceLock<[f32; 256]> = OnceLock::new();
+    LUT.get_or_init(|| std::array::from_fn(|i| srgb_to_linear(i as f32 / 255.0)))
+}
+

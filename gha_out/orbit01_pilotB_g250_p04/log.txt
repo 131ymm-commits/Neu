@@ -1,0 +1,14 @@
+версии: python 3.13.18 numpy 2.5.3
+начало: 2026-12-07T18:35:34Z
+этап pilotB_g250, часть 4 из 20
+GITHUB_SHA=18d310954c5479145d502d8673291919261bfc4f GITHUB_RUN_ID=47892271586
+процессоров: 4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+af1b70aff0de13d711c0bd824647c7b3cfd75d21a8301969e3599b9458a48585  experiments/2026-12-07_ORBIT-01/orbit_core.py
+89807668c727d2e145805fad7dbaf710921ebaeec0cc32229ff1d5f10bcf3212  experiments/2026-12-07_ORBIT-01/run_orbit.py
+3c9cc1b7ff56e34046d904db6f7061a0d73069cdc3a7564863d30922084d70a9  experiments/2026-12-07_ORBIT-01/make_plan.py
+59f04f0fd3f5b96a2609f40ba1215ed214fdf8628a6f78573287e73c405a5b52  experiments/2026-12-07_ORBIT-01/config_pilotB_g250.json
+a4d7619caf4a763644ea39590a414de27979460c4357179deec36d681ecb7b63  experiments/2026-12-07_ORBIT-01/plan_pilotB_g250.json
+часть 4/20: прогонов 50, с ошибкой 0, 96.4 с -> /home/runner/work/Neu/Neu/gha_out/orbit01_pilotB_g250_p04/runs_part4of20.json
+run_orbit.py pilotB_g250 4/20: код 0, 97 с
+конец: 2026-12-07T18:37:11Z

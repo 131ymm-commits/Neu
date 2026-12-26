@@ -1,0 +1,1 @@
+run_orbit.py pilotA_g500 1/12: код 0, 1032 с

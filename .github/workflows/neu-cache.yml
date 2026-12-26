@@ -1,0 +1,93 @@
+# Долгие бесплатные прогоны Neu с кешем между ними (ONION-06, язык Rattle: проверщик AnTT и компилятор собираются часами).
+# Площадка — GitHub Actions, слова автора, 29.11.2026: «Запускайся на сторонних мощностях. Гитхаб, Кагл, Колаб.»
+# Повод: Kaggle 26.12.2026 отвечает 429, а neu-par.yml каждый раз начинает с пустой машины. neu-run.yml и neu-par.yml не менялись.
+# Запуск: положить или изменить gha_cache/<имя>.sh и запушить. Настройки — в первых строках задания:
+#   # кеш: <имя>     какой кеш нужен (папка ~/neu-cache сохраняется под этим именем; без строки — имя задания)
+#   # частей: N      сколько раз подряд продолжать с места остановки (каждая часть — новая машина, не дольше 6 часов)
+# Кеш сохраняется, только если задание положило в папку файл .save. Пустой кеш начинается с кеша antt (готовый проверщик).
+# Секретов заданиям не даётся. Чужой код задания выполняют в контейнере Docker без доступа к папке репозитория на запись.
+name: neu-cache
+on:
+  push:
+    paths: ['gha_cache/*.sh']
+permissions:
+  contents: write
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.changed.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: changed
+        name: Задания, изменённые в этом пуше
+        run: |
+          BEFORE="${{ github.event.before }}"
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then BEFORE="HEAD~1"; fi
+          git log --first-parent --no-merges --name-only --format= "$BEFORE..${{ github.sha }}" -- 'gha_cache/*.sh' | sort -u > files
+          : > rows
+          while read -r f; do
+            [ -n "$f" ] && [ -f "$f" ] || continue
+            n=$(basename "$f" .sh)
+            c=$(sed -n 's/^# кеш: *\([A-Za-z0-9_-]*\).*/\1/p' "$f" | head -1)
+            p=$(sed -n 's/^# частей: *\([0-9]*\).*/\1/p' "$f" | head -1)
+            for i in $(seq 1 "${p:-1}"); do jq -nc --arg j "$n" --arg c "${c:-$n}" --argjson p "$i" '{job: $j, cache: $c, part: $p}' >> rows; done
+          done < files
+          echo "jobs=$(jq -cs . rows)" >> "$GITHUB_OUTPUT"
+          cat rows
+  run:
+    needs: list
+    if: needs.list.outputs.jobs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    strategy:
+      fail-fast: false
+      max-parallel: 1        # части одного задания идут по очереди: следующая продолжает предыдущую
+      matrix:
+        include: ${{ fromJSON(needs.list.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/neu-cache
+          key: neu-${{ matrix.cache }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.part }}
+          restore-keys: |
+            neu-${{ matrix.cache }}-
+            neu-antt-
+      - name: Прогон
+        id: run
+        timeout-minutes: 335
+        run: |
+          n="${{ matrix.job }}"
+          mkdir -p "gha_out/$n" ~/neu-cache
+          rm -f ~/neu-cache/.save
+          echo "часть ${{ matrix.part }}" >> "gha_out/$n/log.txt"
+          ( set -o pipefail; bash "gha_cache/$n.sh" "gha_out/$n" "${{ matrix.part }}" 2>&1 | tee -a "gha_out/$n/log.txt" ) || echo "задание $n завершилось с ошибкой" >> "gha_out/$n/log.txt"
+      - name: Сохранять ли кеш
+        id: mark
+        if: always()
+        run: |
+          if [ -f ~/neu-cache/.save ]; then rm -f ~/neu-cache/.save; echo "save=1" >> "$GITHUB_OUTPUT"; du -sh ~/neu-cache; fi
+      - uses: actions/cache/save@v4
+        if: always() && steps.mark.outputs.save == '1'
+        with:
+          path: ~/neu-cache
+          key: neu-${{ matrix.cache }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.part }}
+      - name: Коммит результатов
+        if: always()
+        run: |
+          n="${{ matrix.job }}"
+          mkdir -p "gha_out/$n"
+          if [ "${{ steps.run.outcome }}" != "success" ]; then echo "шаг прогона: ${{ steps.run.outcome }} (лимит шага 335 мин или сбой); вывод частичный" >> "gha_out/$n/log.txt"; fi
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add "gha_out/$n" || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Прогон GitHub Actions (с кешем): результаты gha_cache/$n.sh, часть ${{ matrix.part }}"
+          ok=0
+          for i in 1 2 3 4 5 6; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && { ok=1; break; }; sleep $((RANDOM % 20 + 5)); done
+          if [ "$ok" != 1 ]; then echo "результаты не попали в ветку после 6 попыток"; exit 1; fi

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 308" width="1080" height="308" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-label="Одни и те же 22 программы: от 105,3 до 8,1 млн строк"><rect width="1080" height="308" fill="#ffffff"/>
+<text x="24.0" y="36.0" font-size="21" fill="#191919" font-weight="600" text-anchor="start">Одни и те же 22 программы: от 105,3 до 8,1 млн строк</text>
+<text x="24.0" y="60.0" font-size="14" fill="#666666" font-weight="400" text-anchor="start">сколько строк надо хранить, если складывать этаж за этажом; последние три шага — расчёт, а не постройка</text>
+<rect x="24" y="80" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="42.0" y="91.0" font-size="13" fill="#191919" font-weight="400" text-anchor="start">свой код</text>
+<rect x="118.8" y="80" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="136.8" y="91.0" font-size="13" fill="#191919" font-weight="400" text-anchor="start">общая библиотека издателя</text>
+<rect x="342.8" y="80" width="12" height="12" rx="3" fill="#00b894"/>
+<text x="360.8" y="91.0" font-size="13" fill="#191919" font-weight="400" text-anchor="start">куски других его программ</text>
+<rect x="566.8" y="80" width="12" height="12" rx="3" fill="#f2a600"/>
+<text x="584.8" y="91.0" font-size="13" fill="#191919" font-weight="400" text-anchor="start">пакеты других авторов</text>
+<line x1="210.0" x2="210.0" y1="124" y2="262" stroke="#e4e4e4" stroke-width="1"/>
+<text x="210.0" y="280.0" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">0</text>
+<line x1="330.0" x2="330.0" y1="124" y2="262" stroke="#e4e4e4" stroke-width="1"/>
+<text x="330.0" y="280.0" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">20</text>
+<line x1="450.0" x2="450.0" y1="124" y2="262" stroke="#e4e4e4" stroke-width="1"/>
+<text x="450.0" y="280.0" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">40</text>
+<line x1="570.0" x2="570.0" y1="124" y2="262" stroke="#e4e4e4" stroke-width="1"/>
+<text x="570.0" y="280.0" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">60</text>
+<line x1="690.0" x2="690.0" y1="124" y2="262" stroke="#e4e4e4" stroke-width="1"/>
+<text x="690.0" y="280.0" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">80</text>
+<line x1="810.0" x2="810.0" y1="124" y2="262" stroke="#e4e4e4" stroke-width="1"/>
+<text x="810.0" y="280.0" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">100</text>
+<line x1="930.0" x2="930.0" y1="124" y2="262" stroke="#e4e4e4" stroke-width="1"/>
+<text x="930.0" y="280.0" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">120</text>
+<text x="930.0" y="300.0" font-size="12" fill="#666666" font-weight="400" text-anchor="end">миллионы строк кода</text>
+<text x="200.0" y="146.0" font-size="13" fill="#191919" font-weight="400" text-anchor="end">каждая носит всё своё</text>
+<rect x="211.0" y="132" width="26.2" height="18" rx="3" fill="#257de0"><title>каждая носит всё своё: 4,69 млн строк, 4,5 %</title></rect>
+<rect x="239.2" y="132" width="91.5" height="18" rx="3" fill="#f47230"><title>каждая носит всё своё: 15,58 млн строк, 14,8 %</title></rect>
+<text x="284.9" y="145.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">15 %</text>
+<rect x="332.6" y="132" width="0.5" height="18" rx="3" fill="#00b894"><title>каждая носит всё своё: 0,25 млн строк, 0,2 %</title></rect>
+<rect x="334.1" y="132" width="506.7" height="18" rx="3" fill="#f2a600"><title>каждая носит всё своё: 84,78 млн строк, 80,5 %</title></rect>
+<text x="587.5" y="145.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">81 %</text>
+<text x="849.8" y="146.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">105,3 млн</text>
+<text x="200.0" y="172.0" font-size="13" fill="#191919" font-weight="400" text-anchor="end">каждый пакет один раз</text>
+<rect x="211.0" y="158" width="26.2" height="18" rx="3" fill="#257de0"><title>каждый пакет один раз: 4,69 млн строк, 16,4 %</title></rect>
+<rect x="239.2" y="158" width="66.6" height="18" rx="3" fill="#f47230"><title>каждый пакет один раз: 11,43 млн строк, 40,0 %</title></rect>
+<text x="272.4" y="171.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">40 %</text>
+<rect x="309.2" y="158" width="71.4" height="18" rx="3" fill="#f2a600"><title>каждый пакет один раз: 12,24 млн строк, 42,8 %</title></rect>
+<text x="344.9" y="171.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">43 %</text>
+<text x="389.6" y="172.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">28,6 млн</text>
+<text x="200.0" y="198.0" font-size="13" fill="#191919" font-weight="400" text-anchor="end">одна ревизия библиотеки</text>
+<rect x="211.0" y="184" width="26.2" height="18" rx="3" fill="#257de0"><title>одна ревизия библиотеки: 4,69 млн строк, 25,2 %</title></rect>
+<rect x="239.2" y="184" width="6.5" height="18" rx="3" fill="#f47230"><title>одна ревизия библиотеки: 1,42 млн строк, 7,6 %</title></rect>
+<rect x="249.1" y="184" width="71.4" height="18" rx="3" fill="#f2a600"><title>одна ревизия библиотеки: 12,24 млн строк, 65,8 %</title></rect>
+<text x="284.8" y="197.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">66 %</text>
+<text x="329.5" y="198.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">18,6 млн</text>
+<text x="200.0" y="224.0" font-size="13" fill="#191919" font-weight="400" text-anchor="end">один выпуск на пакет</text>
+<rect x="211.0" y="210" width="26.2" height="18" rx="3" fill="#257de0"><title>один выпуск на пакет: 4,69 млн строк, 35,3 %</title></rect>
+<rect x="239.2" y="210" width="6.5" height="18" rx="3" fill="#f47230"><title>один выпуск на пакет: 1,42 млн строк, 10,7 %</title></rect>
+<rect x="249.1" y="210" width="39.6" height="18" rx="3" fill="#f2a600"><title>один выпуск на пакет: 6,93 млн строк, 52,2 %</title></rect>
+<text x="268.9" y="223.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">52 %</text>
+<text x="297.7" y="224.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">13,3 млн</text>
+<text x="200.0" y="250.0" font-size="13" fill="#191919" font-weight="400" text-anchor="end">повторы — ссылками</text>
+<rect x="211.0" y="236" width="15.2" height="18" rx="3" fill="#257de0"><title>повторы — ссылками: 2,86 млн строк, 35,4 %</title></rect>
+<rect x="228.2" y="236" width="3.7" height="18" rx="3" fill="#f47230"><title>повторы — ссылками: 0,95 млн строк, 11,7 %</title></rect>
+<rect x="235.3" y="236" width="22.2" height="18" rx="3" fill="#f2a600"><title>повторы — ссылками: 4,03 млн строк, 49,9 %</title></rect>
+<text x="266.5" y="250.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">8,1 млн</text>
+</svg>

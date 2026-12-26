@@ -1,0 +1,3 @@
+src/Ids.antt:5:26: warning: `suc` is brought in here and nothing in this file uses it: take it off the `use` line
+src/Ids.antt:5:31: warning: `zero` is brought in here and nothing in this file uses it: take it off the `use` line
+src/Ids.antt: 15 declaration(s) admitted, 0 rejected, 0 with holes; nothing from the cache (47 imported module(s) elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 593 of the kernel item(s) this session admitted

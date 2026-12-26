@@ -1,0 +1,1383 @@
+{
+ "приложений_взято": 12,
+ "приложений_разобрано": 12,
+ "семейств": 11,
+ "сбои": [],
+ "методов": 415487,
+ "единиц": 13222458,
+ "T": 16,
+ "B": {
+  "методов": 160271,
+  "единиц": 11468063,
+  "доля_повтора_в_приложении": {
+   "медиана": 0.1676,
+   "кв25": 0.0813,
+   "кв75": 0.2336,
+   "мин": 0.0073,
+   "макс": 0.4756,
+   "n": 12
+  },
+  "доля_повтора_всего": 0.2001,
+  "уникального_всего": 0.8407,
+  "доля_кода_короче_T": 0.1327,
+  "кривая_усвоения": {
+   "доля_нового": {
+    "1": 1.0,
+    "2": 0.9682,
+    "5": 0.9149,
+    "9–11": 0.8183
+   },
+   "показатель_степени": {
+    "среднее": 0.9021,
+    "sd_по_порядкам": 0.0621
+   },
+   "уникальное_к_сумме": 0.887,
+   "порядков": 200
+  },
+  "состав": {
+   "общие библиотеки": {
+    "всего": 0.6823,
+    "в_приложении": {
+     "медиана": 0.6539,
+     "кв25": 0.1352,
+     "кв75": 0.9241,
+     "мин": 0.0,
+     "макс": 0.994,
+     "n": 12
+    }
+   },
+   "своё": {
+    "всего": 0.0257,
+    "в_приложении": {
+     "медиана": 0.0218,
+     "кв25": 0.0062,
+     "кв75": 0.0519,
+     "мин": 0.0002,
+     "макс": 0.9808,
+     "n": 12
+    }
+   },
+   "редкое": {
+    "всего": 0.0335,
+    "в_приложении": {
+     "медиана": 0.022,
+     "кв25": 0.0073,
+     "кв75": 0.0495,
+     "мин": 0.0,
+     "макс": 0.1132,
+     "n": 12
+    }
+   },
+   "неопознанное переименованное": {
+    "всего": 0.2585,
+    "в_приложении": {
+     "медиана": 0.0,
+     "кв25": 0.0,
+     "кв75": 0.5852,
+     "мин": 0.0,
+     "макс": 0.8825,
+     "n": 12
+    }
+   }
+  },
+  "переименовано_в_приложении": {
+   "медиана": 0.0,
+   "кв25": 0.0,
+   "кв75": 0.6371,
+   "мин": 0.0,
+   "макс": 0.9886,
+   "n": 12
+  },
+  "читаемых_приложений": 8,
+  "своё_в_читаемых": {
+   "приложений": 8,
+   "доля_своего": {
+    "медиана": 0.0415,
+    "кв25": 0.0219,
+    "кв75": 0.3035,
+    "мин": 0.006,
+    "макс": 0.9808,
+    "n": 8
+   },
+   "повтор_своего": {
+    "медиана": 0.0058,
+    "кв25": 0.0,
+    "кв75": 0.0111,
+    "мин": 0.0,
+    "макс": 0.0124,
+    "n": 8
+   },
+   "повтор_своего_всего": 0.0086
+  },
+  "повтор_по_видам": {
+   "общие библиотеки": 0.281,
+   "своё": 0.0088,
+   "редкое": 0.029,
+   "неопознанное переименованное": 0.0277
+  },
+  "разные_корни_у_одного_отпечатка": 0.0942,
+  "крупнейшие_корни": [
+   {
+    "корень": "androidx.compose",
+    "доля_всего_кода": 0.1938,
+    "приложений": 6,
+    "семейств": 6
+   },
+   {
+    "корень": "kotlin",
+    "доля_всего_кода": 0.0625,
+    "приложений": 8,
+    "семейств": 8
+   },
+   {
+    "корень": "com.google.android.material",
+    "доля_всего_кода": 0.0557,
+    "приложений": 8,
+    "семейств": 8
+   },
+   {
+    "корень": "androidx.constraintlayout",
+    "доля_всего_кода": 0.0508,
+    "приложений": 6,
+    "семейств": 6
+   },
+   {
+    "корень": "androidx.core",
+    "доля_всего_кода": 0.0469,
+    "приложений": 10,
+    "семейств": 10
+   },
+   {
+    "корень": "androidx.appcompat",
+    "доля_всего_кода": 0.0356,
+    "приложений": 9,
+    "семейств": 9
+   },
+   {
+    "корень": "androidx.collection",
+    "доля_всего_кода": 0.0246,
+    "приложений": 9,
+    "семейств": 9
+   },
+   {
+    "корень": "kotlinx.coroutines",
+    "доля_всего_кода": 0.0244,
+    "приложений": 7,
+    "семейств": 7
+   },
+   {
+    "корень": "androidx.recyclerview",
+    "доля_всего_кода": 0.0211,
+    "приложений": 8,
+    "семейств": 8
+   },
+   {
+    "корень": "androidx.health",
+    "доля_всего_кода": 0.0178,
+    "приложений": 3,
+    "семейств": 3
+   },
+   {
+    "корень": "android.support",
+    "доля_всего_кода": 0.0153,
+    "приложений": 8,
+    "семейств": 8
+   },
+   {
+    "корень": "com.google.common",
+    "доля_всего_кода": 0.0145,
+    "приложений": 4,
+    "семейств": 4
+   },
+   {
+    "корень": "androidx.fragment",
+    "доля_всего_кода": 0.0134,
+    "приложений": 7,
+    "семейств": 7
+   },
+   {
+    "корень": "androidx.glance",
+    "доля_всего_кода": 0.0094,
+    "приложений": 4,
+    "семейств": 4
+   },
+   {
+    "корень": "androidx.datastore",
+    "доля_всего_кода": 0.0092,
+    "приложений": 5,
+    "семейств": 5
+   },
+   {
+    "корень": "androidx.work",
+    "доля_всего_кода": 0.0089,
+    "приложений": 4,
+    "семейств": 4
+   },
+   {
+    "корень": "androidx.room",
+    "доля_всего_кода": 0.0074,
+    "приложений": 5,
+    "семейств": 5
+   },
+   {
+    "корень": "okhttp3",
+    "доля_всего_кода": 0.0061,
+    "приложений": 2,
+    "семейств": 2
+   },
+   {
+    "корень": "androidx.transition",
+    "доля_всего_кода": 0.006,
+    "приложений": 5,
+    "семейств": 5
+   },
+   {
+    "корень": "androidx.lifecycle",
+    "доля_всего_кода": 0.0059,
+    "приложений": 9,
+    "семейств": 9
+   },
+   {
+    "корень": "kotlinx.serialization",
+    "доля_всего_кода": 0.0057,
+    "приложений": 3,
+    "семейств": 3
+   },
+   {
+    "корень": "androidx.window",
+    "доля_всего_кода": 0.0046,
+    "приложений": 5,
+    "семейств": 5
+   },
+   {
+    "корень": "androidx.emoji2",
+    "доля_всего_кода": 0.0045,
+    "приложений": 8,
+    "семейств": 8
+   },
+   {
+    "корень": "coil3",
+    "доля_всего_кода": 0.0044,
+    "приложений": 3,
+    "семейств": 3
+   },
+   {
+    "корень": "okio",
+    "доля_всего_кода": 0.0043,
+    "приложений": 4,
+    "семейств": 4
+   },
+   {
+    "корень": "androidx.activity",
+    "доля_всего_кода": 0.0041,
+    "приложений": 7,
+    "семейств": 7
+   },
+   {
+    "корень": "inet.ipaddr",
+    "доля_всего_кода": 0.0041,
+    "приложений": 2,
+    "семейств": 2
+   },
+   {
+    "корень": "androidx.mediarouter",
+    "доля_всего_кода": 0.0035,
+    "приложений": 1,
+    "семейств": 1
+   },
+   {
+    "корень": "org.jdom2",
+    "доля_всего_кода": 0.0032,
+    "приложений": 1,
+    "семейств": 1
+   },
+   {
+    "корень": "androidx.viewpager",
+    "доля_всего_кода": 0.0029,
+    "приложений": 4,
+    "семейств": 4
+   },
+   {
+    "корень": "androidx.vectordrawable",
+    "доля_всего_кода": 0.0029,
+    "приложений": 6,
+    "семейств": 6
+   },
+   {
+    "корень": "com.mikepenz.aboutlibraries",
+    "доля_всего_кода": 0.0025,
+    "приложений": 2,
+    "семейств": 2
+   },
+   {
+    "корень": "androidx.coordinatorlayout",
+    "доля_всего_кода": 0.0023,
+    "приложений": 6,
+    "семейств": 6
+   },
+   {
+    "корень": "androidx.preference",
+    "доля_всего_кода": 0.0023,
+    "приложений": 3,
+    "семейств": 3
+   },
+   {
+    "корень": "io.ktor",
+    "доля_всего_кода": 0.0023,
+    "приложений": 2,
+    "семейств": 2
+   },
+   {
+    "корень": "androidx.profileinstaller",
+    "доля_всего_кода": 0.0022,
+    "приложений": 8,
+    "семейств": 8
+   },
+   {
+    "корень": "androidx.savedstate",
+    "доля_всего_кода": 0.0018,
+    "приложений": 5,
+    "семейств": 5
+   },
+   {
+    "корень": "androidx.customview",
+    "доля_всего_кода": 0.0017,
+    "приложений": 8,
+    "семейств": 8
+   },
+   {
+    "корень": "kotlinx.collections",
+    "доля_всего_кода": 0.0017,
+    "приложений": 1,
+    "семейств": 1
+   },
+   {
+    "корень": "androidx.versionedparcelable",
+    "доля_всего_кода": 0.0016,
+    "приложений": 10,
+    "семейств": 10
+   }
+  ],
+  "органы": {
+   "интерфейс": {
+    "реализаций_встретилось": 3,
+    "доля_приложений_хоть_одна": 0.75,
+    "доля_приложений_две_и_больше": 0.3333,
+    "по_реализациям": {
+     "Material/AppCompat": 8,
+     "Compose": 4,
+     "Flutter": 1
+    }
+   },
+   "сеть (HTTP)": {
+    "реализаций_встретилось": 2,
+    "доля_приложений_хоть_одна": 0.1667,
+    "доля_приложений_две_и_больше": 0.0,
+    "по_реализациям": {
+     "OkHttp": 1,
+     "Ktor": 1
+    }
+   },
+   "JSON": {
+    "реализаций_встретилось": 1,
+    "доля_приложений_хоть_одна": 0.1667,
+    "доля_приложений_две_и_больше": 0.0,
+    "по_реализациям": {
+     "kotlinx.serialization": 2
+    }
+   },
+   "картинки": {
+    "реализаций_встретилось": 1,
+    "доля_приложений_хоть_одна": 0.1667,
+    "доля_приложений_две_и_больше": 0.0,
+    "по_реализациям": {
+     "Coil 3": 2
+    }
+   },
+   "база данных": {
+    "реализаций_встретилось": 1,
+    "доля_приложений_хоть_одна": 0.3333,
+    "доля_приложений_две_и_больше": 0.0,
+    "по_реализациям": {
+     "Room": 4
+    }
+   },
+   "параллельная работа": {
+    "реализаций_встретилось": 1,
+    "доля_приложений_хоть_одна": 0.5833,
+    "доля_приложений_две_и_больше": 0.0,
+    "по_реализациям": {
+     "корутины": 7
+    }
+   },
+   "сборка зависимостей": {
+    "реализаций_встретилось": 1,
+    "доля_приложений_хоть_одна": 0.25,
+    "доля_приложений_две_и_больше": 0.0,
+    "по_реализациям": {
+     "Dagger/Hilt": 3
+    }
+   },
+   "звук и видео": {
+    "реализаций_встретилось": 0,
+    "доля_приложений_хоть_одна": 0.0,
+    "доля_приложений_две_и_больше": 0.0,
+    "по_реализациям": {}
+   },
+   "журнал и сбои": {
+    "реализаций_встретилось": 1,
+    "доля_приложений_хоть_одна": 0.0833,
+    "доля_приложений_две_и_больше": 0.0,
+    "по_реализациям": {
+     "Timber": 1
+    }
+   },
+   "штрихкоды": {
+    "реализаций_встретилось": 2,
+    "доля_приложений_хоть_одна": 0.1667,
+    "доля_приложений_две_и_больше": 0.0833,
+    "по_реализациям": {
+     "ZXing": 2,
+     "ZXing Embedded": 1
+    }
+   },
+   "карты": {
+    "реализаций_встретилось": 0,
+    "доля_приложений_хоть_одна": 0.0,
+    "доля_приложений_две_и_больше": 0.0,
+    "по_реализациям": {}
+   },
+   "шифрование": {
+    "реализаций_встретилось": 0,
+    "доля_приложений_хоть_одна": 0.0,
+    "доля_приложений_две_и_больше": 0.0,
+    "по_реализациям": {}
+   },
+   "разметка Markdown": {
+    "реализаций_встретилось": 0,
+    "доля_приложений_хоть_одна": 0.0,
+    "доля_приложений_две_и_больше": 0.0,
+    "по_реализациям": {}
+   },
+   "дата и время": {
+    "реализаций_встретилось": 0,
+    "доля_приложений_хоть_одна": 0.0,
+    "доля_приложений_две_и_больше": 0.0,
+    "по_реализациям": {}
+   },
+   "фоновые задачи": {
+    "реализаций_встретилось": 1,
+    "доля_приложений_хоть_одна": 0.3333,
+    "доля_приложений_две_и_больше": 0.0,
+    "по_реализациям": {
+     "WorkManager": 4
+    }
+   }
+  }
+ },
+ "A": {
+  "доля_повтора_в_приложении": {
+   "медиана": 0.0156,
+   "кв25": 0.0069,
+   "кв75": 0.1585,
+   "мин": 0.0,
+   "макс": 0.4253,
+   "n": 12
+  },
+  "доля_повтора_всего": 0.134,
+  "уникального_всего": 0.9182,
+  "кривая_усвоения": {
+   "доля_нового": {
+    "1": 1.0,
+    "2": 0.9769,
+    "5": 0.9455,
+    "9–11": 0.8748
+   },
+   "показатель_степени": {
+    "среднее": 0.9368,
+    "sd_по_порядкам": 0.0704
+   },
+   "уникальное_к_сумме": 0.9225,
+   "порядков": 200
+  }
+ },
+ "чувствительность": {
+  "B, T=8": {
+   "методов": 259472,
+   "единиц": 12528058,
+   "доля_повтора_в_приложении": {
+    "медиана": 0.1991,
+    "кв25": 0.1021,
+    "кв75": 0.26,
+    "мин": 0.0352,
+    "макс": 0.5082,
+    "n": 12
+   },
+   "доля_повтора_всего": 0.229,
+   "уникального_всего": 0.8011,
+   "доля_кода_короче_T": 0.0525
+  },
+  "B, T=32": {
+   "методов": 93054,
+   "единиц": 9991508,
+   "доля_повтора_в_приложении": {
+    "медиана": 0.1378,
+    "кв25": 0.0654,
+    "кв75": 0.199,
+    "мин": 0.0067,
+    "макс": 0.4353,
+    "n": 12
+   },
+   "доля_повтора_всего": 0.1683,
+   "уникального_всего": 0.8729,
+   "доля_кода_короче_T": 0.2444
+  },
+  "B, T=64": {
+   "методов": 43926,
+   "единиц": 7797301,
+   "доля_повтора_в_приложении": {
+    "медиана": 0.1088,
+    "кв25": 0.0467,
+    "кв75": 0.1536,
+    "мин": 0.0,
+    "макс": 0.3717,
+    "n": 12
+   },
+   "доля_повтора_всего": 0.1171,
+   "уникального_всего": 0.9116,
+   "доля_кода_короче_T": 0.4103
+  },
+  "A, T=8": {
+   "методов": 259472,
+   "единиц": 12528058,
+   "доля_повтора_в_приложении": {
+    "медиана": 0.0204,
+    "кв25": 0.0091,
+    "кв75": 0.1732,
+    "мин": 0.0038,
+    "макс": 0.4623,
+    "n": 12
+   },
+   "доля_повтора_всего": 0.149,
+   "уникального_всего": 0.907,
+   "доля_кода_короче_T": 0.0525
+  },
+  "A, T=32": {
+   "методов": 93054,
+   "единиц": 9991508,
+   "доля_повтора_в_приложении": {
+    "медиана": 0.0123,
+    "кв25": 0.0059,
+    "кв75": 0.1317,
+    "мин": 0.0,
+    "макс": 0.3845,
+    "n": 12
+   },
+   "доля_повтора_всего": 0.1111,
+   "уникального_всего": 0.9331,
+   "доля_кода_короче_T": 0.2444
+  },
+  "A, T=64": {
+   "методов": 43926,
+   "единиц": 7797301,
+   "доля_повтора_в_приложении": {
+    "медиана": 0.0089,
+    "кв25": 0.0042,
+    "кв75": 0.0801,
+    "мин": 0.0,
+    "макс": 0.3339,
+    "n": 12
+   },
+   "доля_повтора_всего": 0.0706,
+   "уникального_всего": 0.9584,
+   "доля_кода_короче_T": 0.4103
+  }
+ },
+ "машинный_код": {
+  "приложений_с_машинным_кодом": 5,
+  "доля_машинного_в_коде": {
+   "медиана": 0.0,
+   "кв25": 0.0,
+   "кв75": 0.0051,
+   "мин": 0.0,
+   "макс": 0.9218,
+   "n": 12
+  },
+  "байт_всего": 59486616,
+  "байт_dex_всего": 80939800,
+  "точный_повтор_файлов": 0.0009,
+  "частые_имена": [
+   {
+    "имя": "libgojni.so",
+    "приложений": 1,
+    "МБ": 41.7
+   },
+   {
+    "имя": "libflutter.so",
+    "приложений": 1,
+    "МБ": 11.3
+   },
+   {
+    "имя": "libapp.so",
+    "приложений": 1,
+    "МБ": 5.8
+   },
+   {
+    "имя": "libmmkv.so",
+    "приложений": 1,
+    "МБ": 0.6
+   },
+   {
+    "имя": "libandroidx.graphics.path.so",
+    "приложений": 4,
+    "МБ": 0.0
+   },
+   {
+    "имя": "libimage_processing_util_jni.so",
+    "приложений": 1,
+    "МБ": 0.0
+   },
+   {
+    "имя": "liblibsigsys.so",
+    "приложений": 1,
+    "МБ": 0.0
+   },
+   {
+    "имя": "libdatastore_shared_counter.so",
+    "приложений": 3,
+    "МБ": 0.0
+   },
+   {
+    "имя": "libsurface_util_jni.so",
+    "приложений": 1,
+    "МБ": 0.0
+   }
+  ]
+ },
+ "размеры_МБ": {
+  "APK": {
+   "медиана": 4.4887,
+   "кв25": 2.0367,
+   "кв75": 11.6791,
+   "мин": 0.0745,
+   "макс": 45.725,
+   "n": 12
+  },
+  "dex": {
+   "медиана": 3.6155,
+   "кв25": 1.3684,
+   "кв75": 6.8672,
+   "мин": 0.1342,
+   "макс": 30.5919,
+   "n": 12
+  },
+  "ресурсы": {
+   "медиана": 1.4851,
+   "кв25": 0.3595,
+   "кв75": 2.0374,
+   "мин": 0.0092,
+   "макс": 4.4086,
+   "n": 12
+  },
+  "assets": {
+   "медиана": 0.0024,
+   "кв25": 0.0,
+   "кв75": 0.0966,
+   "мин": 0.0,
+   "макс": 0.7291,
+   "n": 12
+  },
+  "прочее": {
+   "медиана": 0.195,
+   "кв25": 0.0916,
+   "кв75": 0.3749,
+   "мин": 0.0046,
+   "макс": 0.6862,
+   "n": 12
+  }
+ },
+ "лицензии_выборки": {
+  "GPL-3.0-or-later": 6,
+  "MIT": 2,
+  "Apache-2.0": 2,
+  "GPL-2.0-or-later": 1,
+  "BSD-3-Clause": 1
+ },
+ "примеры": {
+  "повтор_своего_кода": [
+   {
+    "приложений": 3,
+    "где": [
+     "de.dennisguse.opentracks: Landroidx/constraintlayout/widget/ConstraintLayout$1;-><clinit>",
+     "wseemann.media.romote: Landroidx/constraintlayout/motion/widget/MotionLayout$2;-><clinit>",
+     "eu.webdragon.storygame: Landroidx/constraintlayout/widget/ConstraintLayout$1;-><clinit>"
+    ],
+    "единиц": 52
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "eu.webdragon.storygame: Landroidx/constraintlayout/core/SolverVariable$Type;->$values",
+     "org.projectmaxs.module.fileread: Lorg/projectmaxs/shared/global/messagecontent/ContactNumber$NumberType;->$values",
+     "org.projectmaxs.main: Lorg/projectmaxs/shared/global/messagecontent/ContactNumber$NumberType;->$values"
+    ],
+    "единиц": 29
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.dennisguse.opentracks: Landroidx/preference/EditTextPreferenceDialogFragment;->newInstance",
+     "wseemann.media.romote: Landroidx/preference/EditTextPreferenceDialogFragment;->newInstance"
+    ],
+    "единиц": 20
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "dev.bg.jetbird: Ldev/bg/jetbird/MainActivity;->componentManager",
+     "net.millaguie.cosmovisor: Lnet/millaguie/cosmovisor/MainActivity;->k"
+    ],
+    "единиц": 28
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "eu.webdragon.storygame: Landroidx/annotation/InspectableProperty$ValueType;->$values",
+     "org.projectmaxs.module.fileread: Lorg/projectmaxs/shared/global/messagecontent/Sms$Type;->$values",
+     "org.projectmaxs.main: Lorg/projectmaxs/shared/global/messagecontent/Sms$Type;->$values"
+    ],
+    "единиц": 39
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.dennisguse.opentracks: Lde/dennisguse/opentracks/sensors/sensorData/SensorDataSet;-><init>",
+     "wseemann.media.romote: Landroidx/compose/animation/EnterExitTransitionElement;-><init>"
+    ],
+    "единиц": 20
+   },
+   {
+    "приложений": 5,
+    "где": [
+     "de.dennisguse.opentracks: Landroidx/core/location/altitude/impl/protobuf/GeneratedMessageLite$1;-><clinit>",
+     "wseemann.media.romote: Landroidx/loader/content/ModernAsyncTask$4;-><clinit>",
+     "de.anderdonau.hackersdiet: Landroid/support/v4/content/ModernAsyncTask$4;-><clinit>"
+    ],
+    "единиц": 30
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "wseemann.media.romote: Landroidx/compose/foundation/gestures/AnchoredDraggableKt$restartable$2$1$emit$1;->invokeSuspend",
+     "eu.webdragon.storygame: Lkotlinx/coroutines/flow/CancellableFlowImpl$collect$2$emit$1;->invokeSuspend"
+    ],
+    "единиц": 20
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.dennisguse.opentracks: Landroidx/health/connect/client/impl/platform/aggregate/AggregationResultGroupedByDurationWithMinTime;->copy$default",
+     "net.millaguie.cosmovisor: Lnet/millaguie/cosmovisor/domain/model/EclipseEvent;->copy$default"
+    ],
+    "единиц": 17
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "eu.webdragon.storygame: Landroidx/constraintlayout/core/widgets/ConstraintAnchor$Type;->$values",
+     "org.projectmaxs.module.fileread: Lorg/projectmaxs/shared/global/messagecontent/CommandHelp$ArgType;->$values",
+     "org.projectmaxs.main: Lorg/projectmaxs/shared/global/messagecontent/CommandHelp$ArgType;->$values"
+    ],
+    "единиц": 51
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "dev.bg.jetbird: Ldev/bg/jetbird/Hilt_JetBird$1;->hide",
+     "net.millaguie.cosmovisor: Lcl3;->u"
+    ],
+    "единиц": 27
+   },
+   {
+    "приложений": 5,
+    "где": [
+     "wseemann.media.romote: Landroidx/activity/EdgeToEdge;-><clinit>",
+     "dev.bg.jetbird: Landroidx/activity/EdgeToEdge;-><clinit>",
+     "com.yogeshpaliyal.deepr: Lb/m;-><clinit>"
+    ],
+    "единиц": 21
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "dev.bg.jetbird: Ldev/bg/jetbird/ui/screens/routeselector/RouteSelectorViewModel$calculateRoutes$1;->invokeSuspend",
+     "net.millaguie.cosmovisor: Las2;->w"
+    ],
+    "единиц": 17
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "dev.bg.jetbird: Ldev/bg/jetbird/Hilt_JetBird$1;->onResultReceived",
+     "net.millaguie.cosmovisor: Ljp0;->o"
+    ],
+    "единиц": 90
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "wseemann.media.romote: Landroidx/compose/runtime/StaticValueHolder;->equals",
+     "com.yogeshpaliyal.deepr: LG2/g;->equals"
+    ],
+    "единиц": 24
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "dev.bg.jetbird: Ldev/bg/jetbird/ui/screens/profile/ProfileScreenKt$$ExternalSyntheticLambda11;-><init>",
+     "net.millaguie.cosmovisor: Lb3;-><init>",
+     "com.yogeshpaliyal.deepr: LJ/L0;-><init>"
+    ],
+    "единиц": 16
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "wseemann.media.romote: Landroidx/compose/ui/SensitiveContentNode;->equals",
+     "com.yogeshpaliyal.deepr: Lj3/c;->equals"
+    ],
+    "единиц": 20
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "dev.bg.jetbird: Landroidx/compose/runtime/OpaqueKey;->equals",
+     "net.millaguie.cosmovisor: Lbd2;->equals"
+    ],
+    "единиц": 24
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "wseemann.media.romote: Lcom/mikepenz/aboutlibraries/entity/Scm;->equals",
+     "com.yogeshpaliyal.deepr: LY3/b;->equals"
+    ],
+    "единиц": 46
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.dennisguse.opentracks: Landroidx/preference/ListPreference;->setValue",
+     "wseemann.media.romote: Landroidx/preference/ListPreference;->setValue"
+    ],
+    "единиц": 26
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "dev.bg.jetbird: Ldev/bg/jetbird/ui/screens/home/HomeScreenKt$WhenMappings;-><clinit>",
+     "net.millaguie.cosmovisor: Ldj3;-><clinit>"
+    ],
+    "единиц": 28
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "de.dennisguse.opentracks: Lkotlinx/coroutines/CoroutineName;->equals",
+     "dev.bg.jetbird: Ldev/bg/jetbird/data/model/CIDR;->equals",
+     "net.millaguie.cosmovisor: Loe0;->equals"
+    ],
+    "единиц": 24
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "dev.bg.jetbird: Landroidx/compose/foundation/layout/CrossAxisAlignment$HorizontalCrossAxisAlignment;->equals",
+     "net.millaguie.cosmovisor: Ld32;->equals"
+    ],
+    "единиц": 24
+   },
+   {
+    "приложений": 4,
+    "где": [
+     "wseemann.media.romote: Landroidx/loader/content/ModernAsyncTask;->getHandler",
+     "eu.webdragon.storygame: Landroidx/loader/content/ModernAsyncTask;->getHandler",
+     "de.anderdonau.hackersdiet: Landroid/support/v4/content/ModernAsyncTask;->getHandler"
+    ],
+    "единиц": 21
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "wseemann.media.romote: Landroidx/compose/foundation/gestures/PressGestureScopeImpl$awaitRelease$1;->invokeSuspend",
+     "eu.webdragon.storygame: Lkotlinx/coroutines/flow/SubscribedFlowCollector$onSubscription$1;->invokeSuspend"
+    ],
+    "единиц": 19
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "de.dennisguse.opentracks: Landroidx/annotation/InspectableProperty$ValueType;->$values",
+     "wseemann.media.romote: Landroidx/annotation/InspectableProperty$ValueType;->$values",
+     "net.millaguie.cosmovisor: Lnet/millaguie/cosmovisor/domain/model/CelestialBody;->$values"
+    ],
+    "единиц": 19
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "wseemann.media.romote: Lcom/mikepenz/aboutlibraries/entity/Developer;->equals",
+     "com.yogeshpaliyal.deepr: LT3/N;->equals"
+    ],
+    "единиц": 35
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "de.dennisguse.opentracks: Landroid/support/v4/media/MediaBrowserCompat$Subscription;-><init>",
+     "de.anderdonau.hackersdiet: Landroid/support/v4/media/MediaBrowserCompat$Subscription;-><init>",
+     "uk.sensoryunderload.infinilist: Landroid/support/v4/media/MediaBrowserCompat$Subscription;-><init>"
+    ],
+    "единиц": 18
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.dennisguse.opentracks: Landroidx/core/provider/FontRequestWorker$$ExternalSyntheticBackport0;->m",
+     "wseemann.media.romote: Landroidx/activity/OnBackPressedCallback$$ExternalSyntheticThrowIAE2;->m"
+    ],
+    "единиц": 27
+   },
+   {
+    "приложений": 5,
+    "где": [
+     "de.dennisguse.opentracks: Lde/dennisguse/opentracks/databinding/TrackRecordingBinding;-><init>",
+     "wseemann.media.romote: Landroidx/compose/animation/EnterExitTransitionKt$$ExternalSyntheticLambda0;-><init>",
+     "dev.bg.jetbird: Landroidx/compose/animation/EnterExitTransitionKt$$ExternalSyntheticLambda0;-><init>"
+    ],
+    "единиц": 16
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "dev.bg.jetbird: Ldev/bg/jetbird/ui/screens/profile/ProfileScreenKt$$ExternalSyntheticLambda11;-><init>",
+     "net.millaguie.cosmovisor: Lbg3;-><init>"
+    ],
+    "единиц": 17
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "wseemann.media.romote: Landroidx/compose/runtime/OpaqueKey;->equals",
+     "eu.webdragon.storygame: Lkotlinx/coroutines/CoroutineName;->equals",
+     "com.yogeshpaliyal.deepr: LF4/w;->equals"
+    ],
+    "единиц": 24
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "de.dennisguse.opentracks: Landroidx/annotation/RestrictTo$Scope;->$values",
+     "wseemann.media.romote: Landroidx/annotation/RestrictTo$Scope;->$values",
+     "net.millaguie.cosmovisor: Lnet/millaguie/cosmovisor/domain/model/EclipseType;->$values"
+    ],
+    "единиц": 17
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "de.dennisguse.opentracks: Landroidx/room/TriggerBasedInvalidationTracker$syncTriggers$2$1$1$WhenMappings;-><clinit>",
+     "wseemann.media.romote: Landroidx/activity/OnBackPressedDispatcher$addCallback$observer$1$WhenMappings;-><clinit>",
+     "eu.webdragon.storygame: Lkotlin/LazyKt__LazyJVMKt$WhenMappings;-><clinit>"
+    ],
+    "единиц": 37
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "wseemann.media.romote: Lcoil3/compose/RealDrawScopeSizeResolver$size$$inlined$mapNotNull$1;->collect",
+     "eu.webdragon.storygame: Lkotlinx/coroutines/flow/CancellableFlowImpl;->collect"
+    ],
+    "единиц": 23
+   },
+   {
+    "приложений": 5,
+    "где": [
+     "de.dennisguse.opentracks: Lde/dennisguse/opentracks/databinding/ActivitySettingsCustomLayoutBinding;-><init>",
+     "dev.bg.jetbird: Landroidx/compose/animation/EnterExitTransitionElement;-><init>",
+     "com.yogeshpaliyal.deepr: Landroidx/lifecycle/H;-><init>"
+    ],
+    "единиц": 18
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.dennisguse.opentracks: Landroidx/work/impl/model/DependencyDao_Impl;-><init>",
+     "wseemann.media.romote: Lwseemann/media/romote/database/recents/RecentChannelDao_Impl;-><init>"
+    ],
+    "единиц": 20
+   },
+   {
+    "приложений": 4,
+    "где": [
+     "de.dennisguse.opentracks: Landroidx/constraintlayout/core/widgets/analyzer/WidgetRun$1;-><clinit>",
+     "wseemann.media.romote: Landroidx/constraintlayout/solver/SolverVariable$1;-><clinit>",
+     "eu.webdragon.storygame: Landroidx/constraintlayout/core/widgets/analyzer/WidgetRun$1;-><clinit>"
+    ],
+    "единиц": 63
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "wseemann.media.romote: Landroidx/compose/animation/SharedBoundsNodeElement;->equals",
+     "com.yogeshpaliyal.deepr: LB/y;->equals"
+    ],
+    "единиц": 24
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "wseemann.media.romote: Lkotlinx/coroutines/flow/FlowKt__ZipKt$combine$$inlined$combineUnsafe$FlowKt__ZipKt$1$2;->invoke",
+     "eu.webdragon.storygame: Lkotlinx/coroutines/flow/FlowKt__ZipKt$combine$$inlined$combineUnsafe$FlowKt__ZipKt$1$2;->invoke"
+    ],
+    "единиц": 18
+   }
+  ],
+  "разные_корни": [
+   {
+    "приложений": 5,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v13/view/DragStartHelper;-><init>",
+     "wseemann.media.romote: Landroidx/core/view/DragStartHelper;-><init>",
+     "de.dennisguse.opentracks: Landroidx/core/view/DragStartHelper;-><init>"
+    ],
+    "единиц": 22
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "dev.bg.jetbird: Landroidx/lifecycle/ProcessLifecycleOwner$attach$1$onActivityPreCreated$1;->onActivityPostStarted",
+     "net.millaguie.cosmovisor: Liq2$a;->onActivityPostStarted"
+    ],
+    "единиц": 28
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/app/FragmentManagerImpl;->dispatchOnFragmentDestroyed",
+     "uk.sensoryunderload.infinilist: Landroidx/fragment/app/FragmentManagerImpl;->dispatchOnFragmentDestroyed"
+    ],
+    "единиц": 49
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/widget/ExploreByTouchHelper;->clearKeyboardFocusForVirtualView",
+     "de.dennisguse.opentracks: Landroidx/customview/widget/ExploreByTouchHelper;->clearKeyboardFocusForVirtualView"
+    ],
+    "единиц": 20
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/widget/ViewDragHelper;->clearMotionHistory",
+     "wseemann.media.romote: Landroidx/customview/widget/ViewDragHelper;->clearMotionHistory",
+     "eu.webdragon.storygame: Landroidx/customview/widget/ViewDragHelper;->clearMotionHistory"
+    ],
+    "единиц": 51
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "dev.bg.jetbird: Landroidx/datastore/preferences/protobuf/GeneratedMessageLite;->getDefaultInstance",
+     "net.millaguie.cosmovisor: Lj51;->d",
+     "com.yogeshpaliyal.deepr: Landroidx/datastore/preferences/protobuf/t;->d"
+    ],
+    "единиц": 70
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/widget/DrawerLayout;->setDrawerShadow",
+     "uk.sensoryunderload.infinilist: Landroidx/drawerlayout/widget/DrawerLayout;->setDrawerShadow",
+     "eu.webdragon.storygame: Landroidx/drawerlayout/widget/DrawerLayout;->setDrawerShadow"
+    ],
+    "единиц": 46
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/content/res/ResourcesCompat$FontCallback;->callbackSuccessAsync",
+     "uk.sensoryunderload.infinilist: Landroidx/core/content/res/ResourcesCompat$FontCallback;->callbackSuccessAsync"
+    ],
+    "единиц": 20
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/view/PagerTabStrip;-><init>",
+     "wseemann.media.romote: Landroidx/viewpager/widget/PagerTabStrip;-><init>",
+     "de.dennisguse.opentracks: Landroidx/viewpager/widget/PagerTabStrip;-><init>"
+    ],
+    "единиц": 165
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/app/FragmentPagerAdapter;->setPrimaryItem",
+     "uk.sensoryunderload.infinilist: Landroidx/fragment/app/FragmentPagerAdapter;->setPrimaryItem"
+    ],
+    "единиц": 27
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/widget/TextViewCompat$OreoCallback;->createProcessTextIntentForResolveInfo",
+     "de.dennisguse.opentracks: Landroidx/core/widget/TextViewCompat$OreoCallback;->createProcessTextIntentForResolveInfo"
+    ],
+    "единиц": 29
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "wseemann.media.romote: Landroidx/lifecycle/viewmodel/internal/SynchronizedObjectKt;->synchronized",
+     "de.dennisguse.opentracks: Landroidx/lifecycle/viewmodel/internal/SynchronizedObjectKt;->synchronized"
+    ],
+    "единиц": 20
+   },
+   {
+    "приложений": 5,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/view/ViewPropertyAnimatorCompat;->scaleX",
+     "wseemann.media.romote: Landroidx/core/view/ViewPropertyAnimatorCompat;->scaleX",
+     "de.dennisguse.opentracks: Landroidx/core/view/ViewPropertyAnimatorCompat;->scaleX"
+    ],
+    "единиц": 18
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "wseemann.media.romote: Lcoil3/util/LifecyclesKt$awaitStarted$2$1;->onStart",
+     "eu.webdragon.storygame: Lkotlinx/coroutines/channels/ProduceKt$awaitClose$4$1;->invoke"
+    ],
+    "единиц": 16
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "dev.bg.jetbird: Landroidx/datastore/preferences/protobuf/MessageSchema;->isOneofPresent",
+     "net.millaguie.cosmovisor: Lyz1;->q"
+    ],
+    "единиц": 23
+   },
+   {
+    "приложений": 5,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/view/ViewPropertyAnimatorCompat;->rotationY",
+     "wseemann.media.romote: Landroidx/core/view/ViewPropertyAnimatorCompat;->rotationY",
+     "de.dennisguse.opentracks: Landroidx/core/view/ViewPropertyAnimatorCompat;->rotationY"
+    ],
+    "единиц": 18
+   },
+   {
+    "приложений": 5,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/widget/ViewGroupUtils;->getDescendantRect",
+     "wseemann.media.romote: Landroidx/coordinatorlayout/widget/ViewGroupUtils;->getDescendantRect",
+     "de.dennisguse.opentracks: Landroidx/coordinatorlayout/widget/ViewGroupUtils;->getDescendantRect"
+    ],
+    "единиц": 16
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/widget/DrawerLayout$AccessibilityDelegate;->dispatchPopulateAccessibilityEvent",
+     "de.dennisguse.opentracks: Landroidx/drawerlayout/widget/DrawerLayout$AccessibilityDelegate;->dispatchPopulateAccessibilityEvent"
+    ],
+    "единиц": 44
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "wseemann.media.romote: Landroidx/compose/foundation/AbstractClickableNode$emitHoverEnter$1$1;->invokeSuspend",
+     "eu.webdragon.storygame: Lkotlinx/coroutines/flow/internal/ChannelLimitedFlowMerge$collectTo$2$1;->invokeSuspend"
+    ],
+    "единиц": 47
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "wseemann.media.romote: Landroidx/core/util/LogWriter;->flushBuilder",
+     "uk.sensoryunderload.infinilist: Landroidx/core/util/LogWriter;->flushBuilder",
+     "eu.webdragon.storygame: Landroidx/core/util/LogWriter;->flushBuilder"
+    ],
+    "единиц": 30
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "wseemann.media.romote: Lcom/google/android/material/internal/ViewOverlayApi14$OverlayViewGroup;->getOffset",
+     "uk.sensoryunderload.infinilist: Landroidx/transition/ViewOverlayApi14$OverlayViewGroup;->getOffset",
+     "eu.webdragon.storygame: Lcom/google/android/material/internal/ViewOverlayApi14$OverlayViewGroup;->getOffset"
+    ],
+    "единиц": 32
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/widget/ViewDragHelper;->computeSettleDuration",
+     "de.dennisguse.opentracks: Landroidx/customview/widget/ViewDragHelper;->computeSettleDuration"
+    ],
+    "единиц": 83
+   },
+   {
+    "приложений": 5,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/view/ViewPager;-><clinit>",
+     "wseemann.media.romote: Landroidx/viewpager/widget/ViewPager;-><clinit>",
+     "de.dennisguse.opentracks: Landroidx/viewpager/widget/ViewPager;-><clinit>"
+    ],
+    "единиц": 31
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/provider/SelfDestructiveThread$1;->handleMessage",
+     "de.dennisguse.opentracks: Landroidx/core/provider/SelfDestructiveThread$1;->handleMessage"
+    ],
+    "единиц": 24
+   },
+   {
+    "приложений": 4,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/widget/SlidingPaneLayout$LayoutParams;-><init>",
+     "wseemann.media.romote: Landroidx/slidingpanelayout/widget/SlidingPaneLayout$LayoutParams;-><init>",
+     "de.dennisguse.opentracks: Landroidx/slidingpanelayout/widget/SlidingPaneLayout$LayoutParams;-><init>"
+    ],
+    "единиц": 23
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/app/NotificationCompat$Action$Builder;-><init>",
+     "uk.sensoryunderload.infinilist: Landroidx/core/app/NotificationCompat$Action$Builder;-><init>"
+    ],
+    "единиц": 32
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->addDurationItem",
+     "de.dennisguse.opentracks: Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->addDurationItem"
+    ],
+    "единиц": 27
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/content/FileProvider;->getPathStrategy",
+     "uk.sensoryunderload.infinilist: Landroidx/core/content/FileProvider;->getPathStrategy"
+    ],
+    "единиц": 46
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/widget/DrawerLayout;->addDrawerListener",
+     "de.dennisguse.opentracks: Landroidx/drawerlayout/widget/DrawerLayout;->addDrawerListener"
+    ],
+    "единиц": 20
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/content/AsyncTaskLoader;->dump",
+     "de.dennisguse.opentracks: Landroidx/loader/content/AsyncTaskLoader;->dump"
+    ],
+    "единиц": 98
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "dev.bg.jetbird: Landroidx/glance/appwidget/protobuf/ByteString;->copyFrom",
+     "com.yogeshpaliyal.deepr: Landroidx/datastore/preferences/protobuf/f;->e"
+    ],
+    "единиц": 38
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/media/MediaSessionManager;->getSessionManager",
+     "uk.sensoryunderload.infinilist: Landroidx/media/MediaSessionManager;->getSessionManager"
+    ],
+    "единиц": 31
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/widget/NestedScrollView;->addView",
+     "de.dennisguse.opentracks: Landroidx/core/widget/NestedScrollView;->addView"
+    ],
+    "единиц": 18
+   },
+   {
+    "приложений": 3,
+    "где": [
+     "wseemann.media.romote: Landroidx/room/concurrent/Synchronized_jvmAndroidKt;->synchronized",
+     "de.dennisguse.opentracks: Landroidx/room/concurrent/Synchronized_jvmAndroidKt;->synchronized",
+     "eu.webdragon.storygame: Lkotlin/StandardKt__SynchronizedKt;->synchronized"
+    ],
+    "единиц": 20
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/graphics/ColorUtils;->compositeColors",
+     "wseemann.media.romote: Landroidx/core/graphics/ColorUtils$Api26Impl;->compositeColors"
+    ],
+    "единиц": 143
+   },
+   {
+    "приложений": 5,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/text/util/LinkifyCompat;->addLinks",
+     "wseemann.media.romote: Landroidx/core/text/util/LinkifyCompat;->addLinks",
+     "de.dennisguse.opentracks: Landroidx/core/text/util/LinkifyCompat;->addLinks"
+    ],
+    "единиц": 22
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/arch/lifecycle/ComputableLiveData;-><init>",
+     "uk.sensoryunderload.infinilist: Landroidx/lifecycle/ComputableLiveData;-><init>"
+    ],
+    "единиц": 43
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/app/FragmentTransitionCompat21;->hasSimpleTarget",
+     "eu.webdragon.storygame: Landroidx/fragment/app/FragmentTransitionCompat21;->hasSimpleTarget"
+    ],
+    "единиц": 35
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/graphics/ColorUtils;->LABToXYZ",
+     "wseemann.media.romote: Landroidx/core/graphics/ColorUtils;->LABToXYZ"
+    ],
+    "единиц": 100
+   },
+   {
+    "приложений": 2,
+    "где": [
+     "de.anderdonau.hackersdiet: Landroid/support/v4/graphics/TypefaceCompatApi24Impl;-><clinit>",
+     "wseemann.media.romote: Landroidx/core/graphics/TypefaceCompatApi24Impl;-><clinit>"
+    ],
+    "единиц": 94
+   }
+  ]
+ }
+}

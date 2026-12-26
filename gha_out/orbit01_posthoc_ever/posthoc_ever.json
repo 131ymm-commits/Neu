@@ -1,0 +1,1524 @@
+{
+ "T": -410.0,
+ "alpha_per_confirmatory": 0.00625,
+ "checks": {
+  "confirmatory": {
+   "K1": {
+    "ever": {
+     "ci95": [
+      0.015576,
+      0.143628
+     ],
+     "ci_tost": [
+      -0.001991,
+      0.161194
+     ],
+     "diff": 0.08,
+     "differs": false,
+     "equivalent": false,
+     "n": 400,
+     "n01": 71,
+     "n10": 103,
+     "p_mcnemar_exact": 0.01851031864558661,
+     "share_a": 0.73,
+     "share_b": 0.65,
+     "verdict": "не установлено"
+    },
+    "final": {
+     "ci95": [
+      0.010174,
+      0.13908
+     ],
+     "ci_tost": [
+      -0.00751,
+      0.156764
+     ],
+     "diff": 0.075,
+     "differs": false,
+     "equivalent": false,
+     "n": 400,
+     "n01": 73,
+     "n10": 103,
+     "p_mcnemar_exact": 0.02853138074781567,
+     "share_a": 0.7225,
+     "share_b": 0.6475,
+     "verdict": "не установлено"
+    },
+    "same_verdict": true,
+    "spec": {
+     "a": "iso_l4",
+     "about": "изотропное правило, настройки из точки 1: λ = 4 против λ = 1",
+     "b": "iso_l1",
+     "kind": "paired",
+     "name": "K1"
+    }
+   },
+   "K2": {
+    "ever": {
+     "ci95": [
+      0.242313,
+      0.344752
+     ],
+     "ci_tost": [
+      0.22826,
+      0.358804
+     ],
+     "diff": 0.295,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "n01": 13,
+     "n10": 131,
+     "p_mcnemar_exact": 1.045643154542324e-25,
+     "share_a": 0.945,
+     "share_b": 0.65,
+     "verdict": "различие"
+    },
+    "final": {
+     "ci95": [
+      0.241851,
+      0.345214
+     ],
+     "ci_tost": [
+      0.227672,
+      0.359393
+     ],
+     "diff": 0.295,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "n01": 14,
+     "n10": 132,
+     "p_mcnemar_exact": 3.017065441233176e-25,
+     "share_a": 0.9425,
+     "share_b": 0.6475,
+     "verdict": "различие"
+    },
+    "same_verdict": true,
+    "spec": {
+     "a": "iso_l0.25",
+     "about": "изотропное правило, настройки из точки 1: λ = 1/4 против λ = 1",
+     "b": "iso_l1",
+     "kind": "paired",
+     "name": "K2"
+    }
+   },
+   "K3": {
+    "ever": {
+     "ci95": [
+      0.015576,
+      0.143628
+     ],
+     "ci_tost": [
+      -0.001991,
+      0.161194
+     ],
+     "diff": 0.08,
+     "differs": false,
+     "equivalent": false,
+     "n": 400,
+     "n01": 71,
+     "n10": 103,
+     "p_mcnemar_exact": 0.01851031864558661,
+     "share_a": 0.73,
+     "share_b": 0.65,
+     "verdict": "не установлено"
+    },
+    "final": {
+     "ci95": [
+      0.010174,
+      0.13908
+     ],
+     "ci_tost": [
+      -0.00751,
+      0.156764
+     ],
+     "diff": 0.075,
+     "differs": false,
+     "equivalent": false,
+     "n": 400,
+     "n01": 73,
+     "n10": 103,
+     "p_mcnemar_exact": 0.02853138074781567,
+     "share_a": 0.7225,
+     "share_b": 0.6475,
+     "verdict": "не установлено"
+    },
+    "same_verdict": true,
+    "spec": {
+     "a": "isoR_l4",
+     "about": "изотропное правило, настроенное заново в точке λ = 4, против λ = 1",
+     "b": "iso_l1",
+     "kind": "paired",
+     "name": "K3"
+    }
+   },
+   "K4": {
+    "ever": {
+     "ci95": [
+      0.242313,
+      0.344752
+     ],
+     "ci_tost": [
+      0.22826,
+      0.358804
+     ],
+     "diff": 0.295,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "n01": 13,
+     "n10": 131,
+     "p_mcnemar_exact": 1.045643154542324e-25,
+     "share_a": 0.945,
+     "share_b": 0.65,
+     "verdict": "различие"
+    },
+    "final": {
+     "ci95": [
+      0.241851,
+      0.345214
+     ],
+     "ci_tost": [
+      0.227672,
+      0.359393
+     ],
+     "diff": 0.295,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "n01": 14,
+     "n10": 132,
+     "p_mcnemar_exact": 3.017065441233176e-25,
+     "share_a": 0.9425,
+     "share_b": 0.6475,
+     "verdict": "различие"
+    },
+    "same_verdict": true,
+    "spec": {
+     "a": "isoR_l0.25",
+     "about": "изотропное правило, настроенное заново в точке λ = 1/4, против λ = 1",
+     "b": "iso_l1",
+     "kind": "paired",
+     "name": "K4"
+    }
+   },
+   "K5": {
+    "ever": {
+     "ci95": [
+      -0.140177,
+      -0.009077
+     ],
+     "ci_tost": [
+      -0.158162,
+      0.008908
+     ],
+     "diff": -0.075,
+     "differs": false,
+     "equivalent": false,
+     "n": 400,
+     "n01": 106,
+     "n10": 76,
+     "p_mcnemar_exact": 0.031301783942613494,
+     "share_a": 0.53,
+     "share_b": 0.605,
+     "verdict": "не установлено"
+    },
+    "final": {
+     "ci95": [
+      -0.146887,
+      -0.012317
+     ],
+     "ci_tost": [
+      -0.165347,
+      0.006143
+     ],
+     "diff": -0.08,
+     "differs": false,
+     "equivalent": false,
+     "n": 400,
+     "n01": 112,
+     "n10": 80,
+     "p_mcnemar_exact": 0.025016096927259396,
+     "share_a": 0.465,
+     "share_b": 0.545,
+     "verdict": "не установлено"
+    },
+    "same_verdict": true,
+    "spec": {
+     "a": "diag_l4",
+     "about": "покоординатная σ: λ = 4 против λ = 1",
+     "b": "diag_l1",
+     "kind": "paired",
+     "name": "K5"
+    }
+   },
+   "K6": {
+    "ever": {
+     "ci95": [
+      -0.132242,
+      0.007864
+     ],
+     "ci_tost": [
+      -0.151462,
+      0.027083
+     ],
+     "diff": -0.0625,
+     "differs": false,
+     "equivalent": false,
+     "n": 400,
+     "n01": 116,
+     "n10": 91,
+     "p_mcnemar_exact": 0.09505503368014931,
+     "share_a": 0.5425,
+     "share_b": 0.605,
+     "verdict": "не установлено"
+    },
+    "final": {
+     "ci95": [
+      -0.129605,
+      0.010202
+     ],
+     "ci_tost": [
+      -0.148784,
+      0.029381
+     ],
+     "diff": -0.06,
+     "differs": false,
+     "equivalent": true,
+     "n": 400,
+     "n01": 115,
+     "n10": 91,
+     "p_mcnemar_exact": 0.10882355441865185,
+     "share_a": 0.485,
+     "share_b": 0.545,
+     "verdict": "эквивалентно"
+    },
+    "same_verdict": false,
+    "spec": {
+     "a": "diag_l0.25",
+     "about": "покоординатная σ: λ = 1/4 против λ = 1",
+     "b": "diag_l1",
+     "kind": "paired",
+     "name": "K6"
+    }
+   },
+   "K7": {
+    "ever": {
+     "ci95": [
+      0.063165,
+      0.246835
+     ],
+     "ci_tost": [
+      0.037969,
+      0.272031
+     ],
+     "diff_of_diffs": 0.155,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "p_normal": 0.0009394745969000251,
+     "verdict": "описание (по правилу мощности вердикта нет)"
+    },
+    "final": {
+     "ci95": [
+      0.062642,
+      0.247358
+     ],
+     "ci_tost": [
+      0.037303,
+      0.272697
+     ],
+     "diff_of_diffs": 0.155,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "p_normal": 0.0010042629341207032,
+     "verdict": "описание (по правилу мощности вердикта нет)"
+    },
+    "same_verdict": true,
+    "spec": {
+     "a1": "iso_l4",
+     "a2": "diag_l4",
+     "about": "зависимость от λ = 4 у изотропного правила против покоординатной σ",
+     "b1": "iso_l1",
+     "b2": "diag_l1",
+     "descriptive": true,
+     "kind": "interaction",
+     "name": "K7"
+    }
+   },
+   "K8": {
+    "ever": {
+     "ci95": [
+      0.270305,
+      0.444695
+     ],
+     "ci_tost": [
+      0.246382,
+      0.468618
+     ],
+     "diff_of_diffs": 0.3575,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "p_normal": 8.881784197001252e-16,
+     "verdict": "описание (по правилу мощности вердикта нет)"
+    },
+    "final": {
+     "ci95": [
+      0.265394,
+      0.444606
+     ],
+     "ci_tost": [
+      0.240809,
+      0.469191
+     ],
+     "diff_of_diffs": 0.355,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "p_normal": 8.215650382226158e-15,
+     "verdict": "описание (по правилу мощности вердикта нет)"
+    },
+    "same_verdict": true,
+    "spec": {
+     "a1": "iso_l0.25",
+     "a2": "diag_l0.25",
+     "about": "зависимость от λ = 1/4 у изотропного правила против покоординатной σ",
+     "b1": "iso_l1",
+     "b2": "diag_l1",
+     "descriptive": true,
+     "kind": "interaction",
+     "name": "K8"
+    }
+   }
+  },
+  "gates": {
+   "V2": {
+    "ever": {
+     "ci95": [
+      -0.090501,
+      0.035774
+     ],
+     "ci_tost": [
+      -0.102303,
+      0.047577
+     ],
+     "diff": -0.0275,
+     "differs": false,
+     "equivalent": true,
+     "n": 400,
+     "n01": 89,
+     "n10": 78,
+     "p_mcnemar_exact": 0.4391289287803373,
+     "share_a": 0.6225,
+     "share_b": 0.65,
+     "verdict": "эквивалентно"
+    },
+    "final": {
+     "ci95": [
+      -0.088211,
+      0.03846
+     ],
+     "ci_tost": [
+      -0.10005,
+      0.050299
+     ],
+     "diff": -0.025,
+     "differs": false,
+     "equivalent": true,
+     "n": 400,
+     "n01": 89,
+     "n10": 79,
+     "p_mcnemar_exact": 0.4875669955799865,
+     "share_a": 0.6225,
+     "share_b": 0.6475,
+     "verdict": "эквивалентно"
+    },
+    "same_verdict": true,
+    "spec": {
+     "a": "perm",
+     "about": "перестановка нейронов у ReLU: распределение исхода то же",
+     "alpha": 0.01,
+     "b": "iso_l1",
+     "name": "V2"
+    }
+   },
+   "V3": {
+    "ever": {
+     "ci95": [
+      -0.036962,
+      0.031987
+     ],
+     "ci_tost": [
+      -0.043406,
+      0.038431
+     ],
+     "diff": -0.0025,
+     "differs": false,
+     "equivalent": true,
+     "n": 400,
+     "n01": 25,
+     "n10": 24,
+     "p_mcnemar_exact": 1.0,
+     "share_a": 0.93,
+     "share_b": 0.9325,
+     "verdict": "эквивалентно"
+    },
+    "final": {
+     "ci95": [
+      -0.050448,
+      0.040498
+     ],
+     "ci_tost": [
+      -0.058949,
+      0.048999
+     ],
+     "diff": -0.005,
+     "differs": false,
+     "equivalent": true,
+     "n": 400,
+     "n01": 44,
+     "n10": 42,
+     "p_mcnemar_exact": 0.9142116370824501,
+     "share_a": 0.8675,
+     "share_b": 0.8725,
+     "verdict": "эквивалентно"
+    },
+    "same_verdict": true,
+    "spec": {
+     "a": "tanh_flip",
+     "about": "отражение знаков у tanh: распределение исхода то же",
+     "alpha": 0.01,
+     "b": "tanh_l1",
+     "name": "V3"
+    }
+   }
+  },
+  "positive": {
+   "V4": {
+    "ever": {
+     "ci95": [
+      -0.585257,
+      -0.474445
+     ],
+     "ci_tost": [
+      -0.595614,
+      -0.464088
+     ],
+     "diff": -0.5325,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "n01": 227,
+     "n10": 14,
+     "p_mcnemar_exact": 1.0492434512176862e-50,
+     "share_a": 0.1175,
+     "share_b": 0.65,
+     "verdict": "различие"
+    },
+    "final": {
+     "ci95": [
+      -0.599654,
+      -0.489898
+     ],
+     "ci_tost": [
+      -0.609913,
+      -0.479639
+     ],
+     "diff": -0.5475,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "n01": 232,
+     "n10": 13,
+     "p_mcnemar_exact": 4.9853232799354145e-53,
+     "share_a": 0.1,
+     "share_b": 0.6475,
+     "verdict": "различие"
+    },
+    "same_verdict": true,
+    "spec": {
+     "a": "iso_bad",
+     "about": "заведомо плохие настройки против выбранных, точка 1: мера обязана их различить",
+     "alpha": 0.01,
+     "b": "iso_l1",
+     "name": "V4"
+    }
+   }
+  },
+  "secondary": {
+   "S0a": {
+    "ever": {
+     "ci95": [
+      -0.112015,
+      0.022463
+     ],
+     "ci_tost": [
+      -0.101205,
+      0.011653
+     ],
+     "diff": -0.045,
+     "differs": false,
+     "equivalent": true,
+     "n": 400,
+     "n01": 104,
+     "n10": 86,
+     "p_mcnemar_exact": 0.2173561879393427,
+     "share_a": 0.605,
+     "share_b": 0.65,
+     "verdict": "эквивалентно"
+    },
+    "final": {
+     "ci95": [
+      -0.117309,
+      0.017807
+     ],
+     "ci_tost": [
+      -0.106448,
+      0.006945
+     ],
+     "diff": -0.05,
+     "differs": false,
+     "equivalent": true,
+     "n": 400,
+     "n01": 106,
+     "n10": 86,
+     "p_mcnemar_exact": 0.1701478595963577,
+     "share_a": 0.5975,
+     "share_b": 0.6475,
+     "verdict": "эквивалентно"
+    },
+    "same_verdict": true,
+    "spec": {
+     "a": "iso_l16",
+     "about": "изотропное правило: крайняя точка λ = 16 против 1",
+     "alpha": 0.05,
+     "b": "iso_l1",
+     "name": "S0a"
+    }
+   },
+   "S0b": {
+    "ever": {
+     "ci95": [
+      -0.423834,
+      -0.297559
+     ],
+     "ci_tost": [
+      -0.413683,
+      -0.30771
+     ],
+     "diff": -0.3625,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "n01": 182,
+     "n10": 37,
+     "p_mcnemar_exact": 3.384288758322562e-24,
+     "share_a": 0.2875,
+     "share_b": 0.65,
+     "verdict": "различие"
+    },
+    "final": {
+     "ci95": [
+      -0.421669,
+      -0.294749
+     ],
+     "ci_tost": [
+      -0.411466,
+      -0.304951
+     ],
+     "diff": -0.36,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "n01": 182,
+     "n10": 38,
+     "p_mcnemar_exact": 9.863279232730439e-24,
+     "share_a": 0.2875,
+     "share_b": 0.6475,
+     "verdict": "различие"
+    },
+    "same_verdict": true,
+    "spec": {
+     "a": "iso_l0.0625",
+     "about": "изотропное правило: крайняя точка λ = 1/16 против 1",
+     "alpha": 0.05,
+     "b": "iso_l1",
+     "name": "S0b"
+    }
+   },
+   "S1a": {
+    "ever": {
+     "ci95": [
+      0.232291,
+      0.334873
+     ],
+     "ci_tost": [
+      0.240537,
+      0.326627
+     ],
+     "diff": 0.285,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "n01": 14,
+     "n10": 128,
+     "p_mcnemar_exact": 3.2226810632723062e-24,
+     "share_a": 0.935,
+     "share_b": 0.65,
+     "verdict": "различие"
+    },
+    "final": {
+     "ci95": [
+      0.221827,
+      0.325437
+     ],
+     "ci_tost": [
+      0.230156,
+      0.317108
+     ],
+     "diff": 0.275,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "n01": 16,
+     "n10": 126,
+     "p_mcnemar_exact": 2.2258113520509096e-22,
+     "share_a": 0.9225,
+     "share_b": 0.6475,
+     "verdict": "различие"
+    },
+    "same_verdict": true,
+    "spec": {
+     "a": "iso_l2",
+     "about": "изотропное правило: λ = 2 против 1",
+     "alpha": 0.05,
+     "b": "iso_l1",
+     "name": "S1a"
+    }
+   },
+   "S1b": {
+    "ever": {
+     "ci95": [
+      0.031813,
+      0.152267
+     ],
+     "ci_tost": [
+      0.041496,
+      0.142584
+     ],
+     "diff": 0.0925,
+     "differs": true,
+     "equivalent": true,
+     "n": 400,
+     "n01": 59,
+     "n10": 96,
+     "p_mcnemar_exact": 0.0036930366149680186,
+     "share_a": 0.7425,
+     "share_b": 0.65,
+     "verdict": "различие меньше интересного"
+    },
+    "final": {
+     "ci95": [
+      0.025984,
+      0.148146
+     ],
+     "ci_tost": [
+      0.035804,
+      0.138326
+     ],
+     "diff": 0.0875,
+     "differs": true,
+     "equivalent": true,
+     "n": 400,
+     "n01": 62,
+     "n10": 97,
+     "p_mcnemar_exact": 0.006822620067898665,
+     "share_a": 0.735,
+     "share_b": 0.6475,
+     "verdict": "различие меньше интересного"
+    },
+    "same_verdict": true,
+    "spec": {
+     "a": "iso_l0.5",
+     "about": "изотропное правило: λ = 1/2 против 1",
+     "alpha": 0.05,
+     "b": "iso_l1",
+     "name": "S1b"
+    }
+   },
+   "S1c": {
+    "ever": {
+     "ci95": [
+      -0.226033,
+      -0.0874
+     ],
+     "ci_tost": [
+      -0.214888,
+      -0.098545
+     ],
+     "diff": -0.1575,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "n01": 137,
+     "n10": 74,
+     "p_mcnemar_exact": 1.7216930084106377e-05,
+     "share_a": 0.4475,
+     "share_b": 0.605,
+     "verdict": "различие"
+    },
+    "final": {
+     "ci95": [
+      -0.206011,
+      -0.072596
+     ],
+     "ci_tost": [
+      -0.195286,
+      -0.083321
+     ],
+     "diff": -0.14,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "n01": 125,
+     "n10": 69,
+     "p_mcnemar_exact": 7.059531424383367e-05,
+     "share_a": 0.405,
+     "share_b": 0.545,
+     "verdict": "различие"
+    },
+    "same_verdict": true,
+    "spec": {
+     "a": "diag_l16",
+     "about": "покоординатная σ: λ = 16 против 1",
+     "alpha": 0.05,
+     "b": "diag_l1",
+     "name": "S1c"
+    }
+   },
+   "S1d": {
+    "ever": {
+     "ci95": [
+      -0.201841,
+      -0.066816
+     ],
+     "ci_tost": [
+      -0.190987,
+      -0.07767
+     ],
+     "diff": -0.135,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "n01": 126,
+     "n10": 72,
+     "p_mcnemar_exact": 0.00015185854094876695,
+     "share_a": 0.47,
+     "share_b": 0.605,
+     "verdict": "различие"
+    },
+    "final": {
+     "ci95": [
+      -0.195041,
+      -0.05869
+     ],
+     "ci_tost": [
+      -0.18408,
+      -0.069651
+     ],
+     "diff": -0.1275,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "n01": 126,
+     "n10": 75,
+     "p_mcnemar_exact": 0.0003943508751024046,
+     "share_a": 0.4175,
+     "share_b": 0.545,
+     "verdict": "различие"
+    },
+    "same_verdict": true,
+    "spec": {
+     "a": "diag_l0.0625",
+     "about": "покоординатная σ: λ = 1/16 против 1",
+     "alpha": 0.05,
+     "b": "diag_l1",
+     "name": "S1d"
+    }
+   },
+   "S2a": {
+    "ever": {
+     "ci95": [
+      0.027924,
+      0.15118
+     ],
+     "ci_tost": [
+      0.037832,
+      0.141272
+     ],
+     "diff": 0.09,
+     "differs": true,
+     "equivalent": true,
+     "n": 400,
+     "n01": 63,
+     "n10": 99,
+     "p_mcnemar_exact": 0.005792604049686914,
+     "share_a": 0.74,
+     "share_b": 0.65,
+     "verdict": "различие меньше интересного"
+    },
+    "final": {
+     "ci95": [
+      0.03064,
+      0.153439
+     ],
+     "ci_tost": [
+      0.040512,
+      0.143568
+     ],
+     "diff": 0.0925,
+     "differs": true,
+     "equivalent": true,
+     "n": 400,
+     "n01": 62,
+     "n10": 99,
+     "p_mcnemar_exact": 0.0044031396262927645,
+     "share_a": 0.74,
+     "share_b": 0.6475,
+     "verdict": "различие меньше интересного"
+    },
+    "same_verdict": true,
+    "spec": {
+     "a": "smg_l1",
+     "about": "деление на чувствительность против изотропного правила, точка 1",
+     "alpha": 0.05,
+     "b": "iso_l1",
+     "name": "S2a"
+    }
+   },
+   "S2b": {
+    "ever": {
+     "ci95": [
+      -0.605291,
+      -0.499187
+     ],
+     "ci_tost": [
+      -0.596762,
+      -0.507716
+     ],
+     "diff": -0.555,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "n01": 231,
+     "n10": 9,
+     "p_mcnemar_exact": 7.364524415082599e-57,
+     "share_a": 0.095,
+     "share_b": 0.65,
+     "verdict": "различие"
+    },
+    "final": {
+     "ci95": [
+      -0.612228,
+      -0.507175
+     ],
+     "ci_tost": [
+      -0.603783,
+      -0.51562
+     ],
+     "diff": -0.5625,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "n01": 233,
+     "n10": 8,
+     "p_mcnemar_exact": 1.47050251502926e-58,
+     "share_a": 0.085,
+     "share_b": 0.6475,
+     "verdict": "различие"
+    },
+    "same_verdict": true,
+    "spec": {
+     "a": "mult_l1",
+     "about": "относительная мутация против изотропного правила, точка 1",
+     "alpha": 0.05,
+     "b": "iso_l1",
+     "name": "S2b"
+    }
+   },
+   "S2c": {
+    "ever": {
+     "ci95": [
+      -0.693744,
+      -0.599788
+     ],
+     "ci_tost": [
+      -0.686191,
+      -0.607341
+     ],
+     "diff": -0.65,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "n01": 260,
+     "n10": 0,
+     "p_mcnemar_exact": 1.0795210693868056e-78,
+     "share_a": 0.0,
+     "share_b": 0.65,
+     "verdict": "различие"
+    },
+    "final": {
+     "ci95": [
+      -0.69133,
+      -0.597227
+     ],
+     "ci_tost": [
+      -0.683765,
+      -0.604792
+     ],
+     "diff": -0.6475,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "n01": 259,
+     "n10": 0,
+     "p_mcnemar_exact": 2.1590421387736112e-78,
+     "share_a": 0.0,
+     "share_b": 0.6475,
+     "verdict": "различие"
+    },
+    "same_verdict": true,
+    "spec": {
+     "a": "norm_l1",
+     "about": "шум по норме блока против изотропного правила, точка 1",
+     "alpha": 0.05,
+     "b": "iso_l1",
+     "name": "S2c"
+    }
+   },
+   "S2d": {
+    "ever": {
+     "ci95": [
+      -0.110946,
+      0.021394
+     ],
+     "ci_tost": [
+      -0.100308,
+      0.010755
+     ],
+     "diff": -0.045,
+     "differs": false,
+     "equivalent": true,
+     "n": 400,
+     "n01": 101,
+     "n10": 83,
+     "p_mcnemar_exact": 0.20999553888817243,
+     "share_a": 0.605,
+     "share_b": 0.65,
+     "verdict": "эквивалентно"
+    },
+    "final": {
+     "ci95": [
+      -0.169867,
+      -0.034114
+     ],
+     "ci_tost": [
+      -0.158954,
+      -0.045026
+     ],
+     "diff": -0.1025,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "n01": 119,
+     "n10": 78,
+     "p_mcnemar_exact": 0.004255224082004131,
+     "share_a": 0.545,
+     "share_b": 0.6475,
+     "verdict": "различие"
+    },
+    "same_verdict": false,
+    "spec": {
+     "a": "diag_l1",
+     "about": "покоординатная σ против изотропного правила, точка 1",
+     "alpha": 0.05,
+     "b": "iso_l1",
+     "name": "S2d"
+    }
+   },
+   "S3a": {
+    "ever": {
+     "ci95": [
+      -0.004876,
+      0.004876
+     ],
+     "ci_tost": [
+      -0.004092,
+      0.004092
+     ],
+     "diff": 0.0,
+     "differs": false,
+     "equivalent": true,
+     "n": 400,
+     "n01": 0,
+     "n10": 0,
+     "p_mcnemar_exact": 1.0,
+     "share_a": 0.73,
+     "share_b": 0.73,
+     "verdict": "эквивалентно"
+    },
+    "final": {
+     "ci95": [
+      -0.004876,
+      0.004876
+     ],
+     "ci_tost": [
+      -0.004092,
+      0.004092
+     ],
+     "diff": 0.0,
+     "differs": false,
+     "equivalent": true,
+     "n": 400,
+     "n01": 0,
+     "n10": 0,
+     "p_mcnemar_exact": 1.0,
+     "share_a": 0.7225,
+     "share_b": 0.7225,
+     "verdict": "эквивалентно"
+    },
+    "same_verdict": true,
+    "spec": {
+     "a": "isoR_l4",
+     "about": "что даёт настройка заново в точке λ = 4",
+     "alpha": 0.05,
+     "b": "iso_l4",
+     "name": "S3a"
+    }
+   },
+   "S3b": {
+    "ever": {
+     "ci95": [
+      -0.004876,
+      0.004876
+     ],
+     "ci_tost": [
+      -0.004092,
+      0.004092
+     ],
+     "diff": 0.0,
+     "differs": false,
+     "equivalent": true,
+     "n": 400,
+     "n01": 0,
+     "n10": 0,
+     "p_mcnemar_exact": 1.0,
+     "share_a": 0.945,
+     "share_b": 0.945,
+     "verdict": "эквивалентно"
+    },
+    "final": {
+     "ci95": [
+      -0.004876,
+      0.004876
+     ],
+     "ci_tost": [
+      -0.004092,
+      0.004092
+     ],
+     "diff": 0.0,
+     "differs": false,
+     "equivalent": true,
+     "n": 400,
+     "n01": 0,
+     "n10": 0,
+     "p_mcnemar_exact": 1.0,
+     "share_a": 0.9425,
+     "share_b": 0.9425,
+     "verdict": "эквивалентно"
+    },
+    "same_verdict": true,
+    "spec": {
+     "a": "isoR_l0.25",
+     "about": "что даёт настройка заново в точке λ = 1/4",
+     "alpha": 0.05,
+     "b": "iso_l0.25",
+     "name": "S3b"
+    }
+   },
+   "S4a": {
+    "ever": {
+     "ci95": [
+      -0.25773,
+      -0.14028
+     ],
+     "ci_tost": [
+      -0.248289,
+      -0.149721
+     ],
+     "diff": -0.2,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "n01": 120,
+     "n10": 40,
+     "p_mcnemar_exact": 1.7524500188513453e-10,
+     "share_a": 0.53,
+     "share_b": 0.73,
+     "verdict": "различие"
+    },
+    "final": {
+     "ci95": [
+      -0.315051,
+      -0.197386
+     ],
+     "ci_tost": [
+      -0.305593,
+      -0.206845
+     ],
+     "diff": -0.2575,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "n01": 137,
+     "n10": 34,
+     "p_mcnemar_exact": 7.407009786794127e-16,
+     "share_a": 0.465,
+     "share_b": 0.7225,
+     "verdict": "различие"
+    },
+    "same_verdict": true,
+    "spec": {
+     "a": "diag_l4",
+     "about": "покоординатная σ против изотропного правила в точке λ = 4",
+     "alpha": 0.05,
+     "b": "iso_l4",
+     "name": "S4a"
+    }
+   },
+   "S4b": {
+    "ever": {
+     "ci95": [
+      -0.453351,
+      -0.347644
+     ],
+     "ci_tost": [
+      -0.444854,
+      -0.356141
+     ],
+     "diff": -0.4025,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "n01": 171,
+     "n10": 10,
+     "p_mcnemar_exact": 5.59179795063455e-39,
+     "share_a": 0.5425,
+     "share_b": 0.945,
+     "verdict": "различие"
+    },
+    "final": {
+     "ci95": [
+      -0.508787,
+      -0.401661
+     ],
+     "ci_tost": [
+      -0.500175,
+      -0.410272
+     ],
+     "diff": -0.4575,
+     "differs": true,
+     "equivalent": false,
+     "n": 400,
+     "n01": 193,
+     "n10": 10,
+     "p_mcnemar_exact": 4.2872576263759724e-45,
+     "share_a": 0.485,
+     "share_b": 0.9425,
+     "verdict": "различие"
+    },
+    "same_verdict": true,
+    "spec": {
+     "a": "diag_l0.25",
+     "about": "покоординатная σ против изотропного правила в точке λ = 1/4",
+     "alpha": 0.05,
+     "b": "iso_l0.25",
+     "name": "S4b"
+    }
+   }
+  }
+ },
+ "conditions": {
+  "diag_l0.0625": {
+   "ever": 188,
+   "ever_not_final": 21,
+   "ever_share": 0.47,
+   "final": 167,
+   "final_share": 0.4175,
+   "n": 400
+  },
+  "diag_l0.25": {
+   "ever": 217,
+   "ever_not_final": 23,
+   "ever_share": 0.5425,
+   "final": 194,
+   "final_share": 0.485,
+   "n": 400
+  },
+  "diag_l1": {
+   "ever": 242,
+   "ever_not_final": 24,
+   "ever_share": 0.605,
+   "final": 218,
+   "final_share": 0.545,
+   "n": 400
+  },
+  "diag_l16": {
+   "ever": 179,
+   "ever_not_final": 17,
+   "ever_share": 0.4475,
+   "final": 162,
+   "final_share": 0.405,
+   "n": 400
+  },
+  "diag_l4": {
+   "ever": 212,
+   "ever_not_final": 26,
+   "ever_share": 0.53,
+   "final": 186,
+   "final_share": 0.465,
+   "n": 400
+  },
+  "diagcov_l0.25_id": {
+   "ever": 10,
+   "ever_not_final": 0,
+   "ever_share": 1.0,
+   "final": 10,
+   "final_share": 1.0,
+   "n": 10
+  },
+  "diagcov_l4_id": {
+   "ever": 10,
+   "ever_not_final": 0,
+   "ever_share": 1.0,
+   "final": 10,
+   "final_share": 1.0,
+   "n": 10
+  },
+  "isoR_l0.25": {
+   "ever": 378,
+   "ever_not_final": 1,
+   "ever_share": 0.945,
+   "final": 377,
+   "final_share": 0.9425,
+   "n": 400
+  },
+  "isoR_l4": {
+   "ever": 292,
+   "ever_not_final": 3,
+   "ever_share": 0.73,
+   "final": 289,
+   "final_share": 0.7225,
+   "n": 400
+  },
+  "iso_bad": {
+   "ever": 47,
+   "ever_not_final": 7,
+   "ever_share": 0.1175,
+   "final": 40,
+   "final_share": 0.1,
+   "n": 400
+  },
+  "iso_l0.0625": {
+   "ever": 115,
+   "ever_not_final": 0,
+   "ever_share": 0.2875,
+   "final": 115,
+   "final_share": 0.2875,
+   "n": 400
+  },
+  "iso_l0.25": {
+   "ever": 378,
+   "ever_not_final": 1,
+   "ever_share": 0.945,
+   "final": 377,
+   "final_share": 0.9425,
+   "n": 400
+  },
+  "iso_l0.5": {
+   "ever": 297,
+   "ever_not_final": 3,
+   "ever_share": 0.7425,
+   "final": 294,
+   "final_share": 0.735,
+   "n": 400
+  },
+  "iso_l1": {
+   "ever": 260,
+   "ever_not_final": 1,
+   "ever_share": 0.65,
+   "final": 259,
+   "final_share": 0.6475,
+   "n": 400
+  },
+  "iso_l16": {
+   "ever": 242,
+   "ever_not_final": 3,
+   "ever_share": 0.605,
+   "final": 239,
+   "final_share": 0.5975,
+   "n": 400
+  },
+  "iso_l2": {
+   "ever": 374,
+   "ever_not_final": 5,
+   "ever_share": 0.935,
+   "final": 369,
+   "final_share": 0.9225,
+   "n": 400
+  },
+  "iso_l4": {
+   "ever": 292,
+   "ever_not_final": 3,
+   "ever_share": 0.73,
+   "final": 289,
+   "final_share": 0.7225,
+   "n": 400
+  },
+  "mult_l0.25_id": {
+   "ever": 0,
+   "ever_not_final": 0,
+   "ever_share": 0.0,
+   "final": 0,
+   "final_share": 0.0,
+   "n": 10
+  },
+  "mult_l1": {
+   "ever": 38,
+   "ever_not_final": 4,
+   "ever_share": 0.095,
+   "final": 34,
+   "final_share": 0.085,
+   "n": 400
+  },
+  "mult_l4_id": {
+   "ever": 0,
+   "ever_not_final": 0,
+   "ever_share": 0.0,
+   "final": 0,
+   "final_share": 0.0,
+   "n": 10
+  },
+  "norm_l0.25_id": {
+   "ever": 0,
+   "ever_not_final": 0,
+   "ever_share": 0.0,
+   "final": 0,
+   "final_share": 0.0,
+   "n": 10
+  },
+  "norm_l1": {
+   "ever": 0,
+   "ever_not_final": 0,
+   "ever_share": 0.0,
+   "final": 0,
+   "final_share": 0.0,
+   "n": 400
+  },
+  "norm_l4_id": {
+   "ever": 0,
+   "ever_not_final": 0,
+   "ever_share": 0.0,
+   "final": 0,
+   "final_share": 0.0,
+   "n": 10
+  },
+  "perm": {
+   "ever": 249,
+   "ever_not_final": 0,
+   "ever_share": 0.6225,
+   "final": 249,
+   "final_share": 0.6225,
+   "n": 400
+  },
+  "smg_l0.25_id": {
+   "ever": 6,
+   "ever_not_final": 0,
+   "ever_share": 0.6,
+   "final": 6,
+   "final_share": 0.6,
+   "n": 10
+  },
+  "smg_l1": {
+   "ever": 296,
+   "ever_not_final": 0,
+   "ever_share": 0.74,
+   "final": 296,
+   "final_share": 0.74,
+   "n": 400
+  },
+  "smg_l4_id": {
+   "ever": 6,
+   "ever_not_final": 0,
+   "ever_share": 0.6,
+   "final": 6,
+   "final_share": 0.6,
+   "n": 10
+  },
+  "tanh_flip": {
+   "ever": 372,
+   "ever_not_final": 25,
+   "ever_share": 0.93,
+   "final": 347,
+   "final_share": 0.8675,
+   "n": 400
+  },
+  "tanh_l1": {
+   "ever": 373,
+   "ever_not_final": 24,
+   "ever_share": 0.9325,
+   "final": 349,
+   "final_share": 0.8725,
+   "n": 400
+  }
+ },
+ "input": {
+  "commits": [
+   "507b8a7774e3e29d902ad4bb3e19831088b40c32"
+  ],
+  "core_sha256": [
+   "af1b70aff0de13d711c0bd824647c7b3cfd75d21a8301969e3599b9458a48585"
+  ],
+  "files": 20,
+  "plan_sha256": [
+   "15fdb9a3dc1fb8feb3b3908bc22797796ef2f19b97ca2cdb0acabf900770b0e2"
+  ],
+  "runs": 8480,
+  "runs_planned": 8480
+ },
+ "margin": 0.15,
+ "measure_ever": "хоть раз: правда не ниже T хотя бы на одном записанном поколении (analyze_orbit.first_hit)",
+ "measure_final": "итог: правда весов после последнего поколения не ниже T (мера регистрации, analyze_orbit.solved)",
+ "note": "ПОСТ-ХОК, после данных теста: чувствительность к чтению меры; вердикты опыта выносит разбор регистрации",
+ "recorded_generations": [
+  0,
+  50,
+  100,
+  150,
+  200,
+  250
+ ],
+ "script": "experiments/2026-12-07_ORBIT-01/posthoc_ever.py",
+ "self_check": {
+  "compared": 425,
+  "mismatches": []
+ },
+ "stage": "test",
+ "verdict_changed": [
+  "K6",
+  "S2d"
+ ]
+}

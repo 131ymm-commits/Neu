@@ -1,0 +1,10 @@
+начало: 20:26:24 GITHUB_SHA=aec5c5ead9ce7bd25f1f69db0747f1be839e6ac4
+процессор: INTEL(R) XEON(R) PLATINUM 8573C, ядер 4, память 15 ГБ
+версия SDK: 2.25.0
+ключ в окружении: есть
+моделей видно: 16
+docker: Docker version 29.4.2, build 055a478
+python@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+python в песочнице 3.13.18
+сеть в песочнице: нет
+конец: 20:26:40

@@ -1,0 +1,581 @@
+начало: 2026-12-25T15:07:23Z
+git version 2.56.1
+Python 3.13.18
+2d48b07c3d2e5318edabd0afc9854e86f2524f681f0ae5f999ccb81981ee73c8  hist.py
+76a720f43792a5a8dedbfa7d4d3693b4eb81bb2da5aea47f16e81cbcee04bb41  run_shard.py
+90d23d56c71a608fd814185464525101a28ae6332a4790070bb5f652211752eb  run_nolimit.py
+a3982ceed5f65b948b54b20b17058521b2c27ec02e16be7ca805a674f63b4665  nolimit_study.py
+660a83457eb1938c39d38b6f29ca134c77aa17e1bfa0723834da7a7745249c04  analyze.py
+df54cae14163af2c1fd2dd6cbdb913f7541940a7367ad69a43221afd681d876c  nolimit.json
+да  с пределом 
+да  без предела 
+да  замена двух из четырёх 
+да  изменились обе 
+сошлось
+1/166 android app.status.mobile: сочтено, 125.0 с
+2/166 android org.forkgram.messenger: сочтено, 187.4 с
+3/166 android net.mullvad.mullvadvpn: сочтено, 107.1 с
+4/166 android io.ente.locker.fdroid: сочтено, 267.4 с
+5/166 android com.zeusln.zeus: сочтено, 88.8 с
+6/166 android com.kazumaproject.markdownhelperkeyboard: сочтено, 73.9 с
+7/166 cli zpaqfranz: размер вне границ, 6.0 с
+8/166 cli cve-bin-tool: сочтено, 34.9 с
+9/166 cli turso: сочтено, 169.2 с
+10/166 android com.greenaddress.greenbits_android_wallet: сочтено, 19.5 с
+11/166 android dev.linwood.butterfly.nightly: сочтено, 36.6 с
+12/166 cli kew: размер вне границ, 1.9 с
+13/166 android com.samco.trackandgraph: сочтено, 19.5 с
+14/166 android com.zoffcc.applications.trifama: сочтено, 41.8 с
+15/166 android org.jwz.xscreensaver: сочтено, 12.7 с
+16/166 android mobi.maptrek: сочтено, 7.6 с
+17/166 cli go-jsonnet: сочтено, 9.8 с
+18/166 android site.leos.apps.lespas: сочтено, 9.5 с
+19/166 cli netfetch: сочтено, 2.9 с
+20/166 android com.paranoiaworks.unicus.android.sse: сочтено, 7.5 с
+21/166 android de.bitsharesmunich.wallet: сочтено, 8.1 с
+22/166 android io.trezor.app: сочтено, 1.0 с
+23/166 cli jd: сочтено, 3.0 с
+24/166 android ca.cmetcalfe.locationshare: размер вне границ, 0.2 с
+25/166 android com.FireFart.Permissions2: размер вне границ, 0.2 с
+26/166 android ademar.textlauncher: размер вне границ, 0.6 с
+27/166 android com.android.adbkeyboard: размер вне границ, 0.2 с
+28/166 android com.androidfromfrankfurt.workingtimealert: размер вне границ, 0.2 с
+29/166 android com.antonok.warpclock: размер вне границ, 0.7 с
+30/166 android com.anysoftkeyboard.languagepack.neo: размер вне границ, 0.6 с
+31/166 android com.borneq.heregpslocation: размер вне границ, 0.2 с
+32/166 android app.tujice.jergasColombia: размер вне границ, 2.0 с
+33/166 android com.cohenchris.weeklybudget: размер вне границ, 0.3 с
+34/166 android com.apps.adrcotfas.goodtime: размер вне границ, 2.2 с
+35/166 android com.diblui.fullcolemak: размер вне границ, 0.3 с
+36/166 android com.dosse.clock31: размер вне границ, 0.3 с
+37/166 android com.ebaschiera.triplecamel: размер вне границ, 0.3 с
+38/166 android com.elsewhat.android.currentwallpaper: размер вне границ, 0.3 с
+39/166 android com.eneko.hexcolortimewallpaper: размер вне границ, 0.2 с
+40/166 android com.example.android.monthcalendarwidget: размер вне границ, 0.3 с
+41/166 android com.concealnetwork.concealmobile: размер вне границ, 3.7 с
+42/166 android com.example.dozencalc: размер вне границ, 0.7 с
+43/166 android com.example.muzei.muzeiapod: размер вне границ, 0.2 с
+44/166 android com.example.ismael.downloadfilesweb: размер вне границ, 0.7 с
+45/166 android com.git.amarradi.leafpad: размер вне границ, 2.2 с
+46/166 android com.github.ktsr42.rsyncserver: размер вне границ, 0.3 с
+47/166 android com.example.muzei.muzeiartvee: размер вне границ, 3.1 с
+48/166 android com.github.rsteube.t4: размер вне границ, 0.2 с
+49/166 android com.gnethomelinux.midistrum: размер вне границ, 0.3 с
+50/166 android com.github.shadowsocks.plugin.ck_client: размер вне границ, 0.4 с
+51/166 android com.kolktech.linxshare: размер вне границ, 0.3 с
+52/166 android com.jherkenhoff.qalculate: размер вне границ, 0.4 с
+53/166 android com.mustupid.pitch_pipe: размер вне границ, 0.2 с
+54/166 android com.mua.unmukto: размер вне границ, 0.3 с
+55/166 android com.mzhang.cleantimer: размер вне границ, 0.3 с
+56/166 android com.skycoin.skywire: сочтено, 424.7 с
+57/166 android com.notriddle.null_launcer: размер вне границ, 0.3 с
+58/166 android com.pjuu.otterdroid: размер вне границ, 0.2 с
+59/166 android com.pavelsikun.runinbackgroundpermissionsetter: размер вне границ, 0.3 с
+60/166 android com.paranoid.ParanoidWallpapers: размер вне границ, 0.4 с
+61/166 android com.polar.mirror: размер вне границ, 0.3 с
+62/166 android com.selesca.xkcdmuzei: размер вне границ, 0.2 с
+63/166 android com.spisoft.quicknote: размер вне границ, 0.3 с
+64/166 android com.pvcodes.debtcalc: размер вне границ, 0.7 с
+65/166 android com.ssaurel.clocklw: размер вне границ, 0.2 с
+66/166 android com.sleeptimer: размер вне границ, 0.7 с
+67/166 android com.tananaev.calculator: размер вне границ, 0.2 с
+68/166 android com.tjm.stripepaper: размер вне границ, 0.2 с
+69/166 android com.willianveiga.countdowntimer: размер вне границ, 0.2 с
+70/166 android com.th.XenonWallpapers: размер вне границ, 0.5 с
+71/166 android de.Cherubin7th.blackscreenpresentationremote: размер вне границ, 0.2 с
+72/166 android daniel_32.flexiblewallpaper: размер вне границ, 0.6 с
+73/166 android de.cryptobitch.muelli.vouchercalc: размер вне границ, 0.6 с
+74/166 android de.bernd.bikalo: размер вне границ, 1.1 с
+75/166 android de.laxu.apps.nachtlagerdownloader: размер вне границ, 0.2 с
+76/166 android de.viatorus.neo2externalkeyboard: размер вне границ, 0.2 с
+77/166 android de.lukaspieper.truvark: размер вне границ, 0.4 с
+78/166 android dev.randombits.intervaltimer: размер вне границ, 0.3 с
+79/166 android eu.quelltext.gita: размер вне границ, 0.2 с
+80/166 android de.beowulf.libretranslater: размер вне границ, 2.2 с
+81/166 android fr.rhaz.ipfs.sweet: размер вне границ, 0.2 с
+82/166 android es.ideotec.t16fling: размер вне границ, 0.6 с
+83/166 android hsware.HSTempo: размер вне границ, 0.3 с
+84/166 android io.bmaupin.pitchpipe: размер вне границ, 0.4 с
+85/166 android gal.sli.singal: размер вне границ, 0.5 с
+86/166 android io.github.dergenaue.brownianparticles: размер вне границ, 0.3 с
+87/166 android io.github.dkter.aaaaa: размер вне границ, 0.3 с
+88/166 android io.github.colemakmods.mod_dh: размер вне границ, 0.6 с
+89/166 android io.github.karino2.texttl: размер вне границ, 0.4 с
+90/166 android me.gloeckl.fallasleep: размер вне границ, 0.3 с
+91/166 android net.ralphbroenink.muzei.unsplash: размер вне границ, 0.3 с
+92/166 android net.alexbarry.calc_android: размер вне границ, 0.6 с
+93/166 android net.rocboronat.android.wallpaper.npe: размер вне границ, 0.3 с
+94/166 android norayr.am.photolightmeter: размер вне границ, 0.4 с
+95/166 android net.yukh.xui: размер вне границ, 1.0 с
+96/166 android org.androidfromfrankfurt.archnews: размер вне границ, 0.4 с
+97/166 android org.basic.lg: размер вне границ, 1.7 с
+98/166 android io.github.saeeddev94.xray: размер вне границ, 4.4 с
+99/166 android com.bringyour.network: размер вне границ, 18.4 с
+100/166 android org.dash.electrum.electrum_dash: размер вне границ, 0.2 с
+101/166 android org.dgtale.icsimport: размер вне границ, 0.2 с
+102/166 android org.diekaiju.duckassist: размер вне границ, 0.3 с
+103/166 android org.hekmatof.chesswatch: размер вне границ, 0.2 с
+104/166 android org.cyanogenmod.great.freedom: размер вне границ, 1.0 с
+105/166 android org.ligi.materialteatimer: размер вне границ, 0.2 с
+106/166 android org.scoutant.rpn: размер вне границ, 0.2 с
+107/166 android org.shano.assistral: размер вне границ, 0.2 с
+108/166 android org.woheller69.hugassist: размер вне границ, 0.2 с
+109/166 android pro.rudloff.muzei.commons: размер вне границ, 0.2 с
+110/166 android ua.bossly.tools.translit: размер вне границ, 0.3 с
+111/166 android tmendes.com.analyticalbalancedroid: размер вне границ, 0.6 с
+112/166 android ua.gardenapple.trylbry: размер вне границ, 0.7 с
+113/166 cli ahoy: размер вне границ, 0.6 с
+114/166 cli asimov: размер вне границ, 0.3 с
+115/166 cli bench: размер вне границ, 0.2 с
+116/166 cli bgrep: размер вне границ, 0.2 с
+117/166 cli checkpwn: размер вне границ, 0.2 с
+118/166 cli csvtomd: размер вне границ, 0.2 с
+119/166 cli dnsgen: размер вне границ, 0.2 с
+120/166 cli docker-machine-driver-vultr: размер вне границ, 0.2 с
+121/166 cli dockcheck: размер вне границ, 0.4 с
+122/166 cli fierce: размер вне границ, 0.3 с
+123/166 cli erlfmt: размер вне границ, 0.4 с
+124/166 cli fmdiff: размер вне границ, 0.2 с
+125/166 cli fuzzy-find: размер вне границ, 0.2 с
+126/166 cli git-fresh: размер вне границ, 0.2 с
+127/166 cli git-annex-remote-rclone: размер вне границ, 0.3 с
+128/166 cli github-keygen: размер вне границ, 0.3 с
+129/166 android org.mcxa.vortaro: размер вне границ, 4.4 с
+130/166 cli gitu: размер вне границ, 0.9 с
+131/166 cli gitwatch: размер вне границ, 0.2 с
+132/166 cli go-md2man: размер вне границ, 0.2 с
+133/166 cli golangci-lint-langserver: размер вне границ, 0.2 с
+134/166 cli hcl2json: размер вне границ, 0.2 с
+135/166 cli gssh: размер вне границ, 0.4 с
+136/166 cli jsmn: размер вне границ, 0.2 с
+137/166 cli jtbl: размер вне границ, 0.2 с
+138/166 cli mailsy: размер вне границ, 0.2 с
+139/166 cli kubectl-explore: размер вне границ, 0.5 с
+140/166 cli mbw: размер вне границ, 0.2 с
+141/166 android one.zagura.CodeRainWall: размер вне границ, 9.5 с
+142/166 cli git-grab: размер вне границ, 2.6 с
+143/166 cli onlykey-agent: размер вне границ, 0.3 с
+144/166 cli melt: размер вне границ, 0.3 с
+145/166 cli overdrive: размер вне границ, 0.2 с
+146/166 cli pass-otp: размер вне границ, 0.3 с
+147/166 cli psgrep: размер вне границ, 0.2 с
+148/166 cli psql2csv: размер вне границ, 0.2 с
+149/166 cli rmate: размер вне границ, 0.2 с
+150/166 cli rst-lint: размер вне границ, 0.2 с
+151/166 cli sf-pwgen: размер вне границ, 0.2 с
+152/166 cli shpotify: размер вне границ, 0.2 с
+153/166 cli sleek: размер вне границ, 0.2 с
+154/166 cli spaceman-diff: размер вне границ, 0.2 с
+155/166 cli sshs: размер вне границ, 0.2 с
+156/166 cli smlfmt: размер вне границ, 0.4 с
+157/166 cli tfk8s: размер вне границ, 0.2 с
+158/166 cli standard: размер вне границ, 0.4 с
+159/166 cli tgenv: размер вне границ, 0.3 с
+160/166 cli tmpmail: размер вне границ, 0.2 с
+161/166 cli toml2json: размер вне границ, 0.3 с
+162/166 cli whatmp3: размер вне границ, 0.2 с
+163/166 cli wifi-password: размер вне границ, 0.2 с
+164/166 cli tpix: размер вне границ, 0.3 с
+165/166 cli yh: размер вне границ, 0.2 с
+166/166 cli yaml2json: размер вне границ, 0.3 с
+итог части 0 из 1 {'размер вне границ': 144, 'сочтено за 3 г.': 22} | время программ, с: 1765 | файл, байт: 873904
+{
+ "пересчитано": 166,
+ "сбоев": [],
+ "изменились": [
+  {
+   "род": "android",
+   "id": "dev.linwood.butterfly.nightly",
+   "было": [
+    "в разборе",
+    36497,
+    171337
+   ],
+   "стало": [
+    "в разборе",
+    36497,
+    173669
+   ]
+  },
+  {
+   "род": "cli",
+   "id": "cve-bin-tool",
+   "было": [
+    "в разборе",
+    18133,
+    13882
+   ],
+   "стало": [
+    "в разборе",
+    18141,
+    13885
+   ]
+  },
+  {
+   "род": "android",
+   "id": "org.forkgram.messenger",
+   "было": [
+    "в разборе",
+    2186581,
+    1428355
+   ],
+   "стало": [
+    "в разборе",
+    2281775,
+    1582215
+   ]
+  },
+  {
+   "род": "android",
+   "id": "com.zeusln.zeus",
+   "было": [
+    "в разборе",
+    74719,
+    346351
+   ],
+   "стало": [
+    "в разборе",
+    230268,
+    490397
+   ]
+  },
+  {
+   "род": "android",
+   "id": "com.samco.trackandgraph",
+   "было": [
+    "в разборе",
+    28711,
+    143284
+   ],
+   "стало": [
+    "в разборе",
+    28711,
+    179215
+   ]
+  },
+  {
+   "род": "cli",
+   "id": "zpaqfranz",
+   "было": [
+    "в разборе",
+    9630,
+    0
+   ],
+   "стало": [
+    "больше 20000 строк в начале окна",
+    91178,
+    0
+   ]
+  },
+  {
+   "род": "android",
+   "id": "com.kazumaproject.markdownhelperkeyboard",
+   "было": [
+    "в разборе",
+    20045,
+    342297
+   ],
+   "стало": [
+    "в разборе",
+    103620,
+    342297
+   ]
+  },
+  {
+   "род": "android",
+   "id": "com.skycoin.skywire",
+   "было": [
+    "в разборе",
+    51114,
+    832469
+   ],
+   "стало": [
+    "в разборе",
+    51114,
+    904302
+   ]
+  },
+  {
+   "род": "android",
+   "id": "mobi.maptrek",
+   "было": [
+    "в разборе",
+    158893,
+    13318
+   ],
+   "стало": [
+    "в разборе",
+    185056,
+    13318
+   ]
+  },
+  {
+   "род": "android",
+   "id": "net.mullvad.mullvadvpn",
+   "было": [
+    "в разборе",
+    168732,
+    474605
+   ],
+   "стало": [
+    "в разборе",
+    168732,
+    474606
+   ]
+  },
+  {
+   "род": "android",
+   "id": "io.ente.locker.fdroid",
+   "было": [
+    "в разборе",
+    21394,
+    2192848
+   ],
+   "стало": [
+    "в разборе",
+    21394,
+    2192869
+   ]
+  },
+  {
+   "род": "android",
+   "id": "com.paranoiaworks.unicus.android.sse",
+   "было": [
+    "в разборе",
+    107609,
+    161876
+   ],
+   "стало": [
+    "в разборе",
+    107609,
+    208738
+   ]
+  },
+  {
+   "род": "cli",
+   "id": "kew",
+   "было": [
+    "в разборе",
+    9775,
+    165240
+   ],
+   "стало": [
+    "больше 20000 строк в начале окна",
+    88760,
+    0
+   ]
+  },
+  {
+   "род": "android",
+   "id": "de.bitsharesmunich.wallet",
+   "было": [
+    "в разборе",
+    179806,
+    0
+   ],
+   "стало": [
+    "в разборе",
+    180259,
+    0
+   ]
+  },
+  {
+   "род": "cli",
+   "id": "jd",
+   "было": [
+    "в разборе",
+    5776,
+    8394
+   ],
+   "стало": [
+    "в разборе",
+    5776,
+    8401
+   ]
+  },
+  {
+   "род": "android",
+   "id": "site.leos.apps.lespas",
+   "было": [
+    "в разборе",
+    24015,
+    55605
+   ],
+   "стало": [
+    "в разборе",
+    50192,
+    81782
+   ]
+  },
+  {
+   "род": "android",
+   "id": "com.zoffcc.applications.trifama",
+   "было": [
+    "в разборе",
+    238753,
+    129301
+   ],
+   "стало": [
+    "в разборе",
+    318538,
+    545334
+   ]
+  }
+ ],
+ "android": {
+  "правило": "закрыт",
+  "в_разборе": 892,
+  "живых": 662,
+  "наборов": 37,
+  "отсев": {
+   "в разборе": 892,
+   "нет истории до начала окна": 511,
+   "меньше 500 строк в начале окна": 90,
+   "сбой: RuntimeError: clone: fatal: could not read Username for 'https://github.com': terminal prompts disabled": 21,
+   "сбой: RuntimeError: clone: fatal: could not read Username for 'https://gitlab.com': terminal prompts disabled": 7,
+   "сбой: RuntimeError: clone: error: RPC failed; HTTP 504 curl 22 The requested URL returned error: 504 fatal: expected 'packfile'": 5
+  },
+  "верх": {
+   "по_наборам": [
+    1.5405774494510993,
+    1.1489754184151435,
+    2.0656480893481692
+   ],
+   "по_программам": [
+    0.4827218263526473,
+    0.40016256470863815,
+    0.5823142447292629
+   ],
+   "все_вместе": [
+    1.5925183201518576,
+    1.2008932992742136,
+    2.111856733276846
+   ]
+  },
+  "общее": {
+   "версии": {
+    "доля": [
+     0.030161818795717336,
+     0.016692379279078195,
+     0.04363125831235648
+    ],
+    "размеров": [
+     0.06055777414460816,
+     0.037633523892440186,
+     0.08348202439677613
+    ],
+    "размеров_по_программам": [
+     0.0046352076710615454,
+     0.0023017339064664902,
+     0.0069686814356566
+    ],
+    "размеров_все_вместе": [
+     0.11820171687426313,
+     0.06970193114620857,
+     0.1667015026023177
+    ]
+   },
+   "широко": {
+    "доля": [
+     0.1718347967385514,
+     0.12496419096755294,
+     0.21870540250954984
+    ],
+    "размеров": [
+     0.3726336042573586,
+     0.2762667786982145,
+     0.4690004298165027
+    ],
+    "размеров_по_программам": [
+     0.08288090381296094,
+     0.05832847954561324,
+     0.10743332808030864
+    ],
+    "размеров_все_вместе": [
+     0.4070538055449541,
+     0.31313112927065373,
+     0.5009764818192544
+    ]
+   }
+  }
+ },
+ "cli": {
+  "правило": "не хватило точности",
+  "в_разборе": 460,
+  "живых": 408,
+  "наборов": 24,
+  "отсев": {
+   "в разборе": 460,
+   "больше 20000 строк в начале окна": 143,
+   "меньше 500 строк в начале окна": 52,
+   "нет истории до начала окна": 28,
+   "сбой: RuntimeError: clone: fatal: could not read Username for 'https://github.com': terminal prompts disabled": 1,
+   "сбой: RuntimeError: clone: fatal: could not read Username for 'https://gitlab.com': terminal prompts disabled": 1,
+   "сбой: AttributeError: 'NoneType' object has no attribute 'get'": 1
+  },
+  "верх": {
+   "по_наборам": [
+    1.4853386598947202,
+    1.1414010661746645,
+    1.932914730815778
+   ],
+   "по_программам": [
+    0.4475452371333547,
+    0.3313599927525255,
+    0.6044686856036399
+   ],
+   "все_вместе": [
+    2.2164196743998983,
+    1.3825463662152662,
+    3.5532379188952707
+   ]
+  },
+  "общее": {
+   "версии": {
+    "доля": [
+     0.010258311265465324,
+     0.004734696641293972,
+     0.015781925889636676
+    ],
+    "размеров": [
+     0.02282544409403458,
+     0.01319218990802959,
+     0.03245869828003957
+    ],
+    "размеров_по_программам": [
+     0.0,
+     -9.325781138387754e-07,
+     9.325781138387754e-07
+    ],
+    "размеров_все_вместе": [
+     0.034521880932684414,
+     0.020940713573121487,
+     0.04810304829224734
+    ]
+   },
+   "широко": {
+    "доля": [
+     0.06781405088085526,
+     0.04644301621142352,
+     0.08918508555028701
+    ],
+    "размеров": [
+     0.10564818770486431,
+     0.05977575066281937,
+     0.15152062474690925
+    ],
+    "размеров_по_программам": [
+     0.0080087335742747,
+     0.002932804180668622,
+     0.013084662967880776
+    ],
+    "размеров_все_вместе": [
+     0.14706910763184872,
+     0.1054543001360746,
+     0.18868391512762284
+    ]
+   }
+  }
+ }
+}
+конец: 2026-12-25T15:15:12Z

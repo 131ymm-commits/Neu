@@ -1,0 +1,22 @@
+/usr/local/bin/cfn-flip
+Usage: cfn-flip [OPTIONS] [INPUT] [OUTPUT]
+
+  AWS CloudFormation Template Flip is a tool that converts AWS CloudFormation
+  templates between JSON and YAML formats, making use of the YAML format's
+  short function syntax where possible.
+
+Options:
+  -i, --input [json|yaml]   Specify the input format. Overrides -j and -y
+                            flags.
+  -o, --output [json|yaml]  Specify the output format. Overrides -j, -y, and
+                            -n flags.
+  -j, --json                Convert to JSON. Assume the input is YAML.
+  -y, --yaml                Convert to YAML. Assume the input is JSON.
+  -c, --clean               Performs some opinionated cleanup on your
+                            template.
+  -l, --long                Use long-form syntax for functions when converting
+                            to YAML.
+  -n, --no-flip             Perform other operations but do not flip the
+                            output format.
+  --version                 Show the version and exit.
+  --help                    Show this message and exit.

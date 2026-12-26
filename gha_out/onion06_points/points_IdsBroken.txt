@@ -1,0 +1,18 @@
+src/PointsIdsBroken.antt:11:9: TypeMismatch: in `wrong`: computed as far as they go, the two types differ only where one has `false` (expected) and the other has `true` (found)
+  as printed, the two types differ only where one has `true ∷ true ∷ true ∷ true ∷ true ∷ true ∷ true ∷ true ∷ false ∷ false ∷ false …[219 bytes]… false ∷ true ∷ true ∷ false ∷ true ∷ true ∷ []`
+  (expected), right after `map (id_with by_match) strings-3 ≡`, and the other has `map (id_with by_match) strings-3` (found)
+  expected type `map (id_with by_match) strings-3 ≡ true ∷ true ∷ true ∷ true ∷ true ∷ true ∷ true ∷ true ∷ false ∷ false ∷ false ∷ false ∷ false ∷ true ∷ true ∷ true ∷ true ∷ true ∷ false ∷ false ∷ false ∷ true ∷ true ∷ false ∷ true ∷ false ∷ true ∷ true ∷ true ∷ true ∷ false ∷ true ∷ true ∷ false ∷ false ∷ true ∷ true ∷
+    false ∷ true ∷ true ∷ []`
+  but this has type `map (id_with by_match) strings-3 ≡ map (id_with by_match) strings-3`
+src/PointsIdsBroken.antt:2:30: warning: `by_table` is brought in here and nothing in this file uses it: take it off the `use` line
+src/PointsIdsBroken.antt:3:19: warning: `Bool` is brought in here and nothing in this file uses it: take it off the `use` line
+src/PointsIdsBroken.antt: 1 declaration(s) admitted, 1 rejected, 0 with holes; from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything): 48 of 48 imported module(s) whole (5375 kernel item(s)); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 1 of the kernel item(s) this session admitted, and the items admitted on trust had no check in it; 7 module(s) taken from the cache import an extension's module themselves: the runs that cached them, and those that cached what rests on them, checked with native code enabled
+
+...
+ight after `map (id_with by_match) strings-3 ≡`, and the other has `map (id_with by_match) strings-3` (found)
+  expected type `map (id_with by_match) strings-3 ≡ true ∷ true ∷ true ∷ true ∷ true ∷ true ∷ true ∷ true ∷ false ∷ false ∷ false ∷ false ∷ false ∷ true ∷ true ∷ true ∷ true ∷ true ∷ false ∷ false ∷ false ∷ true ∷ true ∷ false ∷ true ∷ false ∷ true ∷ true ∷ true ∷ true ∷ false ∷ true ∷ true ∷ false ∷ false ∷ true ∷ true ∷
+    false ∷ true ∷ true ∷ []`
+  but this has type `map (id_with by_match) strings-3 ≡ map (id_with by_match) strings-3`
+src/PointsIdsBroken.antt:2:30: warning: `by_table` is brought in here and nothing in this file uses it: take it off the `use` line
+src/PointsIdsBroken.antt:3:19: warning: `Bool` is brought in here and nothing in this file uses it: take it off the `use` line
+src/PointsIdsBroken.antt: 1 declaration(s) admitted, 1 rejected, 0 with holes; from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything): 48 of 48 imported module(s) whole (5375 kernel item(s)); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 1 of the kernel item(s) this session admitted, and the items admitted on trust had no check in it; 7 module(s) taken from the cache import an extension's module themselves: the runs that cached them, and those that cached what rests on them, checked with native code enabled

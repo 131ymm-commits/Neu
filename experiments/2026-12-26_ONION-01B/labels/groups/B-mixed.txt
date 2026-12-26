@@ -1,0 +1,319 @@
+N001 | P1 | args | show help text with a clean layout
+N002 | P2 | args | report only errors at or above a chosen level
+N003 | P2 | args | show the program version on request
+N004 | P1 | args | accept long option names with values
+N005 | P3 | args | add options to pick pager and its settings
+N006 | P3 | args | read default options from the renamed variable
+N007 | P2 | args | pass the shared prefix from the command line
+N008 | P3 | args | help text explains automatic width
+N009 | P3 | args | usage line shows the accepted arguments
+N010 | P2 | args | show the program version on request
+N011 | P3 | args | add a flag that prints the result as Markdown
+N012 | P3 | args | read default options from an environment variable
+N013 | P3 | args | stop reading the old options variable name
+N014 | P3 | args | clear usage and description text
+N015 | P3 | args | show theme names in help without an error
+N016 | P1 | args | read options in the entry point
+N017 | P3 | args | reject an unknown colour theme name
+N018 | P1 | args | list options clearly in help text
+N019 | P3 | args | print version with an option
+N020 | P3 | args | set tab width from the command line
+N021 | P3 | args | fix a typo in help text
+N022 | P3 | args | colour option placeholder name matches values
+N023 | P3 | args | turn on line wrapping with a switch
+N024 | P3 | args | option description explains what it shows
+N025 | P3 | args | show available colour themes in help
+N026 | P2 | args | choose output format on the command line
+N027 | P4 | args | reject standard input mixed with other files
+N028 | P3 | args | let the width option mean automatic sizing
+N029 | P1 | args | choose markdown output by an option
+N030 | P3 | args | remove a redundant command-line option
+N031 | P3 | args | limit the diff to chosen files or folders
+N032 | P3 | args | switch off side-by-side and wrapping with options
+N033 | P1 | args | select output format by options
+N034 | P1 | args | suppress error messages with an option
+N035 | P4 | args | pass a CSV delimiter option on the command line
+N036 | P3 | args | offer a command line switch for history output
+N037 | P1 | args | add a command option for vertical view
+N038 | P3 | args | describe the tool accurately in help text
+N039 | P1 | args | select DokuWiki output with an option
+N040 | P2 | args | lint a file given on the command line
+N041 | P3 | args | compare two files given on the command line
+N042 | P3 | args | clearer metavar names and help text
+N043 | P1 | args | truncate long values by a command-line option
+N044 | P3 | args | help text matches the current options
+N045 | P2 | args | list allowed choices in the help text
+N046 | P3 | args | describe colour mode in option help
+N047 | P3 | args | usage text lists supported version control
+N048 | P1 | args | force fancy grid table with an option
+N049 | P3 | args | pass unrecognised options on to version control
+N050 | P1 | args | help text fits eighty columns
+N051 | P1 | args | explain a non-numeric column width option
+N052 | P3 | args | show extra usage note after the options
+N053 | P1 | args | turn off wrapping from the command line
+N054 | P2 | args | lint several files in one run
+N055 | P1 | args | show version and help text on request
+N056 | P2 | args | show the program version on request
+N057 | P2 | args | drop a confusing encoding option
+N058 | P2 | args | lint one file given on the command line
+N059 | P3 | args | parse options with a standard parsing library
+N060 | P4 | args | explain the delimiter option in help text
+N061 | P1 | args | accept long option names with values
+N062 | P3 | args | set default width for side-by-side view
+N063 | P4 | cbor-msgpack | report malformed CBOR as a parse error
+N064 | P1 | check | reject rows that are not objects
+N065 | P4 | check | exit cleanly when rows have different column counts
+N066 | P1 | check | treat whitespace-only input as empty
+N067 | P1 | check | keep zero as a value, not as missing
+N068 | P1 | check | accept empty input without error
+N069 | P1 | check | accept an empty JSON array without error
+N070 | P3 | colour | make default colours readable on light and dark
+N071 | P3 | colour | let users supply their own colour themes in a file
+N072 | P3 | colour | prepare themes that users can customise
+N073 | P3 | colour | make colour code lookup faster
+N074 | P3 | colour | colours unreadable on a popular dark terminal theme
+N075 | P3 | colour | readable green in common terminal colour schemes
+N076 | P3 | colour | emphasise changed text with underline and reverse
+N077 | P3 | colour | offer a theme for light backgrounds
+N078 | P3 | colour | name terminal colours in one table
+N079 | P3 | colour | use a more readable highlight for changes
+N080 | P3 | colour | allow colour themes to be added later
+N081 | P3 | colour | use one consistent colour for removed lines
+N082 | P3 | colour | control colour output with auto, always, never
+N083 | P3 | colour | name colour codes as constants
+N084 | P3 | colour | choose between colour themes
+N085 | P3 | colour | offer a theme with 256-colour backgrounds
+N086 | P3 | colour | match full colour codes, not guessed lengths
+N087 | P3 | colour | make default colours readable on light and dark
+N088 | P3 | colour | name themes after the background they suit
+N089 | P3 | colour | stop emitting redundant colour resets
+N090 | P3 | convert | translate context diff into unified before showing
+N091 | P1 | csv | keep column order in CSV output
+N092 | P1 | csv | keep CSV columns in input order
+N093 | P4 | csv | use the chosen delimiter when reading files
+N094 | P1 | csv | sort CSV header columns alphabetically
+N095 | P1 | csv | write CSV output
+N096 | P4 | csv | read CSV with a separator other than comma
+N097 | P3 | detect | fall back to unified format for unknown input
+N098 | P3 | detect | recognise context-format diffs from their header
+N099 | P3 | detect | accept short diffs that only change metadata
+N100 | P3 | detect | recognise context headers with Windows line endings
+N101 | P3 | detect | name the detected format consistently
+N102 | P3 | detect | identify diff format from only a few lines
+N103 | P3 | diff-in | stop a dash line from being read as a header
+N104 | P3 | diff-in | tell file headers from removed lines in hunks
+N105 | P3 | diff-in | recognise hunk headers only when they are valid
+N106 | P3 | diff-in | stop accepting context-format diffs
+N107 | P3 | diff-in | treat binary-file difference lines as separate entries
+N108 | P3 | diff-in | default missing line counts to one
+N109 | P3 | diff-in | treat svn property changes as headers
+N110 | P3 | diff-in | parse version-control log output as a diff
+N111 | P3 | diff-in | split diffs correctly at file headers and hunks
+N112 | P3 | diff-in | parse diff hunks and lines without mixing up sections
+N113 | P3 | diff-in | accept diffs with leftover header lines
+N114 | P3 | diff-in | produce a diff from two files
+N115 | P3 | diff-in | have a parser class for context format
+N116 | P3 | diff-in | keep parsed diff lines in one class
+N117 | P2 | diff-in | handle messages about differing binary files on their own
+N118 | P3 | diff-in | treat directory difference lines as separate entries
+N119 | P3 | diff-in | parse hunk headers that omit a line count
+N120 | P3 | diff-in | parse log-viewer diffs with property changes
+N121 | P3 | diff-in | recognize diff headers within the first lines
+N122 | P3 | diff-in | parse unusual diffs without crashing
+N123 | P3 | diff-in | support more diff formats through a common parser
+N124 | P3 | diff-in | parse hunk headers without address details
+N125 | P3 | diff-show | count visible width ignoring colour codes
+N126 | P3 | diff-show | show line numbers beside side-by-side lines
+N127 | P3 | diff-show | colour changed words inside lines
+N128 | P3 | diff-show | cut coloured lines to width without breaking codes
+N129 | P3 | diff-show | pair old and new lines for display
+N130 | P3 | diff-show | split camel and snake case names into words
+N131 | P3 | diff-show | fit side-by-side lines to the width
+N132 | P3 | diff-show | show lines starting with plus or minus correctly
+N133 | P3 | diff-show | show old and new lines side by side
+N134 | P3 | diff-show | mark changed words instead of whole lines
+N135 | P3 | diff-show | separate several diffs with a visible line
+N136 | P3 | diff-show | display CRLF diffs without stray characters
+N137 | P3 | diff-show | limit side-by-side line width
+N138 | P3 | fail | exit cleanly when the reader closes the output early
+N139 | P3 | fail | catch keyboard interrupt instead of crashing
+N140 | P3 | fail | exit quietly when the pager closes early
+N141 | P3 | fail | exit quietly when output pipe closes
+N142 | P1 | fail | show missing-data message consistently
+N143 | P1 | fail | correct wording in an error message
+N144 | P3 | fail | exit with a status code from the entry point
+N145 | P1 | fail | quiet error output on request
+N146 | P3 | fail | report invalid patch input with a clear message
+N147 | P3 | fail | exit with an error message on failure
+N148 | P3 | fail | exit quietly on a broken pipe
+N149 | P1 | fail | show the bad input line in the error
+N150 | P1 | fail | word the error message clearly
+N151 | P3 | fail | exit quietly on interrupt or closed output pipe
+N152 | P3 | fail | treat missing version control tool as absent
+N153 | P1 | fail | show non-text input in error messages
+N154 | P1 | fail | report missing piped data clearly
+N155 | P1 | fail | give a clear message for unusable JSON
+N156 | P3 | fail | give the number of the row that could not be read
+N157 | P1 | fail | send error messages to standard error
+N158 | P1 | fail | report errors with a readable message, not a crash
+N159 | P3 | fail | exit quietly when the reader closes the pipe
+N160 | P3 | fail | warn the user the format was not recognised
+N161 | P3 | fail | exit quietly when output closes early on Windows
+N162 | P1 | fail | make the error message readable
+N163 | P1 | fail | report unparsable input with a readable message
+N164 | P2 | fail | report a clear error for a missing path
+N165 | P1 | fail | report input array without objects clearly
+N166 | P2 | fail | use a separate exit code for lint failures
+N167 | P1 | fail | give clearer error messages
+N168 | P1 | fail | catch only ordinary errors, not every exception
+N169 | P1 | fail | exit quietly on Ctrl-C
+N170 | P4 | fail | no traceback when the user stops it or the reader goes away
+N171 | P2 | fail | name the file that caused an internal error
+N172 | P4 | fail | make failures easier to understand for the user
+N173 | P1 | fail | keep long bad input out of error messages
+N174 | P1 | fail | say which input line failed to parse
+N175 | P1 | fail | exit quietly when the output pipe closes
+N176 | P3 | fail | do not show usage after a log-mode error
+N177 | P2 | files | find documents in nested folders
+N178 | P2 | files | lint all documents in a folder tree
+N179 | P3 | fit | expand tabs to next stop, ignoring colour codes
+N180 | P1 | fit | wrap long values to a fixed width
+N181 | P3 | fit | skip colour codes when cutting text
+N182 | P1 | fit | fit table to terminal width automatically
+N183 | P3 | fit | measure and cut coloured text faster
+N184 | P1 | fit | fit table width to the terminal more closely
+N185 | P3 | fit | wrap long lines instead of cutting them
+N186 | P3 | fit | detect terminal width without third-party modules
+N187 | P1 | fit | tune how table width is scaled
+N188 | P3 | fit | size columns after line number width is known
+N189 | P3 | fit | fall back to a default width if detection fails
+N190 | P3 | fit | get the terminal width directly
+N191 | P3 | fit | fit coloured text into side-by-side columns
+N192 | P3 | fit | count visible width correctly when text has colour codes
+N193 | P1 | fit | fit table to terminal width by scaling
+N194 | P3 | fit | count wide characters as two columns
+N195 | P3 | fit | split coloured text at a visible width
+N196 | P3 | fit | trim wide characters without exceeding the width
+N197 | P3 | fit | track active colours in cut text
+N198 | P3 | fit | wrap long lines by default
+N199 | P1 | fit | know the terminal width when printing
+N200 | P3 | fit | wrap long lines with a marker in side-by-side view
+N201 | P3 | fit | cut coloured lines to width faster
+N202 | P1 | fit | measure column widths to fit the terminal
+N203 | P3 | fit | avoid repeated copying when splitting text
+N204 | P3 | fit | expand tabs to a chosen width
+N205 | P3 | fit | auto width must not crash the output
+N206 | P1 | fit | scale table to terminal width
+N207 | P1 | fit | fit error line to terminal width
+N208 | P1 | fit | fit table width to the terminal more closely
+N209 | P1 | fit | fit error line to terminal width
+N210 | P3 | fit | find terminal width without platform-specific system calls
+N211 | P3 | fit | fit columns to the terminal width
+N212 | P3 | fit | fit lines with inline highlights in side-by-side view
+N213 | P1 | json-in | parse JSON lines into a list of rows
+N214 | P1 | json-in | accept blank lines between JSON objects
+N215 | P1 | json-in | accept one JSON object as a single row
+N216 | P1 | json-in | read newline-separated JSON objects from input
+N217 | P2 | json-out | print an empty result as a JSON list
+N218 | P2 | json-out | keep JSON output free of text messages
+N219 | P2 | json-out | report lint errors as JSON for tools
+N220 | P3 | pager | respect the user's own pager settings
+N221 | P3 | pager | choose pager program and its options
+N222 | P3 | pager | do not pass an option older pager versions reject
+N223 | P3 | pager | start paging before reading all diffs
+N224 | P3 | pager | scroll long lines smoothly in the pager
+N225 | P2 | python-out | wrap Python output at a chosen width
+N226 | P2 | read | close files safely after reading
+N227 | P3 | read | decode bytes from input file
+N228 | P3 | read | know whether the input pipe is already closed
+N229 | P4 | read | read CSV from standard input when no file given
+N230 | P3 | read | decode input that is not valid UTF-8
+N231 | P2 | read | read files in a chosen text encoding
+N232 | P2 | read | default to a fixed text encoding
+N233 | P2 | read | read files in the system's default encoding
+N234 | P3 | read | read piped input outside a version control workspace
+N235 | P3 | read | decode Latin-1 and unknown encodings without crashing
+N236 | P3 | read | feed a helper process and read output without hanging
+N237 | P3 | read | read a large input stream without holding it all in memory
+N238 | P3 | read | open diff file keeping carriage returns
+N239 | P3 | read | decode bytes from diff output
+N240 | P3 | read | avoid a hang when feeding input to a helper
+N241 | P2 | read | lint a file by reading its text
+N242 | P2 | read | find the version file regardless of working folder
+N243 | P3 | read | do not read from null or device input
+N244 | P3 | read | stop forwarding input through a helper process
+N245 | P3 | read | stream input to a helper without deadlock
+N246 | P2 | read | default to a fixed text encoding
+N247 | P2 | rst | catch more errors from transforms
+N248 | P2 | rst | build a document without a file name
+N249 | P2 | rst | apply transforms to catch more errors
+N250 | P2 | rst | expose error type and level on each error
+N251 | P2 | rst | collect parser messages without printing output
+N252 | P2 | rst | give each lint error its line and source
+N253 | P2 | rst | cope with errors that lack a line number
+N254 | P2 | rst | show parser messages while developing
+N255 | P2 | rst | apply transforms to catch more errors
+N256 | P2 | rst | apply transforms to catch more errors
+N257 | P2 | rst | stop a spurious settings error
+N258 | P2 | rst | apply transforms to catch more errors
+N259 | P2 | rst | parse content through the publisher
+N260 | P2 | rst | build a document without a file name
+N261 | P2 | rst | catch more errors from transforms
+N262 | P2 | rst | reuse the document publisher for parsing
+N263 | P2 | rst | lint text with a shared prefix and correct lines
+N264 | P2 | rst | show parser messages while developing
+N265 | P2 | rst | build a document without a file name
+N266 | P2 | rst | note open questions about error reporting
+N267 | P2 | rst | give each lint error a readable message
+N268 | P2 | rst | create the document with the library helper
+N269 | P2 | rst | parse content without reading a source file
+N270 | P2 | rst | report all lint errors without stopping early
+N271 | P2 | rst | return parser messages instead of printing them
+N272 | P2 | rst | check reStructuredText documents for errors
+N273 | P2 | rst | parse content without reading a source file
+N274 | P2 | rst | stop a spurious settings error
+N275 | P2 | rst | build a document without a file name
+N276 | P4 | table | render rows with fewer cells than others
+N277 | P1 | table | choose one table layout when options conflict
+N278 | P1 | table | show vertical records without table outline
+N279 | P1 | table | render table in markdown format
+N280 | P1 | table | output tables as HTML
+N281 | P1 | table | show numbers without scientific notation
+N282 | P1 | table | label each record in multi-record output
+N283 | P1 | table | draw nicer table grid lines
+N284 | P4 | table | draw header divider with correct padding
+N285 | P1 | table | drop the line below header in DokuWiki table
+N286 | P1 | table | keep column order in wrapped tables
+N287 | P1 | table | make vertical view share the table code
+N288 | P1 | table | use a grid layout when the table is too wide
+N289 | P1 | table | keep vertical view unaffected by markdown mode
+N290 | P1 | table | keep long values readable inside table cells
+N291 | P1 | table | draw fancy grid table lines
+N292 | P1 | table | show keys and null values in wrapped tables
+N293 | P1 | table | show each record as a vertical table
+N294 | P1 | table | output tables in DokuWiki format
+N295 | P3 | vcs | show change history from the version control system
+N296 | P3 | vcs | stop the diff tool adding its own colours
+N297 | P3 | vcs | pass chosen paths to version control diff and log
+N298 | P3 | vcs | get plain diff output when an external diff tool is set
+N299 | P3 | vcs | support one more version control system
+N300 | P3 | vcs | keep log separator lines out of the patch text
+N301 | P3 | vcs | perforce workspace works without an extra variable
+N302 | P3 | vcs | patch output from one tool shows proper paths
+N303 | P3 | vcs | run version control only when no input is piped
+N304 | P3 | vcs | stop the log tool adding its own colours
+N305 | P3 | vcs | show merged history in version control log
+N306 | P3 | vcs | detect a second version control system workspace
+N307 | P3 | vcs | explain when not in a supported workspace
+N308 | P3 | vcs | disable external diff tools in version control output
+N309 | P3 | vcs | work in another version control system too
+N310 | P3 | vcs | keep list of version control commands in one place
+N311 | P3 | vcs | show diff of current workspace without a file
+N312 | P3 | vcs | detect a third version control system workspace
+N313 | P1 | walk | change entries while looping over them safely
+N314 | P2 | write | print nothing for files that are clean
+N315 | P3 | write | write large output without building one big string
+N316 | P3 | write | write bytes unchanged to standard output
+N317 | P1 | yaml-in | read several YAML documents from one stream
+N318 | P2 | yaml-out | avoid extra line breaks in long YAML
+N319 | P2 | yaml-out | keep key order by default when writing YAML

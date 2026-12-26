@@ -1,0 +1,1 @@
+run_orbit.py pilotB_g500 8/20: код 0, 192 с

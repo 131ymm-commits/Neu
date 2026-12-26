@@ -1,0 +1,6 @@
+com.yogeshpaliyal.deepr методов 31464 единиц 1755459 | dexdump 31464 1755459 | сошлось
+de.anderdonau.hackersdiet методов 7933 единиц 197267 | dexdump 7933 197267 | сошлось
+org.projectmaxs.module.fileread методов 735 единиц 14142 | dexdump 735 14142 | сошлось
+dev.bg.jetbird методов 18806 единиц 1030149 | dexdump 18806 1030149 | сошлось
+com.sanzoghenzo.markdownr методов 6812 единиц 385489 | dexdump 6812 385489 | сошлось
+net.millaguie.cosmovisor методов 22069 единиц 1358641 | dexdump 22069 1358641 | сошлось

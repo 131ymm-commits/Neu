@@ -1,0 +1,18 @@
+//! Тело по образцу anicraft, crates/plugins/src/manifest.rs: знаки лежат в таблице.
+
+#![targets("x86_64-linux")]
+#![total]
+
+pub fn valid_id(id: &[u8]) -> bool
+    ensures { result ≡ specs.valid_id id.now }
+{
+    if id.len() < 1 || id.len() > 64 {
+        return false;
+    }
+    for &b in id {
+        if !(b.is_ascii_alphanumeric() || bytes::contains(b"._-", b)) {
+            return false;
+        }
+    }
+    true
+}

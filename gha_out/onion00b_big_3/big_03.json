@@ -1,0 +1,1413 @@
+[
+{
+"kind": "android",
+"id": "agersant.polaris",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "ai.susi",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "app.michaelwuensch.bitbanana",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "app.motionui.android",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "app.tice.TICE.production",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "at.bitfire.icsdroid",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "ca.rmen.android.poetassistant",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "clavirom.keyboard",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.aerotoad.thud",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.android.gpstest.osmdroid",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.angrydoughnuts.android.alarmclock",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.annie.dictionary.fork",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.anthonyla.paperize",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.benny.openlauncher",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.bleyl.recurrence",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.bnyro.translate",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.byagowi.persiancalendar",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.celzero.bravedns",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.concept1tech.instalate",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.crazylegend.subhub",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.damiengo.websiterss",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.dd3boh.outertune",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.decred.decredaddressscanner",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.dev.xavier.tempusromanum",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.dot.gallery",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.enjoyingfoss.feeel",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.esperantajvortaroj.app",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.etesync.syncadapter",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.florianthaler.githo",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.fproject.cryptolitycs",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.geekorum.ttrss.free",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.gianlu.aria2app",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.github.dfa.diaspora_android",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.github.emavgl.piggybankpro",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.github.gianlucanitti.expreval",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.github.muellerma.tabletoptools",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.gmail.blandilyte.silverdict",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.gmail.cn.leetao94.rssaid",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.gulshansingh.hackerlivewallpaper",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.gyorog.polycal",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.halftough.webcomreader",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.jerameeldelosreyes.sushi",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.jovial.jrpn",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.kmac5dev.mindfulnotifier",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.kwasow.musekit",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.log28",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.manimarank.spell4wiki",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.maxrave.simpmusic",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.mhss.app.mybrain",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.mirfatif.noorulhuda",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.moaymandev.hadithsearcher",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.mschlauch.comfortreader",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.nathanatos.Cuppa",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.neumorphic.calculator",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.nononsenseapps.feeder.play",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.nononsenseapps.notepad",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.oasisfeng.island.fdroid",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.oriondev.moneywallet",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.philliphsu.clock2",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.pvpc.precio_luz",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.razeeman.util.simpletimetracker",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.roozbehzarei.filester",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.ruesga.android.wallpapers.photophase",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.sadellie.unitto",
+"большие": [],
+"переезды": [
+[
+"ded9d2cadf12",
+"build-logic/convention/src/main/kotlin/com/sadellie/unitto/ProjectExtensions.kt",
+"core/database/src/wasmJsMain/kotlin/com/sadellie/unitto/core/database/UnittoDatabaseModule.wasmJs.kt",
+16
+]
+]
+},
+{
+"kind": "android",
+"id": "com.soumikshah.investmenttracker",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.tastycactus.timesheet",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.thibaudperso.sonycamera",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.tnibler.cryptocam",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.tobykurien.google_news",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.truchsess.send2car",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.veken0m.bitcoinium",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.vicolo.chrono",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.wire",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.wirelessalien.android.bhagavadgita",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.wirelessalien.zipxtract",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.zeusln.zeus",
+"большие": [
+[
+"proto/lightning.js",
+109531,
+108380,
+false
+],
+[
+"proto/lightning.d.ts",
+0,
+35666,
+false
+]
+],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "com.zulipmobile",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "de.anderdonau.hackersdiet",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "de.circle_dev.flux_news",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "de.micmun.android.deufeitage",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "de.miraisoft.wadoku",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "de.monocles.social",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "de.phoenixstudios.pc_dimmer",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "de.reimardoeffinger.quickdic",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "de.schildbach.wallet",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "dev.acamol.qbit",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "dev.corruptedark.diditakemymeds",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "dev.leonlatsch.photok",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "dev.linwood.flow.nightly",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "es.usc.citius.servando.calendula",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "eu.heili.wormhole",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "felixwiemuth.lincal",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "fr.corenting.convertisseureurofranc",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "fr.nihilus.music",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "hev.sockstun",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "info.plateaukao.einkbro",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "io.github.bropines.tailscaled",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "io.github.dlbeswick.kreuungching",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "io.github.landwarderer.futon",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "io.github.muntashirakon.AppManager",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "io.github.muntashirakon.Music",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "io.github.pitonite.exch_cx",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "io.github.sds100.keymapper",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "io.github.vibhor1102.macrion",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "io.open_biking",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "me.blog.korn123.easydiary",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "me.mudkip.moememos",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "me.timeto.app",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "miccah.mpvremote",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "net.basov.lws.fdroid",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "net.currit.tonality",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "net.koofr.vault",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "net.majorkernelpanic.spydroid",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "net.mullvad.mullvadvpn",
+"большие": [
+[
+"webgl-maps-poc/land-data-50m.js",
+0,
+0,
+false
+]
+],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "net.nitroshare.android",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "net.timelegend.chaka.viewer.app",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "nl.frankkie.bronylivewallpaper",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "nl.viter.glider",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "org.avmedia.remotevideocam",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "org.billthefarmer.accordion",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "org.blackcandy.androidApp",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "org.ca.squawker",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "org.cryptomator.lite",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "org.dmfs.tasks",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "org.elijaxapps.androidxmrigminer",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "org.fedorahosted.freeotp",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "org.fossify.math",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "org.freshrss.easyrss",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "org.jyutping.jyutping",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "org.mattvchandler.progressbars",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "org.mbach.lemonde",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "org.pacien.tincapp",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "org.privacymatters.safespace",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "org.secuso.privacyfriendlyintervaltimer",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "org.sufficientlysecure.standalonecalendar",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "org.tlhInganHol.android.klingonassistant",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "org.totschnig.myexpenses",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "org.traccar.client",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "org.woheller69.audio_analyzer_for_android",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "protect.budgetwatch",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "se.arctosoft.vault",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "simbio.se.nheengare",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "site.leos.apps.lespas",
+"большие": [
+[
+"app/src/main/java/site/leos/apps/lespas/gpx/TimezoneMapper.java",
+26177,
+26177,
+false
+]
+],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "slowscript.warpinator",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "su.xash.husky",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "systems.sieber.fsclock",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "top.fumiama.copymanga",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "ua.com.radiokot.lnaddr2invoice",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "android",
+"id": "uk.co.bitethebullet.android.token",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "ack",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "autocannon",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "cargo-chef",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "cargo-generate",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "cfn-flip",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "cloud-sql-proxy",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "csshx",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "csvprintf",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "docker-clean",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "fabric",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "fastgron",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "fjira",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "flake8",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "fnm",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "fsql",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "gifsicle",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "go-librespot",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "goimapnotify",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "golines",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "gopeed",
+"большие": [],
+"переезды": [
+[
+"08603f95100c",
+"ui/flutter/lib/i18n/langs/hu_hu",
+"ui/flutter/lib/i18n/langs/hu_hu.dart",
+122
+]
+]
+},
+{
+"kind": "cli",
+"id": "gradle-profiler",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "hgrep",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "icdiff",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "imagineer",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "inadyn",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "jet",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "jql",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "json-table",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "k3d",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "kics",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "ko",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "kompose",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "kube-bench",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "kube-linter",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "kubefwd",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "kustomizer",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "libjson-rpc-cpp",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "lux",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "mdcat",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "msgpack-tools",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "naml",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "netfetch",
+"большие": [
+[
+"backend/statik/statik.go",
+0,
+48,
+true
+]
+],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "ormolu",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "oxker",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "pass-import",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "podman-compose",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "popeye",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "protolint",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "prs",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "pv-migrate",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "pyperf",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "rapidfuzz-cpp",
+"большие": [],
+"переезды": [
+[
+"c85b30dae1cc",
+"rapidfuzz/fuzz.impl",
+"rapidfuzz/fuzz_impl.hpp",
+740
+]
+]
+},
+{
+"kind": "cli",
+"id": "rapidyaml",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "remarshal",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "revive",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "rustic",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "safety",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "sbjson",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "scalariform",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "scdl",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "semtag",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "sourcedocs",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "sql-lint",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "sql-migrate",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "sqruff",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "svlint",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "tarsnapper",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "transcrypt",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "uuu",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "vimpc",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "weighttp",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "xsv",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "xxh",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "ydiff",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "you-get",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "yq",
+"большие": [],
+"переезды": []
+},
+{
+"kind": "cli",
+"id": "znapzend",
+"большие": [],
+"переезды": []
+}
+]

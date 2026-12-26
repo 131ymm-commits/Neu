@@ -1,0 +1,577 @@
+{
+ "T": -410.0,
+ "alpha_per_confirmatory": 0.00625,
+ "conditions_with_seed": 29,
+ "confirmatory": {
+  "K1": {
+   "all_seeds": {
+    "diff": 0.075,
+    "n": 400,
+    "n01": 73,
+    "n10": 103,
+    "p_mcnemar_exact": 0.02853138074781567,
+    "share_a": 0.7225,
+    "share_b": 0.6475,
+    "verdict": "не установлено"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff": 0.072682,
+    "n": 399,
+    "n01": 73,
+    "n10": 102,
+    "p_mcnemar_exact": 0.03399457659794055,
+    "share_a": 0.721805,
+    "share_b": 0.649123,
+    "verdict": "не установлено"
+   }
+  },
+  "K2": {
+   "all_seeds": {
+    "diff": 0.295,
+    "n": 400,
+    "n01": 14,
+    "n10": 132,
+    "p_mcnemar_exact": 3.017065441233176e-25,
+    "share_a": 0.9425,
+    "share_b": 0.6475,
+    "verdict": "различие"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff": 0.293233,
+    "n": 399,
+    "n01": 14,
+    "n10": 131,
+    "p_mcnemar_exact": 5.460281095679104e-25,
+    "share_a": 0.942356,
+    "share_b": 0.649123,
+    "verdict": "различие"
+   }
+  },
+  "K3": {
+   "all_seeds": {
+    "diff": 0.075,
+    "n": 400,
+    "n01": 73,
+    "n10": 103,
+    "p_mcnemar_exact": 0.02853138074781567,
+    "share_a": 0.7225,
+    "share_b": 0.6475,
+    "verdict": "не установлено"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff": 0.072682,
+    "n": 399,
+    "n01": 73,
+    "n10": 102,
+    "p_mcnemar_exact": 0.03399457659794055,
+    "share_a": 0.721805,
+    "share_b": 0.649123,
+    "verdict": "не установлено"
+   }
+  },
+  "K4": {
+   "all_seeds": {
+    "diff": 0.295,
+    "n": 400,
+    "n01": 14,
+    "n10": 132,
+    "p_mcnemar_exact": 3.017065441233176e-25,
+    "share_a": 0.9425,
+    "share_b": 0.6475,
+    "verdict": "различие"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff": 0.293233,
+    "n": 399,
+    "n01": 14,
+    "n10": 131,
+    "p_mcnemar_exact": 5.460281095679104e-25,
+    "share_a": 0.942356,
+    "share_b": 0.649123,
+    "verdict": "различие"
+   }
+  },
+  "K5": {
+   "all_seeds": {
+    "diff": -0.08,
+    "n": 400,
+    "n01": 112,
+    "n10": 80,
+    "p_mcnemar_exact": 0.025016096927259396,
+    "share_a": 0.465,
+    "share_b": 0.545,
+    "verdict": "не установлено"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff": -0.080201,
+    "n": 399,
+    "n01": 112,
+    "n10": 80,
+    "p_mcnemar_exact": 0.025016096927259396,
+    "share_a": 0.463659,
+    "share_b": 0.54386,
+    "verdict": "не установлено"
+   }
+  },
+  "K6": {
+   "all_seeds": {
+    "diff": -0.06,
+    "n": 400,
+    "n01": 115,
+    "n10": 91,
+    "p_mcnemar_exact": 0.10882355441865185,
+    "share_a": 0.485,
+    "share_b": 0.545,
+    "verdict": "эквивалентно"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff": -0.057644,
+    "n": 399,
+    "n01": 114,
+    "n10": 91,
+    "p_mcnemar_exact": 0.12419617466066926,
+    "share_a": 0.486216,
+    "share_b": 0.54386,
+    "verdict": "эквивалентно"
+   }
+  },
+  "K7": {
+   "all_seeds": {
+    "diff_of_diffs": 0.155,
+    "n": 400,
+    "p_normal": 0.0010042629341207032,
+    "verdict": "описание (по правилу мощности вердикта нет)"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff_of_diffs": 0.152882,
+    "n": 399,
+    "p_normal": 0.0011972299998066482,
+    "verdict": "описание (по правилу мощности вердикта нет)"
+   }
+  },
+  "K8": {
+   "all_seeds": {
+    "diff_of_diffs": 0.355,
+    "n": 400,
+    "p_normal": 8.215650382226158e-15,
+    "verdict": "описание (по правилу мощности вердикта нет)"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff_of_diffs": 0.350877,
+    "n": 399,
+    "p_normal": 1.509903313490213e-14,
+    "verdict": "описание (по правилу мощности вердикта нет)"
+   }
+  }
+ },
+ "dropped_seed": 100000,
+ "gates": {
+  "V2": {
+   "all_seeds": {
+    "diff": -0.025,
+    "n": 400,
+    "n01": 89,
+    "n10": 79,
+    "p_mcnemar_exact": 0.4875669955799865,
+    "share_a": 0.6225,
+    "share_b": 0.6475,
+    "verdict": "эквивалентно"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff": -0.027569,
+    "n": 399,
+    "n01": 89,
+    "n10": 78,
+    "p_mcnemar_exact": 0.4391289287803373,
+    "share_a": 0.621554,
+    "share_b": 0.649123,
+    "verdict": "эквивалентно"
+   }
+  },
+  "V3": {
+   "all_seeds": {
+    "diff": -0.005,
+    "n": 400,
+    "n01": 44,
+    "n10": 42,
+    "p_mcnemar_exact": 0.9142116370824501,
+    "share_a": 0.8675,
+    "share_b": 0.8725,
+    "verdict": "эквивалентно"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff": -0.002506,
+    "n": 399,
+    "n01": 43,
+    "n10": 42,
+    "p_mcnemar_exact": 1.0,
+    "share_a": 0.869674,
+    "share_b": 0.87218,
+    "verdict": "эквивалентно"
+   }
+  }
+ },
+ "note": "описание: вердикты выносит разбор на всех сидах (test.json)",
+ "positive": {
+  "V4": {
+   "all_seeds": {
+    "diff": -0.5475,
+    "n": 400,
+    "n01": 232,
+    "n10": 13,
+    "p_mcnemar_exact": 4.9853232799354145e-53,
+    "share_a": 0.1,
+    "share_b": 0.6475,
+    "verdict": "различие"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff": -0.548872,
+    "n": 399,
+    "n01": 232,
+    "n10": 13,
+    "p_mcnemar_exact": 4.9853232799354145e-53,
+    "share_a": 0.100251,
+    "share_b": 0.649123,
+    "verdict": "различие"
+   }
+  }
+ },
+ "script": "experiments/2026-12-07_ORBIT-01/sens_seed.py",
+ "secondary": {
+  "S0a": {
+   "all_seeds": {
+    "diff": -0.05,
+    "n": 400,
+    "n01": 106,
+    "n10": 86,
+    "p_mcnemar_exact": 0.1701478595963577,
+    "share_a": 0.5975,
+    "share_b": 0.6475,
+    "verdict": "эквивалентно"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff": -0.052632,
+    "n": 399,
+    "n01": 106,
+    "n10": 85,
+    "p_mcnemar_exact": 0.14766209721852694,
+    "share_a": 0.596491,
+    "share_b": 0.649123,
+    "verdict": "эквивалентно"
+   }
+  },
+  "S0b": {
+   "all_seeds": {
+    "diff": -0.36,
+    "n": 400,
+    "n01": 182,
+    "n10": 38,
+    "p_mcnemar_exact": 9.863279232730439e-24,
+    "share_a": 0.2875,
+    "share_b": 0.6475,
+    "verdict": "различие"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff": -0.360902,
+    "n": 399,
+    "n01": 182,
+    "n10": 38,
+    "p_mcnemar_exact": 9.863279232730439e-24,
+    "share_a": 0.288221,
+    "share_b": 0.649123,
+    "verdict": "различие"
+   }
+  },
+  "S1a": {
+   "all_seeds": {
+    "diff": 0.275,
+    "n": 400,
+    "n01": 16,
+    "n10": 126,
+    "p_mcnemar_exact": 2.2258113520509096e-22,
+    "share_a": 0.9225,
+    "share_b": 0.6475,
+    "verdict": "различие"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff": 0.273183,
+    "n": 399,
+    "n01": 16,
+    "n10": 125,
+    "p_mcnemar_exact": 3.954450169729124e-22,
+    "share_a": 0.922306,
+    "share_b": 0.649123,
+    "verdict": "различие"
+   }
+  },
+  "S1b": {
+   "all_seeds": {
+    "diff": 0.0875,
+    "n": 400,
+    "n01": 62,
+    "n10": 97,
+    "p_mcnemar_exact": 0.006822620067898665,
+    "share_a": 0.735,
+    "share_b": 0.6475,
+    "verdict": "различие меньше интересного"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff": 0.085213,
+    "n": 399,
+    "n01": 62,
+    "n10": 96,
+    "p_mcnemar_exact": 0.008447917296215086,
+    "share_a": 0.734336,
+    "share_b": 0.649123,
+    "verdict": "различие меньше интересного"
+   }
+  },
+  "S1c": {
+   "all_seeds": {
+    "diff": -0.14,
+    "n": 400,
+    "n01": 125,
+    "n10": 69,
+    "p_mcnemar_exact": 7.059531424383367e-05,
+    "share_a": 0.405,
+    "share_b": 0.545,
+    "verdict": "различие"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff": -0.140351,
+    "n": 399,
+    "n01": 125,
+    "n10": 69,
+    "p_mcnemar_exact": 7.059531424383367e-05,
+    "share_a": 0.403509,
+    "share_b": 0.54386,
+    "verdict": "различие"
+   }
+  },
+  "S1d": {
+   "all_seeds": {
+    "diff": -0.1275,
+    "n": 400,
+    "n01": 126,
+    "n10": 75,
+    "p_mcnemar_exact": 0.0003943508751024046,
+    "share_a": 0.4175,
+    "share_b": 0.545,
+    "verdict": "различие"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff": -0.12782,
+    "n": 399,
+    "n01": 126,
+    "n10": 75,
+    "p_mcnemar_exact": 0.0003943508751024046,
+    "share_a": 0.41604,
+    "share_b": 0.54386,
+    "verdict": "различие"
+   }
+  },
+  "S2a": {
+   "all_seeds": {
+    "diff": 0.0925,
+    "n": 400,
+    "n01": 62,
+    "n10": 99,
+    "p_mcnemar_exact": 0.0044031396262927645,
+    "share_a": 0.74,
+    "share_b": 0.6475,
+    "verdict": "различие меньше интересного"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff": 0.090226,
+    "n": 399,
+    "n01": 62,
+    "n10": 98,
+    "p_mcnemar_exact": 0.00549054656634036,
+    "share_a": 0.739348,
+    "share_b": 0.649123,
+    "verdict": "различие меньше интересного"
+   }
+  },
+  "S2b": {
+   "all_seeds": {
+    "diff": -0.5625,
+    "n": 400,
+    "n01": 233,
+    "n10": 8,
+    "p_mcnemar_exact": 1.47050251502926e-58,
+    "share_a": 0.085,
+    "share_b": 0.6475,
+    "verdict": "различие"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff": -0.56391,
+    "n": 399,
+    "n01": 233,
+    "n10": 8,
+    "p_mcnemar_exact": 1.47050251502926e-58,
+    "share_a": 0.085213,
+    "share_b": 0.649123,
+    "verdict": "различие"
+   }
+  },
+  "S2c": {
+   "all_seeds": {
+    "diff": -0.6475,
+    "n": 400,
+    "n01": 259,
+    "n10": 0,
+    "p_mcnemar_exact": 2.1590421387736112e-78,
+    "share_a": 0.0,
+    "share_b": 0.6475,
+    "verdict": "различие"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff": -0.649123,
+    "n": 399,
+    "n01": 259,
+    "n10": 0,
+    "p_mcnemar_exact": 2.1590421387736112e-78,
+    "share_a": 0.0,
+    "share_b": 0.649123,
+    "verdict": "различие"
+   }
+  },
+  "S2d": {
+   "all_seeds": {
+    "diff": -0.1025,
+    "n": 400,
+    "n01": 119,
+    "n10": 78,
+    "p_mcnemar_exact": 0.004255224082004131,
+    "share_a": 0.545,
+    "share_b": 0.6475,
+    "verdict": "различие"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff": -0.105263,
+    "n": 399,
+    "n01": 119,
+    "n10": 77,
+    "p_mcnemar_exact": 0.0033017284290602837,
+    "share_a": 0.54386,
+    "share_b": 0.649123,
+    "verdict": "различие"
+   }
+  },
+  "S3a": {
+   "all_seeds": {
+    "diff": 0.0,
+    "n": 400,
+    "n01": 0,
+    "n10": 0,
+    "p_mcnemar_exact": 1.0,
+    "share_a": 0.7225,
+    "share_b": 0.7225,
+    "verdict": "эквивалентно"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff": 0.0,
+    "n": 399,
+    "n01": 0,
+    "n10": 0,
+    "p_mcnemar_exact": 1.0,
+    "share_a": 0.721805,
+    "share_b": 0.721805,
+    "verdict": "эквивалентно"
+   }
+  },
+  "S3b": {
+   "all_seeds": {
+    "diff": 0.0,
+    "n": 400,
+    "n01": 0,
+    "n10": 0,
+    "p_mcnemar_exact": 1.0,
+    "share_a": 0.9425,
+    "share_b": 0.9425,
+    "verdict": "эквивалентно"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff": 0.0,
+    "n": 399,
+    "n01": 0,
+    "n10": 0,
+    "p_mcnemar_exact": 1.0,
+    "share_a": 0.942356,
+    "share_b": 0.942356,
+    "verdict": "эквивалентно"
+   }
+  },
+  "S4a": {
+   "all_seeds": {
+    "diff": -0.2575,
+    "n": 400,
+    "n01": 137,
+    "n10": 34,
+    "p_mcnemar_exact": 7.407009786794127e-16,
+    "share_a": 0.465,
+    "share_b": 0.7225,
+    "verdict": "различие"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff": -0.258145,
+    "n": 399,
+    "n01": 137,
+    "n10": 34,
+    "p_mcnemar_exact": 7.407009786794127e-16,
+    "share_a": 0.463659,
+    "share_b": 0.721805,
+    "verdict": "различие"
+   }
+  },
+  "S4b": {
+   "all_seeds": {
+    "diff": -0.4575,
+    "n": 400,
+    "n01": 193,
+    "n10": 10,
+    "p_mcnemar_exact": 4.2872576263759724e-45,
+    "share_a": 0.485,
+    "share_b": 0.9425,
+    "verdict": "различие"
+   },
+   "same_verdict": true,
+   "without_seed": {
+    "diff": -0.45614,
+    "n": 399,
+    "n01": 192,
+    "n10": 10,
+    "p_mcnemar_exact": 8.154393932215076e-45,
+    "share_a": 0.486216,
+    "share_b": 0.942356,
+    "verdict": "различие"
+   }
+  }
+ },
+ "stage": "test",
+ "verdict_changed": []
+}

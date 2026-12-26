@@ -1,0 +1,8 @@
+src/Ids.antt:5:26: warning: 2 names that this file's `use` lines bring in are used by nothing in it: `suc`, `zero`: take them off those lines (`antt check src/Ids.antt` says where)
+src/Ids.antt: 15 declaration(s) admitted, 0 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/Numbers.antt:5:31: warning: 2 names that this file's `use` lines bring in are used by nothing in it: `zero`, `ap`: take them off those lines (`antt check src/Numbers.antt` says where)
+src/Numbers.antt: 12 declaration(s) admitted, 0 rejected, 0 with holes
+src/Roman.antt: 13 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `Equal`: 4 module(s), 40 declaration(s) admitted, 0 not, with 47 module(s) of its dependencies (47 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 628 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 4 module(s), 40 declaration(s) admitted, 0 not, in 1.06 s

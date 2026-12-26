@@ -1,0 +1,23 @@
+коммит ac522ffab1061a55b4cb41347c2d0b0f66ef2a9d
+прогон 51909894281
+model name	: AMD EPYC 9V45 96-Core Processor
+4
+Docker version 29.4.2, build 055a478
+Python 3.13.18
+git version 2.56.1
+2026-12-26T06:35:23Z
+образ libs sha256:1532caa08d41951406118bf4cc24e58e77c4b25562f8311af5a71886e7b3450b
+образ orig sha256:39a990478a50709540b346b85c35fde1b02566cb9c15a4a6b6b2be23395631be
+Python 3.13.18
+cbor2==5.9.0 click==8.5.1 colorama==0.4.6 docutils==0.23.2 pip==26.2.2 PyYAML==6.0.5 ruamel.yaml==0.19.1 six==1.17.0 starlark==0.5.0 tabulate==0.10.0 termcolor==3.4.0 tomli==2.5.0 tomlkit==0.15.3 u-msgpack-python==2.9.0 
+/usr/local/bin/shyaml
+/usr/local/bin/cfn-flip
+/usr/local/bin/remarshal
+/usr/local/bin/yamale
+/usr/local/bin/csvtomd
+/usr/local/bin/jtbl
+/usr/local/bin/ydiff
+/usr/local/bin/rst-lint
+модули импортируются
+чтение 63 записей; вызовов команд 184 ; из них с кодом не 0: 31
+читатели согласны все четверо: 28 из 63

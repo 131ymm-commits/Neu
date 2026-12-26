@@ -1,0 +1,12 @@
+пойман (К5 ): s/ra = rb = SA\[ix\]/ra = rb = 5/
+пойман (К7 ): /FB\[i\] = /s/platform(typ(c)) ? SA\[n\] : 7/SA[n]/
+пойман (К6 ): /MB\[i\] = /s/platform(typ(c)) ? SA\[n\] : 7/SA[n]/
+пойман (К2 ): s/a = mix(a, v); c = mix(c, v); } }$/a = mix(a, 0); c = mix(c, 0); } }/
+пойман (К4 ): s/rb = MB\[ix\]/rb = 3/
+пойман (К3 К9 ): s/rb = TB\[ix\]/rb = TA[ix]/
+пойман (К3 К7 ): s/rb = FB\[ix\]/rb = FA[ix]/
+пойман (К8 ): s/a = mix(a, w); c = mix(c, w);/a = mix(a, op); c = mix(c, op);/
+пойман (К9 ): s/ra = TA\[ix\]; rb/ra = 3; rb/
+пойман (К4 К6 ): s/ra = MA\[ix\]; rb/ra = 3; rb/
+пойман (К7 ): s/ra = FA\[ix\]; rb/ra = 3; rb/
+мутантов 11, непойманных или негодных: 0

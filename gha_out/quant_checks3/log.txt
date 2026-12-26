@@ -1,0 +1,11 @@
+версии: python 3.13.18 numpy 2.5.3
+начало: 2026-12-07T05:29:54Z
+GITHUB_SHA=6a3648008d77e7169d4c52dc20024d0efb97aaf0 GITHUB_RUN_ID=47756618936
+процессоров: 4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+d5ac7fa020cfcfba1fa16602739c910b75143aa524b0c9e45e3dcf7aa8838106  docs/2026-12-03_quantum_of_change_checks3.py
+279b4da193ba2e87c85d270fd095c33247bcefbd830f96d1729eb306b4583f34  gha_out/quant_checks/checks.json
+checks3.py: код 1, 173 с
+проверок: 32 | не прошло: ['N: взвешенный сдвиг выхода настоящей сети растёт как квадрат sigma (показатель 1,5–2,5 между 0,001 и 0,01)'] | секунд: 173.3
+конец: 2026-12-07T05:32:47Z
+задание quant_checks3 завершилось с ошибкой

@@ -1,0 +1,13 @@
+начало: 2026-12-07T07:26:11Z
+GITHUB_SHA=ec08e29dfe4ac18b8e4bb51aad5921da11f070ea GITHUB_RUN_ID=47771659003
+Model name:                              Intel(R) Xeon(R) 6975P-C
+166a3966ae89000dd8cc9e5c529613c505527207f3b5e2e337c6cd33c94ea9b9  experiments/2026-12-07_ORBIT-01/analyze_orbit.py
+5bdbdeadaba835cf70c52b5ad220398a8c4709781e4dbf2d4297f0247d5cfbd6  experiments/2026-12-07_ORBIT-01/recheck_orbit.py
+b53e15a0a809f43ddd2840ab2e9d163005d110d5312073690ed1e0ed68e6be08  experiments/2026-12-07_ORBIT-01/checks_analysis.py
+9f221d45adf686a847755faec9cd8769da2d1ed90695abf9738276b4d6fe338d  experiments/2026-12-07_ORBIT-01/synth_stage.py
+9e49aa7a61dc725dc6d524cf6d7b68e4029a74b4d63f399d5ee931b2c63090ee  experiments/2026-12-07_ORBIT-01/make_config.py
+0012edbe49f9b05891c14906d4b67b94e2f7639a54db4a2fd084c6813a23b35e  experiments/2026-12-07_ORBIT-01/make_params.py
+3c9cc1b7ff56e34046d904db6f7061a0d73069cdc3a7564863d30922084d70a9  experiments/2026-12-07_ORBIT-01/make_plan.py
+132e2e61179de6953466371d70eb8b2bdaa244b22366e4f83fdafe24bc58b10e  experiments/2026-12-07_ORBIT-01/pilot_summary.py
+ca11a02a5a193da063600b10d8ebfcfbbdfdf210ea28429510b38a02be766191  experiments/2026-12-07_ORBIT-01/params_base.json
+конец: 2026-12-07T07:26:45Z

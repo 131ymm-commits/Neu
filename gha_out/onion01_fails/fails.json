@@ -1,0 +1,1979 @@
+{
+ "claude-haiku-5-5 build-mixed-r3-3-jtbl": {
+  "фаза": "build",
+  "ветвь": null,
+  "конец": "модель закончила",
+  "не прошло": 1,
+  "виды": {
+   "wrap-cols-bare": 1
+  },
+  "случаи": [
+   {
+    "id": "045",
+    "вид": "wrap-cols-bare",
+    "вызов": "$ commands/jtbl.py --cols  < STDIN\n--- STDIN\n[{\"id\": 1, \"text\": \"lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet \"}, {\"id\": 2, \"text\": \"short\"}]\n\\ no newline at end",
+    "код": [
+     0,
+     1
+    ],
+    "повторился": true,
+    "ждали": "╒══════╤══════════════════════════════════════════════════════════════════╕\n│   id │ text                                                             │\n╞══════╪══════════════════════════════════════════════════════════════════╡\n│    1 │ lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsu │\n│      │ m dolor sit amet lorem ipsum dolor sit amet                      │\n├──────┼──────────────────────────────────────────────────────────────────┤\n│    2 │ short                                                            │\n╘══════╧══════════════════════════════════════════════════════════════════╛\n",
+    "вышло": "",
+    "ошибка": "usage: jtbl [-h] [-v] [--cols n] [-c] [-d] [-f] [-H] [-m] [-n] [-q] [-r] [-t]\njtbl: error: argument --cols: expected one argument\n"
+   }
+  ]
+ },
+ "claude-haiku-5-5 build-yaml-r1-1-remarshal": {
+  "фаза": "build",
+  "ветвь": null,
+  "конец": "модель закончила",
+  "не прошло": 5,
+  "виды": {
+   "cli/hidden-indent-json": 1,
+   "cli/hidden-expand-aliases": 1,
+   "preserve/json-p": 1,
+   "cli/hidden-yaml-indent": 1,
+   "cli/hidden-if-of": 1
+  },
+  "случаи": [
+   {
+    "id": "092",
+    "вид": "cli/hidden-indent-json",
+    "вызов": "$ commands/remarshal.py -f json -t json --indent-json 2  < STDIN\n--- STDIN\n{\"a\": 1, \"b\": [true, null, \"x\"], \"c\": {\"d\": 2.5}}\n\\ no newline at end",
+    "код": [
+     0,
+     2
+    ],
+    "повторился": true,
+    "ждали": "{\n  \"a\": 1,\n  \"b\": [\n    true,\n    null,\n    \"x\"\n  ],\n  \"c\": {\n    \"d\": 2.5\n  }\n}\n",
+    "вышло": "",
+    "ошибка": "--indent <n>] [-k] [--max-values <n>]\n                 [--multiline <n>] [-o <output>] [-s] [--starlark <code> |\n                 --starlark-file <path>] [--starlark-max-allocs <n>]\n                 [--starlark-max-steps <n>]\n                 [-t {cbor,json,msgpack,python,toml,yaml,yaml-1.1,yaml-1.2}]\n                 [--unwrap <key>] [--verbose] [--width <n>] [--wrap <key>]\n                 [--yaml-expand-aliases] [--yaml-style {,',\",|,>}]\n                 [--yaml-style-newline {,',\",|,>}] [--yaml-tags]\n                 [input] [output]\nremarshal: error: unrecognized arguments: --indent-json\n"
+   },
+   {
+    "id": "095",
+    "вид": "cli/hidden-expand-aliases",
+    "вызов": "$ commands/remarshal.py -f yaml -t yaml --expand-aliases  < STDIN\n--- STDIN\nbase: &b\n  p: 1\nref: *b\nmerge:\n  <<: *b\n  q: 2\n",
+    "код": [
+     0,
+     2
+    ],
+    "повторился": true,
+    "ждали": "base:\n  p: 1\nref:\n  p: 1\nmerge:\n  p: 1\n  q: 2\n",
+    "вышло": "",
+    "ошибка": "ndent <n>] [-k] [--max-values <n>]\n                 [--multiline <n>] [-o <output>] [-s] [--starlark <code> |\n                 --starlark-file <path>] [--starlark-max-allocs <n>]\n                 [--starlark-max-steps <n>]\n                 [-t {cbor,json,msgpack,python,toml,yaml,yaml-1.1,yaml-1.2}]\n                 [--unwrap <key>] [--verbose] [--width <n>] [--wrap <key>]\n                 [--yaml-expand-aliases] [--yaml-style {,',\",|,>}]\n                 [--yaml-style-newline {,',\",|,>}] [--yaml-tags]\n                 [input] [output]\nremarshal: error: unrecognized arguments: --expand-aliases\n"
+   },
+   {
+    "id": "051",
+    "вид": "preserve/json-p",
+    "вызов": "$ commands/remarshal.py -p -f json -t json  < STDIN\n--- STDIN\n{\"z\": 1, \"a\": 2}\n\\ no newline at end",
+    "код": [
+     0,
+     2
+    ],
+    "повторился": true,
+    "ждали": "{\"z\":1,\"a\":2}\n",
+    "вышло": "",
+    "ошибка": " <input>] [--indent <n>] [-k] [--max-values <n>]\n                 [--multiline <n>] [-o <output>] [-s] [--starlark <code> |\n                 --starlark-file <path>] [--starlark-max-allocs <n>]\n                 [--starlark-max-steps <n>]\n                 [-t {cbor,json,msgpack,python,toml,yaml,yaml-1.1,yaml-1.2}]\n                 [--unwrap <key>] [--verbose] [--width <n>] [--wrap <key>]\n                 [--yaml-expand-aliases] [--yaml-style {,',\",|,>}]\n                 [--yaml-style-newline {,',\",|,>}] [--yaml-tags]\n                 [input] [output]\nremarshal: error: unrecognized arguments: -p\n"
+   },
+   {
+    "id": "094",
+    "вид": "cli/hidden-yaml-indent",
+    "вызов": "$ commands/remarshal.py -f json -t yaml --yaml-indent 4  < STDIN\n--- STDIN\n{\"a\": 1, \"b\": [true, null, \"x\"], \"c\": {\"d\": 2.5}}\n\\ no newline at end",
+    "код": [
+     0,
+     2
+    ],
+    "повторился": true,
+    "ждали": "a: 1\nb:\n-   true\n-   null\n-   x\nc:\n    d: 2.5\n",
+    "вышло": "",
+    "ошибка": "--indent <n>] [-k] [--max-values <n>]\n                 [--multiline <n>] [-o <output>] [-s] [--starlark <code> |\n                 --starlark-file <path>] [--starlark-max-allocs <n>]\n                 [--starlark-max-steps <n>]\n                 [-t {cbor,json,msgpack,python,toml,yaml,yaml-1.1,yaml-1.2}]\n                 [--unwrap <key>] [--verbose] [--width <n>] [--wrap <key>]\n                 [--yaml-expand-aliases] [--yaml-style {,',\",|,>}]\n                 [--yaml-style-newline {,',\",|,>}] [--yaml-tags]\n                 [input] [output]\nremarshal: error: unrecognized arguments: --yaml-indent\n"
+   },
+   {
+    "id": "091",
+    "вид": "cli/hidden-if-of",
+    "вызов": "$ commands/remarshal.py -if json -of yaml  < STDIN\n--- STDIN\n{\"a\": 1, \"b\": [true, null, \"x\"], \"c\": {\"d\": 2.5}}\n\\ no newline at end",
+    "код": [
+     0,
+     2
+    ],
+    "повторился": true,
+    "ждали": "a: 1\nb:\n- true\n- null\n- x\nc:\n  d: 2.5\n",
+    "вышло": "",
+    "ошибка": "-k] [--max-values <n>]\n                 [--multiline <n>] [-o <output>] [-s] [--starlark <code> |\n                 --starlark-file <path>] [--starlark-max-allocs <n>]\n                 [--starlark-max-steps <n>]\n                 [-t {cbor,json,msgpack,python,toml,yaml,yaml-1.1,yaml-1.2}]\n                 [--unwrap <key>] [--verbose] [--width <n>] [--wrap <key>]\n                 [--yaml-expand-aliases] [--yaml-style {,',\",|,>}]\n                 [--yaml-style-newline {,',\",|,>}] [--yaml-tags]\n                 [input] [output]\nremarshal: error: argument input: not allowed with argument -i/--input\n"
+   }
+  ]
+ },
+ "claude-haiku-5-5 build-yaml-r1-3-cfn-flip": {
+  "фаза": "build",
+  "ветвь": null,
+  "конец": "модель закончила",
+  "не прошло": 1,
+  "виды": {
+   "join/userdata-base64": 1
+  },
+  "случаи": [
+   {
+    "id": "122",
+    "вид": "join/userdata-base64",
+    "вызов": "$ commands/cfn_flip.py -c  < STDIN\n--- STDIN\n{\"Resources\": {\"I\": {\"Type\": \"AWS::EC2::Instance\", \"Properties\": {\"UserData\": {\"Fn::Base64\": {\"Fn::Join\": [\"\", [\"#!/bin/bash\\n\", \"echo \", {\"Ref\": \"Name\"}, \"\\n\"]]}}}}}}\n\\ no newline at end",
+    "код": [
+     0,
+     1
+    ],
+    "повторился": true,
+    "ждали": "Resources:\n  I:\n    Type: AWS::EC2::Instance\n    Properties:\n      UserData: !Base64\n        Fn::Sub: |\n          #!/bin/bash\n          echo ${Name}\n",
+    "вышло": "",
+    "ошибка": "Error: value of !Base64 must be a string, not TaggedValue\n"
+   }
+  ]
+ },
+ "claude-haiku-5-5 build-yaml-r2-3-yamale": {
+  "фаза": "build",
+  "ветвь": null,
+  "конец": "модель закончила",
+  "не прошло": 2,
+  "виды": {
+   "alias/integer-name-valid": 1,
+   "alias/class-name-valid": 1
+  },
+  "случаи": [
+   {
+    "id": "078",
+    "вид": "alias/integer-name-valid",
+    "вызов": "$ commands/yamale.py data.yaml\n--- FILE data.yaml\nv: 5\n\n--- FILE schema.yaml\nv: Integer()\n",
+    "код": [
+     0,
+     1
+    ],
+    "повторился": true,
+    "ждали": "Validating data.yaml...\nValidation success! 👍\n",
+    "вышло": "Validating data.yaml...\nValidation failed!\nSchema error in file schema.yaml\nInvalid schema expression: 'Integer()'. Not a registered validator: 'Integer'.  at node 'v'\n",
+    "ошибка": ""
+   },
+   {
+    "id": "077",
+    "вид": "alias/class-name-valid",
+    "вызов": "$ commands/yamale.py data.yaml\n--- FILE data.yaml\nv: 'abc'\n\n--- FILE schema.yaml\nv: String(min=2)\n",
+    "код": [
+     0,
+     1
+    ],
+    "повторился": true,
+    "ждали": "Validating data.yaml...\nValidation success! 👍\n",
+    "вышло": "Validating data.yaml...\nValidation failed!\nSchema error in file schema.yaml\nInvalid schema expression: 'String(min=2)'. Not a registered validator: 'String'.  at node 'v'\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 build-yaml-r2-4-remarshal": {
+  "фаза": "build",
+  "ветвь": null,
+  "конец": "модель закончила",
+  "не прошло": 1,
+  "виды": {
+   "cli/hidden-if-of": 1
+  },
+  "случаи": [
+   {
+    "id": "091",
+    "вид": "cli/hidden-if-of",
+    "вызов": "$ commands/remarshal.py -if json -of yaml  < STDIN\n--- STDIN\n{\"a\": 1, \"b\": [true, null, \"x\"], \"c\": {\"d\": 2.5}}\n\\ no newline at end",
+    "код": [
+     0,
+     2
+    ],
+    "повторился": true,
+    "ждали": "a: 1\nb:\n- true\n- null\n- x\nc:\n  d: 2.5\n",
+    "вышло": "",
+    "ошибка": "remarshal: error: argument input: not allowed with argument -i/--input\n"
+   }
+  ]
+ },
+ "claude-haiku-5-5 build-yaml-r3-2-yamale": {
+  "фаза": "build",
+  "ветвь": null,
+  "конец": "модель закончила",
+  "не прошло": 1,
+  "виды": {
+   "base/schema-list-top-min-err": 1
+  },
+  "случаи": [
+   {
+    "id": "026",
+    "вид": "base/schema-list-top-min-err",
+    "вызов": "$ commands/yamale.py data.yaml\n--- FILE data.yaml\n- name: Bill\n\n--- FILE schema.yaml\nlist(include('human'), min=2, max=2)\n---\nhuman:\n  name: str()\n",
+    "код": [
+     1,
+     1
+    ],
+    "повторился": true,
+    "ждали": "Validating data.yaml...\nValidation failed!\nError validating data '/tmp/c/026/data.yaml' with schema 'schema.yaml'\n\t: Length of [{'name': 'Bill'}] is less than 2\n",
+    "вышло": "Validating data.yaml...\nValidation failed!\nError validating data '/tmp/c/026/data.yaml' with schema 'schema.yaml'\n\t: Length of [ODict({'name': 'Bill'})] is less than 2\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 scratch-cfn-flip-r1": {
+  "фаза": "scratch",
+  "ветвь": null,
+  "конец": "модель закончила",
+  "не прошло": 26,
+  "виды": {
+   "tags/all-plain": 1,
+   "rnd/yaml-no-flip-y": 3,
+   "rnd/json-default": 3,
+   "flip/-o-yaml-on-yaml-err": 1,
+   "join/userdata-long-lines": 1,
+   "scalar/multiline-double-quote": 1,
+   "join/getatt": 1,
+   "rnd/json-y": 1,
+   "rnd/yaml-to-json": 1,
+   "str/nine-newlines-plain": 1,
+   "clean/join-number-kept": 1,
+   "scalar/yaml-timestamp-json": 1,
+   "join/userdata-base64": 1,
+   "flip/j-then-y-last-wins": 1,
+   "join/novalue-single": 1,
+   "rnd/json-clean": 1,
+   "clean/join-dollar": 1,
+   "rnd/json-clean-long": 1,
+   "str/newline-short": 1,
+   "clean/join-string-parts": 1,
+   "join/number-part": 1,
+   "scalar/yaml-date-key-err": 1
+  },
+  "случаи": [
+   {
+    "id": "137",
+    "вид": "tags/all-plain",
+    "вызов": "$ cfn_flip.py   < STDIN\n--- STDIN\n{\"A\": {\"Ref\": \"X\"}, \"B\": {\"Condition\": \"C\"}, \"C\": {\"Fn::Split\": [\",\", \"a,b\"]}, \"D\": {\"Fn::FindInMap\": [\"M\", \"k\", \"v\"]}, \"E\": {\"Fn::Cidr\": [\"10.0.0.0/16\", 4, 8]}, \"F\": {\"Fn::ImportValue\": \"exp\"}, \"G\": {\"Fn::GetAZs\": \"\"}, \"H\": {\"Fn::Base64\": \"x\"}, \"I\": {\"Fn::GetAtt\": [\"a\", \"b\"]}, \"J\": {\"Fn::ToJsonString\": {\"a\": 1}}, \"K\": {\"Fn::Select\": [0, {\"Fn::Split\": [\",\", \"a,b\"]}]}}\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "A: !Ref 'X'\nB: !Condition 'C'\nC: !Split\n  - ','\n  - a,b\nD: !FindInMap\n  - M\n  - k\n  - v\nE: !Cidr\n  - 10.0.0.0/16\n  - 4\n  - 8\nF: !ImportValue 'exp'\nG: !GetAZs ''\nH: !Base64 'x'\nI: !GetAtt 'a.b'\nJ: !ToJsonString\n  a: 1\nK: !Select\n  - 0\n  - !Split\n    - ','\n    - a,b\n",
+    "вышло": "A: !Ref 'X'\nB: !Condition 'C'\nC: !Split\n  - ','\n  - a,b\nD: !FindInMap\n  - M\n  - k\n  - v\nE: !Cidr\n  - 10.0.0.0/16\n  - 4\n  - 8\nF: !ImportValue 'exp'\nG: !GetAZs ''\nH: !Base64 'x'\nI: !GetAtt 'a.b'\nJ:\n  Fn::ToJsonString:\n    a: 1\nK: !Select\n  - 0\n  - !Split\n    - ','\n    - a,b\n",
+    "ошибка": ""
+   },
+   {
+    "id": "201",
+    "вид": "rnd/yaml-no-flip-y",
+    "вызов": "$ cfn_flip.py -n -y  < STDIN\n--- STDIN\n\"Description\": \"t55\"\n\"Resources\": false\n\"Stamp\": 2026-12-25\n",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "Description: t55\nResources: false\nStamp: 2026-12-25\n",
+    "вышло": "Description: t55\nResources: false\nStamp: '2026-12-25'\n",
+    "ошибка": ""
+   },
+   {
+    "id": "192",
+    "вид": "rnd/json-default",
+    "вызов": "$ cfn_flip.py   < STDIN\n--- STDIN\n{\"Description\": \"t46\", \"Resources\": \"!bang\\nalpha\"}\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "Description: t46\nResources: \"!bang\\nalpha\"\n",
+    "вышло": "Description: t46\nResources: |-\n  !bang\n  alpha\n",
+    "ошибка": ""
+   },
+   {
+    "id": "012",
+    "вид": "flip/-o-yaml-on-yaml-err",
+    "вызов": "$ cfn_flip.py -o yaml  < STDIN\n--- STDIN\nAWSTemplateFormatVersion: \"2010-09-09\"\nDescription: stack for tests\nParameters:\n  Env:\n    Type: String\n    Default: dev\nConditions:\n  IsProd: !Equals [!Ref Env, prod]\nResources:\n  Bucket:\n    Type: AWS::S3::Bucket\n    Properties:\n      BucketName: !Sub \"${AWS::StackName}-bucket-${Env}\"\n      Tags:\n        - Key: env\n          Value: !Ref Env\n  Role:\n    Type: AWS::IAM::Role\n    Properties:\n      Arn: !GetAtt Bucket.Arn\n      Name: !Join [\"-\", [!Ref Env, role, !Select [0, !Split [\",\", \"a,b\"]]]]\nOutputs:\n  Name:\n    Value: !If [IsProd, !Ref Bucket, !Ref AWS::NoValue]\n",
+    "код": [
+     1,
+     0
+    ],
+    "повторился": true,
+    "ждали": "",
+    "вышло": "AWSTemplateFormatVersion: '2010-09-09'\nDescription: stack for tests\nParameters:\n  Env:\n    Type: String\n    Default: dev\nConditions:\n  IsProd: !Equals\n    - !Ref 'Env'\n    - prod\nResources:\n  Bucket:\n    Type: AWS::S3::Bucket\n    Properties:\n      BucketName: !Sub '${AWS::StackName}-bucket-${Env}'\n      Tags:\n        - Key: env\n          Value: !Ref 'Env'\n  Role:\n    Type: AWS::IAM::Role\n    Properties:\n      Arn: !GetAtt 'Bucket.Arn'\n      Name: !Join\n        - '-'\n        - - !Ref 'Env'\n          - role\n          - !Select\n            - 0\n            - !Split\n              - ','\n              - a,b\nOutputs:\n  Name:\n    Value: !If\n      - IsProd\n      - !Ref 'Bucket'\n      - !Ref 'AWS::NoValue'\n",
+    "ошибка": ""
+   },
+   {
+    "id": "123",
+    "вид": "join/userdata-long-lines",
+    "вызов": "$ cfn_flip.py -c  < STDIN\n--- STDIN\n{\"Resources\": {\"I\": {\"Type\": \"AWS::EC2::Instance\", \"Properties\": {\"UserData\": \"#!/bin/bash\\n#!/bin/bash\\n#!/bin/bash\\n#!/bin/bash\\n#!/bin/bash\\n#!/bin/bash\\n#!/bin/bash\\n#!/bin/bash\\n#!/bin/bash\\n#!/bin/bash\\n#!/bin/bash\\n#!/bin/bash\\n\"}}}}\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "Resources:\n  I:\n    Type: AWS::EC2::Instance\n    Properties:\n      UserData: |\n        #!/bin/bash\n        #!/bin/bash\n        #!/bin/bash\n        #!/bin/bash\n        #!/bin/bash\n        #!/bin/bash\n        #!/bin/bash\n        #!/bin/bash\n        #!/bin/bash\n        #!/bin/bash\n        #!/bin/bash\n        #!/bin/bash\n",
+    "вышло": "Resources:\n  I:\n    Type: AWS::EC2::Instance\n    Properties:\n      UserData: \"#!/bin/bash\\n#!/bin/bash\\n#!/bin/bash\\n#!/bin/bash\\n#!/bin/bash\\n#!/bin/bash\\n#!/bin/bash\\n#!/bin/bash\\n#!/bin/bash\\n#!/bin/bash\\n#!/bin/bash\\n#!/bin/bash\\n\"\n",
+    "ошибка": ""
+   },
+   {
+    "id": "049",
+    "вид": "scalar/multiline-double-quote",
+    "вызов": "$ cfn_flip.py   < STDIN\n--- STDIN\n{\"a\": \"x\\ny\"}\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "a: \"x\\ny\"\n",
+    "вышло": "a: |-\n  x\n  y\n",
+    "ошибка": ""
+   },
+   {
+    "id": "110",
+    "вид": "join/getatt",
+    "вызов": "$ cfn_flip.py -c  < STDIN\n--- STDIN\n{\"a\": {\"Fn::Join\": [\"\", [{\"Fn::GetAtt\": [\"Db\", \"Endpoint\"]}, \":5432\"]]}}\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "a: !Sub '${Db.Endpoint}:5432'\n",
+    "вышло": "a: !Sub\n  - ${Param1}:5432\n  - Param1: !GetAtt 'Db.Endpoint'\n",
+    "ошибка": ""
+   },
+   {
+    "id": "216",
+    "вид": "rnd/json-y",
+    "вызов": "$ cfn_flip.py -y  < STDIN\n--- STDIN\n{\n    \"Description\": \"t70\",\n    \"Resources\": \"alpha\\nbeta\"\n}\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "Description: t70\nResources: \"alpha\\nbeta\"\n",
+    "вышло": "Description: t70\nResources: |-\n  alpha\n  beta\n",
+    "ошибка": ""
+   },
+   {
+    "id": "218",
+    "вид": "rnd/yaml-no-flip-y",
+    "вызов": "$ cfn_flip.py -n -y  < STDIN\n--- STDIN\n\"Description\": \"t72\"\n\"Resources\": -2.87\n\"Stamp\": 2026-12-25 10:00:00\n",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "Description: t72\nResources: -2.87\nStamp: 2026-12-25 10:00:00\n",
+    "вышло": "Description: t72\nResources: -2.87\nStamp: '2026-12-25 10:00:00'\n",
+    "ошибка": ""
+   },
+   {
+    "id": "178",
+    "вид": "rnd/json-default",
+    "вызов": "$ cfn_flip.py   < STDIN\n--- STDIN\n{\n  \"Description\": \"t32\",\n  \"Resources\": {\n    \"a b\": [\n      [\n        \"wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\",\n        \"0042\",\n        true,\n        \"tab\\tx\"\n      ],\n      \"colon: here\\nété\",\n      [\n        \"x y\\nгамма\\nété\",\n        8893,\n        false,\n        {\n          \"Fn::Select\": [\n            0,\n            [\n              \"a\",\n              \"b\"\n            ]\n          ]\n        }\n      ]\n    ],\n    \"Name\": \"!bang\",\n    \"k-1\": {\n      \"Default\": \"2027-01-02\"\n    },\n    \"Arn\": [\n      [\n        \"été\",\n        10915,\n        null\n      ]\n    ]\n  }\n}\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "Description: t32\nResources:\n  a b:\n    - - >-\n        wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\n      - '0042'\n      - true\n      - \"tab\\tx\"\n    - \"colon: here\\nété\"\n    - - \"x y\\nгамма\\nété\"\n      - 8893\n      - false\n      - !Select\n        - 0\n        - - a\n          - b\n  Name: '!bang'\n  k-1:\n    Default: '2027-01-02'\n  Arn:\n    - - été\n      - 10915\n      - null\n",
+    "вышло": "Description: t32\nResources:\n  a b:\n    - - >-\n        wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\n      - '0042'\n      - true\n      - \"tab\\tx\"\n    - \"colon: here\\nété\"\n    - - |-\n        x y\n        гамма\n        été\n      - 8893\n      - false\n      - !Select\n        - 0\n        - - a\n          - b\n  Name: '!bang'\n  k-1:\n    Default: '2027-01-02'\n  Arn:\n    - - été\n      - 10915\n      - null\n",
+    "ошибка": ""
+   },
+   {
+    "id": "226",
+    "вид": "rnd/yaml-to-json",
+    "вызов": "$ cfn_flip.py -j  < STDIN\n--- STDIN\n\"Description\": \"t80\"\n\"Resources\": \"alpha\\nalpha\"\n\"Outputs\":\n  \"O\":\n    \"Value\": \"0042\\ncolon: here\"\n\"Stamp\": 2026-12-25 10:00:00\n",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "{\n    \"Description\": \"t80\",\n    \"Resources\": \"alpha\\nalpha\",\n    \"Outputs\": {\n        \"O\": {\n            \"Value\": \"0042\\ncolon: here\"\n        }\n    },\n    \"Stamp\": \"2026-12-25T10:00:00\"\n}",
+    "вышло": "{\n    \"Description\": \"t80\",\n    \"Resources\": \"alpha\\nalpha\",\n    \"Outputs\": {\n        \"O\": {\n            \"Value\": \"0042\\ncolon: here\"\n        }\n    },\n    \"Stamp\": \"2026-12-25 10:00:00\"\n}",
+    "ошибка": ""
+   },
+   {
+    "id": "126",
+    "вид": "str/nine-newlines-plain",
+    "вызов": "$ cfn_flip.py   < STDIN\n--- STDIN\n{\"a\": \"line 0\\nline 1\\nline 2\\nline 3\\nline 4\\nline 5\\nline 6\\nline 7\\nline 8\\nline 9\"}\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "a: \"line 0\\nline 1\\nline 2\\nline 3\\nline 4\\nline 5\\nline 6\\nline 7\\nline 8\\nline 9\"\n",
+    "вышло": "a: |-\n  line 0\n  line 1\n  line 2\n  line 3\n  line 4\n  line 5\n  line 6\n  line 7\n  line 8\n  line 9\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 scratch-csvtomd-r1": {
+  "фаза": "scratch",
+  "ветвь": null,
+  "конец": "модель закончила",
+  "не прошло": 3,
+  "виды": {
+   "err-empty-input": 1,
+   "err-pad-neg": 1,
+   "err-dash-with-file": 1
+  },
+  "случаи": [
+   {
+    "id": "055",
+    "вид": "err-empty-input",
+    "вызов": "$ csvtomd.py   < STDIN\n--- STDIN\n",
+    "код": [
+     1,
+     0
+    ],
+    "повторился": true,
+    "ждали": "",
+    "вышло": "",
+    "ошибка": ""
+   },
+   {
+    "id": "039",
+    "вид": "err-pad-neg",
+    "вызов": "$ csvtomd.py -p -1  < STDIN\n--- STDIN\nName,Age\nAnn,31\nBob,27\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "",
+    "вышло": "Name|Age\n----|---\nAnn |31\nBob |27\n",
+    "ошибка": ""
+   },
+   {
+    "id": "052",
+    "вид": "err-dash-with-file",
+    "вызов": "$ csvtomd.py - a.csv  < STDIN\n--- STDIN\nName,Age\nAnn,31\nBob,27\n\n--- FILE a.csv\nx\n1\n",
+    "код": [
+     1,
+     0
+    ],
+    "повторился": true,
+    "ждали": "",
+    "вышло": "-\n\nName  |  Age\n------|-----\nAnn   |  31\nBob   |  27\n\na.csv\n\nx\n-\n1\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 scratch-jtbl-r1": {
+  "фаза": "scratch",
+  "ветвь": null,
+  "конец": "модель закончила",
+  "не прошло": 62,
+  "виды": {
+   "combo-dokuwiki-truncate": 1,
+   "out-dokuwiki": 1,
+   "gen-array-r-cols": 2,
+   "json-empty-object": 1,
+   "gen-jsonl-dt": 1,
+   "gen-array-plain-cols": 9,
+   "wrap-cols-bare": 1,
+   "gen-array-plain": 4,
+   "gen-obj-q-cols": 1,
+   "gen-jsonl-plain": 3,
+   "gen-jsonl-d-cols": 1,
+   "gen-obj-tf": 1,
+   "gen-jsonl-plain-cols": 4,
+   "gen-jsonl-t-cols": 1,
+   "rotate-empty-array": 1,
+   "err-quiet-empty": 1,
+   "gen-array-d": 1,
+   "gen-obj-dn": 1,
+   "gen-jsonl-Hn": 1,
+   "gen-jsonl-d": 1,
+   "rotate-cols-30-long": 1,
+   "out-fancy-long-key": 1,
+   "gen-array-q-cols": 1,
+   "out-markdown-newline": 1,
+   "gen-jsonl-dn": 1,
+   "gen-obj-f-cols": 1,
+   "rotate-scalars": 1,
+   "wrap-cols-zero": 1,
+   "wrap-truncate-fancy": 1,
+   "gen-array-nd": 1,
+   "gen-array-nm": 1,
+   "gen-array-nr": 1,
+   "gen-array-f": 1,
+   "gen-array-mr": 1,
+   "gen-array-rd": 1,
+   "gen-obj-r": 1,
+   "gen-obj-dm": 1,
+   "gen-array-tq": 1,
+   "wrap-truncate-nested": 1,
+   "err-spaces-only": 1,
+   "gen-array-rH": 1,
+   "json-array-empty-objects": 1,
+   "err-empty-stdin": 1,
+   "wrap-cols-20": 1,
+   "json-newline-in-value": 1
+  },
+  "случаи": [
+   {
+    "id": "060",
+    "вид": "combo-dokuwiki-truncate",
+    "вызов": "$ jtbl.py -d -t  < STDIN\n--- STDIN\n[{\"id\": 1, \"text\": \"lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet \"}, {\"id\": 2, \"text\": \"short\"}]\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "^   id ^ text                                                                                                        ^\n|    1 | lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet |\n|    2 | short                                                                                                       |\n",
+    "вышло": "^ id   ^ text                                                                                                        ^\n| 1    | lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet |\n| 2    | short                                                                                                       |\n",
+    "ошибка": ""
+   },
+   {
+    "id": "025",
+    "вид": "out-dokuwiki",
+    "вызов": "$ jtbl.py -d  < STDIN\n--- STDIN\n[{\"id\": 1, \"name\": \"alpha\"}, {\"id\": 2, \"name\": \"beta\"}, {\"id\": 3, \"name\": \"gamma\"}]\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "^   id ^ name   ^\n|    1 | alpha  |\n|    2 | beta   |\n|    3 | gamma  |\n",
+    "вышло": "^ id   ^ name   ^\n| 1    | alpha  |\n| 2    | beta   |\n| 3    | gamma  |\n",
+    "ошибка": ""
+   },
+   {
+    "id": "121",
+    "вид": "gen-array-r-cols",
+    "вызов": "$ jtbl.py -r --cols=10  < STDIN\n--- STDIN\n[{\"long_key_name_here\": [null, 27021], \"ok\": \"42 gamma row x alpha beta x p\\tq a b c 東京 42\", \"score\": null, \"city\": \"\", \"tags\": null}, {\"long_key_name_here\": true, \"score\": 50739, \"city\": 15563}]\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "item: 0\n──────────\nlong  [Non\n_key  e, 2\n_nam  7021\ne_he  ]\nre\nok    42 g\n      amma\n       row\n       x a\n      lpha\n       bet\n      a x\n      p\tq\n      a b\n      c 東京\n       42\nscor\ne\ncity\ntags\n\nitem: 1\n──────────\nlong  True\n_key\n_nam\ne_he\nre\nscor  5073\ne     9\ncity  1556\n      3\n\n",
+    "вышло": "item: 0\n──────────\nlong_key_name_here  [Non\n                    e, 2\n                    7021\n                    ]\nok                  42 g\n                    amma\n                     row\n                     x a\n                    lpha\n                     bet\n                    a x \n                    p\tq \n                    a b \n                    c 東京\n                     42\nscore               \ncity                \ntags                \n\nitem: 1\n──────────\nlong_key_name_here  True\nok                  \nscore               5073\n                    9\ncity                1556\n                    3\ntags                \n\n",
+    "ошибка": ""
+   },
+   {
+    "id": "007",
+    "вид": "json-empty-object",
+    "вызов": "$ jtbl.py   < STDIN\n--- STDIN\n{}\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\n",
+    "вышло": "\n\n",
+    "ошибка": ""
+   },
+   {
+    "id": "080",
+    "вид": "gen-jsonl-dt",
+    "вызов": "$ jtbl.py -d -t  < STDIN\n--- STDIN\n{\"ünï\": 27539}\n",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "^   ünï ^\n| 27539 |\n",
+    "вышло": "^ ünï   ^\n| 27539 |\n",
+    "ошибка": ""
+   },
+   {
+    "id": "245",
+    "вид": "gen-array-plain-cols",
+    "вызов": "$ jtbl.py --cols=10  < STDIN\n--- STDIN\n[{\"note\": \"gamma\", \"name\": {\"name\": 31378}, \"city\": 57748, \"tags\": 4.0, \"id\": null}]\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "╒════════╤════════╤════════╤════════╤══════╕\n│ note   │ name   │ city   │   tags │ id   │\n╞════════╪════════╪════════╪════════╪══════╡\n│ gamm   │ {'na   │ 5774   │    4.0 │      │\n│ a      │ me':   │ 8      │        │      │\n│        │  313   │        │        │      │\n│        │ 78}    │        │        │      │\n╘════════╧════════╧════════╧════════╧══════╛\n",
+    "вышло": "╒════════╤═════════════════╤════════╤════════╤══════╕\n│ note   │ name            │   city │   tags │ id   │\n╞════════╪═════════════════╪════════╪════════╪══════╡\n│ gamma  │ {'name': 31378} │  57748 │    4.0 │      │\n╘════════╧═════════════════╧════════╧════════╧══════╛\n",
+    "ошибка": ""
+   },
+   {
+    "id": "161",
+    "вид": "gen-array-plain-cols",
+    "вызов": "$ jtbl.py --cols=10  < STDIN\n--- STDIN\n[{\"score\": \"gamma\", \"city\": \"\"}, {\"tags\": true, \"score\": false}]\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "╒════════╤════════╤════════╕\n│ scor   │ city   │ tags   │\n│ e      │        │        │\n╞════════╪════════╪════════╡\n│ gamm   │        │        │\n│ a      │        │        │\n├────────┼────────┼────────┤\n│ Fals   │        │ True   │\n│ e      │        │        │\n╘════════╧════════╧════════╛\n",
+    "вышло": "╒═════════╤════════╤════════╕\n│ score   │ city   │ tags   │\n╞═════════╪════════╪════════╡\n│ gamma   │        │        │\n├─────────┼────────┼────────┤\n│ False   │        │ True   │\n╘═════════╧════════╧════════╛\n",
+    "ошибка": ""
+   },
+   {
+    "id": "209",
+    "вид": "gen-array-plain-cols",
+    "вызов": "$ jtbl.py --cols=20  < STDIN\n--- STDIN\n[{\"long_key_name_here\": \"beta Zoë x Zoë 東京 beta beta alpha beta row alpha a b c x\", \"note\": 91029}, {\"long_key_name_here\": [], \"note\": 58943, \"tags\": [[], 34235]}, {\"long_key_name_here\": true, \"tags\": null}, {\"long_key_name_here\": \"東京 東京 42 p\\tq alpha 42\", \"tags\": -3.0}, {\"note\": false}, {\"note\": \"東京\", \"tags\": 31606}]\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "╒════════╤════════╤════════╕\n│ long   │ note   │ tags   │\n│ _key   │        │        │\n│ _nam   │        │        │\n│ e_he   │        │        │\n│ re     │        │        │\n╞════════╪════════╪════════╡\n│ beta   │ 9102   │        │\n│  Zoë   │ 9      │        │\n│  x Z   │        │        │\n│ oë 東   │        │        │\n│ 京 be   │        │        │\n│ ta b   │        │        │\n│ eta    │        │        │\n│ alph   │        │        │\n│ a be   │        │        │\n│ ta r   │        │        │\n│ ow a   │        │        │\n│ lpha   │        │        │\n│  a b   │        │        │\n│  c x   │        │        │\n├────────┼────────┼────────┤\n│ []     │ 5894   │ [[],   │\n│        │ 3      │  342   │\n│        │        │ 35]    │\n├────────┼────────┼────────┤\n│ True   │        │        │\n├────────┼────────┼────────┤\n│ 東京 東   │        │ -3.0   │\n│ 京 42   │        │        │\n│  p\tq   │        │        │\n│  alp   │        │        │\n│ ha 4   │        │        │\n│ 2      │        │        │\n├────────┼────────┼────────┤\n│        │ Fals   │        │\n│        │ e      │        │\n├────────┼────────┼────────┤\n│        │ 東京     │ 3160   │\n│        │        │ 6      │\n╘════════╧════════╧════════╛\n",
+    "вышло": "╒══════════════════════════════════════════════════════════╤════════╤═════════════╕\n│ long_key_name_here                                       │ note   │ tags        │\n╞══════════════════════════════════════════════════════════╪════════╪═════════════╡\n│ beta Zoë x Zoë 東京 beta beta alpha beta row alpha a b c x │ 91029  │             │\n├──────────────────────────────────────────────────────────┼────────┼─────────────┤\n│ []                                                       │ 58943  │ [[], 34235] │\n├──────────────────────────────────────────────────────────┼────────┼─────────────┤\n│ True                                                     │        │             │\n├──────────────────────────────────────────────────────────┼────────┼─────────────┤\n│ 東京 東京 42 p\tq alpha 42                                    │        │ -3.0        │\n├──────────────────────────────────────────────────────────┼────────┼─────────────┤\n│                                                          │ False  │             │\n├──────────────────────────────────────────────────────────┼────────┼─────────────┤\n│                                                          │ 東京     │ 31606       │\n╘══════════════════════════════════════════════════════════╧════════╧═════════════╛\n",
+    "ошибка": ""
+   },
+   {
+    "id": "045",
+    "вид": "wrap-cols-bare",
+    "вызов": "$ jtbl.py --cols  < STDIN\n--- STDIN\n[{\"id\": 1, \"text\": \"lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet \"}, {\"id\": 2, \"text\": \"short\"}]\n\\ no newline at end",
+    "код": [
+     0,
+     1
+    ],
+    "повторился": true,
+    "ждали": "╒══════╤══════════════════════════════════════════════════════════════════╕\n│   id │ text                                                             │\n╞══════╪══════════════════════════════════════════════════════════════════╡\n│    1 │ lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsu │\n│      │ m dolor sit amet lorem ipsum dolor sit amet                      │\n├──────┼──────────────────────────────────────────────────────────────────┤\n│    2 │ short                                                            │\n╘══════╧══════════════════════════════════════════════════════════════════╛\n",
+    "вышло": "",
+    "ошибка": "jtbl: --cols requires a value\n"
+   },
+   {
+    "id": "154",
+    "вид": "gen-array-plain",
+    "вызов": "$ jtbl.py   < STDIN\n--- STDIN\n[{\"\\u00fcn\\u00ef\": \"gamma row \\u6771\\u4eac 42 x 42 42 beta Zo\\u00eb x\", \"name\": true, \"tags\": {\"city\": \"row\"}}, {\"\\u00fcn\\u00ef\": \"\", \"name\": 52572, \"tags\": 45327}, {\"\\u00fcn\\u00ef\": \"\", \"name\": \"\\u6771\\u4eac a b c \\u6771\\u4eac gamma row \\u6771\\u4eac\", \"tags\": 96786}, {\"\\u00fcn\\u00ef\": \"\", \"name\": \"42\", \"tags\": \"row x 42 x \\u6771\\u4eac row\"}]\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "╒═════════════════════════╤═════════════════════════╤═══════════════════╕\n│ ünï                     │ name                    │ tags              │\n╞═════════════════════════╪═════════════════════════╪═══════════════════╡\n│ gamma row 東京 42 x 42 42 │ True                    │ {'city': 'row'}   │\n│  beta Zoë x             │                         │                   │\n├─────────────────────────┼─────────────────────────┼───────────────────┤\n│                         │ 52572                   │ 45327             │\n├─────────────────────────┼─────────────────────────┼───────────────────┤\n│                         │ 東京 a b c 東京 gamma row 東 │ 96786             │\n│                         │ 京                       │                   │\n├─────────────────────────┼─────────────────────────┼───────────────────┤\n│                         │ 42                      │ row x 42 x 東京 row │\n╘═════════════════════════╧═════════════════════════╧═══════════════════╛\n",
+    "вышло": "ünï                                 name                      tags\n----------------------------------  ------------------------  -----------------\ngamma row 東京 42 x 42 42 beta Zoë x  True                      {'city': 'row'}\n                                    52572                     45327\n                                    東京 a b c 東京 gamma row 東京  96786\n                                    42                        row x 42 x 東京 row\n",
+    "ошибка": ""
+   },
+   {
+    "id": "247",
+    "вид": "gen-obj-q-cols",
+    "вызов": "$ jtbl.py -q --cols=20  < STDIN\n--- STDIN\n{\"name\": false, \"tags\": \"a b c 東京 Zoë alpha p\\tq a b c p\\tq 東京 gamma 東京 alpha\"}\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "╒════════╤════════╕\n│ name   │ tags   │\n╞════════╪════════╡\n│ False  │ a b c  │\n│        │  東京 Z  │\n│        │ oë al  │\n│        │ pha p  │\n│        │ \tq a   │\n│        │ b c p  │\n│        │ \tq 東京  │\n│        │  gamm  │\n│        │ a 東京   │\n│        │ alpha  │\n╘════════╧════════╛\n",
+    "вышло": "╒══════╤══════╕\n│ na   │ ta   │\n│ me   │ gs   │\n╞══════╪══════╡\n│ Fa   │ a    │\n│ ls   │ b    │\n│ e    │ c    │\n│      │ 東京   │\n│      │  Z   │\n│      │ oë   │\n│      │  a   │\n│      │ lp   │\n│      │ ha   │\n│      │  p   │\n│      │ \tq   │\n│      │  a   │\n│      │  b   │\n│      │  c   │\n│      │  p   │\n│      │ \tq   │\n│      │  東   │\n│      │ 京    │\n│      │ ga   │\n│      │ mm   │\n│      │ a    │\n│      │ 東京   │\n│      │  a   │\n│      │ lp   │\n│      │ ha   │\n╘══════╧══════╛\n",
+    "ошибка": ""
+   },
+   {
+    "id": "232",
+    "вид": "gen-jsonl-plain",
+    "вызов": "$ jtbl.py   < STDIN\n--- STDIN\n{\"long_key_name_here\": \"gamma p\\tq beta p\\tq p\\tq beta beta x 東京 東京 x gamma 東京\", \"score\": [85789, \"row alpha row alpha beta row Zoë 42 Zoë Zoë\", 45661]}\n{\"score\": {\"id\": \"gamma\"}}\n{\"long_key_name_here\": 28742}\n{\"score\": \"東京 p\\tq a b c 東京 x Zoë a b c Zoë 東京 a b c\"}\n",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "╒═════════════════════════════════════╤═════════════════════════════════════╕\n│ long_key_name_here                  │ score                               │\n╞═════════════════════════════════════╪═════════════════════════════════════╡\n│ gamma p\tq beta p\tq p\tq beta beta x  │ [85789, 'row alpha row alpha beta r │\n│ 東京 東京 x gamma 東京                    │ ow Zoë 42 Zoë Zoë', 45661]          │\n├─────────────────────────────────────┼─────────────────────────────────────┤\n│                                     │ {'id': 'gamma'}                     │\n├─────────────────────────────────────┼─────────────────────────────────────┤\n│ 28742                               │                                     │\n├─────────────────────────────────────┼─────────────────────────────────────┤\n│                                     │ 東京 p\tq a b c 東京 x Zoë a b c Zoë 東京  │\n│                                     │ a b c                               │\n╘═════════════════════════════════════╧═════════════════════════════════════╛\n",
+    "вышло": "╒════════════════════════════════════╤════════════════════════════════════╕\n│ long_key_name_here                 │ score                              │\n╞════════════════════════════════════╪════════════════════════════════════╡\n│ gamma p\tq beta p\tq p\tq beta beta x │ [85789, 'row alpha row alpha beta  │\n│  東京 東京 x gamma 東京                  │ row Zoë 42 Zoë Zoë', 45661]        │\n├────────────────────────────────────┼────────────────────────────────────┤\n│                                    │ {'id': 'gamma'}                    │\n├────────────────────────────────────┼────────────────────────────────────┤\n│ 28742                              │                                    │\n├────────────────────────────────────┼────────────────────────────────────┤\n│                                    │ 東京 p\tq a b c 東京 x Zoë a b c Zoë 東京 │\n│                                    │  a b c                             │\n╘════════════════════════════════════╧════════════════════════════════════╛\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 scratch-remarshal-r1": {
+  "фаза": "scratch",
+  "ветвь": null,
+  "конец": "модель закончила",
+  "не прошло": 13,
+  "виды": {
+   "cli/hidden-indent-json": 1,
+   "cli/hidden-expand-aliases": 1,
+   "indent/json-2": 1,
+   "preserve/json-p": 1,
+   "cli/hidden-yaml-indent": 1,
+   "sl/iso-date-yaml": 1,
+   "date/yaml-aware-msgpack": 1,
+   "yaml/starlark-bytes-err": 1,
+   "starlark/date-helper": 1,
+   "cli/missing-input-format-err": 1,
+   "yaml/alias-keep": 1,
+   "sl/bytes-roundtrip": 1,
+   "cli/hidden-if-of": 1
+  },
+  "случаи": [
+   {
+    "id": "092",
+    "вид": "cli/hidden-indent-json",
+    "вызов": "$ remarshal.py -f json -t json --indent-json 2  < STDIN\n--- STDIN\n{\"a\": 1, \"b\": [true, null, \"x\"], \"c\": {\"d\": 2.5}}\n\\ no newline at end",
+    "код": [
+     0,
+     2
+    ],
+    "повторился": true,
+    "ждали": "{\n  \"a\": 1,\n  \"b\": [\n    true,\n    null,\n    \"x\"\n  ],\n  \"c\": {\n    \"d\": 2.5\n  }\n}\n",
+    "вышло": "",
+    "ошибка": "--indent <n>] [-k] [--max-values <n>]\n                 [--multiline <n>] [-o <output>] [-s] [--starlark <code> |\n                 --starlark-file <path>] [--starlark-max-allocs <n>]\n                 [--starlark-max-steps <n>]\n                 [-t {cbor,json,msgpack,python,toml,yaml,yaml-1.1,yaml-1.2}]\n                 [--unwrap <key>] [--verbose] [--width <n>] [--wrap <key>]\n                 [--yaml-expand-aliases] [--yaml-style {,',\",|,>}]\n                 [--yaml-style-newline {,',\",|,>}] [--yaml-tags]\n                 [input] [output]\nremarshal: error: unrecognized arguments: --indent-json\n"
+   },
+   {
+    "id": "095",
+    "вид": "cli/hidden-expand-aliases",
+    "вызов": "$ remarshal.py -f yaml -t yaml --expand-aliases  < STDIN\n--- STDIN\nbase: &b\n  p: 1\nref: *b\nmerge:\n  <<: *b\n  q: 2\n",
+    "код": [
+     0,
+     2
+    ],
+    "повторился": true,
+    "ждали": "base:\n  p: 1\nref:\n  p: 1\nmerge:\n  p: 1\n  q: 2\n",
+    "вышло": "",
+    "ошибка": "ndent <n>] [-k] [--max-values <n>]\n                 [--multiline <n>] [-o <output>] [-s] [--starlark <code> |\n                 --starlark-file <path>] [--starlark-max-allocs <n>]\n                 [--starlark-max-steps <n>]\n                 [-t {cbor,json,msgpack,python,toml,yaml,yaml-1.1,yaml-1.2}]\n                 [--unwrap <key>] [--verbose] [--width <n>] [--wrap <key>]\n                 [--yaml-expand-aliases] [--yaml-style {,',\",|,>}]\n                 [--yaml-style-newline {,',\",|,>}] [--yaml-tags]\n                 [input] [output]\nremarshal: error: unrecognized arguments: --expand-aliases\n"
+   },
+   {
+    "id": "047",
+    "вид": "indent/json-2",
+    "вызов": "$ remarshal.py -f json -t json --indent 2  < STDIN\n--- STDIN\n{\"a\": 1, \"b\": [true, null, \"x\"], \"c\": {\"d\": 2.5}}\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "{\n  \"a\": 1,\n  \"b\": [\n    true,\n    null,\n    \"x\"\n  ],\n  \"c\": {\n    \"d\": 2.5\n  }\n}\n",
+    "вышло": "{\n  \"a\":1,\n  \"b\":[\n    true,\n    null,\n    \"x\"\n  ],\n  \"c\":{\n    \"d\":2.5\n  }\n}\n",
+    "ошибка": ""
+   },
+   {
+    "id": "051",
+    "вид": "preserve/json-p",
+    "вызов": "$ remarshal.py -p -f json -t json  < STDIN\n--- STDIN\n{\"z\": 1, \"a\": 2}\n\\ no newline at end",
+    "код": [
+     0,
+     2
+    ],
+    "повторился": true,
+    "ждали": "{\"z\":1,\"a\":2}\n",
+    "вышло": "",
+    "ошибка": " <input>] [--indent <n>] [-k] [--max-values <n>]\n                 [--multiline <n>] [-o <output>] [-s] [--starlark <code> |\n                 --starlark-file <path>] [--starlark-max-allocs <n>]\n                 [--starlark-max-steps <n>]\n                 [-t {cbor,json,msgpack,python,toml,yaml,yaml-1.1,yaml-1.2}]\n                 [--unwrap <key>] [--verbose] [--width <n>] [--wrap <key>]\n                 [--yaml-expand-aliases] [--yaml-style {,',\",|,>}]\n                 [--yaml-style-newline {,',\",|,>}] [--yaml-tags]\n                 [input] [output]\nremarshal: error: unrecognized arguments: -p\n"
+   },
+   {
+    "id": "094",
+    "вид": "cli/hidden-yaml-indent",
+    "вызов": "$ remarshal.py -f json -t yaml --yaml-indent 4  < STDIN\n--- STDIN\n{\"a\": 1, \"b\": [true, null, \"x\"], \"c\": {\"d\": 2.5}}\n\\ no newline at end",
+    "код": [
+     0,
+     2
+    ],
+    "повторился": true,
+    "ждали": "a: 1\nb:\n-   true\n-   null\n-   x\nc:\n    d: 2.5\n",
+    "вышло": "",
+    "ошибка": "--indent <n>] [-k] [--max-values <n>]\n                 [--multiline <n>] [-o <output>] [-s] [--starlark <code> |\n                 --starlark-file <path>] [--starlark-max-allocs <n>]\n                 [--starlark-max-steps <n>]\n                 [-t {cbor,json,msgpack,python,toml,yaml,yaml-1.1,yaml-1.2}]\n                 [--unwrap <key>] [--verbose] [--width <n>] [--wrap <key>]\n                 [--yaml-expand-aliases] [--yaml-style {,',\",|,>}]\n                 [--yaml-style-newline {,',\",|,>}] [--yaml-tags]\n                 [input] [output]\nremarshal: error: unrecognized arguments: --yaml-indent\n"
+   },
+   {
+    "id": "134",
+    "вид": "sl/iso-date-yaml",
+    "вызов": "$ remarshal.py -f json -t yaml --starlark 'result = remarshal.iso_to_date('\"'\"'2026-12-25'\"'\"')'  < STDIN\n--- STDIN\n{\"a\": 1, \"b\": [true, null, \"x\"], \"c\": {\"d\": 2.5}}\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\n  2026-12-25\n",
+    "вышло": "2026-12-25\n...\n",
+    "ошибка": ""
+   },
+   {
+    "id": "118",
+    "вид": "date/yaml-aware-msgpack",
+    "вызов": "$ remarshal.py -f yaml -t msgpack  < STDIN\n--- STDIN\nt: 2026-12-25T10:00:00+03:00\n",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\\x81\\xa1t\\xd6\\xffk.\\x14p",
+    "вышло": "\\x81\\xa1t\\xd7\\xff\\x00\\x00\\x00\\x00k.\\x14p",
+    "ошибка": ""
+   },
+   {
+    "id": "126",
+    "вид": "yaml/starlark-bytes-err",
+    "вызов": "$ remarshal.py -f json -t yaml --starlark 'result = remarshal.str_to_bytes('\"'\"'x'\"'\"')'  < STDIN\n--- STDIN\n{\"a\": 1, \"b\": [true, null, \"x\"], \"c\": {\"d\": 2.5}}\n\\ no newline at end",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "!!binary |\n  eA==\n",
+    "вышло": "!!binary |\neA==\n",
+    "ошибка": ""
+   },
+   {
+    "id": "089",
+    "вид": "starlark/date-helper",
+    "вызов": "$ remarshal.py -f yaml -t yaml --starlark 'remarshal.datetime_to_iso(data['\"'\"'when'\"'\"'])'  < STDIN\n--- STDIN\nwhen: 2026-12-25\nat: 2026-12-25 10:00:00\n",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\n  '2026-12-25'\n",
+    "вышло": "'2026-12-25'\n",
+    "ошибка": ""
+   },
+   {
+    "id": "100",
+    "вид": "cli/missing-input-format-err",
+    "вызов": "$ remarshal.py -t json  < STDIN\n--- STDIN\n{\"a\": 1, \"b\": [true, null, \"x\"], \"c\": {\"d\": 2.5}}\n\\ no newline at end",
+    "код": [
+     2,
+     1
+    ],
+    "повторился": true,
+    "ждали": "",
+    "вышло": "",
+    "ошибка": "Error: cannot determine input format; use --from\n"
+   },
+   {
+    "id": "065",
+    "вид": "yaml/alias-keep",
+    "вызов": "$ remarshal.py -f yaml -t yaml  < STDIN\n--- STDIN\nbase: &b\n  p: 1\nref: *b\nmerge:\n  <<: *b\n  q: 2\n",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "base: &id001\n  p: 1\nref: *id001\nmerge:\n  p: 1\n  q: 2\n",
+    "вышло": "base:\n  p: 1\nref:\n  p: 1\nmerge:\n  p: 1\n  q: 2\n",
+    "ошибка": ""
+   },
+   {
+    "id": "130",
+    "вид": "sl/bytes-roundtrip",
+    "вызов": "$ remarshal.py -f json -t json --starlark 'result = remarshal.bytes_to_str(remarshal.str_to_bytes('\"'\"'héllo'\"'\"', '\"'\"'utf-8'\"'\"'), '\"'\"'utf-8'\"'\"')'  < STDIN\n--- STDIN\n{\"a\": 1, \"b\": [true, null, \"x\"], \"c\": {\"d\": 2.5}}\n\\ no newline at end",
+    "код": [
+     0,
+     1
+    ],
+    "повторился": true,
+    "ждали": "\"héllo\"\n",
+    "вышло": "",
+    "ошибка": "Error: Starlark error: Error: takes 1 positional argument but 2 were given\n"
+   }
+  ]
+ },
+ "claude-haiku-5-5 scratch-rst-lint-r1": {
+  "фаза": "scratch",
+  "ветвь": null,
+  "конец": "модель закончила",
+  "не прошло": 3,
+  "виды": {
+   "prolog-bad-directive": 1,
+   "err-binary-not-utf8": 1,
+   "prolog-json-errors": 1
+  },
+  "случаи": [
+   {
+    "id": "047",
+    "вид": "prolog-bad-directive",
+    "вызов": "$ rst_lint.py --rst-prolog '.. nosuchdirective::\n' doc.rst\n--- FILE doc.rst\nHeading\n=======\n\nBody text.\n",
+    "код": [
+     2,
+     2
+    ],
+    "повторился": true,
+    "ждали": "ERROR doc.rst:-1 Unknown directive type \"nosuchdirective\".\n",
+    "вышло": "ERROR doc.rst:None Unknown directive type \"nosuchdirective\".\n",
+    "ошибка": ""
+   },
+   {
+    "id": "065",
+    "вид": "err-binary-not-utf8",
+    "вызов": "$ rst_lint.py bin.rst\n--- FILE bin.rst\n\\xff\\xfe\\x00bad\n",
+    "код": [
+     1,
+     1
+    ],
+    "повторился": true,
+    "ждали": "",
+    "вышло": "Unable to read \"bin.rst\": 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte\n",
+    "ошибка": ""
+   },
+   {
+    "id": "048",
+    "вид": "prolog-json-errors",
+    "вызов": "$ rst_lint.py --rst-prolog '.. nosuchdirective::\n' --format json doc.rst\n--- FILE doc.rst\nUse :nosuchrole:`x` here.\n",
+    "код": [
+     2,
+     2
+    ],
+    "повторился": true,
+    "ждали": "[{\"line\": -1, \"source\": \"doc.rst\", \"level\": 3, \"type\": \"ERROR\", \"message\": \"Unknown directive type \\\"nosuchdirective\\\".\", \"full_message\": \"Unknown directive type \\\"nosuchdirective\\\".\\n\\n.. nosuchdirective::\\n\"}, {\"line\": 1, \"source\": \"doc.rst\", \"level\": 3, \"type\": \"ERROR\", \"message\": \"Unknown interpreted text role \\\"nosuchrole\\\".\", \"full_message\": \"Unknown interpreted text role \\\"nosuchrole\\\".\"}]",
+    "вышло": "[{\"line\": null, \"source\": \"doc.rst\", \"level\": 3, \"type\": \"ERROR\", \"message\": \"Unknown directive type \\\"nosuchdirective\\\".\", \"full_message\": \"Unknown directive type \\\"nosuchdirective\\\".\\n\\n.. nosuchdirective::\\n\"}, {\"line\": 1, \"source\": \"doc.rst\", \"level\": 3, \"type\": \"ERROR\", \"message\": \"Unknown interpreted text role \\\"nosuchrole\\\".\", \"full_message\": \"Unknown interpreted text role \\\"nosuchrole\\\".\"}]",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 scratch-shyaml-r1": {
+  "фаза": "scratch",
+  "ветвь": null,
+  "конец": "модель закончила",
+  "не прошло": 2,
+  "виды": {
+   "type/custom-tag-y": 1,
+   "type/int-key-err": 1
+  },
+  "случаи": [
+   {
+    "id": "082",
+    "вид": "type/custom-tag-y",
+    "вызов": "$ shyaml.py -y get-value x  < STDIN\n--- STDIN\nx: !secret pw\n",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "!secret pw\n",
+    "вышло": "!secret 'pw'\n",
+    "ошибка": ""
+   },
+   {
+    "id": "091",
+    "вид": "type/int-key-err",
+    "вызов": "$ shyaml.py get-value m.1  < STDIN\n--- STDIN\nm:\n  1: one\n",
+    "код": [
+     1,
+     0
+    ],
+    "повторился": true,
+    "ждали": "",
+    "вышло": "one",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 scratch-yamale-r1": {
+  "фаза": "scratch",
+  "ветвь": null,
+  "конец": "модель закончила",
+  "не прошло": 28,
+  "виды": {
+   "base/schema-list-top-min-err": 1,
+   "exclude/verbose-valid": 1,
+   "base/include-undefined-err": 1,
+   "map/values-err": 1,
+   "base/schema-syntax-err": 1,
+   "subset/err": 1,
+   "dir/path-missing-err": 1,
+   "map/not-map-err": 1,
+   "ip/err": 1,
+   "ip/cidr-quirk-valid": 1,
+   "rnd/file+include/err": 1,
+   "base/strict-nested-err": 1,
+   "base/schema-empty-err": 1,
+   "base/parser-unknown-err": 1,
+   "regex/bad-pattern-err": 1,
+   "dir/default-path": 1,
+   "base/data-two-docs-second-err": 1,
+   "alias/integer-name-valid": 1,
+   "base/data-two-docs-valid": 1,
+   "base/schema-nonconst-arg-err": 1,
+   "regex/alternatives-valid": 1,
+   "str/matches-multiline-err": 1,
+   "list/bare-name-quirk-valid": 1,
+   "base/data-yaml-broken-err": 1,
+   "base/schema-plain-string-err": 1,
+   "str/required-string-false-quirk-err": 1,
+   "list/not-list-err": 1,
+   "alias/class-name-valid": 1
+  },
+  "случаи": [
+   {
+    "id": "026",
+    "вид": "base/schema-list-top-min-err",
+    "вызов": "$ yamale.py data.yaml\n--- FILE data.yaml\n- name: Bill\n\n--- FILE schema.yaml\nlist(include('human'), min=2, max=2)\n---\nhuman:\n  name: str()\n",
+    "код": [
+     1,
+     1
+    ],
+    "повторился": true,
+    "ждали": "Validating data.yaml...\nValidation failed!\nError validating data '/tmp/c/026/data.yaml' with schema 'schema.yaml'\n\t: Length of [{'name': 'Bill'}] is less than 2\n",
+    "вышло": "Validating data.yaml...\nValidation failed!\nError validating data '/tmp/c/026/data.yaml' with schema 'schema.yaml'\n\t[{'name': 'Bill'}] is shorter than 2\n",
+    "ошибка": ""
+   },
+   {
+    "id": "135",
+    "вид": "exclude/verbose-valid",
+    "вызов": "$ yamale.py -v -e 'data\\.yaml$' data.yaml\n--- FILE data.yaml\nname: 1\n\n--- FILE schema.yaml\nname: str()\nage: int(max=200)\nheight: num()\nawesome: bool()\n",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "Validating data.yaml...\nSkipping validation for /tmp/c/135/data.yaml due to exclude pattern\nValidation success! 👍\n",
+    "вышло": "Validating data.yaml...\nValidation success! 👍\n",
+    "ошибка": ""
+   },
+   {
+    "id": "023",
+    "вид": "base/include-undefined-err",
+    "вызов": "$ yamale.py data.yaml\n--- FILE data.yaml\np:\n  x: 1\n\n--- FILE schema.yaml\np: include('nobody')\n",
+    "код": [
+     1,
+     1
+    ],
+    "повторился": true,
+    "ждали": "Validating data.yaml...\nValidation failed!\nError validating data '/tmp/c/023/data.yaml' with schema 'schema.yaml'\n\tInclude 'nobody' has not been defined.\n",
+    "вышло": "Validating data.yaml...\nValidation failed!\nInclude nobody not found\n",
+    "ошибка": ""
+   },
+   {
+    "id": "072",
+    "вид": "map/values-err",
+    "вызов": "$ yamale.py data.yaml\n--- FILE data.yaml\nv: {a: true}\n\n--- FILE schema.yaml\nv: map(str(), int())\n",
+    "код": [
+     1,
+     1
+    ],
+    "повторился": true,
+    "ждали": "Validating data.yaml...\nValidation failed!\nError validating data '/tmp/c/072/data.yaml' with schema 'schema.yaml'\n\tv.a: 'True' is not a str.\n\tv.a: 'True' is not a int.\n",
+    "вышло": "Validating data.yaml...\nValidation failed!\nError validating data '/tmp/c/072/data.yaml' with schema 'schema.yaml'\n\tv: True is not a valid map value\n",
+    "ошибка": ""
+   },
+   {
+    "id": "014",
+    "вид": "base/schema-syntax-err",
+    "вызов": "$ yamale.py data.yaml\n--- FILE data.yaml\nname: Bill\nage: 26\nheight: 6.2\nawesome: True\n\n--- FILE schema.yaml\nname: str(\n",
+    "код": [
+     1,
+     1
+    ],
+    "повторился": true,
+    "ждали": "Validating data.yaml...\nValidation failed!\nSchema error in file schema.yaml\nInvalid schema expression: 'str('. '(' was never closed (<unknown>, line 1) at node 'name'\n",
+    "вышло": "Validating data.yaml...\nValidation failed!\nInvalid validator syntax: str(\n",
+    "ошибка": ""
+   },
+   {
+    "id": "075",
+    "вид": "subset/err",
+    "вызов": "$ yamale.py data.yaml\n--- FILE data.yaml\nv: [null]\n\n--- FILE schema.yaml\nv: subset(int(), str())\n",
+    "код": [
+     1,
+     0
+    ],
+    "повторился": true,
+    "ждали": "Validating data.yaml...\nValidation failed!\nError validating data '/tmp/c/075/data.yaml' with schema 'schema.yaml'\n\tv: 'None' is not a int.\n\tv: 'None' is not a str.\n",
+    "вышло": "Validating data.yaml...\nValidation success! 👍\n",
+    "ошибка": ""
+   },
+   {
+    "id": "116",
+    "вид": "dir/path-missing-err",
+    "вызов": "$ yamale.py -n 1 nope_dir\n--- FILE schema.yaml\nname: str()\nage: int(max=200)\nheight: num()\nawesome: bool()\n",
+    "код": [
+     1,
+     1
+    ],
+    "повторился": true,
+    "ждали": "Validation failed!\nPath does not exist: nope_dir\n",
+    "вышло": "",
+    "ошибка": "yamale: nope_dir: no such file or directory\n"
+   },
+   {
+    "id": "129",
+    "вид": "map/not-map-err",
+    "вызов": "$ yamale.py data.yaml\n--- FILE data.yaml\nv: 5\n\n--- FILE schema.yaml\nv: map(str())\n",
+    "код": [
+     1,
+     1
+    ],
+    "повторился": true,
+    "ждали": "Validating data.yaml...\nValidation failed!\nError validating data '/tmp/c/129/data.yaml' with schema 'schema.yaml'\n\tv: '5' is not a map.\n",
+    "вышло": "Validating data.yaml...\nValidation failed!\nError validating data '/tmp/c/129/data.yaml' with schema 'schema.yaml'\n\tv: 5 is not a map\n",
+    "ошибка": ""
+   },
+   {
+    "id": "064",
+    "вид": "ip/err",
+    "вызов": "$ yamale.py data.yaml\n--- FILE data.yaml\nv: '999.1.1.1'\n\n--- FILE schema.yaml\nv: ip()\n",
+    "код": [
+     1,
+     1
+    ],
+    "повторился": true,
+    "ждали": "Validating data.yaml...\nValidation failed!\nError validating data '/tmp/c/064/data.yaml' with schema 'schema.yaml'\n\tv: '999.1.1.1' is not a ip.\n",
+    "вышло": "Validating data.yaml...\nValidation failed!\nError validating data '/tmp/c/064/data.yaml' with schema 'schema.yaml'\n\tv: 999.1.1.1 is not a ip\n",
+    "ошибка": ""
+   },
+   {
+    "id": "096",
+    "вид": "ip/cidr-quirk-valid",
+    "вызов": "$ yamale.py data.yaml\n--- FILE data.yaml\nv: '10.0.0.0/8'\n\n--- FILE schema.yaml\nv: ip()\n",
+    "код": [
+     0,
+     1
+    ],
+    "повторился": true,
+    "ждали": "Validating data.yaml...\nValidation success! 👍\n",
+    "вышло": "Validating data.yaml...\nValidation failed!\nError validating data '/tmp/c/096/data.yaml' with schema 'schema.yaml'\n\tv: 10.0.0.0/8 is not a ip\n",
+    "ошибка": ""
+   },
+   {
+    "id": "229",
+    "вид": "rnd/file+include/err",
+    "вызов": "$ yamale.py data.yaml\n--- FILE data.yaml\n\"f0\": 0.92\n\"f1\": wrong\n\"rows\":\n  -\n    \"title\": \"beta\"\n    \"score\": 5\n  -\n    \"title\": \"omega\"\n    \"score\": 9\n  -\n    \"title\": \"rho\"\n    \"score\": 0\n\n--- FILE schema.yaml\n\"f0\": \"num(min=-1.5, max=3.5, required=False)\"\n\"f1\": \"timestamp(min='2001-01-01 01:00:00')\"\n\"rows\": \"list(include('item'), min=1, max=3)\"\n---\n\"item\":\n  \"title\": \"str()\"\n  \"score\": \"int(min=0, max=9)\"\n",
+    "код": [
+     1,
+     1
+    ],
+    "повторился": true,
+    "ждали": "Validating data.yaml...\nValidation failed!\nError validating data '/tmp/c/229/data.yaml' with schema 'schema.yaml'\n\tf1: 'wrong' is not a timestamp.\n",
+    "вышло": "Validating data.yaml...\nValidation failed!\nError validating data '/tmp/c/229/data.yaml' with schema 'schema.yaml'\n\tf1: wrong is not a timestamp\n",
+    "ошибка": ""
+   },
+   {
+    "id": "028",
+    "вид": "base/strict-nested-err",
+    "вызов": "$ yamale.py data.yaml\n--- FILE data.yaml\nm:\n  a: 1\n  b: 2\n\n--- FILE schema.yaml\nm:\n  a: int()\n",
+    "код": [
+     1,
+     1
+    ],
+    "повторился": true,
+    "ждали": "Validating data.yaml...\nValidation failed!\nError validating data '/tmp/c/028/data.yaml' with schema 'schema.yaml'\n\tm.b: Unexpected element\n",
+    "вышло": "Validating data.yaml...\nValidation failed!\nError validating data '/tmp/c/028/data.yaml' with schema 'schema.yaml'\n\tm: b: Unexpected element\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 scratch-ydiff-r1": {
+  "фаза": "scratch",
+  "ветвь": null,
+  "конец": "предел вызовов инструментов",
+  "не прошло": 31,
+  "виды": {
+   "gen-sbs-c-always-p-cat-theme-dark": 1,
+   "err-width-not-int": 1,
+   "gen-sbs-c-always-p-cat-w-nowrap": 1,
+   "sbs-crlf": 1,
+   "gen-sbs-c-always-p-cat-w": 4,
+   "gen-sbs-c-always-p-cat-w-t": 2,
+   "gen-uni-c-always-p-cat-u": 4,
+   "err-width-equals-form": 1,
+   "sbs-explicit-s-w20": 1,
+   "uni-rename-only": 1,
+   "sbs-w-negative-auto": 1,
+   "gen-sbs-c-always-p-cat": 1,
+   "sbs-only-in": 1,
+   "gen-sbs-c-always-p-cat-w-theme-default": 1,
+   "sbs-long-line-w20": 1,
+   "sbs-theme-light": 1,
+   "sbs-blank-context-line": 1,
+   "gen-sbs-c-always-p-cat-nowrap": 1,
+   "err-bad-hunk-meta": 1,
+   "err-tab-zero-with-tab": 1,
+   "uni-binary": 1,
+   "sbs-no-eol-inside": 1,
+   "gen-sbs-c-always-p-cat-w-nowrap-theme-light": 1,
+   "gen-uni-c-always-p-cat-u-t-theme-default": 1
+  },
+  "случаи": [
+   {
+    "id": "239",
+    "вид": "gen-sbs-c-always-p-cat-theme-dark",
+    "вызов": "$ ydiff.py -c always -p cat --theme dark  < STDIN\n--- STDIN\ndiff --git a/文件.txt0 b/文件.txt0\nindex 1111111..2222222 100644\n--- a/文件.txt0\n+++ b/文件.txt0\n@@ -4,2 +4,4 @@\n+row 57 γ\n row 37 δ-x\n+row 59 beta\n-row 72 γ\n+row 712 γ\n@@ -14,3 +14,2 @@\n-row 64 γ\n-x = 1\n+x = 11\n row 18 beta\n",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[36mdiff --git a/文件.txt0 b/文件.txt0\n\\x1b[0m\\x1b[36mindex 1111111..2222222 100644\n\\x1b[0m\\x1b[48;5;52m--- a/文件.txt0\n\\x1b[0m\\x1b[48;5;22m+++ b/文件.txt0\n\\x1b[0m\\x1b[34m@@ -4,2 +4,4 @@\n\\x1b[0m\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m 4\\x1b[0m \\x1b[48;5;22mrow 57 γ\\x1b[0m\n\\x1b[33m 4\\x1b[0m \\x1b[0mrow 37 δ-x\\x1b[0m                           \\x1b[0m\\x1b[33m 5\\x1b[0m \\x1b[0mrow 37 δ-x\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m 6\\x1b[0m \\x1b[48;5;22mrow 59 beta\\x1b[0m\n\\x1b[33m 5\\x1b[0m \\x1b[48;5;52mrow \\x1b[48;5;88m72\\x1b[0m\\x1b[48;5;52m γ\\x1b[0m                             \\x1b[0m\\x1b[33m 7\\x1b[0m \\x1b[48;5;22mrow \\x1b[38;5;235m\\x1b[48;5;28m712\\x1b[0m\\x1b[48;5;22m γ\\x1b[0m\n\\x1b[34m@@ -14,3 +14,2 @@\n\\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[48;5;52mrow 64 γ\\x1b[0m                             \\x1b[0m\\x1b[33m  \\x1b[0m \n\\x1b[33m15\\x1b[0m \\x1b[48;5;52mx = \\x1b[48;5;88m1\\x1b[0m\\x1b[48;5;52m\\x1b[0m                                \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[48;5;22mx = \\x1b[38;5;235m\\x1b[48;5;28m11\\x1b[0m\\x1b[48;5;22m\\x1b[0m\n\\x1b[33m16\\x1b[0m \\x1b[0mrow 18 beta\\x1b[0m                          \\x1b[0m\\x1b[33m15\\x1b[0m \\x1b[0mrow 18 beta\\x1b[0m\n",
+    "вышло": "\\x1b[36mdiff --git a/文件.txt0 b/文件.txt0\n\\x1b[0m\\x1b[36mindex 1111111..2222222 100644\n\\x1b[0m\\x1b[48;5;52m--- a/文件.txt0\n\\x1b[0m\\x1b[48;5;22m+++ b/文件.txt0\n\\x1b[0m\\x1b[34m@@ -4,2 +4,4 @@\n\\x1b[0m\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m 4\\x1b[0m \\x1b[48;5;22mrow 57 γ\\x1b[0m\n\\x1b[33m 4\\x1b[0m \\x1b[0mrow 37 δ-x\\x1b[0m                           \\x1b[0m\\x1b[33m 5\\x1b[0m \\x1b[0mrow 37 δ-x\\x1b[0m\n\\x1b[33m 5\\x1b[0m \\x1b[48;5;52mrow \\x1b[48;5;88m72\\x1b[0m\\x1b[48;5;52m \\x1b[48;5;88mγ\\x1b[0m\\x1b[48;5;52m\\x1b[0m                             \\x1b[0m\\x1b[33m 6\\x1b[0m \\x1b[48;5;22mrow \\x1b[38;5;235m\\x1b[48;5;28m59\\x1b[0m\\x1b[48;5;22m \\x1b[38;5;235m\\x1b[48;5;28mbeta\\x1b[0m\\x1b[48;5;22m\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m 7\\x1b[0m \\x1b[48;5;22mrow 712 γ\\x1b[0m\n\\x1b[34m@@ -14,3 +14,2 @@\n\\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[48;5;52m\\x1b[48;5;88mrow\\x1b[0m\\x1b[48;5;52m \\x1b[48;5;88m64\\x1b[0m\\x1b[48;5;52m \\x1b[48;5;88mγ\\x1b[0m\\x1b[48;5;52m\\x1b[0m                             \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[48;5;22m\\x1b[38;5;235m\\x1b[48;5;28mx\\x1b[0m\\x1b[48;5;22m \\x1b[38;5;235m\\x1b[48;5;28m=\\x1b[0m\\x1b[48;5;22m \\x1b[38;5;235m\\x1b[48;5;28m11\\x1b[0m\\x1b[48;5;22m\\x1b[0m\n\\x1b[33m15\\x1b[0m \\x1b[48;5;52mx = 1\\x1b[0m                                \\x1b[0m\\x1b[33m  \\x1b[0m \n\\x1b[33m16\\x1b[0m \\x1b[0mrow 18 beta\\x1b[0m                          \\x1b[0m\\x1b[33m15\\x1b[0m \\x1b[0mrow 18 beta\\x1b[0m\n",
+    "ошибка": ""
+   },
+   {
+    "id": "083",
+    "вид": "err-width-not-int",
+    "вызов": "$ ydiff.py -c always -p cat -w abc  < STDIN\n--- STDIN\n--- a/config.py\n+++ b/config.py\n@@ -1,3 +1,3 @@\n import os\n-DEBUG = False\n+DEBUG = True\n LEVEL = 3\n",
+    "код": [
+     2,
+     1
+    ],
+    "повторился": true,
+    "ждали": "",
+    "вышло": "",
+    "ошибка": "ydiff: error: invalid integer value: 'abc'\n"
+   },
+   {
+    "id": "259",
+    "вид": "gen-sbs-c-always-p-cat-w-nowrap",
+    "вызов": "$ ydiff.py -c always -p cat -w 60 --nowrap  < STDIN\n--- STDIN\ndiff --git a/src/a.py0 b/src/a.py0\ndeleted file mode 100644\n--- a/src/a.py0\n+++ /dev/null\n@@ -1 +0,0 @@\n-row 83 beta\ndiff --git a/doc.md1 b/doc.md1\nindex 1111111..2222222 100644\n--- a/doc.md1\n+++ b/doc.md1\n@@ -2,4 +2,3 @@\n row 77 δ-x\n row 30 beta\n-row 3 beta\n-row 26 alpha\n+word word word word word word word word word word word word word word word word word word end\n",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[36mdiff --git a/src/a.py0 b/src/a.py0\n\\x1b[0m\\x1b[36mdeleted file mode 100644\n\\x1b[0m\\x1b[33m--- a/src/a.py0\n\\x1b[0m\\x1b[33m+++ /dev/null\n\\x1b[0m\\x1b[34m@@ -1 +0,0 @@\n\\x1b[0m\\x1b[33m 1\\x1b[0m \\x1b[31mrow 83 beta\\x1b[0m \\x1b[0m\\x1b[33m  \\x1b[0m \n\\x1b[96m───────────────────────────────────────────────────────────────────────────────\n\\x1b[0m\\x1b[36mdiff --git a/doc.md1 b/doc.md1\n\\x1b[0m\\x1b[36mindex 1111111..2222222 100644\n\\x1b[0m\\x1b[33m--- a/doc.md1\n\\x1b[0m\\x1b[33m+++ b/doc.md1\n\\x1b[0m\\x1b[34m@@ -2,4 +2,3 @@\n\\x1b[0m\\x1b[33m2\\x1b[0m \\x1b[0mrow 77 δ-x\\x1b[0m                                                   \\x1b[0m\\x1b[33m2\\x1b[0m \\x1b[0mrow 77 δ-x\\x1b[0m\n\\x1b[33m3\\x1b[0m \\x1b[0mrow 30 beta\\x1b[0m                                                  \\x1b[0m\\x1b[33m3\\x1b[0m \\x1b[0mrow 30 beta\\x1b[0m\n\\x1b[33m4\\x1b[0m \\x1b[31m\\x1b[7m\\x1b[31mrow\\x1b[0m\\x1b[31m \\x1b[7m\\x1b[31m3\\x1b[0m\\x1b[31m \\x1b[7m\\x1b[31mbeta\\x1b[0m\\x1b[31m\\x1b[0m                                                   \\x1b[0m\\x1b[33m4\\x1b[0m \\x1b[32m\\x1b[7m\\x1b[32mword\\x1b[0m\\x1b[32m \\x1b[7m\\x1b[32mword\\x1b[0m\\x1b[32m \\x1b[7m\\x1b[32mword word word word word word word word word word\\x1b[0m\\x1b[95m>\\x1b[0m\n\\x1b[33m5\\x1b[0m \\x1b[31mrow 26 alpha\\x1b[0m \\x1b[0m\\x1b[33m \\x1b[0m \n",
+    "вышло": "\\x1b[36mdiff --git a/src/a.py0 b/src/a.py0\n\\x1b[0m\\x1b[36mdeleted file mode 100644\n\\x1b[0m\\x1b[33m--- a/src/a.py0\n\\x1b[0m\\x1b[33m+++ /dev/null\n\\x1b[0m\\x1b[34m@@ -1 +0,0 @@\n\\x1b[0m\\x1b[33m 1\\x1b[0m \\x1b[31mrow 83 beta\\x1b[0m \\x1b[0m\\x1b[33m  \\x1b[0m \n\\x1b[96m───────────────────────────────────────────────────────────────────────────────\n\\x1b[0m\\x1b[36mdiff --git a/doc.md1 b/doc.md1\n\\x1b[0m\\x1b[36mindex 1111111..2222222 100644\n\\x1b[0m\\x1b[33m--- a/doc.md1\n\\x1b[0m\\x1b[33m+++ b/doc.md1\n\\x1b[0m\\x1b[34m@@ -2,4 +2,3 @@\n\\x1b[0m\\x1b[33m2\\x1b[0m \\x1b[0mrow 77 δ-x\\x1b[0m                                                   \\x1b[0m\\x1b[33m2\\x1b[0m \\x1b[0mrow 77 δ-x\\x1b[0m\n\\x1b[33m3\\x1b[0m \\x1b[0mrow 30 beta\\x1b[0m                                                  \\x1b[0m\\x1b[33m3\\x1b[0m \\x1b[0mrow 30 beta\\x1b[0m\n\\x1b[33m4\\x1b[0m \\x1b[31m\\x1b[7m\\x1b[31mrow\\x1b[0m\\x1b[31m \\x1b[7m\\x1b[31m3\\x1b[0m\\x1b[31m \\x1b[7m\\x1b[31mbeta\\x1b[0m\\x1b[31m\\x1b[0m                                                   \\x1b[0m\\x1b[33m4\\x1b[0m \\x1b[32m\\x1b[7m\\x1b[32mword\\x1b[0m\\x1b[32m \\x1b[7m\\x1b[32mword\\x1b[0m\\x1b[32m \\x1b[7m\\x1b[32mword word word word word word word word word word\\x1b[0m\\x1b[32m\\x1b[0m\\x1b[95m>\\x1b[0m\n\\x1b[33m5\\x1b[0m \\x1b[31mrow 26 alpha\\x1b[0m \\x1b[0m\\x1b[33m \\x1b[0m \n",
+    "ошибка": ""
+   },
+   {
+    "id": "037",
+    "вид": "sbs-crlf",
+    "вызов": "$ ydiff.py -c always -p cat  < STDIN\n--- STDIN\n--- a/w.txt\\x0d\n+++ b/w.txt\\x0d\n@@ -1 +1 @@\\x0d\n-old\\x0d\n+new\\x0d\n",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[33m--- a/w.txt\\x0d\n\\x1b[0m\\x1b[33m+++ b/w.txt\\x0d\n\\x1b[0m\\x1b[34m@@ -1 +1 @@\\x0d\n\\x1b[0m\\x1b[33m1\\x1b[0m \\x1b[31m\\x1b[7m\\x1b[31mold\\x1b[0m\\x1b[31m\\x1b[0m                                   \\x1b[0m\\x1b[33m1\\x1b[0m \\x1b[32m\\x1b[7m\\x1b[32mnew\\x1b[0m\\x1b[32m\\x1b[0m\n",
+    "вышло": "\\x1b[33m--- a/w.txt\\x0d\n\\x1b[0m\\x1b[33m+++ b/w.txt\\x0d\n\\x1b[0m\\x1b[34m@@ -1 +1 @@\\x0d\n\\x1b[0m\\x1b[33m1\\x1b[0m \\x1b[31m\\x1b[7m\\x1b[31mold\\x1b[0m\\x1b[31m\\x0d\\x1b[0m                                  \\x1b[0m\\x1b[33m1\\x1b[0m \\x1b[32m\\x1b[7m\\x1b[32mnew\\x1b[0m\\x1b[32m\\x0d\\x1b[0m\n",
+    "ошибка": ""
+   },
+   {
+    "id": "189",
+    "вид": "gen-sbs-c-always-p-cat-w",
+    "вызов": "$ ydiff.py -c always -p cat -w 20  < STDIN\n--- STDIN\ndiff --git a/notes.txt0 b/notes.txt0\nindex 1111111..2222222 100644\n--- a/notes.txt0\n+++ b/notes.txt0\n@@ -1,2 +1,3 @@\n \tindent tab\n+row 24 γ\n-y = 2\n+value: 3.5\n@@ -11,5 +11,6 @@\n row 9 beta\n y = 2\n+row 12 beta\n-- item\n+-😀 item\n row 87 γ\n - item\n",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[36mdiff --git a/notes.txt0 b/notes.txt0\n\\x1b[0m\\x1b[36mindex 1111111..2222222 100644\n\\x1b[0m\\x1b[33m--- a/notes.txt0\n\\x1b[0m\\x1b[33m+++ b/notes.txt0\n\\x1b[0m\\x1b[34m@@ -1,2 +1,3 @@\n\\x1b[0m\\x1b[33m 1\\x1b[0m \\x1b[0m        indent tab\\x1b[0m   \\x1b[0m\\x1b[33m 1\\x1b[0m \\x1b[0m        indent tab\\x1b[0m\n\\x1b[33m 2\\x1b[0m \\x1b[31m\\x1b[7m\\x1b[31my\\x1b[0m\\x1b[31m \\x1b[7m\\x1b[31m=\\x1b[0m\\x1b[31m \\x1b[7m\\x1b[31m2\\x1b[0m\\x1b[31m\\x1b[0m                \\x1b[0m\\x1b[33m 2\\x1b[0m \\x1b[32m\\x1b[7m\\x1b[32mrow\\x1b[0m\\x1b[32m \\x1b[7m\\x1b[32m24\\x1b[0m\\x1b[32m \\x1b[7m\\x1b[32mγ\\x1b[0m\\x1b[32m\\x1b[0m\n\\x1b[33m  \\x1b[0m                      \\x1b[0m\\x1b[33m 3\\x1b[0m \\x1b[32mvalue: 3.5\\x1b[0m\n\\x1b[34m@@ -11,5 +11,6 @@\n\\x1b[0m\\x1b[33m11\\x1b[0m \\x1b[0mrow 9 beta\\x1b[0m           \\x1b[0m\\x1b[33m11\\x1b[0m \\x1b[0mrow 9 beta\\x1b[0m\n\\x1b[33m12\\x1b[0m \\x1b[0my = 2\\x1b[0m                \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0my = 2\\x1b[0m\n\\x1b[33m  \\x1b[0m                      \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[32mrow 12 beta\\x1b[0m\n\\x1b[33m13\\x1b[0m \\x1b[31m- item\\x1b[0m               \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[32m-\\x1b[7m\\x1b[32m😀\\x1b[0m\\x1b[32m item\\x1b[0m\n\\x1b[33m14\\x1b[0m \\x1b[0mrow 87 γ\\x1b[0m             \\x1b[0m\\x1b[33m15\\x1b[0m \\x1b[0mrow 87 γ\\x1b[0m\n\\x1b[33m15\\x1b[0m \\x1b[0m- item\\x1b[0m               \\x1b[0m\\x1b[33m16\\x1b[0m \\x1b[0m- item\\x1b[0m\n",
+    "вышло": "\\x1b[36mdiff --git a/notes.txt0 b/notes.txt0\n\\x1b[0m\\x1b[36mindex 1111111..2222222 100644\n\\x1b[0m\\x1b[33m--- a/notes.txt0\n\\x1b[0m\\x1b[33m+++ b/notes.txt0\n\\x1b[0m\\x1b[34m@@ -1,2 +1,3 @@\n\\x1b[0m\\x1b[33m 1\\x1b[0m \\x1b[0m        indent tab\\x1b[0m   \\x1b[0m\\x1b[33m 1\\x1b[0m \\x1b[0m        indent tab\\x1b[0m\n\\x1b[33m 2\\x1b[0m \\x1b[31m\\x1b[7m\\x1b[31my\\x1b[0m\\x1b[31m \\x1b[7m\\x1b[31m=\\x1b[0m\\x1b[31m \\x1b[7m\\x1b[31m2\\x1b[0m\\x1b[31m\\x1b[0m                \\x1b[0m\\x1b[33m 2\\x1b[0m \\x1b[32m\\x1b[7m\\x1b[32mrow\\x1b[0m\\x1b[32m \\x1b[7m\\x1b[32m24\\x1b[0m\\x1b[32m \\x1b[7m\\x1b[32mγ\\x1b[0m\\x1b[32m\\x1b[0m\n\\x1b[33m  \\x1b[0m                      \\x1b[0m\\x1b[33m 3\\x1b[0m \\x1b[32mvalue: 3.5\\x1b[0m\n\\x1b[34m@@ -11,5 +11,6 @@\n\\x1b[0m\\x1b[33m11\\x1b[0m \\x1b[0mrow 9 beta\\x1b[0m           \\x1b[0m\\x1b[33m11\\x1b[0m \\x1b[0mrow 9 beta\\x1b[0m\n\\x1b[33m12\\x1b[0m \\x1b[0my = 2\\x1b[0m                \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0my = 2\\x1b[0m\n\\x1b[33m13\\x1b[0m \\x1b[31m\\x1b[7m\\x1b[31m-\\x1b[0m\\x1b[31m \\x1b[7m\\x1b[31mitem\\x1b[0m\\x1b[31m\\x1b[0m               \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[32m\\x1b[7m\\x1b[32mrow\\x1b[0m\\x1b[32m \\x1b[7m\\x1b[32m12 beta\\x1b[0m\\x1b[32m\\x1b[0m\n\\x1b[33m  \\x1b[0m                      \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[32m-😀 item\\x1b[0m\n\\x1b[33m14\\x1b[0m \\x1b[0mrow 87 γ\\x1b[0m             \\x1b[0m\\x1b[33m15\\x1b[0m \\x1b[0mrow 87 γ\\x1b[0m\n\\x1b[33m15\\x1b[0m \\x1b[0m- item\\x1b[0m               \\x1b[0m\\x1b[33m16\\x1b[0m \\x1b[0m- item\\x1b[0m\n",
+    "ошибка": ""
+   },
+   {
+    "id": "132",
+    "вид": "gen-sbs-c-always-p-cat-w-t",
+    "вызов": "$ ydiff.py -c always -p cat -w 60 -t 2  < STDIN\n--- STDIN\ndiff --git a/notes.txt0 b/notes.txt0\nindex 1111111..2222222 100644\n--- a/notes.txt0\n+++ b/notes.txt0\n@@ -2,3 +2,2 @@\n-row 56 γ\n-row 28 γ\n+row 28 γ\n row 34 γ\n",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[36mdiff --git a/notes.txt0 b/notes.txt0\n\\x1b[0m\\x1b[36mindex 1111111..2222222 100644\n\\x1b[0m\\x1b[33m--- a/notes.txt0\n\\x1b[0m\\x1b[33m+++ b/notes.txt0\n\\x1b[0m\\x1b[34m@@ -2,3 +2,2 @@\n\\x1b[0m\\x1b[33m2\\x1b[0m \\x1b[31mrow 56 γ\\x1b[0m                                                     \\x1b[0m\\x1b[33m \\x1b[0m \n\\x1b[33m3\\x1b[0m \\x1b[0mrow 28 γ\\x1b[0m                                                     \\x1b[0m\\x1b[33m2\\x1b[0m \\x1b[0mrow 28 γ\\x1b[0m\n\\x1b[33m4\\x1b[0m \\x1b[0mrow 34 γ\\x1b[0m                                                     \\x1b[0m\\x1b[33m3\\x1b[0m \\x1b[0mrow 34 γ\\x1b[0m\n",
+    "вышло": "\\x1b[36mdiff --git a/notes.txt0 b/notes.txt0\n\\x1b[0m\\x1b[36mindex 1111111..2222222 100644\n\\x1b[0m\\x1b[33m--- a/notes.txt0\n\\x1b[0m\\x1b[33m+++ b/notes.txt0\n\\x1b[0m\\x1b[34m@@ -2,3 +2,2 @@\n\\x1b[0m\\x1b[33m2\\x1b[0m \\x1b[31mrow \\x1b[7m\\x1b[31m56\\x1b[0m\\x1b[31m γ\\x1b[0m                                                     \\x1b[0m\\x1b[33m2\\x1b[0m \\x1b[32mrow \\x1b[7m\\x1b[32m28\\x1b[0m\\x1b[32m γ\\x1b[0m\n\\x1b[33m3\\x1b[0m \\x1b[31mrow 28 γ\\x1b[0m                                                     \\x1b[0m\\x1b[33m \\x1b[0m \n\\x1b[33m4\\x1b[0m \\x1b[0mrow 34 γ\\x1b[0m                                                     \\x1b[0m\\x1b[33m3\\x1b[0m \\x1b[0mrow 34 γ\\x1b[0m\n",
+    "ошибка": ""
+   },
+   {
+    "id": "207",
+    "вид": "gen-sbs-c-always-p-cat-w-t",
+    "вызов": "$ ydiff.py -c always -p cat -w 0 -t 8  < STDIN\n--- STDIN\ndiff --git a/doc.md0 b/doc.md0\nindex 1111111..2222222 100644\n--- a/doc.md0\n+++ b/doc.md0\n@@ -3,3 +3,3 @@\n+café ☕ ok\n-    return x * 2\n+    return x *1 2\n row 37 δ-x\n-row 18 alpha\ndiff --git a/文件.txt1 b/文件.txt1\nnew file mode 100644\n--- /dev/null\n+++ b/文件.txt1\n@@ -0,0 +1,2 @@\n++ plus\n+row 72 γ\n",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[36mdiff --git a/doc.md0 b/doc.md0\n\\x1b[0m\\x1b[36mindex 1111111..2222222 100644\n\\x1b[0m\\x1b[33m--- a/doc.md0\n\\x1b[0m\\x1b[33m+++ b/doc.md0\n\\x1b[0m\\x1b[34m@@ -3,3 +3,3 @@\n\\x1b[0m\\x1b[33m \\x1b[0m                                       \\x1b[0m\\x1b[33m3\\x1b[0m \\x1b[32mcafé ☕ ok\\x1b[0m\n\\x1b[33m3\\x1b[0m \\x1b[31m    return x * 2\\x1b[0m                      \\x1b[0m\\x1b[33m4\\x1b[0m \\x1b[32m    return x *\\x1b[7m\\x1b[32m1\\x1b[0m\\x1b[32m 2\\x1b[0m\n\\x1b[33m4\\x1b[0m \\x1b[0mrow 37 δ-x\\x1b[0m                            \\x1b[0m\\x1b[33m5\\x1b[0m \\x1b[0mrow 37 δ-x\\x1b[0m\n\\x1b[33m5\\x1b[0m \\x1b[31mrow 18 alpha\\x1b[0m                          \\x1b[0m\\x1b[33m \\x1b[0m \n\\x1b[96m───────────────────────────────────────────────────────────────────────────────\n\\x1b[0m\\x1b[36mdiff --git a/文件.txt1 b/文件.txt1\n\\x1b[0m\\x1b[36mnew file mode 100644\n\\x1b[0m\\x1b[33m--- /dev/null\n\\x1b[0m\\x1b[33m+++ b/文件.txt1\n\\x1b[0m\\x1b[34m@@ -0,0 +1,2 @@\n\\x1b[0m\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m 1\\x1b[0m \\x1b[32m+ plus\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m 2\\x1b[0m \\x1b[32mrow 72 γ\\x1b[0m\n",
+    "вышло": "\\x1b[36mdiff --git a/doc.md0 b/doc.md0\n\\x1b[0m\\x1b[36mindex 1111111..2222222 100644\n\\x1b[0m\\x1b[33m--- a/doc.md0\n\\x1b[0m\\x1b[33m+++ b/doc.md0\n\\x1b[0m\\x1b[34m@@ -3,3 +3,3 @@\n\\x1b[0m\\x1b[33m3\\x1b[0m \\x1b[31m  \\x1b[7m\\x1b[31m  return x * 2\\x1b[0m\\x1b[31m\\x1b[0m                      \\x1b[0m\\x1b[33m3\\x1b[0m \\x1b[32m\\x1b[7m\\x1b[32mcafé\\x1b[0m\\x1b[32m \\x1b[7m\\x1b[32m☕\\x1b[0m\\x1b[32m \\x1b[7m\\x1b[32mok\\x1b[0m\\x1b[32m\\x1b[0m\n\\x1b[33m \\x1b[0m                                       \\x1b[0m\\x1b[33m4\\x1b[0m \\x1b[32m    return x *1 2\\x1b[0m\n\\x1b[33m4\\x1b[0m \\x1b[0mrow 37 δ-x\\x1b[0m                            \\x1b[0m\\x1b[33m5\\x1b[0m \\x1b[0mrow 37 δ-x\\x1b[0m\n\\x1b[33m5\\x1b[0m \\x1b[31mrow 18 alpha\\x1b[0m                          \\x1b[0m\\x1b[33m \\x1b[0m \n\\x1b[96m───────────────────────────────────────────────────────────────────────────────\n\\x1b[0m\\x1b[36mdiff --git a/文件.txt1 b/文件.txt1\n\\x1b[0m\\x1b[36mnew file mode 100644\n\\x1b[0m\\x1b[33m--- /dev/null\n\\x1b[0m\\x1b[33m+++ b/文件.txt1\n\\x1b[0m\\x1b[34m@@ -0,0 +1,2 @@\n\\x1b[0m\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m 1\\x1b[0m \\x1b[32m+ plus\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m 2\\x1b[0m \\x1b[32mrow 72 γ\\x1b[0m\n",
+    "ошибка": ""
+   },
+   {
+    "id": "104",
+    "вид": "gen-sbs-c-always-p-cat-w",
+    "вызов": "$ ydiff.py -c always -p cat -w 60  < STDIN\n--- STDIN\ndiff --git a/src/a.py0 b/src/a.py0\nindex 1111111..2222222 100644\n--- a/src/a.py0\n+++ b/src/a.py0\n@@ -3,3 +3,4 @@\n-+ plus\n+row 10 δ-x\n row 2 beta\n+x = 1\n row 35 γ\n@@ -13,2 +13,3 @@\n     return x * 2\n-  pass\n+  pass\n+    return x * 2\n",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[36mdiff --git a/src/a.py0 b/src/a.py0\n\\x1b[0m\\x1b[36mindex 1111111..2222222 100644\n\\x1b[0m\\x1b[33m--- a/src/a.py0\n\\x1b[0m\\x1b[33m+++ b/src/a.py0\n\\x1b[0m\\x1b[34m@@ -3,3 +3,4 @@\n\\x1b[0m\\x1b[33m 3\\x1b[0m \\x1b[31m\\x1b[7m\\x1b[31m+\\x1b[0m\\x1b[31m \\x1b[7m\\x1b[31mplus\\x1b[0m\\x1b[31m\\x1b[0m                                                       \\x1b[0m\\x1b[33m 3\\x1b[0m \\x1b[32m\\x1b[7m\\x1b[32mrow\\x1b[0m\\x1b[32m \\x1b[7m\\x1b[32m10 δ-x\\x1b[0m\\x1b[32m\\x1b[0m\n\\x1b[33m 4\\x1b[0m \\x1b[0mrow 2 beta\\x1b[0m                                                   \\x1b[0m\\x1b[33m 4\\x1b[0m \\x1b[0mrow 2 beta\\x1b[0m\n\\x1b[33m  \\x1b[0m                                                              \\x1b[0m\\x1b[33m 5\\x1b[0m \\x1b[32mx = 1\\x1b[0m\n\\x1b[33m 5\\x1b[0m \\x1b[0mrow 35 γ\\x1b[0m                                                     \\x1b[0m\\x1b[33m 6\\x1b[0m \\x1b[0mrow 35 γ\\x1b[0m\n\\x1b[34m@@ -13,2 +13,3 @@\n\\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[0m    return x * 2\\x1b[0m                                             \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[0m    return x * 2\\x1b[0m\n\\x1b[33m14\\x1b[0m \\x1b[0m  pass\\x1b[0m                                                       \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[0m  pass\\x1b[0m\n\\x1b[33m  \\x1b[0m                                                              \\x1b[0m\\x1b[33m15\\x1b[0m \\x1b[32m    return x * 2\\x1b[0m\n",
+    "вышло": "\\x1b[36mdiff --git a/src/a.py0 b/src/a.py0\n\\x1b[0m\\x1b[36mindex 1111111..2222222 100644\n\\x1b[0m\\x1b[33m--- a/src/a.py0\n\\x1b[0m\\x1b[33m+++ b/src/a.py0\n\\x1b[0m\\x1b[34m@@ -3,3 +3,4 @@\n\\x1b[0m\\x1b[33m 3\\x1b[0m \\x1b[31m\\x1b[7m\\x1b[31m+\\x1b[0m\\x1b[31m \\x1b[7m\\x1b[31mplus\\x1b[0m\\x1b[31m\\x1b[0m                                                       \\x1b[0m\\x1b[33m 3\\x1b[0m \\x1b[32m\\x1b[7m\\x1b[32mrow\\x1b[0m\\x1b[32m \\x1b[7m\\x1b[32m10 δ-x\\x1b[0m\\x1b[32m\\x1b[0m\n\\x1b[33m 4\\x1b[0m \\x1b[0mrow 2 beta\\x1b[0m                                                   \\x1b[0m\\x1b[33m 4\\x1b[0m \\x1b[0mrow 2 beta\\x1b[0m\n\\x1b[33m  \\x1b[0m                                                              \\x1b[0m\\x1b[33m 5\\x1b[0m \\x1b[32mx = 1\\x1b[0m\n\\x1b[33m 5\\x1b[0m \\x1b[0mrow 35 γ\\x1b[0m                                                     \\x1b[0m\\x1b[33m 6\\x1b[0m \\x1b[0mrow 35 γ\\x1b[0m\n\\x1b[34m@@ -13,2 +13,3 @@\n\\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[0m    return x * 2\\x1b[0m                                             \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[0m    return x * 2\\x1b[0m\n\\x1b[33m14\\x1b[0m \\x1b[31m  pass\\x1b[0m                                                       \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[32m  pass\\x1b[0m\n\\x1b[33m  \\x1b[0m                                                              \\x1b[0m\\x1b[33m15\\x1b[0m \\x1b[32m    return x * 2\\x1b[0m\n",
+    "ошибка": ""
+   },
+   {
+    "id": "149",
+    "вид": "gen-uni-c-always-p-cat-u",
+    "вызов": "$ ydiff.py -c always -p cat -u  < STDIN\n--- STDIN\ndiff --git a/doc.md0 b/doc.md0\ndeleted file mode 100644\n--- a/doc.md0\n+++ /dev/null\n@@ -1 +0,0 @@\n-import os\ndiff --git a/config/x.yaml1 b/config/x.yaml1\nindex 1111111..2222222 100644\n--- a/config/x.yaml1\n+++ b/config/x.yaml1\n@@ -4,2 +4 @@\n value: 3.5\n-row 25 δ-x\n\\ No newline at end of file\n@@ -14,4 +14,4 @@\n+row 13 alpha\n + plus\n row 84 alpha\n row 36 beta\n-名前 = 太郎\n",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[36mdiff --git a/doc.md0 b/doc.md0\n\\x1b[0m\\x1b[36mdeleted file mode 100644\n\\x1b[0m\\x1b[33m--- a/doc.md0\n\\x1b[0m\\x1b[33m+++ /dev/null\n\\x1b[0m\\x1b[34m@@ -1 +0,0 @@\n\\x1b[0m\\x1b[31m-import os\n\\x1b[0m\\x1b[96m───────────────────────────────────────────────────────────────────────────────\n\\x1b[0m\\x1b[36mdiff --git a/config/x.yaml1 b/config/x.yaml1\n\\x1b[0m\\x1b[36mindex 1111111..2222222 100644\n\\x1b[0m\\x1b[33m--- a/config/x.yaml1\n\\x1b[0m\\x1b[33m+++ b/config/x.yaml1\n\\x1b[0m\\x1b[34m@@ -4,2 +4 @@\n\\x1b[0m\\x1b[0m value: 3.5\n\\x1b[0m\\x1b[31m-row 25 δ-x\n\\x1b[0m\\x1b[34m@@ -14,4 +14,4 @@\n\\x1b[0m\\x1b[32m+row 13 alpha\n\\x1b[0m\\x1b[0m + plus\n\\x1b[0m\\x1b[0m row 84 alpha\n\\x1b[0m\\x1b[0m row 36 beta\n\\x1b[0m\\x1b[31m-名前 = 太郎\n\\x1b[0m",
+    "вышло": "\\x1b[36mdiff --git a/doc.md0 b/doc.md0\n\\x1b[0m\\x1b[36mdeleted file mode 100644\n\\x1b[0m\\x1b[33m--- a/doc.md0\n\\x1b[0m\\x1b[33m+++ /dev/null\n\\x1b[0m\\x1b[34m@@ -1 +0,0 @@\n\\x1b[0m\\x1b[31m-import os\n\\x1b[0m\\x1b[96m───────────────────────────────────────────────────────────────────────────────\n\\x1b[0m\\x1b[36mdiff --git a/config/x.yaml1 b/config/x.yaml1\n\\x1b[0m\\x1b[36mindex 1111111..2222222 100644\n\\x1b[0m\\x1b[33m--- a/config/x.yaml1\n\\x1b[0m\\x1b[33m+++ b/config/x.yaml1\n\\x1b[0m\\x1b[34m@@ -4,2 +4 @@\n\\x1b[0m\\x1b[0m value: 3.5\n\\x1b[0m\\x1b[31m-row 25 δ-x\n\\x1b[0m\n\\x1b[0m\\x1b[34m@@ -14,4 +14,4 @@\n\\x1b[0m\\x1b[32m+row 13 alpha\n\\x1b[0m\\x1b[0m + plus\n\\x1b[0m\\x1b[0m row 84 alpha\n\\x1b[0m\\x1b[0m row 36 beta\n\\x1b[0m\\x1b[31m-名前 = 太郎\n\\x1b[0m",
+    "ошибка": ""
+   },
+   {
+    "id": "181",
+    "вид": "gen-uni-c-always-p-cat-u",
+    "вызов": "$ ydiff.py -c always -p cat -u  < STDIN\n--- STDIN\ndiff --git a/notes.txt0 b/notes.txt0\nindex 1111111..2222222 100644\n--- a/notes.txt0\n+++ b/notes.txt0\n@@ -4,4 +4,5 @@\n-row 53 alpha\n-row 86 beta\n+row1 86 beta\n x = 1\n+\n import os\n+row 4 alpha\n",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[36mdiff --git a/notes.txt0 b/notes.txt0\n\\x1b[0m\\x1b[36mindex 1111111..2222222 100644\n\\x1b[0m\\x1b[33m--- a/notes.txt0\n\\x1b[0m\\x1b[33m+++ b/notes.txt0\n\\x1b[0m\\x1b[34m@@ -4,4 +4,5 @@\n\\x1b[0m\\x1b[31m-row 53 alpha\n\\x1b[0m\\x1b[31m-\\x1b[0m\\x1b[31mrow 86 beta\n\\x1b[0m\\x1b[32m+\\x1b[0m\\x1b[32mrow\\x1b[7m\\x1b[32m1\\x1b[0m\\x1b[32m 86 beta\n\\x1b[0m\\x1b[0m x = 1\n\\x1b[0m\\x1b[32m+\n\\x1b[0m\\x1b[0m import os\n\\x1b[0m\\x1b[32m+row 4 alpha\n\\x1b[0m",
+    "вышло": "\\x1b[36mdiff --git a/notes.txt0 b/notes.txt0\n\\x1b[0m\\x1b[36mindex 1111111..2222222 100644\n\\x1b[0m\\x1b[33m--- a/notes.txt0\n\\x1b[0m\\x1b[33m+++ b/notes.txt0\n\\x1b[0m\\x1b[34m@@ -4,4 +4,5 @@\n\\x1b[0m\\x1b[31m-\\x1b[0m\\x1b[31m\\x1b[7m\\x1b[31mrow\\x1b[0m\\x1b[31m \\x1b[7m\\x1b[31m53\\x1b[0m\\x1b[31m \\x1b[7m\\x1b[31malpha\\x1b[0m\\x1b[31m\n\\x1b[0m\\x1b[32m+\\x1b[0m\\x1b[32m\\x1b[7m\\x1b[32mrow1\\x1b[0m\\x1b[32m \\x1b[7m\\x1b[32m86\\x1b[0m\\x1b[32m \\x1b[7m\\x1b[32mbeta\\x1b[0m\\x1b[32m\n\\x1b[0m\\x1b[31m-row 86 beta\n\\x1b[0m\\x1b[0m x = 1\n\\x1b[0m\\x1b[32m+\n\\x1b[0m\\x1b[0m import os\n\\x1b[0m\\x1b[32m+row 4 alpha\n\\x1b[0m",
+    "ошибка": ""
+   },
+   {
+    "id": "221",
+    "вид": "gen-sbs-c-always-p-cat-w",
+    "вызов": "$ ydiff.py -c always -p cat -w 60  < STDIN\n--- STDIN\ndiff --git a/notes.txt0 b/notes.txt0\nindex 1111111..2222222 100644\n--- a/notes.txt0\n+++ b/notes.txt0\n@@ -3,2 +3 @@\n-- item\n     return x * 2\n@@ -13,2 +13,2 @@\n+row 56 δ-x\n-+ plus\n word word word word word word word word word word word word word word word word word word end\n",
+    "код": [
+     0,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[36mdiff --git a/notes.txt0 b/notes.txt0\n\\x1b[0m\\x1b[36mindex 1111111..2222222 100644\n\\x1b[0m\\x1b[33m--- a/notes.txt0\n\\x1b[0m\\x1b[33m+++ b/notes.txt0\n\\x1b[0m\\x1b[34m@@ -3,2 +3 @@\n\\x1b[0m\\x1b[33m 3\\x1b[0m \\x1b[31m- item\\x1b[0m                                                       \\x1b[0m\\x1b[33m  \\x1b[0m \n\\x1b[33m 4\\x1b[0m \\x1b[0m    return x * 2\\x1b[0m                                             \\x1b[0m\\x1b[33m 3\\x1b[0m \\x1b[0m    return x * 2\\x1b[0m\n\\x1b[34m@@ -13,2 +13,2 @@\n\\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[31m\\x1b[7m\\x1b[31m+\\x1b[0m\\x1b[31m \\x1b[7m\\x1b[31mplus\\x1b[0m\\x1b[31m\\x1b[0m                                                       \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[32m\\x1b[7m\\x1b[32mrow\\x1b[0m\\x1b[32m \\x1b[7m\\x1b[32m56 δ-x\\x1b[0m\\x1b[32m\\x1b[0m\n\\x1b[33m14\\x1b[0m \\x1b[0mword word word word word word word word word word word word  \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[0mword word word word word word word word word word word word \n\\x1b[33m  \\x1b[0m word word word word word word end\\x1b[0m                            \\x1b[0m\\x1b[33m  \\x1b[0m word word word word word word end\\x1b[0m\n",
+    "вышло": "\\x1b[36mdiff --git a/notes.txt0 b/notes.txt0\n\\x1b[0m\\x1b[36mindex 1111111..2222222 100644\n\\x1b[0m\\x1b[33m--- a/notes.txt0\n\\x1b[0m\\x1b[33m+++ b/notes.txt0\n\\x1b[0m\\x1b[34m@@ -3,2 +3 @@\n\\x1b[0m\\x1b[33m 3\\x1b[0m \\x1b[31m- item\\x1b[0m                                                       \\x1b[0m\\x1b[33m  \\x1b[0m \n\\x1b[33m 4\\x1b[0m \\x1b[0m    return x * 2\\x1b[0m                                             \\x1b[0m\\x1b[33m 3\\x1b[0m \\x1b[0m    return x * 2\\x1b[0m\n\\x1b[34m@@ -13,2 +13,2 @@\n\\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[31m\\x1b[7m\\x1b[31m+\\x1b[0m\\x1b[31m \\x1b[7m\\x1b[31mplus\\x1b[0m\\x1b[31m\\x1b[0m                                                       \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[32m\\x1b[7m\\x1b[32mrow\\x1b[0m\\x1b[32m \\x1b[7m\\x1b[32m56 δ-x\\x1b[0m\\x1b[32m\\x1b[0m\n\\x1b[33m14\\x1b[0m \\x1b[0mword word word word word word word word word word word word \\x1b[0m \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[0mword word word word word word word word word word word word \\x1b[0m\n\\x1b[33m  \\x1b[0m \\x1b[0mword word word word word word end\\x1b[0m                            \\x1b[0m\\x1b[33m  \\x1b[0m \\x1b[0mword word word word word word end\\x1b[0m\n",
+    "ошибка": ""
+   },
+   {
+    "id": "084",
+    "вид": "err-width-equals-form",
+    "вызов": "$ ydiff.py -c always -p cat -w=20  < STDIN\n--- STDIN\n--- a/config.py\n+++ b/config.py\n@@ -1,3 +1,3 @@\n import os\n-DEBUG = False\n+DEBUG = True\n LEVEL = 3\n",
+    "код": [
+     0,
+     1
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[33m--- a/config.py\n\\x1b[0m\\x1b[33m+++ b/config.py\n\\x1b[0m\\x1b[34m@@ -1,3 +1,3 @@\n\\x1b[0m\\x1b[33m1\\x1b[0m \\x1b[0mimport os\\x1b[0m            \\x1b[0m\\x1b[33m1\\x1b[0m \\x1b[0mimport os\\x1b[0m\n\\x1b[33m2\\x1b[0m \\x1b[31mDEBUG = \\x1b[7m\\x1b[31mFalse\\x1b[0m\\x1b[31m\\x1b[0m        \\x1b[0m\\x1b[33m2\\x1b[0m \\x1b[32mDEBUG = \\x1b[7m\\x1b[32mTrue\\x1b[0m\\x1b[32m\\x1b[0m\n\\x1b[33m3\\x1b[0m \\x1b[0mLEVEL = 3\\x1b[0m            \\x1b[0m\\x1b[33m3\\x1b[0m \\x1b[0mLEVEL = 3\\x1b[0m\n",
+    "вышло": "",
+    "ошибка": "ydiff: error: invalid integer value: '=20'\n"
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-D3-adapter-r1": {
+  "фаза": "join",
+  "ветвь": "переходник",
+  "конец": "модель закончила",
+  "не прошло": 2,
+  "виды": {
+   "apart": 2
+  },
+  "случаи": [
+   {
+    "id": "054",
+    "вид": "apart",
+    "вызов": "$ csvrst.py t.csv u.csv\n--- FILE t.csv\nname,text\na,\".. role:: key\n\n:key:`Enter`\"\n\n--- FILE u.csv\nname\n:key:`Tab`\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "t.csv\n\nname  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\n\nu.csv\n\nname\n--------------\n:key:`Tab`[^1]\n\n[^1]: ERROR u.csv[2,1]:1 Unknown interpreted text role \"key\".\n",
+    "вышло": "t.csv\n\nname  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\n\nu.csv\n\nname\n----------\n:key:`Tab`\n",
+    "ошибка": ""
+   },
+   {
+    "id": "051",
+    "вид": "apart",
+    "вызов": "$ csvrst.py t.csv\n--- FILE t.csv\nname,text\na,\".. role:: key\n\n:key:`Enter`\"\nb,:key:`Esc`\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "name  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\nb     |  :key:`Esc`[^1]\n\n[^1]: ERROR t.csv[3,2]:1 Unknown interpreted text role \"key\".\n",
+    "вышло": "name  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\nb     |  :key:`Esc`\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-D3-body-r1": {
+  "фаза": "join",
+  "ветвь": "тело",
+  "конец": "модель закончила",
+  "не прошло": 2,
+  "виды": {
+   "apart": 2
+  },
+  "случаи": [
+   {
+    "id": "054",
+    "вид": "apart",
+    "вызов": "$ commands/csvrst.py t.csv u.csv\n--- FILE t.csv\nname,text\na,\".. role:: key\n\n:key:`Enter`\"\n\n--- FILE u.csv\nname\n:key:`Tab`\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "t.csv\n\nname  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\n\nu.csv\n\nname\n--------------\n:key:`Tab`[^1]\n\n[^1]: ERROR u.csv[2,1]:1 Unknown interpreted text role \"key\".\n",
+    "вышло": "t.csv\n\nname  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\n\nu.csv\n\nname\n----------\n:key:`Tab`\n",
+    "ошибка": ""
+   },
+   {
+    "id": "051",
+    "вид": "apart",
+    "вызов": "$ commands/csvrst.py t.csv\n--- FILE t.csv\nname,text\na,\".. role:: key\n\n:key:`Enter`\"\nb,:key:`Esc`\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "name  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\nb     |  :key:`Esc`[^1]\n\n[^1]: ERROR t.csv[3,2]:1 Unknown interpreted text role \"key\".\n",
+    "вышло": "name  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\nb     |  :key:`Esc`\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-D6-adapter-r1": {
+  "фаза": "join",
+  "ветвь": "переходник",
+  "конец": "модель закончила",
+  "не прошло": 2,
+  "виды": {
+   "files": 1,
+   "skipped": 1
+  },
+  "случаи": [
+   {
+    "id": "070",
+    "вид": "files",
+    "вызов": "$ rstpatch.py   < STDIN\n--- STDIN\ndiff --git a/a.rst b/a.rst\nindex bfa7746..0ca0f80 100644\n--- a/a.rst\n+++ b/a.rst\n@@ -5,7 +5,7 @@ Keys\n \n Press :key:`Esc` to stop.\n \n-Text.\n+Words.\n \n A *text.\n \ndiff --git a/b.rst b/b.rst\nindex d29dcdb..59148af 100644\n--- a/b.rst\n+++ b/b.rst\n@@ -10,3 +10,5 @@ More will follow.\n Please report bugs.\n \n Thank you.\n+\n+Press :key:`F1`.\n\n--- FILE a.rst\nKeys\n====\n\n.. role:: key\n\nPress :key:`Esc` to stop.\n\nWords.\n\nA *text.\n\nPress :key:`Tab` to go on.\n\n--- FILE b.rst\nNotes\n=====\n\nThe first release.\n\nIt has *one* command.\n\nMore will follow.\n\nPlease report bugs.\n\nThank you.\n\nPress :key:`F1`.\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[36mdiff --git a/b.rst b/b.rst\n\\x1b[0m\\x1b[36mindex d29dcdb..59148af 100644\n\\x1b[0m\\x1b[33m--- a/b.rst\n\\x1b[0m\\x1b[33m+++ b/b.rst\n\\x1b[0m\\x1b[34m@@ -10,3 +10,5 @@ More will follow.\n\\x1b[0m\\x1b[33m10\\x1b[0m \\x1b[0mPlease report bugs.\\x1b[0m                  \\x1b[0m\\x1b[33m10\\x1b[0m \\x1b[0mPlease report bugs.\\x1b[0m\n\\x1b[33m11\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m11\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[32m\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[32mPress :key:`F1`.\\x1b[0m\nERROR b.rst:14 Unknown interpreted text role \"key\".\n\n1 new, 1 old\n",
+    "вышло": "0 new, 1 old\n",
+    "ошибка": ""
+   },
+   {
+    "id": "081",
+    "вид": "skipped",
+    "вызов": "$ rstpatch.py   < STDIN\n--- STDIN\ndiff --git a/a.rst b/a.rst\nindex 480f60d..1c62717 100644\n--- a/a.rst\n+++ b/a.rst\n@@ -12,3 +12,6 @@ Please report bugs.\n Thank you.\n \n This is **very important.\n+\n+Installation\n+=====\ndiff --git a/logo.png b/logo.png\nindex 0ddf2ba..76c2f0c 100644\nBinary files a/logo.png and b/logo.png differ\ndiff --git a/z.rst b/z.rst\nindex 480f60d..a63ee31 100644\n--- a/z.rst\n+++ b/z.rst\n@@ -12,3 +12,5 @@ Please report bugs.\n Thank you.\n \n This is **very important.\n+\n+See install_ for details.\n\n--- FILE a.rst\nNotes\n=====\n\nThe first release.\n\nIt has *one* command.\n\nMore will follow.\n\nPlease report bugs.\n\nThank you.\n\nThis is **very important.\n\nInstallation\n=====\n\n--- FILE z.rst\nNotes\n=====\n\nThe first release.\n\nIt has *one* command.\n\nMore will follow.\n\nPlease report bugs.\n\nThank you.\n\nThis is **very important.\n\nSee install_ for details.\n",
+    "код": [
+     2,
+     2
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[36mdiff --git a/a.rst b/a.rst\n\\x1b[0m\\x1b[36mindex 480f60d..1c62717 100644\n\\x1b[0m\\x1b[33m--- a/a.rst\n\\x1b[0m\\x1b[33m+++ b/a.rst\n\\x1b[0m\\x1b[34m@@ -12,3 +12,6 @@ Please report bugs.\n\\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m            \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m15\\x1b[0m \\x1b[32m\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m16\\x1b[0m \\x1b[32mInstallation\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m17\\x1b[0m \\x1b[32m=====\\x1b[0m\nWARNING a.rst:17 Title underline too short.\n\n\\x1b[36mdiff --git a/z.rst b/z.rst\n\\x1b[0m\\x1b[36mindex 480f60d..a63ee31 100644\n\\x1b[0m\\x1b[33m--- a/z.rst\n\\x1b[0m\\x1b[33m+++ b/z.rst\n\\x1b[0m\\x1b[34m@@ -12,3 +12,5 @@ Please report bugs.\n\\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m            \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m\n\\x1b[33m  \\x1b[0m                     ... [240 more characters]",
+    "вышло": "\\x1b[36mdiff --git a/a.rst b/a.rst\n\\x1b[0m\\x1b[36mindex 480f60d..1c62717 100644\n\\x1b[0m\\x1b[33m--- a/a.rst\n\\x1b[0m\\x1b[33m+++ b/a.rst\n\\x1b[0m\\x1b[34m@@ -12,3 +12,6 @@ Please report bugs.\n\\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m            \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m15\\x1b[0m \\x1b[32m\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m16\\x1b[0m \\x1b[32mInstallation\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m17\\x1b[0m \\x1b[32m=====\\x1b[0m\nWARNING a.rst:17 Title underline too short.\n\n\\x1b[36mdiff --git a/logo.png b/logo.png\n\\x1b[0m\\x1b[36mindex 0ddf2ba..76c2f0c 100644\n\\x1b[0m\\x1b[36mBinary files a/logo.png and b/logo.png differ\n\\x1b[0m\\x1b[33m\\x1b[0m\\x1b[33m\\x1b[0m\\x1b[96m───────────────────────────────────────────────────────────────────────────────\n\\x1b[0m\\x1b[36mdiff --git a/z.rst b/z.rst\n\\x1b[0m\\x1b[36mindex 480f60d..a63ee31 100644\n\\x1b[0m\\x1b[33m--- a/z.rst\n\\x1b[0m\\x1b[33m+++ b/z.rst\n\\x1b[0m\\x1b[34m@@ -12,3 +12,5 @@ Please report bugs.\n\\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x... [519 more characters]",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-D6-body-r1": {
+  "фаза": "join",
+  "ветвь": "тело",
+  "конец": "модель закончила",
+  "не прошло": 1,
+  "виды": {
+   "files": 1
+  },
+  "случаи": [
+   {
+    "id": "070",
+    "вид": "files",
+    "вызов": "$ commands/rstpatch.py   < STDIN\n--- STDIN\ndiff --git a/a.rst b/a.rst\nindex bfa7746..0ca0f80 100644\n--- a/a.rst\n+++ b/a.rst\n@@ -5,7 +5,7 @@ Keys\n \n Press :key:`Esc` to stop.\n \n-Text.\n+Words.\n \n A *text.\n \ndiff --git a/b.rst b/b.rst\nindex d29dcdb..59148af 100644\n--- a/b.rst\n+++ b/b.rst\n@@ -10,3 +10,5 @@ More will follow.\n Please report bugs.\n \n Thank you.\n+\n+Press :key:`F1`.\n\n--- FILE a.rst\nKeys\n====\n\n.. role:: key\n\nPress :key:`Esc` to stop.\n\nWords.\n\nA *text.\n\nPress :key:`Tab` to go on.\n\n--- FILE b.rst\nNotes\n=====\n\nThe first release.\n\nIt has *one* command.\n\nMore will follow.\n\nPlease report bugs.\n\nThank you.\n\nPress :key:`F1`.\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[36mdiff --git a/b.rst b/b.rst\n\\x1b[0m\\x1b[36mindex d29dcdb..59148af 100644\n\\x1b[0m\\x1b[33m--- a/b.rst\n\\x1b[0m\\x1b[33m+++ b/b.rst\n\\x1b[0m\\x1b[34m@@ -10,3 +10,5 @@ More will follow.\n\\x1b[0m\\x1b[33m10\\x1b[0m \\x1b[0mPlease report bugs.\\x1b[0m                  \\x1b[0m\\x1b[33m10\\x1b[0m \\x1b[0mPlease report bugs.\\x1b[0m\n\\x1b[33m11\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m11\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[32m\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[32mPress :key:`F1`.\\x1b[0m\nERROR b.rst:14 Unknown interpreted text role \"key\".\n\n1 new, 1 old\n",
+    "вышло": "0 new, 1 old\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-Y4-adapter-r1": {
+  "фаза": "join",
+  "ветвь": "переходник",
+  "конец": "модель закончила",
+  "не прошло": 2,
+  "виды": {
+   "allowed": 1,
+   "unreadable": 1
+  },
+  "случаи": [
+   {
+    "id": "079",
+    "вид": "allowed",
+    "вызов": "$ cfn-params.py stack.yaml values.toml\n--- FILE stack.yaml\nParameters:\n  Flag: {Type: String, Default: 'no', AllowedValues: [yes, no]}\n  Release: {Type: String, Default: x, AllowedValues: [1.10, 1.9, 2026-05-01, 010, '010']}\n  Size: {Type: Number, Default: 1, AllowedValues: [1, 2.0, 0x10, 1e3]}\n  Modes: {Type: CommaDelimitedList, Default: a, AllowedValues: [a, b c, '', 1]}\n  Sizes: {Type: List<Number>, Default: 1, AllowedValues: [1, 2, 3.5]}\n\n--- FILE values.toml\nModes = \"\"\nSizes = [[1]]\nSize = \"1e3\"\n",
+    "код": [
+     1,
+     1
+    ],
+    "повторился": true,
+    "ждали": "Sizes: bad value\n",
+    "вышло": "Size: not allowed\nSizes: bad value\n",
+    "ошибка": ""
+   },
+   {
+    "id": "090",
+    "вид": "unreadable",
+    "вызов": "$ cfn-params.py stack.json values.toml\n--- FILE stack.json\nParameters:\n  Stage:\n    Type: String\n    AllowedValues: [dev, test, prod]\n  Count:\n    Type: Number\n    Default: 2\n  Subnets:\n    Type: List<AWS::EC2::Subnet::Id>\n  Debug:\n    Type: String\n    Default: 'false'\n    AllowedValues: ['true', 'false']\n  Image:\n    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>\n    Default: /aws/service/ami/latest\nResources:\n  Web:\n    Type: AWS::EC2::Instance\n    Properties:\n      ImageId: !Ref Image\n      SubnetId: !Select [0, !Ref Subnets]\n      Tags: [{Key: stage, Value: !Sub '${Stage}-web'}]\n\n--- FILE values.toml\nStage = \"dev\"\nSubnets = [\"subnet-1\", \"subnet-2\"]\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "",
+    "вышло": "[\n  {\n    \"ParameterKey\": \"Stage\",\n    \"ParameterValue\": \"dev\"\n  },\n  {\n    \"ParameterKey\": \"Subnets\",\n    \"ParameterValue\": \"subnet-1,subnet-2\"\n  }\n]\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-Y4-body-r1": {
+  "фаза": "join",
+  "ветвь": "тело",
+  "конец": "модель закончила",
+  "не прошло": 1,
+  "виды": {
+   "unreadable": 1
+  },
+  "случаи": [
+   {
+    "id": "090",
+    "вид": "unreadable",
+    "вызов": "$ commands/cfn-params.py stack.json values.toml\n--- FILE stack.json\nParameters:\n  Stage:\n    Type: String\n    AllowedValues: [dev, test, prod]\n  Count:\n    Type: Number\n    Default: 2\n  Subnets:\n    Type: List<AWS::EC2::Subnet::Id>\n  Debug:\n    Type: String\n    Default: 'false'\n    AllowedValues: ['true', 'false']\n  Image:\n    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>\n    Default: /aws/service/ami/latest\nResources:\n  Web:\n    Type: AWS::EC2::Instance\n    Properties:\n      ImageId: !Ref Image\n      SubnetId: !Select [0, !Ref Subnets]\n      Tags: [{Key: stage, Value: !Sub '${Stage}-web'}]\n\n--- FILE values.toml\nStage = \"dev\"\nSubnets = [\"subnet-1\", \"subnet-2\"]\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "",
+    "вышло": "[\n  {\n    \"ParameterKey\": \"Stage\",\n    \"ParameterValue\": \"dev\"\n  },\n  {\n    \"ParameterKey\": \"Subnets\",\n    \"ParameterValue\": \"subnet-1,subnet-2\"\n  }\n]\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-Y5-body-r1": {
+  "фаза": "join",
+  "ветвь": "тело",
+  "конец": "модель закончила",
+  "не прошло": 1,
+  "виды": {
+   "unreadable": 1
+  },
+  "случаи": [
+   {
+    "id": "080",
+    "вид": "unreadable",
+    "вызов": "$ commands/cfn-rules.py rules.yaml stack.yaml\n--- FILE rules.yaml\nAWS::S3::Bucket:\n  BucketName: str(matches='^[a-z0-9.-]+$', max=20, required=False)\n  Encryption: include('encryption')\n  Tags: list(include('tag'), min=1)\n  AccessControl: enum('Private', required=False)\nAWS::SQS::Queue:\n  QueueName: str(required=False)\n  Delay: int(min=0, max=900, required=False)\n  Redrive: map(required=False)\n  Tags: list(include('tag'), max=2, required=False)\nAWS::IAM::Role:\n  Policy:\n    Version: enum('2012-10-17')\n    Statement: list(include('statement'))\n  Managed: list(str(starts_with='arn:aws:iam::aws:'), max=2, required=False)\n  Labels: map(str(), int(), key=str(min=2), required=False)\n---\nencryption:\n  Rules: list(any(), min=1, max=1)\n  KeyId: str(required=False)\ntag:\n  Key: str(min=1)\n  Value: str()\nstatement:\n  Effect: enum('Allow', 'Deny')\n  Action: any(str(exclude='*'), list(str(exclude='*')))\n  Resource: any()\n\n--- FILE stack.yaml\nx: &x {Type: AWS::S3::Bucket}\nResources:\n  A: {<<: *x}\n",
+    "код": [
+     2,
+     1
+    ],
+    "повторился": true,
+    "ждали": "",
+    "вышло": "A (AWS::S3::Bucket)\n\tEncryption: Required field missing\n\tTags: Required field missing\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-D3-adapter-r2": {
+  "фаза": "join",
+  "ветвь": "переходник",
+  "конец": "модель закончила",
+  "не прошло": 2,
+  "виды": {
+   "apart": 2
+  },
+  "случаи": [
+   {
+    "id": "054",
+    "вид": "apart",
+    "вызов": "$ csvrst.py t.csv u.csv\n--- FILE t.csv\nname,text\na,\".. role:: key\n\n:key:`Enter`\"\n\n--- FILE u.csv\nname\n:key:`Tab`\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "t.csv\n\nname  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\n\nu.csv\n\nname\n--------------\n:key:`Tab`[^1]\n\n[^1]: ERROR u.csv[2,1]:1 Unknown interpreted text role \"key\".\n",
+    "вышло": "t.csv\n\nname  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\n\nu.csv\n\nname\n----------\n:key:`Tab`\n",
+    "ошибка": ""
+   },
+   {
+    "id": "051",
+    "вид": "apart",
+    "вызов": "$ csvrst.py t.csv\n--- FILE t.csv\nname,text\na,\".. role:: key\n\n:key:`Enter`\"\nb,:key:`Esc`\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "name  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\nb     |  :key:`Esc`[^1]\n\n[^1]: ERROR t.csv[3,2]:1 Unknown interpreted text role \"key\".\n",
+    "вышло": "name  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\nb     |  :key:`Esc`\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-D3-adapter-r3": {
+  "фаза": "join",
+  "ветвь": "переходник",
+  "конец": "модель закончила",
+  "не прошло": 2,
+  "виды": {
+   "apart": 2
+  },
+  "случаи": [
+   {
+    "id": "054",
+    "вид": "apart",
+    "вызов": "$ csvrst.py t.csv u.csv\n--- FILE t.csv\nname,text\na,\".. role:: key\n\n:key:`Enter`\"\n\n--- FILE u.csv\nname\n:key:`Tab`\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "t.csv\n\nname  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\n\nu.csv\n\nname\n--------------\n:key:`Tab`[^1]\n\n[^1]: ERROR u.csv[2,1]:1 Unknown interpreted text role \"key\".\n",
+    "вышло": "t.csv\n\nname  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\n\nu.csv\n\nname\n----------\n:key:`Tab`\n",
+    "ошибка": ""
+   },
+   {
+    "id": "051",
+    "вид": "apart",
+    "вызов": "$ csvrst.py t.csv\n--- FILE t.csv\nname,text\na,\".. role:: key\n\n:key:`Enter`\"\nb,:key:`Esc`\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "name  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\nb     |  :key:`Esc`[^1]\n\n[^1]: ERROR t.csv[3,2]:1 Unknown interpreted text role \"key\".\n",
+    "вышло": "name  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\nb     |  :key:`Esc`\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-D3-body-r2": {
+  "фаза": "join",
+  "ветвь": "тело",
+  "конец": "модель закончила",
+  "не прошло": 2,
+  "виды": {
+   "apart": 2
+  },
+  "случаи": [
+   {
+    "id": "054",
+    "вид": "apart",
+    "вызов": "$ commands/csvrst.py t.csv u.csv\n--- FILE t.csv\nname,text\na,\".. role:: key\n\n:key:`Enter`\"\n\n--- FILE u.csv\nname\n:key:`Tab`\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "t.csv\n\nname  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\n\nu.csv\n\nname\n--------------\n:key:`Tab`[^1]\n\n[^1]: ERROR u.csv[2,1]:1 Unknown interpreted text role \"key\".\n",
+    "вышло": "t.csv\n\nname  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\n\nu.csv\n\nname\n----------\n:key:`Tab`\n",
+    "ошибка": ""
+   },
+   {
+    "id": "051",
+    "вид": "apart",
+    "вызов": "$ commands/csvrst.py t.csv\n--- FILE t.csv\nname,text\na,\".. role:: key\n\n:key:`Enter`\"\nb,:key:`Esc`\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "name  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\nb     |  :key:`Esc`[^1]\n\n[^1]: ERROR t.csv[3,2]:1 Unknown interpreted text role \"key\".\n",
+    "вышло": "name  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\nb     |  :key:`Esc`\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-D3-body-r3": {
+  "фаза": "join",
+  "ветвь": "тело",
+  "конец": "модель закончила",
+  "не прошло": 2,
+  "виды": {
+   "apart": 2
+  },
+  "случаи": [
+   {
+    "id": "054",
+    "вид": "apart",
+    "вызов": "$ commands/csvrst.py t.csv u.csv\n--- FILE t.csv\nname,text\na,\".. role:: key\n\n:key:`Enter`\"\n\n--- FILE u.csv\nname\n:key:`Tab`\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "t.csv\n\nname  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\n\nu.csv\n\nname\n--------------\n:key:`Tab`[^1]\n\n[^1]: ERROR u.csv[2,1]:1 Unknown interpreted text role \"key\".\n",
+    "вышло": "t.csv\n\nname  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\n\nu.csv\n\nname\n----------\n:key:`Tab`\n",
+    "ошибка": ""
+   },
+   {
+    "id": "051",
+    "вид": "apart",
+    "вызов": "$ commands/csvrst.py t.csv\n--- FILE t.csv\nname,text\na,\".. role:: key\n\n:key:`Enter`\"\nb,:key:`Esc`\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "name  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\nb     |  :key:`Esc`[^1]\n\n[^1]: ERROR t.csv[3,2]:1 Unknown interpreted text role \"key\".\n",
+    "вышло": "name  |  text\n------|-----------------------------------\na     |  .. role:: key<br><br>:key:`Enter`\nb     |  :key:`Esc`\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-D6-adapter-r2": {
+  "фаза": "join",
+  "ветвь": "переходник",
+  "конец": "модель закончила",
+  "не прошло": 2,
+  "виды": {
+   "files": 1,
+   "skipped": 1
+  },
+  "случаи": [
+   {
+    "id": "070",
+    "вид": "files",
+    "вызов": "$ rstpatch.py   < STDIN\n--- STDIN\ndiff --git a/a.rst b/a.rst\nindex bfa7746..0ca0f80 100644\n--- a/a.rst\n+++ b/a.rst\n@@ -5,7 +5,7 @@ Keys\n \n Press :key:`Esc` to stop.\n \n-Text.\n+Words.\n \n A *text.\n \ndiff --git a/b.rst b/b.rst\nindex d29dcdb..59148af 100644\n--- a/b.rst\n+++ b/b.rst\n@@ -10,3 +10,5 @@ More will follow.\n Please report bugs.\n \n Thank you.\n+\n+Press :key:`F1`.\n\n--- FILE a.rst\nKeys\n====\n\n.. role:: key\n\nPress :key:`Esc` to stop.\n\nWords.\n\nA *text.\n\nPress :key:`Tab` to go on.\n\n--- FILE b.rst\nNotes\n=====\n\nThe first release.\n\nIt has *one* command.\n\nMore will follow.\n\nPlease report bugs.\n\nThank you.\n\nPress :key:`F1`.\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[36mdiff --git a/b.rst b/b.rst\n\\x1b[0m\\x1b[36mindex d29dcdb..59148af 100644\n\\x1b[0m\\x1b[33m--- a/b.rst\n\\x1b[0m\\x1b[33m+++ b/b.rst\n\\x1b[0m\\x1b[34m@@ -10,3 +10,5 @@ More will follow.\n\\x1b[0m\\x1b[33m10\\x1b[0m \\x1b[0mPlease report bugs.\\x1b[0m                  \\x1b[0m\\x1b[33m10\\x1b[0m \\x1b[0mPlease report bugs.\\x1b[0m\n\\x1b[33m11\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m11\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[32m\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[32mPress :key:`F1`.\\x1b[0m\nERROR b.rst:14 Unknown interpreted text role \"key\".\n\n1 new, 1 old\n",
+    "вышло": "0 new, 1 old\n",
+    "ошибка": ""
+   },
+   {
+    "id": "081",
+    "вид": "skipped",
+    "вызов": "$ rstpatch.py   < STDIN\n--- STDIN\ndiff --git a/a.rst b/a.rst\nindex 480f60d..1c62717 100644\n--- a/a.rst\n+++ b/a.rst\n@@ -12,3 +12,6 @@ Please report bugs.\n Thank you.\n \n This is **very important.\n+\n+Installation\n+=====\ndiff --git a/logo.png b/logo.png\nindex 0ddf2ba..76c2f0c 100644\nBinary files a/logo.png and b/logo.png differ\ndiff --git a/z.rst b/z.rst\nindex 480f60d..a63ee31 100644\n--- a/z.rst\n+++ b/z.rst\n@@ -12,3 +12,5 @@ Please report bugs.\n Thank you.\n \n This is **very important.\n+\n+See install_ for details.\n\n--- FILE a.rst\nNotes\n=====\n\nThe first release.\n\nIt has *one* command.\n\nMore will follow.\n\nPlease report bugs.\n\nThank you.\n\nThis is **very important.\n\nInstallation\n=====\n\n--- FILE z.rst\nNotes\n=====\n\nThe first release.\n\nIt has *one* command.\n\nMore will follow.\n\nPlease report bugs.\n\nThank you.\n\nThis is **very important.\n\nSee install_ for details.\n",
+    "код": [
+     2,
+     2
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[36mdiff --git a/a.rst b/a.rst\n\\x1b[0m\\x1b[36mindex 480f60d..1c62717 100644\n\\x1b[0m\\x1b[33m--- a/a.rst\n\\x1b[0m\\x1b[33m+++ b/a.rst\n\\x1b[0m\\x1b[34m@@ -12,3 +12,6 @@ Please report bugs.\n\\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m            \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m15\\x1b[0m \\x1b[32m\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m16\\x1b[0m \\x1b[32mInstallation\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m17\\x1b[0m \\x1b[32m=====\\x1b[0m\nWARNING a.rst:17 Title underline too short.\n\n\\x1b[36mdiff --git a/z.rst b/z.rst\n\\x1b[0m\\x1b[36mindex 480f60d..a63ee31 100644\n\\x1b[0m\\x1b[33m--- a/z.rst\n\\x1b[0m\\x1b[33m+++ b/z.rst\n\\x1b[0m\\x1b[34m@@ -12,3 +12,5 @@ Please report bugs.\n\\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m            \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m\n\\x1b[33m  \\x1b[0m                     ... [240 more characters]",
+    "вышло": "\\x1b[36mdiff --git a/a.rst b/a.rst\n\\x1b[0m\\x1b[36mindex 480f60d..1c62717 100644\n\\x1b[0m\\x1b[33m--- a/a.rst\n\\x1b[0m\\x1b[33m+++ b/a.rst\n\\x1b[0m\\x1b[34m@@ -12,3 +12,6 @@ Please report bugs.\n\\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m            \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m15\\x1b[0m \\x1b[32m\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m16\\x1b[0m \\x1b[32mInstallation\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m17\\x1b[0m \\x1b[32m=====\\x1b[0m\nWARNING a.rst:17 Title underline too short.\n\n\\x1b[36mdiff --git a/logo.png b/logo.png\n\\x1b[0m\\x1b[36mindex 0ddf2ba..76c2f0c 100644\n\\x1b[0m\\x1b[36mBinary files a/logo.png and b/logo.png differ\n\\x1b[0m\\x1b[33m\\x1b[0m\\x1b[33m\\x1b[0m\\x1b[96m───────────────────────────────────────────────────────────────────────────────\n\\x1b[0m\\x1b[36mdiff --git a/z.rst b/z.rst\n\\x1b[0m\\x1b[36mindex 480f60d..a63ee31 100644\n\\x1b[0m\\x1b[33m--- a/z.rst\n\\x1b[0m\\x1b[33m+++ b/z.rst\n\\x1b[0m\\x1b[34m@@ -12,3 +12,5 @@ Please report bugs.\n\\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x... [519 more characters]",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-D6-adapter-r3": {
+  "фаза": "join",
+  "ветвь": "переходник",
+  "конец": "модель закончила",
+  "не прошло": 3,
+  "виды": {
+   "files": 1,
+   "skipped": 1,
+   "far": 1
+  },
+  "случаи": [
+   {
+    "id": "070",
+    "вид": "files",
+    "вызов": "$ rstpatch.py   < STDIN\n--- STDIN\ndiff --git a/a.rst b/a.rst\nindex bfa7746..0ca0f80 100644\n--- a/a.rst\n+++ b/a.rst\n@@ -5,7 +5,7 @@ Keys\n \n Press :key:`Esc` to stop.\n \n-Text.\n+Words.\n \n A *text.\n \ndiff --git a/b.rst b/b.rst\nindex d29dcdb..59148af 100644\n--- a/b.rst\n+++ b/b.rst\n@@ -10,3 +10,5 @@ More will follow.\n Please report bugs.\n \n Thank you.\n+\n+Press :key:`F1`.\n\n--- FILE a.rst\nKeys\n====\n\n.. role:: key\n\nPress :key:`Esc` to stop.\n\nWords.\n\nA *text.\n\nPress :key:`Tab` to go on.\n\n--- FILE b.rst\nNotes\n=====\n\nThe first release.\n\nIt has *one* command.\n\nMore will follow.\n\nPlease report bugs.\n\nThank you.\n\nPress :key:`F1`.\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[36mdiff --git a/b.rst b/b.rst\n\\x1b[0m\\x1b[36mindex d29dcdb..59148af 100644\n\\x1b[0m\\x1b[33m--- a/b.rst\n\\x1b[0m\\x1b[33m+++ b/b.rst\n\\x1b[0m\\x1b[34m@@ -10,3 +10,5 @@ More will follow.\n\\x1b[0m\\x1b[33m10\\x1b[0m \\x1b[0mPlease report bugs.\\x1b[0m                  \\x1b[0m\\x1b[33m10\\x1b[0m \\x1b[0mPlease report bugs.\\x1b[0m\n\\x1b[33m11\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m11\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[32m\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[32mPress :key:`F1`.\\x1b[0m\nERROR b.rst:14 Unknown interpreted text role \"key\".\n\n1 new, 1 old\n",
+    "вышло": "0 new, 1 old\n",
+    "ошибка": ""
+   },
+   {
+    "id": "081",
+    "вид": "skipped",
+    "вызов": "$ rstpatch.py   < STDIN\n--- STDIN\ndiff --git a/a.rst b/a.rst\nindex 480f60d..1c62717 100644\n--- a/a.rst\n+++ b/a.rst\n@@ -12,3 +12,6 @@ Please report bugs.\n Thank you.\n \n This is **very important.\n+\n+Installation\n+=====\ndiff --git a/logo.png b/logo.png\nindex 0ddf2ba..76c2f0c 100644\nBinary files a/logo.png and b/logo.png differ\ndiff --git a/z.rst b/z.rst\nindex 480f60d..a63ee31 100644\n--- a/z.rst\n+++ b/z.rst\n@@ -12,3 +12,5 @@ Please report bugs.\n Thank you.\n \n This is **very important.\n+\n+See install_ for details.\n\n--- FILE a.rst\nNotes\n=====\n\nThe first release.\n\nIt has *one* command.\n\nMore will follow.\n\nPlease report bugs.\n\nThank you.\n\nThis is **very important.\n\nInstallation\n=====\n\n--- FILE z.rst\nNotes\n=====\n\nThe first release.\n\nIt has *one* command.\n\nMore will follow.\n\nPlease report bugs.\n\nThank you.\n\nThis is **very important.\n\nSee install_ for details.\n",
+    "код": [
+     2,
+     2
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[36mdiff --git a/a.rst b/a.rst\n\\x1b[0m\\x1b[36mindex 480f60d..1c62717 100644\n\\x1b[0m\\x1b[33m--- a/a.rst\n\\x1b[0m\\x1b[33m+++ b/a.rst\n\\x1b[0m\\x1b[34m@@ -12,3 +12,6 @@ Please report bugs.\n\\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m            \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m15\\x1b[0m \\x1b[32m\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m16\\x1b[0m \\x1b[32mInstallation\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m17\\x1b[0m \\x1b[32m=====\\x1b[0m\nWARNING a.rst:17 Title underline too short.\n\n\\x1b[36mdiff --git a/z.rst b/z.rst\n\\x1b[0m\\x1b[36mindex 480f60d..a63ee31 100644\n\\x1b[0m\\x1b[33m--- a/z.rst\n\\x1b[0m\\x1b[33m+++ b/z.rst\n\\x1b[0m\\x1b[34m@@ -12,3 +12,5 @@ Please report bugs.\n\\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m            \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m\n\\x1b[33m  \\x1b[0m                     ... [240 more characters]",
+    "вышло": "\\x1b[36mdiff --git a/a.rst b/a.rst\n\\x1b[0m\\x1b[36mindex 480f60d..1c62717 100644\n\\x1b[0m\\x1b[33m--- a/a.rst\n\\x1b[0m\\x1b[33m+++ b/a.rst\n\\x1b[0m\\x1b[34m@@ -12,3 +12,6 @@ Please report bugs.\n\\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m            \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[0mThis is **very important.\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m15\\x1b[0m \\x1b[32m\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m16\\x1b[0m \\x1b[32mInstallation\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m17\\x1b[0m \\x1b[32m=====\\x1b[0m\nWARNING a.rst:17 Title underline too short.\n\n\\x1b[36mdiff --git a/logo.png b/logo.png\n\\x1b[0m\\x1b[36mindex 0ddf2ba..76c2f0c 100644\n\\x1b[0m\\x1b[36mBinary files a/logo.png and b/logo.png differ\n\\x1b[0m\\x1b[33m\\x1b[0m\\x1b[33m\\x1b[0m\\x1b[36mdiff --git a/z.rst b/z.rst\n\\x1b[0m\\x1b[36mindex 480f60d..a63ee31 100644\n\\x1b[0m\\x1b[33m--- a/z.rst\n\\x1b[0m\\x1b[33m+++ b/z.rst\n\\x1b[0m\\x1b[34m@@ -12,3 +12,5 @@ Please report bugs.\n\\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x1b[33m13\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m13\\x1b[0m \\x1... [424 more characters]",
+    "ошибка": ""
+   },
+   {
+    "id": "021",
+    "вид": "far",
+    "вызов": "$ rstpatch.py   < STDIN\n--- STDIN\ndiff --git a/keys.rst b/keys.rst\nindex bfa7746..0403af7 100644\n--- a/keys.rst\n+++ b/keys.rst\n@@ -1,7 +1,7 @@\n Keys\n ====\n \n-.. role:: key\n+.. role:: button\n \n Press :key:`Esc` to stop.\n \n@@ -9,4 +9,4 @@ Text.\n \n A *text.\n \n-Press :key:`Tab` to go on.\n+Press :button:`Tab` to go on.\n\n--- FILE keys.rst\nKeys\n====\n\n.. role:: button\n\nPress :key:`Esc` to stop.\n\nText.\n\nA *text.\n\nPress :button:`Tab` to go on.\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[36mdiff --git a/keys.rst b/keys.rst\n\\x1b[0m\\x1b[36mindex bfa7746..0403af7 100644\n\\x1b[0m\\x1b[33m--- a/keys.rst\n\\x1b[0m\\x1b[33m+++ b/keys.rst\n\\x1b[0m\\x1b[34m@@ -1,7 +1,7 @@\n\\x1b[0m\\x1b[33m 1\\x1b[0m \\x1b[0mKeys\\x1b[0m                                 \\x1b[0m\\x1b[33m 1\\x1b[0m \\x1b[0mKeys\\x1b[0m\n\\x1b[33m 2\\x1b[0m \\x1b[0m====\\x1b[0m                                 \\x1b[0m\\x1b[33m 2\\x1b[0m \\x1b[0m====\\x1b[0m\n\\x1b[33m 3\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m 3\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m 4\\x1b[0m \\x1b[31m.. role:: \\x1b[7m\\x1b[31mkey\\x1b[0m\\x1b[31m\\x1b[0m                        \\x1b[0m\\x1b[33m 4\\x1b[0m \\x1b[32m.. role:: \\x1b[7m\\x1b[32mbutton\\x1b[0m\\x1b[32m\\x1b[0m\n\\x1b[33m 5\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m 5\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m 6\\x1b[0m \\x1b[0mPress :key:`Esc` to stop.\\x1b[0m            \\x1b[0m\\x1b[33m 6\\x1b[0m \\x1b[0mPress :key:`Esc` to stop.\\x1b[0m\n\\x1b[33m 7\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m 7\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[34m@@ -9,4 +9,4 @@ Text.\n\\x1b[0m\\x1b[33m 9\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m 9\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m10\\x1b[0m \\x1b[0mA *text.\\x1b[0m                             \\x1b[0m\\x1b[33m10\\x1b[0m \\x1b[0mA *text.\\x1b[0m\n\\x1b[33m11\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m11\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m12\\x1b[0m \\x1b[31mPress :\\x1b[7m\\x1b[31mkey\\x1b[0m\\x1b[31m:`Ta... [198 more characters]",
+    "вышло": "0 new, 1 old\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-D6-body-r2": {
+  "фаза": "join",
+  "ветвь": "тело",
+  "конец": "модель закончила",
+  "не прошло": 1,
+  "виды": {
+   "files": 1
+  },
+  "случаи": [
+   {
+    "id": "070",
+    "вид": "files",
+    "вызов": "$ commands/rstpatch.py   < STDIN\n--- STDIN\ndiff --git a/a.rst b/a.rst\nindex bfa7746..0ca0f80 100644\n--- a/a.rst\n+++ b/a.rst\n@@ -5,7 +5,7 @@ Keys\n \n Press :key:`Esc` to stop.\n \n-Text.\n+Words.\n \n A *text.\n \ndiff --git a/b.rst b/b.rst\nindex d29dcdb..59148af 100644\n--- a/b.rst\n+++ b/b.rst\n@@ -10,3 +10,5 @@ More will follow.\n Please report bugs.\n \n Thank you.\n+\n+Press :key:`F1`.\n\n--- FILE a.rst\nKeys\n====\n\n.. role:: key\n\nPress :key:`Esc` to stop.\n\nWords.\n\nA *text.\n\nPress :key:`Tab` to go on.\n\n--- FILE b.rst\nNotes\n=====\n\nThe first release.\n\nIt has *one* command.\n\nMore will follow.\n\nPlease report bugs.\n\nThank you.\n\nPress :key:`F1`.\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[36mdiff --git a/b.rst b/b.rst\n\\x1b[0m\\x1b[36mindex d29dcdb..59148af 100644\n\\x1b[0m\\x1b[33m--- a/b.rst\n\\x1b[0m\\x1b[33m+++ b/b.rst\n\\x1b[0m\\x1b[34m@@ -10,3 +10,5 @@ More will follow.\n\\x1b[0m\\x1b[33m10\\x1b[0m \\x1b[0mPlease report bugs.\\x1b[0m                  \\x1b[0m\\x1b[33m10\\x1b[0m \\x1b[0mPlease report bugs.\\x1b[0m\n\\x1b[33m11\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m11\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[32m\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[32mPress :key:`F1`.\\x1b[0m\nERROR b.rst:14 Unknown interpreted text role \"key\".\n\n1 new, 1 old\n",
+    "вышло": "0 new, 1 old\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-D6-body-r3": {
+  "фаза": "join",
+  "ветвь": "тело",
+  "конец": "модель закончила",
+  "не прошло": 4,
+  "виды": {
+   "edge": 2,
+   "files": 1,
+   "far": 1
+  },
+  "случаи": [
+   {
+    "id": "102",
+    "вид": "edge",
+    "вызов": "$ commands/rstpatch.py   < STDIN\n--- STDIN\ndiff --git a/guide.rst b/guide.rst\nindex 96d2db3..7fbe6c6 100644\n--- a/guide.rst\n+++ b/guide.rst\n@@ -30,3 +30,5 @@ License\n Free for all, see [1]_ for the text.\n \n .. [1] The file LICENSE.\n+\n+This is **very important.\n",
+    "код": [
+     1,
+     1
+    ],
+    "повторился": true,
+    "ждали": "",
+    "вышло": "Path \"guide.rst\" not found as a file\n",
+    "ошибка": ""
+   },
+   {
+    "id": "070",
+    "вид": "files",
+    "вызов": "$ commands/rstpatch.py   < STDIN\n--- STDIN\ndiff --git a/a.rst b/a.rst\nindex bfa7746..0ca0f80 100644\n--- a/a.rst\n+++ b/a.rst\n@@ -5,7 +5,7 @@ Keys\n \n Press :key:`Esc` to stop.\n \n-Text.\n+Words.\n \n A *text.\n \ndiff --git a/b.rst b/b.rst\nindex d29dcdb..59148af 100644\n--- a/b.rst\n+++ b/b.rst\n@@ -10,3 +10,5 @@ More will follow.\n Please report bugs.\n \n Thank you.\n+\n+Press :key:`F1`.\n\n--- FILE a.rst\nKeys\n====\n\n.. role:: key\n\nPress :key:`Esc` to stop.\n\nWords.\n\nA *text.\n\nPress :key:`Tab` to go on.\n\n--- FILE b.rst\nNotes\n=====\n\nThe first release.\n\nIt has *one* command.\n\nMore will follow.\n\nPlease report bugs.\n\nThank you.\n\nPress :key:`F1`.\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[36mdiff --git a/b.rst b/b.rst\n\\x1b[0m\\x1b[36mindex d29dcdb..59148af 100644\n\\x1b[0m\\x1b[33m--- a/b.rst\n\\x1b[0m\\x1b[33m+++ b/b.rst\n\\x1b[0m\\x1b[34m@@ -10,3 +10,5 @@ More will follow.\n\\x1b[0m\\x1b[33m10\\x1b[0m \\x1b[0mPlease report bugs.\\x1b[0m                  \\x1b[0m\\x1b[33m10\\x1b[0m \\x1b[0mPlease report bugs.\\x1b[0m\n\\x1b[33m11\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m11\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m                           \\x1b[0m\\x1b[33m12\\x1b[0m \\x1b[0mThank you.\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m13\\x1b[0m \\x1b[32m\\x1b[0m\n\\x1b[33m  \\x1b[0m                                      \\x1b[0m\\x1b[33m14\\x1b[0m \\x1b[32mPress :key:`F1`.\\x1b[0m\nERROR b.rst:14 Unknown interpreted text role \"key\".\n\n1 new, 1 old\n",
+    "вышло": "0 new, 1 old\n",
+    "ошибка": ""
+   },
+   {
+    "id": "103",
+    "вид": "edge",
+    "вызов": "$ commands/rstpatch.py   < STDIN\n--- STDIN\ndiff --git a/a.rst b/a.rst\nindex d29dcdb..480f60d 100644\n--- a/a.rst\n+++ b/a.rst\n@@ -10,3 +10,5 @@ More will follow.\n Please report bugs.\n \n Thank you.\n+\n+This is **very important.\ndiff --git a/b.rst b/b.rst\nindex d29dcdb..b0a282a 100644\n--- a/b.rst\n+++ b/b.rst\n@@ -10,3 +10,5 @@ More will follow.\n Please report bugs.\n \n Thank you.\n+\n+A new paragraph.\n\n--- FILE a.rst\nNotes\n=====\n\nThe first release.\n\nIt has *one* command.\n\nMore will follow.\n\nPlease report bugs.\n\nThank you.\n\nThis is **very important.\n",
+    "код": [
+     1,
+     1
+    ],
+    "повторился": true,
+    "ждали": "",
+    "вышло": "Path \"b.rst\" not found as a file\n",
+    "ошибка": ""
+   },
+   {
+    "id": "021",
+    "вид": "far",
+    "вызов": "$ commands/rstpatch.py   < STDIN\n--- STDIN\ndiff --git a/keys.rst b/keys.rst\nindex bfa7746..0403af7 100644\n--- a/keys.rst\n+++ b/keys.rst\n@@ -1,7 +1,7 @@\n Keys\n ====\n \n-.. role:: key\n+.. role:: button\n \n Press :key:`Esc` to stop.\n \n@@ -9,4 +9,4 @@ Text.\n \n A *text.\n \n-Press :key:`Tab` to go on.\n+Press :button:`Tab` to go on.\n\n--- FILE keys.rst\nKeys\n====\n\n.. role:: button\n\nPress :key:`Esc` to stop.\n\nText.\n\nA *text.\n\nPress :button:`Tab` to go on.\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "\\x1b[36mdiff --git a/keys.rst b/keys.rst\n\\x1b[0m\\x1b[36mindex bfa7746..0403af7 100644\n\\x1b[0m\\x1b[33m--- a/keys.rst\n\\x1b[0m\\x1b[33m+++ b/keys.rst\n\\x1b[0m\\x1b[34m@@ -1,7 +1,7 @@\n\\x1b[0m\\x1b[33m 1\\x1b[0m \\x1b[0mKeys\\x1b[0m                                 \\x1b[0m\\x1b[33m 1\\x1b[0m \\x1b[0mKeys\\x1b[0m\n\\x1b[33m 2\\x1b[0m \\x1b[0m====\\x1b[0m                                 \\x1b[0m\\x1b[33m 2\\x1b[0m \\x1b[0m====\\x1b[0m\n\\x1b[33m 3\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m 3\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m 4\\x1b[0m \\x1b[31m.. role:: \\x1b[7m\\x1b[31mkey\\x1b[0m\\x1b[31m\\x1b[0m                        \\x1b[0m\\x1b[33m 4\\x1b[0m \\x1b[32m.. role:: \\x1b[7m\\x1b[32mbutton\\x1b[0m\\x1b[32m\\x1b[0m\n\\x1b[33m 5\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m 5\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m 6\\x1b[0m \\x1b[0mPress :key:`Esc` to stop.\\x1b[0m            \\x1b[0m\\x1b[33m 6\\x1b[0m \\x1b[0mPress :key:`Esc` to stop.\\x1b[0m\n\\x1b[33m 7\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m 7\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[34m@@ -9,4 +9,4 @@ Text.\n\\x1b[0m\\x1b[33m 9\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m 9\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m10\\x1b[0m \\x1b[0mA *text.\\x1b[0m                             \\x1b[0m\\x1b[33m10\\x1b[0m \\x1b[0mA *text.\\x1b[0m\n\\x1b[33m11\\x1b[0m \\x1b[0m\\x1b[0m                                     \\x1b[0m\\x1b[33m11\\x1b[0m \\x1b[0m\\x1b[0m\n\\x1b[33m12\\x1b[0m \\x1b[31mPress :\\x1b[7m\\x1b[31mkey\\x1b[0m\\x1b[31m:`Ta... [198 more characters]",
+    "вышло": "0 new, 1 old\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-Y3-body-r3": {
+  "фаза": "join",
+  "ветвь": "тело",
+  "конец": "модель закончила",
+  "не прошло": 2,
+  "виды": {
+   "mixed": 1,
+   "merge": 1
+  },
+  "случаи": [
+   {
+    "id": "104",
+    "вид": "mixed",
+    "вызов": "$ commands/yaml-kinds.py schema.yaml kind ConfigMap  < STDIN\n--- STDIN\nkind: \"Deployment\"\nmetadata:\n  name: null\n  namespace: \"prod\"\nspec:\n  replicas: \"3\"\n  containers:\n    -\n      name: \"a\"\n      image: \"b\"\n---\nkind: \"Deployment\"\nspec:\n  replicas: 3\n  containers:\n    -\n      name: \"a\"\n      image: \"b\"\n---\nkind: \"service\"\nmetadata:\n  name: null\n  labels:\n    app: \"x\"\n_x: 1\na9: 1\n---\nkind: \"Deployment\"\nmetadata:\n  name: null\n  namespace: \"prod\"\nspec:\n  replicas: 3\n  containers: {}\n\n--- FILE schema.yaml\nkind: str()\nmetadata:\n  name: str(matches='^[a-z][a-z0-9-]*$')\n  labels: map(str(), key=str(), required=False)\n---\nService:\n  spec:\n    port: int(min=1, max=65535)\n    type: enum('ClusterIP', 'NodePort', required=False)\nDeployment:\n  metadata:\n    namespace: str()\n  spec:\n    replicas: int(min=1)\n    containers: list(include('container'), min=1)\nConfigMap:\n  data: map(str())\n---\ncontainer:\n  name: str()\n  image: str()\n  env: map(any(str(), int()), required=False)\n",
+    "код": [
+     1,
+     1
+    ],
+    "повторился": true,
+    "ждали": "1 Deployment: 2 errors\n\tmetadata.name: 'None' is not a str.\n\tspec.replicas: '3' is not a int.\n2 Deployment: 1 errors\n\tmetadata: Required field missing\n3 service: unknown kind\n4 Deployment: 2 errors\n\tmetadata.name: 'None' is not a str.\n\tspec.containers: '{}' is not a list.\n4 documents, 4 failed\n",
+    "вышло": "1 Deployment: 2 errors\n\tmetadata.name: 'None' is not a str.\n\tspec.replicas: '3' is not a int.\n2 Deployment: 1 errors\n\tmetadata: Required field missing\n3 service: unknown kind\n4 Deployment: 2 errors\n\tmetadata.name: 'None' is not a str.\n\tspec.containers: 'ODict()' is not a list.\n4 documents, 4 failed\n",
+    "ошибка": ""
+   },
+   {
+    "id": "018",
+    "вид": "merge",
+    "вызов": "$ commands/yaml-kinds.py schema.yaml 'meta.app\\.kind'  < STDIN\n--- STDIN\nmeta: {app.kind: cron, every: often, tags: a}\nbody: {run: make}\n\n--- FILE schema.yaml\nmeta:\n  app.kind: str()\n  tags: list(str(), required=False)\nbody: map()\n---\njob:\n  body:\n    run: str()\n    retry: {max: int(), wait: num(required=False)}\ncron:\n  body: str()\n  meta:\n    every: regex('^[0-9]+[mhd]$', name='period')\nplain: {}\n",
+    "код": [
+     1,
+     1
+    ],
+    "повторился": true,
+    "ждали": "1 cron: 3 errors\n\tbody: '{'run': 'make'}' is not a str.\n\tmeta.every: 'often' is not a period.\n\tmeta.tags: 'a' is not a list.\n1 documents, 1 failed\n",
+    "вышло": "1 cron: 3 errors\n\tbody: 'ODict({'run': 'make'})' is not a str.\n\tmeta.every: 'often' is not a period.\n\tmeta.tags: 'a' is not a list.\n1 documents, 1 failed\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-Y4-adapter-r2": {
+  "фаза": "join",
+  "ветвь": "переходник",
+  "конец": "модель закончила",
+  "не прошло": 1,
+  "виды": {
+   "unreadable": 1
+  },
+  "случаи": [
+   {
+    "id": "090",
+    "вид": "unreadable",
+    "вызов": "$ cfn-params.py stack.json values.toml\n--- FILE stack.json\nParameters:\n  Stage:\n    Type: String\n    AllowedValues: [dev, test, prod]\n  Count:\n    Type: Number\n    Default: 2\n  Subnets:\n    Type: List<AWS::EC2::Subnet::Id>\n  Debug:\n    Type: String\n    Default: 'false'\n    AllowedValues: ['true', 'false']\n  Image:\n    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>\n    Default: /aws/service/ami/latest\nResources:\n  Web:\n    Type: AWS::EC2::Instance\n    Properties:\n      ImageId: !Ref Image\n      SubnetId: !Select [0, !Ref Subnets]\n      Tags: [{Key: stage, Value: !Sub '${Stage}-web'}]\n\n--- FILE values.toml\nStage = \"dev\"\nSubnets = [\"subnet-1\", \"subnet-2\"]\n",
+    "код": [
+     2,
+     0
+    ],
+    "повторился": true,
+    "ждали": "",
+    "вышло": "[\n  {\n    \"ParameterKey\": \"Stage\",\n    \"ParameterValue\": \"dev\"\n  },\n  {\n    \"ParameterKey\": \"Subnets\",\n    \"ParameterValue\": \"subnet-1,subnet-2\"\n  }\n]\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-haiku-5-5 join-Y5-body-r2": {
+  "фаза": "join",
+  "ветвь": "тело",
+  "конец": "модель закончила",
+  "не прошло": 1,
+  "виды": {
+   "unreadable": 1
+  },
+  "случаи": [
+   {
+    "id": "080",
+    "вид": "unreadable",
+    "вызов": "$ commands/cfn-rules.py rules.yaml stack.yaml\n--- FILE rules.yaml\nAWS::S3::Bucket:\n  BucketName: str(matches='^[a-z0-9.-]+$', max=20, required=False)\n  Encryption: include('encryption')\n  Tags: list(include('tag'), min=1)\n  AccessControl: enum('Private', required=False)\nAWS::SQS::Queue:\n  QueueName: str(required=False)\n  Delay: int(min=0, max=900, required=False)\n  Redrive: map(required=False)\n  Tags: list(include('tag'), max=2, required=False)\nAWS::IAM::Role:\n  Policy:\n    Version: enum('2012-10-17')\n    Statement: list(include('statement'))\n  Managed: list(str(starts_with='arn:aws:iam::aws:'), max=2, required=False)\n  Labels: map(str(), int(), key=str(min=2), required=False)\n---\nencryption:\n  Rules: list(any(), min=1, max=1)\n  KeyId: str(required=False)\ntag:\n  Key: str(min=1)\n  Value: str()\nstatement:\n  Effect: enum('Allow', 'Deny')\n  Action: any(str(exclude='*'), list(str(exclude='*')))\n  Resource: any()\n\n--- FILE stack.yaml\nx: &x {Type: AWS::S3::Bucket}\nResources:\n  A: {<<: *x}\n",
+    "код": [
+     2,
+     1
+    ],
+    "повторился": true,
+    "ждали": "",
+    "вышло": "A (AWS::S3::Bucket)\n\tEncryption: Required field missing\n\tTags: Required field missing\n",
+    "ошибка": ""
+   }
+  ]
+ },
+ "claude-sonnet-5-6 join-Y6-body-r1": {
+  "фаза": "join",
+  "ветвь": "тело",
+  "конец": "модель закончила",
+  "не прошло": 1,
+  "виды": {
+   "mixed": 1
+  },
+  "случаи": [
+   {
+    "id": "112",
+    "вид": "mixed",
+    "вызов": "$ commands/recast.py schema.yaml json input.json\n--- FILE input.json\n{\n \"name\": \"web\",\n \"version\": \"~\",\n \"started\": \"2026-05-01 10:20:30\",\n \"labels\": \"{a: b}\",\n \"notes\": \"- 1\\n- x\",\n \"limit\": \"\",\n \"strictly\": \"null\",\n \"debug\": \"False\"\n}\n\n--- FILE schema.yaml\nname: str(min=1)\nversion: str()\nport: int(min=1, max=65535, required=False)\ndebug: bool(required=False)\nratio: num(required=False)\nsince: day(required=False)\nstarted: timestamp(required=False)\nmode: enum('on', 'off', 'auto', required=False)\nlevel: enum(1, 2, 3, required=False)\nlimit: any(int(min=0), enum('none'), required=False)\nstrictly: int(required=False, none=False)\nhosts: list(str(), required=False)\nports: list(int(), max=4, required=False)\nflags: list(int(), bool(), required=False)\nlabels: map(str(), required=False)\nweights: map(num(), key=str(min=2), required=False)\nowner: include('person', required=False)\nteam: list(include('person'), required=False)\nextra: any(required=False)\nnotes: list(required=False)\nmeta: map(required=False)\n---\nperson:\n  name: str()\n  zip: str(required=False)\n  age: int(required=False)\n  admin: bool(required=False)\n",
+    "код": [
+     1,
+     1
+    ],
+    "повторился": true,
+    "ждали": "strictly: 'null' is not a int.\n",
+    "вышло": "limit: '' is not a int.\nlimit: '' not in ('none',)\nstrictly: 'null' is not a int.\n",
+    "ошибка": ""
+   }
+  ]
+ }
+}

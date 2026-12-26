@@ -1,0 +1,24 @@
+начало: 2026-12-07T16:45:21Z
+GITHUB_SHA=c85826df21921f33c55573fbd451f41160978f21 GITHUB_RUN_ID=47870220236
+Model name:                              AMD EPYC 7763 64-Core Processor
+132e2e61179de6953466371d70eb8b2bdaa244b22366e4f83fdafe24bc58b10e  experiments/2026-12-07_ORBIT-01/pilot_summary.py
+928d411fa9f45780496e03fe1dfee0c033c272ed463237904ba52a8e585d662f  experiments/2026-12-07_ORBIT-01/choose_hp.py
+3c9cc1b7ff56e34046d904db6f7061a0d73069cdc3a7564863d30922084d70a9  experiments/2026-12-07_ORBIT-01/make_plan.py
+ddb8957274784e7a398aad189565bf8a679fbf331cb2da7db9984986cd3c36c5  experiments/2026-12-07_ORBIT-01/config_pilotA_g500.json
+5ad223ea14a1ef92a6fc57c23b24b493f67286bfec40edb3bfc5d31957757624  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g500_p00/runs_part0of12.json
+32fa13ef5a218b1f178e26f5ff0e6d0c482ab83fae63e1b97e4337e11d1a2192  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g500_p01/runs_part1of12.json
+0ef9aa3dde553b90559dd58e238d305a8e135cff17425fda8404102bc316aa80  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g500_p02/runs_part2of12.json
+b7ef717e8665a5f2ba54145b01325119ce714980dc20c5c91410dc25034b6ac7  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g500_p03/runs_part3of12.json
+1e2fd6a0b99f9cd2167c13d8642da91c6d800fa2511cbf8c54766fb8303277ce  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g500_p04/runs_part4of12.json
+716c99fc73680e283d7be99d3b3db1d3b8e56051a1d85507d40b40c21b85f4db  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g500_p05/runs_part5of12.json
+23e7a9efa5ff9f0ca84930c772959fe6d9d9c7c31a2e906a6671529075389d5d  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g500_p06/runs_part6of12.json
+831d4dd29b12c14174cf9e924b2b41a9893334eb66b021fb8e8361ea5d367854  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g500_p07/runs_part7of12.json
+3d16091e9a8a4a8db5f84d545ef2eb6a00df27ad99f096ea7fef700e3c7a7b2c  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g500_p08/runs_part8of12.json
+7ad88b779c48636ed202fe12d96cfc53dc9090cdb8cd59d399a0184657f94bed  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g500_p09/runs_part9of12.json
+dd2278f0ca55af7bb03c3eecd6a132f94df18cb59cface686b735985cfd50b40  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g500_p10/runs_part10of12.json
+d6717e2afe4e2afc0761b017081923f48087e7f3c9d78c2002e5f0c3efc7f27b  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g500_p11/runs_part11of12.json
+ebcd1263234d30b1fb561ab434f1075ebdbbbaf3b5f7aec40225df222cee0bff  experiments/2026-12-07_ORBIT-01/config_pilotA_g500_r2.json
+e3065d14a95fcf2f6017c33fb8054aa1fee2d4c03ec1b1bcfa1db05b63328c15  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g500_r2_p00/runs_part0of3.json
+db4eb2b74309c842626f4ce6ad3f46e8cfe38732189d193b2ced35eb949fdfbd  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g500_r2_p01/runs_part1of3.json
+27fdf9b687865271fa90cc0e7b7e2760d314b5322e578305958660b829698bef  /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g500_r2_p02/runs_part2of3.json
+конец: 2026-12-07T16:45:21Z

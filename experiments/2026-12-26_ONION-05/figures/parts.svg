@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 750" width="1080" height="750" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" role="img" aria-label="Своего кода в клоне меньше шестой части, остальное — общие куски"><rect width="1080" height="750" fill="#ffffff"/>
+<text x="24.0" y="36.0" font-size="21" fill="#191919" font-weight="600" text-anchor="start">Своего кода в клоне меньше шестой части, остальное — общие куски</text>
+<text x="24.0" y="60.0" font-size="14" fill="#666666" font-weight="400" text-anchor="start">строки кода по источникам; пакеты — по списку Cargo.lock, в нём есть и нужные только для сборки</text>
+<rect x="24" y="80" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="42.0" y="91.0" font-size="13" fill="#191919" font-weight="400" text-anchor="start">свой код</text>
+<rect x="118.8" y="80" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="136.8" y="91.0" font-size="13" fill="#191919" font-weight="400" text-anchor="start">общая библиотека издателя</text>
+<rect x="342.8" y="80" width="12" height="12" rx="3" fill="#00b894"/>
+<text x="360.8" y="91.0" font-size="13" fill="#191919" font-weight="400" text-anchor="start">куски других его программ</text>
+<rect x="566.8" y="80" width="12" height="12" rx="3" fill="#f2a600"/>
+<text x="584.8" y="91.0" font-size="13" fill="#191919" font-weight="400" text-anchor="start">пакеты других авторов</text>
+<line x1="210.0" x2="210.0" y1="124" y2="704" stroke="#e4e4e4" stroke-width="1"/>
+<text x="210.0" y="722.0" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">0</text>
+<line x1="312.9" x2="312.9" y1="124" y2="704" stroke="#e4e4e4" stroke-width="1"/>
+<text x="312.9" y="722.0" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">1</text>
+<line x1="415.7" x2="415.7" y1="124" y2="704" stroke="#e4e4e4" stroke-width="1"/>
+<text x="415.7" y="722.0" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">2</text>
+<line x1="518.6" x2="518.6" y1="124" y2="704" stroke="#e4e4e4" stroke-width="1"/>
+<text x="518.6" y="722.0" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">3</text>
+<line x1="621.4" x2="621.4" y1="124" y2="704" stroke="#e4e4e4" stroke-width="1"/>
+<text x="621.4" y="722.0" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">4</text>
+<line x1="724.3" x2="724.3" y1="124" y2="704" stroke="#e4e4e4" stroke-width="1"/>
+<text x="724.3" y="722.0" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">5</text>
+<line x1="827.1" x2="827.1" y1="124" y2="704" stroke="#e4e4e4" stroke-width="1"/>
+<text x="827.1" y="722.0" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">6</text>
+<line x1="930.0" x2="930.0" y1="124" y2="704" stroke="#e4e4e4" stroke-width="1"/>
+<text x="930.0" y="722.0" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">7</text>
+<text x="930.0" y="742.0" font-size="12" fill="#666666" font-weight="400" text-anchor="end">миллионы строк кода</text>
+<text x="200.0" y="146.0" font-size="13" fill="#191919" font-weight="600" text-anchor="end">vectorcraft · Illustrator</text>
+<rect x="211.0" y="132" width="97.7" height="18" rx="3" fill="#257de0"><title>vectorcraft: 0,97 млн строк, 14,6 %</title></rect>
+<text x="259.8" y="145.5" font-size="11.5" fill="#ffffff" font-weight="400" text-anchor="middle">15 %</text>
+<rect x="310.7" y="132" width="114.6" height="18" rx="3" fill="#f47230"><title>vectorcraft: 1,13 млн строк, 17,0 %</title></rect>
+<text x="367.9" y="145.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">17 %</text>
+<rect x="427.2" y="132" width="466.3" height="18" rx="3" fill="#f2a600"><title>vectorcraft: 4,55 млн строк, 68,4 %</title></rect>
+<text x="660.4" y="145.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">68 %</text>
+<text x="902.5" y="146.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">6,7 млн</text>
+<text x="200.0" y="172.0" font-size="13" fill="#191919" font-weight="600" text-anchor="end">photocraft · Photoshop</text>
+<rect x="211.0" y="158" width="49.2" height="18" rx="3" fill="#257de0"><title>photocraft: 0,50 млн строк, 8,6 %</title></rect>
+<text x="235.6" y="171.5" font-size="11.5" fill="#ffffff" font-weight="400" text-anchor="middle">9 %</text>
+<rect x="262.2" y="158" width="101.3" height="18" rx="3" fill="#f47230"><title>photocraft: 1,00 млн строк, 17,3 %</title></rect>
+<text x="312.8" y="171.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">17 %</text>
+<rect x="365.5" y="158" width="439.0" height="18" rx="3" fill="#f2a600"><title>photocraft: 4,29 млн строк, 74,1 %</title></rect>
+<text x="585.0" y="171.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">74 %</text>
+<text x="813.5" y="172.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">5,8 млн</text>
+<text x="200.0" y="198.0" font-size="13" fill="#191919" font-weight="600" text-anchor="end">effectcraft · After Effects</text>
+<rect x="211.0" y="184" width="31.3" height="18" rx="3" fill="#257de0"><title>effectcraft: 0,32 млн строк, 6,6 %</title></rect>
+<rect x="244.3" y="184" width="68.6" height="18" rx="3" fill="#f47230"><title>effectcraft: 0,69 млн строк, 14,0 %</title></rect>
+<text x="278.6" y="197.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">14 %</text>
+<rect x="314.9" y="184" width="1.1" height="18" rx="3" fill="#00b894"><title>effectcraft: 0,03 млн строк, 0,6 %</title></rect>
+<rect x="318.0" y="184" width="394.8" height="18" rx="3" fill="#f2a600"><title>effectcraft: 3,86 млн строк, 78,8 %</title></rect>
+<text x="515.4" y="197.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">79 %</text>
+<text x="721.8" y="198.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">4,9 млн</text>
+<text x="200.0" y="224.0" font-size="13" fill="#191919" font-weight="600" text-anchor="end">designcraft · InDesign</text>
+<rect x="211.0" y="210" width="26.8" height="18" rx="3" fill="#257de0"><title>designcraft: 0,28 млн строк, 5,6 %</title></rect>
+<rect x="239.8" y="210" width="79.0" height="18" rx="3" fill="#f47230"><title>designcraft: 0,79 млн строк, 15,9 %</title></rect>
+<text x="279.3" y="223.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">16 %</text>
+<rect x="320.9" y="210" width="398.7" height="18" rx="3" fill="#f2a600"><title>designcraft: 3,90 млн строк, 78,5 %</title></rect>
+<text x="520.2" y="223.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">78 %</text>
+<text x="728.6" y="224.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">5,0 млн</text>
+<text x="200.0" y="250.0" font-size="13" fill="#191919" font-weight="400" text-anchor="end">figcraft</text>
+<rect x="211.0" y="236" width="26.2" height="18" rx="3" fill="#257de0"><title>figcraft: 0,27 млн строк, 5,5 %</title></rect>
+<rect x="239.2" y="236" width="74.3" height="18" rx="3" fill="#f47230"><title>figcraft: 0,74 млн строк, 14,9 %</title></rect>
+<text x="276.4" y="249.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">15 %</text>
+<rect x="315.5" y="236" width="406.1" height="18" rx="3" fill="#f2a600"><title>figcraft: 3,97 млн строк, 79,6 %</title></rect>
+<text x="518.6" y="249.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">80 %</text>
+<text x="730.6" y="250.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">5,0 млн</text>
+<text x="200.0" y="276.0" font-size="13" fill="#191919" font-weight="600" text-anchor="end">lightcraft · Lightroom</text>
+<rect x="211.0" y="262" width="24.9" height="18" rx="3" fill="#257de0"><title>lightcraft: 0,26 млн строк, 4,7 %</title></rect>
+<rect x="237.9" y="262" width="85.0" height="18" rx="3" fill="#f47230"><title>lightcraft: 0,85 млн строк, 15,2 %</title></rect>
+<text x="280.4" y="275.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">15 %</text>
+<rect x="324.9" y="262" width="455.6" height="18" rx="3" fill="#f2a600"><title>lightcraft: 4,45 млн строк, 80,1 %</title></rect>
+<text x="552.7" y="275.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">80 %</text>
+<text x="789.5" y="276.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">5,6 млн</text>
+<text x="200.0" y="302.0" font-size="13" fill="#191919" font-weight="600" text-anchor="end">pdfcraft · Acrobat</text>
+<rect x="211.0" y="288" width="22.3" height="18" rx="3" fill="#257de0"><title>pdfcraft: 0,24 млн строк, 4,5 %</title></rect>
+<rect x="235.3" y="288" width="82.3" height="18" rx="3" fill="#f47230"><title>pdfcraft: 0,82 млн строк, 15,4 %</title></rect>
+<text x="276.5" y="301.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">15 %</text>
+<rect x="319.6" y="288" width="435.7" height="18" rx="3" fill="#f2a600"><title>pdfcraft: 4,26 млн строк, 80,1 %</title></rect>
+<text x="537.5" y="301.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">80 %</text>
+<text x="764.3" y="302.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">5,3 млн</text>
+<text x="200.0" y="328.0" font-size="13" fill="#191919" font-weight="400" text-anchor="end">cadcraft</text>
+<rect x="211.0" y="314" width="19.7" height="18" rx="3" fill="#257de0"><title>cadcraft: 0,21 млн строк, 4,4 %</title></rect>
+<rect x="232.7" y="314" width="47.6" height="18" rx="3" fill="#f47230"><title>cadcraft: 0,48 млн строк, 10,0 %</title></rect>
+<text x="256.5" y="327.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">10 %</text>
+<rect x="282.3" y="314" width="422.8" height="18" rx="3" fill="#f2a600"><title>cadcraft: 4,13 млн строк, 85,6 %</title></rect>
+<text x="493.7" y="327.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">86 %</text>
+<text x="714.1" y="328.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">4,8 млн</text>
+<text x="200.0" y="354.0" font-size="13" fill="#191919" font-weight="600" text-anchor="end">filmcraft · Premiere</text>
+<rect x="211.0" y="340" width="18.0" height="18" rx="3" fill="#257de0"><title>filmcraft: 0,19 млн строк, 3,9 %</title></rect>
+<rect x="231.0" y="340" width="95.0" height="18" rx="3" fill="#f47230"><title>filmcraft: 0,94 млн строк, 18,8 %</title></rect>
+<text x="278.6" y="353.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">19 %</text>
+<rect x="328.1" y="340" width="398.1" height="18" rx="3" fill="#f2a600"><title>filmcraft: 3,89 млн строк, 77,4 %</title></rect>
+<text x="527.1" y="353.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">77 %</text>
+<text x="735.2" y="354.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">5,0 млн</text>
+<text x="200.0" y="380.0" font-size="13" fill="#191919" font-weight="400" text-anchor="end">wordcraft</text>
+<rect x="211.0" y="366" width="16.9" height="18" rx="3" fill="#257de0"><title>wordcraft: 0,18 млн строк, 3,7 %</title></rect>
+<rect x="229.9" y="366" width="91.8" height="18" rx="3" fill="#f47230"><title>wordcraft: 0,91 млн строк, 18,2 %</title></rect>
+<text x="275.8" y="379.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">18 %</text>
+<rect x="323.7" y="366" width="401.0" height="18" rx="3" fill="#f2a600"><title>wordcraft: 3,92 млн строк, 78,1 %</title></rect>
+<text x="524.2" y="379.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">78 %</text>
+<text x="733.7" y="380.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">5,0 млн</text>
+<text x="200.0" y="406.0" font-size="13" fill="#191919" font-weight="400" text-anchor="end">gridcraft</text>
+<rect x="211.0" y="392" width="16.9" height="18" rx="3" fill="#257de0"><title>gridcraft: 0,18 млн строк, 4,6 %</title></rect>
+<rect x="229.9" y="392" width="48.0" height="18" rx="3" fill="#f47230"><title>gridcraft: 0,49 млн строк, 12,2 %</title></rect>
+<text x="253.9" y="405.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">12 %</text>
+<rect x="279.9" y="392" width="338.2" height="18" rx="3" fill="#f2a600"><title>gridcraft: 3,31 млн строк, 83,2 %</title></rect>
+<text x="449.0" y="405.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">83 %</text>
+<text x="627.1" y="406.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">4,0 млн</text>
+<text x="200.0" y="432.0" font-size="13" fill="#191919" font-weight="400" text-anchor="end">craft-anything</text>
+<rect x="211.0" y="418" width="15.2" height="18" rx="3" fill="#257de0"><title>craft-anything: 0,17 млн строк, 3,4 %</title></rect>
+<rect x="228.2" y="418" width="33.8" height="18" rx="3" fill="#f47230"><title>craft-anything: 0,35 млн строк, 7,1 %</title></rect>
+<rect x="264.6" y="418" width="450.0" height="18" rx="3" fill="#f2a600"><title>craft-anything: 4,39 млн строк, 89,4 %</title></rect>
+<text x="489.6" y="431.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">89 %</text>
+<text x="723.6" y="432.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">4,9 млн</text>
+<text x="200.0" y="458.0" font-size="13" fill="#191919" font-weight="400" text-anchor="end">texturecraft</text>
+<rect x="211.0" y="444" width="13.5" height="18" rx="3" fill="#257de0"><title>texturecraft: 0,15 млн строк, 3,1 %</title></rect>
+<rect x="226.5" y="444" width="82.2" height="18" rx="3" fill="#f47230"><title>texturecraft: 0,82 млн строк, 16,8 %</title></rect>
+<text x="267.6" y="457.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">17 %</text>
+<rect x="310.7" y="444" width="399.9" height="18" rx="3" fill="#f2a600"><title>texturecraft: 3,91 млн строк, 80,1 %</title></rect>
+<text x="510.6" y="457.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">80 %</text>
+<text x="719.5" y="458.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">4,9 млн</text>
+<text x="200.0" y="484.0" font-size="13" fill="#191919" font-weight="400" text-anchor="end">soundcraft</text>
+<rect x="211.0" y="470" width="13.3" height="18" rx="3" fill="#257de0"><title>soundcraft: 0,15 млн строк, 3,5 %</title></rect>
+<rect x="226.3" y="470" width="56.8" height="18" rx="3" fill="#f47230"><title>soundcraft: 0,57 млн строк, 13,5 %</title></rect>
+<text x="254.7" y="483.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">14 %</text>
+<rect x="285.1" y="470" width="358.9" height="18" rx="3" fill="#f2a600"><title>soundcraft: 3,51 млн строк, 83,0 %</title></rect>
+<text x="464.6" y="483.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">83 %</text>
+<text x="653.0" y="484.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">4,2 млн</text>
+<text x="200.0" y="510.0" font-size="13" fill="#191919" font-weight="400" text-anchor="end">anicraft</text>
+<rect x="211.0" y="496" width="11.6" height="18" rx="3" fill="#257de0"><title>anicraft: 0,13 млн строк, 3,1 %</title></rect>
+<rect x="224.6" y="496" width="56.9" height="18" rx="3" fill="#f47230"><title>anicraft: 0,57 млн строк, 13,5 %</title></rect>
+<text x="253.0" y="509.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">14 %</text>
+<rect x="283.5" y="496" width="360.6" height="18" rx="3" fill="#f2a600"><title>anicraft: 3,52 млн строк, 83,3 %</title></rect>
+<text x="463.8" y="509.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">83 %</text>
+<text x="653.1" y="510.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">4,2 млн</text>
+<text x="200.0" y="536.0" font-size="13" fill="#191919" font-weight="400" text-anchor="end">materialcraft</text>
+<rect x="211.0" y="522" width="8.3" height="18" rx="3" fill="#257de0"><title>materialcraft: 0,10 млн строк, 2,3 %</title></rect>
+<rect x="221.3" y="522" width="57.2" height="18" rx="3" fill="#f47230"><title>materialcraft: 0,58 млн строк, 13,3 %</title></rect>
+<text x="249.9" y="535.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">13 %</text>
+<rect x="280.5" y="522" width="372.4" height="18" rx="3" fill="#f2a600"><title>materialcraft: 3,64 млн строк, 84,3 %</title></rect>
+<text x="466.7" y="535.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">84 %</text>
+<text x="661.9" y="536.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">4,3 млн</text>
+<text x="200.0" y="562.0" font-size="13" fill="#191919" font-weight="400" text-anchor="end">deckcraft</text>
+<rect x="211.0" y="548" width="7.7" height="18" rx="3" fill="#257de0"><title>deckcraft: 0,09 млн строк, 2,1 %</title></rect>
+<rect x="220.7" y="548" width="67.5" height="18" rx="3" fill="#f47230"><title>deckcraft: 0,68 млн строк, 15,2 %</title></rect>
+<text x="254.4" y="561.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">15 %</text>
+<rect x="290.7" y="548" width="375.6" height="18" rx="3" fill="#f2a600"><title>deckcraft: 3,67 млн строк, 82,6 %</title></rect>
+<text x="478.5" y="561.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">83 %</text>
+<text x="675.3" y="562.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">4,4 млн</text>
+<text x="200.0" y="588.0" font-size="13" fill="#191919" font-weight="400" text-anchor="end">loopcraft</text>
+<rect x="211.0" y="574" width="4.9" height="18" rx="3" fill="#257de0"><title>loopcraft: 0,07 млн строк, 1,6 %</title></rect>
+<rect x="217.9" y="574" width="79.3" height="18" rx="3" fill="#f47230"><title>loopcraft: 0,79 млн строк, 18,7 %</title></rect>
+<text x="257.5" y="587.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">19 %</text>
+<rect x="299.1" y="574" width="343.8" height="18" rx="3" fill="#f2a600"><title>loopcraft: 3,36 млн строк, 79,7 %</title></rect>
+<text x="471.1" y="587.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">80 %</text>
+<text x="652.0" y="588.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">4,2 млн</text>
+<text x="200.0" y="614.0" font-size="13" fill="#191919" font-weight="400" text-anchor="end">stencilcraft</text>
+<rect x="211.0" y="600" width="4.9" height="18" rx="3" fill="#257de0"><title>stencilcraft: 0,07 млн строк, 1,4 %</title></rect>
+<rect x="217.9" y="600" width="71.2" height="18" rx="3" fill="#f47230"><title>stencilcraft: 0,71 млн строк, 14,9 %</title></rect>
+<text x="253.5" y="613.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">15 %</text>
+<rect x="291.1" y="600" width="19.7" height="18" rx="3" fill="#00b894"><title>stencilcraft: 0,21 млн строк, 4,4 %</title></rect>
+<rect x="312.8" y="600" width="387.5" height="18" rx="3" fill="#f2a600"><title>stencilcraft: 3,79 млн строк, 79,3 %</title></rect>
+<text x="506.5" y="613.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">79 %</text>
+<text x="709.2" y="614.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">4,8 млн</text>
+<text x="200.0" y="640.0" font-size="13" fill="#191919" font-weight="400" text-anchor="end">boxcraft</text>
+<rect x="211.0" y="626" width="3.9" height="18" rx="3" fill="#257de0"><title>boxcraft: 0,06 млн строк, 1,5 %</title></rect>
+<rect x="216.9" y="626" width="44.6" height="18" rx="3" fill="#f47230"><title>boxcraft: 0,45 млн строк, 11,9 %</title></rect>
+<text x="239.2" y="639.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">12 %</text>
+<rect x="263.5" y="626" width="338.1" height="18" rx="3" fill="#f2a600"><title>boxcraft: 3,31 млн строк, 86,6 %</title></rect>
+<text x="432.5" y="639.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">87 %</text>
+<text x="610.6" y="640.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">3,8 млн</text>
+<text x="200.0" y="666.0" font-size="13" fill="#191919" font-weight="400" text-anchor="end">craft-launcher</text>
+<rect x="211.0" y="652" width="3.6" height="18" rx="3" fill="#257de0"><title>craft-launcher: 0,05 млн строк, 1,3 %</title></rect>
+<rect x="216.6" y="652" width="39.6" height="18" rx="3" fill="#f47230"><title>craft-launcher: 0,40 млн строк, 10,1 %</title></rect>
+<text x="236.4" y="665.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">10 %</text>
+<rect x="258.2" y="652" width="364.8" height="18" rx="3" fill="#f2a600"><title>craft-launcher: 3,57 млн строк, 88,6 %</title></rect>
+<text x="440.6" y="665.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">89 %</text>
+<text x="632.0" y="666.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">4,0 млн</text>
+<text x="200.0" y="692.0" font-size="13" fill="#191919" font-weight="400" text-anchor="end">fontcraft</text>
+<rect x="211.0" y="678" width="1.9" height="18" rx="3" fill="#257de0"><title>fontcraft: 0,04 млн строк, 0,8 %</title></rect>
+<rect x="214.9" y="678" width="81.6" height="18" rx="3" fill="#f47230"><title>fontcraft: 0,81 млн строк, 18,3 %</title></rect>
+<text x="255.7" y="691.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">18 %</text>
+<rect x="298.5" y="678" width="368.0" height="18" rx="3" fill="#f2a600"><title>fontcraft: 3,60 млн строк, 80,9 %</title></rect>
+<text x="482.5" y="691.5" font-size="11.5" fill="#191919" font-weight="400" text-anchor="middle">81 %</text>
+<text x="675.5" y="692.0" font-size="12" fill="#666666" font-weight="400" text-anchor="start">4,4 млн</text>
+</svg>

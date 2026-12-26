@@ -1,0 +1,8 @@
+начало: 2026-12-25T14:48:19Z
+GITHUB_SHA=bfc5ec4204267a3c2c02f5ca3279af81d6c36a85 GITHUB_RUN_ID=51802059601
+git version 2.56.1
+Python 3.13.18
+2d48b07c3d2e5318edabd0afc9854e86f2524f681f0ae5f999ccb81981ee73c8  hist.py
+76a720f43792a5a8dedbfa7d4d3693b4eb81bb2da5aea47f16e81cbcee04bb41  run_shard.py
+49daea7b0c2eb5f2b7ffb8834da911e3dd4af081fff0ebd190eccf2f63801efe  run_noc.py
+5c1231ff6aa75178a91b7e9b68efba484150ea3c91818a257eec8bc1ea774398  noc.json

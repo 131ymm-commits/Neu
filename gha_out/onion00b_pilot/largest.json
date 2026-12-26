@@ -1,0 +1,1232 @@
+{
+"правки": [
+{
+"род": "android",
+"программа": "org.thosp.yourlocalweather",
+"правка": 78,
+"строк_в_правке": 7069,
+"путь": "app/src/main/java/org/thosp/yourlocalweather/ui/screens/GraphsScreen.kt",
+"строк_в_файле": 919,
+"размер_программы": 26886
+},
+{
+"род": "cli",
+"программа": "fend",
+"правка": 15,
+"строк_в_правке": 800,
+"путь": "core/src/num/continued_fraction.rs",
+"строк_в_файле": 795,
+"размер_программы": 13723
+},
+{
+"род": "cli",
+"программа": "biodiff",
+"правка": 65,
+"строк_в_правке": 847,
+"путь": "biodiff-align/src/lib.rs",
+"строк_в_файле": 653,
+"размер_программы": 6968
+},
+{
+"род": "cli",
+"программа": "fend",
+"правка": 257,
+"строк_в_правке": 565,
+"путь": "core/src/num/biguint.rs",
+"строк_в_файле": 565,
+"размер_программы": 13723
+},
+{
+"род": "android",
+"программа": "org.thosp.yourlocalweather",
+"правка": 49,
+"строк_в_правке": 757,
+"путь": "app/src/main/java/org/thosp/yourlocalweather/widget/glance/ExtLocationWithForecastGraphGlanceWidget.kt",
+"строк_в_файле": 523,
+"размер_программы": 26886
+},
+{
+"род": "android",
+"программа": "com.ominous.quickweather",
+"правка": 22,
+"строк_в_правке": 1538,
+"путь": "app/src/main/java/com/ominous/quickweather/util/DialogHelper.java",
+"строк_в_файле": 504,
+"размер_программы": 9766
+},
+{
+"род": "cli",
+"программа": "bcal",
+"правка": 7,
+"строк_в_правке": 443,
+"путь": "src/bcal.c",
+"строк_в_файле": 443,
+"размер_программы": 2179
+},
+{
+"род": "android",
+"программа": "de.kaffeemitkoffein.tinyweatherforecastgermany",
+"правка": 12,
+"строк_в_правке": 1977,
+"путь": "app/src/main/java/de/kaffeemitkoffein/tinyweatherforecastgermany/WeatherSyncAdapter.java",
+"строк_в_файле": 423,
+"размер_программы": 29198
+},
+{
+"род": "android",
+"программа": "org.thosp.yourlocalweather",
+"правка": 50,
+"строк_в_правке": 1829,
+"путь": "app/src/main/java/org/thosp/yourlocalweather/widget/glance/GlanceWidgetComponents.kt",
+"строк_в_файле": 364,
+"размер_программы": 26886
+},
+{
+"род": "android",
+"программа": "org.thosp.yourlocalweather",
+"правка": 43,
+"строк_в_правке": 1729,
+"путь": "app/src/main/java/org/thosp/yourlocalweather/GraphsActivity.java",
+"строк_в_файле": 358,
+"размер_программы": 26886
+},
+{
+"род": "cli",
+"программа": "bcal",
+"правка": 35,
+"строк_в_правке": 310,
+"путь": "test.py",
+"строк_в_файле": 310,
+"размер_программы": 2179
+},
+{
+"род": "android",
+"программа": "de.kaffeemitkoffein.tinyweatherforecastgermany",
+"правка": 89,
+"строк_в_правке": 890,
+"путь": "app/src/main/java/de/kaffeemitkoffein/tinyweatherforecastgermany/WeatherSettings.java",
+"строк_в_файле": 306,
+"размер_программы": 29198
+},
+{
+"род": "cli",
+"программа": "bcal",
+"правка": 10,
+"строк_в_правке": 304,
+"путь": "src/bcal.c",
+"строк_в_файле": 304,
+"размер_программы": 2179
+},
+{
+"род": "cli",
+"программа": "hexyl",
+"правка": 13,
+"строк_в_правке": 305,
+"путь": "src/colors.rs",
+"строк_в_файле": 303,
+"размер_программы": 1710
+},
+{
+"род": "cli",
+"программа": "hexyl",
+"правка": 10,
+"строк_в_правке": 287,
+"путь": "src/lib.rs",
+"строк_в_файле": 282,
+"размер_программы": 1710
+},
+{
+"род": "android",
+"программа": "foss.cnugteren.nlweer",
+"правка": 44,
+"строк_в_правке": 399,
+"путь": "app/src/main/java/foss/cnugteren/nlweer/MainActivity.kt",
+"строк_в_файле": 270,
+"размер_программы": 1518
+},
+{
+"род": "cli",
+"программа": "hexyl",
+"правка": 24,
+"строк_в_правке": 283,
+"путь": "src/main.rs",
+"строк_в_файле": 265,
+"размер_программы": 1710
+},
+{
+"род": "cli",
+"программа": "bcal",
+"правка": 33,
+"строк_в_правке": 245,
+"путь": "src/bcal.c",
+"строк_в_файле": 245,
+"размер_программы": 2179
+},
+{
+"род": "android",
+"программа": "foss.cnugteren.nlweer",
+"правка": 25,
+"строк_в_правке": 262,
+"путь": "app/src/main/java/foss/cnugteren/nlweer/ui/fragments/KnmiSixDayForecastFragment.kt",
+"строк_в_файле": 237,
+"размер_программы": 1518
+},
+{
+"род": "android",
+"программа": "com.ominous.quickweather",
+"правка": 0,
+"строк_в_правке": 598,
+"путь": "app/src/main/java/com/ominous/quickweather/dialog/LegendDialog.java",
+"строк_в_файле": 214,
+"размер_программы": 9766
+},
+{
+"род": "cli",
+"программа": "fend",
+"правка": 140,
+"строк_в_правке": 578,
+"путь": "core/src/num/unit.rs",
+"строк_в_файле": 203,
+"размер_программы": 13723
+},
+{
+"род": "cli",
+"программа": "bcal",
+"правка": 30,
+"строк_в_правке": 197,
+"путь": "test.py",
+"строк_в_файле": 197,
+"размер_программы": 2179
+},
+{
+"род": "android",
+"программа": "com.cyb3rko.flashdim",
+"правка": 63,
+"строк_в_правке": 199,
+"путь": "app/src/main/kotlin/com/cyb3rko/flashdim/quicksettings/SettingsTile.kt",
+"строк_в_файле": 196,
+"размер_программы": 1760
+},
+{
+"род": "android",
+"программа": "com.ominous.quickweather",
+"правка": 17,
+"строк_в_правке": 530,
+"путь": "app/src/main/java/com/ominous/quickweather/activity/BaseActivity.java",
+"строк_в_файле": 189,
+"размер_программы": 9766
+},
+{
+"род": "android",
+"программа": "com.ominous.quickweather",
+"правка": 29,
+"строк_в_правке": 1020,
+"путь": "app/src/main/java/com/ominous/quickweather/view/WeatherMapView.java",
+"строк_в_файле": 175,
+"размер_программы": 9766
+},
+{
+"род": "android",
+"программа": "de.kaffeemitkoffein.tinyweatherforecastgermany",
+"правка": 136,
+"строк_в_правке": 241,
+"путь": "app/src/main/java/de/kaffeemitkoffein/tinyweatherforecastgermany/WeatherWarningActivity.java",
+"строк_в_файле": 173,
+"размер_программы": 29198
+},
+{
+"род": "android",
+"программа": "com.ominous.quickweather",
+"правка": 1,
+"строк_в_правке": 544,
+"путь": "app/src/main/java/com/ominous/quickweather/view/WeatherCardRecyclerView.java",
+"строк_в_файле": 148,
+"размер_программы": 9766
+},
+{
+"род": "cli",
+"программа": "subnetcalc",
+"правка": 22,
+"строк_в_правке": 153,
+"путь": "src/subnetcalc.cc",
+"строк_в_файле": 140,
+"размер_программы": 2648
+},
+{
+"род": "android",
+"программа": "com.secuso.torchlight2",
+"правка": 5,
+"строк_в_правке": 139,
+"путь": "app/src/main/java/com/secuso/torchlight2/ui/MainActivity.kt",
+"строк_в_файле": 139,
+"размер_программы": 657
+},
+{
+"род": "cli",
+"программа": "hexyl",
+"правка": 44,
+"строк_в_правке": 174,
+"путь": "src/lib.rs",
+"строк_в_файле": 137,
+"размер_программы": 1710
+},
+{
+"род": "cli",
+"программа": "subnetcalc",
+"правка": 45,
+"строк_в_правке": 136,
+"путь": "src/subnetcalc.cc",
+"строк_в_файле": 136,
+"размер_программы": 2648
+},
+{
+"род": "cli",
+"программа": "biodiff",
+"правка": 0,
+"строк_в_правке": 376,
+"путь": "src/config.rs",
+"строк_в_файле": 131,
+"размер_программы": 6968
+},
+{
+"род": "cli",
+"программа": "fend",
+"правка": 26,
+"строк_в_правке": 652,
+"путь": "core/src/serialize.rs",
+"строк_в_файле": 129,
+"размер_программы": 13723
+},
+{
+"род": "android",
+"программа": "cz.jirkovsky.lukas.chmupocasi",
+"правка": 1,
+"строк_в_правке": 212,
+"путь": "CHMUpocasi/src/main/java/cz/jirkovsky/lukas/chmupocasi/forecast/parsing/ForecastParser.java",
+"строк_в_файле": 112,
+"размер_программы": 2952
+},
+{
+"род": "cli",
+"программа": "subnetcalc",
+"правка": 44,
+"строк_в_правке": 106,
+"путь": "src/subnetcalc.cc",
+"строк_в_файле": 104,
+"размер_программы": 2648
+},
+{
+"род": "cli",
+"программа": "biodiff",
+"правка": 12,
+"строк_в_правке": 320,
+"путь": "src/align/wfa2.rs",
+"строк_в_файле": 94,
+"размер_программы": 6968
+},
+{
+"род": "android",
+"программа": "com.secuso.torchlight2",
+"правка": 7,
+"строк_в_правке": 94,
+"путь": "app/src/main/java/com/secuso/torchlight2/ui/BaseActivity.kt",
+"строк_в_файле": 94,
+"размер_программы": 657
+},
+{
+"род": "android",
+"программа": "de.kaffeemitkoffein.tinyweatherforecastgermany",
+"правка": 5,
+"строк_в_правке": 199,
+"путь": "app/src/main/java/de/kaffeemitkoffein/tinyweatherforecastgermany/CurrentWeatherInfo.java",
+"строк_в_файле": 88,
+"размер_программы": 29198
+},
+{
+"род": "cli",
+"программа": "hexyl",
+"правка": 40,
+"строк_в_правке": 150,
+"путь": "src/lib.rs",
+"строк_в_файле": 88,
+"размер_программы": 1710
+},
+{
+"род": "android",
+"программа": "org.thosp.yourlocalweather",
+"правка": 71,
+"строк_в_правке": 797,
+"путь": "app/src/main/java/org/thosp/yourlocalweather/widget/glance/ExtLocationWithForecastGraphGlanceWidget.kt",
+"строк_в_файле": 79,
+"размер_программы": 26886
+},
+{
+"род": "android",
+"программа": "com.secuso.torchlight2",
+"правка": 11,
+"строк_в_правке": 89,
+"путь": "app/src/main/java/com/secuso/torchlight2/PFApplicationData.kt",
+"строк_в_файле": 77,
+"размер_программы": 657
+},
+{
+"род": "android",
+"программа": "com.cyb3rko.flashdim",
+"правка": 71,
+"строк_в_правке": 76,
+"путь": "app/src/main/kotlin/com/cyb3rko/flashdim/quicksettings/SettingsTile.kt",
+"строк_в_файле": 76,
+"размер_программы": 1760
+},
+{
+"род": "cli",
+"программа": "biodiff",
+"правка": 35,
+"строк_в_правке": 187,
+"путь": "src/backend.rs",
+"строк_в_файле": 75,
+"размер_программы": 6968
+},
+{
+"род": "android",
+"программа": "com.cyb3rko.flashdim",
+"правка": 49,
+"строк_в_правке": 124,
+"путь": "baseline/src/main/java/com/cyb3rko/flashdim/baseline/StartupBenchmarks.kt",
+"строк_в_файле": 66,
+"размер_программы": 1760
+},
+{
+"род": "cli",
+"программа": "subnetcalc",
+"правка": 16,
+"строк_в_правке": 111,
+"путь": "src/tools.cc",
+"строк_в_файле": 63,
+"размер_программы": 2648
+},
+{
+"род": "android",
+"программа": "com.cyb3rko.flashdim",
+"правка": 4,
+"строк_в_правке": 151,
+"путь": "app/src/main/kotlin/com/cyb3rko/flashdim/modals/DeviceSupportDialog.kt",
+"строк_в_файле": 62,
+"размер_программы": 1760
+},
+{
+"род": "cli",
+"программа": "biodiff",
+"правка": 17,
+"строк_в_правке": 170,
+"путь": "src/align.rs",
+"строк_в_файле": 61,
+"размер_программы": 6968
+},
+{
+"род": "cli",
+"программа": "fend",
+"правка": 30,
+"строк_в_правке": 368,
+"путь": "core/src/num/unit.rs",
+"строк_в_файле": 58,
+"размер_программы": 13723
+},
+{
+"род": "android",
+"программа": "com.cyb3rko.flashdim",
+"правка": 45,
+"строк_в_правке": 95,
+"путь": "app/src/main/kotlin/com/cyb3rko/flashdim/tiles/DimmerSettingsTile.kt",
+"строк_в_файле": 49,
+"размер_программы": 1760
+},
+{
+"род": "cli",
+"программа": "subnetcalc",
+"правка": 27,
+"строк_в_правке": 99,
+"путь": "src/subnetcalc.cc",
+"строк_в_файле": 43,
+"размер_программы": 2648
+},
+{
+"род": "android",
+"программа": "foss.cnugteren.nlweer",
+"правка": 30,
+"строк_в_правке": 37,
+"путь": "app/src/main/java/foss/cnugteren/nlweer/ui/fragments/KnmiSixDayForecastFragment.kt",
+"строк_в_файле": 37,
+"размер_программы": 1518
+},
+{
+"род": "android",
+"программа": "foss.cnugteren.nlweer",
+"правка": 34,
+"строк_в_правке": 43,
+"путь": "app/src/main/java/foss/cnugteren/nlweer/MainActivity.kt",
+"строк_в_файле": 33,
+"размер_программы": 1518
+},
+{
+"род": "android",
+"программа": "com.secuso.torchlight2",
+"правка": 20,
+"строк_в_правке": 22,
+"путь": "app/src/main/java/com/secuso/torchlight2/ui/MainActivity.kt",
+"строк_в_файле": 22,
+"размер_программы": 657
+},
+{
+"род": "android",
+"программа": "de.kaffeemitkoffein.tinyweatherforecastgermany",
+"правка": 27,
+"строк_в_правке": 392,
+"путь": "app/src/main/java/de/kaffeemitkoffein/tinyweatherforecastgermany/APIReaders.java",
+"строк_в_файле": 20,
+"размер_программы": 29198
+},
+{
+"род": "android",
+"программа": "foss.cnugteren.nlweer",
+"правка": 37,
+"строк_в_правке": 32,
+"путь": "app/src/main/java/foss/cnugteren/nlweer/ui/fragments/KnmiSixDayForecastFragment.kt",
+"строк_в_файле": 17,
+"размер_программы": 1518
+},
+{
+"род": "android",
+"программа": "com.secuso.torchlight2",
+"правка": 18,
+"строк_в_правке": 16,
+"путь": "app/src/main/java/com/secuso/torchlight2/ui/MainActivity.kt",
+"строк_в_файле": 10,
+"размер_программы": 657
+},
+{
+"род": "cli",
+"программа": "eva",
+"правка": 3,
+"строк_в_правке": 6,
+"путь": "src/readline.rs",
+"строк_в_файле": 5,
+"размер_программы": 1165
+},
+{
+"род": "cli",
+"программа": "pcalc",
+"правка": 0,
+"строк_в_правке": 3,
+"путь": "src/main.c",
+"строк_в_файле": 3,
+"размер_программы": 1492
+},
+{
+"род": "android",
+"программа": "cz.jirkovsky.lukas.chmupocasi",
+"правка": 2,
+"строк_в_правке": 1,
+"путь": "CHMUpocasi/src/main/java/cz/jirkovsky/lukas/chmupocasi/forecast/data/DayForecast.java",
+"строк_в_файле": 1,
+"размер_программы": 2952
+},
+{
+"род": "cli",
+"программа": "eva",
+"правка": 1,
+"строк_в_правке": 1,
+"путь": "src/lib.rs",
+"строк_в_файле": 1,
+"размер_программы": 1165
+}
+],
+"файлы": [
+{
+"род": "cli",
+"программа": "hexgui",
+"путь": "src/hexgui/gui/HexGui.java",
+"строк": 2169,
+"размер_программы": 12049
+},
+{
+"род": "android",
+"программа": "de.kaffeemitkoffein.tinyweatherforecastgermany",
+"путь": "app/src/main/java/de/kaffeemitkoffein/tinyweatherforecastgermany/MainActivity.java",
+"строк": 1999,
+"размер_программы": 29198
+},
+{
+"род": "android",
+"программа": "de.kaffeemitkoffein.tinyweatherforecastgermany",
+"путь": "app/src/main/java/de/kaffeemitkoffein/tinyweatherforecastgermany/APIReaders.java",
+"строк": 1970,
+"размер_программы": 29198
+},
+{
+"род": "android",
+"программа": "de.kaffeemitkoffein.tinyweatherforecastgermany",
+"путь": "app/src/main/java/de/kaffeemitkoffein/tinyweatherforecastgermany/Weather.java",
+"строк": 1966,
+"размер_программы": 29198
+},
+{
+"род": "cli",
+"программа": "bcal",
+"путь": "src/bcal.c",
+"строк": 1853,
+"размер_программы": 2179
+},
+{
+"род": "android",
+"программа": "de.kaffeemitkoffein.tinyweatherforecastgermany",
+"путь": "app/src/main/java/de/kaffeemitkoffein/tinyweatherforecastgermany/WeatherSettings.java",
+"строк": 1781,
+"размер_программы": 29198
+},
+{
+"род": "android",
+"программа": "de.kaffeemitkoffein.tinyweatherforecastgermany",
+"путь": "app/src/main/java/de/kaffeemitkoffein/tinyweatherforecastgermany/ForecastAdapter.java",
+"строк": 1348,
+"размер_программы": 29198
+},
+{
+"род": "android",
+"программа": "com.ominous.quickweather",
+"путь": "app/src/main/java/com/ominous/quickweather/activity/SettingsActivity.java",
+"строк": 1283,
+"размер_программы": 9766
+},
+{
+"род": "cli",
+"программа": "fend",
+"путь": "core/src/num/bigrat.rs",
+"строк": 1227,
+"размер_программы": 13723
+},
+{
+"род": "cli",
+"программа": "fend",
+"путь": "core/src/num/unit.rs",
+"строк": 1159,
+"размер_программы": 13723
+},
+{
+"род": "android",
+"программа": "org.thosp.yourlocalweather",
+"путь": "app/src/main/java/org/thosp/yourlocalweather/MainActivity.java",
+"строк": 1090,
+"размер_программы": 26886
+},
+{
+"род": "cli",
+"программа": "biodiff",
+"путь": "hexagex/src/lib.rs",
+"строк": 1044,
+"размер_программы": 6968
+},
+{
+"род": "android",
+"программа": "org.thosp.yourlocalweather",
+"путь": "app/src/main/java/org/thosp/yourlocalweather/GraphsActivity.java",
+"строк": 1038,
+"размер_программы": 26886
+},
+{
+"род": "android",
+"программа": "org.thosp.yourlocalweather",
+"путь": "app/src/main/java/org/thosp/yourlocalweather/AddVoiceSettingActivity.java",
+"строк": 992,
+"размер_программы": 26886
+},
+{
+"род": "android",
+"программа": "org.thosp.yourlocalweather",
+"путь": "app/src/main/java/org/thosp/yourlocalweather/utils/WidgetUtils.java",
+"строк": 932,
+"размер_программы": 26886
+},
+{
+"род": "android",
+"программа": "in.blogspot.anselmbros.torchie",
+"путь": "app/src/main/java/in/blogspot/anselmbros/torchie/utils/IabUtils/IabHelper.java",
+"строк": 928,
+"размер_программы": 5145
+},
+{
+"род": "cli",
+"программа": "subnetcalc",
+"путь": "src/subnetcalc.cc",
+"строк": 925,
+"размер_программы": 2648
+},
+{
+"род": "android",
+"программа": "org.thosp.yourlocalweather",
+"путь": "app/src/main/java/org/thosp/yourlocalweather/service/WeatherByVoiceService.java",
+"строк": 918,
+"размер_программы": 26886
+},
+{
+"род": "cli",
+"программа": "fend",
+"путь": "core/src/num/biguint.rs",
+"строк": 879,
+"размер_программы": 13723
+},
+{
+"род": "cli",
+"программа": "fend",
+"путь": "core/src/units/builtin.rs",
+"строк": 846,
+"размер_программы": 13723
+},
+{
+"род": "cli",
+"программа": "hexyl",
+"путь": "src/lib.rs",
+"строк": 803,
+"размер_программы": 1710
+},
+{
+"род": "cli",
+"программа": "fend",
+"путь": "core/src/lexer.rs",
+"строк": 782,
+"размер_программы": 13723
+},
+{
+"род": "cli",
+"программа": "hexcurse",
+"путь": "src/acceptch.c",
+"строк": 768,
+"размер_программы": 3271
+},
+{
+"род": "cli",
+"программа": "hexyl",
+"путь": "src/main.rs",
+"строк": 710,
+"размер_программы": 1710
+},
+{
+"род": "android",
+"программа": "com.ominous.quickweather",
+"путь": "app/src/main/java/com/ominous/quickweather/view/WeatherMapView.java",
+"строк": 673,
+"размер_программы": 9766
+},
+{
+"род": "cli",
+"программа": "hexgui",
+"путь": "src/hexgui/gui/GuiBoard.java",
+"строк": 602,
+"размер_программы": 12049
+},
+{
+"род": "cli",
+"программа": "biodiff",
+"путь": "src/view/aligned.rs",
+"строк": 589,
+"размер_программы": 6968
+},
+{
+"род": "cli",
+"программа": "biodiff",
+"путь": "src/view/unaligned.rs",
+"строк": 573,
+"размер_программы": 6968
+},
+{
+"род": "android",
+"программа": "com.ominous.quickweather",
+"путь": "app/src/main/java/com/ominous/quickweather/card/GraphCardView.java",
+"строк": 545,
+"размер_программы": 9766
+},
+{
+"род": "cli",
+"программа": "biodiff",
+"путь": "src/align.rs",
+"строк": 543,
+"размер_программы": 6968
+},
+{
+"род": "android",
+"программа": "com.ominous.quickweather",
+"путь": "app/src/main/java/com/ominous/quickweather/activity/MainActivity.java",
+"строк": 514,
+"размер_программы": 9766
+},
+{
+"род": "cli",
+"программа": "hexgui",
+"путь": "src/hexgui/gui/AnalyzeDialog.java",
+"строк": 511,
+"размер_программы": 12049
+},
+{
+"род": "android",
+"программа": "com.ominous.quickweather",
+"путь": "app/src/main/java/com/ominous/quickweather/api/openmeteo/OpenMeteo.java",
+"строк": 503,
+"размер_программы": 9766
+},
+{
+"род": "cli",
+"программа": "biodiff",
+"путь": "src/backend.rs",
+"строк": 496,
+"размер_программы": 6968
+},
+{
+"род": "cli",
+"программа": "hexgui",
+"путь": "src/hexgui/gui/GuiMenuBar.java",
+"строк": 476,
+"размер_программы": 12049
+},
+{
+"род": "cli",
+"программа": "pcalc",
+"путь": "src/main.c",
+"строк": 460,
+"размер_программы": 1492
+},
+{
+"род": "cli",
+"программа": "hexcurse",
+"путь": "src/screen.c",
+"строк": 430,
+"размер_программы": 3271
+},
+{
+"род": "cli",
+"программа": "hexcurse",
+"путь": "src/getopt.c",
+"строк": 405,
+"размер_программы": 3271
+},
+{
+"род": "android",
+"программа": "cz.jirkovsky.lukas.chmupocasi",
+"путь": "CHMUpocasi/src/main/java/cz/jirkovsky/lukas/chmupocasi/forecast/parsing/WeatherFeaturesParser.java",
+"строк": 401,
+"размер_программы": 2952
+},
+{
+"род": "cli",
+"программа": "hexgui",
+"путь": "src/hexgui/gui/ParameterDialog.java",
+"строк": 384,
+"размер_программы": 12049
+},
+{
+"род": "android",
+"программа": "com.pdb82.flashlighttiramisu",
+"путь": "app/src/main/java/com/pdb82/flashlighttiramisu/ui/fragments/MainFragment.kt",
+"строк": 371,
+"размер_программы": 659
+},
+{
+"род": "cli",
+"программа": "hexcurse",
+"путь": "src/file.c",
+"строк": 354,
+"размер_программы": 3271
+},
+{
+"род": "cli",
+"программа": "eva",
+"путь": "src/lex.rs",
+"строк": 353,
+"размер_программы": 1165
+},
+{
+"род": "android",
+"программа": "com.cyb3rko.flashdim",
+"путь": "app/src/main/kotlin/com/cyb3rko/flashdim/activities/MainActivity.kt",
+"строк": 350,
+"размер_программы": 1760
+},
+{
+"род": "android",
+"программа": "cz.jirkovsky.lukas.chmupocasi",
+"путь": "CHMUpocasi/src/main/java/cz/jirkovsky/lukas/chmupocasi/forecast/parsing/ForecastParser.java",
+"строк": 347,
+"размер_программы": 2952
+},
+{
+"род": "cli",
+"программа": "pcalc",
+"путь": "src/parser.c",
+"строк": 332,
+"размер_программы": 1492
+},
+{
+"род": "cli",
+"программа": "subnetcalc",
+"путь": "make-deb",
+"строк": 324,
+"размер_программы": 2648
+},
+{
+"род": "cli",
+"программа": "hexcurse",
+"путь": "compile",
+"строк": 321,
+"размер_программы": 3271
+},
+{
+"род": "android",
+"программа": "foss.cnugteren.nlweer",
+"путь": "app/src/main/java/foss/cnugteren/nlweer/MainActivity.kt",
+"строк": 319,
+"размер_программы": 1518
+},
+{
+"род": "cli",
+"программа": "subnetcalc",
+"путь": "src/tools.cc",
+"строк": 317,
+"размер_программы": 2648
+},
+{
+"род": "android",
+"программа": "cz.jirkovsky.lukas.chmupocasi",
+"путь": "CHMUpocasi/src/main/java/cz/jirkovsky/lukas/chmupocasi/ui/ForecastViewAdapter.java",
+"строк": 310,
+"размер_программы": 2952
+},
+{
+"род": "cli",
+"программа": "heksa",
+"путь": "main.go",
+"строк": 288,
+"размер_программы": 2795
+},
+{
+"род": "android",
+"программа": "in.blogspot.anselmbros.torchie",
+"путь": "app/src/main/java/in/blogspot/anselmbros/torchie/main/TorchieManager.java",
+"строк": 276,
+"размер_программы": 5145
+},
+{
+"род": "android",
+"программа": "cz.jirkovsky.lukas.chmupocasi",
+"путь": "CHMUpocasi/src/main/java/cz/jirkovsky/lukas/chmupocasi/MainActivity.java",
+"строк": 268,
+"размер_программы": 2952
+},
+{
+"род": "cli",
+"программа": "heksa",
+"путь": "pkg/reader/byteFormatters/ascii/ascii_lookup.go",
+"строк": 261,
+"размер_программы": 2795
+},
+{
+"род": "cli",
+"программа": "heksa",
+"путь": "pkg/reader/byteFormatters/octal/oct_lookup.go",
+"строк": 259,
+"размер_программы": 2795
+},
+{
+"род": "cli",
+"программа": "heksa",
+"путь": "pkg/reader/byteFormatters/hex/hex_lookup.go",
+"строк": 259,
+"размер_программы": 2795
+},
+{
+"род": "cli",
+"программа": "heksa",
+"путь": "pkg/reader/byteFormatters/decimal/dec_lookup.go",
+"строк": 259,
+"размер_программы": 2795
+},
+{
+"род": "cli",
+"программа": "eva",
+"путь": "src/lib.rs",
+"строк": 247,
+"размер_программы": 1165
+},
+{
+"род": "android",
+"программа": "in.blogspot.anselmbros.torchie",
+"путь": "app/src/main/java/in/blogspot/anselmbros/torchie/ui/activity/MainActivity.java",
+"строк": 229,
+"размер_программы": 5145
+},
+{
+"род": "android",
+"программа": "foss.cnugteren.nlweer",
+"путь": "app/src/main/java/foss/cnugteren/nlweer/ui/fragments/SettingsFragment.kt",
+"строк": 228,
+"размер_программы": 1518
+},
+{
+"род": "android",
+"программа": "com.secuso.torchlight2",
+"путь": "app/src/main/java/com/secuso/torchlight2/ui/MainActivity.java",
+"строк": 213,
+"размер_программы": 657
+},
+{
+"род": "android",
+"программа": "cz.jirkovsky.lukas.chmupocasi",
+"путь": "CHMUpocasi/src/main/java/cz/jirkovsky/lukas/chmupocasi/forecast/parsing/ParserTrie.java",
+"строк": 201,
+"размер_программы": 2952
+},
+{
+"род": "cli",
+"программа": "pcalc",
+"путь": "src/draw.c",
+"строк": 196,
+"размер_программы": 1492
+},
+{
+"род": "android",
+"программа": "in.blogspot.anselmbros.torchie",
+"путь": "app/src/main/java/in/blogspot/anselmbros/torchie/service/TorchieQuick.java",
+"строк": 194,
+"размер_программы": 5145
+},
+{
+"род": "android",
+"программа": "foss.cnugteren.nlweer",
+"путь": "app/src/main/java/foss/cnugteren/nlweer/ui/fragments/BuienradarChartFragment.kt",
+"строк": 178,
+"размер_программы": 1518
+},
+{
+"род": "cli",
+"программа": "eva",
+"путь": "src/main.rs",
+"строк": 177,
+"размер_программы": 1165
+},
+{
+"род": "cli",
+"программа": "bcal",
+"путь": "test.py",
+"строк": 174,
+"размер_программы": 2179
+},
+{
+"род": "android",
+"программа": "com.pdb82.flashlighttiramisu",
+"путь": "app/src/main/java/com/pdb82/flashlighttiramisu/ui/fragments/SettingsFragment.kt",
+"строк": 166,
+"размер_программы": 659
+},
+{
+"род": "android",
+"программа": "app.weatheroverview",
+"путь": "app/src/main/java/app/weatheroverview/Forecast.java",
+"строк": 160,
+"размер_программы": 544
+},
+{
+"род": "android",
+"программа": "com.secuso.torchlight2",
+"путь": "app/src/main/java/com/secuso/torchlight2/ui/BaseActivity.java",
+"строк": 159,
+"размер_программы": 657
+},
+{
+"род": "android",
+"программа": "com.cyb3rko.flashdim",
+"путь": "app/src/main/kotlin/com/cyb3rko/flashdim/activities/SettingsActivity.kt",
+"строк": 157,
+"размер_программы": 1760
+},
+{
+"род": "android",
+"программа": "in.blogspot.anselmbros.torchie",
+"путь": "app/src/main/java/in/blogspot/anselmbros/torchie/ui/fragment/dialog/DonateDialog.java",
+"строк": 154,
+"размер_программы": 5145
+},
+{
+"род": "android",
+"программа": "app.weatheroverview",
+"путь": "app/src/main/java/app/weatheroverview/data/ForecastDownloader.java",
+"строк": 152,
+"размер_программы": 544
+},
+{
+"род": "android",
+"программа": "com.cyb3rko.flashdim",
+"путь": "app/src/main/kotlin/com/cyb3rko/flashdim/seekbar/LightLevelSeekBar.kt",
+"строк": 148,
+"размер_программы": 1760
+},
+{
+"род": "cli",
+"программа": "hexyl",
+"путь": "src/tests.rs",
+"строк": 139,
+"размер_программы": 1710
+},
+{
+"род": "cli",
+"программа": "eva",
+"путь": "src/readline.rs",
+"строк": 135,
+"размер_программы": 1165
+},
+{
+"род": "android",
+"программа": "foss.cnugteren.nlweer",
+"путь": "app/src/main/java/foss/cnugteren/nlweer/ui/fragments/MapFragment.kt",
+"строк": 134,
+"размер_программы": 1518
+},
+{
+"род": "android",
+"программа": "foss.cnugteren.nlweer",
+"путь": "misc/coord_fitter.py",
+"строк": 130,
+"размер_программы": 1518
+},
+{
+"род": "cli",
+"программа": "bcal",
+"путь": "inc/dslib.h",
+"строк": 123,
+"размер_программы": 2179
+},
+{
+"род": "cli",
+"программа": "eva",
+"путь": "src/parse.rs",
+"строк": 123,
+"размер_программы": 1165
+},
+{
+"род": "cli",
+"программа": "pcalc",
+"путь": "src/operators.c",
+"строк": 114,
+"размер_программы": 1492
+},
+{
+"род": "cli",
+"программа": "subnetcalc",
+"путь": "make-ppa",
+"строк": 114,
+"размер_программы": 2648
+},
+{
+"род": "android",
+"программа": "com.cyb3rko.flashdim",
+"путь": "app/src/main/kotlin/com/cyb3rko/flashdim/MorseHandler.kt",
+"строк": 110,
+"размер_программы": 1760
+},
+{
+"род": "cli",
+"программа": "subnetcalc",
+"путь": "fetch-debian-changelog",
+"строк": 110,
+"размер_программы": 2648
+},
+{
+"род": "android",
+"программа": "com.cyb3rko.flashdim",
+"путь": "app/src/main/kotlin/com/cyb3rko/flashdim/modals/IntervalDialog.kt",
+"строк": 100,
+"размер_программы": 1760
+},
+{
+"род": "cli",
+"программа": "pcalc",
+"путь": "src/xmalloc.c",
+"строк": 86,
+"размер_программы": 1492
+},
+{
+"род": "android",
+"программа": "com.pdb82.flashlighttiramisu",
+"путь": "app/src/main/java/com/pdb82/flashlighttiramisu/services/MyTileService.kt",
+"строк": 77,
+"размер_программы": 659
+},
+{
+"род": "android",
+"программа": "app.weatheroverview",
+"путь": "app/src/main/java/app/weatheroverview/utils/WeatherCodeUtils.java",
+"строк": 71,
+"размер_программы": 544
+},
+{
+"род": "android",
+"программа": "com.secuso.torchlight2",
+"путь": "app/src/main/java/com/secuso/torchlight2/camera/CameraMarshmallow.java",
+"строк": 70,
+"размер_программы": 657
+},
+{
+"род": "android",
+"программа": "app.weatheroverview",
+"путь": "app/src/main/java/app/weatheroverview/MainActivity.java",
+"строк": 69,
+"размер_программы": 544
+},
+{
+"род": "android",
+"программа": "app.weatheroverview",
+"путь": "app/src/main/java/app/weatheroverview/adapter/HourlyWeatherAdapter.java",
+"строк": 66,
+"размер_программы": 544
+},
+{
+"род": "android",
+"программа": "com.secuso.torchlight2",
+"путь": "app/src/main/java/com/secuso/torchlight2/camera/CameraNormal.java",
+"строк": 63,
+"размер_программы": 657
+},
+{
+"род": "cli",
+"программа": "hexyl",
+"путь": "src/input.rs",
+"строк": 58,
+"размер_программы": 1710
+},
+{
+"род": "android",
+"программа": "com.secuso.torchlight2",
+"путь": "app/src/main/java/com/secuso/torchlight2/ui/HelpActivity.java",
+"строк": 49,
+"размер_программы": 657
+},
+{
+"род": "cli",
+"программа": "bcal",
+"путь": "inc/log.h",
+"строк": 29,
+"размер_программы": 2179
+},
+{
+"род": "android",
+"программа": "com.pdb82.flashlighttiramisu",
+"путь": "app/src/main/java/com/pdb82/flashlighttiramisu/ui/fragments/DeviceNotSupportFragment.kt",
+"строк": 20,
+"размер_программы": 659
+},
+{
+"род": "android",
+"программа": "com.pdb82.flashlighttiramisu",
+"путь": "app/src/main/java/com/pdb82/flashlighttiramisu/ui/activity/MainActivity.kt",
+"строк": 16,
+"размер_программы": 659
+}
+]
+}

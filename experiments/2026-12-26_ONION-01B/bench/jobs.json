@@ -1,0 +1,68 @@
+{
+ "дела": {
+  "args": "command line: options, help and usage text, checks of option combinations",
+  "read": "open a file or standard input and get its bytes or text; input encoding",
+  "write": "write the finished result to a file or standard output; final newline, flushing, output encoding",
+  "fail": "report an error to the user, exception classes, exit codes, the top-level wrapper that starts a command and catches its errors",
+  "yaml-in": "turn YAML text into data: loader, constructors, merge keys, duplicate keys, tags while reading, several documents",
+  "yaml-out": "turn data into YAML text: dumper, representers, string styles, indentation, tags while writing",
+  "json-in": "turn JSON text into data",
+  "json-out": "turn data into JSON text, including dates and unusual keys",
+  "toml": "read or write TOML",
+  "cbor-msgpack": "read or write CBOR or MessagePack",
+  "python-out": "write data as a Python literal",
+  "csv": "read or write CSV",
+  "detect": "find out the data format from a file name, an option or the content; tables of known formats",
+  "convert": "drive the whole run of a converter: read, transform and write in this order",
+  "walk": "go through a data tree and do something generic to every node or key",
+  "kind": "tell what kind of value something is: string, list, mapping, date, number; names of types",
+  "path": "find a part of the data by a path or a key",
+  "count-limit": "count values and stop above a limit",
+  "starlark": "run Starlark code given by the user",
+  "cfn": "CloudFormation functions: short and long form, Join to Sub, special resource properties",
+  "schema": "parse a validation schema and its expressions, includes",
+  "check": "validators and constraints that test data values; messages of failed checks",
+  "files": "find files in folders, find a schema file in parent folders, exclude by pattern, run checks in parallel",
+  "table": "lay out rows and columns as a text table: column widths, padding, header line, Markdown or HTML",
+  "fit": "fit text to the width of the screen: find the terminal width, wrap, cut, count visible width",
+  "colour": "colours, themes, escape codes",
+  "pager": "send output to a pager program",
+  "diff-in": "parse a diff stream into files, hunks and lines",
+  "diff-show": "pair and mark changed lines, side-by-side or unified view of a diff",
+  "vcs": "detect revision control and run it",
+  "rst": "check reStructuredText with docutils"
+ },
+ "уход": {
+  "style": "formatting, renaming, moving code between files, comments, type hints, refactoring without a change of behaviour",
+  "python": "support or drop versions of Python or of a library, compatibility shims",
+  "pack": "packaging, version number, entry points, licence, metadata"
+ },
+ "другое": "other",
+ "кому нужно": {
+  "yaml": {
+   "программы": ["shyaml", "cfn-flip", "remarshal", "yamale"],
+   "строго": {
+    "args": ["shyaml", "cfn-flip", "remarshal", "yamale"], "read": ["shyaml", "cfn-flip", "remarshal", "yamale"], "write": ["shyaml", "cfn-flip", "remarshal", "yamale"], "fail": ["shyaml", "cfn-flip", "remarshal", "yamale"],
+    "yaml-in": ["shyaml", "cfn-flip", "remarshal", "yamale"], "yaml-out": ["shyaml", "cfn-flip", "remarshal"], "json-in": ["cfn-flip", "remarshal"], "json-out": ["cfn-flip", "remarshal"],
+    "detect": ["cfn-flip", "remarshal"], "convert": ["cfn-flip", "remarshal"], "walk": ["cfn-flip", "remarshal"],
+    "kind": ["shyaml"], "path": ["shyaml"], "toml": ["remarshal"], "cbor-msgpack": ["remarshal"], "python-out": ["remarshal"], "count-limit": ["remarshal"], "starlark": ["remarshal"], "cfn": ["cfn-flip"],
+    "schema": ["yamale"], "check": ["yamale"], "files": ["yamale"]
+   },
+   "щедро": {"kind": ["shyaml", "remarshal", "yamale"], "path": ["shyaml", "remarshal"], "walk": ["cfn-flip", "remarshal", "yamale"]}
+  },
+  "разные": {
+   "программы": ["csvtomd", "jtbl", "ydiff", "rst-lint"],
+   "строго": {
+    "args": ["csvtomd", "jtbl", "ydiff", "rst-lint"], "read": ["csvtomd", "jtbl", "ydiff", "rst-lint"], "write": ["csvtomd", "jtbl", "ydiff", "rst-lint"], "fail": ["csvtomd", "jtbl", "ydiff", "rst-lint"],
+    "table": ["csvtomd", "jtbl"], "fit": ["jtbl", "ydiff"], "json-in": ["jtbl"], "json-out": ["rst-lint"], "csv": ["csvtomd"], "colour": ["ydiff"], "pager": ["ydiff"], "diff-in": ["ydiff"], "diff-show": ["ydiff"], "vcs": ["ydiff"], "rst": ["rst-lint"], "files": ["rst-lint"]
+   },
+   "щедро": {"csv": ["csvtomd", "jtbl"], "files": ["ydiff", "rst-lint"]}
+  }
+ },
+ "правда по файлу": {
+  "shyaml.py:tokenize": "path", "shyaml.py:mget": "path", "shyaml.py:aget": "path", "shyaml.py:traverse": "path",
+  "cfn_tools/json_encoder.py": "json-out", "cfn_tools/yaml_loader.py": "yaml-in", "cfn_tools/yaml_dumper.py": "yaml-out", "cfn_flip/yaml_dumper.py": "yaml-out", "cfn_clean/yaml_dumper.py": "yaml-out", "cfn_clean/__init__.py": "cfn",
+  "remarshal/codecs/cbor.py": "cbor-msgpack", "remarshal/codecs/msgpack.py": "cbor-msgpack", "remarshal/codecs/toml.py": "toml", "remarshal/codecs/python.py": "python-out", "remarshal/starlark_transform.py": "starlark",
+  "yamale/readers/yaml_reader.py": "yaml-in", "yamale/validators/constraints.py": "check", "yamale/validators/validators.py": "check", "yamale/validators/base.py": "check", "yamale/syntax/parser.py": "schema"
+ }
+}

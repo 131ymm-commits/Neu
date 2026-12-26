@@ -1,0 +1,11 @@
+начало: 2026-12-07T18:26:39Z
+этап pilotA_g250_r2, часть 0 из 3
+GITHUB_SHA=140af6edd075a03317d0e72873a36949042cf6bb GITHUB_RUN_ID=47890533916
+процессоров: 4
+Model name:                              AMD EPYC 7763 64-Core Processor
+af1b70aff0de13d711c0bd824647c7b3cfd75d21a8301969e3599b9458a48585  experiments/2026-12-07_ORBIT-01/orbit_core.py
+89807668c727d2e145805fad7dbaf710921ebaeec0cc32229ff1d5f10bcf3212  experiments/2026-12-07_ORBIT-01/run_orbit.py
+3c9cc1b7ff56e34046d904db6f7061a0d73069cdc3a7564863d30922084d70a9  experiments/2026-12-07_ORBIT-01/make_plan.py
+150233637b442a548715f082b85aef21e13bfe28ecd6f880c45737567d45d6d0  experiments/2026-12-07_ORBIT-01/config_pilotA_g250_r2.json
+7e59735c4b3bdbe8b935ccfdffcbde14d4eca1127eb9b869514e6fed2fe55839  experiments/2026-12-07_ORBIT-01/plan_pilotA_g250_r2.json
+конец: 2026-12-07T18:29:35Z

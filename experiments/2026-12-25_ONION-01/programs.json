@@ -1,0 +1,14 @@
+{
+ "что": "ONION-01, пилот: восемь малых программ командной строки из списка ONION-00B, все на Python, лицензии MIT, BSD, Apache-2.0 и Unlicense. Коммит - последний до 01.12.2026, тот же, что в замере ONION-00B.",
+ "наборы": {"yaml": ["shyaml", "cfn-flip", "remarshal", "yamale"], "разные": ["csvtomd", "jtbl", "ydiff", "rst-lint"]},
+ "программы": {
+  "shyaml":    {"url": "https://github.com/0k/shyaml", "commit": "4d3762f55de9", "команда": "shyaml", "назначение": "yaml"},
+  "cfn-flip":  {"url": "https://github.com/awslabs/aws-cfn-template-flip", "commit": "fc94a189a69a", "команда": "cfn-flip", "назначение": "yaml"},
+  "remarshal": {"url": "https://github.com/remarshal-project/remarshal", "commit": "2300f5dfc394", "команда": "remarshal", "назначение": "yaml"},
+  "yamale":    {"url": "https://github.com/23andMe/Yamale", "commit": "5ca71e93940b", "команда": "yamale", "назначение": "yaml"},
+  "csvtomd":   {"url": "https://github.com/mplewis/csvtomd", "commit": "1a23a5b37a97", "команда": "csvtomd", "назначение": "markdown"},
+  "jtbl":      {"url": "https://github.com/kellyjonbrazil/jtbl", "commit": "0018aaddf5a7", "команда": "jtbl", "назначение": "json"},
+  "ydiff":     {"url": "https://github.com/ymattw/ydiff", "commit": "bbb183556496", "команда": "ydiff", "назначение": "сравнение"},
+  "rst-lint":  {"url": "https://github.com/twolfson/restructuredtext-lint", "commit": "8af5fc2396a8", "команда": "rst-lint", "назначение": "проверка стиля"}
+ }
+}

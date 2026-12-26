@@ -1,0 +1,21 @@
+/usr/local/bin/rst-lint
+usage: rst-lint [-h] [--version] [--format {text,json}]
+                [--level {debug,info,warning,error,severe}]
+                [--rst-prolog RST_PROLOG]
+                path [path ...]
+
+Lint reStructuredText files. Returns 0 if all files pass linting, 1 for an
+internal error, and 2 if linting failed.
+
+positional arguments:
+  path                  File/folder to lint
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit
+  --format {text,json}  Format of the output (default: "text")
+  --level {debug,info,warning,error,severe}
+                        Minimum error level to report (default: "warning")
+  --rst-prolog RST_PROLOG
+                        reStructuredText content to prepend to all files
+                        (useful for substitutions)

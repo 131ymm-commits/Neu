@@ -1,0 +1,6 @@
+core @RATTLE@/library/core/src/lib.rt
+bytes ../base/bytes/src/lib.rt
+ids ../base/ids/src/lib.rt bytes
+ids_vectorcraft ../base/ids_vectorcraft/src/lib.rt bytes
+ids_anicraft ../base/ids_broken/src/lib.rt bytes
+compare compare/src/main.rt ids ids_vectorcraft ids_anicraft

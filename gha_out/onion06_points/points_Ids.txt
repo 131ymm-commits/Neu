@@ -1,0 +1,6 @@
+src/PointsIds.antt:3:19: warning: `Bool` is brought in here and nothing in this file uses it: take it off the `use` line
+src/PointsIds.antt: 33 declaration(s) admitted, 0 rejected, 0 with holes; nothing from the cache (48 imported module(s) elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 626 of the kernel item(s) this session admitted
+
+...
+src/PointsIds.antt:3:19: warning: `Bool` is brought in here and nothing in this file uses it: take it off the `use` line
+src/PointsIds.antt: 33 declaration(s) admitted, 0 rejected, 0 with holes; nothing from the cache (48 imported module(s) elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 626 of the kernel item(s) this session admitted

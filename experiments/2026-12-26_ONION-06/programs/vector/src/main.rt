@@ -1,0 +1,13 @@
+//! Программа-химера: своего текста — только порядок вызовов. Какие куски взять, говорит список vector.crates.
+
+#![targets("x86_64-linux")]
+
+fn main() -> u8
+    ensures { result ≡ 40 }
+{
+    let file = b"\x01\x02\x28\x00\x00\x00";
+    match manifest::size_little(file, 2) {
+        Some(size) if manifest::valid_id(b"pen.tool-2") && size == 40 => 40,
+        _ => 0,
+    }
+}

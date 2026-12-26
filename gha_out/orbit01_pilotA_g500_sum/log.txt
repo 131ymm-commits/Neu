@@ -1,0 +1,28 @@
+версии: python 3.13.18
+начало: 2026-12-07T16:36:05Z
+GITHUB_SHA=bbfa288f856e7ff21535e129f517f46f69cc3f0f GITHUB_RUN_ID=47868327743
+Model name:                              AMD EPYC 9V74 80-Core Processor
+132e2e61179de6953466371d70eb8b2bdaa244b22366e4f83fdafe24bc58b10e  experiments/2026-12-07_ORBIT-01/pilot_summary.py
+928d411fa9f45780496e03fe1dfee0c033c272ed463237904ba52a8e585d662f  experiments/2026-12-07_ORBIT-01/choose_hp.py
+3c9cc1b7ff56e34046d904db6f7061a0d73069cdc3a7564863d30922084d70a9  experiments/2026-12-07_ORBIT-01/make_plan.py
+сводка: условий 8, прогонов 2220 -> /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g500_sum/pilotA_g500_summary.json, /home/runner/work/Neu/Neu/gha_out/orbit01_pilotA_g500_sum/pilotA_g500_summary.md
+  iso_l1       лучший s0.2_a0.0003     край: нет
+  iso_l0.25    лучший s0.2_a0.001      край: alpha: верхний край
+  iso_l4       лучший s0.1_a0.0001     край: нет
+  diag_l1      лучший s0.2_a0.0003     край: нет
+  tanh_l1      лучший s0.2_a0.001      край: alpha: верхний край
+  smg_l1       лучший s0.03_a3e-06     край: нет
+  mult_l1      лучший s0.4_a0.001      край: нет
+  norm_l1      лучший s0.4_a0.001      край: нет
+pilot_summary.py pilotA_g500: код 0
+diag_l1      sigma 0.2     alpha 0.0003  среднее    -226.4  край: нет
+iso_l0.25    sigma 0.2     alpha 0.001   среднее    -193.4  край: alpha: верхний край  -> продление
+iso_l1       sigma 0.2     alpha 0.0003  среднее    -222.2  край: нет
+iso_l4       sigma 0.1     alpha 0.0001  среднее    -204.1  край: нет
+mult_l1      sigma 0.4     alpha 0.001   среднее    -523.8  край: нет
+norm_l1      sigma 0.4     alpha 0.001   среднее    -873.0  край: нет
+smg_l1       sigma 0.03    alpha 3e-06   среднее    -173.6  край: нет
+tanh_l1      sigma 0.2     alpha 0.001   среднее    -173.1  край: alpha: верхний край  -> продление
+продление нужно: True ; новых клеток: 10
+choose_hp.py: код 0
+конец: 2026-12-07T16:36:06Z

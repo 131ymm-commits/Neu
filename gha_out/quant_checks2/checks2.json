@@ -1,0 +1,181 @@
+{
+ "script": "docs/2026-12-03_quantum_of_change_checks2.py",
+ "seed": 20261203,
+ "stub": false,
+ "numpy": "2.5.3",
+ "python": "3.13.18",
+ "net": {
+  "inputs": 8,
+  "hidden": [
+   16,
+   16
+  ],
+  "outputs": 1,
+  "params": 433,
+  "n_in": 144,
+  "n_out": 256,
+  "points": 2000,
+  "points_small": 256,
+  "Q": 2.477604254819532,
+  "orbit_tangent_norm": 5.998238101635727
+ },
+ "G": {
+  "G1_in": 2.6064923716467625,
+  "G2_out": 4.729404479184712,
+  "G0_rest": 5.911574094064111,
+  "sum_mean_sq_output_gradient": 13.247470944895586,
+  "sum_over_params": 0.030594621119851236,
+  "max_abs_diff_from_first_check": 0.0
+ },
+ "A_batch_gradient": {
+  "finite_difference_max_rel_error": 0.00021915362171083996,
+  "batches": 200,
+  "batch_size": 32,
+  "max_abs_cos_with_layer_orbit": 2.417180696692226e-17,
+  "max_abs_cos_with_neuron_orbits": 5.295836992261457e-17,
+  "std_projection_on_unit_tangent": 3.490029110485187e-17,
+  "full_batch_abs_cos": 3.296848316376676e-17,
+  "full_batch_grad_norm": 3.3685175370671065,
+  "full_batch_loss": 0.5749684960323983
+ },
+ "B_gd_step": [
+  {
+   "eta": 0.05,
+   "dQ": -0.006384774788706693,
+   "prediction": -0.0063847747887103914,
+   "abs_diff": 3.698430450782553e-15
+  },
+  {
+   "eta": 0.05,
+   "dQ": -0.006531102593349658,
+   "prediction": -0.00653110259334583,
+   "abs_diff": 3.827667349742825e-15
+  },
+  {
+   "eta": 0.5,
+   "dQ": -0.9501779938076673,
+   "prediction": -0.9501779938076709,
+   "abs_diff": 3.552713678800501e-15
+  }
+ ],
+ "C_diagonal_preconditioner": {
+  "mean_abs_cos_sign_step": 0.05904933137970638,
+  "mean_abs_cos_rms_step": 0.059255516569749575,
+  "plain_gradient_max_abs_cos": 2.417180696692226e-17
+ },
+ "D_weight_decay": {
+  "eta": 0.05,
+  "kappa": 0.1,
+  "Q_before": 2.477604254819532,
+  "Q_after": 2.4528901523777122,
+  "prediction": 2.4528901523777074
+ },
+ "E_es_estimate_along_orbit": {
+  "sigma": 0.001,
+  "pairs": 16,
+  "repeats": 2000,
+  "grad_reward_norm": 3.5838248182512817,
+  "abs_cos_grad_reward_with_orbit": 1.0329272898801914e-17,
+  "mean_projection": 0.02612699701339378,
+  "se_of_mean": 0.02039345377493885,
+  "std_projection": 0.9120229787352595,
+  "prediction_std": 0.8959562045628204,
+  "std_over_prediction": 1.0179325441250544,
+  "batch_gradient_std_projection": 3.490029110485187e-17
+ },
+ "F_smoothing_drift": {
+  "rows": [
+   {
+    "sigma": 0.001,
+    "h": 0.05,
+    "draws": 4000,
+    "antithetic": true,
+    "prediction_first_order": -4.25290412779708e-06,
+    "self_target_dJ_dlnlambda": -4.263197640237694e-06,
+    "self_target_se": 1.3108080744590413e-07,
+    "self_target_over_prediction": 1.0024203490441592,
+    "other_target_dJ_dlnlambda": -5.2331071188016495e-06,
+    "other_target_se": 3.168113620931261e-07,
+    "other_target_over_prediction": 1.2304785063453325
+   },
+   {
+    "sigma": 0.05,
+    "h": 0.05,
+    "draws": 4000,
+    "antithetic": true,
+    "prediction_first_order": -0.010632260319492704,
+    "self_target_dJ_dlnlambda": -0.01044026286100237,
+    "self_target_se": 0.00031380717781812084,
+    "self_target_over_prediction": 0.9819419904403268,
+    "other_target_dJ_dlnlambda": -0.0064378527180548395,
+    "other_target_se": 0.0005014680061438083,
+    "other_target_over_prediction": 0.6055017959118224
+   }
+  ],
+  "sign_note": "отрицательное значение: сглаженная награда растёт при уменьшении lambda"
+ },
+ "G_isotropic_noise": {
+  "s": 0.3,
+  "draws": 20000,
+  "mean_dQ": -10.05757400966833,
+  "se": 0.031228804661610193,
+  "prediction": -10.08,
+  "std_dQ": 4.416419908914927,
+  "std_linear_term_prediction": 3.598942860981436
+ },
+ "H_safe_mutations": {
+  "tau": 0.01,
+  "mutations": 50,
+  "floor": 0.02,
+  "coords_not_mutated": 160,
+  "coords_zero_sensitivity": 18,
+  "share_mutated": 0.6304849884526559,
+  "output_scale": 1.8622007624494834,
+  "rows": [
+   {
+    "lambda": 0.3333333333333333,
+    "sensitivity_scaling_max_rel_error": 1.2075040446784136e-15,
+    "max_abs_output_diff_sensitivity_mutation": 2.6645352591003757e-15,
+    "max_abs_output_diff_isotropic_mutation": 0.1691408594862313,
+    "max_mean_sq_output_change_of_mutation": 0.5004899673054779
+   },
+   {
+    "lambda": 3.0,
+    "sensitivity_scaling_max_rel_error": 1.1591832797385615e-15,
+    "max_abs_output_diff_sensitivity_mutation": 2.3314683517128287e-15,
+    "max_abs_output_diff_isotropic_mutation": 0.2721638213378872,
+    "max_mean_sq_output_change_of_mutation": 1.1041341776163338
+   },
+   {
+    "lambda": 16.0,
+    "sensitivity_scaling_max_rel_error": 0.0,
+    "max_abs_output_diff_sensitivity_mutation": 0.0,
+    "max_abs_output_diff_isotropic_mutation": 1.7021819746002325,
+    "max_mean_sq_output_change_of_mutation": 0.4089698502378033
+   }
+  ]
+ },
+ "checks": {
+  "0: G1, G2, G0 совпали с первой проверкой (сверка с архивом)": true,
+  "A: ручной градиент сходится с конечными разностями (1e-5)": false,
+  "A: градиент каждого батча ортогонален орбите слоя (|cos| < 1e-10)": true,
+  "A: градиент каждого батча ортогонален орбите каждого нейрона (|cos| < 1e-10)": true,
+  "B: шаг спуска меняет Q ровно на eta^2 (|g_in|^2 - |g_out|^2) (1e-10)": true,
+  "C: шаг по знаку градиента не ортогонален орбите (средний |cos| > 1e-3)": true,
+  "C: шаг с делением на корень из среднего квадрата не ортогонален орбите (средний |cos| > 1e-3)": true,
+  "D: затухание весов: Q' = (1 - eta kappa)^2 Q (1e-12)": true,
+  "E: разброс оценки ES вдоль орбиты равен |grad R| / sqrt(пар) (в пределах 10 %)": true,
+  "E: среднее оценки ES вдоль орбиты при малом sigma не отличимо от нуля (4 ст. ошибки)": true,
+  "E: у оценки ES разброс вдоль орбиты на много порядков больше, чем у градиента батча": true,
+  "F: при малом sigma снос для цели, равной выходу сети, сходится с первой поправкой (в пределах 15 %)": true,
+  "F: знак сноса совпадает с первой поправкой при обоих sigma (цель — выход сети)": true,
+  "G: изотропный шум: среднее dQ = s^2 (n_in - n_out) (4 ст. ошибки)": true,
+  "H: чувствительность масштабируется как 1/lambda на входящих и lambda на исходящих весах (1e-9)": true,
+  "H: мутация с делением на чувствительность даёт тот же выход в любой точке орбиты (1e-9)": true,
+  "H: изотропная мутация в разных точках орбиты даёт разный выход (> 1e-3)": true,
+  "H: мутации не вырождены и умеренны (средний квадрат изменения выхода между 1e-8 и 10)": true
+ },
+ "checks_failed": [
+  "A: ручной градиент сходится с конечными разностями (1e-5)"
+ ]
+}

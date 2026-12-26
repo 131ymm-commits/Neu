@@ -1,0 +1,74 @@
+-- Одно дело, другие параметры: ширина числа и порядок байтов.
+--   lightcraft,     crates/denoise-core/src/archive.rs:   u32_at — u32::from_le_bytes(b.get(at..at + 4)?)
+--   craft-anything, crates/formats/src/unreal_sound.rs:   le_u16 — u16::from_le_bytes(b.get(at..at + 2)?)
+--   pdfcraft,       crates/print/src/font_names.rs:       u16_at — u16::from_be_bytes(bytes.get(at..at + 2)?)
+from Prim.Native.Nat use suc, zero, ℕ, ◌*◌, ◌+◌, ◌≤◌
+from native.Bool use leb
+from native.List use drop, length, take
+from std.Bool use Bool, cond, false, true
+from std.List use List, [], reverse, ◌∷◌
+from std.Option use Option, none, some
+from std.Path use ap, refl, ◌≡◌
+
+-- число, записанное младшим байтом вперёд
+abbrev pub from_le : List ℕ → ℕ
+from_le [] = 0
+from_le (b ∷ rest) = b + 256 * from_le rest
+
+-- эталон базы: `rest` — байты, начиная с места at; ширина и порядок — параметры
+abbrev pub number : (width : ℕ) (big : Bool) (rest : List ℕ) → Option ℕ
+number width big rest =
+    cond (leb width (length rest)) (some (from_le (cond big (reverse (take width rest)) (take width rest)))) none
+
+-- три функции клонов, как они написаны
+abbrev pub u32_at : List ℕ → ℕ → Option ℕ
+u32_at bytes at = elim (drop at bytes) [
+    | [] ↦ none
+    | a ∷ r1 ↦ elim r1 [
+      | [] ↦ none
+      | b ∷ r2 ↦ elim r2 [ [] ↦ none | c ∷ r3 ↦ elim r3 [ [] ↦ none | d ∷ r4 ↦ some (a + 256 * (b + 256 * (c + 256 * (d + 256 * 0)))) ] ]
+      ]
+  ]
+
+abbrev pub le_u16 : List ℕ → ℕ → Option ℕ
+le_u16 bytes at = elim (drop at bytes) [ [] ↦ none | a ∷ r1 ↦ elim r1 [ [] ↦ none | b ∷ r2 ↦ some (a + 256 * (b + 256 * 0)) ] ]
+
+abbrev pub u16_at : List ℕ → ℕ → Option ℕ
+u16_at bytes at = elim (drop at bytes) [ [] ↦ none | a ∷ r1 ↦ elim r1 [ [] ↦ none | b ∷ r2 ↦ some (b + 256 * (a + 256 * 0)) ] ]
+
+long : (n k : ℕ) → n ≤ k → leb n k ≡ true
+long n k h = grind_qf
+
+same-u32 : (rest : List ℕ) → elim rest [
+    | [] ↦ none
+    | a ∷ r1 ↦ elim r1 [
+      | [] ↦ none
+      | b ∷ r2 ↦ elim r2 [ [] ↦ none | c ∷ r3 ↦ elim r3 [ [] ↦ none | d ∷ r4 ↦ some (a + 256 * (b + 256 * (c + 256 * (d + 256 * 0)))) ] ]
+      ]
+  ] ≡ number 4 false rest
+same-u32 [] = refl
+same-u32 (a ∷ []) = refl
+same-u32 (a ∷ b ∷ []) = refl
+same-u32 (a ∷ b ∷ c ∷ []) = refl
+same-u32 (a ∷ b ∷ c ∷ d ∷ r4) = rw (long 4 (suc (suc (suc (suc (length r4))))) omega) refl
+
+pub lightcraft-base : (bytes : List ℕ) (at : ℕ) → u32_at bytes at ≡ number 4 false (drop at bytes)
+lightcraft-base bytes at = same-u32 (drop at bytes)
+
+same-le16 : (rest : List ℕ) →
+    elim rest [ [] ↦ none | a ∷ r1 ↦ elim r1 [ [] ↦ none | b ∷ r2 ↦ some (a + 256 * (b + 256 * 0)) ] ] ≡ number 2 false rest
+same-le16 [] = refl
+same-le16 (a ∷ []) = refl
+same-le16 (a ∷ b ∷ r2) = rw (long 2 (suc (suc (length r2))) omega) refl
+
+pub craft_anything-base : (bytes : List ℕ) (at : ℕ) → le_u16 bytes at ≡ number 2 false (drop at bytes)
+craft_anything-base bytes at = same-le16 (drop at bytes)
+
+same-be16 : (rest : List ℕ) →
+    elim rest [ [] ↦ none | a ∷ r1 ↦ elim r1 [ [] ↦ none | b ∷ r2 ↦ some (b + 256 * (a + 256 * 0)) ] ] ≡ number 2 true rest
+same-be16 [] = refl
+same-be16 (a ∷ []) = refl
+same-be16 (a ∷ b ∷ r2) = rw (long 2 (suc (suc (length r2))) omega) refl
+
+pub pdfcraft-base : (bytes : List ℕ) (at : ℕ) → u16_at bytes at ≡ number 2 true (drop at bytes)
+pdfcraft-base bytes at = same-be16 (drop at bytes)
