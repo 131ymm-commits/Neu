@@ -51,6 +51,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Вывод прошлых частей
+        run: |
+          # Код — из коммита запуска, вывод — самый свежий из ветки. Иначе вторая часть начинает журнал заново и спорит с первой (ERRORS № 490).
+          n="${{ matrix.job }}"
+          git fetch -q origin "${GITHUB_REF_NAME}"
+          rm -rf "gha_out/$n"
+          if git cat-file -e "FETCH_HEAD:gha_out/$n" 2> /dev/null; then git restore --source=FETCH_HEAD --worktree -- "gha_out/$n"; fi
       - uses: actions/cache/restore@v4
         with:
           path: ~/neu-cache
@@ -85,9 +92,17 @@ jobs:
           if [ "${{ steps.run.outcome }}" != "success" ]; then echo "шаг прогона: ${{ steps.run.outcome }} (лимит шага 335 мин или сбой); вывод частичный" >> "gha_out/$n/log.txt"; fi
           git config user.name "Claude"
           git config user.email "noreply@anthropic.com"
-          git add "gha_out/$n" || true
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Прогон GitHub Actions (с кешем): результаты gha_cache/$n.sh, часть ${{ matrix.part }}"
+          rm -rf "$RUNNER_TEMP/out"; cp -r "gha_out/$n" "$RUNNER_TEMP/out"
           ok=0
-          for i in 1 2 3 4 5 6; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && { ok=1; break; }; sleep $((RANDOM % 20 + 5)); done
+          for i in 1 2 3 4 5 6; do
+            # Вывод кладётся поверх свежей ветки, а не сливается с ней: папка gha_out/<имя> принадлежит этому заданию.
+            if git fetch -q origin "${GITHUB_REF_NAME}" && git checkout -q -f --detach FETCH_HEAD; then
+              rm -rf "gha_out/$n"; cp -r "$RUNNER_TEMP/out" "gha_out/$n"
+              git add -A "gha_out/$n"
+              if git diff --cached --quiet; then ok=1; break; fi
+              git commit -q -m "Прогон GitHub Actions (с кешем): результаты gha_cache/$n.sh, часть ${{ matrix.part }}"
+              if git push -q origin "HEAD:${GITHUB_REF_NAME}"; then ok=1; break; fi
+            fi
+            sleep $((RANDOM % 20 + 5))
+          done
           if [ "$ok" != 1 ]; then echo "результаты не попали в ветку после 6 попыток"; exit 1; fi
