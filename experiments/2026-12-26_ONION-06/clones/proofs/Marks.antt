@@ -1,5 +1,5 @@
--- «Есть в строке "._-"» и «равен точке, „_“ или „-“» — одно и то же.
-from Prim.Native.Nat use suc, zero, ℕ
+-- Если знака нет в строке "._-", то он не точка, не «_» и не «-».
+from Prim.Native.Nat use ℕ
 from Rattle.core.specs.Sequences.Search use HasAny
 from native.Bool use eqb
 from native.List use get_elem?
@@ -7,30 +7,20 @@ from std.Bool use Bool, false, false≢true, true, ◌||◌
 from std.List use List, [], ◌∷◌
 from std.Logic use ◌↔◌
 from std.Option use some
-from std.Path use refl, ◌≡◌
+from std.Path use refl, sym, ◌∙◌, ◌≡◌
 
 abbrev marks : List ℕ
 marks = 46 ∷ 95 ∷ 45 ∷ []
-
-abbrev is_mark : ℕ → Bool
-is_mark b = eqb b 46 || eqb b 95 || eqb b 45
-
-listed : (i x : ℕ) → get_elem? marks i ≡ some x → is_mark x ≡ true
-listed zero x at = grind_qf only at
-listed (suc zero) x at = grind_qf only at
-listed (suc (suc zero)) x at = grind_qf only at
-listed (suc (suc (suc i))) x at = grind_qf only at
 
 not_true : (t : Bool) → (t ≡ true → ⊥) → t ≡ false
 not_true true never = absurd (never refl)
 not_true false _ = refl
 
-pub in_marks : (b : ℕ) (found : Bool)
-    → ((found ≡ true) ↔ HasAny (λ x. eqb x b) marks) → found ≡ is_mark b
-in_marks b true is =
-    let (i, x, at, same) = is.0 refl in
-    grind_qf only (listed i x at, same)
-in_marks b false is =
+pub unmarked : (b : ℕ) (found : Bool)
+    → ((found ≡ true) ↔ HasAny (λ x. eqb x b) marks)
+    → found ≡ false
+    → (eqb b 46 || eqb b 95 || eqb b 45) ≡ false
+unmarked b found is missing =
     let absent : (i x : ℕ) → get_elem? marks i ≡ some x → eqb x b ≡ false =
-      λ i x at. not_true (eqb x b) (λ same. false≢true (is.1 (i, x, at, same))) in
+      λ i x at. not_true (eqb x b) (λ same. false≢true (sym missing ∙ is.1 (i, x, at, same))) in
     grind_qf only (absent 0 46 refl, absent 1 95 refl, absent 2 45 refl)

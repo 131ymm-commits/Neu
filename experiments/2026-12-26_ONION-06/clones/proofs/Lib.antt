@@ -6,7 +6,7 @@ from Rattle.bytes.specs use field
 from Rattle.clones.crate.needs use
     names-a_id-valid_id-returns-goal, names-v_id-valid_id-returns-goal, numbers-any-le_u16-returns-goal,
     numbers-light-u32_at-returns-goal, numbers-pdf-u16_at-returns-goal
-from Rattle.clones.crate.proofs.Marks use in_marks
+from Rattle.clones.crate.proofs.Marks use unmarked
 pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
 from Rattle.core.specs.Lemmas.Traits.Listing use all_pass, items
 from Rattle.ids.specs use allowed
@@ -56,14 +56,19 @@ names-a_id-valid_id-returns known =
     elim known.after-if-contains.branch [
       | inl way ↦
           let each : way.all.result ≡ all allowed known.args.id.now =
-            all_pass way.all.ensures.value (items way.bytes.ensures.value) (grind in_marks) in
+            all_pass way.all.ensures.value (items way.bytes.ensures.value) grind in
           grind_qf
       | inr way ↦
           elim way.not-then-contains.branch [
             | inl off ↦ grind_qf
             | inr off ↦
                 let each : off.all.result ≡ all allowed known.args.id.now =
-                  all_pass off.all.ensures.value (items off.bytes.ensures.value) (grind in_marks) in
+                  all_pass off.all.ensures.value (items off.bytes.ensures.value) (grind, λ x _ stopped.
+                    elim stopped.after-if-is_ascii_alphanumeric.branch [
+                      | inl _ ↦ grind_qf
+                      | inr none ↦
+                          grind_qf (unmarked x none.contains.result none.contains.ensures.value none.if-contains.is)
+                    ]) in
                 grind_qf
           ]
     ]
