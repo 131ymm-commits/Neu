@@ -1,0 +1,8 @@
+коммит ac522ffab1061a55b4cb41347c2d0b0f66ef2a9d
+прогон 51909894281
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+4
+Docker version 29.4.2, build 055a478
+Python 3.13.18
+git version 2.56.1
+2026-12-26T06:35:14Z

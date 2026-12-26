@@ -1,0 +1,37 @@
+коммит ac522ffab1061a55b4cb41347c2d0b0f66ef2a9d
+прогон 51909894281
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+4
+Docker version 29.4.2, build 055a478
+Python 3.13.18
+git version 2.56.1
+2026-12-26T06:35:14Z
+проверок прошло 17
+образ libs sha256:8bb8906a3cad37cce6cab64676cc2bcfde18d931bbd224d1c2076c618f45ff15
+образ orig sha256:6a4d9e121ffe3a44b0c7e034b9e908a123ab7d17176a1a3b7812dcde90e4d044
+Python 3.13.18
+cbor2==5.9.0 click==8.5.1 colorama==0.4.6 docutils==0.23.2 pip==26.2.2 PyYAML==6.0.5 ruamel.yaml==0.19.1 six==1.17.0 starlark==0.5.0 tabulate==0.10.0 termcolor==3.4.0 tomli==2.5.0 tomlkit==0.15.3 u-msgpack-python==2.9.0 
+/usr/local/bin/shyaml
+/usr/local/bin/cfn-flip
+/usr/local/bin/remarshal
+/usr/local/bin/yamale
+/usr/local/bin/csvtomd
+/usr/local/bin/jtbl
+/usr/local/bin/ydiff
+/usr/local/bin/rst-lint
+модули импортируются
+/home/runner/work/Neu/Neu/gha_out/onion01_build/build/bodies/yaml-r1-4.json.xz {'remarshal': 0.9688, 'shyaml': 0.9938, 'cfn-flip': 0.9938, 'yamale': 1.0}
+/home/runner/work/Neu/Neu/gha_out/onion01_build/build/bodies/yaml-r2-4.json.xz {'shyaml': 1.0, 'cfn-flip': 1.0, 'yamale': 0.9875, 'remarshal': 0.9938}
+/home/runner/work/Neu/Neu/gha_out/onion01_build/build/bodies/yaml-r3-4.json.xz {'cfn-flip': 0.9938, 'yamale': 0.9938, 'remarshal': 1.0, 'shyaml': 1.0}
+/home/runner/work/Neu/Neu/gha_out/onion01_build/build/bodies/mixed-r1-4.json.xz {'jtbl': 1.0, 'ydiff': 1.0, 'rst-lint': 1.0, 'csvtomd': 1.0}
+/home/runner/work/Neu/Neu/gha_out/onion01_build/build/bodies/mixed-r2-4.json.xz {'ydiff': 1.0, 'rst-lint': 1.0, 'csvtomd': 1.0, 'jtbl': 1.0}
+/home/runner/work/Neu/Neu/gha_out/onion01_build/build/bodies/mixed-r3-4.json.xz {'rst-lint': 1.0, 'csvtomd': 1.0, 'jtbl': 0.9938, 'ydiff': 1.0}
+/home/runner/work/Neu/Neu/gha_out/onion01_sonnet/build/bodies/yaml-r1-4.json.xz {'remarshal': 1.0, 'shyaml': 1.0, 'cfn-flip': 1.0, 'yamale': 1.0}
+shyaml верно 1.0 функций библиотек 184 процессов 200
+cfn-flip верно 1.0 функций библиотек 696 процессов 200
+remarshal верно 1.0 функций библиотек 1261 процессов 200
+yamale верно 1.0 функций библиотек 780 процессов 200
+csvtomd верно 1.0 функций библиотек 282 процессов 200
+jtbl верно 1.0 функций библиотек 475 процессов 200
+ydiff верно 1.0 функций библиотек 405 процессов 200
+rst-lint верно 1.0 функций библиотек 821 процессов 200
