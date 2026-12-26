@@ -1,0 +1,257 @@
+=== build --subcommands //neu/clones_rust:clones_rust — код 1, 11 с
+Starting local Bazel server (9.3.1) and connecting to it...
+
+SUBCOMMAND: # _library rule target //neu/clones_rust:clones_rust [action 'Running the bodies step of //neu/clones_rust:clones_rust', configuration: 72a5446837369cd26452deae28ca8b1789d1ab4a7c21b1e160e1632e5f6b4b66, execution platform: @@platforms//host:host, mnemonic: RattleBodies]
+(cd /work/bazel/d89e356190f021e57400822dde626507/execroot/_main && \
+  exec env - \
+    GLIBC_TUNABLES='glibc.malloc.top_pad=67108864:glibc.malloc.hugetlb=1:glibc.malloc.tcache_count=1000' \
+  bazel-out/k8-fastbuild/bin/rattle bodies --crate-name clones_rust --threads 1 --output bazel-out/k8-fastbuild/bin/neu/clones_rust/clones_rust.rtb --interface bazel-out/k8-fastbuild/bin/library/core/core.rti --interface bazel-out/k8-fastbuild/bin/neu/base/ids/ids.rti --codegen-interface bazel-out/k8-fastbuild/bin/library/core/core.rtc --codegen-interface bazel-out/k8-fastbuild/bin/neu/base/ids/ids.rtc --export-output bazel-out/k8-fastbuild/bin/neu/clones_rust/clones_rust.rtg neu/clones_rust/src/lib.rt)
+# Configuration: 72a5446837369cd26452deae28ca8b1789d1ab4a7c21b1e160e1632e5f6b4b66
+# Execution platform: @@platforms//host:host
+# Runner: processwrapper-sandbox
+SUBCOMMAND: # _library rule target //neu/clones_rust:clones_rust [action 'Running the interface step of //neu/clones_rust:clones_rust', configuration: 72a5446837369cd26452deae28ca8b1789d1ab4a7c21b1e160e1632e5f6b4b66, execution platform: @@platforms//host:host, mnemonic: RattleInterface]
+(cd /work/bazel/d89e356190f021e57400822dde626507/execroot/_main && \
+  exec env - \
+    GLIBC_TUNABLES='glibc.malloc.top_pad=67108864:glibc.malloc.hugetlb=1:glibc.malloc.tcache_count=1000' \
+  bazel-out/k8-fastbuild/bin/rattle interface --crate-name clones_rust --threads 1 --output bazel-out/k8-fastbuild/bin/neu/clones_rust/clones_rust.rti --interface bazel-out/k8-fastbuild/bin/library/core/core.rti --interface bazel-out/k8-fastbuild/bin/neu/base/ids/ids.rti --codegen-interface bazel-out/k8-fastbuild/bin/library/core/core.rtc --codegen-interface bazel-out/k8-fastbuild/bin/neu/base/ids/ids.rtc --codegen-output bazel-out/k8-fastbuild/bin/neu/clones_rust/clones_rust.rtc neu/clones_rust/src/lib.rt)
+# Configuration: 72a5446837369cd26452deae28ca8b1789d1ab4a7c21b1e160e1632e5f6b4b66
+# Execution platform: @@platforms//host:host
+# Runner: processwrapper-sandbox
+SUBCOMMAND: # _library rule target //neu/clones_rust:clones_rust [action 'Running the object step of //neu/clones_rust:clones_rust', configuration: 72a5446837369cd26452deae28ca8b1789d1ab4a7c21b1e160e1632e5f6b4b66, execution platform: @@platforms//host:host, mnemonic: RattleObject]
+(cd /work/bazel/d89e356190f021e57400822dde626507/execroot/_main && \
+  exec env - \
+    GLIBC_TUNABLES='glibc.malloc.top_pad=67108864:glibc.malloc.hugetlb=1:glibc.malloc.tcache_count=1000' \
+  bazel-out/k8-fastbuild/bin/rattle object --crate-name clones_rust --threads 1 --output bazel-out/k8-fastbuild/bin/neu/clones_rust/clones_rust.rto --baseline --interface bazel-out/k8-fastbuild/bin/library/core/core.rti --interface bazel-out/k8-fastbuild/bin/neu/base/ids/ids.rti --codegen-interface bazel-out/k8-fastbuild/bin/library/core/core.rtc --codegen-interface bazel-out/k8-fastbuild/bin/neu/base/ids/ids.rtc neu/clones_rust/src/lib.rt)
+# Configuration: 72a5446837369cd26452deae28ca8b1789d1ab4a7c21b1e160e1632e5f6b4b66
+# Execution platform: @@platforms//host:host
+# Runner: processwrapper-sandbox
+SUBCOMMAND: # _library rule target //neu/clones_rust:clones_rust [action 'Running the object step of //neu/clones_rust:clones_rust', configuration: 72a5446837369cd26452deae28ca8b1789d1ab4a7c21b1e160e1632e5f6b4b66, execution platform: @@platforms//host:host, mnemonic: RattleObject]
+(cd /work/bazel/d89e356190f021e57400822dde626507/execroot/_main && \
+  exec env - \
+    GLIBC_TUNABLES='glibc.malloc.top_pad=67108864:glibc.malloc.hugetlb=1:glibc.malloc.tcache_count=1000' \
+  bazel-out/k8-fastbuild/bin/rattle object --crate-name clones_rust --threads 1 --output bazel-out/k8-fastbuild/bin/neu/clones_rust/clones_rust.rts bazel-out/k8-fastbuild/bin/neu/clones_rust/clones_rust.rtb bazel-out/k8-fastbuild/bin/library/core/core.rtg bazel-out/k8-fastbuild/bin/neu/base/bytes/bytes.rtg bazel-out/k8-fastbuild/bin/neu/base/ids/ids.rtg)
+# Configuration: 72a5446837369cd26452deae28ca8b1789d1ab4a7c21b1e160e1632e5f6b4b66
+# Execution platform: @@platforms//host:host
+# Runner: processwrapper-sandbox
+SUBCOMMAND: # _library rule target //neu/base/bytes:bytes.tests [action 'Checking the theorem of //neu/base/bytes:bytes.tests', configuration: 72a5446837369cd26452deae28ca8b1789d1ab4a7c21b1e160e1632e5f6b4b66, execution platform: @@platforms//host:host, mnemonic: RattleTheorem]
+(cd /work/bazel/d89e356190f021e57400822dde626507/execroot/_main && \
+  exec env - \
+    GLIBC_TUNABLES='glibc.malloc.top_pad=67108864:glibc.malloc.hugetlb=1:glibc.malloc.tcache_count=1000' \
+  bazel-out/k8-fastbuild/bin/rattle theorem --crate-name bytes --tests --output bazel-out/k8-fastbuild/bin/neu/base/bytes/bytes.tests.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic 'std=antt/lib/src' --logic 'native=antt/lib/native/src' --logic 'collections=antt/port/collections/src' --logic 'seplogic=antt/port/seplogic/src' --logic 'RattleIntegers=logic/semantics/integers/src' --logic 'RattleTrees=logic/semantics/trees/src' --logic 'RattleIeee=logic/semantics/ieee/src' --logic 'RattleLanguage=logic/semantics/language/src' --logic 'RattleTypeCheck=logic/guarantees/typecheck/src' --logic 'RattleMemory=logic/semantics/memory/src' --logic 'RattleDenotation=logic/semantics/denotation/src' --logic 'RattleMachine=logic/semantics/machine/src' --logic 'RattleGuarantees=logic/guarantees/src' --logic 'RattleLinuxInputs=logic/linux/inputs/src' --logic 'RattleAssembly=logic/assembly/src' --logic 'RattleRoutines=logic/routines/src' --logic 'RattleCallTable=external/+call_table+call_table/src' --logic 'RattleLinux=logic/linux/calls/src' --logic 'RattleAssertions=logic/assertions/src' --logic 'RattleTriples=logic/triples/src' --logic 'RattleOwnership=logic/ownership/src' --logic 'RattleSpecs=logic/specs/src' --logic 'RattleLinuxSignatures=logic/linux/signatures/src' --logic 'RattleDescriptions=logic/descriptions/src' --logic 'RattleGenerated=logic/generated/src' --logic 'RattleSep=logic/sep/src' --logic 'RattleTypes=logic/types/src' --logic 'RattleContracts=logic/contracts/src' --logic 'RattleStatements=logic/statements/src' --logic 'RattleCoroutines=logic/coroutines/src' --logic 'RattleTyping=logic/typing/src' --logic 'RattleFutures=logic/futures/src' --logic 'RattleGlue=logic/glue/src' --logic 'reals=antt/lib/reals/src' --logic 'RattleFloats=logic/floats/src' --logic 'RattleForeign=logic/foreign/src' --logic 'RattleSwapping=logic/swapping/src' --logic 'text=antt/lib/native-text/src' --logic 'RattleChecker=logic/checker/src' --logic 'RattleLinuxDescriptors=logic/linux/descriptors/src' --logic 'RattleReordering=logic/reordering/src' --checked-logic bazel-out/k8-fastbuild/bin/bazel/checked_logic --interface bazel-out/k8-fastbuild/bin/library/core/core.rti --contracts bazel-out/k8-fastbuild/bin/library/core/core.contracts --antt 'Digits.antt=neu/base/bytes/proofs/Digits.antt' --antt 'Invariants.antt=neu/base/bytes/proofs/Invariants.antt' --antt 'Lib.antt=neu/base/bytes/proofs/Lib.antt' --spec 'Lib.antt=neu/base/bytes/specs/Lib.antt' --untracked neu/base/bytes/src/lib.rt)
+# Configuration: 72a5446837369cd26452deae28ca8b1789d1ab4a7c21b1e160e1632e5f6b4b66
+# Execution platform: @@platforms//host:host
+# Runner: processwrapper-sandbox
+SUBCOMMAND: # _library rule target //neu/base/bytes:bytes [action 'Checking the theorem of //neu/base/bytes:bytes', configuration: 72a5446837369cd26452deae28ca8b1789d1ab4a7c21b1e160e1632e5f6b4b66, execution platform: @@platforms//host:host, mnemonic: RattleTheorem]
+(cd /work/bazel/d89e356190f021e57400822dde626507/execroot/_main && \
+  exec env - \
+    GLIBC_TUNABLES='glibc.malloc.top_pad=67108864:glibc.malloc.hugetlb=1:glibc.malloc.tcache_count=1000' \
+  bazel-out/k8-fastbuild/bin/rattle theorem --crate-name bytes --output bazel-out/k8-fastbuild/bin/neu/base/bytes/bytes.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic 'std=antt/lib/src' --logic 'native=antt/lib/native/src' --logic 'collections=antt/port/collections/src' --logic 'seplogic=antt/port/seplogic/src' --logic 'RattleIntegers=logic/semantics/integers/src' --logic 'RattleTrees=logic/semantics/trees/src' --logic 'RattleIeee=logic/semantics/ieee/src' --logic 'RattleLanguage=logic/semantics/language/src' --logic 'RattleTypeCheck=logic/guarantees/typecheck/src' --logic 'RattleMemory=logic/semantics/memory/src' --logic 'RattleDenotation=logic/semantics/denotation/src' --logic 'RattleMachine=logic/semantics/machine/src' --logic 'RattleGuarantees=logic/guarantees/src' --logic 'RattleLinuxInputs=logic/linux/inputs/src' --logic 'RattleAssembly=logic/assembly/src' --logic 'RattleRoutines=logic/routines/src' --logic 'RattleCallTable=external/+call_table+call_table/src' --logic 'RattleLinux=logic/linux/calls/src' --logic 'RattleAssertions=logic/assertions/src' --logic 'RattleTriples=logic/triples/src' --logic 'RattleOwnership=logic/ownership/src' --logic 'RattleSpecs=logic/specs/src' --logic 'RattleLinuxSignatures=logic/linux/signatures/src' --logic 'RattleDescriptions=logic/descriptions/src' --logic 'RattleGenerated=logic/generated/src' --logic 'RattleSep=logic/sep/src' --logic 'RattleTypes=logic/types/src' --logic 'RattleContracts=logic/contracts/src' --logic 'RattleStatements=logic/statements/src' --logic 'RattleCoroutines=logic/coroutines/src' --logic 'RattleTyping=logic/typing/src' --logic 'RattleFutures=logic/futures/src' --logic 'RattleGlue=logic/glue/src' --logic 'reals=antt/lib/reals/src' --logic 'RattleFloats=logic/floats/src' --logic 'RattleForeign=logic/foreign/src' --logic 'RattleSwapping=logic/swapping/src' --logic 'text=antt/lib/native-text/src' --logic 'RattleChecker=logic/checker/src' --logic 'RattleLinuxDescriptors=logic/linux/descriptors/src' --logic 'RattleReordering=logic/reordering/src' --checked-logic bazel-out/k8-fastbuild/bin/bazel/checked_logic --interface bazel-out/k8-fastbuild/bin/library/core/core.rti --contracts bazel-out/k8-fastbuild/bin/library/core/core.contracts --contracts bazel-out/k8-fastbuild/bin/neu/base/bytes/bytes.contracts --antt 'Digits.antt=neu/base/bytes/proofs/Digits.antt' --antt 'Invariants.antt=neu/base/bytes/proofs/Invariants.antt' --antt 'Lib.antt=neu/base/bytes/proofs/Lib.antt' --untracked neu/base/bytes/src/lib.rt)
+# Configuration: 72a5446837369cd26452deae28ca8b1789d1ab4a7c21b1e160e1632e5f6b4b66
+# Execution platform: @@platforms//host:host
+# Runner: processwrapper-sandbox
+SUBCOMMAND: # _library rule target //neu/clones_rust:clones_rust.tests [action 'Checking the theorem of //neu/clones_rust:clones_rust.tests', configuration: 72a5446837369cd26452deae28ca8b1789d1ab4a7c21b1e160e1632e5f6b4b66, execution platform: @@platforms//host:host, mnemonic: RattleTheorem]
+(cd /work/bazel/d89e356190f021e57400822dde626507/execroot/_main && \
+  exec env - \
+    GLIBC_TUNABLES='glibc.malloc.top_pad=67108864:glibc.malloc.hugetlb=1:glibc.malloc.tcache_count=1000' \
+  bazel-out/k8-fastbuild/bin/rattle theorem --crate-name clones_rust --tests --output bazel-out/k8-fastbuild/bin/neu/clones_rust/clones_rust.tests.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic 'std=antt/lib/src' --logic 'native=antt/lib/native/src' --logic 'collections=antt/port/collections/src' --logic 'seplogic=antt/port/seplogic/src' --logic 'RattleIntegers=logic/semantics/integers/src' --logic 'RattleTrees=logic/semantics/trees/src' --logic 'RattleIeee=logic/semantics/ieee/src' --logic 'RattleLanguage=logic/semantics/language/src' --logic 'RattleTypeCheck=logic/guarantees/typecheck/src' --logic 'RattleMemory=logic/semantics/memory/src' --logic 'RattleDenotation=logic/semantics/denotation/src' --logic 'RattleMachine=logic/semantics/machine/src' --logic 'RattleGuarantees=logic/guarantees/src' --logic 'RattleLinuxInputs=logic/linux/inputs/src' --logic 'RattleAssembly=logic/assembly/src' --logic 'RattleRoutines=logic/routines/src' --logic 'RattleCallTable=external/+call_table+call_table/src' --logic 'RattleLinux=logic/linux/calls/src' --logic 'RattleAssertions=logic/assertions/src' --logic 'RattleTriples=logic/triples/src' --logic 'RattleOwnership=logic/ownership/src' --logic 'RattleSpecs=logic/specs/src' --logic 'RattleLinuxSignatures=logic/linux/signatures/src' --logic 'RattleDescriptions=logic/descriptions/src' --logic 'RattleGenerated=logic/generated/src' --logic 'RattleSep=logic/sep/src' --logic 'RattleTypes=logic/types/src' --logic 'RattleContracts=logic/contracts/src' --logic 'RattleStatements=logic/statements/src' --logic 'RattleCoroutines=logic/coroutines/src' --logic 'RattleTyping=logic/typing/src' --logic 'RattleFutures=logic/futures/src' --logic 'RattleGlue=logic/glue/src' --logic 'reals=antt/lib/reals/src' --logic 'RattleFloats=logic/floats/src' --logic 'RattleForeign=logic/foreign/src' --logic 'RattleSwapping=logic/swapping/src' --logic 'text=antt/lib/native-text/src' --logic 'RattleChecker=logic/checker/src' --logic 'RattleLinuxDescriptors=logic/linux/descriptors/src' --logic 'RattleReordering=logic/reordering/src' --checked-logic bazel-out/k8-fastbuild/bin/bazel/checked_logic --interface bazel-out/k8-fastbuild/bin/library/core/core.rti --interface bazel-out/k8-fastbuild/bin/neu/base/ids/ids.rti --contracts bazel-out/k8-fastbuild/bin/library/core/core.contracts --contracts bazel-out/k8-fastbuild/bin/neu/base/ids/ids.contracts --antt 'Lib.antt=neu/clones_rust/proofs/Lib.antt' --spec 'Lib.antt=neu/clones_rust/specs/Lib.antt' --untracked neu/clones_rust/src/lib.rt)
+# Configuration: 72a5446837369cd26452deae28ca8b1789d1ab4a7c21b1e160e1632e5f6b4b66
+# Execution platform: @@platforms//host:host
+# Runner: processwrapper-sandbox
+SUBCOMMAND: # _library rule target //neu/clones_rust:clones_rust [action 'Checking the contracts of //neu/clones_rust:clones_rust', configuration: 72a5446837369cd26452deae28ca8b1789d1ab4a7c21b1e160e1632e5f6b4b66, execution platform: @@platforms//host:host, mnemonic: RattleContracts]
+(cd /work/bazel/d89e356190f021e57400822dde626507/execroot/_main && \
+  exec env - \
+    GLIBC_TUNABLES='glibc.malloc.top_pad=67108864:glibc.malloc.hugetlb=1:glibc.malloc.tcache_count=1000' \
+  bazel-out/k8-fastbuild/bin/rattle contracts --crate-name clones_rust --library-crates core --output bazel-out/k8-fastbuild/bin/neu/clones_rust/clones_rust.contracts --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic 'std=antt/lib/src' --logic 'native=antt/lib/native/src' --logic 'collections=antt/port/collections/src' --logic 'seplogic=antt/port/seplogic/src' --logic 'RattleIntegers=logic/semantics/integers/src' --logic 'RattleTrees=logic/semantics/trees/src' --logic 'RattleIeee=logic/semantics/ieee/src' --logic 'RattleLanguage=logic/semantics/language/src' --logic 'RattleTypeCheck=logic/guarantees/typecheck/src' --logic 'RattleMemory=logic/semantics/memory/src' --logic 'RattleDenotation=logic/semantics/denotation/src' --logic 'RattleMachine=logic/semantics/machine/src' --logic 'RattleGuarantees=logic/guarantees/src' --logic 'RattleLinuxInputs=logic/linux/inputs/src' --logic 'RattleAssembly=logic/assembly/src' --logic 'RattleRoutines=logic/routines/src' --logic 'RattleCallTable=external/+call_table+call_table/src' --logic 'RattleLinux=logic/linux/calls/src' --logic 'RattleAssertions=logic/assertions/src' --logic 'RattleTriples=logic/triples/src' --logic 'RattleOwnership=logic/ownership/src' --logic 'RattleSpecs=logic/specs/src' --logic 'RattleLinuxSignatures=logic/linux/signatures/src' --logic 'RattleDescriptions=logic/descriptions/src' --logic 'RattleGenerated=logic/generated/src' --logic 'RattleSep=logic/sep/src' --logic 'RattleTypes=logic/types/src' --logic 'RattleContracts=logic/contracts/src' --logic 'RattleStatements=logic/statements/src' --logic 'RattleCoroutines=logic/coroutines/src' --logic 'RattleTyping=logic/typing/src' --logic 'RattleFutures=logic/futures/src' --logic 'RattleGlue=logic/glue/src' --logic 'reals=antt/lib/reals/src' --logic 'RattleFloats=logic/floats/src' --logic 'RattleForeign=logic/foreign/src' --logic 'RattleSwapping=logic/swapping/src' --logic 'text=antt/lib/native-text/src' --logic 'RattleChecker=logic/checker/src' --logic 'RattleLinuxDescriptors=logic/linux/descriptors/src' --logic 'RattleReordering=logic/reordering/src' --checked-logic bazel-out/k8-fastbuild/bin/bazel/checked_logic --interface bazel-out/k8-fastbuild/bin/library/core/core.rti --interface bazel-out/k8-fastbuild/bin/neu/base/ids/ids.rti --contracts bazel-out/k8-fastbuild/bin/library/core/core.contracts --contracts bazel-out/k8-fastbuild/bin/neu/base/ids/ids.contracts --antt 'Lib.antt=neu/clones_rust/specs/Lib.antt' --untracked neu/clones_rust/src/lib.rt)
+# Configuration: 72a5446837369cd26452deae28ca8b1789d1ab4a7c21b1e160e1632e5f6b4b66
+# Execution platform: @@platforms//host:host
+# Runner: processwrapper-sandbox
+SUBCOMMAND: # _library rule target //neu/clones_rust:clones_rust [action 'Checking the theorem of //neu/clones_rust:clones_rust', configuration: 72a5446837369cd26452deae28ca8b1789d1ab4a7c21b1e160e1632e5f6b4b66, execution platform: @@platforms//host:host, mnemonic: RattleTheorem]
+(cd /work/bazel/d89e356190f021e57400822dde626507/execroot/_main && \
+  exec env - \
+    GLIBC_TUNABLES='glibc.malloc.top_pad=67108864:glibc.malloc.hugetlb=1:glibc.malloc.tcache_count=1000' \
+  bazel-out/k8-fastbuild/bin/rattle theorem --crate-name clones_rust --output bazel-out/k8-fastbuild/bin/neu/clones_rust/clones_rust.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic 'std=antt/lib/src' --logic 'native=antt/lib/native/src' --logic 'collections=antt/port/collections/src' --logic 'seplogic=antt/port/seplogic/src' --logic 'RattleIntegers=logic/semantics/integers/src' --logic 'RattleTrees=logic/semantics/trees/src' --logic 'RattleIeee=logic/semantics/ieee/src' --logic 'RattleLanguage=logic/semantics/language/src' --logic 'RattleTypeCheck=logic/guarantees/typecheck/src' --logic 'RattleMemory=logic/semantics/memory/src' --logic 'RattleDenotation=logic/semantics/denotation/src' --logic 'RattleMachine=logic/semantics/machine/src' --logic 'RattleGuarantees=logic/guarantees/src' --logic 'RattleLinuxInputs=logic/linux/inputs/src' --logic 'RattleAssembly=logic/assembly/src' --logic 'RattleRoutines=logic/routines/src' --logic 'RattleCallTable=external/+call_table+call_table/src' --logic 'RattleLinux=logic/linux/calls/src' --logic 'RattleAssertions=logic/assertions/src' --logic 'RattleTriples=logic/triples/src' --logic 'RattleOwnership=logic/ownership/src' --logic 'RattleSpecs=logic/specs/src' --logic 'RattleLinuxSignatures=logic/linux/signatures/src' --logic 'RattleDescriptions=logic/descriptions/src' --logic 'RattleGenerated=logic/generated/src' --logic 'RattleSep=logic/sep/src' --logic 'RattleTypes=logic/types/src' --logic 'RattleContracts=logic/contracts/src' --logic 'RattleStatements=logic/statements/src' --logic 'RattleCoroutines=logic/coroutines/src' --logic 'RattleTyping=logic/typing/src' --logic 'RattleFutures=logic/futures/src' --logic 'RattleGlue=logic/glue/src' --logic 'reals=antt/lib/reals/src' --logic 'RattleFloats=logic/floats/src' --logic 'RattleForeign=logic/foreign/src' --logic 'RattleSwapping=logic/swapping/src' --logic 'text=antt/lib/native-text/src' --logic 'RattleChecker=logic/checker/src' --logic 'RattleLinuxDescriptors=logic/linux/descriptors/src' --logic 'RattleReordering=logic/reordering/src' --checked-logic bazel-out/k8-fastbuild/bin/bazel/checked_logic --interface bazel-out/k8-fastbuild/bin/library/core/core.rti --interface bazel-out/k8-fastbuild/bin/neu/base/ids/ids.rti --contracts bazel-out/k8-fastbuild/bin/library/core/core.contracts --contracts bazel-out/k8-fastbuild/bin/neu/base/ids/ids.contracts --contracts bazel-out/k8-fastbuild/bin/neu/clones_rust/clones_rust.contracts --antt 'Lib.antt=neu/clones_rust/proofs/Lib.antt' --untracked neu/clones_rust/src/lib.rt)
+# Configuration: 72a5446837369cd26452deae28ca8b1789d1ab4a7c21b1e160e1632e5f6b4b66
+# Execution platform: @@platforms//host:host
+# Runner: processwrapper-sandbox
+SUBCOMMAND: # _library rule target //neu/base/bytes:bytes [action 'Checking the typing of //neu/base/bytes:bytes', configuration: 72a5446837369cd26452deae28ca8b1789d1ab4a7c21b1e160e1632e5f6b4b66, execution platform: @@platforms//host:host, mnemonic: RattleTyping]
+(cd /work/bazel/d89e356190f021e57400822dde626507/execroot/_main && \
+  exec env - \
+    GLIBC_TUNABLES='glibc.malloc.top_pad=67108864:glibc.malloc.hugetlb=1:glibc.malloc.tcache_count=1000' \
+  bazel-out/k8-fastbuild/bin/rattle typing --crate-name bytes --output bazel-out/k8-fastbuild/bin/neu/base/bytes/bytes.typing --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic 'std=antt/lib/src' --logic 'native=antt/lib/native/src' --logic 'collections=antt/port/collections/src' --logic 'seplogic=antt/port/seplogic/src' --logic 'RattleIntegers=logic/semantics/integers/src' --logic 'RattleTrees=logic/semantics/trees/src' --logic 'RattleIeee=logic/semantics/ieee/src' --logic 'RattleLanguage=logic/semantics/language/src' --logic 'RattleTypeCheck=logic/guarantees/typecheck/src' --logic 'RattleMemory=logic/semantics/memory/src' --logic 'RattleDenotation=logic/semantics/denotation/src' --logic 'RattleMachine=logic/semantics/machine/src' --logic 'RattleGuarantees=logic/guarantees/src' --logic 'RattleLinuxInputs=logic/linux/inputs/src' --logic 'RattleAssembly=logic/assembly/src' --logic 'RattleRoutines=logic/routines/src' --logic 'RattleCallTable=external/+call_table+call_table/src' --logic 'RattleLinux=logic/linux/calls/src' --logic 'RattleAssertions=logic/assertions/src' --logic 'RattleTriples=logic/triples/src' --logic 'RattleOwnership=logic/ownership/src' --logic 'RattleSpecs=logic/specs/src' --logic 'RattleLinuxSignatures=logic/linux/signatures/src' --logic 'RattleDescriptions=logic/descriptions/src' --logic 'RattleGenerated=logic/generated/src' --logic 'RattleSep=logic/sep/src' --logic 'RattleTypes=logic/types/src' --logic 'RattleContracts=logic/contracts/src' --logic 'RattleStatements=logic/statements/src' --logic 'RattleCoroutines=logic/coroutines/src' --logic 'RattleTyping=logic/typing/src' --logic 'RattleFutures=logic/futures/src' --logic 'RattleGlue=logic/glue/src' --logic 'reals=antt/lib/reals/src' --logic 'RattleFloats=logic/floats/src' --logic 'RattleForeign=logic/foreign/src' --logic 'RattleSwapping=logic/swapping/src' --logic 'text=antt/lib/native-text/src' --logic 'RattleChecker=logic/checker/src' --logic 'RattleLinuxDescriptors=logic/linux/descriptors/src' --logic 'RattleReordering=logic/reordering/src' --checked-logic bazel-out/k8-fastbuild/bin/bazel/checked_logic --contracts bazel-out/k8-fastbuild/bin/library/core/core.contracts bazel-out/k8-fastbuild/bin/neu/base/bytes/bytes.theorem)
+# Configuration: 72a5446837369cd26452deae28ca8b1789d1ab4a7c21b1e160e1632e5f6b4b66
+# Execution platform: @@platforms//host:host
+# Runner: processwrapper-sandbox
+ERROR: /rattle/rattle/neu/clones_rust/BUILD.bazel:4:15: Checking the theorem of //neu/clones_rust:clones_rust failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //neu/clones_rust:clones_rust) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name clones_rust --output bazel-out/k8-fastbuild/bin/neu/clones_rust/clones_rust.theorem --threads 12 --logic-hashes ... (remaining 99 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `names-v_id-valid_id` has goals that its tactic doesn't prove
+ --> neu/clones_rust/src/names.rt:8:5
+  |
+8 |     pub fn valid_id(id: &str) -> bool
+  |     ^
+    -- the contract of `names-v_id-valid_id-closure-1-FnMut-call_mut`, from its body:
+      this-call : ThisCall
+      args : { self : MutValue names-v_id-valid_id-closure-1-Value; parameter-1 : TupleOf (cons ℕ nil); }
+      requires : ⟦pre self.old arguments⟧ where self = args.self, arguments = args.parameter-1
+      ranges : { parameter-1-field-0 : args.parameter-1 < (2 ^ 8); }
+      is_ascii_alphanumeric : { result : Bool; ensures : { value : ⟦result ≡ specs.char.is_ascii_alphanumeric self.now⟧ where self = { now = args.parameter-1; }, result = is_ascii_alphanumeric.result; }; }
+      after-if-is_ascii_alphanumeric : { value : Bool; branch :
+      | inl way
+        after-if-is_ascii_alphanumeric-2 : { branch :
+        | inl way
+          if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ true; }
+        | inr way
+          if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+          matches!match-b : { value : Bool; branch :
+          | inl way
+            matches!in_46 : { is : IsOneOf (int_sort u8) (46 ∷ (95 ∷ (45 ∷ []))) args.parameter-1; }
+            value-is : matches!match-b.value ≡ true
+          | inr way
+            matches!in_default : { is : IsNoneOf (int_sort u8) (46 ∷ (95 ∷ (45 ∷ []))) args.parameter-1; }
+            value-is : matches!match-b.value ≡ false
+          }
+          matches!if : { is : matches!match-b.value ≡ true; }
+        }
+        value-is : after-if-is_ascii_alphanumeric.value ≡ true
+      | inr way
+        if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+        matches!match-b : { value : Bool; branch :
+        | inl way
+          matches!in_46 : { is : IsOneOf (int_sort u8) (46 ∷ (95 ∷ (45 ∷ []))) args.parameter-1; }
+          value-is : matches!match-b.value ≡ true
+        | inr way
+          matches!in_default : { is : IsNoneOf (int_sort u8) (46 ∷ (95 ∷ (45 ∷ []))) args.parameter-1; }
+          value-is : matches!match-b.value ≡ false
+        }
+        matches!if : { is : matches!match-b.value ≡ false; }
+        value-is : after-if-is_ascii_alphanumeric.value ≡ false
+      }
+      end-value : args.self.new ≡ args.self.old
+    returns, line 11 : after-if-is_ascii_alphanumeric.value
+    -- the goals of `names-v_id-valid_id`:
+      this-call : ThisCall
+      args : { id : str-RefStr-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { id-facts : str-RefStr-facts target args.id; }
+      new : { result : ops-range-RangeInclusive-Value ℕ; ensures : { value : ⟦(result.start ≡ start) × (result.end ≡ end) × (result.is_exhausted ≡ false)⟧ where start = 1, end = 64, result = new.result; }; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.id, result = len.result; }; range : len.result < (address_space target); }
+      contains : { result : Bool; }
+      drop-value : ⟦dropped self⟧ where self = new.result
+      after-if-contains : { value : Bool; branch :
+      | inl way
+        if-contains : { is : contains.result ≡ true; }
+        bytes : { result : str-chars-Bytes-Value; ensures : { value : ⟦result ≡ self.now⟧ where self = args.id, result = bytes.result; }; }
+        borrow-all : { new : str-chars-Bytes-Value; }
+        all : { result : Bool; ensures : { value : ⟦specs.results.Checks Self-Iterator.next_gives P-FnMut.post true self.old predicate result self.new⟧ where self = { old = bytes.result; new = borrow-all.new; }, predicate = { }, result = all.result; }; }
+        drop-value-2 : ⟦dropped self⟧ where self = borrow-all.new
+        if-all : { is : all.result ≡ true; }
+        value-is : after-if-contains.value ≡ true
+      | inr way
+        not-then-contains : { branch :
+        | inl way
+          if-contains : { is : contains.result ≡ false; }
+        | inr way
+          if-contains : { is : contains.result ≡ true; }
+          bytes : { result : str-chars-Bytes-Value; ensures : { value : ⟦result ≡ self.now⟧ where self = args.id, result = bytes.result; }; }
+          borrow-all : { new : str-chars-Bytes-Value; }
+          all : { result : Bool; ensures : { value : ⟦specs.results.Checks Self-Iterator.next_gives P-FnMut.post true self.old predicate result self.new⟧ where self = { old = bytes.result; new = borrow-all.new; }, predicate = { }, result = all.result; }; }
+          drop-value-2 : ⟦dropped self⟧ where self = borrow-all.new
+          if-all : { is : all.result ≡ false; }
+        }
+        value-is : after-if-contains.value ≡ false
+      }
+    goal returns, line 11 : ⟦result ≡ specs.valid_id id.now⟧ where id = args.id, result = after-if-contains.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.clones_rust.crate.needs use names-v_id-valid_id-returns-goal
+      pub names-v_id-valid_id-returns {𝓁} : names-v_id-valid_id-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      names-v_id-valid_id-returns known = grind_qf
+
+error: `names-a_id-valid_id` has goals that its tactic doesn't prove
+  --> neu/clones_rust/src/names.rt:17:5
+   |
+17 |     pub fn valid_id(id: &str) -> bool
+   |     ^
+    -- the contract of `names-a_id-valid_id-closure-1-FnMut-call_mut`, from its body:
+      this-call : ThisCall
+      args : { self : MutValue names-a_id-valid_id-closure-1-Value; parameter-1 : TupleOf (cons ℕ nil); }
+      requires : ⟦pre self.old arguments⟧ where self = args.self, arguments = args.parameter-1
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { parameter-1-field-0 : args.parameter-1 < (2 ^ 8); }
+      is_ascii_alphanumeric : { result : Bool; ensures : { value : ⟦result ≡ specs.char.is_ascii_alphanumeric self.now⟧ where self = { now = args.parameter-1; }, result = is_ascii_alphanumeric.result; }; }
+      after-if-is_ascii_alphanumeric : { value : Bool; branch :
+      | inl way
+        after-if-is_ascii_alphanumeric-2 : { branch :
+        | inl way
+          if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ true; }
+        | inr way
+          if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+          contains : { result : Bool; }
+          if-contains : { is : contains.result ≡ true; }
+        }
+        value-is : after-if-is_ascii_alphanumeric.value ≡ true
+      | inr way
+        if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+        contains : { result : Bool; }
+        if-contains : { is : contains.result ≡ false; }
+        value-is : after-if-is_ascii_alphanumeric.value ≡ false
+      }
+      end-value : args.self.new ≡ args.self.old
+    returns, line 20 : after-if-is_ascii_alphanumeric.value
+    -- the goals of `names-a_id-valid_id`:
+      this-call : ThisCall
+      args : { id : str-RefStr-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { id-facts : str-RefStr-facts target args.id; }
+      new : { result : ops-range-RangeInclusive-Value ℕ; ensures : { value : ⟦(result.start ≡ start) × (result.end ≡ end) × (result.is_exhausted ≡ false)⟧ where start = 1, end = 64, result = new.result; }; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.id, result = len.result; }; range : len.result < (address_space target); }
+      contains : { result : Bool; }
+      drop-value : ⟦dropped self⟧ where self = new.result
+      after-if-contains : { value : Bool; branch :
+      | inl way
+        if-contains : { is : contains.result ≡ true; }
+        bytes : { result : str-chars-Bytes-Value; ensures : { value : ⟦result ≡ self.now⟧ where self = args.id, result = bytes.result; }; }
+        borrow-all : { new : str-chars-Bytes-Value; }
+        all : { result : Bool; ensures : { value : ⟦specs.results.Checks Self-Iterator.next_gives P-FnMut.post true self.old predicate result self.new⟧ where self = { old = bytes.result; new = borrow-all.new; }, predicate = { }, result = all.result; }; }
+        drop-value-2 : ⟦dropped self⟧ where self = borrow-all.new
+        if-all : { is : all.result ≡ true; }
+        value-is : after-if-contains.value ≡ true
+      | inr way
+        not-then-contains : { branch :
+        | inl way
+          if-contains : { is : contains.result ≡ false; }
+        | inr way
+          if-contains : { is : contains.result ≡ true; }
+          bytes : { result : str-chars-Bytes-Value; ensures : { value : ⟦result ≡ self.now⟧ where self = args.id, result = bytes.result; }; }
+          borrow-all : { new : str-chars-Bytes-Value; }
+          all : { result : Bool; ensures : { value : ⟦specs.results.Checks Self-Iterator.next_gives P-FnMut.post true self.old predicate result self.new⟧ where self = { old = bytes.result; new = borrow-all.new; }, predicate = { }, result = all.result; }; }
+          drop-value-2 : ⟦dropped self⟧ where self = borrow-all.new
+          if-all : { is : all.result ≡ false; }
+        }
+        value-is : after-if-contains.value ≡ false
+      }
+    goal returns, line 20 : ⟦result ≡ specs.valid_id id.now⟧ where id = args.id, result = after-if-contains.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.clones_rust.crate.needs use names-a_id-valid_id-returns-goal
+      pub names-a_id-valid_id-returns {𝓁} : names-a_id-valid_id-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      names-a_id-valid_id-returns known = grind_qf
+
+found 2 errors
+Target //neu/clones_rust:clones_rust failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+ERROR: Build did NOT complete successfully
+
+круг 13 закончен в 17:14:43 UTC
