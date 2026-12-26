@@ -222,5 +222,308 @@
    "ошибка": ""
   },
   "тело отвечает как исходная": true
+ },
+ {
+  "тело": "gha_out/onion01_build/build/bodies/yaml-r1-4.json.xz",
+  "правка": [
+   [
+    "common/formats/pyyaml_format.py",
+    "        loader.flatten_mapping(node)\n        return mapping(loader.construct_pairs(node))\n",
+    "        return mapping(loader.construct_pairs(node))\n"
+   ]
+  ],
+  "случай": "merge",
+  "программа": "cfn-flip",
+  "аргументы": [
+   "-j",
+   "data.yaml"
+  ],
+  "вход": null,
+  "файлы": {
+   "data.yaml": "base: &b\n  kind: small\nitem:\n  <<: *b\n  name: a\n"
+  },
+  "исходная": {
+   "код": 1,
+   "вывод": "",
+   "ошибка": "Error: could not determine a constructor for the tag 'tag:yaml.org,2002:merge'\n  in \"<unicode string>\", line 4, column 3:\n      <<: *b\n      ^\n"
+  },
+  "в теле": {
+   "код": 1,
+   "вывод": "",
+   "ошибка": "Error: Cannot convert data to JSON (keys must be str, int, float, bool or None, not TaggedValue)\n"
+  },
+  "тело отвечает как исходная": true
+ },
+ {
+  "тело": "gha_out/onion01_build/build/bodies/yaml-r1-4.json.xz",
+  "правка": [
+   [
+    "common/formats/pyyaml_format.py",
+    "        loader.flatten_mapping(node)\n        return mapping(loader.construct_pairs(node))\n",
+    "        return mapping(loader.construct_pairs(node))\n"
+   ]
+  ],
+  "случай": "merge",
+  "программа": "shyaml",
+  "аргументы": [
+   "get-value",
+   "item.kind"
+  ],
+  "вход": "data.yaml",
+  "файлы": {
+   "data.yaml": "base: &b\n  kind: small\nitem:\n  <<: *b\n  name: a\n"
+  },
+  "исходная": {
+   "код": 0,
+   "вывод": "small",
+   "ошибка": ""
+  },
+  "в теле": {
+   "код": 0,
+   "вывод": "small",
+   "ошибка": ""
+  },
+  "тело отвечает как исходная": true
+ },
+ {
+  "тело": "gha_out/onion01_build/build/bodies/yaml-r1-4.json.xz",
+  "правка": [
+   [
+    "common/formats/pyyaml_format.py",
+    "        loader.flatten_mapping(node)\n        return mapping(loader.construct_pairs(node))\n",
+    "        return mapping(loader.construct_pairs(node))\n"
+   ]
+  ],
+  "случай": "merge",
+  "программа": "yamale",
+  "аргументы": [
+   "-s",
+   "schema.yaml",
+   "data.yaml"
+  ],
+  "вход": null,
+  "файлы": {
+   "data.yaml": "base: &b\n  kind: small\nitem:\n  <<: *b\n  name: a\n",
+   "schema.yaml": "base: map()\nitem: map()\n"
+  },
+  "исходная": {
+   "код": 0,
+   "вывод": "Validating data.yaml...\nValidation success! 👍\n",
+   "ошибка": ""
+  },
+  "в теле": {
+   "код": 0,
+   "вывод": "Validating data.yaml...\nValidation success! 👍\n",
+   "ошибка": ""
+  },
+  "тело отвечает как исходная": true
+ },
+ {
+  "тело": "gha_out/onion01_build/build/bodies/yaml-r1-4.json.xz",
+  "правка": [
+   [
+    "common/formats/pyyaml_format.py",
+    "        loader.flatten_mapping(node)\n        return mapping(loader.construct_pairs(node))\n",
+    "        return mapping(loader.construct_pairs(node))\n"
+   ]
+  ],
+  "случай": "merge",
+  "программа": "remarshal",
+  "аргументы": [
+   "-f",
+   "yaml",
+   "-t",
+   "json",
+   "data.yaml"
+  ],
+  "вход": null,
+  "файлы": {
+   "data.yaml": "base: &b\n  kind: small\nitem:\n  <<: *b\n  name: a\n"
+  },
+  "исходная": {
+   "код": 0,
+   "вывод": "{\"base\":{\"kind\":\"small\"},\"item\":{\"kind\":\"small\",\"name\":\"a\"}}\n",
+   "ошибка": ""
+  },
+  "в теле": {
+   "код": 0,
+   "вывод": "{\"base\":{\"kind\":\"small\"},\"item\":{\"kind\":\"small\",\"name\":\"a\"}}\n",
+   "ошибка": ""
+  },
+  "тело отвечает как исходная": true
+ },
+ {
+  "тело": "gha_out/onion01_build/build/bodies/yaml-r2-4.json.xz",
+  "правка": [
+   [
+    "common/yamlio.py",
+    "    ## unfold references and merge keys before building the pairs\n    loader.flatten_mapping(node)\n",
+    ""
+   ]
+  ],
+  "случай": "merge",
+  "программа": "cfn-flip",
+  "аргументы": [
+   "-j",
+   "data.yaml"
+  ],
+  "вход": null,
+  "файлы": {
+   "data.yaml": "base: &b\n  kind: small\nitem:\n  <<: *b\n  name: a\n"
+  },
+  "исходная": {
+   "код": 1,
+   "вывод": "",
+   "ошибка": "Error: could not determine a constructor for the tag 'tag:yaml.org,2002:merge'\n  in \"<unicode string>\", line 4, column 3:\n      <<: *b\n      ^\n"
+  },
+  "в теле": {
+   "код": 1,
+   "вывод": "",
+   "ошибка": "Error: invalid YAML input: could not determine a constructor for the tag 'tag:yaml.org,2002:merge'\n  in \"<unicode string>\", line 4, column 3\n"
+  },
+  "тело отвечает как исходная": true
+ },
+ {
+  "тело": "gha_out/onion01_build/build/bodies/yaml-r2-4.json.xz",
+  "правка": [
+   [
+    "common/yamlio.py",
+    "    ## unfold references and merge keys before building the pairs\n    loader.flatten_mapping(node)\n",
+    ""
+   ]
+  ],
+  "случай": "merge",
+  "программа": "shyaml",
+  "аргументы": [
+   "get-value",
+   "item.kind"
+  ],
+  "вход": "data.yaml",
+  "файлы": {
+   "data.yaml": "base: &b\n  kind: small\nitem:\n  <<: *b\n  name: a\n"
+  },
+  "исходная": {
+   "код": 0,
+   "вывод": "small",
+   "ошибка": ""
+  },
+  "в теле": {
+   "код": 1,
+   "вывод": "",
+   "ошибка": "Error: invalid path 'item.kind', missing key 'kind' in struct.\n"
+  },
+  "тело отвечает как исходная": false
+ },
+ {
+  "тело": "gha_out/onion01_build/build/bodies/yaml-r2-4.json.xz",
+  "правка": [
+   [
+    "common/yamlio.py",
+    "    ## unfold references and merge keys before building the pairs\n    loader.flatten_mapping(node)\n",
+    ""
+   ]
+  ],
+  "случай": "merge",
+  "программа": "yamale",
+  "аргументы": [
+   "-s",
+   "schema.yaml",
+   "data.yaml"
+  ],
+  "вход": null,
+  "файлы": {
+   "data.yaml": "base: &b\n  kind: small\nitem:\n  <<: *b\n  name: a\n",
+   "schema.yaml": "base: map()\nitem: map()\n"
+  },
+  "исходная": {
+   "код": 0,
+   "вывод": "Validating data.yaml...\nValidation success! 👍\n",
+   "ошибка": ""
+  },
+  "в теле": {
+   "код": 0,
+   "вывод": "Validating data.yaml...\nValidation success! 👍\n",
+   "ошибка": ""
+  },
+  "тело отвечает как исходная": true
+ },
+ {
+  "тело": "gha_out/onion01_build/build/bodies/yaml-r2-4.json.xz",
+  "правка": [
+   [
+    "common/yamlio.py",
+    "    ## unfold references and merge keys before building the pairs\n    loader.flatten_mapping(node)\n",
+    ""
+   ]
+  ],
+  "случай": "merge",
+  "программа": "remarshal",
+  "аргументы": [
+   "-f",
+   "yaml",
+   "-t",
+   "json",
+   "data.yaml"
+  ],
+  "вход": null,
+  "файлы": {
+   "data.yaml": "base: &b\n  kind: small\nitem:\n  <<: *b\n  name: a\n"
+  },
+  "исходная": {
+   "код": 0,
+   "вывод": "{\"base\":{\"kind\":\"small\"},\"item\":{\"kind\":\"small\",\"name\":\"a\"}}\n",
+   "ошибка": ""
+  },
+  "в теле": {
+   "код": 0,
+   "вывод": "{\"base\":{\"kind\":\"small\"},\"item\":{\"kind\":\"small\",\"name\":\"a\"}}\n",
+   "ошибка": ""
+  },
+  "тело отвечает как исходная": true
+ },
+ {
+  "прогон": "gha_out/onion01_join2/join/runs/join-Y3-body-r3.json.xz",
+  "правка": [
+   [
+    "common/formats/yamlfmt.py",
+    "_PlainLoader.add_constructor(TAG_MAP, _construct_map)\n",
+    ""
+   ]
+  ],
+  "все закрытые": true,
+  "задание": "Y3",
+  "закрытых": 60,
+  "прошло до правки": 58,
+  "прошло после правки": 60
+ },
+ {
+  "прогон": "gha_out/onion01_join1/join/runs/join-Y5-body-r1.json.xz",
+  "правка": [
+   [
+    "common/formats/pyyaml_format.py",
+    "        loader.flatten_mapping(node)\n        return mapping(loader.construct_pairs(node))\n",
+    "        return mapping(loader.construct_pairs(node))\n"
+   ]
+  ],
+  "все закрытые": true,
+  "задание": "Y5",
+  "закрытых": 60,
+  "прошло до правки": 59,
+  "прошло после правки": 60
+ },
+ {
+  "прогон": "gha_out/onion01_join2/join/runs/join-Y5-body-r2.json.xz",
+  "правка": [
+   [
+    "common/yamlio.py",
+    "    ## unfold references and merge keys before building the pairs\n    loader.flatten_mapping(node)\n",
+    ""
+   ]
+  ],
+  "все закрытые": true,
+  "задание": "Y5",
+  "закрытых": 60,
+  "прошло до правки": 59,
+  "прошло после правки": 60
  }
 ]
