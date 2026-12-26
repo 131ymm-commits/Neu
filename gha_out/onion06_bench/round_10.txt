@@ -1,0 +1,15 @@
+=== build //neu/base/bytes:bytes //neu/base/ids:ids //neu/base/ids_vectorcraft:ids //neu/base/ids_anicraft:ids //neu/libraries/manifest:manifest //neu/clones:clones — код 0, 220 с
+
+[52 / 55] Checking the theorem of //library/core:core; 101s processwrapper-sandbox ... (2 actions, 1 running)
+[52 / 55] Checking the theorem of //library/core:core; 161s processwrapper-sandbox ... (2 actions, 1 running)
+
+=== build //neu/programs/vector:vector //neu/programs/anim:anim //neu/programs/texts:texts — код 0, 8 с
+
+
+=== answer neu/programs/vector/vector  — код 40, 0 с
+
+=== answer neu/programs/anim/anim  — код 7, 0 с
+
+=== answer neu/programs/texts/texts  — код 47, 0 с
+
+круг 10 закончен в 17:04:11 UTC
