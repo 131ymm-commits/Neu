@@ -1,4 +1,5 @@
-"""ONION-06, этажи, после данных: удвоения без случайного состава. halves.py ПАПКА_РЕЗУЛЬТАТА РАБОЧАЯ_ПАПКА | halves.py test РАБОЧАЯ_ПАПКА
+"""ONION-06, этажи, после данных: удвоения без случайного состава. halves.py ПАПКА_РЕЗУЛЬТАТА РАБОЧАЯ_ПАПКА [ровно] | halves.py test РАБОЧАЯ_ПАПКА
+С третьим словом «ровно» - без пакетов крупнее 1/128 набора: крупный пакет не делится, и рядом с ним кучи выходят неравными (DEVIATIONS.md, п. 4).
 Две равные кучи пакетов сворачиваются порознь и вместе; сбережение = 1 - вместе / (первая + вторая). Меньше цены ссылок оно быть не может,
 а в первом счёте вторая куча могла оказаться просто другой по составу. Правило слов - то же, что в PLAN.md."""
 import collections, concurrent.futures as cf, json, multiprocessing as mp, os, sys, time
@@ -8,12 +9,13 @@ import numpy as np
 K, T, W = F.K, F.T, F.W; ORDERS = 16; STEPS = 8
 
 
-def halves(lib, c, ks, rng, steps=STEPS):
-    """Сбережение на каждом из последних steps удвоений: [шаг][длина куска]; удвоение - по словам, границы - по целым пакетам"""
+def halves(lib, c, ks, rng, steps=STEPS, sizes=None):
+    """Сбережение на каждом из последних steps удвоений: [шаг][длина куска]; удвоение - по словам, границы - по целым пакетам. В sizes - доля меньшей кучи в обеих"""
     o = [k for k in rng.permutation(ks) if c.span[k][1] > c.span[k][0]]; t = np.concatenate([c.t[slice(*c.span[k])] for k in o]); size = np.array([c.span[k][1] - c.span[k][0] for k in o]); at = np.r_[0, np.cumsum(size)]; files = np.r_[0, np.cumsum(np.bincount(c.prog, minlength=c.P)[o])]; words = np.r_[0, np.cumsum(c.words[o])]; up = c.V + c.nf
     left = np.r_[np.zeros((1, len(F.MINS)), np.int64), np.cumsum(F.fold(lib, t, at, up), 0)] - files[:, None]; out = []
     for s in range(steps, 0, -1):
         i, j = (int(np.searchsorted(words, words[-1] / 2.0 ** e)) for e in (s, s - 1)); second = F.fold(lib, t[at[i]:at[j]], [0, at[j] - at[i]], up)[0] - (files[j] - files[i]); out.append((1 - left[j] / (left[i] + second)).tolist())
+        if sizes is not None: a, b = words[i], words[j] - words[i]; sizes.append(float(min(a, b) / (a + b)))
     return out
 
 
@@ -37,10 +39,14 @@ def load(tmp):
     return T.Corpus(progs), kind
 
 
-def main(out, tmp):
+def one(lib, c, ks, i, steps): sizes = []; return halves(lib, c, ks, np.random.default_rng(126 + i), steps, sizes), sizes
+
+
+def main(out, tmp, even=''):
     t0 = time.time(); log = lambda *a: print(f'{time.time() - t0:7.1f} с', *a, flush=True); os.makedirs(out, exist_ok=True); os.makedirs(tmp, exist_ok=True); lib = F.library(tmp); c, kind = load(tmp); log('пакетов', c.P, 'слов', int(c.words.sum())); R = {}
     for s in F.SETS:
-        ks = [k for k in range(c.P) if kind[k] == s]; R[s] = dict(пакетов=len(ks), слов=int(c.words[ks].sum()), **summary(T.pmap(lambda i: halves(lib, c, ks, np.random.default_rng(126 + i)), range(ORDERS), 3))); log(s, json.dumps(R[s], ensure_ascii=False)); json.dump(R, open(os.path.join(out, 'halves.json'), 'w'), ensure_ascii=False, indent=1)
+        ks = [k for k in range(c.P) if kind[k] == s]; whole = int(c.words[ks].sum()); steps = 6 if even else STEPS; ks = [k for k in ks if not even or c.words[k] <= whole / 128]; got = T.pmap(lambda i: one(lib, c, ks, i, steps), range(ORDERS), 3)
+        R[s] = dict(пакетов=len(ks), слов=int(c.words[ks].sum()), слов_до_отбора=whole, меньшая_куча=[[round(min(g[1][x] for g in got), 3), round(sum(g[1][x] for g in got) / ORDERS, 3)] for x in range(steps)], **summary([g[0] for g in got])); log(s, json.dumps(R[s], ensure_ascii=False)); json.dump(R, open(os.path.join(out, 'halves.json'), 'w'), ensure_ascii=False, indent=1)
 
 
 def test(tmp):
@@ -49,8 +55,10 @@ def test(tmp):
     def own(k): n[0] += k; return np.arange(n[0] - k, n[0], dtype=np.int64)
     common = own(100); f = lambda t: ('a.rs', [], t, np.ones(len(t), np.uint8), [], [], False); ok = []
     shared = T.Corpus([(f'a{i}', 0, [f(np.r_[own(150), common, own(150)])]) for i in range(64)]); h = halves(lib, shared, list(range(64)), rng, 3); want = [1 - (300 * 2 * m + 100 + 3 * (2 * m - 1)) / (2 * (300 * m + 100 + 3 * (m - 1))) for m in (8, 16, 32)]; ok += [abs(h[i][2] - want[i]) < 1e-9 for i in range(3)]
+    z = []; halves(lib, shared, list(range(64)), rng, 3, z); ok += [abs(x - .5) < 1e-12 for x in z]   # пакеты равные - кучи равные
+    big_ = T.Corpus([(f'c{i}', 0, [f(own(6400 if i == 0 else 100))]) for i in range(65)]); z = []; halves(lib, big_, [0] + list(range(1, 65)), np.random.default_rng(3), 1, z); ok += [z[0] < .5]   # крупный пакет ломает равенство
     alone = T.Corpus([(f'b{i}', 0, [f(own(400))]) for i in range(64)]); ok += [abs(x) < 1e-12 for r in halves(lib, alone, list(range(64)), rng, 3) for x in r]
     ok += [word([.02, .03, .03, .04]).startswith('одинаково'), word([.005] * 4) == 'почти нет', word([.01, .02, .03, .05]) == 'с ростом базы сильнее', word([.05, .03, .02, .01]) == 'с ростом базы слабее']; print('проверок', len(ok), 'не прошло', ok.count(False)); return all(ok)
 
 
-if __name__ == '__main__': sys.exit(0 if test(sys.argv[2]) else 1) if sys.argv[1] == 'test' else main(*sys.argv[1:3])
+if __name__ == '__main__': sys.exit(0 if test(sys.argv[2]) else 1) if sys.argv[1] == 'test' else main(*sys.argv[1:4])
