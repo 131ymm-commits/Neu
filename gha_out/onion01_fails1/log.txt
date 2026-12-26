@@ -1,0 +1,28 @@
+коммит 04bbe6ee7fff38aa652f41bd29315083eea499ff
+прогон 51873075883
+model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+4
+Docker version 29.4.2, build 055a478
+Python 3.13.18
+2026-12-26T00:48:47Z
+образ libs sha256:96b5883cf367aae72168c234efe70203cb3474cb9415843a782a3e1cb97cfade
+образ orig sha256:7f785c24436c812d4d47610deaf7d4349653bd6fbacca0025eef94003563c572
+Python 3.13.18
+cbor2==5.9.0 click==8.5.1 colorama==0.4.6 docutils==0.23.2 pip==26.2.2 PyYAML==6.0.5 ruamel.yaml==0.19.1 six==1.17.0 starlark==0.5.0 tabulate==0.10.0 termcolor==3.4.0 tomli==2.5.0 tomlkit==0.15.3 u-msgpack-python==2.9.0 
+/usr/local/bin/shyaml
+/usr/local/bin/cfn-flip
+/usr/local/bin/remarshal
+/usr/local/bin/yamale
+/usr/local/bin/csvtomd
+/usr/local/bin/jtbl
+/usr/local/bin/ydiff
+/usr/local/bin/rst-lint
+модули импортируются
+папки: gha_out/onion01_join1
+join-D3-adapter-r1 2 {'apart': 2} не повторилось 0
+join-D3-body-r1 2 {'apart': 2} не повторилось 0
+join-D6-adapter-r1 2 {'files': 1, 'skipped': 1} не повторилось 0
+join-D6-body-r1 1 {'files': 1} не повторилось 0
+join-Y4-adapter-r1 2 {'allowed': 1, 'unreadable': 1} не повторилось 0
+join-Y4-body-r1 1 {'unreadable': 1} не повторилось 0
+join-Y5-body-r1 1 {'unreadable': 1} не повторилось 0
