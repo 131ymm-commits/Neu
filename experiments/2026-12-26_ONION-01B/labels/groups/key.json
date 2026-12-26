@@ -1,0 +1,7335 @@
+{
+"A-yaml": {
+"N001": [
+"C428.1",
+"yamale",
+"args"
+],
+"N002": [
+"C233.2",
+"remarshal",
+"args"
+],
+"N003": [
+"C119.1",
+"cfn-flip",
+"args"
+],
+"N004": [
+"C218.1",
+"remarshal",
+"args"
+],
+"N005": [
+"C232.1",
+"remarshal",
+"args"
+],
+"N006": [
+"C157.1",
+"remarshal",
+"args"
+],
+"N007": [
+"C386.1",
+"yamale",
+"args"
+],
+"N008": [
+"C180.1",
+"remarshal",
+"args"
+],
+"N009": [
+"C170.3",
+"remarshal",
+"args"
+],
+"N010": [
+"C179.1",
+"remarshal",
+"args"
+],
+"N011": [
+"C150.1",
+"remarshal",
+"args"
+],
+"N012": [
+"C013.1",
+"shyaml",
+"args"
+],
+"N013": [
+"C051.1",
+"shyaml",
+"args"
+],
+"N014": [
+"C254.1",
+"remarshal",
+"args"
+],
+"N015": [
+"C117.1",
+"cfn-flip",
+"args"
+],
+"N016": [
+"C111.1",
+"cfn-flip",
+"args"
+],
+"N017": [
+"C270.1",
+"remarshal",
+"args"
+],
+"N018": [
+"C427.1",
+"yamale",
+"args"
+],
+"N019": [
+"C245.1",
+"remarshal",
+"args"
+],
+"N020": [
+"C096.1",
+"cfn-flip",
+"args"
+],
+"N021": [
+"C110.1",
+"cfn-flip",
+"args"
+],
+"N022": [
+"C227.1",
+"remarshal",
+"args"
+],
+"N023": [
+"C052.1",
+"shyaml",
+"args"
+],
+"N024": [
+"C287.2",
+"remarshal",
+"args"
+],
+"N025": [
+"C148.1",
+"remarshal",
+"args"
+],
+"N026": [
+"C380.1",
+"yamale",
+"args"
+],
+"N027": [
+"C229.1",
+"remarshal",
+"args"
+],
+"N028": [
+"C228.1",
+"remarshal",
+"args"
+],
+"N029": [
+"C093.1",
+"cfn-flip",
+"args"
+],
+"N030": [
+"C406.1",
+"yamale",
+"args"
+],
+"N031": [
+"C384.2",
+"yamale",
+"args"
+],
+"N032": [
+"C216.2",
+"remarshal",
+"args"
+],
+"N033": [
+"C118.1",
+"cfn-flip",
+"args"
+],
+"N034": [
+"C124.2",
+"cfn-flip",
+"args"
+],
+"N035": [
+"C284.2",
+"remarshal",
+"args"
+],
+"N036": [
+"C026.1",
+"shyaml",
+"args"
+],
+"N037": [
+"C405.2",
+"yamale",
+"args"
+],
+"N038": [
+"C249.1",
+"remarshal",
+"args"
+],
+"N039": [
+"C242.1",
+"remarshal",
+"args"
+],
+"N040": [
+"C231.2",
+"remarshal",
+"args"
+],
+"N041": [
+"C225.2",
+"remarshal",
+"args"
+],
+"N042": [
+"C155.1",
+"remarshal",
+"args"
+],
+"N043": [
+"C017.1",
+"shyaml",
+"args"
+],
+"N044": [
+"C006.1",
+"shyaml",
+"args"
+],
+"N045": [
+"C019.1",
+"shyaml",
+"args"
+],
+"N046": [
+"C091.1",
+"cfn-flip",
+"args"
+],
+"N047": [
+"C241.2",
+"remarshal",
+"args"
+],
+"N048": [
+"C195.1",
+"remarshal",
+"args"
+],
+"N049": [
+"C290.2",
+"remarshal",
+"args"
+],
+"N050": [
+"C393.3",
+"yamale",
+"args"
+],
+"N051": [
+"C272.1",
+"remarshal",
+"args"
+],
+"N052": [
+"C165.2",
+"remarshal",
+"args"
+],
+"N053": [
+"C302.1",
+"remarshal",
+"args"
+],
+"N054": [
+"C303.2",
+"remarshal",
+"args"
+],
+"N055": [
+"C307.1",
+"remarshal",
+"args"
+],
+"N056": [
+"C042.1",
+"shyaml",
+"args"
+],
+"N057": [
+"C012.1",
+"shyaml",
+"args"
+],
+"N058": [
+"C418.1",
+"yamale",
+"args"
+],
+"N059": [
+"C215.2",
+"remarshal",
+"args"
+],
+"N060": [
+"C067.1",
+"cfn-flip",
+"args"
+],
+"N061": [
+"C291.2",
+"remarshal",
+"args"
+],
+"N062": [
+"C024.1",
+"shyaml",
+"args"
+],
+"N063": [
+"C029.1",
+"shyaml",
+"args"
+],
+"N064": [
+"C260.3",
+"remarshal",
+"args"
+],
+"N065": [
+"C280.1",
+"remarshal",
+"args"
+],
+"N066": [
+"C250.1",
+"remarshal",
+"args"
+],
+"N067": [
+"C027.2",
+"shyaml",
+"args"
+],
+"N068": [
+"C430.2",
+"yamale",
+"args"
+],
+"N069": [
+"C190.1",
+"remarshal",
+"args"
+],
+"N070": [
+"C153.1",
+"remarshal",
+"args"
+],
+"N071": [
+"C145.1",
+"remarshal",
+"args"
+],
+"N072": [
+"C037.2",
+"shyaml",
+"args"
+],
+"N073": [
+"C187.2",
+"remarshal",
+"args"
+],
+"N074": [
+"C278.1",
+"remarshal",
+"args"
+],
+"N075": [
+"C288.3",
+"remarshal",
+"args"
+],
+"N076": [
+"C044.2",
+"shyaml",
+"args"
+],
+"N077": [
+"C182.1",
+"remarshal",
+"args"
+],
+"N078": [
+"C156.1",
+"remarshal",
+"args"
+],
+"N079": [
+"C271.1",
+"remarshal",
+"args"
+],
+"N080": [
+"C176.1",
+"remarshal",
+"args"
+],
+"N081": [
+"C192.1",
+"remarshal",
+"cbor-msgpack"
+],
+"N082": [
+"C197.1",
+"remarshal",
+"cbor-msgpack"
+],
+"N083": [
+"C264.1",
+"remarshal",
+"cbor-msgpack"
+],
+"N084": [
+"C185.1",
+"remarshal",
+"cbor-msgpack"
+],
+"N085": [
+"C184.1",
+"remarshal",
+"cbor-msgpack"
+],
+"N086": [
+"C193.1",
+"remarshal",
+"cbor-msgpack"
+],
+"N087": [
+"C328.1",
+"yamale",
+"check"
+],
+"N088": [
+"C348.1",
+"yamale",
+"check"
+],
+"N089": [
+"C426.1",
+"yamale",
+"check"
+],
+"N090": [
+"C347.1",
+"yamale",
+"check"
+],
+"N091": [
+"C342.1",
+"yamale",
+"check"
+],
+"N092": [
+"C415.1",
+"yamale",
+"check"
+],
+"N093": [
+"C393.1",
+"yamale",
+"check"
+],
+"N094": [
+"C387.1",
+"yamale",
+"check"
+],
+"N095": [
+"C372.1",
+"yamale",
+"check"
+],
+"N096": [
+"C377.1",
+"yamale",
+"check"
+],
+"N097": [
+"C378.2",
+"yamale",
+"check"
+],
+"N098": [
+"C330.1",
+"yamale",
+"check"
+],
+"N099": [
+"C404.1",
+"yamale",
+"check"
+],
+"N100": [
+"C354.1",
+"yamale",
+"check"
+],
+"N101": [
+"C312.2",
+"yamale",
+"check"
+],
+"N102": [
+"C368.1",
+"yamale",
+"check"
+],
+"N103": [
+"C398.1",
+"yamale",
+"check"
+],
+"N104": [
+"C341.1",
+"yamale",
+"check"
+],
+"N105": [
+"C311.1",
+"yamale",
+"check"
+],
+"N106": [
+"C306.1",
+"remarshal",
+"check"
+],
+"N107": [
+"C399.1",
+"yamale",
+"check"
+],
+"N108": [
+"C424.1",
+"yamale",
+"check"
+],
+"N109": [
+"C438.1",
+"yamale",
+"check"
+],
+"N110": [
+"C437.1",
+"yamale",
+"check"
+],
+"N111": [
+"C369.1",
+"yamale",
+"check"
+],
+"N112": [
+"C308.2",
+"yamale",
+"check"
+],
+"N113": [
+"C310.1",
+"yamale",
+"check"
+],
+"N114": [
+"C410.1",
+"yamale",
+"check"
+],
+"N115": [
+"C411.1",
+"yamale",
+"check"
+],
+"N116": [
+"C405.1",
+"yamale",
+"check"
+],
+"N117": [
+"C363.3",
+"yamale",
+"check"
+],
+"N118": [
+"C367.1",
+"yamale",
+"check"
+],
+"N119": [
+"C389.1",
+"yamale",
+"check"
+],
+"N120": [
+"C397.1",
+"yamale",
+"check"
+],
+"N121": [
+"C350.1",
+"yamale",
+"check"
+],
+"N122": [
+"C390.1",
+"yamale",
+"check"
+],
+"N123": [
+"C394.1",
+"yamale",
+"check"
+],
+"N124": [
+"C334.2",
+"yamale",
+"check"
+],
+"N125": [
+"C341.2",
+"yamale",
+"check"
+],
+"N126": [
+"C337.1",
+"yamale",
+"check"
+],
+"N127": [
+"C396.1",
+"yamale",
+"check"
+],
+"N128": [
+"C331.2",
+"yamale",
+"check"
+],
+"N129": [
+"C370.1",
+"yamale",
+"check"
+],
+"N130": [
+"C335.1",
+"yamale",
+"check"
+],
+"N131": [
+"C336.1",
+"yamale",
+"check"
+],
+"N132": [
+"C362.1",
+"yamale",
+"check"
+],
+"N133": [
+"C324.2",
+"yamale",
+"check"
+],
+"N134": [
+"C435.1",
+"yamale",
+"check"
+],
+"N135": [
+"чужая C791.1",
+"shyaml",
+"colour"
+],
+"N136": [
+"C303.1",
+"remarshal",
+"colour"
+],
+"N137": [
+"C304.1",
+"remarshal",
+"colour"
+],
+"N138": [
+"C253.1",
+"remarshal",
+"convert"
+],
+"N139": [
+"C090.1",
+"cfn-flip",
+"convert"
+],
+"N140": [
+"C120.1",
+"cfn-flip",
+"convert"
+],
+"N141": [
+"C130.1",
+"cfn-flip",
+"convert"
+],
+"N142": [
+"C089.1",
+"cfn-flip",
+"convert"
+],
+"N143": [
+"C128.2",
+"cfn-flip",
+"convert"
+],
+"N144": [
+"C301.3",
+"remarshal",
+"convert"
+],
+"N145": [
+"C150.2",
+"remarshal",
+"convert"
+],
+"N146": [
+"C085.1",
+"cfn-flip",
+"convert"
+],
+"N147": [
+"C066.1",
+"cfn-flip",
+"convert"
+],
+"N148": [
+"C091.2",
+"cfn-flip",
+"convert"
+],
+"N149": [
+"C147.1",
+"remarshal",
+"convert"
+],
+"N150": [
+"C043.1",
+"shyaml",
+"convert"
+],
+"N151": [
+"C142.1",
+"cfn-flip",
+"convert"
+],
+"N152": [
+"C293.2",
+"remarshal",
+"convert"
+],
+"N153": [
+"C125.1",
+"cfn-flip",
+"convert"
+],
+"N154": [
+"C275.1",
+"remarshal",
+"convert"
+],
+"N155": [
+"C273.1",
+"remarshal",
+"convert"
+],
+"N156": [
+"C109.1",
+"cfn-flip",
+"convert"
+],
+"N157": [
+"C104.1",
+"cfn-flip",
+"convert"
+],
+"N158": [
+"C237.1",
+"remarshal",
+"convert"
+],
+"N159": [
+"C027.1",
+"shyaml",
+"count-limit"
+],
+"N160": [
+"C232.2",
+"remarshal",
+"count-limit"
+],
+"N161": [
+"C233.1",
+"remarshal",
+"count-limit"
+],
+"N162": [
+"C234.1",
+"remarshal",
+"count-limit"
+],
+"N163": [
+"C231.1",
+"remarshal",
+"count-limit"
+],
+"N164": [
+"чужая C519.1",
+"shyaml",
+"csv"
+],
+"N165": [
+"C159.1",
+"remarshal",
+"detect"
+],
+"N166": [
+"C131.1",
+"cfn-flip",
+"detect"
+],
+"N167": [
+"C115.1",
+"cfn-flip",
+"detect"
+],
+"N168": [
+"C177.1",
+"remarshal",
+"detect"
+],
+"N169": [
+"C116.1",
+"cfn-flip",
+"detect"
+],
+"N170": [
+"чужая C724.1",
+"remarshal",
+"diff-in"
+],
+"N171": [
+"чужая C619.1",
+"remarshal",
+"diff-in"
+],
+"N172": [
+"C015.1",
+"shyaml",
+"fail"
+],
+"N173": [
+"C248.1",
+"remarshal",
+"fail"
+],
+"N174": [
+"C371.1",
+"yamale",
+"fail"
+],
+"N175": [
+"C267.1",
+"remarshal",
+"fail"
+],
+"N176": [
+"C070.1",
+"cfn-flip",
+"fail"
+],
+"N177": [
+"C340.1",
+"yamale",
+"fail"
+],
+"N178": [
+"C334.1",
+"yamale",
+"fail"
+],
+"N179": [
+"C326.1",
+"yamale",
+"fail"
+],
+"N180": [
+"C200.1",
+"remarshal",
+"fail"
+],
+"N181": [
+"C145.2",
+"remarshal",
+"fail"
+],
+"N182": [
+"C382.1",
+"yamale",
+"fail"
+],
+"N183": [
+"C320.1",
+"yamale",
+"fail"
+],
+"N184": [
+"C114.1",
+"cfn-flip",
+"fail"
+],
+"N185": [
+"C241.1",
+"remarshal",
+"fail"
+],
+"N186": [
+"C165.1",
+"remarshal",
+"fail"
+],
+"N187": [
+"C002.1",
+"shyaml",
+"fail"
+],
+"N188": [
+"C338.1",
+"yamale",
+"fail"
+],
+"N189": [
+"C164.1",
+"remarshal",
+"fail"
+],
+"N190": [
+"C229.2",
+"remarshal",
+"fail"
+],
+"N191": [
+"C158.1",
+"remarshal",
+"fail"
+],
+"N192": [
+"пересказ C326.1",
+"remarshal",
+"fail"
+],
+"N193": [
+"C020.1",
+"shyaml",
+"fail"
+],
+"N194": [
+"C315.1",
+"yamale",
+"fail"
+],
+"N195": [
+"C395.2",
+"yamale",
+"fail"
+],
+"N196": [
+"C014.1",
+"shyaml",
+"fail"
+],
+"N197": [
+"C188.1",
+"remarshal",
+"fail"
+],
+"N198": [
+"C081.2",
+"cfn-flip",
+"fail"
+],
+"N199": [
+"C400.1",
+"yamale",
+"fail"
+],
+"N200": [
+"C423.1",
+"yamale",
+"fail"
+],
+"N201": [
+"C381.1",
+"yamale",
+"fail"
+],
+"N202": [
+"C167.2",
+"remarshal",
+"fail"
+],
+"N203": [
+"пересказ C145.2",
+"cfn-flip",
+"fail"
+],
+"N204": [
+"C319.1",
+"yamale",
+"fail"
+],
+"N205": [
+"C092.1",
+"cfn-flip",
+"fail"
+],
+"N206": [
+"C160.1",
+"remarshal",
+"fail"
+],
+"N207": [
+"C330.2",
+"yamale",
+"fail"
+],
+"N208": [
+"C042.2",
+"shyaml",
+"fail"
+],
+"N209": [
+"C392.1",
+"yamale",
+"fail"
+],
+"N210": [
+"C432.1",
+"yamale",
+"fail"
+],
+"N211": [
+"C386.3",
+"yamale",
+"fail"
+],
+"N212": [
+"C401.1",
+"yamale",
+"fail"
+],
+"N213": [
+"C049.2",
+"shyaml",
+"fail"
+],
+"N214": [
+"C332.1",
+"yamale",
+"fail"
+],
+"N215": [
+"C028.1",
+"shyaml",
+"fail"
+],
+"N216": [
+"C093.2",
+"cfn-flip",
+"fail"
+],
+"N217": [
+"C178.1",
+"remarshal",
+"fail"
+],
+"N218": [
+"C333.1",
+"yamale",
+"fail"
+],
+"N219": [
+"C407.1",
+"yamale",
+"files"
+],
+"N220": [
+"C408.1",
+"yamale",
+"files"
+],
+"N221": [
+"C385.1",
+"yamale",
+"files"
+],
+"N222": [
+"C380.2",
+"yamale",
+"files"
+],
+"N223": [
+"C420.1",
+"yamale",
+"files"
+],
+"N224": [
+"C360.1",
+"yamale",
+"files"
+],
+"N225": [
+"C384.1",
+"yamale",
+"files"
+],
+"N226": [
+"C395.1",
+"yamale",
+"files"
+],
+"N227": [
+"C361.1",
+"yamale",
+"files"
+],
+"N228": [
+"C430.1",
+"yamale",
+"files"
+],
+"N229": [
+"чужая C533.3",
+"cfn-flip",
+"fit"
+],
+"N230": [
+"C149.2",
+"remarshal",
+"json-in"
+],
+"N231": [
+"C318.2",
+"yamale",
+"json-in"
+],
+"N232": [
+"C221.1",
+"remarshal",
+"json-out"
+],
+"N233": [
+"C069.1",
+"cfn-flip",
+"json-out"
+],
+"N234": [
+"C266.1",
+"remarshal",
+"json-out"
+],
+"N235": [
+"C206.1",
+"remarshal",
+"json-out"
+],
+"N236": [
+"C263.1",
+"remarshal",
+"json-out"
+],
+"N237": [
+"C146.1",
+"remarshal",
+"json-out"
+],
+"N238": [
+"C216.1",
+"remarshal",
+"json-out"
+],
+"N239": [
+"пересказ C266.1",
+"yamale",
+"json-out"
+],
+"N240": [
+"C262.1",
+"remarshal",
+"json-out"
+],
+"N241": [
+"C225.1",
+"remarshal",
+"json-out"
+],
+"N242": [
+"C006.2",
+"shyaml",
+"kind"
+],
+"N243": [
+"C079.1",
+"cfn-flip",
+"other"
+],
+"N244": [
+"C065.1",
+"cfn-flip",
+"other"
+],
+"N245": [
+"C001.1",
+"shyaml",
+"other"
+],
+"N246": [
+"C134.1",
+"cfn-flip",
+"other"
+],
+"N247": [
+"C277.1",
+"remarshal",
+"other"
+],
+"N248": [
+"C106.1",
+"cfn-flip",
+"other"
+],
+"N249": [
+"C054.2",
+"shyaml",
+"other"
+],
+"N250": [
+"C039.1",
+"shyaml",
+"other"
+],
+"N251": [
+"C100.1",
+"cfn-flip",
+"other"
+],
+"N252": [
+"C378.3",
+"yamale",
+"other"
+],
+"N253": [
+"C063.1",
+"cfn-flip",
+"other"
+],
+"N254": [
+"C054.1",
+"shyaml",
+"other"
+],
+"N255": [
+"C438.2",
+"yamale",
+"other"
+],
+"N256": [
+"C152.1",
+"remarshal",
+"other"
+],
+"N257": [
+"C099.1",
+"cfn-flip",
+"other"
+],
+"N258": [
+"C101.1",
+"cfn-flip",
+"other"
+],
+"N259": [
+"C098.1",
+"cfn-flip",
+"other"
+],
+"N260": [
+"C141.1",
+"cfn-flip",
+"other"
+],
+"N261": [
+"C138.1",
+"cfn-flip",
+"other"
+],
+"N262": [
+"C369.2",
+"yamale",
+"path"
+],
+"N263": [
+"C003.1",
+"shyaml",
+"path"
+],
+"N264": [
+"C393.2",
+"yamale",
+"path"
+],
+"N265": [
+"C014.2",
+"shyaml",
+"path"
+],
+"N266": [
+"пересказ C004.1",
+"cfn-flip",
+"path"
+],
+"N267": [
+"C391.1",
+"yamale",
+"path"
+],
+"N268": [
+"C009.1",
+"shyaml",
+"path"
+],
+"N269": [
+"C375.2",
+"yamale",
+"path"
+],
+"N270": [
+"C004.1",
+"shyaml",
+"path"
+],
+"N271": [
+"C007.1",
+"shyaml",
+"path"
+],
+"N272": [
+"C269.1",
+"remarshal",
+"python-out"
+],
+"N273": [
+"C274.1",
+"remarshal",
+"python-out"
+],
+"N274": [
+"C285.1",
+"remarshal",
+"python-out"
+],
+"N275": [
+"C276.1",
+"remarshal",
+"python-out"
+],
+"N276": [
+"C318.1",
+"yamale",
+"read"
+],
+"N277": [
+"C154.1",
+"remarshal",
+"read"
+],
+"N278": [
+"C373.1",
+"yamale",
+"read"
+],
+"N279": [
+"C402.1",
+"yamale",
+"read"
+],
+"N280": [
+"C133.1",
+"cfn-flip",
+"read"
+],
+"N281": [
+"C326.2",
+"yamale",
+"schema"
+],
+"N282": [
+"C363.2",
+"yamale",
+"schema"
+],
+"N283": [
+"C365.1",
+"yamale",
+"schema"
+],
+"N284": [
+"C375.1",
+"yamale",
+"schema"
+],
+"N285": [
+"C412.1",
+"yamale",
+"schema"
+],
+"N286": [
+"C324.3",
+"yamale",
+"schema"
+],
+"N287": [
+"C313.1",
+"yamale",
+"schema"
+],
+"N288": [
+"C354.2",
+"yamale",
+"schema"
+],
+"N289": [
+"C310.2",
+"yamale",
+"schema"
+],
+"N290": [
+"C321.2",
+"yamale",
+"schema"
+],
+"N291": [
+"C309.1",
+"yamale",
+"schema"
+],
+"N292": [
+"C362.2",
+"yamale",
+"schema"
+],
+"N293": [
+"C414.1",
+"yamale",
+"schema"
+],
+"N294": [
+"C327.1",
+"yamale",
+"schema"
+],
+"N295": [
+"C312.1",
+"yamale",
+"schema"
+],
+"N296": [
+"C325.1",
+"yamale",
+"schema"
+],
+"N297": [
+"C311.2",
+"yamale",
+"schema"
+],
+"N298": [
+"C322.2",
+"yamale",
+"schema"
+],
+"N299": [
+"C323.1",
+"yamale",
+"schema"
+],
+"N300": [
+"C413.1",
+"yamale",
+"schema"
+],
+"N301": [
+"C299.1",
+"remarshal",
+"starlark"
+],
+"N302": [
+"C300.2",
+"remarshal",
+"starlark"
+],
+"N303": [
+"C298.2",
+"remarshal",
+"starlark"
+],
+"N304": [
+"C291.1",
+"remarshal",
+"starlark"
+],
+"N305": [
+"C305.1",
+"remarshal",
+"starlark"
+],
+"N306": [
+"C056.1",
+"shyaml",
+"table"
+],
+"N307": [
+"C199.1",
+"remarshal",
+"toml"
+],
+"N308": [
+"C152.2",
+"remarshal",
+"toml"
+],
+"N309": [
+"C201.1",
+"remarshal",
+"toml"
+],
+"N310": [
+"C226.1",
+"remarshal",
+"toml"
+],
+"N311": [
+"C225.3",
+"remarshal",
+"toml"
+],
+"N312": [
+"C284.1",
+"remarshal",
+"toml"
+],
+"N313": [
+"C240.1",
+"remarshal",
+"toml"
+],
+"N314": [
+"C289.2",
+"remarshal",
+"toml"
+],
+"N315": [
+"C328.2",
+"yamale",
+"walk"
+],
+"N316": [
+"C238.1",
+"remarshal",
+"walk"
+],
+"N317": [
+"C322.1",
+"yamale",
+"walk"
+],
+"N318": [
+"C252.1",
+"remarshal",
+"walk"
+],
+"N319": [
+"C005.1",
+"shyaml",
+"write"
+],
+"N320": [
+"C121.1",
+"cfn-flip",
+"write"
+],
+"N321": [
+"C058.1",
+"shyaml",
+"write"
+],
+"N322": [
+"C133.2",
+"cfn-flip",
+"write"
+],
+"N323": [
+"C379.1",
+"yamale",
+"write"
+],
+"N324": [
+"C167.1",
+"remarshal",
+"write"
+],
+"N325": [
+"C164.2",
+"remarshal",
+"write"
+],
+"N326": [
+"C018.1",
+"shyaml",
+"write"
+],
+"N327": [
+"C217.1",
+"remarshal",
+"write"
+],
+"N328": [
+"C006.3",
+"shyaml",
+"write"
+],
+"N329": [
+"C416.1",
+"yamale",
+"write"
+],
+"N330": [
+"C433.2",
+"yamale",
+"write"
+],
+"N331": [
+"C040.1",
+"shyaml",
+"write"
+],
+"N332": [
+"C123.1",
+"cfn-flip",
+"write"
+],
+"N333": [
+"C124.1",
+"cfn-flip",
+"write"
+],
+"N334": [
+"C301.1",
+"remarshal",
+"yaml-in"
+],
+"N335": [
+"C034.1",
+"shyaml",
+"yaml-in"
+],
+"N336": [
+"C031.1",
+"shyaml",
+"yaml-in"
+],
+"N337": [
+"C288.1",
+"remarshal",
+"yaml-in"
+],
+"N338": [
+"C044.1",
+"shyaml",
+"yaml-in"
+],
+"N339": [
+"C136.1",
+"cfn-flip",
+"yaml-in"
+],
+"N340": [
+"C077.1",
+"cfn-flip",
+"yaml-in"
+],
+"N341": [
+"C149.1",
+"remarshal",
+"yaml-in"
+],
+"N342": [
+"C282.1",
+"remarshal",
+"yaml-in"
+],
+"N343": [
+"C260.1",
+"remarshal",
+"yaml-in"
+],
+"N344": [
+"C308.1",
+"yamale",
+"yaml-in"
+],
+"N345": [
+"C309.2",
+"yamale",
+"yaml-in"
+],
+"N346": [
+"C023.1",
+"shyaml",
+"yaml-in"
+],
+"N347": [
+"C102.2",
+"cfn-flip",
+"yaml-in"
+],
+"N348": [
+"C386.2",
+"yamale",
+"yaml-in"
+],
+"N349": [
+"C170.1",
+"remarshal",
+"yaml-in"
+],
+"N350": [
+"C137.1",
+"cfn-flip",
+"yaml-in"
+],
+"N351": [
+"C294.2",
+"remarshal",
+"yaml-in"
+],
+"N352": [
+"C267.2",
+"remarshal",
+"yaml-in"
+],
+"N353": [
+"C081.1",
+"cfn-flip",
+"yaml-in"
+],
+"N354": [
+"C166.1",
+"remarshal",
+"yaml-in"
+],
+"N355": [
+"C033.1",
+"shyaml",
+"yaml-in"
+],
+"N356": [
+"C080.1",
+"cfn-flip",
+"yaml-in"
+],
+"N357": [
+"C050.1",
+"shyaml",
+"yaml-in"
+],
+"N358": [
+"C078.1",
+"cfn-flip",
+"yaml-in"
+],
+"N359": [
+"C186.1",
+"remarshal",
+"yaml-in"
+],
+"N360": [
+"C021.1",
+"shyaml",
+"yaml-in"
+],
+"N361": [
+"C107.1",
+"cfn-flip",
+"yaml-in"
+],
+"N362": [
+"C402.2",
+"yamale",
+"yaml-in"
+],
+"N363": [
+"C076.1",
+"cfn-flip",
+"yaml-in"
+],
+"N364": [
+"C321.1",
+"yamale",
+"yaml-in"
+],
+"N365": [
+"C359.3",
+"yamale",
+"yaml-in"
+],
+"N366": [
+"пересказ C282.1",
+"shyaml",
+"yaml-in"
+],
+"N367": [
+"C288.2",
+"remarshal",
+"yaml-out"
+],
+"N368": [
+"C095.1",
+"cfn-flip",
+"yaml-out"
+],
+"N369": [
+"C071.1",
+"cfn-flip",
+"yaml-out"
+],
+"N370": [
+"C031.2",
+"shyaml",
+"yaml-out"
+],
+"N371": [
+"C078.2",
+"cfn-flip",
+"yaml-out"
+],
+"N372": [
+"C170.2",
+"remarshal",
+"yaml-out"
+],
+"N373": [
+"C080.2",
+"cfn-flip",
+"yaml-out"
+],
+"N374": [
+"C135.1",
+"cfn-flip",
+"yaml-out"
+],
+"N375": [
+"C152.3",
+"remarshal",
+"yaml-out"
+],
+"N376": [
+"C273.2",
+"remarshal",
+"yaml-out"
+],
+"N377": [
+"C094.1",
+"cfn-flip",
+"yaml-out"
+],
+"N378": [
+"C034.2",
+"shyaml",
+"yaml-out"
+],
+"N379": [
+"C105.1",
+"cfn-flip",
+"yaml-out"
+],
+"N380": [
+"C215.1",
+"remarshal",
+"yaml-out"
+],
+"N381": [
+"C153.2",
+"remarshal",
+"yaml-out"
+],
+"N382": [
+"C062.1",
+"cfn-flip",
+"yaml-out"
+],
+"N383": [
+"C290.1",
+"remarshal",
+"yaml-out"
+],
+"N384": [
+"C200.2",
+"remarshal",
+"yaml-out"
+],
+"N385": [
+"C132.1",
+"cfn-flip",
+"yaml-out"
+],
+"N386": [
+"C108.1",
+"cfn-flip",
+"yaml-out"
+],
+"N387": [
+"C077.2",
+"cfn-flip",
+"yaml-out"
+],
+"N388": [
+"C021.2",
+"shyaml",
+"yaml-out"
+],
+"N389": [
+"C097.2",
+"cfn-flip",
+"yaml-out"
+],
+"N390": [
+"C129.1",
+"cfn-flip",
+"yaml-out"
+],
+"N391": [
+"C086.1",
+"cfn-flip",
+"yaml-out"
+],
+"N392": [
+"C072.1",
+"cfn-flip",
+"yaml-out"
+],
+"N393": [
+"C073.1",
+"cfn-flip",
+"yaml-out"
+],
+"N394": [
+"C128.1",
+"cfn-flip",
+"yaml-out"
+],
+"N395": [
+"C033.2",
+"shyaml",
+"yaml-out"
+],
+"N396": [
+"C282.2",
+"remarshal",
+"yaml-out"
+],
+"N397": [
+"C088.1",
+"cfn-flip",
+"yaml-out"
+],
+"N398": [
+"C287.1",
+"remarshal",
+"yaml-out"
+],
+"N399": [
+"C126.1",
+"cfn-flip",
+"yaml-out"
+],
+"N400": [
+"C102.1",
+"cfn-flip",
+"yaml-out"
+],
+"N401": [
+"C074.1",
+"cfn-flip",
+"yaml-out"
+],
+"N402": [
+"C260.2",
+"remarshal",
+"yaml-out"
+],
+"N403": [
+"C301.2",
+"remarshal",
+"yaml-out"
+],
+"N404": [
+"C087.1",
+"cfn-flip",
+"yaml-out"
+],
+"N405": [
+"C268.1",
+"remarshal",
+"yaml-out"
+],
+"N406": [
+"C271.2",
+"remarshal",
+"yaml-out"
+],
+"N407": [
+"C112.1",
+"cfn-flip",
+"yaml-out"
+],
+"N408": [
+"C295.2",
+"remarshal",
+"yaml-out"
+],
+"N409": [
+"C024.2",
+"shyaml",
+"yaml-out"
+]
+},
+"A-mixed": {
+"N001": [
+"C673.1",
+"ydiff",
+"args"
+],
+"N002": [
+"C587.1",
+"jtbl",
+"args"
+],
+"N003": [
+"C847.2",
+"rst-lint",
+"args"
+],
+"N004": [
+"C564.1",
+"jtbl",
+"args"
+],
+"N005": [
+"C892.1",
+"rst-lint",
+"args"
+],
+"N006": [
+"C713.2",
+"ydiff",
+"args"
+],
+"N007": [
+"C692.2",
+"ydiff",
+"args"
+],
+"N008": [
+"C630.1",
+"ydiff",
+"args"
+],
+"N009": [
+"C861.1",
+"rst-lint",
+"args"
+],
+"N010": [
+"C836.1",
+"rst-lint",
+"args"
+],
+"N011": [
+"C739.2",
+"ydiff",
+"args"
+],
+"N012": [
+"C871.1",
+"rst-lint",
+"args"
+],
+"N013": [
+"C695.1",
+"ydiff",
+"args"
+],
+"N014": [
+"C643.1",
+"ydiff",
+"args"
+],
+"N015": [
+"C740.1",
+"ydiff",
+"args"
+],
+"N016": [
+"C555.1",
+"jtbl",
+"args"
+],
+"N017": [
+"C788.1",
+"ydiff",
+"args"
+],
+"N018": [
+"C863.1",
+"rst-lint",
+"args"
+],
+"N019": [
+"C731.2",
+"ydiff",
+"args"
+],
+"N020": [
+"C521.2",
+"csvtomd",
+"args"
+],
+"N021": [
+"C602.1",
+"jtbl",
+"args"
+],
+"N022": [
+"C648.2",
+"ydiff",
+"args"
+],
+"N023": [
+"C879.1",
+"rst-lint",
+"args"
+],
+"N024": [
+"C716.1",
+"ydiff",
+"args"
+],
+"N025": [
+"C889.2",
+"rst-lint",
+"args"
+],
+"N026": [
+"C886.1",
+"rst-lint",
+"args"
+],
+"N027": [
+"C671.1",
+"ydiff",
+"args"
+],
+"N028": [
+"C730.2",
+"ydiff",
+"args"
+],
+"N029": [
+"C888.1",
+"rst-lint",
+"args"
+],
+"N030": [
+"C789.1",
+"ydiff",
+"args"
+],
+"N031": [
+"C843.1",
+"rst-lint",
+"args"
+],
+"N032": [
+"C657.1",
+"ydiff",
+"args"
+],
+"N033": [
+"C615.2",
+"ydiff",
+"args"
+],
+"N034": [
+"C601.2",
+"jtbl",
+"args"
+],
+"N035": [
+"C887.1",
+"rst-lint",
+"args"
+],
+"N036": [
+"C696.1",
+"ydiff",
+"args"
+],
+"N037": [
+"C672.1",
+"ydiff",
+"args"
+],
+"N038": [
+"C649.2",
+"ydiff",
+"args"
+],
+"N039": [
+"C609.1",
+"jtbl",
+"args"
+],
+"N040": [
+"C508.2",
+"csvtomd",
+"args"
+],
+"N041": [
+"C639.2",
+"ydiff",
+"args"
+],
+"N042": [
+"пересказ C564.1",
+"csvtomd",
+"args"
+],
+"N043": [
+"C728.1",
+"ydiff",
+"args"
+],
+"N044": [
+"C656.2",
+"ydiff",
+"args"
+],
+"N045": [
+"C753.1",
+"ydiff",
+"args"
+],
+"N046": [
+"C534.1",
+"jtbl",
+"args"
+],
+"N047": [
+"C533.2",
+"jtbl",
+"args"
+],
+"N048": [
+"C516.1",
+"csvtomd",
+"args"
+],
+"N049": [
+"C787.1",
+"ydiff",
+"args"
+],
+"N050": [
+"C884.1",
+"rst-lint",
+"args"
+],
+"N051": [
+"C567.1",
+"jtbl",
+"args"
+],
+"N052": [
+"C585.1",
+"jtbl",
+"args"
+],
+"N053": [
+"C860.1",
+"rst-lint",
+"args"
+],
+"N054": [
+"C604.1",
+"jtbl",
+"args"
+],
+"N055": [
+"C735.2",
+"ydiff",
+"args"
+],
+"N056": [
+"C645.1",
+"ydiff",
+"args"
+],
+"N057": [
+"пересказ C696.1",
+"csvtomd",
+"args"
+],
+"N058": [
+"C819.1",
+"ydiff",
+"args"
+],
+"N059": [
+"C813.1",
+"ydiff",
+"args"
+],
+"N060": [
+"C773.1",
+"ydiff",
+"args"
+],
+"N061": [
+"чужая C264.1",
+"ydiff",
+"cbor-msgpack"
+],
+"N062": [
+"C504.1",
+"csvtomd",
+"check"
+],
+"N063": [
+"C600.1",
+"jtbl",
+"check"
+],
+"N064": [
+"C537.1",
+"jtbl",
+"check"
+],
+"N065": [
+"чужая C399.1",
+"ydiff",
+"check"
+],
+"N066": [
+"C649.1",
+"ydiff",
+"colour"
+],
+"N067": [
+"C822.1",
+"ydiff",
+"colour"
+],
+"N068": [
+"C617.2",
+"ydiff",
+"colour"
+],
+"N069": [
+"C786.1",
+"ydiff",
+"colour"
+],
+"N070": [
+"C798.1",
+"ydiff",
+"colour"
+],
+"N071": [
+"C816.1",
+"ydiff",
+"colour"
+],
+"N072": [
+"C612.1",
+"ydiff",
+"colour"
+],
+"N073": [
+"C611.1",
+"ydiff",
+"colour"
+],
+"N074": [
+"C823.1",
+"ydiff",
+"colour"
+],
+"N075": [
+"пересказ C786.1",
+"jtbl",
+"colour"
+],
+"N076": [
+"C732.1",
+"ydiff",
+"colour"
+],
+"N077": [
+"C795.1",
+"ydiff",
+"colour"
+],
+"N078": [
+"C721.1",
+"ydiff",
+"colour"
+],
+"N079": [
+"C780.1",
+"ydiff",
+"colour"
+],
+"N080": [
+"C779.1",
+"ydiff",
+"colour"
+],
+"N081": [
+"C791.1",
+"ydiff",
+"colour"
+],
+"N082": [
+"C763.1",
+"ydiff",
+"colour"
+],
+"N083": [
+"C815.1",
+"ydiff",
+"colour"
+],
+"N084": [
+"C796.1",
+"ydiff",
+"colour"
+],
+"N085": [
+"C764.1",
+"ydiff",
+"colour"
+],
+"N086": [
+"C782.1",
+"ydiff",
+"colour"
+],
+"N087": [
+"C662.1",
+"ydiff",
+"colour"
+],
+"N088": [
+"C793.1",
+"ydiff",
+"colour"
+],
+"N089": [
+"C784.1",
+"ydiff",
+"colour"
+],
+"N090": [
+"C614.2",
+"ydiff",
+"colour"
+],
+"N091": [
+"C703.1",
+"ydiff",
+"convert"
+],
+"N092": [
+"C689.1",
+"ydiff",
+"convert"
+],
+"N093": [
+"C747.2",
+"ydiff",
+"convert"
+],
+"N094": [
+"C700.1",
+"ydiff",
+"convert"
+],
+"N095": [
+"C706.1",
+"ydiff",
+"convert"
+],
+"N096": [
+"чужая C233.1",
+"ydiff",
+"count-limit"
+],
+"N097": [
+"C514.1",
+"csvtomd",
+"csv"
+],
+"N098": [
+"C589.1",
+"jtbl",
+"csv"
+],
+"N099": [
+"C590.1",
+"jtbl",
+"csv"
+],
+"N100": [
+"C591.1",
+"jtbl",
+"csv"
+],
+"N101": [
+"C593.1",
+"jtbl",
+"csv"
+],
+"N102": [
+"C592.1",
+"jtbl",
+"csv"
+],
+"N103": [
+"C508.1",
+"csvtomd",
+"csv"
+],
+"N104": [
+"C519.1",
+"csvtomd",
+"csv"
+],
+"N105": [
+"C661.2",
+"ydiff",
+"detect"
+],
+"N106": [
+"C685.1",
+"ydiff",
+"detect"
+],
+"N107": [
+"C623.1",
+"ydiff",
+"detect"
+],
+"N108": [
+"C664.1",
+"ydiff",
+"detect"
+],
+"N109": [
+"C682.2",
+"ydiff",
+"detect"
+],
+"N110": [
+"C686.1",
+"ydiff",
+"detect"
+],
+"N111": [
+"C688.1",
+"ydiff",
+"detect"
+],
+"N112": [
+"C747.1",
+"ydiff",
+"detect"
+],
+"N113": [
+"C687.1",
+"ydiff",
+"detect"
+],
+"N114": [
+"C646.1",
+"ydiff",
+"diff-in"
+],
+"N115": [
+"C689.2",
+"ydiff",
+"diff-in"
+],
+"N116": [
+"C681.1",
+"ydiff",
+"diff-in"
+],
+"N117": [
+"C771.2",
+"ydiff",
+"diff-in"
+],
+"N118": [
+"C619.1",
+"ydiff",
+"diff-in"
+],
+"N119": [
+"C664.2",
+"ydiff",
+"diff-in"
+],
+"N120": [
+"C682.1",
+"ydiff",
+"diff-in"
+],
+"N121": [
+"C670.1",
+"ydiff",
+"diff-in"
+],
+"N122": [
+"C620.1",
+"ydiff",
+"diff-in"
+],
+"N123": [
+"C675.1",
+"ydiff",
+"diff-in"
+],
+"N124": [
+"C651.1",
+"ydiff",
+"diff-in"
+],
+"N125": [
+"C725.1",
+"ydiff",
+"diff-in"
+],
+"N126": [
+"C684.2",
+"ydiff",
+"diff-in"
+],
+"N127": [
+"C724.1",
+"ydiff",
+"diff-in"
+],
+"N128": [
+"C648.1",
+"ydiff",
+"diff-in"
+],
+"N129": [
+"C653.1",
+"ydiff",
+"diff-in"
+],
+"N130": [
+"C639.1",
+"ydiff",
+"diff-in"
+],
+"N131": [
+"C629.1",
+"ydiff",
+"diff-in"
+],
+"N132": [
+"C690.1",
+"ydiff",
+"diff-in"
+],
+"N133": [
+"C661.1",
+"ydiff",
+"diff-in"
+],
+"N134": [
+"C722.1",
+"ydiff",
+"diff-show"
+],
+"N135": [
+"C614.1",
+"ydiff",
+"diff-show"
+],
+"N136": [
+"C616.1",
+"ydiff",
+"diff-show"
+],
+"N137": [
+"C775.1",
+"ydiff",
+"diff-show"
+],
+"N138": [
+"C613.1",
+"ydiff",
+"diff-show"
+],
+"N139": [
+"C774.1",
+"ydiff",
+"diff-show"
+],
+"N140": [
+"C617.1",
+"ydiff",
+"diff-show"
+],
+"N141": [
+"C618.1",
+"ydiff",
+"diff-show"
+],
+"N142": [
+"C772.2",
+"ydiff",
+"diff-show"
+],
+"N143": [
+"C785.1",
+"ydiff",
+"diff-show"
+],
+"N144": [
+"C615.1",
+"ydiff",
+"diff-show"
+],
+"N145": [
+"C879.2",
+"rst-lint",
+"fail"
+],
+"N146": [
+"C544.1",
+"jtbl",
+"fail"
+],
+"N147": [
+"C537.2",
+"jtbl",
+"fail"
+],
+"N148": [
+"C558.1",
+"jtbl",
+"fail"
+],
+"N149": [
+"C699.1",
+"ydiff",
+"fail"
+],
+"N150": [
+"C579.1",
+"jtbl",
+"fail"
+],
+"N151": [
+"C529.1",
+"jtbl",
+"fail"
+],
+"N152": [
+"C888.2",
+"rst-lint",
+"fail"
+],
+"N153": [
+"C698.1",
+"ydiff",
+"fail"
+],
+"N154": [
+"C680.1",
+"ydiff",
+"fail"
+],
+"N155": [
+"C530.1",
+"jtbl",
+"fail"
+],
+"N156": [
+"C639.3",
+"ydiff",
+"fail"
+],
+"N157": [
+"C897.2",
+"rst-lint",
+"fail"
+],
+"N158": [
+"C545.1",
+"jtbl",
+"fail"
+],
+"N159": [
+"C633.2",
+"ydiff",
+"fail"
+],
+"N160": [
+"C550.1",
+"jtbl",
+"fail"
+],
+"N161": [
+"C533.1",
+"jtbl",
+"fail"
+],
+"N162": [
+"C896.1",
+"rst-lint",
+"fail"
+],
+"N163": [
+"C549.1",
+"jtbl",
+"fail"
+],
+"N164": [
+"C817.1",
+"ydiff",
+"fail"
+],
+"N165": [
+"C555.2",
+"jtbl",
+"fail"
+],
+"N166": [
+"C548.1",
+"jtbl",
+"fail"
+],
+"N167": [
+"C875.1",
+"rst-lint",
+"fail"
+],
+"N168": [
+"C527.1",
+"jtbl",
+"fail"
+],
+"N169": [
+"C825.1",
+"ydiff",
+"fail"
+],
+"N170": [
+"C587.2",
+"jtbl",
+"fail"
+],
+"N171": [
+"C749.1",
+"ydiff",
+"fail"
+],
+"N172": [
+"C551.1",
+"jtbl",
+"fail"
+],
+"N173": [
+"C659.1",
+"ydiff",
+"fail"
+],
+"N174": [
+"C528.1",
+"jtbl",
+"fail"
+],
+"N175": [
+"C660.1",
+"ydiff",
+"fail"
+],
+"N176": [
+"C541.1",
+"jtbl",
+"fail"
+],
+"N177": [
+"C893.1",
+"rst-lint",
+"files"
+],
+"N178": [
+"C894.1",
+"rst-lint",
+"files"
+],
+"N179": [
+"C896.2",
+"rst-lint",
+"files"
+],
+"N180": [
+"C663.1",
+"ydiff",
+"fit"
+],
+"N181": [
+"C770.1",
+"ydiff",
+"fit"
+],
+"N182": [
+"C730.1",
+"ydiff",
+"fit"
+],
+"N183": [
+"C713.1",
+"ydiff",
+"fit"
+],
+"N184": [
+"C800.1",
+"ydiff",
+"fit"
+],
+"N185": [
+"C761.1",
+"ydiff",
+"fit"
+],
+"N186": [
+"C754.1",
+"ydiff",
+"fit"
+],
+"N187": [
+"C742.1",
+"ydiff",
+"fit"
+],
+"N188": [
+"C531.1",
+"jtbl",
+"fit"
+],
+"N189": [
+"C533.3",
+"jtbl",
+"fit"
+],
+"N190": [
+"C731.1",
+"ydiff",
+"fit"
+],
+"N191": [
+"C546.1",
+"jtbl",
+"fit"
+],
+"N192": [
+"C539.1",
+"jtbl",
+"fit"
+],
+"N193": [
+"C821.1",
+"ydiff",
+"fit"
+],
+"N194": [
+"C527.2",
+"jtbl",
+"fit"
+],
+"N195": [
+"C662.2",
+"ydiff",
+"fit"
+],
+"N196": [
+"C745.1",
+"ydiff",
+"fit"
+],
+"N197": [
+"C540.1",
+"jtbl",
+"fit"
+],
+"N198": [
+"C792.1",
+"ydiff",
+"fit"
+],
+"N199": [
+"C743.1",
+"ydiff",
+"fit"
+],
+"N200": [
+"C760.2",
+"ydiff",
+"fit"
+],
+"N201": [
+"C532.1",
+"jtbl",
+"fit"
+],
+"N202": [
+"C714.1",
+"ydiff",
+"fit"
+],
+"N203": [
+"C715.1",
+"ydiff",
+"fit"
+],
+"N204": [
+"C538.1",
+"jtbl",
+"fit"
+],
+"N205": [
+"C762.1",
+"ydiff",
+"fit"
+],
+"N206": [
+"C526.1",
+"jtbl",
+"json-in"
+],
+"N207": [
+"C524.1",
+"jtbl",
+"json-in"
+],
+"N208": [
+"C596.1",
+"jtbl",
+"json-in"
+],
+"N209": [
+"C844.1",
+"rst-lint",
+"json-out"
+],
+"N210": [
+"C837.1",
+"rst-lint",
+"json-out"
+],
+"N211": [
+"C553.1",
+"jtbl",
+"kind"
+],
+"N212": [
+"C621.1",
+"ydiff",
+"other"
+],
+"N213": [
+"C741.1",
+"ydiff",
+"other"
+],
+"N214": [
+"C678.1",
+"ydiff",
+"other"
+],
+"N215": [
+"C711.1",
+"ydiff",
+"pager"
+],
+"N216": [
+"C652.1",
+"ydiff",
+"pager"
+],
+"N217": [
+"C739.1",
+"ydiff",
+"pager"
+],
+"N218": [
+"C717.1",
+"ydiff",
+"pager"
+],
+"N219": [
+"C706.2",
+"ydiff",
+"pager"
+],
+"N220": [
+"C823.2",
+"ydiff",
+"read"
+],
+"N221": [
+"C631.2",
+"ydiff",
+"read"
+],
+"N222": [
+"C850.1",
+"rst-lint",
+"read"
+],
+"N223": [
+"C627.2",
+"ydiff",
+"read"
+],
+"N224": [
+"C574.1",
+"jtbl",
+"read"
+],
+"N225": [
+"C709.1",
+"ydiff",
+"read"
+],
+"N226": [
+"C849.1",
+"rst-lint",
+"read"
+],
+"N227": [
+"C701.1",
+"ydiff",
+"read"
+],
+"N228": [
+"C897.1",
+"rst-lint",
+"read"
+],
+"N229": [
+"C848.1",
+"rst-lint",
+"read"
+],
+"N230": [
+"C575.1",
+"jtbl",
+"read"
+],
+"N231": [
+"C839.2",
+"rst-lint",
+"read"
+],
+"N232": [
+"C737.1",
+"ydiff",
+"read"
+],
+"N233": [
+"C521.1",
+"csvtomd",
+"read"
+],
+"N234": [
+"C883.1",
+"rst-lint",
+"read"
+],
+"N235": [
+"C847.1",
+"rst-lint",
+"read"
+],
+"N236": [
+"C818.1",
+"ydiff",
+"read"
+],
+"N237": [
+"C835.1",
+"rst-lint",
+"rst"
+],
+"N238": [
+"пересказ C851.1",
+"csvtomd",
+"rst"
+],
+"N239": [
+"C832.1",
+"rst-lint",
+"rst"
+],
+"N240": [
+"C859.1",
+"rst-lint",
+"rst"
+],
+"N241": [
+"C878.1",
+"rst-lint",
+"rst"
+],
+"N242": [
+"C829.1",
+"rst-lint",
+"rst"
+],
+"N243": [
+"C864.1",
+"rst-lint",
+"rst"
+],
+"N244": [
+"C853.1",
+"rst-lint",
+"rst"
+],
+"N245": [
+"C854.1",
+"rst-lint",
+"rst"
+],
+"N246": [
+"C855.1",
+"rst-lint",
+"rst"
+],
+"N247": [
+"C852.1",
+"rst-lint",
+"rst"
+],
+"N248": [
+"C870.1",
+"rst-lint",
+"rst"
+],
+"N249": [
+"C857.1",
+"rst-lint",
+"rst"
+],
+"N250": [
+"C877.1",
+"rst-lint",
+"rst"
+],
+"N251": [
+"C891.1",
+"rst-lint",
+"rst"
+],
+"N252": [
+"C851.1",
+"rst-lint",
+"rst"
+],
+"N253": [
+"C830.1",
+"rst-lint",
+"rst"
+],
+"N254": [
+"C856.1",
+"rst-lint",
+"rst"
+],
+"N255": [
+"C872.1",
+"rst-lint",
+"rst"
+],
+"N256": [
+"C828.1",
+"rst-lint",
+"rst"
+],
+"N257": [
+"C858.1",
+"rst-lint",
+"rst"
+],
+"N258": [
+"C866.1",
+"rst-lint",
+"rst"
+],
+"N259": [
+"C862.1",
+"rst-lint",
+"rst"
+],
+"N260": [
+"C593.2",
+"jtbl",
+"table"
+],
+"N261": [
+"C586.1",
+"jtbl",
+"table"
+],
+"N262": [
+"C531.2",
+"jtbl",
+"table"
+],
+"N263": [
+"C513.1",
+"csvtomd",
+"table"
+],
+"N264": [
+"C589.2",
+"jtbl",
+"table"
+],
+"N265": [
+"C583.1",
+"jtbl",
+"table"
+],
+"N266": [
+"C578.1",
+"jtbl",
+"table"
+],
+"N267": [
+"C584.1",
+"jtbl",
+"table"
+],
+"N268": [
+"C511.1",
+"csvtomd",
+"table"
+],
+"N269": [
+"C601.1",
+"jtbl",
+"table"
+],
+"N270": [
+"C607.1",
+"jtbl",
+"table"
+],
+"N271": [
+"C582.1",
+"jtbl",
+"table"
+],
+"N272": [
+"C606.1",
+"jtbl",
+"table"
+],
+"N273": [
+"C505.1",
+"csvtomd",
+"table"
+],
+"N274": [
+"C605.1",
+"jtbl",
+"table"
+],
+"N275": [
+"C581.1",
+"jtbl",
+"table"
+],
+"N276": [
+"C598.1",
+"jtbl",
+"table"
+],
+"N277": [
+"C523.1",
+"jtbl",
+"table"
+],
+"N278": [
+"C543.1",
+"jtbl",
+"table"
+],
+"N279": [
+"C826.1",
+"ydiff",
+"vcs"
+],
+"N280": [
+"C631.1",
+"ydiff",
+"vcs"
+],
+"N281": [
+"C633.1",
+"ydiff",
+"vcs"
+],
+"N282": [
+"C693.1",
+"ydiff",
+"vcs"
+],
+"N283": [
+"C694.1",
+"ydiff",
+"vcs"
+],
+"N284": [
+"C810.2",
+"ydiff",
+"vcs"
+],
+"N285": [
+"C827.1",
+"ydiff",
+"vcs"
+],
+"N286": [
+"C665.1",
+"ydiff",
+"vcs"
+],
+"N287": [
+"C805.1",
+"ydiff",
+"vcs"
+],
+"N288": [
+"C656.1",
+"ydiff",
+"vcs"
+],
+"N289": [
+"C661.3",
+"ydiff",
+"vcs"
+],
+"N290": [
+"C737.2",
+"ydiff",
+"vcs"
+],
+"N291": [
+"C632.1",
+"ydiff",
+"vcs"
+],
+"N292": [
+"C736.1",
+"ydiff",
+"vcs"
+],
+"N293": [
+"C671.2",
+"ydiff",
+"vcs"
+],
+"N294": [
+"пересказ C671.2",
+"csvtomd",
+"vcs"
+],
+"N295": [
+"C815.2",
+"ydiff",
+"vcs"
+],
+"N296": [
+"C535.1",
+"jtbl",
+"walk"
+],
+"N297": [
+"C571.1",
+"jtbl",
+"write"
+],
+"N298": [
+"C882.1",
+"rst-lint",
+"write"
+],
+"N299": [
+"C839.1",
+"rst-lint",
+"write"
+],
+"N300": [
+"C698.2",
+"ydiff",
+"write"
+],
+"N301": [
+"C658.1",
+"ydiff",
+"write"
+],
+"N302": [
+"C771.1",
+"ydiff",
+"write"
+],
+"N303": [
+"C890.1",
+"rst-lint",
+"write"
+],
+"N304": [
+"C628.1",
+"ydiff",
+"write"
+],
+"N305": [
+"C709.2",
+"ydiff",
+"write"
+],
+"N306": [
+"C837.2",
+"rst-lint",
+"write"
+],
+"N307": [
+"C625.1",
+"ydiff",
+"write"
+],
+"N308": [
+"C624.1",
+"ydiff",
+"write"
+],
+"N309": [
+"чужая C309.2",
+"rst-lint",
+"yaml-in"
+],
+"N310": [
+"чужая C044.1",
+"rst-lint",
+"yaml-in"
+]
+},
+"B-yaml": {
+"N001": [
+"C144.2",
+"remarshal",
+"args"
+],
+"N002": [
+"C262.2",
+"remarshal",
+"args"
+],
+"N003": [
+"C091.1",
+"cfn-flip",
+"args"
+],
+"N004": [
+"C302.1",
+"remarshal",
+"args"
+],
+"N005": [
+"C433.2",
+"yamale",
+"args"
+],
+"N006": [
+"C024.2",
+"shyaml",
+"args"
+],
+"N007": [
+"C260.3",
+"remarshal",
+"args"
+],
+"N008": [
+"C284.2",
+"remarshal",
+"args"
+],
+"N009": [
+"C405.1",
+"yamale",
+"args"
+],
+"N010": [
+"C118.1",
+"cfn-flip",
+"args"
+],
+"N011": [
+"C119.1",
+"cfn-flip",
+"args"
+],
+"N012": [
+"C037.2",
+"shyaml",
+"args"
+],
+"N013": [
+"C303.1",
+"remarshal",
+"args"
+],
+"N014": [
+"C153.1",
+"remarshal",
+"args"
+],
+"N015": [
+"C170.3",
+"remarshal",
+"args"
+],
+"N016": [
+"C146.2",
+"remarshal",
+"args"
+],
+"N017": [
+"C270.1",
+"remarshal",
+"args"
+],
+"N018": [
+"C017.2",
+"shyaml",
+"args"
+],
+"N019": [
+"C386.2",
+"yamale",
+"args"
+],
+"N020": [
+"C427.1",
+"yamale",
+"args"
+],
+"N021": [
+"C180.1",
+"remarshal",
+"args"
+],
+"N022": [
+"C049.1",
+"shyaml",
+"args"
+],
+"N023": [
+"C307.1",
+"remarshal",
+"args"
+],
+"N024": [
+"C179.1",
+"remarshal",
+"args"
+],
+"N025": [
+"C434.2",
+"yamale",
+"args"
+],
+"N026": [
+"C006.2",
+"shyaml",
+"args"
+],
+"N027": [
+"C232.1",
+"remarshal",
+"args"
+],
+"N028": [
+"C287.2",
+"remarshal",
+"args"
+],
+"N029": [
+"C155.1",
+"remarshal",
+"args"
+],
+"N030": [
+"C124.2",
+"cfn-flip",
+"args"
+],
+"N031": [
+"C176.1",
+"remarshal",
+"args"
+],
+"N032": [
+"C380.1",
+"yamale",
+"args"
+],
+"N033": [
+"C271.1",
+"remarshal",
+"args"
+],
+"N034": [
+"C249.1",
+"remarshal",
+"args"
+],
+"N035": [
+"C093.1",
+"cfn-flip",
+"args"
+],
+"N036": [
+"C242.1",
+"remarshal",
+"args"
+],
+"N037": [
+"C182.1",
+"remarshal",
+"args"
+],
+"N038": [
+"C418.1",
+"yamale",
+"args"
+],
+"N039": [
+"C228.1",
+"remarshal",
+"args"
+],
+"N040": [
+"C096.1",
+"cfn-flip",
+"args"
+],
+"N041": [
+"C231.2",
+"remarshal",
+"args"
+],
+"N042": [
+"C026.1",
+"shyaml",
+"args"
+],
+"N043": [
+"C157.1",
+"remarshal",
+"args"
+],
+"N044": [
+"C121.3",
+"cfn-flip",
+"args"
+],
+"N045": [
+"C196.2",
+"remarshal",
+"args"
+],
+"N046": [
+"C029.1",
+"shyaml",
+"args"
+],
+"N047": [
+"C241.1",
+"remarshal",
+"args"
+],
+"N048": [
+"C406.1",
+"yamale",
+"args"
+],
+"N049": [
+"C218.1",
+"remarshal",
+"args"
+],
+"N050": [
+"C145.1",
+"remarshal",
+"args"
+],
+"N051": [
+"C291.2",
+"remarshal",
+"args"
+],
+"N052": [
+"C187.2",
+"remarshal",
+"args"
+],
+"N053": [
+"C013.1",
+"shyaml",
+"args"
+],
+"N054": [
+"C290.2",
+"remarshal",
+"args"
+],
+"N055": [
+"C052.1",
+"shyaml",
+"args"
+],
+"N056": [
+"C019.1",
+"shyaml",
+"args"
+],
+"N057": [
+"C215.2",
+"remarshal",
+"args"
+],
+"N058": [
+"C216.1",
+"remarshal",
+"args"
+],
+"N059": [
+"C111.2",
+"cfn-flip",
+"args"
+],
+"N060": [
+"C229.1",
+"remarshal",
+"args"
+],
+"N061": [
+"C431.2",
+"yamale",
+"args"
+],
+"N062": [
+"C225.3",
+"remarshal",
+"args"
+],
+"N063": [
+"C304.1",
+"remarshal",
+"args"
+],
+"N064": [
+"C150.1",
+"remarshal",
+"args"
+],
+"N065": [
+"C272.1",
+"remarshal",
+"args"
+],
+"N066": [
+"C227.1",
+"remarshal",
+"args"
+],
+"N067": [
+"C393.3",
+"yamale",
+"args"
+],
+"N068": [
+"C117.2",
+"cfn-flip",
+"args"
+],
+"N069": [
+"C278.1",
+"remarshal",
+"args"
+],
+"N070": [
+"C245.1",
+"remarshal",
+"args"
+],
+"N071": [
+"C110.1",
+"cfn-flip",
+"args"
+],
+"N072": [
+"C148.1",
+"remarshal",
+"args"
+],
+"N073": [
+"C051.1",
+"shyaml",
+"args"
+],
+"N074": [
+"C190.1",
+"remarshal",
+"args"
+],
+"N075": [
+"C027.2",
+"shyaml",
+"args"
+],
+"N076": [
+"C067.1",
+"cfn-flip",
+"args"
+],
+"N077": [
+"C195.1",
+"remarshal",
+"args"
+],
+"N078": [
+"C012.1",
+"shyaml",
+"args"
+],
+"N079": [
+"C288.3",
+"remarshal",
+"args"
+],
+"N080": [
+"C233.1",
+"remarshal",
+"args"
+],
+"N081": [
+"C430.1",
+"yamale",
+"args"
+],
+"N082": [
+"C165.2",
+"remarshal",
+"args"
+],
+"N083": [
+"пересказ C017.2",
+"remarshal",
+"args"
+],
+"N084": [
+"C042.2",
+"shyaml",
+"args"
+],
+"N085": [
+"пересказ C037.2",
+"yamale",
+"args"
+],
+"N086": [
+"C192.1",
+"remarshal",
+"cbor-msgpack"
+],
+"N087": [
+"C184.1",
+"remarshal",
+"cbor-msgpack"
+],
+"N088": [
+"C246.1",
+"remarshal",
+"cbor-msgpack"
+],
+"N089": [
+"C185.1",
+"remarshal",
+"cbor-msgpack"
+],
+"N090": [
+"C264.1",
+"remarshal",
+"cbor-msgpack"
+],
+"N091": [
+"C193.1",
+"remarshal",
+"cbor-msgpack"
+],
+"N092": [
+"C197.1",
+"remarshal",
+"cbor-msgpack"
+],
+"N093": [
+"C100.1",
+"cfn-flip",
+"cfn"
+],
+"N094": [
+"C130.1",
+"cfn-flip",
+"cfn"
+],
+"N095": [
+"C128.1",
+"cfn-flip",
+"cfn"
+],
+"N096": [
+"C066.2",
+"cfn-flip",
+"cfn"
+],
+"N097": [
+"C107.1",
+"cfn-flip",
+"cfn"
+],
+"N098": [
+"C104.1",
+"cfn-flip",
+"cfn"
+],
+"N099": [
+"C109.1",
+"cfn-flip",
+"cfn"
+],
+"N100": [
+"C088.1",
+"cfn-flip",
+"cfn"
+],
+"N101": [
+"C072.1",
+"cfn-flip",
+"cfn"
+],
+"N102": [
+"C142.1",
+"cfn-flip",
+"cfn"
+],
+"N103": [
+"C105.1",
+"cfn-flip",
+"cfn"
+],
+"N104": [
+"C125.1",
+"cfn-flip",
+"cfn"
+],
+"N105": [
+"C089.1",
+"cfn-flip",
+"cfn"
+],
+"N106": [
+"C085.1",
+"cfn-flip",
+"cfn"
+],
+"N107": [
+"C120.1",
+"cfn-flip",
+"cfn"
+],
+"N108": [
+"C078.1",
+"cfn-flip",
+"cfn"
+],
+"N109": [
+"C081.1",
+"cfn-flip",
+"cfn"
+],
+"N110": [
+"C076.1",
+"cfn-flip",
+"cfn"
+],
+"N111": [
+"C065.1",
+"cfn-flip",
+"cfn"
+],
+"N112": [
+"C079.1",
+"cfn-flip",
+"cfn"
+],
+"N113": [
+"C095.1",
+"cfn-flip",
+"cfn"
+],
+"N114": [
+"C090.1",
+"cfn-flip",
+"cfn"
+],
+"N115": [
+"C312.2",
+"yamale",
+"check"
+],
+"N116": [
+"C350.1",
+"yamale",
+"check"
+],
+"N117": [
+"C424.1",
+"yamale",
+"check"
+],
+"N118": [
+"C370.1",
+"yamale",
+"check"
+],
+"N119": [
+"C341.1",
+"yamale",
+"check"
+],
+"N120": [
+"C390.1",
+"yamale",
+"check"
+],
+"N121": [
+"C437.1",
+"yamale",
+"check"
+],
+"N122": [
+"C311.2",
+"yamale",
+"check"
+],
+"N123": [
+"C415.1",
+"yamale",
+"check"
+],
+"N124": [
+"C367.1",
+"yamale",
+"check"
+],
+"N125": [
+"C399.1",
+"yamale",
+"check"
+],
+"N126": [
+"пересказ C415.1",
+"remarshal",
+"check"
+],
+"N127": [
+"C376.2",
+"yamale",
+"check"
+],
+"N128": [
+"C411.1",
+"yamale",
+"check"
+],
+"N129": [
+"C338.2",
+"yamale",
+"check"
+],
+"N130": [
+"C342.1",
+"yamale",
+"check"
+],
+"N131": [
+"C372.1",
+"yamale",
+"check"
+],
+"N132": [
+"C377.2",
+"yamale",
+"check"
+],
+"N133": [
+"C313.2",
+"yamale",
+"check"
+],
+"N134": [
+"C438.1",
+"yamale",
+"check"
+],
+"N135": [
+"C404.1",
+"yamale",
+"check"
+],
+"N136": [
+"C426.1",
+"yamale",
+"check"
+],
+"N137": [
+"C398.1",
+"yamale",
+"check"
+],
+"N138": [
+"C410.1",
+"yamale",
+"check"
+],
+"N139": [
+"C337.1",
+"yamale",
+"check"
+],
+"N140": [
+"C435.1",
+"yamale",
+"check"
+],
+"N141": [
+"C306.1",
+"remarshal",
+"check"
+],
+"N142": [
+"C389.1",
+"yamale",
+"check"
+],
+"N143": [
+"C335.1",
+"yamale",
+"check"
+],
+"N144": [
+"C336.1",
+"yamale",
+"check"
+],
+"N145": [
+"C368.1",
+"yamale",
+"check"
+],
+"N146": [
+"C251.1",
+"remarshal",
+"colour"
+],
+"N147": [
+"C250.1",
+"remarshal",
+"colour"
+],
+"N148": [
+"C254.1",
+"remarshal",
+"colour"
+],
+"N149": [
+"C184.2",
+"remarshal",
+"convert"
+],
+"N150": [
+"C066.1",
+"cfn-flip",
+"convert"
+],
+"N151": [
+"C091.2",
+"cfn-flip",
+"convert"
+],
+"N152": [
+"C301.1",
+"remarshal",
+"convert"
+],
+"N153": [
+"C117.1",
+"cfn-flip",
+"convert"
+],
+"N154": [
+"C043.1",
+"shyaml",
+"convert"
+],
+"N155": [
+"C027.1",
+"shyaml",
+"count-limit"
+],
+"N156": [
+"C177.1",
+"remarshal",
+"detect"
+],
+"N157": [
+"C159.1",
+"remarshal",
+"detect"
+],
+"N158": [
+"C280.1",
+"remarshal",
+"detect"
+],
+"N159": [
+"C115.1",
+"cfn-flip",
+"detect"
+],
+"N160": [
+"C116.2",
+"cfn-flip",
+"detect"
+],
+"N161": [
+"C176.2",
+"remarshal",
+"detect"
+],
+"N162": [
+"C131.1",
+"cfn-flip",
+"detect"
+],
+"N163": [
+"C318.1",
+"yamale",
+"detect"
+],
+"N164": [
+"чужая C620.1",
+"remarshal",
+"diff-show"
+],
+"N165": [
+"C325.2",
+"yamale",
+"fail"
+],
+"N166": [
+"C319.1",
+"yamale",
+"fail"
+],
+"N167": [
+"C333.1",
+"yamale",
+"fail"
+],
+"N168": [
+"C014.1",
+"shyaml",
+"fail"
+],
+"N169": [
+"C070.1",
+"cfn-flip",
+"fail"
+],
+"N170": [
+"C020.1",
+"shyaml",
+"fail"
+],
+"N171": [
+"C338.1",
+"yamale",
+"fail"
+],
+"N172": [
+"C327.2",
+"yamale",
+"fail"
+],
+"N173": [
+"C330.2",
+"yamale",
+"fail"
+],
+"N174": [
+"C326.2",
+"yamale",
+"fail"
+],
+"N175": [
+"C043.2",
+"shyaml",
+"fail"
+],
+"N176": [
+"C188.1",
+"remarshal",
+"fail"
+],
+"N177": [
+"C167.1",
+"remarshal",
+"fail"
+],
+"N178": [
+"C178.1",
+"remarshal",
+"fail"
+],
+"N179": [
+"C015.1",
+"shyaml",
+"fail"
+],
+"N180": [
+"C371.1",
+"yamale",
+"fail"
+],
+"N181": [
+"C298.2",
+"remarshal",
+"fail"
+],
+"N182": [
+"C158.1",
+"remarshal",
+"fail"
+],
+"N183": [
+"C401.1",
+"yamale",
+"fail"
+],
+"N184": [
+"C423.1",
+"yamale",
+"fail"
+],
+"N185": [
+"C396.1",
+"yamale",
+"fail"
+],
+"N186": [
+"C003.2",
+"shyaml",
+"fail"
+],
+"N187": [
+"C381.1",
+"yamale",
+"fail"
+],
+"N188": [
+"C145.2",
+"remarshal",
+"fail"
+],
+"N189": [
+"C241.2",
+"remarshal",
+"fail"
+],
+"N190": [
+"C114.1",
+"cfn-flip",
+"fail"
+],
+"N191": [
+"C229.2",
+"remarshal",
+"fail"
+],
+"N192": [
+"C392.1",
+"yamale",
+"fail"
+],
+"N193": [
+"C042.1",
+"shyaml",
+"fail"
+],
+"N194": [
+"C334.1",
+"yamale",
+"fail"
+],
+"N195": [
+"C332.1",
+"yamale",
+"fail"
+],
+"N196": [
+"C400.1",
+"yamale",
+"fail"
+],
+"N197": [
+"C002.1",
+"shyaml",
+"fail"
+],
+"N198": [
+"C164.1",
+"remarshal",
+"fail"
+],
+"N199": [
+"C382.1",
+"yamale",
+"fail"
+],
+"N200": [
+"C233.2",
+"remarshal",
+"fail"
+],
+"N201": [
+"C320.1",
+"yamale",
+"fail"
+],
+"N202": [
+"C028.1",
+"shyaml",
+"fail"
+],
+"N203": [
+"C248.1",
+"remarshal",
+"fail"
+],
+"N204": [
+"C165.1",
+"remarshal",
+"fail"
+],
+"N205": [
+"пересказ C145.2",
+"cfn-flip",
+"fail"
+],
+"N206": [
+"C340.1",
+"yamale",
+"fail"
+],
+"N207": [
+"C432.1",
+"yamale",
+"fail"
+],
+"N208": [
+"C160.1",
+"remarshal",
+"fail"
+],
+"N209": [
+"C092.1",
+"cfn-flip",
+"fail"
+],
+"N210": [
+"C420.1",
+"yamale",
+"files"
+],
+"N211": [
+"C395.2",
+"yamale",
+"files"
+],
+"N212": [
+"C385.1",
+"yamale",
+"files"
+],
+"N213": [
+"C408.1",
+"yamale",
+"files"
+],
+"N214": [
+"C428.1",
+"yamale",
+"files"
+],
+"N215": [
+"C384.1",
+"yamale",
+"files"
+],
+"N216": [
+"C407.1",
+"yamale",
+"files"
+],
+"N217": [
+"чужая C821.1",
+"cfn-flip",
+"fit"
+],
+"N218": [
+"C149.1",
+"remarshal",
+"json-in"
+],
+"N219": [
+"C170.2",
+"remarshal",
+"json-in"
+],
+"N220": [
+"C205.2",
+"remarshal",
+"json-in"
+],
+"N221": [
+"C318.2",
+"yamale",
+"json-in"
+],
+"N222": [
+"C262.1",
+"remarshal",
+"json-out"
+],
+"N223": [
+"C124.1",
+"cfn-flip",
+"json-out"
+],
+"N224": [
+"C221.1",
+"remarshal",
+"json-out"
+],
+"N225": [
+"C069.1",
+"cfn-flip",
+"json-out"
+],
+"N226": [
+"C263.1",
+"remarshal",
+"json-out"
+],
+"N227": [
+"C206.1",
+"remarshal",
+"json-out"
+],
+"N228": [
+"C266.1",
+"remarshal",
+"json-out"
+],
+"N229": [
+"C216.2",
+"remarshal",
+"json-out"
+],
+"N230": [
+"C225.1",
+"remarshal",
+"json-out"
+],
+"N231": [
+"C121.1",
+"cfn-flip",
+"json-out"
+],
+"N232": [
+"C146.1",
+"remarshal",
+"json-out"
+],
+"N233": [
+"C041.2",
+"shyaml",
+"other"
+],
+"N234": [
+"C063.1",
+"cfn-flip",
+"other"
+],
+"N235": [
+"C141.1",
+"cfn-flip",
+"other"
+],
+"N236": [
+"C001.1",
+"shyaml",
+"other"
+],
+"N237": [
+"C360.1",
+"yamale",
+"other"
+],
+"N238": [
+"C134.1",
+"cfn-flip",
+"other"
+],
+"N239": [
+"C054.2",
+"shyaml",
+"other"
+],
+"N240": [
+"C422.1",
+"yamale",
+"other"
+],
+"N241": [
+"C054.1",
+"shyaml",
+"other"
+],
+"N242": [
+"C438.2",
+"yamale",
+"other"
+],
+"N243": [
+"C303.2",
+"remarshal",
+"other"
+],
+"N244": [
+"C106.2",
+"cfn-flip",
+"other"
+],
+"N245": [
+"C378.1",
+"yamale",
+"other"
+],
+"N246": [
+"C007.1",
+"shyaml",
+"other"
+],
+"N247": [
+"C211.1",
+"remarshal",
+"other"
+],
+"N248": [
+"C039.1",
+"shyaml",
+"other"
+],
+"N249": [
+"C275.1",
+"remarshal",
+"other"
+],
+"N250": [
+"C273.1",
+"remarshal",
+"other"
+],
+"N251": [
+"C138.1",
+"cfn-flip",
+"other"
+],
+"N252": [
+"C361.1",
+"yamale",
+"other"
+],
+"N253": [
+"C277.1",
+"remarshal",
+"other"
+],
+"N254": [
+"C339.1",
+"yamale",
+"other"
+],
+"N255": [
+"C152.3",
+"remarshal",
+"other"
+],
+"N256": [
+"C237.1",
+"remarshal",
+"other"
+],
+"N257": [
+"чужая C739.1",
+"shyaml",
+"pager"
+],
+"N258": [
+"C322.1",
+"yamale",
+"path"
+],
+"N259": [
+"C375.2",
+"yamale",
+"path"
+],
+"N260": [
+"C003.1",
+"shyaml",
+"path"
+],
+"N261": [
+"C009.1",
+"shyaml",
+"path"
+],
+"N262": [
+"C014.2",
+"shyaml",
+"path"
+],
+"N263": [
+"C393.1",
+"yamale",
+"path"
+],
+"N264": [
+"C004.1",
+"shyaml",
+"path"
+],
+"N265": [
+"C391.2",
+"yamale",
+"path"
+],
+"N266": [
+"C012.2",
+"shyaml",
+"path"
+],
+"N267": [
+"C274.1",
+"remarshal",
+"python-out"
+],
+"N268": [
+"C276.1",
+"remarshal",
+"python-out"
+],
+"N269": [
+"C271.3",
+"remarshal",
+"python-out"
+],
+"N270": [
+"C269.1",
+"remarshal",
+"python-out"
+],
+"N271": [
+"C285.1",
+"remarshal",
+"python-out"
+],
+"N272": [
+"C044.2",
+"shyaml",
+"read"
+],
+"N273": [
+"C402.1",
+"yamale",
+"read"
+],
+"N274": [
+"C230.2",
+"remarshal",
+"read"
+],
+"N275": [
+"C373.1",
+"yamale",
+"read"
+],
+"N276": [
+"C154.1",
+"remarshal",
+"read"
+],
+"N277": [
+"чужая C859.1",
+"shyaml",
+"rst"
+],
+"N278": [
+"C348.1",
+"yamale",
+"schema"
+],
+"N279": [
+"C370.2",
+"yamale",
+"schema"
+],
+"N280": [
+"C354.1",
+"yamale",
+"schema"
+],
+"N281": [
+"C412.1",
+"yamale",
+"schema"
+],
+"N282": [
+"C325.1",
+"yamale",
+"schema"
+],
+"N283": [
+"C369.1",
+"yamale",
+"schema"
+],
+"N284": [
+"C387.1",
+"yamale",
+"schema"
+],
+"N285": [
+"C312.1",
+"yamale",
+"schema"
+],
+"N286": [
+"C365.1",
+"yamale",
+"schema"
+],
+"N287": [
+"C410.2",
+"yamale",
+"schema"
+],
+"N288": [
+"C331.2",
+"yamale",
+"schema"
+],
+"N289": [
+"C372.2",
+"yamale",
+"schema"
+],
+"N290": [
+"C375.1",
+"yamale",
+"schema"
+],
+"N291": [
+"C326.1",
+"yamale",
+"schema"
+],
+"N292": [
+"C405.2",
+"yamale",
+"schema"
+],
+"N293": [
+"C327.1",
+"yamale",
+"schema"
+],
+"N294": [
+"C413.1",
+"yamale",
+"schema"
+],
+"N295": [
+"C323.1",
+"yamale",
+"schema"
+],
+"N296": [
+"C399.2",
+"yamale",
+"schema"
+],
+"N297": [
+"C363.2",
+"yamale",
+"schema"
+],
+"N298": [
+"C328.1",
+"yamale",
+"schema"
+],
+"N299": [
+"C308.1",
+"yamale",
+"schema"
+],
+"N300": [
+"C310.1",
+"yamale",
+"schema"
+],
+"N301": [
+"C347.1",
+"yamale",
+"schema"
+],
+"N302": [
+"C391.1",
+"yamale",
+"schema"
+],
+"N303": [
+"C414.1",
+"yamale",
+"schema"
+],
+"N304": [
+"C362.1",
+"yamale",
+"schema"
+],
+"N305": [
+"C321.1",
+"yamale",
+"schema"
+],
+"N306": [
+"C341.2",
+"yamale",
+"schema"
+],
+"N307": [
+"C377.1",
+"yamale",
+"schema"
+],
+"N308": [
+"C334.2",
+"yamale",
+"schema"
+],
+"N309": [
+"C315.1",
+"yamale",
+"schema"
+],
+"N310": [
+"C311.1",
+"yamale",
+"schema"
+],
+"N311": [
+"C324.2",
+"yamale",
+"schema"
+],
+"N312": [
+"C394.1",
+"yamale",
+"schema"
+],
+"N313": [
+"C395.1",
+"yamale",
+"schema"
+],
+"N314": [
+"C423.2",
+"yamale",
+"schema"
+],
+"N315": [
+"C397.1",
+"yamale",
+"schema"
+],
+"N316": [
+"C337.2",
+"yamale",
+"schema"
+],
+"N317": [
+"C330.1",
+"yamale",
+"schema"
+],
+"N318": [
+"C393.2",
+"yamale",
+"schema"
+],
+"N319": [
+"C309.1",
+"yamale",
+"schema"
+],
+"N320": [
+"C313.1",
+"yamale",
+"schema"
+],
+"N321": [
+"C291.1",
+"remarshal",
+"starlark"
+],
+"N322": [
+"C299.1",
+"remarshal",
+"starlark"
+],
+"N323": [
+"C300.1",
+"remarshal",
+"starlark"
+],
+"N324": [
+"C056.1",
+"shyaml",
+"table"
+],
+"N325": [
+"C152.1",
+"remarshal",
+"toml"
+],
+"N326": [
+"C289.1",
+"remarshal",
+"toml"
+],
+"N327": [
+"C226.1",
+"remarshal",
+"toml"
+],
+"N328": [
+"C240.1",
+"remarshal",
+"toml"
+],
+"N329": [
+"C201.1",
+"remarshal",
+"toml"
+],
+"N330": [
+"C199.1",
+"remarshal",
+"toml"
+],
+"N331": [
+"C223.2",
+"remarshal",
+"toml"
+],
+"N332": [
+"C284.1",
+"remarshal",
+"toml"
+],
+"N333": [
+"C203.1",
+"remarshal",
+"toml"
+],
+"N334": [
+"C225.2",
+"remarshal",
+"toml"
+],
+"N335": [
+"чужая C631.1",
+"shyaml",
+"vcs"
+],
+"N336": [
+"C238.1",
+"remarshal",
+"walk"
+],
+"N337": [
+"C380.2",
+"yamale",
+"walk"
+],
+"N338": [
+"C416.1",
+"yamale",
+"write"
+],
+"N339": [
+"C217.1",
+"remarshal",
+"write"
+],
+"N340": [
+"C433.1",
+"yamale",
+"write"
+],
+"N341": [
+"C005.1",
+"shyaml",
+"write"
+],
+"N342": [
+"C167.2",
+"remarshal",
+"write"
+],
+"N343": [
+"C058.1",
+"shyaml",
+"write"
+],
+"N344": [
+"C018.1",
+"shyaml",
+"write"
+],
+"N345": [
+"C006.3",
+"shyaml",
+"write"
+],
+"N346": [
+"C230.3",
+"remarshal",
+"write"
+],
+"N347": [
+"C122.1",
+"cfn-flip",
+"write"
+],
+"N348": [
+"C133.1",
+"cfn-flip",
+"write"
+],
+"N349": [
+"C040.1",
+"shyaml",
+"write"
+],
+"N350": [
+"C321.2",
+"yamale",
+"yaml-in"
+],
+"N351": [
+"C267.1",
+"remarshal",
+"yaml-in"
+],
+"N352": [
+"C166.1",
+"remarshal",
+"yaml-in"
+],
+"N353": [
+"C170.1",
+"remarshal",
+"yaml-in"
+],
+"N354": [
+"C102.1",
+"cfn-flip",
+"yaml-in"
+],
+"N355": [
+"C149.2",
+"remarshal",
+"yaml-in"
+],
+"N356": [
+"C386.1",
+"yamale",
+"yaml-in"
+],
+"N357": [
+"C309.2",
+"yamale",
+"yaml-in"
+],
+"N358": [
+"C294.2",
+"remarshal",
+"yaml-in"
+],
+"N359": [
+"C080.1",
+"cfn-flip",
+"yaml-in"
+],
+"N360": [
+"C402.2",
+"yamale",
+"yaml-in"
+],
+"N361": [
+"C260.1",
+"remarshal",
+"yaml-in"
+],
+"N362": [
+"C050.1",
+"shyaml",
+"yaml-in"
+],
+"N363": [
+"C282.1",
+"remarshal",
+"yaml-in"
+],
+"N364": [
+"C033.1",
+"shyaml",
+"yaml-in"
+],
+"N365": [
+"C205.3",
+"remarshal",
+"yaml-in"
+],
+"N366": [
+"C231.1",
+"remarshal",
+"yaml-in"
+],
+"N367": [
+"C077.1",
+"cfn-flip",
+"yaml-in"
+],
+"N368": [
+"C301.2",
+"remarshal",
+"yaml-in"
+],
+"N369": [
+"C234.1",
+"remarshal",
+"yaml-in"
+],
+"N370": [
+"C044.1",
+"shyaml",
+"yaml-in"
+],
+"N371": [
+"C288.1",
+"remarshal",
+"yaml-in"
+],
+"N372": [
+"C136.1",
+"cfn-flip",
+"yaml-in"
+],
+"N373": [
+"C021.1",
+"shyaml",
+"yaml-in"
+],
+"N374": [
+"C031.1",
+"shyaml",
+"yaml-in"
+],
+"N375": [
+"C186.1",
+"remarshal",
+"yaml-in"
+],
+"N376": [
+"C034.1",
+"shyaml",
+"yaml-in"
+],
+"N377": [
+"C098.2",
+"cfn-flip",
+"yaml-in"
+],
+"N378": [
+"C137.1",
+"cfn-flip",
+"yaml-in"
+],
+"N379": [
+"C308.2",
+"yamale",
+"yaml-in"
+],
+"N380": [
+"C023.1",
+"shyaml",
+"yaml-in"
+],
+"N381": [
+"C086.2",
+"cfn-flip",
+"yaml-out"
+],
+"N382": [
+"пересказ C025.1",
+"remarshal",
+"yaml-out"
+],
+"N383": [
+"C135.1",
+"cfn-flip",
+"yaml-out"
+],
+"N384": [
+"C021.2",
+"shyaml",
+"yaml-out"
+],
+"N385": [
+"C087.1",
+"cfn-flip",
+"yaml-out"
+],
+"N386": [
+"C215.1",
+"remarshal",
+"yaml-out"
+],
+"N387": [
+"C200.1",
+"remarshal",
+"yaml-out"
+],
+"N388": [
+"C134.2",
+"cfn-flip",
+"yaml-out"
+],
+"N389": [
+"C123.1",
+"cfn-flip",
+"yaml-out"
+],
+"N390": [
+"C034.2",
+"shyaml",
+"yaml-out"
+],
+"N391": [
+"C017.1",
+"shyaml",
+"yaml-out"
+],
+"N392": [
+"C267.2",
+"remarshal",
+"yaml-out"
+],
+"N393": [
+"C268.1",
+"remarshal",
+"yaml-out"
+],
+"N394": [
+"C129.1",
+"cfn-flip",
+"yaml-out"
+],
+"N395": [
+"C290.1",
+"remarshal",
+"yaml-out"
+],
+"N396": [
+"C022.1",
+"shyaml",
+"yaml-out"
+],
+"N397": [
+"C260.2",
+"remarshal",
+"yaml-out"
+],
+"N398": [
+"C132.1",
+"cfn-flip",
+"yaml-out"
+],
+"N399": [
+"C112.1",
+"cfn-flip",
+"yaml-out"
+],
+"N400": [
+"C287.1",
+"remarshal",
+"yaml-out"
+],
+"N401": [
+"C074.1",
+"cfn-flip",
+"yaml-out"
+],
+"N402": [
+"C077.2",
+"cfn-flip",
+"yaml-out"
+],
+"N403": [
+"C301.3",
+"remarshal",
+"yaml-out"
+],
+"N404": [
+"C156.1",
+"remarshal",
+"yaml-out"
+],
+"N405": [
+"C282.2",
+"remarshal",
+"yaml-out"
+],
+"N406": [
+"C073.1",
+"cfn-flip",
+"yaml-out"
+],
+"N407": [
+"C121.2",
+"cfn-flip",
+"yaml-out"
+],
+"N408": [
+"C006.1",
+"shyaml",
+"yaml-out"
+],
+"N409": [
+"C261.1",
+"remarshal",
+"yaml-out"
+],
+"N410": [
+"C102.2",
+"cfn-flip",
+"yaml-out"
+],
+"N411": [
+"C216.3",
+"remarshal",
+"yaml-out"
+],
+"N412": [
+"C080.2",
+"cfn-flip",
+"yaml-out"
+],
+"N413": [
+"C031.2",
+"shyaml",
+"yaml-out"
+],
+"N414": [
+"C126.1",
+"cfn-flip",
+"yaml-out"
+],
+"N415": [
+"C025.1",
+"shyaml",
+"yaml-out"
+],
+"N416": [
+"C108.1",
+"cfn-flip",
+"yaml-out"
+],
+"N417": [
+"C288.2",
+"remarshal",
+"yaml-out"
+],
+"N418": [
+"C271.2",
+"remarshal",
+"yaml-out"
+],
+"N419": [
+"C094.1",
+"cfn-flip",
+"yaml-out"
+],
+"N420": [
+"C128.2",
+"cfn-flip",
+"yaml-out"
+],
+"N421": [
+"C024.1",
+"shyaml",
+"yaml-out"
+],
+"N422": [
+"C152.2",
+"remarshal",
+"yaml-out"
+],
+"N423": [
+"C098.3",
+"cfn-flip",
+"yaml-out"
+],
+"N424": [
+"C033.2",
+"shyaml",
+"yaml-out"
+],
+"N425": [
+"C071.1",
+"cfn-flip",
+"yaml-out"
+],
+"N426": [
+"C058.2",
+"shyaml",
+"yaml-out"
+],
+"N427": [
+"C153.2",
+"remarshal",
+"yaml-out"
+]
+},
+"B-mixed": {
+"N001": [
+"C567.1",
+"jtbl",
+"args"
+],
+"N002": [
+"C888.1",
+"rst-lint",
+"args"
+],
+"N003": [
+"C886.1",
+"rst-lint",
+"args"
+],
+"N004": [
+"C564.1",
+"jtbl",
+"args"
+],
+"N005": [
+"C739.2",
+"ydiff",
+"args"
+],
+"N006": [
+"C735.2",
+"ydiff",
+"args"
+],
+"N007": [
+"C892.1",
+"rst-lint",
+"args"
+],
+"N008": [
+"C716.1",
+"ydiff",
+"args"
+],
+"N009": [
+"C672.1",
+"ydiff",
+"args"
+],
+"N010": [
+"C884.1",
+"rst-lint",
+"args"
+],
+"N011": [
+"пересказ C584.2",
+"ydiff",
+"args"
+],
+"N012": [
+"C728.1",
+"ydiff",
+"args"
+],
+"N013": [
+"C753.1",
+"ydiff",
+"args"
+],
+"N014": [
+"C630.1",
+"ydiff",
+"args"
+],
+"N015": [
+"C813.1",
+"ydiff",
+"args"
+],
+"N016": [
+"C563.2",
+"jtbl",
+"args"
+],
+"N017": [
+"C789.1",
+"ydiff",
+"args"
+],
+"N018": [
+"C602.1",
+"jtbl",
+"args"
+],
+"N019": [
+"C645.1",
+"ydiff",
+"args"
+],
+"N020": [
+"C730.2",
+"ydiff",
+"args"
+],
+"N021": [
+"C740.1",
+"ydiff",
+"args"
+],
+"N022": [
+"C692.2",
+"ydiff",
+"args"
+],
+"N023": [
+"C731.2",
+"ydiff",
+"args"
+],
+"N024": [
+"C657.1",
+"ydiff",
+"args"
+],
+"N025": [
+"C787.1",
+"ydiff",
+"args"
+],
+"N026": [
+"C843.1",
+"rst-lint",
+"args"
+],
+"N027": [
+"C521.2",
+"csvtomd",
+"args"
+],
+"N028": [
+"C713.2",
+"ydiff",
+"args"
+],
+"N029": [
+"C584.2",
+"jtbl",
+"args"
+],
+"N030": [
+"C615.2",
+"ydiff",
+"args"
+],
+"N031": [
+"C671.1",
+"ydiff",
+"args"
+],
+"N032": [
+"C773.1",
+"ydiff",
+"args"
+],
+"N033": [
+"C589.3",
+"jtbl",
+"args"
+],
+"N034": [
+"C587.1",
+"jtbl",
+"args"
+],
+"N035": [
+"C508.1",
+"csvtomd",
+"args"
+],
+"N036": [
+"C656.2",
+"ydiff",
+"args"
+],
+"N037": [
+"C578.2",
+"jtbl",
+"args"
+],
+"N038": [
+"C643.1",
+"ydiff",
+"args"
+],
+"N039": [
+"C605.2",
+"jtbl",
+"args"
+],
+"N040": [
+"C836.1",
+"rst-lint",
+"args"
+],
+"N041": [
+"C648.2",
+"ydiff",
+"args"
+],
+"N042": [
+"C788.1",
+"ydiff",
+"args"
+],
+"N043": [
+"C533.2",
+"jtbl",
+"args"
+],
+"N044": [
+"C673.1",
+"ydiff",
+"args"
+],
+"N045": [
+"C889.1",
+"rst-lint",
+"args"
+],
+"N046": [
+"C649.2",
+"ydiff",
+"args"
+],
+"N047": [
+"C639.2",
+"ydiff",
+"args"
+],
+"N048": [
+"C601.1",
+"jtbl",
+"args"
+],
+"N049": [
+"C695.1",
+"ydiff",
+"args"
+],
+"N050": [
+"C585.1",
+"jtbl",
+"args"
+],
+"N051": [
+"C609.1",
+"jtbl",
+"args"
+],
+"N052": [
+"C696.1",
+"ydiff",
+"args"
+],
+"N053": [
+"C555.1",
+"jtbl",
+"args"
+],
+"N054": [
+"C879.1",
+"rst-lint",
+"args"
+],
+"N055": [
+"C534.1",
+"jtbl",
+"args"
+],
+"N056": [
+"C887.1",
+"rst-lint",
+"args"
+],
+"N057": [
+"C897.1",
+"rst-lint",
+"args"
+],
+"N058": [
+"C837.2",
+"rst-lint",
+"args"
+],
+"N059": [
+"C819.1",
+"ydiff",
+"args"
+],
+"N060": [
+"C516.1",
+"csvtomd",
+"args"
+],
+"N061": [
+"C604.1",
+"jtbl",
+"args"
+],
+"N062": [
+"C616.1",
+"ydiff",
+"args"
+],
+"N063": [
+"чужая C197.1",
+"csvtomd",
+"cbor-msgpack"
+],
+"N064": [
+"C537.2",
+"jtbl",
+"check"
+],
+"N065": [
+"C504.1",
+"csvtomd",
+"check"
+],
+"N066": [
+"C575.1",
+"jtbl",
+"check"
+],
+"N067": [
+"C553.1",
+"jtbl",
+"check"
+],
+"N068": [
+"C574.1",
+"jtbl",
+"check"
+],
+"N069": [
+"C600.1",
+"jtbl",
+"check"
+],
+"N070": [
+"C793.1",
+"ydiff",
+"colour"
+],
+"N071": [
+"C823.1",
+"ydiff",
+"colour"
+],
+"N072": [
+"C822.1",
+"ydiff",
+"colour"
+],
+"N073": [
+"C662.1",
+"ydiff",
+"colour"
+],
+"N074": [
+"C784.1",
+"ydiff",
+"colour"
+],
+"N075": [
+"C721.1",
+"ydiff",
+"colour"
+],
+"N076": [
+"C614.2",
+"ydiff",
+"colour"
+],
+"N077": [
+"C798.1",
+"ydiff",
+"colour"
+],
+"N078": [
+"C611.2",
+"ydiff",
+"colour"
+],
+"N079": [
+"C774.2",
+"ydiff",
+"colour"
+],
+"N080": [
+"C779.1",
+"ydiff",
+"colour"
+],
+"N081": [
+"C780.1",
+"ydiff",
+"colour"
+],
+"N082": [
+"C649.1",
+"ydiff",
+"colour"
+],
+"N083": [
+"C763.1",
+"ydiff",
+"colour"
+],
+"N084": [
+"C782.1",
+"ydiff",
+"colour"
+],
+"N085": [
+"C786.1",
+"ydiff",
+"colour"
+],
+"N086": [
+"C764.1",
+"ydiff",
+"colour"
+],
+"N087": [
+"C795.1",
+"ydiff",
+"colour"
+],
+"N088": [
+"C796.1",
+"ydiff",
+"colour"
+],
+"N089": [
+"C732.1",
+"ydiff",
+"colour"
+],
+"N090": [
+"C689.1",
+"ydiff",
+"convert"
+],
+"N091": [
+"C593.2",
+"jtbl",
+"csv"
+],
+"N092": [
+"C592.1",
+"jtbl",
+"csv"
+],
+"N093": [
+"C519.1",
+"csvtomd",
+"csv"
+],
+"N094": [
+"C591.1",
+"jtbl",
+"csv"
+],
+"N095": [
+"C589.2",
+"jtbl",
+"csv"
+],
+"N096": [
+"C508.2",
+"csvtomd",
+"csv"
+],
+"N097": [
+"C688.1",
+"ydiff",
+"detect"
+],
+"N098": [
+"C686.1",
+"ydiff",
+"detect"
+],
+"N099": [
+"C685.1",
+"ydiff",
+"detect"
+],
+"N100": [
+"C687.1",
+"ydiff",
+"detect"
+],
+"N101": [
+"C684.2",
+"ydiff",
+"detect"
+],
+"N102": [
+"C682.2",
+"ydiff",
+"detect"
+],
+"N103": [
+"C681.1",
+"ydiff",
+"diff-in"
+],
+"N104": [
+"C725.1",
+"ydiff",
+"diff-in"
+],
+"N105": [
+"C664.1",
+"ydiff",
+"diff-in"
+],
+"N106": [
+"C747.1",
+"ydiff",
+"diff-in"
+],
+"N107": [
+"C675.1",
+"ydiff",
+"diff-in"
+],
+"N108": [
+"C724.1",
+"ydiff",
+"diff-in"
+],
+"N109": [
+"C685.2",
+"ydiff",
+"diff-in"
+],
+"N110": [
+"C619.1",
+"ydiff",
+"diff-in"
+],
+"N111": [
+"C690.1",
+"ydiff",
+"diff-in"
+],
+"N112": [
+"C661.1",
+"ydiff",
+"diff-in"
+],
+"N113": [
+"C682.1",
+"ydiff",
+"diff-in"
+],
+"N114": [
+"C648.1",
+"ydiff",
+"diff-in"
+],
+"N115": [
+"C686.2",
+"ydiff",
+"diff-in"
+],
+"N116": [
+"C691.3",
+"ydiff",
+"diff-in"
+],
+"N117": [
+"пересказ C675.1",
+"rst-lint",
+"diff-in"
+],
+"N118": [
+"C670.1",
+"ydiff",
+"diff-in"
+],
+"N119": [
+"C629.1",
+"ydiff",
+"diff-in"
+],
+"N120": [
+"C651.1",
+"ydiff",
+"diff-in"
+],
+"N121": [
+"C623.1",
+"ydiff",
+"diff-in"
+],
+"N122": [
+"C639.1",
+"ydiff",
+"diff-in"
+],
+"N123": [
+"C646.1",
+"ydiff",
+"diff-in"
+],
+"N124": [
+"C612.2",
+"ydiff",
+"diff-in"
+],
+"N125": [
+"C618.1",
+"ydiff",
+"diff-show"
+],
+"N126": [
+"C615.1",
+"ydiff",
+"diff-show"
+],
+"N127": [
+"C612.1",
+"ydiff",
+"diff-show"
+],
+"N128": [
+"C617.1",
+"ydiff",
+"diff-show"
+],
+"N129": [
+"C611.1",
+"ydiff",
+"diff-show"
+],
+"N130": [
+"C775.1",
+"ydiff",
+"diff-show"
+],
+"N131": [
+"C614.1",
+"ydiff",
+"diff-show"
+],
+"N132": [
+"C722.1",
+"ydiff",
+"diff-show"
+],
+"N133": [
+"C613.1",
+"ydiff",
+"diff-show"
+],
+"N134": [
+"C774.1",
+"ydiff",
+"diff-show"
+],
+"N135": [
+"C771.1",
+"ydiff",
+"diff-show"
+],
+"N136": [
+"C620.1",
+"ydiff",
+"diff-show"
+],
+"N137": [
+"C616.2",
+"ydiff",
+"diff-show"
+],
+"N138": [
+"C817.1",
+"ydiff",
+"fail"
+],
+"N139": [
+"C660.1",
+"ydiff",
+"fail"
+],
+"N140": [
+"C624.1",
+"ydiff",
+"fail"
+],
+"N141": [
+"C699.1",
+"ydiff",
+"fail"
+],
+"N142": [
+"C558.1",
+"jtbl",
+"fail"
+],
+"N143": [
+"C548.1",
+"jtbl",
+"fail"
+],
+"N144": [
+"C641.1",
+"ydiff",
+"fail"
+],
+"N145": [
+"C587.2",
+"jtbl",
+"fail"
+],
+"N146": [
+"C680.1",
+"ydiff",
+"fail"
+],
+"N147": [
+"C650.2",
+"ydiff",
+"fail"
+],
+"N148": [
+"C628.1",
+"ydiff",
+"fail"
+],
+"N149": [
+"C550.1",
+"jtbl",
+"fail"
+],
+"N150": [
+"C545.1",
+"jtbl",
+"fail"
+],
+"N151": [
+"C698.1",
+"ydiff",
+"fail"
+],
+"N152": [
+"C633.2",
+"ydiff",
+"fail"
+],
+"N153": [
+"C551.2",
+"jtbl",
+"fail"
+],
+"N154": [
+"C579.1",
+"jtbl",
+"fail"
+],
+"N155": [
+"C544.1",
+"jtbl",
+"fail"
+],
+"N156": [
+"пересказ C549.1",
+"ydiff",
+"fail"
+],
+"N157": [
+"C528.1",
+"jtbl",
+"fail"
+],
+"N158": [
+"C541.1",
+"jtbl",
+"fail"
+],
+"N159": [
+"C825.1",
+"ydiff",
+"fail"
+],
+"N160": [
+"C688.2",
+"ydiff",
+"fail"
+],
+"N161": [
+"C749.1",
+"ydiff",
+"fail"
+],
+"N162": [
+"C529.1",
+"jtbl",
+"fail"
+],
+"N163": [
+"C527.1",
+"jtbl",
+"fail"
+],
+"N164": [
+"C896.1",
+"rst-lint",
+"fail"
+],
+"N165": [
+"C537.1",
+"jtbl",
+"fail"
+],
+"N166": [
+"C888.2",
+"rst-lint",
+"fail"
+],
+"N167": [
+"C555.2",
+"jtbl",
+"fail"
+],
+"N168": [
+"C565.1",
+"jtbl",
+"fail"
+],
+"N169": [
+"C533.1",
+"jtbl",
+"fail"
+],
+"N170": [
+"пересказ C698.1",
+"csvtomd",
+"fail"
+],
+"N171": [
+"C897.2",
+"rst-lint",
+"fail"
+],
+"N172": [
+"пересказ C555.2",
+"csvtomd",
+"fail"
+],
+"N173": [
+"C530.1",
+"jtbl",
+"fail"
+],
+"N174": [
+"C549.1",
+"jtbl",
+"fail"
+],
+"N175": [
+"C571.1",
+"jtbl",
+"fail"
+],
+"N176": [
+"C659.1",
+"ydiff",
+"fail"
+],
+"N177": [
+"C894.1",
+"rst-lint",
+"files"
+],
+"N178": [
+"C893.1",
+"rst-lint",
+"files"
+],
+"N179": [
+"C745.1",
+"ydiff",
+"fit"
+],
+"N180": [
+"C524.2",
+"jtbl",
+"fit"
+],
+"N181": [
+"C764.2",
+"ydiff",
+"fit"
+],
+"N182": [
+"C531.1",
+"jtbl",
+"fit"
+],
+"N183": [
+"C742.1",
+"ydiff",
+"fit"
+],
+"N184": [
+"C539.1",
+"jtbl",
+"fit"
+],
+"N185": [
+"C731.1",
+"ydiff",
+"fit"
+],
+"N186": [
+"C714.1",
+"ydiff",
+"fit"
+],
+"N187": [
+"C546.1",
+"jtbl",
+"fit"
+],
+"N188": [
+"C715.1",
+"ydiff",
+"fit"
+],
+"N189": [
+"C770.1",
+"ydiff",
+"fit"
+],
+"N190": [
+"C760.2",
+"ydiff",
+"fit"
+],
+"N191": [
+"C691.2",
+"ydiff",
+"fit"
+],
+"N192": [
+"C661.2",
+"ydiff",
+"fit"
+],
+"N193": [
+"C533.3",
+"jtbl",
+"fit"
+],
+"N194": [
+"C754.1",
+"ydiff",
+"fit"
+],
+"N195": [
+"C761.1",
+"ydiff",
+"fit"
+],
+"N196": [
+"C800.1",
+"ydiff",
+"fit"
+],
+"N197": [
+"C743.1",
+"ydiff",
+"fit"
+],
+"N198": [
+"C773.2",
+"ydiff",
+"fit"
+],
+"N199": [
+"C527.2",
+"jtbl",
+"fit"
+],
+"N200": [
+"C662.2",
+"ydiff",
+"fit"
+],
+"N201": [
+"C821.1",
+"ydiff",
+"fit"
+],
+"N202": [
+"C532.1",
+"jtbl",
+"fit"
+],
+"N203": [
+"C762.1",
+"ydiff",
+"fit"
+],
+"N204": [
+"C730.1",
+"ydiff",
+"fit"
+],
+"N205": [
+"C720.1",
+"ydiff",
+"fit"
+],
+"N206": [
+"C540.2",
+"jtbl",
+"fit"
+],
+"N207": [
+"C551.1",
+"jtbl",
+"fit"
+],
+"N208": [
+"C538.1",
+"jtbl",
+"fit"
+],
+"N209": [
+"C550.2",
+"jtbl",
+"fit"
+],
+"N210": [
+"C792.1",
+"ydiff",
+"fit"
+],
+"N211": [
+"C713.1",
+"ydiff",
+"fit"
+],
+"N212": [
+"C663.1",
+"ydiff",
+"fit"
+],
+"N213": [
+"C578.3",
+"jtbl",
+"json-in"
+],
+"N214": [
+"C596.1",
+"jtbl",
+"json-in"
+],
+"N215": [
+"C524.1",
+"jtbl",
+"json-in"
+],
+"N216": [
+"C526.1",
+"jtbl",
+"json-in"
+],
+"N217": [
+"C844.1",
+"rst-lint",
+"json-out"
+],
+"N218": [
+"C882.1",
+"rst-lint",
+"json-out"
+],
+"N219": [
+"C837.1",
+"rst-lint",
+"json-out"
+],
+"N220": [
+"C711.1",
+"ydiff",
+"pager"
+],
+"N221": [
+"C739.1",
+"ydiff",
+"pager"
+],
+"N222": [
+"C652.1",
+"ydiff",
+"pager"
+],
+"N223": [
+"C771.2",
+"ydiff",
+"pager"
+],
+"N224": [
+"C717.1",
+"ydiff",
+"pager"
+],
+"N225": [
+"чужая C271.3",
+"rst-lint",
+"python-out"
+],
+"N226": [
+"C883.1",
+"rst-lint",
+"read"
+],
+"N227": [
+"C769.2",
+"ydiff",
+"read"
+],
+"N228": [
+"C700.1",
+"ydiff",
+"read"
+],
+"N229": [
+"C521.1",
+"csvtomd",
+"read"
+],
+"N230": [
+"C701.1",
+"ydiff",
+"read"
+],
+"N231": [
+"C847.1",
+"rst-lint",
+"read"
+],
+"N232": [
+"C848.1",
+"rst-lint",
+"read"
+],
+"N233": [
+"C850.1",
+"rst-lint",
+"read"
+],
+"N234": [
+"C737.1",
+"ydiff",
+"read"
+],
+"N235": [
+"C709.1",
+"ydiff",
+"read"
+],
+"N236": [
+"C703.1",
+"ydiff",
+"read"
+],
+"N237": [
+"C653.1",
+"ydiff",
+"read"
+],
+"N238": [
+"C627.2",
+"ydiff",
+"read"
+],
+"N239": [
+"C631.2",
+"ydiff",
+"read"
+],
+"N240": [
+"C706.1",
+"ydiff",
+"read"
+],
+"N241": [
+"C839.2",
+"rst-lint",
+"read"
+],
+"N242": [
+"C885.1",
+"rst-lint",
+"read"
+],
+"N243": [
+"C818.1",
+"ydiff",
+"read"
+],
+"N244": [
+"C747.2",
+"ydiff",
+"read"
+],
+"N245": [
+"C689.2",
+"ydiff",
+"read"
+],
+"N246": [
+"C849.1",
+"rst-lint",
+"read"
+],
+"N247": [
+"C870.1",
+"rst-lint",
+"rst"
+],
+"N248": [
+"C864.1",
+"rst-lint",
+"rst"
+],
+"N249": [
+"C858.1",
+"rst-lint",
+"rst"
+],
+"N250": [
+"C835.1",
+"rst-lint",
+"rst"
+],
+"N251": [
+"C830.1",
+"rst-lint",
+"rst"
+],
+"N252": [
+"C851.1",
+"rst-lint",
+"rst"
+],
+"N253": [
+"C878.1",
+"rst-lint",
+"rst"
+],
+"N254": [
+"C852.1",
+"rst-lint",
+"rst"
+],
+"N255": [
+"C855.1",
+"rst-lint",
+"rst"
+],
+"N256": [
+"C856.1",
+"rst-lint",
+"rst"
+],
+"N257": [
+"C861.1",
+"rst-lint",
+"rst"
+],
+"N258": [
+"C859.1",
+"rst-lint",
+"rst"
+],
+"N259": [
+"C854.1",
+"rst-lint",
+"rst"
+],
+"N260": [
+"C863.1",
+"rst-lint",
+"rst"
+],
+"N261": [
+"C857.1",
+"rst-lint",
+"rst"
+],
+"N262": [
+"C853.1",
+"rst-lint",
+"rst"
+],
+"N263": [
+"C891.1",
+"rst-lint",
+"rst"
+],
+"N264": [
+"C877.1",
+"rst-lint",
+"rst"
+],
+"N265": [
+"C871.1",
+"rst-lint",
+"rst"
+],
+"N266": [
+"C831.1",
+"rst-lint",
+"rst"
+],
+"N267": [
+"C832.1",
+"rst-lint",
+"rst"
+],
+"N268": [
+"C872.1",
+"rst-lint",
+"rst"
+],
+"N269": [
+"C866.1",
+"rst-lint",
+"rst"
+],
+"N270": [
+"C875.1",
+"rst-lint",
+"rst"
+],
+"N271": [
+"C829.1",
+"rst-lint",
+"rst"
+],
+"N272": [
+"C828.1",
+"rst-lint",
+"rst"
+],
+"N273": [
+"C867.1",
+"rst-lint",
+"rst"
+],
+"N274": [
+"C860.1",
+"rst-lint",
+"rst"
+],
+"N275": [
+"C862.1",
+"rst-lint",
+"rst"
+],
+"N276": [
+"C505.1",
+"csvtomd",
+"table"
+],
+"N277": [
+"C590.1",
+"jtbl",
+"table"
+],
+"N278": [
+"C581.1",
+"jtbl",
+"table"
+],
+"N279": [
+"C584.1",
+"jtbl",
+"table"
+],
+"N280": [
+"C589.1",
+"jtbl",
+"table"
+],
+"N281": [
+"C598.1",
+"jtbl",
+"table"
+],
+"N282": [
+"C583.1",
+"jtbl",
+"table"
+],
+"N283": [
+"C582.1",
+"jtbl",
+"table"
+],
+"N284": [
+"C511.1",
+"csvtomd",
+"table"
+],
+"N285": [
+"C607.1",
+"jtbl",
+"table"
+],
+"N286": [
+"C593.1",
+"jtbl",
+"table"
+],
+"N287": [
+"C594.1",
+"jtbl",
+"table"
+],
+"N288": [
+"C531.2",
+"jtbl",
+"table"
+],
+"N289": [
+"C586.1",
+"jtbl",
+"table"
+],
+"N290": [
+"C523.1",
+"jtbl",
+"table"
+],
+"N291": [
+"C601.2",
+"jtbl",
+"table"
+],
+"N292": [
+"C543.1",
+"jtbl",
+"table"
+],
+"N293": [
+"C578.1",
+"jtbl",
+"table"
+],
+"N294": [
+"C605.1",
+"jtbl",
+"table"
+],
+"N295": [
+"C656.1",
+"ydiff",
+"vcs"
+],
+"N296": [
+"C815.1",
+"ydiff",
+"vcs"
+],
+"N297": [
+"C671.2",
+"ydiff",
+"vcs"
+],
+"N298": [
+"C693.1",
+"ydiff",
+"vcs"
+],
+"N299": [
+"C736.1",
+"ydiff",
+"vcs"
+],
+"N300": [
+"C664.2",
+"ydiff",
+"vcs"
+],
+"N301": [
+"C805.1",
+"ydiff",
+"vcs"
+],
+"N302": [
+"C826.1",
+"ydiff",
+"vcs"
+],
+"N303": [
+"C737.2",
+"ydiff",
+"vcs"
+],
+"N304": [
+"C816.1",
+"ydiff",
+"vcs"
+],
+"N305": [
+"C665.1",
+"ydiff",
+"vcs"
+],
+"N306": [
+"C632.1",
+"ydiff",
+"vcs"
+],
+"N307": [
+"C639.3",
+"ydiff",
+"vcs"
+],
+"N308": [
+"C694.1",
+"ydiff",
+"vcs"
+],
+"N309": [
+"C827.1",
+"ydiff",
+"vcs"
+],
+"N310": [
+"C634.1",
+"ydiff",
+"vcs"
+],
+"N311": [
+"C631.1",
+"ydiff",
+"vcs"
+],
+"N312": [
+"C633.1",
+"ydiff",
+"vcs"
+],
+"N313": [
+"C535.1",
+"jtbl",
+"walk"
+],
+"N314": [
+"C890.1",
+"rst-lint",
+"write"
+],
+"N315": [
+"C658.1",
+"ydiff",
+"write"
+],
+"N316": [
+"C709.2",
+"ydiff",
+"write"
+],
+"N317": [
+"чужая C044.1",
+"jtbl",
+"yaml-in"
+],
+"N318": [
+"чужая C134.2",
+"rst-lint",
+"yaml-out"
+],
+"N319": [
+"чужая C216.3",
+"rst-lint",
+"yaml-out"
+]
+}
+}

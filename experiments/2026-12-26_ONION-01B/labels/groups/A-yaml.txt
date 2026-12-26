@@ -1,0 +1,409 @@
+N001 | P3 | args | validate several files or folders in one run
+N002 | P2 | args | explain the negative limit option in help
+N003 | P1 | args | show help when no input is given
+N004 | P2 | args | give options default values when short commands omit them
+N005 | P2 | args | clearer name for the size limit flag
+N006 | P2 | args | make short commands accept their options without error
+N007 | P3 | args | choose the YAML library from the command line
+N008 | P2 | args | name the key argument in help text
+N009 | P2 | args | add a flag to preserve key order
+N010 | P2 | args | give the JSON indent width as a number
+N011 | P2 | args | wrap or unwrap data under a key from the command line
+N012 | P4 | args | show the default argument as optional in help
+N013 | P4 | args | show correct usage syntax in help
+N014 | P2 | args | change the help highlight colour
+N015 | P1 | args | set input and output formats independently
+N016 | P1 | args | reword option help text
+N017 | P2 | args | show all options in help regardless of format
+N018 | P3 | args | validate several files or folders in one run
+N019 | P2 | args | hide an old option name from help
+N020 | P1 | args | clear command-line flag help text
+N021 | P1 | args | help text without a stray quote
+N022 | P2 | args | give the stringify flag a shorter name
+N023 | P4 | args | print version and library information
+N024 | P2 | args | add a command-line option for multi-line string style
+N025 | P2 | args | name the input file without a flag
+N026 | P3 | args | check YAML files from the command line
+N027 | P2 | args | describe date-time values in plain words
+N028 | P2 | args | describe the stringify flag in plain words
+N029 | P1 | args | parse options with less code
+N030 | P3 | args | make the no-strict flag work
+N031 | P3 | args | accept a relative schema path
+N032 | P2 | args | sort output keys on request with a flag
+N033 | P1 | args | accept input and output format flags
+N034 | P1 | args | drop the multibyte flag
+N035 | P2 | args | add a flag for TOML array line length
+N036 | P4 | args | show usage instead of a crash for a bare flag
+N037 | P3 | args | turn off strict checking with a flag
+N038 | P2 | args | make placeholder names distinct in help
+N039 | P2 | args | accept short names for input and output format
+N040 | P2 | args | add an option to set the value limit
+N041 | P2 | args | opt in to stringifying keys with a flag
+N042 | P2 | args | print the program version
+N043 | P4 | args | fetch keys and values together
+N044 | P4 | args | list keys and values of a mapping
+N045 | P4 | args | provide a help screen with usage
+N046 | P1 | args | choose the output format with flags
+N047 | P2 | args | add a verbose flag
+N048 | P2 | args | order format names in help output
+N049 | P2 | args | add a flag to expand aliases
+N050 | P3 | args | turn strict checking on from the command line
+N051 | P2 | args | one indent option for JSON and YAML
+N052 | P2 | args | make help text clearer
+N053 | P2 | args | group related options together in the help text
+N054 | P2 | args | keep help columns aligned when coloured
+N055 | P2 | args | stop a flag from swallowing the next argument
+N056 | P4 | args | silence the error message for missing paths
+N057 | P4 | args | treat a missing argument as no key
+N058 | P3 | args | print the version from the command line
+N059 | P2 | args | add command-line options for YAML indent and width
+N060 | P1 | args | command-line switch for clean-up
+N061 | P2 | args | accept Starlark code as an option or file
+N062 | P4 | args | output quoted YAML values on request
+N063 | P4 | args | document the length action in help
+N064 | P2 | args | drop the sort option for YAML output
+N065 | P2 | args | short command name to write Python output
+N066 | P2 | args | colour command help output
+N067 | P4 | args | accept a length action on the command line
+N068 | P3 | args | choose the number of CPUs or auto
+N069 | P2 | args | correct the help text for the output file
+N070 | P2 | args | pass a YAML formatting style from the command line
+N071 | P2 | args | reject format flags under symlinked names
+N072 | P4 | args | strip windows script extensions from the name
+N073 | P2 | args | mention MessagePack in the help text
+N074 | P2 | args | prefer long from and to option names
+N075 | P2 | args | add format names for YAML versions
+N076 | P4 | args | stream input line by line when asked
+N077 | P2 | args | add a short flag for key order
+N078 | P2 | args | remove a duplicate choice from a YAML style option
+N079 | P2 | args | one width option for Python and YAML output
+N080 | P2 | args | take input and output files as plain arguments and long format names
+N081 | P2 | cbor-msgpack | read and write CBOR data
+N082 | P2 | cbor-msgpack | report invalid CBOR input correctly
+N083 | P2 | cbor-msgpack | refuse times without a time zone in MessagePack
+N084 | P2 | cbor-msgpack | write strings as MessagePack text, not binary
+N085 | P2 | cbor-msgpack | read and write MessagePack data
+N086 | P2 | cbor-msgpack | use a maintained CBOR library
+N087 | P3 | check | check every item of a list
+N088 | P3 | check | accept an empty optional field
+N089 | P3 | check | accept MAC addresses correctly
+N090 | P3 | check | accept an empty optional field
+N091 | P3 | check | name the forbidden character in the message
+N092 | P3 | check | compare strings by equality, prefix, suffix or pattern
+N093 | P3 | check | reject keys missing from the schema in strict mode
+N094 | P3 | check | let an optional field hold null
+N095 | P3 | check | accept any of several types or null
+N096 | P3 | check | reject text where a list is required
+N097 | P3 | check | find all check types automatically
+N098 | P3 | check | accept a list whose items match one of several types
+N099 | P3 | check | reject true and false as numbers
+N100 | P3 | check | allow checks inside map and list definitions
+N101 | P3 | check | validate nested data against the schema
+N102 | P3 | check | apply min and max to dates and timestamps
+N103 | P3 | check | accept any value when no types are listed
+N104 | P3 | check | reject strings with forbidden characters
+N105 | P3 | check | validate data against a loaded schema
+N106 | P2 | check | report the right error for date-time keys
+N107 | P3 | check | check map keys with a validator
+N108 | P3 | check | validate semantic version strings
+N109 | P3 | check | accept plain values in lists, maps and subsets
+N110 | P3 | check | accept plain values alongside checks
+N111 | P3 | check | give a default value for a missing field
+N112 | P3 | check | check that a value is a text string
+N113 | P3 | check | check values against each declared type
+N114 | P3 | check | accept a collection where each item matches one of several types
+N115 | P3 | check | limit the number of keys in a map
+N116 | P3 | check | reject unexpected keys by default
+N117 | P3 | check | pass custom checks into test cases
+N118 | P3 | check | accept calendar dates and timestamps
+N119 | P3 | check | check strings against regular expressions
+N120 | P3 | check | reject empty data when a field is required
+N121 | P3 | check | make the enum check start correctly
+N122 | P3 | check | validate IP and MAC addresses
+N123 | P3 | check | report a missing list item without crashing
+N124 | P3 | check | name the expected type in messages
+N125 | P3 | check | accept a map of keys and values
+N126 | P3 | check | apply several limits to one value and collect all errors
+N127 | P3 | check | fix a repeated word in a check message
+N128 | P3 | check | check each list item against allowed types
+N129 | P3 | check | give date checks a proper value type
+N130 | P3 | check | accept a value only from a fixed list
+N131 | P3 | check | limit numbers and lengths by declared bounds
+N132 | P3 | check | register custom check types
+N133 | P3 | check | let checks declare their own options
+N134 | P3 | check | accept Cisco-style dotted MAC addresses
+N135 | P4 | colour | compute only the colour codes a theme uses
+N136 | P2 | colour | colour option names in help without heavy libraries
+N137 | P2 | colour | stop colour output on newer Python by default
+N138 | P2 | convert | stop conversion calls sharing default arguments
+N139 | P1 | convert | handle joins nested in joins
+N140 | P1 | convert | keep join when a conditional may be no-value
+N141 | P1 | convert | do not convert json with function calls
+N142 | P1 | convert | clean parameters inside joins
+N143 | P1 | convert | keep json strings unchanged in output
+N144 | P2 | convert | turn tags into plain mappings and back
+N145 | P2 | convert | split conversion into separate read and write steps
+N146 | P1 | convert | keep literal dollar signs in output
+N147 | P1 | convert | optional clean-up of output templates
+N148 | P1 | convert | validate or clean without converting
+N149 | P2 | convert | reuse conversion without the main entry
+N150 | P4 | convert | drive the converter from a python call
+N151 | P1 | convert | accept plain string policy values
+N152 | P2 | convert | look up readers and writers by format name
+N153 | P1 | convert | fix no-value conditional inside a join
+N154 | P2 | convert | give each output format its own option set
+N155 | P2 | convert | pass conversion options as one object
+N156 | P1 | convert | refuse to clean unusual join arguments
+N157 | P1 | convert | reuse parameters in converted joins
+N158 | P2 | convert | put format arguments before file arguments
+N159 | P4 | count-limit | count items of a sequence or struct
+N160 | P2 | count-limit | count values, not YAML nodes
+N161 | P2 | count-limit | turn off the value limit with a negative number
+N162 | P2 | count-limit | raise the default value limit for large files
+N163 | P2 | count-limit | stop reading documents with too many values
+N164 | P4 | csv | read CSV with a chosen delimiter
+N165 | P2 | detect | find formats from the program name even with a suffix
+N166 | P1 | detect | accept either format as input
+N167 | P1 | detect | guess format from file name
+N168 | P2 | detect | find the format from the file extension
+N169 | P1 | detect | make format guessing easier to follow
+N170 | P2 | diff-in | parse hunk headers that omit line counts
+N171 | P2 | diff-in | read patches embedded in log output
+N172 | P4 | fail | explain lookup errors with the key name
+N173 | P2 | fail | make the TOML error say which option to use
+N174 | P3 | fail | say which file has a bad schema expression
+N175 | P2 | fail | report YAML problems as readable messages
+N176 | P1 | fail | show the parse error message to the user
+N177 | P3 | fail | say which allowed values a value must match
+N178 | P3 | fail | report the correct path in nested errors
+N179 | P3 | fail | say what type a bad value should have
+N180 | P2 | fail | report YAML output errors as messages
+N181 | P2 | fail | give clearer format error messages
+N182 | P3 | fail | report schema errors with the schema file name
+N183 | P3 | fail | say which value failed and what type it needs
+N184 | P1 | fail | report the json error when guessing format fails
+N185 | P2 | fail | show the full traceback on request
+N186 | P2 | fail | make error messages consistent and clearer
+N187 | P4 | fail | report invalid path errors without a traceback
+N188 | P3 | fail | say which expression is invalid and where
+N189 | P2 | fail | close open files even when conversion fails
+N190 | P2 | fail | name date-time keys plainly in errors
+N191 | P2 | fail | exit quietly on Control-C
+N192 | P2 | fail | name the expected type when a value is wrong
+N193 | P4 | fail | bad argument shows usage, not a crash
+N194 | P3 | fail | name the data file in validation errors
+N195 | P3 | fail | report an empty schema file clearly
+N196 | P4 | fail | report a missing key as an error
+N197 | P2 | fail | report encoding errors as clear messages
+N198 | P1 | fail | raise a clear error on bad nodes
+N199 | P3 | fail | show validation failures without stack traces
+N200 | P3 | fail | stop validation when an include is missing
+N201 | P3 | fail | print non-ASCII error messages on Python 2
+N202 | P2 | fail | close files cleanly after an error
+N203 | P1 | fail | explain format mistakes to the user in plainer words
+N204 | P3 | fail | add the data file name to validation errors
+N205 | P1 | fail | report invalid yaml as a clear error
+N206 | P2 | fail | explain parse failures with understandable messages
+N207 | P3 | fail | say which required field is missing
+N208 | P4 | fail | exit quietly on a missing path
+N209 | P3 | fail | show dots in error paths, not internal separator
+N210 | P3 | fail | report a missing path with a clear message
+N211 | P3 | fail | report parser errors clearly
+N212 | P3 | fail | keep checking other files after a schema error
+N213 | P4 | fail | name the invalid action in the error
+N214 | P3 | fail | report all validation errors at once
+N215 | P4 | fail | missing-key errors must work on python 3
+N216 | P1 | fail | report errors as command-line exceptions
+N217 | P2 | fail | say which format option is missing
+N218 | P3 | fail | name the exact path of a bad value
+N219 | P3 | files | find the root folder on any system
+N220 | P3 | files | use the schema next to each data file
+N221 | P3 | files | find the schema by walking up folders
+N222 | P3 | files | find YAML files and their schemas in folders
+N223 | P3 | files | accept a schema file path directly
+N224 | P3 | files | validate YAML files from inside unit tests
+N225 | P3 | files | find the schema in parent folders
+N226 | P3 | files | find schema.yml as well as schema.yaml
+N227 | P3 | files | skip the schema file when checking data files
+N228 | P3 | files | exclude files by pattern during the search
+N229 | P1 | fit | fit wide tables by truncating or wrapping
+N230 | P2 | json-in | read JSON numbers without losing integer precision
+N231 | P3 | json-in | accept JSON files as input
+N232 | P2 | json-out | restore compact JSON output by default
+N233 | P1 | json-out | write dates as strings in json
+N234 | P2 | json-out | use four-space indentation for JSON by default
+N235 | P2 | json-out | write boolean and null keys as JSON text
+N236 | P2 | json-out | write dates and times as text in JSON
+N237 | P2 | json-out | indent json output by default
+N238 | P2 | json-out | keep the original order of keys when writing
+N239 | P3 | json-out | indent JSON output by four spaces unless told otherwise
+N240 | P2 | json-out | write non-JSON values only when asked
+N241 | P2 | json-out | stop silently converting boolean and null keys in JSON
+N242 | P4 | kind | name the type of a value
+N243 | P1 | other | use all parts of an attribute reference
+N244 | P1 | other | replace joins with substitutions in templates
+N245 | P4 | other | let the test runner find the module
+N246 | P1 | other | let users change output line width
+N247 | P2 | other | show example data for the Python tests
+N248 | P1 | other | cover every line with tests
+N249 | P4 | other | skip a check when a condition holds
+N250 | P4 | other | run the README examples in continuous integration
+N251 | P1 | other | reuse template cleanup in another program
+N252 | P3 | other | keep editor project folders out of version control
+N253 | P1 | other | test conversion with a test suite
+N254 | P4 | other | test the libyaml implementation too
+N255 | P3 | other | keep automated checks running on every change
+N256 | P2 | other | rewrite the program in another language
+N257 | P1 | other | reuse shared loading and dumping code
+N258 | P1 | other | reuse template cleanup in the converter
+N259 | P1 | other | share yaml helpers with other programs
+N260 | P1 | other | reach full coverage of configuration
+N261 | P1 | other | test the settings loader and defaults
+N262 | P3 | path | set a value at a dotted path in data
+N263 | P4 | path | query list elements by numeric index
+N264 | P3 | path | track positions in data as objects
+N265 | P4 | path | look up keys without a built-in default
+N266 | P1 | path | let an empty path mean the entire input
+N267 | P3 | path | keep dots inside key names
+N268 | P4 | path | address keys that are empty or contain dots
+N269 | P3 | path | reach list items by dotted path
+N270 | P4 | path | query the whole document with an empty key
+N271 | P4 | path | use keys that contain literal dots
+N272 | P2 | python-out | write output as a Python literal
+N273 | P2 | python-out | use the indent option for Python output
+N274 | P2 | python-out | end Python output with a newline
+N275 | P2 | python-out | print compact Python output when no indent is given
+N276 | P3 | read | choose the reader from the file extension
+N277 | P2 | read | read standard input as bytes on Python 3
+N278 | P3 | read | read non-ASCII text on Python 3
+N279 | P3 | read | read YAML from text as well as from a file
+N280 | P1 | read | read input fully before writing output
+N281 | P3 | schema | use named types inside definitions
+N282 | P3 | schema | make the schema a plain object, not a dict
+N283 | P3 | schema | use custom checks in included definitions
+N284 | P3 | schema | accept an include that is a plain list
+N285 | P3 | schema | refuse schema text that runs unknown code
+N286 | P3 | schema | include named types in definitions
+N287 | P3 | schema | parse validator expressions that take arguments
+N288 | P3 | schema | treat maps and lists the same way
+N289 | P3 | schema | build a schema object from a file
+N290 | P3 | schema | combine a base definition with extra definitions
+N291 | P3 | schema | read validator arguments written inside YAML tags
+N292 | P3 | schema | pass custom checks through schema reading
+N293 | P3 | schema | accept negative numbers in schema arguments
+N294 | P3 | schema | use one named type inside another
+N295 | P3 | schema | parse validator strings in the schema file
+N296 | P3 | schema | define several named types in one file
+N297 | P3 | schema | load a schema and data from files
+N298 | P3 | schema | keep definitions and data as separate objects
+N299 | P3 | schema | reuse named custom types inside definitions
+N300 | P3 | schema | reject schema expressions that are not checks
+N301 | P2 | starlark | give helper functions clearer names
+N302 | P2 | starlark | match the newer Starlark library API
+N303 | P2 | starlark | remove the missing-library error path
+N304 | P2 | starlark | transform data with user-written code
+N305 | P2 | starlark | run user Starlark code given on the command line
+N306 | P4 | table | align test result columns in output
+N307 | P2 | toml | read and write TOML 1.0 files
+N308 | P2 | toml | read TOML newer than version 0.2
+N309 | P2 | toml | refuse binary values when writing TOML
+N310 | P2 | toml | write null values in TOML when asked
+N311 | P2 | toml | stringify keys when writing TOML
+N312 | P2 | toml | wrap long TOML arrays across lines
+N313 | P2 | toml | read TOML with a standard library parser
+N314 | P2 | toml | read TOML 1.1 features
+N315 | P3 | walk | keep lists as values while flattening data
+N316 | P2 | walk | give the tree walker its callbacks as a list
+N317 | P3 | walk | walk nested data and address each value by path
+N318 | P2 | walk | stop the tree walker sharing default state between calls
+N319 | P4 | write | avoid a stray trailing newline in output
+N320 | P1 | write | write multibyte characters without garbling
+N321 | P4 | write | print unicode values without errors
+N322 | P1 | write | avoid overwriting input before reading it
+N323 | P3 | write | stop printing debug text to standard output
+N324 | P2 | write | report missing output folder and permission errors
+N325 | P2 | write | close output file even after errors
+N326 | P4 | write | keep error output free of extra newlines
+N327 | P2 | write | keep standard output open after writing
+N328 | P4 | write | print each list item on its own line
+N329 | P3 | write | print the success message on any terminal
+N330 | P3 | write | report progress on standard output
+N331 | P4 | write | show each test result as soon as printed
+N332 | P1 | write | always write unicode in yaml output
+N333 | P1 | write | keep multibyte text readable in all output
+N334 | P2 | yaml-in | keep unknown YAML tags when reading
+N335 | P4 | yaml-in | keep reader settings private to the program
+N336 | P4 | yaml-in | read local and global yaml tags
+N337 | P2 | yaml-in | read YAML 1.1 documents
+N338 | P4 | yaml-in | read several yaml documents from one stream
+N339 | P1 | yaml-in | use a safer yaml loader class
+N340 | P1 | yaml-in | keep the yaml library unpatched
+N341 | P2 | yaml-in | make nested YAML maps usable by JSON and TOML writers
+N342 | P2 | yaml-in | work without a compiled YAML library
+N343 | P2 | yaml-in | read YAML 1.2 rather than 1.1 syntax
+N344 | P3 | yaml-in | load YAML files that hold schema definitions
+N345 | P3 | yaml-in | stop changing the global YAML loader
+N346 | P4 | yaml-in | merge keys in YAML input
+N347 | P1 | yaml-in | load ordered mappings correctly
+N348 | P3 | yaml-in | load files with a chosen YAML parser
+N349 | P2 | yaml-in | keep the order of keys when reading YAML
+N350 | P1 | yaml-in | use the safe loader class
+N351 | P2 | yaml-in | set YAML version when constructing the reader
+N352 | P2 | yaml-in | report all YAML parse errors clearly
+N353 | P1 | yaml-in | accept long form of attribute references
+N354 | P2 | yaml-in | report all YAML syntax errors instead of crashing
+N355 | P4 | yaml-in | use the fast yaml reader when available
+N356 | P1 | yaml-in | keep loader settings private to the program
+N357 | P4 | yaml-in | treat empty input as a null document
+N358 | P1 | yaml-in | read GetAtt in both forms
+N359 | P2 | yaml-in | read YAML strings as text on Python 2
+N360 | P4 | yaml-in | keep mapping key order when reading
+N361 | P1 | yaml-in | split dotted attribute into two parts only
+N362 | P3 | yaml-in | load YAML text held in memory
+N363 | P1 | yaml-in | leave Condition keys unconverted
+N364 | P3 | yaml-in | read several documents from one YAML file
+N365 | P3 | yaml-in | use the fastest YAML loader available
+N366 | P4 | yaml-in | do not require the C version of the YAML parser
+N367 | P2 | yaml-out | write YAML 1.1 documents
+N368 | P1 | yaml-out | write intrinsic functions in long form on request
+N369 | P1 | yaml-out | stop overwriting dict methods during cleanup
+N370 | P4 | yaml-out | write yaml tags back on output
+N371 | P1 | yaml-out | write GetAtt in short form
+N372 | P2 | yaml-out | keep the order of keys when writing YAML
+N373 | P1 | yaml-out | keep dumper settings private to the program
+N374 | P1 | yaml-out | avoid extra newlines in long strings
+N375 | P2 | yaml-out | fix badly formatted YAML output
+N376 | P2 | yaml-out | group YAML output settings in one class
+N377 | P1 | yaml-out | write multi-line strings as blocks when cleaning
+N378 | P4 | yaml-out | keep writer settings private to the program
+N379 | P1 | yaml-out | write long form on request from the API
+N380 | P2 | yaml-out | control YAML indentation and line width
+N381 | P2 | yaml-out | write YAML with a chosen default string style
+N382 | P1 | yaml-out | return text rather than bytes on python 3
+N383 | P2 | yaml-out | write YAML without anchors and aliases
+N384 | P2 | yaml-out | fail cleanly on values YAML cannot write
+N385 | P1 | yaml-out | keep ordered mapping items in order
+N386 | P1 | yaml-out | quote strings starting with zero
+N387 | P1 | yaml-out | keep the yaml dumper unpatched
+N388 | P4 | yaml-out | keep mapping key order when writing
+N389 | P1 | yaml-out | clean nested values when writing
+N390 | P1 | yaml-out | quote account-id-like strings consistently
+N391 | P1 | yaml-out | write multi-line strings readably
+N392 | P1 | yaml-out | write GetAtt in short form
+N393 | P1 | yaml-out | use block style for nested collections
+N394 | P1 | yaml-out | write embedded json as a literal block
+N395 | P4 | yaml-out | use the fast yaml writer when available
+N396 | P2 | yaml-out | write YAML without a compiled YAML library
+N397 | P1 | yaml-out | avoid joining non-list attribute values
+N398 | P2 | yaml-out | pick YAML quote style for multi-line strings
+N399 | P1 | yaml-out | quote strings containing carriage returns
+N400 | P1 | yaml-out | keep ordered mapping type consistent
+N401 | P1 | yaml-out | indent sequences in a common style
+N402 | P2 | yaml-out | write YAML 1.2 with the newer library
+N403 | P2 | yaml-out | write YAML tags back out
+N404 | P1 | yaml-out | quote strings containing newlines
+N405 | P2 | yaml-out | write null as the word null in YAML
+N406 | P2 | yaml-out | control YAML line width for long strings
+N407 | P1 | yaml-out | write long strings in block styles
+N408 | P2 | yaml-out | map output format name to YAML version
+N409 | P4 | yaml-out | quote literal values so they stay safe YAML

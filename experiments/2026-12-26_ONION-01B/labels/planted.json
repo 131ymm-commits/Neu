@@ -1,0 +1,182 @@
+[
+ {
+  "список": "A-yaml",
+  "от": "C326.1",
+  "программа": "yamale",
+  "под видом": "remarshal",
+  "код": "fail",
+  "нужда": "say what type a bad value should have",
+  "пересказ": "name the expected type when a value is wrong"
+ },
+ {
+  "список": "A-yaml",
+  "от": "C145.2",
+  "программа": "remarshal",
+  "под видом": "cfn-flip",
+  "код": "fail",
+  "нужда": "give clearer format error messages",
+  "пересказ": "explain format mistakes to the user in plainer words"
+ },
+ {
+  "список": "A-yaml",
+  "от": "C282.1",
+  "программа": "remarshal",
+  "под видом": "shyaml",
+  "код": "yaml-in",
+  "нужда": "work without a compiled YAML library",
+  "пересказ": "do not require the C version of the YAML parser"
+ },
+ {
+  "список": "A-yaml",
+  "от": "C266.1",
+  "программа": "remarshal",
+  "под видом": "yamale",
+  "код": "json-out",
+  "нужда": "use four-space indentation for JSON by default",
+  "пересказ": "indent JSON output by four spaces unless told otherwise"
+ },
+ {
+  "список": "A-yaml",
+  "от": "C004.1",
+  "программа": "shyaml",
+  "под видом": "cfn-flip",
+  "код": "path",
+  "нужда": "query the whole document with an empty key",
+  "пересказ": "let an empty path mean the entire input"
+ },
+ {
+  "список": "A-mixed",
+  "от": "C671.2",
+  "программа": "ydiff",
+  "под видом": "csvtomd",
+  "код": "vcs",
+  "нужда": "pass given paths to revision control diff and log",
+  "пересказ": "limit version control output to the files the user names"
+ },
+ {
+  "список": "A-mixed",
+  "от": "C564.1",
+  "программа": "jtbl",
+  "под видом": "csvtomd",
+  "код": "args",
+  "нужда": "set table width with a long option",
+  "пересказ": "add a spelled-out flag for how wide the table is"
+ },
+ {
+  "список": "A-mixed",
+  "от": "C851.1",
+  "программа": "rst-lint",
+  "под видом": "csvtomd",
+  "код": "rst",
+  "нужда": "report line and file for each error",
+  "пересказ": "tell where every problem is: file name and line number"
+ },
+ {
+  "список": "A-mixed",
+  "от": "C786.1",
+  "программа": "ydiff",
+  "под видом": "jtbl",
+  "код": "colour",
+  "нужда": "offer a theme for dark backgrounds",
+  "пересказ": "add colours that are readable on a dark screen"
+ },
+ {
+  "список": "A-mixed",
+  "от": "C696.1",
+  "программа": "ydiff",
+  "под видом": "csvtomd",
+  "код": "args",
+  "нужда": "show extra help text after the option list",
+  "пересказ": "print additional explanations at the end of the help"
+ },
+ {
+  "список": "B-yaml",
+  "от": "C415.1",
+  "программа": "yamale",
+  "под видом": "remarshal",
+  "код": "check",
+  "нужда": "match strings by equality, prefix, suffix or regex",
+  "пересказ": "test text against a pattern, a beginning, an ending or exact value"
+ },
+ {
+  "список": "B-yaml",
+  "от": "C025.1",
+  "программа": "shyaml",
+  "под видом": "remarshal",
+  "код": "yaml-out",
+  "нужда": "print empty values as plain text",
+  "пересказ": "output nulls without any YAML markup"
+ },
+ {
+  "список": "B-yaml",
+  "от": "C037.2",
+  "программа": "shyaml",
+  "под видом": "yamale",
+  "код": "args",
+  "нужда": "show the right program name in help",
+  "пересказ": "use the name the command was started with in usage text"
+ },
+ {
+  "список": "B-yaml",
+  "от": "C017.2",
+  "программа": "shyaml",
+  "под видом": "remarshal",
+  "код": "args",
+  "нужда": "accept a new query action name",
+  "пересказ": "recognise one more action on the command line"
+ },
+ {
+  "список": "B-yaml",
+  "от": "C145.2",
+  "программа": "remarshal",
+  "под видом": "cfn-flip",
+  "код": "fail",
+  "нужда": "explain wrong format names clearly",
+  "пересказ": "say plainly that the requested format does not exist"
+ },
+ {
+  "список": "B-mixed",
+  "от": "C675.1",
+  "программа": "ydiff",
+  "под видом": "rst-lint",
+  "код": "diff-in",
+  "нужда": "treat binary-file difference lines as separate entries",
+  "пересказ": "handle messages about differing binary files on their own"
+ },
+ {
+  "список": "B-mixed",
+  "от": "C555.2",
+  "программа": "jtbl",
+  "под видом": "csvtomd",
+  "код": "fail",
+  "нужда": "give clearer error messages",
+  "пересказ": "make failures easier to understand for the user"
+ },
+ {
+  "список": "B-mixed",
+  "от": "C698.1",
+  "программа": "ydiff",
+  "под видом": "csvtomd",
+  "код": "fail",
+  "нужда": "exit quietly on interrupt or closed output pipe",
+  "пересказ": "no traceback when the user stops it or the reader goes away"
+ },
+ {
+  "список": "B-mixed",
+  "от": "C549.1",
+  "программа": "jtbl",
+  "под видом": "ydiff",
+  "код": "fail",
+  "нужда": "say which input line failed to parse",
+  "пересказ": "give the number of the row that could not be read"
+ },
+ {
+  "список": "B-mixed",
+  "от": "C584.2",
+  "программа": "jtbl",
+  "под видом": "ydiff",
+  "код": "args",
+  "нужда": "choose markdown output by an option",
+  "пересказ": "add a flag that prints the result as Markdown"
+ }
+]
