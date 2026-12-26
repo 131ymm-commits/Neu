@@ -1,0 +1,45 @@
+=== dev //neu/base/bytes:bytes  — код 0, 1 с
+
+Target //neu/base/bytes:bytes.dev up-to-date:
+  bazel-bin/neu/base/bytes/bytes.dev
+bytes passes its trial. Only a build checks the rest, and gives a verdict.
+
+=== dev //neu/base/bytes_broken:bytes  — код 1, 1 с
+
+Target //neu/base/bytes_broken:bytes.dev up-to-date:
+  bazel-bin/neu/base/bytes_broken/bytes.dev
+error: `number_at` has goals that its tactic doesn't prove
+  --> neu/base/bytes_broken/src/lib.rt:31:1
+   |
+31 | pub fn number_at(bytes: &[u8], at: usize, width: usize, big: bool) -> Option<u32>
+   | ^
+    given loop-i : number_at-loop-i → Type κ
+    given loop-i-measure : number_at-loop-i-measure → ℕ
+      -- number_at-loop-i is { this-call : ThisCall; args : { bytes : slice-RefSlice-Value ℕ; at : ℕ; width : ℕ; big : Bool; }; bytes : slice-RefSlice-Value ℕ; at : ℕ; width : ℕ; big : Bool; value : ℕ; value-initial : ℕ; i : ℕ; i-initial : ℕ; target : Target; }
+      -- number_at-loop-i-measure is { args : { bytes : List ℕ; at : ℕ; width : ℕ; big : Bool; }; bytes : List ℕ; at : ℕ; width : ℕ; big : Bool; value : ℕ; i : ℕ; }
+      this-call : ThisCall
+      args : { bytes : slice-RefSlice-Value ℕ; at : ℕ; width : ℕ; big : Bool; }
+      requires : ⟦width ≤ 4⟧ where width = args.width
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { bytes-length : (2 * (length args.bytes.now)) < (address_space target); bytes-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.bytes.now; at : args.at < (address_space target); width : args.width < (address_space target); }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.bytes, result = len.result; }; range : len.result < (address_space target); }
+      if-at-len : { is : len.result < args.at; }
+      -- no longer known: if-at-len
+      if-at-len : { is : args.at ≤ len.result; }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.bytes, result = len-2.result; }; range : len-2.result < (address_space target); }
+      if-width-len : { is : (len-2.result - args.at) ≤ args.width; }
+    goal returns-then-width-len, line 39 : ⟦result ≡ specs.number_at width big bytes.now at⟧ where bytes = args.bytes, at = args.at, width = args.width, big = args.big, result = option-Option-make-None ℕ
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.bytes.crate.needs use number_at-returns-then-width-len-goal
+      pub number_at-returns-then-width-len {𝓁} : number_at-returns-then-width-len-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      number_at-returns-then-width-len known = grind_qf
+
+found 1 error
+
+круг 11 закончен в 17:07:42 UTC
