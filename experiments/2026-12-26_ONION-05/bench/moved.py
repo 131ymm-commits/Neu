@@ -52,11 +52,11 @@ def main(out, tmp, dates=os.path.join(HERE, '..', '..', '..', 'gha_out', 'onion0
         for u in sets: mark(first_app, lib, u, k)
         old = [np.unique(lay(raw[n], 50)[0]) for n in at if n in K.LIBS]
         for u in old: mark(first_lib, lib, u, k)
-        S = {t: dict(слов=0, в_библиотеке=0, в_библиотеке_от_20=0, у_двух=0, у_одного=0, нигде=0) for t in ('общее', 'остальное')}
+        S = {t: dict(слов=0, в_библиотеке=0, в_библиотеке_от_20=0, у_двух=0, у_одного=0, нигде=0, в_библиотеке_и_у_двух=0, в_библиотеке_и_у_одного=0, в_библиотеке_и_ни_у_кого=0) for t in ('общее', 'остальное')}
         for n, (h, a, w) in apps.items():
-            q = np.unique(h, return_inverse=True); c = cov(a, among(*q, com), w, 50); inlib = cov(a, among(*q, lib), w, 50); h2, a2, _ = lay(raw[n], 20); in20 = cov(a2, among(*np.unique(h2, return_inverse=True), lib20), w, 20) | inlib; t = cov(a, among(*q, two), w, 50) & ~inlib; o = cov(a, among(*q, one), w, 50) & ~inlib & ~t
+            q = np.unique(h, return_inverse=True); c = cov(a, among(*q, com), w, 50); inlib = cov(a, among(*q, lib), w, 50); h2, a2, _ = lay(raw[n], 20); in20 = cov(a2, among(*np.unique(h2, return_inverse=True), lib20), w, 20) | inlib; both = cov(a, among(*q, two), w, 50); solo = cov(a, among(*q, one), w, 50) & ~both; t, o = both & ~inlib, solo & ~inlib
             for tag, m in (('общее', c), ('остальное', ~c)):
-                for key, v in (('слов', m), ('в_библиотеке', m & inlib), ('в_библиотеке_от_20', m & in20), ('у_двух', m & t), ('у_одного', m & o), ('нигде', m & ~inlib & ~t & ~o)): S[tag][key] += int(v.sum())
+                for key, v in (('слов', m), ('в_библиотеке', m & inlib), ('в_библиотеке_от_20', m & in20), ('у_двух', m & t), ('у_одного', m & o), ('нигде', m & ~inlib & ~t & ~o), ('в_библиотеке_и_у_двух', m & inlib & both), ('в_библиотеке_и_у_одного', m & inlib & solo), ('в_библиотеке_и_ни_у_кого', m & inlib & ~both & ~solo)): S[tag][key] += int(v.sum())
         R['даты'][x] = S; log(x, json.dumps(S, ensure_ascii=False))
     z = np.searchsorted(lib, hl); a, b = first_app[z], first_lib[z]; none = len(D); left = np.ones(nl, bool); O = {}
     for tag, ok in (('раньше в клонах', a < b), ('в клонах и в библиотеке к одной дате', (a == b) & (a < none)), ('раньше в библиотеке', (b < a) & (a < none)), ('в клонах на эти даты не было', a == none)): v = cov(al, ok, nl, 50) & left; O[tag] = int(v.sum()); left &= ~v
@@ -64,7 +64,7 @@ def main(out, tmp, dates=os.path.join(HERE, '..', '..', '..', 'gha_out', 'onion0
 
 
 def test(tmp):
-    """Заглушка с известным ответом: общее a и b переехало в библиотеку, часть осталась у обоих, часть исчезла; своё у a тоже частью ушло в библиотеку"""
+    """Заглушка с известным ответом: общее a и b переехало в библиотеку, часть осталась у обоих, часть исчезла; ещё часть скопирована в библиотеку, а у обоих или у одного осталась; своё у a тоже частью ушло в библиотеку"""
     import random, subprocess
     rnd = random.Random(4); word = lambda: 'v' + str(rnd.randrange(10 ** 9)); func = lambda k: f'fn f{rnd.randrange(10 ** 9)}() {{ ' + ' '.join(f'{word()} = {word()} + {rnd.randrange(10 ** 6)};' for _ in range(k)) + ' }\n'; W_ = lambda t: len(W.rust(t)[0]); src = os.path.join(tmp, 'src'); at = {}
 
@@ -72,10 +72,10 @@ def test(tmp):
         d = os.path.join(src, n); os.makedirs(os.path.join(d, 'src'), exist_ok=True)
         if not os.path.isdir(os.path.join(d, '.git')): subprocess.run(['git', 'init', '-q', d], check=True)
         open(os.path.join(d, 'src', 'lib.rs'), 'w').write(text); subprocess.run(['git', '-C', d, 'add', '-A'], check=True); subprocess.run(['git', '-C', d, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'x'], check=True); return subprocess.run(['git', '-C', d, 'rev-parse', 'HEAD'], capture_output=True, text=True, check=True).stdout.strip()
-    moved, stay, gone, own_a, own_b, own_moved, born = (func(k) for k in (90, 40, 30, 100, 110, 25, 60)); K.LIBS, K.APPS = ['lib'], ['a', 'b']
-    d1 = dict(a=commit('a', moved + stay + gone + own_a + own_moved), b=commit('b', moved + stay + gone + own_b)); d2 = dict(a=commit('a', stay + own_a), b=commit('b', stay + own_b), lib=commit('lib', moved + own_moved)); end = dict(a=d2['a'], b=d2['b'], lib=commit('lib', moved + own_moved + born))
+    moved, stay, gone, own_a, own_b, own_moved, born, copied, half = (func(k) for k in (90, 40, 30, 100, 110, 25, 60, 70, 50)); K.LIBS, K.APPS = ['lib'], ['a', 'b']
+    d1 = dict(a=commit('a', moved + stay + gone + copied + half + own_a + own_moved), b=commit('b', moved + stay + gone + copied + half + own_b)); d2 = dict(a=commit('a', stay + copied + half + own_a), b=commit('b', stay + copied + own_b), lib=commit('lib', moved + copied + half + own_moved)); end = dict(a=d2['a'], b=d2['b'], lib=commit('lib', moved + copied + half + own_moved + born))
     f = os.path.join(tmp, 'd.json'); json.dump({'1': {'коммиты': d1}, '2': {'коммиты': d2}}, open(f, 'w')); r = main(os.path.join(tmp, 'out'), os.path.join(tmp, 'work'), f, end, lambda n: os.path.join(src, n)); g, o = r['даты']['1']['общее'], r['даты']['1']['остальное']; near = lambda x, y: abs(x - y) <= 100   # край куска в 50 слов может зацепить соседний
-    ok = [near(g['слов'], 2 * W_(moved + stay + gone)), near(g['в_библиотеке'], 2 * W_(moved)), near(g['у_двух'], 2 * W_(stay)), near(g['нигде'], 2 * W_(gone)), near(o['в_библиотеке'], W_(own_moved)), near(o['у_одного'], W_(own_a + own_b)), near(r['откуда библиотека']['раньше в клонах'], W_(moved + own_moved)), near(r['откуда библиотека']['в клонах на эти даты не было'], W_(born)), r['даты']['2']['общее']['в_библиотеке'] <= 100]; print('проверок', len(ok), 'не сошлось', ok.count(False), ok); return all(ok)
+    ok = [near(g['слов'], 2 * W_(moved + stay + gone + copied + half)), near(g['в_библиотеке'], 2 * W_(moved + copied + half)), near(g['в_библиотеке_и_ни_у_кого'], 2 * W_(moved)), near(g['в_библиотеке_и_у_двух'], 2 * W_(copied)), near(g['в_библиотеке_и_у_одного'], 2 * W_(half)), g['в_библиотеке'] == g['в_библиотеке_и_у_двух'] + g['в_библиотеке_и_у_одного'] + g['в_библиотеке_и_ни_у_кого'], near(g['у_двух'], 2 * W_(stay)), near(g['нигде'], 2 * W_(gone)), near(o['в_библиотеке'], W_(own_moved)), near(o['у_одного'], W_(own_a + own_b)), near(r['откуда библиотека']['раньше в клонах'], W_(moved + copied + half + own_moved)), near(r['откуда библиотека']['в клонах на эти даты не было'], W_(born)), near(r['даты']['2']['общее']['в_библиотеке'], 2 * W_(copied))]; print('проверок', len(ok), 'не сошлось', ok.count(False), ok); return all(ok)
 
 
 if __name__ == '__main__': sys.exit(0 if test(sys.argv[2]) else 1) if sys.argv[1] == 'test' else main(*sys.argv[1:4])
