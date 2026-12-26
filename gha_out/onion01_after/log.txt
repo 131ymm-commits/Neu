@@ -1,12 +1,12 @@
-коммит 9d754bf4b82337abd9c24ecfed3f33e33d181c72
-прогон 51888428772
-model name	: AMD EPYC 7763 64-Core Processor
+коммит d7f7b4c4a07ed08e7adc39e4bbe1776f0d2387dc
+прогон 51892143083
+model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
 4
 Docker version 29.4.2, build 055a478
 Python 3.13.18
-2026-12-26T03:10:37Z
+2026-12-26T03:45:11Z
 папки: gha_out/onion01_build gha_out/onion01_join1 gha_out/onion01_join2 gha_out/onion01_sonnet gha_out/onion01_sonnet2
-проверок пройдено: 24
+проверок пройдено: 25
 {
 "цена стыка по частям": {
 "claude-haiku-5-5 переходник": {
@@ -258,6 +258,32 @@ Python 3.13.18
 "claude-sonnet-5-6 yaml 1": {
 "функции": [],
 "программы": []
+}
+},
+"пробовала слияние сама": {
+"claude-haiku-5-5 yaml 1": {
+"remarshal": false,
+"shyaml": true,
+"cfn-flip": false,
+"yamale": false
+},
+"claude-haiku-5-5 yaml 2": {
+"shyaml": false,
+"cfn-flip": false,
+"yamale": false,
+"remarshal": false
+},
+"claude-haiku-5-5 yaml 3": {
+"cfn-flip": true,
+"yamale": false,
+"remarshal": false,
+"shyaml": true
+},
+"claude-sonnet-5-6 yaml 1": {
+"remarshal": false,
+"shyaml": true,
+"cfn-flip": true,
+"yamale": false
 }
 },
 "строк у всех четырёх": {

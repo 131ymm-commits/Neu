@@ -251,6 +251,32 @@
    "программы": []
   }
  },
+ "пробовала слияние сама": {
+  "claude-haiku-5-5 yaml 1": {
+   "remarshal": false,
+   "shyaml": true,
+   "cfn-flip": false,
+   "yamale": false
+  },
+  "claude-haiku-5-5 yaml 2": {
+   "shyaml": false,
+   "cfn-flip": false,
+   "yamale": false,
+   "remarshal": false
+  },
+  "claude-haiku-5-5 yaml 3": {
+   "cfn-flip": true,
+   "yamale": false,
+   "remarshal": false,
+   "shyaml": true
+  },
+  "claude-sonnet-5-6 yaml 1": {
+   "remarshal": false,
+   "shyaml": true,
+   "cfn-flip": true,
+   "yamale": false
+  }
+ },
  "строк у всех четырёх": {
   "claude-haiku-5-5 разные 1": 21,
   "claude-haiku-5-5 разные 2": 21,
