@@ -1,0 +1,13 @@
+=== dev //neu/clones:clones  — код 0, 6 с
+
+Target //neu/clones:clones.dev up-to-date:
+  bazel-bin/neu/clones/clones.dev
+clones passes its trial. Only a build checks the rest, and gives a verdict.
+
+=== dev //neu/programs/texts:texts  — код 0, 3 с
+
+Target //neu/programs/texts:texts.dev up-to-date:
+  bazel-bin/neu/programs/texts/texts.dev
+texts passes its trial. Only a build checks the rest, and gives a verdict.
+
+круг 16 закончен в 17:58:21 UTC
