@@ -1,0 +1,27 @@
+коммит cc7a63b5ac991747025a6ae1fbe86b54ac7cb48b
+прогон 51885717725
+model name	: AMD EPYC 7763 64-Core Processor
+4
+Docker version 29.4.2, build 055a478
+Python 3.13.18
+2026-12-26T02:45:09Z
+yaml-r1-4.json.xz merge cfn-flip ['-j', 'data.yaml'] тело отвечает как исходная: False | код 1 0
+yaml-r1-4.json.xz merge shyaml ['get-value', 'item.kind'] тело отвечает как исходная: True | код 0 0
+yaml-r1-4.json.xz merge yamale ['-s', 'schema.yaml', 'data.yaml'] тело отвечает как исходная: True | код 0 0
+yaml-r1-4.json.xz merge remarshal ['-f', 'yaml', '-t', 'json', 'data.yaml'] тело отвечает как исходная: True | код 0 0
+yaml-r1-4.json.xz dict yamale ['-s', 'schema.yaml', 'data.yaml'] тело отвечает как исходная: True | код 1 1
+yaml-r2-4.json.xz merge cfn-flip ['-j', 'data.yaml'] тело отвечает как исходная: False | код 1 0
+yaml-r2-4.json.xz merge shyaml ['get-value', 'item.kind'] тело отвечает как исходная: True | код 0 0
+yaml-r2-4.json.xz merge yamale ['-s', 'schema.yaml', 'data.yaml'] тело отвечает как исходная: True | код 0 0
+yaml-r2-4.json.xz merge remarshal ['-f', 'yaml', '-t', 'json', 'data.yaml'] тело отвечает как исходная: True | код 0 0
+yaml-r2-4.json.xz dict yamale ['-s', 'schema.yaml', 'data.yaml'] тело отвечает как исходная: True | код 1 1
+yaml-r3-4.json.xz merge cfn-flip ['-j', 'data.yaml'] тело отвечает как исходная: True | код 1 1
+yaml-r3-4.json.xz merge shyaml ['get-value', 'item.kind'] тело отвечает как исходная: True | код 0 0
+yaml-r3-4.json.xz merge yamale ['-s', 'schema.yaml', 'data.yaml'] тело отвечает как исходная: False | код 0 1
+yaml-r3-4.json.xz merge remarshal ['-f', 'yaml', '-t', 'json', 'data.yaml'] тело отвечает как исходная: True | код 0 0
+yaml-r3-4.json.xz dict yamale ['-s', 'schema.yaml', 'data.yaml'] тело отвечает как исходная: False | код 1 1
+yaml-r1-4.json.xz merge cfn-flip ['-j', 'data.yaml'] тело отвечает как исходная: True | код 1 1
+yaml-r1-4.json.xz merge shyaml ['get-value', 'item.kind'] тело отвечает как исходная: True | код 0 0
+yaml-r1-4.json.xz merge yamale ['-s', 'schema.yaml', 'data.yaml'] тело отвечает как исходная: True | код 0 0
+yaml-r1-4.json.xz merge remarshal ['-f', 'yaml', '-t', 'json', 'data.yaml'] тело отвечает как исходная: True | код 0 0
+yaml-r1-4.json.xz dict yamale ['-s', 'schema.yaml', 'data.yaml'] тело отвечает как исходная: True | код 1 1
