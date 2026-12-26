@@ -1,13 +1,14 @@
 #!/bin/bash
 # кеш: compiler
-# Попытка 2 (полный договор у пяти функций и программы texts, чтение строже, сверка с исходниками: DEVIATIONS.md, п. 11).
+# Попытка 3 (попытка 2 упала до проверки договоров: не смогла убрать папку стенда; полный договор у пяти функций и программы texts, чтение строже, сверка с исходниками: DEVIATIONS.md, п. 11).
 # ONION-06, пункт 5 плана: чистый прогон. Договоры кусков, библиотеки, программ и настоящего текста клонов
 # доказывает сам Rattle обычной сборкой; замена тела куска; нарочно испорченное обязано получить отказ. Читаю только этот прогон.
 set -euo pipefail
-OUT=$(realpath "$1"); source experiments/2026-12-26_ONION-06/run/machine.sh
+OUT=$(realpath "$1"); find "$OUT" -mindepth 1 ! -name log.txt -delete     # ответы прошлой попытки не должны сойти за новые
+source experiments/2026-12-26_ONION-06/run/machine.sh
 E=experiments/2026-12-26_ONION-06
 [ "$(sha256sum < "$K/bin/rattle3" | cut -d' ' -f1)" = 3766975e477db29a75ae4b765d91fe4ec3094f4bcc62986fa131cce1e2accda5 ] || { echo "в кеше нет нашего компилятора"; ls -la "$K" "$K/bin" || true; exit 1; }
-rm -rf "$K/build" "$K/bazel"                            # ступени компилятора и всё, что собрал стенд
+sudo rm -rf "$K/build" "$K/bazel"                       # ступени компилятора и всё, что собрал стенд; Bazel закрывает свои папки от записи
 sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL || true
 sudo fallocate -l 16G /swap16 && sudo chmod 600 /swap16 && sudo mkswap -q /swap16 && sudo swapon /swap16 || true
 if [ ! -x "$K/bin/bazel" ]; then
