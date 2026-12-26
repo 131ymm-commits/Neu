@@ -1,6 +1,7 @@
 #!/bin/bash
 # кеш: compiler
-# Попытка 1. ONION-06, пункт 5 плана: чистый прогон. Договоры кусков, библиотеки, программ и настоящего текста клонов
+# Попытка 2 (полный договор у пяти функций и программы texts, чтение строже, сверка с исходниками: DEVIATIONS.md, п. 11).
+# ONION-06, пункт 5 плана: чистый прогон. Договоры кусков, библиотеки, программ и настоящего текста клонов
 # доказывает сам Rattle обычной сборкой; замена тела куска; нарочно испорченное обязано получить отказ. Читаю только этот прогон.
 set -euo pipefail
 OUT=$(realpath "$1"); source experiments/2026-12-26_ONION-06/run/machine.sh
@@ -17,7 +18,7 @@ if [ ! -x "$K/bin/bazel" ]; then
 fi
 mkdir -p "$HOME/rattle/rattle/build"; cp "$K/bin/rattle3" "$HOME/rattle/rattle/build/rattle"
 echo "тексты: коммит $(git rev-parse HEAD)"
-(cd $E && python3 -B run/test_read_contracts.py && python3 -B clones/check.py | tee "$OUT/verbatim.txt" && python3 -B run/price.py > "$OUT/price.json")
+(cd $E && python3 -B run/test_read_contracts.py && python3 -B clones/check.py | tee "$OUT/verbatim.txt" && { python3 -B clones/source.py | tee "$OUT/source.txt" || echo "сверка с исходниками не сошлась"; } && python3 -B run/price.py > "$OUT/price.json")
 date -u +'начало %H:%M:%S UTC'
 code=0; LIMIT=1800 inside /proba/run/contracts.sh || code=$?
 date -u +'конец %H:%M:%S UTC'; echo "код $code"; free -m | sed -n 1,3p
