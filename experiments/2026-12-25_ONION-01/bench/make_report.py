@@ -121,14 +121,16 @@ def bodies_of(jobs=('onion01_organs', 'onion01_organs2')):
 
 
 def merges(job='onion01_merge'):
-    """Кто читает файл со слиянием (<<): исходные программы и четыре тела yaml (bench/heir.py, просьбы - review/merge.json). Жирным - ответ не как у исходной. Последняя строка - кто делит функцию, собирающую словарь (bench/organs.py)."""
-    v = [r for r in json.load(open(os.path.join(G, job, 'merge.json'))) if r['случай'] == 'merge']; T = bodies_of(); bodies = list(dict.fromkeys(r['тело'] for r in v)); model = lambda b: SONNET if 'sonnet' in b else HAIKU; turn = lambda b: re.search(r'yaml-r(\d)-', b)[1]; word = lambda r: 'отказ' if r['код'] else 'читает'
+    """Кто читает файл со слиянием (<<): исходные программы и четыре тела yaml (bench/heir.py, просьбы - review/merge.json). Жирным - ответ не как у исходной. Последние две строки - кто делит с cfn-flip чтение YAML (bench/organs.py) и под кого общий читатель написан: при какой программе цепочки появилась первая из общих функций (bench/after.py)."""
+    v = [r for r in json.load(open(os.path.join(G, job, 'merge.json'))) if r['случай'] == 'merge']; T = after()['чтение YAML, общее с cfn-flip']; bodies = list(dict.fromkeys(r['тело'] for r in v)); model = lambda b: SONNET if 'sonnet' in b else HAIKU; turn = lambda b: re.search(r'yaml-r(\d)-', b)[1]; word = lambda r: 'отказ' if r['код'] else 'читает'
     out = ['| файл со слиянием | исходная | ' + ' | '.join(f"{'Sonnet' if model(b) == SONNET else 'Haiku'}, yaml-{turn(b)}" for b in bodies) + ' |', '|---|---|' + '---|' * len(bodies)]
     for p in dict.fromkeys(r['программа'] for r in v):
         row = {r['тело']: r for r in v if r['программа'] == p}; first = {word(r['исходная']) for r in row.values()}; assert len(first) == 1 and len(row) == len(bodies)
         out.append(f'| {p} | {first.pop()} | ' + ' | '.join(word(row[b]['в теле']) if row[b]['тело отвечает как исходная'] else f"**{word(row[b]['в теле'])}**" for b in bodies) + ' |')
-    pair = lambda b: '; '.join(' и '.join(who) for w, _, who in T[f'{model(b)} yaml {turn(b)}']['общие, кто входит'] if re.search(r'construct\w*map', w.split(':')[1])) or 'никто'
-    return '\n'.join(out + ['| функцию, которая собирает словарь, делят | — | ' + ' | '.join(pair(b) for b in bodies) + ' |'])
+    got = {b: T[f'{model(b)} yaml {turn(b)}'] for b in bodies}; first = lambda x: min((r['появилась при'] for r in x['функции']), key=x['программы'].index) if x['функции'] else None
+    for b in bodies:      # разошлась одна программа, и не та, под которую читатель написан; нет общего читателя - нет и расхождения
+        odd = [r['программа'] for r in v if r['тело'] == b and not r['тело отвечает как исходная']]; assert len(odd) == (first(got[b]) is not None) and all(p in got[b]['программы'] and p != first(got[b]) for p in odd), (b, odd)
+    return '\n'.join(out + ['| чтение YAML общее у | — | ' + ' | '.join(', '.join(got[b]['программы']) or 'cfn-flip ни с кем' for b in bodies) + ' |', '| общий читатель написан под | — | ' + ' | '.join(first(got[b]) or '—' for b in bodies) + ' |'])
 
 
 def bills(a, model=SONNET):

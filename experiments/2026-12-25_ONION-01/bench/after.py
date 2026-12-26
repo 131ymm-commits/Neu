@@ -21,6 +21,7 @@
 18. Строк общей библиотеки, через которые проходят все четыре команды тела.
 19. Стыки, где новая команда верна целиком, а «решено» нет: совпадает ли обещанное планом «сданное верно» по заданиям с долей решённых.
 20. Цена первой программы цепочки - она переделана отдельно, соседей в теле ещё нет - и средняя цена шага.
+21. Чтение YAML, общее у cfn-flip с другой программой: какие функции, кто в них входит и при какой программе цепочки функция появилась (по телам после каждого шага). Тогда видно, под кого написан орган, который достался второй.
 Запуск: python3 after.py ВЫХОД.json НАБОРЫ ПАПКА [ПАПКА ...]"""
 import ast, base64, collections, glob, json, lzma, math, os, re, statistics, sys
 
@@ -140,6 +141,15 @@ def by_task(a, b):
     assert set(a) == set(b); return [mean([j['цена'] for j in b[t]]) / mean([j['цена'] for j in a[t]]) for t in sorted(a)]
 
 
+def readers(shared, steps, one='cfn-flip'):
+    """Общие функции чтения YAML, в которые входит программа one. shared - [файл:имя, строк, кто]; steps - [(программа, файлы тела после её шага)] по порядку цепочки."""
+    out = []
+    for w, _, who in shared:
+        file, name = w.rsplit(':', 1)
+        if one in who and 'yaml' in file.split(':')[0] and re.search(r'load|construct', name): out.append({'функция': w, 'кто входит': who, 'появилась при': next(q for q, t in steps if any((k[0], v['имя']) == (file, name) for k, v in O.functions(t)[0].items()))})
+    return {'функции': out, 'программы': [q for q, _ in steps if any(q in r['кто входит'] for r in out)]}
+
+
 def slope(points):
     """Наклон логарифма по месту: точки (место, величина)."""
     x, y = [a for a, _ in points], [math.log(b) for _, b in points]; mx, my = mean(x), mean(y); return sum((a - mx) * (b - my) for a, b in zip(x, y)) / sum((a - mx) ** 2 for a in x)
@@ -158,7 +168,7 @@ def places(steps):
 
 def main(out, sets, dirs):
     hand = json.load(open(HAND)); near_by, joined, wrong, wrong2, libs, miss, steps, runs, scratch, pair = collections.defaultdict(list), {}, {}, set(), {}, [], [], collections.defaultdict(list), {}, collections.defaultdict(dict)
-    full, rows, broke = {}, [], []; closed = lambda k: J.load_set(f'{sets}/sets/{k}.json.xz')['закрытые']
+    full, rows, broke, grown = {}, [], [], collections.defaultdict(list); closed = lambda k: J.load_set(f'{sets}/sets/{k}.json.xz')['закрытые']
     for d in dirs:
         for p in sorted(glob.glob(d + '/**/runs/*.json.xz', recursive=True)):
             j = json.loads(lzma.open(p).read()); key = j['id']
@@ -176,6 +186,7 @@ def main(out, sets, dirs):
                 bad = {c['id'] for c, ok in zip(closed(j['задание']), j['снимки'][-1]['закрытые'], strict=True) if not ok}; rows.append((j['модель'], j['задание'], j['ветвь'], j['решено'], bad))
                 if bad: q = hand['стыки'] if 'haiku' in j['модель'] else hand['стыки Sonnet']; assert set(q[key]) == {hand['случаи'][j['задание']][c] for c in bad}, ('причины прогона не следуют из причин случаев', key, bad)
             if j['фаза'] == 'build' and j['шаг'] == 4: full[f"{j['модель']} {j['набор']} {j['повтор']}"] = j
+            if j['фаза'] == 'build': grown[f"{j['модель']} {j['набор']} {j['повтор']}"].append((j['шаг'], j['программа'], j['код']))
             if j['фаза'] == 'build' and j['шаг'] == 4: libs[f"{j['модель']} {j['набор']}-{j['повтор']}"] = foreign({k: v for k, v in j['код'].items() if k.endswith('.py')}, {'common', 'commands'})
             if j['фаза'] == 'build' and 'haiku' in j['модель']:
                 steps.append(j); broke += [{'шаг': key, 'сломана': k, 'случаев': x} for k, x in j['сломано старых'].items() if x]; n = j['программа']; s = J.load_set(f'{sets}/sets/{n}.json.xz')['закрытые']
@@ -196,6 +207,7 @@ def main(out, sets, dirs):
             'пол': {q: floor(q, J.load_set(f'{sets}/sets/{q}.json.xz')) for v in SETS.values() for q in v}, 'Sonnet с поправкой': widened(ratio, MANY) if ratio else None, 'строк у исходной программы': {q: sum(bool(x.strip()) for t in original(q).values() for x in t.split('\n')) for v in SETS.values() for q in v}}
     whole = lambda j: j['открытые'][0] == j['открытые'][1] and j['закрытые'][0] == j['закрытые'][1]; head = [100 * j['цена'] for j in steps if j['шаг'] == 1]
     more |= {'тело Sonnet с поправкой': widened(by_task(own, by(HAIKU, 'чужое тело')), MANY) if own else None, 'верна целиком, но не решено': sum(whole(j) and not j['решено'] for v in runs.values() for j, _ in v), 'цена первой программы, центов': {'от': min(head), 'до': max(head), 'первые': mean(head), 'все шаги': mean([100 * j['цена'] for j in steps])}}
+    more |= {'чтение YAML, общее с cfn-flip': {k: readers(L[k]['общие, кто входит'], [(q, t) for _, q, t in sorted(v, key=lambda x: x[0])]) for k, v in sorted(grown.items()) if ' yaml ' in k}}
     more |= {'строк у всех четырёх': {k: sum(m for _, m, who in v['общие, кто входит'] if len(who) == 4) for k, v in L.items()}, 'случаев с признаком': {name: {q: {w: marked(J.load_set(f'{sets}/sets/{q}.json.xz')[w], sign) for w in ('открытые', 'закрытые', 'запас')} for q in who} for name, sign, who in (('слияние', r'(^|[\s{,-])<<\s*:', SETS['yaml']), ('роль', r'\.\. role::', ('D3', 'D6')))}}
     res = {**more, 'переходники': {k: {'прогонов': len(v), **{x: sum(r[x] for r in v) for x in v[0] if x != 'прогон'}, 'подмена на лету у': [r['прогон'] for r in v if r['подменяет чужое на лету']]} for k, v in sorted(near_by.items())}, 'стыки в теле': joined, 'сводка по телу': {k: {'стыков': len(v), 'зовут соседа процессом': sum(x['зовёт соседа процессом'] for x in v), 'берут модуль соседа': sum(x['берёт модуль соседа'] for x in v), 'опираются на соседа так или так': sum(x['зовёт соседа процессом'] or x['берёт модуль соседа'] for x in v), 'добавили в common': sum(x['добавлено в common'] > 0 for x in v), 'тронули старые команды': sum(x['добавлено в старые команды'] > 0 for x in v)} for k in sorted({q for x in joined.values() for q in (x['кто'], x['кто'] + ', ' + x['набор'])}) for v in [[x for x in joined.values() if k in (x['кто'], x['кто'] + ', ' + x['набор'])]]},
            'нерешённых': {b: sum(x == b for x in wrong.values()) for b in ('переходник', 'тело')}, 'причины нерешённых': {b: dict(c.most_common()) for b, c in why.items()}, 'нерешённые у Sonnet': {k: hand['стыки Sonnet'][k] for k in sorted(wrong2)}, 'пары с разным исходом': odd, 'промахи переваривания': miss, 'шагов переваривания': len(steps), 'закрытых случаев при переваривании': sum(j['закрытые'][1] for j in steps), 'промахов': len(miss), 'промахов вне справки': sum(m['вне справки'] for m in miss),
