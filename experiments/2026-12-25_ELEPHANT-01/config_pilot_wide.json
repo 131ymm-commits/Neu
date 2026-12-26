@@ -1,0 +1,160 @@
+{
+ "alpha": 0.05,
+ "nperm": 200000,
+ "note": "Пилот 1 (отрыв лучшей площадки 15–100): остановлен 25.12.2026 на 155 вызовах, потому что одна голова верна во всех законченных задачах. В расчёты не входит.",
+ "cells": {
+  "S": {
+   "seeds": "1001-1010",
+   "fill": 1,
+   "world": {
+    "per_site": 20,
+    "margin": [
+     15,
+     100
+    ]
+   },
+   "run": [
+    "one:low",
+    "one:high",
+    "order:medium",
+    "link:medium",
+    "talk:medium",
+    "drop:medium"
+   ],
+   "arms": [
+    "one:low",
+    "one:high",
+    "order:medium",
+    "link:medium",
+    "talk:medium"
+   ],
+   "removal": [
+    "order:medium",
+    "link:medium"
+   ]
+  },
+  "L": {
+   "seeds": "1001-1010",
+   "fill": 12,
+   "world": {
+    "per_site": 20,
+    "margin": [
+     15,
+     100
+    ]
+   },
+   "run": [
+    "one:medium",
+    "copy:medium",
+    "one:high",
+    "order:medium",
+    "link:medium"
+   ],
+   "arms": [
+    "one:medium",
+    "vote4:medium",
+    "one:high",
+    "order:medium",
+    "link:medium"
+   ],
+   "removal": [
+    "vote4:medium"
+   ]
+  },
+  "XL": {
+   "seeds": "1001-1010",
+   "fill": 44,
+   "world": {
+    "per_site": 20,
+    "margin": [
+     15,
+     100
+    ]
+   },
+   "run": [
+    "one:high",
+    "order:medium",
+    "link:medium"
+   ],
+   "arms": [
+    "one:high",
+    "order:medium",
+    "link:medium"
+   ]
+  }
+ },
+ "tests": [
+  {
+   "name": "T1",
+   "hyp": "H1",
+   "cell": "S",
+   "measure": "solved",
+   "a": "one:high",
+   "b": "order:medium",
+   "budget": true
+  },
+  {
+   "name": "T2",
+   "hyp": "H1",
+   "cell": "L",
+   "measure": "solved",
+   "a": "one:high",
+   "b": "order:medium",
+   "budget": true
+  },
+  {
+   "name": "T3",
+   "hyp": "H2",
+   "cell": "S",
+   "measure": "solved",
+   "a": "link:medium",
+   "b": "order:medium",
+   "budget": false
+  },
+  {
+   "name": "T4",
+   "hyp": "H2",
+   "cell": "L",
+   "measure": "solved",
+   "a": "link:medium",
+   "b": "order:medium",
+   "budget": false
+  },
+  {
+   "name": "T5",
+   "hyp": "H3",
+   "cell": "S",
+   "measure": "selfdec",
+   "a": "order:medium",
+   "b": "one:high",
+   "budget": false
+  },
+  {
+   "name": "T6",
+   "hyp": "H3",
+   "cell": "L",
+   "measure": "selfdec",
+   "a": "order:medium",
+   "b": "one:high",
+   "budget": false
+  },
+  {
+   "name": "T7",
+   "hyp": "R",
+   "cell": "XL",
+   "measure": "solved",
+   "a": "link:medium",
+   "b": "one:high",
+   "budget": false
+  },
+  {
+   "name": "T8",
+   "hyp": "C",
+   "cell": "L",
+   "measure": "solved",
+   "a": "link:medium",
+   "b": "vote4:medium",
+   "budget": true
+  }
+ ]
+}

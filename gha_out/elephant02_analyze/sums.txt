@@ -1,0 +1,17 @@
+e2_prompts.py: OK
+e2_run.py: OK
+e2_analyze.py: OK
+e2_recheck.py: OK
+e2_power.py: OK
+e2_stub.py: OK
+test_e2.py: OK
+job.sh: OK
+config.json: OK
+bets.json: OK
+../2026-12-25_ELEPHANT-01/elephant_world.py: OK
+../2026-12-25_ELEPHANT-01/elephant_check.py: OK
+../2026-12-25_ELEPHANT-01/elephant_prompts.py: OK
+../2026-12-25_ELEPHANT-01/elephant_run.py: OK
+../2026-12-25_ELEPHANT-01/elephant_analyze.py: OK
+../2026-12-25_ELEPHANT-01/elephant_stub.py: OK
+../2026-12-25_ELEPHANT-01/recheck.py: OK

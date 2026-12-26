@@ -1,0 +1,196 @@
+{
+ "alpha": 0.05,
+ "nperm": 200000,
+ "note": "Пилот 2: близкие варианты (отрыв 5–40). Зёрна 901–920 (отладка) и 1001–1010 (пилот 1) сюда не входят; зёрна теста — другие. Ветвь «разрез поперёк» на очень длинной папке добавлена 25.12.2026 в 13:05 UTC, до просмотра групп пилота 2.",
+ "cells": {
+  "S": {
+   "seeds": "1011-1020",
+   "fill": 1,
+   "world": {
+    "per_site": 20,
+    "margin": [
+     5,
+     40
+    ]
+   },
+   "run": [
+    "one:low",
+    "one:high",
+    "order:medium",
+    "link:medium",
+    "talk:medium",
+    "drop:medium"
+   ],
+   "arms": [
+    "one:low",
+    "one:high",
+    "order:medium",
+    "link:medium",
+    "talk:medium"
+   ],
+   "removal": [
+    "order:medium",
+    "link:medium"
+   ]
+  },
+  "L": {
+   "seeds": "1011-1020",
+   "fill": 12,
+   "world": {
+    "per_site": 20,
+    "margin": [
+     5,
+     40
+    ]
+   },
+   "run": [
+    "one:low",
+    "copy:low",
+    "one:medium",
+    "one:high",
+    "order:medium",
+    "link:medium"
+   ],
+   "arms": [
+    "one:low",
+    "vote4:low",
+    "one:medium",
+    "one:high",
+    "order:medium",
+    "link:medium"
+   ],
+   "removal": [
+    "vote4:low"
+   ]
+  },
+  "XL": {
+   "seeds": "1011-1020",
+   "fill": 44,
+   "world": {
+    "per_site": 20,
+    "margin": [
+     5,
+     40
+    ]
+   },
+   "run": [
+    "one:high",
+    "order:medium",
+    "link:medium"
+   ],
+   "arms": [
+    "one:high",
+    "order:medium",
+    "link:medium"
+   ]
+  }
+ },
+ "tests": [
+  {
+   "name": "S1",
+   "hyp": "H1",
+   "cell": "S",
+   "measure": "solved",
+   "a": "one:high",
+   "b": "order:medium",
+   "budget": true
+  },
+  {
+   "name": "L1",
+   "hyp": "H1",
+   "cell": "L",
+   "measure": "solved",
+   "a": "one:high",
+   "b": "order:medium",
+   "budget": true
+  },
+  {
+   "name": "S2",
+   "hyp": "H2",
+   "cell": "S",
+   "measure": "solved",
+   "a": "link:medium",
+   "b": "order:medium",
+   "budget": false
+  },
+  {
+   "name": "L2",
+   "hyp": "H2",
+   "cell": "L",
+   "measure": "solved",
+   "a": "link:medium",
+   "b": "order:medium",
+   "budget": false
+  },
+  {
+   "name": "X2",
+   "hyp": "H2",
+   "cell": "XL",
+   "measure": "solved",
+   "a": "link:medium",
+   "b": "order:medium",
+   "budget": false
+  },
+  {
+   "name": "S3",
+   "hyp": "H3",
+   "cell": "S",
+   "measure": "selfdec",
+   "a": "order:medium",
+   "b": "one:high",
+   "budget": false
+  },
+  {
+   "name": "L3",
+   "hyp": "H3",
+   "cell": "L",
+   "measure": "selfdec",
+   "a": "order:medium",
+   "b": "one:high",
+   "budget": false
+  },
+  {
+   "name": "S4",
+   "hyp": "H4",
+   "cell": "S",
+   "measure": "solved",
+   "a": "talk:medium",
+   "b": "order:medium",
+   "budget": false
+  },
+  {
+   "name": "X5",
+   "hyp": "R",
+   "cell": "XL",
+   "measure": "solved",
+   "a": "link:medium",
+   "b": "one:high",
+   "budget": false
+  },
+  {
+   "name": "X6",
+   "hyp": "R",
+   "cell": "XL",
+   "measure": "selfdec",
+   "a": "one:high",
+   "b": "link:medium",
+   "budget": false
+  }
+ ],
+ "same": [
+  {
+   "name": "S=",
+   "cell": "S",
+   "a": "link:medium",
+   "b": "one:high",
+   "margin": 0.15
+  },
+  {
+   "name": "L=",
+   "cell": "L",
+   "a": "link:medium",
+   "b": "one:high",
+   "margin": 0.15
+  }
+ ]
+}
