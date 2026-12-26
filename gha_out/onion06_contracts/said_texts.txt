@@ -1,0 +1,3 @@
+
+Target //neu/programs/texts:texts up-to-date:
+  bazel-bin/neu/programs/texts/texts

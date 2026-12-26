@@ -1,0 +1,12 @@
+core	0	259	//library/core:core
+table	0	12	//neu/programs/vector:vector //neu/programs/anim:anim
+vectorcraft	0	4	//neu/programs/vector:vector //neu/programs/anim:anim
+anicraft	0	3	//neu/programs/vector:vector //neu/programs/anim:anim
+back	0	5	//neu/programs/vector:vector //neu/programs/anim:anim
+contract	0	7	//neu/programs/vector:vector //neu/programs/anim:anim
+clones	0	4	//neu/clones:clones
+texts	0	3	//neu/programs/texts:texts
+broken	1	2	//neu/base/ids_broken:ids
+wrong41	1	2	//neu/programs/vector41:vector
+off_by_one	1	2	//neu/base/bytes_broken:bytes
+dialect	1	3	//neu/clones_rust:clones_rust

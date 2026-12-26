@@ -1,0 +1,63 @@
+
+ERROR: /rattle/rattle/neu/base/ids_broken/BUILD.bazel:4:15: Checking the theorem of //neu/base/ids_broken:ids failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //neu/base/ids_broken:ids) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name ids --output bazel-out/k8-fastbuild/bin/neu/base/ids_broken/ids.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 100 arguments skipped)
+
+error: `valid_id` has goals that its tactic doesn't prove
+ --> neu/base/ids_broken/src/lib.rt:6:1
+  |
+6 | pub fn valid_id(id: &[u8]) -> bool
+  | ^
+    given loop-b : valid_id-loop-b → Type κ
+      -- valid_id-loop-b is { this-call : ThisCall; args : { id : slice-RefSlice-Value ℕ; }; id : slice-RefSlice-Value ℕ; b-iterator : slice-iter-Iter-Value ℕ; b-iterator-initial : slice-iter-Iter-Value ℕ; target : Target; }
+      this-call : ThisCall
+      args : { id : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.id, result = len.result; }; range : len.result < (address_space target); }
+      after-if-len-lt1-2 : { branch :
+      | inl way
+        if-len-lt1 : { is : len.result < 1; }
+      | inr way
+        if-len-lt1 : { is : 1 ≤ len.result; }
+        len-else-len-lt1 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.id, result = len-else-len-lt1.result; }; range : len-else-len-lt1.result < (address_space target); }
+        if-len-gt64 : { is : 64 < len-else-len-lt1.result; }
+      }
+      -- no longer known: after-if-len-lt1-2
+      if-len-lt1 : { is : 1 ≤ len.result; }
+      len-else-len-lt1 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.id, result = len-else-len-lt1.result; }; range : len-else-len-lt1.result < (address_space target); }
+      if-len-gt64 : { is : len-else-len-lt1.result ≤ 64; }
+      into_iter : { result : slice-iter-Iter-Value ℕ; ensures : { value : ⟦into_iter_gives self result⟧ where self = args.id, result = into_iter.result; }; }
+      loop-b : { b-iterator : slice-iter-Iter-Value ℕ; is-finite : ((slice-iter-impl-Iterator-for-Iter-a-T-members ℕ).remaining.at_most loop-b.b-iterator) < endless; invariant : valid_id.loop-b { this-call = this-call; args = args; id = args.id; b-iterator = loop-b.b-iterator; b-iterator-initial = into_iter.result; target = target; }; }
+      borrow-next : { new : slice-iter-Iter-Value ℕ; }
+      next : { result : option-Option-Value (RefValue ℕ); ensures : { value : ⟦next_gives self.old result self.new⟧ where self = { old = loop-b.b-iterator; new = borrow-next.new; }, result = next.result; }; range-variants : { Some : (this-field-0 : RefValue ℕ) → (next.result ≡ option-Option-make-Some (RefValue ℕ) this-field-0) → this-field-0.now < (2 ^ 8); }; }
+      in-Some : { field-0 : RefValue ℕ; is : next.result ≡ option-Option-make-Some (RefValue ℕ) in-Some.field-0; }
+      ranges-value-field-0 : { b : in-Some.field-0.now < (2 ^ 8); }
+      is_ascii_alphanumeric : { result : Bool; ensures : { value : ⟦result ≡ specs.char.is_ascii_alphanumeric self.now⟧ where self = { now = in-Some.field-0.now; }, result = is_ascii_alphanumeric.result; }; }
+      if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+      contains : { result : Bool; ensures : { value : ⟦result ≡ specs.contains table.now byte⟧ where table = { now = (&valid_id-string-0).now; }, byte = in-Some.field-0.now, result = contains.result; }; }
+      if-contains : { is : contains.result ≡ false; }
+      drop-b-iterator : ⟦dropped self⟧ where self = borrow-next.new
+    goal returns-else-contains, line 14 : ⟦result ≡ specs.valid_id id.now⟧ where id = args.id, result = false
+      -- no longer known: if-is_ascii_alphanumeric, contains, if-contains, drop-b-iterator
+      after-if-is_ascii_alphanumeric-3 : { branch :
+      | inl way
+        if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ true; }
+      | inr way
+        if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+        contains : { result : Bool; ensures : { value : ⟦result ≡ specs.contains table.now byte⟧ where table = { now = (&valid_id-string-0).now; }, byte = in-Some.field-0.now, result = contains.result; }; }
+        if-contains : { is : contains.result ≡ true; }
+      }
+    goal loop-b-preserved, line 12 : valid_id.loop-b { this-call = this-call; args = args; id = args.id; b-iterator = borrow-next.new; b-iterator-initial = into_iter.result; target = target; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ids.crate.needs use valid_id-returns-else-contains-goal
+      pub valid_id-returns-else-contains {𝓁} : valid_id-returns-else-contains-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      valid_id-returns-else-contains known = grind_qf
+
+found 1 error
+Target //neu/base/ids_broken:ids failed to build
+ERROR: Build did NOT complete successfully

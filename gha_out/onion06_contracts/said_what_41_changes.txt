@@ -1,0 +1,10 @@
+diff -r neu/programs/vector/proofs/Guarantee.antt neu/programs/vector41/proofs/Guarantee.antt
+14c14
+<   ensures = λ status _. status ≡ 40;
+---
+>   ensures = λ status _. status ≡ 41;
+diff -r neu/programs/vector/src/main.rt neu/programs/vector41/src/main.rt
+7c7
+<     ensures { result ≡ 40 }
+---
+>     ensures { result ≡ 41 }

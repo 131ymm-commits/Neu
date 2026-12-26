@@ -1,0 +1,14 @@
+//neu/base/ids:ids	RattleContracts
+//neu/base/ids:ids	RattleTheorem
+//neu/base/ids:ids	RattleTyping
+//neu/base/ids:ids.tests	RattleTheorem
+//neu/libraries/manifest:manifest	RattleContracts
+//neu/libraries/manifest:manifest	RattleTheorem
+//neu/libraries/manifest:manifest	RattleTyping
+//neu/libraries/manifest:manifest.tests	RattleTheorem
+//neu/programs/anim:anim	RattleTheorem
+//neu/programs/anim:anim	RattleVerdict
+//neu/programs/anim:anim.tests	RattleTheorem
+//neu/programs/vector:vector	RattleTheorem
+//neu/programs/vector:vector	RattleVerdict
+//neu/programs/vector:vector.tests	RattleTheorem

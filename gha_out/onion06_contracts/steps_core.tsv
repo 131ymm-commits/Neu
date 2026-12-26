@@ -1,0 +1,8 @@
+//bazel:checked_logic	RattleLogic
+//library/core:core	RattleBodies
+//library/core:core	RattleContracts
+//library/core:core	RattleInterface
+//library/core:core	RattleObject
+//library/core:core	RattleTheorem
+//library/core:core	RattleTyping
+//library/core:core.tests	RattleTheorem
