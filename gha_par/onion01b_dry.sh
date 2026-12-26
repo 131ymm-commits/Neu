@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # ONION-01B, шаг 2: сухой прогон двух ветвей на заглушках - вся цепочка без единого платного вызова; исход каждого сценария известен заранее (check_branches.py). Потом меры, чтение и расчёт чувствительности.
+# Прогон 2 (26.12.2026): просьбы двух ветвей уравнены; заглушка копирует сведения о пакете remarshal; проверка читает саму просьбу, а не системную.
 set -euo pipefail
 OUT="$(realpath "$1")"; source experiments/2026-12-26_ONION-01B/jobs/head.sh
 S="$PWD/gha_out/onion01b_sets"; rm -rf "$OUT"/{good,one,resume,money,spy,x,lists,labels}; Z="$(mktemp -d)"
@@ -36,6 +37,7 @@ for f in sorted(os.listdir(o + "/lists")):
     for q in "AB": os.makedirs(f"{o}/labels/{q}", exist_ok=True); json.dump({i: "convert" for i in ids}, open(f"{o}/labels/{q}/{f[:-4]}.json", "w"))
 PY
 python3 -B "$B/bench/branch_measure.py" счёт "$OUT/measure.json" "$OUT/seen.json.xz" "$OUT/one" "$OUT/labels"
-python3 -B "$B/bench/check_branches.py" "$OUT" "$S"
+# чувствительность считается по телам пилота, от заглушек не зависит
 python3 -B "$B/bench/power.py" "$OUT/power.json" "$OUT/seen.json.xz"
+python3 -B "$B/bench/check_branches.py" "$OUT" "$S"
 rm -rf "$OUT"/{resume,money,spy,lists,labels} "$OUT"/*/*/bodies/*-[123].json.xz

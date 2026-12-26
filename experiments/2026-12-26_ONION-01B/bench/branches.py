@@ -63,7 +63,8 @@ class Stub(Z.Client):
     def __init__(self, scenario, sets): super().__init__('good' if scenario == 'one' else scenario, sets); self.one = scenario == 'one'
 
     def plan(self, text):
-        out = super().plan(text)
+        out = super().plan(text)      # исходный remarshal спрашивает свою версию у сведений о пакете: без них он не запускается, а заглушка пилота их не копирует
+        out = [[(tool, {**x, 'command': x['command'].replace('for x in remarshal;', 'for x in remarshal $(cd "$S" && ls -d remarshal-*.dist-info);')}) if tool == 'bash' else (tool, x) for tool, x in step] for step in out]
         if not self.one: return out
         p = next(q for q in X.SETS['yaml'] if f'move the program `{q}` into the body' in text); body = 'import sys\nfrom common.gate import launch\n' + ('from common.lone import only\nonly(1)\n' if p == 'yamale' else '') + f'sys.exit(launch("{p}"))\n'; done = False
         files = {'_orig/_one.py': open(HERE + '/one/_one.py', encoding='utf-8').read(), 'common/gate.py': GATE, 'common/lone.py': LONE}; put = [('bash', {'command': 'rm -f ' + ' '.join(f'/work/body/{f}' for f in files)}), *[('str_replace_based_edit_tool', {'command': 'create', 'path': f'/work/body/{f}', 'file_text': t}) for f, t in files.items()]]
