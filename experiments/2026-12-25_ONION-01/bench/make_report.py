@@ -97,7 +97,8 @@ def organs(jobs=('onion01_organs', 'onion01_organs2', 'onion01_organs3')):
     T, J2 = {}, {}
     for job in jobs: j = json.load(open(os.path.join(G, job, 'organs.json'))); T |= j['тела']; J2 |= j['стыки']
     name = lambda k: f"{'Haiku' if k.startswith(HAIKU) else 'Sonnet'}, {'-'.join(k.split()[1:])}"
-    out = ['| тело | функций в общей библиотеке | строк в них | на две команды и больше работают, строк | мера 1 |', '|---|---|---|---|---|'] + [f"| {name(k)} | {n(r['функций'])} | {n(r['строк в функциях'] - r['строк разбора командной строки'])} | {n(r['строк общих'])} | {pc(r['мера 1'])} % |" for k, r in sorted(T.items())]
+    lean = after()['мера 1 без разбора ключей']; four = after()['строк у всех четырёх']
+    out = ['| тело | строк в функциях общей библиотеки | работают на две программы и больше | мера 1 | без разбора ключей † | через них проходят все четыре, строк † |', '|---|---|---|---|---|---|'] + [f"| {name(k)} | {n(r['строк в функциях'] - r['строк разбора командной строки'])} | {n(r['строк общих'])} | {pc(r['мера 1'], 1)} % | {pc(lean[k]['мера 1'], 1)} % | {n(four[k])} |" for k, r in sorted(T.items())]
     rows = [(k, r['ветвь'], r['мера 2']) for k, r in J2.items() if r.get('мера 2') is not None]; say = []
     for title, m, b in (('Haiku в своём теле', HAIKU, 'тело'), ('Haiku в теле Sonnet', HAIKU, 'чужое тело'), ('Sonnet в своём теле', SONNET, 'тело')):
         v = [x for k, w, x in rows if k.startswith(m) and w == b]
@@ -108,6 +109,65 @@ def organs(jobs=('onion01_organs', 'onion01_organs2', 'onion01_organs3')):
 def share_common(jobs=('onion01_organs', 'onion01_organs2'), model=HAIKU):
     """Края меры 1 по телам одной модели."""
     v = [r['мера 1'] for job in jobs for k, r in json.load(open(os.path.join(G, job, 'organs.json')))['тела'].items() if k.startswith(model)]; return min(v), max(v)
+
+
+def share_pared(a): v = [x['мера 1'] for x in a['мера 1 без разбора ключей'].values()]; return min(v), max(v)      # края меры 1 без разбора ключей, по всем телам
+
+
+def bodies_of(jobs=('onion01_organs', 'onion01_organs2')):
+    T = {}
+    for job in jobs: T |= json.load(open(os.path.join(G, job, 'organs.json')))['тела']
+    return T
+
+
+def merges(job='onion01_merge'):
+    """Кто читает файл со слиянием (<<): исходные программы и четыре тела yaml (bench/heir.py, просьбы - review/merge.json). Жирным - ответ не как у исходной. Последняя строка - кто делит функцию, собирающую словарь (bench/organs.py)."""
+    v = [r for r in json.load(open(os.path.join(G, job, 'merge.json'))) if r['случай'] == 'merge']; T = bodies_of(); bodies = list(dict.fromkeys(r['тело'] for r in v)); model = lambda b: SONNET if 'sonnet' in b else HAIKU; turn = lambda b: re.search(r'yaml-r(\d)-', b)[1]; word = lambda r: 'отказ' if r['код'] else 'читает'
+    out = ['| файл со слиянием | исходная | ' + ' | '.join(f"{'Sonnet' if model(b) == SONNET else 'Haiku'}, yaml-{turn(b)}" for b in bodies) + ' |', '|---|---|' + '---|' * len(bodies)]
+    for p in dict.fromkeys(r['программа'] for r in v):
+        row = {r['тело']: r for r in v if r['программа'] == p}; first = {word(r['исходная']) for r in row.values()}; assert len(first) == 1 and len(row) == len(bodies)
+        out.append(f'| {p} | {first.pop()} | ' + ' | '.join(word(row[b]['в теле']) if row[b]['тело отвечает как исходная'] else f"**{word(row[b]['в теле'])}**" for b in bodies) + ' |')
+    pair = lambda b: '; '.join(' и '.join(who) for w, _, who in T[f'{model(b)} yaml {turn(b)}']['общие, кто входит'] if re.search(r'construct\w*map', w.split(':')[1])) or 'никто'
+    return '\n'.join(out + ['| функцию, которая собирает словарь, делят | — | ' + ' | '.join(pair(b) for b in bodies) + ' |'])
+
+
+def bills(a, model=SONNET):
+    """Из чего складывается цена прогона, центов."""
+    v = [a['цена стыка по частям'][f'{model} {b}'] for b in ('переходник', 'тело')]; row = lambda t, g: f'| {t} | {f(g(v[0]), 1)} | {f(g(v[1]), 1)} | {f(g(v[1]) - g(v[0]), 1)} |'
+    return '\n'.join(['| цена прогона, центов | переходник | общее тело | прибавка в теле |', '|---|---|---|---|', row('вывод модели: рассуждение, команды, код', lambda x: x['выход']), row('прочитанное впервые', lambda x: x['запись кеша']), row('перечитанное', lambda x: x['чтение кеша'] + x['вход'])])
+
+
+def edges(h, a):
+    """Порог окупаемости через общие перемены по ценам пилота, в размерах программ: края по наборам и по двум способам. Первый - цена строки перемены по строке стыка; второй - как в замысле: постройка в ценах письма с нуля, делённая на сбережение."""
+    v = [changes(h, g) for g in ('yaml', 'разные')] + [a['цена тела к цене с нуля'][g] / SAVED for g in ('yaml', 'разные')]; return min(v), max(v)
+
+
+def broken(a):
+    """Кого сломала вставка следующей программы: имя и тело."""
+    return ', '.join(f"{x['сломана']} в {'yaml' if '-yaml-' in x['шаг'] else 'разные'}-{re.search(r'-r(.)-', x['шаг'])[1]}" for x in a['сломанные соседи']['список'])
+
+
+def two_dear(rows, h):
+    """Какую часть цены письма с нуля у набора разных программ дали jtbl и ydiff."""
+    c = {r['программа']: r['цена'] for r in rows if r.get('фаза') == 'scratch' and r['программа'] in h['переваривание']['цепочки']['разные-1']['порядок']}; assert len(c) == 4; return (c['jtbl'] + c['ydiff']) / sum(c.values())
+
+
+def recounted(job='onion01_an'):
+    """Последняя сверка вторым счётом - строкой из журнала задания."""
+    a, b = re.findall(r'^сверок (\d+) расхождений (\d+)$', open(os.path.join(G, job, 'log.txt'), encoding='utf-8').read(), re.M)[-1]; return f'{n(int(a))} сверок, расхождений {b}'
+
+
+def count(x, none, many): return f'{n(x)} {many}' if x else none      # «нет ни одной роли» вместо «ролей 0»
+
+
+def inherited(a):
+    """Пары, которые решил один переходник, а тело проиграло из-за ошибки, унаследованной от тела."""
+    return sum(x['решила ветвь'] == 'переходник' and 'унаследована от тела' in x['отчего не решила другая'] for x in a['пары с разным исходом'])
+
+
+def ends(j):
+    """Задания, где переходник решил всё, и задания, где ничего."""
+    v = [(x['решено'][0], x['повторов']) for x in j['задания'].values()]; return sum(a == b for a, b in v), sum(a == 0 for a, _ in v)
 
 
 def gates(**k):
@@ -149,19 +209,16 @@ def changes(h, g):
     return sum(x['цена'] for x in c) / len(c) / (line * SAVED) / c[0]['строк исходников']
 
 
-def measured(way=None):
-    """Сколько перемен набрали за три года программы командной строки, в размерах самой программы (ONION-00B): все или общие по коду, широко."""
+def measured(way=None, each='все_вместе'):
+    """Сколько перемен набрали за три года программы командной строки, в размерах самой программы (ONION-00B): все или общие по коду, широко. each: все программы вместе или по программам."""
     j = json.load(open(os.path.join(G, 'onion00b_analysis', 'summary.json')))['cli']
-    return dict(zip(('точка', 'от', 'до'), j['общее'][way]['того же назначения']['размеров_все_вместе'] if way else j['верх']['все']['все_вместе']))
+    return dict(zip(('точка', 'от', 'до'), j['общее'][way]['того же назначения']['размеров_все_вместе'] if way else j['верх']['все'][each]))
 
 
 def chains(h): return [x['цена'] for x in h['переваривание']['цепочки'].values()]
 
 
 def dearer(j): return sum(v['цена'][1] > v['цена'][0] for v in j['задания'].values())      # на скольких заданиях стык в теле дороже
-
-
-def both(a): return sum({'yaml', 'ruamel'} <= set(v) for k, v in a['чужие библиотеки']['готовые тела'].items() if ' yaml-' in k)      # тела, где остались обе библиотеки YAML
 
 
 def near(a, what, model=HAIKU): v = [x for k, x in a['переходники'].items() if k.startswith(model)]; return sum(x[what] for x in v), sum(x['прогонов'] for x in v)
@@ -175,9 +232,7 @@ def strayed(program=None):
 
 def yaml_shared():
     """Сколько строк чтения и записи YAML стало общими, по телам набора yaml."""
-    T = {}
-    for job in ('onion01_organs', 'onion01_organs2'): T |= json.load(open(os.path.join(G, job, 'organs.json')))['тела']
-    v = {k: sum(m for name, m, _ in r['общие'] if 'yaml' in name.split(':')[0]) for k, r in sorted(T.items()) if ' yaml ' in k}; k = max(v, key=v.get)
+    v = {k: sum(m for name, m, _ in r['общие, кто входит'] if 'yaml' in name.split(':')[0]) for k, r in sorted(bodies_of().items()) if ' yaml ' in k}; k = max(v, key=v.get)
     return f"{v[k]}, а в остальных — {', '.join(str(x) for q, x in v.items() if q != k)}"
 
 
@@ -185,7 +240,7 @@ def env(folder):
     P = json.load(open(os.path.join(folder, 'pilot.json'))); M = P['модели']; h, s = M.get(HAIKU), M.get(SONNET); C = P['целость']
     spent = {os.path.relpath(p, G): json.load(open(p))['потрачено'] for p in sorted(glob.glob(os.path.join(G, 'onion01_*', '**', 'purse.json'), recursive=True)) if not os.path.relpath(p, G).startswith('onion01_dry')}
     lost = os.path.join(H, 'bench', 'lost.json'); lost = sum(json.load(open(lost)).values()) if os.path.exists(lost) else 0.0
-    return dict(P=P, M=M, h=h, s=s, C=C, X=h.get('стыки на чужом теле'), P3=mean3(h, 'yaml'), SJ=(s or {}).get('стыки'), chains=chains, dearer=dearer, both=both, strayed=strayed, yaml_shared=yaml_shared, near=lambda w: near(after(), w), spent=spent, total=sum(spent.values()) + lost, lost=lost, f=f, pc=pc, n=n, iv=iv, usd=usd, branches=branches, tasks=tasks, bodies=bodies, math=math, HAIKU=HAIKU, SONNET=SONNET,
+    return dict(P=P, M=M, h=h, s=s, C=C, X=h.get('стыки на чужом теле'), P3=mean3(h, 'yaml'), SJ=(s or {}).get('стыки'), chains=chains, dearer=dearer, strayed=strayed, merges=merges, bills=bills, edges=edges, ends=ends, count=count, inherited=inherited, broken=broken, two_dear=two_dear, recounted=recounted, share_pared=share_pared, yaml_shared=yaml_shared, near=lambda w: near(after(), w), spent=spent, total=sum(spent.values()) + lost, lost=lost, f=f, pc=pc, n=n, iv=iv, usd=usd, branches=branches, tasks=tasks, bodies=bodies, math=math, HAIKU=HAIKU, SONNET=SONNET,
                 equal=equal, payback=payback, power=power, places=places, curves=curves, scratch=scratch, per_line=per_line, rows=lambda job: [r for p in sorted(glob.glob(os.path.join(G, job, '**', 'summary.json'), recursive=True)) for r in json.load(open(p))], gap=lambda ph, m=None: ((m or h)['кривые'][ph]), J=(h or s)['стыки'], rules=rules, gates=gates, organs=organs, share_common=share_common, after=after, causes=causes, place=place, three=three, changes=changes, measured=measured, SAVED=SAVED, A=after(), G=G)
 
 
