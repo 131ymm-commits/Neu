@@ -1,0 +1,19 @@
+=== dev //neu/clones:clones  — код 1, 1 с
+
+Target //neu/clones:clones.dev up-to-date:
+  bazel-bin/neu/clones/clones.dev
+error: computed as far as they go, the two types are `(Path Bool none.contains.result true → (x' : ℕ) × (x'' : ℕ) × Path (Option ℕ) (get_elem? {…[230 bytes]…mpare x'' x)) true) → Path Bool none.contains.result true)`
+  --> neu/clones/proofs/Lib.antt:70:69
+   |
+70 |                           grind_qf (unmarked x none.contains.result none.contains.ensures.value none.if-contains.is)
+   |                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      (expected) and `(Path Bool none.contains.result true → (x' : ℕ) × (x'' : ℕ) × Path (Option ℕ) (get_elem? (…[530 bytes]…ater Equal))) true) → Path Bool none.contains.result true)`
+      (found)
+      expected type `none.contains.result ≡ true ↔ HasAny {A = ℕ} (λ x'. eqb x' x) (46 ∷ 95 ∷ 45 ∷ [])`
+      but this has type `slice-search-impl-RefSlice-a-T-contains-ensures-as-written ℕ (cmp-scalars-impl-PartialEq-for-u8-members {𝓁}) record {} stopped.lower.this-call record {now = (as_typed {𝓁, 0} (RefValue (ListOf ℕ)) record {now = cons {𝓁, 0} 46 (cons {𝓁, 0} 95 (cons {𝓁, 0} 45 (empty_list {𝓁, 0} {A = ℕ})))}).now} record {now = x} none.contains.result`
+      (to paste this, add: from Rattle.core.contracts use cmp-scalars-impl-PartialEq-for-u8-members, slice-search-impl-RefSlice-a-T-contains-ensures-as-written; from Rattle.core.specs.Sequences.Search use HasAny; from Rattle.core.specs.Traits.Cmp use Equal; from RattleGenerated.Logic.Types.Values use ListOf; from RattleGenerated.Prelude use Bool, Option, eqb, true; from RattleOwnership.References use
+        RefValue; from RattleTyping.Proofs.Citations use as_typed, cons, empty_list; from native.List use get_elem?; from std.List use [], ◌∷◌; from std.Logic use ◌↔◌)
+
+found 1 error
+
+круг 08 закончен в 16:59:18 UTC
