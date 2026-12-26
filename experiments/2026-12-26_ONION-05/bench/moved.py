@@ -19,6 +19,18 @@ def cov(at, ok, n, m):
     d = np.zeros(n + 1, np.int32); np.add.at(d, at[ok], 1); np.add.at(d, at[ok] + m, -1); return np.cumsum(d[:-1]) > 0
 
 
+def among(u, back, b):
+    """Какие отпечатки есть в наборе b; u - они же без повторов и по возрастанию, back - откуда взялись; b по возрастанию"""
+    if not len(b): return np.zeros(len(back), bool)
+    z = np.searchsorted(b, u); z[z == len(b)] = 0; return (b[z] == u)[back]
+
+
+def mark(first, lib, u, k):
+    """Кусок библиотеки lib[i] встретился на дате k; u по возрастанию, без повторов"""
+    if not len(lib) or not len(u): return
+    z = np.searchsorted(lib, u); z[z == len(lib)] = 0; z = z[lib[z] == u]; first[z] = np.minimum(first[z], k)
+
+
 def several(sets, q=2):
     """Отпечатки, которые есть хотя бы у q программ"""
     if not sets: return np.zeros(0, np.uint64)
@@ -32,17 +44,17 @@ def grab(names, at, tmp, tag, url):
 
 
 def main(out, tmp, dates=os.path.join(HERE, '..', '..', '..', 'gha_out', 'onion05_time', 'dates.json'), pins=None, url=lambda n: n):
-    t0 = time.time(); log = lambda *a: print(f'{time.time() - t0:7.1f} с', *a, flush=True); os.makedirs(out, exist_ok=True); D = {x: v['коммиты'] for x, v in json.load(open(dates)).items()}; pins = pins or K.pinned(); isin = lambda a, b: np.isin(a, b, kind='sort') if len(b) else np.zeros(len(a), bool)
+    t0 = time.time(); log = lambda *a: print(f'{time.time() - t0:7.1f} с', *a, flush=True); os.makedirs(out, exist_ok=True); D = {x: v['коммиты'] for x, v in json.load(open(dates)).items()}; pins = pins or K.pinned()
     raw = grab(K.LIBS + K.APPS, {n: pins[n] for n in K.LIBS + K.APPS}, tmp, 'now', url); L = [f for n in K.LIBS for f in raw[n]]; hl, al, nl = lay(L, 50); lib = np.unique(hl); lib20 = np.unique(lay(L, 20)[0]); now = [np.unique(lay(raw[n], 50)[0]) for n in K.APPS]; one, two = several(now, 1), several(now, 2); del raw, now, L; log('снимок последний, слов библиотеки', nl)
     first_app, first_lib = (np.full(len(lib), len(D), np.int8) for _ in range(2)); R = dict(слов_библиотеки=nl, даты={})
     for k, (x, at) in enumerate(D.items()):
         raw = grab(list(at), at, tmp, x, url); apps = {n: lay(raw[n], 50) for n in at if n in K.APPS}; sets = [np.unique(v[0]) for v in apps.values()]; com = several(sets, 2)
-        for u in sets: hit = isin(lib, u); first_app[hit] = np.minimum(first_app[hit], k)
+        for u in sets: mark(first_app, lib, u, k)
         old = [np.unique(lay(raw[n], 50)[0]) for n in at if n in K.LIBS]
-        for u in old: hit = isin(lib, u); first_lib[hit] = np.minimum(first_lib[hit], k)
+        for u in old: mark(first_lib, lib, u, k)
         S = {t: dict(слов=0, в_библиотеке=0, в_библиотеке_от_20=0, у_двух=0, у_одного=0, нигде=0) for t in ('общее', 'остальное')}
         for n, (h, a, w) in apps.items():
-            c = cov(a, isin(h, com), w, 50); inlib = cov(a, isin(h, lib), w, 50); h2, a2, _ = lay(raw[n], 20); in20 = cov(a2, isin(h2, lib20), w, 20) | inlib; t = cov(a, isin(h, two), w, 50) & ~inlib; o = cov(a, isin(h, one), w, 50) & ~inlib & ~t
+            q = np.unique(h, return_inverse=True); c = cov(a, among(*q, com), w, 50); inlib = cov(a, among(*q, lib), w, 50); h2, a2, _ = lay(raw[n], 20); in20 = cov(a2, among(*np.unique(h2, return_inverse=True), lib20), w, 20) | inlib; t = cov(a, among(*q, two), w, 50) & ~inlib; o = cov(a, among(*q, one), w, 50) & ~inlib & ~t
             for tag, m in (('общее', c), ('остальное', ~c)):
                 for key, v in (('слов', m), ('в_библиотеке', m & inlib), ('в_библиотеке_от_20', m & in20), ('у_двух', m & t), ('у_одного', m & o), ('нигде', m & ~inlib & ~t & ~o)): S[tag][key] += int(v.sum())
         R['даты'][x] = S; log(x, json.dumps(S, ensure_ascii=False))
