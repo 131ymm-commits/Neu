@@ -82,5 +82,20 @@
    "1.rst": ".. role:: key\n\n:key:`Enter`\n",
    "2.rst": ":key:`Esc`\n"
   }
+ },
+ {
+  "прогон": "gha_out/onion01_join2/join/runs/join-Y3-body-r3.json.xz",
+  "случай": "018",
+  "программа": "yamale",
+  "аргументы": [
+   "-s",
+   "schema.yaml",
+   "data.yaml"
+  ],
+  "вход": null,
+  "файлы": {
+   "schema.yaml": "body: str()\n",
+   "data.yaml": "body: {run: make}\n"
+  }
  }
 ]
