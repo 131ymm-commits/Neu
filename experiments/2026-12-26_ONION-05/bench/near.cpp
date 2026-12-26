@@ -21,14 +21,16 @@ static void load(const char* fn) {
   rd(&F, 8, 1, f); rd(&P, 8, 1, f); rd(&N, 8, 1, f); prog.resize(F); off.resize(F + 1); tok.resize(N);
   rd(prog.data(), 4, F, f); rd(off.data(), 8, F + 1, f); rd(tok.data(), 4, N, f); fclose(f);
 }
+static const int LONGEST = 20000;   // функции длиннее не сравниваются (tools.MAXW): это таблицы внутри функций, а память растёт как квадрат длины
 static inline u64 mix(u64 h, u64 x) { h ^= x + 0x9E3779B97F4A7C15ull + (h << 6) + (h >> 2); h *= 0xBF58476D1CE4E5B9ull; return h ^ (h >> 31); }
 
 // Расстояние Левенштейна, битовая запись Майерса и Хиюрё блоками по 64
 struct Pattern {
-  int m = 0, W = 0; vector<u32> key; vector<int> val; u32 mask = 0; vector<u64> peq; vector<u64> VP, VN;
+  int m = 0, W = 0; vector<u32> key; vector<int> val, at; u32 mask = 0; vector<u64> peq; vector<u64> VP, VN;
   void set(const u32* p, int len) {
-    m = len; W = (m + 63) / 64; u32 cap = 16; while (cap < (u32)m * 2) cap <<= 1; mask = cap - 1; key.assign(cap, 0); val.assign(cap, -1); peq.assign((size_t)W * m, 0); int k = 0;
-    for (int i = 0; i < m; i++) { u32 h = (p[i] * 2654435761u) & mask; while (val[h] >= 0 && key[h] != p[i]) h = (h + 1) & mask; if (val[h] < 0) { key[h] = p[i]; val[h] = k++; } peq[(size_t)val[h] * W + i / 64] |= 1ull << (i % 64); }
+    m = len; W = (m + 63) / 64; u32 cap = 16; while (cap < (u32)m * 2) cap <<= 1; mask = cap - 1; key.assign(cap, 0); val.assign(cap, -1); at.resize(m); int k = 0;
+    for (int i = 0; i < m; i++) { u32 h = (p[i] * 2654435761u) & mask; while (val[h] >= 0 && key[h] != p[i]) h = (h + 1) & mask; if (val[h] < 0) { key[h] = p[i]; val[h] = k++; } at[i] = val[h]; }
+    peq.assign((size_t)W * k, 0); for (int i = 0; i < m; i++) peq[(size_t)at[i] * W + i / 64] |= 1ull << (i % 64);   // место - только под разные слова
   }
   int dist(const u32* t, int n) {
     if (!m) return n; VP.assign(W, ~0ull); VN.assign(W, 0); int score = m; const int last = (m - 1) % 64;
@@ -45,27 +47,32 @@ struct Pattern {
 };
 
 static int find(const char* out, int K, float minsim, int dfmax, int Q) {
-  const int S = 4, B = 256; vector<vector<pair<u64, int32_t>>> bucket(B);
-  { int T = omp_get_max_threads(); vector<vector<vector<pair<u64, int32_t>>>> loc(T, vector<vector<pair<u64, int32_t>>>(B));
+  // Четвёрки слов собираются в PASS проходов по старшим разрядам: на сотне миллионов слов разом они заняли бы больше 5 ГБ.
+  const int S = 4, B = 256, PASS = 8, W = B / PASS; const size_t KEEP = 4 * (size_t)Q; int T = omp_get_max_threads();
+  vector<i64> post0(1, 0); vector<int32_t> post; vector<vector<pair<int32_t, int32_t>>> has(F); i64 kept = 0, once = 0, often = 0;
+  auto rare = [&](vector<pair<int32_t, int32_t>>& h, size_t q) { if (h.size() > q) { nth_element(h.begin(), h.begin() + q, h.end()); h.resize(q); } };   // Q самых редких; лишние отбрасываются по ходу, на ответ это не влияет
+  for (int pass = 0; pass < PASS; pass++) {
+    vector<vector<pair<u64, int32_t>>> bucket(W); vector<vector<vector<pair<u64, int32_t>>>> loc(T, vector<vector<pair<u64, int32_t>>>(W));
     #pragma omp parallel for schedule(dynamic, 256)
     for (i64 f = 0; f < F; f++) {
-      i64 n = off[f + 1] - off[f]; if (n < S) continue; vector<u64> h(n - S + 1); const u32* t = &tok[off[f]];
-      for (i64 i = 0; i + S <= n; i++) { u64 x = 1469598103934665603ull; for (int j = 0; j < S; j++) x = mix(x, t[i + j]); h[i] = x; }
-      sort(h.begin(), h.end()); h.erase(unique(h.begin(), h.end()), h.end()); auto& L = loc[omp_get_thread_num()]; for (u64 x : h) L[x >> 56].push_back({x, (int32_t)f});
+      i64 n = off[f + 1] - off[f]; if (n < S || n > LONGEST) continue; vector<u64> h; const u32* t = &tok[off[f]];
+      for (i64 i = 0; i + S <= n; i++) { u64 x = 1469598103934665603ull; for (int j = 0; j < S; j++) x = mix(x, t[i + j]); if ((int)(x >> 56) / W == pass) h.push_back(x); }
+      sort(h.begin(), h.end()); h.erase(unique(h.begin(), h.end()), h.end()); auto& L = loc[omp_get_thread_num()]; for (u64 x : h) L[(x >> 56) - pass * W].push_back({x, (int32_t)f});
     }
     #pragma omp parallel for schedule(dynamic, 1)
-    for (int b = 0; b < B; b++) { for (auto& L : loc) { bucket[b].insert(bucket[b].end(), L[b].begin(), L[b].end()); vector<pair<u64, int32_t>>().swap(L[b]); } sort(bucket[b].begin(), bucket[b].end()); } }
-  vector<i64> post0(1, 0); vector<int32_t> post; vector<vector<pair<int32_t, int32_t>>> has(F); i64 kept = 0, once = 0, often = 0;
-  for (int b = 0; b < B; b++) {
-    auto& v = bucket[b];
-    for (size_t i = 0; i < v.size();) { size_t j = i; while (j < v.size() && v[j].first == v[i].first) j++; i64 df = j - i;
-      if (df < 2) once++; else if (df > dfmax) often++; else { int32_t id = (int32_t)post0.size() - 1; for (size_t k = i; k < j; k++) { post.push_back(v[k].second); has[v[k].second].push_back({(int32_t)df, id}); } post0.push_back(post.size()); kept++; }
-      i = j; }
-    vector<pair<u64, int32_t>>().swap(v);
+    for (int b = 0; b < W; b++) { size_t z = 0; for (auto& L : loc) z += L[b].size(); bucket[b].reserve(z); for (auto& L : loc) { bucket[b].insert(bucket[b].end(), L[b].begin(), L[b].end()); vector<pair<u64, int32_t>>().swap(L[b]); } sort(bucket[b].begin(), bucket[b].end()); }
+    for (int b = 0; b < W; b++) {
+      auto& v = bucket[b];
+      for (size_t i = 0; i < v.size();) { size_t j = i; while (j < v.size() && v[j].first == v[i].first) j++; i64 df = j - i;
+        if (df < 2) once++; else if (df > dfmax) often++; else { int32_t id = (int32_t)post0.size() - 1; for (size_t k = i; k < j; k++) { post.push_back(v[k].second); auto& h = has[v[k].second]; h.push_back({(int32_t)df, id}); if (h.size() >= KEEP) rare(h, Q); } post0.push_back(post.size()); kept++; }
+        i = j; }
+      vector<pair<u64, int32_t>>().swap(v);
+    }
   }
+  i64 huge = 0, hw = 0; for (i64 f = 0; f < F; f++) if (off[f + 1] - off[f] > LONGEST) huge++, hw += off[f + 1] - off[f]; fprintf(stderr, "длиннее %d слов и не сравнивались: функций %lld, слов %lld\n", LONGEST, (long long)huge, (long long)hw);
   fprintf(stderr, "функций %lld, слов %lld, четвёрок: один раз %lld, взято %lld, слишком частых %lld\n", (long long)F, (long long)N, (long long)once, (long long)kept, (long long)often);
   #pragma omp parallel for schedule(dynamic, 1024)
-  for (i64 f = 0; f < F; f++) { auto& h = has[f]; sort(h.begin(), h.end()); if ((int)h.size() > Q) h.resize(Q); }
+  for (i64 f = 0; f < F; f++) { auto& h = has[f]; rare(h, Q); sort(h.begin(), h.end()); h.shrink_to_fit(); }
   struct Edge { int32_t a, b; float s; }; vector<vector<Edge>> res(omp_get_max_threads()); i64 pairs = 0;
   #pragma omp parallel reduction(+ : pairs)
   {

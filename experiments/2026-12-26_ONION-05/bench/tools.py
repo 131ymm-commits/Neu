@@ -4,7 +4,7 @@ import concurrent.futures as cf
 import numpy as np
 import words as W
 
-HERE = os.path.dirname(os.path.abspath(__file__)); LINK = 3; MINW = 50; BINS = np.array([10, 20, 50, 100, 300, 1000], np.int32)
+HERE = os.path.dirname(os.path.abspath(__file__)); LINK = 3; MINW, MAXW = 50, 20000; BINS = np.array([10, 20, 50, 100, 300, 1000], np.int32)
 P = lambda a: None if a is None else a.ctypes.data_as(C.c_void_p); N = C.c_int64
 
 
@@ -22,11 +22,12 @@ class Corpus:
             for path, _, w, ln, fs, *_ in files:
                 f = len(fp); fp.append(k); fl.append(len(w)); words.append(w); first.append(ln); self.paths.append(path); fun += [(k, f, at + a, at + b, nm) for nm, a, b in fs]; at += len(w) + 1
         self.prog = np.array(fp, np.int32); self.flen = np.array(fl, np.int64); self.nf = len(fp); self.start = np.r_[0, np.cumsum(self.flen + 1)]; self.n = int(self.start[-1])
-        allw = np.concatenate(words) if words else np.zeros(0, np.int64); uniq, ids = np.unique(allw, return_inverse=True); self.kind = (uniq & 3).astype(np.int32); self.V = int(ids.max()) + 1 if len(ids) else 0
-        self.t = np.empty(self.n, np.int32); self.line = np.zeros(self.n, bool); sep = np.zeros(self.n, bool); sep[self.start[1:] - 1] = True; self.t[~sep] = ids; self.t[sep] = self.V + np.arange(self.nf); self.line[~sep] = np.concatenate(first) if first else []
+        uniq = np.unique(np.concatenate([np.unique(w) for w in words])) if words else np.zeros(0, np.int64); self.kind = (uniq & 3).astype(np.int32); self.V = len(uniq); self.uniq = uniq
+        said = np.isin(uniq, np.array(sorted(W.code(w, ks) for ks in (W.KEYS, W.PYKEYS) for w in ks), np.int64)) | (self.kind == 1)   # слово языка или имя
+        self.t = np.empty(self.n, np.int32); self.line = np.zeros(self.n, bool); talk = np.ones(self.n, bool)   # по одному файлу: общая сортировка 120 миллионов слов брала 7 ГБ и вдвое больше времени
+        for f, (w, ln) in enumerate(zip(words, first)): u, inv = np.unique(w, return_inverse=True); ids = np.searchsorted(uniq, u).astype(np.int32); a = int(self.start[f]); b = a + len(w); self.t[a:b] = ids[inv]; self.t[b] = self.V + f; self.line[a:b] = ln; talk[a:b] = said[ids][inv]
+        edge = np.flatnonzero(np.diff(np.r_[True, talk, True].astype(np.int8))); self.tab = np.zeros(self.n, bool); [self.tab.__setitem__(slice(a, b), True) for a, b in zip(edge[::2], edge[1::2]) if b - a >= MINW]   # таблицы: от 50 слов подряд без единого имени; разделитель файла тоже рвёт ряд
         self.file = np.repeat(np.arange(self.nf, dtype=np.int32), self.flen + 1); self.fn = fun; self.span = [(int(self.start[a[0]]), int(self.start[a[-1] + 1])) if len(a) else (0, 0) for a in (np.flatnonzero(self.prog == k) for k in range(self.P))]
-        said = np.isin(uniq, np.array(sorted(W.code(w, ks) for ks in (W.KEYS, W.PYKEYS) for w in ks), np.int64)) | (self.kind == 1); talk = np.ones(self.n, bool); talk[~sep] = said[ids] if len(ids) else False   # слово языка или имя; разделитель файла тоже рвёт ряд
-        edge = np.flatnonzero(np.diff(np.r_[True, talk, True].astype(np.int8))); self.tab = np.zeros(self.n, bool); [self.tab.__setitem__(slice(a, b), True) for a, b in zip(edge[::2], edge[1::2]) if b - a >= MINW]   # таблицы: от 50 слов подряд без единого имени
         self.words = np.array([int(self.flen[self.prog == k].sum()) for k in range(self.P)]); self.lines = np.array([int(self.line[a:b].sum()) for a, b in self.span])
 
     def nameless(self):
@@ -60,12 +61,13 @@ def pmap(f, xs, n=4):
 
 
 class Genes:
-    """Функции не короче MINW слов и их похожие. extra: [(имя программы, [слова...], [номер исходной функции])] - вставленные копии для проверки."""
+    """Функции от MINW до MAXW слов и их похожие (длиннее - таблицы внутри функций, их нет и в знаменателях). extra: [(имя программы, [слова...], [номер исходной функции])] - вставленные копии для проверки."""
     def __init__(self, c, ne, d, extra=(), K=8, minsim=0.5, dfmax=3000, Q=100, threads=4):
-        self.c = c; F = [f for f in c.fn if f[3] - f[2] >= MINW]; self.f = F; self.prog = np.array([f[0] for f in F] + [c.P + k for k, e in enumerate(extra) for _ in e[1]], np.int32); self.file = np.array([f[1] for f in F] + [-1] * (len(self.prog) - len(F)), np.int32)
-        seq = [c.t[f[2]:f[3]] for f in F] + [w for e in extra for w in e[1]]; self.size = np.array([len(s) for s in seq], np.int64); self.off = np.r_[0, np.cumsum(self.size)]; self.t = np.concatenate(seq).astype(np.uint32); self.n = len(F); self.P = c.P + len(extra)
+        self.c = c; F = [f for f in c.fn if MINW <= f[3] - f[2] <= MAXW]; self.f = F; self.long = [f[3] - f[2] for f in c.fn if f[3] - f[2] > MAXW]; self.prog = np.array([f[0] for f in F] + [c.P + k for k, e in enumerate(extra) for _ in e[1]], np.int32); self.file = np.array([f[1] for f in F] + [-1] * (len(self.prog) - len(F)), np.int32)
+        seq = [c.t[f[2]:f[3]] for f in F] + [w for e in extra for w in e[1]]; self.size = np.array([len(s) for s in seq], np.int64); self.off = np.r_[0, np.cumsum(self.size)]; words = np.concatenate(seq).astype(np.uint32); self.n = len(F); self.P = c.P + len(extra)
         self.bin = os.path.join(d, 'genes.bin')
-        with open(self.bin, 'wb') as o: np.array([len(self.prog), self.P, len(self.t)], np.int64).tofile(o); self.prog.tofile(o); self.off.astype(np.int64).tofile(o); self.t.tofile(o)
+        with open(self.bin, 'wb') as o: np.array([len(self.prog), self.P, len(words)], np.int64).tofile(o); self.prog.tofile(o); self.off.astype(np.int64).tofile(o); words.tofile(o)
+        del seq, words
         self.ne = ne; self.d = d; env = dict(os.environ, OMP_NUM_THREADS=str(threads)); r = subprocess.run([ne, 'find', self.bin, os.path.join(d, 'edges.bin'), str(K), str(minsim), str(dfmax), str(Q)], env=env, check=True, capture_output=True, text=True); self.log = r.stderr.strip()
         e = np.fromfile(os.path.join(d, 'edges.bin'), np.dtype([('a', np.int32), ('b', np.int32), ('s', np.float32)])); self.e = e[np.lexsort((e['b'], -e['s'], self.prog[e['b']], e['a']))]
 
@@ -96,3 +98,13 @@ def mutate(rng, w, rate, pool):
         elif u < rate: pass
         else: out.append(x)
     return np.array(out, np.int64)
+
+
+BASE = 0x9E3779B97F4A7C15; BACK = pow(BASE, -1, 2 ** 64)
+
+
+def grams(w, m=50):
+    """Отпечатки всех рядов по m слов (арифметика по модулю 2^64); w - номера слов из words.code."""
+    n = len(w) - m + 1
+    if n <= 0: return np.zeros(0, np.uint64)
+    up, down = (np.cumprod(np.r_[np.ones(1, np.uint64), np.full(len(w) - 1, b, np.uint64)]) for b in (BASE, BACK)); s = np.r_[np.zeros(1, np.uint64), np.cumsum(w.astype(np.int64).astype(np.uint64) * up)]; return (s[m:] - s[:-m]) * down[:n]

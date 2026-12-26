@@ -10,6 +10,7 @@ RUST = re.compile(r'(?:[^\S\n]+|//[^\n]*|/\*.*?\*/)*(\n'                    # п
                   r'|\d(?:\w|\.(?=\d)|(?<=[eE])[+-](?=\d))*|(?:r\#)?[^\W\d]\w*'  # числа, имена
                   r'|::|->|=>|\.\.=|\.\.\.|\.\.|==|!=|<=|>=|&&|\|\||\+=|-=|\*=|/=|%=|\^=|&=|\|=|[^\s])', re.S)
 SKIP = re.compile(r'(^|/)(tests?|benches|examples|fuzz|testdata|fixtures|vendor|third[_-]party|xtask|target|[^/]*-tests?(-[^/]*)?|[^/]*test-?kit|[^/]*test-support)/|(^|/)(tests?|benches|[^/]*_tests?|test_[^/]*|build|conftest)\.(rs|py)$', re.I)
+NOVENDOR = re.compile(SKIP.pattern.replace('vendor|third[_-]party|', ''), re.I)   # для пакетов: вложенная чужая библиотека - тоже пакет программы
 MADE = re.compile(r'@generated|automatically generated|auto-generated|do not edit', re.I)
 ITEM = set('pub fn mod use const static struct enum impl trait type unsafe async extern macro_rules union let'.split())
 OPEN, SHUT = '([{', ')]}'
@@ -35,7 +36,8 @@ def is_test(attr):
 
 def rust(src):
     """(слова, начала строк, функции [(имя, начало, конец)], слов испытаний, имена модулей испытаний). Конец не включён."""
-    raw = [m[0] for m in RUST.findall(src)]; nl = np.fromiter((t == '\n' for t in raw), bool, len(raw)); start = ~nl & np.r_[True, nl[:-1]] if len(raw) else nl; first = start[~nl]; t = [w for w in raw if w != '\n']; n = len(t)
+    raw = [m[0] for m in RUST.findall(src + '\n')]   # без перевода строки в конце пробелы на краю файла разбирались бы за время 2 в степени их числа
+    nl = np.fromiter((t == '\n' for t in raw), bool, len(raw)); start = ~nl & np.r_[True, nl[:-1]] if len(raw) else nl; first = start[~nl]; t = [w for w in raw if w != '\n']; n = len(t)
     pair, st = {}, []
     for i, w in enumerate(t):
         if len(w) == 1:
@@ -67,7 +69,7 @@ def rust(src):
             if b < n and t[b] == '[' and b in pair:
                 if is_test(t[b + 1:pair[b]]):
                     if inner: return [], first[:0], [], n, []
-                    e, a = item_end(pair[b] + 1); k = a + (t[a:a + 1] == ['pub']); 
+                    e, a = item_end(pair[b] + 1); k = a + (t[a:a + 1] == ['pub']); k = pair[k] + 1 if k > a and k in pair else k   # pub(crate) mod имя;
                     if t[k:k + 1] == ['mod'] and e - k <= 3: mods.append(t[k + 1])
                     drop.append((q, e)); i = e
                 else: i = pair[b] + 1
