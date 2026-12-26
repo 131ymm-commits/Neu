@@ -65,7 +65,7 @@ names-a_id-valid_id-returns known =
                 let each : off.all.result ≡ all allowed known.args.id.now =
                   all_pass off.all.ensures.value (items off.bytes.ensures.value) (grind, λ x _ stopped.
                     elim stopped.lower.after-if-is_ascii_alphanumeric.branch [
-                      | inl yes ↦ grind_qf only (yes.value-is, stopped.lower.self-returns, off.if-all.is)
+                      | inl kept ↦ grind_qf only (kept.value-is, stopped.lower.self-returns, off.if-all.is)
                       | inr none ↦
                           grind_qf (unmarked x none.contains.result none.contains.ensures.value none.if-contains.is)
                     ]) in
