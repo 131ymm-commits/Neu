@@ -1,0 +1,137 @@
+=== script falls.sh  — код 0, 12 с
+
+~~~ changed_clones_falls.txt
+11c11
+<         Some(u32::from_le_bytes(b.get(at..at.checked_add(4)?)?.try_into().ok()?))
+---
+>         Some(u32::from_le_bytes(b[at..at + 4].try_into().unwrap()))
+
+~~~ changed_clones_spins.txt
+10a11
+>         while at > b.len() {}
+
+~~~ falls_changed.txt
+11c11
+<         Some(u32::from_le_bytes(b.get(at..at.checked_add(4)?)?.try_into().ok()?))
+---
+>         Some(u32::from_le_bytes(b[at..at + 4].try_into().unwrap()))
+4d3
+< #![total]
+
+~~~ said_clones_falls.txt
+
+Target //neu/clones_falls:clones.dev up-to-date:
+  bazel-bin/neu/clones_falls/clones.dev
+error: `numbers-light-u32_at` has goals that its tactic doesn't prove
+ --> neu/clones_falls/src/numbers.rt:8:5
+  |
+8 |     pub fn u32_at(b: &[u8], at: usize) -> Option<u32>
+  |     ^
+      this-call : ThisCall
+      args : { b : slice-RefSlice-Value ℕ; at : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; at : args.at < (address_space target); }
+    goal add-allowed, line 11 : ((address_space target) ≤ (args.at + 4)) → (numbers-light-u32_at-panics_only_if this-call args.b args.at)
+      add : { passed : (args.at + 4) < (address_space target); }
+    goal checked_subslice-allowed, line 11 : ((slice-index-checked_subslice-bounds-panics_only_if (ops-range-Range-Value ℕ) (slice-RefSlice-Value ℕ) (slice-RefSlice-Value ℕ) (slice-index-impl-SliceIndex-a-T-for-Range-usize-members ℕ) this-call { start = args.at; end = args.at + 4; } args.b panicking-Location-make-Unknown) → (numbers-light-u32_at-panics_only_if this-call args.b args.at)) → ((⟦¬ I-SliceIndex.fits range slice ⊎ bounds-panic⟧ where range = { start = args.at; end = args.at + 4; }, slice = args.b) → (numbers-light-u32_at-panics_only_if this-call args.b args.at))
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.clones.crate.needs use numbers-light-u32_at-add-allowed-goal
+      pub numbers-light-u32_at-add-allowed {𝓁} : numbers-light-u32_at-add-allowed-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      numbers-light-u32_at-add-allowed known = grind_qf
+
+found 1 error
+код 1
+
+~~~ said_clones_falls_half.txt
+Starting local Bazel server (9.3.1) and connecting to it...
+
+Target //neu/clones_falls_half:clones.dev up-to-date:
+  bazel-bin/neu/clones_falls_half/clones.dev
+clones passes its trial. Only a build checks the rest, and gives a verdict.
+код 0
+
+~~~ said_clones_spins.txt
+
+Target //neu/clones_spins:clones.dev up-to-date:
+  bazel-bin/neu/clones_spins/clones.dev
+error: `numbers-light-u32_at` has goals that proofs/ doesn't answer
+ --> neu/clones_spins/src/numbers.rt:8:5
+  |
+8 |     pub fn u32_at(b: &[u8], at: usize) -> Option<u32>
+  |     ^
+    given loop-at : numbers-light-u32_at-loop-at → Type κ
+    given loop-at-measure : numbers-light-u32_at-loop-at-measure → ℕ
+      -- numbers-light-u32_at-loop-at is { this-call : ThisCall; args : { b : slice-RefSlice-Value ℕ; at : ℕ; }; b : slice-RefSlice-Value ℕ; at : ℕ; target : Target; }
+      -- numbers-light-u32_at-loop-at-measure is { args : { b : List ℕ; at : ℕ; }; b : List ℕ; at : ℕ; }
+      this-call : ThisCall
+      args : { b : slice-RefSlice-Value ℕ; at : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; at : args.at < (address_space target); }
+    goal loop-at-init, line 11 : numbers-light-u32_at.loop-at { this-call = this-call; args = args; b = args.b; at = args.at; target = target; }
+      loop-at : { invariant : numbers-light-u32_at.loop-at { this-call = this-call; args = args; b = args.b; at = args.at; target = target; }; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.b, result = len.result; }; range : len.result < (address_space target); }
+      loop-at-test : { is : len.result < args.at; }
+    goal loop-at-preserved, line 11 : numbers-light-u32_at.loop-at { this-call = this-call; args = args; b = args.b; at = args.at; target = target; }
+    goal loop-at-smaller, line 11 : (numbers-light-u32_at.loop-at-measure { args = { b = args.b.now; at = args.at; }; b = args.b.now; at = args.at; }) < (numbers-light-u32_at.loop-at-measure { args = { b = args.b.now; at = args.at; }; b = args.b.now; at = args.at; })
+      -- no longer known: loop-at-test
+      loop-at-test : { is : args.at ≤ len.result; }
+      checked_add : { result : option-Option-Value ℕ; ensures : { value : ⟦$at usize_bits λ bits. specs.int.SomeIf result (self + other < 2 ^ bits) (self + other)⟧ where self = args.at, other = 4, result = checked_add.result; }; range-variants : { Some : (this-field-0 : ℕ) → (checked_add.result ≡ option-Option-make-Some ℕ this-field-0) → this-field-0 < (address_space target); }; }
+      in_err-checked_add : { is : checked_add.result ≡ option-Option-make-None ℕ; }
+    goal returns-in_err-checked_add, line 12 : ⟦result ≡ specs.number_at 4 false b.now at⟧ where b = args.b, at = args.at, result = option-Option-make-None ℕ
+      -- no longer known: in_err-checked_add
+      in_ok-checked_add : { field-0 : ℕ; is : checked_add.result ≡ option-Option-make-Some ℕ in_ok-checked_add.field-0; }
+      ranges-value-field-0 : { value : in_ok-checked_add.field-0 < (address_space target); }
+      get : { result : option-Option-Value (slice-RefSlice-Value ℕ); ensures : { value : ⟦specs.slice.Gets (I-SliceIndex.fits index self) (I-SliceIndex.picks index self) result⟧ where self = args.b, index = { start = args.at; end = in_ok-checked_add.field-0; }, result = get.result; }; range-variants; }
+      in_err-get : { is : get.result ≡ option-Option-make-None (slice-RefSlice-Value ℕ); }
+    goal returns-in_err-get, line 12 : ⟦result ≡ specs.number_at 4 false b.now at⟧ where b = args.b, at = args.at, result = option-Option-make-None ℕ
+      -- no longer known: in_err-get
+      in_ok-get : { field-0 : slice-RefSlice-Value ℕ; is : get.result ≡ option-Option-make-Some (slice-RefSlice-Value ℕ) in_ok-get.field-0; }
+      ranges-value-field-0-2 : { value-length : (2 * (length in_ok-get.field-0.now)) < (address_space target); value-items : EachItem ℕ (λ item. item < (2 ^ 8)) in_ok-get.field-0.now; }
+      try_into : { result : result-Result-Value (List ℕ) array-traits-TryFromSliceError-Value; ensures : { value : ⟦try_into_gives self result⟧ where self = in_ok-get.field-0, result = try_into.result; }; range-variants; }
+      ok : { result : option-Option-Value (List ℕ); ensures : { value : ⟦result ≡ elim self [ Ok value ↦ Some value | Err _ ↦ None ]⟧ where self = try_into.result, result = ok.result; }; range-variants; }
+      in_err-ok : { is : ok.result ≡ option-Option-make-None (List ℕ); }
+    goal returns-in_err-ok, line 12 : ⟦result ≡ specs.number_at 4 false b.now at⟧ where b = args.b, at = args.at, result = option-Option-make-None ℕ
+      -- no longer known: in_err-ok
+      in_ok-ok : { field-0 : List ℕ; is : ok.result ≡ option-Option-make-Some (List ℕ) in_ok-ok.field-0; }
+      ranges-value-field-0-3 : { value-length; value-items; }
+      from_le_bytes : { result : ℕ; ensures : { value : ⟦(result ≡ specs.bits.of_little_endian bytes) × (specs.bits.little_endian $bytes result ≡ bytes)⟧ where bytes = in_ok-ok.field-0, result = from_le_bytes.result; }; range : from_le_bytes.result < (2 ^ 32); }
+    goal returns, line 12 : ⟦result ≡ specs.number_at 4 false b.now at⟧ where b = args.b, at = args.at, result = option-Option-make-Some ℕ from_le_bytes.result
+    -- `numbers-light-u32_at-loop-at-init` is missing
+    -- `numbers-light-u32_at-loop-at-preserved` is missing
+    -- `numbers-light-u32_at-loop-at-smaller` is missing
+    -- `numbers-light-u32_at-returns-in_err-checked_add` is missing
+    -- `numbers-light-u32_at-returns-in_err-get` is missing
+    -- `numbers-light-u32_at-returns-in_err-ok` is missing
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.clones.crate.given use numbers-light-u32_at-given
+      abbrev pub numbers-light-u32_at {𝓁} : numbers-light-u32_at-given {𝓁, _}
+      numbers-light-u32_at = record { loop-at = ..; loop-at-measure = ..; }
+    answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.clones.crate.needs use numbers-light-u32_at-loop-at-init-goal
+      pub numbers-light-u32_at-loop-at-init {𝓁} : numbers-light-u32_at-loop-at-init-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      numbers-light-u32_at-loop-at-init known = grind_qf
+
+found 1 error
+код 1
+
+~~~ said_clones_spins_half.txt
+
+Target //neu/clones_spins_half:clones.dev up-to-date:
+  bazel-bin/neu/clones_spins_half/clones.dev
+clones passes its trial. Only a build checks the rest, and gives a verdict.
+код 0
+
+круг 18 закончен в 18:01:27 UTC
