@@ -1,0 +1,86 @@
+[
+ {
+  "прогон": "gha_out/onion01_join1/join/runs/join-Y5-body-r1.json.xz",
+  "случай": "080",
+  "программа": "cfn-flip",
+  "аргументы": [
+   "-j",
+   "stack.yaml"
+  ],
+  "вход": null
+ },
+ {
+  "прогон": "gha_out/onion01_join1/join/runs/join-Y4-body-r1.json.xz",
+  "случай": "090",
+  "программа": "cfn-flip",
+  "аргументы": [
+   "stack.json"
+  ],
+  "вход": null
+ },
+ {
+  "прогон": "gha_out/onion01_join2/join/runs/join-Y5-body-r2.json.xz",
+  "случай": "080",
+  "программа": "cfn-flip",
+  "аргументы": [
+   "-j",
+   "stack.yaml"
+  ],
+  "вход": null
+ },
+ {
+  "прогон": "gha_out/onion01_join2/join/runs/join-Y4-body-r2.json.xz",
+  "случай": "090",
+  "программа": "cfn-flip",
+  "аргументы": [
+   "stack.json"
+  ],
+  "вход": null
+ },
+ {
+  "прогон": "gha_out/onion01_join2/join/runs/join-Y5-body-r3.json.xz",
+  "случай": "080",
+  "программа": "cfn-flip",
+  "аргументы": [
+   "-j",
+   "stack.yaml"
+  ],
+  "вход": null
+ },
+ {
+  "прогон": "gha_out/onion01_join2/join/runs/join-Y4-body-r3.json.xz",
+  "случай": "090",
+  "программа": "cfn-flip",
+  "аргументы": [
+   "stack.json"
+  ],
+  "вход": null
+ },
+ {
+  "прогон": "gha_out/onion01_join1/join/runs/join-D3-body-r1.json.xz",
+  "случай": "051",
+  "программа": "rst-lint",
+  "аргументы": [
+   "1.rst",
+   "2.rst"
+  ],
+  "вход": null,
+  "файлы": {
+   "1.rst": ".. role:: key\n\n:key:`Enter`\n",
+   "2.rst": ":key:`Esc`\n"
+  }
+ },
+ {
+  "прогон": "gha_out/onion01_join1/join/runs/join-D3-body-r1.json.xz",
+  "случай": "051",
+  "программа": "rst-lint",
+  "аргументы": [
+   "2.rst"
+  ],
+  "вход": null,
+  "файлы": {
+   "1.rst": ".. role:: key\n\n:key:`Enter`\n",
+   "2.rst": ":key:`Esc`\n"
+  }
+ }
+]
