@@ -66,8 +66,8 @@ def body(files, tr, labels):
 
 def gap(a, b, paired):
     """b минус a: точка и интервал Стьюдента 90 %. Парно - по повторам (порядок программ у пары один)."""
-    if paired: d = [b[k] - a[k] for k in sorted(set(a) & set(b))]; m, s, df = st.mean(d), st.stdev(d) / math.sqrt(len(d)) if len(d) > 1 else math.nan, len(d) - 1
-    else: x, y = list(a.values()), list(b.values()); df = len(x) + len(y) - 2; m = st.mean(y) - st.mean(x); s = math.sqrt(((len(x) - 1) * st.variance(x) + (len(y) - 1) * st.variance(y)) / df * (1 / len(x) + 1 / len(y)))
+    if paired: d = [b[k] - a[k] for k in sorted(set(a) & set(b))]; m, df = st.mean(d), len(d) - 1; s = st.stdev(d) / math.sqrt(len(d)) if df else 0.0
+    else: x, y = list(a.values()), list(b.values()); df = len(x) + len(y) - 2; m = st.mean(y) - st.mean(x); left = sum((v - st.mean(q)) ** 2 for q in (x, y) for v in q); s = math.sqrt(left / df * (1 / len(x) + 1 / len(y))) if df else 0.0
     return {'точка': m, 'от': m - T90[df] * s, 'до': m + T90[df] * s, 'степеней': df} if df else {'точка': m, 'от': None, 'до': None, 'степеней': 0}
 
 

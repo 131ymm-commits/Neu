@@ -87,6 +87,7 @@ def yamale(on):
 
 
 def run(program):
+    if os.environ.get('ONE_LOADER') == 'py': import yaml; yaml.CSafeLoader, yaml.CSafeDumper = yaml.SafeLoader, yaml.SafeDumper      # только для проверки, хватает ли слов просьбы: тот же PyYAML без библиотеки на C
     on = rules(program); globals()[program.replace('-', '_')](on)
     if program == 'shyaml':
         import sys; sys.argv[0] = 'shyaml'; from shyaml import entrypoint as main
