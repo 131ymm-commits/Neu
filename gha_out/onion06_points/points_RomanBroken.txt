@@ -1,0 +1,18 @@
+src/PointsRomanBroken.antt:10:9: TypeMismatch: in `wrong`: computed as far as they go, the two types differ only where one has `105 ∷ []` (expected) and the other has `[]` (found)
+  as printed, the two types differ only where one has `(99 ∷ 120 ∷ 120 ∷ []) ∷ (99 ∷ 120 ∷ 120 ∷ 105 ∷ []) ∷ (99 ∷ 120 ∷ 120 ∷ 105 …[1771 bytes]… 105 ∷ []) ∷ (99 ∷ 108 ∷ 105 ∷ 120 ∷ []) ∷ []`
+  (expected), right after `map wordcraft numbers-3 ≡`, and the other has `map wordcraft numbers-3` (found)
+  expected type `map wordcraft numbers-3 ≡ (99 ∷ 120 ∷ 120 ∷ []) ∷ (99 ∷ 120 ∷ 120 ∷ 105 ∷ []) ∷ (99 ∷ 120 ∷ 120 ∷ 105 ∷ 105 ∷ []) ∷ (99 ∷ 120 ∷ 120 ∷ 105 ∷ 105 ∷ 105 ∷ []) ∷ (99 ∷ 120 ∷ 120 ∷ 105 ∷ 118 ∷ []) ∷ (99 ∷ 120 ∷ 120 ∷ 118 ∷ []) ∷ (99 ∷ 120 ∷ 120 ∷ 118 ∷ 105 ∷ []) ∷ (99 ∷ 120 ∷ 120 ∷ 118 ∷ 105 ∷
+    105 ∷ []) ∷ (99 ∷ 120 ∷ 120 ∷ 118 ∷ 105 ∷ 105 ∷ 105 ∷ []) ∷ (99 ∷ 120 ∷ 120 ∷ 105 ∷ 120 ∷ []) ∷ (99 ∷ 120 ∷ 120 ∷ 120 ∷ []) ∷ (99 ∷ 120 ∷ 120 ∷ 120 ∷ 105 ∷ []) ∷ (99 ∷ 120 ∷ 120 ∷ 120 ∷ 105 ∷ 105 ∷ []) ∷ (99 ∷ 120 ∷ 120 ∷ 120 ∷ 105 ∷ 105 ∷ 105 ∷ []) ∷ (99 ∷ 120 ∷ 120 ∷ 120 ∷ 105 ∷ 118 ∷ []) ∷ (99
+    ∷ 120 ∷ 120 ∷ 120 ∷ 118 ∷ []) ∷ (99 ∷ 120 ∷ 120 ∷ 120 ∷ 118 ∷ 105 ∷ []) ∷ (99 ∷ 120 ∷ 120 ∷ …[759 bytes]… 108 ∷ 105 ∷ 105 ∷ 105 ∷ []) ∷ (99 ∷ 108 ∷ 105 ∷ 118 ∷ []) ∷ (99 ∷ 108 ∷ 118 ∷ []) ∷ (99 ∷ 108 ∷ 118 ∷ 105 ∷ []) ∷ (99 ∷ 108 ∷ 118 ∷ 105 ∷ 105 ∷ []) ∷ (99 ∷ 108 ∷ 118 ∷ 105 ∷ 105 ∷ 105 ∷ [])
+    ∷ (99 ∷ 108 ∷ 105 ∷ 120 ∷ []) ∷ []`
+  but this has type `map wordcraft numbers-3 ≡ map wordcraft numbers-3`
+src/PointsRomanBroken.antt:2:22: warning: `vectorcraft` is brought in here and nothing in this file uses it: take it off the `use` line
+src/PointsRomanBroken.antt: 1 declaration(s) admitted, 1 rejected, 0 with holes; from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything): 46 of 46 imported module(s) whole (5329 kernel item(s)); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 1 of the kernel item(s) this session admitted, and the items admitted on trust had no check in it; 5 module(s) taken from the cache import an extension's module themselves: the runs that cached them, and those that cached what rests on them, checked with native code enabled
+
+...
+[]) ∷ (99 ∷ 120 ∷ 120 ∷ 120 ∷ 105 ∷ []) ∷ (99 ∷ 120 ∷ 120 ∷ 120 ∷ 105 ∷ 105 ∷ []) ∷ (99 ∷ 120 ∷ 120 ∷ 120 ∷ 105 ∷ 105 ∷ 105 ∷ []) ∷ (99 ∷ 120 ∷ 120 ∷ 120 ∷ 105 ∷ 118 ∷ []) ∷ (99
+    ∷ 120 ∷ 120 ∷ 120 ∷ 118 ∷ []) ∷ (99 ∷ 120 ∷ 120 ∷ 120 ∷ 118 ∷ 105 ∷ []) ∷ (99 ∷ 120 ∷ 120 ∷ …[759 bytes]… 108 ∷ 105 ∷ 105 ∷ 105 ∷ []) ∷ (99 ∷ 108 ∷ 105 ∷ 118 ∷ []) ∷ (99 ∷ 108 ∷ 118 ∷ []) ∷ (99 ∷ 108 ∷ 118 ∷ 105 ∷ []) ∷ (99 ∷ 108 ∷ 118 ∷ 105 ∷ 105 ∷ []) ∷ (99 ∷ 108 ∷ 118 ∷ 105 ∷ 105 ∷ 105 ∷ [])
+    ∷ (99 ∷ 108 ∷ 105 ∷ 120 ∷ []) ∷ []`
+  but this has type `map wordcraft numbers-3 ≡ map wordcraft numbers-3`
+src/PointsRomanBroken.antt:2:22: warning: `vectorcraft` is brought in here and nothing in this file uses it: take it off the `use` line
+src/PointsRomanBroken.antt: 1 declaration(s) admitted, 1 rejected, 0 with holes; from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything): 46 of 46 imported module(s) whole (5329 kernel item(s)); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 1 of the kernel item(s) this session admitted, and the items admitted on trust had no check in it; 5 module(s) taken from the cache import an extension's module themselves: the runs that cached them, and those that cached what rests on them, checked with native code enabled
