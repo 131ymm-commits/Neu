@@ -1,0 +1,12 @@
+-- Испорчено нарочно: в таблице «+» (43) вместо «-» (45). Проверщик обязан отказать.
+from Prim.Native.Nat use ℕ
+from Equal.Ids use alphanumeric, by_match, contains
+from std.Bool use Bool, ◌||◌
+from std.List use [], ◌∷◌
+from std.Path use refl, ◌≡◌
+
+abbrev by_wrong_table : ℕ → Bool
+by_wrong_table b = alphanumeric b || contains [ 46, 95, 43 ] b
+
+wrong : (b : ℕ) → by_match b ≡ by_wrong_table b
+wrong b = grind_qf

@@ -1,0 +1,74 @@
+-- Одно дело, два способа. Одинаковый текст архиватор найдёт сам, а здесь текст разный:
+--   vectorcraft, crates/plugins/src/manifest.rs:  matches!(b, b'.' | b'_' | b'-')
+--   anicraft,    crates/plugins/src/manifest.rs:  b"._-".contains(&b)
+-- Строка здесь — список байтов, байт — число.
+from Prim.Native.Nat use suc, zero, ℕ, ◌<◌
+from native.Bool use eqb, leb, of_all_below
+from native.List use length
+from std.Bool use Bool, beq, false, false≢true, true, ◌&&◌, ◌||◌
+from std.List use List, [], ◌∷◌
+from std.Path use ap, refl, ◌≡◌
+
+-- is_ascii_alphanumeric
+abbrev pub alphanumeric : ℕ → Bool
+alphanumeric b = leb 48 b && leb b 57 || leb 65 b && leb b 90 || leb 97 b && leb b 122
+
+-- тот же перебор на двух этажах: «все байты строки» и «есть ли байт в таблице»
+abbrev pub all : (ℕ → Bool) → List ℕ → Bool
+all p [] = true
+all p (b ∷ rest) = p b && all p rest
+
+abbrev pub contains : List ℕ → ℕ → Bool
+contains [] b = false
+contains (x ∷ rest) b = eqb x b || contains rest b
+
+-- договор: от 1 до 64 байтов, и каждый разрешён
+abbrev pub id_with : (ℕ → Bool) → List ℕ → Bool
+id_with allowed id = leb 1 (length id) && leb (length id) 64 && all allowed id
+
+abbrev pub by_match : ℕ → Bool
+by_match b = alphanumeric b || (eqb b 46 || eqb b 95 || eqb b 45)
+
+abbrev pub by_table : ℕ → Bool
+by_table b = alphanumeric b || contains [ 46, 95, 45 ] b
+
+-- эталон базы: одна таблица на все разрешённые байты, своего кода у него нет — только ссылка на contains
+abbrev pub table : List ℕ
+table = [ 45, 46, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 95, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122 ]
+
+pub match-table : (b : ℕ) → by_match b ≡ by_table b
+match-table b = grind_qf
+
+same_all : (p q : ℕ → Bool) → ((b : ℕ) → p b ≡ q b) → (id : List ℕ) → all p id ≡ all q id
+same_all p q same [] = refl
+same_all p q same (b ∷ rest) = rw (same b, same_all p q same rest) refl
+
+pub vectorcraft-anicraft : (id : List ℕ) → id_with by_match id ≡ id_with by_table id
+vectorcraft-anicraft id =
+    ap (λ rest. leb 1 (length id) && leb (length id) 64 && rest) (same_all by_match by_table match-table id)
+
+-- у эталона байты меньше 256: таблица сверяется с правилом на каждом из 256
+abbrev pub Bytes : List ℕ → Type 0
+Bytes [] = Unit {0}
+Bytes (b ∷ rest) = (b < 256) × Bytes rest
+
+beq_true : (x y : Bool) → beq x y ≡ true → x ≡ y
+beq_true true true e = refl
+beq_true false false e = refl
+beq_true true false e = absurd (false≢true e)
+beq_true false true e = absurd (false≢true e)
+
+pub match-one_table : (b : ℕ) → b < 256 → by_match b ≡ contains table b
+match-one_table b byte =
+    beq_true (by_match b) (contains table b)
+      (of_all_below 256 (λ i. beq (by_match i) (contains table i)) refl b byte)
+
+same_all_bytes :
+    (p q : ℕ → Bool) → ((b : ℕ) → b < 256 → p b ≡ q b) → (id : List ℕ) → Bytes id → all p id ≡ all q id
+same_all_bytes p q same [] bytes = refl
+same_all_bytes p q same (b ∷ rest) bytes = rw (same b bytes.0, same_all_bytes p q same rest bytes.1) refl
+
+pub vectorcraft-base : (id : List ℕ) → Bytes id → id_with by_match id ≡ id_with (contains table) id
+vectorcraft-base id bytes =
+    ap (λ rest. leb 1 (length id) && leb (length id) 64 && rest)
+      (same_all_bytes by_match (contains table) match-one_table id bytes)

@@ -1,0 +1,20 @@
+//! Библиотека второго этажа: своего кода нет, только ссылки на куски и их параметры.
+
+#![targets("x86_64-linux")]
+#![total]
+
+pub use ids::valid_id;
+
+/// Размер дополнения, как его хранит vectorcraft: четыре байта, младший первым.
+pub fn size_little(file: &[u8], at: usize) -> Option<u32>
+    ensures { result ≡ specs.number_at 4 false file.now at }
+{
+    bytes::number_at(file, at, 4, false)
+}
+
+/// Версия, как её хранит anicraft: два байта, старший первым.
+pub fn version_big(file: &[u8], at: usize) -> Option<u32>
+    ensures { result ≡ specs.number_at 2 true file.now at }
+{
+    bytes::number_at(file, at, 2, true)
+}

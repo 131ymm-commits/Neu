@@ -1,0 +1,11 @@
+//! Эталон: имя дополнения годится. Своего перебора нет — ссылка на `bytes::only` и одна таблица.
+
+#![targets("x86_64-linux")]
+#![total]
+
+pub fn valid_id(id: &[u8]) -> bool
+    ensures { result ≡ specs.valid_id id.now }
+{
+    let allowed = b"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz._-";
+    id.len() >= 1 && id.len() <= 64 && bytes::only(id, allowed)
+}

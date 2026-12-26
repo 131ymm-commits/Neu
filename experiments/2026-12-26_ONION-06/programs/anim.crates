@@ -1,0 +1,5 @@
+core @RATTLE@/library/core/src/lib.rt
+bytes ../base/bytes/src/lib.rt
+ids ../base/ids/src/lib.rt bytes
+manifest ../libraries/manifest/src/lib.rt bytes ids
+anim anim/src/main.rt manifest

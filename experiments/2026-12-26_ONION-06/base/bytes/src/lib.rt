@@ -1,0 +1,49 @@
+//! Самые мелкие куски базы. Своих правил здесь нет — только перебор и чтение числа.
+
+#![targets("x86_64-linux")]
+#![total]
+
+/// Есть ли байт в таблице.
+pub fn contains(table: &[u8], byte: u8) -> bool
+    ensures { result ≡ specs.contains table.now byte }
+{
+    for &x in table {
+        if x == byte {
+            return true;
+        }
+    }
+    false
+}
+
+/// Все ли байты — из таблицы. Тот же перебор этажом выше.
+pub fn only(bytes: &[u8], table: &[u8]) -> bool
+    ensures { result ≡ specs.only table.now bytes.now }
+{
+    for &x in bytes {
+        if !contains(table, x) {
+            return false;
+        }
+    }
+    true
+}
+
+/// Число из `width` байтов, начиная с места `at`; `big` — старший байт первым.
+pub fn number_at(bytes: &[u8], at: usize, width: usize, big: bool) -> Option<u32>
+    requires { width ≤ 4 }
+    ensures { result ≡ specs.number_at width big bytes.now at }
+{
+    if at > bytes.len() {
+        return None;
+    }
+    if width > bytes.len() - at {
+        return None;
+    }
+    let mut value: u32 = 0;
+    let mut i = 0;
+    while i < width {
+        let next = if big { i } else { width - 1 - i };
+        value = value * 256 + bytes[at + next] as u32;
+        i += 1;
+    }
+    Some(value)
+}

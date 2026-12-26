@@ -1,0 +1,8 @@
+-- Сворачивание «на глаз»: две функции римских чисел объявлены одинаковыми для всех чисел, без условия n ≤ 50000.
+-- Проверщик обязан отказать.
+from Prim.Native.Nat use ℕ, ◌≤◌
+from Equal.Roman use same-below, small, vectorcraft, wordcraft
+from std.Path use ◌≡◌
+
+wrong : (n : ℕ) → wordcraft n ≡ small (vectorcraft n)
+wrong n = same-below n omega

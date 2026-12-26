@@ -1,0 +1,10 @@
+-- Испорчено нарочно: порядок байтов перепутан. Проверщик обязан отказать.
+from Prim.Native.Nat use suc, ℕ
+from Equal.Numbers use number, u16_at
+from native.List use drop
+from std.Bool use false
+from std.List use List, [], ◌∷◌
+from std.Path use refl, ◌≡◌
+
+wrong : (a b : ℕ) → u16_at [ a, b ] 0 ≡ number 2 false [ a, b ]
+wrong a b = grind

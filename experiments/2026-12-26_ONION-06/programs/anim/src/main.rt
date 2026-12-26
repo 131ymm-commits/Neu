@@ -1,0 +1,13 @@
+//! Вторая программа из тех же кусков: другой порядок вызовов и другие параметры.
+
+#![targets("x86_64-linux")]
+
+fn main() -> u8
+    ensures { result ≡ 7 }
+{
+    let file = b"\x00\x07\x28\x00";
+    match manifest::version_big(file, 0) {
+        Some(version) if manifest::valid_id(b"walk_cycle") && version == 7 => 7,
+        _ => 0,
+    }
+}

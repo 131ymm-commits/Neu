@@ -1,0 +1,53 @@
+//! Сверка трёх тел одного договора: все строки из одного и двух байтов и края длины (0, 64 и 65 байтов).
+//! Расхождений нет — ответ равен остатку от деления числа годных имён на 256; есть — от 1 до 100.
+
+#![targets("x86_64-linux")]
+
+fn differs(id: &[u8]) -> bool {
+    let a = ids::valid_id(id);
+    a != ids_vectorcraft::valid_id(id) || a != ids_anicraft::valid_id(id)
+}
+
+fn main() -> u8 {
+    let mut wrong: u32 = 0;
+    let mut good: u32 = 0;
+    let mut i: u32 = 0;
+    while i < 256 {
+        let a = i as u8;
+        let one = [a];
+        if differs(&one) {
+            wrong += 1;
+        }
+        if ids::valid_id(&one) {
+            good += 1;
+        }
+        let mut j: u32 = 0;
+        while j < 256 {
+            let two = [a, j as u8];
+            if differs(&two) {
+                wrong += 1;
+            }
+            if ids::valid_id(&two) {
+                good += 1;
+            }
+            j += 1;
+        }
+        i += 1;
+    }
+    let none: [u8; 0] = [];
+    let long = [b'a'; 65];
+    let whole: &[u8] = &long;
+    if differs(&none) || differs(whole) || differs(whole.split_at(64).0) {
+        wrong += 1;
+    }
+    if !ids::valid_id(whole.split_at(64).0) || ids::valid_id(whole) || ids::valid_id(&none) {
+        wrong += 1;
+    }
+    if wrong > 100 {
+        100
+    } else if wrong > 0 {
+        wrong as u8
+    } else {
+        (good % 256) as u8
+    }
+}
