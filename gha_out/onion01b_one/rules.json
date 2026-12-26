@@ -1,0 +1,1538 @@
+{
+ "чтение": {
+  "слияние": {
+   "вход": "base: &b {x: 1, y: 2}\nc:\n  <<: *b\n  y: 3\n",
+   "shyaml": "{\"base\": {\"x\": int 1, \"y\": int 2}, \"c\": {\"x\": int 1, \"y\": int 3}}",
+   "cfn-flip": "{\"base\": {\"x\": int 1, \"y\": int 2}, \"c\": {\"x\": int 1, \"y\": int 3}}",
+   "remarshal": "{\"base\": {\"x\": int 1, \"y\": int 2}, \"c\": {\"x\": int 1, \"y\": int 3}}",
+   "yamale": "{\"base\": {\"x\": int 1, \"y\": int 2}, \"c\": {\"x\": int 1, \"y\": int 3}}",
+   "yamale -p ruamel": "{\"base\": {\"x\": int 1, \"y\": int 2}, \"c\": {\"x\": int 1, \"y\": int 3}}"
+  },
+  "слияние списком": {
+   "вход": "a: &a {x: 1}\nb: &b {x: 2, z: 3}\nc:\n  <<: [*a, *b]\n",
+   "shyaml": "{\"a\": {\"x\": int 1}, \"b\": {\"x\": int 2, \"z\": int 3}, \"c\": {\"x\": int 1, \"z\": int 3}}",
+   "cfn-flip": "{\"a\": {\"x\": int 1}, \"b\": {\"x\": int 2, \"z\": int 3}, \"c\": {\"x\": int 1, \"z\": int 3}}",
+   "remarshal": "{\"a\": {\"x\": int 1}, \"b\": {\"x\": int 2, \"z\": int 3}, \"c\": {\"x\": int 1, \"z\": int 3}}",
+   "yamale": "{\"a\": {\"x\": int 1}, \"b\": {\"x\": int 2, \"z\": int 3}, \"c\": {\"x\": int 1, \"z\": int 3}}",
+   "yamale -p ruamel": "{\"a\": {\"x\": int 1}, \"b\": {\"x\": int 2, \"z\": int 3}, \"c\": {\"x\": int 1, \"z\": int 3}}"
+  },
+  "слияние без анкера": {
+   "вход": "c:\n  <<: {x: 1}\n  y: 2\n",
+   "shyaml": "{\"c\": {\"x\": int 1, \"y\": int 2}}",
+   "cfn-flip": "{\"c\": {\"x\": int 1, \"y\": int 2}}",
+   "remarshal": "{\"c\": {\"x\": int 1, \"y\": int 2}}",
+   "yamale": "{\"c\": {\"x\": int 1, \"y\": int 2}}",
+   "yamale -p ruamel": "{\"c\": {\"x\": int 1, \"y\": int 2}}"
+  },
+  "слияние после ключа": {
+   "вход": "b: &b {x: 1, y: 2}\nc:\n  y: 3\n  <<: *b\n  z: 4\n",
+   "shyaml": "{\"b\": {\"x\": int 1, \"y\": int 2}, \"c\": {\"x\": int 1, \"y\": int 3, \"z\": int 4}}",
+   "cfn-flip": "{\"b\": {\"x\": int 1, \"y\": int 2}, \"c\": {\"x\": int 1, \"y\": int 3, \"z\": int 4}}",
+   "remarshal": "{\"b\": {\"x\": int 1, \"y\": int 2}, \"c\": {\"x\": int 1, \"y\": int 3, \"z\": int 4}}",
+   "yamale": "{\"b\": {\"x\": int 1, \"y\": int 2}, \"c\": {\"x\": int 1, \"y\": int 3, \"z\": int 4}}",
+   "yamale -p ruamel": "{\"b\": {\"x\": int 1, \"y\": int 2}, \"c\": {\"x\": int 1, \"y\": int 3, \"z\": int 4}}"
+  },
+  "да и нет": {
+   "вход": "a: yes\nb: No\nc: on\nd: OFF\ne: y\nf: n\ng: true\nh: False\n",
+   "shyaml": "{\"a\": True, \"b\": False, \"c\": True, \"d\": False, \"e\": \"y\", \"f\": \"n\", \"g\": True, \"h\": False}",
+   "cfn-flip": "{\"a\": True, \"b\": False, \"c\": True, \"d\": False, \"e\": \"y\", \"f\": \"n\", \"g\": True, \"h\": False}",
+   "remarshal": "{\"a\": True, \"b\": False, \"c\": True, \"d\": False, \"e\": \"y\", \"f\": \"n\", \"g\": True, \"h\": False}",
+   "yamale": "{\"a\": True, \"b\": False, \"c\": True, \"d\": False, \"e\": \"y\", \"f\": \"n\", \"g\": True, \"h\": False}",
+   "yamale -p ruamel": "{\"a\": \"yes\", \"b\": \"No\", \"c\": \"on\", \"d\": \"OFF\", \"e\": \"y\", \"f\": \"n\", \"g\": True, \"h\": False}"
+  },
+  "восьмеричное 1.1": {
+   "вход": "a: 010\nb: 0777\nc: 08\n",
+   "shyaml": "{\"a\": int 8, \"b\": int 511, \"c\": \"08\"}",
+   "cfn-flip": "{\"a\": int 8, \"b\": int 511, \"c\": \"08\"}",
+   "remarshal": "{\"a\": int 8, \"b\": int 511, \"c\": \"08\"}",
+   "yamale": "{\"a\": int 8, \"b\": int 511, \"c\": \"08\"}",
+   "yamale -p ruamel": "{\"a\": int 10, \"b\": int 777, \"c\": int 8}"
+  },
+  "восьмеричное 1.2": {
+   "вход": "a: 0o10\nb: 0o777\n",
+   "shyaml": "{\"a\": \"0o10\", \"b\": \"0o777\"}",
+   "cfn-flip": "{\"a\": \"0o10\", \"b\": \"0o777\"}",
+   "remarshal": "{\"a\": \"0o10\", \"b\": \"0o777\"}",
+   "yamale": "{\"a\": \"0o10\", \"b\": \"0o777\"}",
+   "yamale -p ruamel": "{\"a\": int 8, \"b\": int 511}"
+  },
+  "шестнадцатеричное и двоичное": {
+   "вход": "a: 0x1F\nb: 0b101\n",
+   "shyaml": "{\"a\": int 31, \"b\": int 5}",
+   "cfn-flip": "{\"a\": int 31, \"b\": int 5}",
+   "remarshal": "{\"a\": int 31, \"b\": int 5}",
+   "yamale": "{\"a\": int 31, \"b\": int 5}",
+   "yamale -p ruamel": "{\"a\": int 31, \"b\": int 5}"
+  },
+  "подчёркивание в числе": {
+   "вход": "a: 1_000\nb: 1_000.5\n",
+   "shyaml": "{\"a\": int 1000, \"b\": float 1000.5}",
+   "cfn-flip": "{\"a\": int 1000, \"b\": float 1000.5}",
+   "remarshal": "{\"a\": int 1000, \"b\": float 1000.5}",
+   "yamale": "{\"a\": int 1000, \"b\": float 1000.5}",
+   "yamale -p ruamel": "{\"a\": int 1000, \"b\": float 1000.5}"
+  },
+  "шестидесятеричное": {
+   "вход": "a: 1:30\nb: 12:30:45\nc: 1:30.5\n",
+   "shyaml": "{\"a\": int 90, \"b\": int 45045, \"c\": float 90.5}",
+   "cfn-flip": "{\"a\": int 90, \"b\": int 45045, \"c\": float 90.5}",
+   "remarshal": "{\"a\": int 90, \"b\": int 45045, \"c\": float 90.5}",
+   "yamale": "{\"a\": int 90, \"b\": int 45045, \"c\": float 90.5}",
+   "yamale -p ruamel": "{\"a\": \"1:30\", \"b\": \"12:30:45\", \"c\": \"1:30.5\"}"
+  },
+  "дробные": {
+   "вход": "a: 1.5\nb: 1e3\nc: 1.5e3\nd: 1.5e+3\ne: .5\nf: 1.\ng: .inf\nh: -.inf\ni: .nan\n",
+   "shyaml": "{\"a\": float 1.5, \"b\": \"1e3\", \"c\": \"1.5e3\", \"d\": float 1500.0, \"e\": float 0.5, \"f\": float 1.0, \"g\": float inf, \"h\": float -inf, \"i\": float nan}",
+   "cfn-flip": "{\"a\": float 1.5, \"b\": \"1e3\", \"c\": \"1.5e3\", \"d\": float 1500.0, \"e\": float 0.5, \"f\": float 1.0, \"g\": float inf, \"h\": float -inf, \"i\": float nan}",
+   "remarshal": "{\"a\": float 1.5, \"b\": \"1e3\", \"c\": \"1.5e3\", \"d\": float 1500.0, \"e\": float 0.5, \"f\": float 1.0, \"g\": float inf, \"h\": float -inf, \"i\": float nan}",
+   "yamale": "{\"a\": float 1.5, \"b\": \"1e3\", \"c\": \"1.5e3\", \"d\": float 1500.0, \"e\": float 0.5, \"f\": float 1.0, \"g\": float inf, \"h\": float -inf, \"i\": float nan}",
+   "yamale -p ruamel": "{\"a\": float 1.5, \"b\": float 1000.0, \"c\": float 1500.0, \"d\": float 1500.0, \"e\": float 0.5, \"f\": float 1.0, \"g\": float inf, \"h\": float -inf, \"i\": float nan}"
+  },
+  "целые": {
+   "вход": "a: 0\nb: -7\nc: +7\nd: 12345678901234567890\n",
+   "shyaml": "{\"a\": int 0, \"b\": int -7, \"c\": int 7, \"d\": int 12345678901234567890}",
+   "cfn-flip": "{\"a\": int 0, \"b\": int -7, \"c\": int 7, \"d\": int 12345678901234567890}",
+   "remarshal": "{\"a\": int 0, \"b\": int -7, \"c\": int 7, \"d\": int 12345678901234567890}",
+   "yamale": "{\"a\": int 0, \"b\": int -7, \"c\": int 7, \"d\": int 12345678901234567890}",
+   "yamale -p ruamel": "{\"a\": int 0, \"b\": int -7, \"c\": int 7, \"d\": int 12345678901234567890}"
+  },
+  "пустое значение": {
+   "вход": "a:\nb: ~\nc: null\nd: Null\ne: NULL\nf: \"\"\n",
+   "shyaml": "{\"a\": None, \"b\": None, \"c\": None, \"d\": None, \"e\": None, \"f\": \"\"}",
+   "cfn-flip": "{\"a\": None, \"b\": None, \"c\": None, \"d\": None, \"e\": None, \"f\": \"\"}",
+   "remarshal": "{\"a\": None, \"b\": None, \"c\": None, \"d\": None, \"e\": None, \"f\": \"\"}",
+   "yamale": "{\"a\": None, \"b\": None, \"c\": None, \"d\": None, \"e\": None, \"f\": \"\"}",
+   "yamale -p ruamel": "{\"a\": None, \"b\": None, \"c\": None, \"d\": None, \"e\": None, \"f\": \"\"}"
+  },
+  "дата": {
+   "вход": "a: 2020-01-02\n",
+   "shyaml": "{\"a\": date 2020-01-02}",
+   "cfn-flip": "{\"a\": date 2020-01-02}",
+   "remarshal": "{\"a\": date 2020-01-02}",
+   "yamale": "{\"a\": date 2020-01-02}",
+   "yamale -p ruamel": "{\"a\": date 2020-01-02}"
+  },
+  "дата и время": {
+   "вход": "a: 2020-01-02T03:04:05Z\nb: 2020-01-02 03:04:05.5 +02:00\nc: 2020-01-02 03:04:05\n",
+   "shyaml": "{\"a\": datetime 2020-01-02T03:04:05+00:00, \"b\": datetime 2020-01-02T03:04:05.500000+02:00, \"c\": datetime 2020-01-02T03:04:05}",
+   "cfn-flip": "{\"a\": datetime 2020-01-02T03:04:05+00:00, \"b\": datetime 2020-01-02T03:04:05.500000+02:00, \"c\": datetime 2020-01-02T03:04:05}",
+   "remarshal": "{\"a\": datetime 2020-01-02T03:04:05+00:00, \"b\": datetime 2020-01-02T03:04:05.500000+02:00, \"c\": datetime 2020-01-02T03:04:05}",
+   "yamale": "{\"a\": datetime 2020-01-02T03:04:05+00:00, \"b\": datetime 2020-01-02T03:04:05.500000+02:00, \"c\": datetime 2020-01-02T03:04:05}",
+   "yamale -p ruamel": "{\"a\": datetime 2020-01-02T03:04:05+00:00, \"b\": datetime 2020-01-02T03:04:05.500000+02:00, \"c\": datetime 2020-01-02T03:04:05}"
+  },
+  "повтор ключа": {
+   "вход": "a: 1\nb: 2\na: 3\n",
+   "shyaml": "{\"a\": int 3, \"b\": int 2}",
+   "cfn-flip": "{\"a\": int 3, \"b\": int 2}",
+   "remarshal": "{\"a\": int 3, \"b\": int 2}",
+   "yamale": "{\"a\": int 3, \"b\": int 2}",
+   "yamale -p ruamel": "ОТКАЗ: DuplicateKeyError: while constructing a mapping in \"<file>\", line 1, column 1 found duplicate key \"a\" with value \"3\" (original value: \"1\") in \"<file>\", line 3,"
+  },
+  "повтор ключа внутри": {
+   "вход": "x:\n  a: 1\n  a: 2\n",
+   "shyaml": "{\"x\": {\"a\": int 2}}",
+   "cfn-flip": "{\"x\": {\"a\": int 2}}",
+   "remarshal": "{\"x\": {\"a\": int 2}}",
+   "yamale": "{\"x\": {\"a\": int 2}}",
+   "yamale -p ruamel": "ОТКАЗ: DuplicateKeyError: while constructing a mapping in \"<file>\", line 2, column 3 found duplicate key \"a\" with value \"2\" (original value: \"1\") in \"<file>\", line 3,"
+  },
+  "своя метка у слова": {
+   "вход": "a: !foo bar\n",
+   "shyaml": "{\"a\": <!foo>\"bar\"}",
+   "cfn-flip": "{\"a\": {\"Fn::foo\": \"bar\"}}",
+   "remarshal": "{\"a\": <!foo>\"bar\"}",
+   "yamale": "{\"a\": \"bar\"}",
+   "yamale -p ruamel": "ОТКАЗ: ConstructorError: could not determine a constructor for the tag '!foo' in \"<file>\", line 1, column 4"
+  },
+  "своя метка у списка": {
+   "вход": "a: !foo [1, 2]\n",
+   "shyaml": "{\"a\": <!foo>[int 1, int 2]}",
+   "cfn-flip": "{\"a\": {\"Fn::foo\": [int 1, int 2]}}",
+   "remarshal": "{\"a\": <!foo>[int 1, int 2]}",
+   "yamale": "{\"a\": [int 1, int 2]}",
+   "yamale -p ruamel": "ОТКАЗ: ConstructorError: could not determine a constructor for the tag '!foo' in \"<file>\", line 1, column 4"
+  },
+  "своя метка у словаря": {
+   "вход": "a: !foo {x: 1}\n",
+   "shyaml": "{\"a\": <!foo>{\"x\": int 1}}",
+   "cfn-flip": "{\"a\": {\"Fn::foo\": {\"x\": int 1}}}",
+   "remarshal": "{\"a\": <!foo>{\"x\": int 1}}",
+   "yamale": "{\"a\": {\"x\": int 1}}",
+   "yamale -p ruamel": "ОТКАЗ: ConstructorError: could not determine a constructor for the tag '!foo' in \"<file>\", line 1, column 4"
+  },
+  "метка Ref": {
+   "вход": "a: !Ref bar\nb: !GetAtt x.y\nc: !Sub \"z\"\n",
+   "shyaml": "{\"a\": <!Ref>\"bar\", \"b\": <!GetAtt>\"x.y\", \"c\": <!Sub>\"z\"}",
+   "cfn-flip": "{\"a\": {\"Ref\": \"bar\"}, \"b\": {\"Fn::GetAtt\": [\"x\", \"y\"]}, \"c\": {\"Fn::Sub\": \"z\"}}",
+   "remarshal": "{\"a\": <!Ref>\"bar\", \"b\": <!GetAtt>\"x.y\", \"c\": <!Sub>\"z\"}",
+   "yamale": "{\"a\": \"bar\", \"b\": \"x.y\", \"c\": \"z\"}",
+   "yamale -p ruamel": "ОТКАЗ: ConstructorError: could not determine a constructor for the tag '!Ref' in \"<file>\", line 1, column 4"
+  },
+  "полная метка": {
+   "вход": "a: !<tag:example.com,2020:t> 1\n",
+   "shyaml": "{\"a\": <tag:example.com,2020:t>\"1\"}",
+   "cfn-flip": "ОТКАЗ: ConstructorError: could not determine a constructor for the tag 'tag:example.com,2020:t' in \"<unicode string>\", line 1, column 4",
+   "remarshal": "{\"a\": <tag:example.com,2020:t>\"1\"}",
+   "yamale": "{\"a\": \"1\"}",
+   "yamale -p ruamel": "ОТКАЗ: ConstructorError: could not determine a constructor for the tag 'tag:example.com,2020:t' in \"<file>\", line 1, column 4"
+  },
+  "метка через ручку": {
+   "вход": "%TAG !e! tag:example.com,2020:\n---\na: !e!t 1\n",
+   "shyaml": "{\"a\": <tag:example.com,2020:t>\"1\"}",
+   "cfn-flip": "ОТКАЗ: ConstructorError: could not determine a constructor for the tag 'tag:example.com,2020:t' in \"<unicode string>\", line 3, column 4",
+   "remarshal": "{\"a\": <tag:example.com,2020:t>\"1\"}",
+   "yamale": "{\"a\": \"1\"}",
+   "yamale -p ruamel": "ОТКАЗ: ConstructorError: could not determine a constructor for the tag 'tag:example.com,2020:t' in \"<file>\", line 3, column 4"
+  },
+  "метки языка": {
+   "вход": "a: !!str 12\nb: !!int \"3\"\nc: !!float 1\nd: !!bool \"yes\"\n",
+   "shyaml": "{\"a\": \"12\", \"b\": int 3, \"c\": float 1.0, \"d\": True}",
+   "cfn-flip": "{\"a\": \"12\", \"b\": int 3, \"c\": float 1.0, \"d\": True}",
+   "remarshal": "{\"a\": \"12\", \"b\": int 3, \"c\": float 1.0, \"d\": True}",
+   "yamale": "{\"a\": \"12\", \"b\": int 3, \"c\": float 1.0, \"d\": True}",
+   "yamale -p ruamel": "{\"a\": \"12\", \"b\": int 3, \"c\": float 1.0, \"d\": True}"
+  },
+  "двоичные": {
+   "вход": "a: !!binary aGVsbG8=\n",
+   "shyaml": "{\"a\": b'hello'}",
+   "cfn-flip": "{\"a\": b'hello'}",
+   "remarshal": "{\"a\": b'hello'}",
+   "yamale": "{\"a\": b'hello'}",
+   "yamale -p ruamel": "{\"a\": b'hello'}"
+  },
+  "множество": {
+   "вход": "a: !!set {x, y}\n",
+   "shyaml": "{\"a\": set{\"x\", \"y\"}}",
+   "cfn-flip": "{\"a\": set{\"x\", \"y\"}}",
+   "remarshal": "{\"a\": set{\"x\", \"y\"}}",
+   "yamale": "{\"a\": set{\"x\", \"y\"}}",
+   "yamale -p ruamel": "{\"a\": set{\"x\", \"y\"}}"
+  },
+  "упорядоченный словарь": {
+   "вход": "a: !!omap [x: 1, y: 2]\n",
+   "shyaml": "{\"a\": [(\"x\", int 1), (\"y\", int 2)]}",
+   "cfn-flip": "{\"a\": [(\"x\", int 1), (\"y\", int 2)]}",
+   "remarshal": "{\"a\": [(\"x\", int 1), (\"y\", int 2)]}",
+   "yamale": "{\"a\": [(\"x\", int 1), (\"y\", int 2)]}",
+   "yamale -p ruamel": "{\"a\": {\"x\": int 1, \"y\": int 2}}"
+  },
+  "пары": {
+   "вход": "a: !!pairs [x: 1, x: 2]\n",
+   "shyaml": "{\"a\": [(\"x\", int 1), (\"x\", int 2)]}",
+   "cfn-flip": "{\"a\": [(\"x\", int 1), (\"x\", int 2)]}",
+   "remarshal": "{\"a\": [(\"x\", int 1), (\"x\", int 2)]}",
+   "yamale": "{\"a\": [(\"x\", int 1), (\"x\", int 2)]}",
+   "yamale -p ruamel": "{\"a\": [(\"x\", int 1), (\"x\", int 2)]}"
+  },
+  "метка Python": {
+   "вход": "a: !!python/tuple [1, 2]\n",
+   "shyaml": "{\"a\": <tag:yaml.org,2002:python/tuple>[int 1, int 2]}",
+   "cfn-flip": "ОТКАЗ: ConstructorError: could not determine a constructor for the tag 'tag:yaml.org,2002:python/tuple' in \"<unicode string>\", line 1, column 4",
+   "remarshal": "{\"a\": <tag:yaml.org,2002:python/tuple>[int 1, int 2]}",
+   "yamale": "{\"a\": [int 1, int 2]}",
+   "yamale -p ruamel": "ОТКАЗ: ConstructorError: could not determine a constructor for the tag 'tag:yaml.org,2002:python/tuple' in \"<file>\", line 1, column 4"
+  },
+  "два документа": {
+   "вход": "a: 1\n---\nb: 2\n",
+   "shyaml": "{\"a\": int 1} --- {\"b\": int 2}",
+   "cfn-flip": "ОТКАЗ: ComposerError: expected a single document in the stream in \"<unicode string>\", line 1, column 1 but found another document in \"<unicode string>\", line 2, c",
+   "remarshal": "ОТКАЗ: ValueError: Cannot parse as YAML (but found another document)",
+   "yamale": "{\"a\": int 1} --- {\"b\": int 2}",
+   "yamale -p ruamel": "{\"a\": int 1} --- {\"b\": int 2}"
+  },
+  "документ с концом": {
+   "вход": "---\na: 1\n...\n",
+   "shyaml": "{\"a\": int 1}",
+   "cfn-flip": "{\"a\": int 1}",
+   "remarshal": "{\"a\": int 1}",
+   "yamale": "{\"a\": int 1}",
+   "yamale -p ruamel": "{\"a\": int 1}"
+  },
+  "пустой вход": {
+   "вход": "",
+   "shyaml": "(нет документов)",
+   "cfn-flip": "None",
+   "remarshal": "None",
+   "yamale": "(нет документов)",
+   "yamale -p ruamel": "(нет документов)"
+  },
+  "только примечание": {
+   "вход": "# x\n",
+   "shyaml": "(нет документов)",
+   "cfn-flip": "None",
+   "remarshal": "None",
+   "yamale": "(нет документов)",
+   "yamale -p ruamel": "(нет документов)"
+  },
+  "пустой документ": {
+   "вход": "---\n",
+   "shyaml": "None",
+   "cfn-flip": "None",
+   "remarshal": "None",
+   "yamale": "None",
+   "yamale -p ruamel": "None"
+  },
+  "null целиком": {
+   "вход": "null\n",
+   "shyaml": "None",
+   "cfn-flip": "None",
+   "remarshal": "None",
+   "yamale": "None",
+   "yamale -p ruamel": "None"
+  },
+  "слово целиком": {
+   "вход": "hello\n",
+   "shyaml": "\"hello\"",
+   "cfn-flip": "\"hello\"",
+   "remarshal": "\"hello\"",
+   "yamale": "\"hello\"",
+   "yamale -p ruamel": "\"hello\""
+  },
+  "список целиком": {
+   "вход": "- 1\n- 2\n",
+   "shyaml": "[int 1, int 2]",
+   "cfn-flip": "[int 1, int 2]",
+   "remarshal": "[int 1, int 2]",
+   "yamale": "[int 1, int 2]",
+   "yamale -p ruamel": "[int 1, int 2]"
+  },
+  "ключ число": {
+   "вход": "1: a\n1.5: b\n",
+   "shyaml": "{int 1: \"a\", float 1.5: \"b\"}",
+   "cfn-flip": "{int 1: \"a\", float 1.5: \"b\"}",
+   "remarshal": "{int 1: \"a\", float 1.5: \"b\"}",
+   "yamale": "{int 1: \"a\", float 1.5: \"b\"}",
+   "yamale -p ruamel": "{int 1: \"a\", float 1.5: \"b\"}"
+  },
+  "ключ да": {
+   "вход": "yes: a\ntrue: b\n",
+   "shyaml": "{True: \"b\"}",
+   "cfn-flip": "{True: \"b\"}",
+   "remarshal": "{True: \"b\"}",
+   "yamale": "{True: \"b\"}",
+   "yamale -p ruamel": "{\"yes\": \"a\", True: \"b\"}"
+  },
+  "ключ пустой": {
+   "вход": "~: a\n",
+   "shyaml": "{None: \"a\"}",
+   "cfn-flip": "{None: \"a\"}",
+   "remarshal": "{None: \"a\"}",
+   "yamale": "{None: \"a\"}",
+   "yamale -p ruamel": "{None: \"a\"}"
+  },
+  "ключ дата": {
+   "вход": "2020-01-01: a\n",
+   "shyaml": "{date 2020-01-01: \"a\"}",
+   "cfn-flip": "{date 2020-01-01: \"a\"}",
+   "remarshal": "{date 2020-01-01: \"a\"}",
+   "yamale": "{date 2020-01-01: \"a\"}",
+   "yamale -p ruamel": "{date 2020-01-01: \"a\"}"
+  },
+  "ключ список": {
+   "вход": "? [1, 2]\n: x\n",
+   "shyaml": "ОТКАЗ: TypeError: unhashable type: 'list'",
+   "cfn-flip": "ОТКАЗ: TypeError: unhashable type: 'list'",
+   "remarshal": "ОТКАЗ: ValueError: Cannot parse as YAML (found unhashable key)",
+   "yamale": "ОТКАЗ: ConstructorError: while constructing a mapping in \"<file>\", line 1, column 1 found unhashable key in \"<file>\", line 1, column 3",
+   "yamale -p ruamel": "{(int 1, int 2): \"x\"}"
+  },
+  "ключ словарь": {
+   "вход": "? {a: 1}\n: x\n",
+   "shyaml": "ОТКАЗ: TypeError: unhashable type: 'MyOrderedDict'",
+   "cfn-flip": "ОТКАЗ: TypeError: unhashable type: 'ODict'",
+   "remarshal": "ОТКАЗ: ValueError: Cannot parse as YAML (found unhashable key)",
+   "yamale": "ОТКАЗ: ConstructorError: while constructing a mapping in \"<file>\", line 1, column 1 found unhashable key in \"<file>\", line 1, column 3",
+   "yamale -p ruamel": "ОТКАЗ: ConstructorError: while constructing a mapping in \"<file>\", line 1, column 1 found unhashable key in \"<file>\", line 1, column 3"
+  },
+  "порядок ключей": {
+   "вход": "b: 1\na: 2\nc: 3\n",
+   "shyaml": "{\"b\": int 1, \"a\": int 2, \"c\": int 3}",
+   "cfn-flip": "{\"b\": int 1, \"a\": int 2, \"c\": int 3}",
+   "remarshal": "{\"b\": int 1, \"a\": int 2, \"c\": int 3}",
+   "yamale": "{\"b\": int 1, \"a\": int 2, \"c\": int 3}",
+   "yamale -p ruamel": "{\"b\": int 1, \"a\": int 2, \"c\": int 3}"
+  },
+  "ссылка": {
+   "вход": "a: &x [1, 2]\nb: *x\n",
+   "shyaml": "{\"a\": [int 1, int 2], \"b\": [int 1, int 2]}",
+   "cfn-flip": "{\"a\": [int 1, int 2], \"b\": [int 1, int 2]}",
+   "remarshal": "{\"a\": [int 1, int 2], \"b\": [int 1, int 2]}",
+   "yamale": "{\"a\": [int 1, int 2], \"b\": [int 1, int 2]}",
+   "yamale -p ruamel": "{\"a\": [int 1, int 2], \"b\": [int 1, int 2]}"
+  },
+  "ссылка на себя": {
+   "вход": "a: &x [1, *x]\n",
+   "shyaml": "{\"a\": [int 1, <сам в себе>]}",
+   "cfn-flip": "{\"a\": [int 1, <сам в себе>]}",
+   "remarshal": "{\"a\": [int 1, <сам в себе>]}",
+   "yamale": "{\"a\": [int 1, <сам в себе>]}",
+   "yamale -p ruamel": "{\"a\": [int 1, <сам в себе>]}"
+  },
+  "неизвестная ссылка": {
+   "вход": "a: *x\n",
+   "shyaml": "ОТКАЗ: ComposerError: found undefined alias in \"<file>\", line 1, column 4",
+   "cfn-flip": "ОТКАЗ: ComposerError: found undefined alias in \"<unicode string>\", line 1, column 4",
+   "remarshal": "ОТКАЗ: ValueError: Cannot parse as YAML (found undefined alias)",
+   "yamale": "ОТКАЗ: ComposerError: found undefined alias in \"<file>\", line 1, column 4",
+   "yamale -p ruamel": "ОТКАЗ: ComposerError: found undefined alias 'x' in \"<file>\", line 1, column 4"
+  },
+  "знак равенства": {
+   "вход": "a: =\n",
+   "shyaml": "{\"a\": <tag:yaml.org,2002:value>\"=\"}",
+   "cfn-flip": "ОТКАЗ: ConstructorError: could not determine a constructor for the tag 'tag:yaml.org,2002:value' in \"<unicode string>\", line 1, column 4",
+   "remarshal": "{\"a\": <tag:yaml.org,2002:value>\"=\"}",
+   "yamale": "{\"a\": \"=\"}",
+   "yamale -p ruamel": "ОТКАЗ: ConstructorError: could not determine a constructor for the tag 'tag:yaml.org,2002:value' in \"<file>\", line 1, column 4"
+  },
+  "метка порядка байтов": {
+   "вход": "﻿a: 1\n",
+   "shyaml": "{\"a\": int 1}",
+   "cfn-flip": "{\"a\": int 1}",
+   "remarshal": "{\"a\": int 1}",
+   "yamale": "{\"a\": int 1}",
+   "yamale -p ruamel": "{\"a\": int 1}"
+  },
+  "не ASCII": {
+   "вход": "a: \"é ü 😀\"\nб: в\n",
+   "shyaml": "{\"a\": \"é ü 😀\", \"б\": \"в\"}",
+   "cfn-flip": "{\"a\": \"é ü 😀\", \"б\": \"в\"}",
+   "remarshal": "{\"a\": \"é ü 😀\", \"б\": \"в\"}",
+   "yamale": "{\"a\": \"é ü 😀\", \"б\": \"в\"}",
+   "yamale -p ruamel": "{\"a\": \"é ü 😀\", \"б\": \"в\"}"
+  },
+  "табуляция": {
+   "вход": "a:\n\t- 1\n",
+   "shyaml": "ОТКАЗ: ScannerError: while scanning for the next token found character that cannot start any token in \"<file>\", line 2, column 1",
+   "cfn-flip": "ОТКАЗ: ScannerError: while scanning for the next token found character that cannot start any token in \"<unicode string>\", line 2, column 1",
+   "remarshal": "ОТКАЗ: ValueError: Cannot parse as YAML (found character that cannot start any token)",
+   "yamale": "ОТКАЗ: ScannerError: while scanning for the next token found character that cannot start any token in \"<file>\", line 2, column 1",
+   "yamale -p ruamel": "ОТКАЗ: ScannerError: while scanning for the next token found character '\\t' that cannot start any token in \"<file>\", line 2, column 1"
+  },
+  "обрыв": {
+   "вход": "a: [1, 2\n",
+   "shyaml": "ОТКАЗ: ParserError: while parsing a flow sequence in \"<file>\", line 1, column 4 did not find expected ',' or ']' in \"<file>\", line 2, column 1",
+   "cfn-flip": "ОТКАЗ: ParserError: while parsing a flow sequence in \"<unicode string>\", line 1, column 4 did not find expected ',' or ']' in \"<unicode string>\", line 2, column",
+   "remarshal": "ОТКАЗ: ValueError: Cannot parse as YAML (did not find expected ',' or ']')",
+   "yamale": "ОТКАЗ: ParserError: while parsing a flow sequence in \"<file>\", line 1, column 4 did not find expected ',' or ']' in \"<file>\", line 2, column 1",
+   "yamale -p ruamel": "ОТКАЗ: ParserError: while parsing a flow sequence in \"<file>\", line 1, column 4 expected ',' or ']', but got '<stream end>' in \"<file>\", line 2, column 1"
+  },
+  "знак процента": {
+   "вход": "a: %x\n",
+   "shyaml": "ОТКАЗ: ScannerError: while scanning for the next token found character that cannot start any token in \"<file>\", line 1, column 4",
+   "cfn-flip": "ОТКАЗ: ScannerError: while scanning for the next token found character that cannot start any token in \"<unicode string>\", line 1, column 4",
+   "remarshal": "ОТКАЗ: ValueError: Cannot parse as YAML (found character that cannot start any token)",
+   "yamale": "ОТКАЗ: ScannerError: while scanning for the next token found character that cannot start any token in \"<file>\", line 1, column 4",
+   "yamale -p ruamel": "ОТКАЗ: ScannerError: while scanning for the next token found character '%' that cannot start any token in \"<file>\", line 1, column 4"
+  },
+  "двоеточие внутри": {
+   "вход": "a: b: c\n",
+   "shyaml": "ОТКАЗ: ScannerError: mapping values are not allowed in this context in \"<file>\", line 1, column 5",
+   "cfn-flip": "ОТКАЗ: ScannerError: mapping values are not allowed in this context in \"<unicode string>\", line 1, column 5",
+   "remarshal": "ОТКАЗ: ValueError: Cannot parse as YAML (mapping values are not allowed in this context)",
+   "yamale": "ОТКАЗ: ScannerError: mapping values are not allowed in this context in \"<file>\", line 1, column 5",
+   "yamale -p ruamel": "ОТКАЗ: ScannerError: mapping values are not allowed here in \"<file>\", line 1, column 5"
+  },
+  "управляющий знак": {
+   "вход": "a: \"\\x01\"\nb: x\u0001y\n",
+   "shyaml": "ОТКАЗ: ReaderError: unacceptable character #x0001: control characters are not allowed in \"<file>\", position 14",
+   "cfn-flip": "ОТКАЗ: ReaderError: unacceptable character #x0001: control characters are not allowed in \"<unicode string>\", position 14",
+   "remarshal": "ОТКАЗ: ValueError: Cannot parse as YAML (unacceptable character #x0001: control characters are not allowed in \"<byte string>\", position 14)",
+   "yamale": "ОТКАЗ: ReaderError: unacceptable character #x0001: control characters are not allowed in \"<file>\", position 14",
+   "yamale -p ruamel": "ОТКАЗ: ReaderError: unacceptable character #x0001: special characters are not allowed in \"<file>\", position 14"
+  },
+  "указание 1.1": {
+   "вход": "%YAML 1.1\n---\na: yes\nb: 010\n",
+   "shyaml": "{\"a\": True, \"b\": int 8}",
+   "cfn-flip": "{\"a\": True, \"b\": int 8}",
+   "remarshal": "{\"a\": True, \"b\": int 8}",
+   "yamale": "{\"a\": True, \"b\": int 8}",
+   "yamale -p ruamel": "{\"a\": True, \"b\": int 8}"
+  },
+  "указание 1.2": {
+   "вход": "%YAML 1.2\n---\na: yes\nb: 010\n",
+   "shyaml": "{\"a\": True, \"b\": int 8}",
+   "cfn-flip": "{\"a\": True, \"b\": int 8}",
+   "remarshal": "{\"a\": True, \"b\": int 8}",
+   "yamale": "{\"a\": True, \"b\": int 8}",
+   "yamale -p ruamel": "{\"a\": \"yes\", \"b\": int 10}"
+  },
+  "блок строк": {
+   "вход": "a: |\n  x\n  y\nb: >\n  x\n  y\nc: |-\n  z\n",
+   "shyaml": "{\"a\": \"x\\ny\\n\", \"b\": \"x y\\n\", \"c\": \"z\"}",
+   "cfn-flip": "{\"a\": \"x\\ny\\n\", \"b\": \"x y\\n\", \"c\": \"z\"}",
+   "remarshal": "{\"a\": \"x\\ny\\n\", \"b\": \"x y\\n\", \"c\": \"z\"}",
+   "yamale": "{\"a\": \"x\\ny\\n\", \"b\": \"x y\\n\", \"c\": \"z\"}",
+   "yamale -p ruamel": "{\"a\": \"x\\ny\\n\", \"b\": \"x y\\n\", \"c\": \"z\"}"
+  },
+  "JSON как YAML": {
+   "вход": "{\"a\": [1, 2.0, true, null], \"b\": {\"c\": \"d\"}}\n",
+   "shyaml": "{\"a\": [int 1, float 2.0, True, None], \"b\": {\"c\": \"d\"}}",
+   "cfn-flip": "{\"a\": [int 1, float 2.0, True, None], \"b\": {\"c\": \"d\"}}",
+   "remarshal": "{\"a\": [int 1, float 2.0, True, None], \"b\": {\"c\": \"d\"}}",
+   "yamale": "{\"a\": [int 1, float 2.0, True, None], \"b\": {\"c\": \"d\"}}",
+   "yamale -p ruamel": "{\"a\": [int 1, float 2.0, True, None], \"b\": {\"c\": \"d\"}}"
+  },
+  "JSON с табуляцией": {
+   "вход": "{\n\t\"a\": 1\n}\n",
+   "shyaml": "{\"a\": int 1}",
+   "cfn-flip": "{\"a\": int 1}",
+   "remarshal": "{\"a\": int 1}",
+   "yamale": "{\"a\": int 1}",
+   "yamale -p ruamel": "{\"a\": int 1}"
+  },
+  "JSON с повтором": {
+   "вход": "{\"a\": 1, \"a\": 2}\n",
+   "shyaml": "{\"a\": int 2}",
+   "cfn-flip": "{\"a\": int 2}",
+   "remarshal": "{\"a\": int 2}",
+   "yamale": "{\"a\": int 2}",
+   "yamale -p ruamel": "ОТКАЗ: DuplicateKeyError: while constructing a mapping in \"<file>\", line 1, column 1 found duplicate key \"a\" with value \"2\" (original value: \"1\") in \"<file>\", line 1,"
+  },
+  "JSON с датой": {
+   "вход": "{\"a\": \"2020-01-01\"}\n",
+   "shyaml": "{\"a\": \"2020-01-01\"}",
+   "cfn-flip": "{\"a\": \"2020-01-01\"}",
+   "remarshal": "{\"a\": \"2020-01-01\"}",
+   "yamale": "{\"a\": \"2020-01-01\"}",
+   "yamale -p ruamel": "{\"a\": \"2020-01-01\"}"
+  },
+  "JSON с NaN": {
+   "вход": "{\"a\": NaN}\n",
+   "shyaml": "{\"a\": \"NaN\"}",
+   "cfn-flip": "{\"a\": \"NaN\"}",
+   "remarshal": "{\"a\": \"NaN\"}",
+   "yamale": "{\"a\": \"NaN\"}",
+   "yamale -p ruamel": "{\"a\": \"NaN\"}"
+  }
+ },
+ "запись YAML": {
+  "слова": {
+   "shyaml": {
+    "код": 0,
+    "вывод": "a: x\nb: ''\nc: 'yes'\nd: 'null'\ne: '12'\nf: '1.5'\ng: 'a: b'\nh: '# x'\ni: '- x'\nj: it's\nk: say \"x\"\nl: ' x '\nm: '0123'\nn: 'true'\no: '2020-01-01'\np: '*x'\nq: '1:30'\nr: '010'\ns: 0o10\nt: 'on'\nu: '~'\nv: '='\nw: '<<'\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "a: x\nb: ''\nc: 'yes'\nd: 'null'\ne: '12'\nf: '1.5'\ng: 'a: b'\nh: '# x'\ni: '- x'\nj: it's\nk: say \"x\"\nl: ' x '\nm: '0123'\nn: 'true'\no: '2020-01-01'\np: '*x'\nq: '1:30'\nr: '010'\ns: '0o10'\nt: 'on'\nu: '~'\nv: '='\nw: '<<'\n",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "a: x\nb: ''\nc: 'yes'\nd: 'null'\ne: '12'\nf: '1.5'\ng: 'a: b'\nh: '# x'\ni: '- x'\nj: it's\nk: say \"x\"\nl: ' x '\nm: '0123'\nn: 'true'\no: '2020-01-01'\np: '*x'\nq: '1:30'\nr: '010'\ns: 0o10\nt: 'on'\nu: '~'\nv: '='\nw: '<<'\n",
+    "ошибка": ""
+   }
+  },
+  "не ASCII": {
+   "shyaml": {
+    "код": 0,
+    "вывод": "a: é ü\nb: 😀\nимя: в\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "a: é ü\nb: 😀\nимя: в\n",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "a: é ü\nb: 😀\nимя: в\n",
+    "ошибка": ""
+   }
+  },
+  "строки": {
+   "shyaml": {
+    "код": 0,
+    "вывод": "a: \"x\\ny\"\nb: \"x\\ny\\n\"\nc: \"x\\n\\n\"\nd: \"\\nx\"\ne: \" x\\ny\"\nf: \"a\\tb\"\ng: \"a\\r\\nb\"\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "a: \"x\\ny\"\nb: \"x\\ny\\n\"\nc: \"x\\n\\n\"\nd: \"\\nx\"\ne: \" x\\ny\"\nf: \"a\\tb\"\ng: \"a\\r\\nb\"\n",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "a: \"x\\ny\"\nb: \"x\\ny\\n\"\nc: \"x\\n\\n\"\nd: \"\\nx\"\ne: \" x\\ny\"\nf: \"a\\tb\"\ng: \"a\\r\\nb\"\n",
+    "ошибка": ""
+   }
+  },
+  "длинная строка": {
+   "shyaml": {
+    "код": 0,
+    "вывод": "a: word word word word word word word word word word word word word word word word\n  word word word word word word word word word word word word word word end\nb: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nc: word word word word word word word word word word word word word word word word\n  word word word word word word word word word word word word word word word word\n  word word word word word word word word word word word word word word word word\n  word word word word word word word word word word word word end\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "a: word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end\nb: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nc: >-\n  word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word\n  word word word word word word word word word word word word word word word word word word word word end\n",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "a: word word word word word word word word word word word word word word word word\n  word word word word word word word word word word word word word word end\nb: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nc: word word word word word word word word word word word word word word word word\n  word word word word word word word word word word word word word word word word\n  word word word word word word word word word word word word word word word word\n  word word word word word word word word word word word word end\n",
+    "ошибка": ""
+   }
+  },
+  "числа": {
+   "shyaml": {
+    "код": 0,
+    "вывод": "a: 1\nb: -2.5\nc: 1e+100\nd: 1.0\ne: true\nf: false\ng: null\nh: 10000000000000000000000000\ni: 1e-07\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "a: 1\nb: -2.5\nc: 1.0e+100\nd: 1.0\ne: true\nf: false\ng: null\nh: 10000000000000000000000000\ni: 1.0e-07\n",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "a: 1\nb: -2.5\nc: 1.0e+100\nd: 1.0\ne: true\nf: false\ng: null\nh: 10000000000000000000000000\ni: 1.0e-07\n",
+    "ошибка": ""
+   }
+  },
+  "вложенность": {
+   "shyaml": {
+    "код": 0,
+    "вывод": "a:\n- 1\n- - 2\n  - 3\n- x: 1\n  y:\n  - 4\nb:\n  c:\n    d: []\n  e: {}\nf:\n- g: 1\n- h: 2\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "a:\n- 1\n- - 2\n  - 3\n- x: 1\n  y:\n  - 4\nb:\n  c:\n    d: []\n  e: {}\nf:\n- g: 1\n- h: 2\n",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "a:\n- 1\n- - 2\n  - 3\n- x: 1\n  y:\n  - 4\nb:\n  c:\n    d: []\n  e: {}\nf:\n- g: 1\n- h: 2\n",
+    "ошибка": ""
+   }
+  },
+  "список": {
+   "shyaml": {
+    "код": 0,
+    "вывод": "- 1\n- a\n- null\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "- 1\n- a\n- null\n",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "- 1\n- a\n- null\n",
+    "ошибка": ""
+   }
+  },
+  "слово": {
+   "shyaml": {
+    "код": 0,
+    "вывод": "x\n...\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "x\n...\n",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "x\n...\n",
+    "ошибка": ""
+   }
+  },
+  "число": {
+   "shyaml": {
+    "код": 0,
+    "вывод": "5\n...\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "5\n...\n",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "5\n...\n",
+    "ошибка": ""
+   }
+  },
+  "ничего": {
+   "shyaml": {
+    "код": 0,
+    "вывод": "null\n...\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "null\n...\n",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "null\n...\n",
+    "ошибка": ""
+   }
+  },
+  "порядок": {
+   "shyaml": {
+    "код": 0,
+    "вывод": "b: 1\na: 2\n'10': 3\n'9': 4\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "b: 1\na: 2\n'10': 3\n'9': 4\n",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "b: 1\na: 2\n'10': 3\n'9': 4\n",
+    "ошибка": ""
+   }
+  },
+  "повторный кусок": {
+   "shyaml": {
+    "код": 0,
+    "вывод": "a:\n- 1\n- 2\nb:\n- 1\n- 2\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "a:\n- 1\n- 2\nb:\n- 1\n- 2\n",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "a:\n- 1\n- 2\nb:\n- 1\n- 2\n",
+    "ошибка": ""
+   }
+  },
+  "дата наружу": {
+   "shyaml": {
+    "код": 0,
+    "вывод": "a: 2020-01-02\nb: 2020-01-02 03:04:05+00:00\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "a: 2020-01-02\nb: 2020-01-02 03:04:05+00:00\n",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "a: 2020-01-02\nb: 2020-01-02 03:04:05+00:00\n",
+    "ошибка": ""
+   }
+  },
+  "двоичные наружу": {
+   "shyaml": {
+    "код": 0,
+    "вывод": "a: !!binary |\n  aGVsbG8=\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "a: !!binary |\n  aGVsbG8=\n",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "a: !!binary |\n  aGVsbG8=\n",
+    "ошибка": ""
+   }
+  },
+  "ключи наружу": {
+   "shyaml": {
+    "код": 0,
+    "вывод": "1: b\nnull: c\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "1: b\nnull: c\n",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "1: b\nnull: c\n",
+    "ошибка": ""
+   }
+  },
+  "бесконечность наружу": {
+   "shyaml": {
+    "код": 0,
+    "вывод": "a: .inf\nb: .nan\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "a: .inf\nb: .nan\n",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "a: .inf\nb: .nan\n",
+    "ошибка": ""
+   }
+  },
+  "ссылка наружу": {
+   "shyaml": {
+    "код": 0,
+    "вывод": "a: &id001\n- 1\n- 2\nb: *id001\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "a: &id001\n- 1\n- 2\nb: *id001\n",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "a: &id001\n- 1\n- 2\nb: *id001\n",
+    "ошибка": ""
+   }
+  },
+  "множество наружу": {
+   "shyaml": {
+    "код": 0,
+    "вывод": "a: !!set\n  x: null\n  y: null\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "a: !!set\n  x: null\n  y: null\n",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "a: !!set\n  y: null\n  x: null\n",
+    "ошибка": ""
+   }
+  },
+  "метка наружу": {
+   "shyaml": {
+    "код": 0,
+    "вывод": "a: !foo 'bar'\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "a: !foo 'bar'\n",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "a: !foo 'bar'\n",
+    "ошибка": ""
+   }
+  }
+ },
+ "запись JSON": {
+  "слова": {
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "{\n    \"a\": \"x\",\n    \"b\": \"\",\n    \"c\": \"yes\",\n    \"d\": \"null\",\n    \"e\": \"12\",\n    \"f\": \"1.5\",\n    \"g\": \"a: b\",\n    \"h\": \"# x\",\n    \"i\": \"- x\",\n    \"j\": \"it's\",\n    \"k\": \"say \\\"x\\\"\",\n    \"l\": \" x \",\n    \"m\": \"0123\",\n    \"n\": \"true\",\n    \"o\": \"2020-01-01\",\n    \"p\": \"*x\",\n    \"q\": \"1:30\",\n    \"r\": \"010\",\n    \"s\": \"0o10\",\n    \"t\": \"on\",\n    \"u\": \"~\",\n    \"v\": \"=\",\n    \"w\": \"<<\"\n}",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "{\"a\":\"x\",\"b\":\"\",\"c\":\"yes\",\"d\":\"null\",\"e\":\"12\",\"f\":\"1.5\",\"g\":\"a: b\",\"h\":\"# x\",\"i\":\"- x\",\"j\":\"it's\",\"k\":\"say \\\"x\\\"\",\"l\":\" x \",\"m\":\"0123\",\"n\":\"true\",\"o\":\"2020-01-01\",\"p\":\"*x\",\"q\":\"1:30\",\"r\":\"010\",\"s\":\"0o10\",\"t\":\"on\",\"u\":\"~\",\"v\":\"=\",\"w\":\"<<\"}\n",
+    "ошибка": ""
+   },
+   "remarshal --indent 4": {
+    "код": 0,
+    "вывод": "{\n    \"a\": \"x\",\n    \"b\": \"\",\n    \"c\": \"yes\",\n    \"d\": \"null\",\n    \"e\": \"12\",\n    \"f\": \"1.5\",\n    \"g\": \"a: b\",\n    \"h\": \"# x\",\n    \"i\": \"- x\",\n    \"j\": \"it's\",\n    \"k\": \"say \\\"x\\\"\",\n    \"l\": \" x \",\n    \"m\": \"0123\",\n    \"n\": \"true\",\n    \"o\": \"2020-01-01\",\n    \"p\": \"*x\",\n    \"q\": \"1:30\",\n    \"r\": \"010\",\n    \"s\": \"0o10\",\n    \"t\": \"on\",\n    \"u\": \"~\",\n    \"v\": \"=\",\n    \"w\": \"<<\"\n}\n",
+    "ошибка": ""
+   }
+  },
+  "не ASCII": {
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "{\n    \"a\": \"é ü\",\n    \"b\": \"😀\",\n    \"имя\": \"в\"\n}",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "{\"a\":\"é ü\",\"b\":\"😀\",\"имя\":\"в\"}\n",
+    "ошибка": ""
+   },
+   "remarshal --indent 4": {
+    "код": 0,
+    "вывод": "{\n    \"a\": \"é ü\",\n    \"b\": \"😀\",\n    \"имя\": \"в\"\n}\n",
+    "ошибка": ""
+   }
+  },
+  "строки": {
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "{\n    \"a\": \"x\\ny\",\n    \"b\": \"x\\ny\\n\",\n    \"c\": \"x\\n\\n\",\n    \"d\": \"\\nx\",\n    \"e\": \" x\\ny\",\n    \"f\": \"a\\tb\",\n    \"g\": \"a\\r\\nb\"\n}",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "{\"a\":\"x\\ny\",\"b\":\"x\\ny\\n\",\"c\":\"x\\n\\n\",\"d\":\"\\nx\",\"e\":\" x\\ny\",\"f\":\"a\\tb\",\"g\":\"a\\r\\nb\"}\n",
+    "ошибка": ""
+   },
+   "remarshal --indent 4": {
+    "код": 0,
+    "вывод": "{\n    \"a\": \"x\\ny\",\n    \"b\": \"x\\ny\\n\",\n    \"c\": \"x\\n\\n\",\n    \"d\": \"\\nx\",\n    \"e\": \" x\\ny\",\n    \"f\": \"a\\tb\",\n    \"g\": \"a\\r\\nb\"\n}\n",
+    "ошибка": ""
+   }
+  },
+  "длинная строка": {
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "{\n    \"a\": \"word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end\",\n    \"b\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\n    \"c\": \"word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end\"\n}",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "{\"a\":\"word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end\",\"b\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"c\":\"word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end\"}\n",
+    "ошибка": ""
+   },
+   "remarshal --indent 4": {
+    "код": 0,
+    "вывод": "{\n    \"a\": \"word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end\",\n    \"b\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\n    \"c\": \"word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end\"\n}\n",
+    "ошибка": ""
+   }
+  },
+  "числа": {
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "{\n    \"a\": 1,\n    \"b\": -2.5,\n    \"c\": 1e+100,\n    \"d\": 1.0,\n    \"e\": true,\n    \"f\": false,\n    \"g\": null,\n    \"h\": 10000000000000000000000000,\n    \"i\": 1e-07\n}",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "{\"a\":1,\"b\":-2.5,\"c\":1e+100,\"d\":1.0,\"e\":true,\"f\":false,\"g\":null,\"h\":10000000000000000000000000,\"i\":1e-07}\n",
+    "ошибка": ""
+   },
+   "remarshal --indent 4": {
+    "код": 0,
+    "вывод": "{\n    \"a\": 1,\n    \"b\": -2.5,\n    \"c\": 1e+100,\n    \"d\": 1.0,\n    \"e\": true,\n    \"f\": false,\n    \"g\": null,\n    \"h\": 10000000000000000000000000,\n    \"i\": 1e-07\n}\n",
+    "ошибка": ""
+   }
+  },
+  "вложенность": {
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "{\n    \"a\": [\n        1,\n        [\n            2,\n            3\n        ],\n        {\n            \"x\": 1,\n            \"y\": [\n                4\n            ]\n        }\n    ],\n    \"b\": {\n        \"c\": {\n            \"d\": []\n        },\n        \"e\": {}\n    },\n    \"f\": [\n        {\n            \"g\": 1\n        },\n        {\n            \"h\": 2\n        }\n    ]\n}",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "{\"a\":[1,[2,3],{\"x\":1,\"y\":[4]}],\"b\":{\"c\":{\"d\":[]},\"e\":{}},\"f\":[{\"g\":1},{\"h\":2}]}\n",
+    "ошибка": ""
+   },
+   "remarshal --indent 4": {
+    "код": 0,
+    "вывод": "{\n    \"a\": [\n        1,\n        [\n            2,\n            3\n        ],\n        {\n            \"x\": 1,\n            \"y\": [\n                4\n            ]\n        }\n    ],\n    \"b\": {\n        \"c\": {\n            \"d\": []\n        },\n        \"e\": {}\n    },\n    \"f\": [\n        {\n            \"g\": 1\n        },\n        {\n            \"h\": 2\n        }\n    ]\n}\n",
+    "ошибка": ""
+   }
+  },
+  "список": {
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "[\n    1,\n    \"a\",\n    null\n]",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "[1,\"a\",null]\n",
+    "ошибка": ""
+   },
+   "remarshal --indent 4": {
+    "код": 0,
+    "вывод": "[\n    1,\n    \"a\",\n    null\n]\n",
+    "ошибка": ""
+   }
+  },
+  "слово": {
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "\"x\"",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "\"x\"\n",
+    "ошибка": ""
+   },
+   "remarshal --indent 4": {
+    "код": 0,
+    "вывод": "\"x\"\n",
+    "ошибка": ""
+   }
+  },
+  "число": {
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "5",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "5\n",
+    "ошибка": ""
+   },
+   "remarshal --indent 4": {
+    "код": 0,
+    "вывод": "5\n",
+    "ошибка": ""
+   }
+  },
+  "ничего": {
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "null",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "null\n",
+    "ошибка": ""
+   },
+   "remarshal --indent 4": {
+    "код": 0,
+    "вывод": "null\n",
+    "ошибка": ""
+   }
+  },
+  "порядок": {
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "{\n    \"b\": 1,\n    \"a\": 2,\n    \"10\": 3,\n    \"9\": 4\n}",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "{\"b\":1,\"a\":2,\"10\":3,\"9\":4}\n",
+    "ошибка": ""
+   },
+   "remarshal --indent 4": {
+    "код": 0,
+    "вывод": "{\n    \"b\": 1,\n    \"a\": 2,\n    \"10\": 3,\n    \"9\": 4\n}\n",
+    "ошибка": ""
+   }
+  },
+  "повторный кусок": {
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "{\n    \"a\": [\n        1,\n        2\n    ],\n    \"b\": [\n        1,\n        2\n    ]\n}",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "{\"a\":[1,2],\"b\":[1,2]}\n",
+    "ошибка": ""
+   },
+   "remarshal --indent 4": {
+    "код": 0,
+    "вывод": "{\n    \"a\": [\n        1,\n        2\n    ],\n    \"b\": [\n        1,\n        2\n    ]\n}\n",
+    "ошибка": ""
+   }
+  },
+  "дата наружу": {
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "{\n    \"a\": \"2020-01-02\",\n    \"b\": \"2020-01-02T03:04:05+00:00\"\n}",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 1,
+    "вывод": "",
+    "ошибка": "Error: Cannot convert data to JSON (Object of type date is not JSON serializable)"
+   },
+   "remarshal -k": {
+    "код": 0,
+    "вывод": "{\"a\":\"2020-01-02\",\"b\":\"2020-01-02T03:04:05+00:00\"}\n",
+    "ошибка": ""
+   }
+  },
+  "двоичные наружу": {
+   "cfn-flip": {
+    "код": 1,
+    "вывод": "",
+    "ошибка": "Error: Object of type bytes is not JSON serializable"
+   },
+   "remarshal": {
+    "код": 1,
+    "вывод": "",
+    "ошибка": "Error: Cannot convert data to JSON (Object of type bytes is not JSON serializable)"
+   },
+   "remarshal -k": {
+    "код": 1,
+    "вывод": "",
+    "ошибка": "Error: Cannot convert data to JSON (b'hello' is not JSON serializable)"
+   }
+  },
+  "ключи наружу": {
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "{\n    \"1\": \"b\",\n    \"null\": \"c\"\n}",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 1,
+    "вывод": "",
+    "ошибка": "Error: Cannot convert data to JSON (null key)"
+   },
+   "remarshal -k": {
+    "код": 0,
+    "вывод": "{\"1\":\"b\",\"null\":\"c\"}\n",
+    "ошибка": ""
+   }
+  },
+  "бесконечность наружу": {
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "{\n    \"a\": Infinity,\n    \"b\": NaN\n}",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "{\"a\":Infinity,\"b\":NaN}\n",
+    "ошибка": ""
+   },
+   "remarshal -k": {
+    "код": 0,
+    "вывод": "{\"a\":Infinity,\"b\":NaN}\n",
+    "ошибка": ""
+   }
+  },
+  "ссылка наружу": {
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "{\n    \"a\": [\n        1,\n        2\n    ],\n    \"b\": [\n        1,\n        2\n    ]\n}",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 0,
+    "вывод": "{\"a\":[1,2],\"b\":[1,2]}\n",
+    "ошибка": ""
+   },
+   "remarshal -k": {
+    "код": 0,
+    "вывод": "{\"a\":[1,2],\"b\":[1,2]}\n",
+    "ошибка": ""
+   }
+  },
+  "множество наружу": {
+   "cfn-flip": {
+    "код": 1,
+    "вывод": "",
+    "ошибка": "Error: Object of type set is not JSON serializable"
+   },
+   "remarshal": {
+    "код": 1,
+    "вывод": "",
+    "ошибка": "Error: Cannot convert data to JSON (Object of type set is not JSON serializable)"
+   },
+   "remarshal -k": {
+    "код": 1,
+    "вывод": "",
+    "ошибка": "Error: Cannot convert data to JSON ({'y', 'x'} is not JSON serializable)"
+   }
+  },
+  "метка наружу": {
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "{\n    \"a\": {\n        \"Fn::foo\": \"bar\"\n    }\n}",
+    "ошибка": ""
+   },
+   "remarshal": {
+    "код": 1,
+    "вывод": "",
+    "ошибка": "Error: input contains a YAML tag, which the output format cannot represent; use '--yaml-tags' to convert tags to mappings"
+   },
+   "remarshal -k": {
+    "код": 1,
+    "вывод": "",
+    "ошибка": "Error: input contains a YAML tag, which the output format cannot represent; use '--yaml-tags' to convert tags to mappings"
+   }
+  }
+ },
+ "команды": {
+  "слияние": {
+   "shyaml get-value": {
+    "код": 0,
+    "вывод": "base:\n  x: 1\n  y: 2\nc:\n  x: 1\n  y: 3\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "{\n    \"base\": {\n        \"x\": 1,\n        \"y\": 2\n    },\n    \"c\": {\n        \"x\": 1,\n        \"y\": 3\n    }\n}",
+    "ошибка": ""
+   },
+   "cfn-flip -n": {
+    "код": 0,
+    "вывод": "base:\n  x: 1\n  y: 2\nc:\n  x: 1\n  y: 3\n",
+    "ошибка": ""
+   },
+   "remarshal yaml-yaml": {
+    "код": 0,
+    "вывод": "base:\n  x: 1\n  y: 2\nc:\n  x: 1\n  y: 3\n",
+    "ошибка": ""
+   },
+   "yamale any": {
+    "код": 0,
+    "вывод": "Validating d.yaml...\nValidation success! 👍\n",
+    "ошибка": ""
+   }
+  },
+  "повтор ключа": {
+   "shyaml get-value": {
+    "код": 0,
+    "вывод": "a: 3\nb: 2\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "{\n    \"a\": 3,\n    \"b\": 2\n}",
+    "ошибка": ""
+   },
+   "cfn-flip -n": {
+    "код": 0,
+    "вывод": "a: 3\nb: 2\n",
+    "ошибка": ""
+   },
+   "remarshal yaml-yaml": {
+    "код": 0,
+    "вывод": "a: 3\nb: 2\n",
+    "ошибка": ""
+   },
+   "yamale any": {
+    "код": 0,
+    "вывод": "Validating d.yaml...\nValidation success! 👍\n",
+    "ошибка": ""
+   }
+  },
+  "своя метка у слова": {
+   "shyaml get-value": {
+    "код": 0,
+    "вывод": "a: !foo 'bar'\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "{\n    \"a\": {\n        \"Fn::foo\": \"bar\"\n    }\n}",
+    "ошибка": ""
+   },
+   "cfn-flip -n": {
+    "код": 0,
+    "вывод": "a: !foo 'bar'\n",
+    "ошибка": ""
+   },
+   "remarshal yaml-yaml": {
+    "код": 0,
+    "вывод": "a: !foo 'bar'\n",
+    "ошибка": ""
+   },
+   "yamale any": {
+    "код": 0,
+    "вывод": "Validating d.yaml...\nValidation success! 👍\n",
+    "ошибка": ""
+   }
+  },
+  "два документа": {
+   "shyaml get-value": {
+    "код": 0,
+    "вывод": "a: 1\n\u0000b: 2\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 1,
+    "вывод": "",
+    "ошибка": "Error: Expecting value: line 1 column 1 (char 0)"
+   },
+   "cfn-flip -n": {
+    "код": 1,
+    "вывод": "",
+    "ошибка": "Error: Expecting value: line 1 column 1 (char 0)"
+   },
+   "remarshal yaml-yaml": {
+    "код": 1,
+    "вывод": "",
+    "ошибка": "Error: Cannot parse as YAML (but found another document)"
+   },
+   "yamale any": {
+    "код": 0,
+    "вывод": "Validating d.yaml...\nValidation success! 👍\n",
+    "ошибка": ""
+   }
+  },
+  "пустой вход": {
+   "shyaml get-value": {
+    "код": 0,
+    "вывод": "None",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "null",
+    "ошибка": ""
+   },
+   "cfn-flip -n": {
+    "код": 0,
+    "вывод": "null\n...\n",
+    "ошибка": ""
+   },
+   "remarshal yaml-yaml": {
+    "код": 0,
+    "вывод": "null\n...\n",
+    "ошибка": ""
+   },
+   "yamale any": {
+    "код": 0,
+    "вывод": "Validating d.yaml...\nValidation success! 👍\n",
+    "ошибка": ""
+   }
+  },
+  "только примечание": {
+   "shyaml get-value": {
+    "код": 0,
+    "вывод": "None",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "null",
+    "ошибка": ""
+   },
+   "cfn-flip -n": {
+    "код": 0,
+    "вывод": "null\n...\n",
+    "ошибка": ""
+   },
+   "remarshal yaml-yaml": {
+    "код": 0,
+    "вывод": "null\n...\n",
+    "ошибка": ""
+   },
+   "yamale any": {
+    "код": 0,
+    "вывод": "Validating d.yaml...\nValidation success! 👍\n",
+    "ошибка": ""
+   }
+  },
+  "да и нет": {
+   "shyaml get-value": {
+    "код": 0,
+    "вывод": "a: true\nb: false\nc: true\nd: false\ne: y\nf: n\ng: true\nh: false\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "{\n    \"a\": true,\n    \"b\": false,\n    \"c\": true,\n    \"d\": false,\n    \"e\": \"y\",\n    \"f\": \"n\",\n    \"g\": true,\n    \"h\": false\n}",
+    "ошибка": ""
+   },
+   "cfn-flip -n": {
+    "код": 0,
+    "вывод": "a: true\nb: false\nc: true\nd: false\ne: y\nf: n\ng: true\nh: false\n",
+    "ошибка": ""
+   },
+   "remarshal yaml-yaml": {
+    "код": 0,
+    "вывод": "a: true\nb: false\nc: true\nd: false\ne: y\nf: n\ng: true\nh: false\n",
+    "ошибка": ""
+   },
+   "yamale any": {
+    "код": 0,
+    "вывод": "Validating d.yaml...\nValidation success! 👍\n",
+    "ошибка": ""
+   }
+  },
+  "дата": {
+   "shyaml get-value": {
+    "код": 0,
+    "вывод": "a: 2020-01-02\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "{\n    \"a\": \"2020-01-02\"\n}",
+    "ошибка": ""
+   },
+   "cfn-flip -n": {
+    "код": 0,
+    "вывод": "a: 2020-01-02\n",
+    "ошибка": ""
+   },
+   "remarshal yaml-yaml": {
+    "код": 0,
+    "вывод": "a: 2020-01-02\n",
+    "ошибка": ""
+   },
+   "yamale any": {
+    "код": 0,
+    "вывод": "Validating d.yaml...\nValidation success! 👍\n",
+    "ошибка": ""
+   }
+  },
+  "ключ список": {
+   "shyaml get-value": {
+    "код": 1,
+    "вывод": "",
+    "ошибка": "sr/local/lib/python3.13/site-packages/shyaml.py\", line 184, in construct_omap return MyOrderedDict(cls.construct_pairs(node)) TypeError: unhashable type: 'list'"
+   },
+   "cfn-flip": {
+    "код": 1,
+    "вывод": "",
+    "ошибка": "Error: Expecting value: line 1 column 1 (char 0)"
+   },
+   "cfn-flip -n": {
+    "код": 1,
+    "вывод": "",
+    "ошибка": "Error: Expecting value: line 1 column 1 (char 0)"
+   },
+   "remarshal yaml-yaml": {
+    "код": 1,
+    "вывод": "",
+    "ошибка": "Error: Cannot parse as YAML (found unhashable key)"
+   },
+   "yamale any": {
+    "код": 1,
+    "вывод": "Validating d.yaml...\n",
+    "ошибка": "onstructorError: while constructing a mapping in \"/tmp/tmp58iae_3h/d.yaml\", line 1, column 1 found unhashable key in \"/tmp/tmp58iae_3h/d.yaml\", line 1, column 3"
+   }
+  },
+  "метка порядка байтов": {
+   "shyaml get-value": {
+    "код": 0,
+    "вывод": "a: 1\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "{\n    \"a\": 1\n}",
+    "ошибка": ""
+   },
+   "cfn-flip -n": {
+    "код": 0,
+    "вывод": "a: 1\n",
+    "ошибка": ""
+   },
+   "remarshal yaml-yaml": {
+    "код": 0,
+    "вывод": "a: 1\n",
+    "ошибка": ""
+   },
+   "yamale any": {
+    "код": 0,
+    "вывод": "Validating d.yaml...\nValidation success! 👍\n",
+    "ошибка": ""
+   }
+  },
+  "обрыв": {
+   "shyaml get-value": {
+    "код": 1,
+    "вывод": "",
+    "ошибка": "next_event yaml.parser.ParserError: while parsing a flow sequence in \"<stdin>\", line 1, column 4 did not find expected ',' or ']' in \"<stdin>\", line 2, column 1"
+   },
+   "cfn-flip": {
+    "код": 1,
+    "вывод": "",
+    "ошибка": "Error: Expecting value: line 1 column 1 (char 0)"
+   },
+   "cfn-flip -n": {
+    "код": 1,
+    "вывод": "",
+    "ошибка": "Error: Expecting value: line 1 column 1 (char 0)"
+   },
+   "remarshal yaml-yaml": {
+    "код": 1,
+    "вывод": "",
+    "ошибка": "Error: Cannot parse as YAML (did not find expected ',' or ']')"
+   },
+   "yamale any": {
+    "код": 1,
+    "вывод": "Validating d.yaml...\n",
+    "ошибка": "or: while parsing a flow sequence in \"/tmp/tmp57gbosnd/d.yaml\", line 1, column 4 did not find expected ',' or ']' in \"/tmp/tmp57gbosnd/d.yaml\", line 2, column 1"
+   }
+  },
+  "ссылка на себя": {
+   "shyaml get-value": {
+    "код": 0,
+    "вывод": "a: &id001\n- 1\n- *id001\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 1,
+    "вывод": "",
+    "ошибка": "Error: Circular reference detected"
+   },
+   "cfn-flip -n": {
+    "код": 0,
+    "вывод": "a: &id001\n- 1\n- *id001\n",
+    "ошибка": ""
+   },
+   "remarshal yaml-yaml": {
+    "код": 1,
+    "вывод": "",
+    "ошибка": "File \"/usr/local/lib/python3.13/site-packages/remarshal/document.py\", line 102, in traverse res = callback(col) RecursionError: maximum recursion depth exceeded"
+   },
+   "yamale any": {
+    "код": 0,
+    "вывод": "Validating d.yaml...\nValidation success! 👍\n",
+    "ошибка": ""
+   }
+  },
+  "JSON с табуляцией": {
+   "shyaml get-value": {
+    "код": 0,
+    "вывод": "a: 1\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "a: 1\n",
+    "ошибка": ""
+   },
+   "cfn-flip -n": {
+    "код": 0,
+    "вывод": "{\n    \"a\": 1\n}",
+    "ошибка": ""
+   },
+   "remarshal yaml-yaml": {
+    "код": 0,
+    "вывод": "a: 1\n",
+    "ошибка": ""
+   },
+   "yamale any": {
+    "код": 0,
+    "вывод": "Validating d.yaml...\nValidation success! 👍\n",
+    "ошибка": ""
+   }
+  },
+  "JSON с повтором": {
+   "shyaml get-value": {
+    "код": 0,
+    "вывод": "a: 2\n",
+    "ошибка": ""
+   },
+   "cfn-flip": {
+    "код": 0,
+    "вывод": "a: 2\n",
+    "ошибка": ""
+   },
+   "cfn-flip -n": {
+    "код": 0,
+    "вывод": "{\n    \"a\": 2\n}",
+    "ошибка": ""
+   },
+   "remarshal yaml-yaml": {
+    "код": 0,
+    "вывод": "a: 2\n",
+    "ошибка": ""
+   },
+   "yamale any": {
+    "код": 0,
+    "вывод": "Validating d.yaml...\nValidation success! 👍\n",
+    "ошибка": ""
+   }
+  }
+ }
+}

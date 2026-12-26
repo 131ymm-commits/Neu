@@ -1,0 +1,41 @@
+коммит 4d8317b35fb391f2b5dbd512500f2f37caaf59bd
+прогон 51912897931
+model name	: AMD EPYC 9V45 96-Core Processor
+4
+Docker version 29.4.2, build 055a478
+Python 3.13.18
+git version 2.56.1
+2026-12-26T07:04:01Z
+образ libs sha256:f5140d920beb38c48bfdfa7f5cf3bf2ca8ee8d140455c0f0d59aa2b2a39f8259
+образ orig sha256:1ad51f2f261100089e53684652cdd603da46d34db57643be978f764f048705f1
+Python 3.13.18
+cbor2==5.9.0 click==8.5.1 colorama==0.4.6 docutils==0.23.2 pip==26.2.2 PyYAML==6.0.5 ruamel.yaml==0.19.1 six==1.17.0 starlark==0.5.0 tabulate==0.10.0 termcolor==3.4.0 tomli==2.5.0 tomlkit==0.15.3 u-msgpack-python==2.9.0 
+/usr/local/bin/shyaml
+/usr/local/bin/cfn-flip
+/usr/local/bin/remarshal
+/usr/local/bin/yamale
+/usr/local/bin/csvtomd
+/usr/local/bin/jtbl
+/usr/local/bin/ydiff
+/usr/local/bin/rst-lint
+модули импортируются
+#!/usr/local/bin/python3
+import sys, _one
+sys.exit(_one.run("shyaml"))
+#!/usr/local/bin/python3
+import sys, _one
+sys.exit(_one.run("cfn-flip"))
+#!/usr/local/bin/python3
+import sys, _one
+sys.exit(_one.run("remarshal"))
+#!/usr/local/bin/python3
+import sys, _one
+sys.exit(_one.run("yamale"))
+_one.pyc
+shyaml {"случаев": 200, "случаев с запасом": 358, "изменилось": {"нет правил": [0, 0], "только letters": [23, 41], "только breaks": [11, 24], "только python": [25, 37], "без letters": [35, 59], "без breaks": [40, 68], "без python": [27, 51], "все": [44, 77], "все, второй раз": [44, 77]}, "эталон не повторился": 0, "без объяснения": [], "зависли": []}
+cfn-flip {"случаев": 200, "случаев с запасом": 267, "изменилось": {"нет правил": [0, 0], "только merge": [0, 1], "только lists": [50, 64], "только tabs": [0, 0], "без merge": [50, 64], "без lists": [0, 1], "без tabs": [50, 65], "все": [50, 65], "все, второй раз": [50, 65]}, "эталон не повторился": 0, "без объяснения": [], "зависли": []}
+remarshal {"случаев": 200, "случаев с запасом": 251, "изменилось": {"нет правил": [0, 0], "только read": [0, 0], "только write": [20, 23], "все": [20, 23], "все, второй раз": [20, 23]}, "эталон не повторился": 0, "без объяснения": [], "зависли": []}
+yamale {"случаев": 200, "случаев с запасом": 261, "изменилось": {"нет правил": [0, 0], "только tags": [0, 0], "все": [0, 0], "все, второй раз": [0, 0]}, "эталон не повторился": 0, "без объяснения": [], "зависли": []}
+ИТОГ: эталон без правил равен исходным, повторяется, все перемены объяснены
+чтение 63 записей; вызовов команд 184 ; из них с кодом не 0: 25
+читатели согласны все четверо: 44 из 63
