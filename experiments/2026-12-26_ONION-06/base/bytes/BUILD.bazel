@@ -1,3 +1,11 @@
 load("//bazel:rules.bzl", "rattle_library")
 
+exports_files(["specs/Lib.antt"])
+
+filegroup(
+    name = "proof_files",
+    srcs = glob(["proofs/**/*.antt"]),
+    visibility = ["//visibility:public"],
+)
+
 rattle_library(name = "bytes")

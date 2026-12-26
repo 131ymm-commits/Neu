@@ -1,0 +1,8 @@
+load("//bazel:rules.bzl", "rattle_library")
+
+# Контроль: «>=» вместо «>», ошибка на единицу. Доказательства от верного тела. Сборка обязана отказать.
+rattle_library(
+    name = "bytes",
+    proofs = ["//neu/base/bytes:proof_files"],
+    specs = ["//neu/base/bytes:specs/Lib.antt"],
+)

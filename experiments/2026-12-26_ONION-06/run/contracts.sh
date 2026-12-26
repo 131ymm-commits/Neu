@@ -1,44 +1,56 @@
 #!/bin/bash
 # Чистый прогон, внутри контейнера: обычная сборка, которая проверяет договоры. Правила чтения — PLAN.md, дополнение до данных.
-# Итог в /out: contracts.tsv (что собирали, код, секунд), answers.tsv (что ответили программы), steps_*.tsv (какие шаги
-# сборки действительно шли), said_*.txt (что сказала сборка).
+# Итог в $TO: contracts.tsv (что собирали, код, секунд), answers.tsv (что ответили программы), steps_*.tsv (какие шаги
+# сборки действительно шли), said_*.txt (что сказала сборка). Читает это run/read_contracts.py.
 set -uo pipefail
+TO=${TO:-/out}; mkdir -p "$TO"
 source /proba/run/bazel.sh; lay
-rm -f /out/*.tsv /out/said_*.txt; : > /out/contracts.tsv; : > /out/answers.tsv
-# Стенд мог оставить готовые куски: убираю их, чтобы каждое доказательство проверялось здесь заново.
-chmod -R u+w bazel-bin/neu 2> /dev/null; rm -rf bazel-bin/neu
+# Со стенда не берём ничего, кроме самого компилятора: папка сборки своя и пустая, каждое доказательство проверяется заново.
+ROOT=/work/clean
+bz() { timeout "${LIMIT:-1800}" /work/bin/bazel --output_user_root=$ROOT "$@"; }
+away() { chmod -R u+w $ROOT 2> /dev/null; rm -rf $ROOT; }
+away; rm -f "$TO"/*.tsv "$TO"/said_*.txt; : > "$TO/contracts.tsv"; : > "$TO/answers.tsv"
 
 try() {                 # имя, цели…
   local name=$1 code=0 t; t=$(date +%s); shift
-  bz build --subcommands "$@" > "/tmp/$name.txt" 2>&1 || code=$?
-  sed -n "s/^SUBCOMMAND: # \([^ ]*\) \[action .*mnemonic: \([A-Za-z]*\).*/\1\t\2/p" "/tmp/$name.txt" | grep -P '\tRattle' | sort | uniq > "/out/steps_$name.tsv"
-  grep -vE '^(SUBCOMMAND|\(cd |  |Loading|Analyzing|DEBUG|INFO: (Analyzed|From|Elapsed))' "/tmp/$name.txt" | head -c 20000 > "/out/said_$name.txt"
-  printf '%s\t%s\t%s\t%s\n' "$name" "$code" $(($(date +%s) - t)) "$*" | tee -a /out/contracts.tsv
+  bz build --subcommands "$@" < /dev/null > "/tmp/$name.txt" 2>&1 || code=$?
+  sed -n "s/^SUBCOMMAND: # \([^ ]*\) \[action .*mnemonic: \([A-Za-z]*\).*/\1\t\2/p" "/tmp/$name.txt" | grep -P '\tRattle' | sort | uniq > "$TO/steps_$name.tsv"
+  # строки сборки самого Bazel не нужны; остальное — слова компилятора
+  grep -vE '^(SUBCOMMAND|\(cd |  |Loading|Analyzing|Computing|DEBUG|# Configuration|# Execution|INFO: (Analyzed|From|Elapsed|Found|Running|Build completed|[0-9]+ process))' "/tmp/$name.txt" | head -c 20000 > "$TO/said_$name.txt"
+  printf '%s\t%s\t%s\t%s\n' "$name" "$code" $(($(date +%s) - t)) "$*" | tee -a "$TO/contracts.tsv"
 }
 ask() {                 # имя, программы…: запустить и записать ответ, размер и отпечаток
   local name=$1 p answer; shift
   for p in "$@"; do
-    answer=0; timeout 60 "bazel-bin/neu/programs/$p/$p" || answer=$?
-    printf '%s\t%s\t%s\t%s\t%s\n' "$name" "$p" "$answer" "$(stat -L -c %s "bazel-bin/neu/programs/$p/$p")" "$(sha256sum < "bazel-bin/neu/programs/$p/$p" | cut -c1-16)" | tee -a /out/answers.tsv
+    answer=0; timeout 60 "bazel-bin/neu/programs/$p/$p" < /dev/null || answer=$?
+    printf '%s\t%s\t%s\t%s\t%s\n' "$name" "$p" "$answer" "$(stat -L -c %s "bazel-bin/neu/programs/$p/$p")" "$(sha256sum < "bazel-bin/neu/programs/$p/$p" | cut -c1-16)" | tee -a "$TO/answers.tsv"
   done
 }
-body() { sed -i "s/^BODY = .*/BODY = {\"ids\": \"$1\"}/" neu/bodies.bzl; grep -c "\"ids\": \"$1\"" neu/bodies.bzl > /dev/null; }
+body() { sed -i "s/^BODY = .*/BODY = {\"ids\": \"$1\"}/" neu/bodies.bzl; grep -c "\"ids\": \"$1\"" neu/bodies.bzl > /dev/null || echo "замена не сделана: $1"; }
 P="//neu/programs/vector:vector //neu/programs/anim:anim"
 
 try core //library/core:core
 body ids;             try table $P;       ask table vector anim
 body ids_vectorcraft; try vectorcraft $P; ask vectorcraft vector anim
 body ids_anicraft;    try anicraft $P;    ask anicraft vector anim
-body ids
+body ids;             try back $P
+# контроль замены: меняем не тело, а договор (то же условие в другом порядке). Тогда проверка обязана дойти до самого верха
+sed -i 's/(eqb b 46 || eqb b 95 || eqb b 45)/(eqb b 45 || eqb b 46 || eqb b 95)/' neu/base/ids/specs/Lib.antt
+cmp -s neu/base/ids/specs/Lib.antt /proba/base/ids/specs/Lib.antt && echo "договор не изменён"
+try contract $P
+cp /proba/base/ids/specs/Lib.antt neu/base/ids/specs/Lib.antt
 # настоящий текст клонов и программа, которая его зовёт
 try clones //neu/clones:clones
 try texts //neu/programs/texts:texts;     ask texts texts
-# порча: обе сборки обязаны отказать и назвать цель
+# порча: все эти сборки обязаны отказать и назвать цель
 try broken //neu/base/ids_broken:ids
 cp -r neu/programs/vector neu/programs/vector41
 sed -i 's/result ≡ 40/result ≡ 41/' neu/programs/vector41/src/main.rt
 sed -i 's/status ≡ 40/status ≡ 41/' neu/programs/vector41/proofs/Guarantee.antt
-diff -r neu/programs/vector neu/programs/vector41 > /out/said_what_41_changes.txt
+diff -r neu/programs/vector neu/programs/vector41 > "$TO/said_what_41_changes.txt"
 try wrong41 //neu/programs/vector41:vector
-grep -il axiom /tmp/*.txt > /out/said_axioms.txt; find -L bazel-bin/neu -name '*axioms*' 2> /dev/null >> /out/said_axioms.txt
-bz shutdown
+try off_by_one //neu/base/bytes_broken:bytes
+try dialect //neu/clones_rust:clones_rust
+# допущения без доказательства: ни одна сборка не должна была их просить, и списков их быть не должно
+{ grep -o -h -E '\-\-axiom [^ ]+' /tmp/*.txt | sort | uniq -c; find -L bazel-bin/neu -name '*.axioms' 2> /dev/null; grep -rn 'axioms *=' neu --include=BUILD.bazel; } > "$TO/axioms.txt"
+bz shutdown; away

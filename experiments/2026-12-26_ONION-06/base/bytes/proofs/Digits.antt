@@ -1,17 +1,14 @@
 -- Почему чтение байт за байтом даёт число из договора. Ширина и порядок байтов любые.
 from Prim.Native.Nat use suc, zero, ℕ, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌^◌, ◌≤◌
-from Rattle.bytes.specs use field, number, number_at
+from Rattle.bytes.specs use field
 from Rattle.core.specs.Lemmas.Unsafe.Elements use at_drop, at_reverse, at_take, take_next
-from Rattle.core.specs.Numbers.Bits use of_big_endian, of_little_endian
-from native.Bool use leb
-from native.List use
-    drop, drop-drop, get_elem?, length, length-append, length-drop, length-reverse, length-take_of_le, take,
-    take_of_length-le
-from native.Nat use le_of_eq, pow-le-pow_right, pow-suc
+from Rattle.core.specs.Numbers.Bits use of_big_endian
+from native.List use drop, drop-drop, get_elem?, length, length-append, length-drop, length-take_of_le, take
+from native.Nat use pow-suc
 from native.Numerals use add-one
 from std.Bool use Bool, cond, false, true
-from std.List use List, [], reverse, reverse-cons, ◌++◌, ◌∷◌
-from std.Option use Option, none, some
+from std.List use List, [], reverse, ◌++◌, ◌∷◌
+from std.Option use some
 from std.Path use ap, refl, sym, ◌∙◌, ◌≡◌
 
 -- байты поля, старший первым: в таком порядке их и читает цикл
@@ -28,14 +25,6 @@ appended (y ∷ rest) x =
       ap (λ n. 256 ^ n) (add-one (length rest)) ∙ pow-suc 256 (length rest) in
     rw (longer, power, appended rest x) omega
 
-reversed : (list : List ℕ) → of_big_endian (reverse list) ≡ of_little_endian list
-reversed [] = refl
-reversed (x ∷ rest) = rw (reverse-cons x rest, appended (reverse rest) x, reversed rest) omega
-
-in_order : (big : Bool) (part : List ℕ) → of_big_endian (cond big part (reverse part)) ≡ number big part
-in_order true part = refl
-in_order false part = reversed part
-
 -- ---- где лежит очередной байт
 
 moved : (bytes : List ℕ) (at j : ℕ) → get_elem? (drop at bytes) j ≡ get_elem? bytes (at + j)
@@ -44,11 +33,6 @@ moved bytes at j =
 
 part_long : (width at : ℕ) (bytes : List ℕ) → at + width ≤ length bytes → length (field width bytes at) ≡ width
 part_long width at bytes fits = length-take_of_le width (drop at bytes) (omega (length-drop at bytes, fits))
-
-digits_long : (width at : ℕ) (big : Bool) (bytes : List ℕ)
-    → at + width ≤ length bytes → length (digits width big bytes at) ≡ width
-digits_long width at true bytes fits = part_long width at bytes fits
-digits_long width at false bytes fits = length-reverse (field width bytes at) ∙ part_long width at bytes fits
 
 digit_at : (width at i next : ℕ) (big : Bool) (bytes : List ℕ) {x : ℕ}
     → at + width ≤ length bytes
@@ -82,28 +66,3 @@ pub stays_small : (i value element : ℕ) → value < 256 ^ i → element < 256 
 stays_small i value element small byte =
     let grown : 256 ^ (i + 1) ≡ 256 ^ i * 256 = ap (λ n. 256 ^ n) (add-one i) ∙ pow-suc 256 i in
     omega (grown, small, byte)
-
-pub fits_word : (i value : ℕ) → i < 4 → value < 256 ^ i → value * 256 + 255 < 4294967296
-fits_word i value inside small =
-    let top : 256 ^ i ≤ 256 ^ 3 = pow-le-pow_right {n = 256} omega {i = i} {j = 3} (omega only inside) in
-    omega (top, small)
-
--- ---- конец цикла и выход без ответа
-
-pub whole : (width at value : ℕ) (big : Bool) (bytes : List ℕ)
-    → at + width ≤ length bytes
-    → value ≡ of_big_endian (take width (digits width big bytes at))
-    → some value ≡ number_at width big bytes at
-whole width at value big bytes fits is =
-    let part = field width bytes at in
-    let all : take width (digits width big bytes at) ≡ digits width big bytes at =
-      take_of_length-le (digits width big bytes at) (le_of_eq (digits_long width at big bytes fits)) in
-    let inside : leb (at + width) (length bytes) ≡ true = grind_qf only fits in
-    ap some (is ∙ ap of_big_endian all ∙ in_order big part)
-    ∙ sym (ap (λ test. cond test (some (number big part)) none) inside)
-
-pub outside : (width at : ℕ) (big : Bool) (bytes : List ℕ)
-    → length bytes < at + width → number_at width big bytes at ≡ none
-outside width at big bytes short =
-    let test : leb (at + width) (length bytes) ≡ false = grind_qf only short in
-    ap (λ it. cond it (some (number big (field width bytes at))) none) test
