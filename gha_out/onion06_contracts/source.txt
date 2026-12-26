@@ -1,0 +1,5 @@
+vectorcraft:crates/plugins/src/manifest.rs на 99649aa8: дословно, перед «fn» — pub
+anicraft:crates/plugins/src/manifest.rs на 714c782c: дословно, перед «fn» — pub
+lightcraft:crates/denoise-core/src/archive.rs на 2c204b43: дословно, перед «fn» — ничего
+craft-anything:crates/formats/src/unreal_sound.rs на 1ef34927: дословно, перед «fn» — ничего
+pdfcraft:crates/print/src/font_names.rs на aa269c3a: дословно, перед «fn» — ничего

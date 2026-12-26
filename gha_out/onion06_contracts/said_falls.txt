@@ -1,0 +1,29 @@
+
+ERROR: /rattle/rattle/neu/clones_falls/BUILD.bazel:3:15: Checking the theorem of //neu/clones_falls:clones failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //neu/clones_falls:clones) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name clones --output bazel-out/k8-fastbuild/bin/neu/clones_falls/clones.theorem --threads 12 --logic-hashes ... (remaining 105 arguments skipped)
+
+error: `numbers-light-u32_at` has goals that its tactic doesn't prove
+ --> neu/clones_falls/src/numbers.rt:8:5
+  |
+8 |     pub fn u32_at(b: &[u8], at: usize) -> Option<u32>
+  |     ^
+      this-call : ThisCall
+      args : { b : slice-RefSlice-Value ℕ; at : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; at : args.at < (address_space target); }
+    goal add-allowed, line 11 : ((address_space target) ≤ (args.at + 4)) → (numbers-light-u32_at-panics_only_if this-call args.b args.at)
+      add : { passed : (args.at + 4) < (address_space target); }
+    goal checked_subslice-allowed, line 11 : ((slice-index-checked_subslice-bounds-panics_only_if (ops-range-Range-Value ℕ) (slice-RefSlice-Value ℕ) (slice-RefSlice-Value ℕ) (slice-index-impl-SliceIndex-a-T-for-Range-usize-members ℕ) this-call { start = args.at; end = args.at + 4; } args.b panicking-Location-make-Unknown) → (numbers-light-u32_at-panics_only_if this-call args.b args.at)) → ((⟦¬ I-SliceIndex.fits range slice ⊎ bounds-panic⟧ where range = { start = args.at; end = args.at + 4; }, slice = args.b) → (numbers-light-u32_at-panics_only_if this-call args.b args.at))
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.clones.crate.needs use numbers-light-u32_at-add-allowed-goal
+      pub numbers-light-u32_at-add-allowed {𝓁} : numbers-light-u32_at-add-allowed-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      numbers-light-u32_at-add-allowed known = grind_qf
+
+found 1 error
+Target //neu/clones_falls:clones failed to build
+ERROR: Build did NOT complete successfully

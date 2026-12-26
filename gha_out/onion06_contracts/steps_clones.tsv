@@ -1,0 +1,13 @@
+//neu/base/bytes:bytes	RattleObject
+//neu/base/ids:ids	RattleContracts
+//neu/base/ids:ids	RattleObject
+//neu/base/ids:ids	RattleTheorem
+//neu/base/ids:ids	RattleTyping
+//neu/base/ids:ids.tests	RattleTheorem
+//neu/clones:clones	RattleBodies
+//neu/clones:clones	RattleContracts
+//neu/clones:clones	RattleInterface
+//neu/clones:clones	RattleObject
+//neu/clones:clones	RattleTheorem
+//neu/clones:clones	RattleTyping
+//neu/clones:clones.tests	RattleTheorem

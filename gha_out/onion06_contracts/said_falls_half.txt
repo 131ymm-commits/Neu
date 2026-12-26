@@ -1,0 +1,28 @@
+
+Target //neu/clones_falls_half:clones up-to-date:
+  bazel-bin/library/core/core.rtb
+  bazel-bin/neu/base/bytes/bytes.rtb
+  bazel-bin/neu/base/ids/ids.rtb
+  bazel-bin/neu/clones_falls_half/clones.rtb
+  bazel-bin/library/core/core.rts
+  bazel-bin/neu/base/bytes/bytes.rts
+  bazel-bin/neu/base/ids/ids.rts
+  bazel-bin/neu/clones_falls_half/clones.rts
+  bazel-bin/library/core/core.rtg
+  bazel-bin/neu/base/bytes/bytes.rtg
+  bazel-bin/neu/base/ids/ids.rtg
+  bazel-bin/neu/clones_falls_half/clones.rtg
+  bazel-bin/library/core/core.rto
+  bazel-bin/neu/base/bytes/bytes.rto
+  bazel-bin/neu/base/ids/ids.rto
+  bazel-bin/neu/clones_falls_half/clones.rto
+  bazel-bin/neu/clones_falls_half/clones.rti
+  bazel-bin/neu/clones_falls_half/clones.rtc
+  bazel-bin/library/core/core.tests.theorem
+  bazel-bin/library/core/core.typing
+  bazel-bin/neu/base/bytes/bytes.tests.theorem
+  bazel-bin/neu/base/bytes/bytes.typing
+  bazel-bin/neu/base/ids/ids.tests.theorem
+  bazel-bin/neu/base/ids/ids.typing
+  bazel-bin/neu/clones_falls_half/clones.tests.theorem
+  bazel-bin/neu/clones_falls_half/clones.typing

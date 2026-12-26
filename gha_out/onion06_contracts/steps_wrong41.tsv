@@ -1,0 +1,7 @@
+//neu/libraries/manifest:manifest	RattleContracts
+//neu/libraries/manifest:manifest	RattleTheorem
+//neu/libraries/manifest:manifest	RattleTyping
+//neu/libraries/manifest:manifest.tests	RattleTheorem
+//neu/programs/vector41:vector	RattleBodies
+//neu/programs/vector41:vector	RattleTheorem
+//neu/programs/vector41:vector.tests	RattleTheorem

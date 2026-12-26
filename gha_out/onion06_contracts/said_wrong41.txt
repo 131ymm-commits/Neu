@@ -1,0 +1,52 @@
+
+ERROR: /rattle/rattle/neu/programs/vector41/BUILD.bazel:3:14: Checking the theorem of //neu/programs/vector41:vector failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //neu/programs/vector41:vector) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name vector --output bazel-out/k8-fastbuild/bin/neu/programs/vector41/vector.theorem --threads 12 --logic-hashes ... (remaining 99 arguments skipped)
+
+error: `main` has goals that its tactic doesn't prove
+ --> neu/programs/vector41/src/main.rt:6:1
+  |
+6 | fn main() -> u8
+  | ^
+      this-call : ThisCall
+      lock_limit : main-lock_limit ≤ this-call.lock_limit
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      size_little : { result : option-Option-Value ℕ; ensures : { value : ⟦result ≡ specs.number_at 4 false file.now at⟧ where file = { now = (&main-string-0).now; }, at = 2, result = size_little.result; }; range-variants : { Some : (this-field-0 : ℕ) → (size_little.result ≡ option-Option-make-Some ℕ this-field-0) → this-field-0 < (2 ^ 32); }; }
+      after-match-size_little : { value : ℕ; branch :
+      | inl way
+        in-Some : { field-0 : ℕ; is : size_little.result ≡ option-Option-make-Some ℕ in-Some.field-0; }
+        valid_id : { result : Bool; ensures : { value : ⟦result ≡ specs.valid_id id.now⟧ where id = { now = (&main-string-1).now; }, result = valid_id.result; }; }
+        if-valid_id : { is : valid_id.result ≡ true; }
+        ranges-value-field-0 : { value : in-Some.field-0 < (2 ^ 32); }
+        if-size_little-eq40 : { is : in-Some.field-0 ≡ 40; }
+        value-is : after-match-size_little.value ≡ 40
+      | inr way
+        not-in-Some : { branch :
+        | inl way
+          in-None : { is : size_little.result ≡ option-Option-make-None ℕ; }
+        | inr (inl way)
+          in-Some : { field-0 : ℕ; is : size_little.result ≡ option-Option-make-Some ℕ in-Some.field-0; }
+          valid_id : { result : Bool; ensures : { value : ⟦result ≡ specs.valid_id id.now⟧ where id = { now = (&main-string-1).now; }, result = valid_id.result; }; }
+          if-valid_id : { is : valid_id.result ≡ false; }
+        | inr (inr way)
+          -- as in the way before, through valid_id
+          if-valid_id : { is : valid_id.result ≡ true; }
+          ranges-value-field-0 : { value : in-Some.field-0 < (2 ^ 32); }
+          if-size_little-eq40 : { is : ¬ (in-Some.field-0 ≡ 40); }
+        }
+        value-is : after-match-size_little.value ≡ 0
+      }
+      ranges-after-match-size_little : { value : after-match-size_little.value < (2 ^ 8); }
+    goal returns, line 13 : ⟦result ≡ 41⟧ where result = after-match-size_little.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.vector.crate.needs use main-returns-goal
+      pub main-returns {𝓁} : main-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      main-returns known = grind_qf
+
+found 1 error
+Target //neu/programs/vector41:vector failed to build
+ERROR: Build did NOT complete successfully

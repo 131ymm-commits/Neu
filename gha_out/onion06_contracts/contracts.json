@@ -1,0 +1,262 @@
+{
+ "сборки": {
+  "core": {
+   "код": 0,
+   "секунд": 307
+  },
+  "table": {
+   "код": 0,
+   "секунд": 14
+  },
+  "vectorcraft": {
+   "код": 0,
+   "секунд": 5
+  },
+  "anicraft": {
+   "код": 0,
+   "секунд": 5
+  },
+  "back": {
+   "код": 0,
+   "секунд": 6
+  },
+  "contract": {
+   "код": 0,
+   "секунд": 8
+  },
+  "clones": {
+   "код": 0,
+   "секунд": 5
+  },
+  "texts": {
+   "код": 0,
+   "секунд": 3
+  },
+  "broken": {
+   "код": 1,
+   "секунд": 3
+  },
+  "wrong41": {
+   "код": 1,
+   "секунд": 3
+  },
+  "off_by_one": {
+   "код": 1,
+   "секунд": 2
+  },
+  "dialect": {
+   "код": 1,
+   "секунд": 3
+  },
+  "falls_half": {
+   "код": 0,
+   "секунд": 3
+  },
+  "falls": {
+   "код": 1,
+   "секунд": 3
+  },
+  "spins_half": {
+   "код": 0,
+   "секунд": 3
+  },
+  "spins": {
+   "код": 1,
+   "секунд": 3
+  }
+ },
+ "ответы": {
+  "table/vector": {
+   "ответ": 40,
+   "байт": 79128,
+   "отпечаток": "db2ba466a0f524c1"
+  },
+  "table/anim": {
+   "ответ": 7,
+   "байт": 79128,
+   "отпечаток": "808b7924f71b119d"
+  },
+  "vectorcraft/vector": {
+   "ответ": 40,
+   "байт": 79048,
+   "отпечаток": "ac22dc74bc3451a6"
+  },
+  "vectorcraft/anim": {
+   "ответ": 7,
+   "байт": 79048,
+   "отпечаток": "84c0b4a5f58b5924"
+  },
+  "anicraft/vector": {
+   "ответ": 40,
+   "байт": 79088,
+   "отпечаток": "00e37f3c71eca673"
+  },
+  "anicraft/anim": {
+   "ответ": 7,
+   "байт": 79088,
+   "отпечаток": "8c353768f291fb26"
+  },
+  "texts/texts": {
+   "ответ": 47,
+   "байт": 79416,
+   "отпечаток": "81d9662aebe8777f"
+  }
+ },
+ "аксиом не просили": true,
+ "просьбы об аксиомах": "",
+ "1. цепь замкнута": true,
+ "2. тела ids доказаны по одному договору": {
+  "таблица": true,
+  "сравнения": true,
+  "знаки в строке": true
+ },
+ "2. замены": {
+  "vectorcraft": {
+   "код": 0,
+   "секунд": 5,
+   "доказано": true,
+   "перепроверено сверх ids и вердикта": []
+  },
+  "anicraft": {
+   "код": 0,
+   "секунд": 5,
+   "доказано": true,
+   "перепроверено сверх ids и вердикта": []
+  },
+  "back": {
+   "код": 0,
+   "секунд": 6,
+   "доказано": true,
+   "перепроверено сверх ids и вердикта": []
+  }
+ },
+ "2. замена не трогает остальных": true,
+ "2. контроль: сменился договор": {
+  "сработал": true,
+  "перепроверено": [
+   "//neu/libraries/manifest:manifest — договоры",
+   "//neu/libraries/manifest:manifest — теорема",
+   "//neu/libraries/manifest:manifest — типы",
+   "//neu/libraries/manifest:manifest.tests — теорема",
+   "//neu/programs/anim:anim — теорема",
+   "//neu/programs/anim:anim.tests — теорема",
+   "//neu/programs/vector:vector — теорема",
+   "//neu/programs/vector:vector.tests — теорема"
+  ],
+  "код": 0,
+  "секунд": 8
+ },
+ "3. порча поймана": {
+  "ids с «+»": true,
+  "обещание 41": true,
+  "† ошибка на единицу в bytes": true
+ },
+ "3. что назвал отказ": {
+  "broken": {
+   "valid_id": [
+    "returns-else-contains: ⟦result ≡ specs.valid_id id.now⟧ where id = args.id, result = false",
+    "loop-b-preserved: valid_id.loop-b { this-call = this-call; args = args; id = args.id; b-iterator = borrow-next.new; b-iterator-initial = into_iter.result; target = target; }"
+   ]
+  },
+  "wrong41": {
+   "main": [
+    "returns: ⟦result ≡ 41⟧ where result = after-match-size_little.value"
+   ]
+  },
+  "off_by_one": {
+   "number_at": [
+    "returns-then-width-len: ⟦result ≡ specs.number_at width big bytes.now at⟧ where bytes = args.bytes, at = args.at, width = args.width, big = args.big, result = option-Option-make-None ℕ"
+   ]
+  },
+  "dialect": {
+   "names-v_id-valid_id": [
+    "returns: ⟦result ≡ specs.valid_id id.now⟧ where id = args.id, result = after-if-contains.value"
+   ],
+   "names-a_id-valid_id": [
+    "returns: ⟦result ≡ specs.valid_id id.now⟧ where id = args.id, result = after-if-contains.value"
+   ]
+  }
+ },
+ "4. настоящий текст, диалект Rust": "доказано 3 из 5",
+ "4. какие": [
+  "numbers-light-u32_at",
+  "numbers-any-le_u16",
+  "numbers-pdf-u16_at"
+ ],
+ "4. † имена на своём диалекте": "доказано 2 из 2",
+ "4. что назвал отказ": {},
+ "4. † дословно в исходниках клонов": "5 из 5",
+ "4. † контроль: на диалекте Rust имена отвергнуты": true,
+ "4. † программа texts доказана и отвечает 47": true,
+ "4. † договор полный: не падает и заканчивается": true,
+ "4. † контроль полного договора": {
+  "падает": {
+   "отвергнута": true,
+   "без #![total] прошла": true,
+   "что назвал отказ": {
+    "numbers-light-u32_at": [
+     "add-allowed: ((address_space target) ≤ (args.at + 4)) → (numbers-light-u32_at-panics_only_if this-call args.b args.at)",
+     "checked_subslice-allowed: ((slice-index-checked_subslice-bounds-panics_only_if (ops-range-Range-Value ℕ) (slice-RefSlice-Value ℕ) (slice-RefSlice-Value ℕ) (slice-index-impl-SliceIndex-a-T-for-Range-usize-members ℕ) this-call { start = args.at; end = args.at + 4; } args.b panicking-Location-make-Unknown) → (numbers-light-u32_at-panics_only_if this-call args.b args.at)) → ((⟦¬ I-SliceIndex.fits range slice ⊎ bounds-panic⟧ where range = { start = args.at; end = args.at + 4; }, slice = args.b) → (numbers-light-u32_at-panics_only_if this-call args.b args.at))"
+    ]
+   }
+  },
+  "зависает": {
+   "отвергнута": true,
+   "без #![total] прошла": true,
+   "что назвал отказ": {
+    "numbers-light-u32_at": [
+     "loop-at-init: numbers-light-u32_at.loop-at { this-call = this-call; args = args; b = args.b; at = args.at; target = target; }",
+     "loop-at-preserved: numbers-light-u32_at.loop-at { this-call = this-call; args = args; b = args.b; at = args.at; target = target; }",
+     "loop-at-smaller: (numbers-light-u32_at.loop-at-measure { args = { b = args.b.now; at = args.at; }; b = args.b.now; at = args.at; }) < (numbers-light-u32_at.loop-at-measure { args = { b = args.b.now; at = args.at; }; b = args.b.now; at = args.at; })",
+     "returns-in_err-checked_add: ⟦result ≡ specs.number_at 4 false b.now at⟧ where b = args.b, at = args.at, result = option-Option-make-None ℕ",
+     "returns-in_err-get: ⟦result ≡ specs.number_at 4 false b.now at⟧ where b = args.b, at = args.at, result = option-Option-make-None ℕ",
+     "returns-in_err-ok: ⟦result ≡ specs.number_at 4 false b.now at⟧ where b = args.b, at = args.at, result = option-Option-make-None ℕ",
+     "returns: ⟦result ≡ specs.number_at 4 false b.now at⟧ where b = args.b, at = args.at, result = option-Option-make-Some ℕ from_le_bytes.result"
+    ]
+   }
+  }
+ },
+ "секунд всего": 376,
+ "5. цена": {
+  "куски базы": {
+   "код": 68,
+   "договоры": 40,
+   "доказательства": 129,
+   "строк на строку кода": 2.49,
+   "код без обёрток": 58,
+   "на строку без обёрток": 2.91
+  },
+  "библиотека": {
+   "код": 10,
+   "договоры": 4,
+   "доказательства": 3,
+   "строк на строку кода": 0.7,
+   "код без обёрток": 6,
+   "на строку без обёрток": 1.17
+  },
+  "программы": {
+   "код": 35,
+   "договоры": 6,
+   "доказательства": 60,
+   "строк на строку кода": 1.89,
+   "код без обёрток": 27,
+   "на строку без обёрток": 2.44
+  },
+  "настоящий текст клонов": {
+   "код": 34,
+   "договоры": 8,
+   "доказательства": 89,
+   "строк на строку кода": 2.85,
+   "код без обёрток": 15,
+   "на строку без обёрток": 6.47
+  },
+  "всего": {
+   "код": 147,
+   "договоры": 58,
+   "доказательства": 281,
+   "строк на строку кода": 2.31,
+   "код без обёрток": 106,
+   "на строку без обёрток": 3.2
+  }
+ }
+}
