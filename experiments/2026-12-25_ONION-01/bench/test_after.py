@@ -39,4 +39,6 @@ eq([round(x, 6) for x in A.by_task({'б': [R(2, 1)], 'а': [R(1, 1), R(3, 1)]}, 
 one = {'common/yio.py': 'def load(x):\n    return x\n'}; two = {'common/yio.py': one['common/yio.py'] + '\n\ndef dump(x):\n    return x\n', 'common/myyaml.py': 'def _construct_map(x):\n    return x\n'}
 eq(A.readers([['myyaml.py:_construct_map', 2, ['b', 'cfn-flip']], ['myyaml.py:dump', 2, ['b', 'cfn-flip']], ['yio.py:load', 2, ['b', 'cfn-flip']], ['myyaml.py:load', 9, ['a', 'b']]], [('a', one), ('b', two), ('cfn-flip', two)]), {'функции': [{'функция': 'myyaml.py:_construct_map', 'кто входит': ['b', 'cfn-flip'], 'появилась при': 'b'}], 'программы': ['b', 'cfn-flip']}, 'общее чтение: только чтение, только с cfn-flip, шаг появления')
 eq(A.readers([], [('a', one)]), {'функции': [], 'программы': []}, 'общего чтения нет')
+said = lambda role, x: {'прогон': {'переписка': [{'role': 'user', 'content': 'a: {<<: *b}'}, {'role': role, 'content': [{'type': 'text', 'text': 'b'}, x]}]}}; ask = lambda text: said('assistant', {'type': 'tool_use', 'input': {'command': text}})
+eq([A.tried(ask(x)) for x in ("printf 'm: {<<: *b}'", 'x\\n<<: {m: 1}', "cat <<'EOF'\nk: 1\nEOF", "if key == '<<': pass", 'sed -n 1,5p')] + [A.tried(said('user', {'type': 'tool_result', 'content': '<<: *b'}))], [True, True, False, False, False, False], 'пробовала ли модель слияние сама')
 print('проверок пройдено:', n)
