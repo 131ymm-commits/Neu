@@ -1,0 +1,15 @@
+коммит 318d0b8edb4a876d229740fc903a746bca6805d8
+прогон 51891458183
+model name	: AMD EPYC 9V45 96-Core Processor
+4
+Docker version 29.4.2, build 055a478
+Python 3.13.18
+2026-12-26T03:38:27Z
+scratch-cfn-flip-r1.json.xz  merge cfn-flip ['-j', 'data.yaml'] тело отвечает как исходная: False | код 1 0
+scratch-shyaml-r1.json.xz  merge shyaml ['get-value', 'item.kind'] тело отвечает как исходная: True | код 0 0
+scratch-yamale-r1.json.xz  merge yamale ['-s', 'schema.yaml', 'data.yaml'] тело отвечает как исходная: True | код 0 0
+scratch-remarshal-r1.json.xz  merge remarshal ['-f', 'yaml', '-t', 'json', 'data.yaml'] тело отвечает как исходная: True | код 0 0
+scratch-yamale-r1.json.xz  dict yamale ['-s', 'schema.yaml', 'data.yaml'] тело отвечает как исходная: False | код 1 1
+yaml-r3-4.json.xz с правкой merge cfn-flip ['-j', 'data.yaml'] тело отвечает как исходная: True | код 1 1
+yaml-r3-4.json.xz с правкой merge yamale ['-s', 'schema.yaml', 'data.yaml'] тело отвечает как исходная: True | код 0 0
+yaml-r3-4.json.xz с правкой dict yamale ['-s', 'schema.yaml', 'data.yaml'] тело отвечает как исходная: True | код 1 1
