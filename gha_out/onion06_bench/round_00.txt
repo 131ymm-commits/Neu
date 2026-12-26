@@ -1,0 +1,37 @@
+Extracting Bazel installation...
+Starting local Bazel server (9.3.1) and connecting to it...
+Build label: 9.3.1
+Build target: @@//src/main/java/com/google/devtools/build/lib/bazel:BazelServer
+Build time: Wed Oct 21 00:49:41 2026 (1792543781)
+Build timestamp: 1792543781
+Build timestamp as int: 1792543781
+usage: rattle STEP --crate-name NAME --output FILE [OPTION]... INPUT...
+
+steps:
+  build NAME=ROOT[,DEPENDENCY]...
+                          compile these crates and link them, with no proofs; for a crate that is
+bazel-bin: /work/bazel/d89e356190f021e57400822dde626507/execroot/_main/bazel-out/k8-fastbuild/bin
+bazel-genfiles: /work/bazel/d89e356190f021e57400822dde626507/execroot/_main/bazel-out/k8-fastbuild/bin
+bazel-testlogs: /work/bazel/d89e356190f021e57400822dde626507/execroot/_main/bazel-out/k8-fastbuild/testlogs
+character-encoding: file.encoding = ISO-8859-1, defaultCharset = ISO-8859-1, sun.jnu.encoding = UTF-8
+command_log: /work/bazel/d89e356190f021e57400822dde626507/command.log
+committed-heap-size: 92MB
+execution_root: /work/bazel/d89e356190f021e57400822dde626507/execroot/_main
+gc-count: 15
+gc-time: 51ms
+install_base: /work/bazel/install/1fa1a41c88a552221379e9a42f282033
+java-home: /work/bazel/install/1fa1a41c88a552221379e9a42f282033/embedded_tools/jdk
+java-runtime: OpenJDK Runtime Environment (build 25.0.2+10-LTS) by Azul Systems, Inc.
+java-vm: OpenJDK 64-Bit Server VM (build 25.0.2+10-LTS, mixed mode) by Azul Systems, Inc.
+local_resources: RAM=15700MB, CPU=4.0
+max-heap-size: 4116MB
+output_base: /work/bazel/d89e356190f021e57400822dde626507
+output_path: /work/bazel/d89e356190f021e57400822dde626507/execroot/_main/bazel-out
+package_path: %workspace%
+release: release 9.3.1
+repository_cache: /work/bazel-repos
+server_log: /work/bazel/d89e356190f021e57400822dde626507/java.log.8424b99e1260.?.log.java.20261226-164729.18
+server_pid: 18
+used-heap-size: 40MB
+workspace: /rattle/rattle
+готов к работе в 16:47:32 UTC
