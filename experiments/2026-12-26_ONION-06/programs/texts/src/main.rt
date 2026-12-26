@@ -1,6 +1,7 @@
 //! Программа зовёт настоящие функции клонов и складывает два прочитанных числа: 40 и 7.
 
 #![targets("x86_64-linux")]
+#![total]
 
 use clones::names::{a_id, v_id};
 use clones::numbers::{any, light, pdf};

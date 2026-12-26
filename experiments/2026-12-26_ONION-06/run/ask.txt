@@ -1,1 +1,2 @@
-стоп
+dev //neu/clones:clones
+dev //neu/programs/texts:texts
