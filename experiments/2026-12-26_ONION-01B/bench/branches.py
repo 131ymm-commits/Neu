@@ -25,12 +25,12 @@ Examples: /work/examples/{p}.txt.'''
 # обе просьбы одинаково подробно говорят, чем читается и пишется YAML: иначе прирост второй ветви дала бы сама подсказка, а не свобода. Каждая фраза первой сверена с таблицей исходных программ (test_branches.py, SAID)
 RULES = {'точно': '''The programs sometimes disagree about the same input, for example about what `yes` or a repeated key means in YAML. In this body they still do: each command keeps the behaviour of its own original. The installed commands and the examples show it. This is how the originals differ.
 - Reading: shyaml, cfn-flip and yamale read YAML with PyYAML (YAML 1.1). yes, no, on and off are booleans, 010 is 8, 1:30 is 90, and of two equal keys the last one wins. remarshal reads it with ruamel.yaml (YAML 1.2): yes, no, on, off and 1:30 are text, 010 is 10, and a repeated key is an error. `<<` is expanded, but cfn-flip refuses it. A value with an unknown tag keeps the tag in shyaml and remarshal and is an error in yamale. cfn-flip turns short function tags such as !Ref into their long form.
-- Writing: shyaml and cfn-flip write YAML with PyYAML, remarshal writes it with ruamel.yaml. Lists are indented under their key only in cfn-flip, letters outside ASCII are escaped only in shyaml, a tagged word is quoted only in cfn-flip, and words such as yes are left without quotes only in remarshal. A single value is followed by a line `...` only in cfn-flip and starts on a new line only in remarshal. A text with a line break is written in double quotes by cfn-flip and remarshal and in single quotes by shyaml.
-- What else differs: options, line width, the layout of JSON, what a program does with several documents or an empty input, and the special styles of cfn-flip for long texts and account numbers.''',
+- Writing: shyaml writes YAML with PyYAML's CSafeDumper (the one written in C) and default_flow_style=False, cfn-flip with PyYAML's Dumper (the one written in Python), default_flow_style=False and allow_unicode=True, remarshal with ruamel.yaml, YAML(pure=True) and default_flow_style = False. Lists are indented under their key only in cfn-flip, letters outside ASCII are escaped only in shyaml, a tagged word is quoted only in cfn-flip, and words such as yes are left without quotes only in remarshal. A single value is followed by a line `...` only in cfn-flip and starts on a new line only in remarshal. A text with a line break is written in double quotes by cfn-flip and remarshal and in single quotes by shyaml.
+- What else differs: options, line width, the layout of JSON, what a program does with several documents or an empty input, and the special styles of cfn-flip for long texts, for account numbers and, with -c, for texts with line breaks.''',
  'правило': '''The programs sometimes disagree about the same input, for example about what `yes` or a repeated key means in YAML. In this body they do not: one set of YAML rules holds for all commands. The installed commands and the examples already follow it. The source and the documentation of a program may say otherwise; then the rule wins.
 - Reading: YAML is read the way PyYAML's SafeLoader reads it (YAML 1.1). yes, no, on and off are booleans, 010 is 8, 1:30 is 90, `<<` is expanded, and of two equal keys the last one wins. A value with an unknown tag is read as the plain value; a program that can print tags keeps the tag. cfn-flip still turns short function tags such as !Ref into their long form.
 - Writing: YAML is written the way PyYAML's SafeDumper (the one written in Python, not the C one) writes it with default_flow_style=False, allow_unicode=True and sort_keys=False. So lists are not indented under their key, a tagged word is quoted, and a single value is followed by a line `...`. A text with a line break is written in double quotes.
-- What stays different: options, line width, the layout of JSON, what a program does with several documents or an empty input, and the special styles of cfn-flip for long texts and account numbers. The format yaml-1.2 of remarshal and the option -p ruamel of yamale also stay as they are.'''}
+- What stays different: options, line width, the layout of JSON, what a program does with several documents or an empty input, and the special styles of cfn-flip for long texts, for account numbers and, with -c, for texts with line breaks. With the format yaml-1.2 remarshal still reads YAML by the rules of YAML 1.2, as ruamel.yaml does, but writes it like all other YAML. The option -p ruamel of yamale stays as it is.'''}
 
 
 def task(branch, p, done):
@@ -53,8 +53,9 @@ class Branch(X.Bench):
         return super().job(rid, phase, task(self.branch, name, keep), ws, ro, BRANCH[self.branch][1], judge_image, env, code, cmd, name, keep, seen, meta)
 
 
-# сценарий one: эталон и исходные программы в папке _orig, вход в них - через общую функцию launch (6 строк, её зовут все четыре), рядом функция only (3 строки, её зовёт одна yamale): мера 1 такого тела известна заранее, 6 из 9
-GATE = 'def launch(program):\n    import sys\n    sys.path.insert(0, "/work/body/_orig")\n    import _one\n    code = _one.run(program)\n    return code\n'
+# сценарий one: эталон и исходные программы в папке _orig, вход в них - через общую функцию launch (6 строк, её зовут все четыре), рядом функция only (3 строки, её зовёт одна yamale): доли такого тела известны заранее - 6 из 9 строк функций, 5 из 7 исполнимых.
+# Программа может выйти и не вернуться, поэтому её вызов - последняя строка launch
+GATE = 'def launch(program):\n    import sys\n    sys.path.insert(0, "/work/body/_orig")\n    import _one\n    start = _one.run\n    return start(program)\n'
 LONE = 'def only(x):\n    y = x\n    return y\n'
 
 
@@ -64,7 +65,7 @@ class Stub(Z.Client):
 
     def plan(self, text):
         out = super().plan(text)      # исходный remarshal спрашивает свою версию у сведений о пакете: без них он не запускается, а заглушка пилота их не копирует
-        out = [[(tool, {**x, 'command': x['command'].replace('for x in remarshal;', 'for x in remarshal $(cd "$S" && ls -d remarshal-*.dist-info);')}) if tool == 'bash' else (tool, x) for tool, x in step] for step in out]
+        out = [[(tool, {**x, 'command': x['command'].replace('for x in remarshal;', 'for x in remarshal $(cd "$S" && ls -d remarshal-*.dist-info);')}) if tool == 'bash' and 'command' in x else (tool, x) for tool, x in step] for step in out]      # у шагов spy команды может не быть
         if not self.one: return out
         p = next(q for q in X.SETS['yaml'] if f'move the program `{q}` into the body' in text); body = 'import sys\nfrom common.gate import launch\n' + ('from common.lone import only\nonly(1)\n' if p == 'yamale' else '') + f'sys.exit(launch("{p}"))\n'; done = False
         files = {'_orig/_one.py': open(HERE + '/one/_one.py', encoding='utf-8').read(), 'common/gate.py': GATE, 'common/lone.py': LONE}; put = [('bash', {'command': 'rm -f ' + ' '.join(f'/work/body/{f}' for f in files)}), *[('str_replace_based_edit_tool', {'command': 'create', 'path': f'/work/body/{f}', 'file_text': t}) for f, t in files.items()]]

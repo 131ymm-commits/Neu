@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ONION-01B, шаг 2: сухой прогон двух ветвей на заглушках - вся цепочка без единого платного вызова; исход каждого сценария известен заранее (check_branches.py). Потом меры, чтение и расчёт чувствительности.
-# Прогон 2 (26.12.2026): просьбы двух ветвей уравнены; заглушка копирует сведения о пакете remarshal; проверка читает саму просьбу, а не системную.
+# Прогон 3 (26.12.2026): правки по замечаниям независимой проверки - просьбы, своя мера у второго сравнения, примеры для списка отличий (probe_list.py), чувствительность каждого сравнения отдельно.
 set -euo pipefail
 OUT="$(realpath "$1")"; source experiments/2026-12-26_ONION-01B/jobs/head.sh
 S="$PWD/gha_out/onion01b_sets"; rm -rf "$OUT"/{good,one,resume,money,spy,x,lists,labels}; Z="$(mktemp -d)"
@@ -11,6 +11,8 @@ docker build --progress plain -t onion01:one "$B/bench/one" > "$Z/one.log" 2>&1 
 # хватает ли слов просьбы: те же ответы без библиотеки на C
 python3 -B "$B/bench/loader_check.py" "$S" "$OUT/loader.json"
 run() { local d="$1" s="$2"; shift 2; echo "== $d, заглушка $s"; python3 -B "$B/bench/branches.py" "$OUT/$d" --stub "$s" "$@"; }
+# примеры и оговорки списка отличий: один вход - исходной программе и эталону
+python3 -B "$B/bench/probe_list.py" "$OUT/probe.json"
 # испорченная правда: один закрытый ответ второй ветви другой - стенд обязан отказаться до первого вызова
 cp -r "$S" "$Z/bad"; python3 -B - "$Z/bad/rule/sets/yamale.json.xz" <<"PY"
 import json, lzma, sys
@@ -33,8 +35,8 @@ python3 -B - "$OUT" <<"PY"
 import json, os, re, sys
 o = sys.argv[1]
 for f in sorted(os.listdir(o + "/lists")):
-    ids = re.findall(r"^=== (F\d+) \|", open(f"{o}/lists/{f}", encoding="utf-8").read(), re.M)
-    for q in "AB": os.makedirs(f"{o}/labels/{q}", exist_ok=True); json.dump({i: "convert" for i in ids}, open(f"{o}/labels/{q}/{f[:-4]}.json", "w"))
+    ids = re.findall(r"^=== (F\d+) \| \S+ \| (\S+) \|", open(f"{o}/lists/{f}", encoding="utf-8").read(), re.M); job = {"launch": "yaml-in", "only": "yaml-out"}
+    for q in "AB": os.makedirs(f"{o}/labels/{q}", exist_ok=True); json.dump({i: job.get(name, "convert") for i, name in ids}, open(f"{o}/labels/{q}/{f[:-4]}.json", "w"))
 PY
 python3 -B "$B/bench/branch_measure.py" счёт "$OUT/measure.json" "$OUT/seen.json.xz" "$OUT/one" "$OUT/labels"
 # чувствительность считается по телам пилота, от заглушек не зависит

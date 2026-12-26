@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path
 import base64, box as B, judge as J, sets as S, shared_docs as D      # noqa: E402
 
 BRANCH = {'точно': ('exact', 'orig'), 'правило': ('rule', 'one')}; FOUR = ('shyaml', 'cfn-flip', 'remarshal', 'yamale')
-# случаи пилота о том, чего нет в справке: 9 из 11 промахов переваривания вышли из-за таких (отчёт пилота, §9); открытый 096 убран по той же причине
+# случаи пилота о том, чего нет в справке: на них пришлись 8 из 11 промахов переваривания в пилоте; открытый 096 убран по той же причине
 BEYOND = {'remarshal': {'096', '092', '095', '051', '094', '091'}, 'yamale': {'077', '078'}}
 enc = lambda x: None if x is None else base64.b64encode(x.encode()).decode()
 
