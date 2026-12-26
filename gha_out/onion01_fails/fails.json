@@ -1951,5 +1951,29 @@
     "ошибка": ""
    }
   ]
+ },
+ "claude-sonnet-5-6 join-Y6-body-r1": {
+  "фаза": "join",
+  "ветвь": "тело",
+  "конец": "модель закончила",
+  "не прошло": 1,
+  "виды": {
+   "mixed": 1
+  },
+  "случаи": [
+   {
+    "id": "112",
+    "вид": "mixed",
+    "вызов": "$ commands/recast.py schema.yaml json input.json\n--- FILE input.json\n{\n \"name\": \"web\",\n \"version\": \"~\",\n \"started\": \"2026-05-01 10:20:30\",\n \"labels\": \"{a: b}\",\n \"notes\": \"- 1\\n- x\",\n \"limit\": \"\",\n \"strictly\": \"null\",\n \"debug\": \"False\"\n}\n\n--- FILE schema.yaml\nname: str(min=1)\nversion: str()\nport: int(min=1, max=65535, required=False)\ndebug: bool(required=False)\nratio: num(required=False)\nsince: day(required=False)\nstarted: timestamp(required=False)\nmode: enum('on', 'off', 'auto', required=False)\nlevel: enum(1, 2, 3, required=False)\nlimit: any(int(min=0), enum('none'), required=False)\nstrictly: int(required=False, none=False)\nhosts: list(str(), required=False)\nports: list(int(), max=4, required=False)\nflags: list(int(), bool(), required=False)\nlabels: map(str(), required=False)\nweights: map(num(), key=str(min=2), required=False)\nowner: include('person', required=False)\nteam: list(include('person'), required=False)\nextra: any(required=False)\nnotes: list(required=False)\nmeta: map(required=False)\n---\nperson:\n  name: str()\n  zip: str(required=False)\n  age: int(required=False)\n  admin: bool(required=False)\n",
+    "код": [
+     1,
+     1
+    ],
+    "повторился": true,
+    "ждали": "strictly: 'null' is not a int.\n",
+    "вышло": "limit: '' is not a int.\nlimit: '' not in ('none',)\nstrictly: 'null' is not a int.\n",
+    "ошибка": ""
+   }
+  ]
  }
 }

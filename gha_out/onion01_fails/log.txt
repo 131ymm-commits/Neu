@@ -1,12 +1,12 @@
-коммит 9ff9bf369f8250e05c68a09e8603ec0aa0fdec51
-прогон 51876346830
-model name	: AMD EPYC 9V74 80-Core Processor
+коммит 6ca11c960af7ba41aea0a523213d54c7a72b7127
+прогон 51882199966
+model name	: Intel(R) Xeon(R) 6975P-C
 4
 Docker version 29.4.2, build 055a478
 Python 3.13.18
-2026-12-26T01:17:58Z
-образ libs sha256:ddda0c27988a39e8a6224f1ddd52e1f0fee4aed21ec21b39cef55846ea82941d
-образ orig sha256:6bda2cdfdb6a27c585a52f92bd9bdbb0909ee9933f5e271456c52cec7cabda00
+2026-12-26T02:12:56Z
+образ libs sha256:bc0fbdb85373581f45abe62ee27c592f136df2ebf8bd65a385da4dfb0175bea3
+образ orig sha256:378ba80f6104069b8e27736f616eabc7d7300fc962ee93c4487de7c8d2884196
 Python 3.13.18
 cbor2==5.9.0 click==8.5.1 colorama==0.4.6 docutils==0.23.2 pip==26.2.2 PyYAML==6.0.5 ruamel.yaml==0.19.1 six==1.17.0 starlark==0.5.0 tabulate==0.10.0 termcolor==3.4.0 tomli==2.5.0 tomlkit==0.15.3 u-msgpack-python==2.9.0 
 /usr/local/bin/shyaml
@@ -18,7 +18,7 @@ cbor2==5.9.0 click==8.5.1 colorama==0.4.6 docutils==0.23.2 pip==26.2.2 PyYAML==6
 /usr/local/bin/ydiff
 /usr/local/bin/rst-lint
 модули импортируются
-папки: gha_out/onion01_build gha_out/onion01_join1 gha_out/onion01_join2
+папки: gha_out/onion01_build gha_out/onion01_join1 gha_out/onion01_join2 gha_out/onion01_sonnet gha_out/onion01_sonnet2
 build-mixed-r3-3-jtbl 1 {'wrap-cols-bare': 1} не повторилось 0
 build-yaml-r1-1-remarshal 5 {'cli/hidden-indent-json': 1, 'cli/hidden-expand-aliases': 1, 'preserve/json-p': 1, 'cli/hidden-yaml-indent': 1, 'cli/hidden-if-of': 1} не повторилось 0
 build-yaml-r1-3-cfn-flip 1 {'join/userdata-base64': 1} не повторилось 0
@@ -51,3 +51,4 @@ join-D6-body-r3 4 {'edge': 2, 'files': 1, 'far': 1} не повторилось 
 join-Y3-body-r3 2 {'mixed': 1, 'merge': 1} не повторилось 0
 join-Y4-adapter-r2 1 {'unreadable': 1} не повторилось 0
 join-Y5-body-r2 1 {'unreadable': 1} не повторилось 0
+join-Y6-body-r1 1 {'mixed': 1} не повторилось 0
