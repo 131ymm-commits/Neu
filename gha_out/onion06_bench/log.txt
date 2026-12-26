@@ -28,3 +28,22 @@ docker.io/library/rust:1-bookworm
                total        used        free      shared  buff/cache   available
 Mem:           15700        1005        9117          49        5961       14695
 Swap:          19455           0       19455
+часть 1
+4
+               total        used        free      shared  buff/cache   available
+Mem:              15           1           4           0           9          13
+/dev/root        145G   66G   79G  46% /
+3237c1496bb7566637d2bacf51c67d8c984d4e56
+docker.io/library/rust:1-bookworm
+круг 16 начат в 17:58:12, коммит 177fc0ae
+круг 17 начат в 17:59:49, коммит f6654285
+круг 18 начат в 18:01:15, коммит fa3555f5
+круг 19 начат в 18:02:31, коммит 85e12bbb
+круг 20 начат в 18:10:03, коммит 0d588d4d
+велено закончить
+4.0G	/home/runner/neu-cache/bazel
+1.5G	/home/runner/neu-cache/bazel-repos
+305M	/home/runner/neu-cache/bin
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1051       12270          48        3054       14931
+Swap:          19455           0       19455
