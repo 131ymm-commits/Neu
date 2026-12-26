@@ -1,0 +1,253 @@
+=== dev //neu/clones:clones  — код 1, 1 с
+
+Target //neu/clones:clones.dev up-to-date:
+  bazel-bin/neu/clones/clones.dev
+error: module `std.Logic` has no `⊥` that can be named from here. `⊥` is built in: if you mean that one, take it off this line
+ --> neu/clones/proofs/Marks.antt:8:20
+  |
+8 | from std.Logic use ⊥, ◌↔◌
+  |                    ^
+
+error: a match on constructors stands here, and the type of what it matches on, `false ≡ true → ⊥`, is a function type; write a variable or `_` here
+  --> neu/clones/proofs/Marks.antt:26:16
+   |
+26 | not_true false no = refl
+   |                ^^
+
+found 2 errors
+
+=== dev //neu/clones_rust:clones_rust  — код 1, 2 с
+
+Target //neu/clones_rust:clones_rust.dev up-to-date:
+  bazel-bin/neu/clones_rust/clones_rust.dev
+error: `names-v_id-valid_id` has goals that its tactic doesn't prove
+ --> neu/clones_rust/src/names.rt:8:5
+  |
+8 |     pub fn valid_id(id: &str) -> bool
+  |     ^
+    -- the contract of `names-v_id-valid_id-closure-1-FnMut-call_mut`, from its body:
+      this-call : ThisCall
+      args : { self : MutValue names-v_id-valid_id-closure-1-Value; parameter-1 : TupleOf (cons ℕ nil); }
+      requires : ⟦pre self.old arguments⟧ where self = args.self, arguments = args.parameter-1
+      ranges : { parameter-1-field-0 : args.parameter-1 < (2 ^ 8); }
+      is_ascii_alphanumeric : { result : Bool; ensures : { value : ⟦result ≡ specs.char.is_ascii_alphanumeric self.now⟧ where self = { now = args.parameter-1; }, result = is_ascii_alphanumeric.result; }; }
+      after-if-is_ascii_alphanumeric : { value : Bool; branch :
+      | inl way
+        after-if-is_ascii_alphanumeric-2 : { branch :
+        | inl way
+          if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ true; }
+        | inr way
+          if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+          matches!match-b : { value : Bool; branch :
+          | inl way
+            matches!in_46 : { is : IsOneOf (int_sort u8) (46 ∷ (95 ∷ (45 ∷ []))) args.parameter-1; }
+            value-is : matches!match-b.value ≡ true
+          | inr way
+            matches!in_default : { is : IsNoneOf (int_sort u8) (46 ∷ (95 ∷ (45 ∷ []))) args.parameter-1; }
+            value-is : matches!match-b.value ≡ false
+          }
+          matches!if : { is : matches!match-b.value ≡ true; }
+        }
+        value-is : after-if-is_ascii_alphanumeric.value ≡ true
+      | inr way
+        if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+        matches!match-b : { value : Bool; branch :
+        | inl way
+          matches!in_46 : { is : IsOneOf (int_sort u8) (46 ∷ (95 ∷ (45 ∷ []))) args.parameter-1; }
+          value-is : matches!match-b.value ≡ true
+        | inr way
+          matches!in_default : { is : IsNoneOf (int_sort u8) (46 ∷ (95 ∷ (45 ∷ []))) args.parameter-1; }
+          value-is : matches!match-b.value ≡ false
+        }
+        matches!if : { is : matches!match-b.value ≡ false; }
+        value-is : after-if-is_ascii_alphanumeric.value ≡ false
+      }
+      end-value : args.self.new ≡ args.self.old
+    returns, line 11 : after-if-is_ascii_alphanumeric.value
+    -- the goals of `names-v_id-valid_id`:
+      this-call : ThisCall
+      args : { id : str-RefStr-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { id-facts : str-RefStr-facts target args.id; }
+      new : { result : ops-range-RangeInclusive-Value ℕ; ensures : { value : ⟦(result.start ≡ start) × (result.end ≡ end) × (result.is_exhausted ≡ false)⟧ where start = 1, end = 64, result = new.result; }; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.id, result = len.result; }; range : len.result < (address_space target); }
+      contains : { result : Bool; }
+      drop-value : ⟦dropped self⟧ where self = new.result
+      after-if-contains : { value : Bool; branch :
+      | inl way
+        if-contains : { is : contains.result ≡ true; }
+        bytes : { result : str-chars-Bytes-Value; ensures : { value : ⟦result ≡ self.now⟧ where self = args.id, result = bytes.result; }; }
+        borrow-all : { new : str-chars-Bytes-Value; }
+        all : { result : Bool; ensures : { value : ⟦specs.results.Checks Self-Iterator.next_gives P-FnMut.post true self.old predicate result self.new⟧ where self = { old = bytes.result; new = borrow-all.new; }, predicate = { }, result = all.result; }; }
+        drop-value-2 : ⟦dropped self⟧ where self = borrow-all.new
+        if-all : { is : all.result ≡ true; }
+        value-is : after-if-contains.value ≡ true
+      | inr way
+        not-then-contains : { branch :
+        | inl way
+          if-contains : { is : contains.result ≡ false; }
+        | inr way
+          if-contains : { is : contains.result ≡ true; }
+          bytes : { result : str-chars-Bytes-Value; ensures : { value : ⟦result ≡ self.now⟧ where self = args.id, result = bytes.result; }; }
+          borrow-all : { new : str-chars-Bytes-Value; }
+          all : { result : Bool; ensures : { value : ⟦specs.results.Checks Self-Iterator.next_gives P-FnMut.post true self.old predicate result self.new⟧ where self = { old = bytes.result; new = borrow-all.new; }, predicate = { }, result = all.result; }; }
+          drop-value-2 : ⟦dropped self⟧ where self = borrow-all.new
+          if-all : { is : all.result ≡ false; }
+        }
+        value-is : after-if-contains.value ≡ false
+      }
+    goal returns, line 11 : ⟦result ≡ specs.valid_id id.now⟧ where id = args.id, result = after-if-contains.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.clones_rust.crate.needs use names-v_id-valid_id-returns-goal
+      pub names-v_id-valid_id-returns {𝓁} : names-v_id-valid_id-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      names-v_id-valid_id-returns known = grind_qf
+
+error: `names-a_id-valid_id` has goals that its tactic doesn't prove
+  --> neu/clones_rust/src/names.rt:17:5
+   |
+17 |     pub fn valid_id(id: &str) -> bool
+   |     ^
+    -- the contract of `names-a_id-valid_id-closure-1-FnMut-call_mut`, from its body:
+      this-call : ThisCall
+      args : { self : MutValue names-a_id-valid_id-closure-1-Value; parameter-1 : TupleOf (cons ℕ nil); }
+      requires : ⟦pre self.old arguments⟧ where self = args.self, arguments = args.parameter-1
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { parameter-1-field-0 : args.parameter-1 < (2 ^ 8); }
+      is_ascii_alphanumeric : { result : Bool; ensures : { value : ⟦result ≡ specs.char.is_ascii_alphanumeric self.now⟧ where self = { now = args.parameter-1; }, result = is_ascii_alphanumeric.result; }; }
+      after-if-is_ascii_alphanumeric : { value : Bool; branch :
+      | inl way
+        after-if-is_ascii_alphanumeric-2 : { branch :
+        | inl way
+          if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ true; }
+        | inr way
+          if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+          contains : { result : Bool; }
+          if-contains : { is : contains.result ≡ true; }
+        }
+        value-is : after-if-is_ascii_alphanumeric.value ≡ true
+      | inr way
+        if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+        contains : { result : Bool; }
+        if-contains : { is : contains.result ≡ false; }
+        value-is : after-if-is_ascii_alphanumeric.value ≡ false
+      }
+      end-value : args.self.new ≡ args.self.old
+    returns, line 20 : after-if-is_ascii_alphanumeric.value
+    -- the goals of `names-a_id-valid_id`:
+      this-call : ThisCall
+      args : { id : str-RefStr-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { id-facts : str-RefStr-facts target args.id; }
+      new : { result : ops-range-RangeInclusive-Value ℕ; ensures : { value : ⟦(result.start ≡ start) × (result.end ≡ end) × (result.is_exhausted ≡ false)⟧ where start = 1, end = 64, result = new.result; }; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.id, result = len.result; }; range : len.result < (address_space target); }
+      contains : { result : Bool; }
+      drop-value : ⟦dropped self⟧ where self = new.result
+      after-if-contains : { value : Bool; branch :
+      | inl way
+        if-contains : { is : contains.result ≡ true; }
+        bytes : { result : str-chars-Bytes-Value; ensures : { value : ⟦result ≡ self.now⟧ where self = args.id, result = bytes.result; }; }
+        borrow-all : { new : str-chars-Bytes-Value; }
+        all : { result : Bool; ensures : { value : ⟦specs.results.Checks Self-Iterator.next_gives P-FnMut.post true self.old predicate result self.new⟧ where self = { old = bytes.result; new = borrow-all.new; }, predicate = { }, result = all.result; }; }
+        drop-value-2 : ⟦dropped self⟧ where self = borrow-all.new
+        if-all : { is : all.result ≡ true; }
+        value-is : after-if-contains.value ≡ true
+      | inr way
+        not-then-contains : { branch :
+        | inl way
+          if-contains : { is : contains.result ≡ false; }
+        | inr way
+          if-contains : { is : contains.result ≡ true; }
+          bytes : { result : str-chars-Bytes-Value; ensures : { value : ⟦result ≡ self.now⟧ where self = args.id, result = bytes.result; }; }
+          borrow-all : { new : str-chars-Bytes-Value; }
+          all : { result : Bool; ensures : { value : ⟦specs.results.Checks Self-Iterator.next_gives P-FnMut.post true self.old predicate result self.new⟧ where self = { old = bytes.result; new = borrow-all.new; }, predicate = { }, result = all.result; }; }
+          drop-value-2 : ⟦dropped self⟧ where self = borrow-all.new
+          if-all : { is : all.result ≡ false; }
+        }
+        value-is : after-if-contains.value ≡ false
+      }
+    goal returns, line 20 : ⟦result ≡ specs.valid_id id.now⟧ where id = args.id, result = after-if-contains.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.clones_rust.crate.needs use names-a_id-valid_id-returns-goal
+      pub names-a_id-valid_id-returns {𝓁} : names-a_id-valid_id-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      names-a_id-valid_id-returns known = grind_qf
+
+found 2 errors
+
+=== dev //neu/base/ids_broken:ids  — код 1, 2 с
+
+Target //neu/base/ids_broken:ids.dev up-to-date:
+  bazel-bin/neu/base/ids_broken/ids.dev
+error: `valid_id` has goals that its tactic doesn't prove
+ --> neu/base/ids_broken/src/lib.rt:6:1
+  |
+6 | pub fn valid_id(id: &[u8]) -> bool
+  | ^
+    given loop-b : valid_id-loop-b → Type κ
+      -- valid_id-loop-b is { this-call : ThisCall; args : { id : slice-RefSlice-Value ℕ; }; id : slice-RefSlice-Value ℕ; b-iterator : slice-iter-Iter-Value ℕ; b-iterator-initial : slice-iter-Iter-Value ℕ; target : Target; }
+      this-call : ThisCall
+      args : { id : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { id-length : (2 * (length args.id.now)) < (address_space target); id-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.id.now; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.id, result = len.result; }; range : len.result < (address_space target); }
+      after-if-len-lt1-2 : { branch :
+      | inl way
+        if-len-lt1 : { is : len.result < 1; }
+      | inr way
+        if-len-lt1 : { is : 1 ≤ len.result; }
+        len-else-len-lt1 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.id, result = len-else-len-lt1.result; }; range : len-else-len-lt1.result < (address_space target); }
+        if-len-gt64 : { is : 64 < len-else-len-lt1.result; }
+      }
+      -- no longer known: after-if-len-lt1-2
+      if-len-lt1 : { is : 1 ≤ len.result; }
+      len-else-len-lt1 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.id, result = len-else-len-lt1.result; }; range : len-else-len-lt1.result < (address_space target); }
+      if-len-gt64 : { is : len-else-len-lt1.result ≤ 64; }
+      into_iter : { result : slice-iter-Iter-Value ℕ; ensures : { value : ⟦into_iter_gives self result⟧ where self = args.id, result = into_iter.result; }; }
+      loop-b : { b-iterator : slice-iter-Iter-Value ℕ; is-finite : ((slice-iter-impl-Iterator-for-Iter-a-T-members ℕ).remaining.at_most loop-b.b-iterator) < endless; invariant : valid_id.loop-b { this-call = this-call; args = args; id = args.id; b-iterator = loop-b.b-iterator; b-iterator-initial = into_iter.result; target = target; }; }
+      borrow-next : { new : slice-iter-Iter-Value ℕ; }
+      next : { result : option-Option-Value (RefValue ℕ); ensures : { value : ⟦next_gives self.old result self.new⟧ where self = { old = loop-b.b-iterator; new = borrow-next.new; }, result = next.result; }; range-variants : { Some : (this-field-0 : RefValue ℕ) → (next.result ≡ option-Option-make-Some (RefValue ℕ) this-field-0) → this-field-0.now < (2 ^ 8); }; }
+      in-Some : { field-0 : RefValue ℕ; is : next.result ≡ option-Option-make-Some (RefValue ℕ) in-Some.field-0; }
+      ranges-value-field-0 : { b : in-Some.field-0.now < (2 ^ 8); }
+      is_ascii_alphanumeric : { result : Bool; ensures : { value : ⟦result ≡ specs.char.is_ascii_alphanumeric self.now⟧ where self = { now = in-Some.field-0.now; }, result = is_ascii_alphanumeric.result; }; }
+      if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+      contains : { result : Bool; ensures : { value : ⟦result ≡ specs.contains table.now byte⟧ where table = { now = (&valid_id-string-0).now; }, byte = in-Some.field-0.now, result = contains.result; }; }
+      if-contains : { is : contains.result ≡ false; }
+      drop-b-iterator : ⟦dropped self⟧ where self = borrow-next.new
+    goal returns-else-contains, line 14 : ⟦result ≡ specs.valid_id id.now⟧ where id = args.id, result = false
+      -- no longer known: if-is_ascii_alphanumeric, contains, if-contains, drop-b-iterator
+      after-if-is_ascii_alphanumeric-3 : { branch :
+      | inl way
+        if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ true; }
+      | inr way
+        if-is_ascii_alphanumeric : { is : is_ascii_alphanumeric.result ≡ false; }
+        contains : { result : Bool; ensures : { value : ⟦result ≡ specs.contains table.now byte⟧ where table = { now = (&valid_id-string-0).now; }, byte = in-Some.field-0.now, result = contains.result; }; }
+        if-contains : { is : contains.result ≡ true; }
+      }
+    goal loop-b-preserved, line 12 : valid_id.loop-b { this-call = this-call; args = args; id = args.id; b-iterator = borrow-next.new; b-iterator-initial = into_iter.result; target = target; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ids.crate.needs use valid_id-returns-else-contains-goal
+      pub valid_id-returns-else-contains {𝓁} : valid_id-returns-else-contains-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      valid_id-returns-else-contains known = grind_qf
+
+found 1 error
+
+круг 03 закончен в 16:55:57 UTC
