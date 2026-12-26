@@ -1,0 +1,22 @@
+load("//bazel:rules.bzl", "rattle_library")
+load("//neu:bodies.bzl", "BODY")
+
+exports_files([
+    "specs/Lib.antt",
+    "src/lib.rt",
+])
+
+filegroup(
+    name = "proof_files",
+    srcs = glob(["proofs/**/*.antt"]),
+    visibility = ["//visibility:public"],
+)
+
+# Договор здесь, а тело — чьё угодно: программам и библиотеке всё равно.
+rattle_library(
+    name = "ids",
+    srcs = ["//neu/base/%s:src/lib.rt" % BODY["ids"]],
+    proofs = ["//neu/base/%s:proof_files" % BODY["ids"]],
+    root = "//neu/base/%s:src/lib.rt" % BODY["ids"],
+    deps = ["//neu/base/bytes"],
+)

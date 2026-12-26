@@ -1,0 +1,42 @@
+-- Таблица разрешает ровно те же байты, что правило из договора. Своего перебора у этого тела нет.
+from Prim.Native.Nat use ℕ, ◌<◌, ◌≤◌
+from Rattle.bytes.specs use contains, only
+from Rattle.ids.specs use allowed
+from RattleLanguage.Options use all
+from native.Bool use all_below, ltb, of_all_below
+from std.Bool use Bool, beq, false, false≢true, true
+from std.List use List, [], ◌∷◌
+from std.Logic use inl, inr, ◌⊎◌
+from std.Path use refl, sym, ◌∙◌, ◌≡◌
+
+beq_true : (x y : Bool) → beq x y ≡ true → x ≡ y
+beq_true true true e = refl
+beq_true false false e = refl
+beq_true true false e = absurd (false≢true e)
+beq_true false true e = absurd (false≢true e)
+
+-- числа от 256 — не байты: их нет ни в таблице, ни в правиле
+none_above : (table : List ℕ) (b : ℕ) → all (λ t. ltb t 256) table ≡ true → 256 ≤ b → contains table b ≡ false
+none_above [] b small high = refl
+none_above (t ∷ rest) b small high =
+    let others : all (λ it. ltb it 256) rest ≡ true = grind_qf only small in
+    let later : contains rest b ≡ false = none_above rest b others high in
+    grind_qf only (small, high, later)
+
+mod _ (table : List ℕ)
+    (checked : all_below 256 (λ b. beq (contains table b) (allowed b)) ≡ true)
+    (small : all (λ t. ltb t 256) table ≡ true) where
+  same_byte : (b : ℕ) → contains table b ≡ allowed b
+  same_byte b =
+      let cases : (b < 256) ⊎ (256 ≤ b) = omega in
+      let refused : 256 ≤ b → allowed b ≡ false = λ high. grind_qf only high in
+      elim cases [
+        | inl low ↦
+            beq_true (contains table b) (allowed b)
+              (of_all_below 256 (λ i. beq (contains table i) (allowed i)) checked b low)
+        | inr high ↦ none_above table b small high ∙ sym (refused high)
+      ]
+
+  pub same_ids : (id : List ℕ) → only table id ≡ all allowed id
+  same_ids [] = refl
+  same_ids (b ∷ rest) = rw (same_byte b, same_ids rest) refl

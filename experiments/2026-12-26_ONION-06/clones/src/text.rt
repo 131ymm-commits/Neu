@@ -1,0 +1,49 @@
+//! Пять функций клонов дословно (издатель storytold, набор ArtCraft; лицензии MIT и Apache-2.0).
+//! Добавлена только строка `ensures`: договор куска из базы. Дословность сверяет clones/check.py.
+
+#![dialect(Rust)]
+
+pub mod v_id {
+    // vectorcraft:crates/plugins/src/manifest.rs
+    pub fn valid_id(id: &str) -> bool
+        ensures { result ≡ specs.valid_id id.now }
+    {
+        (1..=64).contains(&id.len()) && id.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-'))
+    }
+}
+
+pub mod a_id {
+    // anicraft:crates/plugins/src/manifest.rs
+    pub fn valid_id(id: &str) -> bool
+        ensures { result ≡ specs.valid_id id.now }
+    {
+        (1..=64).contains(&id.len()) && id.bytes().all(|b| b.is_ascii_alphanumeric() || b"._-".contains(&b))
+    }
+}
+
+pub mod light {
+    // lightcraft:crates/denoise-core/src/archive.rs
+    pub fn u32_at(b: &[u8], at: usize) -> Option<u32>
+        ensures { result ≡ specs.number_at 4 false b.now at }
+    {
+        Some(u32::from_le_bytes(b.get(at..at.checked_add(4)?)?.try_into().ok()?))
+    }
+}
+
+pub mod any {
+    // craft-anything:crates/formats/src/unreal_sound.rs
+    pub fn le_u16(b: &[u8], at: usize) -> Option<u16>
+        ensures { result ≡ specs.number_at 2 false b.now at }
+    {
+        Some(u16::from_le_bytes(b.get(at..at.checked_add(2)?)?.try_into().ok()?))
+    }
+}
+
+pub mod pdf {
+    // pdfcraft:crates/print/src/font_names.rs
+    pub fn u16_at(bytes: &[u8], at: usize) -> Option<u16>
+        ensures { result ≡ specs.number_at 2 true bytes.now at }
+    {
+        Some(u16::from_be_bytes(bytes.get(at..at.checked_add(2)?)?.try_into().ok()?))
+    }
+}

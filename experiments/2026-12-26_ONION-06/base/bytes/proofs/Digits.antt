@@ -1,0 +1,109 @@
+-- Почему чтение байт за байтом даёт число из договора. Ширина и порядок байтов любые.
+from Prim.Native.Nat use suc, zero, ℕ, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌^◌, ◌≤◌
+from Rattle.bytes.specs use field, number, number_at
+from Rattle.core.specs.Lemmas.Unsafe.Elements use at_drop, at_reverse, at_take, take_next
+from Rattle.core.specs.Numbers.Bits use of_big_endian, of_little_endian
+from native.Bool use leb
+from native.List use
+    drop, drop-drop, get_elem?, length, length-append, length-drop, length-reverse, length-take_of_le, take,
+    take_of_length-le
+from native.Nat use le_of_eq, pow-le-pow_right, pow-suc
+from native.Numerals use add-one
+from std.Bool use Bool, cond, false, true
+from std.List use List, [], reverse, reverse-cons, ◌++◌, ◌∷◌
+from std.Option use Option, none, some
+from std.Path use ap, refl, sym, ◌∙◌, ◌≡◌
+
+-- байты поля, старший первым: в таком порядке их и читает цикл
+abbrev pub digits : (width : ℕ) (big : Bool) (bytes : List ℕ) (at : ℕ) → List ℕ
+digits width big bytes at = cond big (field width bytes at) (reverse (field width bytes at))
+
+-- ---- число и порядок байтов
+
+appended : (front : List ℕ) (x : ℕ) → of_big_endian (front ++ [ x ]) ≡ of_big_endian front * 256 + x
+appended [] x = omega
+appended (y ∷ rest) x =
+    let longer : length (rest ++ [ x ]) ≡ length rest + 1 = length-append rest [ x ] in
+    let power : 256 ^ (length rest + 1) ≡ 256 ^ length rest * 256 =
+      ap (λ n. 256 ^ n) (add-one (length rest)) ∙ pow-suc 256 (length rest) in
+    rw (longer, power, appended rest x) omega
+
+reversed : (list : List ℕ) → of_big_endian (reverse list) ≡ of_little_endian list
+reversed [] = refl
+reversed (x ∷ rest) = rw (reverse-cons x rest, appended (reverse rest) x, reversed rest) omega
+
+in_order : (big : Bool) (part : List ℕ) → of_big_endian (cond big part (reverse part)) ≡ number big part
+in_order true part = refl
+in_order false part = reversed part
+
+-- ---- где лежит очередной байт
+
+moved : (bytes : List ℕ) (at j : ℕ) → get_elem? (drop at bytes) j ≡ get_elem? bytes (at + j)
+moved bytes at j =
+    sym (at_drop (drop at bytes) j) ∙ ap (λ rest. get_elem? rest 0) (drop-drop j at bytes) ∙ at_drop bytes (at + j)
+
+part_long : (width at : ℕ) (bytes : List ℕ) → at + width ≤ length bytes → length (field width bytes at) ≡ width
+part_long width at bytes fits = length-take_of_le width (drop at bytes) (omega (length-drop at bytes, fits))
+
+digits_long : (width at : ℕ) (big : Bool) (bytes : List ℕ)
+    → at + width ≤ length bytes → length (digits width big bytes at) ≡ width
+digits_long width at true bytes fits = part_long width at bytes fits
+digits_long width at false bytes fits = length-reverse (field width bytes at) ∙ part_long width at bytes fits
+
+digit_at : (width at i next : ℕ) (big : Bool) (bytes : List ℕ) {x : ℕ}
+    → at + width ≤ length bytes
+    → i < width
+    → next ≡ cond big i (width - 1 - i)
+    → get_elem? bytes (at + next) ≡ some x
+    → get_elem? (digits width big bytes at) i ≡ some x
+digit_at width at i next true bytes fits inside is found =
+    at_take (drop at bytes) width i inside ∙ moved bytes at i ∙ ap (λ n. get_elem? bytes (at + n)) (sym is) ∙ found
+digit_at width at i next false bytes fits inside is found =
+    at_reverse (field width bytes at) i next (omega (part_long width at bytes fits, is, inside))
+    ∙ at_take (drop at bytes) width next (omega (is, inside)) ∙ moved bytes at next ∙ found
+
+-- ---- один оборот цикла
+
+pub next_value : (width at i next value element : ℕ) (big : Bool) (bytes : List ℕ)
+    → at + width ≤ length bytes
+    → i < width
+    → next ≡ cond big i (width - 1 - i)
+    → get_elem? bytes (at + next) ≡ some element
+    → value ≡ of_big_endian (take i (digits width big bytes at))
+    → value * 256 + element ≡ of_big_endian (take (i + 1) (digits width big bytes at))
+next_value width at i next value element big bytes fits inside is found so_far =
+    let all = digits width big bytes at in
+    ap (λ v. v * 256 + element) so_far
+    ∙ sym (appended (take i all) element)
+    ∙ sym (ap of_big_endian (take_next all i (digit_at width at i next big bytes fits inside is found)))
+
+-- число растёт не быстрее, чем на байт за оборот
+pub stays_small : (i value element : ℕ) → value < 256 ^ i → element < 256 → value * 256 + element < 256 ^ (i + 1)
+stays_small i value element small byte =
+    let grown : 256 ^ (i + 1) ≡ 256 ^ i * 256 = ap (λ n. 256 ^ n) (add-one i) ∙ pow-suc 256 i in
+    omega (grown, small, byte)
+
+pub fits_word : (i value : ℕ) → i < 4 → value < 256 ^ i → value * 256 + 255 < 4294967296
+fits_word i value inside small =
+    let top : 256 ^ i ≤ 256 ^ 3 = pow-le-pow_right omega (omega only inside) in
+    omega (top, small)
+
+-- ---- конец цикла и выход без ответа
+
+pub whole : (width at value : ℕ) (big : Bool) (bytes : List ℕ)
+    → at + width ≤ length bytes
+    → value ≡ of_big_endian (take width (digits width big bytes at))
+    → some value ≡ number_at width big bytes at
+whole width at value big bytes fits is =
+    let part = field width bytes at in
+    let all : take width (digits width big bytes at) ≡ digits width big bytes at =
+      take_of_length-le (digits width big bytes at) (le_of_eq (digits_long width at big bytes fits)) in
+    let inside : leb (at + width) (length bytes) ≡ true = grind_qf only fits in
+    ap some (is ∙ ap of_big_endian all ∙ in_order big part)
+    ∙ sym (ap (λ test. cond test (some (number big part)) none) inside)
+
+pub outside : (width at : ℕ) (big : Bool) (bytes : List ℕ)
+    → length bytes < at + width → number_at width big bytes at ≡ none
+outside width at big bytes short =
+    let test : leb (at + width) (length bytes) ≡ false = grind_qf only short in
+    ap (λ it. cond it (some (number big (field width bytes at))) none) test

@@ -1,0 +1,9 @@
+# Просьбы стенду, по одной в строке: что проверить на этом круге. Строка «стоп» заканчивает прогон.
+dev //neu/base/bytes:bytes
+dev //neu/base/ids:ids
+dev //neu/base/ids_vectorcraft:ids
+dev //neu/base/ids_anicraft:ids
+dev //neu/libraries/manifest:manifest
+dev //neu/programs/vector:vector
+dev //neu/programs/anim:anim
+dev //neu/clones:clones

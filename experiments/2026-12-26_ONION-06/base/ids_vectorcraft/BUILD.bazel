@@ -1,0 +1,16 @@
+load("//bazel:rules.bzl", "rattle_library")
+
+exports_files(["src/lib.rt"])
+
+filegroup(
+    name = "proof_files",
+    srcs = glob(["proofs/**/*.antt"]),
+    visibility = ["//visibility:public"],
+)
+
+# Другое тело того же куска. Договор — тот же файл, что у эталона.
+rattle_library(
+    name = "ids",
+    specs = ["//neu/base/ids:specs/Lib.antt"],
+    deps = ["//neu/base/bytes"],
+)

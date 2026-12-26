@@ -1,0 +1,10 @@
+-- Ответ для всей строки — это ответ для её остатка.
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+from Rattle.ids.crate.given use valid_id-given
+from Rattle.ids.specs use allowed
+from RattleLanguage.Options use all
+from std.Path use ◌≡◌
+
+abbrev pub valid_id {𝓁} : valid_id-given {𝓁, _}
+valid_id = record { loop-b = λ now. all allowed now.id.now ≡ all allowed now.b-iterator }

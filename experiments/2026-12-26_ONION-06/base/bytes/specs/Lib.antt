@@ -1,0 +1,29 @@
+-- Что обещают самые мелкие куски. Байт здесь — число, строка — список чисел.
+from Prim.Native.Nat use ℕ, ◌+◌
+from Rattle.core.specs.Numbers.Bits use of_big_endian, of_little_endian
+from RattleLanguage.Options use all, any
+from native.Bool use eqb, leb
+from native.List use drop, length, take
+from std.Bool use Bool, cond
+from std.List use List
+from std.Option use Option, none, some
+
+-- есть ли байт в таблице
+abbrev pub contains : (table : List ℕ) (byte : ℕ) → Bool
+contains table byte = any (eqb byte) table
+
+-- все ли байты из таблицы
+abbrev pub only : (table bytes : List ℕ) → Bool
+only table bytes = all (contains table) bytes
+
+-- поле: width байтов с места at
+abbrev pub field : (width : ℕ) (bytes : List ℕ) (at : ℕ) → List ℕ
+field width bytes at = take width (drop at bytes)
+
+-- число из байтов: старший вперёд или младший вперёд
+abbrev pub number : (big : Bool) → List ℕ → ℕ
+number big bytes = cond big (of_big_endian bytes) (of_little_endian bytes)
+
+-- число в поле; если поле не помещается, ответа нет
+abbrev pub number_at : (width : ℕ) (big : Bool) (bytes : List ℕ) (at : ℕ) → Option ℕ
+number_at width big bytes at = cond (leb (at + width) (length bytes)) (some (number big (field width bytes at))) none

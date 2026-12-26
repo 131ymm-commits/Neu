@@ -1,0 +1,20 @@
+-- Что именно обещает программа. Пропадёт обещание из текста — сборка откажет здесь.
+from RattleGenerated.Prelude use ThisTarget
+mod Guarantee ⦃this_target : ThisTarget⦄ where
+
+from Rattle.vector.contracts use main-guarantee
+from RattleGuarantees.Guarantee use NoIo, usual_assumptions
+from std.Bool use false
+from std.Option use none, some
+from std.Path use refl, ◌≡◌
+
+-- ничего не читает и не пишет, не падает, заканчивается и отвечает 40
+its_claim {𝓁} : main-guarantee {𝓁} ≡ λ _. record {
+  always = NoIo;
+  ensures = λ status _. status ≡ 40;
+  may_panic = false;
+  total = some usual_assumptions;
+  detaches = false;
+  limit = none;
+}
+its_claim = refl

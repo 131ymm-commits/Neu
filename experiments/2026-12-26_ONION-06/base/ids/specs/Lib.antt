@@ -1,0 +1,14 @@
+-- Имя дополнения: от 1 до 64 байтов, каждый — латинская буква, цифра, точка, «_» или «-».
+from Prim.Native.Nat use ℕ
+from Rattle.core.specs.Text.Char use is_ascii_alphanumeric
+from RattleLanguage.Options use all
+from native.Bool use eqb, leb
+from native.List use length
+from std.Bool use Bool, ◌&&◌, ◌||◌
+from std.List use List
+
+abbrev pub allowed : ℕ → Bool
+allowed b = is_ascii_alphanumeric b || (eqb b 46 || eqb b 95 || eqb b 45)
+
+abbrev pub valid_id : List ℕ → Bool
+valid_id id = leb 1 (length id) && leb (length id) 64 && all allowed id

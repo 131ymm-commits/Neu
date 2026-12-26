@@ -1,0 +1,3 @@
+-- Договоры те же, что у кусков базы: своих слов нет.
+pub from Rattle.bytes.specs use number_at
+pub from Rattle.ids.specs use valid_id

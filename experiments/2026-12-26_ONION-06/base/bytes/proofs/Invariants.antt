@@ -1,0 +1,27 @@
+-- Что верно в начале каждого оборота цикла.
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+from Prim.Native.Nat use ℕ, ◌-◌, ◌<◌, ◌^◌, ◌≤◌
+from Rattle.bytes.crate.given use contains-given, number_at-given, only-given
+from Rattle.bytes.crate.proofs.Digits use digits
+use Rattle.bytes.specs as specs
+from Rattle.core.specs.Numbers.Bits use of_big_endian
+from native.List use take
+from std.Path use ◌≡◌
+
+-- ответ для всей таблицы — это ответ для её остатка
+abbrev pub contains {𝓁} : contains-given {𝓁, _}
+contains = record { loop-x = λ now. specs.contains now.table.now now.byte ≡ specs.contains now.x-iterator now.byte }
+
+abbrev pub only {𝓁} : only-given {𝓁, _}
+only = record { loop-x = λ now. specs.only now.table.now now.bytes.now ≡ specs.only now.table.now now.x-iterator }
+
+-- после i оборотов прочитаны i старших байтов
+abbrev pub number_at {𝓁} : number_at-given {𝓁, _}
+number_at = record {
+  loop-i = λ now.
+      now.i ≤ now.width
+      × (now.value ≡ of_big_endian (take now.i (digits now.width now.big now.bytes.now now.at)))
+      × now.value < 256 ^ now.i;
+  loop-i-measure = λ now. now.width - now.i;
+}
