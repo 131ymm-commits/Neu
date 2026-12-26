@@ -1,0 +1,218 @@
+[
+ {
+  "№": 1,
+  "список": "A-yaml",
+  "группа": "G35",
+  "строка": "N035",
+  "я": "нет",
+  "проверяющий": "нет",
+  "пояснение": "Shared YAML and Python width setting; N246 sets width by config, not option"
+ },
+ {
+  "№": 2,
+  "список": "B-yaml",
+  "группа": "G39",
+  "строка": "N177",
+  "я": "сомнение",
+  "проверяющий": "да",
+  "пояснение": "Missing-path and denied-access errors share one open-or-stat check."
+ },
+ {
+  "№": 3,
+  "список": "A-mixed",
+  "группа": "G15",
+  "строка": "N239",
+  "я": "нет",
+  "проверяющий": "нет",
+  "пояснение": "P3 rewords its own messages; no shared edit joins programs. P2 changes fields, not wording."
+ },
+ {
+  "№": 4,
+  "список": "B-yaml",
+  "группа": "G41",
+  "строка": "N396",
+  "я": "нет",
+  "проверяющий": "да",
+  "пояснение": "Non-ASCII output in JSON, YAML and print shares one encoding setting."
+ },
+ {
+  "№": 5,
+  "список": "B-mixed",
+  "группа": "G21",
+  "строка": "N037",
+  "я": "нет",
+  "проверяющий": "да",
+  "пояснение": "One shared switch-to-format or mode dispatcher serves each option added."
+ },
+ {
+  "№": 6,
+  "список": "A-mixed",
+  "группа": "G26",
+  "строка": "N064",
+  "я": "нет",
+  "проверяющий": "да",
+  "пояснение": "Shared malformed-input check: clear error instead of crash, across P1, P3, P4."
+ },
+ {
+  "№": 7,
+  "список": "A-yaml",
+  "группа": "G21",
+  "строка": "N196",
+  "я": "нет",
+  "проверяющий": "да",
+  "пояснение": "Shared missing-key error lookup; empty-data check is a separate path"
+ },
+ {
+  "№": 8,
+  "список": "B-yaml",
+  "группа": "G04",
+  "строка": "N331",
+  "я": "нет",
+  "проверяющий": "нет",
+  "пояснение": "Library swaps are in different parsers; no shared function serves them."
+ },
+ {
+  "№": 9,
+  "список": "A-mixed",
+  "группа": "G13",
+  "строка": "N015",
+  "я": "нет",
+  "проверяющий": "да",
+  "пояснение": "Shared option-help builder: defaults and valid values described in P1, P2, P4."
+ },
+ {
+  "№": 10,
+  "список": "A-yaml",
+  "группа": "G26",
+  "строка": "N024",
+  "я": "да",
+  "проверяющий": "да",
+  "пояснение": "Shared scalar representer choosing block styles across two programs"
+ },
+ {
+  "№": 11,
+  "список": "B-mixed",
+  "группа": "G37",
+  "строка": "N065",
+  "я": "нет",
+  "проверяющий": "нет",
+  "пояснение": "Each line fixes a different crash in its own function; no shared edit."
+ },
+ {
+  "№": 12,
+  "список": "A-yaml",
+  "группа": "G28",
+  "строка": "N398",
+  "я": "нет",
+  "проверяющий": "да",
+  "пояснение": "Shared YAML string-style choice; -y quoting counts as a style choice"
+ },
+ {
+  "№": 13,
+  "список": "A-mixed",
+  "группа": "G28",
+  "строка": "N232",
+  "я": "нет",
+  "проверяющий": "да",
+  "пояснение": "Shared stdin selection: P4 defaults to stdin, P1 reads piped input and ignores non-pipes."
+ },
+ {
+  "№": 14,
+  "список": "B-mixed",
+  "группа": "G20",
+  "строка": "N147",
+  "я": "нет",
+  "проверяющий": "да",
+  "пояснение": "One shared entry-point exit-code and message mapping serves all three."
+ },
+ {
+  "№": 15,
+  "список": "B-yaml",
+  "группа": "G13",
+  "строка": "N421",
+  "я": "нет",
+  "проверяющий": "да",
+  "пояснение": "All choose or apply the YAML style; one style selector serves them."
+ },
+ {
+  "№": 16,
+  "список": "B-yaml",
+  "группа": "G32",
+  "строка": "N363",
+  "я": "сомнение",
+  "проверяющий": "нет",
+  "пояснение": "Native-or-built-in reader selection with fallback is one import pattern."
+ },
+ {
+  "№": 17,
+  "список": "A-yaml",
+  "группа": "G25",
+  "строка": "N396",
+  "я": "сомнение",
+  "проверяющий": "нет",
+  "пояснение": "Shared loader and dumper selection preferring compiled libyaml"
+ },
+ {
+  "№": 18,
+  "список": "B-mixed",
+  "группа": "G15",
+  "строка": "N288",
+  "я": "нет",
+  "проверяющий": "нет",
+  "пояснение": "jtbl grid lines are tabulate format choices; csvtomd divider is separate code."
+ },
+ {
+  "№": 19,
+  "список": "A-mixed",
+  "группа": "G02",
+  "строка": "N264",
+  "я": "нет",
+  "проверяющий": "нет",
+  "пояснение": "Each format writer belongs to one program; no shared writer edit joins two programs."
+ },
+ {
+  "№": 20,
+  "список": "A-yaml",
+  "группа": "G20",
+  "строка": "N013",
+  "я": "нет",
+  "проверяющий": "нет",
+  "пояснение": "Shared show-usage-on-bad-argument path; missing-argument handling is weaker"
+ },
+ {
+  "№": 21,
+  "список": "A-mixed",
+  "группа": "G02",
+  "строка": "N274",
+  "я": "нет",
+  "проверяющий": "нет",
+  "пояснение": "Each format writer belongs to one program; no shared writer edit joins two programs."
+ },
+ {
+  "№": 22,
+  "список": "B-yaml",
+  "группа": "G19",
+  "строка": "N034",
+  "я": "нет",
+  "проверяющий": "нет",
+  "пояснение": "Usage and placeholder edits are each program's own wording."
+ },
+ {
+  "№": 23,
+  "список": "B-mixed",
+  "группа": "G26",
+  "строка": "N008",
+  "я": "нет",
+  "проверяющий": "нет",
+  "пояснение": "Help text rewording is per program; no shared help function serves them."
+ },
+ {
+  "№": 24,
+  "список": "B-mixed",
+  "группа": "G30",
+  "строка": "N157",
+  "я": "нет",
+  "проверяющий": "да",
+  "пояснение": "One shared message routing keeps diagnostics off the data stream in both programs."
+ }
+]
