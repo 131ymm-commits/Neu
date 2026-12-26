@@ -1,0 +1,18 @@
+=== dev //neu/clones:clones  — код 1, 1 с
+
+Target //neu/clones:clones.dev up-to-date:
+  bazel-bin/neu/clones/clones.dev
+error: write a tuple or a record's pattern, a variable or `_` here; `yes` is a constructor, so a variable wants another name
+  --> neu/clones/proofs/Lib.antt:68:29
+   |
+68 |                       | inl yes ↦ grind_qf only (yes.value-is, stopped.lower.self-returns, off.if-all.is)
+   |                             ^^^
+      a match on constructors stands here, and the type of what it matches on, `record {after-if-is_ascii_alphanumeric-2 : record {branch : Either {𝓁, 0, 0} record {if-is_ascii_alphanumeric : record {is : Equal {𝓁} Bool stopped.lower.is_ascii_alphanumeric.result true}} record {if-is_ascii_alphanumeric : record {is : Equal {𝓁} Bool stopped.lower.is_ascii_alphanumeric.result false}; contains :
+        record {result : Bool; ensures : record {value : slice-search-impl-RefSlice-a-T-contains-ensures-as-written ℕ (cmp-scalars-impl-PartialEq-for-u8-members {𝓁}) record {} stopped.lower.this-call record {now = (as_typed {𝓁, 0} (RefValue (ListOf ℕ)) record {now = cons {𝓁, 0} 46 (cons {𝓁, 0} 95 (cons {𝓁, 0} 45 (empty_list {𝓁, 0} {A = ℕ})))}).now} record {now = x} result}};
+        if-contains : record {is : Equal {𝓁} Bool contains.result true}}}; value-is : Equal {𝓁} Bool stopped.lower.after-if-is_ascii_alphanumeric.value true}`
+      is a record type
+      (to paste this, add: from Rattle.core.contracts use cmp-scalars-impl-PartialEq-for-u8-members, slice-search-impl-RefSlice-a-T-contains-ensures-as-written; from RattleGenerated.Logic.Types.Values use ListOf; from RattleGenerated.Prelude use Bool, false, true; from RattleOwnership.References use RefValue; from RattleTyping.Proofs.Citations use Either, Equal, as_typed, cons, empty_list)
+
+found 1 error
+
+круг 07 закончен в 16:58:51 UTC
