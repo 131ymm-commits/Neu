@@ -1,0 +1,73 @@
+# Расписание линии STREAMS — слово автора 09.12.2026: «расписание в main разрешаю» (journal/DECISIONS.md, 09.12.2026).
+# Код и вывод — в рабочей ветке (CODE_REF); после слияния её PR сюда ставится main. Ключей не использует.
+#   Суббота 06:37 UTC — оценка прошедшего окна:
+#     • STREAMS-01 (окно 03.12–09.12.2026) — зарегистрированным заданием experiments/2026-12-02_STREAMS-01/jobs_streams01_score.sh,
+#       один раз: если gha_out/streams01_score/score.json ещё нет (регистрация 521f145a, хеши hashes_streams01.json, замок времени в коде);
+#     • недельные окна — experiments/2026-12-09_STREAMS-W/jobs_weekly.sh score (когда этот код будет в ветке).
+#   Среда 06:37 UTC — регистрация следующего окна (чт–ср): jobs_weekly.sh register. Пока недельного кода нет — шаг пропускается.
+# Пишет только в gha_out/streams01_score/ и gha_out/streams_weekly/; коммит — в CODE_REF (пуш токеном workflow других workflow не запускает).
+name: streams-weekly
+on:
+  schedule:
+    - cron: '37 6 * * 6'
+    - cron: '37 6 * * 3'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'score или register'
+        required: true
+        default: 'score'
+permissions:
+  contents: write
+concurrency:
+  group: streams-weekly
+  cancel-in-progress: false
+env:
+  CODE_REF: claude/zealous-carson-87we1s
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CODE_REF }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Режим
+        id: mode
+        run: |
+          m="${{ github.event.inputs.mode }}"
+          if [ -z "$m" ]; then if [ "$(date -u +%u)" = "6" ]; then m=score; else m=register; fi; fi
+          case "$m" in score|register) ;; *) echo "неизвестный режим: $m"; exit 1;; esac
+          echo "mode=$m" >> "$GITHUB_OUTPUT"
+          echo "режим: $m; ветка кода: $CODE_REF; $(date -u +%d.%m.%Y\ %H:%M) UTC"
+      - name: STREAMS-01 — оценка окна 03.12–09.12.2026 (один раз)
+        if: steps.mode.outputs.mode == 'score'
+        timeout-minutes: 170
+        run: |
+          O=gha_out/streams01_score
+          if [ -f "$O/score.json" ]; then echo "STREAMS-01 уже оценён — шаг пропущен"; exit 0; fi
+          mkdir -p "$O"
+          ( set -o pipefail; bash experiments/2026-12-02_STREAMS-01/jobs_streams01_score.sh "$O" 2>&1 | tee "$O/log.txt" ) || echo "задание завершилось с ошибкой" >> "$O/log.txt"
+      - name: Недельный цикл
+        timeout-minutes: 170
+        run: |
+          J=experiments/2026-12-09_STREAMS-W/jobs_weekly.sh
+          if [ ! -f "$J" ]; then echo "недельного цикла ещё нет ($J) — шаг пропущен"; exit 0; fi
+          mkdir -p gha_out/streams_weekly
+          L="gha_out/streams_weekly/log_$(date -u +%Y%m%d)_${{ steps.mode.outputs.mode }}.txt"
+          ( set -o pipefail; bash "$J" "${{ steps.mode.outputs.mode }}" gha_out/streams_weekly 2>&1 | tee -a "$L" ) || echo "цикл завершился с ошибкой" >> "$L"
+      - name: Коммит результатов
+        if: always()
+        run: |
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          for d in gha_out/streams01_score gha_out/streams_weekly; do [ -e "$d" ] && git add "$d"; done
+          if git diff --cached --quiet; then echo "нечего коммитить"; exit 0; fi
+          git commit -m "STREAMS по расписанию: ${{ steps.mode.outputs.mode }}, $(date -u +%d.%m.%Y)"
+          ok=0
+          for i in 1 2 3 4 5 6; do git pull --rebase --autostash origin "$CODE_REF" && git push origin "HEAD:$CODE_REF" && { ok=1; break; }; sleep $((RANDOM % 20 + 5)); done
+          if [ "$ok" != 1 ]; then echo "результаты не попали в ветку после 6 попыток"; exit 1; fi

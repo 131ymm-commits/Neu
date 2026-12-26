@@ -1,0 +1,7 @@
+mutants: код 0, 15 с
+stats: код 0, 15 с
+cues: код 0, 33 с
+tests: код 0, 40 с
+truth_short: код 0, 44 с
+truth_long: код 0, 45 с
+truth_xl: код 0, 54 с

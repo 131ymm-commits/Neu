@@ -1,0 +1,17 @@
+python 3.13.18 numpy 2.5.3
+df62e120d96c3aa50a207ff8a5d305c384453e7d090e9dee1846dc935f3fdcb3  elephant_analyze.py
+e1d4e6c58ee9b82918503b1baa1fd6d5b970e9e73c41e850aed2f5d1d8cf8107  elephant_check.py
+85fb9a5cb227f53ca67ad879296b07102b19cbdbd1cbc761e6ab0be2e9a79e78  elephant_prompts.py
+9deb8792712979df03d69e61e5cfcbb07de46b6bec7ea6855531ba408479f978  elephant_run.py
+4d5b47fb18d127ca31f20e4c59c6f7d591acac6873d4f16cf48c3a6b768ea483  elephant_stub.py
+feff9e89c0741102b4bd5f3b32cd12998f7fed98341c7daf23cd21ea40bd330d  elephant_world.py
+ddcd2d07b4f3edd99cb59039eb6628c75e6a2c58a6575bab314160e440210822  look.py
+ad82e9300c80ba904ca096f1040346911c7d3971266637f30454954db4ab88af  test_elephant.py
+начало 11:40:59
+тесты: код 0
+задач 150, расхождений 0
+задач 1500, расхождений 0
+задач 1500, расхождений 0
+задач 60, расхождений 0
+правда вторым способом: сбоев 0
+конец 11:41:23

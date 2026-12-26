@@ -1,0 +1,14 @@
+elephant_world.py: OK
+elephant_check.py: OK
+elephant_prompts.py: OK
+elephant_run.py: OK
+elephant_analyze.py: OK
+recheck.py: OK
+elephant_stub.py: OK
+elephant_power.py: OK
+make_scenarios.py: OK
+test_elephant.py: OK
+analyze_job.sh: OK
+config_test.json: OK
+scenarios.json: OK
+bets.json: OK

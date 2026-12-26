@@ -207,13 +207,19 @@ def cmd_audit(a):
 VERIFY_FIXED_AT = 1793169637   # 28.10.2026 07:40 CET: исправлен порядок аргументов _is_run (ERRORS № 101)
 
 
+def heads():
+    """Чью историю смотреть. Во время коммита слияния — обе стороны: план, закоммиченный в main, закоммичен и для ветки, хотя в
+    истории HEAD его ещё нет (26.12.2026: хук остановил слияние с main по двум таким планам). Сами правила проверки те же."""
+    return ['HEAD'] + (['MERGE_HEAD'] if git('rev-parse', '-q', '--verify', 'MERGE_HEAD').strip() else [])
+
+
 def cmd_verify_plans(_=None):
     bad = 0
     for plan in sorted(glob.glob(os.path.join(ROOT, 'studies', '*', 'PLAN*.md')) + glob.glob(os.path.join(ROOT, 'experiments', '*', 'PREREG*.md'))):
         if '_TEMPLATE' in plan or 'DRAFT' in os.path.basename(plan).upper():   # черновик может меняться (ERRORS № 101)
             continue
         d = os.path.dirname(plan); rel = os.path.relpath(plan, ROOT)
-        first = git('log', '--diff-filter=A', '--format=%H %ct', '--', rel).splitlines()
+        first = git('log', *heads(), '--diff-filter=A', '--format=%H %ct', '--', rel).splitlines()
         if not first:
             # Черновик до регистрации допустим, пока в папке нет результатов прогона (пилоты и сухие прогоны не в счёт).
             drafts_runs = [p for p in glob.glob(os.path.join(d, '**', '*'), recursive=True) if os.path.isfile(p) and p != plan and _is_run(p, d)]
@@ -232,7 +238,7 @@ def cmd_verify_plans(_=None):
             if ta: run_times.append((ta, os.path.relpath(p, ROOT)))
         t_run = min(run_times)[0] if run_times else None
         late = [p for tt, p in run_times if tt < t] if t_run is not None else []
-        changed = [c for c in git('log', '--format=%h %ct', f'{h}..HEAD', '--', rel).splitlines() if t_run is not None and int(c.split()[1]) > t_run]
+        changed = [c for c in git('log', '--format=%h %ct', *heads(), f'^{h}', '--', rel).splitlines() if t_run is not None and int(c.split()[1]) > t_run]
         ok = not changed and not late
         # До 28.10.2026 эта проверка прогонов не видела (ERRORS № 101). Нарушения в PREREG, закоммиченных раньше
         # исправления, показываются как ⚠ «историческое, ждёт разбора» и коммит не блокируют; новые — ✗.
@@ -266,7 +272,7 @@ def _added(p, with_hash=False):
     """Время первого коммита файла (unix) или None, если файл не закоммичен. Один git log на всю историю (кэш)."""
     if not _ADD:
         h = t = None
-        for l in git('log', '--diff-filter=A', '--no-renames', '--format=%x00%h %ct', '--name-only').splitlines():
+        for l in git('log', *heads(), '--diff-filter=A', '--no-renames', '--format=%x00%h %ct', '--name-only').splitlines():
             if l.startswith('\x00'): h, t = l[1:].split(); t = int(t)
             elif l.strip(): _ADD[l.strip()] = (t, h)   # лог от новых к старым: последняя запись = первое добавление
         _ADD[None] = (None, None)
@@ -696,7 +702,7 @@ def cmd_check(_=None):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest='cmd', required=True)
-    x = s.add_parser('add'); x.add_argument('text'); x.add_argument('--status', default='гипотеза'); x.add_argument('--support'); x.add_argument('--id')
+    x = s.add_parser('add'); x.add_argument('text'); x.add_argument('--status', default='гипотеза'); x.add_argument('--support'); x.add_argument('--id', help='номер по numbers_check.py next (общий для всех веток)')
     x = s.add_parser('set'); x.add_argument('id'); x.add_argument('status'); x.add_argument('--why', required=True); x.add_argument('--support')
     s.add_parser('render')
     x = s.add_parser('audit'); x.add_argument('file'); x.add_argument('--data', nargs='*')

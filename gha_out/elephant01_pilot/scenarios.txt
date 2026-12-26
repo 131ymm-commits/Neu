@@ -1,0 +1,6 @@
+pilot {"S": {"link:medium": 0.9167, "one:high": 0.9167, "order:medium": 0.5833, "talk:medium": 0.8333}, "L": {"link:medium": 0.9167, "one:high": 0.8333, "order:medium": 0.4167}, "XL": {"link:medium": 0.75, "one:high": 0.3333}}
+least {"S": {"link:medium": 0.95, "one:high": 0.95, "order:medium": 0.8, "talk:medium": 0.95}, "L": {"link:medium": 0.95, "one:high": 0.95, "order:medium": 0.8}, "XL": {"link:medium": 0.95, "one:high": 0.8}}
+mid {"S": {"link:medium": 0.9, "one:high": 0.9, "order:medium": 0.65, "talk:medium": 0.9}, "L": {"link:medium": 0.9, "one:high": 0.9, "order:medium": 0.65}, "XL": {"link:medium": 0.9, "one:high": 0.65}}
+rival {"S": {"link:medium": 0.65, "one:high": 0.65, "order:medium": 0.9, "talk:medium": 0.65}, "L": {"link:medium": 0.65, "one:high": 0.65, "order:medium": 0.9}, "XL": {"link:medium": 0.65, "one:high": 0.9}}
+null90 {"S": {"link:medium": 0.9, "one:high": 0.9, "order:medium": 0.9, "talk:medium": 0.9}, "L": {"link:medium": 0.9, "one:high": 0.9, "order:medium": 0.9}, "XL": {"link:medium": 0.9, "one:high": 0.9}}
+null50 {"S": {"link:medium": 0.5, "one:high": 0.5, "order:medium": 0.5, "talk:medium": 0.5}, "L": {"link:medium": 0.5, "one:high": 0.5, "order:medium": 0.5}, "XL": {"link:medium": 0.5, "one:high": 0.5}}
