@@ -92,7 +92,7 @@ def rules(bodies='onion01_build/build', joined='onion01_join1/join'):
     return R.repeats(os.path.join(G, bodies), os.path.join(G, joined))
 
 
-def organs(jobs=('onion01_organs', 'onion01_organs2')):
+def organs(jobs=('onion01_organs', 'onion01_organs2', 'onion01_organs3')):
     """Общие органы: мера 1 по телам, мера 2 по стыкам (bench/organs.py, план §10)."""
     T, J2 = {}, {}
     for job in jobs: j = json.load(open(os.path.join(G, job, 'organs.json'))); T |= j['тела']; J2 |= j['стыки']
