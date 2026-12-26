@@ -1,1 +1,5 @@
-dev //neu/clones:clones
+build //neu/base/bytes:bytes //neu/base/ids:ids //neu/base/ids_vectorcraft:ids //neu/base/ids_anicraft:ids //neu/libraries/manifest:manifest //neu/clones:clones
+build //neu/programs/vector:vector //neu/programs/anim:anim //neu/programs/texts:texts
+answer neu/programs/vector/vector
+answer neu/programs/anim/anim
+answer neu/programs/texts/texts
