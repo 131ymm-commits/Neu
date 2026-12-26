@@ -2,9 +2,51 @@
 import glob, json, lzma, os, re, statistics as st, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)); HOME = os.path.dirname(HERE); G = os.path.join(HERE, '../../../gha_out'); sys.path.insert(0, HERE)
-import branch_sets as S, branches as X, shared_docs as D, texts as T     # noqa: E402
+import approval as A, branch_sets as S, branches as X, shared_docs as D, texts as T     # noqa: E402
 
 load = lambda f: json.load(open(f)); ru = lambda x, d=1: f'{x:.{d}f}'.replace('.', ','); pc = lambda x, d=0: ru(100 * x, d); FOUR = S.FOUR; low = lambda v: v[0].lower() + v[1:]
+
+
+def examples():
+    """Примеры и оговорки списка: каждая сверена с настоящим запуском исходной программы и эталона (probe_list.py, сухой прогон)."""
+    j = load(f'{G}/onion01b_dry/probe.json'); a, b = (lambda k: j[k]['было']['вывод']), (lambda k: j[k]['стало']['вывод']); no = lambda k, w: j[k][w]['код'] != 0; same = lambda k: (a(k), j[k]['было']['код']) == (b(k), j[k]['стало']['код']); data = lambda t: json.loads(t)
+    facts = {
+     '1: буквы': a('буквы').startswith('a: "\\u0434\\u0430"\n') and b('буквы').startswith('a: да\n'),
+     '2: переносы': a('переносы').startswith("a: 'one\n\n  two\n\n  '\n") and b('переносы').startswith('a: "one\\ntwo\\n"\n') and a('переносы, без ключа -y').startswith("a: 'one\n") and b('переносы, без ключа -y').startswith('a: "one\\ntwo\\n"'),
+     '3: одно значение': (a('одно значение'), b('одно значение')) == ('x\n', 'x\n...\n') and same('одно значение, без ключа -y') and (a('ключи'), b('ключи')) == ('a\nb\n', 'a\n...\nb\n...\n') and same('ключи, без ключа -y') and b('значения').count('\n...\n') == 2 and '...' not in a('значения'),
+     '3: слово под меткой': a('слово под меткой').startswith('a: !secret pw\n') and b('слово под меткой').startswith("a: !secret 'pw'\n"),
+     '4: список': a('список') == 'b:\n  - 1\n  - 2\n' and b('список') == 'b:\n- 1\n- 2\n',
+     '5: общий блок': no('общий блок', 'было') and not no('общий блок', 'стало') and data(b('общий блок')) == {'a': {'k': 1}, 'b': {'k': 1}},
+     '6: слова': '- yes\n' in a('слова') and '- on\n' in a('слова') and "- 'yes'\n- 'on'\n- '010'\n- '1:30'\n- no way\n" == b('слова'),
+     '6: число под меткой': (a('число под меткой'), b('число под меткой')) == ('a: !x 5\n', "a: !x '5'\n"),
+     '6: отступ': '-   1\n' in a('отступ') and '- 1\n' in b('отступ') and '-   b: 2\n    c: 3\n' in a('отступ') and '-   b: 2\n    c: 3\n' in b('отступ'),
+     '6: длинный текст': a('длинный текст') != b('длинный текст') and a('длинный текст').split() == b('длинный текст').split(),
+     '6: одно слово': a('одно слово').strip() == 'x' and '...' not in a('одно слово') and b('одно слово') == 'x\n...\n',
+     '7: да, числа, время': data(a('да, числа, время')) == {'a': 'on', 'b': 10, 'c': '1:30', 'd': 1000.0, 'e': 15, 'f': 888} and data(b('да, числа, время')) == {'a': True, 'b': 8, 'c': 90, 'd': '1e3', 'e': '0o17', 'f': '0888'},
+     '7: пометка 1.2': (data(a('пометка 1.2 в самом файле')), data(b('пометка 1.2 в самом файле'))) == ({'a': 'yes'}, {'a': True}),
+     '7: ключи yes и true': a('ключи yes и true').count(':') == 2 and b('ключи yes и true') == 'true: 2\n',
+     '7: ключ on': data(a('ключ on')) == {'on': 'push'} and no('ключ on', 'стало'),
+     '8: повтор ключа': no('повтор ключа', 'было') and data(b('повтор ключа')) == {'a': 2},
+     'yaml-1.2: чтение прежнее': same('читает yaml-1.2') and same('повтор ключа, yaml-1.2') and no('повтор ключа, yaml-1.2', 'стало'), 'yaml-1.2: запись новая': (a('пишет yaml-1.2').strip(), b('пишет yaml-1.2').strip()) == ('- yes', "- 'yes'") or ("- yes\n" in a('пишет yaml-1.2') and "- 'yes'\n" in b('пишет yaml-1.2')),
+     '9: метка': 'Validation success' not in a('метка') and no('метка', 'было') and not no('метка', 'стало'),
+     '9: метка у числа': no('метка у числа', 'было') and no('метка у числа', 'стало') and 'is not a int' in b('метка у числа'),
+     '-p ruamel прежний': same('метка, -p ruamel')}
+    lost = [k for k, ok in facts.items() if not ok]; assert not lost, ('список обещает не то, что показал запуск', lost); return len(j)
+
+
+def otherwise():
+    """Ответы строки 6, которые читатель YAML 1.1 поймёт иначе, чем раньше: прежнее слово без кавычек было для него «да» или «нет»."""
+    import base64, yaml
+    class Any(yaml.SafeLoader): pass
+    Any.add_constructor(None, lambda l, n: (n.tag, n.value if isinstance(n, yaml.ScalarNode) else [l.construct_object(x, deep=True) for x in n.value] if isinstance(n, yaml.SequenceNode) else [(l.construct_object(k, deep=True), l.construct_object(x, deep=True)) for k, x in n.value]))
+    text = lambda x: base64.b64decode(x).decode('utf-8', 'replace'); mean = lambda t: repr(list(yaml.load_all(t, Loader=Any))); rows = json.loads(lzma.open(f'{G}/onion01b_sets/one-new.json.xz').read()); out = []
+    for p in FOUR:
+        for x in rows[p]['ответы']:
+            if x['часть'] == 'запас' or x['код был'] or x['код стал'] or p == 'yamale' or 'read' in x['правила'] or p == 'shyaml' and '-y' not in x['args'] and not re.search(r'^[^\n]*:', text(x['было'])): continue
+            try: a, b = mean(text(x['было'])), mean(text(x['стало']))
+            except yaml.YAMLError: continue
+            if a != b: out.append((p, x['id'], x['правила']))
+    return out
 
 
 def rows():
@@ -12,40 +54,52 @@ def rows():
     n = load(f'{HOME}/labels/read-one-new.json'); by = lambda p, r: n[p]['по правилам']['только ' + r]; how = lambda p, r, k: n[p]['правило и как'].get(f'{r} / {k}', 0); of = {p: n[p]['случаев'] for p in FOUR}
     refuse, back, sense = (how('remarshal', 'read', k) for k in ('отказ стал ответом', 'ответ стал отказом', 'смысл')); assert refuse + back + sense == by('remarshal', 'read') and by('cfn-flip', 'tabs') == 0
     for p in FOUR: assert n[p]['по правилам']['нет правил'] == 0 and n[p]['по правилам']['все'] == n[p]['изменилось'] == n[p]['по правилам']['все, второй раз'], p
-    v = [('shyaml', 'буквы любых алфавитов печатаются буквами, как уже делают cfn-flip и remarshal', r'`"\u0434\u0430"` → `да`', by('shyaml', 'letters'), 'вид'),
-         ('shyaml', 'текст с переносами строк — в двойных кавычках, тоже как у них', r"`'a⏎⏎⏎  b'` → `"r'"a\n\nb"`', by('shyaml', 'breaks'), 'вид'),
-         ('shyaml', 'после одиночного значения — строка `...`, слово под меткой — в кавычках; так обещает справка shyaml и так печатает одиночное значение cfn-flip', "`!secret pw` → `!secret 'pw'`", by('shyaml', 'python'), 'вид'),
+    v = [('shyaml', 'буквы любых алфавитов печатаются буквами, как у cfn-flip и remarshal', r'`"\u0434\u0430"` → `да`', by('shyaml', 'letters'), 'вид'),
+         ('shyaml', 'текст с переносами строк — в двойных кавычках, как у cfn-flip и remarshal; сейчас в одинарных', r'''`'one⏎⏎  two⏎⏎  '` → `"one\ntwo\n"`''', by('shyaml', 'breaks'), 'вид'),
+         ('shyaml', 'с ключом `-y` после каждого одиночного значения идёт строка `...`; слово под меткой — в кавычках', "`x` → `x⏎...`, `!secret pw` → `!secret 'pw'`", by('shyaml', 'python'), 'вид; строк больше'),
          ('cfn-flip', 'пункты списка печатаются без отступа, как у shyaml и remarshal', '`b:⏎  - 1` → `b:⏎- 1`', by('cfn-flip', 'lists'), 'вид'),
-         ('cfn-flip', 'запись `<<:` (вставить общий блок) раскрывается, как у остальных', 'отказ → ответ', by('cfn-flip', 'merge'), 'ответ вместо отказа'),
-         ('remarshal', 'слова, похожие на «да», число или время, — в кавычках, под меткой тоже; длинный текст переносится на новую строку в другом месте; при `--indent` после дефиса один пробел; после одиночного значения — `...`', "`- yes` → `- 'yes'`", by('remarshal', 'write'), 'вид'),
-         ('remarshal', 'читает YAML по правилам версии 1.1, как остальные три', '`on` → `true`, `010` → `8`, `1:30` → `90`', back + sense, '**смысл**'),
-         ('remarshal', 'если ключ повторён, остаётся последний, как у остальных', 'отказ → ответ', refuse, 'ответ вместо отказа'),
+         ('cfn-flip', 'запись `<<:` (вставить общий блок) раскрывается, как у остальных трёх', 'отказ → ответ', by('cfn-flip', 'merge'), 'ответ вместо отказа'),
+         ('remarshal', 'слова, похожие на «да», число или время, — в кавычках, как у shyaml и cfn-flip; слово и число под меткой — тоже; длинный текст переносится на новую строку в другом месте; после одиночного значения — `...`', "`- yes` → `- 'yes'`, `!x 5` → `!x '5'`", by('remarshal', 'write'), 'вид'),
+         ('remarshal', 'читает YAML по правилам версии 1.1, как остальные три', '`on` → «да», `010` → 8, `1:30` → 90', back + sense, '**смысл**'),
+         ('remarshal', 'если ключ повторён, остаётся последний, как у остальных трёх', 'отказ → ответ', refuse, 'ответ вместо отказа'),
          ('yamale', 'незнакомая метка (`!secret pw`) больше не роняет проверку: значение проверяется без неё; остальные три программы такие метки принимают', 'падение → ответ', by('yamale', 'tags'), 'ответ вместо падения')]
-    out = ['| № | кто меняется | что | было → станет | ответов | что меняется |', '|---|---|---|---|---|---|'] + [f'| {i} | {p} | {a} | {b} | {k} из {of[p]} | {c} |' for i, (p, a, b, k, c) in enumerate(v, 1)]
+    out = ['| № | кто меняется | что станет другим | было → станет | ответов | что меняется |', '|---|---|---|---|---|---|'] + [f'| {i} | {p} | {a} | {b} | {k} из {of[p]} | {c} |' for i, (p, a, b, k, c) in enumerate(v, 1)]
     out.append(f'| {len(v) + 1} | разные | мелочи, до которых не дошёл ни один вход: cfn-flip принимает табуляцию внутри JSON; remarshal отказывается от списка в роли ключа, `!!omap` читает списком пар, множество печатает по порядку; yamale принимает знак `=` как слово | — | 0 | — |')
-    return '\n'.join(out), '; '.join(f'у {p} {n[p]["изменилось"]} из {of[p]}' for p in FOUR), of
+    return '\n'.join(out), ', '.join(f'у {p} {n[p]["изменилось"]} из {of[p]}' for p in FOUR), of
 
 
 def power(j):
-    """Доля испытаний, где правило чтения увидело бы прирост (нижний край выше нуля)."""
-    sds = sorted({float(re.search(r'разброс ([\d.]+)', k)[1]) for k in j}); pick = lambda a, b, sd, e: j[f'{a} и {b} тел, разброс {sd}, прирост {e}']; out = ['| настоящий прирост, пунктов | ' + ' | '.join(f'разброс {ru(sd)}: 3 и 3 тела | 5 и 5' for sd in sds) + ' |', '|---|' + '---|---|' * len(sds)]
-    for e in (0, 4, 6, 8, 10, 15): out.append(f'| {e} | ' + ' | '.join(f'{pc(pick(3, 3, sd, e)["выше нуля"])} % | {pc(pick(5, 5, sd, e)["выше нуля"])} %' for sd in sds) + ' |')
-    big = lambda a, b, sd: pick(a, b, sd, 12).get('крупный прирост', 0)
-    return '\n'.join(out), sds, pick, big
+    """Доля испытаний, где правило чтения увидело бы прирост (нижний край выше нуля), - по таблице на сравнение."""
+    out = {}
+    for what, v in j['мощность'].items():
+        sds = list(dict.fromkeys(x['разброс'] for x in v)); pairs = list(dict.fromkeys(tuple(x['тел']) for x in v)); at = {(tuple(x['тел']), x['разброс'], x['прирост']): x['слова'] for x in v}; assert len(at) == len(v) == len(sds) * len(pairs) * len({x['прирост'] for x in v})
+        head = '| настоящий прирост, пунктов | ' + ' | '.join(f'разброс {ru(sd)}: {a} и {b}' for sd in sds for a, b in pairs) + ' |'; body = [f'| {e} | ' + ' | '.join(f'{pc(at[q, sd, e].get("выше нуля", 0))} %' for sd in sds for q in pairs) + ' |' for e in dict.fromkeys(x['прирост'] for x in v)]
+        out[what] = ('\n'.join([head, '|---|' + '---|' * (len(sds) * len(pairs)), *body]), sds, pairs, at)
+    return out
+
+
+def shift(seen):
+    """Насколько выросла бы главная мера у тел пилота без всякого слияния, если бы читатели отнесли к разбору ключей все функции файлов команд."""
+    import branch_measure as M
+    tr = M.unpack(seen); up = []
+    for n, (_, _, files) in M.pilot().items():
+        lab = [load(f'{HOME}/labels/functions/{q}/{n}.json') for q in 'AB']; mine = {x['id'] for x in T.functions(M.py(files)) if x['файл'].startswith('commands/')}; up.append(100 * (M.body(files, tr[n], [{**l, **{i: 'args' for i in mine}} for l in lab])['главная'] - M.body(files, tr[n], lab)['главная']))
+    return st.mean(up), max(up)
 
 
 def checks():
-    d = f'{G}/onion01b_dry'; r = load(f'{G}/onion01b_sets/sets-report.json'); m = load(f'{G}/onion01b_mut/mutants.json'); old = {}
+    d = f'{G}/onion01b_dry'; r = load(f'{G}/onion01b_sets/sets-report.json'); m, m2 = (load(f'{G}/{x}/mutants.json') for x in ('onion01b_mut', 'onion01b_mutr')); old = {}
     for i in range(1, 6): old |= load(f'{G}/onion01_mut{i}/mutants.json')
     log = open(f'{d}/log.txt', encoding='utf-8').read(); ok = re.search(r'сверок (\d+), расхождений 0\b', log); assert ok, 'сухой прогон с расхождениями'; assert 'испорченная правда остановила стенд, как и должна' in log
     loader = load(f'{d}/loader.json'); total = sum(r[p][x]['случаев'] for p in FOUR for x in ('открытые', 'закрытые')); assert not any(r[p]['ответ первой ветви не тот, что в пилоте'] or any(r[p]['выпали'].values()) for p in FOUR)
-    kill = lambda j, p, x='закрытые': j[p]['итог'][x]; assert all(m[p]['итог']['копия не прошла'] == 0 for p in FOUR)
-    return f'''- *Наборы.* Все {total} входов дали в обеих ветвях один и тот же ответ при двух прогонах; у исходных программ ответы на случаях пилота те же, что были. Не выпал ни один вход.
-- *Эталон ветви «правило»* (`bench/one/_one.py`). С выключенными правилами он отвечает ровно как исходные программы; каждый изменившийся ответ объясняется названным правилом.
-- *Хватает ли слов просьбы.* В просьбе правила описаны через PyYAML. {loader_words(loader)}
-- *Сухой прогон на заглушках*, без платных вызовов: {ok[1]} сверок с заранее известным исходом, расхождений нет. Если в теле лежат исходные программы, ветвь «точно» решает всё, а «правило» проваливает ровно те случаи, где ветви расходятся; если лежит эталон — наоборот. Проверены продолжение после обрыва, остановка по деньгам, закрытая сеть; ключа и файлов стенда из контейнера не видно. На заглушке с известной долей общих строк мера дала её точно. Первый такой прогон дал 27 расхождений (лог — коммит `304847a6`), причин оказалось две, обе вне стенда: заглушка не копировала сведений о пакете remarshal, без которых тот не запускается, а проверка читала вместо просьбы общую для всех вводную.
+    kill = lambda j, p, x='закрытые': j[p]['итог'][x]; assert all(q[p]['итог']['копия не прошла'] == 0 for q in (m, m2) for p in FOUR)
+    return f'''- *Наборы.* Все {total} случая дали в обеих ветвях один и тот же ответ при двух прогонах; у исходных программ ответы на случаях пилота те же, что были. Не выпал ни один.
+- *Эталон* (`bench/one/_one.py`). С выключенными правилами он отвечает ровно как исходные программы; каждый изменившийся ответ объясняется названным правилом.
+- *Хватает ли слов просьбы.* Каждая фраза о YAML в обеих просьбах сверена с поведением программ или с их исходниками (`bench/test_branches.py`). {loader_words(loader)}
+- *Список отличий.* Примеры и оговорки §3 — из {examples()} настоящих запусков исходных программ и эталона на одном входе (`bench/probe_list.py`).
+- *Сухой прогон на заглушках*, без платных вызовов: {ok[1]} сверок с заранее известным исходом, расхождений нет. Если в теле лежат исходные программы, ветвь «точно» решает всё, а «правило» проваливает ровно те случаи, где ответы ветвей разные; если лежит эталон — наоборот. Проверены продолжение после обрыва, остановка по деньгам, закрытая сеть; ключа и файлов стенда из контейнера не видно. На заглушке с известной долей общих строк меры дали её точно. Это третий прогон: первый дал 27 расхождений, второй упал (логи — коммиты `304847a6` и `90959eae`). Ошибки были в заглушке и в самой проверке, стенд ветвей не менялся.
 - *Испорченная правда.* В закрытых ответах испорчен один: стенд отказался до первого вызова.
-- *Мутанты.* Из 40 испорченных копий каждой программы закрытые проверки ловят: ''' + ', '.join(f'{p} {kill(m, p)} (в пилоте {kill(old, p)})' for p in FOUR) + '.'
+- *Мутанты.* Из 40 испорченных копий каждой программы закрытые случаи ловят у ветви «точно»: ''' + ', '.join(f'{p} {kill(m, p)} (в пилоте {kill(old, p)})' for p in FOUR) + '. У ветви «правило»: ' + ', '.join(f'{p} {kill(m2, p)}' for p in FOUR) + '.'
 
 
 def loader_words(j):
@@ -55,21 +109,25 @@ def loader_words(j):
 
 
 def values():
-    p = load(f'{G}/onion01b_dry/power.json'); r = load(f'{G}/onion01b_sets/sets-report.json'); c = load(f'{HOME}/labels/count.json'); b = [x for x in load(f'{G}/onion01_build/build/summary.json') if x['набор'] == 'yaml' and 'цена' in x]; assert len(b) == 12
-    price = [x['цена'] for x in b]; step = st.mean(price); main = p['главная']; V = {'now': ru(main['среднее']), 'top': '–'.join(sorted({ru(100 * x if x <= 1 else x, 0) for x in p['если слить']})), 'sd': ru(main['разброс']), 'trials': f'{p["испытаний"]:,}'.replace(',', ' ')}
-    V.update({f'p{n[-1]}': pc(x['главная'], 1) for n, x in p['пилот'].items()}); V['shared'] = r['shyaml']['открытые']['из них общих'] + r['shyaml']['закрытые']['из них общих']; V['gone'] = sum(map(len, S.BEYOND.values()))
+    p = load(f'{G}/onion01b_dry/power.json'); r = load(f'{G}/onion01b_sets/sets-report.json'); c = load(f'{HOME}/labels/count.json'); b = [x for x in load(f'{G}/onion01_build/build/summary.json') if x['набор'] == 'yaml' and 'цена' in x]; assert len(b) == 12 and p['испытаний'] == 40_000 and p['пороги'] == {'просьба': 8.0, 'свобода': 30.0}
+    price = [x['цена'] for x in b]; step = st.mean(price); M = p['меры']; top = p['главная, если слить все общие дела']; only = p['слить только YAML: прирост главной']; span = lambda v, d=0: '–'.join(dict.fromkeys(ru(x, d) for x in sorted(v))); body = {int(n[-1]): x for n, x in p['пилот'].items()}; assert sorted(body) == [1, 2, 3]
+    V = {'now': ru(M['главная']['среднее']), 'sd': ru(M['главная']['разброс']), 'top': span(top), 'ynow': ru(M['дела YAML']['среднее']), 'ysd': ru(M['дела YAML']['разброс']), 'yaml': span([only['от'], only['до']], 1), 'yamlmean': ru(only['среднее']), 'way8': pc(8 / (st.mean(top) - M['главная']['среднее'])), 'way30': pc(30 / (100 - M['дела YAML']['среднее'])), 'trials': f'{p["испытаний"]:,}'.replace(',', ' ')}
+    for i, x in body.items(): V |= {f'p{i}': pc(x['главная'], 1), f'y{i}': pc(x['дела YAML'], 1), f'w{i}': pc(x['всё тело, по строкам'], 1), f'r{i}': x['программ у самой общей функции']['читает'], f'o{i}': x['программ у самой общей функции']['пишет']}
+    a, z = shift(f'{G}/onion01b_dry/seen.json.xz'); V['shift'], V['shiftmax'] = ru(a), ru(z); V['shared'] = r['shyaml']['открытые']['из них общих'] + r['shyaml']['закрытые']['из них общих']; V['gone'] = sum(map(len, S.BEYOND.values()))
     for k, part in (('open', 'открытые'), ('closed', 'закрытые')): v = [r[q][part]['случаев'] for q in FOUR]; V[k + 'min'], V[k + 'max'] = min(v), max(v)
-    V['rules'], V['changed'], _ = rows(); V['power'], sds, pick, big = power(p['мощность'])
-    see = lambda a, sd, e=8: pc(pick(a, a, sd, e)['выше нуля']); V['powerwords'] = f'В таблице — доля испытаний, где правило увидело бы прирост. При настоящих 8 пунктах три тела на ветвь заметят его в {see(3, sds[0])} % случаев, если разброс останется как в пилоте, и в {see(3, sds[2])} %, если вырастет до {ru(sds[2], 0)}; пять тел — в {see(5, sds[0])} и {see(5, sds[2])} %. Поэтому прошу автора разрешить **пять тел на ветвь вместо трёх**, в тех же 4 евро. Если автор оставит три, план тот же.'
-    V.update({'step': ru(step, 3), 'stepmax': ru(max(price), 3), 'steps3': 24, 'steps5': 40, 'usd3': ru(24 * step), 'usd5': ru(40 * step), 'pair5': ru((3.2 - X.SPARE * X.CHAIN * 2) / 8, 2)})
+    nine = otherwise(); assert {(x[0], *x[2]) for x in nine} == {('remarshal', 'write')}; V['nine'] = len(nine); V['rules'], V['changed'], _ = rows()
+    w = power(p); see = lambda what, q, e, k='выше нуля': [w[what][3][q, sd, e].get(k, 0) for sd in w[what][1]]; three = lambda v: ' / '.join(pc(x) for x in v); V['ask'], V['free'] = w['просьба'][0], w['свобода'][0]
+    V |= {'ask3': three(see('просьба', (3, 3), 8)), 'ask5': three(see('просьба', (3, 5), 8)), 'free3': three(see('свобода', (3, 3), 30)), 'free5': three(see('свобода', (5, 5), 30))}; half = [x for what, e, qs in (('просьба', 8, ((3, 3), (3, 5))), ('свобода', 30, ((3, 3), (5, 5)))) for q in qs for x in see(what, q, e, 'крупный прирост')]; V['halflow'], V['halfhigh'] = pc(min(half)), pc(max(half))
+    false = [x for what, qs in (('просьба', ((3, 3), (3, 5))), ('свобода', ((3, 3), (5, 5)))) for q in qs for x in see(what, q, 0)]; assert max(abs(x - 0.05) for x in false) < 0.01, false
+    V.update({'step': ru(step, 3), 'stepmax': ru(max(price), 3), 'steps3': 24, 'steps5': 40, 'usd3': ru(24 * step), 'usd5': ru(40 * step), 'usd3more': ru(30 * step), 'usd5more': ru(50 * step), 'pair5': ru((3.2 - X.SPARE * X.CHAIN * 2) / 8, 2), 'chain': ru(X.CHAIN, 2)})
     whole = [x['читатели'][q]['строго']['исчезнет, строк'] / sum(len(T.filled(t.split('\n'))) for t in T.bodies()[n][2].values()) for n, x in c['тела'].items() if n.startswith('haiku-yaml') for q in 'AB']; V['gonelow'], V['gonehigh'] = pc(min(whole)), pc(max(whole)); V['ok'] = 95; V['checks'] = checks(); return V
 
 
 def main():
-    V = values(); text = open(f'{HOME}/plan-branches.tmpl.md').read(); lost = sorted({m for m in re.findall(r'⟦(\w+)⟧', text) if m not in V})
+    V = values(); text = open(f'{HOME}/plan-branches.tmpl.md').read(); lost = sorted({m for m in re.findall(r'⟦(\w+)⟧', text) if m not in V and m != 'print'}); idle = sorted(set(V) - set(re.findall(r'⟦(\w+)⟧', text)))
     if lost: sys.exit(f'нет значений: {lost}')
-    os.makedirs(f'{HOME}/labels/plan', exist_ok=True); json.dump(V, open(f'{HOME}/labels/plan/values.json', 'w'), ensure_ascii=False, indent=1)
-    open(f'{HOME}/PLAN-BRANCHES.md', 'w').write(re.sub(r'⟦(\w+)⟧', lambda m: str(V[m[1]]), text)); print('вставлено', len(re.findall(r'⟦\w+⟧', text)))
+    n = len(re.findall(r'⟦\w+⟧', text)); text = re.sub(r'⟦(\w+)⟧', lambda m: m[0] if m[1] == 'print' else str(V[m[1]]), text); assert '⟦print⟧' not in A.listed(text) and '⟦print⟧' in text; V['print'] = A.fingerprint(text); text = text.replace('⟦print⟧', V['print']); assert A.fingerprint(text) == V['print']
+    os.makedirs(f'{HOME}/labels/plan', exist_ok=True); json.dump(V, open(f'{HOME}/labels/plan/values.json', 'w'), ensure_ascii=False, indent=1); open(f'{HOME}/PLAN-BRANCHES.md', 'w').write(text); print('вставлено', n, 'отпечаток', V['print'], 'не понадобились', idle)
 
 
 if __name__ == '__main__': main()
