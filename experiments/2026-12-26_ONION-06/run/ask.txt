@@ -1,2 +1,1 @@
-dev //neu/clones:clones
-dev //neu/programs/texts:texts
+script falls.sh
