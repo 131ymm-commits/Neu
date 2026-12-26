@@ -1,0 +1,3366 @@
+=== F001 | _orig/_one.py | rules | 2 lines
+def rules(program):
+    said = os.environ.get('ONE_RULES'); return set(RULES[program]) if said is None else {r for r in said.split(',') if r} & set(RULES[program])
+
+=== F002 | _orig/_one.py | reader | 9 lines
+def reader(yaml, on_tag):
+    """Один читатель: значения по YAML 1.1, <<: раскрывается, из повторных ключей остаётся последний, незнакомая метка сохраняется вместе со значением."""
+    class Reader(yaml.CSafeLoader): pass
+    def keep(loader, node):
+        if isinstance(node, yaml.ScalarNode): value = loader.construct_scalar(node)
+        elif isinstance(node, yaml.SequenceNode): value = loader.construct_sequence(node, deep=True)
+        else: value = loader.construct_mapping(node, deep=True)
+        return on_tag(node.tag, value)
+    Reader.add_constructor(None, keep); return Reader
+
+=== F003 | _orig/_one.py | quoted_breaks | 1 lines
+def quoted_breaks(dumper, text): return dumper.represent_scalar(STR, text, style='"' if '\n' in text else None)
+
+=== F004 | _orig/_one.py | shyaml | 9 lines
+def shyaml(on):
+    import shyaml as S, yaml
+    if 'python' in on:                       # писатель PyYAML на Python: этот вид обещает справка shyaml (строка "..." после одиночного значения, кавычки у слова под меткой)
+        class Dumper(yaml.SafeDumper): pass
+        Dumper.add_representer(S.MyOrderedDict, lambda d, x: d.represent_dict(x.items())); Dumper.add_multi_representer(S.EncapsulatedNode, S.represent_encapsulated_node); S.ShyamlSafeDumper = Dumper
+    if 'breaks' in on: S.ShyamlSafeDumper.add_representer(str, quoted_breaks)
+    if 'letters' in on:
+        def yaml_dump(value): return yaml.dump(value, default_flow_style=False, Dumper=S.ShyamlSafeDumper, allow_unicode=True)
+        S.yaml_dump = yaml_dump
+
+=== F005 | _orig/_one.py | cfn_flip | 11 lines
+def cfn_flip(on):
+    import cfn_tools, yaml
+    from cfn_tools import yaml_dumper as W, yaml_loader as L
+    if 'merge' in on:
+        old = L.construct_mapping
+        def construct_mapping(self, node, deep=False): self.flatten_mapping(node); return old(self, node, deep=deep)
+        L.CfnYamlLoader.add_constructor(L.TAG_MAP, construct_mapping)
+    if 'tabs' in on:                         # тот же разборщик, что у остальных: табуляция в JSON, прочитанном как YAML, допустима
+        class Loader(yaml.CSafeLoader): pass
+        Loader.yaml_constructors = dict(L.CfnYamlLoader.yaml_constructors); Loader.yaml_multi_constructors = dict(L.CfnYamlLoader.yaml_multi_constructors); cfn_tools.CfnYamlLoader = Loader
+    if 'lists' in on: del W.CfnYamlDumper.increase_indent
+
+=== F006 | _orig/_one.py | remarshal | 19 lines
+def remarshal(on):
+    import yaml
+    from remarshal.codecs import yaml as M
+    from remarshal.document import TaggedValue
+    Reader = reader(yaml, TaggedValue); old = M.YAMLDecoder.decode
+    def decode(self, data):
+        if self.version == (1, 2): return old(self, data)          # явно названная версия 1.2 читается по-прежнему
+        try: return yaml.load(data, Loader=Reader)
+        except yaml.YAMLError as e: raise ValueError(f'Cannot parse as YAML ({getattr(e, "problem", None) or e})')
+    def encode(self, data, options):
+        class Dumper(yaml.SafeDumper): pass
+        def text(d, s): return d.represent_scalar(STR, s, style=(options.style_newline or options.style or '"') if '\n' in s else options.style or None)
+        def tagged(d, x): node = d.represent_data(x.value); node.tag = x.tag; return node
+        Dumper.add_representer(str, text); Dumper.add_representer(TaggedValue, tagged); Dumper.add_representer(set, lambda d, x: d.represent_set(sorted(x, key=str)))      # множество - по порядку названий, как у shyaml: иначе порядок случаен
+        if options.expand_aliases: Dumper.ignore_aliases = lambda *_: True
+        try: return yaml.dump(data, Dumper=Dumper, default_flow_style=False, default_style=options.style or None, allow_unicode=True, sort_keys=False, indent=options.indent, width=options.width, version=options.version).encode()
+        except yaml.YAMLError as e: raise ValueError(f'Cannot convert data to YAML ({getattr(e, "problem", None) or e})')
+    if 'read' in on: M.YAMLDecoder.decode = decode
+    if 'write' in on: M.YAMLEncoder.encode = encode
+
+=== F007 | _orig/_one.py | yamale | 4 lines
+def yamale(on):
+    import yaml
+    from yamale.readers import yaml_reader as R
+    if 'tags' in on: Reader = reader(yaml, lambda tag, value: value); R._parsers['pyyaml'] = lambda f: list(yaml.load_all(f, Loader=Reader))
+
+=== F008 | _orig/_one.py | run | 9 lines
+def run(program):
+    if os.environ.get('ONE_LOADER') == 'py': import yaml; yaml.CSafeLoader, yaml.CSafeDumper = yaml.SafeLoader, yaml.SafeDumper      # только для проверки, хватает ли слов просьбы: тот же PyYAML без библиотеки на C
+    on = rules(program); globals()[program.replace('-', '_')](on)
+    if program == 'shyaml':
+        import sys; sys.argv[0] = 'shyaml'; from shyaml import entrypoint as main
+    elif program == 'cfn-flip': from cfn_flip.main import main
+    elif program == 'remarshal': from remarshal.main import main
+    else: from yamale.command_line import main
+    return main()
+
+=== F009 | _orig/cfn_clean/__init__.py | has_intrinsic_functions | 9 lines
+def has_intrinsic_functions(parameter):
+    intrinsic_functions = ["Fn::Sub", "!Sub", "!GetAtt"]
+    result = False
+    if isinstance(parameter, (list, tuple, dict, KeysView)):
+        for item in parameter:
+            if item in intrinsic_functions:
+                result = True
+                break
+    return result
+
+=== F010 | _orig/cfn_clean/__init__.py | convert_join | 59 lines
+def convert_join(value):
+    """
+    Fix a Join ;)
+    """
+    if not isinstance(value, list) or len(value) != 2:
+        # Cowardly refuse
+        return value
+    sep, parts = value[0], value[1]
+    if isinstance(parts, six.string_types):
+        return parts
+    if not isinstance(parts, list):
+        # This looks tricky, just return the join as it was
+        return {
+            "Fn::Join": value,
+        }
+    plain_string = True
+    args = ODict()
+    new_parts = []
+    for part in parts:
+        part = clean(part)
+        if isinstance(part, dict):
+            plain_string = False
+            if "Ref" in part:
+                new_parts.append("${{{}}}".format(part["Ref"]))
+            elif "Fn::GetAtt" in part:
+                params = part["Fn::GetAtt"]
+                new_parts.append("${{{}}}".format(".".join(params)))
+            else:
+                for key, val in args.items():
+                    # we want to bail if a conditional can evaluate to AWS::NoValue
+                    if isinstance(val, dict):
+                        if "Fn::If" in val and "AWS::NoValue" in str(val["Fn::If"]):
+                            return {
+                                "Fn::Join": value,
+                            }
+                    if val == part:
+                        param_name = key
+                        break
+                else:
+                    param_name = "Param{}".format(len(args) + 1)
+                    args[param_name] = part
+                new_parts.append("${{{}}}".format(param_name))
+        elif isinstance(part, six.string_types):
+            new_parts.append(part.replace("${", "${!"))
+        else:
+            # Doing something weird; refuse
+            return {
+                "Fn::Join": value
+            }
+    source = sep.join(new_parts)
+    if plain_string:
+        return source
+    if args:
+        return ODict((
+            ("Fn::Sub", [source, args]),
+        ))
+    return ODict((
+        ("Fn::Sub", source),
+    ))
+
+=== F011 | _orig/cfn_clean/__init__.py | clean | 15 lines
+def clean(source):
+    """
+    Clean up the source:
+    * Replace use of Fn::Join with Fn::Sub
+    * Keep json body for specific resource properties
+    """
+    if isinstance(source, dict):
+        for key, value in source.items():
+            if key == "Fn::Join":
+                return convert_join(value)
+            else:
+                source[key] = clean(value)
+    elif isinstance(source, list):
+        return [clean(item) for item in source]
+    return source
+
+=== F012 | _orig/cfn_clean/__init__.py | cfn_literal_parser | 25 lines
+def cfn_literal_parser(source):
+    """
+    Sanitize the source:
+    * Keep json body for specific resource properties
+    """
+    if isinstance(source, dict):
+        for key, value in source.items():
+            if key == "Type":
+                for item in UNCONVERTED_KEYS:
+                    if value == item[0]:
+                        # Checking if this resource has "Properties" and the property literal to maintain
+                        # Better check than just try/except KeyError :-)
+                        if source.get("Properties") and source.get("Properties", {}).get(item[1]):
+                            if isinstance(source["Properties"][item[1]], dict) and \
+                                    not has_intrinsic_functions(source["Properties"][item[1]].keys()):
+                                source["Properties"][item[1]] = LiteralString(u"{}".format(json.dumps(
+                                    source["Properties"][item[1]],
+                                    indent=2,
+                                    separators=(',', ': '))
+                                ))
+            else:
+                source[key] = cfn_literal_parser(value)
+    elif isinstance(source, list):
+        return [cfn_literal_parser(item) for item in source]
+    return source
+
+=== F013 | _orig/cfn_clean/yaml_dumper.py | CleanCfnYamlDumper.represent_scalar | 4 lines
+    def represent_scalar(self, tag, value, style=None):
+        if "\n" in value:
+            style = "|"
+        return super(CleanCfnYamlDumper, self).represent_scalar(tag, value, style)
+
+=== F014 | _orig/cfn_flip/__init__.py | load | 13 lines
+def load(template):
+    """
+    Try to guess the input format
+    """
+    try:
+        data = load_json(template)
+        return data, "json"
+    except ValueError as e:
+        try:
+            data = load_yaml(template)
+            return data, "yaml"
+        except Exception:
+            raise e
+
+=== F015 | _orig/cfn_flip/__init__.py | dump_yaml | 11 lines
+def dump_yaml(data, clean_up=False, long_form=False):
+    """
+    Output some YAML
+    """
+    return yaml.dump(
+        data,
+        Dumper=get_dumper(clean_up, long_form),
+        default_flow_style=False,
+        allow_unicode=True,
+        width=config.max_col_width
+    )
+
+=== F016 | _orig/cfn_flip/__init__.py | to_json | 8 lines
+def to_json(template, clean_up=False):
+    """
+    Assume the input is YAML and convert to JSON
+    """
+    data, _ = load(template)
+    if clean_up:
+        data = clean(data)
+    return dump_json(data)
+
+=== F017 | _orig/cfn_flip/__init__.py | to_yaml | 10 lines
+def to_yaml(template, clean_up=False, long_form=False, literal=True):
+    """
+    Assume the input is JSON and convert to YAML
+    """
+    data, _ = load(template)
+    if clean_up:
+        data = clean(data)
+    if literal:
+        data = cfn_literal_parser(data)
+    return dump_yaml(data, clean_up, long_form)
+
+=== F018 | _orig/cfn_flip/__init__.py | flip | 31 lines
+def flip(template, in_format=None, out_format=None, clean_up=False, no_flip=False, long_form=False):
+    """
+    Figure out the input format and convert the data to the opposing output format
+    """
+    # Do we need to figure out the input format?
+    if not in_format:
+        # Load the template as JSON?
+        if (out_format == "json" and no_flip) or (out_format == "yaml" and not no_flip):
+            in_format = "json"
+        elif (out_format == "yaml" and no_flip) or (out_format == "json" and not no_flip):
+            in_format = "yaml"
+    # Load the data
+    if in_format == "json":
+        data = load_json(template)
+    elif in_format == "yaml":
+        data = load_yaml(template)
+    else:
+        data, in_format = load(template)
+    # Clean up?
+    if clean_up:
+        data = clean(data)
+    # Figure out the output format
+    if not out_format:
+        if (in_format == "json" and no_flip) or (in_format == "yaml" and not no_flip):
+            out_format = "json"
+        else:
+            out_format = "yaml"
+    # Finished!
+    if out_format == "json":
+        return dump_json(data)
+    return dump_yaml(data, clean_up, long_form)
+
+=== F019 | _orig/cfn_flip/main.py | main | 45 lines
+@click.command()
+@click.option("--input", "-i", "in_format", type=click.Choice(["json", "yaml"]), help="Specify the input format. Overrides -j and -y flags.")
+@click.option("--output", "-o", "out_format", type=click.Choice(["json", "yaml"]), help="Specify the output format. Overrides -j, -y, and -n flags.")
+@click.option("--json", "-j", "out_flag", flag_value="json", help="Convert to JSON. Assume the input is YAML.")
+@click.option("--yaml", "-y", "out_flag", flag_value="yaml", help="Convert to YAML. Assume the input is JSON.")
+@click.option("--clean", "-c", is_flag=True, help="Performs some opinionated cleanup on your template.")
+@click.option("--long", "-l", is_flag=True, help="Use long-form syntax for functions when converting to YAML.")
+@click.option("--no-flip", "-n", is_flag=True, help="Perform other operations but do not flip the output format.")
+@click.argument("input", type=click.File("r"), default=sys.stdin)
+@click.argument("output", type=click.File("w"), default=sys.stdout)
+@click.version_option(message='AWS Cloudformation Template Flip, Version %(version)s')
+@click.pass_context
+def main(ctx, **kwargs):
+    """
+    AWS CloudFormation Template Flip is a tool that converts
+    AWS CloudFormation templates between JSON and YAML formats,
+    making use of the YAML format's short function syntax where possible.
+    """
+    in_format = kwargs.pop('in_format')
+    out_format = kwargs.pop('out_format') or kwargs.pop('out_flag')
+    no_flip = kwargs.pop('no_flip')
+    clean = kwargs.pop('clean')
+    long_form = kwargs.pop('long')
+    input_file = kwargs.pop('input')
+    output_file = kwargs.pop('output')
+    if not in_format:
+        if input_file.name.endswith(".json"):
+            in_format = "json"
+        elif input_file.name.endswith(".yaml") or input_file.name.endswith(".yml"):
+            in_format = "yaml"
+    if input_file.name == "<stdin>" and sys.stdin.isatty():
+        click.echo(ctx.get_help())
+        ctx.exit()
+    try:
+        flipped = flip(
+            input_file.read(),
+            in_format=in_format,
+            out_format=out_format,
+            clean_up=clean,
+            no_flip=no_flip,
+            long_form=long_form
+        )
+        output_file.write(flipped)
+    except Exception as e:
+        raise click.ClickException("{}".format(e))
+
+=== F020 | _orig/cfn_flip/yaml_dumper.py | literal_unicode_representer | 2 lines
+def literal_unicode_representer(dumper, value):
+    return dumper.represent_scalar(TAG_STR, value, style='|')
+
+=== F021 | _orig/cfn_flip/yaml_dumper.py | string_representer | 8 lines
+def string_representer(dumper, value):
+    if sum(1 for nl in value if nl in ('\n', '\r')) >= STR_MAX_LINES_QUOTED:
+        return dumper.represent_scalar(TAG_STR, value, style="|")
+    if len(value) >= STR_MAX_LENGTH_QUOTED and '\n' not in value:
+        return dumper.represent_scalar(TAG_STR, value, style=">")
+    if value.startswith("0"):
+        return dumper.represent_scalar(TAG_STR, value, style="'")
+    return dumper.represent_scalar(TAG_STR, value)
+
+=== F022 | _orig/cfn_flip/yaml_dumper.py | fn_representer | 9 lines
+def fn_representer(dumper, fn_name, value):
+    tag = "!{}".format(fn_name)
+    if tag == "!GetAtt" and isinstance(value, list):
+        value = ".".join(value)
+    if isinstance(value, list):
+        return dumper.represent_sequence(tag, value)
+    if isinstance(value, dict):
+        return dumper.represent_mapping(tag, value)
+    return dumper.represent_scalar(tag, value)
+
+=== F023 | _orig/cfn_flip/yaml_dumper.py | map_representer | 12 lines
+def map_representer(dumper, value):
+    """
+    Deal with !Ref style function format and OrderedDict
+    """
+    value = ODict(value.items())
+    if len(value.keys()) == 1:
+        key = list(value.keys())[0]
+        if key in CONVERTED_SUFFIXES:
+            return fn_representer(dumper, key, value[key])
+        if key.startswith(FN_PREFIX):
+            return fn_representer(dumper, key[4:], value[key])
+    return dumper.represent_mapping(TAG_MAP, value, flow_style=False)
+
+=== F024 | _orig/cfn_flip/yaml_dumper.py | get_dumper | 8 lines
+def get_dumper(clean_up=False, long_form=False):
+    if clean_up:
+        if long_form:
+            return LongCleanDumper
+        return CleanDumper
+    if long_form:
+        return LongDumper
+    return Dumper
+
+=== F025 | _orig/cfn_tools/__init__.py | load_json | 2 lines
+def load_json(source):
+    return json.loads(source, object_pairs_hook=ODict)
+
+=== F026 | _orig/cfn_tools/__init__.py | dump_json | 3 lines
+def dump_json(source):
+    return json.dumps(source, indent=4, cls=DateTimeAwareJsonEncoder,
+                      separators=(',', ': '), ensure_ascii=False)
+
+=== F027 | _orig/cfn_tools/__init__.py | load_yaml | 2 lines
+def load_yaml(source):
+    return yaml.load(source, Loader=CfnYamlLoader)
+
+=== F028 | _orig/cfn_tools/__init__.py | dump_yaml | 2 lines
+def dump_yaml(source):
+    return yaml.dump(source, Dumper=CfnYamlDumper, default_flow_style=False, allow_unicode=True, width=120)
+
+=== F029 | _orig/cfn_tools/_config.py | _Config.__init__ | 3 lines
+    def __init__(self):
+        for name, conf in _CONFIG_DEFAULTS.items():
+            self._load_config(name=name, conf=conf)
+
+=== F030 | _orig/cfn_tools/_config.py | _Config._load_config | 10 lines
+    def _load_config(self, name, conf):
+        env_var_name: str = f"CFN_{name.upper()}"
+        env_var: Optional[str] = os.getenv(env_var_name)
+        if env_var is not None:
+            value = self._apply_type(
+                name=name, value=env_var, dtype=_CONFIG_DEFAULTS[name].dtype, nullable=_CONFIG_DEFAULTS[name].nullable
+            )
+            self.__setattr__(name, value)
+        elif conf.has_default is True:
+            self.__setattr__(name, conf.default)
+
+=== F031 | _orig/cfn_tools/_config.py | _Config.__getattr__ | 4 lines
+    def __getattr__(self, item: str) -> Any:
+        if item in _CONFIG_DEFAULTS:
+            return super().__getattribute__(f"_{item}")
+        raise AttributeError
+
+=== F032 | _orig/cfn_tools/_config.py | _Config.__getitem__ | 2 lines
+    def __getitem__(self, item: str) -> Any:
+        return self.__getattr__(item)
+
+=== F033 | _orig/cfn_tools/_config.py | _Config.__setattr__ | 9 lines
+    def __setattr__(self, key: str, value: Any) -> Any:
+        if key not in _CONFIG_DEFAULTS:
+            raise TypeError(
+                f"{key} is not a valid configuration. " f"Please use: {list(_CONFIG_DEFAULTS.keys())}"
+            )
+        value = self._apply_type(
+            name=key, value=value, dtype=_CONFIG_DEFAULTS[key].dtype, nullable=_CONFIG_DEFAULTS[key].nullable
+        )
+        super().__setattr__(f"_{key}", value)
+
+=== F034 | _orig/cfn_tools/_config.py | _Config.reset | 23 lines
+    def reset(self, item: Optional[str] = None) -> None:
+        """Reset one or all (if None is received) configuration values.
+        Parameters
+        ----------
+        item : str, optional
+            Configuration item name.
+        Returns
+        -------
+        None
+            None.
+        Examples
+        --------
+        >>> import cfn_flip
+        >>> cfn_flip.config.reset("max_col_width")  # Reset one specific configuration
+        >>> cfn_flip.config.reset()  # Reset all
+        """
+        if item is None:
+            for name, conf in _CONFIG_DEFAULTS.items():
+                delattr(self, f"_{name}")
+                self._load_config(name=name, conf=conf)
+        else:
+            delattr(self, f"_{item}")
+            self._load_config(name=item, conf=_CONFIG_DEFAULTS[item])
+
+=== F035 | _orig/cfn_tools/_config.py | _Config._apply_type | 11 lines
+    @staticmethod
+    def _apply_type(name: str, value: Any, dtype: Type, nullable: bool) -> Any:
+        if _Config._is_null(value=value) is True:
+            if nullable is True:
+                return None
+            ValueError(
+                f"{name} configuration does not accept null value." f" Please pass {dtype}."
+            )
+        if isinstance(value, dtype) is False:
+            value = dtype(value)
+        return value
+
+=== F036 | _orig/cfn_tools/_config.py | _Config._is_null | 7 lines
+    @staticmethod
+    def _is_null(value: Any) -> bool:
+        if value is None:
+            return True
+        if (isinstance(value, str) is True) and (value.lower() in ("none", "null", "nil")):
+            return True
+        return False
+
+=== F037 | _orig/cfn_tools/_config.py | apply_configs | 15 lines
+def apply_configs(function):
+    """Decorate some function with configs."""
+    signature = inspect.signature(function)
+    args_names = list(signature.parameters.keys())
+    valid_configs = [x for x in _CONFIG_DEFAULTS if x in args_names]
+    def wrapper(*args, **kwargs):
+        received_args = signature.bind_partial(*args, **kwargs).arguments
+        available_configs = [x for x in valid_configs if (x not in received_args) and (hasattr(config, x) is True)]
+        missing_args = {x: config[x] for x in available_configs}
+        final_args = {**received_args, **missing_args}
+        return function(**final_args)
+    wrapper.__doc__ = function.__doc__
+    wrapper.__name__ = function.__name__
+    wrapper.__signature__ = signature
+    return wrapper
+
+=== F038 | _orig/cfn_tools/json_encoder.py | DateTimeAwareJsonEncoder.default | 4 lines
+    def default(self, obj):
+        if isinstance(obj, (datetime, date, time)):
+            return obj.isoformat()
+        return json.JSONEncoder.default(self, obj)
+
+=== F039 | _orig/cfn_tools/odict.py | OdictItems.__init__ | 8 lines
+    def __init__(self, items):
+        new_items = []
+        for item in items:
+            class C(type(item)):
+                def __lt__(self, *args, **kwargs):
+                    return False
+            new_items.append(C(item))
+        return super(OdictItems, self).__init__(new_items)
+
+=== F040 | _orig/cfn_tools/odict.py | OdictItems.sort | 2 lines
+    def sort(self):
+        pass
+
+=== F041 | _orig/cfn_tools/odict.py | ODict.__init__ | 5 lines
+    def __init__(self, pairs=[]):
+        if isinstance(pairs, dict):
+            # Dicts lose ordering in python<3.6 so disallow them
+            raise Exception("ODict does not allow construction from a dict")
+        super(ODict, self).__init__(pairs)
+
+=== F042 | _orig/cfn_tools/odict.py | ODict.items | 3 lines
+    def items(self):
+        old_items = super(ODict, self).items()
+        return OdictItems(old_items)
+
+=== F043 | _orig/cfn_tools/yaml_dumper.py | CfnEmitter.analyze_scalar | 10 lines
+    def analyze_scalar(self, scalar):
+        # We have Json payloads that we want to show as literal
+        # This way we can skip the checks that analize_scalar do in the string when you have
+        # leading_space or leading_break
+        if not scalar or isinstance(scalar, LiteralString):
+            return ScalarAnalysis(scalar=scalar, empty=True, multiline=False,
+                                  allow_flow_plain=False, allow_block_plain=True,
+                                  allow_single_quoted=True, allow_double_quoted=True,
+                                  allow_block=True)
+        return super(CfnEmitter, self).analyze_scalar(scalar)
+
+=== F044 | _orig/cfn_tools/yaml_dumper.py | CfnYamlDumper.increase_indent | 2 lines
+    def increase_indent(self, flow=False, indentless=False):
+        return super(CfnYamlDumper, self).increase_indent(flow, False)
+
+=== F045 | _orig/cfn_tools/yaml_dumper.py | CfnYamlDumper.represent_scalar | 8 lines
+    def represent_scalar(self, tag, value, style=None):
+        if re.match(AWS_ACCOUNT_ID, value):
+            style = "\'"
+        if isinstance(value, six.text_type):
+            if any(eol in value for eol in "\n\r") and style is None:
+                style = "\""
+            # return super(CfnYamlDumper, self).represent_scalar(TAG_STRING, value, style)
+        return super(CfnYamlDumper, self).represent_scalar(tag, value, style)
+
+=== F046 | _orig/cfn_tools/yaml_dumper.py | string_representer | 5 lines
+def string_representer(dumper, value):
+    style = None
+    if "\n" in value:
+        style = "\""
+    return dumper.represent_scalar(TAG_STRING, value, style=style)
+
+=== F047 | _orig/cfn_tools/yaml_dumper.py | map_representer | 5 lines
+def map_representer(dumper, value):
+    """
+    Map ODict into ODict to prevent sorting
+    """
+    return dumper.represent_mapping(TAG_MAP, value)
+
+=== F048 | _orig/cfn_tools/yaml_dumper.py | literal_unicode_representer | 2 lines
+def literal_unicode_representer(dumper, value):
+    return dumper.represent_scalar(TAG_STRING, value, style='|')
+
+=== F049 | _orig/cfn_tools/yaml_loader.py | multi_constructor | 20 lines
+def multi_constructor(loader, tag_suffix, node):
+    """
+    Deal with !Ref style function format
+    """
+    if tag_suffix not in UNCONVERTED_SUFFIXES:
+        tag_suffix = "{}{}".format(FN_PREFIX, tag_suffix)
+    constructor = None
+    if tag_suffix == "Fn::GetAtt":
+        constructor = construct_getatt
+    elif isinstance(node, yaml.ScalarNode):
+        constructor = loader.construct_scalar
+    elif isinstance(node, yaml.SequenceNode):
+        constructor = loader.construct_sequence
+    elif isinstance(node, yaml.MappingNode):
+        constructor = loader.construct_mapping
+    else:
+        raise Exception("Bad tag: !{}".format(tag_suffix))
+    return ODict((
+        (tag_suffix, constructor(node)),
+    ))
+
+=== F050 | _orig/cfn_tools/yaml_loader.py | construct_getatt | 10 lines
+def construct_getatt(node):
+    """
+    Reconstruct !GetAtt into a list
+    """
+    if isinstance(node.value, six.text_type):
+        return node.value.split(".", 1)
+    elif isinstance(node.value, list):
+        return [s.value for s in node.value]
+    else:
+        raise ValueError("Unexpected node type: {}".format(type(node.value)))
+
+=== F051 | _orig/cfn_tools/yaml_loader.py | construct_mapping | 10 lines
+def construct_mapping(self, node, deep=False):
+    """
+    Use ODict for maps
+    """
+    mapping = ODict()
+    for key_node, value_node in node.value:
+        key = self.construct_object(key_node, deep=deep)
+        value = self.construct_object(value_node, deep=deep)
+        mapping[key] = value
+    return mapping
+
+=== F052 | _orig/remarshal/codec.py | Decoder.decode | 2 lines
+    @abstractmethod
+    def decode(self, data: bytes) -> Document: ...
+
+=== F053 | _orig/remarshal/codec.py | Encoder.encode | 2 lines
+    @abstractmethod
+    def encode(self, data: Document, options: OptT) -> bytes: ...
+
+=== F054 | _orig/remarshal/codec.py | register_decoder | 6 lines
+def register_decoder(decoder: Decoder, *names: str) -> None:
+    """Register `decoder` under each of `names`, defaulting to `decoder.name`."""
+    if not names:
+        names = (decoder.name,)
+    for name in names:
+        DECODERS[name] = decoder
+
+=== F055 | _orig/remarshal/codec.py | register_encoder | 6 lines
+def register_encoder(encoder: Encoder[Any], *names: str) -> None:
+    """Register `encoder` under each of `names`, defaulting to `encoder.name`."""
+    if not names:
+        names = (encoder.name,)
+    for name in names:
+        ENCODERS[name] = encoder
+
+=== F056 | _orig/remarshal/codec.py | get_decoder | 6 lines
+def get_decoder(format: str) -> Decoder:
+    try:
+        return DECODERS[format]
+    except KeyError:
+        msg = f"Unknown input format: {format}"
+        raise ValueError(msg)
+
+=== F057 | _orig/remarshal/codec.py | get_encoder | 6 lines
+def get_encoder(format: str) -> Encoder[Any]:
+    try:
+        return ENCODERS[format]
+    except KeyError:
+        msg = f"Unknown output format: {format}"
+        raise ValueError(msg)
+
+=== F058 | _orig/remarshal/codec.py | decode | 2 lines
+def decode(input_format: str, input_data: bytes) -> Document:
+    return get_decoder(input_format).decode(input_data)
+
+=== F059 | _orig/remarshal/codec.py | encode | 16 lines
+def encode(
+    output_format: str,
+    data: Document,
+    *,
+    options: FormatOptions | None,
+) -> bytes:
+    encoder = get_encoder(output_format)
+    if options is None:
+        options = encoder.options_cls()
+    elif not isinstance(options, encoder.options_cls):
+        msg = (
+            f"expected 'options' argument to have class "
+            f"'{encoder.options_cls.__name__}'"
+        )
+        raise TypeError(msg)
+    return encoder.encode(data, options)
+
+=== F060 | _orig/remarshal/codecs/__init__.py | _register_all | 14 lines
+def _register_all() -> None:
+    register_decoder(CBORDecoder())
+    register_decoder(JSONDecoder())
+    register_decoder(MsgPackDecoder())
+    register_decoder(TOMLDecoder())
+    register_decoder(YAMLDecoder())
+    register_decoder(YAMLDecoder((1, 1)), "yaml-1.1")
+    register_decoder(YAMLDecoder((1, 2)), "yaml-1.2")
+    register_encoder(CBOREncoder())
+    register_encoder(JSONEncoder())
+    register_encoder(MsgPackEncoder())
+    register_encoder(PythonEncoder())
+    register_encoder(TOMLEncoder())
+    register_encoder(YAMLEncoder(), "yaml", "yaml-1.1", "yaml-1.2")
+
+=== F061 | _orig/remarshal/codecs/cbor.py | CBORDecoder.decode | 7 lines
+    def decode(self, data: bytes) -> Document:
+        try:
+            doc = cbor2.loads(data)
+            return cast("Document", doc)
+        except cbor2.CBORDecodeError as e:
+            msg = f"Cannot parse as CBOR ({e})"
+            raise ValueError(msg)
+
+=== F062 | _orig/remarshal/codecs/cbor.py | CBOREncoder.encode | 6 lines
+    def encode(self, data: Document, options: CBOROptions) -> bytes:
+        try:
+            return bytes(cbor2.dumps(data))
+        except cbor2.CBOREncodeError as e:
+            msg = f"Cannot convert data to CBOR ({e})"
+            raise ValueError(msg)
+
+=== F063 | _orig/remarshal/codecs/json.py | _json_default_stringify | 5 lines
+def _json_default_stringify(obj: Any) -> str:
+    if isinstance(obj, (datetime.date, datetime.datetime, datetime.time)):
+        return obj.isoformat()
+    msg = f"{obj!r} is not JSON serializable"
+    raise TypeError(msg)
+
+=== F064 | _orig/remarshal/codecs/json.py | JSONDecoder.decode | 7 lines
+    def decode(self, data: bytes) -> Document:
+        try:
+            doc = _json.loads(data.decode(UTF_8))
+            return cast("Document", doc)
+        except _json.JSONDecodeError as e:
+            msg = f"Cannot parse as JSON ({e})"
+            raise ValueError(msg)
+
+=== F065 | _orig/remarshal/codecs/json.py | JSONEncoder.encode | 24 lines
+    def encode(self, data: Document, options: JSONOptions) -> bytes:
+        separators = (",", ": " if options.indent else ":")
+        if options.stringify:
+            default_callback = _json_default_stringify
+            key_callback = stringify_special_keys
+        else:
+            default_callback = None
+            key_callback = reject_special_keys
+        try:
+            text = (
+                _json.dumps(
+                    traverse(data, key_callback=key_callback),
+                    default=default_callback,
+                    ensure_ascii=False,
+                    indent=options.indent,
+                    separators=separators,
+                    sort_keys=options.sort_keys,
+                )
+                + "\n"
+            )
+            return text.encode(UTF_8)
+        except (TypeError, ValueError) as e:
+            msg = f"Cannot convert data to JSON ({e})"
+            raise ValueError(msg)
+
+=== F066 | _orig/remarshal/codecs/msgpack.py | _reject_local_datetime | 4 lines
+def _reject_local_datetime(obj: datetime.datetime) -> None:
+    if obj.tzinfo is None:
+        msg = "'datetime.datetime' without a time zone is unsupported"
+        raise TypeError(msg)
+
+=== F067 | _orig/remarshal/codecs/msgpack.py | MsgPackDecoder.decode | 7 lines
+    def decode(self, data: bytes) -> Document:
+        try:
+            doc = umsgpack.unpackb(data)
+            return cast("Document", doc)
+        except umsgpack.UnpackException as e:
+            msg = f"Cannot parse as MessagePack ({e})"
+            raise ValueError(msg)
+
+=== F068 | _orig/remarshal/codecs/msgpack.py | MsgPackEncoder.encode | 10 lines
+    def encode(self, data: Document, options: MsgPackOptions) -> bytes:
+        try:
+            traverse(
+                data,
+                instance_callbacks=[(datetime.datetime, _reject_local_datetime)],
+            )
+            return umsgpack.packb(data)
+        except (TypeError, umsgpack.UnsupportedTypeException) as e:
+            msg = f"Cannot convert data to MessagePack ({e})"
+            raise ValueError(msg)
+
+=== F069 | _orig/remarshal/codecs/python.py | PythonEncoder.encode | 11 lines
+    def encode(self, data: Document, options: PythonOptions) -> bytes:
+        if options.indent is None:
+            code = repr(data)
+        else:
+            code = pprint.pformat(
+                data,
+                indent=options.indent,
+                sort_dicts=options.sort_keys,
+                width=options.width,
+            )
+        return (code + "\n").encode(UTF_8)
+
+=== F070 | _orig/remarshal/codecs/toml.py | TOMLDecoder.decode | 7 lines
+    def decode(self, data: bytes) -> Document:
+        try:
+            doc = tomllib.loads(data.decode(UTF_8))
+            return cast("Document", doc)
+        except tomllib.TOMLDecodeError as e:
+            msg = f"Cannot parse as TOML ({e})"
+            raise ValueError(msg)
+
+=== F071 | _orig/remarshal/codecs/toml.py | TOMLEncoder.encode | 51 lines
+    def encode(self, data: Document, options: TOMLOptions) -> bytes:
+        if not isinstance(data, Mapping):
+            msg = (
+                f"Top-level value of type '{type(data).__name__}' cannot "
+                "be encoded as TOML"
+            )
+            raise TypeError(msg)
+        key_callback = (
+            stringify_special_keys if options.stringify else reject_special_keys
+        )
+        def reject_null(x: Any) -> Any:
+            if x is None:
+                msg = "null values are not supported"
+                raise TypeError(msg)
+            return x
+        def stringify_null(x: Any) -> Any:
+            if x is None:
+                return "null"
+            return x
+        default_callback = stringify_null if options.stringify else reject_null
+        try:
+            toml = tomlkit.item(
+                traverse(
+                    data,
+                    key_callback=key_callback,
+                    default_callback=default_callback,
+                ),
+                _sort_keys=options.sort_keys,
+            )
+            def multilinify(item: tomlkit.items.Item) -> None:
+                match item:
+                    case tomlkit.items.Array():
+                        if len(item) >= options.multiline_threshold:
+                            item.multiline(multiline=True)
+                    case tomlkit.items.AbstractTable():
+                        for value in item.values():
+                            multilinify(value)
+            multilinify(toml)
+            return toml.as_string().encode(UTF_8)
+        except AttributeError as e:
+            if str(e) == "'list' object has no attribute 'as_string'":
+                msg = (
+                    "Cannot convert non-dictionary data to TOML; "
+                    'use "--wrap" to wrap it in a dictionary'
+                )
+                raise ValueError(msg)
+            else:
+                raise e
+        except (TypeError, ValueError) as e:
+            msg = f"Cannot convert data to TOML ({e})"
+            raise ValueError(msg)
+
+=== F072 | _orig/remarshal/codecs/yaml.py | YAMLDecoder.__init__ | 2 lines
+    def __init__(self, version: YAMLVersion = None) -> None:
+        self.version = version
+
+=== F073 | _orig/remarshal/codecs/yaml.py | YAMLDecoder.decode | 28 lines
+    def decode(self, data: bytes) -> Document:
+        try:
+            yaml = ruamel.yaml.YAML(pure=True, typ="safe")
+            yaml.version = self.version
+            def construct_tagged(
+                constructor: ruamel.yaml.constructor.SafeConstructor,
+                tag_suffix: str,
+                node: ruamel.yaml.nodes.Node,
+            ) -> TaggedValue:
+                if isinstance(node, ruamel.yaml.nodes.ScalarNode):
+                    value = constructor.construct_scalar(node)
+                elif isinstance(node, ruamel.yaml.nodes.SequenceNode):
+                    value = constructor.construct_sequence(node, deep=True)
+                elif isinstance(node, ruamel.yaml.nodes.MappingNode):
+                    value = constructor.construct_mapping(node, deep=True)
+                else:
+                    value = None
+                return TaggedValue(node.tag, value)
+            # Catch every tag without a registered constructor (any custom or
+            # application tag such as `!secret`) and preserve it as a
+            # `TaggedValue`. Standard tags like `!!str` are unaffected.
+            yaml.constructor.add_multi_constructor("", construct_tagged)
+            doc = yaml.load(data)
+            return cast("Document", doc)
+        except ruamel.yaml.YAMLError as e:
+            problem = getattr(e, "problem", str(e))
+            msg = f"Cannot parse as YAML ({problem})"
+            raise ValueError(msg)
+
+=== F074 | _orig/remarshal/codecs/yaml.py | YAMLEncoder.encode | 31 lines
+    def encode(self, data: Document, options: YAMLOptions) -> bytes:
+        yaml = ruamel.yaml.YAML(pure=True)
+        yaml.default_flow_style = False
+        yaml.default_style = options.style  # type: ignore
+        yaml.indent = options.indent
+        yaml.version = options.version
+        yaml.width = options.width
+        if options.expand_aliases:
+            yaml.representer.ignore_aliases = lambda *_: True
+        style = options.style
+        style_newline = options.style_newline
+        def represent_none(self, data):
+            return self.represent_scalar("tag:yaml.org,2002:null", "null")
+        def represent_str(self, data):
+            str_style = style_newline if "\n" in data else style
+            return self.represent_scalar("tag:yaml.org,2002:str", data, style=str_style)
+        def represent_tagged(self, data):
+            node = self.represent_data(data.value)
+            node.tag = data.tag
+            return node
+        yaml.representer.add_representer(type(None), represent_none)
+        yaml.representer.add_representer(str, represent_str)
+        yaml.representer.add_representer(TaggedValue, represent_tagged)
+        try:
+            out = StringIO()
+            yaml.dump(data, out)
+            return out.getvalue().encode(UTF_8)
+        except ruamel.yaml.YAMLError as e:
+            problem = getattr(e, "problem", str(e))
+            msg = f"Cannot convert data to YAML ({problem})"
+            raise ValueError(msg)
+
+=== F075 | _orig/remarshal/document.py | identity | 2 lines
+def identity(x: Any) -> Any:
+    return x
+
+=== F076 | _orig/remarshal/document.py | traverse | 60 lines
+def traverse(
+    col: Any,
+    dict_callback: Callable[[Sequence[tuple[Any, Any]]], Any] = dict,
+    list_callback: Callable[[Sequence[tuple[Any, Any]]], Any] = identity,
+    key_callback: Callable[[Any], Any] = identity,
+    instance_callbacks: Sequence[tuple[type, Any]] = (),
+    default_callback: Callable[[Any], Any] = identity,
+) -> Any:
+    """Recursively traverse a `Document` and apply callbacks to its elements."""
+    if isinstance(col, dict):
+        res = dict_callback(
+            [
+                (
+                    key_callback(k),
+                    traverse(
+                        v,
+                        dict_callback,
+                        list_callback,
+                        key_callback,
+                        instance_callbacks,
+                        default_callback,
+                    ),
+                )
+                for (k, v) in col.items()
+            ]
+        )
+    elif isinstance(col, list):
+        res = list_callback(
+            [
+                traverse(
+                    x,
+                    dict_callback,
+                    list_callback,
+                    key_callback,
+                    instance_callbacks,
+                    default_callback,
+                )
+                for x in col
+            ]
+        )
+    elif isinstance(col, TaggedValue):
+        res = TaggedValue(
+            col.tag,
+            traverse(
+                col.value,
+                dict_callback,
+                list_callback,
+                key_callback,
+                instance_callbacks,
+                default_callback,
+            ),
+        )
+    else:
+        for t, callback in instance_callbacks:
+            if isinstance(col, t):
+                res = callback(col)
+                break
+        else:
+            res = default_callback(col)
+    return res
+
+=== F077 | _orig/remarshal/document.py | reject_special_keys | 19 lines
+def reject_special_keys(key: Any) -> Any:
+    if isinstance(key, bool):
+        msg = "boolean key"
+        raise TypeError(msg)
+    # datetime.datetime is a subclass of datetime.date, so check the more
+    # specific type first to produce the correct error message.
+    if isinstance(key, datetime.datetime):
+        msg = "date-time key"
+        raise TypeError(msg)
+    if isinstance(key, datetime.date):
+        msg = "date key"
+        raise TypeError(msg)
+    if isinstance(key, datetime.time):
+        msg = "time key"
+        raise TypeError(msg)
+    if key is None:
+        msg = "null key"
+        raise TypeError(msg)
+    return key
+
+=== F078 | _orig/remarshal/document.py | stringify_special_keys | 8 lines
+def stringify_special_keys(key: Any) -> Any:
+    if isinstance(key, bool):
+        return "true" if key else "false"
+    if isinstance(key, (datetime.date, datetime.datetime, datetime.time)):
+        return key.isoformat()
+    if key is None:
+        return "null"
+    return str(key)
+
+=== F079 | _orig/remarshal/document.py | tags_to_envelopes | 12 lines
+def tags_to_envelopes(doc: Any) -> Any:
+    """Replace every `TaggedValue` with its on-the-wire mapping envelope.
+    `TaggedValue("!secret", "password")` becomes `{"!secret": "password"}`.
+    Use this before encoding to a format without native tags.
+    """
+    if isinstance(doc, TaggedValue):
+        return {doc.tag: tags_to_envelopes(doc.value)}
+    if isinstance(doc, dict):
+        return {k: tags_to_envelopes(v) for k, v in doc.items()}
+    if isinstance(doc, list):
+        return [tags_to_envelopes(x) for x in doc]
+    return doc
+
+=== F080 | _orig/remarshal/document.py | envelopes_to_tags | 19 lines
+def envelopes_to_tags(doc: Any) -> Any:
+    """Replace every tag envelope mapping with a `TaggedValue`.
+    A mapping with a single key that is a string starting with `!` is treated
+    as an envelope: `{"!secret": "password"}` becomes
+    `TaggedValue("!secret", "password")`. Use this before encoding to YAML so
+    the tag is emitted natively.
+    """
+    if isinstance(doc, TaggedValue):
+        return TaggedValue(doc.tag, envelopes_to_tags(doc.value))
+    if isinstance(doc, dict):
+        converted = {k: envelopes_to_tags(v) for k, v in doc.items()}
+        if len(converted) == 1:
+            ((key, value),) = converted.items()
+            if isinstance(key, str) and key.startswith("!"):
+                return TaggedValue(key, value)
+        return converted
+    if isinstance(doc, list):
+        return [envelopes_to_tags(x) for x in doc]
+    return doc
+
+=== F081 | _orig/remarshal/document.py | contains_tagged_value | 9 lines
+def contains_tagged_value(doc: Any) -> bool:
+    """Report whether `doc` contains a `TaggedValue` anywhere within it."""
+    if isinstance(doc, TaggedValue):
+        return True
+    if isinstance(doc, dict):
+        return any(contains_tagged_value(v) for v in doc.values())
+    if isinstance(doc, list):
+        return any(contains_tagged_value(x) for x in doc)
+    return False
+
+=== F082 | _orig/remarshal/document.py | validate_value_count | 12 lines
+def validate_value_count(doc: Document, *, maximum: int) -> None:
+    if maximum < 0:
+        return
+    count = 0
+    def count_callback(x: Any) -> Any:
+        nonlocal count, maximum
+        count += 1
+        if count > maximum:
+            msg = f"document contains too many values (over {maximum})"
+            raise TooManyValuesError(msg)
+        return x
+    traverse(doc, instance_callbacks=[(object, count_callback)])
+
+=== F083 | _orig/remarshal/main.py | ColorHelpFormatter._optional_color | 3 lines
+    @staticmethod
+    def _optional_color(text: str, *, color: bool = True) -> str:
+        return colored(text, "green") if color else text
+
+=== F084 | _orig/remarshal/main.py | ColorHelpFormatter._format_action_invocation | 17 lines
+    def _format_action_invocation(
+        self, action: argparse.Action, *, color: bool = False
+    ) -> str:
+        # Reproduce the condensed Python 3.13+ style ("-s, --long ARGS")
+        # on every supported version so the output does not change across them.
+        c = self._optional_color
+        if not action.option_strings:
+            (metavar,) = self._metavar_formatter(
+                action, self._get_default_metavar_for_positional(action)
+            )(1)
+            return c(metavar, color=color)
+        opts = ", ".join(c(option, color=color) for option in action.option_strings)
+        if action.nargs == 0:
+            return opts
+        default = self._get_default_metavar_for_optional(action)
+        args_string = self._format_args(action, default)
+        return opts + " " + c(args_string, color=color)
+
+=== F085 | _orig/remarshal/main.py | ColorHelpFormatter._format_action | 9 lines
+    def _format_action(self, action: argparse.Action) -> str:
+        text = super()._format_action(action)
+        # Swap the plain invocation for a colored one of the same visible width
+        # so the help-text column stays aligned.
+        invocation = self._format_action_invocation(action)
+        if invocation:
+            colored_invocation = self._format_action_invocation(action, color=True)
+            text = text.replace(invocation, colored_invocation, 1)
+        return text
+
+=== F086 | _orig/remarshal/main.py | ColorHelpFormatter._format_usage | 33 lines
+    def _format_usage(
+        self,
+        usage: str | None,
+        actions: Iterable[argparse.Action],
+        groups: Iterable[argparse._MutuallyExclusiveGroup],
+        prefix: str | None,
+    ) -> str:
+        text = super()._format_usage(usage, actions, groups, prefix)
+        # Color metavars (`<n>`, `{a,b}`)
+        # and then option strings (`-o`, `--option`).
+        # The lookarounds keep the option pattern
+        # from matching choice values such as `yaml-1.1`
+        # inside an already-colored metavar.
+        text = re.sub(r"<[^>]+>|\{[^}]*\}", lambda m: self._optional_color(m[0]), text)
+        text = re.sub(
+            r"(?<![\w-])--?[A-Za-z][\w-]*",
+            lambda m: self._optional_color(m[0]),
+            text,
+        )
+        for action in actions:
+            if action.option_strings:
+                continue
+            (metavar,) = self._metavar_formatter(
+                action, self._get_default_metavar_for_positional(action)
+            )(1)
+            # The `<` and `>` boundaries stop a bare positional metavar like `input`
+            # from matching again inside an already-colored `<input>`.
+            text = re.sub(
+                rf"(?<![\w<-]){re.escape(metavar)}(?![\w>-])",
+                lambda m: self._optional_color(m[0]),
+                text,
+            )
+        return text
+
+=== F087 | _orig/remarshal/main.py | _argv0_to_format | 8 lines
+def _argv0_to_format(argv0: str) -> tuple[str, str]:
+    possible_input_format = "(" + "|".join(INPUT_FORMATS) + ")"
+    possible_output_format = "(" + "|".join(OUTPUT_FORMATS_ARGV0) + ")"
+    match = re.search("^" + possible_input_format + "2" + possible_output_format, argv0)
+    from_, to = match.groups() if match else ("", "")
+    if to == "py":
+        to = "python"
+    return from_, to
+
+=== F088 | _orig/remarshal/main.py | _extension_to_format | 7 lines
+def _extension_to_format(path: str, formats: list[str]) -> str:
+    ext = Path(path).suffix[1:]
+    if ext == "py":
+        return "python"
+    if ext == "yml":
+        return "yaml"
+    return ext if ext in formats else ""
+
+=== F089 | _orig/remarshal/main.py | _parse_command_line | 270 lines
+def _parse_command_line(argv: Sequence[str]) -> argparse.Namespace:
+    me = Path(argv[0]).name
+    argv0_from, argv0_to = _argv0_to_format(me)
+    format_from_argv0 = argv0_to != ""
+    parser = argparse.ArgumentParser(
+        description="Convert between CBOR, JSON, MessagePack, TOML, and YAML.",
+        formatter_class=ColorHelpFormatter,
+        prog="remarshal",
+    )
+    if sys.version_info >= (3, 14):
+        parser.color = False
+    parser.add_argument(
+        "-v",
+        "--version",
+        action="version",
+        version=importlib.metadata.version("remarshal"),
+    )
+    if not format_from_argv0:
+        parser.add_argument(
+            "-f",
+            "--from",
+            "--if",
+            "--input-format",
+            choices=INPUT_FORMATS,
+            default="",
+            dest="input_format",
+            help="input format",
+        )
+        parser.add_argument(
+            "-if",
+            choices=INPUT_FORMATS,
+            default="",
+            dest="input_format",
+            help=argparse.SUPPRESS,
+        )
+    input_group = parser.add_mutually_exclusive_group()
+    input_group.add_argument("input", default="-", nargs="?", help="input file")
+    input_group.add_argument(
+        "-i",
+        "--input",
+        default=None,
+        dest="input_flag",
+        metavar="<input>",
+        help="input file",
+    )
+    parser.add_argument(
+        "--indent",
+        default=Defaults.INDENT,
+        metavar="<n>",
+        type=int,
+        help="JSON and YAML indentation",
+    )
+    parser.add_argument(
+        "--indent-json",
+        dest="indent",
+        type=int,
+        help=argparse.SUPPRESS,
+    )
+    parser.add_argument(
+        "--json-indent",
+        dest="indent",
+        type=int,
+        help=argparse.SUPPRESS,
+    )
+    parser.add_argument(
+        "-k",
+        "--stringify",
+        action="store_true",
+        help=(
+            "turn into strings: boolean and null keys and date-time keys "
+            "and values for JSON; boolean, date-time, and null keys and "
+            "null values for TOML"
+        ),
+    )
+    parser.add_argument(
+        "--max-values",
+        default=Defaults.MAX_VALUES,
+        metavar="<n>",
+        type=int,
+        help=(
+            "maximum number of values in input data (default %(default)s, "
+            "negative for unlimited)"
+        ),
+    )
+    parser.add_argument(
+        "--multiline",
+        default=Defaults.MULTILINE_THRESHOLD,
+        dest="multiline_threshold",
+        metavar="<n>",
+        type=int,
+        help=(
+            "minimum number of items to make non-nested TOML array multiline "
+            "(default %(default)s)"
+        ),
+    )
+    output_group = parser.add_mutually_exclusive_group()
+    output_group.add_argument("output", default="-", nargs="?", help="output file")
+    output_group.add_argument(
+        "-o",
+        "--output",
+        default=None,
+        dest="output_flag",
+        metavar="<output>",
+        help="output file",
+    )
+    parser.add_argument(
+        "-p",
+        "--preserve-key-order",
+        action="store_true",
+        help=argparse.SUPPRESS,
+    )
+    parser.add_argument(
+        "-s",
+        "--sort-keys",
+        action="store_true",
+        help="sort JSON, Python, and TOML keys instead of preserving key order",
+    )
+    starlark_group = parser.add_mutually_exclusive_group()
+    starlark_group.add_argument(
+        "--starlark",
+        default=None,
+        metavar="<code>",
+        help=(
+            "transform the data with a Starlark expression or program; "
+            "the input is bound to 'data'; the program must assign the "
+            "output to 'result'"
+        ),
+    )
+    starlark_group.add_argument(
+        "--starlark-file",
+        default=None,
+        metavar="<path>",
+        help="read a Starlark program from a file",
+    )
+    allocs_megs = 128
+    meg = 1024 * 1024
+    parser.add_argument(
+        "--starlark-max-allocs",
+        default=allocs_megs * meg,
+        metavar="<n>",
+        type=int,
+        help=(
+            "maximum cumulative bytes of Starlark allocations "
+            f"(default {allocs_megs} * {meg}, negative for unlimited)"
+        ),
+    )
+    parser.add_argument(
+        "--starlark-max-steps",
+        default=10_000_000,
+        metavar="<n>",
+        type=int,
+        help=(
+            "maximum number of Starlark interpreter steps "
+            "(default %(default)s, negative for unlimited)"
+        ),
+    )
+    if not format_from_argv0:
+        parser.add_argument(
+            "-t",
+            "--to",
+            "--of",
+            "--output-format",
+            choices=OUTPUT_FORMATS,
+            default="",
+            dest="output_format",
+            help="output format",
+        )
+        parser.add_argument(
+            "-of",
+            choices=OUTPUT_FORMATS,
+            default="",
+            dest="output_format",
+            help=argparse.SUPPRESS,
+        )
+    parser.add_argument(
+        "--unwrap",
+        default=None,
+        metavar="<key>",
+        help="only output the data stored under the given key",
+    )
+    parser.add_argument(
+        "--verbose",
+        action="store_true",
+        help="print debug information when an error occurs",
+    )
+    def output_width(value: str) -> int:
+        # This is theoretically compatible with LibYAML.
+        return (1 << 32) - 1 if value.lower() == "inf" else int(value)
+    parser.add_argument(
+        "--width",
+        default=Defaults.WIDTH,
+        metavar="<n>",
+        type=output_width,  # Allow "inf".
+        help=(
+            "Python line width and YAML line width for long strings (integer or 'inf')"
+        ),
+    )
+    parser.add_argument(
+        "--wrap",
+        default=None,
+        metavar="<key>",
+        help="wrap the data in a map type with the given key",
+    )
+    parser.add_argument(
+        "--yaml-expand-aliases",
+        dest="expand_aliases",
+        action="store_true",
+        help="expand YAML aliases (disable anchor/alias generation)",
+    )
+    # Hidden alias kept for backward compatibility.
+    parser.add_argument(
+        "--expand-aliases",
+        dest="expand_aliases",
+        action="store_true",
+        help=argparse.SUPPRESS,
+    )
+    parser.add_argument(
+        "--yaml-indent",
+        dest="indent",
+        type=int,
+        help=argparse.SUPPRESS,
+    )
+    parser.add_argument(
+        "--yaml-style",
+        choices=["", "'", '"', "|", ">"],
+        default=YAMLOptions().style,
+        help="YAML formatting style",
+    )
+    parser.add_argument(
+        "--yaml-style-newline",
+        choices=["", "'", '"', "|", ">"],
+        default=YAMLOptions().style_newline,
+        help="YAML formatting style override for strings that contain a newline",
+    )
+    parser.add_argument(
+        "--yaml-tags",
+        action="store_true",
+        help=(
+            "translate between YAML tags and single-key mappings with the tag as key "
+            "(for example, '!secret foo' and {'!secret': 'foo'}) "
+            "so tags survive conversion to and from other formats"
+        ),
+    )
+    parser.add_argument(
+        "--yaml-width",
+        dest="width",
+        type=output_width,
+        help=argparse.SUPPRESS,
+    )
+    colorama.init()
+    args = parser.parse_args(args=argv[1:])
+    # Use the positional input and output arguments.
+    if args.input_flag is not None:
+        args.input = args.input_flag
+    if args.output_flag is not None:
+        args.output = args.output_flag
+    # Determine the implicit input and output format if possible.
+    if format_from_argv0:
+        args.input_format = argv0_from
+        args.output_format = argv0_to
+    else:
+        if args.input_format == "":
+            args.input_format = _extension_to_format(args.input, INPUT_FORMATS)
+            if args.input_format == "":
+                parser.error("Need an explicit input format")
+        if args.output_format == "":
+            args.output_format = _extension_to_format(args.output, OUTPUT_FORMATS)
+            if args.output_format == "":
+                parser.error("Need an explicit output format")
+    return args
+
+=== F090 | _orig/remarshal/main.py | format_options | 52 lines
+def format_options(
+    output_format: str,
+    *,
+    expand_aliases: bool = False,
+    indent: int | None = None,
+    multiline_threshold: int = Defaults.MULTILINE_THRESHOLD,
+    sort_keys: bool = False,
+    stringify: bool = False,
+    width: int = Defaults.WIDTH,
+    yaml_style: YAMLStyle = Defaults.YAML_STYLE,
+    yaml_style_newline: YAMLStyle | None = None,
+) -> FormatOptions:
+    match output_format:
+        case "cbor":
+            return CBOROptions()
+        case "json":
+            return JSONOptions(
+                indent=indent,
+                sort_keys=sort_keys,
+                stringify=stringify,
+            )
+        case "msgpack":
+            return MsgPackOptions()
+        case "python":
+            return PythonOptions(
+                indent=indent,
+                sort_keys=sort_keys,
+                width=width,
+            )
+        case "toml":
+            return TOMLOptions(
+                multiline_threshold=multiline_threshold,
+                sort_keys=sort_keys,
+                stringify=stringify,
+            )
+        case "yaml" | "yaml-1.1" | "yaml-1.2":
+            yaml_version: YAMLVersion = None
+            if output_format == "yaml-1.1":
+                yaml_version = (1, 1)
+            elif output_format == "yaml-1.2":
+                yaml_version = (1, 2)
+            return YAMLOptions(
+                expand_aliases=expand_aliases,
+                indent=Defaults.YAML_INDENT if indent is None else indent,
+                style=yaml_style,
+                style_newline=yaml_style_newline,
+                version=yaml_version,
+                width=width,
+            )
+        case _:
+            msg = f"Unknown output format: {output_format}"
+            raise ValueError(msg)
+
+=== F091 | _orig/remarshal/main.py | remarshal | 66 lines
+def remarshal(
+    input_format: str,
+    output_format: str,
+    input: Path | str,
+    output: Path | str,
+    *,
+    max_values: int = Defaults.MAX_VALUES,
+    options: FormatOptions | None = None,
+    transform: Callable[[Document], Document] | None = None,
+    unwrap: str | None = None,
+    wrap: str | None = None,
+    yaml_tags: bool = False,
+) -> None:
+    input_file = None
+    output_file = None
+    if options is None:
+        options = format_options(output_format)
+    try:
+        input_file = sys.stdin.buffer if input == "-" else Path(input).open("rb")
+        output_file = sys.stdout.buffer if output == "-" else Path(output).open("wb")
+        input_data = input_file.read()
+        if not isinstance(input_data, bytes):
+            msg = "'input_data' must be 'bytes'"
+            raise TypeError(msg)
+        parsed = decode(input_format, input_data)
+        validate_value_count(parsed, maximum=max_values)
+        if unwrap is not None:
+            if not isinstance(parsed, Mapping):
+                msg = (
+                    f"Top-level value of type '{type(parsed).__name__}' "
+                    "cannot be unwrapped"
+                )
+                raise TypeError(msg)
+            parsed = parsed[unwrap]
+        if wrap is not None:
+            temp = {}
+            temp[wrap] = parsed
+            parsed = temp
+        if transform:
+            parsed = transform(parsed)
+            # Re-check after a user transform: it may have produced more
+            # values than the input did.
+            validate_value_count(parsed, maximum=max_values)
+        yaml_output = output_format in ("yaml", "yaml-1.1", "yaml-1.2")
+        if yaml_tags:
+            # Move between native YAML tags and their mapping envelopes.
+            parsed = (
+                envelopes_to_tags(parsed) if yaml_output else tags_to_envelopes(parsed)
+            )
+        elif not yaml_output and contains_tagged_value(parsed):
+            msg = (
+                "input contains a YAML tag, which the output format cannot "
+                "represent; use '--yaml-tags' to convert tags to mappings"
+            )
+            raise ValueError(msg)
+        encoded = encode(
+            output_format,
+            parsed,
+            options=options,
+        )
+        output_file.write(encoded)
+    finally:
+        if input_file is not None:
+            input_file.close()
+        if output != "-" and output_file is not None:
+            output_file.close()
+
+=== F092 | _orig/remarshal/main.py | _build_starlark_transform | 19 lines
+def _build_starlark_transform(
+    args: argparse.Namespace,
+) -> Callable[[Document], Document] | None:
+    if args.starlark is None and args.starlark_file is None:
+        return None
+    if args.starlark_file is not None:
+        source = Path(args.starlark_file).read_text(encoding="utf-8")
+        filename = args.starlark_file
+    else:
+        source = str(args.starlark)
+        filename = "<starlark>"
+    def to_limit(n: int) -> int | None:
+        return None if n < 0 else n
+    return compile_transform(
+        source,
+        filename=filename,
+        max_steps=to_limit(args.starlark_max_steps),
+        max_allocs=to_limit(args.starlark_max_allocs),
+    )
+
+=== F093 | _orig/remarshal/main.py | main | 33 lines
+def main() -> None:
+    args = _parse_command_line(sys.argv)
+    try:
+        options = format_options(
+            args.output_format,
+            expand_aliases=args.expand_aliases,
+            indent=args.indent,
+            multiline_threshold=args.multiline_threshold,
+            sort_keys=args.sort_keys,
+            stringify=args.stringify,
+            width=args.width,
+            yaml_style=args.yaml_style,
+            yaml_style_newline=args.yaml_style_newline,
+        )
+        transform = _build_starlark_transform(args)
+        remarshal(
+            args.input_format,
+            args.output_format,
+            args.input,
+            args.output,
+            max_values=args.max_values,
+            options=options,
+            transform=transform,
+            unwrap=args.unwrap,
+            wrap=args.wrap,
+            yaml_tags=args.yaml_tags,
+        )
+    except KeyboardInterrupt:
+        pass
+    except (OSError, TooManyValuesError, TypeError, ValueError) as e:
+        msg = traceback.format_exc() if args.verbose else f"Error: {e}\n"
+        print(msg, end="", file=sys.stderr)  # noqa: T201
+        sys.exit(1)
+
+=== F094 | _orig/remarshal/starlark_transform.py | b_bytes_to_str | 8 lines
+def b_bytes_to_str(b: Any, encoding: str = "utf-8") -> str:
+    if not isinstance(b, bytes):
+        msg = f"remarshal.bytes_to_str: requires bytes, got {type(b).__name__!r}"
+        raise TypeError(msg)
+    if not isinstance(encoding, str):
+        msg = "remarshal.bytes_to_str: encoding must be a string"
+        raise TypeError(msg)
+    return b.decode(encoding)
+
+=== F095 | _orig/remarshal/starlark_transform.py | b_str_to_bytes | 8 lines
+def b_str_to_bytes(s: Any, encoding: str = "utf-8") -> bytes:
+    if not isinstance(s, str):
+        msg = f"remarshal.str_to_bytes: requires a string, got {type(s).__name__!r}"
+        raise TypeError(msg)
+    if not isinstance(encoding, str):
+        msg = "remarshal.str_to_bytes: encoding must be a string"
+        raise TypeError(msg)
+    return s.encode(encoding)
+
+=== F096 | _orig/remarshal/starlark_transform.py | b_bytes_len | 5 lines
+def b_bytes_len(b: Any) -> int:
+    if not isinstance(b, bytes):
+        msg = f"remarshal.bytes_len: requires bytes, got {type(b).__name__!r}"
+        raise TypeError(msg)
+    return len(b)
+
+=== F097 | _orig/remarshal/starlark_transform.py | b_bytes_to_base64 | 5 lines
+def b_bytes_to_base64(b: Any) -> str:
+    if not isinstance(b, bytes):
+        msg = "remarshal.bytes_to_base64: requires bytes"
+        raise TypeError(msg)
+    return base64.b64encode(b).decode("ascii")
+
+=== F098 | _orig/remarshal/starlark_transform.py | b_base64_to_bytes | 9 lines
+def b_base64_to_bytes(s: Any) -> bytes:
+    if not isinstance(s, str):
+        msg = "remarshal.base64_to_bytes: requires a string"
+        raise TypeError(msg)
+    try:
+        return base64.b64decode(s, validate=True)
+    except Exception as e:
+        msg = f"remarshal.base64_to_bytes: {e}"
+        raise ValueError(msg)
+
+=== F099 | _orig/remarshal/starlark_transform.py | b_datetime_to_iso | 8 lines
+def b_datetime_to_iso(dt: Any) -> str:
+    if not isinstance(dt, (datetime.datetime, datetime.date, datetime.time)):
+        msg = (
+            "remarshal.datetime_to_iso: requires a date, time, or "
+            f"datetime, got {type(dt).__name__!r}"
+        )
+        raise TypeError(msg)
+    return dt.isoformat()
+
+=== F100 | _orig/remarshal/starlark_transform.py | b_iso_to_datetime | 9 lines
+def b_iso_to_datetime(s: Any) -> datetime.datetime:
+    if not isinstance(s, str):
+        msg = "remarshal.iso_to_datetime: requires a string"
+        raise TypeError(msg)
+    try:
+        return datetime.datetime.fromisoformat(s)
+    except ValueError as e:
+        msg = f"remarshal.iso_to_datetime: {e}"
+        raise ValueError(msg)
+
+=== F101 | _orig/remarshal/starlark_transform.py | b_iso_to_date | 9 lines
+def b_iso_to_date(s: Any) -> datetime.date:
+    if not isinstance(s, str):
+        msg = "remarshal.iso_to_date: requires a string"
+        raise TypeError(msg)
+    try:
+        return datetime.date.fromisoformat(s)
+    except ValueError as e:
+        msg = f"remarshal.iso_to_date: {e}"
+        raise ValueError(msg)
+
+=== F102 | _orig/remarshal/starlark_transform.py | b_iso_to_time | 9 lines
+def b_iso_to_time(s: Any) -> datetime.time:
+    if not isinstance(s, str):
+        msg = "remarshal.iso_to_time: requires a string"
+        raise TypeError(msg)
+    try:
+        return datetime.time.fromisoformat(s)
+    except ValueError as e:
+        msg = f"remarshal.iso_to_time: {e}"
+        raise ValueError(msg)
+
+=== F103 | _orig/remarshal/starlark_transform.py | _make_remarshal_helpers | 16 lines
+def _make_remarshal_helpers() -> Any:
+    """Return an opaque object exposing helper functions as attributes."""
+    return namespace(
+        "remarshal",
+        {
+            "bytes_to_str": b_bytes_to_str,
+            "str_to_bytes": b_str_to_bytes,
+            "bytes_len": b_bytes_len,
+            "bytes_to_base64": b_bytes_to_base64,
+            "base64_to_bytes": b_base64_to_bytes,
+            "datetime_to_iso": b_datetime_to_iso,
+            "iso_to_datetime": b_iso_to_datetime,
+            "iso_to_date": b_iso_to_date,
+            "iso_to_time": b_iso_to_time,
+        },
+    )
+
+=== F104 | _orig/remarshal/starlark_transform.py | compile_transform | 53 lines
+def compile_transform(
+    source: str,
+    *,
+    filename: str = "<starlark>",
+    max_steps: int | None = 10_000_000,
+    max_allocs: int | None = 128 * 1024 * 1024,
+) -> Callable[[Any], Any]:
+    """Compile `source` into a `transform(doc) -> doc` callable.
+    `source` is auto-detected: if it parses as a single expression, it is
+    treated as one and its value becomes the new document. Otherwise it is
+    a Starlark program that must assign to a top-level name `result`.
+    """
+    try:
+        program = starlark_compile(source, filename=filename)
+    except StarlarkSyntaxException as e:
+        msg = f"Starlark syntax error: {e}"
+        raise ValueError(msg) from e
+    helpers = _make_remarshal_helpers()
+    def transform(doc: Any) -> Any:
+        # Build a fresh mutability scope for each call so successive runs
+        # of the same compiled callable don't accumulate frozen state.
+        mut = Mutability("remarshal")
+        env = {"data": to_value(doc, mutability=mut), "remarshal": helpers}
+        try:
+            if program.is_expression:
+                value = program.eval(
+                    predeclared=env,
+                    max_steps=max_steps,
+                    max_allocs=max_allocs,
+                )
+            else:
+                module = program.exec(
+                    predeclared=env,
+                    max_steps=max_steps,
+                    max_allocs=max_allocs,
+                )
+                if "result" not in module.globals:
+                    msg = (
+                        "Starlark program must assign to top-level "
+                        "'result' (e.g. `result = ...`)"
+                    )
+                    raise ValueError(msg)
+                value = module.globals["result"]
+        except ResourceLimitExceeded as e:
+            msg = f"Starlark resource limit exceeded: {e}"
+            raise ValueError(msg) from e
+        except EvalError as e:
+            msg = f"Starlark error: {e}"
+            raise ValueError(msg) from e
+        finally:
+            mut.freeze()
+        return from_value(value)
+    return transform
+
+=== F105 | _orig/shyaml.py | ForcedLineStream.__init__ | 2 lines
+    def __init__(self, fileobj):
+        self._file = fileobj
+
+=== F106 | _orig/shyaml.py | ForcedLineStream.read | 3 lines
+    def read(self, size=-1):
+        ## don't care about size
+        return self._file.readline()
+
+=== F107 | _orig/shyaml.py | ForcedLineStream.close | 4 lines
+    def close(self):
+        ## XXXvlab: for some reason, ``.close(..)`` doesn't seem to
+        ## be used by any code. I'll keep this to avoid any bad surprise.
+        return self._file.close()  ## pragma: no cover
+
+=== F108 | _orig/shyaml.py | LineLoader.__init__ | 3 lines
+    def __init__(self, stream):
+        stream = ForcedLineStream(stream)
+        super(LineLoader, self).__init__(stream)
+
+=== F109 | _orig/shyaml.py | construct_omap | 5 lines
+def construct_omap(cls, node):
+    ## Force unfolding reference and merges
+    ## otherwise it would fail on 'merge'
+    cls.flatten_mapping(node)
+    return MyOrderedDict(cls.construct_pairs(node))
+
+=== F110 | _orig/shyaml.py | mk_encapsulated_node | 8 lines
+def mk_encapsulated_node(s, node):
+    method = "construct_%s" % (node.id, )
+    data = getattr(s, method)(node)
+    class _E(data.__class__, EncapsulatedNode):
+        pass
+    _E.__name__ = str(node.tag)
+    _E._node = node
+    return _E(data)
+
+=== F111 | _orig/shyaml.py | represent_encapsulated_node | 4 lines
+def represent_encapsulated_node(s, o):
+    value = s.represent_data(o.__class__.__bases__[0](o))
+    value.tag = o.__class__.__name__
+    return value
+
+=== F112 | _orig/shyaml.py | tokenize | 33 lines
+def tokenize(s):
+    r"""Returns an iterable through all subparts of string splitted by '.'
+    So:
+        >>> list(tokenize('foo.bar.wiz'))
+        ['foo', 'bar', 'wiz']
+    Contrary to traditional ``.split()`` method, this function has to
+    deal with any type of data in the string. So it actually
+    interprets the string. Characters with meaning are '.' and '\'.
+    Both of these can be included in a token by quoting them with '\'.
+    So dot of slashes can be contained in token:
+        >>> print('\n'.join(tokenize(r'foo.dot<\.>.slash<\\>')))
+        foo
+        dot<.>
+        slash<\>
+    Notice that empty keys are also supported:
+        >>> list(tokenize(r'foo..bar'))
+        ['foo', '', 'bar']
+    Given an empty string:
+        >>> list(tokenize(r''))
+        ['']
+    And a None value:
+        >>> list(tokenize(None))
+        []
+    """
+    if s is None:
+        return
+    tokens = (re.sub(r'\\(\\|\.)', r'\1', m.group(0))
+              for m in re.finditer(r'((\\.|[^.\\])*)', s))
+    ## an empty string superfluous token is added after all non-empty token
+    for token in tokens:
+        if len(token) != 0:
+            next(tokens)
+        yield token
+
+=== F113 | _orig/shyaml.py | mget | 63 lines
+def mget(dct, key):
+    r"""Allow to get values deep in recursive dict with doted keys
+    Accessing leaf values is quite straightforward:
+        >>> dct = {'a': {'x': 1, 'b': {'c': 2}}}
+        >>> mget(dct, 'a.x')
+        1
+        >>> mget(dct, 'a.b.c')
+        2
+    But you can also get subdict if your key is not targeting a
+    leaf value:
+        >>> mget(dct, 'a.b')
+        {'c': 2}
+    As a special feature, list access is also supported by providing a
+    (possibily signed) integer, it'll be interpreted as usual python
+    sequence access using bracket notation:
+        >>> mget({'a': {'x': [1, 5], 'b': {'c': 2}}}, 'a.x.-1')
+        5
+        >>> mget({'a': {'x': 1, 'b': [{'c': 2}]}}, 'a.b.0.c')
+        2
+    Keys that contains '.' can be accessed by escaping them:
+        >>> dct = {'a': {'x': 1}, 'a.x': 3, 'a.y': 4}
+        >>> mget(dct, 'a.x')
+        1
+        >>> mget(dct, r'a\.x')
+        3
+        >>> mget(dct, r'a.y')  ## doctest: +IGNORE_EXCEPTION_DETAIL
+        Traceback (most recent call last):
+        ...
+        MissingKeyError: missing key 'y' in dict.
+        >>> mget(dct, r'a\.y')
+        4
+    As a consequence, if your key contains a '\', you should also escape it:
+        >>> dct = {r'a\x': 3, r'a\.x': 4, 'a.x': 5, 'a\\': {'x': 6}}
+        >>> mget(dct, r'a\\x')
+        3
+        >>> mget(dct, r'a\\\.x')
+        4
+        >>> mget(dct, r'a\\.x')
+        6
+        >>> mget({'a\\': {'b': 1}}, r'a\\.b')
+        1
+        >>> mget({r'a.b\.c': 1}, r'a\.b\\\.c')
+        1
+    And even empty strings key are supported:
+        >>> dct = {r'a': {'': {'y': 3}, 'y': 4}, 'b': {'': {'': 1}}, '': 2}
+        >>> mget(dct, r'a..y')
+        3
+        >>> mget(dct, r'a.y')
+        4
+        >>> mget(dct, r'')
+        2
+        >>> mget(dct, r'b..')
+        1
+    It will complain if you are trying to get into a leaf:
+        >>> mget({'a': 1}, 'a.y')   ## doctest: +IGNORE_EXCEPTION_DETAIL
+        Traceback (most recent call last):
+        ...
+        NonDictLikeTypeError: can't query subvalue 'y' of a leaf...
+    if the key is None, the whole dct should be sent back:
+        >>> mget({'a': 1}, None)
+        {'a': 1}
+    """
+    return aget(dct, tokenize(key))
+
+=== F114 | _orig/shyaml.py | MissingKeyError.__str__ | 2 lines
+    def __str__(self):
+        return self.args[0]
+
+=== F115 | _orig/shyaml.py | aget | 45 lines
+def aget(dct, key):
+    r"""Allow to get values deep in a dict with iterable keys
+    Accessing leaf values is quite straightforward:
+        >>> dct = {'a': {'x': 1, 'b': {'c': 2}}}
+        >>> aget(dct, ('a', 'x'))
+        1
+        >>> aget(dct, ('a', 'b', 'c'))
+        2
+    If key is empty, it returns unchanged the ``dct`` value.
+        >>> aget({'x': 1}, ())
+        {'x': 1}
+    """
+    key = iter(key)
+    try:
+        head = next(key)
+    except StopIteration:
+        return dct
+    if isinstance(dct, list):
+        try:
+            idx = int(head)
+        except ValueError:
+            raise IndexNotIntegerError(
+                "non-integer index %r provided on a list."
+                % head)
+        try:
+            value = dct[idx]
+        except IndexError:
+            raise IndexOutOfRange(
+                "index %d is out of range (%d elements in list)."
+                % (idx, len(dct)))
+    else:
+        try:
+            value = dct[head]
+        except KeyError:
+            ## Replace with a more informative KeyError
+            raise MissingKeyError(
+                "missing key %r in dict."
+                % (head, ))
+        except Exception:
+            raise NonDictLikeTypeError(
+                "can't query subvalue %r of a leaf%s."
+                % (head,
+                   (" (leaf value is %r)" % dct)
+                   if len(repr(dct)) < 15 else ""))
+    return aget(value, key)
+
+=== F116 | _orig/shyaml.py | stderr | 3 lines
+def stderr(msg):
+    """Convenience function to write short message to stderr."""
+    sys.stderr.write(msg)
+
+=== F117 | _orig/shyaml.py | stdout | 3 lines
+def stdout(value):
+    """Convenience function to write short message to stdout."""
+    sys.stdout.write(value)
+
+=== F118 | _orig/shyaml.py | die | 4 lines
+def die(msg, errlvl=1, prefix="Error: "):
+    """Convenience function to write short message to stderr and quit."""
+    stderr("%s%s\n" % (prefix, msg))
+    sys.exit(errlvl)
+
+=== F119 | _orig/shyaml.py | magic_dump | 7 lines
+def magic_dump(value):
+    """Returns a representation of values directly usable by bash.
+    Literal types are printed as-is (avoiding quotes around string for
+    instance). But complex type are written in a YAML useable format.
+    """
+    return "%s" % value if isinstance(value, SIMPLE_TYPES) \
+        else yaml_dump(value)
+
+=== F120 | _orig/shyaml.py | yaml_dump | 6 lines
+def yaml_dump(value):
+    """Returns a representation of values directly usable by bash.
+    Literal types are quoted and safe to use as YAML.
+    """
+    return yaml.dump(value, default_flow_style=False,
+                     Dumper=ShyamlSafeDumper)
+
+=== F121 | _orig/shyaml.py | type_name | 7 lines
+def type_name(value):
+    """Returns pseudo-YAML type name of given value."""
+    return type(value).__name__ if isinstance(value, EncapsulatedNode) else \
+           "struct" if isinstance(value, dict) else \
+           "sequence" if isinstance(value, (tuple, list)) else \
+           "str" if isinstance(value, STRING_TYPES) else \
+           type(value).__name__
+
+=== F122 | _orig/shyaml.py | get_version_info | 12 lines
+def get_version_info():
+    if yaml.__with_libyaml__:
+        import _yaml
+        libyaml_version = _yaml.get_version_string()
+    else:
+        libyaml_version = False
+    return ("unreleased" if __version__.startswith('%%') else __version__,
+            yaml.__version__,
+            libyaml_version,
+            __with_libyaml__,
+            sys.version.replace("\n", " "),
+            )
+
+=== F123 | _orig/shyaml.py | _parse_args | 32 lines
+def _parse_args(args, USAGE, HELP):
+    opts = {}
+    opts["dump"] = magic_dump
+    for arg in ["-y", "--yaml"]:
+        if arg in args:
+            args.remove(arg)
+            opts["dump"] = yaml_dump
+    opts["quiet"] = False
+    for arg in ["-q", "--quiet"]:
+        if arg in args:
+            args.remove(arg)
+            opts["quiet"] = True
+    for arg in ["-L", "--line-buffer"]:
+        if arg not in args:
+            continue
+        args.remove(arg)
+        opts["loader"] = LineLoader
+    if len(args) == 0:
+        stderr("Error: Bad number of arguments.\n")
+        die(USAGE, errlvl=1, prefix="")
+    if len(args) == 1 and args[0] in ("-h", "--help"):
+        stdout(HELP)
+        exit(0)
+    if len(args) == 1 and args[0] in ("-V", "--version"):
+        version_info = get_version_info()
+        print("version: %s\nPyYAML: %s\nlibyaml available: %s\nlibyaml used: %s\nPython: %s"
+              % version_info)
+        exit(0)
+    opts["action"] = args[0]
+    opts["key"] = None if len(args) == 1 else args[1]
+    opts["default"] = args[2] if len(args) > 2 else None
+    return opts
+
+=== F124 | _orig/shyaml.py | InvalidPath.__str__ | 2 lines
+    def __str__(self):
+        return self.args[0]
+
+=== F125 | _orig/shyaml.py | traverse | 15 lines
+def traverse(contents, path, default=None):
+    try:
+        try:
+            value = mget(contents, path)
+        except (IndexOutOfRange, MissingKeyError):
+            if default is None:
+                raise
+            value = default
+    except (IndexOutOfRange, MissingKeyError,
+            NonDictLikeTypeError, IndexNotIntegerError) as exc:
+        msg = str(exc)
+        raise InvalidPath(
+            "invalid path %r, %s"
+            % (path, msg.replace('list', 'sequence').replace('dict', 'struct')))
+    return value
+
+=== F126 | _orig/shyaml.py | ActionTypeError.__init__ | 4 lines
+    def __init__(self, action, provided, expected):
+        self.action = action
+        self.provided = provided
+        self.expected = expected
+
+=== F127 | _orig/shyaml.py | ActionTypeError.__str__ | 7 lines
+    def __str__(self):
+        return ("%s does not support %r type. "
+                "Please provide or select a %s."
+                % (self.action, self.provided,
+                   self.expected[0] if len(self.expected) == 1 else
+                   ("%s or %s" % (", ".join(self.expected[:-1]),
+                                  self.expected[-1]))))
+
+=== F128 | _orig/shyaml.py | act | 42 lines
+def act(action, value, dump=yaml_dump):
+    tvalue = type_name(value)
+    ## Note: ``\n`` will be transformed by ``universal_newlines`` mecanism for
+    ## any platform
+    termination = "\0" if action.endswith("-0") else "\n"
+    if action == "get-value":
+        return "%s" % dump(value)
+    elif action in ("get-values", "get-values-0"):
+        if isinstance(value, dict):
+            return "".join("".join((dump(k), termination,
+                                    dump(v), termination))
+                           for k, v in value.items())
+        elif isinstance(value, list):
+            return "".join("".join((dump(l), termination))
+                           for l in value)
+        else:
+            raise ActionTypeError(
+                action, provided=tvalue, expected=["sequence", "struct"])
+    elif action == "get-type":
+        return tvalue
+    elif action == "get-length":
+        if isinstance(value, (dict, list)):
+            return len(value)
+        else:
+            raise ActionTypeError(
+                action, provided=tvalue, expected=["sequence", "struct"])
+    elif action in ("keys", "keys-0",
+                    "values", "values-0",
+                    "key-values", "key-values-0"):
+        if isinstance(value, dict):
+            method = value.keys if action.startswith("keys") else \
+                value.items if action.startswith("key-values") else \
+                value.values
+            output = (lambda x: termination.join("%s" % dump(e) for e in x)) \
+                if action.startswith("key-values") else \
+                dump
+            return "".join("".join((str(output(k)), termination)) for k in method())
+        else:
+            raise ActionTypeError(
+                action=action, provided=tvalue, expected=["struct"])
+    else:
+        raise InvalidAction(action)
+
+=== F129 | _orig/shyaml.py | do | 34 lines
+def do(stream, action, key, default=None, dump=yaml_dump,
+       loader=ShyamlSafeLoader):
+    """Return string representations of target value in stream YAML
+    The key is used for traversal of the YAML structure to target
+    the value that will be dumped.
+    :param stream:  file like input yaml content
+    :param action:  string identifying one of the possible supported actions
+    :param key:     string dotted expression to traverse yaml input
+    :param default: optional default value in case of missing end value when
+                    traversing input yaml.  (default is ``None``)
+    :param dump:    callable that will be given python objet to dump in yaml
+                    (default is ``yaml_dump``)
+    :param loader:  PyYAML's *Loader subclass to parse YAML
+                    (default is ShyamlSafeLoader)
+    :return:        generator of string representation of target value per
+                    YAML docs in the given stream.
+    :raises ActionTypeError: when there's a type mismatch between the
+        action selected and the type of the targetted value.
+        (ie: action 'key-values' on non-struct)
+    :raises InvalidAction: when selected action is not a recognised valid
+        action identifier.
+    :raises InvalidPath: upon inexistent content when traversing YAML
+        input following the key specification.
+    """
+    at_least_one_content = False
+    for content in yaml.load_all(stream, Loader=loader):
+        at_least_one_content = True
+        value = traverse(content, key, default=default)
+        yield act(action, value, dump=dump)
+    ## In case of empty stream, we consider that it is equivalent
+    ## to one document having the ``null`` value.
+    if at_least_one_content is False:
+        value = traverse(None, key, default=default)
+        yield act(action, value, dump=dump)
+
+=== F130 | _orig/shyaml.py | main | 104 lines
+def main(args):  ## pylint: disable=too-many-branches
+    """Entrypoint of the whole commandline application"""
+    EXNAME = os.path.basename(__file__ if WIN32 else sys.argv[0])
+    for ext in (".py", ".pyc", ".exe", "-script.py", "-script.pyc"):  ## pragma: no cover
+        if EXNAME.endswith(ext):  ## pragma: no cover
+            EXNAME = EXNAME[:-len(ext)]
+            break
+    USAGE = """\
+    Usage:
+        %(exname)s {-h|--help}
+        %(exname)s {-V|--version}
+        %(exname)s [-y|--yaml] [-q|--quiet] ACTION KEY [DEFAULT]
+    """ % {"exname": EXNAME}
+    HELP = """
+    Parses and output chosen subpart or values from YAML input.
+    It reads YAML in stdin and will output on stdout it's return value.
+%(usage)s
+    Options:
+        -y, --yaml
+                  Output only YAML safe value, more precisely, even
+                  literal values will be YAML quoted. This behavior
+                  is required if you want to output YAML subparts and
+                  further process it. If you know you have are dealing
+                  with safe literal value, then you don't need this.
+                  (Default: no safe YAML output)
+        -q, --quiet
+                  In case KEY value queried is an invalid path, quiet
+                  mode will prevent the writing of an error message on
+                  standard error.
+                  (Default: no quiet mode)
+        -L, --line-buffer
+                  Force parsing stdin line by line allowing to process
+                  streamed YAML as it is fed instead of buffering
+                  input and treating several YAML streamed document
+                  at once. This is likely to have some small performance
+                  hit if you have a huge stream of YAML document, but
+                  then you probably don't really care about the
+                  line-buffering.
+                  (Default: no line buffering)
+        ACTION    Depending on the type of data you've targetted
+                  thanks to the KEY, ACTION can be:
+                  These ACTIONs applies to any YAML type:
+                    get-type          ## returns a short string
+                    get-value         ## returns YAML
+                  These ACTIONs applies to 'sequence' and 'struct' YAML type:
+                    get-values{,-0}   ## returns list of YAML
+                    get-length        ## returns an integer
+                  These ACTION applies to 'struct' YAML type:
+                    keys{,-0}         ## returns list of YAML
+                    values{,-0}       ## returns list of YAML
+                    key-values,{,-0}  ## returns list of YAML
+                  Note that any value returned is returned on stdout, and
+                  when returning ``list of YAML``, it'll be separated by
+                  a newline or ``NUL`` char depending of you've used the
+                  ``-0`` suffixed ACTION.
+        KEY       Identifier to browse and target subvalues into YAML
+                  structure. Use ``.`` to parse a subvalue. If you need
+                  to use a literal ``.`` or ``\\``, use ``\\`` to quote it.
+                  Use struct keyword to browse ``struct`` YAML data and use
+                  integers to browse ``sequence`` YAML data.
+        DEFAULT   if not provided and given KEY do not match any value in
+                  the provided YAML, then DEFAULT will be returned. If no
+                  default is provided and the KEY do not match any value
+                  in the provided YAML, %(exname)s will fail with an error
+                  message.
+    Examples:
+         ## get last grocery
+         cat recipe.yaml       | %(exname)s get-value groceries.-1
+         ## get all words of my french dictionary
+         cat dictionaries.yaml | %(exname)s keys-0 french.dictionary
+         ## get YAML config part of 'myhost'
+         cat hosts_config.yaml | %(exname)s get-value cfgs.myhost
+    """ % {"exname": EXNAME, "usage": USAGE}
+    USAGE = textwrap.dedent(USAGE)
+    HELP = textwrap.dedent(HELP)
+    opts = _parse_args(args, USAGE, HELP)
+    quiet = opts.pop("quiet")
+    try:
+        first = True
+        for output in do(stream=sys.stdin, **opts):
+            if first:
+                first = False
+            else:
+                if opts["action"] not in ACTION_SUPPORTING_STREAMING:
+                    die("Source YAML is multi-document, "
+                        "which doesn't support any other action than %s"
+                        % ", ".join(ACTION_SUPPORTING_STREAMING))
+                if opts["dump"] is yaml_dump:
+                    print("---\n", end="")
+                else:
+                    print("\0", end="")
+                if opts.get("loader") is LineLoader:
+                    sys.stdout.flush()
+            safe_print(output)
+            if opts.get("loader") is LineLoader:
+                sys.stdout.flush()
+    except (InvalidPath, ActionTypeError) as e:
+        if quiet:
+            exit(1)
+        else:
+            die(str(e))
+    except InvalidAction as e:
+        die("'%s' is not a valid action.\n%s"
+            % (e.args[0], USAGE))
+
+=== F131 | _orig/shyaml.py | safe_print | 6 lines
+def safe_print(content):
+    if not PY3:
+        if isinstance(content, unicode):
+            content = content.encode(_preferred_encoding)
+    print(content, end='')
+    sys.stdout.flush()
+
+=== F132 | _orig/shyaml.py | entrypoint | 2 lines
+def entrypoint():
+    sys.exit(main(sys.argv[1:]))
+
+=== F133 | _orig/yamale/command_line.py | _validate | 13 lines
+def _validate(schema_path, data_path, parser, strict, _raise_error):
+    schema = schemas.get(schema_path)
+    try:
+        if not schema:
+            schema = yamale.make_schema(schema_path, parser)
+            schemas[schema_path] = schema
+    except (SyntaxError, ValueError) as e:
+        results = [Result([str(e)])]
+        if not _raise_error:
+            return results
+        raise YamaleError(results)
+    data = yamale.make_data(data_path, parser)
+    return yamale.validate(schema, data, strict, _raise_error)
+
+=== F134 | _orig/yamale/command_line.py | _find_data_path_schema | 10 lines
+def _find_data_path_schema(data_path, schema_name):
+    """Starts in the data file folder and recursively looks
+    in parents for `schema_name`"""
+    if not data_path or data_path == os.path.abspath(os.sep) or data_path == ".":
+        return None
+    directory = os.path.dirname(data_path)
+    path = glob.glob(os.path.join(directory, schema_name))
+    if not path:
+        return _find_schema(directory, schema_name)
+    return path[0]
+
+=== F135 | _orig/yamale/command_line.py | _find_schema | 11 lines
+def _find_schema(data_path, schema_name):
+    """Checks if `schema_name` is a valid file, if not
+    searches in `data_path` for it."""
+    if os.path.isfile(schema_name):
+        return schema_name
+    directory = os.path.dirname(data_path)
+    path = glob.glob(os.path.join(directory, schema_name))
+    for p in path:
+        if os.path.isfile(p):
+            return p
+    return _find_data_path_schema(data_path, schema_name)
+
+=== F136 | _orig/yamale/command_line.py | _validate_file | 7 lines
+def _validate_file(yaml_path, schema_name, parser, strict, should_exclude):
+    if should_exclude(yaml_path):
+        return
+    s = _find_schema(yaml_path, schema_name)
+    if not s:
+        raise ValueError("Invalid schema name for '{}' or schema not found.".format(schema_name))
+    _validate(s, yaml_path, parser, strict, True)
+
+=== F137 | _orig/yamale/command_line.py | _validate_dir | 23 lines
+def _validate_dir(root, schema_name, cpus, parser, strict, should_exclude):
+    pool = multiprocessing.Pool(processes=cpus)
+    res = []
+    error_messages = []
+    for root, _, files in os.walk(root):
+        for f in files:
+            if (f.endswith(".yaml") or f.endswith(".yml")) and f != schema_name:
+                yaml_path = os.path.join(root, f)
+                if should_exclude(yaml_path):
+                    continue
+                schema_path = _find_schema(yaml_path, schema_name)
+                if schema_path:
+                    res.append(pool.apply_async(_validate, (schema_path, yaml_path, parser, strict, False)))
+                else:
+                    print(f"No schema found for: {yaml_path}")
+    print(f"Found {len(res)} yaml files to validate...")
+    for r in res:
+        sub_results = r.get(timeout=300)
+        error_messages.extend([str(sub_result) for sub_result in sub_results if not sub_result.isValid()])
+    pool.close()
+    pool.join()
+    if error_messages:
+        raise ValueError("\n----\n".join(set(error_messages)))
+
+=== F138 | _orig/yamale/command_line.py | _router | 17 lines
+def _router(paths, schema_name, cpus, parser, excludes=None, strict=True, verbose=False):
+    EXCLUDE_REGEXES = tuple(re.compile(e) for e in excludes) if excludes else tuple()
+    def should_exclude(yaml_path):
+        has_match = any(pattern.search(yaml_path) for pattern in EXCLUDE_REGEXES)
+        if has_match and verbose:
+            print("Skipping validation for %s due to exclude pattern" % yaml_path)
+        return has_match
+    for path in paths:
+        abs_path = os.path.abspath(path)
+        if os.path.exists(abs_path):
+            print(f"Validating {path}...")
+        else:
+            raise ValueError(f"Path does not exist: {path}")
+        if os.path.isdir(abs_path):
+            _validate_dir(abs_path, schema_name, cpus, parser, strict, should_exclude)
+        else:
+            _validate_file(abs_path, schema_name, parser, strict, should_exclude)
+
+=== F139 | _orig/yamale/command_line.py | main | 60 lines
+def main():
+    def int_or_auto(num_cpu):
+        if num_cpu == "auto":
+            return multiprocessing.cpu_count()
+        return int(num_cpu)
+    parser = argparse.ArgumentParser(description="Validate yaml files.")
+    parser.add_argument(
+        "paths",
+        metavar="PATH",
+        default=["./"],
+        nargs="*",
+        help="Paths to validate, either directories or files. Default is the current directory.",
+    )
+    parser.add_argument("-s", "--schema", default="schema.yaml", help="filename of schema. Default is schema.yaml.")
+    parser.add_argument(
+        "-e",
+        "--exclude",
+        metavar="PATTERN",
+        action="append",
+        help="Python regex used to exclude files from validation. Any substring match of a file's absolute path will be excluded. Uses default Python3 regex. Option can be supplied multiple times.",
+    )
+    parser.add_argument(
+        "-p",
+        "--parser",
+        default="pyyaml",
+        help='YAML library to load files. Choices are "ruamel" or "pyyaml" (default).',
+    )
+    parser.add_argument(
+        "-n",
+        "--cpu-num",
+        default=4,
+        type=int_or_auto,
+        help="Number of child processes to spawn for validation. Default is 4. 'auto' to use CPU count.",
+    )
+    parser.add_argument(
+        "-x",
+        "--no-strict",
+        action="store_true",
+        help="Disable strict mode, unexpected elements in the data will be accepted.",
+    )
+    parser.add_argument("-v", "--verbose", action="store_true", help="show verbose information")
+    parser.add_argument("-V", "--version", action="version", version=__version__)
+    args = parser.parse_args()
+    try:
+        _router(
+            paths=args.paths,
+            schema_name=args.schema,
+            cpus=args.cpu_num,
+            parser=args.parser,
+            excludes=args.exclude,
+            strict=not args.no_strict,
+            verbose=args.verbose,
+        )
+    except (SyntaxError, NameError, TypeError, ValueError) as e:
+        print("Validation failed!\n%s" % str(e))
+        exit(1)
+    try:
+        print("Validation success! 👍")
+    except UnicodeEncodeError:
+        print("Validation success!")
+
+=== F140 | _orig/yamale/readers/yaml_reader.py | _pyyaml | 7 lines
+def _pyyaml(f):
+    import yaml
+    try:
+        Loader = yaml.CSafeLoader
+    except AttributeError:  # System does not have libyaml
+        Loader = yaml.SafeLoader
+    return list(yaml.load_all(f, Loader=Loader))
+
+=== F141 | _orig/yamale/readers/yaml_reader.py | _ruamel | 4 lines
+def _ruamel(f):
+    from ruamel.yaml import YAML
+    yaml = YAML(typ="safe")
+    return list(yaml.load_all(f))
+
+=== F142 | _orig/yamale/readers/yaml_reader.py | parse_yaml | 12 lines
+def parse_yaml(path=None, parser="pyyaml", content=None):
+    try:
+        parse = _parsers[parser.lower()]
+    except KeyError:
+        raise NameError('Parser "' + parser + '" is not supported\nAvailable parsers are listed below:\nPyYAML\nruamel')
+    if (path is None and content is None) or (path is not None and content is not None):
+        raise TypeError("Pass either path= or content=, not both")
+    if path is not None:
+        with open(path) as f:
+            return parse(f)
+    else:
+        return parse(StringIO(content))
+
+=== F143 | _orig/yamale/schema/datapath.py | DataPath.__init__ | 2 lines
+    def __init__(self, *path):
+        self._path = path
+
+=== F144 | _orig/yamale/schema/datapath.py | DataPath.__add__ | 4 lines
+    def __add__(self, other):
+        dp = DataPath()
+        dp._path = self._path + other._path
+        return dp
+
+=== F145 | _orig/yamale/schema/datapath.py | DataPath.__str__ | 2 lines
+    def __str__(self):
+        return ".".join(map(str, (self._path)))
+
+=== F146 | _orig/yamale/schema/datapath.py | DataPath.__repr__ | 2 lines
+    def __repr__(self):
+        return "DataPath({})".format(repr(self._path))
+
+=== F147 | _orig/yamale/schema/schema.py | FatalValidationError.__init__ | 3 lines
+    def __init__(self, error):
+        super().__init__()
+        self.error = error
+
+=== F148 | _orig/yamale/schema/schema.py | Schema.__init__ | 8 lines
+    def __init__(self, schema_dict, name="", validators=None, includes=None):
+        self.validators = validators or val.DefaultValidators
+        self.dict = schema_dict
+        self.name = name
+        self._schema = self._process_schema(DataPath(), schema_dict, self.validators)
+        # if this schema is included it shares the includes with the top level
+        # schema
+        self.includes = {} if includes is None else includes
+
+=== F149 | _orig/yamale/schema/schema.py | Schema.add_include | 4 lines
+    def add_include(self, type_dict):
+        for include_name, custom_type in type_dict.items():
+            t = Schema(custom_type, name=include_name, validators=self.validators, includes=self.includes)
+            self.includes[include_name] = t
+
+=== F150 | _orig/yamale/schema/schema.py | Schema._process_schema | 10 lines
+    def _process_schema(self, path, schema_data, validators):
+        """
+        Go through a schema and construct validators.
+        """
+        if util.is_map(schema_data) or util.is_list(schema_data):
+            for key, data in util.get_iter(schema_data):
+                schema_data[key] = self._process_schema(path + DataPath(key), data, validators)
+        else:
+            schema_data = self._parse_schema_item(path, schema_data, validators)
+        return schema_data
+
+=== F151 | _orig/yamale/schema/schema.py | Schema._parse_schema_item | 7 lines
+    def _parse_schema_item(self, path, expression, validators):
+        try:
+            return syntax.parse(expression, validators)
+        except SyntaxError as e:
+            # Tack on some more context and rethrow.
+            error = str(e) + " at node '%s'" % str(path)
+            raise SyntaxError(error)
+
+=== F152 | _orig/yamale/schema/schema.py | Schema.validate | 7 lines
+    def validate(self, data, data_name, strict):
+        path = DataPath()
+        try:
+            errors = self._validate(self._schema, data, path, strict)
+        except FatalValidationError as e:
+            errors = [e.error]
+        return ValidationResult(data_name, self.name, errors)
+
+=== F153 | _orig/yamale/schema/schema.py | Schema._validate_item | 17 lines
+    def _validate_item(self, validator, data, path, strict, key):
+        """
+        Fetch item from data at the position key and validate with validator.
+        Returns an array of errors.
+        """
+        errors = []
+        path = path + DataPath(key)
+        try:  # Pull value out of data. Data can be a map or a list/sequence
+            data_item = data[key]
+        except (KeyError, IndexError):  # Oops, that field didn't exist.
+            # Optional? Who cares.
+            if isinstance(validator, val.Validator) and validator.is_optional:
+                return errors
+            # SHUT DOWN EVERYTHING
+            errors.append("%s: Required field missing" % path)
+            return errors
+        return self._validate(validator, data_item, path, strict)
+
+=== F154 | _orig/yamale/schema/schema.py | Schema._validate | 24 lines
+    def _validate(self, validator, data, path, strict):
+        """
+        Validate data with validator.
+        Special handling of non-primitive validators.
+        Returns an array of errors.
+        """
+        if util.is_list(validator) or util.is_map(validator):
+            return self._validate_static_map_list(validator, data, path, strict)
+        errors = []
+        # Optional field with optional value? Who cares.
+        if data is None and validator.is_optional and validator.can_be_none:
+            return errors
+        errors += self._validate_primitive(validator, data, path)
+        if errors:
+            return errors
+        if isinstance(validator, val.Include):
+            errors += self._validate_include(validator, data, path, strict)
+        elif isinstance(validator, (val.Map, val.List)):
+            errors += self._validate_map_list(validator, data, path, strict)
+        elif isinstance(validator, val.Any):
+            errors += self._validate_any(validator, data, path, strict)
+        elif isinstance(validator, val.Subset):
+            errors += self._validate_subset(validator, data, path, strict)
+        return errors
+
+=== F155 | _orig/yamale/schema/schema.py | Schema._validate_static_map_list | 15 lines
+    def _validate_static_map_list(self, validator, data, path, strict):
+        if util.is_map(validator) and not util.is_map(data):
+            return ["%s : '%s' is not a map" % (path, data)]
+        if util.is_list(validator) and not util.is_list(data):
+            return ["%s : '%s' is not a list" % (path, data)]
+        errors = []
+        if strict:
+            data_keys = set(util.get_keys(data))
+            validator_keys = set(util.get_keys(validator))
+            for key in data_keys - validator_keys:
+                error_path = path + DataPath(key)
+                errors += ["%s: Unexpected element" % error_path]
+        for key, sub_validator in util.get_iter(validator):
+            errors += self._validate_item(sub_validator, data, path, strict, key)
+        return errors
+
+=== F156 | _orig/yamale/schema/schema.py | Schema._validate_map_list | 15 lines
+    def _validate_map_list(self, validator, data, path, strict):
+        errors = []
+        if not validator.validators:
+            return errors  # No validators, user just wanted a map.
+        for key in util.get_keys(data):
+            sub_errors = []
+            for v in validator.validators:
+                err = self._validate_item(v, data, path, strict, key)
+                if err:
+                    sub_errors.append(err)
+            if len(sub_errors) == len(validator.validators):
+                # All validators failed, add to errors
+                for err in sub_errors:
+                    errors += err
+        return errors
+
+=== F157 | _orig/yamale/schema/schema.py | Schema._validate_include | 6 lines
+    def _validate_include(self, validator, data, path, strict):
+        include_schema = self.includes.get(validator.include_name)
+        if not include_schema:
+            raise FatalValidationError("Include '%s' has not been defined." % validator.include_name)
+        strict = strict if validator.strict is None else validator.strict
+        return include_schema._validate(include_schema._schema, data, path, strict)
+
+=== F158 | _orig/yamale/schema/schema.py | Schema._validate_any | 14 lines
+    def _validate_any(self, validator, data, path, strict):
+        if not validator.validators:
+            return []
+        errors = []
+        sub_errors = []
+        for v in validator.validators:
+            err = self._validate(v, data, path, strict)
+            if err:
+                sub_errors.append(err)
+        if len(sub_errors) == len(validator.validators):
+            # All validators failed, add to errors
+            for err in sub_errors:
+                errors += err
+        return errors
+
+=== F159 | _orig/yamale/schema/schema.py | Schema._validate_subset | 23 lines
+    def _validate_subset(self, validator, data, path, strict):
+        def _internal_validate(internal_data):
+            sub_errors = []
+            for v in validator.validators:
+                err = self._validate(v, internal_data, path, strict)
+                if not err:
+                    break
+                sub_errors += err
+            else:
+                return sub_errors
+            return []
+        if not validator.validators:
+            return []
+        errors = []
+        if util.is_map(data):
+            for k, v in data.items():
+                errors += _internal_validate({k: v})
+        elif util.is_list(data):
+            for k in data:
+                errors += _internal_validate(k)
+        else:
+            errors += _internal_validate(data)
+        return errors
+
+=== F160 | _orig/yamale/schema/schema.py | Schema._validate_primitive | 5 lines
+    def _validate_primitive(self, validator, data, path):
+        errors = validator.validate(data)
+        for i, error in enumerate(errors):
+            errors[i] = ("%s: " % path) + error
+        return errors
+
+=== F161 | _orig/yamale/schema/validationresults.py | Result.__init__ | 2 lines
+    def __init__(self, errors):
+        self.errors = errors
+
+=== F162 | _orig/yamale/schema/validationresults.py | Result.__str__ | 2 lines
+    def __str__(self):
+        return "\n".join(self.errors)
+
+=== F163 | _orig/yamale/schema/validationresults.py | Result.isValid | 2 lines
+    def isValid(self):
+        return len(self.errors) == 0
+
+=== F164 | _orig/yamale/schema/validationresults.py | ValidationResult.__init__ | 4 lines
+    def __init__(self, data, schema, errors):
+        super(ValidationResult, self).__init__(errors)
+        self.data = data
+        self.schema = schema
+
+=== F165 | _orig/yamale/schema/validationresults.py | ValidationResult.__str__ | 13 lines
+    def __str__(self):
+        if self.isValid():
+            error_str = "'%s' is Valid" % self.data
+        else:
+            head_line_bits = ["Error validating data"]
+            if self.data:
+                head_line_bits.append("'{}'".format(self.data))
+            if self.schema:
+                head_line_bits.append("with schema '{}'".format(self.schema))
+            head_line = " ".join(head_line_bits)
+            head_line += "\n\t"
+            error_str = head_line + "\n\t".join(self.errors)
+        return error_str
+
+=== F166 | _orig/yamale/syntax/parser.py | _validate_expr | 20 lines
+def _validate_expr(call_node, validators):
+    # Validate that the expression uses a known, registered validator.
+    try:
+        func_name = call_node.func.id
+    except AttributeError:
+        raise SyntaxError("Schema expressions must be enclosed by a validator.")
+    if func_name not in validators:
+        raise SyntaxError("Not a registered validator: '%s'. " % func_name)
+    # Validate that all args are constant literals, validator names, or other call nodes
+    arg_values = call_node.args + [kw.value for kw in call_node.keywords]
+    for arg in arg_values:
+        base_arg = arg.operand if isinstance(arg, ast.UnaryOp) else arg
+        if isinstance(base_arg, ast.Constant):
+            continue
+        elif isinstance(base_arg, ast.Name) and base_arg.id in validators:
+            continue
+        elif isinstance(base_arg, ast.Call):
+            _validate_expr(base_arg, validators)
+        else:
+            raise SyntaxError("Argument values must either be constant literals, or else " "reference other validators.")
+
+=== F167 | _orig/yamale/syntax/parser.py | parse | 9 lines
+def parse(validator_string, validators=None):
+    validators = validators or val.DefaultValidators
+    try:
+        tree = ast.parse(validator_string, mode="eval")
+        _validate_expr(tree.body, validators)
+        # evaluate with access to a limited global scope only
+        return eval(compile(tree, "<ast>", "eval"), {"__builtins__": safe_builtins}, validators)
+    except (SyntaxError, NameError, TypeError) as e:
+        raise SyntaxError("Invalid schema expression: '%s'. " % validator_string + str(e))
+
+=== F168 | _orig/yamale/util.py | isstr | 2 lines
+def isstr(s):
+    return isinstance(s, str)
+
+=== F169 | _orig/yamale/util.py | to_unicode | 2 lines
+def to_unicode(s):
+    return s
+
+=== F170 | _orig/yamale/util.py | is_list | 2 lines
+def is_list(obj):
+    return isinstance(obj, Sequence) and not isstr(obj)
+
+=== F171 | _orig/yamale/util.py | is_map | 2 lines
+def is_map(obj):
+    return isinstance(obj, Mapping)
+
+=== F172 | _orig/yamale/util.py | get_keys | 5 lines
+def get_keys(obj):
+    if is_map(obj):
+        return obj.keys()
+    elif is_list(obj):
+        return range(len(obj))
+
+=== F173 | _orig/yamale/util.py | get_iter | 5 lines
+def get_iter(iterable):
+    if isinstance(iterable, Mapping):
+        return iterable.items()
+    else:
+        return enumerate(iterable)
+
+=== F174 | _orig/yamale/util.py | get_subclasses | 28 lines
+def get_subclasses(cls, _subclasses_yielded=None):
+    """
+    Generator recursively yielding all subclasses of the passed class (in
+    depth-first order).
+    Parameters
+    ----------
+    cls : type
+        Class to find all subclasses of.
+    _subclasses_yielded : set
+        Private parameter intended to be passed only by recursive invocations of
+        this function, containing all previously yielded classes.
+    """
+    if _subclasses_yielded is None:
+        _subclasses_yielded = set()
+    # If the passed class is old- rather than new-style, raise an exception.
+    if not hasattr(cls, "__subclasses__"):
+        raise TypeError('Old-style class "%s" unsupported.' % cls.__name__)
+    # For each direct subclass of this class
+    for subclass in cls.__subclasses__():
+        # If this subclass has already been yielded, skip to the next.
+        if subclass in _subclasses_yielded:
+            continue
+        # Yield this subclass and record having done so before recursing.
+        yield subclass
+        _subclasses_yielded.add(subclass)
+        # Yield all direct subclasses of this class as well.
+        for subclass_subclass in get_subclasses(subclass, _subclasses_yielded):
+            yield subclass_subclass
+
+=== F175 | _orig/yamale/validators/base.py | Validator.__init__ | 9 lines
+    def __init__(self, *args, **kwargs):
+        self.args = args
+        self.kwargs = kwargs
+        # Is field required? Default is True
+        self.is_required = bool(kwargs.pop("required", True))
+        # Can value be None if field is optional? Default is True
+        self._value_can_be_none = bool(kwargs.pop("none", True))
+        # Construct all constraints
+        self._constraints_inst = self._create_constraints(self.constraints, self.value_type, kwargs)
+
+=== F176 | _orig/yamale/validators/base.py | Validator._create_constraints | 5 lines
+    def _create_constraints(self, constraint_classes, value_type, kwargs):
+        constraints = []
+        for constraint in constraint_classes:
+            constraints.append(constraint(value_type, kwargs))
+        return constraints
+
+=== F177 | _orig/yamale/validators/base.py | Validator.tag | 3 lines
+    @property
+    def tag(self):
+        return self.__class__
+
+=== F178 | _orig/yamale/validators/base.py | Validator.is_optional | 3 lines
+    @property
+    def is_optional(self):
+        return not self.is_required
+
+=== F179 | _orig/yamale/validators/base.py | Validator.can_be_none | 4 lines
+    @property
+    def can_be_none(self):
+        """Check if value for optional field can be None."""
+        return self._value_can_be_none
+
+=== F180 | _orig/yamale/validators/base.py | Validator._is_valid | 3 lines
+    def _is_valid(self, value):
+        """Validators must implement this. Return True if value is valid."""
+        raise NotImplementedError("You need to override this function")
+
+=== F181 | _orig/yamale/validators/base.py | Validator.get_name | 2 lines
+    def get_name(self):
+        return self.tag
+
+=== F182 | _orig/yamale/validators/base.py | Validator.validate | 20 lines
+    def validate(self, value):
+        """
+        Check if ``value`` is valid.
+        :returns: [errors] If ``value`` is invalid, otherwise [].
+        """
+        errors = []
+        # Make sure the type validates first.
+        valid = self._is_valid(value)
+        if not valid:
+            errors.append(self.fail(value))
+            return errors
+        # Then validate all the constraints second.
+        for constraint in self._constraints_inst:
+            error = constraint.is_valid(value)
+            if error:
+                if isinstance(error, list):
+                    errors.extend(error)
+                else:
+                    errors.append(error)
+        return errors
+
+=== F183 | _orig/yamale/validators/base.py | Validator.is_valid | 2 lines
+    def is_valid(self, value):
+        return self.validate(value) == []
+
+=== F184 | _orig/yamale/validators/base.py | Validator.fail | 3 lines
+    def fail(self, value):
+        """Override to define a custom fail message"""
+        return "'%s' is not a %s." % (value, self.get_name())
+
+=== F185 | _orig/yamale/validators/base.py | Validator.__repr__ | 2 lines
+    def __repr__(self):
+        return "%s(%s, %s)" % (self.__class__.__name__, self.args, self.kwargs)
+
+=== F186 | _orig/yamale/validators/base.py | Validator.__eq__ | 4 lines
+    def __eq__(self, other):
+        # Validators are equal if they have the same args and kwargs.
+        eq = [isinstance(other, self.__class__), self.args == other.args, self.kwargs == other.kwargs]
+        return all(eq)
+
+=== F187 | _orig/yamale/validators/constraints.py | Constraint.__init__ | 2 lines
+    def __init__(self, value_type, kwargs):
+        self._parseKwargs(kwargs)
+
+=== F188 | _orig/yamale/validators/constraints.py | Constraint._parseKwargs | 4 lines
+    def _parseKwargs(self, kwargs):
+        for kwarg, kwtype in self.keywords.items():
+            value = self.get_kwarg(kwargs, kwarg, kwtype)
+            setattr(self, kwarg, value)
+
+=== F189 | _orig/yamale/validators/constraints.py | Constraint.get_kwarg | 20 lines
+    def get_kwarg(self, kwargs, key, kwtype):
+        try:
+            value = kwargs[key]
+        except KeyError:
+            return None
+        # Activate this constraint
+        self.is_active = True
+        if isinstance(value, kwtype):
+            # value already correct type, return
+            return value
+        try:  # Try to convert value
+            # Is this value one of the datetime types?
+            if kwtype == datetime.date:
+                time = datetime.datetime.strptime(value, "%Y-%m-%d")
+                return datetime.date(time.year, time.month, time.day)
+            if kwtype == datetime.datetime:
+                return datetime.datetime.strptime(value, "%Y-%m-%d %H:%M:%S")
+            return kwtype(value)
+        except (TypeError, ValueError):
+            raise SyntaxError("%s is not a %s" % (key, kwtype))
+
+=== F190 | _orig/yamale/validators/constraints.py | Constraint.is_valid | 6 lines
+    def is_valid(self, value):
+        if not self.is_active:
+            return None
+        if not self._is_valid(value):
+            return self._fail(value)
+        return None
+
+=== F191 | _orig/yamale/validators/constraints.py | Constraint._fail | 2 lines
+    def _fail(self, value):
+        return "'%s' violates %s." % (value, self.__class__.__name__)
+
+=== F192 | _orig/yamale/validators/constraints.py | Min.__init__ | 3 lines
+    def __init__(self, value_type, kwargs):
+        self.keywords = {"min": value_type}
+        super(Min, self).__init__(value_type, kwargs)
+
+=== F193 | _orig/yamale/validators/constraints.py | Min._is_valid | 2 lines
+    def _is_valid(self, value):
+        return self.min <= value
+
+=== F194 | _orig/yamale/validators/constraints.py | Min._fail | 2 lines
+    def _fail(self, value):
+        return self.fail % (value, self.min)
+
+=== F195 | _orig/yamale/validators/constraints.py | Max.__init__ | 3 lines
+    def __init__(self, value_type, kwargs):
+        self.keywords = {"max": value_type}
+        super(Max, self).__init__(value_type, kwargs)
+
+=== F196 | _orig/yamale/validators/constraints.py | Max._is_valid | 2 lines
+    def _is_valid(self, value):
+        return self.max >= value
+
+=== F197 | _orig/yamale/validators/constraints.py | Max._fail | 2 lines
+    def _fail(self, value):
+        return self.fail % (value, self.max)
+
+=== F198 | _orig/yamale/validators/constraints.py | LengthMin._is_valid | 2 lines
+    def _is_valid(self, value):
+        return self.min <= len(value)
+
+=== F199 | _orig/yamale/validators/constraints.py | LengthMin._fail | 2 lines
+    def _fail(self, value):
+        return self.fail % (value, self.min)
+
+=== F200 | _orig/yamale/validators/constraints.py | LengthMax._is_valid | 2 lines
+    def _is_valid(self, value):
+        return self.max >= len(value)
+
+=== F201 | _orig/yamale/validators/constraints.py | LengthMax._fail | 2 lines
+    def _fail(self, value):
+        return self.fail % (value, self.max)
+
+=== F202 | _orig/yamale/validators/constraints.py | Key._is_valid | 5 lines
+    def _is_valid(self, value):
+        for k in value.keys():
+            if self.key.validate(k) != []:
+                return False
+        return True
+
+=== F203 | _orig/yamale/validators/constraints.py | Key._fail | 5 lines
+    def _fail(self, value):
+        error_list = []
+        for k in value.keys():
+            error_list.extend(self.key.validate(k))
+        return [self.fail % (e) for e in error_list]
+
+=== F204 | _orig/yamale/validators/constraints.py | StringEquals._is_valid | 12 lines
+    def _is_valid(self, value):
+        # Check if the function has only been called due to ignore_case
+        if self.equals is not None:
+            if self.ignore_case is not None:
+                if not self.ignore_case:
+                    return value == self.equals
+                else:
+                    return value.casefold() == self.equals.casefold()
+            else:
+                return value == self.equals
+        else:
+            return True
+
+=== F205 | _orig/yamale/validators/constraints.py | StringEquals._fail | 2 lines
+    def _fail(self, value):
+        return self.fail % (value, self.equals)
+
+=== F206 | _orig/yamale/validators/constraints.py | StringStartsWith._is_valid | 16 lines
+    def _is_valid(self, value):
+        # Check if the function has only been called due to ignore_case
+        if self.starts_with is not None:
+            if self.ignore_case is not None:
+                if not self.ignore_case:
+                    return value.startswith(self.starts_with)
+                else:
+                    length = len(self.starts_with)
+                    if length <= len(value):
+                        return value[:length].casefold() == self.starts_with.casefold()
+                    else:
+                        return False
+            else:
+                return value.startswith(self.starts_with)
+        else:
+            return True
+
+=== F207 | _orig/yamale/validators/constraints.py | StringStartsWith._fail | 2 lines
+    def _fail(self, value):
+        return self.fail % (value, self.starts_with)
+
+=== F208 | _orig/yamale/validators/constraints.py | StringEndsWith._is_valid | 16 lines
+    def _is_valid(self, value):
+        # Check if the function has only been called due to ignore_case
+        if self.ends_with is not None:
+            if self.ignore_case is not None:
+                if not self.ignore_case:
+                    return value.endswith(self.ends_with)
+                else:
+                    length = len(self.ends_with)
+                    if length <= len(value):
+                        return value[-length:].casefold() == self.ends_with.casefold()
+                    else:
+                        return False
+            else:
+                return value.endswith(self.ends_with)
+        else:
+            return True
+
+=== F209 | _orig/yamale/validators/constraints.py | StringEndsWith._fail | 2 lines
+    def _fail(self, value):
+        return self.fail % (value, self.ends_with)
+
+=== F210 | _orig/yamale/validators/constraints.py | StringMatches.__init__ | 5 lines
+    def __init__(self, value_type, kwargs):
+        self._flags = 0
+        for k, v in util.get_iter(self._regex_flags):
+            self._flags |= v if kwargs.pop(k, False) else 0
+        super(StringMatches, self).__init__(value_type, kwargs)
+
+=== F211 | _orig/yamale/validators/constraints.py | StringMatches._is_valid | 6 lines
+    def _is_valid(self, value):
+        if self.matches is not None:
+            regex = re.compile(self.matches, self._flags)
+            return regex.match(value)
+        else:
+            return True
+
+=== F212 | _orig/yamale/validators/constraints.py | StringMatches._fail | 2 lines
+    def _fail(self, value):
+        return self.fail % (value)
+
+=== F213 | _orig/yamale/validators/constraints.py | CharacterExclude._is_valid | 20 lines
+    def _is_valid(self, value):
+        # Check if the function has only been called due to ignore_case
+        if self.exclude is not None:
+            for char in self.exclude:
+                if self.ignore_case is not None:
+                    if not self.ignore_case:
+                        if char in value:
+                            self._failed_char = char
+                            return False
+                    else:
+                        if char.casefold() in value.casefold():
+                            self._failed_char = char
+                            return False
+                else:
+                    if char in value:
+                        self._failed_char = char
+                        return False
+            return True
+        else:
+            return True
+
+=== F214 | _orig/yamale/validators/constraints.py | CharacterExclude._fail | 2 lines
+    def _fail(self, value):
+        return self.fail % (value, self._failed_char)
+
+=== F215 | _orig/yamale/validators/constraints.py | IpVersion._is_valid | 6 lines
+    def _is_valid(self, value):
+        try:
+            ip = ipaddress.ip_interface(to_unicode(value))
+        except ValueError:
+            return False
+        return self.version == ip.version
+
+=== F216 | _orig/yamale/validators/constraints.py | IpVersion._fail | 2 lines
+    def _fail(self, value):
+        return self.fail % (value, self.version)
+
+=== F217 | _orig/yamale/validators/validators.py | String._is_valid | 2 lines
+    def _is_valid(self, value):
+        return util.isstr(value)
+
+=== F218 | _orig/yamale/validators/validators.py | Number._is_valid | 2 lines
+    def _is_valid(self, value):
+        return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+=== F219 | _orig/yamale/validators/validators.py | Integer._is_valid | 2 lines
+    def _is_valid(self, value):
+        return isinstance(value, int) and not isinstance(value, bool)
+
+=== F220 | _orig/yamale/validators/validators.py | Boolean._is_valid | 2 lines
+    def _is_valid(self, value):
+        return isinstance(value, bool)
+
+=== F221 | _orig/yamale/validators/validators.py | Enum.__init__ | 3 lines
+    def __init__(self, *args, **kwargs):
+        super(Enum, self).__init__(*args, **kwargs)
+        self.enums = args
+
+=== F222 | _orig/yamale/validators/validators.py | Enum._is_valid | 2 lines
+    def _is_valid(self, value):
+        return value in self.enums
+
+=== F223 | _orig/yamale/validators/validators.py | Enum.fail | 2 lines
+    def fail(self, value):
+        return "'%s' not in %s" % (value, self.enums)
+
+=== F224 | _orig/yamale/validators/validators.py | _validators_from_args | 7 lines
+def _validators_from_args(args):
+    validators = [val for val in args if isinstance(val, Validator)]
+    # Bare validator names such as `num` parse to classes, not constants.
+    literals = [val for val in args if not isinstance(val, (Validator, type))]
+    if literals:
+        validators.append(Enum(*literals))
+    return validators
+
+=== F225 | _orig/yamale/validators/validators.py | Day._is_valid | 2 lines
+    def _is_valid(self, value):
+        return isinstance(value, date)
+
+=== F226 | _orig/yamale/validators/validators.py | Timestamp._is_valid | 2 lines
+    def _is_valid(self, value):
+        return isinstance(value, datetime)
+
+=== F227 | _orig/yamale/validators/validators.py | Map.__init__ | 3 lines
+    def __init__(self, *args, **kwargs):
+        super(Map, self).__init__(*args, **kwargs)
+        self.validators = _validators_from_args(args)
+
+=== F228 | _orig/yamale/validators/validators.py | Map._is_valid | 2 lines
+    def _is_valid(self, value):
+        return isinstance(value, Mapping)
+
+=== F229 | _orig/yamale/validators/validators.py | List.__init__ | 3 lines
+    def __init__(self, *args, **kwargs):
+        super(List, self).__init__(*args, **kwargs)
+        self.validators = _validators_from_args(args)
+
+=== F230 | _orig/yamale/validators/validators.py | List._is_valid | 2 lines
+    def _is_valid(self, value):
+        return isinstance(value, Sequence) and not util.isstr(value)
+
+=== F231 | _orig/yamale/validators/validators.py | Include.__init__ | 4 lines
+    def __init__(self, *args, **kwargs):
+        self.include_name = args[0]
+        self.strict = kwargs.pop("strict", None)
+        super(Include, self).__init__(*args, **kwargs)
+
+=== F232 | _orig/yamale/validators/validators.py | Include._is_valid | 2 lines
+    def _is_valid(self, value):
+        return True
+
+=== F233 | _orig/yamale/validators/validators.py | Include.get_name | 2 lines
+    def get_name(self):
+        return self.include_name
+
+=== F234 | _orig/yamale/validators/validators.py | Any.__init__ | 3 lines
+    def __init__(self, *args, **kwargs):
+        self.validators = _validators_from_args(args)
+        super(Any, self).__init__(*args, **kwargs)
+
+=== F235 | _orig/yamale/validators/validators.py | Any._is_valid | 2 lines
+    def _is_valid(self, value):
+        return True
+
+=== F236 | _orig/yamale/validators/validators.py | Subset.__init__ | 6 lines
+    def __init__(self, *args, **kwargs):
+        super(Subset, self).__init__(*args, **kwargs)
+        self._allow_empty_set = bool(kwargs.pop("allow_empty", False))
+        self.validators = _validators_from_args(args)
+        if not self.validators:
+            raise ValueError("'%s' requires at least one validator!" % self.tag)
+
+=== F237 | _orig/yamale/validators/validators.py | Subset._is_valid | 2 lines
+    def _is_valid(self, value):
+        return self.can_be_none or value is not None
+
+=== F238 | _orig/yamale/validators/validators.py | Subset.fail | 3 lines
+    def fail(self, value):
+        # Called in case `_is_valid` returns False
+        return "'%s' may not be an empty set." % self.get_name()
+
+=== F239 | _orig/yamale/validators/validators.py | Subset.is_optional | 3 lines
+    @property
+    def is_optional(self):
+        return self._allow_empty_set
+
+=== F240 | _orig/yamale/validators/validators.py | Subset.can_be_none | 3 lines
+    @property
+    def can_be_none(self):
+        return self._allow_empty_set
+
+=== F241 | _orig/yamale/validators/validators.py | Null._is_valid | 2 lines
+    def _is_valid(self, value):
+        return value is None
+
+=== F242 | _orig/yamale/validators/validators.py | Regex.__init__ | 7 lines
+    def __init__(self, *args, **kwargs):
+        self.regex_name = kwargs.pop("name", None)
+        flags = 0
+        for k, v in util.get_iter(self._regex_flags):
+            flags |= v if kwargs.pop(k, False) else 0
+        self.regexes = [re.compile(arg, flags) for arg in args if util.isstr(arg)]
+        super(Regex, self).__init__(*args, **kwargs)
+
+=== F243 | _orig/yamale/validators/validators.py | Regex._is_valid | 2 lines
+    def _is_valid(self, value):
+        return util.isstr(value) and any(r.match(value) for r in self.regexes)
+
+=== F244 | _orig/yamale/validators/validators.py | Regex.get_name | 2 lines
+    def get_name(self):
+        return self.regex_name or self.tag + " match"
+
+=== F245 | _orig/yamale/validators/validators.py | Ip._is_valid | 2 lines
+    def _is_valid(self, value):
+        return self.ip_address(value)
+
+=== F246 | _orig/yamale/validators/validators.py | Ip.ip_address | 6 lines
+    def ip_address(self, value):
+        try:
+            ipaddress.ip_interface(util.to_unicode(value))
+        except ValueError:
+            return False
+        return True
+
+=== F247 | _orig/yamale/validators/validators.py | Mac.__init__ | 6 lines
+    def __init__(self, *args, **kwargs):
+        super(Mac, self).__init__(*args, **kwargs)
+        self.regexes = [
+            re.compile(r"[0-9a-fA-F]{2}([-:]?)[0-9a-fA-F]{2}(\1[0-9a-fA-F]{2}){4}$"),
+            re.compile(r"[0-9a-fA-F]{4}([-.:]?)[0-9a-fA-F]{4}(\1[0-9a-fA-F]{4})$"),
+        ]
+
+=== F248 | _orig/yamale/validators/validators.py | SemVer.__init__ | 8 lines
+    def __init__(self, *args, **kwargs):
+        super(SemVer, self).__init__(*args, **kwargs)
+        self.regexes = [
+            # https://semver.org/#is-there-a-suggested-regular-expression-regex-to-check-a-semver-string
+            re.compile(
+                r"^(?P<major>0|[1-9]\d*)\.(?P<minor>0|[1-9]\d*)\.(?P<patch>0|[1-9]\d*)(?:-(?P<prerelease>(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+(?P<buildmetadata>[0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$"
+            ),
+        ]
+
+=== F249 | _orig/yamale/yamale.py | make_schema | 18 lines
+def make_schema(path=None, parser="PyYAML", validators=None, content=None):
+    # validators = None means use default.
+    # Import readers here so we can get version information in setup.py.
+    from . import readers
+    raw_schemas = readers.parse_yaml(path, parser, content=content)
+    if not raw_schemas:
+        raise ValueError("{} is an empty file!".format(path))
+    # First document is the base schema
+    try:
+        s = Schema(raw_schemas[0], path, validators=validators)
+        # Additional documents contain Includes.
+        for raw_schema in raw_schemas[1:]:
+            s.add_include(raw_schema)
+    except (TypeError, SyntaxError) as e:
+        error = "Schema error in file %s\n" % path
+        error += str(e)
+        raise SyntaxError(error)
+    return s
+
+=== F250 | _orig/yamale/yamale.py | make_data | 6 lines
+def make_data(path=None, parser="PyYAML", content=None):
+    from . import readers
+    raw_data = readers.parse_yaml(path, parser, content=content)
+    if len(raw_data) == 0:
+        return [({}, path)]
+    return [(d, path) for d in raw_data]
+
+=== F251 | _orig/yamale/yamale.py | validate | 10 lines
+def validate(schema, data, strict=True, _raise_error=True):
+    results = []
+    is_valid = True
+    for d, path in data:
+        result = schema.validate(d, path, strict)
+        results.append(result)
+        is_valid = is_valid and result.isValid()
+    if _raise_error and not is_valid:
+        raise YamaleError(results)
+    return results
+
+=== F252 | _orig/yamale/yamale_error.py | YamaleError.__init__ | 4 lines
+    def __init__(self, results):
+        super(YamaleError, self).__init__("\n".join([str(x) for x in list(filter(lambda x: not x.isValid(), results))]))
+        self.message = self.args[0]
+        self.results = results
+
+=== F253 | _orig/yamale/yamale_testcase.py | YamaleTestCase.validate | 21 lines
+    def validate(self, validators=None):
+        schema = self.schema
+        yaml = self.yaml
+        base_dir = self.base_dir
+        if schema is None:
+            return
+        if not isinstance(yaml, list):
+            yaml = [yaml]
+        if base_dir is not None:
+            schema = os.path.join(base_dir, schema)
+            yaml = {os.path.join(base_dir, y) for y in yaml}
+        # Run yaml through glob and flatten list
+        yaml = set(itertools.chain(*map(glob.glob, yaml)))
+        # Remove schema from set of data files
+        yaml = yaml - {schema}
+        yamale_schema = yamale.make_schema(schema, validators=validators)
+        yamale_data = itertools.chain(*map(yamale.make_data, yaml))
+        for result in yamale.validate(yamale_schema, yamale_data):
+            if not result.isValid():
+                raise ValueError(result)
+        return True
+
+=== F254 | common/gate.py | launch | 6 lines
+def launch(program):
+    import sys
+    sys.path.insert(0, "/work/body/_orig")
+    import _one
+    code = _one.run(program)
+    return code
+
+=== F255 | common/lone.py | only | 3 lines
+def only(x):
+    y = x
+    return y

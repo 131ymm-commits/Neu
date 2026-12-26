@@ -1,0 +1,658 @@
+{
+ "rule shyaml": [],
+ "rule cfn-flip": [],
+ "rule remarshal": [],
+ "rule yamale": [],
+ "exact shyaml": [
+  {
+   "id": "198",
+   "открытый": true,
+   "kind": "rnd/get-values-0",
+   "args": [
+    "-y",
+    "get-values-0",
+    "delta.3"
+   ],
+   "вход": "\"0x\":\n    - 2806\n    -\n        - null\n        - \"tab\\tx\"\n        - true\n    -\n        \"é\": 4279\n        \"delta\": null\n    -\n        - \"alpha\"\n        - \"tab\\tx\"\n\"gamma\":\n    - \"quote\\\"d [bracket]\"\n    -\n        \"tail.\": \"0042\"\n    -\n        - false\n        - \"first line\\nsecond line\"\n        - \"firs",
+   "ждали": [
+    "\"\\xE9\"\n\u0000beta\n\u0000beta\n\u0000'0042'\n\u0000",
+    0
+   ],
+   "вышло": [
+    "\"\\xE9\"\n\u0000beta\n...\n\u0000beta\n...\n\u0000'0042'\n\u0000",
+    0
+   ]
+  },
+  {
+   "id": "201",
+   "открытый": true,
+   "kind": "rnd/get-value",
+   "args": [
+    "-y",
+    "get-value",
+    "ключ.1"
+   ],
+   "вход": "\"ключ\":\n    - \"été quote\\\"d\"\n    - 1263\n",
+   "ждали": [
+    "1263\n",
+    0
+   ],
+   "вышло": [
+    "1263\n...\n",
+    0
+   ]
+  },
+  {
+   "id": "249",
+   "открытый": true,
+   "kind": "rnd/key-values",
+   "args": [
+    "-y",
+    "key-values",
+    "a\\\\\\.b.a\\\\\\.b"
+   ],
+   "вход": "\"a\\\\.b\":\n  \"sp ace\":\n    \"delta\": 0.156\n  \"a\\\\.b\":\n    \"back\\\\slash\": -6.825\n  \"delta\": \"дельта\"\n  \"tail.\":\n    \"name\": \"colon: here\"\n    \"k-1\": \"été [bracket]\"\n    \"beta\": -8.629\n    \"delta\": null\n",
+   "ждали": [
+    "back\\slash\n\n-6.825\n\n",
+    0
+   ],
+   "вышло": [
+    "back\\slash\n...\n\n-6.825\n...\n\n",
+    0
+   ]
+  },
+  {
+   "id": "291",
+   "открытый": true,
+   "kind": "rnd/values-0",
+   "args": [
+    "-y",
+    "values-0",
+    "ключ.0"
+   ],
+   "вход": "\"x.y\": \"dot.in.value tab\\tx\"\n\"ключ\":\n    -\n        \"k-1\": \"alpha\"\n        \"tail.\": null\n",
+   "ждали": [
+    "alpha\n\u0000null\n\u0000",
+    0
+   ],
+   "вышло": [
+    "alpha\n...\n\u0000null\n...\n\u0000",
+    0
+   ]
+  },
+  {
+   "id": "231",
+   "открытый": true,
+   "kind": "rnd/get-values",
+   "args": [
+    "-y",
+    "get-values",
+    "ключ.2"
+   ],
+   "вход": "\"alpha\":\n    -\n        - -5.152\n    - \"x y dot.in.value\"\n\"k_2\":\n    - null\n\"ключ\":\n    - null\n    -\n        \"x.y\": \"back\\\\slash yes-ish\"\n        \"name\": \"γάμμα\"\n        \"é\": true\n    -\n        - \"дельта\"\n        - \"été back\\\\slash\"\n        - true\n\"a\\\\.b\": null\n",
+   "ждали": [
+    "\"\\u0434\\u0435\\u043B\\u044C\\u0442\\u0430\"\n\n\"\\xE9t\\xE9 back\\\\slash\"\n\ntrue\n\n",
+    0
+   ],
+   "вышло": [
+    "\"\\u0434\\u0435\\u043B\\u044C\\u0442\\u0430\"\n\n\"\\xE9t\\xE9 back\\\\slash\"\n\ntrue\n...\n\n",
+    0
+   ]
+  },
+  {
+   "id": "920",
+   "открытый": true,
+   "kind": "общий/метки",
+   "args": [
+    "-y",
+    "get-value",
+    "password"
+   ],
+   "вход": "password: !secret db_password\nhost: mail.example.com\nport: 2812\n",
+   "ждали": [
+    "!secret db_password\n",
+    0
+   ],
+   "вышло": [
+    "!secret 'db_password'\n",
+    0
+   ]
+  },
+  {
+   "id": "945",
+   "открытый": true,
+   "kind": "общий/обычное",
+   "args": [
+    "-y",
+    "get-value",
+    "size"
+   ],
+   "вход": "name: queue\nsize: 5721\nratio: 2.5\nready: true\nempty: null\nsince: 2026-01-02\n",
+   "ждали": [
+    "5721\n",
+    0
+   ],
+   "вышло": [
+    "5721\n...\n",
+    0
+   ]
+  },
+  {
+   "id": "179",
+   "открытый": false,
+   "kind": "rnd/key-values-0",
+   "args": [
+    "-y",
+    "key-values-0"
+   ],
+   "вход": "\"delta\":\n  \"k-1\":\n    \"name\": false\n    \"delta\": 3614\n    \"a\\\\.b\": \"quote\\\"d\"\n    \"back\\\\slash\": 2760\n  \"tail.\":\n    - \"first line\\nsecond line\"\n    - \"0042 {brace}\"\n    - 2487\n    - \"beta alpha\"\n  \"sp ace\":\n    \"k_2\": \"дельта\"\n    \"0x\": true\n    \"beta\": false\n    \"k-1\": \"tab\\tx\"\n  \"name\": null\n",
+   "ждали": [
+    "delta\n\u0000k-1:\n  name: false\n  delta: 3614\n  a\\.b: quote\"d\n  back\\slash: 2760\ntail.:\n- 'first line\n\n  second line'\n- 0042 {brace}\n- 2487\n- beta alpha\nsp ace:\n  k_2: \"\\u0434\\u0435\\u043B\\u044C\\u0442\\u0430\"\n  0x: true\n  beta: false\n  k-1: \"tab\\tx\"\nname: null\n\u0000",
+    0
+   ],
+   "вышло": [
+    "delta\n...\n\u0000k-1:\n  name: false\n  delta: 3614\n  a\\.b: quote\"d\n  back\\slash: 2760\ntail.:\n- 'first line\n\n  second line'\n- 0042 {brace}\n- 2487\n- beta alpha\nsp ace:\n  k_2: \"\\u0434\\u0435\\u043B\\u044C\\u0442\\u0430\"\n  0x: true\n  beta: false\n  k-1: \"tab\\tx\"\nname: null\n\u0000",
+    0
+   ]
+  },
+  {
+   "id": "329",
+   "открытый": false,
+   "kind": "rnd/get-value",
+   "args": [
+    "-y",
+    "get-value",
+    "alpha"
+   ],
+   "вход": "\"alpha\": false\n",
+   "ждали": [
+    "false\n",
+    0
+   ],
+   "вышло": [
+    "false\n...\n",
+    0
+   ]
+  },
+  {
+   "id": "262",
+   "открытый": false,
+   "kind": "rnd/get-values-0",
+   "args": [
+    "-y",
+    "get-values-0",
+    "gamma"
+   ],
+   "вход": "\"sp ace\":\n    \"é\":\n        \"k_2\": 9.978\n        \"0x\": \"γάμμα γάμμα\"\n        \"x.y\": null\n    \"x.y\": \"first line\\nsecond line\"\n\"gamma\":\n    \"x.y\":\n        \"beta\": \"hash # no tab\\tx\"\n    \"tail.\":\n        \"é\": 5.017\n    \"k-1\":\n        - \"dot.in.value\"\n        - false\n        - \"yes-ish\"\n    \"back\\\\slash",
+   "ждали": [
+    "x.y\n\u0000beta: \"hash # no tab\\tx\"\n\u0000tail.\n\u0000\"\\xE9\": 5.017\n\u0000k-1\n\u0000- dot.in.value\n- false\n- yes-ish\n\u0000back\\slash\n\u0000- 265\n- null\n\u0000",
+    0
+   ],
+   "вышло": [
+    "x.y\n...\n\u0000beta: \"hash # no tab\\tx\"\n\u0000tail.\n...\n\u0000\"\\xE9\": 5.017\n\u0000k-1\n...\n\u0000- dot.in.value\n- false\n- yes-ish\n\u0000back\\slash\n...\n\u0000- 265\n- null\n\u0000",
+    0
+   ]
+  },
+  {
+   "id": "300",
+   "открытый": false,
+   "kind": "rnd/get-values",
+   "args": [
+    "-y",
+    "get-values"
+   ],
+   "вход": "\"k-1\": \"quote\\\"d\"\n\"k_2\":\n  \"back\\\\slash\":\n    \"k-1\": 8.424\n    \"gamma\": 3758\n  \"tail.\": \"yes-ish\"\n\"ключ\":\n  \"delta\": null\n  \"a\\\\.b\":\n    \"x.y\": 0.929\n    \"é\": 4300\n\"tail.\": \"0042 quote\\\"d\"\n",
+   "ждали": [
+    "k-1\n\nquote\"d\n\nk_2\n\nback\\slash:\n  k-1: 8.424\n  gamma: 3758\ntail.: yes-ish\n\n\"\\u043A\\u043B\\u044E\\u0447\"\n\ndelta: null\na\\.b:\n  x.y: 0.929\n  \"\\xE9\": 4300\n\ntail.\n\n0042 quote\"d\n\n",
+    0
+   ],
+   "вышло": [
+    "k-1\n...\n\nquote\"d\n...\n\nk_2\n...\n\nback\\slash:\n  k-1: 8.424\n  gamma: 3758\ntail.: yes-ish\n\n\"\\u043A\\u043B\\u044E\\u0447\"\n\ndelta: null\na\\.b:\n  x.y: 0.929\n  \"\\xE9\": 4300\n\ntail.\n...\n\n0042 quote\"d\n...\n\n",
+    0
+   ]
+  },
+  {
+   "id": "175",
+   "открытый": false,
+   "kind": "rnd/key-values-0",
+   "args": [
+    "-y",
+    "key-values-0",
+    "name.0"
+   ],
+   "вход": "\"name\":\n  -\n    \"x.y\": \"été\"\n    \"sp ace\": 859\n    \"0x\": 1320\n    \"back\\\\slash\": null\n\"sp ace\": \"дельта\"\n",
+   "ждали": [
+    "x.y\n\u0000\"\\xE9t\\xE9\"\n\u0000sp ace\n\u0000859\n\u00000x\n\u00001320\n\u0000back\\slash\n\u0000null\n\u0000",
+    0
+   ],
+   "вышло": [
+    "x.y\n...\n\u0000\"\\xE9t\\xE9\"\n\u0000sp ace\n...\n\u0000859\n...\n\u00000x\n...\n\u00001320\n...\n\u0000back\\slash\n...\n\u0000null\n...\n\u0000",
+    0
+   ]
+  },
+  {
+   "id": "310",
+   "открытый": false,
+   "kind": "rnd/keys-0",
+   "args": [
+    "-y",
+    "keys-0",
+    "sp ace.-2"
+   ],
+   "вход": "\"sp ace\":\n    -\n        \"x.y\": -3.393\n    -\n        \"ключ\": \"yes-ish été\"\n        \"beta\": \"first line\\nsecond line\"\n",
+   "ждали": [
+    "x.y\n\u0000",
+    0
+   ],
+   "вышло": [
+    "x.y\n...\n\u0000",
+    0
+   ]
+  },
+  {
+   "id": "250",
+   "открытый": false,
+   "kind": "rnd/key-values-0",
+   "args": [
+    "-y",
+    "key-values-0"
+   ],
+   "вход": "\"beta\": 3792\n\"k-1\":\n  \"é\": \"γάμμα\"\n  \"delta\": \"alpha 0042\"\n  \"back\\\\slash\":\n    \"back\\\\slash\": \"colon: here\"\n    \"k-1\": \"yes-ish\"\n\"tail.\": -9.383\n\"sp ace\": \"colon: here\"\n",
+   "ждали": [
+    "beta\n\u00003792\n\u0000k-1\n\u0000\"\\xE9\": \"\\u03B3\\u03AC\\u03BC\\u03BC\\u03B1\"\ndelta: alpha 0042\nback\\slash:\n  back\\slash: 'colon: here'\n  k-1: yes-ish\n\u0000tail.\n\u0000-9.383\n\u0000sp ace\n\u0000'colon: here'\n\u0000",
+    0
+   ],
+   "вышло": [
+    "beta\n...\n\u00003792\n...\n\u0000k-1\n...\n\u0000\"\\xE9\": \"\\u03B3\\u03AC\\u03BC\\u03BC\\u03B1\"\ndelta: alpha 0042\nback\\slash:\n  back\\slash: 'colon: here'\n  k-1: yes-ish\n\u0000tail.\n...\n\u0000-9.383\n...\n\u0000sp ace\n...\n\u0000'colon: here'\n\u0000",
+    0
+   ]
+  },
+  {
+   "id": "268",
+   "открытый": false,
+   "kind": "rnd/get-value",
+   "args": [
+    "-y",
+    "-q",
+    "get-value",
+    "x\\.y.name"
+   ],
+   "вход": "\"x.y\":\n  \"name\": 3035\n\"alpha\": \"colon: here\"\n\"tail.\":\n  \"é\": 326\n  \"sp ace\": null\n  \"x.y\": null\n  \"name\":\n    - \"été\"\n    - 2.265\n    - \"back\\\\slash back\\\\slash\"\n",
+   "ждали": [
+    "3035\n",
+    0
+   ],
+   "вышло": [
+    "3035\n...\n",
+    0
+   ]
+  },
+  {
+   "id": "082",
+   "открытый": false,
+   "kind": "type/custom-tag-y",
+   "args": [
+    "-y",
+    "get-value",
+    "x"
+   ],
+   "вход": "x: !secret pw\n",
+   "ждали": [
+    "!secret pw\n",
+    0
+   ],
+   "вышло": [
+    "!secret 'pw'\n",
+    0
+   ]
+  },
+  {
+   "id": "157",
+   "открытый": false,
+   "kind": "rnd/get-value",
+   "args": [
+    "-y",
+    "get-value",
+    "gamma"
+   ],
+   "вход": "\"tail.\":\n    \"name\":\n        - null\n        - \"quote\\\"d\"\n        - \"[bracket]\"\n        - null\n    \"sp ace\":\n        \"sp ace\": true\n        \"k-1\": \"hash # no\"\n        \"name\": \"0042\"\n        \"x.y\": \"quote\\\"d\"\n    \"a\\\\.b\":\n        \"name\": \"{brace}\"\n        \"a\\\\.b\": \"γάμμα\"\n    \"k_2\": \"back\\\\slash [brac",
+   "ждали": [
+    "1.816\n",
+    0
+   ],
+   "вышло": [
+    "1.816\n...\n",
+    0
+   ]
+  },
+  {
+   "id": "244",
+   "открытый": false,
+   "kind": "rnd/get-value",
+   "args": [
+    "-y",
+    "get-value",
+    "0.0"
+   ],
+   "вход": "-\n    - \"beta\"\n    - \"[bracket]\"\n    - \"été\"\n",
+   "ждали": [
+    "beta\n",
+    0
+   ],
+   "вышло": [
+    "beta\n...\n",
+    0
+   ]
+  },
+  {
+   "id": "330",
+   "открытый": false,
+   "kind": "rnd/get-value",
+   "args": [
+    "-y",
+    "get-value",
+    "k-1",
+    "default233"
+   ],
+   "вход": "\"k-1\": 3.653\n\"sp ace\":\n    \"é\": \"dot.in.value\"\n    \"0x\":\n        - \"dot.in.value\"\n        - 4304\n        - null\n    \"sp ace\":\n        \"ключ\": \"first line\\nsecond line\"\n        \"k_2\": false\n    \"k_2\":\n        \"0x\": \"first line\\nsecond line\"\n        \"k-1\": -6.844\n        \"gamma\": \"colon: here\"\n\"name\":",
+   "ждали": [
+    "3.653\n",
+    0
+   ],
+   "вышло": [
+    "3.653\n...\n",
+    0
+   ]
+  },
+  {
+   "id": "163",
+   "открытый": false,
+   "kind": "rnd/get-value",
+   "args": [
+    "-y",
+    "get-value"
+   ],
+   "вход": "452\n",
+   "ждали": [
+    "452\n",
+    0
+   ],
+   "вышло": [
+    "452\n...\n",
+    0
+   ]
+  },
+  {
+   "id": "275",
+   "открытый": false,
+   "kind": "rnd/get-value",
+   "args": [
+    "-y",
+    "get-value",
+    "back\\\\slash.-3.-1"
+   ],
+   "вход": "\"back\\\\slash\":\n  -\n    \"k_2\": 1486\n  -\n    - null\n  -\n    - \"дельта [bracket]\"\n    - false\n    - \"first line\\nsecond line\"\n    - \"tab\\tx\"\n  -\n    - 2.246\n",
+   "ждали": [
+    "null\n",
+    0
+   ],
+   "вышло": [
+    "null\n...\n",
+    0
+   ]
+  },
+  {
+   "id": "060",
+   "открытый": false,
+   "kind": "multi/y-get-value",
+   "args": [
+    "-y",
+    "get-value",
+    "a"
+   ],
+   "вход": "a: 1\n---\na: 2\nitems: [1, 2]\n---\na: 3\n",
+   "ждали": [
+    "1\n---\n2\n---\n3\n",
+    0
+   ],
+   "вышло": [
+    "1\n...\n---\n2\n...\n---\n3\n...\n",
+    0
+   ]
+  },
+  {
+   "id": "208",
+   "открытый": false,
+   "kind": "rnd/keys",
+   "args": [
+    "-y",
+    "keys",
+    "x\\.y"
+   ],
+   "вход": "\"x.y\":\n    \"ключ\": \"quote\\\"d\"\n    \"tail.\":\n        - 1.949\n        - null\n        - \"tab\\tx\"\n",
+   "ждали": [
+    "\"\\u043A\\u043B\\u044E\\u0447\"\n\ntail.\n\n",
+    0
+   ],
+   "вышло": [
+    "\"\\u043A\\u043B\\u044E\\u0447\"\n\ntail.\n...\n\n",
+    0
+   ]
+  },
+  {
+   "id": "140",
+   "открытый": false,
+   "kind": "rnd/get-value",
+   "args": [
+    "-y",
+    "get-value",
+    "alpha"
+   ],
+   "вход": "\"gamma\":\n    \"back\\\\slash\": \"tab\\tx {brace}\"\n    \"beta\":\n        \"back\\\\slash\": \"γάμμα\"\n        \"é\": \"дельта\"\n        \"gamma\": \"yes-ish\"\n        \"delta\": 496\n    \"alpha\":\n        - null\n\"alpha\": null\n",
+   "ждали": [
+    "null\n",
+    0
+   ],
+   "вышло": [
+    "null\n...\n",
+    0
+   ]
+  },
+  {
+   "id": "345",
+   "открытый": false,
+   "kind": "rnd/get-value",
+   "args": [
+    "-y",
+    "get-value",
+    "nope248.x",
+    "dflt248"
+   ],
+   "вход": "\"é\":\n  \"alpha\": \"first line\\nsecond line\"\n  \"tail.\":\n    - \"été\"\n    - \"first line\\nsecond line\"\n  \"name\": \"{brace}\"\n  \"é\":\n    \"é\": \"yes-ish\"\n",
+   "ждали": [
+    "dflt248\n",
+    0
+   ],
+   "вышло": [
+    "dflt248\n...\n",
+    0
+   ]
+  },
+  {
+   "id": "161",
+   "открытый": false,
+   "kind": "rnd/get-values",
+   "args": [
+    "-y",
+    "-L",
+    "get-values",
+    "0x"
+   ],
+   "вход": "\"tail.\":\n    -\n        - \"x y\"\n        - -246\n    -\n        \"back\\\\slash\": 0.808\n\"alpha\": \"quote\\\"d\"\n\"name\":\n    \"tail.\": \"γάμμα\"\n    \"delta\":\n        \"0x\": \"dot.in.value\"\n        \"x.y\": \"yes-ish dot.in.value\"\n\"0x\":\n    -\n        \"alpha\": 632\n        \"sp ace\": \"beta {brace}\"\n    - \"[bracket] yes-ish",
+   "ждали": [
+    "alpha: 632\nsp ace: beta {brace}\n\n'[bracket] yes-ish'\n\ntrue\n\nback\\slash: 291\nbeta: 3.122\n\n",
+    0
+   ],
+   "вышло": [
+    "alpha: 632\nsp ace: beta {brace}\n\n'[bracket] yes-ish'\n\ntrue\n...\n\nback\\slash: 291\nbeta: 3.122\n\n",
+    0
+   ]
+  },
+  {
+   "id": "299",
+   "открытый": false,
+   "kind": "rnd/get-value",
+   "args": [
+    "-y",
+    "get-value",
+    "-1",
+    "default202"
+   ],
+   "вход": "-\n  -\n    - \"first line\\nsecond line\"\n    - \"colon: here\"\n    - false\n-\n  -\n    \"beta\": 577\n    \"é\": \"first line\\nsecond line\"\n    \"a\\\\.b\": 1805\n  -\n    \"x.y\": \"hash # no\"\n    \"k_2\": \"first line\\nsecond line\"\n    \"0x\": -5.675\n    \"gamma\": \"0042\"\n  - 1.266\n- \"alpha\"\n",
+   "ждали": [
+    "alpha\n",
+    0
+   ],
+   "вышло": [
+    "alpha\n...\n",
+    0
+   ]
+  },
+  {
+   "id": "909",
+   "открытый": false,
+   "kind": "общий/слова",
+   "args": [
+    "-y",
+    "get-value",
+    "lights"
+   ],
+   "вход": "lights: on\nalarm: \"off\"\nlevel: 5191\nvote: y\nsign: n\n",
+   "ждали": [
+    "true\n",
+    0
+   ],
+   "вышло": [
+    "true\n...\n",
+    0
+   ]
+  },
+  {
+   "id": "911",
+   "открытый": false,
+   "kind": "общий/числа",
+   "args": [
+    "-y",
+    "get-value",
+    "api.umask"
+   ],
+   "вход": "api:\n  umask: 022\n  size: 0o17\n  rate: 1.5\n",
+   "ждали": [
+    "18\n",
+    0
+   ],
+   "вышло": [
+    "18\n...\n",
+    0
+   ]
+  },
+  {
+   "id": "919",
+   "открытый": false,
+   "kind": "общий/повтор",
+   "args": [
+    "-y",
+    "get-value",
+    "id"
+   ],
+   "вход": "{\"id\": 6463, \"tag\": \"x\", \"id\": 4118}\n",
+   "ждали": [
+    "4118\n",
+    0
+   ],
+   "вышло": [
+    "4118\n...\n",
+    0
+   ]
+  },
+  {
+   "id": "921",
+   "открытый": false,
+   "kind": "общий/метки",
+   "args": [
+    "-y",
+    "get-value",
+    "api"
+   ],
+   "вход": "api: !include mail.yaml\nlevel: 1845\n",
+   "ждали": [
+    "!include mail.yaml\n",
+    0
+   ],
+   "вышло": [
+    "!include 'mail.yaml'\n",
+    0
+   ]
+  },
+  {
+   "id": "943",
+   "открытый": false,
+   "kind": "общий/длинное",
+   "args": [
+    "-y",
+    "get-value",
+    "note"
+   ],
+   "вход": "note: \"This service was moved to the new cluster in spring and the old address keeps working until the end of the year. This service was moved to the new cluster in spring and the old address keeps working until the end of the year.\"\nend: 98\n",
+   "ждали": [
+    "This service was moved to the new cluster in spring and the old address keeps working\n  until the end of the year. This service was moved to the new cluster in spring and\n  the old address keeps working until the end of the year.\n",
+    0
+   ],
+   "вышло": [
+    "This service was moved to the new cluster in spring and the old address keeps working\n  until the end of the year. This service was moved to the new cluster in spring and\n  the old address keeps working until the end of the year.\n...\n",
+    0
+   ]
+  },
+  {
+   "id": "944",
+   "открытый": false,
+   "kind": "общий/длинное",
+   "args": [
+    "-y",
+    "get-value",
+    "key"
+   ],
+   "вход": "key: hj8qcwt579uqcq4yhfgweb4krncx4qufxpk7jxjv4rzht4zxph5e9gftexck9uhrgabm369af2n3nmswfey4ku3jhqt2h75juqpfsq4d4id4xn\nweb: 2778\n",
+   "ждали": [
+    "hj8qcwt579uqcq4yhfgweb4krncx4qufxpk7jxjv4rzht4zxph5e9gftexck9uhrgabm369af2n3nmswfey4ku3jhqt2h75juqpfsq4d4id4xn\n",
+    0
+   ],
+   "вышло": [
+    "hj8qcwt579uqcq4yhfgweb4krncx4qufxpk7jxjv4rzht4zxph5e9gftexck9uhrgabm369af2n3nmswfey4ku3jhqt2h75juqpfsq4d4id4xn\n...\n",
+    0
+   ]
+  },
+  {
+   "id": "948",
+   "открытый": false,
+   "kind": "общий/обычное",
+   "args": [
+    "-y",
+    "get-value",
+    "second.d"
+   ],
+   "вход": "first: {a: 1, b: [x, y]}\nsecond:\n  c: -7\n  d: 0.25\n",
+   "ждали": [
+    "0.25\n",
+    0
+   ],
+   "вышло": [
+    "0.25\n...\n",
+    0
+   ]
+  }
+ ],
+ "exact cfn-flip": [],
+ "exact remarshal": [],
+ "exact yamale": []
+}
