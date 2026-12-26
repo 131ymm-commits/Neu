@@ -4,7 +4,7 @@
 # одновременно идёт не больше четырёх (у них 12 ядер и 32 ГБ, здесь 4 и 16), и собираем до первой полной ступени, а не до пятой.
 set -euo pipefail
 T0=$(date +%s); say() { echo "[$(($(date +%s) - T0)) с] $*"; }
-rustup toolchain install nightly-2026-08-15 --profile minimal --target x86_64-unknown-linux-musl > /dev/null 2>&1
+rustup toolchain install nightly-2026-08-15 --profile minimal --target x86_64-unknown-linux-musl > /tmp/rustup.log 2>&1 || { tail -5 /tmp/rustup.log; exit 1; }
 cd /rattle/rattle
 source bootstrap/steps.sh
 export ANTT_CACHE_DIR=$PWD/build/stage1/antt-cache
@@ -26,10 +26,9 @@ compile() {
     n=$((n + 1))
   done
   say "  договоры и устройство кусков готовы: $n"
-  [ "${4:-object}" = object ] || { for crate in $all; do source_step "$1" "$2" "$crate" "$4"; done; return; }
   for crate in $all; do
     while [ "$(jobs -rp | wc -l)" -ge "${JOBS:-4}" ]; do wait -n; done
-    source_step "$1" "$2" "$crate" object &
+    source_step "$1" "$2" "$crate" "${4:-object}" &
   done
   while [ "$(jobs -rp | wc -l)" -gt 0 ]; do wait -n; done
 }
