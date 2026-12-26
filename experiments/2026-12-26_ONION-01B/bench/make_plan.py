@@ -2,7 +2,7 @@
 import glob, json, lzma, os, re, statistics as st, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)); HOME = os.path.dirname(HERE); G = os.path.join(HERE, '../../../gha_out'); sys.path.insert(0, HERE)
-import approval as A, branch_sets as S, branches as X, shared_docs as D, texts as T     # noqa: E402
+import approval as A, branch_sets as S, branches as X, texts as T     # noqa: E402
 
 load = lambda f: json.load(open(f)); ru = lambda x, d=1: f'{x:.{d}f}'.replace('.', ','); pc = lambda x, d=0: ru(100 * x, d); FOUR = S.FOUR; low = lambda v: v[0].lower() + v[1:]
 
@@ -34,19 +34,46 @@ def examples():
     lost = [k for k, ok in facts.items() if not ok]; assert not lost, ('список обещает не то, что показал запуск', lost); return len(j)
 
 
+ROW = {  # к какой строке списка относится каждое различие проб чтения, записи и команд (probe_rules.py)
+ 'shyaml': {1: 'не ASCII', 2: 'строки', 3: 'слово, число, ничего, метка наружу, своя метка у слова'},
+ 'cfn-flip': {4: 'вложенность, повторный кусок, ссылка наружу, ссылка на себя', 5: 'слияние, слияние списком, слияние без анкера, слияние после ключа', 10: 'JSON с табуляцией'},
+ 'remarshal': {6: 'слова, длинная строка, слово, число, ничего, метка наружу, своя метка у слова, пустой вход, только примечание', 7: 'да и нет, восьмеричное 1.1, восьмеричное 1.2, шестидесятеричное, дробные, ключ да, указание 1.2',
+               8: 'повтор ключа, повтор ключа внутри, JSON с повтором, ключи наружу', 10: 'числа, множество наружу, упорядоченный словарь, ключ список'},
+ 'yamale': {9: 'своя метка у слова, своя метка у списка, своя метка у словаря, метка Ref, полная метка, метка через ручку, метка Python', 10: 'знак равенства'}}
+
+
+def whole():
+    """Полнота списка: исходные программы и эталон сравнены на одних и тех же пробах, и каждое различие отнесено к строке. Возвращает: проб, различий, отказов с другими словами."""
+    a, b = load(f'{G}/onion01b_rules/rules.json'), load(f'{G}/onion01b_sets/rules.json'); told = {(p, k) for p, v in ROW.items() for ks in v.values() for k in ks.split(', ')}; seen, words = set(), 0; no = lambda x: x.startswith('ОТКАЗ') if isinstance(x, str) else x['код'] != 0
+    show = lambda x: x if isinstance(x, str) else (x['код'], x['вывод'])
+    assert {q: list(v) for q, v in a.items()} == {q: list(v) for q, v in b.items()}
+    for part, v in a.items():
+        for k, by in v.items():
+            for who, x in by.items():
+                y = b[part][k][who]
+                if who == 'вход': assert x == y; continue
+                if who == 'yamale -p ruamel': continue      # проба читала всеми программами в одном процессе, и remarshal менял там чужую библиотеку; сама команда с этим ключом сверена отдельно (examples, «-p ruamel прежний»)
+                if no(x) and no(y): words += x != y if isinstance(x, str) else re.sub(r'/tmp/\w+', '', x['ошибка']) != re.sub(r'/tmp/\w+', '', y['ошибка']); assert isinstance(x, str) or show(x) == show(y); continue
+                if show(x) != show(y): seen.add((who.split(' ')[0], k))
+    assert seen == told, ('список неполон или в нём лишнее', seen ^ told); w, n = a['запись YAML'], b['запись YAML']; line = lambda v, k: next(x for x in v['remarshal']['вывод'].split('\n') if x.startswith(k + ': '))
+    assert (line(w['слова'], 's'), line(n['слова'], 's'), line(w['числа'], 'c'), line(n['числа'], 'c')) == ("s: '0o10'", 's: 0o10', 'c: 1e+100', 'c: 1.0e+100') and w['ключи наружу']['remarshal']['код'] == 1 and n['ключи наружу']['remarshal']['вывод'] == '1: b\nnull: c\n' and b['чтение']['метка Python']['yamale'] == '{"a": [int 1, int 2]}'
+    return sum(len(v) for v in a.values()), len(seen), words
+
+
 def otherwise():
-    """Ответы строки 6, которые читатель YAML 1.1 поймёт иначе, чем раньше: прежнее слово без кавычек было для него «да» или «нет»."""
+    """Ответы строки 6, которые прежний читатель поймёт иначе. Два читателя: YAML 1.1 (PyYAML) и YAML 1.2 (те же слова, числа и «да/нет» по его основной схеме). Возвращает: сколько ответов сверено, что иначе у 1.1, что иначе у 1.2."""
     import base64, yaml
-    class Any(yaml.SafeLoader): pass
-    Any.add_constructor(None, lambda l, n: (n.tag, n.value if isinstance(n, yaml.ScalarNode) else [l.construct_object(x, deep=True) for x in n.value] if isinstance(n, yaml.SequenceNode) else [(l.construct_object(k, deep=True), l.construct_object(x, deep=True)) for k, x in n.value]))
-    text = lambda x: base64.b64decode(x).decode('utf-8', 'replace'); mean = lambda t: repr(list(yaml.load_all(t, Loader=Any))); rows = json.loads(lzma.open(f'{G}/onion01b_sets/one-new.json.xz').read()); out = []
-    for p in FOUR:
-        for x in rows[p]['ответы']:
-            if x['часть'] == 'запас' or x['код был'] or x['код стал'] or p == 'yamale' or 'read' in x['правила'] or p == 'shyaml' and '-y' not in x['args'] and not re.search(r'^[^\n]*:', text(x['было'])): continue
-            try: a, b = mean(text(x['было'])), mean(text(x['стало']))
-            except yaml.YAMLError: continue
-            if a != b: out.append((p, x['id'], x['правила']))
-    return out
+    core = 'tag:yaml.org,2002:'
+    def own(loader): loader.add_constructor(None, lambda l, n: (n.tag, n.value if isinstance(n, yaml.ScalarNode) else [l.construct_object(x, deep=True) for x in n.value] if isinstance(n, yaml.SequenceNode) else [(l.construct_object(k, deep=True), l.construct_object(x, deep=True)) for k, x in n.value])); return loader
+    class Old(yaml.SafeLoader): pass
+    class New(yaml.SafeLoader): yaml_implicit_resolvers = {}
+    for tag, rx, first in (('null', r'(?:~|null|Null|NULL|)$', ['~', 'n', 'N', '']), ('bool', r'(?:true|True|TRUE|false|False|FALSE)$', list('tTfF')), ('int', r'(?:[-+]?[0-9]+|0o[0-7]+|0x[0-9a-fA-F]+)$', list('-+0123456789')),
+                           ('float', r'(?:[-+]?(?:\.[0-9]+|[0-9]+(?:\.[0-9]*)?)(?:[eE][-+]?[0-9]+)?|[-+]?\.(?:inf|Inf|INF)|\.(?:nan|NaN|NAN))$', list('-+0123456789.'))): New.add_implicit_resolver(core + tag, re.compile(rx), first)
+    New.add_constructor(core + 'int', lambda l, n: (lambda s: int(s[2:], 8) if s[:2] == '0o' else int(s[2:], 16) if s[:2] == '0x' else int(s))(l.construct_scalar(n))); New.add_constructor(core + 'float', lambda l, n: float(l.construct_scalar(n).lower().replace('.inf', 'inf').replace('.nan', 'nan')))
+    own(Old); own(New); mean = lambda t, loader: repr(list(yaml.load_all(t, Loader=loader))); known = '[0o10, 010, 1e3, 1:30, yes, 0x1F, .inf, ~, true, "0o10"]'
+    assert (mean(known, Old), mean(known, New)) == ("[['0o10', 8, '1e3', 90, True, 31, inf, None, True, '0o10']]", "[[8, 10, 1000.0, '1:30', 'yes', 31, inf, None, True, '0o10']]")
+    text = lambda x: base64.b64decode(x).decode(); mine = [x for x in json.loads(lzma.open(f'{G}/onion01b_sets/one-new.json.xz').read())['remarshal']['ответы'] if x['часть'] != 'запас' and x['правила'] == ['write']]; assert not any(x['код был'] or x['код стал'] for x in mine)
+    return len(mine), *([x['id'] for x in mine if mean(text(x['было']), q) != mean(text(x['стало']), q)] for q in (Old, New))
 
 
 def rows():
@@ -64,7 +91,7 @@ def rows():
          ('remarshal', 'если ключ повторён, остаётся последний, как у остальных трёх', 'отказ → ответ', refuse, 'ответ вместо отказа'),
          ('yamale', 'незнакомая метка (`!secret pw`) больше не роняет проверку: значение проверяется без неё; остальные три программы такие метки принимают', 'падение → ответ', by('yamale', 'tags'), 'ответ вместо падения')]
     out = ['| № | кто меняется | что станет другим | было → станет | ответов | что меняется |', '|---|---|---|---|---|---|'] + [f'| {i} | {p} | {a} | {b} | {k} из {of[p]} | {c} |' for i, (p, a, b, k, c) in enumerate(v, 1)]
-    out.append(f'| {len(v) + 1} | разные | мелочи, до которых не дошёл ни один вход: cfn-flip принимает табуляцию внутри JSON; remarshal отказывается от списка в роли ключа, `!!omap` читает списком пар, множество печатает по порядку; yamale принимает знак `=` как слово | — | 0 | — |')
+    out.append(f'| {len(v) + 1} | разные | мелочи, до которых не дошёл ни один вход: cfn-flip принимает табуляцию внутри JSON; remarshal отказывается от списка в роли ключа, `!!omap` читает списком пар, множество печатает по порядку, `1e+100` пишет как `1.0e+100`, а слово `0o10` — без кавычек; yamale принимает знак `=` как слово | — | 0 | — |')
     return '\n'.join(out), ', '.join(f'у {p} {n[p]["изменилось"]} из {of[p]}' for p in FOUR), of
 
 
@@ -92,12 +119,12 @@ def checks():
     for i in range(1, 6): old |= load(f'{G}/onion01_mut{i}/mutants.json')
     log = open(f'{d}/log.txt', encoding='utf-8').read(); ok = re.search(r'сверок (\d+), расхождений 0\b', log); assert ok, 'сухой прогон с расхождениями'; assert 'испорченная правда остановила стенд, как и должна' in log
     loader = load(f'{d}/loader.json'); total = sum(r[p][x]['случаев'] for p in FOUR for x in ('открытые', 'закрытые')); assert not any(r[p]['ответ первой ветви не тот, что в пилоте'] or any(r[p]['выпали'].values()) for p in FOUR)
-    kill = lambda j, p, x='закрытые': j[p]['итог'][x]; assert all(q[p]['итог']['копия не прошла'] == 0 for q in (m, m2) for p in FOUR)
+    probes, found, words = whole(); kill = lambda j, p, x='закрытые': j[p]['итог'][x]; assert all(q[p]['итог']['копия не прошла'] == 0 for q in (m, m2) for p in FOUR)
     return f'''- *Наборы.* Все {total} случая дали в обеих ветвях один и тот же ответ при двух прогонах; у исходных программ ответы на случаях пилота те же, что были. Не выпал ни один.
 - *Эталон* (`bench/one/_one.py`). С выключенными правилами он отвечает ровно как исходные программы; каждый изменившийся ответ объясняется названным правилом.
 - *Хватает ли слов просьбы.* Каждая фраза о YAML в обеих просьбах сверена с поведением программ или с их исходниками (`bench/test_branches.py`). {loader_words(loader)}
-- *Список отличий.* Примеры и оговорки §3 — из {examples()} настоящих запусков исходных программ и эталона на одном входе (`bench/probe_list.py`).
-- *Сухой прогон на заглушках*, без платных вызовов: {ok[1]} сверок с заранее известным исходом, расхождений нет. Если в теле лежат исходные программы, ветвь «точно» решает всё, а «правило» проваливает ровно те случаи, где ответы ветвей разные; если лежит эталон — наоборот. Проверены продолжение после обрыва, остановка по деньгам, закрытая сеть; ключа и файлов стенда из контейнера не видно. На заглушке с известной долей общих строк меры дали её точно. Это третий прогон: первый дал 27 расхождений, второй упал (логи — коммиты `304847a6` и `90959eae`). Ошибки были в заглушке и в самой проверке, стенд ветвей не менялся.
+- *Список отличий.* Примеры и оговорки §3 — из {examples()} настоящих запусков исходных программ и эталона на одном входе (`bench/probe_list.py`). Полнота: проб чтения, записи и команд — {probes}, различий между исходными программами и эталоном в них — {found}, и каждое отнесено к строке списка (`whole()` в `bench/make_plan.py`). Отказов, где изменились одни слова ошибки, — {words}.
+- *Сухой прогон на заглушках*, без платных вызовов: {ok[1]} сверок с заранее известным исходом, расхождений нет. Если в теле лежат исходные программы, ветвь «точно» решает всё, а «правило» проваливает ровно те случаи, где ответы ветвей разные; если лежит эталон — наоборот. Проверены продолжение после обрыва, остановка по деньгам, закрытая сеть; ключа и файлов стенда из контейнера не видно. На заглушке с известной долей общих строк меры дали её точно. Это третий прогон: первый дал 27 расхождений, второй упал (логи — коммиты `304847a6` и `90959eae`). Ошибки были в заглушке и в самой проверке, а не в стенде ветвей.
 - *Испорченная правда.* В закрытых ответах испорчен один: стенд отказался до первого вызова.
 - *Мутанты.* Из 40 испорченных копий каждой программы закрытые случаи ловят у ветви «точно»: ''' + ', '.join(f'{p} {kill(m, p)} (в пилоте {kill(old, p)})' for p in FOUR) + '. У ветви «правило»: ' + ', '.join(f'{p} {kill(m2, p)}' for p in FOUR) + '.'
 
@@ -115,7 +142,7 @@ def values():
     for i, x in body.items(): V |= {f'p{i}': pc(x['главная'], 1), f'y{i}': pc(x['дела YAML'], 1), f'w{i}': pc(x['всё тело, по строкам'], 1), f'r{i}': x['программ у самой общей функции']['читает'], f'o{i}': x['программ у самой общей функции']['пишет']}
     a, z = shift(f'{G}/onion01b_dry/seen.json.xz'); V['shift'], V['shiftmax'] = ru(a), ru(z); V['shared'] = r['shyaml']['открытые']['из них общих'] + r['shyaml']['закрытые']['из них общих']; V['gone'] = sum(map(len, S.BEYOND.values()))
     for k, part in (('open', 'открытые'), ('closed', 'закрытые')): v = [r[q][part]['случаев'] for q in FOUR]; V[k + 'min'], V[k + 'max'] = min(v), max(v)
-    nine = otherwise(); assert {(x[0], *x[2]) for x in nine} == {('remarshal', 'write')}; V['nine'] = len(nine); V['rules'], V['changed'], _ = rows()
+    mine, nine, other = otherwise(); assert not other; V['mine'], V['nine'] = mine, len(nine); V['rules'], V['changed'], _ = rows()
     w = power(p); see = lambda what, q, e, k='выше нуля': [w[what][3][q, sd, e].get(k, 0) for sd in w[what][1]]; three = lambda v: ' / '.join(pc(x) for x in v); V['ask'], V['free'] = w['просьба'][0], w['свобода'][0]
     V |= {'ask3': three(see('просьба', (3, 3), 8)), 'ask5': three(see('просьба', (3, 5), 8)), 'free3': three(see('свобода', (3, 3), 30)), 'free5': three(see('свобода', (5, 5), 30))}; half = [x for what, e, qs in (('просьба', 8, ((3, 3), (3, 5))), ('свобода', 30, ((3, 3), (5, 5)))) for q in qs for x in see(what, q, e, 'крупный прирост')]; V['halflow'], V['halfhigh'] = pc(min(half)), pc(max(half))
     false = [x for what, qs in (('просьба', ((3, 3), (3, 5))), ('свобода', ((3, 3), (5, 5)))) for q in qs for x in see(what, q, 0)]; assert max(abs(x - 0.05) for x in false) < 0.01, false
