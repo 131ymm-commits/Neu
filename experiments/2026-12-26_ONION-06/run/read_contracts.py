@@ -1,6 +1,6 @@
 """Чтение чистого прогона по правилам PLAN.md (дополнение «договоры доказывает сам Rattle»).
 Запуск: python3 -B run/read_contracts.py ПАПКА — берёт записи run/contracts.sh, пишет ПАПКА/contracts.json и печатает его."""
-import json, re, sys
+import json, re, subprocess, sys
 from pathlib import Path
 
 PROOF = {"RattleContracts": "договоры", "RattleTheorem": "теорема", "RattleTyping": "типы", "RattleVerdict": "вердикт"}
@@ -32,6 +32,19 @@ def refusal(folder, name):
         elif function and (found := re.match(r"\s+goal ([^ ,:]+)(?:, line \d+)? : (.*)", line)):
             named[function].append(f"{found[1]}: {found[2]}")
     return {function: goals for function, goals in named.items() if goals}
+
+def hopeless(goal):
+    """Цель «число меньше самого себя»: за круг в цикле ничего не меняется, и никакая мера не докажет, что он кончится."""
+    body = goal.split(": ", 1)[-1]; half = (len(body) - 3) // 2
+    return body[half:half + 3] == " < " and body[:half] == body[half + 3:]
+
+def text_of(folder, path):
+    """Текст, который собирал прогон: из коммита, названного в его журнале. У репетиции журнала нет — тогда из рабочей папки."""
+    here = Path(__file__).resolve().parent.parent
+    log = (folder / "log.txt").read_text(encoding="utf-8", errors="replace") if (folder / "log.txt").exists() else ""
+    if commits := re.findall(r"^тексты: коммит ([0-9a-f]{40})$", log, re.M):
+        return subprocess.run(["git", "-C", str(here), "show", f"{commits[-1]}:./{path}"], capture_output=True, text=True, check=True).stdout
+    return (here / path).read_text(encoding="utf-8")
 
 def read(folder):
     built = {name: {"код": int(code), "секунд": int(seconds)} for name, code, seconds, _ in rows(folder / "contracts.tsv")}
@@ -70,12 +83,13 @@ def read(folder):
     in_rust = [*(NUMBERS if clones else []), *(NAMES if proved("dialect", ["//neu/clones_rust:clones_rust"]) and no_axioms else [])]
     in_own = NAMES if clones else []
     # вторая половина договора: порченая u32_at обязана получить отказ именно за это — среди целей есть «когда ей можно
-    # падать» или «цикл убывает», — а без строки #![total] пройти
-    halves = {word: {"отвергнута": refused(name) and any(reason in goal for goal in refusal(folder, name).get("numbers-light-u32_at", [])),
+    # падать» или невыполнимая «цикл убывает» (без меры отвергнут и безвредный цикл), — а без строки #![total] пройти
+    halves = {word: {"отвергнута": refused(name) and any(reason(goal) for goal in refusal(folder, name).get("numbers-light-u32_at", [])),
                      "без #![total] прошла": proved(f"{name}_half", [f"//neu/clones_{name}_half:clones"]),
-                     "что назвал отказ": refusal(folder, name)} for word, name, reason in [("падает", "falls", "-panics_only_if"), ("зависает", "spins", "-smaller: ")]}
-    here = Path(__file__).resolve().parent.parent
-    asks_total = all("#![total]" in (here / path).read_text(encoding="utf-8").splitlines() for path in ["clones/src/lib.rt", "programs/texts/src/main.rt"])
+                     "что назвал отказ": refusal(folder, name)}
+              for word, name, reason in [("падает", "falls", lambda goal: "-panics_only_if" in goal), ("зависает", "spins", lambda goal: "-smaller: " in goal and hopeless(goal))]}
+    asks_total = all("#![total]" in text_of(folder, path).splitlines() for path in ["clones/src/lib.rt", "programs/texts/src/main.rt"])
+    chimera = clones and proved("texts", [program("texts")], ["texts"]) and answers.get(("texts", "texts"), {}).get("ответ") == 47
     return {
         "сборки": built,
         "ответы": {f"{name}/{p}": it for (name, p), it in answers.items()},
@@ -92,8 +106,8 @@ def read(folder):
         "4. что назвал отказ": refusal(folder, "clones"),
         "4. † дословно в исходниках клонов": f"{sum(': дословно' in line for line, *_ in rows(folder / 'source.txt'))} из 5",
         "4. † контроль: на диалекте Rust имена отвергнуты": caught["dialect"] and set(NAMES) <= set(broken["dialect"]["цели"]),
-        "4. † программа texts доказана и отвечает 47": clones and proved("texts", [program("texts")], ["texts"]) and answers.get(("texts", "texts"), {}).get("ответ") == 47,
-        "4. † договор полный: не падает и заканчивается": clones and asks_total and all(it["отвергнута"] for it in halves.values()),
+        "4. † программа texts доказана и отвечает 47": chimera,
+        "4. † договор полный: не падает и заканчивается": chimera and asks_total and all(it["отвергнута"] and it["без #![total] прошла"] for it in halves.values()),
         "4. † контроль полного договора": halves,
         "секунд всего": sum(it["секунд"] for it in built.values()),
     }
