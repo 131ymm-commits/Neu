@@ -1,0 +1,24 @@
+=== dev //neu/clones:clones  — код 1, 3 с
+
+Target //neu/clones:clones.dev up-to-date:
+  bazel-bin/neu/clones/clones.dev
+error: list a hypothesis at its arguments, write the step by hand, or call `grind`; two terms differ in what may be proofs, so list a lemma that says those proofs' type is a proposition, as `le_prop` does of `≤`
+  --> neu/clones/proofs/Lib.antt:68:33
+   |
+68 |                       | inl _ ↦ grind_qf
+   |                                 ^^^^^^^^
+      `grind_qf` finds no proof, but the goal may hold: it decides only first-order, simply typed facts and goals, and leaves a slow value far down in a list unread. Outside that: `record {this-call : ThisCall; target : Target; target-width : Equal {𝓁} (Natural {𝓁}) (address_space target) (2 ^ usize_bits); wide_words : record {pointer_size : Equal {𝓁} PointerSize target.pointer_size bits64;
+        address_space : Equal {𝓁} (Natural {𝓁}) (address_space target) (2 ^ 64)}; is_ascii_alphanumeric : record {result : Bool; ensures : char-ascii-impl-u8-is_ascii_alphanumeric-…`
+      `record {if-contains : record {is : Equal {𝓁} Bool known.contains.result true}; bytes : record {result : str-chars-Bytes-Value; ensures : record {value : str-chars-impl-RefStr-a-bytes-ensures-as-written {𝓁} record {} known.this-call known.args.id result}}; borrow-all : record {new : str-chars-Bytes-Value}; all : record {result : Bool; ensures : record {value :
+        iter-iterator-Iterator-all-ensur…`
+      `Target`, and more: 15. By the other facts alone, the goal fails, where it asks for `allowed x ≡ off.all.result`, at `off.all.result` = `false`, `allowed x` = `true`, `x` = `45`, `compare 97 x` = `gt`, `leb 97 x` = `false`, `compare x 122` = `lt`, `leb x 122` = `true`, `is_ascii_lowercase x` = `false`, `compare 65 x` = `gt`, `leb 65 x` = `false`, `compare x 90` = `lt`, `leb x 90` = `true`,
+        and 53 more terms
+      `g` is not in scope here, so what is shown does not paste back as it stands: the text binds it as `_`, at 66:94; write a name there first
+      this tactic doesn't see an argument bound as `_`. If it's a hypothesis that the goal needs, name it
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+      (to paste this, add: from Prim.Native.Nat use compare, gt, lt, ◌^◌; from Rattle.core.contracts use str-chars-impl-RefStr-a-bytes-ensures-as-written; from Rattle.core.crate.declarations use str-chars-Bytes-Value; from Rattle.core.specs.Text.Char use is_ascii_lowercase; from RattleDescriptions.Calls use ThisCall; from RattleGenerated.Prelude use Bool, false, leb, true, usize_bits; from
+        RattleLanguage.Target use PointerSize, Target, address_space, bits64; from RattleTyping.Proofs.Citations use Equal, Natural)
+
+found 1 error
+
+круг 06 закончен в 16:58:24 UTC
