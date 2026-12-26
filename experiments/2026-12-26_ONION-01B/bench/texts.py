@@ -55,8 +55,32 @@ def owner(path):
     return next(p for p, v in WHERE.items() if any(path == b or path.startswith(b + '/') for b in v.values()))
 
 
+def changes(hist):
+    """Перемены по наборам в порядке программ и времени: [{id, программа, запись истории}]. Рождение не входит. Номера двух наборов не пересекаются."""
+    out = {}
+    for (g, v), base in zip(JOBS['кому нужно'].items(), (0, 500)): rows = [(p, r) for p in v['программы'] for r in json.loads(lzma.open(f'{hist}/{p}.json.xz').read())['перемены'] if not r['рождение']]; out[g] = [{'id': f'C{base + i:03d}', 'программа': p, **r} for i, (p, r) in enumerate(rows, 1)]
+    return out
+
+
+def show(x, cap=120):
+    """Запись списка: сообщение и строки правки. Длинная правка показана частями: каждому файлу - доля места по его длине, не меньше восьми строк."""
+    total = sum(len(f['строки']) for f in x['файлы']); head = f'=== {x["id"]} | {x["когда"]} | +{x["плюс"]} -{x["минус"]} | {", ".join(f["файл"] for f in x["файлы"])} | {"; ".join(x["функции"])}'; rows = [x['сообщение'] or '(no message)']
+    for f in x['файлы']:
+        k = len(f['строки']) if total <= cap else min(len(f['строки']), max(8, round(cap * len(f['строки']) / total)))
+        rows += ([f'--- {f["файл"]} +{f["плюс"]} -{f["минус"]}'] if len(x['файлы']) > 1 else []) + [l[:160] for l in f['строки'][:k]] + ([f'... {f["плюс"] + f["минус"] - k} more lines'] if f['плюс'] + f['минус'] > k else [])
+    return head + '\n' + '\n'.join(rows)
+
+
 def main():
     what, out, *rest = sys.argv[1:]; os.makedirs(out, exist_ok=True)
+    if what == 'перемены':
+        index = {}
+        for g, v in changes(rest[0]).items():
+            t = [show(x) for x in v]; third = sum(map(len, t)) / 3; parts = [[], [], []]; n = 0
+            for x in t: parts[min(2, int(n // third))].append(x); n += len(x)
+            for i, q in enumerate(parts, 1): open(f'{out}/{"yaml" if g == "yaml" else "mixed"}-{i}.txt', 'w').write('\n\n'.join(q) + '\n'); print(g, i, 'перемен', len(q), 'знаков', sum(map(len, q)))
+            index |= {x['id']: [g, x['программа'], x['n'], x['коммит'], x['плюс'], x['минус']] for x in v}
+        json.dump(index, open(f'{out}/index.json', 'w'), ensure_ascii=False)
     if what == 'функции':
         for k, (g, v) in shelf().items():
             open(f'{out}/{k}.txt', 'w').write('\n\n'.join(f'=== {x["id"]} | {x["файл"]} | {x["имя"]} | {x["строк"]} lines\n{x["текст"]}' for x in v) + '\n'); print(k, 'функций', len(v), 'строк', sum(x['строк'] for x in v), 'знаков', sum(len(x['текст']) for x in v))

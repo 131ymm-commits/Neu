@@ -132,7 +132,7 @@ def main(out, labels, trace):
     tr = json.loads(lzma.open(trace).read()); lab = lambda n: {r: json.load(open(f'{labels}/{r}/{n}.json')) for r in 'AB'}; keys = json.load(open(os.path.join(PILOT, 'review', 'by_hand.json')))['разбор ключей без argparse']; was = json.load(open(os.path.join(T.G, 'onion01_after', 'after.json')))['мера 1 без разбора ключей']
     res = {'тела': {}, 'исходные': {}}
     for n, (g, order, files) in T.bodies().items():
-        who, s, k = n.split('-'); full = {'haiku': 'claude-haiku-5-5', 'sonnet': 'claude-sonnet-5-6'}[who]; res['тела'][n] = b = body(n, g, order, files, lab(n), tr['тела'][f'{full} {s}-{k}-4'], keys.get(f'{full} {g} {k[1:]}', []))
+        who, s, k = n.split('-'); full = {'haiku': 'claude-haiku-5-5', 'sonnet': 'claude-sonnet-5-6'}[who]; res['тела'][n] = b = body(n, g, order, files, lab(n), tr['тела'][f'{full} {s}-{k}'], keys.get(f'{full} {g} {k[1:]}', []))
         old = was[f'{full} {g} {k[1:]}']; assert (old['строк'], round(old['мера 1'], 9)) == (b['строк общей библиотеки без разбора ключей'], round(b['есть сейчас, мера 1'], 9)), (n, old, b['строк общей библиотеки без разбора ключей'], b['есть сейчас, мера 1'])
     for g, v in T.JOBS['кому нужно'].items(): files = {k: x for p in v['программы'] for k, x in T.original(p).items()}; res['исходные'][g] = origins(g, files, lab('originals-' + ('yaml' if g == 'yaml' else 'mixed')), tr['исходные'])
     res['правило'] = rule(res['тела']); json.dump(res, open(out, 'w'), ensure_ascii=False, indent=1); pc = lambda x: f'{100 * x:.1f}'
