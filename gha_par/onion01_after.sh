@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ONION-01, пилот: счёты, придуманные после данных (bench/after.py; запуск 3: на что опираются переходники), и разбор провалов руками (review/by_hand.json), сверенный с записями. Вызовов модели нет, ключ не нужен.
+# ONION-01, пилот: счёты, придуманные после данных (bench/after.py; запуск 4: чужие библиотеки программ и тел), и разбор провалов руками (review/by_hand.json), сверенный с записями. Вызовов модели нет, ключ не нужен.
 set -euo pipefail
 OUT="$(realpath "$1")"; unset ANTHROPIC_API_KEY
 source experiments/2026-12-25_ONION-01/jobs/head.sh

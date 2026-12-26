@@ -22,4 +22,6 @@ eq([A.silent(w, 'usage: x [-p] --indent N, int()') for w in ('-p', '--indent', '
 eq(round(A.slope([(1, 2 * math.e ** .1), (2, 2 * math.e ** .2), (4, 2 * math.e ** .4)]), 9), .1, 'наклон логарифма')
 run = lambda *shots: {'снимки': [{'файлы': f, 'открытые': o, 'закрытые': c} for f, o, c in shots]}
 eq(A.first([(run(({}, [0, 0], [0, 0]), ({'m': ''}, [1, 0], [1, 1])), 'm'), (run(({'m': ''}, [1, 1], [1, 0]),), 'm')]), {'прогонов': 2, 'первая проверка без кода': 1, 'открытые': .75, 'закрытые': .75, 'все открытые сразу': 1, 'с написанным кодом': 2}, 'первая проверка написанного кода')
+eq(A.foreign({'a.py': 'import json, yaml.nodes\nfrom ruamel.yaml import YAML\nfrom . import x\nfrom common.io import y\n', 'b.py': 'import common.cli\n'}, {'common'}), ['ruamel', 'yaml'], 'чужие библиотеки: без стандартных, своих и относительных')
+eq([bool(A.original(q)) for v in A.SETS.values() for q in v], [True] * 8, 'тексты всех исходных программ нашлись')
 print('проверок пройдено:', n)

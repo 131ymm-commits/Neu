@@ -7,6 +7,7 @@
 5. Место в цепочке: дешевле ли переваривать программу, когда тело уже больше. Каждая программа стояла на трёх разных местах из четырёх; у программы берётся наклон логарифма (строк, цены) по месту, интервал Стьюдента - по программам.
 6. Цена тела к цене тех же четырёх программ, написанных с нуля по справке (по одному прогону на программу).
 7. Переходники: берут ли они модули исходных программ в свой процесс, зовут ли команды отдельным процессом, подменяют ли на лету метод или имя чужого модуля (присваивание в него; разбор - ast).
+8. Чужие библиотеки: что берут исходные программы и что осталось в готовых телах (имена из import, которых нет ни в стандартной библиотеке, ни среди своих).
 Запуск: python3 after.py ВЫХОД.json НАБОРЫ ПАПКА [ПАПКА ...]"""
 import ast, collections, glob, json, lzma, math, os, re, sys
 
@@ -14,7 +15,7 @@ import judge as J
 from analyze import back, mean, spread
 from pilot import MODULES, SETS, docs
 
-HAND = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'review', 'by_hand.json')
+HOME = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); HAND = os.path.join(HOME, 'review', 'by_hand.json'); SRC = os.path.join(os.path.dirname(os.path.dirname(HOME)), 'gha_out', 'onion01_fetch', 'src')
 
 
 def silent(word, text):
@@ -42,6 +43,22 @@ def leans(code, names):
     return out
 
 
+def foreign(code, own):
+    """Чужие библиотеки кода. own - свои имена верхнего уровня."""
+    names = lambda x: [a.name for a in x.names] if isinstance(x, ast.Import) else [x.module] if isinstance(x, ast.ImportFrom) and not x.level and x.module else []
+    return sorted({m.split('.')[0] for t in code.values() for x in ast.walk(ast.parse(t)) for m in names(x)} - set(sys.stdlib_module_names) - set(own))
+
+
+def original(q):
+    """Тексты исходной программы: файлы её модулей, без тестов."""
+    mods = re.split(r',\s*', MODULES[q]); out = {}
+    for r, _, fs in os.walk(os.path.join(SRC, q)):
+        for f in fs:
+            path = os.path.relpath(os.path.join(r, f), os.path.join(SRC, q)); parts = path[:-3].split(os.sep)
+            if f.endswith('.py') and set(parts) & set(mods) and not any(x.startswith('test') for x in parts): out[path] = open(os.path.join(r, f), encoding='utf-8').read()
+    return out
+
+
 def slope(points):
     """Наклон логарифма по месту: точки (место, величина)."""
     x, y = [a for a, _ in points], [math.log(b) for _, b in points]; mx, my = mean(x), mean(y); return sum((a - mx) * (b - my) for a, b in zip(x, y)) / sum((a - mx) ** 2 for a in x)
@@ -59,7 +76,7 @@ def places(steps):
 
 
 def main(out, sets, dirs):
-    hand = json.load(open(HAND)); near_by, joined, wrong, wrong2, miss, steps, runs, scratch, pair = collections.defaultdict(list), {}, {}, set(), [], [], collections.defaultdict(list), {}, collections.defaultdict(dict)
+    hand = json.load(open(HAND)); near_by, joined, wrong, wrong2, libs, miss, steps, runs, scratch, pair = collections.defaultdict(list), {}, {}, set(), {}, [], [], collections.defaultdict(list), {}, collections.defaultdict(dict)
     for d in dirs:
         for p in sorted(glob.glob(d + '/**/runs/*.json.xz', recursive=True)):
             j = json.loads(lzma.open(p).read()); key = j['id']
@@ -73,6 +90,7 @@ def main(out, sets, dirs):
                 if j['ветвь'] != 'чужое тело' and 'haiku' in j['модель']:
                     pair[j['задание'], j['повтор']][j['ветвь']] = j['решено']
                     if not j['решено']: wrong[key] = j['ветвь']
+            if j['фаза'] == 'build' and j['шаг'] == 4: libs[f"{j['модель']} {j['набор']}-{j['повтор']}"] = foreign({k: v for k, v in j['код'].items() if k.endswith('.py')}, {'common', 'commands'})
             if j['фаза'] == 'build' and 'haiku' in j['модель']:
                 steps.append(j); n = j['программа']; s = J.load_set(f'{sets}/sets/{n}.json.xz')['закрытые']
                 for c, ok in zip(s, j['снимки'][-1]['закрытые']):
@@ -87,6 +105,7 @@ def main(out, sets, dirs):
     res = {'переходники': {k: {'прогонов': len(v), **{x: sum(r[x] for r in v) for x in v[0] if x != 'прогон'}, 'подмена на лету у': [r['прогон'] for r in v if r['подменяет чужое на лету']]} for k, v in sorted(near_by.items())}, 'стыки в теле': joined, 'сводка по телу': {k: {'стыков': len(v), 'зовут соседа процессом': sum(x['зовёт соседа процессом'] for x in v), 'берут модуль соседа': sum(x['берёт модуль соседа'] for x in v), 'опираются на соседа так или так': sum(x['зовёт соседа процессом'] or x['берёт модуль соседа'] for x in v), 'добавили в common': sum(x['добавлено в common'] > 0 for x in v), 'тронули старые команды': sum(x['добавлено в старые команды'] > 0 for x in v)} for k in sorted({q for x in joined.values() for q in (x['кто'], x['кто'] + ', ' + x['набор'])}) for v in [[x for x in joined.values() if k in (x['кто'], x['кто'] + ', ' + x['набор'])]]},
            'нерешённых': {b: sum(x == b for x in wrong.values()) for b in ('переходник', 'тело')}, 'причины нерешённых': {b: dict(c.most_common()) for b, c in why.items()}, 'нерешённые у Sonnet': {k: hand['стыки Sonnet'][k] for k in sorted(wrong2)}, 'пары с разным исходом': odd, 'промахи переваривания': miss, 'шагов переваривания': len(steps), 'закрытых случаев при переваривании': sum(j['закрытые'][1] for j in steps), 'промахов': len(miss), 'промахов вне справки': sum(m['вне справки'] for m in miss),
            'место в цепочке': places(steps), 'цена тела к цене с нуля': {g: mean([sum(j['цена'] for j in steps if (j['набор'], j['повтор']) == (g, r)) for r in sorted({j['повтор'] for j in steps if j['набор'] == g})]) / sum(scratch[p] for p in {j['программа'] for j in steps if j['набор'] == g}) for g in sorted({j['набор'] for j in steps})} if scratch else {},
+           'чужие библиотеки': {'исходные программы': {q: foreign(original(q), set(re.split(r',\s*', MODULES[q])) | {'test'}) for v in SETS.values() for q in v}, 'готовые тела': dict(sorted(libs.items()))},
            'первая проверка написанного кода': {f'{m} {b}': first(v) for (m, b), v in sorted(runs.items())}}
     json.dump(res, open(out, 'w'), ensure_ascii=False, indent=1); print(json.dumps({k: v for k, v in res.items() if k not in ('стыки в теле', 'промахи переваривания')}, ensure_ascii=False, indent=0))
 
