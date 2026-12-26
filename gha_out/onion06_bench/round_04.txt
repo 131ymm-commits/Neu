@@ -1,0 +1,22 @@
+=== dev //neu/clones:clones  — код 1, 4 с
+
+Target //neu/clones:clones.dev up-to-date:
+  bazel-bin/neu/clones/clones.dev
+error: `in_marks` was not used so far: list it with the arguments that you mean, or list another lemma; to apply it backward from the goal, try `search` with it; two terms differ in what may be proofs, so list a lemma that says those proofs' type is a proposition, as `le_prop` does of `≤`
+  --> neu/clones/proofs/Lib.antt:66:83
+   |
+66 |                   all_pass off.all.ensures.value (items off.bytes.ensures.value) (grind in_marks) in
+   |                                                                                   ^^^^^^^^^^^^^^
+      `grind` found no proof. It did not look into `2 ^ usize_bits`, `usize_bits`, `2 ^ this_target.target.are_powers.0`, so these may not break the goal: the goal fails, where it asks for `allowed x' ≡ off.all.result`, at `off.all.result` = `false`, `x'` = `45`, `known.after-if-contains.value` = `false`, `known.contains.result` = `true`, `known.target.pointer_size` = `bits64`,
+        `word_bytes known.target` = `8`, `256 ^ word_bytes known.target` = `18446744073709551616`, `2 ^ usize_bits` = `18446744073709551616`, `known.len.result` = `3`, `length known.args.id.now` = `3`, `known.new.result.is_exhausted` = `false`, `not known.new.result.is_exhausted` = `true`, and 19 more terms. Up to there it found no term at which to take `in_marks`
+      (to paste this, add: from Prim.Native.Nat use ◌^◌; from RattleGenerated.Prelude use false, not, true, usize_bits; from RattleLanguage.Target use bits64, word_bytes; from native.List use length)
+
+found 1 error
+
+=== dev //neu/programs/texts:texts  — код 0, 1 с
+
+Target //neu/programs/texts:texts.dev up-to-date:
+  bazel-bin/neu/programs/texts/texts.dev
+texts passes its trial. Only a build checks the rest, and gives a verdict.
+
+круг 04 закончен в 16:57:04 UTC
