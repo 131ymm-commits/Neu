@@ -1,8 +1,8 @@
-коммит ddc64f3c33da984466ffb253ac7cffe229adbcbe
-прогон 51919736440
-model name	: Intel(R) Xeon(R) 6973P-C
+коммит d9e26997a4ee6ca0f1bfd8f9485189c11899acf4
+прогон 51922154126
+model name	: AMD EPYC 9V45 96-Core Processor
 4
 Docker version 29.4.2, build 055a478
 Python 3.13.18
 git version 2.56.1
-2026-12-26T08:09:41Z
+2026-12-26T08:32:05Z

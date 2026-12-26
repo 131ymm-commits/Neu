@@ -9,7 +9,7 @@
   "строк исходника": 1445,
   "модель": "claude-haiku-5-5",
   "конец": "модель закончила",
-  "цена": 0.00262,
+  "цена": 0.002629,
   "вызовов API": 6,
   "вызовов инструментов": 10,
   "проверок": 2,
@@ -21,11 +21,11 @@
   "счетов": 1,
   "токены": {
    "input_tokens": 18,
-   "cache_creation_input_tokens": 2746,
-   "cache_read_input_tokens": 22221,
-   "output_tokens": 4106
+   "cache_creation_input_tokens": 2791,
+   "cache_read_input_tokens": 22442,
+   "output_tokens": 4107
   },
-  "секунд": 7.5,
+  "секунд": 7.7,
   "открытые": [
    49,
    49
@@ -88,7 +88,7 @@
   "строк исходника": 620,
   "модель": "claude-haiku-5-5",
   "конец": "модель закончила",
-  "цена": 0.002541,
+  "цена": 0.002549,
   "вызовов API": 6,
   "вызовов инструментов": 10,
   "проверок": 2,
@@ -100,9 +100,9 @@
   "счетов": 1,
   "токены": {
    "input_tokens": 18,
-   "cache_creation_input_tokens": 2322,
-   "cache_read_input_tokens": 20458,
-   "output_tokens": 4088
+   "cache_creation_input_tokens": 2366,
+   "cache_read_input_tokens": 20679,
+   "output_tokens": 4089
   },
   "секунд": 14.4,
   "открытые": [
@@ -174,7 +174,7 @@
   "строк исходника": 682,
   "модель": "claude-haiku-5-5",
   "конец": "модель закончила",
-  "цена": 0.002569,
+  "цена": 0.002577,
   "вызовов API": 6,
   "вызовов инструментов": 10,
   "проверок": 2,
@@ -186,11 +186,11 @@
   "счетов": 1,
   "токены": {
    "input_tokens": 18,
-   "cache_creation_input_tokens": 2476,
-   "cache_read_input_tokens": 20952,
-   "output_tokens": 4097
+   "cache_creation_input_tokens": 2519,
+   "cache_read_input_tokens": 21174,
+   "output_tokens": 4098
   },
-  "секунд": 18.9,
+  "секунд": 18.8,
   "открытые": [
    50,
    50
@@ -265,7 +265,7 @@
   "строк исходника": 1017,
   "модель": "claude-haiku-5-5",
   "конец": "модель закончила",
-  "цена": 0.002587,
+  "цена": 0.002595,
   "вызовов API": 6,
   "вызовов инструментов": 10,
   "проверок": 2,
@@ -277,11 +277,11 @@
   "счетов": 1,
   "токены": {
    "input_tokens": 18,
-   "cache_creation_input_tokens": 2575,
-   "cache_read_input_tokens": 21294,
-   "output_tokens": 4100
+   "cache_creation_input_tokens": 2619,
+   "cache_read_input_tokens": 21517,
+   "output_tokens": 4101
   },
-  "секунд": 26.3,
+  "секунд": 27.7,
   "открытые": [
    50,
    50
