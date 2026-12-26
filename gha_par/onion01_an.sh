@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ONION-01, пилот: разбор и второй счёт по сырым записям. Вызовов модели нет, ключ не нужен. Проба (onion01_micro) в разбор не входит.
+# ONION-01, пилот: разбор и второй счёт по сырым записям (запуск 2: добавлено тело Sonnet). Вызовов модели нет, ключ не нужен. Проба (onion01_micro) в разбор не входит.
 set -euo pipefail
 OUT="$(realpath "$1")"; unset ANTHROPIC_API_KEY
 source experiments/2026-12-25_ONION-01/jobs/head.sh
