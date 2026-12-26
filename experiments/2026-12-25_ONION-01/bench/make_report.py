@@ -139,9 +139,48 @@ def bills(a, model=SONNET):
     return '\n'.join(['| цена прогона, центов | переходник | общее тело | прибавка в теле |', '|---|---|---|---|', row('вывод модели: рассуждение, команды, код', lambda x: x['выход']), row('прочитанное впервые', lambda x: x['запись кеша']), row('перечитанное', lambda x: x['чтение кеша'] + x['вход'])])
 
 
-def edges(h, a):
-    """Порог окупаемости через общие перемены по ценам пилота, в размерах программ: края по наборам и по двум способам. Первый - цена строки перемены по строке стыка; второй - как в замысле: постройка в ценах письма с нуля, делённая на сбережение."""
-    v = [changes(h, g) for g in ('yaml', 'разные')] + [a['цена тела к цене с нуля'][g] / SAVED for g in ('yaml', 'разные')]; return min(v), max(v)
+def edges(h):
+    """Порог окупаемости через общие перемены по ценам пилота, в размерах исходных программ: края по наборам и по двум способам. Первый способ берёт цену строки перемены по строке стыка, второй, как в замысле, - по строке, написанной с нуля. Программы, написанные с нуля, короче исходных, поэтому делить постройку на их цену целиком нельзя: перемены мерены в размерах исходных."""
+    o, v = own(), [changes(h, g) for g in ('yaml', 'разные')]
+    for g in ('yaml', 'разные'):
+        c = h['переваривание']['цепочки'][g + '-1']; q = [r for k, r in o.items() if r['фаза'] == 'scratch' and k.startswith(HAIKU) and r['программа'] in c['порядок']]; assert len(q) == 4
+        v.append(mean3(h, g) / (sum(r['цена'] for r in q) / sum(r['своих строк'] for r in q) * SAVED) / c['строк исходников'])
+    return min(v), max(v)
+
+
+def culprit(job='onion01_cause'):
+    """Проверка причины правкой (bench/heir.py, просьбы - review/cause.json): из готового тела убрана одна строка, программы и проигранные стыки запущены заново. Слова таблицы написаны руками; каждое сверяется с ответами запуска и с тем, кто входит в функцию (bench/organs.py)."""
+    v = json.load(open(os.path.join(G, job, 'cause.json'))); T = bodies_of(); fixed = {}; joint = {re.search(r'-r(\d)\.', r['прогон'])[1]: r for r in v if r.get('все закрытые')}
+    for r in v:
+        if r.get('тело') and r.get('правка'): fixed.setdefault(re.search(r'yaml-r(\d)-', r['тело'])[1], {})[r['программа'], r['случай']] = r['тело отвечает как исходная']
+    who = lambda turn, name: next((w for f, _, w in T[f'{HAIKU} yaml {turn}']['общие, кто входит'] if f == name), None)
+    assert all(fixed['1'].values()) and len(fixed['1']) == 4 and who('1', 'formats/pyyaml_format.py:construct') is None, 'yaml-1'
+    assert [k[0] for k, ok in fixed['2'].items() if not ok] == ['shyaml'] and len(fixed['2']) == 4 and sorted(who('2', 'yamlio.py:_construct_ordered_mapping')) == ['cfn-flip', 'shyaml'], 'yaml-2'
+    assert set(fixed['3']) == {('cfn-flip', 'merge'), ('yamale', 'merge'), ('yamale', 'dict')} and all(fixed['3'].values()) and sorted(who('3', 'formats/yamlfmt.py:_construct_map')) == ['cfn-flip', 'yamale'], 'yaml-3'
+    alone = {(r['программа'], r['случай']): r['тело отвечает как исходная'] for r in v if r.get('с нуля')}; assert [k[0] for k, ok in alone.items() if k[1] == 'merge' and not ok] == ['cfn-flip'], 'с нуля'
+    assert all(r['прошло после правки'] == r['закрытых'] for r in joint.values()) and len(joint) == 3
+    say = lambda t: f"{joint[t]['задание']}: было {joint[t]['прошло до правки']} случаев из {joint[t]['закрытых']}, стало {joint[t]['прошло после правки']}"
+    return '\n'.join(['| тело | убрана строка | что стало с программами | проигранный стык |', '|---|---|---|---|',
+        f"| yaml-1 | в функции, в которую входит одна cfn-flip | cfn-flip отвечает как исходная (запущен перевод в JSON; при выводе в YAML, судя по коду, не откажет), остальные три — по-прежнему верно | {say('1')} |",
+        f"| yaml-2 | в функции, общей у shyaml и cfn-flip | cfn-flip отвечает как исходная, зато ошибается shyaml | {say('2')} |",
+        f"| yaml-3 | та, что отдаёт yamale сборку словаря, написанную под cfn-flip | yamale отвечает как исходная, cfn-flip — по-прежнему верно; остальные две не запускались | {say('3')} |"])
+
+
+def lean(a): return [100 * a['мера 1 без разбора ключей'][f'{HAIKU} yaml {t}']['мера 1'] for t in (1, 2, 3)]      # доли общих строк трёх тел yaml, без разбора ключей
+
+
+def spread(a): return '; '.join(f(x, 1) for x in lean(a))
+
+
+def blur(a, k=3, t=2.776):
+    """Полуширина интервала 95 % у разницы средних долей, k тел против k, при разбросе трёх тел пилота; t - квантиль Стьюдента для 2k - 2 = 4 степеней свободы."""
+    v = lean(a); m = sum(v) / 3; assert k == 3; return t * math.sqrt(sum((x - m) ** 2 for x in v) / 2 * 2 / k)
+
+
+def probed(a, job='onion01_merge'):
+    """В скольких шагах переваривания yaml модель сама подавала слияние. Проверяет сказанное рядом: где подавала, там готовая программа отвечает как исходная; где программа разошлась - не подавала."""
+    T = a['пробовала слияние сама']; v = [r for r in json.load(open(os.path.join(G, job, 'merge.json'))) if r['случай'] == 'merge']; key = lambda r: f"{SONNET if 'sonnet' in r['тело'] else HAIKU} yaml {re.search(r'yaml-r(.)-', r['тело'])[1]}"
+    assert len(v) == sum(map(len, T.values())) == 16 and all(r['тело отвечает как исходная'] for r in v if T[key(r)][r['программа']]); return sum(x for t in T.values() for x in t.values()), len(v)
 
 
 def broken(a):
@@ -196,7 +235,7 @@ def three(h):
     """Haiku на заданиях yaml в трёх обстановках: переходник, своё тело, тело от Sonnet. Прогоны - из полных пар."""
     a, x = h['стыки по наборам']['yaml'], h['стыки на чужом теле']; v = [a['ветви']['переходник'], a['ветви']['тело'], x['ветви']['чужое тело']]; assert x['ветви']['переходник'] == v[0], 'переходник у двух сравнений разный'
     return '\n'.join(['| Haiku, задания Y | переходник | своё тело | тело от Sonnet |', '|---|---|---|---|'] + [f'| {name} | ' + ' | '.join(g(q) for q in v) + ' |' for name, g in (
-        ('прогонов', lambda q: n(q['прогонов'])), ('решено', lambda q: n(q['решено'])), ('доля закрытых случаев', lambda q: f(q['доля закрытых'], 3)), ('цена прогона, центов', lambda q: f(100 * q['цена средняя'])), ('вызовов инструментов', lambda q: f(q['вызовов инструментов'], 1)), ('строк добавлено', lambda q: f(q['строк добавлено'], 0)), ('из них в общую библиотеку', lambda q: f(q['строк по местам']['common'][0], 0)))])
+        ('прогонов', lambda q: n(q['прогонов'])), ('решено', lambda q: n(q['решено'])), ('доля закрытых случаев', lambda q: f(q['доля закрытых'], 3)), ('цена прогона, центов', lambda q: f(100 * q['цена средняя'])), ('цена одного решённого, центов', lambda q: f(100 * q['цена решённого'])), ('вызовов инструментов', lambda q: f(q['вызовов инструментов'], 1)), ('строк добавлено', lambda q: f(q['строк добавлено'], 0)), ('из них в общую библиотеку', lambda q: f(q['строк по местам']['common'][0], 0)))])
 
 
 SAVED = 1 - 380 / 936      # сколько строк общей перемены сберегает общая библиотека: 2608.29310, способ Naive-Ward (ONION-00/payoff.py)
@@ -218,6 +257,11 @@ def measured(way=None, each='все_вместе'):
 
 
 def chains(h): return [x['цена'] for x in h['переваривание']['цепочки'].values()]
+
+
+def far(h, s):
+    """Сколько стыков нужно, чтобы тело Sonnet вернулось, если считать цену одного решённого у Haiku: по точке."""
+    q, x = h['стыки по наборам']['yaml']['ветви']['переходник'], h['стыки на чужом теле']['ветви']['чужое тело']; assert x['цена решённого'] < q['цена решённого']; return s['переваривание']['цена тела'] / (q['цена решённого'] - x['цена решённого'])
 
 
 def dearer(j): return sum(v['цена'][1] > v['цена'][0] for v in j['задания'].values())      # на скольких заданиях стык в теле дороже
@@ -243,7 +287,7 @@ def env(folder):
     P = json.load(open(os.path.join(folder, 'pilot.json'))); M = P['модели']; h, s = M.get(HAIKU), M.get(SONNET); C = P['целость']
     spent = {os.path.relpath(p, G): json.load(open(p))['потрачено'] for p in sorted(glob.glob(os.path.join(G, 'onion01_*', '**', 'purse.json'), recursive=True)) if not os.path.relpath(p, G).startswith('onion01_dry')}
     lost = os.path.join(H, 'bench', 'lost.json'); lost = sum(json.load(open(lost)).values()) if os.path.exists(lost) else 0.0
-    return dict(P=P, M=M, h=h, s=s, C=C, X=h.get('стыки на чужом теле'), P3=mean3(h, 'yaml'), SJ=(s or {}).get('стыки'), chains=chains, dearer=dearer, strayed=strayed, merges=merges, bills=bills, edges=edges, ends=ends, count=count, inherited=inherited, broken=broken, two_dear=two_dear, recounted=recounted, share_pared=share_pared, yaml_shared=yaml_shared, near=lambda w: near(after(), w), spent=spent, total=sum(spent.values()) + lost, lost=lost, f=f, pc=pc, n=n, iv=iv, usd=usd, branches=branches, tasks=tasks, bodies=bodies, math=math, HAIKU=HAIKU, SONNET=SONNET,
+    return dict(P=P, M=M, h=h, s=s, C=C, X=h.get('стыки на чужом теле'), P3=mean3(h, 'yaml'), SJ=(s or {}).get('стыки'), chains=chains, dearer=dearer, strayed=strayed, merges=merges, bills=bills, edges=edges, culprit=culprit, spread=spread, blur=blur, probed=probed, far=far, ends=ends, count=count, inherited=inherited, broken=broken, two_dear=two_dear, recounted=recounted, share_pared=share_pared, yaml_shared=yaml_shared, near=lambda w: near(after(), w), spent=spent, total=sum(spent.values()) + lost, lost=lost, f=f, pc=pc, n=n, iv=iv, usd=usd, branches=branches, tasks=tasks, bodies=bodies, math=math, HAIKU=HAIKU, SONNET=SONNET,
                 equal=equal, payback=payback, power=power, places=places, curves=curves, scratch=scratch, per_line=per_line, rows=lambda job: [r for p in sorted(glob.glob(os.path.join(G, job, '**', 'summary.json'), recursive=True)) for r in json.load(open(p))], gap=lambda ph, m=None: ((m or h)['кривые'][ph]), J=(h or s)['стыки'], rules=rules, gates=gates, organs=organs, share_common=share_common, after=after, causes=causes, place=place, three=three, changes=changes, measured=measured, SAVED=SAVED, A=after(), G=G)
 
 
