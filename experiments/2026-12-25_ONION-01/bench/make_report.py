@@ -8,7 +8,7 @@ HAIKU, SONNET = 'claude-haiku-5-5', 'claude-sonnet-5-6'
 BRANCH = {'переходник': 'переходник', 'тело': 'общее тело', 'чужое тело': 'тело от Sonnet'}
 
 
-def f(x, d=2): return '—' if x is None or x != x else f'{x:.{d}f}'.replace('.', ',').replace('-', '−')
+def f(x, d=2): return '—' if x is None or x != x else f'{round(x, d) + 0.0:.{d}f}'.replace('.', ',').replace('-', '−')      # + 0.0 убирает «минус ноль»
 def pc(x, d=0): return '—' if x is None else f(100 * x, d)
 def n(x): return '—' if x is None else f'{int(round(x)):,}'.replace(',', ' ')
 def iv(s, d=2): return f'{f(s["точка"], d)} (от {f(s["от"], d)} до {f(s["до"], d)})' if 'от' in s else f(s['точка'], d)
@@ -121,7 +121,7 @@ def after(job='onion01_after'): return json.load(open(os.path.join(G, job, 'afte
 
 def causes(a, names=('переходник', 'тело')):
     """Нерешённые стыки по причинам; у прогона их бывает две."""
-    w = a['причины нерешённых']; keys = sorted({k for b in names for k in w[b]}, key=lambda k: -sum(w[b].get(k, 0) for b in names))
+    w = a['причины нерешённых']; keys = sorted({k for b in names for k in w[b]}, key=lambda k: (-sum(w[b].get(k, 0) for b in names), k))
     return '\n'.join(['| причина | ' + ' | '.join(BRANCH[b] for b in names) + ' |', '|---|' + '---|' * len(names)] + [f'| {k} | ' + ' | '.join(n(w[b].get(k, 0)) for b in names) + ' |' for k in keys] + ['| **нерешённых прогонов** | ' + ' | '.join(n(a['нерешённых'][b]) for b in names) + ' |'])
 
 
@@ -155,11 +155,37 @@ def measured(way=None):
     return dict(zip(('точка', 'от', 'до'), j['общее'][way]['того же назначения']['размеров_все_вместе'] if way else j['верх']['все']['все_вместе']))
 
 
+def chains(h): return [x['цена'] for x in h['переваривание']['цепочки'].values()]
+
+
+def dearer(j): return sum(v['цена'][1] > v['цена'][0] for v in j['задания'].values())      # на скольких заданиях стык в теле дороже
+
+
+def both(a): return sum({'yaml', 'ruamel'} <= set(v) for k, v in a['чужие библиотеки']['готовые тела'].items() if ' yaml-' in k)      # тела, где остались обе библиотеки YAML
+
+
+def near(a, what, model=HAIKU): v = [x for k, x in a['переходники'].items() if k.startswith(model)]; return sum(x[what] for x in v), sum(x['прогонов'] for x in v)
+
+
+def strayed(program=None):
+    """Входы, на которых тело Haiku ответило не так, как исходная программа (bench/heir.py): сами входы или, для программы, число тел."""
+    v = [r for r in json.load(open(os.path.join(G, 'onion01_heir', 'heir.json'))) if not r['тело отвечает как исходная']]; assert not any('otherbody' in r['прогон'] for r in v)
+    return len({r['прогон'].split('-r')[-1] for r in v if r['программа'] == program}) if program else {(r['программа'], r['случай']) for r in v}
+
+
+def yaml_shared():
+    """Сколько строк чтения и записи YAML стало общими, по телам набора yaml."""
+    T = {}
+    for job in ('onion01_organs', 'onion01_organs2'): T |= json.load(open(os.path.join(G, job, 'organs.json')))['тела']
+    v = {k: sum(m for name, m, _ in r['общие'] if 'yaml' in name.split(':')[0]) for k, r in sorted(T.items()) if ' yaml ' in k}; k = max(v, key=v.get)
+    return f"{v[k]}, а в остальных — {', '.join(str(x) for q, x in v.items() if q != k)}"
+
+
 def env(folder):
     P = json.load(open(os.path.join(folder, 'pilot.json'))); M = P['модели']; h, s = M.get(HAIKU), M.get(SONNET); C = P['целость']
     spent = {os.path.relpath(p, G): json.load(open(p))['потрачено'] for p in sorted(glob.glob(os.path.join(G, 'onion01_*', '**', 'purse.json'), recursive=True)) if not os.path.relpath(p, G).startswith('onion01_dry')}
     lost = os.path.join(H, 'bench', 'lost.json'); lost = sum(json.load(open(lost)).values()) if os.path.exists(lost) else 0.0
-    return dict(P=P, M=M, h=h, s=s, C=C, X=h.get('стыки на чужом теле'), P3=mean3(h, 'yaml'), spent=spent, total=sum(spent.values()) + lost, lost=lost, f=f, pc=pc, n=n, iv=iv, usd=usd, branches=branches, tasks=tasks, bodies=bodies, math=math, HAIKU=HAIKU, SONNET=SONNET,
+    return dict(P=P, M=M, h=h, s=s, C=C, X=h.get('стыки на чужом теле'), P3=mean3(h, 'yaml'), SJ=(s or {}).get('стыки'), chains=chains, dearer=dearer, both=both, strayed=strayed, yaml_shared=yaml_shared, near=lambda w: near(after(), w), spent=spent, total=sum(spent.values()) + lost, lost=lost, f=f, pc=pc, n=n, iv=iv, usd=usd, branches=branches, tasks=tasks, bodies=bodies, math=math, HAIKU=HAIKU, SONNET=SONNET,
                 equal=equal, payback=payback, power=power, places=places, curves=curves, scratch=scratch, per_line=per_line, rows=lambda job: [r for p in sorted(glob.glob(os.path.join(G, job, '**', 'summary.json'), recursive=True)) for r in json.load(open(p))], gap=lambda ph, m=None: ((m or h)['кривые'][ph]), J=(h or s)['стыки'], rules=rules, gates=gates, organs=organs, share_common=share_common, after=after, causes=causes, place=place, three=three, changes=changes, measured=measured, SAVED=SAVED, A=after(), G=G)
 
 
