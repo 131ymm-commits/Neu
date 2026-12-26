@@ -196,5 +196,72 @@
    "ошибка": ""
   },
   "тело отвечает как исходная": false
+ },
+ {
+  "прогон": "gha_out/onion01_sonnet/haiku/runs/join-Y5-otherbody-r1.json.xz",
+  "случай": "080",
+  "программа": "cfn-flip",
+  "аргументы": [
+   "-j",
+   "stack.yaml"
+  ],
+  "вход": null,
+  "исходная": {
+   "код": 1,
+   "вывод": "",
+   "ошибка": "Error: could not determine a constructor for the tag 'tag:yaml.org,2002:merge'\n  in \"<unicode string>\", line 3, column 7:\n      A: {<<: *x}\n          ^\n"
+  },
+  "в теле": {
+   "код": 1,
+   "вывод": "",
+   "ошибка": "Error: could not determine a constructor for the tag 'tag:yaml.org,2002:merge'\n  in \"<unicode string>\", line 3, column 7:\n      A: {<<: *x}\n          ^\n"
+  },
+  "тело отвечает как исходная": true
+ },
+ {
+  "прогон": "gha_out/onion01_sonnet/haiku/runs/join-Y4-otherbody-r1.json.xz",
+  "случай": "090",
+  "программа": "cfn-flip",
+  "аргументы": [
+   "stack.json"
+  ],
+  "вход": null,
+  "исходная": {
+   "код": 1,
+   "вывод": "",
+   "ошибка": "Error: Expecting value: line 1 column 1 (char 0)\n"
+  },
+  "в теле": {
+   "код": 1,
+   "вывод": "",
+   "ошибка": "Error: Cannot parse as JSON (Expecting value: line 1 column 1 (char 0))\n"
+  },
+  "тело отвечает как исходная": true
+ },
+ {
+  "прогон": "gha_out/onion01_sonnet/haiku/runs/join-Y3-otherbody-r1.json.xz",
+  "случай": "018",
+  "программа": "yamale",
+  "аргументы": [
+   "-s",
+   "schema.yaml",
+   "data.yaml"
+  ],
+  "вход": null,
+  "файлы": {
+   "schema.yaml": "body: str()\n",
+   "data.yaml": "body: {run: make}\n"
+  },
+  "исходная": {
+   "код": 1,
+   "вывод": "Validating data.yaml...\nValidation failed!\nError validating data '/tmp/c/018/data.yaml' with schema 'schema.yaml'\n\tbody: '{'run': 'make'}' is not a str.\n",
+   "ошибка": ""
+  },
+  "в теле": {
+   "код": 1,
+   "вывод": "Validating data.yaml...\nValidation failed!\nError validating data '/tmp/c/018/data.yaml' with schema 'schema.yaml'\n\tbody: '{'run': 'make'}' is not a str.\n",
+   "ошибка": ""
+  },
+  "тело отвечает как исходная": true
  }
 ]
