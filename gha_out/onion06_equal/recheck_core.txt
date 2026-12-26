@@ -1,0 +1,313 @@
+"/tmp/fresh": 51 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "/tmp/fresh/records"
+checked: 5430 items
+native extensions enabled: nat; items that took an answer from native code: 829
+
+-- built in
+data "Prim.Native.Nat.ℕ" : Type 0 where
+  "Prim.Native.Nat.zero" : "Prim.Native.Nat.ℕ"
+  "Prim.Native.Nat.suc" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ"
+
+-- built in
+symbol "Prim.Native.Nat.@{compare}" ≤ ⊤
+
+-- built in
+data "Prim.Native.Nat.Ordering" : Type 0 where
+  "Prim.Native.Nat.lt" : "Prim.Native.Nat.Ordering"
+  "Prim.Native.Nat.eq" : "Prim.Native.Nat.Ordering"
+  "Prim.Native.Nat.gt" : "Prim.Native.Nat.Ordering"
+
+-- built in
+"Prim.Native.Nat.compare.@unfolding" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.Ordering"
+"Prim.Native.Nat.compare.@unfolding" = let "compare.@elim" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.Ordering" = elim "Prim.Native.Nat.ℕ" {0} (λ x. "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.Ordering") (λ x. elim "Prim.Native.Nat.ℕ" {0} (λ x'. "Prim.Native.Nat.Ordering") "Prim.Native.Nat.eq" (λ n hn. "Prim.Native.Nat.lt") x) (λ m hm x. elim "Prim.Native.Nat.ℕ" {0} (λ x'. "Prim.Native.Nat.Ordering") "Prim.Native.Nat.gt" (λ n hn. hm n) x) in λ x x'. "compare.@elim" x x'
+
+-- built in
+sealed "Prim.Native.Nat.compare" : Sub ("Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.Ordering") [Υ "Prim.Native.Nat.@{compare}" ↦ "Prim.Native.Nat.compare.@unfolding"]
+
+data "std.Bool.Bool" : Type 0 where
+  "std.Bool.false" : "std.Bool.Bool"
+  "std.Bool.true" : "std.Bool.Bool"
+
+"native.Compare.is_le" : "Prim.Native.Nat.Ordering" → "std.Bool.Bool"
+"native.Compare.is_le" = let "is_le.@elim" : "Prim.Native.Nat.Ordering" → "std.Bool.Bool" = elim "Prim.Native.Nat.Ordering" {0} (λ x. "std.Bool.Bool") "std.Bool.true" "std.Bool.true" "std.Bool.false" in λ x. "is_le.@elim" x
+
+"native.Bool.leb" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "std.Bool.Bool"
+"native.Bool.leb" = λ m n. "native.Compare.is_le" ("Prim.Native.Nat.compare" m n)
+
+"std.Bool.◌&&◌" : "std.Bool.Bool" → "std.Bool.Bool" → "std.Bool.Bool"
+"std.Bool.◌&&◌" = let "◌&&◌.@elim" : "std.Bool.Bool" → "std.Bool.Bool" → "std.Bool.Bool" = elim "std.Bool.Bool" {0} (λ x. "std.Bool.Bool" → "std.Bool.Bool") (λ b. "std.Bool.false") (λ b. b) in λ x b. "◌&&◌.@elim" x b
+
+"std.Bool.◌||◌" : "std.Bool.Bool" → "std.Bool.Bool" → "std.Bool.Bool"
+"std.Bool.◌||◌" = let "◌||◌.@elim" : "std.Bool.Bool" → "std.Bool.Bool" → "std.Bool.Bool" = elim "std.Bool.Bool" {0} (λ x. "std.Bool.Bool" → "std.Bool.Bool") (λ b. b) (λ b. "std.Bool.true") in λ x b. "◌||◌.@elim" x b
+
+"Equal.Ids.alphanumeric" : "Prim.Native.Nat.ℕ" → "std.Bool.Bool"
+"Equal.Ids.alphanumeric" = λ b. "std.Bool.◌||◌" ("std.Bool.◌||◌" ("std.Bool.◌&&◌" ("native.Bool.leb" (\nat 48) b) ("native.Bool.leb" b (\nat 57))) ("std.Bool.◌&&◌" ("native.Bool.leb" (\nat 65) b) ("native.Bool.leb" b (\nat 90)))) ("std.Bool.◌&&◌" ("native.Bool.leb" (\nat 97) b) ("native.Bool.leb" b (\nat 122)))
+
+"native.Compare.is_eq" : "Prim.Native.Nat.Ordering" → "std.Bool.Bool"
+"native.Compare.is_eq" = let "is_eq.@elim" : "Prim.Native.Nat.Ordering" → "std.Bool.Bool" = elim "Prim.Native.Nat.Ordering" {0} (λ x. "std.Bool.Bool") "std.Bool.false" "std.Bool.true" "std.Bool.false" in λ x. "is_eq.@elim" x
+
+"native.Bool.eqb" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "std.Bool.Bool"
+"native.Bool.eqb" = λ m n. "native.Compare.is_eq" ("Prim.Native.Nat.compare" m n)
+
+"Equal.Ids.by_match" : "Prim.Native.Nat.ℕ" → "std.Bool.Bool"
+"Equal.Ids.by_match" = λ b. "std.Bool.◌||◌" ("Equal.Ids.alphanumeric" b) ("std.Bool.◌||◌" ("std.Bool.◌||◌" ("native.Bool.eqb" b (\nat 46)) ("native.Bool.eqb" b (\nat 95))) ("native.Bool.eqb" b (\nat 45)))
+
+data "std.List.Defs.List" {ℓ} (A : Type ℓ) : Type ℓ where
+  "std.List.Defs.[]" : "std.List.Defs.List" {ℓ} A
+  "std.List.Defs.◌∷◌" : A → "std.List.Defs.List" {ℓ} A → "std.List.Defs.List" {ℓ} A
+
+"Equal.Ids.contains" : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "std.Bool.Bool"
+"Equal.Ids.contains" = let "contains.@elim" : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "std.Bool.Bool" = elim "std.List.Defs.List" {0, 0} "Prim.Native.Nat.ℕ" (λ x. "Prim.Native.Nat.ℕ" → "std.Bool.Bool") (λ b. "std.Bool.false") (λ x rest hrest b. "std.Bool.◌||◌" ("native.Bool.eqb" x b) (hrest b)) in λ x b. "contains.@elim" x b
+
+"Equal.Ids.by_table" : "Prim.Native.Nat.ℕ" → "std.Bool.Bool"
+"Equal.Ids.by_table" = λ b. "std.Bool.◌||◌" ("Equal.Ids.alphanumeric" b) ("Equal.Ids.contains" ("std.List.Defs.◌∷◌" (\nat 46) ("std.List.Defs.◌∷◌" (\nat 95) ("std.List.Defs.◌∷◌" (\nat 45) "std.List.Defs.[]"))) b)
+
+"Equal.Ids.all" : ("Prim.Native.Nat.ℕ" → "std.Bool.Bool") → "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" → "std.Bool.Bool"
+"Equal.Ids.all" = λ p. let "all.@elim" : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" → "std.Bool.Bool" = elim "std.List.Defs.List" {0, 0} "Prim.Native.Nat.ℕ" (λ x. "std.Bool.Bool") "std.Bool.true" (λ b rest hrest. "std.Bool.◌&&◌" (p b) hrest) in λ x. "all.@elim" x
+
+"native.List.length" {ℓ} : (A : Type ℓ) → "std.List.Defs.List" {ℓ} A → "Prim.Native.Nat.ℕ"
+"native.List.length" = λ A. let "length.@elim" : "std.List.Defs.List" {ℓ} A → "Prim.Native.Nat.ℕ" = elim "std.List.Defs.List" {ℓ, 0} A (λ x. "Prim.Native.Nat.ℕ") "Prim.Native.Nat.zero" (λ x xs hxs. "Prim.Native.Nat.suc" hxs) in λ x. "length.@elim" x
+
+"Equal.Ids.id_with" : ("Prim.Native.Nat.ℕ" → "std.Bool.Bool") → "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" → "std.Bool.Bool"
+"Equal.Ids.id_with" = λ allowed id. "std.Bool.◌&&◌" ("std.Bool.◌&&◌" ("native.Bool.leb" (\nat 1) ("native.List.length" {0} "Prim.Native.Nat.ℕ" id)) ("native.Bool.leb" ("native.List.length" {0} "Prim.Native.Nat.ℕ" id) (\nat 64))) ("Equal.Ids.all" allowed id)
+
+"std.Path.◌≡◌" {ℓ} : (A : Type ℓ) → A → A → Type ℓ
+"std.Path.◌≡◌" = λ A a b. Path A a b
+
+"Equal.Ids.vectorcraft-anicraft" : (id : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ") → "std.Path.◌≡◌" {0} "std.Bool.Bool" ("Equal.Ids.id_with" "Equal.Ids.by_match" id) ("Equal.Ids.id_with" "Equal.Ids.by_table" id)
+-- it rests on 168 other items; items that took an answer from native code: 15; axioms: none
+
+-- built in
+data "Prim.Native.Nat.ℕ" : Type 0 where
+  "Prim.Native.Nat.zero" : "Prim.Native.Nat.ℕ"
+  "Prim.Native.Nat.suc" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ"
+
+-- built in
+data "Prim.Native.Nat.◌≤◌" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → Type 0 where
+  "Prim.Native.Nat.zero-le" : (n : "Prim.Native.Nat.ℕ") → "Prim.Native.Nat.◌≤◌" "Prim.Native.Nat.zero" n
+  "Prim.Native.Nat.suc-le-suc" : (n : "Prim.Native.Nat.ℕ") → (m : "Prim.Native.Nat.ℕ") → "Prim.Native.Nat.◌≤◌" n m → "Prim.Native.Nat.◌≤◌" ("Prim.Native.Nat.suc" n) ("Prim.Native.Nat.suc" m)
+
+-- built in
+"Prim.Native.Nat.◌<◌" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → Type 0
+"Prim.Native.Nat.◌<◌" = λ n m. "Prim.Native.Nat.◌≤◌" ("Prim.Native.Nat.suc" n) m
+
+-- built in
+record "Prim.Unit" {ℓ} : Type ℓ where
+
+data "std.List.Defs.List" {ℓ} (A : Type ℓ) : Type ℓ where
+  "std.List.Defs.[]" : "std.List.Defs.List" {ℓ} A
+  "std.List.Defs.◌∷◌" : A → "std.List.Defs.List" {ℓ} A → "std.List.Defs.List" {ℓ} A
+
+"Equal.Ids.Bytes" : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" → Type 0
+"Equal.Ids.Bytes" = let "Bytes.@elim" : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" → Type 0 = elim "std.List.Defs.List" {0, 1} "Prim.Native.Nat.ℕ" (λ x. Type 0) ("Prim.Unit" {0}) (λ b rest hrest. "Prim.Native.Nat.◌<◌" b (\nat 256) × hrest) in λ x. "Bytes.@elim" x
+
+-- built in
+symbol "Prim.Native.Nat.@{compare}" ≤ ⊤
+
+-- built in
+data "Prim.Native.Nat.Ordering" : Type 0 where
+  "Prim.Native.Nat.lt" : "Prim.Native.Nat.Ordering"
+  "Prim.Native.Nat.eq" : "Prim.Native.Nat.Ordering"
+  "Prim.Native.Nat.gt" : "Prim.Native.Nat.Ordering"
+
+-- built in
+"Prim.Native.Nat.compare.@unfolding" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.Ordering"
+"Prim.Native.Nat.compare.@unfolding" = let "compare.@elim" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.Ordering" = elim "Prim.Native.Nat.ℕ" {0} (λ x. "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.Ordering") (λ x. elim "Prim.Native.Nat.ℕ" {0} (λ x'. "Prim.Native.Nat.Ordering") "Prim.Native.Nat.eq" (λ n hn. "Prim.Native.Nat.lt") x) (λ m hm x. elim "Prim.Native.Nat.ℕ" {0} (λ x'. "Prim.Native.Nat.Ordering") "Prim.Native.Nat.gt" (λ n hn. hm n) x) in λ x x'. "compare.@elim" x x'
+
+-- built in
+sealed "Prim.Native.Nat.compare" : Sub ("Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.Ordering") [Υ "Prim.Native.Nat.@{compare}" ↦ "Prim.Native.Nat.compare.@unfolding"]
+
+data "std.Bool.Bool" : Type 0 where
+  "std.Bool.false" : "std.Bool.Bool"
+  "std.Bool.true" : "std.Bool.Bool"
+
+"native.Compare.is_le" : "Prim.Native.Nat.Ordering" → "std.Bool.Bool"
+"native.Compare.is_le" = let "is_le.@elim" : "Prim.Native.Nat.Ordering" → "std.Bool.Bool" = elim "Prim.Native.Nat.Ordering" {0} (λ x. "std.Bool.Bool") "std.Bool.true" "std.Bool.true" "std.Bool.false" in λ x. "is_le.@elim" x
+
+"native.Bool.leb" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "std.Bool.Bool"
+"native.Bool.leb" = λ m n. "native.Compare.is_le" ("Prim.Native.Nat.compare" m n)
+
+"std.Bool.◌&&◌" : "std.Bool.Bool" → "std.Bool.Bool" → "std.Bool.Bool"
+"std.Bool.◌&&◌" = let "◌&&◌.@elim" : "std.Bool.Bool" → "std.Bool.Bool" → "std.Bool.Bool" = elim "std.Bool.Bool" {0} (λ x. "std.Bool.Bool" → "std.Bool.Bool") (λ b. "std.Bool.false") (λ b. b) in λ x b. "◌&&◌.@elim" x b
+
+"std.Bool.◌||◌" : "std.Bool.Bool" → "std.Bool.Bool" → "std.Bool.Bool"
+"std.Bool.◌||◌" = let "◌||◌.@elim" : "std.Bool.Bool" → "std.Bool.Bool" → "std.Bool.Bool" = elim "std.Bool.Bool" {0} (λ x. "std.Bool.Bool" → "std.Bool.Bool") (λ b. b) (λ b. "std.Bool.true") in λ x b. "◌||◌.@elim" x b
+
+"Equal.Ids.alphanumeric" : "Prim.Native.Nat.ℕ" → "std.Bool.Bool"
+"Equal.Ids.alphanumeric" = λ b. "std.Bool.◌||◌" ("std.Bool.◌||◌" ("std.Bool.◌&&◌" ("native.Bool.leb" (\nat 48) b) ("native.Bool.leb" b (\nat 57))) ("std.Bool.◌&&◌" ("native.Bool.leb" (\nat 65) b) ("native.Bool.leb" b (\nat 90)))) ("std.Bool.◌&&◌" ("native.Bool.leb" (\nat 97) b) ("native.Bool.leb" b (\nat 122)))
+
+"native.Compare.is_eq" : "Prim.Native.Nat.Ordering" → "std.Bool.Bool"
+"native.Compare.is_eq" = let "is_eq.@elim" : "Prim.Native.Nat.Ordering" → "std.Bool.Bool" = elim "Prim.Native.Nat.Ordering" {0} (λ x. "std.Bool.Bool") "std.Bool.false" "std.Bool.true" "std.Bool.false" in λ x. "is_eq.@elim" x
+
+"native.Bool.eqb" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "std.Bool.Bool"
+"native.Bool.eqb" = λ m n. "native.Compare.is_eq" ("Prim.Native.Nat.compare" m n)
+
+"Equal.Ids.by_match" : "Prim.Native.Nat.ℕ" → "std.Bool.Bool"
+"Equal.Ids.by_match" = λ b. "std.Bool.◌||◌" ("Equal.Ids.alphanumeric" b) ("std.Bool.◌||◌" ("std.Bool.◌||◌" ("native.Bool.eqb" b (\nat 46)) ("native.Bool.eqb" b (\nat 95))) ("native.Bool.eqb" b (\nat 45)))
+
+"Equal.Ids.contains" : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "std.Bool.Bool"
+"Equal.Ids.contains" = let "contains.@elim" : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "std.Bool.Bool" = elim "std.List.Defs.List" {0, 0} "Prim.Native.Nat.ℕ" (λ x. "Prim.Native.Nat.ℕ" → "std.Bool.Bool") (λ b. "std.Bool.false") (λ x rest hrest b. "std.Bool.◌||◌" ("native.Bool.eqb" x b) (hrest b)) in λ x b. "contains.@elim" x b
+
+"Equal.Ids.all" : ("Prim.Native.Nat.ℕ" → "std.Bool.Bool") → "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" → "std.Bool.Bool"
+"Equal.Ids.all" = λ p. let "all.@elim" : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" → "std.Bool.Bool" = elim "std.List.Defs.List" {0, 0} "Prim.Native.Nat.ℕ" (λ x. "std.Bool.Bool") "std.Bool.true" (λ b rest hrest. "std.Bool.◌&&◌" (p b) hrest) in λ x. "all.@elim" x
+
+"native.List.length" {ℓ} : (A : Type ℓ) → "std.List.Defs.List" {ℓ} A → "Prim.Native.Nat.ℕ"
+"native.List.length" = λ A. let "length.@elim" : "std.List.Defs.List" {ℓ} A → "Prim.Native.Nat.ℕ" = elim "std.List.Defs.List" {ℓ, 0} A (λ x. "Prim.Native.Nat.ℕ") "Prim.Native.Nat.zero" (λ x xs hxs. "Prim.Native.Nat.suc" hxs) in λ x. "length.@elim" x
+
+"Equal.Ids.id_with" : ("Prim.Native.Nat.ℕ" → "std.Bool.Bool") → "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" → "std.Bool.Bool"
+"Equal.Ids.id_with" = λ allowed id. "std.Bool.◌&&◌" ("std.Bool.◌&&◌" ("native.Bool.leb" (\nat 1) ("native.List.length" {0} "Prim.Native.Nat.ℕ" id)) ("native.Bool.leb" ("native.List.length" {0} "Prim.Native.Nat.ℕ" id) (\nat 64))) ("Equal.Ids.all" allowed id)
+
+"Equal.Ids.table" : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ"
+"Equal.Ids.table" = "std.List.Defs.◌∷◌" (\nat 45) ("std.List.Defs.◌∷◌" (\nat 46) ("std.List.Defs.◌∷◌" (\nat 48) ("std.List.Defs.◌∷◌" (\nat 49) ("std.List.Defs.◌∷◌" (\nat 50) ("std.List.Defs.◌∷◌" (\nat 51) ("std.List.Defs.◌∷◌" (\nat 52) ("std.List.Defs.◌∷◌" (\nat 53) ("std.List.Defs.◌∷◌" (\nat 54) ("std.List.Defs.◌∷◌" (\nat 55) ("std.List.Defs.◌∷◌" (\nat 56) ("std.List.Defs.◌∷◌" (\nat 57) ("std.List.Defs.◌∷◌" (\nat 65) ("std.List.Defs.◌∷◌" (\nat 66) ("std.List.Defs.◌∷◌" (\nat 67) ("std.List.Defs.◌∷◌" (\nat 68) ("std.List.Defs.◌∷◌" (\nat 69) ("std.List.Defs.◌∷◌" (\nat 70) ("std.List.Defs.◌∷◌" (\nat 71) ("std.List.Defs.◌∷◌" (\nat 72) ("std.List.Defs.◌∷◌" (\nat 73) ("std.List.Defs.◌∷◌" (\nat 74) ("std.List.Defs.◌∷◌" (\nat 75) ("std.List.Defs.◌∷◌" (\nat 76) ("std.List.Defs.◌∷◌" (\nat 77) ("std.List.Defs.◌∷◌" (\nat 78) ("std.List.Defs.◌∷◌" (\nat 79) ("std.List.Defs.◌∷◌" (\nat 80) ("std.List.Defs.◌∷◌" (\nat 81) ("std.List.Defs.◌∷◌" (\nat 82) ("std.List.Defs.◌∷◌" (\nat 83) ("std.List.Defs.◌∷◌" (\nat 84) ("std.List.Defs.◌∷◌" (\nat 85) ("std.List.Defs.◌∷◌" (\nat 86) ("std.List.Defs.◌∷◌" (\nat 87) ("std.List.Defs.◌∷◌" (\nat 88) ("std.List.Defs.◌∷◌" (\nat 89) ("std.List.Defs.◌∷◌" (\nat 90) ("std.List.Defs.◌∷◌" (\nat 95) ("std.List.Defs.◌∷◌" (\nat 97) ("std.List.Defs.◌∷◌" (\nat 98) ("std.List.Defs.◌∷◌" (\nat 99) ("std.List.Defs.◌∷◌" (\nat 100) ("std.List.Defs.◌∷◌" (\nat 101) ("std.List.Defs.◌∷◌" (\nat 102) ("std.List.Defs.◌∷◌" (\nat 103) ("std.List.Defs.◌∷◌" (\nat 104) ("std.List.Defs.◌∷◌" (\nat 105) ("std.List.Defs.◌∷◌" (\nat 106) ("std.List.Defs.◌∷◌" (\nat 107) ("std.List.Defs.◌∷◌" (\nat 108) ("std.List.Defs.◌∷◌" (\nat 109) ("std.List.Defs.◌∷◌" (\nat 110) ("std.List.Defs.◌∷◌" (\nat 111) ("std.List.Defs.◌∷◌" (\nat 112) ("std.List.Defs.◌∷◌" (\nat 113) ("std.List.Defs.◌∷◌" (\nat 114) ("std.List.Defs.◌∷◌" (\nat 115) ("std.List.Defs.◌∷◌" (\nat 116) ("std.List.Defs.◌∷◌" (\nat 117) ("std.List.Defs.◌∷◌" (\nat 118) ("std.List.Defs.◌∷◌" (\nat 119) ("std.List.Defs.◌∷◌" (\nat 120) ("std.List.Defs.◌∷◌" (\nat 121) ("std.List.Defs.◌∷◌" (\nat 122) "std.List.Defs.[]"))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+
+"std.Path.◌≡◌" {ℓ} : (A : Type ℓ) → A → A → Type ℓ
+"std.Path.◌≡◌" = λ A a b. Path A a b
+
+"Equal.Ids.vectorcraft-base" : (id : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ") → "Equal.Ids.Bytes" id → "std.Path.◌≡◌" {0} "std.Bool.Bool" ("Equal.Ids.id_with" "Equal.Ids.by_match" id) ("Equal.Ids.id_with" ("Equal.Ids.contains" "Equal.Ids.table") id)
+-- it rests on 183 other items; items that took an answer from native code: 19; axioms: none
+
+-- built in
+data "Prim.Native.Nat.ℕ" : Type 0 where
+  "Prim.Native.Nat.zero" : "Prim.Native.Nat.ℕ"
+  "Prim.Native.Nat.suc" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ"
+
+-- built in
+symbol "Prim.Native.Nat.@{◌*◌}" ≤ ⊤
+
+-- built in
+symbol "Prim.Native.Nat.@{◌+◌}" ≤ ⊤
+
+-- built in
+"Prim.Native.Nat.◌+◌.@unfolding" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ"
+"Prim.Native.Nat.◌+◌.@unfolding" = let "◌+◌.@elim" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" = elim "Prim.Native.Nat.ℕ" {0} (λ x. "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ") (λ n. n) (λ m hm n. "Prim.Native.Nat.suc" (hm n)) in λ x n. "◌+◌.@elim" x n
+
+-- built in
+sealed "Prim.Native.Nat.◌+◌" : Sub ("Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ") [Υ "Prim.Native.Nat.@{◌+◌}" ↦ "Prim.Native.Nat.◌+◌.@unfolding"]
+
+-- built in
+"Prim.Native.Nat.◌*◌.@unfolding" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ"
+"Prim.Native.Nat.◌*◌.@unfolding" = let "◌*◌.@elim" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" = elim "Prim.Native.Nat.ℕ" {0} (λ x. "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ") (λ n. "Prim.Native.Nat.zero") (λ m hm n. "Prim.Native.Nat.◌+◌" n (hm n)) in λ x n. "◌*◌.@elim" x n
+
+-- built in
+sealed "Prim.Native.Nat.◌*◌" : Sub ("Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ") [Υ "Prim.Native.Nat.@{◌*◌}" ↦ "Prim.Native.Nat.◌*◌.@unfolding"]
+
+data "std.List.Defs.List" {ℓ} (A : Type ℓ) : Type ℓ where
+  "std.List.Defs.[]" : "std.List.Defs.List" {ℓ} A
+  "std.List.Defs.◌∷◌" : A → "std.List.Defs.List" {ℓ} A → "std.List.Defs.List" {ℓ} A
+
+"Equal.Numbers.from_le" : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ"
+"Equal.Numbers.from_le" = let "from_le.@elim" : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" = elim "std.List.Defs.List" {0, 0} "Prim.Native.Nat.ℕ" (λ x. "Prim.Native.Nat.ℕ") (\nat 0) (λ b rest hrest. "Prim.Native.Nat.◌+◌" b ("Prim.Native.Nat.◌*◌" (\nat 256) hrest)) in λ x. "from_le.@elim" x
+
+-- built in
+symbol "Prim.Native.Nat.@{compare}" ≤ ⊤
+
+-- built in
+data "Prim.Native.Nat.Ordering" : Type 0 where
+  "Prim.Native.Nat.lt" : "Prim.Native.Nat.Ordering"
+  "Prim.Native.Nat.eq" : "Prim.Native.Nat.Ordering"
+  "Prim.Native.Nat.gt" : "Prim.Native.Nat.Ordering"
+
+-- built in
+"Prim.Native.Nat.compare.@unfolding" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.Ordering"
+"Prim.Native.Nat.compare.@unfolding" = let "compare.@elim" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.Ordering" = elim "Prim.Native.Nat.ℕ" {0} (λ x. "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.Ordering") (λ x. elim "Prim.Native.Nat.ℕ" {0} (λ x'. "Prim.Native.Nat.Ordering") "Prim.Native.Nat.eq" (λ n hn. "Prim.Native.Nat.lt") x) (λ m hm x. elim "Prim.Native.Nat.ℕ" {0} (λ x'. "Prim.Native.Nat.Ordering") "Prim.Native.Nat.gt" (λ n hn. hm n) x) in λ x x'. "compare.@elim" x x'
+
+-- built in
+sealed "Prim.Native.Nat.compare" : Sub ("Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.Ordering") [Υ "Prim.Native.Nat.@{compare}" ↦ "Prim.Native.Nat.compare.@unfolding"]
+
+data "std.Bool.Bool" : Type 0 where
+  "std.Bool.false" : "std.Bool.Bool"
+  "std.Bool.true" : "std.Bool.Bool"
+
+"native.Compare.is_le" : "Prim.Native.Nat.Ordering" → "std.Bool.Bool"
+"native.Compare.is_le" = let "is_le.@elim" : "Prim.Native.Nat.Ordering" → "std.Bool.Bool" = elim "Prim.Native.Nat.Ordering" {0} (λ x. "std.Bool.Bool") "std.Bool.true" "std.Bool.true" "std.Bool.false" in λ x. "is_le.@elim" x
+
+"native.Bool.leb" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "std.Bool.Bool"
+"native.Bool.leb" = λ m n. "native.Compare.is_le" ("Prim.Native.Nat.compare" m n)
+
+"native.List.length" {ℓ} : (A : Type ℓ) → "std.List.Defs.List" {ℓ} A → "Prim.Native.Nat.ℕ"
+"native.List.length" = λ A. let "length.@elim" : "std.List.Defs.List" {ℓ} A → "Prim.Native.Nat.ℕ" = elim "std.List.Defs.List" {ℓ, 0} A (λ x. "Prim.Native.Nat.ℕ") "Prim.Native.Nat.zero" (λ x xs hxs. "Prim.Native.Nat.suc" hxs) in λ x. "length.@elim" x
+
+"native.List.take" {ℓ} : (A : Type ℓ) → "Prim.Native.Nat.ℕ" → "std.List.Defs.List" {ℓ} A → "std.List.Defs.List" {ℓ} A
+"native.List.take" = λ A. let "take.@elim" : "Prim.Native.Nat.ℕ" → "std.List.Defs.List" {ℓ} A → "std.List.Defs.List" {ℓ} A = elim "Prim.Native.Nat.ℕ" {ℓ} (λ x. "std.List.Defs.List" {ℓ} A → "std.List.Defs.List" {ℓ} A) (λ xs. "std.List.Defs.[]") (λ n hn xs. elim "std.List.Defs.List" {ℓ, ℓ} A (λ xs'. "std.List.Defs.List" {ℓ} A) "std.List.Defs.[]" (λ x xs' hxs. "std.List.Defs.◌∷◌" x (hn xs')) xs) in λ x xs. "take.@elim" x xs
+
+"std.Bool.cond" {ℓ} : (A : Type ℓ) → "std.Bool.Bool" → A → A → A
+"std.Bool.cond" = λ A. let "cond.@elim" : "std.Bool.Bool" → A → A → A = elim "std.Bool.Bool" {ℓ} (λ x. A → A → A) (λ x y. y) (λ x y. x) in λ x x' y. "cond.@elim" x x' y
+
+"std.List.Defs.reverse_aux" {ℓ} : (A : Type ℓ) → "std.List.Defs.List" {ℓ} A → "std.List.Defs.List" {ℓ} A → "std.List.Defs.List" {ℓ} A
+"std.List.Defs.reverse_aux" = λ A. let "reverse_aux.@elim" : "std.List.Defs.List" {ℓ} A → "std.List.Defs.List" {ℓ} A → "std.List.Defs.List" {ℓ} A = elim "std.List.Defs.List" {ℓ, ℓ} A (λ x. "std.List.Defs.List" {ℓ} A → "std.List.Defs.List" {ℓ} A) (λ r. r) (λ x xs hxs r. hxs ("std.List.Defs.◌∷◌" x r)) in λ x r. "reverse_aux.@elim" x r
+
+"std.List.Defs.reverse" {ℓ} : (A : Type ℓ) → "std.List.Defs.List" {ℓ} A → "std.List.Defs.List" {ℓ} A
+"std.List.Defs.reverse" = λ A xs. "std.List.Defs.reverse_aux" {ℓ} A xs "std.List.Defs.[]"
+
+data "std.Option.Option" {ℓ} (A : Type ℓ) : Type ℓ where
+  "std.Option.none" : "std.Option.Option" {ℓ} A
+  "std.Option.some" : A → "std.Option.Option" {ℓ} A
+
+"Equal.Numbers.number" : "Prim.Native.Nat.ℕ" → "std.Bool.Bool" → "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" → "std.Option.Option" {0} "Prim.Native.Nat.ℕ"
+"Equal.Numbers.number" = λ width big rest. "std.Bool.cond" {0} ("std.Option.Option" {0} "Prim.Native.Nat.ℕ") ("native.Bool.leb" width ("native.List.length" {0} "Prim.Native.Nat.ℕ" rest)) ("std.Option.some" ("Equal.Numbers.from_le" ("std.Bool.cond" {0} ("std.List.Defs.List" {0} "Prim.Native.Nat.ℕ") big ("std.List.Defs.reverse" {0} "Prim.Native.Nat.ℕ" ("native.List.take" {0} "Prim.Native.Nat.ℕ" width rest)) ("native.List.take" {0} "Prim.Native.Nat.ℕ" width rest)))) "std.Option.none"
+
+"native.List.drop" {ℓ} : (A : Type ℓ) → "Prim.Native.Nat.ℕ" → "std.List.Defs.List" {ℓ} A → "std.List.Defs.List" {ℓ} A
+"native.List.drop" = λ A. let "drop.@elim" : "Prim.Native.Nat.ℕ" → "std.List.Defs.List" {ℓ} A → "std.List.Defs.List" {ℓ} A = elim "Prim.Native.Nat.ℕ" {ℓ} (λ x. "std.List.Defs.List" {ℓ} A → "std.List.Defs.List" {ℓ} A) (λ xs. xs) (λ n hn xs. elim "std.List.Defs.List" {ℓ, ℓ} A (λ xs'. "std.List.Defs.List" {ℓ} A) "std.List.Defs.[]" (λ x xs' hxs. hn xs') xs) in λ x xs. "drop.@elim" x xs
+
+"Equal.Numbers.u32_at" : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "std.Option.Option" {0} "Prim.Native.Nat.ℕ"
+"Equal.Numbers.u32_at" = λ bytes at. let x : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" = "native.List.drop" {0} "Prim.Native.Nat.ℕ" at bytes in elim "std.List.Defs.List" {0, 0} "Prim.Native.Nat.ℕ" (λ x'. "std.Option.Option" {0} "Prim.Native.Nat.ℕ") "std.Option.none" (λ a r1 hr1. let x' : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" = r1 in elim "std.List.Defs.List" {0, 0} "Prim.Native.Nat.ℕ" (λ x''. "std.Option.Option" {0} "Prim.Native.Nat.ℕ") "std.Option.none" (λ b r2 hr2. let x'' : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" = r2 in elim "std.List.Defs.List" {0, 0} "Prim.Native.Nat.ℕ" (λ x3. "std.Option.Option" {0} "Prim.Native.Nat.ℕ") "std.Option.none" (λ c r3 hr3. let x3 : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" = r3 in elim "std.List.Defs.List" {0, 0} "Prim.Native.Nat.ℕ" (λ x4. "std.Option.Option" {0} "Prim.Native.Nat.ℕ") "std.Option.none" (λ d r4 hr4. "std.Option.some" ("Prim.Native.Nat.◌+◌" a ("Prim.Native.Nat.◌*◌" (\nat 256) ("Prim.Native.Nat.◌+◌" b ("Prim.Native.Nat.◌*◌" (\nat 256) ("Prim.Native.Nat.◌+◌" c ("Prim.Native.Nat.◌*◌" (\nat 256) ("Prim.Native.Nat.◌+◌" d ("Prim.Native.Nat.◌*◌" (\nat 256) (\nat 0)))))))))) x3) x'') x') x
+
+"std.Path.◌≡◌" {ℓ} : (A : Type ℓ) → A → A → Type ℓ
+"std.Path.◌≡◌" = λ A a b. Path A a b
+
+"Equal.Numbers.lightcraft-base" : (bytes : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ") → (at : "Prim.Native.Nat.ℕ") → "std.Path.◌≡◌" {0} ("std.Option.Option" {0} "Prim.Native.Nat.ℕ") ("Equal.Numbers.u32_at" bytes at) ("Equal.Numbers.number" (\nat 4) "std.Bool.false" ("native.List.drop" {0} "Prim.Native.Nat.ℕ" at bytes))
+-- it rests on 164 other items; items that took an answer from native code: 14; axioms: none
+
+-- built in
+data "Prim.Native.Nat.ℕ" : Type 0 where
+  "Prim.Native.Nat.zero" : "Prim.Native.Nat.ℕ"
+  "Prim.Native.Nat.suc" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ"
+
+-- built in
+symbol "Prim.Native.Nat.@{◌*◌}" ≤ ⊤
+
+-- built in
+symbol "Prim.Native.Nat.@{◌+◌}" ≤ ⊤
+
+-- built in
+"Prim.Native.Nat.◌+◌.@unfolding" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ"
+"Prim.Native.Nat.◌+◌.@unfolding" = let "◌+◌.@elim" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" = elim "Prim.Native.Nat.ℕ" {0} (λ x. "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ") (λ n. n) (λ m hm n. "Prim.Native.Nat.suc" (hm n)) in λ x n. "◌+◌.@elim" x n
+
+-- built in
+sealed "Prim.Native.Nat.◌+◌" : Sub ("Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ") [Υ "Prim.Native.Nat.@{◌+◌}" ↦ "Prim.Native.Nat.◌+◌.@unfolding"]
+
+-- built in
+"Prim.Native.Nat.◌*◌.@unfolding" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ"
+"Prim.Native.Nat.◌*◌.@unfolding" = let "◌*◌.@elim" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" = elim "Prim.Native.Nat.ℕ" {0} (λ x. "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ") (λ n. "Prim.Native.Nat.zero") (λ m hm n. "Prim.Native.Nat.◌+◌" n (hm n)) in λ x n. "◌*◌.@elim" x n
+
+-- built in
+sealed "Prim.Native.Nat.◌*◌" : Sub ("Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ") [Υ "Prim.Native.Nat.@{◌*◌}" ↦ "Prim.Native.Nat.◌*◌.@unfolding"]
+
+data "std.List.Defs.List" {ℓ} (A : Type ℓ) : Type ℓ where
+  "std.List.Defs.[]" : "std.List.Defs.List" {ℓ} A
+  "std.List.Defs.◌∷◌" : A → "std.List.Defs.List" {ℓ} A → "std.List.Defs.List" {ℓ} A
+
+"native.List.drop" {ℓ} : (A : Type ℓ) → "Prim.Native.Nat.ℕ" → "std.List.Defs.List" {ℓ} A → "std.List.Defs.List" {ℓ} A
+"native.List.drop" = λ A. let "drop.@elim" : "Prim.Native.Nat.ℕ" → "std.List.Defs.List" {ℓ} A → "std.List.Defs.List" {ℓ} A = elim "Prim.Native.Nat.ℕ" {ℓ} (λ x. "std.List.Defs.List" {ℓ} A → "std.List.Defs.List" {ℓ} A) (λ xs. xs) (λ n hn xs. elim "std.List.Defs.List" {ℓ, ℓ} A (λ xs'. "std.List.Defs.List" {ℓ} A) "std.List.Defs.[]" (λ x xs' hxs. hn xs') xs) in λ x xs. "drop.@elim" x xs
+
+data "std.Option.Option" {ℓ} (A : Type ℓ) : Type ℓ where
+  "std.Option.none" : "std.Option.Option" {ℓ} A
+  "std.Option.some" : A → "std.Option.Option" {ℓ} A
+
+"Equal.Numbers.le_u16" : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "std.Option.Option" {0} "Prim.Native.Nat.ℕ"
+"Equal.Numbers.le_u16" = λ bytes at. let x : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" = "native.List.drop" {0} "Prim.Native.Nat.ℕ" at bytes in elim "std.List.Defs.List" {0, 0} "Prim.Native.Nat.ℕ" (λ x'. "std.Option.Option" {0} "Prim.Native.Nat.ℕ") "std.Option.none" (λ a r1 hr1. let x' : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" = r1 in elim "std.List.Defs.List" {0, 0} "Prim.Native.Nat.ℕ" (λ x''. "std.Option.Option" {0} "Prim.Native.Nat.ℕ") "std.Option.none" (λ b r2 hr2. "std.Option.some" ("Prim.Native.Nat.◌+◌" a ("Prim.Native.Nat.◌*◌" (\nat 256) ("Prim.Native.Nat.◌+◌" b ("Prim.Native.Nat.◌*◌" (\nat 256) (\nat 0)))))) x') x
+
+"Equal.Numbers.from_le" : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ"
+"Equal.Numbers.from_le" = let "from_le.@elim" : "std.List.Defs.List" {0} "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" = elim "std.List.Defs.List" {0, 0} "Prim.Native.Nat.ℕ" (λ x. "Prim.Native.Nat.ℕ") (\nat 0) (λ b rest hrest. "Prim.Native.Nat.◌+◌" b ("Prim.Native.Nat.◌*◌" (\nat 256) hrest)) in λ x. "from_le.@elim" x
+
+-- built in
+symbol "Prim.Native.Nat.@{compare}" ≤ ⊤
+
+-- built in
+data "Prim.Native.Nat.Ordering" : Type 0 where
+  "Prim.Native.Nat.lt" : "Prim.Native.Nat.Ordering"
+  "Prim.Native.Nat.eq" : "Prim.Native.Nat.Ordering"
+  "Prim.Native.Nat.gt" : "Prim.Native.Nat.Ordering"
+
+-- built in
+"Prim.Native.Nat.compare.@unfolding" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.Ordering"
+"Prim.Native.Nat.compare.@unfolding" = let "compare.@elim" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.Ordering" = elim "Prim.Native.Nat.ℕ" {0} (λ x. "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.Ordering") (λ x. elim "Prim.Native.Nat.ℕ" {0} (λ x'
