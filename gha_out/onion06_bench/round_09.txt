@@ -1,0 +1,7 @@
+=== dev //neu/clones:clones  — код 0, 1 с
+
+Target //neu/clones:clones.dev up-to-date:
+  bazel-bin/neu/clones/clones.dev
+clones passes its trial. Only a build checks the rest, and gives a verdict.
+
+круг 09 закончен в 16:59:44 UTC
