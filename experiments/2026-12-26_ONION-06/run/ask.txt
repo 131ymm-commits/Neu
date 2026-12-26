@@ -1,1 +1,1 @@
-build --subcommands //neu/clones_rust:clones_rust
+script contracts.sh

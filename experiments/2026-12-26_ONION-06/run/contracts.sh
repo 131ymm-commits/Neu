@@ -14,10 +14,11 @@ away; rm -f "$TO"/*.tsv "$TO"/said_*.txt; : > "$TO/contracts.tsv"; : > "$TO/answ
 try() {                 # имя, цели…
   local name=$1 code=0 t; t=$(date +%s); shift
   bz build --subcommands "$@" < /dev/null > "/tmp/$name.txt" 2>&1 || code=$?
-  sed -n "s/^SUBCOMMAND: # \([^ ]*\) \[action .*mnemonic: \([A-Za-z]*\).*/\1\t\2/p" "/tmp/$name.txt" | grep -P '\tRattle' | sort | uniq > "$TO/steps_$name.tsv"
+  # «SUBCOMMAND: # _library rule target //neu/base/ids:ids [action …, mnemonic: RattleTheorem]» → цель и шаг
+  sed -nE 's/^SUBCOMMAND: # (.* )?(\/\/[^ ]+) \[action .*mnemonic: ([A-Za-z]+).*/\2\t\3/p' "/tmp/$name.txt" | grep "$(printf '\t')Rattle" | sort -u > "$TO/steps_$name.tsv"
   # убираю записи о командах и слова самого Bazel; остаётся то, что сказал компилятор
   awk '/^SUBCOMMAND: / {skip = 1; next} skip {if ($0 !~ /\\$/) skip = 0; next} {print}' "/tmp/$name.txt" \
-    | grep -vE '^(Loading|Analyzing|Computing|DEBUG|# Configuration|# Execution|\[[0-9, /]+\]|INFO: (Analyzed|From|Elapsed|Found|Running|Build completed|[0-9]+ process))' | head -c 40000 > "$TO/said_$name.txt"
+    | grep -vE '^(Loading|Analyzing|Computing|DEBUG|Starting local|Use --|# Configuration|# Execution|# Runner|\[[0-9, /]+\]|INFO: (Analyzed|From|Elapsed|Found|Running|Build completed|[0-9]+ process))' | head -c 40000 > "$TO/said_$name.txt"
   printf '%s\t%s\t%s\t%s\n' "$name" "$code" $(($(date +%s) - t)) "$*" | tee -a "$TO/contracts.tsv"
 }
 ask() {                 # имя, программы…: запустить и записать ответ, размер и отпечаток
