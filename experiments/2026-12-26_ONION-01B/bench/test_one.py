@@ -89,7 +89,7 @@ eq(R('a: !foo bar\nb: !foo [1]\nc: !foo {x: 1}\n'), {'a': TaggedValue('!foo', 'b
 for bad in ('a: [1', 'a: 1\n---\nb: 2\n', '? [1, 2]\n: x\n'):
     try: R(bad); eq(1, 0, 'отказ ' + bad)
     except ValueError as e: eq(str(e).startswith('Cannot parse as YAML ('), True, 'слова отказа ' + bad)
-eq(P({'b': 'yes', 'a': [1, None], 'c': 'x\ny', 'd': 1e100, 'e': '1:30', 'f': 'é 😀'}), "b: 'yes'\na:\n- 1\n- null\nc: \"x\\ny\"\nd: 1.0e+100\ne: '1:30'\nf: é 😀\n", 'remarshal: запись'); eq(P('x'), 'x\n...\n', 'одиночное значение')
+eq(P({'b': 'yes', 'a': [1, None], 'c': 'x\ny', 'd': 1e100, 'e': '1:30', 'f': 'é 😀'}), "b: 'yes'\na:\n- 1\n- null\nc: \"x\\ny\"\nd: 1.0e+100\ne: '1:30'\nf: é 😀\n", 'remarshal: запись'); eq(P('x'), 'x\n...\n', 'одиночное значение'); eq(P({'a': set('zyxwvu')}), 'a: !!set\n' + ''.join(f'  {c}: null\n' for c in 'uvwxyz'), 'множество по порядку')
 eq(P({'a': 'x\ny', 'b': 'z'}, style_newline='|'), 'a: |-\n  x\n  y\nb: z\n', 'вид текста с переносами задан'); eq(P({'a': 'x\ny', 'b': 'z', 'c': 1}, style='"'), '"a": "x\\ny"\n"b": "z"\n"c": !!int "1"\n', 'вид задан для всех'); eq(P({'a': 1}, version=(1, 2)), '%YAML 1.2\n---\na: 1\n', 'версия названа')
 x = [1]; eq(P({'a': x, 'b': x}), 'a: &id001\n- 1\nb: *id001\n', 'ссылка'); eq(P({'a': x, 'b': x}, expand_aliases=True), 'a:\n- 1\nb:\n- 1\n', 'ссылки раскрыты'); eq(P({'a': TaggedValue('!foo', 'bar'), 'b': TaggedValue('!foo', [1])}), "a: !foo 'bar'\nb: !foo\n- 1\n", 'метка наружу')
 eq(P({'a': {'b': [{'c': 1}]}}, indent=4), 'a:\n    b:\n    -   c: 1\n', 'отступ 4'); eq(P({'a': 'word ' * 10}, width=20).count('\n') > 2, True, 'ширина')

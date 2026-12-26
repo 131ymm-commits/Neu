@@ -71,7 +71,7 @@ def remarshal(on):
 
         def tagged(d, x): node = d.represent_data(x.value); node.tag = x.tag; return node
 
-        Dumper.add_representer(str, text); Dumper.add_representer(TaggedValue, tagged)
+        Dumper.add_representer(str, text); Dumper.add_representer(TaggedValue, tagged); Dumper.add_representer(set, lambda d, x: d.represent_set(sorted(x, key=str)))      # множество - по порядку названий, как у shyaml: иначе порядок случаен
         if options.expand_aliases: Dumper.ignore_aliases = lambda *_: True
         try: return yaml.dump(data, Dumper=Dumper, default_flow_style=False, default_style=options.style or None, allow_unicode=True, sort_keys=False, indent=options.indent, width=options.width, version=options.version).encode()
         except yaml.YAMLError as e: raise ValueError(f'Cannot convert data to YAML ({getattr(e, "problem", None) or e})')
