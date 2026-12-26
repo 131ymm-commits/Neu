@@ -1,6 +1,7 @@
 -- Если знака нет в строке "._-", то он не точка, не «_» и не «-».
 from Prim.Native.Nat use ℕ
 from Rattle.core.specs.Sequences.Search use HasAny
+from Rattle.core.specs.Traits.Cmp use is_eq, nat_cmp
 from native.Bool use eqb
 from native.List use get_elem?
 from std.Bool use Bool, false, false≢true, true, ◌||◌
@@ -12,15 +13,19 @@ from std.Path use refl, sym, ◌∙◌, ◌≡◌
 abbrev marks : List ℕ
 marks = 46 ∷ 95 ∷ 45 ∷ []
 
+-- так сравнивает байты сама библиотека
+abbrev same_as : (b x : ℕ) → Bool
+same_as b x = is_eq (nat_cmp x b)
+
 not_true : (t : Bool) → (t ≡ true → ⊥) → t ≡ false
 not_true true never = absurd (never refl)
 not_true false _ = refl
 
 pub unmarked : (b : ℕ) (found : Bool)
-    → ((found ≡ true) ↔ HasAny (λ x. eqb x b) marks)
+    → ((found ≡ true) ↔ HasAny (same_as b) marks)
     → found ≡ false
     → (eqb b 46 || eqb b 95 || eqb b 45) ≡ false
 unmarked b found is missing =
-    let absent : (i x : ℕ) → get_elem? marks i ≡ some x → eqb x b ≡ false =
-      λ i x at. not_true (eqb x b) (λ same. false≢true (sym missing ∙ is.1 (i, x, at, same))) in
+    let absent : (i x : ℕ) → get_elem? marks i ≡ some x → same_as b x ≡ false =
+      λ i x at. not_true (same_as b x) (λ same. false≢true (sym missing ∙ is.1 (i, x, at, same))) in
     grind_qf only (absent 0 46 refl, absent 1 95 refl, absent 2 45 refl)
