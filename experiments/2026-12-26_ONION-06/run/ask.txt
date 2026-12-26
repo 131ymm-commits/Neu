@@ -1,1 +1,1 @@
-script native.sh
+стоп
