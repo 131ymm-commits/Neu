@@ -36,6 +36,16 @@ def history():
         c = Hs.counts(d); same((c['перемен'], c['строк добавлено'], c['рождение, строк']), (3, 4, 4), 'счёт')
 
 
+def script():
+    """Программа без расширения, потом переименована в модуль: рождение - первая версия без расширения, а не переезд. Файл без расширения и без строки запуска Python не код."""
+    with tempfile.TemporaryDirectory() as t:
+        env = {'PATH': os.environ['PATH'], 'HOME': t, **{f'GIT_{a}_{b}': 'Some Body' if b == 'NAME' else 's@example.org' for a in ('AUTHOR', 'COMMITTER') for b in ('NAME', 'EMAIL')}}; git = lambda *a: subprocess.run(['git', '-C', t + '/r', *a], check=True, capture_output=True, env=env).stdout.decode().strip(); os.makedirs(t + '/r'); git('init', '-q', '-b', 'main')
+        def commit(f, x, m): open(f'{t}/r/{f}', 'w').write(x); git('add', '-A'); git('commit', '-q', '-m', m)
+        body = 'import os\na = 1\nb = 2\nc = 3\nd = 4\ne = 5\n'; commit('tool', body, 'birth without the first line'); commit('LICENSE', 'text\n', 'licence'); commit('tool', '#!/usr/bin/env python\n' + body, 'first line'); git('mv', 'tool', 'tool.py'); commit('tool.py', '#!/usr/bin/env python\n' + body + 'f = 6\n', 'move and one line')
+        subprocess.run(['git', 'clone', '-q', '--bare', t + '/r', t + '/bare'], check=True, env=env); d = Hs.program(t + '/bare', git('rev-parse', 'HEAD')[:12])
+        same([(r['плюс'], r['минус'], r['рождение']) for r in d['перемены']], [(6, 0, True), (1, 0, False), (1, 0, False)], 'программа без расширения'); same((d['файлы без расширения'], d['размер сейчас']), (['tool'], 8), 'файлы без расширения')
+
+
 def lines():
     """Две команды. shared: обе входят в both, но вторая - только в свою ветку; only_a - одна; never - никто; у модуля и класса строки не считаются."""
     lib = 'import os\n\nclass K:\n    z = 1\n    def m(self):\n        return self.z\n\ndef both(x):\n    if x == "a":\n        return "A"\n    y = 1\n    return "B"\n\ndef only_a():\n    def inner():\n        return 5\n    return inner()\n\ndef never():\n    return 0\n'
@@ -47,4 +57,4 @@ def lines():
     same({x[2] for x in j['команды']['b']['вошла'] if x[0] == f}, {'K.m', 'both'}, 'входы')
 
 
-if __name__ == '__main__': history(); lines(); print('проверок прошло', n)
+if __name__ == '__main__': history(); script(); lines(); print('проверок прошло', n)

@@ -25,7 +25,16 @@ def scrub(text, names):
     return AT.sub('[...]', text)
 
 
-def own(path): return not PACK.search(path) and H.kind(path) == 'own'
+def scripts(repo):
+    """Файлы без расширения, у которых в какой-нибудь версии первая строка - запуск Python: так программы лежали до того, как стали модулем (shyaml до 2018 года)."""
+    names = {x for x in H.git(repo, 'log', '--all', '--format=', '--name-only', '--no-renames').decode('utf-8', 'replace').split('\n') if x and '.' not in os.path.basename(x)}; out = set()
+    for f in names:
+        for h in H.git(repo, 'log', '--all', '--diff-filter=AM', '--format=%H', '--', f).decode().split():
+            if re.match(rb'#!.*python', H.git(repo, 'show', f'{h}:{f}')): out.add(f); break
+    return out
+
+
+def own(path, extra=()): return not PACK.search(path) and (path in extra or H.kind(path) == 'own')
 
 
 def parse(diff):
@@ -45,9 +54,9 @@ def parse(diff):
 
 
 def program(repo, head):
-    names = people(repo); rows = []; born = False; total = int(H.git(repo, 'rev-list', '--count', head)); mark = H.git(repo, 'log', '--no-merges', '--reverse', '--topo-order', '--date=format:%Y-%m', '--format=%H %ad', head).decode().split('\n')
+    names = people(repo); extra = scripts(repo); rows = []; born = False; total = int(H.git(repo, 'rev-list', '--count', head)); mark = H.git(repo, 'log', '--no-merges', '--reverse', '--topo-order', '--date=format:%Y-%m', '--format=%H %ad', head).decode().split('\n')
     for i, l in enumerate(x for x in mark if x):
-        h, when = l.split(); files = [f for f in parse(H.git(repo, 'diff-tree', '-r', '-p', '-U0', '-M', '--root', '--no-commit-id', h).decode('utf-8', 'replace')) if own(f['файл'] or f['прежде'])]
+        h, when = l.split(); files = [f for f in parse(H.git(repo, 'diff-tree', '-r', '-p', '-U0', '-M', '--root', '--no-commit-id', h).decode('utf-8', 'replace')) if own(f['файл'] or f['прежде'], extra)]
         plus = sum(x[0] == '+' for f in files for x in f['строки']); minus = sum(x[0] == '-' for f in files for x in f['строки'])
         if not plus + minus: continue
         row = {'n': i + 1, 'коммит': h[:12], 'когда': when, 'плюс': plus, 'минус': minus, 'рождение': not born and plus > 0, 'сообщение': scrub(H.git(repo, 'show', '-s', '--format=%B', h).decode('utf-8', 'replace'), names).strip()[:900], 'файлы': [], 'функции': []}
@@ -58,14 +67,14 @@ def program(repo, head):
         row['функции'] = list(dict.fromkeys(row['функции']))[:14]; rows.append(row)
     size = 0
     for p in H.git(repo, 'ls-tree', '-r', '--name-only', head).decode('utf-8', 'replace').split('\n'):
-        if p and own(p): size += sum(bool(x.strip()) for x in H.git(repo, 'show', f'{head}:{p}').decode('utf-8', 'replace').split('\n'))
-    return {'коммитов всего': total, 'обычных': sum(1 for x in mark if x), 'размер сейчас': size, 'перемены': rows}
+        if p and own(p, extra): size += sum(bool(x.strip()) for x in H.git(repo, 'show', f'{head}:{p}').decode('utf-8', 'replace').split('\n'))
+    return {'файлы без расширения': sorted(extra), 'коммитов всего': total, 'обычных': sum(1 for x in mark if x), 'размер сейчас': size, 'перемены': rows}
 
 
 def counts(d):
     v = [r for r in d['перемены'] if not r['рождение']]; size = sorted((r['плюс'] for r in v), reverse=True); year = collections.Counter()
     for r in v: year[r['когда'][:4]] += r['плюс']
-    return {'коммитов всего': d['коммитов всего'], 'обычных': d['обычных'], 'размер сейчас': d['размер сейчас'], 'перемен': len(v), 'рождение, строк': sum(r['плюс'] for r in d['перемены'] if r['рождение']), 'строк добавлено': sum(size), 'в размерах': round(sum(size) / d['размер сейчас'], 2),
+    return {'файлы без расширения': d['файлы без расширения'], 'коммитов всего': d['коммитов всего'], 'обычных': d['обычных'], 'размер сейчас': d['размер сейчас'], 'перемен': len(v), 'рождение, строк': sum(r['плюс'] for r in d['перемены'] if r['рождение']), 'строк добавлено': sum(size), 'в размерах': round(sum(size) / d['размер сейчас'], 2),
             'длиннее 20': sum(x > 20 for x in size), 'пять крупнейших': size[:5], 'по годам': dict(sorted(year.items()))}
 
 
