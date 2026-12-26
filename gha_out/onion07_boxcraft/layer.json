@@ -1,0 +1,215 @@
+{
+ "клон": "boxcraft",
+ "снимок": "05384a8ce43d0313f5131c0c960ff237a2019c10",
+ "хранилища издателя": {
+  "craft-libs": [
+   "d5d340ef93f4"
+  ],
+  "egui": [
+   "3825167ffcd8"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [],
+ "ставит себе": [],
+ "своя ревизия": "d5d340ef93f4",
+ "минут всего": 6.9,
+ "своя": {
+  "код": 0,
+  "минут": 1.9,
+  "заменено номеров": 0,
+  "слой": {},
+  "ревизий craft-libs в сборке": 1,
+  "ошибок в клоне": 0,
+  "файлов клона с ошибкой": 0,
+  "ошибок в библиотеке": 0,
+  "пакеты с ошибкой": [],
+  "виды": {},
+  "примеры": [],
+  "иначе": [
+   "  --> apps/boxcraft-web/Cargo.toml:24:1",
+   "   |",
+   "24 | craft-web-host.workspace = true",
+   "   | ^^^^^^^^^^^^^^",
+   "   |",
+   "help: consider removing the dependency on `craft-web-host`",
+   "warning: `boxcraft-web` (manifest) generated 2 warnings",
+   "    Finished `dev` profile [unoptimized] target(s) in 1m 54s"
+  ],
+  "проверки": {
+   "не запустились": [
+    "warning: `boxcraft-web` (manifest) generated 2 warnings",
+    "    Finished `test` profile [unoptimized] target(s) in 2m 33s",
+    "────────────",
+    " Nextest run ID a1443be6-0ce3-43ec-9958-4f82d10eb4a9 with nextest profile: neu",
+    "    Starting 879 tests across 19 binaries (30 tests skipped)",
+    "────────────",
+    "     Summary [  26.475s] 879 tests run: 874 passed, 5 failed, 30 skipped",
+    "error: test run failed"
+   ],
+   "код": 100
+  }
+ },
+ "общая": {
+  "код": 101,
+  "минут": 0.4,
+  "заменено номеров": 28,
+  "слой": {
+   "craft-libs": "2490dbdafbea",
+   "acadrust": "468b9d8e3177",
+   "craft-ai-integrations": "d94a3593adcf",
+   "winprint.rs": "bedb1ab87a04",
+   "egui": "3825167ffcd8",
+   "harfbuzz": "cc507829e86a",
+   "indd-utils": "7f3060e5bce7",
+   "vectorcraft": "6b3a6b8788eb",
+   "winit": "60d49bec0ab2"
+  },
+  "ревизий craft-libs в сборке": 1,
+  "ошибок в клоне": 0,
+  "файлов клона с ошибкой": 0,
+  "ошибок в библиотеке": 1,
+  "пакеты с ошибкой": [
+   "craft-pathops"
+  ],
+  "виды": {
+   "[E0599]": 1
+  },
+  "примеры": [
+   "/root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/pathops/src/weld.rs: [E0599] no method named `compute_positions_where` found for reference `&linesweeper::topology::Topology<W>` i"
+  ],
+  "иначе": []
+ },
+ "не нашлись ревизии": [],
+ "ревизии": {
+  "d5d340ef93f4": {
+   "дата": "warning: refname 'HEAD' is ambiguous.\n2026-12-23T17:00:59-08:00",
+   "код": 0,
+   "минут": 0.6,
+   "заменено номеров": 0,
+   "слой": {
+    "craft-libs": "d5d340ef93f4",
+    "acadrust": "468b9d8e3177",
+    "craft-ai-integrations": "d94a3593adcf",
+    "winprint.rs": "08c5460c2874",
+    "egui": "3825167ffcd8",
+    "harfbuzz": "cc507829e86a",
+    "indd-utils": "7f3060e5bce7",
+    "vectorcraft": "6b3a6b8788eb",
+    "winit": "60d49bec0ab2"
+   },
+   "ревизий craft-libs в сборке": 1,
+   "ошибок в клоне": 0,
+   "файлов клона с ошибкой": 0,
+   "ошибок в библиотеке": 0,
+   "пакеты с ошибкой": [],
+   "виды": {},
+   "примеры": [],
+   "иначе": [
+    "  --> apps/boxcraft-web/Cargo.toml:24:1",
+    "   |",
+    "24 | craft-web-host.workspace = true",
+    "   | ^^^^^^^^^^^^^^",
+    "   |",
+    "help: consider removing the dependency on `craft-web-host`",
+    "warning: `boxcraft-web` (manifest) generated 2 warnings",
+    "    Finished `dev` profile [unoptimized] target(s) in 34.25s"
+   ]
+  },
+  "2490dbdafbea": {
+   "дата": "warning: refname 'HEAD' is ambiguous.\n2026-12-26T00:00:18-08:00",
+   "код": 101,
+   "минут": 0.1,
+   "заменено номеров": 28,
+   "слой": {
+    "craft-libs": "2490dbdafbea",
+    "acadrust": "468b9d8e3177",
+    "craft-ai-integrations": "d94a3593adcf",
+    "winprint.rs": "bedb1ab87a04",
+    "egui": "3825167ffcd8",
+    "harfbuzz": "cc507829e86a",
+    "indd-utils": "7f3060e5bce7",
+    "vectorcraft": "6b3a6b8788eb",
+    "winit": "60d49bec0ab2"
+   },
+   "ревизий craft-libs в сборке": 1,
+   "ошибок в клоне": 0,
+   "файлов клона с ошибкой": 0,
+   "ошибок в библиотеке": 1,
+   "пакеты с ошибкой": [
+    "craft-pathops"
+   ],
+   "виды": {
+    "[E0599]": 1
+   },
+   "примеры": [
+    "/root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/pathops/src/weld.rs: [E0599] no method named `compute_positions_where` found for reference `&linesweeper::topology::Topology<W>` i"
+   ],
+   "иначе": []
+  },
+  "d22350d16a2f": {
+   "дата": "warning: refname 'HEAD' is ambiguous.\n2026-12-25T20:45:23-08:00",
+   "код": 101,
+   "минут": 0.4,
+   "заменено номеров": 28,
+   "слой": {
+    "craft-libs": "d22350d16a2f",
+    "acadrust": "468b9d8e3177",
+    "craft-ai-integrations": "d94a3593adcf",
+    "winprint.rs": "bedb1ab87a04",
+    "egui": "3825167ffcd8",
+    "harfbuzz": "cc507829e86a",
+    "indd-utils": "7f3060e5bce7",
+    "vectorcraft": "6b3a6b8788eb",
+    "winit": "60d49bec0ab2"
+   },
+   "ревизий craft-libs в сборке": 1,
+   "ошибок в клоне": 0,
+   "файлов клона с ошибкой": 0,
+   "ошибок в библиотеке": 1,
+   "пакеты с ошибкой": [
+    "craft-pathops"
+   ],
+   "виды": {
+    "[E0599]": 1
+   },
+   "примеры": [
+    "/root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/d22350d/crates/pathops/src/weld.rs: [E0599] no method named `compute_positions_where` found for reference `&linesweeper::topology::Topology<W>` i"
+   ],
+   "иначе": []
+  },
+  "504a120487ea": {
+   "дата": "warning: refname 'HEAD' is ambiguous.\n2026-12-25T18:06:55+01:00",
+   "код": 101,
+   "минут": 0.4,
+   "заменено номеров": 28,
+   "слой": {
+    "craft-libs": "504a120487ea",
+    "acadrust": "468b9d8e3177",
+    "craft-ai-integrations": "d94a3593adcf",
+    "winprint.rs": "bedb1ab87a04",
+    "egui": "3825167ffcd8",
+    "harfbuzz": "cc507829e86a",
+    "indd-utils": "7f3060e5bce7",
+    "vectorcraft": "6b3a6b8788eb",
+    "winit": "60d49bec0ab2"
+   },
+   "ревизий craft-libs в сборке": 1,
+   "ошибок в клоне": 0,
+   "файлов клона с ошибкой": 0,
+   "ошибок в библиотеке": 1,
+   "пакеты с ошибкой": [
+    "craft-pathops"
+   ],
+   "виды": {
+    "[E0599]": 1
+   },
+   "примеры": [
+    "/root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/504a120/crates/pathops/src/weld.rs: [E0599] no method named `compute_positions_where` found for reference `&linesweeper::topology::Topology<W>` i"
+   ],
+   "иначе": []
+  }
+ }
+}
