@@ -5,7 +5,7 @@ from native.Bool use eqb
 from native.List use get_elem?
 from std.Bool use Bool, false, false≢true, true, ◌||◌
 from std.List use List, [], ◌∷◌
-from std.Logic use ⊥, ◌↔◌
+from std.Logic use ◌↔◌
 from std.Option use some
 from std.Path use refl, ◌≡◌
 
@@ -22,8 +22,8 @@ listed (suc (suc zero)) x at = grind_qf only at
 listed (suc (suc (suc i))) x at = grind_qf only at
 
 not_true : (t : Bool) → (t ≡ true → ⊥) → t ≡ false
-not_true true no = absurd (no refl)
-not_true false no = refl
+not_true true never = absurd (never refl)
+not_true false _ = refl
 
 pub in_marks : (b : ℕ) (found : Bool)
     → ((found ≡ true) ↔ HasAny (λ x. eqb x b) marks) → found ≡ is_mark b

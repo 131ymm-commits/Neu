@@ -1,3 +1,2 @@
 dev //neu/clones:clones
-dev //neu/clones_rust:clones_rust
-dev //neu/base/ids_broken:ids
+dev //neu/programs/texts:texts
