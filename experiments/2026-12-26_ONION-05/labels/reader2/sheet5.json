@@ -1,0 +1,22 @@
+{
+  "101": {"a": "Render an image's pixels from a surface, sampled at a stride and colored.", "b": "Return mask outline points with closed and inverted flags, transformed, or none.", "code": "different"},
+  "102": {"a": "Return the visible bounding box of an item, cropped by its clip path.", "b": "Return path bounds and outer stroke bounds of a shape layer.", "code": "different"},
+  "103": {"a": "Build the typography feature panel and apply chosen OpenType changes.", "b": "Show the download-operating-system panel with progress and installer list.", "code": "different"},
+  "104": {"a": "Sum the base64 size of inline source and reference inputs.", "b": "Return squared weighted distance from a point to a node's box.", "code": "different"},
+  "105": {"a": "Convert an integer to lowercase Roman numerals, capped at 50000.", "b": "Convert an integer to uppercase Roman numerals.", "code": "same"},
+  "106": {"a": "Build the actions footer and return recording and playback events from clicks.", "b": "Draw the first-run footer with back, continue and progress indicator.", "code": "different"},
+  "107": {"a": "Compute two flags for a leaving document from library and busy state.", "b": "Build a replica document from changes, erroring if it has no page.", "code": "different"},
+  "108": {"a": "Check a style name is the normal style or a defined style of the document.", "b": "Check a font family's face has a named style or a matching alias.", "code": "different"},
+  "109": {"a": "Read a JSON value as a finite number, returning it or an error.", "b": "Check a JSON value is a finite number, returning unit or an error.", "code": "same"},
+  "110": {"a": "Check whether named GL devices appear in the help text.", "b": "Parse adb device list lines into device records.", "code": "different"},
+  "111": {"a": "Pack operation values into a byte vector.", "b": "Open a file dialog for a purpose, recovering pickers and filters.", "code": "different"},
+  "112": {"a": "Return labelled choices for an option, with special sorting and labels.", "b": "Find the earliest keyframe start time matching a label.", "code": "different"},
+  "113": {"a": "List keyframe transform and spatial tangent command specs.", "b": "List MIDI note range delete and insert command specs.", "code": "same"},
+  "114": {"a": "Read a little-endian u32 at an offset, or none if out of range.", "b": "Read a little-endian u16 at an offset, or none if out of range.", "code": "same"},
+  "115": {"a": "Decide whether a path is ours, by link folder, name and canonical lead.", "b": "Find the name of a brush definition, preferring its own slot.", "code": "different"},
+  "116": {"a": "Check a document is open and at least three mergeable grayscale documents exist.", "b": "Check a composition is open and at least two layers are selected.", "code": "same"},
+  "117": {"a": "Apply deltas, grid snapping and clamps to selected piano-roll notes.", "b": "Record a key edit event, pairing a press with its event.", "code": "different"},
+  "118": {"a": "Relink a folder's assets for an extension through an app command.", "b": "Save an effect preset from name, fields and options.", "code": "different"},
+  "119": {"a": "Return the story and table of the box containing a point, preferring the largest table.", "b": "Get a develop table scaled by amount, when the amount is positive.", "code": "different"},
+  "120": {"a": "Compute guided-filter coefficient means over a box window.", "b": "Validate a gradient mesh and zero handles on its outer edges.", "code": "different"}
+}

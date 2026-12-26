@@ -1,0 +1,1018 @@
+=== 101 ===
+--- A ---
+fn f_A(s: &Surface, r: Rect, factor: u32, color: impl Fn(f32) -> Color32 + Sync) -> Vec<Color32> {
+    let (w, h) = (r.width().div_ceil(factor) as usize, r.height().div_ceil(factor) as usize);
+    let mut px = vec![Color32::TRANSPARENT; w * h];
+    let row = |y: usize, out: &mut [Color32]| {
+        let mut vals = vec![0.0f32; out.len()];
+        s.sample_row_strided(r.y0 + (y as u32 * factor) as i32, r.x0, factor as i32, 0, &mut vals);
+        for (o, v) in out.iter_mut().zip(vals) {
+            *o = color(v);
+        }
+    };
+    if w == 0 {
+        return px;
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        use rayon::prelude::*;
+        px.par_chunks_mut(w).enumerate().for_each(|(y, out)| row(y, out));
+    }
+    #[cfg(target_arch = "wasm32")]
+    for (y, out) in px.chunks_mut(w).enumerate() {
+        row(y, out);
+    }
+    px
+}
+--- B ---
+fn f_B(ctx: &EffectCtx, b: &Buf, idx: usize) -> Option<(Vec<[f64; 2]>, bool, bool)> {
+    let m = ctx.env.masks.get(idx.checked_sub(1)?)?;
+    if m.points.is_empty() {
+        return None;
+    }
+    Some((m.points.iter().map(|&q| [q[0] * b.scale + b.offset[0], q[1] * b.scale + b.offset[1]]).collect(), m.closed, m.inverted))
+}
+
+=== 102 ===
+--- A ---
+fn f_A(it: &Item) -> Rect {
+    let frame = it.inner_bounds();
+    if !it.fill.is_none() || !it.stroke.is_none() {
+        return frame;
+    }
+    let Some(g) = it.graphic() else { return frame };
+    let Some(shown) = g.shown_bounds(frame) else { return frame };
+    // A clipping path crops the image further.
+    let Some((path, even_odd)) = g.clip_region().filter(|(p, _)| !p.is_empty()) else { return shown };
+    if even_odd {
+        // An inverted clip keeps the graphic's rectangle minus the path, so the box ends where a
+        // rectangular path removes a side of it, not at the combined region's outer edge.
+        let Some(clip) = g.clip.as_ref() else { return shown };
+        let mut excluded = clip.path.to_bezpath();
+        excluded.apply_affine(g.xf);
+        let hole = excluded.bounding_box();
+        // Only a rectangular hole removes whole strips; any other shape leaves pixels inside its box.
+        // It is one rectangle when it is a single subpath of straight lines that run along its
+        // box's sides, from corner to corner, and covers the box once: such a path winds the same
+        // number of times round every point inside the box, so covering it once means once
+        // everywhere (a triangle drawn twice, or a bow tie, has diagonal sides).
+        let corner = |p: Point| (p.x == hole.x0 || p.x == hole.x1) && (p.y == hole.y0 || p.y == hole.y1);
+        let els = excluded.elements();
+        let pts: Vec<Point> = els
+            .iter()
+            .filter_map(|e| match e {
+                PathEl::MoveTo(p) | PathEl::LineTo(p) => Some(*p),
+                _ => None,
+            })
+            .collect();
+        let along_sides = pts.iter().zip(pts.iter().cycle().skip(1)).all(|(a, b)| a.x == b.x || a.y == b.y);
+        let one_rect = els.iter().filter(|e| matches!(e, PathEl::MoveTo(_))).count() == 1
+            && along_sides
+            && els.iter().all(|e| match e {
+                PathEl::MoveTo(p) | PathEl::LineTo(p) => corner(*p),
+                PathEl::ClosePath => true,
+                _ => false,
+            });
+        if !one_rect || (excluded.area().abs() - hole.area()).abs() > 1e-6 * hole.area().max(1.0) {
+            return shown;
+        }
+        let kept = bounds_without(shown, hole);
+        return if kept.width() > 0.0 && kept.height() > 0.0 { kept } else { shown };
+    }
+    let clipped = shown.intersect(path.bounding_box());
+    if clipped.width() > 0.0 && clipped.height() > 0.0 { clipped } else { shown }
+}
+--- B ---
+fn f_B(shape: &ShapeLayer, tol: f64) -> Option<(Bounds, Bounds)> {
+    let lines = flatten_path(&shape.path, tol);
+    let path = points_bounds(lines.iter().flat_map(|l| l.pts.iter()))?;
+    let stroke = shape.stroke.as_ref().filter(|s| s.width > 0.0 && s.opacity > 0.0);
+    if shape.fill.is_none() && stroke.is_none() {
+        return None;
+    }
+    let Some(s) = stroke else { return Some((path, path)) };
+    let all_closed = shape.path.subpaths.iter().all(|sp| sp.closed);
+    let mut style = stroke_style(s);
+    if all_closed && s.align == StrokeAlign::Inside {
+        // An inside stroke is clipped by the fill area: nothing is painted beyond the path.
+        return Some((path, path));
+    }
+    if all_closed && s.align == StrokeAlign::Outside {
+        // As the renderer does: a centred outline twice as wide, of which the outer half shows.
+        style.width *= 2.0;
+    }
+    let outline = stroke_polygons(&lines, &style, tol);
+    let outer = points_bounds(outline.iter().flatten()).map_or(path, |o| (o.0.min(path.0), o.1.min(path.1), o.2.max(path.2), o.3.max(path.3)));
+    Some((path, outer))
+}
+
+=== 103 ===
+--- A ---
+fn f_A(app: &mut DesignApp, ui: &mut egui::Ui) {
+    let controls = Controls::new(app);
+    let lang = app.ui.language.clone();
+    if super::text_attrs(app).is_none() {
+        note(ui, crate::i18n::tr(&lang, "Select text or a text frame."), false);
+        return;
+    }
+    let offered = offered(app);
+    if offered.features.is_empty() && offered.sets.is_empty() {
+        note(ui, crate::i18n::tr(&lang, "The selected fonts have no OpenType features."), false);
+        return;
+    }
+    let mut changes = Changes::default();
+    note(ui, crate::i18n::tr(&lang, "Typography"), true);
+    let sections = |ui: &mut egui::Ui, changes: &mut Changes| {
+        section(ui, &lang, "Ligatures", |ui| switches(&controls, ui, &lang, &offered, LIGATURES, changes));
+        section(ui, &lang, "Alternates", |ui| switches(&controls, ui, &lang, &offered, ALTERNATES, changes));
+        section(ui, &lang, "Stylistic Sets", |ui| stylistic_sets(&controls, ui, &lang, &offered, changes));
+        section(ui, &lang, "Figure Style", |ui| figures(&controls, ui, &lang, &offered, &FIGURE_STYLE, &FIGURE_WIDTH, changes));
+        section(ui, &lang, "Figure Width", |ui| figures(&controls, ui, &lang, &offered, &FIGURE_WIDTH, &FIGURE_STYLE, changes));
+        section(ui, &lang, "Figure Position", |ui| {
+            choices(&controls, ui, &lang, &offered, FIGURE_POSITION, changes);
+            switches(&controls, ui, &lang, &offered, FRACTION_AND_ORDINAL, changes);
+        });
+        section(ui, &lang, "Capitals", |ui| choices(&controls, ui, &lang, &offered, CAPITALS, changes));
+        section(ui, &lang, "Other Features", |ui| switches(&controls, ui, &lang, &offered, &other_toggles(), changes));
+    };
+    use craft_ui_widgets::contract::{Props as _, Scroll, ShowContainer as _};
+    use craft_ui_widgets::layout_components::Stack;
+
+    // Less than the group's room by a margin, so the last row does not touch the window's edge.
+    let room = (ui.available_height() - 8.0).max(0.0);
+    Stack::new().id_salt("typography").fill_width().scroll(Scroll::vertical()).room_height(room).show(ui, |ui, _| sections(ui, &mut changes));
+    changes.apply(app);
+}
+--- B ---
+fn f_B(&mut self, ui: &mut Ui, legacy: PathBuf, columns: usize) -> Option<Event> {
+        let destination = if let Some(dst) = &self.destination {
+            dst.clone()
+        } else {
+            let dst = catalog::download_directory(&legacy);
+            self.load_cache(&dst, legacy.clone(), ui.ctx().clone());
+            self.destination = Some(dst.clone());
+            dst
+        };
+        if let Some(scan) = &self.cache_scan {
+            match scan.result.try_recv() {
+                Ok(matches) => {
+                    self.cache = matches;
+                    self.cache_scan = None;
+                }
+                Err(mpsc::TryRecvError::Disconnected) => self.cache_scan = None,
+                Err(mpsc::TryRecvError::Empty) => {}
+            }
+        }
+        if !self.osinfo_started {
+            self.load_osinfo(ui.ctx().clone());
+        }
+        heading(ui, "Download an operating system");
+        caption(ui, "Find an installer for your virtual machine.");
+        ui.add_space(12.);
+        if let Some(job) = &mut self.job {
+            let (phase, n, total) = *job.progress.lock().unwrap();
+            let pinned = job.pinned;
+            let words = Env::of(ui).words::<DownloadWords>();
+            // Sampled every frame, also while nothing arrives, so a stall slows the rate down.
+            job.rate.sample(phase, job.started.elapsed().as_secs_f64(), n);
+            Text::new(job.name.clone()).role(TypeRole::Title).show(ui);
+            let mut detail = if total == 0 {
+                format!("{phase}   ·   {:.0} MiB", n as f64 / 1048576.)
+            } else {
+                format!(
+                    "{phase}   ·   {:.0} / {:.0} MiB   ·   {:.1}%",
+                    n as f64 / 1048576.,
+                    total as f64 / 1048576.,
+                    n as f64 * 100. / total as f64
+                )
+            };
+            if let Some(rate) = job.rate.per_second() {
+                let mib = format!("{:.1}", rate / 1048576.);
+                detail += &format!("   ·   {}", words.rate.fill(&[("mib", &mib)]));
+            }
+            if let Some(left) = job.rate.left(total) {
+                // A part second still to go reads as a whole one, so a running transfer never says 0:00.
+                let left = Duration::from_secs(left.as_secs() + u64::from(left.subsec_nanos() > 0));
+                let time = Env::of(ui).format().clock(left);
+                detail += &format!("   ·   {}", words.time_left.fill(&[("time", &time)]));
+            }
+            caption(ui, &detail);
+            // The same progress for assistive technology: a progress indicator named by the image and its phase,
+            // with its fraction as the value. A transfer of unknown size has no end, so it reports none.
+            let bar = if total == 0 { Progress::indeterminate() } else { Progress::new(n as f32 / total as f32) };
+            bar.label(format!("{}: {phase}", job.name)).sizing(Sizing::FillWidth).show(ui);
+            if action(ui, "Cancel download", "x_circle", Variant::SECONDARY) {
+                job.cancel.store(true, Ordering::Relaxed);
+            }
+            ui.ctx().request_repaint_after(Duration::from_millis(150));
+            let name = job.name.as_str();
+            match job.result.try_recv() {
+                Ok(Ok(path)) => {
+                    announce(ui.ctx(), words.ready.fill(&[("name", name)]), Politeness::Polite);
+                    self.job = None;
+                    return Some(Event::Use { path, pinned });
+                }
+                Ok(Err(e)) => {
+                    // A cancel the person asked for is no surprise; a failure interrupts.
+                    if job.cancel.load(Ordering::Relaxed) {
+                        announce(ui.ctx(), e.clone(), Politeness::Polite);
+                    } else {
+                        announce(ui.ctx(), words.failed.fill(&[("name", name), ("error", &e)]), Politeness::Assertive);
+                    }
+                    self.error = e;
+                    if pinned {
+                        // Re-evaluate the affordance if a file disappeared or changed since the background scan.
+                        self.load_cache(&destination, legacy.clone(), ui.ctx().clone());
+                    }
+                }
+                Err(mpsc::TryRecvError::Empty) => return None,
+                Err(_) => {
+                    self.error = "Download worker stopped".into();
+                    let error = self.error.as_str();
+                    announce(ui.ctx(), words.failed.fill(&[("name", name), ("error", error)]), Politeness::Assertive);
+                }
+            }
+            self.job = None;
+        }
+        if ui
+            .horizontal(|ui| {
+                if action(ui, "Back", "arrow_left_fixed", Variant::GHOST) {
+                    self.error.clear();
+                    return true;
+                }
+                let previous = self.filters;
+                self.filters.show(ui);
+                if previous != self.filters {
+                    self.osinfo_page = 0;
+                }
+                ui.allocate_ui(egui::vec2(ui.available_width(), 32.), |ui| {
+                    let search = Env::of(ui).words::<DownloadWords>().search.clone();
+                    let search = TextField::search(search.clone(), Bind::bound(&mut self.query))
+                        .placeholder(search)
+                        .sizing(Sizing::Fill)
+                        .show(ui);
+                    if search.response.changed() {
+                        self.osinfo_page = 0;
+                    }
+                });
+                false
+            })
+            .inner
+        {
+            return Some(Event::Close);
+        }
+        caption(ui, &self.filters.summary());
+        if !self.error.is_empty() {
+            problem(ui, &self.error);
+        }
+        if let Some(job) = &self.osinfo_job {
+            match job.try_recv() {
+                Ok(Ok(rows)) => {
+                    self.osinfo_status.clear();
+                    self.osinfo = rows;
+                    osinfo::sort_for_browse(&mut self.osinfo);
+                    self.osinfo_job = None;
+                }
+                Ok(Err(e)) => {
+                    self.osinfo_status = format!("Could not load the included installer catalog: {e}");
+                    self.osinfo_job = None;
+                }
+                Err(mpsc::TryRecvError::Disconnected) => {
+                    self.osinfo_status = "Catalog reader stopped.".into();
+                    self.osinfo_job = None;
+                }
+                Err(mpsc::TryRecvError::Empty) => {}
+            }
+        }
+        if self.filters.includes_source(false, false) && !self.osinfo_status.is_empty() {
+            caption(ui, &self.osinfo_status);
+        }
+        let query = self.query.to_lowercase();
+        let mut found = false;
+        for section in ["Popular installers", "More current installers", "Older releases"] {
+            let mut rows: Vec<_> = IMAGES
+                .iter()
+                .filter(|image| {
+                    image_section(image.id) == section
+                        && self
+                            .filters
+                            .includes_source(section == "Popular installers", self.cache.contains_key(image.id))
+                        && self.filters.includes_arch(image.arch)
+                        && image.name.to_lowercase().contains(&query)
+                })
+                .map(Installer::Pinned)
+                .collect();
+            if section == "Popular installers" && !self.filters.downloaded {
+                rows.extend(
+                    catalog::ROLLING_INSTALLERS
+                        .iter()
+                        .filter(|(name, arch, _)| {
+                            self.filters.includes_arch(*arch) && name.to_lowercase().contains(&query)
+                        })
+                        .copied()
+                        .map(|(name, arch, url)| Installer::Rolling { name, arch, url }),
+                );
+                rows.extend(
+                    WINDOWS_INSTALLERS
+                        .iter()
+                        .filter(|(name, arch, _)| {
+                            self.filters.includes_microsoft_link(*arch) && name.to_lowercase().contains(&query)
+                        })
+                        .copied()
+                        .map(|(name, _, url)| Installer::Windows { name, url }),
+                );
+            }
+            if rows.is_empty() {
+                continue;
+            }
+            found = true;
+            ui.add_space(8.);
+            heading(ui, section);
+            let mut picked = None;
+            installer_rows(ui, &rows, columns, |ui, installer| match *installer {
+                Installer::Pinned(image) => {
+                    let cached = self.cache.get(image.id);
+                    let checking = cached.is_none()
+                        && self.cache_scan.is_some()
+                        && (destination.join(image.filename).is_file() || legacy.join(image.filename).is_file());
+                    let domain = image.url.split('/').nth(2).unwrap_or_default();
+                    let details = format!(
+                        "{}   ·   {:.0} MiB   ·   {domain}",
+                        image.arch.label(),
+                        image.download_size as f64 / 1048576.
+                    );
+                    let item = format!(
+                        "{} ({}, {:.0} MiB)",
+                        image.name,
+                        image.arch.label(),
+                        image.download_size as f64 / 1048576.
+                    );
+                    if installer_row(ui, image.name, image.name, &details, |ui| {
+                        iso_action(ui, &item, cached.is_some(), checking)
+                    }) {
+                        picked = Some(Transfer::Pinned { image, cached: cached.cloned() });
+                    }
+                }
+                Installer::Rolling { name, arch, url } => {
+                    let details = format!("{}   ·   Rolling nightly", arch.label());
+                    let item = format!("{name} ({})", arch.label());
+                    if installer_row(ui, name, name, &details, |ui| iso_action(ui, &item, false, false)) {
+                        picked = Some(Transfer::Direct { name: name.to_owned(), url: url.to_owned() });
+                    }
+                }
+                Installer::Windows { name, url } => {
+                    // This one leaves the app for Microsoft's site, and its button says so.
+                    installer_row(ui, "Windows", name, "Microsoft download page", |ui| {
+                        if iso_button("Open page", format!("Open page for {name}"), "globe").show(ui).clicked() {
+                            ui.ctx().open_url(egui::OpenUrl::new_tab(url));
+                        }
+                    });
+                }
+            });
+            if let Some(picked) = picked {
+                self.start_transfer(picked, destination, ui.ctx().clone());
+                return None;
+            }
+        }
+        if self.filters.includes_source(false, false) && !self.osinfo.is_empty() {
+            const PAGE: usize = 40;
+            let matching: Vec<_> = self
+                .osinfo
+                .iter()
+                .filter(|entry| {
+                    self.filters.includes_arch(entry.arch)
+                        && !entry.name.to_ascii_lowercase().contains("windows 11")
+                        && catalog::iso_filename(&entry.url).is_ok()
+                        && entry.name.to_lowercase().contains(&query)
+                        && !IMAGES.iter().any(|image| {
+                            image.arch == entry.arch && entry.url.rsplit('/').next() == Some(image.filename)
+                        })
+                })
+                .collect();
+            found |= !matching.is_empty();
+            let pages = matching.len().div_ceil(PAGE);
+            self.osinfo_page = self.osinfo_page.min(pages.saturating_sub(1));
+            if !matching.is_empty() {
+                ui.add_space(8.);
+                heading(ui, "More downloads");
+
+                if pages > 1 {
+                    ui.horizontal(|ui| {
+                        if Button::new("Previous page").enabled(self.osinfo_page > 0).show(ui).clicked() {
+                            self.osinfo_page -= 1;
+                        }
+                        caption(ui, &format!("Page {} of {pages}", self.osinfo_page + 1));
+                        if Button::new("Next page").enabled(self.osinfo_page + 1 < pages).show(ui).clicked() {
+                            self.osinfo_page += 1;
+                        }
+                    });
+                }
+                let start = self.osinfo_page * PAGE;
+                let mut picked = None;
+                installer_rows(ui, &matching[start..(start + PAGE).min(matching.len())], columns, |ui, entry| {
+                    let domain = entry.url.split('/').nth(2).unwrap_or_default();
+                    let details = format!("{}   ·   {domain}", entry.arch.label());
+                    let item = format!("{} ({})", entry.name, entry.arch.label());
+                    if installer_row(ui, entry.distro(), &entry.name, &details, |ui| {
+                        iso_action(ui, &item, false, false)
+                    }) {
+                        picked = Some(Transfer::Direct { name: entry.name.clone(), url: entry.url.clone() });
+                    }
+                });
+                if let Some(picked) = picked {
+                    self.start_transfer(picked, destination, ui.ctx().clone());
+                    return None;
+                }
+            }
+        }
+        if !found {
+            caption(ui, "No matching installers. Change the search or the filters.")
+        }
+        None
+    }
+
+=== 104 ===
+--- A ---
+fn f_A(request: &Request) -> usize {
+    request
+        .inputs
+        .iter()
+        .filter(|i| matches!(i.role, InputRole::Source | InputRole::Reference))
+        .filter_map(|i| match &i.payload {
+            Payload::Inline { data, .. } => Some(data.len().div_ceil(3).saturating_mul(4)),
+            _ => None,
+        })
+        .fold(0, usize::saturating_add)
+}
+--- B ---
+fn f_B(&self, id: usize, c: [f32; 3]) -> f32 {
+        let Some(n) = self.nodes.get(id) else { return f32::INFINITY };
+        (0..3)
+            .map(|i| {
+                let gap = if c[i] < n.lo[i] {
+                    n.lo[i] - c[i]
+                } else if c[i] > n.hi[i] {
+                    c[i] - n.hi[i]
+                } else {
+                    0.0
+                };
+                (self.weights[i] * gap).powi(2)
+            })
+            .sum()
+    }
+
+=== 105 ===
+--- A ---
+fn f_A(mut n: u32) -> String {
+    const T: [(u32, &str); 13] = [
+        (1000, "m"),
+        (900, "cm"),
+        (500, "d"),
+        (400, "cd"),
+        (100, "c"),
+        (90, "xc"),
+        (50, "l"),
+        (40, "xl"),
+        (10, "x"),
+        (9, "ix"),
+        (5, "v"),
+        (4, "iv"),
+        (1, "i"),
+    ];
+    let mut s = String::new();
+    n = n.min(50_000);
+    for (v, r) in T {
+        while n >= v {
+            s.push_str(r);
+            n -= v;
+        }
+    }
+    s
+}
+--- B ---
+fn f_B(mut n: u32) -> String {
+    const DIGITS: [(u32, &str); 13] = [
+        (1000, "M"),
+        (900, "CM"),
+        (500, "D"),
+        (400, "CD"),
+        (100, "C"),
+        (90, "XC"),
+        (50, "L"),
+        (40, "XL"),
+        (10, "X"),
+        (9, "IX"),
+        (5, "V"),
+        (4, "IV"),
+        (1, "I"),
+    ];
+    let mut s = String::new();
+    for (value, digits) in DIGITS {
+        while n >= value {
+            s.push_str(digits);
+            n -= value;
+        }
+    }
+    s
+}
+
+=== 106 ===
+--- A ---
+fn f_A(ui: &mut Ui, body: &Body<'_>, state: &mut ActionsPanelState) -> Vec<ActionsEvent> {
+    let Body { list, host, words, list_id, .. } = *body;
+    let recording = host.and_then(|host| host.recording());
+    let playing = host.is_some_and(|host| host.playing());
+    let hosted = host.is_some();
+    let idle = recording.is_none() && !playing;
+    let target = play_target(state.selected.as_ref(), list);
+    let play_set = match state.selected.as_ref() {
+        Some(ActionSelection::Set(name)) => Some(name.clone()),
+        _ => None,
+    };
+    let locked = delete_locked(host);
+    let delete = state.selected.as_ref().filter(|_| !playing).and_then(|selected| delete_event(selected, recording.is_some(), locked));
+    let record_into = selected_action(state.selected.as_ref(), list);
+    let icon = |name: &'static str| IconSpec::svg(IconId::new(name));
+    let mut record = FooterAction::new(icon("circle"), words.record.clone()).enabled(hosted && !playing).pressed(recording.is_some());
+    if recording.is_some() {
+        record = record.tone(Tone::Bad);
+    }
+    let actions = [
+        FooterAction::new(icon("toggle_right"), words.button_mode.clone()).enabled(idle).pressed(state.settings.button_mode),
+        FooterAction::new(icon("trash"), words.delete.clone()).enabled(delete.is_some()).takes_drops_disabled(true).accepts_drops(
+            move |drag: &ListDrag<ActionSelection>| {
+                !playing && drag.list == list_id && delete_event(&drag.grabbed, recording.is_some(), locked).is_some()
+            },
+        ),
+        FooterAction::new(icon("plus"), words.new_action.clone())
+            .enabled(hosted && idle)
+            .accepts_drops(move |drag: &ListDrag<ActionSelection>| !playing && recording.is_none() && drag.list == list_id),
+        FooterAction::new(icon("new_folder"), words.new_set.clone()).enabled(idle),
+        FooterAction::new(icon("play"), words.play.clone()).enabled(hosted && idle && (target.is_some() || play_set.is_some())),
+        record,
+        FooterAction::new(icon("square"), words.stop.clone()).enabled(hosted && !idle),
+    ];
+    let out = FooterBar::actions(actions).f_A(ui);
+    // The footer runs twice per pass: the sizing pass measures it and must report nothing.
+    if ui.is_sizing_pass() {
+        return Vec::new();
+    }
+
+    let mut events = Vec::new();
+    match out.picked {
+        Some(STOP) => events.push(ActionsEvent::StopRecording),
+        // Record stays live while recording: it shows the alert state and ignores the click.
+        Some(RECORD) if idle => events.push(ActionsEvent::BeginRecording { into: record_into }),
+        Some(PLAY) => {
+            if let Some(name) = play_set {
+                events.push(ActionsEvent::PlaySet(name));
+            } else if let Some((action, from)) = target {
+                events.push(ActionsEvent::Play { action, from });
+            }
+        }
+        Some(NEW_SET) => events.push(ActionsEvent::NewSet),
+        Some(NEW_ACTION) => events.push(ActionsEvent::BeginRecording { into: None }),
+        Some(DELETE) => events.extend(delete),
+        Some(BUTTON_MODE) => state.settings.button_mode = !state.settings.button_mode,
+        _ => {}
+    }
+    if let Some(dropped) = &out.dropped
+        && dropped.index == DELETE
+        && let Some(drag) = dropped.payload::<ListDrag<ActionSelection>>()
+    {
+        events.extend(delete_event(&drag.grabbed, recording.is_some(), locked));
+    }
+    if let Some(dropped) = &out.dropped
+        && dropped.index == NEW_ACTION
+        && let Some(drag) = dropped.payload::<ListDrag<ActionSelection>>()
+    {
+        events.push(ActionsEvent::Duplicate(drag.grabbed.clone()));
+    }
+    events
+}
+--- B ---
+fn f_B(app: &mut CraftApp, ui: &mut Ui, footer: egui::Rect, step: FirstRunStep) {
+    let t = Tokens::get(ui.ctx());
+    let separator = egui::Rect::from_min_size(footer.min, egui::vec2(footer.width(), ui.ctx().pixels_per_point().recip()));
+    ui.painter().rect_filled(separator, 0.0, t.separator);
+    let row = footer.shrink2(egui::vec2(theme::space::LG.min(footer.width() / 4.0), theme::space::XS.min(footer.height() / 2.0)));
+    let (mut progress_left, mut progress_right) = (row.left(), row.right());
+    let navigation = match step {
+        FirstRunStep::Brain => Some((FirstRunStep::Welcome, FirstRunStep::Limits)),
+        FirstRunStep::Limits => Some((FirstRunStep::Brain, FirstRunStep::Purpose)),
+        FirstRunStep::Purpose => Some((FirstRunStep::Limits, FirstRunStep::Done)),
+        FirstRunStep::Welcome | FirstRunStep::Done => None,
+    };
+    if let Some((prev, next)) = navigation {
+        let mut back_ui = ui.new_child(egui::UiBuilder::new().id_salt("first-run-back").max_rect(row).layout(egui::Layout::left_to_right(egui::Align::Center)));
+        let back = widgets::secondary(&mut back_ui, None, "Back");
+        progress_left = back.rect.right() + theme::space::SM;
+        if back.clicked() {
+            app.state.first_run = prev;
+        }
+        let mut next_ui = ui.new_child(egui::UiBuilder::new().id_salt("first-run-next").max_rect(row).layout(egui::Layout::right_to_left(egui::Align::Center)));
+        let next_button = widgets::primary(&mut next_ui, "Continue");
+        progress_right = next_button.rect.left() - theme::space::SM;
+        if next_button.clicked() {
+            app.state.first_run = next;
+        }
+    }
+
+    // The progress pips and label use only the space left by the fixed buttons.
+    let names = ["Welcome", "AI", "Limits", "Purpose", "Ready"];
+    let label = format!("{:02} / {:02}   {}", step.index() + 1, names.len(), tr(names[step.index()]));
+    let galley = widgets::label_galley(ui, &label, theme::LABEL, t.text_dim);
+    let fits = |width: f32| row.center().x - width / 2.0 >= progress_left && row.center().x + width / 2.0 <= progress_right;
+    if !fits(galley.size().x) {
+        return;
+    }
+    let bar = egui::vec2(theme::ControlSize::Small.height(), theme::space::XS);
+    let gap = theme::space::XS;
+    let bars_width = names.len() as f32 * (bar.x + gap) - gap;
+    let mut center = row.center();
+    if fits(bars_width) {
+        let top = center.y - (bar.y + gap + galley.size().y) / 2.0;
+        let start = center.x - bars_width / 2.0;
+        for i in 0..names.len() {
+            let rect = egui::Rect::from_min_size(egui::pos2(start + i as f32 * (bar.x + gap), top), bar);
+            ui.painter().rect_filled(rect, bar.y / 2.0, if i <= step.index() { t.accent } else { t.separator });
+        }
+        center.y = top + bar.y + gap + galley.size().y / 2.0;
+    }
+    let rect = egui::Rect::from_center_size(center, galley.size());
+    ui.painter().galley_with_override_text_color(rect.min, galley, t.text_dim);
+    ui.interact(rect, ui.make_persistent_id("first-run-progress"), egui::Sense::hover())
+        .widget_info(|| egui::WidgetInfo::labeled(egui::Role::Label, true, &label));
+}
+
+=== 107 ===
+--- A ---
+fn f_A(leaving: Option<&str>, in_library: bool, shown: Option<&str>, busy: bool) -> (bool, bool) {
+    let Some(id) = leaving else { return (false, false) };
+    let taken = !in_library;
+    (taken || shown != Some(id) || !busy, taken)
+}
+--- B ---
+fn f_B(mut changes: Vec<Change>) -> Result<(Replica, usize, bool), Error> {
+        let _reading = crate::heap::reading();
+        let mut r = Replica { doc: Document::without_pages(""), positions: Positions::new() };
+        let clamped = docprops::clamp_snapshot_design_review(&mut changes);
+        let left_out = r.apply_kept(&mut changes, Change::is_image)?;
+        if r.doc.pages.is_empty() {
+            return Err(Error::Invalid("a snapshot needs a page".into()));
+        }
+        Ok((r, left_out, clamped))
+    }
+
+=== 108 ===
+--- A ---
+fn f_A(st: &DocState, para: bool, name: &str) -> bool {
+    name == normal(para) || defs(st, para).iter().any(|d| d.name == name)
+}
+--- B ---
+fn f_B(&self, family: &str, style: &str) -> bool {
+        if !self.has_family(family) {
+            return false;
+        }
+        let face = self.face(family, style);
+        Self::is_named_style(&face, family, style)
+            || (face.coords.is_empty() && Self::names_family(&face, family) && face.style_aliases.iter().any(|alias| norm(alias) == norm(style)))
+    }
+
+=== 109 ===
+--- A ---
+fn f_A(k: &str, v: &Value) -> Result<f64, String> {
+    match v.as_f64() {
+        Some(x) if x.is_finite() => Ok(x),
+        _ => Err(format!("`{k}` must be a g f_A, not {v}")),
+    }
+}
+--- B ---
+fn f_B(key: &str, v: &Value) -> Result<(), String> {
+    match v.as_f64() {
+        Some(n) if n.is_finite() => Ok(()),
+        _ => Err(format!("`{key}` must be a f_B g")),
+    }
+}
+
+=== 110 ===
+--- A ---
+fn f_A(help: &str) -> (bool, bool) {
+    let listed = |device: &str| help.lines().any(|l| l.trim_start().starts_with(&format!("name \"{device}\"")));
+    (listed("virtio-vga-gl"), listed("virtio-gpu-gl-pci"))
+}
+--- B ---
+fn f_B(text: &str) -> Vec<Device> {
+    let mut out = Vec::new();
+    for line in text.lines().take(MAX_LINES) {
+        let line = crate::capped_line(line, MAX_LINE).trim();
+        if line.is_empty() || line.starts_with("List of devices") || line.starts_with('*') || line.starts_with("adb ") {
+            continue;
+        }
+        let mut it = line.split_whitespace();
+        let Some(serial) = it.next() else { continue };
+        let Some(state) = it.next() else { continue };
+        let mut dev = Device { serial: serial.to_string(), state: state.to_string(), product: None, model: None, device: None, transport_id: None };
+        for tok in it {
+            if let Some((k, v)) = tok.split_once(':') {
+                match k {
+                    "product" => dev.product = Some(v.to_string()),
+                    "model" => dev.model = Some(v.to_string()),
+                    "device" => dev.device = Some(v.to_string()),
+                    "transport_id" => dev.transport_id = Some(v.to_string()),
+                    _ => {}
+                }
+            }
+        }
+        out.push(dev);
+    }
+    out
+}
+
+=== 111 ===
+--- A ---
+fn f_A(p: &plan::Pass<'_>, tex: Option<[i32; 4]>, mask: Option<[i32; 4]>, map: Option<Rect>) -> Vec<u8> {
+    words(&op_values(p, tex, mask, map))
+}
+--- B ---
+fn f_B(&mut self, purpose: &str, folder: Option<&str>) -> Result<Value, String> {
+        if matches!(purpose, "document" | "object")
+            && let Some(result) = self.recover_object_picker(folder)
+        {
+            return result;
+        }
+        if purpose == "object" {
+            return Ok(json!({"open": false}));
+        }
+        // An export that was waiting on the system dialog keeps its format.
+        let pending = self.give_up_file_dialog();
+        let document = self.session.document_id();
+        // PLAN: the picture request's file filters come from `ask_file`'s own entry (shell-w9).
+        let (request, after) = match purpose {
+            "picture" => (PickRequest::open("picture"), file_dialogs::AfterPick::Picture),
+            "recipients" => (Self::recipients_request(), file_dialogs::AfterPick::Recipients),
+            "save" => {
+                // The same request as Browse…, with the save types of the name.
+                let name = self.default_save_name();
+                let mut request = PickRequest::save("document").file_name(name.clone()).save_as(true);
+                request.filters = crate::save_types::save_filters(&name);
+                (request, file_dialogs::AfterPick::SaveAs { after: file_dialogs::AfterSave::Nothing, document })
+            }
+            "export" => {
+                let ext = pending.unwrap_or_else(|| "pdf".into());
+                (self.export_request(&ext), file_dialogs::AfterPick::Export { ext })
+            }
+            _ => (PickRequest::open("document"), file_dialogs::AfterPick::OpenDocument { document }),
+        };
+        let request = request.fallback(true);
+        let inside_roots = |dir: &std::path::PathBuf| wordcraft_engine::file_access::check_read(&dir.to_string_lossy()).is_ok();
+        let request = match folder.map(std::path::PathBuf::from).filter(inside_roots) {
+            Some(dir) => request.directory(dir),
+            None => request,
+        };
+        if let file_dialogs::Asked::Done(Err(e)) = self.ask_file(request, after) {
+            return Err(e);
+        }
+        Ok(json!({"open": self.file_dialog_open()}))
+    }
+
+=== 112 ===
+--- A ---
+fn f_A<'a>(path: &str, options: &[&'a str]) -> Vec<(&'a str, String)> {
+    let mut labelled: Vec<(&str, String)> = options.iter().map(|id| (*id, choice_label(id))).collect();
+    if path == "general.colorPicker" {
+        labelled.sort_by_key(|(id, _)| *id != "system");
+    }
+    if path == "general.imageInterpolation" {
+        for (id, label) in &mut labelled {
+            if let Some(hinted) = interpolation_label(id) {
+                *label = hinted.into();
+            }
+        }
+    }
+    labelled
+}
+--- B ---
+fn f_B(sym: &Symbol, label: &str) -> Option<u32> {
+    let want = plain(label);
+    if want.is_empty() {
+        return None;
+    }
+    sym.timeline.layers.iter().flat_map(|l| l.keyframes.iter()).filter(|k| plain(&k.label) == want).map(|k| k.start).min()
+}
+
+=== 113 ===
+--- A ---
+fn f_A() -> Vec<CommandSpec> {
+    vec![
+        cmd!(
+            "keys.transform",
+            "Transform Keyframes",
+            [],
+            None,
+            "{timeScale?, timeAnchor? (comp s), timeOffset? (s), valueScale?, valueAnchor?, valueOffset?, dim? | dims?: [d…], merge?, fromStart?: bool (with merge: values are the whole transform since the drag started)}",
+            has_keys,
+            transform
+        ),
+        cmd!(
+            "keys.setSpatialTangents",
+            "Edit Spatial Tangents",
+            [],
+            None,
+            "{layer?, path|prop, time (layer s), in?: [dx,dy,dz?], out?, break?, merge?}",
+            has_comp,
+            spatial_tangents
+        ),
+    ]
+}
+--- B ---
+fn f_B() -> Vec<CommandSpec> {
+    vec![
+        cmd!(
+            "midi.range_delete",
+            "Delete Note Range",
+            [],
+            None,
+            "{clip, start_ticks, end_ticks, shift?: false} (notes crossing an edge are cut there; shift closes the gap)",
+            always,
+            range_delete
+        ),
+        cmd!(
+            "midi.range_insert",
+            "Insert Note Range",
+            [],
+            None,
+            "{clip, at_ticks, length_ticks} (the clip keeps its length: past_end in the reply counts the notes moved past its end, which don't sound)",
+            always,
+            range_insert
+        ),
+    ]
+}
+
+=== 114 ===
+--- A ---
+fn f_A(b: &[u8], at: usize) -> Option<u32> {
+    Some(u32::from_le_bytes(b.get(at..at.checked_add(4)?)?.try_into().ok()?))
+}
+--- B ---
+fn f_B(b: &[u8], at: usize) -> Option<u16> {
+    Some(u16::from_le_bytes(b.get(at..at.checked_add(2)?)?.try_into().ok()?))
+}
+
+=== 115 ===
+--- A ---
+fn f_A(&self, path: &Path, names: &HashSet<&OsStr>) -> bool {
+        if self.link_dir.as_ref().is_some_and(|dir| path.starts_with(dir)) {
+            return true;
+        }
+        let path = self.places.spelling(path);
+        let same_name = |own: &&PathBuf| own.file_name() == path.file_name();
+        let leads_here = |own: &PathBuf| own.canonicalize().is_ok_and(|real| self.places.spelling(&real) == path);
+        self.ours.contains(&path) || (path.file_name().is_some_and(|name| names.contains(name)) && self.ours.iter().filter(same_name).any(leads_here))
+    }
+--- B ---
+fn f_B(&self, def: &Brush) -> Option<String> {
+        if self.ours.iter().position(|b| b.name == def.name).is_some_and(|i| self.is_at(i, def)) {
+            return Some(def.name.clone());
+        }
+        (0..self.ours.len()).find(|&i| self.is_at(i, def)).map(|i| self.ours[i].name.clone())
+    }
+
+=== 116 ===
+--- A ---
+fn f_A(s: &Session) -> std::result::Result<(), String> {
+    has_doc(s)?;
+    if mergeable(s).len() >= 3 { Ok(()) } else { Err("Merge Channels needs at least three open grayscale documents of the same size".into()) }
+}
+--- B ---
+fn f_B(s: &Session) -> std::result::Result<(), String> {
+    has_comp(s)?;
+    if s.state.selected_layers.len() >= 2 { Ok(()) } else { Err("select two or more layers".into()) }
+}
+
+=== 117 ===
+--- A ---
+fn f_A(s: &mut Session, p: &Value) -> Result<Value> {
+    let (dstart, dkey, dlen) = (delta(p, "dstart"), delta(p, "dkey"), delta(p, "dlen"));
+    let grid = num(p, "quantize").map(|g| g.clamp(1.0, crate::pianoroll::MAX_GRID) as i64);
+    // A resize by a grid keeps every note at least a grid cell long.
+    let shortest = num(p, "shortest").map_or(1, |t| t.clamp(1.0, f64::from(MAX_TICK)) as i64);
+    let notes = notes_mut(s, p)?;
+    for i in note_indexes(p, notes.len())? {
+        let Some(n) = notes.get_mut(i) else { continue };
+        let mut start = (i64::from(n.start) + dstart).clamp(0, i64::from(MAX_TICK));
+        if let Some(grid) = grid {
+            start = ((start + grid / 2) / grid * grid).min(i64::from(MAX_TICK));
+        }
+        n.start = start as u32;
+        n.key = (i64::from(n.key) + dkey).clamp(0, 127) as u8;
+        n.len = (i64::from(n.len) + dlen).clamp(shortest, i64::from(MAX_TICK)) as u32;
+        set_f32(p, "vel", &mut n.vel, 0.0, 1.0);
+    }
+    Ok(Value::Null)
+}
+--- B ---
+fn f_B(keys: &mut Vec<ValueKey>, arrival: f64, command: String, by_event: bool) {
+    let pressed_before =
+        keys.iter().any(|key| matches!(key, ValueKey::Edit { arrival: at, command: id, by_event: false, .. } if *at == arrival && *id == command));
+    match keys.last_mut() {
+        Some(ValueKey::Edit { arrival: at, command: id, by_event: other, paired, fires })
+            if *at == arrival && *id == command && *other != by_event && !*paired =>
+        {
+            *paired = true;
+            // A press after its event fires too.
+            if !by_event {
+                *fires += 1;
+            }
+        }
+        _ => {
+            let fires = u8::from(!(by_event && pressed_before));
+            keys.push(ValueKey::Edit { arrival, command, by_event, paired: false, fires });
+        }
+    }
+}
+
+=== 118 ===
+--- A ---
+fn f_A(app: &mut DesignApp, d: Dialog) -> Result<Value, String> {
+    // The engine strips one leading `.` and refuses an empty or overlong extension.
+    let extension = d.s("extension").trim().to_owned();
+    let Some(asset) = d.fields.get("asset").and_then(Value::as_u64) else { return Ok(Value::Null) };
+    if let Err(e) = same_document(app, &d) {
+        app.status(e.clone());
+        return Err(e);
+    }
+    let assets = if d.b("all") { same_extension(app, asset) } else { vec![asset] };
+    match app.run("links.relinkFolder", json!({"extension": extension, "assets": assets, "missingOnly": false})) {
+        Ok(v) => {
+            relink_folder_status(app, &v);
+            Ok(v)
+        }
+        Err(e) => keep_open(app, d, e),
+    }
+}
+--- B ---
+fn f_B(app: &mut LightcraftApp, name: &str, group: &str, fields: &[String], amount: bool, brush: bool) -> Result<Value, String> {
+    if name.trim().is_empty() {
+        return Err(crate::i18n::tr("Name the preset").to_string());
+    }
+    if fields.is_empty() {
+        return Err(crate::i18n::tr("Choose at least one setting to include").to_string());
+    }
+    let mut keep: Vec<String> = fields.to_vec();
+    if keep.iter().any(|f| f == "color_sat") {
+        keep.push("color_hue".into());
+    }
+    let all = checklist().iter().all(|k| keep.iter().any(|f| f == k));
+    let mut p = json!({"name": name.trim(), "group": group.trim(), "amount": amount});
+    p["fields"] = if all { json!("all") } else { json!(keep) };
+    if brush {
+        p["brush"] = brush_now(app);
+    }
+    app.run("mask.saveEffect", p)
+}
+
+=== 119 ===
+--- A ---
+fn f_A(boxes: &[CellBox], x: f32, y: f32) -> Option<(StoryRef, Path)> {
+    boxes.iter().filter(|b| inside(&b.rect, x, y)).max_by_key(|b| b.table.0.len()).map(|b| (b.story, b.table.clone()))
+}
+--- B ---
+fn f_B(s: &DevelopSettings, info: &SourceInfo) -> Option<TableAt> {
+    let p = info.profiles.get(&s.profile.id)?;
+    let t = p.table.clone()?;
+    let k = t.amount_fraction(s.profile.amount);
+    (k > 0.0).then_some(TableAt { table: t, k, sdr_only: p.sdr_only })
+}
+
+=== 120 ===
+--- A ---
+fn f_A(i: &[f32], p: &[f32], w: usize, h: usize, r: usize, eps: f32) -> (Vec<f32>, Vec<f32>) {
+    let ip: Vec<f32> = i.iter().zip(p).map(|(a, b)| a * b).collect();
+    let ii: Vec<f32> = i.iter().map(|a| a * a).collect();
+    let (mi, mp, mip, mii) = (box_mean(i, w, h, r), box_mean(p, w, h, r), box_mean(&ip, w, h, r), box_mean(&ii, w, h, r));
+    let a: Vec<f32> = (0..w * h).map(|k| (mip[k] - mi[k] * mp[k]) / ((mii[k] - mi[k] * mi[k]).max(0.0) + eps)).collect();
+    let b: Vec<f32> = (0..w * h).map(|k| mp[k] - a[k] * mi[k]).collect();
+    (box_mean(&a, w, h, r), box_mean(&b, w, h, r))
+}
+--- B ---
+fn f_B(m: &GradientMesh) -> Option<(u32, u32, Vec<GridPoint>)> {
+    let (rows, cols) = (m.rows as usize, m.cols as usize);
+    let finite = |v: Vec2| v.x.is_finite() && v.y.is_finite();
+    let mut pts = Vec::with_capacity(m.points.len());
+    for (i, q) in m.points.iter().enumerate() {
+        if !finite(q.p.to_vec2()) || !q.handles.iter().all(|h| finite(*h)) {
+            return None;
+        }
+        let (r, c) = (i / (cols + 1), i % (cols + 1));
+        let mut h = q.handles;
+        for (slot, out) in [(H_LEFT, c == 0), (H_RIGHT, c == cols), (H_UP, r == 0), (H_DOWN, r == rows)] {
+            if out && let Some(h) = h.get_mut(slot) {
+                *h = Vec2::ZERO;
+            }
+        }
+        pts.push((q.p, h));
+    }
+    Some((m.rows, m.cols, pts))
+}
+

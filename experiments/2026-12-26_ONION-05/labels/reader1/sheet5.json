@@ -1,0 +1,22 @@
+{
+  "101": {"a": "Renders a strided surface sample into colour pixels, in parallel.", "b": "Returns a mask's scaled, offset points with its closed and inverted flags.", "code": "different"},
+  "102": {"a": "Returns an item's visible box, cropped by clip and inverse-clip rules.", "b": "Returns a shape's path box and its outline box including stroke.", "code": "different"},
+  "103": {"a": "Builds the typography panel of OpenType features for selected text.", "b": "Draws the download-operating-system panel with progress and search.", "code": "different"},
+  "104": {"a": "Sums base64 sizes of inline source and reference inputs.", "b": "Returns squared distance from a point to a node's box.", "code": "different"},
+  "105": {"a": "Converts a number to lowercase Roman numerals, capped at 50000.", "b": "Converts a number to uppercase Roman numerals.", "code": "same"},
+  "106": {"a": "Builds the actions footer and returns record, play and delete events.", "b": "Paints the first-run footer with back, continue and progress pips.", "code": "different"},
+  "107": {"a": "Returns two flags deciding how a leaving item is handled.", "b": "Builds a replica document from changes, failing when no page.", "code": "different"},
+  "108": {"a": "Tells whether a style name is the normal or a defined style of a paragraph.", "b": "Tells whether a font family has a named style face.", "code": "different"},
+  "109": {"a": "Returns a finite number from a JSON value, or an error naming the key.", "b": "Checks a JSON value is a finite number, or errors naming the key.", "code": "same"},
+  "110": {"a": "Reports whether two named virtual GPU devices appear in help text.", "b": "Parses an adb device list into device records with fields.", "code": "different"},
+  "111": {"a": "Returns the words encoding of pass operation values.", "b": "Opens a file or folder dialog for a purpose and reports open state.", "code": "different"},
+  "112": {"a": "Returns labelled option choices, reordered or hinted for a given path.", "b": "Returns the earliest start of a keyframe whose label matches.", "code": "different"},
+  "113": {"a": "Lists keyframe transform and spatial tangent command specs.", "b": "Lists MIDI note range delete and insert command specs.", "code": "different"},
+  "114": {"a": "Reads a little-endian 32-bit integer at an offset, if in range.", "b": "Reads a little-endian 16-bit integer at an offset, if in range.", "code": "same"},
+  "115": {"a": "Decides whether a path is one of this app's own linked files.", "b": "Finds the name of an own brush matching a definition.", "code": "different"},
+  "116": {"a": "Checks the merge-channels precondition: three mergeable documents open.", "b": "Checks the selection precondition: at least two layers selected.", "code": "different"},
+  "117": {"a": "Applies time, key and length deltas to selected notes, clamped.", "b": "Records an edit key event, pairing press and event, counting fires.", "code": "different"},
+  "118": {"a": "Relinks a folder's assets for an extension, reporting status.", "b": "Validates a preset name and fields, then saves an effect preset.", "code": "different"},
+  "119": {"a": "Finds the cell box containing a point, preferring the longest table path.", "b": "Returns profile table and amount fraction if the amount is positive.", "code": "different"},
+  "120": {"a": "Computes guided-filter coefficients a and b from box means.", "b": "Validates a gradient mesh and zeroes outward edge handles.", "code": "different"}
+}

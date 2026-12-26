@@ -1,0 +1,992 @@
+=== 26 ===
+--- A ---
+fn f_A(&self, planes: &[VanishingPlane], at: [f64; 2], diameter: f64) -> Option<Vec<Point>> {
+        let sc = self.algo(planes)?;
+        let i = sc.plane_at(at)?;
+        let (h, lu, lv) = Self::algo_frame(&sc, i)?;
+        let inv = h.inverse()?;
+        let metric = |q: [f64; 2]| {
+            let (u, v) = inv.apply(q[0], q[1]);
+            [u * lu, v * lv]
+        };
+        let (m, probe) = (metric(at), metric([at[0] + diameter / 2.0, at[1]]));
+        let r = (probe[0] - m[0]).hypot(probe[1] - m[1]);
+        if !r.is_finite() || r <= 0.0 {
+            return None;
+        }
+        let ring: Vec<Point> = (0..48)
+            .map(|k| {
+                let a = f64::from(k) / 48.0 * std::f64::consts::TAU;
+                let (x, y) = h.apply((m[0] + r * a.cos()) / lu, (m[1] + r * a.sin()) / lv);
+                Point::new(x, y)
+            })
+            .collect();
+        ring.iter().all(|q| q.x.is_finite() && q.y.is_finite()).then_some(ring)
+    }
+--- B ---
+fn f_B(&self, _: &[VanishingPlane], at: [f64; 2], diameter: f64) -> Option<Vec<Point>> {
+        let r = diameter / 2.0;
+        Some(
+            (0..RING_POINTS)
+                .map(|k| {
+                    let angle = std::f64::consts::TAU * k as f64 / RING_POINTS as f64;
+                    Point::new(at[0] + r * angle.cos(), at[1] + r * RING_SQUASH * angle.sin())
+                })
+                .collect(),
+        )
+    }
+
+=== 27 ===
+--- A ---
+fn f_A() -> Result<Headless, String> {
+        let turn = TestGpuTurn::take();
+        #[cfg(all(any(test, feature = "test-support"), not(target_arch = "wasm32")))]
+        if let Some((device, queue, adapter_name)) = shared_test_device()? {
+            let mut renderer = Renderer::new(&device, &queue, wgpu::TextureFormat::Rgba8Unorm);
+            renderer.share_test_pipelines();
+            return Ok(Headless {
+                device,
+                queue,
+                renderer,
+                adapter_name,
+                _serial: Some(turn),
+                #[cfg(all(test, not(target_arch = "wasm32")))]
+                shared_test_device: true,
+            });
+        }
+
+        Self::from_adapter(test_adapter()?, crate::device_limits, Some(turn), None)
+    }
+--- B ---
+fn f_B(codec: FrameCodec, profile: u8, bit_depth: u32, subsampling: (u8, u8), size: (u32, u32)) -> Self {
+        Self {
+            codec,
+            profile,
+            bit_depth,
+            subsampling,
+            vpc_chroma_subsampling: None,
+            mono: false,
+            size,
+            config_obus: Vec::new(),
+            vpc_config_record: None,
+            av1_config_record: None,
+            sequence_header: None,
+            color: None,
+            color_assumed: ColorAssumed::ALL,
+            transfer: None,
+            primaries: None,
+        }
+    }
+
+=== 28 ===
+--- A ---
+fn f_A(produced: &mut Vec<Produced>, sub: &[String], result: Result<Vec<u8>, String>, w: &mut Writer<'_>, label: &str) {
+    match result {
+        Ok(d) => produced.push((child(sub, "decompressed.bin".into()), d, "decompressed", sub.to_vec())),
+        Err(e) => w.skip(&format!("{label}.extracted"), e),
+    }
+}
+--- B ---
+fn f_B(p: &[u8], expected: Option<usize>) -> Option<Vec<u8>> {
+    let size = u32::from_le_bytes(p.get(..4)?.try_into().ok()?) as usize;
+    if size > MAX_ENTRY_BYTES || expected.is_some_and(|e| e != size) {
+        return None;
+    }
+    // A block that ends short of the size it states is damaged: callers index by that size.
+    // (memory the system can't give is a miss, not an abort)
+    let mut raw = zeroed(size, 0u8)?;
+    let got = lz4_flex::block::g(p.get(4..)?, &mut raw).ok()?;
+    (got == size).then_some(raw)
+}
+
+=== 29 ===
+--- A ---
+fn f_A(ui: &egui::Ui, key: &str) -> bool {
+    // A measuring run of the dialog's body (the framework measures it before it places the layer) is not a showing:
+    // it must neither take the opening nor use it up for the real run of the same pass.
+    if ui.is_sizing_pass() || craft::ui::runtime::measure::active(ui.ctx()) {
+        return false;
+    }
+    let id = egui::Id::unique(("dialog-shown", key));
+    let pass = ui.ctx().cumulative_pass_nr();
+    let last: Option<u64> = ui.data_mut(|d| d.get_temp(id));
+    ui.data_mut(|d| d.insert_temp(id, pass));
+    last.and_then(|l| l.checked_add(1)) != Some(pass)
+}
+--- B ---
+fn f_B(text: String, ws: &Workspace, clean_room: bool, skip: &[AskedQuestion]) -> (String, Vec<AskedQuestion>) {
+    let asked: Vec<AskedQuestion> =
+        craft_anything_engine::questions::untold(ws, !clean_room).into_iter().filter(|q| !skip.iter().any(|s| same_question(s, q))).collect();
+    if asked.is_empty() {
+        return (text, asked);
+    }
+    (format!("{}{text}", just_asked(&asked)), asked)
+}
+
+=== 30 ===
+--- A ---
+fn f_A(
+    doc: &Document,
+    table: &Table,
+    counters: &mut ListCounters,
+    init: &dyn Fn(&str) -> ListCounter,
+) -> Vec<Option<Arc<ListCounters>>> {
+    let mut starts: Vec<ListCounters> = vec![ListCounters::new(); table.nrows() * table.ncols()];
+    visit_cell_list_paras(doc, table, &mut |cell, pp| {
+        let counter = counters.entry(pp.list_name.clone()).or_insert_with(|| init(&pp.list_name));
+        if let Some(seen) = starts.get_mut(cell) {
+            seen.entry(pp.list_name.clone()).or_insert_with(|| counter.clone());
+        }
+        counter.advance(pp);
+    });
+    starts.into_iter().map(|s| (!s.is_empty()).then(|| Arc::new(s))).collect()
+}
+--- B ---
+fn f_B(&self) -> Vec<Affine> {
+        // The cells of one axis with their own scale.
+        let distinct = |axis: &AxisMap| {
+            // A narrow middle cell can stretch without limit, so it does not decide what is nothing.
+            let least = SCALE_EPS * (0..3).map(|i| axis.linear(i).0).fold(0.0, f64::max).min(1.0);
+            let mut cells: Vec<(usize, f64)> = Vec::with_capacity(3);
+            for i in 0..3 {
+                let k = axis.linear(i).0;
+                if k > least && !cells.iter().any(|(_, other)| (k - other).abs() <= SCALE_EPS * k.max(*other)) {
+                    cells.push((i, k));
+                }
+            }
+            cells
+        };
+        let (cols, rows) = (distinct(&self.x), distinct(&self.y));
+        rows.iter().flat_map(|(j, _)| cols.iter().map(move |(i, _)| self.cell_xf(*i, *j).with_translation(Vec2::ZERO))).collect()
+    }
+
+=== 31 ===
+--- A ---
+fn f_A(base: &str, uri: &str, scope: &[(&str, &str)], inner: &[(&str, &str)], fresh: &[(String, &str)]) -> String {
+    let taken = |p: &str| scope.iter().any(|(s, _)| *s == p) || fresh.iter().any(|(f, _)| f == p) || inner.iter().any(|(i, u)| *i == p && *u != uri);
+    std::iter::once(base.to_string()).chain((1..).map(|i| format!("{base}{i}"))).find(|p| !taken(p)).unwrap_or_default()
+}
+--- B ---
+fn f_B(d: &Document, avoid: &HashSet<String>) -> String {
+    let free = |s: &str| !avoid.contains(s) && !d.parents.iter().any(|p| p.parent.as_ref().is_some_and(|i| i.prefix == s));
+    ('A'..='Z').map(|c| c.to_string()).chain((d.parents.len() + 1..).map(|n| format!("P{n}"))).find(|s| free(s)).unwrap_or_default()
+}
+
+=== 32 ===
+--- A ---
+fn f_A(&self, c: char, at: usize) -> usize {
+        let other = if c == '\r' { '\n' } else { '\r' };
+        match self.char_at(at) {
+            Ok(Some((n, len))) if n == other => at + len,
+            _ => at,
+        }
+    }
+--- B ---
+fn f_B(&mut self, pointer: &ToolPointer, cx: &mut ToolContext<'_>) {
+        if let Some(at) = sample(pointer, cx) {
+            let event = self.draft.f_B(at);
+            self.apply(event);
+        }
+    }
+
+=== 33 ===
+--- A ---
+fn f_A(s: &wordcraft_engine::Session) -> Vec<&'static str> {
+    let mut tabs = Vec::new();
+    if s.sel.focus.path.cell().is_some() {
+        tabs.push("Table Design");
+        tabs.push("Table Layout");
+    }
+    if wordcraft_engine::cmd::objects::has_picture_format_target(s) {
+        tabs.push("Picture Format");
+    }
+    if has_shape_selected(s) {
+        tabs.push("Shape Format");
+    }
+    if has_smart_art_selected(s) {
+        tabs.push("SmartArt Design");
+    }
+    if has_chart_selected(s) {
+        tabs.push("Chart Design");
+    }
+    // Editing an equation.
+    if s.math.is_some() {
+        tabs.push("Equation");
+    }
+    // Outline view (drawn first, next to File, as Word does).
+    if s.view.mode == wordcraft_layout::ViewMode::Outline {
+        tabs.push("Outlining");
+    }
+    tabs
+}
+--- B ---
+fn f_B(&self) -> &'static [Chord] {
+        let Some(st) = self.app.session.active() else { return &[] };
+        // Alt+digit slots belong to the Windows-style keys; on a Mac the digits are the app's own chords.
+        let slots = !self.app.session.mac_keys;
+        if st.selection.text.is_some() || self.blocked() || self.app.anim_preview_active() {
+            &[]
+        } else if self.app.session.tool.drawing_freeform() || self.app.session.tool.editing_points(st).is_some() {
+            if slots { &FINISH_KEYS_QAT[..] } else { FINISH_KEYS }
+        } else if st.selection.shapes.is_empty() {
+            if slots { &SLIDE_KEYS_QAT[..] } else { SLIDE_KEYS }
+        } else if slots {
+            &SHAPE_KEYS_QAT[..]
+        } else {
+            SHAPE_KEYS
+        }
+    }
+
+=== 34 ===
+--- A ---
+fn f_A(&self, p: &Project, item: ItemId, services: &dyn Services) -> Option<String> {
+        let (root, media, _) = p.resolve_media(item)?;
+        if let Some(path) = proxy_in_use(media, self.use_proxies())
+            && self.proxy_source(root, path, media, services).is_some()
+            && let Some((_, _, audio_path)) = self.proxies.read().unwrap_or_else(PoisonError::into_inner).get(&root)
+        {
+            return self.follow(audio_path).ok();
+        }
+        match &media.media {
+            MediaRef::File { path } if !media.offline => self.follow(path).ok(),
+            MediaRef::Generator(generator) => Some(format!("generator:{generator:?}")),
+            _ => None,
+        }
+    }
+--- B ---
+fn f_B(s: &Session, stem: &str) -> String {
+    let stem = sanitize_name(stem);
+    let (plain, prefix) = (format!("Audio Files/{stem}.wav"), format!("Audio Files/{stem}-"));
+    let used: std::collections::HashSet<u64> = s
+        .sources
+        .iter()
+        .filter_map(|src| {
+            if src.path == plain {
+                return Some(1);
+            }
+            let n = src.path.strip_prefix(&prefix)?.strip_suffix(".wav")?;
+            n.parse().ok().filter(|i: &u64| *i > 1 && i.to_string() == n)
+        })
+        .collect();
+    match (1..).find(|i| !used.contains(i)) {
+        Some(n) if n > 1 => format!("{prefix}{n}.wav"),
+        _ => plain,
+    }
+}
+
+=== 35 ===
+--- A ---
+fn f_A(
+        &self,
+        kind: EffectKind,
+        params: &Map<String, Value>,
+    ) -> Result<Value, String> {
+        let d = def(kind).ok_or("unknown effect")?;
+        let mut params = params.clone();
+        match d.target {
+            Target::Shapes => {
+                if self.selected_shapes.is_empty() {
+                    return Err("Select shapes first.".into());
+                }
+                params.insert("ids".into(), json!(self.selected_shapes));
+            }
+            Target::Shape => {
+                let [id] = self.selected_shapes.as_slice() else {
+                    return Err("Select one shape.".into());
+                };
+                params.insert("id".into(), json!(id));
+            }
+            Target::Image => {
+                let id = self.selected_image.ok_or("Select a placed image.")?;
+                params.insert("id".into(), json!(id));
+            }
+            Target::Geometry => {
+                let mut ids = self.selected_shapes.clone();
+                for id in &self.selected_images {
+                    if !ids.contains(id) {
+                        ids.push(*id);
+                    }
+                }
+                if ids.is_empty() {
+                    return Err("Select shapes or placed images first.".into());
+                }
+                // One piece has nowhere to go: nesting it just moves it to the page corner,
+                // which reads as "the packer did nothing". Say what is missing instead.
+                if d.kind == EffectKind::Nesting && ids.len() < 2 {
+                    return Err("Select at least two shapes or placed images to nest.".into());
+                }
+                params.insert("ids".into(), json!(ids));
+            }
+            Target::OnPath => {
+                let (path_id, ids) = self.object_and_path()?;
+                params.insert("path_id".into(), json!(path_id));
+                params.insert("ids".into(), json!(ids));
+            }
+            Target::Page => {
+                if d.kind == EffectKind::PopupCard {
+                    // Centre the card on the page.
+                    let (w, h) = (
+                        params.get("width").and_then(Value::as_f64).unwrap_or(200.0),
+                        params
+                            .get("height")
+                            .and_then(Value::as_f64)
+                            .unwrap_or(140.0),
+                    );
+                    let board = &self.engine.doc.board;
+                    params.insert("x".into(), json!((board.width_mm - w) / 2.0));
+                    params.insert("y".into(), json!((board.height_mm - h) / 2.0));
+                }
+            }
+        }
+        Ok(json!({"command": d.command, "params": params}))
+    }
+--- B ---
+fn f_B(event: &AtnEvent) -> Option<&'static str> {
+    let id = event.id();
+    let code = match event {
+        AtnEvent::Code(_) => GALLERY.iter().map(|(c, _, _)| *c).find(|c| *c == id.trim_end()),
+        AtnEvent::Name(_) => EVENT_NAMES.iter().find(|(_, n)| *n == id).map(|(c, _)| *c),
+    }?;
+    GALLERY.iter().find(|(c, _, _)| *c == code).map(|(_, cmd, _)| *cmd)
+}
+
+=== 36 ===
+--- A ---
+fn f_A(h: f32, s: f32, l: f32) -> (f32, f32, f32) {
+    if s <= 0.0 {
+        return (l, l, l);
+    }
+    let q = if l < 0.5 { l * (1.0 + s) } else { l + s - l * s };
+    let p = 2.0 * l - q;
+    let f = |mut t: f32| {
+        t = t.rem_euclid(1.0);
+        if t < 1.0 / 6.0 {
+            p + (q - p) * 6.0 * t
+        } else if t < 0.5 {
+            q
+        } else if t < 2.0 / 3.0 {
+            p + (q - p) * (2.0 / 3.0 - t) * 6.0
+        } else {
+            p
+        }
+    };
+    (f(h + 1.0 / 3.0), f(h), f(h - 1.0 / 3.0))
+}
+--- B ---
+fn f_B(h: f32, s: f32, l: f32) -> [f32; 3] {
+    if s <= 0.0 {
+        return [l, l, l];
+    }
+
+    let q = if l < 0.5 { l * (1.0 + s) } else { l + s - l * s };
+    let p = 2.0 * l - q;
+    let f = |mut t: f32| {
+        t = t.rem_euclid(1.0);
+        if t < 1.0 / 6.0 {
+            p + (q - p) * 6.0 * t
+        } else if t < 0.5 {
+            q
+        } else if t < 2.0 / 3.0 {
+            p + (q - p) * (2.0 / 3.0 - t) * 6.0
+        } else {
+            p
+        }
+    };
+    [f(h + 1.0 / 3.0), f(h), f(h - 1.0 / 3.0)]
+}
+
+=== 37 ===
+--- A ---
+fn f_A(app: &PhotocraftApp, window: &Open) -> bool {
+    window.canvas_match.as_ref().zip(app.ui.text_edit.as_ref()).is_some_and(|(m, edit)| {
+        m.session == edit.session
+            && m.anchor == edit.anchor
+            && m.caret == edit.caret
+            && app.session.active().is_some_and(|st| st.doc.id == window.doc && st.revision == m.revision && st.active_layer == Some(LayerId(edit.layer)))
+    })
+}
+--- B ---
+fn f_B(d: &Document, p: &Value, active: bool) -> Result<Option<bool>> {
+    let rewritten = match glyph::params(d, p, false) {
+        Err(_) if !active => return Ok(None),
+        r => r?,
+    };
+    let re = search(rewritten.as_ref().unwrap_or(p), d)?;
+    if re.check(&d.styles).is_err() {
+        return Ok(None);
+    }
+    for (sid, cell, r) in document_targets(d) {
+        let text = target_text(d, sid, cell, &r)?;
+        if !re.find_all(d, sid, cell, &r, text, 1)?.is_empty() {
+            return Ok(Some(true));
+        }
+    }
+    Ok(Some(false))
+}
+
+=== 38 ===
+--- A ---
+fn f_A(ch: char) -> Result<char, String> {
+    if matches!(ch, ',' | '=') || ch.is_whitespace() || ch.is_control() {
+        return Err(format!("U+{:04X} cannot be represented in an editable feature rule.", ch as u32));
+    }
+    Ok(ch)
+}
+--- B ---
+fn f_B(app: &mut PhotocraftApp, ctx: &egui::Context) {
+    // Input anywhere in the window ends the new documents' open fits, also of a canvas this pass replays (#24491).
+    super::open_fit::f_B(ctx);
+    if crate::jobs_ui::batch_preview_key(app).is_some() {
+        return;
+    }
+    if shows_empty_workspace(app) {
+        // No canvas to register: Tab still hides the panels, as over a document (#27196).
+        craft::ui::runtime::focus::host_empty_canvas(ctx);
+    }
+    crate::gradient_ui::live_overlay::prune_shared_selections(app);
+    retain_gpu_documents(app);
+    publish_shown(app);
+    crate::transform_tool::poll_preview(app, ctx);
+    crate::cas_transform::tick(app, ctx);
+    crate::background_redraw::poll_all(app);
+    super::drag_picture::f_B(app, ctx);
+    crate::layer_transfer::prepare(app, ctx);
+    // Pen pressure/tilt for the tools' events (mouse = 1.0), unless Preferences › Tools › Use Tablet Pressure is off;
+    // the pen's eraser end selects the Eraser.
+    app.stylus.use_pressure = app.session.prefs().tools.use_tablet_pressure;
+    let curve = app.session.prefs().tools.pressure_curve.clone();
+    app.stylus.set_pressure_curve(&curve);
+    crate::stylus::Stylus::sync_eraser_tool(app);
+    crate::eraser_ui::track_history_input(app, ctx);
+    // A Properties Levels/Curves eyedropper left behind by a tool or layer switch is dropped.
+    crate::layer_picker::prune(app);
+    // A crop left pending when another tool was picked is applied or dropped.
+    crate::crop_ui::f_B(app);
+}
+
+=== 39 ===
+--- A ---
+fn f_A(&mut self, ctx: &egui::Context) {
+        let mut seen = HashSet::new();
+        for k in 0..self.views.len() {
+            let Some(id) = self.views.get(k).map(|v| v.id) else { continue };
+            if !seen.insert(id) {
+                continue;
+            }
+            let Some(doc) = self.session.get(id) else { continue };
+            let generation = doc.edit_generation();
+            let before = self.panes.generations.insert(id, generation);
+            if before.is_none_or(|g| g == generation) {
+                continue;
+            }
+            // The view the change came through: the active one, else the first (as the code that
+            // made the change finds a document's tab).
+            let acting = self.active.filter(|&a| self.views.get(a).is_some_and(|v| v.id == id)).unwrap_or(k);
+            for (j, v) in self.views.iter_mut().enumerate() {
+                if j != acting && v.id == id {
+                    let forms = &mut v.session.forms;
+                    let draft = forms.preserve_focus_widget.take().and_then(|object| {
+                        let draft = forms.focus.as_mut()?;
+                        let field = doc.form.iter().find(|f| Some(f.obj) == draft.obj && f.name == draft.name)?;
+                        draft.widget = field.widgets.iter().position(|w| w.obj == object && !w.hidden && w.page.is_some())?;
+                        forms.focus.take()
+                    });
+                    let refocus = draft.is_some() && forms.refocus;
+                    let focused = draft.as_ref().and_then(|draft| {
+                        forms
+                            .focused
+                            .take()
+                            .filter(|(name, obj, _)| name == &draft.name && *obj == draft.obj)
+                            .map(|(name, obj, _)| (name, obj, draft.widget))
+                    });
+                    v.follow_document(ctx, &doc.info);
+                    v.session.forms.refocus = refocus;
+                    v.session.forms.focus = draft;
+                    v.session.forms.focused = focused;
+                }
+            }
+        }
+        self.panes.generations.retain(|id, _| seen.contains(id));
+    }
+--- B ---
+fn f_B(&mut self) {
+        panels::gradient::settle_ended_location_scrub(self);
+        let docs = self.session.documents();
+        let documents_changed = docs.iter().map(|d| d.uid).ne(self.view_uids.iter().copied());
+        if documents_changed && self.view_uids.len() == self.views.len() {
+            let mut old: Vec<Option<View>> = std::mem::take(&mut self.views).into_iter().map(Some).collect();
+            self.views = docs
+                .iter()
+                .map(|d| {
+                    self.view_uids.iter().position(|u| *u == d.uid).and_then(|k| old.get_mut(k)).and_then(Option::take).unwrap_or_else(|| View::of(d))
+                })
+                .collect();
+        }
+        self.views.truncate(docs.len());
+        self.views.extend(docs.iter().skip(self.views.len()).map(View::of));
+        // A new view counts its zoom from the main window's display, where it is first shown.
+        let main = self.main_ppi();
+        for (view, doc) in self.views.iter_mut().zip(docs) {
+            view.artboard = view.artboard.min(doc.doc.artboards.len().saturating_sub(1));
+            view.shown_ppi.get_or_insert(main);
+        }
+        let changed_uids = documents_changed.then(|| docs.iter().map(|d| d.uid).collect::<Vec<_>>());
+        let uids = changed_uids.as_deref().unwrap_or(&self.view_uids);
+        if documents_changed {
+            self.ui.image_trace_panel.retain_open_drawings(uids);
+            self.ui.svg_source_editor.retain_documents(docs);
+        }
+        // Each source holds a box for every object of its drawing.
+        self.canvas.content_bounds.retain(|((uid, _), _)| uids.contains(uid));
+        self.canvas.content_bounds_sources.retain(|uid, _| uids.contains(uid));
+        if let Some(ctx) = &self.ui_ctx {
+            for closed in self.view_uids.iter().filter(|u| !uids.contains(u)) {
+                panels::layers::forget(ctx, *closed);
+            }
+            panels::layers::retain_open(ctx, uids);
+            panels::history::retain_bookmark_thumbnails(ctx, docs);
+        }
+        if let Some(uids) = changed_uids {
+            self.view_uids = uids;
+        }
+        crate::doc_windows::retain_views(self);
+        crate::doc_windows::opened(self);
+        // Undo can remove the Artboard tool's active or additionally selected boards. Repair only
+        // invalid indices: valid multiselection, drag state and tool options must survive history.
+        if self.session.tool_id() != "artboard" || self.session.tool_busy() {
+            return;
+        }
+        let Some(n) = self.session.active().map(|d| d.doc.artboards.len()).filter(|n| *n > 0) else { return };
+        let Some(view) = self.session.active_index().and_then(|i| self.views.get_mut(i)) else { return };
+        let options = self.session.tool_options();
+        let Some(selected) = options["selected"].as_array() else { return };
+        let mut valid: Vec<usize> = selected.iter().filter_map(Value::as_u64).filter_map(|i| usize::try_from(i).ok()).filter(|i| *i < n).collect();
+        if valid.len() != selected.len() {
+            if valid.is_empty() {
+                valid.push(view.artboard);
+            }
+            if let Some(active) = valid.first() {
+                view.artboard = *active;
+            }
+            self.session.set_tool_option("selected", &serde_json::json!(valid));
+        }
+    }
+
+=== 40 ===
+--- A ---
+fn f_A(x: f32, x1: f32, y1: f32, x2: f32, y2: f32) -> f32 {
+    if ![x1, y1, x2, y2].iter().all(|v| v.is_finite()) {
+        return x;
+    }
+    // x control points must stay in [0, 1] so x(t) is monotonic.
+    let (x1, x2) = (x1.clamp(0.0, 1.0), x2.clamp(0.0, 1.0));
+    let s = solve_monotonic(f64::from(x), [0.0, f64::from(x1), f64::from(x2), 1.0]);
+    bez(s, [0.0, f64::from(y1), f64::from(y2), 1.0]) as f32
+}
+--- B ---
+fn f_B(t: f64, x1: f64, y1: f64, x2: f64, y2: f64) -> f64 {
+    let fin = |v: f64, d: f64| if v.is_finite() { v } else { d };
+    let (x1, x2) = (fin(x1, 0.42).clamp(0.0, 1.0), fin(x2, 0.58).clamp(0.0, 1.0));
+    let (y1, y2) = (fin(y1, 0.0).clamp(-10.0, 10.0), fin(y2, 1.0).clamp(-10.0, 10.0));
+    let b = |p1: f64, p2: f64, s: f64| {
+        let u = 1.0 - s;
+        3.0 * u * u * s * p1 + 3.0 * u * s * s * p2 + s * s * s
+    };
+    // x(s) is monotonic for x1, x2 in 0..1: bisect for s with x(s) = t.
+    let (mut lo, mut hi) = (0.0, 1.0);
+    for _ in 0..48 {
+        let mid = (lo + hi) / 2.0;
+        if b(x1, x2, mid) < t {
+            lo = mid;
+        } else {
+            hi = mid;
+        }
+    }
+    b(y1, y2, (lo + hi) / 2.0)
+}
+
+=== 41 ===
+--- A ---
+fn f_A(app: &mut SheetApp, ed: &Editor, title: &str) -> bool {
+    if app.session.active().is_some_and(|d| d.uid == ed.doc) {
+        return true;
+    }
+    let book = home_title(app, ed);
+    app.message = Some((title.into(), format!("The macro “{}” is in “{book}”. Switch back to it to save, check or run the macro.", ed.draft.name)));
+    false
+}
+--- B ---
+fn f_B(&self, parent: &Listed) -> Option<PathBuf> {
+        let home = self.home.as_ref()?;
+        let system = parent.system?;
+        let below = lower(home).strip_prefix(&parent.dir).ok()?.components().next()?.as_os_str().to_string_lossy().into_owned();
+        system.contains(&below.as_str()).then(|| home.clone())
+    }
+
+=== 42 ===
+--- A ---
+fn f_A(s: &Session, c: ClipId) -> std::result::Result<(), String> {
+    let seq = s.active_sequence().ok_or("no sequence is open")?;
+    let (t, it) = seq.find_item(c).ok_or("no such clip")?;
+    if seq.track(t).is_none_or(|t| t.kind != TrackKind::Audio) {
+        return Err("Remix works on audio clips".into());
+    }
+    let item = s.project.item(it.item).ok_or("the clip has no media")?;
+    if !matches!(item.kind, filmcraft_project::ItemKind::Media(_)) || !item.has_audio() {
+        return Err("the clip has no audio media to remix".into());
+    }
+    Ok(())
+}
+--- B ---
+fn f_B(s: &Session, c: &Clip) -> Result<()> {
+    if c.start < 0
+        || c.length <= 0
+        || c.start.checked_add(c.length).is_none_or(|end| end > cmd::MAX_POSITION)
+        || c.sync_point < 0
+        || c.sync_point > c.length
+        || !c.gain_db.is_finite()
+        || !c.stretch.is_finite()
+        || c.stretch <= 0.0
+        || c.fade_in.len < 0
+        || c.fade_in.len > c.length
+        || !c.fade_in.curvature.is_finite()
+        || !(-1.0..=1.0).contains(&c.fade_in.curvature)
+        || c.fade_out.len < 0
+        || c.fade_out.len > c.length
+        || !c.fade_out.curvature.is_finite()
+        || !(-1.0..=1.0).contains(&c.fade_out.curvature)
+        // Points past either edge stay where Separate or a trim leaves them, and a piece keeps them too.
+        || c.gain_env.iter().any(|(_, value)| !value.is_finite())
+        || c.gain_env.windows(2).any(|w| w.first().zip(w.get(1)).is_some_and(|(a, b)| a.0 >= b.0))
+    {
+        return Err(unsupported("clip has invalid timing or processing"));
+    }
+    if c.edit_locked || c.time_locked || c.group.is_some() {
+        return Err(unsupported("locked or grouped material requires a separate repeat policy"));
+    }
+    if c.loop_id.is_some() {
+        return Err(unsupported("looped material requires a separate repeat policy"));
+    }
+    match &c.content {
+        ClipContent::Audio { offset, .. } => {
+            if *offset < 0 || offset.checked_add(c.length).is_none() {
+                return Err(unsupported("audio source offset overflows"));
+            }
+        }
+        ClipContent::Midi { sequence } => {
+            check_sequence(sequence, 0)?;
+            if let Some(original) = s.midi_originals.get(&c.id.0) {
+                // What a start trim cut off is kept before the clip's start.
+                check_sequence(original, -cmd::MAX_POSITION)?;
+            }
+        }
+        ClipContent::Video { .. } => return Err(unsupported("video repetition is not supported by this planner")),
+    }
+    if clip_value_keys(s, c.id).iter().any(|(_, value)| !value.is_finite()) {
+        return Err(unsupported("clip metadata contains a nonfinite value"));
+    }
+    Ok(())
+}
+
+=== 43 ===
+--- A ---
+fn f_A(text: &str, at: usize) -> usize {
+    let start = line_start(text, at);
+    let end = line_end(text, at);
+    if end >= text.len() {
+        return text.len();
+    }
+    let col = text.get(start..at).map_or(0, |s| s.chars().count());
+    let next_start = end.saturating_add(1).min(text.len());
+    let next_end = line_end(text, next_start);
+    advance_chars(text, next_start, next_end, col)
+}
+--- B ---
+fn f_B(&mut self, forward: bool, state: &PageViewState, geo: &Placed, rect: Rect, line: f64) {
+        if !state.continuous && edge_ahead(geo, state.offset.1, f64::from(rect.height()), forward).is_some() {
+            self.turn = Some(forward);
+        } else {
+            self.pan.1 += if forward { line } else { -line };
+        }
+    }
+
+=== 44 ===
+--- A ---
+fn f_A(&mut self, im: &vectorcraft_doc::ImageObject, size: (f64, f64), extras: &NodeExtras) -> Option<Image> {
+        let key = im.key.as_str();
+        let c = self.compression;
+        let interpolate = !extras.pixelated && self.interpolate;
+        let inks = self.ink_reading(extras);
+        let cache = ImageKey { inks, ..self.image_key(ImageSource::Placed(key.to_string()), size, interpolate) };
+        if let Some(i) = self.images.get(&cache) {
+            return i.clone();
+        }
+        let doc = self.doc;
+        let out = self.out.clone();
+        let profiles = out.source_profiles();
+        let then = out.converts_tagged_pixels().then_some(&*out);
+        let grey = out.converts_grey_images();
+        let to_srgb = out.image_srgb_intent().map(|intent| crate::images::ToSrgb { intent, sixteen_bit: self.sixteen_bit, then, grey });
+        let mut unconverted = false;
+        let mut budget_refused = None;
+        let mut oversize = None;
+        let img = doc.image_blob(im).filter(|_| !self.left_out.contains(key)).and_then(|blob| {
+            let cmyk_image = blob.is_cmyk();
+            // RGB images of a CMYK document go to CMYK only with a CMYK destination; grey ones stay
+            // grey ([`crate::images::recode`]).
+            let rgb_in_cmyk =
+                !cmyk_image && self.convert && doc.color_mode == vectorcraft_doc::ColorMode::Cmyk && !crate::images::is_grey(&blob.bytes);
+            let to_cmyk = matches!(out.pixels(), Some(crate::output::Pixels::Cmyk(_)));
+            let r = if cmyk_image {
+                out.recode_cmyk_image(blob, size, c, interpolate, None, inks)
+            } else {
+                crate::images::recode(
+                    &blob.bytes,
+                    size,
+                    c,
+                    interpolate,
+                    out.pixels(),
+                    crate::images::ImageOutput { profiles, to_srgb, sixteen_bit: self.sixteen_bit },
+                )
+            };
+            budget_refused = r.budget_refused;
+            oversize = r.oversize;
+            let keep_original = budget_refused.is_none() && oversize.is_none();
+            let left_unconverted = r.unconverted && budget_refused.is_none();
+            // The image as it is, when the budget allows the decoding that takes; a refusal is
+            // reported as one, like the recoder's.
+            let mut embed_warning = None;
+            let mut original = |profiles| match embed_or_refusal(blob, interpolate, self.sixteen_bit, profiles, |w| embed_warning = Some(w)) {
+                Ok(img) => Some(img),
+                Err(refused) => {
+                    budget_refused = refused;
+                    None
+                }
+            };
+            if left_unconverted {
+                let own = keep_original.then(|| original(profiles)).flatten();
+                // A print job in sRGB draws the image in its own colors.
+                if self.plain_rgb {
+                    for w in [Some(OWN_COLORS), embed_warning].into_iter().flatten().filter(|_| own.is_some()) {
+                        self.warn(w);
+                    }
+                    return own;
+                }
+                // The source image would be written in its own colors: it is left out, with a
+                // warning that names the conversion when it could have been written.
+                unconverted = own.is_some();
+                return None;
+            }
+            // An RGB image of a CMYK document is counted once it is written: converted when the
+            // recoded image goes to CMYK, kept when it is written in RGB, as it is or recoded.
+            let converted = to_cmyk && r.image.is_some();
+            let img = r.image.or_else(|| keep_original.then(|| original(r.fallback_profiles.unwrap_or(profiles))).flatten());
+            if rgb_in_cmyk && img.is_some() {
+                let set = if converted { &mut self.rgb_in_cmyk.converted } else { &mut self.rgb_in_cmyk.kept };
+                set.insert(key.to_string());
+            }
+            // An image left out gets the warning below instead.
+            for w in [r.warning, r.note, embed_warning].into_iter().flatten().filter(|_| img.is_some()) {
+                self.warn(w);
+            }
+            img
+        });
+        if let Some(source) = budget_refused {
+            self.warn(over_budget(source));
+        } else if unconverted {
+            self.warn(UNCONVERTED);
+        } else if let Some(source) = oversize {
+            self.warn(img.as_ref().map_or_else(|| too_large(source), |i| scaled_down(source, i.size())));
+        } else if img.is_none() {
+            self.warn(UNDECODED);
+        }
+        self.images.insert(cache, img.clone());
+        img
+    }
+--- B ---
+fn f_B(cell: &str, sources: &Sources) -> Option<LoadedImage> {
+    let Sources { data_dir, doc_dir, images, .. } = *sources;
+    let cands = image_candidates(cell, data_dir, doc_dir);
+    cands.iter().find_map(|p| {
+        // Read once per merge: many records naming one file is the normal case, and reading it
+        // per record is the amplification (#1595).
+        let bytes = images.get_or_read(p, || {
+            // Refuse huge files before reading them; a too-large image counts as missing.
+            let len = crate::io::metadata(p).ok()?.len();
+            if len == 0 || len > super::MAX_IMAGE_FILE_BYTES {
+                return None;
+            }
+            crate::io::read_file(p).ok().filter(|b| !b.is_empty())
+        })?;
+        // A file that does not decode leaves the search going, so a valid image at a later
+        // candidate is still found.
+        let raw = bytes.embedded_bytes()?;
+        let (pixels, natural) = designcraft_render::image_size(raw).zip(designcraft_render::natural_size(raw, 0))?;
+        Some(LoadedImage { path: p.clone(), bytes, pixels, natural })
+    })
+}
+
+=== 45 ===
+--- A ---
+fn f_A(s: &Session, p: &Value, cmd: &str) -> Result<ChannelTarget> {
+    let doc = &s.active().ok_or(EngineError::NoDocument)?.doc;
+    match p.get("channel").map_or(Some(ChanRef::Composite), |v| parse_ref(v, doc)) {
+        Some(ChanRef::Composite) => Ok(ChannelTarget::Composite),
+        Some(ChanRef::Color(k)) if k < color_count(doc) && color_count(doc) > 1 => Ok(ChannelTarget::Color(k)),
+        Some(ChanRef::Alpha(i)) if i < doc.channels.len() => Ok(ChannelTarget::Alpha(i)),
+        Some(ChanRef::LayerMask) => {
+            let active = crate::active_layer_of(s).map_err(|e| bad(cmd, e))?;
+            if active.mask.is_none() {
+                return Err(bad(cmd, "the active layer has no layer mask"));
+            }
+            Ok(ChannelTarget::LayerMask)
+        }
+        Some(ChanRef::VectorMask) => {
+            let active = crate::active_layer_of(s).map_err(|e| bad(cmd, e))?;
+            if active.vector_mask.is_none() {
+                return Err(bad(cmd, "the active layer has no vector mask"));
+            }
+            Ok(ChannelTarget::VectorMask)
+        }
+        _ => Err(bad(cmd, "`channel` must be \"composite\", \"mask\", \"vectorMask\", a colour channel name or an alpha channel")),
+    }
+}
+--- B ---
+fn f_B(p: &Value) -> Result<Target> {
+    let mut target = p.get("target").cloned().unwrap_or(Value::Null);
+    if let Some(id) = target.get("setting").and_then(Value::as_str)
+        && let Some(index) = ChannelSettings::FIELDS.iter().position(|f| f.desc.id == id)
+    {
+        target["setting"] = json!(index);
+    }
+    // (A file from before sends were named by where they go is read by `Project::sanitise`; a command is told.)
+    if target.get("send").is_some() && target.get("to").is_none() {
+        return Err(Error::BadParam("'target': a send is named by the mixer track it goes to ('to'), not by its place ('send')".into()));
+    }
+    serde_json::from_value(target).map_err(|e| Error::BadParam(format!("'target': {e}")))
+}
+
+=== 46 ===
+--- A ---
+fn f_A(stem: &str, ext: &str, number: Option<u64>) -> String {
+    let suffix = number.map_or_else(String::new, |number| format!("-{number}"));
+    let limit = MAX_GENERATED_EXPORT_NAME_BYTES.saturating_sub(ext.len()).saturating_sub(1 + suffix.len());
+    let name_at = |limit| {
+        let stem = stem.get(..stem.floor_char_boundary(limit)).unwrap_or_default();
+        let stem = if stem.chars().all(|c| c.is_whitespace() || c == '.') { "layer" } else { stem };
+        photocraft_engine::file_cmds::portable_device_name(format!("{stem}{suffix}.{ext}"))
+    };
+    let name = name_at(limit);
+    // Truncation can expose a Windows device name. Its escape adds one byte.
+    if name.len() > MAX_GENERATED_EXPORT_NAME_BYTES { name_at(limit.saturating_sub(1)) } else { name }
+}
+--- B ---
+fn f_B(parent: &Ui, panel: &str, name: &str) {
+    let ctx = parent.ctx();
+    let id = parent.scope_id().with_salt(egui::IdSalt::new(panel)).with("__resize");
+    if ctx.read_response(id).is_some() {
+        ctx.accesskit_node_builder(id, |b| {
+            b.set_role(egui::accesskit::Role::Splitter);
+            b.set_label(name);
+        });
+    }
+}
+
+=== 47 ===
+--- A ---
+fn f_A(g: &El, to_graphic: Affine) -> Option<Arc<designcraft_doc::ClippingPath>> {
+    let settings = craft_idml::model::ClippingPathValues::from_graphic(&crate::xml::to_craft(g), designcraft_doc::MAX_CLIP_ANCHORS)?;
+    let kind = names::clipping_kind_in(settings.clipping_type.as_deref().unwrap_or("None"))?;
+    let mut path = path_from_model(settings.geometry);
+    path.subpaths.retain(|sp| sp.anchors.len() > 1 && sp.anchors.iter().all(|a| a.p.is_finite() && a.h_in.is_finite() && a.h_out.is_finite()));
+    if path.is_empty() {
+        return None;
+    }
+    path.transform(to_graphic);
+    let mut c = designcraft_doc::ClippingPath::new(kind, path);
+    c.invert = settings.invert.unwrap_or(false);
+    c.include_inside_edges = settings.include_inside_edges.unwrap_or(false);
+    c.restrict_to_frame = settings.restrict_to_frame.unwrap_or(false);
+    c.use_high_resolution = settings.use_high_resolution.unwrap_or(true);
+    c.threshold = settings.threshold.unwrap_or(c.threshold).clamp(0.0, 255.0);
+    c.tolerance = settings.tolerance.unwrap_or(c.tolerance).clamp(0.0, 10.0);
+    c.inset = settings.inset.unwrap_or(0.0);
+    c.source_name = settings.source_name.filter(|name| name != "$ID/").unwrap_or_default();
+    c.source_index = settings.index.map_or(-1, |value| value.clamp(-1.0, i32::MAX as f64) as i32);
+    Some(Arc::new(c))
+}
+--- B ---
+fn f_B(bytes: &[u8]) -> Option<PathData> {
+    let mut r = Reader::new(bytes);
+    let h = header(&mut r).ok()?;
+    let (_, _, named) = resources(h.resources, true).find(|(id, _, _)| *id == CLIPPING_PATH_NAME)?;
+    // A Pascal string, then the flatness and a fill rule, which the specification says is ignored.
+    let len = usize::from(*named.first()?);
+    let name = named.get(1..1 + len)?;
+    let (_, _, data) = resources(h.resources, true).find(|(id, n, _)| SAVED_PATHS.contains(id) && *n == name)?;
+    // A path of more records than a document may hold anchors is left out before it is built.
+    if data.len() / PATH_RECORD > craft_geom::path::MAX_READ_ANCHORS {
+        return None;
+    }
+    let path = saved_path(data, f64::from(h.width), f64::from(h.height));
+    (!path.is_empty()).then_some(path)
+}
+
+=== 48 ===
+--- A ---
+fn f_A(s: &Session) -> std::result::Result<(), String> {
+    g(s)?;
+    if stacks_of(s, &s.selected()).is_empty() { Err("no stacked photo selected".into()) } else { Ok(()) }
+}
+--- B ---
+fn f_B(s: &Session) -> std::result::Result<(), String> {
+    has_doc(s)?;
+    if s.selection().is_empty() { Err("nothing selected".into()) } else { Ok(()) }
+}
+
+=== 49 ===
+--- A ---
+fn f_A(app: &mut VectorcraftApp, ui: &mut Ui, win: Win, kind: BodyKind) -> bool {
+    #[cfg(test)]
+    app.caught.fail("canvas", win);
+    let t0 = craft::platform::clock::monotonic_ms();
+    // Each window zooms by its own document's canvas and display, whichever window is current: the
+    // root's zoom scheme is the current window's.
+    let native_ppp = ui.ctx().pixels_per_point() / ui.ctx().zoom_factor();
+    let scheme = crate::app::view::zoom_scheme(app.print_ppi_of(Some(win)), native_ppp, app.canvas_of(Some(win)));
+    let pressed = with_env(ui, |o| _ = o.values.set(scheme), |ui| show_document_body(app, ui, win, kind));
+    let ctx = ui.ctx();
+    app.spans.add_canvas(ctx.viewport_id(), ctx.cumulative_pass_nr(), craft::platform::clock::monotonic_ms() - t0);
+    pressed
+}
+--- B ---
+fn f_B(&mut self, id: u64) -> Result<(), String> {
+        self.session.activate(id).map_err(|e| e.to_string())?;
+        self.sync_document();
+        Ok(())
+    }
+
+=== 50 ===
+--- A ---
+fn f_A(n: &Node) -> Option<Base> {
+    match &n.kind {
+        NodeKind::Path { path, rule, .. } => Some(Base { path: path.to_bezpath(), rule: *rule }),
+        NodeKind::Compound { children, rule } => {
+            let mut path = BezPath::new();
+            for c in children {
+                if let Some(p) = c.path_data() {
+                    path.extend(p.to_bezpath().elements().iter().copied());
+                }
+            }
+            Some(Base { path, rule: *rule })
+        }
+        _ => None,
+    }
+}
+--- B ---
+fn f_B(raw: &[crate::stsh::RawStyle], istd: usize) -> Option<usize> {
+    let b = raw.get(istd)?.istd_base;
+    let b = usize::from(b);
+    (b != 0x0FFF && b != istd && raw.get(b).is_some_and(|s| !s.name.is_empty())).then_some(b)
+}
+

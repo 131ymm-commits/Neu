@@ -1,0 +1,22 @@
+{
+  "101": {"a": "Renders a strided, downsampled pixel buffer of colors from a surface sample.", "b": "Returns mask points transformed by scale and offset, plus closed and inverted flags.", "code": "different"},
+  "102": {"a": "Returns the visible bounding box of an item, cropped by its clip path.", "b": "Returns path bounds and stroke-inclusive outer bounds of a shape.", "code": "different"},
+  "103": {"a": "Builds the typography panel with OpenType feature sections and applies changes.", "b": "Draws the download-an-OS panel, handles transfers, and returns a navigation event.", "code": "different"},
+  "104": {"a": "Estimates total base64 byte size of inline source and reference inputs.", "b": "Computes weighted squared distance from a point to a bounding box node.", "code": "different"},
+  "105": {"a": "Converts an integer to a lowercase roman numeral, capped at 50000.", "b": "Converts an integer to an uppercase roman numeral with no cap.", "code": "same"},
+  "106": {"a": "Draws the actions footer and returns the actions the user picked or dropped.", "b": "Draws the first-run footer with back, continue buttons and progress pips.", "code": "different"},
+  "107": {"a": "Returns two flags saying whether a leaving document was taken and needs handling.", "b": "Builds a replica from changes and returns it with counts, or an error.", "code": "different"},
+  "108": {"a": "Tells whether a style name is the normal style or a defined document style.", "b": "Tells whether a font family has a face for a style, including aliases.", "code": "different"},
+  "109": {"a": "Returns a key's finite number from a JSON value, or an error naming the value.", "b": "Checks a JSON value is a finite number, returning unit or an error message.", "code": "same"},
+  "110": {"a": "Reports whether two named GPU devices appear in a device help listing.", "b": "Parses adb device list lines into device records with optional fields.", "code": "different"},
+  "111": {"a": "Encodes pass operation values into a byte vector.", "b": "Opens or recovers a file dialog for a purpose and returns its open state.", "code": "different"},
+  "112": {"a": "Returns option ids with labels, with custom labels and sorting for some paths.", "b": "Returns the earliest start time of a keyframe matching a label.", "code": "different"},
+  "113": {"a": "Returns the command specs for keyframe transform and spatial tangent editing.", "b": "Returns the command specs for MIDI note range delete and insert.", "code": "different"},
+  "114": {"a": "Reads a little-endian u32 at an offset, or None when out of bounds.", "b": "Reads a little-endian u16 at an offset, or None when out of bounds.", "code": "same"},
+  "115": {"a": "Decides whether a path is one of our own links or brushes by canonical spelling.", "b": "Finds the name of our brush matching a definition, by position or search.", "code": "different"},
+  "116": {"a": "Checks an open document exists and at least three mergeable documents are present.", "b": "Checks a composition exists and at least two layers are selected.", "code": "same"},
+  "117": {"a": "Applies time, key and length deltas with quantizing and clamping to selected notes.", "b": "Records a value-key edit event, pairing presses with their events.", "code": "different"},
+  "118": {"a": "Relinks asset files in a folder for a dialog, reporting status or keeping it open.", "b": "Validates a name and fields, then saves an effect preset.", "code": "different"},
+  "119": {"a": "Finds the deepest table cell box containing a point, returning its story and path.", "b": "Looks up a profile's table and its amount fraction for development settings.", "code": "different"},
+  "120": {"a": "Computes guided-filter linear coefficients and returns their box means.", "b": "Converts a gradient mesh into grid points with edge handles zeroed.", "code": "different"}
+}

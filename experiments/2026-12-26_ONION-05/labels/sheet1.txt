@@ -1,0 +1,1043 @@
+=== 1 ===
+--- A ---
+fn f_A(&mut self) {
+        let publishing = &mut self.clipboard_publishing;
+        publishing.latest.fetch_add(1, Ordering::SeqCst);
+        publishing.pending = false;
+        publishing.unwritten = None;
+        if self.clipboard.readable_any_time() {
+            if let Err(e) = self.clipboard.write(&[]) {
+                self.ui.status = format!("Couldn't copy to the system clipboard: {e}");
+            }
+        } else if self.session.prefs.copy_as_svg {
+            // As for a Copy of art: there is nothing to tell if this fails.
+            let _ = self.clipboard.write_text("");
+        }
+    }
+--- B ---
+fn f_B(ui: &mut Ui, label: &'static str, text: String) {
+    Field::new(label).value(text.clone()).show(ui, |ui, _| {
+        Text::new(text.clone()).show(ui);
+    });
+}
+
+=== 2 ===
+--- A ---
+fn f_A(s: &str) -> String {
+    match s.rsplit_once(EXACT_SEP) {
+        Some((shown, tag)) if tag.parse::<f64>().is_ok() => shown.to_string(),
+        _ => s.to_string(),
+    }
+}
+--- B ---
+fn f_B(
+    doc: &Document,
+    n: &Node,
+    mut region: figcraft_geom::BezPath,
+    copy: &[(figcraft_geom::Affine, usize)],
+    masks: &mut BTreeMap<NodeId, Option<figcraft_geom::BezPath>>,
+) -> Result<Option<figcraft_geom::BezPath>, figcraft_pathops::PathOpsError> {
+    let at = |k: usize| copy.get(k).map_or(figcraft_geom::Affine::IDENTITY, |c| c.0);
+    let mut child = n;
+    for k in 0..256 {
+        let Some(p) = child.parent.and_then(|id| doc.node(id)) else { break };
+        if let Some(mask) = mask_over(doc, p, child) {
+            let shows = match masks.entry(mask.id) {
+                std::collections::btree_map::Entry::Occupied(e) => e.into_mut(),
+                std::collections::btree_map::Entry::Vacant(e) => e.insert(mask_region(doc, mask)?),
+            };
+            let Some(shows) = shows else { return Ok(None) };
+            // The mask is one of `p`'s children, drawn in the same copy as `child`.
+            region = figcraft_pathops::boolean_step(&region, &(at(k) * &*shows), BoolOp::Intersect)?;
+        }
+        if p.is_page() {
+            break;
+        }
+        // Only frame-like layers clip in the renderer, whatever a section's flag says.
+        if p.clip && p.kind.is_frame_like() {
+            let outline = figcraft_doc::geometry::shape_path(p).unwrap_or_else(|| p.local_rect().to_path(0.1));
+            region = figcraft_pathops::boolean_step(&region, &(at(k + 1) * doc.world_transform(p.id) * outline), BoolOp::Intersect)?;
+        }
+        child = p;
+    }
+    let b = region.bounding_box();
+    Ok((b.width() > EDGE_SLACK && b.height() > EDGE_SLACK).then_some(region))
+}
+
+=== 3 ===
+--- A ---
+fn f_A(&mut self, cx0: f32, cy0: f32, cx1: f32, cy1: f32, x: f32, y: f32) {
+        if self.has_room() {
+            self.0.f_A((cx0 as f64, -cy0 as f64), (cx1 as f64, -cy1 as f64), (x as f64, -y as f64));
+        }
+    }
+--- B ---
+fn f_B(&mut self, cx0: f32, cy0: f32, cx1: f32, cy1: f32, x: f32, y: f32) {
+        self.0.f_B((cx0 as f64, cy0 as f64), (cx1 as f64, cy1 as f64), (x as f64, y as f64));
+    }
+
+=== 4 ===
+--- A ---
+fn f_A(paths: &Paths) -> Result<(), String> {
+    validate_paths(paths)?;
+    let entries = match std::fs::read_dir(paths.downloads()) {
+        Ok(entries) => entries,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(()),
+        Err(error) => return Err(error.to_string()),
+    };
+    for entry in entries {
+        validate_file(&entry.map_err(|error| error.to_string())?.path())?;
+    }
+    crate::http::f_A(&paths.downloads(), std::time::Duration::from_secs(30 * 86_400), std::time::Duration::from_secs(7 * 86_400));
+    Ok(())
+}
+--- B ---
+fn f_B(dir: &Path, partial_max_age: Duration, finished_max_age: Duration) {
+    let Ok(entries) = std::fs::read_dir(dir) else { return };
+    let now = std::time::SystemTime::now();
+    for entry in entries.flatten() {
+        let path = entry.path();
+        let Ok(meta) = entry.metadata() else { continue };
+        if !meta.is_file() {
+            continue;
+        }
+        let age = meta.modified().ok().and_then(|m| now.duration_since(m).ok()).unwrap_or_default();
+        if age < Duration::from_secs(60) {
+            continue;
+        }
+        let name = entry.file_name().to_string_lossy().into_owned();
+        // Current partial files are `<file>.<size>.part`.
+        let current_part = name
+            .strip_suffix(".part")
+            .and_then(|stem| stem.rsplit_once('.'))
+            .is_some_and(|(_, size)| !size.is_empty() && size.bytes().all(|b| b.is_ascii_digit()));
+        let legacy_part = name.ends_with(".part") && !current_part;
+        let max_age = if name.ends_with(".part") { partial_max_age } else { finished_max_age };
+        if legacy_part || age > max_age {
+            log::info!("removing stale download {}", path.display());
+            let _ = std::fs::remove_file(&path);
+        }
+    }
+}
+
+=== 5 ===
+--- A ---
+fn f_A() -> Option<PathBuf> {
+    if let Some(wrapper_dir) = std::env::var_os(DATA_DIR_ENV).filter(|dir| !dir.is_empty()) {
+        return Some(PathBuf::from(wrapper_dir));
+    }
+
+    per_user_folder()
+}
+--- B ---
+fn f_B(&self, node: &Node, depth: usize, inline_depth: u32, scan: CharacterScan) -> Result<bool> {
+        cancel::check()?;
+        if depth == 0 {
+            return Ok(false);
+        }
+        match &node.kind {
+            NodeKind::Text(text) => {
+                return self.text_reaches_characters(text, depth, inline_depth, scan);
+            }
+            NodeKind::SymbolInstance { symbol, .. } if matches!(scan, CharacterScan::Ink | CharacterScan::DrawnInk) => {
+                return self.instance_reaches_ink(node, symbol, depth - 1, inline_depth, scan);
+            }
+            NodeKind::SymbolInstance { symbol, .. } => {
+                let scan = if scan == CharacterScan::PossibleInk && repaints(node) { CharacterScan::PossibleFlags } else { scan };
+                return self.symbol_reaches_characters(symbol, depth - 1, inline_depth, scan);
+            }
+            NodeKind::Blend { children, .. } => {
+                // Interpolation can produce visible ink even when a key is hidden or has no drawn ink.
+                // At the drawing limit, a step can take a key's flag and a paint mixed from both keys.
+                if scan == CharacterScan::DrawnInk && !blend_may_ink(children) {
+                    return Ok(false);
+                }
+                for child in children {
+                    if self.f_B(child, depth - 1, inline_depth, CharacterScan::PossibleFlags)? {
+                        return Ok(true);
+                    }
+                }
+            }
+            _ => {
+                // Symbol and inline roots draw as placed. Ordinary children obey visibility.
+                let skip_clip = node.clips() && clipping_text(node).is_none();
+                for child in node.children().into_iter().flatten().skip(usize::from(skip_clip)).filter(|child| paints(child)) {
+                    if self.f_B(child, depth - 1, inline_depth, scan)? {
+                        return Ok(true);
+                    }
+                }
+            }
+        }
+        Ok(false)
+    }
+
+=== 6 ===
+--- A ---
+fn f_A(app: &mut VectorcraftApp) -> usize {
+    if let Some(base) = app.ui.f_A {
+        return base;
+    }
+    let base = recording_target(app)
+        .and_then(|(holder, _)| {
+            let stored = stored_actions(&app.ui.actions, &holder);
+            let (with, _) = set_with_recorded(app, &holder, &stored, vec![])?;
+            Some(files::write_set(&holder, &with).len())
+        })
+        .unwrap_or(0);
+    app.ui.f_A = Some(base);
+    base
+}
+--- B ---
+fn f_B(&mut self, o: ObjRef) -> OpenAction {
+        self.selected_object = Some(o);
+        let action = self.session.active().and_then(|d| d.wb.active()).map_or(OpenAction::Select, |sh| open_action(sh, o));
+        match action {
+            OpenAction::EditText(id) => {
+                self.begin_text_box_edit(id);
+            }
+            OpenAction::FormatChart(_) => self.grid.pane = Some("formatChart".into()),
+            OpenAction::EditControl(id) => crate::control_ui::edit(self, id),
+            OpenAction::EditEquation(id) => self.open_dialog("equation", json!({"id": id})),
+            OpenAction::Select => {}
+        }
+        action
+    }
+
+=== 7 ===
+--- A ---
+fn f_A(url: &str) -> Option<PathBuf> {
+    let rest = url.strip_prefix("file://")?;
+    let rest = if rest.get(2..3) == Some(":") { rest.strip_prefix('/').unwrap_or(rest) } else { rest };
+    let rest = percent_decode(rest)?;
+    let p = PathBuf::from(&rest);
+    if p.is_absolute() && !rest.chars().any(char::is_control) { Some(p) } else { None }
+}
+--- B ---
+fn f_B(url: &str) -> Result<Option<String>, LinkError> {
+    let path = match url.strip_prefix("file://") {
+        Some(rest) => {
+            let rest = rest.strip_prefix("localhost").unwrap_or(rest);
+            if !rest.starts_with('/') {
+                return Ok(None);
+            }
+            percent_decode(rest).ok_or_else(|| LinkError::PayloadInvalid("target_url is a file:// URL with a bad percent escape".into()))?
+        }
+        None => url.to_string(),
+    };
+    // `/C:/dir/a.mov` is how a Windows path sits in a URL.
+    let path = match path.as_bytes() {
+        [b'/', drive, b':', ..] if drive.is_ascii_alphabetic() && cfg!(windows) => path[1..].to_string(),
+        _ => path,
+    };
+    Ok(std::path::Path::new(&path).is_absolute().then_some(path))
+}
+
+=== 8 ===
+--- A ---
+fn f_A() -> crate::ScanState {
+    let mut r = lock();
+    if let Some(list) = &r.scanned {
+        return crate::ScanState::Ready(list.clone());
+    }
+    if !crate::isolated::enabled() {
+        return crate::ScanState::Ready(ensure_scanned(r).scanned.clone().unwrap_or_default());
+    }
+    if !r.scanning && r.background == 0 {
+        r.background = 1;
+        crate::isolated::start_progress(0);
+        let spawned = std::thread::Builder::new().name("clap-scan".into()).spawn(|| {
+            let _done = BackgroundDone;
+            drop(ensure_scanned(lock()));
+        });
+        if spawned.is_err() {
+            r.background = 0;
+            return crate::ScanState::Ready(ensure_scanned(r).scanned.clone().unwrap_or_default());
+        }
+    }
+    let (done, total) = crate::isolated::progress();
+    crate::ScanState::Scanning { done, total }
+}
+--- B ---
+fn f_B(&'static self) {
+        #[cfg(not(target_arch = "wasm32"))]
+        if self.cataloged.get().is_none() {
+            // A failed spawn leaves the scan to the first lookup that needs it.
+            let _ = std::thread::Builder::new().name("font-scan".into()).spawn(move || self.ensure_catalog());
+        }
+    }
+
+=== 9 ===
+--- A ---
+fn f_A(layer: &Layer, canvas: Rect) -> Rect {
+    if let Some(f) = &layer.frame {
+        // Empty placeholders are shell overlays, so they must not schedule a full frame-sized
+        // mask/composite on either renderer (particularly on 24+ MP documents).
+        if layer.children().is_some_and(|c| c.is_empty()) && f.stroke.as_ref().is_none_or(|s| s.width <= 0.0 || s.opacity <= 0.0) {
+            return Rect::EMPTY;
+        }
+        let b = f.bounds();
+        let n = f.stroke.as_ref().map_or(0, |s| s.width.ceil() as i32);
+        let grown = Rect::new(b.x0.saturating_sub(n), b.y0.saturating_sub(n), b.x1.saturating_add(n), b.y1.saturating_add(n));
+        // A mitered corner of the stroke reaches past the width: where the compiled stroke draws counts too.
+        let stroke = frame_stroke_bounds(layer, canvas);
+        return if stroke.is_empty() { grown } else { grown.union(&stroke) };
+    }
+    // Transparency Shapes Layer off: effects and knockout cover the whole layer (the canvas).
+    if advanced::shapeless(layer) {
+        return canvas;
+    }
+    match &layer.content {
+        LayerContent::Group(g) if g.artboard.is_some() => g.artboard.as_ref().map_or(Rect::EMPTY, |a| a.rect),
+        LayerContent::Group(g) => g.children.iter().filter(|c| c.visible).fold(frame_stroke_bounds(layer, canvas), |acc, c| {
+            let b = f_A(c, canvas);
+            if b.is_empty() {
+                acc
+            } else if acc.is_empty() {
+                b
+            } else {
+                acc.union(&b)
+            }
+        }),
+        // A filter layer changes what is beneath it anywhere on the canvas, and spreads it.
+        LayerContent::Fill(_) | LayerContent::Filter(_) => canvas,
+        _ => {
+            let b = layer.surface().map_or(Rect::EMPTY, bounds::content_bounds);
+            let b = match &layer.content {
+                LayerContent::Shape(sh) => {
+                    let p = shape_bounds(sh).map(|r| r.intersect(&canvas)).unwrap_or(Rect::EMPTY);
+                    if !b.is_empty() && !p.is_empty() {
+                        b.union(&p)
+                    } else if !p.is_empty() {
+                        p
+                    } else {
+                        b
+                    }
+                }
+                _ => b,
+            };
+            // Effects follow a filled shape's outline, also where its fill is transparent.
+            match effect_outline(layer).and_then(|_| paint_bounds(layer)).filter(|_| effects::has_effects(layer)) {
+                Some(p) if !b.is_empty() => b.union(&p),
+                Some(p) => p,
+                None => b,
+            }
+        }
+    }
+}
+--- B ---
+fn f_B(&self, layer_index: usize) -> Option<kurbo::Rect> {
+        let layer = self.layers.get(layer_index)?;
+        let mut bounds: Option<kurbo::Rect> = None;
+        let shapes: std::collections::HashMap<_, _> = self.shapes.iter().map(|s| (s.id, s)).collect();
+        for id in &layer.members {
+            if let Some(b) = shapes.get(id).and_then(|shape| shape.bounds()) {
+                bounds = Some(match bounds {
+                    Some(acc) => acc.union(b),
+                    None => b,
+                });
+            }
+        }
+        bounds
+    }
+
+=== 10 ===
+--- A ---
+fn f_A(lang: Lang) -> Option<Arc<FontData>> {
+    #[cfg(test)]
+    {
+        let overridden = CJK_FONT_OVERRIDE.with(|slot| slot.borrow().as_ref().and_then(|overrides| overrides.get(lang.code()).cloned()));
+        if let Some(font) = overridden {
+            return font;
+        }
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        CJK_FONTS.lock().unwrap_or_else(std::sync::PoisonError::into_inner).entry(lang.code()).or_insert_with(|| load_cjk(lang)).clone()
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        let _ = lang;
+        None
+    }
+}
+--- B ---
+fn f_B() -> Option<&'static std::path::Path> {
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        static FOUND: std::sync::OnceLock<Option<std::path::PathBuf>> = std::sync::OnceLock::new();
+        FOUND
+            .get_or_init(|| {
+                let candidates: &[&str] = if cfg!(target_os = "macos") {
+                    &["/System/Library/Fonts/PingFang.ttc", "/System/Library/Fonts/STHeiti Light.ttc", "/System/Library/Fonts/Hiragino Sans GB.ttc"]
+                } else if cfg!(windows) {
+                    &["C:\\Windows\\Fonts\\msyh.ttc", "C:\\Windows\\Fonts\\msyh.ttf", "C:\\Windows\\Fonts\\simsun.ttc"]
+                } else {
+                    &[
+                        "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+                        "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc",
+                        "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Regular.ttc",
+                        "/usr/share/fonts/opentype/noto/NotoSansCJKsc-Regular.otf",
+                        "/usr/local/share/fonts/noto/NotoSansCJK-Regular.ttc",
+                        "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",
+                        "/usr/share/fonts/wqy-microhei/wqy-microhei.ttc",
+                        "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+                        "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf",
+                    ]
+                };
+                first_font(candidates)
+            })
+            .as_deref()
+    }
+    #[cfg(target_arch = "wasm32")]
+    None
+}
+
+=== 11 ===
+--- A ---
+fn f_A(binding: u32, size: u64) -> wgpu::BindGroupLayoutEntry {
+    wgpu::BindGroupLayoutEntry {
+        binding,
+        visibility: wgpu::ShaderStages::FRAGMENT,
+        ty: wgpu::BindingType::Buffer { ty: wgpu::BufferBindingType::Uniform, has_dynamic_offset: true, min_binding_size: NonZeroU64::new(size) },
+        count: None,
+    }
+}
+--- B ---
+fn f_B(binding: u32, read_only: bool) -> wgpu::BindGroupLayoutEntry {
+    wgpu::BindGroupLayoutEntry {
+        binding,
+        visibility: wgpu::ShaderStages::COMPUTE,
+        ty: wgpu::BindingType::Buffer { ty: wgpu::BufferBindingType::Storage { read_only }, has_dynamic_offset: false, min_binding_size: None },
+        count: None,
+    }
+}
+
+=== 12 ===
+--- A ---
+fn f_A(app: &mut FigApp, ui: &mut Ui, ids: &[NodeId], doc: &Document) {
+    let current = common(doc, ids, |n| n.dev_status);
+    for d in DevStatus::ALL {
+        if menu_check(ui, current == Some(d), tr(d.label()), "") {
+            app.set_props(ids, json!({"devStatus": d.id()}));
+            ui.close();
+        }
+    }
+}
+--- B ---
+fn f_B(s: &mut Session, p: &Value) -> Result<Value> {
+    let (ch, pat) = (index(p, "channel", s.channel)?, index(p, "pattern", s.pattern)?);
+    let id = s.project.channels.get(ch).ok_or_else(|| missing("channel", ch))?.id;
+    let pattern = s.project.patterns.get(pat).ok_or_else(|| missing("pattern", pat))?;
+    let steps: Vec<Note> = pattern.notes.get(&id).into_iter().flatten().filter(|n| is_step(n)).cloned().collect();
+    let count = steps.len();
+    s.steps = Some(steps);
+    Ok(json!({"steps": count}))
+}
+
+=== 13 ===
+--- A ---
+fn f_A(app: &mut PhotocraftApp, cmd: &str, what: &str, stem: &str, p: Value) -> Result<(), String> {
+    app.run(cmd, p).map(|r| {
+        // A background import (#210): `jobs_ui` reports the count when it lands.
+        if r.get("pending").and_then(Value::as_bool) == Some(true) {
+            app.ui.status_error = false;
+            let template = "Importing {what} from {file}…";
+            app.ui.status = crate::i18n::fmt(tl!(template), &[("what", tl!(what)), ("file", stem)]);
+            return;
+        }
+        let n = r.get("count").and_then(Value::as_u64).unwrap_or(0);
+        let warnings: Vec<String> = r.get("warnings").and_then(|w| serde_json::from_value(w.clone()).ok()).unwrap_or_default();
+        app.ui.status_error = false;
+        let (one, other) = match what {
+            "brushes" => ("Imported {n} brush from {file}", "Imported {n} brushes from {file}"),
+            "styles" => ("Imported {n} style from {file}", "Imported {n} styles from {file}"),
+            "patterns" => ("Imported {n} pattern from {file}", "Imported {n} patterns from {file}"),
+            _ => ("Imported {n} gradient from {file}", "Imported {n} gradients from {file}"),
+        };
+        let imported = crate::i18n::fmt(&crate::i18n::trn(crate::i18n::current(), n, one, other), &[("file", stem)]);
+        // Name the group too when it isn't the file's: "Kit 2" beside an existing "Kit" (#10640).
+        let imported = match r.get("group").and_then(Value::as_str) {
+            Some(group) if group != stem.trim() => crate::i18n::fmt(tl!("{message} into “{group}”"), &[("message", &imported), ("group", group)]),
+            _ => imported,
+        };
+        if what == "brushes" {
+            app.ui.status = imported.clone();
+            crate::notices::io_warnings(app, &imported, &warnings);
+            // Show them: Brush Settings › Brushes tab.
+            let _ = show_panel(app, "brushes", Some(true));
+        } else {
+            app.ui.status = match warnings.first() {
+                Some(warning) => {
+                    let template = "{message} (notes: {n}; {warning})";
+                    crate::i18n::fmt(tl!(template), &[("message", &imported), ("n", &warnings.len().to_string()), ("warning", warning)])
+                }
+                None => imported,
+            };
+        }
+        if what == "styles" {
+            let _ = show_panel(app, "styles", Some(true));
+        }
+    })
+}
+--- B ---
+fn f_B(s: &mut Session, p: &Value) -> Result<Value> {
+    let (at, scale) = placement("import", p)?;
+    let (bytes, name) = source_file("import", p, "import.dxf")?;
+    if is_pdf(&bytes) {
+        return import_pdf(s, "import", p, &bytes, &name, at, scale);
+    }
+    let hooks = io().ok_or_else(|| bad("import", "file formats are not available in this build"))?;
+    let mut src = (hooks.read)(&bytes, &name).map_err(|e| bad("import", e))?;
+    let notes = super::blocks::roomtag::receive(&mut src).notes();
+    let imported = import_drawing(s, &src, at, scale, &source_name(&name))?;
+    notes.into_iter().for_each(|n| s.echo(n));
+    Ok(imported)
+}
+
+=== 14 ===
+--- A ---
+fn f_A(self) -> ErrorCode {
+        match self {
+            Unavailable::NotInstalled | Unavailable::NotStarted | Unavailable::NoDecompiler | Unavailable::OpenFailed => ErrorCode::EngineMissing,
+            Unavailable::NoBytes => ErrorCode::FeatureMissing,
+            Unavailable::Stopped => ErrorCode::Cancelled,
+            Unavailable::DecompileFailed => ErrorCode::ProgramFailed,
+            Unavailable::NoFunction | Unavailable::NoAnswer => ErrorCode::NotFound,
+        }
+    }
+--- B ---
+fn f_B(code: u8) -> Option<CellError> {
+    Some(match code {
+        0x00 => CellError::Null,
+        0x07 => CellError::Div0,
+        0x0F => CellError::Value,
+        0x17 => CellError::Ref,
+        0x1D => CellError::Name,
+        0x24 => CellError::Num,
+        0x2A => CellError::NA,
+        0x2B => CellError::GettingData,
+        _ => return None,
+    })
+}
+
+=== 15 ===
+--- A ---
+fn f_A(c: &Mutex<Cache>, key: u64, parts: &(Surface, Surface), source: Option<&Surface>) {
+    let new_bytes = entry_bytes(parts, source);
+    // Don't cache entries that hold no pixels or exceed the byte budget.
+    if new_bytes == 0 || new_bytes > BUDGET {
+        return;
+    }
+    let mut c = c.lock().unwrap_or_else(|e| e.into_inner());
+    // Another caller may have filled this key while we rendered. Charge its replacement once.
+    c.0.remove(&key);
+    // Count the retained pixels once, then subtract each eviction's charge.
+    let mut held: usize = c.0.values().map(|e| entry_bytes(&e.0, e.2.as_ref())).sum();
+    // Least recently used first, until the new entry fits the byte budget.
+    loop {
+        if held.saturating_add(new_bytes) <= BUDGET {
+            break;
+        }
+        let Some(old) = c.0.iter().min_by_key(|e| (e.1).1).map(|e| *e.0) else { break };
+        let Some(removed) = c.0.remove(&old) else { break };
+        held = held.saturating_sub(entry_bytes(&removed.0, removed.2.as_ref()));
+    }
+    c.1 += 1;
+    let tick = c.1;
+    c.0.f_A(key, (parts.clone(), tick, source.cloned()));
+}
+--- B ---
+fn f_B(&self, image: &Tensor, high: &(Tensor, Tensor), sparse: &Tensor, dense: &Tensor, multimask: bool) -> Result<DecoderOutput> {
+        self.decoder.forward(image, &self.image_pos, sparse, dense, high, multimask)
+    }
+
+=== 16 ===
+--- A ---
+fn f_A(id: &str) -> bool {
+    (1..=64).contains(&id.len()) && id.bytes().all(|b| b.is_ascii_alphanumeric() || b"._-".contains(&b))
+}
+--- B ---
+fn f_B(id: &str) -> bool {
+    (1..=64).contains(&id.len()) && id.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-'))
+}
+
+=== 17 ===
+--- A ---
+fn f_A() -> Node {
+    let spot = Colour { spot: Some("Spot Orange".into()), ..cmyk(0.0, 0.25, 0.5, 0.0) };
+    let fills = vec![Paint::Gradient(sunset()), Paint::Solid(Solid { colour: spot, opacity: 0.5, swatch: Some(SwatchId(1)), tint: Some(0.5) })];
+    let mut group = group(3, vec![path(4, vec![blob(40.0, 40.0, 32.0)], vec![], vec![]), path(5, vec![rect(0.0, 0.0, 80.0, 80.0)], fills, vec![])]);
+    if let NodeKind::Group(g) = &mut group.kind {
+        g.clip = ClipMode::Outline;
+    }
+    group.name = "Clip group".into();
+    group.transform = Some(Affine::translate((150.0, 10.0)));
+    group
+}
+--- B ---
+fn f_B(&mut self, object: Arc<Node>, clip: FileClip) -> Node {
+        let path = self.clipping_path(clip);
+        let group_id = NodeId(self.next);
+        self.next += 1;
+        Node::new(group_id, NodeKind::Group { children: vec![Arc::new(path), object], clip: true })
+    }
+
+=== 18 ===
+--- A ---
+fn f_A(path: &PathData) -> bool {
+    let mut anchors = 0usize;
+    for (contours, sp) in path.subpaths.iter().enumerate() {
+        anchors = anchors.saturating_add(sp.anchors.len());
+        if contours >= MAX_SOLID_POINTS || anchors > MAX_SOLID_POINTS.saturating_mul(3) {
+            return false;
+        }
+    }
+    true
+}
+--- B ---
+fn f_B(camera: &str, format: &str, file_name: &str) -> bool {
+    craft_metadata::f_B(camera, format, file_name)
+        || (camera.trim().is_empty()
+            && (format.eq_ignore_ascii_case("dng") || file_name.rsplit_once('.').is_some_and(|(_, ext)| ext.eq_ignore_ascii_case("dng"))))
+}
+
+=== 19 ===
+--- A ---
+fn f_A(s: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|o| o.id().eq_ignore_ascii_case(s.trim()) || o.label().eq_ignore_ascii_case(s.trim()))
+    }
+--- B ---
+fn f_B(s: &str) -> Option<Alignment> {
+        Alignment::MENU.into_iter().find(|a| a.id().eq_ignore_ascii_case(s) || a.label().eq_ignore_ascii_case(s))
+    }
+
+=== 20 ===
+--- A ---
+fn f_A(store: &Path, strict: bool) -> std::io::Result<Vec<serde_json::Value>> {
+    let bytes = match read_head(store, MAX_STORE_BYTES) {
+        Ok(bytes) => bytes,
+        // A link whose target is missing is there but cannot be read.
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound && std::fs::symlink_metadata(store).is_err() => return Ok(Vec::new()),
+        Err(e) => return Err(e),
+    };
+    if bytes.len() > MAX_STORE_BYTES {
+        return Err(std::io::Error::other("the grants file is too large"));
+    }
+    let v = serde_json::from_slice::<serde_json::Value>(&bytes).map_err(std::io::Error::other)?;
+    if v["version"] != 1 {
+        return Err(std::io::Error::other("the grants file has another version"));
+    }
+    let valid = |g: &serde_json::Value| {
+        g["script"].is_string()
+            && g["sha256"].is_string()
+            && g["code"].as_array().is_some_and(|c| c.iter().all(serde_json::Value::is_string))
+            && g["path"].is_string()
+            && g["write"].is_boolean()
+            && g["folder"].is_boolean()
+    };
+    let grants = v["grants"].as_array().ok_or_else(|| std::io::Error::other("the grants file holds no list of grants"))?;
+    if strict {
+        if grants.len() > MAX_STORED_GRANTS || !grants.iter().all(valid) {
+            return Err(std::io::Error::other("the grants file holds a grant that cannot be read"));
+        }
+        return Ok(grants.clone());
+    }
+    Ok(grants.iter().filter(|g| valid(g)).take(MAX_STORED_GRANTS).cloned().collect())
+}
+--- B ---
+fn f_B(path: &Path) -> Result<GrantStore, Failure> {
+    check_private_regular_file(path)?;
+    let file = File::open(path)?;
+    let mut buf = Vec::new();
+    file.take(MAX_STORE_BYTES + 1).read_to_end(&mut buf)?;
+    if buf.len() as u64 > MAX_STORE_BYTES {
+        return Err("The grants file exceeds the 256 KiB size limit.".into());
+    }
+    let store: GrantStore = serde_json::from_slice(&buf)?;
+    validate_store(&store)?;
+    Ok(store)
+}
+
+=== 21 ===
+--- A ---
+fn f_A(doc: &Document, o: &Object, is_last: bool) -> Result<NumberFormat, &'static str> {
+    let f = o.as_dict().ok_or("invalid number format dictionary")?;
+    let get = |k: &[u8]| f.get(k).map(|v| doc.resolve(v));
+    let text = |k: &[u8], default: &str| get(k).and_then(|v| v.as_string().map(PdfString::to_text)).unwrap_or_else(|| default.into());
+    // ISO 32000-2 §12.9.2: only the last element formats a remainder (`/F`, `/D`, `/FD`);
+    // earlier elements always format whole units.
+    let (remainder, denominator, exact) = if is_last {
+        let remainder = match get(b"F").as_deref().and_then(Object::as_name) {
+            None | Some(b"D") => Remainder::Decimal,
+            Some(b"F") => Remainder::Fraction,
+            Some(b"R") => Remainder::Round,
+            Some(b"T") => Remainder::Truncate,
+            Some(_) => return Err("unknown measurement number format"),
+        };
+        let denominator = match remainder {
+            Remainder::Decimal => get(b"D").and_then(|v| v.as_int()).unwrap_or(100),
+            Remainder::Fraction => get(b"D").and_then(|v| v.as_int()).unwrap_or(16),
+            Remainder::Round | Remainder::Truncate => 1,
+        };
+        let denominator_ok = match remainder {
+            Remainder::Decimal => (0..=6).any(|p| 10_i64.pow(p) == denominator),
+            Remainder::Fraction => (1..=MAX_DENOMINATOR).contains(&denominator),
+            Remainder::Round | Remainder::Truncate => true,
+        };
+        if !denominator_ok {
+            return Err("unsupported measurement precision");
+        }
+        (remainder, denominator, matches!(get(b"FD").as_deref(), Some(Object::Bool(true))))
+    } else {
+        (Remainder::Decimal, 100, false)
+    };
+    // An empty RD means the default decimal point.
+    let decimal = Some(text(b"RD", ".")).filter(|s| !s.is_empty()).unwrap_or_else(|| ".".into());
+    Ok(NumberFormat {
+        unit: text(b"U", ""),
+        factor: get(b"C").and_then(|v| v.as_f64()).ok_or("missing conversion factor")?,
+        remainder,
+        denominator,
+        exact,
+        thousands: text(b"RT", ","),
+        decimal,
+        before: text(b"PS", " "),
+        after: text(b"SS", " "),
+        prefix: get(b"O").as_deref().and_then(Object::as_name) == Some(b"P".as_slice()),
+    })
+}
+--- B ---
+fn f_B(x: &mut Ctx<'_, '_>, name: &str) -> Result<Rec, Error> {
+    match name {
+        "MName" | "MString" => Ok(Rec::Str(sized_string(x, false)?)),
+        "UString" => Ok(Rec::Str(sized_string(x, true)?)),
+        "TextBlok" => Ok(Rec::Str(text_blok(x)?)),
+        "PropLst" => prop_list(x),
+        "ElemPropLst" | "StylePropLst" => elem_props(x),
+        "GraphicStyle" => graphic_style(x),
+        "AttributeHolder" => Ok(Rec::Holder { parent: x.c.id()?, value: x.c.id()? }),
+        "FilterAttributeHolder" => {
+            let _parent = x.c.id()?;
+            let _filter = x.c.id()?;
+            Ok(Rec::FilterStyle { style: x.c.id()? })
+        }
+        "List" | "MList" | "BrushList" => list(x),
+        "Xform" => xform(x),
+        "Block" => block(x),
+        "Layer" => layer(x),
+        "Group" => group(x, false),
+        "ClipGroup" => group(x, true),
+        "CompositePath" => composite(x),
+        "Path" => path(x),
+        "Rectangle" => rectangle(x),
+        "Oval" => oval(x),
+        "PolygonFigure" => polygon(x),
+        "ArrowPath" => arrow_path(x),
+        "VMpObj" | "AGDFont" | "TEffect" | "VDict" => bag(x),
+        "BasicFill" => {
+            let color = x.c.id()?;
+            x.c.skip(4)?;
+            Ok(Rec::Fill(FillRec::Solid(color)))
+        }
+        "BasicLine" => basic_line(x),
+        "LinePat" => line_pat(x),
+        "PatternLine" => pattern_line(x),
+        "LinearFill" => linear(x, true, GradNote::None),
+        "TaperedFillX" => linear(x, false, GradNote::None),
+        "TaperedFill" => tapered(x),
+        "ConeFill" => cone(x),
+        "RadialFillX" => radial_x(x, 0, GradNote::None),
+        "NewRadialFill" => radial_x(x, 23, GradNote::None),
+        "RadialFill" => radial(x),
+        "ContourFill" if x.version == 10 => contour(x, 2),
+        "NewContourFill" if x.version == 11 => contour(x, 14),
+        "MultiColorList" => stops(x),
+        "LensFill" => lens(x),
+        "PatternFill" => {
+            let color = x.c.id()?;
+            x.c.skip(8)?;
+            Ok(Rec::Fill(FillRec::Pattern(color)))
+        }
+        "TileFill" => tile(x),
+        "CustomProc" => custom(x),
+        "Color6" => color6(x),
+        "SpotColor6" => spot6(x),
+        "TintColor6" => tint6(x),
+        "ProcessColor" => process_color(x),
+        "SpotColor" => named_rgb(x, 16),
+        "PantoneColor" => named_rgb(x, 28),
+        "TintColor" => tint_color(x),
+        "TextColumn" | "TextInPath" | "TFOnPath" => text_obj(x),
+        "TString" => tstring(x),
+        "Paragraph" => paragraph(x),
+        "ImageImport" => image_import(x),
+        "SwfImport" => swf_import(x),
+        "Data" => data_rec(x),
+        "DataList" => data_list(x),
+        "SymbolClass" => symbol_class(x),
+        "SymbolInstance" => symbol_instance(x),
+        "SymbolLibrary" => symbol_library(x),
+        "NewBlend" => new_blend(x),
+        "TabTable" => tab_table(x),
+        "DateTime" => skip_rec(x, 14),
+        "FHDocHeader" => skip_rec(x, 4),
+        "Guides" => guides(x),
+        "PerspectiveGrid" => perspective_grid(x),
+        "FileDescriptor" => file_descriptor(x),
+        "Procedure" | "Collector" | "Element" | "ElemList" | "Figure" | "MpObject" | "MasterPageDocMan" => skip_rec(x, 4),
+        "Halftone" => {
+            let _ = x.c.id()?;
+            skip_rec(x, 8)
+        }
+        "ImageFill" => skip_rec(x, 6),
+        "BendFilter" => skip_rec(x, 10),
+        "DuetFilter" | "ExpandFilter" => skip_rec(x, 14),
+        "FWBlurFilter" => skip_rec(x, 12),
+        "FWFeatherFilter" => skip_rec(x, 8),
+        "FWSharpenFilter" | "RaggedFilter" => skip_rec(x, 16),
+        "FWBevelFilter" => {
+            let _ = x.c.id()?;
+            skip_rec(x, 28)
+        }
+        "SketchFilter" => skip_rec(x, 11),
+        "TransformFilter" => skip_rec(x, 39),
+        "GradientMaskFilter" => {
+            let _ = x.c.id()?;
+            Ok(Rec::None)
+        }
+        "OpacityFilter" => {
+            let _ = x.c.id()?;
+            let _ = x.c.u16()?;
+            Ok(Rec::None)
+        }
+        "FWShadowFilter" => fw_shadow(x),
+        "FWGlowFilter" => fw_glow(x),
+        "MDict" => mdict(x),
+        "MQuickDict" => mquick(x),
+        "Envelope" => envelope(x),
+        "PerspectiveEnvelope" => skip_rec(x, 177),
+        "EPSImport" => skip_rec(x, 38),
+        "Import" => skip_rec(x, 34),
+        "MasterPageElement" | "MasterPageLayerElement" => skip_rec(x, 14),
+        "MasterPageLayerInstance" | "MasterPageSymbolInstance" => master_matrix(x),
+        "MasterPageSymbolClass" => skip_rec(x, 12),
+        "MultiBlend" => multi_blend(x),
+        "BlendObject" => blend_object(x),
+        "ConnectorLine" => connector(x),
+        "Brush" => {
+            let _ = x.c.id()?;
+            let _ = x.c.id()?;
+            Ok(Rec::None)
+        }
+        "BrushStroke" => {
+            let _ = x.c.id()?;
+            let _ = x.c.id()?;
+            let _ = x.c.id()?;
+            Ok(Rec::None)
+        }
+        "BrushTip" => {
+            let _ = x.c.id()?;
+            x.c.skip(60)?;
+            if x.version >= 11 {
+                x.c.skip(4)?;
+            }
+            Ok(Rec::None)
+        }
+        "CalligraphicStroke" => {
+            let _ = x.c.id()?;
+            x.c.skip(12)?;
+            let _ = x.c.id()?;
+            Ok(Rec::None)
+        }
+        // Marker records. In MX the following holder references this marker at
+        // the current cursor position. Consuming any bytes here shifts that holder.
+        "ContentFill" | "CharacterFill" => Ok(Rec::None),
+        "PSFill" => {
+            let color = x.c.id()?;
+            let _ = x.c.id()?;
+            Ok(Rec::Fill(FillRec::PostScript(color)))
+        }
+        "PSLine" => {
+            let color = x.c.id()?;
+            let _ = x.c.id()?;
+            let width = x.c.fixed()?;
+            Ok(Rec::Stroke(StrokeRec { color, dashes: 0, width, arrows: [0, 0], patterned: false, postscript: true }))
+        }
+        "LineTable" => line_table(x),
+        "PathTextLineInfo" => path_text_line_info(x),
+        "AGDSelection" => agd_selection(x),
+        "Extrusion" => extrusion(x),
+        "PathText" => path_text(x),
+        _ => unknown_record(name),
+    }
+}
+
+=== 22 ===
+--- A ---
+fn f_A(doc: &Document, o: &Object) -> Option<ObjRef> {
+    let mut r = o.as_ref()?;
+    for _ in 0..=32 {
+        match &*doc.get(r) {
+            Object::Ref(next) => r = *next,
+            _ => return Some(r),
+        }
+    }
+    None
+}
+--- B ---
+fn f_B<'a>(schema: &'a Value, root: &'a Value) -> Option<&'a Value> {
+    let reference = schema.get("$ref")?.as_str()?;
+    let pointer = reference.strip_prefix('#')?;
+    if !pointer.starts_with('/') {
+        return None;
+    }
+    root.pointer(pointer)
+}
+
+=== 23 ===
+--- A ---
+fn f_A(p: &Value, key: &str) -> Result<Option<bool>> {
+    match p.get(key) {
+        None | Some(Value::Null) => Ok(None),
+        Some(v) => v.as_bool().map(Some).ok_or_else(|| bad(format!("`{key}` must be true or false"))),
+    }
+}
+--- B ---
+fn f_B(p: &Value, key: &str, cmd: &str) -> crate::Result<Option<u64>> {
+    match p.get(key) {
+        None | Some(Value::Null) => Ok(None),
+        Some(v) => v.as_u64().map(Some).ok_or_else(|| bad(cmd, format!("`{key}` must be a structure element id"))),
+    }
+}
+
+=== 24 ===
+--- A ---
+fn f_A(t: &mut TextLayer, a: usize, b: usize, new: &str) {
+    fn adjust<S: Clone + PartialEq>(runs: Vec<(usize, S)>, a: usize, b: usize, ins: usize, trailing_paragraph: bool) -> Vec<(usize, S)> {
+        let mut out: Vec<(usize, S)> = Vec::new();
+        let mut at = 0;
+        // Paragraph runs only: the non-empty paragraph that starts exactly at an insertion point.
+        let starts_here = || {
+            let mut s = 0;
+            runs.iter().position(|r| {
+                let here = s == a && r.0 > 0;
+                s += r.0;
+                here
+            })
+        };
+        let host = if trailing_paragraph && a == b && runs.last().is_some_and(|r| r.0 == 0) && a == runs.iter().map(|r| r.0).sum::<usize>() {
+            // Inserted text belongs to a styled final empty paragraph, not to
+            // the preceding paragraph whose break ends at this byte offset.
+            runs.len() - 1
+        } else if let Some(next) = (trailing_paragraph && a == b && a > 0).then(starts_here).flatten() {
+            // Text inserted at the start of a paragraph belongs to that paragraph, not to the one
+            // whose break ends there (#8489).
+            next
+        } else {
+            runs.iter()
+                .scan(0, |acc, r| {
+                    let s = *acc;
+                    *acc += r.0;
+                    Some((s, s + r.0))
+                })
+                .position(|(s, e)| {
+                    if a == 0 {
+                        e > 0 || s == 0
+                    } else if a < b {
+                        a >= s && a < e
+                    } else {
+                        a > s && a <= e
+                    }
+                })
+                .unwrap_or(0)
+        };
+        for (i, (len, st)) in runs.into_iter().enumerate() {
+            let (rs, re) = (at, at + len);
+            at = re;
+            let keep = (a.clamp(rs, re) - rs) + (re - b.clamp(rs, re));
+            let add = if i == host { ins } else { 0 };
+            push_merge(&mut out, keep + add, st);
+        }
+        out
+    }
+    let (a, b) = (a.min(t.text.len()), b.min(t.text.len()).max(a.min(t.text.len())));
+    let new = norm_text(new);
+    let cr: Vec<(usize, CharStyle)> = t.char_runs().into_iter().map(|r| (r.len, r.style)).collect();
+    let pr: Vec<(usize, ParagraphStyle)> = t.paragraph_runs().into_iter().map(|r| (r.len, r.style)).collect();
+    let first_c = cr.first().map(|r| r.1.clone()).unwrap_or_default();
+    let first_p = pr.first().map(|r| r.1.clone()).unwrap_or_default();
+    let trailing_style = t.text.ends_with(['\r', '\n']).then(|| pr.last().filter(|r| r.0 == 0).map(|r| r.1.clone())).flatten();
+    let mut cr = adjust(cr, a, b, new.len(), false);
+    let mut pr = adjust(pr, a, b, new.len(), true);
+    t.text.replace_range(a..b, &new);
+    if t.text.ends_with(['\r', '\n'])
+        && let Some(style) = trailing_style
+    {
+        pr.push((0, style));
+    }
+    if cr.is_empty() {
+        cr.push((t.text.len(), first_c));
+    }
+    if pr.is_empty() {
+        pr.push((t.text.len(), first_p));
+    }
+    t.runs = cr.into_iter().map(|(len, style)| TextRun { len, style }).collect();
+    t.paragraphs = pr.into_iter().map(|(len, style)| ParagraphRun { len, style }).collect();
+    t.sync_summary();
+}
+--- B ---
+fn f_B(s: &str, r: &Rewrite) -> Option<String> {
+    let decoded = if has_percent_escape(s) { decoded_with_spans(s).filter(|(decoded, _)| decoded != s) } else { None };
+    let mut found = Found { kept: readable_ids_in(s, None, r), ..Found::default() };
+    if let Some((text, spans)) = &decoded {
+        found.kept.extend(readable_ids_in(text, Some(spans.as_slice()), r));
+    }
+    for group in &r.pairs {
+        for fold in [false, true].into_iter().take(if r.fold { 2 } else { 1 }) {
+            for (from, to) in group {
+                if let Some((text, spans)) = &decoded {
+                    found.claim(text, Some(spans.as_slice()), from, to, fold, r);
+                }
+                found.claim(s, None, from, to, fold, r);
+            }
+        }
+    }
+    if found.cuts.is_empty() {
+        return None;
+    }
+    let mut cuts = found.cuts;
+    cuts.sort_unstable_by_key(|&(start, _, _)| start);
+    let mut out = String::with_capacity(s.len());
+    let mut copied = 0;
+    for (start, stop, to) in cuts {
+        out.push_str(&s[copied..start]);
+        out.push_str(to);
+        copied = stop;
+    }
+    out.push_str(&s[copied..]);
+    Some(out)
+}
+
+=== 25 ===
+--- A ---
+fn f_A(source: u32, other: u32, lock: bool) -> (f64, f64) {
+    let (min, mut max) = (min_side(source), max_side(source));
+    if lock {
+        // Whole-number arithmetic: 225 * (101 / 3) is 7574.999999999999 in binary64, one pixel short of the exact 7575.
+        let linked = u128::from(max_side(other) as u64) * u128::from(source.max(1)) / u128::from(other.max(1));
+        max = max.min(linked as f64);
+    }
+    (min, max.max(min))
+}
+--- B ---
+fn f_B(own: u32, other: u32, lock: bool) -> std::ops::RangeInclusive<f64> {
+    let max_side = |side: u32| (f64::from(side.max(1)) * EXPORT_MAX_SCALE / 100.0).floor().clamp(1.0, MAX_PX);
+    let min = (f64::from(own.max(1)) / 100.0).round().max(1.0);
+    let mut max = max_side(own);
+    if lock {
+        let linked = max_side(other) as u64 * u64::from(own.max(1)) / u64::from(other.max(1));
+        max = max.min(linked as f64);
+    }
+    min..=max.max(min)
+}
+

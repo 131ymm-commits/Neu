@@ -1,5 +1,5 @@
 """ONION-05: отчёт. Числа и таблицы - из analysis.json и count.json в шаблон report.tmpl.md; имя в фигурных скобках без значения - ошибка.
-report.py ПАПКА_СЧЁТА [--check]   (в папке analysis.json, count.json; даты уже внутри analysis.json)"""
+report.py [--check]   Разбор с датами и метками - results/analysis.json, сырой счёт - gha_out/onion05_count/count.json, переезд общего - gha_out/onion05_moved/moved.json."""
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); HOME = os.path.dirname(HERE)
 ru = lambda x, d=1: '—' if x is None else f'{x:.{d}f}'.replace('.', ','); pc = lambda x, d=1: '—' if x is None else ru(100 * x, d); big = lambda x: '—' if x is None else f'{round(x):,}'.replace(',', ' ')
@@ -16,6 +16,7 @@ def tables(R, C):
     G = R['рост']['повторы']; F = R['рост']['функции']; S = sorted(int(s) for s in G['клон в клоне']['по_размеру']); cell = lambda g, k, s: pc(g[k]['по_размеру'].get(str(s), {}).get('все'), 2)
     T['т_рост'] = table(['что ищем → где ищем', *(f'{big(s)}' for s in S)], [[k, *(cell(G, k, s) for s in S)] for k in G]); T['т_рост_функции'] = table(['что ищем → где ищем', *(f'{big(s)}' for s in S)], [[k, *(cell(F, k, s) for s in S)] for k in F])
     A = R['правило 5']; T['т_архив'] = table(['набор', 'строк', 'куски от', 'отдельно остаётся, %', 'вместе остаётся, %', 'выигрыш от единства, пунктов'], [[k, big(v['строк']), m, pc(v[m]['отдельно']), pc(v[m]['вместе']), pc(v[m]['выигрыш'])] for k, v in A.items() for m in ('10', '20', '50') if m in v])
+    T['т_уровни'] = table(['набор', 'куски 10–19 слов', '20–49', '50–99', '100–299', '300–999', 'от 1000', 'всего снято', 'за ссылки заплачено'], [[k, *(pc(x) for x in v['снято по длине куска']), pc(sum(v['снято по длине куска'])), pc(v['10']['вместе'] - 1 + sum(v['снято по длине куска']))] for k, v in A.items()])
     P = R['правило 4']; T['т_пары'] = table(['набор', 'пар программ', 'есть похожая, медиана, %', 'сопоставимо, медиана, %', 'край, %', 'одинаковых функций, %', 'замен внутри, %', 'вставок и потерь, %'], [[t, P[k]['пар_программ'], pc(P[k]['с_похожей_медиана']), pc(P[k]['сопоставимо_медиана']), ' – '.join(pc(x) for x in P[k]['сопоставимо_край']), pc(P[k]['одинаковых_медиана']), pc(P[k]['замен_медиана']), pc(P[k]['вставок_медиана'])] for k, t in (('семь_adobe', 'семь клонов Adobe'), ('клоны', 'все клоны'), ('восемь_чужих', 'восемь чужих'))])
     T['т_близкие'] = table(['пара', 'сопоставимо, %', 'замен внутри, %', 'пар функций'], [[f"{o['A']} — {o['B']}", pc(o['сопоставимо']), pc(o['замен']), big(o['пар'])] for o in P['клоны']['самые_близкие']])
     W = R['целые программы']; Q = ('библиотека', 'другие программы издателя', 'пакеты'); T['т_целые'] = table(['набор', 'одинаковых строк, медиана, %', 'край, %', 'из них библиотека', 'программы издателя', 'сторонние пакеты', 'тот же пакет другого выпуска, %'], [[k, pc(v['одинаковых']), ' – '.join(pc(x) for x in v['край']) if v['край'] else '—', *(pc(v['по_частям'].get(q)) for q in Q), pc(v['другого_выпуска'])] for k, v in W.items()])
@@ -29,16 +30,15 @@ def tables(R, C):
     return T
 
 
-def main(d, check=False):
-    R, C = (json.load(open(os.path.join(d, f))) for f in ('analysis.json', 'count.json')); V = tables(R, C); sys.path.insert(0, HERE)
-    try: import values; V.update(values.values(R, C, ru, pc, big))
-    except ImportError: pass
-    if not os.path.exists(os.path.join(HOME, 'report.tmpl.md')): print('\n\n'.join(f'== {k}\n{v}' for k, v in V.items())); return
-    text = open(os.path.join(HOME, 'report.tmpl.md')).read(); lost = sorted({m for m in re.findall(r'\{(\w+)\}', text) if m not in V})
-    if lost: sys.exit(f'нет значений: {lost}')
-    new = re.sub(r'\{(\w+)\}', lambda m: str(V[m[1]]), text); f = os.path.join(HOME, 'REPORT.md')
-    if check: ok = open(f).read() == new; print('отчёт совпал с файлом' if ok else 'ОТЧЁТ РАЗОШЁЛСЯ С ФАЙЛОМ'); sys.exit(not ok)
-    open(f, 'w').write(new); print('вставлено', len(re.findall(r'\{\w+\}', text)))
+def main(check=False):
+    out = os.path.join(HOME, '..', '..', 'gha_out'); R, C, M = (json.load(open(f)) for f in (os.path.join(HOME, 'results', 'analysis.json'), os.path.join(out, 'onion05_count', 'count.json'), os.path.join(out, 'onion05_moved', 'moved.json'))); V = tables(R, C); sys.path.insert(0, HERE); import values; V.update(values.values(R, C, ru, pc, big)); V.update(values.moved(M, ru, pc, big)); bad = 0
+    for src, out in (('report.tmpl.md', 'REPORT.md'), ('tables.tmpl.md', 'TABLES.md')):
+        text = open(os.path.join(HOME, src)).read(); lost = sorted({m for m in re.findall(r'\{(\w+)\}', text) if m not in V})
+        if lost: sys.exit(f'{src}: нет значений {lost}')
+        new = re.sub(r'\{(\w+)\}', lambda m: str(V[m[1]]), text); f = os.path.join(HOME, out)
+        if check: ok = open(f).read() == new; bad += not ok; print(out, 'совпал с файлом' if ok else 'РАЗОШЁЛСЯ С ФАЙЛОМ')
+        else: open(f, 'w').write(new); print(out, 'вставлено', len(re.findall(r'\{\w+\}', text)))
+    sys.exit(bad)
 
 
-if __name__ == '__main__': main(sys.argv[1], '--check' in sys.argv)
+if __name__ == '__main__': main('--check' in sys.argv)
