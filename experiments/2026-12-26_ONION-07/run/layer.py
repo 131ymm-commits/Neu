@@ -66,6 +66,14 @@ def lift(mine, theirs, patched):
     for name, old, new in raised: text = text.replace(f'"{name} {old}"', f'"{name} {new}"')
     return text, raised
 
+def second(lock, sha):
+    """Пакеты других ревизий библиотеки в сборке и кто на них опирается (кроме них самих): пакет и ревизия → пакеты и их хранилища."""
+    packs = tomllib.loads(lock)["package"]; home = lambda p: (re.search(r"github\.com/([\w.-]+/[\w.-]+?)(?:\.git)?[?#]", p.get("source", "")) or [None, "местный" if "source" not in p else "crates.io"])[1]
+    old = [p for p in packs if home(p) == f"storytold/{LIB}" and sha not in p["source"]]
+    def points(d, p): it = d.split(" "); return it[0] == p["name"] and it[1:2] in ([], [p["version"]]) and (len(it) < 3 or it[2].strip("()").split("#")[0] == p["source"].split("#")[0])
+    found = {f'{p["name"]} {p["source"].split("#")[-1][:12]}': sorted(f'{q["name"]} ({home(q)})' for q in packs if q not in old and any(points(d, p) for d in q.get("dependencies", []))) for p in old}
+    return {k: v for k, v in found.items() if v}
+
 def said(text):
     """Что сказал компилятор: ошибки в коде клона (путь относительный) и в библиотеке, пакеты с ошибкой, примеры."""
     errors = sorted(set(re.findall(r"^(\S+?):(\d+):\d+: error(\[E\d+\])?: (.*)$", text, re.M))); ours = [e for e in errors if not e[0].startswith("/")]
@@ -152,6 +160,9 @@ def main(clone, work, out):
         return runs, share, {"всего проверок": total, "доля": f"1/{share}", "запущено": len(runs[0]), "прошли оба раза": len(good), "не прошли оба раза": len(bad), "сборка, минут": ready, "минут": round((time.time() - began) / 60, 1), "примеры непрошедших": sorted(bad)[:12]}
 
     fresh = plan["свежая"]
+    if only == "who":                                                        # кто приносит в сборку вторую ревизию библиотеки; без сборки, только разбор зависимостей
+        answer["в самой библиотеке"] = second(show(fresh, "Cargo.lock"), fresh); answer["как опубликован"] = second((tree / "Cargo.lock").read_text(), mine)
+        put(fresh); fill(fresh); answer["код"], text = run("cargo", "metadata", "--format-version", "1", "--quiet", cwd=tree); answer["на свежей, полный слой"] = second((tree / "Cargo.lock").read_text(), fresh); save(); return
     if only == "tests":                                                      # своя и самая свежая ревизия, с проверками клона
         put(None); first, share, answer["своя"] = tests(0); save()
         for name, full in [("общая", False), ("общая, полный слой", True)]:
