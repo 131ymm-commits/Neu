@@ -1,0 +1,88 @@
+{
+ "пакетов": {
+  "acadrust": 1,
+  "чужие": 1066,
+  "сама": 302,
+  "craft-ai-integrations": 1,
+  "craft-libs": 1,
+  "winprint.rs": 2,
+  "egui": 10,
+  "harfbuzz": 1,
+  "indd-utils": 1,
+  "vectorcraft": 13,
+  "winit": 1
+ },
+ "пакеты издателя вне библиотеки": {
+  "acadrust": [
+   "acadrust"
+  ],
+  "craft-ai-integrations": [
+   "craft-ai-agents"
+  ],
+  "craft-libs": [
+   "craft-pdf"
+  ],
+  "winprint.rs": [
+   "craft-winprint-gdi",
+   "winprint"
+  ],
+  "egui": [
+   "ecolor",
+   "eframe",
+   "egui",
+   "egui-wgpu",
+   "egui-winit",
+   "egui_glow",
+   "egui_kittest",
+   "emath",
+   "epaint",
+   "epaint_default_fonts"
+  ],
+  "harfbuzz": [
+   "harfbuzz-subset-sys"
+  ],
+  "indd-utils": [
+   "indd"
+  ],
+  "vectorcraft": [
+   "vectorcraft-brush",
+   "vectorcraft-color",
+   "vectorcraft-doc",
+   "vectorcraft-effects",
+   "vectorcraft-eps",
+   "vectorcraft-geom",
+   "vectorcraft-metafile",
+   "vectorcraft-pathops",
+   "vectorcraft-pdf",
+   "vectorcraft-plugins",
+   "vectorcraft-render",
+   "vectorcraft-text",
+   "vectorcraft-three-d"
+  ],
+  "winit": [
+   "winit"
+  ]
+ },
+ "кто на них опирается": {
+  "acadrust": [
+   "craft-dwg"
+  ],
+  "craft-ai-integrations": [
+   "craft-control"
+  ],
+  "craft-libs": [
+   "craft",
+   "craft-file-import",
+   "craft-plate-test",
+   "craft-prepress",
+   "craft-print",
+   "craft-ui-patterns",
+   "vectorcraft-pdf"
+  ],
+  "winprint.rs": [
+   "craft-print"
+  ],
+  "egui": [
+   "craft",
+   "craft-agent",
+  
