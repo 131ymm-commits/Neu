@@ -131,11 +131,11 @@ def main(clone, work, out):
     def lifted(more):
         if "поднять" in more: now = (tree / "Cargo.lock").read_text(); want = more.pop("поднять"); more.update({"поднять пакетов": len(want), "поднялось": sum(f'name = "{n}"\nversion = "{v}"' in now for n, _, v in want)})
         return more
-    def attempt(sha, everything, minutes, full=False):
+    def attempt(sha, minutes, full=False, keep=True):
         made, count = put(sha); began = time.time(); more = fill(sha) if full else {}
-        code, text = run("cargo", "check", "--workspace", "--keep-going", "--message-format", "short", *(["--all-targets"] if everything else []), *([] if sha else ["--locked"]), cwd=tree, minutes=min(minutes, left()))
+        code, text = run("cargo", "check", "--workspace", "--message-format", "short", *(["--keep-going"] if keep else []), *([] if sha else ["--locked"]), cwd=tree, minutes=min(minutes, left()))
         lock = sources((tree / "Cargo.lock").read_text())
-        return {"код": code, "минут": round((time.time() - began) / 60, 1), "заменено номеров": count, **lifted(more), "ревизий craft-libs в сборке": len(lock.get(LIB, [])), **said(text)}
+        return {"код": code, "минут": round((time.time() - began) / 60, 1), "заменено номеров": count, "ошибки сочтены все": keep, **lifted(more), "ревизий craft-libs в сборке": len(lock.get(LIB, [])), **said(text)}
     def tests(share):
         """Проверки клона по два раза; у большого набора — постоянная доля, выбранная по имени, одна и та же в обеих ветвях."""
         began = time.time(); config = ["--workspace", "--config-file", HERE / "nextest.toml", "--profile", "neu"]
@@ -159,7 +159,7 @@ def main(clone, work, out):
             second, _, it = tests(share); answer[name] = {"заменено номеров": count, **lifted(more), **it}; answer["сравнение"] = compare(first, second) if first and second else None; save()
             if "не собрались" not in it: return
         return
-    answer["как опубликован"] = attempt(None, False, 90); save()
+    base = answer["как опубликован"] = attempt(None, 90); save()
     every, lost = {}, []
     for name in {fresh} | {r for c in plan["клоны"].values() for r in c["ревизии"]}:
         code, sha = run("git", "-C", lib, "rev-parse", "-q", "--verify", name + "^{commit}"); sha = sha.strip().split()[-1] if code == 0 else ""
@@ -169,8 +169,8 @@ def main(clone, work, out):
     answer["не нашлись ревизии"] = lost; answer["ревизии"] = {}
     for sha in order:                                                      # первая — своя же: ни замена номеров, ни полный слой ничего ломать не должны
         if left() < 12: answer["не успел"] = [s[:12] for s in order if s[:12] not in answer["ревизии"]]; break
-        it = answer["ревизии"][sha[:12]] = {"дата": every[sha], "номера": attempt(sha, False, 60)}; save()
-        if sha == mine or it["номера"]["код"]: it["полный слой"] = attempt(sha, False, 60, True); save()
+        it = answer["ревизии"][sha[:12]] = {"дата": every[sha], "номера": attempt(sha, 60, False, keep := sha in (mine, fresh) or bool(base["код"]))}; save()   # на остальных ревизиях важно одно: собрался или нет
+        if sha == mine or it["номера"]["код"]: it["полный слой"] = attempt(sha, 60, True, keep); save()
 
 if __name__ == "__main__":
     main(sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]))
