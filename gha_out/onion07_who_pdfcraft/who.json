@@ -27,5 +27,316 @@
  ],
  "ставит себе": [],
  "своя ревизия": "8945bdb09b36",
- "минут всего": 0.1
+ "минут всего": 0.5,
+ "в самой библиотеке": {
+  "craft-pdf 92d392cff132": [
+   "craft (местный)",
+   "craft-file-import (местный)",
+   "craft-plate-test (местный)",
+   "craft-prepress (местный)",
+   "craft-print (местный)",
+   "craft-ui-patterns (местный)",
+   "vectorcraft-pdf (storytold/vectorcraft)"
+  ]
+ },
+ "как опубликован": {
+  "craft 7c33613bb368": [
+   "pdfcraft (местный)",
+   "pdfcraft-automation (местный)",
+   "pdfcraft-cli (местный)",
+   "pdfcraft-ui-egui (местный)",
+   "pdfcraft-web (местный)"
+  ],
+  "craft-cms 7c33613bb368": [
+   "pdfcraft-automation (местный)",
+   "pdfcraft-engine (местный)",
+   "pdfcraft-preflight (местный)",
+   "pdfcraft-print (местный)"
+  ],
+  "craft-csv 7c33613bb368": [
+   "pdfcraft-xfdf (местный)"
+  ],
+  "craft-docpath 7c33613bb368": [
+   "pdfcraft-engine (местный)"
+  ],
+  "craft-docx 7c33613bb368": [
+   "pdfcraft-automation (местный)",
+   "pdfcraft-export (местный)"
+  ],
+  "craft-font-catalog 7c33613bb368": [
+   "pdfcraft-engine (местный)"
+  ],
+  "craft-fonts-build 7c33613bb368": [
+   "pdfcraft-fonts (местный)"
+  ],
+  "craft-html 7c33613bb368": [
+   "pdfcraft-export (местный)"
+  ],
+  "craft-i18n 7c33613bb368": [
+   "pdfcraft-ui-egui (местный)"
+  ],
+  "craft-image-codecs 7c33613bb368": [
+   "pdfcraft-automation (местный)",
+   "pdfcraft-cli (местный)",
+   "pdfcraft-create (местный)",
+   "pdfcraft-engine (местный)",
+   "pdfcraft-ocr (местный)",
+   "pdfcraft-optimize (местный)",
+   "pdfcraft-ui-egui (местный)",
+   "pdfcraft-xfa (местный)",
+   "xtask (местный)"
+  ],
+  "craft-jpeg 7c33613bb368": [
+   "pdfcraft-create (местный)",
+   "pdfcraft-optimize (местный)"
+  ],
+  "craft-jsonrpc 7c33613bb368": [
+   "pdfcraft-automation (местный)"
+  ],
+  "craft-keymap 7c33613bb368": [
+   "pdfcraft-ui-egui (местный)"
+  ],
+  "craft-markdown 7c33613bb368": [
+   "pdfcraft-export (местный)"
+  ],
+  "craft-mcp-server 7c33613bb368": [
+   "pdfcraft-automation (местный)"
+  ],
+  "craft-menu 7c33613bb368": [
+   "pdfcraft-ui-egui (местный)"
+  ],
+  "craft-mime 7c33613bb368": [
+   "pdfcraft-export (местный)"
+  ],
+  "craft-pdf 7c33613bb368": [
+   "pdfcraft-content (местный)",
+   "pdfcraft-cos (местный)",
+   "pdfcraft-crypt (местный)",
+   "pdfcraft-edit (местный)",
+   "pdfcraft-filters (местный)",
+   "pdfcraft-fonts (местный)",
+   "pdfcraft-render (местный)"
+  ],
+  "craft-pkcs7 7c33613bb368": [
+   "pdfcraft-sign (местный)"
+  ],
+  "craft-pptx 7c33613bb368": [
+   "pdfcraft-export (местный)"
+  ],
+  "craft-prc 7c33613bb368": [
+   "pdfcraft-automation (местный)",
+   "pdfcraft-prc-render (местный)"
+  ],
+  "craft-print 7c33613bb368": [
+   "pdfcraft-print (местный)"
+  ],
+  "craft-quit 7c33613bb368": [
+   "pdfcraft-ui-egui (местный)"
+  ],
+  "craft-rtf 7c33613bb368": [
+   "pdfcraft-export (местный)"
+  ],
+  "craft-tiff 7c33613bb368": [
+   "pdfcraft-create (местный)",
+   "pdfcraft-engine (местный)"
+  ],
+  "craft-ui 7c33613bb368": [
+   "pdfcraft-ui-egui (местный)"
+  ],
+  "craft-update 7c33613bb368": [
+   "pdfcraft (местный)",
+   "pdfcraft-ui-egui (местный)"
+  ],
+  "craft-web-api 7c33613bb368": [
+   "pdfcraft-web (местный)"
+  ],
+  "craft-web-host 7c33613bb368": [
+   "pdfcraft-web (местный)"
+  ],
+  "craft-wordmodel 7c33613bb368": [
+   "pdfcraft-automation (местный)",
+   "pdfcraft-export (местный)"
+  ],
+  "craft-xfa 7c33613bb368": [
+   "pdfcraft-xfa (местный)"
+  ],
+  "craft-xfdf 7c33613bb368": [
+   "pdfcraft-xfdf (местный)"
+  ],
+  "craft-xml 7c33613bb368": [
+   "pdfcraft-export (местный)",
+   "pdfcraft-preflight (местный)",
+   "pdfcraft-redact (местный)",
+   "pdfcraft-xfa (местный)",
+   "pdfcraft-xfdf (местный)"
+  ],
+  "craft-zip 7c33613bb368": [
+   "pdfcraft-export (местный)"
+  ],
+  "hayro 7c33613bb368": [
+   "pdfcraft-render (местный)"
+  ],
+  "hayro-syntax 7c33613bb368": [
+   "pdfcraft-annot (местный)",
+   "pdfcraft-content (местный)",
+   "pdfcraft-cos (местный)",
+   "pdfcraft-create (местный)",
+   "pdfcraft-edit (местный)",
+   "pdfcraft-forms (местный)",
+   "pdfcraft-organize (местный)",
+   "pdfcraft-render (местный)"
+  ]
+ },
+ "код": 101,
+ "на свежей, полный слой": {
+  "craft 7c33613bb368": [
+   "pdfcraft (местный)",
+   "pdfcraft-automation (местный)",
+   "pdfcraft-cli (местный)",
+   "pdfcraft-ui-egui (местный)",
+   "pdfcraft-web (местный)"
+  ],
+  "craft-cms 7c33613bb368": [
+   "pdfcraft-automation (местный)",
+   "pdfcraft-engine (местный)",
+   "pdfcraft-preflight (местный)",
+   "pdfcraft-print (местный)"
+  ],
+  "craft-csv 7c33613bb368": [
+   "pdfcraft-xfdf (местный)"
+  ],
+  "craft-docpath 7c33613bb368": [
+   "pdfcraft-engine (местный)"
+  ],
+  "craft-docx 7c33613bb368": [
+   "pdfcraft-automation (местный)",
+   "pdfcraft-export (местный)"
+  ],
+  "craft-font-catalog 7c33613bb368": [
+   "pdfcraft-engine (местный)"
+  ],
+  "craft-fonts-build 7c33613bb368": [
+   "pdfcraft-fonts (местный)"
+  ],
+  "craft-html 7c33613bb368": [
+   "pdfcraft-export (местный)"
+  ],
+  "craft-i18n 7c33613bb368": [
+   "pdfcraft-ui-egui (местный)"
+  ],
+  "craft-image-codecs 7c33613bb368": [
+   "pdfcraft-automation (местный)",
+   "pdfcraft-cli (местный)",
+   "pdfcraft-create (местный)",
+   "pdfcraft-engine (местный)",
+   "pdfcraft-ocr (местный)",
+   "pdfcraft-optimize (местный)",
+   "pdfcraft-ui-egui (местный)",
+   "pdfcraft-xfa (местный)",
+   "xtask (местный)"
+  ],
+  "craft-jpeg 7c33613bb368": [
+   "pdfcraft-create (местный)",
+   "pdfcraft-optimize (местный)"
+  ],
+  "craft-jsonrpc 7c33613bb368": [
+   "pdfcraft-automation (местный)"
+  ],
+  "craft-keymap 7c33613bb368": [
+   "pdfcraft-ui-egui (местный)"
+  ],
+  "craft-markdown 7c33613bb368": [
+   "pdfcraft-export (местный)"
+  ],
+  "craft-mcp-server 7c33613bb368": [
+   "pdfcraft-automation (местный)"
+  ],
+  "craft-menu 7c33613bb368": [
+   "pdfcraft-ui-egui (местный)"
+  ],
+  "craft-mime 7c33613bb368": [
+   "pdfcraft-export (местный)"
+  ],
+  "craft-nightly 8945bdb09b36": [
+   "pdfcraft (местный)"
+  ],
+  "craft-pdf 7c33613bb368": [
+   "pdfcraft-content (местный)",
+   "pdfcraft-cos (местный)",
+   "pdfcraft-crypt (местный)",
+   "pdfcraft-edit (местный)",
+   "pdfcraft-filters (местный)",
+   "pdfcraft-fonts (местный)",
+   "pdfcraft-render (местный)"
+  ],
+  "craft-pkcs7 7c33613bb368": [
+   "pdfcraft-sign (местный)"
+  ],
+  "craft-pptx 7c33613bb368": [
+   "pdfcraft-export (местный)"
+  ],
+  "craft-prc 7c33613bb368": [
+   "pdfcraft-automation (местный)",
+   "pdfcraft-prc-render (местный)"
+  ],
+  "craft-print 7c33613bb368": [
+   "pdfcraft-print (местный)"
+  ],
+  "craft-quit 7c33613bb368": [
+   "pdfcraft-ui-egui (местный)"
+  ],
+  "craft-rtf 7c33613bb368": [
+   "pdfcraft-export (местный)"
+  ],
+  "craft-tiff 7c33613bb368": [
+   "pdfcraft-create (местный)",
+   "pdfcraft-engine (местный)"
+  ],
+  "craft-ui 7c33613bb368": [
+   "pdfcraft-ui-egui (местный)"
+  ],
+  "craft-update 7c33613bb368": [
+   "pdfcraft (местный)",
+   "pdfcraft-ui-egui (местный)"
+  ],
+  "craft-web-api 7c33613bb368": [
+   "pdfcraft-web (местный)"
+  ],
+  "craft-web-host 7c33613bb368": [
+   "pdfcraft-web (местный)"
+  ],
+  "craft-wordmodel 7c33613bb368": [
+   "pdfcraft-automation (местный)",
+   "pdfcraft-export (местный)"
+  ],
+  "craft-xfa 7c33613bb368": [
+   "pdfcraft-xfa (местный)"
+  ],
+  "craft-xfdf 7c33613bb368": [
+   "pdfcraft-xfdf (местный)"
+  ],
+  "craft-xml 7c33613bb368": [
+   "pdfcraft-export (местный)",
+   "pdfcraft-preflight (местный)",
+   "pdfcraft-redact (местный)",
+   "pdfcraft-xfa (местный)",
+   "pdfcraft-xfdf (местный)"
+  ],
+  "craft-zip 7c33613bb368": [
+   "pdfcraft-export (местный)"
+  ],
+  "hayro 7c33613bb368": [
+   "pdfcraft-render (местный)"
+  ],
+  "hayro-syntax 7c33613bb368": [
+   "pdfcraft-annot (местный)",
+   "pdfcraft-content (местный)",
+   "pdfcraft-cos (местный)",
+   "pdfcraft-create (местный)",
+   "pdfcraft-edit (местный)",
+   "pdfcraft-forms (местный)",
+   "pdfcraft-organize (местный)",
+   "pdfcraft-render (местный)"
+  ]
+ }
 }

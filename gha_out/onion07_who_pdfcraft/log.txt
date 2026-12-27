@@ -1,4 +1,4 @@
-клон pdfcraft, сценарии: коммит 4c396b674314151daecb4a771896240965ca612e
+клон pdfcraft, сценарии: коммит bc335b5d0efa308683dd047693ea881767ade386
 /dev/root       145G   54G   91G  38% /
 Unable to find image 'ubuntu:24.04' locally
 24.04: Pulling from library/ubuntu
@@ -10,12 +10,5 @@ Digest: sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
 Status: Downloaded newer image for ubuntu:24.04
 rustc 1.101.0 (4fe83d837 2026-12-22)
 cargo-nextest 0.9.154 (9849ad241 2026-12-14)
-Traceback (most recent call last):
-  File "/proba/layer.py", line 187, in <module>
-    main(sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]))
-  File "/proba/layer.py", line 164, in main
-    answer["в самой библиотеке"] = second(show(fresh, "Cargo.lock"), fresh); answer["как опубликован"] = second((tree / "Cargo.lock").read_text(), mine)
-                                   ^^^^^^
-UnboundLocalError: cannot access local variable 'second' where it is not associated with a value
 /dev/root       145G   54G   91G  38% /
-код 1
+код 0
