@@ -1,0 +1,68 @@
+{
+ "клон": "figcraft",
+ "снимок": "c728e39d7a57c876335f94334e0bd279ce1a8ba9",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "craft-libs": [
+   "d4d1ef768747"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "egui": [
+   "600b52a40c01"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [
+  "repository = \"https://github.com/storytold/figcraft\""
+ ],
+ "ставит себе": [],
+ "своя ревизия": "d4d1ef768747",
+ "минут всего": 52.9,
+ "своя": {
+  "всего проверок": 11480,
+  "доля": "1/4",
+  "запущено": 2867,
+  "прошли оба раза": 2862,
+  "не прошли оба раза": 5,
+  "сборка, минут": 24.9,
+  "минут": 31.0,
+  "примеры непрошедших": [
+   "figcraft-engine board_code_gutter_tests::a_block_numbers_its_lines_left_of_the_code_and_follows_edits",
+   "figcraft-engine board_code_tests::only_the_width_is_the_users",
+   "figcraft-engine board_mindmap_tests::more_lines_push_the_siblings_apart",
+   "figcraft-engine board_table_size_tests::every_cell_of_a_row_is_as_tall_as_the_row",
+   "figcraft-engine dev::codegen::tests::arkui_for_an_auto_layout_card"
+  ]
+ },
+ "общая": {
+  "заменено номеров": 64,
+  "всего проверок": 11480,
+  "доля": "1/4",
+  "запущено": 2867,
+  "прошли оба раза": 2862,
+  "не прошли оба раза": 5,
+  "сборка, минут": 15.7,
+  "минут": 21.8,
+  "примеры непрошедших": [
+   "figcraft-engine board_code_gutter_tests::a_block_numbers_its_lines_left_of_the_code_and_follows_edits",
+   "figcraft-engine board_code_tests::only_the_width_is_the_users",
+   "figcraft-engine board_mindmap_tests::more_lines_push_the_siblings_apart",
+   "figcraft-engine board_table_size_tests::every_cell_of_a_row_is_as_tall_as_the_row",
+   "figcraft-engine dev::codegen::tests::arkui_for_an_auto_layout_card"
+  ]
+ },
+ "сравнение": {
+  "проверок, проходящих на своей": 2862,
+  "из них проходят на общей": 2862,
+  "сломались": 0,
+  "исчезли": 0,
+  "то так, то эдак": 0,
+  "починились": 0,
+  "какие сломались": [],
+  "какие исчезли": []
+ }
+}
