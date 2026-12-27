@@ -1,0 +1,486 @@
+{
+ "клон": "vectorcraft",
+ "снимок": "99649aa8392903ad41c0b105193b4ba2652bec61",
+ "часть": "3/3",
+ "хранилища издателя": {
+  "acadrust": [
+   "468b9d8e3177"
+  ],
+  "craft-libs": [
+   "d22350d16a2f"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "winprint.rs": [
+   "bedb1ab87a04"
+  ],
+  "egui": [
+   "3825167ffcd8"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [],
+ "ставит себе": [
+  "sudo apt-get install -y -qq shellcheck",
+  "sudo apt-get install -y xvfb"
+ ],
+ "своя ревизия": "d22350d16a2f",
+ "минут всего": 15.1,
+ "как опубликован": {
+  "код": 0,
+  "минут": 7.4,
+  "заменено номеров": 0,
+  "ошибки сочтены все": true,
+  "ревизий craft-libs в сборке": 1,
+  "ошибок в клоне": 0,
+  "файлов клона с ошибкой": 0,
+  "ошибок в библиотеке": 0,
+  "пакеты с ошибкой": [],
+  "виды": {},
+  "примеры": [],
+  "иначе": [
+   "help: consider removing the dependency on `vectorcraft-ui-egui`"
+  ]
+ },
+ "не нашлись ревизии": [],
+ "ревизии": {
+  "d22350d16a2f": {
+   "дата": "2026-12-25T20:45:23-08:00",
+   "номера": {
+    "код": 0,
+    "минут": 0.0,
+    "заменено номеров": 0,
+    "ошибки сочтены все": true,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the dependency on `vectorcraft-ui-egui`"
+    ]
+   },
+   "полный слой": {
+    "код": 0,
+    "минут": 4.6,
+    "заменено номеров": 0,
+    "ошибки сочтены все": true,
+    "подмен добавлено": [
+     "hayro",
+     "usvg",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 6,
+    "поднялось": 6,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: Check that the patched package version and available features are compatible",
+     "help: consider removing the dependency on `vectorcraft-ui-egui`"
+    ]
+   }
+  },
+  "bcdf58ee9658": {
+   "дата": "2026-12-25T14:35:25+00:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.1,
+    "заменено номеров": 64,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: patch location `https://github.com/storytold/craft-libs?rev=bcdf58ee96581c293c18e0da728cfcbaa2a36072` does not contain packages matching `simplecss`",
+     "help: check `simplecss` patch definition for `https://github.com/rust-lang/crates.io-index` in `/work/clone/Cargo.toml`"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 2.1,
+    "заменено номеров": 64,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [
+     "simplecss"
+    ],
+    "поднять пакетов": 6,
+    "поднялось": 6,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 3,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "vectorcraft-svg"
+    ],
+    "виды": {
+     "[E0599]": 3
+    },
+    "примеры": [
+     "crates/svg/src/import/budget.rs: [E0599] no method named `truncated` found for struct `simplecss::StyleSheet<'a>` in the current scope: method not found in `simplecss::StyleSheet<'_>`",
+     "crates/svg/src/import/budget.rs: [E0599] no method named `truncated` found for reference `&simplecss::StyleSheet<'_>` in the current scope: method not found in `&simplecss::StyleSheet<'_>`"
+    ],
+    "иначе": []
+   }
+  },
+  "d5d340ef93f4": {
+   "дата": "2026-12-23T17:00:59-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.1,
+    "заменено номеров": 64,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: patch location `https://github.com/storytold/craft-libs?rev=d5d340ef93f4f829ca51067c02301f8028a37329` does not contain packages matching `simplecss`",
+     "help: check `simplecss` patch definition for `https://github.com/rust-lang/crates.io-index` in `/work/clone/Cargo.toml`"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 64,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [
+     "simplecss"
+    ],
+    "поднять пакетов": 4,
+    "поднялось": 4,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: failed to select a version for `craft-metafile`.",
+     "help: available features: write",
+     "failed to select a version for `craft-metafile` which could resolve this conflict"
+    ]
+   }
+  },
+  "d4d1ef768747": {
+   "дата": "2026-12-20T19:00:14+01:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.1,
+    "заменено номеров": 75,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: patch location `https://github.com/storytold/craft-libs?rev=d4d1ef7687474a45a8201b3b75aaedfb707306f5` does not contain packages matching `simplecss`",
+     "help: check `simplecss` patch definition for `https://github.com/rust-lang/crates.io-index` in `/work/clone/Cargo.toml`"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 75,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [
+     "simplecss"
+    ],
+    "поднять пакетов": 4,
+    "поднялось": 4,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: failed to select a version for `craft`.",
+     "help: available features: aaf, aep, affinity, affinity-synth, agent, ai, ai-core, ai-local, android-res, anicraft-format, asr, asr-candle, asr-download, assuan, atomic, audio, audio-aac-decode, audio-aac-encode, audio-ac3-decode, audio-ac3-encode, audio-adpcm,",
+     "failed to select a version for `craft` which could resolve this conflict"
+    ]
+   }
+  },
+  "d5f41a7f3e67": {
+   "дата": "2026-12-18T13:19:16-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.1,
+    "заменено номеров": 75,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: patch location `https://github.com/storytold/craft-libs?rev=d5f41a7f3e67c4c87d17b7fdf90f59761b27c978` does not contain packages matching `simplecss`",
+     "help: check `simplecss` patch definition for `https://github.com/rust-lang/crates.io-index` in `/work/clone/Cargo.toml`"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 75,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [
+     "simplecss"
+    ],
+    "поднять пакетов": 4,
+    "поднялось": 4,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: no matching package named `craft-font-cff2` found",
+     "required by package `vectorcraft-engine v0.25.3 (/work/clone/crates/engine)`"
+    ]
+   }
+  },
+  "169291006561": {
+   "дата": "2026-12-16T16:24:16+00:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.1,
+    "заменено номеров": 75,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: patch location `https://github.com/storytold/craft-libs?rev=1692910065610368cbbe416056b0fcf86771329f` does not contain packages matching `simplecss`",
+     "help: check `simplecss` patch definition for `https://github.com/rust-lang/crates.io-index` in `/work/clone/Cargo.toml`"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 75,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [
+     "simplecss"
+    ],
+    "поднять пакетов": 4,
+    "поднялось": 4,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: no matching package named `craft-font-cff2` found",
+     "required by package `vectorcraft-engine v0.25.3 (/work/clone/crates/engine)`"
+    ]
+   }
+  },
+  "c09cc994ba80": {
+   "дата": "2026-12-15T14:56:14-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 75,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: patch location `https://github.com/storytold/craft-libs?rev=c09cc994ba803972cbf7ae7f0c911035a6f43ce4` does not contain packages matching `simplecss`",
+     "help: check `simplecss` patch definition for `https://github.com/rust-lang/crates.io-index` in `/work/clone/Cargo.toml`"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 75,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [
+     "simplecss"
+    ],
+    "поднять пакетов": 4,
+    "поднялось": 4,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: no matching package named `craft-font-cff2` found",
+     "required by package `vectorcraft-engine v0.25.3 (/work/clone/crates/engine)`"
+    ]
+   }
+  },
+  "c7f3ca30aba6": {
+   "дата": "2026-12-11T13:30:48-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 76,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: patch location `https://github.com/storytold/craft-libs?rev=c7f3ca30aba60683533097983e3a3a18eace6348` does not contain packages matching `simplecss`",
+     "help: check `simplecss` patch definition for `https://github.com/rust-lang/crates.io-index` in `/work/clone/Cargo.toml`"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 76,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "egui_demo_lib",
+     "egui_inspection",
+     "egui_system_font_provider",
+     "hayro",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [
+     "simplecss",
+     "skrifa"
+    ],
+    "поднять пакетов": 3,
+    "поднялось": 3,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: no matching package named `craft-pathops` found",
+     "required by package `vectorcraft-doc v0.25.3 (/work/clone/crates/doc)`"
+    ]
+   }
+  },
+  "8945bdb09b36": {
+   "дата": "2026-11-29T13:42:26-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 76,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: patch location `https://github.com/storytold/craft-libs?rev=8945bdb09b36245a1d442438ce8876377ef430d0` does not contain packages matching `simplecss`",
+     "help: check `simplecss` patch definition for `https://github.com/rust-lang/crates.io-index` in `/work/clone/Cargo.toml`"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 76,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "egui_demo_lib",
+     "egui_inspection",
+     "egui_system_font_provider",
+     "hayro",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [
+     "simplecss",
+     "skrifa"
+    ],
+    "поднять пакетов": 3,
+    "поднялось": 3,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: no matching package named `craft-pathops` found",
+     "required by package `vectorcraft-doc v0.25.3 (/work/clone/crates/doc)`"
+    ]
+   }
+  }
+ }
+}
