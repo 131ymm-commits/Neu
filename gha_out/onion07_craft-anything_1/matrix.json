@@ -1,0 +1,921 @@
+{
+ "клон": "craft-anything",
+ "снимок": "1ef349279e543643774c152f500fd3d8a205f2ba",
+ "часть": "1/2",
+ "хранилища издателя": {
+  "craft-libs": [
+   "763a806e44bc"
+  ],
+  "egui": [
+   "399fc6e0ea65"
+  ],
+  "vectorcraft": [
+   "6b3a6b8788eb"
+  ],
+  "winit": [
+   "3fd7ae64762f"
+  ]
+ },
+ "записано без rev": [
+  "# `eframe` and `egui_kittest` above resolve `egui-wgpu` from `storytold/egui.git`; override it",
+  "[patch.\"https://github.com/storytold/egui.git\"]",
+  "repository = \"https://github.com/storytold/craft-anything\""
+ ],
+ "ставит себе": [],
+ "своя ревизия": "763a806e44bc",
+ "минут всего": 17.8,
+ "как опубликован": {
+  "код": 0,
+  "минут": 5.0,
+  "заменено номеров": 0,
+  "ошибки сочтены все": true,
+  "ревизий craft-libs в сборке": 1,
+  "ошибок в клоне": 0,
+  "файлов клона с ошибкой": 0,
+  "ошибок в библиотеке": 0,
+  "пакеты с ошибкой": [],
+  "виды": {},
+  "примеры": [],
+  "иначе": [
+   "help: consider removing the dependency on `sha1`",
+   "help: consider removing the dependency on `craft-anything-setup`"
+  ]
+ },
+ "не нашлись ревизии": [],
+ "ревизии": {
+  "763a806e44bc": {
+   "дата": "2026-12-11T13:30:47-05:00",
+   "номера": {
+    "код": 0,
+    "минут": 0.0,
+    "заменено номеров": 0,
+    "ошибки сочтены все": true,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the dependency on `sha1`",
+     "help: consider removing the dependency on `craft-anything-setup`"
+    ]
+   },
+   "полный слой": {
+    "код": 0,
+    "минут": 1.1,
+    "заменено номеров": 0,
+    "ошибки сочтены все": true,
+    "подмен добавлено": [
+     "egui_demo_lib",
+     "egui_inspection",
+     "egui_system_font_provider",
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 13,
+    "поднялось": 13,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: Check that the patched package version and available features are compatible",
+     "help: consider removing the dependency on `sha1`",
+     "help: consider removing the dependency on `craft-anything-setup`"
+    ]
+   }
+  },
+  "2490dbdafbea": {
+   "дата": "2026-12-26T00:00:18-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.3,
+    "заменено номеров": 37,
+    "ошибки сочтены все": true,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 2.8,
+    "заменено номеров": 37,
+    "ошибки сочтены все": true,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "simplecss",
+     "skrifa",
+     "usvg",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 25,
+    "поднялось": 25,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 14,
+    "пакеты с ошибкой": [
+     "eframe"
+    ],
+    "виды": {
+     "[E0599]": 12,
+     "[E0308]": 2
+    },
+    "примеры": [
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `set_viewport_transparent` found for mutable reference `&mut egui_wgpu::w",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `wait_for_screenshots` found for struct `egui_wgpu::winit::Painter` in th",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0308] mismatched types: expected `Vec<ScreenshotCallback>`, found `&mut Vec<ScreenshotCallback>",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `unwrap_or_default` found for type `f32` in the current scope: method not",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `wait_for_screenshots` found for mutable reference `&mut egui_wgpu::winit",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `remove_surface` found for mutable reference `&mut egui_wgpu::winit::Pain"
+    ],
+    "иначе": []
+   }
+  },
+  "504a120487ea": {
+   "дата": "2026-12-25T18:06:55+01:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.6,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 25,
+    "поднялось": 25,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 14,
+    "пакеты с ошибкой": [
+     "eframe"
+    ],
+    "виды": {
+     "[E0599]": 12,
+     "[E0308]": 2
+    },
+    "примеры": [
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `set_viewport_transparent` found for mutable reference `&mut egui_wgpu::w",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `wait_for_screenshots` found for struct `egui_wgpu::winit::Painter` in th",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0308] mismatched types: expected `Vec<ScreenshotCallback>`, found `&mut Vec<ScreenshotCallback>",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `unwrap_or_default` found for type `f32` in the current scope: method not",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `wait_for_screenshots` found for mutable reference `&mut egui_wgpu::winit",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `remove_surface` found for mutable reference `&mut egui_wgpu::winit::Pain"
+    ],
+    "иначе": []
+   }
+  },
+  "5e5c55bd307b": {
+   "дата": "2026-12-24T20:18:33-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.8,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 19,
+    "поднялось": 19,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 14,
+    "пакеты с ошибкой": [
+     "eframe"
+    ],
+    "виды": {
+     "[E0599]": 12,
+     "[E0308]": 2
+    },
+    "примеры": [
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `set_viewport_transparent` found for mutable reference `&mut egui_wgpu::w",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `wait_for_screenshots` found for struct `egui_wgpu::winit::Painter` in th",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0308] mismatched types: expected `Vec<ScreenshotCallback>`, found `&mut Vec<ScreenshotCallback>",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `unwrap_or_default` found for type `f32` in the current scope: method not",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `wait_for_screenshots` found for mutable reference `&mut egui_wgpu::winit",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `remove_surface` found for mutable reference `&mut egui_wgpu::winit::Pain"
+    ],
+    "иначе": []
+   }
+  },
+  "d5d340ef93f4": {
+   "дата": "2026-12-23T17:00:59-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.6,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 19,
+    "поднялось": 19,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 14,
+    "пакеты с ошибкой": [
+     "eframe"
+    ],
+    "виды": {
+     "[E0599]": 12,
+     "[E0308]": 2
+    },
+    "примеры": [
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `set_viewport_transparent` found for mutable reference `&mut egui_wgpu::w",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `wait_for_screenshots` found for struct `egui_wgpu::winit::Painter` in th",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0308] mismatched types: expected `Vec<ScreenshotCallback>`, found `&mut Vec<ScreenshotCallback>",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `unwrap_or_default` found for type `f32` in the current scope: method not",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `wait_for_screenshots` found for mutable reference `&mut egui_wgpu::winit",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `remove_surface` found for mutable reference `&mut egui_wgpu::winit::Pain"
+    ],
+    "иначе": []
+   }
+  },
+  "5383656fad25": {
+   "дата": "2026-12-22T14:38:12-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.6,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 19,
+    "поднялось": 19,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 14,
+    "пакеты с ошибкой": [
+     "eframe"
+    ],
+    "виды": {
+     "[E0599]": 12,
+     "[E0308]": 2
+    },
+    "примеры": [
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `set_viewport_transparent` found for mutable reference `&mut egui_wgpu::w",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `wait_for_screenshots` found for struct `egui_wgpu::winit::Painter` in th",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0308] mismatched types: expected `Vec<ScreenshotCallback>`, found `&mut Vec<ScreenshotCallback>",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `unwrap_or_default` found for type `f32` in the current scope: method not",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `wait_for_screenshots` found for mutable reference `&mut egui_wgpu::winit",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `remove_surface` found for mutable reference `&mut egui_wgpu::winit::Pain"
+    ],
+    "иначе": []
+   }
+  },
+  "48083dd36e06": {
+   "дата": "2026-12-20T03:10:47+00:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.7,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 19,
+    "поднялось": 19,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 14,
+    "пакеты с ошибкой": [
+     "eframe"
+    ],
+    "виды": {
+     "[E0599]": 12,
+     "[E0308]": 2
+    },
+    "примеры": [
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/600b52a/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `set_viewport_transparent` found for mutable reference `&mut egui_wgpu::w",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/600b52a/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `wait_for_screenshots` found for struct `egui_wgpu::winit::Painter` in th",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/600b52a/crates/eframe/src/native/wgpu_integration.rs: [E0308] mismatched types: expected `Vec<ScreenshotCallback>`, found `&mut Vec<ScreenshotCallback>",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/600b52a/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `unwrap_or_default` found for type `f32` in the current scope: method not",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/600b52a/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `wait_for_screenshots` found for mutable reference `&mut egui_wgpu::winit",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/600b52a/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `remove_surface` found for mutable reference `&mut egui_wgpu::winit::Pain"
+    ],
+    "иначе": []
+   }
+  },
+  "d5f41a7f3e67": {
+   "дата": "2026-12-18T13:19:16-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.6,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 19,
+    "поднялось": 19,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 14,
+    "пакеты с ошибкой": [
+     "eframe"
+    ],
+    "виды": {
+     "[E0599]": 12,
+     "[E0308]": 2
+    },
+    "примеры": [
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/327a96f/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `set_viewport_transparent` found for mutable reference `&mut egui_wgpu::w",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/327a96f/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `wait_for_screenshots` found for struct `egui_wgpu::winit::Painter` in th",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/327a96f/crates/eframe/src/native/wgpu_integration.rs: [E0308] mismatched types: expected `Vec<ScreenshotCallback>`, found `&mut Vec<ScreenshotCallback>",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/327a96f/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `unwrap_or_default` found for type `f32` in the current scope: method not",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/327a96f/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `wait_for_screenshots` found for mutable reference `&mut egui_wgpu::winit",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/327a96f/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `remove_surface` found for mutable reference `&mut egui_wgpu::winit::Pain"
+    ],
+    "иначе": []
+   }
+  },
+  "ef61dfcc7755": {
+   "дата": "2026-12-17T10:23:03-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.7,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 17,
+    "поднялось": 17,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 13,
+    "пакеты с ошибкой": [
+     "eframe"
+    ],
+    "виды": {
+     "[E0599]": 11,
+     "[E0308]": 2
+    },
+    "примеры": [
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/f911a07/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `set_viewport_transparent` found for mutable reference `&mut egui_wgpu::w",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/f911a07/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `wait_for_screenshots` found for struct `egui_wgpu::winit::Painter` in th",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/f911a07/crates/eframe/src/native/wgpu_integration.rs: [E0308] mismatched types: expected `Vec<ScreenshotCallback>`, found `&mut Vec<ScreenshotCallback>",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/f911a07/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `unwrap_or_default` found for type `f32` in the current scope: method not",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/f911a07/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `wait_for_screenshots` found for mutable reference `&mut egui_wgpu::winit",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/f911a07/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `has_surface` found for mutable reference `&mut egui_wgpu::winit::Painter"
+    ],
+    "иначе": []
+   }
+  },
+  "d525cf04982a": {
+   "дата": "2026-12-16T16:04:52+00:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.6,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 17,
+    "поднялось": 17,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 13,
+    "пакеты с ошибкой": [
+     "eframe"
+    ],
+    "виды": {
+     "[E0599]": 11,
+     "[E0308]": 2
+    },
+    "примеры": [
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/2bb73d8/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `set_viewport_transparent` found for mutable reference `&mut egui_wgpu::w",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/2bb73d8/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `wait_for_screenshots` found for struct `egui_wgpu::winit::Painter` in th",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/2bb73d8/crates/eframe/src/native/wgpu_integration.rs: [E0308] mismatched types: expected `Vec<ScreenshotCallback>`, found `&mut Vec<ScreenshotCallback>",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/2bb73d8/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `unwrap_or_default` found for type `f32` in the current scope: method not",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/2bb73d8/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `wait_for_screenshots` found for mutable reference `&mut egui_wgpu::winit",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/2bb73d8/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `has_surface` found for mutable reference `&mut egui_wgpu::winit::Painter"
+    ],
+    "иначе": []
+   }
+  },
+  "c09cc994ba80": {
+   "дата": "2026-12-15T14:56:14-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.6,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 17,
+    "поднялось": 17,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 13,
+    "пакеты с ошибкой": [
+     "eframe"
+    ],
+    "виды": {
+     "[E0599]": 11,
+     "[E0308]": 2
+    },
+    "примеры": [
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/2bb73d8/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `set_viewport_transparent` found for mutable reference `&mut egui_wgpu::w",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/2bb73d8/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `wait_for_screenshots` found for struct `egui_wgpu::winit::Painter` in th",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/2bb73d8/crates/eframe/src/native/wgpu_integration.rs: [E0308] mismatched types: expected `Vec<ScreenshotCallback>`, found `&mut Vec<ScreenshotCallback>",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/2bb73d8/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `unwrap_or_default` found for type `f32` in the current scope: method not",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/2bb73d8/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `wait_for_screenshots` found for mutable reference `&mut egui_wgpu::winit",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/2bb73d8/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `has_surface` found for mutable reference `&mut egui_wgpu::winit::Painter"
+    ],
+    "иначе": []
+   }
+  },
+  "ab3f6a7693b1": {
+   "дата": "2026-12-11T17:12:46-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.7,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 6,
+    "пакеты с ошибкой": [
+     "eframe"
+    ],
+    "виды": {
+     "[E0599]": 6
+    },
+    "примеры": [
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/c81dc56/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `set_viewport_transparent` found for mutable reference `&mut egui_wgpu::w",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/c81dc56/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `unwrap_or_default` found for type `f32` in the current scope: method not",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/c81dc56/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `has_surface` found for mutable reference `&mut egui_wgpu::winit::Painter",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/c81dc56/crates/eframe/src/native/wgpu_integration.rs: [E0599] `f32` is not an iterator: `f32` is not an iterator"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.4,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 15,
+    "поднялось": 15,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 6,
+    "пакеты с ошибкой": [
+     "eframe"
+    ],
+    "виды": {
+     "[E0599]": 6
+    },
+    "примеры": [
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/c81dc56/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `set_viewport_transparent` found for mutable reference `&mut egui_wgpu::w",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/c81dc56/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `unwrap_or_default` found for type `f32` in the current scope: method not",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/c81dc56/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `has_surface` found for mutable reference `&mut egui_wgpu::winit::Painter",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/c81dc56/crates/eframe/src/native/wgpu_integration.rs: [E0599] `f32` is not an iterator: `f32` is not an iterator"
+    ],
+    "иначе": []
+   }
+  },
+  "85856141f162": {
+   "дата": "2026-12-11T13:30:47-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.6,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 6,
+    "пакеты с ошибкой": [
+     "eframe"
+    ],
+    "виды": {
+     "[E0599]": 6
+    },
+    "примеры": [
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/c81dc56/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `set_viewport_transparent` found for mutable reference `&mut egui_wgpu::w",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/c81dc56/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `unwrap_or_default` found for type `f32` in the current scope: method not",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/c81dc56/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `has_surface` found for mutable reference `&mut egui_wgpu::winit::Painter",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/c81dc56/crates/eframe/src/native/wgpu_integration.rs: [E0599] `f32` is not an iterator: `f32` is not an iterator"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.4,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 15,
+    "поднялось": 15,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 6,
+    "пакеты с ошибкой": [
+     "eframe"
+    ],
+    "виды": {
+     "[E0599]": 6
+    },
+    "примеры": [
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/c81dc56/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `set_viewport_transparent` found for mutable reference `&mut egui_wgpu::w",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/c81dc56/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `unwrap_or_default` found for type `f32` in the current scope: method not",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/c81dc56/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `has_surface` found for mutable reference `&mut egui_wgpu::winit::Painter",
+     "/root/.cargo/git/checkouts/egui-057e9a0485eda407/c81dc56/crates/eframe/src/native/wgpu_integration.rs: [E0599] `f32` is not an iterator: `f32` is not an iterator"
+    ],
+    "иначе": []
+   }
+  },
+  "92d392cff132": {
+   "дата": "2026-10-27T09:21:01-04:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: no matching package named `craft-image-codecs` found",
+     "required by package `craft-anything-engine v0.8.0 (/work/clone/crates/engine)`"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 37,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "egui_demo_lib",
+     "egui_inspection",
+     "egui_system_font_provider",
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 9,
+    "поднялось": 9,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "error: no matching package named `craft-image-codecs` found",
+     "required by package `craft-anything-engine v0.8.0 (/work/clone/crates/engine)`"
+    ]
+   }
+  }
+ }
+}
