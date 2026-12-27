@@ -1,0 +1,1736 @@
+{
+ "клон": "deckcraft",
+ "снимок": "79d2ea4f4d1c22e41486b0651e048122627df349",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "cpal": [
+   "ec472292dccc"
+  ],
+  "craft-libs": [
+   "c7f3ca30aba6"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "winprint.rs": [
+   "64e7afd4d148",
+   "8ae097ef941b"
+  ],
+  "egui": [
+   "07c20531f897"
+  ],
+  "vectorcraft": [
+   "6b3a6b8788eb"
+  ],
+  "winit": [
+   "0dfcec0eb62f"
+  ]
+ },
+ "записано без rev": [
+  "repository = \"https://github.com/storytold/deckcraft\""
+ ],
+ "ставит себе": [],
+ "своя ревизия": "c7f3ca30aba6",
+ "минут всего": 21.1,
+ "как опубликован": {
+  "код": 0,
+  "минут": 3.6,
+  "заменено номеров": 0,
+  "ошибки сочтены все": true,
+  "ревизий craft-libs в сборке": 1,
+  "ошибок в клоне": 0,
+  "файлов клона с ошибкой": 0,
+  "ошибок в библиотеке": 0,
+  "пакеты с ошибкой": [],
+  "виды": {},
+  "примеры": [],
+  "иначе": [
+   "help: consider removing the workspace dependency `craft-ui`",
+   "help: consider removing the workspace dependency `proptest`",
+   "help: consider removing the workspace dependency `rayon`",
+   "help: consider removing the field `workspace.package.rust-version`",
+   "help: consider removing the field `workspace.package.repository`",
+   "help: Check that the patched package version and available features are compatible",
+   "help: consider removing the dependency on `deckcraft-ui-egui`"
+  ]
+ },
+ "не нашлись ревизии": [],
+ "ревизии": {
+  "c7f3ca30aba6": {
+   "дата": "2026-12-11T13:30:48-05:00",
+   "номера": {
+    "код": 0,
+    "минут": 0.1,
+    "заменено номеров": 0,
+    "ошибки сочтены все": true,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "help: Check that the patched package version and available features are compatible",
+     "help: consider removing the dependency on `deckcraft-ui-egui`"
+    ]
+   },
+   "полный слой": {
+    "код": 0,
+    "минут": 1.4,
+    "заменено номеров": 0,
+    "ошибки сочтены все": true,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 12,
+    "поднялось": 12,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "help: Check that the patched package version and available features are compatible",
+     "help: consider removing the dependency on `deckcraft-ui-egui`"
+    ]
+   }
+  },
+  "2490dbdafbea": {
+   "дата": "2026-12-26T00:00:18-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.3,
+    "заменено номеров": 35,
+    "ошибки сочтены все": true,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 2.4,
+    "заменено номеров": 35,
+    "ошибки сочтены все": true,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "simplecss",
+     "skrifa",
+     "usvg",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 19,
+    "поднялось": 19,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 7,
+    "файлов клона с ошибкой": 2,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-media",
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0004]": 1,
+     "[E0063]": 6
+    },
+    "примеры": [
+     "crates/media/src/video.rs: [E0004] non-exhaustive patterns: `&CodecConfig::Cinepak { .. }` not covered: pattern `&CodecConfig::Cinepak { .. }` not covered",
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing fields `font_size` and `text_color` in initializer of `craft_pptx::Diagram`: missing `font_size` and `text_color`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `aspect_lock` in initializer of `craft_pptx::Shape`: missing `aspect_lock`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `body_style_present` in initializer of `craft_pptx::Master`: missing `body_style_present`"
+    ],
+    "иначе": []
+   }
+  },
+  "d22350d16a2f": {
+   "дата": "2026-12-25T20:45:23-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.5,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "simplecss",
+     "skrifa",
+     "usvg",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 19,
+    "поднялось": 19,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 6,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 6
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing fields `font_size` and `text_color` in initializer of `craft_pptx::Diagram`: missing `font_size` and `text_color`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `aspect_lock` in initializer of `craft_pptx::Shape`: missing `aspect_lock`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `body_style_present` in initializer of `craft_pptx::Master`: missing `body_style_present`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `own_effects` in initializer of `craft_pptx::RunProps`: missing `own_effects`"
+    ],
+    "иначе": []
+   }
+  },
+  "504a120487ea": {
+   "дата": "2026-12-25T18:06:55+01:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.5,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 19,
+    "поднялось": 19,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 6,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 6
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing fields `font_size` and `text_color` in initializer of `craft_pptx::Diagram`: missing `font_size` and `text_color`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `aspect_lock` in initializer of `craft_pptx::Shape`: missing `aspect_lock`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `body_style_present` in initializer of `craft_pptx::Master`: missing `body_style_present`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `own_effects` in initializer of `craft_pptx::RunProps`: missing `own_effects`"
+    ],
+    "иначе": []
+   }
+  },
+  "bcdf58ee9658": {
+   "дата": "2026-12-25T14:35:25+00:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.5,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 19,
+    "поднялось": 19,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 6,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 6
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing fields `font_size` and `text_color` in initializer of `craft_pptx::Diagram`: missing `font_size` and `text_color`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `aspect_lock` in initializer of `craft_pptx::Shape`: missing `aspect_lock`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `body_style_present` in initializer of `craft_pptx::Master`: missing `body_style_present`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `own_effects` in initializer of `craft_pptx::RunProps`: missing `own_effects`"
+    ],
+    "иначе": []
+   }
+  },
+  "5e5c55bd307b": {
+   "дата": "2026-12-24T20:18:33-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.5,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 14,
+    "поднялось": 14,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 6,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 6
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing fields `font_size` and `text_color` in initializer of `craft_pptx::Diagram`: missing `font_size` and `text_color`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `aspect_lock` in initializer of `craft_pptx::Shape`: missing `aspect_lock`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `body_style_present` in initializer of `craft_pptx::Master`: missing `body_style_present`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `own_effects` in initializer of `craft_pptx::RunProps`: missing `own_effects`"
+    ],
+    "иначе": []
+   }
+  },
+  "7c33613bb368": {
+   "дата": "2026-12-23T20:19:03-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.5,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 2,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 2
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.3,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 13,
+    "поднялось": 13,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 2,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 2
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`"
+    ],
+    "иначе": []
+   }
+  },
+  "d5d340ef93f4": {
+   "дата": "2026-12-23T17:00:59-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.5,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 14,
+    "поднялось": 14,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 6,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 6
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing fields `font_size` and `text_color` in initializer of `craft_pptx::Diagram`: missing `font_size` and `text_color`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `aspect_lock` in initializer of `craft_pptx::Shape`: missing `aspect_lock`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `body_style_present` in initializer of `craft_pptx::Master`: missing `body_style_present`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `own_effects` in initializer of `craft_pptx::RunProps`: missing `own_effects`"
+    ],
+    "иначе": []
+   }
+  },
+  "f21fef9a1a3d": {
+   "дата": "2026-12-22T18:48:04-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.4,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 14,
+    "поднялось": 14,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 6,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 6
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing fields `font_size` and `text_color` in initializer of `craft_pptx::Diagram`: missing `font_size` and `text_color`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `aspect_lock` in initializer of `craft_pptx::Shape`: missing `aspect_lock`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `body_style_present` in initializer of `craft_pptx::Master`: missing `body_style_present`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `own_effects` in initializer of `craft_pptx::RunProps`: missing `own_effects`"
+    ],
+    "иначе": []
+   }
+  },
+  "5383656fad25": {
+   "дата": "2026-12-22T14:38:12-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.4,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 14,
+    "поднялось": 14,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 6,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 6
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing fields `font_size` and `text_color` in initializer of `craft_pptx::Diagram`: missing `font_size` and `text_color`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `aspect_lock` in initializer of `craft_pptx::Shape`: missing `aspect_lock`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `body_style_present` in initializer of `craft_pptx::Master`: missing `body_style_present`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `own_effects` in initializer of `craft_pptx::RunProps`: missing `own_effects`"
+    ],
+    "иначе": []
+   }
+  },
+  "d4d1ef768747": {
+   "дата": "2026-12-20T19:00:14+01:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.5,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 14,
+    "поднялось": 14,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 5,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 5
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing fields `font_size` and `text_color` in initializer of `craft_pptx::Diagram`: missing `font_size` and `text_color`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `body_style_present` in initializer of `craft_pptx::Master`: missing `body_style_present`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `own_effects` in initializer of `craft_pptx::RunProps`: missing `own_effects`"
+    ],
+    "иначе": []
+   }
+  },
+  "48083dd36e06": {
+   "дата": "2026-12-20T03:10:47+00:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.4,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 14,
+    "поднялось": 14,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 5,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 5
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing fields `font_size` and `text_color` in initializer of `craft_pptx::Diagram`: missing `font_size` and `text_color`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `body_style_present` in initializer of `craft_pptx::Master`: missing `body_style_present`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `own_effects` in initializer of `craft_pptx::RunProps`: missing `own_effects`"
+    ],
+    "иначе": []
+   }
+  },
+  "90305da643fa": {
+   "дата": "2026-12-18T13:24:00-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.5,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 14,
+    "поднялось": 14,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 5,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 5
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing fields `font_size` and `text_color` in initializer of `craft_pptx::Diagram`: missing `font_size` and `text_color`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `body_style_present` in initializer of `craft_pptx::Master`: missing `body_style_present`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `own_effects` in initializer of `craft_pptx::RunProps`: missing `own_effects`"
+    ],
+    "иначе": []
+   }
+  },
+  "d5f41a7f3e67": {
+   "дата": "2026-12-18T13:19:16-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.4,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 14,
+    "поднялось": 14,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 5,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 5
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing fields `font_size` and `text_color` in initializer of `craft_pptx::Diagram`: missing `font_size` and `text_color`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `body_style_present` in initializer of `craft_pptx::Master`: missing `body_style_present`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `own_effects` in initializer of `craft_pptx::RunProps`: missing `own_effects`"
+    ],
+    "иначе": []
+   }
+  },
+  "52b9746cbc2f": {
+   "дата": "2026-12-18T02:00:53-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.4,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 14,
+    "поднялось": 14,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 5,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 5
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing fields `font_size` and `text_color` in initializer of `craft_pptx::Diagram`: missing `font_size` and `text_color`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `body_style_present` in initializer of `craft_pptx::Master`: missing `body_style_present`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `own_effects` in initializer of `craft_pptx::RunProps`: missing `own_effects`"
+    ],
+    "иначе": []
+   }
+  },
+  "ef61dfcc7755": {
+   "дата": "2026-12-17T10:23:03-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.1,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 1.8,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 14,
+    "поднялось": 14,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 5,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 5
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing fields `font_size` and `text_color` in initializer of `craft_pptx::Diagram`: missing `font_size` and `text_color`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `body_style_present` in initializer of `craft_pptx::Master`: missing `body_style_present`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `own_effects` in initializer of `craft_pptx::RunProps`: missing `own_effects`"
+    ],
+    "иначе": []
+   }
+  },
+  "169291006561": {
+   "дата": "2026-12-16T16:24:16+00:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.5,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 14,
+    "поднялось": 14,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 5,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 5
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing fields `font_size` and `text_color` in initializer of `craft_pptx::Diagram`: missing `font_size` and `text_color`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `body_style_present` in initializer of `craft_pptx::Master`: missing `body_style_present`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `own_effects` in initializer of `craft_pptx::RunProps`: missing `own_effects`"
+    ],
+    "иначе": []
+   }
+  },
+  "d525cf04982a": {
+   "дата": "2026-12-16T16:04:52+00:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.4,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 14,
+    "поднялось": 14,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 5,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 5
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing fields `font_size` and `text_color` in initializer of `craft_pptx::Diagram`: missing `font_size` and `text_color`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `body_style_present` in initializer of `craft_pptx::Master`: missing `body_style_present`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `own_effects` in initializer of `craft_pptx::RunProps`: missing `own_effects`"
+    ],
+    "иначе": []
+   }
+  },
+  "a754ce614e68": {
+   "дата": "2026-12-15T17:33:53+00:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.4,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 14,
+    "поднялось": 14,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 4,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 4
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `body_style_present` in initializer of `craft_pptx::Master`: missing `body_style_present`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `own_effects` in initializer of `craft_pptx::RunProps`: missing `own_effects`"
+    ],
+    "иначе": []
+   }
+  },
+  "c09cc994ba80": {
+   "дата": "2026-12-15T14:56:14-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.4,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 14,
+    "поднялось": 14,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 5,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 5
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing fields `font_size` and `text_color` in initializer of `craft_pptx::Diagram`: missing `font_size` and `text_color`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `body_style_present` in initializer of `craft_pptx::Master`: missing `body_style_present`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `own_effects` in initializer of `craft_pptx::RunProps`: missing `own_effects`"
+    ],
+    "иначе": []
+   }
+  },
+  "abe14c962806": {
+   "дата": "2026-12-14T03:54:01+00:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.4,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 14,
+    "поднялось": 14,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 3,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 3
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `own_effects` in initializer of `craft_pptx::RunProps`: missing `own_effects`"
+    ],
+    "иначе": []
+   }
+  },
+  "ab3f6a7693b1": {
+   "дата": "2026-12-11T17:12:46-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.5,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 3,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 3
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `own_effects` in initializer of `craft_pptx::RunProps`: missing `own_effects`"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.3,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 14,
+    "поднялось": 14,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 3,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 3
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `own_effects` in initializer of `craft_pptx::RunProps`: missing `own_effects`"
+    ],
+    "иначе": []
+   }
+  },
+  "85856141f162": {
+   "дата": "2026-12-11T13:30:47-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.4,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 2,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 2
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.3,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 14,
+    "поднялось": 14,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 2,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 2
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`"
+    ],
+    "иначе": []
+   }
+  },
+  "763a806e44bc": {
+   "дата": "2026-12-11T13:30:47-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.4,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 2,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 2
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.3,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 13,
+    "поднялось": 13,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 2,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "deckcraft-pptx"
+    ],
+    "виды": {
+     "[E0063]": 2
+    },
+    "примеры": [
+     "crates/pptx/src/convert.rs: [E0063] missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`: missing `cat_deleted`, `cat_hidden` and `y_deleted`",
+     "crates/pptx/src/convert.rs: [E0063] missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`: missing `deleted`"
+    ],
+    "иначе": []
+   }
+  },
+  "8945bdb09b36": {
+   "дата": "2026-11-29T13:42:26-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "error: failed to select a version for `craft`.",
+     "help: available features: aaf, aep, affinity, affinity-synth, ai, ai-core, ai-local, android-res, anicraft-format, assuan, atomic, audio, audio-aac-decode, audio-aac-encode, audio-ac3-decode, audio-ac3-encode, audio-adpcm, audio-alac-decode, audio-alac-encode,",
+     "failed to select a version for `craft` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "kurbo",
+     "linesweeper",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 12,
+    "поднялось": 12,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "error: failed to select a version for `craft`.",
+     "help: available features: aaf, aep, affinity, affinity-synth, ai, ai-core, ai-local, android-res, anicraft-format, assuan, atomic, audio, audio-aac-decode, audio-aac-encode, audio-ac3-decode, audio-ac3-encode, audio-adpcm, audio-alac-decode, audio-alac-encode,",
+     "failed to select a version for `craft` which could resolve this conflict"
+    ]
+   }
+  },
+  "92d392cff132": {
+   "дата": "2026-10-27T09:21:01-04:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "error: no matching package named `craft-drawingml` found",
+     "required by package `deckcraft-geom v0.20.0 (/work/clone/crates/geom)`"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 35,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 10,
+    "поднялось": 10,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-ui`",
+     "help: consider removing the workspace dependency `proptest`",
+     "help: consider removing the workspace dependency `rayon`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "error: no matching package named `craft-drawingml` found",
+     "required by package `deckcraft-geom v0.20.0 (/work/clone/crates/geom)`"
+    ]
+   }
+  }
+ }
+}
