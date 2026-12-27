@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
-from layer import compare, layer, lift, outcomes, patches, said, second, sources, stable, swap
+from layer import compare, layer, lift, outcomes, patches, lodgers, said, sources, stable, swap
 A, B, C, D = "a" * 40, "b" * 40, "c" * 40, "d" * 40
 lock = f'source = "git+https://github.com/storytold/craft-libs?rev={A[:9]}#{A}"\nsource = "git+https://github.com/storytold/egui.git#{B}"\nsource = "git+https://github.com/other/egui#{C}"\n'
 assert sources(lock) == {"craft-libs": {A}, "egui": {B}}
@@ -31,5 +31,5 @@ assert lift(mine, "", set()) == (mine, [])
 assert said("    Updating git\nerror: patch location does not contain\nhelp: check\n")["иначе"] == ["error: patch location does not contain", "help: check"]
 one = lambda n, src, *d: f'[[package]]\nname = "{n}"\nversion = "1.0.0"\n' + (f'source = "git+https://github.com/storytold/{src}"\n' if src else "") + (f"dependencies = [{', '.join(repr(x) for x in d)}]\n" if d else "").replace("'", '"') + "\n"
 build = one("app", "", f"color 1.0.0 (git+https://github.com/storytold/craft-libs?rev={A})", "eps") + one("color", f"craft-libs?rev={A}#{A}") + one("color", f"craft-libs?rev={B}#{B}") + one("pdf", f"craft-libs?rev={B}#{B}", f"color 1.0.0 (git+https://github.com/storytold/craft-libs?rev={B})") + one("eps", f"vectorcraft.git?rev={C}#{C}", "pdf")
-assert second(build, A) == {f"pdf {B[:12]}": ["eps (storytold/vectorcraft)"]} and second(build.replace(B, A), A) == {}
+assert lodgers(build, A) == {f"pdf {B[:12]}": ["eps (storytold/vectorcraft)"]} and lodgers(build.replace(B, A), A) == {}
 print("верно")

@@ -66,7 +66,7 @@ def lift(mine, theirs, patched):
     for name, old, new in raised: text = text.replace(f'"{name} {old}"', f'"{name} {new}"')
     return text, raised
 
-def second(lock, sha):
+def lodgers(lock, sha):
     """Пакеты других ревизий библиотеки в сборке и кто на них опирается (кроме них самих): пакет и ревизия → пакеты и их хранилища."""
     packs = tomllib.loads(lock)["package"]; home = lambda p: (re.search(r"github\.com/([\w.-]+/[\w.-]+?)(?:\.git)?[?#]", p.get("source", "")) or [None, "местный" if "source" not in p else "crates.io"])[1]
     old = [p for p in packs if home(p) == f"storytold/{LIB}" and sha not in p["source"]]
@@ -161,8 +161,8 @@ def main(clone, work, out):
 
     fresh = plan["свежая"]
     if only == "who":                                                        # кто приносит в сборку вторую ревизию библиотеки; без сборки, только разбор зависимостей
-        answer["в самой библиотеке"] = second(show(fresh, "Cargo.lock"), fresh); answer["как опубликован"] = second((tree / "Cargo.lock").read_text(), mine)
-        put(fresh); fill(fresh); answer["код"], text = run("cargo", "metadata", "--format-version", "1", "--quiet", cwd=tree); answer["на свежей, полный слой"] = second((tree / "Cargo.lock").read_text(), fresh); save(); return
+        answer["в самой библиотеке"] = lodgers(show(fresh, "Cargo.lock"), fresh); answer["как опубликован"] = lodgers((tree / "Cargo.lock").read_text(), mine)
+        put(fresh); fill(fresh); answer["код"], text = run("cargo", "metadata", "--format-version", "1", "--quiet", cwd=tree); answer["на свежей, полный слой"] = lodgers((tree / "Cargo.lock").read_text(), fresh); save(); return
     if only == "tests":                                                      # своя и самая свежая ревизия, с проверками клона
         put(None); first, share, answer["своя"] = tests(0); save()
         for name, full in [("общая", False), ("общая, полный слой", True)]:

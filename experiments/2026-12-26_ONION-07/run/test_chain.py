@@ -1,4 +1,4 @@
-"""Сухой прогон всей цепочки на игрушке: библиотека из трёх ревизий и один клон. python3 -B run/test_chain.py ПУСТАЯ_ПАПКА [tests]
+"""Сухой прогон всей цепочки на игрушке: библиотека из трёх ревизий и один клон. python3 -B run/test_chain.py ПУСТАЯ_ПАПКА [who] [tests]
 Ревизия 1 — своя. Ревизия 2 держится на подмене (itoa) и на более новой версии чужого пакета (either). Ревизия 3 переименовала функцию, которую зовёт клон."""
 import json, os, shutil, subprocess, sys
 from pathlib import Path
@@ -23,6 +23,7 @@ for mode in ["matrix", *sys.argv[2:]]:
     (T / mode).mkdir(); p = subprocess.run([sys.executable, "-B", str(T / "run/layer.py"), "toy", str(T / f"work-{mode}"), str(T / mode)], env=dict(env, MODE=mode), capture_output=True, text=True); assert p.returncode == 0, p.stderr[-1500:]
     got = json.loads((T / mode / f"{mode}.json").read_text())
     if mode == "tests": assert (got["сравнение"]["проверок, проходящих на своей"], got["сравнение"]["из них проходят на общей"], got["сравнение"]["сломались"]) == (1, 1, 0) and got["своя"]["не прошли оба раза"] == 1 and got["общая, полный слой"]["поднялось"] == 1, got; continue
+    if mode == "who": assert got["код"] == 0 and got["как опубликован"] == got["на свежей, полный слой"] == got["в самой библиотеке"] == {}, got; continue
     a, b, c = (got["ревизии"][r[:12]] for r in (r1, r2, r3))
     assert got["как опубликован"]["код"] == 0 and a["номера"]["код"] == a["полный слой"]["код"] == 0, got
     assert b["номера"]["ошибок в библиотеке"] > 0 and b["номера"]["ошибок в клоне"] == 0 and b["полный слой"]["код"] == 0 and b["полный слой"]["подмен добавлено"] == ["itoa"] and b["полный слой"]["поднялось"] == b["полный слой"]["поднять пакетов"] == 1, b
