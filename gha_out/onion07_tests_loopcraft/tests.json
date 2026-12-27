@@ -1,0 +1,87 @@
+{
+ "клон": "loopcraft",
+ "снимок": "b8c44d83bc367d878033186893a0a80f5a78a20d",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "cpal": [
+   "46a1628163de"
+  ],
+  "craft-libs": [
+   "5383656fad25"
+  ],
+  "winprint.rs": [
+   "08c5460c2874"
+  ],
+  "egui": [
+   "3825167ffcd8"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [
+  "repository = \"https://github.com/storytold/loopcraft\""
+ ],
+ "ставит себе": [],
+ "своя ревизия": "5383656fad25",
+ "минут всего": 69.1,
+ "своя": {
+  "всего проверок": 2140,
+  "доля": "1/1",
+  "запущено": 2128,
+  "прошли оба раза": 2126,
+  "не прошли оба раза": 2,
+  "сборка, минут": 19.4,
+  "минут": 36.9,
+  "примеры непрошедших": [
+   "loopcraft-ui-egui tests_journeys2::journey_18_a_hostile_user_in_the_new_windows_with_the_keyboard_too",
+   "loopcraft-ui-egui tests_journeys::journey_8_a_hostile_user_breaks_nothing_and_undo_goes_all_the_way_back"
+  ]
+ },
+ "общая": {
+  "заменено номеров": 17,
+  "всего проверок": 2140,
+  "доля": "1/1",
+  "запущено": 2128,
+  "прошли оба раза": 2115,
+  "не прошли оба раза": 13,
+  "сборка, минут": 14.7,
+  "минут": 32.1,
+  "примеры непрошедших": [
+   "loopcraft-ui-egui browser::tests::automation_clips_are_listed_searched_starred_and_dragged_onto_the_playlist",
+   "loopcraft-ui-egui browser::tests::playing_keeps_the_tree_live_for_external_changes_and_keyboard_navigation",
+   "loopcraft-ui-egui browser::tests::reread_all_folders_shows_files_made_and_removed_since",
+   "loopcraft-ui-egui browser::tests::search_takes_the_keyboard_and_the_arrows_walk_the_rows",
+   "loopcraft-ui-egui midiimport::tests::the_menu_item_opens_the_dialog_and_import_does_what_it_is_set_to",
+   "loopcraft-ui-egui tests_agent::a_pattern_or_a_midi_file_dropped_on_the_piano_roll_lands_on_the_grid_line_in_one_undo_step",
+   "loopcraft-ui-egui tests_journeys2::journey_11_a_song_out_as_midi_and_in_again",
+   "loopcraft-ui-egui tests_journeys2::journey_13_audio_edited_in_the_arrangement",
+   "loopcraft-ui-egui tests_journeys2::journey_18_a_hostile_user_in_the_new_windows_with_the_keyboard_too",
+   "loopcraft-ui-egui tests_journeys2::journey_9_a_drum_kit_from_samples",
+   "loopcraft-ui-egui tests_journeys::journey_4_audio_from_the_browser_to_an_exported_file",
+   "loopcraft-ui-egui tests_journeys::journey_8_a_hostile_user_breaks_nothing_and_undo_goes_all_the_way_back"
+  ]
+ },
+ "сравнение": {
+  "проверок, проходящих на своей": 2126,
+  "из них проходят на общей": 2115,
+  "сломались": 11,
+  "исчезли": 0,
+  "то так, то эдак": 0,
+  "починились": 0,
+  "какие сломались": [
+   "loopcraft-ui-egui browser::tests::automation_clips_are_listed_searched_starred_and_dragged_onto_the_playlist",
+   "loopcraft-ui-egui browser::tests::playing_keeps_the_tree_live_for_external_changes_and_keyboard_navigation",
+   "loopcraft-ui-egui browser::tests::reread_all_folders_shows_files_made_and_removed_since",
+   "loopcraft-ui-egui browser::tests::search_takes_the_keyboard_and_the_arrows_walk_the_rows",
+   "loopcraft-ui-egui midiimport::tests::the_menu_item_opens_the_dialog_and_import_does_what_it_is_set_to",
+   "loopcraft-ui-egui tests_agent::a_pattern_or_a_midi_file_dropped_on_the_piano_roll_lands_on_the_grid_line_in_one_undo_step",
+   "loopcraft-ui-egui tests_journeys2::journey_11_a_song_out_as_midi_and_in_again",
+   "loopcraft-ui-egui tests_journeys2::journey_13_audio_edited_in_the_arrangement",
+   "loopcraft-ui-egui tests_journeys2::journey_9_a_drum_kit_from_samples",
+   "loopcraft-ui-egui tests_journeys::journey_4_audio_from_the_browser_to_an_exported_file",
+   "loopcraft-ui-egui tests_journeys::rack_input_channel_sixteen_is_reachable_at_double_scale"
+  ],
+  "какие исчезли": []
+ }
+}
