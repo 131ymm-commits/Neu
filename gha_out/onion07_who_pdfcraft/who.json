@@ -1,0 +1,31 @@
+{
+ "клон": "pdfcraft",
+ "снимок": "aa269c3acab410684735bd6d81dcf88e98d7dd8c",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "craft-libs": [
+   "7c33613bb368",
+   "8945bdb09b36"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "winprint.rs": [
+   "5f80b9baf6b5",
+   "64e7afd4d148",
+   "96e4a323c546"
+  ],
+  "egui": [
+   "c4550042e06a"
+  ],
+  "winit": [
+   "3fd7ae64762f"
+  ]
+ },
+ "записано без rev": [
+  "repository = \"https://github.com/storytold/pdfcraft\""
+ ],
+ "ставит себе": [],
+ "своя ревизия": "8945bdb09b36",
+ "минут всего": 0.1
+}
