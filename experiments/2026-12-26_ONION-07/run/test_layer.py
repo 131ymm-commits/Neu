@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
-from layer import compare, layer, outcomes, said, sources, stable, swap
+from layer import compare, layer, lift, outcomes, patches, said, sources, stable, swap
 A, B, C, D = "a" * 40, "b" * 40, "c" * 40, "d" * 40
 lock = f'source = "git+https://github.com/storytold/craft-libs?rev={A[:9]}#{A}"\nsource = "git+https://github.com/storytold/egui.git#{B}"\nsource = "git+https://github.com/other/egui#{C}"\n'
 assert sources(lock) == {"craft-libs": {A}, "egui": {B}}
@@ -18,4 +18,15 @@ xml = lambda **t: "<testsuites><testsuite name='a::b'>" + "".join(f"<testcase na
 assert outcomes(xml(p=1, q=0)) == {"a::b p": True, "a::b q": False}
 r = lambda **t: outcomes(xml(**t)); got = compare([r(p=1, q=1, s=1, u=0, w=1)] * 2, [r(p=1, q=0, u=1, w=1), r(p=1, q=0, u=1, w=0)])
 assert [got[k] for k in ["проверок, проходящих на своей", "из них проходят на общей", "сломались", "исчезли", "то так, то эдак", "починились"]] == [4, 1, 1, 1, 1, 1], got
+clone = '[workspace]\nmembers = ["a"]\n[patch.crates-io]\nsimplecss = { git = "https://github.com/storytold/craft-libs", rev = "1" }\nwinit = { git = "https://github.com/storytold/winit", rev = "old" }\nmine = { path = "crates/mine" }\n[profile.dev]\nopt-level = 1\n'
+theirs = '[patch.crates-io]\nwinit = { git = "https://github.com/storytold/winit", rev = "new" }\nsweep = { path = "crates/sweep" }\nmine = { path = "x" }\n'
+import tomllib
+new, added, gone = patches(clone, theirs, D); it = tomllib.loads(new); p = it["patch"]["crates-io"]
+assert (added, gone) == (["sweep"], ["simplecss"]) and p["winit"]["rev"] == "new" and p["mine"] == {"path": "crates/mine"} and p["sweep"] == {"git": "https://github.com/storytold/craft-libs", "rev": D} and it["profile"]["dev"]["opt-level"] == 1
+pack = lambda n, v, *deps, src='source = "registry+x"\nchecksum = "c' : f'[[package]]\nname = "{n}"\nversion = "{v}"\n' + (f'{src}{v}"\n' if src else "") + (f'dependencies = [\n "{deps[0]}",\n]\n' if deps else "") + "\n"
+mine = "version = 4\n\n" + pack("a", "1.2.0") + pack("b", "0.3.1") + pack("c", "0.3.1", "a 1.2.0") + pack("d", "2.0.0") + pack("e", "1.0.0-rc.1") + pack("fork", "1.0.5") + pack("fork", "2.0.5") + pack("app", "0.1.0", "a 1.2.0", src="")
+new, up = lift(mine, pack("a", "1.4.0") + pack("a", "2.0.0") + pack("b", "0.4.0") + pack("c", "0.3.9", "a 1.4.0") + pack("d", "1.9.0") + pack("e", "1.0.0") + pack("fork", "1.0.3", src=""), {"fork"})
+assert up == [("a", "1.2.0", "1.4.0"), ("c", "0.3.1", "0.3.9")] and '"a 1.4.0"' in new and "1.2.0" not in new and 'checksum = "c1.4.0"' in new and new.count('name = "fork"') == 1 and 'version = "2.0.5"' in new and new.count("[[package]]") == 7, new
+assert lift(mine, "", set()) == (mine, [])
+assert said("    Updating git\nerror: patch location does not contain\nhelp: check\n")["иначе"] == ["error: patch location does not contain", "help: check"]
 print("верно")

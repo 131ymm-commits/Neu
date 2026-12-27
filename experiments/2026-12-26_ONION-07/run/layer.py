@@ -1,6 +1,7 @@
 """ONION-07: клон на общем внутреннем слое. Внутри контейнера: python3 layer.py КЛОН РАБОЧАЯ_ПАПКА ПАПКА_ОТВЕТА
-Слой — ревизия craft-libs и те ревизии остальных хранилищ издателя, которые она сама держит. Код клона не правится: меняются только номера ревизий в Cargo.toml."""
-import json, os, re, subprocess, sys, time
+Слой — ревизия craft-libs и те ревизии остальных хранилищ издателя, которые она сама держит. Полный слой — ещё и её список подмен [patch] и версии чужих пакетов,
+на которых стоит она сама (DEVIATIONS.md, п. 1). Код клона не правится: меняются только номера и список подмен в Cargo.toml и Cargo.lock."""
+import json, math, os, re, subprocess, sys, time, tomllib
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -30,6 +31,41 @@ def layer(lock, manifests, sha):
         if repo != LIB: made[repo] = own[0]
     return made
 
+def patches(root, theirs, sha):
+    """Корневой Cargo.toml клона со списком подмен слоя: подмены библиотеки главнее, подмены на неё же, которых у этой ревизии нет, убираются, местные остаются."""
+    mine = tomllib.loads(root).get("patch", {}).get("crates-io", {}); lib = tomllib.loads(theirs).get("patch", {}).get("crates-io", {}); it = {}
+    for name, v in mine.items():
+        if "path" in v or f"storytold/{LIB}" not in v.get("git", ""): it[name] = v
+    for name, v in lib.items():
+        if "path" not in it.get(name, {}): it[name] = {"git": SITE + LIB, "rev": sha, **({"package": v["package"]} if "package" in v else {})} if "path" in v else v
+    lines, skip = [], False
+    for line in root.splitlines():
+        if line.lstrip().startswith("["): skip = bool(re.match(r"\s*\[patch\.(crates-io|\"crates-io\")[\].]", line))
+        if not skip: lines.append(line)
+    row = lambda v: "{ " + ", ".join(f"{k} = {json.dumps(x)}" for k, x in v.items()) + " }"
+    return "\n".join(lines) + "\n\n[patch.crates-io]\n" + "".join(f"{json.dumps(n)} = {row(v)}\n" for n, v in it.items()), sorted(set(it) - set(mine)), sorted(set(mine) - set(it))
+
+def number(v):
+    m = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)(\+.*)?", v); return tuple(map(int, m.groups()[:3])) if m else None
+
+BLOCK, field = re.compile(r"\[\[package\]\]\n(?:.+\n)+"), lambda b, k: (re.search(rf'^{k} = "([^"]*)"', b, re.M) or [None, ""])[1]
+room = lambda n: n and (n[:1] if n[0] else n[:2] if n[1] else n)
+
+def lift(mine, theirs, patched):
+    """Cargo.lock клона на версиях слоя: чужой пакет, который есть и у библиотеки, — не старее, чем у неё (в пределах совместимых версий); подменённый в слое — снова на выбор cargo."""
+    held, forks, raised = {}, {}, []
+    for b in BLOCK.findall(theirs): (held if field(b, "source").startswith("registry") else forks).setdefault(field(b, "name"), []).append((number(field(b, "version")) or (), field(b, "version"), b))
+    def one(m):
+        b, name, version = m[0], field(m[0], "name"), field(m[0], "version"); now = number(version)
+        if not now or not field(b, "source").startswith("registry"): return b
+        if name in patched and any(room(n) == room(now) for n, *_ in forks.get(name, [])): return ""
+        better = [x for x in held.get(name, []) if room(x[0]) == room(now) and x[0] > now]
+        if better: raised.append((name, version, max(better)[1]))
+        return max(better)[2] if better else b
+    text = BLOCK.sub(one, mine)
+    for name, old, new in raised: text = text.replace(f'"{name} {old}"', f'"{name} {new}"')
+    return text, raised
+
 def said(text):
     """Что сказал компилятор: ошибки в коде клона (путь относительный) и в библиотеке, пакеты с ошибкой, примеры."""
     errors = sorted(set(re.findall(r"^(\S+?):(\d+):\d+: error(\[E\d+\])?: (.*)$", text, re.M))); ours = [e for e in errors if not e[0].startswith("/")]
@@ -37,7 +73,7 @@ def said(text):
     examples = list(dict.fromkeys(f"{p}: {c} {m}"[:200] for p, _, c, m in ours + [e for e in errors if e not in ours]))[:6]
     kinds = {}
     for *_, c, _m in errors: kinds[c or "без номера"] = kinds.get(c or "без номера", 0) + 1
-    other = [] if errors else [l[:220] for l in text.splitlines() if l.strip()][-8:]
+    lines = [l.strip()[:260] for l in text.splitlines() if l.strip()]; other = [] if errors else [l for l in lines if re.match(r"error|help|Caused|failed|perhaps|required", l)][:8] or lines[-4:]
     return {"ошибок в клоне": len(ours), "файлов клона с ошибкой": len({e[0] for e in ours}), "ошибок в библиотеке": len(errors) - len(ours), "пакеты с ошибкой": broken, "виды": kinds, "примеры": examples, "иначе": other}
 
 def outcomes(xml):
@@ -55,17 +91,23 @@ def compare(own, new):
     return {"проверок, проходящих на своей": len(good), "из них проходят на общей": len(good & good2), "сломались": len(broke), "исчезли": len(gone), "то так, то эдак": len(good - good2 - bad2 - set(gone)), "починились": len(bad & good2), "какие сломались": broke[:40], "какие исчезли": gone[:10]}
 
 def main(clone, work, out):
-    start, limit, only = time.time(), float(os.environ.get("LIMIT", "300")), int(os.environ.get("MATRIX", "99")); left = lambda: limit - (time.time() - start) / 60
+    start, limit, only = time.time(), float(os.environ.get("LIMIT", "315")), os.environ.get("MODE", "matrix"); part, parts = map(int, os.environ.get("PART", "1/1").split("/")); left = lambda: limit - (time.time() - start) / 60
     env = dict(os.environ, CARGO_TERM_COLOR="never", CARGO_INCREMENTAL="0", CARGO_PROFILE_DEV_DEBUG="0", CARGO_PROFILE_TEST_DEBUG="0", CARGO_NET_GIT_FETCH_WITH_CLI="true", CARGO_NET_RETRY="5", CARGO_TARGET_DIR=str(work / "target"), GIT_TERMINAL_PROMPT="0")
     def run(*cmd, cwd=None, minutes=20.0, ok=False):
         try: p = subprocess.run([str(c) for c in cmd], cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace", timeout=max(1, minutes * 60)); code, text = p.returncode, p.stdout
         except subprocess.TimeoutExpired as e: code, text = -1, (e.stdout or b"").decode("utf-8", "replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
         if ok and code: raise RuntimeError(f"{' '.join(map(str, cmd))[:160]}: код {code}: {text[-800:]}")
         return code, text
-    git = lambda d, *a: run("git", "-C", d, *a, ok=True)[1]
+    def git(d, *a):                                                        # только ответ: предупреждения git идут отдельно
+        p = subprocess.run(["git", "-C", str(d), *a], env=env, capture_output=True, text=True, errors="replace", timeout=1200)
+        if p.returncode: raise RuntimeError(f"git {' '.join(a)[:120]}: {p.stderr[-400:]}")
+        return p.stdout
+    def show(sha, path):
+        try: return git(lib, "show", f"{sha}:{path}")
+        except RuntimeError: return ""
     plan = json.loads((HERE / "layers.json").read_text()); me = plan["клоны"][clone]; tree, lib = work / "clone", work / "lib.git"
-    answer = {"клон": clone, "снимок": me["снимок"]}
-    def save(): answer["минут всего"] = round((time.time() - start) / 60, 1); (out / "layer.json").write_text(json.dumps(answer, ensure_ascii=False, indent=1) + "\n")
+    answer = {"клон": clone, "снимок": me["снимок"], "часть": f"{part}/{parts}"}
+    def save(): answer["минут всего"] = round((time.time() - start) / 60, 1); (out / f"{only}.json").write_text(json.dumps(answer, ensure_ascii=False, indent=1) + "\n")
     tree.mkdir(parents=True); git(tree, "init", "-q"); git(tree, "remote", "add", "origin", SITE + clone); git(tree, "fetch", "-q", "--depth", "1", "origin", me["снимок"]); git(tree, "checkout", "-q", "FETCH_HEAD")
     if (tree / ".gitmodules").exists(): run("git", "-C", tree, "submodule", "update", "-q", "--init", "--recursive", "--depth", "1")
     run("git", "clone", "-q", "--bare", "--filter=blob:none", SITE + LIB, lib, ok=True)
@@ -78,41 +120,57 @@ def main(clone, work, out):
         """Клон как опубликован; если назван слой — с его ревизиями."""
         git(tree, "checkout", "-q", "--", "."); made, count = {}, 0
         if sha:
-            lock = run("git", "-C", lib, "show", f"{sha}:Cargo.lock"); toml = run("git", "-C", lib, "show", f"{sha}:Cargo.toml")[1]
-            made = layer(lock[1] if lock[0] == 0 else "", toml, sha); change = {old: made[repo] for repo, shas in own.items() if repo in made for old in shas}
+            made = layer(show(sha, "Cargo.lock"), show(sha, "Cargo.toml"), sha); change = {old: made[repo] for repo, shas in own.items() if repo in made for old in shas}
             for f in manifests: text, n = swap(f.read_text(), change); count += n; f.write_text(text) if n else None
         return made, count
-    def attempt(sha, everything, minutes):
-        made, count = put(sha); began = time.time()
+    def fill(sha):
+        """Остальное от слоя: список подмен и версии чужих пакетов — не старее, чем у библиотеки."""
+        text, added, gone = patches((tree / "Cargo.toml").read_text(), show(sha, "Cargo.toml"), sha); (tree / "Cargo.toml").write_text(text)
+        lock, raised = lift((tree / "Cargo.lock").read_text(), show(sha, "Cargo.lock"), set(tomllib.loads(text)["patch"]["crates-io"])); (tree / "Cargo.lock").write_text(lock)
+        return {"подмен добавлено": added, "подмен убрано": gone, "поднять": raised}
+    def lifted(more):
+        if "поднять" in more: now = (tree / "Cargo.lock").read_text(); want = more.pop("поднять"); more.update({"поднять пакетов": len(want), "поднялось": sum(f'name = "{n}"\nversion = "{v}"' in now for n, _, v in want)})
+        return more
+    def attempt(sha, everything, minutes, full=False):
+        made, count = put(sha); began = time.time(); more = fill(sha) if full else {}
         code, text = run("cargo", "check", "--workspace", "--keep-going", "--message-format", "short", *(["--all-targets"] if everything else []), *([] if sha else ["--locked"]), cwd=tree, minutes=min(minutes, left()))
         lock = sources((tree / "Cargo.lock").read_text())
-        return {"код": code, "минут": round((time.time() - began) / 60, 1), "заменено номеров": count, "слой": {r: s[:12] for r, s in made.items()}, "ревизий craft-libs в сборке": len(lock.get(LIB, [])), **said(text)}
-    def tests(skip):
-        runs, began = [], time.time()
+        return {"код": code, "минут": round((time.time() - began) / 60, 1), "заменено номеров": count, **lifted(more), "ревизий craft-libs в сборке": len(lock.get(LIB, [])), **said(text)}
+    def tests(share):
+        """Проверки клона по два раза; у большого набора — постоянная доля, выбранная по имени, одна и та же в обеих ветвях."""
+        began = time.time(); config = ["--workspace", "--config-file", HERE / "nextest.toml", "--profile", "neu"]
+        code, text = run("cargo", "test", "--no-run", "--workspace", "--message-format", "short", cwd=tree, minutes=min(200, left()))
+        if code: return None, share, {"не собрались": said(text), "код": code}
+        ready = round((time.time() - began) / 60, 1); total = int((re.findall(r'"test-count":(\d+)', run("cargo", "nextest", "list", "--message-format", "json", *config, cwd=tree)[1]) or [0])[0])
+        share = share or max(1, math.ceil(total / 3000)); runs = []
         for _ in range(2):
-            xml = work / "target/nextest/neu/junit.xml"; xml.unlink(missing_ok=True)
-            code, text = run("xvfb-run", "-a", "cargo", "nextest", "run", "--workspace", "--no-fail-fast", "--config-file", HERE / "nextest.toml", "--profile", "neu", *[x for s in skip for x in ("--exclude", s)], cwd=tree, minutes=min(120, left()))
-            if not xml.exists(): return None, {"не запустились": [l[:220] for l in text.splitlines() if l.strip()][-8:], "код": code}
+            xml = tree / "target/nextest/neu/junit.xml"; xml.unlink(missing_ok=True)
+            code, text = run("xvfb-run", "-a", "cargo", "nextest", "run", "--no-fail-fast", "--partition", f"hash:1/{share}", *config, cwd=tree, minutes=min(60, left()))
+            if not xml.exists(): return None, share, {"не дошли до конца": [l[:220] for l in text.splitlines() if l.strip()][-4:], "код": code, "всего проверок": total, "доля": f"1/{share}", "сборка, минут": ready}
             runs.append(outcomes(xml.read_text()))
         good, bad = stable(runs)
-        return runs, {"проверок": len(runs[0]), "прошли оба раза": len(good), "не прошли оба раза": len(bad), "минут": round((time.time() - began) / 60, 1), "примеры непрошедших": sorted(bad)[:12]}
+        return runs, share, {"всего проверок": total, "доля": f"1/{share}", "запущено": len(runs[0]), "прошли оба раза": len(good), "не прошли оба раза": len(bad), "сборка, минут": ready, "минут": round((time.time() - began) / 60, 1), "примеры непрошедших": sorted(bad)[:12]}
 
-    base = answer["своя"] = attempt(None, True, 150); save()
-    skip = base["пакеты с ошибкой"]; first, answer["своя"]["проверки"] = tests(skip); save()
-    fresh = plan["свежая"]; new = answer["общая"] = attempt(fresh, True, 100); save()
-    if set(new["пакеты с ошибкой"]) <= set(skip) and (new["код"] == 0 or skip) and first:
-        second, answer["общая"]["проверки"] = tests(skip); answer["сравнение"] = compare(first, second) if second else None; save()
+    fresh = plan["свежая"]
+    if only == "tests":                                                      # своя и самая свежая ревизия, с проверками клона
+        put(None); first, share, answer["своя"] = tests(0); save()
+        for name, full in [("общая", False), ("общая, полный слой", True)]:
+            made, count = put(fresh); more = fill(fresh) if full else {}
+            second, _, it = tests(share); answer[name] = {"заменено номеров": count, **lifted(more), **it}; answer["сравнение"] = compare(first, second) if first and second else None; save()
+            if "не собрались" not in it: return
+        return
+    answer["как опубликован"] = attempt(None, False, 90); save()
     every, lost = {}, []
     for name in {fresh} | {r for c in plan["клоны"].values() for r in c["ревизии"]}:
-        code, full = run("git", "-C", lib, "rev-parse", "-q", "--verify", name + "^{commit}")
+        code, sha = run("git", "-C", lib, "rev-parse", "-q", "--verify", name + "^{commit}"); sha = sha.strip().split()[-1] if code == 0 else ""
         if code: lost.append(name[:12])
-        else: every[full.strip()] = git(lib, "show", "-s", "--format=%cI", full.strip()).strip()
-    order = sorted(every, key=every.get, reverse=True); order = [s for s in dict.fromkeys([mine, fresh, *order]) if s in every][:only + 2]
+        else: every[sha] = git(lib, "show", "-s", "--format=%cI", sha).strip().split()[-1]
+    order = sorted(every, key=every.get, reverse=True); order = [mine, *[s for s in order if s != mine][part - 1::parts]]
     answer["не нашлись ревизии"] = lost; answer["ревизии"] = {}
-    for sha in order:                                                      # первая — своя же, через замену: сама замена ничего ломать не должна
+    for sha in order:                                                      # первая — своя же: ни замена номеров, ни полный слой ничего ломать не должны
         if left() < 12: answer["не успел"] = [s[:12] for s in order if s[:12] not in answer["ревизии"]]; break
-        answer["ревизии"][sha[:12]] = {"дата": every[sha], **attempt(sha, False, 60)}; save()
-    save()
+        it = answer["ревизии"][sha[:12]] = {"дата": every[sha], "номера": attempt(sha, False, 60)}; save()
+        if sha == mine or it["номера"]["код"]: it["полный слой"] = attempt(sha, False, 60, True); save()
 
 if __name__ == "__main__":
     main(sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]))
