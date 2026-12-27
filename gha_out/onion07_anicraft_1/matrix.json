@@ -1,0 +1,923 @@
+{
+ "клон": "anicraft",
+ "снимок": "714c782cb4f79c95345f60c429d7e596ac8da160",
+ "часть": "1/2",
+ "хранилища издателя": {
+  "cpal": [
+   "a75dc0d81100"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "craft-libs": [
+   "504a120487ea",
+   "ab3f6a7693b1"
+  ],
+  "egui": [
+   "c81dc5608eb5"
+  ],
+  "winit": [
+   "229c560b19c1"
+  ]
+ },
+ "записано без rev": [
+  "repository = \"https://github.com/storytold/AniCraft\""
+ ],
+ "ставит себе": [
+  "run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libgtk-3-dev libasound2-dev",
+  "sudo apt-get install -y --no-install-recommends appstream desktop-file-utils python3-yaml"
+ ],
+ "своя ревизия": "504a120487ea",
+ "минут всего": 9.9,
+ "как опубликован": {
+  "код": 0,
+  "минут": 3.2,
+  "заменено номеров": 0,
+  "ошибки сочтены все": true,
+  "ревизий craft-libs в сборке": 2,
+  "ошибок в клоне": 0,
+  "файлов клона с ошибкой": 0,
+  "ошибок в библиотеке": 0,
+  "пакеты с ошибкой": [],
+  "виды": {},
+  "примеры": [],
+  "иначе": [
+   "help: consider removing the field `workspace.package.rust-version`"
+  ]
+ },
+ "не нашлись ревизии": [],
+ "ревизии": {
+  "504a120487ea": {
+   "дата": "2026-12-25T18:06:55+01:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 32,
+    "ошибки сочтены все": true,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the field `workspace.package.rust-version`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 0,
+    "минут": 1.7,
+    "заменено номеров": 32,
+    "ошибки сочтены все": true,
+    "подмен добавлено": [
+     "egui_kittest",
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 8,
+    "поднялось": 8,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: Check that the patched package version and available features are compatible"
+    ]
+   }
+  },
+  "2490dbdafbea": {
+   "дата": "2026-12-26T00:00:18-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.1,
+    "заменено номеров": 34,
+    "ошибки сочтены все": true,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the field `workspace.package.rust-version`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 0,
+    "минут": 0.8,
+    "заменено номеров": 34,
+    "ошибки сочтены все": true,
+    "подмен добавлено": [
+     "egui_kittest",
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "simplecss",
+     "skrifa",
+     "usvg",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 8,
+    "поднялось": 8,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: Check that the patched package version and available features are compatible"
+    ]
+   }
+  },
+  "bcdf58ee9658": {
+   "дата": "2026-12-25T14:35:25+00:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 34,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the field `workspace.package.rust-version`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.3,
+    "заменено номеров": 34,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "egui_kittest",
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 8,
+    "поднялось": 8,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 5,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "anicraft-xfl"
+    ],
+    "виды": {
+     "[E0432]": 1,
+     "[E0425]": 4
+    },
+    "примеры": [
+     "crates/xfl/src/import.rs: [E0432] unresolved import `craft_xfl::edges::Edge`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `collect_fill_segments` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `fill_region_loops` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `group_strokes` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `stroke_runs` in module `craft_xfl::edges`: not found in `craft_xfl::edges`"
+    ],
+    "иначе": []
+   }
+  },
+  "7c33613bb368": {
+   "дата": "2026-12-23T20:19:03-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 34,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the field `workspace.package.rust-version`",
+     "error: failed to select a version for `craft-tablet`.",
+     "help: available features: wayland, wintab",
+     "failed to select a version for `craft-tablet` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 34,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "egui_kittest",
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 2,
+    "поднялось": 2,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the field `workspace.package.rust-version`",
+     "error: failed to select a version for `craft-tablet`.",
+     "help: available features: wayland, wintab",
+     "failed to select a version for `craft-tablet` which could resolve this conflict"
+    ]
+   }
+  },
+  "f21fef9a1a3d": {
+   "дата": "2026-12-22T18:48:04-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 34,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the field `workspace.package.rust-version`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.3,
+    "заменено номеров": 34,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "egui_kittest",
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 5,
+    "поднялось": 5,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 5,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "anicraft-xfl"
+    ],
+    "виды": {
+     "[E0432]": 1,
+     "[E0425]": 4
+    },
+    "примеры": [
+     "crates/xfl/src/import.rs: [E0432] unresolved import `craft_xfl::edges::Edge`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `collect_fill_segments` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `fill_region_loops` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `group_strokes` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `stroke_runs` in module `craft_xfl::edges`: not found in `craft_xfl::edges`"
+    ],
+    "иначе": []
+   }
+  },
+  "d4d1ef768747": {
+   "дата": "2026-12-20T19:00:14+01:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 34,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the field `workspace.package.rust-version`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.4,
+    "заменено номеров": 34,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "egui_kittest",
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 5,
+    "поднялось": 5,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 5,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "anicraft-xfl"
+    ],
+    "виды": {
+     "[E0432]": 1,
+     "[E0425]": 4
+    },
+    "примеры": [
+     "crates/xfl/src/import.rs: [E0432] unresolved import `craft_xfl::edges::Edge`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `collect_fill_segments` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `fill_region_loops` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `group_strokes` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `stroke_runs` in module `craft_xfl::edges`: not found in `craft_xfl::edges`"
+    ],
+    "иначе": []
+   }
+  },
+  "90305da643fa": {
+   "дата": "2026-12-18T13:24:00-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 34,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the field `workspace.package.rust-version`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.6,
+    "заменено номеров": 34,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "egui_kittest",
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 5,
+    "поднялось": 5,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 5,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "anicraft-xfl"
+    ],
+    "виды": {
+     "[E0432]": 1,
+     "[E0425]": 4
+    },
+    "примеры": [
+     "crates/xfl/src/import.rs: [E0432] unresolved import `craft_xfl::edges::Edge`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `collect_fill_segments` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `fill_region_loops` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `group_strokes` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `stroke_runs` in module `craft_xfl::edges`: not found in `craft_xfl::edges`"
+    ],
+    "иначе": []
+   }
+  },
+  "52b9746cbc2f": {
+   "дата": "2026-12-18T02:00:53-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 34,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the field `workspace.package.rust-version`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.3,
+    "заменено номеров": 34,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "egui_kittest",
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 5,
+    "поднялось": 5,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 5,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "anicraft-xfl"
+    ],
+    "виды": {
+     "[E0432]": 1,
+     "[E0425]": 4
+    },
+    "примеры": [
+     "crates/xfl/src/import.rs: [E0432] unresolved import `craft_xfl::edges::Edge`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `collect_fill_segments` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `fill_region_loops` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `group_strokes` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `stroke_runs` in module `craft_xfl::edges`: not found in `craft_xfl::edges`"
+    ],
+    "иначе": []
+   }
+  },
+  "169291006561": {
+   "дата": "2026-12-16T16:24:16+00:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 34,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the field `workspace.package.rust-version`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.4,
+    "заменено номеров": 34,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "egui_kittest",
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 5,
+    "поднялось": 5,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 5,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "anicraft-xfl"
+    ],
+    "виды": {
+     "[E0432]": 1,
+     "[E0425]": 4
+    },
+    "примеры": [
+     "crates/xfl/src/import.rs: [E0432] unresolved import `craft_xfl::edges::Edge`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `collect_fill_segments` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `fill_region_loops` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `group_strokes` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `stroke_runs` in module `craft_xfl::edges`: not found in `craft_xfl::edges`"
+    ],
+    "иначе": []
+   }
+  },
+  "a754ce614e68": {
+   "дата": "2026-12-15T17:33:53+00:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 34,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the field `workspace.package.rust-version`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.3,
+    "заменено номеров": 34,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "egui_kittest",
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 5,
+    "поднялось": 5,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 5,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "anicraft-xfl"
+    ],
+    "виды": {
+     "[E0432]": 1,
+     "[E0425]": 4
+    },
+    "примеры": [
+     "crates/xfl/src/import.rs: [E0432] unresolved import `craft_xfl::edges::Edge`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `collect_fill_segments` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `fill_region_loops` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `group_strokes` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `stroke_runs` in module `craft_xfl::edges`: not found in `craft_xfl::edges`"
+    ],
+    "иначе": []
+   }
+  },
+  "abe14c962806": {
+   "дата": "2026-12-14T03:54:01+00:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 34,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the field `workspace.package.rust-version`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.3,
+    "заменено номеров": 34,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "egui_kittest",
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 5,
+    "поднялось": 5,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 5,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "anicraft-xfl"
+    ],
+    "виды": {
+     "[E0432]": 1,
+     "[E0425]": 4
+    },
+    "примеры": [
+     "crates/xfl/src/import.rs: [E0432] unresolved import `craft_xfl::edges::Edge`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `collect_fill_segments` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `fill_region_loops` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `group_strokes` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `stroke_runs` in module `craft_xfl::edges`: not found in `craft_xfl::edges`"
+    ],
+    "иначе": []
+   }
+  },
+  "c7f3ca30aba6": {
+   "дата": "2026-12-11T13:30:48-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 34,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the field `workspace.package.rust-version`",
+     "error: no matching package named `craft-tablet` found",
+     "required by package `anicraft v0.4.0 (/work/clone)`"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 34,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "egui_demo_lib",
+     "egui_extras",
+     "egui_inspection",
+     "egui_kittest",
+     "egui_system_font_provider",
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 1,
+    "поднялось": 1,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the field `workspace.package.rust-version`",
+     "error: no matching package named `craft-tablet` found",
+     "required by package `anicraft v0.4.0 (/work/clone)`"
+    ]
+   }
+  },
+  "85856141f162": {
+   "дата": "2026-12-11T13:30:47-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.3,
+    "заменено номеров": 25,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 5,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "anicraft-xfl"
+    ],
+    "виды": {
+     "[E0432]": 1,
+     "[E0425]": 4
+    },
+    "примеры": [
+     "crates/xfl/src/import.rs: [E0432] unresolved import `craft_xfl::edges::Edge`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `collect_fill_segments` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `fill_region_loops` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `group_strokes` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `stroke_runs` in module `craft_xfl::edges`: not found in `craft_xfl::edges`"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.2,
+    "заменено номеров": 25,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "egui_kittest",
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla",
+     "kurbo",
+     "linesweeper",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 3,
+    "поднялось": 3,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 5,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "anicraft-xfl"
+    ],
+    "виды": {
+     "[E0432]": 1,
+     "[E0425]": 4
+    },
+    "примеры": [
+     "crates/xfl/src/import.rs: [E0432] unresolved import `craft_xfl::edges::Edge`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `collect_fill_segments` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `fill_region_loops` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `group_strokes` in module `craft_xfl::edges`: not found in `craft_xfl::edges`",
+     "crates/xfl/src/import.rs: [E0425] cannot find function `stroke_runs` in module `craft_xfl::edges`: not found in `craft_xfl::edges`"
+    ],
+    "иначе": []
+   }
+  },
+  "92d392cff132": {
+   "дата": "2026-10-27T09:21:01-04:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 34,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the field `workspace.package.rust-version`",
+     "error: no matching package named `craft-automation` found",
+     "required by package `anicraft v0.4.0 (/work/clone)`"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 34,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "egui_demo_lib",
+     "egui_extras",
+     "egui_inspection",
+     "egui_kittest",
+     "egui_system_font_provider",
+     "hayro",
+     "hayro-cmap",
+     "hayro-interpret",
+     "hayro-jbig2",
+     "hayro-postscript",
+     "hayro-syntax",
+     "krilla"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 1,
+    "поднялось": 1,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the field `workspace.package.rust-version`",
+     "error: no matching package named `craft-automation` found",
+     "required by package `anicraft v0.4.0 (/work/clone)`"
+    ]
+   }
+  }
+ }
+}
