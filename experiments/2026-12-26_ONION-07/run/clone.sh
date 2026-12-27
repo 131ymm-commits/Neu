@@ -5,5 +5,5 @@ OUT=$(realpath "$1"); W="$RUNNER_TEMP/work"; mkdir -p "$W"; find "$OUT" -mindept
 sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL || true
 sudo fallocate -l 16G /swap16 && sudo chmod 600 /swap16 && sudo mkswap -q /swap16 && sudo swapon /swap16 || true
 echo "клон $2, сценарии: коммит $(git rev-parse HEAD)"; df -h "$W" | tail -1
-code=0; docker run --rm -e CLONE="$2" -e LIMIT="${LIMIT:-315}" -e MODE="${MODE:-matrix}" -e PART="${PART:-1/1}" -v "$W:/work" -v "$OUT:/out" -v "$PWD/experiments/2026-12-26_ONION-07/run:/proba:ro" ubuntu:24.04 bash /proba/inside.sh || code=$?
+code=0; docker run --rm -e CLONE="$2" -e LIMIT="${LIMIT:-315}" -e MODE="${MODE:-matrix}" -e PART="${PART:-1/1}" -e CARGO_BUILD_JOBS="${JOBS:-4}" -v "$W:/work" -v "$OUT:/out" -v "$PWD/experiments/2026-12-26_ONION-07/run:/proba:ro" ubuntu:24.04 bash /proba/inside.sh || code=$?
 sudo chown -R "$(id -u):$(id -g)" "$OUT"; df -h "$W" | tail -1; echo "код $code"
