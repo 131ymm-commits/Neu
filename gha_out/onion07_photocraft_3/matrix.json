@@ -1,0 +1,461 @@
+{
+ "клон": "photocraft",
+ "снимок": "be38fb56c6acc64c2edc3b7a7358e1c05173b394",
+ "часть": "3/3",
+ "хранилища издателя": {
+  "craft-libs": [
+   "bcdf58ee9658"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "winprint.rs": [
+   "bedb1ab87a04"
+  ],
+  "egui": [
+   "3825167ffcd8"
+  ],
+  "harfbuzz": [
+   "cc507829e86a"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [],
+ "ставит себе": [
+  "sudo apt-get install -y -qq clang lld llvm cmake nasm ninja-build"
+ ],
+ "своя ревизия": "bcdf58ee9658",
+ "минут всего": 8.8,
+ "как опубликован": {
+  "код": 0,
+  "минут": 4.8,
+  "заменено номеров": 0,
+  "ошибки сочтены все": true,
+  "ревизий craft-libs в сборке": 1,
+  "ошибок в клоне": 0,
+  "файлов клона с ошибкой": 0,
+  "ошибок в библиотеке": 0,
+  "пакеты с ошибкой": [],
+  "виды": {},
+  "примеры": [],
+  "иначе": [
+   "help: consider removing the workspace dependency `arc-swap`",
+   "help: consider removing the workspace dependency `craft-heif`",
+   "help: Check that the patched package version and available features are compatible",
+   "help: consider removing the dependency on `photocraft-ui-egui`",
+   "help: consider removing the dependency on `flate2`"
+  ]
+ },
+ "не нашлись ревизии": [],
+ "ревизии": {
+  "bcdf58ee9658": {
+   "дата": "2026-12-25T14:35:25+00:00",
+   "номера": {
+    "код": 0,
+    "минут": 0.0,
+    "заменено номеров": 0,
+    "ошибки сочтены все": true,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `arc-swap`",
+     "help: consider removing the workspace dependency `craft-heif`",
+     "help: Check that the patched package version and available features are compatible",
+     "help: consider removing the dependency on `photocraft-ui-egui`",
+     "help: consider removing the dependency on `flate2`"
+    ]
+   },
+   "полный слой": {
+    "код": 0,
+    "минут": 1.8,
+    "заменено номеров": 0,
+    "ошибки сочтены все": true,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 9,
+    "поднялось": 8,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `arc-swap`",
+     "help: consider removing the workspace dependency `craft-heif`",
+     "help: Check that the patched package version and available features are compatible",
+     "help: consider removing the dependency on `photocraft-ui-egui`",
+     "help: consider removing the dependency on `flate2`"
+    ]
+   }
+  },
+  "504a120487ea": {
+   "дата": "2026-12-25T18:06:55+01:00",
+   "номера": {
+    "код": 0,
+    "минут": 1.9,
+    "заменено номеров": 50,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `arc-swap`",
+     "help: consider removing the workspace dependency `craft-heif`",
+     "help: Check that the patched package version and available features are compatible",
+     "help: consider removing the dependency on `photocraft-ui-egui`",
+     "help: consider removing the dependency on `flate2`"
+    ]
+   }
+  },
+  "d5d340ef93f4": {
+   "дата": "2026-12-23T17:00:59-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 50,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `arc-swap`",
+     "help: consider removing the workspace dependency `craft-heif`",
+     "error: no matching package named `craft-haptics` found",
+     "required by package `photocraft-ui-egui v0.24.6 (/work/clone/crates/ui-egui)`"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 50,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 7,
+    "поднялось": 7,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `arc-swap`",
+     "help: consider removing the workspace dependency `craft-heif`",
+     "error: no matching package named `craft-haptics` found",
+     "required by package `photocraft-ui-egui v0.24.6 (/work/clone/crates/ui-egui)`"
+    ]
+   }
+  },
+  "d4d1ef768747": {
+   "дата": "2026-12-20T19:00:14+01:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 64,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `arc-swap`",
+     "help: consider removing the workspace dependency `craft-heif`",
+     "error: no matching package named `craft-haptics` found",
+     "required by package `photocraft-ui-egui v0.24.6 (/work/clone/crates/ui-egui)`"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 64,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 7,
+    "поднялось": 7,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `arc-swap`",
+     "help: consider removing the workspace dependency `craft-heif`",
+     "error: no matching package named `craft-haptics` found",
+     "required by package `photocraft-ui-egui v0.24.6 (/work/clone/crates/ui-egui)`"
+    ]
+   }
+  },
+  "d5f41a7f3e67": {
+   "дата": "2026-12-18T13:19:16-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 64,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `arc-swap`",
+     "help: consider removing the workspace dependency `craft-heif`",
+     "error: no matching package named `craft-haptics` found",
+     "required by package `photocraft-ui-egui v0.24.6 (/work/clone/crates/ui-egui)`"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 64,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 7,
+    "поднялось": 7,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `arc-swap`",
+     "help: consider removing the workspace dependency `craft-heif`",
+     "error: no matching package named `craft-haptics` found",
+     "required by package `photocraft-ui-egui v0.24.6 (/work/clone/crates/ui-egui)`"
+    ]
+   }
+  },
+  "169291006561": {
+   "дата": "2026-12-16T16:24:16+00:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 64,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `arc-swap`",
+     "help: consider removing the workspace dependency `craft-heif`",
+     "error: no matching package named `craft-haptics` found",
+     "required by package `photocraft-ui-egui v0.24.6 (/work/clone/crates/ui-egui)`"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 64,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 5,
+    "поднялось": 5,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `arc-swap`",
+     "help: consider removing the workspace dependency `craft-heif`",
+     "error: no matching package named `craft-haptics` found",
+     "required by package `photocraft-ui-egui v0.24.6 (/work/clone/crates/ui-egui)`"
+    ]
+   }
+  },
+  "c09cc994ba80": {
+   "дата": "2026-12-15T14:56:14-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 64,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `arc-swap`",
+     "help: consider removing the workspace dependency `craft-heif`",
+     "error: no matching package named `craft-haptics` found",
+     "required by package `photocraft-ui-egui v0.24.6 (/work/clone/crates/ui-egui)`"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 64,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 5,
+    "поднялось": 5,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `arc-swap`",
+     "help: consider removing the workspace dependency `craft-heif`",
+     "error: no matching package named `craft-haptics` found",
+     "required by package `photocraft-ui-egui v0.24.6 (/work/clone/crates/ui-egui)`"
+    ]
+   }
+  },
+  "c7f3ca30aba6": {
+   "дата": "2026-12-11T13:30:48-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 65,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `arc-swap`",
+     "help: consider removing the workspace dependency `craft-heif`",
+     "error: no matching package named `craft-haptics` found",
+     "required by package `photocraft-ui-egui v0.24.6 (/work/clone/crates/ui-egui)`"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 65,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 2,
+    "поднялось": 2,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `arc-swap`",
+     "help: consider removing the workspace dependency `craft-heif`",
+     "error: no matching package named `craft-haptics` found",
+     "required by package `photocraft-ui-egui v0.24.6 (/work/clone/crates/ui-egui)`"
+    ]
+   }
+  },
+  "8945bdb09b36": {
+   "дата": "2026-11-29T13:42:26-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 65,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `arc-swap`",
+     "help: consider removing the workspace dependency `craft-heif`",
+     "error: no matching package named `craft-haptics` found",
+     "required by package `photocraft-ui-egui v0.24.6 (/work/clone/crates/ui-egui)`"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 65,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 2,
+    "поднялось": 2,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `arc-swap`",
+     "help: consider removing the workspace dependency `craft-heif`",
+     "error: no matching package named `craft-haptics` found",
+     "required by package `photocraft-ui-egui v0.24.6 (/work/clone/crates/ui-egui)`"
+    ]
+   }
+  }
+ }
+}
