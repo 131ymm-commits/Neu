@@ -1,0 +1,768 @@
+{
+ "клон": "pdfcraft",
+ "снимок": "aa269c3acab410684735bd6d81dcf88e98d7dd8c",
+ "часть": "2/2",
+ "хранилища издателя": {
+  "craft-libs": [
+   "7c33613bb368",
+   "8945bdb09b36"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "winprint.rs": [
+   "5f80b9baf6b5",
+   "64e7afd4d148",
+   "96e4a323c546"
+  ],
+  "egui": [
+   "c4550042e06a"
+  ],
+  "winit": [
+   "3fd7ae64762f"
+  ]
+ },
+ "записано без rev": [
+  "repository = \"https://github.com/storytold/pdfcraft\""
+ ],
+ "ставит себе": [],
+ "своя ревизия": "7c33613bb368",
+ "минут всего": 21.0,
+ "как опубликован": {
+  "код": 0,
+  "минут": 4.3,
+  "заменено номеров": 0,
+  "ошибки сочтены все": true,
+  "ревизий craft-libs в сборке": 2,
+  "ошибок в клоне": 0,
+  "файлов клона с ошибкой": 0,
+  "ошибок в библиотеке": 0,
+  "пакеты с ошибкой": [],
+  "виды": {},
+  "примеры": [],
+  "иначе": [
+   "help: consider removing the workspace dependency `craft-drawingml`",
+   "help: consider removing the workspace dependency `craft-opc`",
+   "help: consider removing the workspace dependency `fax`",
+   "help: consider removing the workspace dependency `hayro-jbig2`",
+   "help: consider removing the workspace dependency `pdfcraft-prc`",
+   "help: Check that the patched package version and available features are compatible",
+   "help: consider removing the dependency on `pdfcraft-platform`",
+   "help: consider removing the dependency on `pdfcraft-ocr`"
+  ]
+ },
+ "не нашлись ревизии": [],
+ "ревизии": {
+  "7c33613bb368": {
+   "дата": "2026-12-23T20:19:03-05:00",
+   "номера": {
+    "код": 0,
+    "минут": 0.2,
+    "заменено номеров": 2,
+    "ошибки сочтены все": true,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-drawingml`",
+     "help: consider removing the workspace dependency `craft-opc`",
+     "help: consider removing the workspace dependency `fax`",
+     "help: consider removing the workspace dependency `hayro-jbig2`",
+     "help: consider removing the workspace dependency `pdfcraft-prc`",
+     "help: Check that the patched package version and available features are compatible",
+     "help: consider removing the dependency on `pdfcraft-platform`",
+     "help: consider removing the dependency on `pdfcraft-ocr`"
+    ]
+   },
+   "полный слой": {
+    "код": 0,
+    "минут": 2.0,
+    "заменено номеров": 2,
+    "ошибки сочтены все": true,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 27,
+    "поднялось": 27,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-drawingml`",
+     "help: consider removing the workspace dependency `craft-opc`",
+     "help: consider removing the workspace dependency `fax`",
+     "help: consider removing the workspace dependency `hayro-jbig2`",
+     "help: consider removing the workspace dependency `pdfcraft-prc`",
+     "help: Check that the patched package version and available features are compatible",
+     "help: consider removing the dependency on `pdfcraft-platform`",
+     "help: consider removing the dependency on `pdfcraft-ocr`"
+    ]
+   }
+  },
+  "d22350d16a2f": {
+   "дата": "2026-12-25T20:45:23-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.2,
+    "заменено номеров": 63,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-drawingml`",
+     "help: consider removing the workspace dependency `craft-opc`",
+     "help: consider removing the workspace dependency `fax`",
+     "help: consider removing the workspace dependency `hayro-jbig2`",
+     "help: consider removing the workspace dependency `pdfcraft-prc`",
+     "error: failed to select a version for `rsa`.",
+     "failed to select a version for `rsa` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 63,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "simplecss",
+     "skrifa",
+     "usvg"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 31,
+    "поднялось": 31,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-drawingml`",
+     "help: consider removing the workspace dependency `craft-opc`",
+     "help: consider removing the workspace dependency `fax`",
+     "help: consider removing the workspace dependency `hayro-jbig2`",
+     "help: consider removing the workspace dependency `pdfcraft-prc`",
+     "error: failed to select a version for `rsa`.",
+     "failed to select a version for `rsa` which could resolve this conflict"
+    ]
+   }
+  },
+  "bcdf58ee9658": {
+   "дата": "2026-12-25T14:35:25+00:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 63,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-drawingml`",
+     "help: consider removing the workspace dependency `craft-opc`",
+     "help: consider removing the workspace dependency `fax`",
+     "help: consider removing the workspace dependency `hayro-jbig2`",
+     "help: consider removing the workspace dependency `pdfcraft-prc`",
+     "error: failed to select a version for `rsa`.",
+     "failed to select a version for `rsa` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 63,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 31,
+    "поднялось": 31,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-drawingml`",
+     "help: consider removing the workspace dependency `craft-opc`",
+     "help: consider removing the workspace dependency `fax`",
+     "help: consider removing the workspace dependency `hayro-jbig2`",
+     "help: consider removing the workspace dependency `pdfcraft-prc`",
+     "error: failed to select a version for `rsa`.",
+     "failed to select a version for `rsa` which could resolve this conflict"
+    ]
+   }
+  },
+  "d5d340ef93f4": {
+   "дата": "2026-12-23T17:00:59-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 63,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-drawingml`",
+     "help: consider removing the workspace dependency `craft-opc`",
+     "help: consider removing the workspace dependency `fax`",
+     "help: consider removing the workspace dependency `hayro-jbig2`",
+     "help: consider removing the workspace dependency `pdfcraft-prc`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.9,
+    "заменено номеров": 63,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 29,
+    "поднялось": 29,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 1,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "pdfcraft-render"
+    ],
+    "виды": {
+     "[E0004]": 1
+    },
+    "примеры": [
+     "crates/render/src/raster.rs: [E0004] non-exhaustive patterns: `ExtendedWarning::IccProfileFallback(_)` not covered: pattern `ExtendedWarning::IccProfileFallback(_)` not covered"
+    ],
+    "иначе": []
+   }
+  },
+  "5383656fad25": {
+   "дата": "2026-12-22T14:38:12-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 63,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-drawingml`",
+     "help: consider removing the workspace dependency `craft-opc`",
+     "help: consider removing the workspace dependency `fax`",
+     "help: consider removing the workspace dependency `hayro-jbig2`",
+     "help: consider removing the workspace dependency `pdfcraft-prc`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.7,
+    "заменено номеров": 63,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 28,
+    "поднялось": 28,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 1,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "pdfcraft-render"
+    ],
+    "виды": {
+     "[E0004]": 1
+    },
+    "примеры": [
+     "crates/render/src/raster.rs: [E0004] non-exhaustive patterns: `ExtendedWarning::IccProfileFallback(_)` not covered: pattern `ExtendedWarning::IccProfileFallback(_)` not covered"
+    ],
+    "иначе": []
+   }
+  },
+  "48083dd36e06": {
+   "дата": "2026-12-20T03:10:47+00:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 63,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-drawingml`",
+     "help: consider removing the workspace dependency `craft-opc`",
+     "help: consider removing the workspace dependency `fax`",
+     "help: consider removing the workspace dependency `hayro-jbig2`",
+     "help: consider removing the workspace dependency `pdfcraft-prc`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.7,
+    "заменено номеров": 63,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 28,
+    "поднялось": 28,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 1,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "pdfcraft-render"
+    ],
+    "виды": {
+     "[E0004]": 1
+    },
+    "примеры": [
+     "crates/render/src/raster.rs: [E0004] non-exhaustive patterns: `ExtendedWarning::IccProfileFallback(_)` not covered: pattern `ExtendedWarning::IccProfileFallback(_)` not covered"
+    ],
+    "иначе": []
+   }
+  },
+  "d5f41a7f3e67": {
+   "дата": "2026-12-18T13:19:16-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 63,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-drawingml`",
+     "help: consider removing the workspace dependency `craft-opc`",
+     "help: consider removing the workspace dependency `fax`",
+     "help: consider removing the workspace dependency `hayro-jbig2`",
+     "help: consider removing the workspace dependency `pdfcraft-prc`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.7,
+    "заменено номеров": 63,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 28,
+    "поднялось": 28,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 1,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "pdfcraft-render"
+    ],
+    "виды": {
+     "[E0004]": 1
+    },
+    "примеры": [
+     "crates/render/src/raster.rs: [E0004] non-exhaustive patterns: `ExtendedWarning::IccProfileFallback(_)` not covered: pattern `ExtendedWarning::IccProfileFallback(_)` not covered"
+    ],
+    "иначе": []
+   }
+  },
+  "ef61dfcc7755": {
+   "дата": "2026-12-17T10:23:03-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.1,
+    "заменено номеров": 63,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-drawingml`",
+     "help: consider removing the workspace dependency `craft-opc`",
+     "help: consider removing the workspace dependency `fax`",
+     "help: consider removing the workspace dependency `hayro-jbig2`",
+     "help: consider removing the workspace dependency `pdfcraft-prc`",
+     "error: failed to select a version for `unicode-normalization`.",
+     "failed to select a version for `unicode-normalization` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 2.0,
+    "заменено номеров": 63,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 28,
+    "поднялось": 28,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 2,
+    "файлов клона с ошибкой": 2,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "pdfcraft-automation",
+     "pdfcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0063]": 2
+    },
+    "примеры": [
+     "crates/automation/src/printing.rs: [E0063] missing field `windows_route` in initializer of `craft::craft_print::Job`: missing `windows_route`",
+     "crates/ui-egui/src/workflows/print_ui/draft.rs: [E0063] missing field `windows_route` in initializer of `craft::craft_print::Job`: missing `windows_route`"
+    ],
+    "иначе": []
+   }
+  },
+  "d525cf04982a": {
+   "дата": "2026-12-16T16:04:52+00:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 63,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-drawingml`",
+     "help: consider removing the workspace dependency `craft-opc`",
+     "help: consider removing the workspace dependency `fax`",
+     "help: consider removing the workspace dependency `hayro-jbig2`",
+     "help: consider removing the workspace dependency `pdfcraft-prc`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 1.2,
+    "заменено номеров": 63,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 28,
+    "поднялось": 28,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 2,
+    "файлов клона с ошибкой": 2,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "pdfcraft-automation",
+     "pdfcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0063]": 2
+    },
+    "примеры": [
+     "crates/automation/src/printing.rs: [E0063] missing field `windows_route` in initializer of `craft::craft_print::Job`: missing `windows_route`",
+     "crates/ui-egui/src/workflows/print_ui/draft.rs: [E0063] missing field `windows_route` in initializer of `craft::craft_print::Job`: missing `windows_route`"
+    ],
+    "иначе": []
+   }
+  },
+  "c09cc994ba80": {
+   "дата": "2026-12-15T14:56:14-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.0,
+    "заменено номеров": 63,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 2,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `craft-drawingml`",
+     "help: consider removing the workspace dependency `craft-opc`",
+     "help: consider removing the workspace dependency `fax`",
+     "help: consider removing the workspace dependency `hayro-jbig2`",
+     "help: consider removing the workspace dependency `pdfcraft-prc`",
+     "error: failed to select a version for `zip`.",
+     "failed to select a version for `zip` which could resolve this conflict"
+    ]
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 1.1,
+    "заменено номеров": 63,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 28,
+    "поднялось": 28,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 2,
+    "файлов клона с ошибкой": 2,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "pdfcraft-automation",
+     "pdfcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0063]": 2
+    },
+    "примеры": [
+     "crates/automation/src/printing.rs: [E0063] missing field `windows_route` in initializer of `craft::craft_print::Job`: missing `windows_route`",
+     "crates/ui-egui/src/workflows/print_ui/draft.rs: [E0063] missing field `windows_route` in initializer of `craft::craft_print::Job`: missing `windows_route`"
+    ],
+    "иначе": []
+   }
+  },
+  "ab3f6a7693b1": {
+   "дата": "2026-12-11T17:12:46-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 1.1,
+    "заменено номеров": 63,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 2,
+    "файлов клона с ошибкой": 2,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "pdfcraft-automation",
+     "pdfcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0063]": 2
+    },
+    "примеры": [
+     "crates/automation/src/printing.rs: [E0063] missing field `windows_route` in initializer of `craft::craft_print::Job`: missing `windows_route`",
+     "crates/ui-egui/src/workflows/print_ui/draft.rs: [E0063] missing field `windows_route` in initializer of `craft::craft_print::Job`: missing `windows_route`"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 1.0,
+    "заменено номеров": 63,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 27,
+    "поднялось": 27,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 2,
+    "файлов клона с ошибкой": 2,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "pdfcraft-automation",
+     "pdfcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0063]": 2
+    },
+    "примеры": [
+     "crates/automation/src/printing.rs: [E0063] missing field `windows_route` in initializer of `craft::craft_print::Job`: missing `windows_route`",
+     "crates/ui-egui/src/workflows/print_ui/draft.rs: [E0063] missing field `windows_route` in initializer of `craft::craft_print::Job`: missing `windows_route`"
+    ],
+    "иначе": []
+   }
+  },
+  "85856141f162": {
+   "дата": "2026-12-11T13:30:47-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 1.1,
+    "заменено номеров": 63,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 2,
+    "файлов клона с ошибкой": 2,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "pdfcraft-automation",
+     "pdfcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0063]": 2
+    },
+    "примеры": [
+     "crates/automation/src/printing.rs: [E0063] missing field `windows_route` in initializer of `craft::craft_print::Job`: missing `windows_route`",
+     "crates/ui-egui/src/workflows/print_ui/draft.rs: [E0063] missing field `windows_route` in initializer of `craft::craft_print::Job`: missing `windows_route`"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 1.0,
+    "заменено номеров": 63,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 27,
+    "поднялось": 27,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 2,
+    "файлов клона с ошибкой": 2,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "pdfcraft-automation",
+     "pdfcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0063]": 2
+    },
+    "примеры": [
+     "crates/automation/src/printing.rs: [E0063] missing field `windows_route` in initializer of `craft::craft_print::Job`: missing `windows_route`",
+     "crates/ui-egui/src/workflows/print_ui/draft.rs: [E0063] missing field `windows_route` in initializer of `craft::craft_print::Job`: missing `windows_route`"
+    ],
+    "иначе": []
+   }
+  },
+  "8945bdb09b36": {
+   "дата": "2026-11-29T13:42:26-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 1.2,
+    "заменено номеров": 62,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 36,
+    "файлов клона с ошибкой": 17,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "pdfcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0061]": 1,
+     "[E0560]": 5,
+     "[E0432]": 12,
+     "[E0599]": 10,
+     "[E0050]": 8
+    },
+    "примеры": [
+     "crates/ui-egui/src/app/settings.rs: [E0061] this function takes 2 arguments but 3 arguments were supplied",
+     "crates/ui-egui/src/app/settings.rs: [E0560] struct `LegacyFile<_>` has no field named `paths`: unknown field",
+     "crates/ui-egui/src/app/settings.rs: [E0560] struct `LegacyFile<PdfCraftSettings>` has no field named `paths`: unknown field",
+     "crates/ui-egui/src/app/settings.rs: [E0432] unresolved import `craft::settings::migrate::LegacyInput`",
+     "crates/ui-egui/src/canvas.rs: [E0599] no method named `pixel_aligned_pages` found for struct `PageView<'a>` in the current scope: method not found in `PageView<'_>`",
+     "crates/ui-egui/src/chrome/doc_tabs.rs: [E0599] no method named `wheel_browse` found for struct `TabStrip<'a, K>` in the current scope: method not found in `TabStrip<'_, _>`"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 1.0,
+    "заменено номеров": 62,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 26,
+    "поднялось": 26,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 36,
+    "файлов клона с ошибкой": 17,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "pdfcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0061]": 1,
+     "[E0560]": 5,
+     "[E0432]": 12,
+     "[E0599]": 10,
+     "[E0050]": 8
+    },
+    "примеры": [
+     "crates/ui-egui/src/app/settings.rs: [E0061] this function takes 2 arguments but 3 arguments were supplied",
+     "crates/ui-egui/src/app/settings.rs: [E0560] struct `LegacyFile<_>` has no field named `paths`: unknown field",
+     "crates/ui-egui/src/app/settings.rs: [E0560] struct `LegacyFile<PdfCraftSettings>` has no field named `paths`: unknown field",
+     "crates/ui-egui/src/app/settings.rs: [E0432] unresolved import `craft::settings::migrate::LegacyInput`",
+     "crates/ui-egui/src/canvas.rs: [E0599] no method named `pixel_aligned_pages` found for struct `PageView<'a>` in the current scope: method not found in `PageView<'_>`",
+     "crates/ui-egui/src/chrome/doc_tabs.rs: [E0599] no method named `wheel_browse` found for struct `TabStrip<'a, K>` in the current scope: method not found in `TabStrip<'_, _>`"
+    ],
+    "иначе": []
+   }
+  }
+ }
+}
