@@ -28,5 +28,100 @@
  ],
  "ставит себе": [],
  "своя ревизия": "a754ce614e68",
- "минут всего": 0.1
+ "минут всего": 0.6,
+ "в самой библиотеке": {
+  "craft-pdf 92d392cff132": [
+   "craft (местный)",
+   "craft-file-import (местный)",
+   "craft-plate-test (местный)",
+   "craft-prepress (местный)",
+   "craft-print (местный)",
+   "craft-ui-patterns (местный)",
+   "vectorcraft-pdf (storytold/vectorcraft)"
+  ]
+ },
+ "как опубликован": {},
+ "код": 0,
+ "на свежей, полный слой": {
+  "craft-aaf a754ce614e68": [
+   "filmcraft-interchange (storytold/filmcraft)"
+  ],
+  "craft-audio a754ce614e68": [
+   "filmcraft-codecs (storytold/filmcraft)",
+   "filmcraft-interchange (storytold/filmcraft)",
+   "filmcraft-media (storytold/filmcraft)"
+  ],
+  "craft-cfb a754ce614e68": [
+   "filmcraft-cfb (storytold/filmcraft)"
+  ],
+  "craft-cms a754ce614e68": [
+   "filmcraft-media (storytold/filmcraft)"
+  ],
+  "craft-color a754ce614e68": [
+   "filmcraft-color (storytold/filmcraft)"
+  ],
+  "craft-color-transform a754ce614e68": [
+   "filmcraft-color (storytold/filmcraft)"
+  ],
+  "craft-doc a754ce614e68": [
+   "filmcraft-media (storytold/filmcraft)"
+  ],
+  "craft-dpx a754ce614e68": [
+   "filmcraft-media (storytold/filmcraft)"
+  ],
+  "craft-exr a754ce614e68": [
+   "filmcraft-media (storytold/filmcraft)"
+  ],
+  "craft-hdr a754ce614e68": [
+   "filmcraft-media (storytold/filmcraft)"
+  ],
+  "craft-image-codecs a754ce614e68": [
+   "filmcraft-media (storytold/filmcraft)"
+  ],
+  "craft-jpeg a754ce614e68": [
+   "filmcraft-codecs (storytold/filmcraft)"
+  ],
+  "craft-media a754ce614e68": [
+   "filmcraft-bitstream (storytold/filmcraft)",
+   "filmcraft-codecs (storytold/filmcraft)",
+   "filmcraft-isobmff (storytold/filmcraft)",
+   "filmcraft-matroska (storytold/filmcraft)",
+   "filmcraft-media (storytold/filmcraft)"
+  ],
+  "craft-media-source a754ce614e68": [
+   "filmcraft-media (storytold/filmcraft)"
+  ],
+  "craft-prproj a754ce614e68": [
+   "filmcraft-interchange (storytold/filmcraft)"
+  ],
+  "craft-psd a754ce614e68": [
+   "filmcraft-media (storytold/filmcraft)"
+  ],
+  "craft-raw a754ce614e68": [
+   "filmcraft-dng (storytold/filmcraft)"
+  ],
+  "craft-sniff a754ce614e68": [
+   "filmcraft-media (storytold/filmcraft)"
+  ],
+  "craft-tga a754ce614e68": [
+   "filmcraft-media (storytold/filmcraft)"
+  ],
+  "craft-tiff a754ce614e68": [
+   "filmcraft-dng (storytold/filmcraft)",
+   "filmcraft-media (storytold/filmcraft)"
+  ],
+  "craft-time a754ce614e68": [
+   "filmcraft-time (storytold/filmcraft)"
+  ],
+  "craft-timeline a754ce614e68": [
+   "filmcraft-interchange (storytold/filmcraft)",
+   "filmcraft-time (storytold/filmcraft)"
+  ],
+  "craft-video a754ce614e68": [
+   "filmcraft-codecs (storytold/filmcraft)"
+  ],
+  "craft-y4m a754ce614e68": [
+   "filmcraft-codecs (storytold/filmcraft)"
+  ]
+ }
 }
