@@ -1,0 +1,811 @@
+{
+ "клон": "wordcraft",
+ "снимок": "f3e32b1f76a3f0606573ca073c2db9901dae1611",
+ "часть": "2/2",
+ "хранилища издателя": {
+  "craft-libs": [
+   "c09cc994ba80"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "winprint.rs": [
+   "74f630be45b7",
+   "ec99944368d2"
+  ],
+  "egui": [
+   "dab3e05b3ee4"
+  ],
+  "harfbuzz": [
+   "f32ed1e548ea"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [
+  "repository = \"https://github.com/storytold/wordcraft\""
+ ],
+ "ставит себе": [
+  "run: sudo apt-get update && sudo apt-get install -y pkg-config libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgtk-3-dev libfontconfig1-dev libfreetype-dev"
+ ],
+ "своя ревизия": "c09cc994ba80",
+ "минут всего": 42.4,
+ "как опубликован": {
+  "код": 0,
+  "минут": 6.3,
+  "заменено номеров": 0,
+  "ошибки сочтены все": true,
+  "ревизий craft-libs в сборке": 1,
+  "ошибок в клоне": 0,
+  "файлов клона с ошибкой": 0,
+  "ошибок в библиотеке": 0,
+  "пакеты с ошибкой": [],
+  "виды": {},
+  "примеры": [],
+  "иначе": [
+   "help: consider removing the workspace dependency `aes`",
+   "help: consider removing the workspace dependency `hmac`",
+   "help: consider removing the workspace dependency `miniz_oxide`",
+   "help: consider removing the workspace dependency `sha1`",
+   "help: consider removing the workspace dependency `sha2`",
+   "help: consider removing the field `workspace.package.rust-version`",
+   "help: consider removing the field `workspace.package.repository`",
+   "help: Check that the patched package version and available features are compatible"
+  ]
+ },
+ "не нашлись ревизии": [],
+ "ревизии": {
+  "c09cc994ba80": {
+   "дата": "2026-12-15T14:56:14-08:00",
+   "номера": {
+    "код": 0,
+    "минут": 0.9,
+    "заменено номеров": 14,
+    "ошибки сочтены все": true,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `aes`",
+     "help: consider removing the workspace dependency `hmac`",
+     "help: consider removing the workspace dependency `miniz_oxide`",
+     "help: consider removing the workspace dependency `sha1`",
+     "help: consider removing the workspace dependency `sha2`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "help: Check that the patched package version and available features are compatible"
+    ]
+   },
+   "полный слой": {
+    "код": 0,
+    "минут": 1.9,
+    "заменено номеров": 14,
+    "ошибки сочтены все": true,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 16,
+    "поднялось": 16,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `aes`",
+     "help: consider removing the workspace dependency `hmac`",
+     "help: consider removing the workspace dependency `miniz_oxide`",
+     "help: consider removing the workspace dependency `sha1`",
+     "help: consider removing the workspace dependency `sha2`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "help: Check that the patched package version and available features are compatible"
+    ]
+   }
+  },
+  "d22350d16a2f": {
+   "дата": "2026-12-25T20:45:23-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 2.7,
+    "заменено номеров": 57,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 18,
+    "файлов клона с ошибкой": 12,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "wordcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0615]": 3,
+     "[E0609]": 14,
+     "[E0308]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/app/command_board.rs: [E0615] attempted to take value of method `chord` on type `craft::craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/backstage.rs: [E0609] no field `on_strong` on type `TextColors`: unknown field",
+     "crates/ui-egui/src/canvas/balloons.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/comment_mark.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/equation_frame.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/hf_boundary.rs: [E0609] no field `solid` on type `AccentColors`: unknown field"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 3.3,
+    "заменено номеров": 57,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "simplecss",
+     "skrifa",
+     "usvg",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 21,
+    "поднялось": 21,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 18,
+    "файлов клона с ошибкой": 12,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "wordcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0615]": 3,
+     "[E0609]": 14,
+     "[E0308]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/app/command_board.rs: [E0615] attempted to take value of method `chord` on type `craft::craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/backstage.rs: [E0609] no field `on_strong` on type `TextColors`: unknown field",
+     "crates/ui-egui/src/canvas/balloons.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/comment_mark.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/equation_frame.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/hf_boundary.rs: [E0609] no field `solid` on type `AccentColors`: unknown field"
+    ],
+    "иначе": []
+   }
+  },
+  "bcdf58ee9658": {
+   "дата": "2026-12-25T14:35:25+00:00",
+   "номера": {
+    "код": 101,
+    "минут": 1.4,
+    "заменено номеров": 57,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 18,
+    "файлов клона с ошибкой": 12,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "wordcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0615]": 3,
+     "[E0609]": 14,
+     "[E0308]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/app/command_board.rs: [E0615] attempted to take value of method `chord` on type `craft::craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/backstage.rs: [E0609] no field `on_strong` on type `TextColors`: unknown field",
+     "crates/ui-egui/src/canvas/balloons.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/comment_mark.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/equation_frame.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/hf_boundary.rs: [E0609] no field `solid` on type `AccentColors`: unknown field"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 1.5,
+    "заменено номеров": 57,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 21,
+    "поднялось": 21,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 18,
+    "файлов клона с ошибкой": 12,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "wordcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0615]": 3,
+     "[E0609]": 14,
+     "[E0308]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/app/command_board.rs: [E0615] attempted to take value of method `chord` on type `craft::craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/backstage.rs: [E0609] no field `on_strong` on type `TextColors`: unknown field",
+     "crates/ui-egui/src/canvas/balloons.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/comment_mark.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/equation_frame.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/hf_boundary.rs: [E0609] no field `solid` on type `AccentColors`: unknown field"
+    ],
+    "иначе": []
+   }
+  },
+  "7c33613bb368": {
+   "дата": "2026-12-23T20:19:03-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 1.3,
+    "заменено номеров": 58,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 14,
+    "файлов клона с ошибкой": 7,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "wordcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0432]": 2,
+     "[E0061]": 1,
+     "[E0560]": 4,
+     "[E0609]": 2,
+     "[E0599]": 4,
+     "[E0433]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/a11y.rs: [E0432] unresolved import `craft::ui::contract::RunDirection`",
+     "crates/ui-egui/src/a11y.rs: [E0061] this method takes 4 arguments but 5 arguments were supplied",
+     "crates/ui-egui/src/app.rs: [E0432] unresolved import `craft::ui::runtime::cursor::WindowsTextCursor`",
+     "crates/ui-egui/src/app/frame.rs: [E0560] struct `RibbonOutput<std::string::String>` has no field named `row`: `RibbonOutput<_>` does not have this field",
+     "crates/ui-egui/src/app/frame.rs: [E0609] no field `row` on type `RibbonOutput<std::string::String>`: unknown field",
+     "crates/ui-egui/src/app/frame.rs: [E0609] no field `row` on type `&RibbonOutput<std::string::String>`: unknown field"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 1.4,
+    "заменено номеров": 58,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 15,
+    "поднялось": 15,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 14,
+    "файлов клона с ошибкой": 7,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "wordcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0432]": 2,
+     "[E0061]": 1,
+     "[E0560]": 4,
+     "[E0609]": 2,
+     "[E0599]": 4,
+     "[E0433]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/a11y.rs: [E0432] unresolved import `craft::ui::contract::RunDirection`",
+     "crates/ui-egui/src/a11y.rs: [E0061] this method takes 4 arguments but 5 arguments were supplied",
+     "crates/ui-egui/src/app.rs: [E0432] unresolved import `craft::ui::runtime::cursor::WindowsTextCursor`",
+     "crates/ui-egui/src/app/frame.rs: [E0560] struct `RibbonOutput<std::string::String>` has no field named `row`: `RibbonOutput<_>` does not have this field",
+     "crates/ui-egui/src/app/frame.rs: [E0609] no field `row` on type `RibbonOutput<std::string::String>`: unknown field",
+     "crates/ui-egui/src/app/frame.rs: [E0609] no field `row` on type `&RibbonOutput<std::string::String>`: unknown field"
+    ],
+    "иначе": []
+   }
+  },
+  "f21fef9a1a3d": {
+   "дата": "2026-12-22T18:48:04-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 1.4,
+    "заменено номеров": 57,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 18,
+    "файлов клона с ошибкой": 12,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "wordcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0615]": 3,
+     "[E0609]": 14,
+     "[E0308]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/app/command_board.rs: [E0615] attempted to take value of method `chord` on type `craft::craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/backstage.rs: [E0609] no field `on_strong` on type `TextColors`: unknown field",
+     "crates/ui-egui/src/canvas/balloons.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/comment_mark.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/equation_frame.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/hf_boundary.rs: [E0609] no field `solid` on type `AccentColors`: unknown field"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 1.5,
+    "заменено номеров": 57,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 16,
+    "поднялось": 16,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 18,
+    "файлов клона с ошибкой": 12,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "wordcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0615]": 3,
+     "[E0609]": 14,
+     "[E0308]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/app/command_board.rs: [E0615] attempted to take value of method `chord` on type `craft::craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/backstage.rs: [E0609] no field `on_strong` on type `TextColors`: unknown field",
+     "crates/ui-egui/src/canvas/balloons.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/comment_mark.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/equation_frame.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/hf_boundary.rs: [E0609] no field `solid` on type `AccentColors`: unknown field"
+    ],
+    "иначе": []
+   }
+  },
+  "d4d1ef768747": {
+   "дата": "2026-12-20T19:00:14+01:00",
+   "номера": {
+    "код": 101,
+    "минут": 1.4,
+    "заменено номеров": 57,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 18,
+    "файлов клона с ошибкой": 12,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "wordcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0615]": 3,
+     "[E0609]": 14,
+     "[E0308]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/app/command_board.rs: [E0615] attempted to take value of method `chord` on type `craft::craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/backstage.rs: [E0609] no field `on_strong` on type `TextColors`: unknown field",
+     "crates/ui-egui/src/canvas/balloons.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/comment_mark.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/equation_frame.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/hf_boundary.rs: [E0609] no field `solid` on type `AccentColors`: unknown field"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 1.5,
+    "заменено номеров": 57,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 16,
+    "поднялось": 16,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 18,
+    "файлов клона с ошибкой": 12,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "wordcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0615]": 3,
+     "[E0609]": 14,
+     "[E0308]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/app/command_board.rs: [E0615] attempted to take value of method `chord` on type `craft::craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/backstage.rs: [E0609] no field `on_strong` on type `TextColors`: unknown field",
+     "crates/ui-egui/src/canvas/balloons.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/comment_mark.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/equation_frame.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/hf_boundary.rs: [E0609] no field `solid` on type `AccentColors`: unknown field"
+    ],
+    "иначе": []
+   }
+  },
+  "90305da643fa": {
+   "дата": "2026-12-18T13:24:00-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 1.4,
+    "заменено номеров": 57,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 18,
+    "файлов клона с ошибкой": 12,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "wordcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0615]": 3,
+     "[E0609]": 14,
+     "[E0308]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/app/command_board.rs: [E0615] attempted to take value of method `chord` on type `craft::craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/backstage.rs: [E0609] no field `on_strong` on type `TextColors`: unknown field",
+     "crates/ui-egui/src/canvas/balloons.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/comment_mark.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/equation_frame.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/hf_boundary.rs: [E0609] no field `solid` on type `AccentColors`: unknown field"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 1.5,
+    "заменено номеров": 57,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 16,
+    "поднялось": 16,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 18,
+    "файлов клона с ошибкой": 12,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "wordcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0615]": 3,
+     "[E0609]": 14,
+     "[E0308]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/app/command_board.rs: [E0615] attempted to take value of method `chord` on type `craft::craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/backstage.rs: [E0609] no field `on_strong` on type `TextColors`: unknown field",
+     "crates/ui-egui/src/canvas/balloons.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/comment_mark.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/equation_frame.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/canvas/hf_boundary.rs: [E0609] no field `solid` on type `AccentColors`: unknown field"
+    ],
+    "иначе": []
+   }
+  },
+  "52b9746cbc2f": {
+   "дата": "2026-12-18T02:00:53-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 1.3,
+    "заменено номеров": 57,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 4,
+    "файлов клона с ошибкой": 3,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "wordcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0615]": 3,
+     "[E0308]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/app/command_board.rs: [E0615] attempted to take value of method `chord` on type `craft::craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/chrome/status_bar.rs: [E0308] mismatched types: expected `SliderFill`, found `bool`",
+     "crates/ui-egui/src/dialogs/customize_keyboard.rs: [E0615] attempted to take value of method `chord` on type `craft::craft_keymap::Trigger`: method, not a field"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 1.5,
+    "заменено номеров": 57,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 16,
+    "поднялось": 16,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 4,
+    "файлов клона с ошибкой": 3,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "wordcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0615]": 3,
+     "[E0308]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/app/command_board.rs: [E0615] attempted to take value of method `chord` on type `craft::craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/chrome/status_bar.rs: [E0308] mismatched types: expected `SliderFill`, found `bool`",
+     "crates/ui-egui/src/dialogs/customize_keyboard.rs: [E0615] attempted to take value of method `chord` on type `craft::craft_keymap::Trigger`: method, not a field"
+    ],
+    "иначе": []
+   }
+  },
+  "169291006561": {
+   "дата": "2026-12-16T16:24:16+00:00",
+   "номера": {
+    "код": 0,
+    "минут": 1.3,
+    "заменено номеров": 57,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `aes`",
+     "help: consider removing the workspace dependency `hmac`",
+     "help: consider removing the workspace dependency `miniz_oxide`",
+     "help: consider removing the workspace dependency `sha1`",
+     "help: consider removing the workspace dependency `sha2`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "help: Check that the patched package version and available features are compatible"
+    ]
+   }
+  },
+  "a754ce614e68": {
+   "дата": "2026-12-15T17:33:53+00:00",
+   "номера": {
+    "код": 0,
+    "минут": 1.3,
+    "заменено номеров": 57,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: consider removing the workspace dependency `aes`",
+     "help: consider removing the workspace dependency `hmac`",
+     "help: consider removing the workspace dependency `miniz_oxide`",
+     "help: consider removing the workspace dependency `sha1`",
+     "help: consider removing the workspace dependency `sha2`",
+     "help: consider removing the field `workspace.package.rust-version`",
+     "help: consider removing the field `workspace.package.repository`",
+     "help: Check that the patched package version and available features are compatible"
+    ]
+   }
+  },
+  "ab3f6a7693b1": {
+   "дата": "2026-12-11T17:12:46-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 1.3,
+    "заменено номеров": 58,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 5,
+    "файлов клона с ошибкой": 2,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "wordcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0560]": 3,
+     "[E0609]": 2
+    },
+    "примеры": [
+     "crates/ui-egui/src/app/frame.rs: [E0560] struct `RibbonOutput<std::string::String>` has no field named `row`: `RibbonOutput<_>` does not have this field",
+     "crates/ui-egui/src/app/frame.rs: [E0609] no field `row` on type `RibbonOutput<std::string::String>`: unknown field",
+     "crates/ui-egui/src/app/frame.rs: [E0609] no field `row` on type `&RibbonOutput<std::string::String>`: unknown field",
+     "crates/ui-egui/src/ribbon.rs: [E0560] struct `RibbonOutput<std::string::String>` has no field named `row`: `RibbonOutput<_>` does not have this field"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 1.4,
+    "заменено номеров": 58,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 16,
+    "поднялось": 16,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 5,
+    "файлов клона с ошибкой": 2,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "wordcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0560]": 3,
+     "[E0609]": 2
+    },
+    "примеры": [
+     "crates/ui-egui/src/app/frame.rs: [E0560] struct `RibbonOutput<std::string::String>` has no field named `row`: `RibbonOutput<_>` does not have this field",
+     "crates/ui-egui/src/app/frame.rs: [E0609] no field `row` on type `RibbonOutput<std::string::String>`: unknown field",
+     "crates/ui-egui/src/app/frame.rs: [E0609] no field `row` on type `&RibbonOutput<std::string::String>`: unknown field",
+     "crates/ui-egui/src/ribbon.rs: [E0560] struct `RibbonOutput<std::string::String>` has no field named `row`: `RibbonOutput<_>` does not have this field"
+    ],
+    "иначе": []
+   }
+  },
+  "85856141f162": {
+   "дата": "2026-12-11T13:30:47-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 1.3,
+    "заменено номеров": 58,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 7,
+    "файлов клона с ошибкой": 3,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "wordcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0432]": 1,
+     "[E0061]": 1,
+     "[E0560]": 3,
+     "[E0609]": 2
+    },
+    "примеры": [
+     "crates/ui-egui/src/a11y.rs: [E0432] unresolved import `craft::ui::contract::RunDirection`",
+     "crates/ui-egui/src/a11y.rs: [E0061] this method takes 4 arguments but 5 arguments were supplied",
+     "crates/ui-egui/src/app/frame.rs: [E0560] struct `RibbonOutput<std::string::String>` has no field named `row`: `RibbonOutput<_>` does not have this field",
+     "crates/ui-egui/src/app/frame.rs: [E0609] no field `row` on type `RibbonOutput<std::string::String>`: unknown field",
+     "crates/ui-egui/src/app/frame.rs: [E0609] no field `row` on type `&RibbonOutput<std::string::String>`: unknown field",
+     "crates/ui-egui/src/ribbon.rs: [E0560] struct `RibbonOutput<std::string::String>` has no field named `row`: `RibbonOutput<_>` does not have this field"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 1.4,
+    "заменено номеров": 58,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "skrifa",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 16,
+    "поднялось": 16,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 7,
+    "файлов клона с ошибкой": 3,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "wordcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0432]": 1,
+     "[E0061]": 1,
+     "[E0560]": 3,
+     "[E0609]": 2
+    },
+    "примеры": [
+     "crates/ui-egui/src/a11y.rs: [E0432] unresolved import `craft::ui::contract::RunDirection`",
+     "crates/ui-egui/src/a11y.rs: [E0061] this method takes 4 arguments but 5 arguments were supplied",
+     "crates/ui-egui/src/app/frame.rs: [E0560] struct `RibbonOutput<std::string::String>` has no field named `row`: `RibbonOutput<_>` does not have this field",
+     "crates/ui-egui/src/app/frame.rs: [E0609] no field `row` on type `RibbonOutput<std::string::String>`: unknown field",
+     "crates/ui-egui/src/app/frame.rs: [E0609] no field `row` on type `&RibbonOutput<std::string::String>`: unknown field",
+     "crates/ui-egui/src/ribbon.rs: [E0560] struct `RibbonOutput<std::string::String>` has no field named `row`: `RibbonOutput<_>` does not have this field"
+    ],
+    "иначе": []
+   }
+  },
+  "8945bdb09b36": {
+   "дата": "2026-11-29T13:42:26-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.8,
+    "заменено номеров": 58,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 1,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "wordcraft-docx"
+    ],
+    "виды": {
+     "[E0560]": 1
+    },
+    "примеры": [
+     "crates/docx/src/lib.rs: [E0560] struct `WriteOptions` has no field named `flatten_radio_controls`: `WriteOptions` does not have this field"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.9,
+    "заменено номеров": 58,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "kurbo",
+     "vello_common",
+     "vello_cpu"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 14,
+    "поднялось": 14,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 1,
+    "файлов клона с ошибкой": 1,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "wordcraft-docx"
+    ],
+    "виды": {
+     "[E0560]": 1
+    },
+    "примеры": [
+     "crates/docx/src/lib.rs: [E0560] struct `WriteOptions` has no field named `flatten_radio_controls`: `WriteOptions` does not have this field"
+    ],
+    "иначе": []
+   }
+  }
+ }
+}
