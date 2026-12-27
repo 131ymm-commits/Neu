@@ -1,0 +1,785 @@
+{
+ "клон": "materialcraft",
+ "снимок": "90845e4bcf67697fbc64daf4b9dc8d2371373ee8",
+ "часть": "2/2",
+ "хранилища издателя": {
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "craft-libs": [
+   "169291006561"
+  ],
+  "egui": [
+   "2bb73d8a200c"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [],
+ "ставит себе": [
+  "run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev"
+ ],
+ "своя ревизия": "169291006561",
+ "минут всего": 19.7,
+ "как опубликован": {
+  "код": 0,
+  "минут": 3.3,
+  "заменено номеров": 0,
+  "ошибки сочтены все": true,
+  "ревизий craft-libs в сборке": 1,
+  "ошибок в клоне": 0,
+  "файлов клона с ошибкой": 0,
+  "ошибок в библиотеке": 0,
+  "пакеты с ошибкой": [],
+  "виды": {},
+  "примеры": [],
+  "иначе": [
+   "help: Check that the patched package version and available features are compatible"
+  ]
+ },
+ "не нашлись ревизии": [],
+ "ревизии": {
+  "169291006561": {
+   "дата": "2026-12-16T16:24:16+00:00",
+   "номера": {
+    "код": 0,
+    "минут": 0.0,
+    "заменено номеров": 0,
+    "ошибки сочтены все": true,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: Check that the patched package version and available features are compatible"
+    ]
+   },
+   "полный слой": {
+    "код": 0,
+    "минут": 0.8,
+    "заменено номеров": 0,
+    "ошибки сочтены все": true,
+    "подмен добавлено": [
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 6,
+    "поднялось": 6,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: Check that the patched package version and available features are compatible"
+    ]
+   }
+  },
+  "d22350d16a2f": {
+   "дата": "2026-12-25T20:45:23-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 1.1,
+    "заменено номеров": 72,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 20,
+    "файлов клона с ошибкой": 12,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "materialcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0609]": 3,
+     "[E0615]": 5,
+     "[E0599]": 7,
+     "[E0308]": 1,
+     "[E0432]": 1,
+     "[E0433]": 2,
+     "[E0425]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/data_colors.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/explorer.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/explorer/context_menu.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/graph/graph_header_segment.rs: [E0609] no field `outline` on type `LineColors`: unknown field",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Red` found for enum `ChannelColor` in the current scope: variant, associated function, or constant not ",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Green` found for enum `ChannelColor` in the current scope: variant, associated function, or constant no"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 1.8,
+    "заменено номеров": 72,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "simplecss",
+     "skrifa",
+     "usvg"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 10,
+    "поднялось": 10,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 20,
+    "файлов клона с ошибкой": 12,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "materialcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0609]": 3,
+     "[E0615]": 5,
+     "[E0599]": 7,
+     "[E0308]": 1,
+     "[E0432]": 1,
+     "[E0433]": 2,
+     "[E0425]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/data_colors.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/explorer.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/explorer/context_menu.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/graph/graph_header_segment.rs: [E0609] no field `outline` on type `LineColors`: unknown field",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Red` found for enum `ChannelColor` in the current scope: variant, associated function, or constant not ",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Green` found for enum `ChannelColor` in the current scope: variant, associated function, or constant no"
+    ],
+    "иначе": []
+   }
+  },
+  "bcdf58ee9658": {
+   "дата": "2026-12-25T14:35:25+00:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.9,
+    "заменено номеров": 72,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 20,
+    "файлов клона с ошибкой": 12,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "materialcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0609]": 3,
+     "[E0615]": 5,
+     "[E0599]": 7,
+     "[E0308]": 1,
+     "[E0432]": 1,
+     "[E0433]": 2,
+     "[E0425]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/data_colors.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/explorer.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/explorer/context_menu.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/graph/graph_header_segment.rs: [E0609] no field `outline` on type `LineColors`: unknown field",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Red` found for enum `ChannelColor` in the current scope: variant, associated function, or constant not ",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Green` found for enum `ChannelColor` in the current scope: variant, associated function, or constant no"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.7,
+    "заменено номеров": 72,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 10,
+    "поднялось": 10,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 20,
+    "файлов клона с ошибкой": 12,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "materialcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0609]": 3,
+     "[E0615]": 5,
+     "[E0599]": 7,
+     "[E0308]": 1,
+     "[E0432]": 1,
+     "[E0433]": 2,
+     "[E0425]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/data_colors.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/explorer.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/explorer/context_menu.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/graph/graph_header_segment.rs: [E0609] no field `outline` on type `LineColors`: unknown field",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Red` found for enum `ChannelColor` in the current scope: variant, associated function, or constant not ",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Green` found for enum `ChannelColor` in the current scope: variant, associated function, or constant no"
+    ],
+    "иначе": []
+   }
+  },
+  "7c33613bb368": {
+   "дата": "2026-12-23T20:19:03-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.6,
+    "заменено номеров": 74,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 6,
+    "файлов клона с ошибкой": 4,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "materialcraft-nodes"
+    ],
+    "виды": {
+     "[E0599]": 4,
+     "[E0432]": 2
+    },
+    "примеры": [
+     "crates/nodes/src/atomic/bitmap.rs: [E0599] no method named `is_portable_unorm` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/atomic/blend.rs: [E0432] unresolved import `craft_texture::StoredSamples`: no `StoredSamples` in the root",
+     "crates/nodes/src/atomic/blend.rs: [E0599] no method named `stored_samples` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/atomic/material_pass.rs: [E0599] no method named `is_portable_unorm` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/thumbnail.rs: [E0432] unresolved import `craft_texture::StoredSamples`: no `StoredSamples` in the root",
+     "crates/nodes/src/thumbnail.rs: [E0599] no method named `stored_samples` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.1,
+    "заменено номеров": 74,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 4,
+    "поднялось": 4,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 6,
+    "файлов клона с ошибкой": 4,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "materialcraft-nodes"
+    ],
+    "виды": {
+     "[E0599]": 4,
+     "[E0432]": 2
+    },
+    "примеры": [
+     "crates/nodes/src/atomic/bitmap.rs: [E0599] no method named `is_portable_unorm` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/atomic/blend.rs: [E0432] unresolved import `craft_texture::StoredSamples`: no `StoredSamples` in the root",
+     "crates/nodes/src/atomic/blend.rs: [E0599] no method named `stored_samples` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/atomic/material_pass.rs: [E0599] no method named `is_portable_unorm` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/thumbnail.rs: [E0432] unresolved import `craft_texture::StoredSamples`: no `StoredSamples` in the root",
+     "crates/nodes/src/thumbnail.rs: [E0599] no method named `stored_samples` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`"
+    ],
+    "иначе": []
+   }
+  },
+  "f21fef9a1a3d": {
+   "дата": "2026-12-22T18:48:04-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.9,
+    "заменено номеров": 72,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 20,
+    "файлов клона с ошибкой": 12,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "materialcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0609]": 3,
+     "[E0615]": 5,
+     "[E0599]": 7,
+     "[E0308]": 1,
+     "[E0432]": 1,
+     "[E0433]": 2,
+     "[E0425]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/data_colors.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/explorer.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/explorer/context_menu.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/graph/graph_header_segment.rs: [E0609] no field `outline` on type `LineColors`: unknown field",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Red` found for enum `ChannelColor` in the current scope: variant, associated function, or constant not ",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Green` found for enum `ChannelColor` in the current scope: variant, associated function, or constant no"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.7,
+    "заменено номеров": 72,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 8,
+    "поднялось": 8,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 20,
+    "файлов клона с ошибкой": 12,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "materialcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0609]": 3,
+     "[E0615]": 5,
+     "[E0599]": 7,
+     "[E0308]": 1,
+     "[E0432]": 1,
+     "[E0433]": 2,
+     "[E0425]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/data_colors.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/explorer.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/explorer/context_menu.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/graph/graph_header_segment.rs: [E0609] no field `outline` on type `LineColors`: unknown field",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Red` found for enum `ChannelColor` in the current scope: variant, associated function, or constant not ",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Green` found for enum `ChannelColor` in the current scope: variant, associated function, or constant no"
+    ],
+    "иначе": []
+   }
+  },
+  "d4d1ef768747": {
+   "дата": "2026-12-20T19:00:14+01:00",
+   "номера": {
+    "код": 101,
+    "минут": 1.0,
+    "заменено номеров": 72,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 20,
+    "файлов клона с ошибкой": 12,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "materialcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0609]": 3,
+     "[E0615]": 5,
+     "[E0599]": 7,
+     "[E0308]": 1,
+     "[E0432]": 1,
+     "[E0433]": 2,
+     "[E0425]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/data_colors.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/explorer.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/explorer/context_menu.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/graph/graph_header_segment.rs: [E0609] no field `outline` on type `LineColors`: unknown field",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Red` found for enum `ChannelColor` in the current scope: variant, associated function, or constant not ",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Green` found for enum `ChannelColor` in the current scope: variant, associated function, or constant no"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.7,
+    "заменено номеров": 72,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 8,
+    "поднялось": 8,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 20,
+    "файлов клона с ошибкой": 12,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "materialcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0609]": 3,
+     "[E0615]": 5,
+     "[E0599]": 7,
+     "[E0308]": 1,
+     "[E0432]": 1,
+     "[E0433]": 2,
+     "[E0425]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/data_colors.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/explorer.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/explorer/context_menu.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/graph/graph_header_segment.rs: [E0609] no field `outline` on type `LineColors`: unknown field",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Red` found for enum `ChannelColor` in the current scope: variant, associated function, or constant not ",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Green` found for enum `ChannelColor` in the current scope: variant, associated function, or constant no"
+    ],
+    "иначе": []
+   }
+  },
+  "90305da643fa": {
+   "дата": "2026-12-18T13:24:00-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.9,
+    "заменено номеров": 72,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 20,
+    "файлов клона с ошибкой": 12,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "materialcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0609]": 3,
+     "[E0615]": 5,
+     "[E0599]": 7,
+     "[E0308]": 1,
+     "[E0432]": 1,
+     "[E0433]": 2,
+     "[E0425]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/data_colors.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/explorer.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/explorer/context_menu.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/graph/graph_header_segment.rs: [E0609] no field `outline` on type `LineColors`: unknown field",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Red` found for enum `ChannelColor` in the current scope: variant, associated function, or constant not ",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Green` found for enum `ChannelColor` in the current scope: variant, associated function, or constant no"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.7,
+    "заменено номеров": 72,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 8,
+    "поднялось": 8,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 20,
+    "файлов клона с ошибкой": 12,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "materialcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0609]": 3,
+     "[E0615]": 5,
+     "[E0599]": 7,
+     "[E0308]": 1,
+     "[E0432]": 1,
+     "[E0433]": 2,
+     "[E0425]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/data_colors.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+     "crates/ui-egui/src/explorer.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/explorer/context_menu.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/graph/graph_header_segment.rs: [E0609] no field `outline` on type `LineColors`: unknown field",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Red` found for enum `ChannelColor` in the current scope: variant, associated function, or constant not ",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Green` found for enum `ChannelColor` in the current scope: variant, associated function, or constant no"
+    ],
+    "иначе": []
+   }
+  },
+  "52b9746cbc2f": {
+   "дата": "2026-12-18T02:00:53-08:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.9,
+    "заменено номеров": 72,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 12,
+    "файлов клона с ошибкой": 5,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "materialcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0615]": 5,
+     "[E0599]": 6,
+     "[E0308]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/explorer.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/explorer/context_menu.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Red` found for enum `ChannelColor` in the current scope: variant, associated function, or constant not ",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Green` found for enum `ChannelColor` in the current scope: variant, associated function, or constant no",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Blue` found for enum `ChannelColor` in the current scope: variant, associated function, or constant not",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Neutral` found for enum `ChannelColor` in the current scope: variant, associated function, or constant "
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.7,
+    "заменено номеров": 72,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 6,
+    "поднялось": 6,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 12,
+    "файлов клона с ошибкой": 5,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "materialcraft-ui-egui"
+    ],
+    "виды": {
+     "[E0615]": 5,
+     "[E0599]": 6,
+     "[E0308]": 1
+    },
+    "примеры": [
+     "crates/ui-egui/src/explorer.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/explorer/context_menu.rs: [E0615] attempted to take value of method `chord` on type `craft_keymap::Trigger`: method, not a field",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Red` found for enum `ChannelColor` in the current scope: variant, associated function, or constant not ",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Green` found for enum `ChannelColor` in the current scope: variant, associated function, or constant no",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Blue` found for enum `ChannelColor` in the current scope: variant, associated function, or constant not",
+     "crates/ui-egui/src/levels_editor.rs: [E0599] no variant, associated function, or constant named `Neutral` found for enum `ChannelColor` in the current scope: variant, associated function, or constant "
+    ],
+    "иначе": []
+   }
+  },
+  "d525cf04982a": {
+   "дата": "2026-12-16T16:04:52+00:00",
+   "номера": {
+    "код": 0,
+    "минут": 0.9,
+    "заменено номеров": 48,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: Check that the patched package version and available features are compatible"
+    ]
+   }
+  },
+  "c09cc994ba80": {
+   "дата": "2026-12-15T14:56:14-08:00",
+   "номера": {
+    "код": 0,
+    "минут": 0.9,
+    "заменено номеров": 48,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 0,
+    "файлов клона с ошибкой": 0,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [],
+    "виды": {},
+    "примеры": [],
+    "иначе": [
+     "help: Check that the patched package version and available features are compatible"
+    ]
+   }
+  },
+  "ab3f6a7693b1": {
+   "дата": "2026-12-11T17:12:46-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.6,
+    "заменено номеров": 74,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 6,
+    "файлов клона с ошибкой": 4,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "materialcraft-nodes"
+    ],
+    "виды": {
+     "[E0599]": 4,
+     "[E0432]": 2
+    },
+    "примеры": [
+     "crates/nodes/src/atomic/bitmap.rs: [E0599] no method named `is_portable_unorm` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/atomic/blend.rs: [E0432] unresolved import `craft_texture::StoredSamples`: no `StoredSamples` in the root",
+     "crates/nodes/src/atomic/blend.rs: [E0599] no method named `stored_samples` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/atomic/material_pass.rs: [E0599] no method named `is_portable_unorm` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/thumbnail.rs: [E0432] unresolved import `craft_texture::StoredSamples`: no `StoredSamples` in the root",
+     "crates/nodes/src/thumbnail.rs: [E0599] no method named `stored_samples` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.1,
+    "заменено номеров": 74,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 5,
+    "поднялось": 5,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 6,
+    "файлов клона с ошибкой": 4,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "materialcraft-nodes"
+    ],
+    "виды": {
+     "[E0599]": 4,
+     "[E0432]": 2
+    },
+    "примеры": [
+     "crates/nodes/src/atomic/bitmap.rs: [E0599] no method named `is_portable_unorm` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/atomic/blend.rs: [E0432] unresolved import `craft_texture::StoredSamples`: no `StoredSamples` in the root",
+     "crates/nodes/src/atomic/blend.rs: [E0599] no method named `stored_samples` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/atomic/material_pass.rs: [E0599] no method named `is_portable_unorm` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/thumbnail.rs: [E0432] unresolved import `craft_texture::StoredSamples`: no `StoredSamples` in the root",
+     "crates/nodes/src/thumbnail.rs: [E0599] no method named `stored_samples` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`"
+    ],
+    "иначе": []
+   }
+  },
+  "85856141f162": {
+   "дата": "2026-12-11T13:30:47-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.4,
+    "заменено номеров": 74,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 6,
+    "файлов клона с ошибкой": 4,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "materialcraft-nodes"
+    ],
+    "виды": {
+     "[E0599]": 4,
+     "[E0432]": 2
+    },
+    "примеры": [
+     "crates/nodes/src/atomic/bitmap.rs: [E0599] no method named `is_portable_unorm` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/atomic/blend.rs: [E0432] unresolved import `craft_texture::StoredSamples`: no `StoredSamples` in the root",
+     "crates/nodes/src/atomic/blend.rs: [E0599] no method named `stored_samples` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/atomic/material_pass.rs: [E0599] no method named `is_portable_unorm` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/thumbnail.rs: [E0432] unresolved import `craft_texture::StoredSamples`: no `StoredSamples` in the root",
+     "crates/nodes/src/thumbnail.rs: [E0599] no method named `stored_samples` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.1,
+    "заменено номеров": 74,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [
+     "skrifa"
+    ],
+    "подмен убрано": [],
+    "поднять пакетов": 5,
+    "поднялось": 5,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 6,
+    "файлов клона с ошибкой": 4,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "materialcraft-nodes"
+    ],
+    "виды": {
+     "[E0599]": 4,
+     "[E0432]": 2
+    },
+    "примеры": [
+     "crates/nodes/src/atomic/bitmap.rs: [E0599] no method named `is_portable_unorm` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/atomic/blend.rs: [E0432] unresolved import `craft_texture::StoredSamples`: no `StoredSamples` in the root",
+     "crates/nodes/src/atomic/blend.rs: [E0599] no method named `stored_samples` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/atomic/material_pass.rs: [E0599] no method named `is_portable_unorm` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/thumbnail.rs: [E0432] unresolved import `craft_texture::StoredSamples`: no `StoredSamples` in the root",
+     "crates/nodes/src/thumbnail.rs: [E0599] no method named `stored_samples` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`"
+    ],
+    "иначе": []
+   }
+  },
+  "8945bdb09b36": {
+   "дата": "2026-11-29T13:42:26-05:00",
+   "номера": {
+    "код": 101,
+    "минут": 0.5,
+    "заменено номеров": 74,
+    "ошибки сочтены все": false,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 6,
+    "файлов клона с ошибкой": 4,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "materialcraft-nodes"
+    ],
+    "виды": {
+     "[E0599]": 4,
+     "[E0432]": 2
+    },
+    "примеры": [
+     "crates/nodes/src/atomic/bitmap.rs: [E0599] no method named `is_portable_unorm` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/atomic/blend.rs: [E0432] unresolved import `craft_texture::StoredSamples`: no `StoredSamples` in the root",
+     "crates/nodes/src/atomic/blend.rs: [E0599] no method named `stored_samples` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/atomic/material_pass.rs: [E0599] no method named `is_portable_unorm` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/thumbnail.rs: [E0432] unresolved import `craft_texture::StoredSamples`: no `StoredSamples` in the root",
+     "crates/nodes/src/thumbnail.rs: [E0599] no method named `stored_samples` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`"
+    ],
+    "иначе": []
+   },
+   "полный слой": {
+    "код": 101,
+    "минут": 0.1,
+    "заменено номеров": 74,
+    "ошибки сочтены все": false,
+    "подмен добавлено": [],
+    "подмен убрано": [],
+    "поднять пакетов": 3,
+    "поднялось": 3,
+    "ревизий craft-libs в сборке": 1,
+    "ошибок в клоне": 6,
+    "файлов клона с ошибкой": 4,
+    "ошибок в библиотеке": 0,
+    "пакеты с ошибкой": [
+     "materialcraft-nodes"
+    ],
+    "виды": {
+     "[E0599]": 4,
+     "[E0432]": 2
+    },
+    "примеры": [
+     "crates/nodes/src/atomic/bitmap.rs: [E0599] no method named `is_portable_unorm` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/atomic/blend.rs: [E0432] unresolved import `craft_texture::StoredSamples`: no `StoredSamples` in the root",
+     "crates/nodes/src/atomic/blend.rs: [E0599] no method named `stored_samples` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/atomic/material_pass.rs: [E0599] no method named `is_portable_unorm` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`",
+     "crates/nodes/src/thumbnail.rs: [E0432] unresolved import `craft_texture::StoredSamples`: no `StoredSamples` in the root",
+     "crates/nodes/src/thumbnail.rs: [E0599] no method named `stored_samples` found for reference `&craft_texture::Image` in the current scope: method not found in `&craft_texture::Image`"
+    ],
+    "иначе": []
+   }
+  }
+ }
+}
