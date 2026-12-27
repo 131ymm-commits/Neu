@@ -1,0 +1,240 @@
+{
+ "клон": "lightcraft",
+ "снимок": "2c204b43b745c69bb77b34519983d86bd25c3932",
+ "хранилища издателя": {
+  "craft-libs": [
+   "ef61dfcc7755"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "winprint.rs": [
+   "08c5460c2874"
+  ],
+  "egui": [
+   "f911a070a708"
+  ],
+  "harfbuzz": [
+   "f32ed1e548ea"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [
+  "repository = \"https://github.com/storytold/lightcraft\""
+ ],
+ "ставит себе": [
+  "sudo apt-get install -y -qq clang lld llvm nasm"
+ ],
+ "своя ревизия": "ef61dfcc7755",
+ "минут всего": 148.5,
+ "своя": {
+  "код": 0,
+  "минут": 6.3,
+  "заменено номеров": 0,
+  "слой": {},
+  "ревизий craft-libs в сборке": 1,
+  "ошибок в клоне": 0,
+  "файлов клона с ошибкой": 0,
+  "ошибок в библиотеке": 0,
+  "пакеты с ошибкой": [],
+  "виды": {},
+  "примеры": [],
+  "иначе": [
+   "   |",
+   "14 | lightcraft-geom = { workspace = true }",
+   "   | ^^^^^^^^^^^^^^^",
+   "   |",
+   "   = note: `cargo::unused_dependencies` is set to `warn` by default",
+   "help: consider removing the dependency on `lightcraft-geom`",
+   "warning: `lightcraft-color` (manifest) generated 1 warning",
+   "    Finished `dev` profile [unoptimized] target(s) in 6m 18s"
+  ],
+  "проверки": {
+   "не запустились": [
+    "   |",
+    "   = note: `cargo::unused_dependencies` is set to `warn` by default",
+    "help: consider removing the dependency on `lightcraft-geom`",
+    "warning: `lightcraft-color` (manifest) generated 1 warning",
+    "    Finished `test` profile [optimized] target(s) in 33m 30s",
+    "────────────",
+    " Nextest run ID 56d96222-b50e-4a11-ad64-17af29926bbc with nextest profile: neu",
+    "    Starting 12560 tests across 69 binaries (58 tests skipped)"
+   ],
+   "код": -1
+  }
+ },
+ "общая": {
+  "код": 101,
+  "минут": 5.6,
+  "заменено номеров": 51,
+  "слой": {
+   "craft-libs": "2490dbdafbea",
+   "acadrust": "468b9d8e3177",
+   "craft-ai-integrations": "d94a3593adcf",
+   "winprint.rs": "bedb1ab87a04",
+   "egui": "3825167ffcd8",
+   "harfbuzz": "cc507829e86a",
+   "indd-utils": "7f3060e5bce7",
+   "vectorcraft": "6b3a6b8788eb",
+   "winit": "60d49bec0ab2"
+  },
+  "ревизий craft-libs в сборке": 1,
+  "ошибок в клоне": 1,
+  "файлов клона с ошибкой": 1,
+  "ошибок в библиотеке": 1,
+  "пакеты с ошибкой": [
+   "craft-pathops",
+   "lightcraft-meta"
+  ],
+  "виды": {
+   "[E0599]": 1,
+   "[E0063]": 1
+  },
+  "примеры": [
+   "crates/meta/src/convert.rs: [E0063] missing field `credit` in initializer of `craft_metadata::Metadata`: missing `credit`",
+   "/root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/pathops/src/weld.rs: [E0599] no method named `compute_positions_where` found for reference `&linesweeper::topology::Topology<W>` i"
+  ],
+  "иначе": []
+ },
+ "не нашлись ревизии": [],
+ "ревизии": {
+  "ef61dfcc7755": {
+   "дата": "warning: refname 'HEAD' is ambiguous.\n2026-12-17T10:23:03-08:00",
+   "код": 0,
+   "минут": 7.5,
+   "заменено номеров": 0,
+   "слой": {
+    "craft-libs": "ef61dfcc7755",
+    "acadrust": "468b9d8e3177",
+    "craft-ai-integrations": "d94a3593adcf",
+    "winprint.rs": "08c5460c2874",
+    "egui": "f911a070a708",
+    "harfbuzz": "f32ed1e548ea",
+    "indd-utils": "7f3060e5bce7",
+    "vectorcraft": "6b3a6b8788eb",
+    "winit": "60d49bec0ab2"
+   },
+   "ревизий craft-libs в сборке": 1,
+   "ошибок в клоне": 0,
+   "файлов клона с ошибкой": 0,
+   "ошибок в библиотеке": 0,
+   "пакеты с ошибкой": [],
+   "виды": {},
+   "примеры": [],
+   "иначе": [
+    "   |",
+    "14 | lightcraft-geom = { workspace = true }",
+    "   | ^^^^^^^^^^^^^^^",
+    "   |",
+    "   = note: `cargo::unused_dependencies` is set to `warn` by default",
+    "help: consider removing the dependency on `lightcraft-geom`",
+    "warning: `lightcraft-color` (manifest) generated 1 warning",
+    "    Finished `dev` profile [unoptimized] target(s) in 7m 31s"
+   ]
+  },
+  "2490dbdafbea": {
+   "дата": "warning: refname 'HEAD' is ambiguous.\n2026-12-26T00:00:18-08:00",
+   "код": 101,
+   "минут": 1.4,
+   "заменено номеров": 51,
+   "слой": {
+    "craft-libs": "2490dbdafbea",
+    "acadrust": "468b9d8e3177",
+    "craft-ai-integrations": "d94a3593adcf",
+    "winprint.rs": "bedb1ab87a04",
+    "egui": "3825167ffcd8",
+    "harfbuzz": "cc507829e86a",
+    "indd-utils": "7f3060e5bce7",
+    "vectorcraft": "6b3a6b8788eb",
+    "winit": "60d49bec0ab2"
+   },
+   "ревизий craft-libs в сборке": 1,
+   "ошибок в клоне": 1,
+   "файлов клона с ошибкой": 1,
+   "ошибок в библиотеке": 1,
+   "пакеты с ошибкой": [
+    "craft-pathops",
+    "lightcraft-meta"
+   ],
+   "виды": {
+    "[E0599]": 1,
+    "[E0063]": 1
+   },
+   "примеры": [
+    "crates/meta/src/convert.rs: [E0063] missing field `credit` in initializer of `craft_metadata::Metadata`: missing `credit`",
+    "/root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/pathops/src/weld.rs: [E0599] no method named `compute_positions_where` found for reference `&linesweeper::topology::Topology<W>` i"
+   ],
+   "иначе": []
+  },
+  "d22350d16a2f": {
+   "дата": "warning: refname 'HEAD' is ambiguous.\n2026-12-25T20:45:23-08:00",
+   "код": 101,
+   "минут": 3.8,
+   "заменено номеров": 51,
+   "слой": {
+    "craft-libs": "d22350d16a2f",
+    "acadrust": "468b9d8e3177",
+    "craft-ai-integrations": "d94a3593adcf",
+    "winprint.rs": "bedb1ab87a04",
+    "egui": "3825167ffcd8",
+    "harfbuzz": "cc507829e86a",
+    "indd-utils": "7f3060e5bce7",
+    "vectorcraft": "6b3a6b8788eb",
+    "winit": "60d49bec0ab2"
+   },
+   "ревизий craft-libs в сборке": 1,
+   "ошибок в клоне": 1,
+   "файлов клона с ошибкой": 1,
+   "ошибок в библиотеке": 1,
+   "пакеты с ошибкой": [
+    "craft-pathops",
+    "lightcraft-meta"
+   ],
+   "виды": {
+    "[E0599]": 1,
+    "[E0063]": 1
+   },
+   "примеры": [
+    "crates/meta/src/convert.rs: [E0063] missing field `credit` in initializer of `craft_metadata::Metadata`: missing `credit`",
+    "/root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/d22350d/crates/pathops/src/weld.rs: [E0599] no method named `compute_positions_where` found for reference `&linesweeper::topology::Topology<W>` i"
+   ],
+   "иначе": []
+  },
+  "504a120487ea": {
+   "дата": "warning: refname 'HEAD' is ambiguous.\n2026-12-25T18:06:55+01:00",
+   "код": 101,
+   "минут": 3.6,
+   "заменено номеров": 51,
+   "слой": {
+    "craft-libs": "504a120487ea",
+    "acadrust": "468b9d8e3177",
+    "craft-ai-integrations": "d94a3593adcf",
+    "winprint.rs": "bedb1ab87a04",
+    "egui": "3825167ffcd8",
+    "harfbuzz": "cc507829e86a",
+    "indd-utils": "7f3060e5bce7",
+    "vectorcraft": "6b3a6b8788eb",
+    "winit": "60d49bec0ab2"
+   },
+   "ревизий craft-libs в сборке": 1,
+   "ошибок в клоне": 1,
+   "файлов клона с ошибкой": 1,
+   "ошибок в библиотеке": 1,
+   "пакеты с ошибкой": [
+    "craft-pathops",
+    "lightcraft-meta"
+   ],
+   "виды": {
+    "[E0599]": 1,
+    "[E0063]": 1
+   },
+   "примеры": [
+    "crates/meta/src/convert.rs: [E0063] missing field `credit` in initializer of `craft_metadata::Metadata`: missing `credit`",
+    "/root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/504a120/crates/pathops/src/weld.rs: [E0599] no method named `compute_positions_where` found for reference `&linesweeper::topology::Topology<W>` i"
+   ],
+   "иначе": []
+  }
+ }
+}
