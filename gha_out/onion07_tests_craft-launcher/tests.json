@@ -1,0 +1,119 @@
+{
+ "клон": "craft-launcher",
+ "снимок": "1bd3896b6b5e70bde7e8a9bab4ccc17fdc1402d0",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "craft-ai-integrations": [
+   "0d76ea02a062"
+  ],
+  "craft-libs": [
+   "90305da643fa"
+  ],
+  "egui": [
+   "327a96f97134"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [
+  "repository = \"https://github.com/storytold/craft-launcher\""
+ ],
+ "ставит себе": [
+  "sudo apt-get install -y --no-install-recommends rpm"
+ ],
+ "своя ревизия": "90305da643fa",
+ "минут всего": 35.0,
+ "своя": {
+  "всего проверок": 2031,
+  "доля": "1/1",
+  "запущено": 2025,
+  "прошли оба раза": 2016,
+  "не прошли оба раза": 9,
+  "сборка, минут": 14.3,
+  "минут": 17.6,
+  "примеры непрошедших": [
+   "artcraft-launcher-native backend::nightly_phase1_tests::unreadable_existing_metadata_blocks_restart_without_replacement_until_valid_reload",
+   "artcraft-launcher-native backend::nightly_review_tests::review_probe_manifest_save_failure_can_retry_from_fresh_backend",
+   "artcraft-launcher-native backend::nightly_review_tests::review_probe_partial_unlink_can_retry_from_fresh_backend",
+   "artcraft-launcher-native backend::nightly_review_tests::review_probe_readonly_data_before_preparation_does_not_leave_an_orphan_slot",
+   "artcraft-launcher-native nightly_signing::linux::tests::configured_signer_accepts_a_real_release_signature_only_for_its_exact_bytes_and_primary_pin",
+   "artcraft-launcher-native nightly_signing::linux::tests::configured_signer_key_is_its_pinned_primary_and_refuses_other_keys",
+   "artcraft-launcher-native nightly_signing::linux::tests::expired_and_revoked_disposable_keys_are_rejected_by_the_real_verifier",
+   "artcraft-launcher-native nightly_signing::linux::tests::signed_archive_test_key_passes_exact_bytes_and_bad_missing_wrong_key_tool_failures_preserve_copies",
+   "artcraft-launcher-native nightly_signing::linux::tests::snapshot_names_preserve_real_linux_package_extensions_and_binary_arch_sig_verifies"
+  ]
+ },
+ "общая": {
+  "заменено номеров": 28,
+  "не собрались": {
+   "ошибок в клоне": 0,
+   "файлов клона с ошибкой": 0,
+   "ошибок в библиотеке": 1,
+   "пакеты с ошибкой": [
+    "craft-pathops"
+   ],
+   "виды": {
+    "[E0599]": 1
+   },
+   "примеры": [
+    "/root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/pathops/src/weld.rs: [E0599] no method named `compute_positions_where` found for reference `&linesweeper::topology::Topology<W>` i"
+   ],
+   "иначе": []
+  },
+  "код": 101
+ },
+ "сравнение": {
+  "проверок, проходящих на своей": 2016,
+  "из них проходят на общей": 2015,
+  "сломались": 1,
+  "исчезли": 0,
+  "то так, то эдак": 0,
+  "починились": 0,
+  "какие сломались": [
+   "artcraft-launcher-ui-egui::ui search_scoped_to_fonts_waits_for_the_fonts_and_keeps_the_keyboard_in_the_field"
+  ],
+  "какие исчезли": []
+ },
+ "общая, полный слой": {
+  "заменено номеров": 28,
+  "подмен добавлено": [
+   "hayro",
+   "hayro-cmap",
+   "hayro-interpret",
+   "hayro-jbig2",
+   "hayro-postscript",
+   "hayro-syntax",
+   "krilla",
+   "kurbo",
+   "linesweeper",
+   "simplecss",
+   "skrifa",
+   "usvg",
+   "vello_common",
+   "vello_cpu"
+  ],
+  "подмен убрано": [],
+  "поднять пакетов": 17,
+  "поднялось": 17,
+  "всего проверок": 2031,
+  "доля": "1/1",
+  "запущено": 2025,
+  "прошли оба раза": 2015,
+  "не прошли оба раза": 10,
+  "сборка, минут": 12.5,
+  "минут": 16.2,
+  "примеры непрошедших": [
+   "artcraft-launcher-native backend::nightly_phase1_tests::unreadable_existing_metadata_blocks_restart_without_replacement_until_valid_reload",
+   "artcraft-launcher-native backend::nightly_review_tests::review_probe_manifest_save_failure_can_retry_from_fresh_backend",
+   "artcraft-launcher-native backend::nightly_review_tests::review_probe_partial_unlink_can_retry_from_fresh_backend",
+   "artcraft-launcher-native backend::nightly_review_tests::review_probe_readonly_data_before_preparation_does_not_leave_an_orphan_slot",
+   "artcraft-launcher-native nightly_signing::linux::tests::configured_signer_accepts_a_real_release_signature_only_for_its_exact_bytes_and_primary_pin",
+   "artcraft-launcher-native nightly_signing::linux::tests::configured_signer_key_is_its_pinned_primary_and_refuses_other_keys",
+   "artcraft-launcher-native nightly_signing::linux::tests::expired_and_revoked_disposable_keys_are_rejected_by_the_real_verifier",
+   "artcraft-launcher-native nightly_signing::linux::tests::signed_archive_test_key_passes_exact_bytes_and_bad_missing_wrong_key_tool_failures_preserve_copies",
+   "artcraft-launcher-native nightly_signing::linux::tests::snapshot_names_preserve_real_linux_package_extensions_and_binary_arch_sig_verifies",
+   "artcraft-launcher-ui-egui::ui search_scoped_to_fonts_waits_for_the_fonts_and_keeps_the_keyboard_in_the_field"
+  ]
+ }
+}
