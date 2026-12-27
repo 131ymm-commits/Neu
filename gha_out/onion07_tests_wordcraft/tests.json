@@ -1,0 +1,112 @@
+{
+ "клон": "wordcraft",
+ "снимок": "f3e32b1f76a3f0606573ca073c2db9901dae1611",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "craft-libs": [
+   "c09cc994ba80"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "winprint.rs": [
+   "74f630be45b7",
+   "ec99944368d2"
+  ],
+  "egui": [
+   "dab3e05b3ee4"
+  ],
+  "harfbuzz": [
+   "f32ed1e548ea"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [
+  "repository = \"https://github.com/storytold/wordcraft\""
+ ],
+ "ставит себе": [
+  "run: sudo apt-get update && sudo apt-get install -y pkg-config libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgtk-3-dev libfontconfig1-dev libfreetype-dev"
+ ],
+ "своя ревизия": "c09cc994ba80",
+ "минут всего": 70.6,
+ "своя": {
+  "всего проверок": 8214,
+  "доля": "1/3",
+  "запущено": 2756,
+  "прошли оба раза": 2753,
+  "не прошли оба раза": 3,
+  "сборка, минут": 29.7,
+  "минут": 35.5,
+  "примеры непрошедших": [
+   "wordcraft-engine cmd::packs::tests::swiss_german_and_portugal_portuguese_keep_their_languages_rules",
+   "wordcraft-pdf tests::thai_sara_am_and_standalone_sara_aa_extract_cleanly",
+   "wordcraft-ui-egui i18n::audit::untranslated_interface_text"
+  ]
+ },
+ "общая": {
+  "заменено номеров": 57,
+  "не собрались": {
+   "ошибок в клоне": 18,
+   "файлов клона с ошибкой": 12,
+   "ошибок в библиотеке": 0,
+   "пакеты с ошибкой": [
+    "wordcraft-ui-egui"
+   ],
+   "виды": {
+    "[E0615]": 3,
+    "[E0609]": 14,
+    "[E0308]": 1
+   },
+   "примеры": [
+    "crates/ui-egui/src/app/command_board.rs: [E0615] attempted to take value of method `chord` on type `craft::craft_keymap::Trigger`: method, not a field",
+    "crates/ui-egui/src/backstage.rs: [E0609] no field `on_strong` on type `TextColors`: unknown field",
+    "crates/ui-egui/src/canvas/balloons.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+    "crates/ui-egui/src/canvas/comment_mark.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+    "crates/ui-egui/src/canvas/equation_frame.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+    "crates/ui-egui/src/canvas/hf_boundary.rs: [E0609] no field `solid` on type `AccentColors`: unknown field"
+   ],
+   "иначе": []
+  },
+  "код": 101
+ },
+ "сравнение": null,
+ "общая, полный слой": {
+  "заменено номеров": 57,
+  "подмен добавлено": [
+   "kurbo",
+   "simplecss",
+   "skrifa",
+   "usvg",
+   "vello_common",
+   "vello_cpu"
+  ],
+  "подмен убрано": [],
+  "поднять пакетов": 21,
+  "поднялось": 21,
+  "не собрались": {
+   "ошибок в клоне": 18,
+   "файлов клона с ошибкой": 12,
+   "ошибок в библиотеке": 0,
+   "пакеты с ошибкой": [
+    "wordcraft-ui-egui"
+   ],
+   "виды": {
+    "[E0615]": 3,
+    "[E0609]": 14,
+    "[E0308]": 1
+   },
+   "примеры": [
+    "crates/ui-egui/src/app/command_board.rs: [E0615] attempted to take value of method `chord` on type `craft::craft_keymap::Trigger`: method, not a field",
+    "crates/ui-egui/src/backstage.rs: [E0609] no field `on_strong` on type `TextColors`: unknown field",
+    "crates/ui-egui/src/canvas/balloons.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+    "crates/ui-egui/src/canvas/comment_mark.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+    "crates/ui-egui/src/canvas/equation_frame.rs: [E0609] no field `solid` on type `AccentColors`: unknown field",
+    "crates/ui-egui/src/canvas/hf_boundary.rs: [E0609] no field `solid` on type `AccentColors`: unknown field"
+   ],
+   "иначе": []
+  },
+  "код": 101
+ }
+}
