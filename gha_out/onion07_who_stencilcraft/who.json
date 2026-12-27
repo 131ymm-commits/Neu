@@ -20,5 +20,35 @@
  "записано без rev": [],
  "ставит себе": [],
  "своя ревизия": "5e5c55bd307b",
- "минут всего": 0.1
+ "минут всего": 0.6,
+ "в самой библиотеке": {
+  "craft-pdf 92d392cff132": [
+   "craft (местный)",
+   "craft-file-import (местный)",
+   "craft-plate-test (местный)",
+   "craft-prepress (местный)",
+   "craft-print (местный)",
+   "craft-ui-patterns (местный)",
+   "vectorcraft-pdf (storytold/vectorcraft)"
+  ]
+ },
+ "как опубликован": {
+  "craft-docpath 92d392cff132": [
+   "vectorcraft-engine (storytold/vectorcraft)",
+   "vectorcraft-svg (storytold/vectorcraft)"
+  ],
+  "craft-pdf 92d392cff132": [
+   "vectorcraft-pdf (storytold/vectorcraft)"
+  ]
+ },
+ "код": 0,
+ "на свежей, полный слой": {
+  "craft-docpath 92d392cff132": [
+   "vectorcraft-engine (storytold/vectorcraft)",
+   "vectorcraft-svg (storytold/vectorcraft)"
+  ],
+  "craft-pdf 92d392cff132": [
+   "vectorcraft-pdf (storytold/vectorcraft)"
+  ]
+ }
 }
