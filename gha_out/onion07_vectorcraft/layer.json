@@ -1,0 +1,229 @@
+{
+ "клон": "vectorcraft",
+ "снимок": "99649aa8392903ad41c0b105193b4ba2652bec61",
+ "хранилища издателя": {
+  "acadrust": [
+   "468b9d8e3177"
+  ],
+  "craft-libs": [
+   "d22350d16a2f"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "winprint.rs": [
+   "bedb1ab87a04"
+  ],
+  "egui": [
+   "3825167ffcd8"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [],
+ "ставит себе": [
+  "sudo apt-get install -y -qq shellcheck",
+  "sudo apt-get install -y xvfb"
+ ],
+ "своя ревизия": "d22350d16a2f",
+ "минут всего": 152.0,
+ "своя": {
+  "код": 0,
+  "минут": 9.6,
+  "заменено номеров": 0,
+  "слой": {},
+  "ревизий craft-libs в сборке": 1,
+  "ошибок в клоне": 0,
+  "файлов клона с ошибкой": 0,
+  "ошибок в библиотеке": 0,
+  "пакеты с ошибкой": [],
+  "виды": {},
+  "примеры": [],
+  "иначе": [
+   "    Checking vectorcraft-engine-tests-session v0.25.3 (/work/clone/crates/engine-tests-session)",
+   "    Checking vectorcraft-engine-tests-files v0.25.3 (/work/clone/crates/engine-tests-files)",
+   "    Checking vectorcraft-testkit v0.25.3 (/work/clone/crates/testkit)",
+   "    Checking vectorcraft-mcp v0.25.3 (/work/clone/crates/mcp)",
+   "    Checking vectorcraft-engine-test-support v0.25.3 (/work/clone/crates/engine-test-support)",
+   "    Checking vectorcraft-cli v0.25.3 (/work/clone/apps/vectorcraft-cli)",
+   "    Checking vectorcraft-web v0.25.3 (/work/clone/apps/vectorcraft-web)",
+   "    Finished `dev` profile [optimized] target(s) in 9m 35s"
+  ],
+  "проверки": {
+   "не запустились": [
+    "   Compiling vectorcraft-engine-tests-files v0.25.3 (/work/clone/crates/engine-tests-files)",
+    "   Compiling vectorcraft-engine-tests-session v0.25.3 (/work/clone/crates/engine-tests-session)",
+    "   Compiling xtask v0.25.3 (/work/clone/xtask)",
+    "   Compiling vectorcraft-plugin-worker v0.25.3 (/work/clone/apps/vectorcraft-plugin-worker)",
+    "    Finished `test` profile [optimized] target(s) in 102m 53s",
+    "────────────",
+    " Nextest run ID b878e50d-ca87-4869-aab7-5ecd0a73a15e with nextest profile: neu",
+    "    Starting 55431 tests across 126 binaries (58 tests skipped)"
+   ],
+   "код": -1
+  }
+ },
+ "общая": {
+  "код": 0,
+  "минут": 12.3,
+  "заменено номеров": 64,
+  "слой": {
+   "craft-libs": "2490dbdafbea",
+   "acadrust": "468b9d8e3177",
+   "craft-ai-integrations": "d94a3593adcf",
+   "winprint.rs": "bedb1ab87a04",
+   "egui": "3825167ffcd8",
+   "harfbuzz": "cc507829e86a",
+   "indd-utils": "7f3060e5bce7",
+   "vectorcraft": "6b3a6b8788eb",
+   "winit": "60d49bec0ab2"
+  },
+  "ревизий craft-libs в сборке": 1,
+  "ошибок в клоне": 0,
+  "файлов клона с ошибкой": 0,
+  "ошибок в библиотеке": 0,
+  "пакеты с ошибкой": [],
+  "виды": {},
+  "примеры": [],
+  "иначе": [
+   "    Checking vectorcraft-cli v0.25.3 (/work/clone/apps/vectorcraft-cli)",
+   "    Checking vectorcraft-engine-tests-files v0.25.3 (/work/clone/crates/engine-tests-files)",
+   "    Checking vectorcraft-engine-tests-paint v0.25.3 (/work/clone/crates/engine-tests-paint)",
+   "    Checking vectorcraft-web v0.25.3 (/work/clone/apps/vectorcraft-web)",
+   "    Checking vectorcraft v0.25.3 (/work/clone/apps/vectorcraft)",
+   "    Checking vectorcraft-engine-tests-draw v0.25.3 (/work/clone/crates/engine-tests-draw)",
+   "    Checking vectorcraft-engine-tests-session v0.25.3 (/work/clone/crates/engine-tests-session)",
+   "    Finished `dev` profile [optimized] target(s) in 12m 07s"
+  ]
+ },
+ "не нашлись ревизии": [],
+ "ревизии": {
+  "d22350d16a2f": {
+   "дата": "warning: refname 'HEAD' is ambiguous.\n2026-12-25T20:45:23-08:00",
+   "код": 0,
+   "минут": 5.0,
+   "заменено номеров": 0,
+   "слой": {
+    "craft-libs": "d22350d16a2f",
+    "acadrust": "468b9d8e3177",
+    "craft-ai-integrations": "d94a3593adcf",
+    "winprint.rs": "bedb1ab87a04",
+    "egui": "3825167ffcd8",
+    "harfbuzz": "cc507829e86a",
+    "indd-utils": "7f3060e5bce7",
+    "vectorcraft": "6b3a6b8788eb",
+    "winit": "60d49bec0ab2"
+   },
+   "ревизий craft-libs в сборке": 1,
+   "ошибок в клоне": 0,
+   "файлов клона с ошибкой": 0,
+   "ошибок в библиотеке": 0,
+   "пакеты с ошибкой": [],
+   "виды": {},
+   "примеры": [],
+   "иначе": [
+    "   |",
+    "18 | vectorcraft-ui-egui = { workspace = true }",
+    "   | ^^^^^^^^^^^^^^^^^^^",
+    "   |",
+    "   = note: `cargo::unused_dependencies` is set to `warn` by default",
+    "help: consider removing the dependency on `vectorcraft-ui-egui`",
+    "warning: `vectorcraft-web` (manifest) generated 1 warning",
+    "    Finished `dev` profile [optimized] target(s) in 4m 58s"
+   ]
+  },
+  "2490dbdafbea": {
+   "дата": "warning: refname 'HEAD' is ambiguous.\n2026-12-26T00:00:18-08:00",
+   "код": 0,
+   "минут": 4.6,
+   "заменено номеров": 64,
+   "слой": {
+    "craft-libs": "2490dbdafbea",
+    "acadrust": "468b9d8e3177",
+    "craft-ai-integrations": "d94a3593adcf",
+    "winprint.rs": "bedb1ab87a04",
+    "egui": "3825167ffcd8",
+    "harfbuzz": "cc507829e86a",
+    "indd-utils": "7f3060e5bce7",
+    "vectorcraft": "6b3a6b8788eb",
+    "winit": "60d49bec0ab2"
+   },
+   "ревизий craft-libs в сборке": 1,
+   "ошибок в клоне": 0,
+   "файлов клона с ошибкой": 0,
+   "ошибок в библиотеке": 0,
+   "пакеты с ошибкой": [],
+   "виды": {},
+   "примеры": [],
+   "иначе": [
+    "   |",
+    "18 | vectorcraft-ui-egui = { workspace = true }",
+    "   | ^^^^^^^^^^^^^^^^^^^",
+    "   |",
+    "   = note: `cargo::unused_dependencies` is set to `warn` by default",
+    "help: consider removing the dependency on `vectorcraft-ui-egui`",
+    "warning: `vectorcraft-web` (manifest) generated 1 warning",
+    "    Finished `dev` profile [optimized] target(s) in 4m 33s"
+   ]
+  },
+  "504a120487ea": {
+   "дата": "warning: refname 'HEAD' is ambiguous.\n2026-12-25T18:06:55+01:00",
+   "код": 101,
+   "минут": 0.1,
+   "заменено номеров": 64,
+   "слой": {
+    "craft-libs": "504a120487ea",
+    "acadrust": "468b9d8e3177",
+    "craft-ai-integrations": "d94a3593adcf",
+    "winprint.rs": "bedb1ab87a04",
+    "egui": "3825167ffcd8",
+    "harfbuzz": "cc507829e86a",
+    "indd-utils": "7f3060e5bce7",
+    "vectorcraft": "6b3a6b8788eb",
+    "winit": "60d49bec0ab2"
+   },
+   "ревизий craft-libs в сборке": 1,
+   "ошибок в клоне": 0,
+   "файлов клона с ошибкой": 0,
+   "ошибок в библиотеке": 0,
+   "пакеты с ошибкой": [],
+   "виды": {},
+   "примеры": [],
+   "иначе": [
+    "    Updating git repository `https://github.com/storytold/craft-libs`",
+    "error: patch location `https://github.com/storytold/craft-libs?rev=504a120487ea5b5c39482df3093b2574227295a9` does not contain packages matching `simplecss`",
+    "help: check `simplecss` patch definition for `https://github.com/rust-lang/crates.io-index` in `/work/clone/Cargo.toml`"
+   ]
+  },
+  "bcdf58ee9658": {
+   "дата": "warning: refname 'HEAD' is ambiguous.\n2026-12-25T14:35:25+00:00",
+   "код": 101,
+   "минут": 0.1,
+   "заменено номеров": 64,
+   "слой": {
+    "craft-libs": "bcdf58ee9658",
+    "acadrust": "468b9d8e3177",
+    "craft-ai-integrations": "d94a3593adcf",
+    "winprint.rs": "bedb1ab87a04",
+    "egui": "3825167ffcd8",
+    "harfbuzz": "cc507829e86a",
+    "indd-utils": "7f3060e5bce7",
+    "vectorcraft": "6b3a6b8788eb",
+    "winit": "60d49bec0ab2"
+   },
+   "ревизий craft-libs в сборке": 1,
+   "ошибок в клоне": 0,
+   "файлов клона с ошибкой": 0,
+   "ошибок в библиотеке": 0,
+   "пакеты с ошибкой": [],
+   "виды": {},
+   "примеры": [],
+   "иначе": [
+    "    Updating git repository `https://github.com/storytold/craft-libs`",
+    "error: patch location `https://github.com/storytold/craft-libs?rev=bcdf58ee96581c293c18e0da728cfcbaa2a36072` does not contain packages matching `simplecss`",
+    "help: check `simplecss` patch definition for `https://github.com/rust-lang/crates.io-index` in `/work/clone/Cargo.toml`"
+   ]
+  }
+ }
+}
