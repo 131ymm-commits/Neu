@@ -1,0 +1,1676 @@
+{
+ "в счёте": [
+  "boxcraft",
+  "cadcraft",
+  "craft-anything",
+  "craft-launcher",
+  "deckcraft",
+  "designcraft",
+  "effectcraft",
+  "figcraft",
+  "filmcraft",
+  "fontcraft",
+  "gridcraft",
+  "lightcraft",
+  "loopcraft",
+  "materialcraft",
+  "photocraft",
+  "soundcraft",
+  "stencilcraft",
+  "texturecraft",
+  "vectorcraft",
+  "wordcraft"
+ ],
+ "вне счёта": {
+  "pdfcraft": "замена номеров на своей ревизии его ломает",
+  "anicraft": "замена номеров на своей ревизии его ломает"
+ },
+ "ревизий": 26,
+ "свежая": "2490dbdafbea",
+ "numbers": {
+  "на свежей": [
+   "designcraft",
+   "figcraft",
+   "loopcraft",
+   "photocraft",
+   "vectorcraft"
+  ],
+  "лучшая": "5383656fad25",
+  "на лучшей": [
+   "boxcraft",
+   "craft-launcher",
+   "designcraft",
+   "figcraft",
+   "fontcraft",
+   "loopcraft",
+   "texturecraft"
+  ],
+  "доля на лучшей": 0.35,
+  "ответ": "возможен для группы",
+  "по ревизиям": {
+   "2490dbdafbea": [
+    "2026-12-26",
+    5
+   ],
+   "d22350d16a2f": [
+    "2026-12-25",
+    5
+   ],
+   "504a120487ea": [
+    "2026-12-25",
+    4
+   ],
+   "bcdf58ee9658": [
+    "2026-12-25",
+    4
+   ],
+   "5e5c55bd307b": [
+    "2026-12-24",
+    6
+   ],
+   "7c33613bb368": [
+    "2026-12-23",
+    2
+   ],
+   "d5d340ef93f4": [
+    "2026-12-23",
+    5
+   ],
+   "f21fef9a1a3d": [
+    "2026-12-22",
+    6
+   ],
+   "5383656fad25": [
+    "2026-12-22",
+    7
+   ],
+   "d4d1ef768747": [
+    "2026-12-20",
+    6
+   ],
+   "48083dd36e06": [
+    "2026-12-20",
+    5
+   ],
+   "90305da643fa": [
+    "2026-12-18",
+    4
+   ],
+   "d5f41a7f3e67": [
+    "2026-12-18",
+    4
+   ],
+   "52b9746cbc2f": [
+    "2026-12-18",
+    2
+   ],
+   "ef61dfcc7755": [
+    "2026-12-17",
+    5
+   ],
+   "169291006561": [
+    "2026-12-16",
+    5
+   ],
+   "d525cf04982a": [
+    "2026-12-16",
+    5
+   ],
+   "a754ce614e68": [
+    "2026-12-15",
+    5
+   ],
+   "c09cc994ba80": [
+    "2026-12-15",
+    5
+   ],
+   "abe14c962806": [
+    "2026-12-14",
+    4
+   ],
+   "ab3f6a7693b1": [
+    "2026-12-11",
+    2
+   ],
+   "c7f3ca30aba6": [
+    "2026-12-11",
+    3
+   ],
+   "763a806e44bc": [
+    "2026-12-11",
+    2
+   ],
+   "85856141f162": [
+    "2026-12-11",
+    2
+   ],
+   "8945bdb09b36": [
+    "2026-11-29",
+    1
+   ],
+   "92d392cff132": [
+    "2026-10-27",
+    0
+   ]
+  },
+  "без ответа": 8
+ },
+ "layer": {
+  "на свежей": [
+   "boxcraft",
+   "craft-launcher",
+   "designcraft",
+   "figcraft",
+   "loopcraft",
+   "photocraft",
+   "stencilcraft",
+   "vectorcraft"
+  ],
+  "лучшая": "2490dbdafbea",
+  "на лучшей": [
+   "boxcraft",
+   "craft-launcher",
+   "designcraft",
+   "figcraft",
+   "loopcraft",
+   "photocraft",
+   "stencilcraft",
+   "vectorcraft"
+  ],
+  "доля на лучшей": 0.4,
+  "ответ": "возможен для группы",
+  "по ревизиям": {
+   "2490dbdafbea": [
+    "2026-12-26",
+    8
+   ],
+   "d22350d16a2f": [
+    "2026-12-25",
+    8
+   ],
+   "504a120487ea": [
+    "2026-12-25",
+    7
+   ],
+   "bcdf58ee9658": [
+    "2026-12-25",
+    7
+   ],
+   "5e5c55bd307b": [
+    "2026-12-24",
+    6
+   ],
+   "7c33613bb368": [
+    "2026-12-23",
+    2
+   ],
+   "d5d340ef93f4": [
+    "2026-12-23",
+    6
+   ],
+   "f21fef9a1a3d": [
+    "2026-12-22",
+    6
+   ],
+   "5383656fad25": [
+    "2026-12-22",
+    7
+   ],
+   "d4d1ef768747": [
+    "2026-12-20",
+    6
+   ],
+   "48083dd36e06": [
+    "2026-12-20",
+    5
+   ],
+   "90305da643fa": [
+    "2026-12-18",
+    4
+   ],
+   "d5f41a7f3e67": [
+    "2026-12-18",
+    4
+   ],
+   "52b9746cbc2f": [
+    "2026-12-18",
+    2
+   ],
+   "ef61dfcc7755": [
+    "2026-12-17",
+    5
+   ],
+   "169291006561": [
+    "2026-12-16",
+    5
+   ],
+   "d525cf04982a": [
+    "2026-12-16",
+    5
+   ],
+   "a754ce614e68": [
+    "2026-12-15",
+    5
+   ],
+   "c09cc994ba80": [
+    "2026-12-15",
+    5
+   ],
+   "abe14c962806": [
+    "2026-12-14",
+    4
+   ],
+   "ab3f6a7693b1": [
+    "2026-12-11",
+    2
+   ],
+   "c7f3ca30aba6": [
+    "2026-12-11",
+    3
+   ],
+   "763a806e44bc": [
+    "2026-12-11",
+    2
+   ],
+   "85856141f162": [
+    "2026-12-11",
+    2
+   ],
+   "8945bdb09b36": [
+    "2026-11-29",
+    1
+   ],
+   "92d392cff132": [
+    "2026-10-27",
+    0
+   ]
+  },
+  "без ответа": 8
+ },
+ "цена на свежей": {
+  "медиана ошибок у несобравшихся с полным слоем": 1.5,
+  "клоны": {
+   "filmcraft": {
+    "номера": [
+     30,
+     0
+    ],
+    "полный слой": [
+     30,
+     0
+    ],
+    "файлов": 10,
+    "собрался с полным": false,
+    "пример": "crates/ui-egui/src/app/prefs.rs: [E0061] this method takes 2 arguments but 1 argument was supplied"
+   },
+   "lightcraft": {
+    "номера": [
+     1,
+     1
+    ],
+    "полный слой": [
+     1,
+     0
+    ],
+    "файлов": 1,
+    "собрался с полным": false,
+    "пример": "crates/meta/src/convert.rs: [E0063] missing field `credit` in initializer of `craft_metadata::Metadata`: missing `credit`"
+   },
+   "effectcraft": {
+    "номера": [
+     7,
+     0
+    ],
+    "полный слой": [
+     7,
+     0
+    ],
+    "файлов": 4,
+    "собрался с полным": false,
+    "пример": "crates/media/src/convert.rs: [E0308] mismatched types: expected `craft_color::Matrix`, found a different `craft_color::Matrix`"
+   },
+   "cadcraft": {
+    "номера": [
+     0,
+     1
+    ],
+    "полный слой": [
+     1,
+     0
+    ],
+    "файлов": 1,
+    "собрался с полным": false,
+    "пример": "crates/io/src/svg_read.rs: [E0027] pattern does not mention fields `rx` and `ry`: missing fields `rx` and `ry`"
+   },
+   "deckcraft": {
+    "номера": [
+     0,
+     0
+    ],
+    "полный слой": [
+     7,
+     0
+    ],
+    "файлов": 2,
+    "собрался с полным": false,
+    "пример": "crates/media/src/video.rs: [E0004] non-exhaustive patterns: `&CodecConfig::Cinepak { .. }` not covered: pattern `&CodecConfig::Cinepak { .. }` not covered"
+   },
+   "gridcraft": {
+    "номера": [
+     0,
+     1
+    ],
+    "полный слой": [
+     1,
+     0
+    ],
+    "файлов": 1,
+    "собрался с полным": false,
+    "пример": "crates/ui-egui/src/framework.rs: [E0599] no method named `icon_png` found for struct `HostBuilder` in the current scope: method not found in `HostBuilder`"
+   },
+   "soundcraft": {
+    "номера": [
+     0,
+     1
+    ],
+    "полный слой": [
+     2,
+     0
+    ],
+    "файлов": 2,
+    "собрался с полным": false,
+    "пример": "crates/engine/src/cmd/track.rs: [E0063] missing field `use_defaults` in initializer of `Group`: missing `use_defaults`"
+   },
+   "wordcraft": {
+    "номера": [
+     18,
+     0
+    ],
+    "полный слой": [
+     18,
+     0
+    ],
+    "файлов": 12,
+    "собрался с полным": false,
+    "пример": "crates/ui-egui/src/app/command_board.rs: [E0615] attempted to take value of method `chord` on type `craft::craft_keymap::Trigger`: method, not a field"
+   },
+   "craft-launcher": {
+    "номера": [
+     0,
+     1
+    ],
+    "полный слой": [
+     0,
+     0
+    ],
+    "файлов": 0,
+    "собрался с полным": true,
+    "пример": "help: consider removing the field `workspace.package.repository`"
+   },
+   "texturecraft": {
+    "номера": [
+     1,
+     0
+    ],
+    "полный слой": [
+     1,
+     0
+    ],
+    "файлов": 1,
+    "собрался с полным": false,
+    "пример": "crates/ui-egui/src/autosave_recovery.rs: [E0425] cannot find value `Local` in crate `chrono`: not found in `chrono`"
+   },
+   "fontcraft": {
+    "номера": [
+     0,
+     0
+    ],
+    "полный слой": [
+     1,
+     0
+    ],
+    "файлов": 1,
+    "собрался с полным": false,
+    "пример": "apps/fontcraft/src/library/compare.rs: [E0027] pattern does not mention field `by`: missing field `by`"
+   },
+   "stencilcraft": {
+    "номера": [
+     0,
+     1
+    ],
+    "полный слой": [
+     0,
+     0
+    ],
+    "файлов": 0,
+    "собрался с полным": true,
+    "пример": "help: consider removing the workspace dependency `craft-eps`"
+   },
+   "craft-anything": {
+    "номера": [
+     0,
+     0
+    ],
+    "полный слой": [
+     0,
+     14
+    ],
+    "файлов": 0,
+    "собрался с полным": false,
+    "пример": "/root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs: [E0599] no method named `set_viewport_transparent` found for mutabl"
+   },
+   "materialcraft": {
+    "номера": [
+     20,
+     0
+    ],
+    "полный слой": [
+     20,
+     0
+    ],
+    "файлов": 12,
+    "собрался с полным": false,
+    "пример": "crates/ui-egui/src/data_colors.rs: [E0609] no field `solid` on type `AccentColors`: unknown field"
+   },
+   "boxcraft": {
+    "номера": [
+     0,
+     1
+    ],
+    "полный слой": [
+     0,
+     0
+    ],
+    "файлов": 0,
+    "собрался с полным": true,
+    "пример": "help: Check that the patched package version and available features are compatible"
+   }
+  }
+ },
+ "таблица": {
+  "photocraft": {
+   "своя": "bcdf58ee9658",
+   "numbers": {
+    "bcdf58ee9658": true,
+    "2490dbdafbea": true,
+    "5e5c55bd307b": false,
+    "f21fef9a1a3d": false,
+    "48083dd36e06": false,
+    "52b9746cbc2f": false,
+    "d525cf04982a": false,
+    "abe14c962806": false,
+    "763a806e44bc": false,
+    "92d392cff132": false,
+    "d22350d16a2f": true,
+    "7c33613bb368": false,
+    "5383656fad25": false,
+    "90305da643fa": false,
+    "ef61dfcc7755": false,
+    "a754ce614e68": false,
+    "ab3f6a7693b1": false,
+    "85856141f162": false,
+    "504a120487ea": true,
+    "d5d340ef93f4": false,
+    "d4d1ef768747": false,
+    "d5f41a7f3e67": false,
+    "169291006561": false,
+    "c09cc994ba80": false,
+    "c7f3ca30aba6": false,
+    "8945bdb09b36": false
+   },
+   "layer": {
+    "bcdf58ee9658": true,
+    "2490dbdafbea": true,
+    "5e5c55bd307b": false,
+    "f21fef9a1a3d": false,
+    "48083dd36e06": false,
+    "52b9746cbc2f": false,
+    "d525cf04982a": false,
+    "abe14c962806": false,
+    "763a806e44bc": false,
+    "92d392cff132": false,
+    "d22350d16a2f": true,
+    "7c33613bb368": false,
+    "5383656fad25": false,
+    "90305da643fa": false,
+    "ef61dfcc7755": false,
+    "a754ce614e68": false,
+    "ab3f6a7693b1": false,
+    "85856141f162": false,
+    "504a120487ea": true,
+    "d5d340ef93f4": false,
+    "d4d1ef768747": false,
+    "d5f41a7f3e67": false,
+    "169291006561": false,
+    "c09cc994ba80": false,
+    "c7f3ca30aba6": false,
+    "8945bdb09b36": false
+   },
+   "полный слой на своей": true
+  },
+  "vectorcraft": {
+   "своя": "d22350d16a2f",
+   "numbers": {
+    "d22350d16a2f": true,
+    "2490dbdafbea": true,
+    "5e5c55bd307b": false,
+    "f21fef9a1a3d": false,
+    "48083dd36e06": false,
+    "52b9746cbc2f": false,
+    "d525cf04982a": false,
+    "abe14c962806": false,
+    "85856141f162": false,
+    "92d392cff132": false,
+    "504a120487ea": false,
+    "7c33613bb368": false,
+    "5383656fad25": false,
+    "90305da643fa": false,
+    "ef61dfcc7755": false,
+    "a754ce614e68": false,
+    "ab3f6a7693b1": false,
+    "763a806e44bc": false,
+    "bcdf58ee9658": false,
+    "d5d340ef93f4": false,
+    "d4d1ef768747": false,
+    "d5f41a7f3e67": false,
+    "169291006561": false,
+    "c09cc994ba80": false,
+    "c7f3ca30aba6": false,
+    "8945bdb09b36": false
+   },
+   "layer": {
+    "d22350d16a2f": true,
+    "2490dbdafbea": true,
+    "5e5c55bd307b": false,
+    "f21fef9a1a3d": false,
+    "48083dd36e06": false,
+    "52b9746cbc2f": false,
+    "d525cf04982a": false,
+    "abe14c962806": false,
+    "85856141f162": false,
+    "92d392cff132": false,
+    "504a120487ea": false,
+    "7c33613bb368": false,
+    "5383656fad25": false,
+    "90305da643fa": false,
+    "ef61dfcc7755": false,
+    "a754ce614e68": false,
+    "ab3f6a7693b1": false,
+    "763a806e44bc": false,
+    "bcdf58ee9658": false,
+    "d5d340ef93f4": false,
+    "d4d1ef768747": false,
+    "d5f41a7f3e67": false,
+    "169291006561": false,
+    "c09cc994ba80": false,
+    "c7f3ca30aba6": false,
+    "8945bdb09b36": false
+   },
+   "полный слой на своей": true
+  },
+  "filmcraft": {
+   "своя": "52b9746cbc2f",
+   "numbers": {
+    "52b9746cbc2f": true,
+    "d22350d16a2f": false,
+    "bcdf58ee9658": false,
+    "7c33613bb368": false,
+    "f21fef9a1a3d": false,
+    "d4d1ef768747": false,
+    "90305da643fa": false,
+    "ef61dfcc7755": false,
+    "d525cf04982a": false,
+    "c09cc994ba80": false,
+    "ab3f6a7693b1": false,
+    "763a806e44bc": false,
+    "8945bdb09b36": false,
+    "2490dbdafbea": false,
+    "5e5c55bd307b": false,
+    "5383656fad25": false,
+    "d5f41a7f3e67": false,
+    "a754ce614e68": false,
+    "c7f3ca30aba6": false,
+    "92d392cff132": false,
+    "504a120487ea": false,
+    "d5d340ef93f4": false,
+    "48083dd36e06": false,
+    "169291006561": false,
+    "abe14c962806": false
+   },
+   "layer": {
+    "52b9746cbc2f": true,
+    "d22350d16a2f": false,
+    "bcdf58ee9658": false,
+    "7c33613bb368": false,
+    "f21fef9a1a3d": false,
+    "d4d1ef768747": false,
+    "90305da643fa": false,
+    "ef61dfcc7755": false,
+    "d525cf04982a": false,
+    "c09cc994ba80": false,
+    "ab3f6a7693b1": false,
+    "763a806e44bc": false,
+    "8945bdb09b36": false,
+    "2490dbdafbea": false,
+    "5e5c55bd307b": false,
+    "5383656fad25": false,
+    "d5f41a7f3e67": false,
+    "a754ce614e68": false,
+    "c7f3ca30aba6": false,
+    "92d392cff132": false,
+    "504a120487ea": false,
+    "d5d340ef93f4": false,
+    "48083dd36e06": false,
+    "169291006561": false,
+    "abe14c962806": false
+   },
+   "полный слой на своей": true
+  },
+  "lightcraft": {
+   "своя": "ef61dfcc7755",
+   "numbers": {
+    "ef61dfcc7755": true,
+    "2490dbdafbea": false,
+    "bcdf58ee9658": false,
+    "d5d340ef93f4": false,
+    "d4d1ef768747": false,
+    "d5f41a7f3e67": false,
+    "d525cf04982a": true,
+    "abe14c962806": false,
+    "763a806e44bc": false,
+    "92d392cff132": false,
+    "d22350d16a2f": false,
+    "5e5c55bd307b": false,
+    "f21fef9a1a3d": false,
+    "48083dd36e06": false,
+    "52b9746cbc2f": false,
+    "a754ce614e68": false,
+    "ab3f6a7693b1": false,
+    "504a120487ea": false,
+    "7c33613bb368": false,
+    "5383656fad25": false,
+    "90305da643fa": false,
+    "169291006561": true,
+    "c09cc994ba80": true,
+    "c7f3ca30aba6": false,
+    "8945bdb09b36": false
+   },
+   "layer": {
+    "ef61dfcc7755": true,
+    "2490dbdafbea": false,
+    "bcdf58ee9658": false,
+    "d5d340ef93f4": false,
+    "d4d1ef768747": false,
+    "d5f41a7f3e67": false,
+    "d525cf04982a": true,
+    "abe14c962806": false,
+    "763a806e44bc": false,
+    "92d392cff132": false,
+    "d22350d16a2f": false,
+    "5e5c55bd307b": false,
+    "f21fef9a1a3d": false,
+    "48083dd36e06": false,
+    "52b9746cbc2f": false,
+    "a754ce614e68": false,
+    "ab3f6a7693b1": false,
+    "504a120487ea": false,
+    "7c33613bb368": false,
+    "5383656fad25": false,
+    "90305da643fa": false,
+    "169291006561": true,
+    "c09cc994ba80": true,
+    "c7f3ca30aba6": false,
+    "8945bdb09b36": false
+   },
+   "полный слой на своей": true
+  },
+  "effectcraft": {
+   "своя": "a754ce614e68",
+   "numbers": {
+    "a754ce614e68": true,
+    "2490dbdafbea": false,
+    "bcdf58ee9658": false,
+    "d5d340ef93f4": false,
+    "d4d1ef768747": false,
+    "d5f41a7f3e67": false,
+    "169291006561": false,
+    "abe14c962806": false,
+    "763a806e44bc": false,
+    "92d392cff132": false,
+    "d22350d16a2f": false,
+    "5e5c55bd307b": false,
+    "f21fef9a1a3d": false,
+    "48083dd36e06": false,
+    "52b9746cbc2f": false,
+    "d525cf04982a": false,
+    "ab3f6a7693b1": false,
+    "504a120487ea": false,
+    "7c33613bb368": false,
+    "5383656fad25": false,
+    "90305da643fa": false,
+    "ef61dfcc7755": false,
+    "c09cc994ba80": false,
+    "c7f3ca30aba6": false,
+    "8945bdb09b36": false
+   },
+   "layer": {
+    "a754ce614e68": true,
+    "2490dbdafbea": false,
+    "bcdf58ee9658": false,
+    "d5d340ef93f4": false,
+    "d4d1ef768747": false,
+    "d5f41a7f3e67": false,
+    "169291006561": false,
+    "abe14c962806": false,
+    "763a806e44bc": false,
+    "92d392cff132": false,
+    "d22350d16a2f": false,
+    "5e5c55bd307b": false,
+    "f21fef9a1a3d": false,
+    "48083dd36e06": false,
+    "52b9746cbc2f": false,
+    "d525cf04982a": false,
+    "ab3f6a7693b1": false,
+    "504a120487ea": false,
+    "7c33613bb368": false,
+    "5383656fad25": false,
+    "90305da643fa": false,
+    "ef61dfcc7755": false,
+    "c09cc994ba80": false,
+    "c7f3ca30aba6": false,
+    "8945bdb09b36": false
+   },
+   "полный слой на своей": true
+  },
+  "designcraft": {
+   "своя": "48083dd36e06",
+   "numbers": {
+    "48083dd36e06": true,
+    "2490dbdafbea": true,
+    "bcdf58ee9658": true,
+    "d5d340ef93f4": true,
+    "d4d1ef768747": true,
+    "52b9746cbc2f": false,
+    "d525cf04982a": false,
+    "abe14c962806": false,
+    "85856141f162": false,
+    "92d392cff132": false,
+    "d22350d16a2f": true,
+    "5e5c55bd307b": true,
+    "f21fef9a1a3d": true,
+    "90305da643fa": false,
+    "ef61dfcc7755": false,
+    "a754ce614e68": false,
+    "ab3f6a7693b1": false,
+    "504a120487ea": true,
+    "7c33613bb368": false,
+    "5383656fad25": true,
+    "d5f41a7f3e67": false,
+    "169291006561": false,
+    "c09cc994ba80": false,
+    "c7f3ca30aba6": false,
+    "8945bdb09b36": false
+   },
+   "layer": {
+    "48083dd36e06": true,
+    "2490dbdafbea": true,
+    "bcdf58ee9658": true,
+    "d5d340ef93f4": true,
+    "d4d1ef768747": true,
+    "52b9746cbc2f": false,
+    "d525cf04982a": false,
+    "abe14c962806": false,
+    "85856141f162": false,
+    "92d392cff132": false,
+    "d22350d16a2f": true,
+    "5e5c55bd307b": true,
+    "f21fef9a1a3d": true,
+    "90305da643fa": false,
+    "ef61dfcc7755": false,
+    "a754ce614e68": false,
+    "ab3f6a7693b1": false,
+    "504a120487ea": true,
+    "7c33613bb368": false,
+    "5383656fad25": true,
+    "d5f41a7f3e67": false,
+    "169291006561": false,
+    "c09cc994ba80": false,
+    "c7f3ca30aba6": false,
+    "8945bdb09b36": false
+   },
+   "полный слой на своей": true
+  },
+  "cadcraft": {
+   "своя": "85856141f162",
+   "numbers": {
+    "85856141f162": true,
+    "2490dbdafbea": false,
+    "504a120487ea": false,
+    "5e5c55bd307b": false,
+    "d5d340ef93f4": false,
+    "5383656fad25": false,
+    "48083dd36e06": false,
+    "d5f41a7f3e67": false,
+    "ef61dfcc7755": false,
+    "d525cf04982a": false,
+    "c09cc994ba80": false,
+    "ab3f6a7693b1": true,
+    "763a806e44bc": true,
+    "92d392cff132": false,
+    "d22350d16a2f": false,
+    "bcdf58ee9658": false,
+    "7c33613bb368": true,
+    "f21fef9a1a3d": false,
+    "d4d1ef768747": false,
+    "90305da643fa": false,
+    "52b9746cbc2f": false,
+    "169291006561": false,
+    "a754ce614e68": false,
+    "abe14c962806": true,
+    "c7f3ca30aba6": true,
+    "8945bdb09b36": true
+   },
+   "layer": {
+    "85856141f162": true,
+    "2490dbdafbea": false,
+    "504a120487ea": false,
+    "5e5c55bd307b": false,
+    "d5d340ef93f4": false,
+    "5383656fad25": false,
+    "48083dd36e06": false,
+    "d5f41a7f3e67": false,
+    "ef61dfcc7755": false,
+    "d525cf04982a": false,
+    "c09cc994ba80": false,
+    "ab3f6a7693b1": true,
+    "763a806e44bc": true,
+    "92d392cff132": false,
+    "d22350d16a2f": false,
+    "bcdf58ee9658": false,
+    "7c33613bb368": true,
+    "f21fef9a1a3d": false,
+    "d4d1ef768747": false,
+    "90305da643fa": false,
+    "52b9746cbc2f": false,
+    "169291006561": false,
+    "a754ce614e68": false,
+    "abe14c962806": true,
+    "c7f3ca30aba6": true,
+    "8945bdb09b36": true
+   },
+   "полный слой на своей": true
+  },
+  "deckcraft": {
+   "своя": "c7f3ca30aba6",
+   "numbers": {
+    "c7f3ca30aba6": true,
+    "2490dbdafbea": false,
+    "d22350d16a2f": false,
+    "504a120487ea": false,
+    "bcdf58ee9658": false,
+    "5e5c55bd307b": false,
+    "7c33613bb368": false,
+    "d5d340ef93f4": false,
+    "f21fef9a1a3d": false,
+    "5383656fad25": false,
+    "d4d1ef768747": false,
+    "48083dd36e06": false,
+    "90305da643fa": false,
+    "d5f41a7f3e67": false,
+    "52b9746cbc2f": false,
+    "ef61dfcc7755": false,
+    "169291006561": false,
+    "d525cf04982a": false,
+    "a754ce614e68": false,
+    "c09cc994ba80": false,
+    "abe14c962806": false,
+    "ab3f6a7693b1": false,
+    "85856141f162": false,
+    "763a806e44bc": false,
+    "8945bdb09b36": false,
+    "92d392cff132": false
+   },
+   "layer": {
+    "c7f3ca30aba6": true,
+    "2490dbdafbea": false,
+    "d22350d16a2f": false,
+    "504a120487ea": false,
+    "bcdf58ee9658": false,
+    "5e5c55bd307b": false,
+    "7c33613bb368": false,
+    "d5d340ef93f4": false,
+    "f21fef9a1a3d": false,
+    "5383656fad25": false,
+    "d4d1ef768747": false,
+    "48083dd36e06": false,
+    "90305da643fa": false,
+    "d5f41a7f3e67": false,
+    "52b9746cbc2f": false,
+    "ef61dfcc7755": false,
+    "169291006561": false,
+    "d525cf04982a": false,
+    "a754ce614e68": false,
+    "c09cc994ba80": false,
+    "abe14c962806": false,
+    "ab3f6a7693b1": false,
+    "85856141f162": false,
+    "763a806e44bc": false,
+    "8945bdb09b36": false,
+    "92d392cff132": false
+   },
+   "полный слой на своей": true
+  },
+  "gridcraft": {
+   "своя": "d525cf04982a",
+   "numbers": {
+    "d525cf04982a": true,
+    "2490dbdafbea": false,
+    "504a120487ea": false,
+    "5e5c55bd307b": false,
+    "d5d340ef93f4": false,
+    "5383656fad25": false,
+    "48083dd36e06": false,
+    "d5f41a7f3e67": false,
+    "ef61dfcc7755": true,
+    "a754ce614e68": true,
+    "abe14c962806": true,
+    "c7f3ca30aba6": false,
+    "85856141f162": true,
+    "92d392cff132": false,
+    "d22350d16a2f": false,
+    "bcdf58ee9658": false,
+    "7c33613bb368": true,
+    "f21fef9a1a3d": false,
+    "d4d1ef768747": false,
+    "90305da643fa": false,
+    "52b9746cbc2f": true,
+    "169291006561": true,
+    "c09cc994ba80": true,
+    "ab3f6a7693b1": true,
+    "8945bdb09b36": false
+   },
+   "layer": {
+    "d525cf04982a": true,
+    "2490dbdafbea": false,
+    "504a120487ea": false,
+    "5e5c55bd307b": false,
+    "d5d340ef93f4": false,
+    "5383656fad25": false,
+    "48083dd36e06": false,
+    "d5f41a7f3e67": false,
+    "ef61dfcc7755": true,
+    "a754ce614e68": true,
+    "abe14c962806": true,
+    "c7f3ca30aba6": false,
+    "85856141f162": true,
+    "92d392cff132": false,
+    "d22350d16a2f": false,
+    "bcdf58ee9658": false,
+    "7c33613bb368": true,
+    "f21fef9a1a3d": false,
+    "d4d1ef768747": false,
+    "90305da643fa": false,
+    "52b9746cbc2f": true,
+    "169291006561": true,
+    "c09cc994ba80": true,
+    "ab3f6a7693b1": true,
+    "8945bdb09b36": false
+   },
+   "полный слой на своей": true
+  },
+  "soundcraft": {
+   "своя": "abe14c962806",
+   "numbers": {
+    "abe14c962806": true,
+    "2490dbdafbea": false,
+    "504a120487ea": false,
+    "5e5c55bd307b": false,
+    "d5d340ef93f4": false,
+    "5383656fad25": false,
+    "48083dd36e06": false,
+    "d5f41a7f3e67": false,
+    "ef61dfcc7755": true,
+    "d525cf04982a": true,
+    "c09cc994ba80": true,
+    "c7f3ca30aba6": false,
+    "763a806e44bc": false,
+    "92d392cff132": false,
+    "d22350d16a2f": false,
+    "bcdf58ee9658": false,
+    "7c33613bb368": false,
+    "f21fef9a1a3d": false,
+    "d4d1ef768747": false,
+    "90305da643fa": false,
+    "52b9746cbc2f": false,
+    "169291006561": true,
+    "a754ce614e68": true,
+    "ab3f6a7693b1": false,
+    "8945bdb09b36": false
+   },
+   "layer": {
+    "abe14c962806": true,
+    "2490dbdafbea": false,
+    "504a120487ea": false,
+    "5e5c55bd307b": false,
+    "d5d340ef93f4": false,
+    "5383656fad25": false,
+    "48083dd36e06": false,
+    "d5f41a7f3e67": false,
+    "ef61dfcc7755": true,
+    "d525cf04982a": true,
+    "c09cc994ba80": true,
+    "c7f3ca30aba6": false,
+    "763a806e44bc": false,
+    "92d392cff132": false,
+    "d22350d16a2f": false,
+    "bcdf58ee9658": false,
+    "7c33613bb368": false,
+    "f21fef9a1a3d": false,
+    "d4d1ef768747": false,
+    "90305da643fa": false,
+    "52b9746cbc2f": false,
+    "169291006561": true,
+    "a754ce614e68": true,
+    "ab3f6a7693b1": false,
+    "8945bdb09b36": false
+   },
+   "полный слой на своей": true
+  },
+  "wordcraft": {
+   "своя": "c09cc994ba80",
+   "numbers": {
+    "c09cc994ba80": true,
+    "2490dbdafbea": false,
+    "504a120487ea": false,
+    "5e5c55bd307b": false,
+    "d5d340ef93f4": false,
+    "5383656fad25": false,
+    "48083dd36e06": false,
+    "d5f41a7f3e67": false,
+    "ef61dfcc7755": true,
+    "d525cf04982a": true,
+    "abe14c962806": false,
+    "c7f3ca30aba6": false,
+    "85856141f162": false,
+    "92d392cff132": false,
+    "d22350d16a2f": false,
+    "bcdf58ee9658": false,
+    "7c33613bb368": false,
+    "f21fef9a1a3d": false,
+    "d4d1ef768747": false,
+    "90305da643fa": false,
+    "52b9746cbc2f": false,
+    "169291006561": true,
+    "a754ce614e68": true,
+    "ab3f6a7693b1": false,
+    "8945bdb09b36": false
+   },
+   "layer": {
+    "c09cc994ba80": true,
+    "2490dbdafbea": false,
+    "504a120487ea": false,
+    "5e5c55bd307b": false,
+    "d5d340ef93f4": false,
+    "5383656fad25": false,
+    "48083dd36e06": false,
+    "d5f41a7f3e67": false,
+    "ef61dfcc7755": true,
+    "d525cf04982a": true,
+    "abe14c962806": false,
+    "c7f3ca30aba6": false,
+    "85856141f162": false,
+    "92d392cff132": false,
+    "d22350d16a2f": false,
+    "bcdf58ee9658": false,
+    "7c33613bb368": false,
+    "f21fef9a1a3d": false,
+    "d4d1ef768747": false,
+    "90305da643fa": false,
+    "52b9746cbc2f": false,
+    "169291006561": true,
+    "a754ce614e68": true,
+    "ab3f6a7693b1": false,
+    "8945bdb09b36": false
+   },
+   "полный слой на своей": true
+  },
+  "craft-launcher": {
+   "своя": "90305da643fa",
+   "numbers": {
+    "90305da643fa": true,
+    "2490dbdafbea": false,
+    "d22350d16a2f": false,
+    "504a120487ea": false,
+    "bcdf58ee9658": false,
+    "5e5c55bd307b": true,
+    "7c33613bb368": false,
+    "d5d340ef93f4": true,
+    "f21fef9a1a3d": true,
+    "5383656fad25": true,
+    "d4d1ef768747": true,
+    "48083dd36e06": true,
+    "d5f41a7f3e67": true,
+    "52b9746cbc2f": false,
+    "ef61dfcc7755": false,
+    "169291006561": false,
+    "d525cf04982a": false,
+    "a754ce614e68": false,
+    "c09cc994ba80": false,
+    "abe14c962806": false,
+    "ab3f6a7693b1": false,
+    "c7f3ca30aba6": false,
+    "763a806e44bc": false,
+    "85856141f162": false,
+    "8945bdb09b36": false,
+    "92d392cff132": false
+   },
+   "layer": {
+    "90305da643fa": true,
+    "2490dbdafbea": true,
+    "d22350d16a2f": true,
+    "504a120487ea": true,
+    "bcdf58ee9658": true,
+    "5e5c55bd307b": true,
+    "7c33613bb368": false,
+    "d5d340ef93f4": true,
+    "f21fef9a1a3d": true,
+    "5383656fad25": true,
+    "d4d1ef768747": true,
+    "48083dd36e06": true,
+    "d5f41a7f3e67": true,
+    "52b9746cbc2f": false,
+    "ef61dfcc7755": false,
+    "169291006561": false,
+    "d525cf04982a": false,
+    "a754ce614e68": false,
+    "c09cc994ba80": false,
+    "abe14c962806": false,
+    "ab3f6a7693b1": false,
+    "c7f3ca30aba6": false,
+    "763a806e44bc": false,
+    "85856141f162": false,
+    "8945bdb09b36": false,
+    "92d392cff132": false
+   },
+   "полный слой на своей": true
+  },
+  "figcraft": {
+   "своя": "d4d1ef768747",
+   "numbers": {
+    "d4d1ef768747": true,
+    "2490dbdafbea": true,
+    "bcdf58ee9658": true,
+    "d5d340ef93f4": true,
+    "48083dd36e06": false,
+    "52b9746cbc2f": false,
+    "d525cf04982a": false,
+    "abe14c962806": false,
+    "85856141f162": false,
+    "92d392cff132": false,
+    "d22350d16a2f": true,
+    "5e5c55bd307b": true,
+    "f21fef9a1a3d": true,
+    "90305da643fa": false,
+    "ef61dfcc7755": false,
+    "a754ce614e68": false,
+    "ab3f6a7693b1": false,
+    "763a806e44bc": false,
+    "504a120487ea": true,
+    "7c33613bb368": false,
+    "5383656fad25": true,
+    "d5f41a7f3e67": false,
+    "169291006561": false,
+    "c09cc994ba80": false,
+    "c7f3ca30aba6": false,
+    "8945bdb09b36": false
+   },
+   "layer": {
+    "d4d1ef768747": true,
+    "2490dbdafbea": true,
+    "bcdf58ee9658": true,
+    "d5d340ef93f4": true,
+    "48083dd36e06": false,
+    "52b9746cbc2f": false,
+    "d525cf04982a": false,
+    "abe14c962806": false,
+    "85856141f162": false,
+    "92d392cff132": false,
+    "d22350d16a2f": true,
+    "5e5c55bd307b": true,
+    "f21fef9a1a3d": true,
+    "90305da643fa": false,
+    "ef61dfcc7755": false,
+    "a754ce614e68": false,
+    "ab3f6a7693b1": false,
+    "763a806e44bc": false,
+    "504a120487ea": true,
+    "7c33613bb368": false,
+    "5383656fad25": true,
+    "d5f41a7f3e67": false,
+    "169291006561": false,
+    "c09cc994ba80": false,
+    "c7f3ca30aba6": false,
+    "8945bdb09b36": false
+   },
+   "полный слой на своей": true
+  },
+  "loopcraft": {
+   "своя": "5383656fad25",
+   "numbers": {
+    "5383656fad25": true,
+    "2490dbdafbea": true,
+    "d22350d16a2f": true,
+    "504a120487ea": true,
+    "bcdf58ee9658": true,
+    "5e5c55bd307b": true,
+    "7c33613bb368": false,
+    "d5d340ef93f4": true,
+    "f21fef9a1a3d": false,
+    "d4d1ef768747": false,
+    "48083dd36e06": false,
+    "90305da643fa": false,
+    "d5f41a7f3e67": false,
+    "52b9746cbc2f": false,
+    "ef61dfcc7755": false,
+    "169291006561": false,
+    "d525cf04982a": false,
+    "a754ce614e68": false,
+    "c09cc994ba80": false,
+    "abe14c962806": false,
+    "ab3f6a7693b1": false,
+    "c7f3ca30aba6": false,
+    "763a806e44bc": false,
+    "85856141f162": false,
+    "8945bdb09b36": false,
+    "92d392cff132": false
+   },
+   "layer": {
+    "5383656fad25": true,
+    "2490dbdafbea": true,
+    "d22350d16a2f": true,
+    "504a120487ea": true,
+    "bcdf58ee9658": true,
+    "5e5c55bd307b": true,
+    "7c33613bb368": false,
+    "d5d340ef93f4": true,
+    "f21fef9a1a3d": false,
+    "d4d1ef768747": false,
+    "48083dd36e06": false,
+    "90305da643fa": false,
+    "d5f41a7f3e67": false,
+    "52b9746cbc2f": false,
+    "ef61dfcc7755": false,
+    "169291006561": false,
+    "d525cf04982a": false,
+    "a754ce614e68": false,
+    "c09cc994ba80": false,
+    "abe14c962806": false,
+    "ab3f6a7693b1": false,
+    "c7f3ca30aba6": false,
+    "763a806e44bc": false,
+    "85856141f162": false,
+    "8945bdb09b36": false,
+    "92d392cff132": false
+   },
+   "полный слой на своей": true
+  },
+  "texturecraft": {
+   "своя": "d5f41a7f3e67",
+   "numbers": {
+    "d5f41a7f3e67": true,
+    "2490dbdafbea": false,
+    "504a120487ea": false,
+    "5e5c55bd307b": false,
+    "d5d340ef93f4": false,
+    "5383656fad25": true,
+    "48083dd36e06": true,
+    "52b9746cbc2f": false,
+    "169291006561": false,
+    "a754ce614e68": false,
+    "abe14c962806": false,
+    "c7f3ca30aba6": false,
+    "763a806e44bc": false,
+    "92d392cff132": false,
+    "d22350d16a2f": false,
+    "bcdf58ee9658": false,
+    "7c33613bb368": false,
+    "f21fef9a1a3d": true,
+    "d4d1ef768747": true,
+    "90305da643fa": true,
+    "ef61dfcc7755": false,
+    "d525cf04982a": false,
+    "c09cc994ba80": false,
+    "ab3f6a7693b1": false,
+    "8945bdb09b36": false
+   },
+   "layer": {
+    "d5f41a7f3e67": true,
+    "2490dbdafbea": false,
+    "504a120487ea": false,
+    "5e5c55bd307b": false,
+    "d5d340ef93f4": false,
+    "5383656fad25": true,
+    "48083dd36e06": true,
+    "52b9746cbc2f": false,
+    "169291006561": false,
+    "a754ce614e68": false,
+    "abe14c962806": false,
+    "c7f3ca30aba6": false,
+    "763a806e44bc": false,
+    "92d392cff132": false,
+    "d22350d16a2f": false,
+    "bcdf58ee9658": false,
+    "7c33613bb368": false,
+    "f21fef9a1a3d": true,
+    "d4d1ef768747": true,
+    "90305da643fa": true,
+    "ef61dfcc7755": false,
+    "d525cf04982a": false,
+    "c09cc994ba80": false,
+    "ab3f6a7693b1": false,
+    "8945bdb09b36": false
+   },
+   "полный слой на своей": true
+  },
+  "fontcraft": {
+   "своя": "f21fef9a1a3d",
+   "numbers": {
+    "f21fef9a1a3d": true,
+    "2490dbdafbea": false,
+    "d22350d16a2f": false,
+    "504a120487ea": false,
+    "bcdf58ee9658": false,
+    "5e5c55bd307b": false,
+    "7c33613bb368": false,
+    "d5d340ef93f4": false,
+    "5383656fad25": true,
+    "d4d1ef768747": true,
+    "48083dd36e06": true,
+    "90305da643fa": true,
+    "d5f41a7f3e67": true,
+    "52b9746cbc2f": false,
+    "ef61dfcc7755": false,
+    "169291006561": false,
+    "d525cf04982a": false,
+    "a754ce614e68": false,
+    "c09cc994ba80": false,
+    "abe14c962806": false,
+    "ab3f6a7693b1": false,
+    "c7f3ca30aba6": false,
+    "85856141f162": false,
+    "763a806e44bc": false,
+    "8945bdb09b36": false,
+    "92d392cff132": false
+   },
+   "layer": {
+    "f21fef9a1a3d": true,
+    "2490dbdafbea": false,
+    "d22350d16a2f": false,
+    "504a120487ea": false,
+    "bcdf58ee9658": false,
+    "5e5c55bd307b": false,
+    "7c33613bb368": false,
+    "d5d340ef93f4": true,
+    "5383656fad25": true,
+    "d4d1ef768747": true,
+    "48083dd36e06": true,
+    "90305da643fa": true,
+    "d5f41a7f3e67": true,
+    "52b9746cbc2f": false,
+    "ef61dfcc7755": false,
+    "169291006561": false,
+    "d525cf04982a": false,
+    "a754ce614e68": false,
+    "c09cc994ba80": false,
+    "abe14c962806": false,
+    "ab3f6a7693b1": false,
+    "c7f3ca30aba6": false,
+    "85856141f162": false,
+    "763a806e44bc": false,
+    "8945bdb09b36": false,
+    "92d392cff132": false
+   },
+   "полный слой на своей": true
+  },
+  "stencilcraft": {
+   "своя": "5e5c55bd307b",
+   "numbers": {
+    "5e5c55bd307b": true,
+    "2490dbdafbea": false,
+    "d22350d16a2f": false,
+    "504a120487ea": false,
+    "bcdf58ee9658": false,
+    "7c33613bb368": false,
+    "d5d340ef93f4": false,
+    "f21fef9a1a3d": false,
+    "5383656fad25": false,
+    "d4d1ef768747": false,
+    "48083dd36e06": false,
+    "90305da643fa": false,
+    "d5f41a7f3e67": false,
+    "52b9746cbc2f": false,
+    "ef61dfcc7755": false,
+    "169291006561": false,
+    "d525cf04982a": false,
+    "a754ce614e68": false,
+    "c09cc994ba80": false,
+    "abe14c962806": false,
+    "ab3f6a7693b1": false,
+    "c7f3ca30aba6": false,
+    "85856141f162": false,
+    "763a806e44bc": false,
+    "8945bdb09b36": false,
+    "92d392cff132": false
+   },
+   "layer": {
+    "5e5c55bd307b": true,
+    "2490dbdafbea": true,
+    "d22350d16a2f": true,
+    "504a120487ea": true,
+    "bcdf58ee9658": true,
+    "7c33613bb368": false,
+    "d5d340ef93f4": false,
+    "f21fef9a1a3d": false,
+    "5383656fad25": false,
+    "d4d1ef768747": false,
+    "48083dd36e06": false,
+    "90305da643fa": false,
+    "d5f41a7f3e67": false,
+    "52b9746cbc2f": false,
+    "ef61dfcc7755": false,
+    "169291006561": false,
+    "d525cf04982a": false,
+    "a754ce614e68": false,
+    "c09cc994ba80": false,
+    "abe14c962806": false,
+    "ab3f6a7693b1": false,
+    "c7f3ca30aba6": false,
+    "85856141f162": false,
+    "763a806e44bc": false,
+    "8945bdb09b36": false,
+    "92d392cff132": false
+   },
+   "полный слой на своей": true
+  },
+  "craft-anything": {
+   "своя": "763a806e44bc",
+   "numbers": {
+    "763a806e44bc": true,
+    "2490dbdafbea": false,
+    "504a120487ea": false,
+    "5e5c55bd307b": false,
+    "d5d340ef93f4": false,
+    "5383656fad25": false,
+    "48083dd36e06": false,
+    "d5f41a7f3e67": false,
+    "ef61dfcc7755": false,
+    "d525cf04982a": false,
+    "c09cc994ba80": false,
+    "ab3f6a7693b1": false,
+    "85856141f162": false,
+    "92d392cff132": false,
+    "d22350d16a2f": false,
+    "bcdf58ee9658": false,
+    "7c33613bb368": false,
+    "f21fef9a1a3d": false,
+    "d4d1ef768747": false,
+    "90305da643fa": false,
+    "52b9746cbc2f": false,
+    "169291006561": false,
+    "a754ce614e68": false,
+    "abe14c962806": false,
+    "c7f3ca30aba6": true,
+    "8945bdb09b36": false
+   },
+   "layer": {
+    "763a806e44bc": true,
+    "2490dbdafbea": false,
+    "504a120487ea": false,
+    "5e5c55bd307b": false,
+    "d5d340ef93f4": false,
+    "5383656fad25": false,
+    "48083dd36e06": false,
+    "d5f41a7f3e67": false,
+    "ef61dfcc7755": false,
+    "d525cf04982a": false,
+    "c09cc994ba80": false,
+    "ab3f6a7693b1": false,
+    "85856141f162": false,
+    "92d392cff132": false,
+    "d22350d16a2f": false,
+    "bcdf58ee9658": false,
+    "7c33613bb368": false,
+    "f21fef9a1a3d": false,
+    "d4d1ef768747": false,
+    "90305da643fa": false,
+    "52b9746cbc2f": false,
+    "169291006561": false,
+    "a754ce614e68": false,
+    "abe14c962806": false,
+    "c7f3ca30aba6": true,
+    "8945bdb09b36": false
+   },
+   "полный слой на своей": true
+  },
+  "materialcraft": {
+   "своя": "169291006561",
+   "numbers": {
+    "169291006561": true,
+    "2490dbdafbea": false,
+    "504a120487ea": false,
+    "5e5c55bd307b": false,
+    "d5d340ef93f4": false,
+    "5383656fad25": false,
+    "48083dd36e06": false,
+    "d5f41a7f3e67": false,
+    "ef61dfcc7755": true,
+    "a754ce614e68": true,
+    "abe14c962806": true,
+    "c7f3ca30aba6": false,
+    "763a806e44bc": false,
+    "92d392cff132": false,
+    "d22350d16a2f": false,
+    "bcdf58ee9658": false,
+    "7c33613bb368": false,
+    "f21fef9a1a3d": false,
+    "d4d1ef768747": false,
+    "90305da643fa": false,
+    "52b9746cbc2f": false,
+    "d525cf04982a": true,
+    "c09cc994ba80": true,
+    "ab3f6a7693b1": false,
+    "85856141f162": false,
+    "8945bdb09b36": false
+   },
+   "layer": {
+    "169291006561": true,
+    "2490dbdafbea": false,
+    "504a120487ea": false,
+    "5e5c55bd307b": false,
+    "d5d340ef93f4": false,
+    "5383656fad25": false,
+    "48083dd36e06": false,
+    "d5f41a7f3e67": false,
+    "ef61dfcc7755": true,
+    "a754ce614e68": true,
+    "abe14c962806": true,
+    "c7f3ca30aba6": false,
+    "763a806e44bc": false,
+    "92d392cff132": false,
+    "d22350d16a2f": false,
+    "bcdf58ee9658": false,
+    "7c33613bb368": false,
+    "f21fef9a1a3d": false,
+    "d4d1ef768747": false,
+    "90305da643fa": false,
+    "52b9746cbc2f": false,
+    "d525cf04982a": true,
+    "c09cc994ba80": true,
+    "ab3f6a7693b1": false,
+    "85856141f162": false,
+    "8945bdb09b36": false
+   },
+   "полный слой на своей": true
+  },
+  "boxcraft": {
+   "своя": "d5d340ef93f4",
+   "numbers": {
+    "d5d340ef93f4": true,
+    "2490dbdafbea": false,
+    "d22350d16a2f": false,
+    "504a120487ea": false,
+    "bcdf58ee9658": false,
+    "5e5c55bd307b": true,
+    "7c33613bb368": false,
+    "f21fef9a1a3d": true,
+    "5383656fad25": true,
+    "d4d1ef768747": true,
+    "48083dd36e06": true,
+    "90305da643fa": true,
+    "d5f41a7f3e67": true,
+    "52b9746cbc2f": false,
+    "ef61dfcc7755": false,
+    "169291006561": false,
+    "d525cf04982a": false,
+    "a754ce614e68": false,
+    "c09cc994ba80": false,
+    "abe14c962806": false,
+    "ab3f6a7693b1": false,
+    "c7f3ca30aba6": false,
+    "763a806e44bc": false,
+    "85856141f162": false,
+    "8945bdb09b36": false,
+    "92d392cff132": false
+   },
+   "layer": {
+    "d5d340ef93f4": true,
+    "2490dbdafbea": true,
+    "d22350d16a2f": true,
+    "504a120487ea": true,
+    "bcdf58ee9658": true,
+    "5e5c55bd307b": true,
+    "7c33613bb368": false,
+    "f21fef9a1a3d": true,
+    "5383656fad25": true,
+    "d4d1ef768747": true,
+    "48083dd36e06": true,
+    "90305da643fa": true,
+    "d5f41a7f3e67": true,
+    "52b9746cbc2f": false,
+    "ef61dfcc7755": false,
+    "169291006561": false,
+    "d525cf04982a": false,
+    "a754ce614e68": false,
+    "c09cc994ba80": false,
+    "abe14c962806": false,
+    "ab3f6a7693b1": false,
+    "c7f3ca30aba6": false,
+    "763a806e44bc": false,
+    "85856141f162": false,
+    "8945bdb09b36": false,
+    "92d392cff132": false
+   },
+   "полный слой на своей": true
+  }
+ }
+}

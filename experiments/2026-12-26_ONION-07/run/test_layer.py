@@ -32,4 +32,6 @@ assert said("    Updating git\nerror: patch location does not contain\nhelp: che
 one = lambda n, src, *d: f'[[package]]\nname = "{n}"\nversion = "1.0.0"\n' + (f'source = "git+https://github.com/storytold/{src}"\n' if src else "") + (f"dependencies = [{', '.join(repr(x) for x in d)}]\n" if d else "").replace("'", '"') + "\n"
 build = one("app", "", f"color 1.0.0 (git+https://github.com/storytold/craft-libs?rev={A})", "eps") + one("color", f"craft-libs?rev={A}#{A}") + one("color", f"craft-libs?rev={B}#{B}") + one("pdf", f"craft-libs?rev={B}#{B}", f"color 1.0.0 (git+https://github.com/storytold/craft-libs?rev={B})") + one("eps", f"vectorcraft.git?rev={C}#{C}", "pdf")
 assert lodgers(build, A) == {f"pdf {B[:12]}": ["eps (storytold/vectorcraft)"]} and lodgers(build.replace(B, A), A) == {}
+library = one("pdf", "") + one("pdf", f"craft-libs?rev={B}#{B}") + one("tool", "", "pdf 1.0.0") + one("eps", f"vectorcraft.git?rev={C}#{C}", f"pdf 1.0.0 (git+https://github.com/storytold/craft-libs?rev={B})")
+assert lodgers(library, A) == {f"pdf {B[:12]}": ["eps (storytold/vectorcraft)"]}      # tool держит местный pdf, а не старый
 print("верно")

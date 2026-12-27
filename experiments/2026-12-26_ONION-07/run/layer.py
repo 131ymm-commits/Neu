@@ -70,7 +70,9 @@ def lodgers(lock, sha):
     """Пакеты других ревизий библиотеки в сборке и кто на них опирается (кроме них самих): пакет и ревизия → пакеты и их хранилища."""
     packs = tomllib.loads(lock)["package"]; home = lambda p: (re.search(r"github\.com/([\w.-]+/[\w.-]+?)(?:\.git)?[?#]", p.get("source", "")) or [None, "местный" if "source" not in p else "crates.io"])[1]
     old = [p for p in packs if home(p) == f"storytold/{LIB}" and sha not in p["source"]]
-    def points(d, p): it = d.split(" "); return it[0] == p["name"] and it[1:2] in ([], [p["version"]]) and (len(it) < 3 or it[2].strip("()").split("#")[0] == p["source"].split("#")[0])
+    def points(d, p):                                                       # имя без источника, когда таких пакетов несколько, — это местный пакет
+        it = d.split(" "); same = [q for q in packs if q["name"] == it[0] and it[1:2] in ([], [q["version"]])]
+        return p in same and (len(same) == 1 or len(it) > 2 and it[2].strip("()").split("#")[0] == p["source"].split("#")[0])
     found = {f'{p["name"]} {p["source"].split("#")[-1][:12]}': sorted(f'{q["name"]} ({home(q)})' for q in packs if q not in old and any(points(d, p) for d in q.get("dependencies", []))) for p in old}
     return {k: v for k, v in found.items() if v}
 
