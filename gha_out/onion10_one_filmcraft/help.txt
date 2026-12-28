@@ -1,0 +1,80 @@
+##### filmcraft-cli 
+filmcraft-cli: drive FilmCraft from the shell (headless engine, or the open app)
+
+USAGE
+  filmcraft-cli [OPTIONS] <SUBCOMMAND> [ARGS]
+
+SUBCOMMANDS
+  exec <id> [key=value ...]     run one command; prints its result as JSON. A command that starts
+                                a background job (export, export queue, proxies, scene detection…)
+                                waits for it unless its params say "wait": false
+  exec <id> '<json params>'     same, params as one JSON object
+  run <script.jsonl | ->        run commands, one {"id","params"} per line (# comments ok), in
+                                order: a command that starts a background job waits for it before
+                                the next line (and before exit) unless its params say "wait": false
+  commands [filter] [--json]    list commands (id, label, shortcut, params)
+  describe <id>                 one command as JSON (menu, shortcut, params, enabled now)
+  inspect [project|sequence]    project tree or active sequence as JSON (default: both)
+  import <file>...              import media or FilmCraft projects into the current project
+  export <out> [--preset name] [--format f] [--range r] [--start s --end s] [--settings json]
+         [--gpu-rendering auto|off]
+         [--scale f] [--quality 0-100] [--no-audio] [--queue] [--allow-offline]
+                                export the active sequence and wait for it to finish: with an
+                                export preset (`export --list-presets`; built-in or the user's), or
+                                a format (h264|hevc|prores|dnxhr|apv|mjpeg|uncompressed|mxf-op1a|mxf-opatom|png|tiff|bmp|gif|wav|aiff|aac|mp3, guessed
+                                from the extension); --range entire|inOut|workArea, or a custom
+                                range in seconds; --settings is ExportSettings JSON merged over the
+                                preset; --scale renders at a fraction of the frame size (0.5 =
+                                half); --quality 0-100 for the formats that take one; --no-audio
+                                leaves the sound out; --queue adds to the export queue and runs it
+                                instead. Offline media (missing, made offline, unreadable) renders
+                                as placeholder frames: the export then lists it in `offlineMedia`,
+                                warns on stderr and exits 1, unless --allow-offline accepts it
+  export --list-presets [query] list export presets (name, category, format) as JSON
+  render --seconds S --out f.png [--scale 0.5] [--allow-offline]
+                                render one Program frame to PNG (offline media: as for export)
+  probe <media> [--image-sequence]
+                                media info as JSON, with MXF / Ogg / BWF details; with
+                                --image-sequence <media> is the first numbered still of a sequence
+                                Top-level duration is integer FilmCraft ticks (254016000000 per second).
+                                Convert to seconds: duration / 254016000000.0.
+  bench-decode <media> [--frames N]
+  mcp [--headless] [--when-closed launch|headless|error]
+                                MCP server on stdio. While agents may use FilmCraft (Settings ›
+                                AI Integrations), each tool call goes to the open window (found by
+                                itself: no port or token to configure); otherwise, and
+                                with --headless, --project or --demo, to a session without a window.
+                                While FilmCraft is closed, Settings › AI Integrations › When FilmCraft
+                                Is Closed decides (--when-closed overrides it): open it, work without
+                                a window, or report an error. `mcp --bridge` is deprecated
+  help                          this text
+  --version                     print the version
+
+OPTIONS
+  --project <p.fcproj>          open this project first (headless)
+  --demo                        open the built-in demo project (headless)
+  --save                        save the project back to --project when done; runs saving one
+                                project take turns, so each edits what the last one saved
+  --save-as <p.fcproj>          save the project to this path when done
+  --bridge <127.0.0.1:PORT>     send commands to the running app (`filmcraft --control PORT`);
+                                needs FILMCRAFT_CONTROL_TOKEN, 64 hex characters, the same value
+                                as the app's (see
+                                https://github.com/storytold/filmcraft/blob/main/docs/control-protocol.md)
+  --data-dir <dir>              FilmCraft data directory for user export presets (headless;
+                                default: the app's data directory)
+  --keep-going                  `run`: report failing lines and continue; without it a run stops
+                                at the first failure and skips --save / --save-as
+  --compact                     one-line JSON output
+
+VALUES
+  key=value parses value as JSON when it can (3.5, true, [1,2], {"a":1}), else as a string:
+  `exec timeline.razor seconds=3.5`, `exec file.newBin name=Selects`.
+  Times: 254016000000 ticks per second; most commands also take seconds=, frame= or timecode=.
+  file.newSequenceFromClip uses the current Project selection when both items and item are omitted.
+  In scripts, pass items=[id,...] or call project.select first in the same run script.
+  Separate headless exec calls do not share selection; a shared --bridge session retains it.
+
+EXIT STATUS
+  0 success · 1 a command failed, or export/render drew offline media without --allow-offline
+  · 2 usage error
+
