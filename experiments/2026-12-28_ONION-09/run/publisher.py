@@ -48,13 +48,12 @@ def main(root, target, names):
         tip = git(repo, "rev-parse", "FETCH_HEAD")[1].strip() if code == 0 else None
         if not tip: out[clone] = {"не скачан": True}; continue
         revs = lambda sha: sorted(set(re.findall(r'craft-libs[^\n]*?rev = "([0-9a-f]{7,40})"', git(repo, "show", f"{sha}:Cargo.toml")[1])))
-        row = out[clone] = {"снимок": mine, "конец ветки": tip, "дата конца": git(repo, "show", "-s", "--format=%cI", tip)[1].strip(), "коммитов после снимка": int(git(repo, "rev-list", "--count", f"{mine}..{tip}")[1] or 0),
-                            "ревизия библиотеки у снимка": revs(mine), "ревизия библиотеки сейчас": revs(tip), "места": []}
+        row = out[clone] = {"снимок": mine, "конец ветки": tip, "дата конца": git(repo, "show", "-s", "--format=%cI", tip)[1].strip(), "ревизия библиотеки у снимка": revs(mine), "ревизия библиотеки сейчас": revs(tip), "места": []}
         for file, old, new, near in blocks((HERE / f"patches/{clone}.patch").read_text()):
             code, theirs = git(repo, "show", f"{tip}:{file}"); v = verdict(old, new, theirs if code == 0 else None)
             row["места"].append({"файл": file, "было": old, "стало": new, "у издателя": v, **({"его правка": hunks(git(repo, "diff", mine, tip, "--", file)[1], old, near)} if v in ("иначе", "файла нет") else {})})
         target.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
-        print(clone, "коммитов", row["коммитов после снимка"], "библиотека", [r[:8] for r in row["ревизия библиотеки у снимка"]], "→", [r[:8] for r in row["ревизия библиотеки сейчас"]], {v: sum(p["у издателя"] == v for p in row["места"]) for v in ("дословно", "иначе", "не правил", "файла нет")})
+        print(clone, "библиотека", [r[:8] for r in row["ревизия библиотеки у снимка"]], "→", [r[:8] for r in row["ревизия библиотеки сейчас"]], {v: sum(p["у издателя"] == v for p in row["места"]) for v in ("дословно", "иначе", "не правил", "файла нет")})
 
 if __name__ == "__main__":
     main(sys.argv[1], sys.argv[2], sys.argv[3:])
