@@ -38,15 +38,27 @@ def failure(out, place, last, rounds, whole=18):
     if last["с расхождениями"] * 3 > last["программ"]: why += ["после двух кругов расхождения больше чем у трети программ" if rounds >= 3 else "круги исправлений не окончены"]
     return why
 
+def memory(seen):
+    """Память по видам файла: середина из трёх замеров у раздельных из общей базы и у химеры."""
+    middle = lambda kind, way: sorted(t["всего, КБ"] for t in seen[f"{kind}, {way}"])[1]; got = {}
+    for kind in ("обычная", "закреплённая"):
+        a, b = middle(kind, "раздельно"), middle(kind, "химера"); got[kind] = {"раздельно, КБ": a, "химера, КБ": b, "доля": round(b / a, 4), "вывод": by_memory(b / a), "все замеры, КБ": {w: [t["всего, КБ"] for t in seen[f"{kind}, {w}"]] for w in ("раздельно", "химера")}, "не ответили": sorted({x for w in ("раздельно", "химера") for t in seen[f"{kind}, {w}"] for x in t["не ответили"]})}
+    return got
+def copies(j):
+    """Счёт копий (copies.py) без длинных списков."""
+    whole = j["внутри химеры"]; keep = ("точный кусок", "та же подстановка", "исходная функция", "пакет")
+    return {"сумма по программам, байт": j["сумма по программам, байт"], **{k: {a: b for a, b in j[k].items()} for k in keep}, "внутри химеры": {k: v for k, v in whole.items() if isinstance(v, int)} | {"доля лишних копий": round(whole["байт в копиях сверх самой большой"] / whole["байт"], 4)}, "самые копируемые": [[k, a, b] for k, a, b in whole["больше всего места в копиях"][:10]]}
+
 def main(base, job="chimera"):
     read = lambda job, name: json.loads((base / f"onion10_{job}" / f"{name}.json").read_text()); has = lambda job, name: (base / f"onion10_{job}" / f"{name}.json").exists()
     many, seen = read(job, "many"), read(job, "measure"); size = {k: {f: v["без неё"] for f, v in t.items()} for k, t in many["размер"].items()}; names = [n for n in T.ORDER if f"{n}-cli" in size["обычная"]]; single = {n: read(f"one_{n}", "one")["размер"]["без неё"] for n in names}
     whole, sums = size["обычная"]["chimera"], sum(single.values()); again = sum(size["обычная"][f"{n}-cli"] for n in names); pack = seen["архив, байт"]; n = {"химера из задания": f"onion10_{job}", "та же химера, собранная ещё раз, байт": {j: read(j, "many")["размер"]["обычная"]["chimera"]["без неё"] for j in ("chimera", "chimera_b", "copies") if j != job and has(j, "many") and "обычная" in read(j, "many").get("размер", {})}, "программ вошло": len(names), "не вошли": [c for c in T.ORDER if c not in names]}
     n["место"] = {"раздельно, байт": sums, "химера, байт": whole, "доля": round(whole / sums, 4), "вывод": by_place(whole / sums), "раздельно из общей базы, байт": again, "химера к ним": round(whole / again, 4), "нижняя граница": round(max(single.values()) / sums, 4), "по программам, байт": single}
     n["место"] |= {f"{k}: химера, байт": t["chimera"] for k, t in size.items() if k != "обычная"} | {"сжатые раздельные к сжатой химере": {how: round(pack[f"раздельные, {how}"] / pack[f"химера, {how}"], 3) for how in ("xz -9", "zstd с памятью 2 ГБ")}}
-    middle = lambda kind, way: sorted(t["всего, КБ"] for t in seen["память"][f"{kind}, {way}"])[1]; n["память"] = {}
-    for kind in ("обычная", "закреплённая"):
-        a, b = middle(kind, "раздельно"), middle(kind, "химера"); n["память"][kind] = {"раздельно, КБ": a, "химера, КБ": b, "доля": round(b / a, 4), "вывод": by_memory(b / a), "все замеры, КБ": {w: [t["всего, КБ"] for t in seen["память"][f"{kind}, {w}"]] for w in ("раздельно", "химера")}, "не ответили": sorted({x for w in ("раздельно", "химера") for t in seen["память"][f"{kind}, {w}"] for x in t["не ответили"]})}
+    n["место"] |= {"из общей базы по программам, байт": {c: size["обычная"][f"{c}-cli"] for c in names}, "из общей базы к раздельным": round(again / sums, 4), "архив, байт": pack, "части химеры, байт": seen["части файла"]["chimera"]}; n["сборка"] = {k: many["сборка"][k] for k in ("минут", "кусков собрано")}
+    n["строк ради входа"] = {c: v["добавлено"] + v["изменено"] for c, v in many["химера"]["вход"].items()}; n["память"] = memory(seen["память"]); other = {"chimera": "chimera_b", "chimera_b": "chimera"}[job]
+    if has(other, "measure"): n["память, та же химера на другой машине"] = memory(read(other, "measure")["память"])
+    n["копии"] = {k: copies(read(j, "copies")) for k, j in (("все", "recount"), ("три", "recount_3")) if has(j, "copies")}
     n["вопросы"] = {c: asked(read(f"ask_{c}", "said")) for c in names}; n["карта"] = {k: v for k, v in seen["карта"].items() if k != "самые большие общие"}; n["запуск, мс"] = seen["запуск, мс [раздельная, химера]"]
     n["круги"] = []
     for r in (1, 2, 3):
