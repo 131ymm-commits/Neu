@@ -1,0 +1,42 @@
+{
+ "программа": "filmcraft",
+ "вид": "own",
+ "минут всего": 0.2,
+ "вопросы": {
+  "вопросов": 895,
+  "годных": 889,
+  "молчит": [],
+  "закончилась": [],
+  "негодные": {
+   "команды 5: command_run {\"id\": \"sequence.renderBar\"}": [
+    "\"{\\n  \\\"dir\\\": \\\"/tmp/spot/tmp/FilmCraft Previews/untitled-8092-18f5691d1f088000\\\",\\n  \\\"files\\\": 0,\\n  \\\"segments\\\": [\\n    {\\n      \\\"budgetMs\\\": 62.6,\\n     ",
+    "\"{\\n  \\\"dir\\\": \\\"/tmp/spot/tmp/FilmCraft Previews/untitled-8374-18f5691d1f088000\\\",\\n  \\\"files\\\": 0,\\n  \\\"segments\\\": [\\n    {\\n      \\\"budgetMs\\\": 62.6,\\n     "
+   ],
+   "монтаж: команда 2": [
+    ",\n    \"path\": \"/tmp/spot/room/out.mp4\",\n    \"render_fps\": 110.29645891242517,\n    \"seconds\": 0.435190762\n  },\n  \"warnings\": []\n}\n\n---\nexported /tmp/spot/room/ou",
+    ",\n    \"path\": \"/tmp/spot/room/out.mp4\",\n    \"render_fps\": 111.0504901394996,\n    \"seconds\": 0.432235823\n  },\n  \"warnings\": []\n}\n\n---\nexported /tmp/spot/room/out"
+   ],
+   "монтаж: команда 3": [
+    "4,\n    \"path\": \"/tmp/spot/room/out.gif\",\n    \"render_fps\": 442.72782469483417,\n    \"seconds\": 0.054209378\n  },\n  \"warnings\": []\n}\n\n---\nexported /tmp/spot/room/o",
+    "4,\n    \"path\": \"/tmp/spot/room/out.gif\",\n    \"render_fps\": 439.29720720278294,\n    \"seconds\": 0.054632717\n  },\n  \"warnings\": []\n}\n\n---\nexported /tmp/spot/room/o"
+   ],
+   "монтаж: команда 4": [
+    "00,\n    \"path\": \"/tmp/spot/room/out.wav\",\n    \"render_fps\": 4702611.2718653055,\n    \"seconds\": 0.02041419\n  },\n  \"warnings\": []\n}\n\n---\nexported /tmp/spot/room/o",
+    "00,\n    \"path\": \"/tmp/spot/room/out.wav\",\n    \"render_fps\": 3745317.767584618,\n    \"seconds\": 0.025632004\n  },\n  \"warnings\": []\n}\n\n---\nexported /tmp/spot/room/o"
+   ],
+   "монтаж: команда 5": [
+    "4,\n    \"path\": \"/tmp/spot/room/out.mov\",\n    \"render_fps\": 121.46154863666825,\n    \"seconds\": 0.197593397\n  },\n  \"warnings\": []\n}\n\n---\nexported /tmp/spot/room/o",
+    "4,\n    \"path\": \"/tmp/spot/room/out.mov\",\n    \"render_fps\": 113.09720590808116,\n    \"seconds\": 0.212206834\n  },\n  \"warnings\": []\n}\n\n---\nexported /tmp/spot/room/o"
+   ],
+   "монтаж: команда 6": [
+    "код 0\n\n---\nrendered 480x270 in 10.8 ms → /tmp/spot/room/frame.png\n",
+    "код 0\n\n---\nrendered 480x270 in 12.0 ms → /tmp/spot/room/frame.png\n"
+   ]
+  }
+ },
+ "проверки": {
+  "всего": 61,
+  "запускают программу": 33,
+  "проходят дважды": 33
+ }
+}
