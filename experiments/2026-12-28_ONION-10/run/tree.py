@@ -2,6 +2,7 @@
 Слой, подмены и версии — как в ONION-09, его же сценарием layer.py; правки клонов — итоговые оттуда же. Здесь нового три вещи: точка входа программы,
 один список версий на всех и один список подмен на всех."""
 import json, os, re, subprocess, sys, tomllib
+from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent; PAST = HERE.parents[1] / "2026-12-28_ONION-09/run"; sys.path.insert(0, str(PAST)); import layer as L
@@ -103,8 +104,10 @@ def subs(roots, home):
         text += f"\n[patch.{'crates-io' if source == 'crates-io' else json.dumps(source)}]\n" + "".join(f"{json.dumps(k)} = {{ " + ", ".join(f"{a} = {json.dumps(b)}" for a, b in json.loads(j).items()) + " }\n" for (s, k), j in sorted(pick.items()) if s == source)
     return text, clash
 
-def union(locks):
-    """Один список версий: из совместимых версий чужого пакета остаётся самая новая; у пакетов из git и местных — все, какие есть. Ответ — текст Cargo.lock и поднятые версии."""
+def union(locks, built=None):
+    """Один список версий: из совместимых версий чужого пакета остаётся самая новая; у пакетов из git и местных — все, какие есть. Ответ — текст Cargo.lock и сменённые версии.
+    built — по программе набор «имя версия» действительно собранных пакетов; тогда остаётся версия, с которой собрано больше всего программ (при равенстве — более новая)."""
+    votes = Counter(k for one in built or [] for k in one); rank = lambda p: (votes[f'{p["name"]} {p["version"]}'], L.number(p["version"]))
     best, where, raised = {}, [], {}
     def key(p):
         n = L.number(p["version"]); return (p["name"], "crates", L.room(n)) if n and p.get("source", "").startswith("registry") else (p["name"], p.get("source", ""), p["version"])
@@ -114,7 +117,7 @@ def union(locks):
         where.append(names)
         for p in packs:
             k = key(p); now = best.get(k)
-            if not now or k[1] == "crates" and L.number(p["version"]) > L.number(now[0]["version"]): best[k] = (p, i)
+            if not now or k[1] == "crates" and rank(p) > rank(now[0]): best[k] = (p, i)
     for i, names in enumerate(where):
         for ps in names.values():
             for p in ps:
@@ -163,15 +166,31 @@ fn main() -> ExitCode {{
     ExitCode::from(2)
 }}
 """
-def chimera(trees, names):
-    """Рабочее пространство химеры: РАБОТА/chimera. Программы берутся по пути из деревьев клонов; список версий и список подмен — общие."""
+def known(home, locks):
+    """Если чьё-то требование не дало оставить версию из общего списка, cargo берёт самую новую из хранилища; возвращаю самую новую из тех, что стоят у программ."""
+    have, done = {}, []
+    for t in locks:
+        for p in tomllib.loads(t)["package"]:
+            if p.get("source", "").startswith("registry"): have.setdefault((p["name"], L.room(L.number(p["version"]))), set()).add(p["version"])
+    for p in tomllib.loads((home / "Cargo.lock").read_text())["package"]:
+        mine = have.get((p["name"], L.room(L.number(p["version"]))), set()) if p.get("source", "").startswith("registry") else set()
+        if mine and p["version"] not in mine:
+            want = max(mine, key=L.number); code, _ = run("cargo", "update", "-p", f'{p["name"]}@{p["version"]}', "--precise", want, cwd=home, ok=False); done.append(f'{p["name"]} {p["version"]} → {want}' + ("" if not code else ": не вышло"))
+    return done
+def strange(all_, built):
+    """Пакеты химеры, чьей версии нет ни у одной программы, хотя сам пакет (той же совместимой линии) у кого-то собирается."""
+    line = lambda k: (k.rsplit(" ", 1)[0], L.room(L.number(k.rsplit(" ", 1)[1]))); own = set().union(*built); lines = {line(k) for k in own}
+    return {k for k in all_ if k not in own and line(k) in lines}
+def chimera(trees, names, common=False):
+    """Рабочее пространство химеры: РАБОТА/chimera. Программы берутся по пути из деревьев клонов; список версий и список подмен — общие. common — версии «как у большинства» (исправление первого круга)."""
     home = trees.work / "chimera"; dirs = {n: trees.tree(n) for n in names}; locks = [trees.settle(n) for n in names]; near = [n for n in trees.homes if n not in dirs]
-    text, raised = union(locks); patch, clash = subs({n: (trees.homes[n], (trees.homes[n] / "Cargo.toml").read_text()) for n in names}, home); note = {"программы": names, "соседи": near, "спорные подмены": clash}
+    built = [set(trees.pieces(dirs[n], "-p", f"{n}-cli")) for n in names]; text, raised = union(locks, built if common else None); patch, clash = subs({n: (trees.homes[n], (trees.homes[n] / "Cargo.toml").read_text()) for n in names}, home); note = {"программы": names, "соседи": near, "спорные подмены": clash}
     doors = {n: entry(n, dirs[n]) for n in names}; dep = lambda n, up: f'{n}-cli = {{ path = "{up}clones/{n}/apps/{n}-cli" }}\n'; pack = lambda name, deps, bins="": f'[package]\nname = "{name}"\nversion = "0.0.0"\nedition = "2024"\npublish = false\n{bins}[dependencies]\n{deps}'
     files = {"Cargo.toml": '[workspace]\nmembers = ["all", "one/*"]\nresolver = "3"\n' + patch, "Cargo.lock": text, "all/build.rs": BUILD, "all/Cargo.toml": pack("chimera", "".join(dep(n, "../../") for n in names)),
              "all/src/main.rs": ALL.format(names=", ".join(f'"{n}-cli"' for n in names), arms="".join(f'        "{n}-cli" => {doors[n]["вход"]}().report(),\n' for n in names))}
     for n in names: files |= {f"one/{n}/build.rs": BUILD, f"one/{n}/Cargo.toml": pack(f"one-{n}", dep(n, "../../../"), f'[[bin]]\nname = "{n}-cli"\npath = "src/main.rs"\n'), f"one/{n}/src/main.rs": ONE.format(name=n, entry=doors[n]["вход"])}
     for f, body in files.items(): (home / f).parent.mkdir(parents=True, exist_ok=True); (home / f).write_text(body)
-    run("cargo", "metadata", "--format-version", "1", "--quiet", cwd=home, minutes=30); now = (home / "Cargo.lock").read_text(); has = {(p["name"], p["version"]) for p in tomllib.loads(now)["package"]}
+    run("cargo", "metadata", "--format-version", "1", "--quiet", cwd=home, minutes=30); fixed = known(home, locks) if common else []; now = (home / "Cargo.lock").read_text(); has = {(p["name"], p["version"]) for p in tomllib.loads(now)["package"]}
     held = sum(tuple(k.split(" → ")[0].split(" ")[0:1]) + (k.split(" → ")[1],) in has for k in raised)
-    note.update({"вход": doors, "пакетов в списках": [t.count("[[package]]") for t in locks], "пакетов в общем списке": now.count("[[package]]"), "версий поднято": len(raised), "из них поднялось": held, "ревизий craft-libs": len(L.sources(now).get(L.LIB, []))}); return home, note
+    note.update({"вход": doors, "пакетов в списках": [t.count("[[package]]") for t in locks], "пакетов в общем списке": now.count("[[package]]"), "версий поднято": len(raised), "из них поднялось": held, "ревизий craft-libs": len(L.sources(now).get(L.LIB, [])),
+                 "правило версий": "как у большинства" if common else "самая новая", "cargo поднял сам, возвращено": fixed, "собрано с версией, которой нет ни у одной собранной программы": sorted(strange(set(trees.pieces(home, "--workspace")), built))}); return home, note
