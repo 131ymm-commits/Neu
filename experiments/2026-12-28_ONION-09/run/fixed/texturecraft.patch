@@ -25,16 +25,38 @@ index e544a56..7449e33 100644
          let mut panels = Panels { app: &mut *app, jumped: Jumped::default() };
          let mut area = DockArea::new("Panels", Bind::given(Arc::clone(&shown)), &specs, &mut panels, config).flyout(Bind::bound(&mut flyout)).auto_collapse();
 diff --git a/crates/ui-egui/src/layers_panel/events.rs b/crates/ui-egui/src/layers_panel/events.rs
-index b67db64..e695576 100644
+index b67db64..3a4e493 100644
 --- a/crates/ui-egui/src/layers_panel/events.rs
 +++ b/crates/ui-egui/src/layers_panel/events.rs
-@@ -194,6 +194,11 @@ fn toggle_rows(app: &mut TextureCraftApp, toggle: LayerToggle<LayerKey>) {
+@@ -4,7 +4,7 @@
+ use craft::behavior::{EditEvent, SelectionChange};
+ use craft::keymap::Mods;
+ use craft::layers::ui::panel::{LayerColumn, LayerDrop, LayerMove, LayerPosition, LayerSelect, LayerToggle, LayersEvent, SubRowMove};
+-use craft::layers::ui::tree::{LayerPart, LayerRowKey, LayerTree as _};
++use craft::layers::ui::tree::{LayerPart, LayerRowKey, LayerTree as _, SubRowGroup};
+ use craft::theme::LabelColor;
+ use craft::ui::contract::OpenChange;
+ use egui::{Context, Rect};
+@@ -193,7 +193,24 @@ fn toggle_rows(app: &mut TextureCraftApp, toggle: LayerToggle<LayerKey>) {
+     }
  }
  
++/// The name `row` shows.
++fn name_of(model: &LayersModel, row: &LayerRowKey<LayerKey>) -> Option<String> {
++    let (group, index) = match row {
++        LayerRowKey::Layer(layer) => return Some(model.info(layer).name),
++        LayerRowKey::Effects(_, Some(index)) => (SubRowGroup::Effects, *index),
++        LayerRowKey::MaskEffects(_, Some(index)) => (SubRowGroup::MaskEffects, *index),
++        _ => return None,
++    };
++    model.sub_rows(row.layer(), group)?.items.into_iter().nth(index).map(|row| row.label)
++}
++
  fn rename(app: &mut TextureCraftApp, row: &LayerRowKey<LayerKey>, name: &str) {
-+    // The row hands over the name as typed: spaces around it are no part of a name, and spaces alone rename nothing.
++    // The row hands over the name as typed: spaces around it are no part of a name, and spaces alone, or around the name
++    // the row has, rename nothing.
 +    let name = name.trim();
-+    if name.is_empty() {
++    if name.is_empty() || name_of(&app.layers_view.model, row).is_some_and(|current| current == name) {
 +        return;
 +    }
      match row {

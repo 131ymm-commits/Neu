@@ -97,20 +97,42 @@ index 0e99f295..1c4f1437 100644
      }
  
 diff --git a/crates/ui-egui/src/control.rs b/crates/ui-egui/src/control.rs
-index e524e4bc..c4d164fe 100644
+index e524e4bc..24aced48 100644
 --- a/crates/ui-egui/src/control.rs
 +++ b/crates/ui-egui/src/control.rs
-@@ -157,7 +157,9 @@ fn keyed_place(app: &FilmcraftApp, ctx: &egui::Context, key: &str) -> Result<(Vi
- /// default) or `{x, y}`.
- fn point(ctx: &egui::Context, p: &Value) -> Result<egui::Pos2, String> {
-     if let Some(id) = p.get("id").and_then(Value::as_str) {
--        let rect = keyed_rect(ctx, id)?;
-+        // A fader's id stands for its cap, the part a press grabs and drags, which the framework names `<id>.thumb`.
-+        let cap = if id.ends_with(".fader") { keyed_rect(ctx, &format!("{id}.thumb")).ok() } else { None };
-+        let rect = cap.map_or_else(|| keyed_rect(ctx, id), Ok)?;
-         let fraction = |k: &str| p.get(k).and_then(Value::as_f64).unwrap_or(0.5) as f32;
-         return Ok(egui::pos2(rect.min.x + rect.width() * fraction("fx"), rect.min.y + rect.height() * fraction("fy")));
-     }
+@@ -123,11 +123,22 @@ fn keyed_rect(ctx: &egui::Context, key: &str) -> Result<egui::Rect, String> {
+     rect_in(&tree, key)
+ }
+ 
++/// The node whose place stands for `node`, keyed `key`: a fader's id means its cap, the part a press grabs and drags,
++/// which the framework names `<id>.thumb`.
++fn placed(
++    tree: &craft::ui::runtime::egui::access::AccessTree,
++    key: &str,
++    node: craft::ui::runtime::egui::access::NodeKey,
++) -> craft::ui::runtime::egui::access::NodeKey {
++    let cap = if key.ends_with(".fader") { tree.find_key(&format!("{key}.thumb")) } else { Vec::new() };
++    if let [cap] = cap.as_slice() { *cap } else { node }
++}
++
+ /// The rect of the one node of `tree` keyed `key`.
+ fn rect_in(tree: &craft::ui::runtime::egui::access::AccessTree, key: &str) -> Result<egui::Rect, String> {
+     match tree.find_key(key).as_slice() {
+         [one] => tree
+-            .bounds_of(*one)
++            .bounds_of(placed(tree, key, *one))
+             .filter(|r| r.is_finite() && r.width() > 0.0 && r.height() > 0.0)
+             .ok_or_else(|| format!("element `{key}` has no place on the screen")),
+         [] => Err(format!("no element `{key}` (see ui.elements)")),
+@@ -589,7 +600,7 @@ fn elements(app: &FilmcraftApp, ctx: &egui::Context, prefix: &str) -> Result<Val
+         ordered.extend(reported.into_iter().filter(|node| !seen.contains(&node.raw())));
+         for node in ordered {
+             let Some(key) = tree.key_of(node).filter(|key| key.starts_with(prefix)) else { continue };
+-            let rect = tree.bounds_of(node).map(|r| [r.min.x, r.min.y, r.width(), r.height()]);
++            let rect = tree.bounds_of(placed(tree, key, node)).map(|r| [r.min.x, r.min.y, r.width(), r.height()]);
+             let enabled = !tree.is_disabled_key(node);
+             let mut row = json!({"id": key, "widgetId": node.raw().to_string(), "rect": rect, "label": tree.name_of(node), "value": tree.value_of(node), "enabled": enabled, "selected": tree.selected_of(node)});
+             if let Some(window) = window {
 diff --git a/crates/ui-egui/src/dock_ui.rs b/crates/ui-egui/src/dock_ui.rs
 index ddc05bbc..8fed5f4f 100644
 --- a/crates/ui-egui/src/dock_ui.rs

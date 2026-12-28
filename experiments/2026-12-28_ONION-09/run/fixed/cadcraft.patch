@@ -37,7 +37,7 @@ index e01a2bb5..f003af8f 100644
          path.move_to((0.0, 0.0));
          path.line_to((40.0, 0.0));
 diff --git a/crates/ui-egui/src/framework.rs b/crates/ui-egui/src/framework.rs
-index e69f4dc3..bcb33b25 100644
+index e69f4dc3..e9359fbe 100644
 --- a/crates/ui-egui/src/framework.rs
 +++ b/crates/ui-egui/src/framework.rs
 @@ -11,7 +11,7 @@
@@ -54,7 +54,7 @@ index e69f4dc3..bcb33b25 100644
      Arc::new(
          Host::builder(AppInfo { id: "cadcraft", name: "CADCraft", version: env!("CARGO_PKG_VERSION") })
 -            .icon_png(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.cadcraft.png"))
-+            .app_icon(AppIconSource::new(include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/ai.storyteller.cadcraft.png")))
++            .app_icon(AppIconSource::new(include_bytes!("../../../assets/app-icon/cadcraft-256.png")))
              .build(),
      )
  }
