@@ -23,3 +23,38 @@ index bae550c..23b743a 100644
                  let pts = [Vec2::new(x, y), Vec2::new(x + width, y), Vec2::new(x + width, y + height), Vec2::new(x, y + height)];
                  self.add_polyline(&pts.map(|p| self.map(p)), true)?;
              }
+diff --git a/crates/render/src/emf.rs b/crates/render/src/emf.rs
+index e01a2bb..f003af8 100644
+--- a/crates/render/src/emf.rs
++++ b/crates/render/src/emf.rs
+@@ -788,7 +788,7 @@ mod tests {
+         // the fill itself still painted and no record left out.
+         let mut p = Painter::new(Pixmap::new(40, 20).unwrap());
+         p.work = MAX_WORK - 1000;
+-        let tile = Arc::new(craft_metafile::Tile { width: 256, height: 256, rgba: vec![255; 256 * 256 * 4], cell: [1.0, 1.0], origin: [0.0, 0.0] });
++        let tile = Arc::new(craft_metafile::Tile { width: 256, height: 256, rgba: vec![255; 256 * 256 * 4], cell: [1.0, 1.0], origin: [0.0, 0.0], sampled: false });
+         let mut path = BezPath::new();
+         path.move_to((0.0, 0.0));
+         path.line_to((40.0, 0.0));
+diff --git a/crates/ui-egui/src/framework.rs b/crates/ui-egui/src/framework.rs
+index e69f4dc..153a9f5 100644
+--- a/crates/ui-egui/src/framework.rs
++++ b/crates/ui-egui/src/framework.rs
+@@ -11,7 +11,7 @@
+ use std::sync::{Arc, OnceLock};
+ 
+ use craft_host::target::ShellInfo;
+-use craft_host::{AppInfo, Host};
++use craft_host::{AppIconSource, AppInfo, Host};
+ use craft_keymap::Overrides;
+ use craft_ui::fonts::{I18nScripts, SystemFonts, UiFonts};
+ use craft_ui::runtime::commands::{CommandInput, CommandSet as _, EditCommands, FirePhase, FireSource, Fired, NavCommand};
+@@ -83,7 +83,7 @@ pub fn install_headless(ctx: &egui::Context) {
+ pub(crate) fn host() -> Arc<Host> {
+     Arc::new(
+         Host::builder(AppInfo { id: "cadcraft", name: "CADCraft", version: env!("CARGO_PKG_VERSION") })
+-            .icon_png(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.cadcraft.png"))
++            .app_icon(AppIconSource::new(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.cadcraft.png")))
+             .build(),
+     )
+ }

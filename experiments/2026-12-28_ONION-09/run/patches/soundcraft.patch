@@ -47,3 +47,320 @@ index be88e5d..d4a636c 100644
      )
  }
  
+diff --git a/crates/ui-egui/src/framework.rs b/crates/ui-egui/src/framework.rs
+index 8954567..fd88530 100644
+--- a/crates/ui-egui/src/framework.rs
++++ b/crates/ui-egui/src/framework.rs
+@@ -13,7 +13,7 @@ use std::sync::{Arc, Mutex, PoisonError};
+ 
+ use craft_behavior::Monitor;
+ use craft_host::target::ShellInfo;
+-use craft_host::{AppInfo, Host};
++use craft_host::{AppIconSource, AppInfo, Host};
+ use craft_keymap::{Chord, Key, Mods, Overrides};
+ use craft_ui::fonts::{I18nScripts, SystemFonts, UiFonts};
+ use craft_ui::runtime::commands::{CommandInput, CommandSet, NavCommand, QuitCommand};
+@@ -74,9 +74,6 @@ impl WindowSystem for ScriptedWindows {
+     fn key_held(&self, name: &str) -> Option<bool> {
+         self.system.key_held(name)
+     }
+-    fn warp_pointer(&self, to: [f32; 2]) -> bool {
+-        self.system.warp_pointer(to)
+-    }
+     fn monitors(&self) -> Vec<Monitor> {
+         self.system.monitors()
+     }
+@@ -133,7 +130,7 @@ pub fn install_headless(ctx: &egui::Context) {
+ pub(crate) fn host() -> Arc<Host> {
+     Arc::new(
+         Host::builder(AppInfo { id: "soundcraft", name: "SoundCraft", version: env!("CARGO_PKG_VERSION") })
+-            .icon_png(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.soundcraft.png"))
++            .app_icon(AppIconSource::new(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.soundcraft.png")))
+             .build(),
+     )
+ }
+diff --git a/crates/ui-egui/src/keymap.rs b/crates/ui-egui/src/keymap.rs
+index b60405d..0586b2d 100644
+--- a/crates/ui-egui/src/keymap.rs
++++ b/crates/ui-egui/src/keymap.rs
+@@ -375,7 +375,7 @@ impl Rebinds {
+             if was.get(id) == Some(chords) && (!chords.is_empty() || self.0.contains_key(id)) {
+                 continue;
+             }
+-            let chords: Vec<String> = chords.iter().filter_map(|c| Binding::parse(c).ok()).map(|b| registry_chord(&b.trigger.chord, mac)).collect();
++            let chords: Vec<String> = chords.iter().filter_map(|c| Binding::parse(c).ok()).filter_map(|b| Some(registry_chord(&b.trigger.chord()?, mac))).collect();
+             if chords.is_empty() && default_of(id).is_none() {
+                 self.0.remove(id);
+             } else {
+@@ -787,7 +787,7 @@ mod tests {
+                 let Some(default) = default.filter(|d| !crate::shortcuts::shortcut_label(d, mac).is_empty()) else { continue };
+                 let bindings = shared.bindings(&id.into());
+                 let [binding] = bindings.as_slice() else { panic!("{id}: {default} is {bindings:?}") };
+-                assert!(same_chord(&registry_chord(&binding.trigger.chord, mac), default), "{id}: {default} came back as {binding}");
++                assert!(same_chord(&registry_chord(&binding.trigger.chord().unwrap(), mac), default), "{id}: {default} came back as {binding}");
+             }
+         }
+     }
+diff --git a/crates/ui-egui/src/look.rs b/crates/ui-egui/src/look.rs
+index 3f5ad4b..d55ef70 100644
+--- a/crates/ui-egui/src/look.rs
++++ b/crates/ui-egui/src/look.rs
+@@ -46,15 +46,15 @@ impl CustomLook {
+ 
+     /// The custom colour of `token` in `mode`, when there is a usable one.
+     pub fn color(&self, mode: Mode, token: ColorToken) -> Option<Color32> {
+-        self.colors(mode).get(token.path()).and_then(|c| parse_color(c))
++        self.colors(mode).get(path_of(token)).and_then(|c| parse_color(c))
+     }
+ 
+     /// Set (`Some`) or clear (`None`) the custom colour of `token` in `mode`.
+     pub fn set(&mut self, mode: Mode, token: ColorToken, color: Option<Color32>) {
+         let colors = self.colors_mut(mode);
+         match color {
+-            Some(c) => colors.insert(token.path().to_owned(), hex(c)),
+-            None => colors.remove(token.path()),
++            Some(c) => colors.insert(path_of(token).to_owned(), hex(c)),
++            None => colors.remove(path_of(token)),
+         };
+     }
+ }
+@@ -81,7 +81,7 @@ pub const SECTIONS: &[LookSection] = &[
+             (ColorToken::LineBorder, "Borders"),
+             (ColorToken::TextNormal, "Text"),
+             (ColorToken::TextMuted, "Dim text"),
+-            (ColorToken::AccentSolid, "Accent"),
++            (ColorToken::AccentIndicator, "Accent"),
+         ],
+     },
+     LookSection {
+@@ -101,7 +101,12 @@ fn editable() -> impl Iterator<Item = ColorToken> {
+ }
+ 
+ fn editable_token(path: &str) -> Option<ColorToken> {
+-    editable().find(|t| t.path() == path)
++    editable().find(|t| path_of(*t) == path || t.path() == path)
++}
++
++/// The name `token` has in saved looks and in commands: the one it had when SoundCraft first wrote it.
++pub(crate) fn path_of(token: ColorToken) -> &'static str {
++    if token == ColorToken::AccentIndicator { "accent.solid" } else { token.path() }
+ }
+ 
+ /// `#rrggbb`, or `#rrggbbaa` for a translucent colour.
+@@ -210,12 +215,12 @@ pub(crate) fn label_of(token: ColorToken) -> &'static str {
+         T::LineMark => "Check marks",
+         T::TextFaint => "Faint text",
+         T::TextOnSelected => "Text on selected rows",
+-        T::TextOnAccent => "Text on the accent",
++        T::TextOnAccentIndicator | T::TextOnAccentFill => "Text on the accent",
+         T::AccentText => "Accent-colored text",
+-        T::StatusGoodFg | T::StatusGoodOnNeutral => "Success text",
+-        T::StatusWarnFg | T::StatusWarnOnNeutral => "Warning text",
+-        T::StatusBadFg | T::StatusBadOnNeutral => "Error text",
+-        T::StatusInfoFg | T::StatusInfoOnNeutral => "Info text",
++        T::StatusGoodText | T::StatusGoodOnNeutral => "Success text",
++        T::StatusWarnText | T::StatusWarnOnNeutral => "Warning text",
++        T::StatusBadText | T::StatusBadOnNeutral => "Error text",
++        T::StatusInfoText | T::StatusInfoOnNeutral => "Info text",
+         T::OverlayHalo => "Dark outline",
+         _ => OTHER_COLOR,
+     }
+@@ -376,7 +381,7 @@ fn colors(app: &SoundApp) -> Value {
+                 .map(|(token, label)| {
+                     let value = |mode: Mode, i: usize| hex(look.color(mode, *token).unwrap_or_else(|| to_color32(builtin[i].get(*token))));
+                     json!({
+-                        "token": token.path(),
++                        "token": path_of(*token),
+                         "label": label,
+                         "dark": value(Mode::Dark, 0),
+                         "light": value(Mode::Light, 1),
+@@ -411,10 +416,10 @@ fn set_color(app: &mut SoundApp, p: &Value) -> Result<Value, String> {
+     let theme = theme_with(crate::theme::builtin_theme(), look);
+     let warnings = new_warnings(mode, failing_pairs(&resolve(&theme, mode)));
+     let warnings: Vec<Value> = warnings_for(token, &warnings)
+-        .map(|(other, w)| json!({"with": other.path(), "ratio": (w.ratio * 100.0).round() / 100.0, "minimum": w.minimum}))
++        .map(|(other, w)| json!({"with": path_of(other), "ratio": (w.ratio * 100.0).round() / 100.0, "minimum": w.minimum}))
+         .collect();
+     Ok(json!({
+-        "token": token.path(),
++        "token": path_of(token),
+         "mode": mode_id(mode),
+         "color": hex(effective(look, mode, token)),
+         "custom": look.color(mode, token).is_some(),
+@@ -531,7 +536,7 @@ mod tests {
+     #[test]
+     fn a_look_exported_before_dim_text_changed_brings_only_the_users_colours() {
+         let mut file = CustomLook::default();
+-        file.set(Mode::Dark, ColorToken::AccentSolid, parse_color("#c04000"));
++        file.set(Mode::Dark, ColorToken::AccentIndicator, parse_color("#c04000"));
+         file.set(Mode::Dark, ColorToken::TextMuted, parse_color("#969698"));
+         file.set(Mode::Light, ColorToken::TextMuted, parse_color("#969698"));
+         let look = look_of(&theme_with(crate::theme::builtin_theme(), &file));
+diff --git a/crates/ui-egui/src/mix_window.rs b/crates/ui-egui/src/mix_window.rs
+index 9b142b9..c51bc31 100644
+--- a/crates/ui-egui/src/mix_window.rs
++++ b/crates/ui-egui/src/mix_window.rs
+@@ -1639,7 +1639,7 @@ fn name_and_readout(app: &mut SoundApp, ui: &mut Ui, cx: &StripCtx<'_>) {
+         TrackKind::Midi => "midi",
+         TrackKind::Instrument => "inst",
+         TrackKind::Vca => "vca",
+-        TrackKind::Folder => "folder",
++        TrackKind::Folder | TrackKind::BasicFolder => "folder",
+         TrackKind::Video => "video",
+     };
+     ui.painter().text(pos2(vr.center().x, vr.max.y + 9.0), Align2::CENTER_CENTER, crate::localization::text(kind), regular(9.5), t.text_dim);
+diff --git a/crates/ui-egui/src/mix_window/routing.rs b/crates/ui-egui/src/mix_window/routing.rs
+index d0a5a98..bbe8421 100644
+--- a/crates/ui-egui/src/mix_window/routing.rs
++++ b/crates/ui-egui/src/mix_window/routing.rs
+@@ -554,7 +554,7 @@ fn targets(s: &Session, clicked: TrackId, reach: Reach, pick: Pick, count_up: bo
+             TrackKind::Aux => pick != Pick::HardwareInput,
+             TrackKind::Instrument | TrackKind::Folder => !input,
+             TrackKind::Midi => !input && t.instrument.is_some(),
+-            TrackKind::Master | TrackKind::Vca | TrackKind::Video => false,
++            TrackKind::Master | TrackKind::Vca | TrackKind::Video | TrackKind::BasicFolder => false,
+         };
+         if !takes {
+             reached.unfit += usize::from(reach == Reach::Selected);
+diff --git a/crates/ui-egui/src/panels/keyboard_shortcuts.rs b/crates/ui-egui/src/panels/keyboard_shortcuts.rs
+index cfcb8ac..7b74fa2 100644
+--- a/crates/ui-egui/src/panels/keyboard_shortcuts.rs
++++ b/crates/ui-egui/src/panels/keyboard_shortcuts.rs
+@@ -173,7 +173,8 @@ fn accept(id: &str, binding: &Binding, mac: bool) -> Result<(), String> {
+     if !keymap::takes_keys(id) {
+         return Err(keymap::fixed_keys(id));
+     }
+-    let chord = keymap::registry_chord(&binding.trigger.chord, mac);
++    let platform = if mac { craft_keymap::Platform::Mac } else { craft_keymap::Platform::Windows };
++    let chord = binding.trigger.chord().map_or_else(|| binding.trigger.display(platform), |chord| keymap::registry_chord(&chord, mac));
+     if shortcuts::parse(&chord).is_some() { Ok(()) } else { Err(crate::localized_format!("{keys} cannot be a shortcut here.", keys = chord)) }
+ }
+ 
+@@ -189,7 +190,7 @@ fn keep_fixed(keymap: &mut Keymap) {
+     for command in fixed {
+         keymap.reset(&command);
+         for binding in keymap.default_bindings(&command) {
+-            if keymap.holders(&binding.trigger.chord).iter().any(|holder| *holder != command) {
++            if binding.trigger.chord().is_some_and(|chord| keymap.holders(&chord).iter().any(|holder| *holder != command)) {
+                 keymap.remove(&command, &binding);
+             }
+         }
+@@ -203,7 +204,7 @@ fn take_back(keymap: &mut Keymap, command: &CommandRef, before: &Keymap) {
+         return;
+     }
+     for binding in keymap.default_bindings(command) {
+-        for holder in keymap.holders(&binding.trigger.chord) {
++        for holder in binding.trigger.chord().map_or_else(Vec::new, |chord| keymap.holders(&chord)) {
+             // Two commands can have the same keys by default: neither took them.
+             if holder != *command && !keymap.default_bindings(&holder).contains(&binding) {
+                 keymap.remove(&holder, &binding);
+diff --git a/crates/ui-egui/src/panels/look_window.rs b/crates/ui-egui/src/panels/look_window.rs
+index c6878e8..7c31317 100644
+--- a/crates/ui-egui/src/panels/look_window.rs
++++ b/crates/ui-egui/src/panels/look_window.rs
+@@ -380,7 +380,7 @@ fn color_swatch(ui: &mut egui::Ui, color: &mut egui::Color32, alpha: egui::color
+ /// Set or clear one colour through `ui.theme.color`; false when it is refused (the refusal is announced and shown).
+ fn set(app: &mut SoundApp, ctx: &egui::Context, mode: Mode, token: ColorToken, color: Option<String>) -> bool {
+     let mode = if mode == Mode::Light { "light" } else { "dark" };
+-    match app.run("ui.theme.color", json!({"token": token.path(), "mode": mode, "color": color})) {
++    match app.run("ui.theme.color", json!({"token": crate::look::path_of(token), "mode": mode, "color": color})) {
+         Ok(_) => {
+             app.extra.look.error = None;
+             true
+diff --git a/crates/ui-egui/src/theme.rs b/crates/ui-egui/src/theme.rs
+index a80f48e..5c2d851 100644
+--- a/crates/ui-egui/src/theme.rs
++++ b/crates/ui-egui/src/theme.rs
+@@ -699,7 +699,7 @@ pub(crate) const SEMANTIC: [(ColorToken, fn(&mut Tokens) -> &mut Color32); 16] =
+     (ColorToken::LineControlEdge, |t| &mut t.button_border),
+     (ColorToken::TextNormal, |t| &mut t.text),
+     (ColorToken::TextMuted, |t| &mut t.text_dim),
+-    (ColorToken::AccentSolid, |t| &mut t.accent),
++    (ColorToken::AccentIndicator, |t| &mut t.accent),
+     (ColorToken::OverlayGrid, |t| &mut t.grid_line),
+     (ColorToken::OverlayCaret, |t| &mut t.insertion),
+ ];
+@@ -707,9 +707,9 @@ pub(crate) const SEMANTIC: [(ColorToken, fn(&mut Tokens) -> &mut Color32); 16] =
+ /// craft-theme tokens no `Tokens` field names, pinned to the values SoundCraft's entry in craft-theme's suite theme
+ /// gave them before SoundCraft had its own theme: accent-coloured text (links, accent-ink buttons) and the text on an
+ /// accent fill (key tips), which would otherwise be derived, and change.
+-fn accent_ink(mode: Mode) -> [(ColorToken, Rgba); 2] {
++fn accent_ink(mode: Mode) -> [(ColorToken, Rgba); 3] {
+     let accent_text = if mode == Mode::Light { [0x3b, 0x6e, 0xab, 0xff] } else { [0xc4, 0xd9, 0xed, 0xff] };
+-    [(ColorToken::AccentText, Rgba(accent_text)), (ColorToken::TextOnAccent, Rgba([0xff; 4]))]
++    [(ColorToken::AccentText, Rgba(accent_text)), (ColorToken::TextOnAccentIndicator, Rgba([0xff; 4])), (ColorToken::TextOnAccentFill, Rgba([0xff; 4]))]
+ }
+ 
+ /// The theme in force and both palettes resolved from it: SoundCraft's built-in theme with a custom look's colours
+@@ -807,6 +807,9 @@ pub(crate) fn builtin_theme() -> ThemeDef {
+         id: ThemeId::parse("soundcraft").unwrap_or_else(|_| ThemeId::suite_default()),
+         name: "SoundCraft".to_owned(),
+         version: 1,
++        based_on: None,
++        author: None,
++        description: None,
+         seeds: Seeds { neutral: to_rgba(d.panel_bg), accent: to_rgba(d.accent), status: status(&d) },
+         mode_seeds: ModeSeeds {
+             light: SeedOverrides { neutral: Some(to_rgba(l.panel_bg)), accent: Some(to_rgba(l.accent)), status: light_status.map(|c| Some(*c)) },
+@@ -818,6 +821,7 @@ pub(crate) fn builtin_theme() -> ThemeDef {
+         high_contrast: ModePins::default(),
+         contrast_intent: ContrastIntent::Standard,
+         icon_pack: None,
++        app_icons: None,
+         apps: Default::default(),
+     }
+ }
+@@ -1230,7 +1234,7 @@ mod tests {
+             (ColorToken::LineControlEdge, |t| t.button_border),
+             (ColorToken::TextNormal, |t| t.text),
+             (ColorToken::TextMuted, |t| t.text_dim),
+-            (ColorToken::AccentSolid, |t| t.accent),
++            (ColorToken::AccentIndicator, |t| t.accent),
+             (ColorToken::OverlayGrid, |t| t.grid_line),
+             (ColorToken::OverlayCaret, |t| t.insertion),
+         ];
+@@ -1327,7 +1331,7 @@ mod tests {
+                 Appearance { mode, contrast: Contrast::Standard, size: Size::Compact, text_size: TextSize::Small, reduced_motion: false };
+             let before = craft_theme::resolve(suite, appearance, Some(&app)).tokens.color;
+             let now = craft_theme::resolve(&ours, appearance, Some(&app)).tokens.color;
+-            for token in [ColorToken::AccentText, ColorToken::TextOnAccent] {
++            for token in [ColorToken::AccentText, ColorToken::TextOnAccentFill] {
+                 assert_eq!(now.get(token), before.get(token), "{token:?} in {mode:?}");
+             }
+         }
+@@ -1760,7 +1764,7 @@ mod tests {
+             assert_eq!(resolve_palette(&builtin_theme(), mode).0.on_selection, own.on_selection, "SoundCraft's own accent keeps its text");
+             for accent in [[0, 0, 0], [255, 255, 255], [192, 64, 0], [250, 220, 60], [40, 20, 90], [119, 119, 119]].map(rgb) {
+                 let mut look = crate::look::CustomLook::default();
+-                look.set(mode, ColorToken::AccentSolid, Some(accent));
++                look.set(mode, ColorToken::AccentIndicator, Some(accent));
+                 let t = resolve_palette(&crate::look::theme_with(builtin_theme(), &look), mode).0;
+                 let ratio = contrast_ratio(t.on_selection, t.accent);
+                 assert!(ratio >= 4.5, "{mode:?} {accent:?}: {ratio:.2} to 1");
+@@ -1773,7 +1777,7 @@ mod tests {
+     fn text_on_a_translucent_accent_reads() {
+         for (mode, accent) in [(Mode::Light, "#3e74b440"), (Mode::Light, "#3e74b480"), (Mode::Light, "#fadc3c80"), (Mode::Dark, "#4084c480")] {
+             let mut look = crate::look::CustomLook::default();
+-            look.set(mode, ColorToken::AccentSolid, crate::look::parse_color(accent));
++            look.set(mode, ColorToken::AccentIndicator, crate::look::parse_color(accent));
+             let t = resolve_palette(&crate::look::theme_with(builtin_theme(), &look), mode).0;
+             assert!(t.accent.a() < 255, "{mode:?} {accent}: the accent stays see-through");
+             let ratio = contrast_ratio(t.on_selection, composite(t.accent, t.panel_bg));
+@@ -1788,7 +1792,7 @@ mod tests {
+         for (light, mode) in [(false, Mode::Dark), (true, Mode::Light)] {
+             for accent in ["#3e74b440", "#3e74b480", "#fadc3c80", "#000000a0", "#ffffff60"] {
+                 let mut look = crate::look::CustomLook::default();
+-                look.set(mode, ColorToken::AccentSolid, crate::look::parse_color(accent));
++                look.set(mode, ColorToken::AccentIndicator, crate::look::parse_color(accent));
+                 set_custom_look(&look);
+                 let shapes = painted(light, |ui| {
+                     crate::widgets::text_toggle(ui, egui::vec2(24.0, 16.0), "a-z", true, Tokens::current().accent, "Focus");
+@@ -1811,7 +1815,7 @@ mod tests {
+     fn text_on_a_translucent_accent_reads_on_the_window_fill_too() {
+         let mode = Mode::Light;
+         let mut look = crate::look::CustomLook::default();
+-        look.set(mode, ColorToken::AccentSolid, crate::look::parse_color("#b2b2b280"));
++        look.set(mode, ColorToken::AccentIndicator, crate::look::parse_color("#b2b2b280"));
+         look.set(mode, ColorToken::SurfacePanel, crate::look::parse_color("#000000"));
+         look.set(mode, ColorToken::SurfaceRaised, crate::look::parse_color("#ffffff"));
+         let t = resolve_palette(&crate::look::theme_with(builtin_theme(), &look), mode).0;

@@ -10,3 +10,60 @@ index aceec42..aab1483 100644
          title: m.title.clone(),
          caption: m.caption.clone(),
          alt_text: m.alt_text.clone(),
+diff --git a/crates/ui-egui/src/panels/masking.rs b/crates/ui-egui/src/panels/masking.rs
+index b504125..4341d20 100644
+--- a/crates/ui-egui/src/panels/masking.rs
++++ b/crates/ui-egui/src/panels/masking.rs
+@@ -688,7 +688,7 @@ fn mask_local_field(spec: &ControlSpec, current: f64, id: egui::Id) -> craft::ui
+     let mut field = SliderField::new(crate::i18n::tr(spec.label).to_owned(), Bind::given(current).reset(spec.default), spec.min..=spec.max)
+         .id(id)
+         .step(spec.step)
+-        .fill(false)
++        .fill(craft::ui::value_drag::SliderFill::None)
+         .number_codec(
+             NumberCodec::new(Reader::new(), usize::from(spec.decimals)).parse_with(move |text| crate::widgets::typed_value(&number_spec, text)),
+         );
+diff --git a/crates/ui-egui/src/theme.rs b/crates/ui-egui/src/theme.rs
+index c83c67c..4b121ff 100644
+--- a/crates/ui-egui/src/theme.rs
++++ b/crates/ui-egui/src/theme.rs
+@@ -837,7 +837,7 @@ fn build_framework_theme(kind: ThemeKind) -> Option<craft::theme::ThemeDef> {
+         (C::LineControlEdge, t.button_border),
+         (C::StateHover, t.hover),
+         (C::StatePressed, t.pressed),
+-        (C::AccentSolid, t.accent),
++        (C::AccentIndicator, t.accent),
+     ] {
+         pins.colors.insert(token, Rgba::from(color));
+     }
+@@ -1281,7 +1281,7 @@ mod tests {
+             let theme = framework_theme(kind).expect("a framework theme");
+             let t = Tokens::for_kind(kind);
+             let pins = if kind.is_dark() { &theme.pins.dark } else { &theme.pins.light };
+-            for (token, color) in [(ColorToken::SurfacePanel, t.chrome), (ColorToken::TextNormal, t.text), (ColorToken::AccentSolid, t.accent)] {
++            for (token, color) in [(ColorToken::SurfacePanel, t.chrome), (ColorToken::TextNormal, t.text), (ColorToken::AccentIndicator, t.accent)] {
+                 assert_eq!(pins.get(token), Some(Rgba::from(color)), "{kind:?}: {}", token.path());
+             }
+             assert_eq!(pins.get(ColorToken::SurfaceScrim).map(Rgba::a), Some(SCRIM_ALPHA), "{kind:?}: one dim behind every dialog");
+diff --git a/crates/ui-egui/src/widgets/slider.rs b/crates/ui-egui/src/widgets/slider.rs
+index f9dfc67..b286e1f 100644
+--- a/crates/ui-egui/src/widgets/slider.rs
++++ b/crates/ui-egui/src/widgets/slider.rs
+@@ -12,7 +12,7 @@ use craft::ui::contract::{Bind, MemoProps, MemoView, Outbox, Props as _, Show as
+ use craft::ui::form::{FieldDecimals, SliderField};
+ use craft::ui::runtime::env::{WheelScope, with_env};
+ use craft::ui::runtime::keys::{ScalarKeyPolicy, ScalarKeyTrigger};
+-use craft::ui::value_drag::{DragModifier, DragModifiers, SliderScale, TrackFace};
++use craft::ui::value_drag::{DragModifier, DragModifiers, SliderFill, SliderScale, TrackFace};
+ use egui::{Rect, Ui};
+ use lightcraft_develop::{ControlSpec, KelvinScale, Track};
+ 
+@@ -328,7 +328,7 @@ fn show_row(props: &mut RowProps<'_>, ui: &mut Ui) {
+                         .pointer_modifiers(DragModifiers::new(Some(DragModifier::Shift), None))
+                         .number_codec(codec)
+                         .scale(if spec.id == "wb.temp" { kelvin_scale(kelvin) } else { SliderScale::Linear })
+-                        .fill(false)
++                        .fill(SliderFill::None)
+                         .tooltip(crate::i18n::tr(VALUE_HINT).to_owned())
+                         .enabled(enabled)
+                         .sizing(Sizing::FillWidth);
