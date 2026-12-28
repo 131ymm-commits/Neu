@@ -1,0 +1,2256 @@
+{
+ "cadcraft": {
+  "снимок": "16ba08101c6353389a97b1c64de90f0a955e0d18",
+  "конец ветки": "6297cb22614940b79ed942d9ad8351a1a97410dc",
+  "дата конца": "2026-12-28T10:22:49+00:00",
+  "коммитов после снимка": 7236,
+  "ревизия библиотеки у снимка": [
+   "85856141f16244b6487273426b6b72973bc1225c"
+  ],
+  "ревизия библиотеки сейчас": [
+   "85856141f16244b6487273426b6b72973bc1225c"
+  ],
+  "места": [
+   {
+    "файл": "crates/io/src/svg_read.rs",
+    "было": [
+     "            self.left_out.insert(kind, count);"
+    ],
+    "стало": [
+     "            *self.left_out.entry(kind).or_default() += count;"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/io/src/svg_read.rs",
+    "было": [
+     "            Primitive::Rect { x, y, width, height } => {"
+    ],
+    "стало": [
+     "            Primitive::Rect { x, y, width, height, rx, ry } => {",
+     "                if rx > 0. || ry > 0. {",
+     "                    *self.left_out.entry(LeftOut::RoundedCorners).or_default() += 1;",
+     "                }"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/render/src/emf.rs",
+    "было": [
+     "        let tile = Arc::new(craft_metafile::Tile { width: 256, height: 256, rgba: vec![255; 256 * 256 * 4], cell: [1.0, 1.0], origin: [0.0, 0.0] });"
+    ],
+    "стало": [
+     "        let tile = Arc::new(craft_metafile::Tile { width: 256, height: 256, rgba: vec![255; 256 * 256 * 4], cell: [1.0, 1.0], origin: [0.0, 0.0], sampled: false });"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/framework.rs",
+    "было": [
+     "use craft_host::{AppInfo, Host};"
+    ],
+    "стало": [
+     "use craft_host::{AppIconSource, AppInfo, Host};"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/framework.rs",
+    "было": [
+     "            .icon_png(include_bytes!(\"../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.cadcraft.png\"))"
+    ],
+    "стало": [
+     "            .app_icon(AppIconSource::new(include_bytes!(\"../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.cadcraft.png\")))"
+    ],
+    "у издателя": "не правил"
+   }
+  ]
+ },
+ "deckcraft": {
+  "снимок": "79d2ea4f4d1c22e41486b0651e048122627df349",
+  "конец ветки": "d65eca6538e956bf0a0ef92cb60ff084379e7271",
+  "дата конца": "2026-12-28T10:37:41+07:00",
+  "коммитов после снимка": 3579,
+  "ревизия библиотеки у снимка": [
+   "c7f3ca30aba60683533097983e3a3a18eace6348"
+  ],
+  "ревизия библиотеки сейчас": [
+   "c7f3ca30aba60683533097983e3a3a18eace6348"
+  ],
+  "места": [
+   {
+    "файл": "apps/deckcraft-web/src/web.rs",
+    "было": [
+     "                    files.push(DroppedFile { path: None, name, bytes });"
+    ],
+    "стало": [
+     "                    files.push(DroppedFile { path: None, name, bytes, handle: None });"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "apps/deckcraft/src/main.rs",
+    "было": [
+     "use craft::host::{AppInfo, Host, Wake};"
+    ],
+    "стало": [
+     "use craft::host::{AppIconSource, AppInfo, Host, Wake};"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "apps/deckcraft/src/main.rs",
+    "было": [
+     "    .icon_png(ICON_128)"
+    ],
+    "стало": [
+     "    .app_icon(AppIconSource::new(ICON_128))"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/media/src/video.rs",
+    "было": [],
+    "стало": [
+     "        CodecConfig::Cinepak { .. } => \"Cinepak\".into(),"
+    ],
+    "у издателя": "иначе",
+    "его правка": []
+   },
+   {
+    "файл": "crates/pptx/src/convert.rs",
+    "было": [],
+    "стало": [
+     "        own_effects: None,"
+    ],
+    "у издателя": "иначе",
+    "его правка": []
+   },
+   {
+    "файл": "crates/pptx/src/convert.rs",
+    "было": [],
+    "стало": [
+     "        cat_deleted: false,",
+     "        cat_hidden: false,",
+     "        y_deleted: false,"
+    ],
+    "у издателя": "иначе",
+    "его правка": []
+   },
+   {
+    "файл": "crates/pptx/src/convert.rs",
+    "было": [
+     "            .map(|e| cd_chart::LegendEntry { idx: e.idx, size: e.size, bold: e.bold, color: e.color.as_ref().map(color_ref_to) })"
+    ],
+    "стало": [
+     "            .map(|e| cd_chart::LegendEntry { idx: e.idx, deleted: false, size: e.size, bold: e.bold, color: e.color.as_ref().map(color_ref_to) })"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/pptx/src/convert.rs",
+    "было": [],
+    "стало": [
+     "        // The model has no place for these: an unedited chart must still equal its original.",
+     "        (out.cat_deleted, out.cat_hidden, out.y_deleted) = (parsed.cat_deleted, parsed.cat_hidden, parsed.y_deleted && c.y_hidden);",
+     "        for e in &mut out.legend_entries {",
+     "            e.deleted = parsed.legend_entries.iter().any(|p| p.idx == e.idx && p.deleted);",
+     "        }"
+    ],
+    "у издателя": "иначе",
+    "его правка": []
+   },
+   {
+    "файл": "crates/pptx/src/convert.rs",
+    "было": [],
+    "стало": [
+     "        font_size: None,",
+     "        text_color: None,"
+    ],
+    "у издателя": "иначе",
+    "его правка": []
+   },
+   {
+    "файл": "crates/pptx/src/convert.rs",
+    "было": [],
+    "стало": [
+     "        aspect_lock: None,"
+    ],
+    "у издателя": "иначе",
+    "его правка": []
+   },
+   {
+    "файл": "crates/pptx/src/convert.rs",
+    "было": [],
+    "стало": [
+     "        body_style_present: None,"
+    ],
+    "у издателя": "иначе",
+    "его правка": []
+   },
+   {
+    "файл": "crates/ui-egui/src/app.rs",
+    "было": [],
+    "стало": [
+     "                    handle: None,"
+    ],
+    "у издателя": "иначе",
+    "его правка": []
+   },
+   {
+    "файл": "crates/ui-egui/src/backstage/print.rs",
+    "было": [],
+    "стало": [
+     "            keys: None,"
+    ],
+    "у издателя": "иначе",
+    "его правка": []
+   },
+   {
+    "файл": "crates/ui-egui/src/backstage/tests.rs",
+    "было": [
+     "        .with(|host| host.get::<craft::ui::dialog::UnsavedChangesDialog>().is_some())"
+    ],
+    "стало": [
+     "        .with(|host| host.get::<craft::ui::dialog::HostedUnsavedChangesDialog>().is_some())"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/canvas/find.rs",
+    "было": [
+     "        let ink = draw.role(|c| c.accent.solid);"
+    ],
+    "стало": [
+     "        let ink = draw.role(|c| c.accent.indicator);"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/canvas/handles.rs",
+    "было": [
+     "            draw.stroke(&PaintShape::Polygon(points.to_vec()), StrokeWidth::Medium, draw.role(|c| c.accent.solid));"
+    ],
+    "стало": [
+     "            draw.stroke(&PaintShape::Polygon(points.to_vec()), StrokeWidth::Medium, draw.role(|c| c.accent.indicator));"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/canvas/previews.rs",
+    "было": [
+     "    let accent = draw.role(|c| c.accent.solid);"
+    ],
+    "стало": [
+     "    let accent = draw.role(|c| c.accent.indicator);"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/canvas/previews.rs",
+    "было": [
+     "    let accent = draw.role(|c| c.accent.solid);"
+    ],
+    "стало": [
+     "    let accent = draw.role(|c| c.accent.indicator);"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/dialogs.rs",
+    "было": [
+     "use craft::ui::dialog::{DialogHost, DialogId, DialogResult, StackDialog, UnsavedChangesDialog};"
+    ],
+    "стало": [
+     "use craft::ui::dialog::{DialogHost, DialogId, DialogResult, HostedUnsavedChangesDialog, StackDialog};"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/dialogs.rs",
+    "было": [
+     "        \"quit\" | \"close\" => typed_id::<UnsavedChangesDialog>(host),"
+    ],
+    "стало": [
+     "        \"quit\" | \"close\" => typed_id::<HostedUnsavedChangesDialog>(host),"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/dialogs/closing.rs",
+    "было": [
+     "use craft::ui::dialog::{DialogHost, DialogId, StackDialog, UnsavedChangesDialog};"
+    ],
+    "стало": [
+     "use craft::ui::dialog::{DialogHost, DialogId, DialogWords, HostedUnsavedChangesDialog, StackDialog, UnsavedChangesDialog};",
+     "use craft::ui::runtime::env::Env;"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/dialogs/closing.rs",
+    "было": [
+     "    Ok(host.get::<UnsavedChangesDialog>().map(StackDialog::id))"
+    ],
+    "стало": [
+     "    Ok(host.get::<HostedUnsavedChangesDialog>().map(StackDialog::id))"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/dialogs/closing.rs",
+    "было": [
+     "    let answer = host.take::<UnsavedChangesDialog>();"
+    ],
+    "стало": [
+     "    let answer = host.take::<HostedUnsavedChangesDialog>();"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/dialogs/closing.rs",
+    "было": [],
+    "стало": [
+     "                // The question has no note of its own: the note stands under it in the same text.",
+     "                let words = Env::of_root(ctx).words::<DialogWords>();",
+     "                let question = if closing.scope == CloseScope::Quit { &words.unsaved_quitting } else { &words.unsaved_closing };",
+     "                let question = question.fill(&[(\"name\", &doc.title())]);"
+    ],
+    "у издателя": "иначе",
+    "его правка": []
+   },
+   {
+    "файл": "crates/ui-egui/src/dialogs/closing.rs",
+    "было": [
+     "                    .document_wording(true)"
+    ],
+    "стало": [],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/dialogs/closing.rs",
+    "было": [
+     "                    .note(tl!(\"Your changes will be lost if you don't save them.\"));"
+    ],
+    "стало": [
+     "                    .message(format!(\"{question}\\n{}\", tl!(\"Your changes will be lost if you don't save them.\")));"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/dialogs/closing.rs",
+    "было": [
+     "                host.open(prompt);"
+    ],
+    "стало": [
+     "                host.open(HostedUnsavedChangesDialog::new(prompt));"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/dialogs/closing.rs",
+    "было": [
+     "                host.get_dyn_mut(id).and_then(|dialog| dialog.downcast_mut::<UnsavedChangesDialog>()).expect(\"the prompt\").set_answer(answer);",
+     "                assert!(host.confirm::<UnsavedChangesDialog>(&h.ctx));"
+    ],
+    "стало": [
+     "                host.get_dyn_mut(id).and_then(|dialog| dialog.downcast_mut::<HostedUnsavedChangesDialog>()).expect(\"the prompt\").set_answer(answer);",
+     "                assert!(host.confirm::<HostedUnsavedChangesDialog>(&h.ctx));"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/dialogs/closing.rs",
+    "было": [
+     "            None => assert!(host.cancel::<UnsavedChangesDialog>(&h.ctx)),"
+    ],
+    "стало": [
+     "            None => assert!(host.cancel::<HostedUnsavedChangesDialog>(&h.ctx)),"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/inbox_tests.rs",
+    "было": [
+     "    let dropped = |name: &str, bytes: Option<Vec<u8>>| DroppedFile { path: None, name: name.into(), bytes: bytes.map(Into::into) };"
+    ],
+    "стало": [
+     "    let dropped = |name: &str, bytes: Option<Vec<u8>>| DroppedFile { path: None, name: name.into(), bytes: bytes.map(Into::into), handle: None };"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/ribbon/transitions.rs",
+    "было": [
+     "            draw.role(|c| c.accent.solid).egui(),"
+    ],
+    "стало": [
+     "            draw.role(|c| c.accent.indicator).egui(),"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/ribbon/transitions.rs",
+    "было": [
+     "            draw.role(|c| c.text.on_accent).egui(),"
+    ],
+    "стало": [
+     "            draw.role(|c| c.text.on_accent_indicator).egui(),"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/sorter.rs",
+    "было": [
+     "                                let ink = if index == current { draw.role(|color| color.accent.solid) } else { draw.role(|color| color.text.muted) };"
+    ],
+    "стало": [
+     "                                let ink = if index == current { draw.role(|color| color.accent.indicator) } else { draw.role(|color| color.text.muted) };"
+    ],
+    "у издателя": "не правил"
+   }
+  ]
+ },
+ "effectcraft": {
+  "снимок": "4d57c38aa7eb10e184dc8c2d9525de24b168fdca",
+  "конец ветки": "b2af70654a77dcfcf7dec2526006582ea5bb81d5",
+  "дата конца": "2026-12-27T18:46:00-08:00",
+  "коммитов после снимка": 4,
+  "ревизия библиотеки у снимка": [
+   "a754ce614e68eaa6f767c8ede383085666f89264"
+  ],
+  "ревизия библиотеки сейчас": [
+   "cdc0c31a0585ae0f2d9fe5b9409499134720c44f"
+  ],
+  "места": [
+   {
+    "файл": "Cargo.toml",
+    "было": [
+     "# [patch.\"https://github.com/storytold/filmcraft\"]",
+     "# filmcraft-codecs = { path = \"../filmcraft/crates/codecs\" }",
+     "# filmcraft-media = { path = \"../filmcraft/crates/media\" }",
+     "# filmcraft-frame = { path = \"../filmcraft/crates/frame\" }",
+     "# filmcraft-color = { path = \"../filmcraft/crates/color\" }",
+     "# filmcraft-time = { path = \"../filmcraft/crates/time\" }"
+    ],
+    "стало": [
+     "[patch.\"https://github.com/storytold/filmcraft\"]",
+     "filmcraft-codecs = { path = \"../filmcraft/crates/codecs\" }",
+     "filmcraft-media = { path = \"../filmcraft/crates/media\" }",
+     "filmcraft-frame = { path = \"../filmcraft/crates/frame\" }",
+     "filmcraft-color = { path = \"../filmcraft/crates/color\" }",
+     "filmcraft-time = { path = \"../filmcraft/crates/time\" }",
+     "filmcraft-interchange = { path = \"../filmcraft/crates/interchange\" }",
+     "filmcraft-project = { path = \"../filmcraft/crates/project\" }",
+     "filmcraft-geom = { path = \"../filmcraft/crates/geom\" }"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/framework.rs",
+    "было": [
+     "use craft_host::{AppInfo, Host};"
+    ],
+    "стало": [
+     "use craft_host::{AppIconSource, AppInfo, Host};"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/framework.rs",
+    "было": [
+     "            .icon_png(include_bytes!(\"../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.effectcraft.png\"))"
+    ],
+    "стало": [
+     "            .app_icon(AppIconSource::new(include_bytes!(\"../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.effectcraft.png\")))"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/pointer_wrap/tests.rs",
+    "было": [],
+    "стало": [
+     "    /// How many times the app asked its window to move the real cursor.",
+     "    warps: usize,"
+    ],
+    "у издателя": "иначе",
+    "его правка": []
+   },
+   {
+    "файл": "crates/ui-egui/src/pointer_wrap/tests.rs",
+    "было": [
+     "        let mut rig = Self { app, ctx, frame: eframe::Frame::_new_kittest(), time: 0.0, bounds: Rect::from_min_size(Pos2::ZERO, vec2(1600.0, 1000.0)) };"
+    ],
+    "стало": [
+     "        let mut rig = Self { app, ctx, frame: eframe::Frame::_new_kittest(), time: 0.0, bounds: Rect::from_min_size(Pos2::ZERO, vec2(1600.0, 1000.0)), warps: 0 };"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/pointer_wrap/tests.rs",
+    "было": [],
+    "стало": [
+     "        self.warps += out.viewport_output.values().flat_map(|v| &v.commands).filter(|c| matches!(c, egui::ViewportCommand::CursorPosition(_))).count();"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -424,7 +424,12 @@ impl AppRig {\n             });\n         });\n         out.textures_delta.clear();\n-        warp\n+        // The framework moves the pointer with a window command.\n+        let moved = out.viewport_output.values().flat_map(|window| &window.commands).find_map(|command| match command {\n+            egui::ViewportCommand::CursorPosition(at) => Some(*at),\n+            _ => None,\n+        });\n+        warp.or(moved)\n     }\n \n     fn at(&self, comp: [f32; 2]) -> Pos2 {\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/pointer_wrap/tests.rs",
+    "было": [
+     "        assert!(system.warps().is_empty());"
+    ],
+    "стало": [
+     "        assert_eq!(rig.warps, 0);"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -554,7 +559,6 @@ fn control_drag_survives_the_native_buttons_up_snapshot() {\n         let travelled = prop(&rig, solid, \"transform/position\") - start;\n         assert!((travelled - 150.0).abs() < 1.0, \"held={held:?}, focused={focused}, shift={shift}: travelled {travelled}\");\n         assert_eq!(rig.undo_steps(), undo + 1);\n-        assert!(system.warps().is_empty());\n         assert!(!rig.ctx.input(|i| i.pointer.primary_down()));\n \n         // A real press whose release the window missed must still be repaired.\n"
+    ]
+   }
+  ]
+ },
+ "filmcraft": {
+  "снимок": "4ef95a732e822f78ff1aef9b28add26af7b1e263",
+  "конец ветки": "ac0624ea55d7bb2b5992c8e3d0504b272f6c3985",
+  "дата конца": "2026-12-28T05:46:48+00:00",
+  "коммитов после снимка": 8318,
+  "ревизия библиотеки у снимка": [
+   "52b9746cbc2f5e2952f63bedda247643cd0614fa"
+  ],
+  "ревизия библиотеки сейчас": [
+   "cdc0c31a0585ae0f2d9fe5b9409499134720c44f"
+  ],
+  "места": [
+   {
+    "файл": "crates/ui-egui/src/app/prefs.rs",
+    "было": [
+     "use craft::theme_store::SelectionChange;"
+    ],
+    "стало": [
+     "use craft::theme_store::{Scope, SelectionChange};"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/app/prefs.rs",
+    "было": [
+     "            self.theme.change(SelectionChange::motion(motion));"
+    ],
+    "стало": [
+     "            self.theme.change(Scope::Suite, SelectionChange::motion(motion));"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/app/prefs.rs",
+    "было": [],
+    "стало": [
+     "    use craft::theme_store::Scope;"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/app/prefs.rs",
+    "было": [
+     "        assert_eq!(app.theme.shown().motion, Some(MotionChoice::Reduced));"
+    ],
+    "стало": [
+     "        assert_eq!(app.theme.shown(&Scope::Suite).motion, Some(MotionChoice::Reduced));"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/app/prefs.rs",
+    "было": [
+     "        assert_eq!(app.theme.shown().motion, Some(MotionChoice::System));"
+    ],
+    "стало": [
+     "        assert_eq!(app.theme.shown(&Scope::Suite).motion, Some(MotionChoice::System));"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/appearance.rs",
+    "было": [
+     "use craft::theme_store::{Accepted, SelectionChange, StoreOptions, SuiteClient, SuiteDir, SuiteWatch};"
+    ],
+    "стало": [
+     "use craft::theme_store::{Accepted, Scope, SelectionChange, StoreOptions, SuiteClient, SuiteDir, SuiteWatch};"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/appearance.rs",
+    "было": [
+     "    app.theme.change(SelectionChange::mode(mode));"
+    ],
+    "стало": [
+     "    app.theme.change(Scope::Suite, SelectionChange::mode(mode));"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/appearance.rs",
+    "было": [
+     "        app.theme.change(change);"
+    ],
+    "стало": [
+     "        app.theme.change(Scope::Suite, change);"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/appearance.rs",
+    "было": [
+     "            let overlay = tokens(theme, mode).color.overlay;",
+     "            assert_eq!(overlay.guide_drag, overlay.guide, \"{look}'s dragged guide is drawn as its guides are\");"
+    ],
+    "стало": [
+     "            let tokens = tokens(theme, mode);",
+     "            for guide in craft::theme::ColorToken::ALL.iter().filter(|token| token.path().starts_with(\"overlay.guide\")) {",
+     "                assert_eq!(tokens.color(*guide), tokens.color.overlay.guide, \"{look}'s dragged guide is drawn as its guides are\");",
+     "            }"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -865,9 +884,14 @@ mod tests {\n     /// look, not a dark line apart from them (row 1837).\n     #[test]\n     fn a_dragged_guide_takes_the_guide_colour_in_every_look() {\n-        for (look, theme, mode) in [(\"Light\", PRO, Mode::Light), (\"Darkest\", STUDIO, Mode::Dark), (\"Dark\", PRO, Mode::Dark)] {\n-            let overlay = tokens(theme, mode).color.overlay;\n-            assert_eq!(overlay.guide_drag, overlay.guide, \"{look}'s dragged guide is drawn as its guides are\");\n+        use craft::ui::canvas_controls::GuideDragLine;\n+        use craft::ui::runtime::env::{Env, system_appearance};\n+        use craft::ui::testing::Fixture;\n+        let system = system_appearance(&egui::Context::default());\n+        for (theme, mode) in [(PRO, Mode::Light), (STUDIO, Mode::Dark), (PRO, Mode::Dark)] {\n+            let env = root_env(&chosen(theme, mode), &system, DEFAULT_HIGHLIGHT);\n+            let mut fixture = Fixture::new(|ui| assert_eq!(Env::of(ui).get::<GuideDragLine>(), GuideDragLine::GuideColor));\n+            fixture.root(env).settle();\n         }\n     }\n \n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/framework.rs",
+    "было": [
+     "            .icon_png(include_bytes!(\"../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.filmcraft.png\"))"
+    ],
+    "стало": [
+     "            .app_icon(craft::host::AppIconSource::new(include_bytes!(\"../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.filmcraft.png\")))"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -49,7 +49,7 @@ fn install_host(ctx: &Context, files: Arc<dyn craft::host::Files>) {\n     if Host::try_of_ctx(ctx).is_none() {\n         // The 128 px app icon: the update dialogs show it beside the name, as production did.\n         Host::builder(AppInfo { id: \"filmcraft\", name: \"FilmCraft\", version: env!(\"CARGO_PKG_VERSION\") })\n-            .icon_png(include_bytes!(\"../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.filmcraft.png\"))\n+            .app_icon(AppIconSource::new(include_bytes!(\"../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.filmcraft.png\")))\n             .files(files)\n             .install(ctx);\n     }\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/header.rs",
+    "было": [
+     "            let (icon, mode) = match app.theme.shown().mode {"
+    ],
+    "стало": [
+     "            let (icon, mode) = match app.theme.shown(&craft::theme_store::Scope::Suite).mode {"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -178,7 +179,7 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, _cx: &mut BodyCx<'_>) {\n             }\n             // Appearance Mode: click for the next one (Auto, Light, Dark); the icon shows the current one.\n             // The mode the theme selection shows, which a theme picked from any surface sets, not the saved preference.\n-            let (icon, mode) = match app.theme.shown().mode {\n+            let (icon, mode) = match app.theme.shown(&Scope::Suite).mode {\n                 Some(craft::theme::ModeChoice::System) => (\"monitor\", tl!(\"Sync with system\")),\n                 Some(craft::theme::ModeChoice::Light) => (\"sun\", tl!(\"Light\")),\n                 _ => (\"moon\", tl!(\"Dark\")),\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/menu_model.rs",
+    "было": [
+     "    Gate, ItemRole, ItemState, LanguageChoice, LanguageLabels, LanguageMenu, LanguageRow, LayoutOptions, MenuBar, MenuRole, Node, Row, ThemeChoice,",
+     "    ThemeLabels, ThemeMenu, ThemeRow, apply_keymap, apply_state, from_items, mac_layout,"
+    ],
+    "стало": [
+     "    Gate, Item, ItemRole, ItemState, LanguageChoice, LanguageLabels, LanguageMenu, LanguageRow, LayoutOptions, MenuBar, MenuRole, Node, Row, ThemeChoice,",
+     "    ThemeLabels, ThemeRow, apply_keymap, apply_state, from_items, mac_layout,"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -2,10 +2,10 @@\n //! menu bar the framework draws and the native menu.\n \n use craft::menu::{\n-    Gate, ItemRole, ItemState, LanguageChoice, LanguageLabels, LanguageMenu, LanguageRow, LayoutOptions, MenuBar, MenuRole, Node, Row, ThemeChoice,\n-    ThemeLabels, ThemeMenu, ThemeRow, apply_keymap, apply_state, from_items, mac_layout,\n+    Gate, Item, ItemRole, ItemState, LanguageChoice, LanguageLabels, LanguageMenu, LanguageRow, LayoutOptions, MenuBar, MenuRole, Node, Row, ThemeChoice,\n+    ThemeLabels, apply_keymap, apply_state, from_items, mac_layout,\n };\n-\n+use craft::theme_store::Scope;\n use craft::ui::contract::Tracked;\n \n use crate::FilmcraftApp;\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/menu_model.rs",
+    "было": [
+     "    let shown = app.theme.shown();"
+    ],
+    "стало": [
+     "    let shown = app.theme.shown(&craft::theme_store::Scope::Suite);"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -144,19 +144,6 @@ fn label_choice_of(id: &str) -> Option<filmcraft_project::Label> {\n     id.strip_prefix(\"edit.label.\").and_then(filmcraft_project::Label::from_name).or_else(|| filmcraft_engine::marker_color_commands::color_of(id))\n }\n \n-/// The Appearance choice the theme client shows: the system mode, or the theme of the shown mode's slot.\n-fn current_theme(app: &FilmcraftApp) -> ThemeChoice {\n-    use craft::theme::ModeChoice;\n-    let shown = app.theme.shown();\n-    let dark = match shown.mode {\n-        Some(ModeChoice::Dark) => true,\n-        Some(ModeChoice::Light) => false,\n-        _ => return ThemeChoice::System,\n-    };\n-    let slot = if dark { shown.theme_dark } else { shown.theme_light };\n-    slot.map_or(ThemeChoice::System, |id| ThemeChoice::theme(id, dark))\n-}\n-\n /// The menu bar of the app's current state.\n pub fn build(app: &FilmcraftApp) -> MenuBar {\n     let mut bar = from_items(&MENUS, &rows(app));\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/menu_model.rs",
+    "было": [
+     "        _ => return ThemeChoice::System,"
+    ],
+    "стало": [
+     "        _ => return ThemeChoice::Mode(ModeChoice::System),"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -144,19 +144,6 @@ fn label_choice_of(id: &str) -> Option<filmcraft_project::Label> {\n     id.strip_prefix(\"edit.label.\").and_then(filmcraft_project::Label::from_name).or_else(|| filmcraft_engine::marker_color_commands::color_of(id))\n }\n \n-/// The Appearance choice the theme client shows: the system mode, or the theme of the shown mode's slot.\n-fn current_theme(app: &FilmcraftApp) -> ThemeChoice {\n-    use craft::theme::ModeChoice;\n-    let shown = app.theme.shown();\n-    let dark = match shown.mode {\n-        Some(ModeChoice::Dark) => true,\n-        Some(ModeChoice::Light) => false,\n-        _ => return ThemeChoice::System,\n-    };\n-    let slot = if dark { shown.theme_dark } else { shown.theme_light };\n-    slot.map_or(ThemeChoice::System, |id| ThemeChoice::theme(id, dark))\n-}\n-\n /// The menu bar of the app's current state.\n pub fn build(app: &FilmcraftApp) -> MenuBar {\n     let mut bar = from_items(&MENUS, &rows(app));\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/menu_model.rs",
+    "было": [
+     "    slot.map_or(ThemeChoice::System, |id| ThemeChoice::theme(id, dark))"
+    ],
+    "стало": [
+     "    slot.map_or(ThemeChoice::Mode(ModeChoice::System), |id| ThemeChoice::theme(id, dark))",
+     "}",
+     "",
+     "/// View ▸ Appearance: Sync with System, the light rows, the dark rows and the mode toggle, `current` selected.",
+     "fn appearance_menu(current: &ThemeChoice) -> Node {",
+     "    let labels = ThemeLabels::default();",
+     "    let row = |choice: ThemeChoice, label: &str| Node::Item(Item::new(choice.command(), label).radio(choice == *current));",
+     "    let mut nodes = vec![row(ThemeChoice::Mode(craft::theme::ModeChoice::System), labels.system.as_str()), Node::Separator];",
+     "    for dark in [false, true] {",
+     "        nodes.extend(theme_rows().into_iter().filter(|r| r.dark == dark).map(|r| row(ThemeChoice::theme(r.id, dark), &r.name)));",
+     "        nodes.push(Node::Separator);",
+     "    }",
+     "    nodes.push(Node::Item(Item::new(ThemeChoice::NextMode.command(), labels.toggle.as_str())));",
+     "    Node::submenu(labels.theme.as_str(), nodes).role(ItemRole::Appearance)"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -144,19 +144,6 @@ fn label_choice_of(id: &str) -> Option<filmcraft_project::Label> {\n     id.strip_prefix(\"edit.label.\").and_then(filmcraft_project::Label::from_name).or_else(|| filmcraft_engine::marker_color_commands::color_of(id))\n }\n \n-/// The Appearance choice the theme client shows: the system mode, or the theme of the shown mode's slot.\n-fn current_theme(app: &FilmcraftApp) -> ThemeChoice {\n-    use craft::theme::ModeChoice;\n-    let shown = app.theme.shown();\n-    let dark = match shown.mode {\n-        Some(ModeChoice::Dark) => true,\n-        Some(ModeChoice::Light) => false,\n-        _ => return ThemeChoice::System,\n-    };\n-    let slot = if dark { shown.theme_dark } else { shown.theme_light };\n-    slot.map_or(ThemeChoice::System, |id| ThemeChoice::theme(id, dark))\n-}\n-\n /// The menu bar of the app's current state.\n pub fn build(app: &FilmcraftApp) -> MenuBar {\n     let mut bar = from_items(&MENUS, &rows(app));\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/menu_model.rs",
+    "было": [
+     "    let appearance = ThemeMenu::new(theme_rows(), current_theme(app)).submenu(&ThemeLabels::default());"
+    ],
+    "стало": [
+     "    let appearance = appearance_menu(&current_theme(app));"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -175,7 +162,7 @@ pub fn build(app: &FilmcraftApp) -> MenuBar {\n     // In the order of Settings ▸ Interface Language (`i18n::LANGUAGES`), as production lists them.\n     let rows = crate::i18n::LANGUAGES.iter().map(|(code, name)| LanguageRow::new(*code, *name)).collect();\n     let language = LanguageMenu::new(rows, choice).submenu(&LanguageLabels::default());\n-    let appearance = ThemeMenu::new(theme_rows(), current_theme(app)).submenu(&ThemeLabels::default());\n+    let appearance = theme_menu(app, &ThemeLabels::default());\n     // Language sits in Edit before Keyboard Shortcuts, as production placed it; Appearance ends View.\n     if let Some(edit) = bar.menus.iter_mut().find(|m| m.role == MenuRole::Edit) {\n         let at =\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/meters.rs",
+    "было": [
+     "        meter.peak = (meter.peak - peak_fall * dt).max(-90.0);"
+    ],
+    "стало": [
+     "        meter.peak = meter.peak.map(|peak| (peak - peak_fall * dt).max(-90.0));"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -23,29 +29,30 @@ pub(crate) fn step(app: &mut FilmcraftApp, ctx: &egui::Context, dt: f32) {\n     let (level_fall, peak_fall) = if live { (20.0, 6.0) } else { (360.0, 360.0) };\n     let dt = dt.clamp(0.0, 0.1);\n     for meter in app.meters.values_mut().flatten() {\n-        meter.level = (meter.level - level_fall * dt).max(-90.0);\n-        meter.peak = (meter.peak - peak_fall * dt).max(-90.0);\n+        meter.level = (meter.level - level_fall * dt).max(FLOOR_DB);\n+        meter.peak = meter.peak.map(|peak| (peak - peak_fall * dt).max(FLOOR_DB));\n     }\n     if live {\n         for (strip, samples) in fresh {\n             let meters = app.meters.entry(strip).or_default();\n             if meters.len() != samples.len() {\n-                *meters = vec![ChannelLevel { level: -90.0, peak: -90.0 }; samples.len()];\n+                *meters = vec![SILENT; samples.len()];\n             }\n             for (meter, sample) in meters.iter_mut().zip(samples) {\n                 let db = 20.0 * sample.max(1e-6).log10();\n                 meter.level = meter.level.max(db);\n-                meter.peak = meter.peak.max(db);\n+                meter.peak = Some(meter.peak.map_or(db, |peak| peak.max(db)));\n             }\n         }\n     }\n     if let Some(hold) = &app.holds.meters {\n         for (strip, channels) in &hold.levels {\n-            app.meters.insert(*strip, channels.iter().map(|l| ChannelLevel { level: l[0], peak: l[1] }).collect());\n+            app.meters.insert(*strip, channels.iter().map(|l| ChannelLevel { level: l[0], peak: Some(l[1]) }).collect());\n         }\n     }\n     // repaint while the meters still move: live, or a strip the hold does not pin is above the floor (#1062)\n-    let moving = |m: &ChannelLevel| (m.level.is_finite() && m.level > -90.0) || (m.peak.is_finite() && m.peak > -90.0);\n+    let above_floor = |db: f32| db.is_finite() && db > FLOOR_DB;\n+    let moving = |m: &ChannelLevel| above_floor(m.level) || m.peak.is_some_and(above_floor);\n     let held = app.holds.meters.as_ref();\n     if live || app.meters.iter().any(|(strip, channels)| !held.is_some_and(|h| h.levels.contains_key(strip)) && channels.iter().any(moving)) {\n         ctx.request_repaint();\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/meters.rs",
+    "было": [
+     "                *meters = vec![ChannelLevel { level: -90.0, peak: -90.0 }; samples.len()];"
+    ],
+    "стало": [
+     "                *meters = vec![ChannelLevel { level: -90.0, peak: Some(-90.0) }; samples.len()];"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -23,29 +29,30 @@ pub(crate) fn step(app: &mut FilmcraftApp, ctx: &egui::Context, dt: f32) {\n     let (level_fall, peak_fall) = if live { (20.0, 6.0) } else { (360.0, 360.0) };\n     let dt = dt.clamp(0.0, 0.1);\n     for meter in app.meters.values_mut().flatten() {\n-        meter.level = (meter.level - level_fall * dt).max(-90.0);\n-        meter.peak = (meter.peak - peak_fall * dt).max(-90.0);\n+        meter.level = (meter.level - level_fall * dt).max(FLOOR_DB);\n+        meter.peak = meter.peak.map(|peak| (peak - peak_fall * dt).max(FLOOR_DB));\n     }\n     if live {\n         for (strip, samples) in fresh {\n             let meters = app.meters.entry(strip).or_default();\n             if meters.len() != samples.len() {\n-                *meters = vec![ChannelLevel { level: -90.0, peak: -90.0 }; samples.len()];\n+                *meters = vec![SILENT; samples.len()];\n             }\n             for (meter, sample) in meters.iter_mut().zip(samples) {\n                 let db = 20.0 * sample.max(1e-6).log10();\n                 meter.level = meter.level.max(db);\n-                meter.peak = meter.peak.max(db);\n+                meter.peak = Some(meter.peak.map_or(db, |peak| peak.max(db)));\n             }\n         }\n     }\n     if let Some(hold) = &app.holds.meters {\n         for (strip, channels) in &hold.levels {\n-            app.meters.insert(*strip, channels.iter().map(|l| ChannelLevel { level: l[0], peak: l[1] }).collect());\n+            app.meters.insert(*strip, channels.iter().map(|l| ChannelLevel { level: l[0], peak: Some(l[1]) }).collect());\n         }\n     }\n     // repaint while the meters still move: live, or a strip the hold does not pin is above the floor (#1062)\n-    let moving = |m: &ChannelLevel| (m.level.is_finite() && m.level > -90.0) || (m.peak.is_finite() && m.peak > -90.0);\n+    let above_floor = |db: f32| db.is_finite() && db > FLOOR_DB;\n+    let moving = |m: &ChannelLevel| above_floor(m.level) || m.peak.is_some_and(above_floor);\n     let held = app.holds.meters.as_ref();\n     if live || app.meters.iter().any(|(strip, channels)| !held.is_some_and(|h| h.levels.contains_key(strip)) && channels.iter().any(moving)) {\n         ctx.request_repaint();\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/meters.rs",
+    "было": [
+     "                meter.peak = meter.peak.max(db);"
+    ],
+    "стало": [
+     "                meter.peak = Some(meter.peak.map_or(db, |peak| peak.max(db)));"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/meters.rs",
+    "было": [
+     "            app.meters.insert(*strip, channels.iter().map(|l| ChannelLevel { level: l[0], peak: l[1] }).collect());"
+    ],
+    "стало": [
+     "            app.meters.insert(*strip, channels.iter().map(|l| ChannelLevel { level: l[0], peak: Some(l[1]) }).collect());"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/meters.rs",
+    "было": [
+     "    let moving = |m: &ChannelLevel| (m.level.is_finite() && m.level > -90.0) || (m.peak.is_finite() && m.peak > -90.0);"
+    ],
+    "стало": [
+     "    let moving = |m: &ChannelLevel| (m.level.is_finite() && m.level > -90.0) || m.peak.is_some_and(|peak| peak.is_finite() && peak > -90.0);"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -23,29 +29,30 @@ pub(crate) fn step(app: &mut FilmcraftApp, ctx: &egui::Context, dt: f32) {\n     let (level_fall, peak_fall) = if live { (20.0, 6.0) } else { (360.0, 360.0) };\n     let dt = dt.clamp(0.0, 0.1);\n     for meter in app.meters.values_mut().flatten() {\n-        meter.level = (meter.level - level_fall * dt).max(-90.0);\n-        meter.peak = (meter.peak - peak_fall * dt).max(-90.0);\n+        meter.level = (meter.level - level_fall * dt).max(FLOOR_DB);\n+        meter.peak = meter.peak.map(|peak| (peak - peak_fall * dt).max(FLOOR_DB));\n     }\n     if live {\n         for (strip, samples) in fresh {\n             let meters = app.meters.entry(strip).or_default();\n             if meters.len() != samples.len() {\n-                *meters = vec![ChannelLevel { level: -90.0, peak: -90.0 }; samples.len()];\n+                *meters = vec![SILENT; samples.len()];\n             }\n             for (meter, sample) in meters.iter_mut().zip(samples) {\n                 let db = 20.0 * sample.max(1e-6).log10();\n                 meter.level = meter.level.max(db);\n-                meter.peak = meter.peak.max(db);\n+                meter.peak = Some(meter.peak.map_or(db, |peak| peak.max(db)));\n             }\n         }\n     }\n     if let Some(hold) = &app.holds.meters {\n         for (strip, channels) in &hold.levels {\n-            app.meters.insert(*strip, channels.iter().map(|l| ChannelLevel { level: l[0], peak: l[1] }).collect());\n+            app.meters.insert(*strip, channels.iter().map(|l| ChannelLevel { level: l[0], peak: Some(l[1]) }).collect());\n         }\n     }\n     // repaint while the meters still move: live, or a strip the hold does not pin is above the floor (#1062)\n-    let moving = |m: &ChannelLevel| (m.level.is_finite() && m.level > -90.0) || (m.peak.is_finite() && m.peak > -90.0);\n+    let above_floor = |db: f32| db.is_finite() && db > FLOOR_DB;\n+    let moving = |m: &ChannelLevel| above_floor(m.level) || m.peak.is_some_and(above_floor);\n     let held = app.holds.meters.as_ref();\n     if live || app.meters.iter().any(|(strip, channels)| !held.is_some_and(|h| h.levels.contains_key(strip)) && channels.iter().any(moving)) {\n         ctx.request_repaint();\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/meters.rs",
+    "было": [
+     "    let silent = ChannelLevel { level: -90.0, peak: -90.0 };"
+    ],
+    "стало": [
+     "    let silent = ChannelLevel { level: -90.0, peak: Some(-90.0) };"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -105,8 +112,7 @@ pub(crate) fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui) {\n         filmcraft_audio_dsp::channels::Layout::from_channels(nch).names().iter().map(|name| (*name).into()).collect();\n     // One bar per channel of the current Mix: levels cached at another width (a stereo pass before a\n     // switch to 5.1) are cut or padded with silence.\n-    let silent = ChannelLevel { level: -90.0, peak: -90.0 };\n-    let channels: Vec<ChannelLevel> = levels(app, filmcraft_render::mixer::MASTER.0).iter().copied().chain(std::iter::repeat(silent)).take(nch).collect();\n+    let channels: Vec<ChannelLevel> = levels(app, filmcraft_render::mixer::MASTER.0).iter().copied().chain(std::iter::repeat(SILENT)).take(nch).collect();\n     let held = app.holds.meters.as_ref().and_then(|hold| hold.loudness);\n     let (momentary, short_term, integrated, true_peak) = held.map_or_else(\n         || {\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/mixer.rs",
+    "было": [
+     "        levels = vec![ChannelLevel { level: -90.0, peak: -90.0 }; filmcraft_render::mixer::width_of(tr.channels)];"
+    ],
+    "стало": [
+     "        levels = vec![ChannelLevel { level: -90.0, peak: Some(-90.0) }; filmcraft_render::mixer::width_of(tr.channels)];"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -444,10 +445,10 @@ fn strip(app: &mut FilmcraftApp, ui: &mut egui::Ui, cx: &mut Ctx<'_>, id: TrackI\n         super::meters::levels(app, id.0).to_vec()\n     };\n     if levels.is_empty() {\n-        levels = vec![ChannelLevel { level: -90.0, peak: -90.0 }; filmcraft_render::mixer::width_of(tr.channels)];\n+        levels = vec![super::meters::SILENT; filmcraft_render::mixer::width_of(tr.channels)];\n     } else if master {\n         // the Mix meter follows the Mix's channel layout, whatever width the last playback fed\n-        levels.resize(filmcraft_render::mixer::width_of(tr.channels), ChannelLevel { level: -90.0, peak: -90.0 });\n+        levels.resize(filmcraft_render::mixer::width_of(tr.channels), super::meters::SILENT);\n     }\n     // The mode's box shows its lane writing as the mix records (production's red edge).\n     let live = if cx.recording && tr.mixer.mode.writes() { Live::Recording } else { Live::Idle };\n",
+     "@@ -789,7 +790,7 @@ fn clip_strip(app: &mut FilmcraftApp, ui: &mut egui::Ui, acts: &std::cell::RefCe\n     let key = format!(\"clipMixer.{label}\");\n     let mut levels = super::meters::levels(app, tr.id.0).to_vec();\n     if levels.is_empty() {\n-        levels = vec![ChannelLevel { level: -90.0, peak: -90.0 }; filmcraft_render::mixer::width_of(tr.channels)];\n+        levels = vec![super::meters::SILENT; filmcraft_render::mixer::width_of(tr.channels)];\n     }\n     let app = RefCell::new(app);\n     // With no clip under the playhead only pan, fader and value are off; mode and the switches stay live.\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/mixer.rs",
+    "было": [
+     "        levels.resize(filmcraft_render::mixer::width_of(tr.channels), ChannelLevel { level: -90.0, peak: -90.0 });"
+    ],
+    "стало": [
+     "        levels.resize(filmcraft_render::mixer::width_of(tr.channels), ChannelLevel { level: -90.0, peak: Some(-90.0) });"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -444,10 +445,10 @@ fn strip(app: &mut FilmcraftApp, ui: &mut egui::Ui, cx: &mut Ctx<'_>, id: TrackI\n         super::meters::levels(app, id.0).to_vec()\n     };\n     if levels.is_empty() {\n-        levels = vec![ChannelLevel { level: -90.0, peak: -90.0 }; filmcraft_render::mixer::width_of(tr.channels)];\n+        levels = vec![super::meters::SILENT; filmcraft_render::mixer::width_of(tr.channels)];\n     } else if master {\n         // the Mix meter follows the Mix's channel layout, whatever width the last playback fed\n-        levels.resize(filmcraft_render::mixer::width_of(tr.channels), ChannelLevel { level: -90.0, peak: -90.0 });\n+        levels.resize(filmcraft_render::mixer::width_of(tr.channels), super::meters::SILENT);\n     }\n     // The mode's box shows its lane writing as the mix records (production's red edge).\n     let live = if cx.recording && tr.mixer.mode.writes() { Live::Recording } else { Live::Idle };\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/mixer.rs",
+    "было": [
+     "        levels = vec![ChannelLevel { level: -90.0, peak: -90.0 }; filmcraft_render::mixer::width_of(tr.channels)];"
+    ],
+    "стало": [
+     "        levels = vec![ChannelLevel { level: -90.0, peak: Some(-90.0) }; filmcraft_render::mixer::width_of(tr.channels)];"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -444,10 +445,10 @@ fn strip(app: &mut FilmcraftApp, ui: &mut egui::Ui, cx: &mut Ctx<'_>, id: TrackI\n         super::meters::levels(app, id.0).to_vec()\n     };\n     if levels.is_empty() {\n-        levels = vec![ChannelLevel { level: -90.0, peak: -90.0 }; filmcraft_render::mixer::width_of(tr.channels)];\n+        levels = vec![super::meters::SILENT; filmcraft_render::mixer::width_of(tr.channels)];\n     } else if master {\n         // the Mix meter follows the Mix's channel layout, whatever width the last playback fed\n-        levels.resize(filmcraft_render::mixer::width_of(tr.channels), ChannelLevel { level: -90.0, peak: -90.0 });\n+        levels.resize(filmcraft_render::mixer::width_of(tr.channels), super::meters::SILENT);\n     }\n     // The mode's box shows its lane writing as the mix records (production's red edge).\n     let live = if cx.recording && tr.mixer.mode.writes() { Live::Recording } else { Live::Idle };\n",
+     "@@ -789,7 +790,7 @@ fn clip_strip(app: &mut FilmcraftApp, ui: &mut egui::Ui, acts: &std::cell::RefCe\n     let key = format!(\"clipMixer.{label}\");\n     let mut levels = super::meters::levels(app, tr.id.0).to_vec();\n     if levels.is_empty() {\n-        levels = vec![ChannelLevel { level: -90.0, peak: -90.0 }; filmcraft_render::mixer::width_of(tr.channels)];\n+        levels = vec![super::meters::SILENT; filmcraft_render::mixer::width_of(tr.channels)];\n     }\n     let app = RefCell::new(app);\n     // With no clip under the playhead only pan, fader and value are off; mode and the switches stay live.\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/settings.rs",
+    "было": [
+     "use craft::theme_store::SelectionChange;"
+    ],
+    "стало": [
+     "use craft::theme_store::{Scope, SelectionChange};"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/settings.rs",
+    "было": [
+     "    app.theme.change(SelectionChange::mode(mode_choice(mode)).then(slot));"
+    ],
+    "стало": [
+     "    app.theme.change(Scope::Suite, SelectionChange::mode(mode_choice(mode)).then(slot));"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/settings.rs",
+    "было": [
+     "    let next = match app.theme.shown().mode {"
+    ],
+    "стало": [
+     "    let next = match app.theme.shown(&Scope::Suite).mode {"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/settings.rs",
+    "было": [
+     "    app.theme.change(SelectionChange::mode(next));"
+    ],
+    "стало": [
+     "    app.theme.change(Scope::Suite, SelectionChange::mode(next));"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -150,19 +150,24 @@ fn mode_choice(mode: Mode) -> ModeChoice {\n pub fn set_theme(app: &mut FilmcraftApp, ctx: &egui::Context, saved: &str) {\n     let (id, mode) = appearance::theme_for(saved);\n     let slot = if mode == Mode::Light { SelectionChange::theme_light(id) } else { SelectionChange::theme_dark(id) };\n-    app.theme.change(SelectionChange::mode(mode_choice(mode)).then(slot));\n+    app.theme.change(Scope::Suite, SelectionChange::mode(mode_choice(mode)).then(slot));\n     ctx.request_repaint();\n }\n \n /// The header's appearance button and View ▸ Appearance ▸ Next Appearance Mode: System, Light, Dark,\n /// then System again. The light and dark theme choices are kept.\n pub fn cycle_appearance(app: &mut FilmcraftApp, ctx: &egui::Context) {\n-    let next = match app.theme.shown().mode {\n+    let next = match app.theme.shown(&Scope::Suite).mode {\n         Some(ModeChoice::Light) => ModeChoice::Dark,\n         Some(ModeChoice::Dark) => ModeChoice::System,\n         _ => ModeChoice::Light,\n     };\n-    app.theme.change(SelectionChange::mode(next));\n+    set_mode(app, ctx, next);\n+}\n+\n+/// Shows the light or dark mode, or follows the system; the light and dark theme choices are kept.\n+pub fn set_mode(app: &mut FilmcraftApp, ctx: &egui::Context, mode: ModeChoice) {\n+    app.theme.change(Scope::Suite, SelectionChange::mode(mode));\n     ctx.request_repaint();\n }\n \n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/settings.rs",
+    "было": [
+     "    let shown = app.theme.shown();"
+    ],
+    "стало": [
+     "    let shown = app.theme.shown(&Scope::Suite);"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -174,16 +179,14 @@ pub fn appearance_context_menu(app: &mut FilmcraftApp, ui: &mut Ui) {\n         app.ui.status = error;\n     }\n     let favorites = app.session.prefs.appearance.favorite_themes.clone();\n-    let shown = app.theme.shown();\n+    let shown = appearance::fixed_theme(&app.theme.shown(&Scope::Suite));\n     for options in [settings::LIGHT_THEMES, settings::DARK_THEMES] {\n         let group: Vec<_> = options.iter().filter(|(id, _)| favorites.iter().any(|saved| saved == id)).collect();\n         if !group.is_empty() {\n             crate::menus::menu_divider(ui);\n         }\n         for (id, label) in group {\n-            let (theme, mode) = appearance::theme_for(id);\n-            let slot = if mode == Mode::Light { &shown.theme_light } else { &shown.theme_dark };\n-            let selected = slot.as_ref() == Some(&theme) && shown.mode == Some(mode_choice(mode));\n+            let selected = shown == Some(appearance::theme_for(id));\n             if MenuItem::new(crate::i18n::I18N.t(crate::i18n::lang(), label)).check(selected).show(ui).ran {\n                 set_theme(app, ui.ctx(), id);\n             }\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/settings.rs",
+    "было": [
+     "        let view = self.app.theme.view();"
+    ],
+    "стало": [
+     "        let Ok(id) = craft::theme::AppId::parse(appearance::APP_ID) else { return false };",
+     "        let theme = &self.app.theme;",
+     "        let view = craft::theme_store::SuiteView { shown: theme.shown(&Scope::Suite), ..theme.app_view(&id) };"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -595,7 +598,10 @@ impl<'a> SettingsModel<'a> {\n \n     /// The Appearance page over the suite's selection; the favourites are the saved `favoriteThemes`.\n     fn appearance(&mut self, ui: &mut Ui) -> bool {\n-        let view = self.app.theme.view();\n+        let Ok(app) = AppId::parse(appearance::APP_ID) else { return false };\n+        // FilmCraft shows and changes the suite's choice, so the page shows that one too.\n+        let mut view = self.app.theme.app_view(&app);\n+        view.shown = view.suite.clone();\n         let saved: Vec<String> = serde_json::from_value(get(&self.draft.values, \"appearance.favoriteThemes\").clone()).unwrap_or_default();\n         let favorites: Vec<ThemeId> = saved.iter().map(|name| appearance::theme_for(name).0).collect();\n         let output = AppearancePage::new(&view, Bind::bound(&mut self.draft.selection)).favorites(&favorites).size(false).text_size(false).show(ui);\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/settings.rs",
+    "было": [
+     "            self.app.theme.change(selection);"
+    ],
+    "стало": [
+     "            self.app.theme.change(Scope::Suite, selection);"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/settings.rs",
+    "было": [
+     "        assert_eq!(app.theme.shown().mode, Some(ModeChoice::Dark));"
+    ],
+    "стало": [
+     "        assert_eq!(app.theme.shown(&Scope::Suite).mode, Some(ModeChoice::Dark));"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/settings.rs",
+    "было": [
+     "            assert_eq!(app.theme.shown().mode, Some(mode));",
+     "            assert_eq!(app.theme.shown().theme_dark, Some(dark.clone()), \"the dark theme choice survives the cycle\");"
+    ],
+    "стало": [
+     "            assert_eq!(app.theme.shown(&Scope::Suite).mode, Some(mode));",
+     "            assert_eq!(app.theme.shown(&Scope::Suite).theme_dark, Some(dark.clone()), \"the dark theme choice survives the cycle\");"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/settings.rs",
+    "было": [
+     "        assert_eq!(app.theme.shown().mode, Some(ModeChoice::Light));",
+     "        assert_eq!(app.theme.shown().theme_dark, Some(dark));"
+    ],
+    "стало": [
+     "        assert_eq!(app.theme.shown(&Scope::Suite).mode, Some(ModeChoice::Light));",
+     "        assert_eq!(app.theme.shown(&Scope::Suite).theme_dark, Some(dark));"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/settings.rs",
+    "было": [
+     "        assert_eq!(picker.theme.shown().mode, Some(ModeChoice::Light));"
+    ],
+    "стало": [
+     "        assert_eq!(picker.theme.shown(&Scope::Suite).mode, Some(ModeChoice::Light));"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/settings.rs",
+    "было": [
+     "        assert_ne!(other.theme.shown().mode, Some(ModeChoice::Light), \"the other app took up the first one's pick\");"
+    ],
+    "стало": [
+     "        assert_ne!(other.theme.shown(&Scope::Suite).mode, Some(ModeChoice::Light), \"the other app took up the first one's pick\");"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/timeline/clips.rs",
+    "было": [
+     "    let ink = if standard { tokens.color.status.warn.solid } else { over(tokens.color.text.on_strong.faded(Opacity::SECONDARY), fill) };"
+    ],
+    "стало": [
+     "    let ink = if standard { tokens.color.status.warn.solid } else { over(tokens.color.text.on_accent_fill.faded(Opacity::SECONDARY), fill) };"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -315,11 +315,11 @@ fn thumbnails(\n /// The ink of a clip's fx badge on the clip's `fill`: the warning hue for standard effects, the name's ink as secondary\n /// ink for changed intrinsics, each moved only as far as it needs to hold the text minimum of `contrast` there. A\n /// clip's body keeps its label colour in every theme, so the badge starts from the inks drawn on strong fills\n-/// (`status.warn.solid`, as the lane's trim mark; `text.on_strong`, as the clip's name), not the panel inks a light\n+/// (`status.warn.solid`, as the lane's trim mark; `text.on_picture`, as the clip's name), not the panel inks a light\n /// theme darkens (`status.warn.fg`, `text.muted`), which vanish on the clip (row 1847).\n fn fx_badge_ink(tokens: &craft::theme::Tokens, standard: bool, fill: craft::theme::Rgba, contrast: craft::theme::Contrast) -> craft::theme::Rgba {\n     use craft::theme::{Opacity, ensure_contrast, over, text_contrast_min};\n-    let ink = if standard { tokens.color.status.warn.solid } else { over(tokens.color.text.on_strong.faded(Opacity::SECONDARY), fill) };\n+    let ink = if standard { tokens.color.status.warn.solid } else { over(tokens.color.text.on_picture.faded(Opacity::SECONDARY), fill) };\n     ensure_contrast(ink, fill, text_contrast_min(contrast))\n }\n \n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/timeline/clips.rs",
+    "было": [
+     "        let white = sx.color(tokens.color.text.on_strong).egui();"
+    ],
+    "стало": [
+     "        let white = sx.color(tokens.color.text.on_accent_fill).egui();"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -375,7 +375,7 @@ pub(super) fn paint(app: &FilmcraftApp, cx: &ContentPainterCx<'_>, face: &ClipFa\n         let no_head = it.source_in <= Tick::ZERO;\n         let no_tail = media_dur.is_some_and(|d| d.0 > 0 && it.source_out() >= d - rate.frame_duration());\n         let tri = tokens.stroke.heavy;\n-        let white = sx.color(tokens.color.text.on_strong).egui();\n+        let white = sx.color(tokens.color.text.on_picture).egui();\n         if no_head && w > 12.0 {\n             cx.data_shapes([Shape::convex_polygon(vec![body.min, body.min + vec2(tri, 0.0), body.min + vec2(0.0, tri)], white, Stroke::NONE)]);\n         }\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/timeline/model.rs",
+    "было": [],
+    "стало": [
+     "            handles: None,",
+     "            custom: None,"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/timeline/model.rs",
+    "было": [],
+    "стало": [
+     "                        custom: None,"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/timeline/model.rs",
+    "было": [],
+    "стало": [
+     "                        custom: None,"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/tests/it/mixer_ui.rs",
+    "было": [
+     "            if d.harness.state().meters.values().flatten().any(|meter| meter.level > -90.0 || meter.peak > -90.0) {"
+    ],
+    "стало": [
+     "            if d.harness.state().meters.values().flatten().any(|meter| meter.level > -90.0 || meter.peak > Some(-90.0)) {"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -190,7 +190,7 @@ fn paused_meters_repaint_without_input_and_settle_after_release() {\n         save_snapshot(&mut d, 0, &format!(\"meters-{workspace}-paused-start.png\"));\n         for _ in 0..3 {\n             d.harness.step();\n-            if d.harness.state().meters.values().flatten().any(|meter| meter.level > -90.0 || meter.peak > -90.0) {\n+            if d.harness.state().meters.values().flatten().any(|meter| meter.level > -90.0 || meter.peak.is_some_and(|peak| peak > -90.0)) {\n                 assert_eq!(d.harness.output().viewport_output[&egui::ViewportId::ROOT].repaint_delay, std::time::Duration::ZERO);\n             }\n         }\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/tests/it/mixer_ui.rs",
+    "было": [
+     "        assert!(meters.values().flatten().all(|meter| meter.level <= -90.0 && meter.peak <= -90.0), \"{workspace}: still falling 0.4 s after Stop\");"
+    ],
+    "стало": [
+     "        assert!(meters.values().flatten().all(|meter| meter.level <= -90.0 && meter.peak <= Some(-90.0)), \"{workspace}: still falling 0.4 s after Stop\");"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -209,7 +209,10 @@ fn paused_meters_repaint_without_input_and_settle_after_release() {\n         assert!((elapsed - 0.4).abs() < 1e-6, \"{workspace}: expected 0.4 s of virtual time, got {elapsed}\");\n         assert!(d.harness.state().session.previews.live.take_meters().is_empty(), \"{workspace}: paused meters must drain pending peaks\");\n         let meters = &d.harness.state().meters;\n-        assert!(meters.values().flatten().all(|meter| meter.level <= -90.0 && meter.peak <= -90.0), \"{workspace}: still falling 0.4 s after Stop\");\n+        assert!(\n+            meters.values().flatten().all(|meter| meter.level <= -90.0 && meter.peak.is_some_and(|peak| peak <= -90.0)),\n+            \"{workspace}: still falling 0.4 s after Stop\"\n+        );\n         // Harness::run follows immediate repaint requests, adding no mouse or keyboard input.\n         let steps = d.harness.run();\n         // Inspect both values that drive the bars: a silent level alone must not strand its\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/tests/it/mixer_ui.rs",
+    "было": [
+     "            meters.values().flatten().all(|meter| meter.level <= -90.0 && meter.peak <= -90.0),"
+    ],
+    "стало": [
+     "            meters.values().flatten().all(|meter| meter.level <= -90.0 && meter.peak <= Some(-90.0)),"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -217,7 +220,7 @@ fn paused_meters_repaint_without_input_and_settle_after_release() {\n         let meters = &d.harness.state().meters;\n         assert!(!meters.is_empty());\n         assert!(\n-            meters.values().flatten().all(|meter| meter.level <= -90.0 && meter.peak <= -90.0),\n+            meters.values().flatten().all(|meter| meter.level <= -90.0 && meter.peak.is_some_and(|peak| peak <= -90.0)),\n             \"{workspace}: meters stopped after {steps} requested frames\"\n         );\n         assert_ne!(\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/tests/it/settings_menus_ui.rs",
+    "было": [
+     "    let tokens = craft::ui::style::UiTokens::of_theme(theme, root.appearance(ctx), None, &root.sizes);"
+    ],
+    "стало": [
+     "    let tokens = craft::ui::style::UiTokens::of_theme(theme, root.appearance(ctx), None, &root.sizes, root.loaded_icon_packs(), root.loaded_app_icon_sets());"
+    ],
+    "у издателя": "дословно"
+   }
+  ]
+ },
+ "fontcraft": {
+  "снимок": "891252d30ddc3a6481eddc82c81006ac56a7454e",
+  "конец ветки": "891252d30ddc3a6481eddc82c81006ac56a7454e",
+  "дата конца": "2026-12-24T13:15:50-06:00",
+  "коммитов после снимка": 0,
+  "ревизия библиотеки у снимка": [
+   "f21fef9a1a3df17c14f97e7b4e21c2407636824b"
+  ],
+  "ревизия библиотеки сейчас": [
+   "f21fef9a1a3df17c14f97e7b4e21c2407636824b"
+  ],
+  "места": [
+   {
+    "файл": "apps/fontcraft/src/library/compare.rs",
+    "было": [
+     "            CollectionEvent::Picked { key, mods } if click && !mods.shift && !mods.cmd => toggled.push((key.clone(), true)),"
+    ],
+    "стало": [
+     "            CollectionEvent::Picked { key, mods, .. } if click && !mods.shift && !mods.cmd => toggled.push((key.clone(), true)),"
+    ],
+    "у издателя": "не правил"
+   }
+  ]
+ },
+ "gridcraft": {
+  "снимок": "e21e9d49cb418aff697e7ca6f5ea354aacbf5816",
+  "конец ветки": "e406936802d1372e7f50b2d55fb1e9d05d84f9cb",
+  "дата конца": "2026-12-27T19:23:18+00:00",
+  "коммитов после снимка": 4519,
+  "ревизия библиотеки у снимка": [
+   "d525cf04982a102cd219b437c96f4823b831d436"
+  ],
+  "ревизия библиотеки сейчас": [
+   "d525cf04982a102cd219b437c96f4823b831d436"
+  ],
+  "места": [
+   {
+    "файл": "crates/ui-egui/src/framework.rs",
+    "было": [
+     "use craft_host::{AppInfo, Host};"
+    ],
+    "стало": [
+     "use craft_host::{AppIconSource, AppInfo, Host};"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/framework.rs",
+    "было": [
+     "            .icon_png(include_bytes!(\"../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.gridcraft.png\"))"
+    ],
+    "стало": [
+     "            .app_icon(AppIconSource::new(include_bytes!(\"../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.gridcraft.png\")))"
+    ],
+    "у издателя": "не правил"
+   }
+  ]
+ },
+ "lightcraft": {
+  "снимок": "2c204b43b745c69bb77b34519983d86bd25c3932",
+  "конец ветки": "154ee4b97af98c3ff6ea053fa24599228ece5087",
+  "дата конца": "2026-12-28T10:03:02+00:00",
+  "коммитов после снимка": 13327,
+  "ревизия библиотеки у снимка": [
+   "ef61dfcc77558e2c2caea9664c19b35c31a54456"
+  ],
+  "ревизия библиотеки сейчас": [
+   "ef61dfcc77558e2c2caea9664c19b35c31a54456"
+  ],
+  "места": [
+   {
+    "файл": "crates/meta/src/convert.rs",
+    "было": [],
+    "стало": [
+     "        credit: None,"
+    ],
+    "у издателя": "иначе",
+    "его правка": []
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/masking.rs",
+    "было": [
+     "        .fill(false)"
+    ],
+    "стало": [
+     "        .fill(craft::ui::value_drag::SliderFill::None)"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/theme.rs",
+    "было": [
+     "        (C::AccentSolid, t.accent),"
+    ],
+    "стало": [
+     "        (C::AccentIndicator, t.accent),"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/theme.rs",
+    "было": [
+     "            for (token, color) in [(ColorToken::SurfacePanel, t.chrome), (ColorToken::TextNormal, t.text), (ColorToken::AccentSolid, t.accent)] {"
+    ],
+    "стало": [
+     "            for (token, color) in [(ColorToken::SurfacePanel, t.chrome), (ColorToken::TextNormal, t.text), (ColorToken::AccentIndicator, t.accent)] {"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/widgets/slider.rs",
+    "было": [
+     "use craft::ui::value_drag::{DragModifier, DragModifiers, SliderScale, TrackFace};"
+    ],
+    "стало": [
+     "use craft::ui::value_drag::{DragModifier, DragModifiers, SliderFill, SliderScale, TrackFace};"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/widgets/slider.rs",
+    "было": [
+     "                        .fill(false)"
+    ],
+    "стало": [
+     "                        .fill(SliderFill::None)"
+    ],
+    "у издателя": "не правил"
+   }
+  ]
+ },
+ "materialcraft": {
+  "снимок": "90845e4bcf67697fbc64daf4b9dc8d2371373ee8",
+  "конец ветки": "9b95218a4efbe8269fbfa921ff12ad22cddaab0a",
+  "дата конца": "2026-12-27T22:31:52-05:00",
+  "коммитов после снимка": 13,
+  "ревизия библиотеки у снимка": [
+   "1692910065610368cbbe416056b0fcf86771329f"
+  ],
+  "ревизия библиотеки сейчас": [
+   "5cf09f7fb00cc5a8cb8b23b5ddcea06677f3d1dd"
+  ],
+  "места": [
+   {
+    "файл": "crates/ui-egui/src/control.rs",
+    "было": [
+     "                seen = Some(craft_ui::runtime::env::Env::of(ui).tokens.tokens().color(craft_theme::ColorToken::AccentSolid));"
+    ],
+    "стало": [
+     "                seen = Some(craft_ui::runtime::env::Env::of(ui).tokens.tokens().color(craft_theme::ColorToken::AccentIndicator));"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/data_colors.rs",
+    "было": [
+     "            accent: tokens.color.accent.solid,"
+    ],
+    "стало": [
+     "            accent: tokens.color.accent.indicator,"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/data_colors.rs",
+    "было": [
+     "            ui_state.prefs.appearance = craft_theme::AppChoice::new(Some(pair.clone()), Some(mode), None);"
+    ],
+    "стало": [
+     "            ui_state.prefs.appearance = crate::state::AppChoice::new(Some(pair.clone()), Some(mode), None);"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -79,7 +79,7 @@ mod tests {\n         let mut keys = Vec::new();\n         for (pair, mode) in crate::appearance::brightness_choices() {\n             let mut ui_state = crate::UiState::default();\n-            ui_state.prefs.appearance = craft_theme::AppChoice::new(Some(pair.clone()), Some(mode), None);\n+            ui_state.prefs.appearance = crate::state::AppearanceChoice::new(Some(pair.clone()), Some(mode), None);\n             let mut app = crate::MaterialCraftApp::headless(materialcraft_engine::sample_session(), ui_state);\n             eframe::App::raw_input_hook(&mut app, &ctx, &mut egui::RawInput::default());\n \n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/explorer.rs",
+    "было": [
+     "                    .any(|binding| craft_keymap::egui::matches(&binding.trigger.chord, *key, modifiers, platform))"
+    ],
+    "стало": [
+     "                    .any(|binding| binding.trigger.chord().is_some_and(|chord| craft_keymap::egui::matches(&chord, *key, modifiers, platform)))"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -279,7 +279,8 @@ pub(crate) fn route_row_keys(app: &mut MaterialCraftApp, ctx: &egui::Context, ra\n                 && keys\n                     .iter()\n                     .filter_map(|key| craft_keymap::Binding::parse(key).ok())\n-                    .any(|binding| craft_keymap::egui::matches(&binding.trigger.chord, *key, modifiers, platform))\n+                    .filter_map(|binding| binding.trigger.chord())\n+                    .any(|chord| craft_keymap::egui::matches(&chord, *key, modifiers, platform))\n             {\n                 if !repeat {\n                     crate::commands::run(app, ctx, &craft_keymap::CommandRef::new(id));\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/explorer/context_menu.rs",
+    "было": [
+     "        (Some(map), Some(id)) => map.bindings(&CommandRef::new(id)).first().map(|binding| binding.trigger.chord),"
+    ],
+    "стало": [
+     "        (Some(map), Some(id)) => map.bindings(&CommandRef::new(id)).first().and_then(|binding| binding.trigger.chord()),"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -107,7 +107,7 @@ fn node(map: Option<&craft_keymap::Keymap>, target: &ExplorerTarget, row: &Row,\n         _ => None,\n     };\n     let chord = match (map, shortcut) {\n-        (Some(map), Some(id)) => map.bindings(&CommandRef::new(id)).first().map(|binding| binding.trigger.chord),\n+        (Some(map), Some(id)) => map.bindings(&CommandRef::new(id)).iter().find_map(|binding| binding.trigger.chord()),\n         _ => row.shortcut.and_then(menus::parse_shortcut),\n     };\n     if let Some(chord) = chord {\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/graph/graph_header_segment.rs",
+    "было": [
+     "            None => cx.tokens.color.line.outline,"
+    ],
+    "стало": [
+     "            None => cx.tokens.color.line.button_edge,"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/levels_editor.rs",
+    "было": [
+     "use craft_imaging::ui::adjust::{Levels, LevelsEditor, LevelsPart};"
+    ],
+    "стало": [
+     "use craft_imaging::ui::adjust::{Levels, LevelsEditor, LevelsFields, LevelsPart};"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/levels_editor.rs",
+    "было": [],
+    "стало": [
+     "use craft_ui::style::DataChannel;"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/levels_editor.rs",
+    "было": [
+     "        HistogramChannel::Red => ChannelColor::Red,",
+     "        HistogramChannel::Green => ChannelColor::Green,",
+     "        HistogramChannel::Blue => ChannelColor::Blue,",
+     "        _ => ChannelColor::Neutral,"
+    ],
+    "стало": [
+     "        HistogramChannel::Red => ChannelColor::Channel(DataChannel::Red),",
+     "        HistogramChannel::Green => ChannelColor::Channel(DataChannel::Green),",
+     "        HistogramChannel::Blue => ChannelColor::Channel(DataChannel::Blue),",
+     "        _ => ChannelColor::Channel(DataChannel::Luma),"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -97,12 +98,12 @@ fn input_histogram(app: &mut MaterialCraftApp, ui: &Ui, node: NodeId, channel: H\n         return Some(data.clone());\n     }\n \n-    let ink = match channel {\n-        HistogramChannel::Red => ChannelColor::Red,\n-        HistogramChannel::Green => ChannelColor::Green,\n-        HistogramChannel::Blue => ChannelColor::Blue,\n-        _ => ChannelColor::Neutral,\n-    };\n+    let ink = ChannelColor::Channel(match channel {\n+        HistogramChannel::Red => DataChannel::Red,\n+        HistogramChannel::Green => DataChannel::Green,\n+        HistogramChannel::Blue => DataChannel::Blue,\n+        _ => DataChannel::Luma,\n+    });\n     let host = |image: &Image| {\n         let bins = crate::view2d::channel_bins(image, channel);\n         bins.first().map(|bins| HistogramData::tone(&bins[..], ink))\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/levels_editor.rs",
+    "было": [
+     "        .fields(false)"
+    ],
+    "стало": [
+     "        .fields(LevelsFields::Never)"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/material_craft_app.rs",
+    "было": [
+     "            .icon_png(include_bytes!(\"../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.materialcraft.png\"))"
+    ],
+    "стало": [
+     "            .app_icon(craft_host::AppIconSource::new(include_bytes!(\"../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.materialcraft.png\")))"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/material_craft_app.test.rs",
+    "было": [
+     "            let data = Arc::new(craft_imaging::ui::histogram::HistogramData::tone(&[0_u32; 256], craft_imaging::ui::histogram::ChannelColor::Neutral));"
+    ],
+    "стало": [
+     "            let data = Arc::new(craft_imaging::ui::histogram::HistogramData::tone(&[0_u32; 256], craft_imaging::ui::histogram::ChannelColor::default()));"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/preference/general_page.rs",
+    "было": [
+     "use craft_theme::{AppChoice, ModeChoice, ThemePair};"
+    ],
+    "стало": [
+     "use craft_theme::{ModeChoice, ThemePair};"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/preference/general_page.rs",
+    "было": [
+     "use crate::state::Prefs;"
+    ],
+    "стало": [
+     "use crate::state::{AppChoice, Prefs};"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -8,7 +8,7 @@ use egui::Ui;\n use super::preferences_page::{GENERAL, GENERAL_TITLE};\n use super::{Texts, slider, whole};\n use crate::i18n::tr;\n-use crate::state::Prefs;\n+use crate::state::{AppearanceChoice, Prefs};\n use crate::theme::Accent;\n \n const RECENT: &str = \"general.recent\";\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/preference/shortcuts_page.rs",
+    "было": [
+     "    if platform.is_mac() && !text.is_ascii() && !ctx.fonts_mut(|fonts| fonts.has_glyphs(&egui::FontId::default(), &text)) {",
+     "        return text.replace(&trigger.chord.display(platform), &trigger.chord.spoken(platform));"
+    ],
+    "стало": [
+     "    if let Some(chord) = trigger.chord()",
+     "        && platform.is_mac()",
+     "        && !text.is_ascii() && !ctx.fonts_mut(|fonts| fonts.has_glyphs(&egui::FontId::default(), &text)) {",
+     "        return text.replace(&chord.display(platform), &chord.spoken(platform));"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -42,8 +42,12 @@ const CLEAR_GLYPH: &str = \"rotate_ccw\";\n // Some font stacks lack Mac key symbols. Keep the keymap's names and press count in that case\n fn shortcut_label(ctx: &egui::Context, platform: Platform, trigger: &Trigger) -> String {\n     let text = trigger.display(platform);\n-    if platform.is_mac() && !text.is_ascii() && !ctx.fonts_mut(|fonts| fonts.has_glyphs(&egui::FontId::default(), &text)) {\n-        return text.replace(&trigger.chord.display(platform), &trigger.chord.spoken(platform));\n+    if let Some(chord) = trigger.chord()\n+        && platform.is_mac()\n+        && !text.is_ascii()\n+        && !ctx.fonts_mut(|fonts| fonts.has_glyphs(&egui::FontId::default(), &text))\n+    {\n+        return text.replace(&chord.display(platform), &chord.spoken(platform));\n     }\n \n     text\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/preference/shortcuts_page.rs",
+    "было": [
+     "        if !keys.iter().any(|binding| binding.trigger.chord == key) {"
+    ],
+    "стало": [
+     "        if !keys.iter().any(|binding| binding.trigger.chord() == Some(key)) {"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/preference/shortcuts_page.rs",
+    "было": [
+     "            if let Some(holder) = keymap.holders(&key.trigger.chord).into_iter().find(|holder| creation(&holder.id).is_some()) {"
+    ],
+    "стало": [
+     "            if let Some(holder) = key.trigger.chord().into_iter().flat_map(|chord| keymap.holders(&chord)).find(|holder| creation(&holder.id).is_some()) {"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -428,7 +432,8 @@ fn take_chord(app: &mut MaterialCraftApp, ctx: &egui::Context, command: &Command\n     // A global or shared graph binding would hide a node key on at least one canvas\n     if !node && keymap.bindable(command).is_some_and(|def| def.scope.is_app() || def.scope.as_str() == GRAPH_SCOPE.name()) {\n         for key in &keys {\n-            if let Some(holder) = keymap.holders(&key.trigger.chord).into_iter().find(|holder| creation(&holder.id).is_some()) {\n+            let Some(chord) = key.trigger.chord() else { continue };\n+            if let Some(holder) = keymap.holders(&chord).into_iter().find(|holder| creation(&holder.id).is_some()) {\n                 taken(app, &keymap, &holder, shortcut_label(ctx, keymap.platform(), &key.trigger));\n                 return false;\n             }\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/settings.rs",
+    "было": [
+     "        ui.prefs.appearance = craft_theme::AppChoice::new(Some(theme), Some(mode), ui.prefs.appearance.size);"
+    ],
+    "стало": [
+     "        ui.prefs.appearance = crate::state::AppChoice::new(Some(theme), Some(mode), ui.prefs.appearance.size);"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -98,7 +98,7 @@ pub(crate) fn apply_brightness(ui: &mut UiState, level: serde_json::Value) {\n \n fn apply_level(ui: &mut UiState, level: Brightness) {\n     if let Some((theme, mode)) = crate::appearance::brightness_choices().get(level.index()).cloned() {\n-        ui.prefs.appearance = craft_theme::AppChoice::new(Some(theme), Some(mode), ui.prefs.appearance.size);\n+        ui.prefs.appearance = crate::state::AppearanceChoice::new(Some(theme), Some(mode), ui.prefs.appearance.size);\n     }\n }\n \n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/state/mod.rs",
+    "было": [
+     "pub use prefs::Prefs;"
+    ],
+    "стало": [
+     "pub use prefs::{AppChoice, Prefs};"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/state/prefs.rs",
+    "было": [],
+    "стало": [
+     "/// The app's own theme, mode and size; what it leaves `None` follows the app's defaults.",
+     "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]",
+     "pub struct AppChoice {",
+     "    pub theme: Option<craft_theme::ThemePair>,",
+     "    pub mode: Option<craft_theme::ModeChoice>,",
+     "    pub size: Option<craft_theme::Size>,",
+     "    /// Nothing in the app sets it; it keeps the saved form as it was.",
+     "    #[serde(default)]",
+     "    pub set: Option<craft_theme::ComponentSet>,",
+     "}",
+     "",
+     "impl AppChoice {",
+     "    pub const fn new(theme: Option<craft_theme::ThemePair>, mode: Option<craft_theme::ModeChoice>, size: Option<craft_theme::Size>) -> Self {",
+     "        Self { theme, mode, size, set: None }",
+     "    }",
+     "}",
+     ""
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};\n \n use materialcraft_engine::{CameraPrefs, CookResources, HistoryPrefs, LibraryCachePrefs};\n \n-use super::LibraryIcons;\n+use super::{AppearanceChoice, LibraryIcons};\n \n /// Preferences (Edit ▸ Preferences)\n #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/state/prefs.rs",
+    "было": [
+     "    pub appearance: craft_theme::AppChoice,"
+    ],
+    "стало": [
+     "    pub appearance: AppChoice,"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -70,7 +70,7 @@ pub struct Prefs {\n     pub display_timings: bool,\n     /// The app's own theme, mode and size choice over the app's defaults (`appearance::root_env`). A file without it\n     /// loads the fresh-install choice, which follows the defaults; the old `brightness` value is the migration's.\n-    pub appearance: craft_theme::AppChoice,\n+    pub appearance: AppearanceChoice,\n     /// The accent laid over the theme (`appearance::root_env`), under the key production's files used.\n     pub accent: crate::theme::Accent,\n }\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/state/prefs.rs",
+    "было": [
+     "            appearance: craft_theme::AppChoice::new(None, None, None),"
+    ],
+    "стало": [
+     "            appearance: AppChoice::new(None, None, None),"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -125,7 +125,7 @@ impl Default for Prefs {\n             display_connector_names: true,\n             display_node_format: true,\n             display_timings: false,\n-            appearance: craft_theme::AppChoice::new(None, None, None),\n+            appearance: AppearanceChoice::new(None, None, None),\n             accent: crate::theme::Accent::default(),\n         }\n     }\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/state/prefs.rs",
+    "было": [
+     "        let appearance = craft_theme::AppChoice::new(Some(theme), Some(mode), Some(craft_theme::Size::Comfortable));"
+    ],
+    "стало": [
+     "        let appearance = AppChoice::new(Some(theme), Some(mode), Some(craft_theme::Size::Comfortable));"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -151,7 +151,7 @@ mod tests {\n         assert_eq!(old.appearance, Prefs::default().appearance);\n \n         let (theme, mode) = crate::appearance::brightness_choices()[3].clone();\n-        let appearance = craft_theme::AppChoice::new(Some(theme), Some(mode), Some(craft_theme::Size::Comfortable));\n+        let appearance = AppearanceChoice::new(Some(theme), Some(mode), Some(craft_theme::Size::Comfortable));\n         assert_ne!(appearance, old.appearance);\n         let p = Prefs {\n             camera: CameraPrefs { pan_limit: 8.0, pan_speed: 0.5 },\n"
+    ]
+   },
+   {
+    "файл": "crates/ui-egui/src/view2d/histogram_panel.rs",
+    "было": [
+     "use craft_ui::style::TypeRole;"
+    ],
+    "стало": [
+     "use craft_ui::style::{DataChannel, TypeRole};"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/view2d/histogram_panel.rs",
+    "было": [
+     "        [one] => HistogramData::tone(&one[..], ChannelColor::Neutral),"
+    ],
+    "стало": [
+     "        [one] => HistogramData::tone(&one[..], ChannelColor::Channel(DataChannel::Luma)),"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/view2d/histogram_panel.rs",
+    "было": [
+     "        _ => HistogramData::tone(&[0_u32; 0][..], ChannelColor::Neutral),"
+    ],
+    "стало": [
+     "        _ => HistogramData::tone(&[0_u32; 0][..], ChannelColor::Channel(DataChannel::Luma)),"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/src/view3d/display_bar.rs",
+    "было": [
+     "        ui.painter().rect_filled(filled, 0.0, rgba_color(colors.accent.solid));"
+    ],
+    "стало": [
+     "        ui.painter().rect_filled(filled, 0.0, rgba_color(colors.accent.indicator));"
+    ],
+    "у издателя": "дословно"
+   },
+   {
+    "файл": "crates/ui-egui/tests/it/view2d.rs",
+    "было": [
+     "            app.ui.prefs.appearance = craft_theme::AppChoice::new(Some(pro), Some(craft_theme::ModeChoice::Dark), None);"
+    ],
+    "стало": [
+     "            app.ui.prefs.appearance = materialcraft_ui_egui::state::AppChoice::new(Some(pro), Some(craft_theme::ModeChoice::Dark), None);"
+    ],
+    "у издателя": "иначе",
+    "его правка": [
+     "@@ -484,7 +484,7 @@ fn view2d_panel() {\n         let mut app = app(true);\n         if name == \"dark\" {\n             let pro = craft_theme::ThemePair::same(craft_theme::ThemeId::parse(\"craft.pro\").unwrap());\n-            app.ui.prefs.appearance = craft_theme::AppChoice::new(Some(pro), Some(craft_theme::ModeChoice::Dark), None);\n+            app.ui.prefs.appearance = materialcraft_ui_egui::state::AppearanceChoice::new(Some(pro), Some(craft_theme::ModeChoice::Dark), None);\n         }\n \n         let mut harness = Harness::builder().with_size(vec2(1500.0, 1100.0)).wgpu().build_eframe(|cc| {\n"
+    ]
+   }
+  ]
+ },
+ "soundcraft": {
+  "снимок": "28eaf0cbd902d2225a721c533163c8e0b35857f0",
+  "конец ветки": "89ccd00dae0394777442a66fcbc1191f8d41f9fa",
+  "дата конца": "2026-12-28T08:29:20+00:00",
+  "коммитов после снимка": 8624,
+  "ревизия библиотеки у снимка": [
+   "abe14c9628064da59e386335f6ae2a4ecc97b016"
+  ],
+  "ревизия библиотеки сейчас": [
+   "abe14c9628064da59e386335f6ae2a4ecc97b016"
+  ],
+  "места": [
+   {
+    "файл": "crates/engine/src/cmd/track.rs",
+    "было": [],
+    "стало": [
+     "        use_defaults: false,"
+    ],
+    "у издателя": "иначе",
+    "его правка": []
+   },
+   {
+    "файл": "crates/engine/src/cmd/track.rs",
+    "было": [],
+    "стало": [
+     "        gr.use_defaults = false;"
+    ],
+    "у издателя": "иначе",
+    "его правка": []
+   },
+   {
+    "файл": "crates/engine/src/cmd/track.rs",
+    "было": [],
+    "стало": [
+     "        copy.use_defaults = false;"
+    ],
+    "у издателя": "иначе",
+    "его правка": []
+   },
+   {
+    "файл": "crates/engine/src/dirty.rs",
+    "было": [],
+    "стало": [
+     "        group_attribute_defaults,"
+    ],
+    "у издателя": "иначе",
+    "его правка": []
+   },
+   {
+    "файл": "crates/engine/src/dirty.rs",
+    "было": [
+     "        room_tone,"
+    ],
+    "стало": [
+     "        (room_tone, group_attribute_defaults),"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/framework.rs",
+    "было": [
+     "use craft_host::{AppInfo, Host};"
+    ],
+    "стало": [
+     "use craft_host::{AppIconSource, AppInfo, Host};"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/framework.rs",
+    "было": [
+     "    fn warp_pointer(&self, to: [f32; 2]) -> bool {",
+     "        self.system.warp_pointer(to)",
+     "    }"
+    ],
+    "стало": [],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/framework.rs",
+    "было": [
+     "            .icon_png(include_bytes!(\"../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.soundcraft.png\"))"
+    ],
+    "стало": [
+     "            .app_icon(AppIconSource::new(include_bytes!(\"../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.soundcraft.png\")))"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/keymap.rs",
+    "было": [
+     "            let chords: Vec<String> = chords.iter().filter_map(|c| Binding::parse(c).ok()).map(|b| registry_chord(&b.trigger.chord, mac)).collect();"
+    ],
+    "стало": [
+     "            let chords: Vec<String> = chords.iter().filter_map(|c| Binding::parse(c).ok()).filter_map(|b| Some(registry_chord(&b.trigger.chord()?, mac))).collect();"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/keymap.rs",
+    "было": [
+     "                assert!(same_chord(&registry_chord(&binding.trigger.chord, mac), default), \"{id}: {default} came back as {binding}\");"
+    ],
+    "стало": [
+     "                assert!(same_chord(&registry_chord(&binding.trigger.chord().unwrap(), mac), default), \"{id}: {default} came back as {binding}\");"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/look.rs",
+    "было": [
+     "        self.colors(mode).get(token.path()).and_then(|c| parse_color(c))"
+    ],
+    "стало": [
+     "        self.colors(mode).get(path_of(token)).and_then(|c| parse_color(c))"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/look.rs",
+    "было": [
+     "            Some(c) => colors.insert(token.path().to_owned(), hex(c)),",
+     "            None => colors.remove(token.path()),"
+    ],
+    "стало": [
+     "            Some(c) => colors.insert(path_of(token).to_owned(), hex(c)),",
+     "            None => colors.remove(path_of(token)),"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/look.rs",
+    "было": [
+     "            (ColorToken::AccentSolid, \"Accent\"),"
+    ],
+    "стало": [
+     "            (ColorToken::AccentIndicator, \"Accent\"),"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/look.rs",
+    "было": [
+     "    editable().find(|t| t.path() == path)"
+    ],
+    "стало": [
+     "    editable().find(|t| path_of(*t) == path || t.path() == path)",
+     "}",
+     "",
+     "/// The name `token` has in saved looks and in commands: the one it had when SoundCraft first wrote it.",
+     "pub(crate) fn path_of(token: ColorToken) -> &'static str {",
+     "    if token == ColorToken::AccentIndicator { \"accent.solid\" } else { token.path() }"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/look.rs",
+    "было": [
+     "        T::TextOnAccent => \"Text on the accent\","
+    ],
+    "стало": [
+     "        T::TextOnAccentIndicator | T::TextOnAccentFill => \"Text on the accent\","
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/look.rs",
+    "было": [
+     "        T::StatusGoodFg | T::StatusGoodOnNeutral => \"Success text\",",
+     "        T::StatusWarnFg | T::StatusWarnOnNeutral => \"Warning text\",",
+     "        T::StatusBadFg | T::StatusBadOnNeutral => \"Error text\",",
+     "        T::StatusInfoFg | T::StatusInfoOnNeutral => \"Info text\","
+    ],
+    "стало": [
+     "        T::StatusGoodText | T::StatusGoodOnNeutral => \"Success text\",",
+     "        T::StatusWarnText | T::StatusWarnOnNeutral => \"Warning text\",",
+     "        T::StatusBadText | T::StatusBadOnNeutral => \"Error text\",",
+     "        T::StatusInfoText | T::StatusInfoOnNeutral => \"Info text\","
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/look.rs",
+    "было": [
+     "                        \"token\": token.path(),"
+    ],
+    "стало": [
+     "                        \"token\": path_of(*token),"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/look.rs",
+    "было": [
+     "        .map(|(other, w)| json!({\"with\": other.path(), \"ratio\": (w.ratio * 100.0).round() / 100.0, \"minimum\": w.minimum}))"
+    ],
+    "стало": [
+     "        .map(|(other, w)| json!({\"with\": path_of(other), \"ratio\": (w.ratio * 100.0).round() / 100.0, \"minimum\": w.minimum}))"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/look.rs",
+    "было": [
+     "        \"token\": token.path(),"
+    ],
+    "стало": [
+     "        \"token\": path_of(token),"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/look.rs",
+    "было": [
+     "        file.set(Mode::Dark, ColorToken::AccentSolid, parse_color(\"#c04000\"));"
+    ],
+    "стало": [
+     "        file.set(Mode::Dark, ColorToken::AccentIndicator, parse_color(\"#c04000\"));"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/mix_window.rs",
+    "было": [
+     "        TrackKind::Folder => \"folder\","
+    ],
+    "стало": [
+     "        TrackKind::Folder | TrackKind::BasicFolder => \"folder\","
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/mix_window/routing.rs",
+    "было": [
+     "            TrackKind::Master | TrackKind::Vca | TrackKind::Video => false,"
+    ],
+    "стало": [
+     "            TrackKind::Master | TrackKind::Vca | TrackKind::Video | TrackKind::BasicFolder => false,"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/keyboard_shortcuts.rs",
+    "было": [
+     "    let chord = keymap::registry_chord(&binding.trigger.chord, mac);"
+    ],
+    "стало": [
+     "    let platform = if mac { craft_keymap::Platform::Mac } else { craft_keymap::Platform::Windows };",
+     "    let chord = binding.trigger.chord().map_or_else(|| binding.trigger.display(platform), |chord| keymap::registry_chord(&chord, mac));"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/keyboard_shortcuts.rs",
+    "было": [
+     "            if keymap.holders(&binding.trigger.chord).iter().any(|holder| *holder != command) {"
+    ],
+    "стало": [
+     "            if binding.trigger.chord().is_some_and(|chord| keymap.holders(&chord).iter().any(|holder| *holder != command)) {"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/keyboard_shortcuts.rs",
+    "было": [
+     "        for holder in keymap.holders(&binding.trigger.chord) {"
+    ],
+    "стало": [
+     "        for holder in binding.trigger.chord().map_or_else(Vec::new, |chord| keymap.holders(&chord)) {"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/panels/look_window.rs",
+    "было": [
+     "    match app.run(\"ui.theme.color\", json!({\"token\": token.path(), \"mode\": mode, \"color\": color})) {"
+    ],
+    "стало": [
+     "    match app.run(\"ui.theme.color\", json!({\"token\": crate::look::path_of(token), \"mode\": mode, \"color\": color})) {"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/theme.rs",
+    "было": [
+     "    (ColorToken::AccentSolid, |t| &mut t.accent),"
+    ],
+    "стало": [
+     "    (ColorToken::AccentIndicator, |t| &mut t.accent),"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/theme.rs",
+    "было": [
+     "fn accent_ink(mode: Mode) -> [(ColorToken, Rgba); 2] {"
+    ],
+    "стало": [
+     "fn accent_ink(mode: Mode) -> [(ColorToken, Rgba); 3] {"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/theme.rs",
+    "было": [
+     "    [(ColorToken::AccentText, Rgba(accent_text)), (ColorToken::TextOnAccent, Rgba([0xff; 4]))]"
+    ],
+    "стало": [
+     "    [(ColorToken::AccentText, Rgba(accent_text)), (ColorToken::TextOnAccentIndicator, Rgba([0xff; 4])), (ColorToken::TextOnAccentFill, Rgba([0xff; 4]))]"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/theme.rs",
+    "было": [],
+    "стало": [
+     "        based_on: None,",
+     "        author: None,",
+     "        description: None,"
+    ],
+    "у издателя": "иначе",
+    "его правка": []
+   },
+   {
+    "файл": "crates/ui-egui/src/theme.rs",
+    "было": [],
+    "стало": [
+     "        app_icons: None,"
+    ],
+    "у издателя": "иначе",
+    "его правка": []
+   },
+   {
+    "файл": "crates/ui-egui/src/theme.rs",
+    "было": [
+     "            (ColorToken::AccentSolid, |t| t.accent),"
+    ],
+    "стало": [
+     "            (ColorToken::AccentIndicator, |t| t.accent),"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/theme.rs",
+    "было": [
+     "            for token in [ColorToken::AccentText, ColorToken::TextOnAccent] {"
+    ],
+    "стало": [
+     "            for token in [ColorToken::AccentText, ColorToken::TextOnAccentFill] {"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/theme.rs",
+    "было": [
+     "                look.set(mode, ColorToken::AccentSolid, Some(accent));"
+    ],
+    "стало": [
+     "                look.set(mode, ColorToken::AccentIndicator, Some(accent));"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/theme.rs",
+    "было": [
+     "            look.set(mode, ColorToken::AccentSolid, crate::look::parse_color(accent));"
+    ],
+    "стало": [
+     "            look.set(mode, ColorToken::AccentIndicator, crate::look::parse_color(accent));"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/theme.rs",
+    "было": [
+     "                look.set(mode, ColorToken::AccentSolid, crate::look::parse_color(accent));"
+    ],
+    "стало": [
+     "                look.set(mode, ColorToken::AccentIndicator, crate::look::parse_color(accent));"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/theme.rs",
+    "было": [
+     "        look.set(mode, ColorToken::AccentSolid, crate::look::parse_color(\"#b2b2b280\"));"
+    ],
+    "стало": [
+     "        look.set(mode, ColorToken::AccentIndicator, crate::look::parse_color(\"#b2b2b280\"));"
+    ],
+    "у издателя": "не правил"
+   }
+  ]
+ },
+ "texturecraft": {
+  "снимок": "b7ce09a0476635466e057dc75b9cc1540ddce437",
+  "конец ветки": "b7ce09a0476635466e057dc75b9cc1540ddce437",
+  "дата конца": "2026-12-24T14:21:15-06:00",
+  "коммитов после снимка": 0,
+  "ревизия библиотеки у снимка": [
+   "d5f41a7f3e"
+  ],
+  "ревизия библиотеки сейчас": [
+   "d5f41a7f3e"
+  ],
+  "места": [
+   {
+    "файл": "Cargo.toml",
+    "было": [
+     "chrono = { version = \"0.4\", default-features = false, features = [\"now\", \"wasmbind\"] }"
+    ],
+    "стало": [
+     "chrono = { version = \"0.4\", default-features = false, features = [\"clock\", \"now\", \"wasmbind\"] }"
+    ],
+    "у издателя": "не правил"
+   }
+  ]
+ },
+ "wordcraft": {
+  "снимок": "f3e32b1f76a3f0606573ca073c2db9901dae1611",
+  "конец ветки": "8f27e9b2081e5c3e0497ba620c290561f956f6a2",
+  "дата конца": "2026-12-28T07:11:46+00:00",
+  "коммитов после снимка": 8234,
+  "ревизия библиотеки у снимка": [
+   "c09cc994ba803972cbf7ae7f0c911035a6f43ce4"
+  ],
+  "ревизия библиотеки сейчас": [
+   "c09cc994ba803972cbf7ae7f0c911035a6f43ce4"
+  ],
+  "места": [
+   {
+    "файл": "crates/engine/src/cmd/edit.rs",
+    "было": [
+     "        assert!(keymap.bindings(&copy_cmd).iter().any(|b| b.trigger.chord == chord));"
+    ],
+    "стало": [
+     "        assert!(keymap.bindings(&copy_cmd).iter().any(|b| b.trigger.chord() == Some(chord)));"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/engine/src/keymap.rs",
+    "было": [
+     "        assert!(!bold.iter().any(|b| b.trigger.chord.effective(platform) == chord(\"Mod+B\").effective(platform)), \"{bold:?}\");"
+    ],
+    "стало": [
+     "        assert!(!bold.iter().any(|b| b.trigger.chord().is_some_and(|c| c.effective(platform) == chord(\"Mod+B\").effective(platform))), \"{bold:?}\");"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/render/src/tests.rs",
+    "было": [
+     "    let tile = Arc::new(Tile { width: 1000, height: 1000, rgba: vec![0; 4_000_000], cell: [1.0, 1.0], origin: [0.0, 0.0] });"
+    ],
+    "стало": [
+     "    let tile = Arc::new(Tile { width: 1000, height: 1000, rgba: vec![0; 4_000_000], cell: [1.0, 1.0], origin: [0.0, 0.0], sampled: false });"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/app/command_board.rs",
+    "было": [
+     "        let default = Binding::parse(\"Mod+Shift+V\").ok().map(|binding| binding.trigger.chord);"
+    ],
+    "стало": [
+     "        let default = Binding::parse(\"Mod+Shift+V\").ok().and_then(|binding| binding.trigger.chord());"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/app/command_board.rs",
+    "было": [
+     "                .any(|binding| Some(binding.trigger.chord.effective(platform)) == default)"
+    ],
+    "стало": [
+     "                .any(|binding| binding.trigger.chord().is_some_and(|chord| Some(chord.effective(platform)) == default))"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/backstage.rs",
+    "было": [
+     "    let ink = tokens.color.text.on_strong;"
+    ],
+    "стало": [
+     "    let ink = tokens.color.text.on_accent_fill;"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/backstage.rs",
+    "было": [
+     "        let ink = env.tokens.color.text.on_strong.with_alpha(if back.held { 46 } else { 26 });"
+    ],
+    "стало": [
+     "        let ink = env.tokens.color.text.on_accent_fill.with_alpha(if back.held { 46 } else { 26 });"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/canvas/balloons.rs",
+    "было": [
+     "    let mut palette: Vec<Color32> = vec![rgb(color_tokens.accent.solid)];"
+    ],
+    "стало": [
+     "    let mut palette: Vec<Color32> = vec![rgb(color_tokens.accent.indicator)];"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/canvas/comment_mark.rs",
+    "было": [
+     "        CommentMarkStyle { metrics: Metrics::new(), outline: cx.color(cx.tokens.color.accent.solid) }"
+    ],
+    "стало": [
+     "        CommentMarkStyle { metrics: Metrics::new(), outline: cx.color(cx.tokens.color.accent.indicator) }"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/canvas/equation_frame.rs",
+    "было": [
+     "            accent: cx.color(t.color.accent.solid),"
+    ],
+    "стало": [
+     "            accent: cx.color(t.color.accent.indicator),"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/canvas/hf_boundary.rs",
+    "было": [
+     "            line: cx.color(t.color.accent.solid),",
+     "            tab: cx.color(t.color.accent.strong),",
+     "            ink: cx.color(t.color.text.on_strong),"
+    ],
+    "стало": [
+     "            line: cx.color(t.color.accent.indicator),",
+     "            tab: cx.color(t.color.accent.fill),",
+     "            ink: cx.color(t.color.text.on_accent_fill),"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/chrome/status_bar.rs",
+    "было": [
+     "use craft::ui::value_drag::{Slider, SliderScale};"
+    ],
+    "стало": [
+     "use craft::ui::value_drag::{Slider, SliderFill, SliderScale};"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/chrome/status_bar.rs",
+    "было": [
+     "                    .fill(false)"
+    ],
+    "стало": [
+     "                    .fill(SliderFill::None)"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/chrome/tests.rs",
+    "было": [
+     "            let accent_strong = to_color32(env.tokens.color.accent.strong);",
+     "            let on_strong = to_color32(env.tokens.color.text.on_strong);"
+    ],
+    "стало": [
+     "            let accent_strong = to_color32(env.tokens.color.accent.fill);",
+     "            let on_strong = to_color32(env.tokens.color.text.on_accent_fill);"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/chrome/tests.rs",
+    "было": [
+     "        let on_strong = to_color32(env.tokens.color.text.on_strong);",
+     "        let accent_solid = to_color32(env.tokens.color.accent.solid);"
+    ],
+    "стало": [
+     "        let on_strong = to_color32(env.tokens.color.text.on_accent_fill);",
+     "        let accent_solid = to_color32(env.tokens.color.accent.indicator);"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/content_controls.rs",
+    "было": [
+     "            accent: cx.color(t.color.accent.solid),"
+    ],
+    "стало": [
+     "            accent: cx.color(t.color.accent.indicator),"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/content_controls.rs",
+    "было": [
+     "            strong: cx.color(t.color.accent.strong),",
+     "            on_strong: cx.color(t.color.text.on_strong),"
+    ],
+    "стало": [
+     "            strong: cx.color(t.color.accent.fill),",
+     "            on_strong: cx.color(t.color.text.on_accent_fill),"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/dialogs/chrome.rs",
+    "было": [
+     "        let stroke = Stroke::new(2.0, rgba_color(env.tokens.color.accent.solid));"
+    ],
+    "стало": [
+     "        let stroke = Stroke::new(2.0, rgba_color(env.tokens.color.accent.indicator));"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/dialogs/customize_keyboard.rs",
+    "было": [
+     "    let chord = &binding.trigger.chord;"
+    ],
+    "стало": [
+     "    let Some(chord) = binding.trigger.chord() else { return false };"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/icons/glyphs.rs",
+    "было": [
+     "        let accent = if disabled { color } else { rgba_color(tokens.color.accent.solid) };"
+    ],
+    "стало": [
+     "        let accent = if disabled { color } else { rgba_color(tokens.color.accent.indicator) };"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/icons/glyphs.rs",
+    "было": [
+     "        let tokens = UiTokens::new(std::sync::Arc::new(craft::theme::resolve(theme, appearance, None).tokens), Contrast::Standard, Size::Compact);"
+    ],
+    "стало": [
+     "        let tokens = UiTokens::new(std::sync::Arc::new(craft::theme::resolve(theme, appearance, None).tokens), Mode::Light, Contrast::Standard, Size::Compact);"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/icons/glyphs.rs",
+    "было": [
+     "            (rgba_color(tokens.color.accent.solid), rgba_color(tokens.color.text.disabled), rgba_color(tokens.color.text.normal));"
+    ],
+    "стало": [
+     "            (rgba_color(tokens.color.accent.indicator), rgba_color(tokens.color.text.disabled), rgba_color(tokens.color.text.normal));"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/keys/tests.rs",
+    "было": [
+     "            for chord in keymap.bindings(&def.command).iter().map(|binding| binding.trigger.chord) {"
+    ],
+    "стало": [
+     "            for chord in keymap.bindings(&def.command).iter().filter_map(|binding| binding.trigger.chord()) {"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/table_mouse.rs",
+    "было": [
+     "            accent: cx.color(colors.accent.solid),"
+    ],
+    "стало": [
+     "            accent: cx.color(colors.accent.indicator),"
+    ],
+    "у издателя": "не правил"
+   },
+   {
+    "файл": "crates/ui-egui/src/tests/chrome.rs",
+    "было": [
+     "    let accent = egui::Color32::from(craft::theme::Srgba::from(env.tokens.color.accent.strong));"
+    ],
+    "стало": [
+     "    let accent = egui::Color32::from(craft::theme::Srgba::from(env.tokens.color.accent.fill));"
+    ],
+    "у издателя": "не правил"
+   }
+  ]
+ }
+}
