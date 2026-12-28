@@ -1,0 +1,1250 @@
+{
+ "части файла": {
+  "chimera": {
+   ".text": 705497888,
+   ".rodata": 134301160,
+   ".eh_frame": 62214712,
+   ".gcc_except_table": 37399420,
+   ".rela.dyn": 20368872,
+   ".data.rel.ro": 14035632,
+   ".eh_frame_hdr": 7556092,
+   ".got": 754448,
+   ".bss": 620932
+  },
+  "photocraft-cli": {
+   ".text": 88476320,
+   ".rodata": 20571112,
+   ".gcc_except_table": 11134700,
+   ".eh_frame": 7683424,
+   ".rela.dyn": 2958192,
+   ".data.rel.ro": 2161680,
+   ".eh_frame_hdr": 958516,
+   ".data": 318616,
+   ".got": 136256
+  },
+  "vectorcraft-cli": {
+   ".text": 174997862,
+   ".rodata": 17539536,
+   ".eh_frame": 14749332,
+   ".gcc_except_table": 13842028,
+   ".rela.dyn": 4231776,
+   ".data.rel.ro": 2965064,
+   ".eh_frame_hdr": 1738820,
+   ".data": 331848,
+   ".got": 200432
+  },
+  "filmcraft-cli": {
+   ".text": 56684582,
+   ".rodata": 10112376,
+   ".gcc_except_table": 9148940,
+   ".eh_frame": 5070328,
+   ".rela.dyn": 1772448,
+   ".data.rel.ro": 1347424,
+   ".eh_frame_hdr": 645068,
+   ".bss": 599700,
+   ".data": 351320
+  },
+  "wordcraft-cli": {
+   ".text": 61572934,
+   ".rodata": 9849080,
+   ".gcc_except_table": 8340536,
+   ".eh_frame": 4979308,
+   ".rela.dyn": 1969656,
+   ".data.rel.ro": 1455816,
+   ".eh_frame_hdr": 632908,
+   ".data": 278008,
+   ".got": 89008
+  },
+  "gridcraft-cli": {
+   ".text": 22408518,
+   ".gcc_except_table": 5975620,
+   ".rodata": 2249988,
+   ".eh_frame": 1816008,
+   ".rela.dyn": 989952,
+   ".data.rel.ro": 746800,
+   ".eh_frame_hdr": 231316,
+   ".data": 149336,
+   ".got": 38560
+  },
+  "soundcraft-cli": {
+   ".text": 18401106,
+   ".gcc_except_table": 5047876,
+   ".eh_frame": 1668700,
+   ".rodata": 958756,
+   ".rela.dyn": 523680,
+   ".data.rel.ro": 329200,
+   ".eh_frame_hdr": 214164,
+   ".data": 64952,
+   ".got": 32528
+  },
+  "lightcraft-cli": {
+   ".text": 99086374,
+   ".rodata": 21031664,
+   ".gcc_except_table": 9616216,
+   ".eh_frame": 9426676,
+   ".rela.dyn": 3574464,
+   ".data.rel.ro": 2334736,
+   ".eh_frame_hdr": 1257644,
+   ".data": 327000,
+   ".got": 144440
+  },
+  "designcraft-cli": {
+   ".text": 67331414,
+   ".rodata": 28498136,
+   ".gcc_except_table": 8076428,
+   ".eh_frame": 5463576,
+   ".rela.dyn": 2507760,
+   ".data.rel.ro": 1905840,
+   ".eh_frame_hdr": 671556,
+   ".data": 298360,
+   ".got": 106888
+  },
+  "deckcraft-cli": {
+   ".text": 36595862,
+   ".gcc_except_table": 7624556,
+   ".rodata": 3339328,
+   ".eh_frame": 2768528,
+   ".rela.dyn": 1157592,
+   ".data.rel.ro": 862016,
+   ".bss": 603988,
+   ".eh_frame_hdr": 355196,
+   ".data": 273496
+  },
+  "effectcraft-cli": {
+   ".text": 112120976,
+   ".rodata": 19841016,
+   ".eh_frame": 10727864,
+   ".gcc_except_table": 10564768,
+   ".rela.dyn": 6681144,
+   ".data.rel.ro": 4435720,
+   ".eh_frame_hdr": 1396100,
+   ".bss": 608892,
+   ".data": 390712
+  },
+  "cadcraft-cli": {
+   ".text": 51358150,
+   ".gcc_except_table": 5760416,
+   ".eh_frame": 3961152,
+   ".rodata": 3738640,
+   ".rela.dyn": 1718232,
+   ".data.rel.ro": 1187552,
+   ".eh_frame_hdr": 476652,
+   ".data": 273816,
+   ".got": 72584
+  },
+  "figcraft-cli": {
+   ".text": 71687254,
+   ".rodata": 9052712,
+   ".gcc_except_table": 6613984,
+   ".eh_frame": 6198852,
+   ".rela.dyn": 2138328,
+   ".data.rel.ro": 1559592,
+   ".eh_frame_hdr": 772900,
+   ".data": 361288,
+   ".got": 116888
+  },
+  "texturecraft-cli": {
+   ".text": 37503926,
+   ".gcc_except_table": 7996928,
+   ".rodata": 3789956,
+   ".eh_frame": 3460096,
+   ".rela.dyn": 1080192,
+   ".data.rel.ro": 792000,
+   ".eh_frame_hdr": 436244,
+   ".data": 274232,
+   ".got": 58928
+  },
+  "materialcraft-cli": {
+   ".rodata": 38270308,
+   ".text": 36660886,
+   ".gcc_except_table": 5749760,
+   ".eh_frame": 3271104,
+   ".rela.dyn": 1336296,
+   ".data.rel.ro": 992624,
+   ".eh_frame_hdr": 420164,
+   ".data": 273384,
+   ".got": 67000
+  },
+  "loopcraft-cli": {
+   ".text": 9805398,
+   ".gcc_except_table": 4802732,
+   ".eh_frame": 902664,
+   ".rodata": 725268,
+   ".rela.dyn": 447600,
+   ".data.rel.ro": 349048,
+   ".eh_frame_hdr": 118548,
+   ".data": 45496,
+   ".got": 21360
+  },
+  "stencilcraft-cli": {
+   ".text": 82710182,
+   ".gcc_except_table": 7452944,
+   ".rodata": 7142736,
+   ".eh_frame": 7113180,
+   ".rela.dyn": 2733792,
+   ".data.rel.ro": 2029656,
+   ".eh_frame_hdr": 899620,
+   ".data": 274240,
+   ".got": 112768
+  },
+  "boxcraft-cli": {
+   ".text": 9461062,
+   ".gcc_except_table": 4799880,
+   ".rodata": 970820,
+   ".eh_frame": 937400,
+   ".rela.dyn": 344112,
+   ".data.rel.ro": 224760,
+   ".eh_frame_hdr": 128284,
+   ".got": 23824,
+   ".dynsym": 4176
+  },
+  "craft-anything-cli": {
+   ".text": 37686112,
+   ".eh_frame": 3436688,
+   ".rodata": 2988924,
+   ".gcc_except_table": 2488752,
+   ".rela.dyn": 1380096,
+   ".data.rel.ro": 945160,
+   ".eh_frame_hdr": 438804,
+   ".data": 138184,
+   ".got": 67944
+  }
+ },
+ "архив, байт": {
+  "раздельные, xz -9": 408027032,
+  "химера, xz -9": 258217152,
+  "раздельные, zstd с памятью 2 ГБ": 345046950,
+  "химера, zstd с памятью 2 ГБ": 277826214
+ },
+ "карта": {
+  "скольким нужен → [кусков, байт]": {
+   "1": [
+    980387,
+    644163550
+   ],
+   "2": [
+    95483,
+    52544964
+   ],
+   "3": [
+    14178,
+    8479254
+   ],
+   "4": [
+    12146,
+    8063972
+   ],
+   "5": [
+    26157,
+    7660745
+   ],
+   "6": [
+    18872,
+    8352741
+   ],
+   "7": [
+    6479,
+    3776293
+   ],
+   "8": [
+    2603,
+    1583428
+   ],
+   "9": [
+    5701,
+    3145564
+   ],
+   "10": [
+    6018,
+    5381219
+   ],
+   "11": [
+    1900,
+    1333476
+   ],
+   "12": [
+    3868,
+    3498127
+   ],
+   "13": [
+    3427,
+    2485649
+   ],
+   "14": [
+    1880,
+    1641422
+   ],
+   "15": [
+    1609,
+    1253101
+   ],
+   "16": [
+    595,
+    250691
+   ],
+   "17": [
+    1205,
+    520163
+   ],
+   "18": [
+    1143,
+    614173
+   ]
+  },
+  "чей → [кусков, байт, повторов убрано байт]": {
+   "не Rust и безымянное": [
+    234279,
+    32014086,
+    9710085
+   ],
+   "чужие пакеты": [
+    244699,
+    190900644,
+    209758172
+   ],
+   "библиотека издателя": [
+    102769,
+    80272138,
+    100910490
+   ],
+   "код программ": [
+    182292,
+    249657798,
+    1107096
+   ],
+   "сам язык": [
+    418504,
+    198837189,
+    94955394
+   ],
+   "прочее": [
+    17,
+    2696,
+    45832
+   ],
+   "соединение": [
+    1091,
+    3063981,
+    0
+   ]
+  },
+  "объединение, байт": 754748532,
+  "сумма по программам, байт": 1164291542,
+  "куски химеры, байт": 756701536,
+  "из них есть в объединении, байт": 756698642,
+  "каждая следующая добавляет, байт": {
+   "photocraft-cli": 95759000,
+   "vectorcraft-cli": 152106593,
+   "filmcraft-cli": 43224240,
+   "wordcraft-cli": 41991492,
+   "gridcraft-cli": 15821641,
+   "soundcraft-cli": 13556628,
+   "lightcraft-cli": 80916213,
+   "designcraft-cli": 43299381,
+   "deckcraft-cli": 15669737,
+   "effectcraft-cli": 65145373,
+   "cadcraft-cli": 20359492,
+   "figcraft-cli": 36797383,
+   "texturecraft-cli": 18674352,
+   "materialcraft-cli": 14866951,
+   "loopcraft-cli": 5264808,
+   "stencilcraft-cli": 55374412,
+   "boxcraft-cli": 5987410,
+   "craft-anything-cli": 29933426
+  },
+  "то же в среднем по 30 порядкам": [
+   60499935,
+   55969366,
+   54194544,
+   63687073,
+   35686315,
+   38836152,
+   45899465,
+   33712641,
+   29941033,
+   37680125,
+   32765072,
+   46517512,
+   44336281,
+   44786182,
+   35130921,
+   36033621,
+   28194301,
+   30877994
+  ],
+  "только у неё, байт": {
+   "photocraft-cli": 53973100,
+   "vectorcraft-cli": 129741351,
+   "filmcraft-cli": 27056033,
+   "wordcraft-cli": 37168874,
+   "gridcraft-cli": 15573035,
+   "soundcraft-cli": 13039956,
+   "lightcraft-cli": 58754487,
+   "designcraft-cli": 41766748,
+   "deckcraft-cli": 15659874,
+   "effectcraft-cli": 64490454,
+   "cadcraft-cli": 20335961,
+   "figcraft-cli": 36776241,
+   "texturecraft-cli": 18602624,
+   "materialcraft-cli": 14866717,
+   "loopcraft-cli": 5227050,
+   "stencilcraft-cli": 55352431,
+   "boxcraft-cli": 5845188,
+   "craft-anything-cli": 29933426
+  },
+  "самые большие общие": [
+   [
+    "_RNvNvNtNtNtNtCs7nvVlPEblNp_3exr11compression3dwa9lossy_dct14transfer_curve15to_linear_table5TABLE.llvm.2325376505512287513",
+    15,
+    131076
+   ],
+   [
+    "_RNvNvNtNtNtNtCs7nvVlPEblNp_3exr11compression3dwa9lossy_dct14transfer_curve18to_nonlinear_table5TABLE.llvm.2325376505512287513",
+    13,
+    131076
+   ],
+   [
+    "_RNvNtNtNtCs4n7bBV1WvkS_11craft_video3av16decode11spec_tables16QUANTIZER_MATRIX",
+    14,
+    100320
+   ],
+   [
+    "ecp_nistz256_precomputed",
+    9,
+    151552
+   ],
+   [
+    "_RNvXs15_NtCshFfFXSTVTi9_5alloc6stringNtB6_6StringNtNtCs94eATGASGt5_4core3fmt5Write10write_char",
+    18,
+    51800
+   ],
+   [
+    "_RNvNtCs1YQWSI5LQwH_19brotli_decompressor10dictionary17kBrotliDictionary",
+    8,
+    122784
+   ],
+   [
+    "_RINvNtNtNtCs4n7bBV1WvkS_11craft_video3av16decode9transform11inverse_dctAlj4_EB8_",
+    14,
+    57586
+   ],
+   [
+    "_RNvXsb_NtNtCs7nvVlPEblNp_3exr4meta6headerNtB5_15LayerAttributesNtNtCs94eATGASGt5_4core5clone5Clone5clone",
+    15,
+    50100
+   ],
+   [
+    "_RNvNtCs4Oh75QPJTIb_5rav1e10rdo_tables14RDO_RATE_TABLE",
+    12,
+    60800
+   ],
+   [
+    "_RNvXsv_NtNtCs94eATGASGt5_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match",
+    18,
+    35343
+   ],
+   [
+    "_RINvMNtCs8UsLQc6OdRF_9zune_jpeg3mcuINtNtB5_7decoder11JpegDecoderINtNtNtNtCs7pEIx8d1cLW_9zune_core10bytestream6reader14no_std_readers7ZCurso",
+    15,
+    42882
+   ],
+   [
+    "_RINvMNtCs8UsLQc6OdRF_9zune_jpeg3mcuINtNtB5_7decoder11JpegDecoderINtNtNtNtCs7pEIx8d1cLW_9zune_core10bytestream6reader14no_std_readers7ZCurso",
+    15,
+    42685
+   ],
+   [
+    "anon.0954b77e7386b8beccf508564f53312f.8131.llvm.13988234179928752811",
+    5,
+    141056
+   ],
+   [
+    "_RINvNtNtNtCs4n7bBV1WvkS_11craft_video3av16decode9transform11inverse_dctAlj8_EB8_",
+    14,
+    41150
+   ],
+   [
+    "_RNvMNtNtNtCs4n7bBV1WvkS_11craft_video3av16decode5interNtNtB4_4tile11TileDecoder22block_inter_prediction",
+    14,
+    40994
+   ],
+   [
+    "_RNvMNtNtNtCs4n7bBV1WvkS_11craft_video3av16decode10inter_infoNtNtB4_4tile11TileDecoder21inter_block_mode_info",
+    14,
+    38906
+   ],
+   [
+    "_RNvNtNtCs9zZnfHhzmP7_14hayro_jpeg20003j2c4idwt9filter_2d",
+    14,
+    35448
+   ],
+   [
+    "_RINvNtNtCshXZuItnmqLb_14av_scenechange7analyze5inter20estimate_tile_motiontECshIus7x2wCeT_18craft_image_codecs.llvm.418415704242343930",
+    12,
+    40811
+   ],
+   [
+    "_RNvMNtNtNtNtCs4n7bBV1WvkS_11craft_video3av16decode4tile6coeffsNtB4_11TileDecoder6coeffs",
+    14,
+    34315
+   ],
+   [
+    "_RINvNtNtCshXZuItnmqLb_14av_scenechange7analyze5inter20estimate_tile_motionhECshIus7x2wCeT_18craft_image_codecs.llvm.418415704242343930",
+    12,
+    40518
+   ],
+   [
+    "_RNvXs_NtNtNtCs94eATGASGt5_4core3ops8function5implsRNCINvNtNtCshXZuItnmqLb_14av_scenechange7analyze5inter22compute_motion_vectorstE0INtB6_5F",
+    12,
+    39325
+   ],
+   [
+    "_RNvXs_NtNtNtCs94eATGASGt5_4core3ops8function5implsRNCINvNtNtCshXZuItnmqLb_14av_scenechange7analyze5inter22compute_motion_vectorshE0INtB6_5F",
+    12,
+    38765
+   ],
+   [
+    "_RNvNtNtNtCs25qhQfvgpTe_7heic_rs4hevc5intra4pred7predict",
+    13,
+    35176
+   ],
+   [
+    "_RNvNtCs2q8FrO1itA2_11encoding_rs4data13BIG5_LOW_BITS",
+    11,
+    37680
+   ],
+   [
+    "_RINvNtNtNtCs4n7bBV1WvkS_11craft_video3av16decode9transform13inverse_dct_nAlj8_Km6_EB8_",
+    14,
+    28633
+   ],
+   [
+    "_RNvMNtNtNtNtCs4n7bBV1WvkS_11craft_video3av16decode4tile7predictNtB4_11TileDecoder18compute_prediction",
+    14,
+    28327
+   ],
+   [
+    "_RNvNtNtCshIus7x2wCeT_18craft_image_codecs6codecs3vp812encode_frame",
+    10,
+    39967
+   ],
+   [
+    "_RNvMNtNtNtNtNtCs87Dpm3UaXtD_6skrifa7outline4glyf4hint6engine8dispatchNtB4_6Engine3run.llvm.18389590784899668000",
+    11,
+    35673
+   ],
+   [
+    "anon.b5ad8b930467bce813d09914c8a5873b.2995.llvm.10740915345641199523",
+    6,
+    70512
+   ],
+   [
+    "_RINvNtCs4Oh75QPJTIb_5rav1e3rdo17rdo_loop_decisiontINtNtB4_2ec10WriterBaseNtBP_13WriterEncoderEECshIus7x2wCeT_18craft_image_codecs",
+    12,
+    31905
+   ],
+   [
+    "_RNvXs15_NtCshFfFXSTVTi9_5alloc6stringNtB6_6StringNtNtCs94eATGASGt5_4core3fmt5Write9write_str",
+    18,
+    20412
+   ],
+   [
+    "_RINvNtCs4Oh75QPJTIb_5rav1e3rdo17rdo_loop_decisionhINtNtB4_2ec10WriterBaseNtBP_13WriterEncoderEECshIus7x2wCeT_18craft_image_codecs",
+    12,
+    31398
+   ],
+   [
+    "_RINvMNtCs8UsLQc6OdRF_9zune_jpeg3mcuINtNtB5_7decoder11JpegDecoderINtNtNtNtCs7pEIx8d1cLW_9zune_core10bytestream6reader14no_std_readers7ZCurso",
+    9,
+    42885
+   ],
+   [
+    "_RINvNtNtNtCs4n7bBV1WvkS_11craft_video4hevc6decode5inter11interpolatetKj8_NCINvB2_6listedtE0EB8_",
+    4,
+    111924
+   ],
+   [
+    "_RNvXst_NtNtCs94eATGASGt5_4core3str7patternReNtB5_7Pattern15is_contained_in",
+    16,
+    22110
+   ],
+   [
+    "_RNvMNtNtNtNtNtCsjQmRn9bW0ZN_6skrifa7outline4glyf4hint6engine8dispatchNtB4_6Engine3run.llvm.5137749561974524951",
+    10,
+    36625
+   ],
+   [
+    "_RNvNtNtNtCs4n7bBV1WvkS_11craft_video3vp96decode5inter16predict_unscaled",
+    4,
+    106621
+   ],
+   [
+    "_RINvNtNtNtCs4n7bBV1WvkS_11craft_video3av16decode9transform11inverse_dctlEB8_",
+    14,
+    23338
+   ],
+   [
+    "_RINvMs0_NtNtCs7nvVlPEblNp_3exr4meta6headerNtB6_6Header4readINtNtBa_2io8TrackingINtNtNtCs94eATGASGt5_4core2io6cursor6CursorRShEEECshIus7x2wC",
+    13,
+    25125
+   ],
+   [
+    "_RINvMs0_NtNtCs7nvVlPEblNp_3exr4meta6headerNtB6_6Header4readINtNtNtCs94eATGASGt5_4core2io6cursor6CursorRShEECshIus7x2wCeT_18craft_image_code",
+    13,
+    25077
+   ]
+  ]
+ },
+ "память": {
+  "обычная, раздельно": [
+   {
+    "всего, КБ": 560928,
+    "виды": {
+     "библиотеки системы: Private_Clean": 184,
+     "библиотеки системы: Private_Dirty": 1032,
+     "библиотеки системы: Pss": 3584,
+     "библиотеки системы: Rss": 39928,
+     "библиотеки системы: Shared_Clean": 38712,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 293580,
+     "куча и прочее: Pss": 293580,
+     "куча и прочее: Rss": 293696,
+     "куча и прочее: Shared_Clean": 116,
+     "программа: Private_Clean": 235640,
+     "программа: Private_Dirty": 28108,
+     "программа: Pss": 263764,
+     "программа: Rss": 263780,
+     "программа: Shared_Clean": 32
+    },
+    "по программам": {
+     "photocraft-cli": 23409,
+     "vectorcraft-cli": 44986,
+     "filmcraft-cli": 17765,
+     "wordcraft-cli": 14117,
+     "gridcraft-cli": 7149,
+     "soundcraft-cli": 6617,
+     "lightcraft-cli": 17473,
+     "designcraft-cli": 33881,
+     "deckcraft-cli": 6019,
+     "effectcraft-cli": 20499,
+     "cadcraft-cli": 10221,
+     "figcraft-cli": 12543,
+     "texturecraft-cli": 43011,
+     "materialcraft-cli": 252666,
+     "loopcraft-cli": 9578,
+     "stencilcraft-cli": 14449,
+     "boxcraft-cli": 6932,
+     "craft-anything-cli": 19613
+    },
+    "не ответили": []
+   },
+   {
+    "всего, КБ": 517172,
+    "виды": {
+     "библиотеки системы: Private_Clean": 228,
+     "библиотеки системы: Private_Dirty": 1032,
+     "библиотеки системы: Pss": 3596,
+     "библиотеки системы: Rss": 40036,
+     "библиотеки системы: Shared_Clean": 38776,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 263732,
+     "куча и прочее: Pss": 263732,
+     "куча и прочее: Rss": 263848,
+     "куча и прочее: Shared_Clean": 116,
+     "программа: Private_Clean": 221720,
+     "программа: Private_Dirty": 28108,
+     "программа: Pss": 249844,
+     "программа: Rss": 249860,
+     "программа: Shared_Clean": 32
+    },
+    "по программам": {
+     "photocraft-cli": 17596,
+     "vectorcraft-cli": 34958,
+     "filmcraft-cli": 18010,
+     "wordcraft-cli": 14208,
+     "gridcraft-cli": 6435,
+     "soundcraft-cli": 6478,
+     "lightcraft-cli": 17764,
+     "designcraft-cli": 36734,
+     "deckcraft-cli": 6048,
+     "effectcraft-cli": 20680,
+     "cadcraft-cli": 10019,
+     "figcraft-cli": 12161,
+     "texturecraft-cli": 43062,
+     "materialcraft-cli": 222461,
+     "loopcraft-cli": 9571,
+     "stencilcraft-cli": 14578,
+     "boxcraft-cli": 6806,
+     "craft-anything-cli": 19603
+    },
+    "не ответили": []
+   },
+   {
+    "всего, КБ": 548683,
+    "виды": {
+     "библиотеки системы: Private_Clean": 208,
+     "библиотеки системы: Private_Dirty": 1032,
+     "библиотеки системы: Pss": 3575,
+     "библиотеки системы: Rss": 40196,
+     "библиотеки системы: Shared_Clean": 38956,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 286148,
+     "куча и прочее: Pss": 286148,
+     "куча и прочее: Rss": 286264,
+     "куча и прочее: Shared_Clean": 116,
+     "программа: Private_Clean": 230836,
+     "программа: Private_Dirty": 28108,
+     "программа: Pss": 258960,
+     "программа: Rss": 258976,
+     "программа: Shared_Clean": 32
+    },
+    "по программам": {
+     "photocraft-cli": 23590,
+     "vectorcraft-cli": 43396,
+     "filmcraft-cli": 17212,
+     "wordcraft-cli": 13681,
+     "gridcraft-cli": 7346,
+     "soundcraft-cli": 6744,
+     "lightcraft-cli": 17479,
+     "designcraft-cli": 35630,
+     "deckcraft-cli": 5881,
+     "effectcraft-cli": 19896,
+     "cadcraft-cli": 8633,
+     "figcraft-cli": 11442,
+     "texturecraft-cli": 42690,
+     "materialcraft-cli": 244923,
+     "loopcraft-cli": 9292,
+     "stencilcraft-cli": 13910,
+     "boxcraft-cli": 6829,
+     "craft-anything-cli": 20109
+    },
+    "не ответили": []
+   }
+  ],
+  "обычная, химера": [
+   {
+    "всего, КБ": 746314,
+    "виды": {
+     "библиотеки системы: Private_Clean": 168,
+     "библиотеки системы: Private_Dirty": 1032,
+     "библиотеки системы: Pss": 3558,
+     "библиотеки системы: Rss": 40380,
+     "библиотеки системы: Shared_Clean": 39180,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 296628,
+     "куча и прочее: Pss": 296628,
+     "куча и прочее: Rss": 296744,
+     "куча и прочее: Shared_Clean": 116,
+     "программа: Private_Clean": 146436,
+     "программа: Private_Dirty": 262896,
+     "программа: Pss": 446128,
+     "программа: Rss": 899664,
+     "программа: Shared_Clean": 490332
+    },
+    "по программам": {
+     "photocraft-cli": 30730,
+     "vectorcraft-cli": 50204,
+     "filmcraft-cli": 29182,
+     "wordcraft-cli": 24679,
+     "gridcraft-cli": 19982,
+     "soundcraft-cli": 20553,
+     "lightcraft-cli": 23683,
+     "designcraft-cli": 45503,
+     "deckcraft-cli": 18265,
+     "effectcraft-cli": 22291,
+     "cadcraft-cli": 21704,
+     "figcraft-cli": 20712,
+     "texturecraft-cli": 52595,
+     "materialcraft-cli": 266501,
+     "loopcraft-cli": 23434,
+     "stencilcraft-cli": 23653,
+     "boxcraft-cli": 21147,
+     "craft-anything-cli": 31496
+    },
+    "не ответили": []
+   },
+   {
+    "всего, КБ": 730986,
+    "виды": {
+     "библиотеки системы: Private_Clean": 180,
+     "библиотеки системы: Private_Dirty": 1032,
+     "библиотеки системы: Pss": 3567,
+     "библиотеки системы: Rss": 40408,
+     "библиотеки системы: Shared_Clean": 39196,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 280444,
+     "куча и прочее: Pss": 280444,
+     "куча и прочее: Rss": 280560,
+     "куча и прочее: Shared_Clean": 116,
+     "программа: Private_Clean": 147632,
+     "программа: Private_Dirty": 262896,
+     "программа: Pss": 446975,
+     "программа: Rss": 904024,
+     "программа: Shared_Clean": 493496
+    },
+    "по программам": {
+     "photocraft-cli": 30849,
+     "vectorcraft-cli": 50390,
+     "filmcraft-cli": 29018,
+     "wordcraft-cli": 24437,
+     "gridcraft-cli": 20064,
+     "soundcraft-cli": 20465,
+     "lightcraft-cli": 23632,
+     "designcraft-cli": 44894,
+     "deckcraft-cli": 18127,
+     "effectcraft-cli": 22347,
+     "cadcraft-cli": 21355,
+     "figcraft-cli": 22089,
+     "texturecraft-cli": 54411,
+     "materialcraft-cli": 249506,
+     "loopcraft-cli": 23554,
+     "stencilcraft-cli": 23616,
+     "boxcraft-cli": 20741,
+     "craft-anything-cli": 31491
+    },
+    "не ответили": []
+   },
+   {
+    "всего, КБ": 735049,
+    "виды": {
+     "библиотеки системы: Private_Clean": 144,
+     "библиотеки системы: Private_Dirty": 1032,
+     "библиотеки системы: Pss": 3592,
+     "библиотеки системы: Rss": 40648,
+     "библиотеки системы: Shared_Clean": 39472,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 283308,
+     "куча и прочее: Pss": 283308,
+     "куча и прочее: Rss": 283424,
+     "куча и прочее: Shared_Clean": 116,
+     "программа: Private_Clean": 149204,
+     "программа: Private_Dirty": 262896,
+     "программа: Pss": 448149,
+     "программа: Rss": 902732,
+     "программа: Shared_Clean": 490632
+    },
+    "по программам": {
+     "photocraft-cli": 30867,
+     "vectorcraft-cli": 50523,
+     "filmcraft-cli": 28835,
+     "wordcraft-cli": 24673,
+     "gridcraft-cli": 20136,
+     "soundcraft-cli": 19639,
+     "lightcraft-cli": 23478,
+     "designcraft-cli": 45688,
+     "deckcraft-cli": 18028,
+     "effectcraft-cli": 22438,
+     "cadcraft-cli": 21649,
+     "figcraft-cli": 22189,
+     "texturecraft-cli": 54300,
+     "materialcraft-cli": 252817,
+     "loopcraft-cli": 23457,
+     "stencilcraft-cli": 23551,
+     "boxcraft-cli": 20912,
+     "craft-anything-cli": 31869
+    },
+    "не ответили": []
+   }
+  ],
+  "закреплённая, раздельно": [
+   {
+    "всего, КБ": 441636,
+    "виды": {
+     "библиотеки системы: Private_Clean": 188,
+     "библиотеки системы: Private_Dirty": 1032,
+     "библиотеки системы: Pss": 3568,
+     "библиотеки системы: Rss": 40084,
+     "библиотеки системы: Shared_Clean": 38864,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 279124,
+     "куча и прочее: Pss": 279124,
+     "куча и прочее: Rss": 279240,
+     "куча и прочее: Shared_Clean": 116,
+     "программа: Private_Clean": 157516,
+     "программа: Private_Dirty": 1356,
+     "программа: Pss": 158944,
+     "программа: Rss": 159016,
+     "программа: Shared_Clean": 144
+    },
+    "по программам": {
+     "photocraft-cli": 13694,
+     "vectorcraft-cli": 22898,
+     "filmcraft-cli": 11952,
+     "wordcraft-cli": 8433,
+     "gridcraft-cli": 4221,
+     "soundcraft-cli": 4370,
+     "lightcraft-cli": 7193,
+     "designcraft-cli": 27416,
+     "deckcraft-cli": 3310,
+     "effectcraft-cli": 6096,
+     "cadcraft-cli": 5022,
+     "figcraft-cli": 5344,
+     "texturecraft-cli": 41401,
+     "materialcraft-cli": 235659,
+     "loopcraft-cli": 9270,
+     "stencilcraft-cli": 10608,
+     "boxcraft-cli": 6655,
+     "craft-anything-cli": 18094
+    },
+    "не ответили": []
+   },
+   {
+    "всего, КБ": 480286,
+    "виды": {
+     "библиотеки системы: Private_Clean": 192,
+     "библиотеки системы: Private_Dirty": 1032,
+     "библиотеки системы: Pss": 3582,
+     "библиотеки системы: Rss": 40412,
+     "библиотеки системы: Shared_Clean": 39188,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 275512,
+     "куча и прочее: Pss": 275512,
+     "куча и прочее: Rss": 275628,
+     "куча и прочее: Shared_Clean": 116,
+     "программа: Private_Clean": 199764,
+     "программа: Private_Dirty": 1356,
+     "программа: Pss": 201192,
+     "программа: Rss": 201264,
+     "программа: Shared_Clean": 144
+    },
+    "по программам": {
+     "photocraft-cli": 19167,
+     "vectorcraft-cli": 27256,
+     "filmcraft-cli": 15265,
+     "wordcraft-cli": 10599,
+     "gridcraft-cli": 5992,
+     "soundcraft-cli": 6024,
+     "lightcraft-cli": 12322,
+     "designcraft-cli": 32765,
+     "deckcraft-cli": 4499,
+     "effectcraft-cli": 10777,
+     "cadcraft-cli": 7564,
+     "figcraft-cli": 8630,
+     "texturecraft-cli": 42192,
+     "materialcraft-cli": 232506,
+     "loopcraft-cli": 9329,
+     "stencilcraft-cli": 10672,
+     "boxcraft-cli": 6651,
+     "craft-anything-cli": 18076
+    },
+    "не ответили": []
+   },
+   {
+    "всего, КБ": 460232,
+    "виды": {
+     "библиотеки системы: Private_Clean": 140,
+     "библиотеки системы: Private_Dirty": 1032,
+     "библиотеки системы: Pss": 3520,
+     "библиотеки системы: Rss": 39888,
+     "библиотеки системы: Shared_Clean": 38716,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 296404,
+     "куча и прочее: Pss": 296404,
+     "куча и прочее: Rss": 296520,
+     "куча и прочее: Shared_Clean": 116,
+     "программа: Private_Clean": 158880,
+     "программа: Private_Dirty": 1356,
+     "программа: Pss": 160308,
+     "программа: Rss": 160380,
+     "программа: Shared_Clean": 144
+    },
+    "по программам": {
+     "photocraft-cli": 13678,
+     "vectorcraft-cli": 22915,
+     "filmcraft-cli": 11926,
+     "wordcraft-cli": 8442,
+     "gridcraft-cli": 4220,
+     "soundcraft-cli": 4370,
+     "lightcraft-cli": 7191,
+     "designcraft-cli": 27419,
+     "deckcraft-cli": 3292,
+     "effectcraft-cli": 10546,
+     "cadcraft-cli": 7551,
+     "figcraft-cli": 8624,
+     "texturecraft-cli": 39655,
+     "materialcraft-cli": 249651,
+     "loopcraft-cli": 8105,
+     "stencilcraft-cli": 7915,
+     "boxcraft-cli": 6653,
+     "craft-anything-cli": 18079
+    },
+    "не ответили": []
+   }
+  ],
+  "закреплённая, химера": [
+   {
+    "всего, КБ": 402722,
+    "виды": {
+     "библиотеки системы: Private_Clean": 176,
+     "библиотеки системы: Private_Dirty": 1032,
+     "библиотеки системы: Pss": 3607,
+     "библиотеки системы: Rss": 40736,
+     "библиотеки системы: Shared_Clean": 39528,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 269412,
+     "куча и прочее: Pss": 269412,
+     "куча и прочее: Rss": 269528,
+     "куча и прочее: Shared_Clean": 116,
+     "программа: Private_Clean": 109128,
+     "программа: Private_Dirty": 3100,
+     "программа: Pss": 129703,
+     "программа: Rss": 263172,
+     "программа: Shared_Clean": 150944
+    },
+    "по программам": {
+     "photocraft-cli": 15491,
+     "vectorcraft-cli": 35139,
+     "filmcraft-cli": 13922,
+     "wordcraft-cli": 8887,
+     "gridcraft-cli": 4354,
+     "soundcraft-cli": 5148,
+     "lightcraft-cli": 8028,
+     "designcraft-cli": 29336,
+     "deckcraft-cli": 2663,
+     "effectcraft-cli": 7290,
+     "cadcraft-cli": 6401,
+     "figcraft-cli": 3455,
+     "texturecraft-cli": 31558,
+     "materialcraft-cli": 214140,
+     "loopcraft-cli": 4916,
+     "stencilcraft-cli": 4738,
+     "boxcraft-cli": 2451,
+     "craft-anything-cli": 4805
+    },
+    "не ответили": []
+   },
+   {
+    "всего, КБ": 472074,
+    "виды": {
+     "библиотеки системы: Private_Clean": 184,
+     "библиотеки системы: Private_Dirty": 1032,
+     "библиотеки системы: Pss": 3571,
+     "библиотеки системы: Rss": 40300,
+     "библиотеки системы: Shared_Clean": 39084,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 295268,
+     "куча и прочее: Pss": 295268,
+     "куча и прочее: Rss": 295384,
+     "куча и прочее: Shared_Clean": 116,
+     "программа: Private_Clean": 152332,
+     "программа: Private_Dirty": 3100,
+     "программа: Pss": 173235,
+     "программа: Rss": 310232,
+     "программа: Shared_Clean": 154800
+    },
+    "по программам": {
+     "photocraft-cli": 15502,
+     "vectorcraft-cli": 35425,
+     "filmcraft-cli": 13968,
+     "wordcraft-cli": 9021,
+     "gridcraft-cli": 4807,
+     "soundcraft-cli": 5136,
+     "lightcraft-cli": 8528,
+     "designcraft-cli": 29602,
+     "deckcraft-cli": 2694,
+     "effectcraft-cli": 7294,
+     "cadcraft-cli": 6386,
+     "figcraft-cli": 7142,
+     "texturecraft-cli": 39179,
+     "materialcraft-cli": 249108,
+     "loopcraft-cli": 8062,
+     "stencilcraft-cli": 8397,
+     "boxcraft-cli": 5353,
+     "craft-anything-cli": 16470
+    },
+    "не ответили": []
+   },
+   {
+    "всего, КБ": 447991,
+    "виды": {
+     "библиотеки системы: Private_Clean": 180,
+     "библиотеки системы: Private_Dirty": 1032,
+     "библиотеки системы: Pss": 3601,
+     "библиотеки системы: Rss": 40596,
+     "библиотеки системы: Shared_Clean": 39384,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 273088,
+     "куча и прочее: Pss": 273088,
+     "куча и прочее: Rss": 273204,
+     "куча и прочее: Shared_Clean": 116,
+     "программа: Private_Clean": 150512,
+     "программа: Private_Dirty": 3100,
+     "программа: Pss": 171302,
+     "программа: Rss": 307744,
+     "программа: Shared_Clean": 154132
+    },
+    "по программам": {
+     "photocraft-cli": 15444,
+     "vectorcraft-cli": 35328,
+     "filmcraft-cli": 13911,
+     "wordcraft-cli": 8921,
+     "gridcraft-cli": 4805,
+     "soundcraft-cli": 5098,
+     "lightcraft-cli": 8482,
+     "designcraft-cli": 29563,
+     "deckcraft-cli": 2675,
+     "effectcraft-cli": 7199,
+     "cadcraft-cli": 6381,
+     "figcraft-cli": 7060,
+     "texturecraft-cli": 39155,
+     "materialcraft-cli": 226835,
+     "loopcraft-cli": 8024,
+     "stencilcraft-cli": 8343,
+     "boxcraft-cli": 5355,
+     "craft-anything-cli": 15412
+    },
+    "не ответили": []
+   }
+  ]
+ },
+ "запуск, мс [раздельная, химера]": {
+  "обычная": {
+   "photocraft-cli": [
+    7.54,
+    31.61
+   ],
+   "vectorcraft-cli": [
+    7.49,
+    15.54
+   ],
+   "filmcraft-cli": [
+    3.44,
+    15.54
+   ],
+   "wordcraft-cli": [
+    7.55,
+    31.63
+   ],
+   "gridcraft-cli": [
+    3.41,
+    15.52
+   ],
+   "soundcraft-cli": [
+    3.41,
+    15.52
+   ],
+   "lightcraft-cli": [
+    3.41,
+    15.52
+   ],
+   "designcraft-cli": [
+    3.41,
+    15.52
+   ],
+   "deckcraft-cli": [
+    3.44,
+    15.54
+   ],
+   "effectcraft-cli": [
+    7.53,
+    15.57
+   ],
+   "cadcraft-cli": [
+    3.42,
+    15.52
+   ],
+   "figcraft-cli": [
+    3.43,
+    15.54
+   ],
+   "texturecraft-cli": [
+    3.46,
+    15.54
+   ],
+   "materialcraft-cli": [
+    3.45,
+    15.52
+   ],
+   "loopcraft-cli": [
+    3.44,
+    15.52
+   ],
+   "stencilcraft-cli": [
+    3.45,
+    15.53
+   ],
+   "boxcraft-cli": [
+    3.49,
+    15.57
+   ],
+   "craft-anything-cli": [
+    3.45,
+    15.54
+   ]
+  },
+  "закреплённая": {
+   "photocraft-cli": [
+    3.37,
+    3.39
+   ],
+   "vectorcraft-cli": [
+    1.29,
+    3.35
+   ],
+   "filmcraft-cli": [
+    3.41,
+    3.41
+   ],
+   "wordcraft-cli": [
+    3.37,
+    3.37
+   ],
+   "gridcraft-cli": [
+    1.29,
+    3.34
+   ],
+   "soundcraft-cli": [
+    1.3,
+    3.36
+   ],
+   "lightcraft-cli": [
+    1.28,
+    1.28
+   ],
+   "designcraft-cli": [
+    1.29,
+    3.36
+   ],
+   "deckcraft-cli": [
+    1.28,
+    1.28
+   ],
+   "effectcraft-cli": [
+    1.29,
+    1.28
+   ],
+   "cadcraft-cli": [
+    1.29,
+    3.35
+   ],
+   "figcraft-cli": [
+    1.3,
+    3.36
+   ],
+   "texturecraft-cli": [
+    1.3,
+    3.37
+   ],
+   "materialcraft-cli": [
+    1.29,
+    3.35
+   ],
+   "loopcraft-cli": [
+    1.29,
+    3.35
+   ],
+   "stencilcraft-cli": [
+    1.29,
+    1.28
+   ],
+   "boxcraft-cli": [
+    3.41,
+    3.41
+   ],
+   "craft-anything-cli": [
+    3.4,
+    3.38
+   ]
+  }
+ }
+}
