@@ -2,7 +2,7 @@
 import json, os, random, re, shutil, statistics, subprocess, sys, time
 from collections import Counter
 from pathlib import Path
-from talk import Talk, words
+from talk import wake
 WORK, OUT, CACHE = (Path(os.environ.get(k, v)) for k, v in (("WORK", "/work"), ("OUT", "/out"), ("CACHE", "/cache")))
 import tree as T
 names = sys.argv[1:] or T.ORDER; apps = [f"{n}-cli" for n in names]; answer = {}
@@ -78,7 +78,7 @@ def together(folder, single):
         shutil.copy2(CACHE / "x" / folder / a, spot / a) if single else os.link(spot / "chimera", spot / a)
     os.sync()                                                                # пока копия не записана на диск, её страницы числятся изменёнными
     for n, a in zip(names, apps):
-        t = Talk([spot / a, *words(n)], {"PATH": os.environ["PATH"], "HOME": str(home), "LANG": "C.UTF-8"}, home); talks.append((a, t)); quiet += [] if t.hello else [a]
+        t, _ = wake(spot / a, n, {"PATH": os.environ["PATH"], "HOME": str(home), "LANG": "C.UTF-8"}, home); talks.append((a, t)); quiet += [] if t.hello else [a]
     time.sleep(3); each = {}
     for a, t in talks:
         if t.alive():

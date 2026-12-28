@@ -1,12 +1,22 @@
 """ONION-10: разговор с программой в режиме для агентов (MCP: строки JSON через стандартный ввод и вывод). Общее для осмотра, судьи и замера памяти."""
 import json, os, queue, signal, subprocess, threading, time
-HEADLESS = "photocraft vectorcraft filmcraft wordcraft gridcraft soundcraft lightcraft deckcraft effectcraft cadcraft".split()
-def words(name): return ["mcp", *(["--headless"] if name in HEADLESS else [])]
+from pathlib import Path
+FOUND = Path(__file__).resolve().parent / "words.json"                       # слова запуска, найденные осмотром отдельных программ (look.py)
+ROOTS = (["--automation-read-root", "{r}", "--automation-write-root", "{r}"], ["--read-root", "{r}", "--write-root", "{r}"], [])
+WAYS = [["mcp", *head, *roots] for head in (["--headless"], []) for roots in ROOTS]
+def wake(app, name, env, root, wait=60):
+    """Разговор с программой: слова запуска — найденные раньше, иначе первые подошедшие. Ответ: разговор и слова с {r} вместо папки, где ей можно читать и писать."""
+    known = json.loads(FOUND.read_text()) if FOUND.exists() else {}
+    for way in [known[name]] if name in known else WAYS:
+        t = Talk([app, *(w.replace("{r}", str(root)) for w in way)], env, root, wait)
+        if t.hello: return t, way
+        t.close()
+    return t, None
 
 class Talk:
     """Один разговор. ask возвращает ответ целиком, None — программа не ответила вовремя или закончилась."""
     def __init__(self, cmd, env=None, cwd=None, wait=60):
-        self.p = subprocess.Popen([str(c) for c in cmd], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env, cwd=cwd, start_new_session=True); self.q, self.n = queue.Queue(), 0
+        self.p = subprocess.Popen([str(c) for c in cmd], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env, cwd=cwd, start_new_session=True); self.q, self.n, self.raw = queue.Queue(), 0, ""
         threading.Thread(target=self.read, daemon=True).start(); self.hello = self.ask("initialize", {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "neu", "version": "1"}}, wait)
         if self.hello: self.send({"jsonrpc": "2.0", "method": "notifications/initialized"})
     def read(self):
@@ -24,7 +34,7 @@ class Talk:
             try: m = json.loads(line)
             except ValueError: continue
             if "method" in m and "id" in m: self.send({"jsonrpc": "2.0", "id": m["id"], "error": {"code": -32601, "message": "no"}}); continue    # просьбы самой программы: отказ
-            if m.get("id") == self.n: return m
+            if m.get("id") == self.n: self.raw = json.dumps(m["result"], ensure_ascii=False) if "result" in m else json.dumps(m.get("error"), ensure_ascii=False); return m      # ответ без номера; порядок ключей — как у программы
         return None
     def tools(self):
         found, cursor = [], None
