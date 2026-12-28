@@ -1,0 +1,14 @@
+{
+ "приостановок": 0,
+ "меньше всего свободно, ГБ": 7.03,
+ "самые тяжёлые пакеты, ГБ": {
+  "vectorcraft_engine": 7.6,
+  "acadrust": 2.2,
+  "vectorcraft_doc": 1.9,
+  "vectorcraft_eps": 1.8,
+  "vectorcraft_tools": 1.4,
+  "vectorcraft_effects": 1.3,
+  "vectorcraft_pdf": 1.2
+ },
+ "ждали": {}
+}

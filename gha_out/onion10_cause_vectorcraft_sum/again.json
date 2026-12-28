@@ -1,0 +1,217 @@
+{
+ "программа": "vectorcraft",
+ "раз": 3,
+ "всегда иначе, чем у Р": {
+  "причина": [
+   "рисунок: команда 2",
+   "рисунок: папка/in.ai"
+  ]
+ },
+ "у самой Р непостоянны": [],
+ "только порядок ключей": [
+  "команды 11: command_run {\"id\": \"type.retype\"}",
+  "команды 15: command_run {\"id\": \"text.fontList\"}",
+  "команды 21: command_run {\"id\": \"prefs.set\"}",
+  "команды 29: command_run {\"id\": \"addon.cleanup.replaceFonts\"}",
+  "команды 31: command_run {\"id\": \"addon.type.fontSheet\"}"
+ ],
+ "только сжатие": [],
+ "вопросы": {
+  "команды 11: command_run {\"id\": \"type.retype\"}": {
+   "Р": [
+    [
+     3,
+     "{\"content\": [{\"text\": \"command_run: Retype: no selected shape matches a glyph of an available font (1 checked)\", \"type\": \"text\"}], \"isError\": true}"
+    ]
+   ],
+   "причина": [
+    [
+     3,
+     "{\"content\": [{\"text\": \"command_run: Retype: no selected shape matches a glyph of an available font (1 checked)\", \"type\": \"text\"}], \"isError\": true}"
+    ]
+   ]
+  },
+  "команды 15: command_run {\"id\": \"text.fontList\"}": {
+   "Р": [
+    [
+     3,
+     "{\"content\": [{\"text\": \"{\\n  \\\"families\\\": [\\n    \\\"DejaVu Sans\\\",\\n    \\\"DejaVu Sans Mono\\\",\\n    \\\"DejaVu Serif\\\",\\n    \\\"Inter\\\",\\n    \\\"JetBrains Mono\\\",\\n    \\\"Source Sans 3\\\",\\n    \\\"Source Serif 4\\\"\\n  ]\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ]
+   ],
+   "причина": [
+    [
+     3,
+     "{\"content\": [{\"text\": \"{\\n  \\\"families\\\": [\\n    \\\"DejaVu Sans\\\",\\n    \\\"DejaVu Sans Mono\\\",\\n    \\\"DejaVu Serif\\\",\\n    \\\"Inter\\\",\\n    \\\"JetBrains Mono\\\",\\n    \\\"Source Sans 3\\\",\\n    \\\"Source Serif 4\\\"\\n  ]\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ]
+   ]
+  },
+  "команды 21: command_run {\"id\": \"prefs.set\"}": {
+   "Р": [
+    [
+     3,
+     "{\"content\": [{\"text\": \"command_run: invalid parameters for `prefs.set`: give {key, value} or {values}\", \"type\": \"text\"}], \"isError\": true}"
+    ]
+   ],
+   "причина": [
+    [
+     3,
+     "{\"content\": [{\"text\": \"command_run: invalid parameters for `prefs.set`: give {key, value} or {values}\", \"type\": \"text\"}], \"isError\": true}"
+    ]
+   ]
+  },
+  "команды 29: command_run {\"id\": \"addon.cleanup.replaceFonts\"}": {
+   "Р": [
+    [
+     3,
+     "{\"content\": [{\"text\": \"command_run: No fonts are missing\", \"type\": \"text\"}], \"isError\": true}"
+    ]
+   ],
+   "причина": [
+    [
+     3,
+     "{\"content\": [{\"text\": \"command_run: No fonts are missing\", \"type\": \"text\"}], \"isError\": true}"
+    ]
+   ]
+  },
+  "команды 31: command_run {\"id\": \"addon.type.fontSheet\"}": {
+   "Р": [
+    [
+     3,
+     "{\"content\": [{\"text\": \"{\\n  \\\"artboards\\\": [\\n    1\\n  ],\\n  \\\"count\\\": 7,\\n  \\\"fallback\\\": [],\\n  \\\"id\\\": 13,\\n  \\\"skipped\\\": []\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ]
+   ],
+   "причина": [
+    [
+     3,
+     "{\"content\": [{\"text\": \"{\\n  \\\"artboards\\\": [\\n    1\\n  ],\\n  \\\"count\\\": 7,\\n  \\\"fallback\\\": [],\\n  \\\"id\\\": 13,\\n  \\\"skipped\\\": []\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ]
+   ]
+  },
+  "рисунок: команда 1": {
+   "Р": [
+    [
+     3,
+     "код 0\n{\"command\":\"file.new\",\"result\":{\"index\":0,\"previewMode\":\"default\"},\"step\":\"cmd\"}\n{\"command\":\"text.create\",\"result\":{\"bounds\":{\"height\":39.78,\"width\":96.57,\"x\":10.0,\"y\":30.0},\"id\":2},\"step\":\"cmd\"}\n{\"command\":\"shape.rectangle\",\"result\":{\"id\":3},\"step\":\"cmd\"}\n{\"result\":{\"bytes\":60949,\"format\":\"vectorcraft\",\"path\":\"/tmp/spot/room/own.vectorcraft\",\"warnings\":[]},\"step\":\"export\"}\n{\"result\":{\"bytes\":10151,\"format\":\"pdf\",\"path\":\"/tmp/spot/room/own.pdf\",\"warnings\":[]},\"step\":\"export\"}\n{\"result\":{\"bytes\":562,\"format\":\"svg\",\"path\":\"/tmp/spot/room/own.svg\",\"warnings\":[]},\"step\":\"export\"}\n\n---\n"
+    ]
+   ],
+   "причина": [
+    [
+     3,
+     "код 0\n{\"command\":\"file.new\",\"result\":{\"index\":0,\"previewMode\":\"default\"},\"step\":\"cmd\"}\n{\"command\":\"text.create\",\"result\":{\"bounds\":{\"height\":39.78,\"width\":96.57,\"x\":10.0,\"y\":30.0},\"id\":2},\"step\":\"cmd\"}\n{\"command\":\"shape.rectangle\",\"result\":{\"id\":3},\"step\":\"cmd\"}\n{\"result\":{\"bytes\":60949,\"format\":\"vectorcraft\",\"path\":\"/tmp/spot/room/own.vectorcraft\",\"warnings\":[]},\"step\":\"export\"}\n{\"result\":{\"bytes\":10151,\"format\":\"pdf\",\"path\":\"/tmp/spot/room/own.pdf\",\"warnings\":[]},\"step\":\"export\"}\n{\"result\":{\"bytes\":562,\"format\":\"svg\",\"path\":\"/tmp/spot/room/own.svg\",\"warnings\":[]},\"step\":\"export\"}\n\n---\n"
+    ]
+   ]
+  },
+  "рисунок: команда 2": {
+   "Р": [
+    [
+     3,
+     "код 0\n{\"bytes\":16847,\"format\":\"ai\",\"path\":\"/tmp/spot/room/in.ai\",\"warnings\":[]}\n\n---\n"
+    ]
+   ],
+   "причина": [
+    [
+     3,
+     "код 0\n{\"bytes\":16851,\"format\":\"ai\",\"path\":\"/tmp/spot/room/in.ai\",\"warnings\":[]}\n\n---\n"
+    ]
+   ]
+  },
+  "рисунок: команда 3": {
+   "Р": [
+    [
+     3,
+     "код 0\n{\"bytes\":8290,\"format\":\"pdf\",\"path\":\"/tmp/spot/room/in.pdf\",\"warnings\":[]}\n\n---\n"
+    ]
+   ],
+   "причина": [
+    [
+     3,
+     "код 0\n{\"bytes\":8290,\"format\":\"pdf\",\"path\":\"/tmp/spot/room/in.pdf\",\"warnings\":[]}\n\n---\n"
+    ]
+   ]
+  },
+  "рисунок: команда 4": {
+   "Р": [
+    [
+     3,
+     "код 0\n{\"bytes\":36621,\"format\":\"eps\",\"path\":\"/tmp/spot/room/in.eps\",\"warnings\":[\"transparency is flattened into opaque art and images (EPS has none): see the flattener preset\"]}\n\n---\n"
+    ]
+   ],
+   "причина": [
+    [
+     3,
+     "код 0\n{\"bytes\":36621,\"format\":\"eps\",\"path\":\"/tmp/spot/room/in.eps\",\"warnings\":[\"transparency is flattened into opaque art and images (EPS has none): see the flattener preset\"]}\n\n---\n"
+    ]
+   ]
+  },
+  "рисунок: команда 5": {
+   "Р": [
+    [
+     3,
+     "код 0\n{\"bytes\":21696,\"format\":\"psd\",\"path\":\"/tmp/spot/room/in.psd\",\"warnings\":[]}\n\n---\n"
+    ]
+   ],
+   "причина": [
+    [
+     3,
+     "код 0\n{\"bytes\":21696,\"format\":\"psd\",\"path\":\"/tmp/spot/room/in.psd\",\"warnings\":[]}\n\n---\n"
+    ]
+   ]
+  },
+  "рисунок: команда 6": {
+   "Р": [
+    [
+     3,
+     "код 0\n{\"bytes\":23538,\"format\":\"dxf\",\"path\":\"/tmp/spot/room/in.dxf\",\"warnings\":[]}\n\n---\n"
+    ]
+   ],
+   "причина": [
+    [
+     3,
+     "код 0\n{\"bytes\":23538,\"format\":\"dxf\",\"path\":\"/tmp/spot/room/in.dxf\",\"warnings\":[]}\n\n---\n"
+    ]
+   ]
+  },
+  "рисунок: команда 7": {
+   "Р": [
+    [
+     3,
+     "код 0\n{\"bytes\":4744,\"format\":\"png\",\"path\":\"/tmp/spot/room/in.png\",\"warnings\":[]}\n\n---\n"
+    ]
+   ],
+   "причина": [
+    [
+     3,
+     "код 0\n{\"bytes\":4744,\"format\":\"png\",\"path\":\"/tmp/spot/room/in.png\",\"warnings\":[]}\n\n---\n"
+    ]
+   ]
+  },
+  "рисунок: команда 8": {
+   "Р": [
+    [
+     3,
+     "код 0\n{\n  \"artboards\": [\n    {\n      \"name\": \"Artboard 1\",\n      \"rect\": [\n        0.0,\n        0.0,\n        200.0,\n        160.0\n      ]\n    }\n  ],\n  \"file\": \"/tmp/spot/room/in.ai\",\n  \"fonts\": [\n    {\n      \"family\": \"Source Sans 3\",\n      \"missing\": false,\n      \"missingGlyphs\": 0,\n      \"objects\": 1,\n      \"resolved\": {\n        \"family\": \"Source Sans 3\",\n        \"style\": \"Regular\"\n      },\n      \"runs\": 1,\n      \"status\": \"exact\",\n      \"style\": \"Regular\"\n    }\n  ],\n  \"info\": {\n    \"artboards\": 1,\n    \"author\": \"\",\n    \"authorTitle\": \"\",\n    \"colorMode\": \"rgb\",\n    \"copyrightNotice\": \"\",\n    \"copyrightStatus\": \"unknown\",\n    \"copyrightUrl\": \"\",\n    \"created\": null,\n    \"description\": \"\",\n    \"keywords\": [],\n    \"modified\": null,\n    \"objects\": 5,\n    \"rating\": 0,\n    \"title\": \"in.svg\",\n    \"units\": \"Pixels\"\n  },\n  \"kinds\": {\n    \"Layer\": 1,\n    \"Path\": 3,\n    \"Type\": 1\n  },\n  \"warnings\": []\n}\n\n---\n"
+    ]
+   ],
+   "причина": [
+    [
+     3,
+     "код 0\n{\n  \"artboards\": [\n    {\n      \"name\": \"Artboard 1\",\n      \"rect\": [\n        0.0,\n        0.0,\n        200.0,\n        160.0\n      ]\n    }\n  ],\n  \"file\": \"/tmp/spot/room/in.ai\",\n  \"fonts\": [\n    {\n      \"family\": \"Source Sans 3\",\n      \"missing\": false,\n      \"missingGlyphs\": 0,\n      \"objects\": 1,\n      \"resolved\": {\n        \"family\": \"Source Sans 3\",\n        \"style\": \"Regular\"\n      },\n      \"runs\": 1,\n      \"status\": \"exact\",\n      \"style\": \"Regular\"\n    }\n  ],\n  \"info\": {\n    \"artboards\": 1,\n    \"author\": \"\",\n    \"authorTitle\": \"\",\n    \"colorMode\": \"rgb\",\n    \"copyrightNotice\": \"\",\n    \"copyrightStatus\": \"unknown\",\n    \"copyrightUrl\": \"\",\n    \"created\": null,\n    \"description\": \"\",\n    \"keywords\": [],\n    \"modified\": null,\n    \"objects\": 5,\n    \"rating\": 0,\n    \"title\": \"in.svg\",\n    \"units\": \"Pixels\"\n  },\n  \"kinds\": {\n    \"Layer\": 1,\n    \"Path\": 3,\n    \"Type\": 1\n  },\n  \"warnings\": []\n}\n\n---\n"
+    ]
+   ]
+  },
+  "рисунок: папка/in.ai": {
+   "Р": [
+    [
+     3,
+     "16847 5ba5947dd113d126 · внутри a1a5209ddbca36fa"
+    ]
+   ],
+   "причина": [
+    [
+     3,
+     "16851 46ab366d28235948 · внутри 7d96238d15407b3f"
+    ]
+   ]
+  }
+ }
+}
