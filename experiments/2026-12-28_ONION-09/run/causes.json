@@ -116,12 +116,12 @@
     "floating"
    ],
    "plugin_drag::a_plugin_dropped_on_a_midi_track_is_refused_not_announced_as_inserted": [
-    "клавиатура",
-    "floating"
+    null,
+    null
    ],
    "plugin_manager::a_narrow_window_still_reaches_the_last_columns": [
-    "клавиатура",
-    "floating"
+    null,
+    null
    ],
    "plugin_preset_file::an_open_name_menu_has_the_keys_and_wants_a_name": [
     "клавиатура",
@@ -303,6 +303,12 @@
      "output_templates::hovering_a_channel_swatch_shows_the_file_its_output_writes"
     ]
    ]
+  }
+ },
+ "отвергнуто опытом": {
+  "soundcraft": {
+   "plugin_drag::a_plugin_dropped_on_a_midi_track_is_refused_not_announced_as_inserted": "floating",
+   "plugin_manager::a_narrow_window_still_reaches_the_last_columns": "floating"
   }
  }
 }
