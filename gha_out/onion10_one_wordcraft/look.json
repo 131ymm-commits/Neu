@@ -1,0 +1,37 @@
+{
+ "--version": [
+  0,
+  "wordcraft-cli 0.22.0"
+ ],
+ "подкоманды": [
+  "commands",
+  "convert",
+  "info",
+  "inspect",
+  "mcp",
+  "parity",
+  "render",
+  "run",
+  "text",
+  "validate",
+  "zotero"
+ ],
+ "разговор": {
+  "слова": [
+   "mcp",
+   "--headless",
+   "--automation-read-root",
+   "{r}",
+   "--automation-write-root",
+   "{r}"
+  ],
+  "ответила": true,
+  "о себе": {
+   "name": "wordcraft",
+   "title": "WordCraft",
+   "version": "0.22.0",
+   "websiteUrl": "https://getartcraft.com/apps/wordcraft"
+  }
+ },
+ "инструментов": 19
+}

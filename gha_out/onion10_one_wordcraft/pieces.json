@@ -1,0 +1,1241 @@
+{
+"accesskit 0.25.1": [],
+"adler2 2.0.1": [],
+"aes 0.9.4": [],
+"aho-corasick 1.1.5": [
+"perf-literal",
+"std"
+],
+"alloc-no-stdlib 2.0.4": [],
+"alloc-no-stdlib 3.0.0": [],
+"alloc-stdlib 0.2.4": [],
+"alloc-stdlib 0.3.0": [],
+"ambient-authority 0.0.2": [],
+"anstream 1.0.0": [
+"auto",
+"default",
+"wincon"
+],
+"anstyle 1.0.14": [
+"default",
+"std"
+],
+"anstyle-parse 1.0.0": [
+"default",
+"utf8"
+],
+"anstyle-query 1.1.5": [],
+"arrayref 0.3.9": [],
+"arrayvec 0.7.8": [],
+"autocfg 1.5.1": [],
+"base64 0.22.1": [
+"alloc",
+"default",
+"std"
+],
+"base64 0.23.1": [
+"alloc",
+"default",
+"simd-unsafe",
+"std"
+],
+"base64ct 1.8.3": [
+"alloc"
+],
+"bit_field 0.10.4": [],
+"bitflags 1.3.2": [
+"default"
+],
+"bitflags 2.13.2": [
+"std"
+],
+"block-buffer 0.10.4": [],
+"block-buffer 0.12.1": [],
+"brotli 9.1.3": [
+"alloc-stdlib",
+"std"
+],
+"brotli-decompressor 5.0.3": [
+"alloc-stdlib",
+"default",
+"std"
+],
+"brotli-decompressor 6.3.1": [
+"alloc-stdlib",
+"std"
+],
+"bumpalo 3.20.3": [
+"default"
+],
+"bytemuck 1.25.2": [
+"bytemuck_derive",
+"derive",
+"extern_crate_alloc",
+"min_const_generics"
+],
+"bytemuck_derive 1.12.1": [],
+"byteorder-lite 0.1.0": [
+"default",
+"std"
+],
+"bytes 1.12.1": [
+"default",
+"std"
+],
+"calendrical_calculations 0.2.4": [],
+"cap-primitives 4.0.3": [],
+"cc 1.6.0": [],
+"cfg-if 1.0.5": [],
+"chardetng 1.0.0": [],
+"chrono 0.4.45": [
+"alloc",
+"clock",
+"iana-time-zone",
+"now",
+"std",
+"winapi",
+"windows-link"
+],
+"cipher 0.5.2": [],
+"clap 4.6.7": [
+"color",
+"default",
+"derive",
+"env",
+"error-context",
+"help",
+"std",
+"suggestions",
+"usage"
+],
+"clap_builder 4.6.7": [
+"color",
+"env",
+"error-context",
+"help",
+"std",
+"suggestions",
+"usage"
+],
+"clap_derive 4.6.7": [
+"default"
+],
+"clap_lex 1.1.2": [],
+"cmov 0.5.4": [],
+"cobs 0.3.0": [],
+"color 0.3.3": [
+"bytemuck",
+"std"
+],
+"color_quant 1.1.0": [],
+"colorchoice 1.0.5": [],
+"const-oid 0.10.3": [
+"db"
+],
+"constant_time_eq 0.6.2": [
+"default",
+"std"
+],
+"core_detect 1.0.0": [
+"default"
+],
+"core_maths 0.1.1": [],
+"cpubits 0.1.1": [],
+"cpufeatures 0.2.17": [],
+"cpufeatures 0.3.1": [],
+"craft 0.1.0": [
+"automation",
+"automation-agents",
+"control",
+"keymap",
+"settings"
+],
+"craft-ai-agents 0.1.0": [],
+"craft-atomic 0.1.0": [],
+"craft-automation 0.1.0": [
+"agents",
+"default"
+],
+"craft-behavior 0.1.0": [],
+"craft-cfb 0.1.0": [],
+"craft-cms 0.1.0": [],
+"craft-codepage 0.1.0": [],
+"craft-color 0.1.0": [],
+"craft-color-transform 0.1.0": [],
+"craft-control 0.1.0": [
+"agents",
+"default"
+],
+"craft-control-protocol 0.1.0": [],
+"craft-dds 0.1.0": [
+"default",
+"parallel"
+],
+"craft-doc-binary 0.1.0": [],
+"craft-docpath 0.1.0": [],
+"craft-docx 0.1.0": [],
+"craft-drawingml 0.1.0": [],
+"craft-flags 0.1.0": [],
+"craft-flow 0.1.0": [],
+"craft-font-catalog 0.1.0": [
+"default",
+"system"
+],
+"craft-font-cmap 0.1.0": [],
+"craft-font-info 0.1.0": [],
+"craft-font-instructions 0.1.0": [],
+"craft-font-os-fontconfig 0.1.0": [],
+"craft-font-os-windows 0.1.0": [],
+"craft-font-store 0.1.0": [
+"default"
+],
+"craft-host 0.1.0": [],
+"craft-html 0.1.0": [
+"flow"
+],
+"craft-i18n 0.1.0": [],
+"craft-image-codecs 0.1.0": [
+"dds",
+"default",
+"dicom",
+"dpx",
+"exr",
+"fits",
+"iff",
+"jp2",
+"jpegls",
+"jxl-encode",
+"pnm",
+"tga",
+"tiff",
+"webp",
+"xpm"
+],
+"craft-jpeg 0.1.0": [
+"default"
+],
+"craft-jsonrpc 0.1.0": [],
+"craft-keymap 0.1.0": [],
+"craft-latex 0.1.0": [],
+"craft-markdown 0.1.0": [],
+"craft-math 0.1.0": [],
+"craft-mcp-server 0.1.0": [],
+"craft-metadata 0.1.0": [],
+"craft-metafile 0.1.0": [],
+"craft-mime 0.1.0": [
+"detect"
+],
+"craft-odf 0.1.0": [
+"text"
+],
+"craft-ods 0.1.0": [],
+"craft-offcrypto 0.1.0": [],
+"craft-opc 0.1.0": [],
+"craft-pdf 0.1.0": [
+"write"
+],
+"craft-platform 0.1.0": [
+"default",
+"watch-events"
+],
+"craft-proof 0.1.0": [],
+"craft-rtf 0.1.0": [
+"doc"
+],
+"craft-settings 0.1.0": [],
+"craft-sheet 0.1.0": [],
+"craft-skrifa 0.47.0": [
+"std"
+],
+"craft-ssip 0.1.0": [],
+"craft-theme 0.1.0": [],
+"craft-tiff 0.1.0": [
+"plain-rgba16"
+],
+"craft-tracked 0.1.0": [],
+"craft-ui-macros 0.1.0": [],
+"craft-wordmodel 0.1.0": [],
+"craft-xls 0.1.0": [],
+"craft-xlsx 0.1.0": [],
+"craft-xml 0.1.0": [],
+"craft-zip 0.1.0": [
+"test-support"
+],
+"crc32fast 1.5.2": [
+"default",
+"std"
+],
+"crossbeam-channel 0.5.17": [
+"default",
+"std"
+],
+"crossbeam-deque 0.8.8": [
+"default",
+"std"
+],
+"crossbeam-epoch 0.9.21": [
+"alloc",
+"std"
+],
+"crossbeam-utils 0.8.23": [
+"default",
+"std"
+],
+"crypto-common 0.1.7": [
+"std"
+],
+"crypto-common 0.2.2": [],
+"ctutils 0.4.8": [],
+"der 0.8.3": [
+"alloc",
+"oid",
+"pem",
+"zeroize"
+],
+"digest 0.10.7": [
+"alloc",
+"block-buffer",
+"core-api",
+"default",
+"mac",
+"std",
+"subtle"
+],
+"digest 0.11.3": [
+"alloc",
+"block-api",
+"default",
+"mac",
+"oid"
+],
+"dirs 7.0.0": [],
+"dirs-sys 0.5.0": [],
+"displaydoc 0.2.7": [],
+"dlib 0.5.3": [],
+"ecolor 0.37.0": [],
+"either 1.19.0": [],
+"emath 0.37.0": [],
+"encoding_rs 0.8.42": [
+"alloc",
+"default"
+],
+"equivalent 1.0.2": [],
+"euclid 0.22.14": [],
+"exr 1.74.3": [
+"rayon"
+],
+"fax 0.2.7": [],
+"fdeflate 0.3.7": [],
+"fearless_simd 0.4.1": [
+"default",
+"std"
+],
+"filetime 0.2.29": [],
+"find-msvc-tools 0.1.14": [],
+"fixed_decimal 0.7.3": [],
+"flate2 1.1.10": [
+"any_impl",
+"any_zlib",
+"default",
+"miniz_oxide",
+"runtime_detection",
+"rust_backend",
+"zlib-rs"
+],
+"float-cmp 0.9.0": [
+"default",
+"num-traits",
+"ratio"
+],
+"foldhash 0.2.0": [
+"std"
+],
+"font-types 0.11.3": [
+"bytemuck",
+"std"
+],
+"font-types 0.12.7": [
+"bytemuck",
+"std"
+],
+"fontique 0.11.1": [
+"fontconfig-dlopen",
+"std",
+"system"
+],
+"form_urlencoded 1.2.3": [
+"alloc",
+"std"
+],
+"fs-set-times 0.20.3": [],
+"generic-array 0.14.7": [
+"more_lengths"
+],
+"getrandom 0.2.17": [],
+"getrandom 0.3.4": [],
+"getrandom 0.4.3": [],
+"gif 0.14.2": [
+"color_quant",
+"default",
+"raii_no_panic",
+"std"
+],
+"glifo 0.3.0": [
+"png",
+"std"
+],
+"guillotiere 0.7.0": [],
+"half 2.7.1": [
+"alloc",
+"default",
+"std"
+],
+"harfrust 0.13.3": [
+"default",
+"std"
+],
+"harfrust 0.15.0": [
+"default",
+"std"
+],
+"hashbrown 0.17.1": [
+"default-hasher",
+"raw-entry"
+],
+"hayro-jpeg2000 0.3.5": [
+"fearless_simd",
+"simd",
+"std"
+],
+"heck 0.5.0": [],
+"hmac 0.12.1": [],
+"hmac 0.13.0": [],
+"http 1.5.0": [
+"std"
+],
+"httparse 1.10.1": [],
+"hybrid-array 0.4.15": [
+"extra-sizes"
+],
+"iana-time-zone 0.1.65": [
+"fallback"
+],
+"icu_calendar 2.3.0": [
+"serde"
+],
+"icu_collections 2.3.0": [],
+"icu_datetime 2.3.0": [
+"serde"
+],
+"icu_decimal 2.3.0": [
+"alloc",
+"serde"
+],
+"icu_locale_core 2.3.0": [
+"alloc",
+"serde",
+"zerovec"
+],
+"icu_locale_fallback 2.3.0": [
+"compiled_data"
+],
+"icu_locale_fallback_data 2.3.0": [],
+"icu_normalizer 2.3.0": [
+"compiled_data",
+"default",
+"utf16_iter",
+"utf8_iter"
+],
+"icu_normalizer_data 2.3.0": [],
+"icu_pattern 0.5.1": [
+"alloc",
+"serde",
+"zerovec"
+],
+"icu_plurals 2.3.0": [
+"serde"
+],
+"icu_properties 2.3.0": [
+"compiled_data",
+"default"
+],
+"icu_properties_data 2.3.0": [],
+"icu_provider 2.3.1": [
+"alloc",
+"baked",
+"deserialize_postcard_1",
+"serde",
+"sync"
+],
+"icu_provider_adapters 2.3.0": [],
+"icu_provider_blob 2.3.0": [
+"alloc"
+],
+"icu_time 2.3.0": [
+"alloc",
+"serde"
+],
+"idna 1.1.0": [
+"alloc",
+"compiled_data",
+"std"
+],
+"idna_adapter 1.2.2": [
+"compiled_data"
+],
+"image 0.25.10": [
+"bmp",
+"gif",
+"hdr",
+"ico",
+"jpeg",
+"png",
+"qoi",
+"tga",
+"tiff",
+"webp"
+],
+"image-webp 0.2.4": [],
+"imagesize 0.14.0": [
+"aesprite",
+"bmp",
+"dds",
+"default",
+"exr",
+"farbfeld",
+"gif",
+"hdr",
+"heif",
+"ico",
+"ilbm",
+"jpeg",
+"jxl",
+"ktx2",
+"mod",
+"png",
+"pnm",
+"psd",
+"qoi",
+"tga",
+"tiff",
+"vtf",
+"webp"
+],
+"indexmap 2.14.2": [
+"default",
+"std"
+],
+"inotify 0.11.5": [],
+"inotify-sys 0.1.8": [],
+"inout 0.2.6": [],
+"io-extras 0.19.0": [
+"default"
+],
+"io-lifetimes 2.0.4": [],
+"io-lifetimes 3.0.1": [
+"default"
+],
+"ipnet 2.12.2": [
+"default",
+"std"
+],
+"is_terminal_polyfill 1.70.2": [
+"default"
+],
+"itoa 1.0.18": [],
+"jiff 1.1.1": [
+"alloc",
+"std",
+"tzdb-zoneinfo"
+],
+"jiff-core 1.1.1": [
+"alloc",
+"std"
+],
+"jpeg-encoder 0.7.1": [
+"default",
+"std"
+],
+"keccak 0.2.2": [],
+"krilla 0.8.2": [
+"raster-images"
+],
+"kurbo 0.13.1": [
+"default",
+"serde",
+"std"
+],
+"lebe 0.5.3": [],
+"libc 0.2.191": [
+"default",
+"std"
+],
+"libloading 0.8.9": [],
+"libm 0.2.16": [
+"arch",
+"default"
+],
+"linebender_resource_handle 0.1.1": [
+"std"
+],
+"linux-raw-sys 0.12.1": [
+"auxvec",
+"elf",
+"errno",
+"general",
+"ioctl",
+"no_std",
+"prctl"
+],
+"litemap 0.8.3": [
+"alloc",
+"serde"
+],
+"log 0.4.34": [],
+"maybe-owned 0.3.4": [],
+"md-5 0.10.6": [],
+"md4 0.11.0": [
+"alloc",
+"default",
+"oid"
+],
+"memchr 2.8.3": [
+"alloc",
+"default",
+"std"
+],
+"memmap2 0.9.12": [],
+"miniz_oxide 0.8.9": [
+"default",
+"simd",
+"simd-adler32",
+"with-alloc"
+],
+"miniz_oxide 0.9.1": [
+"default",
+"simd",
+"simd-adler32",
+"with-alloc"
+],
+"mio 1.2.4": [
+"default",
+"log",
+"os-ext",
+"os-poll"
+],
+"moxcms 0.8.1": [
+"avx",
+"avx_luts",
+"avx_shaper_fixed_point_paths",
+"avx_shaper_paths",
+"default",
+"lut",
+"neon",
+"neon_luts",
+"neon_shaper_fixed_point_paths",
+"neon_shaper_paths",
+"sse",
+"sse_luts",
+"sse_shaper_fixed_point_paths",
+"sse_shaper_paths"
+],
+"multiversion 0.8.1": [
+"default",
+"std"
+],
+"multiversion-macros 0.8.1": [
+"std"
+],
+"multiversion_no_op 1.0.0": [],
+"notify 9.0.0": [
+"default",
+"macos_fsevent",
+"objc2-core-foundation",
+"objc2-core-services"
+],
+"notify-types 2.3.1": [],
+"num-traits 0.2.19": [
+"default",
+"std"
+],
+"once_cell 1.21.4": [
+"alloc",
+"default",
+"race",
+"std"
+],
+"option-ext 0.2.0": [],
+"ordered-channel 1.2.0": [
+"crossbeam-channel"
+],
+"parlance 0.1.1": [
+"std"
+],
+"pdf-writer 0.15.0": [],
+"pem-rfc7468 1.0.0": [
+"alloc"
+],
+"peniko 0.6.1": [
+"bytemuck",
+"std"
+],
+"percent-encoding 2.3.2": [
+"alloc",
+"default",
+"std"
+],
+"pkcs8 0.11.0": [
+"alloc",
+"pem"
+],
+"pkg-config 0.3.34": [],
+"png 0.17.16": [],
+"png 0.18.1": [],
+"polycool 0.4.0": [
+"std"
+],
+"postcard 1.1.3": [
+"alloc"
+],
+"potential_utf 0.1.6": [
+"alloc",
+"serde",
+"writeable",
+"zerovec"
+],
+"proc-macro-crate 3.5.0": [],
+"proc-macro2 1.0.107": [
+"default",
+"proc-macro",
+"span-locations"
+],
+"pxfm 0.1.30": [],
+"qoi 0.4.1": [
+"default",
+"std"
+],
+"quick-error 2.0.1": [],
+"quick-xml 0.41.0": [
+"default"
+],
+"quote 1.0.47": [
+"default",
+"proc-macro"
+],
+"rand_core 0.10.1": [],
+"rayon 1.12.0": [],
+"rayon-core 1.13.0": [],
+"read-fonts 0.39.2": [
+"default",
+"std"
+],
+"read-fonts 0.41.0": [
+"std"
+],
+"read-fonts 0.43.3": [
+"experimental_font_api",
+"std"
+],
+"read-fonts 0.44.0": [
+"std"
+],
+"read-fonts 0.46.0": [
+"std"
+],
+"regex 1.13.1": [
+"perf",
+"perf-backtrack",
+"perf-cache",
+"perf-dfa",
+"perf-inline",
+"perf-literal",
+"perf-onepass",
+"std",
+"unicode",
+"unicode-age",
+"unicode-bool",
+"unicode-case",
+"unicode-gencat",
+"unicode-perl",
+"unicode-script",
+"unicode-segment"
+],
+"regex-automata 0.4.18": [
+"alloc",
+"dfa-onepass",
+"hybrid",
+"meta",
+"nfa-backtrack",
+"nfa-pikevm",
+"nfa-thompson",
+"perf-inline",
+"perf-literal",
+"perf-literal-multisubstring",
+"perf-literal-substring",
+"std",
+"syntax",
+"unicode",
+"unicode-age",
+"unicode-bool",
+"unicode-case",
+"unicode-gencat",
+"unicode-perl",
+"unicode-script",
+"unicode-segment",
+"unicode-word-boundary"
+],
+"regex-syntax 0.8.11": [
+"std",
+"unicode",
+"unicode-age",
+"unicode-bool",
+"unicode-case",
+"unicode-gencat",
+"unicode-perl",
+"unicode-script",
+"unicode-segment"
+],
+"ring 0.17.14": [
+"alloc",
+"default",
+"dev_urandom_fallback"
+],
+"roxmltree 0.21.2": [
+"default",
+"positions",
+"std"
+],
+"rustc-hash 2.1.3": [
+"default",
+"std"
+],
+"rustix 1.1.6": [
+"alloc",
+"default",
+"fs",
+"process",
+"std",
+"termios",
+"time"
+],
+"rustix-linux-procfs 0.1.1": [
+"default",
+"std"
+],
+"rustls 0.23.46": [
+"log",
+"logging",
+"ring",
+"std",
+"tls12"
+],
+"rustls-pki-types 1.15.1": [
+"alloc",
+"default",
+"std"
+],
+"rustls-webpki 0.103.16": [
+"alloc",
+"ring",
+"std"
+],
+"rustversion 1.0.23": [],
+"ruzstd 0.9.1": [
+"std"
+],
+"ryu 1.0.23": [],
+"same-file 1.0.6": [],
+"scopeguard 1.2.0": [],
+"serde 1.0.229": [
+"alloc",
+"default",
+"derive",
+"rc",
+"serde_derive",
+"std"
+],
+"serde_core 1.0.229": [
+"alloc",
+"default",
+"rc",
+"result",
+"std"
+],
+"serde_derive 1.0.229": [
+"default"
+],
+"serde_json 1.0.157": [
+"default",
+"float_roundtrip",
+"std",
+"unbounded_depth"
+],
+"serde_spanned 1.1.3": [
+"alloc",
+"default",
+"serde",
+"std"
+],
+"sha1 0.10.7": [],
+"sha1 0.11.0": [
+"alloc",
+"default",
+"oid"
+],
+"sha2 0.10.9": [
+"default",
+"std"
+],
+"sha2 0.11.1": [
+"alloc",
+"default",
+"oid"
+],
+"shake 0.1.0": [],
+"shlex 2.0.1": [
+"default",
+"std"
+],
+"signature 3.0.0": [
+"rand_core"
+],
+"simd-adler32 0.3.10": [
+"const-generics",
+"default",
+"std"
+],
+"simdutf8 0.1.5": [
+"aarch64_neon",
+"public_imp"
+],
+"siphasher 1.0.4": [
+"default",
+"std"
+],
+"skrifa 0.42.1": [
+"autohint_shaping",
+"default",
+"std"
+],
+"skrifa 0.44.0": [
+"autohint_shaping",
+"std"
+],
+"skrifa 0.47.0": [
+"autohint_shaping",
+"default",
+"std"
+],
+"slh-dsa 0.2.0": [
+"alloc",
+"default"
+],
+"smallvec 1.16.2": [
+"const_generics",
+"const_new",
+"serde",
+"union",
+"write"
+],
+"spki 0.8.1": [
+"alloc",
+"pem"
+],
+"sponge-cursor 0.1.0": [],
+"stable_deref_trait 1.2.1": [
+"alloc"
+],
+"strict-num 0.1.1": [],
+"strsim 0.11.1": [],
+"subsetter 0.2.6": [
+"default",
+"variable-fonts"
+],
+"subtle 2.6.1": [
+"default",
+"i128",
+"std"
+],
+"syn 2.0.119": [
+"clone-impls",
+"default",
+"derive",
+"extra-traits",
+"fold",
+"full",
+"parsing",
+"printing",
+"proc-macro",
+"visit",
+"visit-mut"
+],
+"syn 3.0.10": [
+"clone-impls",
+"default",
+"derive",
+"extra-traits",
+"fold",
+"full",
+"parsing",
+"printing",
+"proc-macro",
+"visit"
+],
+"synstructure 0.14.0": [
+"default",
+"proc-macro"
+],
+"sys-locale 0.3.2": [],
+"tar 0.4.46": [],
+"target-features 0.1.6": [],
+"thiserror 2.0.21": [
+"default",
+"std"
+],
+"thiserror-impl 2.0.21": [],
+"thread_local 1.1.10": [],
+"tiff 0.11.3": [
+"default",
+"deflate",
+"fax",
+"jpeg",
+"lzw"
+],
+"tiny-skia-path 0.12.0": [
+"default",
+"std"
+],
+"tinystr 0.8.4": [
+"alloc",
+"serde",
+"zerovec"
+],
+"tinyvec 1.13.3": [
+"alloc",
+"default"
+],
+"toml 1.1.8+spec-1.1.0": [
+"parse",
+"serde",
+"std"
+],
+"toml_datetime 1.1.3+spec-1.1.0": [
+"alloc",
+"default",
+"serde",
+"std"
+],
+"toml_edit 0.25.17+spec-1.1.0": [
+"default",
+"display",
+"parse",
+"serde"
+],
+"toml_parser 1.1.7+spec-1.1.0": [
+"alloc",
+"default",
+"std"
+],
+"toml_writer 1.2.0+spec-1.1.0": [
+"alloc",
+"default",
+"std"
+],
+"typed-path 0.13.0": [],
+"typenum 1.20.1": [
+"const-generics"
+],
+"unicode-bidi 0.3.18": [
+"default",
+"hardcoded-data",
+"std"
+],
+"unicode-ident 1.0.26": [],
+"unicode-linebreak 0.1.5": [],
+"unicode-normalization 0.1.26": [
+"default",
+"std"
+],
+"unicode-script 0.5.8": [],
+"unicode-segmentation 1.13.3": [],
+"untrusted 0.9.0": [],
+"ureq 3.5.0": [
+"_ring",
+"_rustls",
+"_tls",
+"gzip",
+"rustls",
+"rustls-no-provider",
+"rustls-webpki-roots"
+],
+"ureq-proto 0.6.5": [
+"client"
+],
+"url 2.5.9": [
+"default",
+"std"
+],
+"utf16_iter 1.0.5": [],
+"utf8-zero 0.8.1": [
+"default",
+"std"
+],
+"utf8_iter 1.0.4": [],
+"utf8parse 0.2.2": [
+"default"
+],
+"uuid 1.27.0": [],
+"vello_common 0.2.0": [
+"multithreading",
+"png",
+"std"
+],
+"vello_cpu 0.2.0": [
+"default",
+"multithreading",
+"png",
+"std",
+"text",
+"u8_pipeline"
+],
+"version_check 0.9.5": [],
+"walkdir 2.5.0": [],
+"web-time 1.1.0": [],
+"webpki-roots 1.0.11": [],
+"weezl 0.1.12": [
+"alloc",
+"default",
+"std"
+],
+"winnow 1.0.4": [
+"alloc",
+"ascii",
+"binary",
+"default",
+"parser",
+"std"
+],
+"wordcraft-cli 0.22.0": [],
+"wordcraft-control-key 0.22.0": [],
+"wordcraft-doc 0.22.0": [],
+"wordcraft-docbin 0.22.0": [],
+"wordcraft-docx 0.22.0": [],
+"wordcraft-engine 0.22.0": [],
+"wordcraft-fonts 0.22.0": [],
+"wordcraft-formats 0.22.0": [],
+"wordcraft-geom 0.22.0": [
+"image"
+],
+"wordcraft-layout 0.22.0": [],
+"wordcraft-mcp 0.22.0": [],
+"wordcraft-pdf 0.22.0": [],
+"wordcraft-render 0.22.0": [],
+"wordcraft-validate 0.22.0": [],
+"wordcraft-zotero 0.22.0": [],
+"write-fonts 0.48.1": [
+"default"
+],
+"write16 1.0.0": [
+"alloc"
+],
+"writeable 0.6.4": [
+"alloc",
+"default",
+"either"
+],
+"wuff 0.2.10": [
+"brotli",
+"default",
+"z"
+],
+"xmp-writer 0.3.3": [
+"default",
+"pdfa"
+],
+"xxhash-rust 0.8.21": [
+"xxh3"
+],
+"yeslogic-fontconfig-sys 6.0.1": [
+"dlopen"
+],
+"yoke 0.8.4": [
+"alloc",
+"default",
+"derive",
+"serde",
+"zerofrom"
+],
+"yoke-derive 0.8.4": [],
+"zerocopy 0.8.62": [
+"derive",
+"simd",
+"zerocopy-derive"
+],
+"zerocopy-derive 0.8.62": [],
+"zerofrom 0.1.8": [
+"alloc",
+"derive"
+],
+"zerofrom-derive 0.1.8": [],
+"zeroize 1.9.1": [
+"alloc",
+"default",
+"derive",
+"zeroize_derive"
+],
+"zeroize_derive 1.5.0": [],
+"zerotrie 0.2.5": [
+"alloc",
+"litemap",
+"serde",
+"yoke",
+"zerofrom",
+"zerovec"
+],
+"zerovec 0.11.9": [
+"alloc",
+"derive",
+"serde",
+"yoke"
+],
+"zerovec-derive 0.11.7": [],
+"zip 3.0.0": [
+"_deflate-any",
+"deflate",
+"deflate-flate2",
+"deflate-flate2-zlib-rs",
+"deflate-zopfli",
+"zopfli"
+],
+"zip 9.8.2": [
+"_deflate-any",
+"deflate-flate2"
+],
+"zlib-rs 0.6.8": [
+"rust-allocator",
+"std"
+],
+"zmij 1.0.23": [],
+"zopfli 0.8.4": [
+"default",
+"gzip",
+"std",
+"zlib"
+],
+"zune-core 0.5.3": [
+"std"
+],
+"zune-inflate 0.2.54": [
+"simd-adler32",
+"zlib"
+],
+"zune-jpeg 0.5.15": [
+"default",
+"neon",
+"std",
+"x86"
+],
+"zune-jpegxl 0.5.2": [
+"std"
+]
+}

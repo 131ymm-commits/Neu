@@ -1,0 +1,406 @@
+##### wordcraft-cli 
+WordCraft from the command line: convert, inspect, render, run commands, validate, serve MCP
+
+Usage: wordcraft-cli <COMMAND>
+
+Commands:
+  convert   Convert between formats (docx, doc [read], pdf, odt, rtf, html, md, tex, txt, json, png, xml)
+  info      Pages, words, paragraphs and properties (JSON)
+  text      The plain text
+  inspect   The document structure (JSON)
+  render    Render one page to a PNG
+  run       Run commands headlessly, then save
+  commands  List every command
+  parity    Feature-catalog parity
+  validate  Structural integrity check
+  mcp       MCP server on stdio, through the open WordCraft window or a headless session
+  zotero    Run a Zotero command on a document (Zotero must be running)
+  help      Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+
+A password-protected Word file is opened with --password PASS, --password-file PATH or the WORDCRAFT_PASSWORD environment variable; a password given on the command line is readable by every other process, so the other two are better. A file opened with a password is written with it again, as the app does. Exports that cannot carry a password (pdf, html, txt) stay plain.
+
+Paper: documents created here, and HTML, Markdown and text files (which give no page size), use the system region's paper (A4, or Letter in the US and other Letter regions), read from LC_ALL / LC_PAPER / LANG or the platform. Set WORDCRAFT_REGION=en-US (or another tag) for the same output on every machine.
+
+Environment:
+  WORDCRAFT_PASSWORD  the password of a protected Word file, when neither --password nor --password-file is given
+  WORDCRAFT_REGION    the paper and region to use instead of the system's (a tag such as en-US)
+
+Exit status:
+  0  success
+  1  the command failed (for `convert --strict` and `render --strict`, a refusal; for `validate`, a verdict other than PASS)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### wordcraft-cli convert
+Convert between formats (docx, doc [read], pdf, odt, rtf, html, md, tex, txt, json, png, xml)
+
+`--update-fields` refreshes unlocked fields before saving (if protection blocks updates, they are skipped with a warning). An .xml file is a Word XML Document (Flat OPC), or with `--format wordml2003` a Word 2003 XML Document. `--markup` (Print Markup) puts comments beside each page and tracked changes in pdf/png, and a comment list in html/md/txt. `--strict` (pdf or png output only) writes nothing and exits 1 if a character can't be drawn or a picture is missing or undecodable; the report is on stderr, with one JSON line.
+
+Usage: wordcraft-cli convert [OPTIONS] <INPUT> <OUTPUT>
+
+Arguments:
+  <INPUT>
+          The document to read
+
+  <OUTPUT>
+          The file to write; its extension names the format
+
+Options:
+      --markup
+          Print Markup: comments beside each page and tracked changes
+
+      --update-fields
+          Refresh unlocked fields before saving
+
+      --strict
+          For pdf or png output: write nothing and fail if a character can't be drawn or a picture is missing
+
+      --flatten-radio-controls
+          Write locked radio labels in a Word copy when editable radio groups cannot be preserved
+
+      --format <KIND>
+          The kind of .xml file to write
+
+          Possible values:
+          - wordml2003: A Word 2003 XML Document
+          - flatopc:    A Word XML Document (Flat OPC), the default
+
+      --password <PASS>
+          The password (readable by every other process on the machine; prefer --password-file)
+          
+          [env: WORDCRAFT_PASSWORD]
+
+      --password-file <PATH>
+          Read the password from this file (a trailing newline is dropped)
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+Exit status:
+  0  success
+  1  the command failed (for `convert --strict` and `render --strict`, a refusal; for `validate`, a verdict other than PASS)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### wordcraft-cli info
+Pages, words, paragraphs and properties (JSON)
+
+Usage: wordcraft-cli info [OPTIONS] <FILE>
+
+Arguments:
+  <FILE>  The document
+
+Options:
+      --password <PASS>       The password (readable by every other process on the machine; prefer --password-file) [env: WORDCRAFT_PASSWORD]
+      --password-file <PATH>  Read the password from this file (a trailing newline is dropped)
+  -h, --help                  Print help
+  -V, --version               Print version
+
+Exit status:
+  0  success
+  1  the command failed (for `convert --strict` and `render --strict`, a refusal; for `validate`, a verdict other than PASS)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### wordcraft-cli text
+The plain text
+
+Usage: wordcraft-cli text [OPTIONS] <FILE>
+
+Arguments:
+  <FILE>  The document
+
+Options:
+      --password <PASS>       The password (readable by every other process on the machine; prefer --password-file) [env: WORDCRAFT_PASSWORD]
+      --password-file <PATH>  Read the password from this file (a trailing newline is dropped)
+      --include-stories       Include active headers and footers, their visible text boxes, and comments, with labels
+  -h, --help                  Print help
+  -V, --version               Print version
+
+Exit status:
+  0  success
+  1  the command failed (for `convert --strict` and `render --strict`, a refusal; for `validate`, a verdict other than PASS)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### wordcraft-cli inspect
+The document structure (JSON)
+
+Usage: wordcraft-cli inspect [OPTIONS] <FILE>
+
+Arguments:
+  <FILE>  The document
+
+Options:
+      --password <PASS>       The password (readable by every other process on the machine; prefer --password-file) [env: WORDCRAFT_PASSWORD]
+      --password-file <PATH>  Read the password from this file (a trailing newline is dropped)
+  -h, --help                  Print help
+  -V, --version               Print version
+
+Exit status:
+  0  success
+  1  the command failed (for `convert --strict` and `render --strict`, a refusal; for `validate`, a verdict other than PASS)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### wordcraft-cli render
+Render one page to a PNG
+
+`--strict` writes nothing and exits 1 if a character on the page can't be drawn or a picture is missing or undecodable (the report is on stderr, as for `convert --strict`).
+
+Usage: wordcraft-cli render [OPTIONS] <INPUT> <OUTPUT>
+
+Arguments:
+  <INPUT>
+          The document
+
+  <OUTPUT>
+          The PNG to write
+
+Options:
+      --page <N>
+          The page, from 1
+          
+          [default: 1]
+
+      --scale <S>
+          Device pixels per point
+          
+          [default: 2]
+
+      --strict
+          Write nothing and fail if a character can't be drawn or a picture is missing
+
+      --password <PASS>
+          The password (readable by every other process on the machine; prefer --password-file)
+          
+          [env: WORDCRAFT_PASSWORD]
+
+      --password-file <PATH>
+          Read the password from this file (a trailing newline is dropped)
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+Exit status:
+  0  success
+  1  the command failed (for `convert --strict` and `render --strict`, a refusal; for `validate`, a verdict other than PASS)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### wordcraft-cli run
+Run commands headlessly, then save
+
+`--script` runs a JSON file (`-` is stdin) first: {"file"?, "template"?, "commands": [{"command": id, "params"?: {…}} | id, …], "save"?: [OUT, …]}; save formats follow the extension (docx and pdf in one run); relative paths resolve against the script's folder. `file.new` and `file.open` open another document and make it active; later commands and the saves work on the active one; `view.switchWindows` lists the open documents and with {"id": N} makes one active. PNG saves use `--page` (1-based, default 1) and `--scale` (default 2).
+
+Usage: wordcraft-cli run [OPTIONS]
+
+Options:
+      --file <F>
+          Open this document first
+
+      --template <T>
+          Start from this template (blank, sample, letter, resume or report)
+
+      --script <FILE>
+          A script to run first (`-` is stdin)
+
+      --cmd <ID={JSON}>
+          Run one command, `ID` or `ID={json}`; repeatable
+
+      --save <OUT>
+          Save the result here (the extension names the format); repeatable, after the script's saves, in order
+
+      --page <N>
+          The page of a PNG save, from 1 (default 1)
+
+      --scale <S>
+          The scale of a PNG save (default 2)
+
+      --print
+          Print each command's result
+
+      --flatten-radio-controls
+          For a Word save (.docx, .docm, .dotx, .dotm): write locked radio labels instead of radio groups, which Word files cannot keep editable
+
+      --author <NAME>
+          Who tracked changes and comments are by
+
+      --password <PASS>
+          The password (readable by every other process on the machine; prefer --password-file)
+          
+          [env: WORDCRAFT_PASSWORD]
+
+      --password-file <PATH>
+          Read the password from this file (a trailing newline is dropped)
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+Exit status:
+  0  success
+  1  the command failed (for `convert --strict` and `render --strict`, a refusal; for `validate`, a verdict other than PASS)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### wordcraft-cli commands
+List every command
+
+Usage: wordcraft-cli commands [OPTIONS]
+
+Options:
+      --json     JSON alone on stdout
+  -h, --help     Print help
+  -V, --version  Print version
+
+Exit status:
+  0  success
+  1  the command failed (for `convert --strict` and `render --strict`, a refusal; for `validate`, a verdict other than PASS)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### wordcraft-cli parity
+Feature-catalog parity
+
+Usage: wordcraft-cli parity [OPTIONS]
+
+Options:
+      --markdown  Markdown instead of JSON
+  -h, --help      Print help
+  -V, --version   Print version
+
+Exit status:
+  0  success
+  1  the command failed (for `convert --strict` and `render --strict`, a refusal; for `validate`, a verdict other than PASS)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### wordcraft-cli validate
+Structural integrity check
+
+Exit 0 for PASS; 1 for FAIL, INCOMPLETE or a file that can't be read (the verdict is the first line of the report, and `verdict` in `--json`).
+
+Usage: wordcraft-cli validate [OPTIONS] <FILE>
+
+Arguments:
+  <FILE>
+          The document
+
+Options:
+      --json
+          JSON alone on stdout
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+Exit status:
+  0  success
+  1  the command failed (for `convert --strict` and `render --strict`, a refusal; for `validate`, a verdict other than PASS)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### wordcraft-cli mcp
+MCP server on stdio, through the open WordCraft window or a headless session
+
+While File › Options › Agents › Let AI agents use this window is on and the roots are the window's agent folders, each tool call goes to the open window. While WordCraft is closed, `--when-closed` (or the Agents page's choice) decides: open it, work without a window, or ask to open it. Otherwise, and with `--headless`, a headless session runs in the roots, which are both required: the agent's commands read files only inside the read root and write them only inside the write root, links followed; the same folder may be both. With the suite's AI-MCP flag, AI agents on in ArtCraft Launcher send calls to the window instead, with or without roots. `--connect` is deprecated and ignored.
+
+Usage: wordcraft-cli mcp [OPTIONS]
+
+Options:
+      --automation-read-root <DIR>
+          The folder the agent may read in (links followed); the same folder may be the write root
+
+      --automation-write-root <DIR>
+          The folder the agent may write in (links followed)
+
+      --headless
+          Work in a headless session in the roots, even while WordCraft's open window could take the calls
+
+      --when-closed <launch|headless|error>
+          While WordCraft is closed: `launch` it, work `headless`, or `error` (the default asks)
+
+      --author <NAME>
+          The author of a headless session's tracked changes and comments
+
+      --connect [<HOST:PORT>]
+          Deprecated and ignored: `mcp` finds the open window by itself
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+Exit status:
+  0  success
+  1  the command failed (for `convert --strict` and `render --strict`, a refusal; for `validate`, a verdict other than PASS)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### wordcraft-cli zotero
+Run a Zotero command on a document (Zotero must be running)
+
+The commands are addEditCitation, addEditBibliography, addNote, refresh, removeCodes and setDocPrefs; `--cmd` runs first (for example `--cmd caret.docEnd`).
+
+Usage: wordcraft-cli zotero [OPTIONS] <COMMAND> <FILE>
+
+Arguments:
+  <COMMAND>
+          The Zotero command (addEditCitation, addEditBibliography, addNote, refresh, removeCodes or setDocPrefs)
+
+  <FILE>
+          The document
+
+Options:
+      --cmd <ID={JSON}>
+          Run one command first, `ID` or `ID={json}`; repeatable
+
+      --save <OUT>
+          Save the document here afterwards
+
+      --trace
+          Show the calls to and from Zotero on stderr
+
+      --port <P>
+          Zotero's port
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+Exit status:
+  0  success
+  1  the command failed (for `convert --strict` and `render --strict`, a refusal; for `validate`, a verdict other than PASS)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
