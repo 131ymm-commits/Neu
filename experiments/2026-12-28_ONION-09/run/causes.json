@@ -8,7 +8,8 @@
   "ошибка слоя": "ошибка в самой библиотеке; издатель исправил её на следующий день",
   "имя части": "под прежним именем в библиотеке теперь другая часть окна",
   "двойник": "одна и та же подпись есть теперь у двух частей окна, а проверка ждёт одну",
-  "видимая часть": "библиотека называет теперь место только видимой части строки, а проверка ждёт место целой"
+  "видимая часть": "библиотека называет теперь место только видимой части строки, а проверка ждёт место целой",
+  "новый вид": "в библиотеке появился ещё один вид дорожки, и список программы показал его сам"
  },
  "проверки": {
   "gridcraft": {
@@ -81,7 +82,7 @@
   },
   "soundcraft": {
    "dialogs::tests::new_tracks_mac_chords_change_settings_without_changing_count": [
-    "слой умнее",
+    "новый вид",
     null
    ],
    "focused_dialog_buttons::enter_on_a_focused_checkbox_toggles_it_and_keeps_the_dialog_open": [
@@ -288,11 +289,11 @@
   "lightcraft": {
    "agents::tests::the_link_follows_the_switch_and_hands_requests_to_the_app": [
     "фон",
-    null
+    "agents"
    ],
    "dialogs::export::settings_group_checklist_flow_tests::settings_groups_paste_natural_tab_space_enter_shift_tab_and_escape_are_draft_only": [
     "клавиатура",
-    null
+    "enter"
    ],
    "tests::scope_places::a_floating_panel_dragged_by_its_title_row_onto_the_histogram_comes_back": [
     null,

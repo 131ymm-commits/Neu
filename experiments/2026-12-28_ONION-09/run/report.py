@@ -36,30 +36,32 @@ def after(c):
     return built if a else None, sum(a["цена"][z][y] for z in ("код", "проверки") for y in ("добавлено", "убрано")) if a else None, x.get("сломались"), x.get("проверок, проходящих на своей")
 final = {c: after(c) for c in touched}; ready = all(v[0] is not None and v[2] is not None for v in final.values()); cost2 = {c: final[c][1] if c in final and final[c][1] is not None else lines[c] for c in moved}
 broke2 = {c: final[c][2] if c in final else T[c]["проверки"]["сломалось"] for c in run} if ready else {}; built2 = [c for c in moved if c not in final or final[c][0]]
-sure, plain, unknown = [], [], []
+healed = {c: sorted(set(T[c]["проверки"]["какие"]) - set(again[c][1]["сравнение"]["какие сломались"])) for c in run if c in again and again[c][1].get("сравнение")}; fresh_red = {c: sorted(set(again[c][1]["сравнение"]["какие сломались"]) - set(T[c]["проверки"]["какие"])) for c in healed}
+sure, plain, unknown, by_fix = [], [], [], []
 for c in run:
     asked = {k: v for part in ("cause", "cause2") for k, v in get(OUT / f"onion09_{part}_{slug(c)}/cause.json", {}).get("причины", {}).items() if isinstance(v, dict)}; before = asked.get("как есть", {})      # cause2 — возвраты из DEVIATIONS.md, п. 8
     for test in T[c]["проверки"]["какие"]:
         kind, undo = causes["проверки"].get(c, {}).get(test.split(" ", 1)[1], [None, None]); back = asked.get(undo, {}) if undo else {}; back = back if isinstance(back, dict) else {}
-        (sure if undo and before.get(test) is False and back.get(test) is True else plain if kind else unknown).append((c, test, kind))
+        if kind and test in healed.get(c, []): by_fix.append(test)
+        (sure if undo and before.get(test) is False and back.get(test) is True or kind and test in healed.get(c, []) else plain if kind else unknown).append((c, test, kind))
 his = {c: get(OUT / f"onion09_theirs_{c}/theirs.json", {}).get("у издателя", {}).get("проверки", {}) for c in ("effectcraft", "filmcraft", "materialcraft")}
 line = {}
 for f in sorted(OUT.glob("onion09_when_*/when.json")): line.update(json.loads(f.read_text()).get("промежутки", {}))
 same_place = [q for v in theirs.values() if v.get("ревизия библиотеки у снимка") != v.get("ревизия библиотеки сейчас") for q in v["места"] if q["у издателя"] != "не правил"]; apart = sum(len(v) for v in read_by_eye["расходится"].values()); twin = len(same_place) - apart
 hopes = [("первая шестёрка встанет вся", 0.75, all(c in strict for c in FIRST)), ("у пяти и больше из шести — не больше 50 строк", 0.7, sum(lines[c] <= 50 for c in FIRST) >= 5), ("ошибок за все круги у первой шестёрки больше 14", 0.6, sum(T[c]["ошибок всего"] for c in FIRST) > 14),
          ("на одной ревизии встанет не меньше 15 клонов из 20", 0.75, stand >= 15), ("встанут все 20", 0.25, stand == 20), ("медиана цены — не больше 50 строк", 0.6, r["медиана строк"] <= 50),
-         ("у половины и больше переведённых не сломается ни одной проверки", 0.5, None if wait else len(clean) * 2 >= len(run)), ("проверки заметят меньше половины неверных правок первой шестёрки", 0.65, None if any(c not in seen for c in FIRST if c != "texturecraft") else sum(seen[c] for c in FIRST if c in seen) * 2 < len([c for c in FIRST if c in seen])),
+         ("у половины и больше переведённых не сломается ни одной проверки", 0.5, None if wait else len(clean) * 2 >= len(run)), ("проверки заметят меньше половины неверных правок первой шестёрки", 0.65, None if any(c not in seen for c in FIRST if c not in ("texturecraft", "lightcraft")) else sum(seen[c] for c in FIRST if c in seen) * 2 < len([c for c in FIRST if c in seen])),
          ("моя правка совпадёт с правкой издателя по смыслу хотя бы в половине случаев", 0.7, twin * 2 >= len(same_place))]
 group = {}
-for c, test, kind in sure: undo = causes["проверки"][c][test.split(" ", 1)[1]][1]; group.setdefault(undo, []).append(c)
-undone = "\n".join(f"| {causes['возвраты'][u]} | {len(v)} | {names(sorted(set(v)))} |" for u, v in sorted(group.items(), key=lambda x: -len(x[1])))
+for c, test, kind in sure: undo = test not in by_fix and causes["проверки"][c][test.split(" ", 1)[1]][1]; group.setdefault(undo, []).append(c)
+undone = "\n".join(f"| {causes['возвраты'].get(u, 'вылечило моё исправление')} | {len(v)} | {names(sorted(set(v)))} |" for u, v in sorted(group.items(), key=lambda x: -len(x[1])))
 spots = "\n".join(f"| {f['номер']} | {names(f['клоны'])} | {f['что']} ({f['где видно']}) | {'да' if f['моя правка на этом месте'] else 'нет'} | {f.get('у издателя', '—')} | {f['решение']} |" for f in found)
 dead = sum(1 for v in seen.values() if not v); word = lambda q: sum(1 for x in same_place if x["у издателя"] == q); few = lambda n, one, two, many: one if n % 10 == 1 and n % 100 != 11 else two if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14 else many
 dearest = max(moved, key=lambda c: lines[c]); sum2 = sum(cost2.values()); more = [c for c in broke2 if broke2[c] != T[c]["проверки"]["сломалось"]] if ready else []
 fixes = "ждёт прогонов" if not ready else f"""Исправленные клоны собраны и проверены заново. Компилятор принимает {len(built2)} из {len(moved)}. Строк в правках стало {sum2} вместо {sum(lines[c] for c in moved)}, медиана — {m(median(cost2.values()), 0)}. Своих проверок сломано {sum(broke2.values())} вместо {broke}""" + (": " + ", ".join(f"у {c} {broke2[c]} вместо {T[c]['проверки']['сломалось']}" for c in more) if more else ", те же") + "."
 passes = {c: [t.split(" ", 1)[1] for t, ok in v.items() if ok] for c, v in his.items()}; fails = {c: [t.split(" ", 1)[1] for t, ok in v.items() if not ok] for c, v in his.items()}
 # Причины поломок по видам; что из них заметит человек — суждение моё, а не измерение
-felt = ("клавиатура", "файлы", "другое событие", "ошибка слоя"); every60 = [(*x, how) for how, part in (("опыт", sure), ("чтение", plain), ("нет", unknown)) for x in part]; by = {}
+felt = ("клавиатура", "файлы", "другое событие", "ошибка слоя", "новый вид"); every60 = [(*x, how) for how, part in (("опыт", sure), ("чтение", plain), ("нет", unknown)) for x in part]; by = {}
 for c, test, kind, how in every60: by.setdefault(kind, []).append((c, how))
 def reason(kinds): return "\n".join(f"| {causes['виды'][n]} | {len(by[n])} | {sum(h == 'опыт' for _, h in by[n])} | {names(sorted({c for c, _ in by[n]}))} |" for n in sorted((x for x in kinds if x in by), key=lambda n: -len(by[n])))
 people, others = sum(len(by.get(n, [])) for n in felt), sum(len(v) for n, v in by.items() if n and n not in felt); table_people, table_others = reason(felt), reason([n for n in by if n and n not in felt])
@@ -67,7 +69,6 @@ people, others = sum(len(by.get(n, [])) for n in felt), sum(len(v) for n, v in b
 cost_his = get(HERE.parent / "results/publisher_price.json", {}); spent = {c: {k: x["добавлено"] + x["убрано"] for k, x in v["цена"].items()} for c, v in cost_his.items()}; whole = {c: sum(v.values()) for c, v in spent.items()}
 red = {"filmcraft": ["a_dragged_guide_takes_the_guide_colour_in_every_look", "paused_meters_repaint_without_input_and_settle_after_release"], "soundcraft": ["a_theme_file_with_the_accents_earlier_names_still_imports", "craft_ui_accent_ink_reads_as_it_did_in_the_suite_theme"]}
 court = {c: next((x["судья"].get("покраснели и во второй раз") for x in (get(OUT / f"onion09_judge_fixed_{c}/judgefixed.json", {}), again[c][1]) if x.get("судья")), None) for c in red}; caught = {c: [t for t in v if any(x.endswith(t) for x in court[c])] for c, v in red.items() if court[c] is not None}
-healed = {c: sorted(set(T[c]["проверки"]["какие"]) - set(again[c][1]["сравнение"]["какие сломались"])) for c in run if c in again and again[c][1].get("сравнение")}; fresh_red = {c: sorted(set(again[c][1]["сравнение"]["какие сломались"]) - set(T[c]["проверки"]["какие"])) for c in healed}
 cured = [f for f in found if f["решение"].startswith("исправлено")]; second = review["второй читатель"]; second_cured = [f for f in second if f["решение"].startswith("исправлено")]; moves = get(HERE.parent / "results/publisher_moves.json", [])
 spots2 = "\n".join(f"| {f['клон']} | {f['что']} | {f['решение']} |" for f in second); w_code = sum(size[c] for c in moved); his_same = [f for f in found if "так же, как у меня" in f.get("у издателя", "") or "оставил" in f.get("у издателя", "")]; his_other = [f for f in found if f.get("у издателя", "—") != "—" and f not in his_same]
 rows2 = "\n".join(f"| {c} | {born(c)} | {' → '.join(map(str, T[c]['ошибок по кругам']))} | {T[c]['строк'] - T[c]['из них в проверках']} / {T[c]['из них в проверках']} / {T[c]['строк в зависимостях']} | {T[c]['файлов']} | {checks(c)} | {noticed(c)} | {f'{cost2[c]}, {broke2[c]}' if ready and c in final else '—' if ready else 'ждёт'} |" for c in T)
@@ -91,7 +92,7 @@ text = f"""# ONION-09. Цена переезда на один внутренн�
 
 - Двенадцать клонов, которые в ONION-07 на свежей ревизии `2490dbda` без правок не собрались. Код правил я, библиотеку не трогал.
 - Судьи: компилятор (все пакеты, проверки и примеры клона) и собственные проверки клона, по два раза на его ревизии и на общей. У больших клонов — постоянная доля проверок, выбранная по имени: у filmcraft и texturecraft половина, у soundcraft, wordcraft, gridcraft и craft-anything треть, у cadcraft и effectcraft четверть.
-- Судья под сомнением: на том же месте делал заведомо неверную правку и смотрел, покраснеет ли хоть одна проверка.
+- Судья под сомнением: на том же месте делал заведомо неверную правку и смотрел, покраснеет ли хоть одна проверка. Измерено у {len(seen)} клонов: у texturecraft моей правки в коде нет, а у lightcraft от правленого куска зависят 11 417 проверок, на них не хватило времени.
 - Смысл всех правок прочёл независимый проверяющий †. Он нашёл {len(found)} мест, которых не видно сборке; {len(cured)} я исправил. Исправления прочёл второй проверяющий и нашёл в них ещё {len(second)} недочётов; {len(second_cured)} я исправил вторым кругом (§6). Числа по плану считаются по первым правкам, числа после исправлений стоят рядом.
 
 ## 3. Клоны
@@ -115,7 +116,7 @@ text = f"""# ONION-09. Цена переезда на один внутренн�
 
 ## 5. Что сломалось и почему †
 
-Причину считаю проверенной опытом, если возврат одной перемены в библиотеке снова сделал проверку зелёной. Так подтверждено {len(sure)} из {broke}; ещё {len(plain)} названы по ответу проверки или по правке издателя, {len(unknown)} не разобраны.
+Причину считаю проверенной опытом, если проверка снова стала зелёной: от возврата одной перемены в библиотеке ({len(sure) - len(by_fix)}) или от моего исправления из §6 ({len(by_fix)}). Так подтверждено {len(sure)} из {broke}; ещё {len(plain)} названы по ответу проверки или по правке издателя, {len(unknown)} не разобраны.
 
 **Заметит человек** — {people} (делить на «заметит» и «не заметит» — моё суждение):
 
