@@ -1,0 +1,196 @@
+{
+ "сумма по программам, байт": 88163900,
+ "точный кусок": {
+  "объединение, байт": 84551416,
+  "доля суммы": 0.959
+ },
+ "та же подстановка": {
+  "объединение, байт": 82793056,
+  "доля суммы": 0.9391,
+  "скольким нужно → [штук, байт]": {
+   "1": [
+    107354,
+    78193424
+   ],
+   "2": [
+    2664,
+    2237600
+   ],
+   "3": [
+    2817,
+    2362032
+   ]
+  }
+ },
+ "исходная функция": {
+  "объединение, байт": 74947600,
+  "доля суммы": 0.8501,
+  "скольким нужно → [штук, байт]": {
+   "1": [
+    73749,
+    60390494
+   ],
+   "2": [
+    1918,
+    2570257
+   ],
+   "3": [
+    2355,
+    11986849
+   ]
+  }
+ },
+ "пакет": {
+  "объединение, байт": 69935739,
+  "доля суммы": 0.7932,
+  "скольким нужно → [штук, байт]": {
+   "1": [
+    296,
+    48211963
+   ],
+   "2": [
+    48,
+    4840248
+   ],
+   "3": [
+    55,
+    16883528
+   ]
+  }
+ },
+ "внутри химеры": {
+  "кусков": 131871,
+  "байт": 84650462,
+  "исходных функций и данных": 78021,
+  "байт в копиях сверх самой большой": 35970436,
+  "из них с теми же типами": 8883803,
+  "уборка за типами, байт": 5171490,
+  "больше всего места в копиях": [
+   [
+    "<alloc[cdc26ce5ca339f6b]::vec::Vec as alloc[cdc26ce5ca339f6b]::vec::spec_from_iter_nested::SpecFromIterNested>::from_iter",
+    3039,
+    2052373
+   ],
+   [
+    "gridcraft_engine[…]::cmd::edit",
+    198,
+    1715005
+   ],
+   [
+    "core[699fcedc7b8198c5]::slice::sort::stable::quicksort::quicksort",
+    500,
+    1079147
+   ],
+   [
+    "<hashbrown[9413b98837d8c372]::raw::RawTable>::reserve_rehash",
+    746,
+    1054606
+   ],
+   [
+    "<alloc[cdc26ce5ca339f6b]::vec::Vec as alloc[cdc26ce5ca339f6b]::vec::spec_from_iter::SpecFromIter>::from_iter",
+    1363,
+    1005342
+   ],
+   [
+    "core[699fcedc7b8198c5]::slice::sort::stable::drift::sort",
+    500,
+    954911
+   ],
+   [
+    "<&mut serde_json[789942161b2b5038]::de::Deserializer as serde_core[13801d91ac4bb92a]::de::Deserializer>::deserialize_struct",
+    166,
+    865617
+   ],
+   [
+    "<tiff[84d26d52e22208ee]::encoder::ImageEncoder>::write_data",
+    434,
+    827615
+   ],
+   [
+    "<alloc[cdc26ce5ca339f6b]::collections::btree::node::Handle>::insert_recursing",
+    244,
+    826203
+   ],
+   [
+    "core[699fcedc7b8198c5]::slice::sort::shared::smallsort::small_sort_general_with_scratch",
+    490,
+    792171
+   ],
+   [
+    "<tiff[84d26d52e22208ee]::encoder::TiffEncoder>::new_image",
+    434,
+    712234
+   ],
+   [
+    "craft_image_codecs[…]::codecs::tiff::encode::write_one",
+    418,
+    688221
+   ],
+   [
+    "<serde_json[789942161b2b5038]::ser::Compound as serde_core[13801d91ac4bb92a]::ser::SerializeMap>::serialize_entry",
+    604,
+    539605
+   ],
+   [
+    "<alloc[cdc26ce5ca339f6b]::vec::Vec as core[699fcedc7b8198c5]::clone::Clone>::clone",
+    769,
+    522198
+   ],
+   [
+    "<tiff[84d26d52e22208ee]::encoder::ImageEncoder>::finish_internal",
+    434,
+    476541
+   ],
+   [
+    "<hashbrown[9413b98837d8c372]::map::HashMap as core[699fcedc7b8198c5]::iter::traits::collect::Extend>::extend",
+    297,
+    294835
+   ],
+   [
+    "<hashbrown[9413b98837d8c372]::map::HashMap>::insert",
+    517,
+    288123
+   ],
+   [
+    "<serde_json[789942161b2b5038]::value::ser::SerializeMap as serde_core[13801d91ac4bb92a]::ser::SerializeStruct>::serialize_field",
+    528,
+    285170
+   ],
+   [
+    "<acadrust[f456d4460845a5b7]::entities::EntityType as core[699fcedc7b8198c5]::clone::Clone>::clone",
+    7,
+    255771
+   ],
+   [
+    "<<alloc[cdc26ce5ca339f6b]::collections::btree::node::NodeRef>::drop_tree::DropGuard as core[699fcedc7b8198c5]::ops::drop::Drop>::drop",
+    393,
+    253789
+   ],
+   [
+    "<acadrust[f456d4460845a5b7]::io::dxf::writer::section_writer::SectionWriter>::write_entity_body",
+    6,
+    243989
+   ],
+   [
+    "<alloc[cdc26ce5ca339f6b]::raw_vec::RawVec>::grow_one",
+    2436,
+    243092
+   ],
+   [
+    "<acadrust[f456d4460845a5b7]::objects::ObjectType as core[699fcedc7b8198c5]::clone::Clone>::clone",
+    5,
+    238236
+   ],
+   [
+    "<acadrust[f456d4460845a5b7]::io::dxf::writer::section_writer::SectionWriter>::write_objects",
+    6,
+    219417
+   ],
+   [
+    "<alloc[cdc26ce5ca339f6b]::collections::btree::node::NodeRef>::drop_tree",
+    312,
+    200960
+   ]
+  ]
+ }
+}
