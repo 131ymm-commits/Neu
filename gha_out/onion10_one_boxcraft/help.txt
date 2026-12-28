@@ -1,0 +1,931 @@
+##### boxcraft-cli 
+Manage BoxCraft definitions and inspect the host
+
+Usage: boxcraft-cli [OPTIONS] <COMMAND>
+
+Commands:
+  mcp                Serve the local BoxCraft MCP tools over stdio. Read-only by default. Needs --automation-read-root and --automation-write-root: tools take host files only inside them
+  host               Report the native virtualization backend and its availability, and which QEMU is in use
+  licenses           List the third-party software bundled with BoxCraft, its licences and where its source is
+  credits            List the contributors and AI models credited in this copy. Built in, nothing is fetched
+  check              Create and immediately release an empty VM. No guest code is run
+  plan               Suggest editable hardware and guest settings from a local ISO
+  inspect            Preview an OVF or the first descriptor of an OVA without extraction, a portable .boxcraft archive, a .vbox, .vmx or libvirt .xml machine, or a standalone .img, .raw, .qcow2, .vdi, .vhd or .vmdk disk. Nothing is copied, started or changed
+  import-archive     Import a verified portable native .boxcraft archive with its disks, offline snapshot tree, and portable machine settings. Leaves the imported machine powered off and disconnected
+  import-appliance   Import one local raw or stream-optimized VMDK appliance as a QEMU disk machine. Leaves it powered off and disconnected. `inspect` shows what the appliance declares and what an import does not carry
+  import-disk        Copy a standalone raw, QCOW2, VDI, VHD or sparse VMDK disk (up to 128 GiB) into a new powered-off, disconnected QEMU machine
+  import-virtualbox  Copy a trusted cold VirtualBox machine with nearby disks into a new QEMU disk machine
+  import-vmware      Copy a trusted cold VMware machine with one nearby single-file growable disk into a new QEMU disk machine
+  import-libvirt     Copy a trusted cold libvirt/QEMU domain XML (such as from GNOME Boxes or virt-manager) with 1 to 4 local file disks into a new powered-off, disconnected QEMU disk machine
+  live               Boot a disposable ISO (no disks or network). Wait for exit. On Linux the guest has no window: reconnect from the BoxCraft desktop or use capture, send-key and power with the same ID
+  disk               Allocate a new sparse disk. Optionally recover a previously interrupted allocation
+  disk-encryption    Show whether a machine's disk is encrypted, or change that while it is powered off (Linux x86-64). Passphrases are read as lines from a pipe and never saved. Memory, snapshots with memory and EFI variables are not covered, and the old copy of the disk is not wiped from free space
+  resize             Grow a powered-off QEMU disk to a larger capacity. Never shrinks. Delete its snapshots first
+  data-disk          List a machine's data disks. Add an empty one of a size in GiB, or delete one for good, while the machine is powered off (Linux x86-64, or a QEMU disk on an Apple silicon Mac). Offline snapshots and clones cover attached data disks; appliance exports do not
+  optical            Show the ISO kept in a machine's optical drive on this computer, save one or clear it (Linux x86-64, or a QEMU disk on an Apple silicon Mac). A start from disk inserts it and still boots the disk. The path is not stored in the library
+  start              Start in the background. On Windows wait instead: in VMConnect for a Hyper-V disk, with no window for a QEMU disk. Optionally boot a manual installer once with the writable disk attached
+  install            Install a catalog image that has a guided recipe, or stock English (United States) Windows 11 media (x64 on Linux, Arm64 on an Apple silicon Mac), unattended onto a new disk. Read one password line from a pipe
+  macos-image        Describe Apple's latest macOS restore image for this Mac with Apple silicon, or a local .ipsw: its version, its download size and the least a guest needs. Nothing is downloaded
+  macos-download     Download Apple's latest macOS restore image for this Mac into a folder, from Apple's servers. macos-image says how large it is first
+  install-macos      Install macOS on a machine labelled macOS, onto a new Apple Virtualization disk (a Mac with Apple silicon). The guest gets Apple's paravirtualized GPU with Metal. Without --user, start the machine afterwards and finish Setup Assistant, which shows Apple's licence, in the desktop's console
+  autostart          Start every powered-off machine marked with --autostart true, in the background, one after another (Linux x86-64 disk guests). BoxCraft has no service that runs before login: call this from your own login script. A machine that fails to start is listed under `failed` and the others still start
+  host-sleep         Pause or resume running guests configured with `--on-host-sleep pause` around a host sleep/wake cycle (for example from a systemd-sleep or power-management hook). Never forces power off and leaves manually paused guests paused
+  sync-time          Set a running disk guest's clock from this computer's, for example after the host slept (on a Linux x86-64 or Apple silicon host). The guest must run qemu-guest-agent. `power UUID resume` does this by itself
+  status             Query the persistent session and last installer state
+  log                Print the troubleshooting log of a disk guest: start, stop and failure lines and QEMU startup messages
+  support-bundle     Write a redacted support bundle (ZIP) for the whole library or one machine. Nothing is sent anywhere. --dry-run prints every entry in full and writes nothing
+  serial-log         Print the last 64 KiB a disk guest wrote to its serial port (Linux x86-64 or a QEMU disk on an Apple silicon Mac, serial set to log or socket). The guest chooses this text. It can contain secrets
+  serial-socket      Print the private Unix socket of a disk guest's serial port (Linux x86-64 or a QEMU disk on an Apple silicon Mac, serial set to socket). On macOS, a long path also gets a directory and relative path for local tools. One client at a time
+  serial-send        Type text on a running disk guest's serial port (serial set to socket) and print the lines it writes back. Connects to the socket, sends, reads for --wait-ms and lets go. Refused while another program holds the socket
+  activity           Read CPU count, memory, disk I/O counters and device presence for the current boot
+  memory             Set the memory target in MiB of a running Linux disk guest started with --balloon true, between a quarter of its memory (256 MiB at least) and all of it. Prints what the guest holds right after; `activity` follows it
+  remote-display     Show, set or turn off the remote display of a QEMU disk guest on Linux or an Apple silicon Mac: a VNC listener for other clients. VNC's password is weak (8 characters) and the traffic is not encrypted, so keep 127.0.0.1 and use an SSH tunnel. --port saves the setting and opens nothing. --password-stdin opens it on a running guest with one 8-character line from a pipe, and is needed again after each start: the password is never saved
+  forward            Show or replace local NAT port rules. Repeat --rule tcp:2222:22 to set multiple rules
+  auto-snapshot      Show or set how many automatic snapshots a disk guest keeps (Linux x86-64, or a QEMU disk on an Apple silicon Mac). One is taken before each start from disk and the oldest automatic ones are deleted. --keep 0 turns them off
+  share              Show or replace host folders a disk guest may mount on a Linux x86-64 or Apple silicon host. Repeat --folder docs=/host/folder (read-only) or docs:rw=/host/folder. Prints the mount command to run in the guest
+  floppy             Show the floppy image kept in a machine's drive A: on this computer, save one or clear it (x86 QEMU disk guests on Linux x86-64 or an Apple silicon Mac). A start from disk boots the floppy first. A guest running with a floppy drive gets the new disk, or an empty drive, at once: use this to swap disks during an installation. Write-protected unless --writable
+  device             Connect or disconnect the virtual cable, or request optical ejection
+  network-delay      Change the packet delay of a running Linux disk guest now, for this session only: packets are held and released together every MS milliseconds, 0 (off) to 1000. Save it with edit --network-delay-ms
+  power              Send a power command to a disk guest. Off and reset require --confirm
+  suspend            Suspend a running QEMU disk guest to disk: save its memory and devices in its folder and stop it. `start UUID` resumes it where it was. --discard deletes the saved state of a suspended guest instead, which then starts from its disk as after a power cut. Not for Apple or Hyper-V disks
+  clone              Make an independent, powered-off copy of a disk guest (including attached data disks). Pass --with-snapshots on a QEMU disk to copy offline snapshot history, tree and UEFI variables
+  export-disk        Export a stopped QEMU system disk as VDI, VHD or VMDK, selected by the filename extension. The result lists what the file holds and what it leaves out
+  export-appliance   Export a powered-off BIOS or UEFI machine, x86, x86-64 or Arm64, as OVA or loose OVF, without snapshots, network configuration or the UEFI variables file. The result lists what is left out
+  export-archive     Export a powered-off QEMU machine as a portable native .boxcraft archive carrying its system and data disks, offline snapshot DAG, and sanitized portable hardware settings. TPM secrets and host-local settings are never exported
+  send-key           Press one guest key, such as enter, up, esc or f12, alone or with ctrl, alt, shift or super held: shift+f10, ctrl+c, alt+f4, ctrl+alt+f3, super. A key is a name, a lowercase letter, a digit or an unshifted US-keyboard symbol. Ctrl+alt+delete requires --confirm
+  type-text          Type text into a running background guest as key presses on a US keyboard: printable ASCII, Tab and line breaks, up to 2,000 characters. A line break presses Enter. Nothing is typed when the text holds any other character
+  click              Click a pointer button at a pixel of a running background guest's display, as `capture` shows it
+  drag               Press the left pointer button at one pixel of a running background guest's display, move to another and release there
+  scroll             Turn the pointer wheel over a pixel of a running background guest's display: NOTCHES down when positive, up when negative, at most 30
+  capture            Save a guest-only PNG without interrupting the desktop console
+  wait-display       Wait until a running guest's display changes, or until it has stopped changing, and say which happened. `reached` is false when the timeout passed first
+  capture-traffic    Record a running disk guest's network traffic as a pcap file for tcpdump or Wireshark (Linux x86-64). Files go to the captures folder inside the machine's private folder and stop at 256 MiB. They hold everything the guest sent and received, including passwords and personal data sent without encryption. Keep them private. Delete takes the file name that list prints. Each finished capture is listed with its frame count, first and last frame time, bytes and most common protocols, or the reason it has none
+  send-file          Copy one host file of up to 64 MiB to a new path in a running disk guest. The guest must run qemu-guest-agent
+  send-dir           Copy one host directory (up to 64 MiB, 256 files, depth 16, rejecting all symbolic links) into a POSIX directory inside a running disk guest through qemu-guest-agent
+  fetch-file         Copy one guest file of up to 64 MiB from a running disk guest to a new host path. The guest must run qemu-guest-agent
+  fetch-dir          Copy one POSIX guest directory (up to 64 MiB, 256 files, depth 16, rejecting symbolic links) from a running disk guest to a new host directory through qemu-guest-agent
+  guest-info         Ask qemu-guest-agent in a running disk guest for its OS, hostname and IP addresses. Fails within a few seconds when no agent answers
+  guest-exec         Run one command in a running disk guest through qemu-guest-agent and print its exit code and up to 1 MiB of each output stream. Waits up to 60 seconds. Put the command after `--`
+  snapshot           Work with QEMU disk snapshots (covering the system disk, attached data disks, UEFI variables and portable hardware settings while powered off), or on Windows full copies of a powered-off Hyper-V disk. On a running single-disk Linux BIOS guest they include memory. Restore and delete require --confirm. Rename takes --to. Describe takes --description. Both need a powered-off guest
+  network            Manage library-defined named virtual networks (NAT, Isolated or Internal segments)
+  bridges            List what a Bridged disk guest can join here: host bridges and tap devices this account owns on Linux, Hyper-V virtual switches on Windows. Each one that cannot be used says why and what an administrator would change. Reads only: BoxCraft never creates a bridge, tap or switch, or edits network configuration
+  devices            List Linux USB and display devices and reasons for blocked assignments
+  gpu-readiness      Report what GPU passthrough still needs on this Linux host, with the host steps for each adapter and what is already done, or on Windows which GPUs Hyper-V can partition for a guest. Reads only and changes nothing: you run the steps. Not yet checked on physical GPUs
+  3d-readiness       Report whether a 3D display (--display virgl or venus) can start on this host: QEMU's 3D adapter and offscreen display, the render nodes and the default one. Asks QEMU for its help text and changes nothing
+  gpu-drivers        Copy this computer's GPU driver into a running Windows guest that has a Hyper-V GPU partition, through the Guest Service Interface, into C:\Windows\System32\HostDriverStore\FileRepository. Restart the guest afterwards. Windows hosts only; nothing runs in the guest and nothing is installed on the host
+  catalog            List pinned images without contacting the network
+  download           Download or verify catalog media without booting it
+  list               List machine definitions, ungrouped first and then by group, favorites first in each. `created` and `last_started` are seconds since the Unix epoch. `last_started` is local to this computer
+  guest-tools        Show the guest packages BoxCraft features rely on, install commands, and driver rollback guidance. Pass --checkpoint or --checkpoint-name to take an explicit pre-change rollback checkpoint first
+  create             Save a definition without allocating any disks
+  edit               Change only the supplied fields of a definition
+  config             Print one machine's definition as JSON. Replace its settings from a file, explain each setting in plain words, or preview the QEMU arguments
+  remove             Forget a definition by UUID. Without --delete-files the machine's folder and disk stay on this computer: the result says where and how large. --delete-files --confirm also deletes that folder for good, with the disk of any engine, its snapshots, firmware variables, TPM state, saved state and logs, and reports `bytes_freed`. It cannot be undone, and is refused while the machine runs or its folder holds a file BoxCraft did not put there
+  media              List every disk and disc this library keeps or points at: its kind, path, capacity, host space, format, the machines that use it and why it can or cannot be deleted. `media remove` and `media empty-trash` delete for good, only what no machine uses and only inside the library's own folders
+  kept-disks         List the machine folders of this library that no definition points to, as `remove` leaves them, with the space each takes on this computer and the name, guest, CPUs and memory of the definition `remove` saved there. Reads only. --delete UUID --confirm deletes one folder for good, whole, with the disk of any engine, and reports `bytes_freed`; it also finishes a deletion that stopped (`partly_deleted`). --restore UUID makes one a powered-off machine again in place, disconnected from the network; nothing is copied. --name renames it, and a folder kept before definitions were saved needs one
+  remote             Use an SSH-configured host instead of this computer: a BoxCraft provider, or a node that answers pvesh (compatible with Proxmox VE; untested against a real node)
+  preferences        Print the application preferences as JSON, with the file they are saved in. They are per user, not part of a library: what a new machine starts with, which library opens without --library, and how the desktop checks for updates, closes and asks. `set` and `reset` change them, checked as the desktop checks
+  rpc                Serve read-only, line-delimited JSON-RPC on stdin and stdout
+  rest               Serve the local REST API on 127.0.0.1 until stopped. Read-only by default, no TLS. Every request needs the bearer token from the token file
+  help               Print this message or the help of the given subcommand(s)
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+  -V, --version            Print version
+
+##### boxcraft-cli mcp
+Serve the local BoxCraft MCP tools over stdio. Read-only by default. Needs --automation-read-root and --automation-write-root: tools take host files only inside them
+
+Usage: boxcraft-cli mcp [OPTIONS]
+
+Options:
+      --automation-read-root <DIR>   Existing folder tools may read installer media from. Repeat for more. Required
+      --library <LIBRARY>            Inventory file. Defaults to the per-user BoxCraft data directory
+      --automation-write-root <DIR>  Existing folder tools may write downloads to. Required
+      --machine <MACHINE>            Restrict inventory and operations to one existing machine UUID
+      --allow-write                  Allow library changes, disk allocation, power actions and snapshot edits
+      --allow-capture                Allow viewing the current console of a running managed VM
+      --allow-input                  Allow keys, typed text and pointer gestures in the selected machine. Requires --machine
+      --allow-library-input          Allow keys, typed text and pointer gestures in every machine of the library, including machines the session creates. With --machine it covers that machine only
+      --allow-guest-agent            Allow guest information, commands and file copies through the QEMU guest agent in the selected machine. Requires --machine. Commands run as the agent's user, usually root
+      --allow-library-guest-agent    Allow the guest agent tools in every machine of the library. With --machine it covers that machine only
+  -h, --help                         Print help
+
+##### boxcraft-cli host
+Report the native virtualization backend and its availability, and which QEMU is in use
+
+Usage: boxcraft-cli host [OPTIONS]
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli licenses
+List the third-party software bundled with BoxCraft, its licences and where its source is
+
+Usage: boxcraft-cli licenses [OPTIONS]
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+      --show <FILE>        Print one licence file the list names
+  -h, --help               Print help
+
+##### boxcraft-cli credits
+List the contributors and AI models credited in this copy. Built in, nothing is fetched
+
+Usage: boxcraft-cli credits [OPTIONS]
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli check
+Create and immediately release an empty VM. No guest code is run
+
+Usage: boxcraft-cli check [OPTIONS]
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli plan
+Suggest editable hardware and guest settings from a local ISO
+
+Usage: boxcraft-cli plan [OPTIONS] <ISO>
+
+Arguments:
+  <ISO>  
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli inspect
+Preview an OVF or the first descriptor of an OVA without extraction, a portable .boxcraft archive, a .vbox, .vmx or libvirt .xml machine, or a standalone .img, .raw, .qcow2, .vdi, .vhd or .vmdk disk. Nothing is copied, started or changed
+
+Usage: boxcraft-cli inspect [OPTIONS] <PATH>
+
+Arguments:
+  <PATH>  
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli import-archive
+Import a verified portable native .boxcraft archive with its disks, offline snapshot tree, and portable machine settings. Leaves the imported machine powered off and disconnected
+
+Usage: boxcraft-cli import-archive [OPTIONS] --trust-source <PATH>
+
+Arguments:
+  <PATH>  
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+      --name <NAME>        
+      --trust-source       Proceed after reviewing `inspect` for this untrusted archive source
+  -h, --help               Print help
+
+##### boxcraft-cli import-appliance
+Import one local raw or stream-optimized VMDK appliance as a QEMU disk machine. Leaves it powered off and disconnected. `inspect` shows what the appliance declares and what an import does not carry
+
+Usage: boxcraft-cli import-appliance [OPTIONS] --trust-source <PATH>
+
+Arguments:
+  <PATH>  
+
+Options:
+      --library <LIBRARY>            Inventory file. Defaults to the per-user BoxCraft data directory
+      --name <NAME>                  
+      --architecture <ARCHITECTURE>  Architecture of the system disk: x86, x86_64 or aarch64. Needed when the appliance does not say
+      --firmware <FIRMWARE>          Firmware used by the original VM: bios or uefi. Needed when the appliance does not say
+      --guest <GUEST>                Guest label, in place of the appliance's. On Arm64 a label that starts with Windows gets an NVMe disk and a USB disc drive, and any other gets VirtIO
+      --trust-source                 Proceed without authenticating OVF/OVA signatures or manifests
+  -h, --help                         Print help
+
+##### boxcraft-cli import-disk
+Copy a standalone raw, QCOW2, VDI, VHD or sparse VMDK disk (up to 128 GiB) into a new powered-off, disconnected QEMU machine
+
+Usage: boxcraft-cli import-disk [OPTIONS] --architecture <ARCHITECTURE> --firmware <FIRMWARE> <PATH>
+
+Arguments:
+  <PATH>  
+
+Options:
+      --library <LIBRARY>            Inventory file. Defaults to the per-user BoxCraft data directory
+      --name <NAME>                  
+      --architecture <ARCHITECTURE>  Architecture of the system disk: x86, x86_64 or aarch64
+      --firmware <FIRMWARE>          Firmware used by the original VM: bios or uefi. Arm64 is UEFI only
+      --guest <GUEST>                Guest label, which a disk file does not record. On Arm64 a label that starts with Windows gets an NVMe disk and a USB disc drive, and any other gets VirtIO
+  -h, --help                         Print help
+
+##### boxcraft-cli import-virtualbox
+Copy a trusted cold VirtualBox machine with nearby disks into a new QEMU disk machine
+
+Usage: boxcraft-cli import-virtualbox [OPTIONS] --architecture <ARCHITECTURE> --trust-source <PATH>
+
+Arguments:
+  <PATH>  
+
+Options:
+      --library <LIBRARY>            Inventory file. Defaults to the per-user BoxCraft data directory
+      --name <NAME>                  Override the VM name stored in the source settings
+      --architecture <ARCHITECTURE>  Guest architecture: use aarch64 for an Arm platform, or choose x86 or x86_64 for x86
+      --fresh-snapshot-firmware      Accept fresh QEMU UEFI variables for every imported disk checkpoint; boot repair or a recovery key may be needed because source boot entries, keys and TPM state are not kept
+      --trust-source                 Confirm the source VM is shut down and its settings and disk are trusted
+  -h, --help                         Print help
+
+##### boxcraft-cli import-vmware
+Copy a trusted cold VMware machine with one nearby single-file growable disk into a new QEMU disk machine
+
+Usage: boxcraft-cli import-vmware [OPTIONS] --architecture <ARCHITECTURE> --trust-source <PATH>
+
+Arguments:
+  <PATH>  
+
+Options:
+      --library <LIBRARY>            Inventory file. Defaults to the per-user BoxCraft data directory
+      --name <NAME>                  Override the VM name stored in the source settings
+      --architecture <ARCHITECTURE>  Guest bitness: x86 or x86_64
+      --trust-source                 Confirm the source VM is shut down and its settings and disk are trusted
+  -h, --help                         Print help
+
+##### boxcraft-cli import-libvirt
+Copy a trusted cold libvirt/QEMU domain XML (such as from GNOME Boxes or virt-manager) with 1 to 4 local file disks into a new powered-off, disconnected QEMU disk machine
+
+Usage: boxcraft-cli import-libvirt [OPTIONS] --trust-source <PATH>
+
+Arguments:
+  <PATH>  
+
+Options:
+      --library <LIBRARY>            Inventory file. Defaults to the per-user BoxCraft data directory
+      --name <NAME>                  Override the VM name stored in the domain XML
+      --architecture <ARCHITECTURE>  Guest architecture (inferred from the domain XML when declared)
+      --trust-source                 Confirm the source VM is shut down and its domain XML and disks are trusted
+  -h, --help                         Print help
+
+##### boxcraft-cli live
+Boot a disposable ISO (no disks or network). Wait for exit. On Linux the guest has no window: reconnect from the BoxCraft desktop or use capture, send-key and power with the same ID
+
+Usage: boxcraft-cli live [OPTIONS] <ID> <ISO>
+
+Arguments:
+  <ID>   
+  <ISO>  
+
+Options:
+      --library <LIBRARY>            Inventory file. Defaults to the per-user BoxCraft data directory
+      --usb <USB>                    
+      --gpu <GPU>                    
+      --emulate-with <EMULATE_WITH>  Use a trusted qemu-system-x86_64 executable for x86 BIOS software emulation. On an Apple silicon Mac an x86 machine is emulated without this, with QEMU from PATH, Homebrew or MacPorts
+  -h, --help                         Print help
+
+##### boxcraft-cli disk
+Allocate a new sparse disk. Optionally recover a previously interrupted allocation
+
+Usage: boxcraft-cli disk [OPTIONS] <ID>
+
+Arguments:
+  <ID>  
+
+Options:
+      --library <LIBRARY>          Inventory file. Defaults to the per-user BoxCraft data directory
+      --recover                    
+      --encrypt-stdin              Create the disk encrypted (Linux x86-64). Read one passphrase line from a pipe. It is not saved
+      --engine <auto|qemu|native>  Which engine the new disk belongs to, fixed once it exists: auto (QEMU where it can run this machine, else the host's own), qemu, or native (Apple Virtualization on a Mac, Hyper-V on Windows). A named engine that cannot run the machine here is refused with the reason [default: auto]
+  -h, --help                       Print help
+
+##### boxcraft-cli disk-encryption
+Show whether a machine's disk is encrypted, or change that while it is powered off (Linux x86-64). Passphrases are read as lines from a pipe and never saved. Memory, snapshots with memory and EFI variables are not covered, and the old copy of the disk is not wiped from free space
+
+Usage: boxcraft-cli disk-encryption [OPTIONS] <ID>
+
+Arguments:
+  <ID>  
+
+Options:
+      --encrypt            Encrypt the disk. Read the new passphrase
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+      --decrypt            Remove the encryption. Read the current passphrase
+      --change             Change the passphrase. Read the current passphrase, then the new one
+  -h, --help               Print help
+
+##### boxcraft-cli resize
+Grow a powered-off QEMU disk to a larger capacity. Never shrinks. Delete its snapshots first
+
+Usage: boxcraft-cli resize [OPTIONS] <ID> <GIB>
+
+Arguments:
+  <ID>   
+  <GIB>  
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli data-disk
+List a machine's data disks. Add an empty one of a size in GiB, or delete one for good, while the machine is powered off (Linux x86-64, or a QEMU disk on an Apple silicon Mac). Offline snapshots and clones cover attached data disks; appliance exports do not
+
+Usage: boxcraft-cli data-disk [OPTIONS] <ID>
+
+Arguments:
+  <ID>  
+
+Options:
+      --add <GIB>          
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+      --remove <DISK_ID>   Detach this data disk and delete its file. Requires --confirm
+      --confirm            
+  -h, --help               Print help
+
+##### boxcraft-cli optical
+Show the ISO kept in a machine's optical drive on this computer, save one or clear it (Linux x86-64, or a QEMU disk on an Apple silicon Mac). A start from disk inserts it and still boots the disk. The path is not stored in the library
+
+Usage: boxcraft-cli optical [OPTIONS] <ID>
+
+Arguments:
+  <ID>  
+
+Options:
+      --iso <ISO>          
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+      --clear              
+  -h, --help               Print help
+
+##### boxcraft-cli start
+Start in the background. On Windows wait instead: in VMConnect for a Hyper-V disk, with no window for a QEMU disk. Optionally boot a manual installer once with the writable disk attached
+
+Usage: boxcraft-cli start [OPTIONS] <ID>
+
+Arguments:
+  <ID>  
+
+Options:
+      --installer <INSTALLER>  
+      --library <LIBRARY>      Inventory file. Defaults to the per-user BoxCraft data directory
+      --usb <USB>              
+      --gpu <GPU>              
+      --passphrase-stdin       Unlock an encrypted disk (Linux x86-64). Read one passphrase line from a pipe
+      --disposable             Run this QEMU disk against temporary disk, UEFI variable and TPM overlays that are discarded when the guest stops. Writable shared folders still write to the host
+  -h, --help                   Print help
+
+##### boxcraft-cli install
+Install a catalog image that has a guided recipe, or stock English (United States) Windows 11 media (x64 on Linux, Arm64 on an Apple silicon Mac), unattended onto a new disk. Read one password line from a pipe
+
+Usage: boxcraft-cli install [OPTIONS] --user <USER> --hostname <HOSTNAME> --password-stdin <ID> <ISO>
+
+Arguments:
+  <ID>   
+  <ISO>  
+
+Options:
+      --library <LIBRARY>    Inventory file. Defaults to the per-user BoxCraft data directory
+      --user <USER>          
+      --hostname <HOSTNAME>  
+      --password-stdin       
+      --online               Agree that this recipe downloads packages from its distribution's servers during setup. Needed only by online recipes
+      --edition <EDITION>    Windows media: the edition as Setup names it, such as "Windows 11 Pro". Without it Setup asks in the console
+      --product-key-stdin    Windows media: read a product key from a second line of the pipe. Without it Windows is installed without a key and is not activated
+      --accept-license       Windows media: you accept the Microsoft Software License Terms. Without it Setup shows them in the console
+      --unverified-media     Windows media: you compared the SHA-256 this command reports with the value Microsoft publishes, and you trust the file
+      --no-virtio-drivers    Windows media: do not download or attach the VirtIO driver disc. Windows then has no QEMU guest agent, and on an Arm64 machine no network, until they are added
+  -h, --help                 Print help
+
+##### boxcraft-cli macos-image
+Describe Apple's latest macOS restore image for this Mac with Apple silicon, or a local .ipsw: its version, its download size and the least a guest needs. Nothing is downloaded
+
+Usage: boxcraft-cli macos-image [OPTIONS]
+
+Options:
+      --ipsw <IPSW>        
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli macos-download
+Download Apple's latest macOS restore image for this Mac into a folder, from Apple's servers. macos-image says how large it is first
+
+Usage: boxcraft-cli macos-download [OPTIONS] <DIRECTORY>
+
+Arguments:
+  <DIRECTORY>  
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli install-macos
+Install macOS on a machine labelled macOS, onto a new Apple Virtualization disk (a Mac with Apple silicon). The guest gets Apple's paravirtualized GPU with Metal. Without --user, start the machine afterwards and finish Setup Assistant, which shows Apple's licence, in the desktop's console
+
+Usage: boxcraft-cli install-macos [OPTIONS] <ID>
+
+Arguments:
+  <ID>  
+
+Options:
+      --ipsw <IPSW>            A local restore image (.ipsw)
+      --library <LIBRARY>      Inventory file. Defaults to the per-user BoxCraft data directory
+      --download <DIR>         Download Apple's latest restore image for this Mac into this folder first
+      --user <USER>            Unattended setup, for a macOS 27 or later guest on a macOS 27 or later Mac: the account name the first boot makes. Reads the password as one line from a pipe and starts the guest in the background
+      --full-name <FULL_NAME>  Unattended setup: the account's full name
+      --password-stdin         
+      --autologin              Unattended setup: log in to the account automatically at startup
+      --remote-login           Unattended setup: turn on Remote Login (SSH) in the guest
+      --accept-license         Unattended setup: you accept Apple's software licence agreement for macOS, which Setup Assistant would otherwise show you on the first boot
+  -h, --help                   Print help
+
+##### boxcraft-cli autostart
+Start every powered-off machine marked with --autostart true, in the background, one after another (Linux x86-64 disk guests). BoxCraft has no service that runs before login: call this from your own login script. A machine that fails to start is listed under `failed` and the others still start
+
+Usage: boxcraft-cli autostart [OPTIONS]
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli host-sleep
+Pause or resume running guests configured with `--on-host-sleep pause` around a host sleep/wake cycle (for example from a systemd-sleep or power-management hook). Never forces power off and leaves manually paused guests paused
+
+Usage: boxcraft-cli host-sleep [OPTIONS] <COMMAND>
+
+Commands:
+  prepare  Pause running guests configured with `--on-host-sleep pause` and mark them for wake
+  resume   Resume guests paused by `host-sleep prepare` whose live session still matches
+  help     Print this message or the help of the given subcommand(s)
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli sync-time
+Set a running disk guest's clock from this computer's, for example after the host slept (on a Linux x86-64 or Apple silicon host). The guest must run qemu-guest-agent. `power UUID resume` does this by itself
+
+Usage: boxcraft-cli sync-time [OPTIONS] <ID>
+
+Arguments:
+  <ID>  
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli status
+Query the persistent session and last installer state
+
+Usage: boxcraft-cli status [OPTIONS] <ID>
+
+Arguments:
+  <ID>  
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli log
+Print the troubleshooting log of a disk guest: start, stop and failure lines and QEMU startup messages
+
+Usage: boxcraft-cli log [OPTIONS] <ID>
+
+Arguments:
+  <ID>  
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli support-bundle
+Write a redacted support bundle (ZIP) for the whole library or one machine. Nothing is sent anywhere. --dry-run prints every entry in full and writes nothing
+
+Usage: boxcraft-cli support-bundle [OPTIONS] [FILE]
+
+Arguments:
+  [FILE]  New file to write. An existing file is never replaced
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+      --machine <MACHINE>  Include only this machine
+      --dry-run            
+  -h, --help               Print help
+
+##### boxcraft-cli serial-log
+Print the last 64 KiB a disk guest wrote to its serial port (Linux x86-64 or a QEMU disk on an Apple silicon Mac, serial set to log or socket). The guest chooses this text. It can contain secrets
+
+Usage: boxcraft-cli serial-log [OPTIONS] <ID>
+
+Arguments:
+  <ID>  
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli serial-socket
+Print the private Unix socket of a disk guest's serial port (Linux x86-64 or a QEMU disk on an Apple silicon Mac, serial set to socket). On macOS, a long path also gets a directory and relative path for local tools. One client at a time
+
+Usage: boxcraft-cli serial-socket [OPTIONS] <ID>
+
+Arguments:
+  <ID>  
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli serial-send
+Type text on a running disk guest's serial port (serial set to socket) and print the lines it writes back. Connects to the socket, sends, reads for --wait-ms and lets go. Refused while another program holds the socket
+
+Usage: boxcraft-cli serial-send [OPTIONS] <ID> <TEXT>
+
+Arguments:
+  <ID>    
+  <TEXT>  Sent as UTF-8 bytes, at most 4096. Use --enter to end the line
+
+Options:
+      --enter              Press Enter after the text: a carriage return, as a serial terminal sends
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+      --wait-ms <WAIT_MS>  How long to collect the guest's answer, in milliseconds, at most 10000 [default: 1000]
+  -h, --help               Print help
+
+##### boxcraft-cli activity
+Read CPU count, memory, disk I/O counters and device presence for the current boot
+
+Usage: boxcraft-cli activity [OPTIONS] <ID>
+
+Arguments:
+  <ID>  
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli memory
+Set the memory target in MiB of a running Linux disk guest started with --balloon true, between a quarter of its memory (256 MiB at least) and all of it. Prints what the guest holds right after; `activity` follows it
+
+Usage: boxcraft-cli memory [OPTIONS] <ID> <MIB>
+
+Arguments:
+  <ID>   
+  <MIB>  
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli remote-display
+Show, set or turn off the remote display of a QEMU disk guest on Linux or an Apple silicon Mac: a VNC listener for other clients. VNC's password is weak (8 characters) and the traffic is not encrypted, so keep 127.0.0.1 and use an SSH tunnel. --port saves the setting and opens nothing. --password-stdin opens it on a running guest with one 8-character line from a pipe, and is needed again after each start: the password is never saved
+
+Usage: boxcraft-cli remote-display [OPTIONS] <ID>
+
+Arguments:
+  <ID>  
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+      --port <PORT>        Host port from 1024 to 65535
+      --address <ADDRESS>  Listen on this IP address instead of 127.0.0.1. Opening it then needs --expose-to-network every time
+      --expose-to-network  Accept that other computers can reach the guest's screen and keyboard at the saved address
+      --password-stdin     
+      --off                Stop listening, disconnect the clients and clear the setting
+  -h, --help               Print help
+
+##### boxcraft-cli forward
+Show or replace local NAT port rules. Repeat --rule tcp:2222:22 to set multiple rules
+
+Usage: boxcraft-cli forward [OPTIONS] <ID>
+
+Arguments:
+  <ID>  
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+      --rule <RULE>        
+      --clear              
+  -h, --help               Print help
+
+##### boxcraft-cli auto-snapshot
+Show or set how many automatic snapshots a disk guest keeps (Linux x86-64, or a QEMU disk on an Apple silicon Mac). One is taken before each start from disk and the oldest automatic ones are deleted. --keep 0 turns them off
+
+Usage: boxcraft-cli auto-snapshot [OPTIONS] <ID>
+
+Arguments:
+  <ID>  
+
+Options:
+      --keep <KEEP>        
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli share
+Show or replace host folders a disk guest may mount on a Linux x86-64 or Apple silicon host. Repeat --folder docs=/host/folder (read-only) or docs:rw=/host/folder. Prints the mount command to run in the guest
+
+Usage: boxcraft-cli share [OPTIONS] <ID>
+
+Arguments:
+  <ID>  
+
+Options:
+      --folder <FOLDER>    
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+      --clear              
+  -h, --help               Print help
+
+##### boxcraft-cli floppy
+Show the floppy image kept in a machine's drive A: on this computer, save one or clear it (x86 QEMU disk guests on Linux x86-64 or an Apple silicon Mac). A start from disk boots the floppy first. A guest running with a floppy drive gets the new disk, or an empty drive, at once: use this to swap disks during an installation. Write-protected unless --writable
+
+Usage: boxcraft-cli floppy [OPTIONS] <ID>
+
+Arguments:
+  <ID>  
+
+Options:
+      --image <IMAGE>      A raw image of a standard floppy size. Only its size is read
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+      --writable           Let the guest write to the image file
+      --clear              
+  -h, --help               Print help
+
+##### boxcraft-cli device
+Connect or disconnect the virtual cable, or request optical ejection
+
+Usage: boxcraft-cli device [OPTIONS] <ID> <ACTION>
+
+Arguments:
+  <ID>      
+  <ACTION>  [possible values: connect, disconnect, eject]
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli network-delay
+Change the packet delay of a running Linux disk guest now, for this session only: packets are held and released together every MS milliseconds, 0 (off) to 1000. Save it with edit --network-delay-ms
+
+Usage: boxcraft-cli network-delay [OPTIONS] <ID> <MS>
+
+Arguments:
+  <ID>  
+  <MS>  
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli power
+Send a power command to a disk guest. Off and reset require --confirm
+
+Usage: boxcraft-cli power [OPTIONS] <ID> <ACTION>
+
+Arguments:
+  <ID>      
+  <ACTION>  [possible values: pause, resume, shutdown, reset, off]
+
+Options:
+      --confirm            
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli suspend
+Suspend a running QEMU disk guest to disk: save its memory and devices in its folder and stop it. `start UUID` resumes it where it was. --discard deletes the saved state of a suspended guest instead, which then starts from its disk as after a power cut. Not for Apple or Hyper-V disks
+
+Usage: boxcraft-cli suspend [OPTIONS] <ID>
+
+Arguments:
+  <ID>  
+
+Options:
+      --discard            
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli clone
+Make an independent, powered-off copy of a disk guest (including attached data disks). Pass --with-snapshots on a QEMU disk to copy offline snapshot history, tree and UEFI variables
+
+Usage: boxcraft-cli clone [OPTIONS] <ID> <NAME>
+
+Arguments:
+  <ID>    
+  <NAME>  
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+      --with-snapshots     Copy offline QCOW2 snapshots, snapshot tree, saved UEFI variables and snapshot metadata
+  -h, --help               Print help
+
+##### boxcraft-cli export-disk
+Export a stopped QEMU system disk as VDI, VHD or VMDK, selected by the filename extension. The result lists what the file holds and what it leaves out
+
+Usage: boxcraft-cli export-disk [OPTIONS] <ID> <DESTINATION>
+
+Arguments:
+  <ID>           
+  <DESTINATION>  
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+      --without-tpm        Export a machine that has a TPM without the TPM's state, which is never exported. The guest loses what it sealed to the TPM: for Windows, BitLocker keys and Windows Hello
+  -h, --help               Print help
+
+##### boxcraft-cli export-appliance
+Export a powered-off BIOS or UEFI machine, x86, x86-64 or Arm64, as OVA or loose OVF, without snapshots, network configuration or the UEFI variables file. The result lists what is left out
+
+Usage: boxcraft-cli export-appliance [OPTIONS] <ID> <DESTINATION>
+
+Arguments:
+  <ID>           
+  <DESTINATION>  
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+      --loose-ovf          Write appliance.ovf and disk.vmdk into a new destination directory
+      --without-tpm        Export a machine that has a TPM without the TPM's state, which is never exported. The copy arrives with the TPM off and loses what the guest sealed to it: for Windows, BitLocker keys and Windows Hello
+  -h, --help               Print help
+
+##### boxcraft-cli export-archive
+Export a powered-off QEMU machine as a portable native .boxcraft archive carrying its system and data disks, offline snapshot DAG, and sanitized portable hardware settings. TPM secrets and host-local settings are never exported
+
+Usage: boxcraft-cli export-archive [OPTIONS] <ID> <DESTINATION>
+
+Arguments:
+  <ID>           
+  <DESTINATION>  
+
+Options:
+      --include-uefi-vars  Include UEFI variable stores (`vars.fd` and per-snapshot saved variables) for a UEFI machine
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+      --without-tpm        Export a machine that has a TPM without its TPM state, which is never exported
+  -h, --help               Print help
+
+##### boxcraft-cli send-key
+Press one guest key, such as enter, up, esc or f12, alone or with ctrl, alt, shift or super held: shift+f10, ctrl+c, alt+f4, ctrl+alt+f3, super. A key is a name, a lowercase letter, a digit or an unshifted US-keyboard symbol. Ctrl+alt+delete requires --confirm
+
+Usage: boxcraft-cli send-key [OPTIONS] <ID> <KEY>
+
+Arguments:
+  <ID>   
+  <KEY>  
+
+Options:
+      --confirm            
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli type-text
+Type text into a running background guest as key presses on a US keyboard: printable ASCII, Tab and line breaks, up to 2,000 characters. A line break presses Enter. Nothing is typed when the text holds any other character
+
+Usage: boxcraft-cli type-text [OPTIONS] <ID> <TEXT>
+
+Arguments:
+  <ID>    
+  <TEXT>  
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli click
+Click a pointer button at a pixel of a running background guest's display, as `capture` shows it
+
+Usage: boxcraft-cli click [OPTIONS] <ID> <X> <Y>
+
+Arguments:
+  <ID>  
+  <X>   
+  <Y>   
+
+Options:
+      --button <BUTTON>    left, middle or right [default: left]
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+      --count <COUNT>      Presses in quick succession: 2 is a double click [default: 1]
+  -h, --help               Print help
+
+##### boxcraft-cli drag
+Press the left pointer button at one pixel of a running background guest's display, move to another and release there
+
+Usage: boxcraft-cli drag [OPTIONS] <ID> <FROM_X> <FROM_Y> <TO_X> <TO_Y>
+
+Arguments:
+  <ID>      
+  <FROM_X>  
+  <FROM_Y>  
+  <TO_X>    
+  <TO_Y>    
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli scroll
+Turn the pointer wheel over a pixel of a running background guest's display: NOTCHES down when positive, up when negative, at most 30
+
+Usage: boxcraft-cli scroll [OPTIONS] <ID> <X> <Y> <NOTCHES>
+
+Arguments:
+  <ID>       
+  <X>        
+  <Y>        
+  <NOTCHES>  
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli capture
+Save a guest-only PNG without interrupting the desktop console
+
+Usage: boxcraft-cli capture [OPTIONS] <ID> <FILE>
+
+Arguments:
+  <ID>    
+  <FILE>  
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli wait-display
+Wait until a running guest's display changes, or until it has stopped changing, and say which happened. `reached` is false when the timeout passed first
+
+Usage: boxcraft-cli wait-display [OPTIONS] <ID>
+
+Arguments:
+  <ID>  
+
+Options:
+      --library <LIBRARY>      Inventory file. Defaults to the per-user BoxCraft data directory
+      --until <UNTIL>          change: the display differs from how it looked at the start. settle: it stayed the same for --quiet-ms [default: settle]
+      --timeout <TIMEOUT>      Seconds to wait at most, up to 120 [default: 30]
+      --quiet-ms <QUIET_MS>    For settle: how long the display must stay the same, in milliseconds, up to 30000 [default: 2000]
+      --threshold <THRESHOLD>  Pixels that must differ for two frames to count as different. By default a thousandth of the display, which a blinking text cursor stays under. 1 counts any pixel
+  -h, --help                   Print help
+
+##### boxcraft-cli capture-traffic
+Record a running disk guest's network traffic as a pcap file for tcpdump or Wireshark (Linux x86-64). Files go to the captures folder inside the machine's private folder and stop at 256 MiB. They hold everything the guest sent and received, including passwords and personal data sent without encryption. Keep them private. Delete takes the file name that list prints. Each finished capture is listed with its frame count, first and last frame time, bytes and most common protocols, or the reason it has none
+
+Usage: boxcraft-cli capture-traffic [OPTIONS] <ID> <ACTION> [NAME]
+
+Arguments:
+  <ID>      
+  <ACTION>  [possible values: start, stop, list, delete]
+  [NAME]    
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli send-file
+Copy one host file of up to 64 MiB to a new path in a running disk guest. The guest must run qemu-guest-agent
+
+Usage: boxcraft-cli send-file [OPTIONS] <ID> <FILE> <GUEST_PATH>
+
+Arguments:
+  <ID>          
+  <FILE>        
+  <GUEST_PATH>  
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli send-dir
+Copy one host directory (up to 64 MiB, 256 files, depth 16, rejecting all symbolic links) into a POSIX directory inside a running disk guest through qemu-guest-agent
+
+Usage: boxcraft-cli send-dir [OPTIONS] <ID> <DIRECTORY> <GUEST_PATH>
+
+Arguments:
+  <ID>          
+  <DIRECTORY>   
+  <GUEST_PATH>  
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli fetch-file
+Copy one guest file of up to 64 MiB from a running disk guest to a new host path. The guest must run qemu-guest-agent
+
+Usage: boxcraft-cli fetch-file [OPTIONS] <ID> <GUEST_PATH> <FILE>
+
+Arguments:
+  <ID>          
+  <GUEST_PATH>  
+  <FILE>        
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+
+##### boxcraft-cli fetch-dir
+Copy one POSIX guest directory (up to 64 MiB, 256 files, depth 16, rejecting symbolic links) from a running disk guest to a new host directory through qemu-guest-agent
+
+Usage: boxcraft-cli fetch-dir [OPTIONS] <ID> <GUEST_PATH> <DIRECTORY>
+
+Arguments:
+  <ID>          
+  <GUEST_PATH>  
+  <DIRECTORY>   
+
+Options:
+      --library <LIBRARY>  Inventory file. Defaults to the per-user BoxCraft data directory
+  -h, --help               Print help
+

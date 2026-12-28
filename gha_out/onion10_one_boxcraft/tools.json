@@ -1,0 +1,329 @@
+[
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Host capabilities"
+},
+"description": "Probe the native virtualization backend without starting a VM.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"type": "object"
+},
+"name": "host_capabilities",
+"title": "Host capabilities"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "List bridges"
+},
+"description": "List what a bridged disk guest can join on this host, each with the reason it cannot be used, if any. Changes nothing on the host.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"type": "object"
+},
+"name": "list_bridges",
+"title": "List bridges"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "List virtual networks"
+},
+"description": "List all library-defined named virtual networks (mode, IPv4/IPv6 subnet, DHCP start, DNS domain, active state) and which machines attach to each.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"type": "object"
+},
+"name": "list_networks",
+"title": "List virtual networks"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "List machines"
+},
+"description": "List machine IDs, names, guest labels and disk presence in this library.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"type": "object"
+},
+"name": "list_machines",
+"title": "List machines"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Machine details"
+},
+"description": "Read a saved VM definition and managed disk metadata.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"id": {
+"description": "Machine UUID from list_machines",
+"type": "string"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"name": "get_machine",
+"title": "Machine details"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Machine status"
+},
+"description": "Read the persistent VM power and guided setup state.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"id": {
+"description": "Machine UUID from list_machines",
+"type": "string"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"name": "machine_status",
+"title": "Machine status"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Machine activity"
+},
+"description": "Sample the running or paused VM. Guest CPU count, configured memory, installer presence, NAT adapter and system disk bytes since launch.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"id": {
+"description": "Machine UUID from list_machines",
+"type": "string"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"name": "machine_activity",
+"title": "Machine activity"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "List snapshots"
+},
+"description": "List the disk snapshots of a guest, running or off, as a tree with the snapshot the current state is based on.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"id": {
+"description": "Machine UUID from list_machines",
+"type": "string"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"name": "list_snapshots",
+"title": "List snapshots"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "List kept disks"
+},
+"description": "List the machine folders a removal kept, which no definition points to: the folder UUID, the space it takes, its engine, and the name, guest label, CPUs and memory of the definition saved with it, absent for a folder kept before definitions were saved. partly_deleted marks a folder whose deletion stopped, which deleting it again finishes.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"type": "object"
+},
+"name": "list_kept_disks",
+"title": "List kept disks"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Installer catalog"
+},
+"description": "Read the bundled ISO catalog without downloading anything.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"type": "object"
+},
+"name": "installer_catalog",
+"title": "Installer catalog"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Plan from an installer"
+},
+"description": "Read a local ISO inside a read root and suggest a guest label, hardware, firmware and architecture for it, with guidance. Nothing is created, mounted or started. The suggestions are hints from the media's label and name.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"iso": {
+"description": "Installer ISO: a host path inside an automation read root",
+"type": "string"
+}
+},
+"required": [
+"iso"
+],
+"type": "object"
+},
+"name": "plan_installer",
+"title": "Plan from an installer"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Troubleshooting log"
+},
+"description": "Read a disk guest's troubleshooting log: start requests, start failures with the hypervisor's startup messages, stop requests and exits, each with a UTC time. Read it first when start_machine fails or a guest stops unexpectedly.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"id": {
+"description": "Machine UUID from list_machines",
+"type": "string"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"name": "machine_log",
+"title": "Troubleshooting log"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Traffic capture summaries"
+},
+"description": "List a Linux disk guest's traffic captures by file name and size, each finished one with its frame count, first and last frame time, bytes and most common protocols, or the reason it has none. The frames themselves, their addresses and their contents are never returned, and captures cannot be started, read or deleted here.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"id": {
+"description": "Machine UUID from list_machines",
+"type": "string"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"name": "capture_summaries",
+"title": "Traffic capture summaries"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Explain settings"
+},
+"description": "List every setting of a machine with its label, current value, a short explanation, where a person changes it and whether only a Linux host reads it.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"id": {
+"description": "Machine UUID from list_machines",
+"type": "string"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"name": "explain_settings",
+"title": "Explain settings"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Guest tools advice"
+},
+"description": "Name the guest packages BoxCraft features rely on, install commands for this machine's guest label, and pre-change checkpoint readiness and rollback guidance. Nothing is installed or checkpointed.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"id": {
+"description": "Machine UUID from list_machines",
+"type": "string"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"name": "guest_tools",
+"title": "Guest tools advice"
+}
+]
