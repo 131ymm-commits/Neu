@@ -1,0 +1,111 @@
+{
+ "клон": "filmcraft",
+ "снимок": "4ef95a732e822f78ff1aef9b28add26af7b1e263",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "cpal": [
+   "46a1628163de"
+  ],
+  "craft-libs": [
+   "52b9746cbc2f"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "winprint.rs": [
+   "08c5460c2874"
+  ],
+  "egui": [
+   "327a96f97134"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [
+  "repository = \"https://github.com/storytold/filmcraft\""
+ ],
+ "ставит себе": [
+  "run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends libasound2-dev libxkbcommon-dev libwayland-dev"
+ ],
+ "своя ревизия": "52b9746cbc2f",
+ "минут всего": 144.2,
+ "своя": {
+  "всего проверок": 5777,
+  "доля": "1/2",
+  "запущено": 2870,
+  "прошли оба раза": 2870,
+  "не прошли оба раза": 0,
+  "сборка, минут": 30.0,
+  "минут": 50.8,
+  "примеры непрошедших": []
+ },
+ "общая": {
+  "подмен добавлено": [
+   "kurbo",
+   "simplecss",
+   "skrifa",
+   "usvg"
+  ],
+  "подмен убрано": [],
+  "поднять пакетов": 29,
+  "поднялось": 29,
+  "всего проверок": 5777,
+  "доля": "1/2",
+  "запущено": 2870,
+  "прошли оба раза": 2862,
+  "не прошли оба раза": 8,
+  "сборка, минут": 31.2,
+  "минут": 52.1,
+  "примеры непрошедших": [
+   "filmcraft-ui-egui agents::tests::the_link_follows_the_switch_and_hands_requests_to_the_app",
+   "filmcraft-ui-egui::it color_ui::lumetri_presets_in_the_effects_panel",
+   "filmcraft-ui-egui::it media_search_ui::search_unused_sources_and_open_a_hit_without_editing_the_document",
+   "filmcraft-ui-egui::it mixer_ui::clip_mixer_strips_follow_the_playhead",
+   "filmcraft-ui-egui::it mixer_ui::track_mixer_controls_by_id_and_by_drag",
+   "filmcraft-ui-egui::it panels_ui::opening_presets_folder_scans_the_library",
+   "filmcraft-ui-egui::it timeline_tabs_ui::a_reopened_project_shows_its_tabs_as_they_were_left",
+   "filmcraft-ui-egui::it transform_handles_ui::transform_effect_handles_and_double_click_selection"
+  ]
+ },
+ "сравнение": {
+  "проверок, проходящих на своей": 2870,
+  "из них проходят на общей": 2862,
+  "сломались": 8,
+  "исчезли": 0,
+  "то так, то эдак": 0,
+  "починились": 0,
+  "какие сломались": [
+   "filmcraft-ui-egui agents::tests::the_link_follows_the_switch_and_hands_requests_to_the_app",
+   "filmcraft-ui-egui::it color_ui::lumetri_presets_in_the_effects_panel",
+   "filmcraft-ui-egui::it media_search_ui::search_unused_sources_and_open_a_hit_without_editing_the_document",
+   "filmcraft-ui-egui::it mixer_ui::clip_mixer_strips_follow_the_playhead",
+   "filmcraft-ui-egui::it mixer_ui::track_mixer_controls_by_id_and_by_drag",
+   "filmcraft-ui-egui::it panels_ui::opening_presets_folder_scans_the_library",
+   "filmcraft-ui-egui::it timeline_tabs_ui::a_reopened_project_shows_its_tabs_as_they_were_left",
+   "filmcraft-ui-egui::it transform_handles_ui::transform_effect_handles_and_double_click_selection"
+  ],
+  "какие исчезли": []
+ },
+ "почему сломались": {
+  "filmcraft-ui-egui agents::tests::the_link_follows_the_switch_and_hands_requests_to_the_app": "thread 'agents::tests::the_link_follows_the_switch_and_hands_requests_to_the_app' (115800) panicked at crates/ui-egui/src/agents.rs:94:62\nthread 'agents::tests::the_link_follows_the_switch_and_hands_requests_to_the_app' (115800) panicked at crates/ui-egui/src/agents.rs:94:62:\nthe started server hands over its requests\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "filmcraft-ui-egui::it color_ui::lumetri_presets_in_the_effects_panel": "thread 'color_ui::lumetri_presets_in_the_effects_panel' (117985) panicked at crates/ui-egui/tests/it/support.rs:590:9\nthread 'color_ui::lumetri_presets_in_the_effects_panel' (117985) panicked at crates/ui-egui/tests/it/support.rs:590:9:\nassertion `left == right` failed: ui.click {\"id\":\"effects.folder.Lumetri Presets/Monochrome\"} failed: {\"error\":\"no widget keyed \\\"effects.folder.Lumetri Presets/Monochrome\\\" on screen (try ui.inspect)\",\"ok\":false}\n  left: Bool(false)\n right: Bool(true)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "filmcraft-ui-egui::it media_search_ui::search_unused_sources_and_open_a_hit_without_editing_the_document": "thread 'media_search_ui::search_unused_sources_and_open_a_hit_without_editing_the_document' (120314) panicked at crates/ui-egui/tests/it/media_search_ui.rs:75:5\nthread 'media_search_ui::search_unused_sources_and_open_a_hit_without_editing_the_document' (120314) panicked at crates/ui-egui/tests/it/media_search_ui.rs:75:5:\nassertion `left == right` failed\n  left: None\n right: Some(ItemId(5))\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "filmcraft-ui-egui::it mixer_ui::clip_mixer_strips_follow_the_playhead": "thread 'mixer_ui::clip_mixer_strips_follow_the_playhead' (120728) panicked at crates/ui-egui/tests/it/mixer_ui.rs:144:5\nthread 'mixer_ui::clip_mixer_strips_follow_the_playhead' (120728) panicked at crates/ui-egui/tests/it/mixer_ui.rs:144:5:\nclip volume lowered from the demo's -8 dB: -8\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "filmcraft-ui-egui::it mixer_ui::track_mixer_controls_by_id_and_by_drag": "thread 'mixer_ui::track_mixer_controls_by_id_and_by_drag' (120793) panicked at crates/ui-egui/tests/it/mixer_ui.rs:85:5\nthread 'mixer_ui::track_mixer_controls_by_id_and_by_drag' (120793) panicked at crates/ui-egui/tests/it/mixer_ui.rs:85:5:\nthe held fader must affect the live mix\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "filmcraft-ui-egui::it panels_ui::opening_presets_folder_scans_the_library": "thread 'panels_ui::opening_presets_folder_scans_the_library' (122410) panicked at crates/ui-egui/tests/it/panels_ui.rs:805:5\nthread 'panels_ui::opening_presets_folder_scans_the_library' (122410) panicked at crates/ui-egui/tests/it/panels_ui.rs:805:5:\nopening Presets loads the dropped file\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "filmcraft-ui-egui::it timeline_tabs_ui::a_reopened_project_shows_its_tabs_as_they_were_left": "thread 'timeline_tabs_ui::a_reopened_project_shows_its_tabs_as_they_were_left' (125618) panicked at crates/ui-egui/tests/it/support.rs:590:9\nthread 'timeline_tabs_ui::a_reopened_project_shows_its_tabs_as_they_were_left' (125618) panicked at crates/ui-egui/tests/it/support.rs:590:9:\nassertion `left == right` failed: ui.click {\"id\":\"timeline.tab.21\"} failed: {\"error\":\"no widget keyed \\\"timeline.tab.21\\\" on screen (try ui.inspect)\",\"ok\":false}\n  left: Bool(false)\n right: Bool(true)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "filmcraft-ui-egui::it transform_handles_ui::transform_effect_handles_and_double_click_selection": "thread 'transform_handles_ui::transform_effect_handles_and_double_click_selection' (126495) panicked at crates/ui-egui/tests/it/transform_handles_ui.rs:328:5\nthread 'transform_handles_ui::transform_effect_handles_and_double_click_selection' (126495) panicked at crates/ui-egui/tests/it/transform_handles_ui.rs:328:5:\nassertion `left == right` failed\n  left: Null\n right: Object {\"clip\": Number(32), \"effect\": String(\"motion\"), \"instance\": Number(0)}\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+ },
+ "судья": {
+  "пакеты": [
+   "filmcraft-ui-egui"
+  ],
+  "проверок": 1415,
+  "покраснели": 1,
+  "покраснели и во второй раз": [
+   "filmcraft-ui-egui::it settings_ui::reset_appearance_saves_and_drops_a_pending_pick"
+  ],
+  "замечена": true
+ }
+}
