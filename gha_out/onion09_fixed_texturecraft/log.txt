@@ -1,4 +1,4 @@
-клон texturecraft, сценарии: коммит afa3e3ce8778f5dc54c99bc916a83cf852e735dd
+клон texturecraft, сценарии: коммит 0f08c0014b7f90879fed0c281710454a7171f564
 /dev/root       145G   54G   91G  38% /
 Unable to find image 'ubuntu:24.04' locally
 24.04: Pulling from library/ubuntu
