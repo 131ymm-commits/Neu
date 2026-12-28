@@ -1,0 +1,614 @@
+{
+ "программа": "soundcraft",
+ "вид": "own",
+ "минут всего": 0.8,
+ "вопросы": {
+  "вопросов": 825,
+  "годных": 676,
+  "молчит": [],
+  "закончилась": [],
+  "негодные": {
+   "команды 1: папка": [
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8038/links\", \"SoundCraft Autosave/Untitled 1798459200000-8038/lock\", \"SoundCraft Autosave/Untitled 179",
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8096/links\", \"SoundCraft Autosave/Untitled 1798459200000-8096/lock\", \"SoundCraft Autosave/Untitled 179"
+   ],
+   "команды 1: папка/SoundCraft Autosave/Untitled 1798459200000-8038/links": [
+    "[{\"len\":2703,\"hash\":17721571499176012018,\"from\":null,\"saved_to\":\"\"}]",
+    "нет ответа"
+   ],
+   "команды 1: папка/SoundCraft Autosave/Untitled 1798459200000-8038/lock": [
+    "",
+    "нет ответа"
+   ],
+   "команды 1: папка/SoundCraft Autosave/Untitled 1798459200000-8038/origin": [
+    "",
+    "нет ответа"
+   ],
+   "команды 1: папка/SoundCraft Autosave/Untitled 1798459200000-8038/origin-length": [
+    "",
+    "нет ответа"
+   ],
+   "команды 1: папка/SoundCraft Autosave/Untitled 1798459200000-8038/session.scraft": [
+    "{\n  \"format_version\": 1,\n  \"name\": \"Untitled\",\n  \"sample_rate\": 48000,\n  \"bit_depth\": \"Int24\",\n  \"fr",
+    "нет ответа"
+   ],
+   "команды 3: папка": [
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8043/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8043/Audio Files/Hats 3.wav",
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8101/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8101/Audio Files/Hats 3.wav"
+   ],
+   "команды 3: папка/SoundCraft Autosave/Untitled 1798459200000-8043/Audio Files/Bass 4.wav": [
+    "11017844 57773ffc52362577",
+    "нет ответа"
+   ],
+   "команды 3: папка/SoundCraft Autosave/Untitled 1798459200000-8043/Audio Files/Hats 3.wav": [
+    "11017844 0d307683b5621a32",
+    "нет ответа"
+   ],
+   "команды 3: папка/SoundCraft Autosave/Untitled 1798459200000-8043/Audio Files/Kick 1.wav": [
+    "11017844 ea50eee9fb6bbe20",
+    "нет ответа"
+   ],
+   "команды 3: папка/SoundCraft Autosave/Untitled 1798459200000-8043/Audio Files/Pad 5.wav": [
+    "22035572 5c3d5396b5236ea8",
+    "нет ответа"
+   ],
+   "команды 3: папка/SoundCraft Autosave/Untitled 1798459200000-8043/Audio Files/Snare 2.wav": [
+    "11017844 cc95362d970f7036",
+    "нет ответа"
+   ],
+   "команды 3: папка/SoundCraft Autosave/Untitled 1798459200000-8043/links": [
+    "[{\"len\":94852,\"hash\":10961310181165451265,\"from\":null,\"saved_to\":\"\"},{\"len\":94979,\"hash\":97257048751",
+    "нет ответа"
+   ],
+   "команды 3: папка/SoundCraft Autosave/Untitled 1798459200000-8043/lock": [
+    "",
+    "нет ответа"
+   ],
+   "команды 3: папка/SoundCraft Autosave/Untitled 1798459200000-8043/origin": [
+    "",
+    "нет ответа"
+   ],
+   "команды 3: папка/SoundCraft Autosave/Untitled 1798459200000-8043/origin-length": [
+    "",
+    "нет ответа"
+   ],
+   "команды 3: папка/SoundCraft Autosave/Untitled 1798459200000-8043/session.scraft": [
+    "{\n  \"format_version\": 1,\n  \"name\": \"Untitled\",\n  \"sample_rate\": 48000,\n  \"bit_depth\": \"Int24\",\n  \"fr",
+    "нет ответа"
+   ],
+   "команды 4: папка": [
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8046/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8046/Audio Files/Hats 3.wav",
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8104/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8104/Audio Files/Hats 3.wav"
+   ],
+   "команды 4: папка/SoundCraft Autosave/Untitled 1798459200000-8046/Audio Files/Bass 4.wav": [
+    "11017844 57773ffc52362577",
+    "нет ответа"
+   ],
+   "команды 4: папка/SoundCraft Autosave/Untitled 1798459200000-8046/Audio Files/Hats 3.wav": [
+    "11017844 0d307683b5621a32",
+    "нет ответа"
+   ],
+   "команды 4: папка/SoundCraft Autosave/Untitled 1798459200000-8046/Audio Files/Kick 1.wav": [
+    "11017844 ea50eee9fb6bbe20",
+    "нет ответа"
+   ],
+   "команды 4: папка/SoundCraft Autosave/Untitled 1798459200000-8046/Audio Files/Pad 5.wav": [
+    "22035572 5c3d5396b5236ea8",
+    "нет ответа"
+   ],
+   "команды 4: папка/SoundCraft Autosave/Untitled 1798459200000-8046/Audio Files/Snare 2.wav": [
+    "11017844 cc95362d970f7036",
+    "нет ответа"
+   ],
+   "команды 4: папка/SoundCraft Autosave/Untitled 1798459200000-8046/links": [
+    "[{\"len\":94912,\"hash\":17642263033275892434,\"from\":null,\"saved_to\":\"\"},{\"len\":96911,\"hash\":12580503144",
+    "нет ответа"
+   ],
+   "команды 4: папка/SoundCraft Autosave/Untitled 1798459200000-8046/lock": [
+    "",
+    "нет ответа"
+   ],
+   "команды 4: папка/SoundCraft Autosave/Untitled 1798459200000-8046/origin": [
+    "",
+    "нет ответа"
+   ],
+   "команды 4: папка/SoundCraft Autosave/Untitled 1798459200000-8046/origin-length": [
+    "",
+    "нет ответа"
+   ],
+   "команды 4: папка/SoundCraft Autosave/Untitled 1798459200000-8046/session.scraft": [
+    "{\n  \"format_version\": 1,\n  \"name\": \"Untitled\",\n  \"sample_rate\": 48000,\n  \"bit_depth\": \"Int24\",\n  \"fr",
+    "нет ответа"
+   ],
+   "команды 5: папка": [
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8049/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8049/Audio Files/Hats 3.wav",
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8107/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8107/Audio Files/Hats 3.wav"
+   ],
+   "команды 5: папка/SoundCraft Autosave/Untitled 1798459200000-8049/Audio Files/Bass 4.wav": [
+    "11017844 57773ffc52362577",
+    "нет ответа"
+   ],
+   "команды 5: папка/SoundCraft Autosave/Untitled 1798459200000-8049/Audio Files/Hats 3.wav": [
+    "11017844 0d307683b5621a32",
+    "нет ответа"
+   ],
+   "команды 5: папка/SoundCraft Autosave/Untitled 1798459200000-8049/Audio Files/Kick 1.wav": [
+    "11017844 ea50eee9fb6bbe20",
+    "нет ответа"
+   ],
+   "команды 5: папка/SoundCraft Autosave/Untitled 1798459200000-8049/Audio Files/Pad 5.wav": [
+    "22035572 5c3d5396b5236ea8",
+    "нет ответа"
+   ],
+   "команды 5: папка/SoundCraft Autosave/Untitled 1798459200000-8049/Audio Files/Snare 2.wav": [
+    "11017844 cc95362d970f7036",
+    "нет ответа"
+   ],
+   "команды 5: папка/SoundCraft Autosave/Untitled 1798459200000-8049/links": [
+    "[{\"len\":100970,\"hash\":17631720276065510498,\"from\":null,\"saved_to\":\"\"},{\"len\":97632,\"hash\":1495698736",
+    "нет ответа"
+   ],
+   "команды 5: папка/SoundCraft Autosave/Untitled 1798459200000-8049/lock": [
+    "",
+    "нет ответа"
+   ],
+   "команды 5: папка/SoundCraft Autosave/Untitled 1798459200000-8049/origin": [
+    "",
+    "нет ответа"
+   ],
+   "команды 5: папка/SoundCraft Autosave/Untitled 1798459200000-8049/origin-length": [
+    "",
+    "нет ответа"
+   ],
+   "команды 5: папка/SoundCraft Autosave/Untitled 1798459200000-8049/session.scraft": [
+    "{\n  \"format_version\": 1,\n  \"name\": \"Untitled\",\n  \"sample_rate\": 48000,\n  \"bit_depth\": \"Int24\",\n  \"fr",
+    "нет ответа"
+   ],
+   "команды 6: папка": [
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8052/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8052/Audio Files/Hats 3.wav",
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8110/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8110/Audio Files/Hats 3.wav"
+   ],
+   "команды 6: папка/SoundCraft Autosave/Untitled 1798459200000-8052/Audio Files/Bass 4.wav": [
+    "11017844 57773ffc52362577",
+    "нет ответа"
+   ],
+   "команды 6: папка/SoundCraft Autosave/Untitled 1798459200000-8052/Audio Files/Hats 3.wav": [
+    "11017844 0d307683b5621a32",
+    "нет ответа"
+   ],
+   "команды 6: папка/SoundCraft Autosave/Untitled 1798459200000-8052/Audio Files/Kick 1.wav": [
+    "11017844 ea50eee9fb6bbe20",
+    "нет ответа"
+   ],
+   "команды 6: папка/SoundCraft Autosave/Untitled 1798459200000-8052/Audio Files/Pad 5.wav": [
+    "22035572 5c3d5396b5236ea8",
+    "нет ответа"
+   ],
+   "команды 6: папка/SoundCraft Autosave/Untitled 1798459200000-8052/Audio Files/Snare 2.wav": [
+    "11017844 cc95362d970f7036",
+    "нет ответа"
+   ],
+   "команды 6: папка/SoundCraft Autosave/Untitled 1798459200000-8052/links": [
+    "[{\"len\":97818,\"hash\":10639743796280854282,\"from\":null,\"saved_to\":\"\"},{\"len\":94854,\"hash\":14825012164",
+    "нет ответа"
+   ],
+   "команды 6: папка/SoundCraft Autosave/Untitled 1798459200000-8052/lock": [
+    "",
+    "нет ответа"
+   ],
+   "команды 6: папка/SoundCraft Autosave/Untitled 1798459200000-8052/origin": [
+    "",
+    "нет ответа"
+   ],
+   "команды 6: папка/SoundCraft Autosave/Untitled 1798459200000-8052/origin-length": [
+    "",
+    "нет ответа"
+   ],
+   "команды 6: папка/SoundCraft Autosave/Untitled 1798459200000-8052/session.scraft": [
+    "{\n  \"format_version\": 1,\n  \"name\": \"Untitled\",\n  \"sample_rate\": 48000,\n  \"bit_depth\": \"Int24\",\n  \"fr",
+    "нет ответа"
+   ],
+   "команды 7: папка": [
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8055/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8055/Audio Files/Hats 3.wav",
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8113/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8113/Audio Files/Hats 3.wav"
+   ],
+   "команды 7: папка/SoundCraft Autosave/Untitled 1798459200000-8055/Audio Files/Bass 4.wav": [
+    "11017844 57773ffc52362577",
+    "нет ответа"
+   ],
+   "команды 7: папка/SoundCraft Autosave/Untitled 1798459200000-8055/Audio Files/Hats 3.wav": [
+    "11017844 0d307683b5621a32",
+    "нет ответа"
+   ],
+   "команды 7: папка/SoundCraft Autosave/Untitled 1798459200000-8055/Audio Files/Kick 1.wav": [
+    "11017844 ea50eee9fb6bbe20",
+    "нет ответа"
+   ],
+   "команды 7: папка/SoundCraft Autosave/Untitled 1798459200000-8055/Audio Files/Pad 5.wav": [
+    "22035572 5c3d5396b5236ea8",
+    "нет ответа"
+   ],
+   "команды 7: папка/SoundCraft Autosave/Untitled 1798459200000-8055/Audio Files/Snare 2.wav": [
+    "11017844 cc95362d970f7036",
+    "нет ответа"
+   ],
+   "команды 7: папка/SoundCraft Autosave/Untitled 1798459200000-8055/links": [
+    "[{\"len\":94865,\"hash\":4970680333572221513,\"from\":null,\"saved_to\":\"\"},{\"len\":95120,\"hash\":144000932670",
+    "нет ответа"
+   ],
+   "команды 7: папка/SoundCraft Autosave/Untitled 1798459200000-8055/lock": [
+    "",
+    "нет ответа"
+   ],
+   "команды 7: папка/SoundCraft Autosave/Untitled 1798459200000-8055/origin": [
+    "",
+    "нет ответа"
+   ],
+   "команды 7: папка/SoundCraft Autosave/Untitled 1798459200000-8055/origin-length": [
+    "",
+    "нет ответа"
+   ],
+   "команды 7: папка/SoundCraft Autosave/Untitled 1798459200000-8055/session.scraft": [
+    "{\n  \"format_version\": 1,\n  \"name\": \"Untitled\",\n  \"sample_rate\": 48000,\n  \"bit_depth\": \"Int24\",\n  \"fr",
+    "нет ответа"
+   ],
+   "команды 8: папка": [
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8058/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8058/Audio Files/Hats 3.wav",
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8116/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8116/Audio Files/Hats 3.wav"
+   ],
+   "команды 8: папка/SoundCraft Autosave/Untitled 1798459200000-8058/Audio Files/Bass 4.wav": [
+    "11017844 57773ffc52362577",
+    "нет ответа"
+   ],
+   "команды 8: папка/SoundCraft Autosave/Untitled 1798459200000-8058/Audio Files/Hats 3.wav": [
+    "11017844 0d307683b5621a32",
+    "нет ответа"
+   ],
+   "команды 8: папка/SoundCraft Autosave/Untitled 1798459200000-8058/Audio Files/Kick 1.wav": [
+    "11017844 ea50eee9fb6bbe20",
+    "нет ответа"
+   ],
+   "команды 8: папка/SoundCraft Autosave/Untitled 1798459200000-8058/Audio Files/Pad 5.wav": [
+    "22035572 5c3d5396b5236ea8",
+    "нет ответа"
+   ],
+   "команды 8: папка/SoundCraft Autosave/Untitled 1798459200000-8058/Audio Files/Snare 2.wav": [
+    "11017844 cc95362d970f7036",
+    "нет ответа"
+   ],
+   "команды 8: папка/SoundCraft Autosave/Untitled 1798459200000-8058/links": [
+    "[{\"len\":94824,\"hash\":798072051149071053,\"from\":null,\"saved_to\":\"\"},{\"len\":94818,\"hash\":1295202969954",
+    "нет ответа"
+   ],
+   "команды 8: папка/SoundCraft Autosave/Untitled 1798459200000-8058/lock": [
+    "",
+    "нет ответа"
+   ],
+   "команды 8: папка/SoundCraft Autosave/Untitled 1798459200000-8058/origin": [
+    "",
+    "нет ответа"
+   ],
+   "команды 8: папка/SoundCraft Autosave/Untitled 1798459200000-8058/origin-length": [
+    "",
+    "нет ответа"
+   ],
+   "команды 8: папка/SoundCraft Autosave/Untitled 1798459200000-8058/session.scraft": [
+    "{\n  \"format_version\": 1,\n  \"name\": \"Untitled\",\n  \"sample_rate\": 48000,\n  \"bit_depth\": \"Int24\",\n  \"fr",
+    "нет ответа"
+   ],
+   "команды 9: папка": [
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8061/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8061/Audio Files/Hats 3.wav",
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8119/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8119/Audio Files/Hats 3.wav"
+   ],
+   "команды 9: папка/SoundCraft Autosave/Untitled 1798459200000-8061/Audio Files/Bass 4.wav": [
+    "11017844 57773ffc52362577",
+    "нет ответа"
+   ],
+   "команды 9: папка/SoundCraft Autosave/Untitled 1798459200000-8061/Audio Files/Hats 3.wav": [
+    "11017844 0d307683b5621a32",
+    "нет ответа"
+   ],
+   "команды 9: папка/SoundCraft Autosave/Untitled 1798459200000-8061/Audio Files/Kick 1.wav": [
+    "11017844 ea50eee9fb6bbe20",
+    "нет ответа"
+   ],
+   "команды 9: папка/SoundCraft Autosave/Untitled 1798459200000-8061/Audio Files/Pad 5.wav": [
+    "22035572 5c3d5396b5236ea8",
+    "нет ответа"
+   ],
+   "команды 9: папка/SoundCraft Autosave/Untitled 1798459200000-8061/Audio Files/Snare 2.wav": [
+    "11017844 cc95362d970f7036",
+    "нет ответа"
+   ],
+   "команды 9: папка/SoundCraft Autosave/Untitled 1798459200000-8061/links": [
+    "[{\"len\":94821,\"hash\":9791143976028465718,\"from\":null,\"saved_to\":\"\"},{\"len\":94759,\"hash\":511841912180",
+    "нет ответа"
+   ],
+   "команды 9: папка/SoundCraft Autosave/Untitled 1798459200000-8061/lock": [
+    "",
+    "нет ответа"
+   ],
+   "команды 9: папка/SoundCraft Autosave/Untitled 1798459200000-8061/origin": [
+    "",
+    "нет ответа"
+   ],
+   "команды 9: папка/SoundCraft Autosave/Untitled 1798459200000-8061/origin-length": [
+    "",
+    "нет ответа"
+   ],
+   "команды 9: папка/SoundCraft Autosave/Untitled 1798459200000-8061/session.scraft": [
+    "{\n  \"format_version\": 1,\n  \"name\": \"Untitled\",\n  \"sample_rate\": 48000,\n  \"bit_depth\": \"Int24\",\n  \"fr",
+    "нет ответа"
+   ],
+   "команды 10: папка": [
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8064/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8064/Audio Files/Hats 3.wav",
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8122/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8122/Audio Files/Hats 3.wav"
+   ],
+   "команды 10: папка/SoundCraft Autosave/Untitled 1798459200000-8064/Audio Files/Bass 4.wav": [
+    "11017844 57773ffc52362577",
+    "нет ответа"
+   ],
+   "команды 10: папка/SoundCraft Autosave/Untitled 1798459200000-8064/Audio Files/Hats 3.wav": [
+    "11017844 0d307683b5621a32",
+    "нет ответа"
+   ],
+   "команды 10: папка/SoundCraft Autosave/Untitled 1798459200000-8064/Audio Files/Kick 1.wav": [
+    "11017844 ea50eee9fb6bbe20",
+    "нет ответа"
+   ],
+   "команды 10: папка/SoundCraft Autosave/Untitled 1798459200000-8064/Audio Files/Pad 5.wav": [
+    "22035572 5c3d5396b5236ea8",
+    "нет ответа"
+   ],
+   "команды 10: папка/SoundCraft Autosave/Untitled 1798459200000-8064/Audio Files/Snare 2.wav": [
+    "11017844 cc95362d970f7036",
+    "нет ответа"
+   ],
+   "команды 10: папка/SoundCraft Autosave/Untitled 1798459200000-8064/links": [
+    "[{\"len\":94866,\"hash\":2142105686442834551,\"from\":null,\"saved_to\":\"\"},{\"len\":94921,\"hash\":186021049366",
+    "нет ответа"
+   ],
+   "команды 10: папка/SoundCraft Autosave/Untitled 1798459200000-8064/lock": [
+    "",
+    "нет ответа"
+   ],
+   "команды 10: папка/SoundCraft Autosave/Untitled 1798459200000-8064/origin": [
+    "",
+    "нет ответа"
+   ],
+   "команды 10: папка/SoundCraft Autosave/Untitled 1798459200000-8064/origin-length": [
+    "",
+    "нет ответа"
+   ],
+   "команды 10: папка/SoundCraft Autosave/Untitled 1798459200000-8064/session.scraft": [
+    "{\n  \"format_version\": 1,\n  \"name\": \"Untitled\",\n  \"sample_rate\": 48000,\n  \"bit_depth\": \"Int24\",\n  \"fr",
+    "нет ответа"
+   ],
+   "команды 11: папка": [
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8067/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8067/Audio Files/Hats 3.wav",
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8125/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8125/Audio Files/Hats 3.wav"
+   ],
+   "команды 11: папка/SoundCraft Autosave/Untitled 1798459200000-8067/Audio Files/Bass 4.wav": [
+    "11017844 57773ffc52362577",
+    "нет ответа"
+   ],
+   "команды 11: папка/SoundCraft Autosave/Untitled 1798459200000-8067/Audio Files/Hats 3.wav": [
+    "11017844 0d307683b5621a32",
+    "нет ответа"
+   ],
+   "команды 11: папка/SoundCraft Autosave/Untitled 1798459200000-8067/Audio Files/Kick 1.wav": [
+    "11017844 ea50eee9fb6bbe20",
+    "нет ответа"
+   ],
+   "команды 11: папка/SoundCraft Autosave/Untitled 1798459200000-8067/Audio Files/Pad 5.wav": [
+    "22035572 5c3d5396b5236ea8",
+    "нет ответа"
+   ],
+   "команды 11: папка/SoundCraft Autosave/Untitled 1798459200000-8067/Audio Files/Snare 2.wav": [
+    "11017844 cc95362d970f7036",
+    "нет ответа"
+   ],
+   "команды 11: папка/SoundCraft Autosave/Untitled 1798459200000-8067/links": [
+    "[{\"len\":94843,\"hash\":17902563759643232607,\"from\":null,\"saved_to\":\"\"},{\"len\":95490,\"hash\":96342659621",
+    "нет ответа"
+   ],
+   "команды 11: папка/SoundCraft Autosave/Untitled 1798459200000-8067/lock": [
+    "",
+    "нет ответа"
+   ],
+   "команды 11: папка/SoundCraft Autosave/Untitled 1798459200000-8067/origin": [
+    "",
+    "нет ответа"
+   ],
+   "команды 11: папка/SoundCraft Autosave/Untitled 1798459200000-8067/origin-length": [
+    "",
+    "нет ответа"
+   ],
+   "команды 11: папка/SoundCraft Autosave/Untitled 1798459200000-8067/session.scraft": [
+    "{\n  \"format_version\": 1,\n  \"name\": \"Untitled\",\n  \"sample_rate\": 48000,\n  \"bit_depth\": \"Int24\",\n  \"fr",
+    "нет ответа"
+   ],
+   "команды 12: папка": [
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8070/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8070/Audio Files/Hats 3.wav",
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8128/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8128/Audio Files/Hats 3.wav"
+   ],
+   "команды 12: папка/SoundCraft Autosave/Untitled 1798459200000-8070/Audio Files/Bass 4.wav": [
+    "11017844 57773ffc52362577",
+    "нет ответа"
+   ],
+   "команды 12: папка/SoundCraft Autosave/Untitled 1798459200000-8070/Audio Files/Hats 3.wav": [
+    "11017844 0d307683b5621a32",
+    "нет ответа"
+   ],
+   "команды 12: папка/SoundCraft Autosave/Untitled 1798459200000-8070/Audio Files/Kick 1.wav": [
+    "11017844 ea50eee9fb6bbe20",
+    "нет ответа"
+   ],
+   "команды 12: папка/SoundCraft Autosave/Untitled 1798459200000-8070/Audio Files/Pad 5.wav": [
+    "22035572 5c3d5396b5236ea8",
+    "нет ответа"
+   ],
+   "команды 12: папка/SoundCraft Autosave/Untitled 1798459200000-8070/Audio Files/Snare 2.wav": [
+    "11017844 cc95362d970f7036",
+    "нет ответа"
+   ],
+   "команды 12: папка/SoundCraft Autosave/Untitled 1798459200000-8070/links": [
+    "[{\"len\":95361,\"hash\":66988538289462731,\"from\":null,\"saved_to\":\"\"}]",
+    "нет ответа"
+   ],
+   "команды 12: папка/SoundCraft Autosave/Untitled 1798459200000-8070/lock": [
+    "",
+    "нет ответа"
+   ],
+   "команды 12: папка/SoundCraft Autosave/Untitled 1798459200000-8070/origin": [
+    "",
+    "нет ответа"
+   ],
+   "команды 12: папка/SoundCraft Autosave/Untitled 1798459200000-8070/origin-length": [
+    "",
+    "нет ответа"
+   ],
+   "команды 12: папка/SoundCraft Autosave/Untitled 1798459200000-8070/session.scraft": [
+    "{\n  \"format_version\": 1,\n  \"name\": \"Untitled\",\n  \"sample_rate\": 48000,\n  \"bit_depth\": \"Int24\",\n  \"fr",
+    "нет ответа"
+   ],
+   "команды 13: папка": [
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8073/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8073/Audio Files/Hats 3.wav",
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8131/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8131/Audio Files/Hats 3.wav"
+   ],
+   "команды 13: папка/SoundCraft Autosave/Untitled 1798459200000-8073/Audio Files/Bass 4.wav": [
+    "11017844 57773ffc52362577",
+    "нет ответа"
+   ],
+   "команды 13: папка/SoundCraft Autosave/Untitled 1798459200000-8073/Audio Files/Hats 3.wav": [
+    "11017844 0d307683b5621a32",
+    "нет ответа"
+   ],
+   "команды 13: папка/SoundCraft Autosave/Untitled 1798459200000-8073/Audio Files/Kick 1.wav": [
+    "11017844 ea50eee9fb6bbe20",
+    "нет ответа"
+   ],
+   "команды 13: папка/SoundCraft Autosave/Untitled 1798459200000-8073/Audio Files/Pad 5.wav": [
+    "22035572 5c3d5396b5236ea8",
+    "нет ответа"
+   ],
+   "команды 13: папка/SoundCraft Autosave/Untitled 1798459200000-8073/Audio Files/Snare 2.wav": [
+    "11017844 cc95362d970f7036",
+    "нет ответа"
+   ],
+   "команды 13: папка/SoundCraft Autosave/Untitled 1798459200000-8073/links": [
+    "[{\"len\":94861,\"hash\":14768643613813398953,\"from\":null,\"saved_to\":\"\"},{\"len\":94976,\"hash\":57511203236",
+    "нет ответа"
+   ],
+   "команды 13: папка/SoundCraft Autosave/Untitled 1798459200000-8073/lock": [
+    "",
+    "нет ответа"
+   ],
+   "команды 13: папка/SoundCraft Autosave/Untitled 1798459200000-8073/origin": [
+    "",
+    "нет ответа"
+   ],
+   "команды 13: папка/SoundCraft Autosave/Untitled 1798459200000-8073/origin-length": [
+    "",
+    "нет ответа"
+   ],
+   "команды 13: папка/SoundCraft Autosave/Untitled 1798459200000-8073/session.scraft": [
+    "{\n  \"format_version\": 1,\n  \"name\": \"Untitled\",\n  \"sample_rate\": 48000,\n  \"bit_depth\": \"Int24\",\n  \"fr",
+    "нет ответа"
+   ],
+   "команды 14: папка": [
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8076/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8076/Audio Files/Hats 3.wav",
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8134/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8134/Audio Files/Hats 3.wav"
+   ],
+   "команды 14: папка/SoundCraft Autosave/Untitled 1798459200000-8076/Audio Files/Bass 4.wav": [
+    "11017844 57773ffc52362577",
+    "нет ответа"
+   ],
+   "команды 14: папка/SoundCraft Autosave/Untitled 1798459200000-8076/Audio Files/Hats 3.wav": [
+    "11017844 0d307683b5621a32",
+    "нет ответа"
+   ],
+   "команды 14: папка/SoundCraft Autosave/Untitled 1798459200000-8076/Audio Files/Kick 1.wav": [
+    "11017844 ea50eee9fb6bbe20",
+    "нет ответа"
+   ],
+   "команды 14: папка/SoundCraft Autosave/Untitled 1798459200000-8076/Audio Files/Pad 5.wav": [
+    "22035572 5c3d5396b5236ea8",
+    "нет ответа"
+   ],
+   "команды 14: папка/SoundCraft Autosave/Untitled 1798459200000-8076/Audio Files/Snare 2.wav": [
+    "11017844 cc95362d970f7036",
+    "нет ответа"
+   ],
+   "команды 14: папка/SoundCraft Autosave/Untitled 1798459200000-8076/links": [
+    "[{\"len\":94885,\"hash\":2640951068543139626,\"from\":null,\"saved_to\":\"\"},{\"len\":95293,\"hash\":918227786336",
+    "нет ответа"
+   ],
+   "команды 14: папка/SoundCraft Autosave/Untitled 1798459200000-8076/lock": [
+    "",
+    "нет ответа"
+   ],
+   "команды 14: папка/SoundCraft Autosave/Untitled 1798459200000-8076/origin": [
+    "",
+    "нет ответа"
+   ],
+   "команды 14: папка/SoundCraft Autosave/Untitled 1798459200000-8076/origin-length": [
+    "",
+    "нет ответа"
+   ],
+   "команды 14: папка/SoundCraft Autosave/Untitled 1798459200000-8076/session.scraft": [
+    "{\n  \"format_version\": 1,\n  \"name\": \"Untitled\",\n  \"sample_rate\": 48000,\n  \"bit_depth\": \"Int24\",\n  \"fr",
+    "нет ответа"
+   ],
+   "команды 15: папка": [
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8079/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8079/Audio Files/Hats 3.wav",
+    "[\"SoundCraft Autosave/Untitled 1798459200000-8137/Audio Files/Bass 4.wav\", \"SoundCraft Autosave/Untitled 1798459200000-8137/Audio Files/Hats 3.wav"
+   ],
+   "команды 15: папка/SoundCraft Autosave/Untitled 1798459200000-8079/Audio Files/Bass 4.wav": [
+    "11017844 57773ffc52362577",
+    "нет ответа"
+   ],
+   "команды 15: папка/SoundCraft Autosave/Untitled 1798459200000-8079/Audio Files/Hats 3.wav": [
+    "11017844 0d307683b5621a32",
+    "нет ответа"
+   ],
+   "команды 15: папка/SoundCraft Autosave/Untitled 1798459200000-8079/Audio Files/Kick 1.wav": [
+    "11017844 ea50eee9fb6bbe20",
+    "нет ответа"
+   ],
+   "команды 15: папка/SoundCraft Autosave/Untitled 1798459200000-8079/Audio Files/Pad 5.wav": [
+    "22035572 5c3d5396b5236ea8",
+    "нет ответа"
+   ],
+   "команды 15: папка/SoundCraft Autosave/Untitled 1798459200000-8079/Audio Files/Snare 2.wav": [
+    "11017844 cc95362d970f7036",
+    "нет ответа"
+   ],
+   "команды 15: папка/SoundCraft Autosave/Untitled 1798459200000-8079/links": [
+    "[{\"len\":94848,\"hash\":3157501520061462935,\"from\":null,\"saved_to\":\"\"},{\"len\":94868,\"hash\":165959274259",
+    "нет ответа"
+   ],
+   "команды 15: папка/SoundCraft Autosave/Untitled 1798459200000-8079/lock": [
+    "",
+    "нет ответа"
+   ],
+   "команды 15: папка/SoundCraft Autosave/Untitled 1798459200000-8079/origin": [
+    "",
+    "нет ответа"
+   ],
+   "команды 15: папка/SoundCraft Autosave/Untitled 1798459200000-8079/origin-length": [
+    "",
+    "нет ответа"
+   ],
+   "команды 15: папка/SoundCraft Autosave/Untitled 1798459200000-8079/session.scraft": [
+    "{\n  \"format_version\": 1,\n  \"name\": \"Untitled\",\n  \"sample_rate\": 48000,\n  \"bit_depth\": \"Int24\",\n  \"fr",
+    "нет ответа"
+   ]
+  }
+ },
+ "проверки": {
+  "всего": 121,
+  "запускают программу": 70,
+  "проходят дважды": 70
+ }
+}
