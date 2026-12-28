@@ -1,0 +1,187 @@
+##### код
+error[E0063]: missing field `keys` in initializer of `PanePager`
+   --> crates/ui-egui/src/backstage/print.rs:259:16
+    |
+259 |         match (PanePager {
+    |                ^^^^^^^^^ missing `keys`
+
+
+error[E0277]: the trait bound `UnsavedChangesDialog<'_>: StackDialog` is not satisfied
+    --> crates/ui-egui/src/dialogs/closing.rs:24:19
+     |
+  24 |     Ok(host.get::<UnsavedChangesDialog>().map(StackDialog::id))
+     |             ---   ^^^^^^^^^^^^^^^^^^^^ the trait `StackDialog` is not implemented for `UnsavedChangesDialog<'_>`
+     |             |
+     |             required by a bound introduced by this call
+     |
+     = help: the following other types implement trait `StackDialog`:
+               BugReportDialog
+               CheckSpellingDialog
+               ColorPickerDialog
+               CreateShapeDialog
+               DivideSlicesDialog
+               FileChooser
+               FindReplaceDialog
+               HostedAbout
+             and 37 others
+note: required by a bound in `DialogHost::get`
+    --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/ui-panels/src/dialog/host.rs:1303:19
+     |
+ 728 | impl DialogHost {
+...
+1303 |     pub fn get<D: StackDialog>(&self) -> Option<&D> {
+     |                   ^^^^^^^^^^^ required by this bound in `DialogHost::get`
+
+
+error[E0277]: the trait bound `UnsavedChangesDialog<'_>: StackDialog` is not satisfied
+  --> crates/ui-egui/src/dialogs/closing.rs:29:23
+   |
+29 |     let answer = host.take::<UnsavedChangesDialog>();
+   |                       ^^^^ the trait `StackDialog` is not implemented for `UnsavedChangesDialog<'_>`
+   |
+   = help: the following other types implement trait `StackDialog`:
+             BugReportDialog
+             CheckSpellingDialog
+             ColorPickerDialog
+             CreateShapeDialog
+             DivideSlicesDialog
+             FileChooser
+             FindReplaceDialog
+             HostedAbout
+           and 37 others
+
+
+error[E0599]: no method named `document_wording` found for struct `UnsavedChangesDialog<'a>` in the current scope
+  --> crates/ui-egui/src/dialogs/closing.rs:91:22
+   |
+90 |                 let mut prompt = UnsavedChangesDialog::new(closing.scope, doc.title())
+91 |                     .document_wording(true)
+   |                      ^^^^^^^^^^^^^^^^ method not found in `UnsavedChangesDialog<'_>`
+
+
+error[E0277]: the trait bound `UnsavedChangesDialog<'_>: StackDialog` is not satisfied
+   --> crates/ui-egui/src/dialogs.rs:197:40
+    |
+197 |         "quit" | "close" => typed_id::<UnsavedChangesDialog>(host),
+    |                                        ^^^^^^^^^^^^^^^^^^^^ the trait `StackDialog` is not implemented for `UnsavedChangesDialog<'_>`
+    |
+    = help: the following other types implement trait `StackDialog`:
+              BugReportDialog
+              CheckSpellingDialog
+              ColorPickerDialog
+              CreateShapeDialog
+              DivideSlicesDialog
+              FileChooser
+              FindReplaceDialog
+              HostedAbout
+            and 37 others
+note: required by a bound in `typed_id`
+   --> crates/ui-egui/src/dialogs.rs:183:16
+    |
+183 | fn typed_id<D: StackDialog>(host: &DialogHost) -> Option<DialogId> {
+    |                ^^^^^^^^^^^ required by this bound in `typed_id`
+
+
+error[E0063]: missing field `handle` in initializer of `craft::craft_platform::open::DroppedFile`
+   --> crates/ui-egui/src/app.rs:388:29
+    |
+388 |                 .map(|file| craft::platform::open::DroppedFile {
+    |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing `handle`
+
+
+##### проверки
+error[E0277]: the trait bound `craft::craft_ui::dialog::UnsavedChangesDialog<'_>: craft::craft_ui::dialog::StackDialog` is not satisfied
+    --> crates/ui-egui/src/backstage/tests.rs:94:33
+     |
+  94 |         .with(|host| host.get::<craft::ui::dialog::UnsavedChangesDialog>().is_some())
+     |                           ---   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `craft::craft_ui::dialog::StackDialog` is not implemented for `craft::craft_ui::dialog::UnsavedChangesDialog<'_>`
+     |                           |
+     |                           required by a bound introduced by this call
+     |
+     = help: the following other types implement trait `craft::craft_ui::dialog::StackDialog`:
+               BugReportDialog
+               CheckSpellingDialog
+               ColorPickerDialog
+               CreateShapeDialog
+               DivideSlicesDialog
+               FileChooser
+               FindReplaceDialog
+               HostedAbout
+             and 37 others
+note: required by a bound in `craft::craft_ui::dialog::DialogHost::get`
+    --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/ui-panels/src/dialog/host.rs:1303:19
+     |
+ 728 | impl DialogHost {
+...
+1303 |     pub fn get<D: StackDialog>(&self) -> Option<&D> {
+     |                   ^^^^^^^^^^^ required by this bound in `DialogHost::get`
+
+
+error[E0599]: no method named `set_answer` found for mutable reference `&mut craft::craft_ui::dialog::UnsavedChangesDialog<'_>` in the current scope
+   --> crates/ui-egui/src/dialogs/closing.rs:269:124
+    |
+269 | ...xpect("the prompt").set_answer(answer);
+    |                        ^^^^^^^^^^ method not found in `&mut craft::craft_ui::dialog::UnsavedChangesDialog<'_>`
+
+
+error[E0277]: the trait bound `craft::craft_ui::dialog::UnsavedChangesDialog<'_>: craft::craft_ui::dialog::StackDialog` is not satisfied
+    --> crates/ui-egui/src/dialogs/closing.rs:270:40
+     |
+ 270 |                 assert!(host.confirm::<UnsavedChangesDialog>(&h.ctx));
+     |                              -------   ^^^^^^^^^^^^^^^^^^^^ the trait `craft::craft_ui::dialog::StackDialog` is not implemented for `craft::craft_ui::dialog::UnsavedChangesDialog<'_>`
+     |                              |
+     |                              required by a bound introduced by this call
+     |
+     = help: the following other types implement trait `craft::craft_ui::dialog::StackDialog`:
+               BugReportDialog
+               CheckSpellingDialog
+               ColorPickerDialog
+               CreateShapeDialog
+               DivideSlicesDialog
+               FileChooser
+               FindReplaceDialog
+               HostedAbout
+             and 37 others
+note: required by a bound in `craft::craft_ui::dialog::DialogHost::confirm`
+    --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/ui-panels/src/dialog/host.rs:1094:23
+     |
+ 728 | impl DialogHost {
+...
+1094 |     pub fn confirm<D: StackDialog>(&mut self, ctx: &Context) -> bool {
+     |                       ^^^^^^^^^^^ required by this bound in `DialogHost::confirm`
+
+
+error[E0277]: the trait bound `craft::craft_ui::dialog::UnsavedChangesDialog<'_>: craft::craft_ui::dialog::StackDialog` is not satisfied
+    --> crates/ui-egui/src/dialogs/closing.rs:272:43
+     |
+ 272 |             None => assert!(host.cancel::<UnsavedChangesDialog>(&h.ctx)),
+     |                                  ------   ^^^^^^^^^^^^^^^^^^^^ the trait `craft::craft_ui::dialog::StackDialog` is not implemented for `craft::craft_ui::dialog::UnsavedChangesDialog<'_>`
+     |                                  |
+     |                                  required by a bound introduced by this call
+     |
+     = help: the following other types implement trait `craft::craft_ui::dialog::StackDialog`:
+               BugReportDialog
+               CheckSpellingDialog
+               ColorPickerDialog
+               CreateShapeDialog
+               DivideSlicesDialog
+               FileChooser
+               FindReplaceDialog
+               HostedAbout
+             and 37 others
+note: required by a bound in `craft::craft_ui::dialog::DialogHost::cancel`
+    --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/ui-panels/src/dialog/host.rs:1147:22
+     |
+ 728 | impl DialogHost {
+...
+1147 |     pub fn cancel<D: StackDialog>(&mut self, ctx: &Context) -> bool {
+     |                      ^^^^^^^^^^^ required by this bound in `DialogHost::cancel`
+
+
+error[E0063]: missing field `handle` in initializer of `craft::craft_platform::open::DroppedFile`
+   --> crates/ui-egui/src/inbox_tests.rs:142:56
+    |
+142 |     let dropped = |name: &str, bytes: Option<Vec<u8>>| DroppedFile { path: None, name: name.into(), bytes: bytes.map(Into::into) };
+    |                                                        ^^^^^^^^^^^ missing `handle`
+
+
