@@ -66,5 +66,204 @@
    "поднято версий": 9
   }
  },
- "минут всего": 0.8
+ "минут всего": 19.3,
+ "свои копии": {
+  "stencilcraft": {
+   "спорные": {
+    "ruzstd": {
+     "настроен у программы": [
+      "default",
+      "hash",
+      "std"
+     ],
+     "был в общем списке": [
+      "default",
+      "hash",
+      "std"
+     ]
+    }
+   },
+   "скопировано пакетов": 7,
+   "своих пакетов на пути": 14,
+   "адресов переписано у программы": 3,
+   "копии": [
+    "craft-eps 0.1.0 · craft-libs-d830b991a08c6c3d-2490dbd/crates/eps",
+    "craft-file-formats 0.1.0 · craft-libs-d830b991a08c6c3d-2490dbd/crates/file-formats",
+    "craft-file-import 0.1.0 · craft-libs-d830b991a08c6c3d-2490dbd/crates/file-import",
+    "ruzstd 0.9.1 · ruzstd-0.9.1",
+    "vectorcraft-affinity 0.18.0 · vectorcraft-56129692b9150ee9-6b3a6b8/crates/affinity",
+    "vectorcraft-engine 0.18.0 · vectorcraft-56129692b9150ee9-6b3a6b8/crates/engine",
+    "vectorcraft-eps 0.18.0 · vectorcraft-56129692b9150ee9-6b3a6b8/crates/eps"
+   ]
+  },
+  "soundcraft": {
+   "спорные": {
+    "craft-audio": {
+     "настроен у программы": [
+      "aac-decode",
+      "ac3-decode",
+      "alac-decode",
+      "decode",
+      "decode-native",
+      "flac-encode",
+      "lossless-encode",
+      "mp3-decode",
+      "mpa-decode",
+      "opus-decode",
+      "pcm-encode",
+      "peaks",
+      "serde",
+      "symphonia",
+      "vorbis-decode"
+     ],
+     "был в общем списке": [
+      "aac-decode",
+      "ac3-decode",
+      "alac-decode",
+      "decode",
+      "decode-native",
+      "flac-encode",
+      "lossless-encode",
+      "mp3-decode",
+      "mpa-decode",
+      "opus-decode",
+      "pcm-encode",
+      "peaks",
+      "serde",
+      "symphonia",
+      "vorbis-decode"
+     ]
+    }
+   },
+   "скопировано пакетов": 4,
+   "своих пакетов на пути": 6,
+   "адресов переписано у программы": 4,
+   "копии": [
+    "craft-aaf 0.1.0 · craft-libs-d830b991a08c6c3d-2490dbd/crates/aaf",
+    "craft-audio 0.1.0 · craft-libs-d830b991a08c6c3d-2490dbd/crates/audio",
+    "craft-media-catalog 0.1.0 · craft-libs-d830b991a08c6c3d-2490dbd/crates/media-catalog",
+    "craft-scraft-format 0.1.0 · craft-libs-d830b991a08c6c3d-2490dbd/crates/scraft-format"
+   ]
+  },
+  "deckcraft": {
+   "спорные": {
+    "flate2": {
+     "настроен у программы": [
+      "any_impl",
+      "default",
+      "miniz_oxide",
+      "runtime_detection",
+      "rust_backend"
+     ],
+     "был в общем списке": [
+      "any_impl",
+      "default",
+      "miniz_oxide",
+      "runtime_detection",
+      "rust_backend"
+     ]
+    }
+   },
+   "скопировано пакетов": 18,
+   "своих пакетов на пути": 10,
+   "адресов переписано у программы": 10,
+   "копии": [
+    "craft 0.1.0 · craft-libs-d830b991a08c6c3d-2490dbd/crates/craft",
+    "craft-automation 0.1.0 · craft-libs-d830b991a08c6c3d-2490dbd/crates/automation",
+    "craft-deckcraft-format 0.1.0 · craft-libs-d830b991a08c6c3d-2490dbd/crates/deckcraft-format",
+    "craft-metafile 0.1.0 · craft-libs-d830b991a08c6c3d-2490dbd/crates/metafile",
+    "craft-opc 0.1.0 · craft-libs-d830b991a08c6c3d-2490dbd/crates/opc",
+    "craft-pdf 0.1.0 · craft-libs-d830b991a08c6c3d-2490dbd/crates/pdf",
+    "craft-pptx 0.1.0 · craft-libs-d830b991a08c6c3d-2490dbd/crates/pptx",
+    "craft-zip 0.1.0 · craft-libs-d830b991a08c6c3d-2490dbd/crates/zip",
+    "flate2 1.1.10 · flate2-1.1.10",
+    "glifo 0.3.0 · glifo-0.3.0",
+    "image 0.25.10 · image-0.25.10",
+    "krilla 0.8.2 · craft-libs-d830b991a08c6c3d-2490dbd/vendor/krilla",
+    "png 0.17.16 · png-0.17.16",
+    "png 0.18.1 · png-0.18.1",
+    "tiff 0.11.3 · tiff-0.11.3",
+    "vello_common 0.2.0 · vello_common-0.2.0",
+    "vello_cpu 0.2.0 · vello_cpu-0.2.0",
+    "zip 9.8.2 · zip-9.8.2"
+   ]
+  }
+ },
+ "сборка": {
+  "код": 0,
+  "минут": 18.0,
+  "кусков собрано": 588,
+  "ошибок": 0
+ },
+ "размер": {
+  "обычная": {
+   "chimera": {
+    "с таблицей имён": 179607032,
+    "без неё": 139337048
+   },
+   "soundcraft-cli": {
+    "с таблицей имён": 27810032,
+    "без неё": 21845800
+   },
+   "deckcraft-cli": {
+    "с таблицей имён": 44359072,
+    "без неё": 35805256
+   },
+   "stencilcraft-cli": {
+    "с таблицей имён": 117343864,
+    "без неё": 89409504
+   }
+  },
+  "закреплённая": {
+   "chimera": {
+    "с таблицей имён": 176190976,
+    "без неё": 135920984
+   },
+   "soundcraft-cli": {
+    "с таблицей имён": 27329272,
+    "без неё": 21365032
+   },
+   "deckcraft-cli": {
+    "с таблицей имён": 43450344,
+    "без неё": 34896520
+   },
+   "stencilcraft-cli": {
+    "с таблицей имён": 114977552,
+    "без неё": 87043184
+   }
+  },
+  "слитая": {
+   "chimera": {
+    "с таблицей имён": 173037304,
+    "без неё": 132767320
+   },
+   "soundcraft-cli": {
+    "с таблицей имён": 26708848,
+    "без неё": 20744616
+   },
+   "deckcraft-cli": {
+    "с таблицей имён": 42928544,
+    "без неё": 34374728
+   },
+   "stencilcraft-cli": {
+    "с таблицей имён": 113619736,
+    "без неё": 85685376
+   }
+  }
+ },
+ "пересборка": {
+  "обычная": {},
+  "закреплённая": {
+   "код": 0,
+   "минут": 0.0,
+   "кусков собрано": 4,
+   "ошибок": 0
+  },
+  "слитая": {
+   "код": 0,
+   "минут": 0.0,
+   "кусков собрано": 4,
+   "ошибок": 0
+  }
+ }
 }
