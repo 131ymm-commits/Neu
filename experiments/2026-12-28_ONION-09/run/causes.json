@@ -356,6 +356,11 @@
   "deckcraft": {
    "panels::thumbs::tests::navigating_slides_keeps_the_current_thumbnail_visible": "bounds",
    "split_button_tests::a_short_layout_list_fits_without_scrolling": "bounds"
+  },
+  "lightcraft": {
+   "tests::scope_places::a_floating_panel_dragged_by_its_title_row_onto_the_histogram_comes_back": "floating, click, enter, agents",
+   "tests::scope_places::a_window_of_both_scopes_comes_back_with_the_one_in_front_still_in_front_and_one_toast": "floating, click, enter, agents",
+   "widgets::numeric_entry_tests::a_long_click_keeps_the_field_open": "floating, click, enter, agents"
   }
  },
  "из другой половины": {
