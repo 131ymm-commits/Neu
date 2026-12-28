@@ -1,0 +1,3831 @@
+[
+{
+"description": "Open a native StencilCraft document, or import a Silhouette Studio .studio/.studio3 document, replacing the current document.",
+"inputSchema": {
+"properties": {
+"path": {
+"description": "File path on the server's filesystem",
+"type": "string"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+},
+"name": "doc_open"
+},
+{
+"description": "Save the current document to a native StencilCraft file.",
+"inputSchema": {
+"properties": {
+"path": {
+"description": "File path on the server's filesystem",
+"type": "string"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+},
+"name": "doc_save"
+},
+{
+"description": "Summarize the current document.",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "doc_summary"
+},
+{
+"description": "Set the kerf width in millimetres.",
+"inputSchema": {
+"properties": {
+"width_mm": {
+"type": "number"
+}
+},
+"required": [
+"width_mm"
+],
+"type": "object"
+},
+"name": "kerf_apply"
+},
+{
+"description": "Export production SVG, or set artwork to true for a page with visual path styles.",
+"inputSchema": {
+"properties": {
+"artwork": {
+"type": "boolean"
+},
+"path": {
+"description": "File path on the server's filesystem",
+"type": "string"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+},
+"name": "export_svg"
+},
+{
+"description": "Export the current document as DXF.",
+"inputSchema": {
+"properties": {
+"path": {
+"description": "File path on the server's filesystem",
+"type": "string"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+},
+"name": "export_dxf"
+},
+{
+"description": "Export the current document as G-code. Optional profile knobs: feed (mm/min), power and engrave_power (0-1000), passes (1-10), ramp (boolean), mode (\"dynamic\" for M4 or \"constant\" for M3).",
+"inputSchema": {
+"properties": {
+"engrave_power": {
+"type": "integer"
+},
+"feed": {
+"type": "number"
+},
+"mode": {
+"enum": [
+"dynamic",
+"constant"
+],
+"type": "string"
+},
+"passes": {
+"type": "integer"
+},
+"path": {
+"description": "File path on the server's filesystem",
+"type": "string"
+},
+"power": {
+"type": "integer"
+},
+"ramp": {
+"type": "boolean"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+},
+"name": "export_gcode"
+},
+{
+"description": "Export tiled SVGs using a filename prefix and sheet dimensions in millimetres. Set marks to true to stamp registration marks on each sheet, and bounds to \"artwork\" to tile visible artwork bounds instead of the page.",
+"inputSchema": {
+"properties": {
+"bounds": {
+"enum": [
+"page",
+"artwork"
+],
+"type": "string"
+},
+"marks": {
+"type": "boolean"
+},
+"overlap": {
+"type": "number"
+},
+"path": {
+"description": "File path on the server's filesystem",
+"type": "string"
+},
+"sheet_h": {
+"type": "number"
+},
+"sheet_w": {
+"type": "number"
+}
+},
+"required": [
+"path",
+"sheet_w",
+"sheet_h"
+],
+"type": "object"
+},
+"name": "tile_run"
+},
+{
+"description": "Write one SVG page showing every sheet of the tiling, each in a framed cell, so the whole job can be inspected before cutting.",
+"inputSchema": {
+"properties": {
+"bounds": {
+"enum": [
+"page",
+"artwork"
+],
+"type": "string"
+},
+"columns": {
+"type": "integer"
+},
+"marks": {
+"type": "boolean"
+},
+"overlap": {
+"type": "number"
+},
+"path": {
+"description": "File path on the server's filesystem",
+"type": "string"
+},
+"scale": {
+"type": "number"
+},
+"sheet_h": {
+"type": "number"
+},
+"sheet_w": {
+"type": "number"
+}
+},
+"required": [
+"path",
+"sheet_w",
+"sheet_h"
+],
+"type": "object"
+},
+"name": "tile_preview"
+},
+{
+"description": "List every catalogued cutting machine with its dialect, USB id, cut area, mats, tool holders, tools, force/speed ranges and Bluetooth support. null means not publicly documented.",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "machines_list"
+},
+{
+"description": "Full capabilities of one machine: protocol, support level, USB id, cut area, mats, tool holders, tools, force/speed ranges with units, roll feed, registration marks, overcut, multi-pass, notes.",
+"inputSchema": {
+"properties": {
+"model": {
+"type": "string"
+}
+},
+"required": [
+"model"
+],
+"type": "object"
+},
+"name": "machine_capabilities"
+},
+{
+"description": "Encode the current document for a cutter without touching hardware and return the command transcript. Settings outside the model's documented limits are rejected. model is a machines_list id; optional: media (preset name/id), force, speed, tool, holder, depth, passes, overcut (mm), mat, media_size [w, l] mm, pen, track_enhancing, bbox, regmarks {width, length, x, y, search, quad}, order (none | speed | roller, default roller), interior_first (default true), closed_overcut (mm past the start of each closed contour, 0..5), mirror (flip about the media centre for heat-transfer vinyl), weld (unite overlapping closed contours so overlaps are cut once), layers [{layer: name or #rrggbb line colour, skip, holder (alias tool) 1|2, passes, force, speed}] (cut by layer / line colour; refused when a layer is unknown or a value is outside the machine's limits), path (also write the byte stream there).",
+"inputSchema": {
+"properties": {
+"bbox": {
+"type": "boolean"
+},
+"closed_overcut": {
+"type": "number"
+},
+"depth": {
+"type": "integer"
+},
+"force": {
+"type": "integer"
+},
+"holder": {
+"type": "integer"
+},
+"interior_first": {
+"type": "boolean"
+},
+"layers": {
+"items": {
+"type": "object"
+},
+"type": "array"
+},
+"mat": {
+"type": "string"
+},
+"media": {
+"type": [
+"string",
+"integer"
+]
+},
+"media_size": {
+"items": {
+"type": "number"
+},
+"type": "array"
+},
+"mirror": {
+"type": "boolean"
+},
+"model": {
+"type": "string"
+},
+"order": {
+"enum": [
+"none",
+"speed",
+"roller"
+],
+"type": "string"
+},
+"overcut": {
+"type": "number"
+},
+"passes": {
+"type": "integer"
+},
+"path": {
+"description": "File path on the server's filesystem",
+"type": "string"
+},
+"pen": {
+"type": "boolean"
+},
+"regmarks": {
+"type": "object"
+},
+"speed": {
+"type": "integer"
+},
+"tool": {
+"type": "string"
+},
+"track_enhancing": {
+"type": "boolean"
+},
+"weld": {
+"type": "boolean"
+}
+},
+"required": [
+"model"
+],
+"type": "object"
+},
+"name": "machine_dry_run"
+},
+{
+"description": "Import a file into the current document: SVG, DXF, CDR/CDT/CMX, HP-GL (.plt, .hpgl), PDF, EPS/PS/AI vector paths (added as cut shapes; what a CDR, CMX or HP-GL import leaves out is listed in warnings), or a PNG/JPEG/BMP/GIF/TIFF/WebP image (placed as an image object to trace). fit_to_page scales vectors to the board (else 1:1); join (default true) joins open paths whose ends meet within join_tolerance mm (default 0.05); dpi sizes images (default 96).",
+"inputSchema": {
+"properties": {
+"dpi": {
+"type": "number"
+},
+"fit_to_page": {
+"type": "boolean"
+},
+"join": {
+"type": "boolean"
+},
+"join_tolerance": {
+"type": "number"
+},
+"path": {
+"description": "File path on the server's filesystem",
+"type": "string"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+},
+"name": "import_file"
+},
+{
+"description": "Export the current document as a one-page vector PDF (cut lines red, engrave blue).",
+"inputSchema": {
+"properties": {
+"path": {
+"description": "File path on the server's filesystem",
+"type": "string"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+},
+"name": "export_pdf"
+},
+{
+"description": "Render the current document to PNG or JPEG (by the path's extension) at dpi pixels per inch (default 300; 600, 1200 or custom up to 4800).",
+"inputSchema": {
+"properties": {
+"dpi": {
+"type": "number"
+},
+"path": {
+"description": "File path on the server's filesystem",
+"type": "string"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+},
+"name": "export_image"
+},
+{
+"description": "Write the Print Then Cut sheets (registration marks, artwork, bleed) as a PDF (all pages) or PNGs (one per sheet, -NN suffix when several). Print at 100%. Other args are production_print_sheet's options.",
+"inputSchema": {
+"properties": {
+"bleed": {
+"type": "boolean"
+},
+"bleed_mm": {
+"type": "number"
+},
+"dpi": {
+"maximum": 1200,
+"minimum": 50,
+"type": "number"
+},
+"format": {
+"enum": [
+"pdf",
+"png"
+],
+"type": "string"
+},
+"mats": {
+"properties": {
+"algorithm": {
+"description": "Packer when nesting: bounding-box (default) or voxel (contour-aware; needs nest; falls back to bounding-box)",
+"enum": [
+"bounding-box",
+"voxel"
+],
+"type": "string"
+},
+"copies": {
+"maximum": 100,
+"minimum": 1,
+"type": "integer"
+},
+"machine": {
+"description": "Machine profile id (production_machines)",
+"type": "string"
+},
+"mat": {
+"description": "Mat size name, e.g. 12x12; smallest that fits when unset",
+"type": "string"
+},
+"mat_free": {
+"type": "boolean"
+},
+"mirror_off": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"mirror_on": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"nest": {
+"type": "boolean"
+},
+"page": {
+"properties": {
+"compact": {
+"description": "Move the right and bottom marks in to the artwork (default false; not for Cricut machines; bleed_mm at most 2)",
+"type": "boolean"
+},
+"height_mm": {
+"type": "number"
+},
+"mark_inset_mm": {
+"type": "number"
+},
+"mark_length_mm": {
+"type": "number"
+},
+"mark_thickness_mm": {
+"type": "number"
+},
+"marks": {
+"enum": [
+"silhouette",
+"cricut",
+"four-corner"
+],
+"type": "string"
+},
+"width_mm": {
+"type": "number"
+}
+},
+"type": "object"
+},
+"rotation_step_deg": {
+"type": "number"
+},
+"spacing_mm": {
+"type": "number"
+},
+"voxel_mm": {
+"description": "Voxel cell size in mm, for algorithm voxel (default 1)",
+"maximum": 10,
+"minimum": 0.1,
+"type": "number"
+}
+},
+"type": "object"
+},
+"path": {
+"description": "File path on the server's filesystem",
+"type": "string"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+},
+"name": "export_print_sheet"
+},
+{
+"description": "Execute an engine command. For example, command shape.add-rect uses params x, y, width, height in millimetres. See docs/mcp.md for the command format.",
+"inputSchema": {
+"properties": {
+"command": {
+"type": "string"
+},
+"params": {
+"type": [
+"object",
+"null"
+]
+}
+},
+"required": [
+"command"
+],
+"type": "object"
+},
+"name": "command_execute"
+},
+{
+"description": "Break a shape's path at a node. Args: id, contour, node.",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "path_break"
+},
+{
+"description": "Join two open contours end to end. Args: a, b (shape ids, may be equal), a_contour?, b_contour? (default 0), a_end?, b_end? (\"start\"/\"end\", default nearest).",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "path_join"
+},
+{
+"description": "Close an open contour. Args: id, contour? (default 0).",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "path_close"
+},
+{
+"description": "Average node positions. Args: id, nodes [{contour, node}], axis (\"horizontal\", \"vertical\", \"both\").",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "path_average_nodes"
+},
+{
+"description": "Merge nodes into one at their centroid. Args: id, nodes [{contour, node}].",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "path_merge_nodes"
+},
+{
+"description": "Delete nodes. Args: id, nodes [{contour, node}].",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "path_delete_nodes"
+},
+{
+"description": "Convert nodes to corner or smooth. Args: id, nodes [{contour, node}], kind (\"corner\", \"smooth\").",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "path_set_node_type"
+},
+{
+"description": "Make a segment straight or curved. Args: id, contour, segment (index of its first node), kind (\"line\", \"curve\").",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "path_set_segment"
+},
+{
+"description": "Simplify paths to fewer nodes within a tolerance. Args: ids, tolerance_mm.",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "path_simplify"
+},
+{
+"description": "Convert stroked paths to filled cut contours. Args: ids, width_mm, join? (\"miter\", \"round\", \"bevel\"), cap? (\"butt\", \"round\", \"square\"), miter_limit?.",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "path_outline_stroke"
+},
+{
+"description": "Convert live shape primitives to plain paths. Args: ids.",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "shapes_to_path"
+},
+{
+"description": "Make a compound path from shapes. Args: ids.",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "shapes_make_compound"
+},
+{
+"description": "Release compound paths / detach: one shape per contour. Args: ids.",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "shapes_release_compound"
+},
+{
+"description": "Nesting: pack the shapes onto the page as tightly as they go. Args: ids, spacing_mm, rotation_step_deg (0 = upright), algorithm (bounding-box or voxel), voxel_mm (0.1–10, used by voxel).",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "shapes_nest"
+},
+{
+"description": "Detach Lines: a filled shape's line becomes its own shape (the stroke outlined, filled with the line colour). Args: ids, width_mm.",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "shapes_detach_lines"
+},
+{
+"description": "Pathfinder on shapes from back to front. Args: ids, operation (union, difference, subtract-all, intersect, xor, divide, trim, merge, crop, outline, minus-back).",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "shape_pathfinder"
+},
+{
+"description": "Lock or unlock shapes. Args: ids, locked.",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "shapes_set_locked"
+},
+{
+"description": "Hide or show shapes (hidden shapes are not exported). Args: ids, hidden.",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "shapes_set_hidden"
+},
+{
+"description": "Count shapes, contours, nodes, linear and bezier nodes. Args: ids? (default all).",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "query_node_count"
+},
+{
+"description": "Ids of selectable shapes with the same fill as a shape. Args: id.",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "select_same_fill"
+},
+{
+"description": "Ids of selectable shapes with the same stroke as a shape. Args: id.",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "select_same_stroke"
+},
+{
+"description": "Ids of selectable shapes not in the given selection. Args: ids.",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "select_inverse"
+},
+{
+"description": "Copy the shapes `ids` once to the `side` (left, right, above, below), edge to edge with `gap_mm` between.",
+"inputSchema": {
+"properties": {
+"gap_mm": {
+"type": "number"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"side": {
+"enum": [
+"left",
+"right",
+"above",
+"below"
+],
+"type": "string"
+}
+},
+"required": [
+"ids",
+"side",
+"gap_mm"
+],
+"type": "object"
+},
+"name": "shapes_replicate_side"
+},
+{
+"description": "Make a row (axis horizontal) or column (axis vertical) of `count` items (2-1000, the selection included), `gap_mm` apart.",
+"inputSchema": {
+"properties": {
+"axis": {
+"enum": [
+"horizontal",
+"vertical"
+],
+"type": "string"
+},
+"count": {
+"maximum": 1000,
+"minimum": 2,
+"type": "integer"
+},
+"gap_mm": {
+"type": "number"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+}
+},
+"required": [
+"ids",
+"axis",
+"count",
+"gap_mm"
+],
+"type": "object"
+},
+"name": "shapes_replicate_array"
+},
+{
+"description": "Fill the board with as many copies of the selection as fit whole on its grid, `gap_mm` apart.",
+"inputSchema": {
+"properties": {
+"gap_mm": {
+"type": "number"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+}
+},
+"required": [
+"ids",
+"gap_mm"
+],
+"type": "object"
+},
+"name": "shapes_replicate_fill"
+},
+{
+"description": "Add a mirrored copy of the selection on `side` (left/right flip horizontally, above/below vertically), `gap_mm` away.",
+"inputSchema": {
+"properties": {
+"gap_mm": {
+"type": "number"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"side": {
+"enum": [
+"left",
+"right",
+"above",
+"below"
+],
+"type": "string"
+}
+},
+"required": [
+"ids",
+"side",
+"gap_mm"
+],
+"type": "object"
+},
+"name": "shapes_mirror_copy"
+},
+{
+"description": "Radial array: `count` items (2-1000, the selection included) rotated evenly about the selection's centre.",
+"inputSchema": {
+"properties": {
+"count": {
+"maximum": 1000,
+"minimum": 2,
+"type": "integer"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+}
+},
+"required": [
+"ids",
+"count"
+],
+"type": "object"
+},
+"name": "shapes_rotate_copies"
+},
+{
+"description": "Add an offset outline of each shape: positive `distance_mm` grows, negative is an internal offset. Optional `join` (miter, round, bevel; default miter) and `miter_limit` (corner limit, >= 1, default 4).",
+"inputSchema": {
+"properties": {
+"distance_mm": {
+"type": "number"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"join": {
+"enum": [
+"miter",
+"round",
+"bevel"
+],
+"type": "string"
+},
+"miter_limit": {
+"type": "number"
+}
+},
+"required": [
+"ids",
+"distance_mm"
+],
+"type": "object"
+},
+"name": "shapes_offset"
+},
+{
+"description": "Place Code 128 (up to 128 ASCII characters) or QR (square, medium correction or better) as a filled cut path. The box in mm includes the quiet zone.",
+"inputSchema": {
+"properties": {
+"height": {
+"type": "number"
+},
+"symbology": {
+"enum": [
+"code128",
+"qr"
+],
+"type": "string"
+},
+"text": {
+"maxLength": 7089,
+"minLength": 1,
+"type": "string"
+},
+"width": {
+"type": "number"
+},
+"x": {
+"type": "number"
+},
+"y": {
+"type": "number"
+}
+},
+"required": [
+"symbology",
+"text",
+"x",
+"y",
+"width",
+"height"
+],
+"type": "object"
+},
+"name": "generate_barcode"
+},
+{
+"description": "Add a parametric shape (heart, arrow, speech-bubble, ring, crescent, gear, spiral, banner, scallop-circle, scallop-square, triangle) fitted to a box; `replace: id` regenerates an existing shape in place to edit its parameters.",
+"inputSchema": {
+"properties": {
+"height": {
+"type": "number"
+},
+"replace": {
+"type": "integer"
+},
+"shape": {
+"description": "{kind: heart|arrow|speech-bubble|ring|crescent|gear|spiral|banner|scallop-circle|scallop-square|triangle, ...kind params}",
+"type": "object"
+},
+"width": {
+"type": "number"
+},
+"x": {
+"type": "number"
+},
+"y": {
+"type": "number"
+}
+},
+"required": [
+"shape",
+"x",
+"y",
+"width",
+"height"
+],
+"type": "object"
+},
+"name": "generate_shape"
+},
+{
+"description": "Add a straight score (fold) line from (x0, y0) to (x1, y1); tip fine/wide, passes 1-10.",
+"inputSchema": {
+"properties": {
+"passes": {
+"maximum": 10,
+"minimum": 1,
+"type": "integer"
+},
+"tip": {
+"enum": [
+"fine",
+"wide"
+],
+"type": "string"
+},
+"x0": {
+"type": "number"
+},
+"x1": {
+"type": "number"
+},
+"y0": {
+"type": "number"
+},
+"y1": {
+"type": "number"
+}
+},
+"required": [
+"x0",
+"y0",
+"x1",
+"y1"
+],
+"type": "object"
+},
+"name": "generate_score_line"
+},
+{
+"description": "Sketch/stipple/tool fill of closed shapes as engrave paths: pattern lines, cross-hatch, grid, concentric, spiral, stipple-grid, stipple-random; spacing_mm (default 0.4064), angle_deg, inset_mm, dot_mm, seed; optional tool tag (power-engrave, heat-pen, emboss, score).",
+"inputSchema": {
+"properties": {
+"angle_deg": {
+"type": "number"
+},
+"dot_mm": {
+"type": "number"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"inset_mm": {
+"type": "number"
+},
+"pattern": {
+"enum": [
+"lines",
+"cross-hatch",
+"grid",
+"concentric",
+"spiral",
+"stipple-grid",
+"stipple-random"
+],
+"type": "string"
+},
+"seed": {
+"type": "integer"
+},
+"spacing_mm": {
+"type": "number"
+},
+"tool": {
+"description": "{op: score|emboss|power-engrave|heat-pen, tip?: fine|wide, passes?: 1-10, deboss?: bool}",
+"type": "object"
+}
+},
+"required": [
+"ids"
+],
+"type": "object"
+},
+"name": "generate_fill"
+},
+{
+"description": "Convert outlines into score/emboss (or power-engrave/heat-pen) lines, optionally with an interior fill using the same tool.",
+"inputSchema": {
+"properties": {
+"fill": {
+"properties": {
+"angle_deg": {
+"type": "number"
+},
+"dot_mm": {
+"type": "number"
+},
+"inset_mm": {
+"type": "number"
+},
+"pattern": {
+"enum": [
+"lines",
+"cross-hatch",
+"grid",
+"concentric",
+"spiral",
+"stipple-grid",
+"stipple-random"
+],
+"type": "string"
+},
+"seed": {
+"type": "integer"
+},
+"spacing_mm": {
+"type": "number"
+}
+},
+"type": "object"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"tool": {
+"description": "{op: score|emboss|power-engrave|heat-pen, tip?: fine|wide, passes?: 1-10, deboss?: bool}",
+"type": "object"
+}
+},
+"required": [
+"ids",
+"tool"
+],
+"type": "object"
+},
+"name": "generate_tool_lines"
+},
+{
+"description": "Rhinestone template: stone-sized holes along the outline (1 or 2 lines) and/or as a grid/hex fill. size ss6-ss30 or stone_mm, spacing_mm gap.",
+"inputSchema": {
+"properties": {
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"layout": {
+"enum": [
+"outline",
+"fill",
+"outline-fill"
+],
+"type": "string"
+},
+"lines": {
+"maximum": 2,
+"minimum": 1,
+"type": "integer"
+},
+"pattern": {
+"enum": [
+"grid",
+"hex"
+],
+"type": "string"
+},
+"size": {
+"enum": [
+"ss6",
+"ss8",
+"ss10",
+"ss12",
+"ss16",
+"ss20",
+"ss30"
+],
+"type": "string"
+},
+"spacing_mm": {
+"type": "number"
+},
+"stone_mm": {
+"type": "number"
+}
+},
+"required": [
+"ids"
+],
+"type": "object"
+},
+"name": "generate_rhinestone"
+},
+{
+"description": "Replace paths with leather punch points every spacing_mm (default 3.5) of diameter_mm (1, 3 or 5; default 3), tagged as punch operations.",
+"inputSchema": {
+"properties": {
+"diameter_mm": {
+"type": "number"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"spacing_mm": {
+"type": "number"
+}
+},
+"required": [
+"ids"
+],
+"type": "object"
+},
+"name": "generate_punch"
+},
+{
+"description": "Pop-up card: card outline and box struts across a vertical centre fold (cuts) plus fold lines (scores). struts, strut_width_mm, base_width_pct (strut depth), dash_pitch_mm.",
+"inputSchema": {
+"properties": {
+"base_width_pct": {
+"type": "number"
+},
+"dash_pitch_mm": {
+"type": "number"
+},
+"height": {
+"type": "number"
+},
+"outline": {
+"type": "boolean"
+},
+"strut_width_mm": {
+"type": "number"
+},
+"struts": {
+"maximum": 50,
+"minimum": 1,
+"type": "integer"
+},
+"width": {
+"type": "number"
+},
+"x": {
+"type": "number"
+},
+"y": {
+"type": "number"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "generate_popup"
+},
+{
+"description": "Jigsaw puzzle cut lines over a shape: rows x columns, tab_size (0-0.35 of a cell), seed.",
+"inputSchema": {
+"properties": {
+"columns": {
+"type": "integer"
+},
+"id": {
+"type": "integer"
+},
+"rows": {
+"type": "integer"
+},
+"seed": {
+"type": "integer"
+},
+"tab_size": {
+"type": "number"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"name": "generate_puzzle"
+},
+{
+"description": "Weeding box around shapes at margin_mm, with internal weed lines every spacing_mm (vertical, horizontal or both) stopping clearance_mm short of the design.",
+"inputSchema": {
+"properties": {
+"clearance_mm": {
+"type": "number"
+},
+"direction": {
+"enum": [
+"vertical",
+"horizontal",
+"both"
+],
+"type": "string"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"margin_mm": {
+"type": "number"
+},
+"spacing_mm": {
+"type": "number"
+}
+},
+"required": [
+"ids"
+],
+"type": "object"
+},
+"name": "generate_weed"
+},
+{
+"description": "Registration marks (corners or crosshair) around the shapes' bounds at margin_mm, arms arm_mm long.",
+"inputSchema": {
+"properties": {
+"arm_mm": {
+"type": "number"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"margin_mm": {
+"type": "number"
+},
+"mark": {
+"enum": [
+"corners",
+"crosshair"
+],
+"type": "string"
+},
+"style": {
+"enum": [
+"cut",
+"engrave"
+],
+"type": "string"
+}
+},
+"required": [
+"ids"
+],
+"type": "object"
+},
+"name": "generate_registration"
+},
+{
+"description": "Warp shapes in place: style (arc, arc-lower, arc-upper, arch, bulge, shell-lower, shell-upper, flag, wave, fish, rise, fisheye, inflate, squeeze, twist, none), bend, horizontal, vertical (each -1..1).",
+"inputSchema": {
+"properties": {
+"bend": {
+"type": "number"
+},
+"horizontal": {
+"type": "number"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"style": {
+"enum": [
+"none",
+"arc",
+"arc-lower",
+"arc-upper",
+"arch",
+"bulge",
+"shell-lower",
+"shell-upper",
+"flag",
+"wave",
+"fish",
+"rise",
+"fisheye",
+"inflate",
+"squeeze",
+"twist"
+],
+"type": "string"
+},
+"vertical": {
+"type": "number"
+}
+},
+"required": [
+"ids"
+],
+"type": "object"
+},
+"name": "generate_warp"
+},
+{
+"description": "Turn paths into perforated cut lines in place: dashes cut_mm long, gap_mm apart.",
+"inputSchema": {
+"properties": {
+"cut_mm": {
+"type": "number"
+},
+"gap_mm": {
+"type": "number"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+}
+},
+"required": [
+"ids",
+"cut_mm",
+"gap_mm"
+],
+"type": "object"
+},
+"name": "generate_perforate"
+},
+{
+"description": "Turn paths into wavy lines in place: amplitude_mm either side, one period per wavelength_mm.",
+"inputSchema": {
+"properties": {
+"amplitude_mm": {
+"type": "number"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"wavelength_mm": {
+"type": "number"
+}
+},
+"required": [
+"ids",
+"amplitude_mm",
+"wavelength_mm"
+],
+"type": "object"
+},
+"name": "generate_wavy"
+},
+{
+"description": "Copies of the shapes `ids` along path_id's outline: perpendicular, start_angle_deg, increment_angle_deg, start_position_mm, section_length_mm (0 = whole), count (default 50) or step_mm.",
+"inputSchema": {
+"properties": {
+"count": {
+"type": "integer"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"increment_angle_deg": {
+"type": "number"
+},
+"path_id": {
+"type": "integer"
+},
+"perpendicular": {
+"type": "boolean"
+},
+"section_length_mm": {
+"type": "number"
+},
+"start_angle_deg": {
+"type": "number"
+},
+"start_position_mm": {
+"type": "number"
+},
+"step_mm": {
+"type": "number"
+}
+},
+"required": [
+"ids",
+"path_id"
+],
+"type": "object"
+},
+"name": "generate_object_on_path"
+},
+{
+"description": "Advanced replicate: `count` copies on-top, left, right, above, below or along angle_deg, gap_mm apart.",
+"inputSchema": {
+"properties": {
+"angle_deg": {
+"type": "number"
+},
+"count": {
+"maximum": 10000,
+"minimum": 1,
+"type": "integer"
+},
+"direction": {
+"enum": [
+"on-top",
+"left",
+"right",
+"above",
+"below",
+"angle"
+],
+"type": "string"
+},
+"gap_mm": {
+"type": "number"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+}
+},
+"required": [
+"ids",
+"direction"
+],
+"type": "object"
+},
+"name": "generate_replicate"
+},
+{
+"description": "Release a generated effect (fill, punch points, stones, copies) into plain paths: one shape per contour, tool tags cleared.",
+"inputSchema": {
+"properties": {
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+}
+},
+"required": [
+"ids"
+],
+"type": "object"
+},
+"name": "generate_release"
+},
+{
+"description": "Trace a placed image into closed cut paths. options: threshold (0-100 %), despeckle (px area), low_pass and high_pass (radius px, 0-50), colour_range {hue_min, hue_max, min_saturation}, smoothing (px tolerance), corner_threshold (degrees), mode (all-edges, outer-edge, detach). style: cut or engrave.",
+"inputSchema": {
+"properties": {
+"id": {
+"type": "integer"
+},
+"options": {
+"properties": {
+"colour_range": {
+"properties": {
+"hue_max": {
+"type": "number"
+},
+"hue_min": {
+"type": "number"
+},
+"min_saturation": {
+"type": "number"
+}
+},
+"type": [
+"object",
+"null"
+]
+},
+"corner_threshold": {
+"type": "number"
+},
+"despeckle": {
+"type": "integer"
+},
+"high_pass": {
+"type": "number"
+},
+"low_pass": {
+"type": "number"
+},
+"mode": {
+"enum": [
+"all-edges",
+"outer-edge",
+"detach"
+],
+"type": "string"
+},
+"smoothing": {
+"type": "number"
+},
+"threshold": {
+"type": "number"
+}
+},
+"type": "object"
+},
+"style": {
+"enum": [
+"cut",
+"engrave"
+],
+"type": "string"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"name": "image_trace"
+},
+{
+"description": "Make a placed image's background transparent: flood fill from the border through colours within tolerance (0-100 %) of the border's dominant colour.",
+"inputSchema": {
+"properties": {
+"id": {
+"type": "integer"
+},
+"tolerance": {
+"type": "number"
+}
+},
+"required": [
+"id",
+"tolerance"
+],
+"type": "object"
+},
+"name": "image_remove_background"
+},
+{
+"description": "Centre a placed image on the main board and scale it proportionally to fit. Args: id.",
+"inputSchema": {
+"properties": {
+"id": {
+"type": "integer"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"name": "image_fit_board"
+},
+{
+"description": "Move/resize a placed image. Args: id, x, y, width, height (mm).",
+"inputSchema": {
+"properties": {
+"height": {
+"type": "number"
+},
+"id": {
+"type": "integer"
+},
+"width": {
+"type": "number"
+},
+"x": {
+"type": "number"
+},
+"y": {
+"type": "number"
+}
+},
+"required": [
+"id",
+"x",
+"y",
+"width",
+"height"
+],
+"type": "object"
+},
+"name": "image_set_bounds"
+},
+{
+"description": "Remove a placed image. Args: id.",
+"inputSchema": {
+"properties": {
+"id": {
+"type": "integer"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"name": "image_remove"
+},
+{
+"description": "Remove shapes and placed images together as one undo step. Args: shape_ids?, image_ids? (at least one id).",
+"inputSchema": {
+"properties": {
+"image_ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"shape_ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "objects_remove"
+},
+{
+"description": "Add live, editable text. Args: text, font {family, style?, file?} (\"StencilCraft Single Line\" is the built-in pen font), size (pt), x, y (mm, first baseline), alignment? (left, centre, right, justify), letter_spacing? (% of em, 0 normal), line_spacing? (%, 100 normal), kerning? (default true), vertical?, weld?, flow? ({kind: straight} | {kind: curve, diameter_mm} | {kind: on-path, shape or path, start (0-1), offset_mm, flip}), letters? [{index, dx_mm, dy_mm, rotate_deg}], style? (cut, engrave).",
+"inputSchema": {
+"properties": {
+"alignment": {
+"enum": [
+"left",
+"centre",
+"right",
+"justify"
+],
+"type": "string"
+},
+"flow": {
+"properties": {
+"diameter_mm": {
+"type": "number"
+},
+"flip": {
+"type": "boolean"
+},
+"kind": {
+"enum": [
+"straight",
+"curve",
+"on-path"
+],
+"type": "string"
+},
+"offset_mm": {
+"type": "number"
+},
+"shape": {
+"type": "integer"
+},
+"start": {
+"type": "number"
+}
+},
+"type": "object"
+},
+"font": {
+"properties": {
+"family": {
+"type": "string"
+},
+"file": {
+"type": "string"
+},
+"style": {
+"type": "string"
+}
+},
+"type": "object"
+},
+"kerning": {
+"type": "boolean"
+},
+"letter_spacing": {
+"type": "number"
+},
+"letters": {
+"items": {
+"properties": {
+"dx_mm": {
+"type": "number"
+},
+"dy_mm": {
+"type": "number"
+},
+"index": {
+"type": "integer"
+},
+"rotate_deg": {
+"type": "number"
+}
+},
+"type": "object"
+},
+"type": "array"
+},
+"line_spacing": {
+"type": "number"
+},
+"size": {
+"type": "number"
+},
+"style": {
+"enum": [
+"cut",
+"engrave"
+],
+"type": "string"
+},
+"text": {
+"type": "string"
+},
+"vertical": {
+"type": "boolean"
+},
+"weld": {
+"type": "boolean"
+},
+"x": {
+"type": "number"
+},
+"y": {
+"type": "number"
+}
+},
+"required": [
+"text",
+"font",
+"size",
+"x",
+"y"
+],
+"type": "object"
+},
+"name": "text_add"
+},
+{
+"description": "Change a text object's parameters and lay it out again (moves and turns made since are kept). Args: id, then any text_add field.",
+"inputSchema": {
+"properties": {
+"alignment": {
+"enum": [
+"left",
+"centre",
+"right",
+"justify"
+],
+"type": "string"
+},
+"flow": {
+"properties": {
+"diameter_mm": {
+"type": "number"
+},
+"flip": {
+"type": "boolean"
+},
+"kind": {
+"enum": [
+"straight",
+"curve",
+"on-path"
+],
+"type": "string"
+},
+"offset_mm": {
+"type": "number"
+},
+"shape": {
+"type": "integer"
+},
+"start": {
+"type": "number"
+}
+},
+"type": "object"
+},
+"font": {
+"properties": {
+"family": {
+"type": "string"
+},
+"file": {
+"type": "string"
+},
+"style": {
+"type": "string"
+}
+},
+"type": "object"
+},
+"id": {
+"type": "integer"
+},
+"kerning": {
+"type": "boolean"
+},
+"letter_spacing": {
+"type": "number"
+},
+"letters": {
+"items": {
+"properties": {
+"dx_mm": {
+"type": "number"
+},
+"dy_mm": {
+"type": "number"
+},
+"index": {
+"type": "integer"
+},
+"rotate_deg": {
+"type": "number"
+}
+},
+"type": "object"
+},
+"type": "array"
+},
+"line_spacing": {
+"type": "number"
+},
+"size": {
+"type": "number"
+},
+"text": {
+"type": "string"
+},
+"vertical": {
+"type": "boolean"
+},
+"weld": {
+"type": "boolean"
+},
+"x": {
+"type": "number"
+},
+"y": {
+"type": "number"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"name": "text_edit"
+},
+{
+"description": "Keep text shapes as plain cut paths (no longer editable). Args: ids.",
+"inputSchema": {
+"properties": {
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+}
+},
+"required": [
+"ids"
+],
+"type": "object"
+},
+"name": "text_to_outlines"
+},
+{
+"description": "Split a text object in place into one text object per line or per letter. Args: id, to (lines, letters).",
+"inputSchema": {
+"properties": {
+"id": {
+"type": "integer"
+},
+"to": {
+"enum": [
+"lines",
+"letters"
+],
+"type": "string"
+}
+},
+"required": [
+"id",
+"to"
+],
+"type": "object"
+},
+"name": "text_ungroup"
+},
+{
+"description": "List font families with their styles: the built-in single-line font, installed fonts and loaded font files. Args: query? (name contains).",
+"inputSchema": {
+"properties": {
+"query": {
+"type": "string"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "text_fonts"
+},
+{
+"description": "Add a monogram: 1-4 initials centred on x, y with a frame. Args: initials, font, size? (pt, default 72), x, y, frame? (none, circle, square, diamond, scallop; default circle), padding_mm? (default 3).",
+"inputSchema": {
+"properties": {
+"font": {
+"properties": {
+"family": {
+"type": "string"
+},
+"file": {
+"type": "string"
+},
+"style": {
+"type": "string"
+}
+},
+"type": "object"
+},
+"frame": {
+"enum": [
+"none",
+"circle",
+"square",
+"diamond",
+"scallop"
+],
+"type": "string"
+},
+"initials": {
+"type": "string"
+},
+"padding_mm": {
+"type": "number"
+},
+"size": {
+"type": "number"
+},
+"x": {
+"type": "number"
+},
+"y": {
+"type": "number"
+}
+},
+"required": [
+"initials",
+"font",
+"x",
+"y"
+],
+"type": "object"
+},
+"name": "text_monogram"
+},
+{
+"description": "Mail merge: use the document as a template and make one filled copy per CSV data row, in a grid. A placeholder is {column name} in live text (matched to the header row without regard to case or surrounding spaces; {{ and }} are literal braces). Args: csv (the CSV text, header row first; at most 1000 data rows, 100 columns, 2000 bytes a field), columns? (copies per grid row; default as many as fit across the board), gap_mm? (default 5). Returns MailMerged {rows, columns, ids, unmatched_placeholders, unused_columns}.",
+"inputSchema": {
+"properties": {
+"columns": {
+"maximum": 1000,
+"minimum": 1,
+"type": "integer"
+},
+"csv": {
+"description": "CSV text: a header row, then one row per copy",
+"type": "string"
+},
+"gap_mm": {
+"type": "number"
+}
+},
+"required": [
+"csv"
+],
+"type": "object"
+},
+"name": "text_mail_merge"
+},
+{
+"description": "Group shapes and/or groups (two or more members sharing one parent). Args: ids?, groups?, name?.",
+"inputSchema": {
+"properties": {
+"groups": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"name": {
+"type": "string"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "group_create"
+},
+{
+"description": "Dissolve a group; members move to its parent. Args: id.",
+"inputSchema": {
+"properties": {
+"id": {
+"minimum": 0,
+"type": "integer"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"name": "group_ungroup"
+},
+{
+"description": "Rename a group. Args: id, name.",
+"inputSchema": {
+"properties": {
+"id": {
+"minimum": 0,
+"type": "integer"
+},
+"name": {
+"type": "string"
+}
+},
+"required": [
+"id",
+"name"
+],
+"type": "object"
+},
+"name": "group_rename"
+},
+{
+"description": "Ids of every shape inside a group, nested groups included. Args: id.",
+"inputSchema": {
+"properties": {
+"id": {
+"minimum": 0,
+"type": "integer"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"name": "group_members"
+},
+{
+"description": "The outermost group of a shape and the shapes a click on it selects. Args: id.",
+"inputSchema": {
+"properties": {
+"id": {
+"minimum": 0,
+"type": "integer"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"name": "group_of"
+},
+{
+"description": "Stacking order within each shape's layer. Args: ids, order (front, back, forward, backward).",
+"inputSchema": {
+"properties": {
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"order": {
+"enum": [
+"front",
+"back",
+"forward",
+"backward"
+],
+"type": "string"
+}
+},
+"required": [
+"ids",
+"order"
+],
+"type": "object"
+},
+"name": "shapes_arrange"
+},
+{
+"description": "Move shapes to the top of a layer; they take its operation. Args: ids, layer.",
+"inputSchema": {
+"properties": {
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"layer": {
+"minimum": 0,
+"type": "integer"
+}
+},
+"required": [
+"ids",
+"layer"
+],
+"type": "object"
+},
+"name": "shapes_move_to_layer"
+},
+{
+"description": "Reorder layers. Args: from, to (indices).",
+"inputSchema": {
+"properties": {
+"from": {
+"minimum": 0,
+"type": "integer"
+},
+"to": {
+"minimum": 0,
+"type": "integer"
+}
+},
+"required": [
+"from",
+"to"
+],
+"type": "object"
+},
+"name": "layer_move"
+},
+{
+"description": "Rename a layer. Args: index, name.",
+"inputSchema": {
+"properties": {
+"index": {
+"minimum": 0,
+"type": "integer"
+},
+"name": {
+"type": "string"
+}
+},
+"required": [
+"index",
+"name"
+],
+"type": "object"
+},
+"name": "layer_rename"
+},
+{
+"description": "Lock or unlock a layer. Args: index, locked.",
+"inputSchema": {
+"properties": {
+"index": {
+"minimum": 0,
+"type": "integer"
+},
+"locked": {
+"type": "boolean"
+}
+},
+"required": [
+"index",
+"locked"
+],
+"type": "object"
+},
+"name": "layer_set_locked"
+},
+{
+"description": "Make a layer a template (guide) layer: shown, never exported or cut. Args: index, template.",
+"inputSchema": {
+"properties": {
+"index": {
+"minimum": 0,
+"type": "integer"
+},
+"template": {
+"type": "boolean"
+}
+},
+"required": [
+"index",
+"template"
+],
+"type": "object"
+},
+"name": "layer_set_template"
+},
+{
+"description": "Set (#rrggbb) or clear (null) a layer's material colour. Args: index, color.",
+"inputSchema": {
+"properties": {
+"color": {
+"type": [
+"string",
+"null"
+]
+},
+"index": {
+"minimum": 0,
+"type": "integer"
+}
+},
+"required": [
+"index",
+"color"
+],
+"type": "object"
+},
+"name": "layer_set_color"
+},
+{
+"description": "Color Sync: layers within `tolerance` (RGB distance 0-442) of an earlier layer take its colour; `merge` also merges layers that then share colour and operation.",
+"inputSchema": {
+"properties": {
+"merge": {
+"type": "boolean"
+},
+"tolerance": {
+"type": "number"
+}
+},
+"required": [
+"tolerance"
+],
+"type": "object"
+},
+"name": "layer_color_sync"
+},
+{
+"description": "Add a page beside the others. Args: preset? (letter, a4, mat-12x12, mat-12x24, joy-mat-4.5x6.5, joy-mat-4.5x12, joy-xtra-mat-8.5x12, custom), width_mm?, height_mm?, orientation? (portrait, landscape), name?, mat?, media?, color?.",
+"inputSchema": {
+"properties": {
+"color": {
+"type": "string"
+},
+"height_mm": {
+"type": "number"
+},
+"mat": {
+"type": "string"
+},
+"media": {
+"type": "string"
+},
+"name": {
+"type": "string"
+},
+"orientation": {
+"enum": [
+"portrait",
+"landscape"
+],
+"type": "string"
+},
+"preset": {
+"enum": [
+"letter",
+"a4",
+"mat-12x12",
+"mat-12x24",
+"joy-mat-4.5x6.5",
+"joy-mat-4.5x12",
+"joy-xtra-mat-8.5x12",
+"custom"
+],
+"type": "string"
+},
+"width_mm": {
+"type": "number"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "page_add"
+},
+{
+"description": "Change a page (0 is the main board); omitted fields keep their value, an empty label clears it. Args: index plus page_add's args.",
+"inputSchema": {
+"properties": {
+"color": {
+"type": "string"
+},
+"height_mm": {
+"type": "number"
+},
+"index": {
+"minimum": 0,
+"type": "integer"
+},
+"mat": {
+"type": "string"
+},
+"media": {
+"type": "string"
+},
+"name": {
+"type": "string"
+},
+"orientation": {
+"enum": [
+"portrait",
+"landscape"
+],
+"type": "string"
+},
+"preset": {
+"enum": [
+"letter",
+"a4",
+"mat-12x12",
+"mat-12x24",
+"joy-mat-4.5x6.5",
+"joy-mat-4.5x12",
+"joy-xtra-mat-8.5x12",
+"custom"
+],
+"type": "string"
+},
+"width_mm": {
+"type": "number"
+}
+},
+"required": [
+"index"
+],
+"type": "object"
+},
+"name": "page_set"
+},
+{
+"description": "Remove an extra page (index >= 1). Args: index.",
+"inputSchema": {
+"properties": {
+"index": {
+"minimum": 0,
+"type": "integer"
+}
+},
+"required": [
+"index"
+],
+"type": "object"
+},
+"name": "page_remove"
+},
+{
+"description": "Add a ruler guide. Args: axis (horizontal: y = position, vertical: x = position), position_mm.",
+"inputSchema": {
+"properties": {
+"axis": {
+"enum": [
+"horizontal",
+"vertical"
+],
+"type": "string"
+},
+"position_mm": {
+"type": "number"
+}
+},
+"required": [
+"axis",
+"position_mm"
+],
+"type": "object"
+},
+"name": "guide_add"
+},
+{
+"description": "Move an unlocked guide. Args: index, position_mm.",
+"inputSchema": {
+"properties": {
+"index": {
+"minimum": 0,
+"type": "integer"
+},
+"position_mm": {
+"type": "number"
+}
+},
+"required": [
+"index",
+"position_mm"
+],
+"type": "object"
+},
+"name": "guide_move"
+},
+{
+"description": "Lock or unlock a guide. Args: index, locked.",
+"inputSchema": {
+"properties": {
+"index": {
+"minimum": 0,
+"type": "integer"
+},
+"locked": {
+"type": "boolean"
+}
+},
+"required": [
+"index",
+"locked"
+],
+"type": "object"
+},
+"name": "guide_set_locked"
+},
+{
+"description": "Remove an unlocked guide. Args: index.",
+"inputSchema": {
+"properties": {
+"index": {
+"minimum": 0,
+"type": "integer"
+}
+},
+"required": [
+"index"
+],
+"type": "object"
+},
+"name": "guide_remove"
+},
+{
+"description": "Remove every unlocked guide.",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "guide_clear"
+},
+{
+"description": "Grid spacing (0.01-10000 mm) and subdivisions (1-100). Args: spacing_mm, subdivisions, visible?.",
+"inputSchema": {
+"properties": {
+"spacing_mm": {
+"type": "number"
+},
+"subdivisions": {
+"minimum": 0,
+"type": "integer"
+},
+"visible": {
+"type": "boolean"
+}
+},
+"required": [
+"spacing_mm",
+"subdivisions"
+],
+"type": "object"
+},
+"name": "grid_set"
+},
+{
+"description": "Snapping targets. Args: grid?, guides?, objects?, spacing?, tolerance_mm?.",
+"inputSchema": {
+"properties": {
+"grid": {
+"type": "boolean"
+},
+"guides": {
+"type": "boolean"
+},
+"objects": {
+"type": "boolean"
+},
+"spacing": {
+"type": "boolean"
+},
+"tolerance_mm": {
+"type": "number"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "snap_set"
+},
+{
+"description": "Snap a point, or a moving box (width/height > 0, x/y its smallest corner), to the grid, guides, shape and page edges/centres and equal spacing. Args: x, y, width?, height?, exclude? (ids), tolerance_mm?.",
+"inputSchema": {
+"properties": {
+"exclude": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"height": {
+"type": "number"
+},
+"tolerance_mm": {
+"type": "number"
+},
+"width": {
+"type": "number"
+},
+"x": {
+"type": "number"
+},
+"y": {
+"type": "number"
+}
+},
+"required": [
+"x",
+"y"
+],
+"type": "object"
+},
+"name": "snap_point"
+},
+{
+"description": "Distance and angle between two points. Args: from [x, y], to [x, y].",
+"inputSchema": {
+"properties": {
+"from": {
+"items": {
+"type": "number"
+},
+"maxItems": 2,
+"minItems": 2,
+"type": "array"
+},
+"to": {
+"items": {
+"type": "number"
+},
+"maxItems": 2,
+"minItems": 2,
+"type": "array"
+}
+},
+"required": [
+"from",
+"to"
+],
+"type": "object"
+},
+"name": "measure_distance"
+},
+{
+"description": "Combined bounds of shapes. Args: ids.",
+"inputSchema": {
+"properties": {
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+}
+},
+"required": [
+"ids"
+],
+"type": "object"
+},
+"name": "query_dimensions"
+},
+{
+"description": "Ids of every selectable shape outside template layers.",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "select_all"
+},
+{
+"description": "The empty selection.",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "select_none"
+},
+{
+"description": "Selectable shapes on layers whose colour is within `tolerance` of `color` (#rrggbb).",
+"inputSchema": {
+"properties": {
+"color": {
+"type": "string"
+},
+"tolerance": {
+"type": "number"
+}
+},
+"required": [
+"color"
+],
+"type": "object"
+},
+"name": "select_by_color"
+},
+{
+"description": "Selectable shapes with an operation. Args: style (cut, engrave).",
+"inputSchema": {
+"properties": {
+"style": {
+"enum": [
+"cut",
+"engrave"
+],
+"type": "string"
+}
+},
+"required": [
+"style"
+],
+"type": "object"
+},
+"name": "select_by_operation"
+},
+{
+"description": "Selectable shapes on a layer. Args: index.",
+"inputSchema": {
+"properties": {
+"index": {
+"minimum": 0,
+"type": "integer"
+}
+},
+"required": [
+"index"
+],
+"type": "object"
+},
+"name": "select_by_layer"
+},
+{
+"description": "Copy shapes (and groups wholly inside them) to the engine clipboard. Args: ids.",
+"inputSchema": {
+"properties": {
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+}
+},
+"required": [
+"ids"
+],
+"type": "object"
+},
+"name": "clipboard_copy"
+},
+{
+"description": "Copy shapes, then remove them. Args: ids.",
+"inputSchema": {
+"properties": {
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+}
+},
+"required": [
+"ids"
+],
+"type": "object"
+},
+"name": "clipboard_cut"
+},
+{
+"description": "Paste. Args: mode? (offset (default), in-place, in-front), offset_mm? (default 5).",
+"inputSchema": {
+"properties": {
+"mode": {
+"enum": [
+"offset",
+"in-place",
+"in-front"
+],
+"type": "string"
+},
+"offset_mm": {
+"type": "number"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "clipboard_paste"
+},
+{
+"description": "Move/scale/rotate/shear shapes about their combined centre, or with `each` about each object's own centre (a group is one object); remembered for transform_again. Negative scales flip. Args: ids, dx_mm?, dy_mm?, scale_x?, scale_y?, degrees?, each?, shear_degrees? (|x| <= 89), shear_axis? (horizontal, vertical).",
+"inputSchema": {
+"properties": {
+"degrees": {
+"type": "number"
+},
+"dx_mm": {
+"type": "number"
+},
+"dy_mm": {
+"type": "number"
+},
+"each": {
+"type": "boolean"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"scale_x": {
+"type": "number"
+},
+"scale_y": {
+"type": "number"
+},
+"shear_axis": {
+"enum": [
+"horizontal",
+"vertical"
+],
+"type": "string"
+},
+"shear_degrees": {
+"type": "number"
+}
+},
+"required": [
+"ids"
+],
+"type": "object"
+},
+"name": "transform_each"
+},
+{
+"description": "Repeat the last transform_each or shapes_shear on shapes. Args: ids.",
+"inputSchema": {
+"properties": {
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+}
+},
+"required": [
+"ids"
+],
+"type": "object"
+},
+"name": "transform_again"
+},
+{
+"description": "Slant shapes about their combined centre; remembered for transform_again. Args: ids, degrees (|x| <= 89), axis (horizontal: x shifts with y; vertical: y shifts with x).",
+"inputSchema": {
+"properties": {
+"axis": {
+"enum": [
+"horizontal",
+"vertical"
+],
+"type": "string"
+},
+"degrees": {
+"type": "number"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+}
+},
+"required": [
+"ids",
+"degrees",
+"axis"
+],
+"type": "object"
+},
+"name": "shapes_shear"
+},
+{
+"description": "Align objects to a key shape that stays still. Args: ids, key, alignment (left, horizontal-center, right, top, vertical-center, bottom, center for both axes).",
+"inputSchema": {
+"properties": {
+"alignment": {
+"enum": [
+"left",
+"horizontal-center",
+"right",
+"top",
+"vertical-center",
+"bottom",
+"center"
+],
+"type": "string"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"key": {
+"minimum": 0,
+"type": "integer"
+}
+},
+"required": [
+"ids",
+"key",
+"alignment"
+],
+"type": "object"
+},
+"name": "shapes_align_to_key"
+},
+{
+"description": "Space objects a fixed gap apart, keeping the first. Args: ids, axis (horizontal, vertical), gap_mm.",
+"inputSchema": {
+"properties": {
+"axis": {
+"enum": [
+"horizontal",
+"vertical"
+],
+"type": "string"
+},
+"gap_mm": {
+"type": "number"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+}
+},
+"required": [
+"ids",
+"axis",
+"gap_mm"
+],
+"type": "object"
+},
+"name": "shapes_distribute_spacing"
+},
+{
+"description": "Set the document title and/or notes. Args: title?, notes?.",
+"inputSchema": {
+"properties": {
+"notes": {
+"type": "string"
+},
+"title": {
+"type": "string"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "document_set_meta"
+},
+{
+"description": "Store a fresh SVG thumbnail in the document.",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "document_update_thumbnail"
+},
+{
+"description": "The project templates for document_new_from_template: id, name, description, category (wizard, starter) and the params each reads.",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "templates_list"
+},
+{
+"description": "Replace the document with a project template (ids from templates_list). Args: template, params? {preset?, width_mm?, height_mm?, fold? (vertical, horizontal), hole_mm?}.",
+"inputSchema": {
+"properties": {
+"params": {
+"properties": {
+"fold": {
+"enum": [
+"vertical",
+"horizontal"
+],
+"type": "string"
+},
+"height_mm": {
+"type": "number"
+},
+"hole_mm": {
+"type": "number"
+},
+"preset": {
+"type": "string"
+},
+"width_mm": {
+"type": "number"
+}
+},
+"type": "object"
+},
+"template": {
+"description": "a template id from templates_list",
+"type": "string"
+}
+},
+"required": [
+"template"
+],
+"type": "object"
+},
+"name": "document_new_from_template"
+},
+{
+"description": "Slice two overlapping closed shapes into every piece (a-b, b-a, a∩b; each region its own shape). Args: a, b.",
+"inputSchema": {
+"properties": {
+"a": {
+"minimum": 0,
+"type": "integer"
+},
+"b": {
+"minimum": 0,
+"type": "integer"
+}
+},
+"required": [
+"a",
+"b"
+],
+"type": "object"
+},
+"name": "shapes_slice"
+},
+{
+"description": "Weld shapes into one outline for good. Args: ids.",
+"inputSchema": {
+"properties": {
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+}
+},
+"required": [
+"ids"
+],
+"type": "object"
+},
+"name": "shapes_weld"
+},
+{
+"description": "Attach shapes: they keep their arrangement on one mat and cut together. Args: ids.",
+"inputSchema": {
+"properties": {
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+}
+},
+"required": [
+"ids"
+],
+"type": "object"
+},
+"name": "shapes_attach"
+},
+{
+"description": "Detach the Attach groups the shapes are in. Args: ids.",
+"inputSchema": {
+"properties": {
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+}
+},
+"required": [
+"ids"
+],
+"type": "object"
+},
+"name": "shapes_detach"
+},
+{
+"description": "Flatten shapes into one Print Then Cut image cut along their outline. Args: ids.",
+"inputSchema": {
+"properties": {
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+}
+},
+"required": [
+"ids"
+],
+"type": "object"
+},
+"name": "shapes_flatten"
+},
+{
+"description": "Split a flattened image or sticker back into its shapes. Args: id.",
+"inputSchema": {
+"properties": {
+"id": {
+"minimum": 0,
+"type": "integer"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"name": "shapes_unflatten"
+},
+{
+"description": "Hide or show contours (subpath indices) of a shape; hidden ones stay in the path but are not cut or exported. Args: id, contours, hidden.",
+"inputSchema": {
+"properties": {
+"contours": {
+"items": {
+"minimum": 0,
+"type": "integer"
+},
+"type": "array"
+},
+"hidden": {
+"type": "boolean"
+},
+"id": {
+"minimum": 0,
+"type": "integer"
+}
+},
+"required": [
+"id",
+"contours",
+"hidden"
+],
+"type": "object"
+},
+"name": "shape_contour"
+},
+{
+"description": "Non-destructive Combine (unite, subtract, intersect, exclude), undone with shapes_uncombine. Args: ids, operation.",
+"inputSchema": {
+"properties": {
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"operation": {
+"enum": [
+"unite",
+"subtract",
+"intersect",
+"exclude"
+],
+"type": "string"
+}
+},
+"required": [
+"ids",
+"operation"
+],
+"type": "object"
+},
+"name": "shapes_combine"
+},
+{
+"description": "Restore a Combine's members where the combined shape is now. Args: id.",
+"inputSchema": {
+"properties": {
+"id": {
+"minimum": 0,
+"type": "integer"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"name": "shapes_uncombine"
+},
+{
+"description": "Change a Combine's operation. Args: id, operation.",
+"inputSchema": {
+"properties": {
+"id": {
+"minimum": 0,
+"type": "integer"
+},
+"operation": {
+"enum": [
+"unite",
+"subtract",
+"intersect",
+"exclude"
+],
+"type": "string"
+}
+},
+"required": [
+"id",
+"operation"
+],
+"type": "object"
+},
+"name": "shape_set_combine"
+},
+{
+"description": "Flatten shapes and add a welded offset border, cut as kiss-cut (default) or die-cut. Args: ids, border_mm? (default 3), cut?.",
+"inputSchema": {
+"properties": {
+"border_mm": {
+"type": "number"
+},
+"cut": {
+"enum": [
+"kiss-cut",
+"die-cut"
+],
+"type": "string"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+}
+},
+"required": [
+"ids"
+],
+"type": "object"
+},
+"name": "shapes_create_sticker"
+},
+{
+"description": "Set operation, line/fill colour, material or send tool assignment of shapes; clear resets fields. Args: ids, operation?, line_color?, fill_color?, material?, send?, clear?.",
+"inputSchema": {
+"properties": {
+"clear": {
+"items": {
+"enum": [
+"operation",
+"line-color",
+"fill-color",
+"material",
+"send"
+],
+"type": "string"
+},
+"type": "array"
+},
+"fill_color": {
+"type": "string"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"line_color": {
+"type": "string"
+},
+"material": {
+"type": "string"
+},
+"operation": {
+"enum": [
+"cut",
+"kiss-cut",
+"die-cut",
+"draw",
+"score",
+"engrave",
+"perforate",
+"print-then-cut",
+"guide"
+],
+"type": "string"
+},
+"send": {
+"enum": [
+"tool1",
+"tool1-outline",
+"tool2",
+"tool2-outline",
+"ignore"
+],
+"type": "string"
+}
+},
+"required": [
+"ids"
+],
+"type": "object"
+},
+"name": "shapes_set_production"
+},
+{
+"description": "Set the visual stroke width of paths in millimetres. Use null to restore the default hairline.",
+"inputSchema": {
+"properties": {
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"width_mm": {
+"maximum": 100.0,
+"minimum": 0,
+"type": [
+"number",
+"null"
+]
+}
+},
+"required": [
+"ids",
+"width_mm"
+],
+"type": "object"
+},
+"name": "shapes_set_stroke_width"
+},
+{
+"description": "Put pieces on a given mat index (null: automatic). Args: ids, mat.",
+"inputSchema": {
+"properties": {
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"mat": {
+"type": [
+"integer",
+"null"
+]
+}
+},
+"required": [
+"ids",
+"mat"
+],
+"type": "object"
+},
+"name": "shapes_move_to_mat"
+},
+{
+"description": "List machine profiles: mats, roll limits, Print Then Cut limits.",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "production_machines"
+},
+{
+"description": "Lay pieces onto mats by material/colour/operation: copies, spacing, nesting with rotation steps (bounding-box or contour-aware voxel), mirror per mat, mat-free. Each mat reports the algorithm that placed it (voxel falls back to bounding-box; null for the column layout).",
+"inputSchema": {
+"properties": {
+"algorithm": {
+"description": "Packer when nesting: bounding-box (default) or voxel (contour-aware; needs nest; falls back to bounding-box)",
+"enum": [
+"bounding-box",
+"voxel"
+],
+"type": "string"
+},
+"copies": {
+"maximum": 100,
+"minimum": 1,
+"type": "integer"
+},
+"machine": {
+"description": "Machine profile id (production_machines)",
+"type": "string"
+},
+"mat": {
+"description": "Mat size name, e.g. 12x12; smallest that fits when unset",
+"type": "string"
+},
+"mat_free": {
+"type": "boolean"
+},
+"mirror_off": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"mirror_on": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"nest": {
+"type": "boolean"
+},
+"page": {
+"properties": {
+"compact": {
+"description": "Move the right and bottom marks in to the artwork (default false; not for Cricut machines; bleed_mm at most 2)",
+"type": "boolean"
+},
+"height_mm": {
+"type": "number"
+},
+"mark_inset_mm": {
+"type": "number"
+},
+"mark_length_mm": {
+"type": "number"
+},
+"mark_thickness_mm": {
+"type": "number"
+},
+"marks": {
+"enum": [
+"silhouette",
+"cricut",
+"four-corner"
+],
+"type": "string"
+},
+"width_mm": {
+"type": "number"
+}
+},
+"type": "object"
+},
+"rotation_step_deg": {
+"type": "number"
+},
+"spacing_mm": {
+"type": "number"
+},
+"voxel_mm": {
+"description": "Voxel cell size in mm, for algorithm voxel (default 1)",
+"maximum": 10,
+"minimum": 0.1,
+"type": "number"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "production_mats"
+},
+{
+"description": "Build the cut job for the machine: per-mat ops with tool holders, passes, cut order, overcut, test cut, weeding, origin, feed.",
+"inputSchema": {
+"properties": {
+"after": {
+"enum": [
+"return-to-origin",
+"feed"
+],
+"type": "string"
+},
+"cut_by": {
+"enum": [
+"operation",
+"line-color",
+"fill-color",
+"layer"
+],
+"type": "string"
+},
+"feed": {
+"enum": [
+"length",
+"width"
+],
+"type": "string"
+},
+"groups": {
+"items": {
+"properties": {
+"enabled": {
+"type": "boolean"
+},
+"key": {
+"type": "string"
+},
+"overcut_mm": {
+"type": "number"
+},
+"passes": {
+"minimum": 0,
+"type": "integer"
+},
+"tool": {
+"enum": [
+1,
+2
+],
+"type": "integer"
+}
+},
+"required": [
+"key"
+],
+"type": "object"
+},
+"type": "array"
+},
+"inside_first": {
+"type": "boolean"
+},
+"mats": {
+"properties": {
+"algorithm": {
+"description": "Packer when nesting: bounding-box (default) or voxel (contour-aware; needs nest; falls back to bounding-box)",
+"enum": [
+"bounding-box",
+"voxel"
+],
+"type": "string"
+},
+"copies": {
+"maximum": 100,
+"minimum": 1,
+"type": "integer"
+},
+"machine": {
+"description": "Machine profile id (production_machines)",
+"type": "string"
+},
+"mat": {
+"description": "Mat size name, e.g. 12x12; smallest that fits when unset",
+"type": "string"
+},
+"mat_free": {
+"type": "boolean"
+},
+"mirror_off": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"mirror_on": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"nest": {
+"type": "boolean"
+},
+"page": {
+"properties": {
+"compact": {
+"description": "Move the right and bottom marks in to the artwork (default false; not for Cricut machines; bleed_mm at most 2)",
+"type": "boolean"
+},
+"height_mm": {
+"type": "number"
+},
+"mark_inset_mm": {
+"type": "number"
+},
+"mark_length_mm": {
+"type": "number"
+},
+"mark_thickness_mm": {
+"type": "number"
+},
+"marks": {
+"enum": [
+"silhouette",
+"cricut",
+"four-corner"
+],
+"type": "string"
+},
+"width_mm": {
+"type": "number"
+}
+},
+"type": "object"
+},
+"rotation_step_deg": {
+"type": "number"
+},
+"spacing_mm": {
+"type": "number"
+},
+"voxel_mm": {
+"description": "Voxel cell size in mm, for algorithm voxel (default 1)",
+"maximum": 10,
+"minimum": 0.1,
+"type": "number"
+}
+},
+"type": "object"
+},
+"order": {
+"enum": [
+"document",
+"minimize-roller",
+"by-color",
+"by-layer",
+"shortest-travel"
+],
+"type": "string"
+},
+"origin": {
+"enum": [
+"top-left",
+"top-right",
+"bottom-left",
+"bottom-right"
+],
+"type": "string"
+},
+"overcut_mm": {
+"type": "number"
+},
+"passes": {
+"minimum": 0,
+"type": "integer"
+},
+"stipple_order": {
+"enum": [
+"default",
+"edge-to-center",
+"center-to-edge"
+],
+"type": "string"
+},
+"test_cut": {
+"properties": {
+"mat": {
+"minimum": 0,
+"type": "integer"
+},
+"size_mm": {
+"type": "number"
+},
+"x_mm": {
+"type": "number"
+},
+"y_mm": {
+"type": "number"
+}
+},
+"required": [
+"x_mm",
+"y_mm"
+],
+"type": "object"
+},
+"weed": {
+"properties": {
+"lines": {
+"type": "boolean"
+},
+"margin_mm": {
+"type": "number"
+}
+},
+"type": "object"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "production_job"
+},
+{
+"description": "Print Then Cut sheets: registration marks, artwork and bleed per print mat (export_print_sheet writes PDF/PNG).",
+"inputSchema": {
+"properties": {
+"bleed": {
+"type": "boolean"
+},
+"bleed_mm": {
+"type": "number"
+},
+"mats": {
+"properties": {
+"algorithm": {
+"description": "Packer when nesting: bounding-box (default) or voxel (contour-aware; needs nest; falls back to bounding-box)",
+"enum": [
+"bounding-box",
+"voxel"
+],
+"type": "string"
+},
+"copies": {
+"maximum": 100,
+"minimum": 1,
+"type": "integer"
+},
+"machine": {
+"description": "Machine profile id (production_machines)",
+"type": "string"
+},
+"mat": {
+"description": "Mat size name, e.g. 12x12; smallest that fits when unset",
+"type": "string"
+},
+"mat_free": {
+"type": "boolean"
+},
+"mirror_off": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"mirror_on": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"nest": {
+"type": "boolean"
+},
+"page": {
+"properties": {
+"compact": {
+"description": "Move the right and bottom marks in to the artwork (default false; not for Cricut machines; bleed_mm at most 2)",
+"type": "boolean"
+},
+"height_mm": {
+"type": "number"
+},
+"mark_inset_mm": {
+"type": "number"
+},
+"mark_length_mm": {
+"type": "number"
+},
+"mark_thickness_mm": {
+"type": "number"
+},
+"marks": {
+"enum": [
+"silhouette",
+"cricut",
+"four-corner"
+],
+"type": "string"
+},
+"width_mm": {
+"type": "number"
+}
+},
+"type": "object"
+},
+"rotation_step_deg": {
+"type": "number"
+},
+"spacing_mm": {
+"type": "number"
+},
+"voxel_mm": {
+"description": "Voxel cell size in mm, for algorithm voxel (default 1)",
+"maximum": 10,
+"minimum": 0.1,
+"type": "number"
+}
+},
+"type": "object"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "production_print_sheet"
+}
+]

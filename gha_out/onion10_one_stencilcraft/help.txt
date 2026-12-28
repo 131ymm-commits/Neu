@@ -1,0 +1,52 @@
+##### stencilcraft-cli 
+stencilcraft-cli — StencilCraft headless tools
+
+  run --in FILE [--apply-kerf MM] [--tile-sheet WxH] [--overlap MM]
+      [--tile-prefix PREFIX] [--tile-marks] [--tile-bounds page|artwork] --export OUT
+      Export is .svg, .svgz, .dxf, .gcode, .pdf, .png or .jpg (--dpi N, default 300);
+      with --tile-sheet the tiles go
+      to PREFIX-00.svg … (tiles export as SVG, open in the app to inspect).
+      --tile-marks stamps registration brackets and overlap guides on each sheet.
+      G-code profile: --feed MM_PER_MIN --power S --engrave-power S
+      --passes N --ramp --laser-mode dynamic|constant.
+      --preview prints a per-operation summary of a .gcode export.
+  tile-preview --in FILE --sheet WxH --out PAGE.svg
+      [--overlap MM] [--columns N] [--scale N] [--marks] [--bounds page|artwork]
+      Every sheet of the tiling on one framed page, for inspection before cutting.
+  import-svg --in FILE.svg|FILE.svgz --out FILE.stencilcraft
+  import --in FILE --out FILE.stencilcraft [--fit-page ...] [--dpi N]
+      Any --in FILE also opens Silhouette Studio .studio/.studio3 documents.
+      Import common SVG shapes/groups/transforms into the native format.
+  import --in FILE --out DOC.stencilcraft [--into DOC.stencilcraft]
+       [--fit-page [WxH]] [--no-join] [--join-tolerance MM] [--dpi N]
+  FILE: .svg/.svgz .dxf .cdr .cdt .cmx .plt/.hpgl .pdf .eps .ps .ai, or a PNG/JPEG/BMP/GIF/TIFF/WebP image
+  (placed to trace).
+  --fit-page scales vector art to the page (default: the target's board), else 1:1.
+  trace --in IMAGE|DOC.stencilcraft --out DOC.stencilcraft [--image ID]
+       [--threshold PCT] [--despeckle PX] [--low-pass PX] [--high-pass PX]
+       [--hue MIN:MAX] [--min-saturation PCT] [--smoothing PX] [--corner DEG]
+       [--mode all|outer|detach] [--remove-background TOL] [--dpi N] [--engrave]
+  Traces the placed image (the last one, or --image ID) into closed cut contours.
+  trace-image --in IMAGE.png|IMAGE.jpg --out FILE.stencilcraft [--threshold 0..255]
+      Trace dark raster silhouettes into closed cut contours at 96 dpi.
+  print-cut --in FILE.stencilcraft --out SHEET.svg
+      Export artwork and three registration marks for a manually aligned print/cut workflow.
+  mail-merge --in TEMPLATE --csv DATA.csv --out FILE.stencilcraft [--columns N] [--gap MM]
+      One filled copy of the template per CSV data row, in a grid. A placeholder is
+      {column name} in live text; {{ and }} are literal braces. --columns is the copies
+      per grid row (default: as many as fit across the board), --gap the space between
+      copies in mm (default 5).
+  mcp --automation-read-root DIR --automation-write-root DIR
+  mcp --control PORT [--control-token TOKEN | --control-token-file PATH]
+      MCP and legacy JSON-lines control on stdio (docs/mcp.md).
+      With --control, requests drive the document open in the desktop app.
+  cut --in FILE [--model ID] [--media …] [--bbox] [--out FILE] [--device DEV]
+      Encode for a cutter (Silhouette/Graphtec GP-GL, HP-GL, DMPL); dry-run
+      transcript by default, limits enforced per model. --device sends for real.
+  machines [--json]
+      List every catalogued cutter with its documented limits.
+  devices [--status]
+      Enumerate USB cutters (build with --features usb); --status queries them.
+  make-starter --out FILE
+  help
+
