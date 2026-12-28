@@ -1,0 +1,132 @@
+##### код
+error[E0308]: mismatched types
+   --> crates/media/src/convert.rs:133:69
+    |
+133 |         FrameView { width: f.width, height: f.height, data, matrix: f.color.matrix, range: f.color.range }
+    |                                                                     ^^^^^^^^^^^^^^ expected `craft_color::Matrix`, found a different `craft_color::Matrix`
+    |
+note: there are multiple different versions of crate `craft_color` in the dependency graph
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/color/src/lib.rs:25:1
+    |
+ 25 | pub enum Matrix {
+    | ^^^^^^^^^^^^^^^ this is the expected type
+    |
+   ::: /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/a754ce6/crates/color/src/lib.rs:25:1
+    |
+ 25 | pub enum Matrix {
+    | --------------- this is the found type
+    = help: you can use `cargo tree` to explore your dependency tree
+
+
+error[E0631]: type mismatch in function arguments
+    --> crates/media/src/craft_source.rs:1091:32
+     |
+1091 |     !stated && record.and_then(filmcraft_codecs::base_layer_color).is_some()
+     |                       -------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |                       |        |
+     |                       |        expected due to this
+     |                       |        found signature defined here
+     |                       required by a bound introduced by this call
+     |
+     = note: expected function signature `fn(DolbyVisionSummary) -> _`
+                found function signature `fn(craft_media::dolby_vision::DolbyVisionSummary) -> _`
+note: required by a bound in `Option::<T>::and_then`
+    --> /rustc/4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25/library/core/src/option.rs:1539:4
+help: consider wrapping the function in a closure
+     |
+1091 |     !stated && record.and_then(|arg0: DolbyVisionSummary| filmcraft_codecs::base_layer_color(/* craft_media::dolby_vision::DolbyVisionSummary */)).is_some()
+     |                                ++++++++++++++++++++++++++                                   +++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+error[E0308]: `match` arms have incompatible types
+   --> crates/media/src/probe.rs:367:48
+    |
+367 | ...ce::Film(s) => s.info().video.as_ref().map_or((None, false), |v| (v.dolby_vision, v.dolby_vision_switches)),
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `DolbyVisionSummary`, found a different `DolbyVisionSummary`
+    |
+note: there are multiple different versions of crate `craft_media` in the dependency graph
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/media/src/dolby_vision.rs:27:1
+    |
+ 27 | pub struct DolbyVisionSummary {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected type
+    |
+   ::: /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/a754ce6/crates/media/src/dolby_vision.rs:27:1
+    |
+ 27 | pub struct DolbyVisionSummary {
+    | ----------------------------- this is the found type
+    = help: you can use `cargo tree` to explore your dependency tree
+
+
+error[E0308]: mismatched types
+   --> crates/media/src/probe.rs:461:51
+    |
+461 |     let color_profile = v.and_then(|v| profile_of(&v.color));
+    |                                        ---------- ^^^^^^^^ expected `craft_color::ColorInfo`, found a different `craft_color::ColorInfo`
+    |                                        |
+    |                                        arguments to this function are incorrect
+    |
+note: there are multiple different versions of crate `craft_color` in the dependency graph
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/color/src/lib.rs:178:1
+    |
+178 | pub struct ColorInfo {
+    | ^^^^^^^^^^^^^^^^^^^^ this is the expected type
+    |
+   ::: /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/a754ce6/crates/color/src/lib.rs:178:1
+    |
+178 | pub struct ColorInfo {
+    | -------------------- this is the found type
+    = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+   --> crates/media/src/probe.rs:435:15
+    |
+435 | pub(crate) fn profile_of(c: &craft_color::ColorInfo) -> Option<effectcraft_project::ColorSpace> {
+    |               ^^^^^^^^^^ --------------------------
+
+
+error[E0308]: mismatched types
+   --> crates/media/src/probe.rs:483:23
+    |
+483 |         dolby_vision: v.and_then(|v| v.dolby_vision),
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `DolbyVisionSummary`, found a different `DolbyVisionSummary`
+    |
+note: there are multiple different versions of crate `craft_media` in the dependency graph
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/media/src/dolby_vision.rs:27:1
+    |
+ 27 | pub struct DolbyVisionSummary {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected type
+    |
+   ::: /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/a754ce6/crates/media/src/dolby_vision.rs:27:1
+    |
+ 27 | pub struct DolbyVisionSummary {
+    | ----------------------------- this is the found type
+    = help: you can use `cargo tree` to explore your dependency tree
+
+
+error[E0599]: no method named `icon_png` found for struct `HostBuilder` in the current scope
+  --> crates/ui-egui/src/framework.rs:68:14
+   |
+67 |         Host::builder(AppInfo { id: "effectcraft", name: "EffectCraft", version: env!("CARGO_PKG_VERSION") })
+68 |             .icon_png(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.effectcraft.png"))
+   |              ^^^^^^^^ method not found in `HostBuilder`
+
+
+##### проверки
+error[E0308]: mismatched types
+   --> crates/media/src/probe.rs:762:24
+    |
+762 |                 color: craft_color::ColorInfo { primaries, transfer, ..craft_color::ColorInfo::REC709 },
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `filmcraft_color::ColorInfo`, found `craft_color::ColorInfo`
+    |
+note: there are multiple different versions of crate `craft_color` in the dependency graph
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/a754ce6/crates/color/src/lib.rs:178:1
+    |
+178 | pub struct ColorInfo {
+    | ^^^^^^^^^^^^^^^^^^^^ this is the expected type
+    |
+   ::: /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/color/src/lib.rs:178:1
+    |
+178 | pub struct ColorInfo {
+    | -------------------- this is the found type
+    = help: you can use `cargo tree` to explore your dependency tree
+
+
