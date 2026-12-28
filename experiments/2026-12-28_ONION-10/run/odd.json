@@ -34,5 +34,13 @@
   "рисунок: команда 7",
   "рисунок: команда 8",
   "рисунок: папка/in.ai"
+ ],
+ "wordcraft": [
+  "команды 17: execute {\"command\": \"readAloud.playPause\"}",
+  "команды 17: execute {\"command\": \"readAloud.next\"}",
+  "команды 17: execute {\"command\": \"readAloud.previous\"}",
+  "команды 17: execute {\"command\": \"readAloud.stop\"}",
+  "команды 17: execute {\"command\": \"readAloud.skipCitations\"}",
+  "команды 17: execute {\"command\": \"readAloud.status\"}"
  ]
 }
