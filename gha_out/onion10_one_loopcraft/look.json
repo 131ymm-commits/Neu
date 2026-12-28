@@ -1,0 +1,33 @@
+{
+ "--version": [
+  0,
+  "loopcraft-cli 0.1.1"
+ ],
+ "подкоманды": [
+  "commands",
+  "control",
+  "convert",
+  "describe",
+  "info",
+  "mcp",
+  "render",
+  "run",
+  "score",
+  "script"
+ ],
+ "разговор": {
+  "слова": [
+   "mcp",
+   "--automation-read-root",
+   "{r}",
+   "--automation-write-root",
+   "{r}"
+  ],
+  "ответила": true,
+  "о себе": {
+   "name": "loopcraft",
+   "version": "0.1.1"
+  }
+ },
+ "инструментов": 12
+}

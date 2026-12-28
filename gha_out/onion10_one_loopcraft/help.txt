@@ -1,0 +1,356 @@
+##### loopcraft-cli 
+LoopCraft without a window
+
+Usage: loopcraft-cli <COMMAND>
+
+Commands:
+  commands  List every command with its parameters
+  describe  Print one command as JSON, with a JSON line to fill in
+  script    Run a script on a new project (or --project), and bounce or save the result
+  score     Build a score whose sections land on the bars of a cue sheet
+  info      Print a project's state as JSON
+  run       Run commands on a project (a new one when none is given)
+  render    Render to a WAV, FLAC or MP3 file, or to one WAV per mixer track
+  convert   Convert audio to WAV, or notes between a MIDI file and a project
+  mcp       Serve the Model Context Protocol on stdio
+  control   Send one control-channel request to a running app and print the reply
+  help      Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+
+Exit status:
+  0  success
+  1  a command failed
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### loopcraft-cli commands
+List every command with its parameters
+
+Usage: loopcraft-cli commands [OPTIONS] [FILTER]
+
+Arguments:
+  [FILTER]  List only the commands whose id or label contains this
+
+Options:
+      --json     Print the list as JSON
+  -h, --help     Print help
+  -V, --version  Print version
+
+##### loopcraft-cli describe
+Print one command as JSON, with a JSON line to fill in
+
+Usage: loopcraft-cli describe <COMMAND>
+
+Arguments:
+  <COMMAND>  A command's id, such as `transport.tempo`
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+
+##### loopcraft-cli script
+Run a script on a new project (or --project), and bounce or save the result
+
+A .jsonl file holds one {"id", "params"} object per line (# comments allowed); any other is a script as `run --script` takes it (see docs/manual/scripts.md). The song is bounced when there is an arrangement, else (or with --pattern) the selected pattern.
+
+Usage: loopcraft-cli script [OPTIONS] <FILE>
+
+Arguments:
+  <FILE>
+          The script: .jsonl, or a .loopscript
+
+Options:
+      --project <PROJECT>
+          Run it on this project instead of a new one
+
+      --bounce <FILE>
+          Render to this file: .wav, .flac, .mp3 or .ogg
+
+      --rate <HZ>
+          Sample rate of the bounce in Hz (48000)
+
+      --bits <BITS>
+          Bits per sample of the bounce: 16, 24 or (WAV) 32-bit float
+
+      --tail <SECONDS|cut|wrap>
+          Seconds effects may ring on after the end (at most 60), `cut` or `wrap`, as for `render`
+
+      --normalize <DBFS>
+          Bring the peak of the bounce to this level in dBFS (-60 to 0)
+
+      --pattern
+          Bounce the selected pattern, not the song
+
+      --save <PATH>
+          Save the project, to another file than any that was read
+
+      --quiet
+          Do not print the result of each command
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+##### loopcraft-cli score
+Build a score whose sections land on the bars of a cue sheet
+
+The sheet is JSON: {"bpm", "beats_per_bar", "shots": [{"name", "bars"}]}. The score has its tempo and time signature, drums, bass and a pad, one pattern and marker per shot, and a final hit. --emit writes it as a JSON-lines script, to edit and run again with `script`.
+
+Usage: loopcraft-cli score [OPTIONS] --from-tempo <SHEET.tempo.json>
+
+Options:
+      --from-tempo <SHEET.tempo.json>
+          The cue sheet
+
+      --root <KEY>
+          The MIDI key of the tonic
+          
+          [default: 45]
+
+      --emit <FILE.jsonl>
+          Write the score as a JSON-lines script
+
+      --bounce <FILE>
+          Render to this file: .wav, .flac, .mp3 or .ogg
+
+      --rate <HZ>
+          Sample rate of the bounce in Hz (48000)
+
+      --bits <BITS>
+          Bits per sample of the bounce: 16, 24 or (WAV) 32-bit float
+
+      --tail <SECONDS|cut|wrap>
+          Seconds effects may ring on after the end (at most 60), `cut` or `wrap`, as for `render`
+
+      --normalize <DBFS>
+          Bring the peak of the bounce to this level in dBFS (-60 to 0)
+
+      --pattern
+          Bounce the selected pattern, not the song
+
+      --save <PATH>
+          Save the project, to another file than any that was read
+
+      --quiet
+          Do not print the result of each command
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+##### loopcraft-cli info
+Print a project's state as JSON
+
+Usage: loopcraft-cli info [OPTIONS] [PROJECT]
+
+Arguments:
+  [PROJECT]  A project file
+
+Options:
+      --demo [<NAME>]  A demo song instead of a project
+  -h, --help           Print help
+  -V, --version        Print version
+
+--demo takes the name of a demo song (first-light, after-hours, rainy-window, tide-pools); First Light without one.
+
+##### loopcraft-cli run
+Run commands on a project (a new one when none is given)
+
+A script holds one '<command> [json params]' per line, with variables, repeats and `stop if` (see docs/manual/scripts.md); each runs whole or not at all. Results are printed as JSON lines.
+
+Usage: loopcraft-cli run [OPTIONS] [PROJECT]
+
+Arguments:
+  [PROJECT]
+          A project file
+
+Options:
+      --demo [<NAME>]
+          A demo song instead of a project
+
+  -c <COMMAND>
+          Run '<command> [json params]' (repeatable)
+
+      --script <FILE>
+          Run a script file (repeatable)
+
+      --save [<PATH>]
+          Save the project afterwards, to its own path when none is given
+
+      --in-place
+          Let --save replace the project file that was opened
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+--demo takes the name of a demo song (first-light, after-hours, rainy-window, tide-pools); First Light without one.
+
+##### loopcraft-cli render
+Render to a WAV, FLAC or MP3 file, or to one WAV per mixer track
+
+A FLAC file (16 or 24 bits) when the output ends in .flac, an MP3 file (--kbps kbit/s, 192 unless given; at 32000, 44100 or 48000 Hz) when it ends in .mp3, else WAV. --stems writes one WAV per mixer track into the folder instead. The song is rendered when the project has an arrangement, else (or with --pattern) its first pattern.
+
+Usage: loopcraft-cli render [OPTIONS] <-o <FILE>|--stems <FOLDER>> [PROJECT]
+
+Arguments:
+  [PROJECT]
+          A project file
+
+Options:
+      --demo [<NAME>]
+          A demo song instead of a project
+
+  -o <FILE>
+          The file to write: .wav, .flac or .mp3
+
+      --stems <FOLDER>
+          A folder to write one WAV per mixer track into
+
+      --pattern
+          Render the first pattern, not the song
+
+      --mode <MODE>
+          What to render
+          
+          [possible values: song, pattern, loop]
+
+      --rate <HZ>
+          Sample rate in Hz
+
+      --bits <BITS>
+          Bits per sample: 16, 24 or (WAV) 32-bit float
+
+      --kbps <KBPS>
+          MP3 bit rate in kbit/s
+
+      --tail <SECONDS|cut|wrap>
+          Seconds effects may ring on after the end (4), `cut` to end on the last bar, or `wrap` to mix the remainder into the start for a seamless loop
+
+      --normalize <DBFS>
+          Bring the peak of each file to this level in dBFS (0 or below)
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+--demo takes the name of a demo song (first-light, after-hours, rainy-window, tide-pools); First Light without one.
+
+##### loopcraft-cli convert
+Convert audio to WAV, or notes between a MIDI file and a project
+
+<audio file> <out.wav>: decode WAV, AIFF, FLAC, MP3, Ogg Vorbis, AAC/M4A, ALAC or CAF and write WAV. <in.mid> <out.loopproj>: make a project of a MIDI file: a channel for each track (or MIDI channel, or one for all), one pattern (or one every N bars, or from marker to marker) with its clips, the file's tempo map (unless --no-tempo), time signature and markers. What the project has no place for is listed as `dropped`, and warnings go to stderr. <in.loopproj | in.mid> <out.mid>: write a MIDI file of a project (or of another MIDI file): the song when there is an arrangement, else (or with --what pattern) its first pattern; a track for each channel, or with --split single one track for all. --expand writes what is heard (arpeggios, echoes, layers, swing) instead of the notes as written.
+
+Usage: loopcraft-cli convert [OPTIONS] <INPUT> <OUTPUT>
+
+Arguments:
+  <INPUT>
+          An audio file, a MIDI file or a project
+
+  <OUTPUT>
+          The file to write: .wav, .mid or a project
+
+Options:
+      --bits <BITS>
+          Audio to WAV: bits per sample, 16, 24 or 32 (float)
+
+      --split <SPLIT>
+          MIDI to project: how the tracks become channels; MIDI out: `single` for one track
+          
+          [possible values: byTrack, byChannel, single]
+
+      --patterns <PATTERNS>
+          MIDI to project: one pattern, one every N bars (`perBars:N`) or from marker to marker
+
+      --no-tempo
+          MIDI to project: leave out the file's tempo map
+
+      --quantize <TICKS>
+          MIDI to project: a grid in ticks
+
+      --soundfont <FILE.sf2>
+          MIDI to project: play every channel on that file's preset of its program
+
+      --what <WHAT>
+          MIDI out: the song, or the first pattern
+          
+          [possible values: song, pattern]
+
+      --expand
+          MIDI out: write what is heard (arpeggios, echoes, layers, swing)
+
+      --in-place
+          Let OUTPUT replace INPUT
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+##### loopcraft-cli mcp
+Serve the Model Context Protocol on stdio
+
+Headless, or bridged to a running app started with `loopcraft --control <port>` (adds the UI tools).
+
+Usage: loopcraft-cli mcp [OPTIONS] --automation-read-root <DIR> --automation-write-root <DIR> [PROJECT]
+
+Arguments:
+  [PROJECT]
+          A project file
+
+Options:
+      --automation-read-root <DIR>
+          Folder the agent can read from (repeat for additional folders)
+
+      --automation-write-root <DIR>
+          Folder the agent can write to (repeat for additional folders)
+
+      --control-token <CONTROL_TOKEN>
+          Sign in to the app with its control token (also LOOPCRAFT_CONTROL_TOKEN)
+
+      --control-token-file <FILE>
+          Read the app's control token from a file (also LOOPCRAFT_CONTROL_TOKEN_FILE)
+
+      --demo [<NAME>]
+          A demo song instead of a project
+
+      --bridge <PORT>
+          Bridge to a running app's control port instead of a headless session
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+--demo takes the name of a demo song (first-light, after-hours, rainy-window, tide-pools); First Light without one.
+
+##### loopcraft-cli control
+Send one control-channel request to a running app and print the reply
+
+Usage: loopcraft-cli control [OPTIONS] <PORT> <METHOD> [JSON]
+
+Arguments:
+  <PORT>    The running app's control port
+  <METHOD>  A control-channel method, such as `engine.inspect`
+  [JSON]    Parameters as JSON
+
+Options:
+      --control-token <CONTROL_TOKEN>  Sign in to the app with its control token (also LOOPCRAFT_CONTROL_TOKEN)
+      --control-token-file <FILE>      Read the app's control token from a file (also LOOPCRAFT_CONTROL_TOKEN_FILE)
+  -h, --help                           Print help
+  -V, --version                        Print version
+

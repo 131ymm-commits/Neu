@@ -1,0 +1,264 @@
+[
+{
+"description": "Run a LoopCraft command by id (see the `commands` tool for ids and parameters). Everything the menus, toolbar and editors do is a command: transport, channels, steps, notes, patterns, playlist clips, mixer, effects, files, export. Indexes left out of `params` fall back to the current selection.",
+"inputSchema": {
+"properties": {
+"command": {
+"description": "Command id, e.g. channel.step",
+"type": "string"
+},
+"params": {
+"description": "Command parameters",
+"type": "object"
+}
+},
+"required": [
+"command"
+],
+"type": "object"
+},
+"name": "execute"
+},
+{
+"description": "List every command: id, label, menu path, shortcut and parameters.",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "commands"
+},
+{
+"description": "The whole state as JSON: the project (channels, patterns and notes, playlist, mixer and effects), the selection, transport, open windows, file and undo state, meters. Use it to verify your edits.",
+"inputSchema": {
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "inspect"
+},
+{
+"description": "Run a LoopCraft script: a command a line (`channel.step {\"step\": 4}`), `#` comments, `$name = <json>` variables used as `${name}`, `$result` (the last answer; `${result/clip}` by JSON pointer), `repeat N { … }` counting `${i}` from 0, and `stop if $result/x == <json>`. It runs whole or not at all and answers each line's result. Edits normally form one undo step. They keep their individual history entries with `# undo: each`, when the script opens a project or saves it under another name, or when `edit.undo`, `edit.redo` or `edit.step` moves through history. `script.check` (through execute) checks one without running it.",
+"inputSchema": {
+"properties": {
+"name": {
+"description": "One of the user's scripts instead (script.list)",
+"type": "string"
+},
+"path": {
+"description": "A .loopscript file instead",
+"type": "string"
+},
+"text": {
+"description": "The script",
+"type": "string"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "run_script"
+},
+{
+"description": "Automation id and rectangle of every control on screen (running app only).",
+"inputSchema": {
+"properties": {
+"prefix": {
+"description": "Only ids starting with this, e.g. rack. or mixer.3.",
+"type": "string"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "ui_widgets"
+},
+{
+"description": "Click a control by automation id, or a point; `count` 2 for a double-click. A menu entry or a list row not yet on screen is brought there first (running app only).",
+"inputSchema": {
+"properties": {
+"alt": {
+"type": "boolean"
+},
+"button": {
+"enum": [
+"left",
+"right",
+"middle"
+]
+},
+"count": {
+"type": "integer"
+},
+"ctrl": {
+"type": "boolean"
+},
+"id": {
+"type": "string"
+},
+"shift": {
+"type": "boolean"
+},
+"x": {
+"type": "number"
+},
+"y": {
+"type": "number"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "ui_click"
+},
+{
+"description": "Press at `from`, move to `to`, release (running app only).",
+"inputSchema": {
+"properties": {
+"alt": {
+"type": "boolean"
+},
+"button": {
+"enum": [
+"left",
+"right",
+"middle"
+]
+},
+"ctrl": {
+"type": "boolean"
+},
+"from": {
+"description": "A point: {\"id\": a control's automation id (see ui_widgets)} or {\"x\": …, \"y\": …} in UI points",
+"type": "object"
+},
+"shift": {
+"type": "boolean"
+},
+"steps": {
+"type": "integer"
+},
+"to": {
+"description": "A point: {\"id\": a control's automation id (see ui_widgets)} or {\"x\": …, \"y\": …} in UI points",
+"type": "object"
+}
+},
+"required": [
+"from",
+"to"
+],
+"type": "object"
+},
+"name": "ui_drag"
+},
+{
+"description": "Turn the wheel over a control or point; with ctrl it zooms (running app only).",
+"inputSchema": {
+"properties": {
+"alt": {
+"type": "boolean"
+},
+"ctrl": {
+"type": "boolean"
+},
+"dx": {
+"type": "number"
+},
+"dy": {
+"type": "number"
+},
+"id": {
+"type": "string"
+},
+"shift": {
+"type": "boolean"
+},
+"x": {
+"type": "number"
+},
+"y": {
+"type": "number"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "ui_scroll"
+},
+{
+"description": "Press a key, e.g. Space, F7, Z with ctrl; Escape closes the tool window in front and Enter is its primary button. `hold` keeps a key down, e.g. a note of the typing keyboard, until ui.release with that key (running app only).",
+"inputSchema": {
+"properties": {
+"alt": {
+"type": "boolean"
+},
+"ctrl": {
+"type": "boolean"
+},
+"hold": {
+"type": "boolean"
+},
+"key": {
+"type": "string"
+},
+"shift": {
+"type": "boolean"
+}
+},
+"required": [
+"key"
+],
+"type": "object"
+},
+"name": "ui_key"
+},
+{
+"description": "Let go of a mouse button or of a key held with `hold` (running app only).",
+"inputSchema": {
+"properties": {
+"button": {
+"enum": [
+"left",
+"right",
+"middle"
+]
+},
+"key": {
+"type": "string"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "ui_release"
+},
+{
+"description": "Type text into the focused field (running app only).",
+"inputSchema": {
+"properties": {
+"text": {
+"type": "string"
+}
+},
+"required": [
+"text"
+],
+"type": "object"
+},
+"name": "ui_text"
+},
+{
+"description": "A PNG of the app window, written to `path` or returned inline as base64 (running app only).",
+"inputSchema": {
+"properties": {
+"path": {
+"description": "Where to write the PNG",
+"type": "string"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "ui_screenshot"
+}
+]
