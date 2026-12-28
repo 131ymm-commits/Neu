@@ -1,0 +1,20 @@
+##### проверки
+error[E0061]: this function takes 6 arguments but 4 arguments were supplied
+  --> crates/ui-egui/tests/it/settings_menus_ui.rs:51:18
+   |
+51 |     let tokens = craft::ui::style::UiTokens::of_theme(theme, root.appearance(ctx), None, &root.sizes);
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^------------------------------------------------ two arguments of type `&IconPacks` and `&AppIconSets` are missing
+   |
+note: associated function defined here
+  --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/ui-contract/src/style/tokens.rs:89:12
+   |
+79 | impl UiTokens {
+...
+89 |     pub fn of_theme(
+   |            ^^^^^^^^
+help: provide the arguments
+   |
+51 |     let tokens = craft::ui::style::UiTokens::of_theme(theme, root.appearance(ctx), None, &root.sizes, /* &IconPacks */, /* &AppIconSets */);
+   |                                                                                                     ++++++++++++++++++++++++++++++++++++++
+
+
