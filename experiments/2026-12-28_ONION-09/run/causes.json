@@ -365,5 +365,59 @@
    "audio51_ui::clip_mixer_mode_records_clip_keyframes"
   ]
  },
- "покраснели после исправлений": "Это не след исправления: проверка ждёт связь с агентами сразу, а она поднимается теперь в фоне, и всё решает скорость машины. По плану одна проверка deckcraft раз прошла, раз нет; видимо, эта же (её имя тогда не записалось)."
+ "покраснели после исправлений": "Это не след исправления: проверка ждёт связь с агентами сразу, а она поднимается теперь в фоне, и всё решает скорость машины. По плану одна проверка deckcraft раз прошла, раз нет; видимо, эта же (её имя тогда не записалось).",
+ "не разобраны": {
+  "lightcraft": {
+   "tests::scope_places::a_floating_panel_dragged_by_its_title_row_onto_the_histogram_comes_back": [
+    "плавающая панель, которую за заголовок тянут на гистограмму, туда не возвращается",
+    "да"
+   ],
+   "tests::scope_places::a_window_of_both_scopes_comes_back_with_the_one_in_front_still_in_front_and_one_toast": [
+    "то же с окном из двух панелей",
+    "да"
+   ],
+   "widgets::numeric_entry_tests::a_long_click_keeps_the_field_open": [
+    "поле с числом закрывается после долгого нажатия",
+    "да"
+   ]
+  },
+  "texturecraft": {
+   "frame_gizmo::tests::alt_mid_drag_ends_a_frame_drag": [
+    "Alt посреди перетаскивания рамки не отдаёт остаток движения камере",
+    "да"
+   ],
+   "auto_rebake::the_rows_icon_turns_auto_rebake_on_for_its_map_and_off_again": [
+    "значок строки есть в дереве окна и без наведения; виден ли он, не знаю",
+    "неясно"
+   ],
+   "output_templates::hovering_a_channel_swatch_shows_the_file_its_output_writes": [
+    "образец канала не находится по прежним роли и имени",
+    "неясно"
+   ]
+  },
+  "soundcraft": {
+   "plugin_drag::a_plugin_dropped_on_a_midi_track_is_refused_not_announced_as_inserted": [
+    "плагин, брошенный на нотную дорожку: отказа с объяснением нет, бросок не сработал",
+    "неясно"
+   ],
+   "plugin_manager::a_narrow_window_still_reaches_the_last_columns": [
+    "в узком окне последний столбец выходит за край панели на 2 точки",
+    "неясно"
+   ]
+  },
+  "deckcraft": {
+   "tests::a_drag_on_the_macos_status_bar_moves_the_window": [
+    "на macOS окно не тянется за нижнюю строку",
+    "да"
+   ],
+   "panels::thumbs::tests::navigating_slides_keeps_the_current_thumbnail_visible": [
+    "у миниатюры на краю списка другой размер",
+    "неясно"
+   ],
+   "split_button_tests::a_short_layout_list_fits_without_scrolling": [
+    "последнего макета в открытом списке не найти",
+    "неясно"
+   ]
+  }
+ }
 }
