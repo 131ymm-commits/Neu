@@ -5,6 +5,8 @@
 #   # кеш: <имя>     какой кеш нужен (папка ~/neu-cache сохраняется под этим именем; без строки — имя задания)
 #   # частей: N      сколько раз подряд продолжать с места остановки (каждая часть — новая машина, не дольше 6 часов)
 #   # вместе: N      сколько заданий этого пуша идут одновременно (ONION-10, 28.12.2026; без строки — по одному). Только для заданий из одной части.
+#   # ещё кеш: <имя>  второй кеш, только для чтения: папка ~/neu-cache-also (ONION-10)
+#   # начало: пусто   пустой кеш так и остаётся пустым, без кеша antt (ONION-10)
 # Кеш сохраняется, только если задание положило в папку файл .save. Пустой кеш начинается с кеша antt (готовый проверщик).
 # Секретов заданиям не даётся. Чужой код задания выполняют в контейнере Docker без доступа к папке репозитория на запись.
 name: neu-cache
@@ -38,7 +40,9 @@ jobs:
             p=$(sed -n 's/^# частей: *\([0-9]*\).*/\1/p' "$f" | head -1)
             t=$(sed -n 's/^# вместе: *\([0-9]*\).*/\1/p' "$f" | head -1)
             if [ "${t:-1}" -gt "$together" ]; then together=$t; fi
-            for i in $(seq 1 "${p:-1}"); do jq -nc --arg j "$n" --arg c "${c:-$n}" --argjson p "$i" '{job: $j, cache: $c, part: $p}' >> rows; done
+            a=$(sed -n 's/^# ещё кеш: *\([A-Za-z0-9_-]*\).*/\1/p' "$f" | head -1)
+            b=antt; if grep -q '^# начало: пусто' "$f"; then b=none; fi
+            for i in $(seq 1 "${p:-1}"); do jq -nc --arg j "$n" --arg c "${c:-$n}" --argjson p "$i" --arg a "$a" --arg b "$b" '{job: $j, cache: $c, part: $p, also: $a, base: $b}' >> rows; done
           done < files
           echo "jobs=$(jq -cs . rows)" >> "$GITHUB_OUTPUT"
           echo "together=$together" >> "$GITHUB_OUTPUT"
@@ -65,12 +69,22 @@ jobs:
           rm -rf "gha_out/$n"
           if git cat-file -e "FETCH_HEAD:gha_out/$n" 2> /dev/null; then git restore --source=FETCH_HEAD --worktree -- "gha_out/$n"; fi
       - uses: actions/cache/restore@v4
+        if: matrix.also != ''
+        with:
+          path: ~/neu-cache
+          key: neu-${{ matrix.also }}-${{ github.run_id }}-only-read
+          restore-keys: |
+            neu-${{ matrix.also }}-
+      - name: Второй кеш — в сторону
+        if: matrix.also != ''
+        run: mkdir -p ~/neu-cache; rm -rf ~/neu-cache-also; mv ~/neu-cache ~/neu-cache-also; ls -la ~/neu-cache-also
+      - uses: actions/cache/restore@v4
         with:
           path: ~/neu-cache
           key: neu-${{ matrix.cache }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.part }}
           restore-keys: |
             neu-${{ matrix.cache }}-
-            neu-antt-
+            neu-${{ matrix.base }}-
       - name: Прогон
         id: run
         timeout-minutes: 335

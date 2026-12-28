@@ -1,0 +1,81 @@
+"""Вся цепочка ONION-10 на игрушке: библиотека издателя и три программы. python3 -B test_chain.py ПУСТАЯ_ПАПКА
+Беды — те, что ждут у настоящих: aa (тонкий вход и свой пакет) держит JSON с ключами по алфавиту; bb (всё в главном файле) берёт пакет у соседа, запускает собственную копию
+и меняет имя своей копии; cc (отвечает кодом выхода) включает у общего пакета признак, от которого ключи JSON идут в порядке записи, и хочет более новую версию either."""
+import json, os, shutil, subprocess, sys, tomllib
+from pathlib import Path
+import tree as T
+P, HERE = Path(sys.argv[1]).resolve(), Path(__file__).resolve().parent; G = P / "git"; assert not P.exists() or not any(P.iterdir())
+env = dict(os.environ, GIT_CONFIG_COUNT="5", GIT_CONFIG_KEY_0=f"url.file://{G}/.insteadOf", GIT_CONFIG_VALUE_0="https://github.com/storytold/", GIT_CONFIG_KEY_1="uploadpack.allowFilter", GIT_CONFIG_VALUE_1="true", GIT_CONFIG_KEY_2="uploadpack.allowAnySHA1InWant",
+           GIT_CONFIG_VALUE_2="true", GIT_CONFIG_KEY_3="user.name", GIT_CONFIG_VALUE_3="t", GIT_CONFIG_KEY_4="user.email", GIT_CONFIG_VALUE_4="t@t", CARGO_NET_GIT_FETCH_WITH_CLI="true", CARGO_HOME=str(P / "cargo"), PAST=str(P / "past"), PYTHONDONTWRITEBYTECODE="1")
+REAL = shutil.which("cargo-nextest") is not None                             # в сессии nextest нет: вместо архива проверок пустой файл; на раннере всё настоящее
+if not REAL: (P / "bin").mkdir(parents=True); (P / "bin/cargo-nextest").write_text('#!/bin/bash\nwhile [ $# -gt 0 ]; do if [ "$1" = --archive-file ]; then : > "$2"; fi; shift; done\n'); (P / "bin/cargo-nextest").chmod(0o755); env["PATH"] = f"{P}/bin:{env['PATH']}"
+def sh(d, *a): return subprocess.run(a, cwd=d, env=env, check=True, capture_output=True, text=True).stdout.strip()
+def write(root, files):
+    for name, text in files.items(): (root / name).parent.mkdir(parents=True, exist_ok=True); (root / name).write_text(text)
+def commit(root, files): write(root, files); sh(root, "git", "add", "-A"); sh(root, "git", "commit", "-qm", "x"); return sh(root, "git", "rev-parse", "HEAD")
+def repo(name): d = G / name; d.mkdir(parents=True); sh(d, "git", "init", "-q", "-b", "main"); (d / ".gitignore").write_text("target\n"); return d
+crate = lambda n, deps="", v="0.1.0": f'[package]\nname = "{n}"\nversion = "{v}"\nedition = "2021"\n' + (f"[dependencies]\n{deps}" if deps else "")
+SITE = "https://github.com/storytold/"; LIBRARY = '''use serde_json::{json, Value};
+use std::io::{BufRead, Write};
+pub type Tool = (&'static str, fn(&Value) -> Result<Value, String>);
+pub fn own_name() -> String { std::env::current_exe().ok().and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())).unwrap_or_default() }
+pub fn number(x: u64) -> String { itoa::Buffer::new().format(x + itoa::EXTRA).to_string() }
+pub fn largest(v: &[u64]) -> u64 { let mut best = 0; for &x in v { if x > best { best = x; } } best }
+pub fn serve(name: &str, tools: &[Tool]) {
+    let mut out = std::io::stdout();
+    for line in std::io::stdin().lock().lines().map_while(Result::ok) {
+        let Ok(m) = serde_json::from_str::<Value>(&line) else { continue }; let Some(id) = m.get("id") else { continue };
+        let r = match m["method"].as_str().unwrap_or("") {
+            "initialize" => json!({"protocolVersion": "2025-06-18", "serverInfo": {"name": name}, "capabilities": {}}),
+            "tools/list" => json!({"tools": tools.iter().map(|t| json!({"name": t.0, "inputSchema": {"type": "object"}})).collect::<Vec<_>>()}),
+            _ => match tools.iter().find(|t| Some(t.0) == m["params"]["name"].as_str()).map(|t| (t.1)(&m["params"]["arguments"])) { Some(Ok(v)) => json!({"content": [{"type": "text", "text": v.to_string()}]}), Some(Err(e)) => json!({"isError": true, "content": [{"type": "text", "text": e}]}), None => json!({"isError": true}) },
+        };
+        let _ = writeln!(out, "{}", json!({"jsonrpc": "2.0", "id": id, "result": r})); let _ = out.flush();
+    }
+}
+'''
+lib = repo("craft-libs"); g = lambda name, rev: f'{{ git = "{SITE}{name}", rev = "{rev}" }}'
+write(lib, {"Cargo.toml": '[workspace]\nmembers = ["crates/a"]\nexclude = ["vendor"]\nresolver = "2"\n[patch.crates-io]\nitoa = { path = "vendor/itoa" }\n', "crates/a/Cargo.toml": crate("craft-a", 'itoa = "1"\nserde_json = "1"\n'), "crates/a/src/lib.rs": LIBRARY,
+            "vendor/itoa/Cargo.toml": crate("itoa", v="1.0.3"), "vendor/itoa/src/lib.rs": "pub const EXTRA: u64 = 0;\npub struct Buffer(String);\nimpl Buffer { pub fn new() -> Self { Buffer(String::new()) } pub fn format<T: ToString>(&mut self, x: T) -> &str { self.0 = x.to_string(); &self.0 } }\n"})
+sh(lib, "cargo", "generate-lockfile"); r1 = commit(lib, {}); r2 = commit(lib, {"crates/a/src/lib.rs": LIBRARY + "pub fn fresh() -> u64 { 7 }\n"})
+def clone(name, near, deps, files, core="pub fn one() -> u64 { 1 }\n"):
+    d = repo(name); app = f"apps/{name}-cli"; patch = "".join(f'[patch."{SITE}{n}"]\n{n}-core = {{ path = "../{n}/crates/core" }}\n' for n in near)
+    write(d, {"Cargo.toml": f'[workspace]\nmembers = ["apps/*", "crates/*"]\nresolver = "3"\n[workspace.dependencies]\ncraft-a = {g("craft-libs", r1)}\n{name}-core = {{ path = "crates/core" }}\n[profile.release]\nlto = "thin"\ncodegen-units = 1\npanic = "abort"\n[patch.crates-io]\nitoa = {g("craft-libs", r1)}\n{patch}',
+              "crates/core/Cargo.toml": crate(f"{name}-core"), "crates/core/src/lib.rs": core, f"{app}/Cargo.toml": crate(f"{name}-cli", f"craft-a = {{ workspace = true }}\n{name}-core = {{ workspace = true }}\n{deps}", "0.3.1"), **{f"{app}/{k}": v for k, v in files.items()}}); return d
+VERSION = 'if a.first().map(String::as_str) == Some("--version") { println!("{} {}", env!("CARGO_PKG_NAME"), env!("CARGO_PKG_VERSION")); '
+TEST = '''use std::process::Command;
+#[test]
+fn version() { let o = Command::new(env!("CARGO_BIN_EXE_NAME-cli")).arg("--version").output().unwrap(); assert_eq!(String::from_utf8_lossy(&o.stdout).trim(), "NAME-cli 0.3.1"); }
+#[test]
+fn inside() { assert_eq!(1 + 1, 2); }
+'''
+aa = clone("aa", [], 'serde_json = "1"\n', {"src/main.rs": "//! Тонкий вход.\nfn main() { std::process::exit(aa_cli::run(std::env::args().skip(1).collect())) }\n", "tests/cli.rs": TEST.replace("NAME", "aa") + '#[test]\nfn order() { let d = std::env::temp_dir().join(format!("aa{}", std::process::id())); assert!(Command::new(env!("CARGO_BIN_EXE_aa-cli")).arg("write").arg(&d).status().unwrap().success()); assert_eq!(std::fs::read_to_string(&d).unwrap(), "{\\"a\\":2,\\"b\\":1}"); }\n',
+    "src/lib.rs": 'use serde_json::{json, Value};\nfn both(_: &Value) -> Result<Value, String> { Ok(json!({"b": aa_core::one(), "a": 2})) }\nfn who(_: &Value) -> Result<Value, String> { Ok(json!(craft_a::own_name())) }\nfn top(v: &Value) -> Result<Value, String> { let v: Vec<u64> = v["of"].as_array().map(|a| a.iter().filter_map(Value::as_u64).collect()).unwrap_or_else(|| vec![3, 9, 4]); Ok(json!(craft_a::number(craft_a::largest(&v)))) }\n'
+    + 'pub fn run(a: Vec<String>) -> i32 {\n    ' + VERSION + 'return 0; }\n    match a.first().map(String::as_str) {\n        Some("mcp") => { craft_a::serve("aa", &[("both", both), ("who", who), ("top", top)]); 0 }\n        Some("write") => { std::fs::write(&a[1], both(&Value::Null).unwrap().to_string()).unwrap(); 0 }\n        _ => { println!("Commands:\\n  write  write a file\\n  mcp    talk"); 0 }\n    }\n}\n'})
+def seal(d): sh(d, "cargo", "generate-lockfile"); return commit(d, {})
+sa = seal(aa); bb = clone("bb", ["aa"], f'serde_json = "1"\naa-core = {g("aa", sa)}\n', {"tests/cli.rs": TEST.replace("NAME", "bb"), "src/extra.rs": 'pub fn twice(x: u64) -> u64 { x * 2 }\n',
+    "src/main.rs": 'mod extra;\nuse serde_json::{json, Value};\nfn child(_: &Value) -> Result<Value, String> {\n    let exe = std::env::current_exe().map_err(|e| e.to_string())?; let mut c = std::process::Command::new(&exe); std::os::unix::process::CommandExt::arg0(&mut c, "worker-of-bb");\n    let o = c.arg("worker").output().map_err(|e| e.to_string())?; Ok(json!({"child": String::from_utf8_lossy(&o.stdout).trim(), "n": crate::extra::twice(aa_core::one())}))\n}\nfn top(_: &Value) -> Result<Value, String> { Ok(json!(craft_a::largest(&[5, 2]))) }\nfn main() -> Result<(), String> {\n    let a: Vec<String> = std::env::args().skip(1).collect();\n    '
+    + VERSION + 'return Ok(()); }\n    match a.first().map(String::as_str) {\n        Some("mcp") => craft_a::serve("bb", &[("child", child), ("top", top)]),\n        Some("worker") => println!("{} {}", craft_a::own_name(), std::env::args().next().unwrap_or_default()),\n        Some("fail") => return Err("bad".into()),\n        _ => println!("usage: bb-cli mcp | worker | fail"),\n    }\n    Ok(())\n}\n'})
+sh(aa, "git", "clone", "-q", str(aa), str(G / "spare")); sb = seal(bb)
+cc = clone("cc", [], 'serde_json = { version = "1", features = ["preserve_order"] }\neither = "1"\n', {"tests/cli.rs": TEST.replace("NAME", "cc"), "src/main.rs": 'use serde_json::{json, Value};\nfn both(_: &Value) -> Result<Value, String> { Ok(json!({"b": cc_core::one(), "a": either::Either::<u64, u64>::Left(2).left()})) }\nfn top(_: &Value) -> Result<Value, String> { Ok(json!(craft_a::largest(&[1, 8, 6]))) }\nfn main() -> std::process::ExitCode {\n    let a: Vec<String> = std::env::args().skip(1).collect();\n    '
+    + VERSION + 'return 0.into(); }\n    match a.first().map(String::as_str) { Some("mcp") => craft_a::serve("cc", &[("both", both), ("top", top)]), Some("code") => return 3.into(), _ => println!("usage: cc-cli mcp | code") }\n    0.into()\n}\n'})
+sc = seal(cc); (P / "past/patches").mkdir(parents=True); fix = "--- a/crates/core/src/lib.rs\n+++ b/crates/core/src/lib.rs\n@@ -1 +1,2 @@\n pub fn one() -> u64 { 1 }\n+pub fn patched() -> u64 { 1 }\n"; (P / "past/patches/cc.patch").write_text(fix)
+(P / "past/layers.json").write_text(json.dumps({"свежая": r2, "клоны": {n: {"снимок": s, "ревизии": [r1[:12]]} for n, s in (("aa", sa), ("bb", sb), ("cc", sc))}}))
+def step(folder, script, *args, cache=None):
+    d = P / folder; e = dict(env, WORK=str(d / "work"), OUT=str(d / "out"), CACHE=str(cache or d / "cache")); p = subprocess.run([sys.executable, "-B", str(HERE / script), *args], env=e, capture_output=True, text=True)
+    assert p.returncode == 0, (folder, script, p.stdout[-1500:], p.stderr[-3000:], *[f.read_text()[:3000] for f in (d / "out").glob("errors*")]); return d / "out"
+for n in ("aa", "bb", "cc"):
+    out = step(n, "build.py", "one", n); got = json.loads((out / "one.json").read_text()); assert got["сборка"]["код"] == 0 and got["проверки"]["код"] == 0 and got["размер"]["без неё"] < got["размер"]["с таблицей имён"], got
+    step(n, "look.py", n); look = json.loads((out / "look.json").read_text()); assert look["--version"] == [0, f"{n}-cli 0.3.1"] and look["разговор"]["ответила"] and look["инструментов"] == {"aa": 3}.get(n, 2), look
+assert "[profile" not in (P / "aa/work/clones/aa/Cargo.toml").read_text() and "patched" in (P / "cc/work/clones/cc/crates/core/src/lib.rs").read_text() and json.loads((P / "aa/out/look.json").read_text())["подкоманды"] == ["mcp", "write"]
+assert "preserve_order" not in json.loads((P / "aa/out/pieces.json").read_text())[next(k for k in json.loads((P / "aa/out/pieces.json").read_text()) if k.startswith("serde_json "))]
+out = step("many", "build.py", "many", "aa", "bb", "cc", "+lto"); got = json.loads((out / "many.json").read_text()); assert got["сборка"]["код"] == 0 and set(got["размер"]) == {"обычная", "закреплённая", "слитая", "lto"} and got["химера"]["ревизий craft-libs"] == 1, got
+assert {n: (d["добавлено"], d["изменено"]) for n, d in got["химера"]["вход"].items()} == {"aa": (3, 1), "bb": (3, 1), "cc": (3, 1)}, got["химера"]["вход"]
+for kind, one in got["пересборка"].items(): assert kind in ("обычная", "lto") or one["кусков собрано"] <= 12, one                         # последний шаг: общие куски не пересобираются
+kinds = {k: subprocess.run(["readelf", "-h", P / "many/cache/x" / k / "chimera"], capture_output=True, text=True).stdout for k in ("обычная", "закреплённая")}; assert "DYN" in kinds["обычная"] and "EXEC" in kinds["закреплённая"], kinds
+out = step("many", "measure.py", "aa", "bb", "cc"); m = json.loads((out / "measure.json").read_text()); assert set(m) == {"части файла", "архив, байт", "карта", "память", "запуск, мс [раздельная, химера]"} and all(not x["не ответили"] and x["всего, КБ"] > 0 for v in m["память"].values() for x in v), m
+c = m["карта"]; share = c["из них есть в объединении, байт"] / c["куски химеры, байт"]; assert share > 0.97 and c["скольким нужен → [кусков, байт]"]["3"][1] > c["объединение, байт"] / 2 and sum(v[1] for v in c["чей → [кусков, байт, повторов убрано байт]"].values()) == c["объединение, байт"], (share, c)
+x = P / "many/cache/x/обычная"; spot = P / "spot"; spot.mkdir(); [os.link(x / "chimera", spot / f"{n}-cli") for n in ("aa", "bb", "cc")]; os.link(x / "chimera", spot / "other")
+say = lambda *a: (lambda p: (p.returncode, p.stdout.strip(), p.stderr.strip()))(subprocess.run([str(spot / a[0]), *a[1:]], capture_output=True, text=True))
+assert say("cc-cli", "code")[0] == 3 and say("bb-cli", "fail") == (1, "", 'Error: "bad"') and say("other")[0] == 2 and "aa-cli, bb-cli, cc-cli" in say("other")[2] and say("bb-cli", "worker")[1].split()[0] == "bb-cli", [say("cc-cli", "code"), say("bb-cli", "fail"), say("other")]
+print("цепочка верна" + ("" if REAL else " (архив проверок — заглушка)") + ": сборка по одной, осмотр, химера, три вида последнего шага, LTO, замеры; доля кусков химеры, известных по раздельным:", round(share, 4))
