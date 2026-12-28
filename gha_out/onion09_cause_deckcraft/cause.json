@@ -1,0 +1,73 @@
+{
+ "клон": "deckcraft",
+ "снимок": "79d2ea4f4d1c22e41486b0651e048122627df349",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "cpal": [
+   "ec472292dccc"
+  ],
+  "craft-libs": [
+   "c7f3ca30aba6"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "winprint.rs": [
+   "64e7afd4d148",
+   "8ae097ef941b"
+  ],
+  "egui": [
+   "07c20531f897"
+  ],
+  "vectorcraft": [
+   "6b3a6b8788eb"
+  ],
+  "winit": [
+   "0dfcec0eb62f"
+  ]
+ },
+ "записано без rev": [
+  "repository = \"https://github.com/storytold/deckcraft\""
+ ],
+ "ставит себе": [],
+ "своя ревизия": "c7f3ca30aba6",
+ "минут всего": 59.1,
+ "причины": {
+  "как есть": {
+   "deckcraft::bin/deckcraft launch_profile::tests::launcher_and_plain_version_queries_are_recognized": false,
+   "deckcraft-ui-egui canvas::media_bar_tests::the_media_bar_never_paints_or_clicks_into_the_notes_pane": false,
+   "deckcraft-ui-egui control::tests::a_request_over_the_socket_is_answered_in_the_frame": false,
+   "deckcraft-ui-egui control::tests::control_methods_reach_their_app_calls": false,
+   "deckcraft-ui-egui split_button_tests::a_short_layout_list_fits_without_scrolling": false,
+   "deckcraft-ui-egui canvas::ruler_tests::drag_indents_add_move_and_remove_tabs_on_the_ruler": false,
+   "deckcraft-ui-egui tests::a_drag_on_the_macos_status_bar_moves_the_window": false,
+   "deckcraft-ui-egui tests::opening_a_file_with_missing_fonts_shows_a_toast_once": false,
+   "deckcraft-ui-egui panels::thumbs::tests::find_reveals_the_active_thumbnail_and_wraps_without_moving_field_focus": false,
+   "deckcraft-ui-egui panels::thumbs::tests::navigating_slides_keeps_the_current_thumbnail_visible": false
+  },
+  "bounds": {
+   "deckcraft::bin/deckcraft launch_profile::tests::launcher_and_plain_version_queries_are_recognized": false,
+   "deckcraft-ui-egui canvas::media_bar_tests::the_media_bar_never_paints_or_clicks_into_the_notes_pane": true,
+   "deckcraft-ui-egui control::tests::a_request_over_the_socket_is_answered_in_the_frame": false,
+   "deckcraft-ui-egui control::tests::control_methods_reach_their_app_calls": false,
+   "deckcraft-ui-egui split_button_tests::a_short_layout_list_fits_without_scrolling": false,
+   "deckcraft-ui-egui tests::a_drag_on_the_macos_status_bar_moves_the_window": false,
+   "deckcraft-ui-egui tests::opening_a_file_with_missing_fonts_shows_a_toast_once": false,
+   "deckcraft-ui-egui panels::thumbs::tests::navigating_slides_keeps_the_current_thumbnail_visible": false,
+   "deckcraft-ui-egui canvas::ruler_tests::drag_indents_add_move_and_remove_tabs_on_the_ruler": true,
+   "deckcraft-ui-egui panels::thumbs::tests::find_reveals_the_active_thumbnail_and_wraps_without_moving_field_focus": true
+  },
+  "version": {
+   "deckcraft::bin/deckcraft launch_profile::tests::launcher_and_plain_version_queries_are_recognized": true,
+   "deckcraft-ui-egui canvas::media_bar_tests::the_media_bar_never_paints_or_clicks_into_the_notes_pane": false,
+   "deckcraft-ui-egui control::tests::a_request_over_the_socket_is_answered_in_the_frame": false,
+   "deckcraft-ui-egui control::tests::control_methods_reach_their_app_calls": false,
+   "deckcraft-ui-egui split_button_tests::a_short_layout_list_fits_without_scrolling": false,
+   "deckcraft-ui-egui canvas::ruler_tests::drag_indents_add_move_and_remove_tabs_on_the_ruler": false,
+   "deckcraft-ui-egui tests::a_drag_on_the_macos_status_bar_moves_the_window": false,
+   "deckcraft-ui-egui panels::thumbs::tests::find_reveals_the_active_thumbnail_and_wraps_without_moving_field_focus": false,
+   "deckcraft-ui-egui tests::opening_a_file_with_missing_fonts_shows_a_toast_once": false,
+   "deckcraft-ui-egui panels::thumbs::tests::navigating_slides_keeps_the_current_thumbnail_visible": false
+  }
+ }
+}
