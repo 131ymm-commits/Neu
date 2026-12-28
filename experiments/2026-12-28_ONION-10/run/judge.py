@@ -1,11 +1,12 @@
 """ONION-10: судья. Одни и те же вопросы отдельной программе (Р) и химере (Х), каждой по два раза, на одной машине и без сети.
   python3 -B judge.py КЛОН own             только Р, дважды: какие вопросы годны (до первой сверки с химерой)
-  python3 -B judge.py КЛОН ВИД [ВИД…]      Р, Х, Р, Х; ВИД — «обычная», «закреплённая», «порча 3» … (папка /cache/x/ВИД с файлом chimera)
+  python3 -B judge.py КЛОН ВИД [ВИД…]      Р, Х, Р, Х; ВИД — «обычная», «закреплённая», «порча 3» … (папка /cache/x/ВИД с файлом chimera) или «О» — та же программа, собранная одна из общей базы: отличает «другая база» от «в одном файле»
 Вопросы — ask/КЛОН.json: разговоры (сеансы просьб к режиму для агентов) и файлы (команды и то, что они создали). Третий судья — собственные проверки программы из архива nextest.
 Каждый прогон начинается с пустой домашней папки по одному и тому же пути; программа лежит по одному и тому же пути; настенные часы у всех стоят на одной минуте."""
-import hashlib, json, os, re, shutil, subprocess, sys, time
+import json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 from talk import Talk
+import unpack as U
 HERE = Path(__file__).resolve().parent; PAST = HERE.parents[1] / "2026-12-28_ONION-09/run"; sys.path.insert(0, str(PAST)); import layer as L
 WORK, OUT, CACHE, ALSO = (Path(os.environ.get(k, v)) for k, v in (("WORK", "/work"), ("OUT", "/out"), ("CACHE", "/cache"), ("ALSO", "/also")))
 ASK, SPOT = Path(os.environ.get("ASK", HERE / "ask")), Path(os.environ.get("SPOT", "/tmp/spot"))
@@ -23,21 +24,25 @@ def talk(it, app, file, found):
     """Сеанс: просьбы по очереди одной и той же запущенной программе. Не ответила вовремя — «молчит», и дальше свежий запуск."""
     exe = fresh(app, file); room = SPOT / "room"
     for name, text in it.get("вход", {}).items(): (room / name).write_text(text)
-    begin = lambda: Talk([exe, *(w.replace("{r}", str(room)) for w in it["слова"])], env(), room); t = begin(); found[f'{it["имя"]}: приветствие'] = plain(t.raw) if t.hello else "молчит"; seen = {}
+    real = lambda args: json.loads(json.dumps(args).replace("{r}", str(room)))
+    def begin():
+        """Свежий запуск; подготовка (новый документ) повторяется при каждом, иначе после первой же замолчавшей команды остальные спрашивались бы у пустой программы."""
+        t = Talk([exe, *(w.replace("{r}", str(room)) for w in it["слова"])], env(), room); hello = plain(t.raw) if t.hello else "молчит"
+        return t, [hello, *(plain(t.raw) if t.ask("tools/call", {"name": tool, "arguments": real(args)}, it.get("ждать", 20)) else "молчит" for tool, args in (it.get("сначала", []) if t.hello else []))]
+    t, first = begin(); seen = {}; found.update({f'{it["имя"]}: {f"подготовка {i}" if i else "приветствие"}': a for i, a in enumerate(first)})
     if "список" not in it.get("без", []): found[f'{it["имя"]}: список инструментов'] = plain(json.dumps(t.tools(), ensure_ascii=False)) if t.hello else "молчит"
     for tool, args in it["просьбы"]:
         k = f"{tool} {json.dumps(args, ensure_ascii=False)}"; seen[k] = seen.get(k, 0) + 1; k = f'{it["имя"]}: {k}' + (f" · {seen[k]}" if seen[k] > 1 else "")
-        if not t.alive():
-            t.close(); t = begin()
-        m = t.ask("tools/call", {"name": tool, "arguments": json.loads(json.dumps(args).replace("{r}", str(room)))}, it.get("ждать", 20)); found[k] = plain(t.raw) if m else ("закончилась" if not t.alive() else "молчит")
-        if not m: t.close(); t = begin()
+        if not t.alive(): t.close(); t, _ = begin()
+        m = t.ask("tools/call", {"name": tool, "arguments": real(args)}, it.get("ждать", 20)); found[k] = plain(t.raw) if m else ("закончилась" if not t.alive() else "молчит")
+        if not m: t.close(); t, _ = begin()
     t.close(); files(it["имя"], found)
 def files(title, found):
-    """Что программа оставила в рабочей и в домашней папке: список имён и, отдельным вопросом, содержимое каждого файла (небольшой текст — целиком, остальное — размер и отпечаток)."""
+    """Что программа оставила в рабочей и в домашней папке: список имён и, отдельным вопросом, содержимое каждого файла (небольшой текст — целиком, остальное — размер и отпечаток; у сжатого — ещё отпечаток содержимого)."""
     def said(f):
         b = f.read_bytes()
         try: return plain(b.decode()) if len(b) <= 300_000 else 1 / 0
-        except (UnicodeDecodeError, ZeroDivisionError): return f"{len(b)} {hashlib.sha256(b).hexdigest()[:16]}"
+        except (UnicodeDecodeError, ZeroDivisionError): return U.said(b)
     for place, d in (("папка", SPOT / "room"), ("дом", SPOT / "home")):
         got = {plain(str(f.relative_to(d))): f for f in sorted(d.rglob("*")) if f.is_file() and not f.is_symlink() and ".cache" not in f.relative_to(d).parts}; found[f"{title}: {place}"] = json.dumps(sorted(got), ensure_ascii=False)
         for name, f in list(got.items())[:200]: found[f"{title}: {place}/{name}"] = said(f)
@@ -82,14 +87,14 @@ def same(a, b):
 def verdict(own, new):
     """Р дважды, Х дважды → что годно, что совпало, что разошлось."""
     good = [q for q in own[0] if own[0][q] == own[1].get(q)]; alike = [q for q in good if new[0].get(q) == own[0][q] == new[1].get(q)]; wrong = [q for q in good if own[0][q] not in (new[0].get(q), new[1].get(q))]
-    order = [q for q in wrong if same(own[0][q], new[0].get(q, ""))]
-    return {"вопросов": len(own[0]), "годных": len(good), "ответила так же": len(alike), "разошлись": len(wrong), "то так, то эдак": len(good) - len(alike) - len(wrong), "разошлись только порядком ключей": len(order), "разошлись по смыслу": [q for q in wrong if q not in order],
+    order = [q for q in wrong if same(own[0][q], new[0].get(q, ""))]; packed = [q for q in wrong if q not in order and U.kin(own[0][q], new[0].get(q, ""))]
+    return {"вопросов": len(own[0]), "годных": len(good), "ответила так же": len(alike), "разошлись": len(wrong), "то так, то эдак": len(good) - len(alike) - len(wrong), "разошлись только порядком ключей": len(order), "разошлись только сжатием": len(packed), "разошлись по смыслу": [q for q in wrong if q not in order + packed],
             "где разошлись": {q: place(own[0][q], new[0].get(q, "нет ответа")) for q in wrong[:60]}, "негодные": [q for q in own[0] if q not in good][:60]}
 
 def main(name, kinds):
     """Порядок прогонов: Р, все виды, снова Р, снова все виды. Для порчи второй прогон нужен, только если первый что-то заметил."""
     if not CLOCK.exists(): subprocess.run(["cc", "-shared", "-fPIC", "-O1", "-o", str(CLOCK), str(HERE / "clock.c")], check=True)
-    began = time.time(); own = ALSO / "p" / f"{name}-cli"; tree = WORK / "clones" / name; kinds = [k for k in kinds if k != "own"]; answers = {k: {"программа": name, "вид": k} for k in kinds or ["own"]}; file = lambda k: CACHE / "x" / k / "chimera"
+    began = time.time(); own = ALSO / "p" / f"{name}-cli"; tree = WORK / "clones" / name; kinds = [k for k in kinds if k != "own"]; answers = {k: {"программа": name, "вид": k} for k in kinds or ["own"]}; file = lambda k: CACHE / "x/обычная" / f"{name}-cli" if k == "О" else CACHE / "x" / k / "chimera"
     def save():
         for k, a in answers.items(): a["минут всего"] = round((time.time() - began) / 60, 1); (OUT / f"judge_{k.replace(' ', '_')}.json").write_text(json.dumps(a, ensure_ascii=False, indent=1) + "\n")
     def rounds(once):
@@ -100,7 +105,7 @@ def main(name, kinds):
     save(); mine, theirs = rounds(lambda f: ask(name, f))
     for k in kinds: answers[k]["вопросы"] = verdict(mine, theirs[k])
     if not kinds:
-        bad = {q: place(a, mine[1].get(q, "нет ответа")) for q, a in mine[0].items() if a != mine[1].get(q)}; answers["own"]["вопросы"] = {"вопросов": len(mine[0]), "годных": len(mine[0]) - len(bad), "молчит": [q for q, a in mine[0].items() if a in ("молчит", "закончилась")], "негодные": bad}
+        bad = {q: place(a, mine[1].get(q, "нет ответа")) for q, a in mine[0].items() if a != mine[1].get(q)}; answers["own"]["вопросы"] = {"вопросов": len(mine[0]), "годных": len(mine[0]) - len(bad), "молчит": [q for q, a in mine[0].items() if a == "молчит"], "закончилась": [q for q, a in mine[0].items() if a == "закончилась"], "негодные": bad}
         (OUT / "said.json").write_text(json.dumps({q: a[:700] for q, a in mine[0].items()}, ensure_ascii=False, indent=0) + "\n")
     save()
     if (ALSO / "tests.tar.zst").exists() and tree.exists():

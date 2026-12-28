@@ -1,5 +1,5 @@
 """ONION-10: черновик вопросов судье — по одной только раздельной программе (ветвь Р), до первой сверки с химерой. Без сети. python3 -B asks.py КЛОН → /out/КЛОН.json
-Разговор: каждый инструмент без параметров; каждая команда программы без параметров, по сорок команд на свежий запуск, перед ними — новый документ, если программа умеет его создать.
+Разговор: каждый инструмент без параметров; каждая команда программы без параметров, по сорок команд на свежий запуск; при каждом запуске сначала открывается новый документ, если программа умеет его создать.
 Из hand.json, составленного руками по справке программ: чем открывается новый документ (или с какими словами запускать) и команды, которые создают файлы."""
 import json, os, re, sys
 from pathlib import Path
@@ -28,6 +28,6 @@ def main(name):
         said = inside(t.ask("tools/call", {"name": every["name"], "arguments": known.get("список", {})}, 60)); found = next((list(dict.fromkeys(got)) for key in ("id", "command", "name") if (got := [i for x in said for i in ids(x, key)])), [])
     t.close(); shape = (run or {}).get("inputSchema", {}); props, must = shape.get("properties", {}), shape.get("required", []); key = next((k for k in ("id", "command", "name", *must) if k in props), "id"); more = {k: {} for k in must if k != key}; start = known.get("новый", [])
     plan = {"разговоры": [{"имя": "инструменты", "слова": way, "просьбы": [[x["name"], {}] for x in tools]}]}
-    for i in range(0, len(found), 40): plan["разговоры"].append({"имя": f"команды {i // 40 + 1}", "слова": way, "без": ["список"], "просьбы": [*start, *([run["name"], {key: c, **more}] for c in found[i:i + 40])]})
+    for i in range(0, len(found), 40): plan["разговоры"].append({"имя": f"команды {i // 40 + 1}", "слова": way, "без": ["список"], **({"сначала": start} if start else {}), "просьбы": [[run["name"], {key: c, **more}] for c in found[i:i + 40]]})
     plan["файлы"] = known.get("файлы", []); (OUT / f"{name}.json").write_text(json.dumps(plan, ensure_ascii=False, indent=0) + "\n"); print(json.dumps({"инструментов": len(tools), "список": every and every["name"], "запуск": run and run["name"], "ключ": key, "ещё": sorted(more), "команд": len(found), "первые": found[:5], "файлы, команд": sum(len(x["команды"]) for x in plan["файлы"])}, ensure_ascii=False))
 if __name__ == "__main__": main(sys.argv[1])
