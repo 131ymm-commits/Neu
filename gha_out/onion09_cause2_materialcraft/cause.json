@@ -1,0 +1,59 @@
+{
+ "клон": "materialcraft",
+ "снимок": "90845e4bcf67697fbc64daf4b9dc8d2371373ee8",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "craft-libs": [
+   "169291006561"
+  ],
+  "egui": [
+   "2bb73d8a200c"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [],
+ "ставит себе": [
+  "run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev"
+ ],
+ "своя ревизия": "169291006561",
+ "минут всего": 65.4,
+ "причины": {
+  "как есть": {
+   "materialcraft-ui-egui agents::tests::without_the_flag_consent_turns_the_link_on": false,
+   "materialcraft-ui-egui agents::tests::commands_fired_by_an_agents_last_input_stay_agent_driven": false,
+   "materialcraft-ui-egui shell::modality::tests::a_file_dropped_behind_a_prompt_does_not_reach_the_package": false,
+   "materialcraft-ui-egui shell::modality::tests::a_drop_received_behind_a_prompt_stays_refused_when_its_files_arrive_later": false,
+   "materialcraft-ui-egui::it graph_properties::opening_package_bytes_preserves_focused_graph_text": false,
+   "materialcraft-ui-egui::it preferences_window::apply_refuses_competing_gestures_until_the_independent_edit_uses_a_different_button": false
+  },
+  "agents": {
+   "materialcraft-ui-egui agents::tests::without_the_flag_consent_turns_the_link_on": true,
+   "materialcraft-ui-egui agents::tests::commands_fired_by_an_agents_last_input_stay_agent_driven": true,
+   "materialcraft-ui-egui shell::modality::tests::a_file_dropped_behind_a_prompt_does_not_reach_the_package": false,
+   "materialcraft-ui-egui shell::modality::tests::a_drop_received_behind_a_prompt_stays_refused_when_its_files_arrive_later": false,
+   "materialcraft-ui-egui::it graph_properties::opening_package_bytes_preserves_focused_graph_text": false,
+   "materialcraft-ui-egui::it preferences_window::apply_refuses_competing_gestures_until_the_independent_edit_uses_a_different_button": false
+  },
+  "files": {
+   "materialcraft-ui-egui agents::tests::without_the_flag_consent_turns_the_link_on": false,
+   "materialcraft-ui-egui agents::tests::commands_fired_by_an_agents_last_input_stay_agent_driven": false,
+   "materialcraft-ui-egui shell::modality::tests::a_drop_received_behind_a_prompt_stays_refused_when_its_files_arrive_later": true,
+   "materialcraft-ui-egui shell::modality::tests::a_file_dropped_behind_a_prompt_does_not_reach_the_package": true,
+   "materialcraft-ui-egui::it graph_properties::opening_package_bytes_preserves_focused_graph_text": true,
+   "materialcraft-ui-egui::it preferences_window::apply_refuses_competing_gestures_until_the_independent_edit_uses_a_different_button": false
+  },
+  "footer": {
+   "materialcraft-ui-egui agents::tests::without_the_flag_consent_turns_the_link_on": false,
+   "materialcraft-ui-egui agents::tests::commands_fired_by_an_agents_last_input_stay_agent_driven": false,
+   "materialcraft-ui-egui shell::modality::tests::a_file_dropped_behind_a_prompt_does_not_reach_the_package": false,
+   "materialcraft-ui-egui shell::modality::tests::a_drop_received_behind_a_prompt_stays_refused_when_its_files_arrive_later": false,
+   "materialcraft-ui-egui::it graph_properties::opening_package_bytes_preserves_focused_graph_text": false,
+   "materialcraft-ui-egui::it preferences_window::apply_refuses_competing_gestures_until_the_independent_edit_uses_a_different_button": true
+  }
+ }
+}
