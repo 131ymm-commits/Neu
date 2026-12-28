@@ -1,4 +1,4 @@
-клон lightcraft, сценарии: коммит fb37a35686bbbc03ce0eb517a481fd6e6efb09d2
+клон lightcraft, сценарии: коммит d154e62022d7564156b387d4b90a56696b2f476f
 /dev/root       145G   54G   91G  38% /
 Unable to find image 'ubuntu:24.04' locally
 24.04: Pulling from library/ubuntu
