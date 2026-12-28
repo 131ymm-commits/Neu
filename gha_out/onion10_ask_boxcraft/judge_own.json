@@ -1,0 +1,26 @@
+{
+ "программа": "boxcraft",
+ "вид": "own",
+ "минут всего": 0.1,
+ "вопросы": {
+  "вопросов": 32,
+  "годных": 30,
+  "молчит": [],
+  "закончилась": [],
+  "негодные": {
+   "инструменты: host_capabilities {}": [
+    "_64\\\",\\\"backend\\\":\\\"KVM\\\",\\\"memory\\\":{\\\"available_mib\\\":13921,\\\"total_mib\\\":15700},\\\"os\\\":\\\"linux\\\",\\\"parallelism\\\":4,\\\"status\\\":{\\\"reason\\\":\\\"Cannot open /dev/",
+    "_64\\\",\\\"backend\\\":\\\"KVM\\\",\\\"memory\\\":{\\\"available_mib\\\":13922,\\\"total_mib\\\":15700},\\\"os\\\":\\\"linux\\\",\\\"parallelism\\\":4,\\\"status\\\":{\\\"reason\\\":\\\"Cannot open /dev/"
+   ],
+   "машины: команда 1": [
+    "rch\":\"x86_64\",\"backend\":\"KVM\",\"memory\":{\"available_mib\":13921,\"total_mib\":15700},\"os\":\"linux\",\"parallelism\":4,\"status\":{\"reason\":\"Cannot open /dev/kvm (No such ",
+    "rch\":\"x86_64\",\"backend\":\"KVM\",\"memory\":{\"available_mib\":13922,\"total_mib\":15700},\"os\":\"linux\",\"parallelism\":4,\"status\":{\"reason\":\"Cannot open /dev/kvm (No such "
+   ]
+  }
+ },
+ "проверки": {
+  "всего": 43,
+  "запускают программу": 25,
+  "проходят дважды": 25
+ }
+}

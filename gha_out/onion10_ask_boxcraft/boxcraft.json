@@ -1,0 +1,116 @@
+{
+"разговоры": [
+{
+"имя": "инструменты",
+"слова": [
+"mcp",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"просьбы": [
+[
+"host_capabilities",
+{}
+],
+[
+"list_bridges",
+{}
+],
+[
+"list_networks",
+{}
+],
+[
+"list_machines",
+{}
+],
+[
+"get_machine",
+{}
+],
+[
+"machine_status",
+{}
+],
+[
+"machine_activity",
+{}
+],
+[
+"list_snapshots",
+{}
+],
+[
+"list_kept_disks",
+{}
+],
+[
+"installer_catalog",
+{}
+],
+[
+"plan_installer",
+{}
+],
+[
+"machine_log",
+{}
+],
+[
+"capture_summaries",
+{}
+],
+[
+"explain_settings",
+{}
+],
+[
+"guest_tools",
+{}
+]
+]
+}
+],
+"файлы": [
+{
+"имя": "машины",
+"вход": {
+"m.xml": "<domain type='kvm'><name>small</name><memory unit='MiB'>512</memory><vcpu>2</vcpu><os><type arch='x86_64' machine='q35'>hvm</type></os><devices><disk type='file' device='disk'><driver name='qemu' type='raw'/><source file='/tmp/none.img'/><target dev='vda' bus='virtio'/></disk></devices></domain>\n",
+"disk.raw": "0123456789abcdef"
+},
+"команды": [
+[
+"host"
+],
+[
+"licenses"
+],
+[
+"credits"
+],
+[
+"inspect",
+"{r}/m.xml"
+],
+[
+"inspect",
+"{r}/disk.raw"
+],
+[
+"support-bundle",
+"--dry-run"
+],
+[
+"support-bundle",
+"{r}/bundle.zip"
+],
+[
+"disk",
+"box-one"
+]
+]
+}
+]
+}
