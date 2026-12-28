@@ -61,7 +61,7 @@ def cause(name, *moves):
 
 def many(names, lto, only=False, check=False, common=False, text=False, apart=False):
     trees = T.Trees(WORK); home, answer["химера"] = T.chimera(trees, names, common); answer["дерево"] = trees.notes; save("many")
-    if apart: import own; answer["свои копии"] = own.lay(trees, home); save("many")
+    if apart: import own; answer["свои копии"] = own.lay(trees, home); T.ENV["RUSTC_WRAPPER"] = own.quiet(WORK); save("many")
     (OUT / "pieces.json").write_text(json.dumps(trees.pieces(home, "--workspace"), ensure_ascii=False, indent=0) + "\n")
     shutil.copy(home / "Cargo.lock", OUT / "chimera.lock")
     if text:

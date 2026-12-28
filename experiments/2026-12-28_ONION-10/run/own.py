@@ -17,6 +17,7 @@ def tables(doc): return [t for box in (doc, *doc.get("target", {}).values(), doc
 def origin(source):
     """«git+адрес?rev=…#…» → поля git и rev: по ним cargo узнаёт тот же самый общий пакет."""
     url, _, how = source.removeprefix("git+").split("#")[0].partition("?"); return {"git": url, **({how.split("=", 1)[0]: unquote(how.split("=", 1)[1])} if how else {})}
+def store(source): return re.sub(r"\.git(?=[?#)]|$)", "", source)                                                                      # «…/x» и «…/x.git» для cargo одно хранилище, а в список версий он пишет, как попросили первым
 def line(text): n = [*map(int, re.findall(r"\d+", text)[:2]), 0, 0]; return (n[0],) if n[0] else (0, n[1])                                      # совместимая линия версий: «^0.17.1» → (0, 17), «1.2» → (1,)
 def graph(home):
     meta = json.loads(T.run("cargo", "metadata", "--format-version", "1", "--quiet", cwd=home, minutes=60)[1]); return {p["id"]: p for p in meta["packages"]}, {n["id"]: [d["pkg"] for d in n["deps"]] for n in meta["resolve"]["nodes"]}
@@ -26,14 +27,17 @@ def way(home, name, target, packs):
     for l in T.run("cargo", "tree", "-p", f"one-{name}", "-i", target, "-e", "normal,build", "--target", "x86_64-unknown-linux-gnu", "--prefix", "none", "-f", "ПАКЕТ {p}|{f}", cwd=home, minutes=30)[1].splitlines():
         if not l.startswith("ПАКЕТ "): continue                                                                                        # рядом cargo печатает предупреждения, и в них тоже бывает «|»
         p, f = l.removeprefix("ПАКЕТ ").rsplit("|", 1); n, v, *at = p.split(" "); at = at[-1].strip("()") if at and at[-1] != "(proc-macro)" else ""; signs = signs if signs is not None else sorted(filter(None, f.replace(" (*)", "").split(",")))
-        same = [i for i, q in packs.items() if (q["name"], "v" + q["version"]) == (n, v) and (at == str(Path(q["manifest_path"]).parent) if at.startswith("/") else (q["source"] or "").removeprefix("git+").split("#")[0] == at.split("#")[0] if at else (q["source"] or "").startswith("registry"))]
+        same = [i for i, q in packs.items() if (q["name"], "v" + q["version"]) == (n, v) and (at == str(Path(q["manifest_path"]).parent) if at.startswith("/") else store((q["source"] or "").removeprefix("git+")).split("#")[0] == store(at).split("#")[0] if at else (q["source"] or "").startswith("registry"))]
         if len(same) != 1: raise RuntimeError(f"не узнал пакет: {l}: {same}")
         found[same[0]] = p.replace(" (proc-macro)", "")
     return found, signs
 
+def quiet(work):
+    """Обёртка компилятора. Библиотекам из хранилища cargo прощает придирки (--cap-lints allow), а папкам — нет, и «deny» внутри чужого пакета остановил бы сборку его копии. Копиям возвращается то же; готовый код от придирок не зависит."""
+    file = work / "own/quiet.sh"; file.parent.mkdir(parents=True, exist_ok=True); file.write_text(f'#!/bin/sh\ncase "$CARGO_MANIFEST_DIR" in "{work}"/own/*) exec "$@" --cap-lints allow;; esac\nexec "$@"\n'); file.chmod(0o755); return str(file)
 def lay(trees, home):
     """Кладёт копии всем из own.json. Ответ: что скопировано, как настроены общий и свой."""
-    note = {}; listed = lambda: {(p["name"], p["version"], p["source"]) for p in tomllib.loads((home / "Cargo.lock").read_text())["package"] if "source" in p}; before = listed()
+    note = {}; listed = lambda: {(p["name"], p["version"], store(p["source"])) for p in tomllib.loads((home / "Cargo.lock").read_text())["package"] if "source" in p}; before = listed()
     for name, targets in json.loads(ASKS.read_text()).items():
         packs, into = graph(home); folder = lambda i: Path(packs[i]["manifest_path"]).parent; clone = trees.tree(name); base = trees.work / "own" / name; aim = {t: [i for i, p in packs.items() if p["name"] == t] for t in targets}
         if any(len(v) != 1 for v in aim.values()): raise RuntimeError(f"{name}: спорный пакет должен быть один: {aim}")
@@ -67,11 +71,11 @@ def lay(trees, home):
             if at not in place.values() and (at / "Cargo.toml").exists(): turn(at / "Cargo.toml", root, ids)
         lines = sum(turn(folder(i) / "Cargo.toml", folder(i), {i}) for i in mine if folder(i) != clone) + turn(clone / "Cargo.toml", clone, mine)
         fresh, _ = graph(home); again = {t: way(home, name, next(i for i, p in fresh.items() if Path(p["manifest_path"]).parent == place[aim[t][0]]), fresh) for t in targets}
-        seen = {s.replace(" (*)", "").replace(" (proc-macro)", "") for s in T.run("cargo", "tree", "-p", f"one-{name}", "-e", "normal,build", "--target", "x86_64-unknown-linux-gnu", "--prefix", "none", "-f", "{p}", cwd=home, minutes=30)[1].splitlines()}
-        left = sorted({p for ids, _ in ways.values() for i, p in ids.items() if i in place} & seen)                                                 # общий, которого у программы больше быть не должно
+        seen = {store(s.replace(" (*)", "").replace(" (proc-macro)", "")) for s in T.run("cargo", "tree", "-p", f"one-{name}", "-e", "normal,build", "--target", "x86_64-unknown-linux-gnu", "--prefix", "none", "-f", "{p}", cwd=home, minutes=30)[1].splitlines()}
+        left = sorted({store(p) for ids, _ in ways.values() for i, p in ids.items() if i in place} & seen)                                                 # общий, которого у программы больше быть не должно
         odd = sorted(str(f) for p in fresh.values() if (f := Path(p["manifest_path"]).parent).is_relative_to(base) and f not in place.values())      # сосед, взятый из скопированного хранилища вместо общего
         if left or odd: raise RuntimeError(f"{name}: копии не отделились: {left[:5]}, лишние: {odd[:5]}")
         note[name] = {"спорные": {t: {"настроен у программы": again[t][1], "был в общем списке": ways[t][1]} for t in targets}, "скопировано пакетов": len(place), "своих пакетов на пути": len(mine), "адресов переписано у программы": lines, "копии": sorted(f'{called[i]} · {at.relative_to(base)}' for i, at in place.items())}
     fresh = listed() - before
-    if fresh: raise RuntimeError(f"копии привели в список новое: {sorted(fresh)[:5]}")
+    if fresh: raise RuntimeError(f"копии привели в список новое, {len(fresh)}: {sorted(fresh)[:40]}")
     return note

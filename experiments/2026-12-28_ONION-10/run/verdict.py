@@ -77,6 +77,9 @@ def proven(first, then):
 def proven_own(first, then):
     """То же для собственных проверок издателя: с одной переменой у раздельной программы сломались ровно те же проверки, что в химере. first — ответ судьи о химере, then — о программе с переменой; слова сломавшихся судья сохраняет только в then."""
     broken, now = (set(j["проверки"]["сравнение"]["какие сломались"]) for j in (first, then)); return {"проверок сломалось в химере": len(broken), "сломались и здесь": len(broken & now), "сломались только здесь": len(now - broken), "доказана": bool(broken) and broken == now, "слова сломавшихся": then["проверки"].get("что сказали сломавшиеся")}
+def chance(j):
+    """Повтор вопросов, где ответ решает случай: сколько раз из скольких он был не самым частым, по худшему вопросу."""
+    return {"вопросов": len(j["вопросы"]), "раз": j["раз"], "не самый частый ответ, раз": {k: max(sum(c for c, _ in q[k]) - max(c for c, _ in q[k]) for q in j["вопросы"].values()) for k in ("Р", "О", "обычная")}}
 def gifts(own, common):
     """Что программа получает от соседей через общий список. own — программа → {«пакет версия»: переключатели}, common — то же у химеры. Пара — программа и пакет, с которым она собрана сама."""
     line = lambda k: ((n := k.rsplit(" ", 1))[0], T.L.room(T.L.number(n[1]))); have = {}; known = {k for t in own.values() for k in t}
@@ -124,6 +127,7 @@ def main(base, job="chimera"):
     n["запуск, мс"] = {c: v["запуск, мс"] for c, v in small.items()}; by_one = {k: sum(v["xz -9, байт"][k] for v in small.values()) for k in "РО"}; n["место"]["архив каждой по отдельности, байт"] = by_one; n["место"]["сжатые раздельные к сжатой химере"]["xz -9, каждая отдельно, Р"] = round(by_one["Р"] / pack["химера, xz -9"], 3)
     n["причины"] = {f.name.removeprefix("onion10_cause_"): {"перемены": read(f.name.removeprefix("onion10_"), "cause")["перемены"], **proven(read(f"again1_{f.name.split('_')[2]}", "again"), read(f.name.removeprefix("onion10_"), "again"))} for f in sorted(base.glob("onion10_cause_*")) if (f / "again.json").exists()}
     if has("cause_soundcraft_own", "judge_причина"): n["причины"]["soundcraft_own"] = {"перемены": read("cause_soundcraft_own", "cause")["перемены"], **proven_own(read("judge1_soundcraft", "judge_обычная"), read("cause_soundcraft_own", "judge_причина"))}
+    if has("again2_wordcraft", "again"): n["ответ решает случай"] = {"программа": "wordcraft", **chance(read("again2_wordcraft", "again"))}
     if (HERE.parent / "contents.json").exists(): n["содержимое файлов"] = json.loads((HERE.parent / "contents.json").read_text())          # считает contents.py по файлам, которые сохранил повтор спорных вопросов
     n["круги исправлений"] = []
     for j in ("chimera2", "chimera3"):
