@@ -1,0 +1,11864 @@
+{
+ "сумма по программам, байт": 1164291542,
+ "точный кусок": {
+  "объединение, байт": 754748532,
+  "доля суммы": 0.6482,
+  "по пакетам → [байт, из них нужно одной программе]": {
+   "core[699fcedc7b8198c5]": [
+    93490779,
+    80152164
+   ],
+   "alloc[cdc26ce5ca339f6b]": [
+    75742761,
+    67301673
+   ],
+   "serde_json[4ea1b51e3ffb2fd9]": [
+    48606895,
+    47396945
+   ],
+   "без имени пакета": [
+    33631645,
+    30950832
+   ],
+   "vectorcraft_engine[c11f6b879b8e2c6]": [
+    27584723,
+    27584723
+   ],
+   "serde[10b4453ae1152d50]": [
+    20376355,
+    20349476
+   ],
+   "craft_ui_contract[a5ca726119b3b06a]": [
+    20070000,
+    10363347
+   ],
+   "rayon_core[9d810deb8dda5682]": [
+    13819621,
+    12452658
+   ],
+   "hashbrown[9413b98837d8c372]": [
+    13744724,
+    11130977
+   ],
+   "photocraft_engine_core[2ac4633d18c95d22]": [
+    13361962,
+    13361962
+   ],
+   "vectorcraft_doc[7852a5b3a2f2efdc]": [
+    12802256,
+    12802256
+   ],
+   "std[c48635be1e3e3079]": [
+    10774273,
+    9444249
+   ],
+   "zune_jpeg[67c9deefa5def505]": [
+    8336033,
+    6061040
+   ],
+   "lightcraft_ui_egui[77f4dddb4c40071a]": [
+    7422092,
+    7422092
+   ],
+   "acadrust[c8553f2d70d91509]": [
+    7394713,
+    0
+   ],
+   "image[2e59abf2f8e926aa]": [
+    7278210,
+    6142206
+   ],
+   "figcraft_engine[14978c235bcc68f5]": [
+    7244492,
+    7244492
+   ],
+   "cadcraft_engine[2c06b63d79a492a3]": [
+    6913275,
+    6913275
+   ],
+   "vectorcraft_engine[c0314eab2084635a]": [
+    6609346,
+    6609346
+   ],
+   "lightcraft_engine[4d554a089775632f]": [
+    6538762,
+    6538762
+   ],
+   "designcraft_engine[396574a09ae3886d]": [
+    5762783,
+    5762783
+   ],
+   "rav1e[38091b4c7fb43999]": [
+    5558521,
+    2832701
+   ],
+   "craft_anything_engine[714f8a91c9a9e7e0]": [
+    5398368,
+    5398368
+   ],
+   "exr[55f371d3cdd0b5d5]": [
+    5180929,
+    3860433
+   ],
+   "tiff[a52af5cfaf5e30df]": [
+    5090196,
+    2579148
+   ],
+   "effectcraft_ui_egui[8ab6fba6709f4d3d]": [
+    4722675,
+    4722675
+   ],
+   "effectcraft_engine[63a20dfe0ce17433]": [
+    4700026,
+    4700026
+   ],
+   "vectorcraft_eps[dd9f74dadc353f87]": [
+    4586129,
+    4586129
+   ],
+   "image_webp[ce78ee8fbe855ade]": [
+    4555382,
+    3605631
+   ],
+   "craft_video[32eee2722ee1346c]": [
+    4542403,
+    497302
+   ],
+   "egui[a2d6a6000a7311dc]": [
+    4429773,
+    3215152
+   ],
+   "filmcraft_engine[b188b269b88e94f]": [
+    4319322,
+    4319322
+   ],
+   "gridcraft_engine[32faa9b003b5c1f2]": [
+    4273939,
+    4273939
+   ],
+   "wordcraft_engine[7e717eec147d7155]": [
+    3867303,
+    3867303
+   ],
+   "vectorcraft_doc[9b06df28238af96a]": [
+    3822266,
+    3822266
+   ],
+   "designcraft_doc[eac8a6d6f49792f7]": [
+    3551823,
+    3551823
+   ],
+   "rayon[8dc478796f729232]": [
+    3410247,
+    3121591
+   ],
+   "zip[4535697a7547deab]": [
+    3327306,
+    3204904
+   ],
+   "vectorcraft_effects[d1a564e7c9deb430]": [
+    3301209,
+    3301209
+   ],
+   "vectorcraft_tools[d96d7483d086290]": [
+    3071940,
+    3071940
+   ],
+   "figcraft_doc[73071643a656a267]": [
+    2902226,
+    2902226
+   ],
+   "wordcraft_doc[bcc1463ce139befe]": [
+    2860041,
+    2860041
+   ],
+   "photocraft_compose[5a462f9999f7b2ea]": [
+    2770072,
+    2770072
+   ],
+   "figcraft_format[15f6eb858e27e718]": [
+    2705255,
+    2705255
+   ],
+   "photocraft_algo[9abc68099224cd78]": [
+    2686402,
+    2686402
+   ],
+   "soundcraft_engine[a231dbf389b23914]": [
+    2666810,
+    2666810
+   ],
+   "vectorcraft_js[2321e8cebf28da1d]": [
+    2626743,
+    2626743
+   ],
+   "effectcraft_effects[2f2aebd9c836a373]": [
+    2540247,
+    2540247
+   ],
+   "craft_ui_widgets[9ec4149ec656e7f9]": [
+    2531266,
+    1527864
+   ],
+   "deckcraft_engine[845f33dc19e9d3ed]": [
+    2524870,
+    2524870
+   ],
+   "boa_engine[1b203df23abcfe35]": [
+    2506245,
+    2506245
+   ],
+   "jixel[5c1490e64746ca35]": [
+    2311242,
+    2311242
+   ],
+   "vectorcraft_pdf[3b7bae3292039cd8]": [
+    2066326,
+    2066326
+   ],
+   "texturecraft_engine[21cabba90229aedd]": [
+    1961338,
+    1961338
+   ],
+   "cadcraft_io[bab73cb89ef6495c]": [
+    1872888,
+    1872888
+   ],
+   "hayro_syntax[60afbc57c8058878]": [
+    1868768,
+    1015116
+   ],
+   "boa_parser[7aa9b4eb222b8f28]": [
+    1714990,
+    1714990
+   ],
+   "candle_core[3c33f493848d500]": [
+    1709216,
+    865793
+   ],
+   "craft_image_codecs[ce5e2af7f2f30af5]": [
+    1699304,
+    254701
+   ],
+   "craft_anything_ai[9bbad9a434b122ba]": [
+    1695728,
+    1695728
+   ],
+   "photocraft_io[477c89eb99ffbe3d]": [
+    1666724,
+    1666724
+   ],
+   "read_fonts[2bfe5c8598d7cbd]": [
+    1659700,
+    992098
+   ],
+   "vectorcraft_render[1aeb2c5bf88315]": [
+    1642186,
+    1642186
+   ],
+   "loopcraft_engine[4d7bc561dade16ff]": [
+    1612079,
+    1612079
+   ],
+   "vectorcraft_svg[e348aab1bdcd1e6]": [
+    1607441,
+    1607441
+   ],
+   "hayro_interpret[4e0524a504ce981a]": [
+    1594863,
+    980887
+   ],
+   "craft_wordmodel[db22ebdcf0692256]": [
+    1584561,
+    719800
+   ],
+   "photocraft_raster[589d4605c9bbef6b]": [
+    1582810,
+    1582810
+   ],
+   "cadcraft_doc[5eae0cc8ed65469a]": [
+    1506706,
+    1506706
+   ],
+   "rustfft[96402d42f12478a]": [
+    1433776,
+    1423845
+   ],
+   "skrifa[e7249b228d809bf9]": [
+    1411522,
+    962064
+   ],
+   "photocraft_doc[dbff0e0882baeed]": [
+    1405756,
+    1405756
+   ],
+   "serde_path_to_error[7b7b2ff183bb2c4f]": [
+    1382699,
+    1382699
+   ],
+   "craft_docx[86a756ebdc550cff]": [
+    1361704,
+    142268
+   ],
+   "craft_anything_formats[1f30a1a02f06d0e5]": [
+    1355107,
+    1355107
+   ],
+   "linesweeper[7464df40d8af1473]": [
+    1326079,
+    1065885
+   ],
+   "naga[e52513c3470fe0a3]": [
+    1280394,
+    44
+   ],
+   "vectorcraft_text[aa33aeac37b91425]": [
+    1249659,
+    1249659
+   ],
+   "materialcraft_engine[92dad6282835342]": [
+    1223565,
+    1223565
+   ],
+   "craft_audio[866867d4f4b3c77]": [
+    1196419,
+    138255
+   ],
+   "deckcraft_model[642413ed194f7c90]": [
+    1177234,
+    1177234
+   ],
+   "craft_behavior[a2f7333c9138995a]": [
+    1177220,
+    940199
+   ],
+   "indd[97df234c34bed695]": [
+    1158491,
+    1158491
+   ],
+   "vectorcraft_tools[8c9dc41e265d152f]": [
+    1098012,
+    1098012
+   ],
+   "filmcraft_project[20727c1612da5b84]": [
+    1077309,
+    717880
+   ],
+   "vectorcraft_color[e620f3a156f46a39]": [
+    1075383,
+    1075383
+   ],
+   "craft_media[73f325de070abe20]": [
+    1072998,
+    500439
+   ],
+   "zopfli[7068ede57bc99858]": [
+    1072901,
+    941961
+   ],
+   "craft_odf[12772a681c8fae38]": [
+    1068851,
+    1060202
+   ],
+   "wordcraft_layout[f94bf2eb24067c69]": [
+    1057753,
+    1057753
+   ],
+   "materialcraft_nodes[470b0c8e00c4dc02]": [
+    1057109,
+    1057109
+   ],
+   "smallvec[91807ce7d925bd81]": [
+    1053766,
+    753203
+   ],
+   "stencilcraft_engine[52425ecbdd5655fa]": [
+    1044610,
+    1044610
+   ],
+   "gridcraft_xlsx[ca9a9c2aeb674181]": [
+    1035906,
+    1035906
+   ],
+   "rmcp[cee78f1a37d1c9d0]": [
+    1031374,
+    926827
+   ],
+   "craft_pathops[5cfd4f7cc1303d25]": [
+    1017689,
+    903021
+   ],
+   "effectcraft_gpu[73ef54a07e2ae67b]": [
+    1001459,
+    1001459
+   ],
+   "craft_anything_analysis[bb6c11fdfde4b69f]": [
+    976524,
+    976524
+   ],
+   "filmcraft_render[41db15e40b407b17]": [
+    968935,
+    968935
+   ],
+   "lightcraft_catalog[c89bdd4ef2e29c2]": [
+    964437,
+    964437
+   ],
+   "effectcraft_project[c5ad38c8621ce08c]": [
+    956523,
+    956523
+   ],
+   "brotli[b7cbe18e0c18a819]": [
+    936815,
+    936815
+   ],
+   "vectorcraft_eps[15261d17c6fd0121]": [
+    931454,
+    931454
+   ],
+   "texturecraft_render[3e89e7268b30074a]": [
+    913306,
+    913306
+   ],
+   "figcraft_collab[2e1c4d471adcf6e3]": [
+    897336,
+    897336
+   ],
+   "effectcraft_render[79924ab1badd6407]": [
+    890160,
+    890160
+   ],
+   "png[a5dfc3920d05f7bb]": [
+    879049,
+    706191
+   ],
+   "skrifa[5e9d8bc54db31beb]": [
+    875732,
+    251041
+   ],
+   "clap_builder[c3ad78e5bd5cad7c]": [
+    866487,
+    642969
+   ],
+   "craft_drawingml[9d3fa3e67c5f7b6f]": [
+    865250,
+    377474
+   ],
+   "read_fonts[9c3bbc7849a1fc6e]": [
+    864893,
+    279130
+   ],
+   "vectorcraft_effects[1ee5fa80e88edae5]": [
+    845219,
+    845219
+   ],
+   "craft_ui_panels[6c6574db7fb7c473]": [
+    835322,
+    562831
+   ],
+   "wasmparser[5c3e049b91b692da]": [
+    808119,
+    808119
+   ],
+   "designcraft_compose[dd1e72db1e4fc91f]": [
+    805527,
+    805527
+   ],
+   "wasmi[6093cfe2a73f9a82]": [
+    789004,
+    196440
+   ],
+   "photocraft_engine_paint[240bf548f9fe7dfd]": [
+    788221,
+    788221
+   ],
+   "lightcraft_pipeline[cce11d4e72d2fabf]": [
+    787101,
+    787101
+   ],
+   "wgpu_core[277a0aad16aa903d]": [
+    786599,
+    36385
+   ],
+   "craft_raw[15e2e01968360064]": [
+    773861,
+    112511
+   ],
+   "vectorcraft_pdf[88d897df36662b22]": [
+    766989,
+    766989
+   ],
+   "craft_ui_patterns[17584c2dfd931d74]": [
+    754781,
+    683609
+   ],
+   "designcraft_idml[c5a88a2076fb74eb]": [
+    749304,
+    749304
+   ],
+   "effectcraft_aep[37256e163ecfc239]": [
+    744220,
+    744220
+   ],
+   "zvariant[59b9a5be86e22806]": [
+    735440,
+    735440
+   ],
+   "photocraft_text[c435e90b7639a86c]": [
+    729464,
+    729464
+   ],
+   "boxcraft_cli[4e942aac303d41b0]": [
+    727367,
+    727367
+   ],
+   "tokio[5b81748e7f20517]": [
+    727112,
+    597577
+   ],
+   "fearless_simd[7ace0f5a562e9fdb]": [
+    715447,
+    16736
+   ],
+   "krilla[33800eaed8691c37]": [
+    714210,
+    333901
+   ],
+   "craft_proof[2e7fc2ccc68f9df2]": [
+    709259,
+    13059
+   ],
+   "vectorcraft_trace[e643a4c158e0ca91]": [
+    709214,
+    709214
+   ],
+   "kurbo[9f498ccf15978073]": [
+    683910,
+    582000
+   ],
+   "boa_ast[fab6dc32c1336a04]": [
+    682455,
+    682455
+   ],
+   "schemars[46527e7212353c62]": [
+    678365,
+    656102
+   ],
+   "zbus[80671ce516e8e4b]": [
+    675601,
+    675601
+   ],
+   "zbus[2779685638010c66]": [
+    658120,
+    658120
+   ],
+   "texturecraft_formats[f9cc00b68ce63c4b]": [
+    641551,
+    641551
+   ],
+   "photocraft_automation[5184a476d5c0e3da]": [
+    640478,
+    640478
+   ],
+   "texturecraft_core[303dcd4ebf54cf2d]": [
+    638401,
+    638401
+   ],
+   "lightcraft_develop[4c7973986de70f6]": [
+    633074,
+    633074
+   ],
+   "vectorcraft_plugins[326d50c21d9617b5]": [
+    624501,
+    624501
+   ],
+   "av_scenechange[d147a5dd426443f7]": [
+    607985,
+    251744
+   ],
+   "craft_psd[7b3e2c92dd07bf6a]": [
+    599705,
+    358888
+   ],
+   "texturecraft_compose[71c6c216d5a04019]": [
+    580177,
+    580177
+   ],
+   "photocraft_paint[18a82540c439d82a]": [
+    579059,
+    579059
+   ],
+   "gridcraft_model[bd0a6e8a64bb48bd]": [
+    577562,
+    577562
+   ],
+   "craft_ps[c37610354343c502]": [
+    575415,
+    20814
+   ],
+   "boxcraft_io[411f48024cd89a26]": [
+    569381,
+    569381
+   ],
+   "craft_metafile[2aef180af7fb3dd1]": [
+    565525,
+    147627
+   ],
+   "rustls[c045d4fe7b867327]": [
+    559974,
+    169379
+   ],
+   "gridcraft_functions[c22d82eb496d1094]": [
+    556157,
+    556157
+   ],
+   "harfrust[7db4a3d107baca73]": [
+    554845,
+    1441
+   ],
+   "toml[85d5f8465ba18fdf]": [
+    552495,
+    552495
+   ],
+   "wordcraft_validate[f86c75411b051ef3]": [
+    545112,
+    545112
+   ],
+   "effectcraft_media[9f5f34a336d95bc4]": [
+    541737,
+    541737
+   ],
+   "vectorcraft_three_d[a13fb3099f506a47]": [
+    540345,
+    540345
+   ],
+   "craft_develop[30414f4fab9a30ac]": [
+    539378,
+    416355
+   ],
+   "vectorcraft_color[974413f6f4337aa6]": [
+    537940,
+    537940
+   ],
+   "effectcraft_track[359518f49b5cdb19]": [
+    527115,
+    527115
+   ],
+   "harfrust[399afdb00d0d0211]": [
+    520945,
+    520945
+   ],
+   "vectorcraft_svg[e442159025aacda9]": [
+    498376,
+    498376
+   ],
+   "flate2[654e91e7b44bc36f]": [
+    497020,
+    397924
+   ],
+   "vectorcraft_render[859ac22c6fe405c5]": [
+    495732,
+    495732
+   ],
+   "designcraft_pdf[645abec7e56a7eb8]": [
+    494152,
+    494152
+   ],
+   "zvariant[383ead21295564f7]": [
+    490653,
+    490653
+   ],
+   "materialcraft_eval[4879da238ff1816e]": [
+    489403,
+    489403
+   ],
+   "harfrust[33fe04fe08eb37bc]": [
+    484794,
+    9159
+   ],
+   "serde_core[bc644a7c38e1ab70]": [
+    480643,
+    465993
+   ],
+   "craft_pdf[723d0e4dc60c1d31]": [
+    479015,
+    461734
+   ],
+   "effectcraft_keyframe[1dba94e9c869be46]": [
+    477945,
+    477945
+   ],
+   "cadcraft_render[3ab43c26d49fa7cb]": [
+    468747,
+    468747
+   ],
+   "skrifa[ad36c866e4b5e9b4]": [
+    463903,
+    184
+   ],
+   "materialcraft_formats[8485a49efdb8e1d8]": [
+    462448,
+    462448
+   ],
+   "craft_font_store[96688c9e59e61047]": [
+    457409,
+    155208
+   ],
+   "craft_anything_engines[8a00b2ecaa26cf86]": [
+    456467,
+    456467
+   ],
+   "ratex_parser[f718f9d0f26ecdc6]": [
+    450733,
+    450733
+   ],
+   "boxcraft_host[9ef87a5a1650f574]": [
+    446018,
+    446018
+   ],
+   "read_fonts[ee0e15f5c1fa9b4b]": [
+    441038,
+    94895
+   ],
+   "craft_dxf[57408895fdb8c7cc]": [
+    439951,
+    303954
+   ],
+   "craft_xlsx[bcaf3661fb544895]": [
+    435979,
+    196947
+   ],
+   "craft_skrifa[4f26bc433e2234cd]": [
+    434784,
+    89050
+   ],
+   "craft_mesh[6c15589bbb3b2771]": [
+    434744,
+    101558
+   ],
+   "wasmparser[5b85c91f389531eb]": [
+    433813,
+    144284
+   ],
+   "vectorcraft_text[f79c5d68a5616314]": [
+    433634,
+    433634
+   ],
+   "wast[8fa235537d89e44a]": [
+    432466,
+    0
+   ],
+   "vectorcraft_cad[af610023ec3dc8f3]": [
+    428240,
+    428240
+   ],
+   "craft_pptx[ccca02f6efb324a0]": [
+    425557,
+    221505
+   ],
+   "craft_cms[2017b9f62c4a5a6c]": [
+    424077,
+    154864
+   ],
+   "craft_timeline[612b2ecfb6dc70f3]": [
+    423293,
+    5889
+   ],
+   "dds[feed7a1c0218d5c2]": [
+    422981,
+    422981
+   ],
+   "deckcraft_render[b71a7e09e291331f]": [
+    422470,
+    422470
+   ],
+   "regex_automata[ecd194ac771bab83]": [
+    421905,
+    58867
+   ],
+   "effectcraft_export[e58aff1962fc1f08]": [
+    411334,
+    411334
+   ],
+   "photocraft_engine_vector[8d3e41d18e2f5baf]": [
+    407586,
+    407586
+   ],
+   "wgpu_hal[3140fbb6557672c0]": [
+    406560,
+    29918
+   ],
+   "harfrust[dae6d55d6d27547d]": [
+    403705,
+    6337
+   ],
+   "vello_cpu[c95aa6866c512257]": [
+    403455,
+    2623
+   ],
+   "effectcraft_sam2[f81c108b2bf38f09]": [
+    402447,
+    402447
+   ],
+   "craft_anything_disasm[6fa2b5604eb53481]": [
+    399199,
+    399199
+   ],
+   "filmcraft_audio_dsp[e0f1965964ee479a]": [
+    397269,
+    397269
+   ],
+   "brotli_decompressor[1714778bf44fb395]": [
+    393570,
+    124689
+   ],
+   "craft_fig[6959fad2e91cdac3]": [
+    391425,
+    391425
+   ],
+   "boxcraft_engine[606e8ca5c5caa216]": [
+    390336,
+    390336
+   ],
+   "soundcraft_dsp[23bd96ac6cb0ddbc]": [
+    389928,
+    389928
+   ],
+   "read_fonts[c8072796b7bc658]": [
+    388247,
+    387821
+   ],
+   "vectorcraft_mcp[95b86d89a8d3d9eb]": [
+    385894,
+    385894
+   ],
+   "jxl_render[ba5d1110e06fb720]": [
+    382050,
+    231
+   ],
+   "designcraft_tools[96848667cb941fdb]": [
+    381032,
+    381032
+   ],
+   "moxcms[fbb6589504287e81]": [
+    379299,
+    30023
+   ],
+   "write_fonts[52995fc3708c1d2d]": [
+    377278,
+    265466
+   ],
+   "filmcraft_codecs[4feb785a53ddd302]": [
+    373085,
+    16649
+   ],
+   "jpeg_encoder[4260f8a5371a6cf2]": [
+    372801,
+    360032
+   ],
+   "jxl_modular[7b337d1c2babc552]": [
+    371643,
+    0
+   ],
+   "read_fonts[259d80c948c1307e]": [
+    365875,
+    6199
+   ],
+   "craft_prepress[ddddb28a1ba23f59]": [
+    362277,
+    362277
+   ],
+   "designcraft_render[5caddfee04e6ebab]": [
+    361333,
+    361333
+   ],
+   "craft_svg[2c9f40045ad229f1]": [
+    359806,
+    236823
+   ],
+   "oxc_parser[e3c088853be1d027]": [
+    357580,
+    357580
+   ],
+   "figcraft_render[5a1c31edac794ccf]": [
+    353521,
+    353521
+   ],
+   "lightcraft_raster[9abca4298d69e8f0]": [
+    350535,
+    350535
+   ],
+   "bitstream_io[ef0b632050d93521]": [
+    350131,
+    197412
+   ],
+   "usvg[1b4969ef4a42ebab]": [
+    350029,
+    21603
+   ],
+   "loopcraft_audio[8cb3f707478941b9]": [
+    349345,
+    349345
+   ],
+   "figcraft_cli[afed5fac5822d39c]": [
+    349303,
+    349303
+   ],
+   "vectorcraft_brush[e184ebbe9ba5bce8]": [
+    344768,
+    344768
+   ],
+   "lightcraft_gpu[c4cdc395c6aa38f0]": [
+    341234,
+    341234
+   ],
+   "filmcraft_automation[5d16e6e8bac8c0a5]": [
+    338101,
+    338101
+   ],
+   "craft_idml[8b7b97e8502944e5]": [
+    335640,
+    335529
+   ],
+   "filmcraft_export[2331cfef486f1a41]": [
+    334862,
+    334862
+   ],
+   "filmcraft_platform[2443fdf2b6a47069]": [
+    330844,
+    330844
+   ],
+   "craft_geom[ea645744fb3033a]": [
+    329996,
+    319661
+   ],
+   "vectorcraft_trace[d9533de0693e0809]": [
+    329869,
+    329869
+   ],
+   "photocraft_gpu[45e6fd066c18e908]": [
+    328418,
+    328418
+   ],
+   "cadcraft_geom[3e8ad16de0d8a0e6]": [
+    325209,
+    325209
+   ],
+   "texturecraft_automation[693aac7a189e0c17]": [
+    324670,
+    324670
+   ],
+   "craft_flow[c4f2016c3edb042c]": [
+    318461,
+    180115
+   ],
+   "figcraft_mcp[a576e53ea263da3]": [
+    316593,
+    316593
+   ],
+   "effectcraft_automation[7f3960454e1d3c73]": [
+    316351,
+    316351
+   ],
+   "regress[3be6b26860439ffc]": [
+    316338,
+    316338
+   ],
+   "craft_anything_cli[220ee166a813eee]": [
+    314799,
+    314799
+   ],
+   "usvg[a8be3cc1c1c31797]": [
+    310612,
+    310612
+   ],
+   "gridcraft_cli[84973cd13b1e5b72]": [
+    310314,
+    310314
+   ],
+   "lightcraft_mcp[492ad287306c935c]": [
+    309725,
+    309725
+   ],
+   "hashbrown[41f79754f36c59b6]": [
+    305208,
+    77396
+   ],
+   "figcraft_collab_net[af3807d83503d4e2]": [
+    304637,
+    304637
+   ],
+   "craft_scraft_format[e67ad45e381c6c59]": [
+    304307,
+    304307
+   ],
+   "soundcraft_mix[43788555c28664f9]": [
+    301049,
+    301049
+   ],
+   "craft_metadata[f094d0441a1227a6]": [
+    301007,
+    140282
+   ],
+   "wordcraft_fonts[6bbdbcb84d8d7946]": [
+    297916,
+    297916
+   ],
+   "effectcraft_pdf[521a756f5f01ec6d]": [
+    297888,
+    297888
+   ],
+   "chrono[13083814d40c0145]": [
+    296957,
+    238096
+   ],
+   "craft_cdr[352b76bc9c26cefc]": [
+    295917,
+    84589
+   ],
+   "iced_x86[e99d22a4df48ce5a]": [
+    294765,
+    294765
+   ],
+   "stencilcraft_mcp[543ba6b762b193f1]": [
+    293575,
+    293575
+   ],
+   "materialcraft_render[297765d5d5ab3101]": [
+    291690,
+    291690
+   ],
+   "craft_math[eac5a831ee2f738b]": [
+    286112,
+    103171
+   ],
+   "craft_anything_js[25b3c2d807409846]": [
+    280697,
+    280697
+   ],
+   "unicode_bidi[9731d3c5841d6feb]": [
+    276996,
+    220634
+   ],
+   "gridcraft_calc[76c80a6cc5996caa]": [
+    273307,
+    273307
+   ],
+   "skrifa[f5662e16383ccd53]": [
+    272125,
+    272125
+   ],
+   "photocraft_format[fbce849f800b4c86]": [
+    270500,
+    270500
+   ],
+   "materialcraft_core[8b23359ba674567d]": [
+    270196,
+    270196
+   ],
+   "craft_theme[c3331e7a6bf0585c]": [
+    270067,
+    11278
+   ],
+   "craft_keymap[e7a58b1697a82dc7]": [
+    269937,
+    171365
+   ],
+   "epaint[d2406444dd276ee0]": [
+    268823,
+    12381
+   ],
+   "craft_update[da678a83781cde85]": [
+    268566,
+    17224
+   ],
+   "craft_captions[1c72e9d0fd79e228]": [
+    268284,
+    268284
+   ],
+   "toml[ea673e2fc79a3ff7]": [
+    268072,
+    122760
+   ],
+   "heic_rs[18507066f0e674d6]": [
+    267718,
+    72320
+   ],
+   "crypto_bigint[7dc5cf8857db27bd]": [
+    267415,
+    267415
+   ],
+   "vectorcraft_pathops[1c6275bcc1e5b236]": [
+    263553,
+    263553
+   ],
+   "filmcraft_interchange[cd1a689e9cee19e6]": [
+    263353,
+    32723
+   ],
+   "materialcraft_automation[e3adeab145813b06]": [
+    262579,
+    262579
+   ],
+   "toml_edit[bd8c7d791343d01e]": [
+    261432,
+    184943
+   ],
+   "craft_anything_platform[ec7f9bb457113918]": [
+    261353,
+    261353
+   ],
+   "fdeflate[bdd3e905d8c911ec]": [
+    260978,
+    224421
+   ],
+   "boxcraft_model[34d63884ff93cccf]": [
+    260852,
+    260852
+   ],
+   "vello_cpu[4521c5d8da2e6f3]": [
+    257340,
+    0
+   ],
+   "craft_aaf[e679cfc50d1db094]": [
+    251359,
+    46746
+   ],
+   "encoding_rs[1c34bba9799eb9b0]": [
+    238745,
+    24740
+   ],
+   "craft_font_catalog[1ddd193ea43ba4bb]": [
+    237742,
+    32007
+   ],
+   "cadcraft_fonts[2131b7c89db802c5]": [
+    235750,
+    235750
+   ],
+   "wasmprinter[29ccdd265ad73937]": [
+    234040,
+    234040
+   ],
+   "tracing[1833a244b5c3b543]": [
+    233129,
+    194297
+   ],
+   "photocraft_cli[f547399e74cf0282]": [
+    232467,
+    232467
+   ],
+   "craft_rtf[fb190cf499438c92]": [
+    232093,
+    224156
+   ],
+   "craft_stencilcraft_document[3182bce2ae09d186]": [
+    231683,
+    231683
+   ],
+   "rustybuzz[9c7636c6d582936b]": [
+    231049,
+    71
+   ],
+   "cadcraft_cli[d28024d899edeea4]": [
+    230305,
+    230305
+   ],
+   "photocraft_raw[68216da6aaeadad5]": [
+    229013,
+    229013
+   ],
+   "boxcraft_mcp[50dfc2fbb526abfd]": [
+    228320,
+    228320
+   ],
+   "effectcraft_script[b1a5b84adbed35ea]": [
+    228128,
+    228128
+   ],
+   "designcraft_textimport[9512c760ee75bc24]": [
+    225727,
+    225727
+   ],
+   "craft_affinity[b06ff3ad7c789db9]": [
+    225469,
+    20093
+   ],
+   "hayro_jbig2[bc46a851d795c468]": [
+    222690,
+    0
+   ],
+   "filmcraft_format[7936221e7c32212e]": [
+    222361,
+    222361
+   ],
+   "lightcraft_faces[c81843fd085babfc]": [
+    222281,
+    222281
+   ],
+   "effectcraft_raster[8c52e2e3cbf4194f]": [
+    218214,
+    218214
+   ],
+   "indexmap[31d3c83fbaf29d77]": [
+    218054,
+    84911
+   ],
+   "soundcraft_vst3_host[e5b4cad09dffb272]": [
+    213473,
+    213473
+   ],
+   "loopcraft_project[7545910043ef0324]": [
+    213142,
+    213142
+   ],
+   "figcraft_text[d048f0a6a4aa5d59]": [
+    212781,
+    212781
+   ],
+   "lightcraft_merge[6a81b360573a46f8]": [
+    211630,
+    211630
+   ],
+   "designcraft_cli[24166ff43fe85d63]": [
+    210093,
+    210093
+   ],
+   "craft_imaging[a02d32b2e4c3766d]": [
+    209356,
+    84306
+   ],
+   "filmcraft_cli[2d408b282dec96b7]": [
+    208213,
+    208213
+   ],
+   "craft_xml[a095e66a0224a2f6]": [
+    207791,
+    123943
+   ],
+   "vectorcraft_scriptcheck[eff6f6e4ac4d3296]": [
+    206709,
+    206709
+   ],
+   "tiny_skia[6a5a584d178ddb4c]": [
+    203507,
+    6821
+   ],
+   "loopcraft_cli[2ea7095330a141d]": [
+    202017,
+    202017
+   ],
+   "craft_doc[399f64da8e2a8754]": [
+    201678,
+    77318
+   ],
+   "brotli_decompressor[775fd4a6c5df9452]": [
+    198429,
+    289
+   ],
+   "craft_doc_binary[79d64e285e7c1425]": [
+    197963,
+    197963
+   ],
+   "texturecraft_paint[f97782535ea13355]": [
+    197877,
+    197877
+   ],
+   "figcraft_color[cde1e1a92d7de3f3]": [
+    197487,
+    197487
+   ],
+   "ruzstd[54d713bde402fdb0]": [
+    194990,
+    69938
+   ],
+   "vectorcraft_cad[cc4bb66c0b4d9315]": [
+    194952,
+    194952
+   ],
+   "gif[e5fd3a905e85dd75]": [
+    194653,
+    152852
+   ],
+   "craft_i18n[993669579135d356]": [
+    193794,
+    74693
+   ],
+   "designcraft_mcp[e30f9e28b64d00a1]": [
+    191508,
+    191508
+   ],
+   "jpeg_encoder[9778e576380b2229]": [
+    190817,
+    0
+   ],
+   "vectorcraft_affinity[61bf38b7436065f6]": [
+    190779,
+    190779
+   ],
+   "craft_anything_setup[82aa6db94e967d2]": [
+    189203,
+    189203
+   ],
+   "regex_syntax[9808b6d51e2959cf]": [
+    188413,
+    3147
+   ],
+   "effectcraft_cli[b6446fc3da44871b]": [
+    185633,
+    185633
+   ],
+   "write_fonts[228ab3e9e48f3382]": [
+    185148,
+    185148
+   ],
+   "ttf_parser[2649c35b9e502fbe]": [
+    183961,
+    3587
+   ],
+   "lzma_rs[177e976305edf3e6]": [
+    183239,
+    111282
+   ],
+   "effectcraft_segment[98f1a730643b8194]": [
+    181754,
+    181754
+   ],
+   "figcraft_svg[b5f45d919bcd138]": [
+    180432,
+    180432
+   ],
+   "gridcraft_chart[bca07ea1571a8678]": [
+    180042,
+    180042
+   ],
+   "ratex_layout[dd1f89f79b2e4482]": [
+    178261,
+    178261
+   ],
+   "craft_automation[47e5e38cd0118da]": [
+    177473,
+    50923
+   ],
+   "materialcraft_cli[d535ca6baa072f6e]": [
+    177155,
+    177155
+   ],
+   "effectcraft_text[7c4e5bf481b5f682]": [
+    177035,
+    177035
+   ],
+   "effectcraft_lottie[8a6e766b362015ae]": [
+    175335,
+    175335
+   ],
+   "filmcraft_media[8ed0f87cdb5583e9]": [
+    174352,
+    89350
+   ],
+   "pdf_writer[4523e1d401b6e2f4]": [
+    172296,
+    13635
+   ],
+   "wordcraft_cli[1793cd593e34511d]": [
+    171663,
+    171663
+   ],
+   "designcraft_fonts[4aac108eb8e32df4]": [
+    171061,
+    171061
+   ],
+   "soundcraft_clap_host[552b86620e71ed98]": [
+    170457,
+    170457
+   ],
+   "craft_dwg[69656154cd9352a0]": [
+    168181,
+    262
+   ],
+   "cadcraft_constraints[152a5241e34cd1fd]": [
+    165807,
+    165807
+   ],
+   "deckcraft_pptx[73005cc6d53d2c7e]": [
+    165556,
+    165556
+   ],
+   "craft_html[d1ceee9f13ff2583]": [
+    164078,
+    38068
+   ],
+   "wordcraft_pdf[e218dd7bc902eb7]": [
+    163270,
+    163270
+   ],
+   "craft_prproj[9e37a4f4abfbd0b3]": [
+    162031,
+    0
+   ],
+   "fancy_regex[d548558eb60a8d03]": [
+    161500,
+    161500
+   ],
+   "craft_control[8aaeecb30441f6cd]": [
+    160874,
+    137788
+   ],
+   "fax[d5045743eb33ccf8]": [
+    160764,
+    122682
+   ],
+   "texturecraft_cli[10f54e1819277f50]": [
+    155712,
+    155712
+   ],
+   "figcraft_pathops[a2803b1f3fbd61bf]": [
+    155269,
+    155269
+   ],
+   "vectorcraft_metafile[b4292c1da0773ff1]": [
+    154952,
+    154952
+   ],
+   "vectorcraft_format[3e269b0344146150]": [
+    153453,
+    153453
+   ],
+   "photocraft_vector[d5422f7f3baadb30]": [
+    152848,
+    152848
+   ],
+   "aho_corasick[12162a6fa8903336]": [
+    152463,
+    0
+   ],
+   "craft_mcp_server[6407155697e01364]": [
+    152325,
+    142317
+   ],
+   "crossbeam_deque[438edf3afe2621bc]": [
+    152103,
+    115038
+   ],
+   "lightcraft_codecs[6c894509107c3055]": [
+    149938,
+    149938
+   ],
+   "hayro_jpeg2000[6f96fd8ac4ed0193]": [
+    149438,
+    0
+   ],
+   "effectcraft_expr[f6454c4ba2dde269]": [
+    149290,
+    149290
+   ],
+   "symphonia_format_isomp4[c3215f9fe3ec631]": [
+    148241,
+    0
+   ],
+   "oxc_ast[3c4684bb517697d2]": [
+    147429,
+    147429
+   ],
+   "deckcraft_anim[599e4095eda90399]": [
+    147297,
+    147297
+   ],
+   "designcraft_geom[4c2018a2a8a68402]": [
+    147244,
+    147244
+   ],
+   "lightcraft_raw[1bf7d9ada36909aa]": [
+    147059,
+    147059
+   ],
+   "craft_aep[25b2890eee6fb931]": [
+    146159,
+    146159
+   ],
+   "ureq[dd11e5f239977878]": [
+    146107,
+    31301
+   ],
+   "vectorcraft_cli[e8c1c76502ceeea7]": [
+    145954,
+    145954
+   ],
+   "vectorcraft_geom[949e1866a153357c]": [
+    145462,
+    145462
+   ],
+   "pic_scale[c78835ab9f649a3e]": [
+    145063,
+    0
+   ],
+   "vectorcraft_freehand[d340d0732e96661d]": [
+    144662,
+    144662
+   ],
+   "materialcraft_geom[24ba92f43f39647d]": [
+    143561,
+    143561
+   ],
+   "designcraft_color[ce64f6e02c95d208]": [
+    143363,
+    143363
+   ],
+   "craft_material_graph[f70a7bf93d83a182]": [
+    143184,
+    143184
+   ],
+   "deckcraft_mcp[6603888deecc4e6b]": [
+    142729,
+    142729
+   ],
+   "texturecraft_geom[be2ca320f67167c8]": [
+    142684,
+    142684
+   ],
+   "stencilcraft_layout[5b3d4dab2950b20]": [
+    142103,
+    142103
+   ],
+   "craft_jpeg[c0c5ae4a12fe6d9f]": [
+    141689,
+    4407
+   ],
+   "oxc_ast_visit[b8323ff7bc891304]": [
+    141037,
+    141037
+   ],
+   "v_frame[e0dcb3e9716cbcf9]": [
+    139648,
+    74639
+   ],
+   "lightcraft_cli[556f9b4c45e1ada2]": [
+    138977,
+    138977
+   ],
+   "craft_asr[bdb54f1974dae4fd]": [
+    138383,
+    138383
+   ],
+   "stencilcraft_cli[11e1237e15d85236]": [
+    137993,
+    137993
+   ],
+   "craft_atomic[32fe3f0ee6387224]": [
+    137051,
+    66772
+   ],
+   "vectorcraft_three_d[6afd636c958e486]": [
+    136277,
+    136277
+   ],
+   "soundcraft_automation[f5df61c2efda3e3d]": [
+    135958,
+    135958
+   ],
+   "cadcraft_mcp[b296ff376e01c8fe]": [
+    134710,
+    134710
+   ],
+   "soundcraft_cli[85e3138a232e4d2a]": [
+    134546,
+    134546
+   ],
+   "symphonia_format_mkv[ccc833726988aa1c]": [
+    134419,
+    0
+   ],
+   "read_fonts[c1d59944cd062554]": [
+    132941,
+    12430
+   ],
+   "wordcraft_render[2205b908ba55fbe0]": [
+    132565,
+    132565
+   ],
+   "effectcraft_path[e541b2d4e5dfcbeb]": [
+    131849,
+    131849
+   ],
+   "lightcraft_denoise[340704e1abf619c9]": [
+    131801,
+    131801
+   ],
+   "stencilcraft_generate[ee2f5d9317dc5058]": [
+    131067,
+    131067
+   ],
+   "lightcraft_denoise_core[377a9a405d9f7487]": [
+    131056,
+    131056
+   ],
+   "http[ce04bffb42ba64]": [
+    130736,
+    66292
+   ],
+   "hayro_cmap[4975526d78e7ab1a]": [
+    128565,
+    42139
+   ],
+   "photocraft_color[3d00a1e936ed8ba4]": [
+    127948,
+    127948
+   ],
+   "vectorcraft_brush[95b6f19a126abaaa]": [
+    126504,
+    126504
+   ],
+   "sort_by_key": [
+    126476,
+    110864
+   ],
+   "craft_ui_shell[97f24de039c36e64]": [
+    126131,
+    117101
+   ],
+   "vectorcraft_plugins[3eb16cf11b97800e]": [
+    125605,
+    125605
+   ],
+   "aes[20880a61eff02115]": [
+    125222,
+    91044
+   ],
+   "deckcraft_ppt[a7a5be36f4099e66]": [
+    123678,
+    123678
+   ],
+   "symphonia_core[703ba29db8ff6a33]": [
+    123199,
+    0
+   ],
+   "craft_zip[3ed8744a2dd463e4]": [
+    122905,
+    89474
+   ],
+   "filmcraft_edit[722ab6912f20e6da]": [
+    121280,
+    121280
+   ],
+   "yaxpeax_arm[c45f8db1718647d7]": [
+    121166,
+    121166
+   ],
+   "vectorcraft_scriptcheck[11a01544d2006172]": [
+    119966,
+    119966
+   ],
+   "vectorcraft_metafile[ccbfc014e877cff]": [
+    119334,
+    119334
+   ],
+   "craft_xls[59d24373366547ab]": [
+    118167,
+    796
+   ],
+   "deckcraft_text[348b6787f274695d]": [
+    117978,
+    117978
+   ],
+   "craft_settings[743d2bf058aa33b7]": [
+    117781,
+    97093
+   ],
+   "flo_curves[98c06ff570e01dfa]": [
+    117619,
+    117619
+   ],
+   "ravif[623e22f209ce2cce]": [
+    117167,
+    52650
+   ],
+   "jxl_frame[9517c7618c0e92e0]": [
+    113469,
+    0
+   ],
+   "ring[8611c700da790036]": [
+    113371,
+    1478
+   ],
+   "oxc_semantic[10672078eed65af8]": [
+    112271,
+    112271
+   ],
+   "effectcraft_interchange[7f2ff0983ddc2e68]": [
+    110398,
+    110398
+   ],
+   "gridcraft_mcp[500b37f762645a07]": [
+    110378,
+    110378
+   ],
+   "craft_machine[88569bf5bad78909]": [
+    110253,
+    110253
+   ],
+   "figcraft_plugin[ae63c594eb222a2c]": [
+    108953,
+    108953
+   ],
+   "figcraft_pdf[26dd7195ec72e110]": [
+    108904,
+    108904
+   ],
+   "designcraft_pptx[e7abf55513172565]": [
+    108880,
+    108880
+   ],
+   "hayro_ccitt[24a34fcdffb7774f]": [
+    108598,
+    62543
+   ],
+   "designcraft_epub[d6b0574a7bf55f3a]": [
+    108593,
+    108593
+   ],
+   "wordcraft_formats[540b66f2d5278508]": [
+    107103,
+    107103
+   ],
+   "symphonia_metadata[a7ad83dd67b7856c]": [
+    106045,
+    0
+   ],
+   "vello_common[46d531837e8442f6]": [
+    105800,
+    0
+   ],
+   "gemm_common[926785fe85841119]": [
+    105003,
+    0
+   ],
+   "yaml_rust2[842c2208a85fada9]": [
+    104882,
+    104882
+   ],
+   "craft_lottie[2b8fc7404888f98a]": [
+    104844,
+    104844
+   ],
+   "craft_time[7423ddc3f7776b58]": [
+    104802,
+    92024
+   ],
+   "craft_latex[e1757f3f3d2ff0d9]": [
+    104305,
+    104305
+   ],
+   "gridcraft_pdf[cca3fbd600011063]": [
+    104048,
+    104048
+   ],
+   "postcard[69333b9bec55ea91]": [
+    103784,
+    102126
+   ],
+   "symphonia_format_isomp4[4f2ddf74e729d89b]": [
+    103777,
+    0
+   ],
+   "craft_exr[ef73e57f6d9b363c]": [
+    103015,
+    71199
+   ],
+   "icu_datetime[51c118179dc2dffb]": [
+    102733,
+    102733
+   ],
+   "filmcraft_text[92b7fa90ad20ebd6]": [
+    101148,
+    101148
+   ],
+   "craft_raster3d[a1939219aad2a469]": [
+    100999,
+    100999
+   ],
+   "craft_anything_mcp[2c7d96194a8a5077]": [
+    100949,
+    100949
+   ],
+   "lightcraft_film[dfc1289d2758d06a]": [
+    100924,
+    100924
+   ],
+   "craft_texture[4baf318b2e40d845]": [
+    100809,
+    99044
+   ],
+   "x11rb[da85d9b0ede8d8c]": [
+    100542,
+    73688
+   ],
+   "craft_markdown[dccf0ae47d0b62c1]": [
+    100124,
+    33389
+   ],
+   "secret_service[fbdc4eff5d7bcd]": [
+    99731,
+    99731
+   ],
+   "texturecraft_bake[a367e27ba9ebe3e6]": [
+    99711,
+    99711
+   ],
+   "craft_usd[86f7f51b6e9bc1c4]": [
+    99147,
+    99147
+   ],
+   "curve25519_dalek[d12bb8c8729f7cfb]": [
+    98885,
+    46175
+   ],
+   "filmcraft_gpu[da434faeb47d0b57]": [
+    98702,
+    98702
+   ],
+   "jxl_color[5b0468b99e9a9987]": [
+    97646,
+    8256
+   ],
+   "vello_common[6c2ad393e898eb8b]": [
+    97568,
+    10000
+   ],
+   "gridcraft_formula[8eef25b818732a27]": [
+    97439,
+    97439
+   ],
+   "wgpu[51374ea259e23180]": [
+    97406,
+    59729
+   ],
+   "effectcraft_svg[e322208d09a7f69a]": [
+    97397,
+    97397
+   ],
+   "pxfm[28227efd6bb7c6d6]": [
+    96660,
+    0
+   ],
+   "spin[af1dd2c61f352ee9]": [
+    96210,
+    32015
+   ],
+   "wordcraft_docx[871499d0763ea06d]": [
+    96192,
+    96192
+   ],
+   "gridcraft_core[d9100e7733bfbd85]": [
+    94788,
+    94788
+   ],
+   "craft_plotter[e912115ad1336037]": [
+    93896,
+    54381
+   ],
+   "wordcraft_mcp[f7af1b3ef9caf89a]": [
+    93394,
+    93394
+   ],
+   "num_bigint[284509cd671e25a8]": [
+    92060,
+    25215
+   ],
+   "vectorcraft_format[9d6958744b64fc60]": [
+    90977,
+    90977
+   ],
+   "deckcraft_fonts[71afe8fb8a9ecc23]": [
+    90580,
+    90580
+   ],
+   "zlib_rs[91735ee4d5ca9adc]": [
+    89762,
+    0
+   ],
+   "soundcraft_interchange[398ea3cfe87ce8a7]": [
+    88876,
+    88876
+   ],
+   "lightcraft_meta[d4a75fd8ee955efe]": [
+    88582,
+    88582
+   ],
+   "rsa[c98237770b077688]": [
+    88314,
+    88314
+   ],
+   "sort_by": [
+    87898,
+    80937
+   ],
+   "wordcraft_zotero[28548dadf9f51710]": [
+    87508,
+    87508
+   ],
+   "filmcraft_dng[cb40dda0c54b740e]": [
+    86997,
+    6612
+   ],
+   "effectcraft_color[16c3dd23c273d05b]": [
+    86449,
+    86449
+   ],
+   "x11rb_protocol[6917d027b1404861]": [
+    85661,
+    53276
+   ],
+   "photocraft_geom[c81bfca247d78e5d]": [
+    84129,
+    84129
+   ],
+   "vectorcraft_cut[d76d6a3727e49f97]": [
+    83851,
+    83851
+   ],
+   "symphonia_core[3e819e0d16f6c19b]": [
+    83431,
+    0
+   ],
+   "ash[1c9bb62e7a7b7ec4]": [
+    81096,
+    1053
+   ],
+   "zune_jpegxl[580d12f5d7a19a0e]": [
+    80361,
+    0
+   ],
+   "resvg[fec5542b62874a9e]": [
+    79301,
+    79301
+   ],
+   "effectcraft_model[9ee6ba7080bd3ba9]": [
+    79154,
+    79154
+   ],
+   "effectcraft_psd[f2481943937f8479]": [
+    79117,
+    79117
+   ],
+   "filmcraft_color[aeb930f30c1050bc]": [
+    78817,
+    75774
+   ],
+   "resvg[3490f0dac3472c57]": [
+    78724,
+    685
+   ],
+   "parley[fba9494dfaa30956]": [
+    78401,
+    78401
+   ],
+   "craft_print[d0d1f41f8aeebcf8]": [
+    78381,
+    58037
+   ],
+   "lightcraft_geom[bc5a9092f6bcf0bf]": [
+    78100,
+    78100
+   ],
+   "deckcraft_cli[fde08ad19c81bad4]": [
+    77930,
+    77930
+   ],
+   "jxl_vardct[92d23fb9233fa901]": [
+    77083,
+    0
+   ],
+   "async_task[2de96731fae6fc1b]": [
+    76937,
+    75739
+   ],
+   "photocraft_ops[a91c5a7a61a869f6]": [
+    76262,
+    76262
+   ],
+   "subsetter[7b50066036b91f4e]": [
+    75869,
+    6600
+   ],
+   "boa_gc[982a1704edcf9958]": [
+    75450,
+    75450
+   ],
+   "icu_segmenter[49974791ab79f214]": [
+    75099,
+    59014
+   ],
+   "wasm_encoder[1c266302584a0151]": [
+    74835,
+    0
+   ],
+   "hayro[2f18dbe48f4225c0]": [
+    74740,
+    0
+   ],
+   "symphonia_format_mkv[a9282d994c3fac08]": [
+    74569,
+    0
+   ],
+   "gemm_f64[b5e9e5ae2e0d583b]": [
+    74465,
+    0
+   ],
+   "gemm_f32[f2f2015b75c1068a]": [
+    73114,
+    0
+   ],
+   "craft_offcrypto[37a2bb0d95d1fbc5]": [
+    72734,
+    27214
+   ],
+   "data_encoding[f58e2c2de52a6dbb]": [
+    72419,
+    72419
+   ],
+   "craft_anything_evidence[24e44291784c399a]": [
+    72054,
+    72054
+   ],
+   "craft_heif[525a1a3076f1452b]": [
+    71791,
+    14987
+   ],
+   "stencilcraft_import[18adac6b00225798]": [
+    71600,
+    71600
+   ],
+   "libloading[ad4811f9382944bd]": [
+    71493,
+    19816
+   ],
+   "jiff[7257a405a44d22ef]": [
+    71196,
+    18688
+   ],
+   "wasmi_ir[495aee9db420dfe7]": [
+    70875,
+    0
+   ],
+   "effectcraft_helper_host[b726bc751db04142]": [
+    70798,
+    70798
+   ],
+   "craft_color_ui[a300b8bbc75b6b84]": [
+    70413,
+    49119
+   ],
+   "craft_android_res[a54d063bcea3b2c4]": [
+    69635,
+    69635
+   ],
+   "symphonia_bundle_mp3[1b313b62c0f36b14]": [
+    69506,
+    0
+   ],
+   "craft_dds[96d4ff66059b7469]": [
+    69292,
+    25710
+   ],
+   "object[3d1a7e4cd3f9423d]": [
+    69137,
+    69137
+   ],
+   "quick_xml[487d31dfa6288040]": [
+    69083,
+    69083
+   ],
+   "icu_locale_core[614f96caa92d2c9b]": [
+    68830,
+    28706
+   ],
+   "gemm_f32[3e228ae7826d9420]": [
+    68072,
+    68072
+   ],
+   "stencilcraft_raster[4137b33bb7db46bd]": [
+    68041,
+    68041
+   ],
+   "craft_text[a4b457fc89f7642d]": [
+    67665,
+    35805
+   ],
+   "symphonia_bundle_mp3[2ef21e5a20f8413b]": [
+    67052,
+    0
+   ],
+   "symphonia_codec_aac[ef13838237fcc82e]": [
+    66020,
+    0
+   ],
+   "tungstenite[a2017d58eaa8828d]": [
+    65521,
+    65521
+   ],
+   "gridcraft_numfmt[3b1188a4d67e0b29]": [
+    65511,
+    65511
+   ],
+   "jiff_core[f744b039bf391a33]": [
+    64037,
+    32740
+   ],
+   "i_overlay[d7f4d6d4b21b4d03]": [
+    63760,
+    63760
+   ],
+   "craft_csv[732248d65bf1bab6]": [
+    63363,
+    47075
+   ],
+   "fancy_regex[f362348735d86c0f]": [
+    63002,
+    63002
+   ],
+   "craft_midi[e9e61c0f3bda7d7b]": [
+    62962,
+    37889
+   ],
+   "craft_pcap[47e23f2879df1566]": [
+    62699,
+    5903
+   ],
+   "craft_pbr[b2fefc8e1c599076]": [
+    62464,
+    62464
+   ],
+   "craft_tiff[84cddd1c8ba802aa]": [
+    61862,
+    3220
+   ],
+   "sysinfo[869a9ad121785173]": [
+    61695,
+    61695
+   ],
+   "mikktspace[bbec144b190360dd]": [
+    61182,
+    57206
+   ],
+   "quick_xml[c8c8102791915cd9]": [
+    61043,
+    15693
+   ],
+   "tiny_skia_path[a3e62eb7b659f920]": [
+    60865,
+    2494
+   ],
+   "deckcraft_format[b9c9a8e4c4d70299]": [
+    60566,
+    60566
+   ],
+   "fontique[3a2073436f9052e5]": [
+    60374,
+    20243
+   ],
+   "roxmltree[bcfbe4c0753e7131]": [
+    59444,
+    7702
+   ],
+   "oxc_codegen[8142c44a009220b3]": [
+    59233,
+    59233
+   ],
+   "rustls_rustcrypto[6f1eb53e6a43aa78]": [
+    59039,
+    59039
+   ],
+   "sysinfo[db2420d82a5a5708]": [
+    58881,
+    10679
+   ],
+   "lightcraft_preview[5ea835efa55088df]": [
+    58871,
+    58871
+   ],
+   "lightcraft_fetch[c84714388e3b26a8]": [
+    58769,
+    58769
+   ],
+   "icu_provider[84fbeefe1b84153b]": [
+    58467,
+    54106
+   ],
+   "craft_media_catalog[47a950c0574a6197]": [
+    57910,
+    57910
+   ],
+   "wgpu_types[adedcd1022899721]": [
+    57822,
+    3529
+   ],
+   "lightcraft_scenes[ec0fe4d98c2d29b1]": [
+    57763,
+    57763
+   ],
+   "chardetng[234b94c5b474d74]": [
+    57304,
+    57304
+   ],
+   "photocraft_plugins[5c00559ac72306d2]": [
+    57262,
+    57262
+   ],
+   "symphonia_codec_vorbis[6eafa10dffbe79e9]": [
+    56423,
+    0
+   ],
+   "webpki[25ca63e3677f996c]": [
+    56406,
+    1240
+   ],
+   "oxc_regular_expression[1c1737f4d5394afe]": [
+    56324,
+    56324
+   ],
+   "imbl[f164d0668e0bb256]": [
+    56302,
+    56302
+   ],
+   "filmcraft_frame[d589de3f95bd175f]": [
+    55783,
+    36924
+   ],
+   "photocraft_engine[403367c15cabae44]": [
+    55334,
+    55334
+   ],
+   "weezl[bd24b5ebef8579ac]": [
+    55272,
+    19332
+   ],
+   "loopcraft_dsp[9d224ed512d86f9f]": [
+    55254,
+    55254
+   ],
+   "craft_opc[c6c3545024e225fb]": [
+    54952,
+    3467
+   ],
+   "craft_materialx[8855a446e97d306]": [
+    54951,
+    37945
+   ],
+   "symphonia_codec_aac[71d314ea0ad11980]": [
+    54897,
+    0
+   ],
+   "craft_vectorcraft_format[8edf522ab47418b4]": [
+    54887,
+    41268
+   ],
+   "gemm_f16[47f912cc7b48eb34]": [
+    54880,
+    0
+   ],
+   "ureq_proto[c52b3c0a7c61113d]": [
+    54634,
+    1606
+   ],
+   "designcraft_images[59bd96c5140a71ae]": [
+    54252,
+    54252
+   ],
+   "craft_deckcraft_format[85da3d608328a32]": [
+    54059,
+    54059
+   ],
+   "symphonia_codec_vorbis[6dd199402c0f499b]": [
+    53554,
+    0
+   ],
+   "lightcraft_lensdb[29895887bbf17ca4]": [
+    52802,
+    52802
+   ],
+   "fontconfig_sys[db29a512a8df47f2]": [
+    52672,
+    0
+   ],
+   "figcraft_geom[d499d3a6446f5394]": [
+    52233,
+    52233
+   ],
+   "unicode_segmentation[789f28adaa6cada3]": [
+    52075,
+    23228
+   ],
+   "boa_string[ff74b2c55924bd4b]": [
+    51020,
+    51020
+   ],
+   "symphonia_format_ogg[94f94e7ae7da09a5]": [
+    50819,
+    0
+   ],
+   "crossbeam_epoch[11713621d69e8a54]": [
+    50703,
+    35294
+   ],
+   "num_bigint[8c0fd2b995c021b2]": [
+    50318,
+    0
+   ],
+   "craft_mime[aac433294798ecf2]": [
+    50298,
+    48936
+   ],
+   "texture2ddecoder[b431cf1a3258b3b4]": [
+    49920,
+    49920
+   ],
+   "jxl_coding[2d709ea27bb5e8a2]": [
+    49704,
+    0
+   ],
+   "craft_java_class[554e1b89f25b8289]": [
+    49600,
+    49600
+   ],
+   "gemm_common[d67906295429a10e]": [
+    49445,
+    49445
+   ],
+   "svgtypes[899d716ca9558a04]": [
+    49367,
+    1612
+   ],
+   "der[1bb46791c6ad1fa5]": [
+    48835,
+    38150
+   ],
+   "blake3[ce3dbf449e6782cf]": [
+    48608,
+    464
+   ],
+   "num_bigint_dig[f55483b407840342]": [
+    48261,
+    48261
+   ],
+   "hayro_write[d966297251ff0665]": [
+    48107,
+    0
+   ],
+   "stencilcraft_doc[a2a2f152dfdfbefd]": [
+    47030,
+    47030
+   ],
+   "sha2[b484c1d00bc11e90]": [
+    46622,
+    15160
+   ],
+   "figcraft_layout[3a912c2859f6c342]": [
+    46586,
+    46586
+   ],
+   "tempfile[7b6069475b5bd97d]": [
+    46263,
+    37982
+   ],
+   "icu_collator[cc510c711773ef1c]": [
+    46193,
+    46193
+   ],
+   "symphonia_format_ogg[a77e0153429fe3fb]": [
+    45176,
+    0
+   ],
+   "secret_service[f2acd29b9b05044d]": [
+    44809,
+    44809
+   ],
+   "memchr[2e9ac363c266cfdd]": [
+    44059,
+    10106
+   ],
+   "craft_cfb[b61ad142e5e70071]": [
+    43914,
+    3838
+   ],
+   "winit[32ba4c4de4f4239a]": [
+    43651,
+    43651
+   ],
+   "ordered_stream[3e563349c61cbf85]": [
+    43316,
+    43316
+   ],
+   "toml_parser[61e679966da3d61c]": [
+    43144,
+    0
+   ],
+   "stencilcraft_svg[f758b09fad77cdf4]": [
+    43092,
+    43092
+   ],
+   "gridcraft_sandbox[31923a4b3b763037]": [
+    42853,
+    42853
+   ],
+   "craft_docpath[51161506443229cc]": [
+    42787,
+    16035
+   ],
+   "regex_lite[e20ba0e62ef4ae2]": [
+    42756,
+    935
+   ],
+   "keyring[586fa6db50413369]": [
+    42636,
+    42636
+   ],
+   "url[d63448103045cca0]": [
+    42359,
+    0
+   ],
+   "matrixmultiply[d9cdee01598e3d8]": [
+    42149,
+    0
+   ],
+   "egui_extras[18e70646558d9bc7]": [
+    41933,
+    41933
+   ],
+   "rustix[c20ced8bc659c32c]": [
+    41672,
+    27859
+   ],
+   "glow[f902fe3ec10e4ece]": [
+    41238,
+    0
+   ],
+   "p384[8cc63212615c63d1]": [
+    40796,
+    40796
+   ],
+   "icu_normalizer[286fc98aacb9d037]": [
+    40723,
+    21953
+   ],
+   "craft_figcraft_format[bd6bab181b6f1dde]": [
+    40529,
+    40529
+   ],
+   "symphonia_bundle_flac[938c6c1ec6719b92]": [
+    40509,
+    0
+   ],
+   "craft_mesh_ops[8ffe65ed869f8145]": [
+    40505,
+    40505
+   ],
+   "symphonia_format_riff[7b7956ad3de4ced8]": [
+    40375,
+    0
+   ],
+   "miniz_oxide[15ffdf0a1ef7adc5]": [
+    40262,
+    24872
+   ],
+   "parley_data[c206c24525f47442]": [
+    39920,
+    39920
+   ],
+   "weezl[2a9f29d23ba03f88]": [
+    39634,
+    39634
+   ],
+   "craft_dex[ee4bdf48415a619a]": [
+    39278,
+    39278
+   ],
+   "craft_gpu_device[ebf10e4dc04881c2]": [
+    38837,
+    38837
+   ],
+   "miniz_oxide[5374d00e6f1fcc8a]": [
+    38594,
+    65
+   ],
+   "cfb[1800276c7048f227]": [
+    38415,
+    38415
+   ],
+   "async_broadcast[1dc91e4136d80fc7]": [
+    38232,
+    38232
+   ],
+   "fontdb[3aec2330d7dce5a0]": [
+    37985,
+    37985
+   ],
+   "deckcraft_media[b54c8b9b52b6445b]": [
+    37920,
+    37920
+   ],
+   "craft_document_bundle[922e1e715923699]": [
+    37889,
+    37889
+   ],
+   "async_executor[73de6cfa86e18b89]": [
+    37852,
+    31814
+   ],
+   "gridcraft_math[fecf5a3e4a4dcd3c]": [
+    37745,
+    37745
+   ],
+   "stencilcraft_gcode[cf5cc40fa78cd978]": [
+    37369,
+    37369
+   ],
+   "craft_ui_canvas[423b1a3df3a3bf61]": [
+    36629,
+    0
+   ],
+   "qoi[69eebe182c5dc4bb]": [
+    36602,
+    33308
+   ],
+   "gimli[ad226e94b98d197c]": [
+    36571,
+    0
+   ],
+   "zbus_names[b56f99f71f16df35]": [
+    36493,
+    36493
+   ],
+   "faer_core[9ee04a2f2b06597e]": [
+    36440,
+    36440
+   ],
+   "wordcraft_docbin[47f245146bf9beca]": [
+    36384,
+    36384
+   ],
+   "craft_wasm[261d2a69c6cea622]": [
+    35427,
+    35427
+   ],
+   "symphonia_bundle_flac[831cbd201dcf9195]": [
+    35283,
+    0
+   ],
+   "crossbeam_channel[7498582dab6f05ed]": [
+    34525,
+    0
+   ],
+   "zvariant_utils[707b5e1d6b11f46a]": [
+    34523,
+    34523
+   ],
+   "symphonia_metadata[1a5f6786e5c9d053]": [
+    34436,
+    0
+   ],
+   "craft_window[841eaa9505ce8f84]": [
+    34163,
+    14408
+   ],
+   "vectorcraft_apischema[4ec694750cf6c876]": [
+    33682,
+    33682
+   ],
+   "tar[7577fc4218b52a77]": [
+    33466,
+    0
+   ],
+   "jxl_grid[a6a1b0306d95669b]": [
+    33169,
+    0
+   ],
+   "fontdb[34a7de26087c9dac]": [
+    32867,
+    5330
+   ],
+   "boa_interner[380dfcba980f41a4]": [
+    32555,
+    32555
+   ],
+   "craft_eps[7151d3b884741874]": [
+    32549,
+    24191
+   ],
+   "figcraft_vectordrawable[97fa472911a9640e]": [
+    32462,
+    32462
+   ],
+   "arrayvec[824117849da7a38f]": [
+    32067,
+    11514
+   ],
+   "craft_host[eb53048583d6eb61]": [
+    32048,
+    2156
+   ],
+   "candle_nn[cb74c8120df5770a]": [
+    31722,
+    16662
+   ],
+   "filmcraft_scopes[19576d7db3dc375]": [
+    31706,
+    31706
+   ],
+   "lightcraft_slideshow[5b5c1c8c0b34e9b9]": [
+    31383,
+    31383
+   ],
+   "craft_plist[2695f3dd43ff428d]": [
+    30892,
+    12118
+   ],
+   "peniko[7906a86752d43954]": [
+    30838,
+    2996
+   ],
+   "craft_xcf[965b28ed49099a7b]": [
+    30754,
+    30754
+   ],
+   "sha2[e55cef811e05ca4d]": [
+    30704,
+    0
+   ],
+   "xmp_writer[10925cefe5e92c09]": [
+    30480,
+    0
+   ],
+   "wuff[44e8c408fe6b2d43]": [
+    30297,
+    528
+   ],
+   "craft_sourcemap[adaadd8f0fab1585]": [
+    30234,
+    30234
+   ],
+   "zip[d8ac3e2d68746dc0]": [
+    30229,
+    30229
+   ],
+   "transpose[9018bb5aa8099cfc]": [
+    30180,
+    30180
+   ],
+   "craft_jsonrpc[f8f967dca8276da0]": [
+    29914,
+    26601
+   ],
+   "deckcraft_pdf[6a626285dd1cadb6]": [
+    29846,
+    29846
+   ],
+   "texturecraft_texel[5d9d866869700de9]": [
+    29792,
+    29792
+   ],
+   "craft_pdn[d8a753e2e4b86f6]": [
+    29416,
+    29416
+   ],
+   "lyon_tessellation[3b91bca59a0a7d5f]": [
+    28902,
+    28902
+   ],
+   "event_listener[417cec0e7f80865]": [
+    28819,
+    25800
+   ],
+   "async_io[f7b7cfd0d95d1790]": [
+    28801,
+    17775
+   ],
+   "craft_kiwi[b140d96806c4cdac]": [
+    28609,
+    28609
+   ],
+   "astc_decode[4d9f23f113361039]": [
+    28493,
+    28493
+   ],
+   "codespan_reporting[ee67507b7cf7a2fc]": [
+    28264,
+    0
+   ],
+   "filmcraft_tts[26d6649a26a028cc]": [
+    27979,
+    27979
+   ],
+   "boxcraft_provider[e4c941c9cc374e33]": [
+    27960,
+    27960
+   ],
+   "time[1e14c717828b8dd8]": [
+    27920,
+    27920
+   ],
+   "primeorder[14e07916e6b6aeb8]": [
+    27690,
+    27690
+   ],
+   "rusqlite[62f1f91a3b6b93bf]": [
+    27530,
+    27530
+   ],
+   "craft_ipp[c57cae4f9ab0791f]": [
+    27492,
+    27492
+   ],
+   "cadcraft_color[53c42fe7c52675de]": [
+    27417,
+    27417
+   ],
+   "sort_unstable_by_key": [
+    27208,
+    22738
+   ],
+   "ecdsa[6aca872879560130]": [
+    27076,
+    27076
+   ],
+   "craft_ods[8ce46741607ccb79]": [
+    26999,
+    658
+   ],
+   "half[f71b6bedfc93780e]": [
+    26839,
+    1944
+   ],
+   "deckcraft_geom[8833ae979aa37466]": [
+    26689,
+    26689
+   ],
+   "img_vmdk[9f0f8dbc514d436a]": [
+    26483,
+    26483
+   ],
+   "yoke[b2adf8abb11df7e3]": [
+    26297,
+    19701
+   ],
+   "craft_mcp[36cf988d654a8800]": [
+    26087,
+    5459
+   ],
+   "toml_datetime[86b79cbd442b8eff]": [
+    25636,
+    25636
+   ],
+   "unicode_normalization[21c3371ba10b760d]": [
+    25016,
+    14486
+   ],
+   "libm[d247e9e015fc8299]": [
+    24920,
+    18473
+   ],
+   "craft_tcraft[21be40fb659d804a]": [
+    24893,
+    24893
+   ],
+   "zbus_secret_service_keyring_store[c381f4f3711387f2]": [
+    24878,
+    24878
+   ],
+   "jxl_image[8a5e7d4b51a3e514]": [
+    24832,
+    164
+   ],
+   "stencilcraft_scan[b9e960999ecdcfa0]": [
+    24465,
+    24465
+   ],
+   "color[438c7350550eeed5]": [
+    24341,
+    0
+   ],
+   "cap_primitives[d8c727d43124d6b8]": [
+    24218,
+    3069
+   ],
+   "rustc_demangle[4c392a90883f76]": [
+    23878,
+    23878
+   ],
+   "symphonia_common[a9bd454bab9825d9]": [
+    23707,
+    0
+   ],
+   "jxl_oxide[2a2c055d07fabb2c]": [
+    23548,
+    8365
+   ],
+   "craft_epub[a10a17e095537685]": [
+    23500,
+    23500
+   ],
+   "jxl_bitstream[bbdb05556bcb434a]": [
+    23350,
+    14
+   ],
+   "stencilcraft_tiling[eebdc1ab8c830137]": [
+    23329,
+    23329
+   ],
+   "craft_file_import[1f50adbc85326a3]": [
+    23284,
+    23284
+   ],
+   "craft_pcraft_bundle[8a43a4554f4c17b9]": [
+    23160,
+    22827
+   ],
+   "aes[e3a9f766295aa70e]": [
+    23047,
+    8838
+   ],
+   "craft_designcraft_format[b56f2a1d7408a322]": [
+    22475,
+    22475
+   ],
+   "craft_kra[b52e0968c97207e5]": [
+    22398,
+    22225
+   ],
+   "idna[e7e4cee3f8ab2d7b]": [
+    22055,
+    0
+   ],
+   "qrcodegen[90dbfd8f16f12bb4]": [
+    22026,
+    0
+   ],
+   "imagesize[3759cc73dd6ca909]": [
+    21974,
+    0
+   ],
+   "gpu_allocator[ed2bfc5ffbd1815e]": [
+    21915,
+    317
+   ],
+   "crc32fast[e86d60d00dca219c]": [
+    21814,
+    0
+   ],
+   "wordcraft_geom[9ea8fe7a4205ed60]": [
+    21804,
+    21804
+   ],
+   "designcraft_format[141b154d0ed70f93]": [
+    21467,
+    21467
+   ],
+   "craft_evm[1059037a0da42fae]": [
+    21329,
+    21329
+   ],
+   "futures_lite[7e2fe9bfed9e2a6]": [
+    21225,
+    21194
+   ],
+   "craft_nest[a6b7e90c4391a18b]": [
+    21190,
+    21190
+   ],
+   "unicode_linebreak[c23f0a701b71f990]": [
+    21061,
+    0
+   ],
+   "rustc_demangle[857ba287754b76f8]": [
+    20595,
+    0
+   ],
+   "rsa[17c32194d6c7c71b]": [
+    20370,
+    20370
+   ],
+   "pxfm[7f6a2bd4d37b551e]": [
+    20304,
+    0
+   ],
+   "toml_datetime[4716389240284fec]": [
+    20109,
+    9015
+   ],
+   "bitflags[373180bf49888102]": [
+    19974,
+    3930
+   ],
+   "craft_jsonc[5063ddba8f609e3c]": [
+    19669,
+    19669
+   ],
+   "symphonia_format_caf[2efe0e31a5621981]": [
+    19668,
+    0
+   ],
+   "zmij[c92a8434d3f7e8e8]": [
+    19548,
+    0
+   ],
+   "effectcraft_host[345dcc4c77742380]": [
+    19409,
+    19409
+   ],
+   "wayland_backend[ee6fca870983bd8b]": [
+    19175,
+    19175
+   ],
+   "simplecss[e98776f31461dad7]": [
+    19110,
+    3398
+   ],
+   "craft_jxl[9154cd17d6b086e1]": [
+    19053,
+    19053
+   ],
+   "thin_vec[718a0bf6aa174225]": [
+    18983,
+    18983
+   ],
+   "craft_docpath[34c14cbecb264b99]": [
+    18963,
+    18963
+   ],
+   "effectcraft_plugin[aa0864f2762fb9fc]": [
+    18898,
+    18898
+   ],
+   "imagesize[2a0ab9fda563a499]": [
+    18672,
+    1732
+   ],
+   "craft_font_cff2[4be84f5a13e900b8]": [
+    18433,
+    18433
+   ],
+   "untrusted[7015c9c475e30e7]": [
+    18401,
+    18
+   ],
+   "craft_png[6c198f17421a97f2]": [
+    18368,
+    17992
+   ],
+   "rfc6979[c5d3b5e168a9d060]": [
+    18310,
+    18310
+   ],
+   "primeorder[a5995e16d5a6df8]": [
+    18127,
+    18127
+   ],
+   "craft_pcraft_format[25f3c800dd4d6aee]": [
+    17903,
+    16036
+   ],
+   "craft_platform[d2741e2374f52ba9]": [
+    17765,
+    5293
+   ],
+   "data_url[a6aa4b2a35cbbce6]": [
+    17762,
+    4323
+   ],
+   "symphonia_format_riff[ffd93117424a89a3]": [
+    17699,
+    0
+   ],
+   "vt100[bde4e1b8affb2560]": [
+    17655,
+    17655
+   ],
+   "async_lock[91ff1a96be18ad80]": [
+    17600,
+    16658
+   ],
+   "rustls_pki_types[f142e6ce732da660]": [
+    17226,
+    1949
+   ],
+   "craft_vectordrawable[200f341b3de5362c]": [
+    17208,
+    17208
+   ],
+   "i_key_sort[3aa1f4143102ffe1]": [
+    17199,
+    17199
+   ],
+   "craft_font_metrics[b2add343be75c743]": [
+    17187,
+    17187
+   ],
+   "krilla_svg[fc88d68b9423269f]": [
+    17056,
+    17056
+   ],
+   "ryu[7e1f2b1420019783]": [
+    16933,
+    0
+   ],
+   "craft_fcproj_format[286d3a0ccf8285ce]": [
+    16871,
+    16871
+   ],
+   "icu_calendar[efd24a4941c99e3d]": [
+    16728,
+    16728
+   ],
+   "wasmi_collections[6e4f5c2e4b213052]": [
+    16713,
+    10884
+   ],
+   "digest[6a75cac399b90d3]": [
+    16659,
+    16659
+   ],
+   "craft_naming[a55ddca2e540fd88]": [
+    16633,
+    12750
+   ],
+   "loopcraft_audiofile[fae8e3340c86d4ed]": [
+    16304,
+    16304
+   ],
+   "loopcraft_automation[2f8567df309bccd6]": [
+    16293,
+    16293
+   ],
+   "lightcraft_color[cc9b218a3501b101]": [
+    16283,
+    16283
+   ],
+   "filmcraft_captions[5433e84e0625c2e6]": [
+    16266,
+    16266
+   ],
+   "hmac[893bab2b76552678]": [
+    16251,
+    10242
+   ],
+   "craft_color[a30e72757b7f606a]": [
+    16217,
+    12680
+   ],
+   "symphonia_format_caf[3d894eef813d735f]": [
+    16143,
+    0
+   ],
+   "craft_tar[863340f40f7d26e3]": [
+    16132,
+    6411
+   ],
+   "portable_pty[222f190455bbbe0d]": [
+    16110,
+    16110
+   ],
+   "rstar[7f6df433b1c423c6]": [
+    15936,
+    15936
+   ],
+   "ryu_js[e15e40d3048a1450]": [
+    15904,
+    15904
+   ],
+   "base64ct[c88ac719f501aa70]": [
+    15902,
+    102
+   ],
+   "lightcraft_geocode[7f0af2493eaee1b]": [
+    15746,
+    15746
+   ],
+   "craft_stream_codecs[ab87d2a1c3fcba89]": [
+    15590,
+    12146
+   ],
+   "craft_gainmap[208c245536495c]": [
+    15525,
+    15525
+   ],
+   "elliptic_curve[9de58a3a2bc030a3]": [
+    15250,
+    15250
+   ],
+   "wayland_sys[f45dcd7402a1f310]": [
+    15187,
+    13799
+   ],
+   "concurrent_queue[13d599c3d4bc0696]": [
+    15138,
+    11002
+   ],
+   "craft_pages[1a4710bfa35529ff]": [
+    15085,
+    15085
+   ],
+   "craft_ora[7a8491bdbe13e61d]": [
+    14869,
+    14815
+   ],
+   "craft_score[a728c489ddaeca38]": [
+    14774,
+    14774
+   ],
+   "soundcraft_video[eace4483a7d9a1dc]": [
+    14754,
+    14754
+   ],
+   "craft_sbs[127cce86ad387136]": [
+    14687,
+    14687
+   ],
+   "craft_font_features[989ac3dba23f41a6]": [
+    14425,
+    14425
+   ],
+   "craft_silhouette_studio[6533d15bc4beb9e8]": [
+    14390,
+    14390
+   ],
+   "craft_font_manager[a4b5c2d89a69e4c6]": [
+    14387,
+    14387
+   ],
+   "craft_color_transform[4b46c062c20fbd87]": [
+    14315,
+    6499
+   ],
+   "png[8473f1a59913252]": [
+    14249,
+    14249
+   ],
+   "log[233195237cb9ebfc]": [
+    14238,
+    8659
+   ],
+   "craft_material_source[19595ce029eeed3c]": [
+    14193,
+    14193
+   ],
+   "once_cell[5a100edfeca4f16d]": [
+    14186,
+    6583
+   ],
+   "glam[42fb455a3ef251cc]": [
+    14099,
+    13636
+   ],
+   "imbl_sized_chunks[5d122889ab465c6b]": [
+    14044,
+    14044
+   ],
+   "base64[20a4e2ebb0c23d99]": [
+    14013,
+    8415
+   ],
+   "jxl_jbr[a59784241c604e1e]": [
+    13827,
+    0
+   ],
+   "zbus_names[c68f538810db4368]": [
+    13586,
+    13586
+   ],
+   "async_process[755990f995ef8327]": [
+    13559,
+    13559
+   ],
+   "craft_dpx[7fcad60cdb35c8a9]": [
+    13534,
+    1808
+   ],
+   "ab_glyph_rasterizer[d58b0a7e02ac0178]": [
+    13476,
+    13476
+   ],
+   "craft_crw[7fa33ac8c8d874a9]": [
+    13394,
+    0
+   ],
+   "slh_dsa[e9eaa765dac0c6b4]": [
+    13363,
+    13363
+   ],
+   "zune_inflate[f40cebc089dbf69a]": [
+    13319,
+    0
+   ],
+   "base64[fd4cb06b62a4f23c]": [
+    13115,
+    4850
+   ],
+   "ab_glyph[89520c22a5b4e6fa]": [
+    13000,
+    13000
+   ],
+   "craft_gif[6b0be443a9369f1]": [
+    12853,
+    5320
+   ],
+   "craft_media_source[7ae767dd1d024882]": [
+    12820,
+    12061
+   ],
+   "effectcraft_geom[bcb46c8684cfeb4e]": [
+    12800,
+    12800
+   ],
+   "bzip2_rs[eaa3eeff04c25bb8]": [
+    12760,
+    12760
+   ],
+   "lz4_flex[c9f74aac1717f3cd]": [
+    12472,
+    12182
+   ],
+   "dragonbox_ecma[3a11fd084e221f53]": [
+    12408,
+    12408
+   ],
+   "symphonia_codec_alac[45b4d25fc9db08b5]": [
+    12320,
+    0
+   ],
+   "anyhow[2ce90e4658628057]": [
+    12288,
+    12288
+   ],
+   "regex[61fb661e79a1339a]": [
+    12210,
+    6897
+   ],
+   "spki[1d20f596d01b60dd]": [
+    12146,
+    9041
+   ],
+   "symphonia_codec_alac[907916c873127946]": [
+    12085,
+    0
+   ],
+   "lightcraft_sysmem[b51e55fcc79b6f51]": [
+    12071,
+    12071
+   ],
+   "p256[8bc1bcac3af3a54b]": [
+    12057,
+    12057
+   ],
+   "avif_serialize[63803070e194c705]": [
+    12051,
+    0
+   ],
+   "jxl_threadpool[1ba9b5f0772864ae]": [
+    11995,
+    0
+   ],
+   "bzip2_rs[a37a3992804194c3]": [
+    11960,
+    0
+   ],
+   "thread_local[a823edb138dd45f3]": [
+    11940,
+    0
+   ],
+   "tokio_util[208566f8e309384]": [
+    11935,
+    2941
+   ],
+   "wasmi_core[cb41111b36176097]": [
+    11719,
+    929
+   ],
+   "addr2line[51d24875318f0bd]": [
+    11487,
+    0
+   ],
+   "craft_shx[bdc38b9eed2cb1d]": [
+    11397,
+    11397
+   ],
+   "chacha20[2ce98fce94368aba]": [
+    11232,
+    10676
+   ],
+   "poly1305[2190d539cce96af8]": [
+    11206,
+    11206
+   ],
+   "parking_lot[bcbdb4d32254dfde]": [
+    11049,
+    0
+   ],
+   "uuid[f068bb6696ad9259]": [
+    10930,
+    7322
+   ],
+   "unicode_id_start[8b000930bf5c3d94]": [
+    10632,
+    10632
+   ],
+   "reverse": [
+    10537,
+    8901
+   ],
+   "unicode_width[be48979ce3235be9]": [
+    10440,
+    0
+   ],
+   "unicode_ident[89e6864b86e59bc5]": [
+    10376,
+    0
+   ],
+   "craft_http_url[22875e838c3435f7]": [
+    10284,
+    1905
+   ],
+   "hybrid_array[dc6bf0ac6d305a65]": [
+    10200,
+    10200
+   ],
+   "miniz_oxide[3555c4bc6872c70]": [
+    10184,
+    0
+   ],
+   "wayland_client[2a1659b8512b33f5]": [
+    10148,
+    10148
+   ],
+   "toml_writer[8dd947aa8cc37e6d]": [
+    10148,
+    5922
+   ],
+   "craft_gcode[7aee3049f7d7c369]": [
+    10143,
+    10143
+   ],
+   "symphonia_codec_adpcm[423399d3e3663b8b]": [
+    10126,
+    0
+   ],
+   "siphasher[3bea3ad6d7355e15]": [
+    10019,
+    4190
+   ],
+   "oem_cp[d1355b2f4dea7766]": [
+    10016,
+    0
+   ],
+   "blocking[be235d5ba0dc67e]": [
+    9948,
+    8053
+   ],
+   "craft_tga[3f529b5f314192f5]": [
+    9921,
+    1207
+   ],
+   "semver[d35752f4a46f3e26]": [
+    9824,
+    839
+   ],
+   "stencilcraft_kerf[cddae2036568eaf1]": [
+    9758,
+    9758
+   ],
+   "emath[7332a393209b7f2c]": [
+    9736,
+    764
+   ],
+   "craft_har[2facea9e26687514]": [
+    9651,
+    9651
+   ],
+   "soundcraft_ltc[c0727796c18c46d7]": [
+    9648,
+    9648
+   ],
+   "craft_font_color[273cf5d2684d41ab]": [
+    9414,
+    9414
+   ],
+   "craft_y4m[edf0546fd2924f63]": [
+    9333,
+    2043
+   ],
+   "fixed_decimal[1dc512efe26a648d]": [
+    9322,
+    6009
+   ],
+   "der[f49757187b67146d]": [
+    9313,
+    9313
+   ],
+   "fast_float2[1897d00d1b224e8e]": [
+    9156,
+    9156
+   ],
+   "landlock[db970cfe6b08f4b8]": [
+    9078,
+    5789
+   ],
+   "symphonia_utils_xiph[1996db40a6b1dd0a]": [
+    8923,
+    0
+   ],
+   "craft_sketch[df10e2a6365872da]": [
+    8899,
+    8899
+   ],
+   "safetensors[f415649162d7a98a]": [
+    8878,
+    2073
+   ],
+   "polycool[c81700b4705311f]": [
+    8860,
+    0
+   ],
+   "bytes[105e3d7b61b95212]": [
+    8503,
+    2029
+   ],
+   "stencilcraft_studio[be04ef56a649ca87]": [
+    8407,
+    8407
+   ],
+   "craft_stencilcraft_format[e021d989c6c72700]": [
+    8302,
+    8302
+   ],
+   "parlance[3500ab0712452c9]": [
+    8256,
+    8256
+   ],
+   "pollster[cbb3f5c1c6edfcaa]": [
+    8253,
+    8071
+   ],
+   "rand_chacha[1afc836b912276f7]": [
+    8225,
+    8225
+   ],
+   "oxc_allocator[e311cbf6fd5358c5]": [
+    8202,
+    8202
+   ],
+   "httparse[bc2f327a2a783bd6]": [
+    8193,
+    50
+   ],
+   "symphonia_codec_pcm[58772d886f2bd642]": [
+    8067,
+    0
+   ],
+   "craft_ecproj_format[d2a9c67c2474f9cb]": [
+    7996,
+    1096
+   ],
+   "wayland_protocols[c543d5281d105a90]": [
+    7966,
+    7966
+   ],
+   "craft_mcmat[fdd0cc15c03c0e81]": [
+    7943,
+    7437
+   ],
+   "zerovec[ea49eea07bb00764]": [
+    7871,
+    6819
+   ],
+   "icu_decimal[745348f3e33d0b5e]": [
+    7801,
+    4302
+   ],
+   "winnow[fc13b6baa43fcc2c]": [
+    7706,
+    7357
+   ],
+   "typed_path[2e2a7bda525ebf3e]": [
+    7584,
+    0
+   ],
+   "roots[5ba54864482e0869]": [
+    7496,
+    7496
+   ],
+   "craft_elf[45b5738b5e354b59]": [
+    7468,
+    7468
+   ],
+   "craft_sheet[5fed5f842b54ebcb]": [
+    7441,
+    865
+   ],
+   "i_tree[2e8d37156fe48eb0]": [
+    7418,
+    7418
+   ],
+   "bytemuck[ec833b67469771ec]": [
+    7362,
+    5866
+   ],
+   "craft_hdr[47a364a5d9179cc3]": [
+    7361,
+    0
+   ],
+   "dashmap[8c74403c88595b15]": [
+    7351,
+    7351
+   ],
+   "spirv[1ee49aa5ec137d1c]": [
+    7339,
+    0
+   ],
+   "symphonia_codec_adpcm[4565c44f2d3894eb]": [
+    7208,
+    0
+   ],
+   "tinyvec[16a26a2116d848b0]": [
+    7170,
+    3983
+   ],
+   "ed25519_dalek[c87f124d89d9a45d]": [
+    7076,
+    4358
+   ],
+   "craft_font_instructions[2183ba628b7b7981]": [
+    7055,
+    1290
+   ],
+   "craft_ai_agents[8171d4c1760b59ff]": [
+    7020,
+    0
+   ],
+   "craft_flags[1157e6381b5ab110]": [
+    7012,
+    0
+   ],
+   "futures_concurrency[78ef609da10dc68f]": [
+    6997,
+    6997
+   ],
+   "craft_sf2[f0847da447730f61]": [
+    6951,
+    6951
+   ],
+   "zerotrie[7c0876c25bbca99e]": [
+    6826,
+    1363
+   ],
+   "soundcraft_midi[b9b88d89e7c8ec7b]": [
+    6687,
+    6687
+   ],
+   "futures_util[1302ec60b4e7d938]": [
+    6652,
+    6652
+   ],
+   "hayro_postscript[cb35d551286cd582]": [
+    6642,
+    0
+   ],
+   "slotmap[5216f4140512dba2]": [
+    6576,
+    5484
+   ],
+   "craft_file_formats[ff227f39e5e95c2b]": [
+    6542,
+    308
+   ],
+   "sha1[e7a8395a9c6c0615]": [
+    6428,
+    934
+   ],
+   "craft_webp[c4baae17e9a5afc3]": [
+    6421,
+    6421
+   ],
+   "process_wrap[2b7cb418170928f2]": [
+    6388,
+    6388
+   ],
+   "craft_font_info[2c058e4b8ee66598]": [
+    6238,
+    6238
+   ],
+   "craft_embroidery[4beebe252025582]": [
+    6058,
+    6058
+   ],
+   "craft_pkcs7[f987c7c8855ca53f]": [
+    5919,
+    5919
+   ],
+   "lz4_flex[8dff76484c635b1]": [
+    5821,
+    5821
+   ],
+   "stacker[1032a2a75ac672af]": [
+    5817,
+    5817
+   ],
+   "tracing_core[226cf104cc3f8fd2]": [
+    5794,
+    1788
+   ],
+   "craft_crs[acb0ed349769eeb4]": [
+    5758,
+    5758
+   ],
+   "async_channel[2af8b1fc0398f9ed]": [
+    5721,
+    4254
+   ],
+   "clap_lex[5945f2d0cff658f9]": [
+    5706,
+    3788
+   ],
+   "elliptic_curve[9e69649ec060b112]": [
+    5656,
+    5656
+   ],
+   "stencilcraft_testkit[843033ee27fee077]": [
+    5558,
+    5558
+   ],
+   "oxc_diagnostics[c82d15e9b8497761]": [
+    5540,
+    5540
+   ],
+   "khronos_egl[b289dfe70ae47809]": [
+    5523,
+    0
+   ],
+   "bitvec[5a5fcca2cbc76325]": [
+    5514,
+    5514
+   ],
+   "sha1[8af7c5a82f7b69fd]": [
+    5503,
+    0
+   ],
+   "color_quant[e6db2bcd1cc06c35]": [
+    5499,
+    0
+   ],
+   "p256[a05f86f04008c962]": [
+    5460,
+    5460
+   ],
+   "hashbrown[a18238b95522d87b]": [
+    5368,
+    5368
+   ],
+   "sha1_smol[76042069b02b3af5]": [
+    5345,
+    5345
+   ],
+   "signal_hook_registry[24862202fbfc9a54]": [
+    5329,
+    225
+   ],
+   "seccompiler[73035f69adc955be]": [
+    5316,
+    5316
+   ],
+   "icu_plurals[ab52eb4892a6ef86]": [
+    5278,
+    2763
+   ],
+   "font_types[c9fa77c6cc51d838]": [
+    5228,
+    2899
+   ],
+   "compiler_builtins[7455c7033890915b]": [
+    5212,
+    0
+   ],
+   "ratex_font[b69f26c4385f5072]": [
+    5194,
+    5194
+   ],
+   "ecolor[b77fe6a79db6a0cc]": [
+    5185,
+    2413
+   ],
+   "vectorcraft_quicklook[c75e7f3b9278c54c]": [
+    5174,
+    5174
+   ],
+   "enumflags2[f75731e36168ddf8]": [
+    5106,
+    3336
+   ],
+   "pollster[e64fc25d6fb1cafa]": [
+    5087,
+    4352
+   ],
+   "ratex_types[f68f5181b06fa1bf]": [
+    5084,
+    5084
+   ],
+   "cow_utils[c84c161fa8e55052]": [
+    5079,
+    4868
+   ],
+   "p384[8d78502540363e1e]": [
+    5053,
+    5053
+   ],
+   "filmcraft_geom[381c7290e63c50fd]": [
+    5024,
+    3868
+   ],
+   "craft_audio_dsp[49004c944c29bdea]": [
+    4990,
+    4990
+   ],
+   "hashbrown[458fb629cdba2227]": [
+    4932,
+    0
+   ],
+   "pulp[e923bd7e8c1208f9]": [
+    4907,
+    4907
+   ],
+   "craft_figma_rest[24c5cf8fe6112adb]": [
+    4787,
+    4787
+   ],
+   "craft_font_cmap[42d2117a4aaba716]": [
+    4739,
+    4739
+   ],
+   "pkcs1[e83fbb4e766eb1f3]": [
+    4691,
+    4691
+   ],
+   "craft_pdf[72b12d006803ecdf]": [
+    4671,
+    4671
+   ],
+   "termcolor[f0a0bd7fef304f26]": [
+    4666,
+    4666
+   ],
+   "craft_raster_codecs[f45ac60a5a7c0b08]": [
+    4638,
+    4638
+   ],
+   "dirs_sys[655a78a441fbcda5]": [
+    4623,
+    0
+   ],
+   "rustls_native_certs[c45eb0799944fd02]": [
+    4541,
+    9
+   ],
+   "craft_fonts_build[34c79052d7acce69]": [
+    4396,
+    3823
+   ],
+   "hypher[92d1aeb92af7212]": [
+    4376,
+    4376
+   ],
+   "ecdsa[6f774af9edeca3fc]": [
+    4361,
+    4361
+   ],
+   "md5[e590b6e613319d51]": [
+    4352,
+    0
+   ],
+   "simdutf8[dd43fa6bf3871f23]": [
+    4288,
+    0
+   ],
+   "aes_gcm[484c2ea1d2b11386]": [
+    4194,
+    4194
+   ],
+   "icu_collections[ef2c9e15d7e1186]": [
+    4183,
+    1014
+   ],
+   "primefield[aa7124e715aad8f]": [
+    4170,
+    4170
+   ],
+   "rustls_platform_verifier[5a004d8e4f854f13]": [
+    4160,
+    0
+   ],
+   "unicode_ccc[5a7d92d06c1fa64d]": [
+    4141,
+    0
+   ],
+   "const_oid[8928ff541cc99efd]": [
+    4121,
+    2178
+   ],
+   "craft_codepage[5fa80d1487586a04]": [
+    4069,
+    2535
+   ],
+   "polling[e1cdc30e6343a10a]": [
+    4050,
+    0
+   ],
+   "num_cpus[165e4d69888b7c26]": [
+    3993,
+    0
+   ],
+   "icu_locale_fallback[ccb1ae35d6e70871]": [
+    3916,
+    0
+   ],
+   "symphonia_codec_pcm[5d87c73fa95e34d7]": [
+    3849,
+    0
+   ],
+   "hkdf[7d5409b360f68e4e]": [
+    3847,
+    3847
+   ],
+   "craft_macho[5665f81e25044cd9]": [
+    3822,
+    3822
+   ],
+   "strength_reduce[46c002d1497e6885]": [
+    3668,
+    0
+   ],
+   "filedescriptor[9eae57c34e51985b]": [
+    3632,
+    3632
+   ],
+   "keyring_core[7f22b60a42272f8c]": [
+    3628,
+    3628
+   ],
+   "ratex_lexer[63ef698d4ac9256c]": [
+    3616,
+    3616
+   ],
+   "symphonia[7d1921f4c4b2c530]": [
+    3588,
+    0
+   ],
+   "vst3[1774603675b3b4fc]": [
+    3585,
+    3585
+   ],
+   "hex[b8a1dd2618eddeb9]": [
+    3563,
+    3349
+   ],
+   "iana_time_zone[9de809d6a973e6f1]": [
+    3556,
+    0
+   ],
+   "craft_pe[794a52af87b1436d]": [
+    3545,
+    3545
+   ],
+   "raw_window_handle[133041137e9d6947]": [
+    3541,
+    0
+   ],
+   "signal_hook[4e9347b541f3fe7a]": [
+    3539,
+    3539
+   ],
+   "dyn_stack[6f94d5d18795c66]": [
+    3456,
+    0
+   ],
+   "equator[44b2344f9ad211e4]": [
+    3448,
+    3448
+   ],
+   "polyval[26f0430350773997]": [
+    3442,
+    3442
+   ],
+   "sec1[204d8874fac8fd1a]": [
+    3427,
+    3427
+   ],
+   "float8[4f1c6ad2e6cd9bb]": [
+    3397,
+    381
+   ],
+   "chacha20poly1305[9ee809b7e6575aed]": [
+    3392,
+    3392
+   ],
+   "scoped_tls[caf11e274f6c4a3e]": [
+    3377,
+    2099
+   ],
+   "same_file[57adf5420992f992]": [
+    3347,
+    3073
+   ],
+   "craft_barcode[92a608504e40e91a]": [
+    3347,
+    3347
+   ],
+   "oxc_ecmascript[fe06be914b9dda43]": [
+    3319,
+    3319
+   ],
+   "calendrical_calculations[160b428a9b4c252d]": [
+    3304,
+    3304
+   ],
+   "mio[43e93530e5a7b488]": [
+    3299,
+    0
+   ],
+   "boxcraft_remote[be1223aea40bde89]": [
+    3207,
+    3207
+   ],
+   "parking_lot_core[9bbfae4544fbe648]": [
+    3196,
+    1205
+   ],
+   "wnaf[ea207955b5dc90d9]": [
+    3101,
+    3101
+   ],
+   "zune_core[565a73cd92916ed6]": [
+    3083,
+    287
+   ],
+   "icu_pattern[623ffd239250b152]": [
+    3044,
+    3044
+   ],
+   "accesskit[c44351227c5473f0]": [
+    3001,
+    0
+   ],
+   "icu_provider_blob[4c4751ed08a6806f]": [
+    2827,
+    0
+   ],
+   "directories[1bb1241544b7cf18]": [
+    2825,
+    2825
+   ],
+   "simd_adler32[1a461599336932c]": [
+    2789,
+    0
+   ],
+   "smithay_client_toolkit[a9a5825de3e45683]": [
+    2777,
+    2777
+   ],
+   "sys_locale[132845d0e751df62]": [
+    2756,
+    0
+   ],
+   "anstyle[105d01596096a11a]": [
+    2740,
+    0
+   ],
+   "rustix_linux_procfs[834ea091025f60ef]": [
+    2714,
+    2714
+   ],
+   "stencilcraft_geom[1a246af22fcfc6f6]": [
+    2693,
+    2693
+   ],
+   "bumpalo[7dd28dc1cd89d9ca]": [
+    2648,
+    0
+   ],
+   "pkcs8[889a566961087926]": [
+    2628,
+    2628
+   ],
+   "craft_gzip[6e9285fbfc0b1b1]": [
+    2624,
+    2624
+   ],
+   "xmlwriter[d377faa8121d00c7]": [
+    2603,
+    0
+   ],
+   "hashlink[6907bf1e81999573]": [
+    2581,
+    2581
+   ],
+   "libloading[c85bac0a9b8886ea]": [
+    2577,
+    2577
+   ],
+   "craft_sniff[ee8e70592a777105]": [
+    2558,
+    0
+   ],
+   "pem_rfc7468[4a0146072d936321]": [
+    2506,
+    566
+   ],
+   "archery[2a7d4e4437e018ee]": [
+    2495,
+    2495
+   ],
+   "ndarray[92fb64fc1adee903]": [
+    2430,
+    2262
+   ],
+   "anstream[3924c77dd72b3819]": [
+    2420,
+    1967
+   ],
+   "unicode_vo[a88a179b20814764]": [
+    2371,
+    0
+   ],
+   "hkdf[35efba43aa494d58]": [
+    2369,
+    2369
+   ],
+   "craft_gridcraft_format[72dac8767042be3a]": [
+    2340,
+    2340
+   ],
+   "getrandom[d2386a4fbddadb50]": [
+    2302,
+    31
+   ],
+   "craft_sqlite[e97d9e5ffe0cecb3]": [
+    2297,
+    1477
+   ],
+   "egui_wgpu[4818684a4deb1fd]": [
+    2273,
+    2273
+   ],
+   "getrandom[37f55336cec26109]": [
+    2232,
+    1436
+   ],
+   "strict_num[736eea72b7e688d7]": [
+    2210,
+    1768
+   ],
+   "md5[128976620dfa0ec5]": [
+    2206,
+    2206
+   ],
+   "craft_ssip[ef454f77cfdc0e9b]": [
+    2188,
+    2188
+   ],
+   "naga_types[9f33e5710174823]": [
+    2185,
+    183
+   ],
+   "generic_array[4812202027375654]": [
+    2176,
+    2160
+   ],
+   "soundcraft_model[8c20809d1b837983]": [
+    2148,
+    2148
+   ],
+   "hashlink[55c0576d5a2745ca]": [
+    2134,
+    2134
+   ],
+   "oxc_span[c9bfcbd315fef3de]": [
+    2127,
+    2127
+   ],
+   "craft_develop_model[6a26013a3a7def61]": [
+    2103,
+    2103
+   ],
+   "rustc_hash[325777423d5f4977]": [
+    2095,
+    1702
+   ],
+   "hashbrown[c9e5653027ff22c1]": [
+    2082,
+    2082
+   ],
+   "stringprep[ef2d105c8a0d95fd]": [
+    2033,
+    0
+   ],
+   "craft_penpot[8980c8b25ad17253]": [
+    2025,
+    2025
+   ],
+   "ctrlc[7b5f01afc3c25394]": [
+    2006,
+    2006
+   ],
+   "openssl_probe[782363224fcef89]": [
+    2000,
+    0
+   ],
+   "ordered_channel[7d7daa099164f60f]": [
+    1993,
+    0
+   ],
+   "wat[c92ff75c0db455c6]": [
+    1978,
+    0
+   ],
+   "cbc[ed483b8d55bc7ac3]": [
+    1898,
+    1898
+   ],
+   "stencilcraft_machine[651f4a4f2ee845d6]": [
+    1889,
+    1889
+   ],
+   "num_rational[dc812d11a3f66da]": [
+    1883,
+    1076
+   ],
+   "crypto_bigint[e4e7b2a2cea6d916]": [
+    1873,
+    1873
+   ],
+   "serde_spanned[79c10804fc0643c7]": [
+    1870,
+    1870
+   ],
+   "font_types[3d18fa216926d3f6]": [
+    1859,
+    481
+   ],
+   "itoa[4aa2338624637dbd]": [
+    1855,
+    1123
+   ],
+   "async_signal[8c900eb37d59a46b]": [
+    1842,
+    1842
+   ],
+   "std_detect[43b1a4b88f8845f6]": [
+    1822,
+    0
+   ],
+   "phf[fb1f8098f3fcadbe]": [
+    1822,
+    1822
+   ],
+   "lyon_geom[1945f7842e02b18]": [
+    1779,
+    1779
+   ],
+   "glifo[d5191e40e655675e]": [
+    1770,
+    0
+   ],
+   "soundcraft_au_host[5fc1173883496fc]": [
+    1729,
+    1729
+   ],
+   "jxl_oxide_common[f94433f37834e276]": [
+    1728,
+    0
+   ],
+   "cap_std[1345bf60d51aebe8]": [
+    1671,
+    113
+   ],
+   "lyon_path[50fa8619b8d64c83]": [
+    1664,
+    1664
+   ],
+   "nix[3e4005ba63f425ef]": [
+    1646,
+    1646
+   ],
+   "twox_hash[f4d328cbb78416fb]": [
+    1640,
+    1178
+   ],
+   "vte[1b898c29035f7296]": [
+    1613,
+    1613
+   ],
+   "reflink_copy[15a9db5024312a36]": [
+    1567,
+    1567
+   ],
+   "strsim[1fc3f2e40ee0d1c6]": [
+    1560,
+    0
+   ],
+   "either[e7a1b72876a386f1]": [
+    1532,
+    1532
+   ],
+   "dyn_stack[1a43c61c24ec84cc]": [
+    1520,
+    1520
+   ],
+   "i_shape[644a3ff94842e1b]": [
+    1518,
+    1518
+   ],
+   "arraydeque[1593982074d011a0]": [
+    1512,
+    1512
+   ],
+   "oxc_str[9a895d21987d9676]": [
+    1494,
+    1494
+   ],
+   "lock_api[8a88daa263e9d91d]": [
+    1486,
+    538
+   ],
+   "memory_stats[732a990700c1c9cb]": [
+    1460,
+    1460
+   ],
+   "parking[7bd066b68178c7b5]": [
+    1423,
+    150
+   ],
+   "owned_ttf_parser[4daf0b4f38dce69c]": [
+    1359,
+    1359
+   ],
+   "phf[9f165a08be347deb]": [
+    1332,
+    0
+   ],
+   "cipher[cfd1f418307fd6e8]": [
+    1276,
+    1276
+   ],
+   "piper[964de561ee0b62b1]": [
+    1261,
+    1261
+   ],
+   "const_oid[cf1be7c7a497ad2e]": [
+    1242,
+    1242
+   ],
+   "craft_frame[7a21ad155ee14af4]": [
+    1233,
+    1233
+   ],
+   "slab[a7563dced04c08f8]": [
+    1222,
+    994
+   ],
+   "zcheapstr[8f24c5e8864cb689]": [
+    1220,
+    1220
+   ],
+   "craft_winprint_gdi[cc50c20319b08087]": [
+    1213,
+    1213
+   ],
+   "foldhash[8032fd316fc7f711]": [
+    1111,
+    0
+   ],
+   "lightcraft_cameras[50cde2571c897e29]": [
+    1106,
+    1106
+   ],
+   "nix[d4064a62f8299bf5]": [
+    1058,
+    1016
+   ],
+   "small_btree[c8f252ab5566b86b]": [
+    1053,
+    1053
+   ],
+   "craft_font_os_fontconfig[bf1e2086565de927]": [
+    1040,
+    0
+   ],
+   "phf[ec388416159d9dc8]": [
+    1033,
+    0
+   ],
+   "dynify[3e255916b9f604eb]": [
+    1027,
+    1027
+   ],
+   "bit_vec[f225ae50aef2fba8]": [
+    1022,
+    0
+   ],
+   "foldhash[5cb272c6aad8fa40]": [
+    1005,
+    1005
+   ],
+   "deunicode[885baab5d38383ab]": [
+    1002,
+    1002
+   ],
+   "partition_point": [
+    977,
+    620
+   ],
+   "adler2[9a0d4d1d5104cf2b]": [
+    968,
+    0
+   ],
+   "i_float[ee706af5f40bb58f]": [
+    968,
+    968
+   ],
+   "craft_preview_policy[4f21e54029723694]": [
+    949,
+    949
+   ],
+   "getrandom[6f862d064822676a]": [
+    948,
+    0
+   ],
+   "bit_set[4f1974a4063b68c7]": [
+    946,
+    946
+   ],
+   "core_detect[b184aaef0c5d04b7]": [
+    941,
+    0
+   ],
+   "primal_check[173997f1e4b6fb1d]": [
+    940,
+    0
+   ],
+   "memchr[de10255618ae5aba]": [
+    902,
+    0
+   ],
+   "calloop[aa193ef39f92e13a]": [
+    881,
+    881
+   ],
+   "guillotiere[2fd47d8b9444c537]": [
+    875,
+    0
+   ],
+   "__rustc[2adb0b527080401f]": [
+    874,
+    0
+   ],
+   "raw_cpuid[11ddf5e2fbb5291d]": [
+    842,
+    842
+   ],
+   "ahash[d31a7cb7680ed642]": [
+    802,
+    0
+   ],
+   "dirs[475cba9603bf6eb7]": [
+    797,
+    253
+   ],
+   "litemap[2b56b0690143e520]": [
+    794,
+    0
+   ],
+   "nix[3e3a1b2b1ed8621d]": [
+    790,
+    790
+   ],
+   "wgpu_naga_bridge[ec76ffb052008d9]": [
+    786,
+    0
+   ],
+   "async_fs[db3899f44daef966]": [
+    746,
+    746
+   ],
+   "icu_provider_adapters[d6d85616fb30e89b]": [
+    741,
+    0
+   ],
+   "hmac[8cc9db75b4c24b1]": [
+    737,
+    737
+   ],
+   "oxc_data_structures[6fc9c8867e0ae8e6]": [
+    725,
+    725
+   ],
+   "unicode_properties[4543fb282bca0230]": [
+    717,
+    0
+   ],
+   "pkcs1[ede3cd136a9ce249]": [
+    717,
+    717
+   ],
+   "form_urlencoded[f407766249ae4a0e]": [
+    716,
+    716
+   ],
+   "crc[5afec51a784703fb]": [
+    714,
+    476
+   ],
+   "oxc_syntax[86990f90c6ad1c3f]": [
+    695,
+    695
+   ],
+   "stencilcraft_dispatch[758b317d20b53526]": [
+    694,
+    694
+   ],
+   "writeable[a48344be2cefa136]": [
+    687,
+    687
+   ],
+   "percent_encoding[21fa6cafd77b5ae4]": [
+    684,
+    8
+   ],
+   "select_nth_unstable_by": [
+    663,
+    663
+   ],
+   "memmap2[8910808098d1ffc5]": [
+    646,
+    0
+   ],
+   "fastrand[8da04fe5b49ef9c5]": [
+    636,
+    178
+   ],
+   "caseless[232979fc766e83cb]": [
+    589,
+    589
+   ],
+   "rand[a5622887b154d8ba]": [
+    578,
+    578
+   ],
+   "oneshot[c950ec651c35078d]": [
+    577,
+    577
+   ],
+   "filetime[16283fd333ed5286]": [
+    569,
+    0
+   ],
+   "dpi[3df7374336987299]": [
+    537,
+    537
+   ],
+   "wordcraft_control_key[fabcc2d082ae6940]": [
+    525,
+    525
+   ],
+   "ghash[d73c88f9bc3344f1]": [
+    518,
+    518
+   ],
+   "icu_time[46fff842f62e7b47]": [
+    517,
+    517
+   ],
+   "dirs[a329e15db501791c]": [
+    516,
+    516
+   ],
+   "bit_vec[2666cad1083d6b17]": [
+    512,
+    510
+   ],
+   "raw_cpuid[c235251d71a290e9]": [
+    492,
+    0
+   ],
+   "itertools[c4b57d2c8bd83e48]": [
+    489,
+    489
+   ],
+   "ctutils[19beb91fcec3f410]": [
+    486,
+    486
+   ],
+   "phf_shared[da31f086b296513b]": [
+    467,
+    467
+   ],
+   "x25519_dalek[3bcb54e2222afcb7]": [
+    453,
+    453
+   ],
+   "ed25519[37e70b4b4ad7c131]": [
+    450,
+    318
+   ],
+   "zeroize[c0e3b58c884f71fd]": [
+    448,
+    192
+   ],
+   "phf_shared[f8a08bcae7d539cb]": [
+    439,
+    0
+   ],
+   "alloc_stdlib[b230275b20cafbcc]": [
+    430,
+    430
+   ],
+   "unicode_script[85e5830ba9af2878]": [
+    428,
+    0
+   ],
+   "fs4[5aeb5619f63bbb9b]": [
+    394,
+    394
+   ],
+   "libsqlite3_sys[a64c93a31deba063]": [
+    393,
+    393
+   ],
+   "constant_time_eq[b59a722262f30c0d]": [
+    392,
+    0
+   ],
+   "utf_types[250a6a19d0f20507]": [
+    384,
+    0
+   ],
+   "xdg_home[b31e1d83d20d9e66]": [
+    383,
+    383
+   ],
+   "fixedbitset[4e347d027a9d7e5c]": [
+    365,
+    365
+   ],
+   "rand_core[8f816f0540f3c9fc]": [
+    364,
+    364
+   ],
+   "unicode_bidi_mirroring[592a48d737dd7ca2]": [
+    329,
+    0
+   ],
+   "utf8_iter[45e5236cc505443f]": [
+    311,
+    0
+   ],
+   "sort_unstable_by": [
+    292,
+    292
+   ],
+   "aligned_vec[2b495507c24cbb5e]": [
+    277,
+    173
+   ],
+   "linebender_resource_handle[fae8df442c199f32]": [
+    274,
+    274
+   ],
+   "atomic_waker[2a2b9b43cae7b4e7]": [
+    272,
+    272
+   ],
+   "utf8_zero[1ee4d369719db4cc]": [
+    267,
+    0
+   ],
+   "kvm_ioctls[165bbabc161c728e]": [
+    265,
+    265
+   ],
+   "compact_str[5e48f1b7da9617a6]": [
+    265,
+    265
+   ],
+   "symphonia[74c4770af86bb7a1]": [
+    264,
+    0
+   ],
+   "rand[4770290e9478489d]": [
+    261,
+    0
+   ],
+   "block_buffer[e3e2226b898ad135]": [
+    256,
+    256
+   ],
+   "bit_set[40223182646850e6]": [
+    254,
+    0
+   ],
+   "icu_properties[5d0f05574d7c9cf2]": [
+    239,
+    239
+   ],
+   "tinystr[a7c06ba63ef6da12]": [
+    233,
+    233
+   ],
+   "cpu_time[528d350f2b2e1279]": [
+    183,
+    183
+   ],
+   "craft_tracked[70d81a7892c155f0]": [
+    180,
+    94
+   ],
+   "subtle[53530dc1debbecf]": [
+    177,
+    155
+   ],
+   "signature[aa66b648ea4a6513]": [
+    177,
+    177
+   ],
+   "float_next_after[7886b86265606532]": [
+    162,
+    162
+   ],
+   "stencilcraft_cli[ed9d4bd5bea8cea6]": [
+    158,
+    158
+   ],
+   "vmm_sys_util[d126a3ff667f3f0b]": [
+    156,
+    156
+   ],
+   "gethostname[981e40fe3d97c398]": [
+    145,
+    0
+   ],
+   "imgref[529bddc2e595ca6]": [
+    141,
+    0
+   ],
+   "panic_unwind[82947f1ba1557a5d]": [
+    137,
+    0
+   ],
+   "utf16_iter[96e5affbfe6897cd]": [
+    134,
+    134
+   ],
+   "sec1[b226e8679725a7c6]": [
+    128,
+    128
+   ],
+   "to_vec_in": [
+    125,
+    0
+   ],
+   "craft_gpu[692a74633095bb97]": [
+    121,
+    121
+   ],
+   "craft_font_os_windows[52a39635c8de3052]": [
+    103,
+    0
+   ],
+   "filmcraft_time[87f30a7df3087eb3]": [
+    100,
+    100
+   ],
+   "yaxpeax_arch[9604b729a6efd1cf]": [
+    99,
+    99
+   ],
+   "num_integer[bc3b89bbf057f9e1]": [
+    97,
+    0
+   ],
+   "euclid[ba6061c5c338e323]": [
+    96,
+    96
+   ],
+   "endi[4d58d2fc61a3f35a]": [
+    94,
+    0
+   ],
+   "dlib[6c1a2e18081f0cba]": [
+    91,
+    0
+   ],
+   "object[8b72cb8d984d0f9a]": [
+    78,
+    0
+   ],
+   "write_default": [
+    70,
+    0
+   ],
+   "unicode_general_category[81382215d1e5af03]": [
+    62,
+    0
+   ],
+   "psm[e095a411b7e2de59]": [
+    57,
+    57
+   ],
+   "rand_core[fc077c7e3b02c986]": [
+    55,
+    55
+   ],
+   "inventory[aa4f1ed548a11b7c]": [
+    28,
+    0
+   ],
+   "errno[a79031d0c0c68130]": [
+    24,
+    0
+   ],
+   "inout[d0bdfee3935e1a7]": [
+    21,
+    21
+   ],
+   "crypto_common[9fa44e2ea90cdf55]": [
+    21,
+    21
+   ],
+   "inout[65d1613774febb4d]": [
+    21,
+    21
+   ],
+   "self_cell[a2bf5f57117629e6]": [
+    20,
+    0
+   ],
+   "libc[6bf6df6780859eb6]": [
+    12,
+    12
+   ],
+   "photocraft_cli[e6a9a409620bfce0]": [
+    11,
+    11
+   ],
+   "filmcraft_cli[c479a0282fccf1eb]": [
+    11,
+    11
+   ],
+   "soundcraft_cli[147bb0009d32312e]": [
+    11,
+    11
+   ],
+   "effectcraft_cli[48c94970d1f33c6c]": [
+    11,
+    11
+   ],
+   "cadcraft_cli[b03c223fe04ba1ea]": [
+    11,
+    11
+   ],
+   "figcraft_cli[191835a6ea18c3f9]": [
+    11,
+    11
+   ],
+   "texturecraft_cli[90b26cd29735712e]": [
+    11,
+    11
+   ],
+   "materialcraft_cli[fe2470f0d0c39160]": [
+    11,
+    11
+   ],
+   "loopcraft_cli[657b81a08fd15558]": [
+    11,
+    11
+   ],
+   "craft_anything_cli[d4e500cba815d335]": [
+    11,
+    11
+   ],
+   "colorchoice[e958d8b67206d45f]": [
+    8,
+    8
+   ],
+   "vectorcraft_cli[f7fb4fdd13d27524]": [
+    6,
+    6
+   ],
+   "wordcraft_cli[6d0c61a9714f5c37]": [
+    6,
+    6
+   ],
+   "gridcraft_cli[ea54c07b6ed95ecf]": [
+    6,
+    6
+   ],
+   "lightcraft_cli[ad90155933d9535a]": [
+    6,
+    6
+   ],
+   "craft_indd[5155e82aaf289a9b]": [
+    6,
+    6
+   ],
+   "designcraft_cli[b26a1a081eda7a77]": [
+    6,
+    6
+   ],
+   "deckcraft_cli[b49b7d719b20d7f1]": [
+    6,
+    6
+   ],
+   "boxcraft_cli[803afaecbf6b597b]": [
+    6,
+    6
+   ]
+  }
+ },
+ "та же подстановка": {
+  "объединение, байт": 694687155,
+  "доля суммы": 0.5967,
+  "скольким нужно → [штук, байт]": {
+   "1": [
+    698152,
+    554553683
+   ],
+   "2": [
+    78651,
+    56839662
+   ],
+   "3": [
+    13556,
+    10286627
+   ],
+   "4": [
+    11356,
+    9655411
+   ],
+   "5": [
+    24595,
+    8463902
+   ],
+   "6": [
+    16420,
+    8689309
+   ],
+   "7": [
+    6185,
+    5877726
+   ],
+   "8": [
+    2637,
+    2268356
+   ],
+   "9": [
+    5009,
+    3925850
+   ],
+   "10": [
+    5599,
+    5629699
+   ],
+   "11": [
+    2145,
+    2054048
+   ],
+   "12": [
+    2743,
+    6794683
+   ],
+   "13": [
+    2498,
+    3110904
+   ],
+   "14": [
+    1639,
+    2093928
+   ],
+   "15": [
+    1984,
+    9490197
+   ],
+   "16": [
+    577,
+    660346
+   ],
+   "17": [
+    1128,
+    1294108
+   ],
+   "18": [
+    1306,
+    2998716
+   ]
+  }
+ },
+ "исходная функция": {
+  "объединение, байт": 546050227,
+  "доля суммы": 0.469,
+  "скольким нужно → [штук, байт]": {
+   "1": [
+    420764,
+    359064278
+   ],
+   "2": [
+    40195,
+    53961583
+   ],
+   "3": [
+    8403,
+    7365984
+   ],
+   "4": [
+    6971,
+    7066628
+   ],
+   "5": [
+    20968,
+    7415520
+   ],
+   "6": [
+    12876,
+    6837512
+   ],
+   "7": [
+    3729,
+    3594192
+   ],
+   "8": [
+    1830,
+    2809126
+   ],
+   "9": [
+    4032,
+    4330602
+   ],
+   "10": [
+    2025,
+    4428865
+   ],
+   "11": [
+    1534,
+    2692557
+   ],
+   "12": [
+    1813,
+    6382928
+   ],
+   "13": [
+    1650,
+    7739181
+   ],
+   "14": [
+    1125,
+    5319483
+   ],
+   "15": [
+    1466,
+    10458838
+   ],
+   "16": [
+    472,
+    6828053
+   ],
+   "17": [
+    991,
+    5759328
+   ],
+   "18": [
+    1175,
+    43995569
+   ]
+  }
+ },
+ "пакет": {
+  "объединение, байт": 479294922,
+  "доля суммы": 0.4117,
+  "скольким нужно → [штук, байт]": {
+   "1": [
+    644,
+    282059436
+   ],
+   "2": [
+    121,
+    21849019
+   ],
+   "3": [
+    72,
+    8431269
+   ],
+   "4": [
+    53,
+    7119166
+   ],
+   "5": [
+    40,
+    5751002
+   ],
+   "6": [
+    39,
+    5597809
+   ],
+   "7": [
+    30,
+    4542241
+   ],
+   "8": [
+    21,
+    2660765
+   ],
+   "9": [
+    34,
+    3332350
+   ],
+   "10": [
+    14,
+    2681832
+   ],
+   "11": [
+    10,
+    2113139
+   ],
+   "12": [
+    15,
+    5296144
+   ],
+   "13": [
+    16,
+    2853554
+   ],
+   "14": [
+    14,
+    1441737
+   ],
+   "15": [
+    20,
+    18686338
+   ],
+   "16": [
+    10,
+    2086583
+   ],
+   "17": [
+    22,
+    33638925
+   ],
+   "18": [
+    28,
+    69153613
+   ]
+  }
+ },
+ "без копий под типы": {
+  "сумма по программам, байт": 590052514,
+  "объединение, байт": 346404943,
+  "доля суммы": 0.5871,
+  "скольким нужно → байт": {
+   "1": 282563921,
+   "2": 26523436,
+   "3": 5481969,
+   "4": 4791221,
+   "5": 5024290,
+   "6": 5422622,
+   "7": 1991049,
+   "8": 1237268,
+   "9": 2368933,
+   "10": 1247416,
+   "11": 1173082,
+   "12": 1535363,
+   "13": 1825582,
+   "14": 1367543,
+   "15": 1497057,
+   "16": 346242,
+   "17": 624618,
+   "18": 1383331
+  }
+ },
+ "внутри химеры": {
+  "кусков": 1183584,
+  "байт": 756701536,
+  "исходных функций и данных": 532003,
+  "байт в копиях сверх самой большой": 408720890,
+  "из них с теми же типами": 163231660,
+  "уборка за типами, байт": 51398147,
+  "больше всего места в копиях": [
+   [
+    "<alloc[cdc26ce5ca339f6b]::vec::Vec as alloc[cdc26ce5ca339f6b]::vec::spec_from_iter_nested::SpecFromIterNested>::from_iter",
+    23617,
+    17031818
+   ],
+   [
+    "core[699fcedc7b8198c5]::slice::sort::stable::quicksort::quicksort",
+    3536,
+    8278364
+   ],
+   [
+    "<serde[10b4453ae1152d50]::private::de::content::ContentDeserializer as serde_core[bc644a7c38e1ab70]::de::Deserializer>::deserialize_struct",
+    1439,
+    7993963
+   ],
+   [
+    "<alloc[cdc26ce5ca339f6b]::collections::btree::node::Handle>::insert_recursing",
+    2210,
+    7882272
+   ],
+   [
+    "<&mut serde_json[4ea1b51e3ffb2fd9]::de::Deserializer as serde_core[bc644a7c38e1ab70]::de::Deserializer>::deserialize_struct",
+    1529,
+    7736971
+   ],
+   [
+    "<serde_json[4ea1b51e3ffb2fd9]::map::Map as serde_core[bc644a7c38e1ab70]::de::Deserializer>::deserialize_any",
+    2679,
+    7434160
+   ],
+   [
+    "<alloc[cdc26ce5ca339f6b]::vec::Vec as alloc[cdc26ce5ca339f6b]::vec::spec_from_iter::SpecFromIter>::from_iter",
+    10516,
+    7299168
+   ],
+   [
+    "<serde_json[4ea1b51e3ffb2fd9]::ser::Compound as serde_core[bc644a7c38e1ab70]::ser::SerializeMap>::serialize_entry",
+    15013,
+    7295582
+   ],
+   [
+    "core[699fcedc7b8198c5]::slice::sort::stable::drift::sort",
+    3536,
+    6852930
+   ],
+   [
+    "<hashbrown[9413b98837d8c372]::raw::RawTable>::reserve_rehash",
+    4541,
+    6615472
+   ],
+   [
+    "rayon_core[9d810deb8dda5682]::join::join_context::{closure#0}",
+    5458,
+    6447145
+   ],
+   [
+    "<vectorcraft_engine[c11f6b879b8e2c6]::Session>::edit",
+    611,
+    5578830
+   ],
+   [
+    "<serde[10b4453ae1152d50]::private::de::content::ContentDeserializer as serde_core[bc644a7c38e1ab70]::de::Deserializer>::deserialize_any",
+    1609,
+    5437579
+   ],
+   [
+    "core[699fcedc7b8198c5]::slice::sort::shared::smallsort::small_sort_general_with_scratch",
+    3176,
+    5398253
+   ],
+   [
+    "<serde_json[4ea1b51e3ffb2fd9]::value::ser::SerializeMap as serde_core[bc644a7c38e1ab70]::ser::SerializeStruct>::serialize_field",
+    8324,
+    4904428
+   ],
+   [
+    "<rayon_core[9d810deb8dda5682]::job::StackJob as rayon_core[9d810deb8dda5682]::job::Job>::execute",
+    8676,
+    4496655
+   ],
+   [
+    "serde_json[4ea1b51e3ffb2fd9]::value::de::visit_array",
+    3584,
+    4143171
+   ],
+   [
+    "<alloc[cdc26ce5ca339f6b]::vec::Vec as core[699fcedc7b8198c5]::clone::Clone>::clone",
+    5493,
+    4009194
+   ],
+   [
+    "<photocraft_engine_core[2ac4633d18c95d22]::Session>::edit",
+    390,
+    2922513
+   ],
+   [
+    "<<alloc[cdc26ce5ca339f6b]::collections::btree::node::NodeRef>::drop_tree::DropGuard as core[699fcedc7b8198c5]::ops::drop::Drop>::drop",
+    4022,
+    2705037
+   ],
+   [
+    "<hashbrown[9413b98837d8c372]::map::HashMap>::insert",
+    3640,
+    2127199
+   ],
+   [
+    "<vectorcraft_doc[7852a5b3a2f2efdc]::node::Node as core[699fcedc7b8198c5]::clone::Clone>::clone",
+    75,
+    2063749
+   ],
+   [
+    "<alloc[cdc26ce5ca339f6b]::collections::btree::node::NodeRef>::drop_tree",
+    2724,
+    1839507
+   ],
+   [
+    "gridcraft_engine[32faa9b003b5c1f2]::cmd::edit",
+    196,
+    1714802
+   ],
+   [
+    "<alloc[cdc26ce5ca339f6b]::vec::Vec>::retain",
+    3231,
+    1672762
+   ]
+  ],
+  "по пакетам → [байт, у кого]": {
+   "core[699fcedc7b8198c5]": [
+    94048427,
+    18
+   ],
+   "alloc[cdc26ce5ca339f6b]": [
+    76177194,
+    18
+   ],
+   "serde_json[4ea1b51e3ffb2fd9]": [
+    48644342,
+    18
+   ],
+   "без имени пакета": [
+    33652379,
+    18
+   ],
+   "vectorcraft_engine[c11f6b879b8e2c6]": [
+    27584723,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "serde[10b4453ae1152d50]": [
+    20377129,
+    17
+   ],
+   "craft_ui_contract[a5ca726119b3b06a]": [
+    20085054,
+    17
+   ],
+   "rayon_core[9d810deb8dda5682]": [
+    13821811,
+    17
+   ],
+   "hashbrown[9413b98837d8c372]": [
+    13754832,
+    18
+   ],
+   "photocraft_engine_core[2ac4633d18c95d22]": [
+    13361962,
+    [
+     "photocraft"
+    ]
+   ],
+   "vectorcraft_doc[7852a5b3a2f2efdc]": [
+    12802256,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "std[c48635be1e3e3079]": [
+    11001532,
+    18
+   ],
+   "zune_jpeg[67c9deefa5def505]": [
+    8372674,
+    15
+   ],
+   "lightcraft_ui_egui[77f4dddb4c40071a]": [
+    7422092,
+    [
+     "lightcraft"
+    ]
+   ],
+   "acadrust[c8553f2d70d91509]": [
+    7394713,
+    [
+     "cadcraft",
+     "vectorcraft"
+    ]
+   ],
+   "image[2e59abf2f8e926aa]": [
+    7287736,
+    15
+   ],
+   "figcraft_engine[14978c235bcc68f5]": [
+    7244492,
+    [
+     "figcraft"
+    ]
+   ],
+   "cadcraft_engine[2c06b63d79a492a3]": [
+    6913275,
+    [
+     "cadcraft"
+    ]
+   ],
+   "vectorcraft_engine[c0314eab2084635a]": [
+    6609346,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "lightcraft_engine[4d554a089775632f]": [
+    6538762,
+    [
+     "lightcraft"
+    ]
+   ],
+   "designcraft_engine[396574a09ae3886d]": [
+    5762783,
+    [
+     "designcraft"
+    ]
+   ],
+   "rav1e[38091b4c7fb43999]": [
+    5579742,
+    12
+   ],
+   "exr[55f371d3cdd0b5d5]": [
+    5401186,
+    15
+   ],
+   "craft_anything_engine[714f8a91c9a9e7e0]": [
+    5398368,
+    [
+     "craft-anything"
+    ]
+   ],
+   "tiff[a52af5cfaf5e30df]": [
+    5148096,
+    15
+   ],
+   "effectcraft_ui_egui[8ab6fba6709f4d3d]": [
+    4722675,
+    [
+     "effectcraft"
+    ]
+   ],
+   "effectcraft_engine[63a20dfe0ce17433]": [
+    4700026,
+    [
+     "effectcraft"
+    ]
+   ],
+   "vectorcraft_eps[dd9f74dadc353f87]": [
+    4586129,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "image_webp[ce78ee8fbe855ade]": [
+    4570781,
+    15
+   ],
+   "craft_video[32eee2722ee1346c]": [
+    4542403,
+    15
+   ],
+   "egui[a2d6a6000a7311dc]": [
+    4430785,
+    [
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "filmcraft_engine[b188b269b88e94f]": [
+    4319322,
+    [
+     "filmcraft"
+    ]
+   ],
+   "gridcraft_engine[32faa9b003b5c1f2]": [
+    4273939,
+    [
+     "gridcraft"
+    ]
+   ],
+   "wordcraft_engine[7e717eec147d7155]": [
+    3867303,
+    [
+     "wordcraft"
+    ]
+   ],
+   "vectorcraft_doc[9b06df28238af96a]": [
+    3822266,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "designcraft_doc[eac8a6d6f49792f7]": [
+    3551823,
+    [
+     "designcraft"
+    ]
+   ],
+   "rayon[8dc478796f729232]": [
+    3410247,
+    16
+   ],
+   "zip[4535697a7547deab]": [
+    3331869,
+    15
+   ],
+   "vectorcraft_effects[d1a564e7c9deb430]": [
+    3301209,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "vectorcraft_tools[d96d7483d086290]": [
+    3071940,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "figcraft_doc[73071643a656a267]": [
+    2902226,
+    [
+     "figcraft"
+    ]
+   ],
+   "wordcraft_doc[bcc1463ce139befe]": [
+    2860041,
+    [
+     "wordcraft"
+    ]
+   ],
+   "photocraft_compose[5a462f9999f7b2ea]": [
+    2770072,
+    [
+     "photocraft"
+    ]
+   ],
+   "figcraft_format[15f6eb858e27e718]": [
+    2705255,
+    [
+     "figcraft"
+    ]
+   ],
+   "photocraft_algo[9abc68099224cd78]": [
+    2686402,
+    [
+     "photocraft"
+    ]
+   ],
+   "soundcraft_engine[a231dbf389b23914]": [
+    2666810,
+    [
+     "soundcraft"
+    ]
+   ],
+   "vectorcraft_js[2321e8cebf28da1d]": [
+    2626743,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "effectcraft_effects[2f2aebd9c836a373]": [
+    2540247,
+    [
+     "effectcraft"
+    ]
+   ],
+   "craft_ui_widgets[9ec4149ec656e7f9]": [
+    2531493,
+    17
+   ],
+   "deckcraft_engine[845f33dc19e9d3ed]": [
+    2524870,
+    [
+     "deckcraft"
+    ]
+   ],
+   "boa_engine[1b203df23abcfe35]": [
+    2506245,
+    [
+     "effectcraft"
+    ]
+   ],
+   "jixel[5c1490e64746ca35]": [
+    2311242,
+    [
+     "lightcraft"
+    ]
+   ],
+   "vectorcraft_pdf[3b7bae3292039cd8]": [
+    2066326,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "texturecraft_engine[21cabba90229aedd]": [
+    1961338,
+    [
+     "texturecraft"
+    ]
+   ],
+   "hayro_syntax[60afbc57c8058878]": [
+    1881019,
+    9
+   ],
+   "cadcraft_io[bab73cb89ef6495c]": [
+    1872888,
+    [
+     "cadcraft"
+    ]
+   ],
+   "boa_parser[7aa9b4eb222b8f28]": [
+    1714990,
+    [
+     "effectcraft"
+    ]
+   ],
+   "candle_core[3c33f493848d500]": [
+    1709425,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "craft_image_codecs[ce5e2af7f2f30af5]": [
+    1699654,
+    13
+   ],
+   "craft_anything_ai[9bbad9a434b122ba]": [
+    1695728,
+    [
+     "craft-anything"
+    ]
+   ],
+   "photocraft_io[477c89eb99ffbe3d]": [
+    1666724,
+    [
+     "photocraft"
+    ]
+   ],
+   "read_fonts[2bfe5c8598d7cbd]": [
+    1660324,
+    10
+   ],
+   "vectorcraft_render[1aeb2c5bf88315]": [
+    1642186,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "craft_wordmodel[db22ebdcf0692256]": [
+    1614740,
+    [
+     "designcraft",
+     "filmcraft",
+     "wordcraft"
+    ]
+   ],
+   "loopcraft_engine[4d7bc561dade16ff]": [
+    1612079,
+    [
+     "loopcraft"
+    ]
+   ],
+   "vectorcraft_svg[e348aab1bdcd1e6]": [
+    1607441,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "hayro_interpret[4e0524a504ce981a]": [
+    1600060,
+    5
+   ],
+   "photocraft_raster[589d4605c9bbef6b]": [
+    1582810,
+    [
+     "photocraft"
+    ]
+   ],
+   "cadcraft_doc[5eae0cc8ed65469a]": [
+    1506706,
+    [
+     "cadcraft"
+    ]
+   ],
+   "rustfft[96402d42f12478a]": [
+    1434005,
+    [
+     "photocraft",
+     "soundcraft"
+    ]
+   ],
+   "skrifa[e7249b228d809bf9]": [
+    1411522,
+    10
+   ],
+   "photocraft_doc[dbff0e0882baeed]": [
+    1405756,
+    [
+     "photocraft"
+    ]
+   ],
+   "serde_path_to_error[7b7b2ff183bb2c4f]": [
+    1382699,
+    [
+     "craft-anything"
+    ]
+   ],
+   "craft_docx[86a756ebdc550cff]": [
+    1361704,
+    [
+     "designcraft",
+     "filmcraft",
+     "wordcraft"
+    ]
+   ],
+   "craft_anything_formats[1f30a1a02f06d0e5]": [
+    1355107,
+    [
+     "craft-anything"
+    ]
+   ],
+   "linesweeper[7464df40d8af1473]": [
+    1326079,
+    8
+   ],
+   "naga[e52513c3470fe0a3]": [
+    1280394,
+    6
+   ],
+   "vectorcraft_text[aa33aeac37b91425]": [
+    1249659,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "materialcraft_engine[92dad6282835342]": [
+    1223565,
+    [
+     "materialcraft"
+    ]
+   ],
+   "craft_audio[866867d4f4b3c77]": [
+    1196419,
+    6
+   ],
+   "craft_behavior[a2f7333c9138995a]": [
+    1179295,
+    [
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "deckcraft_model[642413ed194f7c90]": [
+    1177234,
+    [
+     "deckcraft"
+    ]
+   ],
+   "indd[97df234c34bed695]": [
+    1158491,
+    [
+     "designcraft"
+    ]
+   ],
+   "zopfli[7068ede57bc99858]": [
+    1101561,
+    13
+   ],
+   "vectorcraft_tools[8c9dc41e265d152f]": [
+    1098012,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "craft_media[73f325de070abe20]": [
+    1078363,
+    7
+   ],
+   "filmcraft_project[20727c1612da5b84]": [
+    1077909,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "vectorcraft_color[e620f3a156f46a39]": [
+    1075383,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "rmcp[cee78f1a37d1c9d0]": [
+    1072098,
+    4
+   ],
+   "craft_odf[12772a681c8fae38]": [
+    1068851,
+    [
+     "designcraft",
+     "gridcraft",
+     "wordcraft"
+    ]
+   ],
+   "wordcraft_layout[f94bf2eb24067c69]": [
+    1057753,
+    [
+     "wordcraft"
+    ]
+   ],
+   "materialcraft_nodes[470b0c8e00c4dc02]": [
+    1057109,
+    [
+     "materialcraft"
+    ]
+   ],
+   "smallvec[91807ce7d925bd81]": [
+    1054038,
+    17
+   ],
+   "stencilcraft_engine[52425ecbdd5655fa]": [
+    1044610,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "gridcraft_xlsx[ca9a9c2aeb674181]": [
+    1035906,
+    [
+     "gridcraft"
+    ]
+   ],
+   "craft_pathops[5cfd4f7cc1303d25]": [
+    1017689,
+    5
+   ],
+   "effectcraft_gpu[73ef54a07e2ae67b]": [
+    1001459,
+    [
+     "effectcraft"
+    ]
+   ],
+   "craft_anything_analysis[bb6c11fdfde4b69f]": [
+    976524,
+    [
+     "craft-anything"
+    ]
+   ],
+   "filmcraft_render[41db15e40b407b17]": [
+    968935,
+    [
+     "filmcraft"
+    ]
+   ],
+   "lightcraft_catalog[c89bdd4ef2e29c2]": [
+    964437,
+    [
+     "lightcraft"
+    ]
+   ],
+   "effectcraft_project[c5ad38c8621ce08c]": [
+    956523,
+    [
+     "effectcraft"
+    ]
+   ],
+   "brotli[b7cbe18e0c18a819]": [
+    936815,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "vectorcraft_eps[15261d17c6fd0121]": [
+    931454,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "texturecraft_render[3e89e7268b30074a]": [
+    913306,
+    [
+     "texturecraft"
+    ]
+   ],
+   "figcraft_collab[2e1c4d471adcf6e3]": [
+    897336,
+    [
+     "figcraft"
+    ]
+   ],
+   "effectcraft_render[79924ab1badd6407]": [
+    890160,
+    [
+     "effectcraft"
+    ]
+   ],
+   "png[a5dfc3920d05f7bb]": [
+    880138,
+    16
+   ],
+   "craft_drawingml[9d3fa3e67c5f7b6f]": [
+    878857,
+    4
+   ],
+   "skrifa[5e9d8bc54db31beb]": [
+    875732,
+    11
+   ],
+   "clap_builder[c3ad78e5bd5cad7c]": [
+    871317,
+    12
+   ],
+   "read_fonts[9c3bbc7849a1fc6e]": [
+    865115,
+    12
+   ],
+   "vectorcraft_effects[1ee5fa80e88edae5]": [
+    845219,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "craft_ui_panels[6c6574db7fb7c473]": [
+    839550,
+    17
+   ],
+   "wasmparser[5c3e049b91b692da]": [
+    808119,
+    [
+     "craft-anything"
+    ]
+   ],
+   "designcraft_compose[dd1e72db1e4fc91f]": [
+    805527,
+    [
+     "designcraft"
+    ]
+   ],
+   "wasmi[6093cfe2a73f9a82]": [
+    789652,
+    5
+   ],
+   "photocraft_engine_paint[240bf548f9fe7dfd]": [
+    788221,
+    [
+     "photocraft"
+    ]
+   ],
+   "lightcraft_pipeline[cce11d4e72d2fabf]": [
+    787101,
+    [
+     "lightcraft"
+    ]
+   ],
+   "wgpu_core[277a0aad16aa903d]": [
+    786599,
+    6
+   ],
+   "craft_raw[15e2e01968360064]": [
+    773899,
+    7
+   ],
+   "vectorcraft_pdf[88d897df36662b22]": [
+    766989,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "craft_ui_patterns[17584c2dfd931d74]": [
+    754781,
+    17
+   ],
+   "designcraft_idml[c5a88a2076fb74eb]": [
+    749304,
+    [
+     "designcraft"
+    ]
+   ],
+   "effectcraft_aep[37256e163ecfc239]": [
+    744220,
+    [
+     "effectcraft"
+    ]
+   ],
+   "zvariant[59b9a5be86e22806]": [
+    735440,
+    [
+     "craft-anything"
+    ]
+   ],
+   "photocraft_text[c435e90b7639a86c]": [
+    729464,
+    [
+     "photocraft"
+    ]
+   ],
+   "krilla[33800eaed8691c37]": [
+    727994,
+    7
+   ],
+   "boxcraft_cli[4e942aac303d41b0]": [
+    727367,
+    [
+     "boxcraft"
+    ]
+   ],
+   "tokio[5b81748e7f20517]": [
+    727112,
+    4
+   ],
+   "fearless_simd[7ace0f5a562e9fdb]": [
+    715447,
+    14
+   ],
+   "craft_proof[2e7fc2ccc68f9df2]": [
+    709259,
+    4
+   ],
+   "vectorcraft_trace[e643a4c158e0ca91]": [
+    709214,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "kurbo[9f498ccf15978073]": [
+    693894,
+    11
+   ],
+   "boa_ast[fab6dc32c1336a04]": [
+    682455,
+    [
+     "effectcraft"
+    ]
+   ],
+   "schemars[46527e7212353c62]": [
+    678965,
+    5
+   ],
+   "zbus[80671ce516e8e4b]": [
+    675601,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "zbus[2779685638010c66]": [
+    658120,
+    [
+     "craft-anything"
+    ]
+   ],
+   "texturecraft_formats[f9cc00b68ce63c4b]": [
+    641551,
+    [
+     "texturecraft"
+    ]
+   ],
+   "photocraft_automation[5184a476d5c0e3da]": [
+    640478,
+    [
+     "photocraft"
+    ]
+   ],
+   "texturecraft_core[303dcd4ebf54cf2d]": [
+    638401,
+    [
+     "texturecraft"
+    ]
+   ],
+   "lightcraft_develop[4c7973986de70f6]": [
+    633074,
+    [
+     "lightcraft"
+    ]
+   ],
+   "vectorcraft_plugins[326d50c21d9617b5]": [
+    624501,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "av_scenechange[d147a5dd426443f7]": [
+    607985,
+    12
+   ],
+   "craft_psd[7b3e2c92dd07bf6a]": [
+    600305,
+    8
+   ],
+   "texturecraft_compose[71c6c216d5a04019]": [
+    580177,
+    [
+     "texturecraft"
+    ]
+   ],
+   "photocraft_paint[18a82540c439d82a]": [
+    579059,
+    [
+     "photocraft"
+    ]
+   ],
+   "gridcraft_model[bd0a6e8a64bb48bd]": [
+    577562,
+    [
+     "gridcraft"
+    ]
+   ],
+   "craft_ps[c37610354343c502]": [
+    575415,
+    4
+   ],
+   "boxcraft_io[411f48024cd89a26]": [
+    569381,
+    [
+     "boxcraft"
+    ]
+   ],
+   "craft_metafile[2aef180af7fb3dd1]": [
+    565525,
+    4
+   ],
+   "rustls[c045d4fe7b867327]": [
+    562010,
+    9
+   ],
+   "gridcraft_functions[c22d82eb496d1094]": [
+    556157,
+    [
+     "gridcraft"
+    ]
+   ],
+   "harfrust[7db4a3d107baca73]": [
+    554845,
+    [
+     "cadcraft",
+     "lightcraft"
+    ]
+   ],
+   "toml[85d5f8465ba18fdf]": [
+    552495,
+    [
+     "craft-anything"
+    ]
+   ],
+   "wordcraft_validate[f86c75411b051ef3]": [
+    545112,
+    [
+     "wordcraft"
+    ]
+   ],
+   "effectcraft_media[9f5f34a336d95bc4]": [
+    541737,
+    [
+     "effectcraft"
+    ]
+   ],
+   "vectorcraft_three_d[a13fb3099f506a47]": [
+    540345,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "craft_develop[30414f4fab9a30ac]": [
+    539378,
+    [
+     "figcraft",
+     "lightcraft",
+     "photocraft"
+    ]
+   ],
+   "vectorcraft_color[974413f6f4337aa6]": [
+    537940,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "effectcraft_track[359518f49b5cdb19]": [
+    527115,
+    [
+     "effectcraft"
+    ]
+   ],
+   "harfrust[399afdb00d0d0211]": [
+    520945,
+    [
+     "wordcraft"
+    ]
+   ],
+   "vectorcraft_svg[e442159025aacda9]": [
+    498376,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "flate2[654e91e7b44bc36f]": [
+    497020,
+    17
+   ],
+   "vectorcraft_render[859ac22c6fe405c5]": [
+    495732,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "designcraft_pdf[645abec7e56a7eb8]": [
+    494152,
+    [
+     "designcraft"
+    ]
+   ],
+   "zvariant[383ead21295564f7]": [
+    490653,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "materialcraft_eval[4879da238ff1816e]": [
+    489403,
+    [
+     "materialcraft"
+    ]
+   ],
+   "harfrust[33fe04fe08eb37bc]": [
+    484794,
+    6
+   ],
+   "serde_core[bc644a7c38e1ab70]": [
+    480643,
+    18
+   ],
+   "craft_pdf[723d0e4dc60c1d31]": [
+    479015,
+    11
+   ],
+   "effectcraft_keyframe[1dba94e9c869be46]": [
+    477945,
+    [
+     "effectcraft"
+    ]
+   ],
+   "cadcraft_render[3ab43c26d49fa7cb]": [
+    468747,
+    [
+     "cadcraft"
+    ]
+   ],
+   "skrifa[ad36c866e4b5e9b4]": [
+    463903,
+    7
+   ],
+   "materialcraft_formats[8485a49efdb8e1d8]": [
+    462448,
+    [
+     "materialcraft"
+    ]
+   ],
+   "craft_font_store[96688c9e59e61047]": [
+    457409,
+    4
+   ],
+   "craft_anything_engines[8a00b2ecaa26cf86]": [
+    456467,
+    [
+     "craft-anything"
+    ]
+   ],
+   "ratex_parser[f718f9d0f26ecdc6]": [
+    450733,
+    [
+     "gridcraft"
+    ]
+   ],
+   "boxcraft_host[9ef87a5a1650f574]": [
+    446018,
+    [
+     "boxcraft"
+    ]
+   ],
+   "read_fonts[ee0e15f5c1fa9b4b]": [
+    441038,
+    [
+     "cadcraft",
+     "lightcraft"
+    ]
+   ],
+   "craft_dxf[57408895fdb8c7cc]": [
+    439951,
+    [
+     "cadcraft",
+     "stencilcraft",
+     "vectorcraft"
+    ]
+   ],
+   "craft_xlsx[bcaf3661fb544895]": [
+    435979,
+    [
+     "designcraft",
+     "gridcraft",
+     "wordcraft"
+    ]
+   ],
+   "craft_skrifa[4f26bc433e2234cd]": [
+    434784,
+    4
+   ],
+   "craft_mesh[6c15589bbb3b2771]": [
+    434744,
+    4
+   ],
+   "wasmparser[5b85c91f389531eb]": [
+    433813,
+    5
+   ],
+   "vectorcraft_text[f79c5d68a5616314]": [
+    433634,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "wast[8fa235537d89e44a]": [
+    432466,
+    5
+   ],
+   "craft_cms[2017b9f62c4a5a6c]": [
+    429582,
+    8
+   ],
+   "vectorcraft_cad[af610023ec3dc8f3]": [
+    428240,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "craft_pptx[ccca02f6efb324a0]": [
+    425557,
+    [
+     "deckcraft",
+     "designcraft"
+    ]
+   ],
+   "craft_timeline[612b2ecfb6dc70f3]": [
+    423293,
+    [
+     "effectcraft",
+     "filmcraft",
+     "soundcraft"
+    ]
+   ],
+   "dds[feed7a1c0218d5c2]": [
+    422981,
+    [
+     "materialcraft"
+    ]
+   ],
+   "deckcraft_render[b71a7e09e291331f]": [
+    422470,
+    [
+     "deckcraft"
+    ]
+   ],
+   "regex_automata[ecd194ac771bab83]": [
+    421905,
+    6
+   ],
+   "effectcraft_export[e58aff1962fc1f08]": [
+    411334,
+    [
+     "effectcraft"
+    ]
+   ],
+   "photocraft_engine_vector[8d3e41d18e2f5baf]": [
+    407586,
+    [
+     "photocraft"
+    ]
+   ],
+   "wgpu_hal[3140fbb6557672c0]": [
+    406560,
+    6
+   ],
+   "harfrust[dae6d55d6d27547d]": [
+    403705,
+    11
+   ],
+   "vello_cpu[c95aa6866c512257]": [
+    403455,
+    7
+   ],
+   "effectcraft_sam2[f81c108b2bf38f09]": [
+    402447,
+    [
+     "effectcraft"
+    ]
+   ],
+   "craft_anything_disasm[6fa2b5604eb53481]": [
+    399199,
+    [
+     "craft-anything"
+    ]
+   ],
+   "filmcraft_audio_dsp[e0f1965964ee479a]": [
+    397269,
+    [
+     "filmcraft"
+    ]
+   ],
+   "brotli_decompressor[1714778bf44fb395]": [
+    393570,
+    8
+   ],
+   "craft_fig[6959fad2e91cdac3]": [
+    391425,
+    [
+     "figcraft"
+    ]
+   ],
+   "boxcraft_engine[606e8ca5c5caa216]": [
+    390336,
+    [
+     "boxcraft"
+    ]
+   ],
+   "soundcraft_dsp[23bd96ac6cb0ddbc]": [
+    389928,
+    [
+     "soundcraft"
+    ]
+   ],
+   "read_fonts[c8072796b7bc658]": [
+    388247,
+    [
+     "vectorcraft",
+     "wordcraft"
+    ]
+   ],
+   "vectorcraft_mcp[95b86d89a8d3d9eb]": [
+    385894,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "jxl_render[ba5d1110e06fb720]": [
+    382050,
+    4
+   ],
+   "designcraft_tools[96848667cb941fdb]": [
+    381032,
+    [
+     "designcraft"
+    ]
+   ],
+   "moxcms[fbb6589504287e81]": [
+    379299,
+    14
+   ],
+   "write_fonts[52995fc3708c1d2d]": [
+    377278,
+    7
+   ],
+   "jpeg_encoder[4260f8a5371a6cf2]": [
+    373585,
+    [
+     "stencilcraft",
+     "vectorcraft"
+    ]
+   ],
+   "filmcraft_codecs[4feb785a53ddd302]": [
+    373085,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "jxl_modular[7b337d1c2babc552]": [
+    371643,
+    4
+   ],
+   "read_fonts[259d80c948c1307e]": [
+    365875,
+    7
+   ],
+   "craft_prepress[ddddb28a1ba23f59]": [
+    362277,
+    [
+     "designcraft"
+    ]
+   ],
+   "designcraft_render[5caddfee04e6ebab]": [
+    361333,
+    [
+     "designcraft"
+    ]
+   ],
+   "craft_svg[2c9f40045ad229f1]": [
+    359806,
+    9
+   ],
+   "oxc_parser[e3c088853be1d027]": [
+    357580,
+    [
+     "craft-anything"
+    ]
+   ],
+   "figcraft_render[5a1c31edac794ccf]": [
+    353521,
+    [
+     "figcraft"
+    ]
+   ],
+   "usvg[1b4969ef4a42ebab]": [
+    352198,
+    8
+   ],
+   "lightcraft_raster[9abca4298d69e8f0]": [
+    350535,
+    [
+     "lightcraft"
+    ]
+   ],
+   "bitstream_io[ef0b632050d93521]": [
+    350131,
+    12
+   ],
+   "loopcraft_audio[8cb3f707478941b9]": [
+    349345,
+    [
+     "loopcraft"
+    ]
+   ],
+   "figcraft_cli[afed5fac5822d39c]": [
+    349303,
+    [
+     "figcraft"
+    ]
+   ],
+   "vectorcraft_brush[e184ebbe9ba5bce8]": [
+    344768,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "lightcraft_gpu[c4cdc395c6aa38f0]": [
+    341234,
+    [
+     "lightcraft"
+    ]
+   ],
+   "filmcraft_automation[5d16e6e8bac8c0a5]": [
+    338101,
+    [
+     "filmcraft"
+    ]
+   ],
+   "craft_idml[8b7b97e8502944e5]": [
+    335640,
+    [
+     "designcraft",
+     "photocraft",
+     "stencilcraft"
+    ]
+   ],
+   "filmcraft_export[2331cfef486f1a41]": [
+    334862,
+    [
+     "filmcraft"
+    ]
+   ],
+   "filmcraft_platform[2443fdf2b6a47069]": [
+    330844,
+    [
+     "filmcraft"
+    ]
+   ],
+   "craft_geom[ea645744fb3033a]": [
+    329996,
+    5
+   ],
+   "vectorcraft_trace[d9533de0693e0809]": [
+    329869,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "photocraft_gpu[45e6fd066c18e908]": [
+    328418,
+    [
+     "photocraft"
+    ]
+   ],
+   "cadcraft_geom[3e8ad16de0d8a0e6]": [
+    325209,
+    [
+     "cadcraft"
+    ]
+   ],
+   "texturecraft_automation[693aac7a189e0c17]": [
+    324670,
+    [
+     "texturecraft"
+    ]
+   ],
+   "craft_flow[c4f2016c3edb042c]": [
+    318461,
+    [
+     "designcraft",
+     "wordcraft"
+    ]
+   ],
+   "figcraft_mcp[a576e53ea263da3]": [
+    316593,
+    [
+     "figcraft"
+    ]
+   ],
+   "effectcraft_automation[7f3960454e1d3c73]": [
+    316351,
+    [
+     "effectcraft"
+    ]
+   ],
+   "regress[3be6b26860439ffc]": [
+    316338,
+    [
+     "effectcraft"
+    ]
+   ],
+   "craft_anything_cli[220ee166a813eee]": [
+    314799,
+    [
+     "craft-anything"
+    ]
+   ],
+   "usvg[a8be3cc1c1c31797]": [
+    310612,
+    [
+     "designcraft"
+    ]
+   ],
+   "gridcraft_cli[84973cd13b1e5b72]": [
+    310314,
+    [
+     "gridcraft"
+    ]
+   ],
+   "lightcraft_mcp[492ad287306c935c]": [
+    309725,
+    [
+     "lightcraft"
+    ]
+   ],
+   "hashbrown[41f79754f36c59b6]": [
+    305968,
+    18
+   ],
+   "figcraft_collab_net[af3807d83503d4e2]": [
+    304637,
+    [
+     "figcraft"
+    ]
+   ],
+   "craft_scraft_format[e67ad45e381c6c59]": [
+    304307,
+    [
+     "soundcraft"
+    ]
+   ],
+   "soundcraft_mix[43788555c28664f9]": [
+    301049,
+    [
+     "soundcraft"
+    ]
+   ],
+   "craft_metadata[f094d0441a1227a6]": [
+    301007,
+    13
+   ],
+   "wordcraft_fonts[6bbdbcb84d8d7946]": [
+    297916,
+    [
+     "wordcraft"
+    ]
+   ],
+   "effectcraft_pdf[521a756f5f01ec6d]": [
+    297888,
+    [
+     "effectcraft"
+    ]
+   ],
+   "chrono[13083814d40c0145]": [
+    296957,
+    15
+   ],
+   "craft_cdr[352b76bc9c26cefc]": [
+    295917,
+    [
+     "stencilcraft",
+     "vectorcraft"
+    ]
+   ],
+   "iced_x86[e99d22a4df48ce5a]": [
+    294765,
+    [
+     "craft-anything"
+    ]
+   ],
+   "stencilcraft_mcp[543ba6b762b193f1]": [
+    293575,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "materialcraft_render[297765d5d5ab3101]": [
+    291690,
+    [
+     "materialcraft"
+    ]
+   ],
+   "craft_math[eac5a831ee2f738b]": [
+    286112,
+    4
+   ],
+   "craft_anything_js[25b3c2d807409846]": [
+    280697,
+    [
+     "craft-anything"
+    ]
+   ],
+   "unicode_bidi[9731d3c5841d6feb]": [
+    276996,
+    13
+   ],
+   "gridcraft_calc[76c80a6cc5996caa]": [
+    273307,
+    [
+     "gridcraft"
+    ]
+   ],
+   "skrifa[f5662e16383ccd53]": [
+    272125,
+    [
+     "cadcraft"
+    ]
+   ],
+   "photocraft_format[fbce849f800b4c86]": [
+    270500,
+    [
+     "photocraft"
+    ]
+   ],
+   "craft_theme[c3331e7a6bf0585c]": [
+    270223,
+    4
+   ],
+   "materialcraft_core[8b23359ba674567d]": [
+    270196,
+    [
+     "materialcraft"
+    ]
+   ],
+   "craft_keymap[e7a58b1697a82dc7]": [
+    270024,
+    17
+   ],
+   "epaint[d2406444dd276ee0]": [
+    269331,
+    [
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "craft_update[da678a83781cde85]": [
+    268566,
+    [
+     "boxcraft",
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "craft_captions[1c72e9d0fd79e228]": [
+    268284,
+    [
+     "filmcraft"
+    ]
+   ],
+   "toml[ea673e2fc79a3ff7]": [
+    268072,
+    7
+   ],
+   "heic_rs[18507066f0e674d6]": [
+    267718,
+    13
+   ],
+   "crypto_bigint[7dc5cf8857db27bd]": [
+    267415,
+    [
+     "lightcraft"
+    ]
+   ],
+   "vectorcraft_pathops[1c6275bcc1e5b236]": [
+    263553,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "filmcraft_interchange[cd1a689e9cee19e6]": [
+    263353,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "materialcraft_automation[e3adeab145813b06]": [
+    262579,
+    [
+     "materialcraft"
+    ]
+   ],
+   "toml_edit[bd8c7d791343d01e]": [
+    261496,
+    16
+   ],
+   "craft_anything_platform[ec7f9bb457113918]": [
+    261353,
+    [
+     "craft-anything"
+    ]
+   ],
+   "fdeflate[bdd3e905d8c911ec]": [
+    260978,
+    16
+   ],
+   "boxcraft_model[34d63884ff93cccf]": [
+    260852,
+    [
+     "boxcraft"
+    ]
+   ],
+   "vello_cpu[4521c5d8da2e6f3]": [
+    257340,
+    [
+     "designcraft",
+     "photocraft"
+    ]
+   ],
+   "craft_aaf[e679cfc50d1db094]": [
+    251359,
+    [
+     "effectcraft",
+     "filmcraft",
+     "soundcraft"
+    ]
+   ],
+   "encoding_rs[1c34bba9799eb9b0]": [
+    238745,
+    11
+   ],
+   "craft_font_catalog[1ddd193ea43ba4bb]": [
+    237742,
+    10
+   ],
+   "tracing[1833a244b5c3b543]": [
+    236261,
+    9
+   ],
+   "cadcraft_fonts[2131b7c89db802c5]": [
+    235750,
+    [
+     "cadcraft"
+    ]
+   ],
+   "wasmprinter[29ccdd265ad73937]": [
+    234040,
+    [
+     "craft-anything"
+    ]
+   ],
+   "photocraft_cli[f547399e74cf0282]": [
+    232467,
+    [
+     "photocraft"
+    ]
+   ],
+   "craft_rtf[fb190cf499438c92]": [
+    232093,
+    4
+   ],
+   "craft_stencilcraft_document[3182bce2ae09d186]": [
+    231683,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "rustybuzz[9c7636c6d582936b]": [
+    231049,
+    [
+     "deckcraft",
+     "designcraft"
+    ]
+   ],
+   "cadcraft_cli[d28024d899edeea4]": [
+    230305,
+    [
+     "cadcraft"
+    ]
+   ],
+   "photocraft_raw[68216da6aaeadad5]": [
+    229013,
+    [
+     "photocraft"
+    ]
+   ],
+   "boxcraft_mcp[50dfc2fbb526abfd]": [
+    228320,
+    [
+     "boxcraft"
+    ]
+   ],
+   "effectcraft_script[b1a5b84adbed35ea]": [
+    228128,
+    [
+     "effectcraft"
+    ]
+   ],
+   "designcraft_textimport[9512c760ee75bc24]": [
+    225727,
+    [
+     "designcraft"
+    ]
+   ],
+   "craft_affinity[b06ff3ad7c789db9]": [
+    225469,
+    [
+     "photocraft",
+     "vectorcraft"
+    ]
+   ],
+   "hayro_jbig2[bc46a851d795c468]": [
+    222690,
+    9
+   ],
+   "filmcraft_format[7936221e7c32212e]": [
+    222361,
+    [
+     "filmcraft"
+    ]
+   ],
+   "lightcraft_faces[c81843fd085babfc]": [
+    222281,
+    [
+     "lightcraft"
+    ]
+   ],
+   "effectcraft_raster[8c52e2e3cbf4194f]": [
+    218214,
+    [
+     "effectcraft"
+    ]
+   ],
+   "indexmap[31d3c83fbaf29d77]": [
+    218054,
+    18
+   ],
+   "soundcraft_vst3_host[e5b4cad09dffb272]": [
+    213473,
+    [
+     "soundcraft"
+    ]
+   ],
+   "loopcraft_project[7545910043ef0324]": [
+    213142,
+    [
+     "loopcraft"
+    ]
+   ],
+   "figcraft_text[d048f0a6a4aa5d59]": [
+    212781,
+    [
+     "figcraft"
+    ]
+   ],
+   "lightcraft_merge[6a81b360573a46f8]": [
+    211630,
+    [
+     "lightcraft"
+    ]
+   ],
+   "designcraft_cli[24166ff43fe85d63]": [
+    210093,
+    [
+     "designcraft"
+    ]
+   ],
+   "craft_imaging[a02d32b2e4c3766d]": [
+    209356,
+    7
+   ],
+   "craft_xml[a095e66a0224a2f6]": [
+    208245,
+    18
+   ],
+   "filmcraft_cli[2d408b282dec96b7]": [
+    208213,
+    [
+     "filmcraft"
+    ]
+   ],
+   "vectorcraft_scriptcheck[eff6f6e4ac4d3296]": [
+    206709,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "tiny_skia[6a5a584d178ddb4c]": [
+    203507,
+    9
+   ],
+   "loopcraft_cli[2ea7095330a141d]": [
+    202017,
+    [
+     "loopcraft"
+    ]
+   ],
+   "craft_doc[399f64da8e2a8754]": [
+    201678,
+    [
+     "effectcraft",
+     "filmcraft",
+     "vectorcraft"
+    ]
+   ],
+   "ruzstd[54d713bde402fdb0]": [
+    200153,
+    7
+   ],
+   "brotli_decompressor[775fd4a6c5df9452]": [
+    198429,
+    [
+     "lightcraft",
+     "photocraft",
+     "vectorcraft"
+    ]
+   ],
+   "craft_doc_binary[79d64e285e7c1425]": [
+    197963,
+    [
+     "wordcraft"
+    ]
+   ],
+   "texturecraft_paint[f97782535ea13355]": [
+    197877,
+    [
+     "texturecraft"
+    ]
+   ],
+   "figcraft_color[cde1e1a92d7de3f3]": [
+    197487,
+    [
+     "figcraft"
+    ]
+   ],
+   "ttf_parser[2649c35b9e502fbe]": [
+    197331,
+    5
+   ],
+   "vectorcraft_cad[cc4bb66c0b4d9315]": [
+    194952,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "gif[e5fd3a905e85dd75]": [
+    194653,
+    15
+   ],
+   "craft_i18n[993669579135d356]": [
+    193794,
+    4
+   ],
+   "designcraft_mcp[e30f9e28b64d00a1]": [
+    191508,
+    [
+     "designcraft"
+    ]
+   ],
+   "jpeg_encoder[9778e576380b2229]": [
+    190817,
+    10
+   ],
+   "vectorcraft_affinity[61bf38b7436065f6]": [
+    190779,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "craft_anything_setup[82aa6db94e967d2]": [
+    189203,
+    [
+     "craft-anything"
+    ]
+   ],
+   "regex_syntax[9808b6d51e2959cf]": [
+    188413,
+    6
+   ],
+   "effectcraft_cli[b6446fc3da44871b]": [
+    185633,
+    [
+     "effectcraft"
+    ]
+   ],
+   "write_fonts[228ab3e9e48f3382]": [
+    185148,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "lzma_rs[177e976305edf3e6]": [
+    183301,
+    [
+     "boxcraft",
+     "craft-anything",
+     "vectorcraft"
+    ]
+   ],
+   "effectcraft_segment[98f1a730643b8194]": [
+    181754,
+    [
+     "effectcraft"
+    ]
+   ],
+   "figcraft_svg[b5f45d919bcd138]": [
+    180432,
+    [
+     "figcraft"
+    ]
+   ],
+   "gridcraft_chart[bca07ea1571a8678]": [
+    180042,
+    [
+     "gridcraft"
+    ]
+   ],
+   "ratex_layout[dd1f89f79b2e4482]": [
+    178261,
+    [
+     "gridcraft"
+    ]
+   ],
+   "craft_automation[47e5e38cd0118da]": [
+    177473,
+    16
+   ],
+   "materialcraft_cli[d535ca6baa072f6e]": [
+    177155,
+    [
+     "materialcraft"
+    ]
+   ],
+   "effectcraft_text[7c4e5bf481b5f682]": [
+    177035,
+    [
+     "effectcraft"
+    ]
+   ],
+   "pdf_writer[4523e1d401b6e2f4]": [
+    176316,
+    9
+   ],
+   "effectcraft_lottie[8a6e766b362015ae]": [
+    175335,
+    [
+     "effectcraft"
+    ]
+   ],
+   "filmcraft_media[8ed0f87cdb5583e9]": [
+    174845,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "wordcraft_cli[1793cd593e34511d]": [
+    171663,
+    [
+     "wordcraft"
+    ]
+   ],
+   "designcraft_fonts[4aac108eb8e32df4]": [
+    171061,
+    [
+     "designcraft"
+    ]
+   ],
+   "soundcraft_clap_host[552b86620e71ed98]": [
+    170457,
+    [
+     "soundcraft"
+    ]
+   ],
+   "craft_dwg[69656154cd9352a0]": [
+    168181,
+    [
+     "cadcraft",
+     "vectorcraft"
+    ]
+   ],
+   "cadcraft_constraints[152a5241e34cd1fd]": [
+    165807,
+    [
+     "cadcraft"
+    ]
+   ],
+   "deckcraft_pptx[73005cc6d53d2c7e]": [
+    165556,
+    [
+     "deckcraft"
+    ]
+   ],
+   "craft_html[d1ceee9f13ff2583]": [
+    164078,
+    [
+     "designcraft",
+     "gridcraft",
+     "wordcraft"
+    ]
+   ],
+   "wordcraft_pdf[e218dd7bc902eb7]": [
+    163270,
+    [
+     "wordcraft"
+    ]
+   ],
+   "craft_prproj[9e37a4f4abfbd0b3]": [
+    162031,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "fancy_regex[d548558eb60a8d03]": [
+    161500,
+    [
+     "designcraft"
+    ]
+   ],
+   "craft_control[8aaeecb30441f6cd]": [
+    160989,
+    14
+   ],
+   "fax[d5045743eb33ccf8]": [
+    160764,
+    15
+   ],
+   "texturecraft_cli[10f54e1819277f50]": [
+    155712,
+    [
+     "texturecraft"
+    ]
+   ],
+   "figcraft_pathops[a2803b1f3fbd61bf]": [
+    155269,
+    [
+     "figcraft"
+    ]
+   ],
+   "vectorcraft_metafile[b4292c1da0773ff1]": [
+    154952,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "vectorcraft_format[3e269b0344146150]": [
+    153453,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "photocraft_vector[d5422f7f3baadb30]": [
+    152848,
+    [
+     "photocraft"
+    ]
+   ],
+   "aho_corasick[12162a6fa8903336]": [
+    152463,
+    6
+   ],
+   "craft_mcp_server[6407155697e01364]": [
+    152325,
+    7
+   ],
+   "crossbeam_deque[438edf3afe2621bc]": [
+    152103,
+    17
+   ],
+   "lightcraft_codecs[6c894509107c3055]": [
+    149938,
+    [
+     "lightcraft"
+    ]
+   ],
+   "hayro_jpeg2000[6f96fd8ac4ed0193]": [
+    149438,
+    14
+   ],
+   "effectcraft_expr[f6454c4ba2dde269]": [
+    149290,
+    [
+     "effectcraft"
+    ]
+   ],
+   "symphonia_format_isomp4[c3215f9fe3ec631]": [
+    148241,
+    5
+   ],
+   "oxc_ast[3c4684bb517697d2]": [
+    147429,
+    [
+     "craft-anything"
+    ]
+   ],
+   "deckcraft_anim[599e4095eda90399]": [
+    147297,
+    [
+     "deckcraft"
+    ]
+   ],
+   "designcraft_geom[4c2018a2a8a68402]": [
+    147244,
+    [
+     "designcraft"
+    ]
+   ],
+   "lightcraft_raw[1bf7d9ada36909aa]": [
+    147059,
+    [
+     "lightcraft"
+    ]
+   ],
+   "craft_aep[25b2890eee6fb931]": [
+    146159,
+    [
+     "effectcraft"
+    ]
+   ],
+   "ureq[dd11e5f239977878]": [
+    146107,
+    9
+   ],
+   "vectorcraft_cli[e8c1c76502ceeea7]": [
+    145954,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "vectorcraft_geom[949e1866a153357c]": [
+    145462,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "pic_scale[c78835ab9f649a3e]": [
+    145063,
+    [
+     "designcraft",
+     "photocraft"
+    ]
+   ],
+   "vectorcraft_freehand[d340d0732e96661d]": [
+    144662,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "materialcraft_geom[24ba92f43f39647d]": [
+    143561,
+    [
+     "materialcraft"
+    ]
+   ],
+   "designcraft_color[ce64f6e02c95d208]": [
+    143363,
+    [
+     "designcraft"
+    ]
+   ],
+   "craft_material_graph[f70a7bf93d83a182]": [
+    143184,
+    [
+     "materialcraft"
+    ]
+   ],
+   "deckcraft_mcp[6603888deecc4e6b]": [
+    142729,
+    [
+     "deckcraft"
+    ]
+   ],
+   "texturecraft_geom[be2ca320f67167c8]": [
+    142684,
+    [
+     "texturecraft"
+    ]
+   ],
+   "stencilcraft_layout[5b3d4dab2950b20]": [
+    142103,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "craft_jpeg[c0c5ae4a12fe6d9f]": [
+    141689,
+    13
+   ],
+   "oxc_ast_visit[b8323ff7bc891304]": [
+    141037,
+    [
+     "craft-anything"
+    ]
+   ],
+   "v_frame[e0dcb3e9716cbcf9]": [
+    139648,
+    12
+   ],
+   "lightcraft_cli[556f9b4c45e1ada2]": [
+    138977,
+    [
+     "lightcraft"
+    ]
+   ],
+   "craft_asr[bdb54f1974dae4fd]": [
+    138383,
+    [
+     "filmcraft"
+    ]
+   ],
+   "stencilcraft_cli[11e1237e15d85236]": [
+    137993,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "craft_atomic[32fe3f0ee6387224]": [
+    137051,
+    15
+   ],
+   "vectorcraft_three_d[6afd636c958e486]": [
+    136277,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "soundcraft_automation[f5df61c2efda3e3d]": [
+    135958,
+    [
+     "soundcraft"
+    ]
+   ],
+   "cadcraft_mcp[b296ff376e01c8fe]": [
+    134710,
+    [
+     "cadcraft"
+    ]
+   ],
+   "soundcraft_cli[85e3138a232e4d2a]": [
+    134546,
+    [
+     "soundcraft"
+    ]
+   ],
+   "symphonia_format_mkv[ccc833726988aa1c]": [
+    134419,
+    5
+   ],
+   "read_fonts[c1d59944cd062554]": [
+    132941,
+    6
+   ],
+   "wordcraft_render[2205b908ba55fbe0]": [
+    132565,
+    [
+     "wordcraft"
+    ]
+   ],
+   "effectcraft_path[e541b2d4e5dfcbeb]": [
+    131849,
+    [
+     "effectcraft"
+    ]
+   ],
+   "lightcraft_denoise[340704e1abf619c9]": [
+    131801,
+    [
+     "lightcraft"
+    ]
+   ],
+   "stencilcraft_generate[ee2f5d9317dc5058]": [
+    131067,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "lightcraft_denoise_core[377a9a405d9f7487]": [
+    131056,
+    [
+     "lightcraft"
+    ]
+   ],
+   "http[ce04bffb42ba64]": [
+    130736,
+    9
+   ],
+   "aes[20880a61eff02115]": [
+    129188,
+    5
+   ],
+   "hayro_cmap[4975526d78e7ab1a]": [
+    128565,
+    5
+   ],
+   "photocraft_color[3d00a1e936ed8ba4]": [
+    127948,
+    [
+     "photocraft"
+    ]
+   ],
+   "vectorcraft_brush[95b6f19a126abaaa]": [
+    126504,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "sort_by_key": [
+    126476,
+    17
+   ],
+   "craft_ui_shell[97f24de039c36e64]": [
+    126131,
+    17
+   ],
+   "vectorcraft_plugins[3eb16cf11b97800e]": [
+    125605,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "deckcraft_ppt[a7a5be36f4099e66]": [
+    123678,
+    [
+     "deckcraft"
+    ]
+   ],
+   "symphonia_core[703ba29db8ff6a33]": [
+    123199,
+    5
+   ],
+   "craft_zip[3ed8744a2dd463e4]": [
+    122905,
+    16
+   ],
+   "filmcraft_edit[722ab6912f20e6da]": [
+    121280,
+    [
+     "filmcraft"
+    ]
+   ],
+   "yaxpeax_arm[c45f8db1718647d7]": [
+    121166,
+    [
+     "craft-anything"
+    ]
+   ],
+   "vectorcraft_scriptcheck[11a01544d2006172]": [
+    119966,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "vectorcraft_metafile[ccbfc014e877cff]": [
+    119334,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "craft_xls[59d24373366547ab]": [
+    118167,
+    [
+     "designcraft",
+     "gridcraft",
+     "wordcraft"
+    ]
+   ],
+   "deckcraft_text[348b6787f274695d]": [
+    117978,
+    [
+     "deckcraft"
+    ]
+   ],
+   "craft_settings[743d2bf058aa33b7]": [
+    117781,
+    7
+   ],
+   "flo_curves[98c06ff570e01dfa]": [
+    117619,
+    [
+     "designcraft"
+    ]
+   ],
+   "ravif[623e22f209ce2cce]": [
+    117167,
+    14
+   ],
+   "jxl_frame[9517c7618c0e92e0]": [
+    113469,
+    4
+   ],
+   "ring[8611c700da790036]": [
+    113371,
+    9
+   ],
+   "oxc_semantic[10672078eed65af8]": [
+    112271,
+    [
+     "craft-anything"
+    ]
+   ],
+   "effectcraft_interchange[7f2ff0983ddc2e68]": [
+    110398,
+    [
+     "effectcraft"
+    ]
+   ],
+   "gridcraft_mcp[500b37f762645a07]": [
+    110378,
+    [
+     "gridcraft"
+    ]
+   ],
+   "craft_machine[88569bf5bad78909]": [
+    110253,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "figcraft_plugin[ae63c594eb222a2c]": [
+    108953,
+    [
+     "figcraft"
+    ]
+   ],
+   "figcraft_pdf[26dd7195ec72e110]": [
+    108904,
+    [
+     "figcraft"
+    ]
+   ],
+   "designcraft_pptx[e7abf55513172565]": [
+    108880,
+    [
+     "designcraft"
+    ]
+   ],
+   "hayro_ccitt[24a34fcdffb7774f]": [
+    108598,
+    9
+   ],
+   "designcraft_epub[d6b0574a7bf55f3a]": [
+    108593,
+    [
+     "designcraft"
+    ]
+   ],
+   "wordcraft_formats[540b66f2d5278508]": [
+    107103,
+    [
+     "wordcraft"
+    ]
+   ],
+   "symphonia_metadata[a7ad83dd67b7856c]": [
+    106045,
+    5
+   ],
+   "vello_common[46d531837e8442f6]": [
+    105800,
+    [
+     "designcraft",
+     "photocraft"
+    ]
+   ],
+   "gemm_common[926785fe85841119]": [
+    105003,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "yaml_rust2[842c2208a85fada9]": [
+    104882,
+    [
+     "craft-anything"
+    ]
+   ],
+   "craft_lottie[2b8fc7404888f98a]": [
+    104844,
+    [
+     "effectcraft"
+    ]
+   ],
+   "craft_time[7423ddc3f7776b58]": [
+    104802,
+    [
+     "effectcraft",
+     "filmcraft",
+     "soundcraft"
+    ]
+   ],
+   "craft_latex[e1757f3f3d2ff0d9]": [
+    104305,
+    [
+     "wordcraft"
+    ]
+   ],
+   "gridcraft_pdf[cca3fbd600011063]": [
+    104048,
+    [
+     "gridcraft"
+    ]
+   ],
+   "postcard[69333b9bec55ea91]": [
+    103784,
+    [
+     "effectcraft",
+     "figcraft",
+     "lightcraft"
+    ]
+   ],
+   "symphonia_format_isomp4[4f2ddf74e729d89b]": [
+    103777,
+    [
+     "deckcraft",
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "craft_exr[ef73e57f6d9b363c]": [
+    103015,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "icu_datetime[51c118179dc2dffb]": [
+    102733,
+    [
+     "lightcraft"
+    ]
+   ],
+   "filmcraft_text[92b7fa90ad20ebd6]": [
+    101148,
+    [
+     "filmcraft"
+    ]
+   ],
+   "craft_raster3d[a1939219aad2a469]": [
+    100999,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "craft_anything_mcp[2c7d96194a8a5077]": [
+    100949,
+    [
+     "craft-anything"
+    ]
+   ],
+   "lightcraft_film[dfc1289d2758d06a]": [
+    100924,
+    [
+     "lightcraft"
+    ]
+   ],
+   "craft_texture[4baf318b2e40d845]": [
+    100809,
+    [
+     "materialcraft",
+     "vectorcraft"
+    ]
+   ],
+   "x11rb[da85d9b0ede8d8c]": [
+    100542,
+    4
+   ],
+   "craft_markdown[dccf0ae47d0b62c1]": [
+    100124,
+    [
+     "designcraft",
+     "wordcraft"
+    ]
+   ],
+   "secret_service[fbdc4eff5d7bcd]": [
+    99731,
+    [
+     "craft-anything"
+    ]
+   ],
+   "texturecraft_bake[a367e27ba9ebe3e6]": [
+    99711,
+    [
+     "texturecraft"
+    ]
+   ],
+   "craft_usd[86f7f51b6e9bc1c4]": [
+    99147,
+    [
+     "texturecraft"
+    ]
+   ],
+   "curve25519_dalek[d12bb8c8729f7cfb]": [
+    98885,
+    [
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "filmcraft_gpu[da434faeb47d0b57]": [
+    98702,
+    [
+     "filmcraft"
+    ]
+   ],
+   "jxl_color[5b0468b99e9a9987]": [
+    97646,
+    4
+   ],
+   "vello_common[6c2ad393e898eb8b]": [
+    97568,
+    8
+   ],
+   "wgpu[51374ea259e23180]": [
+    97556,
+    6
+   ],
+   "gridcraft_formula[8eef25b818732a27]": [
+    97439,
+    [
+     "gridcraft"
+    ]
+   ],
+   "effectcraft_svg[e322208d09a7f69a]": [
+    97397,
+    [
+     "effectcraft"
+    ]
+   ],
+   "pxfm[28227efd6bb7c6d6]": [
+    96660,
+    6
+   ],
+   "spin[af1dd2c61f352ee9]": [
+    96210,
+    7
+   ],
+   "wordcraft_docx[871499d0763ea06d]": [
+    96192,
+    [
+     "wordcraft"
+    ]
+   ],
+   "gridcraft_core[d9100e7733bfbd85]": [
+    94788,
+    [
+     "gridcraft"
+    ]
+   ],
+   "craft_plotter[e912115ad1336037]": [
+    93896,
+    [
+     "stencilcraft",
+     "vectorcraft"
+    ]
+   ],
+   "wordcraft_mcp[f7af1b3ef9caf89a]": [
+    93394,
+    [
+     "wordcraft"
+    ]
+   ],
+   "num_bigint[284509cd671e25a8]": [
+    92060,
+    [
+     "craft-anything",
+     "effectcraft"
+    ]
+   ],
+   "vectorcraft_format[9d6958744b64fc60]": [
+    90977,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "deckcraft_fonts[71afe8fb8a9ecc23]": [
+    90580,
+    [
+     "deckcraft"
+    ]
+   ],
+   "zlib_rs[91735ee4d5ca9adc]": [
+    89762,
+    17
+   ],
+   "soundcraft_interchange[398ea3cfe87ce8a7]": [
+    88876,
+    [
+     "soundcraft"
+    ]
+   ],
+   "lightcraft_meta[d4a75fd8ee955efe]": [
+    88582,
+    [
+     "lightcraft"
+    ]
+   ],
+   "rsa[c98237770b077688]": [
+    88314,
+    [
+     "lightcraft"
+    ]
+   ],
+   "sort_by": [
+    87898,
+    15
+   ],
+   "wordcraft_zotero[28548dadf9f51710]": [
+    87508,
+    [
+     "wordcraft"
+    ]
+   ],
+   "filmcraft_dng[cb40dda0c54b740e]": [
+    86997,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "effectcraft_color[16c3dd23c273d05b]": [
+    86449,
+    [
+     "effectcraft"
+    ]
+   ],
+   "x11rb_protocol[6917d027b1404861]": [
+    86417,
+    4
+   ],
+   "photocraft_geom[c81bfca247d78e5d]": [
+    84129,
+    [
+     "photocraft"
+    ]
+   ],
+   "unicode_segmentation[789f28adaa6cada3]": [
+    84026,
+    10
+   ],
+   "vectorcraft_cut[d76d6a3727e49f97]": [
+    83851,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "symphonia_core[3e819e0d16f6c19b]": [
+    83431,
+    [
+     "deckcraft",
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "ash[1c9bb62e7a7b7ec4]": [
+    81096,
+    6
+   ],
+   "zune_jpegxl[580d12f5d7a19a0e]": [
+    80361,
+    10
+   ],
+   "resvg[fec5542b62874a9e]": [
+    79301,
+    [
+     "designcraft"
+    ]
+   ],
+   "effectcraft_model[9ee6ba7080bd3ba9]": [
+    79154,
+    [
+     "effectcraft"
+    ]
+   ],
+   "effectcraft_psd[f2481943937f8479]": [
+    79117,
+    [
+     "effectcraft"
+    ]
+   ],
+   "filmcraft_color[aeb930f30c1050bc]": [
+    78953,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "resvg[3490f0dac3472c57]": [
+    78724,
+    6
+   ],
+   "parley[fba9494dfaa30956]": [
+    78401,
+    [
+     "photocraft"
+    ]
+   ],
+   "craft_print[d0d1f41f8aeebcf8]": [
+    78381,
+    [
+     "designcraft",
+     "photocraft"
+    ]
+   ],
+   "lightcraft_geom[bc5a9092f6bcf0bf]": [
+    78100,
+    [
+     "lightcraft"
+    ]
+   ],
+   "deckcraft_cli[fde08ad19c81bad4]": [
+    77930,
+    [
+     "deckcraft"
+    ]
+   ],
+   "async_task[2de96731fae6fc1b]": [
+    77258,
+    [
+     "craft-anything",
+     "vectorcraft"
+    ]
+   ],
+   "jxl_vardct[92d23fb9233fa901]": [
+    77083,
+    4
+   ],
+   "photocraft_ops[a91c5a7a61a869f6]": [
+    76262,
+    [
+     "photocraft"
+    ]
+   ],
+   "subsetter[7b50066036b91f4e]": [
+    75869,
+    7
+   ],
+   "boa_gc[982a1704edcf9958]": [
+    75450,
+    [
+     "effectcraft"
+    ]
+   ],
+   "icu_segmenter[49974791ab79f214]": [
+    75099,
+    5
+   ],
+   "wasm_encoder[1c266302584a0151]": [
+    74835,
+    5
+   ],
+   "hayro[2f18dbe48f4225c0]": [
+    74740,
+    [
+     "designcraft",
+     "photocraft"
+    ]
+   ],
+   "symphonia_format_mkv[a9282d994c3fac08]": [
+    74569,
+    [
+     "deckcraft",
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "gemm_f64[b5e9e5ae2e0d583b]": [
+    74465,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "gemm_f32[f2f2015b75c1068a]": [
+    73114,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "craft_offcrypto[37a2bb0d95d1fbc5]": [
+    72734,
+    [
+     "designcraft",
+     "gridcraft",
+     "wordcraft"
+    ]
+   ],
+   "data_encoding[f58e2c2de52a6dbb]": [
+    72419,
+    [
+     "figcraft"
+    ]
+   ],
+   "craft_anything_evidence[24e44291784c399a]": [
+    72054,
+    [
+     "craft-anything"
+    ]
+   ],
+   "craft_heif[525a1a3076f1452b]": [
+    71791,
+    13
+   ],
+   "stencilcraft_import[18adac6b00225798]": [
+    71600,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "libloading[ad4811f9382944bd]": [
+    71493,
+    9
+   ],
+   "jiff[7257a405a44d22ef]": [
+    71196,
+    6
+   ],
+   "wasmi_ir[495aee9db420dfe7]": [
+    70875,
+    5
+   ],
+   "effectcraft_helper_host[b726bc751db04142]": [
+    70798,
+    [
+     "effectcraft"
+    ]
+   ],
+   "craft_color_ui[a300b8bbc75b6b84]": [
+    70413,
+    7
+   ],
+   "craft_android_res[a54d063bcea3b2c4]": [
+    69635,
+    [
+     "craft-anything"
+    ]
+   ],
+   "symphonia_bundle_mp3[1b313b62c0f36b14]": [
+    69506,
+    5
+   ],
+   "craft_dds[96d4ff66059b7469]": [
+    69292,
+    13
+   ],
+   "object[3d1a7e4cd3f9423d]": [
+    69137,
+    [
+     "craft-anything"
+    ]
+   ],
+   "quick_xml[487d31dfa6288040]": [
+    69083,
+    [
+     "gridcraft"
+    ]
+   ],
+   "icu_locale_core[614f96caa92d2c9b]": [
+    68830,
+    8
+   ],
+   "gemm_f32[3e228ae7826d9420]": [
+    68072,
+    [
+     "lightcraft"
+    ]
+   ],
+   "stencilcraft_raster[4137b33bb7db46bd]": [
+    68041,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "craft_text[a4b457fc89f7642d]": [
+    67665,
+    10
+   ],
+   "symphonia_bundle_mp3[2ef21e5a20f8413b]": [
+    67052,
+    [
+     "deckcraft",
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "symphonia_codec_aac[ef13838237fcc82e]": [
+    66020,
+    5
+   ],
+   "tungstenite[a2017d58eaa8828d]": [
+    65521,
+    [
+     "figcraft"
+    ]
+   ],
+   "gridcraft_numfmt[3b1188a4d67e0b29]": [
+    65511,
+    [
+     "gridcraft"
+    ]
+   ],
+   "jiff_core[f744b039bf391a33]": [
+    64037,
+    [
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "wgpu_types[adedcd1022899721]": [
+    63806,
+    6
+   ],
+   "i_overlay[d7f4d6d4b21b4d03]": [
+    63760,
+    [
+     "deckcraft"
+    ]
+   ],
+   "craft_csv[732248d65bf1bab6]": [
+    63363,
+    4
+   ],
+   "fancy_regex[f362348735d86c0f]": [
+    63002,
+    [
+     "gridcraft"
+    ]
+   ],
+   "craft_midi[e9e61c0f3bda7d7b]": [
+    62962,
+    [
+     "loopcraft",
+     "soundcraft"
+    ]
+   ],
+   "craft_pcap[47e23f2879df1566]": [
+    62699,
+    [
+     "boxcraft",
+     "craft-anything"
+    ]
+   ],
+   "craft_pbr[b2fefc8e1c599076]": [
+    62464,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "craft_tiff[84cddd1c8ba802aa]": [
+    61862,
+    8
+   ],
+   "sysinfo[869a9ad121785173]": [
+    61695,
+    [
+     "soundcraft"
+    ]
+   ],
+   "roxmltree[bcfbe4c0753e7131]": [
+    61329,
+    10
+   ],
+   "mikktspace[bbec144b190360dd]": [
+    61182,
+    [
+     "materialcraft",
+     "texturecraft",
+     "vectorcraft"
+    ]
+   ],
+   "quick_xml[c8c8102791915cd9]": [
+    61043,
+    16
+   ],
+   "tiny_skia_path[a3e62eb7b659f920]": [
+    60865,
+    11
+   ],
+   "deckcraft_format[b9c9a8e4c4d70299]": [
+    60566,
+    [
+     "deckcraft"
+    ]
+   ],
+   "fontique[3a2073436f9052e5]": [
+    60374,
+    4
+   ],
+   "oxc_codegen[8142c44a009220b3]": [
+    59233,
+    [
+     "craft-anything"
+    ]
+   ],
+   "rustls_rustcrypto[6f1eb53e6a43aa78]": [
+    59039,
+    [
+     "lightcraft"
+    ]
+   ],
+   "sysinfo[db2420d82a5a5708]": [
+    58881,
+    [
+     "photocraft",
+     "texturecraft"
+    ]
+   ],
+   "lightcraft_preview[5ea835efa55088df]": [
+    58871,
+    [
+     "lightcraft"
+    ]
+   ],
+   "lightcraft_fetch[c84714388e3b26a8]": [
+    58769,
+    [
+     "lightcraft"
+    ]
+   ],
+   "icu_provider[84fbeefe1b84153b]": [
+    58467,
+    7
+   ],
+   "craft_media_catalog[47a950c0574a6197]": [
+    57910,
+    [
+     "soundcraft"
+    ]
+   ],
+   "lightcraft_scenes[ec0fe4d98c2d29b1]": [
+    57763,
+    [
+     "lightcraft"
+    ]
+   ],
+   "chardetng[234b94c5b474d74]": [
+    57304,
+    [
+     "wordcraft"
+    ]
+   ],
+   "photocraft_plugins[5c00559ac72306d2]": [
+    57262,
+    [
+     "photocraft"
+    ]
+   ],
+   "webpki[25ca63e3677f996c]": [
+    56690,
+    9
+   ],
+   "symphonia_codec_vorbis[6eafa10dffbe79e9]": [
+    56423,
+    5
+   ],
+   "oxc_regular_expression[1c1737f4d5394afe]": [
+    56324,
+    [
+     "craft-anything"
+    ]
+   ],
+   "imbl[f164d0668e0bb256]": [
+    56302,
+    [
+     "figcraft"
+    ]
+   ],
+   "filmcraft_frame[d589de3f95bd175f]": [
+    55783,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "weezl[bd24b5ebef8579ac]": [
+    55587,
+    15
+   ],
+   "photocraft_engine[403367c15cabae44]": [
+    55334,
+    [
+     "photocraft"
+    ]
+   ],
+   "loopcraft_dsp[9d224ed512d86f9f]": [
+    55254,
+    [
+     "loopcraft"
+    ]
+   ],
+   "craft_opc[c6c3545024e225fb]": [
+    54952,
+    5
+   ],
+   "craft_materialx[8855a446e97d306]": [
+    54951,
+    [
+     "materialcraft",
+     "texturecraft",
+     "vectorcraft"
+    ]
+   ],
+   "symphonia_codec_aac[71d314ea0ad11980]": [
+    54897,
+    [
+     "deckcraft",
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "craft_vectorcraft_format[8edf522ab47418b4]": [
+    54887,
+    [
+     "effectcraft",
+     "filmcraft",
+     "vectorcraft"
+    ]
+   ],
+   "gemm_f16[47f912cc7b48eb34]": [
+    54880,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "ureq_proto[c52b3c0a7c61113d]": [
+    54634,
+    9
+   ],
+   "designcraft_images[59bd96c5140a71ae]": [
+    54252,
+    [
+     "designcraft"
+    ]
+   ],
+   "craft_deckcraft_format[85da3d608328a32]": [
+    54059,
+    [
+     "deckcraft"
+    ]
+   ],
+   "symphonia_codec_vorbis[6dd199402c0f499b]": [
+    53554,
+    [
+     "deckcraft",
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "lightcraft_lensdb[29895887bbf17ca4]": [
+    52802,
+    [
+     "lightcraft"
+    ]
+   ],
+   "fontconfig_sys[db29a512a8df47f2]": [
+    52672,
+    4
+   ],
+   "figcraft_geom[d499d3a6446f5394]": [
+    52233,
+    [
+     "figcraft"
+    ]
+   ],
+   "boa_string[ff74b2c55924bd4b]": [
+    51020,
+    [
+     "effectcraft"
+    ]
+   ],
+   "symphonia_format_ogg[94f94e7ae7da09a5]": [
+    50819,
+    5
+   ],
+   "num_bigint[8c0fd2b995c021b2]": [
+    50720,
+    [
+     "craft-anything",
+     "vectorcraft"
+    ]
+   ],
+   "crossbeam_epoch[11713621d69e8a54]": [
+    50703,
+    17
+   ],
+   "craft_mime[aac433294798ecf2]": [
+    50298,
+    10
+   ],
+   "texture2ddecoder[b431cf1a3258b3b4]": [
+    49920,
+    [
+     "craft-anything"
+    ]
+   ],
+   "jxl_coding[2d709ea27bb5e8a2]": [
+    49704,
+    4
+   ],
+   "craft_java_class[554e1b89f25b8289]": [
+    49600,
+    [
+     "craft-anything"
+    ]
+   ],
+   "gemm_common[d67906295429a10e]": [
+    49445,
+    [
+     "lightcraft"
+    ]
+   ],
+   "svgtypes[899d716ca9558a04]": [
+    49367,
+    8
+   ],
+   "der[1bb46791c6ad1fa5]": [
+    48835,
+    [
+     "effectcraft",
+     "lightcraft",
+     "photocraft"
+    ]
+   ],
+   "blake3[ce3dbf449e6782cf]": [
+    48608,
+    4
+   ],
+   "num_bigint_dig[f55483b407840342]": [
+    48261,
+    [
+     "craft-anything"
+    ]
+   ],
+   "hayro_write[d966297251ff0665]": [
+    48107,
+    7
+   ],
+   "stencilcraft_doc[a2a2f152dfdfbefd]": [
+    47030,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "memchr[2e9ac363c266cfdd]": [
+    46747,
+    18
+   ],
+   "sha2[b484c1d00bc11e90]": [
+    46622,
+    10
+   ],
+   "figcraft_layout[3a912c2859f6c342]": [
+    46586,
+    [
+     "figcraft"
+    ]
+   ],
+   "tempfile[7b6069475b5bd97d]": [
+    46263,
+    9
+   ],
+   "icu_collator[cc510c711773ef1c]": [
+    46193,
+    [
+     "lightcraft"
+    ]
+   ],
+   "symphonia_format_ogg[a77e0153429fe3fb]": [
+    45176,
+    [
+     "deckcraft",
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "secret_service[f2acd29b9b05044d]": [
+    44809,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "craft_cfb[b61ad142e5e70071]": [
+    43914,
+    9
+   ],
+   "winit[32ba4c4de4f4239a]": [
+    43651,
+    [
+     "effectcraft"
+    ]
+   ],
+   "ordered_stream[3e563349c61cbf85]": [
+    43316,
+    [
+     "craft-anything",
+     "vectorcraft"
+    ]
+   ],
+   "toml_parser[61e679966da3d61c]": [
+    43144,
+    17
+   ],
+   "stencilcraft_svg[f758b09fad77cdf4]": [
+    43092,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "gridcraft_sandbox[31923a4b3b763037]": [
+    42853,
+    [
+     "gridcraft"
+    ]
+   ],
+   "craft_docpath[51161506443229cc]": [
+    42787,
+    9
+   ],
+   "regex_lite[e20ba0e62ef4ae2]": [
+    42756,
+    6
+   ],
+   "keyring[586fa6db50413369]": [
+    42636,
+    [
+     "craft-anything"
+    ]
+   ],
+   "url[d63448103045cca0]": [
+    42359,
+    [
+     "filmcraft",
+     "gridcraft",
+     "vectorcraft"
+    ]
+   ],
+   "matrixmultiply[d9cdee01598e3d8]": [
+    42149,
+    [
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "egui_extras[18e70646558d9bc7]": [
+    41933,
+    [
+     "effectcraft"
+    ]
+   ],
+   "rustix[c20ced8bc659c32c]": [
+    41672,
+    17
+   ],
+   "glow[f902fe3ec10e4ece]": [
+    41238,
+    6
+   ],
+   "p384[8cc63212615c63d1]": [
+    40796,
+    [
+     "craft-anything"
+    ]
+   ],
+   "icu_normalizer[286fc98aacb9d037]": [
+    40723,
+    7
+   ],
+   "craft_figcraft_format[bd6bab181b6f1dde]": [
+    40529,
+    [
+     "figcraft"
+    ]
+   ],
+   "symphonia_bundle_flac[938c6c1ec6719b92]": [
+    40509,
+    5
+   ],
+   "craft_mesh_ops[8ffe65ed869f8145]": [
+    40505,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "symphonia_format_riff[7b7956ad3de4ced8]": [
+    40375,
+    5
+   ],
+   "miniz_oxide[15ffdf0a1ef7adc5]": [
+    40342,
+    9
+   ],
+   "parley_data[c206c24525f47442]": [
+    39920,
+    [
+     "photocraft"
+    ]
+   ],
+   "weezl[2a9f29d23ba03f88]": [
+    39634,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "craft_dex[ee4bdf48415a619a]": [
+    39278,
+    [
+     "craft-anything"
+    ]
+   ],
+   "craft_gpu_device[ebf10e4dc04881c2]": [
+    38837,
+    [
+     "materialcraft"
+    ]
+   ],
+   "miniz_oxide[5374d00e6f1fcc8a]": [
+    38634,
+    14
+   ],
+   "cfb[1800276c7048f227]": [
+    38415,
+    [
+     "soundcraft"
+    ]
+   ],
+   "async_broadcast[1dc91e4136d80fc7]": [
+    38232,
+    [
+     "craft-anything",
+     "vectorcraft"
+    ]
+   ],
+   "fontdb[3aec2330d7dce5a0]": [
+    37985,
+    [
+     "designcraft"
+    ]
+   ],
+   "deckcraft_media[b54c8b9b52b6445b]": [
+    37920,
+    [
+     "deckcraft"
+    ]
+   ],
+   "craft_document_bundle[922e1e715923699]": [
+    37889,
+    [
+     "designcraft"
+    ]
+   ],
+   "async_executor[73de6cfa86e18b89]": [
+    37852,
+    [
+     "craft-anything",
+     "vectorcraft"
+    ]
+   ],
+   "gridcraft_math[fecf5a3e4a4dcd3c]": [
+    37745,
+    [
+     "gridcraft"
+    ]
+   ],
+   "stencilcraft_gcode[cf5cc40fa78cd978]": [
+    37369,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "craft_ui_canvas[423b1a3df3a3bf61]": [
+    36629,
+    17
+   ],
+   "qoi[69eebe182c5dc4bb]": [
+    36602,
+    15
+   ],
+   "gimli[ad226e94b98d197c]": [
+    36571,
+    18
+   ],
+   "zbus_names[b56f99f71f16df35]": [
+    36493,
+    [
+     "craft-anything"
+    ]
+   ],
+   "faer_core[9ee04a2f2b06597e]": [
+    36440,
+    [
+     "lightcraft"
+    ]
+   ],
+   "wordcraft_docbin[47f245146bf9beca]": [
+    36384,
+    [
+     "wordcraft"
+    ]
+   ],
+   "craft_wasm[261d2a69c6cea622]": [
+    35427,
+    [
+     "craft-anything"
+    ]
+   ],
+   "symphonia_bundle_flac[831cbd201dcf9195]": [
+    35283,
+    [
+     "deckcraft",
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "crossbeam_channel[7498582dab6f05ed]": [
+    34525,
+    7
+   ],
+   "zvariant_utils[707b5e1d6b11f46a]": [
+    34523,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "symphonia_metadata[1a5f6786e5c9d053]": [
+    34436,
+    [
+     "deckcraft",
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "craft_window[841eaa9505ce8f84]": [
+    34163,
+    [
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "vectorcraft_apischema[4ec694750cf6c876]": [
+    33682,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "tar[7577fc4218b52a77]": [
+    33466,
+    5
+   ],
+   "jxl_grid[a6a1b0306d95669b]": [
+    33169,
+    4
+   ],
+   "fontdb[34a7de26087c9dac]": [
+    32867,
+    8
+   ],
+   "boa_interner[380dfcba980f41a4]": [
+    32555,
+    [
+     "effectcraft"
+    ]
+   ],
+   "craft_eps[7151d3b884741874]": [
+    32549,
+    5
+   ],
+   "figcraft_vectordrawable[97fa472911a9640e]": [
+    32462,
+    [
+     "figcraft"
+    ]
+   ],
+   "arrayvec[824117849da7a38f]": [
+    32067,
+    14
+   ],
+   "craft_host[eb53048583d6eb61]": [
+    32048,
+    [
+     "designcraft",
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "candle_nn[cb74c8120df5770a]": [
+    31722,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "filmcraft_scopes[19576d7db3dc375]": [
+    31706,
+    [
+     "filmcraft"
+    ]
+   ],
+   "lightcraft_slideshow[5b5c1c8c0b34e9b9]": [
+    31383,
+    [
+     "lightcraft"
+    ]
+   ],
+   "craft_plist[2695f3dd43ff428d]": [
+    30892,
+    [
+     "craft-anything",
+     "designcraft",
+     "lightcraft"
+    ]
+   ],
+   "peniko[7906a86752d43954]": [
+    30838,
+    8
+   ],
+   "craft_xcf[965b28ed49099a7b]": [
+    30754,
+    [
+     "photocraft"
+    ]
+   ],
+   "sha2[e55cef811e05ca4d]": [
+    30704,
+    18
+   ],
+   "xmp_writer[10925cefe5e92c09]": [
+    30480,
+    7
+   ],
+   "wuff[44e8c408fe6b2d43]": [
+    30297,
+    [
+     "vectorcraft",
+     "wordcraft"
+    ]
+   ],
+   "craft_sourcemap[adaadd8f0fab1585]": [
+    30234,
+    [
+     "craft-anything"
+    ]
+   ],
+   "zip[d8ac3e2d68746dc0]": [
+    30229,
+    [
+     "wordcraft"
+    ]
+   ],
+   "transpose[9018bb5aa8099cfc]": [
+    30180,
+    [
+     "photocraft",
+     "soundcraft"
+    ]
+   ],
+   "craft_jsonrpc[f8f967dca8276da0]": [
+    29914,
+    6
+   ],
+   "deckcraft_pdf[6a626285dd1cadb6]": [
+    29846,
+    [
+     "deckcraft"
+    ]
+   ],
+   "texturecraft_texel[5d9d866869700de9]": [
+    29792,
+    [
+     "texturecraft"
+    ]
+   ],
+   "craft_pdn[d8a753e2e4b86f6]": [
+    29416,
+    [
+     "photocraft"
+    ]
+   ],
+   "lyon_tessellation[3b91bca59a0a7d5f]": [
+    28902,
+    [
+     "cadcraft"
+    ]
+   ],
+   "event_listener[417cec0e7f80865]": [
+    28819,
+    4
+   ],
+   "async_io[f7b7cfd0d95d1790]": [
+    28801,
+    [
+     "craft-anything",
+     "vectorcraft"
+    ]
+   ],
+   "craft_kiwi[b140d96806c4cdac]": [
+    28609,
+    [
+     "figcraft"
+    ]
+   ],
+   "astc_decode[4d9f23f113361039]": [
+    28493,
+    [
+     "materialcraft"
+    ]
+   ],
+   "codespan_reporting[ee67507b7cf7a2fc]": [
+    28264,
+    6
+   ],
+   "filmcraft_tts[26d6649a26a028cc]": [
+    27979,
+    [
+     "filmcraft"
+    ]
+   ],
+   "boxcraft_provider[e4c941c9cc374e33]": [
+    27960,
+    [
+     "boxcraft"
+    ]
+   ],
+   "time[1e14c717828b8dd8]": [
+    27920,
+    [
+     "effectcraft"
+    ]
+   ],
+   "half[f71b6bedfc93780e]": [
+    27821,
+    15
+   ],
+   "primeorder[14e07916e6b6aeb8]": [
+    27690,
+    [
+     "craft-anything"
+    ]
+   ],
+   "rusqlite[62f1f91a3b6b93bf]": [
+    27530,
+    [
+     "soundcraft"
+    ]
+   ],
+   "craft_ipp[c57cae4f9ab0791f]": [
+    27492,
+    [
+     "photocraft"
+    ]
+   ],
+   "cadcraft_color[53c42fe7c52675de]": [
+    27417,
+    [
+     "cadcraft"
+    ]
+   ],
+   "sort_unstable_by_key": [
+    27208,
+    13
+   ],
+   "ecdsa[6aca872879560130]": [
+    27076,
+    [
+     "lightcraft"
+    ]
+   ],
+   "craft_ods[8ce46741607ccb79]": [
+    26999,
+    [
+     "designcraft",
+     "gridcraft",
+     "wordcraft"
+    ]
+   ],
+   "deckcraft_geom[8833ae979aa37466]": [
+    26689,
+    [
+     "deckcraft"
+    ]
+   ],
+   "img_vmdk[9f0f8dbc514d436a]": [
+    26483,
+    [
+     "boxcraft"
+    ]
+   ],
+   "yoke[b2adf8abb11df7e3]": [
+    26297,
+    4
+   ],
+   "craft_mcp[36cf988d654a8800]": [
+    26087,
+    4
+   ],
+   "cap_primitives[d8c727d43124d6b8]": [
+    25674,
+    8
+   ],
+   "toml_datetime[86b79cbd442b8eff]": [
+    25636,
+    [
+     "craft-anything"
+    ]
+   ],
+   "unicode_normalization[21c3371ba10b760d]": [
+    25016,
+    14
+   ],
+   "libm[d247e9e015fc8299]": [
+    24920,
+    7
+   ],
+   "craft_tcraft[21be40fb659d804a]": [
+    24893,
+    [
+     "texturecraft"
+    ]
+   ],
+   "zbus_secret_service_keyring_store[c381f4f3711387f2]": [
+    24878,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "jxl_image[8a5e7d4b51a3e514]": [
+    24832,
+    4
+   ],
+   "stencilcraft_scan[b9e960999ecdcfa0]": [
+    24465,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "color[438c7350550eeed5]": [
+    24341,
+    8
+   ],
+   "rustc_demangle[4c392a90883f76]": [
+    23878,
+    [
+     "craft-anything"
+    ]
+   ],
+   "symphonia_common[a9bd454bab9825d9]": [
+    23707,
+    5
+   ],
+   "jxl_oxide[2a2c055d07fabb2c]": [
+    23548,
+    4
+   ],
+   "craft_epub[a10a17e095537685]": [
+    23500,
+    [
+     "designcraft"
+    ]
+   ],
+   "jxl_bitstream[bbdb05556bcb434a]": [
+    23350,
+    4
+   ],
+   "stencilcraft_tiling[eebdc1ab8c830137]": [
+    23329,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "crc32fast[e86d60d00dca219c]": [
+    23294,
+    17
+   ],
+   "craft_file_import[1f50adbc85326a3]": [
+    23284,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "craft_pcraft_bundle[8a43a4554f4c17b9]": [
+    23160,
+    [
+     "designcraft",
+     "photocraft",
+     "stencilcraft"
+    ]
+   ],
+   "aes[e3a9f766295aa70e]": [
+    23047,
+    [
+     "craft-anything",
+     "stencilcraft",
+     "vectorcraft"
+    ]
+   ],
+   "craft_designcraft_format[b56f2a1d7408a322]": [
+    22475,
+    [
+     "designcraft"
+    ]
+   ],
+   "craft_kra[b52e0968c97207e5]": [
+    22398,
+    [
+     "designcraft",
+     "photocraft",
+     "stencilcraft"
+    ]
+   ],
+   "idna[e7e4cee3f8ab2d7b]": [
+    22055,
+    [
+     "filmcraft",
+     "gridcraft",
+     "vectorcraft"
+    ]
+   ],
+   "qrcodegen[90dbfd8f16f12bb4]": [
+    22026,
+    [
+     "designcraft",
+     "stencilcraft"
+    ]
+   ],
+   "imagesize[3759cc73dd6ca909]": [
+    21974,
+    8
+   ],
+   "gpu_allocator[ed2bfc5ffbd1815e]": [
+    21915,
+    6
+   ],
+   "wordcraft_geom[9ea8fe7a4205ed60]": [
+    21804,
+    [
+     "wordcraft"
+    ]
+   ],
+   "designcraft_format[141b154d0ed70f93]": [
+    21467,
+    [
+     "designcraft"
+    ]
+   ],
+   "craft_evm[1059037a0da42fae]": [
+    21329,
+    [
+     "craft-anything"
+    ]
+   ],
+   "futures_lite[7e2fe9bfed9e2a6]": [
+    21225,
+    [
+     "craft-anything",
+     "effectcraft",
+     "vectorcraft"
+    ]
+   ],
+   "craft_nest[a6b7e90c4391a18b]": [
+    21190,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "unicode_linebreak[c23f0a701b71f990]": [
+    21061,
+    4
+   ],
+   "rustc_demangle[857ba287754b76f8]": [
+    20595,
+    18
+   ],
+   "rsa[17c32194d6c7c71b]": [
+    20370,
+    [
+     "craft-anything"
+    ]
+   ],
+   "pxfm[7f6a2bd4d37b551e]": [
+    20304,
+    [
+     "designcraft",
+     "photocraft"
+    ]
+   ],
+   "toml_datetime[4716389240284fec]": [
+    20109,
+    17
+   ],
+   "bitflags[373180bf49888102]": [
+    19974,
+    7
+   ],
+   "craft_jsonc[5063ddba8f609e3c]": [
+    19669,
+    [
+     "craft-anything"
+    ]
+   ],
+   "symphonia_format_caf[2efe0e31a5621981]": [
+    19668,
+    5
+   ],
+   "zmij[c92a8434d3f7e8e8]": [
+    19548,
+    18
+   ],
+   "effectcraft_host[345dcc4c77742380]": [
+    19409,
+    [
+     "effectcraft"
+    ]
+   ],
+   "wayland_backend[ee6fca870983bd8b]": [
+    19175,
+    [
+     "effectcraft"
+    ]
+   ],
+   "simplecss[e98776f31461dad7]": [
+    19110,
+    8
+   ],
+   "craft_jxl[9154cd17d6b086e1]": [
+    19053,
+    [
+     "lightcraft"
+    ]
+   ],
+   "thin_vec[718a0bf6aa174225]": [
+    18983,
+    [
+     "effectcraft"
+    ]
+   ],
+   "craft_docpath[34c14cbecb264b99]": [
+    18963,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "effectcraft_plugin[aa0864f2762fb9fc]": [
+    18898,
+    [
+     "effectcraft"
+    ]
+   ],
+   "imagesize[2a0ab9fda563a499]": [
+    18672,
+    [
+     "designcraft",
+     "figcraft",
+     "stencilcraft"
+    ]
+   ],
+   "craft_font_cff2[4be84f5a13e900b8]": [
+    18433,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "untrusted[7015c9c475e30e7]": [
+    18401,
+    9
+   ],
+   "craft_png[6c198f17421a97f2]": [
+    18368,
+    [
+     "boxcraft",
+     "filmcraft"
+    ]
+   ],
+   "rfc6979[c5d3b5e168a9d060]": [
+    18310,
+    [
+     "lightcraft"
+    ]
+   ],
+   "primeorder[a5995e16d5a6df8]": [
+    18127,
+    [
+     "lightcraft"
+    ]
+   ],
+   "craft_pcraft_format[25f3c800dd4d6aee]": [
+    17903,
+    4
+   ],
+   "craft_platform[d2741e2374f52ba9]": [
+    17765,
+    4
+   ],
+   "data_url[a6aa4b2a35cbbce6]": [
+    17762,
+    8
+   ],
+   "symphonia_format_riff[ffd93117424a89a3]": [
+    17699,
+    [
+     "deckcraft",
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "vt100[bde4e1b8affb2560]": [
+    17655,
+    [
+     "craft-anything"
+    ]
+   ],
+   "async_lock[91ff1a96be18ad80]": [
+    17600,
+    [
+     "craft-anything",
+     "vectorcraft"
+    ]
+   ],
+   "rustls_pki_types[f142e6ce732da660]": [
+    17390,
+    9
+   ],
+   "craft_vectordrawable[200f341b3de5362c]": [
+    17208,
+    [
+     "figcraft"
+    ]
+   ],
+   "i_key_sort[3aa1f4143102ffe1]": [
+    17199,
+    [
+     "deckcraft"
+    ]
+   ],
+   "craft_font_metrics[b2add343be75c743]": [
+    17187,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "krilla_svg[fc88d68b9423269f]": [
+    17056,
+    [
+     "designcraft"
+    ]
+   ],
+   "ryu[7e1f2b1420019783]": [
+    16933,
+    9
+   ],
+   "craft_fcproj_format[286d3a0ccf8285ce]": [
+    16871,
+    [
+     "filmcraft"
+    ]
+   ],
+   "icu_calendar[efd24a4941c99e3d]": [
+    16728,
+    [
+     "lightcraft"
+    ]
+   ],
+   "wasmi_collections[6e4f5c2e4b213052]": [
+    16713,
+    5
+   ],
+   "digest[6a75cac399b90d3]": [
+    16659,
+    6
+   ],
+   "craft_naming[a55ddca2e540fd88]": [
+    16633,
+    [
+     "lightcraft",
+     "photocraft"
+    ]
+   ],
+   "loopcraft_audiofile[fae8e3340c86d4ed]": [
+    16304,
+    [
+     "loopcraft"
+    ]
+   ],
+   "loopcraft_automation[2f8567df309bccd6]": [
+    16293,
+    [
+     "loopcraft"
+    ]
+   ],
+   "lightcraft_color[cc9b218a3501b101]": [
+    16283,
+    [
+     "lightcraft"
+    ]
+   ],
+   "filmcraft_captions[5433e84e0625c2e6]": [
+    16266,
+    [
+     "filmcraft"
+    ]
+   ],
+   "hmac[893bab2b76552678]": [
+    16251,
+    6
+   ],
+   "craft_color[a30e72757b7f606a]": [
+    16217,
+    4
+   ],
+   "symphonia_format_caf[3d894eef813d735f]": [
+    16143,
+    [
+     "deckcraft",
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "craft_tar[863340f40f7d26e3]": [
+    16132,
+    [
+     "boxcraft",
+     "craft-anything"
+    ]
+   ],
+   "portable_pty[222f190455bbbe0d]": [
+    16110,
+    [
+     "craft-anything"
+    ]
+   ],
+   "rstar[7f6df433b1c423c6]": [
+    15936,
+    [
+     "cadcraft"
+    ]
+   ],
+   "ryu_js[e15e40d3048a1450]": [
+    15904,
+    [
+     "effectcraft"
+    ]
+   ],
+   "base64ct[c88ac719f501aa70]": [
+    15902,
+    [
+     "effectcraft",
+     "lightcraft",
+     "photocraft"
+    ]
+   ],
+   "lightcraft_geocode[7f0af2493eaee1b]": [
+    15746,
+    [
+     "lightcraft"
+    ]
+   ],
+   "craft_stream_codecs[ab87d2a1c3fcba89]": [
+    15590,
+    [
+     "designcraft",
+     "gridcraft",
+     "vectorcraft"
+    ]
+   ],
+   "craft_gainmap[208c245536495c]": [
+    15525,
+    [
+     "lightcraft"
+    ]
+   ],
+   "elliptic_curve[9de58a3a2bc030a3]": [
+    15250,
+    [
+     "lightcraft"
+    ]
+   ],
+   "wayland_sys[f45dcd7402a1f310]": [
+    15187,
+    6
+   ],
+   "concurrent_queue[13d599c3d4bc0696]": [
+    15138,
+    4
+   ],
+   "craft_pages[1a4710bfa35529ff]": [
+    15085,
+    [
+     "designcraft"
+    ]
+   ],
+   "craft_ora[7a8491bdbe13e61d]": [
+    14869,
+    [
+     "designcraft",
+     "photocraft",
+     "stencilcraft"
+    ]
+   ],
+   "craft_score[a728c489ddaeca38]": [
+    14774,
+    [
+     "soundcraft"
+    ]
+   ],
+   "soundcraft_video[eace4483a7d9a1dc]": [
+    14754,
+    [
+     "soundcraft"
+    ]
+   ],
+   "craft_sbs[127cce86ad387136]": [
+    14687,
+    [
+     "materialcraft"
+    ]
+   ],
+   "craft_font_features[989ac3dba23f41a6]": [
+    14425,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "craft_silhouette_studio[6533d15bc4beb9e8]": [
+    14390,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "craft_font_manager[a4b5c2d89a69e4c6]": [
+    14387,
+    [
+     "photocraft"
+    ]
+   ],
+   "craft_color_transform[4b46c062c20fbd87]": [
+    14315,
+    13
+   ],
+   "png[8473f1a59913252]": [
+    14249,
+    [
+     "craft-anything"
+    ]
+   ],
+   "log[233195237cb9ebfc]": [
+    14238,
+    18
+   ],
+   "craft_material_source[19595ce029eeed3c]": [
+    14193,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "once_cell[5a100edfeca4f16d]": [
+    14186,
+    12
+   ],
+   "glam[42fb455a3ef251cc]": [
+    14099,
+    [
+     "materialcraft",
+     "texturecraft"
+    ]
+   ],
+   "imbl_sized_chunks[5d122889ab465c6b]": [
+    14044,
+    [
+     "figcraft"
+    ]
+   ],
+   "base64[20a4e2ebb0c23d99]": [
+    14013,
+    13
+   ],
+   "jxl_jbr[a59784241c604e1e]": [
+    13827,
+    4
+   ],
+   "zbus_names[c68f538810db4368]": [
+    13586,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "async_process[755990f995ef8327]": [
+    13559,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "craft_dpx[7fcad60cdb35c8a9]": [
+    13534,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "ab_glyph_rasterizer[d58b0a7e02ac0178]": [
+    13476,
+    [
+     "lightcraft"
+    ]
+   ],
+   "craft_crw[7fa33ac8c8d874a9]": [
+    13394,
+    [
+     "figcraft",
+     "lightcraft",
+     "photocraft"
+    ]
+   ],
+   "slh_dsa[e9eaa765dac0c6b4]": [
+    13363,
+    [
+     "photocraft"
+    ]
+   ],
+   "zune_inflate[f40cebc089dbf69a]": [
+    13319,
+    15
+   ],
+   "base64[fd4cb06b62a4f23c]": [
+    13115,
+    13
+   ],
+   "regex[61fb661e79a1339a]": [
+    13100,
+    6
+   ],
+   "ab_glyph[89520c22a5b4e6fa]": [
+    13000,
+    [
+     "lightcraft"
+    ]
+   ],
+   "craft_gif[6b0be443a9369f1]": [
+    12853,
+    4
+   ],
+   "craft_media_source[7ae767dd1d024882]": [
+    12820,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "effectcraft_geom[bcb46c8684cfeb4e]": [
+    12800,
+    [
+     "effectcraft"
+    ]
+   ],
+   "bzip2_rs[eaa3eeff04c25bb8]": [
+    12760,
+    [
+     "craft-anything"
+    ]
+   ],
+   "lz4_flex[c9f74aac1717f3cd]": [
+    12472,
+    [
+     "photocraft",
+     "texturecraft"
+    ]
+   ],
+   "dragonbox_ecma[3a11fd084e221f53]": [
+    12408,
+    [
+     "craft-anything"
+    ]
+   ],
+   "symphonia_codec_alac[45b4d25fc9db08b5]": [
+    12320,
+    5
+   ],
+   "anyhow[2ce90e4658628057]": [
+    12288,
+    [
+     "craft-anything"
+    ]
+   ],
+   "spki[1d20f596d01b60dd]": [
+    12146,
+    [
+     "effectcraft",
+     "lightcraft",
+     "photocraft"
+    ]
+   ],
+   "symphonia_codec_alac[907916c873127946]": [
+    12085,
+    [
+     "deckcraft",
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "lightcraft_sysmem[b51e55fcc79b6f51]": [
+    12071,
+    [
+     "lightcraft"
+    ]
+   ],
+   "p256[8bc1bcac3af3a54b]": [
+    12057,
+    [
+     "craft-anything"
+    ]
+   ],
+   "avif_serialize[63803070e194c705]": [
+    12051,
+    12
+   ],
+   "jxl_threadpool[1ba9b5f0772864ae]": [
+    11995,
+    4
+   ],
+   "bzip2_rs[a37a3992804194c3]": [
+    11960,
+    [
+     "craft-anything",
+     "vectorcraft"
+    ]
+   ],
+   "thread_local[a823edb138dd45f3]": [
+    11940,
+    7
+   ],
+   "tokio_util[208566f8e309384]": [
+    11935,
+    4
+   ],
+   "wasmi_core[cb41111b36176097]": [
+    11719,
+    5
+   ],
+   "addr2line[51d24875318f0bd]": [
+    11487,
+    18
+   ],
+   "craft_shx[bdc38b9eed2cb1d]": [
+    11397,
+    [
+     "cadcraft"
+    ]
+   ],
+   "chacha20[2ce98fce94368aba]": [
+    11232,
+    [
+     "effectcraft",
+     "figcraft",
+     "lightcraft"
+    ]
+   ],
+   "poly1305[2190d539cce96af8]": [
+    11206,
+    [
+     "lightcraft"
+    ]
+   ],
+   "parking_lot[bcbdb4d32254dfde]": [
+    11049,
+    6
+   ],
+   "uuid[f068bb6696ad9259]": [
+    10936,
+    [
+     "boxcraft",
+     "soundcraft",
+     "vectorcraft"
+    ]
+   ],
+   "unicode_id_start[8b000930bf5c3d94]": [
+    10632,
+    [
+     "craft-anything"
+    ]
+   ],
+   "reverse": [
+    10537,
+    14
+   ],
+   "siphasher[3bea3ad6d7355e15]": [
+    10486,
+    9
+   ],
+   "unicode_width[be48979ce3235be9]": [
+    10440,
+    10
+   ],
+   "unicode_ident[89e6864b86e59bc5]": [
+    10376,
+    6
+   ],
+   "craft_http_url[22875e838c3435f7]": [
+    10284,
+    [
+     "lightcraft",
+     "vectorcraft"
+    ]
+   ],
+   "hybrid_array[dc6bf0ac6d305a65]": [
+    10200,
+    [
+     "lightcraft",
+     "photocraft"
+    ]
+   ],
+   "miniz_oxide[3555c4bc6872c70]": [
+    10184,
+    18
+   ],
+   "wayland_client[2a1659b8512b33f5]": [
+    10148,
+    [
+     "effectcraft"
+    ]
+   ],
+   "toml_writer[8dd947aa8cc37e6d]": [
+    10148,
+    [
+     "boxcraft",
+     "craft-anything"
+    ]
+   ],
+   "craft_gcode[7aee3049f7d7c369]": [
+    10143,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "symphonia_codec_adpcm[423399d3e3663b8b]": [
+    10126,
+    5
+   ],
+   "oem_cp[d1355b2f4dea7766]": [
+    10016,
+    [
+     "cadcraft",
+     "vectorcraft"
+    ]
+   ],
+   "blocking[be235d5ba0dc67e]": [
+    9948,
+    [
+     "craft-anything",
+     "vectorcraft"
+    ]
+   ],
+   "craft_tga[3f529b5f314192f5]": [
+    9921,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "semver[d35752f4a46f3e26]": [
+    9824,
+    [
+     "craft-anything",
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "emath[7332a393209b7f2c]": [
+    9764,
+    [
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "stencilcraft_kerf[cddae2036568eaf1]": [
+    9758,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "craft_har[2facea9e26687514]": [
+    9651,
+    [
+     "craft-anything"
+    ]
+   ],
+   "soundcraft_ltc[c0727796c18c46d7]": [
+    9648,
+    [
+     "soundcraft"
+    ]
+   ],
+   "craft_font_color[273cf5d2684d41ab]": [
+    9414,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "craft_y4m[edf0546fd2924f63]": [
+    9333,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "fixed_decimal[1dc512efe26a648d]": [
+    9322,
+    [
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "der[f49757187b67146d]": [
+    9313,
+    [
+     "craft-anything"
+    ]
+   ],
+   "fast_float2[1897d00d1b224e8e]": [
+    9156,
+    [
+     "effectcraft"
+    ]
+   ],
+   "landlock[db970cfe6b08f4b8]": [
+    9078,
+    [
+     "boxcraft",
+     "gridcraft"
+    ]
+   ],
+   "symphonia_utils_xiph[1996db40a6b1dd0a]": [
+    8923,
+    [
+     "deckcraft",
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "craft_sketch[df10e2a6365872da]": [
+    8899,
+    [
+     "figcraft"
+    ]
+   ],
+   "safetensors[f415649162d7a98a]": [
+    8878,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "polycool[c81700b4705311f]": [
+    8860,
+    8
+   ],
+   "md5[e590b6e613319d51]": [
+    8704,
+    9
+   ],
+   "bytes[105e3d7b61b95212]": [
+    8503,
+    11
+   ],
+   "stencilcraft_studio[be04ef56a649ca87]": [
+    8407,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "craft_stencilcraft_format[e021d989c6c72700]": [
+    8302,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "parlance[3500ab0712452c9]": [
+    8256,
+    [
+     "photocraft"
+    ]
+   ],
+   "pollster[cbb3f5c1c6edfcaa]": [
+    8253,
+    4
+   ],
+   "rand_chacha[1afc836b912276f7]": [
+    8225,
+    [
+     "craft-anything"
+    ]
+   ],
+   "oxc_allocator[e311cbf6fd5358c5]": [
+    8202,
+    [
+     "craft-anything"
+    ]
+   ],
+   "httparse[bc2f327a2a783bd6]": [
+    8193,
+    9
+   ],
+   "symphonia_codec_pcm[58772d886f2bd642]": [
+    8067,
+    [
+     "deckcraft",
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "craft_ecproj_format[d2a9c67c2474f9cb]": [
+    7996,
+    [
+     "effectcraft",
+     "filmcraft",
+     "vectorcraft"
+    ]
+   ],
+   "wayland_protocols[c543d5281d105a90]": [
+    7966,
+    [
+     "effectcraft"
+    ]
+   ],
+   "craft_mcmat[fdd0cc15c03c0e81]": [
+    7943,
+    [
+     "materialcraft",
+     "texturecraft"
+    ]
+   ],
+   "bytemuck[ec833b67469771ec]": [
+    7922,
+    15
+   ],
+   "zerovec[ea49eea07bb00764]": [
+    7871,
+    [
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "icu_decimal[745348f3e33d0b5e]": [
+    7801,
+    [
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "winnow[fc13b6baa43fcc2c]": [
+    7706,
+    17
+   ],
+   "typed_path[2e2a7bda525ebf3e]": [
+    7584,
+    13
+   ],
+   "roots[5ba54864482e0869]": [
+    7496,
+    [
+     "designcraft"
+    ]
+   ],
+   "craft_elf[45b5738b5e354b59]": [
+    7468,
+    [
+     "craft-anything"
+    ]
+   ],
+   "craft_sheet[5fed5f842b54ebcb]": [
+    7441,
+    [
+     "designcraft",
+     "gridcraft",
+     "wordcraft"
+    ]
+   ],
+   "i_tree[2e8d37156fe48eb0]": [
+    7418,
+    [
+     "deckcraft"
+    ]
+   ],
+   "craft_hdr[47a364a5d9179cc3]": [
+    7361,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "dashmap[8c74403c88595b15]": [
+    7351,
+    [
+     "effectcraft"
+    ]
+   ],
+   "spirv[1ee49aa5ec137d1c]": [
+    7339,
+    6
+   ],
+   "symphonia_codec_adpcm[4565c44f2d3894eb]": [
+    7208,
+    [
+     "deckcraft",
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "tinyvec[16a26a2116d848b0]": [
+    7170,
+    14
+   ],
+   "ed25519_dalek[c87f124d89d9a45d]": [
+    7076,
+    [
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "craft_font_instructions[2183ba628b7b7981]": [
+    7055,
+    4
+   ],
+   "craft_ai_agents[8171d4c1760b59ff]": [
+    7020,
+    14
+   ],
+   "craft_flags[1157e6381b5ab110]": [
+    7012,
+    14
+   ],
+   "futures_concurrency[78ef609da10dc68f]": [
+    6997,
+    [
+     "effectcraft"
+    ]
+   ],
+   "craft_sf2[f0847da447730f61]": [
+    6951,
+    [
+     "loopcraft"
+    ]
+   ],
+   "zerotrie[7c0876c25bbca99e]": [
+    6826,
+    7
+   ],
+   "soundcraft_midi[b9b88d89e7c8ec7b]": [
+    6687,
+    [
+     "soundcraft"
+    ]
+   ],
+   "futures_util[1302ec60b4e7d938]": [
+    6652,
+    5
+   ],
+   "hayro_postscript[cb35d551286cd582]": [
+    6642,
+    5
+   ],
+   "slotmap[5216f4140512dba2]": [
+    6576,
+    8
+   ],
+   "craft_file_formats[ff227f39e5e95c2b]": [
+    6542,
+    [
+     "designcraft",
+     "photocraft",
+     "stencilcraft"
+    ]
+   ],
+   "sha1[e7a8395a9c6c0615]": [
+    6428,
+    4
+   ],
+   "craft_webp[c4baae17e9a5afc3]": [
+    6421,
+    [
+     "effectcraft"
+    ]
+   ],
+   "process_wrap[2b7cb418170928f2]": [
+    6388,
+    [
+     "craft-anything"
+    ]
+   ],
+   "craft_font_info[2c058e4b8ee66598]": [
+    6238,
+    [
+     "photocraft",
+     "vectorcraft"
+    ]
+   ],
+   "craft_embroidery[4beebe252025582]": [
+    6058,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "craft_pkcs7[f987c7c8855ca53f]": [
+    5919,
+    [
+     "craft-anything"
+    ]
+   ],
+   "tracing_core[226cf104cc3f8fd2]": [
+    5834,
+    9
+   ],
+   "lz4_flex[8dff76484c635b1]": [
+    5821,
+    [
+     "effectcraft"
+    ]
+   ],
+   "stacker[1032a2a75ac672af]": [
+    5817,
+    [
+     "materialcraft"
+    ]
+   ],
+   "craft_crs[acb0ed349769eeb4]": [
+    5758,
+    [
+     "photocraft"
+    ]
+   ],
+   "async_channel[2af8b1fc0398f9ed]": [
+    5721,
+    [
+     "effectcraft",
+     "lightcraft",
+     "vectorcraft"
+    ]
+   ],
+   "clap_lex[5945f2d0cff658f9]": [
+    5706,
+    12
+   ],
+   "elliptic_curve[9e69649ec060b112]": [
+    5656,
+    [
+     "craft-anything"
+    ]
+   ],
+   "stencilcraft_testkit[843033ee27fee077]": [
+    5558,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "oxc_diagnostics[c82d15e9b8497761]": [
+    5540,
+    [
+     "craft-anything"
+    ]
+   ],
+   "khronos_egl[b289dfe70ae47809]": [
+    5523,
+    6
+   ],
+   "bitvec[5a5fcca2cbc76325]": [
+    5514,
+    [
+     "craft-anything"
+    ]
+   ],
+   "sha1[8af7c5a82f7b69fd]": [
+    5503,
+    4
+   ],
+   "color_quant[e6db2bcd1cc06c35]": [
+    5499,
+    13
+   ],
+   "getrandom[d2386a4fbddadb50]": [
+    5488,
+    17
+   ],
+   "p256[a05f86f04008c962]": [
+    5460,
+    [
+     "lightcraft"
+    ]
+   ],
+   "hashbrown[a18238b95522d87b]": [
+    5368,
+    [
+     "effectcraft"
+    ]
+   ],
+   "sha1_smol[76042069b02b3af5]": [
+    5345,
+    [
+     "soundcraft"
+    ]
+   ],
+   "signal_hook_registry[24862202fbfc9a54]": [
+    5329,
+    [
+     "boxcraft",
+     "vectorcraft"
+    ]
+   ],
+   "seccompiler[73035f69adc955be]": [
+    5316,
+    [
+     "gridcraft"
+    ]
+   ],
+   "icu_plurals[ab52eb4892a6ef86]": [
+    5278,
+    [
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "font_types[c9fa77c6cc51d838]": [
+    5228,
+    14
+   ],
+   "compiler_builtins[7455c7033890915b]": [
+    5212,
+    18
+   ],
+   "ratex_font[b69f26c4385f5072]": [
+    5194,
+    [
+     "gridcraft"
+    ]
+   ],
+   "ecolor[b77fe6a79db6a0cc]": [
+    5185,
+    [
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "vectorcraft_quicklook[c75e7f3b9278c54c]": [
+    5174,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "enumflags2[f75731e36168ddf8]": [
+    5106,
+    4
+   ],
+   "pollster[e64fc25d6fb1cafa]": [
+    5087,
+    [
+     "materialcraft",
+     "texturecraft"
+    ]
+   ],
+   "ratex_types[f68f5181b06fa1bf]": [
+    5084,
+    [
+     "gridcraft"
+    ]
+   ],
+   "cow_utils[c84c161fa8e55052]": [
+    5079,
+    [
+     "craft-anything",
+     "effectcraft"
+    ]
+   ],
+   "p384[8d78502540363e1e]": [
+    5053,
+    [
+     "lightcraft"
+    ]
+   ],
+   "filmcraft_geom[381c7290e63c50fd]": [
+    5024,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "craft_audio_dsp[49004c944c29bdea]": [
+    4990,
+    [
+     "soundcraft"
+    ]
+   ],
+   "hashbrown[458fb629cdba2227]": [
+    4932,
+    6
+   ],
+   "pulp[e923bd7e8c1208f9]": [
+    4907,
+    [
+     "lightcraft"
+    ]
+   ],
+   "craft_figma_rest[24c5cf8fe6112adb]": [
+    4787,
+    [
+     "figcraft"
+    ]
+   ],
+   "craft_font_cmap[42d2117a4aaba716]": [
+    4739,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "pkcs1[e83fbb4e766eb1f3]": [
+    4691,
+    [
+     "lightcraft"
+    ]
+   ],
+   "craft_pdf[72b12d006803ecdf]": [
+    4671,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "termcolor[f0a0bd7fef304f26]": [
+    4666,
+    [
+     "craft-anything"
+    ]
+   ],
+   "craft_raster_codecs[f45ac60a5a7c0b08]": [
+    4638,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "dirs_sys[655a78a441fbcda5]": [
+    4623,
+    16
+   ],
+   "rustls_native_certs[c45eb0799944fd02]": [
+    4541,
+    9
+   ],
+   "craft_fonts_build[34c79052d7acce69]": [
+    4396,
+    [
+     "effectcraft",
+     "lightcraft",
+     "vectorcraft"
+    ]
+   ],
+   "hypher[92d1aeb92af7212]": [
+    4376,
+    [
+     "designcraft"
+    ]
+   ],
+   "ecdsa[6f774af9edeca3fc]": [
+    4361,
+    [
+     "craft-anything"
+    ]
+   ],
+   "simdutf8[dd43fa6bf3871f23]": [
+    4288,
+    11
+   ],
+   "aes_gcm[484c2ea1d2b11386]": [
+    4194,
+    [
+     "lightcraft"
+    ]
+   ],
+   "icu_collections[ef2c9e15d7e1186]": [
+    4183,
+    10
+   ],
+   "primefield[aa7124e715aad8f]": [
+    4170,
+    [
+     "lightcraft"
+    ]
+   ],
+   "rustls_platform_verifier[5a004d8e4f854f13]": [
+    4160,
+    9
+   ],
+   "unicode_ccc[5a7d92d06c1fa64d]": [
+    4141,
+    [
+     "deckcraft",
+     "designcraft"
+    ]
+   ],
+   "const_oid[8928ff541cc99efd]": [
+    4121,
+    [
+     "effectcraft",
+     "lightcraft",
+     "photocraft"
+    ]
+   ],
+   "craft_codepage[5fa80d1487586a04]": [
+    4069,
+    7
+   ],
+   "polling[e1cdc30e6343a10a]": [
+    4050,
+    [
+     "craft-anything",
+     "vectorcraft"
+    ]
+   ],
+   "num_cpus[165e4d69888b7c26]": [
+    3993,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "icu_locale_fallback[ccb1ae35d6e70871]": [
+    3916,
+    [
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "symphonia_codec_pcm[5d87c73fa95e34d7]": [
+    3849,
+    5
+   ],
+   "hkdf[7d5409b360f68e4e]": [
+    3847,
+    [
+     "craft-anything"
+    ]
+   ],
+   "craft_macho[5665f81e25044cd9]": [
+    3822,
+    [
+     "craft-anything"
+    ]
+   ],
+   "strength_reduce[46c002d1497e6885]": [
+    3668,
+    [
+     "photocraft",
+     "soundcraft"
+    ]
+   ],
+   "filedescriptor[9eae57c34e51985b]": [
+    3632,
+    [
+     "craft-anything"
+    ]
+   ],
+   "keyring_core[7f22b60a42272f8c]": [
+    3628,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "ratex_lexer[63ef698d4ac9256c]": [
+    3616,
+    [
+     "gridcraft"
+    ]
+   ],
+   "symphonia[7d1921f4c4b2c530]": [
+    3588,
+    5
+   ],
+   "vst3[1774603675b3b4fc]": [
+    3585,
+    [
+     "soundcraft"
+    ]
+   ],
+   "hex[b8a1dd2618eddeb9]": [
+    3563,
+    [
+     "craft-anything",
+     "vectorcraft"
+    ]
+   ],
+   "iana_time_zone[9de809d6a973e6f1]": [
+    3556,
+    6
+   ],
+   "craft_pe[794a52af87b1436d]": [
+    3545,
+    [
+     "craft-anything"
+    ]
+   ],
+   "raw_window_handle[133041137e9d6947]": [
+    3541,
+    6
+   ],
+   "signal_hook[4e9347b541f3fe7a]": [
+    3539,
+    [
+     "boxcraft"
+    ]
+   ],
+   "dyn_stack[6f94d5d18795c66]": [
+    3456,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "equator[44b2344f9ad211e4]": [
+    3448,
+    [
+     "lightcraft"
+    ]
+   ],
+   "polyval[26f0430350773997]": [
+    3442,
+    [
+     "lightcraft"
+    ]
+   ],
+   "sec1[204d8874fac8fd1a]": [
+    3427,
+    [
+     "lightcraft"
+    ]
+   ],
+   "float8[4f1c6ad2e6cd9bb]": [
+    3397,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "chacha20poly1305[9ee809b7e6575aed]": [
+    3392,
+    [
+     "lightcraft"
+    ]
+   ],
+   "scoped_tls[caf11e274f6c4a3e]": [
+    3377,
+    [
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "same_file[57adf5420992f992]": [
+    3347,
+    6
+   ],
+   "craft_barcode[92a608504e40e91a]": [
+    3347,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "oxc_ecmascript[fe06be914b9dda43]": [
+    3319,
+    [
+     "craft-anything"
+    ]
+   ],
+   "calendrical_calculations[160b428a9b4c252d]": [
+    3304,
+    [
+     "lightcraft"
+    ]
+   ],
+   "mio[43e93530e5a7b488]": [
+    3299,
+    4
+   ],
+   "boxcraft_remote[be1223aea40bde89]": [
+    3207,
+    [
+     "boxcraft"
+    ]
+   ],
+   "parking_lot_core[9bbfae4544fbe648]": [
+    3196,
+    6
+   ],
+   "wnaf[ea207955b5dc90d9]": [
+    3101,
+    [
+     "lightcraft"
+    ]
+   ],
+   "zune_core[565a73cd92916ed6]": [
+    3083,
+    15
+   ],
+   "icu_pattern[623ffd239250b152]": [
+    3044,
+    [
+     "lightcraft"
+    ]
+   ],
+   "accesskit[c44351227c5473f0]": [
+    3001,
+    [
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "icu_provider_blob[4c4751ed08a6806f]": [
+    2827,
+    [
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "directories[1bb1241544b7cf18]": [
+    2825,
+    [
+     "boxcraft"
+    ]
+   ],
+   "chimera[aab3708fb8a3a9b8]": [
+    2807,
+    []
+   ],
+   "simd_adler32[1a461599336932c]": [
+    2789,
+    16
+   ],
+   "smithay_client_toolkit[a9a5825de3e45683]": [
+    2777,
+    [
+     "effectcraft"
+    ]
+   ],
+   "sys_locale[132845d0e751df62]": [
+    2756,
+    [
+     "effectcraft",
+     "lightcraft",
+     "wordcraft"
+    ]
+   ],
+   "anstyle[105d01596096a11a]": [
+    2740,
+    12
+   ],
+   "rustix_linux_procfs[834ea091025f60ef]": [
+    2714,
+    [
+     "materialcraft"
+    ]
+   ],
+   "stencilcraft_geom[1a246af22fcfc6f6]": [
+    2693,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "bumpalo[7dd28dc1cd89d9ca]": [
+    2648,
+    15
+   ],
+   "pkcs8[889a566961087926]": [
+    2628,
+    [
+     "lightcraft"
+    ]
+   ],
+   "craft_gzip[6e9285fbfc0b1b1]": [
+    2624,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "xmlwriter[d377faa8121d00c7]": [
+    2603,
+    8
+   ],
+   "hashlink[6907bf1e81999573]": [
+    2581,
+    [
+     "craft-anything"
+    ]
+   ],
+   "libloading[c85bac0a9b8886ea]": [
+    2577,
+    [
+     "soundcraft"
+    ]
+   ],
+   "craft_sniff[ee8e70592a777105]": [
+    2558,
+    4
+   ],
+   "pem_rfc7468[4a0146072d936321]": [
+    2506,
+    [
+     "effectcraft",
+     "lightcraft",
+     "photocraft"
+    ]
+   ],
+   "archery[2a7d4e4437e018ee]": [
+    2495,
+    [
+     "figcraft"
+    ]
+   ],
+   "ndarray[92fb64fc1adee903]": [
+    2430,
+    [
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "anstream[3924c77dd72b3819]": [
+    2420,
+    12
+   ],
+   "unicode_vo[a88a179b20814764]": [
+    2371,
+    8
+   ],
+   "hkdf[35efba43aa494d58]": [
+    2369,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "craft_gridcraft_format[72dac8767042be3a]": [
+    2340,
+    [
+     "gridcraft"
+    ]
+   ],
+   "craft_sqlite[e97d9e5ffe0cecb3]": [
+    2297,
+    [
+     "craft-anything",
+     "lightcraft"
+    ]
+   ],
+   "egui_wgpu[4818684a4deb1fd]": [
+    2273,
+    [
+     "effectcraft"
+    ]
+   ],
+   "strict_num[736eea72b7e688d7]": [
+    2251,
+    8
+   ],
+   "getrandom[37f55336cec26109]": [
+    2232,
+    9
+   ],
+   "md5[128976620dfa0ec5]": [
+    2206,
+    [
+     "designcraft"
+    ]
+   ],
+   "craft_ssip[ef454f77cfdc0e9b]": [
+    2188,
+    [
+     "wordcraft"
+    ]
+   ],
+   "naga_types[9f33e5710174823]": [
+    2185,
+    6
+   ],
+   "generic_array[4812202027375654]": [
+    2176,
+    5
+   ],
+   "soundcraft_model[8c20809d1b837983]": [
+    2148,
+    [
+     "soundcraft"
+    ]
+   ],
+   "hashlink[55c0576d5a2745ca]": [
+    2134,
+    [
+     "soundcraft"
+    ]
+   ],
+   "oxc_span[c9bfcbd315fef3de]": [
+    2127,
+    [
+     "craft-anything"
+    ]
+   ],
+   "craft_develop_model[6a26013a3a7def61]": [
+    2103,
+    [
+     "lightcraft"
+    ]
+   ],
+   "rustc_hash[325777423d5f4977]": [
+    2095,
+    10
+   ],
+   "hashbrown[c9e5653027ff22c1]": [
+    2082,
+    [
+     "craft-anything"
+    ]
+   ],
+   "stringprep[ef2d105c8a0d95fd]": [
+    2033,
+    9
+   ],
+   "craft_penpot[8980c8b25ad17253]": [
+    2025,
+    [
+     "figcraft"
+    ]
+   ],
+   "ctrlc[7b5f01afc3c25394]": [
+    2006,
+    [
+     "craft-anything"
+    ]
+   ],
+   "openssl_probe[782363224fcef89]": [
+    2000,
+    9
+   ],
+   "ordered_channel[7d7daa099164f60f]": [
+    1993,
+    7
+   ],
+   "wat[c92ff75c0db455c6]": [
+    1978,
+    5
+   ],
+   "cbc[ed483b8d55bc7ac3]": [
+    1898,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "stencilcraft_machine[651f4a4f2ee845d6]": [
+    1889,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "num_rational[dc812d11a3f66da]": [
+    1883,
+    12
+   ],
+   "crypto_bigint[e4e7b2a2cea6d916]": [
+    1873,
+    [
+     "craft-anything"
+    ]
+   ],
+   "serde_spanned[79c10804fc0643c7]": [
+    1870,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "font_types[3d18fa216926d3f6]": [
+    1859,
+    7
+   ],
+   "itoa[4aa2338624637dbd]": [
+    1855,
+    18
+   ],
+   "async_signal[8c900eb37d59a46b]": [
+    1842,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "phf[fb1f8098f3fcadbe]": [
+    1822,
+    [
+     "craft-anything",
+     "effectcraft"
+    ]
+   ],
+   "std_detect[43b1a4b88f8845f6]": [
+    1822,
+    18
+   ],
+   "lyon_geom[1945f7842e02b18]": [
+    1779,
+    [
+     "cadcraft"
+    ]
+   ],
+   "glifo[d5191e40e655675e]": [
+    1770,
+    7
+   ],
+   "soundcraft_au_host[5fc1173883496fc]": [
+    1729,
+    [
+     "soundcraft"
+    ]
+   ],
+   "jxl_oxide_common[f94433f37834e276]": [
+    1728,
+    4
+   ],
+   "cap_std[1345bf60d51aebe8]": [
+    1671,
+    [
+     "materialcraft",
+     "photocraft",
+     "texturecraft"
+    ]
+   ],
+   "lyon_path[50fa8619b8d64c83]": [
+    1664,
+    [
+     "cadcraft"
+    ]
+   ],
+   "nix[3e4005ba63f425ef]": [
+    1646,
+    [
+     "craft-anything"
+    ]
+   ],
+   "twox_hash[f4d328cbb78416fb]": [
+    1640,
+    7
+   ],
+   "vte[1b898c29035f7296]": [
+    1613,
+    [
+     "craft-anything"
+    ]
+   ],
+   "reflink_copy[15a9db5024312a36]": [
+    1567,
+    [
+     "craft-anything"
+    ]
+   ],
+   "strsim[1fc3f2e40ee0d1c6]": [
+    1560,
+    12
+   ],
+   "either[e7a1b72876a386f1]": [
+    1532,
+    [
+     "craft-anything"
+    ]
+   ],
+   "dyn_stack[1a43c61c24ec84cc]": [
+    1520,
+    [
+     "lightcraft"
+    ]
+   ],
+   "i_shape[644a3ff94842e1b]": [
+    1518,
+    [
+     "deckcraft"
+    ]
+   ],
+   "arraydeque[1593982074d011a0]": [
+    1512,
+    [
+     "craft-anything"
+    ]
+   ],
+   "oxc_str[9a895d21987d9676]": [
+    1494,
+    [
+     "craft-anything"
+    ]
+   ],
+   "lock_api[8a88daa263e9d91d]": [
+    1486,
+    6
+   ],
+   "memory_stats[732a990700c1c9cb]": [
+    1460,
+    [
+     "effectcraft"
+    ]
+   ],
+   "parking[7bd066b68178c7b5]": [
+    1423,
+    4
+   ],
+   "owned_ttf_parser[4daf0b4f38dce69c]": [
+    1359,
+    [
+     "lightcraft"
+    ]
+   ],
+   "phf[9f165a08be347deb]": [
+    1332,
+    5
+   ],
+   "cipher[cfd1f418307fd6e8]": [
+    1276,
+    [
+     "lightcraft"
+    ]
+   ],
+   "piper[964de561ee0b62b1]": [
+    1261,
+    [
+     "craft-anything"
+    ]
+   ],
+   "const_oid[cf1be7c7a497ad2e]": [
+    1242,
+    [
+     "craft-anything"
+    ]
+   ],
+   "craft_frame[7a21ad155ee14af4]": [
+    1233,
+    [
+     "effectcraft"
+    ]
+   ],
+   "slab[a7563dced04c08f8]": [
+    1222,
+    [
+     "craft-anything",
+     "vectorcraft"
+    ]
+   ],
+   "zcheapstr[8f24c5e8864cb689]": [
+    1220,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "craft_winprint_gdi[cc50c20319b08087]": [
+    1213,
+    [
+     "photocraft"
+    ]
+   ],
+   "foldhash[8032fd316fc7f711]": [
+    1111,
+    14
+   ],
+   "lightcraft_cameras[50cde2571c897e29]": [
+    1106,
+    [
+     "lightcraft"
+    ]
+   ],
+   "nix[d4064a62f8299bf5]": [
+    1058,
+    [
+     "craft-anything",
+     "gridcraft"
+    ]
+   ],
+   "small_btree[c8f252ab5566b86b]": [
+    1053,
+    [
+     "effectcraft"
+    ]
+   ],
+   "craft_font_os_fontconfig[bf1e2086565de927]": [
+    1040,
+    4
+   ],
+   "phf[ec388416159d9dc8]": [
+    1033,
+    [
+     "cadcraft",
+     "vectorcraft"
+    ]
+   ],
+   "dynify[3e255916b9f604eb]": [
+    1027,
+    [
+     "effectcraft"
+    ]
+   ],
+   "bit_vec[f225ae50aef2fba8]": [
+    1022,
+    6
+   ],
+   "foldhash[5cb272c6aad8fa40]": [
+    1005,
+    [
+     "craft-anything"
+    ]
+   ],
+   "deunicode[885baab5d38383ab]": [
+    1002,
+    [
+     "figcraft"
+    ]
+   ],
+   "partition_point": [
+    977,
+    9
+   ],
+   "adler2[9a0d4d1d5104cf2b]": [
+    968,
+    18
+   ],
+   "i_float[ee706af5f40bb58f]": [
+    968,
+    [
+     "deckcraft"
+    ]
+   ],
+   "craft_preview_policy[4f21e54029723694]": [
+    949,
+    [
+     "effectcraft"
+    ]
+   ],
+   "getrandom[6f862d064822676a]": [
+    948,
+    16
+   ],
+   "bit_set[4f1974a4063b68c7]": [
+    946,
+    [
+     "designcraft",
+     "gridcraft"
+    ]
+   ],
+   "core_detect[b184aaef0c5d04b7]": [
+    941,
+    11
+   ],
+   "primal_check[173997f1e4b6fb1d]": [
+    940,
+    [
+     "photocraft",
+     "soundcraft"
+    ]
+   ],
+   "memchr[de10255618ae5aba]": [
+    902,
+    18
+   ],
+   "calloop[aa193ef39f92e13a]": [
+    881,
+    [
+     "effectcraft"
+    ]
+   ],
+   "guillotiere[2fd47d8b9444c537]": [
+    875,
+    7
+   ],
+   "__rustc[2adb0b527080401f]": [
+    874,
+    18
+   ],
+   "raw_cpuid[11ddf5e2fbb5291d]": [
+    842,
+    [
+     "lightcraft"
+    ]
+   ],
+   "ahash[d31a7cb7680ed642]": [
+    802,
+    [
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "dirs[475cba9603bf6eb7]": [
+    797,
+    15
+   ],
+   "litemap[2b56b0690143e520]": [
+    794,
+    [
+     "craft-anything",
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "nix[3e3a1b2b1ed8621d]": [
+    790,
+    [
+     "craft-anything"
+    ]
+   ],
+   "wgpu_naga_bridge[ec76ffb052008d9]": [
+    786,
+    6
+   ],
+   "async_fs[db3899f44daef966]": [
+    746,
+    [
+     "craft-anything"
+    ]
+   ],
+   "icu_provider_adapters[d6d85616fb30e89b]": [
+    741,
+    [
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "hmac[8cc9db75b4c24b1]": [
+    737,
+    [
+     "craft-anything"
+    ]
+   ],
+   "oxc_data_structures[6fc9c8867e0ae8e6]": [
+    725,
+    [
+     "craft-anything"
+    ]
+   ],
+   "unicode_properties[4543fb282bca0230]": [
+    717,
+    6
+   ],
+   "pkcs1[ede3cd136a9ce249]": [
+    717,
+    [
+     "craft-anything"
+    ]
+   ],
+   "form_urlencoded[f407766249ae4a0e]": [
+    716,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "crc[5afec51a784703fb]": [
+    714,
+    [
+     "boxcraft",
+     "craft-anything",
+     "vectorcraft"
+    ]
+   ],
+   "oxc_syntax[86990f90c6ad1c3f]": [
+    695,
+    [
+     "craft-anything"
+    ]
+   ],
+   "stencilcraft_dispatch[758b317d20b53526]": [
+    694,
+    [
+     "stencilcraft"
+    ]
+   ],
+   "writeable[a48344be2cefa136]": [
+    687,
+    [
+     "lightcraft"
+    ]
+   ],
+   "percent_encoding[21fa6cafd77b5ae4]": [
+    684,
+    12
+   ],
+   "select_nth_unstable_by": [
+    663,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "memmap2[8910808098d1ffc5]": [
+    654,
+    9
+   ],
+   "fastrand[8da04fe5b49ef9c5]": [
+    636,
+    11
+   ],
+   "caseless[232979fc766e83cb]": [
+    589,
+    [
+     "designcraft"
+    ]
+   ],
+   "rand[a5622887b154d8ba]": [
+    578,
+    [
+     "craft-anything"
+    ]
+   ],
+   "oneshot[c950ec651c35078d]": [
+    577,
+    [
+     "effectcraft"
+    ]
+   ],
+   "filetime[16283fd333ed5286]": [
+    569,
+    [
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "dpi[3df7374336987299]": [
+    537,
+    [
+     "effectcraft"
+    ]
+   ],
+   "wordcraft_control_key[fabcc2d082ae6940]": [
+    525,
+    [
+     "wordcraft"
+    ]
+   ],
+   "ghash[d73c88f9bc3344f1]": [
+    518,
+    [
+     "lightcraft"
+    ]
+   ],
+   "icu_time[46fff842f62e7b47]": [
+    517,
+    [
+     "lightcraft"
+    ]
+   ],
+   "dirs[a329e15db501791c]": [
+    516,
+    [
+     "craft-anything"
+    ]
+   ],
+   "bit_vec[2666cad1083d6b17]": [
+    512,
+    [
+     "designcraft",
+     "gridcraft"
+    ]
+   ],
+   "raw_cpuid[c235251d71a290e9]": [
+    492,
+    [
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "itertools[c4b57d2c8bd83e48]": [
+    489,
+    [
+     "designcraft"
+    ]
+   ],
+   "ctutils[19beb91fcec3f410]": [
+    486,
+    [
+     "lightcraft"
+    ]
+   ],
+   "phf_shared[da31f086b296513b]": [
+    467,
+    [
+     "craft-anything"
+    ]
+   ],
+   "x25519_dalek[3bcb54e2222afcb7]": [
+    453,
+    [
+     "lightcraft"
+    ]
+   ],
+   "ed25519[37e70b4b4ad7c131]": [
+    450,
+    [
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "zeroize[c0e3b58c884f71fd]": [
+    448,
+    5
+   ],
+   "phf_shared[f8a08bcae7d539cb]": [
+    439,
+    [
+     "cadcraft",
+     "vectorcraft"
+    ]
+   ],
+   "alloc_stdlib[b230275b20cafbcc]": [
+    430,
+    [
+     "lightcraft",
+     "vectorcraft"
+    ]
+   ],
+   "unicode_script[85e5830ba9af2878]": [
+    428,
+    10
+   ],
+   "fs4[5aeb5619f63bbb9b]": [
+    394,
+    [
+     "lightcraft"
+    ]
+   ],
+   "libsqlite3_sys[a64c93a31deba063]": [
+    393,
+    [
+     "soundcraft"
+    ]
+   ],
+   "constant_time_eq[b59a722262f30c0d]": [
+    392,
+    13
+   ],
+   "utf_types[250a6a19d0f20507]": [
+    384,
+    [
+     "filmcraft",
+     "gridcraft",
+     "vectorcraft"
+    ]
+   ],
+   "xdg_home[b31e1d83d20d9e66]": [
+    383,
+    [
+     "craft-anything"
+    ]
+   ],
+   "fixedbitset[4e347d027a9d7e5c]": [
+    365,
+    [
+     "effectcraft"
+    ]
+   ],
+   "rand_core[8f816f0540f3c9fc]": [
+    364,
+    [
+     "craft-anything"
+    ]
+   ],
+   "unicode_bidi_mirroring[592a48d737dd7ca2]": [
+    329,
+    [
+     "deckcraft",
+     "designcraft"
+    ]
+   ],
+   "utf8_iter[45e5236cc505443f]": [
+    311,
+    [
+     "filmcraft",
+     "gridcraft",
+     "vectorcraft"
+    ]
+   ],
+   "sort_unstable_by": [
+    292,
+    [
+     "craft-anything"
+    ]
+   ],
+   "aligned_vec[2b495507c24cbb5e]": [
+    277,
+    13
+   ],
+   "linebender_resource_handle[fae8df442c199f32]": [
+    274,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "atomic_waker[2a2b9b43cae7b4e7]": [
+    272,
+    [
+     "craft-anything"
+    ]
+   ],
+   "utf8_zero[1ee4d369719db4cc]": [
+    267,
+    9
+   ],
+   "compact_str[5e48f1b7da9617a6]": [
+    265,
+    [
+     "craft-anything"
+    ]
+   ],
+   "kvm_ioctls[165bbabc161c728e]": [
+    265,
+    [
+     "boxcraft"
+    ]
+   ],
+   "symphonia[74c4770af86bb7a1]": [
+    264,
+    [
+     "deckcraft",
+     "effectcraft",
+     "filmcraft"
+    ]
+   ],
+   "rand[4770290e9478489d]": [
+    261,
+    [
+     "effectcraft",
+     "figcraft"
+    ]
+   ],
+   "block_buffer[e3e2226b898ad135]": [
+    256,
+    [
+     "lightcraft"
+    ]
+   ],
+   "bit_set[40223182646850e6]": [
+    254,
+    6
+   ],
+   "icu_properties[5d0f05574d7c9cf2]": [
+    239,
+    [
+     "photocraft"
+    ]
+   ],
+   "tinystr[a7c06ba63ef6da12]": [
+    233,
+    [
+     "lightcraft"
+    ]
+   ],
+   "num_integer[bc3b89bbf057f9e1]": [
+    194,
+    [
+     "photocraft",
+     "soundcraft"
+    ]
+   ],
+   "endi[4d58d2fc61a3f35a]": [
+    188,
+    [
+     "craft-anything",
+     "vectorcraft"
+    ]
+   ],
+   "cpu_time[528d350f2b2e1279]": [
+    183,
+    [
+     "effectcraft"
+    ]
+   ],
+   "craft_tracked[70d81a7892c155f0]": [
+    180,
+    [
+     "effectcraft",
+     "lightcraft",
+     "photocraft"
+    ]
+   ],
+   "subtle[53530dc1debbecf]": [
+    177,
+    9
+   ],
+   "signature[aa66b648ea4a6513]": [
+    177,
+    [
+     "lightcraft"
+    ]
+   ],
+   "float_next_after[7886b86265606532]": [
+    162,
+    [
+     "cadcraft"
+    ]
+   ],
+   "vmm_sys_util[d126a3ff667f3f0b]": [
+    156,
+    [
+     "boxcraft"
+    ]
+   ],
+   "gethostname[981e40fe3d97c398]": [
+    145,
+    4
+   ],
+   "imgref[529bddc2e595ca6]": [
+    141,
+    12
+   ],
+   "panic_unwind[82947f1ba1557a5d]": [
+    137,
+    18
+   ],
+   "utf16_iter[96e5affbfe6897cd]": [
+    134,
+    [
+     "effectcraft"
+    ]
+   ],
+   "sec1[b226e8679725a7c6]": [
+    128,
+    [
+     "craft-anything"
+    ]
+   ],
+   "to_vec_in": [
+    125,
+    18
+   ],
+   "unicode_general_category[81382215d1e5af03]": [
+    124,
+    [
+     "stencilcraft",
+     "vectorcraft"
+    ]
+   ],
+   "craft_gpu[692a74633095bb97]": [
+    121,
+    [
+     "materialcraft"
+    ]
+   ],
+   "craft_font_os_windows[52a39635c8de3052]": [
+    103,
+    [
+     "photocraft",
+     "vectorcraft",
+     "wordcraft"
+    ]
+   ],
+   "filmcraft_time[87f30a7df3087eb3]": [
+    100,
+    [
+     "filmcraft"
+    ]
+   ],
+   "yaxpeax_arch[9604b729a6efd1cf]": [
+    99,
+    [
+     "craft-anything"
+    ]
+   ],
+   "euclid[ba6061c5c338e323]": [
+    96,
+    [
+     "cadcraft"
+    ]
+   ],
+   "dlib[6c1a2e18081f0cba]": [
+    91,
+    4
+   ],
+   "object[8b72cb8d984d0f9a]": [
+    78,
+    18
+   ],
+   "write_default": [
+    70,
+    18
+   ],
+   "psm[e095a411b7e2de59]": [
+    57,
+    [
+     "materialcraft"
+    ]
+   ],
+   "rand_core[fc077c7e3b02c986]": [
+    55,
+    [
+     "lightcraft"
+    ]
+   ],
+   "inventory[aa4f1ed548a11b7c]": [
+    28,
+    17
+   ],
+   "errno[a79031d0c0c68130]": [
+    24,
+    [
+     "boxcraft",
+     "vectorcraft"
+    ]
+   ],
+   "inout[65d1613774febb4d]": [
+    21,
+    [
+     "craft-anything"
+    ]
+   ],
+   "inout[d0bdfee3935e1a7]": [
+    21,
+    [
+     "vectorcraft"
+    ]
+   ],
+   "crypto_common[9fa44e2ea90cdf55]": [
+    21,
+    [
+     "lightcraft"
+    ]
+   ],
+   "self_cell[a2bf5f57117629e6]": [
+    20,
+    [
+     "craft-anything",
+     "effectcraft",
+     "lightcraft"
+    ]
+   ],
+   "libc[6bf6df6780859eb6]": [
+    12,
+    [
+     "craft-anything"
+    ]
+   ],
+   "colorchoice[e958d8b67206d45f]": [
+    8,
+    [
+     "boxcraft"
+    ]
+   ],
+   "craft_indd[5155e82aaf289a9b]": [
+    6,
+    [
+     "designcraft"
+    ]
+   ]
+  }
+ }
+}
