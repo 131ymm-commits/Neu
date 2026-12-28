@@ -12,8 +12,11 @@ WORK, OUT, CACHE, ALSO = (Path(os.environ.get(k, v)) for k, v in (("WORK", "/wor
 ASK, SPOT = Path(os.environ.get("ASK", HERE / "ask")), Path(os.environ.get("SPOT", "/tmp/spot"))
 CLOCK = Path(os.environ.get("CLOCK", "/tmp/clock.so"))                       # настенные часы стоят на одной минуте (clock.c)
 MASKS = [(re.compile(p), s) for p, s in ((r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", "UUID"), (r"\.tmp[A-Za-z0-9]{6}", ".tmp"), (r"(?<=1798459200000-)\d+|\d+(?=-18f5691d1f088000)", "ПРОЦЕСС"),
-    (r"/work/(?:clones/[\w-]+|chimera)/target/release/build/([\w-]+)/[0-9a-f]{16}", r"/СБОРКА/\1"), (r"(?<=CPU path tracer, )\d+\.\d+ s", "ВРЕМЯ"))]
-# «ПРОЦЕСС»: soundcraft и filmcraft кладут в имена папок номер процесса рядом со временем, а время стоит. Две последние добавлены после первого круга (DEVIATIONS.md, п. 14): путь к папке, где программу собирали, и время рисования у texturecraft
+    (r"/work/(?:clones/[\w-]+|chimera)/target/release/build/([\w-]+)/[0-9a-f]{16}", r"/СБОРКА/\1"), (r"(?<=CPU path tracer, )\d+\.\d+ s", "ВРЕМЯ"),
+    (r'(\\*"(?:ms|duration_ms|layoutMs|cookMs|countMs|lastAppendMs|openSeconds|render_fps|frames_per_second|(?:render|wall|encode|write|encode_write)_seconds)\\*":\s*)[\d.]+(?:e-?\d+)?', r"\1ВРЕМЯ"), (r'(ВРЕМЯ,\s*\\*"seconds\\*":\s*)[\d.]+(?:e-?\d+)?', r"\1ВРЕМЯ"), (r'(\\*"seconds\\*":\s*)[\d.]+(?:e-?\d+)?(?=,\s*\\*"timing)', r"\1ВРЕМЯ"),
+    (r"((?:exported \S+|rendered \d+x\d+|snapshot: done|done: [^\n\\]*) in )[\d.]+(?= ?m?s\b)", r"\1ВРЕМЯ"), (r"(\(\d+×\d+, )[\d.]+(?= ms, )", r"\1ВРЕМЯ"), (r"export took [^\n\"\\]*", "export took ВРЕМЯ"))]
+# «ПРОЦЕСС»: soundcraft и filmcraft кладут в имена папок номер процесса рядом со временем, а время стоит. «СБОРКА» и время рисования у texturecraft добавлены после первого круга (DEVIATIONS.md, п. 14)
+# Остальное время — после проверки отчёта (п. 29): только поля, которые программа измеряет сама. «seconds» как настройка (photocraft, actions.setPlayback) остаётся; стирается лишь рядом с render_fps и timing
 def plain(text):
     for p, s in MASKS: text = p.sub(s, text)
     return text
