@@ -1,0 +1,95 @@
+{
+ "клон": "wordcraft",
+ "снимок": "f3e32b1f76a3f0606573ca073c2db9901dae1611",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "craft-libs": [
+   "c09cc994ba80"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "winprint.rs": [
+   "74f630be45b7",
+   "ec99944368d2"
+  ],
+  "egui": [
+   "dab3e05b3ee4"
+  ],
+  "harfbuzz": [
+   "f32ed1e548ea"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [
+  "repository = \"https://github.com/storytold/wordcraft\""
+ ],
+ "ставит себе": [
+  "run: sudo apt-get update && sudo apt-get install -y pkg-config libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgtk-3-dev libfontconfig1-dev libfreetype-dev"
+ ],
+ "своя ревизия": "c09cc994ba80",
+ "минут всего": 75.1,
+ "своя": {
+  "всего проверок": 8214,
+  "доля": "1/3",
+  "запущено": 2756,
+  "прошли оба раза": 2753,
+  "не прошли оба раза": 3,
+  "сборка, минут": 31.8,
+  "минут": 37.7,
+  "примеры непрошедших": [
+   "wordcraft-engine cmd::packs::tests::swiss_german_and_portugal_portuguese_keep_their_languages_rules",
+   "wordcraft-pdf tests::thai_sara_am_and_standalone_sara_aa_extract_cleanly",
+   "wordcraft-ui-egui i18n::audit::untranslated_interface_text"
+  ]
+ },
+ "общая": {
+  "подмен добавлено": [
+   "kurbo",
+   "simplecss",
+   "skrifa",
+   "usvg",
+   "vello_common",
+   "vello_cpu"
+  ],
+  "подмен убрано": [],
+  "поднять пакетов": 21,
+  "поднялось": 21,
+  "всего проверок": 8214,
+  "доля": "1/3",
+  "запущено": 2756,
+  "прошли оба раза": 2750,
+  "не прошли оба раза": 6,
+  "сборка, минут": 31.3,
+  "минут": 37.3,
+  "примеры непрошедших": [
+   "wordcraft-engine cmd::packs::tests::swiss_german_and_portugal_portuguese_keep_their_languages_rules",
+   "wordcraft-pdf tests::thai_sara_am_and_standalone_sara_aa_extract_cleanly",
+   "wordcraft-ui-egui agents::tests::an_agent_saves_inside_its_folder_and_is_refused_outside",
+   "wordcraft-ui-egui agents::tests::without_the_flag_the_persons_consent_starts_and_stops_the_agent_link",
+   "wordcraft-ui-egui i18n::audit::untranslated_interface_text",
+   "wordcraft::bin/wordcraft launch_profile::tests::launcher_and_plain_version_queries_are_recognized"
+  ]
+ },
+ "сравнение": {
+  "проверок, проходящих на своей": 2753,
+  "из них проходят на общей": 2750,
+  "сломались": 3,
+  "исчезли": 0,
+  "то так, то эдак": 0,
+  "починились": 0,
+  "какие сломались": [
+   "wordcraft-ui-egui agents::tests::an_agent_saves_inside_its_folder_and_is_refused_outside",
+   "wordcraft-ui-egui agents::tests::without_the_flag_the_persons_consent_starts_and_stops_the_agent_link",
+   "wordcraft::bin/wordcraft launch_profile::tests::launcher_and_plain_version_queries_are_recognized"
+  ],
+  "какие исчезли": []
+ },
+ "почему сломались": {
+  "wordcraft::bin/wordcraft launch_profile::tests::launcher_and_plain_version_queries_are_recognized": "thread 'launch_profile::tests::launcher_and_plain_version_queries_are_recognized' (62053) panicked at apps/wordcraft/src/launch_profile.rs:166:17\nthread 'launch_profile::tests::launcher_and_plain_version_queries_are_recognized' (62053) panicked at apps/wordcraft/src/launch_profile.rs:166:17:\nassertion failed: separated.is_version_query()\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "wordcraft-ui-egui agents::tests::an_agent_saves_inside_its_folder_and_is_refused_outside": "thread 'agents::tests::an_agent_saves_inside_its_folder_and_is_refused_outside' (65979) panicked at crates/ui-egui/src/agents/tests.rs:148:69\nthread 'agents::tests::an_agent_saves_inside_its_folder_and_is_refused_outside' (65979) panicked at crates/ui-egui/src/agents/tests.rs:148:69:\nthe window accepts agents\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "wordcraft-ui-egui agents::tests::without_the_flag_the_persons_consent_starts_and_stops_the_agent_link": "thread 'agents::tests::without_the_flag_the_persons_consent_starts_and_stops_the_agent_link' (65987) panicked at crates/ui-egui/src/agents/tests.rs:124:5\nthread 'agents::tests::without_the_flag_the_persons_consent_starts_and_stops_the_agent_link' (65987) panicked at crates/ui-egui/src/agents/tests.rs:124:5:\nlet in: the link serves\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+ }
+}
