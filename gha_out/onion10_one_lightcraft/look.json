@@ -1,0 +1,20 @@
+{
+ "--version": [
+  0,
+  "lightcraft-cli 0.24.0"
+ ],
+ "подкоманды": [],
+ "разговор": {
+  "слова": [
+   "mcp",
+   "--headless"
+  ],
+  "ответила": true,
+  "о себе": {
+   "name": "lightcraft",
+   "title": "LightCraft",
+   "version": "0.24.0"
+  }
+ },
+ "инструментов": 16
+}
