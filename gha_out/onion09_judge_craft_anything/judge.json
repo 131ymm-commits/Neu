@@ -1,0 +1,36 @@
+{
+ "клон": "craft-anything",
+ "снимок": "1ef349279e543643774c152f500fd3d8a205f2ba",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "craft-libs": [
+   "763a806e44bc"
+  ],
+  "egui": [
+   "399fc6e0ea65"
+  ],
+  "vectorcraft": [
+   "6b3a6b8788eb"
+  ],
+  "winit": [
+   "3fd7ae64762f"
+  ]
+ },
+ "записано без rev": [
+  "# `eframe` and `egui_kittest` above resolve `egui-wgpu` from `storytold/egui.git`; override it",
+  "[patch.\"https://github.com/storytold/egui.git\"]",
+  "repository = \"https://github.com/storytold/craft-anything\""
+ ],
+ "ставит себе": [],
+ "своя ревизия": "763a806e44bc",
+ "минут всего": 19.9,
+ "судья": {
+  "пакеты": [
+   "egui-wgpu"
+  ],
+  "проверок": 6543,
+  "покраснели": 0,
+  "покраснели и во второй раз": [],
+  "замечена": false
+ }
+}
