@@ -2,19 +2,19 @@
   python3 -B judge.py КЛОН own             только Р, дважды: какие вопросы годны (до первой сверки с химерой)
   python3 -B judge.py КЛОН ВИД [ВИД…]      Р, Х, Р, Х; ВИД — «обычная», «закреплённая», «порча 3» … (папка /cache/x/ВИД с файлом chimera)
 Вопросы — ask/КЛОН.json: разговоры (сеансы просьб к режиму для агентов) и файлы (команды и то, что они создали). Третий судья — собственные проверки программы из архива nextest.
-Каждый прогон начинается с пустой домашней папки по одному и тому же пути; программа лежит по одному и тому же пути; часы у всех начинаются с одной минуты."""
+Каждый прогон начинается с пустой домашней папки по одному и тому же пути; программа лежит по одному и тому же пути; настенные часы у всех стоят на одной минуте."""
 import hashlib, json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 from talk import Talk
 HERE = Path(__file__).resolve().parent; PAST = HERE.parents[1] / "2026-12-28_ONION-09/run"; sys.path.insert(0, str(PAST)); import layer as L
 WORK, OUT, CACHE, ALSO = (Path(os.environ.get(k, v)) for k, v in (("WORK", "/work"), ("OUT", "/out"), ("CACHE", "/cache"), ("ALSO", "/also")))
 ASK, SPOT = Path(os.environ.get("ASK", HERE / "ask")), Path(os.environ.get("SPOT", "/tmp/spot"))
-CLOCK = next((str(p) for p in Path("/usr/lib").glob("*/faketime/libfaketimeMT.so.1")), None)       # часы начинаются с одной минуты; ход у них обычный
+CLOCK = Path(os.environ.get("CLOCK", "/tmp/clock.so"))                       # настенные часы стоят на одной минуте (clock.c)
 MASKS = [(re.compile(p), s) for p, s in ((r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", "UUID"), (r"\.tmp[A-Za-z0-9]{6}", ".tmp"))]
 def plain(text):
     for p, s in MASKS: text = p.sub(s, text)
     return text
-def env(): return {"PATH": "/usr/bin:/bin", "HOME": str(SPOT / "home"), "LANG": "C.UTF-8", "TMPDIR": str(SPOT / "tmp"), **({"LD_PRELOAD": CLOCK, "FAKETIME": "@2026-12-28 12:00:00", "FAKETIME_DONT_FAKE_MONOTONIC": "1"} if CLOCK else {})}
+def env(): return {"PATH": "/usr/bin:/bin", "HOME": str(SPOT / "home"), "LANG": "C.UTF-8", "TZ": "UTC", "TMPDIR": str(SPOT / "tmp"), "LD_PRELOAD": str(CLOCK)}
 def fresh(app, file):
     """Чистое место: программа и пустые папки. Имя химеры — жёсткая ссылка на неё."""
     shutil.rmtree(SPOT, ignore_errors=True); [(SPOT / d).mkdir(parents=True) for d in ("bin", "home", "tmp", "room")]; shutil.copy2(file, SPOT / "whole"); os.link(SPOT / "whole", SPOT / "bin" / app); return SPOT / "bin" / app
@@ -51,7 +51,7 @@ def make(it, app, file, found):
         found[f'{it["имя"]}: команда {i}'] = plain(said)
     files(it["имя"], found)
 def ask(name, file):
-    plan, found = json.loads((ASK / f"{name}.json").read_text()), {}
+    plan, found = json.loads(next(d / f"{name}.json" for d in (ASK, OUT) if (d / f"{name}.json").exists()).read_text()), {}          # до утверждения списка — черновик из /out
     for it in plan.get("разговоры", []): talk(it, f"{name}-cli", file, found)
     for it in plan.get("файлы", []): make(it, f"{name}-cli", file, found)
     return found
@@ -88,7 +88,8 @@ def verdict(own, new):
 
 def main(name, kinds):
     """Порядок прогонов: Р, все виды, снова Р, снова все виды. Для порчи второй прогон нужен, только если первый что-то заметил."""
-    began = time.time(); own = ALSO / "p" / f"{name}-cli"; tree = WORK / "clones" / name; kinds = [k for k in kinds if k != "own"]; answers = {k: {"программа": name, "вид": k, "часы": bool(CLOCK)} for k in kinds or ["own"]}; file = lambda k: CACHE / "x" / k / "chimera"
+    if not CLOCK.exists(): subprocess.run(["cc", "-shared", "-fPIC", "-O1", "-o", str(CLOCK), str(HERE / "clock.c")], check=True)
+    began = time.time(); own = ALSO / "p" / f"{name}-cli"; tree = WORK / "clones" / name; kinds = [k for k in kinds if k != "own"]; answers = {k: {"программа": name, "вид": k} for k in kinds or ["own"]}; file = lambda k: CACHE / "x" / k / "chimera"
     def save():
         for k, a in answers.items(): a["минут всего"] = round((time.time() - began) / 60, 1); (OUT / f"judge_{k.replace(' ', '_')}.json").write_text(json.dumps(a, ensure_ascii=False, indent=1) + "\n")
     def rounds(once):

@@ -4,10 +4,10 @@ from pathlib import Path
 FOUND = Path(__file__).resolve().parent / "words.json"                       # слова запуска, найденные осмотром отдельных программ (look.py)
 ROOTS = (["--automation-read-root", "{r}", "--automation-write-root", "{r}"], ["--read-root", "{r}", "--write-root", "{r}"], [])
 WAYS = [["mcp", *head, *roots] for head in (["--headless"], []) for roots in ROOTS]
-def wake(app, name, env, root, wait=60):
+def wake(app, name, env, root, words=None, wait=60):
     """Разговор с программой: слова запуска — найденные раньше, иначе первые подошедшие. Ответ: разговор и слова с {r} вместо папки, где ей можно читать и писать."""
     known = json.loads(FOUND.read_text()) if FOUND.exists() else {}
-    for way in [known[name]] if name in known else WAYS:
+    for way in [words] if words else [known[name]] if name in known else WAYS:
         t = Talk([app, *(w.replace("{r}", str(root)) for w in way)], env, root, wait)
         if t.hello: return t, way
         t.close()

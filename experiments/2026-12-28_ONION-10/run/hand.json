@@ -1,0 +1,240 @@
+{
+"gridcraft": {
+  "новый": [["new_workbook", {"sample": "budget"}]],
+  "файлы": [
+   {"имя": "книга", "вход": {"in.csv": "name,qty,price\npen,3,1.5\nink,2,7.25\nпапка,5,4\n"}, "команды": [
+    ["run", "--sample", "budget", "--out", "{r}/budget.xlsx", "--print", "used"],
+    ["convert", "{r}/budget.xlsx", "{r}/budget.pdf"],
+    ["convert", "{r}/budget.xlsx", "{r}/budget.html"],
+    ["convert", "{r}/budget.xlsx", "{r}/budget.json"],
+    ["convert", "{r}/in.csv", "{r}/in.xlsx"],
+    ["info", "{r}/budget.xlsx"],
+    ["check", "{r}/budget.xlsx"],
+    ["run", "--sample", "sales", "--out", "{r}/sales.csv", "--quiet"],
+    ["eval", "=ROUND(SUM(1,2,3)*PI(),6)&\" \"&TEXT(0.125,\"0.0%\")"]]}]},
+"soundcraft": {
+  "новый": [["new_session", {"template": "demo", "replace": true}]],
+  "файлы": [
+   {"имя": "сведение", "ждать": 180, "команды": [
+    ["run", "--demo", "--bounce", "{r}/mix.wav", "--start", "0", "--end", "4", "--save", "{r}/demo.scraft"],
+    ["convert", "{r}/mix.wav", "{r}/mix.flac", "--bit-depth", "16", "--rate", "44100"],
+    ["convert", "{r}/mix.flac", "{r}/back.aiff", "--normalize"],
+    ["info", "{r}/mix.wav"],
+    ["info", "{r}/demo.scraft"],
+    ["parity", "--write", "{r}/parity.md"],
+    ["plugins"],
+    ["commands", "--json"]]}]},
+"loopcraft": {
+  "новый": [],
+  "файлы": [
+   {"имя": "песня", "ждать": 180, "команды": [
+    ["render", "--demo", "first-light", "-o", "{r}/song.wav"],
+    ["render", "--demo", "tide-pools", "--pattern", "-o", "{r}/pattern.flac"],
+    ["render", "--demo", "first-light", "--pattern", "-o", "{r}/pattern.mp3"],
+    ["run", "--demo", "after-hours", "--save", "{r}/after.loopproj"],
+    ["convert", "{r}/after.loopproj", "{r}/after.mid"],
+    ["convert", "{r}/after.mid", "{r}/again.loopproj"],
+    ["info", "--demo", "rainy-window"],
+    ["commands", "--json"]]}]},
+"boxcraft": {
+  "новый": [],
+  "файлы": [
+   {"имя": "машины", "вход": {"m.xml": "<domain type='kvm'><name>small</name><memory unit='MiB'>512</memory><vcpu>2</vcpu><os><type arch='x86_64' machine='q35'>hvm</type></os><devices><disk type='file' device='disk'><driver name='qemu' type='raw'/><source file='/tmp/none.img'/><target dev='vda' bus='virtio'/></disk></devices></domain>\n", "disk.raw": "0123456789abcdef"}, "команды": [
+    ["host"],
+    ["licenses"],
+    ["credits"],
+    ["inspect", "{r}/m.xml"],
+    ["inspect", "{r}/disk.raw"],
+    ["support-bundle", "--dry-run"],
+    ["support-bundle", "{r}/bundle.zip"],
+    ["disk", "box-one"]]}]},
+"texturecraft": {
+  "новый": [["project_new", {"mesh": "material_ball", "resolution": 256}]],
+  "файлы": [
+   {"имя": "материал", "ждать": 240, "команды": [
+    ["new", "builtin:cube", "{r}/cube.tcraft", "--resolution", "256"],
+    ["bake", "{r}/cube.tcraft", "-o", "{r}/baked.tcraft", "--resolution", "128"],
+    ["export", "{r}/baked.tcraft", "{r}/maps", "--size", "128"],
+    ["render", "{r}/baked.tcraft", "{r}/view.png", "--size", "160x120", "--samples", "4", "--cpu"],
+    ["info", "{r}/baked.tcraft"],
+    ["new", "builtin:material_ball", "{r}/ball.tcraft", "--resolution", "256", "--sample"],
+    ["export", "{r}/ball.tcraft", "{r}/ball", "--size", "128"],
+    ["commands"]]}]},
+"craft-anything": {
+  "новый": [],
+  "файлы": [
+   {"имя": "разбор", "вход": {"page.html": "<!doctype html><html><head><title>Проба</title><script>let a=[1,2,3].map(x=>x*2);</script></head><body><h1>Заголовок</h1><p>текст</p></body></html>\n", "data.json": "{\"b\": 1, \"a\": [1, 2, {\"z\": null, \"y\": 0.1}]}\n"}, "команды": [
+    ["commands", "--compact"],
+    ["capabilities", "--compact"],
+    ["triage", "{r}/page.html"],
+    ["triage", "{r}/data.json", "--project", "{r}/one.cany"],
+    ["report", "{r}/page.html", "--out", "{r}/report.md"],
+    ["report", "{r}/page.html", "--html", "--out", "{r}/report.html"],
+    ["doctor", "--compact"]]}]},
+"materialcraft": {
+  "новый": [["graph_new", {"template": "pbr", "size": 256}]],
+  "файлы": [
+   {"имя": "материал", "ждать": 240, "команды": [
+    ["new", "pbr", "{r}/pbr.sbs", "--size", "256"],
+    ["new", "atomics", "{r}/atoms.sbs", "--size", "256"],
+    ["cook", "{r}/pbr.sbs", "--size", "128"],
+    ["export", "--out", "{r}/maps", "--size", "128", "--format", "png", "{r}/pbr.sbs"],
+    ["export", "--out", "{r}/exr", "--size", "64", "--format", "exr", "{r}/atoms.sbs"],
+    ["export", "--out", "{r}/x", "--size", "64", "--profile", "materialx", "--normal-format", "opengl", "{r}/pbr.sbs"],
+    ["render", "--size", "160x120", "--view", "2d", "{r}/pbr.sbs", "{r}/view.png"],
+    ["info", "{r}/pbr.sbs"],
+    ["nodes"]]}]},
+"stencilcraft": {
+  "новый": [],
+  "файлы": [
+   {"имя": "вырезка", "ждать": 180, "вход": {"in.svg": "<svg xmlns='http://www.w3.org/2000/svg' width='100mm' height='80mm' viewBox='0 0 100 80'><rect x='10' y='10' width='30' height='20' fill='red'/><circle cx='65' cy='40' r='18' fill='none' stroke='blue'/><path d='M10 60 L40 70 L25 45 Z'/></svg>\n", "people.csv": "name,city\nAnna,Riga\nОлег,Омск\n"}, "команды": [
+    ["make-starter", "--out", "{r}/start.stencilcraft"],
+    ["import-svg", "--in", "{r}/in.svg", "--out", "{r}/in.stencilcraft"],
+    ["run", "--in", "{r}/start.stencilcraft", "--export", "{r}/start.svg"],
+    ["run", "--in", "{r}/in.stencilcraft", "--export", "{r}/in.dxf"],
+    ["run", "--in", "{r}/in.stencilcraft", "--export", "{r}/in.gcode", "--feed", "900", "--power", "300", "--preview"],
+    ["run", "--in", "{r}/start.stencilcraft", "--export", "{r}/start.pdf"],
+    ["run", "--in", "{r}/in.stencilcraft", "--export", "{r}/in.png", "--dpi", "96"],
+    ["print-cut", "--in", "{r}/start.stencilcraft", "--out", "{r}/cut.svg"],
+    ["cut", "--in", "{r}/in.stencilcraft", "--bbox"],
+    ["machines", "--json"]]}]},
+"wordcraft": {
+  "новый": [["new_document", {"template": "sample"}]],
+  "файлы": [
+   {"имя": "документ", "ждать": 180, "вход": {"in.md": "# Заголовок\n\nText with **bold** and a list:\n\n- one\n- two\n\n| a | b |\n|---|---|\n| 1 | 2 |\n"}, "команды": [
+    ["run", "--template", "report", "--save", "{r}/report.docx", "--save", "{r}/report.pdf"],
+    ["convert", "{r}/in.md", "{r}/in.docx"],
+    ["convert", "{r}/report.docx", "{r}/report.odt"],
+    ["convert", "{r}/report.docx", "{r}/report.html"],
+    ["convert", "{r}/report.docx", "{r}/report.rtf"],
+    ["convert", "{r}/report.docx", "{r}/report.json"],
+    ["render", "{r}/in.docx", "{r}/page.png", "--page", "1", "--scale", "1"],
+    ["info", "{r}/report.docx"],
+    ["inspect", "{r}/in.docx"],
+    ["validate", "{r}/report.docx"]]}]},
+"deckcraft": {
+  "новый": [["new_presentation", {}]],
+  "файлы": [
+   {"имя": "доклад", "ждать": 180, "команды": [
+    ["run", "--cmd", "slide.new={\"title\":\"Q3 results\"}", "--save", "{r}/q3.deckcraft"],
+    ["run", "--in", "{r}/q3.deckcraft", "--print", "--cmd", "slide.inspect={\"index\":0}"],
+    ["convert", "{r}/q3.deckcraft", "{r}/q3.pptx"],
+    ["convert", "{r}/q3.deckcraft", "{r}/q3.pdf"],
+    ["render", "{r}/q3.deckcraft", "--slide", "0", "{r}/one.png"],
+    ["render-transition", "{r}/q3.deckcraft", "--slide", "1", "--t", "0.5", "{r}/fade.png"],
+    ["convert", "{r}/q3.pptx", "{r}/back.deckcraft"],
+    ["info", "{r}/q3.pptx"],
+    ["commands"]]}]},
+"cadcraft": {
+  "новый": [["new_drawing", {"metric": true}]],
+  "файлы": [
+   {"имя": "чертёж", "ждать": 180, "команды": [
+    ["sample", "bracket", "{r}/bracket.dxf"],
+    ["sample", "floorplan", "{r}/plan.dwg"],
+    ["convert", "{r}/bracket.dxf", "{r}/bracket.dwg"],
+    ["convert", "{r}/plan.dwg", "{r}/plan.dxf"],
+    ["convert", "{r}/bracket.dxf", "{r}/bracket.svg"],
+    ["convert", "{r}/plan.dwg", "{r}/plan.pdf"],
+    ["convert", "{r}/bracket.dxf", "{r}/bracket.png"],
+    ["info", "{r}/plan.dxf"],
+    ["roundtrip", "{r}/bracket.dxf", "--out", "{r}/report"],
+    ["run", "--metric", "--script", "line\\n0,0\\n50,20\\n\\ncircle\\n10,10\\n5", "--save", "{r}/own.dxf"]]}]},
+"designcraft": {
+  "новый": [["new_document", {"sample": true}]],
+  "файлы": [
+   {"имя": "вёрстка", "ждать": 240, "команды": [
+    ["run", "--sample", "--export", "{r}/sample.designcraft", "--export", "{r}/sample.pdf"],
+    ["run", "--sample", "--page", "0", "--scale", "0.5", "--export", "{r}/page.png"],
+    ["run", "--in", "{r}/sample.designcraft", "--export", "{r}/sample.idml"],
+    ["run", "--in", "{r}/sample.designcraft", "--export", "{r}/sample.epub"],
+    ["run", "--in", "{r}/sample.designcraft", "--export", "{r}/sample.html", "--export", "{r}/sample.rtf", "--export", "{r}/sample.txt"],
+    ["run", "--in", "{r}/sample.designcraft", "--export", "{r}/sample.pptx"],
+    ["validate-pdf", "{r}/sample.pdf"],
+    ["thumbnail", "{r}/sample.designcraft", "{r}/thumb.png", "64"],
+    ["commands", "export"]]}]},
+"figcraft": {
+  "новый": [["create_node", {"type": "rectangle", "width": 100, "height": 80, "select": true}]],
+  "файлы": [
+   {"имя": "макет", "ждать": 180, "вход": {"in.svg": "<svg xmlns='http://www.w3.org/2000/svg' width='200' height='160' viewBox='0 0 200 160'><rect x='20' y='20' width='60' height='40' rx='6' fill='#e33'/><circle cx='130' cy='80' r='36' fill='none' stroke='#36c' stroke-width='4'/><path d='M20 120 L80 140 L50 90 Z' fill='#2a7' opacity='0.5'/><text x='20' y='15' font-size='12'>Привет</text></svg>\n"}, "команды": [
+    ["convert", "{r}/in.svg", "{r}/in.figcraft"],
+    ["info", "{r}/in.figcraft", "--json"],
+    ["export", "{r}/in.figcraft", "-o", "{r}/out.pdf"],
+    ["render", "{r}/in.figcraft", "-o", "{r}/page.png"],
+    ["convert", "{r}/in.figcraft", "{r}/back.svg"],
+    ["convert", "{r}/in.figcraft", "{r}/in.fig"],
+    ["convert", "{r}/in.figcraft", "{r}/in.json"],
+    ["diff", "{r}/in.figcraft", "{r}/in.fig", "--json"],
+    ["commands", "layout.add"]]}]},
+"filmcraft": {
+  "новый": [],
+  "слова": ["mcp", "--headless", "--demo"],
+  "файлы": [
+   {"имя": "монтаж", "ждать": 300, "команды": [
+    ["--demo", "--save-as", "{r}/demo.fcproj", "inspect"],
+    ["--demo", "export", "{r}/out.mp4", "--format", "h264", "--scale", "0.25", "--start", "0", "--end", "2"],
+    ["--demo", "export", "{r}/out.gif", "--format", "gif", "--scale", "0.1", "--start", "0", "--end", "1"],
+    ["--demo", "export", "{r}/out.wav", "--format", "wav", "--start", "0", "--end", "2"],
+    ["--demo", "export", "{r}/out.mov", "--format", "prores", "--scale", "0.25", "--start", "0", "--end", "1"],
+    ["--demo", "render", "--seconds", "1", "--out", "{r}/frame.png", "--scale", "0.25"],
+    ["probe", "{r}/out.wav"],
+    ["probe", "{r}/out.mp4"],
+    ["export", "--list-presets"],
+    ["commands", "--json"]]}]},
+"effectcraft": {
+  "новый": [["command_run", {"id": "comp.new", "params": {"name": "Main", "width": 320, "height": 180, "duration": 2}}]],
+  "файлы": [
+   {"имя": "ролик", "ждать": 300, "команды": [
+    ["exec", "comp.new", "--params", "{\"name\":\"Main\",\"width\":320,\"height\":180,\"duration\":2}", "--empty", "--save-as", "{r}/main.ecproj", "--json"],
+    ["exec", "layer.newSolid", "{\"color\":\"#3366ff\"}", "{r}/main.ecproj", "--save", "--json"],
+    ["info", "{r}/main.ecproj", "--json"],
+    ["props", "Main", "#1", "--project", "{r}/main.ecproj", "--flat"],
+    ["render-frame", "--demo", "--time", "1", "--max-side", "320", "--out", "{r}/frame.png", "--json"],
+    ["render", "{r}/main.ecproj", "--comp", "Main", "--out", "{r}/main.mp4", "--start", "0", "--end", "1", "--json"],
+    ["render", "{r}/main.ecproj", "--comp", "Main", "--out", "{r}/main.gif", "--start", "0", "--end", "0.5", "--json"],
+    ["exec", "file.exportLottie", "{\"comp\":\"Main\",\"path\":\"{r}/main.json\"}", "{r}/main.ecproj", "--json"],
+    ["exec", "file.exportTimeline", "{\"comp\":\"Main\",\"path\":\"{r}/Main.otio\",\"prerender\":\"none\"}", "{r}/main.ecproj", "--json"],
+    ["exec", "file.exportAep", "{\"path\":\"{r}/out.aep\",\"allowLosses\":true}", "{r}/main.ecproj", "--json"]]}]},
+"lightcraft": {
+  "новый": [],
+  "слова": ["mcp", "--headless", "--demo"],
+  "файлы": [
+   {"имя": "снимки", "ждать": 300, "команды": [
+    ["synth-merge", "panorama", "-o", "{r}/pano"],
+    ["render", "{r}/pano/view-0.png", "-o", "{r}/out.jpg", "--set", "light.exposure=0.5", "--set", "light.contrast=20", "--size", "400"],
+    ["render", "{r}/pano/view-1.png", "-o", "{r}/out.tif", "--opt", "bitDepth=16", "--opt", "percent=25"],
+    ["render", "{r}/pano/view-2.png", "-o", "{r}/out.dng", "--size", "400"],
+    ["render", "{r}/pano/view-2.png", "-o", "{r}/out.webp", "--size", "300", "--opt", "colorSpace=displayP3"],
+    ["merge", "panorama", "--preview", "{r}/merged.png", "{r}/pano/view-0.png", "{r}/pano/view-1.png", "{r}/pano/view-2.png"],
+    ["run", "--demo", "app.export", "dir={r}/demo", "longEdge=200"],
+    ["run", "--library", "{r}/lib", "--import", "{r}/pano", "library.info"],
+    ["snapshot", "--demo", "-o", "{r}/window.png", "--size", "800x600"],
+    ["commands", "--json"]]}]},
+"photocraft": {
+  "новый": [["command_run", {"id": "file.new", "params": {"width": 64, "height": 48}}]],
+  "файлы": [
+   {"имя": "снимок", "ждать": 240, "вход": {"in.ppm": "P3\n8 6\n255\n0 0 0 36 0 0 72 0 0 108 0 0 144 0 0 180 0 0 216 0 0 252 0 0\n0 50 0 36 50 17 72 50 34 108 50 51 144 50 68 180 50 85 216 50 102 252 50 119\n0 100 0 36 100 34 72 100 68 108 100 102 144 100 136 180 100 170 216 100 204 252 100 238\n0 150 0 36 150 51 72 150 102 108 150 153 144 150 204 180 150 255 216 150 50 252 150 101\n0 200 0 36 200 68 72 200 136 108 200 204 144 200 16 180 200 84 216 200 152 252 200 220\n0 250 0 36 250 85 72 250 170 108 250 255 144 250 84 180 250 169 216 250 254 252 250 83\n", "in.svg": "<svg xmlns='http://www.w3.org/2000/svg' width='200' height='160' viewBox='0 0 200 160'><rect x='20' y='20' width='60' height='40' rx='6' fill='#e33'/><circle cx='130' cy='80' r='36' fill='none' stroke='#36c' stroke-width='4'/><path d='M20 120 L80 140 L50 90 Z' fill='#2a7' opacity='0.5'/><text x='20' y='15' font-size='12'>Привет</text></svg>\n"}, "команды": [
+    ["convert", "{r}/in.ppm", "{r}/in.psd"],
+    ["info", "{r}/in.psd", "--detail"],
+    ["run", "{r}/in.psd", "--cmd", "filter.blur.gaussianBlur", "--params", "{\"radius\":1.5}", "--out", "{r}/blur.png"],
+    ["convert", "{r}/in.svg", "{r}/drawing.png"],
+    ["convert", "{r}/drawing.png", "{r}/drawing.jpg", "--quality", "80"],
+    ["convert", "{r}/drawing.png", "{r}/drawing.tif", "--tiff-compression", "lzw"],
+    ["convert", "{r}/drawing.png", "{r}/drawing.pdf"],
+    ["convert", "{r}/drawing.png", "{r}/drawing.pcraft"],
+    ["convert", "{r}/drawing.pcraft", "{r}/back.webp"],
+    ["commands", "--filter", "blur"]]}]},
+"vectorcraft": {
+  "новый": [["command_run", {"id": "file.new", "params": {"width": 300, "height": 200}}], ["command_run", {"id": "shape.rectangle", "params": {"x": 10, "y": 10, "width": 80, "height": 50}}]],
+  "файлы": [
+   {"имя": "рисунок", "ждать": 240, "вход": {"in.svg": "<svg xmlns='http://www.w3.org/2000/svg' width='200' height='160' viewBox='0 0 200 160'><rect x='20' y='20' width='60' height='40' rx='6' fill='#e33'/><circle cx='130' cy='80' r='36' fill='none' stroke='#36c' stroke-width='4'/><path d='M20 120 L80 140 L50 90 Z' fill='#2a7' opacity='0.5'/><text x='20' y='15' font-size='12'>Привет</text></svg>\n"}, "команды": [
+    ["run", "--cmd", "file.new", "--params", "{\"width\":300,\"height\":200}", "--cmd", "text.create", "--params", "{\"x\":10,\"y\":60,\"text\":\"Привет\",\"size\":30}", "--cmd", "shape.rectangle", "--params", "{\"x\":120,\"y\":80,\"width\":90,\"height\":60}", "--export", "{r}/own.vectorcraft", "--export", "{r}/own.pdf", "--export", "{r}/own.svg"],
+    ["convert", "{r}/in.svg", "{r}/in.ai"],
+    ["convert", "{r}/in.svg", "{r}/in.pdf"],
+    ["convert", "{r}/in.svg", "{r}/in.eps"],
+    ["convert", "{r}/in.svg", "{r}/in.psd"],
+    ["convert", "{r}/in.svg", "{r}/in.dxf"],
+    ["convert", "{r}/in.svg", "{r}/in.png", "--width", "300"],
+    ["info", "{r}/in.ai"],
+    ["thumbnail", "--size", "64", "{r}/own.vectorcraft", "{r}/thumb.png"],
+    ["commands"]]}]}
+}
