@@ -1,0 +1,292 @@
+##### craft-anything-cli 
+Craft Anything on the command line: every tool, the MCP server, setup and doctor.
+
+Usage: craft-anything-cli [OPTIONS] <COMMAND>
+
+Commands:
+  mcp           Run the MCP server on stdin/stdout
+  setup         Connect Craft Anything to your coding-agent apps
+  doctor        Check the install, registrations, engines, AI backends and the MCP server
+  uninstall     Remove Craft Anything's registrations and skill from agent apps
+  commands      List every tool
+  capabilities  What this install can do: toolsets, tool availability, engines
+  triage        Open a file and run a first look at it
+  report        Write a readable investigation report (Markdown or HTML) from findings and evidence
+  chat          Ask the AI agent a question about a target (streams to stdout)
+  rebuild       Study a website, app or game and have a coding agent rebuild it in a new project folder
+  ai            Manage AI backends
+  help          Print this message or the help of the given subcommand(s)
+
+Options:
+      --format <FORMAT>    Output format. `--output-format` always means this, even after a tool that has its own `--format` [default: json] [possible values: json, jsonl, md, text, csv, tsv]
+      --json               Shorthand for --format json
+      --project <PROJECT>  A project folder (`*.cany`): evidence, memory and the journal are kept there. Created if missing
+      --allow-run          Allow tools that run code or change a device without asking
+      --deep               Deep mode for this run only: tools may read a target's code, files and page source
+      --clean-room         Clean room for this run only, whatever Settings say: nothing inside a target is read
+      --compact            Print JSON on one line instead of indented
+      --log <LEVEL>        Print the log on stderr at this level and above. Written before the command name. A value is checked after parsing (`mcp` and the builder hook only warn about a bad variable) [env: CRAFT_ANYTHING_LOG=] [possible values: off, error, warn, info, debug, trace]
+  -h, --help               Print help
+  -V, --version            Print version
+
+Every tool is also a subcommand: `craft-anything-cli commands` lists them, `craft-anything-cli <tool> --help` shows its options.
+When a tool has its own --format option (core-target-open, ...), --format after the tool name goes to the tool; pick the output with --output-format (or --format before the tool name). `report` has no format option of its own: use `report --html` for HTML.
+`--json` before a tool name, or bare after it, means `--format json`; `--json '{..}'`, `--json=@file.json` or `--json -` after a tool name gives the tool's parameters. Each option may be given once (list options repeat), a value that starts with - is written `--option=-value`, and `--` ends the options.
+
+##### craft-anything-cli mcp
+Run the MCP server on stdin/stdout
+
+Usage: craft-anything-cli mcp [OPTIONS]
+
+Options:
+      --all-tools          List every tool instead of the Essentials plus enabled toolsets
+      --format <FORMAT>    Output format. `--output-format` always means this, even after a tool that has its own `--format` [default: json] [possible values: json, jsonl, md, text, csv, tsv]
+      --json               Shorthand for --format json
+      --restricted         Run in restricted mode for shared hosts: turn off machine-acting tools, and turn off web and capture tools by default
+      --allow-web          Turn on web tools (web_site_open) in restricted mode
+      --project <PROJECT>  A project folder (`*.cany`): evidence, memory and the journal are kept there. Created if missing
+      --allow-capture      Turn on capture tools (web_site_capture, web_page_states_capture) in restricted mode
+      --allow-run          Allow tools that run code or change a device without asking
+      --deep               Deep mode for this run only: tools may read a target's code, files and page source
+      --inbox <INBOX>      A folder where questions and approvals for the person are posted (`core_person_ask`, `core_action_approve`); the Craft Anything app answers them
+      --clean-room         Clean room for this run only, whatever Settings say: nothing inside a target is read
+      --target <TARGETS>   Target metadata from the desktop (JSON); repeat for each target, active target last
+      --compact            Print JSON on one line instead of indented
+  -h, --help               Print help
+  -V, --version            Print version
+
+##### craft-anything-cli setup
+Connect Craft Anything to your coding-agent apps
+
+Usage: craft-anything-cli setup [OPTIONS]
+
+Options:
+      --dry-run            Show what would change without writing anything
+      --format <FORMAT>    Output format. `--output-format` always means this, even after a tool that has its own `--format` [default: json] [possible values: json, jsonl, md, text, csv, tsv]
+      --client <CLIENTS>   Client to configure (repeatable): claude_code, codex, cursor, …
+      --json               Shorthand for --format json
+      --all-detected       Configure every detected client
+      --project <PROJECT>  A project folder (`*.cany`): evidence, memory and the journal are kept there. Created if missing
+      --allow-run          Allow tools that run code or change a device without asking
+  -y, --yes                Apply without asking
+      --deep               Deep mode for this run only: tools may read a target's code, files and page source
+      --no-skill           Don't install the skill
+      --clean-room         Clean room for this run only, whatever Settings say: nothing inside a target is read
+      --compact            Print JSON on one line instead of indented
+  -h, --help               Print help
+  -V, --version            Print version
+
+##### craft-anything-cli doctor
+Check the install, registrations, engines, AI backends and the MCP server
+
+Usage: craft-anything-cli doctor [OPTIONS]
+
+Options:
+      --client <CLIENTS>   Only check these clients (repeatable)
+      --format <FORMAT>    Output format. `--output-format` always means this, even after a tool that has its own `--format` [default: json] [possible values: json, jsonl, md, text, csv, tsv]
+      --json               Shorthand for --format json
+      --project <PROJECT>  A project folder (`*.cany`): evidence, memory and the journal are kept there. Created if missing
+      --allow-run          Allow tools that run code or change a device without asking
+      --deep               Deep mode for this run only: tools may read a target's code, files and page source
+      --clean-room         Clean room for this run only, whatever Settings say: nothing inside a target is read
+      --compact            Print JSON on one line instead of indented
+  -h, --help               Print help
+  -V, --version            Print version
+
+##### craft-anything-cli uninstall
+Remove Craft Anything's registrations and skill from agent apps
+
+Usage: craft-anything-cli uninstall [OPTIONS]
+
+Options:
+      --format <FORMAT>    Output format. `--output-format` always means this, even after a tool that has its own `--format` [default: json] [possible values: json, jsonl, md, text, csv, tsv]
+      --json               Shorthand for --format json
+      --project <PROJECT>  A project folder (`*.cany`): evidence, memory and the journal are kept there. Created if missing
+      --allow-run          Allow tools that run code or change a device without asking
+      --deep               Deep mode for this run only: tools may read a target's code, files and page source
+      --clean-room         Clean room for this run only, whatever Settings say: nothing inside a target is read
+      --compact            Print JSON on one line instead of indented
+  -h, --help               Print help
+  -V, --version            Print version
+
+##### craft-anything-cli commands
+List every tool
+
+Usage: craft-anything-cli commands [OPTIONS]
+
+Options:
+      --format <FORMAT>    Output format. `--output-format` always means this, even after a tool that has its own `--format` [default: json] [possible values: json, jsonl, md, text, csv, tsv]
+      --json               Shorthand for --format json
+      --project <PROJECT>  A project folder (`*.cany`): evidence, memory and the journal are kept there. Created if missing
+      --allow-run          Allow tools that run code or change a device without asking
+      --deep               Deep mode for this run only: tools may read a target's code, files and page source
+      --clean-room         Clean room for this run only, whatever Settings say: nothing inside a target is read
+      --compact            Print JSON on one line instead of indented
+  -h, --help               Print help
+  -V, --version            Print version
+
+##### craft-anything-cli capabilities
+What this install can do: toolsets, tool availability, engines
+
+Usage: craft-anything-cli capabilities [OPTIONS]
+
+Options:
+      --format <FORMAT>    Output format. `--output-format` always means this, even after a tool that has its own `--format` [default: json] [possible values: json, jsonl, md, text, csv, tsv]
+      --json               Shorthand for --format json
+      --project <PROJECT>  A project folder (`*.cany`): evidence, memory and the journal are kept there. Created if missing
+      --allow-run          Allow tools that run code or change a device without asking
+      --deep               Deep mode for this run only: tools may read a target's code, files and page source
+      --clean-room         Clean room for this run only, whatever Settings say: nothing inside a target is read
+      --compact            Print JSON on one line instead of indented
+  -h, --help               Print help
+  -V, --version            Print version
+
+##### craft-anything-cli triage
+Open a file and run a first look at it
+
+Usage: craft-anything-cli triage [OPTIONS] <PATH>
+
+Arguments:
+  <PATH>  
+
+Options:
+      --format <FORMAT>    Output format. `--output-format` always means this, even after a tool that has its own `--format` [default: json] [possible values: json, jsonl, md, text, csv, tsv]
+      --json               Shorthand for --format json
+      --project <PROJECT>  A project folder (`*.cany`): evidence, memory and the journal are kept there. Created if missing
+      --allow-run          Allow tools that run code or change a device without asking
+      --deep               Deep mode for this run only: tools may read a target's code, files and page source
+      --clean-room         Clean room for this run only, whatever Settings say: nothing inside a target is read
+      --compact            Print JSON on one line instead of indented
+  -h, --help               Print help
+  -V, --version            Print version
+
+##### craft-anything-cli report
+Write a readable investigation report (Markdown or HTML) from findings and evidence
+
+Usage: craft-anything-cli report [OPTIONS] [PATH]
+
+Arguments:
+  [PATH]  Optional target to open first (its sha256 ties evidence to a file). Omit to report on the open project's memory and ledger
+
+Options:
+      --format <FORMAT>    Output format. `--output-format` always means this, even after a tool that has its own `--format` [default: json] [possible values: json, jsonl, md, text, csv, tsv]
+      --html               Write a self-contained HTML page instead of Markdown
+      --json               Shorthand for --format json
+      --out <OUT>          Write to this file instead of printing to stdout
+      --no-evidence        Leave out the evidence-ledger appendix
+      --project <PROJECT>  A project folder (`*.cany`): evidence, memory and the journal are kept there. Created if missing
+      --allow-run          Allow tools that run code or change a device without asking
+      --deep               Deep mode for this run only: tools may read a target's code, files and page source
+      --clean-room         Clean room for this run only, whatever Settings say: nothing inside a target is read
+      --compact            Print JSON on one line instead of indented
+  -h, --help               Print help
+  -V, --version            Print version
+
+##### craft-anything-cli chat
+Ask the AI agent a question about a target (streams to stdout)
+
+Usage: craft-anything-cli chat [OPTIONS] <QUESTION>
+
+Arguments:
+  <QUESTION>  The question
+
+Options:
+      --format <FORMAT>    Output format. `--output-format` always means this, even after a tool that has its own `--format` [default: json] [possible values: json, jsonl, md, text, csv, tsv]
+      --target <TARGET>    File, app or folder to open first
+      --backend <BACKEND>  Backend name (default: the lead backend)
+      --json               Shorthand for --format json
+      --beginner           Plain-words answers
+      --project <PROJECT>  A project folder (`*.cany`): evidence, memory and the journal are kept there. Created if missing
+      --allow-run          Allow tools that run code or change a device without asking
+      --raw                Print the raw stream instead of the answer: one JSON line per message, tool call, tool result, summary or note, in order, with secrets hidden and long texts cut
+      --deep               Deep mode for this run only: tools may read a target's code, files and page source
+      --clean-room         Clean room for this run only, whatever Settings say: nothing inside a target is read
+      --compact            Print JSON on one line instead of indented
+  -h, --help               Print help
+  -V, --version            Print version
+
+##### craft-anything-cli rebuild
+Study a website, app or game and have a coding agent rebuild it in a new project folder
+
+Usage: craft-anything-cli rebuild [OPTIONS] <TARGET> <REQUEST>
+
+Arguments:
+  <TARGET>   A web address, an absolute path to an app, game or file, or `-` for none. A folder that already holds a project keeps its saved target
+  <REQUEST>  What to make, in your words; a folder that already holds a project gets it as a follow-up
+
+Options:
+      --format <FORMAT>
+          Output format. `--output-format` always means this, even after a tool that has its own `--format` [default: json] [possible values: json, jsonl, md, text, csv, tsv]
+      --projects-dir <PROJECTS_DIR>
+          Where the new project folder goes (default: the projects folder from settings)
+      --json
+          Shorthand for --format json
+      --project-folder <PROJECT_FOLDER>
+          Start the new project in this folder itself (it's added to the project list). If it already has files, --existing says what they are; if it already holds a project, its saved target, settings and stack are kept and the request becomes a follow-up
+      --existing <EXISTING>
+          With --project-folder that has files and isn't a project yet: `edit` (they're the app, edited in place) or `start-from` (material to start from; the app is built in app/ beside them) [possible values: edit, start-from]
+      --project <PROJECT>
+          A project folder (`*.cany`): evidence, memory and the journal are kept there. Created if missing
+      --allow-run
+          Allow tools that run code or change a device without asking
+      --continue-in <CONTINUE_IN>
+          Continue an existing project folder; the request becomes a follow-up message
+      --deep
+          Deep mode for this run only: tools may read a target's code, files and page source
+      --resume
+          With --continue-in: carry on where the project's last run stopped (paused, or the app or the computer stopped); the request is ignored
+      --backend <BACKEND>
+          The coding agent to use (an enabled backend name from `ai list`, or an installed agent such as `Claude Code`)
+      --clean-room
+          Clean room for this run only, whatever Settings say: nothing inside a target is read
+      --compact
+          Print JSON on one line instead of indented
+      --rounds <ROUNDS>
+          Refinement rounds after the first build [default: 2]
+      --unattended
+          Answer questions with the first choice and refuse approvals, without asking
+      --build-with <BUILD_WITH>
+          What to build with: an engine (unity, unreal, godot, rust) or a stack's full name. New projects only; otherwise it's chosen from the request and target
+      --generate-assets
+          Let the builder generate pictures and 3D models for a new game (needs a fal.ai key; paid within the project's asset budget). Change it later with `project-assets-allow`
+  -h, --help
+          Print help
+  -V, --version
+          Print version
+
+##### craft-anything-cli ai
+Manage AI backends
+
+Usage: craft-anything-cli ai [OPTIONS] <COMMAND>
+
+Commands:
+  list          Configured backends
+  detect        Look for keys, local servers, agent CLIs and SSH hosts
+  add           Add a backend
+  remove        Remove a backend
+  key           Show, replace or forget the key saved in the app for an API backend (the key is never printed)
+  on            Turn a backend on again
+  off           Turn a backend off: nothing uses it, and it keeps its settings and key
+  program       Set the program an agent app runs, when it's installed where it isn't found (leave the path out to find it by its usual name again)
+  folder        Set the folder Claude Code keeps its sign-in, settings and sessions in (its CLAUDE_CONFIG_DIR), so this AI uses another account: a full path or one under `~/`, on the computer it runs on. Leave the path out for its usual folder
+  model         Set the model an AI uses (Claude Code, Codex: the model it's asked for); leave it out to list the ones it can use. `default` for Claude Code or Codex passes no model, so it uses the model its own settings name (which may be a custom model), rather than a built-in default
+  effort        Set how hard a backend thinks: low, medium, high, xhigh or max for the Claude API or Claude Code; none, minimal, low, medium, high or xhigh for an OpenAI-style API (Gemini: minimal to high), which is sent no level until one is set. `default` goes back to the usual; leave it out to see the choices
+  models        List the models a service or server offers, without adding it
+  request-rate  Show or change an API backend's requests per minute. Zero removes the limit
+  tools         Show or choose the tools a builder on an API backend is offered: auto, lean (building only) or full (every tool). Auto gives a local model the lean list below a 64k window and every tool from there; a paid service always gets every tool
+  test          Send a tiny request and report latency. With a name it tests that saved backend; without one, `--kind` (and `--base-url` for openai_compatible) tests a service that isn't added
+  builder       Choose the backend that builds (leave the name out to go back to automatic)
+  extractor     Choose the backend that takes a game's own files out after the study, in Deep mode (an API backend such as one through OpenRouter; leave the name out to turn it off)
+  help          Print this message or the help of the given subcommand(s)
+
+Options:
+      --format <FORMAT>    Output format. `--output-format` always means this, even after a tool that has its own `--format` [default: json] [possible values: json, jsonl, md, text, csv, tsv]
+      --json               Shorthand for --format json
+      --project <PROJECT>  A project folder (`*.cany`): evidence, memory and the journal are kept there. Created if missing
+      --allow-run          Allow tools that run code or change a device without asking
+      --deep               Deep mode for this run only: tools may read a target's code, files and page source
+      --clean-room         Clean room for this run only, whatever Settings say: nothing inside a target is read
+      --compact            Print JSON on one line instead of indented
+  -h, --help               Print help
+  -V, --version            Print version
+

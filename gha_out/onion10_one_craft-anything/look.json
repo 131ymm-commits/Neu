@@ -1,0 +1,31 @@
+{
+ "--version": [
+  0,
+  "craft-anything-cli 0.8.0"
+ ],
+ "подкоманды": [
+  "ai",
+  "capabilities",
+  "chat",
+  "commands",
+  "doctor",
+  "mcp",
+  "rebuild",
+  "report",
+  "setup",
+  "triage",
+  "uninstall"
+ ],
+ "разговор": {
+  "слова": [
+   "mcp"
+  ],
+  "ответила": true,
+  "о себе": {
+   "name": "craft-anything",
+   "title": "Craft Anything",
+   "version": "0.8.0"
+  }
+ },
+ "инструментов": 31
+}

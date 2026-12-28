@@ -1,0 +1,1568 @@
+{
+"adler2 2.0.1": [],
+"aes 0.8.4": [],
+"aes 0.9.4": [],
+"aho-corasick 1.1.5": [
+"perf-literal",
+"std"
+],
+"alloc-no-stdlib 3.0.0": [],
+"alloc-stdlib 0.3.0": [],
+"allocator-api2 0.2.21": [
+"alloc",
+"default",
+"std"
+],
+"anstream 1.0.0": [
+"auto",
+"default",
+"wincon"
+],
+"anstyle 1.0.14": [
+"default",
+"std"
+],
+"anstyle-parse 1.0.0": [
+"default",
+"utf8"
+],
+"anstyle-query 1.1.5": [],
+"anyhow 1.0.104": [
+"default",
+"std"
+],
+"arraydeque 0.5.1": [
+"default",
+"std"
+],
+"arrayvec 0.7.8": [],
+"async-broadcast 0.7.2": [],
+"async-channel 2.5.0": [
+"default",
+"std"
+],
+"async-executor 1.14.0": [],
+"async-fs 2.2.0": [],
+"async-io 2.6.0": [],
+"async-lock 3.4.2": [
+"default",
+"std"
+],
+"async-task 4.7.1": [
+"default",
+"std"
+],
+"async-trait 0.1.92": [],
+"atomic-waker 1.1.2": [],
+"autocfg 1.5.1": [],
+"aws-lc-rs 1.19.0": [
+"aws-lc-sys",
+"prebuilt-nasm"
+],
+"aws-lc-sys 0.47.0": [
+"prebuilt-nasm"
+],
+"base16ct 0.2.0": [],
+"base16ct 1.0.0": [
+"alloc"
+],
+"base64 0.22.1": [
+"alloc",
+"default",
+"std"
+],
+"base64 0.23.1": [
+"alloc",
+"default",
+"simd-unsafe",
+"std"
+],
+"base64-simd 0.8.0": [
+"alloc",
+"default",
+"detect",
+"std"
+],
+"bitflags 1.3.2": [
+"default"
+],
+"bitflags 2.13.2": [
+"serde",
+"serde_core",
+"std"
+],
+"bitvec 1.1.1": [],
+"block-buffer 0.10.4": [],
+"block-buffer 0.12.1": [
+"zeroize"
+],
+"block-padding 0.3.3": [],
+"block-padding 0.4.2": [],
+"blocking 1.7.0": [],
+"bp256 0.14.0": [
+"alloc",
+"arithmetic",
+"ecdsa",
+"getrandom",
+"std"
+],
+"bp384 0.14.0": [
+"alloc",
+"arithmetic",
+"ecdsa",
+"getrandom",
+"std"
+],
+"brotli-decompressor 6.4.2": [
+"alloc-stdlib",
+"std"
+],
+"bytecount 0.6.9": [],
+"bytemuck 1.25.2": [
+"extern_crate_alloc"
+],
+"byteorder 1.5.0": [
+"default",
+"std"
+],
+"byteorder-lite 0.1.0": [
+"default",
+"std"
+],
+"bytes 1.12.1": [
+"default",
+"std"
+],
+"bzip2-rs 0.1.2": [
+"default"
+],
+"castaway 0.2.4": [
+"alloc"
+],
+"cbc 0.1.2": [
+"alloc",
+"block-padding",
+"default"
+],
+"cbc 0.2.1": [
+"alloc",
+"block-padding",
+"default"
+],
+"cc 1.8.0": [
+"parallel"
+],
+"cfg-if 1.0.5": [],
+"cfg_aliases 0.1.1": [],
+"cfg_aliases 0.2.2": [],
+"chrono 0.4.45": [
+"alloc",
+"clock",
+"iana-time-zone",
+"now",
+"std",
+"winapi",
+"windows-link"
+],
+"cipher 0.4.4": [
+"alloc",
+"block-padding"
+],
+"cipher 0.5.2": [
+"alloc",
+"block-padding"
+],
+"clap 4.6.7": [
+"color",
+"default",
+"derive",
+"env",
+"error-context",
+"help",
+"std",
+"suggestions",
+"usage"
+],
+"clap_builder 4.6.7": [
+"color",
+"env",
+"error-context",
+"help",
+"std",
+"suggestions",
+"usage"
+],
+"clap_derive 4.6.7": [
+"default"
+],
+"clap_lex 1.1.1": [],
+"cmake 0.1.58": [],
+"cmov 0.5.4": [],
+"color_quant 1.1.0": [],
+"colorchoice 1.0.5": [],
+"compact_str 0.10.0": [
+"default",
+"std"
+],
+"concurrent-queue 2.5.0": [
+"default",
+"std"
+],
+"const-oid 0.10.3": [],
+"const-oid 0.9.6": [],
+"constant_time_eq 0.6.2": [
+"default",
+"std"
+],
+"core_detect 1.0.0": [
+"default"
+],
+"cow-utils 0.1.3": [
+"default"
+],
+"cpubits 0.1.1": [],
+"cpufeatures 0.2.17": [],
+"cpufeatures 0.3.1": [],
+"craft-android-res 0.1.0": [],
+"craft-anything-ai 0.8.0": [],
+"craft-anything-analysis 0.8.0": [],
+"craft-anything-cli 0.8.0": [],
+"craft-anything-disasm 0.8.0": [],
+"craft-anything-engine 0.8.0": [],
+"craft-anything-engines 0.8.0": [],
+"craft-anything-evidence 0.8.0": [],
+"craft-anything-formats 0.8.0": [],
+"craft-anything-js 0.8.0": [],
+"craft-anything-mcp 0.8.0": [],
+"craft-anything-platform 0.8.0": [],
+"craft-anything-setup 0.8.0": [],
+"craft-cms 0.1.0": [],
+"craft-codepage 0.1.0": [],
+"craft-color 0.1.0": [],
+"craft-color-transform 0.1.0": [],
+"craft-dds 0.1.0": [
+"default",
+"parallel"
+],
+"craft-dex 0.1.0": [],
+"craft-elf 0.1.0": [
+"serde"
+],
+"craft-evm 0.1.0": [],
+"craft-har 0.1.0": [],
+"craft-image-codecs 0.1.0": [
+"webp"
+],
+"craft-java-class 0.1.0": [],
+"craft-jpeg 0.1.0": [
+"default"
+],
+"craft-jsonc 0.1.0": [],
+"craft-jsonrpc 0.1.0": [],
+"craft-macho 0.1.0": [
+"serde"
+],
+"craft-mcp-server 0.1.0": [],
+"craft-metadata 0.1.0": [],
+"craft-mime 0.1.0": [],
+"craft-pcap 0.1.0": [],
+"craft-pe 0.1.0": [
+"serde"
+],
+"craft-pkcs7 0.1.0": [],
+"craft-plist 0.1.0": [],
+"craft-sniff 0.1.0": [],
+"craft-sourcemap 0.1.0": [],
+"craft-sqlite 0.1.0": [],
+"craft-tar 0.1.0": [
+"serde"
+],
+"craft-tiff 0.1.0": [
+"plain-rgba16"
+],
+"craft-wasm 0.1.0": [],
+"craft-xml 0.1.0": [],
+"craft-zip 0.1.0": [
+"lenient",
+"lenient-bzip2",
+"lenient-lzma",
+"lenient-zstd",
+"serde"
+],
+"crc 3.4.0": [],
+"crc-catalog 2.5.0": [],
+"crc32fast 1.5.2": [
+"default",
+"std"
+],
+"crossbeam-deque 0.8.8": [
+"default",
+"std"
+],
+"crossbeam-epoch 0.9.21": [
+"alloc",
+"std"
+],
+"crossbeam-utils 0.8.23": [
+"default",
+"std"
+],
+"crypto-bigint 0.5.5": [
+"generic-array",
+"rand_core",
+"zeroize"
+],
+"crypto-bigint 0.7.11": [
+"alloc",
+"getrandom",
+"hybrid-array",
+"rand_core",
+"subtle",
+"zeroize"
+],
+"crypto-common 0.1.7": [
+"std"
+],
+"crypto-common 0.2.2": [
+"getrandom",
+"rand_core"
+],
+"crypto-primes 0.7.2": [],
+"ctrlc 3.5.2": [
+"termination"
+],
+"ctutils 0.4.8": [
+"subtle"
+],
+"curve25519-dalek 5.1.0": [
+"digest",
+"precomputed-tables",
+"zeroize"
+],
+"curve25519-dalek-derive 0.1.1": [],
+"der 0.7.10": [
+"alloc",
+"oid",
+"zeroize"
+],
+"der 0.8.3": [
+"alloc",
+"oid",
+"std",
+"zeroize"
+],
+"des 0.9.0": [],
+"digest 0.10.7": [
+"alloc",
+"block-buffer",
+"const-oid",
+"core-api",
+"default",
+"mac",
+"oid",
+"std",
+"subtle"
+],
+"digest 0.11.3": [
+"alloc",
+"block-api",
+"default",
+"mac",
+"oid",
+"zeroize"
+],
+"dirs 6.0.0": [],
+"dirs-sys 0.5.0": [],
+"displaydoc 0.2.7": [],
+"downcast-rs 1.2.1": [
+"default",
+"std"
+],
+"dragonbox_ecma 0.1.12": [
+"default",
+"ecma"
+],
+"dunce 1.0.5": [],
+"dyn-clone 1.0.20": [],
+"ecdsa 0.16.9": [
+"arithmetic",
+"der",
+"digest",
+"hazmat",
+"rfc6979",
+"signing",
+"verifying"
+],
+"ecdsa 0.17.1": [
+"algorithm",
+"alloc",
+"der",
+"digest",
+"getrandom",
+"spki",
+"std"
+],
+"ed25519 3.0.0": [],
+"ed25519-dalek 3.0.0": [
+"default",
+"fast",
+"zeroize"
+],
+"either 1.19.0": [
+"std",
+"use_std"
+],
+"elliptic-curve 0.13.8": [
+"arithmetic",
+"digest",
+"ff",
+"group",
+"hazmat",
+"sec1"
+],
+"elliptic-curve 0.14.3": [
+"alloc",
+"arithmetic",
+"digest",
+"ff",
+"getrandom",
+"group",
+"sec1",
+"std"
+],
+"encoding_rs 0.8.42": [
+"alloc",
+"default"
+],
+"endi 1.1.1": [
+"default",
+"std"
+],
+"enumflags2 0.7.12": [
+"serde"
+],
+"enumflags2_derive 0.7.12": [],
+"equivalent 1.0.2": [],
+"escape-simd 0.1.0": [
+"default",
+"json"
+],
+"event-listener 5.4.2": [
+"default",
+"parking",
+"std"
+],
+"event-listener-strategy 0.5.4": [
+"default",
+"std"
+],
+"fastrand 2.5.0": [
+"alloc",
+"default",
+"std"
+],
+"fax 0.2.7": [],
+"fdeflate 0.3.7": [],
+"ff 0.13.1": [],
+"ff 0.14.0": [
+"alloc"
+],
+"filedescriptor 0.8.3": [],
+"find-msvc-tools 0.1.14": [],
+"flate2 1.1.10": [
+"any_impl",
+"any_zlib",
+"default",
+"miniz_oxide",
+"runtime_detection",
+"rust_backend",
+"zlib-rs"
+],
+"foldhash 0.1.5": [],
+"fs_extra 1.3.0": [],
+"funty 2.0.0": [],
+"futures-core 0.3.34": [
+"alloc",
+"default",
+"std"
+],
+"futures-io 0.3.34": [
+"default",
+"std"
+],
+"futures-lite 2.6.1": [
+"alloc",
+"default",
+"fastrand",
+"futures-io",
+"parking",
+"race",
+"std"
+],
+"futures-macro 0.3.34": [],
+"futures-sink 0.3.34": [
+"alloc",
+"default",
+"std"
+],
+"futures-task 0.3.34": [
+"alloc",
+"std"
+],
+"futures-util 0.3.34": [
+"alloc",
+"async-await",
+"async-await-macro",
+"default",
+"futures-io",
+"futures-macro",
+"futures-sink",
+"io",
+"memchr",
+"sink",
+"slab",
+"std"
+],
+"generic-array 0.14.7": [
+"more_lengths",
+"zeroize"
+],
+"gethostname 1.1.0": [],
+"getrandom 0.2.17": [
+"std"
+],
+"getrandom 0.4.3": [
+"sys_rng"
+],
+"gif 0.14.2": [
+"color_quant",
+"default",
+"raii_no_panic",
+"std"
+],
+"group 0.13.0": [],
+"group 0.14.0": [
+"alloc"
+],
+"half 2.7.1": [
+"alloc",
+"default",
+"std"
+],
+"hashbrown 0.15.5": [
+"default-hasher",
+"inline-more"
+],
+"hashbrown 0.17.1": [
+"allocator-api2",
+"inline-more"
+],
+"hashlink 0.10.0": [],
+"heck 0.5.0": [],
+"hex 0.4.3": [
+"alloc",
+"default",
+"std"
+],
+"hkdf 0.12.4": [],
+"hmac 0.12.1": [
+"reset"
+],
+"hmac 0.13.0": [
+"zeroize"
+],
+"http 1.5.0": [
+"std"
+],
+"httparse 1.10.1": [],
+"hybrid-array 0.4.15": [
+"alloc",
+"subtle",
+"zeroize"
+],
+"iana-time-zone 0.1.65": [
+"fallback"
+],
+"iced-x86 1.21.0": [
+"decoder",
+"instr_info",
+"intel",
+"lazy_static",
+"std"
+],
+"icu_collections 2.3.0": [],
+"icu_locale_core 2.3.0": [
+"alloc",
+"zerovec"
+],
+"icu_locale_fallback 2.3.0": [
+"compiled_data"
+],
+"icu_locale_fallback_data 2.3.0": [],
+"icu_provider 2.3.1": [
+"alloc",
+"baked"
+],
+"icu_segmenter 2.3.0": [
+"compiled_data"
+],
+"icu_segmenter_data 2.3.0": [],
+"image 0.25.10": [
+"bmp",
+"gif",
+"hdr",
+"ico",
+"jpeg",
+"png",
+"qoi"
+],
+"image-webp 0.2.4": [],
+"indexmap 2.14.2": [
+"default",
+"std"
+],
+"inout 0.1.4": [
+"block-padding"
+],
+"inout 0.2.6": [
+"block-padding"
+],
+"is_terminal_polyfill 1.70.2": [
+"default"
+],
+"itertools 0.15.0": [
+"default",
+"use_alloc",
+"use_std"
+],
+"itoa 1.0.18": [],
+"jiff 1.1.1": [
+"alloc",
+"std"
+],
+"jiff-core 1.1.1": [
+"alloc",
+"std"
+],
+"jobserver 0.1.35": [],
+"jpeg-encoder 0.7.1": [
+"default",
+"std"
+],
+"json-escape-simd 3.1.2": [
+"default"
+],
+"keccak 0.2.2": [],
+"keyring 3.6.3": [
+"async-io",
+"async-secret-service",
+"crypto-rust"
+],
+"lazy_static 1.5.1": [
+"spin",
+"spin_no_std"
+],
+"libc 0.2.190": [
+"default",
+"extra_traits",
+"std"
+],
+"libm 0.2.16": [
+"arch",
+"default"
+],
+"linux-raw-sys 0.12.1": [
+"auxvec",
+"elf",
+"errno",
+"general",
+"if_ether",
+"ioctl",
+"net",
+"netlink",
+"no_std",
+"prctl",
+"system",
+"xdp"
+],
+"litemap 0.8.3": [
+"alloc"
+],
+"log 0.4.34": [],
+"lzma-rs 0.3.0": [],
+"md-5 0.10.6": [],
+"memchr 2.8.3": [
+"alloc",
+"default",
+"std"
+],
+"memoffset 0.9.1": [
+"default"
+],
+"miniz_oxide 0.8.9": [
+"default",
+"simd",
+"simd-adler32",
+"with-alloc"
+],
+"miniz_oxide 0.9.1": [
+"default",
+"simd",
+"simd-adler32",
+"with-alloc"
+],
+"moxcms 0.8.1": [
+"avx",
+"avx_luts",
+"avx_shaper_fixed_point_paths",
+"avx_shaper_paths",
+"default",
+"lut",
+"neon",
+"neon_luts",
+"neon_shaper_fixed_point_paths",
+"neon_shaper_paths",
+"sse",
+"sse_luts",
+"sse_shaper_fixed_point_paths",
+"sse_shaper_paths"
+],
+"multiversion_no_op 1.0.0": [],
+"nix 0.28.0": [
+"default",
+"fs",
+"term"
+],
+"nix 0.29.0": [
+"feature",
+"memoffset",
+"socket",
+"uio",
+"user"
+],
+"nix 0.31.3": [
+"fs",
+"poll",
+"process",
+"signal"
+],
+"nonmax 0.5.5": [
+"default",
+"std"
+],
+"num 0.4.3": [
+"default",
+"num-bigint",
+"std"
+],
+"num-bigint 0.4.8": [
+"std"
+],
+"num-bigint 0.5.1": [
+"default",
+"std"
+],
+"num-bigint-dig 0.8.6": [
+"i128",
+"prime",
+"rand",
+"zeroize"
+],
+"num-complex 0.4.6": [
+"std"
+],
+"num-integer 0.1.47": [
+"i128",
+"std"
+],
+"num-iter 0.1.46": [
+"i128",
+"std"
+],
+"num-rational 0.4.2": [
+"num-bigint",
+"num-bigint-std",
+"std"
+],
+"num-traits 0.2.19": [
+"default",
+"i128",
+"libm",
+"std"
+],
+"object 0.36.7": [
+"archive",
+"coff",
+"elf",
+"macho",
+"pe",
+"read",
+"read_core",
+"std",
+"unaligned",
+"xcoff"
+],
+"once_cell 1.21.4": [
+"alloc",
+"default",
+"race",
+"std"
+],
+"openssl-probe 0.2.2": [],
+"option-ext 0.2.0": [],
+"ordered-stream 0.2.0": [],
+"outref 0.5.2": [],
+"oxc_allocator 0.153.0": [
+"bitset"
+],
+"oxc_ast 0.153.0": [
+"default"
+],
+"oxc_ast_macros 0.153.0": [],
+"oxc_ast_visit 0.153.0": [
+"default"
+],
+"oxc_codegen 0.153.0": [
+"default",
+"sourcemap"
+],
+"oxc_data_structures 0.153.0": [
+"assert_unchecked",
+"branch_hints",
+"code_buffer",
+"default",
+"fieldless_enum",
+"inline_string",
+"slice_iter",
+"stack"
+],
+"oxc_diagnostics 0.153.0": [],
+"oxc_ecmascript 0.153.0": [],
+"oxc_estree 0.153.0": [
+"default"
+],
+"oxc_index 5.0.0": [
+"nonmax",
+"serde"
+],
+"oxc_parser 0.153.0": [
+"default",
+"regular_expression"
+],
+"oxc_regular_expression 0.153.0": [],
+"oxc_semantic 0.153.0": [
+"default"
+],
+"oxc_sourcemap 9.0.0": [
+"default"
+],
+"oxc_span 0.153.0": [
+"default"
+],
+"oxc_str 0.153.0": [
+"default"
+],
+"oxc_syntax 0.153.0": [
+"default",
+"to_js_string"
+],
+"p256 0.13.2": [
+"arithmetic",
+"digest",
+"ecdsa",
+"ecdsa-core",
+"sha2",
+"sha256"
+],
+"p256 0.14.0": [
+"alloc",
+"arithmetic",
+"digest",
+"ecdsa",
+"ecdsa-core",
+"getrandom",
+"sha2",
+"sha256",
+"std"
+],
+"p384 0.13.1": [
+"arithmetic",
+"digest",
+"ecdsa",
+"ecdsa-core",
+"sha2",
+"sha384"
+],
+"p384 0.14.0": [
+"alloc",
+"arithmetic",
+"digest",
+"ecdsa",
+"ecdsa-core",
+"getrandom",
+"sha2",
+"sha384",
+"std"
+],
+"p521 0.14.1": [
+"alloc",
+"arithmetic",
+"digest",
+"ecdsa",
+"ecdsa-core",
+"getrandom",
+"sha512",
+"std"
+],
+"parking 2.2.1": [],
+"paste 1.0.15": [],
+"pbkdf2 0.13.0": [
+"hmac"
+],
+"percent-encoding 2.3.2": [
+"alloc",
+"default",
+"std"
+],
+"phf 0.14.0": [
+"default",
+"macros",
+"phf_macros",
+"std"
+],
+"phf_generator 0.14.0": [],
+"phf_macros 0.14.0": [],
+"phf_shared 0.14.0": [
+"std"
+],
+"pin-project-lite 0.2.17": [],
+"piper 0.2.5": [
+"default",
+"futures-io",
+"std"
+],
+"pkcs1 0.7.5": [
+"alloc",
+"pkcs8",
+"zeroize"
+],
+"pkcs8 0.10.2": [
+"alloc"
+],
+"pkg-config 0.3.34": [],
+"png 0.17.16": [],
+"png 0.18.1": [],
+"polling 3.11.0": [],
+"portable-pty 0.9.0": [
+"default"
+],
+"potential_utf 0.1.6": [
+"alloc",
+"writeable",
+"zerovec"
+],
+"ppv-lite86 0.2.21": [
+"simd",
+"std"
+],
+"primefield 0.14.0": [],
+"primeorder 0.13.6": [],
+"primeorder 0.14.0": [
+"alloc",
+"std"
+],
+"proc-macro-crate 3.5.0": [],
+"proc-macro2 1.0.107": [
+"default",
+"proc-macro"
+],
+"process-wrap 10.0.1": [
+"creation-flags",
+"job-object",
+"kill-on-drop",
+"process-group",
+"std"
+],
+"pxfm 0.1.30": [],
+"qoi 0.4.1": [
+"default",
+"std"
+],
+"quick-error 2.0.1": [],
+"quick-xml 0.41.0": [
+"default"
+],
+"quote 1.0.47": [
+"default",
+"proc-macro"
+],
+"radium 0.7.0": [],
+"rand 0.8.8": [
+"alloc",
+"default",
+"getrandom",
+"libc",
+"rand_chacha",
+"std",
+"std_rng"
+],
+"rand_chacha 0.3.1": [
+"std"
+],
+"rand_core 0.10.1": [],
+"rand_core 0.6.4": [
+"alloc",
+"getrandom",
+"std"
+],
+"rayon 1.12.0": [],
+"rayon-core 1.13.0": [],
+"rc2 0.9.0": [],
+"ref-cast 1.0.27": [],
+"ref-cast-impl 1.0.27": [],
+"reflink-copy 0.1.33": [],
+"regex 1.13.1": [
+"default",
+"perf",
+"perf-backtrack",
+"perf-cache",
+"perf-dfa",
+"perf-inline",
+"perf-literal",
+"perf-onepass",
+"std",
+"unicode",
+"unicode-age",
+"unicode-bool",
+"unicode-case",
+"unicode-gencat",
+"unicode-perl",
+"unicode-script",
+"unicode-segment"
+],
+"regex-automata 0.4.18": [
+"alloc",
+"dfa-onepass",
+"hybrid",
+"meta",
+"nfa-backtrack",
+"nfa-pikevm",
+"nfa-thompson",
+"perf-inline",
+"perf-literal",
+"perf-literal-multisubstring",
+"perf-literal-substring",
+"std",
+"syntax",
+"unicode",
+"unicode-age",
+"unicode-bool",
+"unicode-case",
+"unicode-gencat",
+"unicode-perl",
+"unicode-script",
+"unicode-segment",
+"unicode-word-boundary"
+],
+"regex-syntax 0.8.11": [
+"default",
+"std",
+"unicode",
+"unicode-age",
+"unicode-bool",
+"unicode-case",
+"unicode-gencat",
+"unicode-perl",
+"unicode-script",
+"unicode-segment"
+],
+"rfc6979 0.4.0": [],
+"rfc6979 0.6.0": [],
+"ring 0.17.14": [
+"alloc",
+"default",
+"dev_urandom_fallback"
+],
+"ripemd 0.2.0": [
+"alloc",
+"default",
+"oid"
+],
+"rsa 0.10.0": [
+"hazmat",
+"std"
+],
+"rsa 0.9.10": [
+"sha2"
+],
+"rustc-demangle 0.1.28": [],
+"rustc-hash 2.1.3": [
+"default",
+"std"
+],
+"rustc_version 0.4.1": [],
+"rustix 1.1.6": [
+"alloc",
+"event",
+"fs",
+"net",
+"pipe",
+"process",
+"std",
+"system",
+"time"
+],
+"rustls 0.23.46": [
+"log",
+"logging",
+"ring",
+"std",
+"tls12"
+],
+"rustls-native-certs 0.8.5": [],
+"rustls-pki-types 1.15.1": [
+"alloc",
+"default",
+"std"
+],
+"rustls-platform-verifier 0.7.1": [],
+"rustls-webpki 0.103.16": [
+"alloc",
+"ring",
+"std"
+],
+"rustversion 1.0.23": [],
+"ruzstd 0.9.1": [
+"std"
+],
+"schemars 1.2.3": [
+"default",
+"derive",
+"schemars_derive",
+"std"
+],
+"schemars_derive 1.2.3": [],
+"scopeguard 1.2.0": [],
+"sec1 0.7.3": [
+"default",
+"der",
+"point",
+"subtle",
+"zeroize"
+],
+"sec1 0.8.1": [
+"alloc",
+"ctutils",
+"default",
+"der",
+"point",
+"std",
+"subtle",
+"zeroize"
+],
+"secret-service 4.0.0": [
+"crypto-rust"
+],
+"self_cell 1.3.0": [],
+"semver 1.0.28": [
+"default",
+"std"
+],
+"seq-macro 0.3.6": [],
+"serde 1.0.229": [
+"alloc",
+"default",
+"derive",
+"rc",
+"serde_derive",
+"std"
+],
+"serde_core 1.0.229": [
+"alloc",
+"rc",
+"result",
+"std"
+],
+"serde_derive 1.0.229": [
+"default"
+],
+"serde_derive_internals 0.30.0": [],
+"serde_json 1.0.157": [
+"alloc",
+"default",
+"std",
+"unbounded_depth"
+],
+"serde_path_to_error 0.1.20": [],
+"serde_repr 0.1.21": [],
+"serde_spanned 1.1.2": [
+"alloc",
+"serde",
+"std"
+],
+"serial2 0.2.38": [],
+"sha1 0.10.7": [
+"default",
+"oid",
+"std"
+],
+"sha1 0.11.0": [
+"alloc",
+"default",
+"oid"
+],
+"sha2 0.10.9": [
+"default",
+"oid",
+"std"
+],
+"sha2 0.11.1": [
+"alloc",
+"default",
+"oid",
+"zeroize"
+],
+"sha3 0.12.0": [
+"alloc",
+"default",
+"oid"
+],
+"shell-words 1.1.1": [
+"default",
+"std"
+],
+"shlex 2.0.1": [
+"default",
+"std"
+],
+"signature 2.2.0": [
+"alloc",
+"digest",
+"rand_core"
+],
+"signature 3.0.0": [
+"alloc",
+"digest",
+"rand_core"
+],
+"simd-adler32 0.3.10": [
+"const-generics",
+"default",
+"std"
+],
+"simdutf8 0.1.5": [
+"aarch64_neon",
+"public_imp"
+],
+"siphasher 1.0.4": [
+"default",
+"std"
+],
+"slab 0.4.12": [
+"default",
+"std"
+],
+"smallvec 1.16.3": [
+"serde",
+"union"
+],
+"smawk 0.3.3": [],
+"spin 0.9.9": [
+"once"
+],
+"spki 0.7.3": [
+"alloc"
+],
+"spki 0.8.1": [
+"alloc"
+],
+"sponge-cursor 0.1.0": [],
+"stable_deref_trait 1.2.1": [
+"alloc"
+],
+"static_assertions 1.1.0": [],
+"strsim 0.11.1": [],
+"subtle 2.6.1": [
+"const-generics",
+"i128"
+],
+"syn 2.0.119": [
+"clone-impls",
+"default",
+"derive",
+"extra-traits",
+"fold",
+"full",
+"parsing",
+"printing",
+"proc-macro",
+"visit",
+"visit-mut"
+],
+"syn 3.0.10": [
+"clone-impls",
+"default",
+"derive",
+"extra-traits",
+"fold",
+"full",
+"parsing",
+"printing",
+"proc-macro",
+"visit",
+"visit-mut"
+],
+"synstructure 0.14.0": [
+"default",
+"proc-macro"
+],
+"tap 1.0.1": [],
+"termcolor 1.4.1": [],
+"texture2ddecoder 0.1.2": [
+"alloc",
+"default"
+],
+"textwrap 0.16.4": [
+"default",
+"icu_segmenter",
+"smawk",
+"std",
+"unicode-linebreak",
+"unicode-width"
+],
+"thiserror 1.0.69": [],
+"thiserror 2.0.21": [
+"default",
+"std"
+],
+"thiserror-impl 1.0.69": [],
+"thiserror-impl 2.0.21": [],
+"tiff 0.11.3": [
+"deflate",
+"fax",
+"jpeg",
+"lzw"
+],
+"tinystr 0.8.4": [
+"alloc",
+"zerovec"
+],
+"tinyvec 1.13.3": [
+"default"
+],
+"toml 0.9.12+spec-1.1.0": [
+"default",
+"display",
+"parse",
+"serde",
+"std"
+],
+"toml 1.1.8+spec-1.1.0": [
+"parse",
+"serde",
+"std"
+],
+"toml_datetime 0.7.5+spec-1.1.0": [
+"alloc",
+"serde",
+"std"
+],
+"toml_datetime 1.1.2+spec-1.1.0": [
+"alloc",
+"default",
+"serde",
+"std"
+],
+"toml_edit 0.25.17+spec-1.1.0": [
+"default",
+"display",
+"parse"
+],
+"toml_parser 1.1.5+spec-1.1.0": [
+"alloc",
+"default",
+"std"
+],
+"toml_writer 1.1.3+spec-1.1.0": [
+"alloc",
+"default",
+"std"
+],
+"tracing 0.1.44": [
+"attributes",
+"default",
+"std",
+"tracing-attributes"
+],
+"tracing-attributes 0.1.31": [],
+"tracing-core 0.1.36": [
+"once_cell",
+"std"
+],
+"typed-path 0.13.0": [],
+"typenum 1.20.1": [
+"const-generics"
+],
+"unicode-id-start 1.5.0": [],
+"unicode-ident 1.0.27": [],
+"unicode-segmentation 1.13.3": [],
+"unicode-width 0.2.2": [
+"cjk",
+"default"
+],
+"untrusted 0.9.0": [],
+"ureq 3.5.0": [
+"_ring",
+"_rustls",
+"_tls",
+"default",
+"gzip",
+"platform-verifier",
+"rustls",
+"rustls-no-provider",
+"rustls-webpki-roots"
+],
+"ureq-proto 0.6.5": [
+"client"
+],
+"utf8-zero 0.8.1": [
+"default",
+"std"
+],
+"utf8_iter 1.0.4": [],
+"utf8parse 0.2.2": [
+"default"
+],
+"version_check 0.9.5": [],
+"vsimd 0.8.0": [
+"alloc",
+"detect",
+"std"
+],
+"vt100 0.16.2": [],
+"vte 0.15.0": [
+"default",
+"std"
+],
+"wasmparser 0.261.0": [
+"component-model",
+"features",
+"simd",
+"std",
+"validate"
+],
+"wasmprinter 0.261.0": [
+"component-model"
+],
+"webpki-roots 1.0.11": [],
+"weezl 0.1.12": [
+"alloc",
+"default",
+"std"
+],
+"winnow 0.7.15": [],
+"winnow 1.0.4": [
+"alloc",
+"ascii",
+"binary",
+"default",
+"parser",
+"std"
+],
+"winresource 0.1.34": [
+"default",
+"toml"
+],
+"wnaf 0.14.1": [],
+"writeable 0.6.4": [
+"alloc"
+],
+"wyz 0.5.1": [],
+"x11rb 0.13.2": [
+"image"
+],
+"x11rb-protocol 0.13.2": [
+"std"
+],
+"xdg-home 1.3.0": [],
+"yaml-rust2 0.10.4": [
+"default",
+"encoding"
+],
+"yaxpeax-arch 0.3.2": [
+"alloc",
+"std"
+],
+"yaxpeax-arm 0.5.0": [
+"alloc",
+"fmt",
+"std"
+],
+"yoke 0.8.3": [
+"alloc",
+"derive",
+"zerofrom"
+],
+"yoke-derive 0.8.4": [],
+"zbus 4.4.0": [
+"async-executor",
+"async-fs",
+"async-io",
+"async-lock",
+"async-task",
+"blocking",
+"default"
+],
+"zbus_macros 4.4.0": [],
+"zbus_names 3.0.0": [],
+"zerocopy 0.8.62": [
+"derive",
+"simd",
+"zerocopy-derive"
+],
+"zerocopy-derive 0.8.62": [],
+"zerofrom 0.1.8": [
+"alloc",
+"derive"
+],
+"zerofrom-derive 0.1.8": [],
+"zeroize 1.9.1": [
+"alloc",
+"default",
+"derive",
+"zeroize_derive"
+],
+"zeroize_derive 1.5.0": [],
+"zerotrie 0.2.5": [
+"alloc"
+],
+"zerovec 0.11.8": [
+"alloc",
+"derive",
+"yoke"
+],
+"zerovec-derive 0.11.6": [],
+"zip 9.8.2": [
+"_deflate-any",
+"deflate-flate2"
+],
+"zlib-rs 0.6.8": [
+"rust-allocator",
+"std"
+],
+"zmij 1.0.23": [],
+"zune-core 0.5.3": [
+"std"
+],
+"zune-jpeg 0.5.15": [
+"default",
+"neon",
+"std",
+"x86"
+],
+"zvariant 4.2.0": [
+"enumflags2"
+],
+"zvariant_derive 4.2.0": [],
+"zvariant_utils 2.1.0": []
+}
