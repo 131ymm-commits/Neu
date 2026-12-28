@@ -1,0 +1,38 @@
+{
+ "программа": "effectcraft",
+ "вид": "own",
+ "минут всего": 0.2,
+ "вопросы": {
+  "вопросов": 906,
+  "годных": 901,
+  "молчит": [],
+  "закончилась": [],
+  "негодные": {
+   "команды 17: execute_command {\"id\": \"help.systemReport\"}": [
+    ":\\\"Ubuntu 24.04.5 LTS\\\",\\\"process\\\":{\\\"notInCachesBytes\\\":38727680,\\\"residentBytes\\\":38727680,\\\"virtualBytes\\\":236986368},\\\"recentWarnings\\\":[],\\\"windowGraphics",
+    ":\\\"Ubuntu 24.04.5 LTS\\\",\\\"process\\\":{\\\"notInCachesBytes\\\":38641664,\\\"residentBytes\\\":38641664,\\\"virtualBytes\\\":236986368},\\\"recentWarnings\\\":[],\\\"windowGraphics"
+   ],
+   "команды 17: execute_command {\"id\": \"help.systemInfo\"}": [
+    ":\\\"Ubuntu 24.04.5 LTS\\\",\\\"process\\\":{\\\"notInCachesBytes\\\":40656896,\\\"residentBytes\\\":40656896,\\\"virtualBytes\\\":236986368},\\\"recentWarnings\\\":[],\\\"windowGraphics",
+    ":\\\"Ubuntu 24.04.5 LTS\\\",\\\"process\\\":{\\\"notInCachesBytes\\\":40706048,\\\"residentBytes\\\":40706048,\\\"virtualBytes\\\":236986368},\\\"recentWarnings\\\":[],\\\"windowGraphics"
+   ],
+   "ролик: команда 5": [
+    "код 0\n{\"comp\":517,\"height\":180,\"ms\":6.4,\"path\":\"/tmp/spot/room/frame.png\",\"time\":1.0,\"width\":320}\n\n---\n",
+    "код 0\n{\"comp\":517,\"height\":180,\"ms\":6.6,\"path\":\"/tmp/spot/room/frame.png\",\"time\":1.0,\"width\":320}\n\n---\n"
+   ],
+   "ролик: команда 6": [
+    "mp\":\"Main\",\"output\":\"/tmp/spot/room/main.mp4\",\"seconds\":0.03295168,\"timing\":{\"encode_seconds\":0.027414534,\"encoder\":\"H.264, 15000 kbps, built-in software encode",
+    "mp\":\"Main\",\"output\":\"/tmp/spot/room/main.mp4\",\"seconds\":0.030992665,\"timing\":{\"encode_seconds\":0.025580133,\"encoder\":\"H.264, 15000 kbps, built-in software encod"
+   ],
+   "ролик: команда 7": [
+    "mp\":\"Main\",\"output\":\"/tmp/spot/room/main.gif\",\"seconds\":0.012739841,\"timing\":{\"encode_write_seconds\":0.003731034,\"encoder\":\"Animated GIF, built-in software enco",
+    "mp\":\"Main\",\"output\":\"/tmp/spot/room/main.gif\",\"seconds\":0.013583512,\"timing\":{\"encode_write_seconds\":0.003757142,\"encoder\":\"Animated GIF, built-in software enco"
+   ]
+  }
+ },
+ "проверки": {
+  "всего": 75,
+  "запускают программу": 67,
+  "проходят дважды": 67
+ }
+}
