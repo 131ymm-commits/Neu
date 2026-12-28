@@ -1,0 +1,66 @@
+{
+ "клон": "filmcraft",
+ "снимок": "4ef95a732e822f78ff1aef9b28add26af7b1e263",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "cpal": [
+   "46a1628163de"
+  ],
+  "craft-libs": [
+   "52b9746cbc2f"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "winprint.rs": [
+   "08c5460c2874"
+  ],
+  "egui": [
+   "327a96f97134"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [
+  "repository = \"https://github.com/storytold/filmcraft\""
+ ],
+ "ставит себе": [
+  "run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends libasound2-dev libxkbcommon-dev libwayland-dev"
+ ],
+ "своя ревизия": "52b9746cbc2f",
+ "минут всего": 5.2,
+ "цена": null,
+ "запрещённое": [],
+ "код": {
+  "код": 101,
+  "минут": 3.9,
+  "ошибок": 29,
+  "в библиотеке": 0,
+  "пакеты с ошибкой": [
+   "filmcraft-ui-egui"
+  ],
+  "иначе": [],
+  "подмен добавлено": [
+   "kurbo",
+   "simplecss",
+   "skrifa",
+   "usvg"
+  ],
+  "подмен убрано": [],
+  "поднять пакетов": 29,
+  "поднялось": 29,
+  "ревизий craft-libs в сборке": 1
+ },
+ "проверки": {
+  "код": 101,
+  "минут": 1.1,
+  "ошибок": 39,
+  "в библиотеке": 0,
+  "пакеты с ошибкой": [
+   "filmcraft-ui-egui"
+  ],
+  "иначе": []
+ },
+ "ошибок только в проверках": 10
+}

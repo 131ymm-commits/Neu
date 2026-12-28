@@ -1,0 +1,592 @@
+##### код
+error[E0061]: this method takes 2 arguments but 1 argument was supplied
+   --> crates/ui-egui/src/appearance.rs:511:15
+    |
+511 |     app.theme.change(SelectionChange::mode(mode));
+    |               ^^^^^^ --------------------------- argument #1 of type `craft::craft_theme_store::Scope` is missing
+    |
+note: method defined here
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/theme-store/src/client.rs:275:12
+    |
+138 | impl SuiteClient {
+...
+275 |     pub fn change(&mut self, scope: Scope, change: SelectionChange) {
+    |            ^^^^^^
+help: provide the argument
+    |
+511 |     app.theme.change(/* Scope */, SelectionChange::mode(mode));
+    |                      ++++++++++++
+
+
+error[E0061]: this method takes 2 arguments but 1 argument was supplied
+   --> crates/ui-egui/src/appearance.rs:578:19
+    |
+578 |         app.theme.change(change);
+    |                   ^^^^^^ ------ argument #1 of type `craft::craft_theme_store::Scope` is missing
+    |
+note: method defined here
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/theme-store/src/client.rs:275:12
+    |
+138 | impl SuiteClient {
+...
+275 |     pub fn change(&mut self, scope: Scope, change: SelectionChange) {
+    |            ^^^^^^
+help: provide the argument
+    |
+578 |         app.theme.change(/* Scope */, change);
+    |                          ++++++++++++
+
+
+error[E0599]: no method named `icon_png` found for struct `HostBuilder` in the current scope
+  --> crates/ui-egui/src/framework.rs:52:14
+   |
+51 |         Host::builder(AppInfo { id: "filmcraft", name: "FilmCraft", version: env!("CARGO_PKG_VERSION") })
+52 |             .icon_png(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.filmcraft.png"))
+   |              ^^^^^^^^ method not found in `HostBuilder`
+
+
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+   --> crates/ui-egui/src/header.rs:181:48
+    |
+181 |             let (icon, mode) = match app.theme.shown().mode {
+    |                                                ^^^^^-- argument #1 of type `&craft::craft_theme_store::Scope` is missing
+    |
+note: method defined here
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/theme-store/src/client.rs:378:12
+    |
+138 | impl SuiteClient {
+...
+378 |     pub fn shown(&self, scope: &Scope) -> SuiteChoice {
+    |            ^^^^^
+help: provide the argument
+    |
+181 |             let (icon, mode) = match app.theme.shown(/* &Scope */).mode {
+    |                                                      ++++++++++++
+
+
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+   --> crates/ui-egui/src/menu_model.rs:150:27
+    |
+150 |     let shown = app.theme.shown();
+    |                           ^^^^^-- argument #1 of type `&craft::craft_theme_store::Scope` is missing
+    |
+note: method defined here
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/theme-store/src/client.rs:378:12
+    |
+138 | impl SuiteClient {
+...
+378 |     pub fn shown(&self, scope: &Scope) -> SuiteChoice {
+    |            ^^^^^
+help: provide the argument
+    |
+150 |     let shown = app.theme.shown(/* &Scope */);
+    |                                 ++++++++++++
+
+
+error[E0599]: no variant, associated function, or constant named `System` found for enum `ThemeChoice` in the current scope
+   --> crates/ui-egui/src/menu_model.rs:154:34
+    |
+154 |         _ => return ThemeChoice::System,
+    |                                  ^^^^^^ variant, associated function, or constant not found in `ThemeChoice`
+
+
+error[E0599]: no variant, associated function, or constant named `System` found for enum `ThemeChoice` in the current scope
+   --> crates/ui-egui/src/menu_model.rs:157:30
+    |
+157 |     slot.map_or(ThemeChoice::System, |id| ThemeChoice::theme(id, dark))
+    |                              ^^^^^^ variant, associated function, or constant not found in `ThemeChoice`
+
+
+error[E0599]: no associated function or constant named `new` found for struct `ThemeMenu` in the current scope
+   --> crates/ui-egui/src/menu_model.rs:178:33
+    |
+178 |     let appearance = ThemeMenu::new(theme_rows(), current_theme(app)).submenu(&ThemeLabels::default());
+    |                                 ^^^ associated function or constant not found in `ThemeMenu`
+    |
+note: if you're trying to build a new `ThemeMenu`, consider using `ThemeMenu::of` which returns `ThemeMenu`
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/menu/src/theme.rs:152:5
+    |
+152 |     pub fn of(themes: &[ThemeDef], shown: &Selection) -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: there is a method `ne` with a similar name, but with different arguments
+   --> /rustc/4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25/library/core/src/cmp.rs:253:0
+
+
+error[E0369]: cannot subtract `f32` from `std::option::Option<f32>`
+  --> crates/ui-egui/src/panels/meters.rs:27:34
+   |
+27 |         meter.peak = (meter.peak - peak_fall * dt).max(-90.0);
+   |                       ---------- ^ -------------- f32
+   |                       |
+   |                       std::option::Option<f32>
+   |
+note: `std::option::Option<f32>` does not implement `std::ops::Sub<f32>`
+  --> /rustc/4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25/library/core/src/option.rs:598:0
+   |
+   = note: `std::option::Option<f32>` is defined in another crate
+
+
+error[E0308]: mismatched types
+  --> crates/ui-egui/src/panels/meters.rs:33:67
+   |
+33 |                 *meters = vec![ChannelLevel { level: -90.0, peak: -90.0 }; samples.len()];
+   |                                                                   ^^^^^ expected `Option<f32>`, found floating-point number
+   |
+   = note: expected enum `std::option::Option<f32>`
+              found type `{float}`
+help: try wrapping the expression in `Some`
+   |
+33 |                 *meters = vec![ChannelLevel { level: -90.0, peak: Some(-90.0) }; samples.len()];
+   |                                                                   +++++     +
+
+
+error[E0599]: no method named `max` found for enum `std::option::Option<f32>` in the current scope
+  --> crates/ui-egui/src/panels/meters.rs:38:41
+   |
+38 |                 meter.peak = meter.peak.max(db);
+   |                                         ^^^ `std::option::Option<f32>` is not an iterator
+   |
+help: call `.iter_mut()` first
+   |
+38 |                 meter.peak = meter.peak.iter_mut().max(db);
+   |                                         +++++++++++
+
+
+error[E0308]: mismatched types
+  --> crates/ui-egui/src/panels/meters.rs:44:97
+   |
+44 |             app.meters.insert(*strip, channels.iter().map(|l| ChannelLevel { level: l[0], peak: l[1] }).collect());
+   |                                                                                                 ^^^^ expected `Option<f32>`, found `f32`
+   |
+   = note: expected enum `std::option::Option<f32>`
+              found type `f32`
+help: try wrapping the expression in `Some`
+   |
+44 |             app.meters.insert(*strip, channels.iter().map(|l| ChannelLevel { level: l[0], peak: Some(l[1]) }).collect());
+   |                                                                                                 +++++    +
+
+
+error[E0599]: no method named `is_finite` found for enum `std::option::Option<T>` in the current scope
+  --> crates/ui-egui/src/panels/meters.rs:48:89
+   |
+48 |     let moving = |m: &ChannelLevel| (m.level.is_finite() && m.level > -90.0) || (m.peak.is_finite() && m.peak > -90.0);
+   |                                                                                         ^^^^^^^^^
+   |
+note: the method `is_finite` exists on the type `f32`
+  --> /rustc/4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25/library/core/src/num/f32.rs:491:4
+help: consider using `Option::expect` to unwrap the `f32` value, panicking if the value is an `Option::None`
+   |
+48 |     let moving = |m: &ChannelLevel| (m.level.is_finite() && m.level > -90.0) || (m.peak.expect("REASON").is_finite() && m.peak > -90.0);
+   |                                                                                        +++++++++++++++++
+help: there is a method `is_none` with a similar name
+   |
+48 -     let moving = |m: &ChannelLevel| (m.level.is_finite() && m.level > -90.0) || (m.peak.is_finite() && m.peak > -90.0);
+48 +     let moving = |m: &ChannelLevel| (m.level.is_finite() && m.level > -90.0) || (m.peak.is_none() && m.peak > -90.0);
+   |
+
+
+error[E0308]: mismatched types
+   --> crates/ui-egui/src/panels/meters.rs:108:53
+    |
+108 |     let silent = ChannelLevel { level: -90.0, peak: -90.0 };
+    |                                                     ^^^^^ expected `Option<f32>`, found floating-point number
+    |
+    = note: expected enum `std::option::Option<f32>`
+               found type `{float}`
+help: try wrapping the expression in `Some`
+    |
+108 |     let silent = ChannelLevel { level: -90.0, peak: Some(-90.0) };
+    |                                                     +++++     +
+
+
+error[E0308]: mismatched types
+   --> crates/ui-egui/src/panels/mixer.rs:447:58
+    |
+447 |         levels = vec![ChannelLevel { level: -90.0, peak: -90.0 }; filmcraft_render::mixer::width_of(tr.channels)];
+    |                                                          ^^^^^ expected `Option<f32>`, found floating-point number
+    |
+    = note: expected enum `std::option::Option<f32>`
+               found type `{float}`
+help: try wrapping the expression in `Some`
+    |
+447 |         levels = vec![ChannelLevel { level: -90.0, peak: Some(-90.0) }; filmcraft_render::mixer::width_of(tr.channels)];
+    |                                                          +++++     +
+
+
+error[E0308]: mismatched types
+   --> crates/ui-egui/src/panels/mixer.rs:450:106
+    |
+450 |         levels.resize(filmcraft_render::mixer::width_of(tr.channels), ChannelLevel { level: -90.0, peak: -90.0 });
+    |                                                                                                          ^^^^^ expected `Option<f32>`, found floating-point number
+    |
+    = note: expected enum `std::option::Option<f32>`
+               found type `{float}`
+help: try wrapping the expression in `Some`
+    |
+450 |         levels.resize(filmcraft_render::mixer::width_of(tr.channels), ChannelLevel { level: -90.0, peak: Some(-90.0) });
+    |                                                                                                          +++++     +
+
+
+error[E0308]: mismatched types
+   --> crates/ui-egui/src/panels/mixer.rs:792:58
+    |
+792 |         levels = vec![ChannelLevel { level: -90.0, peak: -90.0 }; filmcraft_render::mixer::width_of(tr.channels)];
+    |                                                          ^^^^^ expected `Option<f32>`, found floating-point number
+    |
+    = note: expected enum `std::option::Option<f32>`
+               found type `{float}`
+help: try wrapping the expression in `Some`
+    |
+792 |         levels = vec![ChannelLevel { level: -90.0, peak: Some(-90.0) }; filmcraft_render::mixer::width_of(tr.channels)];
+    |                                                          +++++     +
+
+
+error[E0061]: this method takes 2 arguments but 1 argument was supplied
+   --> crates/ui-egui/src/panels/settings.rs:153:15
+    |
+153 |     app.theme.change(SelectionChange::mode(mode_choice(mode)).then(slot));
+    |               ^^^^^^ --------------------------------------------------- argument #1 of type `craft::craft_theme_store::Scope` is missing
+    |
+note: method defined here
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/theme-store/src/client.rs:275:12
+    |
+138 | impl SuiteClient {
+...
+275 |     pub fn change(&mut self, scope: Scope, change: SelectionChange) {
+    |            ^^^^^^
+help: provide the argument
+    |
+153 |     app.theme.change(/* Scope */, SelectionChange::mode(mode_choice(mode)).then(slot));
+    |                      ++++++++++++
+
+
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+   --> crates/ui-egui/src/panels/settings.rs:160:32
+    |
+160 |     let next = match app.theme.shown().mode {
+    |                                ^^^^^-- argument #1 of type `&craft::craft_theme_store::Scope` is missing
+    |
+note: method defined here
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/theme-store/src/client.rs:378:12
+    |
+138 | impl SuiteClient {
+...
+378 |     pub fn shown(&self, scope: &Scope) -> SuiteChoice {
+    |            ^^^^^
+help: provide the argument
+    |
+160 |     let next = match app.theme.shown(/* &Scope */).mode {
+    |                                      ++++++++++++
+
+
+error[E0061]: this method takes 2 arguments but 1 argument was supplied
+   --> crates/ui-egui/src/panels/settings.rs:165:15
+    |
+165 |     app.theme.change(SelectionChange::mode(next));
+    |               ^^^^^^ --------------------------- argument #1 of type `craft::craft_theme_store::Scope` is missing
+    |
+note: method defined here
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/theme-store/src/client.rs:275:12
+    |
+138 | impl SuiteClient {
+...
+275 |     pub fn change(&mut self, scope: Scope, change: SelectionChange) {
+    |            ^^^^^^
+help: provide the argument
+    |
+165 |     app.theme.change(/* Scope */, SelectionChange::mode(next));
+    |                      ++++++++++++
+
+
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+   --> crates/ui-egui/src/panels/settings.rs:177:27
+    |
+177 |     let shown = app.theme.shown();
+    |                           ^^^^^-- argument #1 of type `&craft::craft_theme_store::Scope` is missing
+    |
+note: method defined here
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/theme-store/src/client.rs:378:12
+    |
+138 | impl SuiteClient {
+...
+378 |     pub fn shown(&self, scope: &Scope) -> SuiteChoice {
+    |            ^^^^^
+help: provide the argument
+    |
+177 |     let shown = app.theme.shown(/* &Scope */);
+    |                                 ++++++++++++
+
+
+error[E0599]: no method named `view` found for struct `SuiteClient` in the current scope
+   --> crates/ui-egui/src/panels/settings.rs:598:35
+    |
+598 |         let view = self.app.theme.view();
+    |                                   ^^^^
+    |
+help: there is a method `preview` with a similar name, but with different arguments
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/theme-store/src/client.rs:408:5
+    |
+138 | impl SuiteClient {
+...
+408 |     pub fn preview(&self, id: &ThemeId) -> Option<ThemeDef> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+error[E0061]: this method takes 2 arguments but 1 argument was supplied
+   --> crates/ui-egui/src/panels/settings.rs:909:28
+    |
+909 |             self.app.theme.change(selection);
+    |                            ^^^^^^ --------- argument #1 of type `craft::craft_theme_store::Scope` is missing
+    |
+note: method defined here
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/theme-store/src/client.rs:275:12
+    |
+138 | impl SuiteClient {
+...
+275 |     pub fn change(&mut self, scope: Scope, change: SelectionChange) {
+    |            ^^^^^^
+help: provide the argument
+    |
+909 |             self.app.theme.change(/* Scope */, selection);
+    |                                   ++++++++++++
+
+
+error[E0609]: no field `on_strong` on type `TextColors`
+   --> crates/ui-egui/src/panels/timeline/clips.rs:322:92
+    |
+322 |     let ink = if standard { tokens.color.status.warn.solid } else { over(tokens.color.text.on_strong.faded(Opacity::SECONDARY), fil...
+    |                                                                                            ^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `normal`, `muted`, `faint`, `disabled`, `on_accent_indicator` ... and 6 others
+
+
+error[E0609]: no field `on_strong` on type `TextColors`
+   --> crates/ui-egui/src/panels/timeline/clips.rs:378:48
+    |
+378 |         let white = sx.color(tokens.color.text.on_strong).egui();
+    |                                                ^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `normal`, `muted`, `faint`, `disabled`, `on_accent_indicator` ... and 6 others
+
+
+error[E0063]: missing fields `custom` and `handles` in initializer of `ClipInfo<'_>`
+   --> crates/ui-egui/src/panels/timeline/model.rs:291:14
+    |
+291 |         Some(ClipInfo {
+    |              ^^^^^^^^ missing `custom` and `handles`
+
+
+error[E0063]: missing field `custom` in initializer of `craft::craft_timeline::TrackInfo<'_>`
+   --> crates/ui-egui/src/panels/timeline/model.rs:367:21
+    |
+367 |                     TrackInfo {
+    |                     ^^^^^^^^^ missing `custom`
+
+
+error[E0063]: missing field `custom` in initializer of `craft::craft_timeline::TrackInfo<'_>`
+   --> crates/ui-egui/src/panels/timeline/model.rs:389:21
+    |
+389 |                     TrackInfo {
+    |                     ^^^^^^^^^ missing `custom`
+
+
+error[E0061]: this method takes 2 arguments but 1 argument was supplied
+   --> crates/ui-egui/src/app/prefs.rs:89:24
+    |
+ 89 |             self.theme.change(SelectionChange::motion(motion));
+    |                        ^^^^^^ ------------------------------- argument #1 of type `craft::craft_theme_store::Scope` is missing
+    |
+note: method defined here
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/theme-store/src/client.rs:275:12
+    |
+138 | impl SuiteClient {
+...
+275 |     pub fn change(&mut self, scope: Scope, change: SelectionChange) {
+    |            ^^^^^^
+help: provide the argument
+    |
+ 89 |             self.theme.change(/* Scope */, SelectionChange::motion(motion));
+    |                               ++++++++++++
+
+
+##### проверки
+error[E0609]: no field `guide_drag` on type `OverlayColors`
+   --> crates/ui-egui/src/appearance.rs:870:32
+    |
+870 |             assert_eq!(overlay.guide_drag, overlay.guide, "{look}'s dragged guide is drawn as its guides are");
+    |                                ^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `stroke`, `cursor`, `line`, `ghost`, `caret` ... and 8 others
+
+
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+    --> crates/ui-egui/src/panels/settings.rs:1278:30
+     |
+1278 |         assert_eq!(app.theme.shown().mode, Some(ModeChoice::Dark));
+     |                              ^^^^^-- argument #1 of type `&craft::craft_theme_store::Scope` is missing
+     |
+note: method defined here
+    --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/theme-store/src/client.rs:378:12
+     |
+ 138 | impl SuiteClient {
+...
+ 378 |     pub fn shown(&self, scope: &Scope) -> SuiteChoice {
+     |            ^^^^^
+help: provide the argument
+     |
+1278 |         assert_eq!(app.theme.shown(/* &Scope */).mode, Some(ModeChoice::Dark));
+     |                                    ++++++++++++
+
+
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+    --> crates/ui-egui/src/panels/settings.rs:1281:34
+     |
+1281 |             assert_eq!(app.theme.shown().mode, Some(mode));
+     |                                  ^^^^^-- argument #1 of type `&craft::craft_theme_store::Scope` is missing
+     |
+note: method defined here
+    --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/theme-store/src/client.rs:378:12
+     |
+ 138 | impl SuiteClient {
+...
+ 378 |     pub fn shown(&self, scope: &Scope) -> SuiteChoice {
+     |            ^^^^^
+help: provide the argument
+     |
+1281 |             assert_eq!(app.theme.shown(/* &Scope */).mode, Some(mode));
+     |                                        ++++++++++++
+
+
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+    --> crates/ui-egui/src/panels/settings.rs:1282:34
+     |
+1282 |             assert_eq!(app.theme.shown().theme_dark, Some(dark.clone()), "the dark theme choice survives the cycle");
+     |                                  ^^^^^-- argument #1 of type `&craft::craft_theme_store::Scope` is missing
+     |
+note: method defined here
+    --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/theme-store/src/client.rs:378:12
+     |
+ 138 | impl SuiteClient {
+...
+ 378 |     pub fn shown(&self, scope: &Scope) -> SuiteChoice {
+     |            ^^^^^
+help: provide the argument
+     |
+1282 |             assert_eq!(app.theme.shown(/* &Scope */).theme_dark, Some(dark.clone()), "the dark theme choice survives the cycle");
+     |                                        ++++++++++++
+
+
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+    --> crates/ui-egui/src/panels/settings.rs:1286:30
+     |
+1286 |         assert_eq!(app.theme.shown().mode, Some(ModeChoice::Light));
+     |                              ^^^^^-- argument #1 of type `&craft::craft_theme_store::Scope` is missing
+     |
+note: method defined here
+    --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/theme-store/src/client.rs:378:12
+     |
+ 138 | impl SuiteClient {
+...
+ 378 |     pub fn shown(&self, scope: &Scope) -> SuiteChoice {
+     |            ^^^^^
+help: provide the argument
+     |
+1286 |         assert_eq!(app.theme.shown(/* &Scope */).mode, Some(ModeChoice::Light));
+     |                                    ++++++++++++
+
+
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+    --> crates/ui-egui/src/panels/settings.rs:1287:30
+     |
+1287 |         assert_eq!(app.theme.shown().theme_dark, Some(dark));
+     |                              ^^^^^-- argument #1 of type `&craft::craft_theme_store::Scope` is missing
+     |
+note: method defined here
+    --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/theme-store/src/client.rs:378:12
+     |
+ 138 | impl SuiteClient {
+...
+ 378 |     pub fn shown(&self, scope: &Scope) -> SuiteChoice {
+     |            ^^^^^
+help: provide the argument
+     |
+1287 |         assert_eq!(app.theme.shown(/* &Scope */).theme_dark, Some(dark));
+     |                                    ++++++++++++
+
+
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+    --> crates/ui-egui/src/panels/settings.rs:1307:33
+     |
+1307 |         assert_eq!(picker.theme.shown().mode, Some(ModeChoice::Light));
+     |                                 ^^^^^-- argument #1 of type `&craft::craft_theme_store::Scope` is missing
+     |
+note: method defined here
+    --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/theme-store/src/client.rs:378:12
+     |
+ 138 | impl SuiteClient {
+...
+ 378 |     pub fn shown(&self, scope: &Scope) -> SuiteChoice {
+     |            ^^^^^
+help: provide the argument
+     |
+1307 |         assert_eq!(picker.theme.shown(/* &Scope */).mode, Some(ModeChoice::Light));
+     |                                       ++++++++++++
+
+
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+    --> crates/ui-egui/src/panels/settings.rs:1310:32
+     |
+1310 |         assert_ne!(other.theme.shown().mode, Some(ModeChoice::Light), "the other app took up the first one's pick");
+     |                                ^^^^^-- argument #1 of type `&craft::craft_theme_store::Scope` is missing
+     |
+note: method defined here
+    --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/theme-store/src/client.rs:378:12
+     |
+ 138 | impl SuiteClient {
+...
+ 378 |     pub fn shown(&self, scope: &Scope) -> SuiteChoice {
+     |            ^^^^^
+help: provide the argument
+     |
+1310 |         assert_ne!(other.theme.shown(/* &Scope */).mode, Some(ModeChoice::Light), "the other app took up the first one's pick");
+     |                                      ++++++++++++
+
+
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+   --> crates/ui-egui/src/app/prefs.rs:236:30
+    |
+236 |         assert_eq!(app.theme.shown().motion, Some(MotionChoice::Reduced));
+    |                              ^^^^^-- argument #1 of type `&craft::craft_theme_store::Scope` is missing
+    |
+note: method defined here
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/theme-store/src/client.rs:378:12
+    |
+138 | impl SuiteClient {
+...
+378 |     pub fn shown(&self, scope: &Scope) -> SuiteChoice {
+    |            ^^^^^
+help: provide the argument
+    |
+236 |         assert_eq!(app.theme.shown(/* &Scope */).motion, Some(MotionChoice::Reduced));
+    |                                    ++++++++++++
+
+
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+   --> crates/ui-egui/src/app/prefs.rs:239:30
+    |
+239 |         assert_eq!(app.theme.shown().motion, Some(MotionChoice::System));
+    |                              ^^^^^-- argument #1 of type `&craft::craft_theme_store::Scope` is missing
+    |
+note: method defined here
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/theme-store/src/client.rs:378:12
+    |
+138 | impl SuiteClient {
+...
+378 |     pub fn shown(&self, scope: &Scope) -> SuiteChoice {
+    |            ^^^^^
+help: provide the argument
+    |
+239 |         assert_eq!(app.theme.shown(/* &Scope */).motion, Some(MotionChoice::System));
+    |                                    ++++++++++++
+
+
