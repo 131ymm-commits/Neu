@@ -1,0 +1,1900 @@
+{
+"разговоры": [
+{
+"имя": "инструменты",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"просьбы": [
+[
+"agent_folders",
+{}
+],
+[
+"bake",
+{}
+],
+[
+"bake_mesh_add",
+{}
+],
+[
+"command_batch",
+{}
+],
+[
+"command_list",
+{}
+],
+[
+"command_run",
+{}
+],
+[
+"material_load",
+{}
+],
+[
+"material_save",
+{}
+],
+[
+"mesh_export",
+{}
+],
+[
+"mesh_import",
+{}
+],
+[
+"mesh_reimport",
+{}
+],
+[
+"paint_stroke",
+{}
+],
+[
+"project_new",
+{}
+],
+[
+"project_open",
+{}
+],
+[
+"project_save",
+{}
+],
+[
+"resource_import",
+{}
+],
+[
+"session_inspect",
+{}
+],
+[
+"textures_export",
+{}
+],
+[
+"ui_inspect",
+{}
+],
+[
+"ui_menu_invoke",
+{}
+],
+[
+"ui_screenshot",
+{}
+],
+[
+"viewport_render",
+{}
+],
+[
+"viewport_screenshot",
+{}
+]
+]
+},
+{
+"имя": "команды 1",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"project_new",
+{
+"mesh": "material_ball",
+"resolution": 256
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "edit.undo"
+}
+],
+[
+"command_run",
+{
+"id": "edit.redo"
+}
+],
+[
+"command_run",
+{
+"id": "edit.history"
+}
+],
+[
+"command_run",
+{
+"id": "layer.add.paint"
+}
+],
+[
+"command_run",
+{
+"id": "layer.add.fill"
+}
+],
+[
+"command_run",
+{
+"id": "layer.add.group"
+}
+],
+[
+"command_run",
+{
+"id": "layer.remove"
+}
+],
+[
+"command_run",
+{
+"id": "layer.duplicate"
+}
+],
+[
+"command_run",
+{
+"id": "layer.group"
+}
+],
+[
+"command_run",
+{
+"id": "layer.select"
+}
+],
+[
+"command_run",
+{
+"id": "layer.layersAt"
+}
+],
+[
+"command_run",
+{
+"id": "layer.pickAt"
+}
+],
+[
+"command_run",
+{
+"id": "layer.rename"
+}
+],
+[
+"command_run",
+{
+"id": "layer.visible"
+}
+],
+[
+"command_run",
+{
+"id": "layer.move"
+}
+],
+[
+"command_run",
+{
+"id": "layer.blend"
+}
+],
+[
+"command_run",
+{
+"id": "layer.blending.set"
+}
+],
+[
+"command_run",
+{
+"id": "layer.fill.set"
+}
+],
+[
+"command_run",
+{
+"id": "layer.fill.copyChannel"
+}
+],
+[
+"command_run",
+{
+"id": "layer.fill.projection"
+}
+],
+[
+"command_run",
+{
+"id": "layer.colorTag"
+}
+],
+[
+"command_run",
+{
+"id": "layer.list"
+}
+],
+[
+"command_run",
+{
+"id": "layer.fill.material"
+}
+],
+[
+"command_run",
+{
+"id": "layer.fill.resetProjection"
+}
+],
+[
+"command_run",
+{
+"id": "folder.contents.set"
+}
+],
+[
+"command_run",
+{
+"id": "folder.contents.reset"
+}
+],
+[
+"command_run",
+{
+"id": "folder.randomizeSeeds"
+}
+],
+[
+"command_run",
+{
+"id": "layer.copy"
+}
+],
+[
+"command_run",
+{
+"id": "layer.cut"
+}
+],
+[
+"command_run",
+{
+"id": "layer.paste"
+}
+],
+[
+"command_run",
+{
+"id": "layer.flatten"
+}
+],
+[
+"command_run",
+{
+"id": "layer.flattenInstances"
+}
+],
+[
+"command_run",
+{
+"id": "layer.instantiateAll"
+}
+],
+[
+"command_run",
+{
+"id": "layer.instance"
+}
+],
+[
+"command_run",
+{
+"id": "layer.pasteInstance"
+}
+],
+[
+"command_run",
+{
+"id": "layer.set"
+}
+],
+[
+"command_run",
+{
+"id": "mask.add.white"
+}
+],
+[
+"command_run",
+{
+"id": "mask.add.black"
+}
+],
+[
+"command_run",
+{
+"id": "mask.add.colorSelection"
+}
+],
+[
+"command_run",
+{
+"id": "mask.toggle"
+}
+]
+]
+},
+{
+"имя": "команды 2",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"project_new",
+{
+"mesh": "material_ball",
+"resolution": 256
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "mask.invertBackground"
+}
+],
+[
+"command_run",
+{
+"id": "mask.invert"
+}
+],
+[
+"command_run",
+{
+"id": "mask.clear"
+}
+],
+[
+"command_run",
+{
+"id": "mask.remove"
+}
+],
+[
+"command_run",
+{
+"id": "effect.add.paint"
+}
+],
+[
+"command_run",
+{
+"id": "effect.add.fill"
+}
+],
+[
+"command_run",
+{
+"id": "effect.add.generator"
+}
+],
+[
+"command_run",
+{
+"id": "effect.add.levels"
+}
+],
+[
+"command_run",
+{
+"id": "effect.add.filter"
+}
+],
+[
+"command_run",
+{
+"id": "effect.add.compare"
+}
+],
+[
+"command_run",
+{
+"id": "effect.add.anchor"
+}
+],
+[
+"command_run",
+{
+"id": "effect.set"
+}
+],
+[
+"command_run",
+{
+"id": "effect.remove"
+}
+],
+[
+"command_run",
+{
+"id": "effect.duplicate"
+}
+],
+[
+"command_run",
+{
+"id": "effect.move"
+}
+],
+[
+"command_run",
+{
+"id": "effect.moveUp"
+}
+],
+[
+"command_run",
+{
+"id": "effect.moveDown"
+}
+],
+[
+"command_run",
+{
+"id": "effect.histogram"
+}
+],
+[
+"command_run",
+{
+"id": "effect.generator.pickPoint"
+}
+],
+[
+"command_run",
+{
+"id": "mask.export"
+}
+],
+[
+"command_run",
+{
+"id": "mask.add.bitmap"
+}
+],
+[
+"command_run",
+{
+"id": "mask.add.heightCombination"
+}
+],
+[
+"command_run",
+{
+"id": "effect.add.colorSelection"
+}
+],
+[
+"command_run",
+{
+"id": "effect.colorSelection.pick"
+}
+],
+[
+"command_run",
+{
+"id": "effect.copy"
+}
+],
+[
+"command_run",
+{
+"id": "effect.cut"
+}
+],
+[
+"command_run",
+{
+"id": "effect.paste"
+}
+],
+[
+"command_run",
+{
+"id": "mask.copy"
+}
+],
+[
+"command_run",
+{
+"id": "mask.paste"
+}
+],
+[
+"command_run",
+{
+"id": "effect.blending.modeToEveryChannel"
+}
+],
+[
+"command_run",
+{
+"id": "effect.blending.opacityToEveryChannel"
+}
+],
+[
+"command_run",
+{
+"id": "effect.blending.bothToEveryChannel"
+}
+],
+[
+"command_run",
+{
+"id": "effect.blending.copy"
+}
+],
+[
+"command_run",
+{
+"id": "effect.blending.paste"
+}
+],
+[
+"command_run",
+{
+"id": "tool.paint"
+}
+],
+[
+"command_run",
+{
+"id": "tool.eraser"
+}
+],
+[
+"command_run",
+{
+"id": "tool.projection"
+}
+],
+[
+"command_run",
+{
+"id": "tool.polygonFill"
+}
+],
+[
+"command_run",
+{
+"id": "tool.smudge"
+}
+],
+[
+"command_run",
+{
+"id": "tool.clone"
+}
+]
+]
+},
+{
+"имя": "команды 3",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"project_new",
+{
+"mesh": "material_ball",
+"resolution": 256
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "tool.clone.relative"
+}
+],
+[
+"command_run",
+{
+"id": "tool.clone.absolute"
+}
+],
+[
+"command_run",
+{
+"id": "tool.colorPicker"
+}
+],
+[
+"command_run",
+{
+"id": "tool.geometryMask"
+}
+],
+[
+"command_run",
+{
+"id": "tool.select"
+}
+],
+[
+"command_run",
+{
+"id": "tool.brush"
+}
+],
+[
+"command_run",
+{
+"id": "alpha.list"
+}
+],
+[
+"command_run",
+{
+"id": "tool.material"
+}
+],
+[
+"command_run",
+{
+"id": "tool.swapMaskValue"
+}
+],
+[
+"command_run",
+{
+"id": "tool.stencil"
+}
+],
+[
+"command_run",
+{
+"id": "tool.cloneSource"
+}
+],
+[
+"command_run",
+{
+"id": "tool.fillMode"
+}
+],
+[
+"command_run",
+{
+"id": "tool.fillSelection"
+}
+],
+[
+"command_run",
+{
+"id": "tool.stroke"
+}
+],
+[
+"command_run",
+{
+"id": "tool.strokeUv"
+}
+],
+[
+"command_run",
+{
+"id": "tool.click"
+}
+],
+[
+"command_run",
+{
+"id": "tool.state"
+}
+],
+[
+"command_run",
+{
+"id": "brush.preset.list"
+}
+],
+[
+"command_run",
+{
+"id": "brush.preset.apply"
+}
+],
+[
+"command_run",
+{
+"id": "brush.preset.store"
+}
+],
+[
+"command_run",
+{
+"id": "brush.preset.rename"
+}
+],
+[
+"command_run",
+{
+"id": "brush.preset.delete"
+}
+],
+[
+"command_run",
+{
+"id": "brush.preset.save"
+}
+],
+[
+"command_run",
+{
+"id": "brush.preset.load"
+}
+],
+[
+"command_run",
+{
+"id": "brush.preset.export"
+}
+],
+[
+"command_run",
+{
+"id": "tool.path"
+}
+],
+[
+"command_run",
+{
+"id": "path.corner"
+}
+],
+[
+"command_run",
+{
+"id": "path.removePoint"
+}
+],
+[
+"command_run",
+{
+"id": "path.edit"
+}
+],
+[
+"command_run",
+{
+"id": "path.remove"
+}
+],
+[
+"command_run",
+{
+"id": "tool.lassoFill"
+}
+],
+[
+"command_run",
+{
+"id": "viewport.frame"
+}
+],
+[
+"command_run",
+{
+"id": "viewport.frameSelection"
+}
+],
+[
+"command_run",
+{
+"id": "viewport.displayMaterial"
+}
+],
+[
+"command_run",
+{
+"id": "viewport.nextChannel"
+}
+],
+[
+"command_run",
+{
+"id": "viewport.previousChannel"
+}
+],
+[
+"command_run",
+{
+"id": "viewport.nextMeshMap"
+}
+],
+[
+"command_run",
+{
+"id": "viewport.previousMeshMap"
+}
+],
+[
+"command_run",
+{
+"id": "viewport.view"
+}
+],
+[
+"command_run",
+{
+"id": "camera.set"
+}
+]
+]
+},
+{
+"имя": "команды 4",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"project_new",
+{
+"mesh": "material_ball",
+"resolution": 256
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "camera.get"
+}
+],
+[
+"command_run",
+{
+"id": "camera.orbit"
+}
+],
+[
+"command_run",
+{
+"id": "display.set"
+}
+],
+[
+"command_run",
+{
+"id": "view.solo"
+}
+],
+[
+"command_run",
+{
+"id": "camera.list"
+}
+],
+[
+"command_run",
+{
+"id": "camera.add"
+}
+],
+[
+"command_run",
+{
+"id": "camera.select"
+}
+],
+[
+"command_run",
+{
+"id": "camera.remove"
+}
+],
+[
+"command_run",
+{
+"id": "camera.rename"
+}
+],
+[
+"command_run",
+{
+"id": "camera.bookmark1"
+}
+],
+[
+"command_run",
+{
+"id": "camera.bookmark2"
+}
+],
+[
+"command_run",
+{
+"id": "camera.bookmark3"
+}
+],
+[
+"command_run",
+{
+"id": "camera.bookmark4"
+}
+],
+[
+"command_run",
+{
+"id": "camera.bookmark5"
+}
+],
+[
+"command_run",
+{
+"id": "camera.bookmark6"
+}
+],
+[
+"command_run",
+{
+"id": "camera.bookmark7"
+}
+],
+[
+"command_run",
+{
+"id": "camera.bookmark8"
+}
+],
+[
+"command_run",
+{
+"id": "camera.bookmark9"
+}
+],
+[
+"command_run",
+{
+"id": "camera.view"
+}
+],
+[
+"command_run",
+{
+"id": "camera.view.front"
+}
+],
+[
+"command_run",
+{
+"id": "camera.view.back"
+}
+],
+[
+"command_run",
+{
+"id": "camera.view.left"
+}
+],
+[
+"command_run",
+{
+"id": "camera.view.right"
+}
+],
+[
+"command_run",
+{
+"id": "camera.view.top"
+}
+],
+[
+"command_run",
+{
+"id": "camera.view.bottom"
+}
+],
+[
+"command_run",
+{
+"id": "camera.perspective"
+}
+],
+[
+"command_run",
+{
+"id": "camera.orthographic"
+}
+],
+[
+"command_run",
+{
+"id": "camera.rotation"
+}
+],
+[
+"command_run",
+{
+"id": "camera.rotation.free"
+}
+],
+[
+"command_run",
+{
+"id": "camera.rotation.constrained"
+}
+],
+[
+"command_run",
+{
+"id": "camera.snapRotate"
+}
+],
+[
+"command_run",
+{
+"id": "camera.snapRotate.left"
+}
+],
+[
+"command_run",
+{
+"id": "camera.snapRotate.right"
+}
+],
+[
+"command_run",
+{
+"id": "camera.snapRotate.up"
+}
+],
+[
+"command_run",
+{
+"id": "camera.snapRotate.down"
+}
+],
+[
+"command_run",
+{
+"id": "camera.next"
+}
+],
+[
+"command_run",
+{
+"id": "camera.previous"
+}
+],
+[
+"command_run",
+{
+"id": "viewport.focusAt"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.list"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.add"
+}
+]
+]
+},
+{
+"имя": "команды 5",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"project_new",
+{
+"mesh": "material_ball",
+"resolution": 256
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "swatch.remove"
+}
+],
+[
+"command_run",
+{
+"id": "viewport.quickMask"
+}
+],
+[
+"command_run",
+{
+"id": "viewport.quickMask.edit"
+}
+],
+[
+"command_run",
+{
+"id": "viewport.quickMask.toggleEdit"
+}
+],
+[
+"command_run",
+{
+"id": "viewport.quickMask.clear"
+}
+],
+[
+"command_run",
+{
+"id": "viewport.quickMask.invert"
+}
+],
+[
+"command_run",
+{
+"id": "textureSet.select"
+}
+],
+[
+"command_run",
+{
+"id": "textureSet.list"
+}
+],
+[
+"command_run",
+{
+"id": "textureSet.inspect"
+}
+],
+[
+"command_run",
+{
+"id": "textureSet.resolution"
+}
+],
+[
+"command_run",
+{
+"id": "textureSet.channel.add"
+}
+],
+[
+"command_run",
+{
+"id": "textureSet.channel.remove"
+}
+],
+[
+"command_run",
+{
+"id": "textureSet.channels"
+}
+],
+[
+"command_run",
+{
+"id": "textureSet.channel.format"
+}
+],
+[
+"command_run",
+{
+"id": "textureSet.visible"
+}
+],
+[
+"command_run",
+{
+"id": "textureSet.visibility"
+}
+],
+[
+"command_run",
+{
+"id": "textureSet.rename"
+}
+],
+[
+"command_run",
+{
+"id": "textureSet.settings"
+}
+],
+[
+"command_run",
+{
+"id": "textureSet.parts"
+}
+],
+[
+"command_run",
+{
+"id": "textureSet.meshMap.set"
+}
+],
+[
+"command_run",
+{
+"id": "textureSet.meshMap.clear"
+}
+],
+[
+"command_run",
+{
+"id": "textureSet.meshMap.import"
+}
+],
+[
+"command_run",
+{
+"id": "textureSet.tile.resolution"
+}
+],
+[
+"command_run",
+{
+"id": "textureSet.uvTiles"
+}
+],
+[
+"command_run",
+{
+"id": "project.templates"
+}
+],
+[
+"command_run",
+{
+"id": "project.template.save"
+}
+],
+[
+"command_run",
+{
+"id": "project.new"
+}
+],
+[
+"command_run",
+{
+"id": "project.sample"
+}
+],
+[
+"command_run",
+{
+"id": "project.inspect"
+}
+],
+[
+"command_run",
+{
+"id": "project.rename"
+}
+],
+[
+"command_run",
+{
+"id": "material.apply"
+}
+],
+[
+"command_run",
+{
+"id": "material.list"
+}
+],
+[
+"command_run",
+{
+"id": "project.autosaves"
+}
+],
+[
+"command_run",
+{
+"id": "project.autosave.discard"
+}
+],
+[
+"command_run",
+{
+"id": "bake.run"
+}
+],
+[
+"command_run",
+{
+"id": "bake.settings"
+}
+],
+[
+"command_run",
+{
+"id": "bake.highPoly.add"
+}
+],
+[
+"command_run",
+{
+"id": "bake.highPoly.remove"
+}
+],
+[
+"command_run",
+{
+"id": "bake.highPoly.list"
+}
+],
+[
+"command_run",
+{
+"id": "bake.cage.set"
+}
+]
+]
+},
+{
+"имя": "команды 6",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"project_new",
+{
+"mesh": "material_ball",
+"resolution": 256
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "bake.cage.clear"
+}
+],
+[
+"command_run",
+{
+"id": "bake.skew.set"
+}
+],
+[
+"command_run",
+{
+"id": "bake.skew.paint"
+}
+],
+[
+"command_run",
+{
+"id": "bake.skew.clear"
+}
+],
+[
+"command_run",
+{
+"id": "bake.cage.paint"
+}
+],
+[
+"command_run",
+{
+"id": "bake.cage.reset"
+}
+],
+[
+"command_run",
+{
+"id": "bake.autoRebake"
+}
+],
+[
+"command_run",
+{
+"id": "bake.tile.set"
+}
+],
+[
+"command_run",
+{
+"id": "bake.sync"
+}
+],
+[
+"command_run",
+{
+"id": "bake.copy"
+}
+],
+[
+"command_run",
+{
+"id": "bake.preview"
+}
+],
+[
+"command_run",
+{
+"id": "bake.log"
+}
+],
+[
+"command_run",
+{
+"id": "file.importMaterialX"
+}
+],
+[
+"command_run",
+{
+"id": "file.importPbrFolder"
+}
+],
+[
+"command_run",
+{
+"id": "file.scanPbrFolder"
+}
+],
+[
+"command_run",
+{
+"id": "file.new"
+}
+],
+[
+"command_run",
+{
+"id": "file.open"
+}
+],
+[
+"command_run",
+{
+"id": "file.save"
+}
+],
+[
+"command_run",
+{
+"id": "file.saveAs"
+}
+],
+[
+"command_run",
+{
+"id": "file.saveCopy"
+}
+],
+[
+"command_run",
+{
+"id": "file.close"
+}
+],
+[
+"command_run",
+{
+"id": "file.reimportMesh"
+}
+],
+[
+"command_run",
+{
+"id": "file.changeMesh"
+}
+],
+[
+"command_run",
+{
+"id": "file.exportTextures"
+}
+],
+[
+"command_run",
+{
+"id": "file.exportMesh"
+}
+],
+[
+"command_run",
+{
+"id": "export.plan"
+}
+],
+[
+"command_run",
+{
+"id": "export.preview"
+}
+],
+[
+"command_run",
+{
+"id": "export.presets"
+}
+],
+[
+"command_run",
+{
+"id": "export.preset.get"
+}
+],
+[
+"command_run",
+{
+"id": "export.preset.save"
+}
+],
+[
+"command_run",
+{
+"id": "export.preset.remove"
+}
+],
+[
+"command_run",
+{
+"id": "resource.import"
+}
+],
+[
+"command_run",
+{
+"id": "resource.list"
+}
+],
+[
+"command_run",
+{
+"id": "resource.remove"
+}
+],
+[
+"command_run",
+{
+"id": "resource.export"
+}
+],
+[
+"command_run",
+{
+"id": "resource.rename"
+}
+],
+[
+"command_run",
+{
+"id": "file.removeUnused"
+}
+],
+[
+"command_run",
+{
+"id": "layer.add.image"
+}
+],
+[
+"command_run",
+{
+"id": "resource.status"
+}
+],
+[
+"command_run",
+{
+"id": "resource.update"
+}
+]
+]
+},
+{
+"имя": "команды 7",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"project_new",
+{
+"mesh": "material_ball",
+"resolution": 256
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "resource.relink"
+}
+],
+[
+"command_run",
+{
+"id": "material.save"
+}
+],
+[
+"command_run",
+{
+"id": "material.load"
+}
+],
+[
+"command_run",
+{
+"id": "material.link.set"
+}
+],
+[
+"command_run",
+{
+"id": "material.link.preset"
+}
+],
+[
+"command_run",
+{
+"id": "material.link.cook"
+}
+],
+[
+"command_run",
+{
+"id": "material.link.map"
+}
+],
+[
+"command_run",
+{
+"id": "material.link.resolution"
+}
+],
+[
+"command_run",
+{
+"id": "material.link.saveSource"
+}
+],
+[
+"command_run",
+{
+"id": "mask.smart.apply"
+}
+],
+[
+"command_run",
+{
+"id": "mask.smart.create"
+}
+],
+[
+"command_run",
+{
+"id": "mask.smart.list"
+}
+],
+[
+"command_run",
+{
+"id": "effect.filter.restoreDefaults"
+}
+],
+[
+"command_run",
+{
+"id": "filter.list"
+}
+],
+[
+"command_run",
+{
+"id": "layer.add.decal"
+}
+],
+[
+"command_run",
+{
+"id": "layer.decal.set"
+}
+],
+[
+"command_run",
+{
+"id": "layer.fill.resetFrame"
+}
+],
+[
+"command_run",
+{
+"id": "text.fonts"
+}
+],
+[
+"command_run",
+{
+"id": "resource.text"
+}
+]
+]
+}
+],
+"файлы": [
+{
+"имя": "материал",
+"ждать": 240,
+"команды": [
+[
+"new",
+"builtin:cube",
+"{r}/cube.tcraft",
+"--resolution",
+"256"
+],
+[
+"bake",
+"{r}/cube.tcraft",
+"-o",
+"{r}/baked.tcraft",
+"--resolution",
+"128"
+],
+[
+"export",
+"{r}/baked.tcraft",
+"{r}/maps",
+"--size",
+"128"
+],
+[
+"render",
+"{r}/baked.tcraft",
+"{r}/view.png",
+"--size",
+"160x120",
+"--samples",
+"4",
+"--cpu"
+],
+[
+"info",
+"{r}/baked.tcraft"
+],
+[
+"new",
+"builtin:material_ball",
+"{r}/ball.tcraft",
+"--resolution",
+"256",
+"--sample"
+],
+[
+"export",
+"{r}/ball.tcraft",
+"{r}/ball",
+"--size",
+"128"
+],
+[
+"commands"
+]
+]
+}
+]
+}
