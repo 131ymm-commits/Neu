@@ -45,6 +45,10 @@ def memory(seen):
     for kind in ("обычная", "закреплённая"):
         a, b = middle(kind, "раздельно"), middle(kind, "химера"); got[kind] = {"раздельно, КБ": a, "химера, КБ": b, "доля": round(b / a, 4), "вывод": by_memory(b / a), "все замеры, КБ": {w: [t["всего, КБ"] for t in seen[f"{kind}, {w}"]] for w in ("раздельно", "химера")}, "не ответили": sorted({x for w in ("раздельно", "химера") for t in seen[f"{kind}, {w}"] for x in t["не ответили"]})}
     return got
+def patched(parts, seen):
+    """Сходится ли объяснение лишней памяти: таблицы адресов (.data.rel.ro, .got) каждая запущенная программа правит у себя, список правок (.rela.dyn) в памяти один на файл. У химеры и у программ порознь: сколько это должно занять и сколько памяти на деле убрало закрепление адресов, при котором править нечего."""
+    own = lambda t: t.get(".data.rel.ro", 0) + t.get(".got", 0); fixes = lambda t: t.get(".rela.dyn", 0); apart = [t for k, t in parts.items() if k != "chimera"]; whole = parts["chimera"]; less = lambda w: seen["обычная"][w] - seen["закреплённая"][w]
+    return {"таблицы адресов химеры, байт": own(whole), "химера: ожидалось, КБ": round((own(whole) * len(apart) + fixes(whole)) / 1024), "химера: закрепление убрало, КБ": less("химера, КБ"), "порознь: ожидалось, КБ": round(sum(own(t) + fixes(t) for t in apart) / 1024), "порознь: закрепление убрало, КБ": less("раздельно, КБ")}
 def copies(j):
     """Счёт копий (copies.py) без длинных списков."""
     whole = j["внутри химеры"]; keep = [k for k in ("точный кусок", "та же подстановка", "исходная функция", "пакет", "без копий под типы") if k in j]
@@ -91,6 +95,7 @@ def main(base, job="chimera"):
     n["место"] |= {f"{k}: химера, байт": t["chimera"] for k, t in size.items() if k != "обычная"} | {"сжатые раздельные к сжатой химере": {how: round(pack[f"раздельные, {how}"] / pack[f"химера, {how}"], 3) for how in ("xz -9", "zstd с памятью 2 ГБ")}}
     n["место"] |= {"из общей базы по программам, байт": {c: size["обычная"][f"{c}-cli"] for c in names}, "из общей базы к раздельным": round(again / sums, 4), "архив, байт": pack, "части химеры, байт": seen["части файла"]["chimera"]}; n["сборка"] = {k: many["сборка"][k] for k in ("минут", "кусков собрано")}
     n["строк ради входа"] = {c: v["добавлено"] + v["изменено"] for c, v in many["химера"]["вход"].items()}; n["память"] = memory(seen["память"]); other = {"chimera": "chimera_b", "chimera_b": "chimera"}[job]
+    n["лишняя память"] = patched(seen["части файла"], n["память"])
     if has(other, "measure"): n["память, та же химера на другой машине"] = memory(read(other, "measure")["память"])
     clean = lambda t: {k: v for k, v in t.items() if k.strip()}; lists = {c: clean(read(f"one_{c}", "pieces")) for c in names}; n["от соседей"] = {k: gifts(lists, clean(read(j, "pieces"))) for k, j in (("первая попытка", job), ("после исправлений", "chimera2")) if has(j, "pieces")}
     n["копии"] = {k: copies(read(j, "copies")) for k, j in (("все", "single"), ("три", "recount_3")) if has(j, "copies")}; assert n["копии"]["все"].items() >= {k: v for k, v in copies(read("recount", "copies")).items() if k != "точный кусок"}.items()          # третий счёт повторил второй и добавил к нему две строки
@@ -108,8 +113,8 @@ def main(base, job="chimera"):
     for r in (1, 2, 3):
         if not has(f"judge{r}_{names[0]}", "judge_обычная"): break
         both = {c: [read(f"judge{r}_{c}", f"judge_{k}") for k in ("О", "обычная")] for c in names}; rows = {c: program(x) for c, (_, x) in both.items()}; common = {c: program(o) for c, (o, _) in both.items()}
-        joint = {c: noticed(o, x) for c, (o, x) in both.items() if noticed(o, x)}; steady = lambda c: read(f"again1_{c}", "again")["всегда иначе, чем у Р"]          # расходится химера, но не та же программа из общей базы — и расходится постоянно, при каждом из пяти повторов
-        real = [c for c, qs in joint.items() if r > 1 or not has(f"again1_{c}", "again") or set(qs) & (set(steady(c).get("обычная", [])) - set(steady(c).get("О", [])))]
+        joint = {c: noticed(o, x) for c, (o, x) in both.items() if noticed(o, x)}; steady = lambda c: read(f"again{r}_{c}", "again")["всегда иначе, чем у Р"]          # расходится химера, но не та же программа из общей базы — и расходится постоянно, при каждом из пяти повторов
+        real = [c for c, qs in joint.items() if not has(f"again{r}_{c}", "again") or set(qs) & (set(steady(c).get("обычная", [])) - set(steady(c).get("О", [])))]
         n["круги"].append({**turn(rows), "с расхождениями из-за самого соединения": len(real), "по программам": rows, "О": {**turn(common), "по программам": common}, "по смыслу иначе у химеры, но не у О": joint})
     three = ("gridcraft", "cadcraft", "soundcraft"); small = {**read("pilot", "many")["размер"], **read("pilot_lto", "many")["размер"]}
     n["три программы"] = {k: {"химера, байт": t["chimera"]["без неё"], "раздельно из общей базы, байт": sum(t[f"{c}-cli"]["без неё"] for c in three), "доля": round(t["chimera"]["без неё"] / sum(t[f"{c}-cli"]["без неё"] for c in three), 4)} for k, t in small.items() if k in ("обычная", "lto")}
