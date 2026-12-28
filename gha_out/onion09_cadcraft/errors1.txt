@@ -1,0 +1,17 @@
+##### код
+error[E0599]: no method named `icon_png` found for struct `HostBuilder` in the current scope
+  --> crates/ui-egui/src/framework.rs:86:14
+   |
+85 |         Host::builder(AppInfo { id: "cadcraft", name: "CADCraft", version: env!("CARGO_PKG_VERSION") })
+86 |             .icon_png(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.cadcraft.png"))
+   |              ^^^^^^^^ method not found in `HostBuilder`
+
+
+##### проверки
+error[E0063]: missing field `sampled` in initializer of `Tile`
+   --> crates/render/src/emf.rs:791:29
+    |
+791 | ...   let tile = Arc::new(craft_metafile::Tile { width: 256, height: 256, rgba: vec![255; 256 * 256 * 4], cell: [1.0, 1.0], origin:...
+    |                           ^^^^^^^^^^^^^^^^^^^^ missing `sampled`
+
+
