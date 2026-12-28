@@ -1,0 +1,15 @@
+##### код
+error[E0432]: unresolved import `craft_imaging::ui::histogram::DataChannel`
+ --> crates/ui-egui/src/levels_editor.rs:3:50
+  |
+3 | use craft_imaging::ui::histogram::{ChannelColor, DataChannel, HistogramData};
+  |                                                  ^^^^^^^^^^^ no `DataChannel` in `ui::histogram`
+
+
+error[E0432]: unresolved import `craft_imaging::ui::histogram::DataChannel`
+ --> crates/ui-egui/src/view2d/histogram_panel.rs:4:50
+  |
+4 | use craft_imaging::ui::histogram::{ChannelColor, DataChannel, Histogram as Plot, HistogramData, HistogramScale, LevelRange, PlotHeight};
+  |                                                  ^^^^^^^^^^^ no `DataChannel` in `ui::histogram`
+
+
