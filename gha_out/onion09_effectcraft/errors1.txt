@@ -1,0 +1,8 @@
+##### проверки
+error[E0599]: no method named `warps` found for struct `std::sync::Arc<FakeSystem>` in the current scope
+   --> crates/ui-egui/src/pointer_wrap/tests.rs:557:24
+    |
+557 |         assert!(system.warps().is_empty());
+    |                        ^^^^^ method not found in `std::sync::Arc<FakeSystem>`
+
+
