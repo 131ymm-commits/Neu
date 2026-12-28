@@ -1,4 +1,4 @@
-клон filmcraft, сценарии: коммит 00d0f32a733915fd8002cdc3647e593cd5472923
+клон filmcraft, сценарии: коммит 0f08c0014b7f90879fed0c281710454a7171f564
 /dev/root       145G   54G   91G  38% /
 Unable to find image 'ubuntu:24.04' locally
 24.04: Pulling from library/ubuntu
