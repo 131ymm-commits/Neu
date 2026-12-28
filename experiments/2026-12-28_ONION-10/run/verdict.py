@@ -1,6 +1,7 @@
 """ONION-10: числа отчёта — из ответов раннера, по правилам плана (§7). python3 -B verdict.py [папка с ответами] [задание с химерой: chimera или запасное chimera_b] → ../numbers.json
 Правила чтения — отдельными функциями; test_verdict.py проверяет их на крайних случаях (замок № 489). Кругов судьи может быть от одного до трёх: первая попытка и не больше двух кругов исправлений."""
 import json, re, sys
+from collections import Counter
 from pathlib import Path
 import tree as T
 HERE = Path(__file__).resolve().parent
@@ -50,15 +51,17 @@ def copies(j):
     return {"сумма по программам, байт": j["сумма по программам, байт"], **{k: {a: b for a, b in j[k].items()} for k in keep}, "внутри химеры": {k: v for k, v in whole.items() if isinstance(v, int)} | {"доля лишних копий": round(whole["байт в копиях сверх самой большой"] / whole["байт"], 4)}, "самые копируемые": [[k, a, b] for k, a, b in whole["больше всего места в копиях"][:10]]}
 
 def proven(first, then):
-    """Причина доказана, если раздельная программа с одной переменой на каждый спорный вопрос отвечает как химера. first — повторы спорных вопросов (Р и химера), then — те же вопросы у Р и у программы с переменой."""
+    """Причина доказана, если раздельная программа с одной переменой на каждый спорный вопрос отвечает как химера. first — повторы спорных вопросов (Р и химера), then — те же вопросы у Р и у программы с переменой.
+    Прогоны идут на разных машинах, и сама Р может ответить чуть иначе (vectorcraft не находит папку шрифтов там, где не собиралась). Поэтому сравнивается перемена: какие строки ответа ушли и какие пришли."""
     said = lambda j, q, k: [a for _, a in j["вопросы"][q][k]]; odd = [q for q in first["вопросы"] if said(first, q, "обычная") != said(first, q, "Р") and q not in first["у самой Р непостоянны"]]
-    same = [q for q in odd if q in then["вопросы"] and said(then, q, "причина") == said(first, q, "обычная")]; own = [q for q in odd if q in then["вопросы"] and said(then, q, "причина") == said(then, q, "Р")]
+    lines = lambda j, q, k: Counter(l for a in said(j, q, k) for l in a.splitlines()); change = lambda j, q, k: (lines(j, q, "Р") - lines(j, q, k), lines(j, q, k) - lines(j, q, "Р"))
+    same = [q for q in odd if q in then["вопросы"] and change(then, q, "причина") == change(first, q, "обычная") != (Counter(), Counter())]; own = [q for q in odd if q in then["вопросы"] and said(then, q, "причина") == said(then, q, "Р")]
     return {"спорных вопросов": len(odd), "ответила как химера": len(same), "ответила как раздельная": len(own), "доказана": bool(odd) and len(same) == len(odd)}
 def gifts(own, common):
     """Что программа получает от соседей через общий список. own — программа → {«пакет версия»: переключатели}, common — то же у химеры. Пара — программа и пакет, с которым она собрана сама."""
     line = lambda k: ((n := k.rsplit(" ", 1))[0], T.L.room(T.L.number(n[1]))); have = {}; known = {k for t in own.values() for k in t}
     for k, signs in common.items(): have.setdefault(line(k), {})[k] = set(signs)
-    n = {"пар": 0, "чужая версия": 0, "такой версии нет ни у кого": 0, "лишние переключатели": 0}
+    n = {"пар": 0, "чужая версия": 0, "такой версии нет ни у кого": 0, "лишние переключатели": 0, "разных видов у программ (пакет, версия, переключатели)": len({(k, *sorted(s)) for t in own.values() for k, s in t.items()}), "видов в общей базе": len(common)}
     for t in own.values():
         for k, signs in t.items():
             if not (now := have.get(line(k))): continue
@@ -73,7 +76,7 @@ def main(base, job="chimera"):
     n["место"] |= {"из общей базы по программам, байт": {c: size["обычная"][f"{c}-cli"] for c in names}, "из общей базы к раздельным": round(again / sums, 4), "архив, байт": pack, "части химеры, байт": seen["части файла"]["chimera"]}; n["сборка"] = {k: many["сборка"][k] for k in ("минут", "кусков собрано")}
     n["строк ради входа"] = {c: v["добавлено"] + v["изменено"] for c, v in many["химера"]["вход"].items()}; n["память"] = memory(seen["память"]); other = {"chimera": "chimera_b", "chimera_b": "chimera"}[job]
     if has(other, "measure"): n["память, та же химера на другой машине"] = memory(read(other, "measure")["память"])
-    lists = {c: read(f"one_{c}", "pieces") for c in names}; n["от соседей"] = {k: gifts(lists, read(j, "pieces")) for k, j in (("первая попытка", job), ("после исправлений", "chimera2")) if has(j, "pieces")}
+    clean = lambda t: {k: v for k, v in t.items() if k.strip()}; lists = {c: clean(read(f"one_{c}", "pieces")) for c in names}; n["от соседей"] = {k: gifts(lists, clean(read(j, "pieces"))) for k, j in (("первая попытка", job), ("после исправлений", "chimera2")) if has(j, "pieces")}
     n["копии"] = {k: copies(read(j, "copies")) for k, j in (("все", "recount"), ("три", "recount_3")) if has(j, "copies")}
     n["вопросы"] = {c: asked(read(f"ask_{c}", "said")) for c in names}; n["карта"] = {k: v for k, v in seen["карта"].items() if k != "самые большие общие"}
     small = {c: read(f"small1_{c}", "small") for c in names}; assert all(v["байт"]["Р"] == single[c] and v["байт"]["Х"] == whole for c, v in small.items())          # запуск — второй замер: в первом (measure.json) время округлено ожиданием Python
