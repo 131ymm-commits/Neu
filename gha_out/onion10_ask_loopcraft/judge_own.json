@@ -1,0 +1,26 @@
+{
+ "программа": "loopcraft",
+ "вид": "own",
+ "минут всего": 0.1,
+ "вопросы": {
+  "вопросов": 555,
+  "годных": 553,
+  "молчит": [],
+  "закончилась": [],
+  "негодные": {
+   "инструменты: inspect {}": [
+    ":[],\\\"monitor\\\":{\\\"dropouts\\\":0,\\\"load\\\":0.0,\\\"memory_mb\\\":11.640625,\\\"peak\\\":0.0,\\\"voices\\\":0},\\\"options\\\":{\\\"armed\\\":false,\\\"auto_scroll\\\":true,\\\"blend_notes\\",
+    ":[],\\\"monitor\\\":{\\\"dropouts\\\":0,\\\"load\\\":0.0,\\\"memory_mb\\\":12.078125,\\\"peak\\\":0.0,\\\"voices\\\":0},\\\"options\\\":{\\\"armed\\\":false,\\\"auto_scroll\\\":true,\\\"blend_notes\\"
+   ],
+   "песня: команда 7": [
+    " {\n    \"dropouts\": 0,\n    \"load\": 0.0,\n    \"memory_mb\": 12.56640625,\n    \"peak\": 0.0,\n    \"voices\": 0\n  },\n  \"options\": {\n    \"armed\": false,\n    \"auto_scroll\":",
+    " {\n    \"dropouts\": 0,\n    \"load\": 0.0,\n    \"memory_mb\": 12.59375,\n    \"peak\": 0.0,\n    \"voices\": 0\n  },\n  \"options\": {\n    \"armed\": false,\n    \"auto_scroll\": tr"
+   ]
+  }
+ },
+ "проверки": {
+  "всего": 48,
+  "запускают программу": 8,
+  "проходят дважды": 8
+ }
+}
