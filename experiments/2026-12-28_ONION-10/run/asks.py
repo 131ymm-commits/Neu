@@ -20,12 +20,16 @@ def ids(x, key):
         for v in x.values(): yield from ids(v, key)
     elif isinstance(x, list):
         for v in x: yield from ids(v, key)
+def lines(m):
+    """То же, если список — простой текст (figcraft): строка начинается с номера команды «слово.слово»."""
+    return list(dict.fromkeys(x for c in (m or {}).get("result", {}).get("content", []) for x in re.findall(r"^\s*([A-Za-z][\w-]*(?:\.[\w-]+)+)\*?(?=\s)", c.get("text", ""), re.M)))
 def first(tools, pattern): return next((t for t in tools if re.fullmatch(pattern, t["name"])), None)
 def main(name):
     room = Path("/tmp/asks"); room.mkdir(exist_ok=True); known = HAND.get(name, {})
     t, way = wake(ALSO / "p" / f"{name}-cli", name, {"PATH": os.environ["PATH"], "HOME": str(room), "LANG": "C.UTF-8"}, room, known.get("слова")); tools = t.tools(); every, run, found = first(tools, LISTS), first(tools, RUNS), []
     if every and run:
-        said = inside(t.ask("tools/call", {"name": every["name"], "arguments": known.get("список", {})}, 60)); found = next((list(dict.fromkeys(got)) for key in ("id", "command", "name") if (got := [i for x in said for i in ids(x, key)])), [])
+        m = t.ask("tools/call", {"name": every["name"], "arguments": known.get("список", {})}, 60); said = inside(m); found = next((list(dict.fromkeys(got)) for key in ("id", "command", "name") if (got := [i for x in said for i in ids(x, key)])), []) or lines(m)
+        if not found: sys.exit(f"{name}: список команд есть, а прочитать его не удалось")
     t.close(); shape = (run or {}).get("inputSchema", {}); props, must = shape.get("properties", {}), shape.get("required", []); key = next((k for k in ("id", "command", "name", *must) if k in props), "id"); more = {k: {} for k in must if k != key}; start = known.get("новый", [])
     plan = {"разговоры": [{"имя": "инструменты", "слова": way, "просьбы": [[x["name"], {}] for x in tools]}]}
     for i in range(0, len(found), 40): plan["разговоры"].append({"имя": f"команды {i // 40 + 1}", "слова": way, "без": ["список"], **({"сначала": start} if start else {}), "просьбы": [[run["name"], {key: c, **more}] for c in found[i:i + 40]]})

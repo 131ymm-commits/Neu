@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent; PAST = HERE.parents[1] / "2026-12-28_ONI
 WORK, OUT, CACHE, ALSO = (Path(os.environ.get(k, v)) for k, v in (("WORK", "/work"), ("OUT", "/out"), ("CACHE", "/cache"), ("ALSO", "/also")))
 ASK, SPOT = Path(os.environ.get("ASK", HERE / "ask")), Path(os.environ.get("SPOT", "/tmp/spot"))
 CLOCK = Path(os.environ.get("CLOCK", "/tmp/clock.so"))                       # настенные часы стоят на одной минуте (clock.c)
-MASKS = [(re.compile(p), s) for p, s in ((r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", "UUID"), (r"\.tmp[A-Za-z0-9]{6}", ".tmp"))]
+MASKS = [(re.compile(p), s) for p, s in ((r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", "UUID"), (r"\.tmp[A-Za-z0-9]{6}", ".tmp"), (r"(?<=1798459200000-)\d+|\d+(?=-18f5691d1f088000)", "ПРОЦЕСС"))]          # последнее: soundcraft и filmcraft кладут в имена папок номер процесса рядом со временем, а время стоит
 def plain(text):
     for p, s in MASKS: text = p.sub(s, text)
     return text
@@ -86,7 +86,7 @@ def same(a, b):
     except ValueError: return False
 def verdict(own, new):
     """Р дважды, Х дважды → что годно, что совпало, что разошлось."""
-    good = [q for q in own[0] if own[0][q] == own[1].get(q)]; alike = [q for q in good if new[0].get(q) == own[0][q] == new[1].get(q)]; wrong = [q for q in good if own[0][q] not in (new[0].get(q), new[1].get(q))]
+    good = [q for q in own[0] if own[0][q] == own[1].get(q) != "молчит"]; alike = [q for q in good if new[0].get(q) == own[0][q] == new[1].get(q)]; wrong = [q for q in good if own[0][q] not in (new[0].get(q), new[1].get(q))]
     order = [q for q in wrong if same(own[0][q], new[0].get(q, ""))]; packed = [q for q in wrong if q not in order and U.kin(own[0][q], new[0].get(q, ""))]
     return {"вопросов": len(own[0]), "годных": len(good), "ответила так же": len(alike), "разошлись": len(wrong), "то так, то эдак": len(good) - len(alike) - len(wrong), "разошлись только порядком ключей": len(order), "разошлись только сжатием": len(packed), "разошлись по смыслу": [q for q in wrong if q not in order + packed],
             "где разошлись": {q: place(own[0][q], new[0].get(q, "нет ответа")) for q in wrong[:60]}, "негодные": [q for q in own[0] if q not in good][:60]}
@@ -105,7 +105,7 @@ def main(name, kinds):
     save(); mine, theirs = rounds(lambda f: ask(name, f))
     for k in kinds: answers[k]["вопросы"] = verdict(mine, theirs[k])
     if not kinds:
-        bad = {q: place(a, mine[1].get(q, "нет ответа")) for q, a in mine[0].items() if a != mine[1].get(q)}; answers["own"]["вопросы"] = {"вопросов": len(mine[0]), "годных": len(mine[0]) - len(bad), "молчит": [q for q, a in mine[0].items() if a == "молчит"], "закончилась": [q for q, a in mine[0].items() if a == "закончилась"], "негодные": bad}
+        bad = {q: place(a, mine[1].get(q, "нет ответа")) for q, a in mine[0].items() if a != mine[1].get(q)}; silent = [q for q, a in mine[0].items() if "молчит" in (a, mine[1].get(q))]; answers["own"]["вопросы"] = {"вопросов": len(mine[0]), "годных": len([q for q in mine[0] if q not in bad and q not in silent]), "молчит": silent, "закончилась": [q for q, a in mine[0].items() if a == "закончилась"], "негодные": bad}
         (OUT / "said.json").write_text(json.dumps({q: a[:700] for q, a in mine[0].items()}, ensure_ascii=False, indent=0) + "\n")
     save()
     if (ALSO / "tests.tar.zst").exists() and tree.exists():

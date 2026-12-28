@@ -1,0 +1,5471 @@
+{
+"разговоры": [
+{
+"имя": "инструменты",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"просьбы": [
+[
+"list_commands",
+{}
+],
+[
+"describe_command",
+{}
+],
+[
+"execute_command",
+{}
+],
+[
+"run_script",
+{}
+],
+[
+"get_project",
+{}
+],
+[
+"get_comp",
+{}
+],
+[
+"get_layer",
+{}
+],
+[
+"get_property",
+{}
+],
+[
+"set_property",
+{}
+],
+[
+"add_keyframe",
+{}
+],
+[
+"add_effect",
+{}
+],
+[
+"list_effects",
+{}
+],
+[
+"list_fonts",
+{}
+],
+[
+"get_state",
+{}
+],
+[
+"render_frame",
+{}
+],
+[
+"open_project",
+{}
+],
+[
+"save_project",
+{}
+],
+[
+"undo",
+{}
+],
+[
+"redo",
+{}
+],
+[
+"history",
+{}
+],
+[
+"script_ui",
+{}
+],
+[
+"batch",
+{}
+],
+[
+"command_list",
+{}
+],
+[
+"command_run",
+{}
+],
+[
+"render_preview",
+{}
+],
+[
+"command_batch",
+{}
+],
+[
+"doc_inspect",
+{}
+],
+[
+"agent_folders",
+{}
+]
+]
+},
+{
+"имя": "команды 1",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "comp.new",
+"params": {
+"name": "Main",
+"width": 320,
+"height": 180,
+"duration": 2
+}
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"id": "file.newProject"
+}
+],
+[
+"execute_command",
+{
+"id": "file.openDemoProject"
+}
+],
+[
+"execute_command",
+{
+"id": "file.open"
+}
+],
+[
+"execute_command",
+{
+"id": "file.save"
+}
+],
+[
+"execute_command",
+{
+"id": "file.saveAs"
+}
+],
+[
+"execute_command",
+{
+"id": "file.incrementAndSave"
+}
+],
+[
+"execute_command",
+{
+"id": "file.revert"
+}
+],
+[
+"execute_command",
+{
+"id": "file.import"
+}
+],
+[
+"execute_command",
+{
+"id": "file.projectSettings"
+}
+],
+[
+"execute_command",
+{
+"id": "file.cycleBitDepth"
+}
+],
+[
+"execute_command",
+{
+"id": "render.backend"
+}
+],
+[
+"execute_command",
+{
+"id": "roto.models"
+}
+],
+[
+"execute_command",
+{
+"id": "roto.model.select"
+}
+],
+[
+"execute_command",
+{
+"id": "roto.model.install"
+}
+],
+[
+"execute_command",
+{
+"id": "roto.model.download"
+}
+],
+[
+"execute_command",
+{
+"id": "roto.model.remove"
+}
+],
+[
+"execute_command",
+{
+"id": "face.models"
+}
+],
+[
+"execute_command",
+{
+"id": "face.model.select"
+}
+],
+[
+"execute_command",
+{
+"id": "face.model.install"
+}
+],
+[
+"execute_command",
+{
+"id": "face.model.download"
+}
+],
+[
+"execute_command",
+{
+"id": "face.model.remove"
+}
+],
+[
+"execute_command",
+{
+"id": "library.list"
+}
+],
+[
+"execute_command",
+{
+"id": "library.missing"
+}
+],
+[
+"execute_command",
+{
+"id": "library.refresh"
+}
+],
+[
+"execute_command",
+{
+"id": "library.preview"
+}
+],
+[
+"execute_command",
+{
+"id": "library.install"
+}
+],
+[
+"execute_command",
+{
+"id": "library.update"
+}
+],
+[
+"execute_command",
+{
+"id": "library.uninstall"
+}
+],
+[
+"execute_command",
+{
+"id": "library.loadInstalled"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.undo"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.redo"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.cut"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.copy"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.copyWithPropertyLinks"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.copyWithRelativePropertyLinks"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.copyExpressionOnly"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.paste"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.pasteSvg"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.pasteReversedKeyframes"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.clear"
+}
+]
+]
+},
+{
+"имя": "команды 2",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "comp.new",
+"params": {
+"name": "Main",
+"width": 320,
+"height": 180,
+"duration": 2
+}
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"id": "edit.duplicate"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.splitLayer"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.liftWorkArea"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.extractWorkArea"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.selectAll"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.deselectAll"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.label"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.selectLabelGroup"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.purgeUndo"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.purge"
+}
+],
+[
+"execute_command",
+{
+"id": "cache.diskStats"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.editOriginal"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.history.list"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.history.goto"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.new"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.settings"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.setPosterTime"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.trimToWorkArea"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.open"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.close"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.workArea"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.setSwitch"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.addMarker"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.deleteAllMarkers"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.newText"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.newSolid"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.newNull"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.newShape"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.newAdjustment"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.settings"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.addItem"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.replaceSource"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.select"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.selectNext"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.selectPrevious"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.extendSelectionNext"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.extendSelectionPrevious"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.setSwitch"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.rename"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.setComment"
+}
+]
+]
+},
+{
+"имя": "команды 3",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "comp.new",
+"params": {
+"name": "Main",
+"width": 320,
+"height": 180,
+"duration": 2
+}
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"id": "layer.setBlendMode"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.setTrackMatte"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.setParent"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.timing"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.moveInToStart"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.moveOutToEnd"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.moveEarlier"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.moveLater"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.moveEarlier10"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.moveLater10"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.slip"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.slipBack"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.slipForward"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.arrange"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.precompose"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.unprecompose"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.addMask"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.setMask"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.addShapeItem"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.setText"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.transform"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.style.convertToEditable"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.style.showAll"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.style.removeAll"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.style.dropShadow"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.style.innerShadow"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.style.outerGlow"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.style.innerGlow"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.style.bevelEmboss"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.style.satin"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.style.colorOverlay"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.style.gradientOverlay"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.style.stroke"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.style.add"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.style.remove"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.style.toggle"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.style.globalLight"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.style.list"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.autoOrient"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.newLight"
+}
+]
+]
+},
+{
+"имя": "команды 4",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "comp.new",
+"params": {
+"name": "Main",
+"width": 320,
+"height": 180,
+"duration": 2
+}
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"id": "layer.newCamera"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.cameraSettings"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.resetCameraPose"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.lightSettings"
+}
+],
+[
+"execute_command",
+{
+"id": "view.set3DView"
+}
+],
+[
+"execute_command",
+{
+"id": "view.setPaneView"
+}
+],
+[
+"execute_command",
+{
+"id": "view.activatePane"
+}
+],
+[
+"execute_command",
+{
+"id": "view.3d.activeCamera"
+}
+],
+[
+"execute_command",
+{
+"id": "view.3d.default"
+}
+],
+[
+"execute_command",
+{
+"id": "view.3d.front"
+}
+],
+[
+"execute_command",
+{
+"id": "view.3d.left"
+}
+],
+[
+"execute_command",
+{
+"id": "view.3d.top"
+}
+],
+[
+"execute_command",
+{
+"id": "view.3d.back"
+}
+],
+[
+"execute_command",
+{
+"id": "view.3d.right"
+}
+],
+[
+"execute_command",
+{
+"id": "view.3d.bottom"
+}
+],
+[
+"execute_command",
+{
+"id": "view.3d.custom1"
+}
+],
+[
+"execute_command",
+{
+"id": "view.3d.custom2"
+}
+],
+[
+"execute_command",
+{
+"id": "view.3d.custom3"
+}
+],
+[
+"execute_command",
+{
+"id": "view.3d.last"
+}
+],
+[
+"execute_command",
+{
+"id": "view.lookAtSelected"
+}
+],
+[
+"execute_command",
+{
+"id": "view.lookAtAll"
+}
+],
+[
+"execute_command",
+{
+"id": "camera.fromView"
+}
+],
+[
+"execute_command",
+{
+"id": "view.reset3DView"
+}
+],
+[
+"execute_command",
+{
+"id": "view.set3DViewCamera"
+}
+],
+[
+"execute_command",
+{
+"id": "camera.orbit"
+}
+],
+[
+"execute_command",
+{
+"id": "camera.pan"
+}
+],
+[
+"execute_command",
+{
+"id": "camera.dolly"
+}
+],
+[
+"execute_command",
+{
+"id": "view.get3D"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.newModel"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.new3dPrimitive"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.newPrimitive"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.renderer"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.environment"
+}
+],
+[
+"execute_command",
+{
+"id": "material.set"
+}
+],
+[
+"execute_command",
+{
+"id": "material.revealSource"
+}
+],
+[
+"execute_command",
+{
+"id": "material.reset"
+}
+],
+[
+"execute_command",
+{
+"id": "material.duplicateAssign"
+}
+],
+[
+"execute_command",
+{
+"id": "camera.stereoRig"
+}
+],
+[
+"execute_command",
+{
+"id": "camera.orbitNull"
+}
+],
+[
+"execute_command",
+{
+"id": "camera.fromModel"
+}
+]
+]
+},
+{
+"имя": "команды 5",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "comp.new",
+"params": {
+"name": "Main",
+"width": 320,
+"height": 180,
+"duration": 2
+}
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"id": "light.fromModel"
+}
+],
+[
+"execute_command",
+{
+"id": "light.controlWithCamera"
+}
+],
+[
+"execute_command",
+{
+"id": "light.environmentBackground"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.addTextAnimator"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.addTextAnimatorProperty"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.addTextSelector"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.enablePerChar3D"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.applyTextPreset"
+}
+],
+[
+"execute_command",
+{
+"id": "text.animatorFontAxes"
+}
+],
+[
+"execute_command",
+{
+"id": "text.presets"
+}
+],
+[
+"execute_command",
+{
+"id": "text.animatorProperties"
+}
+],
+[
+"execute_command",
+{
+"id": "text.edit"
+}
+],
+[
+"execute_command",
+{
+"id": "text.endEdit"
+}
+],
+[
+"execute_command",
+{
+"id": "text.fontFeatures"
+}
+],
+[
+"execute_command",
+{
+"id": "text.fonts"
+}
+],
+[
+"execute_command",
+{
+"id": "text.setSelection"
+}
+],
+[
+"execute_command",
+{
+"id": "text.moveCaret"
+}
+],
+[
+"execute_command",
+{
+"id": "text.insert"
+}
+],
+[
+"execute_command",
+{
+"id": "text.delete"
+}
+],
+[
+"execute_command",
+{
+"id": "text.deleteSurrounding"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.pasteTextMatchFormatting"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.pasteTextFormattingOnly"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.timeStretch"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.stretchInToTime"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.stretchOutToTime"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.timeReverse"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.enableTimeRemap"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.freezeFrame"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.freezeOnLastFrame"
+}
+],
+[
+"execute_command",
+{
+"id": "prop.get"
+}
+],
+[
+"execute_command",
+{
+"id": "prop.set"
+}
+],
+[
+"execute_command",
+{
+"id": "prop.toggleAnimation"
+}
+],
+[
+"execute_command",
+{
+"id": "prop.addKey"
+}
+],
+[
+"execute_command",
+{
+"id": "prop.toggleKey"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.toggleTransform"
+}
+],
+[
+"execute_command",
+{
+"id": "prop.setExpression"
+}
+],
+[
+"execute_command",
+{
+"id": "prop.reset"
+}
+],
+[
+"execute_command",
+{
+"id": "prop.select"
+}
+],
+[
+"execute_command",
+{
+"id": "prop.deselect"
+}
+],
+[
+"execute_command",
+{
+"id": "prop.convertExpressionToKeyframes"
+}
+]
+]
+},
+{
+"имя": "команды 6",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "comp.new",
+"params": {
+"name": "Main",
+"width": 320,
+"height": 180,
+"duration": 2
+}
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"id": "keys.select"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.move"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.delete"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.easyEase"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.easyEaseIn"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.easyEaseOut"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.toggleHold"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.setMuted"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.interpolation"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.velocity"
+}
+],
+[
+"execute_command",
+{
+"id": "prop.renameGroup"
+}
+],
+[
+"execute_command",
+{
+"id": "prop.setGroupEnabled"
+}
+],
+[
+"execute_command",
+{
+"id": "prop.removeGroup"
+}
+],
+[
+"execute_command",
+{
+"id": "prop.duplicateGroup"
+}
+],
+[
+"execute_command",
+{
+"id": "prop.moveGroup"
+}
+],
+[
+"execute_command",
+{
+"id": "project.select"
+}
+],
+[
+"execute_command",
+{
+"id": "project.rename"
+}
+],
+[
+"execute_command",
+{
+"id": "project.move"
+}
+],
+[
+"execute_command",
+{
+"id": "project.setLabel"
+}
+],
+[
+"execute_command",
+{
+"id": "project.setComment"
+}
+],
+[
+"execute_command",
+{
+"id": "project.delete"
+}
+],
+[
+"execute_command",
+{
+"id": "project.usage"
+}
+],
+[
+"execute_command",
+{
+"id": "project.usedIn"
+}
+],
+[
+"execute_command",
+{
+"id": "project.duplicate"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.copy"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.paste"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.selectAll"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.nudge"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.nudgeForward"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.nudgeBackward"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.nudgeForward10"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.nudgeBackward10"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.set"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.selectEqual"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.selectPrevious"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.selectFollowing"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.setEase"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.timeReverse"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.info"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.wiggle"
+}
+]
+]
+},
+{
+"имя": "команды 7",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "comp.new",
+"params": {
+"name": "Main",
+"width": 320,
+"height": 180,
+"duration": 2
+}
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"id": "keys.smooth"
+}
+],
+[
+"execute_command",
+{
+"id": "motion.sketch"
+}
+],
+[
+"execute_command",
+{
+"id": "prop.separateDimensions"
+}
+],
+[
+"execute_command",
+{
+"id": "prop.pickWhip"
+}
+],
+[
+"execute_command",
+{
+"id": "markers.list"
+}
+],
+[
+"execute_command",
+{
+"id": "markers.nested"
+}
+],
+[
+"execute_command",
+{
+"id": "markers.set"
+}
+],
+[
+"execute_command",
+{
+"id": "markers.delete"
+}
+],
+[
+"execute_command",
+{
+"id": "markers.convert"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.updateMarkersFromSource"
+}
+],
+[
+"execute_command",
+{
+"id": "mask.new"
+}
+],
+[
+"execute_command",
+{
+"id": "mask.addVertex"
+}
+],
+[
+"execute_command",
+{
+"id": "mask.setVertex"
+}
+],
+[
+"execute_command",
+{
+"id": "mask.setClosed"
+}
+],
+[
+"execute_command",
+{
+"id": "mask.setRoundness"
+}
+],
+[
+"execute_command",
+{
+"id": "mask.selectVertices"
+}
+],
+[
+"execute_command",
+{
+"id": "mask.moveVertices"
+}
+],
+[
+"execute_command",
+{
+"id": "mask.deleteVertices"
+}
+],
+[
+"execute_command",
+{
+"id": "mask.convertVertex"
+}
+],
+[
+"execute_command",
+{
+"id": "mask.insertVertex"
+}
+],
+[
+"execute_command",
+{
+"id": "mask.featherPoint.add"
+}
+],
+[
+"execute_command",
+{
+"id": "mask.featherPoint.set"
+}
+],
+[
+"execute_command",
+{
+"id": "mask.featherPoint.remove"
+}
+],
+[
+"execute_command",
+{
+"id": "mask.featherPoint.list"
+}
+],
+[
+"execute_command",
+{
+"id": "mask.remove"
+}
+],
+[
+"execute_command",
+{
+"id": "mask.removeAll"
+}
+],
+[
+"execute_command",
+{
+"id": "path.toggleClosed"
+}
+],
+[
+"execute_command",
+{
+"id": "path.rotoBezier"
+}
+],
+[
+"execute_command",
+{
+"id": "path.convertToBezier"
+}
+],
+[
+"execute_command",
+{
+"id": "path.groupShapes"
+}
+],
+[
+"execute_command",
+{
+"id": "path.ungroupShapes"
+}
+],
+[
+"execute_command",
+{
+"id": "path.setFirstVertex"
+}
+],
+[
+"execute_command",
+{
+"id": "path.freeTransform"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.mask.motionBlur"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.mask.featherFalloff"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.mask.hideLocked"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.apply"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.channels"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.pickColor"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.pickCryptomatte"
+}
+]
+]
+},
+{
+"имя": "команды 8",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "comp.new",
+"params": {
+"name": "Main",
+"width": 320,
+"height": 180,
+"duration": 2
+}
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"id": "effect.cryptomatteAt"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.applyLast"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.removeAll"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.remove"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.toggle"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.setLabel"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.reorder"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.duplicate"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.copy"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.paste"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.reset"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.swapTintColors"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.list"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.warning"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.plugins.list"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.plugins.load"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.plugins.install"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.helpers.list"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.helpers.scan"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.helpers.load"
+}
+],
+[
+"execute_command",
+{
+"id": "time.set"
+}
+],
+[
+"execute_command",
+{
+"id": "time.nextFrame"
+}
+],
+[
+"execute_command",
+{
+"id": "time.previousFrame"
+}
+],
+[
+"execute_command",
+{
+"id": "time.forward10"
+}
+],
+[
+"execute_command",
+{
+"id": "time.back10"
+}
+],
+[
+"execute_command",
+{
+"id": "time.step"
+}
+],
+[
+"execute_command",
+{
+"id": "time.start"
+}
+],
+[
+"execute_command",
+{
+"id": "time.end"
+}
+],
+[
+"execute_command",
+{
+"id": "time.workAreaStart"
+}
+],
+[
+"execute_command",
+{
+"id": "time.workAreaEnd"
+}
+],
+[
+"execute_command",
+{
+"id": "time.previousInOut"
+}
+],
+[
+"execute_command",
+{
+"id": "time.nextInOut"
+}
+],
+[
+"execute_command",
+{
+"id": "time.layerIn"
+}
+],
+[
+"execute_command",
+{
+"id": "time.layerOut"
+}
+],
+[
+"execute_command",
+{
+"id": "time.nextKey"
+}
+],
+[
+"execute_command",
+{
+"id": "time.previousKey"
+}
+],
+[
+"execute_command",
+{
+"id": "time.go"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.workAreaToSelection"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.activateRecent"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.deselectAll"
+}
+]
+]
+},
+{
+"имя": "команды 9",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "comp.new",
+"params": {
+"name": "Main",
+"width": 320,
+"height": 180,
+"duration": 2
+}
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"id": "layer.mask.selectNext"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.mask.selectPrevious"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.castsShadows"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.add"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.remove"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.setRender"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.setRenderSettings"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.setOutputModule"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.setOutput"
+}
+],
+[
+"execute_command",
+{
+"id": "render.addOutputModule"
+}
+],
+[
+"execute_command",
+{
+"id": "render.preRender"
+}
+],
+[
+"execute_command",
+{
+"id": "render.saveCurrentPreview"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.move"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.duplicate"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.render"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.pause"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.resume"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.stop"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.preflight"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.list"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.progress"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.templates"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.saveTemplate"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.deleteTemplate"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.setTemplateDefault"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.applyTemplate"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.setLog"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.setNotify"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.setOverflowFolders"
+}
+],
+[
+"execute_command",
+{
+"id": "renderQueue.formats"
+}
+],
+[
+"execute_command",
+{
+"id": "help.docs"
+}
+],
+[
+"execute_command",
+{
+"id": "help.discord"
+}
+],
+[
+"execute_command",
+{
+"id": "help.website"
+}
+],
+[
+"execute_command",
+{
+"id": "help.appPage"
+}
+],
+[
+"execute_command",
+{
+"id": "help.github"
+}
+],
+[
+"execute_command",
+{
+"id": "help.onlineTutorials"
+}
+],
+[
+"execute_command",
+{
+"id": "help.inAppTutorials"
+}
+],
+[
+"execute_command",
+{
+"id": "help.reportIssue"
+}
+],
+[
+"execute_command",
+{
+"id": "help.sibling"
+}
+],
+[
+"execute_command",
+{
+"id": "journal.export"
+}
+]
+]
+},
+{
+"имя": "команды 10",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "comp.new",
+"params": {
+"name": "Main",
+"width": 320,
+"height": 180,
+"duration": 2
+}
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"id": "help.exportRepro"
+}
+],
+[
+"execute_command",
+{
+"id": "command.list"
+}
+],
+[
+"execute_command",
+{
+"id": "command.describe"
+}
+],
+[
+"execute_command",
+{
+"id": "app.capabilities"
+}
+],
+[
+"execute_command",
+{
+"id": "project.summary"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.info"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.tree"
+}
+],
+[
+"execute_command",
+{
+"id": "editor.state"
+}
+],
+[
+"execute_command",
+{
+"id": "engine.batch"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.quality"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.sampling"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.frameBlending"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.hideOtherVideo"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.showAllVideo"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.unlockAll"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.expressions"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.setTransform"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.centerAnchor"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.quickSetAnchor"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.mask.shape"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.mask.bounds"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.mask.set"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.mask.reset"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.mask.remove"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.mask.removeAll"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.mask.mode"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.mask.invert"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.mask.lock"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.mask.unlockAll"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.mask.lockOthers"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.addMarker"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.markersLock"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.deleteAllMarkers"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.trackMatte"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.openSource"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.revealInFinder"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.revealSource"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.revealInProject"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.revealExpressionErrors"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.sequence"
+}
+]
+]
+},
+{
+"имя": "команды 11",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "comp.new",
+"params": {
+"name": "Main",
+"width": 320,
+"height": 180,
+"duration": 2
+}
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"id": "layer.create"
+}
+],
+[
+"execute_command",
+{
+"id": "anim.savePreset"
+}
+],
+[
+"execute_command",
+{
+"id": "anim.applyPreset"
+}
+],
+[
+"execute_command",
+{
+"id": "anim.addKeyframe"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.exponentialScale"
+}
+],
+[
+"execute_command",
+{
+"id": "text.addSelector"
+}
+],
+[
+"execute_command",
+{
+"id": "text.removeAllAnimators"
+}
+],
+[
+"execute_command",
+{
+"id": "anim.reveal"
+}
+],
+[
+"execute_command",
+{
+"id": "anim.applyBuiltinPreset"
+}
+],
+[
+"execute_command",
+{
+"id": "anim.builtinPresets"
+}
+],
+[
+"execute_command",
+{
+"id": "view.addGuide"
+}
+],
+[
+"execute_command",
+{
+"id": "view.addPercentGuide"
+}
+],
+[
+"execute_command",
+{
+"id": "view.convertGuides"
+}
+],
+[
+"execute_command",
+{
+"id": "view.clearGuides"
+}
+],
+[
+"execute_command",
+{
+"id": "view.importGuides"
+}
+],
+[
+"execute_command",
+{
+"id": "view.exportGuides"
+}
+],
+[
+"execute_command",
+{
+"id": "view.res.full"
+}
+],
+[
+"execute_command",
+{
+"id": "view.res.half"
+}
+],
+[
+"execute_command",
+{
+"id": "view.res.third"
+}
+],
+[
+"execute_command",
+{
+"id": "view.res.quarter"
+}
+],
+[
+"execute_command",
+{
+"id": "view.res.custom"
+}
+],
+[
+"execute_command",
+{
+"id": "view.res.auto"
+}
+],
+[
+"execute_command",
+{
+"id": "view.layout"
+}
+],
+[
+"execute_command",
+{
+"id": "view.shareViewOptions"
+}
+],
+[
+"execute_command",
+{
+"id": "view.extendedViewer"
+}
+],
+[
+"execute_command",
+{
+"id": "view.setRegionOfInterest"
+}
+],
+[
+"execute_command",
+{
+"id": "view.snapping"
+}
+],
+[
+"execute_command",
+{
+"id": "view.snappingOptions"
+}
+],
+[
+"execute_command",
+{
+"id": "view.displayColorManagement"
+}
+],
+[
+"execute_command",
+{
+"id": "view.simulateOutput"
+}
+],
+[
+"execute_command",
+{
+"id": "view.customRgb"
+}
+],
+[
+"execute_command",
+{
+"id": "view.splitLockedViewer"
+}
+],
+[
+"execute_command",
+{
+"id": "view.closeLockedViewer"
+}
+],
+[
+"execute_command",
+{
+"id": "view.displayColor"
+}
+],
+[
+"execute_command",
+{
+"id": "view.channel"
+}
+],
+[
+"execute_command",
+{
+"id": "view.exposure"
+}
+],
+[
+"execute_command",
+{
+"id": "view.resetExposure"
+}
+],
+[
+"execute_command",
+{
+"id": "view.takeSnapshot"
+}
+],
+[
+"execute_command",
+{
+"id": "view.showSnapshot"
+}
+],
+[
+"execute_command",
+{
+"id": "view.fastPreviewMode"
+}
+]
+]
+},
+{
+"имя": "команды 12",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "comp.new",
+"params": {
+"name": "Main",
+"width": 320,
+"height": 180,
+"duration": 2
+}
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"id": "view.fastPreviews.off"
+}
+],
+[
+"execute_command",
+{
+"id": "view.fastPreviews.adaptive"
+}
+],
+[
+"execute_command",
+{
+"id": "view.fastPreviews.draft"
+}
+],
+[
+"execute_command",
+{
+"id": "view.fastPreviews.fastDraft"
+}
+],
+[
+"execute_command",
+{
+"id": "view.fastPreviews.wireframe"
+}
+],
+[
+"execute_command",
+{
+"id": "view.channel.red"
+}
+],
+[
+"execute_command",
+{
+"id": "view.channel.green"
+}
+],
+[
+"execute_command",
+{
+"id": "view.channel.blue"
+}
+],
+[
+"execute_command",
+{
+"id": "view.channel.alpha"
+}
+],
+[
+"execute_command",
+{
+"id": "view.channel.redColorized"
+}
+],
+[
+"execute_command",
+{
+"id": "view.channel.greenColorized"
+}
+],
+[
+"execute_command",
+{
+"id": "view.channel.blueColorized"
+}
+],
+[
+"execute_command",
+{
+"id": "view.channel.rgbStraight"
+}
+],
+[
+"execute_command",
+{
+"id": "view.moveGuide"
+}
+],
+[
+"execute_command",
+{
+"id": "view.removeGuide"
+}
+],
+[
+"execute_command",
+{
+"id": "shape.newPath"
+}
+],
+[
+"execute_command",
+{
+"id": "shape.fillStroke"
+}
+],
+[
+"execute_command",
+{
+"id": "shape.dashes.add"
+}
+],
+[
+"execute_command",
+{
+"id": "shape.dashes.remove"
+}
+],
+[
+"execute_command",
+{
+"id": "shape.stroke.taper"
+}
+],
+[
+"execute_command",
+{
+"id": "shape.stroke.wave"
+}
+],
+[
+"execute_command",
+{
+"id": "shape.newShape"
+}
+],
+[
+"execute_command",
+{
+"id": "shape.toolOptions"
+}
+],
+[
+"execute_command",
+{
+"id": "camera.linkFocusToPoi"
+}
+],
+[
+"execute_command",
+{
+"id": "camera.linkFocusToLayer"
+}
+],
+[
+"execute_command",
+{
+"id": "camera.setFocusToLayer"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.setLabel"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.selectLabelGroup"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.transform"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.setSpatialTangents"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.quickOffset"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.quickOffset"
+}
+],
+[
+"execute_command",
+{
+"id": "project.newFolder"
+}
+],
+[
+"execute_command",
+{
+"id": "file.close"
+}
+],
+[
+"execute_command",
+{
+"id": "file.closeProject"
+}
+],
+[
+"execute_command",
+{
+"id": "file.saveCopy"
+}
+],
+[
+"execute_command",
+{
+"id": "file.checkOutput"
+}
+],
+[
+"execute_command",
+{
+"id": "file.importMultiple"
+}
+],
+[
+"execute_command",
+{
+"id": "file.importPlaceholder"
+}
+],
+[
+"execute_command",
+{
+"id": "file.importSolid"
+}
+]
+]
+},
+{
+"имя": "команды 13",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "comp.new",
+"params": {
+"name": "Main",
+"width": 320,
+"height": 180,
+"duration": 2
+}
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"id": "file.newCompFromSelection"
+}
+],
+[
+"execute_command",
+{
+"id": "file.collectFiles"
+}
+],
+[
+"execute_command",
+{
+"id": "file.consolidateFootage"
+}
+],
+[
+"execute_command",
+{
+"id": "file.removeUnusedFootage"
+}
+],
+[
+"execute_command",
+{
+"id": "file.reduceProject"
+}
+],
+[
+"execute_command",
+{
+"id": "file.findMissing"
+}
+],
+[
+"execute_command",
+{
+"id": "footage.check"
+}
+],
+[
+"execute_command",
+{
+"id": "footage.reloadChanged"
+}
+],
+[
+"execute_command",
+{
+"id": "footage.folderReads"
+}
+],
+[
+"execute_command",
+{
+"id": "file.runScript"
+}
+],
+[
+"execute_command",
+{
+"id": "script.run"
+}
+],
+[
+"execute_command",
+{
+"id": "file.interpretFootage"
+}
+],
+[
+"execute_command",
+{
+"id": "file.rememberInterpretation"
+}
+],
+[
+"execute_command",
+{
+"id": "file.applyInterpretation"
+}
+],
+[
+"execute_command",
+{
+"id": "file.replaceFootage"
+}
+],
+[
+"execute_command",
+{
+"id": "file.replaceWithPlaceholder"
+}
+],
+[
+"execute_command",
+{
+"id": "file.replaceWithSolid"
+}
+],
+[
+"execute_command",
+{
+"id": "file.reloadFootage"
+}
+],
+[
+"execute_command",
+{
+"id": "file.revealInFinder"
+}
+],
+[
+"execute_command",
+{
+"id": "file.relinkFootage"
+}
+],
+[
+"execute_command",
+{
+"id": "footage.relink"
+}
+],
+[
+"execute_command",
+{
+"id": "footage.missing"
+}
+],
+[
+"execute_command",
+{
+"id": "file.exportLottie"
+}
+],
+[
+"execute_command",
+{
+"id": "file.importLottie"
+}
+],
+[
+"execute_command",
+{
+"id": "file.importAep"
+}
+],
+[
+"execute_command",
+{
+"id": "file.exportAep"
+}
+],
+[
+"execute_command",
+{
+"id": "file.importProject"
+}
+],
+[
+"execute_command",
+{
+"id": "file.importTimeline"
+}
+],
+[
+"execute_command",
+{
+"id": "file.exportTimeline"
+}
+],
+[
+"execute_command",
+{
+"id": "file.timelineFormats"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.cropToRegionOfInterest"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.cropToLayerBounds"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.scale"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.saveFrameAs"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.copyFrame"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.savePreset"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.deletePreset"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.presets"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.responsiveTime"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.saveFrameAsPsd"
+}
+]
+]
+},
+{
+"имя": "команды 14",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "comp.new",
+"params": {
+"name": "Main",
+"width": 320,
+"height": 180,
+"duration": 2
+}
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"id": "comp.saveFrameAsExr"
+}
+],
+[
+"execute_command",
+{
+"id": "file.watchFolder"
+}
+],
+[
+"execute_command",
+{
+"id": "file.watchFolder.poll"
+}
+],
+[
+"execute_command",
+{
+"id": "file.importVanishingPoint"
+}
+],
+[
+"execute_command",
+{
+"id": "paths.pointsFollowNulls"
+}
+],
+[
+"execute_command",
+{
+"id": "paths.nullsFollowPoints"
+}
+],
+[
+"execute_command",
+{
+"id": "paths.tracePath"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.vr.environments"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.vr.setView"
+}
+],
+[
+"execute_command",
+{
+"id": "app.about"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.style.options"
+}
+],
+[
+"execute_command",
+{
+"id": "app.settings"
+}
+],
+[
+"execute_command",
+{
+"id": "app.gpuInfo"
+}
+],
+[
+"execute_command",
+{
+"id": "app.hide"
+}
+],
+[
+"execute_command",
+{
+"id": "app.hideOthers"
+}
+],
+[
+"execute_command",
+{
+"id": "app.showAll"
+}
+],
+[
+"execute_command",
+{
+"id": "app.quit"
+}
+],
+[
+"execute_command",
+{
+"id": "app.commandPalette"
+}
+],
+[
+"execute_command",
+{
+"id": "app.keyboardShortcuts"
+}
+],
+[
+"execute_command",
+{
+"id": "app.templates"
+}
+],
+[
+"execute_command",
+{
+"id": "app.find"
+}
+],
+[
+"execute_command",
+{
+"id": "effects.copyPresetsFolderPath"
+}
+],
+[
+"execute_command",
+{
+"id": "playback.toggle"
+}
+],
+[
+"execute_command",
+{
+"id": "playback.cacheWhenIdle"
+}
+],
+[
+"execute_command",
+{
+"id": "playback.audio"
+}
+],
+[
+"execute_command",
+{
+"id": "playback.scrubAudio"
+}
+],
+[
+"execute_command",
+{
+"id": "view.zoomIn"
+}
+],
+[
+"execute_command",
+{
+"id": "view.zoomOut"
+}
+],
+[
+"execute_command",
+{
+"id": "view.rulers"
+}
+],
+[
+"execute_command",
+{
+"id": "view.panelBackground"
+}
+],
+[
+"execute_command",
+{
+"id": "view.guides"
+}
+],
+[
+"execute_command",
+{
+"id": "view.snapToGuides"
+}
+],
+[
+"execute_command",
+{
+"id": "view.lockGuides"
+}
+],
+[
+"execute_command",
+{
+"id": "view.grid"
+}
+],
+[
+"execute_command",
+{
+"id": "view.snapToGrid"
+}
+],
+[
+"execute_command",
+{
+"id": "view.options"
+}
+],
+[
+"execute_command",
+{
+"id": "view.layerControls"
+}
+],
+[
+"execute_command",
+{
+"id": "view.fullScreen"
+}
+],
+[
+"execute_command",
+{
+"id": "view.newViewer"
+}
+],
+[
+"execute_command",
+{
+"id": "window.panel"
+}
+]
+]
+},
+{
+"имя": "команды 15",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "comp.new",
+"params": {
+"name": "Main",
+"width": 320,
+"height": 180,
+"duration": 2
+}
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"id": "window.workspace"
+}
+],
+[
+"execute_command",
+{
+"id": "window.saveWorkspace"
+}
+],
+[
+"execute_command",
+{
+"id": "window.saveWorkspaceAs"
+}
+],
+[
+"execute_command",
+{
+"id": "window.editWorkspaces"
+}
+],
+[
+"execute_command",
+{
+"id": "window.resetWorkspace"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.flowchart"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.miniFlowchart"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.openLayer"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.manage"
+}
+],
+[
+"execute_command",
+{
+"id": "anim.browsePresets"
+}
+],
+[
+"execute_command",
+{
+"id": "timeline.revealMask"
+}
+],
+[
+"execute_command",
+{
+"id": "project.deleteWithoutConfirmation"
+}
+],
+[
+"execute_command",
+{
+"id": "prop.editGradient"
+}
+],
+[
+"execute_command",
+{
+"id": "track.motion"
+}
+],
+[
+"execute_command",
+{
+"id": "track.stabilize"
+}
+],
+[
+"execute_command",
+{
+"id": "track.new"
+}
+],
+[
+"execute_command",
+{
+"id": "track.property"
+}
+],
+[
+"execute_command",
+{
+"id": "track.select"
+}
+],
+[
+"execute_command",
+{
+"id": "track.setType"
+}
+],
+[
+"execute_command",
+{
+"id": "track.setTarget"
+}
+],
+[
+"execute_command",
+{
+"id": "track.options"
+}
+],
+[
+"execute_command",
+{
+"id": "track.setPoint"
+}
+],
+[
+"execute_command",
+{
+"id": "track.analyze"
+}
+],
+[
+"execute_command",
+{
+"id": "track.stop"
+}
+],
+[
+"execute_command",
+{
+"id": "track.apply"
+}
+],
+[
+"execute_command",
+{
+"id": "track.reset"
+}
+],
+[
+"execute_command",
+{
+"id": "track.delete"
+}
+],
+[
+"execute_command",
+{
+"id": "track.editTargetDialog"
+}
+],
+[
+"execute_command",
+{
+"id": "track.optionsDialog"
+}
+],
+[
+"execute_command",
+{
+"id": "track.status"
+}
+],
+[
+"execute_command",
+{
+"id": "track.mask"
+}
+],
+[
+"execute_command",
+{
+"id": "track.maskMethod"
+}
+],
+[
+"execute_command",
+{
+"id": "track.extractFaceMeasurements"
+}
+],
+[
+"execute_command",
+{
+"id": "mask.interpolate"
+}
+],
+[
+"execute_command",
+{
+"id": "mask.interpolationOptions"
+}
+],
+[
+"execute_command",
+{
+"id": "track.warpStabilizer"
+}
+],
+[
+"execute_command",
+{
+"id": "warp.analyze"
+}
+],
+[
+"execute_command",
+{
+"id": "warp.cancel"
+}
+],
+[
+"execute_command",
+{
+"id": "warp.status"
+}
+],
+[
+"execute_command",
+{
+"id": "track.camera"
+}
+]
+]
+},
+{
+"имя": "команды 16",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "comp.new",
+"params": {
+"name": "Main",
+"width": 320,
+"height": 180,
+"duration": 2
+}
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"id": "camera.analyze"
+}
+],
+[
+"execute_command",
+{
+"id": "camera.cancel"
+}
+],
+[
+"execute_command",
+{
+"id": "camera.solveStatus"
+}
+],
+[
+"execute_command",
+{
+"id": "camera.points"
+}
+],
+[
+"execute_command",
+{
+"id": "camera.selectPoints"
+}
+],
+[
+"execute_command",
+{
+"id": "camera.createFromSolve"
+}
+],
+[
+"execute_command",
+{
+"id": "camera.create"
+}
+],
+[
+"execute_command",
+{
+"id": "camera.exportBlender"
+}
+],
+[
+"execute_command",
+{
+"id": "camera.setGroundPlane"
+}
+],
+[
+"execute_command",
+{
+"id": "camera.deletePoints"
+}
+],
+[
+"execute_command",
+{
+"id": "roto.stroke"
+}
+],
+[
+"execute_command",
+{
+"id": "roto.propagate"
+}
+],
+[
+"execute_command",
+{
+"id": "roto.span"
+}
+],
+[
+"execute_command",
+{
+"id": "roto.freeze"
+}
+],
+[
+"execute_command",
+{
+"id": "roto.unfreeze"
+}
+],
+[
+"execute_command",
+{
+"id": "roto.clearStrokes"
+}
+],
+[
+"execute_command",
+{
+"id": "roto.cancel"
+}
+],
+[
+"execute_command",
+{
+"id": "roto.options"
+}
+],
+[
+"execute_command",
+{
+"id": "objectMatte.apply"
+}
+],
+[
+"execute_command",
+{
+"id": "objectMatte.propagate"
+}
+],
+[
+"execute_command",
+{
+"id": "objectMatte.freeze"
+}
+],
+[
+"execute_command",
+{
+"id": "objectMatte.unfreeze"
+}
+],
+[
+"execute_command",
+{
+"id": "objectMatte.status"
+}
+],
+[
+"execute_command",
+{
+"id": "roto.status"
+}
+],
+[
+"execute_command",
+{
+"id": "paint.stroke"
+}
+],
+[
+"execute_command",
+{
+"id": "paint.options"
+}
+],
+[
+"execute_command",
+{
+"id": "paint.brushPreset"
+}
+],
+[
+"execute_command",
+{
+"id": "paint.setCloneSource"
+}
+],
+[
+"execute_command",
+{
+"id": "paint.removeStroke"
+}
+],
+[
+"execute_command",
+{
+"id": "paint.presets"
+}
+],
+[
+"execute_command",
+{
+"id": "puppet.addPin"
+}
+],
+[
+"execute_command",
+{
+"id": "puppet.movePin"
+}
+],
+[
+"execute_command",
+{
+"id": "puppet.setPin"
+}
+],
+[
+"execute_command",
+{
+"id": "puppet.removePin"
+}
+],
+[
+"execute_command",
+{
+"id": "puppet.selectPins"
+}
+],
+[
+"execute_command",
+{
+"id": "puppet.mesh"
+}
+],
+[
+"execute_command",
+{
+"id": "puppet.info"
+}
+],
+[
+"execute_command",
+{
+"id": "puppet.recordPin"
+}
+],
+[
+"execute_command",
+{
+"id": "puppet.follow"
+}
+],
+[
+"execute_command",
+{
+"id": "puppet.recordOptions"
+}
+]
+]
+},
+{
+"имя": "команды 17",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "comp.new",
+"params": {
+"name": "Main",
+"width": 320,
+"height": 180,
+"duration": 2
+}
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"id": "liquify.stroke"
+}
+],
+[
+"execute_command",
+{
+"id": "liquify.clear"
+}
+],
+[
+"execute_command",
+{
+"id": "prefs.get"
+}
+],
+[
+"execute_command",
+{
+"id": "prefs.set"
+}
+],
+[
+"execute_command",
+{
+"id": "prefs.reset"
+}
+],
+[
+"execute_command",
+{
+"id": "prefs.open"
+}
+],
+[
+"execute_command",
+{
+"id": "prefs.pages"
+}
+],
+[
+"execute_command",
+{
+"id": "shortcuts.list"
+}
+],
+[
+"execute_command",
+{
+"id": "shortcuts.set"
+}
+],
+[
+"execute_command",
+{
+"id": "shortcuts.reset"
+}
+],
+[
+"execute_command",
+{
+"id": "shortcuts.preset"
+}
+],
+[
+"execute_command",
+{
+"id": "shortcuts.export"
+}
+],
+[
+"execute_command",
+{
+"id": "shortcuts.import"
+}
+],
+[
+"execute_command",
+{
+"id": "shortcuts.conflicts"
+}
+],
+[
+"execute_command",
+{
+"id": "file.openRecent"
+}
+],
+[
+"execute_command",
+{
+"id": "file.clearRecent"
+}
+],
+[
+"execute_command",
+{
+"id": "file.autoSave"
+}
+],
+[
+"execute_command",
+{
+"id": "file.recoveryInfo"
+}
+],
+[
+"execute_command",
+{
+"id": "edit.history"
+}
+],
+[
+"execute_command",
+{
+"id": "file.importRecent"
+}
+],
+[
+"execute_command",
+{
+"id": "file.clearRecentFootage"
+}
+],
+[
+"execute_command",
+{
+"id": "anim.applyRecentPreset"
+}
+],
+[
+"execute_command",
+{
+"id": "anim.clearRecentPresets"
+}
+],
+[
+"execute_command",
+{
+"id": "file.saveCopyAsXml"
+}
+],
+[
+"execute_command",
+{
+"id": "file.replaceWithLayeredComp"
+}
+],
+[
+"execute_command",
+{
+"id": "file.replaceWithPrecomp"
+}
+],
+[
+"execute_command",
+{
+"id": "file.executeFile"
+}
+],
+[
+"execute_command",
+{
+"id": "view.assign3dShortcut"
+}
+],
+[
+"execute_command",
+{
+"id": "window.assignWorkspaceShortcut"
+}
+],
+[
+"execute_command",
+{
+"id": "help.enableLogging"
+}
+],
+[
+"execute_command",
+{
+"id": "help.revealLogFile"
+}
+],
+[
+"execute_command",
+{
+"id": "help.systemReport"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.vr.createEnvironment"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.vr.extractCubemap"
+}
+],
+[
+"execute_command",
+{
+"id": "help.systemInfo"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.audioToKeyframes"
+}
+],
+[
+"execute_command",
+{
+"id": "keys.rpfCameraImport"
+}
+],
+[
+"execute_command",
+{
+"id": "essential.setPrimary"
+}
+],
+[
+"execute_command",
+{
+"id": "essential.setName"
+}
+],
+[
+"execute_command",
+{
+"id": "essential.addProperty"
+}
+]
+]
+},
+{
+"имя": "команды 18",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "comp.new",
+"params": {
+"name": "Main",
+"width": 320,
+"height": 180,
+"duration": 2
+}
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"id": "essential.addMirror"
+}
+],
+[
+"execute_command",
+{
+"id": "essential.linkProperty"
+}
+],
+[
+"execute_command",
+{
+"id": "essential.unlinkProperty"
+}
+],
+[
+"execute_command",
+{
+"id": "essential.addMedia"
+}
+],
+[
+"execute_command",
+{
+"id": "essential.addGroup"
+}
+],
+[
+"execute_command",
+{
+"id": "essential.addComment"
+}
+],
+[
+"execute_command",
+{
+"id": "essential.rename"
+}
+],
+[
+"execute_command",
+{
+"id": "essential.remove"
+}
+],
+[
+"execute_command",
+{
+"id": "essential.move"
+}
+],
+[
+"execute_command",
+{
+"id": "essential.soloSupported"
+}
+],
+[
+"execute_command",
+{
+"id": "essential.exportTemplate"
+}
+],
+[
+"execute_command",
+{
+"id": "essential.importTemplate"
+}
+],
+[
+"execute_command",
+{
+"id": "essential.set"
+}
+],
+[
+"execute_command",
+{
+"id": "essential.pushToComp"
+}
+],
+[
+"execute_command",
+{
+"id": "essential.revert"
+}
+],
+[
+"execute_command",
+{
+"id": "effect.editDropdown"
+}
+],
+[
+"execute_command",
+{
+"id": "essential.list"
+}
+],
+[
+"execute_command",
+{
+"id": "essential.canAdd"
+}
+],
+[
+"execute_command",
+{
+"id": "comp.openInEssentialGraphics"
+}
+],
+[
+"execute_command",
+{
+"id": "essential.instance"
+}
+],
+[
+"execute_command",
+{
+"id": "essential.templateInfo"
+}
+],
+[
+"execute_command",
+{
+"id": "expr.errors"
+}
+],
+[
+"execute_command",
+{
+"id": "expr.languageMenu"
+}
+],
+[
+"execute_command",
+{
+"id": "file.createProxy"
+}
+],
+[
+"execute_command",
+{
+"id": "file.setProxy"
+}
+],
+[
+"execute_command",
+{
+"id": "file.setProxyNone"
+}
+],
+[
+"execute_command",
+{
+"id": "file.useProxy"
+}
+],
+[
+"execute_command",
+{
+"id": "file.interpretProxy"
+}
+],
+[
+"execute_command",
+{
+"id": "file.installScript"
+}
+],
+[
+"execute_command",
+{
+"id": "file.installScriptUIPanel"
+}
+],
+[
+"execute_command",
+{
+"id": "file.uninstallScript"
+}
+],
+[
+"execute_command",
+{
+"id": "file.scripts.list"
+}
+],
+[
+"execute_command",
+{
+"id": "window.scriptPanel"
+}
+],
+[
+"execute_command",
+{
+"id": "window.restoreScriptPanels"
+}
+],
+[
+"execute_command",
+{
+"id": "file.runStartupScripts"
+}
+],
+[
+"execute_command",
+{
+"id": "file.runShutdownScripts"
+}
+],
+[
+"execute_command",
+{
+"id": "script.settings.get"
+}
+],
+[
+"execute_command",
+{
+"id": "script.settings.save"
+}
+],
+[
+"execute_command",
+{
+"id": "script.runTasks"
+}
+],
+[
+"execute_command",
+{
+"id": "scriptui.list"
+}
+]
+]
+},
+{
+"имя": "команды 19",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "comp.new",
+"params": {
+"name": "Main",
+"width": 320,
+"height": 180,
+"duration": 2
+}
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"id": "scriptui.get"
+}
+],
+[
+"execute_command",
+{
+"id": "scriptui.click"
+}
+],
+[
+"execute_command",
+{
+"id": "scriptui.set"
+}
+],
+[
+"execute_command",
+{
+"id": "scriptui.mouse"
+}
+],
+[
+"execute_command",
+{
+"id": "scriptui.resize"
+}
+],
+[
+"execute_command",
+{
+"id": "scriptui.close"
+}
+],
+[
+"execute_command",
+{
+"id": "scriptui.fileDialogs"
+}
+],
+[
+"execute_command",
+{
+"id": "scriptui.fileDialog"
+}
+],
+[
+"execute_command",
+{
+"id": "jobs.list"
+}
+],
+[
+"execute_command",
+{
+"id": "jobs.cancel"
+}
+],
+[
+"execute_command",
+{
+"id": "jobs.wait"
+}
+],
+[
+"execute_command",
+{
+"id": "mediaBrowser.list"
+}
+],
+[
+"execute_command",
+{
+"id": "mediaBrowser.go"
+}
+],
+[
+"execute_command",
+{
+"id": "mediaBrowser.addFavorite"
+}
+],
+[
+"execute_command",
+{
+"id": "mediaBrowser.removeFavorite"
+}
+],
+[
+"execute_command",
+{
+"id": "mediaBrowser.import"
+}
+],
+[
+"execute_command",
+{
+"id": "mediaBrowser.action"
+}
+],
+[
+"execute_command",
+{
+"id": "mediaBrowser.fileInfo"
+}
+],
+[
+"execute_command",
+{
+"id": "item.metadata"
+}
+],
+[
+"execute_command",
+{
+"id": "project.setProjectComment"
+}
+],
+[
+"execute_command",
+{
+"id": "scopes.analyze"
+}
+],
+[
+"execute_command",
+{
+"id": "footage.open"
+}
+],
+[
+"execute_command",
+{
+"id": "footage.info"
+}
+],
+[
+"execute_command",
+{
+"id": "footage.setTime"
+}
+],
+[
+"execute_command",
+{
+"id": "footage.setIn"
+}
+],
+[
+"execute_command",
+{
+"id": "footage.setOut"
+}
+],
+[
+"execute_command",
+{
+"id": "footage.clearInOut"
+}
+],
+[
+"execute_command",
+{
+"id": "footage.overlayEdit"
+}
+],
+[
+"execute_command",
+{
+"id": "footage.rippleInsertEdit"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.autoTrace"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.sceneEditDetection"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.alignVideoToData"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.nudge"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.align"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.distribute"
+}
+],
+[
+"execute_command",
+{
+"id": "contentFill.set"
+}
+],
+[
+"execute_command",
+{
+"id": "contentFill.generate"
+}
+],
+[
+"execute_command",
+{
+"id": "layer.newContentAwareFill"
+}
+],
+[
+"execute_command",
+{
+"id": "storage.info"
+}
+],
+[
+"execute_command",
+{
+"id": "storage.persist"
+}
+]
+]
+},
+{
+"имя": "команды 20",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "comp.new",
+"params": {
+"name": "Main",
+"width": 320,
+"height": 180,
+"duration": 2
+}
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"id": "storage.clear"
+}
+],
+[
+"execute_command",
+{
+"id": "learn.list"
+}
+],
+[
+"execute_command",
+{
+"id": "learn.state"
+}
+],
+[
+"execute_command",
+{
+"id": "learn.start"
+}
+],
+[
+"execute_command",
+{
+"id": "learn.step"
+}
+],
+[
+"execute_command",
+{
+"id": "learn.stop"
+}
+],
+[
+"execute_command",
+{
+"id": "templates.list"
+}
+],
+[
+"execute_command",
+{
+"id": "templates.thumbnail"
+}
+],
+[
+"execute_command",
+{
+"id": "templates.create"
+}
+],
+[
+"execute_command",
+{
+"id": "templates.saveAs"
+}
+],
+[
+"execute_command",
+{
+"id": "templates.delete"
+}
+],
+[
+"execute_command",
+{
+"id": "file.newFromTemplate"
+}
+],
+[
+"execute_command",
+{
+"id": "playback.settings.get"
+}
+],
+[
+"execute_command",
+{
+"id": "playback.settings.set"
+}
+]
+]
+}
+],
+"файлы": [
+{
+"имя": "ролик",
+"ждать": 300,
+"команды": [
+[
+"exec",
+"comp.new",
+"--params",
+"{\"name\":\"Main\",\"width\":320,\"height\":180,\"duration\":2}",
+"--empty",
+"--save-as",
+"{r}/main.ecproj",
+"--json"
+],
+[
+"exec",
+"layer.newSolid",
+"{\"color\":\"#3366ff\"}",
+"{r}/main.ecproj",
+"--save",
+"--json"
+],
+[
+"info",
+"{r}/main.ecproj",
+"--json"
+],
+[
+"props",
+"Main",
+"#1",
+"--project",
+"{r}/main.ecproj",
+"--flat"
+],
+[
+"render-frame",
+"--demo",
+"--time",
+"1",
+"--max-side",
+"320",
+"--out",
+"{r}/frame.png",
+"--json"
+],
+[
+"render",
+"{r}/main.ecproj",
+"--comp",
+"Main",
+"--out",
+"{r}/main.mp4",
+"--start",
+"0",
+"--end",
+"1",
+"--json"
+],
+[
+"render",
+"{r}/main.ecproj",
+"--comp",
+"Main",
+"--out",
+"{r}/main.gif",
+"--start",
+"0",
+"--end",
+"0.5",
+"--json"
+],
+[
+"exec",
+"file.exportLottie",
+"{\"comp\":\"Main\",\"path\":\"{r}/main.json\"}",
+"{r}/main.ecproj",
+"--json"
+],
+[
+"exec",
+"file.exportTimeline",
+"{\"comp\":\"Main\",\"path\":\"{r}/Main.otio\",\"prerender\":\"none\"}",
+"{r}/main.ecproj",
+"--json"
+],
+[
+"exec",
+"file.exportAep",
+"{\"path\":\"{r}/out.aep\",\"allowLosses\":true}",
+"{r}/main.ecproj",
+"--json"
+]
+]
+}
+],
+"убрано молчащих": 0
+}

@@ -80,6 +80,8 @@ for n in ("aa", "bb", "cc"):
     look = json.loads((out / "look.json").read_text()); assert look["--version"] == [0, f"{n}-cli 0.3.1"] and look["разговор"]["ответила"] and look["инструментов"] == {"aa": 9}.get(n, 2) and look["разговор"]["слова"][1] == {"aa": "--read-root"}.get(n, "--headless"), look
 assert "[profile" not in (P / "aa/work/clones/aa/Cargo.toml").read_text() and "patched" in (P / "cc/work/clones/cc/crates/core/src/lib.rs").read_text() and json.loads((P / "aa/out/look.json").read_text())["подкоманды"] == ["mcp", "write"]
 assert "preserve_order" not in json.loads((P / "aa/out/pieces.json").read_text())[next(k for k in json.loads((P / "aa/out/pieces.json").read_text()) if k.startswith("serde_json "))]
+long = sh(P / "aa/work/clones/aa", "cargo", "tree", "-p", "aa-cli", "-e", "normal,build", "--target", "x86_64-unknown-linux-gnu", "--prefix", "none", "--no-dedupe", "-f", "{p}|{f}").splitlines(); short = json.loads((P / "aa/out/pieces.json").read_text())      # сокращённое дерево даёт тот же список, что и полное
+assert len(long) > len(short) and {f"{(w := l.split('|')[0].split(' '))[0]} {w[1][1:]}": sorted(filter(None, l.split("|")[1].split(","))) for l in long} == short, (long, short)
 with ThreadPoolExecutor(3) as pool: out, slow, lists = pool.map(lambda x: step(x[0], "build.py", "many", "aa", "bb", "cc", *x[1]), (("many", []), ("lto", ["+lto"]), ("list", ["+list"])))
 assert (lists / "chimera.lock").read_text() == (out / "chimera.lock").read_text() and "сборка" not in json.loads((lists / "many.json").read_text()) and not (P / "list/work/chimera/target").exists()
 got = json.loads((out / "many.json").read_text()); assert got["сборка"]["код"] == 0 and set(got["размер"]) == {"обычная", "закреплённая", "слитая"} and set(json.loads((slow / "many.json").read_text())["размер"]) == {"lto"} and got["химера"]["ревизий craft-libs"] == 1, got
@@ -92,6 +94,7 @@ x = P / "many/cache/x/обычная"; spot = P / "spot"; spot.mkdir(); [os.link
 say = lambda *a: (lambda p: (p.returncode, p.stdout.strip(), p.stderr.strip()))(subprocess.run([str(spot / a[0]), *a[1:]], capture_output=True, text=True))
 assert say("cc-cli", "code")[0] == 3 and say("bb-cli", "fail") == (1, "", 'Error: "bad"') and say("other")[0] == 2 and "aa-cli, bb-cli, cc-cli" in say("other")[2] and say("bb-cli", "worker")[1].split()[0] == "bb-cli", [say("cc-cli", "code"), say("bb-cli", "fail"), say("other")]
 # Черновик вопросов: каждый инструмент и каждая команда, новый документ и файлы — из написанного руками
+import asks as Q; assert Q.lines({"result": {"content": [{"text": "3 commands (id — label; * = undoable):\nnode.create* — Create {a.b: c}\n  path.join-all — Join\nnot a command\nnode.create* — Create"}]}}) == ["node.create", "path.join-all"] and Q.lines(None) == []      # список команд простым текстом
 (P / "hand.json").write_text(json.dumps({"cc": {"слова": ["mcp", "--other"]}, "aa": {"новый": [["who", {}]], "файлы": [{"имя": "запись", "команды": [["write", "{r}/a.json"]]}]}}, ensure_ascii=False)); env["HAND"] = str(P / "hand.json")
 draft = json.loads((step("aa", "asks.py", "aa") / "aa.json").read_text())["разговоры"]; assert [len(x["просьбы"]) for x in draft] == [9, 2] and draft[1]["сначала"] == [["who", {}]] and draft[1]["просьбы"] == [["command_run", {"id": "x.one"}], ["command_run", {"id": "x.two"}]] and draft[0]["слова"][1] == "--read-root", draft
 draft = json.loads((step("cc", "asks.py", "cc") / "cc.json").read_text())["разговоры"]; assert len(draft) == 1 and draft[0]["слова"] == ["mcp", "--other"], draft
@@ -105,11 +108,19 @@ def judge(n, *kinds):
     if not REAL: (d / "cache/tests.tar.zst").unlink(missing_ok=True)
     p = subprocess.run([sys.executable, "-B", str(HERE / "judge.py"), n, *kinds], env=e, capture_output=True, text=True); assert p.returncode == 0, (n, p.stdout[-800:], p.stderr[-2500:]); return [json.loads((d / "out" / f"judge_{k.replace(chr(32), chr(95))}.json").read_text()) for k in kinds]
 with ThreadPoolExecutor(3) as pool: said = dict(zip(("aa", "bb", "cc"), pool.map(lambda n: (*judge(n, "own"), *judge(n, "обычная", "О")), ("aa", "bb", "cc"))))
-for n, same, wrong, order, broke in (("aa", 7, 10, 10, 1), ("bb", 6, 4, 4, 0), ("cc", 9, 0, 0, 0)):
+for n, same, wrong, order, broke in (("aa", 6, 10, 10, 1), ("bb", 6, 4, 4, 0), ("cc", 9, 0, 0, 0)):
     a, b, c = said[n]; q = b["вопросы"]; assert c["вид"] == "О" and all(c["вопросы"][k] == q[k] for k in ("ответила так же", "разошлись", "разошлись по смыслу")), c      # порядок ключей меняет общая база, а не соединение в один файл
     assert a["вопросы"]["негодные"].keys() == ({"все: now {}"} if n == "aa" else set()) and (not REAL or a["проверки"]["запускают программу"] == {"aa": 2}.get(n, 1)), a
     assert (q["ответила так же"], q["разошлись"], q["разошлись только порядком ключей"], q["то так, то эдак"]) == (same, wrong, order, 0) and (not REAL or b["проверки"]["сравнение"]["сломались"] == broke), b
     if n == "aa": assert {"все: both {}", "запись: папка/a.json"} < set(q["где разошлись"]) and a["вопросы"]["молчит"] == ["все: hang {}"] and "1798459200000000000" in json.loads((P / "aa/out/said.json").read_text())["все: clock {}"] and all("true" in json.loads((P / "aa/out/said.json").read_text())[k] for k in ("все: clock {}", "все: подготовка 1", "все: mark {}")), q       # часы стоят, а ждать программа умеет; подготовка повторена и после перезапуска
+# Повторы: три раза у каждой из трёх; ответ с номером процесса непостоянен у самой Р, остальное всегда иначе у обеих и только порядком ключей
+(P / "odd.json").write_text(json.dumps({n: [*said[n][1]["вопросы"]["где разошлись"], *(["все: now {}"] if n == "aa" else [])] for n in ("aa", "bb")}, ensure_ascii=False))
+def again(n):
+    d = P / n; e = dict(env, WORK=str(d / "work"), OUT=str(d / "out"), CACHE=str(P / "many/cache"), ALSO=str(d / "cache"), ASK=str(P / "ask"), SPOT=str(P / f"room-{n}"), CLOCK=str(P / f"clock-{n}.so"), ODD=str(P / "odd.json")); p = subprocess.run([sys.executable, "-B", str(HERE / "again.py"), n, "3"], env=e, capture_output=True, text=True)
+    assert p.returncode == 0, (n, p.stdout[-800:], p.stderr[-2500:]); return json.loads((d / "out/again.json").read_text())
+with ThreadPoolExecutor(2) as pool:
+    for n, r in zip(("aa", "bb"), pool.map(again, ("aa", "bb"))):
+        wrong = list(said[n][1]["вопросы"]["где разошлись"]); assert r["раз"] == 3 and r["у самой Р непостоянны"] == (["все: now {}"] if n == "aa" else []) and r["только порядок ключей"] == wrong and all(set(v) - {"все: now {}"} == set(wrong) for v in r["всегда иначе, чем у Р"].values()) and set(r["всегда иначе, чем у Р"]) == {"О", "обычная"} and all(sum(c for c, _ in t[k]) == 3 for t in r["вопросы"].values() for k in t), r
 # Порчи: в largest правка видна в ответах всегда; в quiet две правки из четырёх задевают только ветку для числа 77, которой никто не спрашивает, — их судья видеть не должен
 lib_file = next((P / "cargo/git/checkouts").glob(f"craft-libs-*/{r2[:7]}/crates/a/src/lib.rs")); before = lib_file.read_text(); step("many", "harm.py", "2", "3", "aa", "bb", "cc"); h = json.loads((P / "many/out/harm.json").read_text())
 assert lib_file.read_text() == before and sorted(x["функция"] for x in h["порчи"]) == ["largest", "quiet"] and all(x["было"] != x["стало"] and (P / f"many/cache/x/порча {x['номер']}/chimera").exists() for x in h["порчи"]), h
