@@ -1,0 +1,292 @@
+##### soundcraft-cli 
+soundcraft-cli: SoundCraft without a window
+
+Usage: soundcraft-cli <COMMAND>
+
+Commands:
+  info      Print an audio file's format as JSON, or a .scraft session's summary
+  convert   Convert an audio file: resample, change the bit depth, normalize
+  run       Run engine commands on a new, demo or saved session
+  script    Run a file of engine commands, one `ID JSON` per line
+  commands  List the engine commands
+  describe  Print one engine command's details as JSON
+  app       Call a running app's control channel
+  mcp       Serve MCP on stdin and stdout
+  parity    Print the parity report (markdown)
+  plugins   List the built-in plugins
+  help      Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+
+##### soundcraft-cli info
+Print an audio file's format as JSON, or a .scraft session's summary
+
+Usage: soundcraft-cli info [OPTIONS] <FILE>
+
+Arguments:
+  <FILE>  An audio file (wav, wave, bwf, rf64, aif, aiff, aifc, flac, mp3, mp2, mp1, mpa, ogg, oga, opus, m4a, m4b, mp4, mov, aac, adts, ac3, eac3, ec3, caf, mkv, mka, webm) or a .scraft session
+
+Options:
+      --compact  One line of JSON instead of pretty-printed (a .scraft summary is text and ignores it)
+  -h, --help     Print help
+  -V, --version  Print version
+
+##### soundcraft-cli convert
+Convert an audio file: resample, change the bit depth, normalize
+
+Dithers only when the output loses resolution, unless --dither or --no-dither says otherwise.
+
+Usage: soundcraft-cli convert [OPTIONS] <IN> <OUT>
+
+Arguments:
+  <IN>
+          The audio file to read (wav, wave, bwf, rf64, aif, aiff, aifc, flac, mp3, mp2, mp1, mpa, ogg, oga, opus, m4a, m4b, mp4, mov, aac, adts, ac3, eac3, ec3, caf, mkv, mka, webm)
+
+  <OUT>
+          The audio file to write; its extension picks the format (wav, wave, bwf, aif, aiff, aifc, flac)
+
+Options:
+      --bit-depth <16|24|32f>
+          The output's bit depth
+          
+          [default: 24]
+          [possible values: 16, 24, 32f]
+
+      --rate <HZ>
+          Resample to this sample rate
+
+      --normalize
+          Normalize the peak to -0.1 dBFS
+
+      --dither
+          Always dither
+
+      --no-dither
+          Never dither
+
+      --in-place
+          Allow an <OUT> that is the <IN> file, replacing the original
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+##### soundcraft-cli run
+Run engine commands on a new, demo or saved session
+
+Prints each command's JSON result on one line, then bounces, saves and inspects, in that order. The --inspect JSON is pretty-printed unless --compact is given.
+
+Usage: soundcraft-cli run [OPTIONS]
+
+Options:
+      --cmd <ID[=JSON]>
+          An engine command, with its JSON parameters after `=` (default {}); repeat for several, run in order
+
+      --in <S.scraft>
+          Open this session first
+
+      --demo
+          Start from the demo session
+          
+          [alias: --sample]
+
+      --bounce <OUT>
+          Bounce the mix to this file at the end; without --start and --end, the whole session
+
+      --replace
+          Explicitly replace the existing --bounce output
+
+      --start <T>
+          Where the bounce starts: seconds (12.5) or a time string
+
+      --end <T>
+          Where the bounce ends: seconds (12.5) or a time string
+
+      --save <S.scraft>
+          Save the session to this file at the end, replacing it
+
+      --inspect
+          Print the session as JSON at the end
+
+      --compact
+          Print the --inspect JSON on one line instead of pretty-printed
+
+      --in-place
+          Allow a --save that is the --in session, replacing the original
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+##### soundcraft-cli script
+Run a file of engine commands, one `ID JSON` per line
+
+Blank lines and lines starting with # are skipped. A failing line stops the script unless --keep-going is given.
+
+Usage: soundcraft-cli script [OPTIONS] <FILE>
+
+Arguments:
+  <FILE>
+          The script to run
+
+Options:
+      --keep-going
+          Continue after command errors and finish requested output, then exit nonzero if any command failed. Malformed JSON stops immediately
+
+      --in <S.scraft>
+          Open this session first
+
+      --demo
+          Start from the demo session
+          
+          [alias: --sample]
+
+      --bounce <OUT>
+          Bounce the mix to this file at the end; without --start and --end, the whole session
+
+      --replace
+          Explicitly replace the existing --bounce output
+
+      --start <T>
+          Where the bounce starts: seconds (12.5) or a time string
+
+      --end <T>
+          Where the bounce ends: seconds (12.5) or a time string
+
+      --save <S.scraft>
+          Save the session to this file at the end, replacing it
+
+      --inspect
+          Print the session as JSON at the end
+
+      --compact
+          Print the --inspect JSON on one line instead of pretty-printed
+
+      --in-place
+          Allow a --save that is the --in session, replacing the original
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+##### soundcraft-cli commands
+List the engine commands
+
+Usage: soundcraft-cli commands [OPTIONS] [FILTER]
+
+Arguments:
+  [FILTER]  Only the commands whose id, or label in any case, contains this text
+
+Options:
+      --json     Print a JSON array of each command's details, as describe prints them
+      --compact  One line of JSON instead of pretty-printed
+  -h, --help     Print help
+  -V, --version  Print version
+
+##### soundcraft-cli describe
+Print one engine command's details as JSON
+
+Usage: soundcraft-cli describe [OPTIONS] <ID>
+
+Arguments:
+  <ID>  The command's id, such as file.bounce_mix
+
+Options:
+      --compact  One line of JSON instead of pretty-printed
+  -h, --help     Print help
+  -V, --version  Print version
+
+##### soundcraft-cli app
+Call a running app's control channel
+
+A dotted engine command id is shorthand for engine.execute; the control methods (session.inspect, ui.screenshot, …) stay methods. Prints the reply as JSON.
+
+Usage: soundcraft-cli app [OPTIONS] <METHOD> [JSON]
+
+Arguments:
+  <METHOD>
+          A control method or engine command id
+
+  [JSON]
+          Its parameters as JSON [default: {}]
+
+Options:
+      --port <P>
+          The app's control port or host:port
+          
+          [env: SOUNDCRAFT_CONTROL_PORT=]
+          [default: 7979]
+
+      --token-file <FILE>
+          The file the app keeps its control token in (it prints it as SOUNDCRAFT_CONTROL_TOKEN_FILE= when it starts) [default: $SOUNDCRAFT_CONTROL_TOKEN_FILE, else the app's settings or temp folder]
+
+      --compact
+          One line of JSON instead of pretty-printed
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+##### soundcraft-cli mcp
+Serve MCP on stdin and stdout
+
+Plain `mcp` works in the open SoundCraft window while it lets agents in (Let AI agents use this window on Preferences › AI Agents; with the suite's AI-MCP flag, the ArtCraft Launcher's Settings › AI agents switch instead), and otherwise in an in-process engine (headless). While SoundCraft is closed and agents are let in, a call follows the choice on Preferences › AI Agents (start SoundCraft, work headless in the agent folders, or say SoundCraft isn't running) unless --when-closed overrides it. In the window, files stay inside the agent folders set on that page.
+
+The automation roots confine every file the agent's commands read (open, import, presets) and write (save, bounce, export) in the in-process engine to those folders, links followed, and imply --headless. Each root flag may be given more than once, a path inside any of its folders being allowed, and a kind left out grants none of its access. The roots, like --demo, --headless and --when-closed, conflict with --connect.
+
+Usage: soundcraft-cli mcp [OPTIONS]
+
+Options:
+      --headless
+          Always serve an in-process engine, never the open window
+
+      --when-closed <WHAT>
+          What a call does while SoundCraft is closed: launch (start it), headless or error; overrides the choice on Preferences › AI Agents
+
+      --connect <PORT>
+          Deprecated, removed in a later release: serve a running app's --control channel at this port or host:port. Plain `mcp` finds the open window itself
+
+      --demo
+          Start the in-process engine from the demo session (implies --headless)
+
+      --automation-read-root <DIR>
+          A folder the agent's commands may read from; repeat for several
+
+      --automation-write-root <DIR>
+          A folder the agent's commands may write to; repeat for several
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+##### soundcraft-cli parity
+Print the parity report (markdown)
+
+Usage: soundcraft-cli parity [OPTIONS]
+
+Options:
+      --write <PATH>  Write the report to this file instead
+  -h, --help          Print help
+  -V, --version       Print version
+
+##### soundcraft-cli plugins
+List the built-in plugins
+
+Usage: soundcraft-cli plugins
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+

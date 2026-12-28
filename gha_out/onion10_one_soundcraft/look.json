@@ -1,0 +1,35 @@
+{
+ "--version": [
+  0,
+  "soundcraft-cli 0.21.0 (linux x86_64)"
+ ],
+ "подкоманды": [
+  "app",
+  "commands",
+  "convert",
+  "describe",
+  "info",
+  "mcp",
+  "parity",
+  "plugins",
+  "run",
+  "script"
+ ],
+ "разговор": {
+  "слова": [
+   "mcp",
+   "--headless",
+   "--automation-read-root",
+   "{r}",
+   "--automation-write-root",
+   "{r}"
+  ],
+  "ответила": true,
+  "о себе": {
+   "name": "soundcraft",
+   "title": "SoundCraft",
+   "version": "0.21.0"
+  }
+ },
+ "инструментов": 18
+}
