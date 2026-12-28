@@ -1,0 +1,297 @@
+##### код
+error[E0609]: no field `on_strong` on type `TextColors`
+   --> crates/ui-egui/src/backstage.rs:251:33
+    |
+251 |     let ink = tokens.color.text.on_strong;
+    |                                 ^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `normal`, `muted`, `faint`, `disabled`, `on_accent_indicator` ... and 6 others
+
+
+error[E0609]: no field `on_strong` on type `TextColors`
+   --> crates/ui-egui/src/backstage.rs:287:41
+    |
+287 |         let ink = env.tokens.color.text.on_strong.with_alpha(if back.held { 46 } else { 26 });
+    |                                         ^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `normal`, `muted`, `faint`, `disabled`, `on_accent_indicator` ... and 6 others
+
+
+error[E0609]: no field `solid` on type `AccentColors`
+  --> crates/ui-egui/src/canvas/balloons.rs:62:66
+   |
+62 |     let mut palette: Vec<Color32> = vec![rgb(color_tokens.accent.solid)];
+   |                                                                  ^^^^^ unknown field
+   |
+   = note: available fields are: `indicator`, `indicator_hover`, `indicator_pressed`, `fill`, `fill_hover` ... and 5 others
+
+
+error[E0609]: no field `solid` on type `AccentColors`
+   --> crates/ui-egui/src/canvas/comment_mark.rs:142:94
+    |
+142 |         CommentMarkStyle { metrics: Metrics::new(), outline: cx.color(cx.tokens.color.accent.solid) }
+    |                                                                                              ^^^^^ unknown field
+    |
+    = note: available fields are: `indicator`, `indicator_hover`, `indicator_pressed`, `fill`, `fill_hover` ... and 5 others
+
+
+error[E0609]: no field `solid` on type `AccentColors`
+   --> crates/ui-egui/src/canvas/equation_frame.rs:124:45
+    |
+124 |             accent: cx.color(t.color.accent.solid),
+    |                                             ^^^^^ unknown field
+    |
+    = note: available fields are: `indicator`, `indicator_hover`, `indicator_pressed`, `fill`, `fill_hover` ... and 5 others
+
+
+error[E0609]: no field `solid` on type `AccentColors`
+   --> crates/ui-egui/src/canvas/hf_boundary.rs:113:43
+    |
+113 |             line: cx.color(t.color.accent.solid),
+    |                                           ^^^^^ unknown field
+    |
+    = note: available fields are: `indicator`, `indicator_hover`, `indicator_pressed`, `fill`, `fill_hover` ... and 5 others
+
+
+error[E0609]: no field `strong` on type `AccentColors`
+   --> crates/ui-egui/src/canvas/hf_boundary.rs:114:42
+    |
+114 |             tab: cx.color(t.color.accent.strong),
+    |                                          ^^^^^^ unknown field
+    |
+    = note: available fields are: `indicator`, `indicator_hover`, `indicator_pressed`, `fill`, `fill_hover` ... and 5 others
+
+
+error[E0609]: no field `on_strong` on type `TextColors`
+   --> crates/ui-egui/src/canvas/hf_boundary.rs:115:40
+    |
+115 |             ink: cx.color(t.color.text.on_strong),
+    |                                        ^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `normal`, `muted`, `faint`, `disabled`, `on_accent_indicator` ... and 6 others
+
+
+error[E0308]: mismatched types
+   --> crates/ui-egui/src/chrome/status_bar.rs:293:27
+    |
+293 |                     .fill(false)
+    |                      ---- ^^^^^ expected `SliderFill`, found `bool`
+    |                      |
+    |                      arguments to this method are incorrect
+    |
+note: method defined here
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/ui-widgets/src/value_drag/slider.rs:140:5
+    |
+113 | #[derive(crate::contract::Component, crate::contract::Props)]
+...
+140 |     fill: SliderFill,
+    |     ^^^^
+
+
+error[E0609]: no field `solid` on type `AccentColors`
+   --> crates/ui-egui/src/content_controls.rs:188:45
+    |
+188 |             accent: cx.color(t.color.accent.solid),
+    |                                             ^^^^^ unknown field
+    |
+    = note: available fields are: `indicator`, `indicator_hover`, `indicator_pressed`, `fill`, `fill_hover` ... and 5 others
+
+
+error[E0609]: no field `strong` on type `AccentColors`
+   --> crates/ui-egui/src/content_controls.rs:190:45
+    |
+190 |             strong: cx.color(t.color.accent.strong),
+    |                                             ^^^^^^ unknown field
+    |
+    = note: available fields are: `indicator`, `indicator_hover`, `indicator_pressed`, `fill`, `fill_hover` ... and 5 others
+
+
+error[E0609]: no field `on_strong` on type `TextColors`
+   --> crates/ui-egui/src/content_controls.rs:191:46
+    |
+191 |             on_strong: cx.color(t.color.text.on_strong),
+    |                                              ^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `normal`, `muted`, `faint`, `disabled`, `on_accent_indicator` ... and 6 others
+
+
+error[E0609]: no field `solid` on type `AccentColors`
+   --> crates/ui-egui/src/dialogs/chrome.rs:156:74
+    |
+156 |         let stroke = Stroke::new(2.0, rgba_color(env.tokens.color.accent.solid));
+    |                                                                          ^^^^^ unknown field
+    |
+    = note: available fields are: `indicator`, `indicator_hover`, `indicator_pressed`, `fill`, `fill_hover` ... and 5 others
+
+
+error[E0615]: attempted to take value of method `chord` on type `craft::craft_keymap::Trigger`
+  --> crates/ui-egui/src/dialogs/customize_keyboard.rs:49:34
+   |
+49 |     let chord = &binding.trigger.chord;
+   |                                  ^^^^^ method, not a field
+   |
+help: use parentheses to call the method
+   |
+49 |     let chord = &binding.trigger.chord();
+   |                                       ++
+
+
+error[E0609]: no field `solid` on type `AccentColors`
+  --> crates/ui-egui/src/icons/glyphs.rs:87:82
+   |
+87 |         let accent = if disabled { color } else { rgba_color(tokens.color.accent.solid) };
+   |                                                                                  ^^^^^ unknown field
+   |
+   = note: available fields are: `indicator`, `indicator_hover`, `indicator_pressed`, `fill`, `fill_hover` ... and 5 others
+
+
+error[E0609]: no field `solid` on type `AccentColors`
+   --> crates/ui-egui/src/table_mouse.rs:415:44
+    |
+415 |             accent: cx.color(colors.accent.solid),
+    |                                            ^^^^^ unknown field
+    |
+    = note: available fields are: `indicator`, `indicator_hover`, `indicator_pressed`, `fill`, `fill_hover` ... and 5 others
+
+
+error[E0615]: attempted to take value of method `chord` on type `craft::craft_keymap::Trigger`
+   --> crates/ui-egui/src/app/command_board.rs:493:88
+    |
+493 |         let default = Binding::parse("Mod+Shift+V").ok().map(|binding| binding.trigger.chord);
+    |                                                                                        ^^^^^ method, not a field
+    |
+help: use parentheses to call the method
+    |
+493 |         let default = Binding::parse("Mod+Shift+V").ok().map(|binding| binding.trigger.chord());
+    |                                                                                             ++
+
+
+error[E0615]: attempted to take value of method `chord` on type `craft::craft_keymap::Trigger`
+   --> crates/ui-egui/src/app/command_board.rs:497:53
+    |
+497 |                 .any(|binding| Some(binding.trigger.chord.effective(platform)) == default)
+    |                                                     ^^^^^ method, not a field
+    |
+help: use parentheses to call the method
+    |
+497 |                 .any(|binding| Some(binding.trigger.chord().effective(platform)) == default)
+    |                                                          ++
+
+
+##### проверки
+error[E0063]: missing field `sampled` in initializer of `craft_metafile::Tile`
+    --> crates/render/src/tests.rs:2763:25
+     |
+2763 |     let tile = Arc::new(Tile { width: 1000, height: 1000, rgba: vec![0; 4_000_000], cell: [1.0, 1.0], origin: [0.0, 0.0] });
+     |                         ^^^^ missing `sampled`
+
+
+error[E0615]: attempted to take value of method `chord` on type `craft_keymap::Trigger`
+    --> crates/engine/src/cmd/edit.rs:1293:69
+     |
+1293 |         assert!(keymap.bindings(&copy_cmd).iter().any(|b| b.trigger.chord == chord));
+     |                                                                     ^^^^^ method, not a field
+     |
+help: use parentheses to call the method
+     |
+1293 |         assert!(keymap.bindings(&copy_cmd).iter().any(|b| b.trigger.chord() == chord));
+     |                                                                          ++
+
+
+error[E0615]: attempted to take value of method `chord` on type `craft_keymap::Trigger`
+   --> crates/engine/src/keymap.rs:205:48
+    |
+205 |         assert!(!bold.iter().any(|b| b.trigger.chord.effective(platform) == chord("Mod+B").effective(platform)), "{bold:?}");
+    |                                                ^^^^^ method, not a field
+    |
+help: use parentheses to call the method
+    |
+205 |         assert!(!bold.iter().any(|b| b.trigger.chord().effective(platform) == chord("Mod+B").effective(platform)), "{bold:?}");
+    |                                                     ++
+
+
+error[E0609]: no field `strong` on type `AccentColors`
+    --> crates/ui-egui/src/chrome/tests.rs:1020:68
+     |
+1020 |             let accent_strong = to_color32(env.tokens.color.accent.strong);
+     |                                                                    ^^^^^^ unknown field
+     |
+     = note: available fields are: `indicator`, `indicator_hover`, `indicator_pressed`, `fill`, `fill_hover` ... and 5 others
+
+
+error[E0609]: no field `on_strong` on type `TextColors`
+    --> crates/ui-egui/src/chrome/tests.rs:1021:62
+     |
+1021 |             let on_strong = to_color32(env.tokens.color.text.on_strong);
+     |                                                              ^^^^^^^^^ unknown field
+     |
+     = note: available fields are: `normal`, `muted`, `faint`, `disabled`, `on_accent_indicator` ... and 6 others
+
+
+error[E0609]: no field `on_strong` on type `TextColors`
+    --> crates/ui-egui/src/chrome/tests.rs:1111:58
+     |
+1111 |         let on_strong = to_color32(env.tokens.color.text.on_strong);
+     |                                                          ^^^^^^^^^ unknown field
+     |
+     = note: available fields are: `normal`, `muted`, `faint`, `disabled`, `on_accent_indicator` ... and 6 others
+
+
+error[E0609]: no field `solid` on type `AccentColors`
+    --> crates/ui-egui/src/chrome/tests.rs:1112:63
+     |
+1112 |         let accent_solid = to_color32(env.tokens.color.accent.solid);
+     |                                                               ^^^^^ unknown field
+     |
+     = note: available fields are: `indicator`, `indicator_hover`, `indicator_pressed`, `fill`, `fill_hover` ... and 5 others
+
+
+error[E0061]: this function takes 4 arguments but 3 arguments were supplied
+   --> crates/ui-egui/src/icons/glyphs.rs:451:22
+    |
+451 | ...kens = UiTokens::new(std::sync::Arc::new(craft::theme::resolve(theme, appearance, None).tokens), Contrast::Standard, Size::Compa...
+    |           ^^^^^^^^^^^^^                                                                             ------------------ argument #2 of type `craft::craft_theme::Mode` is missing
+    |
+note: associated function defined here
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/ui-contract/src/style/tokens.rs:82:12
+    |
+ 79 | impl UiTokens {
+...
+ 82 |     pub fn new(tokens: Arc<Tokens>, mode: Mode, contrast: Contrast, density: Size) -> Self {
+    |            ^^^
+help: provide the argument
+    |
+451 |         let tokens = UiTokens::new(std::sync::Arc::new(craft::theme::resolve(theme, appearance, None).tokens), /* Mode */, Contrast::Standard, Size::Compact);
+    |                                                                                                                +++++++++++
+
+
+error[E0609]: no field `solid` on type `AccentColors`
+   --> crates/ui-egui/src/icons/glyphs.rs:453:45
+    |
+453 |             (rgba_color(tokens.color.accent.solid), rgba_color(tokens.color.text.disabled), rgba_color(tokens.color.text.normal));
+    |                                             ^^^^^ unknown field
+    |
+    = note: available fields are: `indicator`, `indicator_hover`, `indicator_pressed`, `fill`, `fill_hover` ... and 5 others
+
+
+error[E0615]: attempted to take value of method `chord` on type `craft::craft_keymap::Trigger`
+    --> crates/ui-egui/src/keys/tests.rs:1695:93
+     |
+1695 |             for chord in keymap.bindings(&def.command).iter().map(|binding| binding.trigger.chord) {
+     |                                                                                             ^^^^^ method, not a field
+     |
+help: use parentheses to call the method
+     |
+1695 |             for chord in keymap.bindings(&def.command).iter().map(|binding| binding.trigger.chord()) {
+     |                                                                                                  ++
+
+
+error[E0609]: no field `strong` on type `AccentColors`
+    --> crates/ui-egui/src/tests/chrome.rs:1080:88
+     |
+1080 |     let accent = egui::Color32::from(craft::theme::Srgba::from(env.tokens.color.accent.strong));
+     |                                                                                        ^^^^^^ unknown field
+     |
+     = note: available fields are: `indicator`, `indicator_hover`, `indicator_pressed`, `fill`, `fill_hover` ... and 5 others
+
+
