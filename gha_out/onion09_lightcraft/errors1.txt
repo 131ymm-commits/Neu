@@ -1,0 +1,62 @@
+##### код
+error[E0308]: mismatched types
+   --> crates/ui-egui/src/panels/masking.rs:691:15
+    |
+691 |         .fill(false)
+    |          ---- ^^^^^ expected `SliderFill`, found `bool`
+    |          |
+    |          arguments to this method are incorrect
+    |
+note: method defined here
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/ui-widgets/src/form/slider_field.rs:212:5
+    |
+109 | #[derive(crate::contract::Component, crate::contract::Props)]
+...
+212 |     fill: SliderFill,
+    |     ^^^^
+
+
+error[E0599]: no variant, associated function, or constant named `AccentSolid` found for enum `ColorToken` in the current scope
+   --> crates/ui-egui/src/theme.rs:840:13
+    |
+840 |         (C::AccentSolid, t.accent),
+    |             ^^^^^^^^^^^ variant, associated function, or constant not found in `ColorToken`
+    |
+help: there is a variant with a similar name
+    |
+840 -         (C::AccentSolid, t.accent),
+840 +         (C::AccentSoft, t.accent),
+    |
+
+
+error[E0308]: mismatched types
+   --> crates/ui-egui/src/widgets/slider.rs:331:31
+    |
+331 |                         .fill(false)
+    |                          ---- ^^^^^ expected `SliderFill`, found `bool`
+    |                          |
+    |                          arguments to this method are incorrect
+    |
+note: method defined here
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/ui-widgets/src/form/slider_field.rs:212:5
+    |
+109 | #[derive(crate::contract::Component, crate::contract::Props)]
+...
+212 |     fill: SliderFill,
+    |     ^^^^
+
+
+##### проверки
+error[E0599]: no variant, associated function, or constant named `AccentSolid` found for enum `ColorToken` in the current scope
+    --> crates/ui-egui/src/theme.rs:1284:121
+     |
+1284 | ..., t.text), (ColorToken::AccentSolid, t.accent)] {
+     |                            ^^^^^^^^^^^ variant, associated function, or constant not found in `ColorToken`
+     |
+help: there is a variant with a similar name
+     |
+1284 -             for (token, color) in [(ColorToken::SurfacePanel, t.chrome), (ColorToken::TextNormal, t.text), (ColorToken::AccentSolid, t.accent)] {
+1284 +             for (token, color) in [(ColorToken::SurfacePanel, t.chrome), (ColorToken::TextNormal, t.text), (ColorToken::AccentSoft, t.accent)] {
+     |
+
+
