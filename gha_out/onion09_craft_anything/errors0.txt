@@ -1,0 +1,148 @@
+##### код
+error[E0599]: no method named `finish_screenshots` found for struct `egui_wgpu::winit::Painter` in the current scope
+   --> /root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs:876:42
+    |
+876 |         self.shared.borrow_mut().painter.finish_screenshots();
+    |                                          ^^^^^^^^^^^^^^^^^^ method not found in `egui_wgpu::winit::Painter`
+
+
+error[E0599]: no method named `wait_for_screenshots` found for struct `egui_wgpu::winit::Painter` in the current scope
+   --> /root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs:943:46
+    |
+943 |             self.shared.borrow_mut().painter.wait_for_screenshots();
+    |                                              ^^^^^^^^^^^^^^^^^^^^ method not found in `egui_wgpu::winit::Painter`
+
+
+error[E0599]: no method named `wait_for_screenshots` found for struct `egui_wgpu::winit::Painter` in the current scope
+   --> /root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs:986:42
+    |
+986 |         self.shared.borrow_mut().painter.wait_for_screenshots();
+    |                                          ^^^^^^^^^^^^^^^^^^^^ method not found in `egui_wgpu::winit::Painter`
+
+
+error[E0599]: no method named `set_viewport_transparent` found for mutable reference `&mut egui_wgpu::winit::Painter` in the current scope
+    --> /root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs:1141:25
+     |
+1141 |                 painter.set_viewport_transparent(
+     |                         ^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+help: there is a method `gc_viewports` with a similar name, but with different arguments
+    --> vendor/egui-wgpu/src/winit.rs:124:0
+
+
+error[E0599]: no method named `wait_for_screenshots` found for struct `egui_wgpu::winit::Painter` in the current scope
+    --> /root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs:1214:41
+     |
+1214 |             shared.borrow_mut().painter.wait_for_screenshots();
+     |                                         ^^^^^^^^^^^^^^^^^^^^ method not found in `egui_wgpu::winit::Painter`
+
+
+error[E0308]: mismatched types
+    --> /root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs:1336:21
+     |
+1330 |                 .paint_and_update_textures(
+     |                  ------------------------- arguments to this method are incorrect
+...
+1336 |                     &mut screenshot_callbacks,
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Vec<ScreenshotCallback>`, found `&mut Vec<ScreenshotCallback>`
+     |
+     = note:         expected struct `Vec<_>`
+             found mutable reference `&mut Vec<_>`
+note: method defined here
+    --> vendor/egui-wgpu/src/winit.rs:124:0
+help: consider removing the borrow
+     |
+1336 -                     &mut screenshot_callbacks,
+1336 +                     screenshot_callbacks,
+     |
+
+
+error[E0599]: no method named `unwrap_or_default` found for type `f32` in the current scope
+    --> /root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs:1339:18
+     |
+1329 |             let vsync_secs = painter
+1330 |                 .paint_and_update_textures(
+1331 |                     viewport_id,
+1332 |                     pixels_per_point,
+1333 |                     app.clear_color(&egui_ctx.global_style().visuals),
+1334 |                     &clipped_primitives,
+1335 |                     pending_delta,
+1336 |                     &mut screenshot_callbacks,
+1337 |                     window,
+1338 |                 )
+1339 |                 .unwrap_or_default();
+     |                  ^^^^^^^^^^^^^^^^^ method not found in `f32`
+
+
+error[E0599]: no method named `wait_for_screenshots` found for mutable reference `&mut egui_wgpu::winit::Painter` in the current scope
+    --> /root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs:1410:17
+     |
+1410 |         painter.wait_for_screenshots();
+     |                 ^^^^^^^^^^^^^^^^^^^^ method not found in `&mut egui_wgpu::winit::Painter`
+
+
+error[E0599]: no method named `set_viewport_transparent` found for mutable reference `&mut egui_wgpu::winit::Painter` in the current scope
+    --> /root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs:1853:25
+     |
+1853 |                 painter.set_viewport_transparent(viewport_id, self.transparent());
+     |                         ^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+help: there is a method `gc_viewports` with a similar name, but with different arguments
+    --> vendor/egui-wgpu/src/winit.rs:124:0
+
+
+error[E0599]: no method named `remove_surface` found for mutable reference `&mut egui_wgpu::winit::Painter` in the current scope
+    --> /root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs:1983:17
+     |
+1983 |         painter.remove_surface(id);
+     |                 ^^^^^^^^^^^^^^ method not found in `&mut egui_wgpu::winit::Painter`
+
+
+error[E0599]: no method named `has_surface` found for mutable reference `&mut egui_wgpu::winit::Painter` in the current scope
+    --> /root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs:2155:21
+     |
+2155 |         if !painter.has_surface(ids.this) {
+     |                     ^^^^^^^^^^^ method not found in `&mut egui_wgpu::winit::Painter`
+
+
+error[E0599]: no method named `set_viewport_transparent` found for mutable reference `&mut egui_wgpu::winit::Painter` in the current scope
+    --> /root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs:2158:17
+     |
+2158 |         painter.set_viewport_transparent(
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+help: there is a method `gc_viewports` with a similar name, but with different arguments
+    --> vendor/egui-wgpu/src/winit.rs:124:0
+
+
+error[E0308]: mismatched types
+    --> /root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs:2203:13
+     |
+2197 |         let presented = painter.paint_and_update_textures(
+     |                                 ------------------------- arguments to this method are incorrect
+...
+2203 |             &mut screenshot_callbacks,
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Vec<ScreenshotCallback>`, found `&mut Vec<ScreenshotCallback>`
+     |
+     = note:         expected struct `Vec<_>`
+             found mutable reference `&mut Vec<_>`
+note: method defined here
+    --> vendor/egui-wgpu/src/winit.rs:124:0
+help: consider removing the borrow
+     |
+2203 -             &mut screenshot_callbacks,
+2203 +             screenshot_callbacks,
+     |
+
+
+error[E0599]: `f32` is not an iterator
+    --> /root/.cargo/git/checkouts/egui-057e9a0485eda407/3825167/crates/eframe/src/native/wgpu_integration.rs:2207:41
+     |
+2207 |         viewport.last_paint = presented.filter(|_| !hidden).map(|_| painting);
+     |                                         ^^^^^^ `f32` is not an iterator
+     |
+     = note: the following trait bounds were not satisfied:
+             `f32: Iterator`
+             which is required by `&mut f32: Iterator`
+
+

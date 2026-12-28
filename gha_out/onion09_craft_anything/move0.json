@@ -1,0 +1,70 @@
+{
+ "клон": "craft-anything",
+ "снимок": "1ef349279e543643774c152f500fd3d8a205f2ba",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "craft-libs": [
+   "763a806e44bc"
+  ],
+  "egui": [
+   "399fc6e0ea65"
+  ],
+  "vectorcraft": [
+   "6b3a6b8788eb"
+  ],
+  "winit": [
+   "3fd7ae64762f"
+  ]
+ },
+ "записано без rev": [
+  "# `eframe` and `egui_kittest` above resolve `egui-wgpu` from `storytold/egui.git`; override it",
+  "[patch.\"https://github.com/storytold/egui.git\"]",
+  "repository = \"https://github.com/storytold/craft-anything\""
+ ],
+ "ставит себе": [],
+ "своя ревизия": "763a806e44bc",
+ "минут всего": 5.4,
+ "цена": null,
+ "запрещённое": [],
+ "код": {
+  "код": 101,
+  "минут": 4.7,
+  "ошибок": 14,
+  "в библиотеке": 14,
+  "пакеты с ошибкой": [
+   "eframe"
+  ],
+  "иначе": [],
+  "подмен добавлено": [
+   "hayro",
+   "hayro-cmap",
+   "hayro-interpret",
+   "hayro-jbig2",
+   "hayro-postscript",
+   "hayro-syntax",
+   "krilla",
+   "kurbo",
+   "linesweeper",
+   "simplecss",
+   "skrifa",
+   "usvg",
+   "vello_common",
+   "vello_cpu"
+  ],
+  "подмен убрано": [],
+  "поднять пакетов": 25,
+  "поднялось": 25,
+  "ревизий craft-libs в сборке": 1
+ },
+ "проверки": {
+  "код": 101,
+  "минут": 0.5,
+  "ошибок": 14,
+  "в библиотеке": 14,
+  "пакеты с ошибкой": [
+   "eframe"
+  ],
+  "иначе": []
+ },
+ "ошибок только в проверках": 0
+}
