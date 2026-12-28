@@ -288,23 +288,23 @@
   "lightcraft": {
    "agents::tests::the_link_follows_the_switch_and_hands_requests_to_the_app": [
     "фон",
-    "agents"
+    null
    ],
    "dialogs::export::settings_group_checklist_flow_tests::settings_groups_paste_natural_tab_space_enter_shift_tab_and_escape_are_draft_only": [
     "клавиатура",
-    "enter"
+    null
    ],
    "tests::scope_places::a_floating_panel_dragged_by_its_title_row_onto_the_histogram_comes_back": [
     null,
-    null
+    "floating"
    ],
    "tests::scope_places::a_window_of_both_scopes_comes_back_with_the_one_in_front_still_in_front_and_one_toast": [
     null,
-    null
+    "floating"
    ],
    "widgets::numeric_entry_tests::a_long_click_keeps_the_field_open": [
     null,
-    null
+    "click"
    ]
   }
  },
