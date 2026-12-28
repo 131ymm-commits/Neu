@@ -1,0 +1,322 @@
+diff --git a/crates/ui-egui/src/control.rs b/crates/ui-egui/src/control.rs
+index 5cc3cbe..8a8c509 100644
+--- a/crates/ui-egui/src/control.rs
++++ b/crates/ui-egui/src/control.rs
+@@ -1231,7 +1231,7 @@ mod tests {
+             eframe::App::raw_input_hook(app, &ctx, &mut egui::RawInput::default());
+             let mut seen = None;
+             ctx.run_ui(egui::RawInput::default(), |ui| {
+-                seen = Some(craft_ui::runtime::env::Env::of(ui).tokens.tokens().color(craft_theme::ColorToken::AccentSolid));
++                seen = Some(craft_ui::runtime::env::Env::of(ui).tokens.tokens().color(craft_theme::ColorToken::AccentIndicator));
+             })
+             .textures_delta
+             .clear();
+diff --git a/crates/ui-egui/src/data_colors.rs b/crates/ui-egui/src/data_colors.rs
+index ffd2769..f88ebab 100644
+--- a/crates/ui-egui/src/data_colors.rs
++++ b/crates/ui-egui/src/data_colors.rs
+@@ -48,7 +48,7 @@ impl ViewportInk {
+             selection: Rgba::rgb(0xff, 0x9a, 0x2e),
+             light: Rgba::rgb(0xff, 0xff, 0xff),
+             grid: Rgba([0xa0, 0xa0, 0xa0, 96]),
+-            accent: tokens.color.accent.solid,
++            accent: tokens.color.accent.indicator,
+             frame: Rgba::rgb(0x00, 0x00, 0x00),
+             pasteboard: Rgba::rgb(0x20, 0x20, 0x20),
+         }
+@@ -79,7 +79,7 @@ mod tests {
+         let mut keys = Vec::new();
+         for (pair, mode) in crate::appearance::brightness_choices() {
+             let mut ui_state = crate::UiState::default();
+-            ui_state.prefs.appearance = craft_theme::AppChoice::new(Some(pair.clone()), Some(mode), None);
++            ui_state.prefs.appearance = crate::state::AppChoice::new(Some(pair.clone()), Some(mode), None);
+             let mut app = crate::MaterialCraftApp::headless(materialcraft_engine::sample_session(), ui_state);
+             eframe::App::raw_input_hook(&mut app, &ctx, &mut egui::RawInput::default());
+ 
+diff --git a/crates/ui-egui/src/explorer.rs b/crates/ui-egui/src/explorer.rs
+index 156bd40..63adf7c 100644
+--- a/crates/ui-egui/src/explorer.rs
++++ b/crates/ui-egui/src/explorer.rs
+@@ -279,7 +279,7 @@ pub(crate) fn route_row_keys(app: &mut MaterialCraftApp, ctx: &egui::Context, ra
+                 && keys
+                     .iter()
+                     .filter_map(|key| craft_keymap::Binding::parse(key).ok())
+-                    .any(|binding| craft_keymap::egui::matches(&binding.trigger.chord, *key, modifiers, platform))
++                    .any(|binding| binding.trigger.chord().is_some_and(|chord| craft_keymap::egui::matches(&chord, *key, modifiers, platform)))
+             {
+                 if !repeat {
+                     crate::commands::run(app, ctx, &craft_keymap::CommandRef::new(id));
+diff --git a/crates/ui-egui/src/explorer/context_menu.rs b/crates/ui-egui/src/explorer/context_menu.rs
+index ad9a62a..9098cd8 100644
+--- a/crates/ui-egui/src/explorer/context_menu.rs
++++ b/crates/ui-egui/src/explorer/context_menu.rs
+@@ -107,7 +107,7 @@ fn node(map: Option<&craft_keymap::Keymap>, target: &ExplorerTarget, row: &Row,
+         _ => None,
+     };
+     let chord = match (map, shortcut) {
+-        (Some(map), Some(id)) => map.bindings(&CommandRef::new(id)).first().map(|binding| binding.trigger.chord),
++        (Some(map), Some(id)) => map.bindings(&CommandRef::new(id)).first().and_then(|binding| binding.trigger.chord()),
+         _ => row.shortcut.and_then(menus::parse_shortcut),
+     };
+     if let Some(chord) = chord {
+diff --git a/crates/ui-egui/src/graph/graph_header_segment.rs b/crates/ui-egui/src/graph/graph_header_segment.rs
+index 492529b..829f844 100644
+--- a/crates/ui-egui/src/graph/graph_header_segment.rs
++++ b/crates/ui-egui/src/graph/graph_header_segment.rs
+@@ -57,7 +57,7 @@ impl GraphHeaderSegment {
+         let tone = match owner {
+             Some(node) => NodePalette::from_style(cx).tone(node),
+             None if self.graph.get(session).is_ok_and(|graph| graph.function.is_some()) => Rgba::WHITE,
+-            None => cx.tokens.color.line.outline,
++            None => cx.tokens.color.line.button_edge,
+         };
+         stroke(cx.tokens.stroke.medium, contrast(tone), egui::StrokeKind::Inside)
+     }
+diff --git a/crates/ui-egui/src/levels_editor.rs b/crates/ui-egui/src/levels_editor.rs
+index cb1060a..ae28c66 100644
+--- a/crates/ui-egui/src/levels_editor.rs
++++ b/crates/ui-egui/src/levels_editor.rs
+@@ -1,6 +1,6 @@
+ use craft_behavior::value::{EditEvent, EditEvents, Mixed};
+-use craft_imaging::ui::adjust::{Levels, LevelsEditor, LevelsPart};
+-use craft_imaging::ui::histogram::{ChannelColor, HistogramData};
++use craft_imaging::ui::adjust::{Levels, LevelsEditor, LevelsFields, LevelsPart};
++use craft_imaging::ui::histogram::{ChannelColor, DataChannel, HistogramData};
+ use craft_ui::contract::{Bind, Show as _};
+ use craft_ui::display::{Shade, Text};
+ use egui::Ui;
+@@ -98,10 +98,10 @@ fn input_histogram(app: &mut MaterialCraftApp, ui: &Ui, node: NodeId, channel: H
+     }
+ 
+     let ink = match channel {
+-        HistogramChannel::Red => ChannelColor::Red,
+-        HistogramChannel::Green => ChannelColor::Green,
+-        HistogramChannel::Blue => ChannelColor::Blue,
+-        _ => ChannelColor::Neutral,
++        HistogramChannel::Red => ChannelColor::Channel(DataChannel::Red),
++        HistogramChannel::Green => ChannelColor::Channel(DataChannel::Green),
++        HistogramChannel::Blue => ChannelColor::Channel(DataChannel::Blue),
++        _ => ChannelColor::Channel(DataChannel::Luma),
+     };
+     let host = |image: &Image| {
+         let bins = crate::view2d::channel_bins(image, channel);
+@@ -180,7 +180,7 @@ pub fn show(app: &mut MaterialCraftApp, ui: &mut Ui, n: &Node) {
+         // Four steps of 0.001 keep the input ends 0.004 apart
+         .min_gap(4.0)
+         .gamma_range(gamma_of(MID_RANGE.1)..=gamma_of(MID_RANGE.0))
+-        .fields(false)
++        .fields(LevelsFields::Never)
+         .transfer();
+ 
+     // Handles of parameters driven by an input or a function are left alone
+diff --git a/crates/ui-egui/src/material_craft_app.rs b/crates/ui-egui/src/material_craft_app.rs
+index e12f08b..2e6d078 100644
+--- a/crates/ui-egui/src/material_craft_app.rs
++++ b/crates/ui-egui/src/material_craft_app.rs
+@@ -316,7 +316,7 @@ impl MaterialCraftApp {
+     /// translation catalog in the current language.
+     fn host_builder() -> craft_host::HostBuilder {
+         craft_host::Host::builder(craft_host::AppInfo { id: "materialcraft", name: "MaterialCraft", version: materialcraft_engine::VERSION })
+-            .icon_png(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.materialcraft.png"))
++            .app_icon(craft_host::AppIconSource::new(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.materialcraft.png")))
+             .i18n(i18n::host_i18n())
+             .lang(i18n::lang())
+     }
+diff --git a/crates/ui-egui/src/material_craft_app.test.rs b/crates/ui-egui/src/material_craft_app.test.rs
+index 33968f5..dcdaf3e 100644
+--- a/crates/ui-egui/src/material_craft_app.test.rs
++++ b/crates/ui-egui/src/material_craft_app.test.rs
+@@ -24,7 +24,7 @@ mod lib_tests {
+ 
+             assert!(!app.controls_for(other).levels_values);
+             app.controls_for(other).metadata_keys = (0..512).collect();
+-            let data = Arc::new(craft_imaging::ui::histogram::HistogramData::tone(&[0_u32; 256], craft_imaging::ui::histogram::ChannelColor::Neutral));
++            let data = Arc::new(craft_imaging::ui::histogram::HistogramData::tone(&[0_u32; 256], craft_imaging::ui::histogram::ChannelColor::default()));
+             let histogram = Arc::downgrade(&data);
+             app.levels_histograms.insert((index, 0, materialcraft_engine::HistogramChannel::Red), data);
+ 
+diff --git a/crates/ui-egui/src/preference/general_page.rs b/crates/ui-egui/src/preference/general_page.rs
+index cd9f50c..28c6c15 100644
+--- a/crates/ui-egui/src/preference/general_page.rs
++++ b/crates/ui-egui/src/preference/general_page.rs
+@@ -1,6 +1,6 @@
+ //! Preferences ▸ General: recent packages, history, language, appearance, views, autosave and previews
+ 
+-use craft_theme::{AppChoice, ModeChoice, ThemePair};
++use craft_theme::{ModeChoice, ThemePair};
+ use craft_ui::contract::Entry;
+ use craft_ui::patterns::preferences::{GroupSpec, PageSpec, PrefValue, RowKind, RowSpec};
+ use egui::Ui;
+@@ -8,7 +8,7 @@ use egui::Ui;
+ use super::preferences_page::{GENERAL, GENERAL_TITLE};
+ use super::{Texts, slider, whole};
+ use crate::i18n::tr;
+-use crate::state::Prefs;
++use crate::state::{AppChoice, Prefs};
+ use crate::theme::Accent;
+ 
+ const RECENT: &str = "general.recent";
+diff --git a/crates/ui-egui/src/preference/shortcuts_page.rs b/crates/ui-egui/src/preference/shortcuts_page.rs
+index 711cdef..9cc39d1 100644
+--- a/crates/ui-egui/src/preference/shortcuts_page.rs
++++ b/crates/ui-egui/src/preference/shortcuts_page.rs
+@@ -42,8 +42,10 @@ const CLEAR_GLYPH: &str = "rotate_ccw";
+ // Some font stacks lack Mac key symbols. Keep the keymap's names and press count in that case
+ fn shortcut_label(ctx: &egui::Context, platform: Platform, trigger: &Trigger) -> String {
+     let text = trigger.display(platform);
+-    if platform.is_mac() && !text.is_ascii() && !ctx.fonts_mut(|fonts| fonts.has_glyphs(&egui::FontId::default(), &text)) {
+-        return text.replace(&trigger.chord.display(platform), &trigger.chord.spoken(platform));
++    if let Some(chord) = trigger.chord()
++        && platform.is_mac()
++        && !text.is_ascii() && !ctx.fonts_mut(|fonts| fonts.has_glyphs(&egui::FontId::default(), &text)) {
++        return text.replace(&chord.display(platform), &chord.spoken(platform));
+     }
+ 
+     text
+@@ -416,7 +418,7 @@ fn take_chord(app: &mut MaterialCraftApp, ctx: &egui::Context, command: &Command
+         keys = keymap.default_bindings(command);
+         pointers.clear();
+     } else if let Some(key) = chord {
+-        if !keys.iter().any(|binding| binding.trigger.chord == key) {
++        if !keys.iter().any(|binding| binding.trigger.chord() == Some(key)) {
+             keys.insert(slot.min(keys.len()), Binding::new(key));
+         }
+     } else if let Edit::Pointer(input) = edit
+@@ -428,7 +430,7 @@ fn take_chord(app: &mut MaterialCraftApp, ctx: &egui::Context, command: &Command
+     // A global or shared graph binding would hide a node key on at least one canvas
+     if !node && keymap.bindable(command).is_some_and(|def| def.scope.is_app() || def.scope.as_str() == GRAPH_SCOPE.name()) {
+         for key in &keys {
+-            if let Some(holder) = keymap.holders(&key.trigger.chord).into_iter().find(|holder| creation(&holder.id).is_some()) {
++            if let Some(holder) = key.trigger.chord().into_iter().flat_map(|chord| keymap.holders(&chord)).find(|holder| creation(&holder.id).is_some()) {
+                 taken(app, &keymap, &holder, shortcut_label(ctx, keymap.platform(), &key.trigger));
+                 return false;
+             }
+diff --git a/crates/ui-egui/src/settings.rs b/crates/ui-egui/src/settings.rs
+index b1d8877..37804c4 100644
+--- a/crates/ui-egui/src/settings.rs
++++ b/crates/ui-egui/src/settings.rs
+@@ -98,7 +98,7 @@ pub(crate) fn apply_brightness(ui: &mut UiState, level: serde_json::Value) {
+ 
+ fn apply_level(ui: &mut UiState, level: Brightness) {
+     if let Some((theme, mode)) = crate::appearance::brightness_choices().get(level.index()).cloned() {
+-        ui.prefs.appearance = craft_theme::AppChoice::new(Some(theme), Some(mode), ui.prefs.appearance.size);
++        ui.prefs.appearance = crate::state::AppChoice::new(Some(theme), Some(mode), ui.prefs.appearance.size);
+     }
+ }
+ 
+diff --git a/crates/ui-egui/src/state/mod.rs b/crates/ui-egui/src/state/mod.rs
+index 349caf3..7158965 100644
+--- a/crates/ui-egui/src/state/mod.rs
++++ b/crates/ui-egui/src/state/mod.rs
+@@ -1,5 +1,5 @@
+ mod prefs;
+-pub use prefs::Prefs;
++pub use prefs::{AppChoice, Prefs};
+ mod library_icons;
+ pub use library_icons::LibraryIcons;
+ mod windows;
+diff --git a/crates/ui-egui/src/state/prefs.rs b/crates/ui-egui/src/state/prefs.rs
+index 60c4b90..a79f54d 100644
+--- a/crates/ui-egui/src/state/prefs.rs
++++ b/crates/ui-egui/src/state/prefs.rs
+@@ -4,6 +4,23 @@ use materialcraft_engine::{CameraPrefs, CookResources, HistoryPrefs, LibraryCach
+ 
+ use super::LibraryIcons;
+ 
++/// The app's own theme, mode and size; what it leaves `None` follows the app's defaults.
++#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
++pub struct AppChoice {
++    pub theme: Option<craft_theme::ThemePair>,
++    pub mode: Option<craft_theme::ModeChoice>,
++    pub size: Option<craft_theme::Size>,
++    /// Nothing in the app sets it; it keeps the saved form as it was.
++    #[serde(default)]
++    pub set: Option<craft_theme::ComponentSet>,
++}
++
++impl AppChoice {
++    pub const fn new(theme: Option<craft_theme::ThemePair>, mode: Option<craft_theme::ModeChoice>, size: Option<craft_theme::Size>) -> Self {
++        Self { theme, mode, size, set: None }
++    }
++}
++
+ /// Preferences (Edit ▸ Preferences)
+ #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+ #[serde(default, rename_all = "camelCase")]
+@@ -70,7 +87,7 @@ pub struct Prefs {
+     pub display_timings: bool,
+     /// The app's own theme, mode and size choice over the app's defaults (`appearance::root_env`). A file without it
+     /// loads the fresh-install choice, which follows the defaults; the old `brightness` value is the migration's.
+-    pub appearance: craft_theme::AppChoice,
++    pub appearance: AppChoice,
+     /// The accent laid over the theme (`appearance::root_env`), under the key production's files used.
+     pub accent: crate::theme::Accent,
+ }
+@@ -125,7 +142,7 @@ impl Default for Prefs {
+             display_connector_names: true,
+             display_node_format: true,
+             display_timings: false,
+-            appearance: craft_theme::AppChoice::new(None, None, None),
++            appearance: AppChoice::new(None, None, None),
+             accent: crate::theme::Accent::default(),
+         }
+     }
+@@ -151,7 +168,7 @@ mod tests {
+         assert_eq!(old.appearance, Prefs::default().appearance);
+ 
+         let (theme, mode) = crate::appearance::brightness_choices()[3].clone();
+-        let appearance = craft_theme::AppChoice::new(Some(theme), Some(mode), Some(craft_theme::Size::Comfortable));
++        let appearance = AppChoice::new(Some(theme), Some(mode), Some(craft_theme::Size::Comfortable));
+         assert_ne!(appearance, old.appearance);
+         let p = Prefs {
+             camera: CameraPrefs { pan_limit: 8.0, pan_speed: 0.5 },
+diff --git a/crates/ui-egui/src/view2d/histogram_panel.rs b/crates/ui-egui/src/view2d/histogram_panel.rs
+index 493c093..7a0f92b 100644
+--- a/crates/ui-egui/src/view2d/histogram_panel.rs
++++ b/crates/ui-egui/src/view2d/histogram_panel.rs
+@@ -1,7 +1,7 @@
+ //! The Histogram panel: the plot with its selectable range, and what the image and the selection hold
+ 
+ use craft_behavior::ColumnWidth;
+-use craft_imaging::ui::histogram::{ChannelColor, Histogram as Plot, HistogramData, HistogramScale, LevelRange, PlotHeight};
++use craft_imaging::ui::histogram::{ChannelColor, DataChannel, Histogram as Plot, HistogramData, HistogramScale, LevelRange, PlotHeight};
+ use craft_ui::buttons::ToggleButton;
+ use craft_ui::contract::{Bind, Entry, Props as _, Show as _, ShowContainer as _};
+ use craft_ui::display::{Shade, Text};
+@@ -34,9 +34,9 @@ pub(super) fn show(app: &mut MaterialCraftApp, ui: &mut Ui, shown: &Shown, weigh
+     let selection = app.session.view2d.histogram_selection;
+ 
+     let data = match &histogram.series[..] {
+-        [one] => HistogramData::tone(&one[..], ChannelColor::Neutral),
++        [one] => HistogramData::tone(&one[..], ChannelColor::Channel(DataChannel::Luma)),
+         [red, green, blue] => HistogramData::rgb([&red[..], &green[..], &blue[..]]),
+-        _ => HistogramData::tone(&[0_u32; 0][..], ChannelColor::Neutral),
++        _ => HistogramData::tone(&[0_u32; 0][..], ChannelColor::Channel(DataChannel::Luma)),
+     };
+     let data = if sqrt { data.scale(HistogramScale::Sqrt) } else { data };
+ 
+diff --git a/crates/ui-egui/src/view3d/display_bar.rs b/crates/ui-egui/src/view3d/display_bar.rs
+index 41b8c32..ae828ee 100644
+--- a/crates/ui-egui/src/view3d/display_bar.rs
++++ b/crates/ui-egui/src/view3d/display_bar.rs
+@@ -114,6 +114,6 @@ fn render_progress(ui: &mut Ui, height: f32, fraction: Option<f32>) {
+     ui.painter().rect_filled(rect, 0.0, rgba_color(colors.surface.control));
+     if let Some(done) = fraction {
+         let filled = Rect::from_min_size(rect.min, vec2(rect.width() * done, rect.height()));
+-        ui.painter().rect_filled(filled, 0.0, rgba_color(colors.accent.solid));
++        ui.painter().rect_filled(filled, 0.0, rgba_color(colors.accent.indicator));
+     }
+ }
+diff --git a/crates/ui-egui/tests/it/view2d.rs b/crates/ui-egui/tests/it/view2d.rs
+index 1e7717a..d9b94c6 100644
+--- a/crates/ui-egui/tests/it/view2d.rs
++++ b/crates/ui-egui/tests/it/view2d.rs
+@@ -484,7 +484,7 @@ fn view2d_panel() {
+         let mut app = app(true);
+         if name == "dark" {
+             let pro = craft_theme::ThemePair::same(craft_theme::ThemeId::parse("craft.pro").unwrap());
+-            app.ui.prefs.appearance = craft_theme::AppChoice::new(Some(pro), Some(craft_theme::ModeChoice::Dark), None);
++            app.ui.prefs.appearance = materialcraft_ui_egui::state::AppChoice::new(Some(pro), Some(craft_theme::ModeChoice::Dark), None);
+         }
+ 
+         let mut harness = Harness::builder().with_size(vec2(1500.0, 1100.0)).wgpu().build_eframe(|cc| {

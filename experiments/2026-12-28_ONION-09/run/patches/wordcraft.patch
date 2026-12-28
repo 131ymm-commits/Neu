@@ -1,0 +1,291 @@
+diff --git a/crates/engine/src/cmd/edit.rs b/crates/engine/src/cmd/edit.rs
+index 3b68db4..2285530 100644
+--- a/crates/engine/src/cmd/edit.rs
++++ b/crates/engine/src/cmd/edit.rs
+@@ -1290,7 +1290,7 @@ mod shortcut_tests {
+         let chord = Chord::parse("Mod+Alt+Shift+C").unwrap();
+         let binding = Binding::parse("Mod+Alt+Shift+C").unwrap();
+ 
+-        assert!(keymap.bindings(&copy_cmd).iter().any(|b| b.trigger.chord == chord));
++        assert!(keymap.bindings(&copy_cmd).iter().any(|b| b.trigger.chord() == Some(chord)));
+         assert!(keymap.remove(&copy_cmd, &binding));
+         assert_eq!(keymap.holder(&chord), None);
+ 
+diff --git a/crates/engine/src/keymap.rs b/crates/engine/src/keymap.rs
+index 38a2f91..92ef927 100644
+--- a/crates/engine/src/keymap.rs
++++ b/crates/engine/src/keymap.rs
+@@ -202,7 +202,7 @@ mod tests {
+         assert_eq!(id("Mod+U"), None, "the removed built-in key runs nothing");
+         let platform = keymap.platform();
+         let bold = keymap.bindings(&CommandRef::new("format.bold"));
+-        assert!(!bold.iter().any(|b| b.trigger.chord.effective(platform) == chord("Mod+B").effective(platform)), "{bold:?}");
++        assert!(!bold.iter().any(|b| b.trigger.chord().is_some_and(|c| c.effective(platform) == chord("Mod+B").effective(platform))), "{bold:?}");
+         assert!(keymap.problems().is_empty(), "{:?}", keymap.problems());
+ 
+         // An assignment of a command's own built-in key changes nothing.
+diff --git a/crates/render/src/tests.rs b/crates/render/src/tests.rs
+index 9fa50cd..a8b76b7 100644
+--- a/crates/render/src/tests.rs
++++ b/crates/render/src/tests.rs
+@@ -2760,7 +2760,7 @@ fn geometry_bytes_counts_pattern_tiles_and_clips_once() {
+     let segs = |n: usize| vec![Seg::Line(0.0, 0.0); n];
+     let pic = |items: Vec<Item>| Picture { width: 10.0, height: 10.0, items, ..Default::default() };
+     let base = crate::media::geometry_bytes(&pic(vec![]));
+-    let tile = Arc::new(Tile { width: 1000, height: 1000, rgba: vec![0; 4_000_000], cell: [1.0, 1.0], origin: [0.0, 0.0] });
++    let tile = Arc::new(Tile { width: 1000, height: 1000, rgba: vec![0; 4_000_000], cell: [1.0, 1.0], origin: [0.0, 0.0], sampled: false });
+     let pattern = |tile: &Arc<Tile>| Item::Pattern { segs: segs(1000), even_odd: false, tile: tile.clone(), region: None, clips: vec![] };
+     let one = crate::media::geometry_bytes(&pic(vec![pattern(&tile)]));
+     assert!(one - base >= 4_000_000 + 1000 * std::mem::size_of::<Seg>(), "{} bytes", one - base);
+diff --git a/crates/ui-egui/src/app/command_board.rs b/crates/ui-egui/src/app/command_board.rs
+index dac6614..bd1ac32 100644
+--- a/crates/ui-egui/src/app/command_board.rs
++++ b/crates/ui-egui/src/app/command_board.rs
+@@ -490,11 +490,11 @@ impl WordApp {
+         };
+         let eff = fired_mods.effective(platform);
+         let mod_shift = eff.cmd && eff.shift && !eff.alt && !eff.ctrl;
+-        let default = Binding::parse("Mod+Shift+V").ok().map(|binding| binding.trigger.chord);
++        let default = Binding::parse("Mod+Shift+V").ok().and_then(|binding| binding.trigger.chord());
+         let chord = mod_shift
+             && craft::ui::runtime::commands::bindings(ctx, &CommandRef::new("edit.pasteFormat"))
+                 .iter()
+-                .any(|binding| Some(binding.trigger.chord.effective(platform)) == default)
++                .any(|binding| binding.trigger.chord().is_some_and(|chord| Some(chord.effective(platform)) == default))
+             && std::mem::take(&mut self.canvas.mod_shift_v_pressed);
+         if formatting && chord && self.canvas.paste_event_follows_chord && !std::mem::take(&mut self.canvas.paste_event_consumed_same_frame) {
+             self.canvas.ignore_next_paste = true;
+diff --git a/crates/ui-egui/src/backstage.rs b/crates/ui-egui/src/backstage.rs
+index 8118fe0..fa8afac 100644
+--- a/crates/ui-egui/src/backstage.rs
++++ b/crates/ui-egui/src/backstage.rs
+@@ -248,7 +248,7 @@ fn page_body(ui: &mut Ui, app: &mut WordApp, page: &str) {
+ // SideMenu would paint a hover band across the whole target, beyond the arrow's outline.
+ const BACK: CustomVariant = CustomVariant::new::<IconButtonStyleKey>("wordcraft.file-back", |tokens: &Tokens| {
+     let clear = Rgba::TRANSPARENT;
+-    let ink = tokens.color.text.on_strong;
++    let ink = tokens.color.text.on_accent_fill;
+     VariantLook::new(States::new(clear, clear, clear, clear), States::new(ink, ink, ink, ink.with_alpha(110))).radius(RadiusStep::Full)
+ });
+ 
+@@ -284,7 +284,7 @@ fn back_button(ui: &mut Ui) {
+     let back = IconButton::command(IconSpec::glyph(&BackArrow), BackstagePageCommand::Back).variant(Variant::Custom(BACK)).show_at(ui, hit);
+     if back.enabled() && back.hovered() {
+         // The side menu's 10% hover and 18% press layers, confined to the inside of the ring.
+-        let ink = env.tokens.color.text.on_strong.with_alpha(if back.held { 46 } else { 26 });
++        let ink = env.tokens.color.text.on_accent_fill.with_alpha(if back.held { 46 } else { 26 });
+         ui.painter().circle_filled(hit.center(), icon * 0.72, rgba_color(ink));
+     }
+ }
+diff --git a/crates/ui-egui/src/canvas/balloons.rs b/crates/ui-egui/src/canvas/balloons.rs
+index 927acc5..81643eb 100644
+--- a/crates/ui-egui/src/canvas/balloons.rs
++++ b/crates/ui-egui/src/canvas/balloons.rs
+@@ -59,7 +59,7 @@ pub(crate) fn balloons(app: &mut WordApp, ui: &mut Ui, out: &craft::pages::ui::P
+     // First author takes the app's accent blue, followed by the theme's categorical data colours.
+     let color_tokens = &Env::of(ui).tokens.color;
+     let rgb = |c: craft::theme::Rgba| Color32::from_rgb(c.0[0], c.0[1], c.0[2]);
+-    let mut palette: Vec<Color32> = vec![rgb(color_tokens.accent.solid)];
++    let mut palette: Vec<Color32> = vec![rgb(color_tokens.accent.indicator)];
+     palette.extend(color_tokens.data.series.iter().copied().map(rgb));
+     let BalloonItems { cards } = collect_items(app, layout, only_shown, shown, &palette);
+     let items: Vec<BalloonItem<'_>> = cards
+diff --git a/crates/ui-egui/src/canvas/comment_mark.rs b/crates/ui-egui/src/canvas/comment_mark.rs
+index 37e3336..f7d6da6 100644
+--- a/crates/ui-egui/src/canvas/comment_mark.rs
++++ b/crates/ui-egui/src/canvas/comment_mark.rs
+@@ -139,7 +139,7 @@ impl Component for CommentMark<'_> {
+     type Output = Response;
+ 
+     fn style(cx: &StyleCx<'_>, _: CommentMarkStyleKey) -> CommentMarkStyle {
+-        CommentMarkStyle { metrics: Metrics::new(), outline: cx.color(cx.tokens.color.accent.solid) }
++        CommentMarkStyle { metrics: Metrics::new(), outline: cx.color(cx.tokens.color.accent.indicator) }
+     }
+ 
+     fn measure(&mut self, _: &MeasureCx<'_, Self>) -> egui::Vec2 {
+diff --git a/crates/ui-egui/src/canvas/equation_frame.rs b/crates/ui-egui/src/canvas/equation_frame.rs
+index f18ddae..0c810d8 100644
+--- a/crates/ui-egui/src/canvas/equation_frame.rs
++++ b/crates/ui-egui/src/canvas/equation_frame.rs
+@@ -121,7 +121,7 @@ impl Component for EquationFrameControl<'_> {
+             chevron: t.size.handle.sm,
+             dot: t.stroke.medium,
+             line: cx.color(t.color.overlay.line),
+-            accent: cx.color(t.color.accent.solid),
++            accent: cx.color(t.color.accent.indicator),
+             soft: cx.color(t.color.accent.soft),
+             shade: cx.color(t.color.state.text_selection),
+             handle_fill: cx.color(t.color.overlay.handle_fill),
+diff --git a/crates/ui-egui/src/canvas/hf_boundary.rs b/crates/ui-egui/src/canvas/hf_boundary.rs
+index ec53a47..1f0f82b 100644
+--- a/crates/ui-egui/src/canvas/hf_boundary.rs
++++ b/crates/ui-egui/src/canvas/hf_boundary.rs
+@@ -110,9 +110,9 @@ impl Component for HeaderFooterBoundaries<'_> {
+             tab_height: t.size.control.sm,
+             pad: t.space.pad.chip,
+             radius: t.shape.radius.sm,
+-            line: cx.color(t.color.accent.solid),
+-            tab: cx.color(t.color.accent.strong),
+-            ink: cx.color(t.color.text.on_strong),
++            line: cx.color(t.color.accent.indicator),
++            tab: cx.color(t.color.accent.fill),
++            ink: cx.color(t.color.text.on_accent_fill),
+         }
+     }
+ 
+diff --git a/crates/ui-egui/src/chrome/status_bar.rs b/crates/ui-egui/src/chrome/status_bar.rs
+index 0d782f8..d2f664a 100644
+--- a/crates/ui-egui/src/chrome/status_bar.rs
++++ b/crates/ui-egui/src/chrome/status_bar.rs
+@@ -13,7 +13,7 @@ use craft::ui::contract::{Bind, BodyCx, Gap, Props as _, Show as _, ShowContaine
+ use craft::ui::display::{Divider, Text};
+ use craft::ui::layout_components::Row;
+ use craft::ui::menu::{Menu, MenuItem};
+-use craft::ui::value_drag::{Slider, SliderScale};
++use craft::ui::value_drag::{Slider, SliderFill, SliderScale};
+ use egui::Ui;
+ use serde_json::json;
+ use wordcraft_doc::{PartKind, StoryRef};
+@@ -290,7 +290,7 @@ fn controls(app: &mut WordApp, ui: &mut Ui, fit: usize) -> Option<egui::Rect> {
+                     .size(ControlSize::Md)
+                     .scale(if reading { SliderScale::Linear } else { SliderScale::Log })
+                     // A plain rail, as the old zoom slider's (prod `chrome.rs:911`): no fill up to the thumb.
+-                    .fill(false)
++                    .fill(SliderFill::None)
+                     .label(name.to_string())
+                     .show(ui);
+                 rects.push(slider.response().rect);
+diff --git a/crates/ui-egui/src/chrome/tests.rs b/crates/ui-egui/src/chrome/tests.rs
+index 2e3019c..4ccb117 100644
+--- a/crates/ui-egui/src/chrome/tests.rs
++++ b/crates/ui-egui/src/chrome/tests.rs
+@@ -1017,8 +1017,8 @@ fn title_bar_discord_button_keeps_accent_fill_and_icon_contrast_in_wide_and_narr
+             }
+ 
+             let env = craft::ui::runtime::env::Env::of_root(&h.ctx);
+-            let accent_strong = to_color32(env.tokens.color.accent.strong);
+-            let on_strong = to_color32(env.tokens.color.text.on_strong);
++            let accent_strong = to_color32(env.tokens.color.accent.fill);
++            let on_strong = to_color32(env.tokens.color.text.on_accent_fill);
+ 
+             let mut shapes = Vec::new();
+             collect_shapes(&h.output().shapes, &mut shapes);
+@@ -1108,8 +1108,8 @@ fn discord_icons_distinguish_title_bar_pill_and_ribbon_accent() {
+         crate::test_harness::frames(&mut h, 6);
+ 
+         let env = craft::ui::runtime::env::Env::of_root(&h.ctx);
+-        let on_strong = to_color32(env.tokens.color.text.on_strong);
+-        let accent_solid = to_color32(env.tokens.color.accent.solid);
++        let on_strong = to_color32(env.tokens.color.text.on_accent_fill);
++        let accent_solid = to_color32(env.tokens.color.accent.indicator);
+ 
+         let mut shapes = Vec::new();
+         collect_shapes(&h.output().shapes, &mut shapes);
+diff --git a/crates/ui-egui/src/content_controls.rs b/crates/ui-egui/src/content_controls.rs
+index 301a247..fe699d2 100644
+--- a/crates/ui-egui/src/content_controls.rs
++++ b/crates/ui-egui/src/content_controls.rs
+@@ -185,10 +185,10 @@ impl Component for ContentControls<'_> {
+             arrow_width: t.size.icon.sm,
+             arrow_height: t.size.handle.sm,
+             line: cx.color(t.color.overlay.line),
+-            accent: cx.color(t.color.accent.solid),
++            accent: cx.color(t.color.accent.indicator),
+             soft: cx.color(t.color.accent.soft),
+-            strong: cx.color(t.color.accent.strong),
+-            on_strong: cx.color(t.color.text.on_strong),
++            strong: cx.color(t.color.accent.fill),
++            on_strong: cx.color(t.color.text.on_accent_fill),
+             ink: cx.color(t.color.text.normal),
+         }
+     }
+diff --git a/crates/ui-egui/src/dialogs/chrome.rs b/crates/ui-egui/src/dialogs/chrome.rs
+index 77a80eb..343e1c0 100644
+--- a/crates/ui-egui/src/dialogs/chrome.rs
++++ b/crates/ui-egui/src/dialogs/chrome.rs
+@@ -153,7 +153,7 @@ pub(crate) fn apply_modal_nudge(app: &mut WordApp, ui: &mut Ui) {
+     } else if ((t * 4.0) as u32).is_multiple_of(2) {
+         let env = Env::of(ui);
+         let radius = CornerRadius::from(env.tokens.shape.radius.window);
+-        let stroke = Stroke::new(2.0, rgba_color(env.tokens.color.accent.solid));
++        let stroke = Stroke::new(2.0, rgba_color(env.tokens.color.accent.indicator));
+         if let Some(area_layer) = area_layer_id {
+             ctx.layer_painter(area_layer).rect_stroke(rect, radius, stroke, StrokeKind::Inside);
+         }
+diff --git a/crates/ui-egui/src/dialogs/customize_keyboard.rs b/crates/ui-egui/src/dialogs/customize_keyboard.rs
+index 4675b92..bf2eef9 100644
+--- a/crates/ui-egui/src/dialogs/customize_keyboard.rs
++++ b/crates/ui-egui/src/dialogs/customize_keyboard.rs
+@@ -46,7 +46,7 @@ impl CustomizeKeyboardDialog {
+ /// Only combinations with Mod, Ctrl or Alt, or function keys, can be assigned from the dialog (plain letters and
+ /// Shift+letter type text).
+ fn assignable(binding: &Binding) -> bool {
+-    let chord = &binding.trigger.chord;
++    let Some(chord) = binding.trigger.chord() else { return false };
+     chord.mods.cmd || chord.mods.ctrl || chord.mods.alt || chord.is_function_key()
+ }
+ 
+diff --git a/crates/ui-egui/src/icons/glyphs.rs b/crates/ui-egui/src/icons/glyphs.rs
+index 4de5026..0cfe023 100644
+--- a/crates/ui-egui/src/icons/glyphs.rs
++++ b/crates/ui-egui/src/icons/glyphs.rs
+@@ -84,7 +84,7 @@ impl Glyph for TextIcon {
+         // The framework passes `text.disabled` as `color` to a disabled button, and a glyph has no other way
+         // to learn that; then both inks go grey (the accent ink would stay bright on a disabled button).
+         let disabled = color == rgba_color(tokens.color.text.disabled);
+-        let accent = if disabled { color } else { rgba_color(tokens.color.accent.solid) };
++        let accent = if disabled { color } else { rgba_color(tokens.color.accent.indicator) };
+         let pen = Pen { p: painter, r: rect, c: color, a: accent, w: 1.25, d: disabled };
+         paint(&pen, self.0);
+     }
+@@ -448,9 +448,9 @@ mod tests {
+             text_size: TextSize::default(),
+             reduced_motion: false,
+         };
+-        let tokens = UiTokens::new(std::sync::Arc::new(craft::theme::resolve(theme, appearance, None).tokens), Contrast::Standard, Size::Compact);
++        let tokens = UiTokens::new(std::sync::Arc::new(craft::theme::resolve(theme, appearance, None).tokens), Mode::Light, Contrast::Standard, Size::Compact);
+         let (accent, disabled, normal) =
+-            (rgba_color(tokens.color.accent.solid), rgba_color(tokens.color.text.disabled), rgba_color(tokens.color.text.normal));
++            (rgba_color(tokens.color.accent.indicator), rgba_color(tokens.color.text.disabled), rgba_color(tokens.color.text.normal));
+         assert_ne!(accent, disabled);
+         let inks = |color: Color32| {
+             let mut out = Vec::new();
+diff --git a/crates/ui-egui/src/keys/tests.rs b/crates/ui-egui/src/keys/tests.rs
+index 73d99d7..37b4fcb 100644
+--- a/crates/ui-egui/src/keys/tests.rs
++++ b/crates/ui-egui/src/keys/tests.rs
+@@ -1692,7 +1692,7 @@ fn no_key_on_the_page_ends_at_a_command_wordcraft_lacks() {
+         let page = Active { typing: true, ..Active::NONE };
+         let mut lost = Vec::new();
+         for def in keymap.catalog().iter().filter(|def| def.scope.is_app() && !runs(&def.command.id)) {
+-            for chord in keymap.bindings(&def.command).iter().map(|binding| binding.trigger.chord) {
++            for chord in keymap.bindings(&def.command).iter().filter_map(|binding| binding.trigger.chord()) {
+                 if keymap.lookup(&chord, false, &page) == Lookup::Run(def.command.clone()) {
+                     let holders: Vec<_> = keymap.holders(&chord).into_iter().map(|command| command.id).collect();
+                     lost.push(format!("{}: {}", chord.display(os), holders.join(" before ")));
+diff --git a/crates/ui-egui/src/table_mouse.rs b/crates/ui-egui/src/table_mouse.rs
+index 4370230..226326c 100644
+--- a/crates/ui-egui/src/table_mouse.rs
++++ b/crates/ui-egui/src/table_mouse.rs
+@@ -412,7 +412,7 @@ impl Component for TableMouse<'_> {
+             face: cx.color(colors.overlay.handle_fill),
+             edge: cx.color(colors.overlay.handle_stroke),
+             glyph: cx.color(colors.text.normal),
+-            accent: cx.color(colors.accent.solid),
++            accent: cx.color(colors.accent.indicator),
+             preview: cx.color(colors.overlay.stroke),
+             // PLAN: assumed `tokens.size.icon.glyph_sm` is an `f32` in points; the button is a glyph-sized disc.
+             button: cx.tokens.size.icon.glyph_sm / 2.0,
+diff --git a/crates/ui-egui/src/tests/chrome.rs b/crates/ui-egui/src/tests/chrome.rs
+index ebd4531..4539148 100644
+--- a/crates/ui-egui/src/tests/chrome.rs
++++ b/crates/ui-egui/src/tests/chrome.rs
+@@ -1077,7 +1077,7 @@ fn the_print_button_leads_the_settings_and_is_the_primary_action() {
+     let blurb = h.get_by_label(BLURB).rect();
+     assert!(print.min.y < blurb.min.y, "the Print button leads the settings: {print:?} above {blurb:?}");
+     let env = craft::ui::runtime::env::Env::of_root(&h.ctx);
+-    let accent = egui::Color32::from(craft::theme::Srgba::from(env.tokens.color.accent.strong));
++    let accent = egui::Color32::from(craft::theme::Srgba::from(env.tokens.color.accent.fill));
+     let mut shapes = Vec::new();
+     collect_shapes(&h.output().shapes, &mut shapes);
+     assert!(

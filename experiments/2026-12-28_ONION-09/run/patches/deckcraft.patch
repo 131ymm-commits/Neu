@@ -1,0 +1,181 @@
+diff --git a/apps/deckcraft/src/main.rs b/apps/deckcraft/src/main.rs
+index 5fe6d9f..d0dcbe4 100644
+--- a/apps/deckcraft/src/main.rs
++++ b/apps/deckcraft/src/main.rs
+@@ -40,7 +40,7 @@ use craft::automation::server::{Listening, ServerLimits, listen_with};
+ use craft::behavior::placement::Defaults;
+ use craft::dialogs::service::{FilePanels, FileService};
+ use craft::host::target::{Backend, ShellInfo};
+-use craft::host::{AppInfo, Host, Wake};
++use craft::host::{AppIconSource, AppInfo, Host, Wake};
+ use craft::platform::clipboard::{Clipboard, ClipboardImage, SystemClipboard};
+ use craft::platform::logs::{self, LogNames};
+ use craft::platform::open::FileIntake;
+@@ -96,7 +96,7 @@ fn desktop_platform(install: InstallSpec, settings: Location, wake: Wake, at_exi
+         name: deckcraft_ui_egui::os_window::name_for(deckcraft_ui_egui::os_window::identity()),
+         version: env!("CARGO_PKG_VERSION"),
+     })
+-    .icon_png(ICON_128)
++    .app_icon(AppIconSource::new(ICON_128))
+     // An agent's request in the open window reaches only the agent folders, also through the window's own reads and writes.
+     .files(Arc::new(deckcraft_ui_egui::confined_files::ConfinedFiles::new(Arc::new(service))))
+     .i18n(deckcraft_ui_egui::i18n::host_i18n())
+diff --git a/crates/media/src/video.rs b/crates/media/src/video.rs
+index 0ac5557..2f8cecb 100644
+--- a/crates/media/src/video.rs
++++ b/crates/media/src/video.rs
+@@ -336,6 +336,7 @@ pub(crate) fn codec_name(c: &CodecConfig) -> String {
+         CodecConfig::ProRes { .. } => "Apple ProRes".into(),
+         CodecConfig::Jpeg { .. } => "Motion JPEG".into(),
+         CodecConfig::Dnx { .. } => "DNxHD".into(),
++        CodecConfig::Cinepak { .. } => "Cinepak".into(),
+         CodecConfig::Aac(_) => "AAC".into(),
+         CodecConfig::Mp3 => "MP3".into(),
+         CodecConfig::Pcm(_) => "PCM".into(),
+diff --git a/crates/pptx/src/convert.rs b/crates/pptx/src/convert.rs
+index 3b306ef..3d1b204 100644
+--- a/crates/pptx/src/convert.rs
++++ b/crates/pptx/src/convert.rs
+@@ -747,6 +747,7 @@ fn run_props_to(r: &dm_text::RunProps) -> cd_text::RunProps {
+         glow: r.glow.as_ref().map(glow_to),
+         reflection: r.reflection.as_ref().map(reflection_to),
+         soft_edge: r.soft_edge,
++        own_effects: None,
+         no_proof: r.no_proof,
+         normalize_height: r.normalize_height,
+     }
+@@ -1285,6 +1286,9 @@ fn chart_to(c: &dm_chart::Chart) -> cd_chart::Chart {
+         // P3(unowned): earlier framework Chart fields (no contract id)
+         category_format: Default::default(),
+         date_1904: Default::default(),
++        cat_deleted: false,
++        cat_hidden: false,
++        y_deleted: false,
+         kind: chart_type_to(c.kind),
+         title: c.title.clone(),
+         categories: c.categories.clone(),
+@@ -1294,7 +1298,7 @@ fn chart_to(c: &dm_chart::Chart) -> cd_chart::Chart {
+         legend_entries: c
+             .legend_entries
+             .iter()
+-            .map(|e| cd_chart::LegendEntry { idx: e.idx, size: e.size, bold: e.bold, color: e.color.as_ref().map(color_ref_to) })
++            .map(|e| cd_chart::LegendEntry { idx: e.idx, deleted: false, size: e.size, bold: e.bold, color: e.color.as_ref().map(color_ref_to) })
+             .collect(),
+         text_size: c.text_size,
+         title_size: c.title_size,
+@@ -1343,6 +1347,11 @@ fn chart_to(c: &dm_chart::Chart) -> cd_chart::Chart {
+     {
+         out.category_format = parsed.category_format.clone();
+         out.date_1904 = parsed.date_1904;
++        // The model has no place for these: an unedited chart must still equal its original.
++        (out.cat_deleted, out.cat_hidden, out.y_deleted) = (parsed.cat_deleted, parsed.cat_hidden, parsed.y_deleted && c.y_hidden);
++        for e in &mut out.legend_entries {
++            e.deleted = parsed.legend_entries.iter().any(|p| p.idx == e.idx && p.deleted);
++        }
+         out.data_table = parsed.data_table.clone();
+         out.first_slice_angle = parsed.first_slice_angle;
+         out.pivot_source = parsed.pivot_source.clone();
+@@ -1729,6 +1738,8 @@ fn diagram_to(d: &deckcraft_model::Diagram) -> cd_dgm::Diagram {
+         layout_xml: d.layout_xml.clone(),
+         style_xml: d.style_xml.clone(),
+         colors_xml: d.colors_xml.clone(),
++        font_size: None,
++        text_color: None,
+     }
+ }
+ 
+@@ -1889,6 +1900,7 @@ fn shape_to(s: &deckcraft_model::Shape) -> craft_pptx::Shape {
+         text: s.text.as_ref().map(text_body_to),
+         hidden: s.hidden,
+         locked: s.locked,
++        aspect_lock: None,
+         text_box: s.text_box,
+         descr: s.descr.clone(),
+         title: s.title.clone(),
+@@ -2087,6 +2099,7 @@ pub(crate) fn master_to_craft(m: &deckcraft_model::Master) -> craft_pptx::Master
+         background: m.background.as_ref().map(background_to),
+         title_style: list_style_to_craft(&m.title_style),
+         body_style: list_style_to_craft(&m.body_style),
++        body_style_present: None,
+         other_style: list_style_to_craft(&m.other_style),
+         layouts: m.layouts.iter().map(layout_to).collect(),
+         color_map: m.color_map.clone(),
+diff --git a/crates/ui-egui/src/canvas/find.rs b/crates/ui-egui/src/canvas/find.rs
+index 0915613..0087c32 100644
+--- a/crates/ui-egui/src/canvas/find.rs
++++ b/crates/ui-egui/src/canvas/find.rs
+@@ -22,7 +22,7 @@ pub(super) fn show(app: &SlideApp, ui: &mut Ui, space: &CanvasSpace) {
+     let (_, end) = target.caret;
+     space.paint_overlay(ui, |draw, _| {
+         let fill = draw.role(|c| c.state.text_selection);
+-        let ink = draw.role(|c| c.accent.solid);
++        let ink = draw.role(|c| c.accent.indicator);
+         for rect in layout.selection_rects(Pos { para, ch: start }, Pos { para, ch: end }) {
+             let points = BoxState::from_rect(rect).quad.map(|p| space.view.to_screen(to_slide * p));
+             let marker = PaintShape::Polygon(points.to_vec());
+diff --git a/crates/ui-egui/src/canvas/handles.rs b/crates/ui-egui/src/canvas/handles.rs
+index f98ca13..76d4670 100644
+--- a/crates/ui-egui/src/canvas/handles.rs
++++ b/crates/ui-egui/src/canvas/handles.rs
+@@ -71,7 +71,7 @@ pub(crate) fn show(app: &mut SlideApp, ui: &mut egui::Ui, space: &CanvasSpace) {
+             && let Some(cell) = frame.cell_rect(row, column)
+         {
+             let points = BoxState::from_rect(cell).quad.map(|p| space.view.to_screen(frame.affine * p));
+-            draw.stroke(&PaintShape::Polygon(points.to_vec()), StrokeWidth::Medium, draw.role(|c| c.accent.solid));
++            draw.stroke(&PaintShape::Polygon(points.to_vec()), StrokeWidth::Medium, draw.role(|c| c.accent.indicator));
+         }
+         if let Some((id, ..)) = st.selection.cells
+             && editing.is_none()
+diff --git a/crates/ui-egui/src/canvas/previews.rs b/crates/ui-egui/src/canvas/previews.rs
+index c348d46..bcd5f43 100644
+--- a/crates/ui-egui/src/canvas/previews.rs
++++ b/crates/ui-egui/src/canvas/previews.rs
+@@ -20,7 +20,7 @@ pub(crate) fn paint(draw: &Draw<'_>, cx: &ToolContext<'_>, app: &SlideApp) {
+     let Some(style) = cx.style() else { return };
+     let view = &space.view;
+     let tool = &app.session.tool;
+-    let accent = draw.role(|c| c.accent.solid);
++    let accent = draw.role(|c| c.accent.indicator);
+     let lines: Vec<SmartLine> = tool
+         .guides
+         .iter()
+@@ -100,7 +100,7 @@ fn paint_shape(draw: &Draw<'_>, view: &CanvasView, tool: &ToolKind, x: deckcraft
+         ToolKind::Shape { preset } => preset.as_str(),
+         _ => "rect",
+     };
+-    let accent = draw.role(|c| c.accent.solid);
++    let accent = draw.role(|c| c.accent.indicator);
+     let diagonal = || {
+         let a = x.affine();
+         PaintShape::Path(vec![view.to_screen(a * Point::ZERO), view.to_screen(a * Point::new(x.w, x.h))])
+diff --git a/crates/ui-egui/src/ribbon/transitions.rs b/crates/ui-egui/src/ribbon/transitions.rs
+index c7815a7..afbefa3 100644
+--- a/crates/ui-egui/src/ribbon/transitions.rs
++++ b/crates/ui-egui/src/ribbon/transitions.rs
+@@ -204,11 +204,11 @@ fn paint_transition_tile(cx: &ContentPainterCx<'_>, r: Rect, id: &str) {
+     let p = &cx.painter;
+     let (accent, well, sunken, border, on_accent) = cx.with_draw(|draw| {
+         (
+-            draw.role(|c| c.accent.solid).egui(),
++            draw.role(|c| c.accent.indicator).egui(),
+             draw.role(|c| c.state.selected).egui(),
+             draw.role(|c| c.surface.sunken).egui(),
+             draw.role(|c| c.line.border).egui(),
+-            draw.role(|c| c.text.on_accent).egui(),
++            draw.role(|c| c.text.on_accent_indicator).egui(),
+         )
+     });
+     let pic = Rect::from_min_size(r.min + vec2(4.0, 2.0), vec2(r.width() - 8.0, r.height() - 4.0));
+diff --git a/crates/ui-egui/src/sorter.rs b/crates/ui-egui/src/sorter.rs
+index a114d65..5657ea0 100644
+--- a/crates/ui-egui/src/sorter.rs
++++ b/crates/ui-egui/src/sorter.rs
+@@ -357,7 +357,7 @@ pub(crate) fn outline_body(app: &mut SlideApp, ui: &mut Ui, cx: &mut BodyCx<'_>)
+                         Picture::painter(Label::Empty, ThumbAspect::new(7, 5), |cx, rect| {
+                             cx.with_draw(|draw| {
+                                 let shape = PaintShape::Rect(rect, CornerRadius::ZERO);
+-                                let ink = if index == current { draw.role(|color| color.accent.solid) } else { draw.role(|color| color.text.muted) };
++                                let ink = if index == current { draw.role(|color| color.accent.indicator) } else { draw.role(|color| color.text.muted) };
+                                 draw.stroke(&shape, StrokeWidth::Thin, ink);
+                             });
+                         })
