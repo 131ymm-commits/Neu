@@ -1,0 +1,3508 @@
+{
+"разговоры": [
+{
+"имя": "инструменты",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"просьбы": [
+[
+"command_line",
+{}
+],
+[
+"script",
+{}
+],
+[
+"execute",
+{}
+],
+[
+"list_commands",
+{}
+],
+[
+"inspect_drawing",
+{}
+],
+[
+"query_entities",
+{}
+],
+[
+"render",
+{}
+],
+[
+"find_text",
+{}
+],
+[
+"new_drawing",
+{}
+],
+[
+"open",
+{}
+],
+[
+"save",
+{}
+],
+[
+"cancel",
+{}
+],
+[
+"agent_folders",
+{}
+]
+]
+},
+{
+"имя": "команды 1",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_drawing",
+{
+"metric": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "new"
+}
+],
+[
+"execute",
+{
+"command": "open"
+}
+],
+[
+"execute",
+{
+"command": "whohas"
+}
+],
+[
+"execute",
+{
+"command": "close"
+}
+],
+[
+"execute",
+{
+"command": "closeall"
+}
+],
+[
+"execute",
+{
+"command": "qsave"
+}
+],
+[
+"execute",
+{
+"command": "saveas"
+}
+],
+[
+"execute",
+{
+"command": "document.switch"
+}
+],
+[
+"execute",
+{
+"command": "document.next"
+}
+],
+[
+"execute",
+{
+"command": "document.prev"
+}
+],
+[
+"execute",
+{
+"command": "document.bytes"
+}
+],
+[
+"execute",
+{
+"command": "script"
+}
+],
+[
+"execute",
+{
+"command": "aliasedit"
+}
+],
+[
+"execute",
+{
+"command": "reinit"
+}
+],
+[
+"execute",
+{
+"command": "audit"
+}
+],
+[
+"execute",
+{
+"command": "recover"
+}
+],
+[
+"execute",
+{
+"command": "drawingrecovery"
+}
+],
+[
+"execute",
+{
+"command": "u"
+}
+],
+[
+"execute",
+{
+"command": "undo"
+}
+],
+[
+"execute",
+{
+"command": "redo"
+}
+],
+[
+"execute",
+{
+"command": "mredo"
+}
+],
+[
+"execute",
+{
+"command": "cutclip"
+}
+],
+[
+"execute",
+{
+"command": "cutbase"
+}
+],
+[
+"execute",
+{
+"command": "copyclip"
+}
+],
+[
+"execute",
+{
+"command": "copybase"
+}
+],
+[
+"execute",
+{
+"command": "pasteclip"
+}
+],
+[
+"execute",
+{
+"command": "pasteblock"
+}
+],
+[
+"execute",
+{
+"command": "pasteorig"
+}
+],
+[
+"execute",
+{
+"command": "erase.selection"
+}
+],
+[
+"execute",
+{
+"command": "selectall"
+}
+],
+[
+"execute",
+{
+"command": "ai_deselect"
+}
+],
+[
+"execute",
+{
+"command": "select"
+}
+],
+[
+"execute",
+{
+"command": "qselect"
+}
+],
+[
+"execute",
+{
+"command": "qselect.info"
+}
+],
+[
+"execute",
+{
+"command": "selectsimilar"
+}
+],
+[
+"execute",
+{
+"command": "isolateobjects"
+}
+],
+[
+"execute",
+{
+"command": "hideobjects"
+}
+],
+[
+"execute",
+{
+"command": "unisolateobjects"
+}
+],
+[
+"execute",
+{
+"command": "zoom"
+}
+],
+[
+"execute",
+{
+"command": "zoom.realtime"
+}
+]
+]
+},
+{
+"имя": "команды 2",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_drawing",
+{
+"metric": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "zoom.dynamic"
+}
+],
+[
+"execute",
+{
+"command": "zoom.previous"
+}
+],
+[
+"execute",
+{
+"command": "zoom.window"
+}
+],
+[
+"execute",
+{
+"command": "zoom.in"
+}
+],
+[
+"execute",
+{
+"command": "zoom.out"
+}
+],
+[
+"execute",
+{
+"command": "zoom.all"
+}
+],
+[
+"execute",
+{
+"command": "zoom.extents"
+}
+],
+[
+"execute",
+{
+"command": "zoom.object"
+}
+],
+[
+"execute",
+{
+"command": "pan"
+}
+],
+[
+"execute",
+{
+"command": "-pan"
+}
+],
+[
+"execute",
+{
+"command": "pan.left"
+}
+],
+[
+"execute",
+{
+"command": "pan.right"
+}
+],
+[
+"execute",
+{
+"command": "pan.up"
+}
+],
+[
+"execute",
+{
+"command": "pan.down"
+}
+],
+[
+"execute",
+{
+"command": "regen"
+}
+],
+[
+"execute",
+{
+"command": "regenall"
+}
+],
+[
+"execute",
+{
+"command": "redraw"
+}
+],
+[
+"execute",
+{
+"command": "dview"
+}
+],
+[
+"execute",
+{
+"command": "view.set"
+}
+],
+[
+"execute",
+{
+"command": "view.get"
+}
+],
+[
+"execute",
+{
+"command": "layout.set"
+}
+],
+[
+"execute",
+{
+"command": "view"
+}
+],
+[
+"execute",
+{
+"command": "-vports"
+}
+],
+[
+"execute",
+{
+"command": "vports.activate"
+}
+],
+[
+"execute",
+{
+"command": "vports.named"
+}
+],
+[
+"execute",
+{
+"command": "ucs"
+}
+],
+[
+"execute",
+{
+"command": "ucs.world"
+}
+],
+[
+"execute",
+{
+"command": "ucs.origin"
+}
+],
+[
+"execute",
+{
+"command": "ucs.3point"
+}
+],
+[
+"execute",
+{
+"command": "ucs.view"
+}
+],
+[
+"execute",
+{
+"command": "ucs.z"
+}
+],
+[
+"execute",
+{
+"command": "ucsicon"
+}
+],
+[
+"execute",
+{
+"command": "line"
+}
+],
+[
+"execute",
+{
+"command": "pline"
+}
+],
+[
+"execute",
+{
+"command": "circle"
+}
+],
+[
+"execute",
+{
+"command": "arc"
+}
+],
+[
+"execute",
+{
+"command": "rectang"
+}
+],
+[
+"execute",
+{
+"command": "polygon"
+}
+],
+[
+"execute",
+{
+"command": "ellipse"
+}
+],
+[
+"execute",
+{
+"command": "point"
+}
+]
+]
+},
+{
+"имя": "команды 3",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_drawing",
+{
+"metric": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "point.multiple"
+}
+],
+[
+"execute",
+{
+"command": "xline"
+}
+],
+[
+"execute",
+{
+"command": "ray"
+}
+],
+[
+"execute",
+{
+"command": "spline"
+}
+],
+[
+"execute",
+{
+"command": "donut"
+}
+],
+[
+"execute",
+{
+"command": "solid"
+}
+],
+[
+"execute",
+{
+"command": "text"
+}
+],
+[
+"execute",
+{
+"command": "mtext"
+}
+],
+[
+"execute",
+{
+"command": "arc.sce"
+}
+],
+[
+"execute",
+{
+"command": "arc.sca"
+}
+],
+[
+"execute",
+{
+"command": "arc.scl"
+}
+],
+[
+"execute",
+{
+"command": "arc.sea"
+}
+],
+[
+"execute",
+{
+"command": "arc.sed"
+}
+],
+[
+"execute",
+{
+"command": "arc.ser"
+}
+],
+[
+"execute",
+{
+"command": "arc.cse"
+}
+],
+[
+"execute",
+{
+"command": "arc.csa"
+}
+],
+[
+"execute",
+{
+"command": "arc.csl"
+}
+],
+[
+"execute",
+{
+"command": "arc.continue"
+}
+],
+[
+"execute",
+{
+"command": "circle.cd"
+}
+],
+[
+"execute",
+{
+"command": "circle.2p"
+}
+],
+[
+"execute",
+{
+"command": "circle.3p"
+}
+],
+[
+"execute",
+{
+"command": "circle.ttr"
+}
+],
+[
+"execute",
+{
+"command": "circle.ttt"
+}
+],
+[
+"execute",
+{
+"command": "ellipse.axis"
+}
+],
+[
+"execute",
+{
+"command": "ellipse.arc"
+}
+],
+[
+"execute",
+{
+"command": "divide"
+}
+],
+[
+"execute",
+{
+"command": "measure"
+}
+],
+[
+"execute",
+{
+"command": "revcloud"
+}
+],
+[
+"execute",
+{
+"command": "revcloud.polygonal"
+}
+],
+[
+"execute",
+{
+"command": "revcloud.freehand"
+}
+],
+[
+"execute",
+{
+"command": "wipeout"
+}
+],
+[
+"execute",
+{
+"command": "3dpoly"
+}
+],
+[
+"execute",
+{
+"command": "helix"
+}
+],
+[
+"execute",
+{
+"command": "spline.cv"
+}
+],
+[
+"execute",
+{
+"command": "centermark"
+}
+],
+[
+"execute",
+{
+"command": "centerline"
+}
+],
+[
+"execute",
+{
+"command": "mline"
+}
+],
+[
+"execute",
+{
+"command": "mlstyle"
+}
+],
+[
+"execute",
+{
+"command": "mledit"
+}
+],
+[
+"execute",
+{
+"command": "breakline"
+}
+]
+]
+},
+{
+"имя": "команды 4",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_drawing",
+{
+"metric": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "dimlinear"
+}
+],
+[
+"execute",
+{
+"command": "dimaligned"
+}
+],
+[
+"execute",
+{
+"command": "dimradius"
+}
+],
+[
+"execute",
+{
+"command": "dimdiameter"
+}
+],
+[
+"execute",
+{
+"command": "dimangular"
+}
+],
+[
+"execute",
+{
+"command": "dimarc"
+}
+],
+[
+"execute",
+{
+"command": "dimordinate"
+}
+],
+[
+"execute",
+{
+"command": "dimcontinue"
+}
+],
+[
+"execute",
+{
+"command": "dimbaseline"
+}
+],
+[
+"execute",
+{
+"command": "qdim"
+}
+],
+[
+"execute",
+{
+"command": "dim"
+}
+],
+[
+"execute",
+{
+"command": "mleader"
+}
+],
+[
+"execute",
+{
+"command": "leader"
+}
+],
+[
+"execute",
+{
+"command": "qleader"
+}
+],
+[
+"execute",
+{
+"command": "dimstyle.update"
+}
+],
+[
+"execute",
+{
+"command": "dimoverride"
+}
+],
+[
+"execute",
+{
+"command": "dimreassociate"
+}
+],
+[
+"execute",
+{
+"command": "dimdisassociate"
+}
+],
+[
+"execute",
+{
+"command": "dimtedit.home"
+}
+],
+[
+"execute",
+{
+"command": "dimtedit.angle"
+}
+],
+[
+"execute",
+{
+"command": "dimtedit.left"
+}
+],
+[
+"execute",
+{
+"command": "dimtedit.center"
+}
+],
+[
+"execute",
+{
+"command": "dimtedit.right"
+}
+],
+[
+"execute",
+{
+"command": "dimtedit"
+}
+],
+[
+"execute",
+{
+"command": "dimspace"
+}
+],
+[
+"execute",
+{
+"command": "dimedit"
+}
+],
+[
+"execute",
+{
+"command": "dimedit.oblique"
+}
+],
+[
+"execute",
+{
+"command": "dimjogged"
+}
+],
+[
+"execute",
+{
+"command": "dimjogline"
+}
+],
+[
+"execute",
+{
+"command": "dimbreak"
+}
+],
+[
+"execute",
+{
+"command": "diminspect"
+}
+],
+[
+"execute",
+{
+"command": "dimoverride.clear"
+}
+],
+[
+"execute",
+{
+"command": "dimstyle.saveas"
+}
+],
+[
+"execute",
+{
+"command": "-dimstyle"
+}
+],
+[
+"execute",
+{
+"command": "dimstyle.overrides"
+}
+],
+[
+"execute",
+{
+"command": "-style"
+}
+],
+[
+"execute",
+{
+"command": "style.fonts"
+}
+],
+[
+"execute",
+{
+"command": "mleaderedit"
+}
+],
+[
+"execute",
+{
+"command": "mleaderedit.add"
+}
+],
+[
+"execute",
+{
+"command": "mleaderedit.remove"
+}
+]
+]
+},
+{
+"имя": "команды 5",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_drawing",
+{
+"metric": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "mleaderalign"
+}
+],
+[
+"execute",
+{
+"command": "mleadercollect"
+}
+],
+[
+"execute",
+{
+"command": "scalelistedit"
+}
+],
+[
+"execute",
+{
+"command": "objectscale"
+}
+],
+[
+"execute",
+{
+"command": "aiobjectscaleadd"
+}
+],
+[
+"execute",
+{
+"command": "aiobjectscaleremove"
+}
+],
+[
+"execute",
+{
+"command": "annoreset"
+}
+],
+[
+"execute",
+{
+"command": "annoupdate"
+}
+],
+[
+"execute",
+{
+"command": "annovisible.current"
+}
+],
+[
+"execute",
+{
+"command": "annovisible.all"
+}
+],
+[
+"execute",
+{
+"command": "annovisible.toggle"
+}
+],
+[
+"execute",
+{
+"command": "hatch"
+}
+],
+[
+"execute",
+{
+"command": "-hatch"
+}
+],
+[
+"execute",
+{
+"command": "gradient"
+}
+],
+[
+"execute",
+{
+"command": "boundary"
+}
+],
+[
+"execute",
+{
+"command": "region"
+}
+],
+[
+"execute",
+{
+"command": "hatchedit"
+}
+],
+[
+"execute",
+{
+"command": "hatchgenerateboundary"
+}
+],
+[
+"execute",
+{
+"command": "hatch.capture"
+}
+],
+[
+"execute",
+{
+"command": "hatchpick"
+}
+],
+[
+"execute",
+{
+"command": "overkill"
+}
+],
+[
+"execute",
+{
+"command": "block"
+}
+],
+[
+"execute",
+{
+"command": "-block"
+}
+],
+[
+"execute",
+{
+"command": "insert"
+}
+],
+[
+"execute",
+{
+"command": "roomtag"
+}
+],
+[
+"execute",
+{
+"command": "blockspalette"
+}
+],
+[
+"execute",
+{
+"command": "minsert"
+}
+],
+[
+"execute",
+{
+"command": "attdef"
+}
+],
+[
+"execute",
+{
+"command": "attedit"
+}
+],
+[
+"execute",
+{
+"command": "-attedit"
+}
+],
+[
+"execute",
+{
+"command": "wblock"
+}
+],
+[
+"execute",
+{
+"command": "-wblock"
+}
+],
+[
+"execute",
+{
+"command": "wblockpick"
+}
+],
+[
+"execute",
+{
+"command": "base"
+}
+],
+[
+"execute",
+{
+"command": "blocks.dynamic"
+}
+],
+[
+"execute",
+{
+"command": "blocks.reference"
+}
+],
+[
+"execute",
+{
+"command": "blocks.reference.set"
+}
+],
+[
+"execute",
+{
+"command": "blocks.reference.grips"
+}
+],
+[
+"execute",
+{
+"command": "blocks.reference.grip"
+}
+],
+[
+"execute",
+{
+"command": "purge"
+}
+]
+]
+},
+{
+"имя": "команды 6",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_drawing",
+{
+"metric": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "blocks.list"
+}
+],
+[
+"execute",
+{
+"command": "battman"
+}
+],
+[
+"execute",
+{
+"command": "attdisp"
+}
+],
+[
+"execute",
+{
+"command": "attsync"
+}
+],
+[
+"execute",
+{
+"command": "burst"
+}
+],
+[
+"execute",
+{
+"command": "blockreplace"
+}
+],
+[
+"execute",
+{
+"command": "dataextraction"
+}
+],
+[
+"execute",
+{
+"command": "eattext"
+}
+],
+[
+"execute",
+{
+"command": "attout"
+}
+],
+[
+"execute",
+{
+"command": "attin"
+}
+],
+[
+"execute",
+{
+"command": "blocks.description"
+}
+],
+[
+"execute",
+{
+"command": "attdisp.normal"
+}
+],
+[
+"execute",
+{
+"command": "attdisp.on"
+}
+],
+[
+"execute",
+{
+"command": "attdisp.off"
+}
+],
+[
+"execute",
+{
+"command": "xattach"
+}
+],
+[
+"execute",
+{
+"command": "xref"
+}
+],
+[
+"execute",
+{
+"command": "-xref"
+}
+],
+[
+"execute",
+{
+"command": "xbind"
+}
+],
+[
+"execute",
+{
+"command": "xopen"
+}
+],
+[
+"execute",
+{
+"command": "blocklibrary"
+}
+],
+[
+"execute",
+{
+"command": "blocklibraries"
+}
+],
+[
+"execute",
+{
+"command": "blocklibimport"
+}
+],
+[
+"execute",
+{
+"command": "refedit"
+}
+],
+[
+"execute",
+{
+"command": "refedit.levels"
+}
+],
+[
+"execute",
+{
+"command": "refset"
+}
+],
+[
+"execute",
+{
+"command": "refclose"
+}
+],
+[
+"execute",
+{
+"command": "xclip"
+}
+],
+[
+"execute",
+{
+"command": "xclipframe"
+}
+],
+[
+"execute",
+{
+"command": "bedit"
+}
+],
+[
+"execute",
+{
+"command": "bsave"
+}
+],
+[
+"execute",
+{
+"command": "bsaveas"
+}
+],
+[
+"execute",
+{
+"command": "bclose"
+}
+],
+[
+"execute",
+{
+"command": "extrim"
+}
+],
+[
+"execute",
+{
+"command": "erase"
+}
+],
+[
+"execute",
+{
+"command": "oops"
+}
+],
+[
+"execute",
+{
+"command": "move"
+}
+],
+[
+"execute",
+{
+"command": "copy"
+}
+],
+[
+"execute",
+{
+"command": "rotate"
+}
+],
+[
+"execute",
+{
+"command": "scale"
+}
+],
+[
+"execute",
+{
+"command": "mirror"
+}
+]
+]
+},
+{
+"имя": "команды 7",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_drawing",
+{
+"metric": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "stretch"
+}
+],
+[
+"execute",
+{
+"command": "offset"
+}
+],
+[
+"execute",
+{
+"command": "trim"
+}
+],
+[
+"execute",
+{
+"command": "extend"
+}
+],
+[
+"execute",
+{
+"command": "fillet"
+}
+],
+[
+"execute",
+{
+"command": "chamfer"
+}
+],
+[
+"execute",
+{
+"command": "explode"
+}
+],
+[
+"execute",
+{
+"command": "break"
+}
+],
+[
+"execute",
+{
+"command": "breakatpoint"
+}
+],
+[
+"execute",
+{
+"command": "join"
+}
+],
+[
+"execute",
+{
+"command": "vertexedit"
+}
+],
+[
+"execute",
+{
+"command": "draworder"
+}
+],
+[
+"execute",
+{
+"command": "draworder.front"
+}
+],
+[
+"execute",
+{
+"command": "draworder.back"
+}
+],
+[
+"execute",
+{
+"command": "draworder.above"
+}
+],
+[
+"execute",
+{
+"command": "draworder.under"
+}
+],
+[
+"execute",
+{
+"command": "texttofront"
+}
+],
+[
+"execute",
+{
+"command": "texttofront.text"
+}
+],
+[
+"execute",
+{
+"command": "texttofront.dimensions"
+}
+],
+[
+"execute",
+{
+"command": "texttofront.leaders"
+}
+],
+[
+"execute",
+{
+"command": "texttofront.all"
+}
+],
+[
+"execute",
+{
+"command": "hatchtoback"
+}
+],
+[
+"execute",
+{
+"command": "array"
+}
+],
+[
+"execute",
+{
+"command": "arrayrect"
+}
+],
+[
+"execute",
+{
+"command": "arraypolar"
+}
+],
+[
+"execute",
+{
+"command": "-array"
+}
+],
+[
+"execute",
+{
+"command": "arrayedit"
+}
+],
+[
+"execute",
+{
+"command": "arrayclose"
+}
+],
+[
+"execute",
+{
+"command": "pedit"
+}
+],
+[
+"execute",
+{
+"command": "splinedit"
+}
+],
+[
+"execute",
+{
+"command": "lengthen"
+}
+],
+[
+"execute",
+{
+"command": "align"
+}
+],
+[
+"execute",
+{
+"command": "blend"
+}
+],
+[
+"execute",
+{
+"command": "reverse"
+}
+],
+[
+"execute",
+{
+"command": "ncopy"
+}
+],
+[
+"execute",
+{
+"command": "mocoro"
+}
+],
+[
+"execute",
+{
+"command": "chspace"
+}
+],
+[
+"execute",
+{
+"command": "flatten"
+}
+],
+[
+"execute",
+{
+"command": "arraypath"
+}
+],
+[
+"execute",
+{
+"command": "textedit"
+}
+]
+]
+},
+{
+"имя": "команды 8",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_drawing",
+{
+"metric": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "group"
+}
+],
+[
+"execute",
+{
+"command": "ungroup"
+}
+],
+[
+"execute",
+{
+"command": "groupedit"
+}
+],
+[
+"execute",
+{
+"command": "groups.list"
+}
+],
+[
+"execute",
+{
+"command": "-group"
+}
+],
+[
+"execute",
+{
+"command": "pickstyle"
+}
+],
+[
+"execute",
+{
+"command": "grip.move"
+}
+],
+[
+"execute",
+{
+"command": "grip.stretch"
+}
+],
+[
+"execute",
+{
+"command": "grip.rotate"
+}
+],
+[
+"execute",
+{
+"command": "grip.scale"
+}
+],
+[
+"execute",
+{
+"command": "grip.mirror"
+}
+],
+[
+"execute",
+{
+"command": "grip.option"
+}
+],
+[
+"execute",
+{
+"command": "grip"
+}
+],
+[
+"execute",
+{
+"command": "compare"
+}
+],
+[
+"execute",
+{
+"command": "compare.next"
+}
+],
+[
+"execute",
+{
+"command": "compare.previous"
+}
+],
+[
+"execute",
+{
+"command": "compareclose"
+}
+],
+[
+"execute",
+{
+"command": "compareexport"
+}
+],
+[
+"execute",
+{
+"command": "layer.invertothers"
+}
+],
+[
+"execute",
+{
+"command": "layer"
+}
+],
+[
+"execute",
+{
+"command": "layer.new"
+}
+],
+[
+"execute",
+{
+"command": "layer.set"
+}
+],
+[
+"execute",
+{
+"command": "layer.current"
+}
+],
+[
+"execute",
+{
+"command": "layer.delete"
+}
+],
+[
+"execute",
+{
+"command": "laymcur"
+}
+],
+[
+"execute",
+{
+"command": "laymch"
+}
+],
+[
+"execute",
+{
+"command": "copytolayer"
+}
+],
+[
+"execute",
+{
+"command": "laycur"
+}
+],
+[
+"execute",
+{
+"command": "setbylayer"
+}
+],
+[
+"execute",
+{
+"command": "layiso"
+}
+],
+[
+"execute",
+{
+"command": "layuniso"
+}
+],
+[
+"execute",
+{
+"command": "layfrz"
+}
+],
+[
+"execute",
+{
+"command": "layoff"
+}
+],
+[
+"execute",
+{
+"command": "laylck"
+}
+],
+[
+"execute",
+{
+"command": "layulk"
+}
+],
+[
+"execute",
+{
+"command": "layon"
+}
+],
+[
+"execute",
+{
+"command": "laythw"
+}
+],
+[
+"execute",
+{
+"command": "layerp"
+}
+],
+[
+"execute",
+{
+"command": "layerstate.save"
+}
+],
+[
+"execute",
+{
+"command": "layerstate.restore"
+}
+]
+]
+},
+{
+"имя": "команды 9",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_drawing",
+{
+"metric": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "layerstate.list"
+}
+],
+[
+"execute",
+{
+"command": "layerstate.delete"
+}
+],
+[
+"execute",
+{
+"command": "layerstate.rename"
+}
+],
+[
+"execute",
+{
+"command": "laymrg"
+}
+],
+[
+"execute",
+{
+"command": "laydel"
+}
+],
+[
+"execute",
+{
+"command": "layout"
+}
+],
+[
+"execute",
+{
+"command": "layout.new"
+}
+],
+[
+"execute",
+{
+"command": "layout.newarea"
+}
+],
+[
+"execute",
+{
+"command": "layout.template"
+}
+],
+[
+"execute",
+{
+"command": "layout.areas"
+}
+],
+[
+"execute",
+{
+"command": "layout.setarea"
+}
+],
+[
+"execute",
+{
+"command": "layout.delete"
+}
+],
+[
+"execute",
+{
+"command": "layout.rename"
+}
+],
+[
+"execute",
+{
+"command": "layout.copy"
+}
+],
+[
+"execute",
+{
+"command": "layout.list"
+}
+],
+[
+"execute",
+{
+"command": "layout.saveas"
+}
+],
+[
+"execute",
+{
+"command": "mview"
+}
+],
+[
+"execute",
+{
+"command": "mview.polygonal"
+}
+],
+[
+"execute",
+{
+"command": "vpclip"
+}
+],
+[
+"execute",
+{
+"command": "vports"
+}
+],
+[
+"execute",
+{
+"command": "vports.1"
+}
+],
+[
+"execute",
+{
+"command": "vports.2"
+}
+],
+[
+"execute",
+{
+"command": "vports.3"
+}
+],
+[
+"execute",
+{
+"command": "vports.4"
+}
+],
+[
+"execute",
+{
+"command": "viewport.set"
+}
+],
+[
+"execute",
+{
+"command": "vplayer"
+}
+],
+[
+"execute",
+{
+"command": "pagesetup"
+}
+],
+[
+"execute",
+{
+"command": "plot"
+}
+],
+[
+"execute",
+{
+"command": "-pagesetup"
+}
+],
+[
+"execute",
+{
+"command": "-plot"
+}
+],
+[
+"execute",
+{
+"command": "exportpdf"
+}
+],
+[
+"execute",
+{
+"command": "mspace"
+}
+],
+[
+"execute",
+{
+"command": "pspace"
+}
+],
+[
+"execute",
+{
+"command": "plotstyle"
+}
+],
+[
+"execute",
+{
+"command": "stylesmanager"
+}
+],
+[
+"execute",
+{
+"command": "plotwindow"
+}
+],
+[
+"execute",
+{
+"command": "plottermanager"
+}
+],
+[
+"execute",
+{
+"command": "-plottermanager"
+}
+],
+[
+"execute",
+{
+"command": "import"
+}
+],
+[
+"execute",
+{
+"command": "pdfimport"
+}
+]
+]
+},
+{
+"имя": "команды 10",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_drawing",
+{
+"metric": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "export"
+}
+],
+[
+"execute",
+{
+"command": "preview"
+}
+],
+[
+"execute",
+{
+"command": "publish"
+}
+],
+[
+"execute",
+{
+"command": "pdfbook"
+}
+],
+[
+"execute",
+{
+"command": "attach"
+}
+],
+[
+"execute",
+{
+"command": "share"
+}
+],
+[
+"execute",
+{
+"command": "3dorbit"
+}
+],
+[
+"execute",
+{
+"command": "imageattach"
+}
+],
+[
+"execute",
+{
+"command": "pasteimage"
+}
+],
+[
+"execute",
+{
+"command": "image"
+}
+],
+[
+"execute",
+{
+"command": "imageframe"
+}
+],
+[
+"execute",
+{
+"command": "imagepositionlock"
+}
+],
+[
+"execute",
+{
+"command": "properties"
+}
+],
+[
+"execute",
+{
+"command": "properties.set"
+}
+],
+[
+"execute",
+{
+"command": "chprop"
+}
+],
+[
+"execute",
+{
+"command": "change"
+}
+],
+[
+"execute",
+{
+"command": "properties.describe"
+}
+],
+[
+"execute",
+{
+"command": "matchprop"
+}
+],
+[
+"execute",
+{
+"command": "color"
+}
+],
+[
+"execute",
+{
+"command": "linetype"
+}
+],
+[
+"execute",
+{
+"command": "hatch.patterns"
+}
+],
+[
+"execute",
+{
+"command": "-linetype"
+}
+],
+[
+"execute",
+{
+"command": "lweight"
+}
+],
+[
+"execute",
+{
+"command": "ltscale"
+}
+],
+[
+"execute",
+{
+"command": "units"
+}
+],
+[
+"execute",
+{
+"command": "-units"
+}
+],
+[
+"execute",
+{
+"command": "thickness"
+}
+],
+[
+"execute",
+{
+"command": "limits"
+}
+],
+[
+"execute",
+{
+"command": "style"
+}
+],
+[
+"execute",
+{
+"command": "style.list"
+}
+],
+[
+"execute",
+{
+"command": "style.rename"
+}
+],
+[
+"execute",
+{
+"command": "style.delete"
+}
+],
+[
+"execute",
+{
+"command": "style.current"
+}
+],
+[
+"execute",
+{
+"command": "dimstyle"
+}
+],
+[
+"execute",
+{
+"command": "dimstyle.dimension"
+}
+],
+[
+"execute",
+{
+"command": "dimstyle.list"
+}
+],
+[
+"execute",
+{
+"command": "dimstyle.rename"
+}
+],
+[
+"execute",
+{
+"command": "dimstyle.delete"
+}
+],
+[
+"execute",
+{
+"command": "dimstyle.current"
+}
+],
+[
+"execute",
+{
+"command": "dimstyle.override"
+}
+]
+]
+},
+{
+"имя": "команды 11",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_drawing",
+{
+"metric": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "tablestyle"
+}
+],
+[
+"execute",
+{
+"command": "mleaderstyle"
+}
+],
+[
+"execute",
+{
+"command": "ddptype"
+}
+],
+[
+"execute",
+{
+"command": "rename"
+}
+],
+[
+"execute",
+{
+"command": "dist"
+}
+],
+[
+"execute",
+{
+"command": "id"
+}
+],
+[
+"execute",
+{
+"command": "list"
+}
+],
+[
+"execute",
+{
+"command": "area"
+}
+],
+[
+"execute",
+{
+"command": "time"
+}
+],
+[
+"execute",
+{
+"command": "status"
+}
+],
+[
+"execute",
+{
+"command": "drawing.inspect"
+}
+],
+[
+"execute",
+{
+"command": "entities"
+}
+],
+[
+"execute",
+{
+"command": "shapes"
+}
+],
+[
+"execute",
+{
+"command": "usage"
+}
+],
+[
+"execute",
+{
+"command": "loops"
+}
+],
+[
+"execute",
+{
+"command": "texts"
+}
+],
+[
+"execute",
+{
+"command": "countlist"
+}
+],
+[
+"execute",
+{
+"command": "counttable"
+}
+],
+[
+"execute",
+{
+"command": "count"
+}
+],
+[
+"execute",
+{
+"command": "union"
+}
+],
+[
+"execute",
+{
+"command": "subtract"
+}
+],
+[
+"execute",
+{
+"command": "intersect"
+}
+],
+[
+"execute",
+{
+"command": "massprop"
+}
+],
+[
+"execute",
+{
+"command": "ortho"
+}
+],
+[
+"execute",
+{
+"command": "grid"
+}
+],
+[
+"execute",
+{
+"command": "snap"
+}
+],
+[
+"execute",
+{
+"command": "polar"
+}
+],
+[
+"execute",
+{
+"command": "otrack"
+}
+],
+[
+"execute",
+{
+"command": "dynmode"
+}
+],
+[
+"execute",
+{
+"command": "lwdisplay"
+}
+],
+[
+"execute",
+{
+"command": "isodraft"
+}
+],
+[
+"execute",
+{
+"command": "isoplane"
+}
+],
+[
+"execute",
+{
+"command": "transparencydisplay"
+}
+],
+[
+"execute",
+{
+"command": "qpmode"
+}
+],
+[
+"execute",
+{
+"command": "selectioncycling"
+}
+],
+[
+"execute",
+{
+"command": "osnap"
+}
+],
+[
+"execute",
+{
+"command": "dsettings"
+}
+],
+[
+"execute",
+{
+"command": "setvar"
+}
+],
+[
+"execute",
+{
+"command": "getvar"
+}
+],
+[
+"execute",
+{
+"command": "sysvars"
+}
+]
+]
+},
+{
+"имя": "команды 12",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_drawing",
+{
+"metric": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "options"
+}
+],
+[
+"execute",
+{
+"command": "menubar"
+}
+],
+[
+"execute",
+{
+"command": "toolbar"
+}
+],
+[
+"execute",
+{
+"command": "cal"
+}
+],
+[
+"execute",
+{
+"command": "quickcalc.pick"
+}
+],
+[
+"execute",
+{
+"command": "find"
+}
+],
+[
+"execute",
+{
+"command": "measuregeom"
+}
+],
+[
+"execute",
+{
+"command": "radius.measure"
+}
+],
+[
+"execute",
+{
+"command": "angle.measure"
+}
+],
+[
+"execute",
+{
+"command": "parallel.check"
+}
+],
+[
+"execute",
+{
+"command": "volume.measure"
+}
+],
+[
+"execute",
+{
+"command": "table"
+}
+],
+[
+"execute",
+{
+"command": "table.set"
+}
+],
+[
+"execute",
+{
+"command": "table.insertrow"
+}
+],
+[
+"execute",
+{
+"command": "table.deleterow"
+}
+],
+[
+"execute",
+{
+"command": "table.insertcol"
+}
+],
+[
+"execute",
+{
+"command": "table.deletecol"
+}
+],
+[
+"execute",
+{
+"command": "table.merge"
+}
+],
+[
+"execute",
+{
+"command": "table.unmerge"
+}
+],
+[
+"execute",
+{
+"command": "pastetable"
+}
+],
+[
+"execute",
+{
+"command": "tablestyle.cellstyle"
+}
+],
+[
+"execute",
+{
+"command": "table.cellstyle"
+}
+],
+[
+"execute",
+{
+"command": "table.formula"
+}
+],
+[
+"execute",
+{
+"command": "table.recalc"
+}
+],
+[
+"execute",
+{
+"command": "tabledit"
+}
+],
+[
+"execute",
+{
+"command": "tableexport"
+}
+],
+[
+"execute",
+{
+"command": "table.break"
+}
+],
+[
+"execute",
+{
+"command": "datalink"
+}
+],
+[
+"execute",
+{
+"command": "datalinkupdate"
+}
+],
+[
+"execute",
+{
+"command": "tolerance"
+}
+],
+[
+"execute",
+{
+"command": "txt2mtxt"
+}
+],
+[
+"execute",
+{
+"command": "justifytext"
+}
+],
+[
+"execute",
+{
+"command": "scaletext"
+}
+],
+[
+"execute",
+{
+"command": "tcount"
+}
+],
+[
+"execute",
+{
+"command": "tcase"
+}
+],
+[
+"execute",
+{
+"command": "geomconstraint"
+}
+],
+[
+"execute",
+{
+"command": "gccoincident"
+}
+],
+[
+"execute",
+{
+"command": "gcperpendicular"
+}
+],
+[
+"execute",
+{
+"command": "gcparallel"
+}
+],
+[
+"execute",
+{
+"command": "gctangent"
+}
+]
+]
+},
+{
+"имя": "команды 13",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_drawing",
+{
+"metric": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "gchorizontal"
+}
+],
+[
+"execute",
+{
+"command": "gcvertical"
+}
+],
+[
+"execute",
+{
+"command": "gccollinear"
+}
+],
+[
+"execute",
+{
+"command": "gcconcentric"
+}
+],
+[
+"execute",
+{
+"command": "gcsmooth"
+}
+],
+[
+"execute",
+{
+"command": "gcsymmetric"
+}
+],
+[
+"execute",
+{
+"command": "gcequal"
+}
+],
+[
+"execute",
+{
+"command": "gcfix"
+}
+],
+[
+"execute",
+{
+"command": "autoconstrain"
+}
+],
+[
+"execute",
+{
+"command": "constraintbar"
+}
+],
+[
+"execute",
+{
+"command": "constraintbar.showall"
+}
+],
+[
+"execute",
+{
+"command": "constraintbar.hideall"
+}
+],
+[
+"execute",
+{
+"command": "dimconstraint"
+}
+],
+[
+"execute",
+{
+"command": "dcaligned"
+}
+],
+[
+"execute",
+{
+"command": "dchorizontal"
+}
+],
+[
+"execute",
+{
+"command": "dcvertical"
+}
+],
+[
+"execute",
+{
+"command": "dcangular"
+}
+],
+[
+"execute",
+{
+"command": "dcradius"
+}
+],
+[
+"execute",
+{
+"command": "dcdiameter"
+}
+],
+[
+"execute",
+{
+"command": "dclinear"
+}
+],
+[
+"execute",
+{
+"command": "dcdisplay"
+}
+],
+[
+"execute",
+{
+"command": "dcdisplay.showall"
+}
+],
+[
+"execute",
+{
+"command": "dcdisplay.hideall"
+}
+],
+[
+"execute",
+{
+"command": "delconstraint"
+}
+],
+[
+"execute",
+{
+"command": "parameters"
+}
+],
+[
+"execute",
+{
+"command": "constraintsettings"
+}
+],
+[
+"execute",
+{
+"command": "constraintinfer"
+}
+],
+[
+"execute",
+{
+"command": "constraints.inspect"
+}
+],
+[
+"execute",
+{
+"command": "constraints.dof"
+}
+],
+[
+"execute",
+{
+"command": "appload"
+}
+],
+[
+"execute",
+{
+"command": "lisp"
+}
+]
+]
+}
+],
+"файлы": [
+{
+"имя": "чертёж",
+"ждать": 180,
+"команды": [
+[
+"sample",
+"bracket",
+"{r}/bracket.dxf"
+],
+[
+"sample",
+"floorplan",
+"{r}/plan.dwg"
+],
+[
+"convert",
+"{r}/bracket.dxf",
+"{r}/bracket.dwg"
+],
+[
+"convert",
+"{r}/plan.dwg",
+"{r}/plan.dxf"
+],
+[
+"convert",
+"{r}/bracket.dxf",
+"{r}/bracket.svg"
+],
+[
+"convert",
+"{r}/plan.dwg",
+"{r}/plan.pdf"
+],
+[
+"convert",
+"{r}/bracket.dxf",
+"{r}/bracket.png"
+],
+[
+"info",
+"{r}/plan.dxf"
+],
+[
+"roundtrip",
+"{r}/bracket.dxf",
+"--out",
+"{r}/report"
+],
+[
+"run",
+"--metric",
+"--script",
+"line\\n0,0\\n50,20\\n\\ncircle\\n10,10\\n5",
+"--save",
+"{r}/own.dxf"
+]
+]
+}
+]
+}
