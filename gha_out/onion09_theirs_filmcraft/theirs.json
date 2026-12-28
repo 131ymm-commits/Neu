@@ -1,0 +1,49 @@
+{
+ "клон": "filmcraft",
+ "снимок": "4ef95a732e822f78ff1aef9b28add26af7b1e263",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "cpal": [
+   "46a1628163de"
+  ],
+  "craft-libs": [
+   "52b9746cbc2f"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "winprint.rs": [
+   "08c5460c2874"
+  ],
+  "egui": [
+   "327a96f97134"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [
+  "repository = \"https://github.com/storytold/filmcraft\""
+ ],
+ "ставит себе": [
+  "run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends libasound2-dev libxkbcommon-dev libwayland-dev"
+ ],
+ "своя ревизия": "52b9746cbc2f",
+ "минут всего": 31.3,
+ "у издателя": {
+  "конец": "ac0624ea55d7",
+  "ревизии библиотеки": [
+   "cdc0c31a0585"
+  ],
+  "проверки": {
+   "filmcraft-ui-egui agents::tests::the_link_follows_the_switch_and_hands_requests_to_the_app": true,
+   "filmcraft-ui-egui::it media_search_ui::search_unused_sources_and_open_a_hit_without_editing_the_document": true,
+   "filmcraft-ui-egui::it mixer_ui::clip_mixer_strips_follow_the_playhead": true,
+   "filmcraft-ui-egui::it mixer_ui::track_mixer_controls_by_id_and_by_drag": true,
+   "filmcraft-ui-egui::it panels_ui::opening_presets_folder_scans_the_library": true,
+   "filmcraft-ui-egui::it color_ui::lumetri_presets_in_the_effects_panel": true,
+   "filmcraft-ui-egui::it timeline_tabs_ui::a_reopened_project_shows_its_tabs_as_they_were_left": true,
+   "filmcraft-ui-egui::it transform_handles_ui::transform_effect_handles_and_double_click_selection": true
+  }
+ }
+}
