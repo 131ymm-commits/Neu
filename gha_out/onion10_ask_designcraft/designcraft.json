@@ -1,0 +1,4793 @@
+{
+"разговоры": [
+{
+"имя": "инструменты",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"просьбы": [
+[
+"list_commands",
+{}
+],
+[
+"execute",
+{}
+],
+[
+"batch",
+{}
+],
+[
+"inspect_document",
+{}
+],
+[
+"get_story",
+{}
+],
+[
+"set_story_text",
+{}
+],
+[
+"new_document",
+{}
+],
+[
+"open_document",
+{}
+],
+[
+"save_document",
+{}
+],
+[
+"place_image",
+{}
+],
+[
+"render_page",
+{}
+],
+[
+"export_png",
+{}
+],
+[
+"screenshot",
+{}
+],
+[
+"agent_folders",
+{}
+],
+[
+"select_tool",
+{}
+],
+[
+"pointer",
+{}
+],
+[
+"key",
+{}
+],
+[
+"type_text",
+{}
+],
+[
+"ime",
+{}
+],
+[
+"click",
+{}
+],
+[
+"drag",
+{}
+],
+[
+"menu_list",
+{}
+],
+[
+"ui_inspect",
+{}
+],
+[
+"ui_set",
+{}
+],
+[
+"dialog_set",
+{}
+],
+[
+"dialog_confirm",
+{}
+],
+[
+"dialog_cancel",
+{}
+]
+]
+},
+{
+"имя": "команды 1",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_document",
+{
+"sample": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "file.new"
+}
+],
+[
+"execute",
+{
+"command": "file.newSample"
+}
+],
+[
+"execute",
+{
+"command": "file.presets"
+}
+],
+[
+"execute",
+{
+"command": "file.savePreset"
+}
+],
+[
+"execute",
+{
+"command": "file.deletePreset"
+}
+],
+[
+"execute",
+{
+"command": "file.open"
+}
+],
+[
+"execute",
+{
+"command": "file.openBytes"
+}
+],
+[
+"execute",
+{
+"command": "file.openPackage"
+}
+],
+[
+"execute",
+{
+"command": "font.loadDocumentFonts"
+}
+],
+[
+"execute",
+{
+"command": "file.openRecent"
+}
+],
+[
+"execute",
+{
+"command": "file.recentFiles"
+}
+],
+[
+"execute",
+{
+"command": "file.clearRecent"
+}
+],
+[
+"execute",
+{
+"command": "file.save"
+}
+],
+[
+"execute",
+{
+"command": "file.saveAs"
+}
+],
+[
+"execute",
+{
+"command": "file.saveACopy"
+}
+],
+[
+"execute",
+{
+"command": "file.idmlLosses"
+}
+],
+[
+"execute",
+{
+"command": "file.revert"
+}
+],
+[
+"execute",
+{
+"command": "file.recovery.list"
+}
+],
+[
+"execute",
+{
+"command": "file.recovery.save"
+}
+],
+[
+"execute",
+{
+"command": "file.recovery.progress"
+}
+],
+[
+"execute",
+{
+"command": "file.recovery.open"
+}
+],
+[
+"execute",
+{
+"command": "file.serialize"
+}
+],
+[
+"execute",
+{
+"command": "file.close"
+}
+],
+[
+"execute",
+{
+"command": "file.activate"
+}
+],
+[
+"execute",
+{
+"command": "snippet.export"
+}
+],
+[
+"execute",
+{
+"command": "place.styles"
+}
+],
+[
+"execute",
+{
+"command": "place.sheets"
+}
+],
+[
+"execute",
+{
+"command": "snippet.place"
+}
+],
+[
+"execute",
+{
+"command": "place.load"
+}
+],
+[
+"execute",
+{
+"command": "place.drop"
+}
+],
+[
+"execute",
+{
+"command": "place.grid"
+}
+],
+[
+"execute",
+{
+"command": "place.contactSheet"
+}
+],
+[
+"execute",
+{
+"command": "place.skip"
+}
+],
+[
+"execute",
+{
+"command": "place.cycle"
+}
+],
+[
+"execute",
+{
+"command": "place.cancel"
+}
+],
+[
+"execute",
+{
+"command": "file.place"
+}
+],
+[
+"execute",
+{
+"command": "file.info"
+}
+],
+[
+"execute",
+{
+"command": "file.info.get"
+}
+],
+[
+"execute",
+{
+"command": "file.exportIdml"
+}
+],
+[
+"execute",
+{
+"command": "file.openIdml"
+}
+]
+]
+},
+{
+"имя": "команды 2",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_document",
+{
+"sample": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "file.exportPdf"
+}
+],
+[
+"execute",
+{
+"command": "document.outputSettings"
+}
+],
+[
+"execute",
+{
+"command": "file.pdfPresets"
+}
+],
+[
+"execute",
+{
+"command": "file.exportEpub"
+}
+],
+[
+"execute",
+{
+"command": "document.epubSplit"
+}
+],
+[
+"execute",
+{
+"command": "file.exportFixedEpub"
+}
+],
+[
+"execute",
+{
+"command": "file.printBooklet"
+}
+],
+[
+"execute",
+{
+"command": "file.exportHtml"
+}
+],
+[
+"execute",
+{
+"command": "file.exportPptx"
+}
+],
+[
+"execute",
+{
+"command": "file.exportPng"
+}
+],
+[
+"execute",
+{
+"command": "file.exportJpeg"
+}
+],
+[
+"execute",
+{
+"command": "file.exportText"
+}
+],
+[
+"execute",
+{
+"command": "file.exportBatch"
+}
+],
+[
+"execute",
+{
+"command": "file.exportPresets"
+}
+],
+[
+"execute",
+{
+"command": "file.saveExportPreset"
+}
+],
+[
+"execute",
+{
+"command": "file.deleteExportPreset"
+}
+],
+[
+"execute",
+{
+"command": "preset.kinds"
+}
+],
+[
+"execute",
+{
+"command": "preset.list"
+}
+],
+[
+"execute",
+{
+"command": "preset.get"
+}
+],
+[
+"execute",
+{
+"command": "preset.save"
+}
+],
+[
+"execute",
+{
+"command": "preset.duplicate"
+}
+],
+[
+"execute",
+{
+"command": "preset.rename"
+}
+],
+[
+"execute",
+{
+"command": "preset.delete"
+}
+],
+[
+"execute",
+{
+"command": "preset.setDefault"
+}
+],
+[
+"execute",
+{
+"command": "preset.export"
+}
+],
+[
+"execute",
+{
+"command": "preset.import"
+}
+],
+[
+"execute",
+{
+"command": "preset.embed"
+}
+],
+[
+"execute",
+{
+"command": "preset.unembed"
+}
+],
+[
+"execute",
+{
+"command": "edit.undo"
+}
+],
+[
+"execute",
+{
+"command": "edit.redo"
+}
+],
+[
+"execute",
+{
+"command": "selection.set"
+}
+],
+[
+"execute",
+{
+"command": "selection.toggle"
+}
+],
+[
+"execute",
+{
+"command": "selection.key"
+}
+],
+[
+"execute",
+{
+"command": "edit.selectAll"
+}
+],
+[
+"execute",
+{
+"command": "edit.deselectAll"
+}
+],
+[
+"execute",
+{
+"command": "edit.clear"
+}
+],
+[
+"execute",
+{
+"command": "edit.copy"
+}
+],
+[
+"execute",
+{
+"command": "edit.cut"
+}
+],
+[
+"execute",
+{
+"command": "edit.pasteWithoutFormatting"
+}
+],
+[
+"execute",
+{
+"command": "edit.paste"
+}
+]
+]
+},
+{
+"имя": "команды 3",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_document",
+{
+"sample": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "edit.pasteInto"
+}
+],
+[
+"execute",
+{
+"command": "edit.pasteInPlace"
+}
+],
+[
+"execute",
+{
+"command": "edit.duplicate"
+}
+],
+[
+"execute",
+{
+"command": "edit.preview"
+}
+],
+[
+"execute",
+{
+"command": "edit.commitPreview"
+}
+],
+[
+"execute",
+{
+"command": "edit.cancelPreview"
+}
+],
+[
+"execute",
+{
+"command": "edit.history.go"
+}
+],
+[
+"execute",
+{
+"command": "edit.history.delete"
+}
+],
+[
+"execute",
+{
+"command": "edit.history.clear"
+}
+],
+[
+"execute",
+{
+"command": "edit.history.newDocument"
+}
+],
+[
+"execute",
+{
+"command": "document.history.states"
+}
+],
+[
+"execute",
+{
+"command": "edit.pasteImage"
+}
+],
+[
+"execute",
+{
+"command": "edit.pasteSvg"
+}
+],
+[
+"execute",
+{
+"command": "endnote.insert"
+}
+],
+[
+"execute",
+{
+"command": "endnote.edit"
+}
+],
+[
+"execute",
+{
+"command": "endnote.delete"
+}
+],
+[
+"execute",
+{
+"command": "endnote.list"
+}
+],
+[
+"execute",
+{
+"command": "endnote.options"
+}
+],
+[
+"execute",
+{
+"command": "note.new"
+}
+],
+[
+"execute",
+{
+"command": "note.convertFromText"
+}
+],
+[
+"execute",
+{
+"command": "note.edit"
+}
+],
+[
+"execute",
+{
+"command": "note.delete"
+}
+],
+[
+"execute",
+{
+"command": "note.convertToText"
+}
+],
+[
+"execute",
+{
+"command": "note.split"
+}
+],
+[
+"execute",
+{
+"command": "note.list"
+}
+],
+[
+"execute",
+{
+"command": "note.previous"
+}
+],
+[
+"execute",
+{
+"command": "note.next"
+}
+],
+[
+"execute",
+{
+"command": "frame.create"
+}
+],
+[
+"execute",
+{
+"command": "line.create"
+}
+],
+[
+"execute",
+{
+"command": "transform.move"
+}
+],
+[
+"execute",
+{
+"command": "transform.resize"
+}
+],
+[
+"execute",
+{
+"command": "transform.rotate"
+}
+],
+[
+"execute",
+{
+"command": "transform.scale"
+}
+],
+[
+"execute",
+{
+"command": "transform.again"
+}
+],
+[
+"execute",
+{
+"command": "transform.clear"
+}
+],
+[
+"execute",
+{
+"command": "transform.shear"
+}
+],
+[
+"execute",
+{
+"command": "object.matchAttributes"
+}
+],
+[
+"execute",
+{
+"command": "transform.flip"
+}
+],
+[
+"execute",
+{
+"command": "transform.set"
+}
+],
+[
+"execute",
+{
+"command": "transform.info"
+}
+]
+]
+},
+{
+"имя": "команды 4",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_document",
+{
+"sample": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "object.arrange"
+}
+],
+[
+"execute",
+{
+"command": "object.bringToFront"
+}
+],
+[
+"execute",
+{
+"command": "object.bringForward"
+}
+],
+[
+"execute",
+{
+"command": "object.sendBackward"
+}
+],
+[
+"execute",
+{
+"command": "object.sendToBack"
+}
+],
+[
+"execute",
+{
+"command": "object.group"
+}
+],
+[
+"execute",
+{
+"command": "object.ungroup"
+}
+],
+[
+"execute",
+{
+"command": "object.lock"
+}
+],
+[
+"execute",
+{
+"command": "object.unlockAll"
+}
+],
+[
+"execute",
+{
+"command": "object.hide"
+}
+],
+[
+"execute",
+{
+"command": "object.showAll"
+}
+],
+[
+"execute",
+{
+"command": "object.setFlags"
+}
+],
+[
+"execute",
+{
+"command": "object.fill"
+}
+],
+[
+"execute",
+{
+"command": "object.swapFillStroke"
+}
+],
+[
+"execute",
+{
+"command": "object.defaultFillStroke"
+}
+],
+[
+"execute",
+{
+"command": "object.stroke"
+}
+],
+[
+"execute",
+{
+"command": "object.opacity"
+}
+],
+[
+"execute",
+{
+"command": "object.dropShadow"
+}
+],
+[
+"execute",
+{
+"command": "object.innerShadow"
+}
+],
+[
+"execute",
+{
+"command": "object.outerGlow"
+}
+],
+[
+"execute",
+{
+"command": "object.exportOptions"
+}
+],
+[
+"execute",
+{
+"command": "object.innerGlow"
+}
+],
+[
+"execute",
+{
+"command": "object.bevel"
+}
+],
+[
+"execute",
+{
+"command": "object.satin"
+}
+],
+[
+"execute",
+{
+"command": "object.directionalFeather"
+}
+],
+[
+"execute",
+{
+"command": "object.effects"
+}
+],
+[
+"execute",
+{
+"command": "object.clearEffects"
+}
+],
+[
+"execute",
+{
+"command": "object.levels"
+}
+],
+[
+"execute",
+{
+"command": "object.feather"
+}
+],
+[
+"execute",
+{
+"command": "object.content"
+}
+],
+[
+"execute",
+{
+"command": "object.textFrameOptions"
+}
+],
+[
+"execute",
+{
+"command": "object.cornerOptions"
+}
+],
+[
+"execute",
+{
+"command": "object.textWrap"
+}
+],
+[
+"execute",
+{
+"command": "object.fit"
+}
+],
+[
+"execute",
+{
+"command": "object.fittingOptions"
+}
+],
+[
+"execute",
+{
+"command": "object.clearFittingOptions"
+}
+],
+[
+"execute",
+{
+"command": "object.rename"
+}
+],
+[
+"execute",
+{
+"command": "edit.stepAndRepeat"
+}
+],
+[
+"execute",
+{
+"command": "path.create"
+}
+],
+[
+"execute",
+{
+"command": "path.appendAnchor"
+}
+]
+]
+},
+{
+"имя": "команды 5",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_document",
+{
+"sample": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "path.setAnchor"
+}
+],
+[
+"execute",
+{
+"command": "path.reverse"
+}
+],
+[
+"execute",
+{
+"command": "path.close"
+}
+],
+[
+"execute",
+{
+"command": "path.moveAnchors"
+}
+],
+[
+"execute",
+{
+"command": "object.align"
+}
+],
+[
+"execute",
+{
+"command": "object.distribute"
+}
+],
+[
+"execute",
+{
+"command": "tool.polygonSettings"
+}
+],
+[
+"execute",
+{
+"command": "gap.move"
+}
+],
+[
+"execute",
+{
+"command": "frame.grid"
+}
+],
+[
+"execute",
+{
+"command": "object.clippingPath"
+}
+],
+[
+"execute",
+{
+"command": "object.clippingPathOptions"
+}
+],
+[
+"execute",
+{
+"command": "object.primaryTextFrame"
+}
+],
+[
+"execute",
+{
+"command": "object.attributes"
+}
+],
+[
+"execute",
+{
+"command": "object.globalLight"
+}
+],
+[
+"execute",
+{
+"command": "object.label"
+}
+],
+[
+"execute",
+{
+"command": "object.altText"
+}
+],
+[
+"execute",
+{
+"command": "object.transparencyGroup"
+}
+],
+[
+"execute",
+{
+"command": "object.findByLabel"
+}
+],
+[
+"execute",
+{
+"command": "object.setLayer"
+}
+],
+[
+"execute",
+{
+"command": "object.reorder"
+}
+],
+[
+"execute",
+{
+"command": "path.addAnchor"
+}
+],
+[
+"execute",
+{
+"command": "path.deleteAnchor"
+}
+],
+[
+"execute",
+{
+"command": "path.convertAnchor"
+}
+],
+[
+"execute",
+{
+"command": "path.erase"
+}
+],
+[
+"execute",
+{
+"command": "path.smooth"
+}
+],
+[
+"execute",
+{
+"command": "path.join"
+}
+],
+[
+"execute",
+{
+"command": "path.deletePoints"
+}
+],
+[
+"execute",
+{
+"command": "path.convertPoints"
+}
+],
+[
+"execute",
+{
+"command": "object.textWrapPath"
+}
+],
+[
+"execute",
+{
+"command": "article.list"
+}
+],
+[
+"execute",
+{
+"command": "article.new"
+}
+],
+[
+"execute",
+{
+"command": "article.add"
+}
+],
+[
+"execute",
+{
+"command": "article.remove"
+}
+],
+[
+"execute",
+{
+"command": "article.options"
+}
+],
+[
+"execute",
+{
+"command": "article.delete"
+}
+],
+[
+"execute",
+{
+"command": "object.makeCompoundPath"
+}
+],
+[
+"execute",
+{
+"command": "object.releaseCompoundPath"
+}
+],
+[
+"execute",
+{
+"command": "type.createOutlines"
+}
+],
+[
+"execute",
+{
+"command": "object.pathfinder"
+}
+],
+[
+"execute",
+{
+"command": "object.gradientFeather"
+}
+]
+]
+},
+{
+"имя": "команды 6",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_document",
+{
+"sample": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "path.split"
+}
+],
+[
+"execute",
+{
+"command": "flex.add"
+}
+],
+[
+"execute",
+{
+"command": "flex.convert"
+}
+],
+[
+"execute",
+{
+"command": "flex.remove"
+}
+],
+[
+"execute",
+{
+"command": "flex.set"
+}
+],
+[
+"execute",
+{
+"command": "flex.reorder"
+}
+],
+[
+"execute",
+{
+"command": "book.new"
+}
+],
+[
+"execute",
+{
+"command": "book.open"
+}
+],
+[
+"execute",
+{
+"command": "book.openDocument"
+}
+],
+[
+"execute",
+{
+"command": "book.close"
+}
+],
+[
+"execute",
+{
+"command": "book.add"
+}
+],
+[
+"execute",
+{
+"command": "book.replace"
+}
+],
+[
+"execute",
+{
+"command": "book.select"
+}
+],
+[
+"execute",
+{
+"command": "book.move"
+}
+],
+[
+"execute",
+{
+"command": "book.remove"
+}
+],
+[
+"execute",
+{
+"command": "book.styleSource"
+}
+],
+[
+"execute",
+{
+"command": "book.save"
+}
+],
+[
+"execute",
+{
+"command": "book.saveAs"
+}
+],
+[
+"execute",
+{
+"command": "book.syncOptions"
+}
+],
+[
+"execute",
+{
+"command": "book.list"
+}
+],
+[
+"execute",
+{
+"command": "book.paginate"
+}
+],
+[
+"execute",
+{
+"command": "book.syncStyles"
+}
+],
+[
+"execute",
+{
+"command": "book.outsideFolder"
+}
+],
+[
+"execute",
+{
+"command": "book.refreshToc"
+}
+],
+[
+"execute",
+{
+"command": "book.tocFreshness"
+}
+],
+[
+"execute",
+{
+"command": "book.exportPdf"
+}
+],
+[
+"execute",
+{
+"command": "button.set"
+}
+],
+[
+"execute",
+{
+"command": "button.clear"
+}
+],
+[
+"execute",
+{
+"command": "button.addAction"
+}
+],
+[
+"execute",
+{
+"command": "button.editAction"
+}
+],
+[
+"execute",
+{
+"command": "button.removeAction"
+}
+],
+[
+"execute",
+{
+"command": "button.moveAction"
+}
+],
+[
+"execute",
+{
+"command": "button.hiddenUntilTriggered"
+}
+],
+[
+"execute",
+{
+"command": "form.set"
+}
+],
+[
+"execute",
+{
+"command": "form.clear"
+}
+],
+[
+"execute",
+{
+"command": "form.list"
+}
+],
+[
+"execute",
+{
+"command": "button.list"
+}
+],
+[
+"execute",
+{
+"command": "button.actionKinds"
+}
+],
+[
+"execute",
+{
+"command": "button.issues"
+}
+],
+[
+"execute",
+{
+"command": "button.press"
+}
+]
+]
+},
+{
+"имя": "команды 7",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_document",
+{
+"sample": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "button.previewState"
+}
+],
+[
+"execute",
+{
+"command": "button.resetPreview"
+}
+],
+[
+"execute",
+{
+"command": "object.caption"
+}
+],
+[
+"execute",
+{
+"command": "color.settings"
+}
+],
+[
+"execute",
+{
+"command": "color.assignProfiles"
+}
+],
+[
+"execute",
+{
+"command": "color.documentProfiles"
+}
+],
+[
+"execute",
+{
+"command": "color.loadProfile"
+}
+],
+[
+"execute",
+{
+"command": "color.convert"
+}
+],
+[
+"execute",
+{
+"command": "object.imageColorSettings"
+}
+],
+[
+"execute",
+{
+"command": "color.extractTheme"
+}
+],
+[
+"execute",
+{
+"command": "swatch.addColorTheme"
+}
+],
+[
+"execute",
+{
+"command": "changes.track"
+}
+],
+[
+"execute",
+{
+"command": "changes.list"
+}
+],
+[
+"execute",
+{
+"command": "changes.accept"
+}
+],
+[
+"execute",
+{
+"command": "changes.reject"
+}
+],
+[
+"execute",
+{
+"command": "changes.acceptAll"
+}
+],
+[
+"execute",
+{
+"command": "changes.rejectAll"
+}
+],
+[
+"execute",
+{
+"command": "condition.list"
+}
+],
+[
+"execute",
+{
+"command": "condition.new"
+}
+],
+[
+"execute",
+{
+"command": "condition.options"
+}
+],
+[
+"execute",
+{
+"command": "condition.delete"
+}
+],
+[
+"execute",
+{
+"command": "condition.apply"
+}
+],
+[
+"execute",
+{
+"command": "library.new"
+}
+],
+[
+"execute",
+{
+"command": "library.open"
+}
+],
+[
+"execute",
+{
+"command": "library.list"
+}
+],
+[
+"execute",
+{
+"command": "library.json"
+}
+],
+[
+"execute",
+{
+"command": "library.add"
+}
+],
+[
+"execute",
+{
+"command": "library.place"
+}
+],
+[
+"execute",
+{
+"command": "library.remove"
+}
+],
+[
+"execute",
+{
+"command": "conveyor.collect"
+}
+],
+[
+"execute",
+{
+"command": "conveyor.place"
+}
+],
+[
+"execute",
+{
+"command": "conveyor.list"
+}
+],
+[
+"execute",
+{
+"command": "conveyor.clear"
+}
+],
+[
+"execute",
+{
+"command": "library.close"
+}
+],
+[
+"execute",
+{
+"command": "list.bullets"
+}
+],
+[
+"execute",
+{
+"command": "list.numbers"
+}
+],
+[
+"execute",
+{
+"command": "list.define"
+}
+],
+[
+"execute",
+{
+"command": "list.delete"
+}
+],
+[
+"execute",
+{
+"command": "story.placeAndLink"
+}
+],
+[
+"execute",
+{
+"command": "story.links"
+}
+]
+]
+},
+{
+"имя": "команды 8",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_document",
+{
+"sample": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "story.updateLink"
+}
+],
+[
+"execute",
+{
+"command": "story.unlink"
+}
+],
+[
+"execute",
+{
+"command": "links.progress"
+}
+],
+[
+"execute",
+{
+"command": "story.marks"
+}
+],
+[
+"execute",
+{
+"command": "math.insert"
+}
+],
+[
+"execute",
+{
+"command": "math.svg"
+}
+],
+[
+"execute",
+{
+"command": "media.options"
+}
+],
+[
+"execute",
+{
+"command": "media.get"
+}
+],
+[
+"execute",
+{
+"command": "object.pdfLayers"
+}
+],
+[
+"execute",
+{
+"command": "object.pdfPageInfo"
+}
+],
+[
+"execute",
+{
+"command": "object.pdfPage"
+}
+],
+[
+"execute",
+{
+"command": "object.layerOptions"
+}
+],
+[
+"execute",
+{
+"command": "liquid.pageRule"
+}
+],
+[
+"execute",
+{
+"command": "liquid.object"
+}
+],
+[
+"execute",
+{
+"command": "guide.liquid"
+}
+],
+[
+"execute",
+{
+"command": "layout.createAlternate"
+}
+],
+[
+"execute",
+{
+"command": "layout.alternate.duplicate"
+}
+],
+[
+"execute",
+{
+"command": "layout.alternate.delete"
+}
+],
+[
+"execute",
+{
+"command": "layout.alternate.options"
+}
+],
+[
+"execute",
+{
+"command": "xml.tags"
+}
+],
+[
+"execute",
+{
+"command": "xml.newTag"
+}
+],
+[
+"execute",
+{
+"command": "xml.deleteTag"
+}
+],
+[
+"execute",
+{
+"command": "xml.tagText"
+}
+],
+[
+"execute",
+{
+"command": "xml.tag"
+}
+],
+[
+"execute",
+{
+"command": "xml.mapStyle"
+}
+],
+[
+"execute",
+{
+"command": "xml.structure"
+}
+],
+[
+"execute",
+{
+"command": "file.exportXml"
+}
+],
+[
+"execute",
+{
+"command": "xml.loadDtd"
+}
+],
+[
+"execute",
+{
+"command": "xml.deleteDtd"
+}
+],
+[
+"execute",
+{
+"command": "xml.validate"
+}
+],
+[
+"execute",
+{
+"command": "file.importXml"
+}
+],
+[
+"execute",
+{
+"command": "xml.newElement"
+}
+],
+[
+"execute",
+{
+"command": "xml.moveElement"
+}
+],
+[
+"execute",
+{
+"command": "xml.deleteElement"
+}
+],
+[
+"execute",
+{
+"command": "xml.setAttribute"
+}
+],
+[
+"execute",
+{
+"command": "xml.addUntagged"
+}
+],
+[
+"execute",
+{
+"command": "strokeStyle.list"
+}
+],
+[
+"execute",
+{
+"command": "strokeStyle.new"
+}
+],
+[
+"execute",
+{
+"command": "strokeStyle.delete"
+}
+],
+[
+"execute",
+{
+"command": "script.run"
+}
+]
+]
+},
+{
+"имя": "команды 9",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_document",
+{
+"sample": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "states.create"
+}
+],
+[
+"execute",
+{
+"command": "states.list"
+}
+],
+[
+"execute",
+{
+"command": "states.show"
+}
+],
+[
+"execute",
+{
+"command": "states.rename"
+}
+],
+[
+"execute",
+{
+"command": "states.release"
+}
+],
+[
+"execute",
+{
+"command": "page.transition"
+}
+],
+[
+"execute",
+{
+"command": "page.transitions"
+}
+],
+[
+"execute",
+{
+"command": "type.onPath"
+}
+],
+[
+"execute",
+{
+"command": "type.pathOptions"
+}
+],
+[
+"execute",
+{
+"command": "object.qrCode"
+}
+],
+[
+"execute",
+{
+"command": "select.firstAbove"
+}
+],
+[
+"execute",
+{
+"command": "select.nextAbove"
+}
+],
+[
+"execute",
+{
+"command": "select.nextBelow"
+}
+],
+[
+"execute",
+{
+"command": "select.lastBelow"
+}
+],
+[
+"execute",
+{
+"command": "select.container"
+}
+],
+[
+"execute",
+{
+"command": "select.content"
+}
+],
+[
+"execute",
+{
+"command": "select.nextInGroup"
+}
+],
+[
+"execute",
+{
+"command": "select.previousInGroup"
+}
+],
+[
+"execute",
+{
+"command": "object.convertShape"
+}
+],
+[
+"execute",
+{
+"command": "file.package"
+}
+],
+[
+"execute",
+{
+"command": "links.copyTo"
+}
+],
+[
+"execute",
+{
+"command": "file.printers"
+}
+],
+[
+"execute",
+{
+"command": "file.printerMedia"
+}
+],
+[
+"execute",
+{
+"command": "file.printerOptions"
+}
+],
+[
+"execute",
+{
+"command": "file.print"
+}
+],
+[
+"execute",
+{
+"command": "text.placeCaret"
+}
+],
+[
+"execute",
+{
+"command": "text.release"
+}
+],
+[
+"execute",
+{
+"command": "text.extendTo"
+}
+],
+[
+"execute",
+{
+"command": "text.selectWord"
+}
+],
+[
+"execute",
+{
+"command": "text.selectAt"
+}
+],
+[
+"execute",
+{
+"command": "type.pickUpFormat"
+}
+],
+[
+"execute",
+{
+"command": "text.selectSentence"
+}
+],
+[
+"execute",
+{
+"command": "text.selectParagraph"
+}
+],
+[
+"execute",
+{
+"command": "text.selectStory"
+}
+],
+[
+"execute",
+{
+"command": "text.select"
+}
+],
+[
+"execute",
+{
+"command": "text.insert"
+}
+],
+[
+"execute",
+{
+"command": "text.deleteSurrounding"
+}
+],
+[
+"execute",
+{
+"command": "text.delete"
+}
+],
+[
+"execute",
+{
+"command": "text.move"
+}
+],
+[
+"execute",
+{
+"command": "text.exitToFrame"
+}
+]
+]
+},
+{
+"имя": "команды 10",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_document",
+{
+"sample": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "story.setDirection"
+}
+],
+[
+"execute",
+{
+"command": "story.options"
+}
+],
+[
+"execute",
+{
+"command": "story.setText"
+}
+],
+[
+"execute",
+{
+"command": "story.replaceRange"
+}
+],
+[
+"execute",
+{
+"command": "story.get"
+}
+],
+[
+"execute",
+{
+"command": "type.fillWithPlaceholder"
+}
+],
+[
+"execute",
+{
+"command": "type.char"
+}
+],
+[
+"execute",
+{
+"command": "type.kernPair"
+}
+],
+[
+"execute",
+{
+"command": "type.para"
+}
+],
+[
+"execute",
+{
+"command": "type.align"
+}
+],
+[
+"execute",
+{
+"command": "type.alignLeft"
+}
+],
+[
+"execute",
+{
+"command": "type.alignCenter"
+}
+],
+[
+"execute",
+{
+"command": "type.alignRight"
+}
+],
+[
+"execute",
+{
+"command": "type.justify"
+}
+],
+[
+"execute",
+{
+"command": "type.justifyAll"
+}
+],
+[
+"execute",
+{
+"command": "type.bold"
+}
+],
+[
+"execute",
+{
+"command": "type.italic"
+}
+],
+[
+"execute",
+{
+"command": "type.swapFillStroke"
+}
+],
+[
+"execute",
+{
+"command": "type.underline"
+}
+],
+[
+"execute",
+{
+"command": "type.allCaps"
+}
+],
+[
+"execute",
+{
+"command": "type.tateChuYoko"
+}
+],
+[
+"execute",
+{
+"command": "type.ruby"
+}
+],
+[
+"execute",
+{
+"command": "type.kenten"
+}
+],
+[
+"execute",
+{
+"command": "type.shatai"
+}
+],
+[
+"execute",
+{
+"command": "type.autoTateChuYoko"
+}
+],
+[
+"execute",
+{
+"command": "type.gridSettings"
+}
+],
+[
+"execute",
+{
+"command": "type.rotateRoman"
+}
+],
+[
+"execute",
+{
+"command": "type.romanWordBreak"
+}
+],
+[
+"execute",
+{
+"command": "type.warichu"
+}
+],
+[
+"execute",
+{
+"command": "type.storyDirection"
+}
+],
+[
+"execute",
+{
+"command": "type.kernStep"
+}
+],
+[
+"execute",
+{
+"command": "type.sizeUp"
+}
+],
+[
+"execute",
+{
+"command": "type.sizeDown"
+}
+],
+[
+"execute",
+{
+"command": "type.leadingStep"
+}
+],
+[
+"execute",
+{
+"command": "type.changeCase"
+}
+],
+[
+"execute",
+{
+"command": "type.openType"
+}
+],
+[
+"execute",
+{
+"command": "style.breakLink"
+}
+],
+[
+"execute",
+{
+"command": "type.selectionAttrs"
+}
+],
+[
+"execute",
+{
+"command": "type.openTypeFeatures"
+}
+],
+[
+"execute",
+{
+"command": "type.feature"
+}
+]
+]
+},
+{
+"имя": "команды 11",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_document",
+{
+"sample": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "text.thread"
+}
+],
+[
+"execute",
+{
+"command": "text.unthread"
+}
+],
+[
+"execute",
+{
+"command": "text.removeFromThread"
+}
+],
+[
+"execute",
+{
+"command": "type.tabs.get"
+}
+],
+[
+"execute",
+{
+"command": "type.tabs.add"
+}
+],
+[
+"execute",
+{
+"command": "type.tabs.move"
+}
+],
+[
+"execute",
+{
+"command": "type.tabs.change"
+}
+],
+[
+"execute",
+{
+"command": "type.tabs.remove"
+}
+],
+[
+"execute",
+{
+"command": "type.tabs.clear"
+}
+],
+[
+"execute",
+{
+"command": "type.tabs.repeat"
+}
+],
+[
+"execute",
+{
+"command": "style.compositeFont.list"
+}
+],
+[
+"execute",
+{
+"command": "style.compositeFont.set"
+}
+],
+[
+"execute",
+{
+"command": "style.exportTag"
+}
+],
+[
+"execute",
+{
+"command": "style.paragraph.apply"
+}
+],
+[
+"execute",
+{
+"command": "style.character.apply"
+}
+],
+[
+"execute",
+{
+"command": "style.paragraph.redefine"
+}
+],
+[
+"execute",
+{
+"command": "style.character.redefine"
+}
+],
+[
+"execute",
+{
+"command": "style.paragraph.create"
+}
+],
+[
+"execute",
+{
+"command": "style.paragraph.edit"
+}
+],
+[
+"execute",
+{
+"command": "style.paragraph.delete"
+}
+],
+[
+"execute",
+{
+"command": "style.character.create"
+}
+],
+[
+"execute",
+{
+"command": "style.character.edit"
+}
+],
+[
+"execute",
+{
+"command": "style.character.delete"
+}
+],
+[
+"execute",
+{
+"command": "style.list"
+}
+],
+[
+"execute",
+{
+"command": "style.sort"
+}
+],
+[
+"execute",
+{
+"command": "style.object.apply"
+}
+],
+[
+"execute",
+{
+"command": "style.object.create"
+}
+],
+[
+"execute",
+{
+"command": "style.object.edit"
+}
+],
+[
+"execute",
+{
+"command": "style.object.delete"
+}
+],
+[
+"execute",
+{
+"command": "style.object.duplicate"
+}
+],
+[
+"execute",
+{
+"command": "style.object.clearOverrides"
+}
+],
+[
+"execute",
+{
+"command": "swatch.create"
+}
+],
+[
+"execute",
+{
+"command": "swatch.new"
+}
+],
+[
+"execute",
+{
+"command": "object.gradient"
+}
+],
+[
+"execute",
+{
+"command": "style.group"
+}
+],
+[
+"execute",
+{
+"command": "style.group.create"
+}
+],
+[
+"execute",
+{
+"command": "style.group.rename"
+}
+],
+[
+"execute",
+{
+"command": "style.setDefault"
+}
+],
+[
+"execute",
+{
+"command": "style.duplicate"
+}
+],
+[
+"execute",
+{
+"command": "style.copyToGroup"
+}
+]
+]
+},
+{
+"имя": "команды 12",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_document",
+{
+"sample": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "style.delete"
+}
+],
+[
+"execute",
+{
+"command": "style.group.delete"
+}
+],
+[
+"execute",
+{
+"command": "style.save"
+}
+],
+[
+"execute",
+{
+"command": "swatch.load"
+}
+],
+[
+"execute",
+{
+"command": "swatch.save"
+}
+],
+[
+"execute",
+{
+"command": "object.color"
+}
+],
+[
+"execute",
+{
+"command": "color.sample"
+}
+],
+[
+"execute",
+{
+"command": "swatch.addToSwatches"
+}
+],
+[
+"execute",
+{
+"command": "swatch.options"
+}
+],
+[
+"execute",
+{
+"command": "swatch.addUnnamed"
+}
+],
+[
+"execute",
+{
+"command": "swatch.delete"
+}
+],
+[
+"execute",
+{
+"command": "ink.list"
+}
+],
+[
+"execute",
+{
+"command": "ink.options"
+}
+],
+[
+"execute",
+{
+"command": "swatch.newColorGroup"
+}
+],
+[
+"execute",
+{
+"command": "swatch.moveToGroup"
+}
+],
+[
+"execute",
+{
+"command": "swatch.ungroupColorGroup"
+}
+],
+[
+"execute",
+{
+"command": "swatch.renameColorGroup"
+}
+],
+[
+"execute",
+{
+"command": "ink.separations"
+}
+],
+[
+"execute",
+{
+"command": "file.flattenerPreview"
+}
+],
+[
+"execute",
+{
+"command": "style.load"
+}
+],
+[
+"execute",
+{
+"command": "style.load.list"
+}
+],
+[
+"execute",
+{
+"command": "style.cell.create"
+}
+],
+[
+"execute",
+{
+"command": "style.cell.apply"
+}
+],
+[
+"execute",
+{
+"command": "style.cell.edit"
+}
+],
+[
+"execute",
+{
+"command": "style.cell.duplicate"
+}
+],
+[
+"execute",
+{
+"command": "style.cell.delete"
+}
+],
+[
+"execute",
+{
+"command": "style.table.create"
+}
+],
+[
+"execute",
+{
+"command": "style.table.apply"
+}
+],
+[
+"execute",
+{
+"command": "style.table.edit"
+}
+],
+[
+"execute",
+{
+"command": "style.table.duplicate"
+}
+],
+[
+"execute",
+{
+"command": "style.table.delete"
+}
+],
+[
+"execute",
+{
+"command": "style.table.setDefault"
+}
+],
+[
+"execute",
+{
+"command": "style.cell.redefine"
+}
+],
+[
+"execute",
+{
+"command": "style.table.redefine"
+}
+],
+[
+"execute",
+{
+"command": "style.cell.clearOverrides"
+}
+],
+[
+"execute",
+{
+"command": "style.table.clearOverrides"
+}
+],
+[
+"execute",
+{
+"command": "style.cell.clearUndefined"
+}
+],
+[
+"execute",
+{
+"command": "style.cell.breakLink"
+}
+],
+[
+"execute",
+{
+"command": "style.table.breakLink"
+}
+],
+[
+"execute",
+{
+"command": "table.styleOverrides"
+}
+]
+]
+},
+{
+"имя": "команды 13",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_document",
+{
+"sample": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "table.insert"
+}
+],
+[
+"execute",
+{
+"command": "table.convertFromText"
+}
+],
+[
+"execute",
+{
+"command": "table.convertToText"
+}
+],
+[
+"execute",
+{
+"command": "table.insertRow"
+}
+],
+[
+"execute",
+{
+"command": "table.insertRowAbove"
+}
+],
+[
+"execute",
+{
+"command": "table.insertRowBelow"
+}
+],
+[
+"execute",
+{
+"command": "table.insertColumn"
+}
+],
+[
+"execute",
+{
+"command": "table.insertColumnLeft"
+}
+],
+[
+"execute",
+{
+"command": "table.insertColumnRight"
+}
+],
+[
+"execute",
+{
+"command": "table.deleteRow"
+}
+],
+[
+"execute",
+{
+"command": "table.deleteColumn"
+}
+],
+[
+"execute",
+{
+"command": "table.delete"
+}
+],
+[
+"execute",
+{
+"command": "table.merge"
+}
+],
+[
+"execute",
+{
+"command": "table.dropCells"
+}
+],
+[
+"execute",
+{
+"command": "table.pasteBefore"
+}
+],
+[
+"execute",
+{
+"command": "table.pasteAfter"
+}
+],
+[
+"execute",
+{
+"command": "table.placeGraphic"
+}
+],
+[
+"execute",
+{
+"command": "table.textCell"
+}
+],
+[
+"execute",
+{
+"command": "table.moveRow"
+}
+],
+[
+"execute",
+{
+"command": "table.moveColumn"
+}
+],
+[
+"execute",
+{
+"command": "table.sortRows"
+}
+],
+[
+"execute",
+{
+"command": "table.unmerge"
+}
+],
+[
+"execute",
+{
+"command": "table.splitHorizontally"
+}
+],
+[
+"execute",
+{
+"command": "table.splitVertically"
+}
+],
+[
+"execute",
+{
+"command": "table.setCell"
+}
+],
+[
+"execute",
+{
+"command": "table.getCellStroke"
+}
+],
+[
+"execute",
+{
+"command": "table.getCellDiagonal"
+}
+],
+[
+"execute",
+{
+"command": "table.getCellOptions"
+}
+],
+[
+"execute",
+{
+"command": "table.setRowHeight"
+}
+],
+[
+"execute",
+{
+"command": "table.setKeepOptions"
+}
+],
+[
+"execute",
+{
+"command": "table.setColumnWidth"
+}
+],
+[
+"execute",
+{
+"command": "table.resizeBorder"
+}
+],
+[
+"execute",
+{
+"command": "table.dragTracks"
+}
+],
+[
+"execute",
+{
+"command": "table.resizeTable"
+}
+],
+[
+"execute",
+{
+"command": "table.distributeColumns"
+}
+],
+[
+"execute",
+{
+"command": "table.distributeRows"
+}
+],
+[
+"execute",
+{
+"command": "table.options"
+}
+],
+[
+"execute",
+{
+"command": "table.convertRowsToHeader"
+}
+],
+[
+"execute",
+{
+"command": "table.convertRowsToBody"
+}
+],
+[
+"execute",
+{
+"command": "table.convertRowsToFooter"
+}
+]
+]
+},
+{
+"имя": "команды 14",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_document",
+{
+"sample": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "table.convertColumnsToHeader"
+}
+],
+[
+"execute",
+{
+"command": "table.select"
+}
+],
+[
+"execute",
+{
+"command": "table.selectCell"
+}
+],
+[
+"execute",
+{
+"command": "table.moveToCell"
+}
+],
+[
+"execute",
+{
+"command": "table.extendSelection"
+}
+],
+[
+"execute",
+{
+"command": "table.clearCells"
+}
+],
+[
+"execute",
+{
+"command": "table.selectTable"
+}
+],
+[
+"execute",
+{
+"command": "table.selectRow"
+}
+],
+[
+"execute",
+{
+"command": "table.selectColumn"
+}
+],
+[
+"execute",
+{
+"command": "table.selectHeaderRows"
+}
+],
+[
+"execute",
+{
+"command": "table.selectBodyRows"
+}
+],
+[
+"execute",
+{
+"command": "table.selectFooterRows"
+}
+],
+[
+"execute",
+{
+"command": "table.selectHeaderColumns"
+}
+],
+[
+"execute",
+{
+"command": "table.goToRow"
+}
+],
+[
+"execute",
+{
+"command": "table.nextCell"
+}
+],
+[
+"execute",
+{
+"command": "table.prevCell"
+}
+],
+[
+"execute",
+{
+"command": "table.toggleSelection"
+}
+],
+[
+"execute",
+{
+"command": "table.get"
+}
+],
+[
+"execute",
+{
+"command": "table.layout"
+}
+],
+[
+"execute",
+{
+"command": "layout.pages.insert"
+}
+],
+[
+"execute",
+{
+"command": "layout.rotateSpreadView"
+}
+],
+[
+"execute",
+{
+"command": "layout.pages.delete"
+}
+],
+[
+"execute",
+{
+"command": "layout.pages.move"
+}
+],
+[
+"execute",
+{
+"command": "layout.pages.duplicateSpread"
+}
+],
+[
+"execute",
+{
+"command": "layout.pages.applyParent"
+}
+],
+[
+"execute",
+{
+"command": "layout.parents.new"
+}
+],
+[
+"execute",
+{
+"command": "layout.parents.duplicate"
+}
+],
+[
+"execute",
+{
+"command": "layout.parents.delete"
+}
+],
+[
+"execute",
+{
+"command": "layout.parents.edit"
+}
+],
+[
+"execute",
+{
+"command": "layout.parents.options"
+}
+],
+[
+"execute",
+{
+"command": "layout.marginsAndColumns"
+}
+],
+[
+"execute",
+{
+"command": "layout.moveColumnGuide"
+}
+],
+[
+"execute",
+{
+"command": "layout.documentSetup"
+}
+],
+[
+"execute",
+{
+"command": "layout.adjust"
+}
+],
+[
+"execute",
+{
+"command": "layout.pages.toSpread"
+}
+],
+[
+"execute",
+{
+"command": "layout.pages.splitSpread"
+}
+],
+[
+"execute",
+{
+"command": "layout.spreadShuffle"
+}
+],
+[
+"execute",
+{
+"command": "layout.pageSize"
+}
+],
+[
+"execute",
+{
+"command": "layout.parentPageSize"
+}
+],
+[
+"execute",
+{
+"command": "layout.selectParentPage"
+}
+]
+]
+},
+{
+"имя": "команды 15",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_document",
+{
+"sample": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "layout.pageOptions"
+}
+],
+[
+"execute",
+{
+"command": "layout.selectPage"
+}
+],
+[
+"execute",
+{
+"command": "layout.section"
+}
+],
+[
+"execute",
+{
+"command": "layout.chapterNumbering"
+}
+],
+[
+"execute",
+{
+"command": "layout.numberingOptions"
+}
+],
+[
+"execute",
+{
+"command": "layer.move"
+}
+],
+[
+"execute",
+{
+"command": "layer.selectItems"
+}
+],
+[
+"execute",
+{
+"command": "layer.new"
+}
+],
+[
+"execute",
+{
+"command": "layer.duplicate"
+}
+],
+[
+"execute",
+{
+"command": "layer.set"
+}
+],
+[
+"execute",
+{
+"command": "layer.delete"
+}
+],
+[
+"execute",
+{
+"command": "layer.merge"
+}
+],
+[
+"execute",
+{
+"command": "layer.deleteUnused"
+}
+],
+[
+"execute",
+{
+"command": "layer.others"
+}
+],
+[
+"execute",
+{
+"command": "layer.activate"
+}
+],
+[
+"execute",
+{
+"command": "layout.pages.moveToDocument"
+}
+],
+[
+"execute",
+{
+"command": "layout.pages.copyFromDocument"
+}
+],
+[
+"execute",
+{
+"command": "layout.overrideParentItems"
+}
+],
+[
+"execute",
+{
+"command": "layout.removeOverrides"
+}
+],
+[
+"execute",
+{
+"command": "layout.detachAll"
+}
+],
+[
+"execute",
+{
+"command": "edit.transparencyBlendSpace"
+}
+],
+[
+"execute",
+{
+"command": "prefs.set"
+}
+],
+[
+"execute",
+{
+"command": "prefs.documentDefaults"
+}
+],
+[
+"execute",
+{
+"command": "document.preferences"
+}
+],
+[
+"execute",
+{
+"command": "document.inspect"
+}
+],
+[
+"execute",
+{
+"command": "app.links"
+}
+],
+[
+"execute",
+{
+"command": "document.list"
+}
+],
+[
+"execute",
+{
+"command": "tool.select"
+}
+],
+[
+"execute",
+{
+"command": "tool.list"
+}
+],
+[
+"execute",
+{
+"command": "document.history"
+}
+],
+[
+"execute",
+{
+"command": "find.objects"
+}
+],
+[
+"execute",
+{
+"command": "find.changeObjects"
+}
+],
+[
+"execute",
+{
+"command": "find.nextObject"
+}
+],
+[
+"execute",
+{
+"command": "find.find"
+}
+],
+[
+"execute",
+{
+"command": "find.change"
+}
+],
+[
+"execute",
+{
+"command": "find.next"
+}
+],
+[
+"execute",
+{
+"command": "variables.list"
+}
+],
+[
+"execute",
+{
+"command": "variables.define"
+}
+],
+[
+"execute",
+{
+"command": "variables.delete"
+}
+],
+[
+"execute",
+{
+"command": "variables.insert"
+}
+]
+]
+},
+{
+"имя": "команды 16",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_document",
+{
+"sample": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "variables.convertToText"
+}
+],
+[
+"execute",
+{
+"command": "variables.convertAllToText"
+}
+],
+[
+"execute",
+{
+"command": "toc.generate"
+}
+],
+[
+"execute",
+{
+"command": "toc.update"
+}
+],
+[
+"execute",
+{
+"command": "toc.entries"
+}
+],
+[
+"execute",
+{
+"command": "toc.sourceStyles"
+}
+],
+[
+"execute",
+{
+"command": "toc.style.save"
+}
+],
+[
+"execute",
+{
+"command": "toc.style.delete"
+}
+],
+[
+"execute",
+{
+"command": "toc.styles"
+}
+],
+[
+"execute",
+{
+"command": "footnote.insert"
+}
+],
+[
+"execute",
+{
+"command": "footnote.options"
+}
+],
+[
+"execute",
+{
+"command": "footnote.list"
+}
+],
+[
+"execute",
+{
+"command": "footnote.setText"
+}
+],
+[
+"execute",
+{
+"command": "footnote.delete"
+}
+],
+[
+"execute",
+{
+"command": "footnote.goToReference"
+}
+],
+[
+"execute",
+{
+"command": "xref.insert"
+}
+],
+[
+"execute",
+{
+"command": "anchor.create"
+}
+],
+[
+"execute",
+{
+"command": "xref.list"
+}
+],
+[
+"execute",
+{
+"command": "anchor.list"
+}
+],
+[
+"execute",
+{
+"command": "xref.formats"
+}
+],
+[
+"execute",
+{
+"command": "xref.defineFormat"
+}
+],
+[
+"execute",
+{
+"command": "xref.setFormat"
+}
+],
+[
+"execute",
+{
+"command": "index.addReference"
+}
+],
+[
+"execute",
+{
+"command": "index.list"
+}
+],
+[
+"execute",
+{
+"command": "index.generate"
+}
+],
+[
+"execute",
+{
+"command": "index.update"
+}
+],
+[
+"execute",
+{
+"command": "anchored.linkCaption"
+}
+],
+[
+"execute",
+{
+"command": "anchored.contentTransform"
+}
+],
+[
+"execute",
+{
+"command": "anchored.insert"
+}
+],
+[
+"execute",
+{
+"command": "anchored.options"
+}
+],
+[
+"execute",
+{
+"command": "anchored.release"
+}
+],
+[
+"execute",
+{
+"command": "anchored.select"
+}
+],
+[
+"execute",
+{
+"command": "anchored.resize"
+}
+],
+[
+"execute",
+{
+"command": "anchored.list"
+}
+],
+[
+"execute",
+{
+"command": "guide.add"
+}
+],
+[
+"execute",
+{
+"command": "guide.move"
+}
+],
+[
+"execute",
+{
+"command": "guide.moveBy"
+}
+],
+[
+"execute",
+{
+"command": "guide.delete"
+}
+],
+[
+"execute",
+{
+"command": "guide.deleteAll"
+}
+],
+[
+"execute",
+{
+"command": "view.lockColumnGuides"
+}
+]
+]
+},
+{
+"имя": "команды 17",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_document",
+{
+"sample": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "guide.list"
+}
+],
+[
+"execute",
+{
+"command": "guide.select"
+}
+],
+[
+"execute",
+{
+"command": "guide.selectAll"
+}
+],
+[
+"execute",
+{
+"command": "guide.deselect"
+}
+],
+[
+"execute",
+{
+"command": "layout.createGuides"
+}
+],
+[
+"execute",
+{
+"command": "view.zeroPoint"
+}
+],
+[
+"execute",
+{
+"command": "view.lockZeroPoint"
+}
+],
+[
+"execute",
+{
+"command": "links.list"
+}
+],
+[
+"execute",
+{
+"command": "links.relink"
+}
+],
+[
+"execute",
+{
+"command": "links.relinkFolder"
+}
+],
+[
+"execute",
+{
+"command": "links.relinkFiles"
+}
+],
+[
+"execute",
+{
+"command": "links.update"
+}
+],
+[
+"execute",
+{
+"command": "links.embed"
+}
+],
+[
+"execute",
+{
+"command": "links.unembed"
+}
+],
+[
+"execute",
+{
+"command": "links.unlink"
+}
+],
+[
+"execute",
+{
+"command": "links.summary"
+}
+],
+[
+"execute",
+{
+"command": "links.findMissing"
+}
+],
+[
+"execute",
+{
+"command": "links.goTo"
+}
+],
+[
+"execute",
+{
+"command": "font.list"
+}
+],
+[
+"execute",
+{
+"command": "font.replace"
+}
+],
+[
+"execute",
+{
+"command": "font.reload"
+}
+],
+[
+"execute",
+{
+"command": "spelling.check"
+}
+],
+[
+"execute",
+{
+"command": "spelling.at"
+}
+],
+[
+"execute",
+{
+"command": "spelling.status"
+}
+],
+[
+"execute",
+{
+"command": "spelling.ignoreWord"
+}
+],
+[
+"execute",
+{
+"command": "hyphenation.addException"
+}
+],
+[
+"execute",
+{
+"command": "hyphenation.removeException"
+}
+],
+[
+"execute",
+{
+"command": "hyphenation.list"
+}
+],
+[
+"execute",
+{
+"command": "spelling.setWords"
+}
+],
+[
+"execute",
+{
+"command": "spelling.words"
+}
+],
+[
+"execute",
+{
+"command": "spelling.addWord"
+}
+],
+[
+"execute",
+{
+"command": "dictionary.mergeIntoDocument"
+}
+],
+[
+"execute",
+{
+"command": "dictionary.hyphenate"
+}
+],
+[
+"execute",
+{
+"command": "spelling.change"
+}
+],
+[
+"execute",
+{
+"command": "data.source.select"
+}
+],
+[
+"execute",
+{
+"command": "data.source.update"
+}
+],
+[
+"execute",
+{
+"command": "data.source.remove"
+}
+],
+[
+"execute",
+{
+"command": "data.fields"
+}
+],
+[
+"execute",
+{
+"command": "data.placeholder.add"
+}
+],
+[
+"execute",
+{
+"command": "data.placeholder.remove"
+}
+]
+]
+},
+{
+"имя": "команды 18",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_document",
+{
+"sample": true
+}
+]
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "data.options"
+}
+],
+[
+"execute",
+{
+"command": "data.preview"
+}
+],
+[
+"execute",
+{
+"command": "data.preview.stop"
+}
+],
+[
+"execute",
+{
+"command": "data.merge"
+}
+],
+[
+"execute",
+{
+"command": "hyperlink.create"
+}
+],
+[
+"execute",
+{
+"command": "hyperlink.delete"
+}
+],
+[
+"execute",
+{
+"command": "hyperlink.list"
+}
+],
+[
+"execute",
+{
+"command": "hyperlink.edit"
+}
+],
+[
+"execute",
+{
+"command": "hyperlink.goToSource"
+}
+],
+[
+"execute",
+{
+"command": "bookmark.rename"
+}
+],
+[
+"execute",
+{
+"command": "bookmark.add"
+}
+],
+[
+"execute",
+{
+"command": "bookmark.delete"
+}
+],
+[
+"execute",
+{
+"command": "bookmark.list"
+}
+],
+[
+"execute",
+{
+"command": "preflight.run"
+}
+]
+]
+}
+],
+"файлы": [
+{
+"имя": "вёрстка",
+"ждать": 240,
+"команды": [
+[
+"run",
+"--sample",
+"--export",
+"{r}/sample.designcraft",
+"--export",
+"{r}/sample.pdf"
+],
+[
+"run",
+"--sample",
+"--page",
+"0",
+"--scale",
+"0.5",
+"--export",
+"{r}/page.png"
+],
+[
+"run",
+"--in",
+"{r}/sample.designcraft",
+"--export",
+"{r}/sample.idml"
+],
+[
+"run",
+"--in",
+"{r}/sample.designcraft",
+"--export",
+"{r}/sample.epub"
+],
+[
+"run",
+"--in",
+"{r}/sample.designcraft",
+"--export",
+"{r}/sample.html",
+"--export",
+"{r}/sample.rtf",
+"--export",
+"{r}/sample.txt"
+],
+[
+"run",
+"--in",
+"{r}/sample.designcraft",
+"--export",
+"{r}/sample.pptx"
+],
+[
+"validate-pdf",
+"{r}/sample.pdf"
+],
+[
+"thumbnail",
+"{r}/sample.designcraft",
+"{r}/thumb.png",
+"64"
+],
+[
+"commands",
+"export"
+]
+]
+}
+]
+}
