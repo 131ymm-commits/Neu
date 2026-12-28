@@ -1,0 +1,13 @@
+diff --git a/crates/ui-egui/src/levels_editor.rs b/crates/ui-egui/src/levels_editor.rs
+index ae28c66..dab072d 100644
+--- a/crates/ui-egui/src/levels_editor.rs
++++ b/crates/ui-egui/src/levels_editor.rs
+@@ -180,7 +180,7 @@ pub fn show(app: &mut MaterialCraftApp, ui: &mut Ui, n: &Node) {
+         // Four steps of 0.001 keep the input ends 0.004 apart
+         .min_gap(4.0)
+         .gamma_range(gamma_of(MID_RANGE.1)..=gamma_of(MID_RANGE.0))
+-        .fields(LevelsFields::Never)
++        .fields(LevelsFields::Always)
+         .transfer();
+ 
+     // Handles of parameters driven by an input or a function are left alone

@@ -1,0 +1,14 @@
+diff --git a/crates/ui-egui/src/panels/settings.rs b/crates/ui-egui/src/panels/settings.rs
+index 71f92019..05a5d845 100644
+--- a/crates/ui-egui/src/panels/settings.rs
++++ b/crates/ui-egui/src/panels/settings.rs
+@@ -908,7 +908,8 @@ impl PreferencesDraft for SettingsModel<'_> {
+         }
+         let selection = std::mem::take(&mut self.draft.selection);
+         if !selection.is_empty() {
+-            self.app.theme.change(Scope::Suite, selection);
++            let Ok(id) = craft::theme::AppId::parse(appearance::APP_ID) else { return Ok(()) };
++            self.app.theme.change(Scope::App(id), selection);
+         }
+         self.app.apply_prefs(&self.ctx);
+         Ok(())

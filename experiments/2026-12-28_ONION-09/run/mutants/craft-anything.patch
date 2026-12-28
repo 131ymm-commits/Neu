@@ -1,0 +1,69 @@
+diff --git a/vendor/egui-wgpu/src/egui.wgsl b/vendor/egui-wgpu/src/egui.wgsl
+--- a/vendor/egui-wgpu/src/egui.wgsl
++++ b/vendor/egui-wgpu/src/egui.wgsl
+@@ -98,10 +98,6 @@ fn vs_main(
+ @group(1) @binding(0) var r_tex_color: texture_2d<f32>;
+ @group(1) @binding(1) var r_tex_sampler: sampler;
+ 
+-// Craft Anything: `false` leaves hardware filtering out of the pipeline, so the shader never reads a
+-// sampler. Set from `RendererOptions::predictable_texture_filtering`; see CRAFT_ANYTHING.md.
+-override HARDWARE_FILTERING: bool = true;
+-
+ 
+ /// Set in bit 0 of `r_tex_flags` if the sampler uses nearest filtering.
+ ///
+@@ -138,7 +134,7 @@ fn wrap_texel_coord(coord: vec2<i32>, texture_size: vec2<i32>) -> vec2<i32> {
+ 
+ 
+ fn sample_texture(in: VertexOutput) -> vec4<f32> {
+-    if HARDWARE_FILTERING {
++    if r_locals.predictable_texture_filtering == 0 {
+         // Hardware filtering: fast, but varies across GPUs and drivers.
+         return textureSample(r_tex_color, r_tex_sampler, in.tex_coord);
+     } else {
+diff --git a/vendor/egui-wgpu/src/lib.rs b/vendor/egui-wgpu/src/lib.rs
+--- a/vendor/egui-wgpu/src/lib.rs
++++ b/vendor/egui-wgpu/src/lib.rs
+@@ -325,14 +325,6 @@ impl RenderState {
+             crate::preferred_framebuffer_format(&surface_formats)?
+         };
+ 
+-        // Craft Anything: WARP (DX12 drawn by the CPU) reads a texture through wgpu's sampler heap
+-        // about ten times slower than it loads one, so it filters by hand. See CRAFT_ANYTHING.md.
+-        let options = RendererOptions {
+-            predictable_texture_filtering: options.predictable_texture_filtering
+-                || is_warp(&adapter.get_info()),
+-            ..options
+-        };
+-
+         // Return startup pipeline errors so eframe's caller can retry with another renderer.
+         #[cfg(feature = "winit")]
+         let renderer =
+@@ -585,11 +577,6 @@ fn log_adapter_info(info: &wgpu::AdapterInfo) {
+     }
+ }
+ 
+-/// Craft Anything: Windows' software renderer, the DX12 adapter that runs on the CPU.
+-fn is_warp(info: &wgpu::AdapterInfo) -> bool {
+-    info.backend == wgpu::Backend::Dx12 && info.device_type == wgpu::DeviceType::Cpu
+-}
+-
+ /// A human-readable summary about an adapter
+ pub fn adapter_info_summary(info: &wgpu::AdapterInfo) -> String {
+     let wgpu::AdapterInfo {
+diff --git a/vendor/egui-wgpu/src/renderer.rs b/vendor/egui-wgpu/src/renderer.rs
+--- a/vendor/egui-wgpu/src/renderer.rs
++++ b/vendor/egui-wgpu/src/renderer.rs
+@@ -457,11 +457,7 @@ impl Renderer {
+                         }),
+                         write_mask: wgpu::ColorWrites::ALL,
+                     })],
+-                    // Craft Anything: see `HARDWARE_FILTERING` in egui.wgsl.
+-                    compilation_options: wgpu::PipelineCompilationOptions {
+-                        constants: &[("HARDWARE_FILTERING", if options.predictable_texture_filtering { 0.0 } else { 1.0 })],
+-                        ..Default::default()
+-                    },
++                    compilation_options: wgpu::PipelineCompilationOptions::default()
+                 }),
+                 multiview_mask: None,
+                 cache: None,

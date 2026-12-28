@@ -1,0 +1,13 @@
+diff --git a/crates/ui-egui/src/chrome/status_bar.rs b/crates/ui-egui/src/chrome/status_bar.rs
+index d2f664a..bfedc44 100644
+--- a/crates/ui-egui/src/chrome/status_bar.rs
++++ b/crates/ui-egui/src/chrome/status_bar.rs
+@@ -290,7 +290,7 @@ fn controls(app: &mut WordApp, ui: &mut Ui, fit: usize) -> Option<egui::Rect> {
+                     .size(ControlSize::Md)
+                     .scale(if reading { SliderScale::Linear } else { SliderScale::Log })
+                     // A plain rail, as the old zoom slider's (prod `chrome.rs:911`): no fill up to the thumb.
+-                    .fill(SliderFill::None)
++                    .fill(SliderFill::Start)
+                     .label(name.to_string())
+                     .show(ui);
+                 rects.push(slider.response().rect);
