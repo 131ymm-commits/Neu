@@ -1,0 +1,495 @@
+diff --git a/crates/ui-egui/src/app/prefs.rs b/crates/ui-egui/src/app/prefs.rs
+index 8984f0d1..357a5402 100644
+--- a/crates/ui-egui/src/app/prefs.rs
++++ b/crates/ui-egui/src/app/prefs.rs
+@@ -1,5 +1,5 @@
+ use craft::theme::MotionChoice;
+-use craft::theme_store::SelectionChange;
++use craft::theme_store::{Scope, SelectionChange};
+ 
+ use super::{FilmcraftApp, dock, i18n, state};
+ 
+@@ -86,7 +86,7 @@ impl FilmcraftApp {
+             && q.appearance.animations != p.appearance.animations
+         {
+             let motion = if p.appearance.animations { MotionChoice::System } else { MotionChoice::Reduced };
+-            self.theme.change(SelectionChange::motion(motion));
++            self.theme.change(Scope::Suite, SelectionChange::motion(motion));
+             ctx.request_repaint();
+         }
+         if prev.as_ref().is_none_or(|q| q.general.interface_language != p.general.interface_language) {
+@@ -221,6 +221,7 @@ impl FilmcraftApp {
+ #[cfg(test)]
+ mod tests {
+     use craft::theme::MotionChoice;
++    use craft::theme_store::Scope;
+     use serde_json::json;
+ 
+     use crate::FilmcraftApp;
+@@ -233,9 +234,9 @@ mod tests {
+         app.apply_prefs(&ctx);
+         app.session.execute("prefs.set", json!({"key": "appearance.animations", "value": false})).unwrap();
+         app.apply_prefs(&ctx);
+-        assert_eq!(app.theme.shown().motion, Some(MotionChoice::Reduced));
++        assert_eq!(app.theme.shown(&Scope::Suite).motion, Some(MotionChoice::Reduced));
+         app.session.execute("prefs.set", json!({"key": "appearance.animations", "value": true})).unwrap();
+         app.apply_prefs(&ctx);
+-        assert_eq!(app.theme.shown().motion, Some(MotionChoice::System));
++        assert_eq!(app.theme.shown(&Scope::Suite).motion, Some(MotionChoice::System));
+     }
+ }
+diff --git a/crates/ui-egui/src/appearance.rs b/crates/ui-egui/src/appearance.rs
+index 0e99f295..9817d72d 100644
+--- a/crates/ui-egui/src/appearance.rs
++++ b/crates/ui-egui/src/appearance.rs
+@@ -9,7 +9,7 @@
+ use std::sync::{Arc, LazyLock};
+ 
+ use craft::theme::{AppDefaults, AppSizes, ComponentSet, ContrastChoice, Mode, ModeChoice, MotionChoice, Rgba, Size, ThemeId, ThemePair};
+-use craft::theme_store::{Accepted, SelectionChange, StoreOptions, SuiteClient, SuiteDir, SuiteWatch};
++use craft::theme_store::{Accepted, Scope, SelectionChange, StoreOptions, SuiteClient, SuiteDir, SuiteWatch};
+ use craft::timeline::ui::{HeaderLayout, Letterbox, MarkerNames, MarkerPlacement, SwitchFaces};
+ use craft::ui::bars::BreadcrumbLook;
+ use craft::ui::buttons::{ActiveLook, LinkLook, PushButtonLook, SwitchTones, TextToggleLook};
+@@ -117,6 +117,8 @@ pub fn root_env(selection: &Accepted, system: &SystemState, highlight: &str) ->
+     env.values.set(HeadCaptionColon::Bare);
+     // A dialog's categories are filled tabs, apart from the underlined tabs of the panels.
+     env.values.set(DialogTabLook::Filled);
++    // A guide being dragged keeps the guides' own colour, as production drew it.
++    env.values.set(craft::ui::canvas_controls::GuideDragLine::GuideColor);
+     // Production's Add Guide offered the orientation as radio buttons, Vertical first.
+     env.values.set(GuideOrientationChoice::new(OrientationControl::Radios, OrientationOrder::VerticalFirst));
+     // Production's safe graphics notice was a small window: its title in the body weight over the message, a little
+@@ -508,7 +510,7 @@ pub fn follow_mode_pref(app: &mut FilmcraftApp, ctx: &egui::Context) {
+         "light" => ModeChoice::Light,
+         _ => ModeChoice::Dark,
+     };
+-    app.theme.change(SelectionChange::mode(mode));
++    app.theme.change(Scope::Suite, SelectionChange::mode(mode));
+     ctx.request_repaint();
+ }
+ 
+@@ -575,7 +577,7 @@ pub fn save_accepted(app: &mut FilmcraftApp) {
+     let unseeded = appearance.last_suite.is_null() && accepted.suite.is_empty();
+     if unseeded && client.selection_read() && !client.is_pending() && client.failure().is_none() {
+         let change = seed_change(appearance);
+-        app.theme.change(change);
++        app.theme.change(Scope::Suite, change);
+     }
+ }
+ 
+@@ -865,9 +867,15 @@ mod tests {
+     /// look, not a dark line apart from them (row 1837).
+     #[test]
+     fn a_dragged_guide_takes_the_guide_colour_in_every_look() {
++        use craft::ui::canvas_controls::GuideDragLine;
++        let system = craft::ui::runtime::env::system_appearance(&egui::Context::default());
+         for (look, theme, mode) in [("Light", PRO, Mode::Light), ("Darkest", STUDIO, Mode::Dark), ("Dark", PRO, Mode::Dark)] {
+-            let overlay = tokens(theme, mode).color.overlay;
+-            assert_eq!(overlay.guide_drag, overlay.guide, "{look}'s dragged guide is drawn as its guides are");
++            let env = root_env(&chosen(theme, mode), &system, DEFAULT_HIGHLIGHT);
++            let mut fixture = craft::ui::testing::Fixture::new(|ui| {
++                let line = craft::ui::runtime::env::Env::of(ui).get::<GuideDragLine>();
++                assert_eq!(line, GuideDragLine::GuideColor, "{look}'s dragged guide is drawn as its guides are");
++            });
++            fixture.root(env).settle();
+         }
+     }
+ 
+diff --git a/crates/ui-egui/src/control.rs b/crates/ui-egui/src/control.rs
+index e524e4bc..c4d164fe 100644
+--- a/crates/ui-egui/src/control.rs
++++ b/crates/ui-egui/src/control.rs
+@@ -157,7 +157,9 @@ fn keyed_place(app: &FilmcraftApp, ctx: &egui::Context, key: &str) -> Result<(Vi
+ /// default) or `{x, y}`.
+ fn point(ctx: &egui::Context, p: &Value) -> Result<egui::Pos2, String> {
+     if let Some(id) = p.get("id").and_then(Value::as_str) {
+-        let rect = keyed_rect(ctx, id)?;
++        // A fader's id stands for its cap, the part a press grabs and drags, which the framework names `<id>.thumb`.
++        let cap = if id.ends_with(".fader") { keyed_rect(ctx, &format!("{id}.thumb")).ok() } else { None };
++        let rect = cap.map_or_else(|| keyed_rect(ctx, id), Ok)?;
+         let fraction = |k: &str| p.get(k).and_then(Value::as_f64).unwrap_or(0.5) as f32;
+         return Ok(egui::pos2(rect.min.x + rect.width() * fraction("fx"), rect.min.y + rect.height() * fraction("fy")));
+     }
+diff --git a/crates/ui-egui/src/dock_ui.rs b/crates/ui-egui/src/dock_ui.rs
+index ddc05bbc..8fed5f4f 100644
+--- a/crates/ui-egui/src/dock_ui.rs
++++ b/crates/ui-egui/src/dock_ui.rs
+@@ -358,6 +358,7 @@ impl FilmcraftApp {
+         // production framed it.
+         let config = DockConfig::default()
+             .tab_look(PanelTabLook::Underline)
++            .flyout_float_button(true)
+             .panel_menu_icon(craft::behavior::IconId::new("menu"))
+             // The three-line mark at the icon size, as production's 12 × 9 hamburger beside the tabs.
+             .panel_menu_glyphs(craft::ui::style::GlyphRole::Tool)
+diff --git a/crates/ui-egui/src/framework.rs b/crates/ui-egui/src/framework.rs
+index 3e45f8cf..80bfe098 100644
+--- a/crates/ui-egui/src/framework.rs
++++ b/crates/ui-egui/src/framework.rs
+@@ -47,9 +47,13 @@ fn install_host(ctx: &Context, files: Arc<dyn craft::host::Files>) {
+     // Register before the runtime splits wheel input among scroll panes.
+     ctx.plugin_or_default::<crate::panels::timeline::HeaderWheel>();
+     if Host::try_of_ctx(ctx).is_none() {
+-        // The 128 px app icon: the update dialogs show it beside the name, as production did.
++        // The framework sets the window's icon from this one too: the window's own size, and a Nightly build's own mark.
++        let icon: &'static [u8] = match crate::os_window::identity() {
++            crate::os_window::LaunchIdentity::Stable => include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/ai.storyteller.filmcraft.png"),
++            crate::os_window::LaunchIdentity::NightlyV1 => include_bytes!("../../../assets/app-icon/filmcraft-nightly.png"),
++        };
+         Host::builder(AppInfo { id: "filmcraft", name: "FilmCraft", version: env!("CARGO_PKG_VERSION") })
+-            .icon_png(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.filmcraft.png"))
++            .app_icon(craft::host::AppIconSource::new(icon))
+             .files(files)
+             .install(ctx);
+     }
+@@ -230,7 +234,7 @@ pub fn before_input(ctx: &Context, app: &mut FilmcraftApp) {
+             app.command_states.edit(|held| *held = states);
+         }
+         let commands = commands.states(&app.command_states).overrides(app.session.shortcuts.overrides_for_current()).paste_reads_clipboard(true);
+-        let mut root = appearance::app_root_env(app, &system).scale(Scale::new(ctx.zoom_factor()));
++        let mut root = appearance::app_root_env(app, &system).scale_over_window(Scale::new(ctx.zoom_factor()));
+         if let Some(theme) = app.theme.theme(root.theme_id()) {
+             root = root.library_theme(Arc::new(theme));
+         }
+diff --git a/crates/ui-egui/src/header.rs b/crates/ui-egui/src/header.rs
+index 336a8f6f..244f45d4 100644
+--- a/crates/ui-egui/src/header.rs
++++ b/crates/ui-egui/src/header.rs
+@@ -178,7 +178,7 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, _cx: &mut BodyCx<'_>) {
+             }
+             // Appearance Mode: click for the next one (Auto, Light, Dark); the icon shows the current one.
+             // The mode the theme selection shows, which a theme picked from any surface sets, not the saved preference.
+-            let (icon, mode) = match app.theme.shown().mode {
++            let (icon, mode) = match app.theme.shown(&craft::theme_store::Scope::Suite).mode {
+                 Some(craft::theme::ModeChoice::System) => ("monitor", tl!("Sync with system")),
+                 Some(craft::theme::ModeChoice::Light) => ("sun", tl!("Light")),
+                 _ => ("moon", tl!("Dark")),
+diff --git a/crates/ui-egui/src/menu_model.rs b/crates/ui-egui/src/menu_model.rs
+index c39de3ad..79442519 100644
+--- a/crates/ui-egui/src/menu_model.rs
++++ b/crates/ui-egui/src/menu_model.rs
+@@ -2,8 +2,8 @@
+ //! menu bar the framework draws and the native menu.
+ 
+ use craft::menu::{
+-    Gate, ItemRole, ItemState, LanguageChoice, LanguageLabels, LanguageMenu, LanguageRow, LayoutOptions, MenuBar, MenuRole, Node, Row, ThemeChoice,
+-    ThemeLabels, ThemeMenu, ThemeRow, apply_keymap, apply_state, from_items, mac_layout,
++    Gate, Item, ItemRole, ItemState, LanguageChoice, LanguageLabels, LanguageMenu, LanguageRow, LayoutOptions, MenuBar, MenuRole, Node, Row, ThemeChoice,
++    ThemeLabels, ThemeRow, apply_keymap, apply_state, from_items, mac_layout,
+ };
+ 
+ use craft::ui::contract::Tracked;
+@@ -147,14 +147,27 @@ fn label_choice_of(id: &str) -> Option<filmcraft_project::Label> {
+ /// The Appearance choice the theme client shows: the system mode, or the theme of the shown mode's slot.
+ fn current_theme(app: &FilmcraftApp) -> ThemeChoice {
+     use craft::theme::ModeChoice;
+-    let shown = app.theme.shown();
++    let shown = app.theme.shown(&craft::theme_store::Scope::Suite);
+     let dark = match shown.mode {
+         Some(ModeChoice::Dark) => true,
+         Some(ModeChoice::Light) => false,
+-        _ => return ThemeChoice::System,
++        _ => return ThemeChoice::Mode(ModeChoice::System),
+     };
+     let slot = if dark { shown.theme_dark } else { shown.theme_light };
+-    slot.map_or(ThemeChoice::System, |id| ThemeChoice::theme(id, dark))
++    slot.map_or(ThemeChoice::Mode(ModeChoice::System), |id| ThemeChoice::theme(id, dark))
++}
++
++/// View ▸ Appearance: Sync with System, the light rows, the dark rows and the mode toggle, `current` selected.
++fn appearance_menu(current: &ThemeChoice) -> Node {
++    let labels = ThemeLabels::default();
++    let row = |choice: ThemeChoice, label: &str| Node::Item(Item::new(choice.command(), label).radio(choice == *current));
++    let mut nodes = vec![row(ThemeChoice::Mode(craft::theme::ModeChoice::System), labels.system.as_str()), Node::Separator];
++    for dark in [false, true] {
++        nodes.extend(theme_rows().into_iter().filter(|r| r.dark == dark).map(|r| row(ThemeChoice::theme(r.id, dark), &r.name)));
++        nodes.push(Node::Separator);
++    }
++    nodes.push(Node::Item(Item::new(ThemeChoice::NextMode.command(), labels.toggle.as_str())));
++    Node::submenu(labels.theme.as_str(), nodes).role(ItemRole::Appearance)
+ }
+ 
+ /// The menu bar of the app's current state.
+@@ -175,7 +188,7 @@ pub fn build(app: &FilmcraftApp) -> MenuBar {
+     // In the order of Settings ▸ Interface Language (`i18n::LANGUAGES`), as production lists them.
+     let rows = crate::i18n::LANGUAGES.iter().map(|(code, name)| LanguageRow::new(*code, *name)).collect();
+     let language = LanguageMenu::new(rows, choice).submenu(&LanguageLabels::default());
+-    let appearance = ThemeMenu::new(theme_rows(), current_theme(app)).submenu(&ThemeLabels::default());
++    let appearance = appearance_menu(&current_theme(app));
+     // Language sits in Edit before Keyboard Shortcuts, as production placed it; Appearance ends View.
+     if let Some(edit) = bar.menus.iter_mut().find(|m| m.role == MenuRole::Edit) {
+         let at =
+diff --git a/crates/ui-egui/src/panels/meters.rs b/crates/ui-egui/src/panels/meters.rs
+index 8ef38d90..402887f3 100644
+--- a/crates/ui-egui/src/panels/meters.rs
++++ b/crates/ui-egui/src/panels/meters.rs
+@@ -24,28 +24,28 @@ pub(crate) fn step(app: &mut FilmcraftApp, ctx: &egui::Context, dt: f32) {
+     let dt = dt.clamp(0.0, 0.1);
+     for meter in app.meters.values_mut().flatten() {
+         meter.level = (meter.level - level_fall * dt).max(-90.0);
+-        meter.peak = (meter.peak - peak_fall * dt).max(-90.0);
++        meter.peak = meter.peak.map(|peak| (peak - peak_fall * dt).max(-90.0));
+     }
+     if live {
+         for (strip, samples) in fresh {
+             let meters = app.meters.entry(strip).or_default();
+             if meters.len() != samples.len() {
+-                *meters = vec![ChannelLevel { level: -90.0, peak: -90.0 }; samples.len()];
++                *meters = vec![ChannelLevel { level: -90.0, peak: Some(-90.0) }; samples.len()];
+             }
+             for (meter, sample) in meters.iter_mut().zip(samples) {
+                 let db = 20.0 * sample.max(1e-6).log10();
+                 meter.level = meter.level.max(db);
+-                meter.peak = meter.peak.max(db);
++                meter.peak = Some(meter.peak.map_or(db, |peak| peak.max(db)));
+             }
+         }
+     }
+     if let Some(hold) = &app.holds.meters {
+         for (strip, channels) in &hold.levels {
+-            app.meters.insert(*strip, channels.iter().map(|l| ChannelLevel { level: l[0], peak: l[1] }).collect());
++            app.meters.insert(*strip, channels.iter().map(|l| ChannelLevel { level: l[0], peak: Some(l[1]) }).collect());
+         }
+     }
+     // repaint while the meters still move: live, or a strip the hold does not pin is above the floor (#1062)
+-    let moving = |m: &ChannelLevel| (m.level.is_finite() && m.level > -90.0) || (m.peak.is_finite() && m.peak > -90.0);
++    let moving = |m: &ChannelLevel| (m.level.is_finite() && m.level > -90.0) || m.peak.is_some_and(|peak| peak.is_finite() && peak > -90.0);
+     let held = app.holds.meters.as_ref();
+     if live || app.meters.iter().any(|(strip, channels)| !held.is_some_and(|h| h.levels.contains_key(strip)) && channels.iter().any(moving)) {
+         ctx.request_repaint();
+@@ -105,7 +105,7 @@ pub(crate) fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
+         filmcraft_audio_dsp::channels::Layout::from_channels(nch).names().iter().map(|name| (*name).into()).collect();
+     // One bar per channel of the current Mix: levels cached at another width (a stereo pass before a
+     // switch to 5.1) are cut or padded with silence.
+-    let silent = ChannelLevel { level: -90.0, peak: -90.0 };
++    let silent = ChannelLevel { level: -90.0, peak: Some(-90.0) };
+     let channels: Vec<ChannelLevel> = levels(app, filmcraft_render::mixer::MASTER.0).iter().copied().chain(std::iter::repeat(silent)).take(nch).collect();
+     let held = app.holds.meters.as_ref().and_then(|hold| hold.loudness);
+     let (momentary, short_term, integrated, true_peak) = held.map_or_else(
+diff --git a/crates/ui-egui/src/panels/mixer.rs b/crates/ui-egui/src/panels/mixer.rs
+index 2b485327..b1f5a4ea 100644
+--- a/crates/ui-egui/src/panels/mixer.rs
++++ b/crates/ui-egui/src/panels/mixer.rs
+@@ -444,10 +444,10 @@ fn strip(app: &mut FilmcraftApp, ui: &mut egui::Ui, cx: &mut Ctx<'_>, id: TrackI
+         super::meters::levels(app, id.0).to_vec()
+     };
+     if levels.is_empty() {
+-        levels = vec![ChannelLevel { level: -90.0, peak: -90.0 }; filmcraft_render::mixer::width_of(tr.channels)];
++        levels = vec![ChannelLevel { level: -90.0, peak: Some(-90.0) }; filmcraft_render::mixer::width_of(tr.channels)];
+     } else if master {
+         // the Mix meter follows the Mix's channel layout, whatever width the last playback fed
+-        levels.resize(filmcraft_render::mixer::width_of(tr.channels), ChannelLevel { level: -90.0, peak: -90.0 });
++        levels.resize(filmcraft_render::mixer::width_of(tr.channels), ChannelLevel { level: -90.0, peak: Some(-90.0) });
+     }
+     // The mode's box shows its lane writing as the mix records (production's red edge).
+     let live = if cx.recording && tr.mixer.mode.writes() { Live::Recording } else { Live::Idle };
+@@ -789,7 +789,7 @@ fn clip_strip(app: &mut FilmcraftApp, ui: &mut egui::Ui, acts: &std::cell::RefCe
+     let key = format!("clipMixer.{label}");
+     let mut levels = super::meters::levels(app, tr.id.0).to_vec();
+     if levels.is_empty() {
+-        levels = vec![ChannelLevel { level: -90.0, peak: -90.0 }; filmcraft_render::mixer::width_of(tr.channels)];
++        levels = vec![ChannelLevel { level: -90.0, peak: Some(-90.0) }; filmcraft_render::mixer::width_of(tr.channels)];
+     }
+     let app = RefCell::new(app);
+     // With no clip under the playhead only pan, fader and value are off; mode and the switches stay live.
+diff --git a/crates/ui-egui/src/panels/settings.rs b/crates/ui-egui/src/panels/settings.rs
+index 24c24256..71f92019 100644
+--- a/crates/ui-egui/src/panels/settings.rs
++++ b/crates/ui-egui/src/panels/settings.rs
+@@ -15,7 +15,7 @@ use craft::font_catalog::Catalog;
+ use craft::font_manager::picker::FontPicker;
+ use craft::host::{PickRequest, Picked};
+ use craft::theme::{Mode, ModeChoice, Rgba, Srgba, ThemeId};
+-use craft::theme_store::SelectionChange;
++use craft::theme_store::{Scope, SelectionChange};
+ use craft::theme_store::ui::AppearancePage;
+ use craft::ui::buttons::Button;
+ #[cfg(not(target_arch = "wasm32"))]
+@@ -150,19 +150,19 @@ fn mode_choice(mode: Mode) -> ModeChoice {
+ pub fn set_theme(app: &mut FilmcraftApp, ctx: &egui::Context, saved: &str) {
+     let (id, mode) = appearance::theme_for(saved);
+     let slot = if mode == Mode::Light { SelectionChange::theme_light(id) } else { SelectionChange::theme_dark(id) };
+-    app.theme.change(SelectionChange::mode(mode_choice(mode)).then(slot));
++    app.theme.change(Scope::Suite, SelectionChange::mode(mode_choice(mode)).then(slot));
+     ctx.request_repaint();
+ }
+ 
+ /// The header's appearance button and View ▸ Appearance ▸ Next Appearance Mode: System, Light, Dark,
+ /// then System again. The light and dark theme choices are kept.
+ pub fn cycle_appearance(app: &mut FilmcraftApp, ctx: &egui::Context) {
+-    let next = match app.theme.shown().mode {
++    let next = match app.theme.shown(&Scope::Suite).mode {
+         Some(ModeChoice::Light) => ModeChoice::Dark,
+         Some(ModeChoice::Dark) => ModeChoice::System,
+         _ => ModeChoice::Light,
+     };
+-    app.theme.change(SelectionChange::mode(next));
++    app.theme.change(Scope::Suite, SelectionChange::mode(next));
+     ctx.request_repaint();
+ }
+ 
+@@ -174,7 +174,7 @@ pub fn appearance_context_menu(app: &mut FilmcraftApp, ui: &mut Ui) {
+         app.ui.status = error;
+     }
+     let favorites = app.session.prefs.appearance.favorite_themes.clone();
+-    let shown = app.theme.shown();
++    let shown = app.theme.shown(&Scope::Suite);
+     for options in [settings::LIGHT_THEMES, settings::DARK_THEMES] {
+         let group: Vec<_> = options.iter().filter(|(id, _)| favorites.iter().any(|saved| saved == id)).collect();
+         if !group.is_empty() {
+@@ -595,7 +595,9 @@ impl<'a> SettingsModel<'a> {
+ 
+     /// The Appearance page over the suite's selection; the favourites are the saved `favoriteThemes`.
+     fn appearance(&mut self, ui: &mut Ui) -> bool {
+-        let view = self.app.theme.view();
++        let Ok(id) = craft::theme::AppId::parse(appearance::APP_ID) else { return false };
++        let theme = &self.app.theme;
++        let view = craft::theme_store::SuiteView { shown: theme.shown(&Scope::Suite), ..theme.app_view(&id) };
+         let saved: Vec<String> = serde_json::from_value(get(&self.draft.values, "appearance.favoriteThemes").clone()).unwrap_or_default();
+         let favorites: Vec<ThemeId> = saved.iter().map(|name| appearance::theme_for(name).0).collect();
+         let output = AppearancePage::new(&view, Bind::bound(&mut self.draft.selection)).favorites(&favorites).size(false).text_size(false).show(ui);
+@@ -906,7 +908,7 @@ impl PreferencesDraft for SettingsModel<'_> {
+         }
+         let selection = std::mem::take(&mut self.draft.selection);
+         if !selection.is_empty() {
+-            self.app.theme.change(selection);
++            self.app.theme.change(Scope::Suite, selection);
+         }
+         self.app.apply_prefs(&self.ctx);
+         Ok(())
+@@ -1275,16 +1277,16 @@ mod tests {
+         let mut app = FilmcraftApp::new(filmcraft_engine::Session::default(), &egui::Context::default());
+         set_theme(&mut app, &ctx, "dark");
+         let (dark, _) = appearance::theme_for("dark");
+-        assert_eq!(app.theme.shown().mode, Some(ModeChoice::Dark));
++        assert_eq!(app.theme.shown(&Scope::Suite).mode, Some(ModeChoice::Dark));
+         for mode in [ModeChoice::System, ModeChoice::Light, ModeChoice::Dark, ModeChoice::System] {
+             cycle_appearance(&mut app, &ctx);
+-            assert_eq!(app.theme.shown().mode, Some(mode));
+-            assert_eq!(app.theme.shown().theme_dark, Some(dark.clone()), "the dark theme choice survives the cycle");
++            assert_eq!(app.theme.shown(&Scope::Suite).mode, Some(mode));
++            assert_eq!(app.theme.shown(&Scope::Suite).theme_dark, Some(dark.clone()), "the dark theme choice survives the cycle");
+         }
+         // View ▸ Appearance picks a theme and fixes the mode to its family
+         set_theme(&mut app, &ctx, "light");
+-        assert_eq!(app.theme.shown().mode, Some(ModeChoice::Light));
+-        assert_eq!(app.theme.shown().theme_dark, Some(dark));
++        assert_eq!(app.theme.shown(&Scope::Suite).mode, Some(ModeChoice::Light));
++        assert_eq!(app.theme.shown(&Scope::Suite).theme_dark, Some(dark));
+     }
+ 
+     /// An app whose preferences are not persisted keeps its theme pick to itself: another such app opened
+@@ -1304,10 +1306,10 @@ mod tests {
+             }
+         };
+         settle(&mut picker, |app| !app.theme.is_pending());
+-        assert_eq!(picker.theme.shown().mode, Some(ModeChoice::Light));
++        assert_eq!(picker.theme.shown(&Scope::Suite).mode, Some(ModeChoice::Light));
+         let mut other = FilmcraftApp::new(filmcraft_engine::Session::default(), &ctx);
+         settle(&mut other, |app| app.theme.selection_read());
+-        assert_ne!(other.theme.shown().mode, Some(ModeChoice::Light), "the other app took up the first one's pick");
++        assert_ne!(other.theme.shown(&Scope::Suite).mode, Some(ModeChoice::Light), "the other app took up the first one's pick");
+     }
+ 
+     #[test]
+diff --git a/crates/ui-egui/src/panels/timeline/clips.rs b/crates/ui-egui/src/panels/timeline/clips.rs
+index 7627e990..dc41100f 100644
+--- a/crates/ui-egui/src/panels/timeline/clips.rs
++++ b/crates/ui-egui/src/panels/timeline/clips.rs
+@@ -315,11 +315,11 @@ fn thumbnails(
+ /// The ink of a clip's fx badge on the clip's `fill`: the warning hue for standard effects, the name's ink as secondary
+ /// ink for changed intrinsics, each moved only as far as it needs to hold the text minimum of `contrast` there. A
+ /// clip's body keeps its label colour in every theme, so the badge starts from the inks drawn on strong fills
+-/// (`status.warn.solid`, as the lane's trim mark; `text.on_strong`, as the clip's name), not the panel inks a light
++/// (`status.warn.solid`, as the lane's trim mark; `text.on_picture`, as the clip's name), not the panel inks a light
+ /// theme darkens (`status.warn.fg`, `text.muted`), which vanish on the clip (row 1847).
+ fn fx_badge_ink(tokens: &craft::theme::Tokens, standard: bool, fill: craft::theme::Rgba, contrast: craft::theme::Contrast) -> craft::theme::Rgba {
+     use craft::theme::{Opacity, ensure_contrast, over, text_contrast_min};
+-    let ink = if standard { tokens.color.status.warn.solid } else { over(tokens.color.text.on_strong.faded(Opacity::SECONDARY), fill) };
++    let ink = if standard { tokens.color.status.warn.solid } else { over(tokens.color.text.on_picture.faded(Opacity::SECONDARY), fill) };
+     ensure_contrast(ink, fill, text_contrast_min(contrast))
+ }
+ 
+@@ -375,7 +375,7 @@ pub(super) fn paint(app: &FilmcraftApp, cx: &ContentPainterCx<'_>, face: &ClipFa
+         let no_head = it.source_in <= Tick::ZERO;
+         let no_tail = media_dur.is_some_and(|d| d.0 > 0 && it.source_out() >= d - rate.frame_duration());
+         let tri = tokens.stroke.heavy;
+-        let white = sx.color(tokens.color.text.on_strong).egui();
++        let white = sx.color(tokens.color.text.on_picture).egui();
+         if no_head && w > 12.0 {
+             cx.data_shapes([Shape::convex_polygon(vec![body.min, body.min + vec2(tri, 0.0), body.min + vec2(0.0, tri)], white, Stroke::NONE)]);
+         }
+diff --git a/crates/ui-egui/src/panels/timeline/model.rs b/crates/ui-egui/src/panels/timeline/model.rs
+index e181d1ab..2a7ac62e 100644
+--- a/crates/ui-egui/src/panels/timeline/model.rs
++++ b/crates/ui-egui/src/panels/timeline/model.rs
+@@ -297,6 +297,8 @@ impl<'a> SequenceModel<'a> {
+             enabled: shown.enabled,
+             source: self.media_span(shown, start),
+             copy,
++            handles: None,
++            custom: None,
+         })
+     }
+ 
+@@ -380,6 +382,7 @@ impl ct::TimelineModel for SequenceModel<'_> {
+                         source_patch: None,
+                         actions,
+                         detail,
++                        custom: None,
+                     }
+                 }
+                 kind => {
+@@ -403,6 +406,7 @@ impl ct::TimelineModel for SequenceModel<'_> {
+                         source_patch: Some(ct::SourcePatch::new(&row.name, dest == Some(pid))),
+                         actions,
+                         detail,
++                        custom: None,
+                     }
+                 }
+             };
+diff --git a/crates/ui-egui/tests/it/mixer_ui.rs b/crates/ui-egui/tests/it/mixer_ui.rs
+index e6aaacde..5fa007a8 100644
+--- a/crates/ui-egui/tests/it/mixer_ui.rs
++++ b/crates/ui-egui/tests/it/mixer_ui.rs
+@@ -190,7 +190,7 @@ fn paused_meters_repaint_without_input_and_settle_after_release() {
+         save_snapshot(&mut d, 0, &format!("meters-{workspace}-paused-start.png"));
+         for _ in 0..3 {
+             d.harness.step();
+-            if d.harness.state().meters.values().flatten().any(|meter| meter.level > -90.0 || meter.peak > -90.0) {
++            if d.harness.state().meters.values().flatten().any(|meter| meter.level > -90.0 || meter.peak > Some(-90.0)) {
+                 assert_eq!(d.harness.output().viewport_output[&egui::ViewportId::ROOT].repaint_delay, std::time::Duration::ZERO);
+             }
+         }
+@@ -209,7 +209,7 @@ fn paused_meters_repaint_without_input_and_settle_after_release() {
+         assert!((elapsed - 0.4).abs() < 1e-6, "{workspace}: expected 0.4 s of virtual time, got {elapsed}");
+         assert!(d.harness.state().session.previews.live.take_meters().is_empty(), "{workspace}: paused meters must drain pending peaks");
+         let meters = &d.harness.state().meters;
+-        assert!(meters.values().flatten().all(|meter| meter.level <= -90.0 && meter.peak <= -90.0), "{workspace}: still falling 0.4 s after Stop");
++        assert!(meters.values().flatten().all(|meter| meter.level <= -90.0 && meter.peak.is_some_and(|peak| peak <= -90.0)), "{workspace}: still falling 0.4 s after Stop");
+         // Harness::run follows immediate repaint requests, adding no mouse or keyboard input.
+         let steps = d.harness.run();
+         // Inspect both values that drive the bars: a silent level alone must not strand its
+@@ -217,7 +217,7 @@ fn paused_meters_repaint_without_input_and_settle_after_release() {
+         let meters = &d.harness.state().meters;
+         assert!(!meters.is_empty());
+         assert!(
+-            meters.values().flatten().all(|meter| meter.level <= -90.0 && meter.peak <= -90.0),
++            meters.values().flatten().all(|meter| meter.level <= -90.0 && meter.peak.is_some_and(|peak| peak <= -90.0)),
+             "{workspace}: meters stopped after {steps} requested frames"
+         );
+         assert_ne!(
+diff --git a/crates/ui-egui/tests/it/settings_menus_ui.rs b/crates/ui-egui/tests/it/settings_menus_ui.rs
+index 0015d63d..95277a9e 100644
+--- a/crates/ui-egui/tests/it/settings_menus_ui.rs
++++ b/crates/ui-egui/tests/it/settings_menus_ui.rs
+@@ -48,7 +48,7 @@ fn track_sizes(d: &Driver) -> craft::timeline::ui::stack::TrackSizes {
+     let themes = craft::theme::builtins();
+     let theme = themes.iter().find(|theme| &theme.id == root.theme_id()).expect("the app shows a built-in theme");
+     // the headless window installs no app id, so no app's pins
+-    let tokens = craft::ui::style::UiTokens::of_theme(theme, root.appearance(ctx), None, &root.sizes);
++    let tokens = craft::ui::style::UiTokens::of_theme(theme, root.appearance(ctx), None, &root.sizes, root.loaded_icon_packs(), root.loaded_app_icon_sets());
+     craft::timeline::ui::stack::TrackSizes::of(&tokens)
+ }
+ 

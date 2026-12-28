@@ -55,7 +55,8 @@ patch = lambda d, f, a, b: ((d / f).write_text((d / f).read_text().replace(a, b)
 if "tests" in sys.argv:
     (T / "run/mutants/toy2.patch").write_text(patch(APP2, "vendor/ryu/src/lib.rs", "3 }", "4 }"))      # неверная правка в копии куска, которая в состав клона не входит
     (T / "run/undo").mkdir(); (T / "run/undo/plus.patch").write_text(patch(LIB, "crates/a/src/lib.rs", "Left(itoa::extra())", "Left(itoa::extra() + 1)")); (T / "run/causes.json").write_text(json.dumps({"проверки": {"toy2": {"two": ["вид", "plus"]}}}))   # перемена в библиотеке, которую клон обязан заметить
-for again in ("1", "2", *(["tests", "judge", "cause"] if "tests" in sys.argv else [])):
+for again in ("1", "2", "fixed", *(["tests", "judge", "cause"] if "tests" in sys.argv else [])):
+    if again == "fixed": (T / "run/fixed").mkdir(); (T / "run/fixed/toy2.patch").write_text(patch(APP2, "Cargo.toml", "[patch.crates-io]", '# после проверяющего\n[patch."https://github.com/storytold/near"]\nnear-a = { path = "../near/a" }\n[patch.crates-io]'))      # правка из fixed/ на строку длиннее: видно, что взята она
     if again == "2": (T / "run/patches/near.patch").write_text(patch(NEAR, "a/src/lib.rs", "craft_a::f()", "craft_a::g()"))
     mode = again if again in ("tests", "judge", "cause") else "move"; p = subprocess.run([sys.executable, "-B", str(T / "run/layer.py"), "toy2", str(T / f"work-next{again}"), str(T / "next")], env=dict(env, MODE=mode, ROUND=again, **({"CARGO_HOME": str(T / "cargo-new")} if mode == "cause" else {})), capture_output=True, text=True); assert p.returncode == 0, p.stderr[-1500:]
     got = json.loads((T / "next" / f"{mode}{again}.json").read_text()); seen = {"пакеты": ["ryu"], "проверок": 1, "покраснели": 1, "покраснели и во второй раз": ["app::bin/app two"], "замечена": True}
@@ -64,7 +65,7 @@ for again in ("1", "2", *(["tests", "judge", "cause"] if "tests" in sys.argv els
     it = got["общая" if mode == "tests" else "код"]; mine = it["свои копии кусков слоя"]["ryu"]
     assert (mine["столкновений"], mine["перемены клона"], mine["подтянуто"], mine["файлов"], mine["список зависимостей куска"]) == (0, [1, 0], [1, 0], 1, [0, 0]) and got["соседи"]["near"] == {"снимок": near[:12], "с правкой": again != "1", "заменено номеров": 1}, got
     if again == "1": assert it["код"] and it["ошибок"] == it["в библиотеке"] == 1 and "cannot find function `f`" in (T / "next/errors1.txt").read_text(), got
-    elif again == "2": assert it["код"] == got["проверки"]["код"] == 0 and it["ревизий craft-libs в сборке"] == 1 and got["цена"]["зависимости"]["добавлено"] == 2, got
+    elif mode == "move": assert it["код"] == got["проверки"]["код"] == 0 and it["ревизий craft-libs в сборке"] == 1 and got["цена"]["зависимости"]["добавлено"] == (3 if again == "fixed" else 2), got
     else: assert (got["сравнение"]["проверок, проходящих на своей"], got["сравнение"]["из них проходят на общей"]) == (1, 1) and got["судья"] == seen, got
 # Поиск виновной перемены: шесть перемен после своей ревизии, третья не собирается, пятая ломает проверку. И та же проверка на переводе самого издателя.
 if "tests" in sys.argv:

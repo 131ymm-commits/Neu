@@ -1,0 +1,42 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 70429cc..b391491 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -29,7 +29,7 @@ thiserror = "2"
+ clap = { version = "4", features = ["derive", "string", "env"] }
+ clap_complete = "4"
+ clap_mangen = "0.2"
+-chrono = { version = "0.4", default-features = false, features = ["now", "wasmbind"] }
++chrono = { version = "0.4", default-features = false, features = ["clock", "now", "wasmbind"] }
+ serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+ glam = { version = "0.30", features = ["serde", "bytemuck"] }
+diff --git a/crates/ui-egui/src/docking.rs b/crates/ui-egui/src/docking.rs
+index e544a56..7449e33 100644
+--- a/crates/ui-egui/src/docking.rs
++++ b/crates/ui-egui/src/docking.rs
+@@ -689,7 +689,7 @@ pub fn show(app: &mut TextureCraftApp, ui: &mut Ui, chrome_hidden: bool) {
+ 
+     // Keep drag targets on the dock so a floating title bar only moves its window. A pointer that opens a flyout keeps
+     // the key focus where it was; the keyboard opening one moves it in
+-    let config = DockConfig::default().new_dock_zones(false).title_bar_docks(false).tab_close_buttons(true).flyout_pointer_keeps_focus(true);
++    let config = DockConfig::default().new_dock_zones(false).title_bar_docks(false).tab_close_buttons(true).flyout_pointer_keeps_focus(true).flyout_float_button(true);
+     let output = {
+         let mut panels = Panels { app: &mut *app, jumped: Jumped::default() };
+         let mut area = DockArea::new("Panels", Bind::given(Arc::clone(&shown)), &specs, &mut panels, config).flyout(Bind::bound(&mut flyout)).auto_collapse();
+diff --git a/crates/ui-egui/src/layers_panel/events.rs b/crates/ui-egui/src/layers_panel/events.rs
+index b67db64..e695576 100644
+--- a/crates/ui-egui/src/layers_panel/events.rs
++++ b/crates/ui-egui/src/layers_panel/events.rs
+@@ -194,6 +194,11 @@ fn toggle_rows(app: &mut TextureCraftApp, toggle: LayerToggle<LayerKey>) {
+ }
+ 
+ fn rename(app: &mut TextureCraftApp, row: &LayerRowKey<LayerKey>, name: &str) {
++    // The row hands over the name as typed: spaces around it are no part of a name, and spaces alone rename nothing.
++    let name = name.trim();
++    if name.is_empty() {
++        return;
++    }
+     match row {
+         LayerRowKey::Layer(layer) => {
+             app.run("layer.rename", json!({"layer": layer.0.0, "name": name}));

@@ -1,0 +1,385 @@
+diff --git a/apps/deckcraft-web/src/web.rs b/apps/deckcraft-web/src/web.rs
+index 46860057..4d0820d1 100644
+--- a/apps/deckcraft-web/src/web.rs
++++ b/apps/deckcraft-web/src/web.rs
+@@ -226,7 +226,7 @@ impl eframe::App for WebShell {
+                             None
+                         }
+                     };
+-                    files.push(DroppedFile { path: None, name, bytes });
++                    files.push(DroppedFile { path: None, name, bytes, handle: None });
+                 }
+                 drops.dropped(files);
+             });
+diff --git a/apps/deckcraft/src/main.rs b/apps/deckcraft/src/main.rs
+index 5fe6d9f6..067992c1 100644
+--- a/apps/deckcraft/src/main.rs
++++ b/apps/deckcraft/src/main.rs
+@@ -40,7 +40,7 @@ use craft::automation::server::{Listening, ServerLimits, listen_with};
+ use craft::behavior::placement::Defaults;
+ use craft::dialogs::service::{FilePanels, FileService};
+ use craft::host::target::{Backend, ShellInfo};
+-use craft::host::{AppInfo, Host, Wake};
++use craft::host::{AppIconSource, AppInfo, Host, Wake};
+ use craft::platform::clipboard::{Clipboard, ClipboardImage, SystemClipboard};
+ use craft::platform::logs::{self, LogNames};
+ use craft::platform::open::FileIntake;
+@@ -56,7 +56,6 @@ use deckcraft_ui_egui::{Platform, SlideApp};
+ 
+ const NAMES: LogNames = LogNames::new("deckcraft");
+ const PREFIX: Prefix = Prefix::new("DECKCRAFT");
+-const ICON_128: &[u8] = include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.deckcraft.png");
+ 
+ struct App {
+     app: SlideApp,
+@@ -96,7 +95,7 @@ fn desktop_platform(install: InstallSpec, settings: Location, wake: Wake, at_exi
+         name: deckcraft_ui_egui::os_window::name_for(deckcraft_ui_egui::os_window::identity()),
+         version: env!("CARGO_PKG_VERSION"),
+     })
+-    .icon_png(ICON_128)
++    .app_icon(AppIconSource::new(icon_png()))
+     // An agent's request in the open window reaches only the agent folders, also through the window's own reads and writes.
+     .files(Arc::new(deckcraft_ui_egui::confined_files::ConfinedFiles::new(Arc::new(service))))
+     .i18n(deckcraft_ui_egui::i18n::host_i18n())
+@@ -216,13 +215,18 @@ fn startup(nightly: bool, args: impl IntoIterator<Item = String>) -> Result<Star
+     Ok(Startup::Run { control, files, sample, show })
+ }
+ 
+-fn app_icon() -> Option<egui::IconData> {
+-    // The window icon follows the compiled channel, so a Nightly window is not the stable icon.
++/// The window icon follows the compiled channel, so a Nightly window is not the stable icon. The framework sets it from
++/// the host's too.
++fn icon_png() -> &'static [u8] {
+     #[cfg(deckcraft_nightly_v1)]
+     let png: &[u8] = include_bytes!("../../../assets/app-icon/deckcraft-nightly.png");
+     #[cfg(not(deckcraft_nightly_v1))]
+     let png: &[u8] = include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/ai.storyteller.deckcraft.png");
+-    eframe::icon_data::from_png_bytes(png).map_err(|e| log::warn!("app icon: {e}")).ok()
++    png
++}
++
++fn app_icon() -> Option<egui::IconData> {
++    eframe::icon_data::from_png_bytes(icon_png()).map_err(|e| log::warn!("app icon: {e}")).ok()
+ }
+ 
+ /// Select the immutable launch profile before any startup service or side effect.
+diff --git a/crates/media/src/video.rs b/crates/media/src/video.rs
+index 0ac55575..2f8cecb0 100644
+--- a/crates/media/src/video.rs
++++ b/crates/media/src/video.rs
+@@ -336,6 +336,7 @@ pub(crate) fn codec_name(c: &CodecConfig) -> String {
+         CodecConfig::ProRes { .. } => "Apple ProRes".into(),
+         CodecConfig::Jpeg { .. } => "Motion JPEG".into(),
+         CodecConfig::Dnx { .. } => "DNxHD".into(),
++        CodecConfig::Cinepak { .. } => "Cinepak".into(),
+         CodecConfig::Aac(_) => "AAC".into(),
+         CodecConfig::Mp3 => "MP3".into(),
+         CodecConfig::Pcm(_) => "PCM".into(),
+diff --git a/crates/pptx/src/convert.rs b/crates/pptx/src/convert.rs
+index 3b306ef3..bfa393a9 100644
+--- a/crates/pptx/src/convert.rs
++++ b/crates/pptx/src/convert.rs
+@@ -747,6 +747,7 @@ fn run_props_to(r: &dm_text::RunProps) -> cd_text::RunProps {
+         glow: r.glow.as_ref().map(glow_to),
+         reflection: r.reflection.as_ref().map(reflection_to),
+         soft_edge: r.soft_edge,
++        own_effects: None,
+         no_proof: r.no_proof,
+         normalize_height: r.normalize_height,
+     }
+@@ -1285,6 +1286,9 @@ fn chart_to(c: &dm_chart::Chart) -> cd_chart::Chart {
+         // P3(unowned): earlier framework Chart fields (no contract id)
+         category_format: Default::default(),
+         date_1904: Default::default(),
++        cat_deleted: false,
++        cat_hidden: false,
++        y_deleted: false,
+         kind: chart_type_to(c.kind),
+         title: c.title.clone(),
+         categories: c.categories.clone(),
+@@ -1294,7 +1298,7 @@ fn chart_to(c: &dm_chart::Chart) -> cd_chart::Chart {
+         legend_entries: c
+             .legend_entries
+             .iter()
+-            .map(|e| cd_chart::LegendEntry { idx: e.idx, size: e.size, bold: e.bold, color: e.color.as_ref().map(color_ref_to) })
++            .map(|e| cd_chart::LegendEntry { idx: e.idx, deleted: false, size: e.size, bold: e.bold, color: e.color.as_ref().map(color_ref_to) })
+             .collect(),
+         text_size: c.text_size,
+         title_size: c.title_size,
+@@ -1343,6 +1347,21 @@ fn chart_to(c: &dm_chart::Chart) -> cd_chart::Chart {
+     {
+         out.category_format = parsed.category_format.clone();
+         out.date_1904 = parsed.date_1904;
++        // The model has no place for these: an unedited chart must still equal its original.
++        (out.cat_deleted, out.cat_hidden, out.y_deleted) = (parsed.cat_deleted, parsed.cat_hidden, parsed.y_deleted && c.y_hidden);
++        // An entry the legend leaves out is missing from a model saved before such entries were read: it comes from the
++        // file, in the file's order.
++        let mut model = std::mem::take(&mut out.legend_entries);
++        for entry in &parsed.legend_entries {
++            if let Some(at) = model.iter().position(|e| e.idx == entry.idx) {
++                let mut kept = model.remove(at);
++                kept.deleted = entry.deleted;
++                out.legend_entries.push(kept);
++            } else if entry.deleted {
++                out.legend_entries.push(entry.clone());
++            }
++        }
++        out.legend_entries.append(&mut model);
+         out.data_table = parsed.data_table.clone();
+         out.first_slice_angle = parsed.first_slice_angle;
+         out.pivot_source = parsed.pivot_source.clone();
+@@ -1729,6 +1748,8 @@ fn diagram_to(d: &deckcraft_model::Diagram) -> cd_dgm::Diagram {
+         layout_xml: d.layout_xml.clone(),
+         style_xml: d.style_xml.clone(),
+         colors_xml: d.colors_xml.clone(),
++        font_size: None,
++        text_color: None,
+     }
+ }
+ 
+@@ -1889,6 +1910,7 @@ fn shape_to(s: &deckcraft_model::Shape) -> craft_pptx::Shape {
+         text: s.text.as_ref().map(text_body_to),
+         hidden: s.hidden,
+         locked: s.locked,
++        aspect_lock: None,
+         text_box: s.text_box,
+         descr: s.descr.clone(),
+         title: s.title.clone(),
+@@ -2087,6 +2109,7 @@ pub(crate) fn master_to_craft(m: &deckcraft_model::Master) -> craft_pptx::Master
+         background: m.background.as_ref().map(background_to),
+         title_style: list_style_to_craft(&m.title_style),
+         body_style: list_style_to_craft(&m.body_style),
++        body_style_present: None,
+         other_style: list_style_to_craft(&m.other_style),
+         layouts: m.layouts.iter().map(layout_to).collect(),
+         color_map: m.color_map.clone(),
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index f7d71b9c..af825e2b 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -389,6 +389,7 @@ impl SlideApp {
+                     path: Some(file.path().to_owned()),
+                     name: file.path().file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default(),
+                     bytes: None,
++                    handle: None,
+                 })
+                 .collect();
+             intake.sender().dropped(dropped);
+@@ -410,12 +411,13 @@ impl SlideApp {
+                 }))
+                 .paste_reads_clipboard(true);
+             // PLAN: plan error: InterfaceScale::apply is absent; runtime::frame::set_input applies this root Scale.
+-            let mut root = self.root.clone().scale(Scale::new(self.ui.ui_scale));
++            let mut root = self.root.clone().scale_over_window(Scale::new(self.ui.ui_scale));
+             root.mode = match self.ui.brightness {
+                 crate::Brightness::Light => craft::theme::ModeChoice::Light,
+                 crate::Brightness::Dark => craft::theme::ModeChoice::Dark,
+             };
+             root.values.set(craft::ui::primitives::FlagMark::Wave);
++            root.values.set(craft::ui::canvas_controls::GuideDragLine::GuideColor);
+             root.values.set(super::state::editor_zoom_scheme(ctx.pixels_per_point()));
+             let mut input = FrameInput::new(root).commands(commands);
+             input.host = craft::host::Host::try_of_ctx(ctx);
+diff --git a/crates/ui-egui/src/backstage/print.rs b/crates/ui-egui/src/backstage/print.rs
+index 0bce1108..d631be70 100644
+--- a/crates/ui-egui/src/backstage/print.rs
++++ b/crates/ui-egui/src/backstage/print.rs
+@@ -263,6 +263,7 @@ fn preview(ui: &mut Ui, bs: &mut Backstage, doc: Arc<deckcraft_model::Presentati
+             back: index > 0,
+             next: index < last,
+             unit: PagerUnit::Page,
++            keys: None,
+         })
+         .show(ui)
+         {
+diff --git a/crates/ui-egui/src/backstage/tests.rs b/crates/ui-egui/src/backstage/tests.rs
+index 2f9bed73..c1e48338 100644
+--- a/crates/ui-egui/src/backstage/tests.rs
++++ b/crates/ui-egui/src/backstage/tests.rs
+@@ -91,7 +91,7 @@ fn saved_path(files: &ScriptedFiles, extension: &str) -> PathBuf {
+ /// Whether the closing guard's unsaved-changes question is open; the typed prompt carries no command key.
+ fn close_prompt_open(h: &Harness<'_, SlideApp>) -> bool {
+     craft::ui::shell::WindowDialogs::of(&h.ctx, &craft::ui::runtime::env::WindowKey::main())
+-        .with(|host| host.get::<craft::ui::dialog::UnsavedChangesDialog>().is_some())
++        .with(|host| host.get::<craft::ui::dialog::HostedUnsavedChangesDialog>().is_some())
+ }
+ 
+ /// Wait until `done` — the caller's terminal state — holds. The picker and
+diff --git a/crates/ui-egui/src/canvas/find.rs b/crates/ui-egui/src/canvas/find.rs
+index 0915613d..0087c326 100644
+--- a/crates/ui-egui/src/canvas/find.rs
++++ b/crates/ui-egui/src/canvas/find.rs
+@@ -22,7 +22,7 @@ pub(super) fn show(app: &SlideApp, ui: &mut Ui, space: &CanvasSpace) {
+     let (_, end) = target.caret;
+     space.paint_overlay(ui, |draw, _| {
+         let fill = draw.role(|c| c.state.text_selection);
+-        let ink = draw.role(|c| c.accent.solid);
++        let ink = draw.role(|c| c.accent.indicator);
+         for rect in layout.selection_rects(Pos { para, ch: start }, Pos { para, ch: end }) {
+             let points = BoxState::from_rect(rect).quad.map(|p| space.view.to_screen(to_slide * p));
+             let marker = PaintShape::Polygon(points.to_vec());
+diff --git a/crates/ui-egui/src/canvas/handles.rs b/crates/ui-egui/src/canvas/handles.rs
+index f98ca135..76d46701 100644
+--- a/crates/ui-egui/src/canvas/handles.rs
++++ b/crates/ui-egui/src/canvas/handles.rs
+@@ -71,7 +71,7 @@ pub(crate) fn show(app: &mut SlideApp, ui: &mut egui::Ui, space: &CanvasSpace) {
+             && let Some(cell) = frame.cell_rect(row, column)
+         {
+             let points = BoxState::from_rect(cell).quad.map(|p| space.view.to_screen(frame.affine * p));
+-            draw.stroke(&PaintShape::Polygon(points.to_vec()), StrokeWidth::Medium, draw.role(|c| c.accent.solid));
++            draw.stroke(&PaintShape::Polygon(points.to_vec()), StrokeWidth::Medium, draw.role(|c| c.accent.indicator));
+         }
+         if let Some((id, ..)) = st.selection.cells
+             && editing.is_none()
+diff --git a/crates/ui-egui/src/canvas/previews.rs b/crates/ui-egui/src/canvas/previews.rs
+index c348d469..bcd5f43b 100644
+--- a/crates/ui-egui/src/canvas/previews.rs
++++ b/crates/ui-egui/src/canvas/previews.rs
+@@ -20,7 +20,7 @@ pub(crate) fn paint(draw: &Draw<'_>, cx: &ToolContext<'_>, app: &SlideApp) {
+     let Some(style) = cx.style() else { return };
+     let view = &space.view;
+     let tool = &app.session.tool;
+-    let accent = draw.role(|c| c.accent.solid);
++    let accent = draw.role(|c| c.accent.indicator);
+     let lines: Vec<SmartLine> = tool
+         .guides
+         .iter()
+@@ -100,7 +100,7 @@ fn paint_shape(draw: &Draw<'_>, view: &CanvasView, tool: &ToolKind, x: deckcraft
+         ToolKind::Shape { preset } => preset.as_str(),
+         _ => "rect",
+     };
+-    let accent = draw.role(|c| c.accent.solid);
++    let accent = draw.role(|c| c.accent.indicator);
+     let diagonal = || {
+         let a = x.affine();
+         PaintShape::Path(vec![view.to_screen(a * Point::ZERO), view.to_screen(a * Point::new(x.w, x.h))])
+diff --git a/crates/ui-egui/src/dialogs.rs b/crates/ui-egui/src/dialogs.rs
+index fef3f0a5..9c0e811c 100644
+--- a/crates/ui-egui/src/dialogs.rs
++++ b/crates/ui-egui/src/dialogs.rs
+@@ -1,7 +1,7 @@
+ //! Dialog requests, hosted forms and typed dialog lifecycles for the main window.
+ 
+ use craft::automation::{dialogs as automation, protocol::Params};
+-use craft::ui::dialog::{DialogHost, DialogId, DialogResult, StackDialog, UnsavedChangesDialog};
++use craft::ui::dialog::{DialogHost, DialogId, DialogResult, HostedUnsavedChangesDialog, StackDialog};
+ use craft::ui::patterns::form_dialogs::{HostedAbout, HostedListManager, HostedParamDialog, ParamResult};
+ use craft::ui::runtime::env::{Label, WindowKey};
+ use craft::ui::shell::WindowDialogs;
+@@ -194,7 +194,7 @@ fn matching_dialog(host: &DialogHost, key: &str) -> Option<DialogId> {
+         "customShow" => typed_id::<HostedListManager>(host),
+         "spelling" => typed_id::<craft::text::ui::spelling::CheckSpellingDialog>(host),
+         "find" => typed_id::<craft::text::ui::find::FindReplaceDialog>(host),
+-        "quit" | "close" => typed_id::<UnsavedChangesDialog>(host),
++        "quit" | "close" => typed_id::<HostedUnsavedChangesDialog>(host),
+         "about" => typed_id::<HostedAbout>(host),
+         _ => host.open_dialogs().into_iter().find(|dialog| dialog.key.as_deref() == Some(key)).map(|dialog| dialog.id),
+     }
+diff --git a/crates/ui-egui/src/dialogs/closing.rs b/crates/ui-egui/src/dialogs/closing.rs
+index d656c860..583799a0 100644
+--- a/crates/ui-egui/src/dialogs/closing.rs
++++ b/crates/ui-egui/src/dialogs/closing.rs
+@@ -3,7 +3,8 @@
+ use std::sync::Arc;
+ 
+ use craft::quit::{CloseAnswer, CloseGuard, CloseScope, GuardStep};
+-use craft::ui::dialog::{DialogHost, DialogId, StackDialog, UnsavedChangesDialog};
++use craft::ui::dialog::{DialogHost, DialogId, DialogWords, HostedUnsavedChangesDialog, StackDialog, UnsavedChangesDialog};
++use craft::ui::runtime::env::Env;
+ use craft::ui::runtime::windows::{WindowAction, WindowHost};
+ use deckcraft_model::Presentation;
+ use egui::{Context, ViewportId};
+@@ -21,12 +22,12 @@ pub(crate) fn open(app: &mut SlideApp, ctx: &Context, host: &mut DialogHost, sco
+     };
+     app.start_closing(scope, uids);
+     pump(app, ctx, host);
+-    Ok(host.get::<UnsavedChangesDialog>().map(StackDialog::id))
++    Ok(host.get::<HostedUnsavedChangesDialog>().map(StackDialog::id))
+ }
+ 
+ /// Advances closing from consumed dialog answers and terminal save completions.
+ pub(crate) fn pump(app: &mut SlideApp, ctx: &Context, host: &mut DialogHost) {
+-    let answer = host.take::<UnsavedChangesDialog>();
++    let answer = host.take::<HostedUnsavedChangesDialog>();
+     let Some(mut closing) = app.dialogs.closing.take() else { return };
+     if closing.asked && closing.guard.is_finished() {
+         app.dialogs.closing = Some(closing);
+@@ -87,14 +88,17 @@ pub(crate) fn pump(app: &mut SlideApp, ctx: &Context, host: &mut DialogHost) {
+                     step = GuardStep::Discard(uid);
+                     continue;
+                 };
++                // The question has no note of its own: the note stands under it in the same text.
++                let words = Env::of_root(ctx).words::<DialogWords>();
++                let question = if closing.scope == CloseScope::Quit { &words.unsaved_quitting } else { &words.unsaved_closing };
++                let question = question.fill(&[("name", &doc.title())]);
+                 let mut prompt = UnsavedChangesDialog::new(closing.scope, doc.title())
+-                    .document_wording(true)
+                     .remaining(closing.guard.remaining())
+-                    .note(tl!("Your changes will be lost if you don't save them."));
++                    .message(format!("{question}\n{}", tl!("Your changes will be lost if you don't save them.")));
+                 if let Some(reason) = closing.reason.take() {
+                     prompt = prompt.reason(reason);
+                 }
+-                host.open(prompt);
++                host.open(HostedUnsavedChangesDialog::new(prompt));
+                 closing.asked = true;
+                 break;
+             }
+@@ -266,10 +270,10 @@ mod tests {
+         dialogs.with(|host| match answer {
+             Some(answer) => {
+                 let id = host.stack().top().expect("a prompt is open");
+-                host.get_dyn_mut(id).and_then(|dialog| dialog.downcast_mut::<UnsavedChangesDialog>()).expect("the prompt").set_answer(answer);
+-                assert!(host.confirm::<UnsavedChangesDialog>(&h.ctx));
++                host.get_dyn_mut(id).and_then(|dialog| dialog.downcast_mut::<HostedUnsavedChangesDialog>()).expect("the prompt").set_answer(answer);
++                assert!(host.confirm::<HostedUnsavedChangesDialog>(&h.ctx));
+             }
+-            None => assert!(host.cancel::<UnsavedChangesDialog>(&h.ctx)),
++            None => assert!(host.cancel::<HostedUnsavedChangesDialog>(&h.ctx)),
+         });
+     }
+ 
+diff --git a/crates/ui-egui/src/inbox_tests.rs b/crates/ui-egui/src/inbox_tests.rs
+index 34f27be3..097833f8 100644
+--- a/crates/ui-egui/src/inbox_tests.rs
++++ b/crates/ui-egui/src/inbox_tests.rs
+@@ -139,7 +139,7 @@ fn a_pathless_drop_with_bytes_inserts_and_an_unread_one_is_reported() {
+         let doc = h.state().session.active().unwrap();
+         (doc.uid, doc.current_slide().unwrap().id)
+     };
+-    let dropped = |name: &str, bytes: Option<Vec<u8>>| DroppedFile { path: None, name: name.into(), bytes: bytes.map(Into::into) };
++    let dropped = |name: &str, bytes: Option<Vec<u8>>| DroppedFile { path: None, name: name.into(), bytes: bytes.map(Into::into), handle: None };
+ 
+     drops.dropped(vec![dropped("shot.png", Some(png()))]);
+     h.run_steps(2);
+diff --git a/crates/ui-egui/src/ribbon/transitions.rs b/crates/ui-egui/src/ribbon/transitions.rs
+index c7815a7d..afbefa36 100644
+--- a/crates/ui-egui/src/ribbon/transitions.rs
++++ b/crates/ui-egui/src/ribbon/transitions.rs
+@@ -204,11 +204,11 @@ fn paint_transition_tile(cx: &ContentPainterCx<'_>, r: Rect, id: &str) {
+     let p = &cx.painter;
+     let (accent, well, sunken, border, on_accent) = cx.with_draw(|draw| {
+         (
+-            draw.role(|c| c.accent.solid).egui(),
++            draw.role(|c| c.accent.indicator).egui(),
+             draw.role(|c| c.state.selected).egui(),
+             draw.role(|c| c.surface.sunken).egui(),
+             draw.role(|c| c.line.border).egui(),
+-            draw.role(|c| c.text.on_accent).egui(),
++            draw.role(|c| c.text.on_accent_indicator).egui(),
+         )
+     });
+     let pic = Rect::from_min_size(r.min + vec2(4.0, 2.0), vec2(r.width() - 8.0, r.height() - 4.0));
+diff --git a/crates/ui-egui/src/sorter.rs b/crates/ui-egui/src/sorter.rs
+index a114d65f..5657ea05 100644
+--- a/crates/ui-egui/src/sorter.rs
++++ b/crates/ui-egui/src/sorter.rs
+@@ -357,7 +357,7 @@ pub(crate) fn outline_body(app: &mut SlideApp, ui: &mut Ui, cx: &mut BodyCx<'_>)
+                         Picture::painter(Label::Empty, ThumbAspect::new(7, 5), |cx, rect| {
+                             cx.with_draw(|draw| {
+                                 let shape = PaintShape::Rect(rect, CornerRadius::ZERO);
+-                                let ink = if index == current { draw.role(|color| color.accent.solid) } else { draw.role(|color| color.text.muted) };
++                                let ink = if index == current { draw.role(|color| color.accent.indicator) } else { draw.role(|color| color.text.muted) };
+                                 draw.stroke(&shape, StrokeWidth::Thin, ink);
+                             });
+                         })

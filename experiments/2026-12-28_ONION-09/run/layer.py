@@ -170,7 +170,7 @@ def main(clone, work, out):
     def show(sha, path):
         try: return git(lib, "show", f"{sha}:{path}")
         except RuntimeError: return ""
-    fix, harm = (HERE / d / f"{clone}.patch" for d in ("patches", "mutants")); again = os.environ.get("ROUND", "")
+    again = os.environ.get("ROUND", ""); fix, harm = (HERE / d / f"{clone}.patch" for d in (("fixed", "fixed/none") if again == "fixed" else ("patches", "mutants")))      # fixed — правка после независимого проверяющего (DEVIATIONS.md, п. 7); судья по прежней уже ответил
     plan = json.loads((HERE / "layers.json").read_text()); me = plan["клоны"][clone]; tree, lib = work / "clone", work / "lib.git"
     answer = {"клон": clone, "снимок": me["снимок"], "часть": f"{part}/{parts}"}
     def save(): answer["минут всего"] = round((time.time() - start) / 60, 1); (out / f"{only}{again}.json").write_text(json.dumps(answer, ensure_ascii=False, indent=1) + "\n")

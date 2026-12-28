@@ -1,0 +1,94 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index e191b07..8faadd6 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -167,12 +167,15 @@ cpal = { git = "https://github.com/storytold/cpal", rev = "46a1628163deed5c3304e
+ sys-locale = "0.3"
+ 
+ # Local co-development against a FilmCraft checkout next to this repo: uncomment.
+-# [patch."https://github.com/storytold/filmcraft"]
+-# filmcraft-codecs = { path = "../filmcraft/crates/codecs" }
+-# filmcraft-media = { path = "../filmcraft/crates/media" }
+-# filmcraft-frame = { path = "../filmcraft/crates/frame" }
+-# filmcraft-color = { path = "../filmcraft/crates/color" }
+-# filmcraft-time = { path = "../filmcraft/crates/time" }
++[patch."https://github.com/storytold/filmcraft"]
++filmcraft-codecs = { path = "../filmcraft/crates/codecs" }
++filmcraft-media = { path = "../filmcraft/crates/media" }
++filmcraft-frame = { path = "../filmcraft/crates/frame" }
++filmcraft-color = { path = "../filmcraft/crates/color" }
++filmcraft-time = { path = "../filmcraft/crates/time" }
++filmcraft-interchange = { path = "../filmcraft/crates/interchange" }
++filmcraft-project = { path = "../filmcraft/crates/project" }
++filmcraft-geom = { path = "../filmcraft/crates/geom" }
+ 
+ [workspace.lints.rust]
+ unsafe_code = "forbid"
+diff --git a/crates/ui-egui/src/framework.rs b/crates/ui-egui/src/framework.rs
+index 4c171b2..5423af4 100644
+--- a/crates/ui-egui/src/framework.rs
++++ b/crates/ui-egui/src/framework.rs
+@@ -12,7 +12,7 @@
+ use std::sync::{Arc, OnceLock};
+ 
+ use craft_host::target::ShellInfo;
+-use craft_host::{AppInfo, Host};
++use craft_host::{AppIconSource, AppInfo, Host};
+ use craft_keymap::Overrides;
+ use craft_ui::fonts::{I18nScripts, SystemFonts, UiFonts};
+ use craft_ui::runtime::commands::{CommandInput, CommandSet as _, NavCommand, QuitCommand};
+@@ -63,9 +63,14 @@ pub fn install_headless(ctx: &egui::Context) {
+ 
+ /// Who EffectCraft is to the framework's dialogs (the update dialogs show its name and icon).
+ pub(crate) fn host() -> Arc<Host> {
++    // The framework sets the window's icon from this one too: the window's own size, and a Nightly build's own mark.
++    let icon: &'static [u8] = match crate::channel::identity() {
++        crate::channel::LaunchIdentity::Stable => include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/ai.storyteller.effectcraft.png"),
++        crate::channel::LaunchIdentity::NightlyV1 => include_bytes!("../../../assets/app-icon/effectcraft-nightly.png"),
++    };
+     Arc::new(
+         Host::builder(AppInfo { id: "effectcraft", name: "EffectCraft", version: env!("CARGO_PKG_VERSION") })
+-            .icon_png(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.effectcraft.png"))
++            .app_icon(AppIconSource::new(icon))
+             .build(),
+     )
+ }
+diff --git a/crates/ui-egui/src/pointer_wrap/tests.rs b/crates/ui-egui/src/pointer_wrap/tests.rs
+index 75530d4..a04faee 100644
+--- a/crates/ui-egui/src/pointer_wrap/tests.rs
++++ b/crates/ui-egui/src/pointer_wrap/tests.rs
+@@ -382,6 +382,8 @@ struct AppRig {
+     frame: eframe::Frame,
+     time: f64,
+     bounds: Rect,
++    /// How many times the app asked its window to move the real cursor.
++    warps: usize,
+ }
+ 
+ impl AppRig {
+@@ -396,7 +398,7 @@ impl AppRig {
+         app.toggle_maximize(PanelKind::Composition);
+         let ctx = Context::default();
+         crate::framework::install_with(&ctx, Default::default(), system).unwrap();
+-        let mut rig = Self { app, ctx, frame: eframe::Frame::_new_kittest(), time: 0.0, bounds: Rect::from_min_size(Pos2::ZERO, vec2(1600.0, 1000.0)) };
++        let mut rig = Self { app, ctx, frame: eframe::Frame::_new_kittest(), time: 0.0, bounds: Rect::from_min_size(Pos2::ZERO, vec2(1600.0, 1000.0)), warps: 0 };
+         for _ in 0..6 {
+             rig.step(vec![]);
+         }
+@@ -424,6 +426,7 @@ impl AppRig {
+             });
+         });
+         out.textures_delta.clear();
++        self.warps += out.viewport_output.values().flat_map(|v| &v.commands).filter(|c| matches!(c, egui::ViewportCommand::CursorPosition(_))).count();
+         warp
+     }
+ 
+@@ -554,7 +557,7 @@ fn control_drag_survives_the_native_buttons_up_snapshot() {
+         let travelled = prop(&rig, solid, "transform/position") - start;
+         assert!((travelled - 150.0).abs() < 1.0, "held={held:?}, focused={focused}, shift={shift}: travelled {travelled}");
+         assert_eq!(rig.undo_steps(), undo + 1);
+-        assert!(system.warps().is_empty());
++        assert_eq!(rig.warps, 0);
+         assert!(!rig.ctx.input(|i| i.pointer.primary_down()));
+ 
+         // A real press whose release the window missed must still be repaired.
