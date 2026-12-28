@@ -47,7 +47,7 @@ def memory(seen):
     return got
 def copies(j):
     """Счёт копий (copies.py) без длинных списков."""
-    whole = j["внутри химеры"]; keep = ("точный кусок", "та же подстановка", "исходная функция", "пакет")
+    whole = j["внутри химеры"]; keep = [k for k in ("точный кусок", "та же подстановка", "исходная функция", "пакет", "без копий под типы") if k in j]
     return {"сумма по программам, байт": j["сумма по программам, байт"], **{k: {a: b for a, b in j[k].items()} for k in keep}, "внутри химеры": {k: v for k, v in whole.items() if isinstance(v, int)} | {"доля лишних копий": round(whole["байт в копиях сверх самой большой"] / whole["байт"], 4)}, "самые копируемые": [[k, a, b] for k, a, b in whole["больше всего места в копиях"][:10]]}
 
 def proven(first, then):
@@ -67,6 +67,17 @@ def gifts(own, common):
             if not (now := have.get(line(k))): continue
             n["пар"] += 1; n["чужая версия"] += k not in now; n["такой версии нет ни у кого"] += k not in now and not known & now.keys(); n["лишние переключатели"] += not set.union(*([now[k]] if k in now else now.values())) <= set(signs)
     return n
+def unprinted(each, lists):
+    """Та же база до «печати»: исходный текст (Rust, C, ассемблер) порознь — у каждой программы свои пакеты и свой язык — и одной базой. each — пакет химеры → вид → байт; lists — программа → её пакеты. Стоял другой выпуск пакета — берётся вес того, что в химере (самый тяжёлый из одноимённых)."""
+    size = {k: v.get("Rust", 0) + v.get("C и ассемблер", 0) for k, v in each.items()}; name = lambda k: k.rsplit(" ", 1)[0]; heavy = {}
+    for k, v in size.items(): heavy[name(k)] = max(heavy.get(name(k), 0), v)
+    apart, other, lost = 0, 0, []
+    for t in lists.values():
+        apart += size["сам язык"]
+        for k in t:
+            if k not in size: other += name(k) in heavy; lost += [k] if name(k) not in heavy else []
+            apart += size.get(k, heavy.get(name(k), 0))
+    return {"порознь, байт": apart, "одна база, байт": sum(size.values()), "доля": round(sum(size.values()) / apart, 4), "взят другой выпуск": other, "пакетов нет в базе": sorted(set(lost))}
 def main(base, job="chimera"):
     read = lambda job, name: json.loads((base / f"onion10_{job}" / f"{name}.json").read_text()); has = lambda job, name: (base / f"onion10_{job}" / f"{name}.json").exists()
     many, seen = read(job, "many"), read(job, "measure"); size = {k: {f: v["без неё"] for f, v in t.items()} for k, t in many["размер"].items()}; names = [n for n in T.ORDER if f"{n}-cli" in size["обычная"]]; single = {n: read(f"one_{n}", "one")["размер"]["без неё"] for n in names}
@@ -77,7 +88,8 @@ def main(base, job="chimera"):
     n["строк ради входа"] = {c: v["добавлено"] + v["изменено"] for c, v in many["химера"]["вход"].items()}; n["память"] = memory(seen["память"]); other = {"chimera": "chimera_b", "chimera_b": "chimera"}[job]
     if has(other, "measure"): n["память, та же химера на другой машине"] = memory(read(other, "measure")["память"])
     clean = lambda t: {k: v for k, v in t.items() if k.strip()}; lists = {c: clean(read(f"one_{c}", "pieces")) for c in names}; n["от соседей"] = {k: gifts(lists, clean(read(j, "pieces"))) for k, j in (("первая попытка", job), ("после исправлений", "chimera2")) if has(j, "pieces")}
-    n["копии"] = {k: copies(read(j, "copies")) for k, j in (("все", "recount"), ("три", "recount_3")) if has(j, "copies")}
+    n["копии"] = {k: copies(read(j, "copies")) for k, j in (("все", "single"), ("три", "recount_3")) if has(j, "copies")}; assert n["копии"]["все"].items() >= {k: v for k, v in copies(read("recount", "copies")).items() if k != "точный кусок"}.items()          # третий счёт повторил второй и добавил к нему две строки
+    n["база до печати"] = unprinted(read("texts2", "texts")["пакет → вид → байт"], lists)
     n["вопросы"] = {c: asked(read(f"ask_{c}", "said")) for c in names}; n["карта"] = {k: v for k, v in seen["карта"].items() if k != "самые большие общие"}
     small = {c: read(f"small1_{c}", "small") for c in names}; assert all(v["байт"]["Р"] == single[c] and v["байт"]["Х"] == whole for c, v in small.items())          # запуск — второй замер: в первом (measure.json) время округлено ожиданием Python
     n["запуск, мс"] = {c: v["запуск, мс"] for c, v in small.items()}; by_one = {k: sum(v["xz -9, байт"][k] for v in small.values()) for k in "РО"}; n["место"]["архив каждой по отдельности, байт"] = by_one; n["место"]["сжатые раздельные к сжатой химере"]["xz -9, каждая отдельно, Р"] = round(by_one["Р"] / pack["химера, xz -9"], 3)
