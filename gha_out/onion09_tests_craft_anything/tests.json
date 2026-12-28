@@ -1,0 +1,121 @@
+{
+ "клон": "craft-anything",
+ "снимок": "1ef349279e543643774c152f500fd3d8a205f2ba",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "craft-libs": [
+   "763a806e44bc"
+  ],
+  "egui": [
+   "399fc6e0ea65"
+  ],
+  "vectorcraft": [
+   "6b3a6b8788eb"
+  ],
+  "winit": [
+   "3fd7ae64762f"
+  ]
+ },
+ "записано без rev": [
+  "# `eframe` and `egui_kittest` above resolve `egui-wgpu` from `storytold/egui.git`; override it",
+  "[patch.\"https://github.com/storytold/egui.git\"]",
+  "repository = \"https://github.com/storytold/craft-anything\""
+ ],
+ "ставит себе": [],
+ "своя ревизия": "763a806e44bc",
+ "минут всего": 31.5,
+ "своя": {
+  "всего проверок": 6583,
+  "доля": "1/3",
+  "запущено": 2178,
+  "прошли оба раза": 2175,
+  "не прошли оба раза": 3,
+  "сборка, минут": 14.9,
+  "минут": 16.3,
+  "примеры непрошедших": [
+   "craft-anything-ui-egui workbench::tests::a_strip_narrower_than_its_icons_still_reaches_the_last_tab",
+   "craft-anything-ui-egui::i18n chinese_startup_language_menu_and_saved_selection",
+   "craft-anything-ui-egui::responsive_settings settings_fits_and_remains_usable_in_each_viewport_and_language"
+  ]
+ },
+ "общая": {
+  "подмен добавлено": [
+   "hayro",
+   "hayro-cmap",
+   "hayro-interpret",
+   "hayro-jbig2",
+   "hayro-postscript",
+   "hayro-syntax",
+   "krilla",
+   "kurbo",
+   "linesweeper",
+   "simplecss",
+   "skrifa",
+   "usvg",
+   "vello_common",
+   "vello_cpu"
+  ],
+  "подмен убрано": [],
+  "свои копии кусков слоя": {
+   "egui-wgpu": {
+    "было": "399fc6e0ea65",
+    "стало": "3825167ffcd8",
+    "файлов": 7,
+    "столкновений": 0,
+    "перемены клона": [
+     23,
+     2
+    ],
+    "подтянуто": [
+     1435,
+     162
+    ],
+    "список зависимостей куска": [
+     4,
+     0
+    ]
+   }
+  },
+  "поднять пакетов": 25,
+  "поднялось": 25,
+  "всего проверок": 6583,
+  "доля": "1/3",
+  "запущено": 2178,
+  "прошли оба раза": 2173,
+  "не прошли оба раза": 5,
+  "сборка, минут": 13.7,
+  "минут": 15.0,
+  "примеры непрошедших": [
+   "craft-anything-formats java_class::parity::shared_class_reports_errors_and_opcodes_match",
+   "craft-anything-formats macho::shared_parity::shared_names_and_thread_states_match",
+   "craft-anything-ui-egui workbench::tests::a_strip_narrower_than_its_icons_still_reaches_the_last_tab",
+   "craft-anything-ui-egui::i18n chinese_startup_language_menu_and_saved_selection",
+   "craft-anything-ui-egui::responsive_settings settings_fits_and_remains_usable_in_each_viewport_and_language"
+  ]
+ },
+ "сравнение": {
+  "проверок, проходящих на своей": 2175,
+  "из них проходят на общей": 2173,
+  "сломались": 2,
+  "исчезли": 0,
+  "то так, то эдак": 0,
+  "починились": 0,
+  "какие сломались": [
+   "craft-anything-formats java_class::parity::shared_class_reports_errors_and_opcodes_match",
+   "craft-anything-formats macho::shared_parity::shared_names_and_thread_states_match"
+  ],
+  "какие исчезли": []
+ },
+ "почему сломались": {
+  "craft-anything-formats java_class::parity::shared_class_reports_errors_and_opcodes_match": "thread 'java_class::parity::shared_class_reports_errors_and_opcodes_match' (78743) panicked at crates/formats/src/java_class.rs:40:21\nthread 'java_class::parity::shared_class_reports_errors_and_opcodes_match' (78743) panicked at crates/formats/src/java_class.rs:40:21:\nassertion `left == right` failed\n  left: \"ClassFile { version: Version { major: 52, minor: 0 }, access: 33, this_class: \\\"com/example/Hello\\\", super_class: Some(\\\"java/lang/Object\\\"), interfaces: [\\\"java/lang/Runnable\\\"], fields: [Member { access: 2, name: \\\"count\\\", descriptor: \\\"I\\\", signature: None, constant_value: None, exceptions: [], code: None, deprecated: false, synthetic_attr: false }, Member { access: 25, name: \\\"BIG\\\", descriptor: \\\"J\\\", signature: None, constant_value: Some(\\\"1234605616436508552L\\\"), exceptions: [], code: None, deprecated: false, synthetic_attr: false }], methods: [Member { access: 1, name: \\\"<i",
+  "craft-anything-formats macho::shared_parity::shared_names_and_thread_states_match": "thread 'macho::shared_parity::shared_names_and_thread_states_match' (78757) panicked at crates/formats/src/macho.rs:884:17\nthread 'macho::shared_parity::shared_names_and_thread_states_match' (78757) panicked at crates/formats/src/macho.rs:884:17:\nassertion `left == right` failed\n  left: \"0x4\"\n right: \"LC_THREAD\"\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+ },
+ "судья": {
+  "пакеты": [
+   "egui-wgpu"
+  ],
+  "не измерено": [
+   "error: failed to parse filterset"
+  ]
+ }
+}
