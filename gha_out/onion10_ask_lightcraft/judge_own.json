@@ -1,0 +1,74 @@
+{
+ "программа": "lightcraft",
+ "вид": "own",
+ "минут всего": 3.1,
+ "вопросы": {
+  "вопросов": 586,
+  "годных": 572,
+  "молчит": [],
+  "закончилась": [],
+  "негодные": {
+   "команды 3: command_run {\"id\": \"crop.suggest\"}": [
+    "\\n      ],\\n      \\\"suggestionFor\\\": {\\n        \\\"edit\\\": \\\"37c98986b75eadc77b4b1a03b184f0e8\\\",\\n        \\\"photo\\\": 21\\n      }\\n    },\\n    {\\n      \\\"kept\\\": ",
+    "\\n      ],\\n      \\\"suggestionFor\\\": {\\n        \\\"edit\\\": \\\"b88c62b8372d3cf8852e3cedc8fa4198\\\",\\n        \\\"photo\\\": 21\\n      }\\n    },\\n    {\\n      \\\"kept\\\": "
+   ],
+   "команды 11: command_run {\"id\": \"map.locations\"}": [
+    "content\": [{\"text\": \"{\\n  \\\"count\\\": 0,\\n  \\\"countMs\\\": 0.0069110000000000005,\\n  \\\"folders\\\": [],\\n  \\\"incomplete\\\": false,\\n  \\\"locations\\\": []\\n}\", \"type\": \"",
+    "content\": [{\"text\": \"{\\n  \\\"count\\\": 0,\\n  \\\"countMs\\\": 0.007181000000000001,\\n  \\\"folders\\\": [],\\n  \\\"incomplete\\\": false,\\n  \\\"locations\\\": []\\n}\", \"type\": \"t"
+   ],
+   "команды 11: command_run {\"id\": \"map.savedLocations.list\"}": [
+    "ontent\": [{\"text\": \"{\\n  \\\"count\\\": 0,\\n  \\\"countMs\\\": 0.001663,\\n  \\\"folders\\\": [],\\n  \\\"incomplete\\\": false,\\n  \\\"locations\\\": []\\n}\", \"type\": \"text\"}], \"isEr",
+    "ontent\": [{\"text\": \"{\\n  \\\"count\\\": 0,\\n  \\\"countMs\\\": 0.001742,\\n  \\\"folders\\\": [],\\n  \\\"incomplete\\\": false,\\n  \\\"locations\\\": []\\n}\", \"type\": \"text\"}], \"isEr"
+   ],
+   "снимки: команда 2": [
+    "код 0\n{\"height\":300,\"ms\":53,\"path\":\"/tmp/spot/room/out.jpg\",\"sidecars\":[],\"width\":400}\n\n---\nlightcraft-cli: WARN lightcraft_gp",
+    "код 0\n{\"height\":300,\"ms\":51,\"path\":\"/tmp/spot/room/out.jpg\",\"sidecars\":[],\"width\":400}\n\n---\nlightcraft-cli: WARN lightcraft_gp"
+   ],
+   "снимки: команда 3": [
+    "код 0\n{\"height\":225,\"ms\":58,\"path\":\"/tmp/spot/room/out.tif\",\"sidecars\":[],\"width\":300}\n\n---\nlightcraft-cli: WARN lightcraft_gp",
+    "код 0\n{\"height\":225,\"ms\":57,\"path\":\"/tmp/spot/room/out.tif\",\"sidecars\":[],\"width\":300}\n\n---\nlightcraft-cli: WARN lightcraft_gp"
+   ],
+   "снимки: команда 5": [
+    "код 0\n{\"height\":225,\"ms\":50,\"path\":\"/tmp/spot/room/out.webp\",\"sidecars\":[],\"width\":300}\n\n---\nlightcraft-cli: WARN lightcraft_",
+    "код 0\n{\"height\":225,\"ms\":49,\"path\":\"/tmp/spot/room/out.webp\",\"sidecars\":[],\"width\":300}\n\n---\nlightcraft-cli: WARN lightcraft_"
+   ],
+   "снимки: команда 6": [
+    "код 0\n{\n  \"crop\": null,\n  \"fov\": [\n    111.7605458027241,\n    49.92700340536256\n  ],\n  \"gains\": [\n    1.0001354334071229,\n    1.000004332745434,\n    0.9",
+    "код 0\n{\n  \"crop\": null,\n  \"fov\": [\n    111.76054580260282,\n    49.92700340530341\n  ],\n  \"gains\": [\n    1.0001354334071229,\n    1.000004332745434,\n    0."
+   ],
+   "снимки: команда 7": [
+    "код 0\n{\"command\":\"app.export\",\"ms\":335.2,\"ok\":true,\"result\":{\"bytes\":11156,\"files\":[{\"bytes\":11156,\"height\":200,\"path\":\"/tmp/spot/room/de",
+    "код 0\n{\"command\":\"app.export\",\"ms\":333.4,\"ok\":true,\"result\":{\"bytes\":11156,\"files\":[{\"bytes\":11156,\"height\":200,\"path\":\"/tmp/spot/room/de"
+   ],
+   "снимки: команда 8": [
+    "sistence\":{\"appends\":1,\"failedSnapshots\":0,\"lastAppendMs\":0.282154,\"lastSnapshot\":{\"background\":false,\"blockingMs\":0.0,\"bytes\":0,\"records\":0,\"resetMs\":0.0,\"seri",
+    "sistence\":{\"appends\":1,\"failedSnapshots\":0,\"lastAppendMs\":0.324152,\"lastSnapshot\":{\"background\":false,\"blockingMs\":0.0,\"bytes\":0,\"records\":0,\"resetMs\":0.0,\"seri"
+   ],
+   "снимки: команда 9": [
+    "om/window.png (800×600)\nlightcraft-cli snapshot: done in 3.25 s (184 frames)\n",
+    "om/window.png (800×600)\nlightcraft-cli snapshot: done in 3.20 s (184 frames)\n"
+   ],
+   "снимки: папка/lib/catalog.snap": [
+    ",\"height\":900,\"file_size\":585794,\"captured\":\"2026-12-28T18:04:02\",\"imported\":\"2026-12-28T12:00:00\",\"meta\":{\"camera\":\"\",\"lens\":\"\",\"focal_mm\":null,\"aperture\":null",
+    ",\"height\":900,\"file_size\":585794,\"captured\":\"2026-12-28T18:05:06\",\"imported\":\"2026-12-28T12:00:00\",\"meta\":{\"camera\":\"\",\"lens\":\"\",\"focal_mm\":null,\"aperture\":null"
+   ],
+   "снимки: папка/out.jpg": [
+    "29044 1bd562cee2968e20",
+    "29044 1ed5b07950fb8b5d"
+   ],
+   "снимки: папка/out.tif": [
+    "244673 4f3a1e1995ca62c8",
+    "244673 2e1f6ba38c964481"
+   ],
+   "снимки: папка/out.webp": [
+    "43898 79f5a66f50628c48",
+    "43898 68ee5445ecf130b7"
+   ]
+  }
+ },
+ "проверки": {
+  "всего": 64,
+  "запускают программу": 46,
+  "проходят дважды": 46
+ }
+}
