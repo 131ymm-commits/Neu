@@ -1,4 +1,4 @@
-"""ONION-10, † сверх плана: почему в готовых файлах общего мало (внутри контейнера, после build.py many). python3 -B copies.py КЛОН… → /out/copies.json
+"""ONION-10, † сверх плана: почему в готовых файлах общего мало (внутри контейнера, после build.py many; таблицы имён остаются в кеше, и пересчитать можно без сборки). python3 -B copies.py КЛОН… → /out/copies.json
 Сколько у программ общего, считается четырьмя мерками, от строгой к мягкой:
   точный кусок        машинный код с одним и тем же именем и размером (как в карте measure.py); в имени — подставленные типы и пакет, при сборке которого кусок сделан;
   та же подстановка   одна функция с одними и теми же типами, в каком бы пакете её ни собрали;
@@ -9,8 +9,8 @@
 import json, re, subprocess, sys
 from collections import Counter, defaultdict
 import build as B
-from measure import symbols
-TOKEN = re.compile(r"->|\[[0-9a-f]{16}\]|[<>\[\]]|[^<>\[\]-]+|-"); HASH = re.compile(r"\[[0-9a-f]{16}\]$"); GLUE = re.compile(r"::ptr::drop_(?:glue|in_place)::<"); CRATE = re.compile(r"([A-Za-z_]\w*(?:\[[0-9a-f]{16}\])?)::")
+from measure import pieces
+TOKEN = re.compile(r"->|(?<=\w)\[[0-9a-f]{1,16}\]|[<>\[\]]|[^<>\[\]-]+|-"); GLUE = re.compile(r"::ptr::drop_(?:glue|in_place)::<"); CRATE = re.compile(r"([A-Za-z_]\w*(?:\[[0-9a-f]{1,16}\])?)::")          # метка пакета — до 16 цифр: нули впереди c++filt не печатает
 
 def plain(name):
     """Имя без подставленных типов. Скобки не сошлись (c++filt обрезал длинное имя) — имя остаётся как есть."""
@@ -58,7 +58,7 @@ def count(tables, whole):
                               "больше всего места в копиях": [[k[:200], *extra[k]] for k in sorted(extra, key=lambda k: -extra[k][1])[:25]]}}
 
 if __name__ == "__main__":
-    apps = [f"{n}-cli" for n in sys.argv[1:] or B.T.ORDER]; at = B.WORK / "bin/обычная"; (B.CACHE / "names").mkdir(parents=True, exist_ok=True)
-    for f in (*apps, "chimera"): subprocess.run(["bash", "-c", 'set -o pipefail; nm -S --defined-only "$1" | zstd -q -f -o "$2"', "_", str(at / f), str(B.CACHE / "names" / f"{f}.zst")], check=True)          # таблицы имён — в кеш: перечесть иначе можно без новой сборки
-    got = count({a: symbols(at / a) for a in apps}, symbols(at / "chimera")); (B.OUT / "copies.json").write_text(json.dumps(got, ensure_ascii=False, indent=1) + "\n")
+    apps = [f"{n}-cli" for n in sys.argv[1:] or B.T.ORDER]; at = B.WORK / "bin/обычная"; saved = lambda f: str(B.CACHE / "names" / f"{f}.zst"); (B.CACHE / "names").mkdir(parents=True, exist_ok=True)
+    for f in (*apps, "chimera") if at.exists() else (): subprocess.run(["bash", "-c", 'set -o pipefail; nm -S --defined-only "$1" | zstd -q -f -o "$2"', "_", str(at / f), saved(f)], check=True)
+    table = lambda f: pieces(subprocess.run(["zstd", "-dc", saved(f)], capture_output=True, text=True, errors="replace", check=True).stdout); got = count({a: table(a) for a in apps}, table("chimera")); (B.OUT / "copies.json").write_text(json.dumps(got, ensure_ascii=False, indent=1) + "\n")
     print({k: got[k]["доля суммы"] for k in ("точный кусок", "та же подстановка", "исходная функция", "пакет")}, {k: v for k, v in got["внутри химеры"].items() if isinstance(v, int)})

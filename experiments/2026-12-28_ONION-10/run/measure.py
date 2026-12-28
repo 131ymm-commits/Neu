@@ -32,8 +32,10 @@ def owner(sym, kind):
     return kind.get(name, "прочее")
 def symbols(f):
     """Куски готового файла: (имя, размер) → сколько байт занимают (одинаковые — вместе)."""
+    return pieces(out("nm", "-S", "--defined-only", f))
+def pieces(text):
     found = Counter()
-    for line in out("nm", "-S", "--defined-only", f).splitlines():
+    for line in text.splitlines():
         it = line.split(" ", 3)
         if len(it) == 4 and it[2] not in "bB" and (size := int(it[1], 16)): found[it[3], size] += size
     return found

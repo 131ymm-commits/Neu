@@ -56,8 +56,8 @@ def main(base, job="chimera"):
     three = ("gridcraft", "cadcraft", "soundcraft"); small = {**read("pilot", "many")["размер"], **read("pilot_lto", "many")["размер"]}
     n["три программы"] = {k: {"химера, байт": t["chimera"]["без неё"], "раздельно из общей базы, байт": sum(t[f"{c}-cli"]["без неё"] for c in three), "доля": round(t["chimera"]["без неё"] / sum(t[f"{c}-cli"]["без неё"] for c in three), 4)} for k, t in small.items() if k in ("обычная", "lto")}
     n["три программы"]["обычная"] |= {"раздельно, байт": sum(read(f"one_{c}", "one")["размер"]["без неё"] for c in three)}
-    harms = read("pilot", "harm")["порчи"]; found = {}
-    for h in harms: found[h["номер"]] = {c: len(noticed(read(f"harm_{c}", "judge_обычная"), read(f"harm_{c}", f"judge_порча_{h['номер']}"))) for c in three}
+    harms = read("harms", "harm"); assert harms["химера, собранная после порч, — та же, что до них"]; harms = harms["порчи"]; found = {}          # первая попытка (onion10_pilot, onion10_harm_*) не в счёт: порчи накапливались
+    for h in harms: found[h["номер"]] = {c: len(noticed(read(f"harm2_{c}", "judge_обычная"), read(f"harm2_{c}", f"judge_порча_{h['номер']}"))) for c in three}
     n["порчи"] = {"всего": len(harms), "замечено": sum(any(v.values()) for v in found.values()), "по порчам": found}; n["слова о поведении"] = words(n["порчи"]["замечено"]); last = n["круги"][-1]
     n["провал"] = failure(len(n["не вошли"]), whole / sums, last, len(n["круги"])); one = n["карта"]["скольким нужен → [кусков, байт]"]["1"][1] / n["карта"]["объединение, байт"]; first = n["круги"][0]
     n["ожидания"] = {"1 войдут все 18": len(names) == 18, "2 не больше половины": whole / sums <= 1 / 2, "3 не больше 2/3": whole / sums <= 2 / 3, "4 куски одной программы — больше половины": one > 1 / 2, "5 подвижные адреса: химера займёт больше памяти": n["память"]["обычная"]["доля"] > 1,

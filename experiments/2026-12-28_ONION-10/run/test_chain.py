@@ -23,7 +23,7 @@ pub fn own_name() -> String { std::env::current_exe().ok().and_then(|p| p.file_n
 pub fn number(x: u64) -> String { itoa::Buffer::new().format(x + itoa::EXTRA).to_string() }
 #[inline(never)]
 pub fn largest(v: &[u64]) -> u64 {
-    let best = v.iter().copied().max().unwrap_or_default();
+    let best = craft_b::top(v);
     best + quiet(best)
 }
 #[inline(never)]
@@ -45,7 +45,8 @@ pub fn serve(name: &str, tools: &[Tool]) {
 }
 '''
 lib = repo("craft-libs"); g = lambda name, rev: f'{{ git = "{SITE}{name}", rev = "{rev}" }}'
-write(lib, {"Cargo.toml": '[workspace]\nmembers = ["crates/a"]\nexclude = ["vendor"]\nresolver = "2"\n[patch.crates-io]\nitoa = { path = "vendor/itoa" }\n', "crates/a/Cargo.toml": crate("craft-a", 'itoa = "1"\nserde_json = "1"\n'), "crates/a/src/lib.rs": LIBRARY,
+write(lib, {"Cargo.toml": '[workspace]\nmembers = ["crates/a", "crates/b"]\nexclude = ["vendor"]\nresolver = "2"\n[patch.crates-io]\nitoa = { path = "vendor/itoa" }\n', "crates/a/Cargo.toml": crate("craft-a", 'itoa = "1"\nserde_json = "1"\ncraft-b = { path = "../b" }\n'), "crates/a/src/lib.rs": LIBRARY, "crates/b/Cargo.toml": crate("craft-b"),
+            "crates/b/src/lib.rs": "#[inline(never)]\npub fn top(v: &[u64]) -> u64 {\n    let best = v.iter().copied().max().unwrap_or_default();\n    (best + 5) - 5\n}\n",
             "vendor/itoa/Cargo.toml": crate("itoa", v="1.0.3"), "vendor/itoa/src/lib.rs": "pub const EXTRA: u64 = 0;\npub struct Buffer(String);\nimpl Buffer { pub fn new() -> Self { Buffer(String::new()) } pub fn format<T: ToString>(&mut self, x: T) -> &str { self.0 = x.to_string(); &self.0 } }\n"})
 sh(lib, "cargo", "generate-lockfile"); r1 = commit(lib, {}); r2 = commit(lib, {"crates/a/src/lib.rs": LIBRARY + "pub fn fresh() -> u64 { 7 }\n"})
 def clone(name, near, deps, files, core="pub fn one() -> u64 { 1 }\n"):
@@ -92,7 +93,8 @@ assert {n: (d["добавлено"], d["изменено"]) for n, d in got["х�
 for kind, one in got["пересборка"].items(): assert kind == "обычная" or one["кусков собрано"] <= 12, one                         # последний шаг: общие куски не пересобираются
 kinds = {k: subprocess.run(["readelf", "-h", P / "many/cache/x" / k / "chimera"], capture_output=True, text=True).stdout for k in ("обычная", "закреплённая")}; assert "DYN" in kinds["обычная"] and "EXEC" in kinds["закреплённая"], kinds
 out = step("many", "measure.py", "aa", "bb", "cc"); m = json.loads((out / "measure.json").read_text()); assert set(m) == {"части файла", "архив, байт", "карта", "память", "запуск, мс [раздельная, химера]"} and all(not x["не ответили"] and x["всего, КБ"] > 0 for v in m["память"].values() for x in v), m
-out = step("many", "copies.py", "aa", "bb", "cc"); c = json.loads((out / "copies.json").read_text()); assert c["пакет"]["доля суммы"] <= c["исходная функция"]["доля суммы"] <= c["та же подстановка"]["доля суммы"] <= c["точный кусок"]["доля суммы"] <= 1 and c["сумма по программам, байт"] == m["карта"]["сумма по программам, байт"] and c["точный кусок"]["объединение, байт"] == m["карта"]["объединение, байт"] and c["внутри химеры"]["байт"] == m["карта"]["куски химеры, байт"], c
+out = step("many", "copies.py", "aa", "bb", "cc"); c = json.loads((out / "copies.json").read_text()); (P / "many/work/bin").rename(P / "many/work/nobin"); step("many", "copies.py", "aa", "bb", "cc"); (P / "many/work/nobin").rename(P / "many/work/bin"); assert c == json.loads((out / "copies.json").read_text())          # и без сборки, по сохранённым таблицам
+assert c["точный кусок"]["доля суммы"]; assert c["пакет"]["доля суммы"] <= c["исходная функция"]["доля суммы"] <= c["та же подстановка"]["доля суммы"] <= c["точный кусок"]["доля суммы"] <= 1 and c["сумма по программам, байт"] == m["карта"]["сумма по программам, байт"] and c["точный кусок"]["объединение, байт"] == m["карта"]["объединение, байт"] and c["внутри химеры"]["байт"] == m["карта"]["куски химеры, байт"], c
 c = m["карта"]; share = c["из них есть в объединении, байт"] / c["куски химеры, байт"]; assert share > 0.97 and c["скольким нужен → [кусков, байт]"]["3"][1] > c["объединение, байт"] / 2 and sum(v[1] for v in c["чей → [кусков, байт, повторов убрано байт]"].values()) == c["объединение, байт"], (share, c)
 x = P / "many/cache/x/обычная"; spot = P / "spot"; spot.mkdir(); [os.link(x / "chimera", spot / f"{n}-cli") for n in ("aa", "bb", "cc")]; os.link(x / "chimera", spot / "other")
 say = lambda *a: (lambda p: (p.returncode, p.stdout.strip(), p.stderr.strip()))(subprocess.run([str(spot / a[0]), *a[1:]], capture_output=True, text=True))
@@ -125,10 +127,11 @@ def again(n):
 with ThreadPoolExecutor(2) as pool:
     for n, r in zip(("aa", "bb"), pool.map(again, ("aa", "bb"))):
         wrong = list(said[n][1]["вопросы"]["где разошлись"]); assert r["раз"] == 3 and r["у самой Р непостоянны"] == (["все: now {}"] if n == "aa" else []) and r["только порядок ключей"] == wrong and all(set(v) - {"все: now {}"} == set(wrong) for v in r["всегда иначе, чем у Р"].values()) and set(r["всегда иначе, чем у Р"]) == {"О", "обычная"} and all(sum(c for c, _ in t[k]) == 3 for t in r["вопросы"].values() for k in t), r
-# Порчи: в largest правка видна в ответах всегда; в quiet две правки из четырёх задевают только ветку для числа 77, которой никто не спрашивает, — их судья видеть не должен
-lib_file = next((P / "cargo/git/checkouts").glob(f"craft-libs-*/{r2[:7]}/crates/a/src/lib.rs")); before = lib_file.read_text(); step("many", "harm.py", "2", "3", "aa", "bb", "cc"); h = json.loads((P / "many/out/harm.json").read_text())
-assert lib_file.read_text() == before and sorted(x["функция"] for x in h["порчи"]) == ["largest", "quiet"] and all(x["было"] != x["стало"] and (P / f"many/cache/x/порча {x['номер']}/chimera").exists() for x in h["порчи"]), h
-hidden = [("78" in x["стало"] or "least - x" in x["стало"]) for x in h["порчи"]]; assert any(hidden), h["порчи"]
-with ThreadPoolExecutor(3) as pool: harms = list(pool.map(lambda n: [len(a["вопросы"]["разошлись по смыслу"]) for a in judge(n, "обычная", "порча 1", "порча 2")], ("aa", "bb", "cc")))
+# Порчи: в largest и top правка видна в ответах всегда; в quiet две правки из четырёх задевают только ветку для числа 77, которой никто не спрашивает, — их судья видеть не должен.
+# top лежит в другом пакете и портится раньше quiet: если бы её порча осталась в следующей химере, судья «заметил» бы и невидимую
+lib_file = next((P / "cargo/git/checkouts").glob(f"craft-libs-*/{r2[:7]}/crates/a/src/lib.rs")); both = lambda: [(lib_file.parents[2] / c / "src/lib.rs").read_text() for c in "ab"]; before = both(); step("many", "harm.py", "3", os.environ.get("SEED", "3"), "aa", "bb", "cc"); h = json.loads((P / "many/out/harm.json").read_text()); order = [x["функция"] for x in h["порчи"]]
+assert both() == before and sorted(order) == ["largest", "quiet", "top"] and order.index("top") < order.index("quiet") and h["химера, собранная после порч, — та же, что до них"] and all(x["было"] != x["стало"] and (P / f"many/cache/x/порча {x['номер']}/chimera").exists() for x in h["порчи"]), h
+hidden = [("78" in x["стало"] or "least - x" in x["стало"]) for x in h["порчи"]]; assert hidden[order.index("quiet")], h["порчи"]
+with ThreadPoolExecutor(3) as pool: harms = list(pool.map(lambda n: [len(a["вопросы"]["разошлись по смыслу"]) for a in judge(n, "обычная", "порча 1", "порча 2", "порча 3")], ("aa", "bb", "cc")))
 for n, (plain, *each) in zip(("aa", "bb", "cc"), harms): assert [x == plain for x in each] == hidden, (n, plain, each, h["порчи"])
 print("цепочка верна" + ("" if REAL else " (архив проверок — заглушка)") + ": сборка по одной, осмотр, химера, три вида последнего шага, LTO, замеры; доля кусков химеры, известных по раздельным:", round(share, 4))

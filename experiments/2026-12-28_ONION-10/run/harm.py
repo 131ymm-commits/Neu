@@ -42,7 +42,7 @@ def main(count, seed, names):
     for p in meta["packages"]:
         if "storytold/craft-libs" in (p["source"] or ""): where.update({t["name"].replace("-", "_"): (p["name"], Path(p["manifest_path"]).parent) for t in p["targets"] if "lib" in t["kind"]})
     tables = [{k[0] for k in symbols(WORK / "bin/обычная" / a)} for a in apps]; common = sorted(set.intersection(*tables)); pool = [(s, n) for s in common if (n := path_of(s)) and n[0] in where]; rng = random.Random(seed); rng.shuffle(pool)
-    answer = {"зерно": seed, "программы": names, "функций библиотеки во всех": len(pool), "порчи": [], "пропущены": {}}; skip = lambda why: answer["пропущены"].__setitem__(why, answer["пропущены"].get(why, 0) + 1); base = {}
+    answer = {"зерно": seed, "программы": names, "функций библиотеки во всех": len(pool), "порчи": [], "пропущены": {}}; skip = lambda why: answer["пропущены"].__setitem__(why, answer["пропущены"].get(why, 0) + 1); anew = lambda crate: T.run("cargo", "clean", "--release", "--offline", "-p", crate, cwd=home)
     def save(): (OUT / "harm.json").write_text(json.dumps(answer, ensure_ascii=False, indent=1) + "\n")
     end = float((WORK / "began").read_text()) + 60 * float(os.environ.get("LIMIT", "290")); long = 0.0
     for sym, path in pool:
@@ -52,11 +52,13 @@ def main(count, seed, names):
         if len(hits) != 1: skip("имя не нашлось однозначно"); continue
         f, text, (a, b) = hits[0]; can = spots(text, a, b)
         if not can: skip("нечего менять"); continue
-        x, y, new = rng.choice(can); bad = text[:x] + new + text[y:]; f.chmod(0o644); f.write_text(bad); T.run("cargo", "clean", "--release", "--offline", "-p", crate, cwd=home); it, errors = B.make(home, "-p", "chimera", "--offline", minutes=60); f.write_text(text); base[crate] = 1; long = max(long, it["минут"])
+        x, y, new = rng.choice(can); bad = text[:x] + new + text[y:]; f.chmod(0o644); f.write_text(bad); anew(crate); it, errors = B.make(home, "-p", "chimera", "--offline", minutes=60); k = len(answer["порчи"]) + 1; long = max(long, it["минут"])
+        if not it["код"]: B.bare(home / "target/release/chimera", CACHE / "x" / f"порча {k}" / "chimera")
+        f.write_text(text); anew(crate)                                          # сразу, а не в конце: пакеты из git cargo на перемены не проверяет, и порча осталась бы во всех следующих химерах (так и было в попытке 1)
         if it["код"]: skip("не собралась"); continue
-        k = len(answer["порчи"]) + 1; B.bare(home / "target/release/chimera", CACHE / "x" / f"порча {k}" / "chimera"); line = text.count("\n", 0, x) + 1; shown = lambda t: t.splitlines()[line - 1].strip()[:200]
+        line = text.count("\n", 0, x) + 1; shown = lambda t: t.splitlines()[line - 1].strip()[:200]
         answer["порчи"].append({"номер": k, "пакет": crate, "файл": str(f.relative_to(folder)), "строка": line, "функция": path[-1], "было": shown(text), "стало": shown(bad), "минут": it["минут"], "кусков пересобрано": it["кусков собрано"]}); save()
-    for crate in base: T.run("cargo", "clean", "--release", "--offline", "-p", crate, cwd=home)                   # испорченных кусков в сборке не остаётся
+    it, _ = B.make(home, "-p", "chimera", "--offline", minutes=60); B.bare(home / "target/release/chimera", WORK / "clean"); answer["химера, собранная после порч, — та же, что до них"] = not it["код"] and (WORK / "clean").read_bytes() == (CACHE / "x/обычная/chimera").read_bytes()
     (CACHE / ".save").touch(); save(); print(json.dumps(answer, ensure_ascii=False)[:1500])
 
 if __name__ == "__main__": main(int(sys.argv[1]), int(sys.argv[2]), sys.argv[3:])
