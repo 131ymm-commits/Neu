@@ -52,10 +52,15 @@ def count(tables, whole):
         alike = defaultdict(list)
         for (n, _), v in whole.items(): alike[name_of[n]].append(v)
         return {k: (len(v), sum(v) - max(v)) for k, v in alike.items()}
+    weight, where = Counter(), defaultdict(set)
+    for (n, _), v in whole.items(): weight[crate[n]] += v
+    for a, t in tables.items():
+        for n, _ in t: where[crate[n]].add(a.removesuffix("-cli"))
     same, alike = copies(shown), copies(source); extra = {k: v for k, v in alike.items() if v[0] > 1}
     return {"сумма по программам, байт": total, "точный кусок": {"объединение, байт": sum(exact.values()), "доля суммы": round(sum(exact.values()) / total, 4)}, "та же подстановка": level(shown), "исходная функция": level(source), "пакет": level(crate),
             "внутри химеры": {"кусков": len(whole), "байт": sum(whole.values()), "исходных функций и данных": len(alike), "байт в копиях сверх самой большой": sum(x for _, x in alike.values()), "из них с теми же типами": sum(x for _, x in same.values()), "уборка за типами, байт": sum(v for (n, _), v in whole.items() if n in glue),
-                              "больше всего места в копиях": [[k[:200], *extra[k]] for k in sorted(extra, key=lambda k: -extra[k][1])[:25]]}}
+                              "больше всего места в копиях": [[k[:200], *extra[k]] for k in sorted(extra, key=lambda k: -extra[k][1])[:25]],
+                              "по пакетам → [байт, у кого]": {k: [v, sorted(where[k]) if len(where[k]) < 4 else len(where[k])] for k, v in weight.most_common()}}}
 
 if __name__ == "__main__":
     apps = [f"{n}-cli" for n in sys.argv[1:] or B.T.ORDER]; at = B.WORK / "bin/обычная"; saved = lambda f: str(B.CACHE / "names" / f"{f}.zst"); (B.CACHE / "names").mkdir(parents=True, exist_ok=True)
