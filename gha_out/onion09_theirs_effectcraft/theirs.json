@@ -1,0 +1,42 @@
+{
+ "клон": "effectcraft",
+ "снимок": "4d57c38aa7eb10e184dc8c2d9525de24b168fdca",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "cpal": [
+   "46a1628163de"
+  ],
+  "craft-libs": [
+   "a754ce614e68"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "egui": [
+   "dab3e05b3ee4"
+  ],
+  "filmcraft": [
+   "0b5bcb0c6920"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [
+  "# [patch.\"https://github.com/storytold/filmcraft\"]",
+  "repository = \"https://github.com/storytold/effectcraft\""
+ ],
+ "ставит себе": [],
+ "своя ревизия": "a754ce614e68",
+ "минут всего": 20.9,
+ "у издателя": {
+  "конец": "b2af70654a77",
+  "ревизии библиотеки": [
+   "cdc0c31a0585"
+  ],
+  "проверки": {
+   "effectcraft::bin/effectcraft launch_profile::tests::version_queries_are_recognized_plain_and_via_launcher": true,
+   "effectcraft-ui-egui agents::tests::the_window_serves_agents_only_while_the_launcher_switch_names_it": true
+  }
+ }
+}
