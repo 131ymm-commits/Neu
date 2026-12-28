@@ -1,4 +1,4 @@
-"""ONION-10: числа отчёта — из ответов раннера, по правилам плана (§7). python3 -B verdict.py [папка с ответами] → ../numbers.json
+"""ONION-10: числа отчёта — из ответов раннера, по правилам плана (§7). python3 -B verdict.py [папка с ответами] [задание с химерой: chimera или запасное chimera_b] → ../numbers.json
 Правила чтения — отдельными функциями; test_verdict.py проверяет их на крайних случаях (замок № 489). Кругов судьи может быть от одного до трёх: первая попытка и не больше двух кругов исправлений."""
 import json, re, sys
 from pathlib import Path
@@ -38,10 +38,10 @@ def failure(out, place, last, rounds, whole=18):
     if last["с расхождениями"] * 3 > last["программ"]: why += ["после двух кругов расхождения больше чем у трети программ" if rounds >= 3 else "круги исправлений не окончены"]
     return why
 
-def main(base):
+def main(base, job="chimera"):
     read = lambda job, name: json.loads((base / f"onion10_{job}" / f"{name}.json").read_text()); has = lambda job, name: (base / f"onion10_{job}" / f"{name}.json").exists()
-    many, seen = read("chimera", "many"), read("chimera", "measure"); size = {k: {f: v["без неё"] for f, v in t.items()} for k, t in many["размер"].items()}; names = [n for n in T.ORDER if f"{n}-cli" in size["обычная"]]; single = {n: read(f"one_{n}", "one")["размер"]["без неё"] for n in names}
-    whole, sums = size["обычная"]["chimera"], sum(single.values()); again = sum(size["обычная"][f"{n}-cli"] for n in names); pack = seen["архив, байт"]; n = {"программ вошло": len(names), "не вошли": [c for c in T.ORDER if c not in names]}
+    many, seen = read(job, "many"), read(job, "measure"); size = {k: {f: v["без неё"] for f, v in t.items()} for k, t in many["размер"].items()}; names = [n for n in T.ORDER if f"{n}-cli" in size["обычная"]]; single = {n: read(f"one_{n}", "one")["размер"]["без неё"] for n in names}
+    whole, sums = size["обычная"]["chimera"], sum(single.values()); again = sum(size["обычная"][f"{n}-cli"] for n in names); pack = seen["архив, байт"]; n = {"химера из задания": f"onion10_{job}", "та же химера, собранная ещё раз, байт": {j: read(j, "many")["размер"]["обычная"]["chimera"]["без неё"] for j in ("chimera", "chimera_b", "copies") if j != job and has(j, "many") and "обычная" in read(j, "many").get("размер", {})}, "программ вошло": len(names), "не вошли": [c for c in T.ORDER if c not in names]}
     n["место"] = {"раздельно, байт": sums, "химера, байт": whole, "доля": round(whole / sums, 4), "вывод": by_place(whole / sums), "раздельно из общей базы, байт": again, "химера к ним": round(whole / again, 4), "нижняя граница": round(max(single.values()) / sums, 4), "по программам, байт": single}
     n["место"] |= {f"{k}: химера, байт": t["chimera"] for k, t in size.items() if k != "обычная"} | {"сжатые раздельные к сжатой химере": {how: round(pack[f"раздельные, {how}"] / pack[f"химера, {how}"], 3) for how in ("xz -9", "zstd с памятью 2 ГБ")}}
     middle = lambda kind, way: sorted(t["всего, КБ"] for t in seen["память"][f"{kind}, {way}"])[1]; n["память"] = {}
@@ -51,8 +51,8 @@ def main(base):
     n["круги"] = []
     for r in (1, 2, 3):
         if not has(f"judge{r}_{names[0]}", "judge_обычная"): break
-        both = {c: [read(f"judge{r}_{c}", f"judge_{k}") for k in ("О", "обычная")] for c in names}; rows = {c: program(x) for c, (_, x) in both.items()}; base = {c: program(o) for c, (o, _) in both.items()}
-        n["круги"].append({**turn(rows), "по программам": rows, "О": {**turn(base), "по программам": base}, "по смыслу иначе у химеры, но не у О": {c: noticed(o, x) for c, (o, x) in both.items() if noticed(o, x)}})
+        both = {c: [read(f"judge{r}_{c}", f"judge_{k}") for k in ("О", "обычная")] for c in names}; rows = {c: program(x) for c, (_, x) in both.items()}; common = {c: program(o) for c, (o, _) in both.items()}
+        n["круги"].append({**turn(rows), "по программам": rows, "О": {**turn(common), "по программам": common}, "по смыслу иначе у химеры, но не у О": {c: noticed(o, x) for c, (o, x) in both.items() if noticed(o, x)}})
     three = ("gridcraft", "cadcraft", "soundcraft"); small = {**read("pilot", "many")["размер"], **read("pilot_lto", "many")["размер"]}
     n["три программы"] = {k: {"химера, байт": t["chimera"]["без неё"], "раздельно из общей базы, байт": sum(t[f"{c}-cli"]["без неё"] for c in three), "доля": round(t["chimera"]["без неё"] / sum(t[f"{c}-cli"]["без неё"] for c in three), 4)} for k, t in small.items() if k in ("обычная", "lto")}
     n["три программы"]["обычная"] |= {"раздельно, байт": sum(read(f"one_{c}", "one")["размер"]["без неё"] for c in three)}
@@ -63,4 +63,4 @@ def main(base):
     n["ожидания"] = {"1 войдут все 18": len(names) == 18, "2 не больше половины": whole / sums <= 1 / 2, "3 не больше 2/3": whole / sums <= 2 / 3, "4 куски одной программы — больше половины": one > 1 / 2, "5 подвижные адреса: химера займёт больше памяти": n["память"]["обычная"]["доля"] > 1,
                      "6 закреплённые: меньше": n["память"]["закреплённая"]["доля"] < 1, "7 с первой попытки есть расхождение": first["с расхождениями"] > 0, "8 после исправлений — не больше чем у трёх": last["с расхождениями"] <= 3, "9 замечено не меньше 5 порч": n["порчи"]["замечено"] >= 5, "10 сжатые: в 1,3 раза": n["место"]["сжатые раздельные к сжатой химере"]["xz -9"] >= 1.3}
     (HERE.parent / "numbers.json").write_text(json.dumps(n, ensure_ascii=False, indent=1) + "\n"); return n
-if __name__ == "__main__": print(json.dumps({k: v for k, v in main(Path(sys.argv[1] if len(sys.argv) > 1 else HERE.parents[2] / "gha_out")).items() if k not in ("карта", "запуск, мс")}, ensure_ascii=False, indent=1)[:6000])
+if __name__ == "__main__": print(json.dumps({k: v for k, v in main(Path(sys.argv[1] if len(sys.argv) > 1 else HERE.parents[2] / "gha_out"), *sys.argv[2:3]).items() if k not in ("карта", "запуск, мс")}, ensure_ascii=False, indent=1)[:6000])
