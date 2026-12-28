@@ -1,0 +1,323 @@
+##### код
+error[E0407]: method `warp_pointer` is not a member of trait `WindowSystem`
+  --> crates/ui-egui/src/framework.rs:77:5
+   |
+77 | /     fn warp_pointer(&self, to: [f32; 2]) -> bool {
+78 | |         self.system.warp_pointer(to)
+79 | |     }
+   | |_____^ not a member of trait `WindowSystem`
+
+
+error[E0599]: no variant, associated function, or constant named `AccentSolid` found for enum `ColorToken` in the current scope
+  --> crates/ui-egui/src/look.rs:84:26
+   |
+84 |             (ColorToken::AccentSolid, "Accent"),
+   |                          ^^^^^^^^^^^ variant, associated function, or constant not found in `ColorToken`
+   |
+help: there is a variant with a similar name
+   |
+84 -             (ColorToken::AccentSolid, "Accent"),
+84 +             (ColorToken::AccentSoft, "Accent"),
+   |
+
+
+error[E0599]: no method named `warp_pointer` found for struct `std::sync::Arc<(dyn WindowSystem + 'static)>` in the current scope
+  --> crates/ui-egui/src/framework.rs:78:21
+   |
+78 |         self.system.warp_pointer(to)
+   |                     ^^^^^^^^^^^^ method not found in `std::sync::Arc<(dyn WindowSystem + 'static)>`
+
+
+error[E0599]: no method named `icon_png` found for struct `HostBuilder` in the current scope
+   --> crates/ui-egui/src/framework.rs:136:14
+    |
+135 |         Host::builder(AppInfo { id: "soundcraft", name: "SoundCraft", version: env!("CARGO_PKG_VERSION") })
+136 |             .icon_png(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.soundcraft.png"))
+    |              ^^^^^^^^ method not found in `HostBuilder`
+
+
+error[E0615]: attempted to take value of method `chord` on type `craft_keymap::Trigger`
+   --> crates/ui-egui/src/keymap.rs:378:126
+    |
+378 | ...::parse(c).ok()).map(|b| registry_chord(&b.trigger.chord, mac)).collect();
+    |                                                       ^^^^^ method, not a field
+    |
+help: use parentheses to call the method
+    |
+378 |             let chords: Vec<String> = chords.iter().filter_map(|c| Binding::parse(c).ok()).map(|b| registry_chord(&b.trigger.chord(), mac)).collect();
+    |                                                                                                                                   ++
+
+
+error[E0599]: no variant, associated function, or constant named `TextOnAccent` found for enum `ColorToken` in the current scope
+   --> crates/ui-egui/src/look.rs:213:12
+    |
+213 |         T::TextOnAccent => "Text on the accent",
+    |            ^^^^^^^^^^^^ variant, associated function, or constant not found in `ColorToken`
+    |
+help: there is a variant with a similar name
+    |
+213 |         T::TextOnAccentFill => "Text on the accent",
+    |                        ++++
+
+
+error[E0599]: no variant, associated function, or constant named `StatusGoodFg` found for enum `ColorToken` in the current scope
+   --> crates/ui-egui/src/look.rs:215:12
+    |
+215 |         T::StatusGoodFg | T::StatusGoodOnNeutral => "Success text",
+    |            ^^^^^^^^^^^^ variant, associated function, or constant not found in `ColorToken`
+    |
+help: there is a variant with a similar name
+    |
+215 -         T::StatusGoodFg | T::StatusGoodOnNeutral => "Success text",
+215 +         T::StatusGoodText | T::StatusGoodOnNeutral => "Success text",
+    |
+
+
+error[E0599]: no variant, associated function, or constant named `StatusWarnFg` found for enum `ColorToken` in the current scope
+   --> crates/ui-egui/src/look.rs:216:12
+    |
+216 |         T::StatusWarnFg | T::StatusWarnOnNeutral => "Warning text",
+    |            ^^^^^^^^^^^^ variant, associated function, or constant not found in `ColorToken`
+    |
+help: there is a variant with a similar name
+    |
+216 -         T::StatusWarnFg | T::StatusWarnOnNeutral => "Warning text",
+216 +         T::StatusWarnText | T::StatusWarnOnNeutral => "Warning text",
+    |
+
+
+error[E0599]: no variant, associated function, or constant named `StatusBadFg` found for enum `ColorToken` in the current scope
+   --> crates/ui-egui/src/look.rs:217:12
+    |
+217 |         T::StatusBadFg | T::StatusBadOnNeutral => "Error text",
+    |            ^^^^^^^^^^^ variant, associated function, or constant not found in `ColorToken`
+
+
+error[E0599]: no variant, associated function, or constant named `StatusInfoFg` found for enum `ColorToken` in the current scope
+   --> crates/ui-egui/src/look.rs:218:12
+    |
+218 |         T::StatusInfoFg | T::StatusInfoOnNeutral => "Info text",
+    |            ^^^^^^^^^^^^ variant, associated function, or constant not found in `ColorToken`
+    |
+help: there is a variant with a similar name
+    |
+218 -         T::StatusInfoFg | T::StatusInfoOnNeutral => "Info text",
+218 +         T::StatusInfoText | T::StatusInfoOnNeutral => "Info text",
+    |
+
+
+error[E0615]: attempted to take value of method `chord` on type `craft_keymap::Trigger`
+   --> crates/ui-egui/src/panels/keyboard_shortcuts.rs:176:57
+    |
+176 |     let chord = keymap::registry_chord(&binding.trigger.chord, mac);
+    |                                                         ^^^^^ method, not a field
+    |
+help: use parentheses to call the method
+    |
+176 |     let chord = keymap::registry_chord(&binding.trigger.chord(), mac);
+    |                                                              ++
+
+
+error[E0615]: attempted to take value of method `chord` on type `craft_keymap::Trigger`
+   --> crates/ui-egui/src/panels/keyboard_shortcuts.rs:192:48
+    |
+192 |             if keymap.holders(&binding.trigger.chord).iter().any(|holder| *holder != command) {
+    |                                                ^^^^^ method, not a field
+    |
+help: use parentheses to call the method
+    |
+192 |             if keymap.holders(&binding.trigger.chord()).iter().any(|holder| *holder != command) {
+    |                                                     ++
+
+
+error[E0615]: attempted to take value of method `chord` on type `craft_keymap::Trigger`
+   --> crates/ui-egui/src/panels/keyboard_shortcuts.rs:206:55
+    |
+206 |         for holder in keymap.holders(&binding.trigger.chord) {
+    |                                                       ^^^^^ method, not a field
+    |
+help: use parentheses to call the method
+    |
+206 |         for holder in keymap.holders(&binding.trigger.chord()) {
+    |                                                            ++
+
+
+error[E0599]: no variant, associated function, or constant named `AccentSolid` found for enum `ColorToken` in the current scope
+   --> crates/ui-egui/src/theme.rs:702:18
+    |
+702 |     (ColorToken::AccentSolid, |t| &mut t.accent),
+    |                  ^^^^^^^^^^^ variant, associated function, or constant not found in `ColorToken`
+    |
+help: there is a variant with a similar name
+    |
+702 -     (ColorToken::AccentSolid, |t| &mut t.accent),
+702 +     (ColorToken::AccentSoft, |t| &mut t.accent),
+    |
+
+
+error[E0599]: no variant, associated function, or constant named `TextOnAccent` found for enum `ColorToken` in the current scope
+   --> crates/ui-egui/src/theme.rs:712:64
+    |
+712 |     [(ColorToken::AccentText, Rgba(accent_text)), (ColorToken::TextOnAccent, Rgba([0xff; 4]))]
+    |                                                                ^^^^^^^^^^^^ variant, associated function, or constant not found in `ColorToken`
+    |
+help: there is a variant with a similar name
+    |
+712 |     [(ColorToken::AccentText, Rgba(accent_text)), (ColorToken::TextOnAccentFill, Rgba([0xff; 4]))]
+    |                                                                            ++++
+
+
+error[E0063]: missing fields `app_icons`, `author`, `based_on` and 1 other field in initializer of `ThemeDef`
+   --> crates/ui-egui/src/theme.rs:806:5
+    |
+806 |     ThemeDef {
+    |     ^^^^^^^^ missing `app_icons`, `author`, `based_on` and 1 other field
+
+
+error[E0004]: non-exhaustive patterns: `soundcraft_model::TrackKind::BasicFolder` not covered
+   --> crates/ui-egui/src/mix_window/routing.rs:552:27
+    |
+552 |         let takes = match t.kind {
+    |                           ^^^^^^ pattern `soundcraft_model::TrackKind::BasicFolder` not covered
+    |
+note: `soundcraft_model::TrackKind` defined here
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/scraft-format/src/track.rs:8:1
+    |
+  8 | pub enum TrackKind {
+    | ^^^^^^^^^^^^^^^^^^
+...
+ 19 |     BasicFolder,
+    |     ----------- not covered
+    = note: the matched value is of type `soundcraft_model::TrackKind`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+    |
+557 ~             TrackKind::Master | TrackKind::Vca | TrackKind::Video => false,
+558 ~             soundcraft_model::TrackKind::BasicFolder => todo!(),
+    |
+
+
+error[E0004]: non-exhaustive patterns: `soundcraft_model::TrackKind::BasicFolder` not covered
+    --> crates/ui-egui/src/mix_window.rs:1635:22
+     |
+1635 |     let kind = match track.kind {
+     |                      ^^^^^^^^^^ pattern `soundcraft_model::TrackKind::BasicFolder` not covered
+     |
+note: `soundcraft_model::TrackKind` defined here
+    --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/scraft-format/src/track.rs:8:1
+     |
+   8 | pub enum TrackKind {
+     | ^^^^^^^^^^^^^^^^^^
+...
+  19 |     BasicFolder,
+     |     ----------- not covered
+     = note: the matched value is of type `soundcraft_model::TrackKind`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+     |
+1643 ~         TrackKind::Video => "video",
+1644 ~         soundcraft_model::TrackKind::BasicFolder => todo!(),
+     |
+
+
+##### проверки
+error[E0615]: attempted to take value of method `chord` on type `craft_keymap::Trigger`
+   --> crates/ui-egui/src/keymap.rs:790:69
+    |
+790 |                 assert!(same_chord(&registry_chord(&binding.trigger.chord, mac), default), "{id}: {default} came back as {binding}");
+    |                                                                     ^^^^^ method, not a field
+    |
+help: use parentheses to call the method
+    |
+790 |                 assert!(same_chord(&registry_chord(&binding.trigger.chord(), mac), default), "{id}: {default} came back as {binding}");
+    |                                                                          ++
+
+
+error[E0599]: no variant, associated function, or constant named `AccentSolid` found for enum `craft_theme::ColorToken` in the current scope
+   --> crates/ui-egui/src/look.rs:534:42
+    |
+534 |         file.set(Mode::Dark, ColorToken::AccentSolid, parse_color("#c04000"));
+    |                                          ^^^^^^^^^^^ variant, associated function, or constant not found in `craft_theme::ColorToken`
+    |
+help: there is a variant with a similar name
+    |
+534 -         file.set(Mode::Dark, ColorToken::AccentSolid, parse_color("#c04000"));
+534 +         file.set(Mode::Dark, ColorToken::AccentSoft, parse_color("#c04000"));
+    |
+
+
+error[E0599]: no variant, associated function, or constant named `AccentSolid` found for enum `craft_theme::ColorToken` in the current scope
+    --> crates/ui-egui/src/theme.rs:1233:26
+     |
+1233 |             (ColorToken::AccentSolid, |t| t.accent),
+     |                          ^^^^^^^^^^^ variant, associated function, or constant not found in `craft_theme::ColorToken`
+     |
+help: there is a variant with a similar name
+     |
+1233 -             (ColorToken::AccentSolid, |t| t.accent),
+1233 +             (ColorToken::AccentSoft, |t| t.accent),
+     |
+
+
+error[E0599]: no variant, associated function, or constant named `TextOnAccent` found for enum `craft_theme::ColorToken` in the current scope
+    --> crates/ui-egui/src/theme.rs:1330:63
+     |
+1330 |             for token in [ColorToken::AccentText, ColorToken::TextOnAccent] {
+     |                                                               ^^^^^^^^^^^^ variant, associated function, or constant not found in `craft_theme::ColorToken`
+     |
+help: there is a variant with a similar name
+     |
+1330 |             for token in [ColorToken::AccentText, ColorToken::TextOnAccentFill] {
+     |                                                                           ++++
+
+
+error[E0599]: no variant, associated function, or constant named `AccentSolid` found for enum `craft_theme::ColorToken` in the current scope
+    --> crates/ui-egui/src/theme.rs:1763:44
+     |
+1763 |                 look.set(mode, ColorToken::AccentSolid, Some(accent));
+     |                                            ^^^^^^^^^^^ variant, associated function, or constant not found in `craft_theme::ColorToken`
+     |
+help: there is a variant with a similar name
+     |
+1763 -                 look.set(mode, ColorToken::AccentSolid, Some(accent));
+1763 +                 look.set(mode, ColorToken::AccentSoft, Some(accent));
+     |
+
+
+error[E0599]: no variant, associated function, or constant named `AccentSolid` found for enum `craft_theme::ColorToken` in the current scope
+    --> crates/ui-egui/src/theme.rs:1776:40
+     |
+1776 |             look.set(mode, ColorToken::AccentSolid, crate::look::parse_color(accent));
+     |                                        ^^^^^^^^^^^ variant, associated function, or constant not found in `craft_theme::ColorToken`
+     |
+help: there is a variant with a similar name
+     |
+1776 -             look.set(mode, ColorToken::AccentSolid, crate::look::parse_color(accent));
+1776 +             look.set(mode, ColorToken::AccentSoft, crate::look::parse_color(accent));
+     |
+
+
+error[E0599]: no variant, associated function, or constant named `AccentSolid` found for enum `craft_theme::ColorToken` in the current scope
+    --> crates/ui-egui/src/theme.rs:1791:44
+     |
+1791 |                 look.set(mode, ColorToken::AccentSolid, crate::look::parse_color(accent));
+     |                                            ^^^^^^^^^^^ variant, associated function, or constant not found in `craft_theme::ColorToken`
+     |
+help: there is a variant with a similar name
+     |
+1791 -                 look.set(mode, ColorToken::AccentSolid, crate::look::parse_color(accent));
+1791 +                 look.set(mode, ColorToken::AccentSoft, crate::look::parse_color(accent));
+     |
+
+
+error[E0599]: no variant, associated function, or constant named `AccentSolid` found for enum `craft_theme::ColorToken` in the current scope
+    --> crates/ui-egui/src/theme.rs:1814:36
+     |
+1814 |         look.set(mode, ColorToken::AccentSolid, crate::look::parse_color("#b2b2b280"));
+     |                                    ^^^^^^^^^^^ variant, associated function, or constant not found in `craft_theme::ColorToken`
+     |
+help: there is a variant with a similar name
+     |
+1814 -         look.set(mode, ColorToken::AccentSolid, crate::look::parse_color("#b2b2b280"));
+1814 +         look.set(mode, ColorToken::AccentSoft, crate::look::parse_color("#b2b2b280"));
+     |
+
+
