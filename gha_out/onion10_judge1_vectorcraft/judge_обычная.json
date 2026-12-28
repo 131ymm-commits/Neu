@@ -1,0 +1,109 @@
+{
+ "программа": "vectorcraft",
+ "вид": "обычная",
+ "минут всего": 1.4,
+ "вопросы": {
+  "вопросов": 2112,
+  "годных": 2108,
+  "ответила так же": 2094,
+  "разошлись": 14,
+  "то так, то эдак": 0,
+  "разошлись только порядком ключей": 0,
+  "разошлись только сжатием": 0,
+  "разошлись по смыслу": [
+   "команды 11: command_run {\"id\": \"type.retype\"}",
+   "команды 15: command_run {\"id\": \"text.fontList\"}",
+   "команды 21: command_run {\"id\": \"prefs.set\"}",
+   "команды 29: command_run {\"id\": \"addon.cleanup.replaceFonts\"}",
+   "команды 31: command_run {\"id\": \"addon.type.fontSheet\"}",
+   "рисунок: команда 1",
+   "рисунок: команда 2",
+   "рисунок: команда 3",
+   "рисунок: команда 4",
+   "рисунок: команда 5",
+   "рисунок: команда 6",
+   "рисунок: команда 7",
+   "рисунок: команда 8",
+   "рисунок: папка/in.ai"
+  ],
+  "где разошлись": {
+   "команды 11: command_run {\"id\": \"type.retype\"}": [
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/clones/vectorcraft/target/release/build/vectorcraft-text/7a48117b34b7753d/out/font-folder); text uses",
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/chimera/target/release/build/vectorcraft-text/e5459673c89d281e/out/font-folder); text uses the other "
+   ],
+   "команды 15: command_run {\"id\": \"text.fontList\"}": [
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/clones/vectorcraft/target/release/build/vectorcraft-text/7a48117b34b7753d/out/font-folder); text uses",
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/chimera/target/release/build/vectorcraft-text/e5459673c89d281e/out/font-folder); text uses the other "
+   ],
+   "команды 21: command_run {\"id\": \"prefs.set\"}": [
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/clones/vectorcraft/target/release/build/vectorcraft-text/7a48117b34b7753d/out/font-folder); text uses",
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/chimera/target/release/build/vectorcraft-text/e5459673c89d281e/out/font-folder); text uses the other "
+   ],
+   "команды 29: command_run {\"id\": \"addon.cleanup.replaceFonts\"}": [
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/clones/vectorcraft/target/release/build/vectorcraft-text/7a48117b34b7753d/out/font-folder); text uses",
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/chimera/target/release/build/vectorcraft-text/e5459673c89d281e/out/font-folder); text uses the other "
+   ],
+   "команды 31: command_run {\"id\": \"addon.type.fontSheet\"}": [
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/clones/vectorcraft/target/release/build/vectorcraft-text/7a48117b34b7753d/out/font-folder); text uses",
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/chimera/target/release/build/vectorcraft-text/e5459673c89d281e/out/font-folder); text uses the other "
+   ],
+   "рисунок: команда 1": [
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/clones/vectorcraft/target/release/build/vectorcraft-text/7a48117b34b7753d/out/font-folder); text uses",
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/chimera/target/release/build/vectorcraft-text/e5459673c89d281e/out/font-folder); text uses the other "
+   ],
+   "рисунок: команда 2": [
+    "код 0\n{\"bytes\":16847,\"format\":\"ai\",\"path\":\"/tmp/spot/room/in.ai\",\"warnings\":[]}\n\n---\nvectorcraft-cli: warning: font fo",
+    "код 0\n{\"bytes\":16851,\"format\":\"ai\",\"path\":\"/tmp/spot/room/in.ai\",\"warnings\":[]}\n\n---\nvectorcraft-cli: warning: font fo"
+   ],
+   "рисунок: команда 3": [
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/clones/vectorcraft/target/release/build/vectorcraft-text/7a48117b34b7753d/out/font-folder); text uses",
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/chimera/target/release/build/vectorcraft-text/e5459673c89d281e/out/font-folder); text uses the other "
+   ],
+   "рисунок: команда 4": [
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/clones/vectorcraft/target/release/build/vectorcraft-text/7a48117b34b7753d/out/font-folder); text uses",
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/chimera/target/release/build/vectorcraft-text/e5459673c89d281e/out/font-folder); text uses the other "
+   ],
+   "рисунок: команда 5": [
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/clones/vectorcraft/target/release/build/vectorcraft-text/7a48117b34b7753d/out/font-folder); text uses",
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/chimera/target/release/build/vectorcraft-text/e5459673c89d281e/out/font-folder); text uses the other "
+   ],
+   "рисунок: команда 6": [
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/clones/vectorcraft/target/release/build/vectorcraft-text/7a48117b34b7753d/out/font-folder); text uses",
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/chimera/target/release/build/vectorcraft-text/e5459673c89d281e/out/font-folder); text uses the other "
+   ],
+   "рисунок: команда 7": [
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/clones/vectorcraft/target/release/build/vectorcraft-text/7a48117b34b7753d/out/font-folder); text uses",
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/chimera/target/release/build/vectorcraft-text/e5459673c89d281e/out/font-folder); text uses the other "
+   ],
+   "рисунок: команда 8": [
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/clones/vectorcraft/target/release/build/vectorcraft-text/7a48117b34b7753d/out/font-folder); text uses",
+    "ces/fonts, /tmp/spot/bin/../share/vectorcraft/fonts, /work/chimera/target/release/build/vectorcraft-text/e5459673c89d281e/out/font-folder); text uses the other "
+   ],
+   "рисунок: папка/in.ai": [
+    "16847 5ba5947dd113d126 · внутри a1a5209ddbca36fa",
+    "16851 46ab366d28235948 · внутри 7d96238d15407b3f"
+   ]
+  },
+  "негодные": [
+   "инструменты: doc_inspect {}",
+   "инструменты: inspect_document {}",
+   "команды 1: command_run {\"id\": \"document.inspect\"}",
+   "команды 25: command_run {\"id\": \"document.svgSource\"}"
+  ]
+ },
+ "проверки": {
+  "всего": 91,
+  "запускают программу": 53,
+  "проходят дважды": 53,
+  "сравнение": {
+   "проверок, проходящих на своей": 53,
+   "из них проходят на общей": 53,
+   "сломались": 0,
+   "исчезли": 0,
+   "то так, то эдак": 0,
+   "починились": 0,
+   "какие сломались": [],
+   "какие исчезли": []
+  }
+ }
+}
