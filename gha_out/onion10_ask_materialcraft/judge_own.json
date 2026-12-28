@@ -1,0 +1,38 @@
+{
+ "программа": "materialcraft",
+ "вид": "own",
+ "минут всего": 1.3,
+ "вопросы": {
+  "вопросов": 225,
+  "годных": 220,
+  "молчит": [],
+  "закончилась": [],
+  "негодные": {
+   "инструменты: session_inspect {}": [
+    "nSpeed\\\":1.0},\\\"canRedo\\\":false,\\\"canUndo\\\":true,\\\"cookMs\\\":4.103939056396484,\\\"cookResources\\\":{\\\"cacheMib\\\":256,\\\"gpuFilters\\\":true},\\\"dirty\\\":false,\\\"documen",
+    "nSpeed\\\":1.0},\\\"canRedo\\\":false,\\\"canUndo\\\":true,\\\"cookMs\\\":3.184796094894409,\\\"cookResources\\\":{\\\"cacheMib\\\":256,\\\"gpuFilters\\\":true},\\\"dirty\\\":false,\\\"documen"
+   ],
+   "команды 1: command_run {\"id\": \"material.cook\"}": [
+    "type\": \"text\", \"text\": \"{\\\"graph\\\":\\\"Atomic_sample\\\",\\\"ms\\\":8.52425479888916,\\\"outputs\\\":[{\\\"identifier\\\":\\\"height\\\",\\\"mean\\\":[0.39442330598831177,0.39442330598",
+    "type\": \"text\", \"text\": \"{\\\"graph\\\":\\\"Atomic_sample\\\",\\\"ms\\\":11.331320762634277,\\\"outputs\\\":[{\\\"identifier\\\":\\\"height\\\",\\\"mean\\\":[0.39442330598831177,0.394423305"
+   ],
+   "команды 2: command_run {\"id\": \"graph.cook\"}": [
+    "ytes\\\":0,\\\"readbackBytes\\\":0,\\\"reusedInputBytes\\\":0},\\\"ms\\\":8.42954158782959,\\\"nodes\\\":[{\\\"backend\\\":\\\"cpu\\\",\\\"cached\\\":false,\\\"def\\\":\\\"input_value\\\",\\\"error\\\":",
+    "ytes\\\":0,\\\"readbackBytes\\\":0,\\\"reusedInputBytes\\\":0},\\\"ms\\\":11.680578231811523,\\\"nodes\\\":[{\\\"backend\\\":\\\"cpu\\\",\\\"cached\\\":false,\\\"def\\\":\\\"input_value\\\",\\\"error\\"
+   ],
+   "материал: команда 3": [
+    "код 0\n{\n  \"graph\": \"Material_outputs\",\n  \"ms\": 1.8334879875183105,\n  \"outputs\": [\n    {\n      \"identifier\": \"basecolor\",\n      \"mean\": [\n        0.49",
+    "код 0\n{\n  \"graph\": \"Material_outputs\",\n  \"ms\": 1.4915369749069214,\n  \"outputs\": [\n    {\n      \"identifier\": \"basecolor\",\n      \"mean\": [\n        0.49"
+   ],
+   "материал: команда 8": [
+    ".0\n  },\n  \"canRedo\": false,\n  \"canUndo\": false,\n  \"cookMs\": 4.082909107208252,\n  \"cookResources\": {\n    \"cacheMib\": 256,\n    \"gpuFilters\": false\n  },\n  \"dirty\":",
+    ".0\n  },\n  \"canRedo\": false,\n  \"canUndo\": false,\n  \"cookMs\": 3.500983953475952,\n  \"cookResources\": {\n    \"cacheMib\": 256,\n    \"gpuFilters\": false\n  },\n  \"dirty\":"
+   ]
+  }
+ },
+ "проверки": {
+  "всего": 41,
+  "запускают программу": 8,
+  "проходят дважды": 8
+ }
+}
