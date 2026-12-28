@@ -1,0 +1,65 @@
+##### код
+error[E0063]: missing field `own_effects` in initializer of `craft_pptx::RunProps`
+   --> crates/pptx/src/convert.rs:715:5
+    |
+715 |     cd_text::RunProps {
+    |     ^^^^^^^^^^^^^^^^^ missing `own_effects`
+
+
+error[E0063]: missing field `deleted` in initializer of `craft_drawingml::chart::LegendEntry`
+    --> crates/pptx/src/convert.rs:1297:22
+     |
+1297 |             .map(|e| cd_chart::LegendEntry { idx: e.idx, size: e.size, bold: e.bold, color: e.color.as_ref().map(color_ref_to) })
+     |                      ^^^^^^^^^^^^^^^^^^^^^ missing `deleted`
+
+
+error[E0063]: missing fields `cat_deleted`, `cat_hidden` and `y_deleted` in initializer of `craft_pptx::Chart`
+    --> crates/pptx/src/convert.rs:1284:19
+     |
+1284 |     let mut out = cd_chart::Chart {
+     |                   ^^^^^^^^^^^^^^^ missing `cat_deleted`, `cat_hidden` and `y_deleted`
+
+
+error[E0063]: missing fields `font_size` and `text_color` in initializer of `craft_pptx::Diagram`
+    --> crates/pptx/src/convert.rs:1712:5
+     |
+1712 |     cd_dgm::Diagram {
+     |     ^^^^^^^^^^^^^^^ missing `font_size` and `text_color`
+
+
+error[E0063]: missing field `aspect_lock` in initializer of `craft_pptx::Shape`
+    --> crates/pptx/src/convert.rs:1872:5
+     |
+1872 |     craft_pptx::Shape {
+     |     ^^^^^^^^^^^^^^^^^ missing `aspect_lock`
+
+
+error[E0063]: missing field `body_style_present` in initializer of `craft_pptx::Master`
+    --> crates/pptx/src/convert.rs:2082:5
+     |
+2082 |     craft_pptx::Master {
+     |     ^^^^^^^^^^^^^^^^^^ missing `body_style_present`
+
+
+error[E0004]: non-exhaustive patterns: `&CodecConfig::Cinepak { .. }` not covered
+   --> crates/media/src/video.rs:330:11
+    |
+330 |     match c {
+    |           ^ pattern `&CodecConfig::Cinepak { .. }` not covered
+    |
+note: `CodecConfig` defined here
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/media/src/isobmff/codec.rs:38:1
+    |
+ 38 | pub enum CodecConfig {
+    | ^^^^^^^^^^^^^^^^^^^^
+...
+ 65 |     Cinepak {
+    |     ------- not covered
+    = note: the matched value is of type `&CodecConfig`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+    |
+348 ~         CodecConfig::Unknown { fourcc, .. } => format!("{fourcc:?}"),
+349 ~         &CodecConfig::Cinepak { .. } => todo!(),
+    |
+
+
