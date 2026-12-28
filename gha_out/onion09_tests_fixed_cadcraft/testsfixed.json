@@ -1,0 +1,82 @@
+{
+ "клон": "cadcraft",
+ "снимок": "16ba08101c6353389a97b1c64de90f0a955e0d18",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "acadrust": [
+   "468b9d8e3177"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "craft-libs": [
+   "85856141f162"
+  ],
+  "winprint.rs": [
+   "64e7afd4d148",
+   "ec99944368d2"
+  ],
+  "egui": [
+   "c81dc5608eb5"
+  ],
+  "winit": [
+   "e5ef8d206d45"
+  ]
+ },
+ "записано без rev": [
+  "repository = \"https://github.com/storytold/cadcraft\""
+ ],
+ "ставит себе": [],
+ "своя ревизия": "85856141f162",
+ "минут всего": 44.2,
+ "своя": {
+  "всего проверок": 9517,
+  "доля": "1/4",
+  "запущено": 2392,
+  "прошли оба раза": 2392,
+  "не прошли оба раза": 0,
+  "сборка, минут": 21.8,
+  "минут": 24.6,
+  "примеры непрошедших": []
+ },
+ "общая": {
+  "подмен добавлено": [
+   "hayro",
+   "kurbo",
+   "linesweeper",
+   "simplecss",
+   "skrifa",
+   "usvg",
+   "vello_common",
+   "vello_cpu"
+  ],
+  "подмен убрано": [],
+  "поднять пакетов": 5,
+  "поднялось": 5,
+  "всего проверок": 9517,
+  "доля": "1/4",
+  "запущено": 2392,
+  "прошли оба раза": 2391,
+  "не прошли оба раза": 1,
+  "сборка, минут": 16.6,
+  "минут": 19.5,
+  "примеры непрошедших": [
+   "cadcraft-ui-egui tests::an_agents_routine_is_confined_from_the_same_frame_on"
+  ]
+ },
+ "сравнение": {
+  "проверок, проходящих на своей": 2392,
+  "из них проходят на общей": 2391,
+  "сломались": 1,
+  "исчезли": 0,
+  "то так, то эдак": 0,
+  "починились": 0,
+  "какие сломались": [
+   "cadcraft-ui-egui tests::an_agents_routine_is_confined_from_the_same_frame_on"
+  ],
+  "какие исчезли": []
+ },
+ "почему сломались": {
+  "cadcraft-ui-egui tests::an_agents_routine_is_confined_from_the_same_frame_on": "thread 'tests::an_agents_routine_is_confined_from_the_same_frame_on' (60486) panicked at crates/ui-egui/src/lib.rs:2065:43\nthread 'tests::an_agents_routine_is_confined_from_the_same_frame_on' (60486) panicked at crates/ui-egui/src/lib.rs:2065:43:\ncalled `Option::unwrap()` on a `None` value\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+ }
+}
