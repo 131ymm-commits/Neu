@@ -55,12 +55,13 @@ patch = lambda d, f, a, b: ((d / f).write_text((d / f).read_text().replace(a, b)
 if "tests" in sys.argv:
     (T / "run/mutants/toy2.patch").write_text(patch(APP2, "vendor/ryu/src/lib.rs", "3 }", "4 }"))      # неверная правка в копии куска, которая в состав клона не входит
     (T / "run/undo").mkdir(); (T / "run/undo/plus.patch").write_text(patch(LIB, "crates/a/src/lib.rs", "Left(itoa::extra())", "Left(itoa::extra() + 1)")); (T / "run/causes.json").write_text(json.dumps({"проверки": {"toy2": {"two": ["вид", "plus"]}}}))   # перемена в библиотеке, которую клон обязан заметить
-for again in ("1", "2", "fixed", *(["tests", "judge", "cause"] if "tests" in sys.argv else [])):
+for again in ("1", "2", "fixed", *(["tests", "judge", "judgefixed", "cause"] if "tests" in sys.argv else [])):
     if again == "fixed": (T / "run/fixed").mkdir(); (T / "run/fixed/toy2.patch").write_text(patch(APP2, "Cargo.toml", "[patch.crates-io]", '# после проверяющего\n[patch."https://github.com/storytold/near"]\nnear-a = { path = "../near/a" }\n[patch.crates-io]'))      # правка из fixed/ на строку длиннее: видно, что взята она
     if again == "2": (T / "run/patches/near.patch").write_text(patch(NEAR, "a/src/lib.rs", "craft_a::f()", "craft_a::g()"))
-    mode = again if again in ("tests", "judge", "cause") else "move"; p = subprocess.run([sys.executable, "-B", str(T / "run/layer.py"), "toy2", str(T / f"work-next{again}"), str(T / "next")], env=dict(env, MODE=mode, ROUND=again, **({"CARGO_HOME": str(T / "cargo-new")} if mode == "cause" else {})), capture_output=True, text=True); assert p.returncode == 0, p.stderr[-1500:]
-    got = json.loads((T / "next" / f"{mode}{again}.json").read_text()); seen = {"пакеты": ["ryu"], "проверок": 1, "покраснели": 1, "покраснели и во второй раз": ["app::bin/app two"], "замечена": True}
-    if mode == "judge": assert got["судья"] == seen, got; continue
+    if again == "judgefixed": (T / "run/fixed/mutants").mkdir(); (T / "run/fixed/mutants/toy2.patch").write_text(patch(APP2, "app/src/main.rs", "9, 1)", "9, 2)"))      # неверная правка поверх исправленной — в другом пакете: видно, что взята она
+    mode, turn = ("judge", "fixed") if again == "judgefixed" else (again if again in ("tests", "judge", "cause") else "move", again); p = subprocess.run([sys.executable, "-B", str(T / "run/layer.py"), "toy2", str(T / f"work-next{again}"), str(T / "next")], env=dict(env, MODE=mode, ROUND=turn, **({"CARGO_HOME": str(T / "cargo-new")} if mode == "cause" else {})), capture_output=True, text=True); assert p.returncode == 0, p.stderr[-1500:]
+    got = json.loads((T / "next" / f"{mode}{turn}.json").read_text()); seen = {"пакеты": ["ryu"], "проверок": 1, "покраснели": 1, "покраснели и во второй раз": ["app::bin/app two"], "замечена": True}
+    if mode == "judge": assert got["судья"] == dict(seen, пакеты=["app" if again == "judgefixed" else "ryu"]), got; continue
     if mode == "cause": assert got["причины"] == {"как есть": {"app::bin/app two": True}, "plus": {"app::bin/app two": False}}, got; continue
     it = got["общая" if mode == "tests" else "код"]; mine = it["свои копии кусков слоя"]["ryu"]
     assert (mine["столкновений"], mine["перемены клона"], mine["подтянуто"], mine["файлов"], mine["список зависимостей куска"]) == (0, [1, 0], [1, 0], 1, [0, 0]) and got["соседи"]["near"] == {"снимок": near[:12], "с правкой": again != "1", "заменено номеров": 1}, got

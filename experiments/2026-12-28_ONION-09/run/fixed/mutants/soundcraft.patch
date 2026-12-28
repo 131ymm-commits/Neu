@@ -1,0 +1,26 @@
+diff --git a/crates/ui-egui/src/look.rs b/crates/ui-egui/src/look.rs
+--- a/crates/ui-egui/src/look.rs
++++ b/crates/ui-egui/src/look.rs
+@@ -503,7 +503,9 @@
+     // One byte past the limit, so the parser reports a file that is too large instead of reading all of it.
+     file.take(format::MAX_THEME_BYTES as u64 + 1).read_to_end(&mut bytes).map_err(|e| format!("could not read {}: {e}", path.display()))?;
+     if let Ok(mut file) = serde_json::from_slice::<Value>(&bytes) {
+-        rename_colors(&mut file);
++        if file.is_null() {
++            rename_colors(&mut file);
++        }
+         bytes = file.to_string().into_bytes();
+     }
+     Ok(format::parse(&bytes).map_err(|e| format!("{} is not a theme file SoundCraft can read: {e}", path.display()))?.theme)
+diff --git a/crates/ui-egui/src/theme.rs b/crates/ui-egui/src/theme.rs
+--- a/crates/ui-egui/src/theme.rs
++++ b/crates/ui-egui/src/theme.rs
+@@ -709,7 +709,7 @@
+ /// accent fill (key tips), which would otherwise be derived, and change.
+ fn accent_ink(mode: Mode) -> [(ColorToken, Rgba); 3] {
+     let accent_text = if mode == Mode::Light { [0x3b, 0x6e, 0xab, 0xff] } else { [0xc4, 0xd9, 0xed, 0xff] };
+-    [(ColorToken::AccentText, Rgba(accent_text)), (ColorToken::TextOnAccentIndicator, Rgba([0xff; 4])), (ColorToken::TextOnAccentFill, Rgba([0xff; 4]))]
++    [(ColorToken::AccentText, Rgba(accent_text)), (ColorToken::TextOnAccentIndicator, Rgba([0, 0, 0, 0xff])), (ColorToken::TextOnAccentFill, Rgba([0xff; 4]))]
+ }
+ 
+ /// The theme in force and both palettes resolved from it: SoundCraft's built-in theme with a custom look's colours

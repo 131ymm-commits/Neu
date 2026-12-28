@@ -1,0 +1,24 @@
+diff --git a/crates/ui-egui/src/appearance.rs b/crates/ui-egui/src/appearance.rs
+--- a/crates/ui-egui/src/appearance.rs
++++ b/crates/ui-egui/src/appearance.rs
+@@ -117,8 +117,6 @@
+     env.values.set(HeadCaptionColon::Bare);
+     // A dialog's categories are filled tabs, apart from the underlined tabs of the panels.
+     env.values.set(DialogTabLook::Filled);
+-    // A guide being dragged keeps the guides' own colour, as production drew it.
+-    env.values.set(craft::ui::canvas_controls::GuideDragLine::GuideColor);
+     // Production's Add Guide offered the orientation as radio buttons, Vertical first.
+     env.values.set(GuideOrientationChoice::new(OrientationControl::Radios, OrientationOrder::VerticalFirst));
+     // Production's safe graphics notice was a small window: its title in the body weight over the message, a little
+diff --git a/crates/ui-egui/src/panels/meters.rs b/crates/ui-egui/src/panels/meters.rs
+--- a/crates/ui-egui/src/panels/meters.rs
++++ b/crates/ui-egui/src/panels/meters.rs
+@@ -24,7 +24,7 @@
+     let dt = dt.clamp(0.0, 0.1);
+     for meter in app.meters.values_mut().flatten() {
+         meter.level = (meter.level - level_fall * dt).max(-90.0);
+-        meter.peak = meter.peak.map(|peak| (peak - peak_fall * dt).max(-90.0));
++        meter.peak = meter.peak.map(|peak| peak - peak_fall * dt).filter(|peak| *peak > -90.0);
+     }
+     if live {
+         for (strip, samples) in fresh {
