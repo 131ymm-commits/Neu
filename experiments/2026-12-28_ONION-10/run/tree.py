@@ -75,7 +75,7 @@ class Trees:
         d = self.tree(name); run("cargo", "metadata", "--format-version", "1", "--quiet", cwd=d, minutes=30); return (d / "Cargo.lock").read_text()
     def pieces(self, d, *what):
         """Пакеты сборки под Linux с их признаками: «имя версия» → признаки. what — какие пакеты собираются."""
-        text = run("cargo", "tree", *what, "-e", "normal,build", "--target", "x86_64-unknown-linux-gnu", "--prefix", "none", "--no-dedupe", "-f", "{p}|{f}", cwd=d, minutes=30)[1]; found = {}
+        text = run("cargo", "tree", *what, "-e", "normal,build", "--target", "x86_64-unknown-linux-gnu", "--prefix", "none", "-f", "{p}|{f}", cwd=d, minutes=30)[1]; found = {}          # повторы cargo сокращает сам: полное дерево восемнадцати программ не помещается в память
         for line in text.splitlines():
             if "|" in line: p, f = line.rsplit("|", 1); n, v = p.split(" ")[:2]; found.setdefault(f"{n} {v[1:]}", set()).update(f.replace(" (*)", "").split(",")); found[f"{n} {v[1:]}"].discard("")
         return {k: sorted(v) for k, v in sorted(found.items())}

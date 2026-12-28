@@ -1,6 +1,6 @@
 """ONION-10: числа отчёта — из ответов раннера, по правилам плана (§7). python3 -B verdict.py [папка с ответами] → ../numbers.json
 Правила чтения — отдельными функциями; test_verdict.py проверяет их на крайних случаях (замок № 489). Кругов судьи может быть от одного до трёх: первая попытка и не больше двух кругов исправлений."""
-import json, sys
+import json, re, sys
 from pathlib import Path
 import tree as T
 HERE = Path(__file__).resolve().parent
@@ -20,6 +20,16 @@ def noticed(plain, bad):
     """Заметил ли судья порчу у этой программы: расхождение по смыслу, которого у обычной химеры на том же вопросе нет."""
     get = lambda j: set(j["вопросы"]["разошлись по смыслу"]) | {f"проверка {n}" for k in ("какие сломались", "какие исчезли") for n in j.get("проверки", {}).get("сравнение", {}).get(k, [])}
     return sorted(get(bad) - get(plain))
+def asked(said):
+    """Из чего состоят вопросы и сколько ответов — отказ (просьба без нужных параметров): чем больше отказов, тем слабее судья. said — ответы раздельной программы (said.json)."""
+    n = {"просьб": 0, "из них ответ — отказ": 0, "команд": 0, "файлов": 0, "прочее": 0}
+    for q, a in said.items():
+        title, what = q.split(": ", 1)
+        if what.startswith(("папка/", "дом/")): n["файлов"] += 1
+        elif what.startswith("команда ") and what[8:].isdigit(): n["команд"] += 1
+        elif " {" in what: n["просьб"] += 1; n["из них ответ — отказ"] += bool(re.search(r'"isError": true|^\{"code": -\d+', a))
+        else: n["прочее"] += 1
+    return n
 def words(seen): return "программы остались собой" if seen >= 5 else "на эти вопросы ответили так же"
 def failure(out, place, last, rounds, whole=18):
     """Условие провала: не вошли по правилам — больше трети; место — больше 2/3; после двух кругов исправлений расхождения — больше чем у трети вошедших. Кругов исправлений меньше двух, а расхождений больше трети — ещё не провал, а несделанная работа."""
@@ -37,11 +47,12 @@ def main(base):
     middle = lambda kind, way: sorted(t["всего, КБ"] for t in seen["память"][f"{kind}, {way}"])[1]; n["память"] = {}
     for kind in ("обычная", "закреплённая"):
         a, b = middle(kind, "раздельно"), middle(kind, "химера"); n["память"][kind] = {"раздельно, КБ": a, "химера, КБ": b, "доля": round(b / a, 4), "вывод": by_memory(b / a), "все замеры, КБ": {w: [t["всего, КБ"] for t in seen["память"][f"{kind}, {w}"]] for w in ("раздельно", "химера")}, "не ответили": sorted({x for w in ("раздельно", "химера") for t in seen["память"][f"{kind}, {w}"] for x in t["не ответили"]})}
-    n["карта"] = {k: v for k, v in seen["карта"].items() if k != "самые большие общие"}; n["запуск, мс"] = seen["запуск, мс [раздельная, химера]"]
+    n["вопросы"] = {c: asked(read(f"ask_{c}", "said")) for c in names}; n["карта"] = {k: v for k, v in seen["карта"].items() if k != "самые большие общие"}; n["запуск, мс"] = seen["запуск, мс [раздельная, химера]"]
     n["круги"] = []
     for r in (1, 2, 3):
         if not has(f"judge{r}_{names[0]}", "judge_обычная"): break
-        rows = {c: program(read(f"judge{r}_{c}", "judge_обычная")) for c in names}; n["круги"].append({**turn(rows), "по программам": rows})
+        both = {c: [read(f"judge{r}_{c}", f"judge_{k}") for k in ("О", "обычная")] for c in names}; rows = {c: program(x) for c, (_, x) in both.items()}; base = {c: program(o) for c, (o, _) in both.items()}
+        n["круги"].append({**turn(rows), "по программам": rows, "О": {**turn(base), "по программам": base}, "по смыслу иначе у химеры, но не у О": {c: noticed(o, x) for c, (o, x) in both.items() if noticed(o, x)}})
     three = ("gridcraft", "cadcraft", "soundcraft"); small = {**read("pilot", "many")["размер"], **read("pilot_lto", "many")["размер"]}
     n["три программы"] = {k: {"химера, байт": t["chimera"]["без неё"], "раздельно из общей базы, байт": sum(t[f"{c}-cli"]["без неё"] for c in three), "доля": round(t["chimera"]["без неё"] / sum(t[f"{c}-cli"]["без неё"] for c in three), 4)} for k, t in small.items() if k in ("обычная", "lto")}
     n["три программы"]["обычная"] |= {"раздельно, байт": sum(read(f"one_{c}", "one")["размер"]["без неё"] for c in three)}
