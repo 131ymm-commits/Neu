@@ -1,0 +1,1822 @@
+[
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "List commands"
+},
+"description": "Discover command ids, labels, parameter descriptions and enabled state. Lists engine and plug-in commands, and desktop UI menu commands (ui: true; running a UI-only id needs the open window). A command with a parameter schema also lists it as schema (JSON Schema 2020-12) and as inputSchema (the same schema with an object root, the form of a tool's inputSchema). Returns an array. The whole catalogue is large: narrow it with filter (or query), menu, and brief. list_commands lists the same commands; it takes enabledOnly instead of enabled_only and returns {count, commands}. Effect ids (effect.list) are not command ids.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"brief": {
+"description": "Leave out each command's params description and its schema and inputSchema (the bulk of the catalogue); run command_list with the id as filter to read them",
+"type": "boolean"
+},
+"enabled_only": {
+"type": "boolean"
+},
+"filter": {
+"description": "Case-insensitive id, label or menu substring",
+"type": "string"
+},
+"menu": {
+"description": "Case-insensitive substring of the menu path, its levels joined with \" > \" (e.g. \"Object\", \"Object > Path\")",
+"type": "string"
+},
+"query": {
+"description": "Same as filter",
+"type": "string"
+}
+},
+"type": "object"
+},
+"name": "command_list",
+"title": "List commands"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Run a command"
+},
+"description": "Run an engine command by id with its JSON params. Command parameters follow the registry's descriptions. run_command runs it the same way; it takes the id as command instead of id.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"id": {
+"description": "Command id",
+"type": "string"
+},
+"params": {
+"type": "object"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"name": "command_run",
+"title": "Run a command"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Run several commands"
+},
+"description": "Run steps in order; each edit is its own undo step, or with atomic:true the whole batch is one (named `label`, else after its first edit; `atomic` says which documents). A step's id is a command id, or draw_path / draw_shape with that tool's arguments as params (its result is the tool's: the new object's `id`). A param string that is exactly \"$N.path\" (N: 0-based step index) or \"$last.path\" takes that value from an earlier step's result, e.g. {\"id\":\"$1.id\"}; \"$$\" starts a literal \"$\". Returns completed, failed, results and created (the ids draw_path / draw_shape steps made, in order). Stops on the first error by default. At most 256 steps; kept step results total at most 8 MiB, past which the batch stops with the reason.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"atomic": {
+"default": false,
+"description": "Make the batch's edits one undo step in the active document and in each document a step opens or creates; in a document open before the batch that a step switches to, each edit stays its own undo step",
+"type": "boolean"
+},
+"label": {
+"description": "The undo step's name with atomic",
+"type": "string"
+},
+"steps": {
+"items": {
+"additionalProperties": false,
+"properties": {
+"id": {
+"description": "Command id, or draw_path / draw_shape",
+"type": "string"
+},
+"params": {
+"type": "object"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"maxItems": 256,
+"type": "array"
+},
+"stop_on_error": {
+"default": true,
+"type": "boolean"
+}
+},
+"required": [
+"steps"
+],
+"type": "object"
+},
+"name": "command_batch",
+"title": "Run several commands"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Inspect document"
+},
+"description": "Summary of the active document, including artboards, layer tree, selection and history. A node below full opacity reports `opacity` as a 0–1 fraction and `opacityPct` in the 0–100 % scale the drawing tools and object.setProps take: pass `opacityPct` back, never `opacity`. On a large document scope it: depth 0 for the layer skeleton, ids for just those nodes, kind for every node of one kind, limit/offset to page. inspect_document returns the same summary.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"childLimit": {
+"description": "Children shown per node (default all; a level that shows fewer reports childCount)",
+"minimum": 0,
+"type": "integer"
+},
+"depth": {
+"description": "Child levels of the layer tree to include (default all; 0 = top layers with counts)",
+"minimum": 0,
+"type": "integer"
+},
+"ids": {
+"description": "List just these nodes (any level) as `nodes` instead of the whole layer tree; an unknown id is an error",
+"items": {
+"minimum": 0,
+"type": "integer"
+},
+"maxItems": 10000,
+"type": "array"
+},
+"kind": {
+"description": "List every node of this panel label (Layer, Group, Path, Type, Image, ...; ignores case) as `nodes`, each with its ancestor `path`; searches the subtrees of `ids` when given",
+"type": "string"
+},
+"limit": {
+"description": "At most this many layers or nodes (the reply adds `total`)",
+"minimum": 0,
+"type": "integer"
+},
+"offset": {
+"description": "Layers or nodes skipped first (default 0)",
+"minimum": 0,
+"type": "integer"
+}
+},
+"type": "object"
+},
+"name": "doc_inspect",
+"title": "Inspect document"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Render a preview"
+},
+"description": "Render an artboard (default the first) as inline PNG without changing the document. max_side defaults to 1024, limited to 1..4096. Linked images and placed documents are drawn from their files, the artboard's background color behind its art, and the temporary layer of symbol or opacity mask editing is left out. The text block's `warnings`, when present, are a PNG export's: type that doesn't fit its frame or is in a missing font, a stroke outline drawn with its inner lobes, an image that couldn't be decoded, a Rasterize image made at the resolution of the drawing around it, or a linked file drawn from its preview.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"artboard": {
+"description": "0-based artboard (default 0)",
+"minimum": 0,
+"type": "integer"
+},
+"max_side": {
+"maximum": 4096,
+"minimum": 1,
+"type": "integer"
+},
+"traceViews": {
+"description": "Draw Image Trace objects in the view set with imageTrace.setView (outlines, the source image…), as the app's window does; by default they draw their tracing result, as exports do",
+"type": "boolean"
+}
+},
+"type": "object"
+},
+"name": "render_preview",
+"title": "Render a preview"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Inspect the interface"
+},
+"description": "Inspect the connected desktop interface; returns a tool error in headless mode. The same call as inspect_ui.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"type": "object"
+},
+"name": "ui_inspect",
+"title": "Inspect the interface"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Capture the interface"
+},
+"description": "Capture the connected desktop window as inline PNG; requires a running desktop app. The same call as screenshot with window:true. max_side scales the returned image down to at most that many pixels on its longer side (1..4096; default: the full capture). viewport picks the window: the main window (default), the Preferences window or a floating panel's window.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"max_side": {
+"description": "Window capture only: longest side of the returned image in pixels; a larger capture is scaled down to it (default: the full capture)",
+"maximum": 4096,
+"minimum": 1,
+"type": "integer"
+},
+"viewport": {
+"description": "Window capture only: the window to capture: \"main\" (default), \"preferences\" for the Preferences window, or the id of a panel in a floating window (\"swatches\"); a window that is not open is an error",
+"type": "string"
+}
+},
+"type": "object"
+},
+"name": "ui_screenshot",
+"title": "Capture the interface"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "List commands"
+},
+"description": "List VectorCraft commands (id, label, menu path, shortcut, parameter description, enabled state, and schema and inputSchema for a command with a parameter schema). Includes engine commands and desktop UI menu commands (ui: true; a UI-only id needs the open window). Every editing action is a command; run any of them with run_command (or invoke_menu for a menu path). Coordinates are points in document space, y down, origin at the first artboard's top-left. command_list lists the same commands as a bare array and takes enabled_only. Effect ids (effect.list) are not command ids.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"brief": {
+"description": "Leave out each command's params description and its schema and inputSchema (the bulk of the catalogue); run command_list with the id as filter to read them",
+"type": "boolean"
+},
+"enabledOnly": {
+"description": "Only commands that can run right now",
+"type": "boolean"
+},
+"filter": {
+"description": "Case-insensitive substring matched against id, label and menu path (e.g. \"align\", \"Object\")",
+"type": "string"
+},
+"menu": {
+"description": "Case-insensitive substring of the menu path, its levels joined with \" > \" (e.g. \"Object\", \"Object > Path\")",
+"type": "string"
+},
+"query": {
+"description": "Same as filter",
+"type": "string"
+}
+},
+"type": "object"
+},
+"name": "list_commands",
+"title": "List commands"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Run command"
+},
+"description": "Execute any VectorCraft command by id with JSON params (see list_commands for ids and params). Examples: {\"command\":\"object.group\"}, {\"command\":\"object.align\",\"params\":{\"horizontal\":\"left\"}}, {\"command\":\"file.new\",\"params\":{\"width\":800,\"height\":600}}. Returns the command's result (e.g. {id} for creation commands). command_run runs it the same way and takes the id as id.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"command": {
+"description": "Command id, e.g. shape.rectangle, object.group, paint.setFill",
+"type": "string"
+},
+"params": {
+"description": "Command parameters",
+"type": "object"
+}
+},
+"required": [
+"command"
+],
+"type": "object"
+},
+"name": "run_command",
+"title": "Run command"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Inspect document"
+},
+"description": "Summary of the active document: artboards, layer tree (ids, names, kinds, bounds, fill/stroke; `opacity` as a 0–1 fraction and `opacityPct` in the 0–100 % scale the drawing tools take), selection, undo history, current tool and default paint. On a large document pass depth: 0 for the layer skeleton (truncated levels report childCount), then locate objects with run_command document.find and read them with document.node. doc_inspect returns the same summary.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"childLimit": {
+"description": "Children shown per node (default all; a level that shows fewer reports childCount)",
+"minimum": 0,
+"type": "integer"
+},
+"depth": {
+"description": "Child levels of the layer tree to include (default all; 0 = top layers with counts)",
+"minimum": 0,
+"type": "integer"
+},
+"ids": {
+"description": "List just these nodes (any level) as `nodes` instead of the whole layer tree; an unknown id is an error",
+"items": {
+"minimum": 0,
+"type": "integer"
+},
+"maxItems": 10000,
+"type": "array"
+},
+"kind": {
+"description": "List every node of this panel label (Layer, Group, Path, Type, Image, ...; ignores case) as `nodes`, each with its ancestor `path`; searches the subtrees of `ids` when given",
+"type": "string"
+},
+"limit": {
+"description": "At most this many layers or nodes (the reply adds `total`)",
+"minimum": 0,
+"type": "integer"
+},
+"offset": {
+"description": "Layers or nodes skipped first (default 0)",
+"minimum": 0,
+"type": "integer"
+}
+},
+"type": "object"
+},
+"name": "inspect_document",
+"title": "Inspect document"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Inspect UI"
+},
+"description": "UI state of the running desktop app: tool and options, panels, dialogs, view (zoom/center), window, documents, perf. Desktop app only. The same call as ui_inspect.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"type": "object"
+},
+"name": "inspect_ui",
+"title": "Inspect UI"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Select tool"
+},
+"description": "Switch the active tool (as clicking it in the Tools panel). Ids: selection, directSelection, groupSelection, pen, rectangle, roundedRectangle, ellipse, polygon, star, lineSegment, …",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"tool": {
+"description": "Tool id",
+"type": "string"
+}
+},
+"required": [
+"tool"
+],
+"type": "object"
+},
+"name": "select_tool",
+"title": "Select tool"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Pointer gesture"
+},
+"description": "Drive the active tool with mouse events in document coordinates, exactly like the mouse would (e.g. a rectangle drag: down at (100,100), drag to (200,150), up at (200,150)). Optionally selects `tool` first.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"backquote": {
+"description": "Default backquote held state for events: Selection and transform tool drags transform only pattern paint; Rectangle, Rounded Rectangle, Ellipse, Polygon, Star and Line Segment drags leave copies of the shape being drawn",
+"type": "boolean"
+},
+"events": {
+"items": {
+"additionalProperties": false,
+"properties": {
+"backquote": {
+"description": "Backquote held for this event: Selection and transform tool drags transform only pattern paint; Rectangle, Rounded Rectangle, Ellipse, Polygon, Star and Line Segment drags leave copies of the shape being drawn",
+"type": "boolean"
+},
+"holdMs": {
+"description": "Milliseconds the pointer then holds still, button down (0..60000): Twirl, Pucker and Bloat keep applying",
+"type": "number"
+},
+"kind": {
+"enum": [
+"down",
+"drag",
+"up",
+"move",
+"doubleclick",
+"tripleclick"
+],
+"type": "string"
+},
+"mods": {
+"additionalProperties": false,
+"description": "Modifier keys held (cmd = Command on macOS / Ctrl elsewhere; alt = Option)",
+"properties": {
+"alt": {
+"type": "boolean"
+},
+"cmd": {
+"type": "boolean"
+},
+"ctrl": {
+"type": "boolean"
+},
+"shift": {
+"type": "boolean"
+}
+},
+"type": "object"
+},
+"pressure": {
+"description": "Pen pressure 0..1 (default 1): the Liquify tools' intensity with Use Pressure Pen on, and the pressure the Paintbrush records",
+"type": "number"
+},
+"rotation": {
+"description": "Pen barrel rotation in degrees clockwise: the rotation the Paintbrush records for Rotation brushes",
+"type": "number"
+},
+"tiltX": {
+"description": "Pen tilt in degrees −90..90, positive leaning right (document axes); with tiltY, the tilt the Paintbrush records for Tilt and Bearing brushes. One without the other is 0",
+"type": "number"
+},
+"tiltY": {
+"description": "Pen tilt in degrees −90..90, positive leaning down the page",
+"type": "number"
+},
+"wheel": {
+"description": "Airbrush pen finger wheel 0..1 (clamped): the wheel the Paintbrush records for Stylus Wheel brushes",
+"type": "number"
+},
+"x": {
+"description": "Document x (pt)",
+"type": "number"
+},
+"y": {
+"description": "Document y (pt)",
+"type": "number"
+}
+},
+"required": [
+"kind",
+"x",
+"y"
+],
+"type": "object"
+},
+"minItems": 1,
+"type": "array"
+},
+"mods": {
+"additionalProperties": false,
+"description": "Modifier keys held (cmd = Command on macOS / Ctrl elsewhere; alt = Option)",
+"properties": {
+"alt": {
+"type": "boolean"
+},
+"cmd": {
+"type": "boolean"
+},
+"ctrl": {
+"type": "boolean"
+},
+"shift": {
+"type": "boolean"
+}
+},
+"type": "object"
+},
+"tool": {
+"description": "Optional tool to select before the gesture",
+"type": "string"
+}
+},
+"required": [
+"events"
+],
+"type": "object"
+},
+"name": "pointer_gesture",
+"title": "Pointer gesture"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Draw path"
+},
+"description": "Create a path from points ([[x,y],…] or [{x,y,in?:[x,y],out?:[x,y]},…] with Bézier handles) or SVG path data `d`, then apply optional paint, stroke dash/cap/join, opacity, name and live effects. Omitted paint fields inherit the current new-art appearance (initially white fill and 1 pt black stroke). For a filled path without an outline, pass an explicit fill and stroke:\"none\". Returns the new object id.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"cap": {
+"description": "Stroke cap",
+"enum": [
+"butt",
+"round",
+"square",
+"projecting"
+],
+"type": "string"
+},
+"closed": {
+"description": "Close the path (points only)",
+"type": "boolean"
+},
+"d": {
+"description": "SVG path data (alternative to points), e.g. \"M0 0 L100 0 L50 80 Z\"",
+"type": "string"
+},
+"dash": {
+"anyOf": [
+{
+"items": {
+"type": "number"
+},
+"type": "array"
+},
+{
+"type": "null"
+}
+],
+"description": "Dash and gap lengths in pt ([d, g, …]), or null for a solid stroke (stroke.set `dash`)"
+},
+"effects": {
+"description": "Live effects applied in order, as apply_effect: [{effect: id (effect.list), params?: {…}}]",
+"items": {
+"additionalProperties": false,
+"properties": {
+"effect": {
+"description": "Effect id, e.g. \"blur.gaussian\"",
+"type": "string"
+},
+"params": {
+"type": "object"
+}
+},
+"required": [
+"effect"
+],
+"type": "object"
+},
+"type": "array"
+},
+"fill": {
+"anyOf": [
+{
+"type": "string"
+},
+{
+"items": {
+"type": "number"
+},
+"type": "array"
+},
+{
+"type": "object"
+}
+],
+"description": "Fill: \"#rrggbb\", \"none\", [r,g,b] (0..1), {\"c\",\"m\",\"y\",\"k\"}, {\"gray\"}, or a full paint.setFill params object ({\"gradient\":…} / {\"swatch\":name})"
+},
+"join": {
+"description": "Stroke corner join",
+"enum": [
+"miter",
+"round",
+"bevel"
+],
+"type": "string"
+},
+"name": {
+"description": "Name in the Layers panel",
+"type": "string"
+},
+"opacity": {
+"description": "Opacity in % (object.setProps `opacity`); doc_inspect reads it back as `opacityPct` (its `opacity` is a 0–1 fraction)",
+"maximum": 100,
+"minimum": 0,
+"type": "number"
+},
+"points": {
+"description": "Anchors: [x,y] pairs or {x, y, in?, out?, smooth?} objects",
+"items": {
+"anyOf": [
+{
+"items": {
+"type": "number"
+},
+"minItems": 2,
+"type": "array"
+},
+{
+"type": "object"
+}
+]
+},
+"type": "array"
+},
+"stroke": {
+"anyOf": [
+{
+"type": "string"
+},
+{
+"items": {
+"type": "number"
+},
+"type": "array"
+},
+{
+"type": "object"
+}
+],
+"description": "Stroke: \"#rrggbb\", \"none\", [r,g,b] (0..1), {\"c\",\"m\",\"y\",\"k\"}, {\"gray\"}, or a full paint.setFill params object ({\"gradient\":…} / {\"swatch\":name})"
+},
+"strokeWidth": {
+"description": "Stroke weight in pt",
+"type": "number"
+}
+},
+"type": "object"
+},
+"name": "draw_path",
+"title": "Draw path"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Draw shape"
+},
+"description": "Create a live shape and apply optional paint. rectangle/ellipse: x, y, width, height (rectangle: radius = corner radius; ellipse: anchors, default 4, where any other count from 2 to 1000 draws a plain path unless live is true or, with live left out, the keepEllipseAnchorsLive preference is on). polygon: cx, cy, radius, sides. star: cx, cy, radius1, radius2, points. line: x1, y1, x2, y2. Omitted paint fields inherit the current new-art appearance (initially white fill and 1 pt black stroke); lines start with no fill and a visible stroke. For a filled shape without an outline, pass an explicit fill and stroke:\"none\". Stroke dash/cap/join, opacity, name and live effects apply to the new shape as in draw_path. Returns the new object id.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"anchors": {
+"description": "Ellipse anchors, spaced evenly by angle (default 4)",
+"maximum": 1000,
+"minimum": 2,
+"type": "integer"
+},
+"cap": {
+"description": "Stroke cap",
+"enum": [
+"butt",
+"round",
+"square",
+"projecting"
+],
+"type": "string"
+},
+"cx": {
+"description": "Centre x (polygon/star)",
+"type": "number"
+},
+"cy": {
+"description": "Centre y (polygon/star)",
+"type": "number"
+},
+"dash": {
+"anyOf": [
+{
+"items": {
+"type": "number"
+},
+"type": "array"
+},
+{
+"type": "null"
+}
+],
+"description": "Dash and gap lengths in pt ([d, g, …]), or null for a solid stroke (stroke.set `dash`)"
+},
+"effects": {
+"description": "Live effects applied in order, as apply_effect: [{effect: id (effect.list), params?: {…}}]",
+"items": {
+"additionalProperties": false,
+"properties": {
+"effect": {
+"description": "Effect id, e.g. \"blur.gaussian\"",
+"type": "string"
+},
+"params": {
+"type": "object"
+}
+},
+"required": [
+"effect"
+],
+"type": "object"
+},
+"type": "array"
+},
+"fill": {
+"anyOf": [
+{
+"type": "string"
+},
+{
+"items": {
+"type": "number"
+},
+"type": "array"
+},
+{
+"type": "object"
+}
+],
+"description": "Fill: \"#rrggbb\", \"none\", [r,g,b] (0..1), {\"c\",\"m\",\"y\",\"k\"}, {\"gray\"}, or a full paint.setFill params object ({\"gradient\":…} / {\"swatch\":name})"
+},
+"height": {
+"description": "Height (rectangle/ellipse)",
+"type": "number"
+},
+"join": {
+"description": "Stroke corner join",
+"enum": [
+"miter",
+"round",
+"bevel"
+],
+"type": "string"
+},
+"live": {
+"description": "Ellipse: true draws a live ellipse, false a plain path (default: true with 4 anchors, else the keepEllipseAnchorsLive preference, off by default)",
+"type": "boolean"
+},
+"name": {
+"description": "Name in the Layers panel",
+"type": "string"
+},
+"opacity": {
+"description": "Opacity in % (object.setProps `opacity`); doc_inspect reads it back as `opacityPct` (its `opacity` is a 0–1 fraction)",
+"maximum": 100,
+"minimum": 0,
+"type": "number"
+},
+"points": {
+"description": "Star points (default 5)",
+"minimum": 3,
+"type": "integer"
+},
+"radius": {
+"description": "Corner radius (rectangle) or radius (polygon)",
+"type": "number"
+},
+"radius1": {
+"description": "Star outer radius",
+"type": "number"
+},
+"radius2": {
+"description": "Star inner radius",
+"type": "number"
+},
+"rotation": {
+"description": "Rotation in degrees clockwise about the centre (rectangle/ellipse: 0 upright; polygon/star: 0 a corner or point straight up)",
+"type": "number"
+},
+"shape": {
+"enum": [
+"rectangle",
+"ellipse",
+"polygon",
+"star",
+"line"
+],
+"type": "string"
+},
+"sides": {
+"description": "Polygon sides (default 6)",
+"minimum": 3,
+"type": "integer"
+},
+"stroke": {
+"anyOf": [
+{
+"type": "string"
+},
+{
+"items": {
+"type": "number"
+},
+"type": "array"
+},
+{
+"type": "object"
+}
+],
+"description": "Stroke: \"#rrggbb\", \"none\", [r,g,b] (0..1), {\"c\",\"m\",\"y\",\"k\"}, {\"gray\"}, or a full paint.setFill params object ({\"gradient\":…} / {\"swatch\":name})"
+},
+"strokeWidth": {
+"description": "Stroke weight in pt",
+"type": "number"
+},
+"width": {
+"description": "Width (rectangle/ellipse)",
+"type": "number"
+},
+"x": {
+"description": "Left (rectangle/ellipse)",
+"type": "number"
+},
+"x1": {
+"description": "Line start x",
+"type": "number"
+},
+"x2": {
+"description": "Line end x",
+"type": "number"
+},
+"y": {
+"description": "Top (rectangle/ellipse)",
+"type": "number"
+},
+"y1": {
+"description": "Line start y",
+"type": "number"
+},
+"y2": {
+"description": "Line end y",
+"type": "number"
+}
+},
+"required": [
+"shape"
+],
+"type": "object"
+},
+"name": "draw_shape",
+"title": "Draw shape"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Set paint"
+},
+"description": "Set fill, stroke and/or stroke weight on the selection (or `ids`) and as the default for new art. Returns {applied, objects}: `objects` counts the objects painted, as paint.setFill, paint.setStroke and stroke.set report them (the largest of their counts); when it is 0, a `note` says that only the default for new art changed, and when only some of those commands painted no object, `unpainted` lists them with a `note`.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"fill": {
+"anyOf": [
+{
+"type": "string"
+},
+{
+"items": {
+"type": "number"
+},
+"type": "array"
+},
+{
+"type": "object"
+}
+],
+"description": "Fill: \"#rrggbb\", \"none\", [r,g,b] (0..1), {\"c\",\"m\",\"y\",\"k\"}, {\"gray\"}, or a full paint.setFill params object ({\"gradient\":…} / {\"swatch\":name})"
+},
+"ids": {
+"description": "Object ids (default: the selection)",
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"stroke": {
+"anyOf": [
+{
+"type": "string"
+},
+{
+"items": {
+"type": "number"
+},
+"type": "array"
+},
+{
+"type": "object"
+}
+],
+"description": "Stroke: \"#rrggbb\", \"none\", [r,g,b] (0..1), {\"c\",\"m\",\"y\",\"k\"}, {\"gray\"}, or a full paint.setFill params object ({\"gradient\":…} / {\"swatch\":name})"
+},
+"strokeWidth": {
+"description": "Stroke weight in pt",
+"type": "number"
+}
+},
+"type": "object"
+},
+"name": "set_paint",
+"title": "Set paint"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Press key"
+},
+"description": "Send a key press with modifiers, e.g. {key:\"Z\", mods:{cmd:true}} (undo), {key:\"Escape\"}, {key:\"Enter\"}. In the desktop app it goes through the real keyboard path; headless, it runs the command or tool bound to that shortcut.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"key": {
+"description": "Key name: A–Z, 0–9, Enter, Escape, Delete, Backspace, Tab, Space, Left/Right/Up/Down, [ ]…",
+"type": "string"
+},
+"mods": {
+"additionalProperties": false,
+"description": "Modifier keys held (cmd = Command on macOS / Ctrl elsewhere; alt = Option)",
+"properties": {
+"alt": {
+"type": "boolean"
+},
+"cmd": {
+"type": "boolean"
+},
+"ctrl": {
+"type": "boolean"
+},
+"shift": {
+"type": "boolean"
+}
+},
+"type": "object"
+}
+},
+"required": [
+"key"
+],
+"type": "object"
+},
+"name": "press_key",
+"title": "Press key"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Type text"
+},
+"description": "Type text into the focused widget (text tool, dialog field). Desktop app only.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"text": {
+"description": "Text to type",
+"type": "string"
+}
+},
+"required": [
+"text"
+],
+"type": "object"
+},
+"name": "type_text",
+"title": "Type text"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Answer dialog"
+},
+"description": "Set fields of the desktop app's open dialog in order, then confirm (OK) or cancel it, as the control protocol's ui.dialog.set, ui.dialog.confirm and ui.dialog.cancel do. The app stores all the fields or none and answers that same dialog in the same request (ui.dialog.set with action). An app older than 0.24.0 ignores that action, so a separate confirm or cancel follows and answers whichever dialog is open when it arrives. When the app refuses the ui.dialog.set, for example because no dialog is open, the call is an error and the dialog is not confirmed or canceled. inspect_ui shows the open dialog and its fields (ui.dialog). After invoke_menu app.quit, file.close or file.closeAll replies {\"pending\":\"saveChanges\"}: {action:\"confirm\"} saves, {set:[{field:\"choice\",value:\"dontSave\"}],action:\"confirm\"} closes without saving, and {action:\"cancel\"} cancels the close or quit. choice takes save, dontSave or cancel; while more modified documents wait to be asked about, adding {field:\"applyToAll\",value:true} to set gives the same answer for each of them. Returns {dialog, result}: the dialog after the fields were set, and the reply to confirm or cancel. When OK in Swatch Conflict moves to the next conflict, result is null and the dialog stays open, so use inspect_ui to see whether another answer is needed and check the paste separately (for example, with inspect_document). Desktop app only.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"action": {
+"description": "Then confirm (OK) or cancel the dialog the fields were set in. Until the next pass closes a dialog whose OK the app accepted, it is unreachable: \"top\" names the dialog under it; with no other dialog open, \"top\" goes to Preferences when it is open, otherwise to an open Simplify or Smooth strip. Confirming or canceling a dialog it was opened from, directly or through other dialogs, is refused without setting any fields. A dialog under it that it was not opened from can still be confirmed or canceled.",
+"enum": [
+"confirm",
+"cancel"
+],
+"type": "string"
+},
+"set": {
+"description": "Fields to set, in order (one ui.dialog.set that sets all of them or none)",
+"items": {
+"additionalProperties": false,
+"properties": {
+"field": {
+"description": "Dialog field",
+"type": "string"
+},
+"value": {
+"description": "The field's new value (any JSON; default null)"
+}
+},
+"required": [
+"field"
+],
+"type": "object"
+},
+"maxItems": 256,
+"type": "array"
+}
+},
+"type": "object"
+},
+"name": "answer_dialog",
+"title": "Answer dialog"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Invoke menu"
+},
+"description": "Invoke a menu item by its command id (same ids as list_commands, including UI-only commands like view.zoomIn or window.* in the desktop app).",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"command": {
+"description": "Menu command id",
+"type": "string"
+},
+"params": {
+"type": "object"
+}
+},
+"required": [
+"command"
+],
+"type": "object"
+},
+"name": "invoke_menu",
+"title": "Invoke menu"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Open panel"
+},
+"description": "Open a panel in the desktop app's dock by id (layers, swatches, stroke, align, pathfinder, transform, …; case-insensitive, display labels like \"Layers\" work too). Desktop app only.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"panel": {
+"description": "Panel id or display label",
+"type": "string"
+}
+},
+"required": [
+"panel"
+],
+"type": "object"
+},
+"name": "open_panel",
+"title": "Open panel"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Screenshot"
+},
+"description": "Render the active artboard to PNG and return it as an image (optionally also saving it to `path`), with linked images and placed documents drawn from their files, the artboard's background color behind its art, and the temporary layer of symbol or opacity mask editing left out; the text block's `warnings`, when present, are a PNG export's: type that doesn't fit its frame or is in a missing font, a stroke outline drawn with its inner lobes, an image that couldn't be decoded, a Rasterize image made at the resolution of the drawing around it, or a linked file drawn from its preview. With window:true (desktop app only) captures the whole app window instead, as ui_screenshot does; max_side then scales the returned image down (a file written to `path` keeps the full capture), and viewport picks the Preferences window or a floating panel's window in place of the main window.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"artboard": {
+"description": "Artboard index (default 0)",
+"minimum": 0,
+"type": "integer"
+},
+"max_side": {
+"description": "Window capture only: longest side of the returned image in pixels; a larger capture is scaled down to it (default: the full capture)",
+"maximum": 4096,
+"minimum": 1,
+"type": "integer"
+},
+"path": {
+"description": "Also write the PNG here",
+"type": "string"
+},
+"scale": {
+"description": "Pixels per point (default 1)",
+"type": "number"
+},
+"traceViews": {
+"description": "Draw Image Trace objects in the view set with imageTrace.setView (outlines, the source image…), as the app's window does; by default they draw their tracing result, as exports do",
+"type": "boolean"
+},
+"viewport": {
+"description": "Window capture only: the window to capture: \"main\" (default), \"preferences\" for the Preferences window, or the id of a panel in a floating window (\"swatches\"); a window that is not open is an error",
+"type": "string"
+},
+"window": {
+"description": "Capture the app window (desktop app only)",
+"type": "boolean"
+}
+},
+"type": "object"
+},
+"name": "screenshot",
+"title": "Screenshot"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Open file"
+},
+"description": "Open a file as a new, active document: .vectorcraft, .drawcraft, .svg, .svgz, .pdf, .ai, .ait, .png, .pns, .jpg, .jpeg, .jpe, .jfif, .jfi, .jif, .gif, .webp, .tif, .tiff, .bmp, .dib, .rle, .tga, .vda, .icb, .vst, .pcx, .pxr, .jpf, .jpx, .jp2, .j2k, .j2c, .jpc, .heic, .heif, .avif, .psd, .pdd, .psb, .jxl, .vctemplate, .dxf, .emf, .wmf, .pct, .pic, .pict, .cgm, .plt, .hpgl, .hgl, .hpg, .eps, .epsf, .ps, .af, .afdesign, .afpub, .cdr, .cdt, .cmx, .pcraft, .fh, .fh3, .fh4, .fh5, .fh7, .fh8, .fh9, .fh10, .fh11, .ft8, .ft9, .ft10, .ft11, .dwg, .dws, .dwt (see run_command document.formats). When an open document was opened from or saved to this file, it comes to the front with its unsaved edits instead (`activated: true`) and the file is not read again, unless `importer` is given; run_command document.open reads it again as a new document. In the desktop app the reply is null while a dialog, a question or a drag holds the active document, and the open document comes to the front once that ends. A file Save does not write back to (a PNG or DXF, a .ai without its VectorCraft document) always opens as a new document. Templates (.ait, native templates) open as a new untitled document. A text, RTF or Word file (.txt, .rtf, .docx, .doc) opens as a new letter-size document of its text as area type. A file with one of those extensions that starts with a PDF header or an Affinity signature opens as that format instead. The reply's `warnings` say what didn't come in as it was (an EPS shown as its preview image says why its PostScript couldn't be read). A file of an extension no built-in format reads opens with the installed importer plug-in that lists it; `importer` names the importer to use (File › Open With), also for an extension a built-in format reads, and `params` gives that importer's parameters.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"importer": {
+"description": "An importer plug-in's format id, plugin.<id> (see run_command document.formats), which must list the file's extension (default: the built-in format that reads the file, else the first importer by id that lists its extension)",
+"type": "string"
+},
+"params": {
+"description": "The importer plug-in's parameters (see run_command plugin.list; default: the defaults its manifest declares)",
+"type": "object"
+},
+"path": {
+"description": "File path",
+"type": "string"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+},
+"name": "open_file",
+"title": "Open file"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Save file"
+},
+"description": "Save the active document with the engine's document.save: by default to its own file in its own format (native .vectorcraft unless it was opened from or saved as SVG, PDF or a restorable .ai), or, for a document library.editGraphic or library.editText opened, to its library while it has no file of its own, the library holds the item, and no path or option is given; the reply is then {library, kind: \"graphic\" or \"text\", item, name, warnings}. With `path`, the extension picks the format: .vectorcraft, .vctemplate, .pdf, .svg, .svgz, .ai, .eps. Other formats are exports (see export). A native file is gzipped when `compress` is true (default: the useCompression preference, Preferences > File Handling > Use Compression); `version` writes it for an older VectorCraft, `preview` embeds a PNG of the first artboard, and `precision` rounds path anchors and handles to that many decimal places for that save only. `options` carries the format's save options (see run_command document.formats); giving `compress`, `version`, `preview` or `precision` both at the top level and in `options` with different values is an error. For a file, the reply's `format` says what was written and `warnings` what that format loses and each option given that the format doesn't read (such as `compress` for .svg). In the running app the call returns once the file is written, or with the error, even with Background Save on. When the save asks first (before replacing a file that opened with losses, or with a file dialog for an untitled document without `path`), the reply is `pending` or \"cancelled\" as before.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"compress": {
+"description": "Native files: gzip the file (default: the useCompression preference)",
+"type": "boolean"
+},
+"options": {
+"description": "The format's save options, passed through (see run_command document.formats); default: as last saved",
+"type": "object"
+},
+"path": {
+"description": "Destination; its extension picks the format (default: the document's own file, or its library when library.editGraphic or library.editText opened it, it has no file of its own, the library holds the item and no option is given)",
+"type": "string"
+},
+"precision": {
+"description": "Native files: round path anchors and handles to this many decimal places, a smaller file; colors, transforms and type stay exact (default: exact)",
+"maximum": 9,
+"minimum": 0,
+"type": "integer"
+},
+"preview": {
+"description": "Native files: embed a PNG of the first artboard, at most 1024 px (default: as last saved, else true; false leaves it out)",
+"type": "boolean"
+},
+"version": {
+"description": "Native files: the format version to write (default: in a save in the document's current format that gives no option the format reads, the version of the document's last save since it was opened or created, when its canvas still goes with it; otherwise 6 for a document on an infinite canvas and 5 for one on a standard canvas; 1 and 2 are never compressed)",
+"maximum": 6,
+"minimum": 1,
+"type": "integer"
+}
+},
+"type": "object"
+},
+"name": "save_file",
+"title": "Save file"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Export"
+},
+"description": "Export the active document with the engine's document.export (the same bytes in the app and headless), in any format of the `format` enum: vectors (svg/svgz with the artboard as viewBox, eps, dxf, dwg (the DXF drawing as a DWG file, versions 2000 to 2018), emf, wmf, hpgl pen moves for plotters and cutters, cmx exchange files of fills and strokes, pict QuickDraw pictures as .pct), pdf and ai (one page per artboard: all, or `artboard` / `range`; ai is the PDF-compatible .ai file that Save writes, which carries the document when every artboard is written in order), rasters (one rendered artboard: png, jpg, webp, gif, png8 as an indexed .png, tiff, bmp, tga, psd with its layers), txt (the stories, back to front), vectorcraft or template (a native copy or template; the document keeps its path). run_command document.formats lists each format's options. For SVG/SVGZ, top-level `outlineText: true` writes text as paths; DXF and DWG take it too (its type is outlined anyway unless `preserve: editability`). PDF instead uses `options.advanced.outlineText: true`, default false (live text). `selection: true` exports only the selected objects, cropped to their bounds. Template layers are left out; live effects are kept (geometry baked, SVG filters for shadows/glows/blur). Without `path` the bytes come back as dataBase64.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"artboard": {
+"description": "0-based artboard (default: the first; PDF and .ai default: all)",
+"minimum": 0,
+"type": "integer"
+},
+"format": {
+"description": "Default: from the path's extension",
+"enum": [
+"vectorcraft",
+"svg",
+"svgz",
+"pdf",
+"ai",
+"png",
+"jpg",
+"gif",
+"webp",
+"tiff",
+"bmp",
+"template",
+"png8",
+"txt",
+"dxf",
+"eps",
+"emf",
+"wmf",
+"hpgl",
+"tga",
+"psd",
+"cmx",
+"pict",
+"dwg"
+],
+"type": "string"
+},
+"options": {
+"description": "More format options, passed through (see run_command document.formats), e.g. {\"quality\": 80} for jpg or {\"advanced\": {\"outlineText\": true}} for PDF text as outlines (default false: live text)",
+"type": "object"
+},
+"outlineText": {
+"description": "SVG/SVGZ: true writes text as outlines (viewable without the fonts). DXF and DWG take it too (type outlined anyway unless preserve: editability). PDF uses options.advanced.outlineText instead (default false: live text)",
+"type": "boolean"
+},
+"path": {
+"description": "Destination file (omit to get dataBase64)",
+"type": "string"
+},
+"range": {
+"description": "1-based artboards such as \"1-3, 5\" (PDF and .ai: one page each; SVG and SVGZ: one file each; EPS: one file each, after a central file of the whole document when there are two or more and art shows; rasters, DXF, DWG, EMF, WMF and HP-GL: one, or one file each with options.useArtboards: true; CMX: one, or one page each in one file with options.useArtboards: true)",
+"type": "string"
+},
+"scale": {
+"description": "Raster pixels per point (without scale or options.ppi, uses the document's raster effects resolution; options.ppi wins)",
+"type": "number"
+},
+"selection": {
+"description": "Export only the selection, cropped to it",
+"type": "boolean"
+}
+},
+"type": "object"
+},
+"name": "export",
+"title": "Export"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Add text"
+},
+"description": "Create point type at (x, y) (the first baseline), area type when width/height are given (`fit` autoHeight grows the frame to the text, shrinkText scales the text down to fit), or type in/on an existing path (`path` id + `mode` area|onPath; `pathEffect` rainbow|skew|3dRibbon|stairStep|gravity). Returns the text object id, with `overflow: true` when the text doesn't fit its frame or path (the lines past it aren't drawn: enlarge the frame, shrink the text or give `fit`).",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"color": {
+"anyOf": [
+{
+"type": "string"
+},
+{
+"items": {
+"type": "number"
+},
+"type": "array"
+},
+{
+"type": "object"
+}
+],
+"description": "Text colour (#rrggbb): \"#rrggbb\", \"none\", [r,g,b] (0..1), {\"c\",\"m\",\"y\",\"k\"}, {\"gray\"}, or a full paint.setFill params object ({\"gradient\":…} / {\"swatch\":name})"
+},
+"fit": {
+"description": "Area type: keep the frame (none), fit its height to the text (autoHeight) or scale overflowing text down (shrinkText)",
+"enum": [
+"none",
+"autoHeight",
+"shrinkText"
+],
+"type": "string"
+},
+"fitMinPercent": {
+"description": "shrinkText: the smallest scale in percent, 10 to 100 (default 50)",
+"type": "number"
+},
+"font": {
+"description": "Font family",
+"type": "string"
+},
+"height": {
+"description": "Area type frame height",
+"type": "number"
+},
+"justify": {
+"description": "Paragraph alignment (default auto: the start of the text's direction). Point type lines up on x: center centres each line on it, right ends it there",
+"enum": [
+"auto",
+"left",
+"center",
+"right",
+"justifyAll"
+],
+"type": "string"
+},
+"mode": {
+"enum": [
+"area",
+"onPath"
+],
+"type": "string"
+},
+"path": {
+"description": "Existing path id to flow the text in (area) or along (onPath)",
+"type": "integer"
+},
+"pathEffect": {
+"enum": [
+"rainbow",
+"skew",
+"3dRibbon",
+"stairStep",
+"gravity"
+],
+"type": "string"
+},
+"size": {
+"description": "Font size in pt",
+"type": "number"
+},
+"text": {
+"type": "string"
+},
+"vertical": {
+"description": "Vertical writing for point, area or path type (default false, horizontal), as text.create / text.createInPath",
+"type": "boolean"
+},
+"width": {
+"description": "Area type frame width",
+"type": "number"
+},
+"x": {
+"description": "Baseline origin x (area type: left; point type: where the line starts, or its centre or end with justify center/right)",
+"type": "number"
+},
+"y": {
+"description": "First baseline y (area type: top)",
+"type": "number"
+}
+},
+"required": [
+"text"
+],
+"type": "object"
+},
+"name": "add_text",
+"title": "Add text"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Apply live effect"
+},
+"description": "Append a live effect (Effect menu) to the selection or `ids`. Omit `effect` to get the catalogue (ids, parameters, defaults). Examples: stylize.dropShadow {x, y, blur, opacity}, distort.roughen, warp.arc {bend}, path.offsetPath {offset}, pathfinder.add (on groups), blur.gaussian {radius}.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"effect": {
+"description": "Effect id (see the catalogue)",
+"type": "string"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"params": {
+"description": "Effect parameters; missing keys take the dialog defaults",
+"type": "object"
+}
+},
+"type": "object"
+},
+"name": "apply_effect",
+"title": "Apply live effect"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Pathfinder"
+},
+"description": "Combine the selected (or `ids`) objects destructively, back to front: unite, minusFront, intersect, exclude, divide, trim, merge, crop, outline, minusBack. For a non-destructive version apply the pathfinder.* effect to a group.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"operation": {
+"enum": [
+"unite",
+"minusFront",
+"intersect",
+"exclude",
+"divide",
+"trim",
+"merge",
+"crop",
+"outline",
+"minusBack"
+],
+"type": "string"
+}
+},
+"required": [
+"operation"
+],
+"type": "object"
+},
+"name": "pathfinder",
+"title": "Pathfinder"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Transform"
+},
+"description": "Move, rotate, scale, reflect or shear the selection (or `ids`); several may be combined and run in that order. Angles in degrees (counter-clockwise), scale in %. Scale and reflect act along the selection's bounding box, turned with rotated objects until Reset Bounding Box. `origin` [x,y] defaults to the selection center. Returns `applied`, the steps run in order. With `copy: true`, duplicates the selection once and also returns `ids` for the copied objects (not ruler guide IDs; selected ruler guides may be copied too when `ids` is omitted). With `copy: true` and no transform steps, copies in place and returns an empty `applied` list. A scale, reflect or shear its command refuses, or an argument of the wrong type, returns that error before any step runs, and nothing changes.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"copy": {
+"anyOf": [
+{
+"type": "boolean"
+},
+{
+"type": "null"
+}
+]
+},
+"dx": {
+"anyOf": [
+{
+"type": "number"
+},
+{
+"type": "null"
+}
+],
+"description": "Move right (null: 0)"
+},
+"dy": {
+"anyOf": [
+{
+"type": "number"
+},
+{
+"type": "null"
+}
+],
+"description": "Move down (null: 0)"
+},
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"origin": {
+"anyOf": [
+{
+"items": {
+"type": "number"
+},
+"maxItems": 2,
+"minItems": 2,
+"type": "array"
+},
+{
+"type": "null"
+}
+]
+},
+"reflect": {
+"anyOf": [
+{
+"enum": [
+"vertical",
+"horizontal"
+],
+"type": "string"
+},
+{
+"type": "null"
+}
+]
+},
+"rotate": {
+"anyOf": [
+{
+"type": "number"
+},
+{
+"type": "null"
+}
+],
+"description": "Rotation in degrees counter-clockwise"
+},
+"scale": {
+"anyOf": [
+{
+"type": "number"
+},
+{
+"type": "null"
+}
+],
+"description": "Uniform scale in %"
+},
+"scaleX": {
+"anyOf": [
+{
+"type": "number"
+},
+{
+"type": "null"
+}
+],
+"description": "Horizontal scale in %"
+},
+"scaleY": {
+"anyOf": [
+{
+"type": "number"
+},
+{
+"type": "null"
+}
+],
+"description": "Vertical scale in %"
+},
+"shear": {
+"anyOf": [
+{
+"type": "number"
+},
+{
+"type": "null"
+}
+],
+"description": "Shear angle in degrees (horizontal axis: positive moves the top to the right, turning the vertical edges clockwise)"
+}
+},
+"type": "object"
+},
+"name": "transform",
+"title": "Transform"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Create graph"
+},
+"description": "Create a graph (graph tools) in the plot rectangle. Data as `csv` (first row: empty cell then series names; then one row per category: label, values…) or `series`/`categories`/`rows`. An empty CSV cell or a null in `rows` is a blank value (no column; lines break around it); a number in straight quotes is a label. Edit later with run_command graph.setData / graph.setType.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"categories": {
+"items": {
+"type": "string"
+},
+"type": "array"
+},
+"csv": {
+"type": "string"
+},
+"height": {
+"description": "Plot height",
+"type": "number"
+},
+"rows": {
+"items": {
+"items": {
+"type": [
+"number",
+"null"
+]
+},
+"type": "array"
+},
+"type": "array"
+},
+"series": {
+"items": {
+"type": "string"
+},
+"type": "array"
+},
+"type": {
+"enum": [
+"column",
+"stackedColumn",
+"bar",
+"stackedBar",
+"line",
+"area",
+"scatter",
+"pie",
+"radar"
+],
+"type": "string"
+},
+"width": {
+"description": "Plot width",
+"type": "number"
+},
+"x": {
+"description": "Plot left",
+"type": "number"
+},
+"y": {
+"description": "Plot top",
+"type": "number"
+}
+},
+"required": [
+"x",
+"y",
+"width",
+"height"
+],
+"type": "object"
+},
+"name": "create_graph",
+"title": "Create graph"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Text wrap"
+},
+"description": "Make the selected (or `ids`) objects wrap objects: area type below them in the same layer flows around them (offset in pt, invert = flow inside). A type object in `ids` below another of them is the text to wrap, not a wrap object. A `warning` says when no area type lies below them or the objects have no area for text to wrap around. `release: true` removes the wrap. An offset outside -1000 to 1000 or not a number, or an invert or release that is not true or false, is an error and changes nothing.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"ids": {
+"items": {
+"type": "integer"
+},
+"type": "array"
+},
+"invert": {
+"type": "boolean"
+},
+"offset": {
+"description": "Gap between text and object in pt, -1000 to 1000 (default 6 pt); a negative gap lets text that far into the object",
+"type": "number"
+},
+"release": {
+"type": "boolean"
+}
+},
+"type": "object"
+},
+"name": "text_wrap",
+"title": "Text wrap"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Undo"
+},
+"description": "Undo the last change (Edit → Undo). redo reapplies it.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"type": "object"
+},
+"name": "undo",
+"title": "Undo"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Redo"
+},
+"description": "Redo the last undone change (Edit → Redo): the change the last undo took back.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"type": "object"
+},
+"name": "redo",
+"title": "Redo"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Agent folders"
+},
+"description": "Where this app opens and saves files for agents. Put files the app should open in read_folder (or a folder below it) and find what it saves in write_folder. Both are usually the app's agent folder in Documents/ArtCraft/Agents; the person may have set others. null means the app has no such folder now.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"type": "object"
+},
+"name": "agent_folders",
+"title": "Agent folders"
+}
+]
