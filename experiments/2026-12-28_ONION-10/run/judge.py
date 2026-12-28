@@ -4,6 +4,7 @@
 Вопросы — ask/КЛОН.json: разговоры (сеансы просьб к режиму для агентов) и файлы (команды и то, что они создали). Третий судья — собственные проверки программы из архива nextest.
 Каждый прогон начинается с пустой домашней папки по одному и тому же пути; программа лежит по одному и тому же пути; настенные часы у всех стоят на одной минуте."""
 import json, os, re, shutil, subprocess, sys, time
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from talk import Talk
 import unpack as U
@@ -66,13 +67,17 @@ def ask(name, file):
     for it in plan.get("файлы", []): make(it, f"{name}-cli", file, found)
     return found
 
+def broken(text):
+    """Сломавшаяся проверка → что она сказала, по тому же junit."""
+    said = {f"{s.get('name')} {c.get('name')}": " ".join(f"{x.get('message') or ''} {x.text or ''}" for x in c if x.tag in ("failure", "error")) for s in ET.fromstring(text).iter("testsuite") for c in s.iter("testcase")}; return {k: plain(v.strip())[:1200] for k, v in said.items() if v.strip()}
+TOLD = {}                                                                    # готовый файл → что сказали проверки, сломавшиеся на нём в последнем прогоне
 def checks(name, file, tree):
     """Собственные проверки программы: на месте её готового файла лежит названный."""
     goal = tree / f"target/release/{name}-cli"; [f.unlink(missing_ok=True) for f in (goal, goal.with_name("whole"))]; shutil.copy2(file, goal.with_name("whole")); os.link(goal.with_name("whole"), goal); xml = tree / "target/nextest/neu/junit.xml"; xml.unlink(missing_ok=True); m = tree / "target/nextest"
     p = subprocess.run(["xvfb-run", "-a", "cargo", "nextest", "run", "--no-fail-fast", "--config-file", str(PAST / "nextest.toml"), "--profile", "neu", "--binaries-metadata", str(m / "binaries-metadata.json"), "--cargo-metadata", str(m / "cargo-metadata.json"), "--workspace-remap", str(tree), "--target-dir-remap", str(tree / "target")],
                        cwd=tree, env={**os.environ, "HOME": "/tmp/checks", "CARGO_HOME": os.environ.get("CARGO_HOME", str(Path.home() / ".cargo")), "RUSTUP_HOME": os.environ.get("RUSTUP_HOME", str(Path.home() / ".rustup"))}, capture_output=True, text=True, errors="replace", timeout=3600)
     if not xml.exists(): raise RuntimeError(f"проверки не дошли до конца: {p.stderr[-900:]}")
-    return L.outcomes(xml.read_text())
+    TOLD[str(file)] = broken(xml.read_text()); return L.outcomes(xml.read_text())
 
 def place(a, b):
     """Где тексты расходятся: по 160 знаков вокруг первого отличия."""
@@ -117,6 +122,7 @@ def main(name, kinds):
         if not (tree / "target/nextest").exists(): subprocess.run(["tar", "--zstd", "-xf", str(ALSO / "tests.tar.zst"), "-C", str(tree)], check=True)
         dead = checks(name, Path("/bin/false"), tree); mine, theirs = rounds(lambda f: checks(name, f, tree)); real = {n for n in mine[0] if mine[0][n] and dead.get(n) is False}; pick = lambda r: {n: ok for n, ok in r.items() if n in real}      # проверки, которым нужен сам готовый файл
         for k, a in answers.items(): a["проверки"] = {"всего": len(mine[0]), "запускают программу": len(real), "проходят дважды": len(L.stable([pick(r) for r in mine])[0]), **({} if k == "own" else {"сравнение": L.compare([pick(r) for r in mine], [pick(r) for r in theirs[k]])})}
+        for k in kinds: answers[k]["проверки"]["что сказали сломавшиеся"] = {n: TOLD[str(file(k))].get(n, "") for n in answers[k]["проверки"]["сравнение"]["какие сломались"]}
         save()
     shutil.rmtree(SPOT, ignore_errors=True)
     for k, a in answers.items(): print(k, json.dumps({x: {y: z for y, z in v.items() if isinstance(z, int) or y == "сравнение"} if isinstance(v, dict) else v for x, v in a.items()}, ensure_ascii=False)[:900])

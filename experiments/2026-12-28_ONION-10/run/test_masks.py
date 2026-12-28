@@ -10,4 +10,6 @@ for a, b in (('"ms":7.4,"path"', '"ms":12,"path"'), ('{\\"ms\\":0.029794}', '{\\
 # настройки, размеры и содержимое остаются: разницу в них судья обязан увидеть
 for a, b in (('"performance":"accelerated","seconds":1,', '"performance":"accelerated","seconds":2,'), ('"durationSeconds": 10.0', '"durationSeconds": 11.0'), ('"budgetMs": 62.6, "costMs": 2.5', '"budgetMs": 62.6, "costMs": 2.6'), ('"timeMs": 1798459200000', '"timeMs": 1798459200001'), ('rendered 480x270 in 10.8 ms', 'rendered 480x271 in 10.8 ms'),
              ('exported /tmp/a.gif in 0.1s', 'exported /tmp/b.gif in 0.1s'), ('(2 ch, 44100 Hz, 4.00 s)', '(2 ch, 44100 Hz, 4.01 s)'), ('"items": 3', '"items": 4'), ('"timecode_fps": 24', '"timecode_fps": 25')): assert not same(a, b), a
+# что сказала сломавшаяся проверка: берётся её текст, прошедшие молчат
+told = J.broken('<testsuites><testsuite name="a::it"><testcase name="one"/><testcase name="two"><failure message="panicked at x.rs:3:5" type="test failure">left: 1&#10;right: 2</failure><system-err>x</system-err></testcase></testsuite></testsuites>'); assert told == {"a::it two": "panicked at x.rs:3:5 left: 1\nright: 2"}, told
 print("маски верны")

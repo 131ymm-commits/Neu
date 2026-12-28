@@ -23,9 +23,9 @@ def graph(home):
 def way(home, name, target, packs):
     """Пакеты на всех путях от программы к спорному (target — его опознавательный знак в cargo), оба конца включительно; и как спорный настроен у неё."""
     found, signs = {}, None
-    for l in T.run("cargo", "tree", "-p", f"one-{name}", "-i", target, "-e", "normal,build", "--target", "x86_64-unknown-linux-gnu", "--prefix", "none", "-f", "{p}|{f}", cwd=home, minutes=30)[1].splitlines():
-        if "|" not in l: continue
-        p, f = l.rsplit("|", 1); n, v, *at = p.split(" "); at = at[-1].strip("()") if at and at[-1] != "(proc-macro)" else ""; signs = signs if signs is not None else sorted(filter(None, f.replace(" (*)", "").split(",")))
+    for l in T.run("cargo", "tree", "-p", f"one-{name}", "-i", target, "-e", "normal,build", "--target", "x86_64-unknown-linux-gnu", "--prefix", "none", "-f", "ПАКЕТ {p}|{f}", cwd=home, minutes=30)[1].splitlines():
+        if not l.startswith("ПАКЕТ "): continue                                                                                        # рядом cargo печатает предупреждения, и в них тоже бывает «|»
+        p, f = l.removeprefix("ПАКЕТ ").rsplit("|", 1); n, v, *at = p.split(" "); at = at[-1].strip("()") if at and at[-1] != "(proc-macro)" else ""; signs = signs if signs is not None else sorted(filter(None, f.replace(" (*)", "").split(",")))
         same = [i for i, q in packs.items() if (q["name"], "v" + q["version"]) == (n, v) and (at == str(Path(q["manifest_path"]).parent) if at.startswith("/") else (q["source"] or "").removeprefix("git+").split("#")[0] == at.split("#")[0] if at else (q["source"] or "").startswith("registry"))]
         if len(same) != 1: raise RuntimeError(f"не узнал пакет: {l}: {same}")
         found[same[0]] = p.replace(" (proc-macro)", "")
@@ -40,8 +40,7 @@ def lay(trees, home):
         ways = {t: way(home, name, aim[t][0], packs) for t in targets}
         called = {i: f'{p["name"]} {p["version"]}' for i, p in packs.items()}; cone = {i for ids, _ in ways.values() for i in ids if packs[i]["name"] != f"one-{name}"}; mine = {i for i in cone if folder(i).is_relative_to(clone)}; place, roots = {}, {}
         for i in sorted(cone - mine):
-            src, kind = folder(i), packs[i]["source"] or ""
-            if not kind.startswith(("git+", "registry+")): raise RuntimeError(f"{name}: на пути чужая папка {src}")
+            src, kind = folder(i), packs[i]["source"] or ""                                                                                # без источника — папка с подменой у другой программы: копируется как есть
             root = Path(*src.parts[:src.parts.index("checkouts") + 3]) if kind.startswith("git+") else src; at = base / (f"{root.parent.name}-{root.name}" if kind.startswith("git+") else root.name)
             if not at.exists(): shutil.copytree(root, at, symlinks=True, ignore=shutil.ignore_patterns(".git"))
             place[i] = at / src.relative_to(root); roots.setdefault((at, root), set()).add(i)
@@ -58,7 +57,7 @@ def lay(trees, home):
                     if len(same) != 1: raise RuntimeError(f"{file}: {key} = {spec}: {same}")
                     d = same.pop()
                     if d in place: new = {"path": str(place[d])}
-                    elif "path" in spec and old != file.parent: new = origin(packs[d]["source"]) if packs[d]["source"].startswith("git+") else {"version": "=" + packs[d]["version"]}
+                    elif "path" in spec and old != file.parent: s = packs[d]["source"]; new = {"path": str(folder(d))} if not s else origin(s) if s.startswith("git+") else {"version": "=" + packs[d]["version"]}
                     else: continue
                     table[key] = {**{k: v for k, v in spec.items() if k not in PLACE}, **new}; n += 1
             if n: file.unlink(); file.write_text("".join(f"{json.dumps(k)} = {toml(v)}\n" for k, v in doc.items()))
@@ -70,7 +69,8 @@ def lay(trees, home):
         fresh, _ = graph(home); again = {t: way(home, name, next(i for i, p in fresh.items() if Path(p["manifest_path"]).parent == place[aim[t][0]]), fresh) for t in targets}
         seen = {s.replace(" (*)", "").replace(" (proc-macro)", "") for s in T.run("cargo", "tree", "-p", f"one-{name}", "-e", "normal,build", "--target", "x86_64-unknown-linux-gnu", "--prefix", "none", "-f", "{p}", cwd=home, minutes=30)[1].splitlines()}
         left = sorted({p for ids, _ in ways.values() for i, p in ids.items() if i in place} & seen)                                                 # общий, которого у программы больше быть не должно
-        if left: raise RuntimeError(f"{name}: копии не отделились: {left[:5]}")
+        odd = sorted(str(f) for p in fresh.values() if (f := Path(p["manifest_path"]).parent).is_relative_to(base) and f not in place.values())      # сосед, взятый из скопированного хранилища вместо общего
+        if left or odd: raise RuntimeError(f"{name}: копии не отделились: {left[:5]}, лишние: {odd[:5]}")
         note[name] = {"спорные": {t: {"настроен у программы": again[t][1], "был в общем списке": ways[t][1]} for t in targets}, "скопировано пакетов": len(place), "своих пакетов на пути": len(mine), "адресов переписано у программы": lines, "копии": sorted(f'{called[i]} · {at.relative_to(base)}' for i, at in place.items())}
     fresh = listed() - before
     if fresh: raise RuntimeError(f"копии привели в список новое: {sorted(fresh)[:5]}")
