@@ -57,7 +57,7 @@ if "tests" in sys.argv:
     (T / "run/undo").mkdir(); (T / "run/undo/plus.patch").write_text(patch(LIB, "crates/a/src/lib.rs", "Left(itoa::extra())", "Left(itoa::extra() + 1)")); (T / "run/causes.json").write_text(json.dumps({"проверки": {"toy2": {"two": ["вид", "plus"]}}}))   # перемена в библиотеке, которую клон обязан заметить
 for again in ("1", "2", *(["tests", "judge", "cause"] if "tests" in sys.argv else [])):
     if again == "2": (T / "run/patches/near.patch").write_text(patch(NEAR, "a/src/lib.rs", "craft_a::f()", "craft_a::g()"))
-    mode = again if again in ("tests", "judge", "cause") else "move"; p = subprocess.run([sys.executable, "-B", str(T / "run/layer.py"), "toy2", str(T / f"work-next{again}"), str(T / "next")], env=dict(env, MODE=mode, ROUND=again), capture_output=True, text=True); assert p.returncode == 0, p.stderr[-1500:]
+    mode = again if again in ("tests", "judge", "cause") else "move"; p = subprocess.run([sys.executable, "-B", str(T / "run/layer.py"), "toy2", str(T / f"work-next{again}"), str(T / "next")], env=dict(env, MODE=mode, ROUND=again, **({"CARGO_HOME": str(T / "cargo-new")} if mode == "cause" else {})), capture_output=True, text=True); assert p.returncode == 0, p.stderr[-1500:]
     got = json.loads((T / "next" / f"{mode}{again}.json").read_text()); seen = {"пакеты": ["ryu"], "проверок": 1, "покраснели": 1, "покраснели и во второй раз": ["app::bin/app two"], "замечена": True}
     if mode == "judge": assert got["судья"] == seen, got; continue
     if mode == "cause": assert got["причины"] == {"как есть": {"app::bin/app two": True}, "plus": {"app::bin/app two": False}}, got; continue

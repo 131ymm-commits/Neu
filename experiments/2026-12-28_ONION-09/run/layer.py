@@ -264,7 +264,9 @@ def main(clone, work, out):
     def cause():
         """Причина — опыт, а не чтение: в библиотеке возвращают одну перемену (undo/ИМЯ.patch) и смотрят, какие из сломавшихся проверок снова проходят."""
         mine = json.loads((HERE / "causes.json").read_text())["проверки"][clone]; pick = " + ".join(f"test(={n})" for n in sorted(mine)); got = answer["причины"] = {}
-        place = next(p for p in Path(env.get("CARGO_HOME") or Path.home() / ".cargo").glob(f"git/checkouts/{LIB}-*/*") if fresh.startswith(p.name)); seen, stop = once(pick); got["как есть"] = seen or stop; save()
+        seen, stop = once(pick); got["как есть"] = seen or stop; save()                                                 # сначала сборка: до неё cargo исходников библиотеки ещё не скачал
+        if stop: return
+        place = next(p for p in Path(env.get("CARGO_HOME") or Path.home() / ".cargo").glob(f"git/checkouts/{LIB}-*/*") if fresh.startswith(p.name))
         for name in sorted({u for _, u in mine.values() if u}):
             undo = HERE / "undo" / f"{name}.patch"; tops = {re.match(r"crates/[^/]+", f)[0] for f in re.findall(r"^\+\+\+ b/(.+)$", undo.read_text(), re.M)}
             again = [x for d in sorted(tops) for x in ("-p", tomllib.loads((place / d / "Cargo.toml").read_text())["package"]["name"])]     # cargo считает код из git неизменным: изменённые куски надо собрать заново самим
