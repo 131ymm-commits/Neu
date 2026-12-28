@@ -1,0 +1,18 @@
+часть 1
+сценарии: коммит 88a00bfd93701f9f36276f36fd3c9fd32ee9d2c0
+/dev/root       145G   54G   91G  38% /
+Unable to find image 'ubuntu:24.04' locally
+24.04: Pulling from library/ubuntu
+973cd1c1109b: Pulling fs layer
+973cd1c1109b: Download complete
+88657e69aee8: Download complete
+973cd1c1109b: Pull complete
+Digest: sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+Status: Downloaded newer image for ubuntu:24.04
+rustc 1.101.0 (4fe83d837 2026-12-22)
+cargo-nextest 0.9.154 (9849ad241 2026-12-14)
+измерено: обычная, закреплённая, слитая
+{"зерно": 1012, "программы": ["gridcraft", "cadcraft", "soundcraft"], "функций библиотеки во всех": 42, "порчи": [{"номер": 1, "пакет": "craft-cfb", "файл": "src/read.rs", "строка": 312, "функция": "chain_ids", "было": "while s <= MAXREGSECT && ids.len() < want {", "стало": "while s <= MAXREGSECT || ids.len() < want {", "минут": 3.7, "кусков пересобрано": 20}, {"номер": 2, "пакет": "craft-control", "файл": "src/agents/connection.rs", "строка": 208, "функция": "read_connection", "было": "Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(None),", "стало": "Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Ok(None),", "минут": 1.5, "кусков пересобрано": 10}, {"номер": 3, "пакет": "craft-automation", "файл": "src/security.rs", "строка": 201, "функция": "proof_matches", "было": "is_hex256(supplied) && handshake_proof(token, role, client_nonce, server_nonce).is_ok_and(|expected| token_matches(&expected, supplied))", "стало": "is_hex256(supplied) || handshake_proof(token, role, client_nonce, server_nonce).is_ok_and(|expected| token_matches(&expected, supplied))", "минут": 0.3, "кусков пересобрано": 8}, {"номер": 4, "пакет": "craft-cfb", "файл": "src/read.rs", "строка": 242, "функция": "load_fat", "было": "if n_fat > max_sectors {", "стало": "if n_fat >= max_sectors {", "минут": 3.7, "кусков пересобрано": 20}, {"номер": 5, "пакет": "craft-control", "файл": "src/agents/folders.rs", "строка": 78, "функция": "folders_with", "было": "let default = if read.is_none
+/dev/root       145G   63G   82G  44% /
+1.6G
+код 0

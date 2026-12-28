@@ -1,0 +1,680 @@
+{
+ "части файла": {
+  "chimera": {
+   ".text": 79880322,
+   ".eh_frame": 6468836,
+   ".rodata": 5609016,
+   ".gcc_except_table": 3365624,
+   ".rela.dyn": 2799144,
+   ".data.rel.ro": 1973416,
+   ".eh_frame_hdr": 793804,
+   ".data": 337216,
+   ".got": 116208
+  },
+  "gridcraft-cli": {
+   ".text": 20726438,
+   ".rodata": 2046044,
+   ".eh_frame": 1682700,
+   ".gcc_except_table": 1200644,
+   ".rela.dyn": 936072,
+   ".data.rel.ro": 710864,
+   ".eh_frame_hdr": 213636,
+   ".got": 36720,
+   ".data": 17416
+  },
+  "cadcraft-cli": {
+   ".text": 44851014,
+   ".eh_frame": 3521596,
+   ".rodata": 3311568,
+   ".gcc_except_table": 2063620,
+   ".rela.dyn": 1543704,
+   ".data.rel.ro": 1052040,
+   ".eh_frame_hdr": 426316,
+   ".data": 272896,
+   ".got": 66904
+  },
+  "soundcraft-cli": {
+   ".text": 17535538,
+   ".eh_frame": 1580876,
+   ".rodata": 897828,
+   ".gcc_except_table": 747712,
+   ".rela.dyn": 485664,
+   ".data.rel.ro": 307656,
+   ".eh_frame_hdr": 204116,
+   ".data": 52592,
+   ".got": 31400
+  }
+ },
+ "архив, байт": {
+  "раздельные, xz -9": 26796908,
+  "химера, xz -9": 26353008,
+  "раздельные, zstd с памятью 2 ГБ": 29932342,
+  "химера, zstd с памятью 2 ГБ": 29130442
+ },
+ "карта": {
+  "скольким нужен → [кусков, байт]": {
+   "1": [
+    127132,
+    82140069
+   ],
+   "2": [
+    2015,
+    1136732
+   ],
+   "3": [
+    2731,
+    1274615
+   ]
+  },
+  "чей → [кусков, байт, повторов убрано байт]": {
+   "не Rust и безымянное": [
+    35068,
+    3261516,
+    42642
+   ],
+   "чужие пакеты": [
+    22552,
+    19501584,
+    1791062
+   ],
+   "библиотека издателя": [
+    8941,
+    14911995,
+    174134
+   ],
+   "код программ": [
+    16578,
+    23015420,
+    0
+   ],
+   "сам язык": [
+    48506,
+    23352351,
+    1672732
+   ],
+   "соединение": [
+    216,
+    505854,
+    0
+   ],
+   "прочее": [
+    17,
+    2696,
+    5392
+   ]
+  },
+  "объединение, байт": 84551416,
+  "сумма по программам, байт": 88163900,
+  "куски химеры, байт": 84650462,
+  "из них есть в объединении, байт": 84648907,
+  "каждая следующая добавляет, байт": {
+   "gridcraft-cli": 21725178,
+   "cadcraft-cli": 46184811,
+   "soundcraft-cli": 16641427
+  },
+  "то же в среднем по 30 порядкам": [
+   31536820,
+   26522074,
+   26492522
+  ],
+  "только у неё, байт": {
+   "gridcraft-cli": 19436799,
+   "cadcraft-cli": 46061843,
+   "soundcraft-cli": 16641427
+  },
+  "самые большие общие": [
+   [
+    "_RNvMs_NtNtCs2W37nY6Uuvu_12clap_builder6parser6parserNtB4_6Parser16get_matches_with",
+    3,
+    21792
+   ],
+   [
+    "_RNvXs15_NtCshFfFXSTVTi9_5alloc6stringNtB6_6StringNtNtCs94eATGASGt5_4core3fmt5Write10write_char",
+    3,
+    21312
+   ],
+   [
+    "_RNvNtCs2q8FrO1itA2_11encoding_rs4data13BIG5_LOW_BITS",
+    2,
+    37680
+   ],
+   [
+    "_RNvCshgNK7Uf23hs_4zmij11STATIC_DATA",
+    3,
+    17152
+   ],
+   [
+    "_RNvXsv_NtNtCs94eATGASGt5_4core3str7patternNtB5_11StrSearcherNtB5_8Searcher10next_match",
+    3,
+    17136
+   ],
+   [
+    "_RNvMs3_NtNtCs2W37nY6Uuvu_12clap_builder7builder7commandNtB5_7Command11__build_self",
+    3,
+    16945
+   ],
+   [
+    "_RINvMs0_NtNtNtCsgS5PnzgE3Z5_3std12backtrace_rs9symbolize5gimliNtB6_5Cache11with_globalNCNvB6_7resolves_0EBc_",
+    3,
+    15580
+   ],
+   [
+    "_RNvMs_NtNtNtCsgS5PnzgE3Z5_3std12backtrace_rs9symbolize5gimliNtB4_7Context3new",
+    3,
+    12942
+   ],
+   [
+    "_RNvMNtCs2q8FrO1itA2_11encoding_rs7variantNtB2_14VariantDecoder18decode_to_utf8_raw",
+    2,
+    24860
+   ],
+   [
+    "_RINvNtNtNtNtCs94eATGASGt5_4core5slice4sort6stable9quicksort9quicksortjNCINvMNtCshFfFXSTVTi9_5alloc5sliceSj7sort_byNCNvMs_NtCsfDl2qqadT8H_9c",
+    3,
+    11420
+   ],
+   [
+    "_RNvNtCsfXqo6Uy0ty8_4sha26sha25611compress256",
+    3,
+    11254
+   ],
+   [
+    "_RNvNtNtNtNtCs94eATGASGt5_4core3num3imp7dec2flt5table17POWER_OF_FIVE_128",
+    3,
+    10416
+   ],
+   [
+    "_RNvMs_NtNtCs2W37nY6Uuvu_12clap_builder6output13help_templateNtB4_12HelpTemplate20write_templated_help",
+    3,
+    9539
+   ],
+   [
+    "_RNvMs5_NtNtCseRADlfqqNRM_5gimli4read5dwarfINtB5_4UnitINtNtB7_12endian_slice11EndianSliceNtNtB9_9endianity12LittleEndianEjE3newCsgS5PnzgE3Z5",
+    3,
+    9258
+   ],
+   [
+    "_RNvXs15_NtCshFfFXSTVTi9_5alloc6stringNtB6_6StringNtNtCs94eATGASGt5_4core3fmt5Write9write_str",
+    3,
+    8532
+   ],
+   [
+    "_RNvMNtNtCs2W37nY6Uuvu_12clap_builder6parser9validatorNtB2_9Validator8validate",
+    3,
+    8451
+   ],
+   [
+    "_RINvMNtNtCs94eATGASGt5_4core4cell4onceINtB3_8OnceCellINtNtB7_6result6ResultNtNtCs0rdGV51eNMn_9addr2line4line5LinesNtNtCseRADlfqqNRM_5gimli4",
+    3,
+    8322
+   ],
+   [
+    "_RNvNtCseJZZ4jZkRn3_9crc32fast5table11CRC32_TABLE",
+    2,
+    16384
+   ],
+   [
+    "_RNvMs_NtNtCs1dcx5iNeE4E_10regex_lite3hir5parseNtB4_6Parser11parse_inner.llvm.3330048280304141614",
+    2,
+    13837
+   ],
+   [
+    "_RNvMs_NtCsgirP8W7QKO6_8fdeflate10decompressNtB4_12Decompressor4read",
+    2,
+    13828
+   ],
+   [
+    "_RNvNtNtCsa2BSRKoOlhu_9toml_edit6parser8document8document",
+    3,
+    6842
+   ],
+   [
+    "_RNvNtCs2q8FrO1itA2_11encoding_rs4data12GB2312_HANZI",
+    2,
+    13536
+   ],
+   [
+    "_RNvMs_NtNtCs2W37nY6Uuvu_12clap_builder6parser6parserNtB4_6Parser5react",
+    3,
+    6636
+   ],
+   [
+    "_RNvMNtNtCs2W37nY6Uuvu_12clap_builder6output5usageNtB2_5Usage20write_usage_no_title.llvm.6381430953535353696",
+    3,
+    6596
+   ],
+   [
+    "_RNvXsb_NtCshFfFXSTVTi9_5alloc3vecINtB5_3VecNtNtNtCs2W37nY6Uuvu_12clap_builder7builder3arg3ArgENtNtCs94eATGASGt5_4core5clone5Clone5cloneBL_",
+    3,
+    6445
+   ],
+   [
+    "_RNvNtNtCs0hK7fhGTrci_11miniz_oxide7inflate4core21decompress_with_limit",
+    3,
+    6314
+   ],
+   [
+    "_RNvMNtCs7FEgGUZky57_9zune_jpeg3mcuINtNtB4_7decoder11JpegDecoderINtNtNtNtCsjR42ZMvhP4b_9zune_core10bytestream6reader14no_std_readers7ZCursor",
+    2,
+    12572
+   ],
+   [
+    "_RNvMNtCs7FEgGUZky57_9zune_jpeg3mcuINtNtB4_7decoder11JpegDecoderINtNtNtNtCsjR42ZMvhP4b_9zune_core10bytestream6reader14no_std_readers7ZCursor",
+    2,
+    12553
+   ],
+   [
+    "_RNvMs_NtNtCs2W37nY6Uuvu_12clap_builder6output5usageNtB4_5Usage15write_arg_usage",
+    3,
+    6254
+   ],
+   [
+    "_RNvNtCsaNTXDwlVRaE_7zlib_rs7inflate7inflate",
+    2,
+    12452
+   ],
+   [
+    "_RINvXs6_NtCsalWwcL6jr3E_10serde_json2deQINtB6_12DeserializerNtNtB8_4read9SliceReadENtNtCs1FNCUeSsTiM_10serde_core2de12Deserializer18deseria",
+    3,
+    6224
+   ],
+   [
+    "_RNvNtNtCsep4Fz8YzBxt_11toml_parser7decoder6scalar18decode_zero_prefix",
+    3,
+    6180
+   ],
+   [
+    "_RINvMNtCs7FEgGUZky57_9zune_jpeg9bitstreamNtB3_9BitStream20decode_mcu_ac_refineINtNtNtNtCsjR42ZMvhP4b_9zune_core10bytestream6reader14no_std_",
+    2,
+    12204
+   ],
+   [
+    "_RNvMsh_NtNtCseRADlfqqNRM_5gimli4read4unitINtB5_13EntriesCursorINtNtB7_12endian_slice11EndianSliceNtNtB9_9endianity12LittleEndianEE10next_en",
+    3,
+    6084
+   ],
+   [
+    "_RINvMNtCs7FEgGUZky57_9zune_jpeg9bitstreamNtB3_9BitStream20decode_mcu_ac_refineINtNtNtNtCsjR42ZMvhP4b_9zune_core10bytestream6reader14no_std_",
+    2,
+    12158
+   ],
+   [
+    "_RINvMs_NtNtCs2W37nY6Uuvu_12clap_builder6parser6parserNtB5_6Parser21parse_help_subcommandINtNtNtNtCs94eATGASGt5_4core4iter8adapters3map3MapI",
+    3,
+    6000
+   ],
+   [
+    "_RNvNtCs2q8FrO1itA2_11encoding_rs4data13JIS0212_KANJI",
+    2,
+    11602
+   ],
+   [
+    "_RNvXs_NtNtCs2W37nY6Uuvu_12clap_builder5error6formatNtB4_13RichFormatterNtB4_14ErrorFormatter12format_error",
+    3,
+    5483
+   ],
+   [
+    "_RNvNtNtCsep4Fz8YzBxt_11toml_parser6parser8document20on_inline_table_open",
+    3,
+    5454
+   ],
+   [
+    "_RNvXsb_NtCshFfFXSTVTi9_5alloc3vecINtB5_3VecNtNtNtCs2W37nY6Uuvu_12clap_builder7builder7command7CommandENtNtCs94eATGASGt5_4core5clone5Clone5c",
+    3,
+    5391
+   ]
+  ]
+ },
+ "память": {
+  "обычная, раздельно": [
+   {
+    "всего, КБ": 23887,
+    "виды": {
+     "библиотеки системы: Private_Clean": 64,
+     "библиотеки системы: Private_Dirty": 168,
+     "библиотеки системы: Pss": 1963,
+     "библиотеки системы: Rss": 6672,
+     "библиотеки системы: Shared_Clean": 6440,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 524,
+     "куча и прочее: Pss": 524,
+     "куча и прочее: Rss": 536,
+     "куча и прочее: Shared_Clean": 12,
+     "программа: Private_Clean": 19164,
+     "программа: Private_Dirty": 2236,
+     "программа: Pss": 21400,
+     "программа: Rss": 21400,
+     "программа: Shared_Clean": 0
+    },
+    "по программам": {
+     "gridcraft-cli": 7193,
+     "cadcraft-cli": 9744,
+     "soundcraft-cli": 6950
+    },
+    "не ответили": []
+   },
+   {
+    "всего, КБ": 22879,
+    "виды": {
+     "библиотеки системы: Private_Clean": 64,
+     "библиотеки системы: Private_Dirty": 168,
+     "библиотеки системы: Pss": 1903,
+     "библиотеки системы: Rss": 6484,
+     "библиотеки системы: Shared_Clean": 6252,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 520,
+     "куча и прочее: Pss": 520,
+     "куча и прочее: Rss": 532,
+     "куча и прочее: Shared_Clean": 12,
+     "программа: Private_Clean": 18220,
+     "программа: Private_Dirty": 2236,
+     "программа: Pss": 20456,
+     "программа: Rss": 20456,
+     "программа: Shared_Clean": 0
+    },
+    "по программам": {
+     "gridcraft-cli": 7002,
+     "cadcraft-cli": 9708,
+     "soundcraft-cli": 6169
+    },
+    "не ответили": []
+   },
+   {
+    "всего, КБ": 23525,
+    "виды": {
+     "библиотеки системы: Private_Clean": 64,
+     "библиотеки системы: Private_Dirty": 168,
+     "библиотеки системы: Pss": 1869,
+     "библиотеки системы: Rss": 6512,
+     "библиотеки системы: Shared_Clean": 6280,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 520,
+     "куча и прочее: Pss": 520,
+     "куча и прочее: Rss": 532,
+     "куча и прочее: Shared_Clean": 12,
+     "программа: Private_Clean": 18900,
+     "программа: Private_Dirty": 2236,
+     "программа: Pss": 21136,
+     "программа: Rss": 21136,
+     "программа: Shared_Clean": 0
+    },
+    "по программам": {
+     "gridcraft-cli": 7059,
+     "cadcraft-cli": 9699,
+     "soundcraft-cli": 6767
+    },
+    "не ответили": []
+   }
+  ],
+  "обычная, химера": [
+   {
+    "всего, КБ": 24736,
+    "виды": {
+     "библиотеки системы: Private_Clean": 0,
+     "библиотеки системы: Private_Dirty": 168,
+     "библиотеки системы: Pss": 1897,
+     "библиотеки системы: Rss": 6592,
+     "библиотеки системы: Shared_Clean": 6424,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 544,
+     "куча и прочее: Pss": 544,
+     "куча и прочее: Rss": 556,
+     "куча и прочее: Shared_Clean": 12,
+     "программа: Private_Clean": 11280,
+     "программа: Private_Dirty": 6288,
+     "программа: Pss": 22295,
+     "программа: Rss": 31444,
+     "программа: Shared_Clean": 13876
+    },
+    "по программам": {
+     "gridcraft-cli": 7799,
+     "cadcraft-cli": 9514,
+     "soundcraft-cli": 7423
+    },
+    "не ответили": []
+   },
+   {
+    "всего, КБ": 25731,
+    "виды": {
+     "библиотеки системы: Private_Clean": 32,
+     "библиотеки системы: Private_Dirty": 168,
+     "библиотеки системы: Pss": 1936,
+     "библиотеки системы: Rss": 6672,
+     "библиотеки системы: Shared_Clean": 6472,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 544,
+     "куча и прочее: Pss": 544,
+     "куча и прочее: Rss": 556,
+     "куча и прочее: Shared_Clean": 12,
+     "программа: Private_Clean": 12180,
+     "программа: Private_Dirty": 6288,
+     "программа: Pss": 23251,
+     "программа: Rss": 32444,
+     "программа: Shared_Clean": 13976
+    },
+    "по программам": {
+     "gridcraft-cli": 7890,
+     "cadcraft-cli": 9466,
+     "soundcraft-cli": 8375
+    },
+    "не ответили": []
+   },
+   {
+    "всего, КБ": 25416,
+    "виды": {
+     "библиотеки системы: Private_Clean": 32,
+     "библиотеки системы: Private_Dirty": 168,
+     "библиотеки системы: Pss": 1870,
+     "библиотеки системы: Rss": 6588,
+     "библиотеки системы: Shared_Clean": 6388,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 540,
+     "куча и прочее: Pss": 540,
+     "куча и прочее: Rss": 552,
+     "куча и прочее: Shared_Clean": 12,
+     "программа: Private_Clean": 11928,
+     "программа: Private_Dirty": 6288,
+     "программа: Pss": 23006,
+     "программа: Rss": 32212,
+     "программа: Shared_Clean": 13996
+    },
+    "по программам": {
+     "gridcraft-cli": 7646,
+     "cadcraft-cli": 9387,
+     "soundcraft-cli": 8383
+    },
+    "не ответили": []
+   }
+  ],
+  "закреплённая, раздельно": [
+   {
+    "всего, КБ": 19588,
+    "виды": {
+     "библиотеки системы: Private_Clean": 0,
+     "библиотеки системы: Private_Dirty": 168,
+     "библиотеки системы: Pss": 1876,
+     "библиотеки системы: Rss": 6480,
+     "библиотеки системы: Shared_Clean": 6312,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 532,
+     "куча и прочее: Pss": 532,
+     "куча и прочее: Rss": 544,
+     "куча и прочее: Shared_Clean": 12,
+     "программа: Private_Clean": 17004,
+     "программа: Private_Dirty": 164,
+     "программа: Pss": 17180,
+     "программа: Rss": 17192,
+     "программа: Shared_Clean": 24
+    },
+    "по программам": {
+     "gridcraft-cli": 5819,
+     "cadcraft-cli": 7766,
+     "soundcraft-cli": 6003
+    },
+    "не ответили": []
+   },
+   {
+    "всего, КБ": 19563,
+    "виды": {
+     "библиотеки системы: Private_Clean": 0,
+     "библиотеки системы: Private_Dirty": 168,
+     "библиотеки системы: Pss": 1859,
+     "библиотеки системы: Rss": 6508,
+     "библиотеки системы: Shared_Clean": 6340,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 524,
+     "куча и прочее: Pss": 524,
+     "куча и прочее: Rss": 536,
+     "куча и прочее: Shared_Clean": 12,
+     "программа: Private_Clean": 17004,
+     "программа: Private_Dirty": 164,
+     "программа: Pss": 17180,
+     "программа: Rss": 17192,
+     "программа: Shared_Clean": 24
+    },
+    "по программам": {
+     "gridcraft-cli": 5853,
+     "cadcraft-cli": 7703,
+     "soundcraft-cli": 6007
+    },
+    "не ответили": []
+   },
+   {
+    "всего, КБ": 19610,
+    "виды": {
+     "библиотеки системы: Private_Clean": 32,
+     "библиотеки системы: Private_Dirty": 168,
+     "библиотеки системы: Pss": 1902,
+     "библиотеки системы: Rss": 6468,
+     "библиотеки системы: Shared_Clean": 6268,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 528,
+     "куча и прочее: Pss": 528,
+     "куча и прочее: Rss": 540,
+     "куча и прочее: Shared_Clean": 12,
+     "программа: Private_Clean": 17004,
+     "программа: Private_Dirty": 164,
+     "программа: Pss": 17180,
+     "программа: Rss": 17192,
+     "программа: Shared_Clean": 24
+    },
+    "по программам": {
+     "gridcraft-cli": 5813,
+     "cadcraft-cli": 7777,
+     "soundcraft-cli": 6020
+    },
+    "не ответили": []
+   }
+  ],
+  "закреплённая, химера": [
+   {
+    "всего, КБ": 17917,
+    "виды": {
+     "библиотеки системы: Private_Clean": 32,
+     "библиотеки системы: Private_Dirty": 168,
+     "библиотеки системы: Pss": 1856,
+     "библиотеки системы: Rss": 6532,
+     "библиотеки системы: Shared_Clean": 6332,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 540,
+     "куча и прочее: Pss": 540,
+     "куча и прочее: Rss": 552,
+     "куча и прочее: Shared_Clean": 12,
+     "программа: Private_Clean": 13040,
+     "программа: Private_Dirty": 256,
+     "программа: Pss": 15521,
+     "программа: Rss": 19552,
+     "программа: Shared_Clean": 6256
+    },
+    "по программам": {
+     "gridcraft-cli": 5361,
+     "cadcraft-cli": 7075,
+     "soundcraft-cli": 5481
+    },
+    "не ответили": []
+   },
+   {
+    "всего, КБ": 17934,
+    "виды": {
+     "библиотеки системы: Private_Clean": 32,
+     "библиотеки системы: Private_Dirty": 168,
+     "библиотеки системы: Pss": 1873,
+     "библиотеки системы: Rss": 6608,
+     "библиотеки системы: Shared_Clean": 6408,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 540,
+     "куча и прочее: Pss": 540,
+     "куча и прочее: Rss": 552,
+     "куча и прочее: Shared_Clean": 12,
+     "программа: Private_Clean": 13040,
+     "программа: Private_Dirty": 256,
+     "программа: Pss": 15521,
+     "программа: Rss": 19552,
+     "программа: Shared_Clean": 6256
+    },
+    "по программам": {
+     "gridcraft-cli": 5391,
+     "cadcraft-cli": 7062,
+     "soundcraft-cli": 5481
+    },
+    "не ответили": []
+   },
+   {
+    "всего, КБ": 17926,
+    "виды": {
+     "библиотеки системы: Private_Clean": 0,
+     "библиотеки системы: Private_Dirty": 168,
+     "библиотеки системы: Pss": 1861,
+     "библиотеки системы: Rss": 6544,
+     "библиотеки системы: Shared_Clean": 6376,
+     "куча и прочее: Private_Clean": 0,
+     "куча и прочее: Private_Dirty": 544,
+     "куча и прочее: Pss": 544,
+     "куча и прочее: Rss": 556,
+     "куча и прочее: Shared_Clean": 12,
+     "программа: Private_Clean": 13040,
+     "программа: Private_Dirty": 256,
+     "программа: Pss": 15521,
+     "программа: Rss": 19552,
+     "программа: Shared_Clean": 6256
+    },
+    "по программам": {
+     "gridcraft-cli": 5367,
+     "cadcraft-cli": 7033,
+     "soundcraft-cli": 5526
+    },
+    "не ответили": []
+   }
+  ]
+ },
+ "запуск, мс [раздельная, химера]": {
+  "обычная": {
+   "gridcraft-cli": [
+    3.32,
+    3.32
+   ],
+   "cadcraft-cli": [
+    3.31,
+    3.31
+   ],
+   "soundcraft-cli": [
+    1.25,
+    3.3
+   ]
+  },
+  "закреплённая": {
+   "gridcraft-cli": [
+    1.23,
+    1.24
+   ],
+   "cadcraft-cli": [
+    1.24,
+    1.23
+   ],
+   "soundcraft-cli": [
+    1.23,
+    1.24
+   ]
+  }
+ }
+}
