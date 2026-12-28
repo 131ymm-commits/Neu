@@ -31,3 +31,33 @@ RuntimeError: не узнал пакет:   |: []
 код 1
 find: ‘/home/runner/neu-cache/x’: No such file or directory
 задание onion10_chimera3 завершилось с ошибкой
+часть 1
+сценарии: коммит cb534d7c67814e80240fda003b5644eaa7558fba
+/dev/root       145G   70G   75G  49% /
+Unable to find image 'ubuntu:24.04' locally
+24.04: Pulling from library/ubuntu
+973cd1c1109b: Pulling fs layer
+88657e69aee8: Download complete
+973cd1c1109b: Download complete
+973cd1c1109b: Pull complete
+Digest: sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+Status: Downloaded newer image for ubuntu:24.04
+rustc 1.101.0 (4fe83d837 2026-12-22)
+cargo-nextest 0.9.154 (9849ad241 2026-12-14)
+Traceback (most recent call last):
+  File "/e/2026-12-28_ONION-10/run/build.py", line 87, in <module>
+    what, *rest = sys.argv[1:]; sys.exit(one(rest[0]) if what == "one" else cause(*rest) if what == "cause" else bool(T.Trees(WORK).tree(rest[0])) - 1 if what == "tree" else many([n for n in rest if n[0] != "+"] or T.ORDER, "+lto" in rest, "+list" in rest, "+check" in rest, "+common" in rest, "+text" in rest, "+own" in rest))
+                                                                                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/e/2026-12-28_ONION-10/run/build.py", line 64, in many
+    if apart: import own; answer["свои копии"] = own.lay(trees, home); save("many")
+                                                 ^^^^^^^^^^^^^^^^^^^^
+  File "/e/2026-12-28_ONION-10/run/own.py", line 76, in lay
+    if fresh: raise RuntimeError(f"копии привели в список новое: {sorted(fresh)[:5]}")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: копии привели в список новое: [('vectorcraft-brush', '0.18.0', 'git+https://github.com/storytold/vectorcraft.git?rev=6b3a6b8788ebcb420d69449199cbdf323888d27e#6b3a6b8788ebcb420d69449199cbdf323888d27e'), ('vectorcraft-cad', '0.18.0', 'git+https://github.com/storytold/vectorcraft.git?rev=6b3a6b8788ebcb420d69449199cbdf323888d27e#6b3a6b8788ebcb420d69449199cbdf323888d27e'), ('vectorcraft-color', '0.18.0', 'git+https://github.com/storytold/vectorcraft.git?rev=6b3a6b8788ebcb420d69449199cbdf323888d27e#6b3a6b8788ebcb420d69449199cbdf323888d27e'), ('vectorcraft-doc', '0.18.0', 'git+https://github.com/storytold/vectorcraft.git?rev=6b3a6b8788ebcb420d69449199cbdf323888d27e#6b3a6b8788ebcb420d69449199cbdf323888d27e'), ('vectorcraft-effects', '0.18.0', 'git+https://github.com/storytold/vectorcraft.git?rev=6b3a6b8788ebcb420d69449199cbdf323888d27e#6b3a6b8788ebcb420d69449199cbdf323888d27e')]
+сценарий «build.py many +common +own»: код 1
+/dev/root       145G   78G   67G  54% /
+4.0K
+код 1
+find: ‘/home/runner/neu-cache/x’: No such file or directory
+задание onion10_chimera3 завершилось с ошибкой
