@@ -31,11 +31,17 @@ def talk(it, app, file, found):
             t.close(); t = begin()
         m = t.ask("tools/call", {"name": tool, "arguments": json.loads(json.dumps(args).replace("{r}", str(room)))}, it.get("ждать", 20)); found[k] = plain(t.raw) if m else ("закончилась" if not t.alive() else "молчит")
         if not m: t.close(); t = begin()
-    t.close(); found[f'{it["имя"]}: файлы после сеанса'] = files(room)
-def files(d):
-    """Что лежит в папке: имя → размер и отпечаток."""
-    return json.dumps({str(f.relative_to(d)): [f.stat().st_size, hashlib.sha256(f.read_bytes()).hexdigest()[:16]] for f in sorted(d.rglob("*")) if f.is_file()}, ensure_ascii=False)
-def make(it, app, file, found, keep=None):
+    t.close(); files(it["имя"], found)
+def files(title, found):
+    """Что программа оставила в рабочей и в домашней папке: список имён и, отдельным вопросом, содержимое каждого файла (небольшой текст — целиком, остальное — размер и отпечаток)."""
+    def said(f):
+        b = f.read_bytes()
+        try: return plain(b.decode()) if len(b) <= 300_000 else 1 / 0
+        except (UnicodeDecodeError, ZeroDivisionError): return f"{len(b)} {hashlib.sha256(b).hexdigest()[:16]}"
+    for place, d in (("папка", SPOT / "room"), ("дом", SPOT / "home")):
+        got = {plain(str(f.relative_to(d))): f for f in sorted(d.rglob("*")) if f.is_file() and not f.is_symlink() and ".cache" not in f.relative_to(d).parts}; found[f"{title}: {place}"] = json.dumps(sorted(got), ensure_ascii=False)
+        for name, f in list(got.items())[:200]: found[f"{title}: {place}/{name}"] = said(f)
+def make(it, app, file, found):
     """Команды, которые создают файлы: код выхода, вывод и все файлы побайтно."""
     exe = fresh(app, file); room = SPOT / "room"
     for name, text in it.get("вход", {}).items(): (room / name).parent.mkdir(parents=True, exist_ok=True); (room / name).write_text(text)
@@ -43,8 +49,7 @@ def make(it, app, file, found, keep=None):
         try: p = subprocess.run([exe, *(w.replace("{r}", str(room)) for w in words)], cwd=room, env=env(), stdin=subprocess.DEVNULL, capture_output=True, text=True, errors="replace", timeout=it.get("ждать", 120)); said = f"код {p.returncode}\n{p.stdout}\n---\n{p.stderr}"
         except subprocess.TimeoutExpired: said = "молчит"
         found[f'{it["имя"]}: команда {i}'] = plain(said)
-    found[f'{it["имя"]}: файлы'] = files(room)
-    if keep: shutil.rmtree(keep, ignore_errors=True); shutil.copytree(room, keep)
+    files(it["имя"], found)
 def ask(name, file):
     plan, found = json.loads((ASK / f"{name}.json").read_text()), {}
     for it in plan.get("разговоры", []): talk(it, f"{name}-cli", file, found)
@@ -53,7 +58,7 @@ def ask(name, file):
 
 def checks(name, file, tree):
     """Собственные проверки программы: на месте её готового файла лежит названный."""
-    goal = tree / f"target/release/{name}-cli"; goal.unlink(missing_ok=True); shutil.copy2(file, goal.with_name("whole")); os.link(goal.with_name("whole"), goal); xml = tree / "target/nextest/neu/junit.xml"; xml.unlink(missing_ok=True); m = tree / "target/nextest"
+    goal = tree / f"target/release/{name}-cli"; [f.unlink(missing_ok=True) for f in (goal, goal.with_name("whole"))]; shutil.copy2(file, goal.with_name("whole")); os.link(goal.with_name("whole"), goal); xml = tree / "target/nextest/neu/junit.xml"; xml.unlink(missing_ok=True); m = tree / "target/nextest"
     p = subprocess.run(["xvfb-run", "-a", "cargo", "nextest", "run", "--no-fail-fast", "--config-file", str(PAST / "nextest.toml"), "--profile", "neu", "--binaries-metadata", str(m / "binaries-metadata.json"), "--cargo-metadata", str(m / "cargo-metadata.json"), "--workspace-remap", str(tree), "--target-dir-remap", str(tree / "target")],
                        cwd=tree, env={**os.environ, "HOME": "/tmp/checks", "CARGO_HOME": os.environ.get("CARGO_HOME", str(Path.home() / ".cargo")), "RUSTUP_HOME": os.environ.get("RUSTUP_HOME", str(Path.home() / ".rustup"))}, capture_output=True, text=True, errors="replace", timeout=3600)
     if not xml.exists(): raise RuntimeError(f"проверки не дошли до конца: {p.stderr[-900:]}")
@@ -62,14 +67,23 @@ def checks(name, file, tree):
 def place(a, b):
     """Где тексты расходятся: по 160 знаков вокруг первого отличия."""
     i = next((k for k, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b))); return [a[max(0, i - 60):i + 100], b[max(0, i - 60):i + 100]]
+def deep(x):
+    """Разобранный JSON; строки, внутри которых снова JSON, разбираются тоже."""
+    if isinstance(x, dict): return {k: deep(v) for k, v in x.items()}
+    if isinstance(x, list): return [deep(v) for v in x]
+    if isinstance(x, str) and x[:1] in ("{", "["):
+        try: return ["внутри", deep(json.loads(x))]
+        except ValueError: return x
+    return x
 def same(a, b):
     """Один ли смысл: JSON с другим порядком ключей — тот же смысл."""
-    try: return json.loads(a) == json.loads(b)
+    try: return deep(json.loads(a)) == deep(json.loads(b))
     except ValueError: return False
 def verdict(own, new):
     """Р дважды, Х дважды → что годно, что совпало, что разошлось."""
     good = [q for q in own[0] if own[0][q] == own[1].get(q)]; alike = [q for q in good if new[0].get(q) == own[0][q] == new[1].get(q)]; wrong = [q for q in good if own[0][q] not in (new[0].get(q), new[1].get(q))]
-    return {"вопросов": len(own[0]), "годных": len(good), "ответила так же": len(alike), "разошлись": len(wrong), "то так, то эдак": len(good) - len(alike) - len(wrong), "разошлись только порядком ключей": sum(same(own[0][q], new[0].get(q, "")) for q in wrong),
+    order = [q for q in wrong if same(own[0][q], new[0].get(q, ""))]
+    return {"вопросов": len(own[0]), "годных": len(good), "ответила так же": len(alike), "разошлись": len(wrong), "то так, то эдак": len(good) - len(alike) - len(wrong), "разошлись только порядком ключей": len(order), "разошлись по смыслу": [q for q in wrong if q not in order],
             "где разошлись": {q: place(own[0][q], new[0].get(q, "нет ответа")) for q in wrong[:60]}, "негодные": [q for q in own[0] if q not in good][:60]}
 
 def main(name, kinds):

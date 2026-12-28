@@ -2,6 +2,7 @@
 Беды — те, что ждут у настоящих: aa (тонкий вход и свой пакет) держит JSON с ключами по алфавиту; bb (всё в главном файле) берёт пакет у соседа, запускает собственную копию
 и меняет имя своей копии; cc (отвечает кодом выхода) включает у общего пакета признак, от которого ключи JSON идут в порядке записи, и хочет более новую версию either."""
 import json, os, shutil, subprocess, sys, tomllib
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import tree as T
 P, HERE = Path(sys.argv[1]).resolve(), Path(__file__).resolve().parent; G = P / "git"; assert not P.exists() or not any(P.iterdir())
@@ -20,7 +21,16 @@ use std::io::{BufRead, Write};
 pub type Tool = (&'static str, fn(&Value) -> Result<Value, String>);
 pub fn own_name() -> String { std::env::current_exe().ok().and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())).unwrap_or_default() }
 pub fn number(x: u64) -> String { itoa::Buffer::new().format(x + itoa::EXTRA).to_string() }
-pub fn largest(v: &[u64]) -> u64 { let mut best = 0; for &x in v { if x > best { best = x; } } best }
+#[inline(never)]
+pub fn largest(v: &[u64]) -> u64 {
+    let best = v.iter().copied().max().unwrap_or_default();
+    best + quiet(best)
+}
+#[inline(never)]
+pub fn quiet(x: u64) -> u64 {
+    let least = 1;
+    if x == 77 { least + x } else { least }
+}
 pub fn serve(name: &str, tools: &[Tool]) {
     let mut out = std::io::stdout();
     for line in std::io::stdin().lock().lines().map_while(Result::ok) {
@@ -50,8 +60,8 @@ fn version() { let o = Command::new(env!("CARGO_BIN_EXE_NAME-cli")).arg("--versi
 fn inside() { assert_eq!(1 + 1, 2); }
 '''
 aa = clone("aa", [], 'serde_json = "1"\n', {"src/main.rs": "//! Тонкий вход.\nfn main() { std::process::exit(aa_cli::run(std::env::args().skip(1).collect())) }\n", "tests/cli.rs": TEST.replace("NAME", "aa") + '#[test]\nfn order() { let d = std::env::temp_dir().join(format!("aa{}", std::process::id())); assert!(Command::new(env!("CARGO_BIN_EXE_aa-cli")).arg("write").arg(&d).status().unwrap().success()); assert_eq!(std::fs::read_to_string(&d).unwrap(), "{\\"a\\":2,\\"b\\":1}"); }\n',
-    "src/lib.rs": 'use serde_json::{json, Value};\nfn both(_: &Value) -> Result<Value, String> { Ok(json!({"b": aa_core::one(), "a": 2})) }\nfn who(_: &Value) -> Result<Value, String> { Ok(json!(craft_a::own_name())) }\nfn now(_: &Value) -> Result<Value, String> { Ok(json!(std::process::id())) }\nfn hang(_: &Value) -> Result<Value, String> { std::thread::sleep(std::time::Duration::from_secs(1000)); Ok(json!(1)) }\nfn top(v: &Value) -> Result<Value, String> { let v: Vec<u64> = v["of"].as_array().map(|a| a.iter().filter_map(Value::as_u64).collect()).unwrap_or_else(|| vec![3, 9, 4]); Ok(json!(craft_a::number(craft_a::largest(&v)))) }\n'
-    + 'pub fn run(a: Vec<String>) -> i32 {\n    ' + VERSION + 'return 0; }\n    match a.first().map(String::as_str) {\n        Some("mcp") if a.len() == 5 && a[1] == "--read-root" => { craft_a::serve("aa", &[("both", both), ("who", who), ("top", top), ("now", now), ("hang", hang)]); 0 }\n        Some("write") => { std::fs::write(&a[1], both(&Value::Null).unwrap().to_string()).unwrap(); 0 }\n        _ => { println!("Commands:\\n  write  write a file\\n  mcp    talk"); 0 }\n    }\n}\n'})
+    "src/lib.rs": 'use serde_json::{json, Value};\nfn both(_: &Value) -> Result<Value, String> { Ok(json!({"b": aa_core::one(), "a": 2})) }\nfn who(_: &Value) -> Result<Value, String> { Ok(json!(craft_a::own_name())) }\nfn now(_: &Value) -> Result<Value, String> { Ok(json!(std::process::id())) }\nfn hang(_: &Value) -> Result<Value, String> { std::thread::sleep(std::time::Duration::from_secs(1000)); Ok(json!(1)) }\nfn list(_: &Value) -> Result<Value, String> { Ok(json!([{"id": "x.one", "label": "One"}, {"id": "x.two", "label": "Two"}])) }\nfn go(v: &Value) -> Result<Value, String> { v["id"].as_str().map(|s| json!({"ran": s})).ok_or("no id".into()) }\nfn top(v: &Value) -> Result<Value, String> { let v: Vec<u64> = v["of"].as_array().map(|a| a.iter().filter_map(Value::as_u64).collect()).unwrap_or_else(|| vec![3, 9, 4]); Ok(json!(craft_a::number(craft_a::largest(&v)))) }\n'
+    + 'pub fn run(a: Vec<String>) -> i32 {\n    ' + VERSION + 'return 0; }\n    match a.first().map(String::as_str) {\n        Some("mcp") if a.len() == 5 && a[1] == "--read-root" => { craft_a::serve("aa", &[("both", both), ("who", who), ("top", top), ("now", now), ("hang", hang), ("command_list", list), ("command_run", go)]); 0 }\n        Some("write") => { std::fs::write(&a[1], both(&Value::Null).unwrap().to_string()).unwrap(); 0 }\n        _ => { println!("Commands:\\n  write  write a file\\n  mcp    talk"); 0 }\n    }\n}\n'})
 def seal(d): sh(d, "cargo", "generate-lockfile"); return commit(d, {})
 sa = seal(aa); bb = clone("bb", ["aa"], f'serde_json = "1"\naa-core = {g("aa", sa)}\n', {"tests/cli.rs": TEST.replace("NAME", "bb"), "src/extra.rs": 'pub fn twice(x: u64) -> u64 { x * 2 }\n',
     "src/main.rs": 'mod extra;\nuse serde_json::{json, Value};\nfn child(_: &Value) -> Result<Value, String> {\n    let exe = std::env::current_exe().map_err(|e| e.to_string())?; let mut c = std::process::Command::new(&exe); std::os::unix::process::CommandExt::arg0(&mut c, "worker-of-bb");\n    let o = c.arg("worker").output().map_err(|e| e.to_string())?; Ok(json!({"child": String::from_utf8_lossy(&o.stdout).trim(), "n": crate::extra::twice(aa_core::one())}))\n}\nfn top(_: &Value) -> Result<Value, String> { Ok(json!(craft_a::largest(&[5, 2]))) }\nfn main() -> Result<(), String> {\n    let a: Vec<String> = std::env::args().skip(1).collect();\n    '
@@ -64,34 +74,44 @@ sc = seal(cc); (P / "past/patches").mkdir(parents=True); fix = "--- a/crates/cor
 def step(folder, script, *args, cache=None):
     d = P / folder; e = dict(env, WORK=str(d / "work"), OUT=str(d / "out"), CACHE=str(cache or d / "cache")); p = subprocess.run([sys.executable, "-B", str(HERE / script), *args], env=e, capture_output=True, text=True)
     assert p.returncode == 0, (folder, script, p.stdout[-1500:], p.stderr[-3000:], *[f.read_text()[:3000] for f in (d / "out").glob("errors*")]); return d / "out"
+with ThreadPoolExecutor(3) as pool: list(pool.map(lambda n: (step(n, "build.py", "one", n), step(n, "look.py", n)), ("aa", "bb", "cc")))
 for n in ("aa", "bb", "cc"):
-    out = step(n, "build.py", "one", n); got = json.loads((out / "one.json").read_text()); assert got["сборка"]["код"] == 0 and got["проверки"]["код"] == 0 and got["размер"]["без неё"] < got["размер"]["с таблицей имён"], got
-    step(n, "look.py", n); look = json.loads((out / "look.json").read_text()); assert look["--version"] == [0, f"{n}-cli 0.3.1"] and look["разговор"]["ответила"] and look["инструментов"] == {"aa": 5}.get(n, 2) and look["разговор"]["слова"][1] == {"aa": "--read-root"}.get(n, "--headless"), look
+    out = P / n / "out"; got = json.loads((out / "one.json").read_text()); assert got["сборка"]["код"] == 0 and got["проверки"]["код"] == 0 and got["размер"]["без неё"] < got["размер"]["с таблицей имён"], got
+    look = json.loads((out / "look.json").read_text()); assert look["--version"] == [0, f"{n}-cli 0.3.1"] and look["разговор"]["ответила"] and look["инструментов"] == {"aa": 7}.get(n, 2) and look["разговор"]["слова"][1] == {"aa": "--read-root"}.get(n, "--headless"), look
 assert "[profile" not in (P / "aa/work/clones/aa/Cargo.toml").read_text() and "patched" in (P / "cc/work/clones/cc/crates/core/src/lib.rs").read_text() and json.loads((P / "aa/out/look.json").read_text())["подкоманды"] == ["mcp", "write"]
 assert "preserve_order" not in json.loads((P / "aa/out/pieces.json").read_text())[next(k for k in json.loads((P / "aa/out/pieces.json").read_text()) if k.startswith("serde_json "))]
-out = step("many", "build.py", "many", "aa", "bb", "cc", "+lto"); got = json.loads((out / "many.json").read_text()); assert got["сборка"]["код"] == 0 and set(got["размер"]) == {"обычная", "закреплённая", "слитая", "lto"} and got["химера"]["ревизий craft-libs"] == 1, got
+with ThreadPoolExecutor(3) as pool: out, slow, lists = pool.map(lambda x: step(x[0], "build.py", "many", "aa", "bb", "cc", *x[1]), (("many", []), ("lto", ["+lto"]), ("list", ["+list"])))
+assert (lists / "chimera.lock").read_text() == (out / "chimera.lock").read_text() and "сборка" not in json.loads((lists / "many.json").read_text()) and not (P / "list/work/chimera/target").exists()
+got = json.loads((out / "many.json").read_text()); assert got["сборка"]["код"] == 0 and set(got["размер"]) == {"обычная", "закреплённая", "слитая"} and set(json.loads((slow / "many.json").read_text())["размер"]) == {"lto"} and got["химера"]["ревизий craft-libs"] == 1, got
 assert {n: (d["добавлено"], d["изменено"]) for n, d in got["химера"]["вход"].items()} == {"aa": (3, 1), "bb": (3, 1), "cc": (3, 1)}, got["химера"]["вход"]
-for kind, one in got["пересборка"].items(): assert kind in ("обычная", "lto") or one["кусков собрано"] <= 12, one                         # последний шаг: общие куски не пересобираются
+for kind, one in got["пересборка"].items(): assert kind == "обычная" or one["кусков собрано"] <= 12, one                         # последний шаг: общие куски не пересобираются
 kinds = {k: subprocess.run(["readelf", "-h", P / "many/cache/x" / k / "chimera"], capture_output=True, text=True).stdout for k in ("обычная", "закреплённая")}; assert "DYN" in kinds["обычная"] and "EXEC" in kinds["закреплённая"], kinds
 out = step("many", "measure.py", "aa", "bb", "cc"); m = json.loads((out / "measure.json").read_text()); assert set(m) == {"части файла", "архив, байт", "карта", "память", "запуск, мс [раздельная, химера]"} and all(not x["не ответили"] and x["всего, КБ"] > 0 for v in m["память"].values() for x in v), m
 c = m["карта"]; share = c["из них есть в объединении, байт"] / c["куски химеры, байт"]; assert share > 0.97 and c["скольким нужен → [кусков, байт]"]["3"][1] > c["объединение, байт"] / 2 and sum(v[1] for v in c["чей → [кусков, байт, повторов убрано байт]"].values()) == c["объединение, байт"], (share, c)
 x = P / "many/cache/x/обычная"; spot = P / "spot"; spot.mkdir(); [os.link(x / "chimera", spot / f"{n}-cli") for n in ("aa", "bb", "cc")]; os.link(x / "chimera", spot / "other")
 say = lambda *a: (lambda p: (p.returncode, p.stdout.strip(), p.stderr.strip()))(subprocess.run([str(spot / a[0]), *a[1:]], capture_output=True, text=True))
 assert say("cc-cli", "code")[0] == 3 and say("bb-cli", "fail") == (1, "", 'Error: "bad"') and say("other")[0] == 2 and "aa-cli, bb-cli, cc-cli" in say("other")[2] and say("bb-cli", "worker")[1].split()[0] == "bb-cli", [say("cc-cli", "code"), say("bb-cli", "fail"), say("other")]
+# Черновик вопросов: каждый инструмент и каждая команда
+draft = json.loads((step("aa", "asks.py", "aa") / "aa.json").read_text())["разговоры"]; assert [len(x["просьбы"]) for x in draft] == [7, 2] and draft[1]["просьбы"] == [["command_run", {"id": "x.one"}], ["command_run", {"id": "x.two"}]] and draft[0]["слова"][1] == "--read-root", draft
+assert len(json.loads((step("cc", "asks.py", "cc") / "cc.json").read_text())["разговоры"]) == 1
 # Судья: у aa общий признак JSON меняет порядок ключей — это видно в разговоре, в файле и в собственной проверке; у bb — только в разговоре; cc ведёт себя как раньше; ответ с номером процесса негоден
 (P / "ask").mkdir(); roots = ["--read-root", "{r}", "--write-root", "{r}"]
-for n, calls, files in (("aa", [["both", {}], ["who", {}], ["now", {}], ["hang", {}], ["top", {"of": [1, 5]}], ["none", {}]], [{"имя": "запись", "команды": [["write", "{r}/a.json"]]}]), ("bb", [["child", {}], ["top", {}]], [{"имя": "ошибка", "команды": [["fail"], ["worker"]]}]), ("cc", [["both", {}], ["top", {}]], [{"имя": "код", "команды": [["code"]]}])):
+for n, calls, files in (("aa", [["both", {}], ["who", {}], ["now", {}], ["hang", {}], ["top", {"of": [1, 5]}], ["command_run", {"id": "x.two"}], ["none", {}]], [{"имя": "запись", "команды": [["write", "{r}/a.json"]]}]), ("bb", [["child", {}], ["top", {}]], [{"имя": "ошибка", "команды": [["fail"], ["worker"]]}]), ("cc", [["both", {}], ["top", {}]], [{"имя": "код", "команды": [["code"]]}])):
     (P / f"ask/{n}.json").write_text(json.dumps({"разговоры": [{"имя": "все", "слова": ["mcp", *(roots if n == "aa" else [])], "ждать": 2, "просьбы": calls}], "файлы": files}, ensure_ascii=False))
+with ThreadPoolExecutor(3) as pool: list(pool.map(lambda n: (shutil.rmtree(P / n / "work"), step(n, "build.py", "tree", n)), ("aa", "bb", "cc")))         # судья работает на другой машине: деревья готовятся заново
 def judge(n, *kinds):
-    d = P / n; e = dict(env, WORK=str(d / "work"), OUT=str(d / "out"), CACHE=str(P / "many/cache"), ALSO=str(d / "cache"), ASK=str(P / "ask"), SPOT=str(P / "room"))
+    d = P / n; e = dict(env, WORK=str(d / "work"), OUT=str(d / "out"), CACHE=str(P / "many/cache"), ALSO=str(d / "cache"), ASK=str(P / "ask"), SPOT=str(P / f"room-{n}"))
     if not REAL: (d / "cache/tests.tar.zst").unlink(missing_ok=True)
     p = subprocess.run([sys.executable, "-B", str(HERE / "judge.py"), n, *kinds], env=e, capture_output=True, text=True); assert p.returncode == 0, (n, p.stdout[-800:], p.stderr[-2500:]); return [json.loads((d / "out" / f"judge_{k.replace(chr(32), chr(95))}.json").read_text()) for k in kinds]
-for n, same, wrong, order, broke in (("aa", 4, 6, 4, 1), ("bb", 4, 4, 4, 0), ("cc", 7, 0, 0, 0)):
-    a, b = *judge(n, "own"), *judge(n, "обычная"); q = b["вопросы"]; assert a["вопросы"]["негодные"].keys() == ({"все: now {}"} if n == "aa" else set()) and (not REAL or a["проверки"]["запускают программу"] == {"aa": 2}.get(n, 1)), a
+with ThreadPoolExecutor(3) as pool: said = dict(zip(("aa", "bb", "cc"), pool.map(lambda n: (*judge(n, "own"), *judge(n, "обычная")), ("aa", "bb", "cc"))))
+for n, same, wrong, order, broke in (("aa", 7, 7, 7, 1), ("bb", 6, 4, 4, 0), ("cc", 9, 0, 0, 0)):
+    a, b = said[n]; q = b["вопросы"]; assert a["вопросы"]["негодные"].keys() == ({"все: now {}"} if n == "aa" else set()) and (not REAL or a["проверки"]["запускают программу"] == {"aa": 2}.get(n, 1)), a
     assert (q["ответила так же"], q["разошлись"], q["разошлись только порядком ключей"], q["то так, то эдак"]) == (same, wrong, order, 0) and (not REAL or b["проверки"]["сравнение"]["сломались"] == broke), b
-    if n == "aa": assert {"все: both {}", "запись: файлы"} < set(q["где разошлись"]) and a["вопросы"]["молчит"] == ["все: hang {}"], q
-# Порча: одна неверная правка в общем куске; сборка меняется, исходник библиотеки возвращается, судья отвечает по каждой программе
-lib_file = next((P / "cargo/git/checkouts").glob(f"craft-libs-*/{r2[:7]}/crates/a/src/lib.rs")); before = lib_file.read_text(); step("many", "harm.py", "2", "5", "aa", "bb", "cc"); h = json.loads((P / "many/out/harm.json").read_text())
-assert lib_file.read_text() == before and len(h["порчи"]) == 2 and all(x["было"] != x["стало"] and (P / f"many/cache/x/порча {x['номер']}/chimera").exists() for x in h["порчи"]), h
-seen = {n: [a["вопросы"]["разошлись"] for a in judge(n, "порча 1", "порча 2")] for n in ("cc",)}; print("порчи:", [(x["функция"], x["было"][:60], x["стало"][:60]) for x in h["порчи"]], "замечено в cc:", seen["cc"])
+    if n == "aa": assert {"все: both {}", "запись: папка/a.json"} < set(q["где разошлись"]) and a["вопросы"]["молчит"] == ["все: hang {}"], q
+# Порчи: в largest правка видна в ответах всегда; в quiet две правки из четырёх задевают только ветку для числа 77, которой никто не спрашивает, — их судья видеть не должен
+lib_file = next((P / "cargo/git/checkouts").glob(f"craft-libs-*/{r2[:7]}/crates/a/src/lib.rs")); before = lib_file.read_text(); step("many", "harm.py", "2", "3", "aa", "bb", "cc"); h = json.loads((P / "many/out/harm.json").read_text())
+assert lib_file.read_text() == before and sorted(x["функция"] for x in h["порчи"]) == ["largest", "quiet"] and all(x["было"] != x["стало"] and (P / f"many/cache/x/порча {x['номер']}/chimera").exists() for x in h["порчи"]), h
+hidden = [("78" in x["стало"] or "least - x" in x["стало"]) for x in h["порчи"]]; assert any(hidden), h["порчи"]
+with ThreadPoolExecutor(3) as pool: harms = list(pool.map(lambda n: [len(a["вопросы"]["разошлись по смыслу"]) for a in judge(n, "обычная", "порча 1", "порча 2")], ("aa", "bb", "cc")))
+for n, (plain, *each) in zip(("aa", "bb", "cc"), harms): assert [x == plain for x in each] == hidden, (n, plain, each, h["порчи"])
 print("цепочка верна" + ("" if REAL else " (архив проверок — заглушка)") + ": сборка по одной, осмотр, химера, три вида последнего шага, LTO, замеры; доля кусков химеры, известных по раздельным:", round(share, 4))

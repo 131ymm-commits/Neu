@@ -98,7 +98,7 @@ def quick(folder):
     return found
 
 if __name__ == "__main__":
-    kinds = [k for k in ("обычная", "закреплённая", "слитая", "lto") if (CACHE / "x" / k / "chimera").exists()]; files = [CACHE / "x/обычная" / a for a in apps]; one = CACHE / "x/обычная/chimera"
+    kinds = [k for k in ("обычная", "закреплённая", "слитая") if (CACHE / "x" / k / "chimera").exists()]; files = [CACHE / "x/обычная" / a for a in apps]; one = CACHE / "x/обычная/chimera"
     answer["части файла"] = {"chimera": sections(one), **{f.name: sections(f) for f in files}}; save()
     answer["архив, байт"] = {"раздельные, xz -9": packed(files, "xz", "-9", "-T4", "-c"), "химера, xz -9": packed([one], "xz", "-9", "-T4", "-c"), "раздельные, zstd с памятью 2 ГБ": packed(files, "zstd", "-19", "--long=31", "-T4", "-c"), "химера, zstd с памятью 2 ГБ": packed([one], "zstd", "-19", "--long=31", "-T4", "-c")}; save()
     chart(); save(); answer["память"] = {}

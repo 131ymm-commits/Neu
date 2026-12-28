@@ -1,6 +1,8 @@
 """ONION-10: сборка (внутри контейнера, с сетью).
   python3 -B build.py one КЛОН            ветвь Р: программа в своей папке, со своим списком версий; и её собственные проверки в архиве nextest
-  python3 -B build.py many КЛОН… [+lto]   ветви Х и О: химера и те же программы по одной из общей базы; ещё два вида последнего шага — закреплённые адреса и слияние одинакового кода
+  python3 -B build.py tree КЛОН           только дерево программы — судье: её собственные проверки читают из него образцы
+  python3 -B build.py many КЛОН… [+lto]   ветви Х и О: химера и те же программы по одной из общей базы; ещё два вида последнего шага — закреплённые адреса и слияние одинакового кода;
+                                          +lto — вместо этого одна сборка со сквозной оптимизацией, как у издателя; +list — только общий список версий, без сборки
 Рабочая папка /work, вывод /out, кеш /cache (в кеш — готовые файлы без таблицы имён)."""
 import json, os, shutil, subprocess, sys, time
 from pathlib import Path
@@ -35,23 +37,24 @@ def one(name):
     answer["проверки"] = {"код": code, "минут": round((time.time() - began) / 60, 1), "архив, байт": (CACHE / "tests.tar.zst").stat().st_size if not code else None, **({"конец": text.splitlines()[-15:]} if code else {})}; save("one"); (CACHE / ".save").touch()
     return 0
 
-def many(names, lto):
+def many(names, lto, only=False):
     trees = T.Trees(WORK); home, answer["химера"] = T.chimera(trees, names); answer["дерево"] = trees.notes; save("many"); (OUT / "pieces.json").write_text(json.dumps(trees.pieces(home, "--workspace"), ensure_ascii=False, indent=0) + "\n")
-    shutil.copy(home / "Cargo.toml", OUT / "chimera.toml"); answer["сборка"], bad = make(home, "--workspace", "--keep-going"); errors(bad, "errors"); save("many")
+    shutil.copy(home / "Cargo.lock", OUT / "chimera.lock")
+    if only: return 0
+    slow = {"CARGO_PROFILE_RELEASE_LTO": "thin", "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "1"} if lto else {}
+    shutil.copy(home / "Cargo.toml", OUT / "chimera.toml"); answer["сборка"], bad = make(home, "--workspace", "--keep-going", env=slow); errors(bad, "errors"); save("many")
     if answer["сборка"]["код"]: return 1
     names = [f"{n}-cli" for n in names]
-    def keep(kind, rel="target"): return {f: {"с таблицей имён": shutil.copy2(home / rel / "release" / f, (WORK / "bin" / kind).joinpath(f)).stat().st_size, "без неё": bare(home / rel / "release" / f, CACHE / "x" / kind / f)} for f in ["chimera", *names]}
+    def keep(kind): return {f: {"с таблицей имён": shutil.copy2(home / "target/release" / f, (WORK / "bin" / kind).joinpath(f)).stat().st_size, "без неё": bare(home / "target/release" / f, CACHE / "x" / kind / f)} for f in ["chimera", *names]}
     answer["размер"] = {}
-    for kind, link in (("обычная", ""), ("закреплённая", "-no-pie"), ("слитая", "-Wl,--icf=all")):
+    for kind, link in ((("lto", ""),) if lto else (("обычная", ""), ("закреплённая", "-no-pie"), ("слитая", "-Wl,--icf=all"))):
         (WORK / "bin" / kind).mkdir(parents=True); it, bad = ({}, {}) if not link else make(home, "--workspace", env={"CHIMERA_LINK": link}); errors(bad, f"errors_{kind}")
         if it.get("код"): answer.setdefault("не собралось", {})[kind] = it; continue
         answer["размер"][kind] = keep(kind); answer.setdefault("пересборка", {})[kind] = it; save("many")
     (CACHE / ".save").touch()
-    if lto:
-        (WORK / "bin/lto").mkdir(); it, bad = make(home, "--workspace", "--target-dir", str(home / "target-lto"), env={"CARGO_PROFILE_RELEASE_LTO": "thin", "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "1"}); errors(bad, "errors_lto"); answer["пересборка"]["lto"] = it
-        if not it["код"]: answer["размер"]["lto"] = keep("lto", "target-lto")
     (WORK / "crates.json").write_text(T.run("cargo", "metadata", "--format-version", "1", "--quiet", "--offline", cwd=home)[1]); save("many"); return 0
 
 if __name__ == "__main__":
     for d in (WORK, OUT, CACHE): d.mkdir(parents=True, exist_ok=True)
-    what, *rest = sys.argv[1:]; sys.exit(one(rest[0]) if what == "one" else many([n for n in rest if n != "+lto"] or T.ORDER, "+lto" in rest))
+    (WORK / "began").write_text(str(start))
+    what, *rest = sys.argv[1:]; sys.exit(one(rest[0]) if what == "one" else bool(T.Trees(WORK).tree(rest[0])) - 1 if what == "tree" else many([n for n in rest if n[0] != "+"] or T.ORDER, "+lto" in rest, "+list" in rest))

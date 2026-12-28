@@ -2,7 +2,7 @@
   python3 -B harm.py СКОЛЬКО ЗЕРНО КЛОН…
 Кусок — функция библиотеки издателя, которая попала в готовый файл каждой из названных программ. Порядок функций и место правки выбирает случай с записанным зерном; правка одна и механическая.
 Не собралась или имени в тексте библиотеки не нашлось однозначно — берётся следующая. Ответ: /out/harm.json и файлы /cache/x/порча N/chimera."""
-import json, random, re, shutil, sys
+import json, os, random, re, sys, time
 from pathlib import Path
 import build as B, tree as T
 from measure import symbols
@@ -44,13 +44,15 @@ def main(count, seed, names):
     tables = [{k[0] for k in symbols(WORK / "bin/обычная" / a)} for a in apps]; common = sorted(set.intersection(*tables)); pool = [(s, n) for s in common if (n := path_of(s)) and n[0] in where]; rng = random.Random(seed); rng.shuffle(pool)
     answer = {"зерно": seed, "программы": names, "функций библиотеки во всех": len(pool), "порчи": [], "пропущены": {}}; skip = lambda why: answer["пропущены"].__setitem__(why, answer["пропущены"].get(why, 0) + 1); base = {}
     def save(): (OUT / "harm.json").write_text(json.dumps(answer, ensure_ascii=False, indent=1) + "\n")
+    end = float((WORK / "began").read_text()) + 60 * float(os.environ.get("LIMIT", "290")); long = 0.0
     for sym, path in pool:
         if len(answer["порчи"]) == count: break
+        if time.time() + 75 * long > end: answer["не хватило времени"] = True; break
         crate, folder = where[path[0]]; hits = [(f, t, b) for f in sorted((folder / "src").rglob("*.rs")) if not re.search(r"tests?\b", f.stem) for t in [f.read_text()] for b in bodies(t, path[-1])]
         if len(hits) != 1: skip("имя не нашлось однозначно"); continue
         f, text, (a, b) = hits[0]; can = spots(text, a, b)
         if not can: skip("нечего менять"); continue
-        x, y, new = rng.choice(can); bad = text[:x] + new + text[y:]; f.chmod(0o644); f.write_text(bad); T.run("cargo", "clean", "--release", "--offline", "-p", crate, cwd=home); it, errors = B.make(home, "-p", "chimera", "--offline", minutes=60); f.write_text(text); base[crate] = 1
+        x, y, new = rng.choice(can); bad = text[:x] + new + text[y:]; f.chmod(0o644); f.write_text(bad); T.run("cargo", "clean", "--release", "--offline", "-p", crate, cwd=home); it, errors = B.make(home, "-p", "chimera", "--offline", minutes=60); f.write_text(text); base[crate] = 1; long = max(long, it["минут"])
         if it["код"]: skip("не собралась"); continue
         k = len(answer["порчи"]) + 1; B.bare(home / "target/release/chimera", CACHE / "x" / f"порча {k}" / "chimera"); line = text.count("\n", 0, x) + 1; shown = lambda t: t.splitlines()[line - 1].strip()[:200]
         answer["порчи"].append({"номер": k, "пакет": crate, "файл": str(f.relative_to(folder)), "строка": line, "функция": path[-1], "было": shown(text), "стало": shown(bad), "минут": it["минут"], "кусков пересобрано": it["кусков собрано"]}); save()
