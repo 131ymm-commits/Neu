@@ -1,0 +1,13 @@
+diff --git a/apps/fontcraft/src/library/compare.rs b/apps/fontcraft/src/library/compare.rs
+index 12be303..0c8ab4a 100644
+--- a/apps/fontcraft/src/library/compare.rs
++++ b/apps/fontcraft/src/library/compare.rs
+@@ -537,7 +537,7 @@ pub(super) fn follow_families(ctx: &Context, library: &mut Library, events: &[Co
+             {
+                 toggled.push((keys[0].clone(), true));
+             }
+-            CollectionEvent::Picked { key, mods } if click && !mods.shift && !mods.cmd => toggled.push((key.clone(), true)),
++            CollectionEvent::Picked { key, mods, .. } if click && !mods.shift && !mods.cmd => toggled.push((key.clone(), true)),
+             CollectionEvent::Preview(key) => toggled.push((key.clone(), false)),
+             _ => {}
+         }

@@ -1,0 +1,21 @@
+diff --git a/crates/ui-egui/src/framework.rs b/crates/ui-egui/src/framework.rs
+index 0449d12..1dadcc8 100644
+--- a/crates/ui-egui/src/framework.rs
++++ b/crates/ui-egui/src/framework.rs
+@@ -12,7 +12,7 @@
+ use std::sync::{Arc, OnceLock};
+ 
+ use craft_host::target::ShellInfo;
+-use craft_host::{AppIconSource, AppInfo, Host};
++use craft_host::{AppInfo, Host};
+ use craft_keymap::Overrides;
+ #[cfg(target_arch = "wasm32")]
+ use craft_ui::fonts::FontFetcher;
+@@ -170,7 +170,6 @@ pub fn install_headless(ctx: &egui::Context) {
+ pub(crate) fn host() -> Arc<Host> {
+     Arc::new(
+         Host::builder(AppInfo { id: "gridcraft", name: "GridCraft", version: env!("CARGO_PKG_VERSION") })
+-            .app_icon(AppIconSource::new(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.gridcraft.png")))
+             .build(),
+     )
+ }
