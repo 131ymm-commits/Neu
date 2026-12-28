@@ -1,0 +1,164 @@
+{
+ "программа": "wordcraft",
+ "раз": 20,
+ "всегда иначе, чем у Р": {
+  "О": [],
+  "обычная": []
+ },
+ "у самой Р непостоянны": [],
+ "только порядок ключей": [
+  "команды 17: execute {\"command\": \"readAloud.playPause\"}",
+  "команды 17: execute {\"command\": \"readAloud.next\"}",
+  "команды 17: execute {\"command\": \"readAloud.previous\"}",
+  "команды 17: execute {\"command\": \"readAloud.stop\"}",
+  "команды 17: execute {\"command\": \"readAloud.skipCitations\"}",
+  "команды 17: execute {\"command\": \"readAloud.status\"}"
+ ],
+ "только сжатие": [],
+ "вопросы": {
+  "команды 17: execute {\"command\": \"readAloud.playPause\"}": {
+   "Р": [
+    [
+     20,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": {\\n    \\\"end\\\": {\\n      \\\"off\\\": 24,\\n      \\\"path\\\": [\\n        0\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"start\\\": {\\n      \\\"off\\\": 0,\\n      \\\"path\\\": [\\n        0\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"text\\\": \\\"The Open Studio Handbook\\\"\\n  },\\n  \\\"error\\\": null,\\n  \\\"index\\\": 0,\\n  \\\"open\\\": true,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": true,\\n  \\\"state\\\": \\\"paused\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ]
+   ],
+   "О": [
+    [
+     20,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": {\\n    \\\"end\\\": {\\n      \\\"off\\\": 24,\\n      \\\"path\\\": [\\n        0\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"start\\\": {\\n      \\\"off\\\": 0,\\n      \\\"path\\\": [\\n        0\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"text\\\": \\\"The Open Studio Handbook\\\"\\n  },\\n  \\\"error\\\": null,\\n  \\\"index\\\": 0,\\n  \\\"open\\\": true,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": true,\\n  \\\"state\\\": \\\"paused\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ]
+   ],
+   "обычная": [
+    [
+     19,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": {\\n    \\\"end\\\": {\\n      \\\"off\\\": 24,\\n      \\\"path\\\": [\\n        0\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"start\\\": {\\n      \\\"off\\\": 0,\\n      \\\"path\\\": [\\n        0\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"text\\\": \\\"The Open Studio Handbook\\\"\\n  },\\n  \\\"error\\\": null,\\n  \\\"index\\\": 0,\\n  \\\"open\\\": true,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": true,\\n  \\\"state\\\": \\\"paused\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ],
+    [
+     1,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": {\\n    \\\"end\\\": {\\n      \\\"off\\\": 24,\\n      \\\"path\\\": [\\n        0\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"start\\\": {\\n      \\\"off\\\": 0,\\n      \\\"path\\\": [\\n        0\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"text\\\": \\\"The Open Studio Handbook\\\"\\n  },\\n  \\\"error\\\": null,\\n  \\\"index\\\": 0,\\n  \\\"open\\\": true,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": true,\\n  \\\"state\\\": \\\"playing\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ]
+   ]
+  },
+  "команды 17: execute {\"command\": \"readAloud.next\"}": {
+   "Р": [
+    [
+     20,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": {\\n    \\\"end\\\": {\\n      \\\"off\\\": 60,\\n      \\\"path\\\": [\\n        1\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"start\\\": {\\n      \\\"off\\\": 0,\\n      \\\"path\\\": [\\n        1\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"text\\\": \\\"How a small community of makers shares space, tools and time\\\"\\n  },\\n  \\\"error\\\": null,\\n  \\\"index\\\": 1,\\n  \\\"open\\\": true,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": true,\\n  \\\"state\\\": \\\"paused\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ]
+   ],
+   "О": [
+    [
+     20,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": {\\n    \\\"end\\\": {\\n      \\\"off\\\": 60,\\n      \\\"path\\\": [\\n        1\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"start\\\": {\\n      \\\"off\\\": 0,\\n      \\\"path\\\": [\\n        1\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"text\\\": \\\"How a small community of makers shares space, tools and time\\\"\\n  },\\n  \\\"error\\\": null,\\n  \\\"index\\\": 1,\\n  \\\"open\\\": true,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": true,\\n  \\\"state\\\": \\\"paused\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ]
+   ],
+   "обычная": [
+    [
+     19,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": {\\n    \\\"end\\\": {\\n      \\\"off\\\": 60,\\n      \\\"path\\\": [\\n        1\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"start\\\": {\\n      \\\"off\\\": 0,\\n      \\\"path\\\": [\\n        1\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"text\\\": \\\"How a small community of makers shares space, tools and time\\\"\\n  },\\n  \\\"error\\\": null,\\n  \\\"index\\\": 1,\\n  \\\"open\\\": true,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": true,\\n  \\\"state\\\": \\\"paused\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ],
+    [
+     1,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": {\\n    \\\"end\\\": {\\n      \\\"off\\\": 60,\\n      \\\"path\\\": [\\n        1\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"start\\\": {\\n      \\\"off\\\": 0,\\n      \\\"path\\\": [\\n        1\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"text\\\": \\\"How a small community of makers shares space, tools and time\\\"\\n  },\\n  \\\"error\\\": \\\"Read Aloud needs a speech program: install espeak-ng or Speech Dispatcher from your distribution's packages\\\",\\n  \\\"index\\\": 1,\\n  \\\"open\\\": true,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": true,\\n  \\\"state\\\": \\\"playing\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ]
+   ]
+  },
+  "команды 17: execute {\"command\": \"readAloud.previous\"}": {
+   "Р": [
+    [
+     20,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": {\\n    \\\"end\\\": {\\n      \\\"off\\\": 24,\\n      \\\"path\\\": [\\n        0\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"start\\\": {\\n      \\\"off\\\": 0,\\n      \\\"path\\\": [\\n        0\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"text\\\": \\\"The Open Studio Handbook\\\"\\n  },\\n  \\\"error\\\": null,\\n  \\\"index\\\": 0,\\n  \\\"open\\\": true,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": true,\\n  \\\"state\\\": \\\"paused\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ]
+   ],
+   "О": [
+    [
+     20,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": {\\n    \\\"end\\\": {\\n      \\\"off\\\": 24,\\n      \\\"path\\\": [\\n        0\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"start\\\": {\\n      \\\"off\\\": 0,\\n      \\\"path\\\": [\\n        0\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"text\\\": \\\"The Open Studio Handbook\\\"\\n  },\\n  \\\"error\\\": null,\\n  \\\"index\\\": 0,\\n  \\\"open\\\": true,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": true,\\n  \\\"state\\\": \\\"paused\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ]
+   ],
+   "обычная": [
+    [
+     19,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": {\\n    \\\"end\\\": {\\n      \\\"off\\\": 24,\\n      \\\"path\\\": [\\n        0\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"start\\\": {\\n      \\\"off\\\": 0,\\n      \\\"path\\\": [\\n        0\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"text\\\": \\\"The Open Studio Handbook\\\"\\n  },\\n  \\\"error\\\": null,\\n  \\\"index\\\": 0,\\n  \\\"open\\\": true,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": true,\\n  \\\"state\\\": \\\"paused\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ],
+    [
+     1,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": {\\n    \\\"end\\\": {\\n      \\\"off\\\": 24,\\n      \\\"path\\\": [\\n        0\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"start\\\": {\\n      \\\"off\\\": 0,\\n      \\\"path\\\": [\\n        0\\n      ],\\n      \\\"story\\\": \\\"body\\\"\\n    },\\n    \\\"text\\\": \\\"The Open Studio Handbook\\\"\\n  },\\n  \\\"error\\\": \\\"Read Aloud needs a speech program: install espeak-ng or Speech Dispatcher from your distribution's packages\\\",\\n  \\\"index\\\": 0,\\n  \\\"open\\\": true,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": true,\\n  \\\"state\\\": \\\"playing\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ]
+   ]
+  },
+  "команды 17: execute {\"command\": \"readAloud.stop\"}": {
+   "Р": [
+    [
+     20,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": null,\\n  \\\"error\\\": null,\\n  \\\"index\\\": 0,\\n  \\\"open\\\": false,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": true,\\n  \\\"state\\\": \\\"stopped\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ]
+   ],
+   "О": [
+    [
+     20,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": null,\\n  \\\"error\\\": null,\\n  \\\"index\\\": 0,\\n  \\\"open\\\": false,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": true,\\n  \\\"state\\\": \\\"stopped\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ]
+   ],
+   "обычная": [
+    [
+     19,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": null,\\n  \\\"error\\\": null,\\n  \\\"index\\\": 0,\\n  \\\"open\\\": false,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": true,\\n  \\\"state\\\": \\\"stopped\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ],
+    [
+     1,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": null,\\n  \\\"error\\\": \\\"Read Aloud needs a speech program: install espeak-ng or Speech Dispatcher from your distribution's packages\\\",\\n  \\\"index\\\": 0,\\n  \\\"open\\\": false,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": true,\\n  \\\"state\\\": \\\"stopped\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ]
+   ]
+  },
+  "команды 17: execute {\"command\": \"readAloud.skipCitations\"}": {
+   "Р": [
+    [
+     20,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": null,\\n  \\\"error\\\": null,\\n  \\\"index\\\": 0,\\n  \\\"open\\\": false,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": false,\\n  \\\"state\\\": \\\"stopped\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ]
+   ],
+   "О": [
+    [
+     20,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": null,\\n  \\\"error\\\": null,\\n  \\\"index\\\": 0,\\n  \\\"open\\\": false,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": false,\\n  \\\"state\\\": \\\"stopped\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ]
+   ],
+   "обычная": [
+    [
+     19,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": null,\\n  \\\"error\\\": null,\\n  \\\"index\\\": 0,\\n  \\\"open\\\": false,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": false,\\n  \\\"state\\\": \\\"stopped\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ],
+    [
+     1,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": null,\\n  \\\"error\\\": \\\"Read Aloud needs a speech program: install espeak-ng or Speech Dispatcher from your distribution's packages\\\",\\n  \\\"index\\\": 0,\\n  \\\"open\\\": false,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": false,\\n  \\\"state\\\": \\\"stopped\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ]
+   ]
+  },
+  "команды 17: execute {\"command\": \"readAloud.status\"}": {
+   "Р": [
+    [
+     20,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": null,\\n  \\\"error\\\": null,\\n  \\\"index\\\": 0,\\n  \\\"open\\\": false,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": false,\\n  \\\"state\\\": \\\"stopped\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ]
+   ],
+   "О": [
+    [
+     20,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": null,\\n  \\\"error\\\": null,\\n  \\\"index\\\": 0,\\n  \\\"open\\\": false,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": false,\\n  \\\"state\\\": \\\"stopped\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ]
+   ],
+   "обычная": [
+    [
+     19,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": null,\\n  \\\"error\\\": null,\\n  \\\"index\\\": 0,\\n  \\\"open\\\": false,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": false,\\n  \\\"state\\\": \\\"stopped\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ],
+    [
+     1,
+     "{\"content\": [{\"text\": \"{\\n  \\\"count\\\": 53,\\n  \\\"current\\\": null,\\n  \\\"error\\\": \\\"Read Aloud needs a speech program: install espeak-ng or Speech Dispatcher from your distribution's packages\\\",\\n  \\\"index\\\": 0,\\n  \\\"open\\\": false,\\n  \\\"rate\\\": 1.0,\\n  \\\"skipCitations\\\": false,\\n  \\\"state\\\": \\\"stopped\\\"\\n}\", \"type\": \"text\"}], \"isError\": false}"
+    ]
+   ]
+  }
+ }
+}
