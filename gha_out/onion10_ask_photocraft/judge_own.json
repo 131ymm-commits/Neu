@@ -1,0 +1,38 @@
+{
+ "программа": "photocraft",
+ "вид": "own",
+ "минут всего": 0.3,
+ "вопросы": {
+  "вопросов": 1203,
+  "годных": 1198,
+  "молчит": [],
+  "закончилась": [],
+  "негодные": {
+   "команды 5: command_run {\"id\": \"filter.render.clouds\"}": [
+    "lter\\\":\\\"clouds\\\",\\\"foreground\\\":[0.0,0.0,0.0,1.0],\\\"seed\\\":623249468},\\\"layer\\\":2}\"}], \"isError\": false}",
+    "lter\\\":\\\"clouds\\\",\\\"foreground\\\":[0.0,0.0,0.0,1.0],\\\"seed\\\":715974768},\\\"layer\\\":2}\"}], \"isError\": false}"
+   ],
+   "команды 5: command_run {\"id\": \"filter.render.differenceClouds\"}": [
+    "lter\\\":\\\"clouds\\\",\\\"foreground\\\":[0.0,0.0,0.0,1.0],\\\"seed\\\":2802919307},\\\"layer\\\":2}\"}], \"isError\": false}",
+    "lter\\\":\\\"clouds\\\",\\\"foreground\\\":[0.0,0.0,0.0,1.0],\\\"seed\\\":3066996062},\\\"layer\\\":2}\"}], \"isError\": false}"
+   ],
+   "команды 19: command_run {\"id\": \"filter.lensCorrection\"}": [
+    "ype\": \"text\", \"text\": \"{\\\"angle\\\":0.0,\\\"layer\\\":3,\\\"ms\\\":0.8372040000000001,\\\"params\\\":{\\\"angle\\\":0.0,\\\"profile\\\":\\\"none\\\",\\\"scale\\\":100.0},\\\"profile\\\":null,\\\"s",
+    "ype\": \"text\", \"text\": \"{\\\"angle\\\":0.0,\\\"layer\\\":3,\\\"ms\\\":0.824094,\\\"params\\\":{\\\"angle\\\":0.0,\\\"profile\\\":\\\"none\\\",\\\"scale\\\":100.0},\\\"profile\\\":null,\\\"scale\\\":100"
+   ],
+   "команды 19: command_run {\"id\": \"filter.adaptiveWideAngle\"}": [
+    "666666666664,\\\"layer\\\":3,\\\"model\\\":\\\"perspective\\\",\\\"ms\\\":0.82092,\\\"params\\\":{\\\"constraints\\\":[],\\\"cropFactor\\\":1.0,\\\"focalLength\\\":0.0,\\\"model\\\":\\\"auto\\\",\\\"sca",
+    "666666666664,\\\"layer\\\":3,\\\"model\\\":\\\"perspective\\\",\\\"ms\\\":0.910513,\\\"params\\\":{\\\"constraints\\\":[],\\\"cropFactor\\\":1.0,\\\"focalLength\\\":0.0,\\\"model\\\":\\\"auto\\\",\\\"sc"
+   ],
+   "команды 19: command_run {\"id\": \"filter.cameraRaw\"}": [
+    ": \"text\", \"text\": \"{\\\"identity\\\":true,\\\"layer\\\":3,\\\"ms\\\":0.029794}\"}], \"isError\": false}",
+    ": \"text\", \"text\": \"{\\\"identity\\\":true,\\\"layer\\\":3,\\\"ms\\\":0.030395}\"}], \"isError\": false}"
+   ]
+  }
+ },
+ "проверки": {
+  "всего": 135,
+  "запускают программу": 94,
+  "проходят дважды": 94
+ }
+}
