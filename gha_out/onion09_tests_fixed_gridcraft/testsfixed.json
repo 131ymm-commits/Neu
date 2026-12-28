@@ -1,0 +1,95 @@
+{
+ "клон": "gridcraft",
+ "снимок": "e21e9d49cb418aff697e7ca6f5ea354aacbf5816",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "craft-libs": [
+   "d525cf04982a"
+  ],
+  "winprint.rs": [
+   "74f630be45b7",
+   "ec99944368d2"
+  ],
+  "egui": [
+   "2bb73d8a200c"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [
+  "repository = \"https://github.com/storytold/gridcraft\""
+ ],
+ "ставит себе": [],
+ "своя ревизия": "d525cf04982a",
+ "минут всего": 47.9,
+ "своя": {
+  "всего проверок": 6566,
+  "доля": "1/3",
+  "запущено": 2222,
+  "прошли оба раза": 2221,
+  "не прошли оба раза": 1,
+  "сборка, минут": 23.4,
+  "минут": 24.8,
+  "примеры непрошедших": [
+   "gridcraft-ui-egui::it interaction::column_autocomplete_folds_case_beyond_ascii"
+  ]
+ },
+ "общая": {
+  "подмен добавлено": [
+   "hayro",
+   "hayro-cmap",
+   "hayro-interpret",
+   "hayro-postscript",
+   "krilla",
+   "kurbo",
+   "linesweeper",
+   "simplecss",
+   "skrifa",
+   "usvg",
+   "vello_common",
+   "vello_cpu"
+  ],
+  "подмен убрано": [],
+  "поднять пакетов": 20,
+  "поднялось": 20,
+  "всего проверок": 6566,
+  "доля": "1/3",
+  "запущено": 2222,
+  "прошли оба раза": 2217,
+  "не прошли оба раза": 5,
+  "сборка, минут": 21.6,
+  "минут": 23.0,
+  "примеры непрошедших": [
+   "gridcraft-ui-egui control::tests::agent_input_frames::the_persons_own_draft_is_still_autosaved",
+   "gridcraft-ui-egui control::tests::agent_writes::autosave_keeps_changes_made_by_an_agents_queued_input_inside_its_folders",
+   "gridcraft-ui-egui control::tests::agents::agent_requests_stay_in_the_agent_folders",
+   "gridcraft-ui-egui control::tests::agents::agents_link_follows_the_switch",
+   "gridcraft-ui-egui::it interaction::column_autocomplete_folds_case_beyond_ascii"
+  ]
+ },
+ "сравнение": {
+  "проверок, проходящих на своей": 2221,
+  "из них проходят на общей": 2217,
+  "сломались": 4,
+  "исчезли": 0,
+  "то так, то эдак": 0,
+  "починились": 0,
+  "какие сломались": [
+   "gridcraft-ui-egui control::tests::agent_input_frames::the_persons_own_draft_is_still_autosaved",
+   "gridcraft-ui-egui control::tests::agent_writes::autosave_keeps_changes_made_by_an_agents_queued_input_inside_its_folders",
+   "gridcraft-ui-egui control::tests::agents::agent_requests_stay_in_the_agent_folders",
+   "gridcraft-ui-egui control::tests::agents::agents_link_follows_the_switch"
+  ],
+  "какие исчезли": []
+ },
+ "почему сломались": {
+  "gridcraft-ui-egui control::tests::agent_input_frames::the_persons_own_draft_is_still_autosaved": "thread 'control::tests::agent_input_frames::the_persons_own_draft_is_still_autosaved' (50718) panicked at crates/ui-egui/src/control/tests.rs:1294:56\nthread 'control::tests::agent_input_frames::the_persons_own_draft_is_still_autosaved' (50718) panicked at crates/ui-egui/src/control/tests.rs:1294:56:\nthe window publishes its connection while agents may use it\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "gridcraft-ui-egui control::tests::agent_writes::autosave_keeps_changes_made_by_an_agents_queued_input_inside_its_folders": "thread 'control::tests::agent_writes::autosave_keeps_changes_made_by_an_agents_queued_input_inside_its_folders' (50730) panicked at crates/ui-egui/src/control/tests.rs:1294:56\nthread 'control::tests::agent_writes::autosave_keeps_changes_made_by_an_agents_queued_input_inside_its_folders' (50730) panicked at crates/ui-egui/src/control/tests.rs:1294:56:\nthe window publishes its connection while agents may use it\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "gridcraft-ui-egui control::tests::agents::agent_requests_stay_in_the_agent_folders": "thread 'control::tests::agents::agent_requests_stay_in_the_agent_folders' (50736) panicked at crates/ui-egui/src/control/tests.rs:1294:56\nthread 'control::tests::agents::agent_requests_stay_in_the_agent_folders' (50736) panicked at crates/ui-egui/src/control/tests.rs:1294:56:\nthe window publishes its connection while agents may use it\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "gridcraft-ui-egui control::tests::agents::agents_link_follows_the_switch": "thread 'control::tests::agents::agents_link_follows_the_switch' (50742) panicked at crates/ui-egui/src/control/tests.rs:1327:63\nthread 'control::tests::agents::agents_link_follows_the_switch' (50742) panicked at crates/ui-egui/src/control/tests.rs:1327:63:\nthe switch is on: agents can connect\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+ }
+}
