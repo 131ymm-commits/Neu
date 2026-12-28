@@ -1,0 +1,473 @@
+##### photocraft-cli 
+photocraft-cli: headless PhotoCraft
+
+Usage: photocraft-cli <COMMAND>
+
+Commands:
+  convert      Convert between formats (.pcraft, .psd, .png, .jpg, .tif, .webp, .exr, …)
+  info         Print the document as JSON (size, mode, depth, layer tree)
+  run          Open a file (or start a new document), run engine commands in order, save the result
+  batch        Apply an action list to every image in a directory
+  droplet      Run a droplet (File › Automate › Create Droplet) on images and folders
+  commands     Summarize the engine commands by group, list a group, or show the parameters of command IDs
+  perf-report  Time a fixed set of operations on this computer and write an anonymous performance report
+  mcp          Run the MCP server on stdio, kept inside --automation-read-root and --automation-write-root; refuses to start without both, unless --bridge reaches a running app
+  serve        Keep one headless session open and answer JSON lines on stdio, or on 127.0.0.1:<PORT>
+  help         Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+
+A series of pictures or many steps? Use `serve`, which keeps one session open.
+
+##### photocraft-cli convert
+Convert between formats (.pcraft, .psd, .png, .jpg, .tif, .webp, .exr, …)
+
+An <OUT> that is the <IN> file is refused, as the result would replace the original; --in-place allows it.
+
+Usage: photocraft-cli convert [OPTIONS] <IN> <OUT>
+
+Arguments:
+  <IN>
+          The file to read
+
+  <OUT>
+          The file to write; its extension picks the format unless --format is given
+
+Options:
+      --in-place
+          Allow an <OUT> that is the <IN> file, replacing the original
+
+      --approve-high-memory
+          Explicitly approve high-memory PSD/PSB imports within the hard memory budget
+
+      --pdf-dpi <DPI>
+          PDF import resolution in DPI (default 300)
+
+      --pdf-pages <PDF_PAGES>
+          PDF pages to import, 1-based: "3" or "2-7" (default all)
+
+      --pdf-editable
+          Import PDF paths and embedded-font text as editable layers (experimental; unsupported pages fall back to raster, and embedded fonts may change when edited or reopened)
+
+      --gpu
+          Prefer GPU rendering, falling back to CPU when unavailable or unsupported
+
+      --no-gpu
+          Use CPU rendering, overriding PHOTOCRAFT_GPU
+
+      --format <EXT>
+          Output format, overriding the output's extension (png, jpg, tif, webp, …)
+
+      --quality <1-100>
+          JPEG or WebP quality, 1-100. A WebP written with a quality is lossy, without one lossless
+
+      --tiff-layers
+          Keep the layers in TIFF output (Photoshop layer data); TIFF output is flat without it
+
+      --tiff-compression <none|lzw|zip>
+          Compress TIFF output: none (the default), lzw or zip
+
+      --tiff-transparency <on|off>
+          TIFF Save Transparency: on keeps the transparency (ahead of any alpha or spot channels), off composites the image over white. Without it: kept unless the document has alpha or spot channels
+
+      --tiff-pyramid
+          Also write a TIFF image pyramid: half-size copies after the full image
+
+      --tga-bits <24|32>
+          A TGA's bits per pixel: 32 writes the alpha channel (or else the transparency) as its alpha, 24 none. Without it: 32 with an alpha channel or transparency, else 24
+
+      --dpx-bits <8|10|12|16>
+          A DPX's bits per sample. Without it: 8 for an 8-bit document, else 16
+
+      --dds-compression <none|bc1|bc2|bc3>
+          A DDS texture's compression: none (uncompressed, the default), bc1 (DXT1: alpha on or off), bc2 (DXT3) or bc3 (DXT5)
+
+      --dds-mipmaps
+          Also write a DDS texture's full mip chain
+
+      --jpeg-format <baseline|optimized|progressive>
+          A JPEG's scans, as JPEG Options picks them: baseline (the default), optimized (Huffman tables fitted to the image; RGB is written 4:2:0 and keeps the standard tables, so only Gray and CMYK shrink) or progressive
+
+      --pcraft-full-composite
+          Request the flattened document at its canvas size in .pcraft output as composite/full.png; it may be omitted. Check the manifest's full_composite member
+
+      --no-maximize-compatibility
+          A layered PSD/PSB stores Photoshop's white placeholder instead of the merged image (Maximize Compatibility off): a smaller file and a faster save, but readers that show only the merged image see white. Bitmap, Indexed Color and Duotone documents still write the real image
+
+      --metadata <all|none|scrub>
+          Flat export metadata: all (default) keeps XMP, text and EXIF; none omits XMP, text and a PDF's notes; scrub also omits EXIF and any resolution stored in EXIF. ICC profiles follow the usual rules. Scrub requires a flat raster output; PSD, PSB and .pcraft otherwise keep their XMP
+
+      --scratch-dir <DIR>
+          Use this local directory to spill pixel tiles for the lifetime of the command
+
+      --no-system-fonts
+          Draw text with the bundled fonts only, not those installed on this computer (PHOTOCRAFT_NO_SYSTEM_FONTS=1 does the same)
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+##### photocraft-cli info
+Print the document as JSON (size, mode, depth, layer tree)
+
+Usage: photocraft-cli info [OPTIONS] <FILE>
+
+Arguments:
+  <FILE>  
+
+Options:
+      --compact              One line of JSON instead of pretty-printed
+      --approve-high-memory  Explicitly approve high-memory PSD/PSB imports within the hard memory budget
+      --detail               Also list every text run and paragraph run, anti-aliasing and full layer-effect settings
+      --scratch-dir <DIR>    Use this local directory to spill pixel tiles for the lifetime of the command
+      --no-system-fonts      Draw text with the bundled fonts only, not those installed on this computer (PHOTOCRAFT_NO_SYSTEM_FONTS=1 does the same)
+  -h, --help                 Print help
+  -V, --version              Print version
+
+##### photocraft-cli run
+Open a file (or start a new document), run engine commands in order, save the result
+
+Prints each command's JSON result. Give <FILE> or --new, and at least one --cmd or --out. Photomerge and Merge to HDR Pro can start the command list with their own input paths. An --out that is an input file is refused unless --in-place is given.
+
+Usage: photocraft-cli run [OPTIONS] <--cmd <ID>|--out <FILE>> [FILE]
+
+Arguments:
+  [FILE]
+          The document to open
+
+Options:
+      --new <JSON>
+          Start from a new document with these JSON parameters instead of opening a file
+
+      --cmd <ID>
+          An engine command to run; repeat for several, run in order
+
+      --params <JSON>
+          JSON parameters for the preceding --cmd, once per command (default {})
+
+      --out <FILE>
+          Save the result to this file
+
+      --in-place
+          Allow --out to replace an input file
+
+      --approve-high-memory
+          Explicitly approve high-memory PSD/PSB imports within the hard memory budget
+
+      --gpu
+          Prefer GPU rendering, falling back to CPU when unavailable or unsupported
+
+      --no-gpu
+          Use CPU rendering, overriding PHOTOCRAFT_GPU
+
+      --format <EXT>
+          Output format, overriding the output's extension (png, jpg, tif, webp, …)
+
+      --quality <1-100>
+          JPEG or WebP quality, 1-100. A WebP written with a quality is lossy, without one lossless
+
+      --tiff-layers
+          Keep the layers in TIFF output (Photoshop layer data); TIFF output is flat without it
+
+      --tiff-compression <none|lzw|zip>
+          Compress TIFF output: none (the default), lzw or zip
+
+      --tiff-transparency <on|off>
+          TIFF Save Transparency: on keeps the transparency (ahead of any alpha or spot channels), off composites the image over white. Without it: kept unless the document has alpha or spot channels
+
+      --tiff-pyramid
+          Also write a TIFF image pyramid: half-size copies after the full image
+
+      --tga-bits <24|32>
+          A TGA's bits per pixel: 32 writes the alpha channel (or else the transparency) as its alpha, 24 none. Without it: 32 with an alpha channel or transparency, else 24
+
+      --dpx-bits <8|10|12|16>
+          A DPX's bits per sample. Without it: 8 for an 8-bit document, else 16
+
+      --dds-compression <none|bc1|bc2|bc3>
+          A DDS texture's compression: none (uncompressed, the default), bc1 (DXT1: alpha on or off), bc2 (DXT3) or bc3 (DXT5)
+
+      --dds-mipmaps
+          Also write a DDS texture's full mip chain
+
+      --jpeg-format <baseline|optimized|progressive>
+          A JPEG's scans, as JPEG Options picks them: baseline (the default), optimized (Huffman tables fitted to the image; RGB is written 4:2:0 and keeps the standard tables, so only Gray and CMYK shrink) or progressive
+
+      --pcraft-full-composite
+          Request the flattened document at its canvas size in .pcraft output as composite/full.png; it may be omitted. Check the manifest's full_composite member
+
+      --no-maximize-compatibility
+          A layered PSD/PSB stores Photoshop's white placeholder instead of the merged image (Maximize Compatibility off): a smaller file and a faster save, but readers that show only the merged image see white. Bitmap, Indexed Color and Duotone documents still write the real image
+
+      --metadata <all|none|scrub>
+          Flat export metadata: all (default) keeps XMP, text and EXIF; none omits XMP, text and a PDF's notes; scrub also omits EXIF and any resolution stored in EXIF. ICC profiles follow the usual rules. Scrub requires a flat raster output; PSD, PSB and .pcraft otherwise keep their XMP
+
+      --scratch-dir <DIR>
+          Use this local directory to spill pixel tiles for the lifetime of the command
+
+      --no-system-fonts
+          Draw text with the bundled fonts only, not those installed on this computer (PHOTOCRAFT_NO_SYSTEM_FONTS=1 does the same)
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+A series of pictures or many steps should use `photocraft-cli serve`, which keeps one session open.
+
+##### photocraft-cli batch
+Apply an action list to every image in a directory
+
+A Photoshop Actions file (.atn) is a set: its action --action names plays, as below. JSON steps are [id, params] pairs, {"command": id, "params": {…}} objects or bare ids, as a recorded action or droplet stores them (a list, or wrapped in {"actions": …}, {"steps": …} or a droplet). An Actions set (the Actions panel's actions.json, {"actions": [{"name", "steps"}…]}) plays the action --action names (needed when the set holds more than one) with the whole set loaded, so its steps can play other actions of the set.
+
+Usage: photocraft-cli batch [OPTIONS] --actions <FILE> --in <DIR> --out <DIR>
+
+Options:
+      --actions <FILE>
+          The action list: actions.json, a droplet, or a Photoshop Actions file (.atn)
+
+      --action <NAME>
+          Which action of an Actions set to play
+
+      --in <DIR>
+          The folder of images to process
+
+      --out <DIR>
+          The folder to write the results to, as <stem>.<ext>
+
+      --in-place
+          An --out folder that is the --in folder is refused, as the results would replace the originals; --in-place allows it
+
+      --recursive
+          Include images in subfolders; every result goes straight into --out, so a later file of the same name replaces an earlier one
+
+      --naming <TEMPLATE>
+          Name each result with Batch tokens such as {name}, {serial}, {date}, and {ext}
+
+      --start-serial <1-4294967295>
+          First serial number used by --naming
+
+      --stop-on-error
+          Stop after the first failed input
+
+      --error-log <FILE>
+          Write failed inputs and reasons to this text file
+
+      --approve-high-memory
+          Explicitly approve high-memory PSD/PSB imports within the hard memory budget
+
+      --gpu
+          Prefer GPU rendering, falling back to CPU when unavailable or unsupported
+
+      --no-gpu
+          Use CPU rendering, overriding PHOTOCRAFT_GPU
+
+      --format <EXT>
+          Output format, overriding the output's extension (png, jpg, tif, webp, …)
+
+      --quality <1-100>
+          JPEG or WebP quality, 1-100. A WebP written with a quality is lossy, without one lossless
+
+      --tiff-layers
+          Keep the layers in TIFF output (Photoshop layer data); TIFF output is flat without it
+
+      --tiff-compression <none|lzw|zip>
+          Compress TIFF output: none (the default), lzw or zip
+
+      --tiff-transparency <on|off>
+          TIFF Save Transparency: on keeps the transparency (ahead of any alpha or spot channels), off composites the image over white. Without it: kept unless the document has alpha or spot channels
+
+      --tiff-pyramid
+          Also write a TIFF image pyramid: half-size copies after the full image
+
+      --tga-bits <24|32>
+          A TGA's bits per pixel: 32 writes the alpha channel (or else the transparency) as its alpha, 24 none. Without it: 32 with an alpha channel or transparency, else 24
+
+      --dpx-bits <8|10|12|16>
+          A DPX's bits per sample. Without it: 8 for an 8-bit document, else 16
+
+      --dds-compression <none|bc1|bc2|bc3>
+          A DDS texture's compression: none (uncompressed, the default), bc1 (DXT1: alpha on or off), bc2 (DXT3) or bc3 (DXT5)
+
+      --dds-mipmaps
+          Also write a DDS texture's full mip chain
+
+      --jpeg-format <baseline|optimized|progressive>
+          A JPEG's scans, as JPEG Options picks them: baseline (the default), optimized (Huffman tables fitted to the image; RGB is written 4:2:0 and keeps the standard tables, so only Gray and CMYK shrink) or progressive
+
+      --pcraft-full-composite
+          Request the flattened document at its canvas size in .pcraft output as composite/full.png; it may be omitted. Check the manifest's full_composite member
+
+      --no-maximize-compatibility
+          A layered PSD/PSB stores Photoshop's white placeholder instead of the merged image (Maximize Compatibility off): a smaller file and a faster save, but readers that show only the merged image see white. Bitmap, Indexed Color and Duotone documents still write the real image
+
+      --metadata <all|none|scrub>
+          Flat export metadata: all (default) keeps XMP, text and EXIF; none omits XMP, text and a PDF's notes; scrub also omits EXIF and any resolution stored in EXIF. ICC profiles follow the usual rules. Scrub requires a flat raster output; PSD, PSB and .pcraft otherwise keep their XMP
+
+      --scratch-dir <DIR>
+          Use this local directory to spill pixel tiles for the lifetime of the command
+
+      --no-system-fonts
+          Draw text with the bundled fonts only, not those installed on this computer (PHOTOCRAFT_NO_SYSTEM_FONTS=1 does the same)
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+##### photocraft-cli droplet
+Run a droplet (File › Automate › Create Droplet) on images and folders
+
+Usage: photocraft-cli droplet [OPTIONS] <FILE.pcdroplet> <FILE-OR-DIR>...
+
+Arguments:
+  <FILE.pcdroplet>  The droplet to run
+  <FILE-OR-DIR>...  Images and folders to run it on
+
+Options:
+      --out <DIR>        Override the output folder. Omit for Save and Close droplets
+      --no-system-fonts  Draw text with the bundled fonts only, not those installed on this computer (PHOTOCRAFT_NO_SYSTEM_FONTS=1 does the same)
+  -h, --help             Print help
+  -V, --version          Print version
+
+##### photocraft-cli commands
+Summarize the engine commands by group, list a group, or show the parameters of command IDs
+
+Usage: photocraft-cli commands [OPTIONS] [ID|GROUP]...
+
+Arguments:
+  [ID|GROUP]...  Command IDs to describe, or groups (the part before the first dot) to list
+
+Options:
+      --all            Every command with its label and menu
+      --json           Print JSON: every command, or the ones asked for
+      --filter <TEXT>  Only the commands matching this text
+  -h, --help           Print help
+  -V, --version        Print version
+
+##### photocraft-cli perf-report
+Time a fixed set of operations on this computer and write an anonymous performance report
+
+The report is a JSON file with the times, the processor, memory and system, and the installed plug-ins. It holds no names and no paths, and nothing is sent anywhere. The desktop app's Help > Performance Report also times the window and lists your changed settings.
+
+Usage: photocraft-cli perf-report [OPTIONS]
+
+Options:
+      --out <FILE>
+          Write the report to this file; without it, it goes to standard output
+
+      --quick
+          Small pictures and one run each: a check that everything works, not a measurement
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+##### photocraft-cli mcp
+Run the MCP server on stdio, kept inside --automation-read-root and --automation-write-root; refuses to start without both, unless --bridge reaches a running app
+
+With both roots it works in the open PhotoCraft window when the person lets agents use it (ArtCraft Launcher › Settings › AI agents) and the window's agent folders lie inside the roots, otherwise headless inside them; --headless is always headless. The open window is found again on every call, with no port or token to configure. Prefer absolute root paths in MCP client configurations. Bridge (--bridge or PHOTOCRAFT_CONTROL_PORT): a running `photocraft --control <port>`, which keeps agents to its own automation folders (its root flags, else the agent folders in its preferences); it needs no roots here, root flags are refused, and the token flags require it.
+
+Usage: photocraft-cli mcp [OPTIONS]
+
+Options:
+      --headless
+          Always work headless, without the open window
+
+      --scratch-dir <DIR>
+          Use this local directory to spill pixel tiles while running with --headless
+
+      --when-closed <launch|headless|error>
+          While agents may use PhotoCraft but it is closed: start it, serve a headless session, or fail (default: the app's When PhotoCraft Is Closed setting)
+
+      --bridge <127.0.0.1:PORT>
+          Bridge to the PhotoCraft app listening here instead of a headless engine; a bare port means 127.0.0.1:<PORT>
+          
+          [env: PHOTOCRAFT_CONTROL_PORT=]
+
+      --gpu
+          Prefer GPU rendering, falling back to CPU when unavailable or unsupported
+
+      --no-gpu
+          Use CPU rendering, overriding PHOTOCRAFT_GPU
+
+      --control-token <64-HEX>
+          The control token (64 hex digits)
+          
+          [env: PHOTOCRAFT_CONTROL_TOKEN]
+
+      --control-token-file <PATH>
+          A file holding the control token, used instead of --control-token (a server creates it when missing)
+          
+          [env: PHOTOCRAFT_CONTROL_TOKEN_FILE=]
+
+      --automation-read-root <DIR>
+          Ordered folders automation may read from; repeat for more roots (none without it)
+
+      --automation-write-root <DIR>
+          The folder automation may write to (none without it)
+
+      --no-system-fonts
+          Draw text with the bundled fonts only, not those installed on this computer (PHOTOCRAFT_NO_SYSTEM_FONTS=1 does the same)
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+##### photocraft-cli serve
+Keep one headless session open and answer JSON lines on stdio, or on 127.0.0.1:<PORT>
+
+Each request is a JSON line {"id", "method", "params"}. Methods: engine.execute, jobs.list/cancel, engine.commands, doc.open/new/place/save/exportLayers/exportDataSets/importDataSets/inspect/render/select/close, doc.replaceSmartObject, session.list, batch, methods (docs/control-protocol.md#headless-server). The token flags require --port (or PHOTOCRAFT_CONTROL_PORT); stdio needs no control token.
+
+Usage: photocraft-cli serve [OPTIONS]
+
+Options:
+      --port <PORT>
+          Listen on 127.0.0.1:<PORT> instead of stdio
+          
+          [env: PHOTOCRAFT_CONTROL_PORT=]
+
+      --gpu
+          Prefer GPU rendering, falling back to CPU when unavailable or unsupported
+
+      --no-gpu
+          Use CPU rendering, overriding PHOTOCRAFT_GPU
+
+      --control-token <64-HEX>
+          The control token (64 hex digits)
+          
+          [env: PHOTOCRAFT_CONTROL_TOKEN]
+
+      --control-token-file <PATH>
+          A file holding the control token, used instead of --control-token (a server creates it when missing)
+          
+          [env: PHOTOCRAFT_CONTROL_TOKEN_FILE=]
+
+      --automation-read-root <DIR>
+          Ordered folders automation may read from; repeat for more roots (none without it)
+
+      --automation-write-root <DIR>
+          The folder automation may write to (none without it)
+
+      --scratch-dir <DIR>
+          Use this local directory to spill pixel tiles for the lifetime of the command
+
+      --no-system-fonts
+          Draw text with the bundled fonts only, not those installed on this computer (PHOTOCRAFT_NO_SYSTEM_FONTS=1 does the same)
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+

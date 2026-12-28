@@ -1,0 +1,33 @@
+{
+ "--version": [
+  0,
+  "photocraft-cli 0.24.6 (dev build, be38fb56c)"
+ ],
+ "подкоманды": [
+  "batch",
+  "commands",
+  "convert",
+  "droplet",
+  "info",
+  "mcp",
+  "perf-report",
+  "run",
+  "serve"
+ ],
+ "разговор": {
+  "слова": [
+   "mcp",
+   "--headless",
+   "--automation-read-root",
+   "{r}",
+   "--automation-write-root",
+   "{r}"
+  ],
+  "ответила": true,
+  "о себе": {
+   "name": "photocraft",
+   "version": "0.24.6"
+  }
+ },
+ "инструментов": 20
+}

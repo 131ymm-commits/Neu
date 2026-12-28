@@ -1,0 +1,1063 @@
+[
+{
+"name": "agent_folders",
+"title": "Agent folders",
+"description": "Where this app opens and saves files for agents. Put files the app should open in read_folder (or a folder below it) and find what it saves in write_folder. Both are usually the app's agent folder in Documents/ArtCraft/Agents; the person may have set others. null means the app has no such folder now. Paths passed to other tools may be relative to these folders.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"type": "object"
+},
+"annotations": {
+"title": "Agent folders",
+"readOnlyHint": true,
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false
+}
+},
+{
+"name": "command_batch",
+"title": "Command batch",
+"description": "Run several engine commands in one call, in order (fewer round trips). Returns {completed, failed, results:[{ok, result|error}]}; stops at the first error unless stop_on_error is false. Not an atomic transaction: earlier successful steps stay applied (no rollback).",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"additionalProperties": false,
+"properties": {
+"steps": {
+"description": "Commands to run in order: `[{\"id\": \"layer.new.layer\", \"params\": {\"name\": \"Ink\"}}, …]`. A\nstep with `\"wait\": false` starts a long command as a background job (its result is\n`{\"job\": id}`, as in `command_run`); later steps that edit the same document fail until\nthe job ends.",
+"items": {
+"additionalProperties": false,
+"properties": {
+"id": {
+"description": "Command id, e.g. `layer.new.layer`, `filter.blur.gaussianBlur`.",
+"type": "string"
+},
+"params": {
+"default": null,
+"description": "Command parameters as a JSON object (see `command_list` with this id for the `params` doc)."
+},
+"wait": {
+"default": null,
+"description": "Wait for a long command (filters, Content-Aware Fill, Photomerge, …) to finish (default\ntrue). With false it runs as a background job and the result is `{\"job\": id}`: poll it\nwith `jobs_list`, stop it with `jobs_cancel`.",
+"type": [
+"boolean",
+"null"
+]
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"type": "array"
+},
+"stop_on_error": {
+"default": null,
+"description": "Stop at the first failing step (default true).",
+"type": [
+"boolean",
+"null"
+]
+}
+},
+"required": [
+"steps"
+],
+"type": "object"
+},
+"annotations": {
+"title": "Command batch",
+"readOnlyHint": false,
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false
+}
+},
+{
+"name": "command_list",
+"title": "Command list",
+"description": "Discover engine commands with {\"compact\": true} for rows with id, label and enabled. Pass {\"id\": \"command.id\"} for one exact command's full row, including its params doc and disabled reason. All modes return a bare JSON array. Full rows (the default) have id, label, menu, shortcut, params, enabled, disabledReason and needsDocument. A lookup with no matching command returns an empty array. When needsDocument is true, open or create one with doc_open or doc_new.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"additionalProperties": false,
+"properties": {
+"compact": {
+"default": null,
+"description": "Return only id, label and current enabled state for each matching command.",
+"type": [
+"boolean",
+"null"
+]
+},
+"enabled_only": {
+"default": null,
+"description": "Only commands that can run right now.",
+"type": [
+"boolean",
+"null"
+]
+},
+"filter": {
+"default": null,
+"description": "Only commands whose id, label or keywords contain this text (case-insensitive).",
+"type": [
+"string",
+"null"
+]
+},
+"id": {
+"default": null,
+"description": "Only the command with this exact id. Omit `compact` to include its parameter docs and disabled reason.",
+"type": [
+"string",
+"null"
+]
+}
+},
+"type": "object"
+},
+"annotations": {
+"title": "Command list",
+"readOnlyHint": true,
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false
+}
+},
+{
+"name": "command_run",
+"title": "Command run",
+"description": "Run an engine command by id with JSON params (see command_list). Returns the command's JSON result. Long commands (filters, Content-Aware Fill/Scale, Photomerge, brush import) wait to finish unless `wait` is false: then they run as a background job and the result is {job: id} (see jobs_list, jobs_cancel). A waited long command reports progress, cancelling the request cancels it, and other calls are served meanwhile.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"additionalProperties": false,
+"properties": {
+"id": {
+"description": "Command id, e.g. `layer.new.layer`, `filter.blur.gaussianBlur`.",
+"type": "string"
+},
+"params": {
+"default": null,
+"description": "Command parameters as a JSON object (see `command_list` with this id for the `params` doc)."
+},
+"wait": {
+"default": null,
+"description": "Wait for a long command (filters, Content-Aware Fill, Photomerge, …) to finish (default\ntrue). With false it runs as a background job and the result is `{\"job\": id}`: poll it\nwith `jobs_list`, stop it with `jobs_cancel`.",
+"type": [
+"boolean",
+"null"
+]
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"annotations": {
+"title": "Command run",
+"readOnlyHint": false,
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false
+}
+},
+{
+"name": "doc_close",
+"title": "Doc close",
+"description": "Close a document (default: the active one) without saving.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"additionalProperties": false,
+"properties": {
+"index": {
+"default": null,
+"description": "Document index from `session_list` (default: the active document).",
+"format": "uint",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+}
+},
+"type": "object"
+},
+"annotations": {
+"title": "Doc close",
+"readOnlyHint": false,
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false
+}
+},
+{
+"name": "doc_export",
+"title": "Doc export",
+"description": "Export the document to an explicit path. The extension selects the format unless overridden with `format` in headless mode. The desktop app uses the path extension and the active document. `format`, `index`, `pcraftFullComposite`, `dpxBits` and `pdfSpotPlates` require headless mode.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"additionalProperties": false,
+"properties": {
+"ddsCompression": {
+"default": null,
+"description": "DDS: \"none\" (uncompressed, the default), \"bc1\" (DXT1: alpha on or off), \"bc2\" (DXT3) or\n\"bc3\" (DXT5).",
+"type": [
+"string",
+"null"
+]
+},
+"ddsMipmaps": {
+"default": false,
+"description": "DDS: also write the full mip chain, each level a box filter of the one above.",
+"type": "boolean"
+},
+"dpxBits": {
+"default": null,
+"description": "DPX: 8, 10, 12 or 16 bits per sample. Unset: 8 for an 8-bit document, else 16.",
+"format": "uint8",
+"maximum": 255,
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"format": {
+"default": null,
+"description": "Format override as an extension (pcraft, psd, png, jpg, tif, webp, exr, …).",
+"type": [
+"string",
+"null"
+]
+},
+"index": {
+"default": null,
+"format": "uint",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"maximizeCompatibility": {
+"default": null,
+"description": "PSD/PSB: write the real merged image (Photoshop's Maximize Compatibility). false writes\nPhotoshop's white placeholder instead: a smaller file and a faster save, but readers that\nshow only the merged image see white. Bitmap, Indexed Color and Duotone documents still\nwrite the real image. Unset: the real image (in bridge mode, the app's\nPreferences › File Handling decides).",
+"type": [
+"boolean",
+"null"
+]
+},
+"path": {
+"description": "Export destination beneath the configured automation write root: relative (forward slashes) or absolute within that root. The extension selects the format by default.",
+"type": "string"
+},
+"pcraftFullComposite": {
+"default": null,
+"description": ".pcraft: request the flattened document at its canvas size as `composite/full.png`.\nThe save may omit it; check the manifest's `full_composite` member. Off by default.",
+"type": [
+"boolean",
+"null"
+]
+},
+"pdfSpotPlates": {
+"default": null,
+"description": "PDF: write the spot channels as overprinting Separation plates after the flattened image\n(a Multichannel document as plates alone). On by default; false writes the image only.",
+"type": [
+"boolean",
+"null"
+]
+},
+"quality": {
+"default": null,
+"description": "JPEG or WebP quality 1..100. A WebP saved with a quality is lossy; without one it is lossless.",
+"format": "uint8",
+"maximum": 255,
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"tgaBits": {
+"default": null,
+"description": "TGA: 24 or 32 bits per pixel. 32 writes the alpha channel (or else the transparency) as the\nalpha, 24 none. Unset: 32 with an alpha channel or transparency, else 24.",
+"format": "uint8",
+"maximum": 255,
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"tiffCompression": {
+"default": null,
+"description": "TIFF: image compression, \"none\" (the default), \"lzw\" or \"zip\".",
+"type": [
+"string",
+"null"
+]
+},
+"tiffLayers": {
+"default": false,
+"description": "TIFF: keep the layers (Photoshop layer data). Off by default: a flat TIFF.",
+"type": "boolean"
+},
+"tiffPyramid": {
+"default": false,
+"description": "TIFF: Save Image Pyramid, half-size copies after the full image.",
+"type": "boolean"
+},
+"tiffTransparency": {
+"default": null,
+"description": "TIFF: Save Transparency. On keeps the transparency, ahead of any alpha or spot channels;\noff composites the image over white. Unset: kept unless the document has alpha or spot\nchannels.",
+"type": [
+"boolean",
+"null"
+]
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+},
+"annotations": {
+"title": "Doc export",
+"readOnlyHint": false,
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false
+}
+},
+{
+"name": "doc_export_data_sets",
+"title": "Doc export data sets",
+"description": "Export every data set of the document as its own file (a layered PSD unless `format` names another) beneath the write root (the capability-scoped Export Data Sets). The batch is planned first, so colliding filenames are refused before any file is written.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"additionalProperties": false,
+"properties": {
+"data_sets": {
+"default": null,
+"description": "Only these data sets, by name; default every one of them.",
+"items": {
+"type": "string"
+},
+"type": [
+"array",
+"null"
+]
+},
+"dir": {
+"description": "Directory beneath the configured automation write root: relative (forward slashes) or absolute.",
+"type": "string"
+},
+"extension": {
+"default": null,
+"description": "File extension of the written PSDs: `.psd` (default) or `.PSD`.",
+"type": [
+"string",
+"null"
+]
+},
+"format": {
+"default": null,
+"description": "Format name (default `psd`, a layered PSD); another bare name such as `png`, `jpg` or `psb` writes each data set in that format, as Save As writes it.",
+"type": [
+"string",
+"null"
+]
+},
+"index": {
+"default": null,
+"description": "Document index from `session_list` (default: the active document).",
+"format": "uint",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"naming": {
+"default": null,
+"description": "Filename template with `{name}`, `{index}` and `{document}` (default `{name}`).",
+"type": [
+"string",
+"null"
+]
+}
+},
+"required": [
+"dir"
+],
+"type": "object"
+},
+"annotations": {
+"title": "Doc export data sets",
+"readOnlyHint": false,
+"destructiveHint": false,
+"idempotentHint": false,
+"openWorldHint": false
+}
+},
+{
+"name": "doc_export_layers",
+"title": "Doc export layers",
+"description": "Export each layer as a file; groups are walked (a group gets no file, each layer in it does, named <prefix>_<group index>s_<index>_<name>). Returns files and skipped: [{layer, name, reason}] for hidden layers (visible_only, including the layers of a hidden group) and adjustments with no pixels of their own. Workspace exports resolve beneath the write root, also return count of written files, and reject existing files instead of overwriting them. Trusted-local exports use the engine command's file access policy.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"additionalProperties": false,
+"properties": {
+"dir": {
+"description": "Directory beneath the configured automation write root: relative (forward slashes) or absolute.",
+"type": "string"
+},
+"format": {
+"default": null,
+"description": "Export format (default png).",
+"type": [
+"string",
+"null"
+]
+},
+"index": {
+"default": null,
+"description": "Document index from `session_list` (default: the active document).",
+"format": "uint",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"maximizeCompatibility": {
+"default": null,
+"description": "PSD/PSB: write the real merged image (Photoshop's Maximize Compatibility); false writes\nPhotoshop's white placeholder (Bitmap, Indexed Color and Duotone documents still write the\nreal image). Unset: the engine's Preferences › File Handling decides.",
+"type": [
+"boolean",
+"null"
+]
+},
+"prefix": {
+"default": null,
+"description": "Filename prefix (default: the document name).",
+"type": [
+"string",
+"null"
+]
+},
+"quality": {
+"default": null,
+"description": "Encoder quality, 0..12, for the formats that take one.",
+"format": "double",
+"type": [
+"number",
+"null"
+]
+},
+"visible_only": {
+"default": null,
+"description": "Export only the layers that are visible (default true).",
+"type": [
+"boolean",
+"null"
+]
+}
+},
+"required": [
+"dir"
+],
+"type": "object"
+},
+"annotations": {
+"title": "Doc export layers",
+"readOnlyHint": false,
+"destructiveHint": false,
+"idempotentHint": false,
+"openWorldHint": false
+}
+},
+{
+"name": "doc_import_data_sets",
+"title": "Doc import data sets",
+"description": "Import a data set CSV from the read root into the document (the capability-scoped Import Variable Data Sets).",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"additionalProperties": false,
+"properties": {
+"delimiter": {
+"default": null,
+"description": "Field delimiter (default `,`).",
+"type": [
+"string",
+"null"
+]
+},
+"encoding": {
+"default": null,
+"description": "Text encoding: `auto` (default), `latin1`, `macRoman`, `utf8` or `utf16` (little-endian).",
+"type": [
+"string",
+"null"
+]
+},
+"index": {
+"default": null,
+"description": "Document index from `session_list` (default: the active document).",
+"format": "uint",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"path": {
+"description": "Path beneath the configured automation read root: relative (forward slashes) or absolute.",
+"type": "string"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+},
+"annotations": {
+"title": "Doc import data sets",
+"readOnlyHint": false,
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false
+}
+},
+{
+"name": "doc_inspect",
+"title": "Doc inspect",
+"description": "Document state as JSON: layer tree (top to bottom), history, selection, active layer.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"additionalProperties": false,
+"properties": {
+"index": {
+"default": null,
+"description": "Document index from `session_list` (default: the active document).",
+"format": "uint",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+}
+},
+"type": "object"
+},
+"annotations": {
+"title": "Doc inspect",
+"readOnlyHint": true,
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false
+}
+},
+{
+"name": "doc_new",
+"title": "Doc new",
+"description": "Create a new document (defaults: 1920x1080 RGB 8-bit white, 72 ppi).",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"additionalProperties": false,
+"properties": {
+"background": {
+"default": null,
+"description": "white | black | transparent | #rrggbb",
+"type": [
+"string",
+"null"
+]
+},
+"depth": {
+"default": null,
+"description": "8 | 16 | 32",
+"format": "uint32",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"height": {
+"default": null,
+"format": "uint32",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"mode": {
+"default": null,
+"description": "rgb | gray | cmyk | lab",
+"type": [
+"string",
+"null"
+]
+},
+"name": {
+"default": null,
+"type": [
+"string",
+"null"
+]
+},
+"resolution": {
+"default": null,
+"description": "Pixels per inch, 1 to 30000 (default 72). Sets the print size and the ppi written to\nexported files; the pixel dimensions stay as given.",
+"format": "double",
+"type": [
+"number",
+"null"
+]
+},
+"width": {
+"default": null,
+"format": "uint32",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+}
+},
+"type": "object"
+},
+"annotations": {
+"title": "Doc new",
+"readOnlyHint": false,
+"destructiveHint": false,
+"idempotentHint": false,
+"openWorldHint": false
+}
+},
+{
+"name": "doc_open",
+"title": "Doc open",
+"description": "Open an image or document file and make it active. Returns index, size and import warnings. A file that is already open is not read again: its document, unsaved edits included, is made active and returned with alreadyOpen: true. The only open option, approve_high_memory, has nothing left to approve for such a file and is ignored. After Save As to a layered file, the document counts as that new file and the original path opens afresh. This reuse is the headless server's; with a bridge to the desktop app, the app opens the file as its own Open does.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"additionalProperties": false,
+"properties": {
+"approve_high_memory": {
+"default": false,
+"description": "Explicitly approve high-memory PSD/PSB imports that fit within the hard memory budget.",
+"type": "boolean"
+},
+"path": {
+"description": "Path beneath the configured automation read roots: relative (forward slashes, searched\nin launch order) or absolute. Only a missing file tries the next root.",
+"type": "string"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+},
+"annotations": {
+"title": "Doc open",
+"readOnlyHint": false,
+"destructiveHint": false,
+"idempotentHint": false,
+"openWorldHint": false
+}
+},
+{
+"name": "doc_place",
+"title": "Doc place",
+"description": "Place a file into the document as a Smart Object layer (Place Embedded), reading `path` beneath the read root. `scale` (percent), `fit`, `center` and `approve_high_memory` (one-shot PSD/PSB consent, default false) are the command's own.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"additionalProperties": false,
+"properties": {
+"approve_high_memory": {
+"default": false,
+"description": "Explicitly approve high-memory PSD/PSB imports that fit within the hard memory budget.",
+"type": "boolean"
+},
+"center": {
+"default": null,
+"description": "Centre of the placed layer, in document pixels.",
+"items": {
+"format": "double",
+"type": "number"
+},
+"maxItems": 2,
+"minItems": 2,
+"type": [
+"array",
+"null"
+]
+},
+"fit": {
+"default": null,
+"description": "Place at a centred size instead of a scaled one.",
+"type": [
+"boolean",
+"null"
+]
+},
+"index": {
+"default": null,
+"description": "Document index from `session_list` (default: the active document).",
+"format": "uint",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"path": {
+"description": "Path beneath the configured automation read root: relative (forward slashes) or absolute.",
+"type": "string"
+},
+"scale": {
+"default": null,
+"description": "Scale as a percentage; defaults to fitting a file larger than the canvas.",
+"format": "double",
+"type": [
+"number",
+"null"
+]
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+},
+"annotations": {
+"title": "Doc place",
+"readOnlyHint": false,
+"destructiveHint": false,
+"idempotentHint": false,
+"openWorldHint": false
+}
+},
+{
+"name": "doc_replace_smart_object",
+"title": "Doc replace smart object",
+"description": "Replace a Smart Object's contents with the file at `path` beneath the read root, keeping its filters (the capability-scoped Replace Contents). `layer` is the Smart Object's id or name (default: the active layer). `fit` places the new contents against the frame they replace: `contents` (default, fills it), `cover`, `contain` or `none` (keeps the transform as it is).",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"additionalProperties": false,
+"properties": {
+"fit": {
+"default": null,
+"description": "How the new contents are placed against the frame they replace: `contents` (the default),\n`cover`, `contain` or `none`, as in `layer.smartObjects.replaceContents`.",
+"type": [
+"string",
+"null"
+]
+},
+"index": {
+"default": null,
+"description": "Headless mode only: document index from `session_list` (default: the active document).\nBridge mode rejects `index`.",
+"format": "uint",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"layer": {
+"default": null,
+"description": "The Smart Object layer: an id or a name (default: the active layer)."
+},
+"path": {
+"description": "Path beneath the configured automation read root: relative (forward slashes) or absolute.",
+"type": "string"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+},
+"annotations": {
+"title": "Doc replace smart object",
+"readOnlyHint": false,
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false
+}
+},
+{
+"name": "doc_save",
+"title": "Doc save",
+"description": "Save the document. `.pcraft` is the lossless native format (incremental); other extensions (psd, png, jpg, tif, webp, exr, …) export. Without `path` only a PSD, PSB or .pcraft document is written back to its own file. The desktop app uses the path extension and the active document. `format`, `index`, `pcraftFullComposite`, `dpxBits` and `pdfSpotPlates` require headless mode. `pcraftFullComposite` requests `composite/full.png`, which may be omitted; check the manifest's `full_composite` member. Returns warnings about anything the format cannot hold.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"additionalProperties": false,
+"properties": {
+"ddsCompression": {
+"default": null,
+"description": "DDS: \"none\" (uncompressed, the default), \"bc1\" (DXT1: alpha on or off), \"bc2\" (DXT3) or\n\"bc3\" (DXT5).",
+"type": [
+"string",
+"null"
+]
+},
+"ddsMipmaps": {
+"default": false,
+"description": "DDS: also write the full mip chain, each level a box filter of the one above.",
+"type": "boolean"
+},
+"dpxBits": {
+"default": null,
+"description": "DPX: 8, 10, 12 or 16 bits per sample. Unset: 8 for an 8-bit document, else 16.",
+"format": "uint8",
+"maximum": 255,
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"format": {
+"default": null,
+"description": "Format override as an extension (pcraft, psd, png, jpg, tif, webp, exr, …).",
+"type": [
+"string",
+"null"
+]
+},
+"index": {
+"default": null,
+"format": "uint",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"maximizeCompatibility": {
+"default": null,
+"description": "PSD/PSB: write the real merged image (Photoshop's Maximize Compatibility). false writes\nPhotoshop's white placeholder instead: a smaller file and a faster save, but readers that\nshow only the merged image see white. Bitmap, Indexed Color and Duotone documents still\nwrite the real image. Unset: the real image (in bridge mode, the app's\nPreferences › File Handling decides).",
+"type": [
+"boolean",
+"null"
+]
+},
+"path": {
+"default": null,
+"description": "Target beneath the configured automation write root: relative (forward slashes) or absolute.\nThe extension selects the format. Omit to write back to the document's own file, which\nworks only for a PSD, PSB or .pcraft file kept in its own format; any other save needs\n`path`, so a flattened or converted copy never replaces the opened file.\nA document opened from a different read capability needs an explicit path first.",
+"type": [
+"string",
+"null"
+]
+},
+"pcraftFullComposite": {
+"default": null,
+"description": ".pcraft: request the flattened document at its canvas size as `composite/full.png`.\nThe save may omit it; check the manifest's `full_composite` member. Off by default.",
+"type": [
+"boolean",
+"null"
+]
+},
+"pdfSpotPlates": {
+"default": null,
+"description": "PDF: write the spot channels as overprinting Separation plates after the flattened image\n(a Multichannel document as plates alone). On by default; false writes the image only.",
+"type": [
+"boolean",
+"null"
+]
+},
+"quality": {
+"default": null,
+"description": "JPEG or WebP quality 1..100. A WebP saved with a quality is lossy; without one it is lossless.",
+"format": "uint8",
+"maximum": 255,
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"tgaBits": {
+"default": null,
+"description": "TGA: 24 or 32 bits per pixel. 32 writes the alpha channel (or else the transparency) as the\nalpha, 24 none. Unset: 32 with an alpha channel or transparency, else 24.",
+"format": "uint8",
+"maximum": 255,
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"tiffCompression": {
+"default": null,
+"description": "TIFF: image compression, \"none\" (the default), \"lzw\" or \"zip\".",
+"type": [
+"string",
+"null"
+]
+},
+"tiffLayers": {
+"default": false,
+"description": "TIFF: keep the layers (Photoshop layer data). Off by default: a flat TIFF.",
+"type": "boolean"
+},
+"tiffPyramid": {
+"default": false,
+"description": "TIFF: Save Image Pyramid, half-size copies after the full image.",
+"type": "boolean"
+},
+"tiffTransparency": {
+"default": null,
+"description": "TIFF: Save Transparency. On keeps the transparency, ahead of any alpha or spot channels;\noff composites the image over white. Unset: kept unless the document has alpha or spot\nchannels.",
+"type": [
+"boolean",
+"null"
+]
+}
+},
+"type": "object"
+},
+"annotations": {
+"title": "Doc save",
+"readOnlyHint": false,
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false
+}
+},
+{
+"name": "doc_select",
+"title": "Doc select",
+"description": "Make the document at `index` active.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"additionalProperties": false,
+"properties": {
+"index": {
+"format": "uint",
+"minimum": 0,
+"type": "integer"
+}
+},
+"required": [
+"index"
+],
+"type": "object"
+},
+"annotations": {
+"title": "Doc select",
+"readOnlyHint": false,
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false
+}
+},
+{
+"name": "jobs_cancel",
+"title": "Jobs cancel",
+"description": "Cancel a background job by id (or every running job when `job` is omitted). The document is left unchanged.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"additionalProperties": false,
+"properties": {
+"job": {
+"default": null,
+"description": "The job id from `command_run` / `jobs_list` (omit to cancel every running job).",
+"format": "uint64",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+}
+},
+"type": "object"
+},
+"annotations": {
+"title": "Jobs cancel",
+"readOnlyHint": false,
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false
+}
+},
+{
+"name": "jobs_list",
+"title": "Jobs list",
+"description": "List background jobs: running ones with progress (0-1), message and elapsed time, then the last few that ended (state done|failed|cancelled with their result or error). Finished jobs are applied first.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"type": "object"
+},
+"annotations": {
+"title": "Jobs list",
+"readOnlyHint": true,
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false
+}
+},
+{
+"name": "render_preview",
+"title": "Render preview",
+"description": "Render the flattened document and return it as a PNG image (bridge mode: window screenshot).",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"additionalProperties": false,
+"properties": {
+"index": {
+"default": null,
+"description": "Headless mode only: document index (default: the active document).\nBridge previews capture the app window and reject `index`.",
+"format": "uint",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"max_side": {
+"default": null,
+"description": "Longest side of a headless preview (default 1024, maximum 2048).\nZero requests full size within that ceiling. Bridge mode returns the window screenshot.",
+"format": "uint32",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+}
+},
+"type": "object"
+},
+"annotations": {
+"title": "Render preview",
+"readOnlyHint": true,
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false
+}
+},
+{
+"name": "session_list",
+"title": "Session list",
+"description": "List open documents (index, name, size, dirty) and the active index.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"type": "object"
+},
+"annotations": {
+"title": "Session list",
+"readOnlyHint": true,
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false
+}
+}
+]
