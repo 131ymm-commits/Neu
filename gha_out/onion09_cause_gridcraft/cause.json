@@ -25,5 +25,19 @@
  ],
  "ставит себе": [],
  "своя ревизия": "d525cf04982a",
- "минут всего": 0.1
+ "минут всего": 21.0,
+ "причины": {
+  "как есть": {
+   "gridcraft-ui-egui control::tests::agents::agent_requests_stay_in_the_agent_folders": false,
+   "gridcraft-ui-egui control::tests::agents::agents_link_follows_the_switch": false,
+   "gridcraft-ui-egui control::tests::agent_writes::autosave_keeps_changes_made_by_an_agents_queued_input_inside_its_folders": false,
+   "gridcraft-ui-egui control::tests::agent_input_frames::the_persons_own_draft_is_still_autosaved": true
+  },
+  "agents": {
+   "gridcraft-ui-egui control::tests::agents::agents_link_follows_the_switch": true,
+   "gridcraft-ui-egui control::tests::agent_input_frames::the_persons_own_draft_is_still_autosaved": true,
+   "gridcraft-ui-egui control::tests::agents::agent_requests_stay_in_the_agent_folders": true,
+   "gridcraft-ui-egui control::tests::agent_writes::autosave_keeps_changes_made_by_an_agents_queued_input_inside_its_folders": true
+  }
+ }
 }
