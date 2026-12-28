@@ -1,0 +1,574 @@
+{
+ "клоны": {
+  "lightcraft": {
+   "стоит": true,
+   "кругов": 2,
+   "ошибок по кругам": [
+    1,
+    4,
+    0
+   ],
+   "ошибок всего": 5,
+   "строк": 11,
+   "из них в проверках": 2,
+   "строк в зависимостях": 0,
+   "файлов": 5,
+   "строк слияния": 0,
+   "ревизий библиотеки в сборке": 1,
+   "запрещённое": [],
+   "проверки": {
+    "доля": "1/5",
+    "сравнены": true,
+    "проходило": 2463,
+    "сломалось": 5,
+    "исчезло": 0,
+    "то так, то эдак": 0,
+    "какие": [
+     "lightcraft-ui-egui agents::tests::the_link_follows_the_switch_and_hands_requests_to_the_app",
+     "lightcraft-ui-egui dialogs::export::settings_group_checklist_flow_tests::settings_groups_paste_natural_tab_space_enter_shift_tab_and_escape_are_draft_only",
+     "lightcraft-ui-egui tests::scope_places::a_floating_panel_dragged_by_its_title_row_onto_the_histogram_comes_back",
+     "lightcraft-ui-egui tests::scope_places::a_window_of_both_scopes_comes_back_with_the_one_in_front_still_in_front_and_one_toast",
+     "lightcraft-ui-egui widgets::numeric_entry_tests::a_long_click_keeps_the_field_open"
+    ]
+   },
+   "судья": {
+    "измерен": false,
+    "замечена": null,
+    "покраснели": 0,
+    "проверок": null
+   }
+  },
+  "cadcraft": {
+   "стоит": true,
+   "кругов": 2,
+   "ошибок по кругам": [
+    1,
+    2,
+    0
+   ],
+   "ошибок всего": 3,
+   "строк": 13,
+   "из них в проверках": 2,
+   "строк в зависимостях": 0,
+   "файлов": 3,
+   "строк слияния": 0,
+   "ревизий библиотеки в сборке": 1,
+   "запрещённое": [],
+   "проверки": {
+    "доля": "1/4",
+    "сравнены": true,
+    "проходило": 2391,
+    "сломалось": 1,
+    "исчезло": 0,
+    "то так, то эдак": 0,
+    "какие": [
+     "cadcraft-ui-egui tests::an_agents_routine_is_confined_from_the_same_frame_on"
+    ]
+   },
+   "судья": {
+    "измерен": true,
+    "замечена": true,
+    "покраснели": 1,
+    "проверок": 8238
+   }
+  },
+  "gridcraft": {
+   "стоит": true,
+   "кругов": 1,
+   "ошибок по кругам": [
+    1,
+    0
+   ],
+   "ошибок всего": 1,
+   "строк": 4,
+   "из них в проверках": 0,
+   "строк в зависимостях": 0,
+   "файлов": 1,
+   "строк слияния": 0,
+   "ревизий библиотеки в сборке": 1,
+   "запрещённое": [],
+   "проверки": {
+    "доля": "1/3",
+    "сравнены": true,
+    "проходило": 2221,
+    "сломалось": 4,
+    "исчезло": 0,
+    "то так, то эдак": 0,
+    "какие": [
+     "gridcraft-ui-egui control::tests::agent_input_frames::the_persons_own_draft_is_still_autosaved",
+     "gridcraft-ui-egui control::tests::agent_writes::autosave_keeps_changes_made_by_an_agents_queued_input_inside_its_folders",
+     "gridcraft-ui-egui control::tests::agents::agent_requests_stay_in_the_agent_folders",
+     "gridcraft-ui-egui control::tests::agents::agents_link_follows_the_switch"
+    ]
+   },
+   "судья": {
+    "измерен": true,
+    "замечена": false,
+    "покраснели": 0,
+    "проверок": 2151
+   }
+  },
+  "texturecraft": {
+   "стоит": true,
+   "кругов": 1,
+   "ошибок по кругам": [
+    1,
+    0
+   ],
+   "ошибок всего": 1,
+   "строк": 0,
+   "из них в проверках": 0,
+   "строк в зависимостях": 2,
+   "файлов": 1,
+   "строк слияния": 0,
+   "ревизий библиотеки в сборке": 1,
+   "запрещённое": [],
+   "проверки": {
+    "доля": "1/2",
+    "сравнены": true,
+    "проходило": 2185,
+    "сломалось": 9,
+    "исчезло": 0,
+    "то так, то эдак": 0,
+    "какие": [
+     "texturecraft-ui-egui agents::tests::the_link_follows_the_switch_and_hands_requests_to_the_app",
+     "texturecraft-ui-egui frame_gizmo::tests::alt_mid_drag_ends_a_frame_drag",
+     "texturecraft-ui-egui::it auto_rebake::the_rows_icon_turns_auto_rebake_on_for_its_map_and_off_again",
+     "texturecraft-ui-egui::it import_resources::a_drop_of_two_projects_and_an_image_opens_both_in_order_and_queues_the_image_in_the_last",
+     "texturecraft-ui-egui::it import_resources::dropped_images_belong_to_the_project_open_at_their_position_in_the_drop",
+     "texturecraft-ui-egui::it import_resources::dropped_images_wait_for_a_usage_and_merge_into_the_open_dialog",
+     "texturecraft-ui-egui::it import_resources::typing_edits_the_same_prefix_after_a_drop_clears_the_filter",
+     "texturecraft-ui-egui::it layers_panel::alt_click_on_the_eye_solos_and_a_plain_click_still_hides",
+     "texturecraft-ui-egui::it output_templates::hovering_a_channel_swatch_shows_the_file_its_output_writes"
+    ]
+   }
+  },
+  "fontcraft": {
+   "стоит": true,
+   "кругов": 1,
+   "ошибок по кругам": [
+    1,
+    0
+   ],
+   "ошибок всего": 1,
+   "строк": 2,
+   "из них в проверках": 0,
+   "строк в зависимостях": 0,
+   "файлов": 1,
+   "строк слияния": 0,
+   "ревизий библиотеки в сборке": 1,
+   "запрещённое": [],
+   "проверки": {
+    "доля": "1/1",
+    "сравнены": true,
+    "проходило": 615,
+    "сломалось": 2,
+    "исчезло": 0,
+    "то так, то эдак": 0,
+    "какие": [
+     "fontcraft::bin/fontcraft library::flow_tests::a_primary_click_enter_space_and_an_assistive_click_run_an_empty_section_s_row_and_other_buttons_do_not",
+     "fontcraft::bin/fontcraft library::flow_tests::only_a_completed_plain_click_enter_space_or_an_assistive_click_runs_an_empty_section_s_row_and_once"
+    ]
+   },
+   "судья": {
+    "измерен": true,
+    "замечена": false,
+    "покраснели": 0,
+    "проверок": 462
+   }
+  },
+  "soundcraft": {
+   "стоит": true,
+   "кругов": 2,
+   "ошибок по кругам": [
+    2,
+    26,
+    0
+   ],
+   "ошибок всего": 28,
+   "строк": 85,
+   "из них в проверках": 26,
+   "строк в зависимостях": 0,
+   "файлов": 12,
+   "строк слияния": 0,
+   "ревизий библиотеки в сборке": 1,
+   "запрещённое": [],
+   "проверки": {
+    "доля": "1/3",
+    "сравнены": true,
+    "проходило": 2461,
+    "сломалось": 13,
+    "исчезло": 0,
+    "то так, то эдак": 0,
+    "какие": [
+     "soundcraft-ui-egui dialogs::tests::new_tracks_mac_chords_change_settings_without_changing_count",
+     "soundcraft-ui-egui::it focused_dialog_buttons::enter_on_a_focused_checkbox_toggles_it_and_keeps_the_dialog_open",
+     "soundcraft-ui-egui::it marker_dialog::enter_on_a_focused_swatch_radio_or_cancel_acts_on_it_and_does_not_add",
+     "soundcraft-ui-egui::it plugin_browser::a_mark_changed_meanwhile_by_an_agent_is_announced_as_the_engine_left_it",
+     "soundcraft-ui-egui::it plugin_browser::an_empty_list_offers_the_scan",
+     "soundcraft-ui-egui::it plugin_browser::down_reaches_the_last_line_of_a_list_longer_than_the_window",
+     "soundcraft-ui-egui::it plugin_browser::f_marks_the_focused_plugin_and_says_so_in_the_window_and_the_status_line",
+     "soundcraft-ui-egui::it plugin_browser::h_hides_the_focused_plugin",
+     "soundcraft-ui-egui::it plugin_browser::the_focused_line_keeps_the_keyboard_when_the_list_changes_above_it",
+     "soundcraft-ui-egui::it plugin_browser::up_and_down_move_the_focus_and_escape_returns_to_the_search",
+     "soundcraft-ui-egui::it plugin_drag::a_plugin_dropped_on_a_midi_track_is_refused_not_announced_as_inserted",
+     "soundcraft-ui-egui::it plugin_manager::a_narrow_window_still_reaches_the_last_columns",
+     "soundcraft-ui-egui::it plugin_preset_file::an_open_name_menu_has_the_keys_and_wants_a_name"
+    ]
+   },
+   "судья": {
+    "измерен": true,
+    "замечена": false,
+    "покраснели": 0,
+    "проверок": 6359
+   }
+  },
+  "deckcraft": {
+   "стоит": true,
+   "кругов": 2,
+   "ошибок по кругам": [
+    7,
+    11,
+    0
+   ],
+   "ошибок всего": 18,
+   "строк": 68,
+   "из них в проверках": 10,
+   "строк в зависимостях": 0,
+   "файлов": 16,
+   "строк слияния": 0,
+   "ревизий библиотеки в сборке": 1,
+   "запрещённое": [],
+   "проверки": {
+    "доля": "1/1",
+    "сравнены": true,
+    "проходило": 2537,
+    "сломалось": 10,
+    "исчезло": 0,
+    "то так, то эдак": 1,
+    "какие": [
+     "deckcraft-ui-egui canvas::media_bar_tests::the_media_bar_never_paints_or_clicks_into_the_notes_pane",
+     "deckcraft-ui-egui canvas::ruler_tests::drag_indents_add_move_and_remove_tabs_on_the_ruler",
+     "deckcraft-ui-egui control::tests::a_request_over_the_socket_is_answered_in_the_frame",
+     "deckcraft-ui-egui control::tests::control_methods_reach_their_app_calls",
+     "deckcraft-ui-egui panels::thumbs::tests::find_reveals_the_active_thumbnail_and_wraps_without_moving_field_focus",
+     "deckcraft-ui-egui panels::thumbs::tests::navigating_slides_keeps_the_current_thumbnail_visible",
+     "deckcraft-ui-egui split_button_tests::a_short_layout_list_fits_without_scrolling",
+     "deckcraft-ui-egui tests::a_drag_on_the_macos_status_bar_moves_the_window",
+     "deckcraft-ui-egui tests::opening_a_file_with_missing_fonts_shows_a_toast_once",
+     "deckcraft::bin/deckcraft launch_profile::tests::launcher_and_plain_version_queries_are_recognized"
+    ]
+   },
+   "судья": {
+    "измерен": true,
+    "замечена": false,
+    "покраснели": 0,
+    "проверок": 1668
+   }
+  },
+  "effectcraft": {
+   "стоит": true,
+   "кругов": 2,
+   "ошибок по кругам": [
+    7,
+    1,
+    0
+   ],
+   "ошибок всего": 8,
+   "строк": 11,
+   "из них в проверках": 7,
+   "строк в зависимостях": 15,
+   "файлов": 3,
+   "строк слияния": 0,
+   "ревизий библиотеки в сборке": 1,
+   "запрещённое": [],
+   "проверки": {
+    "доля": "1/4",
+    "сравнены": true,
+    "проходило": 2370,
+    "сломалось": 2,
+    "исчезло": 0,
+    "то так, то эдак": 0,
+    "какие": [
+     "effectcraft-ui-egui agents::tests::the_window_serves_agents_only_while_the_launcher_switch_names_it",
+     "effectcraft::bin/effectcraft launch_profile::tests::version_queries_are_recognized_plain_and_via_launcher"
+    ]
+   },
+   "судья": {
+    "измерен": true,
+    "замечена": false,
+    "покраснели": 0,
+    "проверок": 2191
+   }
+  },
+  "wordcraft": {
+   "стоит": true,
+   "кругов": 1,
+   "ошибок по кругам": [
+    29,
+    0
+   ],
+   "ошибок всего": 29,
+   "строк": 60,
+   "из них в проверках": 22,
+   "строк в зависимостях": 0,
+   "файлов": 19,
+   "строк слияния": 0,
+   "ревизий библиотеки в сборке": 1,
+   "запрещённое": [],
+   "проверки": {
+    "доля": "1/3",
+    "сравнены": true,
+    "проходило": 2753,
+    "сломалось": 3,
+    "исчезло": 0,
+    "то так, то эдак": 0,
+    "какие": [
+     "wordcraft-ui-egui agents::tests::an_agent_saves_inside_its_folder_and_is_refused_outside",
+     "wordcraft-ui-egui agents::tests::without_the_flag_the_persons_consent_starts_and_stops_the_agent_link",
+     "wordcraft::bin/wordcraft launch_profile::tests::launcher_and_plain_version_queries_are_recognized"
+    ]
+   },
+   "судья": {
+    "измерен": true,
+    "замечена": false,
+    "покраснели": 0,
+    "проверок": 1707
+   }
+  },
+  "materialcraft": {
+   "стоит": true,
+   "кругов": 2,
+   "ошибок по кругам": [
+    24,
+    2,
+    0
+   ],
+   "ошибок всего": 26,
+   "строк": 80,
+   "из них в проверках": 10,
+   "строк в зависимостях": 0,
+   "файлов": 18,
+   "строк слияния": 0,
+   "ревизий библиотеки в сборке": 1,
+   "запрещённое": [],
+   "проверки": {
+    "доля": "1/1",
+    "сравнены": true,
+    "проходило": 2485,
+    "сломалось": 6,
+    "исчезло": 0,
+    "то так, то эдак": 0,
+    "какие": [
+     "materialcraft-ui-egui agents::tests::commands_fired_by_an_agents_last_input_stay_agent_driven",
+     "materialcraft-ui-egui agents::tests::without_the_flag_consent_turns_the_link_on",
+     "materialcraft-ui-egui shell::modality::tests::a_drop_received_behind_a_prompt_stays_refused_when_its_files_arrive_later",
+     "materialcraft-ui-egui shell::modality::tests::a_file_dropped_behind_a_prompt_does_not_reach_the_package",
+     "materialcraft-ui-egui::it graph_properties::opening_package_bytes_preserves_focused_graph_text",
+     "materialcraft-ui-egui::it preferences_window::apply_refuses_competing_gestures_until_the_independent_edit_uses_a_different_button"
+    ]
+   },
+   "судья": {
+    "измерен": true,
+    "замечена": false,
+    "покраснели": 0,
+    "проверок": 785
+   }
+  },
+  "filmcraft": {
+   "стоит": true,
+   "кругов": 2,
+   "ошибок по кругам": [
+    39,
+    1,
+    0
+   ],
+   "ошибок всего": 40,
+   "строк": 114,
+   "из них в проверках": 33,
+   "строк в зависимостях": 0,
+   "файлов": 15,
+   "строк слияния": 0,
+   "ревизий библиотеки в сборке": 1,
+   "запрещённое": [],
+   "проверки": {
+    "доля": "1/2",
+    "сравнены": true,
+    "проходило": 2870,
+    "сломалось": 8,
+    "исчезло": 0,
+    "то так, то эдак": 0,
+    "какие": [
+     "filmcraft-ui-egui agents::tests::the_link_follows_the_switch_and_hands_requests_to_the_app",
+     "filmcraft-ui-egui::it color_ui::lumetri_presets_in_the_effects_panel",
+     "filmcraft-ui-egui::it media_search_ui::search_unused_sources_and_open_a_hit_without_editing_the_document",
+     "filmcraft-ui-egui::it mixer_ui::clip_mixer_strips_follow_the_playhead",
+     "filmcraft-ui-egui::it mixer_ui::track_mixer_controls_by_id_and_by_drag",
+     "filmcraft-ui-egui::it panels_ui::opening_presets_folder_scans_the_library",
+     "filmcraft-ui-egui::it timeline_tabs_ui::a_reopened_project_shows_its_tabs_as_they_were_left",
+     "filmcraft-ui-egui::it transform_handles_ui::transform_effect_handles_and_double_click_selection"
+    ]
+   },
+   "судья": {
+    "измерен": true,
+    "замечена": true,
+    "покраснели": 1,
+    "проверок": 1415
+   }
+  },
+  "craft-anything": {
+   "стоит": true,
+   "кругов": 1,
+   "ошибок по кругам": [
+    14,
+    0
+   ],
+   "ошибок всего": 14,
+   "строк": 0,
+   "из них в проверках": 0,
+   "строк в зависимостях": 0,
+   "файлов": 0,
+   "строк слияния": 1597,
+   "ревизий библиотеки в сборке": 1,
+   "запрещённое": [],
+   "проверки": {
+    "доля": "1/3",
+    "сравнены": true,
+    "проходило": 2175,
+    "сломалось": 2,
+    "исчезло": 0,
+    "то так, то эдак": 0,
+    "какие": [
+     "craft-anything-formats java_class::parity::shared_class_reports_errors_and_opcodes_match",
+     "craft-anything-formats macho::shared_parity::shared_names_and_thread_states_match"
+    ]
+   },
+   "судья": {
+    "измерен": true,
+    "замечена": false,
+    "покраснели": 0,
+    "проверок": 6543
+   }
+  }
+ },
+ "переведены": [
+  "lightcraft",
+  "cadcraft",
+  "gridcraft",
+  "texturecraft",
+  "fontcraft",
+  "soundcraft",
+  "deckcraft",
+  "effectcraft",
+  "wordcraft",
+  "materialcraft",
+  "filmcraft",
+  "craft-anything"
+ ],
+ "стоят всего": 20,
+ "пункт 1": "один слой на всех возможен, если программы править",
+ "медиана строк": 12.0,
+ "пункт 2": "мелкая",
+ "сравнены": [
+  "lightcraft",
+  "cadcraft",
+  "gridcraft",
+  "texturecraft",
+  "fontcraft",
+  "soundcraft",
+  "deckcraft",
+  "effectcraft",
+  "wordcraft",
+  "materialcraft",
+  "filmcraft",
+  "craft-anything"
+ ],
+ "сломалось": 65,
+ "проходило": 27526,
+ "пункт 3, поведение изменилось": [],
+ "судья": {
+  "cadcraft": true,
+  "gridcraft": false,
+  "fontcraft": false,
+  "soundcraft": false,
+  "deckcraft": false,
+  "effectcraft": false,
+  "wordcraft": false,
+  "materialcraft": false,
+  "filmcraft": true,
+  "craft-anything": false
+ },
+ "пункт 4": "уцелело проверок",
+ "провал": false,
+ "строго стоят всего": 18,
+ "после исправлений †": {
+  "cadcraft": [
+   true,
+   13,
+   1,
+   2391
+  ],
+  "deckcraft": [
+   true,
+   93,
+   11,
+   2537
+  ],
+  "effectcraft": [
+   true,
+   16,
+   2,
+   2370
+  ],
+  "filmcraft": [
+   true,
+   146,
+   6,
+   2870
+  ],
+  "gridcraft": [
+   true,
+   4,
+   4,
+   2221
+  ],
+  "materialcraft": [
+   true,
+   85,
+   6,
+   2482
+  ],
+  "soundcraft": [
+   true,
+   153,
+   12,
+   2461
+  ],
+  "texturecraft": [
+   true,
+   21,
+   9,
+   2185
+  ],
+  "wordcraft": [
+   true,
+   62,
+   3,
+   2753
+  ]
+ },
+ "причины †": {
+  "фон": 13,
+  "клавиатура": 11,
+  "файлы": 7,
+  "другое событие": 6,
+  "новый вид": 1,
+  "видимая часть": 3,
+  "слой умнее": 5,
+  "ошибка слоя": 2,
+  "имя части": 2,
+  "двойник": 4,
+  "None": 11
+ },
+ "подтверждено опытом †": 48
+}
