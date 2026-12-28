@@ -50,6 +50,11 @@ def copies(j):
     whole = j["внутри химеры"]; keep = [k for k in ("точный кусок", "та же подстановка", "исходная функция", "пакет", "без копий под типы") if k in j]
     return {"сумма по программам, байт": j["сумма по программам, байт"], **{k: {a: b for a, b in j[k].items()} for k in keep}, "внутри химеры": {k: v for k, v in whole.items() if isinstance(v, int)} | {"доля лишних копий": round(whole["байт в копиях сверх самой большой"] / whole["байт"], 4)}, "самые копируемые": [[k, a, b] for k, a, b in whole["больше всего места в копиях"][:10]]}
 
+def alone(j):
+    """Из чего сложено то, что нужно одной программе (copies.py, байт). Пакеты только её; функции общих пакетов, которые зовёт она одна; те же функции, что и у других, но свой отпечаток — другие типы, другой пакет сборки. Последнего не меньше, чем здесь: уборка за типами и функции, у которых тип в имени не виден, сосчитаны как разные."""
+    need = lambda level: j[level]["скольким нужно → [штук, байт]"]["1"][1]; by = j["точный кусок"]["по пакетам → [байт, из них нужно одной программе]"]; whole = sum(one for _, one in by.values()); assert whole >= need("исходная функция") >= need("пакет"); tongue = [v for k, v in by.items() if k.split("[")[0] in ("core", "alloc", "std", "std_detect", "compiler_builtins")]
+    return {"всего": whole, "пакеты только её": need("пакет"), "функции общих пакетов, нужные ей одной": need("исходная функция") - need("пакет"), "те же функции, что у других, но свой отпечаток": whole - need("исходная функция"), "библиотеки самого языка: [байт, из них нужно одной программе]": [sum(v[i] for v in tongue) for i in (0, 1)]}
+
 def proven(first, then):
     """Причина доказана, если раздельная программа с одной переменой на каждый спорный вопрос отвечает как химера. first — повторы спорных вопросов (Р и химера), then — те же вопросы у Р и у программы с переменой.
     Прогоны идут на разных машинах, и сама Р может ответить чуть иначе (vectorcraft не находит папку шрифтов там, где не собиралась). Поэтому сравнивается перемена: какие строки ответа ушли и какие пришли."""
@@ -91,6 +96,7 @@ def main(base, job="chimera"):
     n["копии"] = {k: copies(read(j, "copies")) for k, j in (("все", "single"), ("три", "recount_3")) if has(j, "copies")}; assert n["копии"]["все"].items() >= {k: v for k, v in copies(read("recount", "copies")).items() if k != "точный кусок"}.items()          # третий счёт повторил второй и добавил к нему две строки
     n["база до печати"] = unprinted(read("texts2", "texts")["пакет → вид → байт"], lists)
     n["вопросы"] = {c: asked(read(f"ask_{c}", "said")) for c in names}; n["карта"] = {k: v for k, v in seen["карта"].items() if k != "самые большие общие"}
+    n["нужное одной программе"] = alone(read("single", "copies")); assert n["нужное одной программе"]["всего"] == n["карта"]["скольким нужен → [кусков, байт]"]["1"][1]          # два счёта одного и того же: карта из measure.py и copies.py
     small = {c: read(f"small1_{c}", "small") for c in names}; assert all(v["байт"]["Р"] == single[c] and v["байт"]["Х"] == whole for c, v in small.items())          # запуск — второй замер: в первом (measure.json) время округлено ожиданием Python
     n["запуск, мс"] = {c: v["запуск, мс"] for c, v in small.items()}; by_one = {k: sum(v["xz -9, байт"][k] for v in small.values()) for k in "РО"}; n["место"]["архив каждой по отдельности, байт"] = by_one; n["место"]["сжатые раздельные к сжатой химере"]["xz -9, каждая отдельно, Р"] = round(by_one["Р"] / pack["химера, xz -9"], 3)
     n["причины"] = {f.name.removeprefix("onion10_cause_"): {"перемены": read(f.name.removeprefix("onion10_"), "cause")["перемены"], **proven(read(f"again1_{f.name.split('_')[2]}", "again"), read(f.name.removeprefix("onion10_"), "again"))} for f in sorted(base.glob("onion10_cause_*")) if (f / "again.json").exists()}

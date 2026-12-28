@@ -19,13 +19,13 @@ def packed(some, spot):
     return spot.stat().st_size
 def count(packages, wanted, spot, library=None):
     """packages — ответ cargo metadata; wanted — «имя версия» собранных; library — исходники самого языка."""
-    dirs = {p["id"]: Path(p["manifest_path"]).parent for p in packages}; every = set(dirs.values()); mine = [p for p in packages if f'{p["name"]} {p["version"]}' in wanted]; whose = [(belongs(p), files(dirs[p["id"]], every)) for p in mine]
-    if library: whose += [("сам язык", files(library / n)) for n in LANGUAGE]
-    size, lists = {}, {}
-    for who, some in whose:
-        for f in some: k = kind(f); size.setdefault(who, {}).setdefault(k, [0, 0]); size[who][k][0] += 1; size[who][k][1] += f.stat().st_size; lists.setdefault(k, []).append(f)
+    dirs = {p["id"]: Path(p["manifest_path"]).parent for p in packages}; every = set(dirs.values()); mine = [p for p in packages if f'{p["name"]} {p["version"]}' in wanted]; whose = [(belongs(p), f'{p["name"]} {p["version"]}', files(dirs[p["id"]], every)) for p in mine]
+    if library: whose += [("сам язык", "сам язык", files(library / n)) for n in LANGUAGE]
+    size, each, lists = {}, {}, {}
+    for who, which, some in whose:
+        for f in some: k, b = kind(f), f.stat().st_size; size.setdefault(who, {}).setdefault(k, [0, 0]); size[who][k][0] += 1; size[who][k][1] += b; each.setdefault(which, {}).setdefault(k, 0); each[which][k] += b; lists.setdefault(k, []).append(f)
     text = lists.get("Rust", []) + lists.get("C и ассемблер", [])
-    return {"пакетов": len(mine), "не нашлось": sorted(wanted - {f'{p["name"]} {p["version"]}' for p in mine}), "чей → вид → [файлов, байт]": size, "исходники языка": bool(library),
+    return {"пакетов": len(mine), "не нашлось": sorted(wanted - {f'{p["name"]} {p["version"]}' for p in mine}), "чей → вид → [файлов, байт]": size, "исходники языка": bool(library), "пакет → вид → байт": each,
             "сжато xz -9, байт": {"Rust": packed(lists.get("Rust", []), spot), "Rust, C и ассемблер": packed(text, spot), "всё": packed(text + lists.get("прочее", []), spot)}}
 def language(run):
     """Исходники самого языка; нет — None."""
