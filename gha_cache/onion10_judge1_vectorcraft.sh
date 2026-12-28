@@ -1,0 +1,7 @@
+#!/bin/bash
+# кеш: o10-chimera-52354161989
+# ещё кеш: o10-vectorcraft
+# вместе: 18
+# начало: пусто
+# ONION-10: судья для vectorcraft — раздельная программа, химера из восемнадцати и та же программа из общей базы, каждая дважды (план — experiments/2026-12-28_ONION-10/PLAN.md, §5). Бесплатно. Круг 1, попытка 1.
+KEEP=x bash experiments/2026-12-28_ONION-10/run/box.sh "$1" "build.py tree vectorcraft" "judge.py vectorcraft обычная О"
