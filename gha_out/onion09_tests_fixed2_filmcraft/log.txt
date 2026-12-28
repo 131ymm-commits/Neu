@@ -1,4 +1,4 @@
-клон filmcraft, сценарии: коммит 00d0f32a733915fd8002cdc3647e593cd5472923
+клон filmcraft, сценарии: коммит 9f3e62dffa3023f3b8867157fc1f56d3d9ac5549
 /dev/root       145G   54G   91G  38% /
 Unable to find image 'ubuntu:24.04' locally
 24.04: Pulling from library/ubuntu
@@ -10,4 +10,5 @@ Digest: sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
 Status: Downloaded newer image for ubuntu:24.04
 rustc 1.101.0 (4fe83d837 2026-12-22)
 cargo-nextest 0.9.154 (9849ad241 2026-12-14)
-шаг прогона: cancelled (лимит шага 340 мин или сбой); вывод частичный
+/dev/root       145G   70G   76G  49% /
+код 0
