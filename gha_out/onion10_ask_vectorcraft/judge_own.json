@@ -1,0 +1,34 @@
+{
+ "программа": "vectorcraft",
+ "вид": "own",
+ "минут всего": 0.3,
+ "вопросы": {
+  "вопросов": 2112,
+  "годных": 2108,
+  "молчит": [],
+  "закончилась": [],
+  "негодные": {
+   "инструменты: doc_inspect {}": [
+    "history\\\": [],\\n  \\\"historyNames\\\": [],\\n  \\\"identity\\\": \\\"0cbb7a80015741e8:1:0:0:0\\\",\\n  \\\"isolation\\\": null,\\n  \\\"key\\\": null,\\n  \\\"keyAnchor\\\": null,\\n  \\\"ke",
+    "history\\\": [],\\n  \\\"historyNames\\\": [],\\n  \\\"identity\\\": \\\"061bb69edbb8e92b:1:0:0:0\\\",\\n  \\\"isolation\\\": null,\\n  \\\"key\\\": null,\\n  \\\"keyAnchor\\\": null,\\n  \\\"ke"
+   ],
+   "инструменты: inspect_document {}": [
+    "history\\\": [],\\n  \\\"historyNames\\\": [],\\n  \\\"identity\\\": \\\"0cbb7a80015741e8:1:0:0:0\\\",\\n  \\\"isolation\\\": null,\\n  \\\"key\\\": null,\\n  \\\"keyAnchor\\\": null,\\n  \\\"ke",
+    "history\\\": [],\\n  \\\"historyNames\\\": [],\\n  \\\"identity\\\": \\\"061bb69edbb8e92b:1:0:0:0\\\",\\n  \\\"isolation\\\": null,\\n  \\\"key\\\": null,\\n  \\\"keyAnchor\\\": null,\\n  \\\"ke"
+   ],
+   "команды 1: command_run {\"id\": \"document.inspect\"}": [
+    "storyNames\\\": [\\n    \\\"Rectangle\\\"\\n  ],\\n  \\\"identity\\\": \\\"d8a8aab29adc78fa:2:0:0:0\\\",\\n  \\\"isolation\\\": null,\\n  \\\"key\\\": null,\\n  \\\"keyAnchor\\\": null,\\n  \\\"k",
+    "storyNames\\\": [\\n    \\\"Rectangle\\\"\\n  ],\\n  \\\"identity\\\": \\\"62947b2b0adee98f:2:0:0:0\\\",\\n  \\\"isolation\\\": null,\\n  \\\"key\\\": null,\\n  \\\"keyAnchor\\\": null,\\n  \\\"k"
+   ],
+   "команды 25: command_run {\"id\": \"document.svgSource\"}": [
+    "{\"content\": [{\"text\": \"{\\n  \\\"identity\\\": \\\"81eaf5acfff1c14e:2:0:0:0\\\",\\n  \\\"revision\\\": 2,\\n  \\\"source\\\": \\\"<?xml version=\\\\\\\"1.0\\\\\\\" encoding=",
+    "{\"content\": [{\"text\": \"{\\n  \\\"identity\\\": \\\"a58c2ab2e80c1d0b:2:0:0:0\\\",\\n  \\\"revision\\\": 2,\\n  \\\"source\\\": \\\"<?xml version=\\\\\\\"1.0\\\\\\\" encoding="
+   ]
+  }
+ },
+ "проверки": {
+  "всего": 91,
+  "запускают программу": 53,
+  "проходят дважды": 53
+ }
+}

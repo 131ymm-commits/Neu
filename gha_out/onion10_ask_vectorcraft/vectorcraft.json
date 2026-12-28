@@ -1,0 +1,12997 @@
+{
+"разговоры": [
+{
+"имя": "инструменты",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"просьбы": [
+[
+"command_list",
+{}
+],
+[
+"command_run",
+{}
+],
+[
+"command_batch",
+{}
+],
+[
+"doc_inspect",
+{}
+],
+[
+"render_preview",
+{}
+],
+[
+"ui_inspect",
+{}
+],
+[
+"ui_screenshot",
+{}
+],
+[
+"list_commands",
+{}
+],
+[
+"run_command",
+{}
+],
+[
+"inspect_document",
+{}
+],
+[
+"inspect_ui",
+{}
+],
+[
+"select_tool",
+{}
+],
+[
+"pointer_gesture",
+{}
+],
+[
+"draw_path",
+{}
+],
+[
+"draw_shape",
+{}
+],
+[
+"set_paint",
+{}
+],
+[
+"press_key",
+{}
+],
+[
+"type_text",
+{}
+],
+[
+"answer_dialog",
+{}
+],
+[
+"invoke_menu",
+{}
+],
+[
+"open_panel",
+{}
+],
+[
+"screenshot",
+{}
+],
+[
+"open_file",
+{}
+],
+[
+"save_file",
+{}
+],
+[
+"export",
+{}
+],
+[
+"add_text",
+{}
+],
+[
+"apply_effect",
+{}
+],
+[
+"pathfinder",
+{}
+],
+[
+"transform",
+{}
+],
+[
+"create_graph",
+{}
+],
+[
+"text_wrap",
+{}
+],
+[
+"undo",
+{}
+],
+[
+"redo",
+{}
+],
+[
+"agent_folders",
+{}
+]
+]
+},
+{
+"имя": "команды 1",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "file.new"
+}
+],
+[
+"command_run",
+{
+"id": "file.close"
+}
+],
+[
+"command_run",
+{
+"id": "document.activate"
+}
+],
+[
+"command_run",
+{
+"id": "document.move"
+}
+],
+[
+"command_run",
+{
+"id": "document.setSaved"
+}
+],
+[
+"command_run",
+{
+"id": "document.inspect"
+}
+],
+[
+"command_run",
+{
+"id": "document.node"
+}
+],
+[
+"command_run",
+{
+"id": "document.find"
+}
+],
+[
+"command_run",
+{
+"id": "document.compare"
+}
+],
+[
+"command_run",
+{
+"id": "document.json"
+}
+],
+[
+"command_run",
+{
+"id": "document.setUnits"
+}
+],
+[
+"command_run",
+{
+"id": "document.switchUnits"
+}
+],
+[
+"command_run",
+{
+"id": "document.rulerOrigin"
+}
+],
+[
+"command_run",
+{
+"id": "document.setRulerOrigin"
+}
+],
+[
+"command_run",
+{
+"id": "document.resetRulerOrigin"
+}
+],
+[
+"command_run",
+{
+"id": "view.globalRulers"
+}
+],
+[
+"command_run",
+{
+"id": "edit.dropSelection"
+}
+],
+[
+"command_run",
+{
+"id": "edit.undo"
+}
+],
+[
+"command_run",
+{
+"id": "edit.redo"
+}
+],
+[
+"command_run",
+{
+"id": "edit.clearHistory"
+}
+],
+[
+"command_run",
+{
+"id": "edit.newDocumentFromState"
+}
+],
+[
+"command_run",
+{
+"id": "edit.undoGroup.begin"
+}
+],
+[
+"command_run",
+{
+"id": "edit.undoGroup.end"
+}
+],
+[
+"command_run",
+{
+"id": "edit.cut"
+}
+],
+[
+"command_run",
+{
+"id": "edit.copy"
+}
+],
+[
+"command_run",
+{
+"id": "edit.paste"
+}
+],
+[
+"command_run",
+{
+"id": "edit.pasteInFront"
+}
+],
+[
+"command_run",
+{
+"id": "edit.pasteInBack"
+}
+],
+[
+"command_run",
+{
+"id": "edit.pasteInPlace"
+}
+],
+[
+"command_run",
+{
+"id": "edit.pasteOnAllArtboards"
+}
+],
+[
+"command_run",
+{
+"id": "edit.clear"
+}
+],
+[
+"command_run",
+{
+"id": "edit.duplicate"
+}
+],
+[
+"command_run",
+{
+"id": "history.addBookmark"
+}
+],
+[
+"command_run",
+{
+"id": "history.editBookmark"
+}
+],
+[
+"command_run",
+{
+"id": "history.removeBookmark"
+}
+],
+[
+"command_run",
+{
+"id": "history.bookmarks"
+}
+],
+[
+"command_run",
+{
+"id": "document.patch"
+}
+],
+[
+"command_run",
+{
+"id": "clipboard.exportSvg"
+}
+],
+[
+"command_run",
+{
+"id": "clipboard.importSvg"
+}
+],
+[
+"command_run",
+{
+"id": "clipboard.conflicts"
+}
+]
+]
+},
+{
+"имя": "команды 2",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "clipboard.profileMismatch"
+}
+],
+[
+"command_run",
+{
+"id": "clipboard.exportPng"
+}
+],
+[
+"command_run",
+{
+"id": "clipboard.exportPdf"
+}
+],
+[
+"command_run",
+{
+"id": "clipboard.exportText"
+}
+],
+[
+"command_run",
+{
+"id": "clipboard.flavours"
+}
+],
+[
+"command_run",
+{
+"id": "clipboard.importImage"
+}
+],
+[
+"command_run",
+{
+"id": "clipboard.importText"
+}
+],
+[
+"command_run",
+{
+"id": "clipboard.importPdf"
+}
+],
+[
+"command_run",
+{
+"id": "clipboard.importEmf"
+}
+],
+[
+"command_run",
+{
+"id": "clipboard.importEps"
+}
+],
+[
+"command_run",
+{
+"id": "clipboard.importFreeHand"
+}
+],
+[
+"command_run",
+{
+"id": "clipboard.importCad"
+}
+],
+[
+"command_run",
+{
+"id": "recolor.colors"
+}
+],
+[
+"command_run",
+{
+"id": "color.used"
+}
+],
+[
+"command_run",
+{
+"id": "recolor.apply"
+}
+],
+[
+"command_run",
+{
+"id": "recolor.reduce"
+}
+],
+[
+"command_run",
+{
+"id": "recolor.randomize"
+}
+],
+[
+"command_run",
+{
+"id": "recolor.pickTheme"
+}
+],
+[
+"command_run",
+{
+"id": "recolor.weigh"
+}
+],
+[
+"command_run",
+{
+"id": "document.assignFontGlyphs"
+}
+],
+[
+"command_run",
+{
+"id": "document.importFontOutlines"
+}
+],
+[
+"command_run",
+{
+"id": "document.fontCollectionFaces"
+}
+],
+[
+"command_run",
+{
+"id": "document.fontFileCoverage"
+}
+],
+[
+"command_run",
+{
+"id": "document.groupKerning"
+}
+],
+[
+"command_run",
+{
+"id": "document.fontCoverage"
+}
+],
+[
+"command_run",
+{
+"id": "document.auditFontOutlines"
+}
+],
+[
+"command_run",
+{
+"id": "document.exportFontSpecimen"
+}
+],
+[
+"command_run",
+{
+"id": "document.fontCharacterSetCoverage"
+}
+],
+[
+"command_run",
+{
+"id": "document.addGlyphArtboards"
+}
+],
+[
+"command_run",
+{
+"id": "document.addGlyphArtboard"
+}
+],
+[
+"command_run",
+{
+"id": "document.setFontSettings"
+}
+],
+[
+"command_run",
+{
+"id": "document.autoSpaceAndKern"
+}
+],
+[
+"command_run",
+{
+"id": "document.updateLinkedFontMetrics"
+}
+],
+[
+"command_run",
+{
+"id": "document.importFontFeatures"
+}
+],
+[
+"command_run",
+{
+"id": "document.exportFontFeatures"
+}
+],
+[
+"command_run",
+{
+"id": "document.suggestKerning"
+}
+],
+[
+"command_run",
+{
+"id": "document.exportFont"
+}
+],
+[
+"command_run",
+{
+"id": "document.exportFontCollection"
+}
+],
+[
+"command_run",
+{
+"id": "document.open"
+}
+],
+[
+"command_run",
+{
+"id": "file.list"
+}
+]
+]
+},
+{
+"имя": "команды 3",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "document.serialize"
+}
+],
+[
+"command_run",
+{
+"id": "document.export"
+}
+],
+[
+"command_run",
+{
+"id": "document.exportSelection"
+}
+],
+[
+"command_run",
+{
+"id": "document.exportForScreens"
+}
+],
+[
+"command_run",
+{
+"id": "document.exportPresets.list"
+}
+],
+[
+"command_run",
+{
+"id": "document.exportPresets.save"
+}
+],
+[
+"command_run",
+{
+"id": "document.exportPresets.delete"
+}
+],
+[
+"command_run",
+{
+"id": "document.exportPresets.import"
+}
+],
+[
+"command_run",
+{
+"id": "document.exportPresets.export"
+}
+],
+[
+"command_run",
+{
+"id": "command.batch"
+}
+],
+[
+"command_run",
+{
+"id": "action.batch"
+}
+],
+[
+"command_run",
+{
+"id": "document.formats"
+}
+],
+[
+"command_run",
+{
+"id": "document.pdfInfo"
+}
+],
+[
+"command_run",
+{
+"id": "document.psdInfo"
+}
+],
+[
+"command_run",
+{
+"id": "document.exportForOffice"
+}
+],
+[
+"command_run",
+{
+"id": "document.exportSettings"
+}
+],
+[
+"command_run",
+{
+"id": "document.save"
+}
+],
+[
+"command_run",
+{
+"id": "file.saveAs"
+}
+],
+[
+"command_run",
+{
+"id": "file.saveCopy"
+}
+],
+[
+"command_run",
+{
+"id": "file.saveAsTemplate"
+}
+],
+[
+"command_run",
+{
+"id": "file.newFromTemplate"
+}
+],
+[
+"command_run",
+{
+"id": "file.revert"
+}
+],
+[
+"command_run",
+{
+"id": "file.formatOptions"
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle"
+}
+],
+[
+"command_run",
+{
+"id": "shape.ellipse"
+}
+],
+[
+"command_run",
+{
+"id": "shape.polygon"
+}
+],
+[
+"command_run",
+{
+"id": "shape.star"
+}
+],
+[
+"command_run",
+{
+"id": "shape.drawTrail"
+}
+],
+[
+"command_run",
+{
+"id": "shape.flare"
+}
+],
+[
+"command_run",
+{
+"id": "shape.editFlare"
+}
+],
+[
+"command_run",
+{
+"id": "shape.circleThroughPoints"
+}
+],
+[
+"command_run",
+{
+"id": "shape.curvatureCircle"
+}
+],
+[
+"command_run",
+{
+"id": "shape.line"
+}
+],
+[
+"command_run",
+{
+"id": "shape.spiral"
+}
+],
+[
+"command_run",
+{
+"id": "shape.arc"
+}
+],
+[
+"command_run",
+{
+"id": "shape.threePointArc"
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangularGrid"
+}
+],
+[
+"command_run",
+{
+"id": "shape.polarGrid"
+}
+],
+[
+"command_run",
+{
+"id": "path.create"
+}
+],
+[
+"command_run",
+{
+"id": "view.drawMode"
+}
+]
+]
+},
+{
+"имя": "команды 4",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "text.create"
+}
+],
+[
+"command_run",
+{
+"id": "dimension.create"
+}
+],
+[
+"command_run",
+{
+"id": "dimension.update"
+}
+],
+[
+"command_run",
+{
+"id": "dimension.applyToAll"
+}
+],
+[
+"command_run",
+{
+"id": "object.transform"
+}
+],
+[
+"command_run",
+{
+"id": "object.move"
+}
+],
+[
+"command_run",
+{
+"id": "object.rotate"
+}
+],
+[
+"command_run",
+{
+"id": "object.scale"
+}
+],
+[
+"command_run",
+{
+"id": "object.reflect"
+}
+],
+[
+"command_run",
+{
+"id": "object.shear"
+}
+],
+[
+"command_run",
+{
+"id": "object.transformAgain"
+}
+],
+[
+"command_run",
+{
+"id": "object.nudge"
+}
+],
+[
+"command_run",
+{
+"id": "object.arrange.bringToFront"
+}
+],
+[
+"command_run",
+{
+"id": "object.arrange.bringForward"
+}
+],
+[
+"command_run",
+{
+"id": "object.arrange.sendBackward"
+}
+],
+[
+"command_run",
+{
+"id": "object.arrange.sendToBack"
+}
+],
+[
+"command_run",
+{
+"id": "object.arrange.sendToCurrentLayer"
+}
+],
+[
+"command_run",
+{
+"id": "object.group"
+}
+],
+[
+"command_run",
+{
+"id": "object.newGroup"
+}
+],
+[
+"command_run",
+{
+"id": "object.ungroup"
+}
+],
+[
+"command_run",
+{
+"id": "object.lock"
+}
+],
+[
+"command_run",
+{
+"id": "object.unlockAll"
+}
+],
+[
+"command_run",
+{
+"id": "object.hide"
+}
+],
+[
+"command_run",
+{
+"id": "object.showAll"
+}
+],
+[
+"command_run",
+{
+"id": "object.compoundPath.make"
+}
+],
+[
+"command_run",
+{
+"id": "object.compoundPath.release"
+}
+],
+[
+"command_run",
+{
+"id": "object.clippingMask.make"
+}
+],
+[
+"command_run",
+{
+"id": "object.clippingMask.release"
+}
+],
+[
+"command_run",
+{
+"id": "object.clippingMask.editContents"
+}
+],
+[
+"command_run",
+{
+"id": "object.clippingMask.editMask"
+}
+],
+[
+"command_run",
+{
+"id": "object.isolate"
+}
+],
+[
+"command_run",
+{
+"id": "object.exitIsolation"
+}
+],
+[
+"command_run",
+{
+"id": "object.setProps"
+}
+],
+[
+"command_run",
+{
+"id": "object.align"
+}
+],
+[
+"command_run",
+{
+"id": "object.distribute"
+}
+],
+[
+"command_run",
+{
+"id": "object.distributeSpacing"
+}
+],
+[
+"command_run",
+{
+"id": "object.pushTogether"
+}
+],
+[
+"command_run",
+{
+"id": "object.setBounds"
+}
+],
+[
+"command_run",
+{
+"id": "object.setLength"
+}
+],
+[
+"command_run",
+{
+"id": "object.expandShape"
+}
+]
+]
+},
+{
+"имя": "команды 5",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "object.setLiveShape"
+}
+],
+[
+"command_run",
+{
+"id": "object.setPixelAligned"
+}
+],
+[
+"command_run",
+{
+"id": "path.editSegment"
+}
+],
+[
+"command_run",
+{
+"id": "path.appendAnchor"
+}
+],
+[
+"command_run",
+{
+"id": "path.close"
+}
+],
+[
+"command_run",
+{
+"id": "path.moveAnchors"
+}
+],
+[
+"command_run",
+{
+"id": "path.setHandle"
+}
+],
+[
+"command_run",
+{
+"id": "path.moveHandles"
+}
+],
+[
+"command_run",
+{
+"id": "path.moveAnchor"
+}
+],
+[
+"command_run",
+{
+"id": "path.setAnchors"
+}
+],
+[
+"command_run",
+{
+"id": "path.reverse"
+}
+],
+[
+"command_run",
+{
+"id": "path.join"
+}
+],
+[
+"command_run",
+{
+"id": "path.average"
+}
+],
+[
+"command_run",
+{
+"id": "path.averageJoin"
+}
+],
+[
+"command_run",
+{
+"id": "path.convertAnchors"
+}
+],
+[
+"command_run",
+{
+"id": "path.deleteAnchors"
+}
+],
+[
+"command_run",
+{
+"id": "path.reshape"
+}
+],
+[
+"command_run",
+{
+"id": "path.insertAnchor"
+}
+],
+[
+"command_run",
+{
+"id": "path.cutAtAnchors"
+}
+],
+[
+"command_run",
+{
+"id": "select.all"
+}
+],
+[
+"command_run",
+{
+"id": "select.allOnArtboard"
+}
+],
+[
+"command_run",
+{
+"id": "select.none"
+}
+],
+[
+"command_run",
+{
+"id": "select.reselect"
+}
+],
+[
+"command_run",
+{
+"id": "select.markSizeReference"
+}
+],
+[
+"command_run",
+{
+"id": "select.clearSizeReference"
+}
+],
+[
+"command_run",
+{
+"id": "select.inverse"
+}
+],
+[
+"command_run",
+{
+"id": "select.nextAbove"
+}
+],
+[
+"command_run",
+{
+"id": "select.nextBelow"
+}
+],
+[
+"command_run",
+{
+"id": "select.set"
+}
+],
+[
+"command_run",
+{
+"id": "select.storedPath"
+}
+],
+[
+"command_run",
+{
+"id": "select.add"
+}
+],
+[
+"command_run",
+{
+"id": "select.toggle"
+}
+],
+[
+"command_run",
+{
+"id": "select.remove"
+}
+],
+[
+"command_run",
+{
+"id": "select.key"
+}
+],
+[
+"command_run",
+{
+"id": "select.anchors"
+}
+],
+[
+"command_run",
+{
+"id": "select.typePath"
+}
+],
+[
+"command_run",
+{
+"id": "select.segments"
+}
+],
+[
+"command_run",
+{
+"id": "select.anchorsMany"
+}
+],
+[
+"command_run",
+{
+"id": "select.color"
+}
+],
+[
+"command_run",
+{
+"id": "select.byNote"
+}
+]
+]
+},
+{
+"имя": "команды 6",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "select.same.fillColor"
+}
+],
+[
+"command_run",
+{
+"id": "select.same.strokeColor"
+}
+],
+[
+"command_run",
+{
+"id": "select.same.strokeWeight"
+}
+],
+[
+"command_run",
+{
+"id": "select.same.fillAndStroke"
+}
+],
+[
+"command_run",
+{
+"id": "select.same.opacity"
+}
+],
+[
+"command_run",
+{
+"id": "select.same.blendingMode"
+}
+],
+[
+"command_run",
+{
+"id": "select.same.appearance"
+}
+],
+[
+"command_run",
+{
+"id": "select.same.shapeType"
+}
+],
+[
+"command_run",
+{
+"id": "select.object.allOnSameLayers"
+}
+],
+[
+"command_run",
+{
+"id": "select.object.clippingMasks"
+}
+],
+[
+"command_run",
+{
+"id": "select.object.textObjects"
+}
+],
+[
+"command_run",
+{
+"id": "select.object.strayPoints"
+}
+],
+[
+"command_run",
+{
+"id": "select.object.hairlineSlivers"
+}
+],
+[
+"command_run",
+{
+"id": "select.object.openPaths"
+}
+],
+[
+"command_run",
+{
+"id": "select.object.notAlignedToPixelGrid"
+}
+],
+[
+"command_run",
+{
+"id": "select.same.graphicStyle"
+}
+],
+[
+"command_run",
+{
+"id": "select.same.appearanceAttribute"
+}
+],
+[
+"command_run",
+{
+"id": "select.similar"
+}
+],
+[
+"command_run",
+{
+"id": "select.globalEdit"
+}
+],
+[
+"command_run",
+{
+"id": "select.globalEditOptions"
+}
+],
+[
+"command_run",
+{
+"id": "select.globalEditExclude"
+}
+],
+[
+"command_run",
+{
+"id": "select.magicWand"
+}
+],
+[
+"command_run",
+{
+"id": "magicWand.set"
+}
+],
+[
+"command_run",
+{
+"id": "magicWand.options"
+}
+],
+[
+"command_run",
+{
+"id": "paint.setFill"
+}
+],
+[
+"command_run",
+{
+"id": "paint.setStroke"
+}
+],
+[
+"command_run",
+{
+"id": "paint.swap"
+}
+],
+[
+"command_run",
+{
+"id": "paint.default"
+}
+],
+[
+"command_run",
+{
+"id": "paint.toggleActive"
+}
+],
+[
+"command_run",
+{
+"id": "paint.none"
+}
+],
+[
+"command_run",
+{
+"id": "transparency.set"
+}
+],
+[
+"command_run",
+{
+"id": "stroke.set"
+}
+],
+[
+"command_run",
+{
+"id": "stroke.weightUp"
+}
+],
+[
+"command_run",
+{
+"id": "stroke.weightDown"
+}
+],
+[
+"command_run",
+{
+"id": "stroke.setAdvanced"
+}
+],
+[
+"command_run",
+{
+"id": "stroke.widthProfile.add"
+}
+],
+[
+"command_run",
+{
+"id": "stroke.widthProfile.delete"
+}
+],
+[
+"command_run",
+{
+"id": "stroke.widthProfile.rename"
+}
+],
+[
+"command_run",
+{
+"id": "stroke.widthProfile.reset"
+}
+],
+[
+"command_run",
+{
+"id": "stroke.widthProfile.move"
+}
+]
+]
+},
+{
+"имя": "команды 7",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "stroke.widthProfile.list"
+}
+],
+[
+"command_run",
+{
+"id": "stroke.arrowheads.list"
+}
+],
+[
+"command_run",
+{
+"id": "stroke.arrowheads.edit"
+}
+],
+[
+"command_run",
+{
+"id": "stroke.arrowheads.reload"
+}
+],
+[
+"command_run",
+{
+"id": "appearance.addFill"
+}
+],
+[
+"command_run",
+{
+"id": "appearance.addStroke"
+}
+],
+[
+"command_run",
+{
+"id": "appearance.clear"
+}
+],
+[
+"command_run",
+{
+"id": "appearance.reduceToBasic"
+}
+],
+[
+"command_run",
+{
+"id": "appearance.setItem"
+}
+],
+[
+"command_run",
+{
+"id": "appearance.removeItem"
+}
+],
+[
+"command_run",
+{
+"id": "appearance.addEffect"
+}
+],
+[
+"command_run",
+{
+"id": "appearance.duplicateItem"
+}
+],
+[
+"command_run",
+{
+"id": "appearance.moveItem"
+}
+],
+[
+"command_run",
+{
+"id": "appearance.copyFrom"
+}
+],
+[
+"command_run",
+{
+"id": "appearance.setActiveItem"
+}
+],
+[
+"command_run",
+{
+"id": "appearance.showAllHidden"
+}
+],
+[
+"command_run",
+{
+"id": "appearance.targetContents"
+}
+],
+[
+"command_run",
+{
+"id": "appearance.transfer"
+}
+],
+[
+"command_run",
+{
+"id": "graphicStyle.apply"
+}
+],
+[
+"command_run",
+{
+"id": "graphicStyle.new"
+}
+],
+[
+"command_run",
+{
+"id": "graphicStyle.delete"
+}
+],
+[
+"command_run",
+{
+"id": "graphicStyle.duplicate"
+}
+],
+[
+"command_run",
+{
+"id": "graphicStyle.list"
+}
+],
+[
+"command_run",
+{
+"id": "graphicStyle.redefine"
+}
+],
+[
+"command_run",
+{
+"id": "graphicStyle.breakLink"
+}
+],
+[
+"command_run",
+{
+"id": "graphicStyle.rename"
+}
+],
+[
+"command_run",
+{
+"id": "graphicStyle.unused"
+}
+],
+[
+"command_run",
+{
+"id": "graphicStyle.sortByName"
+}
+],
+[
+"command_run",
+{
+"id": "graphicStyle.merge"
+}
+],
+[
+"command_run",
+{
+"id": "graphicStyle.move"
+}
+],
+[
+"command_run",
+{
+"id": "graphicStyle.setOptions"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.new"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.delete"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.newGroup"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.duplicate"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.sortByName"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.edit"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.list"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.move"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.addUsedColors"
+}
+]
+]
+},
+{
+"имя": "команды 8",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "swatch.unused"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.merge"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.ungroup"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.renameGroup"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.sortByKind"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.spotOptions"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.editGroup"
+}
+],
+[
+"command_run",
+{
+"id": "paint.editGradient"
+}
+],
+[
+"command_run",
+{
+"id": "paint.setGradientGeom"
+}
+],
+[
+"command_run",
+{
+"id": "gradient.selectStop"
+}
+],
+[
+"command_run",
+{
+"id": "gradient.selectMidpoint"
+}
+],
+[
+"command_run",
+{
+"id": "gradient.presets.list"
+}
+],
+[
+"command_run",
+{
+"id": "gradient.presets.apply"
+}
+],
+[
+"command_run",
+{
+"id": "gradient.presets.save"
+}
+],
+[
+"command_run",
+{
+"id": "gradient.presets.delete"
+}
+],
+[
+"command_run",
+{
+"id": "transparency.makeOpacityMask"
+}
+],
+[
+"command_run",
+{
+"id": "transparency.releaseOpacityMask"
+}
+],
+[
+"command_run",
+{
+"id": "transparency.disableOpacityMask"
+}
+],
+[
+"command_run",
+{
+"id": "transparency.enableOpacityMask"
+}
+],
+[
+"command_run",
+{
+"id": "transparency.unlinkOpacityMask"
+}
+],
+[
+"command_run",
+{
+"id": "transparency.linkOpacityMask"
+}
+],
+[
+"command_run",
+{
+"id": "transparency.setOpacityMask"
+}
+],
+[
+"command_run",
+{
+"id": "transparency.toggleNewMasksClipping"
+}
+],
+[
+"command_run",
+{
+"id": "transparency.toggleNewMasksInverted"
+}
+],
+[
+"command_run",
+{
+"id": "transparency.opacityMaskInfo"
+}
+],
+[
+"command_run",
+{
+"id": "transparency.info"
+}
+],
+[
+"command_run",
+{
+"id": "transparency.togglePageIsolatedBlending"
+}
+],
+[
+"command_run",
+{
+"id": "transparency.togglePageKnockoutGroup"
+}
+],
+[
+"command_run",
+{
+"id": "layer.new"
+}
+],
+[
+"command_run",
+{
+"id": "layer.newSublayer"
+}
+],
+[
+"command_run",
+{
+"id": "layer.delete"
+}
+],
+[
+"command_run",
+{
+"id": "layer.duplicate"
+}
+],
+[
+"command_run",
+{
+"id": "layer.setCurrent"
+}
+],
+[
+"command_run",
+{
+"id": "layer.highlight"
+}
+],
+[
+"command_run",
+{
+"id": "layer.setProps"
+}
+],
+[
+"command_run",
+{
+"id": "layer.collectInNew"
+}
+],
+[
+"command_run",
+{
+"id": "layer.selectAll"
+}
+],
+[
+"command_run",
+{
+"id": "layer.selectHighlighted"
+}
+],
+[
+"command_run",
+{
+"id": "layer.move"
+}
+],
+[
+"command_run",
+{
+"id": "node.move"
+}
+]
+]
+},
+{
+"имя": "команды 9",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "artboard.new"
+}
+],
+[
+"command_run",
+{
+"id": "artboard.delete"
+}
+],
+[
+"command_run",
+{
+"id": "artboard.deleteEmpty"
+}
+],
+[
+"command_run",
+{
+"id": "artboard.setProps"
+}
+],
+[
+"command_run",
+{
+"id": "artboard.fitToArt"
+}
+],
+[
+"command_run",
+{
+"id": "artboard.fitToSelection"
+}
+],
+[
+"command_run",
+{
+"id": "layer.clippingMask.toggle"
+}
+],
+[
+"command_run",
+{
+"id": "layer.target"
+}
+],
+[
+"command_run",
+{
+"id": "layer.pasteRemembersLayers"
+}
+],
+[
+"command_run",
+{
+"id": "layer.merge"
+}
+],
+[
+"command_run",
+{
+"id": "layer.flatten"
+}
+],
+[
+"command_run",
+{
+"id": "layer.releaseToLayers"
+}
+],
+[
+"command_run",
+{
+"id": "layer.releaseToLayersBuild"
+}
+],
+[
+"command_run",
+{
+"id": "layer.reverse"
+}
+],
+[
+"command_run",
+{
+"id": "layer.template"
+}
+],
+[
+"command_run",
+{
+"id": "layer.hideOthers"
+}
+],
+[
+"command_run",
+{
+"id": "layer.showAll"
+}
+],
+[
+"command_run",
+{
+"id": "layer.outlineOthers"
+}
+],
+[
+"command_run",
+{
+"id": "layer.previewAll"
+}
+],
+[
+"command_run",
+{
+"id": "layer.lockOthers"
+}
+],
+[
+"command_run",
+{
+"id": "layer.unlockAll"
+}
+],
+[
+"command_run",
+{
+"id": "layer.locate"
+}
+],
+[
+"command_run",
+{
+"id": "path.freehand"
+}
+],
+[
+"command_run",
+{
+"id": "path.curvature"
+}
+],
+[
+"command_run",
+{
+"id": "path.curvatureEdit"
+}
+],
+[
+"command_run",
+{
+"id": "path.quickPen"
+}
+],
+[
+"command_run",
+{
+"id": "path.quickPenLength"
+}
+],
+[
+"command_run",
+{
+"id": "path.removeAnchor"
+}
+],
+[
+"command_run",
+{
+"id": "path.removeAnchors"
+}
+],
+[
+"command_run",
+{
+"id": "path.convertAnchor"
+}
+],
+[
+"command_run",
+{
+"id": "path.reshapeSegment"
+}
+],
+[
+"command_run",
+{
+"id": "path.split"
+}
+],
+[
+"command_run",
+{
+"id": "path.knife"
+}
+],
+[
+"command_run",
+{
+"id": "path.eraseRegion"
+}
+],
+[
+"command_run",
+{
+"id": "path.eraseSegments"
+}
+],
+[
+"command_run",
+{
+"id": "path.smoothRegion"
+}
+],
+[
+"command_run",
+{
+"id": "path.joinScrub"
+}
+],
+[
+"command_run",
+{
+"id": "path.blob"
+}
+],
+[
+"command_run",
+{
+"id": "object.distort"
+}
+],
+[
+"command_run",
+{
+"id": "paint.sampleColor"
+}
+]
+]
+},
+{
+"имя": "команды 10",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "eyedropper.setOptions"
+}
+],
+[
+"command_run",
+{
+"id": "artboard.move"
+}
+],
+[
+"command_run",
+{
+"id": "object.stepAndRepeat"
+}
+],
+[
+"command_run",
+{
+"id": "effect.apply"
+}
+],
+[
+"command_run",
+{
+"id": "effect.list"
+}
+],
+[
+"command_run",
+{
+"id": "effect.remove"
+}
+],
+[
+"command_run",
+{
+"id": "effect.setParams"
+}
+],
+[
+"command_run",
+{
+"id": "effect.lightingPreset"
+}
+],
+[
+"command_run",
+{
+"id": "effect.expandAppearance"
+}
+],
+[
+"command_run",
+{
+"id": "effect.duplicate"
+}
+],
+[
+"command_run",
+{
+"id": "effect.move"
+}
+],
+[
+"command_run",
+{
+"id": "effect.deferredStatus"
+}
+],
+[
+"command_run",
+{
+"id": "effect.refreshDeferred"
+}
+],
+[
+"command_run",
+{
+"id": "threeD.addGraphic"
+}
+],
+[
+"command_run",
+{
+"id": "threeD.mapGraphic"
+}
+],
+[
+"command_run",
+{
+"id": "threeD.mapArt"
+}
+],
+[
+"command_run",
+{
+"id": "threeD.bevels.list"
+}
+],
+[
+"command_run",
+{
+"id": "threeD.bevels.edit"
+}
+],
+[
+"command_run",
+{
+"id": "threeD.bevels.reload"
+}
+],
+[
+"command_run",
+{
+"id": "effect.expandAsWireframes"
+}
+],
+[
+"command_run",
+{
+"id": "object.pathfinder.unite"
+}
+],
+[
+"command_run",
+{
+"id": "object.pathfinder.minusFront"
+}
+],
+[
+"command_run",
+{
+"id": "object.pathfinder.intersect"
+}
+],
+[
+"command_run",
+{
+"id": "object.pathfinder.exclude"
+}
+],
+[
+"command_run",
+{
+"id": "object.pathfinder.divide"
+}
+],
+[
+"command_run",
+{
+"id": "object.pathfinder.trim"
+}
+],
+[
+"command_run",
+{
+"id": "object.pathfinder.merge"
+}
+],
+[
+"command_run",
+{
+"id": "object.pathfinder.crop"
+}
+],
+[
+"command_run",
+{
+"id": "object.pathfinder.outline"
+}
+],
+[
+"command_run",
+{
+"id": "object.pathfinder.minusBack"
+}
+],
+[
+"command_run",
+{
+"id": "object.pathfinder.trap"
+}
+],
+[
+"command_run",
+{
+"id": "object.pathfinder.options"
+}
+],
+[
+"command_run",
+{
+"id": "object.path.outlineStroke"
+}
+],
+[
+"command_run",
+{
+"id": "object.path.offsetPath"
+}
+],
+[
+"command_run",
+{
+"id": "object.path.simplify"
+}
+],
+[
+"command_run",
+{
+"id": "object.path.smooth"
+}
+],
+[
+"command_run",
+{
+"id": "object.path.addAnchorPoints"
+}
+],
+[
+"command_run",
+{
+"id": "object.path.divideObjectsBelow"
+}
+],
+[
+"command_run",
+{
+"id": "object.path.splitIntoGrid"
+}
+],
+[
+"command_run",
+{
+"id": "object.path.cleanUp"
+}
+]
+]
+},
+{
+"имя": "команды 11",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "object.compoundShape.make"
+}
+],
+[
+"command_run",
+{
+"id": "object.compoundShape.setMode"
+}
+],
+[
+"command_run",
+{
+"id": "object.compoundShape.release"
+}
+],
+[
+"command_run",
+{
+"id": "object.compoundShape.expand"
+}
+],
+[
+"command_run",
+{
+"id": "type.orientation.vertical"
+}
+],
+[
+"command_run",
+{
+"id": "type.orientation.horizontal"
+}
+],
+[
+"command_run",
+{
+"id": "type.createOutlines"
+}
+],
+[
+"command_run",
+{
+"id": "type.scaleTextAttributes"
+}
+],
+[
+"command_run",
+{
+"id": "type.opticalMarginAlignment"
+}
+],
+[
+"command_run",
+{
+"id": "type.systemLayout"
+}
+],
+[
+"command_run",
+{
+"id": "type.fractionalWidths"
+}
+],
+[
+"command_run",
+{
+"id": "text.setText"
+}
+],
+[
+"command_run",
+{
+"id": "text.areaOptions"
+}
+],
+[
+"command_run",
+{
+"id": "text.reshapeArea"
+}
+],
+[
+"command_run",
+{
+"id": "text.reshapePath"
+}
+],
+[
+"command_run",
+{
+"id": "text.setPathHandle"
+}
+],
+[
+"command_run",
+{
+"id": "text.fitHeadline"
+}
+],
+[
+"command_run",
+{
+"id": "text.setStyle"
+}
+],
+[
+"command_run",
+{
+"id": "type.ruby"
+}
+],
+[
+"command_run",
+{
+"id": "type.retype"
+}
+],
+[
+"command_run",
+{
+"id": "type.retypeFonts"
+}
+],
+[
+"command_run",
+{
+"id": "type.retypeScan"
+}
+],
+[
+"command_run",
+{
+"id": "type.retypeSimilar"
+}
+],
+[
+"command_run",
+{
+"id": "object.lock.above"
+}
+],
+[
+"command_run",
+{
+"id": "object.lock.otherLayers"
+}
+],
+[
+"command_run",
+{
+"id": "object.lock.unselected"
+}
+],
+[
+"command_run",
+{
+"id": "object.hide.above"
+}
+],
+[
+"command_run",
+{
+"id": "object.hide.otherLayers"
+}
+],
+[
+"command_run",
+{
+"id": "object.hide.unselected"
+}
+],
+[
+"command_run",
+{
+"id": "object.transformEach"
+}
+],
+[
+"command_run",
+{
+"id": "object.resetBoundingBox"
+}
+],
+[
+"command_run",
+{
+"id": "object.rotateBoundingBox"
+}
+],
+[
+"command_run",
+{
+"id": "object.rasterize"
+}
+],
+[
+"command_run",
+{
+"id": "object.createObjectMosaic"
+}
+],
+[
+"command_run",
+{
+"id": "object.cropImage"
+}
+],
+[
+"command_run",
+{
+"id": "object.maskImage"
+}
+],
+[
+"command_run",
+{
+"id": "object.createTrimMarks"
+}
+],
+[
+"command_run",
+{
+"id": "object.shape.convertToShape"
+}
+],
+[
+"command_run",
+{
+"id": "artboard.convertToArtboards"
+}
+],
+[
+"command_run",
+{
+"id": "artboard.rearrange"
+}
+]
+]
+},
+{
+"имя": "команды 12",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "object.blend.make"
+}
+],
+[
+"command_run",
+{
+"id": "object.blend.release"
+}
+],
+[
+"command_run",
+{
+"id": "object.blend.options"
+}
+],
+[
+"command_run",
+{
+"id": "object.blend.createSpine"
+}
+],
+[
+"command_run",
+{
+"id": "object.blend.setEasing"
+}
+],
+[
+"command_run",
+{
+"id": "object.blend.expand"
+}
+],
+[
+"command_run",
+{
+"id": "object.blend.replaceSpine"
+}
+],
+[
+"command_run",
+{
+"id": "object.blend.reverseSpine"
+}
+],
+[
+"command_run",
+{
+"id": "object.blend.info"
+}
+],
+[
+"command_run",
+{
+"id": "object.blend.spine.moveAnchor"
+}
+],
+[
+"command_run",
+{
+"id": "object.blend.spine.convertAnchor"
+}
+],
+[
+"command_run",
+{
+"id": "object.blend.spine.reshapeSegment"
+}
+],
+[
+"command_run",
+{
+"id": "object.blend.spine.addAnchor"
+}
+],
+[
+"command_run",
+{
+"id": "object.blend.spine.removeAnchor"
+}
+],
+[
+"command_run",
+{
+"id": "object.blend.reverseFrontToBack"
+}
+],
+[
+"command_run",
+{
+"id": "object.envelope.makeWithWarp"
+}
+],
+[
+"command_run",
+{
+"id": "object.envelope.makeWithMesh"
+}
+],
+[
+"command_run",
+{
+"id": "object.envelope.makeWithTopObject"
+}
+],
+[
+"command_run",
+{
+"id": "object.envelope.resetWithWarp"
+}
+],
+[
+"command_run",
+{
+"id": "object.envelope.resetWithMesh"
+}
+],
+[
+"command_run",
+{
+"id": "object.envelope.info"
+}
+],
+[
+"command_run",
+{
+"id": "object.envelope.release"
+}
+],
+[
+"command_run",
+{
+"id": "object.envelope.options"
+}
+],
+[
+"command_run",
+{
+"id": "object.envelope.expand"
+}
+],
+[
+"command_run",
+{
+"id": "object.envelope.editContents"
+}
+],
+[
+"command_run",
+{
+"id": "object.envelope.setMeshPoint"
+}
+],
+[
+"command_run",
+{
+"id": "object.mesh.create"
+}
+],
+[
+"command_run",
+{
+"id": "object.mesh.setPointColor"
+}
+],
+[
+"command_run",
+{
+"id": "object.mesh.movePoint"
+}
+],
+[
+"command_run",
+{
+"id": "object.mesh.slidePoint"
+}
+],
+[
+"command_run",
+{
+"id": "object.mesh.movePoints"
+}
+],
+[
+"command_run",
+{
+"id": "object.mesh.addLine"
+}
+],
+[
+"command_run",
+{
+"id": "object.mesh.deletePoint"
+}
+],
+[
+"command_run",
+{
+"id": "object.mesh.expand"
+}
+],
+[
+"command_run",
+{
+"id": "edit.colors.invert"
+}
+],
+[
+"command_run",
+{
+"id": "edit.colors.toCMY"
+}
+],
+[
+"command_run",
+{
+"id": "edit.colors.toCMYK"
+}
+],
+[
+"command_run",
+{
+"id": "edit.colors.toGrayscale"
+}
+],
+[
+"command_run",
+{
+"id": "edit.colors.toRGB"
+}
+],
+[
+"command_run",
+{
+"id": "edit.colors.toIndexed"
+}
+]
+]
+},
+{
+"имя": "команды 13",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "edit.colors.saturate"
+}
+],
+[
+"command_run",
+{
+"id": "edit.colors.adjustBalance"
+}
+],
+[
+"command_run",
+{
+"id": "edit.colors.blendFrontToBack"
+}
+],
+[
+"command_run",
+{
+"id": "edit.colors.blendHorizontally"
+}
+],
+[
+"command_run",
+{
+"id": "edit.colors.blendVertically"
+}
+],
+[
+"command_run",
+{
+"id": "color.harmony"
+}
+],
+[
+"command_run",
+{
+"id": "color.parse"
+}
+],
+[
+"command_run",
+{
+"id": "color.format"
+}
+],
+[
+"command_run",
+{
+"id": "color.contrast"
+}
+],
+[
+"command_run",
+{
+"id": "edit.colorSettings"
+}
+],
+[
+"command_run",
+{
+"id": "color.loadProfile"
+}
+],
+[
+"command_run",
+{
+"id": "color.removeProfile"
+}
+],
+[
+"command_run",
+{
+"id": "edit.assignProfile"
+}
+],
+[
+"command_run",
+{
+"id": "object.convertDocumentColorMode"
+}
+],
+[
+"command_run",
+{
+"id": "color.convert"
+}
+],
+[
+"command_run",
+{
+"id": "color.gamutCheck"
+}
+],
+[
+"command_run",
+{
+"id": "view.proofSetup"
+}
+],
+[
+"command_run",
+{
+"id": "view.proofSetup.save"
+}
+],
+[
+"command_run",
+{
+"id": "view.proofSetup.load"
+}
+],
+[
+"command_run",
+{
+"id": "view.proofSetup.read"
+}
+],
+[
+"command_run",
+{
+"id": "view.proofSetup.list"
+}
+],
+[
+"command_run",
+{
+"id": "view.proofColors"
+}
+],
+[
+"command_run",
+{
+"id": "view.overprintPreview"
+}
+],
+[
+"command_run",
+{
+"id": "view.separationsPreview"
+}
+],
+[
+"command_run",
+{
+"id": "color.samplePlate"
+}
+],
+[
+"command_run",
+{
+"id": "color.plates"
+}
+],
+[
+"command_run",
+{
+"id": "edit.colors.overprintBlack"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.setSpot"
+}
+],
+[
+"command_run",
+{
+"id": "connector.create"
+}
+],
+[
+"command_run",
+{
+"id": "connector.get"
+}
+],
+[
+"command_run",
+{
+"id": "type.changeCase"
+}
+],
+[
+"command_run",
+{
+"id": "type.smartPunctuation"
+}
+],
+[
+"command_run",
+{
+"id": "type.convertToAreaType"
+}
+],
+[
+"command_run",
+{
+"id": "type.convertToPointType"
+}
+],
+[
+"command_run",
+{
+"id": "type.pathOptions"
+}
+],
+[
+"command_run",
+{
+"id": "type.pathCenter.top"
+}
+],
+[
+"command_run",
+{
+"id": "type.pathCenter.bottom"
+}
+],
+[
+"command_run",
+{
+"id": "type.dynamicText"
+}
+],
+[
+"command_run",
+{
+"id": "type.dynamicTextPreset"
+}
+],
+[
+"command_run",
+{
+"id": "type.fillPlaceholder"
+}
+]
+]
+},
+{
+"имя": "команды 14",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "type.insert"
+}
+],
+[
+"command_run",
+{
+"id": "edit.findReplace"
+}
+],
+[
+"command_run",
+{
+"id": "edit.findNext"
+}
+],
+[
+"command_run",
+{
+"id": "edit.replaceMatch"
+}
+],
+[
+"command_run",
+{
+"id": "edit.pasteWithoutFormatting"
+}
+],
+[
+"command_run",
+{
+"id": "text.editRange"
+}
+],
+[
+"command_run",
+{
+"id": "text.paste"
+}
+],
+[
+"command_run",
+{
+"id": "text.startList"
+}
+],
+[
+"command_run",
+{
+"id": "text.setRangeStyle"
+}
+],
+[
+"command_run",
+{
+"id": "text.touchType"
+}
+],
+[
+"command_run",
+{
+"id": "text.setGlyphAlternate"
+}
+],
+[
+"command_run",
+{
+"id": "text.glyphAlternates"
+}
+],
+[
+"command_run",
+{
+"id": "text.getRange"
+}
+],
+[
+"command_run",
+{
+"id": "text.createInPath"
+}
+],
+[
+"command_run",
+{
+"id": "type.fitHeadline"
+}
+],
+[
+"command_run",
+{
+"id": "type.step"
+}
+],
+[
+"command_run",
+{
+"id": "type.size.increase"
+}
+],
+[
+"command_run",
+{
+"id": "type.size.decrease"
+}
+],
+[
+"command_run",
+{
+"id": "type.size.increaseByFive"
+}
+],
+[
+"command_run",
+{
+"id": "type.size.decreaseByFive"
+}
+],
+[
+"command_run",
+{
+"id": "type.resetTracking"
+}
+],
+[
+"command_run",
+{
+"id": "type.resetHorizontalScale"
+}
+],
+[
+"command_run",
+{
+"id": "text.discardEmpty"
+}
+],
+[
+"command_run",
+{
+"id": "text.newTypeStyle"
+}
+],
+[
+"command_run",
+{
+"id": "text.insertInline"
+}
+],
+[
+"command_run",
+{
+"id": "charStyle.list"
+}
+],
+[
+"command_run",
+{
+"id": "charStyle.new"
+}
+],
+[
+"command_run",
+{
+"id": "charStyle.apply"
+}
+],
+[
+"command_run",
+{
+"id": "charStyle.redefine"
+}
+],
+[
+"command_run",
+{
+"id": "charStyle.setAttrs"
+}
+],
+[
+"command_run",
+{
+"id": "charStyle.duplicate"
+}
+],
+[
+"command_run",
+{
+"id": "charStyle.rename"
+}
+],
+[
+"command_run",
+{
+"id": "charStyle.delete"
+}
+],
+[
+"command_run",
+{
+"id": "charStyle.unused"
+}
+],
+[
+"command_run",
+{
+"id": "charStyle.load"
+}
+],
+[
+"command_run",
+{
+"id": "charStyle.edit"
+}
+],
+[
+"command_run",
+{
+"id": "paraStyle.list"
+}
+],
+[
+"command_run",
+{
+"id": "paraStyle.new"
+}
+],
+[
+"command_run",
+{
+"id": "paraStyle.apply"
+}
+],
+[
+"command_run",
+{
+"id": "paraStyle.redefine"
+}
+]
+]
+},
+{
+"имя": "команды 15",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "paraStyle.setAttrs"
+}
+],
+[
+"command_run",
+{
+"id": "paraStyle.duplicate"
+}
+],
+[
+"command_run",
+{
+"id": "paraStyle.rename"
+}
+],
+[
+"command_run",
+{
+"id": "paraStyle.delete"
+}
+],
+[
+"command_run",
+{
+"id": "paraStyle.unused"
+}
+],
+[
+"command_run",
+{
+"id": "paraStyle.load"
+}
+],
+[
+"command_run",
+{
+"id": "paraStyle.edit"
+}
+],
+[
+"command_run",
+{
+"id": "textStyle.loadAll"
+}
+],
+[
+"command_run",
+{
+"id": "text.fonts"
+}
+],
+[
+"command_run",
+{
+"id": "text.replaceFont"
+}
+],
+[
+"command_run",
+{
+"id": "select.font"
+}
+],
+[
+"command_run",
+{
+"id": "text.fontList"
+}
+],
+[
+"command_run",
+{
+"id": "text.similarFonts"
+}
+],
+[
+"command_run",
+{
+"id": "text.glyphCategories"
+}
+],
+[
+"command_run",
+{
+"id": "text.rescanFonts"
+}
+],
+[
+"command_run",
+{
+"id": "text.compareFonts"
+}
+],
+[
+"command_run",
+{
+"id": "text.keepFont"
+}
+],
+[
+"command_run",
+{
+"id": "type.compositeFonts.list"
+}
+],
+[
+"command_run",
+{
+"id": "type.compositeFonts.set"
+}
+],
+[
+"command_run",
+{
+"id": "type.compositeFonts.export"
+}
+],
+[
+"command_run",
+{
+"id": "type.compositeFonts.import"
+}
+],
+[
+"command_run",
+{
+"id": "type.kinsokuSets.list"
+}
+],
+[
+"command_run",
+{
+"id": "type.kinsokuSets.base"
+}
+],
+[
+"command_run",
+{
+"id": "type.kinsokuSets.set"
+}
+],
+[
+"command_run",
+{
+"id": "type.mojikumiSets.list"
+}
+],
+[
+"command_run",
+{
+"id": "type.mojikumiSets.set"
+}
+],
+[
+"command_run",
+{
+"id": "text.missingFonts"
+}
+],
+[
+"command_run",
+{
+"id": "text.findFontFiles"
+}
+],
+[
+"command_run",
+{
+"id": "text.addFontFiles"
+}
+],
+[
+"command_run",
+{
+"id": "text.useDocumentFonts"
+}
+],
+[
+"command_run",
+{
+"id": "text.documentFonts"
+}
+],
+[
+"command_run",
+{
+"id": "help.discord"
+}
+],
+[
+"command_run",
+{
+"id": "help.website"
+}
+],
+[
+"command_run",
+{
+"id": "help.appPage"
+}
+],
+[
+"command_run",
+{
+"id": "help.github"
+}
+],
+[
+"command_run",
+{
+"id": "help.links"
+}
+],
+[
+"command_run",
+{
+"id": "app.toast"
+}
+],
+[
+"command_run",
+{
+"id": "text.thread.create"
+}
+],
+[
+"command_run",
+{
+"id": "text.thread.add"
+}
+],
+[
+"command_run",
+{
+"id": "text.thread.releaseSelection"
+}
+]
+]
+},
+{
+"имя": "команды 16",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "text.thread.remove"
+}
+],
+[
+"command_run",
+{
+"id": "text.thread.break"
+}
+],
+[
+"command_run",
+{
+"id": "text.thread.setNeighbor"
+}
+],
+[
+"command_run",
+{
+"id": "text.thread.info"
+}
+],
+[
+"command_run",
+{
+"id": "object.textWrap.make"
+}
+],
+[
+"command_run",
+{
+"id": "object.textWrap.release"
+}
+],
+[
+"command_run",
+{
+"id": "object.textWrap.options"
+}
+],
+[
+"command_run",
+{
+"id": "graph.create"
+}
+],
+[
+"command_run",
+{
+"id": "graph.setData"
+}
+],
+[
+"command_run",
+{
+"id": "graph.setType"
+}
+],
+[
+"command_run",
+{
+"id": "graph.design"
+}
+],
+[
+"command_run",
+{
+"id": "graph.column"
+}
+],
+[
+"command_run",
+{
+"id": "graph.marker"
+}
+],
+[
+"command_run",
+{
+"id": "document.rasterEffectsSettings"
+}
+],
+[
+"command_run",
+{
+"id": "view.capsLock"
+}
+],
+[
+"command_run",
+{
+"id": "view.saved.new"
+}
+],
+[
+"command_run",
+{
+"id": "view.saved.edit"
+}
+],
+[
+"command_run",
+{
+"id": "view.saved.list"
+}
+],
+[
+"command_run",
+{
+"id": "view.transparencyGrid"
+}
+],
+[
+"command_run",
+{
+"id": "view.snapToGlyph.options"
+}
+],
+[
+"command_run",
+{
+"id": "view.snapToPixel.options"
+}
+],
+[
+"command_run",
+{
+"id": "transparency.editOpacityMask"
+}
+],
+[
+"command_run",
+{
+"id": "transparency.stopEditingOpacityMask"
+}
+],
+[
+"command_run",
+{
+"id": "transparency.viewOpacityMask"
+}
+],
+[
+"command_run",
+{
+"id": "text.tabs.set"
+}
+],
+[
+"command_run",
+{
+"id": "text.tabs.get"
+}
+],
+[
+"command_run",
+{
+"id": "text.tabs.clear"
+}
+],
+[
+"command_run",
+{
+"id": "select.same.symbolInstance"
+}
+],
+[
+"command_run",
+{
+"id": "select.same.linkBlockSeries"
+}
+],
+[
+"command_run",
+{
+"id": "select.same.fontFamily"
+}
+],
+[
+"command_run",
+{
+"id": "select.same.fontFamilyStyle"
+}
+],
+[
+"command_run",
+{
+"id": "select.same.fontFamilyStyleSize"
+}
+],
+[
+"command_run",
+{
+"id": "select.same.fontSize"
+}
+],
+[
+"command_run",
+{
+"id": "select.same.textFillColor"
+}
+],
+[
+"command_run",
+{
+"id": "select.same.textStrokeColor"
+}
+],
+[
+"command_run",
+{
+"id": "select.same.textFillAndStrokeColor"
+}
+],
+[
+"command_run",
+{
+"id": "select.object.directionHandles"
+}
+],
+[
+"command_run",
+{
+"id": "select.object.pointText"
+}
+],
+[
+"command_run",
+{
+"id": "select.object.areaText"
+}
+],
+[
+"command_run",
+{
+"id": "select.object.brushStrokes"
+}
+]
+]
+},
+{
+"имя": "команды 17",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "select.object.bristleBrushStrokes"
+}
+],
+[
+"command_run",
+{
+"id": "select.save"
+}
+],
+[
+"command_run",
+{
+"id": "select.update"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall"
+}
+],
+[
+"command_run",
+{
+"id": "select.editSaved"
+}
+],
+[
+"command_run",
+{
+"id": "select.savedList"
+}
+],
+[
+"command_run",
+{
+"id": "view.guides.make"
+}
+],
+[
+"command_run",
+{
+"id": "view.guides.release"
+}
+],
+[
+"command_run",
+{
+"id": "view.guides.lock"
+}
+],
+[
+"command_run",
+{
+"id": "view.guides.clear"
+}
+],
+[
+"command_run",
+{
+"id": "guide.add"
+}
+],
+[
+"command_run",
+{
+"id": "guide.list"
+}
+],
+[
+"command_run",
+{
+"id": "guide.select"
+}
+],
+[
+"command_run",
+{
+"id": "guide.remove"
+}
+],
+[
+"command_run",
+{
+"id": "guide.move"
+}
+],
+[
+"command_run",
+{
+"id": "guide.setLayer"
+}
+],
+[
+"command_run",
+{
+"id": "file.closeAll"
+}
+],
+[
+"command_run",
+{
+"id": "file.documentColorMode"
+}
+],
+[
+"command_run",
+{
+"id": "file.info"
+}
+],
+[
+"command_run",
+{
+"id": "file.info.saveTemplate"
+}
+],
+[
+"command_run",
+{
+"id": "file.info.applyTemplate"
+}
+],
+[
+"command_run",
+{
+"id": "file.info.templates"
+}
+],
+[
+"command_run",
+{
+"id": "variable.define"
+}
+],
+[
+"command_run",
+{
+"id": "variable.delete"
+}
+],
+[
+"command_run",
+{
+"id": "variable.rename"
+}
+],
+[
+"command_run",
+{
+"id": "variable.list"
+}
+],
+[
+"command_run",
+{
+"id": "variable.makeTextDynamic"
+}
+],
+[
+"command_run",
+{
+"id": "variable.makeVisibilityDynamic"
+}
+],
+[
+"command_run",
+{
+"id": "variable.makeImageDynamic"
+}
+],
+[
+"command_run",
+{
+"id": "variable.makeGraphDynamic"
+}
+],
+[
+"command_run",
+{
+"id": "variable.bind"
+}
+],
+[
+"command_run",
+{
+"id": "variable.unbind"
+}
+],
+[
+"command_run",
+{
+"id": "variable.setBinding"
+}
+],
+[
+"command_run",
+{
+"id": "variable.lock"
+}
+],
+[
+"command_run",
+{
+"id": "variable.highlight"
+}
+],
+[
+"command_run",
+{
+"id": "variable.sort"
+}
+],
+[
+"command_run",
+{
+"id": "dataset.new"
+}
+],
+[
+"command_run",
+{
+"id": "dataset.set"
+}
+],
+[
+"command_run",
+{
+"id": "dataset.rename"
+}
+],
+[
+"command_run",
+{
+"id": "dataset.capture"
+}
+]
+]
+},
+{
+"имя": "команды 18",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "dataset.update"
+}
+],
+[
+"command_run",
+{
+"id": "dataset.delete"
+}
+],
+[
+"command_run",
+{
+"id": "dataset.list"
+}
+],
+[
+"command_run",
+{
+"id": "dataset.select"
+}
+],
+[
+"command_run",
+{
+"id": "dataset.next"
+}
+],
+[
+"command_run",
+{
+"id": "dataset.prev"
+}
+],
+[
+"command_run",
+{
+"id": "dataset.import"
+}
+],
+[
+"command_run",
+{
+"id": "variable.import"
+}
+],
+[
+"command_run",
+{
+"id": "dataset.export"
+}
+],
+[
+"command_run",
+{
+"id": "variable.loadLibrary"
+}
+],
+[
+"command_run",
+{
+"id": "variable.saveLibrary"
+}
+],
+[
+"command_run",
+{
+"id": "document.info"
+}
+],
+[
+"command_run",
+{
+"id": "object.makePixelPerfect"
+}
+],
+[
+"command_run",
+{
+"id": "info.readout"
+}
+],
+[
+"command_run",
+{
+"id": "artboard.reorder"
+}
+],
+[
+"command_run",
+{
+"id": "artboard.duplicate"
+}
+],
+[
+"command_run",
+{
+"id": "artboard.copy"
+}
+],
+[
+"command_run",
+{
+"id": "artboard.cut"
+}
+],
+[
+"command_run",
+{
+"id": "artboard.rename"
+}
+],
+[
+"command_run",
+{
+"id": "artboard.switchOrientation"
+}
+],
+[
+"command_run",
+{
+"id": "text.setFormat"
+}
+],
+[
+"command_run",
+{
+"id": "text.convertListToText"
+}
+],
+[
+"command_run",
+{
+"id": "artboard.align"
+}
+],
+[
+"command_run",
+{
+"id": "artboard.distribute"
+}
+],
+[
+"command_run",
+{
+"id": "artboard.distributeSpacing"
+}
+],
+[
+"command_run",
+{
+"id": "shapeBuilder.merge"
+}
+],
+[
+"command_run",
+{
+"id": "shapeBuilder.regions"
+}
+],
+[
+"command_run",
+{
+"id": "shapeBuilder.copyRegion"
+}
+],
+[
+"command_run",
+{
+"id": "livePaint.make"
+}
+],
+[
+"command_run",
+{
+"id": "livePaint.merge"
+}
+],
+[
+"command_run",
+{
+"id": "livePaint.release"
+}
+],
+[
+"command_run",
+{
+"id": "livePaint.expand"
+}
+],
+[
+"command_run",
+{
+"id": "livePaint.gapOptions"
+}
+],
+[
+"command_run",
+{
+"id": "livePaint.fill"
+}
+],
+[
+"command_run",
+{
+"id": "livePaint.strokeEdge"
+}
+],
+[
+"command_run",
+{
+"id": "livePaint.info"
+}
+],
+[
+"command_run",
+{
+"id": "imageTrace.make"
+}
+],
+[
+"command_run",
+{
+"id": "imageTrace.makeAndExpand"
+}
+],
+[
+"command_run",
+{
+"id": "imageTrace.release"
+}
+],
+[
+"command_run",
+{
+"id": "imageTrace.expand"
+}
+]
+]
+},
+{
+"имя": "команды 19",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "imageTrace.setView"
+}
+],
+[
+"command_run",
+{
+"id": "imageTrace.presets"
+}
+],
+[
+"command_run",
+{
+"id": "imageTrace.presets.save"
+}
+],
+[
+"command_run",
+{
+"id": "imageTrace.presets.delete"
+}
+],
+[
+"command_run",
+{
+"id": "imageTrace.presets.import"
+}
+],
+[
+"command_run",
+{
+"id": "imageTrace.presets.export"
+}
+],
+[
+"command_run",
+{
+"id": "conceptVector.providers"
+}
+],
+[
+"command_run",
+{
+"id": "conceptVector.generate"
+}
+],
+[
+"command_run",
+{
+"id": "conceptVector.results"
+}
+],
+[
+"command_run",
+{
+"id": "conceptVector.cancel"
+}
+],
+[
+"command_run",
+{
+"id": "conceptVector.insert"
+}
+],
+[
+"command_run",
+{
+"id": "shaper.scribble"
+}
+],
+[
+"command_run",
+{
+"id": "shaper.select"
+}
+],
+[
+"command_run",
+{
+"id": "shaper.release"
+}
+],
+[
+"command_run",
+{
+"id": "shaper.expand"
+}
+],
+[
+"command_run",
+{
+"id": "shaper.releaseSource"
+}
+],
+[
+"command_run",
+{
+"id": "brush.list"
+}
+],
+[
+"command_run",
+{
+"id": "brush.get"
+}
+],
+[
+"command_run",
+{
+"id": "brush.selectionArt"
+}
+],
+[
+"command_run",
+{
+"id": "brush.placeArt"
+}
+],
+[
+"command_run",
+{
+"id": "brush.replaceArt"
+}
+],
+[
+"command_run",
+{
+"id": "brush.apply"
+}
+],
+[
+"command_run",
+{
+"id": "brush.remove"
+}
+],
+[
+"command_run",
+{
+"id": "brush.setCurrent"
+}
+],
+[
+"command_run",
+{
+"id": "brush.new"
+}
+],
+[
+"command_run",
+{
+"id": "brush.delete"
+}
+],
+[
+"command_run",
+{
+"id": "brush.move"
+}
+],
+[
+"command_run",
+{
+"id": "brush.duplicate"
+}
+],
+[
+"command_run",
+{
+"id": "brush.unused"
+}
+],
+[
+"command_run",
+{
+"id": "brush.options"
+}
+],
+[
+"command_run",
+{
+"id": "brush.objectOptions"
+}
+],
+[
+"command_run",
+{
+"id": "object.expandBrush"
+}
+],
+[
+"command_run",
+{
+"id": "brush.freehand"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.list"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.new"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.duplicateLinked"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.options"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.place"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.breakLink"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.edit"
+}
+]
+]
+},
+{
+"имя": "команды 20",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "symbol.exitEditing"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.update"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.delete"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.duplicate"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.replace"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.instance.setAppearance"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.instance.selectPart"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.instance.reset"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.instance.resetTransform"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.setCurrent"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.unused"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.sortByName"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.selectInstances"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.spray"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.setDensity"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.adjust"
+}
+],
+[
+"command_run",
+{
+"id": "object.pattern.make"
+}
+],
+[
+"command_run",
+{
+"id": "object.pattern.replaceArt"
+}
+],
+[
+"command_run",
+{
+"id": "pattern.placeArt"
+}
+],
+[
+"command_run",
+{
+"id": "object.pattern.edit"
+}
+],
+[
+"command_run",
+{
+"id": "object.pattern.done"
+}
+],
+[
+"command_run",
+{
+"id": "object.pattern.cancel"
+}
+],
+[
+"command_run",
+{
+"id": "object.pattern.saveCopy"
+}
+],
+[
+"command_run",
+{
+"id": "pattern.options"
+}
+],
+[
+"command_run",
+{
+"id": "pattern.delete"
+}
+],
+[
+"command_run",
+{
+"id": "pattern.list"
+}
+],
+[
+"command_run",
+{
+"id": "pattern.transform"
+}
+],
+[
+"command_run",
+{
+"id": "object.repeat.radial"
+}
+],
+[
+"command_run",
+{
+"id": "object.repeat.grid"
+}
+],
+[
+"command_run",
+{
+"id": "object.repeat.mirror"
+}
+],
+[
+"command_run",
+{
+"id": "object.repeat.release"
+}
+],
+[
+"command_run",
+{
+"id": "object.repeat.options"
+}
+],
+[
+"command_run",
+{
+"id": "object.repeat.expand"
+}
+],
+[
+"command_run",
+{
+"id": "object.repeater.make"
+}
+],
+[
+"command_run",
+{
+"id": "object.repeater.options"
+}
+],
+[
+"command_run",
+{
+"id": "object.repeater.info"
+}
+],
+[
+"command_run",
+{
+"id": "object.repeater.tool"
+}
+],
+[
+"command_run",
+{
+"id": "object.repeater.sources"
+}
+],
+[
+"command_run",
+{
+"id": "object.repeater.editSources"
+}
+],
+[
+"command_run",
+{
+"id": "object.repeater.geometry.copy"
+}
+]
+]
+},
+{
+"имя": "команды 21",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "object.repeater.geometry.paste"
+}
+],
+[
+"command_run",
+{
+"id": "object.repeater.geometry.save"
+}
+],
+[
+"command_run",
+{
+"id": "object.repeater.geometry.list"
+}
+],
+[
+"command_run",
+{
+"id": "object.repeater.geometry.apply"
+}
+],
+[
+"command_run",
+{
+"id": "object.repeater.toSymbolSet"
+}
+],
+[
+"command_run",
+{
+"id": "object.intertwine.make"
+}
+],
+[
+"command_run",
+{
+"id": "object.intertwine.edit"
+}
+],
+[
+"command_run",
+{
+"id": "object.intertwine.release"
+}
+],
+[
+"command_run",
+{
+"id": "object.intertwine.arrange"
+}
+],
+[
+"command_run",
+{
+"id": "object.objectsOnPath.attach"
+}
+],
+[
+"command_run",
+{
+"id": "object.objectsOnPath.options"
+}
+],
+[
+"command_run",
+{
+"id": "object.objectsOnPath.selectMember"
+}
+],
+[
+"command_run",
+{
+"id": "object.objectsOnPath.moveMember"
+}
+],
+[
+"command_run",
+{
+"id": "object.objectsOnPath.detach"
+}
+],
+[
+"command_run",
+{
+"id": "object.objectsOnPath.expand"
+}
+],
+[
+"command_run",
+{
+"id": "prefs.get"
+}
+],
+[
+"command_run",
+{
+"id": "prefs.set"
+}
+],
+[
+"command_run",
+{
+"id": "prefs.reset"
+}
+],
+[
+"command_run",
+{
+"id": "prefs.list"
+}
+],
+[
+"command_run",
+{
+"id": "prefs.export"
+}
+],
+[
+"command_run",
+{
+"id": "prefs.import"
+}
+],
+[
+"command_run",
+{
+"id": "stroke.widthPoint.set"
+}
+],
+[
+"command_run",
+{
+"id": "stroke.widthPoint.remove"
+}
+],
+[
+"command_run",
+{
+"id": "stroke.widthPoint.copy"
+}
+],
+[
+"command_run",
+{
+"id": "stroke.widthProfile.set"
+}
+],
+[
+"command_run",
+{
+"id": "stroke.widthProfile.setStart"
+}
+],
+[
+"command_run",
+{
+"id": "object.liquify"
+}
+],
+[
+"command_run",
+{
+"id": "object.puppetWarp"
+}
+],
+[
+"command_run",
+{
+"id": "object.puppetWarp.pins"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.grid.set"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.grid.preset"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.grid.show"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.plane.set"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.attach"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.release"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.move"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.draw"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.transform"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.nudge"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.plane.move"
+}
+]
+]
+},
+{
+"имя": "команды 22",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "perspective.plane.matchObject"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.editText"
+}
+],
+[
+"command_run",
+{
+"id": "paint.invert"
+}
+],
+[
+"command_run",
+{
+"id": "paint.complement"
+}
+],
+[
+"command_run",
+{
+"id": "paint.lastColor"
+}
+],
+[
+"command_run",
+{
+"id": "paint.lastGradient"
+}
+],
+[
+"command_run",
+{
+"id": "paint.recent"
+}
+],
+[
+"command_run",
+{
+"id": "paint.proxies"
+}
+],
+[
+"command_run",
+{
+"id": "object.setOverprint"
+}
+],
+[
+"command_run",
+{
+"id": "attributes.info"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.library.list"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.library.get"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.library.add"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.resetDefaults"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.library.save"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.library.load"
+}
+],
+[
+"command_run",
+{
+"id": "swatch.library.copyToUser"
+}
+],
+[
+"command_run",
+{
+"id": "material.list"
+}
+],
+[
+"command_run",
+{
+"id": "material.get"
+}
+],
+[
+"command_run",
+{
+"id": "material.new"
+}
+],
+[
+"command_run",
+{
+"id": "material.set"
+}
+],
+[
+"command_run",
+{
+"id": "material.setMap"
+}
+],
+[
+"command_run",
+{
+"id": "material.rename"
+}
+],
+[
+"command_run",
+{
+"id": "material.delete"
+}
+],
+[
+"command_run",
+{
+"id": "material.import"
+}
+],
+[
+"command_run",
+{
+"id": "material.apply"
+}
+],
+[
+"command_run",
+{
+"id": "material.clear"
+}
+],
+[
+"command_run",
+{
+"id": "material.export"
+}
+],
+[
+"command_run",
+{
+"id": "material.library.list"
+}
+],
+[
+"command_run",
+{
+"id": "material.library.save"
+}
+],
+[
+"command_run",
+{
+"id": "material.library.load"
+}
+],
+[
+"command_run",
+{
+"id": "material.library.remove"
+}
+],
+[
+"command_run",
+{
+"id": "material.source.search"
+}
+],
+[
+"command_run",
+{
+"id": "material.source.preview"
+}
+],
+[
+"command_run",
+{
+"id": "material.source.install"
+}
+],
+[
+"command_run",
+{
+"id": "material.source.import"
+}
+],
+[
+"command_run",
+{
+"id": "paint.freeform.addPoint"
+}
+],
+[
+"command_run",
+{
+"id": "paint.freeform.setPoint"
+}
+],
+[
+"command_run",
+{
+"id": "paint.freeform.deletePoint"
+}
+],
+[
+"command_run",
+{
+"id": "paint.freeform.addLine"
+}
+]
+]
+},
+{
+"имя": "команды 23",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "paint.freeform.splitLine"
+}
+],
+[
+"command_run",
+{
+"id": "paint.freeform.selectPoint"
+}
+],
+[
+"command_run",
+{
+"id": "paint.freeform.get"
+}
+],
+[
+"command_run",
+{
+"id": "object.flattenTransparency"
+}
+],
+[
+"command_run",
+{
+"id": "flattener.presets.list"
+}
+],
+[
+"command_run",
+{
+"id": "flattener.presets.save"
+}
+],
+[
+"command_run",
+{
+"id": "flattener.presets.delete"
+}
+],
+[
+"command_run",
+{
+"id": "flattener.presets.import"
+}
+],
+[
+"command_run",
+{
+"id": "flattener.presets.export"
+}
+],
+[
+"command_run",
+{
+"id": "flattener.preview"
+}
+],
+[
+"command_run",
+{
+"id": "graphicStyle.libraries"
+}
+],
+[
+"command_run",
+{
+"id": "graphicStyle.library"
+}
+],
+[
+"command_run",
+{
+"id": "graphicStyle.addFromLibrary"
+}
+],
+[
+"command_run",
+{
+"id": "graphicStyle.saveLibrary"
+}
+],
+[
+"command_run",
+{
+"id": "graphicStyle.loadLibrary"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.libraries"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.library"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.addFromLibrary"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.placeFromDocument"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.saveLibrary"
+}
+],
+[
+"command_run",
+{
+"id": "symbol.loadLibrary"
+}
+],
+[
+"command_run",
+{
+"id": "brush.libraries"
+}
+],
+[
+"command_run",
+{
+"id": "brush.library"
+}
+],
+[
+"command_run",
+{
+"id": "brush.addFromLibrary"
+}
+],
+[
+"command_run",
+{
+"id": "brush.saveLibrary"
+}
+],
+[
+"command_run",
+{
+"id": "brush.loadLibrary"
+}
+],
+[
+"command_run",
+{
+"id": "document.deleteUnused"
+}
+],
+[
+"command_run",
+{
+"id": "library.list"
+}
+],
+[
+"command_run",
+{
+"id": "library.get"
+}
+],
+[
+"command_run",
+{
+"id": "library.setCurrent"
+}
+],
+[
+"command_run",
+{
+"id": "library.create"
+}
+],
+[
+"command_run",
+{
+"id": "library.rename"
+}
+],
+[
+"command_run",
+{
+"id": "library.delete"
+}
+],
+[
+"command_run",
+{
+"id": "library.add"
+}
+],
+[
+"command_run",
+{
+"id": "library.use"
+}
+],
+[
+"command_run",
+{
+"id": "library.editGraphic"
+}
+],
+[
+"command_run",
+{
+"id": "library.editText"
+}
+],
+[
+"command_run",
+{
+"id": "library.removeItem"
+}
+],
+[
+"command_run",
+{
+"id": "library.renameItem"
+}
+],
+[
+"command_run",
+{
+"id": "library.addToCharacterStyles"
+}
+]
+]
+},
+{
+"имя": "команды 24",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "library.addToSwatches"
+}
+],
+[
+"command_run",
+{
+"id": "library.createGroup"
+}
+],
+[
+"command_run",
+{
+"id": "library.renameGroup"
+}
+],
+[
+"command_run",
+{
+"id": "library.deleteGroup"
+}
+],
+[
+"command_run",
+{
+"id": "library.moveItem"
+}
+],
+[
+"command_run",
+{
+"id": "library.moveGroup"
+}
+],
+[
+"command_run",
+{
+"id": "library.export"
+}
+],
+[
+"command_run",
+{
+"id": "library.import"
+}
+],
+[
+"command_run",
+{
+"id": "object.expand"
+}
+],
+[
+"command_run",
+{
+"id": "object.expand.info"
+}
+],
+[
+"command_run",
+{
+"id": "attributes.set"
+}
+],
+[
+"command_run",
+{
+"id": "path.setFillRule"
+}
+],
+[
+"command_run",
+{
+"id": "object.tags"
+}
+],
+[
+"command_run",
+{
+"id": "object.tag.add"
+}
+],
+[
+"command_run",
+{
+"id": "object.tag.set"
+}
+],
+[
+"command_run",
+{
+"id": "object.tag.remove"
+}
+],
+[
+"command_run",
+{
+"id": "object.tag.removeAll"
+}
+],
+[
+"command_run",
+{
+"id": "svgInteractivity.info"
+}
+],
+[
+"command_run",
+{
+"id": "svgInteractivity.setEvent"
+}
+],
+[
+"command_run",
+{
+"id": "svgInteractivity.removeEvent"
+}
+],
+[
+"command_run",
+{
+"id": "svgInteractivity.clearEvents"
+}
+],
+[
+"command_run",
+{
+"id": "svgInteractivity.addFile"
+}
+],
+[
+"command_run",
+{
+"id": "svgInteractivity.removeFile"
+}
+],
+[
+"command_run",
+{
+"id": "text.spelling.check"
+}
+],
+[
+"command_run",
+{
+"id": "text.spelling.change"
+}
+],
+[
+"command_run",
+{
+"id": "text.spelling.suggest"
+}
+],
+[
+"command_run",
+{
+"id": "text.spelling.dictionary"
+}
+],
+[
+"command_run",
+{
+"id": "text.spelling.addWord"
+}
+],
+[
+"command_run",
+{
+"id": "text.spelling.removeWord"
+}
+],
+[
+"command_run",
+{
+"id": "text.spelling.changeWord"
+}
+],
+[
+"command_run",
+{
+"id": "text.spelling.editDictionary"
+}
+],
+[
+"command_run",
+{
+"id": "text.spelling.importDictionary"
+}
+],
+[
+"command_run",
+{
+"id": "text.spelling.exportDictionary"
+}
+],
+[
+"command_run",
+{
+"id": "text.spelling.ignoreAll"
+}
+],
+[
+"command_run",
+{
+"id": "proof.packs"
+}
+],
+[
+"command_run",
+{
+"id": "proof.installPack"
+}
+],
+[
+"command_run",
+{
+"id": "proof.removePack"
+}
+],
+[
+"command_run",
+{
+"id": "document.installFont"
+}
+],
+[
+"command_run",
+{
+"id": "document.removeInstalledFont"
+}
+],
+[
+"command_run",
+{
+"id": "svgFilter.list"
+}
+]
+]
+},
+{
+"имя": "команды 25",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "svgFilter.define"
+}
+],
+[
+"command_run",
+{
+"id": "svgFilter.delete"
+}
+],
+[
+"command_run",
+{
+"id": "svgFilter.import"
+}
+],
+[
+"command_run",
+{
+"id": "svgFilter.apply"
+}
+],
+[
+"command_run",
+{
+"id": "document.svgSource"
+}
+],
+[
+"command_run",
+{
+"id": "document.editSvgSource"
+}
+],
+[
+"command_run",
+{
+"id": "appearance.setNewArtBasic"
+}
+],
+[
+"command_run",
+{
+"id": "appearance.newArt"
+}
+],
+[
+"command_run",
+{
+"id": "appearance.setNewArt"
+}
+],
+[
+"command_run",
+{
+"id": "colorTheme.list"
+}
+],
+[
+"command_run",
+{
+"id": "colorTheme.save"
+}
+],
+[
+"command_run",
+{
+"id": "colorTheme.delete"
+}
+],
+[
+"command_run",
+{
+"id": "colorTheme.addToSwatches"
+}
+],
+[
+"command_run",
+{
+"id": "document.exportPdf"
+}
+],
+[
+"command_run",
+{
+"id": "document.pdfSettings"
+}
+],
+[
+"command_run",
+{
+"id": "document.setup"
+}
+],
+[
+"command_run",
+{
+"id": "file.newPresets"
+}
+],
+[
+"command_run",
+{
+"id": "file.newPresets.save"
+}
+],
+[
+"command_run",
+{
+"id": "file.newPresets.delete"
+}
+],
+[
+"command_run",
+{
+"id": "file.newProfiles"
+}
+],
+[
+"command_run",
+{
+"id": "file.newProfiles.edit"
+}
+],
+[
+"command_run",
+{
+"id": "file.newProfiles.reset"
+}
+],
+[
+"command_run",
+{
+"id": "file.newProfiles.applyDefaults"
+}
+],
+[
+"command_run",
+{
+"id": "file.place"
+}
+],
+[
+"command_run",
+{
+"id": "file.place.info"
+}
+],
+[
+"command_run",
+{
+"id": "image.info"
+}
+],
+[
+"command_run",
+{
+"id": "file.place.queue"
+}
+],
+[
+"command_run",
+{
+"id": "view.showMissingLinks"
+}
+],
+[
+"command_run",
+{
+"id": "links.marked"
+}
+],
+[
+"command_run",
+{
+"id": "links.check"
+}
+],
+[
+"command_run",
+{
+"id": "links.update"
+}
+],
+[
+"command_run",
+{
+"id": "links.updateChanged"
+}
+],
+[
+"command_run",
+{
+"id": "links.relink"
+}
+],
+[
+"command_run",
+{
+"id": "links.replaceEmbedded"
+}
+],
+[
+"command_run",
+{
+"id": "links.list"
+}
+],
+[
+"command_run",
+{
+"id": "links.goTo"
+}
+],
+[
+"command_run",
+{
+"id": "links.embed"
+}
+],
+[
+"command_run",
+{
+"id": "links.unembed"
+}
+],
+[
+"command_run",
+{
+"id": "links.info"
+}
+],
+[
+"command_run",
+{
+"id": "links.placementOptions"
+}
+]
+]
+},
+{
+"имя": "команды 26",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "links.findFiles"
+}
+],
+[
+"command_run",
+{
+"id": "pdf.preset.list"
+}
+],
+[
+"command_run",
+{
+"id": "pdf.preset.save"
+}
+],
+[
+"command_run",
+{
+"id": "pdf.preset.delete"
+}
+],
+[
+"command_run",
+{
+"id": "pdf.preset.export"
+}
+],
+[
+"command_run",
+{
+"id": "pdf.preset.import"
+}
+],
+[
+"command_run",
+{
+"id": "document.exportDxf"
+}
+],
+[
+"command_run",
+{
+"id": "document.exportEps"
+}
+],
+[
+"command_run",
+{
+"id": "file.package"
+}
+],
+[
+"command_run",
+{
+"id": "object.slice.make"
+}
+],
+[
+"command_run",
+{
+"id": "object.slice.release"
+}
+],
+[
+"command_run",
+{
+"id": "object.slice.fromGuides"
+}
+],
+[
+"command_run",
+{
+"id": "object.slice.fromSelection"
+}
+],
+[
+"command_run",
+{
+"id": "object.slice.duplicate"
+}
+],
+[
+"command_run",
+{
+"id": "object.slice.combine"
+}
+],
+[
+"command_run",
+{
+"id": "object.slice.divide"
+}
+],
+[
+"command_run",
+{
+"id": "object.slice.deleteAll"
+}
+],
+[
+"command_run",
+{
+"id": "object.slice.options"
+}
+],
+[
+"command_run",
+{
+"id": "object.slice.clipToArtboard"
+}
+],
+[
+"command_run",
+{
+"id": "view.slices.hide"
+}
+],
+[
+"command_run",
+{
+"id": "view.slices.lock"
+}
+],
+[
+"command_run",
+{
+"id": "slice.list"
+}
+],
+[
+"command_run",
+{
+"id": "select.object.slices"
+}
+],
+[
+"command_run",
+{
+"id": "object.slice.create"
+}
+],
+[
+"command_run",
+{
+"id": "object.slice.setRect"
+}
+],
+[
+"command_run",
+{
+"id": "object.slice.move"
+}
+],
+[
+"command_run",
+{
+"id": "object.slice.delete"
+}
+],
+[
+"command_run",
+{
+"id": "object.slice.select"
+}
+],
+[
+"command_run",
+{
+"id": "print.setup"
+}
+],
+[
+"command_run",
+{
+"id": "print.preview"
+}
+],
+[
+"command_run",
+{
+"id": "file.print"
+}
+],
+[
+"command_run",
+{
+"id": "print.ppd"
+}
+],
+[
+"command_run",
+{
+"id": "document.preflight"
+}
+],
+[
+"command_run",
+{
+"id": "file.recovery.save"
+}
+],
+[
+"command_run",
+{
+"id": "file.recovery.list"
+}
+],
+[
+"command_run",
+{
+"id": "file.recovery.restore"
+}
+],
+[
+"command_run",
+{
+"id": "file.recovery.discard"
+}
+],
+[
+"command_run",
+{
+"id": "document.dxfInfo"
+}
+],
+[
+"command_run",
+{
+"id": "document.exportForWeb"
+}
+],
+[
+"command_run",
+{
+"id": "document.exportForWeb.preview"
+}
+]
+]
+},
+{
+"имя": "команды 27",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "document.exportForWeb.saveColorTable"
+}
+],
+[
+"command_run",
+{
+"id": "webExport.loadColorTable"
+}
+],
+[
+"command_run",
+{
+"id": "webExport.optimizeToFileSize"
+}
+],
+[
+"command_run",
+{
+"id": "webExport.settings"
+}
+],
+[
+"command_run",
+{
+"id": "webExport.presets.list"
+}
+],
+[
+"command_run",
+{
+"id": "webExport.presets.save"
+}
+],
+[
+"command_run",
+{
+"id": "webExport.presets.delete"
+}
+],
+[
+"command_run",
+{
+"id": "assets.add"
+}
+],
+[
+"command_run",
+{
+"id": "assets.remove"
+}
+],
+[
+"command_run",
+{
+"id": "assets.rename"
+}
+],
+[
+"command_run",
+{
+"id": "assets.list"
+}
+],
+[
+"command_run",
+{
+"id": "assets.export"
+}
+],
+[
+"command_run",
+{
+"id": "assets.add3D"
+}
+],
+[
+"command_run",
+{
+"id": "assets.set3DFormat"
+}
+],
+[
+"command_run",
+{
+"id": "assets.export3D"
+}
+],
+[
+"command_run",
+{
+"id": "assets.settings.set"
+}
+],
+[
+"command_run",
+{
+"id": "css.selection"
+}
+],
+[
+"command_run",
+{
+"id": "css.generate"
+}
+],
+[
+"command_run",
+{
+"id": "css.export"
+}
+],
+[
+"command_run",
+{
+"id": "print.presets.list"
+}
+],
+[
+"command_run",
+{
+"id": "print.presets.save"
+}
+],
+[
+"command_run",
+{
+"id": "print.presets.delete"
+}
+],
+[
+"command_run",
+{
+"id": "print.presets.export"
+}
+],
+[
+"command_run",
+{
+"id": "print.presets.import"
+}
+],
+[
+"command_run",
+{
+"id": "view.printTiling"
+}
+],
+[
+"command_run",
+{
+"id": "print.tiling.set"
+}
+],
+[
+"command_run",
+{
+"id": "print.tiling"
+}
+],
+[
+"command_run",
+{
+"id": "plugin.capabilities"
+}
+],
+[
+"command_run",
+{
+"id": "plugin.list"
+}
+],
+[
+"command_run",
+{
+"id": "plugin.info"
+}
+],
+[
+"command_run",
+{
+"id": "plugin.run"
+}
+],
+[
+"command_run",
+{
+"id": "plugin.panelEvent"
+}
+],
+[
+"command_run",
+{
+"id": "plugin.install"
+}
+],
+[
+"command_run",
+{
+"id": "plugin.inspect"
+}
+],
+[
+"command_run",
+{
+"id": "plugin.remove"
+}
+],
+[
+"command_run",
+{
+"id": "plugin.clearCache"
+}
+],
+[
+"command_run",
+{
+"id": "plugin.reload"
+}
+],
+[
+"command_run",
+{
+"id": "plugin.retry"
+}
+],
+[
+"command_run",
+{
+"id": "plugin.safeMode"
+}
+],
+[
+"command_run",
+{
+"id": "plugin.setEnabled"
+}
+]
+]
+},
+{
+"имя": "команды 28",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "plugin.generate"
+}
+],
+[
+"command_run",
+{
+"id": "plugin.editGenerated"
+}
+],
+[
+"command_run",
+{
+"id": "plugin.generatedInfo"
+}
+],
+[
+"command_run",
+{
+"id": "plugin.toolEdit"
+}
+],
+[
+"command_run",
+{
+"id": "script.run"
+}
+],
+[
+"command_run",
+{
+"id": "script.stop"
+}
+],
+[
+"command_run",
+{
+"id": "script.engines"
+}
+],
+[
+"command_run",
+{
+"id": "script.engine.drop"
+}
+],
+[
+"command_run",
+{
+"id": "script.palettes"
+}
+],
+[
+"command_run",
+{
+"id": "script.palette.event"
+}
+],
+[
+"command_run",
+{
+"id": "script.console"
+}
+],
+[
+"command_run",
+{
+"id": "script.console.clear"
+}
+],
+[
+"command_run",
+{
+"id": "script.listInstalled"
+}
+],
+[
+"command_run",
+{
+"id": "script.startup.run"
+}
+],
+[
+"command_run",
+{
+"id": "script.grants"
+}
+],
+[
+"command_run",
+{
+"id": "script.grants.revoke"
+}
+],
+[
+"command_run",
+{
+"id": "script.check"
+}
+],
+[
+"command_run",
+{
+"id": "path.mirrorCut"
+}
+],
+[
+"command_run",
+{
+"id": "path.lineCut"
+}
+],
+[
+"command_run",
+{
+"id": "path.rectCut"
+}
+],
+[
+"command_run",
+{
+"id": "cut.machines"
+}
+],
+[
+"command_run",
+{
+"id": "cut.preview"
+}
+],
+[
+"command_run",
+{
+"id": "cut.dryRun"
+}
+],
+[
+"command_run",
+{
+"id": "cut.export"
+}
+],
+[
+"command_run",
+{
+"id": "cut.marks"
+}
+],
+[
+"command_run",
+{
+"id": "object.vectorHalftone"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.grid.get"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.grid.define"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.presets.list"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.presets.save"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.presets.delete"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.presets.export"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.presets.import"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.widget.options"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.plane.infer"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.grid.lock"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.grid.lockStation"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.grid.snap"
+}
+],
+[
+"command_run",
+{
+"id": "perspective.grid.rulers"
+}
+],
+[
+"command_run",
+{
+"id": "shortcutSet.read"
+}
+]
+]
+},
+{
+"имя": "команды 29",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "actionSet.read"
+}
+],
+[
+"command_run",
+{
+"id": "importMatches.list"
+}
+],
+[
+"command_run",
+{
+"id": "importMatches.set"
+}
+],
+[
+"command_run",
+{
+"id": "importMatches.reset"
+}
+],
+[
+"command_run",
+{
+"id": "addon.arrange.grid"
+}
+],
+[
+"command_run",
+{
+"id": "addon.arrange.offset"
+}
+],
+[
+"command_run",
+{
+"id": "addon.arrange.swap"
+}
+],
+[
+"command_run",
+{
+"id": "addon.arrange.replace"
+}
+],
+[
+"command_run",
+{
+"id": "addon.arrange.size"
+}
+],
+[
+"command_run",
+{
+"id": "addon.arrange.match"
+}
+],
+[
+"command_run",
+{
+"id": "addon.arrange.groupOverlapping"
+}
+],
+[
+"command_run",
+{
+"id": "addon.arrange.groupRows"
+}
+],
+[
+"command_run",
+{
+"id": "addon.arrange.randomizeOpacity"
+}
+],
+[
+"command_run",
+{
+"id": "addon.arrange.sort"
+}
+],
+[
+"command_run",
+{
+"id": "addon.arrange.artboardGuides"
+}
+],
+[
+"command_run",
+{
+"id": "addon.arrange.markBounds"
+}
+],
+[
+"command_run",
+{
+"id": "addon.cleanup.simplify"
+}
+],
+[
+"command_run",
+{
+"id": "addon.cleanup.check"
+}
+],
+[
+"command_run",
+{
+"id": "addon.cleanup.show"
+}
+],
+[
+"command_run",
+{
+"id": "addon.cleanup.fix"
+}
+],
+[
+"command_run",
+{
+"id": "addon.cleanup.deepUngroup"
+}
+],
+[
+"command_run",
+{
+"id": "addon.cleanup.rejoin"
+}
+],
+[
+"command_run",
+{
+"id": "addon.cleanup.releaseAll"
+}
+],
+[
+"command_run",
+{
+"id": "addon.cleanup.breakText"
+}
+],
+[
+"command_run",
+{
+"id": "addon.cleanup.combineText"
+}
+],
+[
+"command_run",
+{
+"id": "addon.cleanup.joinText"
+}
+],
+[
+"command_run",
+{
+"id": "addon.cleanup.removeBreaks"
+}
+],
+[
+"command_run",
+{
+"id": "addon.cleanup.splitText"
+}
+],
+[
+"command_run",
+{
+"id": "addon.cleanup.alignInPlace"
+}
+],
+[
+"command_run",
+{
+"id": "addon.cleanup.resetTextTransform"
+}
+],
+[
+"command_run",
+{
+"id": "addon.cleanup.replaceFonts"
+}
+],
+[
+"command_run",
+{
+"id": "addon.color.select"
+}
+],
+[
+"command_run",
+{
+"id": "addon.color.filter"
+}
+],
+[
+"command_run",
+{
+"id": "addon.color.printFixes"
+}
+],
+[
+"command_run",
+{
+"id": "addon.color.nearestSwatch"
+}
+],
+[
+"command_run",
+{
+"id": "addon.color.applyNearestSwatch"
+}
+],
+[
+"command_run",
+{
+"id": "addon.color.fillToStroke"
+}
+],
+[
+"command_run",
+{
+"id": "addon.color.strokeToFill"
+}
+],
+[
+"command_run",
+{
+"id": "addon.color.randomFill"
+}
+],
+[
+"command_run",
+{
+"id": "addon.color.swatchLegend"
+}
+]
+]
+},
+{
+"имя": "команды 30",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "addon.color.screenMarks"
+}
+],
+[
+"command_run",
+{
+"id": "addon.contour.set"
+}
+],
+[
+"command_run",
+{
+"id": "addon.cutting.bridges"
+}
+],
+[
+"command_run",
+{
+"id": "addon.cutting.weed"
+}
+],
+[
+"command_run",
+{
+"id": "addon.cutting.banner"
+}
+],
+[
+"command_run",
+{
+"id": "addon.cutting.nest"
+}
+],
+[
+"command_run",
+{
+"id": "addon.document.saveTimestampedCopy"
+}
+],
+[
+"command_run",
+{
+"id": "addon.document.exportAllOpen"
+}
+],
+[
+"command_run",
+{
+"id": "addon.document.batchTraceFolder"
+}
+],
+[
+"command_run",
+{
+"id": "addon.document.symbolsFromLayers"
+}
+],
+[
+"command_run",
+{
+"id": "addon.document.floodFillArtboards"
+}
+],
+[
+"command_run",
+{
+"id": "addon.image.removeBackground"
+}
+],
+[
+"command_run",
+{
+"id": "addon.image.colorMask"
+}
+],
+[
+"command_run",
+{
+"id": "addon.image.removeColorMask"
+}
+],
+[
+"command_run",
+{
+"id": "addon.image.applyColorMask"
+}
+],
+[
+"command_run",
+{
+"id": "addon.packaging.setRole"
+}
+],
+[
+"command_run",
+{
+"id": "addon.packaging.roles"
+}
+],
+[
+"command_run",
+{
+"id": "addon.packaging.setRoleSwatch"
+}
+],
+[
+"command_run",
+{
+"id": "addon.packaging.check"
+}
+],
+[
+"command_run",
+{
+"id": "addon.packaging.setFoldAngle"
+}
+],
+[
+"command_run",
+{
+"id": "addon.packaging.fold"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.erase"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.extend"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.inspect"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.setAnchor"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.smooth"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.corner"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.equalize"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.removeKeepShape"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.addPoints"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.close"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.crossings"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.slideAnchor"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.divideDashes"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.expandDashes"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.shape.create"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.shape.set"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.shape.basicShape"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.shape.convert"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.shape.reverseSlice"
+}
+]
+]
+},
+{
+"имя": "команды 31",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "addon.pathtools.shape.duplicateReverseSlice"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.cornerSet"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.cornerRemove"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.mergeEdge"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.movePointsTogether"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.trim"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.bridge"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.tangentCircle"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.commonTangents"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.boundingRectangle"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.boundingCircle"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.inscribedCircle"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.centerline"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pen.append"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pen.close"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pen.segment"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pen.removePoint"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pen.togglePoint"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pen.reshape"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pen.nextSegment"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pen.closeJoin"
+}
+],
+[
+"command_run",
+{
+"id": "addon.select.byArtboards"
+}
+],
+[
+"command_run",
+{
+"id": "addon.select.byLinkStatus"
+}
+],
+[
+"command_run",
+{
+"id": "addon.select.editPointsOnly"
+}
+],
+[
+"command_run",
+{
+"id": "addon.shapes.rectangle"
+}
+],
+[
+"command_run",
+{
+"id": "addon.shapes.ellipse"
+}
+],
+[
+"command_run",
+{
+"id": "addon.shapes.polygon"
+}
+],
+[
+"command_run",
+{
+"id": "addon.shapes.star"
+}
+],
+[
+"command_run",
+{
+"id": "addon.shapes.spiral"
+}
+],
+[
+"command_run",
+{
+"id": "addon.shapes.box3d"
+}
+],
+[
+"command_run",
+{
+"id": "addon.shapes.configure"
+}
+],
+[
+"command_run",
+{
+"id": "addon.type.textTweaker"
+}
+],
+[
+"command_run",
+{
+"id": "addon.type.releasePath"
+}
+],
+[
+"command_run",
+{
+"id": "addon.type.numbers"
+}
+],
+[
+"command_run",
+{
+"id": "addon.type.fontSheet"
+}
+],
+[
+"command_run",
+{
+"id": "addon.units.convert"
+}
+],
+[
+"command_run",
+{
+"id": "addon.units.selectionSize"
+}
+],
+[
+"command_run",
+{
+"id": "engine.apiReference"
+}
+],
+[
+"command_run",
+{
+"id": "file.open"
+}
+],
+[
+"command_run",
+{
+"id": "file.save"
+}
+]
+]
+},
+{
+"имя": "команды 32",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "file.export"
+}
+],
+[
+"command_run",
+{
+"id": "file.exportForScreens"
+}
+],
+[
+"command_run",
+{
+"id": "tool.select"
+}
+],
+[
+"command_run",
+{
+"id": "tool.selectLastSelection"
+}
+],
+[
+"command_run",
+{
+"id": "tool.setOption"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.cornerTool"
+}
+],
+[
+"command_run",
+{
+"id": "addon.pathtools.sharedEdgeTool"
+}
+],
+[
+"command_run",
+{
+"id": "addon.arrange.zoomSelection"
+}
+],
+[
+"command_run",
+{
+"id": "app.language"
+}
+],
+[
+"command_run",
+{
+"id": "file.openWith"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent1"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent2"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent3"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent4"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent5"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent6"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent7"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent8"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent9"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent10"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto1"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto2"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto3"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto4"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto5"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto6"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto7"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto8"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto9"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto10"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto11"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto12"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto13"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto14"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto15"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto16"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto17"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto18"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto19"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto20"
+}
+]
+]
+},
+{
+"имя": "команды 33",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "view.goto21"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto22"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto23"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto24"
+}
+],
+[
+"command_run",
+{
+"id": "view.goto25"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall1"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall2"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall3"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall4"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall5"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall6"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall7"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall8"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall9"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall10"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall11"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall12"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall13"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall14"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall15"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall16"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall17"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall18"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall19"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall20"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall21"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall22"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall23"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall24"
+}
+],
+[
+"command_run",
+{
+"id": "select.recall25"
+}
+],
+[
+"command_run",
+{
+"id": "type.recentFont1"
+}
+],
+[
+"command_run",
+{
+"id": "type.recentFont2"
+}
+],
+[
+"command_run",
+{
+"id": "type.recentFont3"
+}
+],
+[
+"command_run",
+{
+"id": "type.recentFont4"
+}
+],
+[
+"command_run",
+{
+"id": "type.recentFont5"
+}
+],
+[
+"command_run",
+{
+"id": "type.recentFont6"
+}
+],
+[
+"command_run",
+{
+"id": "type.recentFont7"
+}
+],
+[
+"command_run",
+{
+"id": "type.recentFont8"
+}
+],
+[
+"command_run",
+{
+"id": "type.recentFont9"
+}
+],
+[
+"command_run",
+{
+"id": "type.recentFont10"
+}
+]
+]
+},
+{
+"имя": "команды 34",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "type.recentFont11"
+}
+],
+[
+"command_run",
+{
+"id": "type.recentFont12"
+}
+],
+[
+"command_run",
+{
+"id": "type.recentFont13"
+}
+],
+[
+"command_run",
+{
+"id": "type.recentFont14"
+}
+],
+[
+"command_run",
+{
+"id": "type.recentFont15"
+}
+],
+[
+"command_run",
+{
+"id": "file.clearRecent"
+}
+],
+[
+"command_run",
+{
+"id": "type.createFont"
+}
+],
+[
+"command_run",
+{
+"id": "type.findFont"
+}
+],
+[
+"command_run",
+{
+"id": "type.compareFonts"
+}
+],
+[
+"command_run",
+{
+"id": "type.addSessionFonts"
+}
+],
+[
+"command_run",
+{
+"id": "ui.missingFontsDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.findFontsInFolder"
+}
+],
+[
+"command_run",
+{
+"id": "file.recentFiles"
+}
+],
+[
+"command_run",
+{
+"id": "file.export.svg"
+}
+],
+[
+"command_run",
+{
+"id": "file.export.svg.browser"
+}
+],
+[
+"command_run",
+{
+"id": "file.export.png"
+}
+],
+[
+"command_run",
+{
+"id": "file.documentSetup"
+}
+],
+[
+"command_run",
+{
+"id": "file.newDialog"
+}
+],
+[
+"command_run",
+{
+"id": "file.newWithoutDialog"
+}
+],
+[
+"command_run",
+{
+"id": "app.home"
+}
+],
+[
+"command_run",
+{
+"id": "edit.preferences"
+}
+],
+[
+"command_run",
+{
+"id": "prefs.agents"
+}
+],
+[
+"command_run",
+{
+"id": "edit.keyboardShortcuts"
+}
+],
+[
+"command_run",
+{
+"id": "view.refreshMonitorProfile"
+}
+],
+[
+"command_run",
+{
+"id": "edit.autoSpellCheck"
+}
+],
+[
+"command_run",
+{
+"id": "ui.checkSpelling"
+}
+],
+[
+"command_run",
+{
+"id": "shortcuts.set"
+}
+],
+[
+"command_run",
+{
+"id": "shortcuts.list"
+}
+],
+[
+"command_run",
+{
+"id": "shortcuts.conflicts"
+}
+],
+[
+"command_run",
+{
+"id": "shortcuts.reset"
+}
+],
+[
+"command_run",
+{
+"id": "shortcuts.preset"
+}
+],
+[
+"command_run",
+{
+"id": "shortcuts.export"
+}
+],
+[
+"command_run",
+{
+"id": "shortcuts.exportText"
+}
+],
+[
+"command_run",
+{
+"id": "shortcuts.import"
+}
+],
+[
+"command_run",
+{
+"id": "ui.shortcutImportDialog"
+}
+],
+[
+"command_run",
+{
+"id": "view.outline"
+}
+],
+[
+"command_run",
+{
+"id": "view.pixelPreview"
+}
+],
+[
+"command_run",
+{
+"id": "view.trimView"
+}
+],
+[
+"command_run",
+{
+"id": "view.cornerWidget"
+}
+],
+[
+"command_run",
+{
+"id": "view.shapeWidgets"
+}
+]
+]
+},
+{
+"имя": "команды 35",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "view.snapToPixel"
+}
+],
+[
+"command_run",
+{
+"id": "view.snapToGlyph"
+}
+],
+[
+"command_run",
+{
+"id": "file.saveToFileAutomatically"
+}
+],
+[
+"command_run",
+{
+"id": "view.preciseCursors"
+}
+],
+[
+"command_run",
+{
+"id": "imageTrace.preview"
+}
+],
+[
+"command_run",
+{
+"id": "view.textThreads"
+}
+],
+[
+"command_run",
+{
+"id": "view.gradientAnnotator"
+}
+],
+[
+"command_run",
+{
+"id": "view.livePaintGaps"
+}
+],
+[
+"command_run",
+{
+"id": "view.curvatureComb"
+}
+],
+[
+"command_run",
+{
+"id": "type.hiddenCharacters"
+}
+],
+[
+"command_run",
+{
+"id": "type.alignLeft"
+}
+],
+[
+"command_run",
+{
+"id": "type.alignCenter"
+}
+],
+[
+"command_run",
+{
+"id": "type.alignRight"
+}
+],
+[
+"command_run",
+{
+"id": "type.justifyLeft"
+}
+],
+[
+"command_run",
+{
+"id": "type.justifyAll"
+}
+],
+[
+"command_run",
+{
+"id": "type.applyBullets"
+}
+],
+[
+"command_run",
+{
+"id": "type.applyNumbers"
+}
+],
+[
+"command_run",
+{
+"id": "ui.bulletsAndNumbering"
+}
+],
+[
+"command_run",
+{
+"id": "type.convertListToText"
+}
+],
+[
+"command_run",
+{
+"id": "align.horizontalLeft"
+}
+],
+[
+"command_run",
+{
+"id": "align.horizontalCenter"
+}
+],
+[
+"command_run",
+{
+"id": "align.horizontalRight"
+}
+],
+[
+"command_run",
+{
+"id": "align.horizontalVerticalCenter"
+}
+],
+[
+"command_run",
+{
+"id": "align.verticalTop"
+}
+],
+[
+"command_run",
+{
+"id": "align.verticalCenter"
+}
+],
+[
+"command_run",
+{
+"id": "align.verticalBottom"
+}
+],
+[
+"command_run",
+{
+"id": "align.horizontalOutsideLeft"
+}
+],
+[
+"command_run",
+{
+"id": "align.horizontalOutsideRight"
+}
+],
+[
+"command_run",
+{
+"id": "align.verticalOutsideTop"
+}
+],
+[
+"command_run",
+{
+"id": "align.verticalOutsideBottom"
+}
+],
+[
+"command_run",
+{
+"id": "align.distributeVerticalTop"
+}
+],
+[
+"command_run",
+{
+"id": "align.distributeVerticalCenter"
+}
+],
+[
+"command_run",
+{
+"id": "align.distributeVerticalBottom"
+}
+],
+[
+"command_run",
+{
+"id": "align.distributeHorizontalLeft"
+}
+],
+[
+"command_run",
+{
+"id": "align.distributeHorizontalCenter"
+}
+],
+[
+"command_run",
+{
+"id": "align.distributeHorizontalRight"
+}
+],
+[
+"command_run",
+{
+"id": "align.distributeVerticalSpace"
+}
+],
+[
+"command_run",
+{
+"id": "align.distributeHorizontalSpace"
+}
+],
+[
+"command_run",
+{
+"id": "align.pushTogetherVertical"
+}
+],
+[
+"command_run",
+{
+"id": "align.pushTogetherHorizontal"
+}
+]
+]
+},
+{
+"имя": "команды 36",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "align.toSelection"
+}
+],
+[
+"command_run",
+{
+"id": "align.toKeyObject"
+}
+],
+[
+"command_run",
+{
+"id": "align.toArtboard"
+}
+],
+[
+"command_run",
+{
+"id": "type.bold"
+}
+],
+[
+"command_run",
+{
+"id": "type.italic"
+}
+],
+[
+"command_run",
+{
+"id": "type.highlightFontName"
+}
+],
+[
+"command_run",
+{
+"id": "type.highlightFontSize"
+}
+],
+[
+"command_run",
+{
+"id": "type.highlightKerning"
+}
+],
+[
+"command_run",
+{
+"id": "type.highlightTracking"
+}
+],
+[
+"command_run",
+{
+"id": "type.underline"
+}
+],
+[
+"command_run",
+{
+"id": "type.superscript"
+}
+],
+[
+"command_run",
+{
+"id": "type.subscript"
+}
+],
+[
+"command_run",
+{
+"id": "type.lineComposer"
+}
+],
+[
+"command_run",
+{
+"id": "type.hyphenate"
+}
+],
+[
+"command_run",
+{
+"id": "effect.last"
+}
+],
+[
+"command_run",
+{
+"id": "view.zoomIn"
+}
+],
+[
+"command_run",
+{
+"id": "view.zoomOut"
+}
+],
+[
+"command_run",
+{
+"id": "view.fitArtboard"
+}
+],
+[
+"command_run",
+{
+"id": "view.fitAll"
+}
+],
+[
+"command_run",
+{
+"id": "view.actualSize"
+}
+],
+[
+"command_run",
+{
+"id": "view.setZoom"
+}
+],
+[
+"command_run",
+{
+"id": "view.goToArtboard"
+}
+],
+[
+"command_run",
+{
+"id": "view.firstArtboard"
+}
+],
+[
+"command_run",
+{
+"id": "view.previousArtboard"
+}
+],
+[
+"command_run",
+{
+"id": "view.nextArtboard"
+}
+],
+[
+"command_run",
+{
+"id": "view.lastArtboard"
+}
+],
+[
+"command_run",
+{
+"id": "view.statusBarShow"
+}
+],
+[
+"command_run",
+{
+"id": "view.edges"
+}
+],
+[
+"command_run",
+{
+"id": "view.artboards"
+}
+],
+[
+"command_run",
+{
+"id": "view.template"
+}
+],
+[
+"command_run",
+{
+"id": "view.rulers"
+}
+],
+[
+"command_run",
+{
+"id": "view.videoRulers"
+}
+],
+[
+"command_run",
+{
+"id": "view.boundingBox"
+}
+],
+[
+"command_run",
+{
+"id": "view.guides"
+}
+],
+[
+"command_run",
+{
+"id": "view.smartGuides"
+}
+],
+[
+"command_run",
+{
+"id": "view.grid"
+}
+],
+[
+"command_run",
+{
+"id": "view.snapToGrid"
+}
+],
+[
+"command_run",
+{
+"id": "view.snapToPoint"
+}
+],
+[
+"command_run",
+{
+"id": "view.snappingPreset"
+}
+],
+[
+"command_run",
+{
+"id": "view.presentation"
+}
+]
+]
+},
+{
+"имя": "команды 37",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "view.screenMode"
+}
+],
+[
+"command_run",
+{
+"id": "view.rotate"
+}
+],
+[
+"command_run",
+{
+"id": "view.rotateToSelection"
+}
+],
+[
+"command_run",
+{
+"id": "view.rotateReset"
+}
+],
+[
+"command_run",
+{
+"id": "window.applicationFrame"
+}
+],
+[
+"command_run",
+{
+"id": "window.applicationBar"
+}
+],
+[
+"command_run",
+{
+"id": "window.control"
+}
+],
+[
+"command_run",
+{
+"id": "window.helpBar"
+}
+],
+[
+"command_run",
+{
+"id": "window.documentBar"
+}
+],
+[
+"command_run",
+{
+"id": "window.control.dock"
+}
+],
+[
+"command_run",
+{
+"id": "window.control.options"
+}
+],
+[
+"command_run",
+{
+"id": "window.toolbar"
+}
+],
+[
+"command_run",
+{
+"id": "window.toolbarColumns"
+}
+],
+[
+"command_run",
+{
+"id": "window.toolbarAdvanced"
+}
+],
+[
+"command_run",
+{
+"id": "window.toolbarCompact"
+}
+],
+[
+"command_run",
+{
+"id": "window.floatTools"
+}
+],
+[
+"command_run",
+{
+"id": "toolbar.show"
+}
+],
+[
+"command_run",
+{
+"id": "window.editToolbar"
+}
+],
+[
+"command_run",
+{
+"id": "toolbar.addTool"
+}
+],
+[
+"command_run",
+{
+"id": "toolbar.removeTool"
+}
+],
+[
+"command_run",
+{
+"id": "toolbar.addCommand"
+}
+],
+[
+"command_run",
+{
+"id": "toolbar.removeCommand"
+}
+],
+[
+"command_run",
+{
+"id": "toolbar.renameCommand"
+}
+],
+[
+"command_run",
+{
+"id": "toolbar.reset"
+}
+],
+[
+"command_run",
+{
+"id": "window.toolbar.new"
+}
+],
+[
+"command_run",
+{
+"id": "window.toolbar.custom"
+}
+],
+[
+"command_run",
+{
+"id": "window.toolbar.manage"
+}
+],
+[
+"command_run",
+{
+"id": "window.toolbar.rename"
+}
+],
+[
+"command_run",
+{
+"id": "window.toolbar.duplicate"
+}
+],
+[
+"command_run",
+{
+"id": "window.toolbar.delete"
+}
+],
+[
+"command_run",
+{
+"id": "window.toolbar.dock"
+}
+],
+[
+"command_run",
+{
+"id": "window.toolbar.float"
+}
+],
+[
+"command_run",
+{
+"id": "window.toolbar.list"
+}
+],
+[
+"command_run",
+{
+"id": "window.taskBar"
+}
+],
+[
+"command_run",
+{
+"id": "window.pathfinder.compoundShapes"
+}
+],
+[
+"command_run",
+{
+"id": "window.taskBar.pin"
+}
+],
+[
+"command_run",
+{
+"id": "window.taskBar.reset"
+}
+],
+[
+"command_run",
+{
+"id": "window.taskBar.actions"
+}
+],
+[
+"command_run",
+{
+"id": "window.taskBar.resetActions"
+}
+],
+[
+"command_run",
+{
+"id": "window.quickPenToolbar"
+}
+]
+]
+},
+{
+"имя": "команды 38",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "window.quickPenToolbar.pin"
+}
+],
+[
+"command_run",
+{
+"id": "window.quickPenToolbar.reset"
+}
+],
+[
+"command_run",
+{
+"id": "tool.quickPen.flipArc"
+}
+],
+[
+"command_run",
+{
+"id": "tool.quickPen.arcLarger"
+}
+],
+[
+"command_run",
+{
+"id": "tool.quickPen.arcSmaller"
+}
+],
+[
+"command_run",
+{
+"id": "window.dock"
+}
+],
+[
+"command_run",
+{
+"id": "window.panels"
+}
+],
+[
+"command_run",
+{
+"id": "window.panels.peek"
+}
+],
+[
+"command_run",
+{
+"id": "window.panel"
+}
+],
+[
+"command_run",
+{
+"id": "window.panel.layout"
+}
+],
+[
+"command_run",
+{
+"id": "window.panel.move"
+}
+],
+[
+"command_run",
+{
+"id": "window.panel.activate"
+}
+],
+[
+"command_run",
+{
+"id": "window.focusSelectionProperties"
+}
+],
+[
+"command_run",
+{
+"id": "window.panel.close"
+}
+],
+[
+"command_run",
+{
+"id": "window.panel.collapse"
+}
+],
+[
+"command_run",
+{
+"id": "window.panel.cycleOptions"
+}
+],
+[
+"command_run",
+{
+"id": "window.panel.float"
+}
+],
+[
+"command_run",
+{
+"id": "window.panel.dock"
+}
+],
+[
+"command_run",
+{
+"id": "window.collapseDock"
+}
+],
+[
+"command_run",
+{
+"id": "window.learn"
+}
+],
+[
+"command_run",
+{
+"id": "learn.list"
+}
+],
+[
+"command_run",
+{
+"id": "learn.tab"
+}
+],
+[
+"command_run",
+{
+"id": "learn.skills"
+}
+],
+[
+"command_run",
+{
+"id": "learn.skill"
+}
+],
+[
+"command_run",
+{
+"id": "learn.show"
+}
+],
+[
+"command_run",
+{
+"id": "learn.back"
+}
+],
+[
+"command_run",
+{
+"id": "learn.locateTool"
+}
+],
+[
+"command_run",
+{
+"id": "learn.openSample"
+}
+],
+[
+"command_run",
+{
+"id": "learn.markStep"
+}
+],
+[
+"command_run",
+{
+"id": "learn.finish"
+}
+],
+[
+"command_run",
+{
+"id": "learn.next"
+}
+],
+[
+"command_run",
+{
+"id": "learn.resetProgress"
+}
+],
+[
+"command_run",
+{
+"id": "retype.find"
+}
+],
+[
+"command_run",
+{
+"id": "retype.scan"
+}
+],
+[
+"command_run",
+{
+"id": "retype.pick"
+}
+],
+[
+"command_run",
+{
+"id": "retype.exitScan"
+}
+],
+[
+"command_run",
+{
+"id": "retype.list"
+}
+],
+[
+"command_run",
+{
+"id": "retype.downloadFont"
+}
+],
+[
+"command_run",
+{
+"id": "retype.stopDownload"
+}
+],
+[
+"command_run",
+{
+"id": "retype.setScript"
+}
+]
+]
+},
+{
+"имя": "команды 39",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "retype.preview"
+}
+],
+[
+"command_run",
+{
+"id": "retype.reset"
+}
+],
+[
+"command_run",
+{
+"id": "window.brightness"
+}
+],
+[
+"command_run",
+{
+"id": "window.workspace"
+}
+],
+[
+"command_run",
+{
+"id": "window.workspace.reset"
+}
+],
+[
+"command_run",
+{
+"id": "window.workspace.new"
+}
+],
+[
+"command_run",
+{
+"id": "window.workspace.manage"
+}
+],
+[
+"command_run",
+{
+"id": "window.workspace.options"
+}
+],
+[
+"command_run",
+{
+"id": "window.workspace.setUnits"
+}
+],
+[
+"command_run",
+{
+"id": "window.workspace.delete"
+}
+],
+[
+"command_run",
+{
+"id": "window.workspace.rename"
+}
+],
+[
+"command_run",
+{
+"id": "window.workspace.list"
+}
+],
+[
+"command_run",
+{
+"id": "window.workspace.import"
+}
+],
+[
+"command_run",
+{
+"id": "window.workspace.export"
+}
+],
+[
+"command_run",
+{
+"id": "window.newWindow"
+}
+],
+[
+"command_run",
+{
+"id": "window.arrange.cascade"
+}
+],
+[
+"command_run",
+{
+"id": "window.arrange.tile"
+}
+],
+[
+"command_run",
+{
+"id": "window.arrange.floatInWindow"
+}
+],
+[
+"command_run",
+{
+"id": "window.arrange.floatAllInWindows"
+}
+],
+[
+"command_run",
+{
+"id": "window.arrange.consolidateAllWindows"
+}
+],
+[
+"command_run",
+{
+"id": "window.nextDocument"
+}
+],
+[
+"command_run",
+{
+"id": "window.previousDocument"
+}
+],
+[
+"command_run",
+{
+"id": "ui.transform.scalePercentage"
+}
+],
+[
+"command_run",
+{
+"id": "tool.switchSelectionTools"
+}
+],
+[
+"command_run",
+{
+"id": "tool.toggleTouchMode"
+}
+],
+[
+"command_run",
+{
+"id": "effect.dialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.paramDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.quickActions.add"
+}
+],
+[
+"command_run",
+{
+"id": "ui.quickActions.remove"
+}
+],
+[
+"command_run",
+{
+"id": "ui.quickActions.move"
+}
+],
+[
+"command_run",
+{
+"id": "ui.quickActions.reset"
+}
+],
+[
+"command_run",
+{
+"id": "ui.quickActions.list"
+}
+],
+[
+"command_run",
+{
+"id": "ui.recolorDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.conceptVector"
+}
+],
+[
+"command_run",
+{
+"id": "ui.conceptVector.generate"
+}
+],
+[
+"command_run",
+{
+"id": "ui.conceptVector.cancel"
+}
+],
+[
+"command_run",
+{
+"id": "ui.recolorUndo"
+}
+],
+[
+"command_run",
+{
+"id": "ui.recolorRedo"
+}
+],
+[
+"command_run",
+{
+"id": "ui.cropImage"
+}
+],
+[
+"command_run",
+{
+"id": "effect.applyLast"
+}
+]
+]
+},
+{
+"имя": "команды 40",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "pathfinder.repeat"
+}
+],
+[
+"command_run",
+{
+"id": "file.export.pdf"
+}
+],
+[
+"command_run",
+{
+"id": "help.about"
+}
+],
+[
+"command_run",
+{
+"id": "help.checkForUpdates"
+}
+],
+[
+"command_run",
+{
+"id": "help.commandPalette"
+}
+],
+[
+"command_run",
+{
+"id": "help.clearRecentCommands"
+}
+],
+[
+"command_run",
+{
+"id": "help.discover"
+}
+],
+[
+"command_run",
+{
+"id": "help.discover.search"
+}
+],
+[
+"command_run",
+{
+"id": "help.discover.choose"
+}
+],
+[
+"command_run",
+{
+"id": "help.discover.back"
+}
+],
+[
+"command_run",
+{
+"id": "help.safeMode"
+}
+],
+[
+"command_run",
+{
+"id": "help.copyTroubleshootingInfo"
+}
+],
+[
+"command_run",
+{
+"id": "app.quit"
+}
+],
+[
+"command_run",
+{
+"id": "ui.swatchOptions"
+}
+],
+[
+"command_run",
+{
+"id": "ui.newSwatch"
+}
+],
+[
+"command_run",
+{
+"id": "ui.newColorGroup"
+}
+],
+[
+"command_run",
+{
+"id": "ui.colorGroupOptions"
+}
+],
+[
+"command_run",
+{
+"id": "ui.colorPicker"
+}
+],
+[
+"command_run",
+{
+"id": "ui.sampleScreenColor"
+}
+],
+[
+"command_run",
+{
+"id": "ui.newBrush"
+}
+],
+[
+"command_run",
+{
+"id": "ui.brushOptions"
+}
+],
+[
+"command_run",
+{
+"id": "ui.brushObjectOptions"
+}
+],
+[
+"command_run",
+{
+"id": "ui.graphicStyleOptions"
+}
+],
+[
+"command_run",
+{
+"id": "ui.charStyleOptions"
+}
+],
+[
+"command_run",
+{
+"id": "ui.charStyleOptions.resetPanel"
+}
+],
+[
+"command_run",
+{
+"id": "ui.paraStyleOptions"
+}
+],
+[
+"command_run",
+{
+"id": "ui.paraStyleOptions.resetPanel"
+}
+],
+[
+"command_run",
+{
+"id": "ui.newCharStyle"
+}
+],
+[
+"command_run",
+{
+"id": "ui.newParaStyle"
+}
+],
+[
+"command_run",
+{
+"id": "ui.symbolOptions"
+}
+],
+[
+"command_run",
+{
+"id": "tool.options"
+}
+],
+[
+"command_run",
+{
+"id": "ui.colorGuideOptions"
+}
+],
+[
+"command_run",
+{
+"id": "ui.colorBalanceDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.saturateDialog"
+}
+],
+[
+"command_run",
+{
+"id": "window.pluginPanel"
+}
+],
+[
+"command_run",
+{
+"id": "ui.proofSetupDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.indexedColorDialog"
+}
+],
+[
+"command_run",
+{
+"id": "window.swatchLibrary"
+}
+],
+[
+"command_run",
+{
+"id": "window.swatchLibrary.other"
+}
+],
+[
+"command_run",
+{
+"id": "ui.libraryPanel"
+}
+]
+]
+},
+{
+"имя": "команды 41",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "ui.libraryPanel.locate"
+}
+],
+[
+"command_run",
+{
+"id": "ui.saveSwatchLibrary"
+}
+],
+[
+"command_run",
+{
+"id": "window.userSwatchLibrary1"
+}
+],
+[
+"command_run",
+{
+"id": "window.userSwatchLibrary2"
+}
+],
+[
+"command_run",
+{
+"id": "window.userSwatchLibrary3"
+}
+],
+[
+"command_run",
+{
+"id": "window.userSwatchLibrary4"
+}
+],
+[
+"command_run",
+{
+"id": "window.userSwatchLibrary5"
+}
+],
+[
+"command_run",
+{
+"id": "window.userSwatchLibrary6"
+}
+],
+[
+"command_run",
+{
+"id": "window.userSwatchLibrary7"
+}
+],
+[
+"command_run",
+{
+"id": "window.userSwatchLibrary8"
+}
+],
+[
+"command_run",
+{
+"id": "window.userSwatchLibrary9"
+}
+],
+[
+"command_run",
+{
+"id": "window.userSwatchLibrary10"
+}
+],
+[
+"command_run",
+{
+"id": "ui.mergeGraphicStyles"
+}
+],
+[
+"command_run",
+{
+"id": "ui.layerOptions"
+}
+],
+[
+"command_run",
+{
+"id": "ui.layerDelete"
+}
+],
+[
+"command_run",
+{
+"id": "ui.rename"
+}
+],
+[
+"command_run",
+{
+"id": "ui.newLayer"
+}
+],
+[
+"command_run",
+{
+"id": "ui.newArtboard"
+}
+],
+[
+"command_run",
+{
+"id": "artboard.selectAll"
+}
+],
+[
+"command_run",
+{
+"id": "ui.layersPanelOptions"
+}
+],
+[
+"command_run",
+{
+"id": "ui.navigatorPanelOptions"
+}
+],
+[
+"command_run",
+{
+"id": "ui.attributesPanelOptions"
+}
+],
+[
+"command_run",
+{
+"id": "ui.layersExpand"
+}
+],
+[
+"command_run",
+{
+"id": "ui.layersFilter"
+}
+],
+[
+"command_run",
+{
+"id": "ui.panelView"
+}
+],
+[
+"command_run",
+{
+"id": "ui.tileEdgeColor"
+}
+],
+[
+"command_run",
+{
+"id": "ui.flattenTransparencyDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.flattenerPresetsDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.tracingPresetsDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.flattenerPreview"
+}
+],
+[
+"command_run",
+{
+"id": "ui.foldPreview"
+}
+],
+[
+"command_run",
+{
+"id": "ui.copyScriptConsole"
+}
+],
+[
+"command_run",
+{
+"id": "window.graphicStyleLibrary"
+}
+],
+[
+"command_run",
+{
+"id": "window.graphicStyleLibrary.other"
+}
+],
+[
+"command_run",
+{
+"id": "ui.saveGraphicStyleLibrary"
+}
+],
+[
+"command_run",
+{
+"id": "ui.loadCharStyles"
+}
+],
+[
+"command_run",
+{
+"id": "ui.loadParaStyles"
+}
+],
+[
+"command_run",
+{
+"id": "ui.loadAllStyles"
+}
+],
+[
+"command_run",
+{
+"id": "window.userGraphicStyleLibrary1"
+}
+],
+[
+"command_run",
+{
+"id": "window.userGraphicStyleLibrary2"
+}
+]
+]
+},
+{
+"имя": "команды 42",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "window.userGraphicStyleLibrary3"
+}
+],
+[
+"command_run",
+{
+"id": "window.userGraphicStyleLibrary4"
+}
+],
+[
+"command_run",
+{
+"id": "window.userGraphicStyleLibrary5"
+}
+],
+[
+"command_run",
+{
+"id": "window.userGraphicStyleLibrary6"
+}
+],
+[
+"command_run",
+{
+"id": "window.userGraphicStyleLibrary7"
+}
+],
+[
+"command_run",
+{
+"id": "window.userGraphicStyleLibrary8"
+}
+],
+[
+"command_run",
+{
+"id": "window.userGraphicStyleLibrary9"
+}
+],
+[
+"command_run",
+{
+"id": "window.userGraphicStyleLibrary10"
+}
+],
+[
+"command_run",
+{
+"id": "window.symbolLibrary"
+}
+],
+[
+"command_run",
+{
+"id": "window.symbolLibrary.other"
+}
+],
+[
+"command_run",
+{
+"id": "ui.saveSymbolLibrary"
+}
+],
+[
+"command_run",
+{
+"id": "window.userSymbolLibrary1"
+}
+],
+[
+"command_run",
+{
+"id": "window.userSymbolLibrary2"
+}
+],
+[
+"command_run",
+{
+"id": "window.userSymbolLibrary3"
+}
+],
+[
+"command_run",
+{
+"id": "window.userSymbolLibrary4"
+}
+],
+[
+"command_run",
+{
+"id": "window.userSymbolLibrary5"
+}
+],
+[
+"command_run",
+{
+"id": "window.userSymbolLibrary6"
+}
+],
+[
+"command_run",
+{
+"id": "window.userSymbolLibrary7"
+}
+],
+[
+"command_run",
+{
+"id": "window.userSymbolLibrary8"
+}
+],
+[
+"command_run",
+{
+"id": "window.userSymbolLibrary9"
+}
+],
+[
+"command_run",
+{
+"id": "window.userSymbolLibrary10"
+}
+],
+[
+"command_run",
+{
+"id": "window.brushLibrary"
+}
+],
+[
+"command_run",
+{
+"id": "window.brushLibrary.other"
+}
+],
+[
+"command_run",
+{
+"id": "ui.saveBrushLibrary"
+}
+],
+[
+"command_run",
+{
+"id": "window.userBrushLibrary1"
+}
+],
+[
+"command_run",
+{
+"id": "window.userBrushLibrary2"
+}
+],
+[
+"command_run",
+{
+"id": "window.userBrushLibrary3"
+}
+],
+[
+"command_run",
+{
+"id": "window.userBrushLibrary4"
+}
+],
+[
+"command_run",
+{
+"id": "window.userBrushLibrary5"
+}
+],
+[
+"command_run",
+{
+"id": "window.userBrushLibrary6"
+}
+],
+[
+"command_run",
+{
+"id": "window.userBrushLibrary7"
+}
+],
+[
+"command_run",
+{
+"id": "window.userBrushLibrary8"
+}
+],
+[
+"command_run",
+{
+"id": "window.userBrushLibrary9"
+}
+],
+[
+"command_run",
+{
+"id": "window.userBrushLibrary10"
+}
+],
+[
+"command_run",
+{
+"id": "ui.expandDialog"
+}
+],
+[
+"command_run",
+{
+"id": "attributes.openUrl"
+}
+],
+[
+"command_run",
+{
+"id": "ui.javascriptFilesDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.svgFilterDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.importSvgFilter"
+}
+],
+[
+"command_run",
+{
+"id": "ui.spotColors"
+}
+]
+]
+},
+{
+"имя": "команды 43",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "ui.menuDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.widthPointEdit"
+}
+],
+[
+"command_run",
+{
+"id": "ui.corners"
+}
+],
+[
+"command_run",
+{
+"id": "ui.simplifyAuto"
+}
+],
+[
+"command_run",
+{
+"id": "ui.smoothAuto"
+}
+],
+[
+"command_run",
+{
+"id": "ui.simplifyMoreOptions"
+}
+],
+[
+"command_run",
+{
+"id": "ui.dialogReset"
+}
+],
+[
+"command_run",
+{
+"id": "ui.justification"
+}
+],
+[
+"command_run",
+{
+"id": "ui.hyphenation"
+}
+],
+[
+"command_run",
+{
+"id": "ui.tateChuYokoSettings"
+}
+],
+[
+"command_run",
+{
+"id": "ui.warichuSettings"
+}
+],
+[
+"command_run",
+{
+"id": "ui.colorGuideLimit"
+}
+],
+[
+"command_run",
+{
+"id": "ui.colorPanel"
+}
+],
+[
+"command_run",
+{
+"id": "ui.colorRgbPercent"
+}
+],
+[
+"command_run",
+{
+"id": "ui.colorWheel"
+}
+],
+[
+"command_run",
+{
+"id": "ui.savePdfDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.pdfSummary.save"
+}
+],
+[
+"command_run",
+{
+"id": "file.exportAs"
+}
+],
+[
+"command_run",
+{
+"id": "ui.fileInfoDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.rasterEffectsSettingsDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.effectGalleryDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.threeDMaterials"
+}
+],
+[
+"command_run",
+{
+"id": "ui.pdfPresetsDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.pdfPresetDialog"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent11"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent12"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent13"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent14"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent15"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent16"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent17"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent18"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent19"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent20"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent21"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent22"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent23"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent24"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent25"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent26"
+}
+]
+]
+},
+{
+"имя": "команды 44",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "file.openRecent27"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent28"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent29"
+}
+],
+[
+"command_run",
+{
+"id": "file.openRecent30"
+}
+],
+[
+"command_run",
+{
+"id": "file.reveal"
+}
+],
+[
+"command_run",
+{
+"id": "file.cancelExport"
+}
+],
+[
+"command_run",
+{
+"id": "file.exportInBackground"
+}
+],
+[
+"command_run",
+{
+"id": "file.cancelSave"
+}
+],
+[
+"command_run",
+{
+"id": "file.saveInBackground"
+}
+],
+[
+"command_run",
+{
+"id": "file.cancelOpen"
+}
+],
+[
+"command_run",
+{
+"id": "file.openInBackground"
+}
+],
+[
+"command_run",
+{
+"id": "file.cancelPlace"
+}
+],
+[
+"command_run",
+{
+"id": "ui.dxfOptionsDialog"
+}
+],
+[
+"command_run",
+{
+"id": "links.editOriginal"
+}
+],
+[
+"command_run",
+{
+"id": "links.reveal"
+}
+],
+[
+"command_run",
+{
+"id": "links.copyInfo"
+}
+],
+[
+"command_run",
+{
+"id": "ui.placementOptionsDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.relinkDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.findLinksInFolder"
+}
+],
+[
+"command_run",
+{
+"id": "ui.cutDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.cutDryRun"
+}
+],
+[
+"command_run",
+{
+"id": "ui.packageDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.action.rename"
+}
+],
+[
+"command_run",
+{
+"id": "ui.action.stepsIncluded"
+}
+],
+[
+"command_run",
+{
+"id": "ui.action.stepDialogs"
+}
+],
+[
+"command_run",
+{
+"id": "ui.action.new"
+}
+],
+[
+"command_run",
+{
+"id": "ui.action.options"
+}
+],
+[
+"command_run",
+{
+"id": "ui.action.play"
+}
+],
+[
+"command_run",
+{
+"id": "ui.action.playAt"
+}
+],
+[
+"command_run",
+{
+"id": "ui.action.buttonMode"
+}
+],
+[
+"command_run",
+{
+"id": "ui.action.playbackOptions"
+}
+],
+[
+"command_run",
+{
+"id": "ui.action.record"
+}
+],
+[
+"command_run",
+{
+"id": "ui.action.stop"
+}
+],
+[
+"command_run",
+{
+"id": "ui.action.insertStop"
+}
+],
+[
+"command_run",
+{
+"id": "ui.action.insertMenuItem"
+}
+],
+[
+"command_run",
+{
+"id": "ui.action.insertSelectPath"
+}
+],
+[
+"command_run",
+{
+"id": "ui.action.insertSelectObject"
+}
+],
+[
+"command_run",
+{
+"id": "ui.action.continue"
+}
+],
+[
+"command_run",
+{
+"id": "ui.action.deleteStep"
+}
+],
+[
+"command_run",
+{
+"id": "ui.action.moveStep"
+}
+]
+]
+},
+{
+"имя": "команды 45",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "ui.batchDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.actionSet.save"
+}
+],
+[
+"command_run",
+{
+"id": "ui.actionSet.load"
+}
+],
+[
+"command_run",
+{
+"id": "ui.actionSet.replace"
+}
+],
+[
+"command_run",
+{
+"id": "ui.actionSet.delete"
+}
+],
+[
+"command_run",
+{
+"id": "ui.actionSet.duplicate"
+}
+],
+[
+"command_run",
+{
+"id": "ui.actionSet.reset"
+}
+],
+[
+"command_run",
+{
+"id": "ui.actionSet.clear"
+}
+],
+[
+"command_run",
+{
+"id": "file.showPackage"
+}
+],
+[
+"command_run",
+{
+"id": "docInfo.save"
+}
+],
+[
+"command_run",
+{
+"id": "ui.epsOptionsDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.hpglOptionsDialog"
+}
+],
+[
+"command_run",
+{
+"id": "file.saveForWeb"
+}
+],
+[
+"command_run",
+{
+"id": "file.saveForWeb.browser"
+}
+],
+[
+"command_run",
+{
+"id": "file.exportSelection"
+}
+],
+[
+"command_run",
+{
+"id": "file.exportSelectionMultiple"
+}
+],
+[
+"command_run",
+{
+"id": "ui.collectForExport"
+}
+],
+[
+"command_run",
+{
+"id": "css.copy"
+}
+],
+[
+"command_run",
+{
+"id": "css.exportFile"
+}
+],
+[
+"command_run",
+{
+"id": "print.printers"
+}
+],
+[
+"command_run",
+{
+"id": "print.printerOptions"
+}
+],
+[
+"command_run",
+{
+"id": "print.printerSetup"
+}
+],
+[
+"command_run",
+{
+"id": "ui.printPresetsDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.printPresetDialog"
+}
+],
+[
+"command_run",
+{
+"id": "plugin.dialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.editGeneratedArt"
+}
+],
+[
+"command_run",
+{
+"id": "plugin.applyLastFilter"
+}
+],
+[
+"command_run",
+{
+"id": "plugin.lastFilter"
+}
+],
+[
+"command_run",
+{
+"id": "ui.installPlugin"
+}
+],
+[
+"command_run",
+{
+"id": "ui.failedPlugins"
+}
+],
+[
+"command_run",
+{
+"id": "plugin.cancelRuns"
+}
+],
+[
+"command_run",
+{
+"id": "plugin.hideRuns"
+}
+],
+[
+"command_run",
+{
+"id": "imageTrace.cancelRuns"
+}
+],
+[
+"command_run",
+{
+"id": "imageTrace.hideRuns"
+}
+],
+[
+"command_run",
+{
+"id": "retype.cancelSearch"
+}
+],
+[
+"command_run",
+{
+"id": "ui.runScript"
+}
+],
+[
+"command_run",
+{
+"id": "ui.runInstalledScript"
+}
+],
+[
+"command_run",
+{
+"id": "ui.checkScript"
+}
+],
+[
+"command_run",
+{
+"id": "ui.perspectiveGridDialog"
+}
+],
+[
+"command_run",
+{
+"id": "ui.perspectivePresetsDialog"
+}
+]
+]
+},
+{
+"имя": "команды 46",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"command_run",
+{
+"id": "file.new",
+"params": {
+"width": 300,
+"height": 200
+}
+}
+],
+[
+"command_run",
+{
+"id": "shape.rectangle",
+"params": {
+"x": 10,
+"y": 10,
+"width": 80,
+"height": 50
+}
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "ui.savePerspectivePreset"
+}
+],
+[
+"command_run",
+{
+"id": "ui.perspectiveUserPreset1.1"
+}
+],
+[
+"command_run",
+{
+"id": "ui.perspectiveUserPreset1.2"
+}
+],
+[
+"command_run",
+{
+"id": "ui.perspectiveUserPreset1.3"
+}
+],
+[
+"command_run",
+{
+"id": "ui.perspectiveUserPreset1.4"
+}
+],
+[
+"command_run",
+{
+"id": "ui.perspectiveUserPreset1.5"
+}
+],
+[
+"command_run",
+{
+"id": "ui.perspectiveUserPreset2.1"
+}
+],
+[
+"command_run",
+{
+"id": "ui.perspectiveUserPreset2.2"
+}
+],
+[
+"command_run",
+{
+"id": "ui.perspectiveUserPreset2.3"
+}
+],
+[
+"command_run",
+{
+"id": "ui.perspectiveUserPreset2.4"
+}
+],
+[
+"command_run",
+{
+"id": "ui.perspectiveUserPreset2.5"
+}
+],
+[
+"command_run",
+{
+"id": "ui.perspectiveUserPreset3.1"
+}
+],
+[
+"command_run",
+{
+"id": "ui.perspectiveUserPreset3.2"
+}
+],
+[
+"command_run",
+{
+"id": "ui.perspectiveUserPreset3.3"
+}
+],
+[
+"command_run",
+{
+"id": "ui.perspectiveUserPreset3.4"
+}
+],
+[
+"command_run",
+{
+"id": "ui.perspectiveUserPreset3.5"
+}
+],
+[
+"command_run",
+{
+"id": "ui.blendOptions"
+}
+],
+[
+"command_run",
+{
+"id": "ui.livePaintGapOptions"
+}
+],
+[
+"command_run",
+{
+"id": "ui.perspectivePlane"
+}
+],
+[
+"command_run",
+{
+"id": "ui.findAndReplace"
+}
+],
+[
+"command_run",
+{
+"id": "ui.retype"
+}
+]
+]
+}
+],
+"файлы": [
+{
+"имя": "рисунок",
+"ждать": 240,
+"вход": {
+"in.svg": "<svg xmlns='http://www.w3.org/2000/svg' width='200' height='160' viewBox='0 0 200 160'><rect x='20' y='20' width='60' height='40' rx='6' fill='#e33'/><circle cx='130' cy='80' r='36' fill='none' stroke='#36c' stroke-width='4'/><path d='M20 120 L80 140 L50 90 Z' fill='#2a7' opacity='0.5'/><text x='20' y='15' font-size='12'>Привет</text></svg>\n"
+},
+"команды": [
+[
+"run",
+"--cmd",
+"file.new",
+"--params",
+"{\"width\":300,\"height\":200}",
+"--cmd",
+"text.create",
+"--params",
+"{\"x\":10,\"y\":60,\"text\":\"Привет\",\"size\":30}",
+"--cmd",
+"shape.rectangle",
+"--params",
+"{\"x\":120,\"y\":80,\"width\":90,\"height\":60}",
+"--export",
+"{r}/own.vectorcraft",
+"--export",
+"{r}/own.pdf",
+"--export",
+"{r}/own.svg"
+],
+[
+"convert",
+"{r}/in.svg",
+"{r}/in.ai"
+],
+[
+"convert",
+"{r}/in.svg",
+"{r}/in.pdf"
+],
+[
+"convert",
+"{r}/in.svg",
+"{r}/in.eps"
+],
+[
+"convert",
+"{r}/in.svg",
+"{r}/in.psd"
+],
+[
+"convert",
+"{r}/in.svg",
+"{r}/in.dxf"
+],
+[
+"convert",
+"{r}/in.svg",
+"{r}/in.png",
+"--width",
+"300"
+],
+[
+"info",
+"{r}/in.ai"
+],
+[
+"thumbnail",
+"--size",
+"64",
+"{r}/own.vectorcraft",
+"{r}/thumb.png"
+],
+[
+"commands"
+]
+]
+}
+]
+}
