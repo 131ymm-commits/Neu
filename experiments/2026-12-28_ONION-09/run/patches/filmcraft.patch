@@ -1,5 +1,5 @@
 diff --git a/crates/ui-egui/src/app/prefs.rs b/crates/ui-egui/src/app/prefs.rs
-index 8984f0d..357a540 100644
+index 8984f0d1..357a5402 100644
 --- a/crates/ui-egui/src/app/prefs.rs
 +++ b/crates/ui-egui/src/app/prefs.rs
 @@ -1,5 +1,5 @@
@@ -39,7 +39,7 @@ index 8984f0d..357a540 100644
      }
  }
 diff --git a/crates/ui-egui/src/appearance.rs b/crates/ui-egui/src/appearance.rs
-index 0e99f29..08b6f98 100644
+index 0e99f295..08b6f985 100644
 --- a/crates/ui-egui/src/appearance.rs
 +++ b/crates/ui-egui/src/appearance.rs
 @@ -9,7 +9,7 @@
@@ -83,7 +83,7 @@ index 0e99f29..08b6f98 100644
      }
  
 diff --git a/crates/ui-egui/src/framework.rs b/crates/ui-egui/src/framework.rs
-index 3e45f8c..44de205 100644
+index 3e45f8cf..44de205d 100644
 --- a/crates/ui-egui/src/framework.rs
 +++ b/crates/ui-egui/src/framework.rs
 @@ -49,7 +49,7 @@ fn install_host(ctx: &Context, files: Arc<dyn craft::host::Files>) {
@@ -96,7 +96,7 @@ index 3e45f8c..44de205 100644
              .install(ctx);
      }
 diff --git a/crates/ui-egui/src/header.rs b/crates/ui-egui/src/header.rs
-index 336a8f6..244f45d 100644
+index 336a8f6f..244f45d4 100644
 --- a/crates/ui-egui/src/header.rs
 +++ b/crates/ui-egui/src/header.rs
 @@ -178,7 +178,7 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, _cx: &mut BodyCx<'_>) {
@@ -109,7 +109,7 @@ index 336a8f6..244f45d 100644
                  Some(craft::theme::ModeChoice::Light) => ("sun", tl!("Light")),
                  _ => ("moon", tl!("Dark")),
 diff --git a/crates/ui-egui/src/menu_model.rs b/crates/ui-egui/src/menu_model.rs
-index c39de3a..7944251 100644
+index c39de3ad..79442519 100644
 --- a/crates/ui-egui/src/menu_model.rs
 +++ b/crates/ui-egui/src/menu_model.rs
 @@ -2,8 +2,8 @@
@@ -164,7 +164,7 @@ index c39de3a..7944251 100644
      if let Some(edit) = bar.menus.iter_mut().find(|m| m.role == MenuRole::Edit) {
          let at =
 diff --git a/crates/ui-egui/src/panels/meters.rs b/crates/ui-egui/src/panels/meters.rs
-index 8ef38d9..402887f 100644
+index 8ef38d90..402887f3 100644
 --- a/crates/ui-egui/src/panels/meters.rs
 +++ b/crates/ui-egui/src/panels/meters.rs
 @@ -24,28 +24,28 @@ pub(crate) fn step(app: &mut FilmcraftApp, ctx: &egui::Context, dt: f32) {
@@ -211,7 +211,7 @@ index 8ef38d9..402887f 100644
      let held = app.holds.meters.as_ref().and_then(|hold| hold.loudness);
      let (momentary, short_term, integrated, true_peak) = held.map_or_else(
 diff --git a/crates/ui-egui/src/panels/mixer.rs b/crates/ui-egui/src/panels/mixer.rs
-index 2b48532..b1f5a4e 100644
+index 2b485327..b1f5a4ea 100644
 --- a/crates/ui-egui/src/panels/mixer.rs
 +++ b/crates/ui-egui/src/panels/mixer.rs
 @@ -444,10 +444,10 @@ fn strip(app: &mut FilmcraftApp, ui: &mut egui::Ui, cx: &mut Ctx<'_>, id: TrackI
@@ -237,7 +237,7 @@ index 2b48532..b1f5a4e 100644
      let app = RefCell::new(app);
      // With no clip under the playhead only pan, fader and value are off; mode and the switches stay live.
 diff --git a/crates/ui-egui/src/panels/settings.rs b/crates/ui-egui/src/panels/settings.rs
-index 24c2425..71f9201 100644
+index 24c24256..71f92019 100644
 --- a/crates/ui-egui/src/panels/settings.rs
 +++ b/crates/ui-egui/src/panels/settings.rs
 @@ -15,7 +15,7 @@ use craft::font_catalog::Catalog;
@@ -337,7 +337,7 @@ index 24c2425..71f9201 100644
  
      #[test]
 diff --git a/crates/ui-egui/src/panels/timeline/clips.rs b/crates/ui-egui/src/panels/timeline/clips.rs
-index 7627e99..d675a01 100644
+index 7627e990..d675a01c 100644
 --- a/crates/ui-egui/src/panels/timeline/clips.rs
 +++ b/crates/ui-egui/src/panels/timeline/clips.rs
 @@ -319,7 +319,7 @@ fn thumbnails(
@@ -359,7 +359,7 @@ index 7627e99..d675a01 100644
              cx.data_shapes([Shape::convex_polygon(vec![body.min, body.min + vec2(tri, 0.0), body.min + vec2(0.0, tri)], white, Stroke::NONE)]);
          }
 diff --git a/crates/ui-egui/src/panels/timeline/model.rs b/crates/ui-egui/src/panels/timeline/model.rs
-index e181d1a..2a7ac62 100644
+index e181d1ab..2a7ac62e 100644
 --- a/crates/ui-egui/src/panels/timeline/model.rs
 +++ b/crates/ui-egui/src/panels/timeline/model.rs
 @@ -297,6 +297,8 @@ impl<'a> SequenceModel<'a> {
@@ -388,7 +388,7 @@ index e181d1a..2a7ac62 100644
                  }
              };
 diff --git a/crates/ui-egui/tests/it/mixer_ui.rs b/crates/ui-egui/tests/it/mixer_ui.rs
-index e6aaacd..51e61fe 100644
+index e6aaacde..51e61fe8 100644
 --- a/crates/ui-egui/tests/it/mixer_ui.rs
 +++ b/crates/ui-egui/tests/it/mixer_ui.rs
 @@ -190,7 +190,7 @@ fn paused_meters_repaint_without_input_and_settle_after_release() {
@@ -418,3 +418,16 @@ index e6aaacd..51e61fe 100644
              "{workspace}: meters stopped after {steps} requested frames"
          );
          assert_ne!(
+diff --git a/crates/ui-egui/tests/it/settings_menus_ui.rs b/crates/ui-egui/tests/it/settings_menus_ui.rs
+index 0015d63d..95277a9e 100644
+--- a/crates/ui-egui/tests/it/settings_menus_ui.rs
++++ b/crates/ui-egui/tests/it/settings_menus_ui.rs
+@@ -48,7 +48,7 @@ fn track_sizes(d: &Driver) -> craft::timeline::ui::stack::TrackSizes {
+     let themes = craft::theme::builtins();
+     let theme = themes.iter().find(|theme| &theme.id == root.theme_id()).expect("the app shows a built-in theme");
+     // the headless window installs no app id, so no app's pins
+-    let tokens = craft::ui::style::UiTokens::of_theme(theme, root.appearance(ctx), None, &root.sizes);
++    let tokens = craft::ui::style::UiTokens::of_theme(theme, root.appearance(ctx), None, &root.sizes, root.loaded_icon_packs(), root.loaded_app_icon_sets());
+     craft::timeline::ui::stack::TrackSizes::of(&tokens)
+ }
+ 

@@ -1,3 +1,3 @@
 #!/bin/bash
-# ONION-09: filmcraft на самой свежей ревизии библиотеки, круг 1 (план — experiments/2026-12-28_ONION-09/PLAN.md). Бесплатно. Попытка 1.
-MODE=move ROUND=1 bash experiments/2026-12-28_ONION-09/run/clone.sh "$1" filmcraft
+# ONION-09: filmcraft на самой свежей ревизии библиотеки, круг 2 (план — experiments/2026-12-28_ONION-09/PLAN.md). Бесплатно. Попытка 1.
+MODE=move ROUND=2 bash experiments/2026-12-28_ONION-09/run/clone.sh "$1" filmcraft

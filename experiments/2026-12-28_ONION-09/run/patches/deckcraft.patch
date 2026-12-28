@@ -1,3 +1,16 @@
+diff --git a/apps/deckcraft-web/src/web.rs b/apps/deckcraft-web/src/web.rs
+index 4686005..4d0820d 100644
+--- a/apps/deckcraft-web/src/web.rs
++++ b/apps/deckcraft-web/src/web.rs
+@@ -226,7 +226,7 @@ impl eframe::App for WebShell {
+                             None
+                         }
+                     };
+-                    files.push(DroppedFile { path: None, name, bytes });
++                    files.push(DroppedFile { path: None, name, bytes, handle: None });
+                 }
+                 drops.dropped(files);
+             });
 diff --git a/apps/deckcraft/src/main.rs b/apps/deckcraft/src/main.rs
 index 5fe6d9f..d0dcbe4 100644
 --- a/apps/deckcraft/src/main.rs
@@ -100,6 +113,43 @@ index 3b306ef..3d1b204 100644
          other_style: list_style_to_craft(&m.other_style),
          layouts: m.layouts.iter().map(layout_to).collect(),
          color_map: m.color_map.clone(),
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index f7d71b9..915c097 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -389,6 +389,7 @@ impl SlideApp {
+                     path: Some(file.path().to_owned()),
+                     name: file.path().file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default(),
+                     bytes: None,
++                    handle: None,
+                 })
+                 .collect();
+             intake.sender().dropped(dropped);
+diff --git a/crates/ui-egui/src/backstage/print.rs b/crates/ui-egui/src/backstage/print.rs
+index 0bce110..d631be7 100644
+--- a/crates/ui-egui/src/backstage/print.rs
++++ b/crates/ui-egui/src/backstage/print.rs
+@@ -263,6 +263,7 @@ fn preview(ui: &mut Ui, bs: &mut Backstage, doc: Arc<deckcraft_model::Presentati
+             back: index > 0,
+             next: index < last,
+             unit: PagerUnit::Page,
++            keys: None,
+         })
+         .show(ui)
+         {
+diff --git a/crates/ui-egui/src/backstage/tests.rs b/crates/ui-egui/src/backstage/tests.rs
+index 2f9bed7..c1e4833 100644
+--- a/crates/ui-egui/src/backstage/tests.rs
++++ b/crates/ui-egui/src/backstage/tests.rs
+@@ -91,7 +91,7 @@ fn saved_path(files: &ScriptedFiles, extension: &str) -> PathBuf {
+ /// Whether the closing guard's unsaved-changes question is open; the typed prompt carries no command key.
+ fn close_prompt_open(h: &Harness<'_, SlideApp>) -> bool {
+     craft::ui::shell::WindowDialogs::of(&h.ctx, &craft::ui::runtime::env::WindowKey::main())
+-        .with(|host| host.get::<craft::ui::dialog::UnsavedChangesDialog>().is_some())
++        .with(|host| host.get::<craft::ui::dialog::HostedUnsavedChangesDialog>().is_some())
+ }
+ 
+ /// Wait until `done` — the caller's terminal state — holds. The picker and
 diff --git a/crates/ui-egui/src/canvas/find.rs b/crates/ui-egui/src/canvas/find.rs
 index 0915613..0087c32 100644
 --- a/crates/ui-egui/src/canvas/find.rs
@@ -148,6 +198,105 @@ index c348d46..bcd5f43 100644
      let diagonal = || {
          let a = x.affine();
          PaintShape::Path(vec![view.to_screen(a * Point::ZERO), view.to_screen(a * Point::new(x.w, x.h))])
+diff --git a/crates/ui-egui/src/dialogs.rs b/crates/ui-egui/src/dialogs.rs
+index fef3f0a..9c0e811 100644
+--- a/crates/ui-egui/src/dialogs.rs
++++ b/crates/ui-egui/src/dialogs.rs
+@@ -1,7 +1,7 @@
+ //! Dialog requests, hosted forms and typed dialog lifecycles for the main window.
+ 
+ use craft::automation::{dialogs as automation, protocol::Params};
+-use craft::ui::dialog::{DialogHost, DialogId, DialogResult, StackDialog, UnsavedChangesDialog};
++use craft::ui::dialog::{DialogHost, DialogId, DialogResult, HostedUnsavedChangesDialog, StackDialog};
+ use craft::ui::patterns::form_dialogs::{HostedAbout, HostedListManager, HostedParamDialog, ParamResult};
+ use craft::ui::runtime::env::{Label, WindowKey};
+ use craft::ui::shell::WindowDialogs;
+@@ -194,7 +194,7 @@ fn matching_dialog(host: &DialogHost, key: &str) -> Option<DialogId> {
+         "customShow" => typed_id::<HostedListManager>(host),
+         "spelling" => typed_id::<craft::text::ui::spelling::CheckSpellingDialog>(host),
+         "find" => typed_id::<craft::text::ui::find::FindReplaceDialog>(host),
+-        "quit" | "close" => typed_id::<UnsavedChangesDialog>(host),
++        "quit" | "close" => typed_id::<HostedUnsavedChangesDialog>(host),
+         "about" => typed_id::<HostedAbout>(host),
+         _ => host.open_dialogs().into_iter().find(|dialog| dialog.key.as_deref() == Some(key)).map(|dialog| dialog.id),
+     }
+diff --git a/crates/ui-egui/src/dialogs/closing.rs b/crates/ui-egui/src/dialogs/closing.rs
+index d656c86..583799a 100644
+--- a/crates/ui-egui/src/dialogs/closing.rs
++++ b/crates/ui-egui/src/dialogs/closing.rs
+@@ -3,7 +3,8 @@
+ use std::sync::Arc;
+ 
+ use craft::quit::{CloseAnswer, CloseGuard, CloseScope, GuardStep};
+-use craft::ui::dialog::{DialogHost, DialogId, StackDialog, UnsavedChangesDialog};
++use craft::ui::dialog::{DialogHost, DialogId, DialogWords, HostedUnsavedChangesDialog, StackDialog, UnsavedChangesDialog};
++use craft::ui::runtime::env::Env;
+ use craft::ui::runtime::windows::{WindowAction, WindowHost};
+ use deckcraft_model::Presentation;
+ use egui::{Context, ViewportId};
+@@ -21,12 +22,12 @@ pub(crate) fn open(app: &mut SlideApp, ctx: &Context, host: &mut DialogHost, sco
+     };
+     app.start_closing(scope, uids);
+     pump(app, ctx, host);
+-    Ok(host.get::<UnsavedChangesDialog>().map(StackDialog::id))
++    Ok(host.get::<HostedUnsavedChangesDialog>().map(StackDialog::id))
+ }
+ 
+ /// Advances closing from consumed dialog answers and terminal save completions.
+ pub(crate) fn pump(app: &mut SlideApp, ctx: &Context, host: &mut DialogHost) {
+-    let answer = host.take::<UnsavedChangesDialog>();
++    let answer = host.take::<HostedUnsavedChangesDialog>();
+     let Some(mut closing) = app.dialogs.closing.take() else { return };
+     if closing.asked && closing.guard.is_finished() {
+         app.dialogs.closing = Some(closing);
+@@ -87,14 +88,17 @@ pub(crate) fn pump(app: &mut SlideApp, ctx: &Context, host: &mut DialogHost) {
+                     step = GuardStep::Discard(uid);
+                     continue;
+                 };
++                // The question has no note of its own: the note stands under it in the same text.
++                let words = Env::of_root(ctx).words::<DialogWords>();
++                let question = if closing.scope == CloseScope::Quit { &words.unsaved_quitting } else { &words.unsaved_closing };
++                let question = question.fill(&[("name", &doc.title())]);
+                 let mut prompt = UnsavedChangesDialog::new(closing.scope, doc.title())
+-                    .document_wording(true)
+                     .remaining(closing.guard.remaining())
+-                    .note(tl!("Your changes will be lost if you don't save them."));
++                    .message(format!("{question}\n{}", tl!("Your changes will be lost if you don't save them.")));
+                 if let Some(reason) = closing.reason.take() {
+                     prompt = prompt.reason(reason);
+                 }
+-                host.open(prompt);
++                host.open(HostedUnsavedChangesDialog::new(prompt));
+                 closing.asked = true;
+                 break;
+             }
+@@ -266,10 +270,10 @@ mod tests {
+         dialogs.with(|host| match answer {
+             Some(answer) => {
+                 let id = host.stack().top().expect("a prompt is open");
+-                host.get_dyn_mut(id).and_then(|dialog| dialog.downcast_mut::<UnsavedChangesDialog>()).expect("the prompt").set_answer(answer);
+-                assert!(host.confirm::<UnsavedChangesDialog>(&h.ctx));
++                host.get_dyn_mut(id).and_then(|dialog| dialog.downcast_mut::<HostedUnsavedChangesDialog>()).expect("the prompt").set_answer(answer);
++                assert!(host.confirm::<HostedUnsavedChangesDialog>(&h.ctx));
+             }
+-            None => assert!(host.cancel::<UnsavedChangesDialog>(&h.ctx)),
++            None => assert!(host.cancel::<HostedUnsavedChangesDialog>(&h.ctx)),
+         });
+     }
+ 
+diff --git a/crates/ui-egui/src/inbox_tests.rs b/crates/ui-egui/src/inbox_tests.rs
+index 34f27be..097833f 100644
+--- a/crates/ui-egui/src/inbox_tests.rs
++++ b/crates/ui-egui/src/inbox_tests.rs
+@@ -139,7 +139,7 @@ fn a_pathless_drop_with_bytes_inserts_and_an_unread_one_is_reported() {
+         let doc = h.state().session.active().unwrap();
+         (doc.uid, doc.current_slide().unwrap().id)
+     };
+-    let dropped = |name: &str, bytes: Option<Vec<u8>>| DroppedFile { path: None, name: name.into(), bytes: bytes.map(Into::into) };
++    let dropped = |name: &str, bytes: Option<Vec<u8>>| DroppedFile { path: None, name: name.into(), bytes: bytes.map(Into::into), handle: None };
+ 
+     drops.dropped(vec![dropped("shot.png", Some(png()))]);
+     h.run_steps(2);
 diff --git a/crates/ui-egui/src/ribbon/transitions.rs b/crates/ui-egui/src/ribbon/transitions.rs
 index c7815a7..afbefa3 100644
 --- a/crates/ui-egui/src/ribbon/transitions.rs
