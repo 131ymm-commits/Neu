@@ -26,10 +26,10 @@
   "run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends pkg-config libxkbcommon-dev libwayland-dev libx11-dev libxcb1-dev libxcursor-dev libxrandr-dev libxi-dev libfontconfig1-dev libfreetype-dev mesa-vulkan-drivers libgl1-mesa-dev libasound2-dev"
  ],
  "своя ревизия": "abe14c962806",
- "минут всего": 4.1,
+ "минут всего": 4.5,
  "цена": {
   "код": {
-   "добавлено": 74,
+   "добавлено": 75,
    "убрано": 30,
    "файлов": 10
   },
@@ -47,7 +47,7 @@
  "запрещённое": [],
  "код": {
   "код": 0,
-  "минут": 3.1,
+  "минут": 3.3,
   "ошибок": 0,
   "в библиотеке": 0,
   "пакеты с ошибкой": [],
