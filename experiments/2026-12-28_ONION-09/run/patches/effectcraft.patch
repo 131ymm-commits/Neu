@@ -1,0 +1,48 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index e191b07..8faadd6 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -167,12 +167,15 @@ cpal = { git = "https://github.com/storytold/cpal", rev = "46a1628163deed5c3304e
+ sys-locale = "0.3"
+ 
+ # Local co-development against a FilmCraft checkout next to this repo: uncomment.
+-# [patch."https://github.com/storytold/filmcraft"]
+-# filmcraft-codecs = { path = "../filmcraft/crates/codecs" }
+-# filmcraft-media = { path = "../filmcraft/crates/media" }
+-# filmcraft-frame = { path = "../filmcraft/crates/frame" }
+-# filmcraft-color = { path = "../filmcraft/crates/color" }
+-# filmcraft-time = { path = "../filmcraft/crates/time" }
++[patch."https://github.com/storytold/filmcraft"]
++filmcraft-codecs = { path = "../filmcraft/crates/codecs" }
++filmcraft-media = { path = "../filmcraft/crates/media" }
++filmcraft-frame = { path = "../filmcraft/crates/frame" }
++filmcraft-color = { path = "../filmcraft/crates/color" }
++filmcraft-time = { path = "../filmcraft/crates/time" }
++filmcraft-interchange = { path = "../filmcraft/crates/interchange" }
++filmcraft-project = { path = "../filmcraft/crates/project" }
++filmcraft-geom = { path = "../filmcraft/crates/geom" }
+ 
+ [workspace.lints.rust]
+ unsafe_code = "forbid"
+diff --git a/crates/ui-egui/src/framework.rs b/crates/ui-egui/src/framework.rs
+index 4c171b2..7d975e8 100644
+--- a/crates/ui-egui/src/framework.rs
++++ b/crates/ui-egui/src/framework.rs
+@@ -12,7 +12,7 @@
+ use std::sync::{Arc, OnceLock};
+ 
+ use craft_host::target::ShellInfo;
+-use craft_host::{AppInfo, Host};
++use craft_host::{AppIconSource, AppInfo, Host};
+ use craft_keymap::Overrides;
+ use craft_ui::fonts::{I18nScripts, SystemFonts, UiFonts};
+ use craft_ui::runtime::commands::{CommandInput, CommandSet as _, NavCommand, QuitCommand};
+@@ -65,7 +65,7 @@ pub fn install_headless(ctx: &egui::Context) {
+ pub(crate) fn host() -> Arc<Host> {
+     Arc::new(
+         Host::builder(AppInfo { id: "effectcraft", name: "EffectCraft", version: env!("CARGO_PKG_VERSION") })
+-            .icon_png(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.effectcraft.png"))
++            .app_icon(AppIconSource::new(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.effectcraft.png")))
+             .build(),
+     )
+ }

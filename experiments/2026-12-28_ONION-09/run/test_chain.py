@@ -39,4 +39,25 @@ for mode in (["tests"] if "tests" in sys.argv else ["matrix", *sys.argv[2:]]):  
     assert got["как опубликован"]["код"] == 0 and a["номера"]["код"] == a["полный слой"]["код"] == 0, got
     assert b["номера"]["ошибок в библиотеке"] > 0 and b["номера"]["ошибок в клоне"] == 0 and b["полный слой"]["код"] == 0 and b["полный слой"]["подмен добавлено"] == ["itoa"] and b["полный слой"]["поднялось"] == b["полный слой"]["поднять пакетов"] == 1, b
     assert c["полный слой"]["код"] and c["полный слой"]["ошибок в клоне"] >= 1 and c["полный слой"]["ошибок в библиотеке"] == 0, c
-print("цепочка верна:", " ".join(["move", *(sys.argv[2:] or ["matrix"])]))
+# Второй клон: берёт пакет у соседа (near) и держит свою изменённую копию куска слоя (ryu из forks). Сосед без правки не собирается, с правкой собирается; копия подтягивается слиянием.
+NEAR, FORKS, APP2 = T / "git/near", T / "git/forks", T / "git/toy2"
+for d in (NEAR, FORKS, APP2): d.mkdir(); sh(d, "git", "init", "-q", "-b", "main"); (d / ".gitignore").write_text("target\n")
+crate = lambda n, v, deps="": f'[package]\nname = "{n}"\nversion = "{v}"\nedition = "2021"\n' + (f"[dependencies]\n{deps}" if deps else ""); body = "pub fn one() -> u32 { 1 }\n\n\n\npub fn end() -> u32 { 9 }\n"; g = lambda repo, rev: f'{{ git = "https://github.com/storytold/{repo}", rev = "{rev}" }}'
+f1 = commit(FORKS, {"Cargo.toml": '[workspace]\nmembers = ["crates/*"]\nresolver = "2"\n', "crates/ryu/Cargo.toml": crate("ryu", "1.0.90"), "crates/ryu/src/lib.rs": body, "crates/more/Cargo.toml": crate("more", "0.1.0"), "crates/more/src/lib.rs": "pub fn m() -> u32 { 1 }\n"})
+f2 = commit(FORKS, {"crates/ryu/src/lib.rs": body.replace("9 }", "9 }\npub fn fresh() -> u32 { 5 }")})
+write(LIB, {"Cargo.toml": (LIB / "Cargo.toml").read_text() + f"ryu = {g('forks', f2)}\n", "crates/a/Cargo.toml": toml + 'ryu = "1"\n', "crates/a/src/lib.rs": (LIB / "crates/a/src/lib.rs").read_text() + "pub fn h() -> u32 { ryu::fresh() }\n"}); sh(LIB, "cargo", "generate-lockfile"); r4 = commit(LIB, {})
+near = commit(NEAR, {"Cargo.toml": f'[workspace]\nmembers = ["a"]\nresolver = "2"\n[workspace.dependencies]\ncraft-a = {g("craft-libs", r1)}\n', "a/Cargo.toml": crate("near-a", "0.1.0", "craft-a = { workspace = true }\n"), "a/src/lib.rs": "pub fn n() -> u32 { craft_a::f() }\n", "Cargo.lock": (APP / "Cargo.lock").read_text().replace('name = "app"', 'name = "near-a"')})
+write(APP2, {"Cargo.toml": f'[workspace]\nmembers = ["app"]\nresolver = "2"\n[workspace.dependencies]\ncraft-a = {g("craft-libs", r1)}\nnear-a = {g("near", near)}\nmore = {g("forks", f1)}\n[patch.crates-io]\nryu = {{ path = "vendor/ryu" }}\n',
+             "app/Cargo.toml": crate("app", "0.1.0", 'craft-a = { workspace = true }\nnear-a = { workspace = true }\nmore = { workspace = true }\nryu = "1"\n'), "vendor/ryu/Cargo.toml": crate("ryu", "1.0.90"), "vendor/ryu/src/lib.rs": body.replace("1 }", "1 }\npub fn own() -> u32 { 3 }"),
+             "app/src/main.rs": "fn main() { println!(\"{}\", near_a::n() + ryu::own() + more::m()); }\n#[test]\nfn two() { assert_eq!((near_a::n(), ryu::own(), ryu::end(), more::m()), (1, 3, 9, 1)); }\n"}); sh(APP2, "cargo", "generate-lockfile"); snap2 = commit(APP2, {})
+patch = lambda d, f, a, b: ((d / f).write_text((d / f).read_text().replace(a, b)), subprocess.run(["git", "diff"], cwd=d, env=env, capture_output=True, text=True).stdout, sh(d, "git", "checkout", "-q", "--", "."))[1]
+(T / "run/layers.json").write_text(json.dumps({"свежая": r4, "клоны": {"toy2": {"снимок": snap2, "ревизии": [r1[:12]]}, "near": {"снимок": near, "ревизии": [r1[:12]]}}})); (T / "run/patches/toy2.patch").write_text(patch(APP2, "Cargo.toml", "[patch.crates-io]", '[patch."https://github.com/storytold/near"]\nnear-a = { path = "../near/a" }\n[patch.crates-io]')); (T / "next").mkdir()
+for again in ("1", "2", *(["tests"] if "tests" in sys.argv else [])):
+    if again == "2": (T / "run/patches/near.patch").write_text(patch(NEAR, "a/src/lib.rs", "craft_a::f()", "craft_a::g()"))
+    mode = "tests" if again == "tests" else "move"; p = subprocess.run([sys.executable, "-B", str(T / "run/layer.py"), "toy2", str(T / f"work-next{again}"), str(T / "next")], env=dict(env, MODE=mode, ROUND=again), capture_output=True, text=True); assert p.returncode == 0, p.stderr[-1500:]
+    got = json.loads((T / "next" / f"{mode}{again}.json").read_text()); it = got["общая" if mode == "tests" else "код"]; mine = it["свои копии кусков слоя"]["ryu"]
+    assert (mine["столкновений"], mine["перемены клона"], mine["подтянуто"], mine["файлов"], mine["список зависимостей куска"]) == (0, [1, 0], [1, 0], 1, [0, 0]) and got["соседи"]["near"] == {"снимок": near[:12], "с правкой": again != "1", "заменено номеров": 1}, got
+    if again == "1": assert it["код"] and it["ошибок"] == it["в библиотеке"] == 1 and "cannot find function `f`" in (T / "next/errors1.txt").read_text(), got
+    elif again == "2": assert it["код"] == got["проверки"]["код"] == 0 and it["ревизий craft-libs в сборке"] == 1 and got["цена"]["зависимости"]["добавлено"] == 2, got
+    else: assert (got["сравнение"]["проверок, проходящих на своей"], got["сравнение"]["из них проходят на общей"]) == (1, 1), got
+print("цепочка верна:", " ".join(["move", *(sys.argv[2:] or ["matrix"]), "сосед и своя копия"]))

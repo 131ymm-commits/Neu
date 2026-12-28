@@ -1,7 +1,7 @@
 """ONION-09: клон, поправленный под общий внутренний слой (за основу взят сценарий ONION-07). Внутри контейнера: python3 layer.py КЛОН РАБОЧАЯ_ПАПКА ПАПКА_ОТВЕТА
 Слой — ревизия craft-libs и те ревизии остальных хранилищ издателя, которые она сама держит. Полный слой — ещё и её список подмен [patch] и версии чужих пакетов,
 на которых стоит она сама (DEVIATIONS.md, п. 1). Номера, список подмен и версии меняет сценарий; код клона меняет только правка run/patches/КЛОН.patch."""
-import json, math, os, re, subprocess, sys, time, tomllib
+import difflib, json, math, os, re, subprocess, sys, tempfile, time, tomllib
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -44,6 +44,27 @@ def patches(root, theirs, sha):
         if not skip: lines.append(line)
     row = lambda v: "{ " + ", ".join(f"{k} = {json.dumps(x)}" for k, x in v.items()) + " }"
     return "\n".join(lines) + "\n\n[patch.crates-io]\n" + "".join(f"{json.dumps(n)} = {row(v)}\n" for n, v in it.items()), sorted(set(it) - set(mine)), sorted(set(mine) - set(it))
+
+def beside(root, clones):
+    """Соседи: клоны, пакеты которых этот клон берёт из папки рядом с собой (подмена с path = "../КЛОН/…" в его корневом Cargo.toml)."""
+    paths = [v["path"] for part in tomllib.loads(root).get("patch", {}).values() for v in part.values() if "path" in v]
+    return sorted({p.split("/")[1] for p in paths if p.startswith("../") and p.split("/")[1] in clones})
+
+def copies(root, theirs):
+    """Куски слоя, у которых клон держит свою копию: имя → (папка копии, хранилище издателя, откуда этот кусок берёт слой)."""
+    mine, lib = (tomllib.loads(t).get("patch", {}).get("crates-io", {}) for t in (root, theirs))
+    return {n: (v["path"], m[1]) for n, v in mine.items() if "path" in v and (m := re.search(r"github\.com/storytold/([\w.-]+?)(?:\.git)?/?$", lib.get(n, {}).get("git", "")))}
+
+def merge(base, ours, theirs):
+    """Трёхстороннее слияние: перемены клона в его копии (base → ours) ложатся на новую ревизию (theirs). Возвращает текст и число столкновений."""
+    with tempfile.TemporaryDirectory() as d:
+        for name, text in (("base", base), ("ours", ours), ("theirs", theirs)): (Path(d) / name).write_text(text)
+        p = subprocess.run(["git", "merge-file", "-p", "ours", "base", "theirs"], cwd=d, capture_output=True, text=True)
+    return p.stdout, p.returncode
+
+def changed(a, b):
+    """Сколько строк добавлено и убрано между двумя текстами."""
+    marks = [l[0] for l in list(difflib.unified_diff(a.splitlines(), b.splitlines(), lineterm="", n=0))[2:]]; return marks.count("+"), marks.count("-")
 
 def number(v):
     m = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)(\+.*)?", v); return tuple(map(int, m.groups()[:3])) if m else None
@@ -155,19 +176,43 @@ def main(clone, work, out):
     answer.update({"хранилища издателя": {r: sorted(s[:12] for s in v) for r, v in own.items()}, "записано без rev": sorted({l.strip()[:160] for f in manifests for l in f.read_text().splitlines() if "storytold/" in l and "git" in l and "rev" not in l})[:6],
                    "ставит себе": sorted({l.strip()[:300] for f in (tree / ".github").rglob("*.yml") for l in f.read_text(errors="replace").splitlines() if "apt-get install" in l or "apt install" in l})[:4] if (tree / ".github").exists() else [], "своя ревизия": (mine or "?")[:12]}); save()
 
+    def settle(root, files, held, made):
+        """Списки зависимостей папки root переводятся на ревизии слоя; возвращает число замен."""
+        change = {old: made[repo] for repo, shas in held.items() if repo in made for old in shas}; count = 0
+        for f in files: text, n = swap(f.read_text(), change); count += n; f.write_text(text) if n else None
+        return count
     def put(sha):
-        """Клон как опубликован; если назван слой — с его ревизиями."""
+        """Клон как опубликован; если назван слой — с моей правкой и ревизиями слоя, и клоны-соседи, чьи пакеты он берёт, — так же."""
         git(tree, "checkout", "-q", "--", "."); made, count = {}, 0
         if sha and fix.exists(): git(tree, "apply", "--whitespace=nowarn", str(fix))
         if sha:
-            made = layer(show(sha, "Cargo.lock"), show(sha, "Cargo.toml"), sha); change = {old: made[repo] for repo, shas in own.items() if repo in made for old in shas}
-            for f in manifests: text, n = swap(f.read_text(), change); count += n; f.write_text(text) if n else None
+            made = layer(show(sha, "Cargo.lock"), show(sha, "Cargo.toml"), sha); count = settle(tree, manifests, own, made)
+            for name in beside((tree / "Cargo.toml").read_text(), plan["клоны"]):
+                near = work / name; snap = plan["клоны"][name]["снимок"]
+                if not near.exists(): near.mkdir(); git(near, "init", "-q"); git(near, "remote", "add", "origin", SITE + name); git(near, "fetch", "-q", "--depth", "1", "origin", snap); git(near, "checkout", "-q", "FETCH_HEAD")
+                git(near, "checkout", "-q", "--", "."); its = HERE / "patches" / f"{name}.patch"
+                if its.exists(): git(near, "apply", "--whitespace=nowarn", str(its))
+                answer.setdefault("соседи", {})[name] = {"снимок": snap[:12], "с правкой": its.exists(), "заменено номеров": settle(near, [near / f for f in git(near, "ls-files", "*Cargo.toml").split()], sources((near / "Cargo.lock").read_text()), made)}
         return made, count
+    def refresh(root, sha):
+        """Свои копии кусков слоя подтягиваются к его ревизии слиянием; перемены клона в них остаются. Новый или исчезнувший файл — повод остановиться, а не догадываться."""
+        made, done = layer(show(sha, "Cargo.lock"), show(sha, "Cargo.toml"), sha), {}
+        for name, (folder, repo) in copies(root, show(sha, "Cargo.toml")).items():
+            (old,), new, bare = own[repo], made[repo], work / f"{repo}.git"
+            if not bare.exists(): run("git", "clone", "-q", "--bare", "--filter=blob:none", SITE + repo, bare, ok=True); git(bare, "fetch", "-q", "origin", old, new)
+            place = next(f[:-len("Cargo.toml")] for f in git(bare, "ls-tree", "-r", "--name-only", new).splitlines() if f.endswith(f"/{name}/Cargo.toml"))
+            lists = [set(git(bare, "ls-tree", "-r", "--name-only", s, place + "src/").splitlines()) for s in (old, new)] + [{place + str(f.relative_to(tree / folder)) for f in (tree / folder / "src").rglob("*") if f.is_file()}]
+            if not lists[0] == lists[1] == lists[2]: raise RuntimeError(f"копия {name}: разные списки файлов {[sorted(l ^ lists[1]) for l in lists]}")
+            it = done[name] = {"было": old[:12], "стало": new[:12], "файлов": len(lists[1]), "столкновений": 0, "перемены клона": [0, 0], "подтянуто": [0, 0], "список зависимостей куска": changed(*(git(bare, "show", f"{s}:{place}Cargo.toml") for s in (old, new)))}
+            for f in sorted(lists[1]):
+                base, theirs = (git(bare, "show", f"{s}:{f}") for s in (old, new)); target = tree / folder / f[len(place):]; ours = target.read_text(); text, clash = merge(base, ours, theirs); target.write_text(text)
+                it["столкновений"] += clash; it["перемены клона"] = [a + b for a, b in zip(it["перемены клона"], changed(base, ours))]; it["подтянуто"] = [a + b for a, b in zip(it["подтянуто"], changed(ours, text))]
+        return done
     def fill(sha):
         """Остальное от слоя: список подмен и версии чужих пакетов — не старее, чем у библиотеки."""
-        text, added, gone = patches((tree / "Cargo.toml").read_text(), show(sha, "Cargo.toml"), sha); (tree / "Cargo.toml").write_text(text)
+        pulled = refresh((tree / "Cargo.toml").read_text(), sha); text, added, gone = patches((tree / "Cargo.toml").read_text(), show(sha, "Cargo.toml"), sha); (tree / "Cargo.toml").write_text(text)
         lock, raised = lift((tree / "Cargo.lock").read_text(), show(sha, "Cargo.lock"), set(tomllib.loads(text)["patch"]["crates-io"])); (tree / "Cargo.lock").write_text(lock)
-        return {"подмен добавлено": added, "подмен убрано": gone, "поднять": raised}
+        return {"подмен добавлено": added, "подмен убрано": gone, "поднять": raised, **({"свои копии кусков слоя": pulled} if pulled else {})}
     def lifted(more):
         if "поднять" in more: now = (tree / "Cargo.lock").read_text(); want = more.pop("поднять"); more.update({"поднять пакетов": len(want), "поднялось": sum(f'name = "{n}"\nversion = "{v}"' in now for n, _, v in want)})
         return more

@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
-from layer import compare, full, layer, lift, outcomes, patches, price, lodgers, said, sources, stable, swap, why
+from layer import beside, changed, compare, copies, full, layer, lift, lodgers, merge, outcomes, patches, price, said, sources, stable, swap, why
 A, B, C, D = "a" * 40, "b" * 40, "c" * 40, "d" * 40
 lock = f'source = "git+https://github.com/storytold/craft-libs?rev={A[:9]}#{A}"\nsource = "git+https://github.com/storytold/egui.git#{B}"\nsource = "git+https://github.com/other/egui#{C}"\n'
 assert sources(lock) == {"craft-libs": {A}, "egui": {B}}
@@ -42,4 +42,11 @@ patch = "diff --git a/src/a.rs b/src/a.rs\nindex 1..2 100644\n--- a/src/a.rs\n++
 got, bad = price(patch, lambda f: new); assert [(v["добавлено"], v["убрано"], v["файлов"]) for v in got.values()] == [(1, 1, 1)] * 3 and bad == [], (got, bad)
 for wrong in ("+    todo!()", "+#[ignore]", "-    assert_eq!(a, 1);", "+    unsafe { f() }"): assert price(patch.replace("+    f(1);", "+    f(1);\n" + wrong), lambda f: new)[1], wrong
 assert why('<testsuites><testsuite name="s"><testcase name="t"><failure message="boom">at x</failure></testcase><testcase name="u"/></testsuite></testsuites>', {"s t", "s u"}) == {"s t": "boom\nat x"}
+root = '# x = { path = "../far/a" }\n[patch.crates-io]\nryu = { path = "vendor/ryu" }\nmine = { path = "crates/mine" }\n[patch."https://github.com/storytold/near"]\nnear-a = { path = "../near/crates/a" }\nnear-b = { path = "../near/crates/b" }\nout = { path = "../other/b" }\n'
+theirs = '[patch.crates-io]\nryu = { git = "https://github.com/storytold/forks.git", rev = "new" }\nmine = { git = "https://github.com/other/mine", rev = "new" }\n'
+assert beside(root, {"near", "far"}) == ["near"] and beside("", {"near"}) == []              # закомментированная строка и чужая папка не считаются
+assert copies(root, theirs) == {"ryu": ("vendor/ryu", "forks")} and copies("", theirs) == {}
+base = "a\nb\nc\nd\ne\nf\ng\n"; ours, new = base.replace("b\n", "b\nсвоё\n"), base.replace("f\n", "F\n")
+assert merge(base, ours, new) == (new.replace("b\n", "b\nсвоё\n"), 0) and merge(base, base, new) == (new, 0) and merge(base, base.replace("f\n", "мой f\n"), new)[1] == 1
+assert changed(base, ours) == (1, 0) and changed(base, new) == (1, 1) and changed(base, base) == (0, 0)
 print("верно")
