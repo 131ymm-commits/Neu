@@ -149,6 +149,12 @@ def compare(own, new):
     broke, gone = sorted(good & bad2), sorted(good - seen)
     return {"проверок, проходящих на своей": len(good), "из них проходят на общей": len(good & good2), "сломались": len(broke), "исчезли": len(gone), "то так, то эдак": len(good - good2 - bad2 - set(gone)), "починились": len(bad & good2), "какие сломались": broke[:40], "какие исчезли": gone[:10]}
 
+def middle(spans, dead):
+    """Где мерить дальше: середина самого широкого промежутка (прошла, сломалась), минуя ревизии, на которых клон не собрался; None — мерить больше нечего."""
+    for lo, hi in sorted(spans, key=lambda s: s[0] - s[1]):
+        free = [k for k in range(lo + 1, hi) if k not in dead]
+        if free: return min(free, key=lambda k: abs(2 * k - lo - hi))
+
 def main(clone, work, out):
     start, limit, only = time.time(), float(os.environ.get("LIMIT", "315")), os.environ.get("MODE", "matrix"); part, parts = map(int, os.environ.get("PART", "1/1").split("/")); left = lambda: limit - (time.time() - start) / 60
     env = dict(os.environ, CARGO_TERM_COLOR="never", CARGO_INCREMENTAL="0", CARGO_PROFILE_DEV_DEBUG="0", CARGO_PROFILE_TEST_DEBUG="0", CARGO_NET_GIT_FETCH_WITH_CLI="true", CARGO_NET_RETRY="5", CARGO_TARGET_DIR=str(work / "target"), GIT_TERMINAL_PROMPT="0")
@@ -245,8 +251,8 @@ def main(clone, work, out):
         began = time.time(); p = subprocess.run(["cargo", "check", "--workspace", "--keep-going", "--message-format", "json", *extra], cwd=tree, env=env, capture_output=True, text=True, errors="replace", timeout=max(60, 60 * min(100, left()))); found = full(p.stdout)
         return {"код": p.returncode, "минут": round((time.time() - began) / 60, 1), "ошибок": len(found), "в библиотеке": sum(k.startswith("/") for k in found), "пакеты с ошибкой": sorted(set(re.findall(r"could not compile `([^`]+)`", p.stderr))), "иначе": said(p.stderr)["иначе"] if p.returncode and not found else []}, found
     config, xml = ["--config-file", HERE / "nextest.toml", "--profile", "neu"], tree / "target/nextest/neu/junit.xml"
-    def once(pick):
-        xml.unlink(missing_ok=True); code, text = run("xvfb-run", "-a", "cargo", "nextest", "run", "--workspace", "--no-fail-fast", "-E", pick, *config, cwd=tree, minutes=min(80, left()))
+    def once(pick, *where):
+        xml.unlink(missing_ok=True); code, text = run("xvfb-run", "-a", "cargo", "nextest", "run", *(where or ["--workspace"]), "--no-fail-fast", "-E", pick, *config, cwd=tree, minutes=min(80, left()))
         return (outcomes(xml.read_text()), None) if xml.exists() else (None, [l[:220] for l in text.splitlines() if l.startswith("error")][:4] or [text[-300:]])
     def judge():
         """Судья под сомнением: замечают ли проверки клона заведомо неверную правку на том же месте (mutants/КЛОН.patch поверх моей)."""
@@ -273,6 +279,25 @@ def main(clone, work, out):
             run("git", "apply", "--whitespace=nowarn", undo, cwd=place, ok=True); run("cargo", "clean", *again, cwd=tree, ok=True); seen, stop = once(pick); got[name] = seen or stop; save()
             run("git", "apply", "-R", "--whitespace=nowarn", undo, cwd=place, ok=True); run("cargo", "clean", *again, cwd=tree, ok=True)
     if only == "cause": put(fresh); fill(fresh); cause(); save(); return
+    if only == "theirs":                                                     # те же сломавшиеся проверки на том переводе, который издатель сделал сам: его код, его ревизия библиотеки
+        known = json.loads((HERE / "causes.json").read_text()); tip = known["конец у издателя"][clone]; git(tree, "fetch", "-q", "--depth", "1", "origin", tip); git(tree, "checkout", "-q", "-f", "FETCH_HEAD")
+        seen, stop = once(" + ".join(f"test(={n})" for n in sorted(known["проверки"][clone]))); answer["у издателя"] = {"конец": tip[:12], "ревизии библиотеки": sorted(s[:12] for s in sources((tree / "Cargo.lock").read_text())[LIB]), "проверки": seen or stop}; save(); return
+    if only == "when":                                                       # после какой перемены библиотеки проверка перестала проходить: деление пополам по главной линии её истории
+        known = json.loads((HERE / "causes.json").read_text())["искать"][clone]; names = known["группы"][part - 1]; where = [x for n in known["пакеты"] for x in ("-p", n)]
+        line = [mine, *git(lib, "rev-list", "--first-parent", "--reverse", f"{mine}..{fresh}").split()]; span, dead = {n: [0, len(line) - 1] for n in names}, set(); answer["ревизий на линии"], answer["шаги"] = len(line), []
+        def step(k):
+            put(line[k]); fill(line[k]); began = time.time(); seen, stop = once(" + ".join(f"test(={n})" for n in names), *where); got = {n.split(" ", 1)[1]: ok for n, ok in (seen or {}).items()}
+            answer["шаги"].append({"место": k, "ревизия": line[k][:12], "минут": round((time.time() - began) / 60, 1), "прошли": sorted(n for n in got if got[n]), "сломаны": sorted(n for n in got if not got[n]), **({"не собралось": stop} if stop else {})}); save()
+            gone = [x for n in sorted({p["name"] for p in tomllib.loads((tree / "Cargo.lock").read_text())["package"] if f"/{LIB}" in p.get("source", "")}) for x in ("-p", n)]; run("cargo", "clean", *gone, cwd=tree); return got          # место на диске: сборка каждой ревизии отдельная
+        last, first = step(len(line) - 1), step(0); answer["не повторилось на краях"] = [n for n in names if not (first.get(n) is True and last.get(n) is False)]
+        for n in answer["не повторилось на краях"]: del span[n]
+        while left() > 45 and (k := middle(span.values(), dead)) is not None:
+            got, moved = step(k), False
+            for n, s in span.items():
+                if s[0] < k < s[1] and got.get(n) is not None: s[0 if got[n] else 1] = k; moved = True
+            if not moved: dead.add(k)
+            answer["промежутки"] = {n: {"прошла": line[a][:12], "сломалась": line[b][:12], "перемен между ними": b - a, "первая сломанная": git(lib, "show", "-s", "--format=%cs %s", line[b]).strip()[:200]} for n, (a, b) in span.items()}; save()
+        save(); return
     if only == "move":                                                       # клон с правкой на свежей ревизии, полный слой: что говорит компилятор о коде и о проверках
         put(fresh); more = fill(fresh); answer["цена"], bad = price(fix.read_text(), lambda f: (tree / f).read_text()) if fix.exists() else (None, []); answer["запрещённое"] = bad
         answer["код"], one = loud(); answer["код"].update({**lifted(more), "ревизий craft-libs в сборке": len(sources((tree / "Cargo.lock").read_text()).get(LIB, []))}); save(); answer["проверки"], two = loud("--tests", "--examples"); two = {k: v for k, v in two.items() if k not in one}; answer["ошибок только в проверках"] = len(two); save()

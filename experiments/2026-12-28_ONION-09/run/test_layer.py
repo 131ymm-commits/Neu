@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
-from layer import beside, changed, compare, copies, full, layer, lift, lodgers, merge, outcomes, patches, price, said, sources, stable, swap, why
+from layer import beside, changed, compare, copies, full, layer, lift, lodgers, merge, middle, outcomes, patches, price, said, sources, stable, swap, why
 A, B, C, D = "a" * 40, "b" * 40, "c" * 40, "d" * 40
 lock = f'source = "git+https://github.com/storytold/craft-libs?rev={A[:9]}#{A}"\nsource = "git+https://github.com/storytold/egui.git#{B}"\nsource = "git+https://github.com/other/egui#{C}"\n'
 assert sources(lock) == {"craft-libs": {A}, "egui": {B}}
@@ -49,4 +49,6 @@ assert copies(root, theirs) == {"ryu": ("vendor/ryu", "forks")} and copies("", t
 base = "a\nb\nc\nd\ne\nf\ng\n"; ours, new = base.replace("b\n", "b\nсвоё\n"), base.replace("f\n", "F\n")
 assert merge(base, ours, new) == (new.replace("b\n", "b\nсвоё\n"), 0) and merge(base, base, new) == (new, 0) and merge(base, base.replace("f\n", "мой f\n"), new)[1] == 1
 assert changed(base, ours) == (1, 0) and changed(base, new) == (1, 1) and changed(base, base) == (0, 0)
+assert middle([(0, 6)], set()) == 3 and middle([(0, 6)], {3}) == 2 and middle([(4, 5), (0, 1)], set()) is None and middle([], set()) is None     # соседние ревизии и пустой список: мерить нечего
+assert middle([(0, 2), (3, 9)], set()) == 6 and middle([(0, 2)], {1}) is None and middle([(0, 3), (5, 7)], {1, 2}) == 6                            # широкий промежуток вперёд; где всё не собирается — берётся следующий
 print("верно")

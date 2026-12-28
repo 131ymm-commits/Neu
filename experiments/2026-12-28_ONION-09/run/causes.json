@@ -127,6 +127,146 @@
     "клавиатура",
     "floating"
    ]
+  },
+  "deckcraft": {
+   "canvas::media_bar_tests::the_media_bar_never_paints_or_clicks_into_the_notes_pane": [
+    null,
+    "bounds"
+   ],
+   "canvas::ruler_tests::drag_indents_add_move_and_remove_tabs_on_the_ruler": [
+    null,
+    "bounds"
+   ],
+   "control::tests::a_request_over_the_socket_is_answered_in_the_frame": [
+    null,
+    null
+   ],
+   "control::tests::control_methods_reach_their_app_calls": [
+    null,
+    null
+   ],
+   "panels::thumbs::tests::find_reveals_the_active_thumbnail_and_wraps_without_moving_field_focus": [
+    null,
+    "bounds"
+   ],
+   "panels::thumbs::tests::navigating_slides_keeps_the_current_thumbnail_visible": [
+    null,
+    "bounds"
+   ],
+   "split_button_tests::a_short_layout_list_fits_without_scrolling": [
+    null,
+    "bounds"
+   ],
+   "tests::a_drag_on_the_macos_status_bar_moves_the_window": [
+    null,
+    null
+   ],
+   "tests::opening_a_file_with_missing_fonts_shows_a_toast_once": [
+    null,
+    null
+   ],
+   "launch_profile::tests::launcher_and_plain_version_queries_are_recognized": [
+    "слой умнее",
+    "version"
+   ]
+  },
+  "filmcraft": {
+   "agents::tests::the_link_follows_the_switch_and_hands_requests_to_the_app": [
+    "фон",
+    "agents"
+   ],
+   "color_ui::lumetri_presets_in_the_effects_panel": [
+    null,
+    null
+   ],
+   "media_search_ui::search_unused_sources_and_open_a_hit_without_editing_the_document": [
+    null,
+    null
+   ],
+   "mixer_ui::clip_mixer_strips_follow_the_playhead": [
+    null,
+    null
+   ],
+   "mixer_ui::track_mixer_controls_by_id_and_by_drag": [
+    null,
+    null
+   ],
+   "panels_ui::opening_presets_folder_scans_the_library": [
+    null,
+    null
+   ],
+   "timeline_tabs_ui::a_reopened_project_shows_its_tabs_as_they_were_left": [
+    null,
+    null
+   ],
+   "transform_handles_ui::transform_effect_handles_and_double_click_selection": [
+    null,
+    null
+   ]
+  },
+  "texturecraft": {
+   "agents::tests::the_link_follows_the_switch_and_hands_requests_to_the_app": [
+    "фон",
+    "agents"
+   ],
+   "frame_gizmo::tests::alt_mid_drag_ends_a_frame_drag": [
+    null,
+    null
+   ],
+   "auto_rebake::the_rows_icon_turns_auto_rebake_on_for_its_map_and_off_again": [
+    null,
+    null
+   ],
+   "import_resources::a_drop_of_two_projects_and_an_image_opens_both_in_order_and_queues_the_image_in_the_last": [
+    null,
+    null
+   ],
+   "import_resources::dropped_images_belong_to_the_project_open_at_their_position_in_the_drop": [
+    null,
+    null
+   ],
+   "import_resources::dropped_images_wait_for_a_usage_and_merge_into_the_open_dialog": [
+    null,
+    null
+   ],
+   "import_resources::typing_edits_the_same_prefix_after_a_drop_clears_the_filter": [
+    null,
+    null
+   ],
+   "layers_panel::alt_click_on_the_eye_solos_and_a_plain_click_still_hides": [
+    null,
+    null
+   ],
+   "output_templates::hovering_a_channel_swatch_shows_the_file_its_output_writes": [
+    null,
+    null
+   ]
+  },
+  "materialcraft": {
+   "agents::tests::commands_fired_by_an_agents_last_input_stay_agent_driven": [
+    "фон",
+    "agents"
+   ],
+   "agents::tests::without_the_flag_consent_turns_the_link_on": [
+    "фон",
+    "agents"
+   ],
+   "shell::modality::tests::a_drop_received_behind_a_prompt_stays_refused_when_its_files_arrive_later": [
+    null,
+    null
+   ],
+   "shell::modality::tests::a_file_dropped_behind_a_prompt_does_not_reach_the_package": [
+    null,
+    null
+   ],
+   "graph_properties::opening_package_bytes_preserves_focused_graph_text": [
+    null,
+    null
+   ],
+   "preferences_window::apply_refuses_competing_gestures_until_the_independent_edit_uses_a_different_button": [
+    null,
+    null
+   ]
   }
  },
  "возвраты": {
@@ -136,6 +276,33 @@
   "enter": "Enter на галочке и на кружке снова нажимает их, а не главную кнопку окна",
   "floating": "открывшаяся плавающая панель не забирает ввод себе",
   "java": "разбор файлов Java — как в старой ревизии",
-  "thread": "команда LC_THREAD снова без имени"
+  "thread": "команда LC_THREAD снова без имени",
+  "bounds": "границы кнопки или строки, которую срезала прокрутка, снова полные, а не только видимая часть"
+ },
+ "конец у издателя": {
+  "effectcraft": "b2af70654a77dcfcf7dec2526006582ea5bb81d5",
+  "filmcraft": "ac0624ea55d7bb2b5992c8e3d0504b272f6c3985",
+  "materialcraft": "9b95218a4efbe8269fbfa921ff12ad22cddaab0a"
+ },
+ "искать": {
+  "texturecraft": {
+   "пакеты": [
+    "texturecraft-ui-egui"
+   ],
+   "группы": [
+    [
+     "import_resources::a_drop_of_two_projects_and_an_image_opens_both_in_order_and_queues_the_image_in_the_last",
+     "import_resources::dropped_images_belong_to_the_project_open_at_their_position_in_the_drop",
+     "import_resources::dropped_images_wait_for_a_usage_and_merge_into_the_open_dialog",
+     "import_resources::typing_edits_the_same_prefix_after_a_drop_clears_the_filter"
+    ],
+    [
+     "frame_gizmo::tests::alt_mid_drag_ends_a_frame_drag",
+     "auto_rebake::the_rows_icon_turns_auto_rebake_on_for_its_map_and_off_again",
+     "layers_panel::alt_click_on_the_eye_solos_and_a_plain_click_still_hides",
+     "output_templates::hovering_a_channel_swatch_shows_the_file_its_output_writes"
+    ]
+   ]
+  }
  }
 }

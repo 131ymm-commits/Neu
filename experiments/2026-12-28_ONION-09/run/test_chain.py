@@ -66,4 +66,15 @@ for again in ("1", "2", *(["tests", "judge", "cause"] if "tests" in sys.argv els
     if again == "1": assert it["код"] and it["ошибок"] == it["в библиотеке"] == 1 and "cannot find function `f`" in (T / "next/errors1.txt").read_text(), got
     elif again == "2": assert it["код"] == got["проверки"]["код"] == 0 and it["ревизий craft-libs в сборке"] == 1 and got["цена"]["зависимости"]["добавлено"] == 2, got
     else: assert (got["сравнение"]["проверок, проходящих на своей"], got["сравнение"]["из них проходят на общей"]) == (1, 1) and got["судья"] == seen, got
+# Поиск виновной перемены: шесть перемен после своей ревизии, третья не собирается, пятая ломает проверку. И та же проверка на переводе самого издателя.
+if "tests" in sys.argv:
+    sh(LIB, "git", "checkout", "-q", "-b", "line", r1); src = "pub fn f() -> u32 { 1 }\n"; line = [commit(LIB, {"crates/a/src/lib.rs": text}) for text in (src + "// 1\n", src + "// 2\n", src.replace("f()", "g()"), src + "// 4\n", src.replace("1 }", "3 }"), src.replace("1 }", "3 }") + "// 6\n")]
+    tip = commit(APP, {"app/src/main.rs": (APP / "app/src/main.rs").read_text().replace("craft_a::f(), 1", "craft_a::f() + 0, 1")}); (T / "run/patches/toy.patch").unlink(); (T / "run/layers.json").write_text(json.dumps({"свежая": line[-1], "клоны": {"toy": {"снимок": snap, "ревизии": [r1[:12]]}}}))
+    (T / "run/causes.json").write_text(json.dumps({"проверки": {"toy": {"one": ["вид", None]}}, "конец у издателя": {"toy": tip}, "искать": {"toy": {"пакеты": ["app"], "группы": [["one", "bad"]]}}}))
+    for mode in ("when", "theirs"):
+        p = subprocess.run([sys.executable, "-B", str(T / "run/layer.py"), "toy", str(T / f"work-{mode}"), str(T / "next")], env=dict(env, MODE=mode), capture_output=True, text=True); assert p.returncode == 0, p.stderr[-1500:]
+        got = json.loads((T / "next" / f"{mode}.json").read_text())
+        if mode == "theirs": assert got["у издателя"] == {"конец": tip[:12], "ревизии библиотеки": [r1[:12]], "проверки": {"app::bin/app one": True}}, got; continue
+        it = got["промежутки"]; assert list(it) == ["one"] and it["one"]["прошла"] == line[3][:12] and it["one"]["сломалась"] == line[4][:12] and it["one"]["перемен между ними"] == 1 and got["не повторилось на краях"] == ["bad"], got
+        assert [s["место"] for s in got["шаги"]] == [6, 0, 3, 2, 4, 5] and "не собралось" in got["шаги"][2], got["шаги"]
 print("цепочка верна:", " ".join(["move", *(sys.argv[2:] or ["matrix"]), "сосед и своя копия"]))

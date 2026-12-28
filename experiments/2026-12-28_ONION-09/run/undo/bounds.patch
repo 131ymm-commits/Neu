@@ -1,0 +1,13 @@
+diff --git a/crates/ui-contract/src/runtime/egui/access.rs b/crates/ui-contract/src/runtime/egui/access.rs
+index 0816e6c3..6f04689a 100644
+--- a/crates/ui-contract/src/runtime/egui/access.rs
++++ b/crates/ui-contract/src/runtime/egui/access.rs
+@@ -163,7 +163,7 @@ pub(crate) fn settle_output(ctx: &Context, output: &mut egui::FullOutput) {
+         clips
+     });
+     if let (Some(clips), Some(update)) = (clips, output.platform_output.accesskit_update.as_mut()) {
+-        clip_bounds(update, &clips);
++        if false { clip_bounds(update, &clips); }
+     }
+ }
+ 
