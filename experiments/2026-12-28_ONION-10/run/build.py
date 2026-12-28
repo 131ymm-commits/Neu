@@ -7,6 +7,7 @@
                                           +check — список и одна проверка компилятором, без сборки: все ошибки сразу и быстрее;
                                           +text — список и вес исходного текста (texts.py), без сборки;
                                           +common — в общем списке не самая новая версия пакета, а та, с которой собрано больше всего программ
+                                          +own    — программам из own.json — свои копии спорных пакетов (own.py)
 Рабочая папка /work, вывод /out, кеш /cache (в кеш — готовые файлы без таблицы имён)."""
 import json, os, shutil, subprocess, sys, time, tomllib
 from pathlib import Path
@@ -58,8 +59,10 @@ def cause(name, *moves):
     if answer["сборка"]["код"]: return 1
     answer["размер"] = bare(d / f"target/release/{app}", CACHE / "x/причина/chimera"); save("cause"); (CACHE / ".save").touch(); return 0
 
-def many(names, lto, only=False, check=False, common=False, text=False):
-    trees = T.Trees(WORK); home, answer["химера"] = T.chimera(trees, names, common); answer["дерево"] = trees.notes; save("many"); (OUT / "pieces.json").write_text(json.dumps(trees.pieces(home, "--workspace"), ensure_ascii=False, indent=0) + "\n")
+def many(names, lto, only=False, check=False, common=False, text=False, apart=False):
+    trees = T.Trees(WORK); home, answer["химера"] = T.chimera(trees, names, common); answer["дерево"] = trees.notes; save("many")
+    if apart: import own; answer["свои копии"] = own.lay(trees, home); save("many")
+    (OUT / "pieces.json").write_text(json.dumps(trees.pieces(home, "--workspace"), ensure_ascii=False, indent=0) + "\n")
     shutil.copy(home / "Cargo.lock", OUT / "chimera.lock")
     if text:
         import texts; packages = json.loads(T.run("cargo", "metadata", "--format-version", "1", "--quiet", "--filter-platform", "x86_64-unknown-linux-gnu", cwd=home, minutes=60)[1])["packages"]; (OUT / "texts.json").write_text(json.dumps(texts.count(packages, {k for k in json.loads((OUT / "pieces.json").read_text()) if k.strip()}, WORK / "texts.xz", texts.language(T.run)), ensure_ascii=False, indent=1) + "\n")
@@ -81,4 +84,4 @@ def many(names, lto, only=False, check=False, common=False, text=False):
 if __name__ == "__main__":
     for d in (WORK, OUT, CACHE): d.mkdir(parents=True, exist_ok=True)
     (WORK / "began").write_text(str(start))
-    what, *rest = sys.argv[1:]; sys.exit(one(rest[0]) if what == "one" else cause(*rest) if what == "cause" else bool(T.Trees(WORK).tree(rest[0])) - 1 if what == "tree" else many([n for n in rest if n[0] != "+"] or T.ORDER, "+lto" in rest, "+list" in rest, "+check" in rest, "+common" in rest, "+text" in rest))
+    what, *rest = sys.argv[1:]; sys.exit(one(rest[0]) if what == "one" else cause(*rest) if what == "cause" else bool(T.Trees(WORK).tree(rest[0])) - 1 if what == "tree" else many([n for n in rest if n[0] != "+"] or T.ORDER, "+lto" in rest, "+list" in rest, "+check" in rest, "+common" in rest, "+text" in rest, "+own" in rest))
