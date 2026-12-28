@@ -89,13 +89,16 @@ def together(folder, single):
                 except OSError: pass
     for _, t in talks: t.close()
     return {"всего, КБ": sum(v for k, v in total.items() if k.endswith(": Pss")), "виды": dict(sorted(total.items())), "по программам": each, "не ответили": quiet}
+def timed(*cmd):
+    """Сколько миллисекунд идёт команда. Ждать надо без предела времени: с пределом Python сам спит 1, 2, 4, 8, 16 мс между проверками, и время округляется вверх до 1, 3, 7, 15, 31 мс."""
+    began = time.perf_counter(); code = subprocess.Popen([str(c) for c in cmd], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).wait(); return (time.perf_counter() - began) * 1000, code
 def quick(folder):
     """Время ответа на вопрос о версии: медиана двадцати, вперемежку раздельная и химера, миллисекунды."""
     spot = WORK / "spot"; shutil.rmtree(spot, ignore_errors=True); [(spot / d).mkdir(parents=True) for d in "ox"]; shutil.copy2(CACHE / "x" / folder / "chimera", spot / "x/chimera"); found = {}
     for a in apps:
         shutil.copy2(CACHE / "x" / folder / a, spot / "o" / a); os.link(spot / "x/chimera", spot / "x" / a); took = {"o": [], "x": []}
         for i in range(21):
-            for d in "ox": began = time.perf_counter(); subprocess.run([spot / d / a, "--version"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60); took[d].append((time.perf_counter() - began) * 1000)
+            for d in "ox": took[d].append(timed(spot / d / a, "--version")[0])
         found[a] = [round(statistics.median(took[d][1:]), 2) for d in "ox"]
     return found
 
