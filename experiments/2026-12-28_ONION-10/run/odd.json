@@ -1,0 +1,38 @@
+{
+ "deckcraft": [
+  "команды 1: run_command {\"command\": \"file.saveBytes\"}",
+  "доклад: папка/back.deckcraft",
+  "доклад: папка/q3.deckcraft",
+  "доклад: папка/q3.pdf",
+  "доклад: папка/q3.pptx"
+ ],
+ "designcraft": [
+  "команды 12: execute {\"command\": \"ink.separations\"}"
+ ],
+ "effectcraft": "все",
+ "photocraft": [
+  "снимок: папка/drawing.pcraft"
+ ],
+ "soundcraft": [
+  "инструменты: список инструментов"
+ ],
+ "texturecraft": [
+  "материал: команда 4"
+ ],
+ "vectorcraft": [
+  "команды 11: command_run {\"id\": \"type.retype\"}",
+  "команды 15: command_run {\"id\": \"text.fontList\"}",
+  "команды 21: command_run {\"id\": \"prefs.set\"}",
+  "команды 29: command_run {\"id\": \"addon.cleanup.replaceFonts\"}",
+  "команды 31: command_run {\"id\": \"addon.type.fontSheet\"}",
+  "рисунок: команда 1",
+  "рисунок: команда 2",
+  "рисунок: команда 3",
+  "рисунок: команда 4",
+  "рисунок: команда 5",
+  "рисунок: команда 6",
+  "рисунок: команда 7",
+  "рисунок: команда 8",
+  "рисунок: папка/in.ai"
+ ]
+}

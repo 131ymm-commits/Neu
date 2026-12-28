@@ -11,7 +11,9 @@ HERE = Path(__file__).resolve().parent; PAST = HERE.parents[1] / "2026-12-28_ONI
 WORK, OUT, CACHE, ALSO = (Path(os.environ.get(k, v)) for k, v in (("WORK", "/work"), ("OUT", "/out"), ("CACHE", "/cache"), ("ALSO", "/also")))
 ASK, SPOT = Path(os.environ.get("ASK", HERE / "ask")), Path(os.environ.get("SPOT", "/tmp/spot"))
 CLOCK = Path(os.environ.get("CLOCK", "/tmp/clock.so"))                       # настенные часы стоят на одной минуте (clock.c)
-MASKS = [(re.compile(p), s) for p, s in ((r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", "UUID"), (r"\.tmp[A-Za-z0-9]{6}", ".tmp"), (r"(?<=1798459200000-)\d+|\d+(?=-18f5691d1f088000)", "ПРОЦЕСС"))]          # последнее: soundcraft и filmcraft кладут в имена папок номер процесса рядом со временем, а время стоит
+MASKS = [(re.compile(p), s) for p, s in ((r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", "UUID"), (r"\.tmp[A-Za-z0-9]{6}", ".tmp"), (r"(?<=1798459200000-)\d+|\d+(?=-18f5691d1f088000)", "ПРОЦЕСС"),
+    (r"/work/(?:clones/[\w-]+|chimera)/target/release/build/([\w-]+)/[0-9a-f]{16}", r"/СБОРКА/\1"), (r"(?<=CPU path tracer, )\d+\.\d+ s", "ВРЕМЯ"))]
+# «ПРОЦЕСС»: soundcraft и filmcraft кладут в имена папок номер процесса рядом со временем, а время стоит. Две последние добавлены после первого круга (DEVIATIONS.md, п. 14): путь к папке, где программу собирали, и время рисования у texturecraft
 def plain(text):
     for p, s in MASKS: text = p.sub(s, text)
     return text
@@ -89,7 +91,7 @@ def verdict(own, new):
     good = [q for q in own[0] if own[0][q] == own[1].get(q) != "молчит"]; alike = [q for q in good if new[0].get(q) == own[0][q] == new[1].get(q)]; wrong = [q for q in good if own[0][q] not in (new[0].get(q), new[1].get(q))]
     order = [q for q in wrong if same(own[0][q], new[0].get(q, ""))]; packed = [q for q in wrong if q not in order and U.kin(own[0][q], new[0].get(q, ""))]
     return {"вопросов": len(own[0]), "годных": len(good), "ответила так же": len(alike), "разошлись": len(wrong), "то так, то эдак": len(good) - len(alike) - len(wrong), "разошлись только порядком ключей": len(order), "разошлись только сжатием": len(packed), "разошлись по смыслу": [q for q in wrong if q not in order + packed],
-            "где разошлись": {q: place(own[0][q], new[0].get(q, "нет ответа")) for q in wrong[:60]}, "негодные": [q for q in own[0] if q not in good][:60]}
+            "где разошлись": {q: place(own[0][q], new[0].get(q, "нет ответа")) for q in wrong[:60]}, "негодные": [q for q in own[0] if q not in good][:60], "какие то так, то эдак": [q for q in good if q not in alike and q not in wrong][:60]}
 
 def main(name, kinds):
     """Порядок прогонов: Р, все виды, снова Р, снова все виды. Для порчи второй прогон нужен, только если первый что-то заметил."""

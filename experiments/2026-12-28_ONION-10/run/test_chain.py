@@ -121,12 +121,15 @@ for n, same, wrong, order, broke in (("aa", 6, 10, 10, 1), ("bb", 6, 4, 4, 0), (
     if n == "aa": assert {"все: both {}", "запись: папка/a.json"} < set(q["где разошлись"]) and a["вопросы"]["молчит"] == ["все: hang {}"] and "1798459200000000000" in json.loads((P / "aa/out/said.json").read_text())["все: clock {}"] and all("true" in json.loads((P / "aa/out/said.json").read_text())[k] for k in ("все: clock {}", "все: подготовка 1", "все: mark {}")), q       # часы стоят, а ждать программа умеет; подготовка повторена и после перезапуска
 # Повторы: три раза у каждой из трёх; ответ с номером процесса непостоянен у самой Р, остальное всегда иначе у обеих и только порядком ключей
 (P / "odd.json").write_text(json.dumps({n: [*said[n][1]["вопросы"]["где разошлись"], *(["все: now {}"] if n == "aa" else [])] for n in ("aa", "bb")}, ensure_ascii=False))
-def again(n):
-    d = P / n; e = dict(env, WORK=str(d / "work"), OUT=str(d / "out"), CACHE=str(P / "many/cache"), ALSO=str(d / "cache"), ASK=str(P / "ask"), SPOT=str(P / f"room-{n}"), CLOCK=str(P / f"clock-{n}.so"), ODD=str(P / "odd.json")); p = subprocess.run([sys.executable, "-B", str(HERE / "again.py"), n, "3"], env=e, capture_output=True, text=True)
+(P / "every.json").write_text(json.dumps({"bb": "все"}))
+def again(n, odd="odd.json"):
+    d = P / n; e = dict(env, WORK=str(d / "work"), OUT=str(d / "out"), CACHE=str(P / "many/cache"), ALSO=str(d / "cache"), ASK=str(P / "ask"), SPOT=str(P / f"room-{n}"), CLOCK=str(P / f"clock-{n}.so"), ODD=str(P / odd)); p = subprocess.run([sys.executable, "-B", str(HERE / "again.py"), n, "3"], env=e, capture_output=True, text=True)
     assert p.returncode == 0, (n, p.stdout[-800:], p.stderr[-2500:]); return json.loads((d / "out/again.json").read_text())
 with ThreadPoolExecutor(2) as pool:
     for n, r in zip(("aa", "bb"), pool.map(again, ("aa", "bb"))):
         wrong = list(said[n][1]["вопросы"]["где разошлись"]); assert r["раз"] == 3 and r["у самой Р непостоянны"] == (["все: now {}"] if n == "aa" else []) and r["только порядок ключей"] == wrong and all(set(v) - {"все: now {}"} == set(wrong) for v in r["всегда иначе, чем у Р"].values()) and set(r["всегда иначе, чем у Р"]) == {"О", "обычная"} and all(sum(c for c, _ in t[k]) == 3 for t in r["вопросы"].values() for k in t), r
+spoil = [(P / f"aa/out/odd/{k}/запись_папка_a.json").read_text() for k in ("Р", "О", "обычная")]; assert spoil[0] != spoil[1] == spoil[2] and spoil[0] == json.loads((P / "aa/out/again.json").read_text())["вопросы"]["запись: папка/a.json"]["Р"][0][1] and not (P / "bb/out/odd").exists(), spoil          # спорный файл сохранён от каждой
+r = again("bb", "every.json"); assert set(r["вопросы"]) == set(said["bb"][1]["вопросы"]["где разошлись"]) and r["только порядок ключей"] and not r["у самой Р непостоянны"], r          # «все»: из полного списка в ответ попали ровно те, где ответили иначе
 # Порчи: в largest и top правка видна в ответах всегда; в quiet две правки из четырёх задевают только ветку для числа 77, которой никто не спрашивает, — их судья видеть не должен.
 # top лежит в другом пакете и портится раньше quiet: если бы её порча осталась в следующей химере, судья «заметил» бы и невидимую
 lib_file = next((P / "cargo/git/checkouts").glob(f"craft-libs-*/{r2[:7]}/crates/a/src/lib.rs")); both = lambda: [(lib_file.parents[2] / c / "src/lib.rs").read_text() for c in "ab"]; before = both(); step("many", "harm.py", "3", os.environ.get("SEED", "3"), "aa", "bb", "cc"); h = json.loads((P / "many/out/harm.json").read_text()); order = [x["функция"] for x in h["порчи"]]
