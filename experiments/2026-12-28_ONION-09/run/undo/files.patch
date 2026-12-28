@@ -1,0 +1,13 @@
+diff --git a/crates/ui-shell/src/shell/app_shell.rs b/crates/ui-shell/src/shell/app_shell.rs
+index c62b8f25..99f722f7 100644
+--- a/crates/ui-shell/src/shell/app_shell.rs
++++ b/crates/ui-shell/src/shell/app_shell.rs
+@@ -1019,7 +1019,7 @@ impl<'a, S> AppShell<'a, S> {
+ 
+         let mut root = if embedded { ShellRegion::embedded() } else { ShellRegion::window() }.id_salt(window.as_str()).label(words.window.clone());
+         // The window's own shell takes the files nothing in the window took; an embedded one leaves them to its window's.
+-        if !embedded {
++        if false && !embedded {
+             root = root.takes_window_files();
+         }
+         let over_desktop = !embedded && WindowHost::of(ui.ctx()).over_desktop();

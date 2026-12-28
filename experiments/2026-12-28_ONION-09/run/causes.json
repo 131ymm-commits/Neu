@@ -3,7 +3,11 @@
   "фон": "библиотека делает это теперь в фоне, а проверка ждёт ответа в первом же кадре",
   "другое событие": "библиотека сообщает о том же действии иначе, и программа его не узнаёт",
   "слой умнее": "библиотека стала знать больше или быть строже, а проверка сверяла её со старым ответом слово в слово",
-  "клавиатура": "библиотека иначе распоряжается клавиатурой: Enter на галочке жмёт главную кнопку окна, а открывшаяся панель сама забирает ввод"
+  "клавиатура": "библиотека иначе распоряжается клавиатурой: Enter на галочке жмёт главную кнопку окна, а открывшаяся панель сама забирает ввод",
+  "файлы": "окно библиотеки само забирает брошенные в него файлы, и до программы они не доходят",
+  "ошибка слоя": "ошибка в самой библиотеке; издатель исправил её на следующий день",
+  "имя части": "под прежним именем в библиотеке теперь другая часть окна",
+  "двойник": "одна и та же подпись есть теперь у двух частей окна, а проверка ждёт одну"
  },
  "проверки": {
   "gridcraft": {
@@ -138,11 +142,11 @@
     "bounds"
    ],
    "control::tests::a_request_over_the_socket_is_answered_in_the_frame": [
-    null,
+    "двойник",
     null
    ],
    "control::tests::control_methods_reach_their_app_calls": [
-    null,
+    "двойник",
     null
    ],
    "panels::thumbs::tests::find_reveals_the_active_thumbnail_and_wraps_without_moving_field_focus": [
@@ -162,7 +166,7 @@
     null
    ],
    "tests::opening_a_file_with_missing_fonts_shows_a_toast_once": [
-    null,
+    "двойник",
     null
    ],
    "launch_profile::tests::launcher_and_plain_version_queries_are_recognized": [
@@ -176,30 +180,42 @@
     "agents"
    ],
    "color_ui::lumetri_presets_in_the_effects_panel": [
-    null,
-    null
+    "другое событие",
+    "click"
    ],
    "media_search_ui::search_unused_sources_and_open_a_hit_without_editing_the_document": [
-    null,
-    null
+    "другое событие",
+    "click"
    ],
    "mixer_ui::clip_mixer_strips_follow_the_playhead": [
-    null,
+    "имя части",
     null
    ],
    "mixer_ui::track_mixer_controls_by_id_and_by_drag": [
-    null,
+    "имя части",
     null
    ],
    "panels_ui::opening_presets_folder_scans_the_library": [
-    null,
-    null
+    "другое событие",
+    "click"
    ],
    "timeline_tabs_ui::a_reopened_project_shows_its_tabs_as_they_were_left": [
+    "ошибка слоя",
+    "tabs"
+   ],
+   "transform_handles_ui::transform_effect_handles_and_double_click_selection": [
+    "другое событие",
+    null
+   ],
+   "transform_handles_ui::corner_pin_handles_move_its_corners": [
     null,
     null
    ],
-   "transform_handles_ui::transform_effect_handles_and_double_click_selection": [
+   "project_panel_ui::a_bin_opened_in_a_window_leaves_key_focus_where_it_was": [
+    null,
+    null
+   ],
+   "audio51_ui::clip_mixer_mode_records_clip_keyframes": [
     null,
     null
    ]
@@ -218,23 +234,23 @@
     null
    ],
    "import_resources::a_drop_of_two_projects_and_an_image_opens_both_in_order_and_queues_the_image_in_the_last": [
-    null,
-    null
+    "файлы",
+    "files"
    ],
    "import_resources::dropped_images_belong_to_the_project_open_at_their_position_in_the_drop": [
-    null,
-    null
+    "файлы",
+    "files"
    ],
    "import_resources::dropped_images_wait_for_a_usage_and_merge_into_the_open_dialog": [
-    null,
-    null
+    "файлы",
+    "files"
    ],
    "import_resources::typing_edits_the_same_prefix_after_a_drop_clears_the_filter": [
-    null,
-    null
+    "файлы",
+    "files"
    ],
    "layers_panel::alt_click_on_the_eye_solos_and_a_plain_click_still_hides": [
-    null,
+    "двойник",
     null
    ],
    "output_templates::hovering_a_channel_swatch_shows_the_file_its_output_writes": [
@@ -252,20 +268,20 @@
     "agents"
    ],
    "shell::modality::tests::a_drop_received_behind_a_prompt_stays_refused_when_its_files_arrive_later": [
-    null,
-    null
+    "файлы",
+    "files"
    ],
    "shell::modality::tests::a_file_dropped_behind_a_prompt_does_not_reach_the_package": [
-    null,
-    null
+    "файлы",
+    "files"
    ],
    "graph_properties::opening_package_bytes_preserves_focused_graph_text": [
-    null,
-    null
+    "файлы",
+    "files"
    ],
    "preferences_window::apply_refuses_competing_gestures_until_the_independent_edit_uses_a_different_button": [
-    null,
-    null
+    "ошибка слоя",
+    "footer"
    ]
   }
  },
@@ -277,7 +293,10 @@
   "floating": "открывшаяся плавающая панель не забирает ввод себе",
   "java": "разбор файлов Java — как в старой ревизии",
   "thread": "команда LC_THREAD снова без имени",
-  "bounds": "границы кнопки или строки, которую срезала прокрутка, снова полные, а не только видимая часть"
+  "bounds": "границы кнопки или строки, которую срезала прокрутка, снова полные, а не только видимая часть",
+  "files": "окно библиотеки не забирает брошенные файлы",
+  "footer": "починка библиотеки от 27.12: кнопки окна не пропадают рядом с сообщением",
+  "tabs": "починка библиотеки от 27.12: ряду вкладок достаётся вся строка"
  },
  "конец у издателя": {
   "effectcraft": "b2af70654a77dcfcf7dec2526006582ea5bb81d5",
@@ -310,5 +329,12 @@
    "plugin_drag::a_plugin_dropped_on_a_midi_track_is_refused_not_announced_as_inserted": "floating",
    "plugin_manager::a_narrow_window_still_reaches_the_last_columns": "floating"
   }
+ },
+ "из другой половины": {
+  "filmcraft": [
+   "transform_handles_ui::corner_pin_handles_move_its_corners",
+   "project_panel_ui::a_bin_opened_in_a_window_leaves_key_focus_where_it_was",
+   "audio51_ui::clip_mixer_mode_records_clip_keyframes"
+  ]
  }
 }

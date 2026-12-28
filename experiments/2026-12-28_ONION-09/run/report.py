@@ -38,7 +38,7 @@ final = {c: after(c) for c in touched}; ready = all(v[0] is not None and v[2] is
 broke2 = {c: final[c][2] if c in final else T[c]["проверки"]["сломалось"] for c in run} if ready else {}; built2 = [c for c in moved if c not in final or final[c][0]]
 sure, plain, unknown = [], [], []
 for c in run:
-    asked = get(OUT / f"onion09_cause_{slug(c)}/cause.json", {}).get("причины", {}); before = asked.get("как есть", {}); before = before if isinstance(before, dict) else {}
+    asked = {k: v for part in ("cause", "cause2") for k, v in get(OUT / f"onion09_{part}_{slug(c)}/cause.json", {}).get("причины", {}).items() if isinstance(v, dict)}; before = asked.get("как есть", {})      # cause2 — возвраты из DEVIATIONS.md, п. 8
     for test in T[c]["проверки"]["какие"]:
         kind, undo = causes["проверки"].get(c, {}).get(test.split(" ", 1)[1], [None, None]); back = asked.get(undo, {}) if undo else {}; back = back if isinstance(back, dict) else {}
         (sure if undo and before.get(test) is False and back.get(test) is True else plain if kind else unknown).append((c, test, kind))
