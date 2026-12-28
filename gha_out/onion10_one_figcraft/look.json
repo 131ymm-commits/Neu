@@ -1,0 +1,36 @@
+{
+ "--version": [
+  0,
+  "figcraft-cli 0.21.0"
+ ],
+ "подкоманды": [
+  "commands",
+  "connect",
+  "convert",
+  "diff",
+  "export",
+  "info",
+  "mcp",
+  "perf",
+  "plugin",
+  "render",
+  "run"
+ ],
+ "разговор": {
+  "слова": [
+   "mcp",
+   "--headless",
+   "--automation-read-root",
+   "{r}",
+   "--automation-write-root",
+   "{r}"
+  ],
+  "ответила": true,
+  "о себе": {
+   "name": "figcraft",
+   "title": "FigCraft",
+   "version": "0.21.0"
+  }
+ },
+ "инструментов": 27
+}

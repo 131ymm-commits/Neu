@@ -1,0 +1,351 @@
+##### figcraft-cli 
+FigCraft without a window
+
+Files: .figcraft (native), .penpot (Penpot 2.x), .json (FigCraft or REST API file JSON), .fig (best effort; `info` lists what wasn't imported), .sketch (Sketch 48 or newer, best effort), .xd (Adobe XD, best effort), .svg, .png/.jpg/.webp/.gif/.bmp (open as an image layer), camera raw files such as .rw2, .cr2, .cr3, .nef, .arw, .raf, .orf and .dng (developed as shot into an image layer).
+
+Usage: figcraft-cli [OPTIONS] <COMMAND>
+
+Commands:
+  info      Pages, node counts, top-level frames, style/variable/image counts
+  diff      Compare what two files hold, counted by kind (exit 1 when a count differs)
+  export    Export frames, a layer or the whole file
+  convert   Convert by extension (.figcraft, .json, .svg, .png, .jpg, .webp, .pdf, .fig, .jam (boards only), .penpot)
+  render    Render the whole page with its background as png, jpg or webp
+  run       Run a script of commands in a headless session, one JSON result line per step
+  commands  List command ids and labels by prefix, or show commands with their label, shortcut, undoable flag (*) and parameters
+  mcp       Serve MCP on stdio: the open app, headless, or attached to a running app
+  plugin    Publish plugins to a server's plugin directory
+  connect   Publish a code repository's component mappings (code connect) to a design file
+  perf      Measure the hot paths on synthetic documents and print Markdown tables
+  help      Print this message or the help of the given subcommand(s)
+
+Options:
+      --no-system-fonts
+          Lay text out with the fonts built into FigCraft only, for renders that match on every machine (FIGCRAFT_NO_SYSTEM_FONTS=1 does the same). Otherwise installed fonts are indexed the first time text is laid out, as in the app
+          
+          [env: FIGCRAFT_NO_SYSTEM_FONTS=]
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+Exit status:
+  0  success
+  1  a command failed
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+See docs/cli.md and docs/mcp.md.
+
+##### figcraft-cli info
+Pages, node counts, top-level frames, style/variable/image counts
+
+Usage: figcraft-cli info [OPTIONS] <FILE>
+
+Arguments:
+  <FILE>  The document to read
+
+Options:
+      --json                         Print JSON
+      --no-system-fonts              Lay text out with the fonts built into FigCraft only, for renders that match on every machine (FIGCRAFT_NO_SYSTEM_FONTS=1 does the same). Otherwise installed fonts are indexed the first time text is laid out, as in the app [env: FIGCRAFT_NO_SYSTEM_FONTS=]
+      --automation-read-root <DIR>   Confine file access: a folder that may be read (repeatable; it must exist)
+      --automation-write-root <DIR>  Confine file access: a folder that may be read and written (repeatable; it must exist)
+  -h, --help                         Print help
+  -V, --version                      Print version
+
+##### figcraft-cli diff
+Compare what two files hold, counted by kind (exit 1 when a count differs)
+
+Counts layers by type, fills, strokes, effects, prototype interactions and flows, variable bindings, style links, styles by kind, variables, collections, modes, images and comments, and prints the counts that differ. Use it on a file and its round trip to see what a save kept.
+
+Usage: figcraft-cli diff [OPTIONS] <A> <B>
+
+Arguments:
+  <A>
+          The first document
+
+  <B>
+          The second document
+
+Options:
+      --json
+          Print JSON: both files' counts and the ones that differ
+
+      --no-system-fonts
+          Lay text out with the fonts built into FigCraft only, for renders that match on every machine (FIGCRAFT_NO_SYSTEM_FONTS=1 does the same). Otherwise installed fonts are indexed the first time text is laid out, as in the app
+          
+          [env: FIGCRAFT_NO_SYSTEM_FONTS=]
+
+      --automation-read-root <DIR>
+          Confine file access: a folder that may be read (repeatable; it must exist)
+
+      --automation-write-root <DIR>
+          Confine file access: a folder that may be read and written (repeatable; it must exist)
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+##### figcraft-cli export
+Export frames, a layer or the whole file
+
+<OUT> is a folder: one file per top-level frame of the page. An <OUT> with an image extension, or --node, writes one file. `fig` (or an <OUT> ending in .fig) writes the whole file as .fig, experimental: other apps may not open every file. `jam` (or an <OUT> ending in .jam) writes a board as a FigJam whiteboard, experimental too; a design file is refused. `penpot` (or an <OUT> ending in .penpot) writes the whole file as a Penpot 2.x archive. `mp4` (or an <OUT> ending in .mp4) writes the page's Motion timeline, or --node's part of it, as an H.264 video at --scale, and `webm` (or an <OUT> ending in .webm) as a VP9 video. The format comes from --format, else <OUT>'s extension, else png.
+
+Usage: figcraft-cli export [OPTIONS] --out <OUT> <FILE>
+
+Arguments:
+  <FILE>
+          The document to read
+
+Options:
+      --no-system-fonts
+          Lay text out with the fonts built into FigCraft only, for renders that match on every machine (FIGCRAFT_NO_SYSTEM_FONTS=1 does the same). Otherwise installed fonts are indexed the first time text is laid out, as in the app
+          
+          [env: FIGCRAFT_NO_SYSTEM_FONTS=]
+
+  -o, --out <OUT>
+          The folder or file to write
+
+      --format <FORMAT>
+          png, jpg, svg, webp, pdf, xml (Android Vector Drawable), fig, jam, penpot, mp4 or webm (the Motion timeline)
+
+      --scale <N>
+          Raster scale, in (0, 64]: 2 or 2x
+          
+          [default: 1]
+
+      --page <NAME>
+          The page to export (default the first non-divider page)
+
+      --node <ID|NAME>
+          The layer to export, by id (12 or 0:12) or name
+
+      --bleed <LENGTH>
+          PDF: grow each page by this bleed, in points or a length like 3mm or 0.125in (up to 2in)
+          
+          [default: 0]
+
+      --crop-marks
+          PDF: draw crop marks outside the bleed
+
+      --bleed-marks
+          PDF: draw bleed marks outside the bleed
+
+      --cmyk
+          PDF: write CMYK colour
+
+      --output-intent
+          PDF: write CMYK colour with the profile of its conversion as the output intent (implies --cmyk)
+
+      --vd-compat <bestEffort|exact|ignore>
+          Android Vector Drawable: what the format can't draw is approximated (bestEffort), left out (exact) or dropped without notes (ignore)
+          
+          [default: bestEffort]
+
+      --strict
+          Write nothing and fail (exit 1, listing why) when the export would leave out or change content. For fig, jam, penpot, xml, mp4 and webm, the formats that report what they can't hold
+
+      --layout <flat|flutter|ios|android>
+          Write PNGs in the folders an app project reads, at the scales it wants: flat (one file per layer, the default), flutter (name.png, 2.0x/ and 3.0x/), ios (name.imageset/ with its Contents.json) or android (drawable-mdpi/ to drawable-xxxhdpi/). <OUT> is a folder
+
+      --automation-read-root <DIR>
+          Confine file access: a folder that may be read (repeatable; it must exist)
+
+      --automation-write-root <DIR>
+          Confine file access: a folder that may be read and written (repeatable; it must exist)
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+##### figcraft-cli convert
+Convert by extension (.figcraft, .json, .svg, .png, .jpg, .webp, .pdf, .fig, .jam (boards only), .penpot)
+
+Usage: figcraft-cli convert [OPTIONS] <IN> <OUT>
+
+Arguments:
+  <IN>   The document to read
+  <OUT>  The file to write; its extension picks the format
+
+Options:
+      --in-place                     Allow OUT to be the file IN, replacing it
+      --no-system-fonts              Lay text out with the fonts built into FigCraft only, for renders that match on every machine (FIGCRAFT_NO_SYSTEM_FONTS=1 does the same). Otherwise installed fonts are indexed the first time text is laid out, as in the app [env: FIGCRAFT_NO_SYSTEM_FONTS=]
+      --strict                       Write nothing and fail (exit 1, listing why) when OUT would leave out or change content. For .fig, .jam and .penpot, which report what they can't hold, and .figcraft, which holds everything. With --library, also when frames stay unlinked
+      --library <PATH>               Enable this .figcraft library and link the frames a REST JSON import made of its components' instances back into instances, before writing OUT (repeatable)
+      --automation-read-root <DIR>   Confine file access: a folder that may be read (repeatable; it must exist)
+      --automation-write-root <DIR>  Confine file access: a folder that may be read and written (repeatable; it must exist)
+  -h, --help                         Print help
+  -V, --version                      Print version
+
+##### figcraft-cli render
+Render the whole page with its background as png, jpg or webp
+
+Usage: figcraft-cli render [OPTIONS] --out <OUT.png> <FILE>
+
+Arguments:
+  <FILE>  The document to read
+
+Options:
+      --no-system-fonts              Lay text out with the fonts built into FigCraft only, for renders that match on every machine (FIGCRAFT_NO_SYSTEM_FONTS=1 does the same). Otherwise installed fonts are indexed the first time text is laid out, as in the app [env: FIGCRAFT_NO_SYSTEM_FONTS=]
+  -o, --out <OUT.png>                The image to write
+      --scale <N>                    Raster scale, in (0, 64]: 2 or 2x [default: 1]
+      --page <NAME>                  The page to render (default the first non-divider page)
+      --automation-read-root <DIR>   Confine file access: a folder that may be read (repeatable; it must exist)
+      --automation-write-root <DIR>  Confine file access: a folder that may be read and written (repeatable; it must exist)
+  -h, --help                         Print help
+  -V, --version                      Print version
+
+##### figcraft-cli run
+Run a script of commands in a headless session, one JSON result line per step
+
+The script is a JSON array (or JSON lines) of {"command": id, "params": {...}}, run as one all-or-nothing undo step.
+
+Usage: figcraft-cli run [OPTIONS] <SCRIPT.json|SCRIPT.jsonl>
+
+Arguments:
+  <SCRIPT.json|SCRIPT.jsonl>
+          The script to run
+
+Options:
+      --in <FILE>
+          Open this file first instead of a new document
+
+      --no-system-fonts
+          Lay text out with the fonts built into FigCraft only, for renders that match on every machine (FIGCRAFT_NO_SYSTEM_FONTS=1 does the same). Otherwise installed fonts are indexed the first time text is laid out, as in the app
+          
+          [env: FIGCRAFT_NO_SYSTEM_FONTS=]
+
+      --out <FILE>
+          Save the result here, by extension
+
+      --in-place
+          Allow --out to be the --in file, replacing it
+
+      --strict
+          Write nothing and fail (exit 1, listing why) when --out would leave out or change content. For .fig, .jam and .penpot, which report what they can't hold, and .figcraft, which holds everything
+
+      --automation-read-root <DIR>
+          Confine file access: a folder that may be read (repeatable; it must exist)
+
+      --automation-write-root <DIR>
+          Confine file access: a folder that may be read and written (repeatable; it must exist)
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+Using an earlier step's result:
+  Name a step with "as"; in a later step, {"$ref": "name"} is the id that step returned.
+
+[
+  {"command": "node.create", "as": "card",
+   "params": {"type": "frame", "width": 200, "height": 100}},
+  {"command": "node.create",
+   "params": {"type": "rectangle", "parent": {"$ref": "card"}, "width": 40, "height": 40}}
+]
+
+##### figcraft-cli commands
+List command ids and labels by prefix, or show commands with their label, shortcut, undoable flag (*) and parameters
+
+Usage: figcraft-cli commands [OPTIONS] [ID]...
+
+Arguments:
+  [ID]...  Show these commands with their parameters (exit 1 for an unknown id)
+
+Options:
+      --all              Every command with its parameters
+      --no-system-fonts  Lay text out with the fonts built into FigCraft only, for renders that match on every machine (FIGCRAFT_NO_SYSTEM_FONTS=1 does the same). Otherwise installed fonts are indexed the first time text is laid out, as in the app [env: FIGCRAFT_NO_SYSTEM_FONTS=]
+      --json             Print JSON: every command with its parameters, or the IDs given
+      --filter <TEXT>    Only the commands whose id or label contains this text (else whose parameters do); a few matches show their parameters. With --all or --json, the parameters always count
+  -h, --help             Print help
+  -V, --version          Print version
+
+##### figcraft-cli mcp
+Serve MCP on stdio: the open app, headless, or attached to a running app
+
+Both automation roots are required, except with --attach. While agents may use FigCraft (Preferences › AI agents, or the ArtCraft Launcher's switch with the suite's AI-MCP flag), each call goes to the open FigCraft window (while it is closed, --when-closed or the app's When FigCraft is closed setting starts it, serves a session without a window, or fails), which runs it only while its agent folders lie inside the roots and otherwise refuses it with an error (no fallback to a session without a window); while agents may not use FigCraft, calls go to a session without a window confined to the roots. A server started with --attach is confined by the app it attaches to: start that app with `figcraft --control PORT` and the same roots.
+
+Usage: figcraft-cli mcp [OPTIONS]
+
+Options:
+      --attach <PORT>
+          Deprecated, goes in a future release: `mcp` with the automation roots finds the open window while agents may use FigCraft. Attaches to the app started with `figcraft --control PORT`; a bare port means 127.0.0.1:PORT. Refuses the automation roots
+
+      --no-system-fonts
+          Lay text out with the fonts built into FigCraft only, for renders that match on every machine (FIGCRAFT_NO_SYSTEM_FONTS=1 does the same). Otherwise installed fonts are indexed the first time text is laid out, as in the app
+          
+          [env: FIGCRAFT_NO_SYSTEM_FONTS=]
+
+      --headless
+          Never use the open app: a session without a window, confined to the automation roots
+
+      --when-closed <launch|headless|error>
+          While agents may use FigCraft but it is closed: start it, serve a headless session, or fail (default: the app's When FigCraft is closed setting)
+
+      --timeout <SECONDS>
+          How long the attached app may take over each request, in seconds (1–600; default 60)
+
+      --automation-allow-server <URL>
+          Allow a confined headless MCP session to join links on this server and publish to it (repeatable)
+
+      --automation-read-root <DIR>
+          Confine file access: a folder that may be read (repeatable; it must exist)
+
+      --automation-write-root <DIR>
+          Confine file access: a folder that may be read and written (repeatable; it must exist)
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+##### figcraft-cli plugin
+Publish plugins to a server's plugin directory
+
+Usage: figcraft-cli plugin [OPTIONS] <COMMAND>
+
+Commands:
+  publish  Send a plugin folder to a figcraft-server's plugin directory as a new version
+  help     Print this message or the help of the given subcommand(s)
+
+Options:
+      --no-system-fonts  Lay text out with the fonts built into FigCraft only, for renders that match on every machine (FIGCRAFT_NO_SYSTEM_FONTS=1 does the same). Otherwise installed fonts are indexed the first time text is laid out, as in the app [env: FIGCRAFT_NO_SYSTEM_FONTS=]
+  -h, --help             Print help
+  -V, --version          Print version
+
+##### figcraft-cli connect
+Publish a code repository's component mappings (code connect) to a design file
+
+Usage: figcraft-cli connect [OPTIONS] <COMMAND>
+
+Commands:
+  publish  Link a design file's components to their code as a figcraft.connect.json says, and save it
+  help     Print this message or the help of the given subcommand(s)
+
+Options:
+      --no-system-fonts  Lay text out with the fonts built into FigCraft only, for renders that match on every machine (FIGCRAFT_NO_SYSTEM_FONTS=1 does the same). Otherwise installed fonts are indexed the first time text is laid out, as in the app [env: FIGCRAFT_NO_SYSTEM_FONTS=]
+  -h, --help             Print help
+  -V, --version          Print version
+
+##### figcraft-cli perf
+Measure the hot paths on synthetic documents and print Markdown tables
+
+Usage: figcraft-cli perf [OPTIONS]
+
+Options:
+      --layers <N[,N...]>     Document sizes in layers, each clamped to 10..=2,000,000 [default: 1000,10000]
+      --no-system-fonts       Lay text out with the fonts built into FigCraft only, for renders that match on every machine (FIGCRAFT_NO_SYSTEM_FONTS=1 does the same). Otherwise installed fonts are indexed the first time text is laid out, as in the app [env: FIGCRAFT_NO_SYSTEM_FONTS=]
+      --instances <N[,N...]>  Component instance counts, capped to 100,000; 0 skips the components table [default: 2000]
+  -h, --help                  Print help
+  -V, --version               Print version
+

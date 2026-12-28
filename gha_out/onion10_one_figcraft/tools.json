@@ -1,0 +1,1892 @@
+[
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "List commands"
+},
+"description": "List FigCraft commands: id, label, menu path, shortcut, whether it is undoable, and a parameter description. Every menu item, panel action and shortcut is a command; run one with run_command (or several as one undo step with batch). Most commands act on `ids` when given, else on the selection. Use `filter` to narrow (e.g. \"align\", \"layout\", \"variable\", \"style\", \"component\", \"proto\"). `brief: true` leaves the parameter docs out (a fraction of the size) and matches `filter` against the id, label and menu path only; read one command's parameters from the figcraft://command/{id} resource or by filtering on its id.",
+"inputSchema": {
+"properties": {
+"brief": {
+"description": "One line per command without parameter docs",
+"type": "boolean"
+},
+"filter": {
+"description": "Case-insensitive substring matched against id, label, menu path and (unless brief) parameter docs",
+"type": "string"
+}
+},
+"type": "object"
+},
+"name": "list_commands",
+"title": "List commands"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Run command"
+},
+"description": "Execute one FigCraft command by id with JSON params (ids and params from list_commands). Mutating commands are one undo step each; a failing command leaves the document unchanged. Examples: {\"command\":\"align.left\",\"params\":{\"ids\":[3,4]}}, {\"command\":\"layout.add\",\"params\":{\"ids\":[2],\"direction\":\"vertical\"}}, {\"command\":\"style.create\",\"params\":{\"type\":\"paint\",\"name\":\"Brand/Primary\",\"from\":5}}. Returns the command's result (creation commands return {\"id\"}). Programmatic calls never open dialogs.",
+"inputSchema": {
+"properties": {
+"command": {
+"description": "Command id, e.g. node.create, align.left, component.create, file.export",
+"type": "string"
+},
+"document": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "The open file to act on: its `id` (from run_command doc.list, or the `document` open_file and inspect_document return), its link as the user copies it from a tab (figcraft://file/{id}) or its path. Default: the file in front. Reads and edits keep the front tab; explicit file/tab switches and proto.present/proto.preview show the requested file. With an attached app, a screenshot of the window needs the file in front"
+},
+"params": {
+"description": "Command parameters (see list_commands)",
+"type": "object"
+}
+},
+"required": [
+"command"
+],
+"type": "object"
+},
+"name": "run_command",
+"title": "Run command"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Run commands as one step"
+},
+"description": "Run several commands in order as ONE undo step (engine `command.batch`). By default (onError: \"abort\"), if any command fails, everything is rolled back and the error names the failing step; success returns an array of the results in order. With onError: \"continue\", a failed step is rolled back on its own, the later steps still run, the call is not an error, and the array instead holds one {step, command, ok, result} or {step, command, ok, error} object per step; a reference to a failed step fails that step too. A later step can use what an earlier step returned: name a step with \"as\": \"card\", then anywhere in a later step's params {\"$ref\": \"card\"} stands for the `id` in its result ({\"$step\": n} does the same by zero-based position). Add \"field\" for another part of the result: a key or a slash path, e.g. {\"$ref\": \"copy\", \"field\": \"ids/0\"} for the first id edit.duplicate returned (with \"map\": true it also returns `map`, each original id → its copy, so \"field\": \"map/3\" is the copy of layer 3). Any object with a `$ref` or `$step` key is a reference. Example: [{\"command\":\"node.create\",\"as\":\"card\",\"params\":{\"type\":\"frame\"}}, {\"command\":\"node.create\",\"params\":{\"type\":\"text\",\"text\":\"Hi\",\"parent\":{\"$ref\":\"card\"}}}] builds a frame and a text inside it in one call.",
+"inputSchema": {
+"properties": {
+"commands": {
+"description": "Steps to run",
+"items": {
+"properties": {
+"as": {
+"description": "Name for this step, unique in the batch; later steps use its result with {\"$ref\": name}",
+"type": "string"
+},
+"command": {
+"description": "Command id",
+"type": "string"
+},
+"params": {
+"type": "object"
+}
+},
+"required": [
+"command"
+],
+"type": "object"
+},
+"minItems": 1,
+"type": "array"
+},
+"document": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "The open file to act on: its `id` (from run_command doc.list, or the `document` open_file and inspect_document return), its link as the user copies it from a tab (figcraft://file/{id}) or its path. Default: the file in front. Reads and edits keep the front tab; explicit file/tab switches and proto.present/proto.preview show the requested file. With an attached app, a screenshot of the window needs the file in front"
+},
+"label": {
+"description": "Undo history label (default \"Batch\")",
+"type": "string"
+},
+"onError": {
+"description": "abort (default) rolls back the whole batch on the first failure; continue rolls back only the failed step, runs the rest and returns one {step, command, ok, result|error} object per step",
+"enum": [
+"abort",
+"continue"
+],
+"type": "string"
+}
+},
+"required": [
+"commands"
+],
+"type": "object"
+},
+"name": "batch",
+"title": "Run commands as one step"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Create layer"
+},
+"description": "Create a layer (engine `node.create`) and return its id and inspected properties. Coordinates are page units, y down; x/y are relative to the parent frame (the page when there is none, so then they are page coordinates; groups don't count). Inside an auto-layout frame the position is decided by the layout. The new layer becomes the selection. `warnings` reports a fontFamily that isn't installed (with where to get it) or a fontStyle that draws in another face. `fields` / `outline` shrink the returned layer as they do for get_node; the layer is created either way.",
+"inputSchema": {
+"properties": {
+"children": {
+"description": "Layers to make inside this one in the same call and undo step: each takes these same keys except parent (and select), including its own children. The result's `children` mirrors the tree ([{id, children?}, ...]), so a batch step can name any of them with a field path such as children/1/id. A refused child is named by its place (children[1].children[0]: ...) and nothing is made",
+"items": {
+"type": "object"
+},
+"type": "array"
+},
+"closed": {
+"description": "For type vector: close the path",
+"type": "boolean"
+},
+"document": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "The open file to act on: its `id` (from run_command doc.list, or the `document` open_file and inspect_document return), its link as the user copies it from a tab (figcraft://file/{id}) or its path. Default: the file in front. Reads and edits keep the front tab; explicit file/tab switches and proto.present/proto.preview show the requested file. With an attached app, a screenshot of the window needs the file in front"
+},
+"fields": {
+"description": "Exact, case-sensitive top-level node keys to include at every level, pages too (e.g. name, type, x, fills, characters, pluginData). Omit for all properties; [] keeps only ids and structure. id, children, childCount and the transport's truncated marker are always kept. Selecting visible emits an explicit boolean for every node. Unknown keys are an error.",
+"items": {
+"enum": [
+"absolute",
+"absoluteBounds",
+"annotations",
+"arc",
+"background",
+"blend",
+"board",
+"booleanOperation",
+"boundVariables",
+"brush",
+"characters",
+"childCount",
+"children",
+"clip",
+"codeLinks",
+"componentProperties",
+"componentPropertyDefinitions",
+"constraints",
+"cornerRadius",
+"cornerStyle",
+"cornerSmoothing",
+"dashCap",
+"dashes",
+"description",
+"devChanged",
+"devNote",
+"devResources",
+"devStatus",
+"docsUrl",
+"dynamicStroke",
+"effects",
+"endCap",
+"exports",
+"exposedInstance",
+"features",
+"fills",
+"flows",
+"fontFamily",
+"fontSize",
+"fontStyle",
+"fontWeight",
+"fontVariations",
+"gridCell",
+"grids",
+"guid",
+"hangingList",
+"hangingPunctuation",
+"height",
+"id",
+"innerRadius",
+"interactions",
+"isMask",
+"layout",
+"leadingTrim",
+"letterSpacing",
+"lineDirections",
+"lineHeight",
+"lineIndentations",
+"lineTypes",
+"lineWrapStyles",
+"listSpacing",
+"listStartOffsets",
+"listStyle",
+"locked",
+"mainComponent",
+"mainComponentName",
+"markdown",
+"maskType",
+"maxHeight",
+"maxLines",
+"maxWidth",
+"measurements",
+"minHeight",
+"minWidth",
+"miterAngle",
+"name",
+"opacity",
+"operandOperation",
+"overrides",
+"paragraphIndent",
+"paragraphSpacing",
+"pluginData",
+"pointCount",
+"propertyReferences",
+"repeat",
+"rotation",
+"sectionContentsHidden",
+"segments",
+"showMask",
+"sizing",
+"slot",
+"startCap",
+"strokeAlign",
+"strokeJoin",
+"strokeSides",
+"strokeWeight",
+"strokes",
+"styledRuns",
+"styles",
+"textAlign",
+"textAlignVertical",
+"textAutoResize",
+"textCase",
+"textDecoration",
+"textDecorationColor",
+"textDecorationOffset",
+"textDecorationSkipInk",
+"textDecorationStyle",
+"textDecorationThickness",
+"textDirection",
+"textPath",
+"textPosition",
+"textStyleChanges",
+"textStyleRanges",
+"type",
+"variableModes",
+"vertices",
+"visible",
+"width",
+"widthProfile",
+"wordBreak",
+"wrapStyle",
+"x",
+"y"
+],
+"type": "string"
+},
+"type": "array"
+},
+"height": {
+"description": "Height (default 100; ignored for lines/arrows and auto-height text)",
+"type": "number"
+},
+"index": {
+"description": "Z-index among the parent's children (default: on top)",
+"minimum": 0,
+"type": "integer"
+},
+"name": {
+"description": "Layer name",
+"type": "string"
+},
+"outline": {
+"description": "Compact tree: id, name, type, characters (first 120 characters, then ... only if longer), mainComponentName and explicit visible booleans, plus structure. Cannot combine true with fields; false permits fields.",
+"type": "boolean"
+},
+"parent": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "Parent frame/group/component id, or a page id to put the layer on that page whichever page is shown (default: the current page, which a person or another agent may switch at any time)"
+},
+"path": {
+"description": "SVG path data, for type vector (e.g. \"M0 0 L100 0 L50 80 Z\"); its coordinates are kept relative to x/y, so a path that doesn't start at 0,0 is offset by its own box",
+"type": "string"
+},
+"points": {
+"description": "For type vector, instead of path: the points [[x, y], ...]",
+"items": {
+"items": {
+"type": "number"
+},
+"type": "array"
+},
+"type": "array"
+},
+"props": {
+"description": "Any set_properties keys applied at creation, e.g. {\"fill\":\"#3366FF\",\"cornerRadius\":12,\"fontSize\":24,\"layout\":\"vertical\",\"gap\":8,\"padding\":16}",
+"type": "object"
+},
+"select": {
+"description": "Select the new layer (default true)",
+"type": "boolean"
+},
+"text": {
+"description": "Characters, for type text",
+"type": "string"
+},
+"type": {
+"description": "Layer type",
+"enum": [
+"frame",
+"rectangle",
+"ellipse",
+"polygon",
+"star",
+"line",
+"arrow",
+"text",
+"vector",
+"section",
+"component",
+"slice"
+],
+"type": "string"
+},
+"width": {
+"description": "Width (default 100; text hugs its content unless width is set, which makes it wrap; for a vector with path, width/height scale the path, one alone keeping its proportion, and without them the path's own box is used)",
+"type": "number"
+},
+"x": {
+"description": "Left, relative to the parent frame (default 0). For a vector with `path` or `points`, x/y move their own origin instead: data whose box starts at (30, 0) makes a layer whose left is x + 30. Start the path at 0,0 to place its left edge at x, or set x afterwards with set_properties (which moves the left edge)",
+"type": "number"
+},
+"y": {
+"description": "Top, relative to the parent frame (default 0). For a vector with `path` or `points`, their own top is added, as for x",
+"type": "number"
+}
+},
+"required": [
+"type"
+],
+"type": "object"
+},
+"name": "create_node",
+"title": "Create layer"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Mermaid flowchart to board"
+},
+"description": "Turn a Mermaid flowchart into editable board objects on the open board: each node becomes a shape with its text (rectangle, rounded, stadium, circle, diamond, hexagon, database, subroutine, parallelograms, trapezoids) and each link a connector joining them, with its label, arrowheads and dotted or thick line, laid out along the diagram's direction (TD, TB, BT, LR, RL). The connectors follow the shapes when they move; it is one undo step and comes back selected, with `nodes` mapping each diagram id to its layer. Other diagram kinds, subgraphs, classes and styles are refused with the reason, and nothing is placed. Boards only (file.newBoard makes one).",
+"inputSchema": {
+"properties": {
+"document": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "The open file to act on: its `id` (from run_command doc.list, or the `document` open_file and inspect_document return), its link as the user copies it from a tab (figcraft://file/{id}) or its path. Default: the file in front. Reads and edits keep the front tab; explicit file/tab switches and proto.present/proto.preview show the requested file. With an attached app, a screenshot of the window needs the file in front"
+},
+"source": {
+"description": "The diagram's Mermaid text, starting with `flowchart` or `graph` and its direction",
+"type": "string"
+},
+"x": {
+"description": "Its left edge on the page (default centred in the view)",
+"type": "number"
+},
+"y": {
+"description": "Its top edge on the page (default centred in the view)",
+"type": "number"
+}
+},
+"required": [
+"source"
+],
+"type": "object"
+},
+"name": "mermaid_to_board",
+"title": "Mermaid flowchart to board"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Set properties"
+},
+"description": "Set properties on one or more layers as one undo step (engine `node.set`). Keys: name, visible, locked, opacity (0-1), blend, x, y (relative to the parent frame; groups don't count), width, height, rotation (degrees), absoluteRotation (degrees on the page), fill (colour) / fills (array of paints: \"#hex\" or {\"type\":\"solid\",\"color\":\"#hex\"} or {\"type\":\"linearGradient\",\"stops\":[\"#hex\",\"#hex\"]} or stops [{\"position\":0..1,\"color\":\"#hex\"}], optional from/to handles in the unit box; radialGradient too), stroke / strokes, strokeWeight, strokeAlign (inside|center|outside), cornerRadius (n or [tl,tr,br,bl]), effects (array, e.g. {\"type\":\"dropShadow\",\"color\":\"#00000040\",\"offset\":[0,4],\"radius\":8}), clip, layout (null|horizontal|vertical|grid), gap, padding (n or [t,r,b,l]), mainAlign (min|center|max|spaceBetween|spaceAround|spaceEvenly), crossAlign, wrap, contentAlign (auto|spaceBetween: wrapped lines), sizingH / sizingV (fixed|hug|fill), constraints {horizontal, vertical}, characters, fontFamily, fontStyle, fontSize, lineHeight, letterSpacing, textAlign, textAutoResize. Auto layout keys (gap, padding, mainAlign, crossAlign, wrap, …) apply to frames, components and instances only: other layers among the ids are skipped and named in `warnings`, and with none that can take them the call is an error. A fontFamily that isn't installed draws in a fallback font in the face nearest its fontStyle, and `warnings` says so, where to get it, and which face draws when the fallback lacks that weight or slant. A fontStyle draws in the family's nearest face; `warnings` says when that face has another weight or slant than the name asks for. Run list_commands with filter \"node.set\" for the full list. Unknown keys are an error. Returns the updated layers (up to 20); `fields` / `outline` shrink them as they do for get_node.",
+"inputSchema": {
+"properties": {
+"document": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "The open file to act on: its `id` (from run_command doc.list, or the `document` open_file and inspect_document return), its link as the user copies it from a tab (figcraft://file/{id}) or its path. Default: the file in front. Reads and edits keep the front tab; explicit file/tab switches and proto.present/proto.preview show the requested file. With an attached app, a screenshot of the window needs the file in front"
+},
+"fields": {
+"description": "Exact, case-sensitive top-level node keys to include at every level, pages too (e.g. name, type, x, fills, characters, pluginData). Omit for all properties; [] keeps only ids and structure. id, children, childCount and the transport's truncated marker are always kept. Selecting visible emits an explicit boolean for every node. Unknown keys are an error.",
+"items": {
+"enum": [
+"absolute",
+"absoluteBounds",
+"annotations",
+"arc",
+"background",
+"blend",
+"board",
+"booleanOperation",
+"boundVariables",
+"brush",
+"characters",
+"childCount",
+"children",
+"clip",
+"codeLinks",
+"componentProperties",
+"componentPropertyDefinitions",
+"constraints",
+"cornerRadius",
+"cornerStyle",
+"cornerSmoothing",
+"dashCap",
+"dashes",
+"description",
+"devChanged",
+"devNote",
+"devResources",
+"devStatus",
+"docsUrl",
+"dynamicStroke",
+"effects",
+"endCap",
+"exports",
+"exposedInstance",
+"features",
+"fills",
+"flows",
+"fontFamily",
+"fontSize",
+"fontStyle",
+"fontWeight",
+"fontVariations",
+"gridCell",
+"grids",
+"guid",
+"hangingList",
+"hangingPunctuation",
+"height",
+"id",
+"innerRadius",
+"interactions",
+"isMask",
+"layout",
+"leadingTrim",
+"letterSpacing",
+"lineDirections",
+"lineHeight",
+"lineIndentations",
+"lineTypes",
+"lineWrapStyles",
+"listSpacing",
+"listStartOffsets",
+"listStyle",
+"locked",
+"mainComponent",
+"mainComponentName",
+"markdown",
+"maskType",
+"maxHeight",
+"maxLines",
+"maxWidth",
+"measurements",
+"minHeight",
+"minWidth",
+"miterAngle",
+"name",
+"opacity",
+"operandOperation",
+"overrides",
+"paragraphIndent",
+"paragraphSpacing",
+"pluginData",
+"pointCount",
+"propertyReferences",
+"repeat",
+"rotation",
+"sectionContentsHidden",
+"segments",
+"showMask",
+"sizing",
+"slot",
+"startCap",
+"strokeAlign",
+"strokeJoin",
+"strokeSides",
+"strokeWeight",
+"strokes",
+"styledRuns",
+"styles",
+"textAlign",
+"textAlignVertical",
+"textAutoResize",
+"textCase",
+"textDecoration",
+"textDecorationColor",
+"textDecorationOffset",
+"textDecorationSkipInk",
+"textDecorationStyle",
+"textDecorationThickness",
+"textDirection",
+"textPath",
+"textPosition",
+"textStyleChanges",
+"textStyleRanges",
+"type",
+"variableModes",
+"vertices",
+"visible",
+"width",
+"widthProfile",
+"wordBreak",
+"wrapStyle",
+"x",
+"y"
+],
+"type": "string"
+},
+"type": "array"
+},
+"ids": {
+"description": "Layer ids (default: the selection)",
+"items": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+]
+},
+"type": "array"
+},
+"outline": {
+"description": "Compact tree: id, name, type, characters (first 120 characters, then ... only if longer), mainComponentName and explicit visible booleans, plus structure. Cannot combine true with fields; false permits fields.",
+"type": "boolean"
+},
+"props": {
+"description": "Property values to set",
+"type": "object"
+}
+},
+"required": [
+"props"
+],
+"type": "object"
+},
+"name": "set_properties",
+"title": "Set properties"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Inspect document"
+},
+"description": "The active document as JSON: name, path, dirty flag, current page, selection, the current page's layer tree (id, name, type, x/y relative to the parent frame (groups don't count), width, height, absoluteBounds in page coordinates, fills, strokes, effects, cornerRadius, layout, sizing, text properties, component links, overrides, bound variables), other pages summarised, styles, variable count and the undo history. Use it to verify every change. Each level of `depth` multiplies the response, and `allPages` multiplies it again: on a large document the tree is reported at a shallower depth than asked for, with a `truncated` object saying so. Use get_node to read one subtree deeply instead.",
+"inputSchema": {
+"properties": {
+"allPages": {
+"description": "Expand every page, not only the current one",
+"type": "boolean"
+},
+"depth": {
+"description": "Tree depth for the current page (default 4)",
+"minimum": 0,
+"type": "integer"
+},
+"document": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "The open file to act on: its `id` (from run_command doc.list, or the `document` open_file and inspect_document return), its link as the user copies it from a tab (figcraft://file/{id}) or its path. Default: the file in front. Reads and edits keep the front tab; explicit file/tab switches and proto.present/proto.preview show the requested file. With an attached app, a screenshot of the window needs the file in front"
+},
+"fields": {
+"description": "Exact, case-sensitive top-level node keys to include at every level, pages too (e.g. name, type, x, fills, characters, pluginData). Omit for all properties; [] keeps only ids and structure. id, children, childCount and the transport's truncated marker are always kept. Selecting visible emits an explicit boolean for every node. Unknown keys are an error.",
+"items": {
+"enum": [
+"absolute",
+"absoluteBounds",
+"annotations",
+"arc",
+"background",
+"blend",
+"board",
+"booleanOperation",
+"boundVariables",
+"brush",
+"characters",
+"childCount",
+"children",
+"clip",
+"codeLinks",
+"componentProperties",
+"componentPropertyDefinitions",
+"constraints",
+"cornerRadius",
+"cornerStyle",
+"cornerSmoothing",
+"dashCap",
+"dashes",
+"description",
+"devChanged",
+"devNote",
+"devResources",
+"devStatus",
+"docsUrl",
+"dynamicStroke",
+"effects",
+"endCap",
+"exports",
+"exposedInstance",
+"features",
+"fills",
+"flows",
+"fontFamily",
+"fontSize",
+"fontStyle",
+"fontWeight",
+"fontVariations",
+"gridCell",
+"grids",
+"guid",
+"hangingList",
+"hangingPunctuation",
+"height",
+"id",
+"innerRadius",
+"interactions",
+"isMask",
+"layout",
+"leadingTrim",
+"letterSpacing",
+"lineDirections",
+"lineHeight",
+"lineIndentations",
+"lineTypes",
+"lineWrapStyles",
+"listSpacing",
+"listStartOffsets",
+"listStyle",
+"locked",
+"mainComponent",
+"mainComponentName",
+"markdown",
+"maskType",
+"maxHeight",
+"maxLines",
+"maxWidth",
+"measurements",
+"minHeight",
+"minWidth",
+"miterAngle",
+"name",
+"opacity",
+"operandOperation",
+"overrides",
+"paragraphIndent",
+"paragraphSpacing",
+"pluginData",
+"pointCount",
+"propertyReferences",
+"repeat",
+"rotation",
+"sectionContentsHidden",
+"segments",
+"showMask",
+"sizing",
+"slot",
+"startCap",
+"strokeAlign",
+"strokeJoin",
+"strokeSides",
+"strokeWeight",
+"strokes",
+"styledRuns",
+"styles",
+"textAlign",
+"textAlignVertical",
+"textAutoResize",
+"textCase",
+"textDecoration",
+"textDecorationColor",
+"textDecorationOffset",
+"textDecorationSkipInk",
+"textDecorationStyle",
+"textDecorationThickness",
+"textDirection",
+"textPath",
+"textPosition",
+"textStyleChanges",
+"textStyleRanges",
+"type",
+"variableModes",
+"vertices",
+"visible",
+"width",
+"widthProfile",
+"wordBreak",
+"wrapStyle",
+"x",
+"y"
+],
+"type": "string"
+},
+"type": "array"
+},
+"maxBytes": {
+"description": "Largest response to send, in bytes of the whole JSON-RPC message (default 8388608, which fits the usual 10 MiB client buffer); 1024 of it is kept for the envelope and the request id",
+"minimum": 0,
+"type": "integer"
+},
+"outline": {
+"description": "Compact tree: id, name, type, characters (first 120 characters, then ... only if longer), mainComponentName and explicit visible booleans, plus structure. Cannot combine true with fields; false permits fields.",
+"type": "boolean"
+}
+},
+"type": "object"
+},
+"name": "inspect_document",
+"title": "Inspect document"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Get layer"
+},
+"description": "One layer as JSON (same fields as inspect_document) with its children to `depth`. A subtree too large for one message is reported at a shallower depth, or with a window of the children, and a `truncated` object says so and gives the `offset` to ask for next.",
+"inputSchema": {
+"properties": {
+"depth": {
+"description": "Child depth (default 1)",
+"minimum": 0,
+"type": "integer"
+},
+"document": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "The open file to act on: its `id` (from run_command doc.list, or the `document` open_file and inspect_document return), its link as the user copies it from a tab (figcraft://file/{id}) or its path. Default: the file in front. Reads and edits keep the front tab; explicit file/tab switches and proto.present/proto.preview show the requested file. With an attached app, a screenshot of the window needs the file in front"
+},
+"fields": {
+"description": "Exact, case-sensitive top-level node keys to include at every level, pages too (e.g. name, type, x, fills, characters, pluginData). Omit for all properties; [] keeps only ids and structure. id, children, childCount and the transport's truncated marker are always kept. Selecting visible emits an explicit boolean for every node. Unknown keys are an error.",
+"items": {
+"enum": [
+"absolute",
+"absoluteBounds",
+"annotations",
+"arc",
+"background",
+"blend",
+"board",
+"booleanOperation",
+"boundVariables",
+"brush",
+"characters",
+"childCount",
+"children",
+"clip",
+"codeLinks",
+"componentProperties",
+"componentPropertyDefinitions",
+"constraints",
+"cornerRadius",
+"cornerStyle",
+"cornerSmoothing",
+"dashCap",
+"dashes",
+"description",
+"devChanged",
+"devNote",
+"devResources",
+"devStatus",
+"docsUrl",
+"dynamicStroke",
+"effects",
+"endCap",
+"exports",
+"exposedInstance",
+"features",
+"fills",
+"flows",
+"fontFamily",
+"fontSize",
+"fontStyle",
+"fontWeight",
+"fontVariations",
+"gridCell",
+"grids",
+"guid",
+"hangingList",
+"hangingPunctuation",
+"height",
+"id",
+"innerRadius",
+"interactions",
+"isMask",
+"layout",
+"leadingTrim",
+"letterSpacing",
+"lineDirections",
+"lineHeight",
+"lineIndentations",
+"lineTypes",
+"lineWrapStyles",
+"listSpacing",
+"listStartOffsets",
+"listStyle",
+"locked",
+"mainComponent",
+"mainComponentName",
+"markdown",
+"maskType",
+"maxHeight",
+"maxLines",
+"maxWidth",
+"measurements",
+"minHeight",
+"minWidth",
+"miterAngle",
+"name",
+"opacity",
+"operandOperation",
+"overrides",
+"paragraphIndent",
+"paragraphSpacing",
+"pluginData",
+"pointCount",
+"propertyReferences",
+"repeat",
+"rotation",
+"sectionContentsHidden",
+"segments",
+"showMask",
+"sizing",
+"slot",
+"startCap",
+"strokeAlign",
+"strokeJoin",
+"strokeSides",
+"strokeWeight",
+"strokes",
+"styledRuns",
+"styles",
+"textAlign",
+"textAlignVertical",
+"textAutoResize",
+"textCase",
+"textDecoration",
+"textDecorationColor",
+"textDecorationOffset",
+"textDecorationSkipInk",
+"textDecorationStyle",
+"textDecorationThickness",
+"textDirection",
+"textPath",
+"textPosition",
+"textStyleChanges",
+"textStyleRanges",
+"type",
+"variableModes",
+"vertices",
+"visible",
+"width",
+"widthProfile",
+"wordBreak",
+"wrapStyle",
+"x",
+"y"
+],
+"type": "string"
+},
+"type": "array"
+},
+"id": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "Layer id"
+},
+"maxBytes": {
+"description": "Largest response to send, in bytes of the whole JSON-RPC message (default 8388608, which fits the usual 10 MiB client buffer); 1024 of it is kept for the envelope and the request id",
+"minimum": 0,
+"type": "integer"
+},
+"offset": {
+"description": "First child to report (default 0), for reading a node with more children than fit in one message",
+"minimum": 0,
+"type": "integer"
+},
+"outline": {
+"description": "Compact tree: id, name, type, characters (first 120 characters, then ... only if longer), mainComponentName and explicit visible booleans, plus structure. Cannot combine true with fields; false permits fields.",
+"type": "boolean"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"name": "get_node",
+"title": "Get layer"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Design-language documents"
+},
+"description": "The file's design-language documents: its Markdown document layers, where the team writes the rules for this design (voice, spacing, which component to use when). Each comes back with its id, name, page and Markdown source whole; the guideline documents of the libraries the file uses follow, each with the name of its `library` instead of an id and page; `unavailable` names a library whose guidelines couldn't be read, and why. Follow them when designing in this file. `id` reads one document of the file.",
+"inputSchema": {
+"properties": {
+"document": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "The open file to act on: its `id` (from run_command doc.list, or the `document` open_file and inspect_document return), its link as the user copies it from a tab (figcraft://file/{id}) or its path. Default: the file in front. Reads and edits keep the front tab; explicit file/tab switches and proto.present/proto.preview show the requested file. With an attached app, a screenshot of the window needs the file in front"
+},
+"id": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "A document layer (default every document in the file)"
+}
+},
+"type": "object"
+},
+"name": "design_documents",
+"title": "Design-language documents"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Design context"
+},
+"description": "Everything needed to build a design, in one read: the selection (or `ids`, or `scope`) as a tree where each layer separates `explicit` values the designer set, `derived` ones layout worked out and `unsupported` ones CSS can't say directly, plus the variables, styles, components, fonts and assets it uses and what the design leaves `missing`. Implement connected instances with their `code`, never by rebuilding their layers. Large trees come back with `truncated`: ask again for the parts you need.",
+"inputSchema": {
+"properties": {
+"depth": {
+"description": "How deep the tree goes (default 32)",
+"minimum": 0,
+"type": "integer"
+},
+"document": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "The open file to act on: its `id` (from run_command doc.list, or the `document` open_file and inspect_document return), its link as the user copies it from a tab (figcraft://file/{id}) or its path. Default: the file in front. Reads and edits keep the front tab; explicit file/tab switches and proto.present/proto.preview show the requested file. With an attached app, a screenshot of the window needs the file in front"
+},
+"ids": {
+"description": "Layers (default the selection)",
+"items": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+]
+},
+"type": "array"
+},
+"maxBytes": {
+"description": "The largest message your client reads (default 8 MiB): fewer layers come back to fit",
+"minimum": 0,
+"type": "integer"
+},
+"maxNodes": {
+"description": "Most layers in the tree (default 2000)",
+"minimum": 0,
+"type": "integer"
+},
+"scope": {
+"description": "What to read without ids (default the selection, or the page when nothing is selected)",
+"enum": [
+"selection",
+"page",
+"document"
+],
+"type": "string"
+}
+},
+"type": "object"
+},
+"name": "design_context",
+"title": "Design context"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Export assets"
+},
+"description": "Write the selection's images and vectors into `dir` (relative to where this server runs) as files named by their content, and say where they went. Images are the file's original bytes, never re-encoded; each result says if it is `original`, `vector` or `rendered`, and lists `adjustments` a layer applies that aren't in the file. Exporting again writes nothing new. `dryRun` lists them without writing.",
+"inputSchema": {
+"properties": {
+"dir": {
+"description": "Folder to write to, absolute or relative to where this server runs (required unless dryRun)",
+"type": "string"
+},
+"document": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "The open file to act on: its `id` (from run_command doc.list, or the `document` open_file and inspect_document return), its link as the user copies it from a tab (figcraft://file/{id}) or its path. Default: the file in front. Reads and edits keep the front tab; explicit file/tab switches and proto.present/proto.preview show the requested file. With an attached app, a screenshot of the window needs the file in front"
+},
+"dryRun": {
+"description": "List the files without writing them",
+"type": "boolean"
+},
+"fallback": {
+"description": "Also render visible layers named in ids that have no export settings",
+"properties": {
+"format": {
+"description": "png (default), jpg, svg, pdf, webp or xml",
+"type": "string"
+},
+"scale": {
+"description": "Pixel scale (default 1, max 64)",
+"type": "number"
+}
+},
+"type": "object"
+},
+"ids": {
+"description": "Layers (default the selection, else the page)",
+"items": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+]
+},
+"type": "array"
+}
+},
+"type": "object"
+},
+"name": "export_assets",
+"title": "Export assets"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Compare with the design"
+},
+"description": "Compare a capture you made of the built page with a frame, on this computer. Size the browser to the `viewport` it returns (the frame's size in CSS pixels), capture the page to a file, and call this again. It names the layers that differ, largest first and each on the deepest layer it belongs to, as a position, colour or content difference with the expected and actual colours and any offset. A layer is listed once at least 2% of its own pixels differ, so an empty list doesn't mean every pixel matches. Fix those; don't aim for a pixel score, because fonts and antialiasing always differ a little between renderers.",
+"inputSchema": {
+"properties": {
+"density": {
+"description": "Device pixels per CSS pixel (default from the widths)",
+"type": "number"
+},
+"document": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "The open file to act on: its `id` (from run_command doc.list, or the `document` open_file and inspect_document return), its link as the user copies it from a tab (figcraft://file/{id}) or its path. Default: the file in front. Reads and edits keep the front tab; explicit file/tab switches and proto.present/proto.preview show the requested file. With an attached app, a screenshot of the window needs the file in front"
+},
+"id": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "The frame, component or instance (default the first selected layer; any other kind of layer is refused)"
+},
+"image": {
+"description": "The capture: a PNG, JPEG or WebP file, absolute or relative to where this server runs",
+"type": "string"
+},
+"tolerance": {
+"description": "How different a pixel must be to count, out of 255 (default 24)",
+"type": "number"
+}
+},
+"required": [
+"image"
+],
+"type": "object"
+},
+"name": "compare_design",
+"title": "Compare with the design"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Component mappings"
+},
+"description": "Which code component each design component is: its import, code name, source file, a ready snippet, its properties and variants, and which design values need translating. Check this before writing a component: reuse a mapped one, never recreate it. `unmapped` lists those with no code component yet.",
+"inputSchema": {
+"properties": {
+"document": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "The open file to act on: its `id` (from run_command doc.list, or the `document` open_file and inspect_document return), its link as the user copies it from a tab (figcraft://file/{id}) or its path. Default: the file in front. Reads and edits keep the front tab; explicit file/tab switches and proto.present/proto.preview show the requested file. With an attached app, a screenshot of the window needs the file in front"
+},
+"ids": {
+"description": "Layers: the components they are, use or hold (default every component in the file)",
+"items": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+]
+},
+"type": "array"
+},
+"root": {
+"description": "The code repository, to check each link's source file is there (default where this server runs)",
+"type": "string"
+},
+"unmapped": {
+"description": "Only components without a mapping",
+"type": "boolean"
+}
+},
+"type": "object"
+},
+"name": "component_mappings",
+"title": "Component mappings"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Sync mappings with a repository"
+},
+"description": "Apply a code repository's figcraft.connect.json to the open design (`import`, one undo step), or write the design's mappings to it (`export`, keeping its other keys and the links of components this design doesn't have). Run `import` first when component_mappings shows less than the repository should have.",
+"inputSchema": {
+"properties": {
+"direction": {
+"description": "import: file to design. export: design to file",
+"enum": [
+"import",
+"export"
+],
+"type": "string"
+},
+"document": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "The open file to act on: its `id` (from run_command doc.list, or the `document` open_file and inspect_document return), its link as the user copies it from a tab (figcraft://file/{id}) or its path. Default: the file in front. Reads and edits keep the front tab; explicit file/tab switches and proto.present/proto.preview show the requested file. With an attached app, a screenshot of the window needs the file in front"
+},
+"path": {
+"description": "The file (default figcraft.connect.json where this server runs)",
+"type": "string"
+}
+},
+"required": [
+"direction"
+],
+"type": "object"
+},
+"name": "sync_mappings",
+"title": "Sync mappings with a repository"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Select layers"
+},
+"description": "Replace the selection with `ids` (switching to their page). An empty array deselects everything. Most commands act on the selection when no `ids` are passed.",
+"inputSchema": {
+"properties": {
+"document": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "The open file to act on: its `id` (from run_command doc.list, or the `document` open_file and inspect_document return), its link as the user copies it from a tab (figcraft://file/{id}) or its path. Default: the file in front. Reads and edits keep the front tab; explicit file/tab switches and proto.present/proto.preview show the requested file. With an attached app, a screenshot of the window needs the file in front"
+},
+"ids": {
+"description": "Layer ids to select",
+"items": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+]
+},
+"type": "array"
+}
+},
+"required": [
+"ids"
+],
+"type": "object"
+},
+"name": "select",
+"title": "Select layers"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Export"
+},
+"description": "Export layers (default: the selection, else every top-level layer of the current page) as png, jpg, svg, webp, pdf or xml (an Android Vector Drawable, with `warnings` for what it changed or left out, per `vdCompat`) at `scale`, or the whole file as `fig` (experimental: written from public format knowledge, with `warnings` for what was left out; other apps may not open every file), or the page's Motion timeline as a `webm` video with its audio tracks mixed in (of the one layer in `ids`, else of the whole current page; desktop only) (PDF: with `bleed`, `cropMarks`, `bleedMarks`, `cmyk` and `outputIntent` for print, and `pdfQuality` for its images; options `contentsOnly`, `includeBoundingBox`, and for SVG `svgOutlineText`, `svgIdAttribute`, `svgSimplifyStroke`; for XML `svgIdAttribute` and `vdCompat`; for png, jpg and webp `colorProfile`). With `path` the file is written there (absolute path recommended) and the result says where. Without `path`: png/jpg/webp come back as an image content block, svg as text, xml as text followed by `{format, warnings}`, other formats as base64 `data`.",
+"inputSchema": {
+"properties": {
+"bleed": {
+"description": "PDF: bleed around each page, in points or as a length like `3mm` or `0.125in`",
+"type": [
+"number",
+"string"
+]
+},
+"bleedMarks": {
+"description": "PDF: bleed marks",
+"type": "boolean"
+},
+"cmyk": {
+"description": "PDF: CMYK colour instead of RGB",
+"type": "boolean"
+},
+"colorProfile": {
+"description": "PNG, JPG and WebP: the color profile of the file (default sameAsFile: the document's); colors are converted and out-of-gamut ones clip. SVG, XML and RGB PDF output are always sRGB; PDF with cmyk is DeviceCMYK",
+"enum": [
+"sameAsFile",
+"srgb",
+"displayP3"
+],
+"type": "string"
+},
+"contentsOnly": {
+"description": "Only the layers themselves (default true); false also draws every other layer that shows in their area",
+"type": "boolean"
+},
+"cropMarks": {
+"description": "PDF: crop marks",
+"type": "boolean"
+},
+"document": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "The open file to act on: its `id` (from run_command doc.list, or the `document` open_file and inspect_document return), its link as the user copies it from a tab (figcraft://file/{id}) or its path. Default: the file in front. Reads and edits keep the front tab; explicit file/tab switches and proto.present/proto.preview show the requested file. With an attached app, a screenshot of the window needs the file in front"
+},
+"format": {
+"description": "Format (default png, or from the path's extension)",
+"enum": [
+"png",
+"jpg",
+"svg",
+"webp",
+"pdf",
+"xml",
+"fig",
+"webm"
+],
+"type": "string"
+},
+"ids": {
+"description": "Layers to export (several are composited into one image)",
+"items": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+]
+},
+"type": "array"
+},
+"includeBoundingBox": {
+"description": "Export the layers' own boxes, cutting off shadows and outside strokes (default false)",
+"type": "boolean"
+},
+"outputIntent": {
+"description": "PDF: CMYK colour (turns `cmyk` on) with the profile of its conversion as the file's output intent, so viewers and print software know which colours the CMYK stands for",
+"type": "boolean"
+},
+"path": {
+"description": "Output file path",
+"type": "string"
+},
+"pdfQuality": {
+"description": "PDF: how much images are compressed (default medium; high keeps them as they are). Page size stays the same, and text and vectors too, except those a layer effect draws into one image with a picture, compressed with it",
+"enum": [
+"low",
+"medium",
+"high"
+],
+"type": "string"
+},
+"quality": {
+"description": "JPG and WebM: the encoder's quality, 1 (smallest file) to 100; default 90 for JPG, 80 for WebM",
+"maximum": 100,
+"minimum": 1,
+"type": "integer"
+},
+"scale": {
+"description": "Pixel scale for raster formats (default 1, max 64)",
+"type": "number"
+},
+"size": {
+"description": "Instead of `scale`: `2x`, or a width or height in pixels like `512w` / `512h`",
+"type": "string"
+},
+"svgIdAttribute": {
+"description": "SVG: layer names as unique `id` attributes (default false)",
+"type": "boolean"
+},
+"svgOutlineText": {
+"description": "SVG: text as outlines (default true); false keeps `<text>` elements",
+"type": "boolean"
+},
+"svgSimplifyStroke": {
+"description": "SVG: strokes as `stroke` attributes where exact (default true); false writes outlines",
+"type": "boolean"
+},
+"vdCompat": {
+"description": "XML: what a Vector Drawable can't draw exactly is approximated with a warning (bestEffort, default), left out with a warning (exact), or written as far as it maps without warnings (ignore: overlapping layer opacity dropped, even-odd fills kept as fillType=evenOdd, diamond gradients left out)",
+"enum": [
+"bestEffort",
+"exact",
+"ignore"
+],
+"type": "string"
+}
+},
+"type": "object"
+},
+"name": "export",
+"title": "Export"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Screenshot"
+},
+"description": "Look at the design: renders the given layers (or the whole current page, with its background) to PNG and returns it as image content, plus its size and the scale used. The image is scaled down to fit `maxSize` pixels. With `window: true` (or a window id from `inspect_ui`'s `windows`) and an attached app, captures that app window including the UI instead.",
+"inputSchema": {
+"properties": {
+"document": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "The open file to act on: its `id` (from run_command doc.list, or the `document` open_file and inspect_document return), its link as the user copies it from a tab (figcraft://file/{id}) or its path. Default: the file in front. Reads and edits keep the front tab; explicit file/tab switches and proto.present/proto.preview show the requested file. With an attached app, a screenshot of the window needs the file in front"
+},
+"ids": {
+"description": "Layers to render (default: the whole current page)",
+"items": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+]
+},
+"type": "array"
+},
+"maxSize": {
+"description": "Largest side in pixels (default 1600)",
+"minimum": 0,
+"type": "integer"
+},
+"scale": {
+"description": "Requested scale (default 1; reduced to fit maxSize)",
+"type": "number"
+},
+"window": {
+"anyOf": [
+{
+"type": "boolean"
+},
+{
+"type": "integer"
+}
+],
+"description": "Capture the app window: true for the one in front, or a window id (attached app only; headless renders the page)"
+}
+},
+"type": "object"
+},
+"name": "screenshot",
+"title": "Screenshot"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Open file"
+},
+"description": "Open a .figcraft or .json document (FigCraft or REST API file JSON), a .fig, .sketch or .xd file (best effort, with `warnings` for what wasn't imported; .sketch from Sketch 48 or newer, .xd from Adobe XD), an .svg (becomes vectors) or an image (becomes an image layer) as the active document. Returns the new document's summary.",
+"inputSchema": {
+"properties": {
+"path": {
+"description": "File path",
+"type": "string"
+},
+"reload": {
+"description": "A file that is already open: read it again from disk into its tab (refused while the tab has unsaved changes). Without it, the result says `stale: true` when the file changed on disk since the tab read or saved it",
+"type": "boolean"
+},
+"variables": {
+"description": "REST API file JSON only: the local variables JSON (`GET /v1/files/:key/variables/local`) as a path or the JSON object. Default: `<name>.variables.json` or `variables.json` next to the file."
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+},
+"name": "open_file",
+"title": "Open file"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Save file"
+},
+"description": "Save the active document as a .figcraft file. `path` is required the first time (an untitled document has no path); later saves reuse it. A `path` ending in .fig writes an experimental .fig export copy instead and leaves the document's own path and unsaved changes alone. A large file that takes longer to write than the app's reply may wait is waited for (up to 10 minutes more), and its outcome returned.",
+"inputSchema": {
+"properties": {
+"document": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "The open file to act on: its `id` (from run_command doc.list, or the `document` open_file and inspect_document return), its link as the user copies it from a tab (figcraft://file/{id}) or its path. Default: the file in front. Reads and edits keep the front tab; explicit file/tab switches and proto.present/proto.preview show the requested file. With an attached app, a screenshot of the window needs the file in front"
+},
+"path": {
+"description": "Output .figcraft path, or a .fig path for an experimental export copy",
+"type": "string"
+}
+},
+"type": "object"
+},
+"name": "save_file",
+"title": "Save file"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Undo"
+},
+"description": "Undo the last change (one command, batch or gesture). Returns {undone: bool}.",
+"inputSchema": {
+"properties": {
+"document": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "The open file to act on: its `id` (from run_command doc.list, or the `document` open_file and inspect_document return), its link as the user copies it from a tab (figcraft://file/{id}) or its path. Default: the file in front. Reads and edits keep the front tab; explicit file/tab switches and proto.present/proto.preview show the requested file. With an attached app, a screenshot of the window needs the file in front"
+}
+},
+"type": "object"
+},
+"name": "undo",
+"title": "Undo"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Redo"
+},
+"description": "Redo the last undone change. Returns {redone: bool}.",
+"inputSchema": {
+"properties": {
+"document": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "The open file to act on: its `id` (from run_command doc.list, or the `document` open_file and inspect_document return), its link as the user copies it from a tab (figcraft://file/{id}) or its path. Default: the file in front. Reads and edits keep the front tab; explicit file/tab switches and proto.present/proto.preview show the requested file. With an attached app, a screenshot of the window needs the file in front"
+}
+},
+"type": "object"
+},
+"name": "redo",
+"title": "Redo"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Pointer gesture"
+},
+"description": "Drive the canvas with the mouse in page coordinates, exactly as a user would with the current tool: click to select, drag to move/resize/marquee, or draw with a shape tool (set `tool` first, e.g. {\"tool\":\"rectangle\",\"kind\":\"drag\",\"x\":0,\"y\":0,\"to\":[200,100]}). `double` on a text layer starts editing it. Returns the selection and tool.",
+"inputSchema": {
+"properties": {
+"alt": {
+"description": "Alt/Option held",
+"type": "boolean"
+},
+"cmd": {
+"description": "Cmd (macOS) / Ctrl held",
+"type": "boolean"
+},
+"ctrl": {
+"description": "Ctrl held (the Control key on macOS)",
+"type": "boolean"
+},
+"kind": {
+"description": "Gesture (default click)",
+"enum": [
+"click",
+"double",
+"drag",
+"down",
+"move",
+"up",
+"hover"
+],
+"type": "string"
+},
+"pressure": {
+"description": "Pen pressure 0-1 (the Pencil records it as the stroke's width profile; a drag starts with it)",
+"type": "number"
+},
+"pressureTo": {
+"description": "Pen pressure 0-1 at a drag's end (interpolated along it)",
+"type": "number"
+},
+"shift": {
+"description": "Shift held",
+"type": "boolean"
+},
+"space": {
+"description": "Space held: moved layers keep their parent instead of going into the frame under the pointer",
+"type": "boolean"
+},
+"steps": {
+"description": "Intermediate move events for drag (default 8)",
+"minimum": 0,
+"type": "integer"
+},
+"to": {
+"description": "Drag end [x, y] (page)",
+"items": {
+"type": "number"
+},
+"maxItems": 2,
+"minItems": 2,
+"type": "array"
+},
+"tool": {
+"description": "Tool to choose first: move|scale|hand|frame|section|slice|rectangle|line|arrow|ellipse|polygon|star|pen|pencil|text|comment|annotation",
+"type": "string"
+},
+"x": {
+"description": "Page x",
+"type": "number"
+},
+"y": {
+"description": "Page y",
+"type": "number"
+}
+},
+"required": [
+"x",
+"y"
+],
+"type": "object"
+},
+"name": "pointer",
+"title": "Pointer gesture"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Press key"
+},
+"description": "Press a key or shortcut as if typed on the canvas: a menu shortcut (e.g. {\"key\":\"G\",\"cmd\":true} groups, {\"key\":\"A\",\"alt\":true,\"shift\":false} …), a tool key (R, O, T, F, V…), Escape, Delete, Enter, arrows (nudge; shift = big nudge). While editing text, keys go to the text editor (Backspace, Delete, Left, Right, Home, End, Enter, Escape, SelectAll).",
+"inputSchema": {
+"properties": {
+"alt": {
+"description": "Alt/Option",
+"type": "boolean"
+},
+"cmd": {
+"description": "Cmd/Ctrl",
+"type": "boolean"
+},
+"ctrl": {
+"description": "Ctrl (the Control key on macOS)",
+"type": "boolean"
+},
+"key": {
+"description": "Key name: a letter/digit, Escape, Delete, Backspace, Enter, ArrowLeft…",
+"type": "string"
+},
+"shift": {
+"description": "Shift",
+"type": "boolean"
+}
+},
+"required": [
+"key"
+],
+"type": "object"
+},
+"name": "key",
+"title": "Press key"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Type text"
+},
+"description": "Type into a text layer. With `id`, starts editing that layer with all of its text selected (so the typed text replaces it), types, then stops editing. Without `id`, types at the caret of the text currently being edited (after a double-click with pointer, or after drawing with the text tool).",
+"inputSchema": {
+"properties": {
+"id": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "string"
+}
+],
+"description": "Text layer to replace the contents of"
+},
+"text": {
+"description": "Text to type (\\n for a new line)",
+"type": "string"
+}
+},
+"required": [
+"text"
+],
+"type": "object"
+},
+"name": "type_text",
+"title": "Type text"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Inspect UI"
+},
+"description": "UI state: current tool, view (zoom, centre), status, panels, timings and the app's windows (`windows`: id, title, files) when attached to the app; headless reports the session status.",
+"inputSchema": {
+"properties": {},
+"type": "object"
+},
+"name": "inspect_ui",
+"title": "Inspect UI"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Wait for changes"
+},
+"description": "Wait for new comment events in the attached FigCraft app. Returns pending events immediately; otherwise waits up to `timeoutMs` (default 20000, max 25000). Call it again with the returned `cursor` to keep watching. Headless returns immediately (no other writer). Events carry a sequence number, kind, document and a small payload (for comments, the thread id).",
+"inputSchema": {
+"properties": {
+"after": {
+"description": "Return events after this cursor (default 0)",
+"minimum": 0,
+"type": "integer"
+},
+"limit": {
+"description": "Most events to return (default 100, max 1000)",
+"minimum": 0,
+"type": "integer"
+},
+"timeoutMs": {
+"description": "Longest wait in milliseconds (default 20000, max 25000)",
+"minimum": 0,
+"type": "integer"
+},
+"topics": {
+"description": "Event topics (default [\"comments\"]; document events are not emitted yet)",
+"items": {
+"enum": [
+"comments",
+"document",
+"all"
+],
+"type": "string"
+},
+"type": "array"
+}
+},
+"type": "object"
+},
+"name": "wait_for_changes",
+"title": "Wait for changes"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Agent folders"
+},
+"description": "Where this app opens and saves files for agents. Put files the app should open in read_folder (or a folder below it) and find what it saves in write_folder. Both are usually the app's agent folder in Documents/ArtCraft/Agents; the person may have set others. null means the app has no such folder now.",
+"inputSchema": {
+"properties": {},
+"type": "object"
+},
+"name": "agent_folders",
+"title": "Agent folders"
+}
+]
