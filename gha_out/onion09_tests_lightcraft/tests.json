@@ -1,0 +1,113 @@
+{
+ "клон": "lightcraft",
+ "снимок": "2c204b43b745c69bb77b34519983d86bd25c3932",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "craft-libs": [
+   "ef61dfcc7755"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "winprint.rs": [
+   "08c5460c2874"
+  ],
+  "egui": [
+   "f911a070a708"
+  ],
+  "harfbuzz": [
+   "f32ed1e548ea"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [
+  "repository = \"https://github.com/storytold/lightcraft\""
+ ],
+ "ставит себе": [
+  "sudo apt-get install -y -qq clang lld llvm nasm"
+ ],
+ "своя ревизия": "ef61dfcc7755",
+ "минут всего": 315.0,
+ "своя": {
+  "всего проверок": 12618,
+  "доля": "1/5",
+  "запущено": 2465,
+  "прошли оба раза": 2463,
+  "не прошли оба раза": 2,
+  "сборка, минут": 37.0,
+  "минут": 142.8,
+  "примеры непрошедших": [
+   "lightcraft-ui-egui tests::scope_places::dock_commands_keep_a_hidden_scope_in_its_column_when_its_fellow_moves",
+   "lightcraft-ui-egui tests::slideshow::next_slides_are_prepared_before_they_are_due"
+  ]
+ },
+ "общая": {
+  "подмен добавлено": [
+   "hayro",
+   "hayro-cmap",
+   "hayro-interpret",
+   "hayro-jbig2",
+   "hayro-postscript",
+   "hayro-syntax",
+   "krilla",
+   "kurbo",
+   "linesweeper",
+   "simplecss",
+   "skrifa",
+   "usvg",
+   "vello_common",
+   "vello_cpu"
+  ],
+  "подмен убрано": [],
+  "поднять пакетов": 24,
+  "поднялось": 24,
+  "всего проверок": 12618,
+  "доля": "1/5",
+  "запущено": 2465,
+  "прошли оба раза": 2458,
+  "не прошли оба раза": 6,
+  "сборка, минут": 33.5,
+  "минут": 139.2,
+  "примеры непрошедших": [
+   "lightcraft-ui-egui agents::tests::the_link_follows_the_switch_and_hands_requests_to_the_app",
+   "lightcraft-ui-egui dialogs::export::settings_group_checklist_flow_tests::settings_groups_paste_natural_tab_space_enter_shift_tab_and_escape_are_draft_only",
+   "lightcraft-ui-egui tests::scope_places::a_floating_panel_dragged_by_its_title_row_onto_the_histogram_comes_back",
+   "lightcraft-ui-egui tests::scope_places::a_window_of_both_scopes_comes_back_with_the_one_in_front_still_in_front_and_one_toast",
+   "lightcraft-ui-egui tests::slideshow::next_slides_are_prepared_before_they_are_due",
+   "lightcraft-ui-egui widgets::numeric_entry_tests::a_long_click_keeps_the_field_open"
+  ]
+ },
+ "сравнение": {
+  "проверок, проходящих на своей": 2463,
+  "из них проходят на общей": 2458,
+  "сломались": 5,
+  "исчезли": 0,
+  "то так, то эдак": 0,
+  "починились": 0,
+  "какие сломались": [
+   "lightcraft-ui-egui agents::tests::the_link_follows_the_switch_and_hands_requests_to_the_app",
+   "lightcraft-ui-egui dialogs::export::settings_group_checklist_flow_tests::settings_groups_paste_natural_tab_space_enter_shift_tab_and_escape_are_draft_only",
+   "lightcraft-ui-egui tests::scope_places::a_floating_panel_dragged_by_its_title_row_onto_the_histogram_comes_back",
+   "lightcraft-ui-egui tests::scope_places::a_window_of_both_scopes_comes_back_with_the_one_in_front_still_in_front_and_one_toast",
+   "lightcraft-ui-egui widgets::numeric_entry_tests::a_long_click_keeps_the_field_open"
+  ],
+  "какие исчезли": []
+ },
+ "почему сломались": {
+  "lightcraft-ui-egui agents::tests::the_link_follows_the_switch_and_hands_requests_to_the_app": "thread 'agents::tests::the_link_follows_the_switch_and_hands_requests_to_the_app' (122593) panicked at crates/ui-egui/src/agents.rs:153:39\nthread 'agents::tests::the_link_follows_the_switch_and_hands_requests_to_the_app' (122593) panicked at crates/ui-egui/src/agents.rs:153:39:\nlistening while the switch allows: AgentLinkStatus { port: None, starting: true, launch_flags: false, problem: None }\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "lightcraft-ui-egui dialogs::export::settings_group_checklist_flow_tests::settings_groups_paste_natural_tab_space_enter_shift_tab_and_escape_are_draft_only": "thread 'dialogs::export::settings_group_checklist_flow_tests::settings_groups_paste_natural_tab_space_enter_shift_tab_and_escape_are_draft_only' (122726) panicked at crates/ui-egui/src/dialogs/settings_group_checklist_flow_tests.rs:107:43\nthread 'dialogs::export::settings_group_checklist_flow_tests::settings_groups_paste_natural_tab_space_enter_shift_tab_and_escape_are_draft_only' (122726) panicked at crates/ui-egui/src/dialogs/settings_group_checklist_flow_tests.rs:107:43:\ncalled `Option::unwrap()` on a `None` value\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "lightcraft-ui-egui tests::scope_places::a_floating_panel_dragged_by_its_title_row_onto_the_histogram_comes_back": "thread 'tests::scope_places::a_floating_panel_dragged_by_its_title_row_onto_the_histogram_comes_back' (139218) panicked at crates/ui-egui/src/tests/scope_places.rs:606:5\nthread 'tests::scope_places::a_floating_panel_dragged_by_its_title_row_onto_the_histogram_comes_back' (139218) panicked at crates/ui-egui/src/tests/scope_places.rs:606:5:\nSome(Workspace { layout: Layout { root: Some(Split { axis: X, size: FixedSecond(570.0), first: Tabs { panels: [Canvas], active: 0 }, second: Dock { side: End, columns: [Column { groups: [Group { panels: [Tools], active: 0, minimized: false, height: None, flyout_height: None, flyout_width: None, flyout_offset: None }], width: Some(270.0), iconic: false, iconic_width: None, steps: None }] } }), floating: [Floating { id: 0, column: Column { groups: [Group { panels: [Waveform], active: 0, minimized: false, height: None, flyout_height: None, flyout_width: No",
+  "lightcraft-ui-egui tests::scope_places::a_window_of_both_scopes_comes_back_with_the_one_in_front_still_in_front_and_one_toast": "thread 'tests::scope_places::a_window_of_both_scopes_comes_back_with_the_one_in_front_still_in_front_and_one_toast' (139315) panicked at crates/ui-egui/src/tests/scope_places.rs:695:5\nthread 'tests::scope_places::a_window_of_both_scopes_comes_back_with_the_one_in_front_still_in_front_and_one_toast' (139315) panicked at crates/ui-egui/src/tests/scope_places.rs:695:5:\nSome(Workspace { layout: Layout { root: Some(Split { axis: X, size: FixedSecond(570.0), first: Tabs { panels: [Canvas], active: 0 }, second: Dock { side: End, columns: [Column { groups: [Group { panels: [Tools], active: 0, minimized: false, height: None, flyout_height: None, flyout_width: None, flyout_offset: None }], width: Some(270.0), iconic: false, iconic_width: None, steps: None }] } }), floating: [Floating { id: 0, column: Column { groups: [Group { panels: [Vectorscope, Waveform], active: 0, minimized: false, height: No",
+  "lightcraft-ui-egui widgets::numeric_entry_tests::a_long_click_keeps_the_field_open": "thread 'widgets::numeric_entry_tests::a_long_click_keeps_the_field_open' (141975) panicked at crates/ui-egui/src/widgets/tests_numeric_entry.rs:237:5\nthread 'widgets::numeric_entry_tests::a_long_click_keeps_the_field_open' (141975) panicked at crates/ui-egui/src/widgets/tests_numeric_entry.rs:237:5:\nthe field keeps the keyboard after a long click\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+ },
+ "судья": {
+  "пакеты": [
+   "lightcraft-meta"
+  ],
+  "не измерено": [
+   "raft-geom`\nwarning: `lightcraft-color` (manifest) generated 1 warning\n    Finished `test` profile [optimized] target(s) in 0.57s\n────────────\n Nextest run ID f3bb2d16-f0a4-4062-b7c0-9dc133a0f13c with nextest profile: neu\n    Starting 11417 tests across 39 binaries (48 tests and 30 binaries skipped)\n"
+  ]
+ }
+}
