@@ -23,5 +23,19 @@
  ],
  "ставит себе": [],
  "своя ревизия": "763a806e44bc",
- "минут всего": 0.1
+ "минут всего": 27.6,
+ "причины": {
+  "как есть": {
+   "craft-anything-formats macho::shared_parity::shared_names_and_thread_states_match": false,
+   "craft-anything-formats java_class::parity::shared_class_reports_errors_and_opcodes_match": false
+  },
+  "java": {
+   "craft-anything-formats macho::shared_parity::shared_names_and_thread_states_match": false,
+   "craft-anything-formats java_class::parity::shared_class_reports_errors_and_opcodes_match": true
+  },
+  "thread": {
+   "craft-anything-formats java_class::parity::shared_class_reports_errors_and_opcodes_match": false,
+   "craft-anything-formats macho::shared_parity::shared_names_and_thread_states_match": true
+  }
+ }
 }
