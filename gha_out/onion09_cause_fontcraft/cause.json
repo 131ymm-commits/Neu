@@ -27,5 +27,15 @@
  ],
  "ставит себе": [],
  "своя ревизия": "f21fef9a1a3d",
- "минут всего": 0.1
+ "минут всего": 39.6,
+ "причины": {
+  "как есть": {
+   "fontcraft::bin/fontcraft library::flow_tests::a_primary_click_enter_space_and_an_assistive_click_run_an_empty_section_s_row_and_other_buttons_do_not": false,
+   "fontcraft::bin/fontcraft library::flow_tests::only_a_completed_plain_click_enter_space_or_an_assistive_click_runs_an_empty_section_s_row_and_once": false
+  },
+  "click": {
+   "fontcraft::bin/fontcraft library::flow_tests::a_primary_click_enter_space_and_an_assistive_click_run_an_empty_section_s_row_and_other_buttons_do_not": true,
+   "fontcraft::bin/fontcraft library::flow_tests::only_a_completed_plain_click_enter_space_or_an_assistive_click_runs_an_empty_section_s_row_and_once": true
+  }
+ }
 }
