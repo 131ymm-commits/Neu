@@ -1,0 +1,36 @@
+{
+ "--version": [
+  0,
+  "gridcraft-cli 0.20.0"
+ ],
+ "подкоманды": [
+  "cat",
+  "check",
+  "commands",
+  "convert",
+  "eval",
+  "functions",
+  "info",
+  "mcp",
+  "run",
+  "sandbox-check",
+  "send"
+ ],
+ "разговор": {
+  "слова": [
+   "mcp",
+   "--headless",
+   "--automation-read-root",
+   "{r}",
+   "--automation-write-root",
+   "{r}"
+  ],
+  "ответила": true,
+  "о себе": {
+   "name": "gridcraft",
+   "title": "GridCraft",
+   "version": "0.20.0"
+  }
+ },
+ "инструментов": 23
+}

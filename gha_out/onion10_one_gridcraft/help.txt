@@ -1,0 +1,297 @@
+##### gridcraft-cli 
+Headless GridCraft: inspect, convert, evaluate, script and serve MCP without a window
+
+Usage: gridcraft-cli <COMMAND>
+
+Commands:
+  info           Sheets, used ranges, tables, charts and names of a workbook
+  convert        Convert a workbook: xlsx, csv, tsv, json, html or pdf, by the extension of OUT
+  eval           Evaluate one formula, optionally against a workbook
+  cat            Print a range as an aligned table or CSV
+  check          Cached-value calc oracle and XLSX round-trip fidelity of files or folders (exit 1 on any difference)
+  run            Run commands and scripts on a workbook, then save or print it
+  commands       List the commands
+  functions      List the formula functions
+  mcp            Serve MCP on stdio: the open GridCraft window while agents may use it, otherwise a headless session
+  send           Send one control-channel request to the running app
+  sandbox-check  Whether this system confines programs (no program: a confined self-test)
+  help           Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+
+Environment:
+  none: the CLI reads no environment variables of its own
+
+Exit status:
+  0  success
+  1  the command failed (for `check`, a difference was found)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### gridcraft-cli info
+Sheets, used ranges, tables, charts and names of a workbook
+
+Usage: gridcraft-cli info [OPTIONS] <FILE>
+
+Arguments:
+  <FILE>  The workbook
+
+Options:
+      --region <TAG>  The region for date-text calculation (en-US by default)
+      --json          JSON alone on stdout
+  -h, --help          Print help
+  -V, --version       Print version
+
+Exit status:
+  0  success
+  1  the command failed (for `check`, a difference was found)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### gridcraft-cli convert
+Convert a workbook: xlsx, csv, tsv, json, html or pdf, by the extension of OUT
+
+Usage: gridcraft-cli convert [OPTIONS] <INPUT> <OUTPUT>
+
+Arguments:
+  <INPUT>   The workbook to read
+  <OUTPUT>  The file to write (.xlsx, .csv, .tsv, .json, .html or .pdf)
+
+Options:
+      --region <TAG>  The region for date-text calculation (en-US by default)
+      --sheet <NAME>  The sheet to write, by name or index
+      --overwrite     Allow OUTPUT to replace the input workbook
+  -h, --help          Print help
+  -V, --version       Print version
+
+Exit status:
+  0  success
+  1  the command failed (for `check`, a difference was found)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### gridcraft-cli eval
+Evaluate one formula, optionally against a workbook
+
+Usage: gridcraft-cli eval [OPTIONS] <FORMULA>
+
+Arguments:
+  <FORMULA>  The formula; a leading `=` is optional
+
+Options:
+      --region <TAG>  The region for date-text calculation (en-US by default)
+      --in <FILE>     Evaluate against this workbook
+      --sheet <S>     The sheet to evaluate on, by name or index
+      --cell <A1>     The cell the formula sits in
+      --json          JSON alone on stdout
+  -h, --help          Print help
+  -V, --version       Print version
+
+Exit status:
+  0  success
+  1  the command failed (for `check`, a difference was found)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### gridcraft-cli cat
+Print a range as an aligned table or CSV
+
+Usage: gridcraft-cli cat [OPTIONS] <FILE>
+
+Arguments:
+  <FILE>  The workbook
+
+Options:
+      --region <TAG>    The region for date-text calculation (en-US by default)
+      --range <A1:D20>  The range to print (default: the used range)
+      --sheet <S>       The sheet to print, by name or index
+      --formulas        Show formulas instead of values
+      --csv             Print CSV instead of an aligned table
+  -h, --help            Print help
+  -V, --version         Print version
+
+Exit status:
+  0  success
+  1  the command failed (for `check`, a difference was found)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### gridcraft-cli check
+Cached-value calc oracle and XLSX round-trip fidelity of files or folders (exit 1 on any difference)
+
+Usage: gridcraft-cli check [OPTIONS] <FILE_OR_DIR>...
+
+Arguments:
+  <FILE_OR_DIR>...  Files to check, or folders to scan for .xlsx and .xlsm files
+
+Options:
+      --region <TAG>    The region for date-text calculation (en-US by default)
+      --json            JSON alone on stdout
+      --tolerance <T>   How far a cached number may differ from the recalculated one
+      --max-report <N>  How many mismatches to list per file
+  -h, --help            Print help
+  -V, --version         Print version
+
+Exit status:
+  0  success
+  1  the command failed (for `check`, a difference was found)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### gridcraft-cli run
+Run commands and scripts on a workbook, then save or print it
+
+Usage: gridcraft-cli run [OPTIONS]
+
+Options:
+      --region <TAG>     The region for date-text calculation (en-US by default)
+      --in <FILE>        Start from this workbook
+      --sample <NAME>    Start from a sample workbook
+      --cmd <ID={JSON}>  Run one command, `ID={json}`; repeatable, in order with `--script`
+      --script <FILE>    Run a script file of command lines (.jsonl); repeatable, in order with `--cmd`
+      --out <FILE>       Save the workbook here when the steps are done (by extension)
+      --overwrite        Allow `--out` to replace `--in`
+      --print <RANGE>    Print a range when the steps are done (`used` or empty: the used range); repeatable
+      --sheet <S>        The sheet `--print` shows, by name or index
+      --formulas         `--print` shows formulas instead of values
+      --csv              `--print` writes CSV instead of an aligned table
+      --quiet            Don't print each command's result
+  -h, --help             Print help
+  -V, --version          Print version
+
+A script line is `id={json}`, `id {json}`, `id`, or {"command": "id", "params": {…}}; blank lines and lines starting with # or // are skipped.
+
+Exit status:
+  0  success
+  1  the command failed (for `check`, a difference was found)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### gridcraft-cli commands
+List the commands
+
+Usage: gridcraft-cli commands [OPTIONS] [SEARCH]
+
+Arguments:
+  [SEARCH]  Only those whose id, label or menu contains this
+
+Options:
+      --search <X>  The same, as an option
+      --json        JSON alone on stdout
+  -h, --help        Print help
+  -V, --version     Print version
+
+Exit status:
+  0  success
+  1  the command failed (for `check`, a difference was found)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### gridcraft-cli functions
+List the formula functions
+
+Usage: gridcraft-cli functions [OPTIONS] [SEARCH]
+
+Arguments:
+  [SEARCH]  Only those whose name or description contains this
+
+Options:
+      --search <X>    The same, as an option
+      --category <C>  Only this category
+      --json          JSON alone on stdout
+  -h, --help          Print help
+  -V, --version       Print version
+
+Exit status:
+  0  success
+  1  the command failed (for `check`, a difference was found)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### gridcraft-cli mcp
+Serve MCP on stdio: the open GridCraft window while agents may use it, otherwise a headless session
+
+Usage: gridcraft-cli mcp [OPTIONS]
+
+Options:
+      --region <TAG>                 The region for date-text calculation; implies a headless session
+      --connect <PORT>               Drive the app started with `gridcraft --control PORT` (deprecated: plain `mcp` finds the open window itself)
+      --headless                     Serve a headless session even while the open GridCraft window is available
+      --when-closed <CHOICE>         What a tool call does while GridCraft is closed: launch (open it and wait), headless or error
+      --in <FILE>                    Serve this workbook (a headless session)
+      --sample <NAME>                Serve a sample workbook (a headless session)
+      --automation-read-root <DIR>   The folder agents may read files from; without it, no file is read
+      --automation-write-root <DIR>  The folder agents may save files to; without it, nothing is saved
+  -h, --help                         Print help
+  -V, --version                      Print version
+
+Exit status:
+  0  success
+  1  the command failed (for `check`, a difference was found)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### gridcraft-cli send
+Send one control-channel request to the running app
+
+Usage: gridcraft-cli send <PORT> <METHOD> [JSON]
+
+Arguments:
+  <PORT>    The control port of the running app
+  <METHOD>  The control-channel method
+  [JSON]    Its parameters, as JSON
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+
+Exit status:
+  0  success
+  1  the command failed (for `check`, a difference was found)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### gridcraft-cli sandbox-check
+Whether this system confines programs (no program: a confined self-test)
+
+With a program it runs that program confined, with the given read and executable paths and the system's shared libraries, passing its output and exit status through; its own lines then go to standard error. Every path is absolute. Exit status: 0 when every attempt is as required (or the program succeeded), 1 otherwise (a refused launch included), 2 when GridCraft has no sandbox for this kind of system.
+
+Usage: gridcraft-cli sandbox-check [OPTIONS] [-- <PROGRAM>...]
+
+Arguments:
+  [PROGRAM]...
+          After `--`: the program to run confined, and its arguments
+
+Options:
+      --read <PATH>
+          Let the program read this path; repeatable
+
+      --exec <PATH>
+          Let the program execute this path; repeatable
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+Exit status:
+  0  success
+  1  the command failed (for `check`, a difference was found)
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
