@@ -1,0 +1,53 @@
+{
+ "клон": "texturecraft",
+ "снимок": "b7ce09a0476635466e057dc75b9cc1540ddce437",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "craft-libs": [
+   "d5f41a7f3e67"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "winprint.rs": [
+   "08c5460c2874"
+  ],
+  "egui": [
+   "327a96f97134"
+  ],
+  "harfbuzz": [
+   "cc507829e86a"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [],
+ "ставит себе": [],
+ "своя ревизия": "d5f41a7f3e67",
+ "минут всего": 52.8,
+ "причины": {
+  "как есть": {
+   "texturecraft-ui-egui agents::tests::the_link_follows_the_switch_and_hands_requests_to_the_app": false,
+   "texturecraft-ui-egui frame_gizmo::tests::alt_mid_drag_ends_a_frame_drag": false,
+   "texturecraft-ui-egui::it auto_rebake::the_rows_icon_turns_auto_rebake_on_for_its_map_and_off_again": false,
+   "texturecraft-ui-egui::it import_resources::a_drop_of_two_projects_and_an_image_opens_both_in_order_and_queues_the_image_in_the_last": false,
+   "texturecraft-ui-egui::it import_resources::dropped_images_belong_to_the_project_open_at_their_position_in_the_drop": false,
+   "texturecraft-ui-egui::it import_resources::dropped_images_wait_for_a_usage_and_merge_into_the_open_dialog": false,
+   "texturecraft-ui-egui::it import_resources::typing_edits_the_same_prefix_after_a_drop_clears_the_filter": false,
+   "texturecraft-ui-egui::it output_templates::hovering_a_channel_swatch_shows_the_file_its_output_writes": false,
+   "texturecraft-ui-egui::it layers_panel::alt_click_on_the_eye_solos_and_a_plain_click_still_hides": false
+  },
+  "agents": {
+   "texturecraft-ui-egui agents::tests::the_link_follows_the_switch_and_hands_requests_to_the_app": true,
+   "texturecraft-ui-egui frame_gizmo::tests::alt_mid_drag_ends_a_frame_drag": false,
+   "texturecraft-ui-egui::it auto_rebake::the_rows_icon_turns_auto_rebake_on_for_its_map_and_off_again": false,
+   "texturecraft-ui-egui::it import_resources::a_drop_of_two_projects_and_an_image_opens_both_in_order_and_queues_the_image_in_the_last": false,
+   "texturecraft-ui-egui::it import_resources::dropped_images_belong_to_the_project_open_at_their_position_in_the_drop": false,
+   "texturecraft-ui-egui::it import_resources::dropped_images_wait_for_a_usage_and_merge_into_the_open_dialog": false,
+   "texturecraft-ui-egui::it import_resources::typing_edits_the_same_prefix_after_a_drop_clears_the_filter": false,
+   "texturecraft-ui-egui::it output_templates::hovering_a_channel_swatch_shows_the_file_its_output_writes": false,
+   "texturecraft-ui-egui::it layers_panel::alt_click_on_the_eye_solos_and_a_plain_click_still_hides": false
+  }
+ }
+}
