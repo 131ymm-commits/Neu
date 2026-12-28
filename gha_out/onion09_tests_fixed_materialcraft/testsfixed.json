@@ -1,0 +1,89 @@
+{
+ "клон": "materialcraft",
+ "снимок": "90845e4bcf67697fbc64daf4b9dc8d2371373ee8",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "craft-libs": [
+   "169291006561"
+  ],
+  "egui": [
+   "2bb73d8a200c"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [],
+ "ставит себе": [
+  "run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev"
+ ],
+ "своя ревизия": "169291006561",
+ "минут всего": 130.8,
+ "своя": {
+  "всего проверок": 2604,
+  "доля": "1/1",
+  "запущено": 2485,
+  "прошли оба раза": 2482,
+  "не прошли оба раза": 2,
+  "сборка, минут": 25.8,
+  "минут": 66.0,
+  "примеры непрошедших": [
+   "materialcraft-ui-egui updates_ui::tests::the_prompt_and_the_modal_results_hold_the_keyboard",
+   "materialcraft-ui-egui::it color_pickers::a_drag_in_the_parameter_colour_picker_edits_live_and_sets_the_colour"
+  ]
+ },
+ "общая": {
+  "подмен добавлено": [
+   "simplecss",
+   "skrifa",
+   "usvg"
+  ],
+  "подмен убрано": [],
+  "поднять пакетов": 10,
+  "поднялось": 10,
+  "всего проверок": 2604,
+  "доля": "1/1",
+  "запущено": 2485,
+  "прошли оба раза": 2477,
+  "не прошли оба раза": 7,
+  "сборка, минут": 25.7,
+  "минут": 64.7,
+  "примеры непрошедших": [
+   "materialcraft-ui-egui agents::tests::commands_fired_by_an_agents_last_input_stay_agent_driven",
+   "materialcraft-ui-egui agents::tests::without_the_flag_consent_turns_the_link_on",
+   "materialcraft-ui-egui shell::modality::tests::a_drop_received_behind_a_prompt_stays_refused_when_its_files_arrive_later",
+   "materialcraft-ui-egui shell::modality::tests::a_file_dropped_behind_a_prompt_does_not_reach_the_package",
+   "materialcraft-ui-egui::it color_pickers::a_drag_in_the_parameter_colour_picker_edits_live_and_sets_the_colour",
+   "materialcraft-ui-egui::it graph_properties::opening_package_bytes_preserves_focused_graph_text",
+   "materialcraft-ui-egui::it preferences_window::apply_refuses_competing_gestures_until_the_independent_edit_uses_a_different_button"
+  ]
+ },
+ "сравнение": {
+  "проверок, проходящих на своей": 2482,
+  "из них проходят на общей": 2476,
+  "сломались": 6,
+  "исчезли": 0,
+  "то так, то эдак": 0,
+  "починились": 0,
+  "какие сломались": [
+   "materialcraft-ui-egui agents::tests::commands_fired_by_an_agents_last_input_stay_agent_driven",
+   "materialcraft-ui-egui agents::tests::without_the_flag_consent_turns_the_link_on",
+   "materialcraft-ui-egui shell::modality::tests::a_drop_received_behind_a_prompt_stays_refused_when_its_files_arrive_later",
+   "materialcraft-ui-egui shell::modality::tests::a_file_dropped_behind_a_prompt_does_not_reach_the_package",
+   "materialcraft-ui-egui::it graph_properties::opening_package_bytes_preserves_focused_graph_text",
+   "materialcraft-ui-egui::it preferences_window::apply_refuses_competing_gestures_until_the_independent_edit_uses_a_different_button"
+  ],
+  "какие исчезли": []
+ },
+ "почему сломались": {
+  "materialcraft-ui-egui agents::tests::without_the_flag_consent_turns_the_link_on": "thread 'agents::tests::without_the_flag_consent_turns_the_link_on' (101814) panicked at crates/ui-egui/src/agents.rs:365:55\nthread 'agents::tests::without_the_flag_consent_turns_the_link_on' (101814) panicked at crates/ui-egui/src/agents.rs:365:55:\nnot listening while Let AI agents use this window is on: None\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "materialcraft-ui-egui agents::tests::commands_fired_by_an_agents_last_input_stay_agent_driven": "thread 'agents::tests::commands_fired_by_an_agents_last_input_stay_agent_driven' (101787) panicked at crates/ui-egui/src/agents.rs:307:9\nthread 'agents::tests::commands_fired_by_an_agents_last_input_stay_agent_driven' (101787) panicked at crates/ui-egui/src/agents.rs:307:9:\nthe agent link holds a channel\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "materialcraft-ui-egui shell::modality::tests::a_file_dropped_behind_a_prompt_does_not_reach_the_package": "thread 'shell::modality::tests::a_file_dropped_behind_a_prompt_does_not_reach_the_package' (106442) panicked at crates/ui-egui/src/shell/modality.test.rs:184:5\nthread 'shell::modality::tests::a_file_dropped_behind_a_prompt_does_not_reach_the_package' (106442) panicked at crates/ui-egui/src/shell/modality.test.rs:184:5:\nassertion `left == right` failed: the drop works once the prompt is answered\n  left: 0\n right: 1\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "materialcraft-ui-egui shell::modality::tests::a_drop_received_behind_a_prompt_stays_refused_when_its_files_arrive_later": "thread 'shell::modality::tests::a_drop_received_behind_a_prompt_stays_refused_when_its_files_arrive_later' (106428) panicked at crates/ui-egui/src/shell/modality.test.rs:218:5\nthread 'shell::modality::tests::a_drop_received_behind_a_prompt_stays_refused_when_its_files_arrive_later' (106428) panicked at crates/ui-egui/src/shell/modality.test.rs:218:5:\nassertion `left == right` failed: a fresh drop works once the prompt is answered\n  left: 0\n right: 1\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "materialcraft-ui-egui::it graph_properties::opening_package_bytes_preserves_focused_graph_text": "thread 'graph_properties::opening_package_bytes_preserves_focused_graph_text' (108878) panicked at crates/ui-egui/tests/it/graph_properties.rs:239:5\nthread 'graph_properties::opening_package_bytes_preserves_focused_graph_text' (108878) panicked at crates/ui-egui/tests/it/graph_properties.rs:239:5:\nassertion `left == right` failed\n  left: \"Canvas\"\n right: \"Dropped\"\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "materialcraft-ui-egui::it preferences_window::apply_refuses_competing_gestures_until_the_independent_edit_uses_a_different_button": "thread 'preferences_window::apply_refuses_competing_gestures_until_the_independent_edit_uses_a_different_button' (109566) panicked at crates/ui-egui/tests/it/preferences_window.rs:491:5\nthread 'preferences_window::apply_refuses_competing_gestures_until_the_independent_edit_uses_a_different_button' (109566) panicked at crates/ui-egui/tests/it/preferences_window.rs:491:5:\nassertion failed: !h.state().ui.windows.preferences\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+ }
+}
