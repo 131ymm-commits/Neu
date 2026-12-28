@@ -1,0 +1,298 @@
+[
+{
+"description": "Type one line at the CADCraft command line, exactly as a user would at an AutoCAD-style prompt. Starts commands by name or alias (LINE, L, CIRCLE, C, PLINE, RECTANG, MOVE, TRIM, OFFSET, ZOOM…) and answers the active prompt: points `x,y`, relative `@dx,dy`, polar `@dist<angle`, distances, keywords (e.g. `c` for Close), empty text = Enter. Spaces act as Enter, so `circle 0,0 5` works in one call. Returns the new prompt and command-line output, and `error` when the line was refused.",
+"inputSchema": {
+"properties": {
+"text": {
+"type": "string"
+}
+},
+"required": [
+"text"
+],
+"type": "object"
+},
+"name": "command_line"
+},
+{
+"description": "Run a multi-line script (like an AutoCAD .scr file): one or more inputs per line, blank line = Enter.",
+"inputSchema": {
+"properties": {
+"text": {
+"type": "string"
+}
+},
+"required": [
+"text"
+],
+"type": "object"
+},
+"name": "script"
+},
+{
+"description": "Run any command with JSON parameters (no prompts or dialogs). Use list_commands to find ids and parameter docs. Examples: line {points:[[0,0],[10,0]]}, circle {center:[0,0], radius:5}, layer.new {name:\"Walls\", color:\"red\", current:true}, move {handles:[\"10A\"], delta:[5,0]}, zoom {mode:\"extents\"}.",
+"inputSchema": {
+"properties": {
+"command": {
+"type": "string"
+},
+"params": {
+"type": "object"
+}
+},
+"required": [
+"command"
+],
+"type": "object"
+},
+"name": "execute"
+},
+{
+"description": "List commands with ids, labels, menu paths, aliases and parameter docs. Optional filter: a substring of the command id, label or an alias.",
+"inputSchema": {
+"properties": {
+"filter": {
+"type": "string"
+}
+},
+"type": "object"
+},
+"name": "list_commands"
+},
+{
+"description": "Summary of the active drawing, small by default on a large one: entity counts by type, extents, numbers of layers, linetypes, text styles, dimension styles, blocks and layouts, current layer, selection, view, recent undo labels and what reading the file left out. Opt-in: entities:true adds up to limit entities (default 200) with handles and geometry; layers:true, linetypes:true, textStyles:true, dimStyles:true, blocks:true, layouts:true each add that full list.",
+"inputSchema": {
+"properties": {
+"blocks": {
+"type": "boolean"
+},
+"dimStyles": {
+"type": "boolean"
+},
+"entities": {
+"type": "boolean"
+},
+"layers": {
+"type": "boolean"
+},
+"layouts": {
+"type": "boolean"
+},
+"limit": {
+"type": "integer"
+},
+"linetypes": {
+"type": "boolean"
+},
+"textStyles": {
+"type": "boolean"
+}
+},
+"type": "object"
+},
+"name": "inspect_drawing"
+},
+{
+"description": "Entities filtered by type (Line, Circle, Polyline…), layer, current selection (selected:true; active space only) and/or a window [[x0,y0],[x1,y1]] (objects whose geometry is inside or crosses it; crossing:false = entirely inside). brief:true returns handle, type, layer and a minimal geometry — a block reference as block/insert/rotation/scale and {TAG: value} attributes (a map by tag: repeated tags keep the last value; a MINSERT adds cols/rows and the spacings), a line as its endpoints, TEXT/MTEXT as insertion point and plain string; other kinds (polylines included, so bulges and widths survive) keep full geometry — much smaller on sheets full of block references. xdata:true adds each entity's extended data {APP: [[code, value], …]}; an application name (or a list of names) keeps only the entities carrying that application's data and shows it. Returns count (all matches), returned (this page) and entities; page with offset and limit (default 500).",
+"inputSchema": {
+"properties": {
+"brief": {
+"type": "boolean"
+},
+"crossing": {
+"type": "boolean"
+},
+"layer": {
+"type": "string"
+},
+"limit": {
+"minimum": 0,
+"type": "integer"
+},
+"offset": {
+"minimum": 0,
+"type": "integer"
+},
+"selected": {
+"type": "boolean"
+},
+"type": {
+"type": "string"
+},
+"window": {
+"items": {
+"items": {
+"type": "number"
+},
+"maxItems": 2,
+"minItems": 2,
+"type": "array"
+},
+"maxItems": 2,
+"minItems": 2,
+"type": "array"
+},
+"xdata": {
+"items": {
+"type": "string"
+},
+"type": [
+"boolean",
+"string",
+"array"
+]
+}
+},
+"type": "object"
+},
+"name": "query_entities"
+},
+{
+"description": "Render the active drawing to a PNG and return it as an image content block (content[0].type is \"image\", not text): fitted to the extents by default, or just the area `window` [[x0,y0],[x1,y1]] (drawing units), e.g. one sheet or one room of a large drawing. With a window and no size the image is 1600 px wide with the window's shape. `background`: \"dark\" (the canvas; the default without a plot style), \"white\" (the default with one, as a plot prints on paper), \"paper\" or \"#rrggbb\"; colour 7 is drawn white on a dark background and black on a light one, as on a plot. `plot_style`: a plot style table, e.g. \"monochrome.ctb\" (every colour black, as most plots) or \"grayscale.ctb\", which make light colours readable on white; \"none\" (or \"\") draws every object with its own properties, also in a layout that shows its own plot styles (without `plot_style` such a layout draws with its table, as on screen). An unknown background or plot style is refused.",
+"inputSchema": {
+"properties": {
+"background": {
+"description": "\"dark\" (default without plot_style), \"white\" (default with one), \"paper\" or \"#rrggbb\"",
+"type": "string"
+},
+"fit": {
+"type": "boolean"
+},
+"height": {
+"minimum": 16,
+"type": "integer"
+},
+"path": {
+"type": "string"
+},
+"plot_style": {
+"description": "a plot style table: monochrome.ctb, grayscale.ctb, default.ctb, default.stb, monochrome.stb, or one the drawing holds; \"none\" or \"\" for the objects' own properties",
+"type": "string"
+},
+"width": {
+"minimum": 16,
+"type": "integer"
+},
+"window": {
+"items": {
+"items": {
+"type": "number"
+},
+"maxItems": 2,
+"minItems": 2,
+"type": "array"
+},
+"maxItems": 2,
+"minItems": 2,
+"type": "array"
+}
+},
+"type": "object"
+},
+"name": "render"
+},
+{
+"description": "Read the drawing's texts: TEXT, MTEXT (formatting removed), block attributes and multileaders, each with its text, insertion point `at`, height, rotation, style, layer and handle. Filter by `contains` (any case; `query` is the same filter: give one, or both only with the same value), `layer`, `tag` and/or `block` (attributes only; wildcards * ? #; comma-separated lists), `layout` (texts whose insertion point is in the model area that layout's viewports show; layer visibility is not checked; model space) and/or `window` [[x0,y0],[x1,y1]] around the insertion points; page with offset and limit (default 200). Use it to find room names, sheet titles and notes without reading all the geometry.",
+"inputSchema": {
+"properties": {
+"block": {
+"type": "string"
+},
+"contains": {
+"type": "string"
+},
+"layer": {
+"type": "string"
+},
+"layout": {
+"type": "string"
+},
+"limit": {
+"minimum": 0,
+"type": "integer"
+},
+"offset": {
+"minimum": 0,
+"type": "integer"
+},
+"query": {
+"type": "string"
+},
+"tag": {
+"type": "string"
+},
+"window": {
+"items": {
+"items": {
+"type": "number"
+},
+"maxItems": 2,
+"minItems": 2,
+"type": "array"
+},
+"maxItems": 2,
+"minItems": 2,
+"type": "array"
+}
+},
+"type": "object"
+},
+"name": "find_text"
+},
+{
+"description": "Create a new drawing (imperial by default, or metric).",
+"inputSchema": {
+"properties": {
+"metric": {
+"type": "boolean"
+}
+},
+"type": "object"
+},
+"name": "new_drawing"
+},
+{
+"description": "Open a DXF or DWG file.",
+"inputSchema": {
+"properties": {
+"path": {
+"type": "string"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+},
+"name": "open"
+},
+{
+"description": "Save the drawing (DXF or DWG by extension). A .svg, .png or .pdf path exports instead: the drawing keeps its name and unsaved changes.",
+"inputSchema": {
+"properties": {
+"path": {
+"type": "string"
+}
+},
+"type": "object"
+},
+"name": "save"
+},
+{
+"description": "Press Escape: cancel the running command (or clear the selection).",
+"inputSchema": {
+"properties": {},
+"type": "object"
+},
+"name": "cancel"
+},
+{
+"description": "Where this app opens and saves files for agents. Put files the app should open in read_folder (or a folder below it) and find what it saves in write_folder. Both are usually the app's agent folder in Documents/ArtCraft/Agents; the person may have set others. null means the app has no such folder now.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"type": "object"
+},
+"name": "agent_folders"
+}
+]

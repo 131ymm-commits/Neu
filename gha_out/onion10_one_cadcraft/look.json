@@ -1,0 +1,33 @@
+{
+ "--version": [
+  0,
+  "cadcraft-cli 0.22.1 (dev)"
+ ],
+ "подкоманды": [
+  "commands",
+  "convert",
+  "info",
+  "mcp",
+  "perf",
+  "roundtrip",
+  "run",
+  "sample"
+ ],
+ "разговор": {
+  "слова": [
+   "mcp",
+   "--headless",
+   "--automation-read-root",
+   "{r}",
+   "--automation-write-root",
+   "{r}"
+  ],
+  "ответила": true,
+  "о себе": {
+   "name": "cadcraft",
+   "title": "CADCraft",
+   "version": "0.22.1"
+  }
+ },
+ "инструментов": 13
+}

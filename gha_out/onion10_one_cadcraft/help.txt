@@ -1,0 +1,310 @@
+##### cadcraft-cli 
+cadcraft-cli: headless CADCraft
+
+Usage: cadcraft-cli <COMMAND>
+
+Commands:
+  info       Print a drawing's summary as JSON
+  convert    Convert a drawing; OUT's extension picks the format (dxf, dwg, dwt, svg, png, pdf)
+  run        Open drawings (or start a new one), run scripts and commands in order, save or export the result
+  commands   Print the command catalog as JSON
+  mcp        Run the MCP server on stdio: the open CADCraft window while ArtCraft Launcher › Settings › AI agents lets agents use it, otherwise a headless drawing session
+  perf       Time the engine on a synthetic N-entity drawing (default 200000), or the canvas display-list build of a drawing, zoomed in step by step
+  sample     Write a built-in sample drawing
+  roundtrip  Open each DXF/DWG, save it as DXF and DWG, reopen and compare; writes report.md and report.json
+  help       Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+
+##### cadcraft-cli info
+Print a drawing's summary as JSON
+
+Usage: cadcraft-cli info [OPTIONS] <FILE>
+
+Arguments:
+  <FILE>  The drawing to read (dxf, dwg, svg, svgz), or a PDF whose first page opens as editable vector content
+
+Options:
+      --compact  One line of JSON instead of pretty-printed
+  -h, --help     Print help
+  -V, --version  Print version
+
+##### cadcraft-cli convert
+Convert a drawing; OUT's extension picks the format (dxf, dwg, dwt, svg, png, pdf)
+
+Image output (png 2400x1600, svg, pdf) shows model space, fitted to the drawing extents unless
+--window or --view says otherwise.
+
+Usage: cadcraft-cli convert [OPTIONS] <IN> <OUT>
+
+Arguments:
+  <IN>
+          The drawing to read (dxf, dwg, svg, svgz), or a PDF whose first page opens as editable vector content
+
+  <OUT>
+          The file to write; its extension picks the format (dxf, dwg, dwt, svg, png, pdf)
+
+Options:
+      --window <x0,y0,x1,y1>
+          Show this rectangle (drawing units, x0<x1, y0<y1), centred and scaled to fit the image without distortion. A negative x0 needs the `=` form: --window=-10,0,10,5
+
+      --view <extents|current>
+          What part of model space the image shows (case-insensitive)
+
+          Possible values:
+          - extents: Always fit the drawing extents
+          - current: The current view, as last set by zoom, pan or view.set (a freshly opened drawing's view is its extents plus a 10% margin)
+
+      --background <white|transparent>
+          SVG page background: white (default) or transparent; only the page background changes, so opaque entities such as WIPEOUT still paint as before
+
+          Possible values:
+          - white:       Keep the white page rectangle (default)
+          - transparent: Omit the white page rectangle
+
+      --in-place
+          Allow an output that is an input file, replacing the original
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+Settings:
+      --config-dir <DIR>
+          The settings folder; plotter configurations are in its `plotters` folder (default: the platform's settings folder). An empty value means no settings folder
+          
+          [env: CADCRAFT_CONFIG_DIR=]
+
+      --fontalt <FONT>
+          The font that replaces a missing one (FONTALT)
+          
+          [env: CADCRAFT_FONTALT=]
+
+      --fontfallback <FONTS>
+          The fonts tried, in order, for characters a font lacks, comma-separated (FONTFALLBACK)
+          
+          [env: CADCRAFT_FONTFALLBACK=]
+
+##### cadcraft-cli run
+Open drawings (or start a new one), run scripts and commands in order, save or export the result
+
+Drawings open in the order given, and the last one is current; without any, a new imperial drawing is used. --script, --script-file and --cmd steps run in the order given, and each --cmd prints its JSON result on one line (JSON lines); a command with no result prints nothing. --commands FILE runs a JSON array of {"command": "...", "params": {...}} entries in order like --cmd steps; it cannot be combined with --script, --script-file or --cmd, and paths inside its params are relative to the current working directory (not the JSON file's folder). Unlike --cmd, it trims leading and trailing whitespace from each "command"; an empty or whitespace-only ID is still a usage error (exit 2). The file is UTF-8, or UTF-16 with a byte-order mark (as Windows PowerShell 5.1 writes with `>`), and is limited to 16 MiB. With --commands, --params-file F.json loads a JSON object of template parameters (also UTF-8 or UTF-16 with a byte-order mark, at most 16 MiB) and repeatable --param K=V adds or overrides them (a valid JSON value, otherwise a string); both require --commands. In an entry's params, a JSON string that is solely "{{name}}" takes that parameter's typed value, and "{{expression}}" evaluates bounded arithmetic (+ - * /, parentheses, numeric parameters and pi). An entry may also carry "as": "name" (keeps its last returned handle) or "append_to": "group" (appends all returned handles); a later params string of exactly "{ref:name}" is replaced by the handle or handle array. Only placeholders written directly in the template are replaced; parameter values from --param / --params-file stay literal and are forwarded unchanged even if their text is "{last}" or "{ref:name}". An image --export (png 2400x1600, svg, pdf) shows model space: the current view if the steps changed it (zoom, pan, view.set…), otherwise the drawing extents, unless --window or --view says otherwise.
+
+Usage: cadcraft-cli run [OPTIONS] [FILE]...
+
+Arguments:
+  [FILE]...
+          Drawings to open (dxf, dwg, svg, svgz), or PDFs (their first page)
+
+Options:
+      --sample
+          Open the built-in sample drawing
+
+      --metric
+          Start a new metric drawing
+
+      --script <TEXT>
+          Command-line script text to run (`\n` separates lines)
+
+      --script-file <F.scr>
+          A script file (.scr) to run
+
+      --cmd <id {json}>
+          An engine command and its JSON parameters (default {}); see "--cmd chaining" in --help
+
+      --commands <F.json>
+          A JSON file with an array of {"command": "...", "params": {...}} entries to run in order
+
+      --param <K=V>
+          A template parameter K=V for --commands; repeatable, overrides --params-file
+
+      --params-file <F.json>
+          A JSON object file of template parameters for --commands
+
+      --save <OUT.dxf>
+          Save the drawing to this file; its extension picks the format (dxf, dwg, dwt, svg, png, pdf)
+
+      --export <OUT.png>
+          Export the drawing to this file; its extension picks the format (dxf, dwg, dwt, svg, png, pdf)
+
+      --window <x0,y0,x1,y1>
+          Show this rectangle (drawing units, x0<x1, y0<y1), centred and scaled to fit the image without distortion. A negative x0 needs the `=` form: --window=-10,0,10,5
+
+      --view <extents|current>
+          What part of model space the image shows (case-insensitive)
+
+          Possible values:
+          - extents: Always fit the drawing extents
+          - current: The current view, as last set by zoom, pan or view.set (a freshly opened drawing's view is its extents plus a 10% margin)
+
+      --background <white|transparent>
+          SVG page background: white (default) or transparent; only the page background changes, so opaque entities such as WIPEOUT still paint as before
+
+          Possible values:
+          - white:       Keep the white page rectangle (default)
+          - transparent: Omit the white page rectangle
+
+      --in-place
+          Allow an output that is an input file, replacing the original
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+Settings:
+      --config-dir <DIR>
+          The settings folder; plotter configurations are in its `plotters` folder (default: the platform's settings folder). An empty value means no settings folder
+          
+          [env: CADCRAFT_CONFIG_DIR=]
+
+      --fontalt <FONT>
+          The font that replaces a missing one (FONTALT)
+          
+          [env: CADCRAFT_FONTALT=]
+
+      --fontfallback <FONTS>
+          The fonts tried, in order, for characters a font lacks, comma-separated (FONTFALLBACK)
+          
+          [env: CADCRAFT_FONTFALLBACK=]
+
+--cmd chaining:
+  A --cmd parameter value of exactly "{last}" is replaced with the last object handle an
+  earlier --cmd in the same run returned, so a command can act on what the previous one made:
+    --cmd 'mview {"p1":[20,20],"p2":[200,150]}'        prints {"viewports":["100"]}
+    --cmd 'viewport.set {"handle":"{last}","scale":1}' changes viewport 100
+  It works in any parameter, at any depth (e.g. "handles":["{last}"]); every other string is
+  passed unchanged. With no earlier returned handle the run fails and says so.
+  Commands that only report on objects (audit, compare, constraints.dof, constraints.inspect,
+  loops, massprop, properties, shapes) leave "{last}" as it was.
+
+--commands templates:
+  --params-file F.json is a JSON object of parameters; --param K=V parses K's value as JSON when
+  valid, otherwise keeps it as a string, and overrides the file on the same key. Both need
+  --commands.
+  In an entry's params, a string solely "{{name}}" takes the parameter's typed JSON value; a
+  string solely "{{expression}}" evaluates + - * /, parentheses, numeric parameters and pi.
+  Missing variables, non-numeric operands, syntax errors, division by zero and non-finite results
+  are usage errors (exit 2) before any drawing opens.
+  An entry may set "as": "name" (its last returned handle) or "append_to": "group" (all returned
+  handles appended to a group), then a later params value of exactly "{ref:name}" is replaced by
+  the handle string or a JSON array of handles. Bindings reset when the active drawing changes,
+  like "{last}". Every entry is checked before any step runs.
+  Only placeholders written directly in the template are replaced; "{last}" or "{ref:name}" text
+  supplied through --param or --params-file is literal data, passed unchanged at any depth.
+
+##### cadcraft-cli commands
+Print the command catalog as JSON
+
+Usage: cadcraft-cli commands [OPTIONS] [FILTER]
+
+Arguments:
+  [FILTER]  Only the commands whose id or label contains this text (case-insensitive)
+
+Options:
+      --compact  One line of JSON instead of pretty-printed
+  -h, --help     Print help
+  -V, --version  Print version
+
+##### cadcraft-cli mcp
+Run the MCP server on stdio: the open CADCraft window while ArtCraft Launcher › Settings › AI agents lets agents use it, otherwise a headless drawing session
+
+Usage: cadcraft-cli mcp [OPTIONS]
+
+Options:
+      --connect <HOST:PORT>          Deprecated: plain `mcp` finds the open window by itself while the ArtCraft Launcher lets agents use CADCraft. Bridges to the app's --control port (e.g. 127.0.0.1:7979); goes in a later release
+      --headless                     Never the open window: a headless drawing session, also while the ArtCraft Launcher lets agents use CADCraft
+      --when-closed <CHOICE>         While agents may use CADCraft but it is closed: `launch` (open it and wait), `headless` (work without a window) or `error`. Default: Options › AI Agents › When CADCraft is closed
+      --lazy                         Reach the app at the first call instead of at startup, so the server can start before the app is open
+      --launch                       Like --lazy, and a call that finds nothing at HOST:PORT opens the app with that control port first (macOS)
+      --automation-read-root <DIR>   A folder the agent's commands may read from; repeat the flag for more; reads are also allowed under the write roots (headless only)
+      --automation-write-root <DIR>  A folder the agent's commands may write to, never the folder itself; repeat the flag for more (headless only)
+  -h, --help                         Print help
+  -V, --version                      Print version
+
+Settings:
+      --config-dir <DIR>      The settings folder; plotter configurations are in its `plotters` folder (default: the platform's settings folder). An empty value means no settings folder [env: CADCRAFT_CONFIG_DIR=]
+      --fontalt <FONT>        The font that replaces a missing one (FONTALT) [env: CADCRAFT_FONTALT=]
+      --fontfallback <FONTS>  The fonts tried, in order, for characters a font lacks, comma-separated (FONTFALLBACK) [env: CADCRAFT_FONTFALLBACK=]
+
+##### cadcraft-cli perf
+Time the engine on a synthetic N-entity drawing (default 200000), or the canvas display-list build of a drawing, zoomed in step by step
+
+Usage: cadcraft-cli perf [N|FILE]
+
+Arguments:
+  [N|FILE]  An entity count (clamped to 1-20000000), or a drawing to time
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+
+##### cadcraft-cli sample
+Write a built-in sample drawing
+
+Usage: cadcraft-cli sample [OPTIONS] <bracket|floorplan> <OUT>
+
+Arguments:
+  <bracket|floorplan>  Which sample [possible values: bracket, floorplan]
+  <OUT>                The file to write; its extension picks the format (dxf, dwg, dwt, svg, png, pdf)
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+
+Settings:
+      --config-dir <DIR>      The settings folder; plotter configurations are in its `plotters` folder (default: the platform's settings folder). An empty value means no settings folder [env: CADCRAFT_CONFIG_DIR=]
+      --fontalt <FONT>        The font that replaces a missing one (FONTALT) [env: CADCRAFT_FONTALT=]
+      --fontfallback <FONTS>  The fonts tried, in order, for characters a font lacks, comma-separated (FONTFALLBACK) [env: CADCRAFT_FONTFALLBACK=]
+
+##### cadcraft-cli roundtrip
+Open each DXF/DWG, save it as DXF and DWG, reopen and compare; writes report.md and report.json
+
+FOLDER defaults to $CADCRAFT_CORPUS_DIR. With CADCRAFT_CORPUS_STRICT=1 it fails when a file doesn't open, save or reopen, or loses records on save.
+
+With --baseline FILE (a folder only) it also fails when a file does worse than the baseline records: stops opening, saving or reopening, panics, or has more lost, added or changed items. --update-baseline writes the file from the run.
+
+Usage: cadcraft-cli roundtrip [OPTIONS] [FILE|FOLDER]
+
+Arguments:
+  [FILE|FOLDER]
+          A drawing, or a folder of them
+
+Options:
+      --out <DIR>
+          Where the report goes (default: `report` beside the files)
+
+      --keep-saved
+          Keep the saved files, in `saved` under the report folder
+
+      --same-format
+          Save only in each file's own format
+
+      --no-census
+          Don't count what each file holds (faster; no "read lost" column)
+
+      --tolerance <T>
+          How far numbers may move and still count as equal
+          
+          [default: 0.000001]
+
+      --baseline <FILE>
+          Check the run against this baseline (what each file may lose, add or change) and fail on a regression
+
+      --update-baseline
+          With --baseline: write the baseline from this run instead of checking it
+
+      --baseline-exact
+          With --baseline: also fail when the run is better than the baseline, so it must be lowered
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
