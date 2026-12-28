@@ -1,0 +1,1214 @@
+{
+"разговоры": [
+{
+"имя": "инструменты",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"просьбы": [
+[
+"agent_folders",
+{}
+],
+[
+"bitmap_import",
+{}
+],
+[
+"command_batch",
+{}
+],
+[
+"command_list",
+{}
+],
+[
+"command_run",
+{}
+],
+[
+"graph_new",
+{}
+],
+[
+"library_list",
+{}
+],
+[
+"material_export",
+{}
+],
+[
+"node_add",
+{}
+],
+[
+"node_connect",
+{}
+],
+[
+"node_param",
+{}
+],
+[
+"outputs_export",
+{}
+],
+[
+"package_open",
+{}
+],
+[
+"package_save",
+{}
+],
+[
+"session_inspect",
+{}
+],
+[
+"ui_input",
+{}
+],
+[
+"ui_inspect",
+{}
+],
+[
+"ui_menu_invoke",
+{}
+],
+[
+"ui_screenshot",
+{}
+],
+[
+"view_render",
+{}
+],
+[
+"view_screenshot",
+{}
+]
+]
+},
+{
+"имя": "команды 1",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"graph_new",
+{
+"template": "pbr",
+"size": 256
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "file.new"
+}
+],
+[
+"command_run",
+{
+"id": "file.newPackage"
+}
+],
+[
+"command_run",
+{
+"id": "file.open"
+}
+],
+[
+"command_run",
+{
+"id": "file.save"
+}
+],
+[
+"command_run",
+{
+"id": "file.saveAs"
+}
+],
+[
+"command_run",
+{
+"id": "file.export"
+}
+],
+[
+"command_run",
+{
+"id": "file.importBitmap"
+}
+],
+[
+"command_run",
+{
+"id": "graph.templates"
+}
+],
+[
+"command_run",
+{
+"id": "file.importVector"
+}
+],
+[
+"command_run",
+{
+"id": "graph.resource.add"
+}
+],
+[
+"command_run",
+{
+"id": "package.activate"
+}
+],
+[
+"command_run",
+{
+"id": "package.close"
+}
+],
+[
+"command_run",
+{
+"id": "package.closeAll"
+}
+],
+[
+"command_run",
+{
+"id": "file.reload"
+}
+],
+[
+"command_run",
+{
+"id": "file.saveCopyAs"
+}
+],
+[
+"command_run",
+{
+"id": "folder.create"
+}
+],
+[
+"command_run",
+{
+"id": "folder.rename"
+}
+],
+[
+"command_run",
+{
+"id": "folder.remove"
+}
+],
+[
+"command_run",
+{
+"id": "explorer.move"
+}
+],
+[
+"command_run",
+{
+"id": "folder.properties"
+}
+],
+[
+"command_run",
+{
+"id": "folder.attributes"
+}
+],
+[
+"command_run",
+{
+"id": "explorer.copy"
+}
+],
+[
+"command_run",
+{
+"id": "explorer.paste"
+}
+],
+[
+"command_run",
+{
+"id": "graph.instance.reference"
+}
+],
+[
+"command_run",
+{
+"id": "graph.instance.add"
+}
+],
+[
+"command_run",
+{
+"id": "library.functions"
+}
+],
+[
+"command_run",
+{
+"id": "library.function.add"
+}
+],
+[
+"command_run",
+{
+"id": "library.tree"
+}
+],
+[
+"command_run",
+{
+"id": "library.add"
+}
+],
+[
+"command_run",
+{
+"id": "library.reload"
+}
+],
+[
+"command_run",
+{
+"id": "graph.node.info"
+}
+],
+[
+"command_run",
+{
+"id": "file.newAtomicSample"
+}
+],
+[
+"command_run",
+{
+"id": "file.exportMaterial"
+}
+],
+[
+"command_run",
+{
+"id": "file.sendToTextureCraft"
+}
+],
+[
+"command_run",
+{
+"id": "graph.input.bind"
+}
+],
+[
+"command_run",
+{
+"id": "graph.input.unbind"
+}
+],
+[
+"command_run",
+{
+"id": "material.info"
+}
+],
+[
+"command_run",
+{
+"id": "material.cook"
+}
+],
+[
+"command_run",
+{
+"id": "edit.copy"
+}
+],
+[
+"command_run",
+{
+"id": "edit.cut"
+}
+]
+]
+},
+{
+"имя": "команды 2",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"graph_new",
+{
+"template": "pbr",
+"size": 256
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "edit.paste"
+}
+],
+[
+"command_run",
+{
+"id": "edit.duplicate"
+}
+],
+[
+"command_run",
+{
+"id": "edit.pasteWithoutLinks"
+}
+],
+[
+"command_run",
+{
+"id": "edit.duplicateWithoutLinks"
+}
+],
+[
+"command_run",
+{
+"id": "edit.delete"
+}
+],
+[
+"command_run",
+{
+"id": "edit.deleteRelink"
+}
+],
+[
+"command_run",
+{
+"id": "edit.selectAll"
+}
+],
+[
+"command_run",
+{
+"id": "edit.selectNone"
+}
+],
+[
+"command_run",
+{
+"id": "session.history"
+}
+],
+[
+"command_run",
+{
+"id": "edit.undo"
+}
+],
+[
+"command_run",
+{
+"id": "edit.redo"
+}
+],
+[
+"command_run",
+{
+"id": "library.cache.configure"
+}
+],
+[
+"command_run",
+{
+"id": "library.cache.clear"
+}
+],
+[
+"command_run",
+{
+"id": "session.resources"
+}
+],
+[
+"command_run",
+{
+"id": "graph.grid.size"
+}
+],
+[
+"command_run",
+{
+"id": "graph.function.edit"
+}
+],
+[
+"command_run",
+{
+"id": "graph.pattern.edit"
+}
+],
+[
+"command_run",
+{
+"id": "edit.finish"
+}
+],
+[
+"command_run",
+{
+"id": "graph.open"
+}
+],
+[
+"command_run",
+{
+"id": "graph.delete"
+}
+],
+[
+"command_run",
+{
+"id": "graph.duplicate"
+}
+],
+[
+"command_run",
+{
+"id": "graph.size"
+}
+],
+[
+"command_run",
+{
+"id": "graph.seed"
+}
+],
+[
+"command_run",
+{
+"id": "graph.format"
+}
+],
+[
+"command_run",
+{
+"id": "graph.cook"
+}
+],
+[
+"command_run",
+{
+"id": "graph.exposed.set"
+}
+],
+[
+"command_run",
+{
+"id": "graph.exposed.delete"
+}
+],
+[
+"command_run",
+{
+"id": "graph.preset.save"
+}
+],
+[
+"command_run",
+{
+"id": "graph.preset.apply"
+}
+],
+[
+"command_run",
+{
+"id": "graph.preset.delete"
+}
+],
+[
+"command_run",
+{
+"id": "graph.select"
+}
+],
+[
+"command_run",
+{
+"id": "graph.selectUpstream"
+}
+],
+[
+"command_run",
+{
+"id": "graph.selectDownstream"
+}
+],
+[
+"command_run",
+{
+"id": "graph.createFromSelection"
+}
+],
+[
+"command_run",
+{
+"id": "graph.tab.close"
+}
+],
+[
+"command_run",
+{
+"id": "graph.tab.next"
+}
+],
+[
+"command_run",
+{
+"id": "graph.tab.previous"
+}
+],
+[
+"command_run",
+{
+"id": "graph.find"
+}
+],
+[
+"command_run",
+{
+"id": "graph.removeUnused"
+}
+],
+[
+"command_run",
+{
+"id": "graph.resetComputed"
+}
+]
+]
+},
+{
+"имя": "команды 3",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"graph_new",
+{
+"template": "pbr",
+"size": 256
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "file.exportPsd"
+}
+],
+[
+"command_run",
+{
+"id": "graph.exposed.prepare"
+}
+],
+[
+"command_run",
+{
+"id": "graph.exposed.add"
+}
+],
+[
+"command_run",
+{
+"id": "graph.rename"
+}
+],
+[
+"command_run",
+{
+"id": "graph.properties"
+}
+],
+[
+"command_run",
+{
+"id": "graph.attributes"
+}
+],
+[
+"command_run",
+{
+"id": "graph.align"
+}
+],
+[
+"command_run",
+{
+"id": "graph.annotation.select"
+}
+],
+[
+"command_run",
+{
+"id": "graph.frame.add"
+}
+],
+[
+"command_run",
+{
+"id": "graph.frame.edit"
+}
+],
+[
+"command_run",
+{
+"id": "graph.frame.delete"
+}
+],
+[
+"command_run",
+{
+"id": "graph.frame.move"
+}
+],
+[
+"command_run",
+{
+"id": "graph.function.set"
+}
+],
+[
+"command_run",
+{
+"id": "graph.function.node.info"
+}
+],
+[
+"command_run",
+{
+"id": "graph.function.variables"
+}
+],
+[
+"command_run",
+{
+"id": "session.environment"
+}
+],
+[
+"command_run",
+{
+"id": "graph.context"
+}
+],
+[
+"command_run",
+{
+"id": "graph.comment.add"
+}
+],
+[
+"command_run",
+{
+"id": "graph.comment.edit"
+}
+],
+[
+"command_run",
+{
+"id": "graph.comment.delete"
+}
+],
+[
+"command_run",
+{
+"id": "graph.pin.add"
+}
+],
+[
+"command_run",
+{
+"id": "graph.pin.edit"
+}
+],
+[
+"command_run",
+{
+"id": "graph.pin.delete"
+}
+],
+[
+"command_run",
+{
+"id": "graph.node.add"
+}
+],
+[
+"command_run",
+{
+"id": "graph.node.move"
+}
+],
+[
+"command_run",
+{
+"id": "graph.node.rename"
+}
+],
+[
+"command_run",
+{
+"id": "graph.node.disable"
+}
+],
+[
+"command_run",
+{
+"id": "graph.node.levels.invert"
+}
+],
+[
+"command_run",
+{
+"id": "graph.node.levels.auto"
+}
+],
+[
+"command_run",
+{
+"id": "graph.node.fx_map.auto_level"
+}
+],
+[
+"command_run",
+{
+"id": "graph.node.param"
+}
+],
+[
+"command_run",
+{
+"id": "graph.node.input_setting"
+}
+],
+[
+"command_run",
+{
+"id": "graph.node.portal"
+}
+],
+[
+"command_run",
+{
+"id": "graph.node.port_settings"
+}
+],
+[
+"command_run",
+{
+"id": "graph.node.output_settings"
+}
+],
+[
+"command_run",
+{
+"id": "graph.node.base"
+}
+],
+[
+"command_run",
+{
+"id": "graph.node.function"
+}
+],
+[
+"command_run",
+{
+"id": "graph.node.function.edit"
+}
+],
+[
+"command_run",
+{
+"id": "graph.node.reset"
+}
+],
+[
+"command_run",
+{
+"id": "graph.node.bind"
+}
+]
+]
+},
+{
+"имя": "команды 4",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"graph_new",
+{
+"template": "pbr",
+"size": 256
+}
+]
+],
+"просьбы": [
+[
+"command_run",
+{
+"id": "graph.node.parameterInfo"
+}
+],
+[
+"command_run",
+{
+"id": "graph.node.edit"
+}
+],
+[
+"command_run",
+{
+"id": "graph.pattern.set"
+}
+],
+[
+"command_run",
+{
+"id": "graph.connect"
+}
+],
+[
+"command_run",
+{
+"id": "graph.disconnect"
+}
+],
+[
+"command_run",
+{
+"id": "graph.node.value_input"
+}
+],
+[
+"command_run",
+{
+"id": "view.2d"
+}
+],
+[
+"command_run",
+{
+"id": "view.3d"
+}
+],
+[
+"command_run",
+{
+"id": "view.3d.loadMesh"
+}
+],
+[
+"command_run",
+{
+"id": "view.3d.useResource"
+}
+],
+[
+"command_run",
+{
+"id": "view.3d.reset"
+}
+],
+[
+"command_run",
+{
+"id": "library.list"
+}
+],
+[
+"command_run",
+{
+"id": "session.inspect"
+}
+],
+[
+"command_run",
+{
+"id": "view.3d.saveRender"
+}
+],
+[
+"command_run",
+{
+"id": "view.3d.exportGeometry"
+}
+],
+[
+"command_run",
+{
+"id": "view.3d.exportLayers"
+}
+],
+[
+"command_run",
+{
+"id": "view.3d.createResource"
+}
+],
+[
+"command_run",
+{
+"id": "view.2d.copyImage"
+}
+],
+[
+"command_run",
+{
+"id": "view.3d.viewpoint"
+}
+],
+[
+"command_run",
+{
+"id": "view.3d.frame"
+}
+],
+[
+"command_run",
+{
+"id": "view.3d.resetCamera"
+}
+],
+[
+"command_run",
+{
+"id": "view.3d.resetLights"
+}
+],
+[
+"command_run",
+{
+"id": "view.3d.resetEnvironment"
+}
+],
+[
+"command_run",
+{
+"id": "view.3d.resetMaterial"
+}
+],
+[
+"command_run",
+{
+"id": "view.3d.material.add"
+}
+],
+[
+"command_run",
+{
+"id": "view.3d.material.remove"
+}
+],
+[
+"command_run",
+{
+"id": "view.3d.saveDefault"
+}
+],
+[
+"command_run",
+{
+"id": "view.3d.saveState"
+}
+],
+[
+"command_run",
+{
+"id": "view.3d.loadState"
+}
+],
+[
+"command_run",
+{
+"id": "file.saveAll"
+}
+],
+[
+"command_run",
+{
+"id": "view.3d.outputs"
+}
+],
+[
+"command_run",
+{
+"id": "view.3d.assign"
+}
+],
+[
+"command_run",
+{
+"id": "view.3d.clear"
+}
+],
+[
+"command_run",
+{
+"id": "graph.wire.insertDot"
+}
+],
+[
+"command_run",
+{
+"id": "graph.wire.delete"
+}
+],
+[
+"command_run",
+{
+"id": "graph.wire.swap"
+}
+]
+]
+}
+],
+"файлы": [
+{
+"имя": "материал",
+"ждать": 240,
+"команды": [
+[
+"new",
+"pbr",
+"{r}/pbr.sbs",
+"--size",
+"256"
+],
+[
+"new",
+"atomics",
+"{r}/atoms.sbs",
+"--size",
+"256"
+],
+[
+"cook",
+"{r}/pbr.sbs",
+"--size",
+"128"
+],
+[
+"export",
+"--out",
+"{r}/maps",
+"--size",
+"128",
+"--format",
+"png",
+"{r}/pbr.sbs"
+],
+[
+"export",
+"--out",
+"{r}/exr",
+"--size",
+"64",
+"--format",
+"exr",
+"{r}/atoms.sbs"
+],
+[
+"export",
+"--out",
+"{r}/x",
+"--size",
+"64",
+"--profile",
+"materialx",
+"--normal-format",
+"opengl",
+"{r}/pbr.sbs"
+],
+[
+"render",
+"--size",
+"160x120",
+"--view",
+"2d",
+"{r}/pbr.sbs",
+"{r}/view.png"
+],
+[
+"info",
+"{r}/pbr.sbs"
+],
+[
+"nodes"
+]
+]
+}
+],
+"убрано молчащих": 0
+}

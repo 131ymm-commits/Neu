@@ -1,0 +1,3209 @@
+{
+"разговоры": [
+{
+"имя": "инструменты",
+"слова": [
+"mcp",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"просьбы": [
+[
+"execute",
+{}
+],
+[
+"commands",
+{}
+],
+[
+"inspect",
+{}
+],
+[
+"run_script",
+{}
+],
+[
+"ui_widgets",
+{}
+],
+[
+"ui_click",
+{}
+],
+[
+"ui_drag",
+{}
+],
+[
+"ui_scroll",
+{}
+],
+[
+"ui_key",
+{}
+],
+[
+"ui_release",
+{}
+],
+[
+"ui_text",
+{}
+],
+[
+"ui_screenshot",
+{}
+]
+]
+},
+{
+"имя": "команды 1",
+"слова": [
+"mcp",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "file.new"
+}
+],
+[
+"execute",
+{
+"command": "file.newFromTemplate"
+}
+],
+[
+"execute",
+{
+"command": "file.open"
+}
+],
+[
+"execute",
+{
+"command": "file.save"
+}
+],
+[
+"execute",
+{
+"command": "file.saveAs"
+}
+],
+[
+"execute",
+{
+"command": "file.export"
+}
+],
+[
+"execute",
+{
+"command": "file.saveNewVersion"
+}
+],
+[
+"execute",
+{
+"command": "file.revert"
+}
+],
+[
+"execute",
+{
+"command": "file.importMidi"
+}
+],
+[
+"execute",
+{
+"command": "file.exportMidi"
+}
+],
+[
+"execute",
+{
+"command": "file.exportStems"
+}
+],
+[
+"execute",
+{
+"command": "file.exit"
+}
+],
+[
+"execute",
+{
+"command": "help.welcome"
+}
+],
+[
+"execute",
+{
+"command": "help.about"
+}
+],
+[
+"execute",
+{
+"command": "file.importSample"
+}
+],
+[
+"execute",
+{
+"command": "file.openDemo"
+}
+],
+[
+"execute",
+{
+"command": "edit.undo"
+}
+],
+[
+"execute",
+{
+"command": "edit.step"
+}
+],
+[
+"execute",
+{
+"command": "edit.redo"
+}
+],
+[
+"execute",
+{
+"command": "transport.play"
+}
+],
+[
+"execute",
+{
+"command": "transport.stop"
+}
+],
+[
+"execute",
+{
+"command": "transport.toggle"
+}
+],
+[
+"execute",
+{
+"command": "transport.panic"
+}
+],
+[
+"execute",
+{
+"command": "options.metronome"
+}
+],
+[
+"execute",
+{
+"command": "transport.halfSpeed"
+}
+],
+[
+"execute",
+{
+"command": "options.typingKeyboard"
+}
+],
+[
+"execute",
+{
+"command": "options.playCutNotes"
+}
+],
+[
+"execute",
+{
+"command": "transport.swing"
+}
+],
+[
+"execute",
+{
+"command": "transport.seek"
+}
+],
+[
+"execute",
+{
+"command": "transport.tempo"
+}
+],
+[
+"execute",
+{
+"command": "transport.masterPitch"
+}
+],
+[
+"execute",
+{
+"command": "transport.mode"
+}
+],
+[
+"execute",
+{
+"command": "channel.add"
+}
+],
+[
+"execute",
+{
+"command": "channel.remove"
+}
+],
+[
+"execute",
+{
+"command": "channel.clone"
+}
+],
+[
+"execute",
+{
+"command": "channel.move"
+}
+],
+[
+"execute",
+{
+"command": "channel.set"
+}
+],
+[
+"execute",
+{
+"command": "channel.param"
+}
+],
+[
+"execute",
+{
+"command": "channel.sample"
+}
+],
+[
+"execute",
+{
+"command": "channel.select"
+}
+]
+]
+},
+{
+"имя": "команды 2",
+"слова": [
+"mcp",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "channel.step"
+}
+],
+[
+"execute",
+{
+"command": "channel.noteOn"
+}
+],
+[
+"execute",
+{
+"command": "channel.noteOff"
+}
+],
+[
+"execute",
+{
+"command": "channel.bend"
+}
+],
+[
+"execute",
+{
+"command": "channel.pressure"
+}
+],
+[
+"execute",
+{
+"command": "pattern.add"
+}
+],
+[
+"execute",
+{
+"command": "pattern.firstEmpty"
+}
+],
+[
+"execute",
+{
+"command": "pattern.nextEmpty"
+}
+],
+[
+"execute",
+{
+"command": "pattern.nextEmptyNoName"
+}
+],
+[
+"execute",
+{
+"command": "pattern.insert"
+}
+],
+[
+"execute",
+{
+"command": "pattern.moveUp"
+}
+],
+[
+"execute",
+{
+"command": "pattern.moveDown"
+}
+],
+[
+"execute",
+{
+"command": "pattern.transpose"
+}
+],
+[
+"execute",
+{
+"command": "pattern.randomColor"
+}
+],
+[
+"execute",
+{
+"command": "pattern.splitByChannel"
+}
+],
+[
+"execute",
+{
+"command": "pattern.clone"
+}
+],
+[
+"execute",
+{
+"command": "pattern.remove"
+}
+],
+[
+"execute",
+{
+"command": "pattern.clear"
+}
+],
+[
+"execute",
+{
+"command": "pattern.set"
+}
+],
+[
+"execute",
+{
+"command": "pattern.select"
+}
+],
+[
+"execute",
+{
+"command": "note.add"
+}
+],
+[
+"execute",
+{
+"command": "note.set"
+}
+],
+[
+"execute",
+{
+"command": "note.remove"
+}
+],
+[
+"execute",
+{
+"command": "note.edit"
+}
+],
+[
+"execute",
+{
+"command": "note.removeMany"
+}
+],
+[
+"execute",
+{
+"command": "note.stacked"
+}
+],
+[
+"execute",
+{
+"command": "note.duplicate"
+}
+],
+[
+"execute",
+{
+"command": "edit.copy"
+}
+],
+[
+"execute",
+{
+"command": "edit.cut"
+}
+],
+[
+"execute",
+{
+"command": "edit.paste"
+}
+],
+[
+"execute",
+{
+"command": "note.pastePattern"
+}
+],
+[
+"execute",
+{
+"command": "note.clear"
+}
+],
+[
+"execute",
+{
+"command": "playlist.addClip"
+}
+],
+[
+"execute",
+{
+"command": "playlist.setClip"
+}
+],
+[
+"execute",
+{
+"command": "playlist.removeClip"
+}
+],
+[
+"execute",
+{
+"command": "playlist.track"
+}
+],
+[
+"execute",
+{
+"command": "playlist.trackHeight"
+}
+],
+[
+"execute",
+{
+"command": "playlist.resetEmptyTracks"
+}
+],
+[
+"execute",
+{
+"command": "automation.add"
+}
+],
+[
+"execute",
+{
+"command": "automation.points"
+}
+]
+]
+},
+{
+"имя": "команды 3",
+"слова": [
+"mcp",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "automation.point"
+}
+],
+[
+"execute",
+{
+"command": "automation.removePoint"
+}
+],
+[
+"execute",
+{
+"command": "automation.remove"
+}
+],
+[
+"execute",
+{
+"command": "automation.favorite"
+}
+],
+[
+"execute",
+{
+"command": "mixer.set"
+}
+],
+[
+"execute",
+{
+"command": "mixer.select"
+}
+],
+[
+"execute",
+{
+"command": "mixer.addEffect"
+}
+],
+[
+"execute",
+{
+"command": "mixer.removeEffect"
+}
+],
+[
+"execute",
+{
+"command": "mixer.effect"
+}
+],
+[
+"execute",
+{
+"command": "view.browser"
+}
+],
+[
+"execute",
+{
+"command": "view.channelRack"
+}
+],
+[
+"execute",
+{
+"command": "view.pianoRoll"
+}
+],
+[
+"execute",
+{
+"command": "view.playlist"
+}
+],
+[
+"execute",
+{
+"command": "view.mixer"
+}
+],
+[
+"execute",
+{
+"command": "view.closeAll"
+}
+],
+[
+"execute",
+{
+"command": "file.recover"
+}
+],
+[
+"execute",
+{
+"command": "file.discardRecovery"
+}
+],
+[
+"execute",
+{
+"command": "playlist.snap"
+}
+],
+[
+"execute",
+{
+"command": "playlist.duplicateClip"
+}
+],
+[
+"execute",
+{
+"command": "playlist.sliceClip"
+}
+],
+[
+"execute",
+{
+"command": "playlist.moveClips"
+}
+],
+[
+"execute",
+{
+"command": "playlist.quantizeClips"
+}
+],
+[
+"execute",
+{
+"command": "playlist.removeClips"
+}
+],
+[
+"execute",
+{
+"command": "playlist.duplicateClips"
+}
+],
+[
+"execute",
+{
+"command": "playlist.muteClips"
+}
+],
+[
+"execute",
+{
+"command": "playlist.makeUnique"
+}
+],
+[
+"execute",
+{
+"command": "playlist.duplicateUnique"
+}
+],
+[
+"execute",
+{
+"command": "playlist.soloTrack"
+}
+],
+[
+"execute",
+{
+"command": "transport.loop"
+}
+],
+[
+"execute",
+{
+"command": "transport.clearLoop"
+}
+],
+[
+"execute",
+{
+"command": "playlist.insertSpace"
+}
+],
+[
+"execute",
+{
+"command": "playlist.deleteSpace"
+}
+],
+[
+"execute",
+{
+"command": "playlist.selectTime"
+}
+],
+[
+"execute",
+{
+"command": "playlist.selectSpan"
+}
+],
+[
+"execute",
+{
+"command": "playlist.cutTime"
+}
+],
+[
+"execute",
+{
+"command": "playlist.copyTime"
+}
+],
+[
+"execute",
+{
+"command": "playlist.deleteTime"
+}
+],
+[
+"execute",
+{
+"command": "playlist.pasteTime"
+}
+],
+[
+"execute",
+{
+"command": "playlist.insertSilence"
+}
+],
+[
+"execute",
+{
+"command": "playlist.insertTime"
+}
+]
+]
+},
+{
+"имя": "команды 4",
+"слова": [
+"mcp",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "playlist.loopSelection"
+}
+],
+[
+"execute",
+{
+"command": "playlist.markTime"
+}
+],
+[
+"execute",
+{
+"command": "playlist.selectStacked"
+}
+],
+[
+"execute",
+{
+"command": "playlist.selectOverlapping"
+}
+],
+[
+"execute",
+{
+"command": "playlist.selectClipsInTime"
+}
+],
+[
+"execute",
+{
+"command": "playlist.copyClips"
+}
+],
+[
+"execute",
+{
+"command": "playlist.cutClips"
+}
+],
+[
+"execute",
+{
+"command": "playlist.pasteClips"
+}
+],
+[
+"execute",
+{
+"command": "playlist.insertTrack"
+}
+],
+[
+"execute",
+{
+"command": "playlist.deleteTrack"
+}
+],
+[
+"execute",
+{
+"command": "playlist.moveTrack"
+}
+],
+[
+"execute",
+{
+"command": "playlist.groupTracks"
+}
+],
+[
+"execute",
+{
+"command": "playlist.ungroupTracks"
+}
+],
+[
+"execute",
+{
+"command": "playlist.trackGroup"
+}
+],
+[
+"execute",
+{
+"command": "playlist.zoomFit"
+}
+],
+[
+"execute",
+{
+"command": "playlist.zoomSelection"
+}
+],
+[
+"execute",
+{
+"command": "marker.add"
+}
+],
+[
+"execute",
+{
+"command": "marker.set"
+}
+],
+[
+"execute",
+{
+"command": "marker.signature"
+}
+],
+[
+"execute",
+{
+"command": "playlist.timeSignature"
+}
+],
+[
+"execute",
+{
+"command": "marker.remove"
+}
+],
+[
+"execute",
+{
+"command": "marker.next"
+}
+],
+[
+"execute",
+{
+"command": "marker.prev"
+}
+],
+[
+"execute",
+{
+"command": "transport.toMarker"
+}
+],
+[
+"execute",
+{
+"command": "playlist.quantizeJumps"
+}
+],
+[
+"execute",
+{
+"command": "channel.moveUp"
+}
+],
+[
+"execute",
+{
+"command": "channel.moveDown"
+}
+],
+[
+"execute",
+{
+"command": "channel.sort"
+}
+],
+[
+"execute",
+{
+"command": "channel.fillSteps"
+}
+],
+[
+"execute",
+{
+"command": "channel.routeToFree"
+}
+],
+[
+"execute",
+{
+"command": "channel.routeFrom"
+}
+],
+[
+"execute",
+{
+"command": "options.project"
+}
+],
+[
+"execute",
+{
+"command": "view.tempoTapper"
+}
+],
+[
+"execute",
+{
+"command": "view.undoHistory"
+}
+],
+[
+"execute",
+{
+"command": "edit.history"
+}
+],
+[
+"execute",
+{
+"command": "channel.selectUnused"
+}
+],
+[
+"execute",
+{
+"command": "playlist.stepDraw"
+}
+],
+[
+"execute",
+{
+"command": "playlist.stretchMode"
+}
+],
+[
+"execute",
+{
+"command": "arrangement.add"
+}
+],
+[
+"execute",
+{
+"command": "arrangement.clone"
+}
+]
+]
+},
+{
+"имя": "команды 5",
+"слова": [
+"mcp",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "arrangement.select"
+}
+],
+[
+"execute",
+{
+"command": "arrangement.rename"
+}
+],
+[
+"execute",
+{
+"command": "arrangement.remove"
+}
+],
+[
+"execute",
+{
+"command": "arrangement.move"
+}
+],
+[
+"execute",
+{
+"command": "arrangement.layer"
+}
+],
+[
+"execute",
+{
+"command": "playlist.crossfade"
+}
+],
+[
+"execute",
+{
+"command": "playlist.split"
+}
+],
+[
+"execute",
+{
+"command": "playlist.chop"
+}
+],
+[
+"execute",
+{
+"command": "playlist.chopMarkers"
+}
+],
+[
+"execute",
+{
+"command": "playlist.stripSilence"
+}
+],
+[
+"execute",
+{
+"command": "playlist.mergeAutomation"
+}
+],
+[
+"execute",
+{
+"command": "preset.list"
+}
+],
+[
+"execute",
+{
+"command": "preset.apply"
+}
+],
+[
+"execute",
+{
+"command": "options.recordAudio"
+}
+],
+[
+"execute",
+{
+"command": "record.import"
+}
+],
+[
+"execute",
+{
+"command": "options.monitorInput"
+}
+],
+[
+"execute",
+{
+"command": "playlist.armTrack"
+}
+],
+[
+"execute",
+{
+"command": "playlist.useTake"
+}
+],
+[
+"execute",
+{
+"command": "playlist.deleteOtherTakes"
+}
+],
+[
+"execute",
+{
+"command": "options.precount"
+}
+],
+[
+"execute",
+{
+"command": "options.startOnInput"
+}
+],
+[
+"execute",
+{
+"command": "options.blendNotes"
+}
+],
+[
+"execute",
+{
+"command": "options.stepEdit"
+}
+],
+[
+"execute",
+{
+"command": "options.loopRecord"
+}
+],
+[
+"execute",
+{
+"command": "options.recordSteps"
+}
+],
+[
+"execute",
+{
+"command": "options.punch"
+}
+],
+[
+"execute",
+{
+"command": "options.rememberStart"
+}
+],
+[
+"execute",
+{
+"command": "options.autoScroll"
+}
+],
+[
+"execute",
+{
+"command": "options.smoothScroll"
+}
+],
+[
+"execute",
+{
+"command": "options.recordAutomation"
+}
+],
+[
+"execute",
+{
+"command": "options.playOnRecord"
+}
+],
+[
+"execute",
+{
+"command": "options.disarmOnStop"
+}
+],
+[
+"execute",
+{
+"command": "transport.record"
+}
+],
+[
+"execute",
+{
+"command": "transport.cancelRecording"
+}
+],
+[
+"execute",
+{
+"command": "tools.recordAudio"
+}
+],
+[
+"execute",
+{
+"command": "tools.dumpScoreLog"
+}
+],
+[
+"execute",
+{
+"command": "tools.clearScoreLog"
+}
+],
+[
+"execute",
+{
+"command": "record.key"
+}
+],
+[
+"execute",
+{
+"command": "record.rest"
+}
+],
+[
+"execute",
+{
+"command": "record.pass"
+}
+]
+]
+},
+{
+"имя": "команды 6",
+"слова": [
+"mcp",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "mixer.route"
+}
+],
+[
+"execute",
+{
+"command": "mixer.moveEffect"
+}
+],
+[
+"execute",
+{
+"command": "mixer.reset"
+}
+],
+[
+"execute",
+{
+"command": "mixer.send"
+}
+],
+[
+"execute",
+{
+"command": "mixer.routeTo"
+}
+],
+[
+"execute",
+{
+"command": "mixer.sidechain"
+}
+],
+[
+"execute",
+{
+"command": "mixer.soloOnly"
+}
+],
+[
+"execute",
+{
+"command": "mixer.soloRouted"
+}
+],
+[
+"execute",
+{
+"command": "mixer.moveInsert"
+}
+],
+[
+"execute",
+{
+"command": "mixer.addInsert"
+}
+],
+[
+"execute",
+{
+"command": "mixer.removeInsert"
+}
+],
+[
+"execute",
+{
+"command": "mixer.trimUnused"
+}
+],
+[
+"execute",
+{
+"command": "mixer.duplicate"
+}
+],
+[
+"execute",
+{
+"command": "mixer.saveState"
+}
+],
+[
+"execute",
+{
+"command": "mixer.loadState"
+}
+],
+[
+"execute",
+{
+"command": "mixer.replaceEffect"
+}
+],
+[
+"execute",
+{
+"command": "mixer.copyEffect"
+}
+],
+[
+"execute",
+{
+"command": "mixer.pasteEffect"
+}
+],
+[
+"execute",
+{
+"command": "mixer.linkEffect"
+}
+],
+[
+"execute",
+{
+"command": "mixer.layout"
+}
+],
+[
+"execute",
+{
+"command": "browser.addFolder"
+}
+],
+[
+"execute",
+{
+"command": "browser.removeFolder"
+}
+],
+[
+"execute",
+{
+"command": "browser.folders"
+}
+],
+[
+"execute",
+{
+"command": "browser.list"
+}
+],
+[
+"execute",
+{
+"command": "browser.search"
+}
+],
+[
+"execute",
+{
+"command": "browser.favorite"
+}
+],
+[
+"execute",
+{
+"command": "browser.favorites"
+}
+],
+[
+"execute",
+{
+"command": "browser.tag"
+}
+],
+[
+"execute",
+{
+"command": "browser.tags"
+}
+],
+[
+"execute",
+{
+"command": "browser.preview"
+}
+],
+[
+"execute",
+{
+"command": "browser.stopPreview"
+}
+],
+[
+"execute",
+{
+"command": "tools.browserFind"
+}
+],
+[
+"execute",
+{
+"command": "pattern.setRenderMasterFx"
+}
+],
+[
+"execute",
+{
+"command": "pattern.quickRender"
+}
+],
+[
+"execute",
+{
+"command": "pattern.render"
+}
+],
+[
+"execute",
+{
+"command": "pattern.renderAndReplace"
+}
+],
+[
+"execute",
+{
+"command": "playlist.consolidate"
+}
+],
+[
+"execute",
+{
+"command": "playlist.freezeTrack"
+}
+],
+[
+"execute",
+{
+"command": "playlist.unfreezeTrack"
+}
+],
+[
+"execute",
+{
+"command": "mixer.renderTracks"
+}
+]
+]
+},
+{
+"имя": "команды 7",
+"слова": [
+"mcp",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "options.projectInfo"
+}
+],
+[
+"execute",
+{
+"command": "file.saveAsTemplate"
+}
+],
+[
+"execute",
+{
+"command": "file.exportData"
+}
+],
+[
+"execute",
+{
+"command": "tools.purgeAudioClips"
+}
+],
+[
+"execute",
+{
+"command": "help.diagnostics"
+}
+],
+[
+"execute",
+{
+"command": "view.closePlugins"
+}
+],
+[
+"execute",
+{
+"command": "view.arrange"
+}
+],
+[
+"execute",
+{
+"command": "file.templates"
+}
+],
+[
+"execute",
+{
+"command": "file.exportFlac"
+}
+],
+[
+"execute",
+{
+"command": "file.exportMp3"
+}
+],
+[
+"execute",
+{
+"command": "file.exportOgg"
+}
+],
+[
+"execute",
+{
+"command": "file.exportZip"
+}
+],
+[
+"execute",
+{
+"command": "file.openZip"
+}
+],
+[
+"execute",
+{
+"command": "piano.scale"
+}
+],
+[
+"execute",
+{
+"command": "piano.snap"
+}
+],
+[
+"execute",
+{
+"command": "note.quantize"
+}
+],
+[
+"execute",
+{
+"command": "note.legato"
+}
+],
+[
+"execute",
+{
+"command": "note.staccato"
+}
+],
+[
+"execute",
+{
+"command": "note.chord"
+}
+],
+[
+"execute",
+{
+"command": "note.arpeggiate"
+}
+],
+[
+"execute",
+{
+"command": "note.strum"
+}
+],
+[
+"execute",
+{
+"command": "note.randomize"
+}
+],
+[
+"execute",
+{
+"command": "note.humanize"
+}
+],
+[
+"execute",
+{
+"command": "note.scaleLevels"
+}
+],
+[
+"execute",
+{
+"command": "note.lfo"
+}
+],
+[
+"execute",
+{
+"command": "note.thin"
+}
+],
+[
+"execute",
+{
+"command": "note.chop"
+}
+],
+[
+"execute",
+{
+"command": "note.flip"
+}
+],
+[
+"execute",
+{
+"command": "note.rotate"
+}
+],
+[
+"execute",
+{
+"command": "note.claw"
+}
+],
+[
+"execute",
+{
+"command": "note.flam"
+}
+],
+[
+"execute",
+{
+"command": "note.scale"
+}
+],
+[
+"execute",
+{
+"command": "note.limit"
+}
+],
+[
+"execute",
+{
+"command": "note.slice"
+}
+],
+[
+"execute",
+{
+"command": "note.glue"
+}
+],
+[
+"execute",
+{
+"command": "note.stretch"
+}
+],
+[
+"execute",
+{
+"command": "pianoRoll.insertSpace"
+}
+],
+[
+"execute",
+{
+"command": "pianoRoll.deleteSpace"
+}
+],
+[
+"execute",
+{
+"command": "pianoRoll.timeOfNotes"
+}
+],
+[
+"execute",
+{
+"command": "note.mute"
+}
+]
+]
+},
+{
+"имя": "команды 8",
+"слова": [
+"mcp",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "note.slide"
+}
+],
+[
+"execute",
+{
+"command": "note.porta"
+}
+],
+[
+"execute",
+{
+"command": "note.color"
+}
+],
+[
+"execute",
+{
+"command": "note.selectColor"
+}
+],
+[
+"execute",
+{
+"command": "note.transpose"
+}
+],
+[
+"execute",
+{
+"command": "note.setLength"
+}
+],
+[
+"execute",
+{
+"command": "note.fine"
+}
+],
+[
+"execute",
+{
+"command": "note.props"
+}
+],
+[
+"execute",
+{
+"command": "note.stamp"
+}
+],
+[
+"execute",
+{
+"command": "pianoRoll.addNote"
+}
+],
+[
+"execute",
+{
+"command": "pianoRoll.selectNote"
+}
+],
+[
+"execute",
+{
+"command": "pianoRoll.moveLeft"
+}
+],
+[
+"execute",
+{
+"command": "pianoRoll.moveRight"
+}
+],
+[
+"execute",
+{
+"command": "pianoRoll.moveUp"
+}
+],
+[
+"execute",
+{
+"command": "pianoRoll.moveDown"
+}
+],
+[
+"execute",
+{
+"command": "pianoRoll.lengthen"
+}
+],
+[
+"execute",
+{
+"command": "pianoRoll.shorten"
+}
+],
+[
+"execute",
+{
+"command": "pianoRoll.deleteNotes"
+}
+],
+[
+"execute",
+{
+"command": "channel.selectMany"
+}
+],
+[
+"execute",
+{
+"command": "channel.group"
+}
+],
+[
+"execute",
+{
+"command": "channel.input"
+}
+],
+[
+"execute",
+{
+"command": "channel.filter"
+}
+],
+[
+"execute",
+{
+"command": "pattern.length"
+}
+],
+[
+"execute",
+{
+"command": "step.set"
+}
+],
+[
+"execute",
+{
+"command": "step.rotate"
+}
+],
+[
+"execute",
+{
+"command": "step.randomize"
+}
+],
+[
+"execute",
+{
+"command": "step.clear"
+}
+],
+[
+"execute",
+{
+"command": "step.copyRow"
+}
+],
+[
+"execute",
+{
+"command": "step.pasteRow"
+}
+],
+[
+"execute",
+{
+"command": "options.get"
+}
+],
+[
+"execute",
+{
+"command": "options.set"
+}
+],
+[
+"execute",
+{
+"command": "file.recent"
+}
+],
+[
+"execute",
+{
+"command": "options.reset"
+}
+],
+[
+"execute",
+{
+"command": "options.shortcut"
+}
+],
+[
+"execute",
+{
+"command": "options.resetShortcuts"
+}
+],
+[
+"execute",
+{
+"command": "options.velocity"
+}
+],
+[
+"execute",
+{
+"command": "options.midi"
+}
+],
+[
+"execute",
+{
+"command": "options.audio"
+}
+],
+[
+"execute",
+{
+"command": "options.general"
+}
+],
+[
+"execute",
+{
+"command": "options.theme"
+}
+]
+]
+},
+{
+"имя": "команды 9",
+"слова": [
+"mcp",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "options.keyboard"
+}
+],
+[
+"execute",
+{
+"command": "options.nextTheme"
+}
+],
+[
+"execute",
+{
+"command": "sampler.fitToTempo"
+}
+],
+[
+"execute",
+{
+"command": "sampler.detectTempo"
+}
+],
+[
+"execute",
+{
+"command": "plugin.addInstalled"
+}
+],
+[
+"execute",
+{
+"command": "plugin.addFolder"
+}
+],
+[
+"execute",
+{
+"command": "plugin.installed"
+}
+],
+[
+"execute",
+{
+"command": "plugin.rescan"
+}
+],
+[
+"execute",
+{
+"command": "plugin.folders"
+}
+],
+[
+"execute",
+{
+"command": "slicer.toPattern"
+}
+],
+[
+"execute",
+{
+"command": "pads.load"
+}
+],
+[
+"execute",
+{
+"command": "pads.clear"
+}
+],
+[
+"execute",
+{
+"command": "pads.swap"
+}
+],
+[
+"execute",
+{
+"command": "pads.copy"
+}
+],
+[
+"execute",
+{
+"command": "pads.set"
+}
+],
+[
+"execute",
+{
+"command": "pads.fromFolder"
+}
+],
+[
+"execute",
+{
+"command": "pads.toChannels"
+}
+],
+[
+"execute",
+{
+"command": "pads.fromChannels"
+}
+],
+[
+"execute",
+{
+"command": "view.pluginPicker"
+}
+],
+[
+"execute",
+{
+"command": "view.projectPicker"
+}
+],
+[
+"execute",
+{
+"command": "view.generatorsInUse"
+}
+],
+[
+"execute",
+{
+"command": "view.effectsInUse"
+}
+],
+[
+"execute",
+{
+"command": "view.pluginDatabase"
+}
+],
+[
+"execute",
+{
+"command": "view.presets"
+}
+],
+[
+"execute",
+{
+"command": "view.performanceMonitor"
+}
+],
+[
+"execute",
+{
+"command": "view.closeUnfocused"
+}
+],
+[
+"execute",
+{
+"command": "view.alignEditors"
+}
+],
+[
+"execute",
+{
+"command": "view.toolbars"
+}
+],
+[
+"execute",
+{
+"command": "view.layout"
+}
+],
+[
+"execute",
+{
+"command": "options.log"
+}
+],
+[
+"execute",
+{
+"command": "pattern.timeSignature"
+}
+],
+[
+"execute",
+{
+"command": "options.files"
+}
+],
+[
+"execute",
+{
+"command": "options.plugins"
+}
+],
+[
+"execute",
+{
+"command": "view.background"
+}
+],
+[
+"execute",
+{
+"command": "options.groups"
+}
+],
+[
+"execute",
+{
+"command": "playlist.group"
+}
+],
+[
+"execute",
+{
+"command": "playlist.ungroup"
+}
+],
+[
+"execute",
+{
+"command": "file.backups"
+}
+],
+[
+"execute",
+{
+"command": "file.restoreBackup"
+}
+],
+[
+"execute",
+{
+"command": "tools.lastTweaked"
+}
+]
+]
+},
+{
+"имя": "команды 10",
+"слова": [
+"mcp",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "automation.addForLastTweaked"
+}
+],
+[
+"execute",
+{
+"command": "options.midiRemote"
+}
+],
+[
+"execute",
+{
+"command": "options.midiOutput"
+}
+],
+[
+"execute",
+{
+"command": "options.midiSync"
+}
+],
+[
+"execute",
+{
+"command": "options.midiClockIn"
+}
+],
+[
+"execute",
+{
+"command": "options.midiTimecode"
+}
+],
+[
+"execute",
+{
+"command": "options.multilink"
+}
+],
+[
+"execute",
+{
+"command": "options.midiAutoAccept"
+}
+],
+[
+"execute",
+{
+"command": "view.remoteControl"
+}
+],
+[
+"execute",
+{
+"command": "view.touchController"
+}
+],
+[
+"execute",
+{
+"command": "controller.learn"
+}
+],
+[
+"execute",
+{
+"command": "controller.link"
+}
+],
+[
+"execute",
+{
+"command": "controller.unlink"
+}
+],
+[
+"execute",
+{
+"command": "controller.global"
+}
+],
+[
+"execute",
+{
+"command": "controller.set"
+}
+],
+[
+"execute",
+{
+"command": "controller.input"
+}
+],
+[
+"execute",
+{
+"command": "controller.clock"
+}
+],
+[
+"execute",
+{
+"command": "midi.programChange"
+}
+],
+[
+"execute",
+{
+"command": "tools.riffMachine"
+}
+],
+[
+"execute",
+{
+"command": "tools.chordProgression"
+}
+],
+[
+"execute",
+{
+"command": "tools.prepareMidiExport"
+}
+],
+[
+"execute",
+{
+"command": "tools.smartDisable"
+}
+],
+[
+"execute",
+{
+"command": "playlist.lockTracks"
+}
+],
+[
+"execute",
+{
+"command": "playlist.unlockTracks"
+}
+],
+[
+"execute",
+{
+"command": "pattern.selectInPlaylist"
+}
+],
+[
+"execute",
+{
+"command": "pattern.showInBrowser"
+}
+],
+[
+"execute",
+{
+"command": "audio.edit"
+}
+],
+[
+"execute",
+{
+"command": "audio.select"
+}
+],
+[
+"execute",
+{
+"command": "audio.preview"
+}
+],
+[
+"execute",
+{
+"command": "audio.op"
+}
+],
+[
+"execute",
+{
+"command": "audio.undo"
+}
+],
+[
+"execute",
+{
+"command": "audio.redo"
+}
+],
+[
+"execute",
+{
+"command": "audio.revert"
+}
+],
+[
+"execute",
+{
+"command": "audio.commit"
+}
+],
+[
+"execute",
+{
+"command": "audio.apply"
+}
+],
+[
+"execute",
+{
+"command": "audio.envelope"
+}
+],
+[
+"execute",
+{
+"command": "audio.marker"
+}
+],
+[
+"execute",
+{
+"command": "audio.markersToPads"
+}
+],
+[
+"execute",
+{
+"command": "audio.markersToSlicer"
+}
+],
+[
+"execute",
+{
+"command": "audio.toPlaylist"
+}
+]
+]
+},
+{
+"имя": "команды 11",
+"слова": [
+"mcp",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "audio.measure"
+}
+],
+[
+"execute",
+{
+"command": "audio.tempo"
+}
+],
+[
+"execute",
+{
+"command": "audio.batch"
+}
+],
+[
+"execute",
+{
+"command": "playlist.clipProps"
+}
+],
+[
+"execute",
+{
+"command": "channel.settings"
+}
+],
+[
+"execute",
+{
+"command": "channel.layer"
+}
+],
+[
+"execute",
+{
+"command": "view.channelSettings"
+}
+],
+[
+"execute",
+{
+"command": "automation.shape"
+}
+],
+[
+"execute",
+{
+"command": "automation.pointValue"
+}
+],
+[
+"execute",
+{
+"command": "automation.copyValue"
+}
+],
+[
+"execute",
+{
+"command": "automation.pasteValue"
+}
+],
+[
+"execute",
+{
+"command": "automation.range"
+}
+],
+[
+"execute",
+{
+"command": "automation.lfo"
+}
+],
+[
+"execute",
+{
+"command": "automation.edit"
+}
+],
+[
+"execute",
+{
+"command": "automation.props"
+}
+],
+[
+"execute",
+{
+"command": "automation.draw"
+}
+],
+[
+"execute",
+{
+"command": "automation.movePoints"
+}
+],
+[
+"execute",
+{
+"command": "automation.scale"
+}
+],
+[
+"execute",
+{
+"command": "automation.flip"
+}
+],
+[
+"execute",
+{
+"command": "automation.simplify"
+}
+],
+[
+"execute",
+{
+"command": "automation.removePoints"
+}
+],
+[
+"execute",
+{
+"command": "automation.copyPoints"
+}
+],
+[
+"execute",
+{
+"command": "automation.pastePoints"
+}
+],
+[
+"execute",
+{
+"command": "automation.record"
+}
+],
+[
+"execute",
+{
+"command": "file.demos"
+}
+],
+[
+"execute",
+{
+"command": "file.openDemo.afterHours"
+}
+],
+[
+"execute",
+{
+"command": "file.openDemo.rainyWindow"
+}
+],
+[
+"execute",
+{
+"command": "file.openDemo.tidePools"
+}
+],
+[
+"execute",
+{
+"command": "script.run"
+}
+],
+[
+"execute",
+{
+"command": "script.check"
+}
+],
+[
+"execute",
+{
+"command": "script.record"
+}
+],
+[
+"execute",
+{
+"command": "script.stop"
+}
+],
+[
+"execute",
+{
+"command": "script.save"
+}
+],
+[
+"execute",
+{
+"command": "script.list"
+}
+],
+[
+"execute",
+{
+"command": "view.scriptOutput"
+}
+],
+[
+"execute",
+{
+"command": "file.newFromTemplate.drumMachineBass"
+}
+],
+[
+"execute",
+{
+"command": "file.newFromTemplate.fourTrackBeat"
+}
+],
+[
+"execute",
+{
+"command": "file.newFromTemplate.synthSketch"
+}
+],
+[
+"execute",
+{
+"command": "file.newFromTemplate.recordingSession"
+}
+],
+[
+"execute",
+{
+"command": "file.newFromTemplate.mixing"
+}
+]
+]
+},
+{
+"имя": "команды 12",
+"слова": [
+"mcp",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "file.newFromTemplate.emptyMasterChain"
+}
+],
+[
+"execute",
+{
+"command": "playlist.tempoLane"
+}
+],
+[
+"execute",
+{
+"command": "playlist.tempoChange"
+}
+],
+[
+"execute",
+{
+"command": "playlist.editTempo"
+}
+],
+[
+"execute",
+{
+"command": "preset.save"
+}
+],
+[
+"execute",
+{
+"command": "preset.delete"
+}
+],
+[
+"execute",
+{
+"command": "preset.rename"
+}
+],
+[
+"execute",
+{
+"command": "channel.saveState"
+}
+],
+[
+"execute",
+{
+"command": "channel.loadState"
+}
+],
+[
+"execute",
+{
+"command": "pattern.move"
+}
+],
+[
+"execute",
+{
+"command": "pattern.merge"
+}
+],
+[
+"execute",
+{
+"command": "pattern.removeUnused"
+}
+],
+[
+"execute",
+{
+"command": "job.list"
+}
+],
+[
+"execute",
+{
+"command": "job.cancel"
+}
+],
+[
+"execute",
+{
+"command": "file.midiInfo"
+}
+],
+[
+"execute",
+{
+"command": "view.midiImport"
+}
+],
+[
+"execute",
+{
+"command": "perform.toggle"
+}
+],
+[
+"execute",
+{
+"command": "perform.launch"
+}
+],
+[
+"execute",
+{
+"command": "perform.stop"
+}
+],
+[
+"execute",
+{
+"command": "perform.scene"
+}
+],
+[
+"execute",
+{
+"command": "perform.quantize"
+}
+],
+[
+"execute",
+{
+"command": "perform.mode"
+}
+],
+[
+"execute",
+{
+"command": "perform.record"
+}
+],
+[
+"execute",
+{
+"command": "perform.midi"
+}
+],
+[
+"execute",
+{
+"command": "tools.performanceMode"
+}
+],
+[
+"execute",
+{
+"command": "playlist.cursorPlace"
+}
+],
+[
+"execute",
+{
+"command": "playlist.cursorDelete"
+}
+],
+[
+"execute",
+{
+"command": "playlist.cursorEarlier"
+}
+],
+[
+"execute",
+{
+"command": "playlist.cursorLater"
+}
+],
+[
+"execute",
+{
+"command": "playlist.cursorUp"
+}
+],
+[
+"execute",
+{
+"command": "playlist.cursorDown"
+}
+],
+[
+"execute",
+{
+"command": "playlist.cursorEndLater"
+}
+],
+[
+"execute",
+{
+"command": "playlist.cursorEndEarlier"
+}
+],
+[
+"execute",
+{
+"command": "playlist.cursorStartEarlier"
+}
+],
+[
+"execute",
+{
+"command": "playlist.cursorStartLater"
+}
+],
+[
+"execute",
+{
+"command": "tools.controlCreator"
+}
+],
+[
+"execute",
+{
+"command": "surface.add"
+}
+],
+[
+"execute",
+{
+"command": "surface.set"
+}
+],
+[
+"execute",
+{
+"command": "surface.link"
+}
+],
+[
+"execute",
+{
+"command": "surface.unlink"
+}
+]
+]
+},
+{
+"имя": "команды 13",
+"слова": [
+"mcp",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"просьбы": [
+[
+"execute",
+{
+"command": "surface.remove"
+}
+],
+[
+"execute",
+{
+"command": "surface.move"
+}
+]
+]
+}
+],
+"файлы": [
+{
+"имя": "песня",
+"ждать": 180,
+"команды": [
+[
+"render",
+"--demo",
+"first-light",
+"-o",
+"{r}/song.wav"
+],
+[
+"render",
+"--demo",
+"tide-pools",
+"--pattern",
+"-o",
+"{r}/pattern.flac"
+],
+[
+"render",
+"--demo",
+"first-light",
+"--pattern",
+"-o",
+"{r}/pattern.mp3"
+],
+[
+"run",
+"--demo",
+"after-hours",
+"--save",
+"{r}/after.loopproj"
+],
+[
+"convert",
+"{r}/after.loopproj",
+"{r}/after.mid"
+],
+[
+"convert",
+"{r}/after.mid",
+"{r}/again.loopproj"
+],
+[
+"info",
+"--demo",
+"rainy-window"
+],
+[
+"commands",
+"--json"
+]
+]
+}
+],
+"убрано молчащих": 0
+}

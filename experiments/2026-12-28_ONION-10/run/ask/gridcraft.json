@@ -1,0 +1,2797 @@
+{
+"разговоры": [
+{
+"имя": "инструменты",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"просьбы": [
+[
+"execute_command",
+{}
+],
+[
+"list_windows",
+{}
+],
+[
+"list_commands",
+{}
+],
+[
+"inspect_workbook",
+{}
+],
+[
+"read_range",
+{}
+],
+[
+"write_range",
+{}
+],
+[
+"set_cell",
+{}
+],
+[
+"get_cell",
+{}
+],
+[
+"evaluate_formula",
+{}
+],
+[
+"select",
+{}
+],
+[
+"format_range",
+{}
+],
+[
+"insert_chart",
+{}
+],
+[
+"create_table",
+{}
+],
+[
+"sort_range",
+{}
+],
+[
+"filter",
+{}
+],
+[
+"open_workbook",
+{}
+],
+[
+"save_workbook",
+{}
+],
+[
+"new_workbook",
+{}
+],
+[
+"undo",
+{}
+],
+[
+"redo",
+{}
+],
+[
+"screenshot",
+{}
+],
+[
+"list_functions",
+{}
+],
+[
+"agent_folders",
+{}
+]
+]
+},
+{
+"имя": "команды 1",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_workbook",
+{
+"sample": "budget"
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"command": "file.new"
+}
+],
+[
+"execute_command",
+{
+"command": "file.open"
+}
+],
+[
+"execute_command",
+{
+"command": "file.save"
+}
+],
+[
+"execute_command",
+{
+"command": "file.saveAs"
+}
+],
+[
+"execute_command",
+{
+"command": "file.saveBytes"
+}
+],
+[
+"execute_command",
+{
+"command": "file.close"
+}
+],
+[
+"execute_command",
+{
+"command": "file.exportCsv"
+}
+],
+[
+"execute_command",
+{
+"command": "file.exportHtml"
+}
+],
+[
+"execute_command",
+{
+"command": "file.properties"
+}
+],
+[
+"execute_command",
+{
+"command": "file.options"
+}
+],
+[
+"execute_command",
+{
+"command": "options.newWorkbookColumnWidth"
+}
+],
+[
+"execute_command",
+{
+"command": "window.activate"
+}
+],
+[
+"execute_command",
+{
+"command": "window.close"
+}
+],
+[
+"execute_command",
+{
+"command": "window.list"
+}
+],
+[
+"execute_command",
+{
+"command": "cell.set"
+}
+],
+[
+"execute_command",
+{
+"command": "range.setValues"
+}
+],
+[
+"execute_command",
+{
+"command": "range.fill"
+}
+],
+[
+"execute_command",
+{
+"command": "selection.set"
+}
+],
+[
+"execute_command",
+{
+"command": "selection.move"
+}
+],
+[
+"execute_command",
+{
+"command": "selection.next"
+}
+],
+[
+"execute_command",
+{
+"command": "selection.nextCorner"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.selectAll"
+}
+],
+[
+"execute_command",
+{
+"command": "selection.currentRegion"
+}
+],
+[
+"execute_command",
+{
+"command": "selection.row"
+}
+],
+[
+"execute_command",
+{
+"command": "selection.column"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.goTo"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.goToSpecial"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.undo"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.redo"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.copy"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.copyMarkdown"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.cut"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.paste"
+}
+],
+[
+"execute_command",
+{
+"command": "range.move"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.pasteSpecial"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.clearClipboard"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.clearAll"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.clearFormats"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.clearContents"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.clearComments"
+}
+]
+]
+},
+{
+"имя": "команды 2",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_workbook",
+{
+"sample": "budget"
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"command": "edit.clearHyperlinks"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.fillDown"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.fillRight"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.fillUp"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.fillLeft"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.autoFill"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.fillSeries"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.flashFill"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.find"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.replace"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.formatPainter"
+}
+],
+[
+"execute_command",
+{
+"command": "edit.beginEdit"
+}
+],
+[
+"execute_command",
+{
+"command": "home.bold"
+}
+],
+[
+"execute_command",
+{
+"command": "home.italic"
+}
+],
+[
+"execute_command",
+{
+"command": "home.underline"
+}
+],
+[
+"execute_command",
+{
+"command": "home.doubleUnderline"
+}
+],
+[
+"execute_command",
+{
+"command": "home.strikethrough"
+}
+],
+[
+"execute_command",
+{
+"command": "home.superscript"
+}
+],
+[
+"execute_command",
+{
+"command": "home.subscript"
+}
+],
+[
+"execute_command",
+{
+"command": "home.fontName"
+}
+],
+[
+"execute_command",
+{
+"command": "home.fontSize"
+}
+],
+[
+"execute_command",
+{
+"command": "home.increaseFontSize"
+}
+],
+[
+"execute_command",
+{
+"command": "home.decreaseFontSize"
+}
+],
+[
+"execute_command",
+{
+"command": "home.fontColor"
+}
+],
+[
+"execute_command",
+{
+"command": "home.fillColor"
+}
+],
+[
+"execute_command",
+{
+"command": "home.borders"
+}
+],
+[
+"execute_command",
+{
+"command": "home.formatCells"
+}
+],
+[
+"execute_command",
+{
+"command": "home.alignLeft"
+}
+],
+[
+"execute_command",
+{
+"command": "home.alignCenter"
+}
+],
+[
+"execute_command",
+{
+"command": "home.alignRight"
+}
+],
+[
+"execute_command",
+{
+"command": "home.justify"
+}
+],
+[
+"execute_command",
+{
+"command": "home.alignTop"
+}
+],
+[
+"execute_command",
+{
+"command": "home.alignMiddle"
+}
+],
+[
+"execute_command",
+{
+"command": "home.alignBottom"
+}
+],
+[
+"execute_command",
+{
+"command": "home.wrapText"
+}
+],
+[
+"execute_command",
+{
+"command": "home.shrinkToFit"
+}
+],
+[
+"execute_command",
+{
+"command": "home.increaseIndent"
+}
+],
+[
+"execute_command",
+{
+"command": "home.decreaseIndent"
+}
+],
+[
+"execute_command",
+{
+"command": "home.orientation"
+}
+],
+[
+"execute_command",
+{
+"command": "home.mergeCenter"
+}
+]
+]
+},
+{
+"имя": "команды 3",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_workbook",
+{
+"sample": "budget"
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"command": "home.mergeAcross"
+}
+],
+[
+"execute_command",
+{
+"command": "home.mergeCells"
+}
+],
+[
+"execute_command",
+{
+"command": "home.unmergeCells"
+}
+],
+[
+"execute_command",
+{
+"command": "home.numberFormat"
+}
+],
+[
+"execute_command",
+{
+"command": "home.accounting"
+}
+],
+[
+"execute_command",
+{
+"command": "home.percent"
+}
+],
+[
+"execute_command",
+{
+"command": "home.comma"
+}
+],
+[
+"execute_command",
+{
+"command": "home.increaseDecimal"
+}
+],
+[
+"execute_command",
+{
+"command": "home.decreaseDecimal"
+}
+],
+[
+"execute_command",
+{
+"command": "home.cellStyle"
+}
+],
+[
+"execute_command",
+{
+"command": "home.rowHeight"
+}
+],
+[
+"execute_command",
+{
+"command": "home.columnWidth"
+}
+],
+[
+"execute_command",
+{
+"command": "home.autofitRowHeight"
+}
+],
+[
+"execute_command",
+{
+"command": "home.autofitColumnWidth"
+}
+],
+[
+"execute_command",
+{
+"command": "home.defaultWidth"
+}
+],
+[
+"execute_command",
+{
+"command": "home.hideRows"
+}
+],
+[
+"execute_command",
+{
+"command": "home.hideColumns"
+}
+],
+[
+"execute_command",
+{
+"command": "home.unhideRows"
+}
+],
+[
+"execute_command",
+{
+"command": "home.unhideColumns"
+}
+],
+[
+"execute_command",
+{
+"command": "home.lockCell"
+}
+],
+[
+"execute_command",
+{
+"command": "home.insertRows"
+}
+],
+[
+"execute_command",
+{
+"command": "home.insertColumns"
+}
+],
+[
+"execute_command",
+{
+"command": "home.deleteRows"
+}
+],
+[
+"execute_command",
+{
+"command": "home.deleteColumns"
+}
+],
+[
+"execute_command",
+{
+"command": "sheet.moveColumns"
+}
+],
+[
+"execute_command",
+{
+"command": "home.insertCells"
+}
+],
+[
+"execute_command",
+{
+"command": "home.insertCopiedCells"
+}
+],
+[
+"execute_command",
+{
+"command": "home.deleteCells"
+}
+],
+[
+"execute_command",
+{
+"command": "home.insertSheet"
+}
+],
+[
+"execute_command",
+{
+"command": "home.deleteSheet"
+}
+],
+[
+"execute_command",
+{
+"command": "sheet.rename"
+}
+],
+[
+"execute_command",
+{
+"command": "sheet.move"
+}
+],
+[
+"execute_command",
+{
+"command": "sheet.tabColor"
+}
+],
+[
+"execute_command",
+{
+"command": "sheet.hide"
+}
+],
+[
+"execute_command",
+{
+"command": "sheet.unhide"
+}
+],
+[
+"execute_command",
+{
+"command": "sheet.activate"
+}
+],
+[
+"execute_command",
+{
+"command": "sheet.next"
+}
+],
+[
+"execute_command",
+{
+"command": "sheet.previous"
+}
+],
+[
+"execute_command",
+{
+"command": "insert.table"
+}
+],
+[
+"execute_command",
+{
+"command": "home.formatAsTable"
+}
+]
+]
+},
+{
+"имя": "команды 4",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_workbook",
+{
+"sample": "budget"
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"command": "table.totalRow"
+}
+],
+[
+"execute_command",
+{
+"command": "table.bandedRows"
+}
+],
+[
+"execute_command",
+{
+"command": "table.bandedColumns"
+}
+],
+[
+"execute_command",
+{
+"command": "table.headerRow"
+}
+],
+[
+"execute_command",
+{
+"command": "table.firstColumn"
+}
+],
+[
+"execute_command",
+{
+"command": "table.lastColumn"
+}
+],
+[
+"execute_command",
+{
+"command": "table.style"
+}
+],
+[
+"execute_command",
+{
+"command": "table.rename"
+}
+],
+[
+"execute_command",
+{
+"command": "table.convertToRange"
+}
+],
+[
+"execute_command",
+{
+"command": "table.totalFunction"
+}
+],
+[
+"execute_command",
+{
+"command": "insert.chart"
+}
+],
+[
+"execute_command",
+{
+"command": "insert.recommendedCharts"
+}
+],
+[
+"execute_command",
+{
+"command": "insert.chartRecommendations"
+}
+],
+[
+"execute_command",
+{
+"command": "chart.set"
+}
+],
+[
+"execute_command",
+{
+"command": "chart.switchRowColumn"
+}
+],
+[
+"execute_command",
+{
+"command": "chart.delete"
+}
+],
+[
+"execute_command",
+{
+"command": "insert.sparkline"
+}
+],
+[
+"execute_command",
+{
+"command": "insert.picture"
+}
+],
+[
+"execute_command",
+{
+"command": "insert.shape"
+}
+],
+[
+"execute_command",
+{
+"command": "insert.icons"
+}
+],
+[
+"execute_command",
+{
+"command": "insert.textBox"
+}
+],
+[
+"execute_command",
+{
+"command": "shape.setText"
+}
+],
+[
+"execute_command",
+{
+"command": "object.delete"
+}
+],
+[
+"execute_command",
+{
+"command": "object.move"
+}
+],
+[
+"execute_command",
+{
+"command": "object.setAnchorMode"
+}
+],
+[
+"execute_command",
+{
+"command": "insert.link"
+}
+],
+[
+"execute_command",
+{
+"command": "link.open"
+}
+],
+[
+"execute_command",
+{
+"command": "review.newNote"
+}
+],
+[
+"execute_command",
+{
+"command": "review.newComment"
+}
+],
+[
+"execute_command",
+{
+"command": "review.replyComment"
+}
+],
+[
+"execute_command",
+{
+"command": "review.resolveComment"
+}
+],
+[
+"execute_command",
+{
+"command": "review.deleteComment"
+}
+],
+[
+"execute_command",
+{
+"command": "review.showNote"
+}
+],
+[
+"execute_command",
+{
+"command": "insert.symbol"
+}
+],
+[
+"execute_command",
+{
+"command": "home.conditionalFormat"
+}
+],
+[
+"execute_command",
+{
+"command": "home.clearRules"
+}
+],
+[
+"execute_command",
+{
+"command": "home.manageRules"
+}
+],
+[
+"execute_command",
+{
+"command": "insert.button"
+}
+],
+[
+"execute_command",
+{
+"command": "insert.slider"
+}
+],
+[
+"execute_command",
+{
+"command": "insert.spinButton"
+}
+]
+]
+},
+{
+"имя": "команды 5",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_workbook",
+{
+"sample": "budget"
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"command": "control.format"
+}
+],
+[
+"execute_command",
+{
+"command": "control.assign"
+}
+],
+[
+"execute_command",
+{
+"command": "control.setValue"
+}
+],
+[
+"execute_command",
+{
+"command": "control.press"
+}
+],
+[
+"execute_command",
+{
+"command": "control.list"
+}
+],
+[
+"execute_command",
+{
+"command": "insert.equation"
+}
+],
+[
+"execute_command",
+{
+"command": "equation.edit"
+}
+],
+[
+"execute_command",
+{
+"command": "data.sortAscending"
+}
+],
+[
+"execute_command",
+{
+"command": "data.sortDescending"
+}
+],
+[
+"execute_command",
+{
+"command": "data.sort"
+}
+],
+[
+"execute_command",
+{
+"command": "data.filter"
+}
+],
+[
+"execute_command",
+{
+"command": "data.filterBy"
+}
+],
+[
+"execute_command",
+{
+"command": "data.clearFilter"
+}
+],
+[
+"execute_command",
+{
+"command": "data.reapply"
+}
+],
+[
+"execute_command",
+{
+"command": "data.removeDuplicates"
+}
+],
+[
+"execute_command",
+{
+"command": "data.textToColumns"
+}
+],
+[
+"execute_command",
+{
+"command": "data.validation"
+}
+],
+[
+"execute_command",
+{
+"command": "data.validate"
+}
+],
+[
+"execute_command",
+{
+"command": "data.validationList"
+}
+],
+[
+"execute_command",
+{
+"command": "data.circleInvalid"
+}
+],
+[
+"execute_command",
+{
+"command": "data.group"
+}
+],
+[
+"execute_command",
+{
+"command": "data.ungroup"
+}
+],
+[
+"execute_command",
+{
+"command": "data.hideDetail"
+}
+],
+[
+"execute_command",
+{
+"command": "data.showDetail"
+}
+],
+[
+"execute_command",
+{
+"command": "data.showLevels"
+}
+],
+[
+"execute_command",
+{
+"command": "data.outlineSettings"
+}
+],
+[
+"execute_command",
+{
+"command": "data.subtotal"
+}
+],
+[
+"execute_command",
+{
+"command": "data.flashFill"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.autoSum"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.insertFunction"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.functions"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.defineName"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.deleteName"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.nameManager"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.createFromSelection"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.pasteName"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.tracePrecedents"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.traceDependents"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.traceError"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.selectPrecedents"
+}
+]
+]
+},
+{
+"имя": "команды 6",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_workbook",
+{
+"sample": "budget"
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"command": "formulas.selectDependents"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.removeArrows"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.showFormulas"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.convertToNumber"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.errorChecking"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.evaluateFormula"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.evaluate"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.calculateNow"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.calculateSheet"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.calculationOptions"
+}
+],
+[
+"execute_command",
+{
+"command": "review.protectSheet"
+}
+],
+[
+"execute_command",
+{
+"command": "review.unprotectSheet"
+}
+],
+[
+"execute_command",
+{
+"command": "review.protectWorkbook"
+}
+],
+[
+"execute_command",
+{
+"command": "review.workbookStatistics"
+}
+],
+[
+"execute_command",
+{
+"command": "review.allowEditRanges"
+}
+],
+[
+"execute_command",
+{
+"command": "review.checkAccessibility"
+}
+],
+[
+"execute_command",
+{
+"command": "review.previousComment"
+}
+],
+[
+"execute_command",
+{
+"command": "review.nextComment"
+}
+],
+[
+"execute_command",
+{
+"command": "review.showComments"
+}
+],
+[
+"execute_command",
+{
+"command": "review.showAllNotes"
+}
+],
+[
+"execute_command",
+{
+"command": "review.convertToComments"
+}
+],
+[
+"execute_command",
+{
+"command": "view.freezePanes"
+}
+],
+[
+"execute_command",
+{
+"command": "view.freezeTopRow"
+}
+],
+[
+"execute_command",
+{
+"command": "view.freezeFirstColumn"
+}
+],
+[
+"execute_command",
+{
+"command": "view.unfreezePanes"
+}
+],
+[
+"execute_command",
+{
+"command": "view.gridlines"
+}
+],
+[
+"execute_command",
+{
+"command": "view.headings"
+}
+],
+[
+"execute_command",
+{
+"command": "view.showZeros"
+}
+],
+[
+"execute_command",
+{
+"command": "view.showPageBreaks"
+}
+],
+[
+"execute_command",
+{
+"command": "view.showOutlineSymbols"
+}
+],
+[
+"execute_command",
+{
+"command": "view.showObjects"
+}
+],
+[
+"execute_command",
+{
+"command": "view.showSheetTabs"
+}
+],
+[
+"execute_command",
+{
+"command": "view.showHorizontalScrollBar"
+}
+],
+[
+"execute_command",
+{
+"command": "view.showVerticalScrollBar"
+}
+],
+[
+"execute_command",
+{
+"command": "view.rightToLeft"
+}
+],
+[
+"execute_command",
+{
+"command": "view.zoom"
+}
+],
+[
+"execute_command",
+{
+"command": "view.defaultZoom"
+}
+],
+[
+"execute_command",
+{
+"command": "view.zoom100"
+}
+],
+[
+"execute_command",
+{
+"command": "options.defaultAccounting"
+}
+],
+[
+"execute_command",
+{
+"command": "view.formulaBar"
+}
+]
+]
+},
+{
+"имя": "команды 7",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_workbook",
+{
+"sample": "budget"
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"command": "app.region"
+}
+],
+[
+"execute_command",
+{
+"command": "view.statusBar"
+}
+],
+[
+"execute_command",
+{
+"command": "view.zoomToSelection"
+}
+],
+[
+"execute_command",
+{
+"command": "pageLayout.orientation"
+}
+],
+[
+"execute_command",
+{
+"command": "pageLayout.size"
+}
+],
+[
+"execute_command",
+{
+"command": "pageLayout.margins"
+}
+],
+[
+"execute_command",
+{
+"command": "pageLayout.printArea"
+}
+],
+[
+"execute_command",
+{
+"command": "pageLayout.printTitles"
+}
+],
+[
+"execute_command",
+{
+"command": "pageLayout.scaleToFit"
+}
+],
+[
+"execute_command",
+{
+"command": "pageLayout.printGridlines"
+}
+],
+[
+"execute_command",
+{
+"command": "pageLayout.printHeadings"
+}
+],
+[
+"execute_command",
+{
+"command": "pageLayout.breaks"
+}
+],
+[
+"execute_command",
+{
+"command": "pageLayout.headerFooter"
+}
+],
+[
+"execute_command",
+{
+"command": "pageLayout.theme"
+}
+],
+[
+"execute_command",
+{
+"command": "document.inspect"
+}
+],
+[
+"execute_command",
+{
+"command": "sheet.read"
+}
+],
+[
+"execute_command",
+{
+"command": "cell.get"
+}
+],
+[
+"execute_command",
+{
+"command": "selection.stats"
+}
+],
+[
+"execute_command",
+{
+"command": "history.list"
+}
+],
+[
+"execute_command",
+{
+"command": "app.commands"
+}
+],
+[
+"execute_command",
+{
+"command": "chart.addElement"
+}
+],
+[
+"execute_command",
+{
+"command": "chart.quickLayout"
+}
+],
+[
+"execute_command",
+{
+"command": "chart.changeColors"
+}
+],
+[
+"execute_command",
+{
+"command": "chart.selectData"
+}
+],
+[
+"execute_command",
+{
+"command": "chart.setScatterSeriesX"
+}
+],
+[
+"execute_command",
+{
+"command": "chart.setValuesRange"
+}
+],
+[
+"execute_command",
+{
+"command": "chart.changeType"
+}
+],
+[
+"execute_command",
+{
+"command": "chart.move"
+}
+],
+[
+"execute_command",
+{
+"command": "chart.formatSelection"
+}
+],
+[
+"execute_command",
+{
+"command": "chart.shapeFill"
+}
+],
+[
+"execute_command",
+{
+"command": "chart.shapeOutline"
+}
+],
+[
+"execute_command",
+{
+"command": "arrange.bringForward"
+}
+],
+[
+"execute_command",
+{
+"command": "arrange.sendBackward"
+}
+],
+[
+"execute_command",
+{
+"command": "arrange.selectionPane"
+}
+],
+[
+"execute_command",
+{
+"command": "arrange.align"
+}
+],
+[
+"execute_command",
+{
+"command": "arrange.group"
+}
+],
+[
+"execute_command",
+{
+"command": "arrange.rotate"
+}
+],
+[
+"execute_command",
+{
+"command": "view.normal"
+}
+],
+[
+"execute_command",
+{
+"command": "view.pageLayout"
+}
+],
+[
+"execute_command",
+{
+"command": "view.pageBreakPreview"
+}
+]
+]
+},
+{
+"имя": "команды 8",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_workbook",
+{
+"sample": "budget"
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"command": "view.customViews"
+}
+],
+[
+"execute_command",
+{
+"command": "view.split"
+}
+],
+[
+"execute_command",
+{
+"command": "view.newWindow"
+}
+],
+[
+"execute_command",
+{
+"command": "view.arrangeAll"
+}
+],
+[
+"execute_command",
+{
+"command": "view.hideWindow"
+}
+],
+[
+"execute_command",
+{
+"command": "view.unhideWindow"
+}
+],
+[
+"execute_command",
+{
+"command": "view.switchWindows"
+}
+],
+[
+"execute_command",
+{
+"command": "view.ruler"
+}
+],
+[
+"execute_command",
+{
+"command": "view.macros"
+}
+],
+[
+"execute_command",
+{
+"command": "table.resize"
+}
+],
+[
+"execute_command",
+{
+"command": "table.removeDuplicates"
+}
+],
+[
+"execute_command",
+{
+"command": "data.fromTextCsv"
+}
+],
+[
+"execute_command",
+{
+"command": "data.getData"
+}
+],
+[
+"execute_command",
+{
+"command": "data.fromTableRange"
+}
+],
+[
+"execute_command",
+{
+"command": "data.queriesConnections"
+}
+],
+[
+"execute_command",
+{
+"command": "automate.recordActions"
+}
+],
+[
+"execute_command",
+{
+"command": "automate.newScript"
+}
+],
+[
+"execute_command",
+{
+"command": "automate.allScripts"
+}
+],
+[
+"execute_command",
+{
+"command": "automate.runScript"
+}
+],
+[
+"execute_command",
+{
+"command": "automate.trustScripts"
+}
+],
+[
+"execute_command",
+{
+"command": "automate.deleteScript"
+}
+],
+[
+"execute_command",
+{
+"command": "automate.stopAction"
+}
+],
+[
+"execute_command",
+{
+"command": "insert.checkbox"
+}
+],
+[
+"execute_command",
+{
+"command": "cell.toggleCheckbox"
+}
+],
+[
+"execute_command",
+{
+"command": "pageLayout.themeColors"
+}
+],
+[
+"execute_command",
+{
+"command": "pageLayout.themeFonts"
+}
+],
+[
+"execute_command",
+{
+"command": "pageLayout.themeEffects"
+}
+],
+[
+"execute_command",
+{
+"command": "pageLayout.background"
+}
+],
+[
+"execute_command",
+{
+"command": "home.drawBorder"
+}
+],
+[
+"execute_command",
+{
+"command": "home.newCellStyle"
+}
+],
+[
+"execute_command",
+{
+"command": "home.addIns"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.recentlyUsed"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.financial"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.logical"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.text"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.dateTime"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.lookupReference"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.mathTrig"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.moreFunctions"
+}
+],
+[
+"execute_command",
+{
+"command": "formulas.useInFormula"
+}
+]
+]
+},
+{
+"имя": "команды 9",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_workbook",
+{
+"sample": "budget"
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"command": "formulas.watchWindow"
+}
+],
+[
+"execute_command",
+{
+"command": "macro.list"
+}
+],
+[
+"execute_command",
+{
+"command": "macro.get"
+}
+],
+[
+"execute_command",
+{
+"command": "macro.save"
+}
+],
+[
+"execute_command",
+{
+"command": "macro.delete"
+}
+],
+[
+"execute_command",
+{
+"command": "macro.rename"
+}
+],
+[
+"execute_command",
+{
+"command": "macro.run"
+}
+],
+[
+"execute_command",
+{
+"command": "macro.check"
+}
+],
+[
+"execute_command",
+{
+"command": "macro.record"
+}
+],
+[
+"execute_command",
+{
+"command": "macro.debug"
+}
+],
+[
+"execute_command",
+{
+"command": "draw.pen"
+}
+],
+[
+"execute_command",
+{
+"command": "draw.eraser"
+}
+],
+[
+"execute_command",
+{
+"command": "draw.lasso"
+}
+],
+[
+"execute_command",
+{
+"command": "draw.stroke"
+}
+],
+[
+"execute_command",
+{
+"command": "draw.inkToShape"
+}
+],
+[
+"execute_command",
+{
+"command": "insert.wordArt"
+}
+],
+[
+"execute_command",
+{
+"command": "wordArt.set"
+}
+],
+[
+"execute_command",
+{
+"command": "review.spelling"
+}
+],
+[
+"execute_command",
+{
+"command": "review.addToDictionary"
+}
+],
+[
+"execute_command",
+{
+"command": "review.changeSpelling"
+}
+],
+[
+"execute_command",
+{
+"command": "review.thesaurus"
+}
+],
+[
+"execute_command",
+{
+"command": "data.solver"
+}
+],
+[
+"execute_command",
+{
+"command": "data.solverReport"
+}
+],
+[
+"execute_command",
+{
+"command": "data.solverSaveModel"
+}
+],
+[
+"execute_command",
+{
+"command": "data.solverLoadModel"
+}
+],
+[
+"execute_command",
+{
+"command": "data.solverReset"
+}
+],
+[
+"execute_command",
+{
+"command": "insert.pivotTable"
+}
+],
+[
+"execute_command",
+{
+"command": "insert.recommendedPivotTables"
+}
+],
+[
+"execute_command",
+{
+"command": "table.summarizePivot"
+}
+],
+[
+"execute_command",
+{
+"command": "pivot.calculatedField"
+}
+],
+[
+"execute_command",
+{
+"command": "insert.pivotChart"
+}
+],
+[
+"execute_command",
+{
+"command": "pivot.fields"
+}
+],
+[
+"execute_command",
+{
+"command": "pivot.fieldList"
+}
+],
+[
+"execute_command",
+{
+"command": "pivot.list"
+}
+],
+[
+"execute_command",
+{
+"command": "pivot.addField"
+}
+],
+[
+"execute_command",
+{
+"command": "pivot.removeField"
+}
+],
+[
+"execute_command",
+{
+"command": "pivot.moveField"
+}
+],
+[
+"execute_command",
+{
+"command": "pivot.valueSettings"
+}
+],
+[
+"execute_command",
+{
+"command": "pivot.filter"
+}
+],
+[
+"execute_command",
+{
+"command": "pivot.sort"
+}
+]
+]
+},
+{
+"имя": "команды 10",
+"слова": [
+"mcp",
+"--headless",
+"--automation-read-root",
+"{r}",
+"--automation-write-root",
+"{r}"
+],
+"без": [
+"список"
+],
+"сначала": [
+[
+"new_workbook",
+{
+"sample": "budget"
+}
+]
+],
+"просьбы": [
+[
+"execute_command",
+{
+"command": "pivot.group"
+}
+],
+[
+"execute_command",
+{
+"command": "pivot.collapse"
+}
+],
+[
+"execute_command",
+{
+"command": "pivot.layout"
+}
+],
+[
+"execute_command",
+{
+"command": "pivot.grandTotals"
+}
+],
+[
+"execute_command",
+{
+"command": "pivot.subtotals"
+}
+],
+[
+"execute_command",
+{
+"command": "pivot.reportLayout"
+}
+],
+[
+"execute_command",
+{
+"command": "pivot.style"
+}
+],
+[
+"execute_command",
+{
+"command": "pivot.refresh"
+}
+],
+[
+"execute_command",
+{
+"command": "data.refreshAll"
+}
+],
+[
+"execute_command",
+{
+"command": "pivot.changeSource"
+}
+],
+[
+"execute_command",
+{
+"command": "pivot.showDetails"
+}
+],
+[
+"execute_command",
+{
+"command": "pivot.options"
+}
+],
+[
+"execute_command",
+{
+"command": "pivot.delete"
+}
+],
+[
+"execute_command",
+{
+"command": "python.set"
+}
+],
+[
+"execute_command",
+{
+"command": "python.output"
+}
+],
+[
+"execute_command",
+{
+"command": "insert.slicer"
+}
+],
+[
+"execute_command",
+{
+"command": "table.insertSlicer"
+}
+],
+[
+"execute_command",
+{
+"command": "slicer.toggle"
+}
+],
+[
+"execute_command",
+{
+"command": "slicer.selectAll"
+}
+],
+[
+"execute_command",
+{
+"command": "slicer.clear"
+}
+],
+[
+"execute_command",
+{
+"command": "slicer.delete"
+}
+],
+[
+"execute_command",
+{
+"command": "data.goalSeek"
+}
+],
+[
+"execute_command",
+{
+"command": "data.scenarioManager"
+}
+],
+[
+"execute_command",
+{
+"command": "data.scenarioAdd"
+}
+],
+[
+"execute_command",
+{
+"command": "data.scenarioShow"
+}
+],
+[
+"execute_command",
+{
+"command": "data.scenarioDelete"
+}
+],
+[
+"execute_command",
+{
+"command": "data.scenarioSummary"
+}
+],
+[
+"execute_command",
+{
+"command": "data.dataTable"
+}
+],
+[
+"execute_command",
+{
+"command": "data.advancedFilter"
+}
+],
+[
+"execute_command",
+{
+"command": "data.consolidate"
+}
+],
+[
+"execute_command",
+{
+"command": "data.forecastSheet"
+}
+],
+[
+"execute_command",
+{
+"command": "data.analysisToolPak"
+}
+],
+[
+"execute_command",
+{
+"command": "file.exportPdf"
+}
+],
+[
+"execute_command",
+{
+"command": "file.print"
+}
+],
+[
+"execute_command",
+{
+"command": "file.printPreview"
+}
+],
+[
+"execute_command",
+{
+"command": "pageLayout.pageSetup"
+}
+],
+[
+"execute_command",
+{
+"command": "analysis.addTotal"
+}
+],
+[
+"execute_command",
+{
+"command": "analysis.addSparklines"
+}
+]
+]
+}
+],
+"файлы": [
+{
+"имя": "книга",
+"вход": {
+"in.csv": "name,qty,price\npen,3,1.5\nink,2,7.25\nпапка,5,4\n"
+},
+"команды": [
+[
+"run",
+"--sample",
+"budget",
+"--out",
+"{r}/budget.xlsx",
+"--print",
+"used"
+],
+[
+"convert",
+"{r}/budget.xlsx",
+"{r}/budget.pdf"
+],
+[
+"convert",
+"{r}/budget.xlsx",
+"{r}/budget.html"
+],
+[
+"convert",
+"{r}/budget.xlsx",
+"{r}/budget.json"
+],
+[
+"convert",
+"{r}/in.csv",
+"{r}/in.xlsx"
+],
+[
+"info",
+"{r}/budget.xlsx"
+],
+[
+"check",
+"{r}/budget.xlsx"
+],
+[
+"run",
+"--sample",
+"sales",
+"--out",
+"{r}/sales.csv",
+"--quiet"
+],
+[
+"eval",
+"=ROUND(SUM(1,2,3)*PI(),6)&\" \"&TEXT(0.125,\"0.0%\")"
+]
+]
+}
+],
+"убрано молчащих": 0
+}
