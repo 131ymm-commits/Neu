@@ -1,0 +1,359 @@
+{
+ "химера": {
+  "программы": [
+   "photocraft",
+   "vectorcraft",
+   "filmcraft",
+   "wordcraft",
+   "gridcraft",
+   "soundcraft",
+   "lightcraft",
+   "designcraft",
+   "deckcraft",
+   "effectcraft",
+   "cadcraft",
+   "figcraft",
+   "texturecraft",
+   "materialcraft",
+   "loopcraft",
+   "stencilcraft",
+   "boxcraft",
+   "craft-anything"
+  ],
+  "соседи": [],
+  "спорные подмены": {
+   "egui-wgpu": {
+    "{\"git\": \"https://github.com/storytold/egui.git\", \"rev\": \"3825167ffcd80f99c1c72993f084d7cd86c50ba9\"}": [
+     "photocraft",
+     "vectorcraft",
+     "filmcraft",
+     "wordcraft",
+     "gridcraft",
+     "soundcraft",
+     "lightcraft",
+     "designcraft",
+     "deckcraft",
+     "effectcraft",
+     "cadcraft",
+     "figcraft",
+     "texturecraft",
+     "materialcraft",
+     "loopcraft",
+     "stencilcraft",
+     "boxcraft"
+    ],
+    "{\"path\": \"../clones/craft-anything/vendor/egui-wgpu\"}": [
+     "craft-anything"
+    ]
+   },
+   "wgpu-hal": {
+    "{\"path\": \"../clones/cadcraft/vendor/wgpu-hal\"}": [
+     "cadcraft"
+    ],
+    "{\"path\": \"../clones/craft-anything/vendor/wgpu-hal\"}": [
+     "craft-anything"
+    ]
+   },
+   "egui-phosphor": {
+    "{\"path\": \"../clones/texturecraft/vendor/egui-phosphor\"}": [
+     "texturecraft"
+    ],
+    "{\"path\": \"../clones/materialcraft/vendor/egui-phosphor\"}": [
+     "materialcraft"
+    ]
+   }
+  },
+  "вход": {
+   "photocraft": {
+    "добавлено": 3,
+    "изменено": 1,
+    "вход": "photocraft_cli::chimera_main::main"
+   },
+   "vectorcraft": {
+    "добавлено": 3,
+    "изменено": 1,
+    "вход": "vectorcraft_cli::main"
+   },
+   "filmcraft": {
+    "добавлено": 3,
+    "изменено": 1,
+    "вход": "filmcraft_cli::main"
+   },
+   "wordcraft": {
+    "добавлено": 3,
+    "изменено": 1,
+    "вход": "wordcraft_cli::chimera_main::main"
+   },
+   "gridcraft": {
+    "добавлено": 3,
+    "изменено": 1,
+    "вход": "gridcraft_cli::chimera_main::main"
+   },
+   "soundcraft": {
+    "добавлено": 3,
+    "изменено": 1,
+    "вход": "soundcraft_cli::chimera_main::main"
+   },
+   "lightcraft": {
+    "добавлено": 3,
+    "изменено": 1,
+    "вход": "lightcraft_cli::main"
+   },
+   "designcraft": {
+    "добавлено": 3,
+    "изменено": 1,
+    "вход": "designcraft_cli::chimera_main::main"
+   },
+   "deckcraft": {
+    "добавлено": 3,
+    "изменено": 1,
+    "вход": "deckcraft_cli::main"
+   },
+   "effectcraft": {
+    "добавлено": 3,
+    "изменено": 1,
+    "вход": "effectcraft_cli::main"
+   },
+   "cadcraft": {
+    "добавлено": 3,
+    "изменено": 1,
+    "вход": "cadcraft_cli::chimera_main::main"
+   },
+   "figcraft": {
+    "добавлено": 3,
+    "изменено": 1,
+    "вход": "figcraft_cli::chimera_main::main"
+   },
+   "texturecraft": {
+    "добавлено": 3,
+    "изменено": 1,
+    "вход": "texturecraft_cli::chimera_main::main"
+   },
+   "materialcraft": {
+    "добавлено": 3,
+    "изменено": 1,
+    "вход": "materialcraft_cli::chimera_main::main"
+   },
+   "loopcraft": {
+    "добавлено": 3,
+    "изменено": 1,
+    "вход": "loopcraft_cli::chimera_main::main"
+   },
+   "stencilcraft": {
+    "добавлено": 3,
+    "изменено": 1,
+    "вход": "stencilcraft_cli::main"
+   },
+   "boxcraft": {
+    "добавлено": 3,
+    "изменено": 1,
+    "вход": "boxcraft_cli::main"
+   },
+   "craft-anything": {
+    "добавлено": 3,
+    "изменено": 1,
+    "вход": "craft_anything_cli::chimera_main::main"
+   }
+  },
+  "пакетов в списках": [
+   1043,
+   997,
+   1044,
+   899,
+   799,
+   859,
+   1023,
+   910,
+   900,
+   999,
+   844,
+   918,
+   870,
+   811,
+   833,
+   881,
+   758,
+   1012
+  ],
+  "пакетов в общем списке": 1816,
+  "версий поднято": 240,
+  "из них поднялось": 206,
+  "ревизий craft-libs": 2
+ },
+ "дерево": {
+  "photocraft": {
+   "снимок": "be38fb56c6ac",
+   "правка": null,
+   "номеров заменено": 50,
+   "соседи": [],
+   "подмен добавлено": 4,
+   "подмен убрано": [],
+   "поднято версий": 9
+  },
+  "vectorcraft": {
+   "снимок": "99649aa83929",
+   "правка": null,
+   "номеров заменено": 64,
+   "соседи": [],
+   "подмен добавлено": 4,
+   "подмен убрано": [],
+   "поднято версий": 6
+  },
+  "filmcraft": {
+   "снимок": "4ef95a732e82",
+   "правка": "fixed/filmcraft.patch",
+   "номеров заменено": 82,
+   "соседи": [],
+   "подмен добавлено": 4,
+   "подмен убрано": [],
+   "поднято версий": 29
+  },
+  "wordcraft": {
+   "снимок": "f3e32b1f76a3",
+   "правка": "fixed/wordcraft.patch",
+   "номеров заменено": 57,
+   "соседи": [],
+   "подмен добавлено": 6,
+   "подмен убрано": [],
+   "поднято версий": 21
+  },
+  "gridcraft": {
+   "снимок": "e21e9d49cb41",
+   "правка": "fixed/gridcraft.patch",
+   "номеров заменено": 51,
+   "соседи": [],
+   "подмен добавлено": 12,
+   "подмен убрано": [],
+   "поднято версий": 20
+  },
+  "soundcraft": {
+   "снимок": "28eaf0cbd902",
+   "правка": "fixed/soundcraft.patch",
+   "номеров заменено": 43,
+   "соседи": [],
+   "подмен добавлено": 14,
+   "подмен убрано": [],
+   "поднято версий": 8
+  },
+  "lightcraft": {
+   "снимок": "2c204b43b745",
+   "правка": "patches/lightcraft.patch",
+   "номеров заменено": 51,
+   "соседи": [],
+   "подмен добавлено": 14,
+   "подмен убрано": [],
+   "поднято версий": 24
+  },
+  "designcraft": {
+   "снимок": "b9af604b28ed",
+   "правка": null,
+   "номеров заменено": 81,
+   "соседи": [],
+   "подмен добавлено": 4,
+   "подмен убрано": [],
+   "поднято версий": 10
+  },
+  "deckcraft": {
+   "снимок": "79d2ea4f4d1c",
+   "правка": "fixed/deckcraft.patch",
+   "номеров заменено": 35,
+   "соседи": [],
+   "подмен добавлено": 13,
+   "подмен убрано": [],
+   "поднято версий": 19
+  },
+  "effectcraft": {
+   "снимок": "4d57c38aa7eb",
+   "правка": "fixed/effectcraft.patch",
+   "номеров заменено": 57,
+   "соседи": [
+    "filmcraft"
+   ],
+   "подмен добавлено": 11,
+   "подмен убрано": [],
+   "поднято версий": 30
+  },
+  "cadcraft": {
+   "снимок": "16ba08101c63",
+   "правка": "fixed/cadcraft.patch",
+   "номеров заменено": 47,
+   "соседи": [],
+   "подмен добавлено": 8,
+   "подмен убрано": [],
+   "поднято версий": 5
+  },
+  "figcraft": {
+   "снимок": "c728e39d7a57",
+   "правка": null,
+   "номеров заменено": 64,
+   "соседи": [],
+   "подмен добавлено": 6,
+   "подмен убрано": [],
+   "поднято версий": 11
+  },
+  "texturecraft": {
+   "снимок": "b7ce09a04766",
+   "правка": "fixed/texturecraft.patch",
+   "номеров заменено": 30,
+   "соседи": [],
+   "подмен добавлено": 2,
+   "подмен убрано": [],
+   "поднято версий": 18
+  },
+  "materialcraft": {
+   "снимок": "90845e4bcf67",
+   "правка": "fixed/materialcraft.patch",
+   "номеров заменено": 72,
+   "соседи": [],
+   "подмен добавлено": 3,
+   "подмен убрано": [],
+   "поднято версий": 10
+  },
+  "loopcraft": {
+   "снимок": "b8c44d83bc36",
+   "правка": null,
+   "номеров заменено": 17,
+   "соседи": [],
+   "подмен добавлено": 9,
+   "подмен убрано": [],
+   "поднято версий": 5
+  },
+  "stencilcraft": {
+   "снимок": "2df1377b89f6",
+   "правка": null,
+   "номеров заменено": 47,
+   "соседи": [],
+   "подмен добавлено": 5,
+   "подмен убрано": [],
+   "поднято версий": 9
+  },
+  "boxcraft": {
+   "снимок": "05384a8ce43d",
+   "правка": null,
+   "номеров заменено": 28,
+   "соседи": [],
+   "подмен добавлено": 15,
+   "подмен убрано": [],
+   "поднято версий": 0
+  },
+  "craft-anything": {
+   "снимок": "1ef349279e54",
+   "правка": null,
+   "номеров заменено": 37,
+   "соседи": [],
+   "подмен добавлено": 14,
+   "подмен убрано": [],
+   "поднято версий": 25,
+   "свои копии": {
+    "egui-wgpu": 7
+   }
+  }
+ },
+ "минут всего": 12.1,
+ "проверка компилятором": {
+  "код": 0,
+  "минут": 9.6,
+  "кусков собрано": 1797,
+  "ошибок": 0
+ }
+}
