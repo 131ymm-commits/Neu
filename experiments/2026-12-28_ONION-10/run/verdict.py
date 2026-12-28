@@ -49,6 +49,21 @@ def copies(j):
     whole = j["внутри химеры"]; keep = ("точный кусок", "та же подстановка", "исходная функция", "пакет")
     return {"сумма по программам, байт": j["сумма по программам, байт"], **{k: {a: b for a, b in j[k].items()} for k in keep}, "внутри химеры": {k: v for k, v in whole.items() if isinstance(v, int)} | {"доля лишних копий": round(whole["байт в копиях сверх самой большой"] / whole["байт"], 4)}, "самые копируемые": [[k, a, b] for k, a, b in whole["больше всего места в копиях"][:10]]}
 
+def proven(first, then):
+    """Причина доказана, если раздельная программа с одной переменой на каждый спорный вопрос отвечает как химера. first — повторы спорных вопросов (Р и химера), then — те же вопросы у Р и у программы с переменой."""
+    said = lambda j, q, k: [a for _, a in j["вопросы"][q][k]]; odd = [q for q in first["вопросы"] if said(first, q, "обычная") != said(first, q, "Р") and q not in first["у самой Р непостоянны"]]
+    same = [q for q in odd if q in then["вопросы"] and said(then, q, "причина") == said(first, q, "обычная")]; own = [q for q in odd if q in then["вопросы"] and said(then, q, "причина") == said(then, q, "Р")]
+    return {"спорных вопросов": len(odd), "ответила как химера": len(same), "ответила как раздельная": len(own), "доказана": bool(odd) and len(same) == len(odd)}
+def gifts(own, common):
+    """Что программа получает от соседей через общий список. own — программа → {«пакет версия»: переключатели}, common — то же у химеры. Пара — программа и пакет, с которым она собрана сама."""
+    line = lambda k: ((n := k.rsplit(" ", 1))[0], T.L.room(T.L.number(n[1]))); have = {}; known = {k for t in own.values() for k in t}
+    for k, signs in common.items(): have.setdefault(line(k), {})[k] = set(signs)
+    n = {"пар": 0, "чужая версия": 0, "такой версии нет ни у кого": 0, "лишние переключатели": 0}
+    for t in own.values():
+        for k, signs in t.items():
+            if not (now := have.get(line(k))): continue
+            n["пар"] += 1; n["чужая версия"] += k not in now; n["такой версии нет ни у кого"] += k not in now and not known & now.keys(); n["лишние переключатели"] += not set.union(*([now[k]] if k in now else now.values())) <= set(signs)
+    return n
 def main(base, job="chimera"):
     read = lambda job, name: json.loads((base / f"onion10_{job}" / f"{name}.json").read_text()); has = lambda job, name: (base / f"onion10_{job}" / f"{name}.json").exists()
     many, seen = read(job, "many"), read(job, "measure"); size = {k: {f: v["без неё"] for f, v in t.items()} for k, t in many["размер"].items()}; names = [n for n in T.ORDER if f"{n}-cli" in size["обычная"]]; single = {n: read(f"one_{n}", "one")["размер"]["без неё"] for n in names}
@@ -58,13 +73,23 @@ def main(base, job="chimera"):
     n["место"] |= {"из общей базы по программам, байт": {c: size["обычная"][f"{c}-cli"] for c in names}, "из общей базы к раздельным": round(again / sums, 4), "архив, байт": pack, "части химеры, байт": seen["части файла"]["chimera"]}; n["сборка"] = {k: many["сборка"][k] for k in ("минут", "кусков собрано")}
     n["строк ради входа"] = {c: v["добавлено"] + v["изменено"] for c, v in many["химера"]["вход"].items()}; n["память"] = memory(seen["память"]); other = {"chimera": "chimera_b", "chimera_b": "chimera"}[job]
     if has(other, "measure"): n["память, та же химера на другой машине"] = memory(read(other, "measure")["память"])
+    lists = {c: read(f"one_{c}", "pieces") for c in names}; n["от соседей"] = {k: gifts(lists, read(j, "pieces")) for k, j in (("первая попытка", job), ("после исправлений", "chimera2")) if has(j, "pieces")}
     n["копии"] = {k: copies(read(j, "copies")) for k, j in (("все", "recount"), ("три", "recount_3")) if has(j, "copies")}
-    n["вопросы"] = {c: asked(read(f"ask_{c}", "said")) for c in names}; n["карта"] = {k: v for k, v in seen["карта"].items() if k != "самые большие общие"}; n["запуск, мс"] = seen["запуск, мс [раздельная, химера]"]
+    n["вопросы"] = {c: asked(read(f"ask_{c}", "said")) for c in names}; n["карта"] = {k: v for k, v in seen["карта"].items() if k != "самые большие общие"}
+    small = {c: read(f"small1_{c}", "small") for c in names}; assert all(v["байт"]["Р"] == single[c] and v["байт"]["Х"] == whole for c, v in small.items())          # запуск — второй замер: в первом (measure.json) время округлено ожиданием Python
+    n["запуск, мс"] = {c: v["запуск, мс"] for c, v in small.items()}; by_one = {k: sum(v["xz -9, байт"][k] for v in small.values()) for k in "РО"}; n["место"]["архив каждой по отдельности, байт"] = by_one; n["место"]["сжатые раздельные к сжатой химере"]["xz -9, каждая отдельно, Р"] = round(by_one["Р"] / pack["химера, xz -9"], 3)
+    n["причины"] = {f.name.removeprefix("onion10_cause_"): {"перемены": read(f.name.removeprefix("onion10_"), "cause")["перемены"], **proven(read(f"again1_{f.name.split('_')[2]}", "again"), read(f.name.removeprefix("onion10_"), "again"))} for f in sorted(base.glob("onion10_cause_*")) if (f / "again.json").exists()}
+    if has("chimera2", "measure"):
+        late, look = read("chimera2", "many"), read("chimera2", "measure"); fixed = {k: {f: v["без неё"] for f, v in t.items()} for k, t in late["размер"].items()}
+        n["после исправлений"] = {"химера, байт": fixed["обычная"]["chimera"], "доля": round(fixed["обычная"]["chimera"] / sums, 4), "раздельно из общей базы, байт": sum(fixed["обычная"][f"{c}-cli"] for c in names), "закреплённая: химера, байт": fixed["закреплённая"]["chimera"], "память": memory(look["память"]), "версий сменено": late["химера"]["версий поднято"],
+                                  "собрано с версией, которой нет ни у одной": len(late["химера"]["собрано с версией, которой нет ни у одной собранной программы"]), "запуск с закреплёнными адресами, мс [из общей базы, химера]": look["запуск, мс [раздельная, химера]"]["закреплённая"]}
     n["круги"] = []
     for r in (1, 2, 3):
         if not has(f"judge{r}_{names[0]}", "judge_обычная"): break
         both = {c: [read(f"judge{r}_{c}", f"judge_{k}") for k in ("О", "обычная")] for c in names}; rows = {c: program(x) for c, (_, x) in both.items()}; common = {c: program(o) for c, (o, _) in both.items()}
-        n["круги"].append({**turn(rows), "по программам": rows, "О": {**turn(common), "по программам": common}, "по смыслу иначе у химеры, но не у О": {c: noticed(o, x) for c, (o, x) in both.items() if noticed(o, x)}})
+        joint = {c: noticed(o, x) for c, (o, x) in both.items() if noticed(o, x)}; steady = lambda c: read(f"again1_{c}", "again")["всегда иначе, чем у Р"]          # расходится химера, но не та же программа из общей базы — и расходится постоянно, при каждом из пяти повторов
+        real = [c for c, qs in joint.items() if r > 1 or not has(f"again1_{c}", "again") or set(qs) & (set(steady(c).get("обычная", [])) - set(steady(c).get("О", [])))]
+        n["круги"].append({**turn(rows), "с расхождениями из-за самого соединения": len(real), "по программам": rows, "О": {**turn(common), "по программам": common}, "по смыслу иначе у химеры, но не у О": joint})
     three = ("gridcraft", "cadcraft", "soundcraft"); small = {**read("pilot", "many")["размер"], **read("pilot_lto", "many")["размер"]}
     n["три программы"] = {k: {"химера, байт": t["chimera"]["без неё"], "раздельно из общей базы, байт": sum(t[f"{c}-cli"]["без неё"] for c in three), "доля": round(t["chimera"]["без неё"] / sum(t[f"{c}-cli"]["без неё"] for c in three), 4)} for k, t in small.items() if k in ("обычная", "lto")}
     n["три программы"]["обычная"] |= {"раздельно, байт": sum(read(f"one_{c}", "one")["размер"]["без неё"] for c in three)}
@@ -73,6 +98,6 @@ def main(base, job="chimera"):
     n["порчи"] = {"всего": len(harms), "замечено": sum(any(v.values()) for v in found.values()), "по порчам": found}; n["слова о поведении"] = words(n["порчи"]["замечено"]); last = n["круги"][-1]
     n["провал"] = failure(len(n["не вошли"]), whole / sums, last, len(n["круги"])); one = n["карта"]["скольким нужен → [кусков, байт]"]["1"][1] / n["карта"]["объединение, байт"]; first = n["круги"][0]
     n["ожидания"] = {"1 войдут все 18": len(names) == 18, "2 не больше половины": whole / sums <= 1 / 2, "3 не больше 2/3": whole / sums <= 2 / 3, "4 куски одной программы — больше половины": one > 1 / 2, "5 подвижные адреса: химера займёт больше памяти": n["память"]["обычная"]["доля"] > 1,
-                     "6 закреплённые: меньше": n["память"]["закреплённая"]["доля"] < 1, "7 с первой попытки есть расхождение": first["с расхождениями"] > 0, "8 после исправлений — не больше чем у трёх": last["с расхождениями"] <= 3, "9 замечено не меньше 5 порч": n["порчи"]["замечено"] >= 5, "10 сжатые: в 1,3 раза": n["место"]["сжатые раздельные к сжатой химере"]["xz -9"] >= 1.3}
+                     "6 закреплённые: меньше": n["память"]["закреплённая"]["доля"] < 1, "7 с первой попытки есть расхождение, вызванное сборкой в один файл": first["с расхождениями из-за самого соединения"] > 0, "8 после исправлений — не больше чем у трёх": last["с расхождениями"] <= 3, "9 замечено не меньше 5 порч": n["порчи"]["замечено"] >= 5, "10 сжатые: в 1,3 раза": n["место"]["сжатые раздельные к сжатой химере"]["xz -9, каждая отдельно, Р"] >= 1.3}
     (HERE.parent / "numbers.json").write_text(json.dumps(n, ensure_ascii=False, indent=1) + "\n"); return n
 if __name__ == "__main__": print(json.dumps({k: v for k, v in main(Path(sys.argv[1] if len(sys.argv) > 1 else HERE.parents[2] / "gha_out"), *sys.argv[2:3]).items() if k not in ("карта", "запуск, мс")}, ensure_ascii=False, indent=1)[:6000])
