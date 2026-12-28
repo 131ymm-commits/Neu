@@ -39,7 +39,7 @@ index 8984f0d1..357a5402 100644
      }
  }
 diff --git a/crates/ui-egui/src/appearance.rs b/crates/ui-egui/src/appearance.rs
-index 0e99f295..9817d72d 100644
+index 0e99f295..1c4f1437 100644
 --- a/crates/ui-egui/src/appearance.rs
 +++ b/crates/ui-egui/src/appearance.rs
 @@ -9,7 +9,7 @@
@@ -88,7 +88,7 @@ index 0e99f295..9817d72d 100644
 -            let overlay = tokens(theme, mode).color.overlay;
 -            assert_eq!(overlay.guide_drag, overlay.guide, "{look}'s dragged guide is drawn as its guides are");
 +            let env = root_env(&chosen(theme, mode), &system, DEFAULT_HIGHLIGHT);
-+            let mut fixture = craft::ui::testing::Fixture::new(|ui| {
++            let mut fixture = craft::ui::testing::Fixture::new(move |ui| {
 +                let line = craft::ui::runtime::env::Env::of(ui).get::<GuideDragLine>();
 +                assert_eq!(line, GuideDragLine::GuideColor, "{look}'s dragged guide is drawn as its guides are");
 +            });

@@ -1,5 +1,6 @@
 """ONION-09: сверка моих правок с более поздними правками издателя. Запускать только после отправки готовых правок.
-python3 -B run/publisher.py ПАПКА_КЛОНОВ ФАЙЛ_JSON [клон…]; клоны уже скачаны, свежий конец ветки берётся git fetch."""
+python3 -B run/publisher.py ПАПКА_КЛОНОВ ФАЙЛ_JSON [клон…]; клоны уже скачаны, свежий конец ветки берётся git fetch.
+Цена переезда у самого издателя: python3 -B run/publisher.py цена ПАПКА_КЛОНОВ ФАЙЛ_JSON"""
 import json, re, subprocess, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -41,6 +42,19 @@ def hunks(diff, old, near):
     want = {flat(l) for l in (old or [near]) if flat(l)}; parts = re.split(r"(?m)^(?=@@ )", diff)[1:]
     return [p[:3000] for p in parts if any(flat(l[1:]) in want for l in p.splitlines()[1:] if l[:1] in "- ")][:3]
 
+# Переезд, который издатель сделал сам: до и после слияния (или коммита) с новой ревизией библиотеки, без посторонних перемен.
+MOVES = {"filmcraft": ("ad4a6dd8", "aaa70ec8", "слияние с переездом"), "materialcraft": ("90845e4b", "ed55ab7", "первый коммит переезда")}
+
+def cost(root, target):
+    """Цена переезда у издателя — той же линейкой, что моя (layer.price): код, проверки, списки зависимостей."""
+    from layer import price
+    out = {}
+    for clone, (a, b, what) in MOVES.items():
+        repo = Path(root) / clone; a, b = (git(repo, "rev-parse", x)[1].strip() for x in (a, b)); revs = lambda sha: sorted(set(re.findall(r'craft-libs[^\n]*?rev = "([0-9a-f]{7,40})"', git(repo, "show", f"{sha}:Cargo.toml")[1])))
+        patch = git(repo, "diff", "--no-renames", a, b, "--", "*.rs")[1]; total, _ = price(patch, lambda f: git(repo, "show", f"{b}:{f}")[1])
+        out[clone] = {"что": what, "до": a, "после": b, "дата": git(repo, "show", "-s", "--format=%cI", b)[1].strip(), "ревизия библиотеки до": revs(a), "ревизия библиотеки после": revs(b), "цена": {k: v for k, v in total.items() if k != "зависимости"}}
+    Path(target).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n"); return out
+
 def main(root, target, names):
     plan = json.loads((HERE / "layers.json").read_text()); target = Path(target); out = json.loads(target.read_text()) if target.exists() else {}
     for clone in names or sorted(p.stem for p in (HERE / "patches").glob("*.patch")):
@@ -56,4 +70,4 @@ def main(root, target, names):
         print(clone, "библиотека", [r[:8] for r in row["ревизия библиотеки у снимка"]], "→", [r[:8] for r in row["ревизия библиотеки сейчас"]], {v: sum(p["у издателя"] == v for p in row["места"]) for v in ("дословно", "иначе", "не правил", "файла нет")})
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], sys.argv[3:])
+    print(json.dumps(cost(*sys.argv[2:4]), ensure_ascii=False, indent=1)) if sys.argv[1] == "цена" else main(sys.argv[1], sys.argv[2], sys.argv[3:])
