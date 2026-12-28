@@ -16,11 +16,14 @@ def packed(files, *how):
     assert a.wait() == b.wait() == 0; return size
 def sections(f): return {k: v for k, v in Counter({m[1]: int(m[2]) for m in re.finditer(r"^(\.[\w.]+)\s+(\d+)\s", out("size", "-A", f), re.M)}).most_common(9)}
 
+def belongs(p):
+    """Чей пакет — по ответу cargo metadata."""
+    src = p["source"] or ""; return "чужие пакеты" if src.startswith("registry") or src and "storytold/" not in src else "код программ" if re.search(r"/clones/([\w-]+)/", p["manifest_path"]) else "библиотека издателя" if src else "соединение"
 def home_of(crates):
     """Имя пакета в машинных именах → чей он: свой у программы, слой издателя, чужой."""
     kind = {}
     for p in json.loads(crates.read_text())["packages"]:
-        src = p["source"] or ""; m = re.search(r"/clones/([\w-]+)/", p["manifest_path"]); who = "чужие пакеты" if src.startswith("registry") or src and "storytold/" not in src else "код программ" if m else "библиотека издателя" if src else "соединение"
+        who = belongs(p)
         for t in p["targets"]: kind[t["name"].replace("-", "_")] = who
     return {**kind, **dict.fromkeys(("std", "core", "alloc", "hashbrown", "compiler_builtins", "gimli", "addr2line", "miniz_oxide", "rustc_demangle", "panic_unwind", "object", "memchr"), "сам язык")}
 def owner(sym, kind):
