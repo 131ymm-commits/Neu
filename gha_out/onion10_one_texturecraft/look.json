@@ -1,0 +1,34 @@
+{
+ "--version": [
+  0,
+  "texturecraft-cli 0.7.4 (b7ce09a 2026-12-28)"
+ ],
+ "подкоманды": [
+  "bake",
+  "batch",
+  "commands",
+  "export",
+  "info",
+  "mcp",
+  "new",
+  "render",
+  "run",
+  "serve"
+ ],
+ "разговор": {
+  "слова": [
+   "mcp",
+   "--headless",
+   "--automation-read-root",
+   "{r}",
+   "--automation-write-root",
+   "{r}"
+  ],
+  "ответила": true,
+  "о себе": {
+   "name": "texturecraft",
+   "version": "0.7.4"
+  }
+ },
+ "инструментов": 23
+}

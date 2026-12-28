@@ -1,0 +1,729 @@
+[
+{
+"name": "agent_folders",
+"description": "Where TextureCraft opens and saves files for agents. Put files TextureCraft should open in read_folder (or a folder below it) and find what it saves in write_folder; the file tools take forward-slash paths relative to them. Both are usually TextureCraft's agent folder in Documents/ArtCraft/Agents; the person may have set others in Edit > Settings > AI Agents. null means there is no such folder now. `confined` says that TextureCraft refuses paths outside them.",
+"inputSchema": {
+"properties": {},
+"type": "object"
+}
+},
+{
+"name": "bake",
+"description": "Bake mesh maps (ambient occlusion, curvature, thickness, …) for generators and smart materials. Rays run on the GPU when there is one (`cpu: true` forces the CPU); per-map ray settings are `bake.settings` parameters (command_run).",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"cpu": {
+"description": "Cast the rays on the CPU even when a GPU is available.",
+"type": [
+"boolean",
+"null"
+]
+},
+"maps": {
+"description": "Mesh map ids, e.g. [\"ambientOcclusion\", \"curvature\"] (default: the set's bake settings).",
+"items": {
+"type": "string"
+},
+"type": [
+"array",
+"null"
+]
+},
+"resolution": {
+"description": "Bake resolution (power of two).",
+"format": "uint32",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"ts": {
+"description": "Texture set index or \"all\" (default: the active one)."
+}
+},
+"type": "object"
+}
+},
+{
+"name": "bake_mesh_add",
+"description": "Add a high-definition mesh for baking (path relative to the read root), or with `cage: true` set the bake cage. Files next to a .gltf or USD layer (buffers, base color textures) come along. Returns {name, meshes}; bake with `bake`.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"cage": {
+"description": "Set the bake cage (a mesh with the low poly's triangles) instead of adding a high poly.",
+"type": [
+"boolean",
+"null"
+]
+},
+"path": {
+"description": "High-definition mesh file relative to the read root (any format `mesh_import` reads; base\ncolor textures feed the color map).",
+"type": "string"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+}
+},
+{
+"name": "command_batch",
+"description": "Run several commands in order: steps [{id, params}]. Stops at the first error. Returns {completed, results, failed: {index, id, error} | null}; a failed batch is a tool error.",
+"inputSchema": {
+"$defs": {
+"RunParams": {
+"properties": {
+"id": {
+"description": "Command id from `command_list`, e.g. `layer.add.fill`, `mask.add.black`, `edit.undo`.",
+"type": "string"
+},
+"params": {
+"description": "Command parameters (see the command's `params` doc). Omitted = defaults; never a dialog."
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+}
+},
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"steps": {
+"description": "Commands run in order; the batch stops at the first error and reports its index.",
+"items": {
+"$ref": "#/$defs/RunParams"
+},
+"type": "array"
+}
+},
+"required": [
+"steps"
+],
+"type": "object"
+}
+},
+{
+"name": "command_list",
+"description": "List engine commands: id, label, menu path, shortcut, params doc and whether it can run now.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"filter": {
+"description": "Only commands whose id or label contains this text (case-insensitive).",
+"type": [
+"string",
+"null"
+]
+}
+},
+"type": "object"
+}
+},
+{
+"name": "command_run",
+"description": "Run an engine command by id with JSON params (see command_list). Runs with defaults, never opens a dialog. Commands given host paths (file.open, file.save, resource.import, material.save, …) are disabled: use the workspace tools (project_open, project_save, mesh_import, mesh_reimport, mesh_export, bake_mesh_add, resource_import, material_save, material_load, textures_export).",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"id": {
+"description": "Command id from `command_list`, e.g. `layer.add.fill`, `mask.add.black`, `edit.undo`.",
+"type": "string"
+},
+"params": {
+"description": "Command parameters (see the command's `params` doc). Omitted = defaults; never a dialog."
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+}
+},
+{
+"name": "material_load",
+"description": "Add a smart material from a .tcmat file (relative to the read root) above the selection. Returns its layer.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"path": {
+"description": "Forward-slash path relative to the read root.",
+"type": "string"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+}
+},
+{
+"name": "material_save",
+"description": "Save a layer or folder (default: the selected one) as a smart material file (.tcmat) below the write root.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"layer": {
+"description": "Layer or folder id (default: the selected layer).",
+"format": "uint64",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"name": {
+"description": "Material name (default: the layer name).",
+"type": [
+"string",
+"null"
+]
+},
+"path": {
+"description": "`.tcmat` file relative to the write root (the extension is appended if missing).",
+"type": "string"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+}
+},
+{
+"name": "mesh_export",
+"description": "Export the mesh with its textures (obj, glb, usda, usdc or usdz; path relative to the write root). Returns {path, textures?}.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"format": {
+"description": "obj (MTL and textures written next to it), glb (textures embedded), usda, usdc (textures\nwritten next to it) or usdz (textures packaged); default: from the extension, else obj.",
+"type": [
+"string",
+"null"
+]
+},
+"path": {
+"description": "Output file relative to the write root; the format's extension is appended if missing.",
+"type": "string"
+},
+"recomputeNormals": {
+"description": "Replace stored normals with smooth area-weighted normals on the exported copy (default false).",
+"type": [
+"boolean",
+"null"
+]
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+}
+},
+{
+"name": "mesh_import",
+"description": "New project from a mesh file (path relative to the read root): one texture set per material. Returns the session; import warnings are in the session log.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"path": {
+"description": "Mesh file relative to the read root: .glb, .gltf (with its .bin files and images beside it), .fbx, .dae, .usd, .usda, .usdc,\n.usdz, .abc, .obj, .ply, .stl.",
+"type": "string"
+},
+"resolution": {
+"description": "Texture set resolution (default 2048).",
+"format": "uint32",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+}
+},
+{
+"name": "mesh_reimport",
+"description": "Reimport the project's mesh from a file (path relative to the read root) or, without a path, from the project's own copy. Texture sets map by material index; `preserveStrokes` re-projects painted pixels where the UVs changed. Returns {preserved?}.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"path": {
+"description": "Mesh file relative to the read root; omit to re-read the project's own copy.",
+"type": [
+"string",
+"null"
+]
+},
+"preserveStrokes": {
+"description": "Painted pixels follow the surface where the new mesh's UVs changed.",
+"type": [
+"boolean",
+"null"
+]
+}
+},
+"type": "object"
+}
+},
+{
+"name": "paint_stroke",
+"description": "Paint a stroke with the paint tool on the selected layer (or its mask target): sets the brush material (color, roughness, metallic, height) and size/hardness, then strokes through `points` in viewport pixels. See viewport_render for where the mesh is.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"color": {
+"description": "Base color: `[r, g, b]` linear 0..1 or `\"#rrggbb\"`."
+},
+"hardness": {
+"description": "Brush hardness 0..100.",
+"format": "double",
+"type": [
+"number",
+"null"
+]
+},
+"height": {
+"description": "-1..1",
+"format": "double",
+"type": [
+"number",
+"null"
+]
+},
+"metallic": {
+"description": "0..1",
+"format": "double",
+"type": [
+"number",
+"null"
+]
+},
+"points": {
+"description": "Stroke points `[[x, y], …]` in viewport pixels (origin top-left), as in `viewport_render`.",
+"items": {
+"items": {
+"format": "double",
+"type": "number"
+},
+"maxItems": 2,
+"minItems": 2,
+"type": "array"
+},
+"type": "array"
+},
+"roughness": {
+"description": "0..1",
+"format": "double",
+"type": [
+"number",
+"null"
+]
+},
+"size": {
+"description": "Brush size 0..100 (percent of the largest brush).",
+"format": "double",
+"type": [
+"number",
+"null"
+]
+},
+"viewport": {
+"description": "Viewport size `[w, h]` the points refer to (default: the session viewport, 1280×800).",
+"items": {
+"format": "double",
+"type": "number"
+},
+"maxItems": 2,
+"minItems": 2,
+"type": [
+"array",
+"null"
+]
+}
+},
+"required": [
+"points"
+],
+"type": "object"
+}
+},
+{
+"name": "project_new",
+"description": "Start a new project on a built-in mesh (one texture set per material, each with an empty paint layer). Returns the session.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"mesh": {
+"description": "Built-in mesh: material_ball (default), sphere, cube, rounded_cube, cylinder, torus, plane, crate.",
+"type": [
+"string",
+"null"
+]
+},
+"name": {
+"type": [
+"string",
+"null"
+]
+},
+"resolution": {
+"description": "Texture set resolution, a power of two from 128 to 8192 (default 1024).",
+"format": "uint32",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"template": {
+"description": "Project template (channels, normal format, resolution, shader): a name from the\n`project.templates` command, e.g. \"PBR - Metallic Roughness\" (default) or \"PBR - Specular Glossiness\".",
+"type": [
+"string",
+"null"
+]
+}
+},
+"type": "object"
+}
+},
+{
+"name": "project_open",
+"description": "Open a .tcraft project or a mesh file (path relative to the read root). Returns the session.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"path": {
+"description": "Forward-slash path relative to the read root.",
+"type": "string"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+}
+},
+{
+"name": "project_save",
+"description": "Save the project as .tcraft (path relative to the write root; omit to save to its own file).",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"path": {
+"description": "Forward-slash path relative to the write root (`.tcraft` is appended if missing). Omit to\nsave to the project's own file.",
+"type": [
+"string",
+"null"
+]
+}
+},
+"type": "object"
+}
+},
+{
+"name": "resource_import",
+"description": "Import an image (png, jpg, tga, tif, bmp, webp, exr, hdr; path relative to the read root) as a project resource. Returns its name, for command_run layer.add.image {name} or tool.stencil {image}.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"path": {
+"description": "Forward-slash path relative to the read root.",
+"type": "string"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+}
+},
+{
+"name": "session_inspect",
+"description": "The whole session as JSON: project, mesh, texture sets (resolution, channels, baked maps), the layer stack top to bottom (fill sources, masks, effects, painted tile counts), tool, camera, display and history.",
+"inputSchema": {
+"properties": {},
+"type": "object"
+}
+},
+{
+"name": "textures_export",
+"description": "Export textures with a preset into a folder relative to the write root. Returns the written files and warnings.",
+"inputSchema": {
+"$defs": {
+"ExportMapParams": {
+"description": "Overrides for one output map.",
+"properties": {
+"bitDepth": {
+"description": "Bit depth override (8, 16 or 32, depending on the format).",
+"format": "uint8",
+"maximum": 255,
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"dithering": {
+"description": "Override dithering for this map's 8-bit outputs.",
+"type": [
+"boolean",
+"null"
+]
+},
+"enabled": {
+"description": "False leaves this map out of the export.",
+"type": [
+"boolean",
+"null"
+]
+},
+"format": {
+"description": "File format override, such as png, pgm or tiff.",
+"type": [
+"string",
+"null"
+]
+},
+"map": {
+"description": "Index of the map in the preset.",
+"format": "uint",
+"minimum": 0,
+"type": "integer"
+},
+"size": {
+"description": "Side length in pixels for this map, overriding the export size.",
+"format": "uint32",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+}
+},
+"required": [
+"map"
+],
+"type": "object"
+}
+},
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"bitDepth": {
+"description": "Bit depth override (8, 16 or 32, depending on the format).",
+"format": "uint8",
+"maximum": 255,
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"dilation": {
+"description": "Padding width in texels for dilation and diffusion.",
+"format": "uint32",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"dir": {
+"description": "Output folder relative to the write root (created if missing; `.` = the root).",
+"type": "string"
+},
+"dithering": {
+"description": "Apply ordered dithering to 8-bit outputs.",
+"type": [
+"boolean",
+"null"
+]
+},
+"format": {
+"description": "File format override: png, jpg, tga, tif, exr, …",
+"type": [
+"string",
+"null"
+]
+},
+"maps": {
+"description": "Settings for individual maps in the selected template.",
+"items": {
+"$ref": "#/$defs/ExportMapParams"
+},
+"type": [
+"array",
+"null"
+]
+},
+"padding": {
+"description": "none | dilation | dilationDefault | diffusion | infinite.",
+"type": [
+"string",
+"null"
+]
+},
+"preset": {
+"description": "Preset name from `command_run export.presets`, e.g. \"glTF PBR Metal Roughness\".",
+"type": [
+"string",
+"null"
+]
+},
+"shaderParameters": {
+"description": "Write shader settings for the exported sets (true) or the specified texture set indexes."
+},
+"size": {
+"description": "Output size in pixels (power of two).",
+"format": "uint32",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"ts": {
+"description": "Texture set index or \"all\" (default all)."
+}
+},
+"required": [
+"dir"
+],
+"type": "object"
+}
+},
+{
+"name": "ui_inspect",
+"description": "Bridge mode: the app's UI state (panels, windows, mode, layout, viewport rect, toasts).",
+"inputSchema": {
+"properties": {},
+"type": "object"
+}
+},
+{
+"name": "ui_menu_invoke",
+"description": "Bridge mode: activate a menu item by id like a click (may open a window). ui.menu.list lists ids.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"id": {
+"description": "Menu item id from the app's `ui.menu.list`, e.g. `file.save`, `viewport.frame`.",
+"type": "string"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+}
+},
+{
+"name": "ui_screenshot",
+"description": "Bridge mode: PNG of the whole app window (downscaled to 2048 px a side at most).",
+"inputSchema": {
+"properties": {},
+"type": "object"
+}
+},
+{
+"name": "viewport_render",
+"description": "Headless: render the 3D view (or the 2D UV view) as a PNG image, up to the GPU's largest texture side (path tracing on the CPU at any size that fits in memory). Camera yaw/pitch apply to this render only. In bridge mode use viewport_screenshot.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"bounces": {
+"description": "Light bounces when path tracing (default 6).",
+"format": "uint32",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"cpu": {
+"description": "Path trace on the CPU even when a GPU is available.",
+"type": [
+"boolean",
+"null"
+]
+},
+"height": {
+"format": "uint32",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"pitch": {
+"description": "Camera pitch in degrees (-89..89) for this render only.",
+"format": "float",
+"type": [
+"number",
+"null"
+]
+},
+"samples": {
+"description": "Path trace the 3D view with this many samples per pixel (1..16384) instead of the\nreal-time viewport: slower, physically based light transport; on the GPU when it has\ncompute shaders, otherwise on the CPU (no GPU needed).",
+"format": "uint32",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"view": {
+"description": "`3d` (default) or `2d` (the UV view of the active texture set).",
+"type": [
+"string",
+"null"
+]
+},
+"width": {
+"description": "Pixels, at least 16: up to the GPU's largest texture side; the CPU path tracer takes any size that fits in memory (default: the session viewport, the space `paint_stroke` points use).",
+"format": "uint32",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"yaw": {
+"description": "Camera yaw in degrees for this render only.",
+"format": "float",
+"type": [
+"number",
+"null"
+]
+}
+},
+"type": "object"
+}
+},
+{
+"name": "viewport_screenshot",
+"description": "Bridge mode: PNG of the live app's 3D or 2D viewport.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"view": {
+"description": "`3d` (default) or `2d`.",
+"type": [
+"string",
+"null"
+]
+}
+},
+"type": "object"
+}
+}
+]

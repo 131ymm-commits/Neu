@@ -1,0 +1,467 @@
+##### texturecraft-cli 
+Headless TextureCraft
+
+Usage: texturecraft-cli [OPTIONS] <COMMAND>
+
+Commands:
+  info      Texture sets, layers, triangles, materials and the UV report, as JSON
+  commands  List the engine commands (id, label, params)
+  run       Run one command and print its JSON result; -o saves the project
+  batch     Run a script of commands
+  bake      Bake mesh maps for every texture set
+  export    Export textures (default preset: Document channels + Normal + AO (No Alpha))
+  render    Render the viewport to PNG (needs a GPU or software adapter)
+  new       A new project from a mesh or a built-in mesh
+  mcp       MCP server on stdio: the open window, or a session without one
+  serve     JSON lines ({"id","method","params"}) on stdio, or on 127.0.0.1:<port> with a token
+  help      Print this message or the help of the given subcommand(s)
+
+Options:
+      --no-prefs                     Ignore the desktop app's saved settings and start from the defaults
+      --data-folder <DIR>            Folder of brushes, project templates and export templates (Settings > Files > Data folder)
+      --threads <N>                  Worker threads (0: one per logical CPU)
+      --reserved-cores <N>           Cores saving, export, import and bakes leave free
+      --ram-percent <PERCENT>        Share of free RAM saving, export and import may use, in percent
+      --open-limit-gib <GIB>         Largest decompressed project accepted on open, in GiB
+      --cache-budget-mib <MIB|auto>  A cap on the rebuildable caches in MiB, or `auto` to keep them while memory is free
+      --undo-steps <N>               Undo steps kept (0: every step)
+      --gpu-raytracing <BOOL>        Cast bake rays on the GPU when one is available [possible values: true, false]
+  -h, --help                         Print help
+  -V, --version                      Print version
+
+Exit status:
+  0  success
+  1  a command failed
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### texturecraft-cli info
+Texture sets, layers, triangles, materials and the UV report, as JSON
+
+Usage: texturecraft-cli info [OPTIONS] <INPUT>
+
+Arguments:
+  <INPUT>  
+
+Options:
+      --no-prefs                     Ignore the desktop app's saved settings and start from the defaults
+      --data-folder <DIR>            Folder of brushes, project templates and export templates (Settings > Files > Data folder)
+      --threads <N>                  Worker threads (0: one per logical CPU)
+      --reserved-cores <N>           Cores saving, export, import and bakes leave free
+      --ram-percent <PERCENT>        Share of free RAM saving, export and import may use, in percent
+      --open-limit-gib <GIB>         Largest decompressed project accepted on open, in GiB
+      --cache-budget-mib <MIB|auto>  A cap on the rebuildable caches in MiB, or `auto` to keep them while memory is free
+      --undo-steps <N>               Undo steps kept (0: every step)
+      --gpu-raytracing <BOOL>        Cast bake rays on the GPU when one is available [possible values: true, false]
+  -h, --help                         Print help
+  -V, --version                      Print version
+
+An <INPUT> is a .tcraft project, a mesh file (.glb .gltf .fbx .dae .usd .usda .usdc .usdz .abc .obj .ply .stl) or builtin:<id> (material_ball, sphere, cube, rounded_cube, cylinder, torus, plane, crate, udim_plane). See docs/control-protocol.md.
+
+##### texturecraft-cli commands
+List the engine commands (id, label, params)
+
+Usage: texturecraft-cli commands [OPTIONS]
+
+Options:
+      --filter <TEXT>                Only the commands whose id or label contains this text
+      --json                         Print the list as JSON instead of a table
+      --no-prefs                     Ignore the desktop app's saved settings and start from the defaults
+      --data-folder <DIR>            Folder of brushes, project templates and export templates (Settings > Files > Data folder)
+      --threads <N>                  Worker threads (0: one per logical CPU)
+      --reserved-cores <N>           Cores saving, export, import and bakes leave free
+      --ram-percent <PERCENT>        Share of free RAM saving, export and import may use, in percent
+      --open-limit-gib <GIB>         Largest decompressed project accepted on open, in GiB
+      --cache-budget-mib <MIB|auto>  A cap on the rebuildable caches in MiB, or `auto` to keep them while memory is free
+      --undo-steps <N>               Undo steps kept (0: every step)
+      --gpu-raytracing <BOOL>        Cast bake rays on the GPU when one is available [possible values: true, false]
+  -h, --help                         Print help
+  -V, --version                      Print version
+
+##### texturecraft-cli run
+Run one command and print its JSON result; -o saves the project
+
+Usage: texturecraft-cli run [OPTIONS] <INPUT> <COMMAND-ID> [PARAMS-JSON]
+
+Arguments:
+  <INPUT>        
+  <COMMAND-ID>   
+  [PARAMS-JSON]  The command's parameters, as JSON
+
+Options:
+  -o, --output <OUT.TCRAFT>          Save the project here
+      --in-place                     Allow -o to replace the project it opened
+      --no-prefs                     Ignore the desktop app's saved settings and start from the defaults
+      --data-folder <DIR>            Folder of brushes, project templates and export templates (Settings > Files > Data folder)
+      --threads <N>                  Worker threads (0: one per logical CPU)
+      --reserved-cores <N>           Cores saving, export, import and bakes leave free
+      --ram-percent <PERCENT>        Share of free RAM saving, export and import may use, in percent
+      --open-limit-gib <GIB>         Largest decompressed project accepted on open, in GiB
+      --cache-budget-mib <MIB|auto>  A cap on the rebuildable caches in MiB, or `auto` to keep them while memory is free
+      --undo-steps <N>               Undo steps kept (0: every step)
+      --gpu-raytracing <BOOL>        Cast bake rays on the GPU when one is available [possible values: true, false]
+  -h, --help                         Print help
+  -V, --version                      Print version
+
+An <INPUT> is a .tcraft project, a mesh file (.glb .gltf .fbx .dae .usd .usda .usdc .usdz .abc .obj .ply .stl) or builtin:<id> (material_ball, sphere, cube, rounded_cube, cylinder, torus, plane, crate, udim_plane). See docs/control-protocol.md.
+
+##### texturecraft-cli batch
+Run a script of commands
+
+The script is JSON: [{"id", "params"}, ...] or {"open": <input>, "steps": [...], "save": <out.tcraft>}.
+
+Usage: texturecraft-cli batch [OPTIONS] <SCRIPT.JSON>
+
+Arguments:
+  <SCRIPT.JSON>
+          
+
+Options:
+      --in-place
+          Allow `save` to replace the project `open` named
+
+      --no-prefs
+          Ignore the desktop app's saved settings and start from the defaults
+
+      --data-folder <DIR>
+          Folder of brushes, project templates and export templates (Settings > Files > Data folder)
+
+      --threads <N>
+          Worker threads (0: one per logical CPU)
+
+      --reserved-cores <N>
+          Cores saving, export, import and bakes leave free
+
+      --ram-percent <PERCENT>
+          Share of free RAM saving, export and import may use, in percent
+
+      --open-limit-gib <GIB>
+          Largest decompressed project accepted on open, in GiB
+
+      --cache-budget-mib <MIB|auto>
+          A cap on the rebuildable caches in MiB, or `auto` to keep them while memory is free
+
+      --undo-steps <N>
+          Undo steps kept (0: every step)
+
+      --gpu-raytracing <BOOL>
+          Cast bake rays on the GPU when one is available
+          
+          [possible values: true, false]
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+##### texturecraft-cli bake
+Bake mesh maps for every texture set
+
+A project is saved in place without -o, which needs --in-place; a mesh needs -o.
+
+Usage: texturecraft-cli bake [OPTIONS] <INPUT>
+
+Arguments:
+  <INPUT>
+          
+
+Options:
+  -o, --output <OUT.TCRAFT>
+          Save the baked project here
+
+      --resolution <PX>
+          Bake at this size
+
+      --maps <ID,ID,...>
+          Only these maps (ids, comma separated)
+
+      --in-place
+          Save over the project it opened (without -o), or allow -o to replace it
+
+      --no-prefs
+          Ignore the desktop app's saved settings and start from the defaults
+
+      --data-folder <DIR>
+          Folder of brushes, project templates and export templates (Settings > Files > Data folder)
+
+      --threads <N>
+          Worker threads (0: one per logical CPU)
+
+      --reserved-cores <N>
+          Cores saving, export, import and bakes leave free
+
+      --ram-percent <PERCENT>
+          Share of free RAM saving, export and import may use, in percent
+
+      --open-limit-gib <GIB>
+          Largest decompressed project accepted on open, in GiB
+
+      --cache-budget-mib <MIB|auto>
+          A cap on the rebuildable caches in MiB, or `auto` to keep them while memory is free
+
+      --undo-steps <N>
+          Undo steps kept (0: every step)
+
+      --gpu-raytracing <BOOL>
+          Cast bake rays on the GPU when one is available
+          
+          [possible values: true, false]
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+An <INPUT> is a .tcraft project, a mesh file (.glb .gltf .fbx .dae .usd .usda .usdc .usdz .abc .obj .ply .stl) or builtin:<id> (material_ball, sphere, cube, rounded_cube, cylinder, torus, plane, crate, udim_plane). See docs/control-protocol.md.
+
+##### texturecraft-cli export
+Export textures (default preset: Document channels + Normal + AO (No Alpha))
+
+Usage: texturecraft-cli export [OPTIONS] <INPUT> <DIR>
+
+Arguments:
+  <INPUT>  
+  <DIR>    
+
+Options:
+      --preset <NAME>                An export preset by name
+      --format <EXT>                 File format (an extension)
+      --padding <MODE>               Padding mode
+      --size <PX>                    Texture size
+      --no-prefs                     Ignore the desktop app's saved settings and start from the defaults
+      --data-folder <DIR>            Folder of brushes, project templates and export templates (Settings > Files > Data folder)
+      --threads <N>                  Worker threads (0: one per logical CPU)
+      --reserved-cores <N>           Cores saving, export, import and bakes leave free
+      --ram-percent <PERCENT>        Share of free RAM saving, export and import may use, in percent
+      --open-limit-gib <GIB>         Largest decompressed project accepted on open, in GiB
+      --cache-budget-mib <MIB|auto>  A cap on the rebuildable caches in MiB, or `auto` to keep them while memory is free
+      --undo-steps <N>               Undo steps kept (0: every step)
+      --gpu-raytracing <BOOL>        Cast bake rays on the GPU when one is available [possible values: true, false]
+  -h, --help                         Print help
+  -V, --version                      Print version
+
+An <INPUT> is a .tcraft project, a mesh file (.glb .gltf .fbx .dae .usd .usda .usdc .usdz .abc .obj .ply .stl) or builtin:<id> (material_ball, sphere, cube, rounded_cube, cylinder, torus, plane, crate, udim_plane). See docs/control-protocol.md.
+
+##### texturecraft-cli render
+Render the viewport to PNG (needs a GPU or software adapter)
+
+--camera looks through a camera saved in the project (camera.add); --samples path traces it instead (Rendering mode), on the GPU when it has compute shaders, else (or with --cpu) on the CPU (no GPU needed).
+
+Usage: texturecraft-cli render [OPTIONS] <INPUT> <OUT.PNG>
+
+Arguments:
+  <INPUT>
+          
+
+  <OUT.PNG>
+          
+
+Options:
+      --size <WxH>
+          Image size
+
+      --view <VIEW>
+          The viewport: 3D, or the UV view of the active texture set
+          
+          [possible values: 3d, 2d, uv]
+
+      --camera <NAME>
+          Look through a camera saved in the project
+
+      --yaw <DEG>
+          Camera yaw in degrees
+
+      --pitch <DEG>
+          Camera pitch in degrees
+
+      --samples <N>
+          Path trace with this many samples per pixel
+
+      --bounces <N>
+          Light bounces of the path tracer
+
+      --cpu
+          Path trace on the CPU
+
+      --no-prefs
+          Ignore the desktop app's saved settings and start from the defaults
+
+      --data-folder <DIR>
+          Folder of brushes, project templates and export templates (Settings > Files > Data folder)
+
+      --threads <N>
+          Worker threads (0: one per logical CPU)
+
+      --reserved-cores <N>
+          Cores saving, export, import and bakes leave free
+
+      --ram-percent <PERCENT>
+          Share of free RAM saving, export and import may use, in percent
+
+      --open-limit-gib <GIB>
+          Largest decompressed project accepted on open, in GiB
+
+      --cache-budget-mib <MIB|auto>
+          A cap on the rebuildable caches in MiB, or `auto` to keep them while memory is free
+
+      --undo-steps <N>
+          Undo steps kept (0: every step)
+
+      --gpu-raytracing <BOOL>
+          Cast bake rays on the GPU when one is available
+          
+          [possible values: true, false]
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+An <INPUT> is a .tcraft project, a mesh file (.glb .gltf .fbx .dae .usd .usda .usdc .usdz .abc .obj .ply .stl) or builtin:<id> (material_ball, sphere, cube, rounded_cube, cylinder, torus, plane, crate, udim_plane). See docs/control-protocol.md.
+
+##### texturecraft-cli new
+A new project from a mesh or a built-in mesh
+
+--sample bakes and applies a smart material to every texture set. The sample's mesh maps are baked at the resolution up to 1024 px (most of the file's size), so a 2048 sample project is as large as a 1024 one.
+
+Usage: texturecraft-cli new [OPTIONS] <INPUT> <OUT.TCRAFT>
+
+Arguments:
+  <INPUT>
+          
+
+  <OUT.TCRAFT>
+          
+
+Options:
+      --resolution <PX>
+          Texture size
+
+      --sample
+          Bake and apply a smart material to every texture set
+
+      --no-prefs
+          Ignore the desktop app's saved settings and start from the defaults
+
+      --data-folder <DIR>
+          Folder of brushes, project templates and export templates (Settings > Files > Data folder)
+
+      --threads <N>
+          Worker threads (0: one per logical CPU)
+
+      --reserved-cores <N>
+          Cores saving, export, import and bakes leave free
+
+      --ram-percent <PERCENT>
+          Share of free RAM saving, export and import may use, in percent
+
+      --open-limit-gib <GIB>
+          Largest decompressed project accepted on open, in GiB
+
+      --cache-budget-mib <MIB|auto>
+          A cap on the rebuildable caches in MiB, or `auto` to keep them while memory is free
+
+      --undo-steps <N>
+          Undo steps kept (0: every step)
+
+      --gpu-raytracing <BOOL>
+          Cast bake rays on the GPU when one is available
+          
+          [possible values: true, false]
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+An <INPUT> is a .tcraft project, a mesh file (.glb .gltf .fbx .dae .usd .usda .usdc .usdz .abc .obj .ply .stl) or builtin:<id> (material_ball, sphere, cube, rounded_cube, cylinder, torus, plane, crate, udim_plane). See docs/control-protocol.md.
+
+##### texturecraft-cli mcp
+MCP server on stdio: the open window, or a session without one
+
+While agents may use TextureCraft (Edit › Settings › AI Agents › Let AI agents use this window, or with the suite's AI-MCP flag ArtCraft Launcher › Settings › AI agents), each tool call goes to the open window, found by itself: no port or token to configure. Its files are opened and saved only in the agent folders (Documents/ArtCraft/Agents/TextureCraft by default, set in Edit › Settings › AI Agents with the AI-MCP flag; the roots, when given, replace them). Otherwise, and with --headless, a session without a window, with file access only below the roots, which it then needs. While TextureCraft is closed, --when-closed decides (with the AI-MCP flag, also Edit › Settings › AI Agents › When TextureCraft Is Closed): open it, work without a window, or report an error. A session that went without a window stays so until the MCP client restarts it. `--bridge` is deprecated.
+
+Usage: texturecraft-cli mcp [OPTIONS]
+
+Options:
+      --headless
+          Work without a window, even while agents may use the open app
+
+      --when-closed <CHOICE>
+          While TextureCraft is closed: open it, work without a window, or report an error
+
+      --bridge <PORT>
+          Deprecated: bridge to an app started with `texturecraft --control <PORT>`
+
+      --token <TOKEN>
+          The app's control token (TEXTURECRAFT_CONTROL_TOKEN; else the file the app wrote)
+          
+          [env: TEXTURECRAFT_CONTROL_TOKEN]
+
+      --read-root <DIR>
+          Serve file access below this folder (alias --automation-read-root)
+
+      --write-root <DIR>
+          Allow writes below this folder (alias --automation-write-root)
+
+      --no-prefs
+          Ignore the desktop app's saved settings and start from the defaults
+
+      --data-folder <DIR>
+          Folder of brushes, project templates and export templates (Settings > Files > Data folder)
+
+      --threads <N>
+          Worker threads (0: one per logical CPU)
+
+      --reserved-cores <N>
+          Cores saving, export, import and bakes leave free
+
+      --ram-percent <PERCENT>
+          Share of free RAM saving, export and import may use, in percent
+
+      --open-limit-gib <GIB>
+          Largest decompressed project accepted on open, in GiB
+
+      --cache-budget-mib <MIB|auto>
+          A cap on the rebuildable caches in MiB, or `auto` to keep them while memory is free
+
+      --undo-steps <N>
+          Undo steps kept (0: every step)
+
+      --gpu-raytracing <BOOL>
+          Cast bake rays on the GPU when one is available
+          
+          [possible values: true, false]
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+##### texturecraft-cli serve
+JSON lines ({"id","method","params"}) on stdio, or on 127.0.0.1:<port> with a token
+
+Usage: texturecraft-cli serve [OPTIONS]
+
+Options:
+      --port <PORT>                  Listen on 127.0.0.1:<PORT> with a token, instead of stdio
+      --read-root <DIR>              Serve file access below this folder (alias --automation-read-root)
+      --write-root <DIR>             Allow writes below this folder (alias --automation-write-root)
+      --no-prefs                     Ignore the desktop app's saved settings and start from the defaults
+      --data-folder <DIR>            Folder of brushes, project templates and export templates (Settings > Files > Data folder)
+      --threads <N>                  Worker threads (0: one per logical CPU)
+      --reserved-cores <N>           Cores saving, export, import and bakes leave free
+      --ram-percent <PERCENT>        Share of free RAM saving, export and import may use, in percent
+      --open-limit-gib <GIB>         Largest decompressed project accepted on open, in GiB
+      --cache-budget-mib <MIB|auto>  A cap on the rebuildable caches in MiB, or `auto` to keep them while memory is free
+      --undo-steps <N>               Undo steps kept (0: every step)
+      --gpu-raytracing <BOOL>        Cast bake rays on the GPU when one is available [possible values: true, false]
+  -h, --help                         Print help
+  -V, --version                      Print version
+
