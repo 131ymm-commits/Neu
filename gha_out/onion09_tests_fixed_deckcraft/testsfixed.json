@@ -1,0 +1,125 @@
+{
+ "клон": "deckcraft",
+ "снимок": "79d2ea4f4d1c22e41486b0651e048122627df349",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "cpal": [
+   "ec472292dccc"
+  ],
+  "craft-libs": [
+   "c7f3ca30aba6"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "winprint.rs": [
+   "64e7afd4d148",
+   "8ae097ef941b"
+  ],
+  "egui": [
+   "07c20531f897"
+  ],
+  "vectorcraft": [
+   "6b3a6b8788eb"
+  ],
+  "winit": [
+   "0dfcec0eb62f"
+  ]
+ },
+ "записано без rev": [
+  "repository = \"https://github.com/storytold/deckcraft\""
+ ],
+ "ставит себе": [],
+ "своя ревизия": "c7f3ca30aba6",
+ "минут всего": 83.9,
+ "своя": {
+  "всего проверок": 2542,
+  "доля": "1/1",
+  "запущено": 2540,
+  "прошли оба раза": 2537,
+  "не прошли оба раза": 3,
+  "сборка, минут": 22.9,
+  "минут": 40.7,
+  "примеры непрошедших": [
+   "deckcraft-render tests::east_asian_vertical_text_stands_ideographs_upright",
+   "deckcraft-ui-egui tests::interface_text_in_every_shipped_script_has_ink",
+   "deckcraft-ui-egui ui_soak_tests::ui_soak_random_input_keeps_the_app_sound"
+  ]
+ },
+ "общая": {
+  "подмен добавлено": [
+   "hayro",
+   "hayro-cmap",
+   "hayro-interpret",
+   "hayro-jbig2",
+   "hayro-postscript",
+   "hayro-syntax",
+   "kurbo",
+   "linesweeper",
+   "simplecss",
+   "skrifa",
+   "usvg",
+   "vello_common",
+   "vello_cpu"
+  ],
+  "подмен убрано": [],
+  "поднять пакетов": 19,
+  "поднялось": 19,
+  "всего проверок": 2542,
+  "доля": "1/1",
+  "запущено": 2540,
+  "прошли оба раза": 2526,
+  "не прошли оба раза": 14,
+  "сборка, минут": 23.9,
+  "минут": 43.1,
+  "примеры непрошедших": [
+   "deckcraft-render tests::east_asian_vertical_text_stands_ideographs_upright",
+   "deckcraft-ui-egui agents::tests::agents_reach_the_window_only_inside_the_agent_folders",
+   "deckcraft-ui-egui canvas::media_bar_tests::the_media_bar_never_paints_or_clicks_into_the_notes_pane",
+   "deckcraft-ui-egui canvas::ruler_tests::drag_indents_add_move_and_remove_tabs_on_the_ruler",
+   "deckcraft-ui-egui control::tests::a_request_over_the_socket_is_answered_in_the_frame",
+   "deckcraft-ui-egui control::tests::control_methods_reach_their_app_calls",
+   "deckcraft-ui-egui panels::thumbs::tests::find_reveals_the_active_thumbnail_and_wraps_without_moving_field_focus",
+   "deckcraft-ui-egui panels::thumbs::tests::navigating_slides_keeps_the_current_thumbnail_visible",
+   "deckcraft-ui-egui split_button_tests::a_short_layout_list_fits_without_scrolling",
+   "deckcraft-ui-egui tests::a_drag_on_the_macos_status_bar_moves_the_window",
+   "deckcraft-ui-egui tests::interface_text_in_every_shipped_script_has_ink",
+   "deckcraft-ui-egui tests::opening_a_file_with_missing_fonts_shows_a_toast_once"
+  ]
+ },
+ "сравнение": {
+  "проверок, проходящих на своей": 2537,
+  "из них проходят на общей": 2526,
+  "сломались": 11,
+  "исчезли": 0,
+  "то так, то эдак": 0,
+  "починились": 0,
+  "какие сломались": [
+   "deckcraft-ui-egui agents::tests::agents_reach_the_window_only_inside_the_agent_folders",
+   "deckcraft-ui-egui canvas::media_bar_tests::the_media_bar_never_paints_or_clicks_into_the_notes_pane",
+   "deckcraft-ui-egui canvas::ruler_tests::drag_indents_add_move_and_remove_tabs_on_the_ruler",
+   "deckcraft-ui-egui control::tests::a_request_over_the_socket_is_answered_in_the_frame",
+   "deckcraft-ui-egui control::tests::control_methods_reach_their_app_calls",
+   "deckcraft-ui-egui panels::thumbs::tests::find_reveals_the_active_thumbnail_and_wraps_without_moving_field_focus",
+   "deckcraft-ui-egui panels::thumbs::tests::navigating_slides_keeps_the_current_thumbnail_visible",
+   "deckcraft-ui-egui split_button_tests::a_short_layout_list_fits_without_scrolling",
+   "deckcraft-ui-egui tests::a_drag_on_the_macos_status_bar_moves_the_window",
+   "deckcraft-ui-egui tests::opening_a_file_with_missing_fonts_shows_a_toast_once",
+   "deckcraft::bin/deckcraft launch_profile::tests::launcher_and_plain_version_queries_are_recognized"
+  ],
+  "какие исчезли": []
+ },
+ "почему сломались": {
+  "deckcraft::bin/deckcraft launch_profile::tests::launcher_and_plain_version_queries_are_recognized": "thread 'launch_profile::tests::launcher_and_plain_version_queries_are_recognized' (98799) panicked at apps/deckcraft/src/launch_profile.rs:79:13\nthread 'launch_profile::tests::launcher_and_plain_version_queries_are_recognized' (98799) panicked at apps/deckcraft/src/launch_profile.rs:79:13:\n[\"--launch-profile\", \"nightly-v1\", \"--profile-root\", \"/nightly-data/profiles/deckcraft\", \"--\", \"--version\"]\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "deckcraft-ui-egui agents::tests::agents_reach_the_window_only_inside_the_agent_folders": "thread 'agents::tests::agents_reach_the_window_only_inside_the_agent_folders' (104884) panicked at crates/ui-egui/src/agents/tests.rs:65:78\nthread 'agents::tests::agents_reach_the_window_only_inside_the_agent_folders' (104884) panicked at crates/ui-egui/src/agents/tests.rs:65:78:\nthe link listens while the switch allows it\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "deckcraft-ui-egui canvas::media_bar_tests::the_media_bar_never_paints_or_clicks_into_the_notes_pane": "thread 'canvas::media_bar_tests::the_media_bar_never_paints_or_clicks_into_the_notes_pane' (106095) panicked at crates/ui-egui/src/media_bar_tests.rs:124:5\nthread 'canvas::media_bar_tests::the_media_bar_never_paints_or_clicks_into_the_notes_pane' (106095) panicked at crates/ui-egui/src/media_bar_tests.rs:124:5:\nthe bar is still laid out for the selected clip\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "deckcraft-ui-egui canvas::ruler_tests::drag_indents_add_move_and_remove_tabs_on_the_ruler": "thread 'canvas::ruler_tests::drag_indents_add_move_and_remove_tabs_on_the_ruler' (106137) panicked at crates/ui-egui/src/canvas/ruler_tests.rs:67:5\nthread 'canvas::ruler_tests::drag_indents_add_move_and_remove_tabs_on_the_ruler' (106137) panicked at crates/ui-egui/src/canvas/ruler_tests.rs:67:5:\nassertion failed: r[\"indent\"].as_f64().unwrap() > initial[\"indent\"].as_f64().unwrap()\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "deckcraft-ui-egui control::tests::a_request_over_the_socket_is_answered_in_the_frame": "thread 'control::tests::a_request_over_the_socket_is_answered_in_the_frame' (106928) panicked at crates/ui-egui/src/control.rs:1390:25\nthread 'control::tests::a_request_over_the_socket_is_answered_in_the_frame' (106928) panicked at crates/ui-egui/src/control.rs:1390:25:\nFound two or more nodes matching the query: \nBy {\n    label: \"A notice sent over the socket\",\n}\n\nFirst node:\nNode {\n    id: FullNodeId(\n        TreeIndex(\n            0,\n        ),\n        #14052132929944888065,\n    ),\n    role: Label,\n    label: \"A notice sent over the socket\",\n    value: \"A notice sent over the socket\",\n    focused: false,\n    hidden: false,\n    disabled: false,\n    children: [\n        Node {\n            id: FullNodeId(\n                TreeIndex(\n                    0,\n                ),\n                #8499560024576865786,\n            ),\n            role: Button,\n            label: \"Dismiss\",\n        ",
+  "deckcraft-ui-egui control::tests::control_methods_reach_their_app_calls": "thread 'control::tests::control_methods_reach_their_app_calls' (106961) panicked at crates/ui-egui/src/control.rs:1038:25\nthread 'control::tests::control_methods_reach_their_app_calls' (106961) panicked at crates/ui-egui/src/control.rs:1038:25:\nFound two or more nodes matching the query: \nBy {\n    label: \"A notice from the control channel\",\n}\n\nFirst node:\nNode {\n    id: FullNodeId(\n        TreeIndex(\n            0,\n        ),\n        #14052132929944888065,\n    ),\n    role: Label,\n    label: \"A notice from the control channel\",\n    value: \"A notice from the control channel\",\n    focused: false,\n    hidden: false,\n    disabled: false,\n    children: [\n        Node {\n            id: FullNodeId(\n                TreeIndex(\n                    0,\n                ),\n                #8499560024576865786,\n            ),\n            role: Button,\n            label: \"Dismiss\",\n            focused: f",
+  "deckcraft-ui-egui panels::thumbs::tests::find_reveals_the_active_thumbnail_and_wraps_without_moving_field_focus": "thread 'panels::thumbs::tests::find_reveals_the_active_thumbnail_and_wraps_without_moving_field_focus' (111526) panicked at crates/ui-egui/src/panels/thumbs.rs:474:9\nthread 'panels::thumbs::tests::find_reveals_the_active_thumbnail_and_wraps_without_moving_field_focus' (111526) panicked at crates/ui-egui/src/panels/thumbs.rs:474:9:\nthe active slide's thumbnail is offscreen\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "deckcraft-ui-egui panels::thumbs::tests::navigating_slides_keeps_the_current_thumbnail_visible": "thread 'panels::thumbs::tests::navigating_slides_keeps_the_current_thumbnail_visible' (111533) panicked at crates/ui-egui/src/panels/thumbs.rs:451:9\nthread 'panels::thumbs::tests::navigating_slides_keeps_the_current_thumbnail_visible' (111533) panicked at crates/ui-egui/src/panels/thumbs.rs:451:9:\nassertion `left == right` failed: revealing an in-view slide leaves the view still\n  left: [[8.0 170.0] - [222.0 280.4]]\n right: [[8.0 170.0] - [222.0 182.1]]\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "deckcraft-ui-egui split_button_tests::a_short_layout_list_fits_without_scrolling": "thread 'split_button_tests::a_short_layout_list_fits_without_scrolling' (114384) panicked at crates/ui-egui/src/split_button_tests.rs:143:10\nthread 'split_button_tests::a_short_layout_list_fits_without_scrolling' (114384) panicked at crates/ui-egui/src/split_button_tests.rs:143:10:\nthe last default layout is in the tree\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "deckcraft-ui-egui tests::a_drag_on_the_macos_status_bar_moves_the_window": "thread 'tests::a_drag_on_the_macos_status_bar_moves_the_window' (114702) panicked at crates/ui-egui/src/tests.rs:2058:5\nthread 'tests::a_drag_on_the_macos_status_bar_moves_the_window' (114702) panicked at crates/ui-egui/src/tests.rs:2058:5:\nthe status bar starts the window drag\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "deckcraft-ui-egui tests::opening_a_file_with_missing_fonts_shows_a_toast_once": "thread 'tests::opening_a_file_with_missing_fonts_shows_a_toast_once' (116709) panicked at crates/ui-egui/src/tests.rs:265:21\nthread 'tests::opening_a_file_with_missing_fonts_shows_a_toast_once' (116709) panicked at crates/ui-egui/src/tests.rs:265:21:\nFound two or more nodes matching the query: \nBy {\n    label_contains: \"Qqq Nonexistent Sans\",\n}\n\nFirst node:\nNode {\n    id: FullNodeId(\n        TreeIndex(\n            0,\n        ),\n        #14052132929944888065,\n    ),\n    role: Label,\n    label: \"Qqq Nonexistent Sans isn't installed on this computer. Text that uses it is shown in a similar font.\",\n    value: \"Qqq Nonexistent Sans isn't installed on this computer. Text that uses it is shown in a similar font.\",\n    focused: false,\n    hidden: false,\n    disabled: false,\n    children: [\n        Node {\n            id: FullNodeId(\n                TreeIndex(\n                    0,\n              "
+ }
+}
