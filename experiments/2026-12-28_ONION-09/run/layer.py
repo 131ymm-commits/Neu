@@ -254,7 +254,8 @@ def main(clone, work, out):
         def once(pick):
             xml.unlink(missing_ok=True); code, text = run("xvfb-run", "-a", "cargo", "nextest", "run", "--workspace", "--no-fail-fast", "-E", pick, *config, cwd=tree, minutes=min(80, left()))
             return (outcomes(xml.read_text()), None) if xml.exists() else (None, [l[:220] for l in text.splitlines() if l.startswith("error")][:4] or [text[-300:]])
-        pick = " + ".join(f"rdeps(={n})" for n in sorted(names)); good, stop = once(pick)
+        ours = {p["name"] for l in run("cargo", "metadata", "--no-deps", "--format-version", "1", "--quiet", cwd=tree)[1].splitlines() if l.startswith("{") for p in json.loads(l)["packages"]}
+        pick = " + ".join(f"rdeps(={n})" for n in sorted(names)) if names <= ours else "all()"; good, stop = once(pick)          # кусок вне состава клона nextest по имени не знает: тогда все проверки
         if good: git(tree, "apply", "--whitespace=nowarn", str(harm)); bad, stop = once(pick)
         if stop: return {"пакеты": sorted(names), "не измерено": stop}
         caught = sorted(n for n in good if good[n] and bad.get(n) is False); sure = once(" + ".join(f"test(={n.split(' ', 1)[1]})" for n in caught[:40]))[0] if caught else {}
@@ -263,6 +264,7 @@ def main(clone, work, out):
         put(fresh); more = fill(fresh); answer["цена"], bad = price(fix.read_text(), lambda f: (tree / f).read_text()) if fix.exists() else (None, []); answer["запрещённое"] = bad
         answer["код"], one = loud(); answer["код"].update({**lifted(more), "ревизий craft-libs в сборке": len(sources((tree / "Cargo.lock").read_text()).get(LIB, []))}); save(); answer["проверки"], two = loud("--tests", "--examples"); two = {k: v for k, v in two.items() if k not in one}; answer["ошибок только в проверках"] = len(two); save()
         (out / f"errors{again}.txt").write_text("".join(f"##### {part}\n" + "\n".join(v[:2600] for v in e.values()) + "\n" for part, e in (("код", one), ("проверки", two)) if e)); return
+    if only == "judge": put(fresh); fill(fresh); answer["судья"] = judge(); save(); return      # одна только проверка судьи, без сравнения ревизий
     if only == "tests":                                                      # своя ревизия как опубликована и свежая с правкой, проверки клона
         put(None); first, share, answer["своя"] = tests(0); save(); put(fresh); more = fill(fresh); second, _, it = tests(share); answer["общая"] = {**lifted(more), **it}
         if first and second: answer["сравнение"] = compare(first, second); answer["почему сломались"] = why((tree / "target/nextest/neu/junit.xml").read_text(), set(answer["сравнение"]["какие сломались"]))

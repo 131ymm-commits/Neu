@@ -52,12 +52,15 @@ write(APP2, {"Cargo.toml": f'[workspace]\nmembers = ["app"]\nresolver = "2"\n[wo
              "app/src/main.rs": "fn main() { println!(\"{}\", near_a::n() + ryu::own() + more::m()); }\n#[test]\nfn two() { assert_eq!((near_a::n(), ryu::own(), ryu::end(), more::m()), (1, 3, 9, 1)); }\n"}); sh(APP2, "cargo", "generate-lockfile"); snap2 = commit(APP2, {})
 patch = lambda d, f, a, b: ((d / f).write_text((d / f).read_text().replace(a, b)), subprocess.run(["git", "diff"], cwd=d, env=env, capture_output=True, text=True).stdout, sh(d, "git", "checkout", "-q", "--", "."))[1]
 (T / "run/layers.json").write_text(json.dumps({"свежая": r4, "клоны": {"toy2": {"снимок": snap2, "ревизии": [r1[:12]]}, "near": {"снимок": near, "ревизии": [r1[:12]]}}})); (T / "run/patches/toy2.patch").write_text(patch(APP2, "Cargo.toml", "[patch.crates-io]", '[patch."https://github.com/storytold/near"]\nnear-a = { path = "../near/a" }\n[patch.crates-io]')); (T / "next").mkdir()
-for again in ("1", "2", *(["tests"] if "tests" in sys.argv else [])):
+if "tests" in sys.argv: (T / "run/mutants/toy2.patch").write_text(patch(APP2, "vendor/ryu/src/lib.rs", "3 }", "4 }"))      # неверная правка в копии куска, которая в состав клона не входит
+for again in ("1", "2", *(["tests", "judge"] if "tests" in sys.argv else [])):
     if again == "2": (T / "run/patches/near.patch").write_text(patch(NEAR, "a/src/lib.rs", "craft_a::f()", "craft_a::g()"))
-    mode = "tests" if again == "tests" else "move"; p = subprocess.run([sys.executable, "-B", str(T / "run/layer.py"), "toy2", str(T / f"work-next{again}"), str(T / "next")], env=dict(env, MODE=mode, ROUND=again), capture_output=True, text=True); assert p.returncode == 0, p.stderr[-1500:]
-    got = json.loads((T / "next" / f"{mode}{again}.json").read_text()); it = got["общая" if mode == "tests" else "код"]; mine = it["свои копии кусков слоя"]["ryu"]
+    mode = again if again in ("tests", "judge") else "move"; p = subprocess.run([sys.executable, "-B", str(T / "run/layer.py"), "toy2", str(T / f"work-next{again}"), str(T / "next")], env=dict(env, MODE=mode, ROUND=again), capture_output=True, text=True); assert p.returncode == 0, p.stderr[-1500:]
+    got = json.loads((T / "next" / f"{mode}{again}.json").read_text()); seen = {"пакеты": ["ryu"], "проверок": 1, "покраснели": 1, "покраснели и во второй раз": ["app::bin/app two"], "замечена": True}
+    if mode == "judge": assert got["судья"] == seen, got; continue
+    it = got["общая" if mode == "tests" else "код"]; mine = it["свои копии кусков слоя"]["ryu"]
     assert (mine["столкновений"], mine["перемены клона"], mine["подтянуто"], mine["файлов"], mine["список зависимостей куска"]) == (0, [1, 0], [1, 0], 1, [0, 0]) and got["соседи"]["near"] == {"снимок": near[:12], "с правкой": again != "1", "заменено номеров": 1}, got
     if again == "1": assert it["код"] and it["ошибок"] == it["в библиотеке"] == 1 and "cannot find function `f`" in (T / "next/errors1.txt").read_text(), got
     elif again == "2": assert it["код"] == got["проверки"]["код"] == 0 and it["ревизий craft-libs в сборке"] == 1 and got["цена"]["зависимости"]["добавлено"] == 2, got
-    else: assert (got["сравнение"]["проверок, проходящих на своей"], got["сравнение"]["из них проходят на общей"]) == (1, 1), got
+    else: assert (got["сравнение"]["проверок, проходящих на своей"], got["сравнение"]["из них проходят на общей"]) == (1, 1) and got["судья"] == seen, got
 print("цепочка верна:", " ".join(["move", *(sys.argv[2:] or ["matrix"]), "сосед и своя копия"]))

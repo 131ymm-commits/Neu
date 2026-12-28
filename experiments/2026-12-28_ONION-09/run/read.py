@@ -34,7 +34,9 @@ def read(out, first, ready):
     table = {}
     for c in FIRST + HEAVY:
         turns = rounds(out / f"onion09_{c.replace('-', '_')}"); f = out / f"onion09_tests_{c.replace('-', '_')}/tests.json"
-        if turns: table[c] = one(turns, first.get(c, 0), json.loads(f.read_text()) if f.exists() else None)
+        tests, j = json.loads(f.read_text()) if f.exists() else None, out / f"onion09_judge_{c.replace('-', '_')}/judge.json"
+        if tests and j.exists() and "замечена" not in (tests.get("судья") or {}): tests["судья"] = json.loads(j.read_text())["судья"]          # судья проверен отдельным прогоном
+        if turns: table[c] = one(turns, first.get(c, 0), tests)
     moved = [c for c, r in table.items() if r["стоит"]]; run = {c: table[c]["проверки"] for c in moved if table[c].get("проверки", {}).get("сравнены")}
     hurt = [c for c, t in run.items() if changed(t["сломалось"], t["проходило"])]; seen = {c: r["судья"]["замечена"] for c, r in table.items() if r.get("судья", {}).get("измерен")}
     median = statistics.median(table[c]["строк"] for c in moved) if moved else None
