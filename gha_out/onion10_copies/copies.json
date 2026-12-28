@@ -1,0 +1,376 @@
+{
+ "сумма по программам, байт": 1164291542,
+ "точный кусок": {
+  "объединение, байт": 754748532,
+  "доля суммы": 0.6482
+ },
+ "та же подстановка": {
+  "объединение, байт": 694687155,
+  "доля суммы": 0.5967,
+  "скольким нужно → [штук, байт]": {
+   "1": [
+    698152,
+    554553683
+   ],
+   "2": [
+    78651,
+    56839662
+   ],
+   "3": [
+    13556,
+    10286627
+   ],
+   "4": [
+    11356,
+    9655411
+   ],
+   "5": [
+    24595,
+    8463902
+   ],
+   "6": [
+    16420,
+    8689309
+   ],
+   "7": [
+    6185,
+    5877726
+   ],
+   "8": [
+    2637,
+    2268356
+   ],
+   "9": [
+    5009,
+    3925850
+   ],
+   "10": [
+    5599,
+    5629699
+   ],
+   "11": [
+    2145,
+    2054048
+   ],
+   "12": [
+    2743,
+    6794683
+   ],
+   "13": [
+    2498,
+    3110904
+   ],
+   "14": [
+    1639,
+    2093928
+   ],
+   "15": [
+    1984,
+    9490197
+   ],
+   "16": [
+    577,
+    660346
+   ],
+   "17": [
+    1128,
+    1294108
+   ],
+   "18": [
+    1306,
+    2998716
+   ]
+  }
+ },
+ "исходная функция": {
+  "объединение, байт": 546004890,
+  "доля суммы": 0.469,
+  "скольким нужно → [штук, байт]": {
+   "1": [
+    420573,
+    358964446
+   ],
+   "2": [
+    40205,
+    53968361
+   ],
+   "3": [
+    8405,
+    7366368
+   ],
+   "4": [
+    6971,
+    7066635
+   ],
+   "5": [
+    20941,
+    7399198
+   ],
+   "6": [
+    12904,
+    6867388
+   ],
+   "7": [
+    3729,
+    3596572
+   ],
+   "8": [
+    1830,
+    2809527
+   ],
+   "9": [
+    4032,
+    4331046
+   ],
+   "10": [
+    2025,
+    4459412
+   ],
+   "11": [
+    1534,
+    2692557
+   ],
+   "12": [
+    1813,
+    6382928
+   ],
+   "13": [
+    1650,
+    7739181
+   ],
+   "14": [
+    1125,
+    5319483
+   ],
+   "15": [
+    1466,
+    10458838
+   ],
+   "16": [
+    472,
+    6828053
+   ],
+   "17": [
+    991,
+    5759328
+   ],
+   "18": [
+    1175,
+    43995569
+   ]
+  }
+ },
+ "пакет": {
+  "объединение, байт": 469575344,
+  "доля суммы": 0.4033,
+  "скольким нужно → [штук, байт]": {
+   "1": [
+    1132,
+    264345674
+   ],
+   "2": [
+    171,
+    25703043
+   ],
+   "3": [
+    86,
+    10544584
+   ],
+   "4": [
+    64,
+    7096726
+   ],
+   "5": [
+    56,
+    6420314
+   ],
+   "6": [
+    46,
+    4897112
+   ],
+   "7": [
+    32,
+    4911775
+   ],
+   "8": [
+    22,
+    2660765
+   ],
+   "9": [
+    41,
+    3336109
+   ],
+   "10": [
+    16,
+    2532978
+   ],
+   "11": [
+    11,
+    2373821
+   ],
+   "12": [
+    14,
+    5310263
+   ],
+   "13": [
+    17,
+    2959970
+   ],
+   "14": [
+    14,
+    1441737
+   ],
+   "15": [
+    20,
+    18686338
+   ],
+   "16": [
+    11,
+    2029527
+   ],
+   "17": [
+    22,
+    33638925
+   ],
+   "18": [
+    31,
+    70685683
+   ]
+  }
+ },
+ "внутри химеры": {
+  "кусков": 1183584,
+  "байт": 756701536,
+  "исходных функций и данных": 531825,
+  "байт в копиях сверх самой большой": 408798611,
+  "из них с теми же типами": 163231660,
+  "уборка за типами, байт": 51398147,
+  "больше всего места в копиях": [
+   [
+    "<alloc[cdc26ce5ca339f6b]::vec::Vec as alloc[cdc26ce5ca339f6b]::vec::spec_from_iter_nested::SpecFromIterNested>::from_iter",
+    23617,
+    17031818
+   ],
+   [
+    "core[699fcedc7b8198c5]::slice::sort::stable::quicksort::quicksort",
+    3536,
+    8278364
+   ],
+   [
+    "<serde[10b4453ae1152d50]::private::de::content::ContentDeserializer as serde_core[bc644a7c38e1ab70]::de::Deserializer>::deserialize_struct",
+    1439,
+    7993963
+   ],
+   [
+    "<alloc[cdc26ce5ca339f6b]::collections::btree::node::Handle>::insert_recursing",
+    2210,
+    7882272
+   ],
+   [
+    "<&mut serde_json[4ea1b51e3ffb2fd9]::de::Deserializer as serde_core[bc644a7c38e1ab70]::de::Deserializer>::deserialize_struct",
+    1529,
+    7736971
+   ],
+   [
+    "<serde_json[4ea1b51e3ffb2fd9]::map::Map as serde_core[bc644a7c38e1ab70]::de::Deserializer>::deserialize_any",
+    2679,
+    7434160
+   ],
+   [
+    "<alloc[cdc26ce5ca339f6b]::vec::Vec as alloc[cdc26ce5ca339f6b]::vec::spec_from_iter::SpecFromIter>::from_iter",
+    10516,
+    7299168
+   ],
+   [
+    "<serde_json[4ea1b51e3ffb2fd9]::ser::Compound as serde_core[bc644a7c38e1ab70]::ser::SerializeMap>::serialize_entry",
+    15013,
+    7295582
+   ],
+   [
+    "core[699fcedc7b8198c5]::slice::sort::stable::drift::sort",
+    3536,
+    6852930
+   ],
+   [
+    "<hashbrown[9413b98837d8c372]::raw::RawTable>::reserve_rehash",
+    4541,
+    6615472
+   ],
+   [
+    "rayon_core[9d810deb8dda5682]::join::join_context::{closure#0}",
+    5458,
+    6447145
+   ],
+   [
+    "<vectorcraft_engine[…]::Session>::edit",
+    611,
+    5578830
+   ],
+   [
+    "<serde[10b4453ae1152d50]::private::de::content::ContentDeserializer as serde_core[bc644a7c38e1ab70]::de::Deserializer>::deserialize_any",
+    1609,
+    5437579
+   ],
+   [
+    "core[699fcedc7b8198c5]::slice::sort::shared::smallsort::small_sort_general_with_scratch",
+    3176,
+    5398253
+   ],
+   [
+    "<serde_json[4ea1b51e3ffb2fd9]::value::ser::SerializeMap as serde_core[bc644a7c38e1ab70]::ser::SerializeStruct>::serialize_field",
+    8324,
+    4904428
+   ],
+   [
+    "<rayon_core[9d810deb8dda5682]::job::StackJob as rayon_core[9d810deb8dda5682]::job::Job>::execute",
+    8676,
+    4496655
+   ],
+   [
+    "serde_json[4ea1b51e3ffb2fd9]::value::de::visit_array",
+    3584,
+    4143171
+   ],
+   [
+    "<alloc[cdc26ce5ca339f6b]::vec::Vec as core[699fcedc7b8198c5]::clone::Clone>::clone",
+    5493,
+    4009194
+   ],
+   [
+    "<photocraft_engine_core[2ac4633d18c95d22]::Session>::edit",
+    390,
+    2922513
+   ],
+   [
+    "<<alloc[cdc26ce5ca339f6b]::collections::btree::node::NodeRef>::drop_tree::DropGuard as core[699fcedc7b8198c5]::ops::drop::Drop>::drop",
+    4022,
+    2705037
+   ],
+   [
+    "<hashbrown[9413b98837d8c372]::map::HashMap>::insert",
+    3640,
+    2127199
+   ],
+   [
+    "<vectorcraft_doc[7852a5b3a2f2efdc]::node::Node as core[699fcedc7b8198c5]::clone::Clone>::clone",
+    75,
+    2063749
+   ],
+   [
+    "<alloc[cdc26ce5ca339f6b]::collections::btree::node::NodeRef>::drop_tree",
+    2724,
+    1839507
+   ],
+   [
+    "gridcraft_engine[32faa9b003b5c1f2]::cmd::edit",
+    196,
+    1714802
+   ],
+   [
+    "<alloc[cdc26ce5ca339f6b]::vec::Vec>::retain",
+    3231,
+    1672762
+   ]
+  ]
+ }
+}
