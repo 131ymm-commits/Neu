@@ -1,0 +1,218 @@
+##### код
+error[E0432]: unresolved import `craft_theme::AppChoice`
+ --> crates/ui-egui/src/preference/general_page.rs:3:19
+  |
+3 | use craft_theme::{AppChoice, ModeChoice, ThemePair};
+  |                   ^^^^^^^^^ no `AppChoice` in the root
+
+
+error[E0433]: cannot find `AppChoice` in `craft_theme`
+   --> crates/ui-egui/src/settings.rs:101:44
+    |
+101 |         ui.prefs.appearance = craft_theme::AppChoice::new(Some(theme), Some(mode), ui.prefs.appearance.size);
+    |                                            ^^^^^^^^^ could not find `AppChoice` in `craft_theme`
+
+
+error[E0433]: cannot find `AppChoice` in `craft_theme`
+   --> crates/ui-egui/src/state/prefs.rs:128:38
+    |
+128 |             appearance: craft_theme::AppChoice::new(None, None, None),
+    |                                      ^^^^^^^^^ could not find `AppChoice` in `craft_theme`
+
+
+error[E0425]: cannot find type `AppChoice` in crate `craft_theme`
+  --> crates/ui-egui/src/state/prefs.rs:73:34
+   |
+73 |     pub appearance: craft_theme::AppChoice,
+   |                                  ^^^^^^^^^ not found in `craft_theme`
+
+
+error[E0609]: no field `solid` on type `AccentColors`
+  --> crates/ui-egui/src/data_colors.rs:51:41
+   |
+51 |             accent: tokens.color.accent.solid,
+   |                                         ^^^^^ unknown field
+   |
+   = note: available fields are: `indicator`, `indicator_hover`, `indicator_pressed`, `fill`, `fill_hover` ... and 5 others
+
+
+error[E0615]: attempted to take value of method `chord` on type `craft_keymap::Trigger`
+   --> crates/ui-egui/src/explorer/context_menu.rs:110:107
+    |
+110 |         (Some(map), Some(id)) => map.bindings(&CommandRef::new(id)).first().map(|binding| binding.trigger.chord),
+    |                                                                                                           ^^^^^ method, not a field
+    |
+help: use parentheses to call the method
+    |
+110 |         (Some(map), Some(id)) => map.bindings(&CommandRef::new(id)).first().map(|binding| binding.trigger.chord()),
+    |                                                                                                                ++
+
+
+error[E0615]: attempted to take value of method `chord` on type `craft_keymap::Trigger`
+   --> crates/ui-egui/src/explorer.rs:282:81
+    |
+282 |                     .any(|binding| craft_keymap::egui::matches(&binding.trigger.chord, *key, modifiers, platform))
+    |                                                                                 ^^^^^ method, not a field
+    |
+help: use parentheses to call the method
+    |
+282 |                     .any(|binding| craft_keymap::egui::matches(&binding.trigger.chord(), *key, modifiers, platform))
+    |                                                                                      ++
+
+
+error[E0609]: no field `outline` on type `LineColors`
+  --> crates/ui-egui/src/graph/graph_header_segment.rs:60:42
+   |
+60 |             None => cx.tokens.color.line.outline,
+   |                                          ^^^^^^^ unknown field
+   |
+   = note: available fields are: `divider`, `border`, `control_edge`, `button_edge`, `knob_edge` ... and 6 others
+
+
+error[E0599]: no variant, associated function, or constant named `Red` found for enum `ChannelColor` in the current scope
+   --> crates/ui-egui/src/levels_editor.rs:101:48
+    |
+101 |         HistogramChannel::Red => ChannelColor::Red,
+    |                                                ^^^ variant, associated function, or constant not found in `ChannelColor`
+
+
+error[E0599]: no variant, associated function, or constant named `Green` found for enum `ChannelColor` in the current scope
+   --> crates/ui-egui/src/levels_editor.rs:102:50
+    |
+102 |         HistogramChannel::Green => ChannelColor::Green,
+    |                                                  ^^^^^ variant, associated function, or constant not found in `ChannelColor`
+
+
+error[E0599]: no variant, associated function, or constant named `Blue` found for enum `ChannelColor` in the current scope
+   --> crates/ui-egui/src/levels_editor.rs:103:49
+    |
+103 |         HistogramChannel::Blue => ChannelColor::Blue,
+    |                                                 ^^^^ variant, associated function, or constant not found in `ChannelColor`
+
+
+error[E0599]: no variant, associated function, or constant named `Neutral` found for enum `ChannelColor` in the current scope
+   --> crates/ui-egui/src/levels_editor.rs:104:28
+    |
+104 |         _ => ChannelColor::Neutral,
+    |                            ^^^^^^^ variant, associated function, or constant not found in `ChannelColor`
+
+
+error[E0308]: mismatched types
+   --> crates/ui-egui/src/levels_editor.rs:183:17
+    |
+183 |         .fields(false)
+    |          ------ ^^^^^ expected `LevelsFields`, found `bool`
+    |          |
+    |          arguments to this method are incorrect
+    |
+note: method defined here
+   --> /root/.cargo/git/checkouts/craft-libs-d830b991a08c6c3d/2490dbd/crates/imaging/src/ui/adjust/levels_editor.rs:335:5
+    |
+300 | #[derive(craft_ui::contract::Component, craft_ui::contract::Props)]
+...
+335 |     fields: LevelsFields,
+    |     ^^^^^^
+
+
+error[E0599]: no variant, associated function, or constant named `Neutral` found for enum `ChannelColor` in the current scope
+  --> crates/ui-egui/src/view2d/histogram_panel.rs:37:62
+   |
+37 |         [one] => HistogramData::tone(&one[..], ChannelColor::Neutral),
+   |                                                              ^^^^^^^ variant, associated function, or constant not found in `ChannelColor`
+
+
+error[E0599]: no variant, associated function, or constant named `Neutral` found for enum `ChannelColor` in the current scope
+  --> crates/ui-egui/src/view2d/histogram_panel.rs:39:65
+   |
+39 |         _ => HistogramData::tone(&[0_u32; 0][..], ChannelColor::Neutral),
+   |                                                                 ^^^^^^^ variant, associated function, or constant not found in `ChannelColor`
+
+
+error[E0609]: no field `solid` on type `AccentColors`
+   --> crates/ui-egui/src/view3d/display_bar.rs:117:72
+    |
+117 |         ui.painter().rect_filled(filled, 0.0, rgba_color(colors.accent.solid));
+    |                                                                        ^^^^^ unknown field
+    |
+    = note: available fields are: `indicator`, `indicator_hover`, `indicator_pressed`, `fill`, `fill_hover` ... and 5 others
+
+
+error[E0599]: no method named `icon_png` found for struct `HostBuilder` in the current scope
+   --> crates/ui-egui/src/material_craft_app.rs:319:14
+    |
+318 | ...   craft_host::Host::builder(craft_host::AppInfo { id: "materialcraft", name: "MaterialCraft", version: materialcraft_engine::VE...
+319 | ...       .icon_png(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.materialcraft.png"))
+    |            ^^^^^^^^ method not found in `HostBuilder`
+
+
+error[E0615]: attempted to take value of method `chord` on type `&craft_keymap::Trigger`
+  --> crates/ui-egui/src/preference/shortcuts_page.rs:46:38
+   |
+46 |         return text.replace(&trigger.chord.display(platform), &trigger.chord.spoken(platform));
+   |                                      ^^^^^ method, not a field
+   |
+help: use parentheses to call the method
+   |
+46 |         return text.replace(&trigger.chord().display(platform), &trigger.chord.spoken(platform));
+   |                                           ++
+
+
+error[E0615]: attempted to take value of method `chord` on type `craft_keymap::Trigger`
+   --> crates/ui-egui/src/preference/shortcuts_page.rs:419:55
+    |
+419 |         if !keys.iter().any(|binding| binding.trigger.chord == key) {
+    |                                                       ^^^^^ method, not a field
+    |
+help: use parentheses to call the method
+    |
+419 |         if !keys.iter().any(|binding| binding.trigger.chord() == key) {
+    |                                                            ++
+
+
+error[E0615]: attempted to take value of method `chord` on type `craft_keymap::Trigger`
+   --> crates/ui-egui/src/preference/shortcuts_page.rs:431:63
+    |
+431 |             if let Some(holder) = keymap.holders(&key.trigger.chord).into_iter().find(|holder| creation(&holder.id).is_some()) {
+    |                                                               ^^^^^ method, not a field
+    |
+help: use parentheses to call the method
+    |
+431 |             if let Some(holder) = keymap.holders(&key.trigger.chord()).into_iter().find(|holder| creation(&holder.id).is_some()) {
+    |                                                                    ++
+
+
+##### проверки
+error[E0433]: cannot find `AppChoice` in `craft_theme`
+  --> crates/ui-egui/src/data_colors.rs:82:54
+   |
+82 |             ui_state.prefs.appearance = craft_theme::AppChoice::new(Some(pair.clone()), Some(mode), None);
+   |                                                      ^^^^^^^^^ could not find `AppChoice` in `craft_theme`
+
+
+error[E0433]: cannot find `AppChoice` in `craft_theme`
+   --> crates/ui-egui/src/state/prefs.rs:154:39
+    |
+154 |         let appearance = craft_theme::AppChoice::new(Some(theme), Some(mode), Some(craft_theme::Size::Comfortable));
+    |                                       ^^^^^^^^^ could not find `AppChoice` in `craft_theme`
+
+
+error[E0599]: no variant, associated function, or constant named `AccentSolid` found for enum `ColorToken` in the current scope
+    --> crates/ui-egui/src/control.rs:1234:112
+     |
+1234 |                 seen = Some(craft_ui::runtime::env::Env::of(ui).tokens.tokens().color(craft_theme::ColorToken::AccentSolid));
+     |                                                                                                                ^^^^^^^^^^^ variant, associated function, or constant not found in `ColorToken`
+     |
+help: there is a variant with a similar name
+     |
+1234 -                 seen = Some(craft_ui::runtime::env::Env::of(ui).tokens.tokens().color(craft_theme::ColorToken::AccentSolid));
+1234 +                 seen = Some(craft_ui::runtime::env::Env::of(ui).tokens.tokens().color(craft_theme::ColorToken::AccentSoft));
+     |
+
+
+error[E0599]: no variant, associated function, or constant named `Neutral` found for enum `ChannelColor` in the current scope
+  --> crates/ui-egui/src/material_craft_app.test.rs:27:142
+   |
+27 | ...:histogram::ChannelColor::Neutral));
+   |                              ^^^^^^^ variant, associated function, or constant not found in `ChannelColor`
+
+
