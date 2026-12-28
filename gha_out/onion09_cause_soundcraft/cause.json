@@ -26,5 +26,52 @@
   "run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends pkg-config libxkbcommon-dev libwayland-dev libx11-dev libxcb1-dev libxcursor-dev libxrandr-dev libxi-dev libfontconfig1-dev libfreetype-dev mesa-vulkan-drivers libgl1-mesa-dev libasound2-dev"
  ],
  "своя ревизия": "abe14c962806",
- "минут всего": 0.1
+ "минут всего": 29.9,
+ "причины": {
+  "как есть": {
+   "soundcraft-ui-egui dialogs::tests::new_tracks_mac_chords_change_settings_without_changing_count": false,
+   "soundcraft-ui-egui::it plugin_browser::a_mark_changed_meanwhile_by_an_agent_is_announced_as_the_engine_left_it": false,
+   "soundcraft-ui-egui::it plugin_browser::an_empty_list_offers_the_scan": false,
+   "soundcraft-ui-egui::it marker_dialog::enter_on_a_focused_swatch_radio_or_cancel_acts_on_it_and_does_not_add": false,
+   "soundcraft-ui-egui::it plugin_browser::f_marks_the_focused_plugin_and_says_so_in_the_window_and_the_status_line": false,
+   "soundcraft-ui-egui::it plugin_browser::h_hides_the_focused_plugin": false,
+   "soundcraft-ui-egui::it plugin_browser::up_and_down_move_the_focus_and_escape_returns_to_the_search": false,
+   "soundcraft-ui-egui::it plugin_browser::the_focused_line_keeps_the_keyboard_when_the_list_changes_above_it": false,
+   "soundcraft-ui-egui::it plugin_drag::a_plugin_dropped_on_a_midi_track_is_refused_not_announced_as_inserted": false,
+   "soundcraft-ui-egui::it focused_dialog_buttons::enter_on_a_focused_checkbox_toggles_it_and_keeps_the_dialog_open": false,
+   "soundcraft-ui-egui::it plugin_browser::down_reaches_the_last_line_of_a_list_longer_than_the_window": false,
+   "soundcraft-ui-egui::it plugin_manager::a_narrow_window_still_reaches_the_last_columns": false,
+   "soundcraft-ui-egui::it plugin_preset_file::an_open_name_menu_has_the_keys_and_wants_a_name": false
+  },
+  "enter": {
+   "soundcraft-ui-egui dialogs::tests::new_tracks_mac_chords_change_settings_without_changing_count": false,
+   "soundcraft-ui-egui::it plugin_browser::a_mark_changed_meanwhile_by_an_agent_is_announced_as_the_engine_left_it": false,
+   "soundcraft-ui-egui::it plugin_browser::an_empty_list_offers_the_scan": false,
+   "soundcraft-ui-egui::it marker_dialog::enter_on_a_focused_swatch_radio_or_cancel_acts_on_it_and_does_not_add": true,
+   "soundcraft-ui-egui::it plugin_browser::f_marks_the_focused_plugin_and_says_so_in_the_window_and_the_status_line": false,
+   "soundcraft-ui-egui::it plugin_browser::h_hides_the_focused_plugin": false,
+   "soundcraft-ui-egui::it plugin_browser::up_and_down_move_the_focus_and_escape_returns_to_the_search": false,
+   "soundcraft-ui-egui::it plugin_drag::a_plugin_dropped_on_a_midi_track_is_refused_not_announced_as_inserted": false,
+   "soundcraft-ui-egui::it plugin_browser::the_focused_line_keeps_the_keyboard_when_the_list_changes_above_it": false,
+   "soundcraft-ui-egui::it plugin_browser::down_reaches_the_last_line_of_a_list_longer_than_the_window": false,
+   "soundcraft-ui-egui::it focused_dialog_buttons::enter_on_a_focused_checkbox_toggles_it_and_keeps_the_dialog_open": true,
+   "soundcraft-ui-egui::it plugin_manager::a_narrow_window_still_reaches_the_last_columns": false,
+   "soundcraft-ui-egui::it plugin_preset_file::an_open_name_menu_has_the_keys_and_wants_a_name": false
+  },
+  "floating": {
+   "soundcraft-ui-egui dialogs::tests::new_tracks_mac_chords_change_settings_without_changing_count": false,
+   "soundcraft-ui-egui::it plugin_browser::a_mark_changed_meanwhile_by_an_agent_is_announced_as_the_engine_left_it": true,
+   "soundcraft-ui-egui::it marker_dialog::enter_on_a_focused_swatch_radio_or_cancel_acts_on_it_and_does_not_add": false,
+   "soundcraft-ui-egui::it plugin_browser::an_empty_list_offers_the_scan": true,
+   "soundcraft-ui-egui::it plugin_browser::f_marks_the_focused_plugin_and_says_so_in_the_window_and_the_status_line": true,
+   "soundcraft-ui-egui::it plugin_browser::h_hides_the_focused_plugin": true,
+   "soundcraft-ui-egui::it plugin_browser::up_and_down_move_the_focus_and_escape_returns_to_the_search": true,
+   "soundcraft-ui-egui::it focused_dialog_buttons::enter_on_a_focused_checkbox_toggles_it_and_keeps_the_dialog_open": false,
+   "soundcraft-ui-egui::it plugin_drag::a_plugin_dropped_on_a_midi_track_is_refused_not_announced_as_inserted": false,
+   "soundcraft-ui-egui::it plugin_browser::down_reaches_the_last_line_of_a_list_longer_than_the_window": true,
+   "soundcraft-ui-egui::it plugin_manager::a_narrow_window_still_reaches_the_last_columns": false,
+   "soundcraft-ui-egui::it plugin_browser::the_focused_line_keeps_the_keyboard_when_the_list_changes_above_it": true,
+   "soundcraft-ui-egui::it plugin_preset_file::an_open_name_menu_has_the_keys_and_wants_a_name": true
+  }
+ }
 }
