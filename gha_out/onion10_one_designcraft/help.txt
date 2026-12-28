@@ -1,0 +1,368 @@
+##### designcraft-cli 
+Headless DesignCraft: run commands, export, script, serve MCP, benchmark and validate
+
+Usage: designcraft-cli <COMMAND>
+
+Commands:
+  run           Run commands on a document and export pages or files
+  commands      List the commands as JSON, optionally only those whose id, label or menu contains FILTER
+  describe      One command: label, menu, shortcut and parameters
+  script        Run a command script, headless or in the running app
+  app           Run one command, or one control-channel method, in the running app
+  mcp           Serve the Model Context Protocol on stdio (docs/mcp.md)
+  perf          Budgets on a synthetic stress document
+  bench         The same measurements on one document
+  validate-pdf  The built-in PDF/X-4 or PDF/X-1a checks, including visible unembedded fonts
+  thumbnail     The first-page preview saved in a `.designcraft` file, as a PNG
+  links         Discord, website, app page and GitHub links
+  help          Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+
+Community: https://discord.gg/artcraft  ·  https://getartcraft.com/apps/designcraft  ·  https://github.com/storytold/designcraft
+
+Exit status:
+  0  success
+  1  the command failed
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### designcraft-cli run
+Run commands on a document and export pages or files
+
+Options are read in order: `--page`, `--scale` and `--pdf-options` apply to the exports that follow them (each needs an `--export` or `--all-pages` after it), `.rtf` and `.txt` hold the story being edited or of the selected frame, and `--cmd ID=JSON` runs one command (its parameters may refer to earlier results with `$N.path`).
+
+Stdout carries one JSON line per `--cmd` result and one `{"wrote": PATH, ...}` line per file written (by an export or a command), in the order they happen; the human lines stay on stderr.
+
+Usage: designcraft-cli run [OPTIONS]
+
+Options:
+      --in <FILE>
+          Open this document (.designcraft or .idml) first; repeatable
+
+      --sample
+          Start from the sample document; repeatable
+
+      --cmd <ID[=JSON]>
+          Run a command, `ID` or `ID=JSON`; repeatable, in order
+
+      --page <N>
+          The page the exports that follow write, counting from 0; repeatable
+
+      --scale <S>
+          The scale of the raster exports that follow (a positive number); repeatable
+
+      --pdf-options <JSON>
+          PDF options for the exports that follow, as a JSON object; repeatable
+
+      --export <OUT>
+          Write a file: .png, .jpg, .pdf, .designcraft, .idml, .epub, .pptx, .html, .rtf or .txt; repeatable
+
+      --all-pages <DIR>
+          Write every page as PNG into this folder; repeatable
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+Exit status:
+  0  success
+  1  the command failed
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### designcraft-cli commands
+List the commands as JSON, optionally only those whose id, label or menu contains FILTER
+
+Usage: designcraft-cli commands [FILTER]
+
+Arguments:
+  [FILTER]  Only commands whose id, label or menu contains this
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+
+Exit status:
+  0  success
+  1  the command failed
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### designcraft-cli describe
+One command: label, menu, shortcut and parameters
+
+Usage: designcraft-cli describe <COMMAND>
+
+Arguments:
+  <COMMAND>  The command id
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+
+Exit status:
+  0  success
+  1  the command failed
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### designcraft-cli script
+Run a command script, headless or in the running app
+
+Runs the script in FILE (stdin when FILE is `-` or missing), headless or, with --connect PORT, in the running app (designcraft --control PORT). Prints {"completed": n, "results": [...]}, plus failedIndex / failedCommand / error and a non-zero exit when a step fails.
+
+Usage: designcraft-cli script [OPTIONS] [FILE]
+
+Arguments:
+  [FILE]
+          The script (stdin when `-` or missing)
+
+Options:
+      --in <FILE>
+          Open this document (.designcraft or .idml) first; repeatable
+
+      --sample
+          Start from the sample document; repeatable
+
+      --connect <PORT>
+          Run in the running app (designcraft --control PORT) instead of headless
+
+      --save <OUT>
+          Save as .designcraft after the script succeeds
+
+      --export <OUT>
+          Export after the script succeeds: .pdf, .idml, .epub, .pptx, .png, .jpg…; repeatable
+
+      --keep-going
+          Run every step, recording failures as {"error": ...} results
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+Script text, one step per line:
+  command.id {"param": 1}     also `command.id={json}`, or `command.id` alone
+  {"command": "command.id", "params": {...}}   JSON lines, or a JSON array of them
+  # comment, // comment       skipped, like blank lines
+  UTF-8 with or without a byte order mark; LF or CRLF line endings.
+
+References to earlier results (in string parameters):
+  "$N.path"     the value at `path` in the result of step N. N is the 0-based step index:
+                comments and blank lines are not steps. `$last` is the previous step.
+                Paths go through result fields and array indices: "$1.story", "$3.ids.0".
+  "${N.path}"   inside a longer string, replaced by the value's text: "Frame ${0.id}".
+  Any other string starting with `$` stays as written ("$1-$2", "$5 off").
+  "$$"          a literal `$` anywhere: "$$1" passes `$1` (a GREP group), "$${0.id}" passes `${0.id}`.
+
+Text parameters: "\n" starts a new paragraph, "\u2028" is a forced line break, "\t" a tab.
+"\u000b" (Word's line break, Chr(11)) is read as a forced line break too.
+Most commands ignore parameters they do not know instead of rejecting them: check names
+with `designcraft-cli describe COMMAND`.
+
+Exit status: 0 success, 1 a step or an output failed, 2 usage error.
+
+##### designcraft-cli app
+Run one command, or one control-channel method, in the running app
+
+`app [--port PORT] COMMAND [JSON]`, or `app [--port PORT] --method METHOD [JSON]` for any control-channel method (ui.screenshot, ui.render, …).
+
+Usage: designcraft-cli app [OPTIONS] [COMMAND [JSON]]...
+
+Arguments:
+  [COMMAND [JSON]]...
+          COMMAND [JSON], or with --method just [JSON]
+
+Options:
+      --port <PORT>
+          The running app's control port (designcraft --control PORT)
+          
+          [default: 7979]
+          [alias: --connect]
+
+      --method <METHOD>
+          Call this control-channel method instead of a command
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+Exit status:
+  0  success
+  1  the command failed
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### designcraft-cli mcp
+Serve the Model Context Protocol on stdio (docs/mcp.md)
+
+Refuses to start without both automation roots (--automation-read-root DIR and --automation-write-root DIR), whatever the window's agent settings are; --connect PORT needs none. With them it works in the open DesignCraft window while agents may use it (Preferences › AI Agents › Let AI agents use this window) and its agent folders lie inside the roots, else headless inside them. --headless (or --sample) is always headless. The roots confine every file the agent's commands read (open, placed images, data sources, libraries) and write (save, export, package) to those folders, links followed. Each may be given more than once; a kind left out grants none of its access. Nothing but JSON-RPC goes to stdout.
+
+Usage: designcraft-cli mcp [OPTIONS]
+
+Options:
+      --connect <PORT>
+          The window that takes agents on PORT (Preferences › AI Agents › Control Port), inside its agent folders
+
+      --sample
+          Start from the sample document (headless, so a closed-app choice has nothing to decide)
+
+      --headless
+          Always headless: never use the open DesignCraft window
+
+      --when-closed <WHEN>
+          What to do when DesignCraft is closed: launch (start it), headless, or error (overrides the app's choice)
+
+      --automation-read-root <DIR>
+          A folder the agent may read from; repeatable (`--automation-read-root=DIR` for a name that starts with `-`)
+
+      --automation-write-root <DIR>
+          A folder the agent may write to; repeatable
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+Exit status:
+  0  success
+  1  the command failed
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### designcraft-cli perf
+Budgets on a synthetic stress document
+
+Usage: designcraft-cli perf [OPTIONS]
+
+Options:
+      --pages <N>   Pages in the synthetic document
+      --frames <N>  Text frames per page
+      --chars <N>   Characters of text
+      --images <N>  Images
+      --runs <N>    Repetitions per measurement (the median is reported)
+      --strict      Fail when a budget is exceeded on an idle machine
+      --dump <DIR>  Write the pictures it renders into this folder, replacing files of the same names
+  -h, --help        Print help
+  -V, --version     Print version
+
+Exit status:
+  0  success
+  1  the command failed
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### designcraft-cli bench
+The same measurements on one document
+
+Usage: designcraft-cli bench [OPTIONS] <FILE>
+
+Arguments:
+  <FILE>  The document
+
+Options:
+      --runs <N>    Repetitions per measurement (the median is reported)
+      --dump <DIR>  Write the pictures it renders into this folder, replacing files of the same names
+  -h, --help        Print help
+  -V, --version     Print version
+
+Exit status:
+  0  success
+  1  the command failed
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### designcraft-cli validate-pdf
+The built-in PDF/X-4 or PDF/X-1a checks, including visible unembedded fonts
+
+Usage: designcraft-cli validate-pdf [OPTIONS] <FILE.pdf>
+
+Arguments:
+  <FILE.pdf>
+          The PDF
+
+Options:
+      --standard <STANDARD>
+          The standard to check (default: the file's own GTS_PDFXVersion, which must name a supported one)
+
+          Possible values:
+          - x4:  PDF/X-4
+          - x1a: PDF/X-1a:2003
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+Exit status:
+  0  success
+  1  the command failed
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### designcraft-cli thumbnail
+The first-page preview saved in a `.designcraft` file, as a PNG
+
+The freedesktop thumbnailer for Linux file managers: it only reads the saved preview, so a file without one fails.
+
+Usage: designcraft-cli thumbnail <FILE.designcraft> <OUT.png> [SIZE]
+
+Arguments:
+  <FILE.designcraft>
+          The document
+
+  <OUT.png>
+          The PNG to write
+
+  [SIZE]
+          The longer side in pixels at most (never enlarged)
+
+Options:
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+Exit status:
+  0  success
+  1  the command failed
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### designcraft-cli links
+Discord, website, app page and GitHub links
+
+Usage: designcraft-cli links
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+
+Exit status:
+  0  success
+  1  the command failed
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+

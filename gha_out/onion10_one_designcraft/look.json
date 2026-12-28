@@ -1,0 +1,37 @@
+{
+ "--version": [
+  0,
+  "designcraft-cli 0.23.0"
+ ],
+ "подкоманды": [
+  "app",
+  "bench",
+  "commands",
+  "describe",
+  "links",
+  "mcp",
+  "perf",
+  "run",
+  "script",
+  "thumbnail",
+  "validate-pdf"
+ ],
+ "разговор": {
+  "слова": [
+   "mcp",
+   "--headless",
+   "--automation-read-root",
+   "{r}",
+   "--automation-write-root",
+   "{r}"
+  ],
+  "ответила": true,
+  "о себе": {
+   "name": "designcraft",
+   "title": "DesignCraft",
+   "version": "0.23.0",
+   "websiteUrl": "https://getartcraft.com/apps/designcraft"
+  }
+ },
+ "инструментов": 27
+}

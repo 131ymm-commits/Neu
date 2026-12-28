@@ -1,0 +1,17 @@
+часть 1
+сценарии: коммит a456a995c7d104f42084c4bf9e813bc5240933c8
+/dev/mapper/cow-root  145G   51G   95G  35% /
+Unable to find image 'ubuntu:24.04' locally
+24.04: Pulling from library/ubuntu
+973cd1c1109b: Pulling fs layer
+88657e69aee8: Download complete
+973cd1c1109b: Download complete
+973cd1c1109b: Pull complete
+Digest: sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+Status: Downloaded newer image for ubuntu:24.04
+rustc 1.101.0 (4fe83d837 2026-12-22)
+cargo-nextest 0.9.154 (9849ad241 2026-12-14)
+{"--version": [0, "designcraft-cli 0.23.0"], "подкоманды": ["app", "bench", "commands", "describe", "links", "mcp", "perf", "run", "script", "thumbnail", "validate-pdf"], "разговор": {"слова": ["mcp", "--headless", "--automation-read-root", "{r}", "--automation-write-root", "{r}"], "ответила": true, "о себе": {"name": "designcraft", "title": "DesignCraft", "version": "0.23.0", "websiteUrl": "https://getartcraft.com/apps/designcraft"}}, "инструментов": 27}
+/dev/mapper/cow-root  145G   57G   89G  39% /
+180M
+код 0

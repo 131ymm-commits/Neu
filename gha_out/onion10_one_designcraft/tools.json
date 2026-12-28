@@ -1,0 +1,1118 @@
+[
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "List commands"
+},
+"description": "List DesignCraft commands: id, label, menu path, shortcut, parameter description and whether it can run right now. Every user-visible action is a command (frame.create, text.insert, type.char, style.paragraph.apply, layout.pages.insert, object.fill, transform.move, edit.undo…); run them with execute or batch.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"enabledOnly": {
+"description": "Only commands that can run right now",
+"type": "boolean"
+},
+"filter": {
+"description": "Case-insensitive substring matched against id, label and menu path (e.g. \"frame\", \"style\", \"Layout\")",
+"type": "string"
+}
+},
+"type": "object"
+},
+"name": "list_commands",
+"title": "List commands"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Execute command"
+},
+"description": "Run any DesignCraft command by id with JSON params (ids and params from list_commands). Examples: {\"command\":\"frame.create\",\"params\":{\"rect\":[36,36,576,300],\"content\":\"text\",\"text\":\"Hello\"}} → {id, story}; {\"command\":\"type.char\",\"params\":{\"size\":24}}; {\"command\":\"edit.undo\"}. All lengths and coordinates are in points (72 pt = 1 in, 72/25.4 pt = 1 mm) in spread space. In the desktop app the UI-only commands (view.*, window.*, help.*, edit.dynamicSpelling, and app.* except app.links, which works everywhere) work too.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"command": {
+"description": "Command id, e.g. frame.create",
+"type": "string"
+},
+"params": {
+"description": "Command parameters (see the `params` field of list_commands)",
+"type": "object"
+}
+},
+"required": [
+"command"
+],
+"type": "object"
+},
+"name": "execute",
+"title": "Execute command"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Execute commands"
+},
+"description": "Run several commands in order, stopping at the first error. Returns each result; on failure also the failing index and message (earlier commands stay applied; use edit.undo to revert them). Later steps can use earlier results: a parameter string \"$N.path\" is replaced by that value of step N's result (0-based; \"$last.path\" for the previous step), e.g. after frame.create → {\"id\": 8, \"story\": 9}, {\"story\": \"$0.story\"} passes 9; \"${N.path}\" interpolates into longer strings. Other strings starting with $ stay as written; \"$$\" is a literal $ (\"$$1\" passes the GREP group $1). Give `commands`, or `script` text (one `command.id {json}` per line).",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"commands": {
+"description": "Commands to run in order",
+"items": {
+"additionalProperties": false,
+"properties": {
+"command": {
+"description": "Command id",
+"type": "string"
+},
+"params": {
+"description": "Command parameters (see the `params` field of list_commands)",
+"type": "object"
+}
+},
+"required": [
+"command"
+],
+"type": "object"
+},
+"minItems": 1,
+"type": "array"
+},
+"script": {
+"description": "Alternative to `commands`: lines of `command.id {json params}` (# comments allowed)",
+"type": "string"
+}
+},
+"type": "object"
+},
+"name": "batch",
+"title": "Execute commands"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Inspect document"
+},
+"description": "Summary of the active document: settings, pages (index, name, bounds, margins, columns), spreads with items (id, kind, bounds, fill, stroke, story), stories (id, frames, length in UTF-8 bytes, overset, preview), layers, paragraph/character styles, swatches, selection, active tool.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"type": "object"
+},
+"name": "inspect_document",
+"title": "Inspect document"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Get story"
+},
+"description": "Full text of a story plus its length, frames, paragraph count, line count and overset position (length and positions are UTF-8 byte offsets, the unit text.select takes). Identify it by `story` id or by a text `frame` id (default: the selection).",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"frame": {
+"description": "Text frame id",
+"minimum": 0,
+"type": "integer"
+},
+"story": {
+"description": "Story id",
+"minimum": 0,
+"type": "integer"
+}
+},
+"type": "object"
+},
+"name": "get_story",
+"title": "Get story"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Set story text"
+},
+"description": "Replace the whole text of a story (keeps the first paragraph's and character's formatting). Use \\n for paragraph breaks. Identify the story by `story` id or by a text `frame` id.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"frame": {
+"description": "Text frame id",
+"minimum": 0,
+"type": "integer"
+},
+"story": {
+"description": "Story id",
+"minimum": 0,
+"type": "integer"
+},
+"text": {
+"description": "New text",
+"type": "string"
+}
+},
+"required": [
+"text"
+],
+"type": "object"
+},
+"name": "set_story_text",
+"title": "Set story text"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "New document"
+},
+"description": "Create a new document and make it active. All size parameters (width, height, gutter, margins, bleed, slug) are in points (72 pt = 1 in, 72/25.4 pt = 1 mm); `units` sets the document's ruler units only. sample:true opens the multi-page magazine sample instead.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"binding": {
+"description": "Binding: rightToLeft for Hebrew and Arabic books (page 1 a left page, spreads right to left)",
+"enum": [
+"leftToRight",
+"rightToLeft"
+],
+"type": "string"
+},
+"bleed": {
+"anyOf": [
+{
+"type": "number"
+},
+{
+"items": {
+"type": "number"
+},
+"type": "array"
+}
+],
+"description": "Bleed on all sides (pt) or [top, bottom, inside, outside]"
+},
+"columns": {
+"description": "Column count",
+"minimum": 1,
+"type": "integer"
+},
+"facingPages": {
+"description": "Facing pages (spreads)",
+"type": "boolean"
+},
+"gutter": {
+"description": "Column gutter (pt)",
+"type": "number"
+},
+"height": {
+"description": "Page height (pt)",
+"type": "number"
+},
+"intent": {
+"description": "Document intent",
+"enum": [
+"print",
+"web",
+"mobile"
+],
+"type": "string"
+},
+"margins": {
+"anyOf": [
+{
+"type": "number"
+},
+{
+"type": "object"
+}
+],
+"description": "Uniform margin (pt) or {top, bottom, inside, outside}"
+},
+"pages": {
+"description": "Number of pages",
+"minimum": 1,
+"type": "integer"
+},
+"preset": {
+"description": "Page size preset, e.g. \"Letter\", \"A4\", \"Tabloid\"",
+"type": "string"
+},
+"primaryTextFrame": {
+"description": "Put a primary text frame on the parent page",
+"type": "boolean"
+},
+"sample": {
+"description": "Open the sample magazine instead",
+"type": "boolean"
+},
+"slug": {
+"anyOf": [
+{
+"type": "number"
+},
+{
+"items": {
+"type": "number"
+},
+"type": "array"
+}
+],
+"description": "Slug on all sides (pt) or [top, bottom, inside, outside]"
+},
+"startPage": {
+"description": "Number of the first page",
+"minimum": 1,
+"type": "integer"
+},
+"title": {
+"description": "Document title",
+"type": "string"
+},
+"units": {
+"description": "Document ruler units only (does not convert width, height, gutter, margins, bleed, or slug, which are always in points)",
+"enum": [
+"points",
+"picas",
+"inches",
+"inchesDecimal",
+"millimeters",
+"centimeters",
+"ciceros",
+"agates",
+"pixels",
+"q",
+"ha"
+],
+"type": "string"
+},
+"width": {
+"description": "Page width (pt)",
+"type": "number"
+}
+},
+"type": "object"
+},
+"name": "new_document",
+"title": "New document"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Open document"
+},
+"description": "Open a .designcraft file as a new, active document.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"path": {
+"description": "File path",
+"type": "string"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+},
+"name": "open_document",
+"title": "Open document"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Save document"
+},
+"description": "Save the active document in the native .designcraft format.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"path": {
+"description": "Destination (default: the document's current path)",
+"type": "string"
+}
+},
+"type": "object"
+},
+"name": "save_document",
+"title": "Save document"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Place image"
+},
+"description": "Place an image (PNG, JPEG, WebP, GIF, TIFF, PDF, AI with PDF compatibility, EPS (TIFF preview or simple rectangles)) from a file `path` or `base64` data. AI files without PDF compatibility are not supported. EPS files render their TIFF preview when present, or simple rectangle drawings (e.g. QR codes); other EPS files show a grey placeholder. It goes into `frame` (or the selected empty/graphic frame), otherwise into a new frame at x, y (default: the page's top-left margin) with an optional width.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"base64": {
+"description": "Image bytes, base64 (alternative to path)",
+"type": "string"
+},
+"frame": {
+"description": "Frame id to place into",
+"minimum": 0,
+"type": "integer"
+},
+"name": {
+"description": "Name for base64 images",
+"type": "string"
+},
+"path": {
+"description": "Image file path",
+"type": "string"
+},
+"spread": {
+"description": "Spread index for a new frame (default 0)",
+"minimum": 0,
+"type": "integer"
+},
+"width": {
+"description": "Width of the new frame (pt); height follows the aspect ratio",
+"type": "number"
+},
+"x": {
+"description": "Left of the new frame (spread pt)",
+"type": "number"
+},
+"y": {
+"description": "Top of the new frame (spread pt)",
+"type": "number"
+}
+},
+"type": "object"
+},
+"name": "place_image",
+"title": "Place image"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Render page"
+},
+"description": "Render one page of the active document (printing items only, like Preview) and return it as a PNG image. Optionally also write it to `path`.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"bleed": {
+"description": "Include the bleed area",
+"type": "boolean"
+},
+"page": {
+"description": "Page index, 0-based: page 0 renders the first page (the same page is position 1 in file.exportPdf's pages; default 0; in the desktop app default = the current page)",
+"minimum": 0,
+"type": "integer"
+},
+"path": {
+"description": "Also write the PNG here",
+"type": "string"
+},
+"scale": {
+"description": "Pixels per point (default 1 = 72 ppi)",
+"type": "number"
+}
+},
+"type": "object"
+},
+"name": "render_page",
+"title": "Render page"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Export PNG"
+},
+"description": "Export one page as a PNG (or JPEG if the path ends in .jpg) file. Returns the path and pixel size.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"page": {
+"description": "Page index, 0-based: page 0 exports the first page (the same page is position 1 in file.exportPdf's pages; default 0; in the desktop app default = the current page)",
+"minimum": 0,
+"type": "integer"
+},
+"path": {
+"description": "Destination file",
+"type": "string"
+},
+"scale": {
+"description": "Pixels per point (default 2)",
+"type": "number"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+},
+"name": "export_png",
+"title": "Export PNG"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Screenshot"
+},
+"description": "Capture the whole app window (menus, panels, canvas) and return it as a PNG image. Optionally also keep it at `path`. Needs the open DesignCraft window (plain `designcraft-cli mcp` while the ArtCraft Launcher's AI agents switch lets agents in).",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"path": {
+"description": "Also write the PNG here",
+"type": "string"
+}
+},
+"type": "object"
+},
+"name": "screenshot",
+"title": "Screenshot"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Agent folders"
+},
+"description": "Where this app opens and saves files for agents. Put files the app should open in read_folder (or a folder below it) and find what it saves in write_folder. Both are usually the app's agent folder in Documents/ArtCraft/Agents; the person may have set others. null means the app has no such folder now.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"type": "object"
+},
+"name": "agent_folders",
+"title": "Agent folders"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Select tool"
+},
+"description": "Switch the active tool (as clicking it in the Tools panel). Ids: selection, directSelection, type, rectangleFrame, ellipseFrame, polygonFrame, rectangle, ellipse, polygon, line, hand, zoom, …",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"tool": {
+"description": "Tool id",
+"type": "string"
+}
+},
+"required": [
+"tool"
+],
+"type": "object"
+},
+"name": "select_tool",
+"title": "Select tool"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Pointer gesture"
+},
+"description": "Drive the active tool with mouse events, exactly like the mouse would. Coordinates are spread points (space \"doc\", default) or, in the desktop app, screen points (space \"screen\"). Example: a text frame with the type tool: {tool:\"type\", events:[{kind:\"down\",x:72,y:72},{kind:\"drag\",x:300,y:200},{kind:\"up\",x:300,y:200}]} leaves a caret in the new frame, ready for type_text. Returns the selection and the active tool.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"events": {
+"items": {
+"additionalProperties": false,
+"properties": {
+"clicks": {
+"description": "On a down: presses in a row it completes (2 double, 3 triple…; default 1)",
+"minimum": 1,
+"type": "integer"
+},
+"kind": {
+"enum": [
+"down",
+"drag",
+"up",
+"move",
+"doubleclick"
+],
+"type": "string"
+},
+"mods": {
+"additionalProperties": false,
+"description": "Modifier keys held (cmd = Command on macOS / Ctrl elsewhere; alt = Option)",
+"properties": {
+"alt": {
+"type": "boolean"
+},
+"cmd": {
+"type": "boolean"
+},
+"ctrl": {
+"type": "boolean"
+},
+"shift": {
+"type": "boolean"
+}
+},
+"type": "object"
+},
+"space": {
+"description": "Coordinate space (default doc)",
+"enum": [
+"doc",
+"screen"
+],
+"type": "string"
+},
+"x": {
+"description": "x (pt)",
+"type": "number"
+},
+"y": {
+"description": "y (pt)",
+"type": "number"
+}
+},
+"required": [
+"kind",
+"x",
+"y"
+],
+"type": "object"
+},
+"minItems": 1,
+"type": "array"
+},
+"mods": {
+"additionalProperties": false,
+"description": "Modifier keys held (cmd = Command on macOS / Ctrl elsewhere; alt = Option)",
+"properties": {
+"alt": {
+"type": "boolean"
+},
+"cmd": {
+"type": "boolean"
+},
+"ctrl": {
+"type": "boolean"
+},
+"shift": {
+"type": "boolean"
+}
+},
+"type": "object"
+},
+"tool": {
+"description": "Optional tool to select before the gesture",
+"type": "string"
+}
+},
+"required": [
+"events"
+],
+"type": "object"
+},
+"name": "pointer",
+"title": "Pointer gesture"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Press key"
+},
+"description": "Press a key with modifiers, e.g. {key:\"Z\", cmd:true} (undo), {key:\"Escape\"}, {key:\"Enter\"}, {key:\"Left\", shift:true}. In the desktop app it goes through the real keyboard path; headless it goes to the active tool (caret keys while typing), then command shortcuts, then tool shortcuts.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"alt": {
+"type": "boolean"
+},
+"cmd": {
+"type": "boolean"
+},
+"ctrl": {
+"type": "boolean"
+},
+"key": {
+"description": "Key name: A–Z, 0–9, Enter, Escape, Delete, Backspace, Tab, Space, Left/Right/Up/Down, Home, End, [ ] …",
+"type": "string"
+},
+"shift": {
+"type": "boolean"
+}
+},
+"required": [
+"key"
+],
+"type": "object"
+},
+"name": "key",
+"title": "Press key"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Type text"
+},
+"description": "Type text at the text insertion point, independently of the active tool, or into the focused dialog field in the desktop app. Put a caret first with pointer (tool \"type\") or execute text.placeCaret / text.select.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"text": {
+"description": "Text to type (\\n = new paragraph)",
+"type": "string"
+}
+},
+"required": [
+"text"
+],
+"type": "object"
+},
+"name": "type_text",
+"title": "Type text"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Input method"
+},
+"description": "Input method (IME) events at the Type tool's caret, as a system IME sends them: `preedit` is the marked text (shown in place, no undo step; an empty string cancels the composition), `active` the clause being converted in characters of it, `commit` the text the IME types in its place (one undo step). Example, Japanese: {preedit:\"にほん\", active:[3,3]} then {preedit:\"日本\", active:[0,2]} then {commit:\"日本\"}. Returns whether a composition is still open.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"active": {
+"description": "[start, end] of the clause being converted, in characters of preedit (start = end: the IME's cursor)",
+"items": {
+"minimum": 0,
+"type": "integer"
+},
+"maxItems": 2,
+"minItems": 2,
+"type": "array"
+},
+"commit": {
+"description": "Committed text, typed in place of the marked text",
+"type": "string"
+},
+"preedit": {
+"description": "Marked text (replaces the previous marked text; empty = cancel)",
+"type": "string"
+}
+},
+"type": "object"
+},
+"name": "ime",
+"title": "Input method"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Click"
+},
+"description": "Click at a screen point (egui points, top-left of the window = 0,0) through the real pointer path: reaches menus, panels, flyouts and dialogs. Find coordinates with ui_inspect and screenshot. Needs the open DesignCraft window (plain `designcraft-cli mcp` while the ArtCraft Launcher's AI agents switch lets agents in).",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"alt": {
+"type": "boolean"
+},
+"button": {
+"description": "Default left",
+"enum": [
+"left",
+"right"
+],
+"type": "string"
+},
+"cmd": {
+"type": "boolean"
+},
+"count": {
+"description": "2 = double-click",
+"minimum": 1,
+"type": "integer"
+},
+"ctrl": {
+"type": "boolean"
+},
+"shift": {
+"type": "boolean"
+},
+"x": {
+"description": "Screen x",
+"type": "number"
+},
+"y": {
+"description": "Screen y",
+"type": "number"
+}
+},
+"required": [
+"x",
+"y"
+],
+"type": "object"
+},
+"name": "click",
+"title": "Click"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Drag"
+},
+"description": "Press at (x, y), move to (toX, toY) in `steps` moves and release, in screen points through the real pointer path. Needs the open DesignCraft window (plain `designcraft-cli mcp` while the ArtCraft Launcher's AI agents switch lets agents in).",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"alt": {
+"type": "boolean"
+},
+"button": {
+"description": "Default left",
+"enum": [
+"left",
+"right"
+],
+"type": "string"
+},
+"cmd": {
+"type": "boolean"
+},
+"ctrl": {
+"type": "boolean"
+},
+"shift": {
+"type": "boolean"
+},
+"steps": {
+"description": "Intermediate moves (default 8)",
+"minimum": 1,
+"type": "integer"
+},
+"toX": {
+"description": "End x",
+"type": "number"
+},
+"toY": {
+"description": "End y",
+"type": "number"
+},
+"x": {
+"description": "Start x",
+"type": "number"
+},
+"y": {
+"description": "Start y",
+"type": "number"
+}
+},
+"required": [
+"x",
+"y",
+"toX",
+"toY"
+],
+"type": "object"
+},
+"name": "drag",
+"title": "Drag"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "List menus"
+},
+"description": "The menu bar tree (menus, entries as cmd:/ui: command ids, separators, submenus). Needs the open DesignCraft window (plain `designcraft-cli mcp` while the ArtCraft Launcher's AI agents switch lets agents in).",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"type": "object"
+},
+"name": "menu_list",
+"title": "List menus"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Inspect UI"
+},
+"description": "UI state: active tool, panels, view (zoom, origin), canvas rect in screen points, window size, documents, open dialog, perf. Needs the open DesignCraft window (plain `designcraft-cli mcp` while the ArtCraft Launcher's AI agents switch lets agents in).",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"type": "object"
+},
+"name": "ui_inspect",
+"title": "Inspect UI"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Set UI state"
+},
+"description": "Change UI state: panel to open or close, interface theme (theme, appearanceMode, contrast, motion; brightness for the earlier levels), status text, rulers/guides/frameEdges/baselineGrid/documentGrid/textThreads/linkBadge, Control bar (and dock position: top|bottom), dock expanded, screenMode, zoom, page (1-based), fit (page|spread). ui_inspect → appearance lists the themes and what shows. Needs the open DesignCraft window (plain `designcraft-cli mcp` while the ArtCraft Launcher's AI agents switch lets agents in).",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"appearanceMode": {
+"enum": [
+"light",
+"dark",
+"system"
+],
+"type": "string"
+},
+"baselineGrid": {
+"type": "boolean"
+},
+"brightness": {
+"description": "An earlier interface level: picks its suite theme, mode and contrast",
+"enum": [
+"dark",
+"mediumDark",
+"mediumLight",
+"light",
+"highContrast"
+],
+"type": "string"
+},
+"closePanel": {
+"description": "Close the panel that is showing",
+"type": "boolean"
+},
+"contrast": {
+"description": "Interface contrast: for DesignCraft alone while it sets its own contrast or scope is app, else for every Craft app",
+"enum": [
+"standard",
+"high",
+"system"
+],
+"type": "string"
+},
+"controlBar": {
+"description": "Show the Control bar",
+"type": "boolean"
+},
+"controlBarDock": {
+"description": "Dock the Control bar at the top or bottom of the window",
+"enum": [
+"top",
+"bottom"
+],
+"type": "string"
+},
+"dockExpanded": {
+"description": "Expand the panel dock (false: icons only)",
+"type": "boolean"
+},
+"documentGrid": {
+"type": "boolean"
+},
+"fit": {
+"enum": [
+"page",
+"spread"
+],
+"type": "string"
+},
+"frameEdges": {
+"type": "boolean"
+},
+"guides": {
+"type": "boolean"
+},
+"linkBadge": {
+"description": "Show the badge on linked graphics' frames (View › Extras › Show/Hide Link Badge)",
+"type": "boolean"
+},
+"motion": {
+"description": "Interface motion: for DesignCraft alone while it sets its own motion or scope is app, else for every Craft app",
+"enum": [
+"full",
+"reduced",
+"system"
+],
+"type": "string"
+},
+"page": {
+"description": "Go to page (1-based)",
+"minimum": 1,
+"type": "integer"
+},
+"panel": {
+"description": "Panel: properties, pages, layers, swatches, paragraphStyles, characterStyles, stroke, character, paragraph, textWrap, links",
+"type": "string"
+},
+"rulers": {
+"type": "boolean"
+},
+"scope": {
+"description": "Whose theme, mode, contrast, motion and brightness level change: every Craft app's (suite) or DesignCraft's alone (app). Default for theme, mode and level: app while DesignCraft has its own choice, else suite; for contrast and motion: app while DesignCraft sets that field itself, else suite",
+"enum": [
+"suite",
+"app"
+],
+"type": "string"
+},
+"screenMode": {
+"enum": [
+"normal",
+"preview",
+"bleed",
+"slug",
+"presentation"
+],
+"type": "string"
+},
+"status": {
+"description": "Status bar text",
+"type": "string"
+},
+"textThreads": {
+"type": "boolean"
+},
+"theme": {
+"description": "Interface theme id (ui_inspect → appearance.themes), for both modes if it has both variants",
+"type": "string"
+},
+"zoom": {
+"description": "1.0 = 100%",
+"type": "number"
+}
+},
+"type": "object"
+},
+"name": "ui_set",
+"title": "Set UI state"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Set dialog field"
+},
+"description": "Set a field of the open dialog (see ui_inspect → dialog for its fields). Needs the open DesignCraft window (plain `designcraft-cli mcp` while the ArtCraft Launcher's AI agents switch lets agents in).",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"field": {
+"description": "Field name",
+"type": "string"
+},
+"value": {
+"description": "New value"
+}
+},
+"required": [
+"field",
+"value"
+],
+"type": "object"
+},
+"name": "dialog_set",
+"title": "Set dialog field"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Confirm dialog"
+},
+"description": "Press OK in the open dialog. Needs the open DesignCraft window (plain `designcraft-cli mcp` while the ArtCraft Launcher's AI agents switch lets agents in).",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"type": "object"
+},
+"name": "dialog_confirm",
+"title": "Confirm dialog"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Cancel dialog"
+},
+"description": "Press Cancel in the open dialog. Needs the open DesignCraft window (plain `designcraft-cli mcp` while the ArtCraft Launcher's AI agents switch lets agents in).",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"type": "object"
+},
+"name": "dialog_cancel",
+"title": "Cancel dialog"
+}
+]
