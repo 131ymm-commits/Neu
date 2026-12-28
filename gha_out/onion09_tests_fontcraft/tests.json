@@ -1,0 +1,94 @@
+{
+ "клон": "fontcraft",
+ "снимок": "891252d30ddc3a6481eddc82c81006ac56a7454e",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "craft-libs": [
+   "f21fef9a1a3d"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "winprint.rs": [
+   "08c5460c2874"
+  ],
+  "egui": [
+   "3825167ffcd8"
+  ],
+  "harfbuzz": [
+   "cc507829e86a"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [
+  "repository = \"https://github.com/storytold/fontcraft\""
+ ],
+ "ставит себе": [],
+ "своя ревизия": "f21fef9a1a3d",
+ "минут всего": 68.1,
+ "своя": {
+  "всего проверок": 616,
+  "доля": "1/1",
+  "запущено": 615,
+  "прошли оба раза": 615,
+  "не прошли оба раза": 0,
+  "сборка, минут": 25.5,
+  "минут": 31.4,
+  "примеры непрошедших": []
+ },
+ "общая": {
+  "подмен добавлено": [
+   "egui_kittest",
+   "hayro",
+   "hayro-cmap",
+   "hayro-interpret",
+   "hayro-postscript",
+   "simplecss",
+   "usvg",
+   "vello_common",
+   "vello_cpu"
+  ],
+  "подмен убрано": [],
+  "поднять пакетов": 9,
+  "поднялось": 9,
+  "всего проверок": 616,
+  "доля": "1/1",
+  "запущено": 615,
+  "прошли оба раза": 613,
+  "не прошли оба раза": 2,
+  "сборка, минут": 22.4,
+  "минут": 28.4,
+  "примеры непрошедших": [
+   "fontcraft::bin/fontcraft library::flow_tests::a_primary_click_enter_space_and_an_assistive_click_run_an_empty_section_s_row_and_other_buttons_do_not",
+   "fontcraft::bin/fontcraft library::flow_tests::only_a_completed_plain_click_enter_space_or_an_assistive_click_runs_an_empty_section_s_row_and_once"
+  ]
+ },
+ "сравнение": {
+  "проверок, проходящих на своей": 615,
+  "из них проходят на общей": 613,
+  "сломались": 2,
+  "исчезли": 0,
+  "то так, то эдак": 0,
+  "починились": 0,
+  "какие сломались": [
+   "fontcraft::bin/fontcraft library::flow_tests::a_primary_click_enter_space_and_an_assistive_click_run_an_empty_section_s_row_and_other_buttons_do_not",
+   "fontcraft::bin/fontcraft library::flow_tests::only_a_completed_plain_click_enter_space_or_an_assistive_click_runs_an_empty_section_s_row_and_once"
+  ],
+  "какие исчезли": []
+ },
+ "почему сломались": {
+  "fontcraft::bin/fontcraft library::flow_tests::a_primary_click_enter_space_and_an_assistive_click_run_an_empty_section_s_row_and_other_buttons_do_not": "thread 'library::flow_tests::a_primary_click_enter_space_and_an_assistive_click_run_an_empty_section_s_row_and_other_buttons_do_not' (42966) panicked at apps/fontcraft/src/library/flow_tests.rs:7417:5\nthread 'library::flow_tests::a_primary_click_enter_space_and_an_assistive_click_run_an_empty_section_s_row_and_other_buttons_do_not' (42966) panicked at apps/fontcraft/src/library/flow_tests.rs:7417:5:\nassertion `left == right` failed: an assistive click makes a collection\n  left: (0, 0)\n right: (1, 0)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "fontcraft::bin/fontcraft library::flow_tests::only_a_completed_plain_click_enter_space_or_an_assistive_click_runs_an_empty_section_s_row_and_once": "thread 'library::flow_tests::only_a_completed_plain_click_enter_space_or_an_assistive_click_runs_an_empty_section_s_row_and_once' (44396) panicked at apps/fontcraft/src/library/flow_tests.rs:7502:9\nthread 'library::flow_tests::only_a_completed_plain_click_enter_space_or_an_assistive_click_runs_an_empty_section_s_row_and_once' (44396) panicked at apps/fontcraft/src/library/flow_tests.rs:7502:9:\nassertion `left == right` failed: an assistive click\n  left: 0\n right: 1\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+ },
+ "судья": {
+  "пакеты": [
+   "fontcraft"
+  ],
+  "проверок": 462,
+  "покраснели": 0,
+  "покраснели и во второй раз": [],
+  "замечена": false
+ }
+}
