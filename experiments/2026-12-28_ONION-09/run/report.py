@@ -47,7 +47,7 @@ for c in run:
         (sure if undo and before.get(test) is False and back.get(test) is True or kind and test in healed.get(c, []) else plain if kind else unknown).append((c, test, kind))
 his = {c: get(OUT / f"onion09_theirs_{c}/theirs.json", {}).get("у издателя", {}).get("проверки", {}) for c in ("effectcraft", "filmcraft", "materialcraft")}
 line = {}
-for f in sorted(OUT.glob("onion09_when_*/when.json")): line.update(json.loads(f.read_text()).get("промежутки", {}))
+for f in sorted(OUT.glob("onion09_when_*/when.json")): line.update(json.loads(f.read_text() or "{}").get("промежутки", {}))
 same_place = [q for v in theirs.values() if v.get("ревизия библиотеки у снимка") != v.get("ревизия библиотеки сейчас") for q in v["места"] if q["у издателя"] != "не правил"]; apart = sum(len(v) for v in read_by_eye["расходится"].values()); twin = len(same_place) - apart
 hopes = [("первая шестёрка встанет вся", 0.75, all(c in strict for c in FIRST)), ("у пяти и больше из шести — не больше 50 строк", 0.7, sum(lines[c] <= 50 for c in FIRST) >= 5), ("ошибок за все круги у первой шестёрки больше 14", 0.6, sum(T[c]["ошибок всего"] for c in FIRST) > 14),
          ("на одной ревизии встанет не меньше 15 клонов из 20", 0.75, stand >= 15), ("встанут все 20", 0.25, stand == 20), ("медиана цены — не больше 50 строк", 0.6, r["медиана строк"] <= 50),
