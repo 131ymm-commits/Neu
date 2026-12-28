@@ -1,0 +1,19 @@
+{
+ "виды": {
+  "фон": "библиотека делает это теперь в фоне, а проверка ждёт ответа в первом же кадре",
+  "другое событие": "библиотека сообщает о том же действии иначе, и программа его не узнаёт",
+  "слой умнее": "библиотека стала знать больше или быть строже, а проверка сверяла её со старым ответом слово в слово"
+ },
+ "проверки": {
+  "control::tests::agent_input_frames::the_persons_own_draft_is_still_autosaved": ["gridcraft", "фон"],
+  "control::tests::agent_writes::autosave_keeps_changes_made_by_an_agents_queued_input_inside_its_folders": ["gridcraft", "фон"],
+  "control::tests::agents::agent_requests_stay_in_the_agent_folders": ["gridcraft", "фон"],
+  "control::tests::agents::agents_link_follows_the_switch": ["gridcraft", "фон"],
+  "agents::tests::the_window_serves_agents_only_while_the_launcher_switch_names_it": ["effectcraft", "фон"],
+  "launch_profile::tests::version_queries_are_recognized_plain_and_via_launcher": ["effectcraft", "слой умнее"],
+  "library::flow_tests::a_primary_click_enter_space_and_an_assistive_click_run_an_empty_section_s_row_and_other_buttons_do_not": ["fontcraft", "другое событие"],
+  "library::flow_tests::only_a_completed_plain_click_enter_space_or_an_assistive_click_runs_an_empty_section_s_row_and_once": ["fontcraft", "другое событие"],
+  "java_class::parity::shared_class_reports_errors_and_opcodes_match": ["craft-anything", "слой умнее"],
+  "macho::shared_parity::shared_names_and_thread_states_match": ["craft-anything", "слой умнее"]
+ }
+}
