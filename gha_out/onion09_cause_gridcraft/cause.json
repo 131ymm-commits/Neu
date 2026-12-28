@@ -1,0 +1,29 @@
+{
+ "клон": "gridcraft",
+ "снимок": "e21e9d49cb418aff697e7ca6f5ea354aacbf5816",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "craft-libs": [
+   "d525cf04982a"
+  ],
+  "winprint.rs": [
+   "74f630be45b7",
+   "ec99944368d2"
+  ],
+  "egui": [
+   "2bb73d8a200c"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [
+  "repository = \"https://github.com/storytold/gridcraft\""
+ ],
+ "ставит себе": [],
+ "своя ревизия": "d525cf04982a",
+ "минут всего": 0.1
+}
