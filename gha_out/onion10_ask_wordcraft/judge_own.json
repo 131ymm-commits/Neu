@@ -1,0 +1,30 @@
+{
+ "программа": "wordcraft",
+ "вид": "own",
+ "минут всего": 0.1,
+ "вопросы": {
+  "вопросов": 802,
+  "годных": 799,
+  "молчит": [],
+  "закончилась": [],
+  "негодные": {
+   "команды 11: execute {\"command\": \"file.info\"}": [
+    "irty\\\": false,\\n  \\\"encrypted\\\": false,\\n  \\\"layoutMs\\\": 1.6823080000000061,\\n  \\\"pages\\\": 2,\\n  \\\"paragraphs\\\": 41,\\n  \\\"path\\\": null,\\n  \\\"properties\\\": {\\n  ",
+    "irty\\\": false,\\n  \\\"encrypted\\\": false,\\n  \\\"layoutMs\\\": 1.6724840000000043,\\n  \\\"pages\\\": 2,\\n  \\\"paragraphs\\\": 41,\\n  \\\"path\\\": null,\\n  \\\"properties\\\": {\\n  "
+   ],
+   "команды 11: execute {\"command\": \"document.layout\"}": [
+    "37890625,\\n    \\\"y\\\": 417.8736877441406\\n  },\\n  \\\"ms\\\": 1.6823080000000061,\\n  \\\"pages\\\": [\\n    {\\n      \\\"firstBlock\\\": 0,\\n      \\\"footer\\\": 1,\\n      \\\"h\\\"",
+    "37890625,\\n    \\\"y\\\": 417.8736877441406\\n  },\\n  \\\"ms\\\": 1.6724840000000043,\\n  \\\"pages\\\": [\\n    {\\n      \\\"firstBlock\\\": 0,\\n      \\\"footer\\\": 1,\\n      \\\"h\\\""
+   ],
+   "документ: команда 8": [
+    "0,\n  \"dirty\": false,\n  \"encrypted\": false,\n  \"layoutMs\": 46.706499,\n  \"pages\": 1,\n  \"paragraphs\": 11,\n  \"path\": \"/tmp/spot/room/report.docx\",\n  \"properties\": {\n",
+    "0,\n  \"dirty\": false,\n  \"encrypted\": false,\n  \"layoutMs\": 46.679331,\n  \"pages\": 1,\n  \"paragraphs\": 11,\n  \"path\": \"/tmp/spot/room/report.docx\",\n  \"properties\": {\n"
+   ]
+  }
+ },
+ "проверки": {
+  "всего": 118,
+  "запускают программу": 61,
+  "проходят дважды": 61
+ }
+}
