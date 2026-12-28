@@ -1,0 +1,59 @@
+{
+ "программа": "soundcraft",
+ "вид": "причина",
+ "минут всего": 1.6,
+ "вопросы": {
+  "вопросов": 825,
+  "годных": 812,
+  "ответила так же": 811,
+  "разошлись": 1,
+  "то так, то эдак": 0,
+  "разошлись только порядком ключей": 0,
+  "разошлись только сжатием": 0,
+  "разошлись по смыслу": [
+   "инструменты: список инструментов"
+  ],
+  "где разошлись": {
+   "инструменты: список инструментов": [
+    "\"enum\": [\"wav\", \"wave\", \"bwf\", \"aif\", \"aiff\", \"aifc\", \"flac\"], \"type\": \"string\"}, \"normalize\": {\"description\": \"Peak-normalize to -0.1 dBFS. Cannot be combined ",
+    "\"enum\": [\"wav\", \"wave\", \"bwf\", \"aif\", \"aiff\", \"aifc\", \"flac\", \"m4a\", \"mp3\", \"ogg\"], \"type\": \"string\"}, \"normalize\": {\"description\": \"Peak-normalize to -0.1 dBFS"
+   ]
+  },
+  "негодные": [
+   "команды 3: папка/SoundCraft Autosave/Untitled 1798459200000-ПРОЦЕСС/links",
+   "команды 4: папка/SoundCraft Autosave/Untitled 1798459200000-ПРОЦЕСС/links",
+   "команды 5: папка/SoundCraft Autosave/Untitled 1798459200000-ПРОЦЕСС/links",
+   "команды 6: папка/SoundCraft Autosave/Untitled 1798459200000-ПРОЦЕСС/links",
+   "команды 7: папка/SoundCraft Autosave/Untitled 1798459200000-ПРОЦЕСС/links",
+   "команды 8: папка/SoundCraft Autosave/Untitled 1798459200000-ПРОЦЕСС/links",
+   "команды 9: папка/SoundCraft Autosave/Untitled 1798459200000-ПРОЦЕСС/links",
+   "команды 10: папка/SoundCraft Autosave/Untitled 1798459200000-ПРОЦЕСС/links",
+   "команды 11: папка/SoundCraft Autosave/Untitled 1798459200000-ПРОЦЕСС/links",
+   "команды 12: папка/SoundCraft Autosave/Untitled 1798459200000-ПРОЦЕСС/links",
+   "команды 13: папка/SoundCraft Autosave/Untitled 1798459200000-ПРОЦЕСС/links",
+   "команды 14: папка/SoundCraft Autosave/Untitled 1798459200000-ПРОЦЕСС/links",
+   "команды 15: папка/SoundCraft Autosave/Untitled 1798459200000-ПРОЦЕСС/links"
+  ],
+  "какие то так, то эдак": []
+ },
+ "проверки": {
+  "всего": 121,
+  "запускают программу": 70,
+  "проходят дважды": 70,
+  "сравнение": {
+   "проверок, проходящих на своей": 70,
+   "из них проходят на общей": 69,
+   "сломались": 1,
+   "исчезли": 0,
+   "то так, то эдак": 0,
+   "починились": 0,
+   "какие сломались": [
+    "soundcraft-cli::it behaviour::convert_input_and_output_errors"
+   ],
+   "какие исчезли": []
+  },
+  "что сказали сломавшиеся": {
+   "soundcraft-cli::it behaviour::convert_input_and_output_errors": "thread 'behaviour::convert_input_and_output_errors' (15314) panicked at apps/soundcraft-cli/tests/it/behaviour.rs:275:5 thread 'behaviour::convert_input_and_output_errors' (15314) panicked at apps/soundcraft-cli/tests/it/behaviour.rs:275:5:\nassertion `left == right` failed\n  left: \"error: o.xyz: cannot write `.xyz` files (supported: wav, wave, bwf, aif, aiff, aifc, flac, m4a, mp3, ogg)\\n\"\n right: \"error: o.xyz: cannot write `.xyz` files (supported: wav, wave, bwf, aif, aiff, aifc, flac)\\n\"\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+  }
+ }
+}
