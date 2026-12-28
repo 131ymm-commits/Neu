@@ -1,4 +1,4 @@
-клон toy, сценарии: коммит 8d542b1e8d973c07e784e8325ddbe0bf15100ea6
+клон toy, сценарии: коммит a64c390df35e68dbfd23bd7d3d24006622c5821a
 /dev/root       145G   54G   91G  38% /
 Unable to find image 'ubuntu:24.04' locally
 24.04: Pulling from library/ubuntu
