@@ -4,6 +4,7 @@
 # Запуск: положить или изменить gha_cache/<имя>.sh и запушить. Настройки — в первых строках задания:
 #   # кеш: <имя>     какой кеш нужен (папка ~/neu-cache сохраняется под этим именем; без строки — имя задания)
 #   # частей: N      сколько раз подряд продолжать с места остановки (каждая часть — новая машина, не дольше 6 часов)
+#   # вместе: N      сколько заданий этого пуша идут одновременно (ONION-10, 28.12.2026; без строки — по одному). Только для заданий из одной части.
 # Кеш сохраняется, только если задание положило в папку файл .save. Пустой кеш начинается с кеша antt (готовый проверщик).
 # Секретов заданиям не даётся. Чужой код задания выполняют в контейнере Docker без доступа к папке репозитория на запись.
 name: neu-cache
@@ -17,6 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       jobs: ${{ steps.changed.outputs.jobs }}
+      together: ${{ steps.changed.outputs.together }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,14 +30,18 @@ jobs:
           if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then BEFORE="HEAD~1"; fi
           git log --first-parent --no-merges --name-only --format= "$BEFORE..${{ github.sha }}" -- 'gha_cache/*.sh' | sort -u > files
           : > rows
+          together=1
           while read -r f; do
             [ -n "$f" ] && [ -f "$f" ] || continue
             n=$(basename "$f" .sh)
             c=$(sed -n 's/^# кеш: *\([A-Za-z0-9_-]*\).*/\1/p' "$f" | head -1)
             p=$(sed -n 's/^# частей: *\([0-9]*\).*/\1/p' "$f" | head -1)
+            t=$(sed -n 's/^# вместе: *\([0-9]*\).*/\1/p' "$f" | head -1)
+            if [ "${t:-1}" -gt "$together" ]; then together=$t; fi
             for i in $(seq 1 "${p:-1}"); do jq -nc --arg j "$n" --arg c "${c:-$n}" --argjson p "$i" '{job: $j, cache: $c, part: $p}' >> rows; done
           done < files
           echo "jobs=$(jq -cs . rows)" >> "$GITHUB_OUTPUT"
+          echo "together=$together" >> "$GITHUB_OUTPUT"
           cat rows
   run:
     needs: list
@@ -44,7 +50,7 @@ jobs:
     timeout-minutes: 358
     strategy:
       fail-fast: false
-      max-parallel: 1        # части одного задания идут по очереди: следующая продолжает предыдущую
+      max-parallel: ${{ fromJSON(needs.list.outputs.together) }}   # обычно 1: части одного задания идут по очереди, следующая продолжает предыдущую
       matrix:
         include: ${{ fromJSON(needs.list.outputs.jobs) }}
     steps:
