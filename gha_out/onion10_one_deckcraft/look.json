@@ -1,0 +1,25 @@
+{
+ "--version": [
+  0,
+  "deckcraft-cli 0.20.0"
+ ],
+ "подкоманды": [],
+ "разговор": {
+  "слова": [
+   "mcp",
+   "--headless",
+   "--automation-read-root",
+   "{r}",
+   "--automation-write-root",
+   "{r}"
+  ],
+  "ответила": true,
+  "о себе": {
+   "name": "deckcraft",
+   "title": "DeckCraft",
+   "version": "0.20.0",
+   "websiteUrl": "https://getartcraft.com/apps/deckcraft"
+  }
+ },
+ "инструментов": 27
+}
