@@ -7,7 +7,8 @@
   "файлы": "окно библиотеки само забирает брошенные в него файлы, и до программы они не доходят",
   "ошибка слоя": "ошибка в самой библиотеке; издатель исправил её на следующий день",
   "имя части": "под прежним именем в библиотеке теперь другая часть окна",
-  "двойник": "одна и та же подпись есть теперь у двух частей окна, а проверка ждёт одну"
+  "двойник": "одна и та же подпись есть теперь у двух частей окна, а проверка ждёт одну",
+  "видимая часть": "библиотека называет теперь место только видимой части строки, а проверка ждёт место целой"
  },
  "проверки": {
   "gridcraft": {
@@ -134,11 +135,11 @@
   },
   "deckcraft": {
    "canvas::media_bar_tests::the_media_bar_never_paints_or_clicks_into_the_notes_pane": [
-    null,
+    "видимая часть",
     "bounds"
    ],
    "canvas::ruler_tests::drag_indents_add_move_and_remove_tabs_on_the_ruler": [
-    null,
+    "видимая часть",
     "bounds"
    ],
    "control::tests::a_request_over_the_socket_is_answered_in_the_frame": [
@@ -150,16 +151,16 @@
     null
    ],
    "panels::thumbs::tests::find_reveals_the_active_thumbnail_and_wraps_without_moving_field_focus": [
-    null,
+    "видимая часть",
     "bounds"
    ],
    "panels::thumbs::tests::navigating_slides_keeps_the_current_thumbnail_visible": [
     null,
-    "bounds"
+    null
    ],
    "split_button_tests::a_short_layout_list_fits_without_scrolling": [
     null,
-    "bounds"
+    null
    ],
    "tests::a_drag_on_the_macos_status_bar_moves_the_window": [
     null,
@@ -328,6 +329,10 @@
   "soundcraft": {
    "plugin_drag::a_plugin_dropped_on_a_midi_track_is_refused_not_announced_as_inserted": "floating",
    "plugin_manager::a_narrow_window_still_reaches_the_last_columns": "floating"
+  },
+  "deckcraft": {
+   "panels::thumbs::tests::navigating_slides_keeps_the_current_thumbnail_visible": "bounds",
+   "split_button_tests::a_short_layout_list_fits_without_scrolling": "bounds"
   }
  },
  "из другой половины": {

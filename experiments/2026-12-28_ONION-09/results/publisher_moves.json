@@ -1,0 +1,20 @@
+[
+ {
+  "клон": "materialcraft",
+  "коммит": "2782c3f",
+  "дата": "2026-12-27",
+  "заголовок": "Document model: use craft-material-document from craft-libs",
+  "файлов": 86,
+  "добавлено": 622,
+  "убрано": 3680
+ },
+ {
+  "клон": "effectcraft",
+  "коммит": "364bfeb",
+  "дата": "2026-12-27",
+  "заголовок": "Build primitives and extruded text with craft-mesh-ops",
+  "файлов": 19,
+  "добавлено": 568,
+  "убрано": 1080
+ }
+]
