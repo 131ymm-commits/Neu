@@ -1,0 +1,344 @@
+##### materialcraft-cli 
+Headless MaterialCraft
+
+Usage: materialcraft-cli <COMMAND>
+
+Commands:
+  info      JSON graph inspection, or the published interface of a .mcmat
+  publish   Publish the selected material graph with its reachable source dependencies
+  commands  List the engine commands (id, label, params)
+  nodes     List the node library (ids, ports, parameters)
+  run       Run one command and print its JSON result; -o saves the package
+  batch     Run a script of commands
+  new       A new package with one graph from a template (empty, pbr, atomics)
+  cook      Print the published outputs, sizes and means for a material, or an authoring graph inspection
+  export    Write output images, or material.mtlx and its baked textures with --profile materialx
+  render    Render the material on a 3D scene, or one node's output (--view 2d), to PNG
+  mcp       MCP server on stdio, for agents
+  serve     JSON lines ({"id","method","params"}) on stdio, or on 127.0.0.1:<port> with a token
+  help      Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+
+Library graphs (`sbs://` links) load from MATERIALCRAFT_SBS_DIR=<dir> if set, else assets/sbs beside
+the executable if it exists, else the build's source checkout. The built-in copy is used when the
+default folder is missing. A missing referenced graph can produce a load warning (including in successful
+info output). An explicitly configured missing directory prevents library lookup.
+
+Single commands cook on the CPU by default. Batches and servers select eligible GPU filters automatically.
+Set MATERIALCRAFT_COMPUTE=auto to enable automatic selection for one command, gpu to prefer eligible GPU
+filters even on smaller jobs, or cpu to force CPU cooking.
+
+Exit status:
+  0  success
+  1  a command failed
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.
+
+##### materialcraft-cli info
+JSON graph inspection, or the published interface of a .mcmat
+
+Usage: materialcraft-cli info <INPUT>
+
+Arguments:
+  <INPUT>  
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+
+An <INPUT> is an .sbs, .mcraft or .mcmat file, or `sample` (the built-in atomic sample). Packages save as native SBS. See docs/control-protocol.md.
+
+##### materialcraft-cli publish
+Publish the selected material graph with its reachable source dependencies
+
+Usage: materialcraft-cli publish <--graph <SBS-PATH|INDEX>|--graph-path <SBS-PATH>> <PROJECT> <OUT.MCMAT>
+
+Arguments:
+  <PROJECT>    
+  <OUT.MCMAT>  
+
+Options:
+      --graph <SBS-PATH|INDEX>  The graph, by SBS path or index
+      --graph-path <SBS-PATH>   The graph by a literal SBS path, including a numeric name
+  -h, --help                    Print help
+  -V, --version                 Print version
+
+An <INPUT> is an .sbs, .mcraft or .mcmat file, or `sample` (the built-in atomic sample). Packages save as native SBS. See docs/control-protocol.md.
+
+##### materialcraft-cli commands
+List the engine commands (id, label, params)
+
+Usage: materialcraft-cli commands [OPTIONS]
+
+Options:
+      --filter <TEXT>  Only commands whose id, label or parameters contain this text
+  -h, --help           Print help
+  -V, --version        Print version
+
+##### materialcraft-cli nodes
+List the node library (ids, ports, parameters)
+
+Usage: materialcraft-cli nodes [OPTIONS]
+
+Options:
+      --filter <TEXT>    Only nodes whose id, ports or parameters contain this text
+      --category <TEXT>  Only this category
+  -h, --help             Print help
+  -V, --version          Print version
+
+##### materialcraft-cli run
+Run one command and print its JSON result; -o saves the package
+
+Usage: materialcraft-cli run [OPTIONS] <INPUT> <COMMAND-ID> [PARAMS-JSON]
+
+Arguments:
+  <INPUT>        
+  <COMMAND-ID>   The command to run (see `commands`)
+  [PARAMS-JSON]  The command's parameters as JSON
+
+Options:
+  -o <OUT.SBS>    Save the package afterwards
+      --in-place  Let -o replace the input
+  -h, --help      Print help
+  -V, --version   Print version
+
+An <INPUT> is an .sbs, .mcraft or .mcmat file, or `sample` (the built-in atomic sample). Packages save as native SBS. See docs/control-protocol.md.
+
+##### materialcraft-cli batch
+Run a script of commands
+
+The script is JSON: [{"id", "params"}, ...] or {"open": <input>, "steps": [...], "save": <out.sbs>}.
+
+Usage: materialcraft-cli batch <SCRIPT.JSON>
+
+Arguments:
+  <SCRIPT.JSON>
+          
+
+Options:
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+##### materialcraft-cli new
+A new package with one graph from a template (empty, pbr, atomics)
+
+Usage: materialcraft-cli new [OPTIONS] <TEMPLATE> <OUT.SBS>
+
+Arguments:
+  <TEMPLATE>  The template: empty, pbr or atomics
+  <OUT.SBS>   
+
+Options:
+      --size <PX>    Graph size in pixels (1024)
+      --name <NAME>  The package and graph name
+  -h, --help         Print help
+  -V, --version      Print version
+
+##### materialcraft-cli cook
+Print the published outputs, sizes and means for a material, or an authoring graph inspection
+
+Usage: materialcraft-cli cook [OPTIONS] <INPUT>
+
+Arguments:
+  <INPUT>  
+
+Options:
+      --graph <SBS-PATH|INDEX>  The graph, by SBS path or index
+      --graph-path <SBS-PATH>   The graph by a literal SBS path, including a numeric name
+      --set <ID=VALUE>          Give a graph input a value, `<id>=<value>` (JSON, else a string; repeatable)
+      --input <ID=IMAGE>        Feed an input an image, `<id>=<image>` (repeatable)
+      --preset <NAME>           A named preset of the material
+      --size <PX|WxH>           Output size: pixels, or WIDTHxHEIGHT
+      --full                    Cook at full size instead of the preview size
+  -h, --help                    Print help
+  -V, --version                 Print version
+
+An <INPUT> is an .sbs, .mcraft or .mcmat file, or `sample` (the built-in atomic sample). Packages save as native SBS. See docs/control-protocol.md.
+
+##### materialcraft-cli export
+Write output images, or material.mtlx and its baked textures with --profile materialx
+
+--normal-format requires --profile and declares the input convention. --graph-path selects a literal SBS path, including numeric names, instead of --graph. Named profiles choose their own format and filenames: leave out --format and --pattern.
+
+Usage: materialcraft-cli export [OPTIONS] <DIR|--out <DIR>> <INPUT>
+
+Arguments:
+  <INPUT>
+          
+
+  [DIR]
+          The folder to write into
+
+Options:
+      --out <DIR>
+          The folder to write into, in place of DIR
+
+      --graph <SBS-PATH|INDEX>
+          The graph, by SBS path or index
+
+      --graph-path <SBS-PATH>
+          The graph by a literal SBS path, including a numeric name
+
+      --set <ID=VALUE>
+          Give a graph input a value, `<id>=<value>` (repeatable)
+
+      --input <ID=IMAGE>
+          Feed an input an image, `<id>=<image>` (repeatable)
+
+      --preset <NAME>
+          A named preset of the material
+
+      --format <EXT>
+          Image format: png, jpg, tga, bmp, webp, exr or hdr (a leading dot and any case are accepted)
+
+      --depth <BITS>
+          Bits per channel
+
+      --output-id <ID>
+          Export only this output identifier (repeat for more). Defaults to all connected outputs
+
+      --color-space <ID=SPACE>
+          Override one output's encoding with srgb, linear or raw (repeat for other outputs)
+
+      --size <PX|WxH>
+          Longer side in pixels or WIDTHxHEIGHT. Defaults to the authored dimensions
+
+      --pattern <PATTERN>
+          File name pattern, such as `$(graph)_$(identifier)`
+
+      --profile <PROFILE>
+          A named profile: the maps, or a MaterialX material with its baked textures
+          
+          [possible values: maps, materialx]
+
+      --normal-format <NORMAL_FORMAT>
+          The convention of the input's normal map
+          
+          [possible values: opengl, directx]
+
+      --displacement-scale <UNITS>
+          Scales MaterialX displacement (1)
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+An <INPUT> is an .sbs, .mcraft or .mcmat file, or `sample` (the built-in atomic sample). Packages save as native SBS. See docs/control-protocol.md.
+
+##### materialcraft-cli render
+Render the material on a 3D scene, or one node's output (--view 2d), to PNG
+
+No GPU needed. The height output raises the surface; --hq is a beauty render with a finer mesh, ambient occlusion and a key light.
+
+Usage: materialcraft-cli render [OPTIONS] <INPUT> <OUT.PNG>
+
+Arguments:
+  <INPUT>
+          
+
+  <OUT.PNG>
+          
+
+Options:
+      --size <WxH>
+          Image size
+
+      --view <VIEW>
+          A 3D scene, or one node's output
+          
+          [possible values: 3d, 2d]
+
+      --scene <ID>
+          The 3D scene (rounded_cube, cube, sphere, cylinder, plane, material_ball, ...)
+
+      --node <ID>
+          2D: the node whose output to show
+
+      --yaw <DEG>
+          Camera yaw in degrees
+
+      --pitch <DEG>
+          Camera pitch in degrees
+
+      --graph <SBS-PATH|INDEX>
+          The graph, by SBS path or index
+
+      --graph-path <SBS-PATH>
+          The graph by a literal SBS path, including a numeric name
+
+      --set <ID=VALUE>
+          Give a graph input a value, `<id>=<value>` (repeatable)
+
+      --full
+          Cook at full size instead of the preview size
+
+      --tiling <N>
+          3D: how often the UVs repeat
+
+      --hq
+          3D: a beauty render with a finer mesh, ambient occlusion and a key light
+
+      --displacement <RADII>
+          3D: displacement depth in scene radii (0.04)
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+An <INPUT> is an .sbs, .mcraft or .mcmat file, or `sample` (the built-in atomic sample). Packages save as native SBS. See docs/control-protocol.md.
+
+##### materialcraft-cli mcp
+MCP server on stdio, for agents
+
+While agents may use MaterialCraft (Edit > Preferences > AI Agents > Let AI agents use this window; with the suite's AI-MCP flag, ArtCraft Launcher > Settings > AI agents instead), each tool call goes to the open window, found by itself: no port or token to configure. Its files are opened and saved only in the agent folders of Edit > Preferences > AI Agents (Documents/ArtCraft/Agents/MaterialCraft by default; the roots do not change them, they replace them only in a session without a window). While MaterialCraft is closed, that page's choice (or --when-closed) decides: open it, work without a window, or report an error. Otherwise, and with --headless, a session without a window, with file access only below the roots.
+
+Usage: materialcraft-cli mcp [OPTIONS]
+
+Options:
+      --bridge <PORT>
+          Drive an app started with `materialcraft --control <PORT>`. Deprecated: goes away in the next release
+
+      --token <TOKEN>
+          With --bridge: the app's control token (else MATERIALCRAFT_CONTROL_TOKEN, else the file the app wrote)
+
+      --headless
+          A session without a window, with file access only below the roots
+
+      --when-closed <CHOICE>
+          While MaterialCraft is closed: launch, headless or error (else the choice in its preferences)
+
+      --read-root <DIR>
+          Serve file access below this folder (alias --automation-read-root)
+
+      --write-root <DIR>
+          Allow writes below this folder (alias --automation-write-root)
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+##### materialcraft-cli serve
+JSON lines ({"id","method","params"}) on stdio, or on 127.0.0.1:<port> with a token
+
+Usage: materialcraft-cli serve [OPTIONS]
+
+Options:
+      --port <PORT>       Listen on 127.0.0.1:<PORT> with a token (0 picks one), instead of stdio
+      --read-root <DIR>   Serve file access below this folder (alias --automation-read-root)
+      --write-root <DIR>  Allow writes below this folder (alias --automation-write-root)
+  -h, --help              Print help
+  -V, --version           Print version
+

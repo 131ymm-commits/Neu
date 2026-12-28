@@ -1,0 +1,638 @@
+[
+{
+"name": "agent_folders",
+"description": "Where MaterialCraft opens and saves files for agents. Put files MaterialCraft should open in read_folder (or a folder below it) and find what it saves in write_folder; the file tools take forward-slash paths relative to them. Both are usually MaterialCraft's agent folder in Documents/ArtCraft/Agents; the person may have set others in Edit > Preferences > AI Agents. null means there is no such folder now. `confined` says that MaterialCraft refuses paths outside them.",
+"inputSchema": {
+"properties": {},
+"type": "object"
+}
+},
+{
+"name": "bitmap_import",
+"description": "Embed an image (path relative to the read root) as a bitmap resource. Returns its name, for a `bitmap` node's `resource` parameter.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"name": {
+"description": "Resource name (default: the file name)",
+"type": [
+"string",
+"null"
+]
+},
+"path": {
+"description": "Image file relative to the read root (png, jpg, tga, tif, bmp, webp, exr, hdr)",
+"type": "string"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+}
+},
+{
+"name": "command_batch",
+"description": "Run several commands in order: steps [{id, params}]. Stops at the first error. Returns {completed, results, failed: {index, id, error} | null}; a failed batch is a tool error.",
+"inputSchema": {
+"$defs": {
+"RunParams": {
+"properties": {
+"id": {
+"description": "Command id from `command_list`, e.g. `graph.node.add`, `graph.connect`, `edit.undo`",
+"type": "string"
+},
+"params": {
+"description": "Command parameters (see the command's `params` doc). Omitted = defaults; never a dialog"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+}
+},
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"steps": {
+"description": "Commands run in order; the batch stops at the first error and reports its index",
+"items": {
+"$ref": "#/$defs/RunParams"
+},
+"type": "array"
+}
+},
+"required": [
+"steps"
+],
+"type": "object"
+}
+},
+{
+"name": "command_list",
+"description": "List engine commands: id, label, menu path, shortcut, params doc and whether it can run now.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"filter": {
+"description": "Only entries whose id or label contains this text (case-insensitive)",
+"type": [
+"string",
+"null"
+]
+}
+},
+"type": "object"
+}
+},
+{
+"name": "command_run",
+"description": "Run an engine command by id with JSON params (see command_list). Runs with defaults, never opens a dialog. Commands given host paths are disabled: use package_open, package_save, bitmap_import and outputs_export.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"id": {
+"description": "Command id from `command_list`, e.g. `graph.node.add`, `graph.connect`, `edit.undo`",
+"type": "string"
+},
+"params": {
+"description": "Command parameters (see the command's `params` doc). Omitted = defaults; never a dialog"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+}
+},
+{
+"name": "graph_new",
+"description": "Add a new graph to the package from a template and open it. Returns {graph, name}.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"name": {
+"type": [
+"string",
+"null"
+]
+},
+"size": {
+"description": "Graph size in pixels, a power of two from 16 to 8192 (default 1024)",
+"format": "uint32",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"template": {
+"description": "Template id: empty, pbr (six material outputs), atomics",
+"type": [
+"string",
+"null"
+]
+}
+},
+"type": "object"
+}
+},
+{
+"name": "library_list",
+"description": "The node library: every node's id, label, category, input and output ports and parameters (id, default, range, enum options). Filter by text or category.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"category": {
+"description": "Library category, such as \"Atomic nodes\" or \"Graph items\"",
+"type": [
+"string",
+"null"
+]
+},
+"filter": {
+"description": "Only nodes whose id or label contains this text",
+"type": [
+"string",
+"null"
+]
+}
+},
+"type": "object"
+}
+},
+{
+"name": "material_export",
+"description": "Publish one root graph and its source dependencies as a procedural v3 .mcmat below the write root. Use outputs_export to bake with parameter values, image inputs and a requested size.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"additionalProperties": {
+"not": {}
+},
+"properties": {
+"graph": {
+"description": "Graph index or full SBS path; defaults to the open graph."
+},
+"path": {
+"description": "Forward-slash path relative to the write root (`.mcmat` is appended if missing). The\nparent folder must exist",
+"type": "string"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+}
+},
+{
+"name": "node_add",
+"description": "Add a node to the open graph (optionally wired from another node's output). Returns {id}.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"at": {
+"description": "Graph position `[x, y]` (default: right of `connectFrom`, else the origin)",
+"items": {
+"format": "float",
+"type": "number"
+},
+"maxItems": 2,
+"minItems": 2,
+"type": [
+"array",
+"null"
+]
+},
+"connectFrom": {
+"description": "Wire `{node, port?}`'s output into the new node's first input"
+},
+"def": {
+"description": "Node definition id from `library_list`, e.g. `uniform`, `blend`, `levels`, `normal`, `output`",
+"type": "string"
+},
+"params": {
+"description": "Parameter values by id (see `library_list`): numbers, `[x, y]`, `\"#rrggbb\"`, enum indices"
+}
+},
+"required": [
+"def"
+],
+"type": "object"
+}
+},
+{
+"name": "node_connect",
+"description": "Wire an output port of one node into an input port of another (replacing what fed that input).",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"from": {
+"description": "Source node id",
+"format": "uint64",
+"minimum": 0,
+"type": "integer"
+},
+"fromPort": {
+"description": "Source output port id (default: its first output)",
+"type": [
+"string",
+"null"
+]
+},
+"to": {
+"description": "Target node id",
+"format": "uint64",
+"minimum": 0,
+"type": "integer"
+},
+"toPort": {
+"description": "Target input port id (default: its first input)",
+"type": [
+"string",
+"null"
+]
+}
+},
+"required": [
+"from",
+"to"
+],
+"type": "object"
+}
+},
+{
+"name": "node_param",
+"description": "Set one parameter of a node.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"id": {
+"description": "Node id",
+"format": "uint64",
+"minimum": 0,
+"type": "integer"
+},
+"param": {
+"description": "Parameter id (see `library_list`)",
+"type": "string"
+},
+"value": {
+"description": "The value: a number, `[x, y]`, `\"#rrggbb\"`, an enum index, a curve `[[x, y], …]` or a gradient `[[pos, color], …]`"
+}
+},
+"required": [
+"id",
+"param",
+"value"
+],
+"type": "object"
+}
+},
+{
+"name": "outputs_export",
+"description": "Cook a graph at full size and write every output (base color, normal, roughness, …) into a folder relative to the write root. Returns the written files.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"colorSpaces": {
+"additionalProperties": {
+"type": "string"
+},
+"description": "Color space per output identifier: srgb, linear or raw (default: sRGB for color usages, raw for data)",
+"type": [
+"object",
+"null"
+]
+},
+"depth": {
+"description": "8, 16 or 32 bits (default: the graph's output format)",
+"format": "uint32",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"dir": {
+"description": "Output folder relative to the write root (created if missing; `.` = the root)",
+"type": "string"
+},
+"displacementScale": {
+"description": "Height range in scene units for MaterialX displacement.",
+"format": "float",
+"type": [
+"number",
+"null"
+]
+},
+"format": {
+"description": "png (default), jpg, tga, bmp, webp, exr, hdr",
+"type": [
+"string",
+"null"
+]
+},
+"graph": {
+"description": "Graph index or full SBS path. Defaults to the open graph."
+},
+"inputs": {
+"additionalProperties": {
+"type": "string"
+},
+"description": "Image input identifier to path below the read root.",
+"type": [
+"object",
+"null"
+]
+},
+"normalFormat": {
+"description": "Source tangent-space normal convention for baked maps. Omit to use the graph's convention.",
+"type": [
+"string",
+"null"
+]
+},
+"outputs": {
+"description": "Output identifiers to write (default: every connected output)",
+"items": {
+"type": "string"
+},
+"type": [
+"array",
+"null"
+]
+},
+"pattern": {
+"description": "File name pattern with $(graph), $(identifier) and $(usage) (default `$(graph)_$(identifier)`)",
+"type": [
+"string",
+"null"
+]
+},
+"preset": {
+"description": "Optional named preset, applied before explicit values.",
+"type": [
+"string",
+"null"
+]
+},
+"profile": {
+"description": "Export profile: materialx for OpenPBR with baked textures, maps for labeled textures.",
+"type": [
+"string",
+"null"
+]
+},
+"size": {
+"anyOf": [
+{
+"minimum": 0,
+"type": "integer"
+},
+{
+"items": {
+"minimum": 0,
+"type": "integer"
+},
+"maxItems": 2,
+"minItems": 2,
+"type": "array"
+},
+{
+"type": "null"
+}
+],
+"description": "The larger side or [width, height] in pixels, rounded down to powers of two from 16 to 8192."
+},
+"values": {
+"additionalProperties": {},
+"description": "Typed exposed parameter overrides for this cook.",
+"type": [
+"object",
+"null"
+]
+}
+},
+"required": [
+"dir"
+],
+"type": "object"
+}
+},
+{
+"name": "package_open",
+"description": "Open an .sbs or .mcraft package (path relative to the read root; in the open window, to the agent read folder that agent_folders names). Returns the session; `package.warnings` lists unsupported content (missing nodes are kept as placeholders).",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"path": {
+"description": "Forward-slash path relative to the workspace root",
+"type": "string"
+}
+},
+"required": [
+"path"
+],
+"type": "object"
+}
+},
+{
+"name": "package_save",
+"description": "Save the package (path relative to the write root; omit to save to its own file). Writes .sbs XML with adjacent resources/ or a self-contained .mcraft ZIP. In the open window, paths are relative to the agent write folder (agent_folders), and saving without a path saves the package's own file only when it is in that folder. With the deprecated bridge, saving without a path runs File > Save and returns an error while a dialog or prompt blocks it.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"path": {
+"description": "Optional path relative to the write root, with an .sbs or .mcraft extension",
+"type": [
+"string",
+"null"
+]
+}
+},
+"type": "object"
+}
+},
+{
+"name": "session_inspect",
+"description": "The whole session as JSON: package, graphs, the open graph's nodes (definition, parameters, base parameters, ports, cook errors, timings, mean values), connections, frames, comments, pins, exposed inputs, views and history.",
+"inputSchema": {
+"properties": {},
+"type": "object"
+}
+},
+{
+"name": "ui_input",
+"description": "Open window (or bridge): synthesize mouse, keyboard and text input in the app window (clicks, drags between node ports, scrolling, shortcuts, typing). Positions are window points (see ui_inspect for node rectangles).",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"events": {
+"description": "Input events in window points, applied in order on the next frames",
+"items": {
+"type": "object"
+},
+"type": "array"
+}
+},
+"required": [
+"events"
+],
+"type": "object"
+}
+},
+{
+"name": "ui_inspect",
+"description": "Open window (or bridge): the app's UI state (panels, windows, graph view camera, node rectangles on screen, toasts).",
+"inputSchema": {
+"properties": {},
+"type": "object"
+}
+},
+{
+"name": "ui_menu_invoke",
+"description": "Open window (or bridge): activate a menu item by id like a click (may open a window); returns an error while a dialog or prompt blocks it. ui.menu.list lists ids and which are enabled.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"id": {
+"description": "Menu item id from the app's `ui.menu.list`, e.g. `file.save`, `ui.newGraph`, `ui.view.library`",
+"type": "string"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+}
+},
+{
+"name": "ui_screenshot",
+"description": "Open window (or bridge): PNG of the whole app window (downscaled to 2048 px a side at most).",
+"inputSchema": {
+"properties": {},
+"type": "object"
+}
+},
+{
+"name": "view_render",
+"description": "Headless: render the material on the 3D view's scene, or a node's output (view 2d), as a PNG up to 2048 px a side. In the open window use view_screenshot.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"displacement": {
+"description": "With `hq`: displacement depth in scene radii (default 0.04)",
+"format": "float",
+"type": [
+"number",
+"null"
+]
+},
+"full": {
+"description": "Accepted for compatibility. Rendering always cooks at the authored graph dimensions.",
+"type": [
+"boolean",
+"null"
+]
+},
+"height": {
+"format": "uint32",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"hq": {
+"description": "3D beauty render: real displacement from the height output, ambient occlusion and a shadowed key light (slower)",
+"type": [
+"boolean",
+"null"
+]
+},
+"node": {
+"description": "2D: the node to show (default: the 2D view's node, else the first output)",
+"format": "uint64",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"pitch": {
+"format": "float",
+"type": [
+"number",
+"null"
+]
+},
+"port": {
+"description": "2D: the output port index",
+"format": "uint32",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"scene": {
+"description": "3D scene: rounded_cube, cube, sphere, cylinder, plane, torus, material_ball",
+"type": [
+"string",
+"null"
+]
+},
+"tiling": {
+"description": "3D: UV repeats of the material on the scene for this render only",
+"format": "float",
+"type": [
+"number",
+"null"
+]
+},
+"view": {
+"description": "`3d` (default: the material on the 3D view's scene) or `2d` (a node's output)",
+"type": [
+"string",
+"null"
+]
+},
+"width": {
+"description": "Pixels, 16..2048",
+"format": "uint32",
+"minimum": 0,
+"type": [
+"integer",
+"null"
+]
+},
+"yaw": {
+"description": "Camera yaw/pitch in degrees for this render only",
+"format": "float",
+"type": [
+"number",
+"null"
+]
+}
+},
+"type": "object"
+}
+},
+{
+"name": "view_screenshot",
+"description": "Open window (or bridge): PNG of the live app's 3D or 2D view.",
+"inputSchema": {
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+"properties": {
+"view": {
+"description": "`3d` (default) or `2d`",
+"type": [
+"string",
+"null"
+]
+}
+},
+"type": "object"
+}
+}
+]

@@ -1,0 +1,36 @@
+{
+ "--version": [
+  0,
+  "materialcraft-cli 0.5.1 (90845e4 2026-12-28)"
+ ],
+ "подкоманды": [
+  "batch",
+  "commands",
+  "cook",
+  "export",
+  "info",
+  "mcp",
+  "new",
+  "nodes",
+  "publish",
+  "render",
+  "run",
+  "serve"
+ ],
+ "разговор": {
+  "слова": [
+   "mcp",
+   "--headless",
+   "--automation-read-root",
+   "{r}",
+   "--automation-write-root",
+   "{r}"
+  ],
+  "ответила": true,
+  "о себе": {
+   "name": "materialcraft",
+   "version": "0.5.1"
+  }
+ },
+ "инструментов": 21
+}
