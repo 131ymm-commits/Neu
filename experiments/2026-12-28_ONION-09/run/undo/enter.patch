@@ -1,0 +1,24 @@
+diff --git a/crates/ui-widgets/src/choice/check.rs b/crates/ui-widgets/src/choice/check.rs
+index a0695fcb..377482b3 100644
+--- a/crates/ui-widgets/src/choice/check.rs
++++ b/crates/ui-widgets/src/choice/check.rs
+@@ -50,7 +50,6 @@ impl<'a> Checkbox<'a> {
+ 
+ impl Component for Checkbox<'_> {
+     const ROLE: Role = Role::CHECK_BOX;
+-    const KEYS: KeyUse = KeyUse::of(Input::Pointer).with_activate(ActivateKeys::Space);
+     const PARTS: bool = false;
+     const LABELLED_AFTER: bool = true;
+     const OVERLAYS: bool = false;
+diff --git a/crates/ui-widgets/src/choice/radio.rs b/crates/ui-widgets/src/choice/radio.rs
+index 0a11a5b5..556711be 100644
+--- a/crates/ui-widgets/src/choice/radio.rs
++++ b/crates/ui-widgets/src/choice/radio.rs
+@@ -180,7 +180,6 @@ impl<T: Value + 'static> Radio<T> {
+ 
+ impl<T: Value + 'static> Component for Radio<T> {
+     const ROLE: Role = Role::RADIO_BUTTON;
+-    const KEYS: KeyUse = KeyUse::of(Input::Pointer).with_activate(ActivateKeys::Space);
+     const LABELLED_AFTER: bool = true;
+     const PARTS: bool = false;
+     const OVERLAYS: bool = false;

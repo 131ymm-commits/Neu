@@ -25,7 +25,7 @@ first, every = sum(T[c]["ошибок по кругам"][0] for c in T), sum(T[
 wrong, lost = {}, []
 for c in run:
     for test in T[c]["проверки"]["какие"]:
-        hit = causes["проверки"].get(test.split(" ", 1)[1]); wrong.setdefault(hit[1], []).append((c, test)) if hit and hit[0] == c else lost.append((c, test))
+        hit = causes["проверки"].get(c, {}).get(test.split(" ", 1)[1]); wrong.setdefault(hit[0], []).append((c, test)) if hit else lost.append((c, test))
 why = "\n".join(f"| {causes['виды'][n]} | {len(v)} | {names(sorted({c for c, _ in v}))} |" for n, v in sorted(wrong.items(), key=lambda x: -len(x[1]))) + (f"\n| не разобрано | {len(lost)} | {names(sorted({c for c, _ in lost}))} |" if lost else "")
 clean = [c for c in run if T[c]["проверки"]["сломалось"] == 0]; share = lambda a, b: m(100 * a / b, 2) if b else "—"; merged = {c: T[c]["строк слияния"] for c in T if T[c]["строк слияния"]}
 six = [c for c in FIRST if c in moved]; seen6 = [seen[c] for c in FIRST if c in seen]

@@ -244,22 +244,33 @@ def main(clone, work, out):
         """Проверка компилятором с полными текстами ошибок."""
         began = time.time(); p = subprocess.run(["cargo", "check", "--workspace", "--keep-going", "--message-format", "json", *extra], cwd=tree, env=env, capture_output=True, text=True, errors="replace", timeout=max(60, 60 * min(100, left()))); found = full(p.stdout)
         return {"код": p.returncode, "минут": round((time.time() - began) / 60, 1), "ошибок": len(found), "в библиотеке": sum(k.startswith("/") for k in found), "пакеты с ошибкой": sorted(set(re.findall(r"could not compile `([^`]+)`", p.stderr))), "иначе": said(p.stderr)["иначе"] if p.returncode and not found else []}, found
+    config, xml = ["--config-file", HERE / "nextest.toml", "--profile", "neu"], tree / "target/nextest/neu/junit.xml"
+    def once(pick):
+        xml.unlink(missing_ok=True); code, text = run("xvfb-run", "-a", "cargo", "nextest", "run", "--workspace", "--no-fail-fast", "-E", pick, *config, cwd=tree, minutes=min(80, left()))
+        return (outcomes(xml.read_text()), None) if xml.exists() else (None, [l[:220] for l in text.splitlines() if l.startswith("error")][:4] or [text[-300:]])
     def judge():
         """Судья под сомнением: замечают ли проверки клона заведомо неверную правку на том же месте (mutants/КЛОН.patch поверх моей)."""
-        names, config, xml = set(), ["--config-file", HERE / "nextest.toml", "--profile", "neu"], tree / "target/nextest/neu/junit.xml"
+        names = set()
         for f in re.findall(r"^\+\+\+ b/(.+)$", harm.read_text(), re.M):
             d = (tree / f).parent
             while not ((d / "Cargo.toml").exists() and "package" in tomllib.loads((d / "Cargo.toml").read_text())): d = d.parent
             names.add(tomllib.loads((d / "Cargo.toml").read_text())["package"]["name"])
-        def once(pick):
-            xml.unlink(missing_ok=True); code, text = run("xvfb-run", "-a", "cargo", "nextest", "run", "--workspace", "--no-fail-fast", "-E", pick, *config, cwd=tree, minutes=min(80, left()))
-            return (outcomes(xml.read_text()), None) if xml.exists() else (None, [l[:220] for l in text.splitlines() if l.startswith("error")][:4] or [text[-300:]])
         ours = {p["name"] for l in run("cargo", "metadata", "--no-deps", "--format-version", "1", "--quiet", cwd=tree)[1].splitlines() if l.startswith("{") for p in json.loads(l)["packages"]}
         pick = " + ".join(f"rdeps(={n})" for n in sorted(names)) if names <= ours else "all()"; good, stop = once(pick)          # кусок вне состава клона nextest по имени не знает: тогда все проверки
         if good: git(tree, "apply", "--whitespace=nowarn", str(harm)); bad, stop = once(pick)
         if stop: return {"пакеты": sorted(names), "не измерено": stop}
         caught = sorted(n for n in good if good[n] and bad.get(n) is False); sure = once(" + ".join(f"test(={n.split(' ', 1)[1]})" for n in caught[:40]))[0] if caught else {}
         return {"пакеты": sorted(names), "проверок": len(good), "покраснели": len(caught), "покраснели и во второй раз": (twice := [n for n in caught[:40] if (sure or {}).get(n) is False]), "замечена": bool(twice)}
+    def cause():
+        """Причина — опыт, а не чтение: в библиотеке возвращают одну перемену (undo/ИМЯ.patch) и смотрят, какие из сломавшихся проверок снова проходят."""
+        mine = json.loads((HERE / "causes.json").read_text())["проверки"][clone]; pick = " + ".join(f"test(={n})" for n in sorted(mine)); got = answer["причины"] = {}
+        place = next(p for p in Path(env.get("CARGO_HOME") or Path.home() / ".cargo").glob(f"git/checkouts/{LIB}-*/*") if fresh.startswith(p.name)); seen, stop = once(pick); got["как есть"] = seen or stop; save()
+        for name in sorted({u for _, u in mine.values() if u}):
+            undo = HERE / "undo" / f"{name}.patch"; tops = {re.match(r"crates/[^/]+", f)[0] for f in re.findall(r"^\+\+\+ b/(.+)$", undo.read_text(), re.M)}
+            again = [x for d in sorted(tops) for x in ("-p", tomllib.loads((place / d / "Cargo.toml").read_text())["package"]["name"])]     # cargo считает код из git неизменным: изменённые куски надо собрать заново самим
+            run("git", "apply", "--whitespace=nowarn", undo, cwd=place, ok=True); run("cargo", "clean", *again, cwd=tree, ok=True); seen, stop = once(pick); got[name] = seen or stop; save()
+            run("git", "apply", "-R", "--whitespace=nowarn", undo, cwd=place, ok=True); run("cargo", "clean", *again, cwd=tree, ok=True)
+    if only == "cause": put(fresh); fill(fresh); cause(); save(); return
     if only == "move":                                                       # клон с правкой на свежей ревизии, полный слой: что говорит компилятор о коде и о проверках
         put(fresh); more = fill(fresh); answer["цена"], bad = price(fix.read_text(), lambda f: (tree / f).read_text()) if fix.exists() else (None, []); answer["запрещённое"] = bad
         answer["код"], one = loud(); answer["код"].update({**lifted(more), "ревизий craft-libs в сборке": len(sources((tree / "Cargo.lock").read_text()).get(LIB, []))}); save(); answer["проверки"], two = loud("--tests", "--examples"); two = {k: v for k, v in two.items() if k not in one}; answer["ошибок только в проверках"] = len(two); save()

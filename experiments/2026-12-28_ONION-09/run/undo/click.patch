@@ -1,0 +1,13 @@
+diff --git a/crates/ui-contract/src/contract/items/access.rs b/crates/ui-contract/src/contract/items/access.rs
+index a97bd887..18693f4b 100644
+--- a/crates/ui-contract/src/contract/items/access.rs
++++ b/crates/ui-contract/src/contract/items/access.rs
+@@ -160,7 +160,7 @@ impl<C: Collection> ItemsHooks<'_, '_, C> {
+                         if self.source.section_stop(at) && !self.source.selectable_section(at) {
+                             self.events.push(CollectionEvent::Activate(key));
+                         } else {
+-                            self.plain_pick(comp, at, PickBy::Keys);
++                            self.plain_pick(comp, at, PickBy::Pointer(craft_keymap::Mods::NONE));
+                             if props.activate == ActivateOn::Click {
+                                 self.activation_clicks = 1;
+                                 self.events.push(CollectionEvent::Activate(key));

@@ -1,0 +1,12 @@
+diff --git a/crates/ui-panels/src/docking/floating.rs b/crates/ui-panels/src/docking/floating.rs
+index 89befefe..68083893 100644
+--- a/crates/ui-panels/src/docking/floating.rs
++++ b/crates/ui-panels/src/docking/floating.rs
+@@ -587,7 +587,6 @@ impl<'a> FloatingGroup<'a> {
+         let held = self.held_rect().zip(widths);
+         let resizable = self.resizable && !self.minimized;
+         let mut overlay = Overlay::floating()
+-            .focus(FocusPolicy::PANE.initial(Initial::KeyboardControl).restore(true))
+             .movable(true)
+             .resizable(resizable)
+             .opacity(self.opacity)

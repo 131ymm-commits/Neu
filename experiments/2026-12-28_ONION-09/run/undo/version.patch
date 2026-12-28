@@ -1,0 +1,14 @@
+diff --git a/crates/nightly/src/startup.rs b/crates/nightly/src/startup.rs
+index eb720210..9da61c27 100644
+--- a/crates/nightly/src/startup.rs
++++ b/crates/nightly/src/startup.rs
+@@ -57,8 +57,7 @@ impl Launch {
+     /// A launcher header followed directly by the flag is also a query; after the explicit
+     /// literal-file separator `--`, option-looking filenames remain files.
+     pub fn is_version_query(&self) -> bool {
+-        !self.has_launcher_separator
+-            && self.passthrough_args.len() == 1
++        self.passthrough_args.len() == 1
+             && self.passthrough_args.first().and_then(|arg| arg.to_str()).is_some_and(|arg| matches!(arg, "--version" | "-V"))
+     }
+ 

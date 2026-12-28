@@ -1,0 +1,13 @@
+diff --git a/crates/automation/src/agents/link.rs b/crates/automation/src/agents/link.rs
+index 3b67d3b9..b5518cec 100644
+--- a/crates/automation/src/agents/link.rs
++++ b/crates/automation/src/agents/link.rs
+@@ -191,7 +191,7 @@ impl AgentLink {
+             starting: false,
+             checking: false,
+             noted: None,
+-            jobs: Arc::new(ThreadJobs),
++            jobs: Arc::new(craft_host::InlineJobs),
+             work: Arc::default(),
+             queue: None,
+             status: AgentLinkStatus::default(),
