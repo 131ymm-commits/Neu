@@ -1,0 +1,56 @@
+{
+ "клон": "lightcraft",
+ "снимок": "2c204b43b745c69bb77b34519983d86bd25c3932",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "craft-libs": [
+   "ef61dfcc7755"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "winprint.rs": [
+   "08c5460c2874"
+  ],
+  "egui": [
+   "f911a070a708"
+  ],
+  "harfbuzz": [
+   "f32ed1e548ea"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [
+  "repository = \"https://github.com/storytold/lightcraft\""
+ ],
+ "ставит себе": [
+  "sudo apt-get install -y -qq clang lld llvm nasm"
+ ],
+ "своя ревизия": "ef61dfcc7755",
+ "минут всего": 47.7,
+ "причины": {
+  "как есть": {
+   "lightcraft-ui-egui agents::tests::the_link_follows_the_switch_and_hands_requests_to_the_app": false,
+   "lightcraft-ui-egui dialogs::export::settings_group_checklist_flow_tests::settings_groups_paste_natural_tab_space_enter_shift_tab_and_escape_are_draft_only": false,
+   "lightcraft-ui-egui widgets::numeric_entry_tests::a_long_click_keeps_the_field_open": false,
+   "lightcraft-ui-egui tests::scope_places::a_floating_panel_dragged_by_its_title_row_onto_the_histogram_comes_back": false,
+   "lightcraft-ui-egui tests::scope_places::a_window_of_both_scopes_comes_back_with_the_one_in_front_still_in_front_and_one_toast": false
+  },
+  "agents": {
+   "lightcraft-ui-egui agents::tests::the_link_follows_the_switch_and_hands_requests_to_the_app": true,
+   "lightcraft-ui-egui dialogs::export::settings_group_checklist_flow_tests::settings_groups_paste_natural_tab_space_enter_shift_tab_and_escape_are_draft_only": false,
+   "lightcraft-ui-egui widgets::numeric_entry_tests::a_long_click_keeps_the_field_open": false,
+   "lightcraft-ui-egui tests::scope_places::a_floating_panel_dragged_by_its_title_row_onto_the_histogram_comes_back": false,
+   "lightcraft-ui-egui tests::scope_places::a_window_of_both_scopes_comes_back_with_the_one_in_front_still_in_front_and_one_toast": false
+  },
+  "enter": {
+   "lightcraft-ui-egui agents::tests::the_link_follows_the_switch_and_hands_requests_to_the_app": false,
+   "lightcraft-ui-egui widgets::numeric_entry_tests::a_long_click_keeps_the_field_open": false,
+   "lightcraft-ui-egui dialogs::export::settings_group_checklist_flow_tests::settings_groups_paste_natural_tab_space_enter_shift_tab_and_escape_are_draft_only": true,
+   "lightcraft-ui-egui tests::scope_places::a_floating_panel_dragged_by_its_title_row_onto_the_histogram_comes_back": false,
+   "lightcraft-ui-egui tests::scope_places::a_window_of_both_scopes_comes_back_with_the_one_in_front_still_in_front_and_one_toast": false
+  }
+ }
+}
