@@ -1,0 +1,125 @@
+{
+ "клон": "effectcraft",
+ "снимок": "4d57c38aa7eb10e184dc8c2d9525de24b168fdca",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "cpal": [
+   "46a1628163de"
+  ],
+  "craft-libs": [
+   "a754ce614e68"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "egui": [
+   "dab3e05b3ee4"
+  ],
+  "filmcraft": [
+   "0b5bcb0c6920"
+  ],
+  "winit": [
+   "60d49bec0ab2"
+  ]
+ },
+ "записано без rev": [
+  "# [patch.\"https://github.com/storytold/filmcraft\"]",
+  "repository = \"https://github.com/storytold/effectcraft\""
+ ],
+ "ставит себе": [],
+ "своя ревизия": "a754ce614e68",
+ "минут всего": 61.5,
+ "своя": {
+  "всего проверок": 9432,
+  "доля": "1/4",
+  "запущено": 2380,
+  "прошли оба раза": 2370,
+  "не прошли оба раза": 10,
+  "сборка, минут": 22.7,
+  "минут": 28.1,
+  "примеры непрошедших": [
+   "effectcraft-ui-egui::it ui_checkbox_drag::view_options_drag_checks_and_unchecks_neighbours",
+   "effectcraft-ui-egui::it ui_env_light_gpu::environment_light_lights_the_scene_on_the_gpu",
+   "effectcraft-ui-egui::it ui_gpu::the_viewer_exposes_32_bpc_frames_on_the_gpu",
+   "effectcraft-ui-egui::it ui_graph_theme::the_graph_editor_follows_the_theme",
+   "effectcraft-ui-egui::it ui_scrolling::settings_page_column_fits_japanese_names",
+   "effectcraft-ui-egui::it ui_text_edit::old_commit_then_fence_then_outside_pointer_keeps_the_prefix_rejected",
+   "effectcraft-ui-egui::it ui_viewer::shape_drag_ghost_normalises_the_same_way_as_the_release",
+   "effectcraft-ui-egui::it ui_viewer::shape_drag_ghost_shows_the_tools_own_shape_while_dragging",
+   "effectcraft-ui-egui::it ui_viewer::shape_drag_ghost_shows_where_the_shape_will_land",
+   "effectcraft-ui-egui::it ui_web_job_gpu::render_queue_jobs_render_on_the_worker_gpu"
+  ]
+ },
+ "соседи": {
+  "filmcraft": {
+   "снимок": "4ef95a732e82",
+   "с правкой": true,
+   "заменено номеров": 82
+  }
+ },
+ "общая": {
+  "подмен добавлено": [
+   "hayro",
+   "hayro-cmap",
+   "hayro-interpret",
+   "hayro-postscript",
+   "krilla",
+   "kurbo",
+   "simplecss",
+   "skrifa",
+   "usvg",
+   "vello_common",
+   "vello_cpu"
+  ],
+  "подмен убрано": [],
+  "поднять пакетов": 30,
+  "поднялось": 30,
+  "всего проверок": 9432,
+  "доля": "1/4",
+  "запущено": 2380,
+  "прошли оба раза": 2368,
+  "не прошли оба раза": 12,
+  "сборка, минут": 21.6,
+  "минут": 26.9,
+  "примеры непрошедших": [
+   "effectcraft-ui-egui agents::tests::the_window_serves_agents_only_while_the_launcher_switch_names_it",
+   "effectcraft-ui-egui::it ui_checkbox_drag::view_options_drag_checks_and_unchecks_neighbours",
+   "effectcraft-ui-egui::it ui_env_light_gpu::environment_light_lights_the_scene_on_the_gpu",
+   "effectcraft-ui-egui::it ui_gpu::the_viewer_exposes_32_bpc_frames_on_the_gpu",
+   "effectcraft-ui-egui::it ui_graph_theme::the_graph_editor_follows_the_theme",
+   "effectcraft-ui-egui::it ui_scrolling::settings_page_column_fits_japanese_names",
+   "effectcraft-ui-egui::it ui_text_edit::old_commit_then_fence_then_outside_pointer_keeps_the_prefix_rejected",
+   "effectcraft-ui-egui::it ui_viewer::shape_drag_ghost_normalises_the_same_way_as_the_release",
+   "effectcraft-ui-egui::it ui_viewer::shape_drag_ghost_shows_the_tools_own_shape_while_dragging",
+   "effectcraft-ui-egui::it ui_viewer::shape_drag_ghost_shows_where_the_shape_will_land",
+   "effectcraft-ui-egui::it ui_web_job_gpu::render_queue_jobs_render_on_the_worker_gpu",
+   "effectcraft::bin/effectcraft launch_profile::tests::version_queries_are_recognized_plain_and_via_launcher"
+  ]
+ },
+ "сравнение": {
+  "проверок, проходящих на своей": 2370,
+  "из них проходят на общей": 2368,
+  "сломались": 2,
+  "исчезли": 0,
+  "то так, то эдак": 0,
+  "починились": 0,
+  "какие сломались": [
+   "effectcraft-ui-egui agents::tests::the_window_serves_agents_only_while_the_launcher_switch_names_it",
+   "effectcraft::bin/effectcraft launch_profile::tests::version_queries_are_recognized_plain_and_via_launcher"
+  ],
+  "какие исчезли": []
+ },
+ "почему сломались": {
+  "effectcraft::bin/effectcraft launch_profile::tests::version_queries_are_recognized_plain_and_via_launcher": "thread 'launch_profile::tests::version_queries_are_recognized_plain_and_via_launcher' (92052) panicked at apps/effectcraft/src/launch_profile.rs:106:13\nthread 'launch_profile::tests::version_queries_are_recognized_plain_and_via_launcher' (92052) panicked at apps/effectcraft/src/launch_profile.rs:106:13:\nlauncher -- --version\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "effectcraft-ui-egui agents::tests::the_window_serves_agents_only_while_the_launcher_switch_names_it": "thread 'agents::tests::the_window_serves_agents_only_while_the_launcher_switch_names_it' (101060) panicked at crates/ui-egui/src/agents.rs:212:9\nthread 'agents::tests::the_window_serves_agents_only_while_the_launcher_switch_names_it' (101060) panicked at crates/ui-egui/src/agents.rs:212:9:\nAgentLinkStatus { port: None, starting: true, launch_flags: false, problem: None }\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+ },
+ "судья": {
+  "пакеты": [
+   "effectcraft-ui-egui"
+  ],
+  "проверок": 2191,
+  "покраснели": 0,
+  "покраснели и во второй раз": [],
+  "замечена": false
+ }
+}
