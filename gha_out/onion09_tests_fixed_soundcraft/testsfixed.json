@@ -1,0 +1,119 @@
+{
+ "клон": "soundcraft",
+ "снимок": "28eaf0cbd902d2225a721c533163c8e0b35857f0",
+ "часть": "1/1",
+ "хранилища издателя": {
+  "cpal": [
+   "46a1628163de"
+  ],
+  "craft-libs": [
+   "abe14c962806"
+  ],
+  "craft-ai-integrations": [
+   "d94a3593adcf"
+  ],
+  "egui": [
+   "c4550042e06a"
+  ],
+  "winit": [
+   "3fd7ae64762f"
+  ]
+ },
+ "записано без rev": [
+  "repository = \"https://github.com/storytold/soundcraft\""
+ ],
+ "ставит себе": [
+  "run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends pkg-config libxkbcommon-dev libwayland-dev libx11-dev libxcb1-dev libxcursor-dev libxrandr-dev libxi-dev libfontconfig1-dev libfreetype-dev mesa-vulkan-drivers libgl1-mesa-dev libasound2-dev"
+ ],
+ "своя ревизия": "abe14c962806",
+ "минут всего": 61.8,
+ "своя": {
+  "всего проверок": 7450,
+  "доля": "1/3",
+  "запущено": 2461,
+  "прошли оба раза": 2461,
+  "не прошли оба раза": 0,
+  "сборка, минут": 18.4,
+  "минут": 31.1,
+  "примеры непрошедших": []
+ },
+ "общая": {
+  "подмен добавлено": [
+   "hayro",
+   "hayro-cmap",
+   "hayro-interpret",
+   "hayro-jbig2",
+   "hayro-postscript",
+   "hayro-syntax",
+   "krilla",
+   "kurbo",
+   "linesweeper",
+   "simplecss",
+   "skrifa",
+   "usvg",
+   "vello_common",
+   "vello_cpu"
+  ],
+  "подмен убрано": [],
+  "поднять пакетов": 8,
+  "поднялось": 8,
+  "всего проверок": 7451,
+  "доля": "1/3",
+  "запущено": 2461,
+  "прошли оба раза": 2449,
+  "не прошли оба раза": 12,
+  "сборка, минут": 17.8,
+  "минут": 30.6,
+  "примеры непрошедших": [
+   "soundcraft-ui-egui::it focused_dialog_buttons::enter_on_a_focused_checkbox_toggles_it_and_keeps_the_dialog_open",
+   "soundcraft-ui-egui::it marker_dialog::enter_on_a_focused_swatch_radio_or_cancel_acts_on_it_and_does_not_add",
+   "soundcraft-ui-egui::it plugin_browser::a_mark_changed_meanwhile_by_an_agent_is_announced_as_the_engine_left_it",
+   "soundcraft-ui-egui::it plugin_browser::an_empty_list_offers_the_scan",
+   "soundcraft-ui-egui::it plugin_browser::down_reaches_the_last_line_of_a_list_longer_than_the_window",
+   "soundcraft-ui-egui::it plugin_browser::f_marks_the_focused_plugin_and_says_so_in_the_window_and_the_status_line",
+   "soundcraft-ui-egui::it plugin_browser::h_hides_the_focused_plugin",
+   "soundcraft-ui-egui::it plugin_browser::the_focused_line_keeps_the_keyboard_when_the_list_changes_above_it",
+   "soundcraft-ui-egui::it plugin_browser::up_and_down_move_the_focus_and_escape_returns_to_the_search",
+   "soundcraft-ui-egui::it plugin_drag::a_plugin_dropped_on_a_midi_track_is_refused_not_announced_as_inserted",
+   "soundcraft-ui-egui::it plugin_manager::a_narrow_window_still_reaches_the_last_columns",
+   "soundcraft-ui-egui::it plugin_preset_file::an_open_name_menu_has_the_keys_and_wants_a_name"
+  ]
+ },
+ "сравнение": {
+  "проверок, проходящих на своей": 2461,
+  "из них проходят на общей": 2449,
+  "сломались": 12,
+  "исчезли": 0,
+  "то так, то эдак": 0,
+  "починились": 0,
+  "какие сломались": [
+   "soundcraft-ui-egui::it focused_dialog_buttons::enter_on_a_focused_checkbox_toggles_it_and_keeps_the_dialog_open",
+   "soundcraft-ui-egui::it marker_dialog::enter_on_a_focused_swatch_radio_or_cancel_acts_on_it_and_does_not_add",
+   "soundcraft-ui-egui::it plugin_browser::a_mark_changed_meanwhile_by_an_agent_is_announced_as_the_engine_left_it",
+   "soundcraft-ui-egui::it plugin_browser::an_empty_list_offers_the_scan",
+   "soundcraft-ui-egui::it plugin_browser::down_reaches_the_last_line_of_a_list_longer_than_the_window",
+   "soundcraft-ui-egui::it plugin_browser::f_marks_the_focused_plugin_and_says_so_in_the_window_and_the_status_line",
+   "soundcraft-ui-egui::it plugin_browser::h_hides_the_focused_plugin",
+   "soundcraft-ui-egui::it plugin_browser::the_focused_line_keeps_the_keyboard_when_the_list_changes_above_it",
+   "soundcraft-ui-egui::it plugin_browser::up_and_down_move_the_focus_and_escape_returns_to_the_search",
+   "soundcraft-ui-egui::it plugin_drag::a_plugin_dropped_on_a_midi_track_is_refused_not_announced_as_inserted",
+   "soundcraft-ui-egui::it plugin_manager::a_narrow_window_still_reaches_the_last_columns",
+   "soundcraft-ui-egui::it plugin_preset_file::an_open_name_menu_has_the_keys_and_wants_a_name"
+  ],
+  "какие исчезли": []
+ },
+ "почему сломались": {
+  "soundcraft-ui-egui::it focused_dialog_buttons::enter_on_a_focused_checkbox_toggles_it_and_keeps_the_dialog_open": "thread 'focused_dialog_buttons::enter_on_a_focused_checkbox_toggles_it_and_keeps_the_dialog_open' (76209) panicked at crates/ui-egui/tests/it/focused_dialog_buttons.rs:165:5\nthread 'focused_dialog_buttons::enter_on_a_focused_checkbox_toggles_it_and_keeps_the_dialog_open' (76209) panicked at crates/ui-egui/tests/it/focused_dialog_buttons.rs:165:5:\nassertion failed: matches!(&h.state().dialogs.open,\n    Some(Dialog::ScoreSetup { show_track_names, .. }) if *show_track_names !=\n    before)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "soundcraft-ui-egui::it marker_dialog::enter_on_a_focused_swatch_radio_or_cancel_acts_on_it_and_does_not_add": "thread 'marker_dialog::enter_on_a_focused_swatch_radio_or_cancel_acts_on_it_and_does_not_add' (76995) panicked at crates/ui-egui/tests/it/marker_dialog.rs:262:103\nthread 'marker_dialog::enter_on_a_focused_swatch_radio_or_cancel_acts_on_it_and_does_not_add' (76995) panicked at crates/ui-egui/tests/it/marker_dialog.rs:262:103:\nthe dialog closed\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "soundcraft-ui-egui::it plugin_browser::an_empty_list_offers_the_scan": "thread 'plugin_browser::an_empty_list_offers_the_scan' (78316) panicked at crates/ui-egui/tests/it/plugin_browser.rs:539:5\nthread 'plugin_browser::an_empty_list_offers_the_scan' (78316) panicked at crates/ui-egui/tests/it/plugin_browser.rs:539:5:\nassertion failed: h.query_by_label_contains(\"Not seeing your plugin?\").is_some()\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "soundcraft-ui-egui::it plugin_browser::a_mark_changed_meanwhile_by_an_agent_is_announced_as_the_engine_left_it": "thread 'plugin_browser::a_mark_changed_meanwhile_by_an_agent_is_announced_as_the_engine_left_it' (78312) panicked at crates/ui-egui/tests/it/plugin_browser.rs:215:5\nthread 'plugin_browser::a_mark_changed_meanwhile_by_an_agent_is_announced_as_the_engine_left_it' (78312) panicked at crates/ui-egui/tests/it/plugin_browser.rs:215:5:\nF toggled the agent's mark off, and says so: \nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "soundcraft-ui-egui::it plugin_browser::down_reaches_the_last_line_of_a_list_longer_than_the_window": "thread 'plugin_browser::down_reaches_the_last_line_of_a_list_longer_than_the_window' (78334) panicked at crates/ui-egui/tests/it/plugin_browser.rs:419:5\nthread 'plugin_browser::down_reaches_the_last_line_of_a_list_longer_than_the_window' (78334) panicked at crates/ui-egui/tests/it/plugin_browser.rs:419:5:\nassertion `left == right` failed: the selection follows the keyboard to the end\n  left: None\n right: Some(\"trim\")\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "soundcraft-ui-egui::it plugin_browser::f_marks_the_focused_plugin_and_says_so_in_the_window_and_the_status_line": "thread 'plugin_browser::f_marks_the_focused_plugin_and_says_so_in_the_window_and_the_status_line' (78364) panicked at crates/ui-egui/tests/it/plugin_browser.rs:126:5\nthread 'plugin_browser::f_marks_the_focused_plugin_and_says_so_in_the_window_and_the_status_line' (78364) panicked at crates/ui-egui/tests/it/plugin_browser.rs:126:5:\nassertion `left == right` failed: the engine has the mark, so an agent sees it too\n  left: Null\n right: String(\"auto_pan\")\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "soundcraft-ui-egui::it plugin_browser::h_hides_the_focused_plugin": "thread 'plugin_browser::h_hides_the_focused_plugin' (78383) panicked at crates/ui-egui/tests/it/plugin_browser.rs:141:5\nthread 'plugin_browser::h_hides_the_focused_plugin' (78383) panicked at crates/ui-egui/tests/it/plugin_browser.rs:141:5:\na hidden plugin leaves the list\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "soundcraft-ui-egui::it plugin_browser::up_and_down_move_the_focus_and_escape_returns_to_the_search": "thread 'plugin_browser::up_and_down_move_the_focus_and_escape_returns_to_the_search' (78403) panicked at crates/ui-egui/tests/it/plugin_browser.rs:109:5\nthread 'plugin_browser::up_and_down_move_the_focus_and_escape_returns_to_the_search' (78403) panicked at crates/ui-egui/tests/it/plugin_browser.rs:109:5:\nassertion `left != right` failed: Down moves to the next row\n  left: Id::unique((\"FFFF\", \"__top_ui\")).with(IdSalt::new(\"child\")).with(IdSalt::new(\"child\")).with(IdSalt::new(Id::unique((\"soundcraft-docking\", true)))).with((\"dock area\", \"Panels\", None)).with((\"floating\", 3)).with((\"column\", 3)).with(\"expanded column\").with((\"group\", Some(0))).with(Sub(\"body\")).with(\"tab strip\")\n right: Id::unique((\"FFFF\", \"__top_ui\")).with(IdSalt::new(\"child\")).with(IdSalt::new(\"child\")).with(IdSalt::new(Id::unique((\"soundcraft-docking\", true)))).with((\"dock area\", \"Panels\", None)).with((\"floating\", 3)).w",
+  "soundcraft-ui-egui::it plugin_browser::the_focused_line_keeps_the_keyboard_when_the_list_changes_above_it": "thread 'plugin_browser::the_focused_line_keeps_the_keyboard_when_the_list_changes_above_it' (78399) panicked at crates/ui-egui/tests/it/plugin_browser.rs:330:9\nthread 'plugin_browser::the_focused_line_keeps_the_keyboard_when_the_list_changes_above_it' (78399) panicked at crates/ui-egui/tests/it/plugin_browser.rs:330:9:\nassertion `left == right` failed\n  left: Some(Id::unique((\"FFFF\", \"__top_ui\")).with(IdSalt::new(\"child\")).with(IdSalt::new(\"child\")).with(IdSalt::new(Id::unique((\"soundcraft-docking\", true)))).with((\"dock area\", \"Panels\", None)).with((\"floating\", 3)).with((\"column\", 3)).with(\"expanded column\").with((\"group\", Some(0))).with(Sub(\"body\")).with(\"tab strip\"))\n right: Some(Id::unique((\"soundcraft-plugin-browser-line\", \"invert\", None)))\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "soundcraft-ui-egui::it plugin_drag::a_plugin_dropped_on_a_midi_track_is_refused_not_announced_as_inserted": "thread 'plugin_drag::a_plugin_dropped_on_a_midi_track_is_refused_not_announced_as_inserted' (78537) panicked at crates/ui-egui/tests/it/plugin_drag.rs:208:5\nthread 'plugin_drag::a_plugin_dropped_on_a_midi_track_is_refused_not_announced_as_inserted' (78537) panicked at crates/ui-egui/tests/it/plugin_drag.rs:208:5:\n\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "soundcraft-ui-egui::it plugin_manager::a_narrow_window_still_reaches_the_last_columns": "thread 'plugin_manager::a_narrow_window_still_reaches_the_last_columns' (78833) panicked at crates/ui-egui/tests/it/plugin_manager.rs:209:5\nthread 'plugin_manager::a_narrow_window_still_reaches_the_last_columns' (78833) panicked at crates/ui-egui/tests/it/plugin_manager.rs:209:5:\nand it is scrolled into view inside the panel, not clipped: [[312.0 407.0] - [332.0 427.0]]\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "soundcraft-ui-egui::it plugin_preset_file::an_open_name_menu_has_the_keys_and_wants_a_name": "thread 'plugin_preset_file::an_open_name_menu_has_the_keys_and_wants_a_name' (78896) panicked at crates/ui-egui/tests/it/plugin_preset_file.rs:480:7\nthread 'plugin_preset_file::an_open_name_menu_has_the_keys_and_wants_a_name' (78896) panicked at crates/ui-egui/tests/it/plugin_preset_file.rs:480:7:\nNo nodes found matching the query:\nBy {\n    label: \"Save current\",\n}\n\nOn node:\nNode {\n    id: FullNodeId(\n        TreeIndex(\n            0,\n        ),\n        #13826925289788388,\n    ),\n    role: Window,\n    focused: false,\n    hidden: false,\n    disabled: false,\n    children: [\n        Node {\n            id: FullNodeId(\n                TreeIndex(\n                    0,\n                ),\n                #18356943641707106210,\n            ),\n            role: GenericContainer,\n            focused: false,\n            hidden: false,\n            disabled: false,\n            children: [\n           "
+ }
+}
