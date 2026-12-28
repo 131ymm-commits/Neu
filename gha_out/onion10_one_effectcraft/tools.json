@@ -1,0 +1,1020 @@
+[
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "List commands"
+},
+"description": "List engine commands: id, label, menu path, shortcut, `params` doc (e.g. `{name?, width?, height?, frameRate?, duration? (s)}`) and whether it can run now (`why` if not). Every menu item, shortcut and panel gesture maps to one of these ids; run them with execute_command. Narrow with `filter` (e.g. `layer.new`, `keys`, `effect`); `compact: true` lists only ids and labels.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"compact": {
+"description": "Return only each command's `id` and `label` (overrides `schemas`).",
+"type": "boolean"
+},
+"enabled_only": {
+"description": "Only commands that can run right now.",
+"type": "boolean"
+},
+"filter": {
+"description": "Only commands whose id or label contains this text (case-insensitive).",
+"type": "string"
+},
+"schemas": {
+"description": "Also return each command's parameter JSON Schema (`schema`).",
+"type": "boolean"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "list_commands",
+"title": "List commands"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Describe command"
+},
+"description": "One command in full: id, label, menu path, shortcut, the `params` doc, a JSON Schema of its parameters (`schema`: properties, required, additionalProperties) and whether it can run now (`why` if not). Use before execute_command when unsure of the parameters; execute_command rejects unknown keys.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"command": {
+"description": "Command id, e.g. `layer.newText`.",
+"type": "string"
+},
+"id": {
+"description": "Alias of `command`.",
+"type": "string"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "describe_command",
+"title": "Describe command"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Execute command"
+},
+"description": "Run any engine command by id with JSON params; edits are undoable. Examples: comp.new {\"name\":\"Main\",\"width\":1920,\"height\":1080,\"frameRate\":30,\"duration\":5}; layer.newText {\"text\":\"Hello\",\"size\":120,\"fill\":\"#ffffff\"} (returns {\"layer\":id}); layer.newSolid {\"color\":\"#3366ff\"}; layer.newShape; effect.apply {\"layer\":3,\"effect\":\"Gaussian Blur\"}; time.set {\"time\":2.5}; layer.select {\"layers\":[3]}. Layers are referenced by id, \"#n\" or name; times are seconds.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"command": {
+"description": "Command id, e.g. `comp.new`, `layer.newText`, `effect.apply` (see list_commands).",
+"type": "string"
+},
+"id": {
+"description": "Alias of `command`.",
+"type": "string"
+},
+"params": {
+"additionalProperties": true,
+"description": "Command parameters as documented by list_commands.",
+"type": "object"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "execute_command",
+"title": "Execute command"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Run script"
+},
+"description": "Run JavaScript with an After Effects-style scripting object model (app, app.project, items.addComp, comp.layers.addSolid/addText/addShape/addNull/addCamera/addLight, layer.property(\"ADBE Transform Group\").property(\"ADBE Position\").setValueAtTime(t, v), Effects.addProperty(\"ADBE Gaussian Blur 2\"), expressions, markers, renderQueue…). Every edit is an undoable engine command; app.beginUndoGroup/endUndoGroup make one undo step. Returns {ok, result (last expression value), output (writeLn/$.writeln/alert text), error: {message, line, column} | null}. File access is limited to the project folder unless the user allows scripts to write files.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"code": {
+"description": "JavaScript source, e.g. `var c = app.project.items.addComp(\"Main\", 1920, 1080, 1, 5, 30); c.layers.addText(\"Hi\"); c.numLayers`.",
+"type": "string"
+},
+"name": {
+"description": "Script name used in error messages (default `script`).",
+"type": "string"
+}
+},
+"required": [
+"code"
+],
+"type": "object"
+},
+"name": "run_script",
+"title": "Run script"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Get project"
+},
+"description": "Project overview: file path, dirty flag, bit depth, every item (id, name, type Composition/Footage/Solid/Folder, size, duration, layer count), the active comp id, current time (s), selected layers and the undo stack.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "get_project",
+"title": "Get project"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Get comp"
+},
+"description": "A composition: id, name, size, frame rate, duration, work area, background and its layers top to bottom (id, index, name, type, in/out/start seconds, blend mode, parent, track matte, switches). Layer ids feed get_layer, get_property/set_property and commands.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"comp": {
+"description": "Composition item id or name; omit for the active comp.",
+"type": [
+"integer",
+"string"
+]
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "get_comp",
+"title": "Get comp"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Get layer"
+},
+"description": "A layer's property tree (transform, masks, effects, text, shape contents, ...): leaf properties have a `path` usable with get_property/set_property/add_keyframe, plus uid, match id, name, type, value at `time`, keyframes and expression; popup (enum) properties add `options` ([{value, label}]). Groups contain children; inspect them here, then select a leaf path. `flat: true` returns just a list of {path, type, value, keys, expression, options} (compact).",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"comp": {
+"description": "Composition item id or name; omit for the active comp.",
+"type": [
+"integer",
+"string"
+]
+},
+"depth": {
+"description": "Group depth to expand (default all).",
+"type": "integer"
+},
+"flat": {
+"description": "Return a flat list of properties instead of the tree.",
+"type": "boolean"
+},
+"layer": {
+"description": "Layer id (from get_comp), \"@id\", \"#n\" or layer name. A bare number is an id, else the 1-based place it spells; \"@id\" is that id and nothing else and is refused when no layer has it (use it for an id kept across calls); \"#n\" is a 1-based place from the top.",
+"type": [
+"integer",
+"string"
+]
+},
+"time": {
+"description": "Comp time in seconds for values (default: current time).",
+"type": "number"
+}
+},
+"required": [
+"layer"
+],
+"type": "object"
+},
+"name": "get_layer",
+"title": "Get layer"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Get property"
+},
+"description": "Read one property: type, value at `time` (comp seconds; default the current time), whether it is animated, its keyframes (time, value, in/out interpolation) and expression. Popup (enum) properties add `options`: [{value, label}], the values set_property takes.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"comp": {
+"description": "Composition item id or name; omit for the active comp.",
+"type": [
+"integer",
+"string"
+]
+},
+"layer": {
+"description": "Layer id (from get_comp), \"@id\", \"#n\" or layer name. A bare number is an id, else the 1-based place it spells; \"@id\" is that id and nothing else and is refused when no layer has it (use it for an id kept across calls); \"#n\" is a 1-based place from the top.",
+"type": [
+"integer",
+"string"
+]
+},
+"path": {
+"description": "Property path from get_layer: match ids joined by `/`, `#n` for the nth child, or `@uid`. E.g. `transform/position`, `transform/opacity`, `transform/scale`, `transform/rotation`, `effects/#1/blurriness`, `masks/#1/feather`, `@57`.",
+"type": "string"
+},
+"time": {
+"description": "Comp time in seconds.",
+"type": "number"
+}
+},
+"required": [
+"layer",
+"path"
+],
+"type": "object"
+},
+"name": "get_property",
+"title": "Get property"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Set property"
+},
+"description": "Set a property. Without `time`: sets the static value (or a key at the current time if already animated). With `time`: adds/replaces a keyframe there, turning the stopwatch on. `expression` sets an After Effects-style JS expression (\"\" removes it). Returns the property as get_property does. Examples: {\"layer\":3,\"path\":\"transform/opacity\",\"value\":50}; {\"layer\":\"Title\",\"path\":\"transform/position\",\"value\":[200,540],\"time\":0}; {\"layer\":3,\"path\":\"transform/rotation\",\"expression\":\"time*90\"}.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"comp": {
+"description": "Composition item id or name; omit for the active comp.",
+"type": [
+"integer",
+"string"
+]
+},
+"expression": {
+"description": "Expression text; empty string removes the expression.",
+"type": "string"
+},
+"layer": {
+"description": "Layer id (from get_comp), \"@id\", \"#n\" or layer name. A bare number is an id, else the 1-based place it spells; \"@id\" is that id and nothing else and is refused when no layer has it (use it for an id kept across calls); \"#n\" is a 1-based place from the top.",
+"type": [
+"integer",
+"string"
+]
+},
+"path": {
+"description": "Property path from get_layer: match ids joined by `/`, `#n` for the nth child, or `@uid`. E.g. `transform/position`, `transform/opacity`, `transform/scale`, `transform/rotation`, `effects/#1/blurriness`, `masks/#1/feather`, `@57`.",
+"type": "string"
+},
+"time": {
+"description": "Keyframe time in seconds (layer time; equals comp time unless the layer is offset/stretched).",
+"type": "number"
+},
+"timeBase": {
+"description": "What `time` counts: layer time (the default) or comp time, as the Timeline shows it.",
+"enum": [
+"layer",
+"comp"
+],
+"type": "string"
+},
+"value": {
+"description": "Number for 1-D properties (50), array for vectors ([960,540]), \"#rrggbb\" or [r,g,b,a] (0-1) for colours, bool for checkboxes, string for text/menus."
+}
+},
+"required": [
+"layer",
+"path"
+],
+"type": "object"
+},
+"name": "set_property",
+"title": "Set property"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Add keyframe"
+},
+"description": "Add keyframes to a property (turns the stopwatch on): one with `time` (+ optional `value`, default the current value) or many with `keys: [{time, value}]`, then optionally set their `interpolation`: linear, bezier, hold, easyEase, easyEaseIn, easyEaseOut. Example: {\"layer\":1,\"path\":\"transform/position\",\"keys\":[{\"time\":0,\"value\":[0,540]},{\"time\":2,\"value\":[1920,540]}],\"interpolation\":\"easyEase\"}.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"comp": {
+"description": "Composition item id or name; omit for the active comp.",
+"type": [
+"integer",
+"string"
+]
+},
+"interpolation": {
+"enum": [
+"linear",
+"bezier",
+"hold",
+"easyEase",
+"easyEaseIn",
+"easyEaseOut"
+],
+"type": "string"
+},
+"keys": {
+"description": "Several keys at once.",
+"items": {
+"properties": {
+"time": {
+"type": "number"
+},
+"value": {
+"description": "Number for 1-D properties (50), array for vectors ([960,540]), \"#rrggbb\" or [r,g,b,a] (0-1) for colours, bool for checkboxes, string for text/menus."
+}
+},
+"required": [
+"time"
+],
+"type": "object"
+},
+"type": "array"
+},
+"layer": {
+"description": "Layer id (from get_comp), \"@id\", \"#n\" or layer name. A bare number is an id, else the 1-based place it spells; \"@id\" is that id and nothing else and is refused when no layer has it (use it for an id kept across calls); \"#n\" is a 1-based place from the top.",
+"type": [
+"integer",
+"string"
+]
+},
+"path": {
+"description": "Property path from get_layer: match ids joined by `/`, `#n` for the nth child, or `@uid`. E.g. `transform/position`, `transform/opacity`, `transform/scale`, `transform/rotation`, `effects/#1/blurriness`, `masks/#1/feather`, `@57`.",
+"type": "string"
+},
+"time": {
+"description": "Key time in seconds (layer time).",
+"type": "number"
+},
+"timeBase": {
+"description": "What `time` counts: layer time (the default) or comp time, as the Timeline shows it.",
+"enum": [
+"layer",
+"comp"
+],
+"type": "string"
+},
+"value": {
+"description": "Number for 1-D properties (50), array for vectors ([960,540]), \"#rrggbb\" or [r,g,b,a] (0-1) for colours, bool for checkboxes, string for text/menus."
+}
+},
+"required": [
+"layer",
+"path"
+],
+"type": "object"
+},
+"name": "add_keyframe",
+"title": "Add keyframe"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Add effect"
+},
+"description": "Apply an effect to a layer and optionally set its parameters in one undoable call. `effect` is an id (`ec.blur.gaussian`) or After Effects name (`Gaussian Blur`; see list_effects); `values` maps parameter ids to values, e.g. {\"blurriness\": 12}. One undo step; if a value fails, nothing is applied. Returns the instance `path` (`effects/#n`, for set_property / add_keyframe) and its parameters with their paths and current values.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"comp": {
+"description": "Composition item id or name; omit for the active comp.",
+"type": [
+"integer",
+"string"
+]
+},
+"effect": {
+"description": "Effect id or name, e.g. `Gaussian Blur`, `Glow`, `Curves`, `ec.color.levels`.",
+"type": "string"
+},
+"layer": {
+"description": "Layer id (from get_comp), \"@id\", \"#n\" or layer name. A bare number is an id, else the 1-based place it spells; \"@id\" is that id and nothing else and is refused when no layer has it (use it for an id kept across calls); \"#n\" is a 1-based place from the top.",
+"type": [
+"integer",
+"string"
+]
+},
+"values": {
+"additionalProperties": true,
+"description": "Parameter id -> value (ids are in the returned `params` paths), e.g. {\"blurriness\": 12}.",
+"type": "object"
+}
+},
+"required": [
+"layer",
+"effect"
+],
+"type": "object"
+},
+"name": "add_effect",
+"title": "Add effect"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "List effects"
+},
+"description": "The effect registry: id, After Effects name, category, GPU and 32-bpc support. Narrow with `filter` (id, name or category text); `compact: true` lists only ids, names and categories. Apply with add_effect.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"compact": {
+"description": "Return only each effect's `id`, `name` and `category`.",
+"type": "boolean"
+},
+"filter": {
+"description": "Only effects whose id, name or category contains this text.",
+"type": "string"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "list_effects",
+"title": "List effects"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "List fonts"
+},
+"description": "The font families text layers can use, bundled and installed on this machine: family, styles, origin (bundled / system / user), whether it is a variable font and the name in the font's own language. Narrow with `query` and `variable`; `rescan` picks up fonts installed since launch. Set one with execute_command `layer.setText {\"layer\", \"font\", \"style\"}`.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"query": {
+"description": "Only families whose name (English or own-language) contains this text.",
+"type": "string"
+},
+"rescan": {
+"description": "Look for fonts installed since launch first.",
+"type": "boolean"
+},
+"variable": {
+"description": "Only variable fonts (families with variation axes).",
+"type": "boolean"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "list_fonts",
+"title": "List fonts"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Get state"
+},
+"description": "Where things stand: the editor state (active comp, current time, selected layers/keys/items, open comps, tool, work area) plus what this build can do (`app`: version, command and effect counts, GPU effects, import/export formats, After Effects parity summary). Cheap; call it to re-orient after a series of edits.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "get_state",
+"title": "Get state"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Render frame"
+},
+"description": "Render a composition frame (default: the active comp at the current time) and return it as a PNG image, longest side `max_side` (default 960, 0 = full size). With `times` (up to 64 comp times) it renders each and returns ONE contact-sheet PNG tiling them in that order: `columns` (default near-square), `max_side` per cell (default 320), `labels` (default true) draws each cell's time; the metadata gives comp, times, columns, rows, cellWidth, cellHeight, width and height. `path` also writes the PNG (or sheet) to disk; `inline: false` returns only the metadata. Use it to check your work, and `times` to check motion in one call.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"columns": {
+"description": "Contact-sheet columns (with `times`; default near-square, at most the number of times).",
+"minimum": 1,
+"type": "integer"
+},
+"comp": {
+"description": "Composition item id or name; omit for the active comp.",
+"type": [
+"integer",
+"string"
+]
+},
+"inline": {
+"description": "Include the image in the reply (default true).",
+"type": "boolean"
+},
+"labels": {
+"description": "Draw each contact-sheet cell's comp time on it (with `times`; default true).",
+"type": "boolean"
+},
+"max_side": {
+"description": "Longest side in pixels (default 960; 0 = full comp size); with `times`, of each cell (default 320).",
+"type": "integer"
+},
+"path": {
+"description": "Also write the PNG (with `times`, the contact sheet) here.",
+"type": "string"
+},
+"time": {
+"description": "Comp time in seconds (default: current time).",
+"type": "number"
+},
+"times": {
+"description": "Comp times in seconds: render each and return ONE contact-sheet PNG that tiles them row by row in this order. Not with `time`.",
+"items": {
+"type": "number"
+},
+"maxItems": 64,
+"minItems": 1,
+"type": "array"
+},
+"transparent": {
+"description": "Keep the frame's alpha (RGBA PNG, as an RGB + Alpha render writes it) instead of compositing over the comp's background colour.",
+"type": "boolean"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "render_frame",
+"title": "Render frame"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Open project"
+},
+"description": "Open a project: `path` to an .ecproj file, `demo: true` for the built-in demo project, or `new: true` for an empty project. Returns the project overview.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"demo": {
+"type": "boolean"
+},
+"new": {
+"type": "boolean"
+},
+"path": {
+"description": "Path of an .ecproj file.",
+"type": "string"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "open_project",
+"title": "Open project"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Save project"
+},
+"description": "Save the project to its current file, or to `path` (Save As, .ecproj).",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"path": {
+"description": "Destination .ecproj path (Save As).",
+"type": "string"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "save_project",
+"title": "Save project"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Undo"
+},
+"description": "Undo the last `steps` edits (default 1) in one engine command. Returns {steps (how many were undone: fewer than asked when the history ran out), undoStack}. With `expect` (a state id from `history`) the call is refused, changing nothing, when that state is not the current one, so an edit another controller made meanwhile is not taken back; it is checked once, before the first step, and no edit can come between the steps.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"expect": {
+"description": "State id (from history) the call expects to leave; refused, changing nothing, when it is not the current state.",
+"type": "string"
+},
+"steps": {
+"minimum": 1,
+"type": "integer"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "undo",
+"title": "Undo"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Redo"
+},
+"description": "Redo `steps` undone edits (default 1) in one engine command. Returns {steps (how many were redone: fewer than asked when the history ran out), undoStack}. With `expect` (a state id from `history`) the call is refused, changing nothing, when that state is not the current one; it is checked once, before the first step, and no edit can come between the steps.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"expect": {
+"description": "State id (from history) the call expects to leave; refused, changing nothing, when it is not the current state.",
+"type": "string"
+},
+"steps": {
+"minimum": 1,
+"type": "integer"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "redo",
+"title": "Redo"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "History"
+},
+"description": "The branching undo history (History panel): without arguments lists every state {index, id, label, parent, depth (0 = working line, >0 = branch), current, future}; undoing and then editing keeps the undone states as a branch. With `goto` (an index or id from the listing) jumps to that state, on any branch, without losing the others. A state's id is never given to another state of the session. With `expect` (the id of the state you think is current) the jump is made only while that state is the current one.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"expect": {
+"description": "State id (from history) the call expects to leave; refused, changing nothing, when it is not the current state.",
+"type": "string"
+},
+"goto": {
+"description": "State index or id to jump to (edit.history.goto).",
+"type": [
+"integer",
+"string"
+]
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "history",
+"title": "History"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Script ui"
+},
+"description": "Drive ScriptUI windows that scripts opened (dialogs, palettes, dockable panels). action `list` (default): open windows; `get`: a window's control tree (type, name, text, value, checked, items, selection, bounds); `click`: press a button / toggle a checkbox / pick a radio button; `set`: type text, move a slider, pick a list item (index or text); `close`: close a window (`result` for a dialog's show(), default 2 = Cancel). Controls by id, \"#id\", properties.name or text. A dialog's script resumes when the dialog closes.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"action": {
+"enum": [
+"list",
+"get",
+"click",
+"set",
+"close"
+],
+"type": "string"
+},
+"result": {
+"description": "For `close`: what the dialog's show() returns.",
+"type": "integer"
+},
+"value": {
+"description": "For `set`: text, number, bool, item index or item text."
+},
+"widget": {
+"description": "Control id, \"#id\", properties.name or text.",
+"type": [
+"integer",
+"string"
+]
+},
+"window": {
+"description": "Window id or title (optional when one is open).",
+"type": [
+"integer",
+"string"
+]
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "script_ui",
+"title": "Script ui"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Batch"
+},
+"description": "Run several engine commands in one call as ONE undo step (engine.batch). Later steps can use earlier results: a string param \"$N\" or \"$N.key\" is step N's result (1-based), e.g. create a layer, then key and style it: {\"steps\":[{\"command\":\"layer.newText\",\"params\":{\"text\":\"Hi\",\"name\":\"Title\"}},{\"command\":\"prop.addKey\",\"params\":{\"layer\":\"$1.layer\",\"path\":\"transform/opacity\",\"time\":0,\"value\":0}},{\"command\":\"effect.apply\",\"params\":{\"layer\":\"$1.layer\",\"effect\":\"Glow\"}}]}. Returns {steps, results}. If a step fails the whole batch is rolled back (unless atomic: false) and the error names the step.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"atomic": {
+"description": "Roll everything back when a step fails (default true).",
+"type": "boolean"
+},
+"label": {
+"description": "Undo step name (default Batch).",
+"type": "string"
+},
+"steps": {
+"items": {
+"properties": {
+"command": {
+"type": "string"
+},
+"params": {
+"additionalProperties": true,
+"type": "object"
+}
+},
+"required": [
+"command"
+],
+"type": "object"
+},
+"type": "array"
+}
+},
+"required": [
+"steps"
+],
+"type": "object"
+},
+"name": "batch",
+"title": "Batch"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Command list"
+},
+"description": "List engine commands: id, label, menu path, shortcut, `params` doc (e.g. `{name?, width?, height?, frameRate?, duration? (s)}`) and whether it can run now (`why` if not). Every menu item, shortcut and panel gesture maps to one of these ids; run them with execute_command. Narrow with `filter` (e.g. `layer.new`, `keys`, `effect`); `compact: true` lists only ids and labels.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"compact": {
+"description": "Return only each command's `id` and `label` (overrides `schemas`).",
+"type": "boolean"
+},
+"enabled_only": {
+"description": "Only commands that can run right now.",
+"type": "boolean"
+},
+"filter": {
+"description": "Only commands whose id or label contains this text (case-insensitive).",
+"type": "string"
+},
+"schemas": {
+"description": "Also return each command's parameter JSON Schema (`schema`).",
+"type": "boolean"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "command_list",
+"title": "Command list"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Command run"
+},
+"description": "Run any engine command by id with JSON params; edits are undoable. Examples: comp.new {\"name\":\"Main\",\"width\":1920,\"height\":1080,\"frameRate\":30,\"duration\":5}; layer.newText {\"text\":\"Hello\",\"size\":120,\"fill\":\"#ffffff\"} (returns {\"layer\":id}); layer.newSolid {\"color\":\"#3366ff\"}; layer.newShape; effect.apply {\"layer\":3,\"effect\":\"Gaussian Blur\"}; time.set {\"time\":2.5}; layer.select {\"layers\":[3]}. Layers are referenced by id, \"#n\" or name; times are seconds.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"id": {
+"description": "Command id, e.g. `comp.new`, `layer.newText`, `effect.apply` (see list_commands).",
+"type": "string"
+},
+"params": {
+"additionalProperties": true,
+"description": "Command parameters as documented by list_commands.",
+"type": "object"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"name": "command_run",
+"title": "Command run"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Render preview"
+},
+"description": "Render a composition frame (default: the active comp at the current time) and return it as a PNG image, longest side `max_side` (default 960, 0 = full size). With `times` (up to 64 comp times) it renders each and returns ONE contact-sheet PNG tiling them in that order: `columns` (default near-square), `max_side` per cell (default 320), `labels` (default true) draws each cell's time; the metadata gives comp, times, columns, rows, cellWidth, cellHeight, width and height. Use it to check your work, and `times` to check motion in one call.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"columns": {
+"description": "Contact-sheet columns (with `times`; default near-square, at most the number of times).",
+"minimum": 1,
+"type": "integer"
+},
+"comp": {
+"description": "Composition item id or name; omit for the active comp.",
+"type": [
+"integer",
+"string"
+]
+},
+"labels": {
+"description": "Draw each contact-sheet cell's comp time on it (with `times`; default true).",
+"type": "boolean"
+},
+"max_side": {
+"description": "Longest side in pixels (default 960; 0 = full comp size); with `times`, of each cell (default 320).",
+"type": "integer"
+},
+"time": {
+"description": "Comp time in seconds (default: current time).",
+"type": "number"
+},
+"times": {
+"description": "Comp times in seconds: render each and return ONE contact-sheet PNG that tiles them row by row in this order. Not with `time`.",
+"items": {
+"type": "number"
+},
+"maxItems": 64,
+"minItems": 1,
+"type": "array"
+},
+"transparent": {
+"description": "Keep the frame's alpha (RGBA PNG, as an RGB + Alpha render writes it) instead of compositing over the comp's background colour.",
+"type": "boolean"
+}
+},
+"required": [],
+"type": "object"
+},
+"name": "render_preview",
+"title": "Render preview"
+},
+{
+"annotations": {
+"destructiveHint": true,
+"idempotentHint": false,
+"openWorldHint": false,
+"readOnlyHint": false,
+"title": "Command batch"
+},
+"description": "Run commands in order, returning each result or error. Stop at the first error by default; stop_on_error: false continues. Each edit has its own undo step; use batch for an atomic undo group.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {
+"steps": {
+"items": {
+"additionalProperties": false,
+"properties": {
+"id": {
+"type": "string"
+},
+"params": {
+"type": "object"
+}
+},
+"required": [
+"id"
+],
+"type": "object"
+},
+"type": "array"
+},
+"stop_on_error": {
+"type": "boolean"
+}
+},
+"required": [
+"steps"
+],
+"type": "object"
+},
+"name": "command_batch",
+"title": "Command batch"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Doc inspect"
+},
+"description": "Inspect the project overview and active composition (null when no composition is active).",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "doc_inspect",
+"title": "Doc inspect"
+},
+{
+"annotations": {
+"destructiveHint": false,
+"idempotentHint": true,
+"openWorldHint": false,
+"readOnlyHint": true,
+"title": "Agent folders"
+},
+"description": "Where this app opens and saves files for agents. Put files the app should open in read_folder (or a folder below it) and find what it saves in write_folder. Both are usually the app's agent folder in Documents/ArtCraft/Agents; the person may have set others. null means the app has no such folder now.",
+"inputSchema": {
+"additionalProperties": false,
+"properties": {},
+"required": [],
+"type": "object"
+},
+"name": "agent_folders",
+"title": "Agent folders"
+}
+]

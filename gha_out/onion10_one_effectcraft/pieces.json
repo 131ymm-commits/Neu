@@ -1,0 +1,2334 @@
+{
+"accesskit 0.25.1": [],
+"accesskit_atspi_common 0.21.0": [],
+"accesskit_consumer 0.39.1": [],
+"accesskit_unix 0.24.0": [
+"async-io"
+],
+"accesskit_winit 0.34.1": [
+"accesskit_unix",
+"async-io",
+"default",
+"rwh_06"
+],
+"adler2 2.0.1": [],
+"ahash 0.8.12": [
+"default",
+"getrandom",
+"no-rng",
+"runtime-rng",
+"serde",
+"std"
+],
+"aho-corasick 1.1.5": [
+"perf-literal",
+"std"
+],
+"aligned-vec 0.6.4": [
+"default",
+"std"
+],
+"alloc-no-stdlib 3.0.0": [],
+"alloc-stdlib 0.3.0": [],
+"allocator-api2 0.2.21": [
+"alloc"
+],
+"ambient-authority 0.0.2": [],
+"arboard 3.7.0": [
+"core-graphics",
+"image",
+"image-data",
+"windows-sys"
+],
+"arrayref 0.3.9": [],
+"arrayvec 0.7.8": [
+"default",
+"serde",
+"std"
+],
+"as-raw-xcb-connection 1.0.1": [
+"alloc",
+"default"
+],
+"ash 0.38.0+1.3.281": [
+"debug",
+"default",
+"libloading",
+"loaded",
+"std"
+],
+"async-broadcast 0.7.2": [],
+"async-channel 2.5.0": [
+"default",
+"std"
+],
+"async-executor 1.14.0": [],
+"async-io 2.6.0": [],
+"async-lock 3.4.2": [
+"default",
+"std"
+],
+"async-process 2.5.0": [],
+"async-recursion 1.2.0": [],
+"async-signal 0.2.14": [],
+"async-task 4.7.1": [
+"default",
+"std"
+],
+"async-trait 0.1.92": [],
+"atomic-waker 1.1.2": [],
+"atspi 0.29.0": [
+"proxies"
+],
+"atspi-common 0.13.0": [
+"default",
+"wrappers",
+"zbus"
+],
+"atspi-proxies 0.13.0": [
+"default",
+"wrappers"
+],
+"autocfg 1.5.1": [],
+"base64 0.13.1": [
+"default",
+"std"
+],
+"base64 0.22.1": [
+"alloc",
+"default",
+"std"
+],
+"base64 0.23.1": [
+"alloc",
+"default",
+"simd-unsafe",
+"std"
+],
+"base64ct 1.8.3": [
+"alloc"
+],
+"bit-set 0.10.0": [],
+"bit-set 0.8.0": [
+"std"
+],
+"bit-vec 0.8.0": [
+"std"
+],
+"bit-vec 0.9.1": [],
+"bit_field 0.10.4": [],
+"bitflags 1.3.2": [
+"default"
+],
+"bitflags 2.13.2": [
+"std"
+],
+"blake3 1.8.7": [
+"pure"
+],
+"block-buffer 0.10.4": [],
+"block-buffer 0.12.2": [],
+"blocking 1.7.0": [],
+"boa_ast 0.22.0": [],
+"boa_engine 0.22.0": [],
+"boa_gc 0.22.0": [
+"arrayvec",
+"boa_string",
+"thin-vec"
+],
+"boa_interner 0.22.0": [],
+"boa_macros 0.22.0": [],
+"boa_parser 0.22.0": [],
+"boa_string 0.22.0": [],
+"brotli 9.1.1": [
+"alloc-stdlib",
+"std"
+],
+"brotli-decompressor 6.4.0": [
+"alloc-stdlib",
+"std"
+],
+"bumpalo 3.20.3": [
+"default"
+],
+"bytemuck 1.25.2": [
+"aarch64_simd",
+"bytemuck_derive",
+"derive",
+"extern_crate_alloc",
+"min_const_generics",
+"wasm_simd"
+],
+"bytemuck_derive 1.12.1": [],
+"byteorder 1.5.0": [
+"default",
+"std"
+],
+"byteorder-lite 0.1.0": [
+"default",
+"std"
+],
+"bytes 1.12.1": [
+"default",
+"std"
+],
+"calendrical_calculations 0.2.4": [],
+"calloop 0.13.0": [],
+"calloop 0.14.4": [],
+"calloop-wayland-source 0.3.0": [],
+"calloop-wayland-source 0.4.1": [],
+"candle-core 0.11.1": [
+"default"
+],
+"candle-nn 0.11.1": [
+"default"
+],
+"cap-primitives 4.0.3": [],
+"cap-std 4.0.3": [
+"default"
+],
+"castaway 0.2.4": [
+"alloc"
+],
+"cc 1.6.0": [],
+"cfg-if 1.0.5": [],
+"cfg_aliases 0.2.2": [],
+"chacha20 0.10.2": [
+"rng"
+],
+"chrono 0.4.45": [
+"alloc",
+"std"
+],
+"cobs 0.3.0": [],
+"codespan-reporting 0.13.1": [],
+"color 0.3.3": [
+"bytemuck",
+"std"
+],
+"color_quant 1.1.0": [],
+"compact_str 0.9.1": [
+"default",
+"serde",
+"std"
+],
+"concurrent-queue 2.5.0": [
+"default",
+"std"
+],
+"const-oid 0.10.3": [],
+"constant_time_eq 0.4.2": [],
+"constant_time_eq 0.6.2": [
+"default",
+"std"
+],
+"core_detect 1.0.0": [
+"default"
+],
+"core_maths 0.1.1": [],
+"cow-utils 0.1.3": [
+"default"
+],
+"cpu-time 1.0.0": [],
+"cpufeatures 0.2.17": [],
+"cpufeatures 0.3.1": [],
+"craft-aaf 0.1.0": [],
+"craft-aep 0.1.0": [],
+"craft-ai-agents 0.1.0": [],
+"craft-atomic 0.1.0": [],
+"craft-audio 0.1.0": [
+"aac-decode",
+"aac-encode",
+"ac3-decode",
+"alac-decode",
+"decode-native",
+"flac-decode",
+"flac-encode",
+"mp3-decode",
+"mp3-encode",
+"mpa-decode",
+"opus-decode",
+"opus-encode",
+"pcm-encode",
+"rayon",
+"symphonia",
+"vorbis-decode"
+],
+"craft-automation 0.1.0": [
+"agents",
+"default",
+"ui"
+],
+"craft-behavior 0.1.0": [],
+"craft-cfb 0.1.0": [],
+"craft-cloud-ui 0.1.0": [
+"default"
+],
+"craft-cms 0.1.0": [],
+"craft-codepage 0.1.0": [],
+"craft-color 0.1.0": [],
+"craft-color-transform 0.1.0": [],
+"craft-control 0.1.0": [
+"agents",
+"default"
+],
+"craft-control-protocol 0.1.0": [],
+"craft-dds 0.1.0": [
+"default",
+"parallel"
+],
+"craft-doc 0.1.0": [
+"default",
+"pcraft-pixels"
+],
+"craft-docpath 0.1.0": [],
+"craft-dpx 0.1.0": [],
+"craft-ecproj-format 0.1.0": [],
+"craft-eps 0.1.0": [
+"default"
+],
+"craft-exr 0.1.0": [
+"decode",
+"zlib-inflate"
+],
+"craft-flags 0.1.0": [],
+"craft-font-catalog 0.1.0": [],
+"craft-font-cmap 0.1.0": [],
+"craft-font-instructions 0.1.0": [],
+"craft-fonts-build 0.1.0": [],
+"craft-frame 0.1.0": [],
+"craft-geom 0.1.0": [],
+"craft-gif 0.1.0": [
+"frames"
+],
+"craft-hdr 0.1.0": [],
+"craft-host 0.1.0": [
+"ui"
+],
+"craft-i18n 0.1.0": [
+"collate"
+],
+"craft-image-codecs 0.1.0": [
+"avif-decode",
+"cms"
+],
+"craft-jpeg 0.1.0": [
+"default"
+],
+"craft-jsonrpc 0.1.0": [],
+"craft-keymap 0.1.0": [
+"egui"
+],
+"craft-lottie 0.1.0": [],
+"craft-media 0.1.0": [
+"avi",
+"bitstream",
+"isobmff",
+"matroska",
+"mpegts",
+"mxf",
+"ogg",
+"serde"
+],
+"craft-media-source 0.1.0": [
+"y4m"
+],
+"craft-mesh 0.1.0": [
+"fbx",
+"gltf",
+"obj",
+"stl"
+],
+"craft-metadata 0.1.0": [],
+"craft-mime 0.1.0": [],
+"craft-pathops 0.1.0": [],
+"craft-pcraft-format 0.1.0": [],
+"craft-pdf 0.1.0": [
+"fonts",
+"read"
+],
+"craft-platform 0.1.0": [
+"appearance",
+"clipboard",
+"default",
+"diagnostics",
+"watch-events"
+],
+"craft-preview-policy 0.1.0": [],
+"craft-prproj 0.1.0": [],
+"craft-ps 0.1.0": [
+"read"
+],
+"craft-psd 0.1.0": [
+"default"
+],
+"craft-quit 0.1.0": [],
+"craft-raw 0.1.0": [
+"dng",
+"line-dng",
+"line-dng-threads"
+],
+"craft-settings 0.1.0": [],
+"craft-skrifa 0.47.0": [
+"std"
+],
+"craft-sniff 0.1.0": [],
+"craft-svg 0.1.0": [
+"default",
+"draw",
+"paths",
+"tree-core"
+],
+"craft-texture 0.1.0": [
+"default"
+],
+"craft-tga 0.1.0": [],
+"craft-theme 0.1.0": [],
+"craft-theme-store 0.1.0": [
+"default"
+],
+"craft-tiff 0.1.0": [
+"plain-rgba16"
+],
+"craft-time 0.1.0": [],
+"craft-timeline 0.1.0": [
+"default",
+"otio",
+"xml"
+],
+"craft-tracked 0.1.0": [],
+"craft-ui 0.1.0": [
+"default"
+],
+"craft-ui-canvas 0.1.0": [
+"default"
+],
+"craft-ui-contract 0.1.0": [
+"default"
+],
+"craft-ui-macros 0.1.0": [],
+"craft-ui-panels 0.1.0": [
+"default"
+],
+"craft-ui-patterns 0.1.0": [
+"default"
+],
+"craft-ui-shell 0.1.0": [
+"default"
+],
+"craft-ui-widgets 0.1.0": [
+"default"
+],
+"craft-update 0.1.0": [
+"default",
+"ui"
+],
+"craft-vectorcraft-format 0.1.0": [],
+"craft-video 0.1.0": [
+"apv",
+"apv-decode",
+"apv-encode",
+"av1",
+"av1-decode",
+"av1-encode",
+"dnx",
+"ffv1",
+"h264-decode",
+"h264-encode",
+"hevc-decode",
+"hevc-encode",
+"mpeg2",
+"mpeg2-decode",
+"mpeg2-encode",
+"prores",
+"threads",
+"vp8-decode",
+"vp9-decode",
+"vp9-encode"
+],
+"craft-webp 0.1.0": [
+"frames"
+],
+"craft-window 0.1.0": [
+"ui"
+],
+"craft-xml 0.1.0": [],
+"craft-y4m 0.1.0": [],
+"craft-zip 0.1.0": [],
+"crc32fast 1.5.2": [
+"default",
+"std"
+],
+"crossbeam-deque 0.8.8": [
+"default",
+"std"
+],
+"crossbeam-epoch 0.9.21": [
+"alloc",
+"std"
+],
+"crossbeam-utils 0.8.23": [
+"default",
+"std"
+],
+"crypto-common 0.1.7": [
+"std"
+],
+"crypto-common 0.2.2": [],
+"cursor-icon 1.2.0": [
+"alloc",
+"default",
+"std"
+],
+"curve25519-dalek 5.1.0": [
+"alloc",
+"digest",
+"precomputed-tables"
+],
+"curve25519-dalek-derive 0.1.1": [],
+"daachorse 3.0.3": [
+"alloc",
+"default"
+],
+"darling 0.20.11": [
+"default",
+"suggestions"
+],
+"darling_core 0.20.11": [
+"strsim",
+"suggestions"
+],
+"darling_macro 0.20.11": [],
+"dary_heap 0.3.9": [
+"serde"
+],
+"dashmap 6.2.1": [],
+"data-url 0.3.2": [
+"alloc",
+"default",
+"std"
+],
+"der 0.8.3": [
+"alloc",
+"oid",
+"pem",
+"zeroize"
+],
+"deranged 0.5.9": [
+"default"
+],
+"derive_builder 0.20.2": [
+"default",
+"std"
+],
+"derive_builder_core 0.20.2": [
+"lib_has_std"
+],
+"derive_builder_macro 0.20.2": [
+"lib_has_std"
+],
+"digest 0.10.7": [
+"alloc",
+"block-buffer",
+"core-api",
+"default",
+"mac",
+"std",
+"subtle"
+],
+"digest 0.11.3": [
+"block-api",
+"default"
+],
+"dirs 7.0.0": [],
+"dirs-sys 0.5.0": [],
+"displaydoc 0.2.7": [],
+"dlib 0.5.3": [],
+"document-features 0.2.12": [
+"default"
+],
+"downcast-rs 1.2.1": [
+"default",
+"std"
+],
+"dpi 0.1.2": [
+"default",
+"std"
+],
+"dyn-stack 0.13.2": [
+"alloc",
+"std"
+],
+"dyn-stack-macros 0.1.3": [],
+"dynify 0.1.2": [
+"alloc",
+"default",
+"macros"
+],
+"dynify-macros 0.1.2": [],
+"ecolor 0.37.0": [
+"bytemuck"
+],
+"ed25519 3.0.0": [
+"alloc",
+"pem",
+"pkcs8"
+],
+"ed25519-dalek 3.0.0": [
+"alloc",
+"fast",
+"pem",
+"pkcs8",
+"signature"
+],
+"effectcraft-aep 0.27.1": [],
+"effectcraft-automation 0.27.1": [],
+"effectcraft-cli 0.27.1": [],
+"effectcraft-color 0.27.1": [],
+"effectcraft-effects 0.27.1": [],
+"effectcraft-engine 0.27.1": [],
+"effectcraft-export 0.27.1": [],
+"effectcraft-expr 0.27.1": [],
+"effectcraft-geom 0.27.1": [],
+"effectcraft-gpu 0.27.1": [],
+"effectcraft-helper-host 0.27.1": [],
+"effectcraft-host 0.27.1": [],
+"effectcraft-interchange 0.27.1": [],
+"effectcraft-keyframe 0.27.1": [],
+"effectcraft-lottie 0.27.1": [],
+"effectcraft-media 0.27.1": [],
+"effectcraft-model 0.27.1": [],
+"effectcraft-path 0.27.1": [],
+"effectcraft-pdf 0.27.1": [],
+"effectcraft-plugin 0.27.1": [
+"wasm"
+],
+"effectcraft-project 0.27.1": [],
+"effectcraft-psd 0.27.1": [],
+"effectcraft-raster 0.27.1": [],
+"effectcraft-render 0.27.1": [],
+"effectcraft-sam2 0.27.1": [],
+"effectcraft-script 0.27.1": [],
+"effectcraft-segment 0.27.1": [],
+"effectcraft-svg 0.27.1": [],
+"effectcraft-text 0.27.1": [],
+"effectcraft-track 0.27.1": [],
+"effectcraft-ui-egui 0.27.1": [],
+"eframe 0.37.0": [
+"accesskit",
+"clipboard",
+"default_fonts",
+"wgpu",
+"wgpu_no_default_features"
+],
+"egui 0.37.0": [
+"bytemuck",
+"default_fonts",
+"monochrome_emoji_fonts"
+],
+"egui-wgpu 0.37.0": [
+"capture",
+"default",
+"fragile-send-sync-non-atomic-wasm",
+"macos-window-resize-jitter-fix",
+"winit"
+],
+"egui-winit 0.37.0": [
+"accesskit",
+"arboard",
+"bytemuck",
+"clipboard",
+"clipboard-image",
+"smithay-clipboard"
+],
+"egui_extras 0.37.0": [],
+"either 1.19.0": [
+"default",
+"std",
+"use_std"
+],
+"emath 0.37.0": [
+"bytemuck"
+],
+"encoding_rs 0.8.42": [
+"alloc",
+"default"
+],
+"endi 1.1.1": [
+"default",
+"std"
+],
+"enum-map 3.1.0": [
+"default",
+"derive"
+],
+"enum-map-derive 1.0.1": [],
+"enumflags2 0.7.12": [
+"serde"
+],
+"enumflags2_derive 0.7.12": [],
+"epaint 0.37.0": [
+"bytemuck",
+"default_fonts",
+"epaint_default_fonts",
+"monochrome_emoji_fonts"
+],
+"epaint_default_fonts 0.37.0": [
+"default",
+"monochrome_emoji_fonts"
+],
+"equator 0.4.2": [],
+"equator-macro 0.4.2": [],
+"equivalent 1.0.2": [],
+"errno 0.3.14": [
+"default",
+"std"
+],
+"esaxx-rs 0.1.10": [],
+"euclid 0.22.14": [],
+"event-listener 5.4.2": [
+"default",
+"parking",
+"std"
+],
+"event-listener-strategy 0.5.4": [
+"default",
+"std"
+],
+"exr 1.74.3": [
+"default",
+"rayon"
+],
+"extended 0.1.0": [],
+"fancy-regex 0.17.0": [
+"default",
+"perf",
+"std",
+"unicode",
+"variable-lookbehinds"
+],
+"fast-float2 0.2.4": [
+"default",
+"std"
+],
+"fastrand 2.5.0": [
+"alloc",
+"default",
+"std"
+],
+"fax 0.2.7": [],
+"fdeflate 0.3.7": [],
+"fearless_simd 0.4.1": [
+"std"
+],
+"filetime 0.2.29": [],
+"filmcraft-bitstream 0.21.1": [],
+"filmcraft-cfb 0.21.1": [],
+"filmcraft-codecs 0.21.1": [],
+"filmcraft-color 0.21.1": [],
+"filmcraft-dng 0.21.1": [
+"default",
+"serde",
+"threads"
+],
+"filmcraft-frame 0.21.1": [],
+"filmcraft-geom 0.21.1": [],
+"filmcraft-interchange 0.21.1": [],
+"filmcraft-isobmff 0.21.1": [],
+"filmcraft-matroska 0.21.1": [],
+"filmcraft-media 0.21.1": [],
+"filmcraft-project 0.21.1": [],
+"filmcraft-time 0.21.1": [],
+"find-msvc-tools 0.1.14": [],
+"fixed_decimal 0.7.3": [],
+"fixedbitset 0.5.9": [],
+"flate2 1.1.10": [
+"any_impl",
+"any_zlib",
+"default",
+"miniz_oxide",
+"runtime_detection",
+"rust_backend",
+"zlib-rs"
+],
+"float-cmp 0.9.0": [
+"std"
+],
+"float8 0.7.0": [
+"default",
+"num-traits",
+"rand_distr",
+"std"
+],
+"fnv 1.0.7": [
+"default",
+"std"
+],
+"foldhash 0.2.0": [],
+"font-types 0.12.7": [
+"bytemuck",
+"std"
+],
+"form_urlencoded 1.2.3": [
+"alloc",
+"std"
+],
+"fs-set-times 0.20.3": [],
+"futures-concurrency 7.7.1": [
+"alloc",
+"default",
+"std"
+],
+"futures-core 0.3.34": [
+"alloc",
+"default",
+"std"
+],
+"futures-io 0.3.34": [
+"default",
+"std"
+],
+"futures-lite 2.6.1": [
+"alloc",
+"default",
+"fastrand",
+"futures-io",
+"parking",
+"race",
+"std"
+],
+"futures-macro 0.3.34": [],
+"futures-task 0.3.34": [
+"alloc",
+"std"
+],
+"futures-util 0.3.34": [
+"alloc",
+"async-await",
+"async-await-macro",
+"default",
+"futures-macro",
+"slab",
+"std"
+],
+"gemm 0.19.0": [
+"default",
+"f16",
+"gemm-f16",
+"rayon",
+"std",
+"wasm-simd128-enable"
+],
+"gemm-c32 0.19.0": [
+"rayon",
+"std"
+],
+"gemm-c64 0.19.0": [
+"rayon",
+"std"
+],
+"gemm-common 0.19.0": [
+"f16",
+"half",
+"rayon",
+"std",
+"sysctl",
+"wasm-simd128-enable"
+],
+"gemm-f16 0.19.0": [
+"rayon",
+"std"
+],
+"gemm-f32 0.19.0": [
+"rayon",
+"std"
+],
+"gemm-f64 0.19.0": [
+"rayon",
+"std"
+],
+"generic-array 0.14.7": [
+"more_lengths"
+],
+"gethostname 1.1.0": [],
+"getrandom 0.2.17": [],
+"getrandom 0.3.4": [
+"std"
+],
+"getrandom 0.4.3": [
+"std",
+"sys_rng"
+],
+"gif 0.14.2": [
+"color_quant",
+"default",
+"raii_no_panic",
+"std"
+],
+"glow 0.17.0": [],
+"gpu-allocator 0.28.0": [
+"d3d12",
+"hashbrown",
+"vulkan"
+],
+"guillotiere 0.7.0": [],
+"half 2.7.1": [
+"alloc",
+"bytemuck",
+"default",
+"num-traits",
+"rand_distr",
+"std",
+"use-intrinsics",
+"zerocopy"
+],
+"harfrust 0.12.0": [
+"default",
+"std"
+],
+"harfrust 0.13.3": [
+"default",
+"std"
+],
+"hashbrown 0.14.5": [
+"raw"
+],
+"hashbrown 0.16.1": [
+"allocator-api2",
+"default",
+"default-hasher",
+"equivalent",
+"inline-more",
+"raw-entry",
+"serde"
+],
+"hashbrown 0.17.1": [
+"allocator-api2",
+"default",
+"default-hasher",
+"equivalent",
+"inline-more",
+"raw-entry"
+],
+"hayro-syntax 0.7.2": [
+"std"
+],
+"heck 0.5.0": [],
+"hex 0.4.3": [
+"alloc",
+"default",
+"std"
+],
+"hmac 0.12.1": [],
+"http 1.5.0": [
+"std"
+],
+"httparse 1.10.1": [],
+"hybrid-array 0.4.15": [],
+"iana-time-zone 0.1.65": [],
+"icu_calendar 2.3.0": [
+"serde"
+],
+"icu_collator 2.3.1": [
+"serde"
+],
+"icu_collections 2.3.0": [
+"alloc",
+"serde"
+],
+"icu_datetime 2.3.0": [
+"serde"
+],
+"icu_decimal 2.3.0": [
+"alloc",
+"serde"
+],
+"icu_locale_core 2.3.0": [
+"alloc",
+"serde",
+"zerovec"
+],
+"icu_locale_fallback 2.3.0": [
+"compiled_data"
+],
+"icu_locale_fallback_data 2.3.0": [],
+"icu_normalizer 2.3.0": [
+"compiled_data",
+"default",
+"serde",
+"utf16_iter",
+"utf8_iter"
+],
+"icu_normalizer_data 2.3.0": [],
+"icu_pattern 0.5.0": [
+"alloc",
+"serde",
+"zerovec"
+],
+"icu_plurals 2.3.0": [
+"serde"
+],
+"icu_properties 2.3.0": [
+"compiled_data",
+"default",
+"serde"
+],
+"icu_properties_data 2.3.0": [],
+"icu_provider 2.3.1": [
+"alloc",
+"baked",
+"deserialize_postcard_1",
+"serde",
+"sync"
+],
+"icu_provider_adapters 2.3.0": [],
+"icu_provider_blob 2.3.0": [
+"alloc"
+],
+"icu_time 2.3.0": [
+"alloc",
+"serde"
+],
+"ident_case 1.0.1": [],
+"idna 1.1.0": [
+"alloc",
+"compiled_data",
+"std"
+],
+"idna_adapter 1.2.2": [
+"compiled_data"
+],
+"image 0.25.10": [
+"bmp",
+"exr",
+"gif",
+"hdr",
+"ico",
+"jpeg",
+"png",
+"qoi",
+"tga",
+"tiff",
+"webp"
+],
+"image-webp 0.2.4": [],
+"imagesize 0.15.0": [
+"aesprite",
+"astc",
+"atc",
+"bmp",
+"dds",
+"default",
+"eac",
+"etc2",
+"exr",
+"farbfeld",
+"gif",
+"hdr",
+"heif",
+"ico",
+"ilbm",
+"jpeg",
+"jxl",
+"ktx2",
+"mod",
+"png",
+"pnm",
+"psd",
+"pvrtc",
+"qoi",
+"tga",
+"tiff",
+"vtf",
+"webp"
+],
+"indexmap 2.14.2": [
+"default",
+"std"
+],
+"inotify 0.11.5": [],
+"inotify-sys 0.1.8": [],
+"intrusive-collections 0.10.3": [
+"alloc",
+"default"
+],
+"inventory 0.3.25": [],
+"io-extras 0.19.0": [
+"default"
+],
+"io-lifetimes 2.0.4": [],
+"io-lifetimes 3.0.1": [
+"default"
+],
+"ipnet 2.12.2": [
+"default",
+"std"
+],
+"itertools 0.14.0": [
+"default",
+"use_alloc",
+"use_std"
+],
+"itertools 0.15.0": [
+"default",
+"use_alloc",
+"use_std"
+],
+"itoa 1.0.18": [],
+"jiff 1.1.1": [
+"alloc",
+"std",
+"tzdb-zoneinfo"
+],
+"jiff-core 1.1.1": [
+"alloc",
+"std"
+],
+"jpeg-encoder 0.7.1": [
+"default",
+"std"
+],
+"khronos-egl 6.0.0": [
+"1_0",
+"1_1",
+"1_2",
+"1_3",
+"1_4",
+"1_5",
+"default",
+"dynamic",
+"libloading"
+],
+"kurbo 0.13.1": [
+"default",
+"serde",
+"std"
+],
+"lazy_static 1.5.1": [],
+"leb128fmt 0.1.0": [],
+"lebe 0.5.3": [],
+"libc 0.2.190": [
+"default",
+"std"
+],
+"libloading 0.8.9": [],
+"libm 0.2.16": [
+"arch",
+"default"
+],
+"linebender_resource_handle 0.1.1": [
+"std"
+],
+"linesweeper 0.5.0": [],
+"linux-raw-sys 0.12.1": [
+"auxvec",
+"elf",
+"errno",
+"general",
+"if_ether",
+"ioctl",
+"net",
+"netlink",
+"no_std",
+"prctl",
+"system",
+"xdp"
+],
+"linux-raw-sys 0.4.15": [
+"elf",
+"errno",
+"general",
+"ioctl",
+"no_std",
+"prctl",
+"system"
+],
+"litemap 0.8.3": [
+"alloc",
+"serde"
+],
+"litrs 1.0.0": [],
+"lock_api 0.4.14": [
+"atomic_usize",
+"default"
+],
+"log 0.4.34": [
+"alloc",
+"std"
+],
+"lz4_flex 0.14.0": [
+"alloc",
+"checked-decode",
+"safe-decode",
+"safe-encode",
+"std"
+],
+"macro_rules_attribute 0.2.3": [
+"default"
+],
+"macro_rules_attribute-proc_macro 0.2.3": [],
+"matrixmultiply 0.3.11": [
+"cgemm",
+"std"
+],
+"maybe-owned 0.3.4": [],
+"md-5 0.10.6": [],
+"memchr 2.8.3": [
+"alloc",
+"default",
+"std"
+],
+"memmap2 0.9.12": [
+"stable_deref_trait"
+],
+"memory-stats 1.2.0": [],
+"minimal-lexical 0.2.1": [
+"std"
+],
+"miniz_oxide 0.8.9": [
+"default",
+"simd",
+"simd-adler32",
+"with-alloc"
+],
+"miniz_oxide 0.9.1": [
+"default",
+"simd",
+"simd-adler32",
+"with-alloc"
+],
+"mio 1.2.4": [
+"default",
+"log",
+"os-ext",
+"os-poll"
+],
+"monostate 0.1.18": [],
+"monostate-impl 0.1.18": [],
+"moxcms 0.8.1": [
+"avx",
+"avx_luts",
+"avx_shaper_fixed_point_paths",
+"avx_shaper_paths",
+"default",
+"lut",
+"neon",
+"neon_luts",
+"neon_shaper_fixed_point_paths",
+"neon_shaper_paths",
+"sse",
+"sse_luts",
+"sse_shaper_fixed_point_paths",
+"sse_shaper_paths"
+],
+"multiversion 0.8.1": [
+"default",
+"std"
+],
+"multiversion-macros 0.8.1": [
+"std"
+],
+"multiversion_no_op 1.0.0": [],
+"naga 30.0.1": [
+"default",
+"glsl-out",
+"hlsl-out",
+"spv-out",
+"wgsl-in"
+],
+"naga-types 30.0.1": [
+"std"
+],
+"ndarray 0.17.2": [
+"std"
+],
+"nohash-hasher 0.2.0": [
+"default",
+"std"
+],
+"nom 7.1.3": [
+"alloc",
+"default",
+"std"
+],
+"notify 9.0.0": [
+"default",
+"macos_fsevent",
+"objc2-core-foundation",
+"objc2-core-services"
+],
+"notify-types 2.3.1": [],
+"num-bigint 0.5.1": [
+"default",
+"serde",
+"std"
+],
+"num-complex 0.4.6": [
+"bytemuck",
+"default",
+"std"
+],
+"num-conv 0.2.2": [],
+"num-integer 0.1.47": [
+"default",
+"i128",
+"std"
+],
+"num-traits 0.2.19": [
+"default",
+"i128",
+"libm",
+"std"
+],
+"num_cpus 1.17.0": [],
+"num_enum 0.7.6": [
+"default",
+"std"
+],
+"num_enum_derive 0.7.6": [
+"proc-macro-crate",
+"std"
+],
+"num_threads 0.1.8": [],
+"once_cell 1.21.4": [
+"alloc",
+"default",
+"race",
+"std"
+],
+"oneshot 0.2.1": [
+"async"
+],
+"openssl-probe 0.2.1": [],
+"option-ext 0.2.0": [],
+"ordered-float 5.5.0": [],
+"ordered-stream 0.2.0": [],
+"parking 2.2.1": [],
+"parking_lot 0.12.5": [
+"default"
+],
+"parking_lot_core 0.9.12": [],
+"paste 1.0.15": [],
+"pastey 0.2.3": [],
+"pdf-writer 0.15.0": [],
+"pem-rfc7468 1.0.0": [
+"alloc"
+],
+"peniko 0.6.1": [
+"bytemuck",
+"std"
+],
+"percent-encoding 2.3.2": [
+"alloc",
+"default",
+"std"
+],
+"phf 0.14.0": [
+"default",
+"macros",
+"phf_macros",
+"std"
+],
+"phf_generator 0.14.0": [],
+"phf_macros 0.14.0": [],
+"phf_shared 0.14.0": [
+"std"
+],
+"pico-args 0.5.0": [
+"default",
+"eq-separator"
+],
+"pin-project 1.1.13": [],
+"pin-project-internal 1.1.13": [],
+"pin-project-lite 0.2.17": [],
+"piper 0.2.5": [
+"default",
+"futures-io",
+"std"
+],
+"pkcs8 0.11.0": [
+"alloc",
+"pem"
+],
+"pkg-config 0.3.34": [],
+"png 0.17.16": [],
+"png 0.18.1": [],
+"polling 3.11.0": [],
+"pollster 1.0.1": [],
+"polycool 0.4.0": [
+"default",
+"std"
+],
+"portable-atomic 1.15.0": [
+"default",
+"fallback"
+],
+"postcard 1.1.3": [
+"alloc"
+],
+"potential_utf 0.1.6": [
+"alloc",
+"serde",
+"writeable",
+"zerovec"
+],
+"powerfmt 0.2.1": [],
+"ppv-lite86 0.2.21": [
+"simd",
+"std"
+],
+"presser 0.3.1": [],
+"proc-macro-crate 3.5.0": [],
+"proc-macro2 1.0.107": [
+"default",
+"proc-macro",
+"span-locations"
+],
+"profiling 1.0.18": [],
+"pulp 0.22.3": [
+"std"
+],
+"pulp-wasm-simd-flag 0.1.1": [],
+"pxfm 0.1.30": [],
+"qoi 0.4.1": [
+"default",
+"std"
+],
+"quick-error 2.0.1": [],
+"quick-xml 0.41.0": [
+"default"
+],
+"quote 1.0.47": [
+"default",
+"proc-macro"
+],
+"rand 0.10.3": [
+"alloc",
+"default",
+"std",
+"std_rng",
+"sys_rng",
+"thread_rng"
+],
+"rand 0.9.5": [
+"alloc",
+"default",
+"os_rng",
+"small_rng",
+"std",
+"std_rng",
+"thread_rng"
+],
+"rand_chacha 0.9.0": [
+"std"
+],
+"rand_core 0.10.1": [],
+"rand_core 0.9.5": [
+"os_rng",
+"std"
+],
+"rand_distr 0.5.1": [
+"alloc",
+"default",
+"std"
+],
+"raw-cpuid 11.6.0": [],
+"raw-window-handle 0.6.2": [
+"alloc",
+"std"
+],
+"rawpointer 0.2.1": [],
+"rayon 1.12.0": [],
+"rayon-cond 0.4.0": [],
+"rayon-core 1.13.0": [],
+"read-fonts 0.41.0": [
+"experimental_font_api",
+"std"
+],
+"read-fonts 0.43.3": [
+"experimental_font_api",
+"std"
+],
+"read-fonts 0.44.0": [
+"std"
+],
+"reborrow 0.5.5": [
+"default"
+],
+"regex 1.13.1": [
+"default",
+"perf",
+"perf-backtrack",
+"perf-cache",
+"perf-dfa",
+"perf-inline",
+"perf-literal",
+"perf-onepass",
+"std",
+"unicode",
+"unicode-age",
+"unicode-bool",
+"unicode-case",
+"unicode-gencat",
+"unicode-perl",
+"unicode-script",
+"unicode-segment"
+],
+"regex-automata 0.4.18": [
+"alloc",
+"dfa",
+"dfa-build",
+"dfa-onepass",
+"dfa-search",
+"hybrid",
+"meta",
+"nfa",
+"nfa-backtrack",
+"nfa-pikevm",
+"nfa-thompson",
+"perf",
+"perf-inline",
+"perf-literal",
+"perf-literal-multisubstring",
+"perf-literal-substring",
+"std",
+"syntax",
+"unicode",
+"unicode-age",
+"unicode-bool",
+"unicode-case",
+"unicode-gencat",
+"unicode-perl",
+"unicode-script",
+"unicode-segment",
+"unicode-word-boundary"
+],
+"regex-lite 0.1.9": [
+"default",
+"std",
+"string"
+],
+"regex-syntax 0.8.11": [
+"default",
+"std",
+"unicode",
+"unicode-age",
+"unicode-bool",
+"unicode-case",
+"unicode-gencat",
+"unicode-perl",
+"unicode-script",
+"unicode-segment"
+],
+"regress 0.12.0": [
+"backend-pikevm",
+"default",
+"std",
+"utf16"
+],
+"renderdoc-sys 1.1.0": [],
+"resvg 0.48.1": [],
+"rgb 0.8.53": [
+"argb",
+"as-bytes",
+"bytemuck",
+"default",
+"grb"
+],
+"ring 0.17.14": [
+"alloc",
+"default",
+"dev_urandom_fallback"
+],
+"roxmltree 0.21.2": [
+"default",
+"positions",
+"std"
+],
+"rustc-hash 1.1.0": [],
+"rustc-hash 2.1.3": [
+"default",
+"std"
+],
+"rustc_version 0.4.1": [],
+"rustix 0.38.44": [
+"alloc",
+"default",
+"event",
+"fs",
+"libc-extra-traits",
+"pipe",
+"process",
+"shm",
+"std",
+"system",
+"thread",
+"use-libc-auxv"
+],
+"rustix 1.1.6": [
+"alloc",
+"default",
+"event",
+"fs",
+"net",
+"pipe",
+"process",
+"shm",
+"std",
+"system",
+"termios",
+"time"
+],
+"rustix-linux-procfs 0.1.1": [
+"default",
+"std"
+],
+"rustls 0.23.46": [
+"log",
+"logging",
+"ring",
+"std",
+"tls12"
+],
+"rustls-native-certs 0.8.5": [],
+"rustls-pki-types 1.15.1": [
+"alloc",
+"default",
+"std"
+],
+"rustls-platform-verifier 0.7.1": [],
+"rustls-webpki 0.103.16": [
+"alloc",
+"ring",
+"std"
+],
+"rustversion 1.0.23": [],
+"ruzstd 0.9.1": [
+"std"
+],
+"ryu 1.0.23": [],
+"ryu-js 1.0.3": [],
+"safetensors 0.8.0": [
+"default",
+"std"
+],
+"same-file 1.0.6": [],
+"scoped-tls 1.0.1": [],
+"scopeguard 1.2.0": [],
+"self_cell 1.3.0": [],
+"semver 1.0.28": [
+"default",
+"serde",
+"std"
+],
+"seq-macro 0.3.6": [],
+"serde 1.0.229": [
+"alloc",
+"default",
+"derive",
+"rc",
+"serde_derive",
+"std"
+],
+"serde_core 1.0.229": [
+"alloc",
+"default",
+"rc",
+"result",
+"std"
+],
+"serde_derive 1.0.229": [
+"default"
+],
+"serde_json 1.0.157": [
+"alloc",
+"default",
+"float_roundtrip",
+"std",
+"unbounded_depth"
+],
+"serde_repr 0.1.21": [],
+"serde_spanned 1.1.2": [
+"alloc",
+"default",
+"serde",
+"std"
+],
+"sha2 0.10.9": [
+"default",
+"std"
+],
+"sha2 0.11.3": [],
+"shlex 2.0.1": [
+"default",
+"std"
+],
+"signal-hook-registry 1.4.8": [],
+"signature 3.0.0": [
+"alloc"
+],
+"simd-adler32 0.3.10": [
+"const-generics",
+"default",
+"std"
+],
+"simdutf8 0.1.5": [
+"aarch64_neon",
+"public_imp"
+],
+"simplecss 0.2.2": [
+"default",
+"std"
+],
+"siphasher 1.0.4": [
+"default",
+"std"
+],
+"skrifa 0.44.0": [
+"autohint_shaping",
+"std"
+],
+"skrifa 0.47.0": [
+"autohint_shaping",
+"default",
+"std"
+],
+"slab 0.4.12": [
+"default",
+"std"
+],
+"small_btree 0.1.0": [],
+"smallvec 1.16.2": [
+"const_generics",
+"const_new",
+"serde",
+"union"
+],
+"smithay-client-toolkit 0.19.2": [
+"calloop",
+"calloop-wayland-source"
+],
+"smithay-client-toolkit 0.20.0": [
+"calloop",
+"calloop-wayland-source"
+],
+"smithay-clipboard 0.7.3": [
+"default",
+"dlopen"
+],
+"smol_str 0.2.2": [
+"default",
+"std"
+],
+"spin 0.9.9": [
+"mutex",
+"rwlock",
+"spin_mutex",
+"std"
+],
+"spirv 0.4.0+sdk-1.4.341.0": [],
+"spki 0.8.1": [
+"alloc",
+"pem"
+],
+"spm_precompiled 0.1.4": [],
+"stable_deref_trait 1.2.1": [
+"alloc",
+"default",
+"std"
+],
+"static_assertions 1.1.0": [],
+"strict-num 0.1.1": [
+"approx-eq",
+"default",
+"float-cmp"
+],
+"stringprep 0.1.5": [],
+"strsim 0.11.1": [],
+"strum 0.28.0": [
+"default",
+"derive",
+"std",
+"strum_macros"
+],
+"strum_macros 0.28.0": [],
+"subtle 2.6.1": [
+"const-generics",
+"default",
+"i128",
+"std"
+],
+"svgtypes 0.16.2": [
+"default",
+"std"
+],
+"symphonia 0.5.5": [
+"aac",
+"aiff",
+"alac",
+"flac",
+"isomp4",
+"mp1",
+"mp2",
+"mp3",
+"ogg",
+"pcm",
+"symphonia-bundle-flac",
+"symphonia-bundle-mp3",
+"symphonia-codec-aac",
+"symphonia-codec-alac",
+"symphonia-codec-pcm",
+"symphonia-codec-vorbis",
+"symphonia-format-isomp4",
+"symphonia-format-ogg",
+"symphonia-format-riff",
+"vorbis",
+"wav"
+],
+"symphonia 0.6.1": [
+"aac",
+"adpcm",
+"aiff",
+"alac",
+"caf",
+"flac",
+"isomp4",
+"mkv",
+"mp3",
+"ogg",
+"pcm",
+"vorbis",
+"wav"
+],
+"symphonia-bundle-flac 0.5.5": [],
+"symphonia-bundle-flac 0.6.1": [],
+"symphonia-bundle-mp3 0.5.5": [
+"mp1",
+"mp2",
+"mp3"
+],
+"symphonia-bundle-mp3 0.6.1": [
+"mp3"
+],
+"symphonia-codec-aac 0.5.5": [],
+"symphonia-codec-aac 0.6.1": [],
+"symphonia-codec-adpcm 0.6.1": [],
+"symphonia-codec-alac 0.5.5": [],
+"symphonia-codec-alac 0.6.1": [],
+"symphonia-codec-pcm 0.5.5": [],
+"symphonia-codec-pcm 0.6.1": [],
+"symphonia-codec-vorbis 0.5.5": [],
+"symphonia-codec-vorbis 0.6.1": [],
+"symphonia-common 0.6.1": [],
+"symphonia-core 0.5.5": [
+"default"
+],
+"symphonia-core 0.6.1": [
+"default"
+],
+"symphonia-format-caf 0.6.1": [],
+"symphonia-format-isomp4 0.5.5": [],
+"symphonia-format-isomp4 0.6.1": [],
+"symphonia-format-mkv 0.6.1": [],
+"symphonia-format-ogg 0.5.5": [],
+"symphonia-format-ogg 0.6.1": [],
+"symphonia-format-riff 0.5.5": [
+"aiff",
+"wav"
+],
+"symphonia-format-riff 0.6.1": [
+"aiff",
+"wav"
+],
+"symphonia-metadata 0.5.5": [],
+"symphonia-metadata 0.6.1": [
+"flac",
+"id3v2",
+"riff-id3",
+"riff-info",
+"vorbis"
+],
+"symphonia-utils-xiph 0.5.5": [],
+"syn 2.0.119": [
+"clone-impls",
+"default",
+"derive",
+"extra-traits",
+"fold",
+"full",
+"parsing",
+"printing",
+"proc-macro",
+"visit",
+"visit-mut"
+],
+"syn 3.0.10": [
+"clone-impls",
+"default",
+"derive",
+"extra-traits",
+"fold",
+"full",
+"parsing",
+"printing",
+"proc-macro",
+"visit",
+"visit-mut"
+],
+"synstructure 0.14.0": [
+"default",
+"proc-macro"
+],
+"sys-locale 0.3.2": [],
+"sysinfo 0.39.6": [
+"system"
+],
+"tag_ptr 0.1.0": [],
+"tap 1.0.1": [],
+"tar 0.4.46": [],
+"target-features 0.1.6": [],
+"tempfile 3.27.0": [
+"default",
+"getrandom"
+],
+"thin-vec 0.2.20": [
+"default",
+"std"
+],
+"thiserror 1.0.69": [],
+"thiserror 2.0.21": [
+"default",
+"std"
+],
+"thiserror-impl 1.0.69": [],
+"thiserror-impl 2.0.21": [],
+"tiff 0.11.3": [
+"default",
+"deflate",
+"fax",
+"jpeg",
+"lzw"
+],
+"time 0.3.55": [
+"alloc",
+"formatting",
+"large-dates",
+"local-offset",
+"macros",
+"parsing",
+"std"
+],
+"time-core 0.1.9": [
+"large-dates"
+],
+"time-macros 0.2.32": [
+"formatting",
+"large-dates",
+"parsing"
+],
+"tiny-skia 0.12.0": [
+"default",
+"png-format",
+"simd",
+"std"
+],
+"tiny-skia-path 0.12.0": [
+"default",
+"std"
+],
+"tinystr 0.8.4": [
+"alloc",
+"serde",
+"zerovec"
+],
+"tinyvec 1.13.3": [
+"alloc",
+"default"
+],
+"tokenizers 0.23.2": [
+"fancy-regex"
+],
+"toml 1.1.8+spec-1.1.0": [
+"default",
+"display",
+"parse",
+"serde",
+"std"
+],
+"toml_datetime 1.1.2+spec-1.1.0": [
+"alloc",
+"default",
+"serde",
+"std"
+],
+"toml_edit 0.25.17+spec-1.1.0": [
+"default",
+"display",
+"parse",
+"serde"
+],
+"toml_parser 1.1.5+spec-1.1.0": [
+"alloc",
+"default",
+"std"
+],
+"toml_writer 1.1.3+spec-1.1.0": [
+"alloc",
+"default",
+"std"
+],
+"tracing 0.1.44": [
+"attributes",
+"default",
+"log",
+"std",
+"tracing-attributes"
+],
+"tracing-attributes 0.1.31": [],
+"tracing-core 0.1.36": [
+"once_cell",
+"std"
+],
+"type-map 0.5.1": [],
+"typed-path 0.13.0": [],
+"typeid 1.0.3": [],
+"typenum 1.20.1": [
+"const-generics"
+],
+"unicode-bidi 0.3.18": [
+"default",
+"hardcoded-data",
+"std"
+],
+"unicode-general-category 1.1.0": [],
+"unicode-ident 1.0.26": [],
+"unicode-linebreak 0.1.5": [],
+"unicode-normalization 0.1.26": [
+"default",
+"std"
+],
+"unicode-normalization-alignments 0.1.12": [],
+"unicode-properties 0.1.4": [
+"default",
+"emoji",
+"general-category"
+],
+"unicode-segmentation 1.13.3": [],
+"unicode-width 0.2.2": [
+"cjk",
+"default"
+],
+"unicode_categories 0.1.1": [],
+"untrusted 0.9.0": [],
+"ureq 3.5.0": [
+"_ring",
+"_rustls",
+"_tls",
+"gzip",
+"platform-verifier",
+"rustls-no-provider"
+],
+"ureq-proto 0.6.5": [
+"client"
+],
+"url 2.5.9": [
+"default",
+"std"
+],
+"usvg 0.48.1": [],
+"utf16_iter 1.0.5": [],
+"utf8-zero 0.8.1": [
+"default",
+"std"
+],
+"utf8_iter 1.0.4": [],
+"uuid 1.27.0": [
+"default",
+"serde",
+"std"
+],
+"vello_common 0.2.0": [
+"std"
+],
+"vello_cpu 0.2.0": [
+"f32_pipeline",
+"std",
+"u8_pipeline"
+],
+"version_check 0.9.5": [],
+"walkdir 2.5.0": [],
+"wasm-encoder 0.261.0": [
+"std"
+],
+"wasmi 2.0.0": [
+"deterministic",
+"portable-dispatch",
+"std",
+"validate",
+"wat"
+],
+"wasmi_collections 2.0.0": [
+"std"
+],
+"wasmi_core 2.0.0": [
+"deterministic",
+"std"
+],
+"wasmi_ir 2.0.0": [
+"std"
+],
+"wasmparser 0.228.0": [
+"features",
+"std",
+"validate"
+],
+"wast 261.0.0": [
+"wasm-module"
+],
+"wat 1.261.0": [],
+"wayland-backend 0.3.17": [
+"client_system",
+"dlopen"
+],
+"wayland-client 0.31.15": [],
+"wayland-csd-frame 0.3.0": [],
+"wayland-cursor 0.31.14": [],
+"wayland-protocols 0.32.13": [
+"client",
+"staging",
+"unstable",
+"wayland-client"
+],
+"wayland-protocols-experimental 20250721.0.1": [
+"client",
+"wayland-client"
+],
+"wayland-protocols-misc 0.3.12": [
+"client",
+"wayland-client"
+],
+"wayland-protocols-wlr 0.3.12": [
+"client",
+"wayland-client"
+],
+"wayland-scanner 0.31.11": [],
+"wayland-sys 0.31.11": [
+"client",
+"dlopen",
+"egl",
+"once_cell"
+],
+"web-time 1.1.0": [],
+"weezl 0.1.12": [
+"alloc",
+"default",
+"std"
+],
+"wgpu 30.0.1": [
+"default",
+"dx12",
+"fragile-send-sync-non-atomic-wasm",
+"gles",
+"metal",
+"parking_lot",
+"std",
+"vulkan",
+"web",
+"webgl",
+"webgpu",
+"wgpu-core",
+"wgsl"
+],
+"wgpu-core 30.0.1": [
+"default",
+"dx12",
+"fragile-send-sync-non-atomic-wasm",
+"gles",
+"metal",
+"portable-atomic",
+"renderdoc",
+"std",
+"vulkan",
+"webgl",
+"wgpu-core-deps-windows-linux-android",
+"wgsl"
+],
+"wgpu-core-deps-windows-linux-android 30.0.1": [
+"dx12",
+"gles",
+"renderdoc",
+"vulkan"
+],
+"wgpu-hal 30.0.1": [
+"dx12",
+"fragile-send-sync-non-atomic-wasm",
+"gles",
+"portable-atomic",
+"renderdoc",
+"vulkan"
+],
+"wgpu-naga-bridge 30.0.1": [],
+"wgpu-types 30.0.1": [
+"fragile-send-sync-non-atomic-wasm",
+"std",
+"web"
+],
+"winit 0.30.13": [
+"ahash",
+"bytemuck",
+"memmap2",
+"percent-encoding",
+"rwh_06",
+"sctk",
+"wayland",
+"wayland-backend",
+"wayland-client",
+"wayland-protocols",
+"x11",
+"x11-dl",
+"x11rb"
+],
+"winnow 1.0.4": [
+"alloc",
+"ascii",
+"binary",
+"default",
+"parser",
+"std"
+],
+"write16 1.0.0": [
+"alloc"
+],
+"writeable 0.6.4": [
+"alloc",
+"default",
+"either"
+],
+"x11-dl 2.21.0": [],
+"x11rb 0.13.2": [
+"allow-unsafe-code",
+"as-raw-xcb-connection",
+"dl-libxcb",
+"libc",
+"libloading",
+"once_cell",
+"randr",
+"render",
+"resource_manager",
+"shape",
+"xfixes",
+"xinput",
+"xkb"
+],
+"x11rb-protocol 0.13.2": [
+"randr",
+"render",
+"resource_manager",
+"shape",
+"std",
+"xfixes",
+"xinput",
+"xkb"
+],
+"xcursor 0.3.12": [],
+"xkbcommon-dl 0.4.2": [
+"x11"
+],
+"xkeysym 0.2.1": [],
+"xxhash-rust 0.8.21": [
+"xxh3"
+],
+"yoke 0.8.3": [
+"alloc",
+"default",
+"derive",
+"serde",
+"zerofrom"
+],
+"yoke-derive 0.8.4": [],
+"zbus 5.19.0": [
+"async-executor",
+"async-fs",
+"async-io",
+"async-lock",
+"async-process",
+"async-task",
+"blocking"
+],
+"zbus-lockstep 0.5.2": [],
+"zbus-lockstep-macros 0.5.2": [],
+"zbus_macros 5.19.0": [
+"default"
+],
+"zbus_names 4.3.5": [],
+"zbus_xml 5.2.1": [],
+"zcheapstr 1.1.0": [
+"default",
+"serde"
+],
+"zerocopy 0.8.62": [
+"derive",
+"simd",
+"zerocopy-derive"
+],
+"zerocopy-derive 0.8.62": [],
+"zerofrom 0.1.8": [
+"alloc",
+"derive"
+],
+"zerofrom-derive 0.1.8": [],
+"zeroize 1.9.1": [
+"alloc",
+"default",
+"derive",
+"zeroize_derive"
+],
+"zeroize_derive 1.5.0": [],
+"zerotrie 0.2.5": [
+"alloc",
+"litemap",
+"serde",
+"yoke",
+"zerofrom",
+"zerovec"
+],
+"zerovec 0.11.8": [
+"alloc",
+"derive",
+"serde",
+"yoke"
+],
+"zerovec-derive 0.11.6": [],
+"zip 9.9.0": [
+"_deflate-any",
+"deflate-flate2"
+],
+"zlib-rs 0.6.8": [
+"rust-allocator",
+"std"
+],
+"zmij 1.0.23": [],
+"zune-core 0.5.3": [
+"std"
+],
+"zune-inflate 0.2.54": [
+"simd-adler32",
+"zlib"
+],
+"zune-jpeg 0.5.15": [
+"default",
+"neon",
+"std",
+"x86"
+],
+"zvariant 5.15.1": [
+"default",
+"enumflags2"
+],
+"zvariant_derive 5.15.1": [
+"default"
+],
+"zvariant_utils 4.2.0": [
+"default"
+]
+}

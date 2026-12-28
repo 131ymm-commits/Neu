@@ -1,0 +1,24 @@
+{
+ "--version": [
+  0,
+  "effectcraft-cli 0.27.1"
+ ],
+ "подкоманды": [],
+ "разговор": {
+  "слова": [
+   "mcp",
+   "--headless",
+   "--automation-read-root",
+   "{r}",
+   "--automation-write-root",
+   "{r}"
+  ],
+  "ответила": true,
+  "о себе": {
+   "name": "effectcraft",
+   "title": "EffectCraft (headless)",
+   "version": "0.27.1"
+  }
+ },
+ "инструментов": 28
+}
