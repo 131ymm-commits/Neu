@@ -1,0 +1,64 @@
+{
+ "/also/x/обычная/chimera": {
+  "данных, байт": 134190688,
+  "кусков": 169807,
+  "лежит не в первый раз, байт": 34614170,
+  "вшитые файлы → сколько раз лежат": {
+   "cms/profiles/craft-coated-fogra39.icc": 6,
+   "font-store/index/indexes/artcraft-fonts.json.gz": 1,
+   "i18n/data/collation.postcard": 1,
+   "font-store/index/indexes/google-fonts.json.gz": 1,
+   "i18n/data/dates.postcard": 1,
+   "proof/data/en-words.dic": 1,
+   "ui-contract/fonts/inter/Inter-SemiBold.ttf": 1,
+   "ui-contract/fonts/inter/Inter-Regular.ttf": 1,
+   "cms/profiles/photocraft-coated-cmyk.icc": 1,
+   "text/assets/spell/en-us-scowl-50.txt.deflate": 1,
+   "cms/data/FOGRA51.txt": 1,
+   "cms/data/FOGRA52.txt": 1
+  },
+  "вшитые, не в первый раз, байт": 14930580
+ },
+ "/cache/x/обычная/chimera": {
+  "данных, байт": 131370016,
+  "кусков": 166257,
+  "лежит не в первый раз, байт": 31689652,
+  "вшитые файлы → сколько раз лежат": {
+   "cms/profiles/craft-coated-fogra39.icc": 5,
+   "font-store/index/indexes/artcraft-fonts.json.gz": 1,
+   "i18n/data/collation.postcard": 1,
+   "font-store/index/indexes/google-fonts.json.gz": 1,
+   "i18n/data/dates.postcard": 1,
+   "proof/data/en-words.dic": 1,
+   "ui-contract/fonts/inter/Inter-SemiBold.ttf": 1,
+   "ui-contract/fonts/inter/Inter-Regular.ttf": 1,
+   "cms/profiles/photocraft-coated-cmyk.icc": 1,
+   "text/assets/spell/en-us-scowl-50.txt.deflate": 1,
+   "cms/data/FOGRA51.txt": 1,
+   "cms/data/FOGRA52.txt": 1
+  },
+  "вшитые, не в первый раз, байт": 11944464
+ },
+ "/also/x/обычная/designcraft-cli": {
+  "данных, байт": 28483824,
+  "кусков": 35963,
+  "лежит не в первый раз, байт": 15795563,
+  "вшитые файлы → сколько раз лежат": {
+   "cms/profiles/craft-coated-fogra39.icc": 6,
+   "proof/data/en-words.dic": 1,
+   "cms/profiles/photocraft-coated-cmyk.icc": 1
+  },
+  "вшитые, не в первый раз, байт": 14930580
+ },
+ "/cache/x/обычная/designcraft-cli": {
+  "данных, байт": 25498512,
+  "кусков": 32184,
+  "лежит не в первый раз, байт": 12813577,
+  "вшитые файлы → сколько раз лежат": {
+   "cms/profiles/craft-coated-fogra39.icc": 5,
+   "proof/data/en-words.dic": 1,
+   "cms/profiles/photocraft-coated-cmyk.icc": 1
+  },
+  "вшитые, не в первый раз, байт": 11944464
+ }
+}
