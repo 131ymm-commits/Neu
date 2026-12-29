@@ -7,6 +7,7 @@
 #   # вместе: N      сколько заданий этого пуша идут одновременно (ONION-10, 28.12.2026; без строки — по одному). Только для заданий из одной части.
 #   # ещё кеш: <имя>  второй кеш, только для чтения: папка ~/neu-cache-also (ONION-10)
 #   # начало: пусто   пустой кеш так и остаётся пустым, без кеша antt (ONION-10)
+#   # собрать: <имя> <имя> …   несколько чужих кешей разом, только для чтения: каждый в своей папке ~/neu-cache-all/<имя> (ONION-13, 29.12.2026)
 # Кеш сохраняется, только если задание положило в папку файл .save. Пустой кеш начинается с кеша antt (готовый проверщик).
 # Секретов заданиям не даётся. Чужой код задания выполняют в контейнере Docker без доступа к папке репозитория на запись.
 name: neu-cache
@@ -42,7 +43,8 @@ jobs:
             if [ "${t:-1}" -gt "$together" ]; then together=$t; fi
             a=$(sed -n 's/^# ещё кеш: *\([A-Za-z0-9_-]*\).*/\1/p' "$f" | head -1)
             b=antt; if grep -q '^# начало: пусто' "$f"; then b=none; fi
-            for i in $(seq 1 "${p:-1}"); do jq -nc --arg j "$n" --arg c "${c:-$n}" --argjson p "$i" --arg a "$a" --arg b "$b" '{job: $j, cache: $c, part: $p, also: $a, base: $b}' >> rows; done
+            g=$(sed -n 's/^# собрать: *\([A-Za-z0-9_ -]*\).*/\1/p' "$f" | head -1)
+            for i in $(seq 1 "${p:-1}"); do jq -nc --arg j "$n" --arg c "${c:-$n}" --argjson p "$i" --arg a "$a" --arg b "$b" --arg g "$g" '{job: $j, cache: $c, part: $p, also: $a, base: $b, gather: $g}' >> rows; done
           done < files
           echo "jobs=$(jq -cs . rows)" >> "$GITHUB_OUTPUT"
           echo "together=$together" >> "$GITHUB_OUTPUT"
@@ -68,6 +70,25 @@ jobs:
           git fetch -q origin "${GITHUB_REF_NAME}"
           rm -rf "gha_out/$n"
           if git cat-file -e "FETCH_HEAD:gha_out/$n" 2> /dev/null; then git restore --source=FETCH_HEAD --worktree -- "gha_out/$n"; fi
+      - name: Несколько кешей разом — чем читать
+        if: matrix.gather != ''
+        run: npm install --silent --no-fund --no-audit --prefix "$RUNNER_TEMP/cache-kit" @actions/cache@4
+      - name: Несколько кешей разом
+        if: matrix.gather != ''
+        uses: actions/github-script@v7
+        env:
+          GATHER: ${{ matrix.gather }}
+        with:
+          script: |
+            const fs = require('fs'), home = process.env.HOME, cache = require(process.env.RUNNER_TEMP + '/cache-kit/node_modules/@actions/cache');
+            fs.mkdirSync(home + '/neu-cache-all', { recursive: true });
+            for (const name of process.env.GATHER.split(/\s+/).filter(Boolean)) {
+              fs.rmSync(home + '/neu-cache', { recursive: true, force: true });
+              // путь тот же, что при сохранении: по нему считается версия кеша
+              const hit = await cache.restoreCache(['~/neu-cache'], `neu-${name}-only-read`, [`neu-${name}-`]);
+              if (hit) fs.renameSync(home + '/neu-cache', home + '/neu-cache-all/' + name);
+              fs.appendFileSync(home + '/neu-cache-all/found.txt', `${name} ${hit || 'нет'}\n`);
+            }
       - uses: actions/cache/restore@v4
         if: matrix.also != ''
         with:
