@@ -135,12 +135,14 @@ def raise_dwarfs(image, at, more=()):
     p = subprocess.Popen([str(exe), str(image), str(at), "-f", "-o", "allow_other", *more], user="dwarf", group="dwarf", extra_groups=[], cwd="/", env={"PATH": "/usr/bin:/bin"}, stdout=subprocess.DEVNULL, stderr=open(W / "dwarfs.log", "a")); end = time.time() + 30
     while not os.path.ismount(at): assert p.poll() is None and time.time() < end, "DwarFS не поднялся: " + (W / "dwarfs.log").read_text()[-500:]; time.sleep(0.005)
     return p
-def let_go(at, p=None):
-    for _ in range(50):
-        if subprocess.run(["umount", str(at)], capture_output=True).returncode == 0: break
+def let_go(at, p=None, patience=180):
+    """Снять образ. Восемнадцать закрытых разом программ отпускают его не сразу: на раннере 2 пяти секунд не хватило, и память осталась снята на один круг из трёх."""
+    began = time.time()
+    while subprocess.run(["umount", str(at)], capture_output=True).returncode:
+        if time.time() - began > patience: raise RuntimeError(f"папка занята: {at}")
         time.sleep(0.1)
-    else: raise RuntimeError(f"папка занята: {at}")
-    if p: p.wait(20)
+    if (took := time.time() - began) > 3: note("папка освободилась не сразу:", at, round(took, 1), "с")
+    if p: p.wait(60)
 daemon = None
 def serve(g, more=()):
     global daemon
@@ -281,7 +283,7 @@ if __name__ == "__main__":
     elif what == "trial": programs = {**commands(["loopcraft", "boxcraft", "soundcraft"]), **releases(["loopcraft", "boxcraft", "soundcraft"])}
     elif what == "place": want = os.environ["GROUPS13"]; programs = {**(commands(CLONES) if set(want) - {"V"} else {}), **(releases(CLONES) if "V" in want else {})}
     elif what == "look": programs = releases(["loopcraft"])
-    elif what == "cli": programs = commands(CLONES)
+    elif what in ("cli", "mem"): programs = commands(CLONES)
     elif what == "gui": programs = releases(CLONES)
     tidy(); note("программы на месте:", {g: len(v) for g, v in programs.items()})
     if what == "place":
@@ -298,11 +300,11 @@ if __name__ == "__main__":
         if what == "toy": shake(answer); place("RXV", quick, quick, programs, answer, save)
         if what == "trial": EROFS[TIGHT][0] = "-zzstd,level=3"; place("RV", quick, [PHONE, TIGHT, DWARFS], programs, answer, save)          # слабое сжатие: проверяется цепочка, а не числа
         shown = {g: v for g, v in programs.items() if g != "O"}; show(shown, answer); save(); start(shown, programs)
-        feeds = launches(shown, {"toy": 3, "trial": 2, "cli": 7, "gui": 5}[what], seed, answer, save)
+        feeds = launches(shown, {"toy": 3, "trial": 2, "cli": 7, "gui": 5}[what], seed, answer, save) if what != "mem" else None          # mem — только память: добор кругов, которые сорвались на снятии образа
         if what == "toy":                                                           # приносит ли подача записанные страницы сама по себе
             answer["подача"] = {}
             for k in KINDS:
                 calm(); drop(); k == DWARFS and serve("R"); answer["подача"][k] = box.ask(do="feedonly", path=where(k, "R", "walker"), feed=feeds[f"Р, {k}, walker"], rest=1.5)
             calm()
-        if what != "gui": memories(shown, {"toy": 1, "trial": 1, "cli": 3}[what], seed, answer, save)
+        if what != "gui": memories(shown, {"toy": 1, "trial": 1, "cli": 3, "mem": 3}[what], seed, answer, save)
     save(); note("готово")
