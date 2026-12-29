@@ -54,9 +54,19 @@ def spread(raws, group, kind):
     """Разброс повторов одной программы: размах средней половины, типичный по программам."""
     return [median((lambda q: q[2] - q[0])(quantiles(a, n=4)) for a, _ in arms(raw, group, kind).values() if len(a) >= 3) for raw in raws]
 
+def refill(base, cli, rounds=3):
+    """Раннер, у которого память снята не целиком, берёт её из своего задания добора (DEVIATIONS.md, 21:37). Ответ — сорванные замеры, они остаются для сверки."""
+    torn = {}
+    for x, r in zip("abc", cli):
+        f = base / f"onion13_mem_{x}" / "mem.json"
+        if f.exists(): d = json.loads(f.read_text()); assert d["зерно"] == r["зерно"] and all(d["образы"][k][0] == v[0] for k, v in r["образы"].items() if k in d["образы"]), x; torn[x], r["память"] = r["память"], d["память"]
+        seen = defaultdict(int)
+        for m in r["память"]: seen[m["группа"], m["вид"]] += 1
+        assert set(seen) == {(g, k) for g in "РХ" for k in (*KINDS, TIDY)} and min(seen.values()) >= rounds, ("память снята не целиком", x, dict(seen))
+    return torn
 def main(base, to):
     get = lambda name, file: json.loads((base / name / file).read_text())
-    cli = [get(f"onion13_cli_{x}", "cli.json") for x in "abc"]; gui = [get(f"onion13_gui_{x}", "gui.json") for x in "abc"]; ms = [machine(r) for r in cli]; ws = [machine(r, False) for r in gui]
+    cli = [get(f"onion13_cli_{x}", "cli.json") for x in "abc"]; gui = [get(f"onion13_gui_{x}", "gui.json") for x in "abc"]; torn = refill(base, cli); ms = [machine(r) for r in cli]; ws = [machine(r, False) for r in gui]
     place = {"как есть, байт": {}, "вместе": {}, "поодиночке": {}, "как есть по программам, байт": {}, "попутно": {}, "испорчено, не считаю": {}}
     for f in sorted(base.glob("onion13_place*/place.json")):
         d = json.loads(f.read_text())
@@ -71,6 +81,7 @@ def main(base, to):
     decision, rows = R.verdict({k: {g: v[0] for g, v in x.items()} for k, x in sizes.items()}, place["как есть, байт"]["Х"], ms); out["решение"], out["виды"] = decision, rows
     out["задержки против соперников, с"] = {k: [{f"{'первый' if t == 'first' else 'повторный'}, против {g}, {kk}": v for (t, g, kk), v in R.delays(m, k).items()} for m in ms] for k in R.IMAGES}
     out["память, КБ"] = {f"{g}, {k}": [m["memory"][g, k] for m in ms] for g, k in ms[0]["memory"]}
+    out["память, сорванный замер, КБ"] = {x: {f"{m['группа']}, {m['вид']}": [m["доли, КБ"] + m["служебный процесс, КБ"], m["убыло свободной, КБ"]] for m in v} for x, v in torn.items()}
     out["память, служебный процесс, КБ"] = {k: [[x["служебный процесс, КБ"] for x in r["память"] if x["группа"] == "Р" and x["вид"] == k] for r in cli] for k in (R.IMAGES[2], TIDY)}
     out["запись запуска"] = {f"{g}, {k}": R.record([arms(r, g, k) for r in (gui if g == "В" else cli)]) for g in "РХ" for k in KINDS}
     windows = [18 - len(x) for x in out["не отвечают с обычного диска"]["В"]]; out["окна открылись с обычного диска, программ"] = windows

@@ -6,7 +6,7 @@ KINDS = [R.PLAIN, *R.IMAGES]; PROGRAMS = [f"п{i:02}" for i in range(18)]; CHIME
 LATE = {R.PLAIN: 0, "телефон": 0.05, "тесный": 0.09, "DwarFS": 0.3}; MEM = {"Р": 500_000, "Х": 800_000}; SIZE = {"телефон": (600, 420), "тесный": (400, 280), "DwarFS": (360, 270)}
 def raw(groups, rounds, tilt=0.0, silent=(), memory=True):
     """Программа i стартует за 0,2 + 0,001·i с; Х медленнее Р на 0,03; повтор вдесятеро быстрее; подача снимает 40 % первого запуска у телефона и 1 % у остальных; шум повторов ± 2 мс."""
-    rows, d = [], {"машина": ["проба"], "не ответили ни разу, дальше не спрашивали": [f"{g}, {n}" for g, n in silent], "образы": {}, "память": []}
+    rows, d = [], {"машина": ["проба"], "зерно": 1, "не ответили ни разу, дальше не спрашивали": [f"{g}, {n}" for g, n in silent], "образы": {}, "память": []}
     for t in range(1, rounds + 1):
         for g in groups:
             for k in KINDS:
@@ -18,11 +18,12 @@ def raw(groups, rounds, tilt=0.0, silent=(), memory=True):
             for g in "РХ":
                 for k in (*KINDS, A.TIDY): own = 400_000 if k == "DwarFS" else 100_000 if k == A.TIDY else 0; d["память"].append({"группа": g, "вид": k, "доли, КБ": MEM[g] + t, "служебный процесс, КБ": own, "убыло свободной, КБ": MEM[g] + own + 7_000 + t})
     d["запуски"] = rows; d["образы"] = {f"{g}, {k}": [int(SIZE[k][g == "Х"] * 1e6), 1.0, 1.0] for g in groups for k in R.IMAGES}; return d
-def solve(cli, gui, chimera=CHIMERA):
+def solve(cli, gui, chimera=CHIMERA, refill=None):
     with tempfile.TemporaryDirectory() as t:
         t = Path(t)
         for x, a, b in zip("abc", cli, gui): [((t / f"onion13_{w}_{x}").mkdir(), (t / f"onion13_{w}_{x}/{w}.json").write_text(json.dumps(d))) for w, d in (("cli", a), ("gui", b))]
         (t / "onion13_place_1").mkdir(); (t / "onion13_place_1/place.json").write_text(json.dumps({"как есть, байт": {"Р": 1_366_000_000, "Х": chimera}, "вместе": {"Р, телефон": [600_000_000, 1, 1]}, "поодиночке": {"Р, телефон": {"п00": 5}}, "как есть по программам, байт": {}, "попутно": {}}))
+        if refill: (t / "onion13_mem_b").mkdir(); (t / "onion13_mem_b/mem.json").write_text(json.dumps(refill))
         keep, sys.stdout = sys.stdout, open("/dev/null", "w")
         try: A.main(t, t / "r.json")
         finally: sys.stdout = keep
@@ -63,6 +64,14 @@ for d in half:
 check("ответила в трёх кругах из семи — считается замолчавшей", solve(half, GUI)["виды"]["телефон"]["запуск"] == "с задержкой")
 for what, bad in (("больше трёх молчащих — цепочка сломана", [raw("РХ", 7, 0, silent=[("Р", p) for p in PROGRAMS[:4]])] * 3), ("образы разной величины замечены", [CLI[0], CLI[1], {**CLI[2], "образы": {**CLI[2]["образы"], "Р, телефон": [1, 1, 1]}}])):
     try: solve(bad, GUI); fine = False
+    except AssertionError: fine = True
+    check(what, fine)
+# память раннера 2 снята на один круг и добрана отдельным заданием
+torn = copy.deepcopy(CLI); torn[1]["память"] = torn[1]["память"][:10]; more = {"зерно": 1, "образы": CLI[1]["образы"], "память": [{**m, "доли, КБ": m["доли, КБ"] + 1_000_000} for m in CLI[1]["память"]]}
+t = solve(torn, GUI, refill=more)
+check("добранная память взята, сорванная сохранена", t["память, КБ"]["Р, телефон"][1][0] == r["память, КБ"]["Р, телефон"][1][0] + 1_000_000 and len(t["память, сорванный замер, КБ"]["b"]) == 10 and t["память, КБ"]["Р, телефон"][0] == r["память, КБ"]["Р, телефон"][0])
+for what, bad, more_ in (("сорванная память без добора — отказ", torn, None), ("добор с другим зерном — отказ", torn, {**more, "зерно": 2}), ("добор с другими образами — отказ", torn, {**more, "образы": {"Р, телефон": [1, 1, 1]}}), ("добор сам снят не целиком — отказ", torn, {**more, "память": more["память"][:20]})):
+    try: solve(bad, GUI, refill=more_); fine = False
     except AssertionError: fine = True
     check(what, fine)
 print("разбор: проверок", n, "— ответы те, что заложены")
