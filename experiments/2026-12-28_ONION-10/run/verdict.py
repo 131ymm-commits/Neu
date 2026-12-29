@@ -90,6 +90,9 @@ def proven_own(first, then):
 def chance(j):
     """Повтор вопросов, где ответ решает случай: сколько раз из скольких он был не самым частым, по худшему вопросу."""
     return {"вопросов": len(j["вопросы"]), "раз": j["раз"], "не самый частый ответ, раз": {k: max(sum(c for c, _ in q[k]) - max(c for c, _ in q[k]) for q in j["вопросы"].values()) for k in ("Р", "О", "обычная")}}
+def usual(a, b):
+    """Два повтора одних вопросов на разных машинах: у скольких самый частый ответ отдельной программы сменился."""
+    top = lambda j, q: max(j["вопросы"][q]["Р"], key=lambda x: x[0])[1]; return sum(top(a, q) != top(b, q) for q in a["вопросы"] if q in b["вопросы"])
 def gifts(own, common):
     """Что программа получает от соседей через общий список. own — программа → {«пакет версия»: переключатели}, common — то же у химеры. Пара — программа и пакет, с которым она собрана сама."""
     line = lambda k: ((n := k.rsplit(" ", 1))[0], T.L.room(T.L.number(n[1]))); have = {}; known = {k for t in own.values() for k in t}
@@ -147,7 +150,7 @@ def main(base, job="chimera"):
     if has("cause_soundcraft_own", "judge_причина"): n["причины"]["soundcraft_own"] = {"перемены": read("cause_soundcraft_own", "cause")["перемены"], **proven_own(read("judge1_soundcraft", "judge_обычная"), read("cause_soundcraft_own", "judge_причина"))}
     if has("again2_wordcraft", "again"):
         shaky = read("again2_wordcraft", "again"); n["ответ решает случай"] = {"программа": "wordcraft", **chance(shaky), "прогон судьи → сколько из них негодны из-за самой отдельной программы": {r: sum(q in read(f"judge{r}_wordcraft", "judge_обычная")["вопросы"]["негодные"] for q in shaky["вопросы"]) for r in (1, 2, 3) if has(f"judge{r}_wordcraft", "judge_обычная")}}
-        if has("again3_wordcraft", "again"): n["ответ решает случай"]["ещё раз, на последней химере"] = chance(read("again3_wordcraft", "again"))
+        if has("again3_wordcraft", "again"): more = read("again3_wordcraft", "again"); n["ответ решает случай"]["ещё раз, на последней химере"] = {**chance(more), "самый частый ответ отдельной программы сменился у": usual(shaky, more)}
     if (HERE.parent / "contents.json").exists(): n["содержимое файлов"] = json.loads((HERE.parent / "contents.json").read_text())          # считает contents.py по файлам, которые сохранил повтор спорных вопросов
     n["круги исправлений"] = []
     for j in ("chimera2", "chimera3"):
