@@ -1,5 +1,5 @@
 """ONION-13, на раннере (root): раскладывает группы программ, собирает образы, показывает их контейнеру, заставляет систему забыть прочитанное и пишет ответ.
-python3 -B host.py toy|trial|place|cli|gui ПАПКА_ВЫВОДА [ЗЕРНО]; для place — ещё GROUPS13 (буквы R X O V), KINDS и OWN (буквы CODE) в окружении. Сами программы запускает только inner.py внутри контейнера без сети."""
+python3 -B host.py toy|trial|place|cli|gui ПАПКА_ВЫВОДА [ЗЕРНО]; для place — ещё в окружении GROUPS13 (буквы R X O V), KINDS (виды для всей группы разом) и OWN (виды, где каждая программа в своём образе), буквы CODE. Сами программы запускает только inner.py внутри контейнера без сети."""
 import hashlib, json, os, random, select, shutil, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -72,13 +72,14 @@ def tidy():
     sh("chown", "-R", "root:root", SRC); sh("chmod", "-R", "a+rX", SRC)
 
 # ---------- образы ----------
-def build(src, out, kind, limit=2 * 3600):
-    """Собрать образ. Ответ: байты, секунды по часам, секунды процессора; None — не собрался за предел времени."""
+BEGAN, HOUR = time.time(), 3600          # шагу на раннере отпущено 5 часов 35 минут: сборке — не больше пяти, запускам — до четырёх от начала
+def build(src, out, kind, limit=5 * HOUR):
+    """Собрать образ. Ответ: байты, секунды по часам, секунды процессора. Байт None — не собрался за предел времени."""
     out.unlink(missing_ok=True); mk = next(p for p in DW.rglob("mkdwarfs") if p.is_file() or p.is_symlink())
     cmd = ["mkfs.erofs", "-b4096", *EROFS[kind], "-T0", "-Uclear", "--all-root", "--quiet", out, src] if kind in EROFS else [mk, "-i", src, "-o", out, *LEVEL[kind], "--set-owner=0", "--set-group=0", "--set-time=0", "--no-create-timestamp", "--no-history", "--no-progress", "--log-level=error"]
     who = {} if kind in EROFS else {"user": "dwarf", "group": "dwarf", "extra_groups": [], "env": {"PATH": "/usr/bin:/bin"}}
     began = time.time(); p = subprocess.Popen([str(c) for c in cmd], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, cwd="/", **who); late = threading.Timer(limit, p.kill); late.start(); err = p.stderr.read(); _, status, use = os.wait4(p.pid, 0); late.cancel()
-    if status and time.time() - began >= limit: return None
+    if status and time.time() - began >= limit: return [None, round(time.time() - began, 1), round(use.ru_utime + use.ru_stime, 1)]
     assert status == 0, (kind, src, err[-600:])
     return [out.stat().st_size, round(time.time() - began, 1), round(use.ru_utime + use.ru_stime, 1)]
 LOOP = {}
@@ -145,9 +146,9 @@ def first(kind, g, path, how, **more):
     if kind in (DWARFS, TIDY): serve(g)
     box.ask(do="launch", path=f"/run13/warm/{g}/{path}", words=how); a = read(kind, g); r = box.ask(do="launch", path=where(kind, g, path), words=how, **more); r["МБ"] = round((read(kind, g) - a) / 1e6, 2); return r
 
-def launches(programs, rounds, seed, answer, save, limit=250 * 60):
+def launches(programs, rounds, seed, answer, save, until=BEGAN + 4 * HOUR):
     """Круг 0 записывает поднятые страницы, дальше — круги замеров: первый запуск, два повторных, первый запуск с подачей записи."""
-    rng, began = random.Random(seed), time.time(); every = [(g, k, n) for g, it in programs.items() for n in it for k in KINDS]; feeds, rows, notes, silent = {}, [], {}, set()
+    rng = random.Random(seed); every = [(g, k, n) for g, it in programs.items() for n in it for k in KINDS]; feeds, rows, notes, silent = {}, [], {}, set()
     answer["строка"] = "круг, группа, вид, программа, ответ с, инструменты с, МБ с диска, повтор 1 с, повтор 2 с, МБ при повторах, с подачей: ответ с, инструменты с, МБ"; answer["запуски"], answer["запись"], answer["заметки"] = rows, {}, notes
     sec = lambda r, k="ответ, с": None if r.get(k) is None else round(r[k], 5)
     for turn in range(rounds + 1):
@@ -166,7 +167,7 @@ def launches(programs, rounds, seed, answer, save, limit=250 * 60):
         if turn == 0:                                                               # восемь попыток, ни одного ответа — дальше не спрашиваем: каждый запуск стоил бы до минуты
             silent = {(g, n) for g, it in programs.items() for n in it if all(feeds[f"{NAME[g]}, {k}, {n}"] is None for k in KINDS)}; answer["не ответили ни разу, дальше не спрашивали"] = sorted(f"{NAME[g]}, {n}" for g, n in silent)
         save(); note("круг", turn, "из", rounds, "готов")
-        if time.time() - began > limit: note("время вышло"); break
+        if time.time() > until: note("время вышло"); break
     calm(); return feeds
 def free():
     drop(); time.sleep(1); drop(); return next(int(l.split()[1]) for l in Path("/proc/meminfo").read_text().splitlines() if l.startswith("MemFree"))
@@ -195,7 +196,7 @@ def place(groups, kinds, own, programs, answer, save):
     for k in kinds:
         if k not in ALONE: [whole(g, k) for g in groups]
     with ThreadPoolExecutor(4) as pool: [f.result() for f in [pool.submit(whole, g, k) for k in kinds if k in ALONE for g in groups]]
-    with ThreadPoolExecutor(4) as pool: [f.result() for f in [pool.submit(alone, g, n, k) for k in kinds if k in own for g in groups if g != "X" for n in programs[g]]]
+    with ThreadPoolExecutor(4) as pool: [f.result() for f in [pool.submit(alone, g, n, k) for k in own for g in groups if g != "X" for n in programs[g]]]
     save(); note("поодиночке готово")
 
 def speed(programs, answer, save):
@@ -216,15 +217,15 @@ if __name__ == "__main__":
     SRC.mkdir(parents=True, exist_ok=True); note("начало", what, "зерно", seed)
     if what in ("toy", "speed"): programs = toys()
     elif what == "trial": programs = {**commands(["loopcraft", "boxcraft", "soundcraft"]), **releases(["loopcraft", "boxcraft", "soundcraft"])}
-    elif what == "place": programs = {**commands(CLONES), **releases(CLONES)}
+    elif what == "place": want = os.environ["GROUPS13"]; programs = {**(commands(CLONES) if set(want) - {"V"} else {}), **(releases(CLONES) if "V" in want else {})}
     elif what == "cli": programs = commands(CLONES)
     elif what == "gui": programs = releases(CLONES)
     tidy(); note("программы на месте:", {g: len(v) for g, v in programs.items()})
     if what == "place":
-        answer["попутно"] = {"photocraft-cli издателя, байт": (W / "aside/photocraft-cli").stat().st_size, "photocraft-cli наша, байт": (SRC / "R/photocraft-cli").stat().st_size}
+        answer["попутно"] = {f"photocraft-cli {whose}, байт": f.stat().st_size for whose, f in (("издателя", W / "aside/photocraft-cli"), ("наша", SRC / "R/photocraft-cli")) if f.exists()}
         two = [CACHES / d / "x/обычная/chimera" for d in ("o10-chimera", "o10-chimera-b")]
         if all(f.exists() for f in two): answer["попутно"]["две сборки химеры"] = {"байт": [f.stat().st_size for f in two], "совпали": digest(two[0]) == digest(two[1])}
-        kinds = [CODE[c] for c in os.environ["KINDS"]]; place(os.environ["GROUPS13"], kinds, [CODE[c] for c in os.environ["OWN"]], programs, answer, save)
+        kinds = [CODE[c] for c in os.environ["KINDS"]]; place(want, kinds, [CODE[c] for c in os.environ["OWN"]], programs, answer, save)
     elif what == "speed": speed(programs, answer, save)
     else:
         if what == "toy": place("RXV", list(CODE.values()), list(CODE.values()), programs, answer, save)
