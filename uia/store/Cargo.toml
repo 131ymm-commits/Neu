@@ -1,0 +1,16 @@
+[package]
+name = "uia"
+version = "0.1.0"
+edition = "2024"
+description = "Среда хранения, которая сама находит форму данных, степень сжатия и способ доступа"
+
+[dependencies]
+blake3 = "1"
+fuser = "0.23"
+libc = "0.2"
+liblzma-sys = { version = "0.4", features = ["static"] }
+ppmd-rust = "1"
+zstd = "0.14"
+
+[profile.release]
+panic = "abort"
