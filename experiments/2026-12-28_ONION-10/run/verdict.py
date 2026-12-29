@@ -93,6 +93,15 @@ def chance(j):
 def usual(a, b):
     """Два повтора одних вопросов на разных машинах: у скольких самый частый ответ отдельной программы сменился."""
     top = lambda j, q: max(j["вопросы"][q]["Р"], key=lambda x: x[0])[1]; return sum(top(a, q) != top(b, q) for q in a["вопросы"] if q in b["вопросы"])
+def silence(j):
+    """Каким бывает иной ответ в повторе: сколько ответов всех троих не совпало с самым частым ответом отдельной программы и сколько из них — молчание (не уложилась в срок)."""
+    n = {"иных ответов": 0, "из них молчание": 0}
+    for q in j["вопросы"].values():
+        usual_ = max(q["Р"], key=lambda x: x[0])[1]
+        for k in q:
+            for c, a in q[k]:
+                if a != usual_: n["иных ответов"] += c; n["из них молчание"] += c * (a == "молчит")
+    return n
 def gifts(own, common):
     """Что программа получает от соседей через общий список. own — программа → {«пакет версия»: переключатели}, common — то же у химеры. Пара — программа и пакет, с которым она собрана сама."""
     line = lambda k: ((n := k.rsplit(" ", 1))[0], T.L.room(T.L.number(n[1]))); have = {}; known = {k for t in own.values() for k in t}
@@ -151,7 +160,7 @@ def main(base, job="chimera"):
     n["ответ решает случай"] = {}          # повторы шатких ответов: again2 — на химере первого круга, again3 — на последней
     for c in names:
         tries = {j: read(f"{j}_{c}", "again") for j in ("again2", "again3") if has(f"{j}_{c}", "again")}
-        if tries: qs = list(tries["again3"]["вопросы"]); n["ответ решает случай"][c] = {"повторы": {j: chance(x) for j, x in tries.items()}, "прогон судьи → сколько из них негодны из-за самой отдельной программы": {r: sum(q in read(f"judge{r}_{c}", "judge_обычная")["вопросы"]["негодные"] for q in qs) for r in (1, 2, 3)}, **({"самый частый ответ отдельной программы сменился у": usual(*tries.values())} if len(tries) == 2 else {})}
+        if tries: qs = list(tries["again3"]["вопросы"]); n["ответ решает случай"][c] = {"повторы": {j: chance(x) for j, x in tries.items()}, "какие иные ответы": {j: silence(x) for j, x in tries.items()}, "прогон судьи → сколько из них негодны из-за самой отдельной программы": {r: sum(q in read(f"judge{r}_{c}", "judge_обычная")["вопросы"]["негодные"] for q in qs) for r in (1, 2, 3)}, **({"самый частый ответ отдельной программы сменился у": usual(*tries.values())} if len(tries) == 2 else {})}
     if has("twins", "twins"): n["одинаковые данные"] = {f"{f}, {r} круг": read("twins", "twins")[f"/{d}/x/обычная/{f}"] for f in ("chimera", "designcraft-cli") for r, d in (("первый", "also"), ("второй", "cache"))}
     if (HERE.parent / "contents.json").exists(): n["содержимое файлов"] = json.loads((HERE.parent / "contents.json").read_text())          # считает contents.py по файлам, которые сохранил повтор спорных вопросов
     n["круги исправлений"] = []
