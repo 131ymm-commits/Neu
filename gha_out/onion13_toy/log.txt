@@ -611,3 +611,86 @@ Traceback (most recent call last):
                                                                                                                                                                                                                                                             ~~~~~~^^^
 KeyError: 0
 задание onion13_toy завершилось с ошибкой
+часть 1
+/dev/root       145G   38G  107G  27% /
+сценарии: коммит d0c1cd40c4d0526767c8c39a76d85e78a69b2b39
+Unable to find image 'ubuntu:24.04' locally
+24.04: Pulling from library/ubuntu
+973cd1c1109b: Pulling fs layer
+973cd1c1109b: Download complete
+88657e69aee8: Download complete
+973cd1c1109b: Pull complete
+Digest: sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+Status: Downloaded newer image for ubuntu:24.04
+DwarFS 0.15.10: sha256:cf90c6fca3b0a069bf5f0a2b66ca613ed78f53f0a9d1bc4a73c08330492cd4b3; на GitHub записано: sha256:cf90c6fca3b0a069bf5f0a2b66ca613ed78f53f0a9d1bc4a73c08330492cd4b3
+библиотеки контейнера готовы
+сети в контейнере нет
+  Level  Block  Compression Algorithm                        Window     Inode
+         Size   Block Data     Schema/History  Metadata      Size/Step  Order
+  --------------------------------------------------------------------------------
+  0      20     null           null            null            0 / 0    none      
+  1      20     lz4            zstd:level=16   null            0 / 0    path      
+  2      20     lz4hc:level=9  zstd:level=16   null            0 / 0    path      
+  3      21     lz4hc:level=9  zstd:level=16   null           12 / 1    similarity
+  4      22     zstd:level=11  zstd:level=16   null           12 / 2    similarity
+  5      23     zstd:level=19  zstd:level=16   null           12 / 2    similarity
+  6      24     zstd:level=22  zstd:level=16   null           12 / 3    nilsimsa  
+  7      24     zstd:level=22  zstd:level=16   zstd:level=22  12 / 3    nilsimsa  
+  8      24     lzma:level=9   zstd:level=16   lzma:level=9   12 / 4    nilsimsa  
+  9      26     lzma:level=9   zstd:level=16   lzma:level=9   12 / 4    nilsimsa  
+  --------------------------------------------------------------------------------
+
+Compression algorithms:
+  null     no compression at all
+  lzma     LZMA compression (liblzma 5.8.3)
+               level=[0..9]
+               dict_size=[12..30]
+19:37:47 начало toy зерно 1
+19:37:49 программы на месте: {'R': 7, 'X': 7, 'V': 2}
+19:38:11 сборщики на случайных папках {'папок': 40, 'файлов': 198, 'испорчено папок': {'телефон': 0, 'телефон, кусок 4 КиБ': 0, 'телефон, кусок 4 КиБ, ищет повторы': 0, 'тесный': 0, 'тесный, ищет повторы': 0, 'тесный, lzma': 0, 'DwarFS': 0, 'DwarFS, ищет повторы везде': 0, 'DwarFS, предел': 0, 'прежний тесный': 3, 'прежний, кусок 4 КиБ, ищет повторы': 35}}
+19:38:13 вместе Р, телефон [99532800, 0.8, 2.8] содержимое то же
+19:38:14 вместе Х, телефон [83333120, 0.8, 2.3] содержимое то же
+19:38:15 вместе В, телефон [21016576, 0.2, 0.4] содержимое то же
+19:38:23 вместе Р, телефон, кусок 4 КиБ [108638208, 7.7, 28.3] содержимое то же
+19:38:31 вместе Х, телефон, кусок 4 КиБ [87887872, 7.5, 27.8] содержимое то же
+19:38:35 вместе В, телефон, кусок 4 КиБ [21016576, 3.4, 6.3] содержимое то же
+19:39:50 вместе Р, тесный [87289856, 75.1, 194.7] содержимое то же
+19:40:30 вместе Х, тесный [77680640, 39.7, 106.6] содержимое то же
+19:40:40 вместе В, тесный [20996096, 10.0, 10.0] содержимое то же
+19:40:57 вместе Р, тесный, lzma [86446080, 14.8, 50.1] содержимое то же
+19:41:09 вместе Х, тесный, lzma [78073856, 10.9, 28.9] содержимое то же
+19:41:14 вместе В, тесный, lzma [21032960, 5.2, 5.2] содержимое то же
+19:41:42 вместе Р, DwarFS [88548655, 27.2, 70.5] содержимое то же
+19:42:07 вместе Х, DwarFS [78491216, 24.8, 38.8] содержимое то же
+19:42:09 вместе В, DwarFS [20977507, 2.3, 2.8] содержимое то же
+19:42:37 вместе Р, DwarFS, ищет повторы везде [77671137, 28.2, 42.2] содержимое то же
+19:43:09 вместе Х, DwarFS, ищет повторы везде [78709804, 31.2, 45.0] содержимое то же
+19:43:12 вместе В, DwarFS, ищет повторы везде [20975900, 3.2, 3.2] содержимое то же
+19:43:47 вместе Р, DwarFS, предел [78623087, 34.3, 65.3] содержимое то же
+19:44:22 вместе Х, DwarFS, предел [78058642, 34.2, 64.2] содержимое то же
+19:44:29 вместе В, DwarFS, предел [20977428, 6.9, 6.9] содержимое то же
+19:44:37 вместе В, телефон, кусок 4 КиБ, ищет повторы [21000192, 8.5, 8.5] содержимое то же
+19:44:51 вместе Х, телефон, кусок 4 КиБ, ищет повторы [88018944, 21.8, 21.8] содержимое то же
+19:44:53 вместе Р, телефон, кусок 4 КиБ, ищет повторы [87957504, 23.9, 23.9] содержимое то же
+19:47:44 поодиночке готово
+19:49:32 образы R готовы
+19:50:37 образы X готовы
+19:50:50 образы V готовы
+Traceback (most recent call last):
+  File "/home/runner/work/Neu/Neu/experiments/2026-12-29_ONION-13/run/host.py", line 296, in <module>
+    shown = {g: v for g, v in programs.items() if g != "O"}; show(shown, answer); save(); start(shown, programs)
+                                                             ~~~~^^^^^^^^^^^^^^^
+  File "/home/runner/work/Neu/Neu/experiments/2026-12-29_ONION-13/run/host.py", line 116, in show
+    answer["мимо кеша"] = sh("losetup", "-n", "-O", "NAME,DIO"); same = {}; ours = sorted(set(LOOP.values())); answer["окно упреждения, КБ: само и наше"] = {x: [WINDOW[x], ahead(x)] for x in ours}; answer["диск отдаёт подряд, МБ/с"] = pace(LOOP[PLAIN, next(iter(groups))])
+                                                                                                                                                                                                                                           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Neu/Neu/experiments/2026-12-29_ONION-13/run/host.py", line 100, in pace
+    n = lambda: int(Path(f"/sys/block/{Path(dev).name}/stat").read_text().split()[2]) * 512; a, began = n(), time.time(); sh("dd", f"if={dev}", "of=/dev/null", "bs=4M", "count=64", "iflag=direct"); return round((n() - a) / 1e6 / (time.time() - began))
+                                                                                                                          ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Neu/Neu/experiments/2026-12-29_ONION-13/run/host.py", line 22, in sh
+    def sh(*cmd, **kw): return subprocess.run([str(c) for c in cmd], check=True, capture_output=True, text=True, **kw).stdout.strip()
+                               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['dd', 'if=/dev/loop0', 'of=/dev/null', 'bs=4M', 'count=64', 'iflag=direct']' returned non-zero exit status 1.
+задание onion13_toy завершилось с ошибкой
