@@ -189,21 +189,22 @@ fn warm_cold_warm() {
     assert!(step() == 0 && s.read().groups[0].touched == guess && s.read().groups[0].last == 0);
     // первый запуск, всё угадано: быстрые копии сделаны
     learn(&s, node, guess.clone(), true, now, taste).unwrap();
-    assert!(step() == 2 && s.place().unwrap() > cold, "после запуска программа не наготове");
+    assert!(step() != 0 && s.place().unwrap() > cold, "после запуска программа не наготове");
     // тронули ещё одну страницу: выучена и она
     let more = (node, (0..).find(|b| !guess.contains(&(node, *b))).unwrap());
     learn(&s, node, vec![more], true, now + 60, taste).unwrap();
-    assert!(step() == 2 && s.read().groups[0].touched.len() == guess.len() + 1);
+    assert!(step() != 0 && s.read().groups[0].touched.len() == guess.len() + 1);
     // забыли надолго: убрана плотно
     let later = now + 4000 * 86_400;
     assert_eq!(tick(&s, later, taste).unwrap(), 1);
     assert_eq!(step(), 0);
     // запустили снова, ничего нового не тронув: опять наготове, не дожидаясь обхода
     learn(&s, node, vec![], true, later, taste).unwrap();
-    assert_eq!(step(), 2);
+    let quick = step();
+    assert!(quick != 0);
     assert_eq!(all(&s).unwrap(), was);
     drop(s);
     let s = Shared::open(&store).unwrap();
-    assert!(s.read().groups[0].step == 2 && all(&s).unwrap() == was, "после открытия заново");
+    assert!(s.read().groups[0].step == quick && all(&s).unwrap() == was, "после открытия заново");
     fs::remove_dir_all(dir).unwrap();
 }

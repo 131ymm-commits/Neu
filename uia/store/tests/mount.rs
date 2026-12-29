@@ -7,6 +7,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
+use uia::mount::Flow;
 
 struct Dice(u64);
 impl Dice {
@@ -101,6 +102,33 @@ fn nobody_waits_for_himself() {
     });
     drop(b.up);
     fs::remove_dir_all(b.top).unwrap();
+}
+
+/// Чтение вперёд без ядра: читатель идёт подряд, а те, кто готовит, отстают. Каждая страница готовится один раз и до
+/// того, как её попросят, придержанная лежит внутри подготовленного, а просьб почти нет. Прыжки вперёд не готовят ничего.
+#[test]
+fn reads_ahead() {
+    let mut d = Dice(5);
+    for round in 0..400 {
+        let n = 1 + d.roll(20_000) as u32;
+        let (late, start) = (if round % 2 == 0 { 0 } else { d.roll(60) as u32 }, d.roll(n as u64) as u32);
+        let (mut f, mut ready, mut seen, mut asked) = (Flow::default(), vec![u32::MAX; n as usize], vec![false; n as usize], 0);
+        for p in start..n {
+            if ready[p as usize] <= p { continue }
+            asked += 1;
+            seen[p as usize] = true;
+            let Some((r, hold)) = f.step(p..p + 1, 1024) else { continue };
+            assert!(r.start > p && r.contains(&hold) && r.len() <= 2048, "{p}: {r:?}, придержана {hold}");
+            for q in r.filter(|q| *q < n) {
+                assert!(!seen[q as usize], "страница {q} готовится второй раз или после просьбы");
+                seen[q as usize] = true;
+                if q != hold { ready[q as usize] = p + late }
+            }
+        }
+        assert!(asked <= (16 + (n - start) / 512) * (late + 1), "страниц {}, отстают на {late}, просьб {asked}", n - start);
+    }
+    let mut f = Flow::default();
+    for k in 1..5000 { let a = 3000 * k + d.roll(900) as u32; assert!(f.step(a..a + 1, 1024).is_none()) }
 }
 
 #[test]

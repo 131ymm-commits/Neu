@@ -8,7 +8,7 @@ use std::collections::{HashMap, HashSet};
 use std::ffi::{OsStr, OsString};
 use std::io;
 use std::path::Path;
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
@@ -16,15 +16,43 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 const FOREVER: Duration = Duration::from_secs(1 << 30);
 /// Сколько после открытия файла касания считаются запуском.
 const WINDOW: Duration = Duration::from_secs(5);
+/// Чтение прочего файла, которое ждало меньше, ничему не учит.
+const WORTH: Duration = Duration::from_millis(2);
 /// Признак ядра: файл открыт, чтобы запустить (`FMODE_EXEC`).
 const FOR_EXEC: i32 = 0x20;
-/// Самое длинное чтение вперёд, страниц.
-const AHEAD: u32 = 256;
+/// Самое длинное чтение вперёд за раз, страниц: у программы и у прочего файла. Программа читает подряд недолго, а всё
+/// прочитанное за неё наперёд запоминается как нужное ей.
+const AHEAD: [u32; 2] = [256, 1024];
 
 pub fn now() -> u64 { SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_secs()) }
 
 /// Один запуск: кто, с каких пор, какие ещё файлы открыл тот же процесс, чего не оказалось наготове.
-struct Launch { node: u32, pid: u32, since: Instant, files: HashSet<u32>, touched: Vec<(u32, u32)>, raised: bool, program: bool }
+struct Launch { node: u32, pid: u32, since: Instant, files: HashSet<u32>, touched: Vec<(u32, u32)>, waited: Duration, raised: bool, program: bool }
+
+/// Чтение подряд. Готовим вперёд `from..end`, но страницу `next` ядру не отдаём: попросят её — значит, читатель дошёл
+/// до неё, и пора готовить следующий отрезок. Поэтому он не ждёт на каждом стыке.
+#[derive(Clone, Copy, Default)]
+pub struct Flow { from: u32, next: u32, end: u32, run: u32 }
+
+impl Flow {
+    /// Просят `blocks`. Ответ: что ещё готовить и какую страницу при этом придержать.
+    pub fn step(&mut self, blocks: std::ops::Range<u32>, most: u32) -> Option<(std::ops::Range<u32>, u32)> {
+        let (a, b) = (blocks.start, blocks.end);
+        if a >= self.from && a < self.next { return None }  // читатель обогнал тех, кто готовит
+        if a < self.from || a > self.end { *self = Flow { from: a, next: b, end: b, run: 0 }; return None }
+        // чтение подряд узнаётся с четвёртой страницы, дальше отрезок удваивается
+        self.run = (self.run + (b - a)).min(most) * 2;
+        let n = self.run / 2;
+        if n < 8 { *self = Flow { from: a, next: b, end: b, ..*self }; return None }
+        let start = self.end.max(b);
+        let (next, end) = if self.end > b { (start, start + n) } else { (start + n, start + 2 * n) };
+        *self = Flow { from: a, next, end, ..*self };
+        Some((start..end, next))
+    }
+}
+
+/// Страницы одной упаковки, которые надо положить в память ядра: узел, первая страница, места, какую придержать.
+type Load = (u32, u32, Vec<Place>, u32);
 
 struct Live {
     shared: Arc<Shared>,
@@ -32,12 +60,16 @@ struct Live {
     sizes: Vec<u64>,
     voice: OnceLock<Notifier>,
     launches: Mutex<Vec<Launch>>,
-    /// Последнее чтение подряд: узел → следующая страница и длина чтения вперёд.
-    flow: Mutex<HashMap<u32, (u32, u32)>>,
-    to_mind: Mutex<Sender<Launch>>,
-    /// Чтение вперёд: узел и страницы. Класть их в память ядра может только отдельный поток: ядро заставляет ждать
-    /// страницу, которую сейчас читают, а отдать её должен как раз поток, отвечающий на просьбы.
-    to_carrier: Mutex<Sender<(u32, std::ops::Range<u32>)>>,
+    /// Кто где читает: у каждого открытия файла своё место.
+    flow: Mutex<HashMap<u64, Flow>>,
+    opened: AtomicU64,
+    /// Уму: запуск кончился; пусто — на столе снова что-то лежит.
+    to_mind: Mutex<Sender<Option<Launch>>>,
+    messy: AtomicBool,
+    last_read: Mutex<Instant>,
+    /// Чтение вперёд. Класть страницы в память ядра могут только отдельные потоки: ядро заставляет ждать страницу,
+    /// которую сейчас читают, а отдать её должен как раз поток, отвечающий на просьбы.
+    to_carriers: Mutex<Sender<Load>>,
     busy: AtomicUsize,
     /// Рассказывать, кто что просит (переменная окружения UIA_LOUD).
     loud: bool,
@@ -107,34 +139,34 @@ impl Live {
                 }
                 let last = me.busy.fetch_sub(1, Ordering::SeqCst) == 1;
                 if last && me.loud { eprintln!("         узел {node}: поднято за {:.2} мс", began.elapsed().as_secs_f64() * 1e3) }
-                if last && !fresh { me.desk.clear() }  // у незнакомой стол ещё понадобится: уберёт ум, когда выучит
             });
         }
     }
 
     /// Что делать с просьбой: записать в запуск; если это его первая недостающая страница — поднять остальное.
-    /// Ответ — сколько страниц прочесть вперёд.
-    fn notice(self: &Arc<Self>, node: u32, blocks: std::ops::Range<u32>) -> u32 {
-        let ahead = {
-            let mut f = self.flow.lock().unwrap();
-            let e = f.entry(node).or_insert((u32::MAX, 0));
-            // чтение подряд узнаётся с четвёртой страницы, дальше отрезок удваивается
-            e.1 = if e.0 == blocks.start { (e.1 + blocks.len() as u32).min(AHEAD) * 2 } else { 0 };
-            let n = if e.1 >= 16 { (e.1 / 2).min(AHEAD) } else { 0 };
-            e.0 = blocks.end + n;
-            n
-        };
+    /// Ответ — что готовить вперёд.
+    fn notice(self: &Arc<Self>, node: u32, handle: u64, blocks: std::ops::Range<u32>) -> Option<(std::ops::Range<u32>, u32)> {
+        let end = self.sizes[node as usize].div_ceil(PAGE as u64) as u32;
         let mut l = self.launches.lock().unwrap();
-        if let Some(l) = l.iter_mut().rev().find(|l| l.files.contains(&node) && l.since.elapsed() < WINDOW) {
-            if self.loud { eprintln!("{:>8.2} мс узел {node}: просят {blocks:?}, вперёд {ahead}", l.since.elapsed().as_secs_f64() * 1e3) }
-            let end = self.sizes[node as usize].div_ceil(PAGE as u64) as u32;
-            l.touched.extend((blocks.start..(blocks.end + ahead).min(end)).map(|b| (node, b)));
+        let mut l = l.iter_mut().rev().find(|l| l.files.contains(&node) && l.since.elapsed() < WINDOW);
+        let own = l.as_ref().is_some_and(|l| l.program && l.node == node);
+        let ahead = self.flow.lock().unwrap().entry(handle).or_default().step(blocks.clone(), AHEAD[!own as usize]).map(|(r, hold)| (r.start.min(end)..r.end.min(end), hold)).filter(|(r, _)| !r.is_empty());
+        if let Some(l) = &mut l {
+            if self.loud { eprintln!("{:>8.2} мс узел {node}: просят {blocks:?}, вперёд {ahead:?}", l.since.elapsed().as_secs_f64() * 1e3) }
+            l.touched.extend(blocks.chain(ahead.iter().flat_map(|a| a.0.clone())).map(|b| (node, b)));
             if !l.raised { l.raised = true; self.raise(l.node, l.program) }
         }
         ahead
     }
 
-    fn finish(&self, l: Launch) { let _ = self.to_mind.lock().unwrap().send(l); }
+    /// Просьбу, пришедшую в `began`, только что исполнили.
+    fn waited(&self, node: u32, began: Instant) {
+        if let Some(l) = self.launches.lock().unwrap().iter_mut().rev().find(|l| l.files.contains(&node)) { l.waited += began.elapsed() }
+        *self.last_read.lock().unwrap() = Instant::now();
+        if !self.messy.swap(true, Ordering::SeqCst) { let _ = self.to_mind.lock().unwrap().send(None); }
+    }
+
+    fn finish(&self, l: Launch) { let _ = self.to_mind.lock().unwrap().send(Some(l)); }
 }
 
 fn attr(ino: u64, kind: FileType, size: u64, mode: u32, mtime: i64) -> FileAttr {
@@ -171,31 +203,41 @@ impl Filesystem for View {
             let mut l = self.live.launches.lock().unwrap();
             match l.iter_mut().find(|l| l.pid == req.pid() && l.since.elapsed() < WINDOW) {
                 Some(l) => { l.files.insert(node); }
-                None => l.push(Launch { node, pid: req.pid(), since: Instant::now(), files: [node].into(), touched: vec![], raised: false, program: flags.0 & FOR_EXEC != 0 }),
+                None => l.push(Launch { node, pid: req.pid(), since: Instant::now(), files: [node].into(), touched: vec![], waited: Duration::ZERO, raised: false, program: flags.0 & FOR_EXEC != 0 }),
             }
         }
-        reply.opened(FileHandle(0), FopenFlags::FOPEN_KEEP_CACHE);
+        reply.opened(FileHandle(self.live.opened.fetch_add(1, Ordering::Relaxed)), FopenFlags::FOPEN_KEEP_CACHE);
     }
 
-    fn release(&self, _: &Request, ino: INodeNo, _: FileHandle, _: OpenFlags, _: Option<LockOwner>, _: bool, reply: ReplyEmpty) {
+    fn release(&self, _: &Request, ino: INodeNo, handle: FileHandle, _: OpenFlags, _: Option<LockOwner>, _: bool, reply: ReplyEmpty) {
         reply.ok();
+        self.live.flow.lock().unwrap().remove(&handle.0);
         let node = (ino.0 - 1) as u32;
         let mut l = self.live.launches.lock().unwrap();
         if let Some(k) = l.iter().position(|l| l.node == node) { let l = l.remove(k); self.live.finish(l) }
     }
 
-    fn read(&self, _: &Request, ino: INodeNo, _: FileHandle, offset: u64, size: u32, _: OpenFlags, _: Option<LockOwner>, reply: ReplyData) {
+    fn read(&self, _: &Request, ino: INodeNo, handle: FileHandle, offset: u64, size: u32, _: OpenFlags, _: Option<LockOwner>, reply: ReplyData) {
         let node = (ino.0 - 1) as u32;
         let page = PAGE as u64;
+        let began = Instant::now();
         let (from, to) = ((offset / page) as u32, (offset + size as u64).div_ceil(page) as u32);
         let Some((len, places)) = self.live.pages(node, from..to) else { return reply.data(&[]) };
-        let ahead = self.live.notice(node, from..from + places.len() as u32);
+        let ahead = self.live.notice(node, handle.0, from..from + places.len() as u32);
         let Some(got) = places.iter().map(|p| fetch(&self.live.desk, p)).collect::<Option<Vec<_>>>() else { return reply.error(Errno::EIO) };
         let bytes: Vec<u8> = got.iter().flat_map(|p| p.bytes()).copied().collect();
         let start = (offset % page) as usize;
         let end = (len.saturating_sub(from as u64 * page) as usize).min(start + size as usize).min(bytes.len());
         reply.data(bytes.get(start..end).unwrap_or(&[]));
-        if ahead > 0 { let _ = self.live.to_carrier.lock().unwrap().send((node, to..to + ahead)); }
+        self.live.waited(node, began);
+        let Some((ahead, hold)) = ahead else { return };
+        let Some((_, places)) = self.live.pages(node, ahead.clone()) else { return };
+        let to = self.live.to_carriers.lock().unwrap();
+        let mut at = ahead.start;
+        for run in places.chunk_by(|a, b| matches!((a, b), (Place::In(p, _), Place::In(q, _)) if p.id == q.id)) {
+            let _ = to.send((node, at, run.to_vec(), hold));
+            at += run.len() as u32;
+        }
     }
 
     fn readdir(&self, _: &Request, ino: INodeNo, _: FileHandle, offset: u64, mut reply: ReplyDirectory) {
@@ -216,30 +258,52 @@ impl Filesystem for View {
     }
 }
 
-/// Носильщик: читает вперёд за тем, кто читает подряд.
-fn carry(live: Arc<Live>, from: Receiver<(u32, std::ops::Range<u32>)>) {
-    for (node, blocks) in from {
-        let Some((_, places)) = live.pages(node, blocks.clone()) else { continue };
-        let bytes: Vec<u8> = places.iter().map_while(|p| fetch(&live.desk, p)).flat_map(|p| p.bytes().to_vec()).collect();
-        live.store(node, blocks.start, &bytes)
+/// Носильщик: готовит вперёд для того, кто читает подряд. Их по одному на ядро.
+fn carry(live: Arc<Live>, from: Arc<Mutex<Receiver<Load>>>) {
+    loop {
+        let Ok((node, first, places, hold)) = ({ from.lock().unwrap().recv() }) else { return };
+        let Some(got) = places.iter().map(|p| fetch(&live.desk, p)).collect::<Option<Vec<_>>>() else { continue };
+        let got: Vec<_> = (first..).zip(&got).collect();
+        for run in got.split(|x| x.0 == hold).filter(|r| !r.is_empty()) {
+            let bytes: Vec<u8> = run.iter().flat_map(|x| x.1.bytes()).copied().collect();
+            live.store(node, run[0].0, &bytes)
+        }
     }
 }
 
-/// Ум в своём потоке: учится на запусках, раз в минуту смотрит, что остыло. Запуски его не ждут.
-fn think(live: Arc<Live>, from: Receiver<Launch>, taste: Taste) {
+/// Ум в своём потоке: учится на запусках, раз в минуту смотрит, что остыло, и убирает со стола, когда секунду никто не
+/// читал. Запуски его не ждут.
+fn think(live: Arc<Live>, from: Receiver<Option<Launch>>, taste: Taste) {
+    // учёба уступает ядра процессора тем, кто читает; потоки, которые она заведёт, уступают тоже
+    unsafe { libc::setpriority(libc::PRIO_PROCESS, 0, 10); }
+    let (mut looked, mut messy) = (Instant::now(), false);
     loop {
-        let done = match from.recv_timeout(Duration::from_secs(60)) {
-            Ok(l) => learn(&live.shared, l.node, l.touched, l.program, now(), taste).map(|_| {
-                let s = live.shared.read();
-                if let Some(g) = s.groups.iter().find(|g| g.node == l.node) { println!("выучил {}: касаний {}, ступень {}, место {:?}, подъём {:?} мкс", s.path(l.node).display(), g.touched.len(), g.step, g.place, g.lift) }
-            }),
-            Err(RecvTimeoutError::Timeout) => tick(&live.shared, now(), taste).map(|_| ()),
+        let mut lessons = Vec::new();
+        match from.recv_timeout(Duration::from_secs(if messy { 1 } else { 60 })) {
+            Ok(Some(l)) => lessons.push(l),
+            Ok(None) => {}
+            Err(RecvTimeoutError::Timeout) => {}
             Err(RecvTimeoutError::Disconnected) => return,
-        };
-        if let Err(e) = done { eprintln!("ум: {e}") }
-        if live.busy.load(Ordering::SeqCst) == 0 { live.desk.clear() }
-        let late: Vec<Launch> = { let mut l = live.launches.lock().unwrap(); let k = l.iter().position(|l| l.since.elapsed() >= WINDOW); k.map(|k| l.remove(k)).into_iter().collect() };
-        for l in late { live.finish(l) }
+        }
+        // программа работает долго, а запуск уже кончился
+        let mut l = live.launches.lock().unwrap();
+        while let Some(k) = l.iter().position(|l| l.since.elapsed() >= WINDOW) { lessons.push(l.remove(k)) }
+        drop(l);
+        for l in lessons {
+            // мелкий файл из уже поднятой упаковки никого не задержал: учиться не на чем, а учёба стоила бы дороже
+            if !l.program && l.waited < WORTH { continue }
+            let began = Instant::now();
+            if let Err(e) = learn(&live.shared, l.node, l.touched, l.program, now(), taste) { eprintln!("ум: {e}") }
+            let s = live.shared.read();
+            if let Some(g) = s.groups.iter().find(|g| g.node == l.node) { println!("выучил {}: касаний {}, ступень {}, место {:?}, подъём {:?} мкс, за {} мс", s.path(l.node).display(), g.touched.len(), g.step, g.place, g.lift, began.elapsed().as_millis()) }
+        }
+        if looked.elapsed().as_secs() >= 60 {
+            looked = Instant::now();
+            if let Err(e) = tick(&live.shared, now(), taste) { eprintln!("ум: {e}") }
+        }
+        let quiet = live.last_read.lock().unwrap().elapsed() >= Duration::from_secs(1) && live.busy.load(Ordering::SeqCst) == 0;
+        messy = !quiet && live.messy.load(Ordering::SeqCst);
+        if quiet && live.messy.swap(false, Ordering::SeqCst) { live.desk.clear() }
     }
 }
 
@@ -261,7 +325,7 @@ pub fn serve(shared: Shared, at: &Path, taste: Taste) -> io::Result<()> {
     let ((send, receive), (send_ahead, receive_ahead)) = (channel(), channel());
     let desk = shared.desk();
     let sizes = shared.read().nodes.iter().map(|n| if let Kind::File { size, .. } = n.kind { size } else { 0 }).collect();
-    let live = Arc::new(Live { shared, desk, sizes, voice: OnceLock::new(), launches: Default::default(), flow: Default::default(), to_mind: Mutex::new(send), to_carrier: Mutex::new(send_ahead), busy: AtomicUsize::new(0), loud: std::env::var_os("UIA_LOUD").is_some() });
+    let live = Arc::new(Live { shared, desk, sizes, voice: OnceLock::new(), launches: Default::default(), flow: Default::default(), opened: AtomicU64::new(1), to_mind: Mutex::new(send), messy: AtomicBool::new(false), last_read: Mutex::new(Instant::now()), to_carriers: Mutex::new(send_ahead), busy: AtomicUsize::new(0), loud: std::env::var_os("UIA_LOUD").is_some() });
     let mut config = Config::default();
     config.mount_options = vec![MountOption::RO, MountOption::FSName("uia".into()), MountOption::DefaultPermissions];
     config.acl = SessionACL::All;
@@ -284,7 +348,8 @@ pub fn serve(shared: Shared, at: &Path, taste: Taste) -> io::Result<()> {
     });
     let _ = live.voice.set(session.notifier());
     std::thread::spawn({ let live = live.clone(); move || think(live, receive, taste) });
-    std::thread::spawn({ let live = live.clone(); move || carry(live, receive_ahead) });
+    let receive_ahead = Arc::new(Mutex::new(receive_ahead));
+    for _ in 0..std::thread::available_parallelism().map_or(4, |c| c.get()) { std::thread::spawn({ let (live, from) = (live.clone(), receive_ahead.clone()); move || carry(live, from) }); }
     println!("готово");
     session.run()
 }

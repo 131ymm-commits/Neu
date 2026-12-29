@@ -32,6 +32,7 @@ const UNIT: usize = 16;
 /// Сколько страниц в быстрой упаковке.
 const QUICK: usize = 64;
 const DAY: u64 = 86_400;
+const HOUR: u64 = 3600;
 
 fn unread() -> io::Error { io::Error::other("страница не читается") }
 
@@ -276,25 +277,41 @@ pub fn learn(shared: &Shared, node: u32, touched: Vec<(u32, u32)>, program: bool
     };
     let mut known: std::collections::HashSet<_> = g.touched.iter().copied().collect();
     let more: Vec<_> = touched.into_iter().filter(|t| known.insert(*t)).collect();
-    let (first, news) = (g.last == 0, !more.is_empty());
+    let (was, news) = (g.last, !more.is_empty());
+    let first = was == 0;
     g.touched.extend(more);
     if g.touched.is_empty() { return Ok(()) }
     g.last = now;
     if first && !program { return shared.note(Note::Group(id, g)) }
-    if !news && !g.place.is_empty() { shared.note(Note::Used(id, now))?; return shift(shared, id, g, taste, now).map(|_| ()) }
+    // отметка «пользовались» — не чаще раза в час: правило считает сутками, а каждая запись изнашивает память телефона
+    if !news && !g.place.is_empty() {
+        if now.saturating_sub(was) >= HOUR { shared.note(Note::Used(id, now))? }
+        return shift(shared, id, g, taste, now).map(|_| ())
+    }
     let pages = shared.read().pages_of(&g.touched);
     let homes = { let s = shared.read(); let mut h: Vec<u32> = pages.iter().filter_map(|&i| s.home[i as usize]).map(|l| l.pack).collect(); h.sort(); h.dedup(); h };
     let old = std::mem::take(&mut g.packs);
     let made = [copy(shared, &pages, 1, taste)?, copy(shared, &pages, 2, taste)?];
     let place = |p: &[u32]| -> u64 { let s = shared.read(); p.iter().filter_map(|&k| s.env.cells.info[k as usize].as_ref()).map(|k| k.spec.len as u64).sum() };
     g.place = vec![0, place(&made[0]), place(&made[1])];
-    g.lift = vec![shared.time(&homes), shared.time(&made[0]), shared.time(&made[1])];
+    g.lift = lifts(shared, [&homes, &made[0], &made[1]]);
     g.step = wanted(&g, taste, now);
     let mut go = old;
     for (k, p) in made.into_iter().enumerate() { if k + 1 == g.step as usize { g.packs = p } else { go.extend(p) } }
     shared.note(Note::Group(id, g))?;
     shared.retire(&go)?;
     Ok(())
+}
+
+/// Сколько поднимать каждый набор, мкс. До трёх заходов по очереди, берётся лучший: соседи по машине подъём только
+/// замедляют. Долгое меряется один раз, там помеха мала.
+fn lifts(shared: &Shared, sets: [&[u32]; 3]) -> Vec<u64> {
+    let (mut best, began) = (vec![u64::MAX; 3], Instant::now());
+    for _ in 0..3 {
+        for (b, s) in best.iter_mut().zip(sets) { *b = shared.time(s).min(*b) }
+        if began.elapsed().as_millis() > 200 { break }
+    }
+    best
 }
 
 /// Прошло время: переложить группы, которым правило теперь велит другую ступень. Возвращает, сколько переложено.
