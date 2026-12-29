@@ -6,7 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/$1"
 lib=$(sed -n '/lean_lib/,$ s/^name = "\(.*\)"/\1/p' lakefile.toml | head -1)
-lake build 2>&1 | grep -v '^✔'
+lake build 2>&1 | grep -v '^✔\|^trace: \|consider adding `module`\|Ran .*:irArts'
 lake env lean "$lib/Audit.lean" > .lake/axioms.txt
 python3 - .lake/axioms.txt "$lib/Audit.lean" <<'P'
 import re, sys

@@ -66,7 +66,7 @@ theorem exists_long {X : Type*} (S : Finset X) (E : X → List Bool) (hE : Funct
     (hk : 2 ^ k ≤ S.card) : ∃ x ∈ S, k ≤ (E x).length := by
   classical
   by_contra h
-  push_neg at h
+  push Not at h
   have hsub : S.image (fun x => num (E x)) ⊆ Finset.Ico 1 (2 ^ k) := by
     intro m hm
     obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hm
@@ -113,6 +113,7 @@ theorem exact_price [Fintype G] (E : X → List Bool) (hE : Function.Injective E
 theorem orbit_needs (x : X) [Fintype (orbit G x)] (A : X → List Bool) (hA : Function.Injective A) :
     ∃ y ∈ orbit G x, Nat.log 2 (Fintype.card (orbit G x)) ≤ (A y).length := by
   classical
+  haveI : Nonempty (orbit G x) := ⟨⟨x, mem_orbit_self x⟩⟩
   obtain ⟨y, hy, h⟩ := exists_long (orbit G x).toFinset A hA
     (k := Nat.log 2 (Fintype.card (orbit G x)))
     (by rw [Set.toFinset_card]; exact Nat.pow_log_le_self 2 Fintype.card_ne_zero)

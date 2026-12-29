@@ -102,6 +102,7 @@ variable [Fintype P] [Fintype Q] [Fintype R] [DecidableEq I] [DecidableEq J] [De
 def touch (c : P → I) (d : Q → J) (π : P ≃ Q) (i : I) : Finset J :=
   (Finset.univ.filter (fun p => c p = i)).image (fun p => d (π p))
 
+omit [Fintype R] in
 /-- Две раскладки подряд: поднимать не больше, чем поднимала бы вторая ради всего, что тронула первая. -/
 theorem touch_comp (c : P → I) (d : Q → J) (e : R → K) (π : P ≃ Q) (ρ : Q ≃ R) (i : I) :
     touch c e (π.trans ρ) i ⊆ (touch c d π i).biUnion (touch d e ρ) := by
@@ -110,6 +111,7 @@ theorem touch_comp (c : P → I) (d : Q → J) (e : R → K) (π : P ≃ Q) (ρ 
   obtain ⟨p, hp, rfl⟩ := hk
   exact ⟨d (π p), ⟨p, hp, rfl⟩, π p, rfl, rfl⟩
 
+omit [Fintype R] in
 /-- Поэтому размахи перемножаются: `a` упаковок на страницу и `b` на упаковку — не больше `a * b`. -/
 theorem touch_card_comp (c : P → I) (d : Q → J) (e : R → K) (π : P ≃ Q) (ρ : Q ≃ R) (i : I) {a b : ℕ}
     (ha : (touch c d π i).card ≤ a) (hb : ∀ j, (touch d e ρ j).card ≤ b) :
@@ -117,6 +119,7 @@ theorem touch_card_comp (c : P → I) (d : Q → J) (e : R → K) (π : P ≃ Q)
   (Finset.card_le_card (touch_comp c d e π ρ i)).trans
     ((Finset.card_biUnion_le_card_mul _ _ b fun j _ => hb j).trans (Nat.mul_le_mul_right b ha))
 
+omit [Fintype P] in
 /-- Ниже не прыгнуть: `H` нужных букв при упаковках не больше `b` занимают не меньше `|H| / b` упаковок. -/
 theorem hot_lower (d : Q → J) (π : P ≃ Q) (H : Finset P) {b : ℕ}
     (hb : ∀ j, (Finset.univ.filter (fun q => d q = j)).card ≤ b) :
@@ -124,7 +127,7 @@ theorem hot_lower (d : Q → J) (π : P ≃ Q) (H : Finset P) {b : ℕ}
   refine Finset.card_le_mul_card_image _ b fun j _ => ?_
   refine le_trans ?_ (hb j)
   refine Finset.card_le_card_of_injOn π (fun p hp => ?_) π.injective.injOn
-  simp only [Finset.coe_filter, Set.mem_setOf_eq, Finset.mem_univ, true_and] at hp ⊢
+  simp only [Finset.coe_filter, Set.mem_ofPred_eq, Finset.mem_univ, true_and] at hp ⊢
   exact hp.2
 
 end Touch
@@ -148,9 +151,9 @@ theorem hot_reached {n b : ℕ} (hb : 0 < b) (H : Finset (Fin n)) :
     rw [Finset.mem_range, Nat.div_lt_iff_lt_mul hb]
     have h1 := hπ p hp
     have h2 : H.card ≤ (H.card + b - 1) / b * b := by
-      have := Nat.div_add_mod (H.card + b - 1) b
-      have := Nat.mod_lt (H.card + b - 1) hb
-      rw [Nat.mul_comm] at *
+      have h3 := Nat.div_add_mod (H.card + b - 1) b
+      have h4 := Nat.mod_lt (H.card + b - 1) hb
+      rw [Nat.mul_comm ((H.card + b - 1) / b) b]
       omega
     omega
   simpa using Finset.card_le_card this

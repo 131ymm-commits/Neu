@@ -30,8 +30,8 @@ theorem Within.comp {c : P → B} {f g : (P → A) → (P → A)} (hf : Within c
 def layer (A : Type*) (c : P → B) : Subgroup (Perm (P → A)) where
   carrier := {g | Within c g ∧ Within c g.symm}
   one_mem' := ⟨fun _ _ _ h => h, fun _ _ _ h => h⟩
-  mul_mem' := fun {f g} hf hg => ⟨hf.1.comp hg.1, hg.2.comp hf.2⟩
-  inv_mem' := fun {_} hg => ⟨hg.2, hg.1⟩
+  mul_mem' := fun hf hg => ⟨hf.1.comp hg.1, hg.2.comp hf.2⟩
+  inv_mem' := fun hg => ⟨hg.2, hg.1⟩
 
 /-- Слои вложены: упаковки `d` крупнее упаковок `c` — слой `d` больше. -/
 theorem layer_mono {c : P → B} {d : P → D} (h : ∀ p q, c p = c q → d p = d q) :
@@ -112,7 +112,7 @@ theorem level_mul_le (nested : ∀ k p q, c k p = c k q → c (k + 1) p = c (k +
       ((level_le_iff nested h k).mp ((le_max_right _ _).trans_eq hk.symm))
 
 theorem level_inv (g : Perm (P → A)) : level c g⁻¹ = level c g := by
-  simp only [level, Set.mem_setOf_eq, inv_mem_iff]
+  simp only [level, Set.mem_ofPred_eq, inv_mem_iff]
 
 end Level
 
