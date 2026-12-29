@@ -1,6 +1,6 @@
 """ONION-13, на раннере (root): раскладывает группы программ, собирает образы, показывает их контейнеру, заставляет систему забыть прочитанное и пишет ответ.
-python3 -B host.py toy|trial|place|cli|gui ПАПКА_ВЫВОДА [ЗЕРНО]; для place — ещё в окружении GROUPS13 (буквы R X O V), KINDS (виды для всей группы разом) и OWN (виды, где каждая программа в своём образе), буквы CODE. Сами программы запускает только inner.py внутри контейнера без сети."""
-import hashlib, json, os, random, re, select, shutil, subprocess, sys, threading, time
+python3 -B host.py toy|trial|look|speed|place|cli|gui ПАПКА_ВЫВОДА [ЗЕРНО]; для place — ещё в окружении GROUPS13 (буквы R X O V), KINDS (виды для всей группы разом) и OWN (виды, где каждая программа в своём образе), буквы CODE. Сами программы запускает только inner.py внутри контейнера без сети."""
+import hashlib, json, os, random, re, select, shutil, stat, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from pathlib import Path
@@ -9,8 +9,8 @@ CACHES = Path(os.environ.get("CACHES", "/home/runner/neu-cache-all")); DW = Path
 CLONES = "photocraft vectorcraft filmcraft wordcraft gridcraft soundcraft lightcraft designcraft deckcraft effectcraft cadcraft figcraft texturecraft materialcraft loopcraft stencilcraft boxcraft craft-anything".split()
 PLAIN, PHONE, TIGHT, DWARFS, TIDY = "обычный диск", "телефон", "тесный", "DwarFS", "DwarFS, чистит кеш"
 FOLDER = {PLAIN: "plain", PHONE: "phone", TIGHT: "tight", DWARFS: "dwarfs", TIDY: "dwarfs"}; KINDS = [PLAIN, PHONE, TIGHT, DWARFS]
-DENSE = ["-C1048576", "-Eztailpacking,fragments"]          # без dedupe: с ним сборщик работает в один поток (compress.c, z_erofs_mt_init); с all-fragments поиска повторов не было бы вовсе (там же, z_erofs_compress_dedupe)
-SEEK = ["-C1048576", "-Eztailpacking,fragments,dedupe"]
+DENSE = ["-C1048576", "-Efragments"]          # без ztailpacking: вместе с fragments erofs-utils 1.9.1 портит несжимаемый хвост последнего файла (проверено на заглушках 29.12.2026, исправлено в 1.9.3; DEVIATIONS.md). Без dedupe: с ним сборщик работает в один поток (compress.c, z_erofs_mt_init); с all-fragments поиска повторов не было бы вовсе (там же, z_erofs_compress_dedupe)
+SEEK = ["-C1048576", "-Efragments,dedupe"]
 EROFS = {PHONE: ["-zlz4hc,9", "-C262144"], "телефон, кусок 4 КиБ": ["-zlz4hc,9"], "телефон, кусок 4 КиБ, ищет повторы": ["-zlz4hc,9", "-Ededupe,fragments"], TIGHT: ["-zzstd,level=22", *DENSE], "тесный, ищет повторы": ["-zzstd,level=22", *SEEK], "тесный, lzma": ["-zlzma,level=9", *DENSE]}
 # «ищет повторы» — только вместе с fragments: без неё erofs-utils 1.9.1 после первого несжимаемого файла молча теряет все следующие (проверено на заглушках 29.12.2026, DEVIATIONS.md)
 LEVEL = {DWARFS: [], "DwarFS, ищет повторы везде": ["-S26", "-B64"], "DwarFS, предел": ["-l9"]}          # по умолчанию DwarFS ищет повторы только в текущем блоке, 16 МиБ
@@ -32,12 +32,16 @@ def digest(p):
         while b := f.read(1 << 20): h.update(b)
     return h.hexdigest()
 def prints(d):
-    """Отпечаток каждого файла папки; второе имя того же файла второй раз не читается."""
+    """Отпечаток каждого файла папки; второе имя того же файла второй раз не читается. Файл, который не открылся, вместо отпечатка получает текст ошибки."""
     seen, found = {}, {}
-    for p in files(d):
-        i = p.stat().st_ino
-        if i not in seen: seen[i] = digest(p)
-        found[str(p.relative_to(d))] = seen[i]
+    for at, _, names in os.walk(d):
+        for p in (Path(at, n) for n in names):
+            try:
+                s = p.lstat()
+                if not stat.S_ISREG(s.st_mode): continue
+                if s.st_ino not in seen: seen[s.st_ino] = digest(p)
+                found[str(p.relative_to(d))] = seen[s.st_ino]
+            except OSError as e: found[str(p.relative_to(d))] = f"не читается: {e.strerror}"
     return found
 
 # ---------- программы ----------
@@ -107,7 +111,8 @@ def show(groups, answer):
         want = prints(SRC / g)
         for k in KINDS:
             if k == DWARFS: serve(g)
-            same[f"{NAME[g]}, {k}"] = prints(VIEW / FOLDER[k] / g) == want; calm()
+            got = prints(VIEW / FOLDER[k] / g); same[f"{NAME[g]}, {k}"] = got == want; calm()
+            if got != want: note("не те же файлы:", NAME[g], k, [p for p in want.keys() | got.keys() if want.get(p) != got.get(p)][:5])
     answer["файлы те же"] = same; assert all(same.values()), same; note("смонтировано, файлы те же")
 def read(kind, g): return int(Path(f"/sys/block/{Path(LOOP[kind, g]).name}/stat").read_text().split()[2]) * 512
 def drop():
@@ -140,11 +145,33 @@ def opened(image, kind):
     else: p = raise_dwarfs(image, at)
     try: yield at
     finally: let_go(at, p); at.rmdir()
+def spoiled(a, b):
+    """Где разошлись два файла: первый и последний другой байт."""
+    try: a, b = a.read_bytes(), b.read_bytes()
+    except OSError as e: return f"не читается: {e.strerror}"
+    n, step = min(len(a), len(b)), 4096; parts = [i for i in range(0, n, step) if a[i:i + step] != b[i:i + step]]
+    if not parts: return {"байт": len(a), "в образе": len(b)}
+    other = lambda i: [j for j in range(i, min(i + step, n)) if a[j] != b[j]]; start = other(parts[0])[0]
+    return {"байт": len(a), "в образе": len(b), "первый другой": start, "последний другой": other(parts[-1])[-1], "от первого до конца": len(a) - start}
 def flaws(image, kind, src):
-    """Чем содержимое образа отличается от папки, из которой он собран. Пустой ответ — ничем."""
+    """Чем содержимое образа отличается от папки, из которой он собран. Пустой ответ — ничем. Для первых пяти испорченных файлов — где именно."""
     want = prints(src)
-    with opened(image, kind) as at: got = prints(at)
-    return {} if got == want else {"файлов положили": len(want), "нет в образе": sum(p not in got for p in want), "другие байты": sum(p in got and got[p] != h for p, h in want.items()), "лишние": sum(p not in want for p in got)}
+    with opened(image, kind) as at: got = prints(at); other = [p for p, h in want.items() if got.get(p, h) != h]; where = {p: spoiled(src / p, at / p) for p in other[:5]}
+    return {} if got == want else {"файлов положили": len(want), "нет в образе": sum(p not in got for p in want), "другие байты": len(other), "лишние": sum(p not in want for p in got), "где": where}
+OLD = {"прежний тесный": ["-zzstd,level=3", "-C1048576", "-Eztailpacking,fragments"], "прежний, кусок 4 КиБ, ищет повторы": ["-zlz4hc,9", "-Ededupe"]}          # обе настройки теряли байты, и сборщик молчал
+def shake(answer, sets=40):
+    """Проверка самих сборщиков: случайные маленькие папки, у многих файлов несжимаемый хвост. Две прежние настройки идут рядом: их проверка обязана поймать."""
+    owned(IMG); body = Path("/usr/bin/python3").resolve().read_bytes(); EROFS.update(OLD); hurt = dict.fromkeys([*CODE.values(), *OLD], 0); total = 0; f = IMG / "shake.img"
+    for seed in range(sets):
+        r = random.Random(seed); d = owned(W / "shake" / str(seed)); common = r.randbytes(40000); tail = r.random() < 0.6
+        for i in range(r.randrange(1, 9)):
+            parts = []
+            for _ in range(r.randrange(1, 6)): n, at = int(10 ** r.uniform(0.5, 5.2)), r.randrange(len(body) - 200000); parts.append(r.choice([body[at:at + n], body[at:at + n], r.randbytes(n), bytes(n), common[:n], b"one line of a text\n" * (n // 19 + 1)]))
+            (d / f"f{i}").write_bytes(b"".join(parts) + (r.randbytes(r.randrange(1, 9000)) if tail else b"")); total += 1
+        for k in hurt: build(d, f, k); hurt[k] += bool(flaws(f, k, d)); f.unlink()
+        shutil.rmtree(d)
+    for k in OLD: del EROFS[k]
+    answer["сборщики на случайных папках"] = {"папок": sets, "файлов": total, "испорчено папок": hurt}; note("сборщики на случайных папках", answer["сборщики на случайных папках"])
 
 # ---------- контейнер ----------
 class Box:
@@ -242,6 +269,7 @@ if __name__ == "__main__":
     if what in ("toy", "speed"): programs = toys()
     elif what == "trial": programs = {**commands(["loopcraft", "boxcraft", "soundcraft"]), **releases(["loopcraft", "boxcraft", "soundcraft"])}
     elif what == "place": want = os.environ["GROUPS13"]; programs = {**(commands(CLONES) if set(want) - {"V"} else {}), **(releases(CLONES) if "V" in want else {})}
+    elif what == "look": programs = releases(["loopcraft"])
     elif what == "cli": programs = commands(CLONES)
     elif what == "gui": programs = releases(CLONES)
     tidy(); note("программы на месте:", {g: len(v) for g, v in programs.items()})
@@ -251,9 +279,12 @@ if __name__ == "__main__":
         if all(f.exists() for f in two): answer["попутно"]["две сборки химеры"] = {"байт": [f.stat().st_size for f in two], "совпали": digest(two[0]) == digest(two[1])}
         kinds = [CODE[c] for c in os.environ["KINDS"]]; place(want, kinds, [CODE[c] for c in os.environ["OWN"]], programs, answer, save)
     elif what == "speed": speed(programs, answer, save)
+    elif what == "look":                                                            # тот самый образ, который в пробе вышел испорченным: прежняя настройка и новая
+        owned(IMG); EROFS.update({**OLD, "новый тесный": ["-zzstd,level=3", *DENSE]}); f = IMG / "look.img"
+        for k in ("прежний тесный", "новый тесный"): answer[k] = {"собран": build(SRC / "V", f, k), "испорчено": flaws(f, k, SRC / "V") or "ничего"}; note(k, answer[k])
     else:
         quick = [k for k in CODE.values() if k != ALONE[0]]          # «тесный, ищет повторы» на случайных байтах игрушки собирается со скоростью 100 МБ в час (первая попытка, 29.12.2026)
-        if what == "toy": place("RXV", quick, quick, programs, answer, save)
+        if what == "toy": shake(answer); place("RXV", quick, quick, programs, answer, save)
         if what == "trial": EROFS[TIGHT][0] = "-zzstd,level=3"; place("RV", quick, [PHONE, TIGHT, DWARFS], programs, answer, save)          # слабое сжатие: проверяется цепочка, а не числа
         shown = {g: v for g, v in programs.items() if g != "O"}; show(shown, answer); save(); start(shown, programs)
         feeds = launches(shown, {"toy": 3, "trial": 2, "cli": 7, "gui": 5}[what], seed, answer, save)
