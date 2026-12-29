@@ -1,6 +1,22 @@
 {
  "приостановок": 0,
- "меньше всего свободно, ГБ": 13.84,
- "самые тяжёлые пакеты, ГБ": {},
+ "меньше всего свободно, ГБ": 4.99,
+ "самые тяжёлые пакеты, ГБ": {
+  "vectorcraft_engine": 6.6,
+  "lightcraft_ui_egui": 3.0,
+  "photocraft_engine_core": 2.9,
+  "figcraft_engine": 2.5,
+  "craft_ui_patterns": 2.2,
+  "craft_imaging": 2.2,
+  "vectorcraft_doc": 2.2,
+  "acadrust": 2.2,
+  "effectcraft_ui_egui": 2.2,
+  "lightcraft_engine": 2.1,
+  "craft_ui_contract": 2.0,
+  "vectorcraft_eps": 2.0,
+  "cadcraft_engine": 2.0,
+  "effectcraft_engine": 1.9,
+  "craft_anything_engine": 1.9
+ },
  "ждали": {}
 }
