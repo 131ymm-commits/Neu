@@ -145,7 +145,9 @@ def main(base, job="chimera"):
     n["запуск, мс"] = {c: v["запуск, мс"] for c, v in small.items()}; by_one = {k: sum(v["xz -9, байт"][k] for v in small.values()) for k in "РО"}; n["место"]["архив каждой по отдельности, байт"] = by_one; n["место"]["сжатые раздельные к сжатой химере"]["xz -9, каждая отдельно, Р"] = round(by_one["Р"] / pack["химера, xz -9"], 3)
     n["причины"] = {f.name.removeprefix("onion10_cause_"): {"перемены": read(f.name.removeprefix("onion10_"), "cause")["перемены"], **proven(read(f"again1_{f.name.split('_')[2]}", "again"), read(f.name.removeprefix("onion10_"), "again"))} for f in sorted(base.glob("onion10_cause_*")) if (f / "again.json").exists()}
     if has("cause_soundcraft_own", "judge_причина"): n["причины"]["soundcraft_own"] = {"перемены": read("cause_soundcraft_own", "cause")["перемены"], **proven_own(read("judge1_soundcraft", "judge_обычная"), read("cause_soundcraft_own", "judge_причина"))}
-    if has("again2_wordcraft", "again"): n["ответ решает случай"] = {"программа": "wordcraft", **chance(read("again2_wordcraft", "again"))}
+    if has("again2_wordcraft", "again"):
+        shaky = read("again2_wordcraft", "again"); n["ответ решает случай"] = {"программа": "wordcraft", **chance(shaky), "прогон судьи → сколько из них негодны из-за самой отдельной программы": {r: sum(q in read(f"judge{r}_wordcraft", "judge_обычная")["вопросы"]["негодные"] for q in shaky["вопросы"]) for r in (1, 2, 3) if has(f"judge{r}_wordcraft", "judge_обычная")}}
+        if has("again3_wordcraft", "again"): n["ответ решает случай"]["ещё раз, на последней химере"] = chance(read("again3_wordcraft", "again"))
     if (HERE.parent / "contents.json").exists(): n["содержимое файлов"] = json.loads((HERE.parent / "contents.json").read_text())          # считает contents.py по файлам, которые сохранил повтор спорных вопросов
     n["круги исправлений"] = []
     for j in ("chimera2", "chimera3"):
