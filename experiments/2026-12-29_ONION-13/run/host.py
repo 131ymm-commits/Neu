@@ -275,8 +275,8 @@ if __name__ == "__main__":
     tidy(); note("программы на месте:", {g: len(v) for g, v in programs.items()})
     if what == "place":
         answer["попутно"] = {f"photocraft-cli {whose}, байт": f.stat().st_size for whose, f in (("издателя", W / "aside/photocraft-cli"), ("наша", SRC / "R/photocraft-cli")) if f.exists()}
-        two = [CACHES / d / "x/обычная/chimera" for d in ("o10-chimera", "o10-chimera-b")]
-        if all(f.exists() for f in two): answer["попутно"]["две сборки химеры"] = {"байт": [f.stat().st_size for f in two], "совпали": digest(two[0]) == digest(two[1])}
+        names = "o10-chimera-52354161989", "o10-chimera-b-52359108535"; two = [CACHES / d / "x/обычная/chimera" for d in names]          # с номером прогона: на просьбу «o10-chimera» кеш отдаёт и «o10-chimera-b», и файл сравнился бы сам с собой
+        if all(f.exists() for f in two): keys = dict(l.split() for l in (CACHES / "found.txt").read_text().splitlines()); assert len({keys[n] for n in names}) == 2, keys; answer["попутно"]["две сборки химеры"] = {"байт": [f.stat().st_size for f in two], "совпали": digest(two[0]) == digest(two[1]), "кеши": [keys[n] for n in names]}
         kinds = [CODE[c] for c in os.environ["KINDS"]]; place(want, kinds, [CODE[c] for c in os.environ["OWN"]], programs, answer, save)
     elif what == "speed": speed(programs, answer, save)
     elif what == "look":                                                            # тот самый образ, который в пробе вышел испорченным: прежняя настройка и новая
