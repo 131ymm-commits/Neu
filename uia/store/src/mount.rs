@@ -2,7 +2,7 @@
 //! что прошлые запуски трогали, поднимается сразу на всех ядрах и кладётся в память ядра, не дожидаясь просьб.
 //! Чего не угадали, то читается по просьбе и запоминается к следующему разу.
 use crate::mind::{Taste, learn, tick};
-use crate::store::{Desk, Kind, PAGE, Place, Shared, fetch};
+use crate::store::{Desk, Kind, PAGE, Pack, Place, Shared, fetch};
 use fuser::{Config, Errno, FileAttr, FileHandle, FileType, Filesystem, FopenFlags, Generation, INodeNo, KernelConfig, LockOwner, MountOption, Notifier, OpenFlags, ReplyAttr, ReplyData, ReplyDirectory, ReplyEmpty, ReplyEntry, ReplyOpen, ReplyStatfs, Request, Session, SessionACL};
 use std::collections::{HashMap, HashSet};
 use std::ffi::{OsStr, OsString};
@@ -59,63 +59,45 @@ impl Live {
         if let (Some(v), true) = (self.voice.get(), n > 0) { let _ = v.store(INodeNo(node as u64 + 1), from, &bytes[..n]); }
     }
 
-    /// Незнакомая программа: что она тронет, неизвестно, а ждёт она на каждом промахе. Поэтому, пока она работает на
-    /// одном ядре, остальные поднимают её всю подряд, сколько поместится на стол.
-    fn raise_whole(self: &Arc<Self>, node: u32) {
-        let packs = {
-            let s = self.shared.read();
-            let Kind::File { pages, .. } = &s.nodes[node as usize].kind else { return };
-            let mut left = self.desk.room.load(Ordering::Relaxed);
-            let mut seen = HashSet::new();
-            let mut packs = Vec::new();
-            for place in s.find(pages).into_iter().flatten() {
-                let Place::In(p, _) = place else { continue };
-                if !seen.insert(p.id) { continue }
-                let Some(rest) = left.checked_sub(p.weight()) else { break };
-                left = rest;
-                packs.push(p)
-            }
-            Arc::new((AtomicUsize::new(0), packs))
-        };
-        let cores = std::thread::available_parallelism().map_or(4, |c| c.get());
-        for _ in 0..(cores - 1).clamp(1, packs.1.len().max(1)) {
-            let (me, packs) = (self.clone(), packs.clone());
-            self.busy.fetch_add(1, Ordering::SeqCst);
-            std::thread::spawn(move || {
-                while let Some(p) = packs.1.get(packs.0.fetch_add(1, Ordering::Relaxed)) { me.desk.lift(p); }
-                me.busy.fetch_sub(1, Ordering::SeqCst);
-            });
-        }
-    }
-
-    /// Поднять всё, что понадобится этому запуску, в порядке надобности, на всех ядрах.
+    /// Поднять всё, что понадобится этому запуску, в порядке надобности, на всех ядрах. Если программу ещё не запускали,
+    /// известно только то, что прочтёт загрузчик. Ждать она будет на каждом следующем промахе, поэтому следом, пока она
+    /// работает на своём ядре, остальные поднимают и весь её файл, сколько поместится на стол.
     fn raise(self: &Arc<Self>, node: u32, program: bool) {
         let began = Instant::now();
-        let work = {
+        // одно дело — одна упаковка; дела — по первому касанию
+        let (fresh, work) = {
             let s = self.shared.read();
-            let Some(g) = s.groups.iter().find(|g| g.node == node) else {
-                drop(s);
-                if program { self.raise_whole(node) }
-                return
-            };
-            // страницы одной упаковки — одно дело; дела — по первому касанию
-            let (mut order, mut jobs): (HashMap<u32, usize>, Vec<Vec<(u32, u32, Place)>>) = (HashMap::new(), Vec::new());
-            for &(n, b) in &g.touched {
+            let known = s.groups.iter().find(|g| g.node == node);
+            let fresh = program && known.is_none_or(|g| g.last == 0);
+            let (mut order, mut jobs): (HashMap<u32, usize>, Vec<(Option<Arc<Pack>>, Vec<(u32, u32, Place)>)>) = (HashMap::new(), Vec::new());
+            for &(n, b) in known.iter().flat_map(|g| &g.touched) {
                 let Kind::File { pages, .. } = &s.nodes[n as usize].kind else { continue };
                 let Some(place) = pages.get(b as usize).and_then(|&p| s.find(&[p])).map(|mut p| p.remove(0)) else { continue };
                 let key = if let Place::In(p, _) = &place { p.id } else { u32::MAX };
                 let k = *order.entry(key).or_insert(jobs.len());
-                if k == jobs.len() { jobs.push(vec![]) }
-                jobs[k].push((n, b, place));
+                if k == jobs.len() { jobs.push((None, vec![])) }
+                jobs[k].1.push((n, b, place));
             }
-            Arc::new((AtomicUsize::new(0), jobs))
+            if fresh && let Kind::File { pages, .. } = &s.nodes[node as usize].kind {
+                let mut left = self.desk.room.load(Ordering::Relaxed);
+                for place in s.find(pages).into_iter().flatten() {
+                    let Place::In(p, _) = place else { continue };
+                    if order.contains_key(&p.id) { continue }
+                    let Some(rest) = left.checked_sub(p.weight()) else { break };
+                    left = rest;
+                    order.insert(p.id, jobs.len());
+                    jobs.push((Some(p), vec![]));
+                }
+            }
+            (fresh, Arc::new((AtomicUsize::new(0), jobs)))
         };
         let cores = std::thread::available_parallelism().map_or(4, |c| c.get());
-        for _ in 0..cores.min(work.1.len()) {
+        for _ in 0..(cores - fresh as usize).max(1).min(work.1.len()) {
             let (me, work) = (self.clone(), work.clone());
             self.busy.fetch_add(1, Ordering::SeqCst);
             std::thread::spawn(move || {
-                while let Some(job) = work.1.get(work.0.fetch_add(1, Ordering::Relaxed)) {
+                while let Some((whole, job)) = work.1.get(work.0.fetch_add(1, Ordering::Relaxed)) {
+                    if let Some(p) = whole { me.desk.lift(p); }
                     let mut job: Vec<_> = job.iter().collect();
                     job.sort_by_key(|j| (j.0, j.1));
                     for run in job.chunk_by(|a, b| a.0 == b.0 && a.1 + 1 == b.1) {
@@ -123,7 +105,9 @@ impl Live {
                         me.store(run[0].0, run[0].1, &bytes.concat());
                     }
                 }
-                if me.busy.fetch_sub(1, Ordering::SeqCst) == 1 { me.desk.clear(); if me.loud { eprintln!("         узел {node}: поднято за {:.2} мс", began.elapsed().as_secs_f64() * 1e3) } }
+                let last = me.busy.fetch_sub(1, Ordering::SeqCst) == 1;
+                if last && me.loud { eprintln!("         узел {node}: поднято за {:.2} мс", began.elapsed().as_secs_f64() * 1e3) }
+                if last && !fresh { me.desk.clear() }  // у незнакомой стол ещё понадобится: уберёт ум, когда выучит
             });
         }
     }

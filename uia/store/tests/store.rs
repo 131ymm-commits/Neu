@@ -5,7 +5,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use uia::codec::{Codec, Effort};
 use uia::forms::AS_IS;
-use uia::mind::{Taste, learn, settle, tick};
+use uia::mind::{Taste, foresee, learn, settle, tick};
 use uia::store::{Choice, Group, Kind, Note, PAGE, Shared, read_all};
 
 struct Dice(u64);
@@ -162,4 +162,48 @@ fn snapshots_read() {
     fs::write(dir.join("packs"), packs).unwrap();
     assert_eq!(all(&Shared::open(&dir).unwrap()), None);
     for p in [src, dir, snap] { fs::remove_dir_all(p).unwrap() }
+}
+
+/// Жизнь программы: догадка по строению, запуск, забвение, снова запуск. Копировщик её не греет.
+#[test]
+fn warm_cold_warm() {
+    let dir = fresh("life");
+    let (src, store) = (dir.join("src"), dir.join("store"));
+    fs::create_dir_all(&src).unwrap();
+    fs::copy(env!("CARGO_BIN_EXE_uia"), src.join("program")).unwrap();
+    let was = HashMap::from([(PathBuf::from("program"), fs::read(src.join("program")).unwrap())]);
+    let taste = Taste { pack: 64, ..Default::default() };
+    let s = Shared::open(&store).unwrap();
+    s.add(&src).unwrap();
+    settle(&s, taste).unwrap();
+    assert_eq!(foresee(&s).unwrap(), 1);
+    assert_eq!(foresee(&s).unwrap(), 0, "догадка делается один раз");
+    let step = || s.read().groups[0].step;
+    let (guess, cold) = (s.read().groups[0].touched.clone(), s.place().unwrap());
+    assert!(guess.len() > 5 && s.read().groups[0].last == 0);
+    let now = 1_800_000_000;
+    let node = s.read().groups[0].node;
+    // копировщик прочёл всё, дважды: ничего не изменилось
+    let whole: Vec<(u32, u32)> = (0..300).map(|b| (node, b)).collect();
+    for _ in 0..2 { learn(&s, node, whole.clone(), false, now, taste).unwrap() }
+    assert!(step() == 0 && s.read().groups[0].touched == guess && s.read().groups[0].last == 0);
+    // первый запуск, всё угадано: быстрые копии сделаны
+    learn(&s, node, guess.clone(), true, now, taste).unwrap();
+    assert!(step() == 2 && s.place().unwrap() > cold, "после запуска программа не наготове");
+    // тронули ещё одну страницу: выучена и она
+    let more = (node, (0..).find(|b| !guess.contains(&(node, *b))).unwrap());
+    learn(&s, node, vec![more], true, now + 60, taste).unwrap();
+    assert!(step() == 2 && s.read().groups[0].touched.len() == guess.len() + 1);
+    // забыли надолго: убрана плотно
+    let later = now + 4000 * 86_400;
+    assert_eq!(tick(&s, later, taste).unwrap(), 1);
+    assert_eq!(step(), 0);
+    // запустили снова, ничего нового не тронув: опять наготове, не дожидаясь обхода
+    learn(&s, node, vec![], true, later, taste).unwrap();
+    assert_eq!(step(), 2);
+    assert_eq!(all(&s).unwrap(), was);
+    drop(s);
+    let s = Shared::open(&store).unwrap();
+    assert!(s.read().groups[0].step == 2 && all(&s).unwrap() == was, "после открытия заново");
+    fs::remove_dir_all(dir).unwrap();
 }

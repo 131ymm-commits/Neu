@@ -2,6 +2,7 @@
 //! Ошибиться он может только в цене: сохранность держится на сверке в `store`, что бы он ни попросил.
 use crate::codec::{Codec, Effort, LZMA_CODE, LZMA_FOURS, LZMA_TEXT};
 use crate::core::{Entry, rule};
+use crate::elf::first_pages;
 use crate::forms::{AS_IS, CALLS, Form, Run, guesses, row};
 use crate::store::{Choice, Desk, Group, HOME, Kind, Note, PAGE, Pack, Shared, Store, read_all, sample, together};
 use std::collections::HashMap;
@@ -268,17 +269,19 @@ pub fn wanted(g: &Group, taste: Taste, now: u64) -> u8 {
 pub fn learn(shared: &Shared, node: u32, touched: Vec<(u32, u32)>, program: bool, now: u64, taste: Taste) -> io::Result<()> {
     let (id, mut g) = {
         let s = shared.read();
+        // программу целиком читает только копировщик; на нём она не учится
+        if !program && s.nodes[node as usize].mode & 0o111 != 0 { return Ok(()) }
         let id = s.groups.iter().position(|g| g.node == node).unwrap_or(s.groups.len());
         (id as u32, s.groups.get(id).cloned().unwrap_or(Group { node, ..Default::default() }))
     };
     let mut known: std::collections::HashSet<_> = g.touched.iter().copied().collect();
     let more: Vec<_> = touched.into_iter().filter(|t| known.insert(*t)).collect();
-    let first = g.touched.is_empty();
-    if first && more.is_empty() { return Ok(()) }
-    if more.is_empty() && !g.place.is_empty() { return shared.note(Note::Used(id, now)) }
+    let (first, news) = (g.last == 0, !more.is_empty());
     g.touched.extend(more);
+    if g.touched.is_empty() { return Ok(()) }
     g.last = now;
     if first && !program { return shared.note(Note::Group(id, g)) }
+    if !news && !g.place.is_empty() { shared.note(Note::Used(id, now))?; return shift(shared, id, g, taste, now).map(|_| ()) }
     let pages = shared.read().pages_of(&g.touched);
     let homes = { let s = shared.read(); let mut h: Vec<u32> = pages.iter().filter_map(|&i| s.home[i as usize]).map(|l| l.pack).collect(); h.sort(); h.dedup(); h };
     let old = std::mem::take(&mut g.packs);
@@ -298,17 +301,41 @@ pub fn learn(shared: &Shared, node: u32, touched: Vec<(u32, u32)>, program: bool
 pub fn tick(shared: &Shared, now: u64, taste: Taste) -> io::Result<usize> {
     let groups: Vec<Group> = shared.read().groups.clone();
     let mut n = 0;
-    for (id, mut g) in groups.into_iter().enumerate() {
-        let step = wanted(&g, taste, now);
-        if step == g.step { continue }
-        let old = std::mem::take(&mut g.packs);
-        if step != HOME { let pages = shared.read().pages_of(&g.touched); g.packs = copy(shared, &pages, step, taste)? }
-        g.step = step;
-        shared.note(Note::Group(id as u32, g))?;
-        shared.retire(&old)?;
-        n += 1;
-    }
+    for (id, g) in groups.into_iter().enumerate() { n += shift(shared, id as u32, g, taste, now)? as usize }
     Ok(n)
+}
+
+/// Переложить группу туда, где ей велит быть правило; лежит там — не трогать.
+fn shift(shared: &Shared, id: u32, mut g: Group, taste: Taste, now: u64) -> io::Result<bool> {
+    let step = wanted(&g, taste, now);
+    if step == g.step { return Ok(false) }
+    let old = std::mem::take(&mut g.packs);
+    if step != HOME { let pages = shared.read().pages_of(&g.touched); g.packs = copy(shared, &pages, step, taste)? }
+    g.step = step;
+    shared.note(Note::Group(id, g))?;
+    shared.retire(&old)?;
+    Ok(true)
+}
+
+/// Программы, которых ещё не запускали: что прочтёт загрузчик, видно по их строению. Это догадка, поэтому быстрых
+/// копий по ней не делается — только порядок подъёма к первому запуску.
+pub fn foresee(shared: &Shared) -> io::Result<usize> {
+    let guesses: Vec<(u32, Vec<(u32, u32)>)> = {
+        let s = shared.read();
+        let files: Vec<u32> = (0..s.nodes.len() as u32).filter(|&n| s.nodes[n as usize].mode & 0o111 != 0 && !s.groups.iter().any(|g| g.node == n)).collect();
+        together(files.len(), |k| {
+            let Kind::File { size, pages } = &s.nodes[files[k] as usize].kind else { return None };
+            let read = |off: u64, len: u64| {
+                let (a, b) = (off as usize / PAGE, (off + len).div_ceil(PAGE as u64) as usize);
+                let x = read_all(&s.env.cells.desk, &s.find(pages.get(a..b)?)?)?;
+                Some(x[off as usize - a * PAGE..][..len as usize].to_vec())
+            };
+            Some((files[k], first_pages(*size, read)?.into_iter().map(|b| (files[k], b)).collect()))
+        }).into_iter().flatten().collect()
+    };
+    let from = shared.read().groups.len() as u32;
+    for (id, (node, touched)) in (from..).zip(&guesses) { shared.note(Note::Group(id, Group { node: *node, touched: touched.clone(), ..Default::default() }))? }
+    Ok(guesses.len())
 }
 
 /// Сколько страниц и байт в дереве — для отчёта.

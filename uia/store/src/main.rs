@@ -1,7 +1,7 @@
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use std::time::Instant;
-use uia::mind::{Order, Taste, settle, tick, weight};
+use uia::mind::{Order, Taste, foresee, settle, tick, weight};
 use uia::store::{Kind, Shared, read_all};
 use uia::{core::Entry, mount};
 
@@ -35,6 +35,7 @@ fn run(a: &[&str]) -> io::Result<()> {
             let s = open(dir)?;
             s.add(Path::new(from))?;
             settle(&s, taste)?;
+            foresee(&s)?;
             let (bytes, pages) = weight(&s.read());
             println!("{{\"bytes\": {bytes}, \"pages\": {pages}, \"place\": {}, \"seconds\": {:.1}}}", s.place()?, t.elapsed().as_secs_f64());
         }

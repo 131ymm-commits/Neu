@@ -58,27 +58,30 @@ def show(answer):
 def renew(): calm(); shutil.rmtree(WORK, ignore_errors=True); sh("cp", "-a", "--sparse=always", CLEAN, WORK); sh("sync")
 def taken(): return sum(p.stat().st_blocks * 512 for p in WORK.iterdir())
 
-def launch_one(kind, path, how):
-    """Первый запуск: всё забыто, системные файлы подняты запуском копии из памяти, файл программы холодный. Потом повторный."""
+def launch_one(kind, path, how, feed=None, keep=False):
+    """Первый запуск: всё забыто, системные файлы подняты запуском копии из памяти, файл программы холодный. Потом повторный.
+    feed — запись прошлого запуска, её подаёт системе стенд; keep — записать, что подняло этот запуск, для следующего."""
     global live
     calm(); h.drop()
     if kind == h.DWARFS: h.serve("R")
     if kind == UIA: live = Live()
-    h.box.ask(do="launch", path=f"/run13/warm/R/{path}", words=how); a = h.read(kind, "R"); r = h.box.ask(do="launch", path=h.where(kind, "R", path), words=how); mb = round((h.read(kind, "R") - a) / 1e6, 2); extra = {}
+    h.box.ask(do="launch", path=f"/run13/warm/R/{path}", words=how); a = h.read(kind, "R"); r = h.box.ask(do="launch", path=h.where(kind, "R", path), words=how, **({"feed": feed} if feed else {})); mb = round((h.read(kind, "R") - a) / 1e6, 2); extra = {}
     if live: extra["память сразу, КБ"] = live.memory(); extra["урок"] = live.learned()
-    s = h.box.ask(do="launch", path=h.where(kind, "R", path), words=how)
+    s = h.box.ask(do="launch", path=h.where(kind, "R", path), words=how, **({"pages": True} if keep else {}))
     if live: live.learned(); extra["память потом, КБ"] = live.memory()
-    sec = lambda x, k="ответ, с": None if x.get(k) is None else round(x[k], 5); return [sec(r), sec(r, "инструменты, с"), mb, sec(s)], extra
+    sec = lambda x, k="ответ, с": None if x.get(k) is None else round(x[k], 5); return [sec(r), sec(r, "инструменты, с"), mb, sec(s)], extra, s.get("страницы")
 
 def launches(them, rounds, seed, answer, save):
     rng = random.Random(seed); answer["строка"] = "круг, состояние, вид, программа, ответ с, инструменты с, МБ с диска, повторный с"; rows = answer["запуски"] = []; more = answer["среда"] = []; answer["место среды, байт"] = []
     for turn in range(1, rounds + 1):
-        renew(); places = {"до запусков": taken()}
+        renew(); places, feeds = {"до запусков": taken()}, {}
         for phase in PHASES:
             if phase == "остывшая": calm(); note(uia("tick", WORK, 4000)); places["остыла"] = taken()
-            order = [(k, n) for k in (*RIVALS, UIA) for n in them]; rng.shuffle(order)
-            for k, n in order:
-                row, extra = launch_one(k, *them[n]); rows.append([turn, phase, k, n, *row])
+            # у знакомой программы у соперников есть и вторая рука: то же преимущество, что у среды, — запись прошлого запуска
+            order = [(k, n, arm) for k in (*RIVALS, UIA) for n in them for arm in (["", ", с записью"] if phase == "знакомая" and k != UIA else [""])]; rng.shuffle(order)
+            for k, n, arm in order:
+                row, extra, pages = launch_one(k, *them[n], feed=feeds[k, n] if arm else None, keep=phase == "новая" and k != UIA); rows.append([turn, phase, k + arm, n, *row])
+                if pages: feeds[k, n] = pages
                 if extra: more.append([turn, phase, n, extra])
             calm(); places[phase] = taken(); save(); note("круг", turn, phase, "готово")
         places["файлы те же"] = uia("check", WORK, h.SRC / "R"); answer["место среды, байт"].append(places); save()
@@ -118,5 +121,5 @@ if __name__ == "__main__":
     h.SRC.mkdir(parents=True, exist_ok=True); note("начало", what, "зерно", seed)
     if what.startswith("place-"): place(dataset(what[6:], answer), answer, save)
     else:
-        them = programs(["loopcraft", "boxcraft", "soundcraft"] if what == "trial" else h.CLONES); show(answer); save(); h.start("R", {"R": them}); launches(them, 1 if what == "trial" else 4, seed, answer, save)
+        them = programs(["loopcraft", "boxcraft", "soundcraft"] if what == "trial" else h.CLONES); show(answer); save(); h.start("R", {"R": them}); launches(them, 1 if what == "trial" else 7, seed, answer, save)
     calm(); save(); note("готово")
