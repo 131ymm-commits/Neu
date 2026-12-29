@@ -19,3 +19,12 @@ import Uia
 #print axioms Uia.wait_eq
 #print axioms Uia.order_best
 #print axioms Uia.no_wait
+#print axioms Uia.cells_free
+#print axioms Uia.wish_is_ask
+#print axioms Uia.shelf_sound
+#print axioms Uia.leaning_matters
+#print axioms Uia.miss_add
+#print axioms Uia.miss_mul
+#print axioms Uia.minus_twice
+#print axioms Uia.minus_comm
+#print axioms Uia.left_over
