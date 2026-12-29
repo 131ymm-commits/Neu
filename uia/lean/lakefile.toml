@@ -1,0 +1,9 @@
+name = "uia"
+defaultTargets = ["Uia", "vectors"]
+
+[[lean_lib]]
+name = "Uia"
+
+[[lean_exe]]
+name = "vectors"
+root = "Vectors"
