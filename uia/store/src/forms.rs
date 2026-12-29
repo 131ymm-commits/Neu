@@ -29,15 +29,14 @@ pub struct Run {
 
 impl Form {
     pub fn apply(&self, x: &mut Vec<u8>, runs: &[Run]) {
-        if self.calls { calls(x, runs, true) }
+        if self.calls { Calls::default().go(x, runs, true); }
         if self.a > 0 || self.b > 0 { self.differ(x, true) }
         if self.planes > 1 { *x = planes(x, self.planes as usize, true) }
     }
 
     pub fn undo(&self, x: &mut Vec<u8>, runs: &[Run]) {
-        if self.planes > 1 { *x = planes(x, self.planes as usize, false) }
-        if self.a > 0 || self.b > 0 { self.differ(x, false) }
-        if self.calls { calls(x, runs, false) }
+        let n = x.len();
+        Undo::new(*self, runs).go(x, n);
     }
 
     fn differ(&self, x: &mut [u8], there: bool) {
@@ -47,6 +46,25 @@ impl Form {
             4 => differ::<4>(x, self.a as usize, self.b as usize, there),
             _ => differ::<8>(x, self.a as usize, self.b as usize, there),
         }
+    }
+}
+
+/// Снятие вида вслед за распаковкой.
+pub struct Undo<'a> { form: Form, runs: &'a [Run], calls: Calls }
+
+impl<'a> Undo<'a> {
+    pub fn new(form: Form, runs: &'a [Run]) -> Self { Undo { form, runs, calls: Calls::default() } }
+
+    /// Распаковано `have` первых байт упаковки `x`. Ответ — сколько первых байт уже такие, как в исходном файле. Слои и
+    /// шаги ждут конца: слой за слоем лежат первые байты всех чисел, потом вторые.
+    pub fn go(&mut self, x: &mut Vec<u8>, have: usize) -> usize {
+        let f = self.form;
+        if f.planes > 1 || f.a > 0 || f.b > 0 {
+            if have < x.len() { return 0 }
+            if f.planes > 1 { *x = planes(x, f.planes as usize, false) }
+            if f.a > 0 || f.b > 0 { f.differ(x, false) }
+        }
+        if f.calls { self.calls.go(&mut x[..have], self.runs, false) } else { have }
     }
 }
 
@@ -88,23 +106,33 @@ fn planes(x: &[u8], p: usize, there: bool) -> Vec<u8> {
 }
 
 /// Вызовы и дальние переходы x86 (байты E8 и E9). На отрезке `[-at, SPAN)` замена взаимно однозначна, вне его чисел не
-/// трогаем; байт команды не меняется, поэтому обратный проход находит те же места.
-fn calls(x: &mut [u8], runs: &[Run], there: bool) {
-    const SPAN: i64 = 1 << 30;
-    let mut start = 0;
-    for r in runs {
-        let (end, mut i) = (start + r.len as usize, start);
-        while i + 5 <= end {
-            if x[i] & 0xFE != 0xE8 { i += 1; continue }
-            let at = (r.base as i64 + (i - start) as i64).min(SPAN);
-            let v = i32::from_le_bytes([x[i + 1], x[i + 2], x[i + 3], x[i + 4]]) as i64;
-            let new = if there {
-                if v >= -at && v < SPAN - at { v + at } else if v >= SPAN - at && v < SPAN { v - SPAN } else { v }
-            } else if v >= 0 && v < SPAN { v - at } else if v < 0 && v >= -at { v + SPAN } else { v };
-            x[i + 1..i + 5].copy_from_slice(&(new as i32).to_le_bytes());
-            i += 5;
+/// трогаем; байт команды не меняется, поэтому обратный проход находит те же места. Здесь — докуда проход дошёл:
+/// участок, его начало, место.
+#[derive(Default)]
+struct Calls { run: usize, start: usize, at: usize }
+
+impl Calls {
+    /// Пройти дальше по началу упаковки `x`. Ответ — сколько первых байт больше не изменится.
+    fn go(&mut self, x: &mut [u8], runs: &[Run], there: bool) -> usize {
+        const SPAN: i64 = 1 << 30;
+        while let Some(r) = runs.get(self.run) {
+            let (end, mut i) = (self.start + r.len as usize, self.at);
+            let stop = end.min(x.len());
+            while i + 5 <= stop {
+                if x[i] & 0xFE != 0xE8 { i += 1; continue }
+                let at = (r.base as i64 + (i - self.start) as i64).min(SPAN);
+                let v = i32::from_le_bytes([x[i + 1], x[i + 2], x[i + 3], x[i + 4]]) as i64;
+                let new = if there {
+                    if v >= -at && v < SPAN - at { v + at } else if v >= SPAN - at && v < SPAN { v - SPAN } else { v }
+                } else if v >= 0 && v < SPAN { v - at } else if v < 0 && v >= -at { v + SPAN } else { v };
+                x[i + 1..i + 5].copy_from_slice(&(new as i32).to_le_bytes());
+                i += 5;
+            }
+            self.at = i;
+            if i + 5 <= end { return i.min(x.len()) }  // дальше ещё не распаковано
+            *self = Calls { run: self.run + 1, start: end, at: end };
         }
-        start = end;
+        x.len()
     }
 }
 

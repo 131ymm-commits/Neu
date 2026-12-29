@@ -3,7 +3,7 @@
 //! первых просьб (`crash_sound`). Просит ум, решает сверка здесь.
 use crate::codec::Codec;
 use crate::core::{Cells, Entry, Env};
-use crate::forms::{Form, Run};
+use crate::forms::{Form, Run, Undo};
 use std::collections::HashMap;
 use std::ffi::OsString;
 use std::fs::{self, File, OpenOptions};
@@ -45,7 +45,7 @@ pub struct Spec {
 }
 
 /// Упаковка на диске. Освобождённая возвращает место, когда её дочитает последний читатель.
-pub struct Pack { pub id: u32, pub spec: Spec, base: Vec<Arc<Pack>>, file: Arc<File>, freed: AtomicBool }
+pub struct Pack { pub id: u32, pub spec: Spec, pub base: Vec<Arc<Pack>>, file: Arc<File>, freed: AtomicBool }
 
 impl Drop for Pack {
     fn drop(&mut self) {
@@ -68,8 +68,9 @@ impl Pack {
         for p in self.base.iter().map(|b| &**b).chain([self]) { unsafe { libc::posix_fadvise(p.file.as_raw_fd(), p.spec.off as i64, p.spec.len as i64, libc::POSIX_FADV_DONTNEED); } }
     }
 
-    /// Поднять с диска. Испорченное ловит контрольная сумма, непрочитанное и нераспакованное — `None`.
-    pub fn raw(&self, desk: &Desk) -> Option<Vec<u8>> {
+    /// Поднять с диска, отдавая готовое кусками по `PART`. Испорченное ловит контрольная сумма сжатого — до распаковки,
+    /// поэтому отдать начало, не дожидаясь конца, ничем не грозит. Не вышло — `None`.
+    fn unfold(&self, desk: &Desk, mut give: impl FnMut(&[u8])) -> Option<()> {
         let s = &self.spec;
         let base = sample(&self.base, s.form, desk)?;
         let mut y = vec![0; s.len as usize];
@@ -77,9 +78,22 @@ impl Pack {
         // сжатое второй раз не понадобится: поднятое живёт в памяти уже разжатым
         unsafe { libc::posix_fadvise(self.file.as_raw_fd(), s.off as i64, s.len as i64, libc::POSIX_FADV_DONTNEED); }
         if sum(&y) != s.sum { return None }
-        let mut x = s.codec.unpack(&y, s.pages as usize * PAGE, &base)?;
-        s.form.undo(&mut x, &s.runs);
-        Some(x)
+        let len = s.pages as usize * PAGE;
+        let mut from = s.codec.open(&y, len, &base)?;
+        let (mut x, mut undo) = (vec![0; len], Undo::new(s.form, &s.runs));
+        let (mut have, mut given) = (0, 0);
+        while given < len {
+            let end = (have + PART).min(len);
+            from.read_exact(&mut x[have..end]).ok()?;
+            have = end;
+            let done = undo.go(&mut x, have);
+            while given < done && (given + PART <= done || done == len) {
+                let end = (given + PART).min(len);
+                give(&x[given..end]);
+                given = end;
+            }
+        }
+        Some(())
     }
 }
 
@@ -87,7 +101,7 @@ impl Pack {
 pub fn sample(base: &[Arc<Pack>], form: Form, desk: &Desk) -> Option<Vec<u8>> {
     let mut out = Vec::new();
     for b in base {
-        let mut x = desk.lift(b)?.to_vec();
+        let mut x = desk.whole(b)?;
         form.apply(&mut x, &b.spec.runs);
         out.append(&mut x);
     }
@@ -101,31 +115,72 @@ pub struct Page { data: Arc<Vec<u8>>, at: usize }
 impl Page { pub fn bytes(&self) -> &[u8] { &self.data[self.at..self.at + PAGE] } }
 impl PartialEq for Page { fn eq(&self, other: &Page) -> bool { self.bytes() == other.bytes() } }
 
-type Lifted = Arc<OnceLock<Option<Arc<Vec<u8>>>>>;
+/// Какими кусками поднимаемая упаковка становится видна.
+const PART: usize = 8 * PAGE;
+
+/// Поднимаемая упаковка: каждый кусок виден, как только распакован. Взялся кто-то один, остальные ждут своих кусков.
+pub struct Lifted { parts: Vec<OnceLock<Option<Arc<Vec<u8>>>>>, taken: AtomicBool }
+
+/// Отдаёт куски по порядку. Бросивший дело на полпути оставшихся ждать не заставит.
+struct Giver<'a>(std::slice::Iter<'a, OnceLock<Option<Arc<Vec<u8>>>>>);
+impl Giver<'_> {
+    fn give(&mut self, x: Option<&[u8]>) -> bool { self.0.next().map(|p| p.set(x.map(|x| Arc::new(x.to_vec())))).is_some() }
+}
+impl Drop for Giver<'_> { fn drop(&mut self) { while self.give(None) {} } }
 
 /// Сколько памяти стол занимает самое большее, байт. Полный он только во время запуска.
 const ROOM: usize = 256 << 20;
 
 /// Поднятые упаковки: лежат наготове, пока хватает `room`; первой уходит самая давняя.
-pub struct Desk { ready: Mutex<(HashMap<u32, (Lifted, usize, u64)>, u64)>, pub room: AtomicUsize, pub lifts: AtomicUsize }
+pub struct Desk { ready: Mutex<(HashMap<u32, (Arc<Lifted>, usize, u64)>, u64)>, pub room: AtomicUsize, pub lifts: AtomicUsize }
 
 impl Desk {
-    pub fn lift(&self, p: &Pack) -> Option<Arc<Vec<u8>>> {
-        let slot = {
-            let mut g = self.ready.lock().unwrap();
-            g.1 += 1;
-            let now = g.1;
-            let e = g.0.entry(p.id).or_insert_with(|| (Default::default(), p.spec.pages as usize * PAGE, 0));
-            e.2 = now;
-            let slot = e.0.clone();
-            while g.0.len() > 1 && g.0.values().map(|v| v.1).sum::<usize>() > self.room.load(Ordering::Relaxed) {
-                let old = *g.0.iter().min_by_key(|(_, v)| v.2).unwrap().0;
-                g.0.remove(&old);
-            }
-            slot
-        };
-        slot.get_or_init(|| { self.lifts.fetch_add(1, Ordering::Relaxed); p.raw(self).map(Arc::new) }).clone()
+    fn slot(&self, p: &Pack) -> Arc<Lifted> {
+        let mut g = self.ready.lock().unwrap();
+        g.1 += 1;
+        let (now, size) = (g.1, p.spec.pages as usize * PAGE);
+        let e = g.0.entry(p.id).or_insert_with(|| (Arc::new(Lifted { parts: (0..size.div_ceil(PART)).map(|_| OnceLock::new()).collect(), taken: AtomicBool::new(false) }), size, 0));
+        e.2 = now;
+        let slot = e.0.clone();
+        while g.0.len() > 1 && g.0.values().map(|v| v.1).sum::<usize>() > self.room.load(Ordering::Relaxed) {
+            let old = *g.0.iter().min_by_key(|(_, v)| v.2).unwrap().0;
+            g.0.remove(&old);
+        }
+        slot
     }
+
+    /// Поднять в этом потоке, если никто ещё не взялся.
+    fn work(&self, p: &Pack, l: &Lifted) {
+        if l.taken.swap(true, Ordering::SeqCst) { return }
+        self.lifts.fetch_add(1, Ordering::Relaxed);
+        let mut giver = Giver(l.parts.iter());
+        p.unfold(self, |x| { giver.give(Some(x)); });
+    }
+
+    pub fn lift(&self, p: &Pack) -> Arc<Lifted> {
+        let l = self.slot(p);
+        self.work(p, &l);
+        l
+    }
+
+    pub fn whole(&self, p: &Pack) -> Option<Vec<u8>> {
+        let mut out = Vec::with_capacity(p.spec.pages as usize * PAGE);
+        for part in &self.lift(p).parts { out.extend_from_slice(part.wait().as_ref()?) }
+        Some(out)
+    }
+
+    /// Страница, как только до неё дошла распаковка; остальное дораспакует отдельный поток.
+    pub fn page(self: &Arc<Self>, p: &Arc<Pack>, at: u32) -> Option<Page> {
+        let l = self.slot(p);
+        if !l.taken.load(Ordering::SeqCst) {
+            // поднимать надо именно этот слепок: со стола его могут убрать раньше, чем поток начнёт
+            let (me, p, l) = (self.clone(), p.clone(), l.clone());
+            std::thread::spawn(move || me.work(&p, &l));
+        }
+        let at = at as usize * PAGE;
+        Some(Page { data: l.parts.get(at / PART)?.wait().clone()?, at: at % PART })
+    }
+
     pub fn clear(&self) {
         self.ready.lock().unwrap().0.clear();
         unsafe { libc::malloc_trim(0); }  // отдать память системе, а не держать про запас
@@ -139,13 +194,9 @@ pub enum Place { In(Arc<Pack>, u32), File(PathBuf, u32) }
 
 pub struct Packs { pub info: Vec<Option<Arc<Pack>>>, pub desk: Arc<Desk>, paths: Vec<PathBuf> }
 
-pub fn fetch(desk: &Desk, place: &Place) -> Option<Page> {
+pub fn fetch(desk: &Arc<Desk>, place: &Place) -> Option<Page> {
     match place {
-        Place::In(p, at) => {
-            let data = desk.lift(p)?;
-            let at = *at as usize * PAGE;
-            (at + PAGE <= data.len()).then_some(Page { data, at })
-        }
+        Place::In(p, at) => desk.page(p, *at),
         Place::File(path, block) => {
             let (mut data, mut n) = (vec![0; PAGE], 0);
             let f = File::open(path).ok()?;
@@ -440,7 +491,7 @@ impl Store {
     }
 
     /// Служит ли упаковка образцом для живой.
-    fn leaned_on(&self, p: u32) -> bool { self.env.cells.info.iter().flatten().any(|q| q.spec.base.contains(&p)) }
+    pub fn leaned_on(&self, p: u32) -> bool { self.env.cells.info.iter().flatten().any(|q| q.spec.base.contains(&p)) }
 
     fn at(&self, i: u32) -> (u32, u32, u32) {
         match self.env.table[i as usize] { Entry::At(l) => (0, l.pack, l.at), Entry::Plain(s) => (1, s.node, s.block) }
@@ -458,7 +509,7 @@ impl Store {
 }
 
 /// Прочитать много страниц: каждая упаковка поднимается один раз, по несколько сразу.
-pub fn read_all(desk: &Desk, places: &[Place]) -> Option<Vec<u8>> {
+pub fn read_all(desk: &Arc<Desk>, places: &[Place]) -> Option<Vec<u8>> {
     let mut order: Vec<usize> = (0..places.len()).collect();
     let key = |k: usize| match &places[k] { Place::In(p, _) => (p.id as usize, None), Place::File(f, _) => (usize::MAX, Some(f)) };
     order.sort_by_key(|&k| key(k));
@@ -682,7 +733,7 @@ impl Shared {
         desk.clear();
         for p in &these { p.cool() }
         let t = Instant::now();
-        together(these.len(), |k| these[k].raw(&desk).map(|x| x.len()));
+        together(these.len(), |k| these[k].unfold(&desk, |_| {}));
         t.elapsed().as_micros() as u64
     }
 }

@@ -3,10 +3,12 @@
 use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
-use uia::codec::{Codec, Effort};
+use uia::codec::{Codec, Effort, LZMA_TEXT};
 use uia::forms::AS_IS;
 use uia::mind::{Taste, foresee, learn, settle, tick};
-use uia::store::{Choice, Group, Kind, Note, PAGE, Shared, read_all};
+use std::sync::atomic::{AtomicBool, Ordering};
+use uia::core::Entry;
+use uia::store::{Choice, Group, Kind, Note, PAGE, Shared, fetch, read_all};
 
 struct Dice(u64);
 impl Dice {
@@ -164,6 +166,56 @@ fn snapshots_read() {
     for p in [src, dir, snap] { fs::remove_dir_all(p).unwrap() }
 }
 
+/// Страница не ждёт конца упаковки: у оборванной посередине укладки начало прочлось, и переведено только оно.
+#[test]
+fn beginning_does_not_wait() {
+    let mut d = Dice(33);
+    let (src, dir) = (fresh("early-src"), fresh("early"));
+    tree(&src, &mut d);
+    let shared = Shared::open(&dir).unwrap();
+    shared.add(&src).unwrap();
+    let pages: Vec<u32> = (0..shared.read().src.len() as u32).collect();
+    let (_, moved) = shared.lay(&[pages.clone()], 0, |s, _, _| {
+        let mut bytes = LZMA_TEXT.pack(&read_all(&s.env.cells.desk, &s.find(&pages)?)?, &[], Effort::Full);
+        bytes.truncate(bytes.len() / 2);
+        Some(Choice { form: AS_IS, codec: LZMA_TEXT, bytes, base: vec![] })
+    }).unwrap();
+    let count = pages.len();
+    assert!(moved > count / 8 && moved < count, "{moved} из {count}");
+    assert!(shared.read().env.table.iter().enumerate().all(|(i, e)| matches!(e, Entry::At(_)) == (i < moved)));
+    assert_eq!(all(&shared).unwrap(), truth(&src));
+    for p in [src, dir] { fs::remove_dir_all(p).unwrap() }
+}
+
+/// Стол тесен, его то и дело убирают, просят все сразу: каждый дожидается своей страницы, и страница та самая.
+#[test]
+fn crowded_desk() {
+    let mut d = Dice(44);
+    let (src, dir) = (fresh("crowd-src"), fresh("crowd"));
+    tree(&src, &mut d);
+    let taste = Taste { pack: 32, ..Default::default() };
+    let shared = Shared::open(&dir).unwrap();
+    shared.add(&src).unwrap();
+    settle(&shared, taste).unwrap();
+    let (places, desk) = { let s = shared.read(); (s.find(&(0..s.src.len() as u32).collect::<Vec<_>>()).unwrap(), s.env.cells.desk.clone()) };
+    let right = read_all(&desk, &places).unwrap();
+    desk.room.store(40 * PAGE, Ordering::Relaxed);
+    let over = AtomicBool::new(false);
+    std::thread::scope(|s| {
+        s.spawn(|| while !over.load(Ordering::Relaxed) { desk.clear(); std::thread::yield_now() });
+        let all: Vec<_> = (0..6u64).map(|k| { let (places, right, desk) = (&places, &right, &desk); s.spawn(move || {
+            let mut d = Dice(100 + k);
+            for _ in 0..400 {
+                let i = d.roll(places.len() as u64) as usize;
+                assert!(fetch(desk, &places[i]).unwrap().bytes() == &right[i * PAGE..(i + 1) * PAGE], "страница {i}");
+            }
+        }) }).collect();
+        for t in all { t.join().unwrap() }
+        over.store(true, Ordering::Relaxed);
+    });
+    for p in [src, dir] { fs::remove_dir_all(p).unwrap() }
+}
+
 /// Жизнь программы: догадка по строению, запуск, забвение, снова запуск. Копировщик её не греет.
 #[test]
 fn warm_cold_warm() {
@@ -194,10 +246,22 @@ fn warm_cold_warm() {
     let more = (node, (0..).find(|b| !guess.contains(&(node, *b))).unwrap());
     learn(&s, node, vec![more], true, now + 60, taste).unwrap();
     assert!(step() != 0 && s.read().groups[0].touched.len() == guess.len() + 1);
-    // забыли надолго: убрана плотно
+    // забыли надолго: быстрых копий нет, а дом собран — раньше ради нужного поднималось больше лишнего, теперь меньше
+    let house = || {
+        let s = s.read();
+        let need = s.pages_of(&s.groups[0].touched);
+        let mut packs: Vec<u32> = need.iter().map(|&i| s.home[i as usize].unwrap().pack).collect();
+        packs.sort();
+        packs.dedup();
+        (need.len(), packs.iter().map(|&p| s.env.cells.info[p as usize].as_ref().unwrap().spec.pages as usize).sum::<usize>())
+    };
+    let (need, lifted) = house();
+    assert!(lifted > 2 * need, "проверка ничего не проверит: {lifted} из-за {need}");
     let later = now + 4000 * 86_400;
     assert_eq!(tick(&s, later, taste).unwrap(), 1);
     assert_eq!(step(), 0);
+    assert!(house().0 == need && house().1 < 2 * need, "дом не собран: {:?}", house());
+    assert!(s.place().unwrap() < cold + cold / 8, "переезд занял {} сверх {cold}", s.place().unwrap() - cold);
     // запустили снова, ничего нового не тронув: опять наготове, не дожидаясь обхода
     learn(&s, node, vec![], true, later, taste).unwrap();
     let quick = step();

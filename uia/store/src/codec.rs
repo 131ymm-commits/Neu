@@ -70,24 +70,41 @@ impl Codec {
         }
     }
 
-    /// `None`, если распаковать не удалось; удавшееся всё равно проверит сверка страниц.
-    pub fn unpack(self, y: &[u8], len: usize, base: &[u8]) -> Option<Vec<u8>> {
-        let mut out;
-        match self {
-            Codec::Raw => out = y.to_vec(),
-            Codec::Zstd => out = zstd::bulk::decompress(y, len).ok()?,
+    /// Распаковка по мере чтения: начало готово раньше конца.
+    pub fn open<'a>(self, y: &'a [u8], len: usize, base: &[u8]) -> Option<Box<dyn Read + 'a>> {
+        Some(match self {
+            Codec::Raw => Box::new(y),
+            Codec::Zstd => Box::new(zstd::stream::read::Decoder::with_buffer(y).ok()?),
             Codec::Lzma { lc, lp, pb } => {
                 let mut o = options(lc, lp, pb, len, base, Effort::Full);
-                out = vec![0; len];
-                let (mut from, mut at) = (0, 0);
-                let r = unsafe { lz::lzma_raw_buffer_decode(chain(&mut o).as_ptr(), null(), y.as_ptr(), &mut from, y.len(), out.as_mut_ptr(), &mut at, len) };
-                if r != lz::LZMA_OK || at != len { return None }
+                let mut l = Lzma { s: unsafe { std::mem::zeroed() }, y: std::marker::PhantomData };
+                // образец и настройки библиотека переписывает к себе здесь же
+                if unsafe { lz::lzma_raw_decoder(&mut l.s, chain(&mut o).as_ptr()) } != lz::LZMA_OK { return None }
+                (l.s.next_in, l.s.avail_in) = (y.as_ptr(), y.len());
+                Box::new(l)
             }
-            Codec::Ppm => {
-                out = vec![0; len];
-                ppmd_rust::Ppmd7Decoder::new(y, ORDER, room(len)).ok()?.read_exact(&mut out).ok()?;
-            }
-        }
-        (out.len() == len).then_some(out)
+            Codec::Ppm => Box::new(ppmd_rust::Ppmd7Decoder::new(y, ORDER, room(len)).ok()?),
+        })
+    }
+
+    /// `None`, если распаковать не удалось; удавшееся всё равно проверит сверка страниц.
+    pub fn unpack(self, y: &[u8], len: usize, base: &[u8]) -> Option<Vec<u8>> {
+        let mut out = vec![0; len];
+        self.open(y, len, base)?.read_exact(&mut out).ok()?;
+        Some(out)
     }
 }
+
+/// Распаковщик LZMA. Читает из `y`, пока жив.
+struct Lzma<'a> { s: lz::lzma_stream, y: std::marker::PhantomData<&'a [u8]> }
+
+impl Read for Lzma<'_> {
+    fn read(&mut self, out: &mut [u8]) -> std::io::Result<usize> {
+        (self.s.next_out, self.s.avail_out) = (out.as_mut_ptr(), out.len());
+        let r = unsafe { lz::lzma_code(&mut self.s, lz::LZMA_RUN) };
+        let got = out.len() - self.s.avail_out;
+        if got > 0 || r == lz::LZMA_STREAM_END { Ok(got) } else { Err(std::io::Error::other("не распаковалось")) }
+    }
+}
+
+impl Drop for Lzma<'_> { fn drop(&mut self) { unsafe { lz::lzma_end(&mut self.s) } } }

@@ -1,6 +1,7 @@
 //! Любой вид и любой кодек обязан вернуть те же байты, а мусор вместо сжатого — не уронить программу.
 use uia::codec::{Codec, Effort::Full, LZMA_CODE, LZMA_FOURS, LZMA_TEXT};
-use uia::forms::{AS_IS, CALLS, Form, Run, guesses, row};
+use std::io::Read;
+use uia::forms::{AS_IS, CALLS, Form, Run, Undo, guesses, row};
 
 pub struct Dice(pub u64);
 impl Dice {
@@ -22,19 +23,51 @@ fn data(d: &mut Dice, n: usize) -> Vec<u8> {
     }).collect()
 }
 
+/// Участки, из которых сложена упаковка: то короткие, то длинные, с близким и далёким началом.
+fn runs(d: &mut Dice, n: usize) -> Vec<Run> {
+    let (mut runs, mut left) = (Vec::new(), n);
+    while left > 0 {
+        let most = [6, 1500][d.roll(2) as usize];
+        let len = (1 + d.roll(most) as usize).min(left);
+        runs.push(Run { len: len as u32, base: [0, 77, 1 << 20, 1 << 29, 1 << 31, 1 << 40][d.roll(6) as usize] });
+        left -= len;
+    }
+    runs
+}
+
+/// Вид снимается вслед за распаковкой: объявленное готовым уже такое, как в исходном, а в конце готово всё.
+#[test]
+fn early_is_final() {
+    let mut d = Dice(13);
+    for round in 0..3000 {
+        let n = d.roll(3000) as usize;
+        let x = data(&mut d, n);
+        let runs = runs(&mut d, n);
+        for f in [AS_IS, CALLS, Form { w: 2, a: 4, ..CALLS }, Form { planes: 3, ..AS_IS }] {
+            let mut y = x.clone();
+            f.apply(&mut y, &runs);
+            let (mut z, mut undo, mut have, mut done) = (vec![0; n], Undo::new(f, &runs), 0, 0);
+            while have < n {
+                let end = (have + 1 + d.roll(400) as usize).min(n);
+                z[have..end].copy_from_slice(&y[have..end]);
+                have = end;
+                let now = undo.go(&mut z, have);
+                assert!(now >= done && now <= have && (f.planes > 1 || f.a > 0 || have - now < 5), "{round} {f:?}: {done} {now} {have}");
+                assert!(z[..now] == x[..now], "{round} {f:?}: {now} из {n}");
+                done = now;
+            }
+            assert_eq!(done, n, "{round} {f:?}");
+        }
+    }
+}
+
 #[test]
 fn forms_come_back() {
     let mut d = Dice(7);
     for round in 0..3000 {
         let n = d.roll(3000) as usize;
         let x = data(&mut d, n);
-        let mut runs = Vec::new();
-        let mut left = n;
-        while left > 0 {
-            let len = (1 + d.roll(1500) as usize).min(left);
-            runs.push(Run { len: len as u32, base: [0, 77, 1 << 20, 1 << 29, 1 << 31, 1 << 40][d.roll(6) as usize] });
-            left -= len;
-        }
+        let runs = runs(&mut d, n);
         let w = 1 << d.roll(4);
         let f = Form { calls: d.roll(2) == 1, w, a: (d.roll(12) * w as u64) as u16, b: (d.roll(200) * w as u64) as u32, planes: 1 + d.roll(40) as u16 };
         for f in [f, CALLS, AS_IS] {
@@ -56,6 +89,12 @@ fn codecs_come_back() {
             let base = if c.takes_base() && d.roll(2) == 1 { let k = d.roll(50000) as usize; data(&mut d, k) } else { vec![] };
             let mut y = c.pack(&x, &base, Full);
             assert_eq!(c.unpack(&y, n, &base).as_ref(), Some(&x), "{c:?} {n}");
+            let (mut z, mut have) = (vec![0; n], 0);
+            {
+                let mut from = c.open(&y, n, &base).unwrap();
+                while have < n { let end = (have + 1 + d.roll(9000) as usize).min(n); from.read_exact(&mut z[have..end]).unwrap(); have = end }
+            }
+            assert_eq!(z, x, "{c:?} {n}, кусками");
             if y.is_empty() { continue }
             let i = d.roll(y.len() as u64) as usize;  // порча: можно вернуть другое или отказаться, но не упасть
             y[i] ^= 1 << d.roll(8);

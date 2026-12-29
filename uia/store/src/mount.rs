@@ -26,8 +26,9 @@ const AHEAD: [u32; 2] = [256, 1024];
 
 pub fn now() -> u64 { SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_secs()) }
 
-/// Один запуск: кто, с каких пор, какие ещё файлы открыл тот же процесс, чего не оказалось наготове.
-struct Launch { node: u32, pid: u32, since: Instant, files: HashSet<u32>, touched: Vec<(u32, u32)>, waited: Duration, raised: bool, program: bool }
+/// Один запуск: кто, с каких пор, какие ещё файлы открыл тот же процесс, чего не оказалось наготове. Кончается он,
+/// когда закрыты все открытия самого файла: программа может открыть себя ещё раз и тут же закрыть.
+struct Launch { node: u32, pid: u32, since: Instant, own: Vec<u64>, files: HashSet<u32>, touched: Vec<(u32, u32)>, waited: Duration, raised: bool, program: bool, over: Arc<AtomicBool> }
 
 /// Чтение подряд. Готовим вперёд `from..end`, но страницу `next` ядру не отдаём: попросят её — значит, читатель дошёл
 /// до неё, и пора готовить следующий отрезок. Поэтому он не ждёт на каждом стыке.
@@ -93,8 +94,8 @@ impl Live {
 
     /// Поднять всё, что понадобится этому запуску, в порядке надобности, на всех ядрах. Если программу ещё не запускали,
     /// известно только то, что прочтёт загрузчик. Ждать она будет на каждом следующем промахе, поэтому следом, пока она
-    /// работает на своём ядре, остальные поднимают и весь её файл, сколько поместится на стол.
-    fn raise(self: &Arc<Self>, node: u32, program: bool) {
+    /// работает на своём ядре, остальные поднимают и весь её файл, сколько поместится на стол, пока она не закрылась.
+    fn raise(self: &Arc<Self>, node: u32, program: bool, over: &Arc<AtomicBool>) {
         let began = Instant::now();
         // одно дело — одна упаковка; дела — по первому касанию
         let (fresh, work) = {
@@ -125,14 +126,18 @@ impl Live {
         };
         let cores = std::thread::available_parallelism().map_or(4, |c| c.get());
         for _ in 0..(cores - fresh as usize).max(1).min(work.1.len()) {
-            let (me, work) = (self.clone(), work.clone());
+            let (me, work, over) = (self.clone(), work.clone(), over.clone());
             self.busy.fetch_add(1, Ordering::SeqCst);
             std::thread::spawn(move || {
                 while let Some((whole, job)) = work.1.get(work.0.fetch_add(1, Ordering::Relaxed)) {
+                    if over.load(Ordering::Relaxed) { break }
                     if let Some(p) = whole { me.desk.lift(p); }
                     let mut job: Vec<_> = job.iter().collect();
                     job.sort_by_key(|j| (j.0, j.1));
-                    for run in job.chunk_by(|a, b| a.0 == b.0 && a.1 + 1 == b.1) {
+                    let mut runs: Vec<_> = job.chunk_by(|a, b| a.0 == b.0 && a.1 + 1 == b.1).collect();
+                    // что раньше распакуется, то раньше и отдать
+                    runs.sort_by_key(|r| r.iter().map(|j| if let Place::In(_, at) = j.2 { at } else { 0 }).max());
+                    for run in runs {
                         let Some(bytes) = run.iter().map(|j| fetch(&me.desk, &j.2).map(|p| p.bytes().to_vec())).collect::<Option<Vec<_>>>() else { continue };
                         me.store(run[0].0, run[0].1, &bytes.concat());
                     }
@@ -154,7 +159,7 @@ impl Live {
         if let Some(l) = &mut l {
             if self.loud { eprintln!("{:>8.2} мс узел {node}: просят {blocks:?}, вперёд {ahead:?}", l.since.elapsed().as_secs_f64() * 1e3) }
             l.touched.extend(blocks.chain(ahead.iter().flat_map(|a| a.0.clone())).map(|b| (node, b)));
-            if !l.raised { l.raised = true; self.raise(l.node, l.program) }
+            if !l.raised { l.raised = true; self.raise(l.node, l.program, &l.over) }
         }
         ahead
     }
@@ -199,22 +204,24 @@ impl Filesystem for View {
 
     fn open(&self, req: &Request, ino: INodeNo, flags: OpenFlags, _: bool, reply: ReplyOpen) {
         let node = (ino.0 - 1) as u32;
+        let handle = self.live.opened.fetch_add(1, Ordering::Relaxed);
         {
             let mut l = self.live.launches.lock().unwrap();
             match l.iter_mut().find(|l| l.pid == req.pid() && l.since.elapsed() < WINDOW) {
-                Some(l) => { l.files.insert(node); }
-                None => l.push(Launch { node, pid: req.pid(), since: Instant::now(), files: [node].into(), touched: vec![], waited: Duration::ZERO, raised: false, program: flags.0 & FOR_EXEC != 0 }),
+                Some(l) => { l.files.insert(node); if l.node == node { l.own.push(handle) } }
+                None => l.push(Launch { node, pid: req.pid(), since: Instant::now(), own: vec![handle], files: [node].into(), touched: vec![], waited: Duration::ZERO, raised: false, program: flags.0 & FOR_EXEC != 0, over: Default::default() }),
             }
         }
-        reply.opened(FileHandle(self.live.opened.fetch_add(1, Ordering::Relaxed)), FopenFlags::FOPEN_KEEP_CACHE);
+        reply.opened(FileHandle(handle), FopenFlags::FOPEN_KEEP_CACHE);
     }
 
-    fn release(&self, _: &Request, ino: INodeNo, handle: FileHandle, _: OpenFlags, _: Option<LockOwner>, _: bool, reply: ReplyEmpty) {
+    fn release(&self, _: &Request, _: INodeNo, handle: FileHandle, _: OpenFlags, _: Option<LockOwner>, _: bool, reply: ReplyEmpty) {
         reply.ok();
         self.live.flow.lock().unwrap().remove(&handle.0);
-        let node = (ino.0 - 1) as u32;
-        let mut l = self.live.launches.lock().unwrap();
-        if let Some(k) = l.iter().position(|l| l.node == node) { let l = l.remove(k); self.live.finish(l) }
+        let mut all = self.live.launches.lock().unwrap();
+        let Some(k) = all.iter().position(|l| l.own.contains(&handle.0)) else { return };
+        all[k].own.retain(|&h| h != handle.0);
+        if all[k].own.is_empty() { let l = all.remove(k); l.over.store(true, Ordering::Relaxed); self.live.finish(l) }
     }
 
     fn read(&self, _: &Request, ino: INodeNo, handle: FileHandle, offset: u64, size: u32, _: OpenFlags, _: Option<LockOwner>, reply: ReplyData) {
@@ -230,6 +237,7 @@ impl Filesystem for View {
         let end = (len.saturating_sub(from as u64 * page) as usize).min(start + size as usize).min(bytes.len());
         reply.data(bytes.get(start..end).unwrap_or(&[]));
         self.live.waited(node, began);
+        if self.live.loud && began.elapsed() > WORTH { eprintln!("         узел {node}: {from}..{to} отданы за {:.2} мс", began.elapsed().as_secs_f64() * 1e3) }
         let Some((ahead, hold)) = ahead else { return };
         let Some((_, places)) = self.live.pages(node, ahead.clone()) else { return };
         let to = self.live.to_carriers.lock().unwrap();
@@ -292,10 +300,16 @@ fn think(live: Arc<Live>, from: Receiver<Option<Launch>>, taste: Taste) {
         for l in lessons {
             // мелкий файл из уже поднятой упаковки никого не задержал: учиться не на чем, а учёба стоила бы дороже
             if !l.program && l.waited < WORTH { continue }
+            // подъём меряется, когда свои же потоки уже ничего не поднимают
+            while live.busy.load(Ordering::SeqCst) > 0 { std::thread::sleep(Duration::from_millis(1)) }
             let began = Instant::now();
             if let Err(e) = learn(&live.shared, l.node, l.touched, l.program, now(), taste) { eprintln!("ум: {e}") }
-            let s = live.shared.read();
-            if let Some(g) = s.groups.iter().find(|g| g.node == l.node) { println!("выучил {}: касаний {}, ступень {}, место {:?}, подъём {:?} мкс, за {} мс", s.path(l.node).display(), g.touched.len(), g.step, g.place, g.lift, began.elapsed().as_millis()) }
+            let said = {
+                let s = live.shared.read();
+                s.groups.iter().find(|g| g.node == l.node).map(|g| format!("выучил {}: касаний {}, ступень {}, место {:?}, подъём {:?} мкс, за {} мс", s.path(l.node).display(), g.touched.len(), g.step, g.place, g.lift, began.elapsed().as_millis()))
+            };
+            // печатать, держа хранилище, нельзя: если вывод никто не читает, встали бы и чтения
+            if let Some(said) = said { println!("{said}") }
         }
         if looked.elapsed().as_secs() >= 60 {
             looked = Instant::now();

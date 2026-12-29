@@ -7,6 +7,7 @@ import Uia
 #print axioms Uia.crash_sound
 #print axioms Uia.plain_sound
 #print axioms Uia.restore_differ
+#print axioms Uia.early_restore
 #print axioms Uia.bytes_restore
 #print axioms Uia.rule_two
 #print axioms Uia.rule_down
@@ -18,6 +19,7 @@ import Uia
 #print axioms Uia.heat_mono
 #print axioms Uia.wait_eq
 #print axioms Uia.order_best
+#print axioms Uia.pieces_first
 #print axioms Uia.no_wait
 #print axioms Uia.cells_free
 #print axioms Uia.wish_is_ask

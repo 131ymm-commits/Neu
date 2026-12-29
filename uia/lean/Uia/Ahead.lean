@@ -7,6 +7,7 @@
 
 * `wait_eq` — всего она прождёт ровно наибольшее опоздание `late`;
 * `order_best` — поднимать в порядке надобности не хуже любого другого порядка (правило Джексона, 1955);
+* `pieces_first` — раздавать куски упаковки по мере распаковки не хуже, чем дожидаться её целиком;
 * `no_wait` — если к каждому сроку хватает времени на всё, что нужно к нему, ожидания нет совсем. Значит, то, что
   нужно позже, можно хранить на более тесной ступени — бесплатно.
 -/
@@ -92,6 +93,21 @@ theorem order_best {l m : List (Nat × Nat)} (hs : l.Pairwise (fun x y => x.2 �
   late_le _ l hs 0 fun t ⟨x, hx, hc⟩ => by
     rw [due_perm h]
     exact due_le _ m 0 t (Nat.le_refl _) ⟨x, h.mem_iff.mp hx, hc⟩
+
+/-- **Кусками не хуже.** Упаковка из кусков `p`, самый ранний из которых нужен не раньше `t`, целиком готова через сумму
+их подъёмов. Отдавая куски по мере распаковки, программа прождёт не больше. -/
+theorem pieces_first (t : Nat) (rest : List (Nat × Nat)) : ∀ (p : List (Nat × Nat)) (acc : Nat),
+    (∀ x ∈ p, t ≤ x.2) → late acc (p ++ rest) ≤ late acc (((p.map (·.1)).sum, t) :: rest) := by
+  intro p
+  induction p with
+  | nil => intro acc _; simp [late, Nat.le_max_right]
+  | cons h p ih =>
+      intro acc hp
+      obtain ⟨b, u⟩ := h
+      have h1 := ih (acc + b) fun x hx => hp x (List.mem_cons_of_mem _ hx)
+      have h2 : t ≤ u := hp (b, u) (by simp)
+      simp only [List.cons_append, late, List.map_cons, List.sum_cons, Nat.add_assoc] at h1 ⊢
+      omega
 
 /-- **Без ожидания.** К каждому сроку успевает всё нужное к нему — программа не ждёт ни такта. -/
 theorem no_wait {l : List (Nat × Nat)} (hs : l.Pairwise (fun x y => x.2 ≤ y.2))

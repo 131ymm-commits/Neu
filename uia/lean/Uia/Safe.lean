@@ -121,6 +121,20 @@ theorem restore_differ (mix unmix : X → X → X) (ok : ∀ x p, unmix (mix x p
   | nil => intro past; rfl
   | cons x rest ih => intro past; simp [differ, restore, ok, ih]
 
+/-- **Начало не ждёт конца.** Первые `n` чисел распакованного получаются из первых `n` чисел укладки, что бы ни стояло
+в хвосте: он может быть ещё не прочитан или испорчен. Поэтому страницу можно отдать, как только до неё дошли. -/
+theorem early_restore (mix unmix : X → X → X) (ok : ∀ x p, unmix (mix x p) p = x) (guess : List X → X) :
+    ∀ (n : Nat) (xs past tail : List X),
+      (restore unmix guess past ((differ mix guess past xs).take n ++ tail)).take (min n xs.length) = xs.take n := by
+  intro n
+  induction n with
+  | zero => intro xs past tail; simp
+  | succ n ih =>
+      intro xs past tail
+      cases xs with
+      | nil => simp
+      | cons x rest => simp [differ, restore, ok, ih, Nat.succ_min_succ]
+
 /-- То же для байтов. -/
 theorem bytes_restore (guess : List UInt8 → UInt8) (xs : List UInt8) :
     restore (· - ·) guess [] (differ (· + ·) guess [] xs) = xs :=
