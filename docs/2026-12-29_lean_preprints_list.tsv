@@ -1,0 +1,113 @@
+arXiv	название	кто отобрал	что прочёл Claude
+2607.28459	LeanCSP: A Framework for Certifying Constraint Reformulation and Solving in Lean	агент	читал только агент
+2608.05451	Let it Flow: A Formally Verified Compilation Framework for Asynchronous Dataflow	агент	читал только агент
+2608.13522	Vero: Can AI Agents Build Formally Verified Software Repositories?	агент	аннотация
+2608.15432	Does the Proof Prove It That Way? Faithful Formalization of Elements Proofs	агент	читал только агент
+2608.17880	A Kernel-Checked Exclusion Certificate for Erdős Problem 647	агент	читал только агент
+2608.20432	ProofJudge: Tool-Grounded LLM Evaluation of Formal Proof Quality in Mathlib	агент	читал только агент
+2608.21356	AI with Authority, from Application to Silicon	Claude	места полного текста
+2608.26334	ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving	Claude	аннотация
+2608.27451	Tacet: A Language and Type System for Automatic Statistical Validity Accounting	агент	аннотация
+2608.28639	Reward-Oracle MCTS for Formal Theorem Proving: Sample-Efficient Search and the Need for Kernel-Level Proof Auditing	агент	читал только агент
+2608.29270	SHADOWBENCH: Toward Reliable Automatic Evaluation of Semantic Alignment in Autoformalization	агент	читал только агент
+2609.04043	Extending concurrent separation logic to the hardware level to verify the xv6 OS kernel on RISC-V with AI agents	Claude	места полного текста
+2609.15648	Scaling Verification of Cryptographic Software with Aeneas, Rust, and Lean	агент	аннотация
+2609.19583	LLVM Translation Validation Automated with Large Language Models and Lean	агент	аннотация
+2609.32115	A Transfer Tactic for Lean	Claude	аннотация
+2609.34069	Towards Certificate-Driven Software Porting: A Self-Improving Agentic Harness for Scientific Program Optimization	Claude	аннотация
+2609.38237	A Trust Ledger and an Execution Check for CPG-Based C-to-Lean 4 Autoformalization: Separating Declined from Silently Incorrect Translations	агент	аннотация
+2609.39544	Growing an Agent/Prover Interface: Evolutionary Tool Design for Cost-Efficient Theorem Proving in Rocq and Lean	Claude	аннотация
+2610.01799	SkillEvoLean: Mutation-enhanced skill evolution for Lean provers	агент	читал только агент
+2610.09159	SpecGuard: Proving a Task Is Broken Before the Agent Cheats	агент	аннотация
+2610.17358	claimcheck: Measuring and Improving Specification Faithfulness	Claude	аннотация
+2610.19764	Verifying deployed bytecode against executable EVM semantics, with exact gas and no added axioms	агент	читал только агент
+2610.20573	Beyond LLM Judge: Mechanical Verification for Agentic Autoformalization	агент	читал только агент
+2610.20676	When Correctness Feedback Erases Evidence: Phase-Separated Completeness Auditing in Verus	Claude	аннотация
+2610.24548	Proving LLM-Generated GPU Kernels Correct and Safe: Floating-Point Verification in Lean and VerCors	агент	читал только агент
+2610.25357	Studying proof data with proof theory: the case of AI-generated mathematics	Claude	места полного текста
+2610.30188	Agentic Verified Optimization of Real-World Software	агент	места полного текста
+2610.32919	SemantEq: Faithful Bidirectional Equivalence of Formal Statements	агент	читал только агент
+2610.35595	Agentic Algorithm Design: LLMs that Propose, Formalise, and Prove Runtime Bounds for Evolutionary Algorithms in Lean	агент	аннотация
+2610.35596	KAPPA: Checking the Proofs in Statistics Papers with Lean 4 and Language Model Agents	агент	читал только агент
+2610.35926	What Has Actually Been Proved? Auditable Paper-to-Lean Alignment with LeanTrail	агент	читал только агент
+2610.38174	Scaling Lean Theorem Proving for Real-World Code Verification	Claude	аннотация
+2610.41183	Researcher-in-the-Loop Evolutionary Discovery of Entanglement-Assisted Quantum Code Families	агент	читал только агент
+2610.42043	Proof-Carrying Evolution: Black-Box Search, White-Box Flight	агент	читал только агент
+2611.01357	ProofPatch: Reviewing Lean Statements and Keeping the Reviews Valid as Formalizations Evolve	Claude	аннотация
+2611.01743	VeriBase: Automated Construction of Theorem Libraries for Software Verification	Claude	места полного текста
+2611.02332	LEANGUARD: Lean-Verified Guardrails for Tool-Using Agents	агент	читал только агент
+2611.04993	Linking as Evaluation: Correct Separate Compilation via First-Class Environments	Claude	места полного текста
+2611.05612	Whiel: A Neurosymbolic Platform for Certified Relational Program Verification	Claude	аннотация
+2611.11117	Keel: A Verified In-Kernel Proof Checker for Proof Carrying BPF	агент	аннотация
+2611.13011	Compile-Gated Lean Proof Refactoring with Enterprise Agent Practices: A Model per Step under a US\$3 Cap, Followed by Programmatic Rewrite Rules	агент	читал только агент
+2611.13042	Trust, but verify, audit and attribute: a human-in-the-loop framework for checking AI-produced research results	агент	читал только агент
+2611.19618	Latency-Preserving Rewrites and Translation Validation for Dynamic Quantum Circuits	агент	читал только агент
+2611.21084	CompCert4Lean: Porting a Verified C Compiler to Lean in Six Weeks with Parallel Coding Agents	Claude	места полного текста
+2611.25599	Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents	агент	читал только агент
+2611.28430	Lean Census: A Distributional Analysis of AI-Generated Lean Code	агент	читал только агент
+2611.28436	SafeJIT: A Speculating JIT Engine Verified Down to the Machine Code	агент	аннотация
+2611.28819	Improving semantic equivalence in research-level math formalization	агент	читал только агент
+2611.28827	Does a Frontier Large Language Model Know What It Can Solve? A 100-Conjecture Calibration Study	Claude	аннотация
+2611.29603	Hashing Theorems Modulo Rewrites and Binder Permutation Enables Equivalence Search over 200k Mathlib Theorems	агент	места полного текста
+2611.31762	Verified Proof Refactoring with Codex and Qwen	агент	читал только агент
+2611.31811	How Far Apart Are Two Proofs? Measuring Proof Dissimilarity in a Proof Kernel and in Lean/Mathlib	агент	аннотация
+2611.33165	AutoformBench: A Lean Formalization Benchmark for Advanced Mathematics	агент	читал только агент
+2611.33181	SeQLean: Verifying SQL queries using Lean	агент	читал только агент
+2611.36985	Par for the Proof: Agentic Compression of Lean 4 Proofs under Exact Compiler Feedback	агент	аннотация
+2611.37167	"Not Used Elsewhere" Is Not "Unused" in a Lean Formalization of the Riemann Hypothesis: Reverse Lookup Against the Compiled Index, Based on Eduinformatics	агент	читал только агент
+2611.37395	AutoSpec: Towards Verifiable Software Development via Automated Theorem Proving	Claude	аннотация
+2611.37492	Does a Trivially True Predicate Invalidate a Kernel-Checked Proof? An Independent Build and Dependency Audit of the Alpöge Lean Archive for the Riemann Hypothesis	агент	аннотация
+2611.37742	ProofVMM: A Maturity Model for Auditing Lean Proofs	агент	читал только агент
+2611.38669	Pruned or Rewritten? Tracing Declarations Across Three Versions of a 17-Million-Line Lean Proof of the Riemann Hypothesis, Based on Eduinformatics	агент	читал только агент
+2611.39250	OEIS-Equiv: Evaluating Code Reasoning in Large Language Models via Equivalence Proofs	агент	читал только агент
+2611.40661	CoreFi: A Core Calculus for Embedded Systems with Bounded Shared-Memory Channels	Claude	аннотация
+2611.40707	OPAL: Optimizing Proofs at Library Scale via Metric-Driven Coding Agents	Claude	места полного текста
+2611.41820	A Self-Hosted, Time-Budgeted Agent for Lean Proof Refactoring with an Open-Weight Model	агент	читал только агент
+2612.00750	Agentic Group Evolution For Frontier Scientific Discovery	агент	читал только агент
+2612.02471	Language Models Under False Lean 4 Reports: Initial Decisions and Final Proofs	агент	места полного текста
+2612.04372	Knowledge compression and reuse in AI and human contributions to mathematics	Claude	места полного текста
+2612.05654	TensorLean: Formal Verification of Production GPU Kernels	агент	читал только агент
+2612.05755	Verifying RustCrypto's Fixsliced AES-128 in ACL2: An Aeneas Backend and an Executable MIR Semantics	агент	читал только агент
+2612.06013	Who Checks the Model Checkers: Hardened Testing of TLA+ Tools	Claude	аннотация
+2612.06863	DGPType: A Lean-Verified Assumption Checker for Statistical Data-Generating Processes	агент	читал только агент
+2612.07467	Lean-Blockchain Agentic Coding: Certifying Existing Python in Lean 4	агент	места полного текста
+2612.07926	UnderPar: A Budget-Capped LLM Agent Harness for Lean Proof Optimization	агент	читал только агент
+2612.08936	Training a 4B Lean Prover with Search and Reinforcement Learning: A Matched-Budget Comparison of Expert Iteration and GRPO	агент	читал только агент
+2612.09157	Lean Adoption in Engineering Research: A Longitudinal Empirical Study of arXiv Preprints and Formal Proof Artifacts	агент	читал только агент
+2612.11856	Constitutional Multi-Order Recursive Self-Improvement: Anytime-Valid Statistical Gating and Sandboxed Meta-Optimization	агент	аннотация
+2612.13173	Containing error propagation across quantum algorithm papers: from rebuilding proofs to formalization	агент	читал только агент
+2612.13498	Type-Correct Is Not Enough: Lessons from Policy Monitors at WebAssembly Component Boundaries	Claude	аннотация
+2612.13519	Proteus: A WebAssembly Analyzer Proved Sound Against Its Own Control-Flow Graph	агент	читал только агент
+2612.14168	LePallas: Lean-Assisted Formal Verification of TPU Pallas Kernels	агент	читал только агент
+2612.14258	Revolta: A Multi-ISA Framework for Verifying Machine Learning Kernels	агент	читал только агент
+2612.14408	Transformal: Towards Semantically Faithful Formal Repository Translation in the Wild	Claude	аннотация
+2612.15219	Diffo: Differential Auditing of Formalizations of Code	агент	места полного текста
+2612.15803	vCheck: Formally Verified Checkpointing for LLM Training	Claude	аннотация
+2612.16166	Machine-Checked Proof Companions for a Quant Library: What Derived Limits Disclose, and What They Cost	агент	аннотация
+2612.16741	Orbit-Averaged Gradients for Neuro-Symbolic Learning under Reward Symmetry	агент	читал только агент
+2612.17067	Consensus-Gated Lateral Prompting for Mathematical Discovery	агент	аннотация
+2612.17446	Proof-carrying hypothesis testing: certified statistical inference by AI	агент	аннотация
+2612.17783	Re-checking the Lean Formalization of the Riemann Hypothesis - QED_LEAF: a Release Gate for Lean 4 with a Proved Decision Policy	агент	читал только агент
+2612.19369	How Much Can You Trust a Lean 4 Hardware Proof? Trust Boundaries, Ecosystem Audit, and Certificate-Checking Costs	агент	аннотация
+2612.19713	No Compromise: Performance and Verification in a Certified C Compiler through Typed SSA Refinement	Claude	аннотация
+2612.23724	VeriTile: Machine-Checked Verification of Triton Kernels with LLM Agents	агент	читал только агент
+2612.24169	PL-Bench: Can LLM Agents Construct Mechanized Proofs of Type System Metatheory?	агент	читал только агент
+2612.24719	Lean Mean Tracing Machines: Continuous Validation of the Confidential Consortium Framework	агент	читал только агент
+2612.26424	Formally Verifying Signal's Security at the Machine-Code Level	Claude	места полного текста
+2612.27284	Machine-Checked Triple Correctness of Scientific Simulations	агент	читал только агент
+2612.27579	Auditing AI-Assisted Mathematical Formalization with Lean 4: A Case Study of Autonomy, Assisted Recovery, and Semantic Fidelity	агент	читал только агент
+2612.28558	Let It Go: Reliable Online Evolution of System Policies with Humans Out of the Loop	агент	читал только агент
+2612.28835	Optimal continual learning, revisited: a machine-checked audit of Optimal Continual Learning has Perfect Memory and is NP-hard, and what it means in practice	агент	читал только агент
+2612.29792	Refuto: Testing Formalized Mathematics by Interpretation	Claude	места полного текста
+2612.31380	Is Human Mathematics Learnable Because It Is Compressible?	агент	читал только агент
+2612.32432	$π_0$ Does Not Lie: Caustic and Kernel-Checked Hallucination Certificates from the Topology of Answer Collapse	агент	читал только агент
+2612.32601	Theorem Reuse and the Language of a Formalization	Claude	аннотация
+2612.33911	KiroLean: Lean-Checked Contracts for Context, Memory, and Tool Use in Agent Harnesses	Claude	аннотация
+2612.35716	Anchor: Automated Generation of Specification and Proof for System Verification	Claude	аннотация
+2612.35788	Selection for slow dispersal in multispecies competition: A computer-assisted proof	Claude	аннотация
+2612.36078	Machine-Checked Type I Error Control: Bounding Decision Uncertainty in Adaptive Clinical Trial Designs	агент	аннотация
+2612.36121	ORBIT: Exact Symmetry Reduction for Distributed Training Simulation	агент	аннотация
+2612.38572	QEDCheck: Dual Z3 and Lean 4 Cross-Artifact Verification for Autonomous AI Science	агент	читал только агент
+2612.39996	TScert: Foundational Type-Safety Verification for Strict TypeScript	Claude	аннотация
+2612.42654	Hundreds of Times the Energy for Fewer Theorems: LLM Provers vs. Automated Theorem Provers in Computational Metaphysics	агент	читал только агент
+2612.44661	LeanDB: Verifying Synthesized Query Engines With Lean	агент	аннотация
