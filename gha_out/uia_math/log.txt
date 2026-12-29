@@ -1,0 +1,143 @@
+часть 1
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Still decompressing downloaded files...
+Decompressed 9211 file(s)
+Already decompressed 9211 file(s)
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 9211 file(s)
+/dev/root       145G   72G   73G  50% /
+== lean, uia 47bb8c7068f1, 21:58:20
+Build completed successfully (20 jobs).
+главных теорем: 16, на обычных основаниях: 16
+con-leche: accepted 2947 declarations (--verified)
+nanoda: Checked 3270 declarations with no typechecker errors
+
+real	0m3.348s
+user	0m4.851s
+sys	0m0.911s
+== math, uia 47bb8c7068f1, 21:58:23
+⚠ [18447/18457] Built UiaMath.Layers (4.2s)
+warning: UiaMath/Layers.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: UiaMath/Layers.lean:33:19: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: UiaMath/Layers.lean:33:21: Variable name `g` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _g
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: UiaMath/Layers.lean:115:20: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+⚠ [18448/18457] Ran UiaMath.Layers:irArts
+warning: UiaMath/Layers.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [18449/18457] Building UiaMath.Access (4.4s)
+warning: UiaMath/Access.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/home/runner/uia-work/uia/math/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/uia-work/uia/math/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/uia-work/uia/math/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/uia-work/uia/math/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/uia-work/uia/math/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/uia-work/uia/math/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/uia-work/uia/math/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/uia-work/uia/math/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/uia-work/uia/math/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/uia-work/uia/math/.lake/build/lib/lean /home/runner/uia-work/lean-4.37.0-linux/bin/lean /home/runner/uia-work/uia/math/UiaMath/Access.lean -o /home/runner/uia-work/uia/math/.lake/build/lib/lean/UiaMath/Access.olean -i /home/runner/uia-work/uia/math/.lake/build/lib/lean/UiaMath/Access.ilean -c /home/runner/uia-work/uia/math/.lake/build/ir/UiaMath/Access.c --setup /home/runner/uia-work/uia/math/.lake/build/ir/UiaMath/Access.setup.json --json
+warning: UiaMath/Access.lean:106:0: automatically included section variable(s) unused in theorem `Uia.touch_comp`:
+  [Fintype R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: UiaMath/Access.lean:127:32: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: UiaMath/Access.lean:121:0: automatically included section variable(s) unused in theorem `Uia.hot_lower`:
+  [Fintype P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+error: UiaMath/Access.lean:154:6: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  h ≥ 0
+  g ≥ 0
+  f ≥ 0
+  f - g ≤ 0
+  d ≥ 0
+  c ≥ 0
+  c - d ≥ 1
+  c - g ≤ 0
+  c - h ≥ 1
+  c + f - g ≤ 0
+  a ≥ 0
+  a - c ≥ 0
+  a - d ≥ 1
+where
+ a := ↑n
+ c := ↑H.card
+ d := ↑↑(π p)
+ f := ↑(H.card + b - 1) % ↑b
+ g := ↑(H.card + b - 1)
+ h := ↑b * ↑((H.card + b - 1) / b)
+⚠ [18451/18457] Built UiaMath.Both (4.3s)
+warning: UiaMath/Both.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18452/18457] Ran UiaMath.Both:irArts
+warning: UiaMath/Both.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [18453/18457] Building UiaMath.Forget (4.4s)
+warning: UiaMath/Forget.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/home/runner/uia-work/uia/math/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/uia-work/uia/math/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/uia-work/uia/math/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/uia-work/uia/math/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/uia-work/uia/math/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/uia-work/uia/math/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/uia-work/uia/math/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/uia-work/uia/math/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/uia-work/uia/math/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/uia-work/uia/math/.lake/build/lib/lean /home/runner/uia-work/lean-4.37.0-linux/bin/lean /home/runner/uia-work/uia/math/UiaMath/Forget.lean -o /home/runner/uia-work/uia/math/.lake/build/lib/lean/UiaMath/Forget.olean -i /home/runner/uia-work/uia/math/.lake/build/lib/lean/UiaMath/Forget.ilean -c /home/runner/uia-work/uia/math/.lake/build/ir/UiaMath/Forget.c --setup /home/runner/uia-work/uia/math/.lake/build/ir/UiaMath/Forget.setup.json --json
+warning: UiaMath/Forget.lean:69:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+error: UiaMath/Forget.lean:118:60: failed to synthesize instance of type class
+  Nonempty ↑(orbit G x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+⚠ [18455/18457] Ran UiaMath
+warning: UiaMath/Layers.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: UiaMath/Layers.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: UiaMath/Both.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: UiaMath/Both.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Some required targets logged failures:
+- UiaMath.Access
+- UiaMath.Forget
+error: build failed
+
+real	0m7.069s
+user	0m11.984s
+sys	0m6.846s
+НЕ СОШЛОСЬ
+== lean, uia 29de1c37932a, 21:59:52
+Build completed successfully (20 jobs).
+главных теорем: 16, на обычных основаниях: 16
+con-leche: accepted 2947 declarations (--verified)
+nanoda: Checked 3270 declarations with no typechecker errors
+
+real	0m2.181s
+user	0m2.245s
+sys	0m0.499s
+== math, uia 29de1c37932a, 21:59:54
+⚠ [18447/18457] Replayed UiaMath.Both
+⚠ [18449/18457] Built UiaMath.Layers (2.7s)
+⚠ [18451/18457] Built UiaMath.Forget (3.0s)
+warning: UiaMath/Forget.lean:116:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [18453/18457] Built UiaMath.Access (3.4s)
+⚠ [18455/18457] Built UiaMath (1.0s)
+Build completed successfully (18457 jobs).
+главных теорем: 20, на обычных основаниях: 20
+con-leche: accepted 8909 declarations (--verified)
+nanoda: Checked 9780 declarations with no typechecker errors
+
+real	0m16.162s
+user	0m17.953s
+sys	0m8.555s
