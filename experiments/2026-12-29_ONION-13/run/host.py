@@ -11,7 +11,8 @@ PLAIN, PHONE, TIGHT, DWARFS, TIDY = "обычный диск", "телефон",
 FOLDER = {PLAIN: "plain", PHONE: "phone", TIGHT: "tight", DWARFS: "dwarfs", TIDY: "dwarfs"}; KINDS = [PLAIN, PHONE, TIGHT, DWARFS]
 DENSE = ["-C1048576", "-Eztailpacking,fragments"]          # без dedupe: с ним сборщик работает в один поток (compress.c, z_erofs_mt_init); с all-fragments поиска повторов не было бы вовсе (там же, z_erofs_compress_dedupe)
 SEEK = ["-C1048576", "-Eztailpacking,fragments,dedupe"]
-EROFS = {PHONE: ["-zlz4hc,9", "-C262144"], "телефон, кусок 4 КиБ": ["-zlz4hc,9"], "телефон, кусок 4 КиБ, ищет повторы": ["-zlz4hc,9", "-Ededupe"], TIGHT: ["-zzstd,level=22", *DENSE], "тесный, ищет повторы": ["-zzstd,level=22", *SEEK], "тесный, lzma": ["-zlzma,level=9", *DENSE]}
+EROFS = {PHONE: ["-zlz4hc,9", "-C262144"], "телефон, кусок 4 КиБ": ["-zlz4hc,9"], "телефон, кусок 4 КиБ, ищет повторы": ["-zlz4hc,9", "-Ededupe,fragments"], TIGHT: ["-zzstd,level=22", *DENSE], "тесный, ищет повторы": ["-zzstd,level=22", *SEEK], "тесный, lzma": ["-zlzma,level=9", *DENSE]}
+# «ищет повторы» — только вместе с fragments: без неё erofs-utils 1.9.1 после первого несжимаемого файла молча теряет все следующие (проверено на заглушках 29.12.2026, DEVIATIONS.md)
 LEVEL = {DWARFS: [], "DwarFS, ищет повторы везде": ["-S26", "-B64"], "DwarFS, предел": ["-l9"]}          # по умолчанию DwarFS ищет повторы только в текущем блоке, 16 МиБ
 CODE = dict(zip("p4rtTldD9", [PHONE, "телефон, кусок 4 КиБ", "телефон, кусок 4 КиБ, ищет повторы", TIGHT, "тесный, ищет повторы", "тесный, lzma", DWARFS, "DwarFS, ищет повторы везде", "DwarFS, предел"]))
 ALONE = "тесный, ищет повторы", "телефон, кусок 4 КиБ, ищет повторы"          # собираются в один поток
