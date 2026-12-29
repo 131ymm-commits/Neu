@@ -1,6 +1,6 @@
 """ONION-13, на раннере (root): раскладывает группы программ, собирает образы, показывает их контейнеру, заставляет систему забыть прочитанное и пишет ответ.
 python3 -B host.py toy|trial|place|cli|gui ПАПКА_ВЫВОДА [ЗЕРНО]; для place — ещё GROUPS13 (буквы R X O V), KINDS и OWN (буквы CODE) в окружении. Сами программы запускает только inner.py внутри контейнера без сети."""
-import hashlib, json, os, random, select, shutil, subprocess, sys, time
+import hashlib, json, os, random, select, shutil, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 W = Path("/mnt/o13"); SRC, IMG, VIEW, STORE = W / "src", W / "img", W / "view", W / "store"; HERE = Path(__file__).resolve().parent; REPO = HERE.parents[2]
@@ -72,12 +72,14 @@ def tidy():
     sh("chown", "-R", "root:root", SRC); sh("chmod", "-R", "a+rX", SRC)
 
 # ---------- образы ----------
-def build(src, out, kind):
-    """Собрать образ. Ответ: байты, секунды по часам, секунды процессора."""
+def build(src, out, kind, limit=2 * 3600):
+    """Собрать образ. Ответ: байты, секунды по часам, секунды процессора; None — не собрался за предел времени."""
     out.unlink(missing_ok=True); mk = next(p for p in DW.rglob("mkdwarfs") if p.is_file() or p.is_symlink())
     cmd = ["mkfs.erofs", "-b4096", *EROFS[kind], "-T0", "-Uclear", "--all-root", "--quiet", out, src] if kind in EROFS else [mk, "-i", src, "-o", out, *LEVEL[kind], "--set-owner=0", "--set-group=0", "--set-time=0", "--no-create-timestamp", "--no-history", "--no-progress", "--log-level=error"]
     who = {} if kind in EROFS else {"user": "dwarf", "group": "dwarf", "extra_groups": [], "env": {"PATH": "/usr/bin:/bin"}}
-    began = time.time(); p = subprocess.Popen([str(c) for c in cmd], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, cwd="/", **who); err = p.stderr.read(); _, status, use = os.wait4(p.pid, 0); assert status == 0, (kind, src, err[-600:])
+    began = time.time(); p = subprocess.Popen([str(c) for c in cmd], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, cwd="/", **who); late = threading.Timer(limit, p.kill); late.start(); err = p.stderr.read(); _, status, use = os.wait4(p.pid, 0); late.cancel()
+    if status and time.time() - began >= limit: return None
+    assert status == 0, (kind, src, err[-600:])
     return [out.stat().st_size, round(time.time() - began, 1), round(use.ru_utime + use.ru_stime, 1)]
 LOOP = {}
 def attach(f, write=False): return sh("losetup", "--direct-io=on", *([] if write else ["--read-only"]), "--find", "--show", f)          # мимо кеша раннера: иначе сжатый файл лежал бы в памяти ещё раз
@@ -196,11 +198,23 @@ def place(groups, kinds, own, programs, answer, save):
     with ThreadPoolExecutor(4) as pool: [f.result() for f in [pool.submit(alone, g, n, k) for k in kinds if k in own for g in groups if g != "X" for n in programs[g]]]
     save(); note("поодиночке готово")
 
+def speed(programs, answer, save):
+    """Диагностика: сколько идёт каждая сборка и каждый запуск. Числа в ответ не берутся."""
+    owned(IMG); answer["сборка"], answer["запуск"] = {}, []
+    for g in "RX":
+        for k in CODE.values(): r = answer["сборка"][f"{NAME[g]}, {k}"] = build(SRC / g, IMG / "speed.img", k, 240); save(); note("сборка", NAME[g], k, r)
+    few = {g: programs[g] for g in "RV"}; show(few, answer); save(); start(few, few)
+    for k in KINDS:
+        for g, it in few.items():
+            for n, (path, how) in it.items():
+                began = time.time(); r = first(k, g, path, how, pages=True, before=True); took = round(time.time() - began, 2); r.pop("страницы", None); answer["запуск"].append([k, NAME[g], n, took, r]); save(); note("запуск", k, NAME[g], n, "всего", took, r)
+    calm()
+
 if __name__ == "__main__":
     what, out, seed = sys.argv[1], Path(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else 1; answer = {"что": what, "зерно": seed, "машина": sh("bash", "-c", "uname -r; nproc; grep -m1 'model name' /proc/cpuinfo | cut -d: -f2; mkfs.erofs --version 2>&1 | head -1").splitlines()}
     def save(): (out / f"{what}.json").write_text(json.dumps(answer, ensure_ascii=False, separators=(",", ":")).replace("],[", "],\n[") + "\n")
     SRC.mkdir(parents=True, exist_ok=True); note("начало", what, "зерно", seed)
-    if what == "toy": programs = toys()
+    if what in ("toy", "speed"): programs = toys()
     elif what == "trial": programs = {**commands(["loopcraft", "boxcraft", "soundcraft"]), **releases(["loopcraft", "boxcraft", "soundcraft"])}
     elif what == "place": programs = {**commands(CLONES), **releases(CLONES)}
     elif what == "cli": programs = commands(CLONES)
@@ -211,6 +225,7 @@ if __name__ == "__main__":
         two = [CACHES / d / "x/обычная/chimera" for d in ("o10-chimera", "o10-chimera-b")]
         if all(f.exists() for f in two): answer["попутно"]["две сборки химеры"] = {"байт": [f.stat().st_size for f in two], "совпали": digest(two[0]) == digest(two[1])}
         kinds = [CODE[c] for c in os.environ["KINDS"]]; place(os.environ["GROUPS13"], kinds, [CODE[c] for c in os.environ["OWN"]], programs, answer, save)
+    elif what == "speed": speed(programs, answer, save)
     else:
         if what == "toy": place("RXV", list(CODE.values()), list(CODE.values()), programs, answer, save)
         if what == "trial": place("RV", list(CODE.values()), [PHONE, TIGHT, DWARFS], programs, answer, save)
