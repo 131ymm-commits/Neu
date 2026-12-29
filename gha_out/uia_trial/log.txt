@@ -1,0 +1,21 @@
+часть 1
+сценарии: коммит 7ed130f34a526032b6be2b9f1282637ce760ba4a
+Unable to find image 'ubuntu:24.04' locally
+24.04: Pulling from library/ubuntu
+973cd1c1109b: Pulling fs layer
+973cd1c1109b: Download complete
+88657e69aee8: Download complete
+973cd1c1109b: Pull complete
+Digest: sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+Status: Downloaded newer image for ubuntu:24.04
+библиотеки контейнера готовы
+сети в контейнере нет
+22:59:40 начало trial зерно 1
+23:00:09 образы готовы {'телефон': [21598208, 0.7, 2.1], 'DwarFS': [14319094, 12.4, 31.0], 'УИА': [13078528, 16.2, None]}
+23:00:11 смонтировано, файлы те же
+23:00:19 круг 1 новая готово
+23:00:22 круг 1 знакомая готово
+23:00:23 переложено групп: 3, место: 13225984
+23:00:26 круг 1 остывшая готово
+23:00:26 готово
+/dev/root       145G   42G  104G  29% /
