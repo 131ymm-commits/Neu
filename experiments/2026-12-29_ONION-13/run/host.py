@@ -1,7 +1,8 @@
 """ONION-13, на раннере (root): раскладывает группы программ, собирает образы, показывает их контейнеру, заставляет систему забыть прочитанное и пишет ответ.
 python3 -B host.py toy|trial|place|cli|gui ПАПКА_ВЫВОДА [ЗЕРНО]; для place — ещё в окружении GROUPS13 (буквы R X O V), KINDS (виды для всей группы разом) и OWN (виды, где каждая программа в своём образе), буквы CODE. Сами программы запускает только inner.py внутри контейнера без сети."""
-import hashlib, json, os, random, select, shutil, subprocess, sys, threading, time
+import hashlib, json, os, random, re, select, shutil, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from pathlib import Path
 W = Path("/mnt/o13"); SRC, IMG, VIEW, STORE = W / "src", W / "img", W / "view", W / "store"; HERE = Path(__file__).resolve().parent; REPO = HERE.parents[2]
 CACHES = Path(os.environ.get("CACHES", "/home/runner/neu-cache-all")); DW = Path("/opt/dwarfs")
@@ -81,6 +82,7 @@ def build(src, out, kind, limit=5 * HOUR):
     began = time.time(); p = subprocess.Popen([str(c) for c in cmd], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, cwd="/", **who); late = threading.Timer(limit, p.kill); late.start(); err = p.stderr.read(); _, status, use = os.wait4(p.pid, 0); late.cancel()
     if status and time.time() - began >= limit: return [None, round(time.time() - began, 1), round(use.ru_utime + use.ru_stime, 1)]
     assert status == 0, (kind, src, err[-600:])
+    if err.strip(): note("сборщик сказал:", kind, src.name, err.strip()[-300:])
     return [out.stat().st_size, round(time.time() - began, 1), round(use.ru_utime + use.ru_stime, 1)]
 LOOP = {}
 def attach(f, write=False): return sh("losetup", "--direct-io=on", *([] if write else ["--read-only"]), "--find", "--show", f)          # мимо кеша раннера: иначе сжатый файл лежал бы в памяти ещё раз
@@ -110,22 +112,38 @@ def read(kind, g): return int(Path(f"/sys/block/{Path(LOOP[kind, g]).name}/stat"
 def drop():
     os.sync(); Path("/proc/sys/vm/drop_caches").write_text("3")
 
+def raise_dwarfs(image, at, more=()):
+    """Служебный процесс DwarFS — от имени отдельного пользователя без прав."""
+    exe = next(p for p in DW.rglob("dwarfs") if p.is_file() and os.access(p, os.X_OK))
+    p = subprocess.Popen([str(exe), str(image), str(at), "-f", "-o", "allow_other", *more], user="dwarf", group="dwarf", extra_groups=[], cwd="/", env={"PATH": "/usr/bin:/bin"}, stdout=subprocess.DEVNULL, stderr=open(W / "dwarfs.log", "a")); end = time.time() + 30
+    while not os.path.ismount(at): assert p.poll() is None and time.time() < end, "DwarFS не поднялся: " + (W / "dwarfs.log").read_text()[-500:]; time.sleep(0.005)
+    return p
+def let_go(at, p=None):
+    for _ in range(50):
+        if subprocess.run(["umount", str(at)], capture_output=True).returncode == 0: break
+        time.sleep(0.1)
+    else: raise RuntimeError(f"папка занята: {at}")
+    if p: p.wait(20)
 daemon = None
 def serve(g, more=()):
-    """Служебный процесс DwarFS — от имени отдельного пользователя без прав."""
     global daemon
-    calm(); at = VIEW / "dwarfs" / g; exe = next(p for p in DW.rglob("dwarfs") if p.is_file() and os.access(p, os.X_OK))
-    p = subprocess.Popen([str(exe), str(STORE / f"{g}.dwarfs"), str(at), "-f", "-o", "allow_other", *more], user="dwarf", group="dwarf", extra_groups=[], cwd="/", env={"PATH": "/usr/bin:/bin"}, stdout=subprocess.DEVNULL, stderr=open(W / "dwarfs.log", "a")); daemon = (p, at); end = time.time() + 30
-    while not os.path.ismount(at): assert p.poll() is None and time.time() < end, "DwarFS не поднялся: " + (W / "dwarfs.log").read_text()[-500:]; time.sleep(0.005)
+    calm(); at = VIEW / "dwarfs" / g; daemon = (raise_dwarfs(STORE / f"{g}.dwarfs", at, more), at)
 def calm():
     global daemon
-    if daemon:
-        p, at = daemon
-        for _ in range(50):
-            if subprocess.run(["umount", str(at)], capture_output=True).returncode == 0: break
-            time.sleep(0.1)
-        else: raise RuntimeError("DwarFS не отпускает папку")
-        p.wait(20); daemon = None
+    if daemon: let_go(daemon[1], daemon[0]); daemon = None
+@contextmanager
+def opened(image, kind):
+    """Образ, собранный только ради места, — на минуту как папка."""
+    at = owned(image.with_name(image.name + ".at")); p = None
+    if kind in EROFS: sh("mount", "-t", "erofs", "-o", "loop,ro", image, at)
+    else: p = raise_dwarfs(image, at)
+    try: yield at
+    finally: let_go(at, p); at.rmdir()
+def flaws(image, kind, src):
+    """Чем содержимое образа отличается от папки, из которой он собран. Пустой ответ — ничем."""
+    want = prints(src)
+    with opened(image, kind) as at: got = prints(at)
+    return {} if got == want else {"файлов положили": len(want), "нет в образе": sum(p not in got for p in want), "другие байты": sum(p in got and got[p] != h for p, h in want.items()), "лишние": sum(p not in want for p in got)}
 
 # ---------- контейнер ----------
 class Box:
@@ -170,7 +188,8 @@ def launches(programs, rounds, seed, answer, save, until=BEGAN + 4 * HOUR):
         if time.time() > until: note("время вышло"); break
     calm(); return feeds
 def free():
-    drop(); time.sleep(1); drop(); return next(int(l.split()[1]) for l in Path("/proc/meminfo").read_text().splitlines() if l.startswith("MemFree"))
+    """Свободная память, КБ, вместе с запасом ядер процессора: только что освобождённые страницы система держит там и в MemFree не считает (на игрушке из-за этого пропадало до 200 МБ)."""
+    drop(); time.sleep(1); drop(); held = sum(map(int, re.findall(r"^\s+count:\s+(\d+)", Path("/proc/zoneinfo").read_text(), re.M))) * 4; return held + next(int(l.split()[1]) for l in Path("/proc/meminfo").read_text().splitlines() if l.startswith("MemFree"))
 def memories(programs, rounds, seed, answer, save, groups="RX"):
     """Все программы группы разом. Первый способ — сумма долей, у DwarFS плюс служебный процесс; второй — убыль свободной памяти с очищенным кешем. Всё в КБ."""
     rng = random.Random(seed * 1000 + 1); answer["память"] = []
@@ -187,12 +206,16 @@ def memories(programs, rounds, seed, answer, save, groups="RX"):
 
 def place(groups, kinds, own, programs, answer, save):
     """Место: все программы группы в одном образе и (виды own) каждая в своём; рядом — сколько образ собирался: секунды по часам на четырёх ядрах и секунды процессора. По очереди собираются многопоточные, по четыре сразу — однопоточные."""
-    owned(IMG); owned(W / "one"); answer["строка места"] = "байт, секунд по часам, секунд процессора"; answer["вместе"], answer["поодиночке"] = {}, {}; one = lambda g, n: SRC / g / (n if g == "V" else programs[g][n][0])
+    owned(IMG); owned(W / "one"); answer["строка места"] = "байт, секунд по часам, секунд процессора"; answer["вместе"], answer["поодиночке"], answer["испорчено, не считаю"] = {}, {}, {}; one = lambda g, n: SRC / g / (n if g == "V" else programs[g][n][0])
     answer["как есть, байт"] = {NAME[g]: weight(SRC / g) for g in groups}; answer["как есть по программам, байт"] = {NAME[g]: {n: weight(one(g, n)) if g == "V" else one(g, n).stat().st_size for n in programs[g]} for g in groups if g != "X"}; save()
     def whole(g, k):
-        f = IMG / f"{g}.{list(CODE.values()).index(k)}.all"; r = build(SRC / g, f, k); f.unlink(); answer["вместе"][f"{NAME[g]}, {k}"] = r; save(); note("вместе", NAME[g], k, "готово")
+        f = IMG / f"{g}.{list(CODE.values()).index(k)}.all"; r = build(SRC / g, f, k); bad = r[0] and flaws(f, k, SRC / g); f.unlink(missing_ok=True); key = f"{NAME[g]}, {k}"
+        if bad: answer["испорчено, не считаю"][key] = {"байт": r[0], **bad}; r[0] = None
+        answer["вместе"][key] = r; save(); note("вместе", key, r, bad or "содержимое то же" if r[0] or bad else "не собрался")
     def alone(g, n, k):
-        d = W / "one" / f"{g}.{n}.{list(CODE.values()).index(k)}"; d.mkdir(); sh("cp", "-al", one(g, n), d / one(g, n).name); f = d.with_name(d.name + ".img"); r = build(d, f, k); f.unlink(); shutil.rmtree(d); answer["поодиночке"].setdefault(f"{NAME[g]}, {k}", {})[n] = r[0]
+        d = W / "one" / f"{g}.{n}.{list(CODE.values()).index(k)}"; d.mkdir(); sh("cp", "-al", one(g, n), d / one(g, n).name); f = d.with_name(d.name + ".img"); r = build(d, f, k); bad = flaws(f, k, d); f.unlink(); shutil.rmtree(d)
+        if bad: answer["испорчено, не считаю"][f"{NAME[g]}, {k}, {n}"] = {"байт": r[0], **bad}; note("испорчен", NAME[g], k, n, bad)
+        answer["поодиночке"].setdefault(f"{NAME[g]}, {k}", {})[n] = None if bad else r[0]
     for k in kinds:
         if k not in ALONE: [whole(g, k) for g in groups]
     with ThreadPoolExecutor(4) as pool: [f.result() for f in [pool.submit(whole, g, k) for k in kinds if k in ALONE for g in groups]]
@@ -228,8 +251,9 @@ if __name__ == "__main__":
         kinds = [CODE[c] for c in os.environ["KINDS"]]; place(want, kinds, [CODE[c] for c in os.environ["OWN"]], programs, answer, save)
     elif what == "speed": speed(programs, answer, save)
     else:
-        if what == "toy": place("RXV", list(CODE.values()), list(CODE.values()), programs, answer, save)
-        if what == "trial": place("RV", list(CODE.values()), [PHONE, TIGHT, DWARFS], programs, answer, save)
+        quick = [k for k in CODE.values() if k != ALONE[0]]          # «тесный, ищет повторы» на случайных байтах игрушки собирается со скоростью 100 МБ в час (первая попытка, 29.12.2026)
+        if what == "toy": place("RXV", quick, quick, programs, answer, save)
+        if what == "trial": EROFS[TIGHT][0] = "-zzstd,level=3"; place("RV", quick, [PHONE, TIGHT, DWARFS], programs, answer, save)          # слабое сжатие: проверяется цепочка, а не числа
         shown = {g: v for g, v in programs.items() if g != "O"}; show(shown, answer); save(); start(shown, programs)
         feeds = launches(shown, {"toy": 3, "trial": 2, "cli": 7, "gui": 5}[what], seed, answer, save)
         if what == "toy":                                                           # приносит ли подача записанные страницы сама по себе

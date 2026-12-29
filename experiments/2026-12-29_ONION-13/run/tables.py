@@ -20,9 +20,9 @@ def place(out):
     rows = []
     for g in "РОВ":
         for k in R.IMAGES:
-            a, b = sum(one.get(f"{g}, {k}", {}).values()), mb(g, k); rows.append([g, k, m(a or None), m(b), f"{num(100 * (1 - b / a), 1)} %" if a and b else EMPTY])
+            v = one.get(f"{g}, {k}", {}).values(); a, b = 0 if None in v else sum(v), mb(g, k); rows.append([g, k, m(a or None), m(b), f"{num(100 * (1 - b / a), 1)} %" if a and b else EMPTY])
     yield table("Что дают повторы между программами", ["группа", "вид", "каждая в своём образе, сумма, МБ", "все в одном, МБ", "меньше на"], rows)
-    yield table("Сколько собирался образ, минут по часам на четырёх ядрах (в скобках — минут процессора)", ["вид", *"РХОВ"], [[k, *(EMPTY if f"{g}, {k}" not in all_ else ("не собрался за " if all_[f"{g}, {k}"][0] is None else "") + f"{num(all_[f'{g}, {k}'][1] / 60, 1)} ({num(all_[f'{g}, {k}'][2] / 60, 1)})" for g in "РХОВ")] for k in PLACE])
+    yield table("Сколько собирался образ, минут по часам на четырёх ядрах (в скобках — минут процессора)", ["вид", *"РХОВ"], [[k, *(EMPTY if f"{g}, {k}" not in all_ else ("не годится; " if all_[f"{g}, {k}"][0] is None else "") + f"{num(all_[f'{g}, {k}'][1] / 60, 1)} ({num(all_[f'{g}, {k}'][2] / 60, 1)})" for g in "РХОВ")] for k in PLACE])
 def runs(out, groups):
     d = out["описание"]; seen = [(g, k) for k in KINDS for g in groups if f"{g}, {k}" in d]; at = lambda g, k, what: d[f"{g}, {k}"][what]
     yield table("Запуск", ["вид", "группа", "первый, с", "повторный, мс", "прочитано с диска при первом, МБ", "† дольше, чем с обычного диска, больше чем на 0,1 с, программ"],

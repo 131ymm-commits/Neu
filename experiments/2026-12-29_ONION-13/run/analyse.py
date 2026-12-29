@@ -57,7 +57,7 @@ def spread(raws, group, kind):
 def main(base, to):
     get = lambda name, file: json.loads((base / name / file).read_text())
     cli = [get(f"onion13_cli_{x}", "cli.json") for x in "abc"]; gui = [get(f"onion13_gui_{x}", "gui.json") for x in "abc"]; ms = [machine(r) for r in cli]; ws = [machine(r, False) for r in gui]
-    place = {"как есть, байт": {}, "вместе": {}, "поодиночке": {}, "как есть по программам, байт": {}, "попутно": {}}
+    place = {"как есть, байт": {}, "вместе": {}, "поодиночке": {}, "как есть по программам, байт": {}, "попутно": {}, "испорчено, не считаю": {}}
     for f in sorted(base.glob("onion13_place*/place.json")):
         d = json.loads(f.read_text())
         for part in place:
