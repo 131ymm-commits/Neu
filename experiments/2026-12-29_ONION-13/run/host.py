@@ -1,6 +1,6 @@
 """ONION-13, на раннере (root): раскладывает группы программ, собирает образы, показывает их контейнеру, заставляет систему забыть прочитанное и пишет ответ.
 python3 -B host.py toy|trial|look|speed|place|cli|gui ПАПКА_ВЫВОДА [ЗЕРНО]; для place — ещё в окружении GROUPS13 (буквы R X O V), KINDS (виды для всей группы разом) и OWN (виды, где каждая программа в своём образе), буквы CODE. Сами программы запускает только inner.py внутри контейнера без сети."""
-import hashlib, json, os, random, re, select, shutil, stat, subprocess, sys, threading, time
+import hashlib, json, mmap, os, random, re, select, shutil, stat, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from pathlib import Path
@@ -96,8 +96,12 @@ def attach(f, write=False):
     """Файл как диск: мимо кеша раннера (иначе сжатый файл лежал бы в памяти ещё раз) и с одинаковым у всех окном упреждения."""
     d = sh("losetup", "--direct-io=on", *([] if write else ["--read-only"]), "--find", "--show", f); WINDOW[d] = ahead(d); sh("blockdev", "--setra", 2 * AHEAD, d); return d
 def pace(dev):
-    """Сколько мегабайт в секунду диск отдаёт подряд: у раннеров это отличается в разы."""
-    n = lambda: int(Path(f"/sys/block/{Path(dev).name}/stat").read_text().split()[2]) * 512; a, began = n(), time.time(); sh("dd", f"if={dev}", "of=/dev/null", "bs=4M", "count=64", "iflag=direct"); return round((n() - a) / 1e6 / (time.time() - began))
+    """Сколько мегабайт в секунду диск отдаёт подряд: у раннеров это отличается в разы. Число попутное: если не вышло, в ответе стоит текст ошибки, а замер идёт дальше."""
+    try:
+        room, got, fd, began = mmap.mmap(-1, 4 << 20), 0, os.open(dev, os.O_RDONLY | os.O_DIRECT), time.time()          # память от mmap выровнена, как того требует чтение мимо кеша
+        while got < 256 << 20 and (n := os.readv(fd, [room])): got += n
+        os.close(fd); return round(got / 1e6 / (time.time() - began))
+    except Exception as e: return f"{type(e).__name__}: {e}"
 def show(groups, answer):
     """Собрать образы для запуска и смонтировать. Обычные файлы и образы DwarFS лежат на одном разделе ext4, у каждого EROFS — своё устройство; все устройства — файлы на том же диске."""
     owned(IMG); STORE.mkdir(exist_ok=True); answer["образы"] = {}

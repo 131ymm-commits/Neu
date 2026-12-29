@@ -43,7 +43,7 @@ def verdict(out):
     yield table("Решение: " + out["решение"], ["вид", "запуск", "память", "доля химеры", "меньше несжатой химеры", "итог"], [[k, r["запуск"], r["память"], num(r["доля химеры"], 3), "да" if r["меньше несжатой химеры"] else "нет", r["итог"]] for k, r in out["виды"].items()])
 def machines(out):
     names = [f"{what}, {x}" for what in ("командные", "с окнами") for x in "абв"]; seen = lambda w: ", ".join(map(str, sorted({v[0] for v in w.values()}))) if w else EMPTY
-    yield table("Машины", ["раннер", "процессор", "диск отдаёт подряд, МБ/с", "окно упреждения, которое система выбрала сама, КБ"], [[n, m[2].strip(), num(d), seen(w)] for n, m, d, w in zip(names, out["раннеры"], out["диск отдаёт подряд, МБ/с"], out["окно упреждения, КБ: само и наше"])])
+    yield table("Машины", ["раннер", "процессор", "диск отдаёт подряд, МБ/с", "окно упреждения, которое система выбрала сама, КБ"], [[n, m[2].strip(), EMPTY if isinstance(d, str) else num(d), seen(w)] for n, m, d, w in zip(names, out["раннеры"], out["диск отдаёт подряд, МБ/с"], out["окно упреждения, КБ: само и наше"])])
 def everything(out):
     for part in (machines(out), verdict(out), place(out), runs(out, "РХ"), delays(out), memory(out), runs(out, "В")): yield from part
 if __name__ == "__main__": print("\n".join(everything(json.load(open(sys.argv[1])))))
