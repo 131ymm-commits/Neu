@@ -3,6 +3,7 @@
 ПАПКА — скачанные locomo10.json и errors.json из github.com/dial481/locomo-audit; без неё раздел о тесте LoCoMo берётся из прежнего ответа.
 Чужие числа вписаны сюда руками с дословной строкой источника; свои читаются из json."""
 import json
+import math
 import random
 import re
 import subprocess
@@ -34,7 +35,8 @@ base, chim = P["раздельно из общей базы, байт"], P["хи
 answer["выигрыш химеры, МБ"] = {"готовые файлы": round((base - chim) / 1e6, 1), "доля": round(chim / base, 3), "сжатые zstd": round((zb - zc) / 1e6, 1), "доля сжатых": round(zc / zb, 3), "лучший архив каждого: доля": round(min(Z["химера, xz -9"], zc) / min(Z["раздельные, xz -9"], zb), 3)}
 answer["кто даёт экономию, zstd"] = {"всего с порознь, МБ": round((base - zc) / 1e6), "из них один архиватор": round((base - zb) / 1e6), "доля архиватора": round((base - zb) / (base - zc), 3), "она же, если химеру сжать xz": round((base - zb) / (base - Z["химера, xz -9"]), 3), "остаток порознь, доля": round(zb / base, 3), "остаток химеры, доля": [round(zc / base, 3), round(Z["химера, xz -9"] / base, 3)]}
 raw, one = P["раздельно, байт"], N["место"]["архив каждой по отдельности, байт"]["Р"]
-answer["опубликованные программы без единой правки, xz"] = {"готовы, МБ": round(raw / 1e6), "сжаты каждая отдельно, МБ": round(one / 1e6), "химера сжата, МБ": round(Z["химера, xz -9"] / 1e6), "доля экономии у архиватора": round((raw - one) / (raw - Z["химера, xz -9"]), 3), "сжатые к сжатой химере": round(one / Z["химера, xz -9"], 3), "одно и то же нашла химера, доля: к опубликованным и к общей базе": [round(1 - chim / raw, 3), round(1 - chim / base, 3)]}
+# «раздельно» — каждая программа сама по себе, но уже переведённая в ONION-09 на общую ревизию библиотеки и без настроек сборки издателя; выпусков издателя ONION-10 не мерил
+answer["отдельные программы и химера, xz"] = {"готовы, МБ": round(raw / 1e6), "сжаты каждая отдельно, МБ": round(one / 1e6), "химера сжата, МБ": round(Z["химера, xz -9"] / 1e6), "во сколько раз меньше": {"одно сжатие": round(raw / one, 2), "одна химера": round(raw / chim, 2), "химера поверх сжатия": round(one / Z["химера, xz -9"], 2), "оба": round(raw / Z["химера, xz -9"], 2)}, "химера убирает у сжатых": {"доля": round(1 - Z["химера, xz -9"] / one, 3), "МБ": round((one - Z["химера, xz -9"]) / 1e6)}, "химера убирает у несжатых, доля: к отдельным и к собранным из общей базы": [round(1 - chim / raw, 3), round(1 - chim / base, 3)]}
 answer["четыре состояния, МБ"] = {"готовы, по одной из общей базы": round(base / 1e6), "готовы, химера": round(chim / 1e6), "сжаты, по одной из общей базы": round(zb / 1e6), "сжаты, химера zstd": round(zc / 1e6), "сжаты, химера xz": round(Z["химера, xz -9"] / 1e6), "исходный текст с данными, сжат": round(N["база до печати"]["сжато xz -9, байт"]["всё"] / 1e6)}
 own = N["нужное одной программе"]; answer["отпечатки"] = {"нужно одной программе, МБ": round(own["всего"] / 1e6), "из них перепечатка чужого, МБ": round(own["те же функции, что у других, но свой отпечаток"] / 1e6), "доля": round(own["те же функции, что у других, но свой отпечаток"] / own["всего"], 3)}
 answer["слияние одинакового машинного кода"] = {"химера, доля": round(P["слитая: химера, байт"] / chim, 3)}
@@ -47,6 +49,10 @@ for name, whole, files, parts, left, packed, squash in (("1139 сборок од
 answer["DwarFS: запуск"] = {"повторный, во сколько раз дольше": [round(342.2 / 302.0, 3), round(347.0 / 302.5, 3)], "первый: мс на программу": round(1149 / 1139, 2), "первый: lzma к zstd": round(9.004 / 1.149, 1)}
 # PROOF, 2609.06383: таблица 4 «PROOF | 126,743» слов на Seaborn, таблица 1 — 24,154 непустых строк
 answer["PROOF: слов описания на непустую строку кода"] = round(126743 / 24154, 2)
+# там же, таблица 4: «RPG-Encoder | 18,206»; таблица 2, Seaborn: «RPG-Encoder 3.49%» с первой попытки против «PROOF 83.5%»
+answer["описание короче, чем у PROOF, раз"] = round(126743 / 18206, 1)
+# DwarFS, README, раздел With EROFS, то же собрание Perl, 47.49 GiB: «2.3G … lzma9.erofs», «5.8G … lz4hc-dedupe.erofs», «806.2 MiB written». Блок 1 МиБ — у EROFS с lzma и у DwarFS; у быстрого EROFS блок обычный
+answer["EROFS и DwarFS, доля от исходного"] = {"EROFS, lzma, блок 1 МиБ": round(2.3 / 47.49, 3), "EROFS, lz4 с поиском повторов, блок обычный": round(5.8 / 47.49, 3), "DwarFS, lzma, блок 1 МиБ": round(806.2 / 1024 / 47.49, 3)}
 # CERN, 2303.16675: «12.4 Gigabytes instead of 5.2 Terabytes for the whole LHCb repository», «846 Mb of files were needed to run 3 Gauss (v49r20) workloads», «sufficient to run 97% of the Gauss workloads analyzed: 0.24%»
 answer["CERN: доля хранилища"] = {"набор для машины": round(12.4 / 5200, 4), "файлы трёх задач": round(0.846 / 5200, 6)}
 
@@ -69,14 +75,25 @@ def locomo(folder):
     kinds = Counter(q["category"] for c in data for q in c["qa"]); asked = sum(kinds[k] for k in (1, 2, 3, 4)); random.seed(20261229); sample = [x["question_id"] for x in random.sample(bad, 12)]
     if set(sample) != set(READ): raise SystemExit("выборка не та, которую я читал")
     seen = Counter(READ.values()); top = lambda n: round(100 * (1 - len(bad) * n / 12 / asked), 1)
+    tail = lambda k, p: sum(math.comb(12, i) * p**i * (1 - p) ** (12 - i) for i in range(k + 1))
+
+    def edge(ok, lo=0.0, hi=1.0):
+        for _ in range(60): lo, hi = ((lo + hi) / 2, hi) if ok((lo + hi) / 2) else (lo, (lo + hi) / 2)
+        return lo
+    low, up = edge(lambda p: 1 - tail(seen["да"] - 1, p) < 0.025), edge(lambda p: tail(seen["да"] + seen["спорно"], p) > 0.025)  # границы Клоппера — Пирсона, 95 %
     words = lambda t: set(re.sub(r"[.,!?]", " ", str(t).lower()).split())
 
     def f1(a, b):
         a, b = words(a), words(b); both = len(a & b); return 2 * both / (len(a) + len(b)) if both else 0.0
     traps = [q["adversarial_answer"] for c in data for q in c["qa"] if q["category"] == 5]; wrong = sum(f1(t, "Not mentioned in the conversation") for t in traps) / len(traps)
     return {"вопросов с ответом": asked, "вопросов без ответа": len(traps), "неверных ответов в ключе по аудиту": len(bad), "потолок по аудиту": round(100 * (1 - len(bad) / asked), 2), "прочитано мной": dict(seen),
-            "потолок по моему чтению, %": {"если портят и спорные": top(seen["да"] + seen["спорно"]), "если только явные": top(seen["да"])}, "монета на вопросах без ответа, F1": round((1 + wrong) / 2, 3)}
+            "потолок по моему чтению, %": {"если портят и спорные": top(seen["да"] + seen["спорно"]), "если только явные": top(seen["да"])}, "он же с разбросом выборки из 12, %": [round(100 * (1 - len(bad) * up / asked), 1), round(100 * (1 - len(bad) * low / asked), 1)], "монета на вопросах без ответа, F1": round((1 + wrong) / 2, 3)}
 
 
+# вопросы пяти видов: A-Mem (2502.12110, табл. 1, GPT-4o-mini, F1 в процентах: Multi Hop, Temporal, Open Domain, Single Hop, Adversarial) и HiGMem (2604.18349, табл. 1, F1 в долях, те же виды по порядку)
+A_MEM = {"ReadAgent": (9.15, 12.60, 5.31, 9.67, 9.81), "MemoryBank": (5.00, 9.68, 5.56, 6.61, 7.36), "разговор целиком": (25.02, 18.41, 12.04, 40.36, 69.23), "A-Mem": (27.02, 45.85, 12.14, 44.65, 50.03)}
+HIGMEM = {"ReadAgent": (0.09, 0.13, 0.05, 0.10, 0.10), "MemoryBank": (0.05, 0.10, 0.06, 0.07, 0.07), "разговор целиком": (0.25, 0.39, 0.12, 0.44, 0.30), "A-Mem": (0.27, 0.39, 0.10, 0.42, 0.54)}
+answer["строки HiGMem и A-Mem совпали, видов вопросов из 5"] = {k: sum(abs(a / 100 - b) <= 0.0051 for a, b in zip(A_MEM[k], HIGMEM[k])) for k in A_MEM}
+answer["прибавка химеры поверх сжатия, МБ на программу"] = round((one - Z["химера, xz -9"]) / 1e6 / 18, 1)
 answer["LoCoMo"] = locomo(Path(sys.argv[1])) if len(sys.argv) > 1 else json.loads(OUT.read_text())["LoCoMo"]
 OUT.write_text(json.dumps(answer, ensure_ascii=False, indent=1) + "\n"); print(json.dumps(answer, ensure_ascii=False, indent=1))
