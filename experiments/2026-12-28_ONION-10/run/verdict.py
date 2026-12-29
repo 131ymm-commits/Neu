@@ -100,6 +100,12 @@ def gifts(own, common):
             if not (now := have.get(line(k))): continue
             n["пар"] += 1; n["чужая версия"] += k not in now; n["такой версии нет ни у кого"] += k not in now and not known & now.keys(); more = not set.union(*([now[k]] if k in now else now.values())) <= set(signs); n["лишние переключатели"] += more; n["из них при той же версии"] += more and k in now
     return n
+def nobody(own, common):
+    """Переключатели, которых не просила ни одна программа: они включились оттого, что просьбы сложились. Сверяются только пакеты, у которых та же версия есть и у программ."""
+    asked = {}
+    for t in own.values():
+        for k, signs in t.items(): asked.setdefault(k, set()).update(signs)
+    extra = {k: sorted(set(signs) - asked[k]) for k, signs in common.items() if k in asked and set(signs) - asked[k]}; return {"сверено пакетов": sum(k in asked for k in common), "пакетов с лишним": len(extra), "лишних переключателей": sum(map(len, extra.values())), "какие": extra}
 def unprinted(each, lists):
     """Та же база до «печати»: исходный текст (Rust, C, ассемблер) порознь — у каждой программы свои пакеты и свой язык — и одной базой. each — пакет химеры → вид → байт; lists — программа → её пакеты. Стоял другой выпуск пакета — берётся вес того, что в химере (самый тяжёлый из одноимённых)."""
     size = {k: v.get("Rust", 0) + v.get("C и ассемблер", 0) for k, v in each.items()}; name = lambda k: k.rsplit(" ", 1)[0]; heavy = {}
@@ -126,8 +132,9 @@ def main(base, job="chimera"):
     n["строк ради входа"] = {c: v["добавлено"] + v["изменено"] for c, v in many["химера"]["вход"].items()}; n["память"] = memory(seen["память"]); other = {"chimera": "chimera_b", "chimera_b": "chimera"}[job]
     n["таблицы адресов"] = patched(seen["части файла"])
     if has(other, "measure"): n["память, та же химера на другой машине"] = memory(read(other, "measure")["память"])
-    n["шум памяти, закреплённые"] = {"доли по заданиям": {j: memory(read(j, "measure")["память"])["закреплённая"]["доля"] for j in ("chimera", "chimera_b", "chimera2")}, **shuffled([[[t["всего, КБ"] for t in read(j, "measure")["память"][f"закреплённая, {w}"]] for w in ("раздельно", "химера")] for j in ("chimera", "chimera_b", "chimera2")])}
+    seats = [j for j in ("chimera", "chimera_b", "chimera2", "chimera3") if has(j, "measure")]; n["шум памяти, закреплённые"] = {"доли по заданиям": {j: memory(read(j, "measure")["память"])["закреплённая"]["доля"] for j in seats}, **shuffled([[[t["всего, КБ"] for t in read(j, "measure")["память"][f"закреплённая, {w}"]] for w in ("раздельно", "химера")] for j in seats])}
     clean = lambda t: {k: v for k, v in t.items() if k.strip()}; lists = {c: clean(read(f"one_{c}", "pieces")) for c in names}; n["от соседей"] = {k: gifts(lists, clean(read(j, "pieces"))) for k, j in (("первая попытка", job), ("первый круг", "chimera2")) if has(j, "pieces")}          # второго круга здесь нет: pieces.json не различает две копии одной версии
+    n["чего не просил никто"] = {k: nobody(lists, clean(read(j, "pieces"))) for k, j in (("первая попытка", job), ("первый круг", "chimera2")) if has(j, "pieces")}; n["словарь правописания"] = {**{f"у пакета craft просят {s}": [c for c, t in lists.items() if s in t.get("craft 0.1.0", [])] for s in ("ui", "text")}, "у craft-text в базе": {j: clean(read(j, "pieces"))["craft-text 0.1.0"] for j in (job, "chimera2", "chimera3") if has(j, "pieces")}, "у craft-text у программ": {c: t["craft-text 0.1.0"] for c, t in lists.items() if "craft-text 0.1.0" in t}}
     n["соединительных пакетов"] = sum(k.startswith(("one-", "chimera ")) for k in clean(read(job, "pieces"))); n["спорные подмены: кому досталась чужая папка"] = {k: swaps(read(j, "many")["химера"]["спорные подмены"], tomllib.loads((base / f"onion10_{j}" / "chimera.lock").read_text()), lists) for k, j in (("первая попытка", job), ("первый круг", "chimera2"))}; n["прежний код"] = moved({c: read(f"one_{c}", "one")["дерево"][c] for c in names})
     n["копии"] = {k: copies(read(j, "copies")) for k, j in (("все", "single"), ("три", "recount_3")) if has(j, "copies")}; assert n["копии"]["все"].items() >= {k: v for k, v in copies(read("recount", "copies")).items() if k != "точный кусок"}.items()          # третий счёт повторил второй и добавил к нему две строки
     words2 = read("texts2", "texts"); n["база до печати"] = unprinted(words2["пакет → вид → байт"], lists) | {"с файлами данных, байт": sum(b for t in words2["пакет → вид → байт"].values() for b in t.values()), "сжато xz -9, байт": words2["сжато xz -9, байт"]}
@@ -144,7 +151,7 @@ def main(base, job="chimera"):
     for j in ("chimera2", "chimera3"):
         if not has(j, "measure"): break
         late, look = read(j, "many"), read(j, "measure"); fixed = {k: {f: v["без неё"] for f, v in t.items()} for k, t in late["размер"].items()}; made = late["химера"]
-        n["круги исправлений"].append({"задание": f"onion10_{j}", "химера, байт": fixed["обычная"]["chimera"], "доля": round(fixed["обычная"]["chimera"] / sums, 5), "раздельно из общей базы, байт": sum(fixed["обычная"][f"{c}-cli"] for c in names), "закреплённая: химера, байт": fixed["закреплённая"]["chimera"], "память": memory(look["память"]), "версий сменено": made["версий поднято"], "собрано с версией, которой нет ни у одной": len(made["собрано с версией, которой нет ни у одной собранной программы"]),
+        n["круги исправлений"].append({"задание": f"onion10_{j}", "химера, байт": fixed["обычная"]["chimera"], "доля": round(fixed["обычная"]["chimera"] / sums, 5), "раздельно из общей базы, байт": sum(fixed["обычная"][f"{c}-cli"] for c in names), "по одной из общей базы, байт": {c: fixed["обычная"][f"{c}-cli"] for c in names}, "закреплённая: химера, байт": fixed["закреплённая"]["chimera"], "память": memory(look["память"]), "версий сменено": made["версий поднято"], "собрано с версией, которой нет ни у одной": len(made["собрано с версией, которой нет ни у одной собранной программы"]),
                                        **{f"запуск с {w} адресами, мс [из общей базы, химера]": look["запуск, мс [раздельная, химера]"][k] for w, k in (("закреплёнными", "закреплённая"), ("подвижными", "обычная"))}, "свои копии": {c: {"скопировано пакетов": v["скопировано пакетов"], "своих пакетов на пути": v["своих пакетов на пути"], "адресов переписано у программы": v["адресов переписано у программы"], "спорные": sorted(v["спорные"])} for c, v in late.get("свои копии", {}).items()}})
     n["круги"] = []
     for r in (1, 2, 3):
