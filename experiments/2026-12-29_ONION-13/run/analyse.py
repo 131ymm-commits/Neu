@@ -64,7 +64,7 @@ def main(base, to):
             for k, v in d.get(part, {}).items():
                 if isinstance(v, dict) and part == "поодиночке": place[part].setdefault(k, {}).update(v)
                 else: assert part != "вместе" or k not in place[part] or place[part][k][0] == v[0], (f, k); place[part][k] = v
-    out = {"раннеры": [r["машина"] for r in cli + gui], "не отвечают с обычного диска": {g: [silent(m, g) for m in (ws if g == "В" else ms)] for g in "РХВ"}, "место": place}
+    out = {"раннеры": [r["машина"] for r in cli + gui], "диск отдаёт подряд, МБ/с": [r.get("диск отдаёт подряд, МБ/с") for r in cli + gui], "окно упреждения, КБ: само и наше": [r.get("окно упреждения, КБ: само и наше") for r in cli + gui], "не отвечают с обычного диска": {g: [silent(m, g) for m in (ws if g == "В" else ms)] for g in "РХВ"}, "место": place}
     sizes = {k: {g: [r["образы"][f"{g}, {k}"][0] for r in cli] for g in "РХ"} for k in R.IMAGES}; out["образы для запуска, байт"] = {**{f"{g}, {k}": v for k, x in sizes.items() for g, v in x.items()}, **{f"В, {k}": [r["образы"][f"В, {k}"][0] for r in gui] for k in R.IMAGES}}
     broken = [m for g in "РХ" for m in out["не отвечают с обычного диска"][g] if len(m) > 3]; assert not broken, ("цепочка сломана, ответ не читаю", broken)
     assert all(len(set(v)) == 1 for v in out["образы для запуска, байт"].values()), "образы на разных раннерах разной величины"

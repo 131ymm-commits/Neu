@@ -90,7 +90,14 @@ def build(src, out, kind, limit=5 * HOUR):
     if err.strip(): note("сборщик сказал:", kind, src.name, err.strip()[-300:])
     return [out.stat().st_size, round(time.time() - began, 1), round(use.ru_utime + use.ru_stime, 1)]
 LOOP = {}
-def attach(f, write=False): return sh("losetup", "--direct-io=on", *([] if write else ["--read-only"]), "--find", "--show", f)          # мимо кеша раннера: иначе сжатый файл лежал бы в памяти ещё раз
+AHEAD, WINDOW = 128, {}          # КБ, сколько система читает наперёд: умолчание ядра. На раннерах с быстрым диском она сама ставит больше, и прочитанные мегабайты зависели бы от машины (третья игрушка, DEVIATIONS.md)
+def ahead(dev): return int(Path(f"/sys/block/{Path(dev).name}/queue/read_ahead_kb").read_text())
+def attach(f, write=False):
+    """Файл как диск: мимо кеша раннера (иначе сжатый файл лежал бы в памяти ещё раз) и с одинаковым у всех окном упреждения."""
+    d = sh("losetup", "--direct-io=on", *([] if write else ["--read-only"]), "--find", "--show", f); WINDOW[d] = ahead(d); sh("blockdev", "--setra", 2 * AHEAD, d); return d
+def pace(dev):
+    """Сколько мегабайт в секунду диск отдаёт подряд: у раннеров это отличается в разы."""
+    n = lambda: int(Path(f"/sys/block/{Path(dev).name}/stat").read_text().split()[2]) * 512; a, began = n(), time.time(); sh("dd", f"if={dev}", "of=/dev/null", "bs=4M", "count=64", "iflag=direct"); return round((n() - a) / 1e6 / (time.time() - began))
 def show(groups, answer):
     """Собрать образы для запуска и смонтировать. Обычные файлы и образы DwarFS лежат на одном разделе ext4, у каждого EROFS — своё устройство; все устройства — файлы на том же диске."""
     owned(IMG); STORE.mkdir(exist_ok=True); answer["образы"] = {}
@@ -106,7 +113,7 @@ def show(groups, answer):
     for g in groups:
         LOOP[PLAIN, g] = LOOP[DWARFS, g] = LOOP[TIDY, g] = d; at = VIEW / "dwarfs" / g; at.mkdir(); shutil.chown(at, "dwarf", "dwarf")
         for k in (PHONE, TIGHT): at = VIEW / FOLDER[k] / g; at.mkdir(); LOOP[k, g] = attach(IMG / f"{g}.{FOLDER[k]}"); sh("mount", "-t", "erofs", "-o", "ro", LOOP[k, g], at)
-    answer["мимо кеша"] = sh("losetup", "-n", "-O", "NAME,DIO"); same = {}
+    answer["мимо кеша"] = sh("losetup", "-n", "-O", "NAME,DIO"); same = {}; ours = sorted(set(LOOP.values())); answer["окно упреждения, КБ: само и наше"] = {x: [WINDOW[x], ahead(x)] for x in ours}; answer["диск отдаёт подряд, МБ/с"] = pace(LOOP[PLAIN, groups[0]])
     for g in groups:                                                                # из каждого образа читается ровно то, что положили
         want = prints(SRC / g)
         for k in KINDS:

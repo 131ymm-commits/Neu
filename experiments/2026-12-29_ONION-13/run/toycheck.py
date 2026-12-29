@@ -23,11 +23,12 @@ check("содержимое каждого образа то же, что пол
 hurt = d["сборщики на случайных папках"]["испорчено папок"]; old = {k: n for k, n in hurt.items() if k.startswith("прежний")}; print("случайные папки:", d["сборщики на случайных папках"])
 check("на случайных папках наши настройки не портят ничего", len(hurt) - len(old) == 9 and not any(n for k, n in hurt.items() if k not in old))
 check("прежние две настройки эта же проверка ловит", len(old) == 2 and all(old.values()), old)
+w = d["окно упреждения, КБ: само и наше"]; check("окно упреждения у всех одно, 128 КБ", len(w) == 7 and all(v[1] == 128 for v in w.values()), w, "диск, МБ/с:", d["диск отдаёт подряд, МБ/с"])
 check("все устройства читают мимо кеша раннера", all(line.split()[-1] == "1" for line in d["мимо кеша"].splitlines()), d["мимо кеша"].split())
 for m in d["память"]:
     name, each, own = f"{m['группа']}, {m['вид']}", m["по программам, КБ"], m["служебный процесс, КБ"]; both = (m["доли, КБ"] + own) / 1024, m["убыло свободной, КБ"] / 1024
     check(f"{name}: 100 МБ памяти нашлись у того, кто их занял", 99 <= (each["eater"] - each["quiet"]) / 1024 <= 108, round((each["eater"] - each["quiet"]) / 1024, 1))
-    check(f"{name}: оба способа счёта видят 160 МБ и расходятся меньше чем на 40", min(both) >= 158 and abs(both[0] - both[1]) < 40, [round(x) for x in both], "служебный", round(own / 1024))
+    check(f"{name}: оба способа счёта видят 160 МБ и расходятся меньше чем на 15", min(both) >= 150 and abs(both[0] - both[1]) < 15, [round(x) for x in both], "служебный", round(own / 1024))
     check(f"{name}: не ответила только молчащая", [p.rsplit("/", 1)[1] for p in m["не ответили"]] == ["mute"], m["не ответили"])
 for k in [k for k in d["поодиночке"] if k.startswith("Р, ")]:
     kind = k[3:]; saved = (sum(d["поодиночке"][k].values()) - d["вместе"][k][0]) / MB; print(f"сложено повторов, МиБ: {kind}: {saved:.2f}; образ {d['вместе'][k][0] / MB:.1f}, химера {d['вместе']['Х, ' + kind][0] / MB:.1f}")

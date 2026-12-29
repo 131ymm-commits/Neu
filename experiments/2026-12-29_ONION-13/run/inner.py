@@ -5,7 +5,7 @@ from collections import Counter
 from pathlib import Path
 sys.path.insert(0, "/e/2026-12-28_ONION-10/run")
 from talk import Talk
-PAGE, CHUNK = 4096, 128 * 1024          # система за один совет читает не больше своего окна упреждения (128 КБ), поэтому подаём кусками
+PAGE, CHUNK = 4096, 128 * 1024          # система за один совет читает не больше своего окна упреждения (128 КБ, его ставит host.py), поэтому подаём кусками
 HOME = Path("/run13/home"); ENV = {"PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "HOME": str(HOME), "LANG": "C.UTF-8", "DISPLAY": ":7", "LIBGL_ALWAYS_SOFTWARE": "1", "XDG_RUNTIME_DIR": "/run13/xdg"}
 libc = ctypes.CDLL(None, use_errno=True); libc.mmap.restype = ctypes.c_void_p; libc.mmap.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_long]
 libc.mincore.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_void_p]; libc.munmap.argtypes = [ctypes.c_void_p, ctypes.c_size_t]
