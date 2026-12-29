@@ -113,7 +113,7 @@ def show(groups, answer):
     for g in groups:
         LOOP[PLAIN, g] = LOOP[DWARFS, g] = LOOP[TIDY, g] = d; at = VIEW / "dwarfs" / g; at.mkdir(); shutil.chown(at, "dwarf", "dwarf")
         for k in (PHONE, TIGHT): at = VIEW / FOLDER[k] / g; at.mkdir(); LOOP[k, g] = attach(IMG / f"{g}.{FOLDER[k]}"); sh("mount", "-t", "erofs", "-o", "ro", LOOP[k, g], at)
-    answer["мимо кеша"] = sh("losetup", "-n", "-O", "NAME,DIO"); same = {}; ours = sorted(set(LOOP.values())); answer["окно упреждения, КБ: само и наше"] = {x: [WINDOW[x], ahead(x)] for x in ours}; answer["диск отдаёт подряд, МБ/с"] = pace(LOOP[PLAIN, groups[0]])
+    answer["мимо кеша"] = sh("losetup", "-n", "-O", "NAME,DIO"); same = {}; ours = sorted(set(LOOP.values())); answer["окно упреждения, КБ: само и наше"] = {x: [WINDOW[x], ahead(x)] for x in ours}; answer["диск отдаёт подряд, МБ/с"] = pace(LOOP[PLAIN, next(iter(groups))])
     for g in groups:                                                                # из каждого образа читается ровно то, что положили
         want = prints(SRC / g)
         for k in KINDS:
