@@ -72,3 +72,66 @@ Compression algorithms:
 19:40:47 начало cli зерно 2
 19:40:58 программы на месте: {'R': 18, 'X': 18, 'O': 18}
 шаг прогона: cancelled (лимит шага 335 мин или сбой); вывод частичный
+часть 1
+/dev/root       145G   43G  102G  30% /
+сценарии: коммит b3065e434900389baa3c5cbf3a2915fd46f6f029
+Unable to find image 'ubuntu:24.04' locally
+24.04: Pulling from library/ubuntu
+973cd1c1109b: Pulling fs layer
+88657e69aee8: Download complete
+973cd1c1109b: Download complete
+973cd1c1109b: Pull complete
+Digest: sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+Status: Downloaded newer image for ubuntu:24.04
+DwarFS 0.15.10: sha256:cf90c6fca3b0a069bf5f0a2b66ca613ed78f53f0a9d1bc4a73c08330492cd4b3; на GitHub записано: sha256:cf90c6fca3b0a069bf5f0a2b66ca613ed78f53f0a9d1bc4a73c08330492cd4b3
+библиотеки контейнера готовы
+сети в контейнере нет
+  Level  Block  Compression Algorithm                        Window     Inode
+         Size   Block Data     Schema/History  Metadata      Size/Step  Order
+  --------------------------------------------------------------------------------
+  0      20     null           null            null            0 / 0    none      
+  1      20     lz4            zstd:level=16   null            0 / 0    path      
+  2      20     lz4hc:level=9  zstd:level=16   null            0 / 0    path      
+  3      21     lz4hc:level=9  zstd:level=16   null           12 / 1    similarity
+  4      22     zstd:level=11  zstd:level=16   null           12 / 2    similarity
+  5      23     zstd:level=19  zstd:level=16   null           12 / 2    similarity
+  6      24     zstd:level=22  zstd:level=16   null           12 / 3    nilsimsa  
+  7      24     zstd:level=22  zstd:level=16   zstd:level=22  12 / 3    nilsimsa  
+  8      24     lzma:level=9   zstd:level=16   lzma:level=9   12 / 4    nilsimsa  
+  9      26     lzma:level=9   zstd:level=16   lzma:level=9   12 / 4    nilsimsa  
+  --------------------------------------------------------------------------------
+
+Compression algorithms:
+  null     no compression at all
+  lzma     LZMA compression (liblzma 5.8.3)
+               level=[0..9]
+               dict_size=[12..30]
+19:59:21 начало cli зерно 2
+19:59:31 программы на месте: {'R': 18, 'X': 18, 'O': 18}
+20:38:56 образы R готовы
+21:05:17 образы X готовы
+21:05:54 смонтировано, файлы те же
+21:07:34 круг 0 из 7 готов
+21:09:56 круг 1 из 7 готов
+21:12:18 круг 2 из 7 готов
+21:14:51 круг 3 из 7 готов
+21:17:22 круг 4 из 7 готов
+21:19:45 круг 5 из 7 готов
+21:22:00 круг 6 из 7 готов
+21:24:36 круг 7 из 7 готов
+21:27:09 память, круг 0 готов
+Traceback (most recent call last):
+  File "/home/runner/work/Neu/Neu/experiments/2026-12-29_ONION-13/run/host.py", line 307, in <module>
+    if what != "gui": memories(shown, {"toy": 1, "trial": 1, "cli": 3}[what], seed, answer, save)
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Neu/Neu/experiments/2026-12-29_ONION-13/run/host.py", line 238, in memories
+    calm(); a = free()
+    ~~~~^^
+  File "/home/runner/work/Neu/Neu/experiments/2026-12-29_ONION-13/run/host.py", line 150, in calm
+    if daemon: let_go(daemon[1], daemon[0]); daemon = None
+               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Neu/Neu/experiments/2026-12-29_ONION-13/run/host.py", line 142, in let_go
+    else: raise RuntimeError(f"папка занята: {at}")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: папка занята: /mnt/o13/view/dwarfs/X
+задание onion13_cli_b завершилось с ошибкой
