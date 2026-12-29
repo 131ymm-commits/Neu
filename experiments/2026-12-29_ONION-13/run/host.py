@@ -208,7 +208,8 @@ if __name__ == "__main__":
     tidy(); note("программы на месте:", {g: len(v) for g, v in programs.items()})
     if what == "place":
         answer["попутно"] = {"photocraft-cli издателя, байт": (W / "aside/photocraft-cli").stat().st_size, "photocraft-cli наша, байт": (SRC / "R/photocraft-cli").stat().st_size}
-        two = [CACHES / d / "x/обычная/chimera" for d in ("o10-chimera", "o10-chimera-b")]; answer["попутно"]["две сборки химеры"] = {"есть": [f.exists() for f in two], **({"байт": [f.stat().st_size for f in two], "совпали": digest(two[0]) == digest(two[1])} if all(f.exists() for f in two) else {})}
+        two = [CACHES / d / "x/обычная/chimera" for d in ("o10-chimera", "o10-chimera-b")]
+        if all(f.exists() for f in two): answer["попутно"]["две сборки химеры"] = {"байт": [f.stat().st_size for f in two], "совпали": digest(two[0]) == digest(two[1])}
         kinds = [CODE[c] for c in os.environ["KINDS"]]; place(os.environ["GROUPS13"], kinds, [CODE[c] for c in os.environ["OWN"]], programs, answer, save)
     else:
         if what == "toy": place("RXV", list(CODE.values()), list(CODE.values()), programs, answer, save)
