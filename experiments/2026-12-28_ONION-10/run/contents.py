@@ -1,8 +1,9 @@
 """ONION-10: то же ли содержимое у файлов, которые в химере вышли другими. python3 -B contents.py [папка с ответами] — по файлам из повторов спорных вопросов (onion10_again1_*/odd). Нужна программа zstd.
 Упаковки бывают одна в другой: zip (.pptx, .deckcraft, .pcraft), потоки PDF (.pdf, .ai), внутри них — куски zstd. Всё распаковывается, и сравнивается то, что внутри."""
-import hashlib, io, json, re, subprocess, sys, zipfile, zlib
+import base64, io, json, re, subprocess, sys, zipfile, zlib
 from pathlib import Path
 IDS = re.compile(rb"(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|(?<=<)[0-9a-f]{32}(?=>)|(?<=uuid:)[^<]*|(?<=ID>)[^<]*")          # опознавательные знаки документа: программа выводит их из самих байтов файла
+DATA = re.compile(r'\\"data\\":\s*\\"([A-Za-z0-9+/=]{100,})\\"')          # документ, который программа отдала прямо в ответе
 
 def frame(b, at):
     """Где кончается кусок zstd, который начинается в at, и есть ли у него контрольная сумма. None — это не кусок."""
@@ -39,5 +40,9 @@ def main(base):
     for d in sorted(base.glob("onion10_again1_*/odd")):
         for f in sorted((d / "Р").iterdir()):
             if (g := d / "обычная" / f.name).exists() and f.read_bytes() != g.read_bytes(): found[f"{d.parent.name.removeprefix('onion10_again1_')}: {f.name.split('_папка_')[-1]}"] = compare(f.read_bytes(), g.read_bytes())
+    for f in sorted(base.glob("onion10_again1_*/again.json")):
+        for q, v in json.loads(f.read_text())["вопросы"].items():
+            a, b = (DATA.search(v[w][0][1]) if v.get(w) else None for w in ("Р", "обычная"))
+            if a and b and a[1] != b[1]: found[f"{f.parent.name.removeprefix('onion10_again1_')}: ответ, {q.split(': ', 1)[1]}"] = compare(base64.b64decode(a[1]), base64.b64decode(b[1]))
     return found
 if __name__ == "__main__": print(json.dumps(main(Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[3] / "gha_out"), ensure_ascii=False, indent=1))

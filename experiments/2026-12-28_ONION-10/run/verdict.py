@@ -1,6 +1,6 @@
 """ONION-10: числа отчёта — из ответов раннера, по правилам плана (§7). python3 -B verdict.py [папка с ответами] [задание с химерой: chimera или запасное chimera_b] → ../numbers.json
 Правила чтения — отдельными функциями; test_verdict.py проверяет их на крайних случаях (замок № 489). Кругов судьи может быть от одного до трёх: первая попытка и не больше двух кругов исправлений."""
-import json, re, sys
+import itertools, json, re, sys, tomllib
 from collections import Counter
 from pathlib import Path
 import tree as T
@@ -54,6 +54,16 @@ def memory(seen):
         got[kind] = {"раздельно, КБ": a, "химера, КБ": b, "доля": round(b / a, 4), "вывод": by_memory(b / a), "все замеры, КБ": {w: [t["всего, КБ"] for t in ts] for w, ts in runs.items()}, "изменено у себя, КБ": {w: [t["виды"]["программа: Private_Dirty"] for t in ts] for w, ts in runs.items()}, "самая тяжёлая": [fat, {w: mid([t["по программам"][fat] for t in ts]) for w, ts in runs.items()}],
                      "без самой тяжёлой: доля": round(rest["химера"] / rest["раздельно"], 4), "не ответили": sorted({x for ts in runs.values() for t in ts for x in t["не ответили"]})}
     return got
+def shuffled(pairs):
+    """Память с закреплёнными адресами по всем заданиям сразу. pairs — задание → (замеры программ по одной, замеры химеры). p — доля перестановок внутри заданий, полный перебор, где разница средних по размеру не меньше настоящей."""
+    mean = lambda v: sum(v) / len(v); gap = lambda v, c: mean([v[i] for i in c]) - mean([x for i, x in enumerate(v) if i not in c]); real = sum(mean(x) - mean(o) for o, x in pairs)
+    every = [sum(t) for t in itertools.product(*([gap(o + x, c) for c in itertools.combinations(range(len(o + x)), len(x))] for o, x in pairs))]
+    return {"заданий": len(pairs), "замеров химеры": sum(len(x) for _, x in pairs), "химера к программам по одной": round(sum(mean(x) for _, x in pairs) / sum(mean(o) for o, _ in pairs), 4), "перестановок": len(every), "p двустороннее": round(sum(abs(t) >= abs(real) - 1e-6 for t in every) / len(every), 4)}
+def swaps(disputed, lock, lists):
+    """Спорные подмены: пакеты, которые программы велят брать из разных мест, а химера берёт из одного. disputed — пакет → подмена (JSON) → кто просит; lock — список версий химеры: пакет без источника взят из чьей-то папки.
+    lists — программа → пакеты, с которыми она собрана сама. Ответ: кому на деле досталась чужая папка."""
+    taken = {p["name"] for p in lock["package"] if p["name"] in disputed and "source" not in p}; own = {p: {c for how, cs in t.items() if "path" in json.loads(how) for c in cs} for p, t in disputed.items()}
+    return {p: sorted(c for c, t in lists.items() if p in taken and c not in own[p] and any(k.rsplit(" ", 1)[0] == p for k in t)) for p in sorted(disputed)}
 def patched(parts):
     """Таблицы адресов (.data.rel.ro, .got), которые каждая запущенная программа правит у себя, если адреса подвижные: сколько это на всех, когда программы порознь и когда все они — один файл. Сверяется с измеренным «изменено у себя»."""
     own = lambda t: t.get(".data.rel.ro", 0) + t.get(".got", 0); apart = [t for k, t in parts.items() if k != "chimera"]; return {"таблицы адресов химеры, байт": own(parts["chimera"]), "на всех: химера, КБ": round(own(parts["chimera"]) * len(apart) / 1024), "на всех: порознь, КБ": round(sum(map(own, apart)) / 1024)}
@@ -116,8 +126,9 @@ def main(base, job="chimera"):
     n["строк ради входа"] = {c: v["добавлено"] + v["изменено"] for c, v in many["химера"]["вход"].items()}; n["память"] = memory(seen["память"]); other = {"chimera": "chimera_b", "chimera_b": "chimera"}[job]
     n["таблицы адресов"] = patched(seen["части файла"])
     if has(other, "measure"): n["память, та же химера на другой машине"] = memory(read(other, "measure")["память"])
+    n["шум памяти, закреплённые"] = {"доли по заданиям": {j: memory(read(j, "measure")["память"])["закреплённая"]["доля"] for j in ("chimera", "chimera_b", "chimera2")}, **shuffled([[[t["всего, КБ"] for t in read(j, "measure")["память"][f"закреплённая, {w}"]] for w in ("раздельно", "химера")] for j in ("chimera", "chimera_b", "chimera2")])}
     clean = lambda t: {k: v for k, v in t.items() if k.strip()}; lists = {c: clean(read(f"one_{c}", "pieces")) for c in names}; n["от соседей"] = {k: gifts(lists, clean(read(j, "pieces"))) for k, j in (("первая попытка", job), ("первый круг", "chimera2")) if has(j, "pieces")}          # второго круга здесь нет: pieces.json не различает две копии одной версии
-    n["соединительных пакетов"] = sum(k.startswith(("one-", "chimera ")) for k in clean(read(job, "pieces"))); n["спорных подмен"] = sorted(many["химера"]["спорные подмены"]); n["прежний код"] = moved({c: read(f"one_{c}", "one")["дерево"][c] for c in names})
+    n["соединительных пакетов"] = sum(k.startswith(("one-", "chimera ")) for k in clean(read(job, "pieces"))); n["спорные подмены: кому досталась чужая папка"] = {k: swaps(read(j, "many")["химера"]["спорные подмены"], tomllib.loads((base / f"onion10_{j}" / "chimera.lock").read_text()), lists) for k, j in (("первая попытка", job), ("первый круг", "chimera2"))}; n["прежний код"] = moved({c: read(f"one_{c}", "one")["дерево"][c] for c in names})
     n["копии"] = {k: copies(read(j, "copies")) for k, j in (("все", "single"), ("три", "recount_3")) if has(j, "copies")}; assert n["копии"]["все"].items() >= {k: v for k, v in copies(read("recount", "copies")).items() if k != "точный кусок"}.items()          # третий счёт повторил второй и добавил к нему две строки
     words2 = read("texts2", "texts"); n["база до печати"] = unprinted(words2["пакет → вид → байт"], lists) | {"с файлами данных, байт": sum(b for t in words2["пакет → вид → байт"].values() for b in t.values()), "сжато xz -9, байт": words2["сжато xz -9, байт"]}
     plans = {c: json.loads((HERE / "ask" / f"{c}.json").read_text()) for c in names}; unfit = {c: read(f"judge1_{c}", "judge_обычная")["вопросы"] for c in names}; assert all(v["вопросов"] - v["годных"] == len(v["негодные"]) for v in unfit.values())          # список негодных не обрезан
@@ -134,7 +145,7 @@ def main(base, job="chimera"):
         if not has(j, "measure"): break
         late, look = read(j, "many"), read(j, "measure"); fixed = {k: {f: v["без неё"] for f, v in t.items()} for k, t in late["размер"].items()}; made = late["химера"]
         n["круги исправлений"].append({"задание": f"onion10_{j}", "химера, байт": fixed["обычная"]["chimera"], "доля": round(fixed["обычная"]["chimera"] / sums, 5), "раздельно из общей базы, байт": sum(fixed["обычная"][f"{c}-cli"] for c in names), "закреплённая: химера, байт": fixed["закреплённая"]["chimera"], "память": memory(look["память"]), "версий сменено": made["версий поднято"], "собрано с версией, которой нет ни у одной": len(made["собрано с версией, которой нет ни у одной собранной программы"]),
-                                       "запуск с закреплёнными адресами, мс [из общей базы, химера]": look["запуск, мс [раздельная, химера]"]["закреплённая"], "свои копии": {c: {"скопировано пакетов": v["скопировано пакетов"], "своих пакетов на пути": v["своих пакетов на пути"], "адресов переписано у программы": v["адресов переписано у программы"], "спорные": sorted(v["спорные"])} for c, v in late.get("свои копии", {}).items()}})
+                                       **{f"запуск с {w} адресами, мс [из общей базы, химера]": look["запуск, мс [раздельная, химера]"][k] for w, k in (("закреплёнными", "закреплённая"), ("подвижными", "обычная"))}, "свои копии": {c: {"скопировано пакетов": v["скопировано пакетов"], "своих пакетов на пути": v["своих пакетов на пути"], "адресов переписано у программы": v["адресов переписано у программы"], "спорные": sorted(v["спорные"])} for c, v in late.get("свои копии", {}).items()}})
     n["круги"] = []
     for r in (1, 2, 3):
         if not has(f"judge{r}_{names[0]}", "judge_обычная"): break
@@ -150,6 +161,6 @@ def main(base, job="chimera"):
     n["порчи"] = {"всего": len(harms), "из скольких": read("harms", "harm")["функций библиотеки во всех"], "замечено": sum(any(v.values()) for v in found.values()), "по порчам": found}; n["слова о поведении"] = words(n["порчи"]["замечено"]); last = n["круги"][-1]
     n["провал"] = failure(len(n["не вошли"]), whole / sums, last, len(n["круги"])); one = n["карта"]["скольким нужен → [кусков, байт]"]["1"][1] / n["карта"]["объединение, байт"]; first = n["круги"][0]
     n["ожидания"] = {"1 войдут все 18": len(names) == 18, "2 не больше половины": whole / sums <= 1 / 2, "3 не больше 2/3": whole / sums <= 2 / 3, "4 куски одной программы — больше половины": one > 1 / 2, "5 подвижные адреса: химера займёт больше памяти": n["память"]["обычная"]["доля"] > 1,
-                     "6 закреплённые: меньше": n["память"]["закреплённая"]["доля"] < 1, "7 с первой попытки есть расхождение, вызванное сборкой в один файл": first["с расхождениями из-за самого соединения"] > 0, "8 после исправлений — не больше чем у трёх": last["с расхождениями"] <= 3, "9 замечено не меньше 5 порч": n["порчи"]["замечено"] >= 5, "10 сжатые: в 1,3 раза": n["место"]["сжатые раздельные к сжатой химере"]["xz -9, каждая отдельно, Р"] >= 1.3}
+                     "6 закреплённые: меньше": n["память"]["закреплённая"]["доля"] < 1, "7 с первой попытки есть расхождение, вызванное сборкой в один файл": first["с расхождениями из-за самого соединения"] > 0, "8 после исправлений — не больше чем у трёх": n["круги"][:2][-1]["с расхождениями"] <= 3, "9 замечено не меньше 5 порч": n["порчи"]["замечено"] >= 5, "10 сжатые: в 1,3 раза": n["место"]["сжатые раздельные к сжатой химере"]["xz -9, каждая отдельно, Р"] >= 1.3}
     (HERE.parent / "numbers.json").write_text(json.dumps(n, ensure_ascii=False, indent=1) + "\n"); return n
 if __name__ == "__main__": print(json.dumps({k: v for k, v in main(Path(sys.argv[1] if len(sys.argv) > 1 else HERE.parents[2] / "gha_out"), *sys.argv[2:3]).items() if k not in ("карта", "запуск, мс")}, ensure_ascii=False, indent=1)[:6000])

@@ -13,4 +13,10 @@ deep = C.compare(box([("a", b"head" + tight(text, "--no-check") + b"tail")], 9),
 assert not C.compare(box([("a", tight(text, "--check"))], 9), box([("a", tight(other, "--check"))], 9))["содержимое то же"] and not C.compare(box([("a", b"head" + tight(text))], 9), box([("a", b"hEad" + tight(text))], 9))["содержимое то же"]
 page = C.compare(pdf(text, 1, a), pdf(text, 9, b)); assert not page["содержимое то же"] and page["то же, кроме опознавательных знаков документа"], page
 assert not C.compare(pdf(text, 1, a), pdf(other, 1, a))["то же, кроме опознавательных знаков документа"]
+# документ прямо в ответе программы: распаковывается и сравнивается так же; одинаковый ответ в список не входит
+import base64, json, tempfile; from pathlib import Path
+say = lambda b: [[5, json.dumps({"content": [{"type": "text", "text": json.dumps({"bytes": len(b), "data": base64.b64encode(b).decode()}, indent=2)}]})]]; one, two = box([("a", text)], 1), box([("a", text)], 9)
+with tempfile.TemporaryDirectory() as d:
+    f = Path(d) / "onion10_again1_клон/again.json"; f.parent.mkdir(); f.write_text(json.dumps({"вопросы": {"команды 1: run_command {}": {"Р": say(one), "обычная": say(two)}, "команды 1: то же": {"Р": say(one), "обычная": say(one)}, "папка/x": {"Р": [[5, "44 abc"]], "обычная": [[5, "45 abd"]]}}}, ensure_ascii=False)); got = C.main(Path(d))
+assert list(got) == ["клон: ответ, run_command {}"] and got["клон: ответ, run_command {}"]["содержимое то же"] and got["клон: ответ, run_command {}"]["байт"] == [len(one), len(two)], got
 print("содержимое сверяется верно")
