@@ -60,6 +60,9 @@ fn punch(file: &File, s: &Spec) {
 }
 
 impl Pack {
+    /// Сколько займёт на столе вместе с образцами.
+    pub fn weight(&self) -> usize { self.base.iter().map(|b| &**b).chain([self]).map(|p| p.spec.pages as usize * PAGE).sum() }
+
     /// Попросить систему забыть прочитанное: и упаковку, и её образцы.
     fn cool(&self) {
         for p in self.base.iter().map(|b| &**b).chain([self]) { unsafe { libc::posix_fadvise(p.file.as_raw_fd(), p.spec.off as i64, p.spec.len as i64, libc::POSIX_FADV_DONTNEED); } }
@@ -99,6 +102,9 @@ impl Page { pub fn bytes(&self) -> &[u8] { &self.data[self.at..self.at + PAGE] }
 impl PartialEq for Page { fn eq(&self, other: &Page) -> bool { self.bytes() == other.bytes() } }
 
 type Lifted = Arc<OnceLock<Option<Arc<Vec<u8>>>>>;
+
+/// Сколько памяти стол занимает самое большее, байт. Полный он только во время запуска.
+const ROOM: usize = 256 << 20;
 
 /// Поднятые упаковки: лежат наготове, пока хватает `room`; первой уходит самая давняя.
 pub struct Desk { ready: Mutex<(HashMap<u32, (Lifted, usize, u64)>, u64)>, pub room: AtomicUsize, pub lifts: AtomicUsize }
@@ -483,7 +489,7 @@ impl Shared {
         if unsafe { libc::flock(log.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 { return Err(fault("хранилище уже открыто")) }
         let mut text = Vec::new();
         log.read_to_end(&mut text)?;
-        let desk = Arc::new(Desk { ready: Default::default(), room: AtomicUsize::new(128 << 20), lifts: AtomicUsize::new(0) });
+        let desk = Arc::new(Desk { ready: Default::default(), room: AtomicUsize::new(ROOM), lifts: AtomicUsize::new(0) });
         let root = Node { parent: 0, name: "".into(), mode: 0o40755, mtime: 0, kind: Kind::Dir };
         let env = Env { cells: Packs { info: vec![], desk, paths: vec![PathBuf::new()] }, table: vec![] };
         let mut s = Store { env, nodes: vec![root], src: vec![], home: vec![], copies: HashMap::new(), groups: vec![], end: 0, file: file.clone() };

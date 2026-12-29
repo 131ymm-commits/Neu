@@ -30,7 +30,7 @@ fn run(a: &[&str]) -> io::Result<()> {
         ["pack", dir, from, rest @ ..] => {
             taste.pack = number(rest.first(), taste.pack)?;
             taste.rest = number(rest.get(1), taste.rest)?;
-            taste.order = match rest.get(2) { Some(&"file") => Order::File, Some(&"near") => Order::Near, _ => Order::Base };
+            taste.order = match rest.get(2) { Some(&"file") => Order::File, Some(&"near") => Order::Near, Some(&"both") => Order::Both, _ => Order::Base };
             let t = Instant::now();
             let s = open(dir)?;
             s.add(Path::new(from))?;

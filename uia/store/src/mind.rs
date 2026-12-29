@@ -23,7 +23,7 @@ pub struct Taste {
 
 /// Как раскладывать холодное: по файлам; похожие куски рядом; по файлам, но со ссылкой на похожую упаковку.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum Order { File, Near, Base }
+pub enum Order { File, Near, Base, Both }
 impl Default for Taste { fn default() -> Self { Taste { pack: 256, price: 25, rest: 30, order: Order::Base } } }
 
 /// Сколько страниц подряд двигаются вместе при раскладке холодного.
@@ -68,10 +68,14 @@ fn best(x: &[u8], runs: &[Run], forms: &[Form], codecs: &[Codec], base: &[Arc<Pa
         form = *forms.iter().min_by_key(|&&f| cost(f, codec)).unwrap();
         codec = *codecs.iter().min_by_key(|&&c| cost(form, c)).unwrap();
     }
-    let last: Vec<(Form, Codec)> = if base.is_empty() { vec![(form, codec)] } else {
-        let codec = if codec.takes_base() { codec } else { *codecs.iter().find(|c| c.takes_base())? };
-        forms.iter().map(|&f| (f, codec)).collect()
-    };
+    let mut last = vec![(form, codec)];
+    if !base.is_empty() {
+        let with = if codec.takes_base() { codec } else { *codecs.iter().find(|c| c.takes_base())? };
+        last.extend(forms.iter().map(|&f| (f, with)));
+        last.dedup();
+    }
+    // предсказатель текста учится по ходу дела, и короткая проба к нему несправедлива
+    if codecs[0] == Codec::Ppm && codec != Codec::Ppm { last.push((form, Codec::Ppm)) }
     let (cost, made) = last.into_iter().filter_map(|(f, c)| try_on(x, runs, f, c, base, Effort::Full, look)).min_by_key(|c| c.0)?;
     Some(if cost < look.rent(x.len()) { made } else { Choice { form: AS_IS, codec: Codec::Raw, bytes: x.to_vec(), base: vec![] } })
 }
@@ -155,10 +159,11 @@ fn choose_bases(jobs: &mut [Job], marks: &[Vec<[u64; 32]>]) {
         for h in &all { if let Some(&k) = seen.get(h) { *votes.entry(k).or_default() += 1 } }
         let mut votes: Vec<(usize, usize)> = votes.into_iter().map(|(k, n)| (n, k)).collect();
         votes.sort_by_key(|v| (std::cmp::Reverse(v.0), v.1));
-        votes.truncate(2);
-        if votes.iter().map(|v| v.0).sum::<usize>() * 5 > all.len() {
+        let knob = |n: &str, or: usize| std::env::var(n).ok().and_then(|v| v.parse().ok()).unwrap_or(or);
+        votes.truncate(knob("UIA_MOST", 2));
+        if votes.iter().map(|v| v.0).sum::<usize>() * 100 > all.len() * knob("UIA_SHARE", 20) {
             // ближе к началу упаковки — самый похожий
-            votes.retain(|v| v.0 * 20 > all.len());
+            votes.retain(|v| v.0 * knob("UIA_EACH", 20) > all.len());
             jobs[j].base = votes.iter().rev().map(|v| v.1).collect();
         } else {
             for h in all { seen.entry(h).or_insert(j); }
@@ -193,7 +198,7 @@ pub fn settle(shared: &Shared, taste: Taste) -> io::Result<()> {
     for ((form, text), mut pile) in piles {
         pile.sort();
         let follows = |j: usize| j > 0 && node(pile[j - 1]) == node(pile[j]);
-        let line: Vec<(usize, bool)> = if taste.order == Order::Near {
+        let line: Vec<(usize, bool)> = if matches!(taste.order, Order::Near | Order::Both) {
             line_up(&pile.iter().enumerate().map(|(j, &k)| (seen[k].2, follows(j))).collect::<Vec<_>>())
         } else {
             (0..pile.len()).map(|j| (j, !follows(j))).collect()
@@ -206,7 +211,7 @@ pub fn settle(shared: &Shared, taste: Taste) -> io::Result<()> {
             notes.last_mut().unwrap().push(seen[k].2);
         }
     }
-    if taste.order == Order::Base { choose_bases(&mut jobs, &notes) }
+    if matches!(taste.order, Order::Base | Order::Both) { choose_bases(&mut jobs, &notes) }
     // сперва те, кому подражают, потом подражатели
     let mut known: HashMap<usize, u32> = HashMap::new();
     for turn in [false, true] {

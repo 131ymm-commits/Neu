@@ -59,12 +59,45 @@ impl Live {
         if let (Some(v), true) = (self.voice.get(), n > 0) { let _ = v.store(INodeNo(node as u64 + 1), from, &bytes[..n]); }
     }
 
+    /// Незнакомая программа: что она тронет, неизвестно, а ждёт она на каждом промахе. Поэтому, пока она работает на
+    /// одном ядре, остальные поднимают её всю подряд, сколько поместится на стол.
+    fn raise_whole(self: &Arc<Self>, node: u32) {
+        let packs = {
+            let s = self.shared.read();
+            let Kind::File { pages, .. } = &s.nodes[node as usize].kind else { return };
+            let mut left = self.desk.room.load(Ordering::Relaxed);
+            let mut seen = HashSet::new();
+            let mut packs = Vec::new();
+            for place in s.find(pages).into_iter().flatten() {
+                let Place::In(p, _) = place else { continue };
+                if !seen.insert(p.id) { continue }
+                let Some(rest) = left.checked_sub(p.weight()) else { break };
+                left = rest;
+                packs.push(p)
+            }
+            Arc::new((AtomicUsize::new(0), packs))
+        };
+        let cores = std::thread::available_parallelism().map_or(4, |c| c.get());
+        for _ in 0..(cores - 1).clamp(1, packs.1.len().max(1)) {
+            let (me, packs) = (self.clone(), packs.clone());
+            self.busy.fetch_add(1, Ordering::SeqCst);
+            std::thread::spawn(move || {
+                while let Some(p) = packs.1.get(packs.0.fetch_add(1, Ordering::Relaxed)) { me.desk.lift(p); }
+                me.busy.fetch_sub(1, Ordering::SeqCst);
+            });
+        }
+    }
+
     /// Поднять всё, что понадобится этому запуску, в порядке надобности, на всех ядрах.
-    fn raise(self: &Arc<Self>, node: u32) {
+    fn raise(self: &Arc<Self>, node: u32, program: bool) {
         let began = Instant::now();
         let work = {
             let s = self.shared.read();
-            let Some(g) = s.groups.iter().find(|g| g.node == node) else { return };
+            let Some(g) = s.groups.iter().find(|g| g.node == node) else {
+                drop(s);
+                if program { self.raise_whole(node) }
+                return
+            };
             // страницы одной упаковки — одно дело; дела — по первому касанию
             let (mut order, mut jobs): (HashMap<u32, usize>, Vec<Vec<(u32, u32, Place)>>) = (HashMap::new(), Vec::new());
             for &(n, b) in &g.touched {
@@ -112,7 +145,7 @@ impl Live {
             if self.loud { eprintln!("{:>8.2} мс узел {node}: просят {blocks:?}, вперёд {ahead}", l.since.elapsed().as_secs_f64() * 1e3) }
             let end = self.sizes[node as usize].div_ceil(PAGE as u64) as u32;
             l.touched.extend((blocks.start..(blocks.end + ahead).min(end)).map(|b| (node, b)));
-            if !l.raised { l.raised = true; self.raise(l.node) }
+            if !l.raised { l.raised = true; self.raise(l.node, l.program) }
         }
         ahead
     }
@@ -212,7 +245,10 @@ fn carry(live: Arc<Live>, from: Receiver<(u32, std::ops::Range<u32>)>) {
 fn think(live: Arc<Live>, from: Receiver<Launch>, taste: Taste) {
     loop {
         let done = match from.recv_timeout(Duration::from_secs(60)) {
-            Ok(l) => learn(&live.shared, l.node, l.touched, l.program, now(), taste),
+            Ok(l) => learn(&live.shared, l.node, l.touched, l.program, now(), taste).map(|_| {
+                let s = live.shared.read();
+                if let Some(g) = s.groups.iter().find(|g| g.node == l.node) { println!("выучил {}: касаний {}, ступень {}, место {:?}, подъём {:?} мкс", s.path(l.node).display(), g.touched.len(), g.step, g.place, g.lift) }
+            }),
             Err(RecvTimeoutError::Timeout) => tick(&live.shared, now(), taste).map(|_| ()),
             Err(RecvTimeoutError::Disconnected) => return,
         };
