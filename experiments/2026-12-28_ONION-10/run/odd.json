@@ -10,6 +10,9 @@
   "команды 12: execute {\"command\": \"ink.separations\"}"
  ],
  "effectcraft": "все",
+ "lightcraft": [
+  "команды 6: command_run {\"id\": \"spot.findFilmDefects\"}"
+ ],
  "photocraft": [
   "снимок: папка/drawing.pcraft"
  ],
