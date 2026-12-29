@@ -1,0 +1,46 @@
+часть 1
+/dev/root       145G   43G  102G  30% /
+сценарии: коммит 4170be34fd0c3d09821ca63fa9fb0e75d200225c
+Unable to find image 'ubuntu:24.04' locally
+24.04: Pulling from library/ubuntu
+973cd1c1109b: Pulling fs layer
+88657e69aee8: Download complete
+973cd1c1109b: Download complete
+973cd1c1109b: Pull complete
+Digest: sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+Status: Downloaded newer image for ubuntu:24.04
+DwarFS 0.15.10: sha256:cf90c6fca3b0a069bf5f0a2b66ca613ed78f53f0a9d1bc4a73c08330492cd4b3; на GitHub записано: sha256:cf90c6fca3b0a069bf5f0a2b66ca613ed78f53f0a9d1bc4a73c08330492cd4b3
+библиотеки контейнера готовы
+сети в контейнере нет
+  Level  Block  Compression Algorithm                        Window     Inode
+         Size   Block Data     Schema/History  Metadata      Size/Step  Order
+  --------------------------------------------------------------------------------
+  0      20     null           null            null            0 / 0    none      
+  1      20     lz4            zstd:level=16   null            0 / 0    path      
+  2      20     lz4hc:level=9  zstd:level=16   null            0 / 0    path      
+  3      21     lz4hc:level=9  zstd:level=16   null           12 / 1    similarity
+  4      22     zstd:level=11  zstd:level=16   null           12 / 2    similarity
+  5      23     zstd:level=19  zstd:level=16   null           12 / 2    similarity
+  6      24     zstd:level=22  zstd:level=16   null           12 / 3    nilsimsa  
+  7      24     zstd:level=22  zstd:level=16   zstd:level=22  12 / 3    nilsimsa  
+  8      24     lzma:level=9   zstd:level=16   lzma:level=9   12 / 4    nilsimsa  
+  9      26     lzma:level=9   zstd:level=16   lzma:level=9   12 / 4    nilsimsa  
+  --------------------------------------------------------------------------------
+
+Compression algorithms:
+  null     no compression at all
+  lzma     LZMA compression (liblzma 5.8.3)
+               level=[0..9]
+               dict_size=[12..30]
+19:21:21 начало place зерно 1
+19:21:31 программы на месте: {'R': 18, 'X': 18, 'O': 18}
+19:21:46 вместе Р, телефон [649756672, 9.6, 37.6] содержимое то же
+19:21:57 вместе Р, телефон, кусок 4 КиБ [803016704, 5.0, 18.7] содержимое то же
+19:52:20 вместе Р, тесный [472240128, 1821.0, 7003.7] содержимое то же
+19:54:44 вместе Р, тесный, lzma [428105728, 126.1, 489.6] содержимое то же
+19:57:31 вместе Р, DwarFS [429870110, 164.2, 640.0] содержимое то же
+20:01:26 вместе Р, DwarFS, ищет повторы везде [373068944, 217.7, 806.2] содержимое то же
+20:05:18 вместе Р, DwarFS, предел [376401970, 216.4, 822.8] содержимое то же
+20:45:13 поодиночке готово
+20:45:13 готово
+/dev/root       145G   50G   96G  35% /
