@@ -595,6 +595,12 @@ impl Shared {
     /// записанное читается обратно, и страница переводится, только если прочлось то же самое. Возвращает номера упаковок
     /// и сколько страниц переведено.
     pub fn lay(&self, jobs: &[Vec<u32>], step: u8, choose: impl Fn(&Store, usize, &[Run]) -> Option<Choice> + Sync) -> io::Result<(Vec<u32>, usize)> {
+        Ok(self.lay_if(jobs, step, choose, |_| true)?.unwrap())
+    }
+
+    /// То же, но уложенное остаётся, только если `worth` согласен с тем, сколько байт вышло; иначе всё как было, ответ — `None`.
+    #[allow(clippy::type_complexity)]
+    pub fn lay_if(&self, jobs: &[Vec<u32>], step: u8, choose: impl Fn(&Store, usize, &[Run]) -> Option<Choice> + Sync, worth: impl Fn(u64) -> bool) -> io::Result<Option<(Vec<u32>, usize)>> {
         let mut log = self.log.lock().unwrap();
         let first = self.read().env.cells.info.len() as u32;
         {
@@ -608,14 +614,16 @@ impl Shared {
                 s.file.write_all_at(&c.bytes, off)?;
                 Ok(Note::Pack(Spec { off, len, pages: jobs[j].len() as u32, step, form: c.form, codec: c.codec, sum: sum(&c.bytes), runs, base: c.base }))
             });
+            let made: Vec<Note> = made.into_iter().collect::<io::Result<_>>()?;
+            if !worth(end.into_inner().unwrap() - s.end) { s.file.set_len(s.end)?; return Ok(None) }
             s.file.sync_data()?;
             drop(s);
-            self.commit(&mut log, made.into_iter().collect::<io::Result<_>>()?)?;
+            self.commit(&mut log, made)?;
         }
         let asks = jobs.iter().zip(first..).flat_map(|(job, pack)| job.iter().zip(0..).map(move |(&i, at)| (i, Loc { pack, at }))).collect();
         let moves = self.read().allowed(asks);
         self.commit(&mut log, notes_of(&moves))?;
-        Ok(((first..first + jobs.len() as u32).collect(), moves.len()))
+        Ok(Some(((first..first + jobs.len() as u32).collect(), moves.len())))
     }
 
     /// Убрать упаковки: страницы, которые читаются из них, перевести на другую проверенную копию, лучше быструю, и

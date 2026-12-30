@@ -325,8 +325,9 @@ fn gather(shared: &Shared, pages: &[u32], taste: Taste) -> io::Result<bool> {
 }
 
 /// Глубина: к чему давно не подходили, переезжает в большие упаковки, похожее к похожему. Первый взгляд — через четверть
-/// срока `rest`. Пробная укладка каждого вида говорит, сколько места вернётся и насколько дольше станет подъём, а дальше
-/// то же правило: пора, когда лежание обошлось дороже подъёма. Нужное программам остаётся дома, сколько бы они ни стояли.
+/// срока `rest`. Пробные укладки каждого вида говорят, сколько места вернётся и насколько дольше станет подъём, а дальше
+/// то же правило: пора, когда лежание обошлось дороже подъёма. Уложив всё, среда сверяет место на деле и, если его не
+/// убавилось, оставляет всё как было. Нужное программам остаётся дома, сколько бы они ни стояли.
 fn deepen(shared: &Shared, now: u64, taste: Taste) -> io::Result<usize> {
     let (desk, day, deep) = (shared.desk(), now / DAY, Taste { pack: taste.pack * 16, order: Order::Near, ..taste });
     let look = Look { desk: &desk, taste };
@@ -344,46 +345,60 @@ fn deepen(shared: &Shared, now: u64, taste: Taste) -> io::Result<usize> {
     let mut wait: HashMap<u32, u64> = HashMap::new();
     let (mut jobs, _) = plan(shared, &pages, deep)?;
     for pile in jobs.chunk_by(|a, b| (a.form, a.text) == (b.form, b.text)) {
-        let job = &pile[pile.len() / 2];
-        let (was, runs, x) = {
-            let s = shared.read();
+        // до четырёх проб из разных мест стопки
+        let some: Vec<&Job> = (0..pile.len().min(4)).map(|k| &pile[(2 * k + 1) * pile.len() / (2 * pile.len().min(4))]).collect();
+        let tried = together(some.len(), |k| {
+            let (s, pages) = (shared.read(), &some[k].pages);
             let share = |i: &u32| s.home[*i as usize].and_then(|l| s.env.cells.info[l.pack as usize].as_ref()).map_or(0, |p| p.spec.len as u64 * 1000 / p.spec.pages as u64);
-            (job.pages.iter().map(share).sum::<u64>() / 1000, s.runs(&job.pages), read_all(&desk, &s.find(&job.pages).ok_or_else(unread)?).ok_or_else(unread)?)
-        };
-        let (lift, made) = choose(&x, &runs, job, &[], &look).ok_or_else(unread)?;
-        let near = homes(&shared.read(), &job.pages[..1]);
-        let (longer, back) = (lift.saturating_sub(shared.time(&near) * 1000), was.saturating_sub(made.bytes.len() as u64) * taste.price);
+            let (lift, made) = choose(&read_all(&desk, &s.find(pages)?)?, &s.runs(pages), some[k], &[], &look)?;
+            Some((pages.iter().map(share).sum::<u64>() / 1000, made.bytes.len() as u64, lift))
+        }).into_iter().collect::<Option<Vec<_>>>().ok_or_else(unread)?;
+        let sum = |f: fn(&(u64, u64, u64)) -> u64| tried.iter().map(f).sum::<u64>();
+        let near = homes(&shared.read(), &some[0].pages[..1]);
+        let (longer, back) = (sum(|t| t.2).saturating_sub(shared.time(&near) * 1000 * tried.len() as u64), sum(|t| t.0).saturating_sub(sum(|t| t.1)) * taste.price);
         // столько суток лежание дешевле подъёма; если место не вернётся вовсе, пора не наступит никогда
         let days = longer.checked_div(back).unwrap_or(NEVER).min(NEVER);
         for j in pile { for p in homes(&shared.read(), &j.pages) { let w = wait.entry(p).or_default(); *w = days.max(*w) } }
     }
     let ready = due(&|p, q| q.0 + wait.get(&p).copied().unwrap_or(NEVER));
     let none = few(&ready);
-    // остальным — срок следующего взгляда
+    // остальным — срок следующего взгляда. Кому переезд не выгоден, те думают о нём снова, простояв ещё столько же: рядом
+    // могло лечь похожее
+    let again = |since: u64| day + (day - since).max(taste.rest / 4);
     let mut later: HashMap<(u64, u64), Vec<u32>> = HashMap::new();
-    { let s = shared.read(); for (&p, w) in &wait { if let Some(q) = s.quiet.get(&p) { let until = q.0 + w; if until > day { later.entry((q.0, until)).or_default().push(p) } else if none { later.entry((q.0, day + taste.rest / 4)).or_default().push(p) } } } }
+    { let s = shared.read(); for (&p, &w) in &wait { if let Some(q) = s.quiet.get(&p) { if w == NEVER || (none && q.0 + w <= day) { later.entry((q.0, again(q.0))).or_default().push(p) } else if q.0 + w > day { later.entry((q.0, q.0 + w)).or_default().push(p) } } } }
     hush(shared, later)?;
     if none { return Ok(0) }
     if ready.len() < pages.len() { jobs = plan(shared, &ready, deep)?.0 }
+    // кто живёт среди них, переселяется к себе, сперва нужное программам: иначе прежние упаковки держались бы из-за горстки
+    // страниц. Место вернут только те прежние, на которые никто из остающихся не опирается
     let old = homes(&shared.read(), &ready);
-    let lists: Vec<Vec<u32>> = jobs.iter().map(|j| j.pages.clone()).collect();
-    let (packs, _) = shared.lay(&lists, HOME, |s, j, runs| Some(choose(&read_all(&desk, &s.find(&lists[j])?)?, runs, &jobs[j], &[], &look)?.1))?;
-    let n = packs.len();
-    hush(shared, HashMap::from([((day, day + NEVER), packs)]))?;
-    // кто жил среди переехавших, переселяется к себе, иначе прежние упаковки держались бы из-за горстки страниц
-    for keep in [true, false] {
-        let left = {
-            let s = shared.read();
-            let left: Vec<u32> = (0..s.src.len() as u32).filter(|i| needed.contains(i) == keep && s.home[*i as usize].is_some_and(|l| old.binary_search(&l.pack).is_ok())).collect();
-            sort_out(&s, &left, taste.pack)
-        };
-        let lists: Vec<Vec<u32>> = left.iter().map(|j| j.1.clone()).collect();
-        let (packs, _) = shared.lay(&lists, HOME, |s, j, runs| apart(&read_all(&desk, &s.find(&lists[j])?)?, runs, left[j].0, &look))?;
-        if !keep { hush(shared, HashMap::from([((day, day + taste.rest / 4), packs)]))? }
-    }
+    let (left, kept, back) = {
+        let s = shared.read();
+        let (goes, moves): (HashSet<u32>, HashSet<u32>) = (old.iter().copied().collect(), ready.iter().copied().collect());
+        let left = |keep: bool| sort_out(&s, &(0..s.src.len() as u32).filter(|i| needed.contains(i) == keep && !moves.contains(i) && s.home[*i as usize].is_some_and(|l| goes.contains(&l.pack))).collect::<Vec<_>>(), taste.pack);
+        let (mut a, b) = (left(true), left(false));
+        let kept = a.len();
+        a.extend(b);
+        let leaned: HashSet<u32> = s.env.cells.info.iter().flatten().filter(|p| !goes.contains(&p.id)).flat_map(|p| p.spec.base.iter().copied()).collect();
+        (a, kept, old.iter().filter(|p| !leaned.contains(p)).filter_map(|&p| s.env.cells.info[p as usize].as_ref()).map(|p| p.spec.len as u64).sum::<u64>())
+    };
+    let lists: Vec<Vec<u32>> = jobs.iter().map(|j| j.pages.clone()).chain(left.iter().map(|j| j.1.clone())).collect();
+    let laid = shared.lay_if(&lists, HOME, |s, j, runs| {
+        let x = read_all(&desk, &s.find(&lists[j])?)?;
+        if j < jobs.len() { Some(choose(&x, runs, &jobs[j], &[], &look)?.1) } else { apart(&x, runs, left[j - jobs.len()].0, &look) }
+    }, |new| new < back)?;
+    // все вместе места не вернут
+    let Some((packs, _)) = laid else {
+        let mut later: HashMap<(u64, u64), Vec<u32>> = HashMap::new();
+        { let s = shared.read(); for p in old { if let Some(q) = s.quiet.get(&p) { later.entry((q.0, again(q.0))).or_default().push(p) } } }
+        hush(shared, later)?;
+        return Ok(0)
+    };
+    hush(shared, HashMap::from([((day, day + NEVER), packs[..jobs.len()].to_vec()), ((day, day + taste.rest / 4), packs[jobs.len() + kept..].to_vec())]))?;
     // образцы освобождаются вслед за теми, кто на них опирался
     while shared.retire(&old)? > 0 {}
-    Ok(n)
+    Ok(jobs.len())
 }
 
 /// Записать, с какого дня к упаковкам не подходят и когда подумать о них снова.

@@ -280,8 +280,8 @@ fn warm_cold_warm() {
 }
 
 /// Глубина: к чему давно не подходили, переезжает в большие упаковки, и место возвращается; нужное программе остаётся дома.
-/// Порядок наводится один раз. Прочитанное недавно не переезжает. Понадобившееся программе из глубины возвращается. Шум, на
-/// котором места не выиграть, не переезжает вовсе.
+/// Порядок наводится один раз. Прочитанное недавно не переезжает. Понадобившееся программе из глубины возвращается. Где
+/// места не выиграть, среда не становится больше.
 #[test]
 fn deep_and_back() {
     let dir = fresh("deep");
@@ -296,7 +296,7 @@ fn deep_and_back() {
     let (taste, now, day) = (Taste { pack: 32, ..Default::default() }, 1_800_000_000, 86_400);
     let s = Shared::open(&store).unwrap();
     s.add(&src).unwrap();
-    settle(&s, now, taste).unwrap();
+    settle(&s, now, Taste { rest: 4, ..taste }).unwrap();
     foresee(&s).unwrap();
     let node = |name: &str| s.read().nodes.iter().position(|n| n.name == name).unwrap() as u32;
     let (program, read) = (node("program"), node("read"));
@@ -306,10 +306,11 @@ fn deep_and_back() {
     let largest = |pages: Vec<u32>| { let s = s.read(); pages.into_iter().map(|i| s.env.cells.info[s.home[i as usize].unwrap().pack as usize].as_ref().unwrap().spec.pages as usize).max().unwrap() };
     let file = |n: u32| { let Kind::File { pages, .. } = &s.read().nodes[n as usize].kind else { panic!() }; pages.clone() };
     let needed = || { let s = s.read(); s.pages_of(&s.groups[0].touched) };
-    tick(&s, now + 10 * day, taste).unwrap();
+    // первый взгляд — уже на другой день, но окупится переезд только через недели
+    tick(&s, now + 2 * day, taste).unwrap();
     assert!(largest((0..s.read().src.len() as u32).collect()) <= taste.pack, "рано");
     // один сборник прочли недавно: переезжает только другой
-    learn(&s, read, (0..file(read).len() as u32).map(|b| (read, b)).collect(), false, now + 3990 * day, taste).unwrap();
+    learn(&s, read, (0..file(read).len() as u32).map(|b| (read, b)).collect(), false, now + 3999 * day, taste).unwrap();
     assert!(tick(&s, now + 4000 * day, taste).unwrap() > 0);
     assert!(largest(file(node("unread"))) > 8 * taste.pack && largest(needed()) <= taste.pack);
     assert!(largest(file(read)) <= taste.pack, "прочитанное недавно уже в глубине");
@@ -330,15 +331,31 @@ fn deep_and_back() {
     let s = Shared::open(&store).unwrap();
     assert!(all(&s).unwrap() == was && tick(&s, now + 8002 * day, taste).unwrap() == 0, "после открытия заново");
     drop(s);
-    // шум
-    let (src, store) = (dir.join("src2"), dir.join("store2"));
-    fs::create_dir_all(&src).unwrap();
-    fs::write(src.join("noise"), (0..3 << 20).map(|_| d.roll(256) as u8).collect::<Vec<u8>>()).unwrap();
-    let s = Shared::open(&store).unwrap();
-    s.add(&src).unwrap();
-    settle(&s, now, taste).unwrap();
-    let place = s.place().unwrap();
-    for days in [100, 4000, 9000] { assert_eq!(tick(&s, now + days * day, taste).unwrap(), 0) }
-    assert!(s.place().unwrap() < place + 9000, "{} было {place}", s.place().unwrap());
+    // где место не вернуть, среда остаётся как была: шум не ужать, а на прежнюю версию опирается нынешняя, которая нужна вся
+    for name in ["noise", "version"] {
+        let (src, store) = (dir.join(format!("src-{name}")), dir.join(format!("store-{name}")));
+        fs::create_dir_all(&src).unwrap();
+        if name == "noise" { fs::write(src.join("a"), (0..3 << 20).map(|_| d.roll(256) as u8).collect::<Vec<u8>>()).unwrap() } else {
+            let mut x = fs::read(env!("CARGO_BIN_EXE_uia")).unwrap();
+            fs::write(src.join("a"), &x).unwrap();
+            for k in (50_000..x.len()).step_by(5000) { x[k] ^= 1 + d.roll(255) as u8 }
+            fs::copy(env!("CARGO_BIN_EXE_uia"), src.join("b")).unwrap();
+            fs::write(src.join("b"), &x).unwrap();
+        }
+        let was: HashMap<PathBuf, Vec<u8>> = fs::read_dir(&src).unwrap().map(|e| e.unwrap()).map(|e| (PathBuf::from(e.file_name()), fs::read(e.path()).unwrap())).collect();
+        let s = Shared::open(&store).unwrap();
+        s.add(&src).unwrap();
+        settle(&s, now, taste).unwrap();
+        foresee(&s).unwrap();
+        if name == "version" {
+            let g = s.read().groups[0].clone();
+            let Kind::File { pages, .. } = s.read().nodes[g.node as usize].kind.clone() else { panic!() };
+            assert!(s.read().env.cells.info.iter().flatten().filter(|p| !p.spec.base.is_empty()).count() * 3 > pages.len() / taste.pack, "нынешняя версия не опирается на прежнюю");
+            s.note(Note::Group(0, Group { touched: (0..pages.len() as u32).map(|b| (g.node, b)).collect(), ..g })).unwrap();
+        }
+        let place = s.place().unwrap();
+        for days in [100, 4000] { tick(&s, now + days * day, taste).unwrap(); assert!(s.place().unwrap() <= place + 16384, "{name}, сутки {days}: {} было {place}", s.place().unwrap()) }
+        assert_eq!(all(&s).unwrap(), was);
+    }
     fs::remove_dir_all(dir).unwrap();
 }

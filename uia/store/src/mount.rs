@@ -24,7 +24,12 @@ const FOR_EXEC: i32 = 0x20;
 /// прочитанное за неё наперёд запоминается как нужное ей.
 const AHEAD: [u32; 2] = [256, 1024];
 
-pub fn now() -> u64 { SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_secs()) }
+/// Часы среды, секунды. UIA_DAYS — на сколько суток они спешат: так опыт проживает месяцы за минуты.
+pub fn now() -> u64 {
+    static FAST: OnceLock<u64> = OnceLock::new();
+    let ahead = FAST.get_or_init(|| std::env::var("UIA_DAYS").ok().and_then(|x| x.parse().ok()).unwrap_or(0));
+    SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_secs()) + ahead * 86_400
+}
 
 /// Один запуск: кто, с каких пор, какие ещё файлы открыл тот же процесс, чего не оказалось наготове. Кончается он,
 /// когда закрыты все открытия самого файла: программа может открыть себя ещё раз и тут же закрыть.
