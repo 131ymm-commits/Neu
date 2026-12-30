@@ -43,3 +43,26 @@ rustc 1.100.1 (20ddd0171 2026-11-25)
 ПОЙМАНА  возвращает огрызки между освобождёнными только со второго раза — opens_when_full; 146 с
 ПОЙМАНА  оставляет ничью копию навсегда — nobodys_copy; 94 с
 порч 15, пойманы все
+часть 1
+сценарии: коммит 6904c6126de662d5c2be9aa3c6608cd1b5736bff, среда b6fc04c94450275460af9e9581a14ebac8638d3d
+rustc 1.100.1 (20ddd0171 2026-11-25)
+    Finished `release` profile [optimized] target(s) in 53.52s
+ПРОХОДИТ без порчи — ни одна проверка не упала; 154 с
+ПОЙМАНА  освобождает занятое — whatever_is_asked; 174 с
+ПОЙМАНА  пишет поверх живого — base_stays, crowded_desk, cut_anywhere, deep_and_back, drop_by_drop, folder_from_the_deep, full_disk, home_stays, neighbours, nobodys_copy, one_bit_is_noticed, one_stall_decides_nothing, opens_when_full, readers_finish, shuffled_move, snapshots_read, warm_cold_warm, whatever_is_asked; 89 с
+ПОЙМАНА  не сверяет контрольную сумму — one_bit_is_noticed; 162 с
+ПОЙМАНА  обратный ход разностей врёт — early_is_final, forms_come_back; 68 с
+ПОЙМАНА  поднимает чужой слепок — crowded_desk; в store что-то висит; 272 с
+ПОЙМАНА  уводит в глубину нужное запуску — start_stays_home; 174 с
+ПОЙМАНА  оставляет глубину, даже если места не прибавилось — deep_and_back; 106 с
+ПОЙМАНА  не переселяет нужное в быстрый дом — deep_and_back, full_disk, neighbours, warm_cold_warm; 133 с
+ПОЙМАНА  сравнивает цены разного числа страниц — neighbours; 186 с
+ПРОХОДИТ без порчи — ни одна проверка не упала; 142 с
+ПОЙМАНА  общее достаётся не тому, кем пользуются — neighbours; 183 с
+ПОЙМАНА  днём забывает о быстром доме — warm_cold_warm; 182 с
+ПОЙМАНА  ночью занимает последнее место — full_disk; 175 с
+ПОЙМАНА  в глубине разлучает соседей по папке — folder_from_the_deep; 176 с
+ПОЙМАНА  не открывается, когда подмести не вышло — opens_when_full; 185 с
+ПОЙМАНА  думает, что места всегда довольно — asks_the_disk; 179 с
+ПОЙМАНА  переезд дома отнимает копию — home_stays, neighbours; 113 с
+порч 16, пойманы все
