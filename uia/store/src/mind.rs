@@ -51,11 +51,11 @@ fn try_on(x: &[u8], runs: &[Run], form: Form, codec: Codec, base: &[Arc<Pack>], 
     let known = sample(base, form, look.desk)?;
     let bytes = codec.pack(&y, &known, how);
     let busy = work();
-    let back = codec.unpack(&bytes, y.len(), &known);
+    let back = codec.unpack(&bytes, y.len(), &known).map(|mut b| { form.undo(&mut b, runs); b });
     // образцы тоже придётся поднять
     let lift = (work() - busy) * (1 + base.len() as u64);
     // чего не распаковать, того не предлагать; остальное проверит хранилище
-    let cost = if back.is_some_and(|b| b == y) { lift + look.rent(bytes.len()) } else { u64::MAX };
+    let cost = if back.is_some_and(|b| b == x) { lift + look.rent(bytes.len()) } else { u64::MAX };
     Some((cost, lift, Choice { form, codec, bytes, base: base.iter().map(|b| b.id).collect() }))
 }
 
@@ -367,8 +367,9 @@ fn deepen(shared: &Shared, now: u64, taste: Taste) -> io::Result<usize> {
             Some((share(&s, pages), made.bytes.len() as u64, lift))
         }).into_iter().collect::<Option<Vec<_>>>().ok_or_else(unread)?;
         let sum = |f: fn(&(u64, u64, u64)) -> u64| tried.iter().map(f).sum::<u64>();
-        let near = homes(&shared.read(), &some[0].pages[..1]);
-        let (longer, back) = (sum(|t| t.2).saturating_sub(shared.time(&near) * 1000 * tried.len() as u64), sum(|t| t.0).saturating_sub(sum(|t| t.1)) * taste.price);
+        // рядом — подъём из нынешнего дома, и тоже без диска: пробная упаковка на диске ещё не лежит
+        let near = some.iter().flat_map(|j| homes(&shared.read(), &j.pages[..1])).map(|p| shared.toil(p)).sum();
+        let (longer, back) = (sum(|t| t.2).saturating_sub(near), sum(|t| t.0).saturating_sub(sum(|t| t.1)) * taste.price);
         // столько суток лежание дешевле подъёма; если место не вернётся вовсе, пора не наступит никогда
         let days = longer.checked_div(back).unwrap_or(NEVER).min(NEVER);
         for j in pile { for p in homes(&shared.read(), &j.pages) { let w = wait.entry(p).or_default(); *w = days.max(*w) } }

@@ -1,6 +1,6 @@
 # начало: пусто
 # вместе: 4
-# УИА: почему проверка глубины на раннере решила «рано» (04:32 UTC, 30.12.2026). Копия модели печатает, из чего сложился срок: распаковка пробной глубокой упаковки, подъём нынешней — по часам, процессором и одно чтение с диска. Бесплатно.
+# УИА: почему проверка глубины на раннере решила «рано» (04:32 UTC, 30.12.2026). Копия модели печатает, из чего сложился срок: распаковка пробной глубокой упаковки, подъём нынешней — по часам, процессором и одно чтение с диска. Второй раз — после исправления: цены проб без диска, рядом — в каких упаковках живёт программа. Бесплатно.
 set -u; o=$1; w=/tmp/depth; mkdir -p "$w/tmp"; rustc -V
 cat > "$w/say.py" <<'КОНЕЦ'
 """Копия модели с печатью: из чего складывается срок глубины. python3 -B say.py ОТКУДА КУДА"""
@@ -10,7 +10,7 @@ src, out = map(Path, sys.argv[1:]); shutil.rmtree(out, ignore_errors=True); shut
 def put(f, old, new):
     t = f.read_text(); assert t.count(old) == 1, (f, t.count(old), old); f.write_text(t.replace(old, new))
 put(out / "src/mind.rs", "        let days = longer.checked_div(back).unwrap_or(NEVER).min(NEVER);\n", """        let days = longer.checked_div(back).unwrap_or(NEVER).min(NEVER);
-        let (wall, cpu, read, len) = shared.parts(&near);
+        let one = homes(&shared.read(), &some[0].pages[..1]); let (wall, cpu, read, len) = shared.parts(&one);
         eprintln!("ГЛУБИНА страниц в пробе {}, проб {}, глубокая распаковка {:.2} мс, упаковка {} КБ | нынешняя: по часам {:.2} мс, процессор {:.2}, чтение {:.2}, {} КБ | срок {} суток", some[0].pages.len(), tried.len(), sum(|t| t.2) as f64 / 1e6 / tried.len() as f64, sum(|t| t.1) / 1000 / tried.len() as u64, wall, cpu, read, len / 1000, days);
 """)
 put(out / "src/store.rs", "    /// Забыть упаковку и её образцы: следующий подъём будет с диска.\n", """    pub fn parts(&self, packs: &[u32]) -> (f64, f64, f64, u32) {
@@ -29,8 +29,10 @@ put(out / "src/store.rs", "    /// Забыть упаковку и её обр�
 
     /// Забыть упаковку и её образцы: следующий подъём будет с диска.
 """)
+put(out / "tests/store.rs", "    // быстрый дом программы — в упаковках до двух обычных\n", """    eprintln!("ДОМА: нужное программе {:?}; самые большие упаковки: программа {}, read {}, unread {}, leafed {}; подъёмы {:?}, место {:?}", house(&s, 0), largest(file(program)), largest(file(read)), largest(file(node("unread"))), largest(file(leafed)), s.read().groups[0].lift, s.read().groups[0].place);
+""")
 КОНЕЦ
 python3 -B "$w/say.py" uia/store "$w/store"; cd "$w/store"; export CARGO_TARGET_DIR="$w/target"
 b=$(cargo test --release --no-run --message-format=json 2>/dev/null | python3 -I -c 'import json, sys; [print(x["executable"]) for x in map(json.loads, sys.stdin) if x.get("executable") and x["profile"]["test"] and x["target"]["name"] == "store"]')
-for n in 1 2 3; do echo "== раз $n"; sudo env TMPDIR="$w/tmp" timeout 300 "$b" deep_and_back --nocapture --test-threads 1 2>&1 | grep -E "ГЛУБИНА|пять|panicked|test result"; done
+for n in 1 2 3; do echo "== раз $n"; sudo env TMPDIR="$w/tmp" timeout 300 "$b" deep_and_back --nocapture --test-threads 1 2>&1 | grep -E "ГЛУБИНА|ДОМА|пять|panicked|test result"; done
 df "$w/tmp" | tail -1; lscpu | grep "Model name"

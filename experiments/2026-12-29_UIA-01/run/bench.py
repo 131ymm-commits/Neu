@@ -7,13 +7,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; REPO = HERE.parents[2]; sys.path.insert(0, str(REPO / "experiments/2026-12-29_ONION-13/run"))
 import host as h
 from host import sh, note
-from verdict import MORE, READY
+from verdict import LZMA, MORE, READY          # LZMA — самое сильное сжатие DwarFS; машинный код он, как и среда, пробует преобразовать и берёт, что меньше
 UIA, DEEP, SPLIT, EXE = "УИА", "УИА, в глубине", "DwarFS, сам делит по видам", Path("/mnt/uia-target/release/uia")
 PHASES, WORKS = ["новая", "знакомая", "остывшая"], ["новое дело, из глубины", "новое дело", "то же дело"]
 RIVALS = [h.PLAIN, *READY]; DAYS = [1, 3, 7, 14, 30, 60, 120, 365, 4000]
 ASKS, LIFE, LATER = 12, 90, [120, 150, 180, 240, 300, 365]          # просьб в деле; суток жизни по расписанию; сутки, когда среду уже не трогают, а только смотрят на неё
 FAIR, FEW = ["-o", f"workers={os.cpu_count()},clone_fd"], "DwarFS, два потока"          # распаковывать DwarFS дают столько же потоков, сколько берёт среда; сам он взял бы два, так и было в ONION-13
-LZMA = ["-C", "lzma:level=9:extreme:binary=x86"]          # самое сильное сжатие DwarFS; машинный код он, как и среда, пробует преобразовать и берёт, что меньше
 BCJ = ["-Xbcj", "x86", "-Xdict-size", "100%"]          # то же у SquashFS: каждый кусок пробуется и с преобразованием машинного кода, и без него
 SQUASH, CUT = {}, {}          # образы SquashFS: ни в ONION-13, ни в первых разведках их не было. CUT — образы DwarFS в два шага: вид → окно поиска повторов
 def cut(window, bits, *how): return ["cut", f"-W{window}", f"-S{bits}", *how]

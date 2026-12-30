@@ -7,8 +7,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "2026-12-29_ONION-13/run"))
 from rules import PLAIN, SLOW, agree, delays, launch, lost
 UIA, RECORD, STATES = "УИА", ", с записью", ("знакомая", "остывшая")
-# готовые виды, которые выбрала разведка gha_out/uia_rivals*: все, что занимают меньше остальных и при этом открывают программы без заметной задержки или около того. Настройки: DwarFS — кусок и поиск повторов по всему набору, SquashFS — его сборщика
-MORE = {"DwarFS, 1 МиБ": ["-S20", "-B2048"], "DwarFS, 2 МиБ": ["-S21", "-B1024"], "DwarFS, 4 МиБ": ["-S22", "-B512"], "SquashFS": ["-comp", "zstd", "-b", "1M", "-Xcompression-level", "22"]}
+# готовые виды, которые выбрала разведка gha_out/uia_rivals* по правилу из плана, §3: сколько ни занимают остальные, ни один из них не меньше, открывая программы так же быстро.
+# «cut» — образ DwarFS в два шага: -W — от скольких байт (степень двойки) искать повторы по всему набору, -S — кусок; остальное — настройки сборщиков DwarFS и SquashFS
+LZMA, BROTLI = ["-C", "lzma:level=9:extreme:binary=x86"], ["-C", "brotli:quality=11:lgwin=20"]
+MORE = {"DwarFS, LZMA, 512 КиБ": ["cut", "-W10", "-S19", *LZMA], "DwarFS, LZMA, 1 МиБ": ["cut", "-W12", "-S20", *LZMA], "DwarFS, brotli, 1 МиБ": ["cut", "-W10", "-S20", *BROTLI], "DwarFS, zstd, 1 МиБ": ["cut", "-W12", "-S20"], "SquashFS": ["-comp", "zstd", "-b", "1M", "-Xcompression-level", "22"]}
 READY = ("телефон", "DwarFS", *MORE)
 FAST, EDGE, LATE = "без заметной задержки", "на границе", "с задержкой"
 NEAR, WORTH = 1.1, 0.01          # «лучше» и «хуже» — разница больше десятой части; догадка окупается с одной сотой места

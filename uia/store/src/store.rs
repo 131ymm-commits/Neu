@@ -761,6 +761,15 @@ impl Shared {
         if let Some(p) = &s.env.cells.info[pack as usize] { p.cool() }
     }
 
+    /// Сколько наносекунд процессора стоит поднять упаковку; диск не в счёт.
+    pub fn toil(&self, pack: u32) -> u64 {
+        let (p, desk) = (self.read().env.cells.info[pack as usize].clone(), self.desk());
+        desk.clear();
+        let busy = work();
+        if let Some(p) = p { p.unfold(&desk, |_| {}); }
+        work() - busy
+    }
+
     /// Поднять упаковки с диска, мимо кеша; сколько микросекунд это длилось бы на всех ядрах, не будь у машины других дел:
     /// ожидание диска и распаковка считаются, очередь к процессору — нет.
     pub fn time(&self, packs: &[u32]) -> u64 {

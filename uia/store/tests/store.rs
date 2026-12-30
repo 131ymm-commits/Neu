@@ -499,10 +499,13 @@ fn deep_and_back() {
     let largest = |pages: Vec<u32>| { let s = s.read(); pages.into_iter().map(|i| s.env.cells.info[s.home[i as usize].unwrap().pack as usize].as_ref().unwrap().spec.pages as usize).max().unwrap() };
     let file = |n: u32| { let Kind::File { pages, .. } = &s.read().nodes[n as usize].kind else { panic!() }; pages.clone() };
     let needed = || { let s = s.read(); s.pages_of(&s.groups[0].touched) };
-    // первый взгляд — уже на другой день, а окупится переезд, при месте вчетверо дешевле обычного, суток через двенадцать:
-    // запас на машину побыстрее
-    tick(&s, now + 2 * day, Taste { price: 1, ..taste }).unwrap();
-    assert!(largest((0..s.read().src.len() as u32).collect()) <= taste.pack, "рано");
+    // первый взгляд — уже на другой день, а окупится переезд, при месте вчетверо дешевле обычного, суток через десять: запас
+    // на машину побыстрее
+    tick(&s, now + day, Taste { price: 1, ..taste }).unwrap();
+    // быстрый дом программы — в упаковках до двух обычных
+    assert!(largest((0..s.read().src.len() as u32).collect()) <= 2 * taste.pack, "рано");
+    let (since, until) = { let p = file(node("unread"))[0] as usize; let s = s.read(); s.quiet[&s.home[p].unwrap().pack] };
+    assert!(until > since + 1, "ещё и не смотрели");
     // один сборник прочли недавно: переезжают только другие
     learn(&s, read, (0..file(read).len() as u32).map(|b| (read, b)).collect(), false, now + 3999 * day, taste).unwrap();
     assert!(tick(&s, now + 4000 * day, taste).unwrap() > 0);
