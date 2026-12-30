@@ -64,3 +64,26 @@ rustc 1.100.1 (20ddd0171 2026-11-25)
 ПОЙМАНА  возвращает огрызки между освобождёнными только со второго раза — opens_when_full; 207 с
 ПОЙМАНА  оставляет ничью копию навсегда — nobodys_copy; 123 с
 порч 15, пойманы все
+часть 1
+сценарии: коммит ad682d7e40f109aa437f86df062679eb5bcf741c, среда ec85f6d0f8a8b6a4c84e835bfa38af84c0f1f74a
+rustc 1.100.1 (20ddd0171 2026-11-25)
+    Finished `release` profile [optimized] target(s) in 47.30s
+ПРОХОДИТ без порчи — ни одна проверка не упала; 152 с
+ПОЙМАНА  выбивает опору, когда убирает копии — base_stays; 163 с
+ПОЙМАНА  возвращает диску лишнее — cut_anywhere, deep_and_back, drop_by_drop, folder_from_the_deep, full_disk, home_stays, neighbours, opens_when_full, warm_cold_warm, whatever_is_asked; 107 с
+ПОЙМАНА  архиватор теряет байты — base_stays, deep_and_back, full_disk, neighbour_gives_back, neighbours, warm_cold_warm; 140 с
+ПОЙМАНА  отдаёт недоделанное — early_is_final; 42 с
+ПОЙМАНА  дневной порядок сметает со стола то, что читают — lesson_aside; 169 с
+ПОЙМАНА  уводит в глубину нужное запуску — start_stays_home; 169 с
+ПОЙМАНА  оставляет глубину, даже если места не прибавилось — deep_and_back; 171 с
+ПОЙМАНА  не переселяет нужное в быстрый дом — deep_and_back, full_disk, neighbours, warm_cold_warm; 136 с
+ПОЙМАНА  сравнивает цены разного числа страниц — neighbours; 147 с
+ПРОХОДИТ без порчи — ни одна проверка не упала; 158 с
+ПОЙМАНА  общее достаётся не тому, кем пользуются — neighbours; 159 с
+ПОЙМАНА  днём забывает о быстром доме — warm_cold_warm; 160 с
+ПОЙМАНА  ночью занимает последнее место — full_disk; 161 с
+ПОЙМАНА  в глубине разлучает соседей по папке — folder_from_the_deep; 145 с
+ПОЙМАНА  отрезает хвост журнала, не отложив — cut_anywhere, opens_when_full; 174 с
+ПОЙМАНА  возвращает огрызки между освобождёнными только со второго раза — opens_when_full; 161 с
+ПОЙМАНА  оставляет ничью копию навсегда — nobodys_copy; 86 с
+порч 16, пойманы все
