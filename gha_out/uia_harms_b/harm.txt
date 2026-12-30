@@ -1,18 +1,18 @@
-ПРОХОДИТ без порчи — ни одна проверка не упала; 146 с
-ПОЙМАНА  освобождает занятое — whatever_is_asked; 157 с
-ПОЙМАНА  пишет поверх живого — base_stays, crowded_desk, cut_anywhere, deep_and_back, drop_by_drop, full_disk, home_stays, neighbour_gives_back, neighbours, nobodys_copy, one_bit_is_noticed, one_stall_decides_nothing, opens_when_full, readers_finish, shuffled_move, snapshots_read, start_stays_home, warm_cold_warm, whatever_is_asked; 52 с
-ПОЙМАНА  не сверяет контрольную сумму — one_bit_is_noticed; 140 с
+ПРОХОДИТ без порчи — ни одна проверка не упала; 132 с
+ПОЙМАНА  освобождает занятое — whatever_is_asked; 145 с
+ПОЙМАНА  пишет поверх живого — base_stays, crowded_desk, cut_anywhere, deep_and_back, drop_by_drop, folder_from_the_deep, full_disk, home_stays, neighbour_gives_back, neighbours, nobodys_copy, one_bit_is_noticed, one_stall_decides_nothing, opens_when_full, readers_finish, shuffled_move, snapshots_read, warm_cold_warm, whatever_is_asked; 61 с
+ПОЙМАНА  не сверяет контрольную сумму — one_bit_is_noticed; 132 с
 ПОЙМАНА  обратный ход разностей врёт — early_is_final, forms_come_back; 55 с
-ВЫЖИЛА   поднимает чужой слепок — store: проверка висит
-ВЫЖИЛА   пробует глубину снова и снова — ни одна проверка не упала; 147 с
-ПОЙМАНА  не собирает нужное вместе — neighbours; 66 с
-ПОЙМАНА  оставляет нужное программе в глубине — deep_and_back; 133 с
-ПОЙМАНА  верит цене горстки страниц — neighbours; 164 с
-ПРОХОДИТ без порчи — ни одна проверка не упала; 116 с
+ПОЙМАНА  поднимает чужой слепок — crowded_desk; в store что-то висит; 267 с
+ПОЙМАНА  пробует глубину снова и снова — deep_and_back; 139 с
+ПОЙМАНА  не собирает нужное вместе — neighbours; 69 с
+ПОЙМАНА  оставляет нужное программе в глубине — deep_and_back; 113 с
+ПОЙМАНА  верит цене горстки страниц — neighbours; 157 с
+ПРОХОДИТ без порчи — ни одна проверка не упала; 109 с
 ПОЙМАНА  оставляет и быстрый дом, и копии — deep_and_back, drop_by_drop, full_disk, neighbours, warm_cold_warm; 104 с
-ПОЙМАНА  судит о диске по одному чтению — one_stall_decides_nothing; 163 с
-ПОЙМАНА  забывает, сколько страниц упаковка уже потеряла — drop_by_drop; 149 с
-ПОЙМАНА  не открывается, когда хвост журнала отложить некуда — opens_when_full; 158 с
-ПОЙМАНА  одна неудача держит место соседей — neighbour_gives_back; 160 с
-ПОЙМАНА  сносит дом, пока читают копию — home_stays; 87 с
-порч 15, не поймано 2
+ПОЙМАНА  судит о диске по одному чтению — one_stall_decides_nothing; 165 с
+ПОЙМАНА  забывает, сколько страниц упаковка уже потеряла — drop_by_drop; 145 с
+ПОЙМАНА  сверяет переезд, не глядя, что влезает на стол — shuffled_move; 159 с
+ПОЙМАНА  возвращает огрызки между освобождёнными только со второго раза — opens_when_full; 146 с
+ПОЙМАНА  оставляет ничью копию навсегда — nobodys_copy; 94 с
+порч 15, пойманы все
