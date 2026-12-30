@@ -9,7 +9,8 @@ HERE, FIG = Path(__file__).resolve().parent, "fig_place_launch.svg"
 def kept(out):
     """Сохранность: задания, где все байты на месте, и где нет."""
     bad = {k: x for k, x in out["все байты на месте"].items() if x != "да"}; done, all_ = out["заданий"]
-    return f"Содержимое среды сверено с исходным до байта в {done} заданиях из {all_}: после укладки, после каждого круга, в конце жизни, после чтений. " + ("**Не сошлось: " + "; ".join(f"{k} — {x}" for k, x in bad.items()) + ".**" if bad else "**Расхождений нет ни одного.**") + (" Служебный процесс жаловался: " + "; ".join(f"{k} — «{' / '.join(x.split(chr(10)))[-300:]}»" for k, x in out["жалобы среды"].items()) + "." if out["жалобы среды"] else " Служебный процесс ни на что не пожаловался.")
+    cut = [k for k, x in bad.items() if x == "не снято"]; bad = {k: x for k, x in bad.items() if k not in cut}; done -= len(cut)
+    return f"Содержимое среды сверено с исходным до байта в {done} заданиях из {all_}: после укладки, после каждого круга, в конце жизни, после чтений. " + ("Не дошли до последней сверки: " + "; ".join(T.NAMES.get(k, k) for k in cut) + " — сделанные сверки сошлись. " if cut else "") + ("**Не сошлось: " + "; ".join(f"{k} — {x}" for k, x in bad.items()) + ".**" if bad else "**Расхождений нет ни одного.**") + (" Служебный процесс жаловался: " + "; ".join(f"{k} — «{' / '.join(x.split(chr(10)))[-300:]}»" for k, x in out["жалобы среды"].items()) + "." if out["жалобы среды"] else " Служебный процесс ни на что не пожаловался.")
 def hopes(out):
     """Таблица ожиданий и счёт."""
     with tempfile.TemporaryDirectory() as d:

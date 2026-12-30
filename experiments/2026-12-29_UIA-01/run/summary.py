@@ -25,12 +25,15 @@ def checked(out):
     assert out["решение"] == "не решено" and (a["ответ"], b["ответ"]) == ("на границе", "да") and a["лучший годный"] == b["лучший годный"] == BEST
     assert {k for k, (e, size) in a["готовые"].items() if size <= a["место"]} == {*CLOSE, "DwarFS, LZMA, 512 КиБ"} and all(a["готовые"][k][0] == V.EDGE for k in CLOSE) and a["готовые"]["DwarFS, LZMA, 512 КиБ"][0] == V.LATE
     late = {k: go[f"знакомая, {k}{REC}"]["дольше диска, первый, с"] for k in CLOSE}; assert all(v[1] <= V.SLOW < min(v[0], v[2]) for v in late.values())          # проходят только на раннере b, самом быстром
-    assert not out["среда подвела"] and not out["отказ среды"] and not out["жалобы среды"] and not out["не снято"] and set(out["все байты на месте"].values()) == {"да"}
+    assert not out["среда подвела"] and not out["отказ среды"] and not out["жалобы среды"] and set(out["не снято"]) <= {"sources"} and {v for k, v in out["все байты на месте"].items() if k not in out["не снято"]} == {"да"}
     assert out["жизнь"]["ответ"] == "нет" and out["жизнь"]["ответ, из чего"]["с задержкой"] == ["в первый раз"] and set(out["наборы"]["догадки"].values()) == {"оставляю"}
     assert sets["weights8"][UIA] > sets["weights8"][HOME] and sets["text"][UIA] > sets["text"][HOME] and all(sets[s][UIA] < sets[s][HOME] for s in ("programs", "releases", "system", "weights"))
     kind = {s: v["вид"] for s, v in out["наборы"]["догадки, доли"].items() if s != "programs"}; assert [s for s, v in kind.items() if v >= V.WORTH] == ["system"] and sets["weights"]["DwarFS, сам делит по видам"] > sets["weights"][HOME]
     deep, usual, after, rest = living(out); assert max(usual) < min(at[BEST]) and max(after) < min(usual) and max(out[MORE]["после глубины знакомые запуски дольше диска, с"]) < V.SLOW and not any(out[SLOWER][f"{s}, {UIA}"] != [0, 0, 0] for s in V.STATES)
     assert all(go[f"знакомая, {k}"]["по правилу"] == V.FAST for k in (BARE, SQUASH)); assert max(at["УИА, новая"]) / 1e6 > 375; return a, b
+def cut(out):
+    """Что сказать в итоге, если набор «исходники» не уместился в предел раннера."""
+    return " Одно задание из одиннадцати не успело: исходники Linux, 86 618 файлов, не уместились в 335 минут раннера. Повторять не стал — остановка по слову автора; что успело сняться, — в §5." if out["не снято"] else ""
 def less(a, b, d=0): return T.num(100 * (1 - a / b), d)
 def head(out):
     a, b = checked(out); best = min(out["место, байт"][BEST])
@@ -50,19 +53,20 @@ def equal(out):
     """† Упаковка против такого же куска: среда и лучший из готовых видов с куском 1 МиБ, набор за набором. У программ среди соперников и вид из разведки."""
     sets = out["наборы"]["место, байт"]; rows = {}
     for s, v in sets.items():
+        if s in out["не снято"]: continue
         peers = {**{k: v[k] for k in (SQUASH, *CLOSE) if v.get(k)}, **({SCOUT: out[MORE][SCOUT]} if s == "programs" else {})}
         if peers: k = min(peers, key=peers.get); rows[s] = (1 - v[UIA] / peers[k], k)
     return rows
 def text(out):
     a, b = checked(out); at, go, sets = out["место, байт"], out["запуск"], out["наборы"]; n = T.num; ms = lambda v: T.span(v, 1000); over = lambda k: ms(go[f"знакомая, {k}"]["дольше диска, первый, с"]); first = lambda s, k: ms(go[f"{s}, {k}"]["первый, с"]); job = lambda k, what="новое дело": ms([x[1] for x in out["дела"][f"{what}, {k}"]]); held = lambda k: T.span([x[0] for x in out["память, КБ"][k]], KB); cpu = lambda k: T.span(out[MORE]["сборка, секунд процессора"][k])
-    place = sets["место, байт"]; ways = place["programs"]; gain = {T.NAMES[s]: v for s, (v, _) in equal(out).items()}; better = sorted(v for v in gain.values() if v > 0); lost = {s: -v for s, v in gain.items() if v <= 0}; flow = sets["подряд, МБ/с"]["programs"]; mid = lambda k: sorted(flow[k])[1]; page = lambda k: n(sets["вразброс, мс: середина и девять из десяти"]["programs"][k][0][0], 1); bad = sets["всеядность"][1]; read = sets["место после чтений, байт"]["system"][UIA]
+    place = {s: v for s, v in sets["место, байт"].items() if s not in out["не снято"]}; ways = place["programs"]; gain = {T.NAMES[s]: v for s, (v, _) in equal(out).items()}; better = sorted(v for v in gain.values() if v > 0); lost = {s: -v for s, v in gain.items() if v <= 0}; flow = sets["подряд, МБ/с"]["programs"]; mid = lambda k: sorted(flow[k])[1]; page = lambda k: n(sets["вразброс, мс: середина и девять из десяти"]["programs"][k][0][0], 1); bad = sets["всеядность"][1]; read = sets["место после чтений, байт"]["system"][UIA]
     day, usual, after, _ = living(out); calm = out[MORE]["после глубины знакомые запуски дольше диска, с"]; best, bare, squash = (min(at[k]) for k in (BEST, BARE, SQUASH)); route = out["место среды по суткам, байт"]; top = lambda k: max(route[k]); small = [a["готовые"][k][1] for k in (*CLOSE, "DwarFS, LZMA, 512 КиБ")]; folder = lambda *k: T.span([x for key in k for x in go[key]["папка появилась за, с"]], 1000); dwarf = lambda s: min(v for k, v in place[s].items() if k.startswith("DwarFS") and v); deepest = [s for s in place if place[s][DEEP] < dwarf(s)]; worse = [T.NAMES[s] for s in place if s not in deepest]
     assert set(worse) == {T.NAMES["weights8"], T.NAMES["text"]} and top("новая") > best
     def guess(key):
         """Доли места по наборам, от большей к меньшей; где меньше двадцатой доли процента — «ничего»."""
         v = {s: x[key] for s, x in sets["догадки, доли"].items()}; some = sorted((s for s in v if v[s] >= 0.0005), key=lambda s: -v[s]); none = len(v) - len(some)
         return ", ".join(f"{n(100 * v[s], 1)} % ({T.NAMES[s]})" for s in some) + ("; на остальных наборах — ничего" if none else "")
-    return f"""**Своя среда и не обошла DwarFS, и не проиграла ему: правило, записанное до замера, ответило «не решено».** Правило берёт наибольшее место среды после первой ночи. Вышло оно, когда новое дело сделали все восемнадцать: {T.mb(a['место'])} МБ против {T.mb(best)} у лучшей из годных настроек DwarFS, меньше на {less(a['место'], best, 1)} %. В спокойный день, когда нового не просят, среда меньше: в девяноста сутках, прожитых ускоренно, — {T.span(usual, 1e-6)} МБ (на {less(median(usual), best)} % меньше того же DwarFS), а с {day}-х суток, когда нетронутое ушло в глубину, — {T.span(after, 1e-6)} (на {less(median(after), best)} %). Платит за глубину новое дело: оно ждёт {T.span([x[1] for x in out['дела']['новое дело, из глубины, ' + UIA]], 1, 1)} с — судя по устройству, и у программ, которые открывают каждый день. Жизнь снята на одном раннере, расписание я выдумал, нового дела в нём нет. Все байты целы, отказов не было.
+    return f"""**Своя среда и не обошла DwarFS, и не проиграла ему: правило, записанное до замера, ответило «не решено».** Правило берёт наибольшее место среды после первой ночи. Вышло оно, когда новое дело сделали все восемнадцать: {T.mb(a['место'])} МБ против {T.mb(best)} у лучшей из годных настроек DwarFS, меньше на {less(a['место'], best, 1)} %. В спокойный день, когда нового не просят, среда меньше: в девяноста сутках, прожитых ускоренно, — {T.span(usual, 1e-6)} МБ (на {less(median(usual), best)} % меньше того же DwarFS), а с {day}-х суток, когда нетронутое ушло в глубину, — {T.span(after, 1e-6)} (на {less(median(after), best)} %). Платит за глубину новое дело: оно ждёт {T.span([x[1] for x in out['дела']['новое дело, из глубины, ' + UIA]], 1, 1)} с — судя по устройству, и у программ, которые открывают каждый день. Жизнь снята на одном раннере, расписание я выдумал, нового дела в нём нет. Все байты целы, отказов не было.{cut(out)}
 
 {short(out)}
 
