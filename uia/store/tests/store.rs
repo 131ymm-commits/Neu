@@ -400,9 +400,9 @@ fn full_disk() {
     fs::remove_dir_all(dir).unwrap();
 }
 
-/// Журналу некуда расти, хвост у него оборван, а в хранилище лежит ничья упаковка: ни отложить хвост, ни записать, что
-/// упаковка свободна, не выйдет. Хранилище всё равно открывается и отдаёт всё. Появилось место — первое же открытие
-/// подметает и возвращает его сразу, второго не нужно.
+/// Журналу некуда расти, хвост у него оборван, а в хранилище лежат ничьи упаковки: ни отложить хвост, ни записать, что они
+/// свободны, не выйдет. Хранилище всё равно открывается и отдаёт всё. Появилось место — первое же открытие подметает и
+/// возвращает всё сразу, второго не нужно. Упаковки мелкие: блок диска, который они делят, порознь не вернула бы ни одна.
 #[test]
 fn opens_when_full() {
     let dir = fresh("tight");
@@ -413,7 +413,8 @@ fn opens_when_full() {
         let s = Shared::open(&store).unwrap();
         s.add(&src).unwrap();
         let pages: Vec<u32> = (0..s.read().src.len() as u32).collect();
-        for _ in 0..2 { s.lay(&[pages.clone()], |_| HOME, |s, _, _| Some(Choice { form: AS_IS, codec: LZMA_TEXT, bytes: LZMA_TEXT.pack(&read_all(&s.env.cells.desk, &s.find(&pages)?)?, &[], Effort::Full), base: vec![] })).unwrap(); }
+        let jobs: Vec<Vec<u32>> = pages.chunks(2).map(<[u32]>::to_vec).collect();
+        for _ in 0..2 { s.lay(&jobs, |_| HOME, |s, j, _| Some(Choice { form: AS_IS, codec: LZMA_TEXT, bytes: LZMA_TEXT.pack(&read_all(&s.env.cells.desk, &s.find(&jobs[j])?)?, &[], Effort::Full), base: vec![] })).unwrap(); }
     }
     let log = fs::read(store.join("log")).unwrap();
     fs::write(store.join("log"), [&log[..], &[7; 9]].concat()).unwrap();
@@ -547,6 +548,34 @@ fn home_stays() {
     assert_eq!(all(&s), Some(truth.clone()));
     drop(s);
     assert_eq!(all(&Shared::open(&dir).unwrap()), Some(truth), "после открытия заново");
+    for p in [src, dir] { fs::remove_dir_all(p).unwrap() }
+}
+
+/// Страницы каждой мелкой упаковки расходятся по всем крупным, а на стол влезает половина крупных. Сверка при переезде
+/// распаковывает немногим больше, чем есть: каждую крупную один раз, а не заново ради каждой мелкой.
+#[test]
+fn shuffled_move() {
+    let (src, dir) = (fresh("mixed-src"), fresh("mixed"));
+    let (small, big) = (16, 12);          // страниц в мелкой, крупных упаковок
+    let count = 96 * small;
+    let mut d = Dice(41);
+    let text: Vec<u8> = (0..count * PAGE).map(|_| d.roll(256) as u8).collect();
+    fs::write(src.join("one"), &text).unwrap();
+    let s = Shared::open(&dir).unwrap();
+    s.add(&src).unwrap();
+    let pages: Vec<u32> = (0..count as u32).collect();
+    // что укладывается, известно и так: со стола берёт только сверка
+    let lay = |jobs: &[Vec<u32>]| s.lay(jobs, |_| HOME, |_, j, _| Some(Choice { form: AS_IS, codec: Codec::Raw, bytes: jobs[j].iter().flat_map(|&i| &text[i as usize * PAGE..][..PAGE]).copied().collect(), base: vec![] })).unwrap().1;
+    assert_eq!(lay(&pages.chunks(small).map(<[u32]>::to_vec).collect::<Vec<_>>()), count);
+    let desk = s.desk();
+    desk.clear();
+    desk.room.store(count / 2 * PAGE, Ordering::Relaxed);
+    let before = desk.lifted.load(Ordering::Relaxed);
+    assert_eq!(lay(&(0..big).map(|k| pages.iter().copied().skip(k).step_by(big).collect()).collect::<Vec<_>>()), count);
+    // крупные — раз, мелкие — раз на каждую из четырёх волн; запас вдвое
+    let lifted = desk.lifted.load(Ordering::Relaxed) - before;
+    assert!(lifted <= 10 * count, "распаковано страниц {lifted}, а их {count}");
+    assert!(all(&s) == Some(HashMap::from([(PathBuf::from("one"), text)])), "файл читается не таким, каким его положили");
     for p in [src, dir] { fs::remove_dir_all(p).unwrap() }
 }
 
@@ -788,9 +817,9 @@ fn deep_and_back() {
     let half = s.place().unwrap();
     assert!(half < cold - cold / 16, "глубина не окупилась: {half} против {cold}");
     assert_eq!(all(&s).unwrap(), was);
-    let lifts = s.desk().lifts.load(Ordering::Relaxed);
+    let lifted = s.desk().lifted.load(Ordering::Relaxed);
     assert_eq!(tick(&s, now + 4000 * day, taste).unwrap(), 0, "второй обход опять что-то делает");
-    assert_eq!(s.desk().lifts.load(Ordering::Relaxed), lifts, "второй обход опять пробует глубину");
+    assert_eq!(s.desk().lifted.load(Ordering::Relaxed), lifted, "второй обход опять пробует глубину");
     // прошло ещё столько же: переехал и он
     assert!(tick(&s, now + 8000 * day, taste).unwrap() > 0);
     assert!(largest(file(read)) > 8 * taste.pack && largest(needed()) <= taste.pack && s.place().unwrap() < half);

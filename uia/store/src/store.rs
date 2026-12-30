@@ -152,8 +152,9 @@ impl Drop for Giver<'_> { fn drop(&mut self) { while self.give(None) {} } }
 /// Сколько памяти стол занимает самое большее, байт. Полный он только во время запуска.
 const ROOM: usize = 256 << 20;
 
-/// Поднятые упаковки: лежат наготове, пока хватает `room`; первой уходит самая давняя.
-pub struct Desk { ready: Mutex<(HashMap<u32, (Arc<Lifted>, usize, u64)>, u64)>, pub room: AtomicUsize, pub lifts: AtomicUsize }
+/// Поднятые упаковки: лежат наготове, пока хватает `room`; первой уходит самая давняя. `lifted` — сколько страниц распаковано
+/// за всё время.
+pub struct Desk { ready: Mutex<(HashMap<u32, (Arc<Lifted>, usize, u64)>, u64)>, pub room: AtomicUsize, pub lifted: AtomicUsize }
 
 impl Desk {
     fn slot(&self, p: &Pack) -> Arc<Lifted> {
@@ -173,7 +174,7 @@ impl Desk {
     /// Поднять в этом потоке, если никто ещё не взялся.
     fn work(&self, p: &Pack, l: &Lifted) {
         if l.taken.swap(true, Ordering::SeqCst) { return }
-        self.lifts.fetch_add(1, Ordering::Relaxed);
+        self.lifted.fetch_add(p.spec.pages as usize, Ordering::Relaxed);
         let mut giver = Giver(l.parts.iter());
         p.unfold(self, |x| { giver.give(Some(x)); });
     }
@@ -556,10 +557,23 @@ impl Store {
     }
 
     /// Какие из просьб «читать страницу из места» исполнимы: там лежит то же, что читается сейчас.
+    ///
+    /// Страницы одной прежней упаковки расходятся по многим новым, и наоборот. Поэтому новые берутся волнами, по полстола, а
+    /// внутри волны — по нынешним местам: новая упаковка поднимается один раз, прежняя — не больше раза за волну. Иначе на
+    /// большом наборе каждая прежняя заново поднимала бы все новые, что не уместились на столе.
     fn allowed(&self, mut asks: Vec<(u32, Loc)>) -> Vec<(u32, Loc)> {
-        // по нынешним местам, чтобы каждая прежняя упаковка поднималась один раз
-        asks.sort_by_key(|a| (self.at(a.0), a.1));
-        let parts: Vec<_> = asks.chunk_by(|a, b| { let (p, q) = (self.at(a.0), self.at(b.0)); (p.0, p.1) == (q.0, q.1) }).collect();
+        let mut new: Vec<u32> = asks.iter().map(|a| a.1.pack).collect();
+        new.sort();
+        new.dedup();
+        let (half, mut load) = (self.env.cells.desk.room.load(Ordering::Relaxed) / 2 + 1, 0);
+        let wave: HashMap<u32, usize> = new.into_iter().map(|p| {
+            let n = load / half;
+            load += self.env.cells.info.get(p as usize).and_then(|x| x.as_ref()).map_or(0, |x| x.weight());
+            (p, n)
+        }).collect();
+        let part = |a: &(u32, Loc)| { let (kind, whose, _) = self.at(a.0); (wave[&a.1.pack], kind, whose) };
+        asks.sort_by_cached_key(|a| (part(a), self.at(a.0).2, a.1));
+        let parts: Vec<_> = asks.chunk_by(|a, b| part(a) == part(b)).collect();
         let mut yes = together(parts.len(), |k| parts[k].iter().copied().filter(|&(i, l)| self.env.same(i as usize, l)).collect::<Vec<_>>()).concat();
         yes.sort_by_key(|a| a.1);
         yes
@@ -598,7 +612,7 @@ impl Shared {
         if unsafe { libc::flock(log.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 { return Err(fault("хранилище уже открыто")) }
         let mut text = Vec::new();
         log.read_to_end(&mut text)?;
-        let desk = Arc::new(Desk { ready: Default::default(), room: AtomicUsize::new(ROOM), lifts: AtomicUsize::new(0) });
+        let desk = Arc::new(Desk { ready: Default::default(), room: AtomicUsize::new(ROOM), lifted: AtomicUsize::new(0) });
         let root = Node { parent: 0, name: "".into(), mode: 0o40755, mtime: 0, kind: Kind::Dir };
         let env = Env { cells: Packs { info: vec![], desk, paths: vec![PathBuf::new()] }, table: vec![] };
         let mut s = Store { env, nodes: vec![root], src: vec![], home: vec![], copies: HashMap::new(), groups: vec![], quiet: HashMap::new(), going: vec![], end: 0, file: file.clone() };
