@@ -1,0 +1,55 @@
+ПРОХОДИТ без порчи — ни одна проверка не упала; 139 с
+ПОЙМАНА  переводит страницу без сверки — beginning_does_not_wait, whatever_is_asked; 149 с
+ПОЙМАНА  освобождает занятое — whatever_is_asked; 154 с
+ПОЙМАНА  выбивает опору, когда убирает копии — base_stays; 156 с
+ПОЙМАНА  выбивает опору, когда подметает — base_stays; 146 с
+ПОЙМАНА  пишет поверх живого — base_stays, crowded_desk, cut_anywhere, deep_and_back, drop_by_drop, full_disk, home_stays, neighbour_gives_back, neighbours, nobodys_copy, one_bit_is_noticed, one_stall_decides_nothing, opens_when_full, readers_finish, snapshots_read, start_stays_home, warm_cold_warm, whatever_is_asked; 88 с
+ПОЙМАНА  возвращает диску лишнее — cut_anywhere, deep_and_back, drop_by_drop, full_disk, home_stays, neighbours, opens_when_full, snapshots_read, warm_cold_warm, whatever_is_asked; 80 с
+ПОЙМАНА  подметает место, которое ещё читают — readers_finish; 176 с
+ПОЙМАНА  не сверяет контрольную сумму — one_bit_is_noticed; 155 с
+ПОЙМАНА  архиватор теряет байты — base_stays, deep_and_back, full_disk, neighbour_gives_back, neighbours, warm_cold_warm; 151 с
+ПРОХОДИТ без порчи — ни одна проверка не упала; 148 с
+ПОЙМАНА  обратный ход вызовов врёт — early_is_final, forms_come_back; 24 с
+ПОЙМАНА  обратный ход разностей врёт — early_is_final, forms_come_back; 28 с
+ПОЙМАНА  отдаёт недоделанное — early_is_final; 26 с
+ПОЙМАНА  ждёт всю упаковку — beginning_does_not_wait; 173 с
+ПОЙМАНА  поднимает чужой слепок — crowded_desk; 173 с
+ПОЙМАНА  чтение не сбрасывает срок глубины — deep_and_back; 153 с
+ПОЙМАНА  уводит в глубину нужное запуску — start_stays_home; 153 с
+ПОЙМАНА  пробует глубину снова и снова — deep_and_back; 154 с
+ПОЙМАНА  не считает, окупится ли глубина — deep_and_back; 136 с
+ПРОХОДИТ без порчи — ни одна проверка не упала; 135 с
+ПОЙМАНА  оставляет глубину, даже если места не прибавилось — deep_and_back; 155 с
+ПОЙМАНА  не собирает нужное вместе — neighbours; 127 с
+ПОЙМАНА  каждую ночь возвращает прочее из глубины — deep_and_back, neighbours; 164 с
+ПОЙМАНА  не переселяет нужное в быстрый дом — deep_and_back, full_disk, neighbours, warm_cold_warm; 96 с
+ПОЙМАНА  оставляет нужное программе в глубине — deep_and_back; 154 с
+ПОЙМАНА  терпит в глубине малое из большого — deep_and_back; 146 с
+ПОЙМАНА  сравнивает цены разного числа страниц — neighbours; 127 с
+ПОЙМАНА  верит цене горстки страниц — neighbours; 185 с
+ПОЙМАНА  меняет верную цену на цену горстки — neighbours; 183 с
+ПРОХОДИТ без порчи — ни одна проверка не упала; 120 с
+ПОЙМАНА  общее достаётся не тому, кем пользуются — neighbours; 152 с
+ПОЙМАНА  оставляет и быстрый дом, и копии — deep_and_back, drop_by_drop, full_disk, neighbours, warm_cold_warm; 127 с
+ПОЙМАНА  соседи отнимают общее друг у друга — neighbours; 166 с
+ПОЙМАНА  днём забывает о быстром доме — warm_cold_warm; 161 с
+ПОЙМАНА  судит о диске по одному чтению — one_stall_decides_nothing; 155 с
+ПОЙМАНА  оставляет недописанное на полном диске — cut_anywhere, deep_and_back, full_disk; 153 с
+ПОЙМАНА  ночью занимает последнее место — full_disk; 156 с
+ПОЙМАНА  забывает, сколько страниц упаковка уже потеряла — drop_by_drop; 157 с
+ПОЙМАНА  заводит пустое хранилище там, где его нет — no_store_here; 143 с
+ПРОХОДИТ без порчи — ни одна проверка не упала; 140 с
+ПОЙМАНА  не открывается, когда хвост журнала отложить некуда — opens_when_full; 163 с
+ПОЙМАНА  не открывается, когда подмести не вышло — opens_when_full; 163 с
+ВЫЖИЛА   возвращает освобождённое только со второго раза — ни одна проверка не упала; 157 с
+ВЫЖИЛА   одна неудача держит место соседей — не собралось: ation about this error, try `rustc --explain E0282`.
+error: could not compile `uia` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `uia` (lib) due to 1 previous error
+error: could not compile `uia` (lib test) due to 1 previous error
+
+ПОЙМАНА  думает, что места всегда довольно — asks_the_disk; 157 с
+ПОЙМАНА  оставляет ничью копию навсегда — nobodys_copy; 157 с
+ПОЙМАНА  сносит дом, пока читают копию — home_stays; 156 с
+ПОЙМАНА  переезд дома отнимает копию — home_stays, neighbours; 71 с
+порч 44, не поймано 2
