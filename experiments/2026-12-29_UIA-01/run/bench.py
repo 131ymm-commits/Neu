@@ -28,7 +28,7 @@ TRIED = {"a": {h.DWARFS: [], FEW: [], "-S24 -B128": ["-S24", "-B128"], "-S26 -B6
     "j": {h.DWARFS: [], "1 МиБ, LZMA, в два шага": cut(12, 20, *LZMA), "512 КиБ, zstd": cut(12, 19)},
     # поиск повторов от одного КиБ вернул у LZMA по 11–12 МБ («h»); у brotli граница дальше — вдруг пройдёт и с ним
     "k": {h.DWARFS: [], "1 МиБ, brotli, повторы от 1 КиБ": cut(10, 20, "-C", "brotli:quality=11:lgwin=20"), "2 МиБ, brotli, повторы от 1 КиБ": cut(10, 21, "-C", "brotli:quality=11:lgwin=21")}}
-SAME = {"DwarFS, LZMA, 1 МиБ", "DwarFS, brotli, 1 МиБ", "DwarFS, brotli, 512 КиБ", "DwarFS, brotli, 256 КиБ"}          # от другого взятого вида с тем же сжатием отличаются тем, что открывают быстрее, а места занимают больше; там, где меряется место, их нет
+SAME = {"DwarFS, brotli, 1 МиБ", "DwarFS, brotli, 512 КиБ", "DwarFS, brotli, 256 КиБ"}          # на программах они больше, чем brotli с мелкими повторами, и нужны только ради скорости запуска; там, где меряется место, их нет
 PLAINER = {"без догадок": (256, 180, "file", "blind"), "только вид": (256, 180, "file"), "только соседи": (256, 180, "base", "blind")}          # та же среда без того, что она решает сама: сколько места дают сами догадки
 DISK, SHELF = h.W / "uia.img", h.W / "shelf"; WORK, CLEAN, KEPT, COLD = SHELF / "work", SHELF / "clean", SHELF / "kept", SHELF / "cold"
 def known(kinds, name):
@@ -41,9 +41,8 @@ known(MORE, "more"); h.LEVEL[SPLIT] = ["--categorize"]; h.FOLDER.update({UIA: "u
 BASES = {}
 class Refused(Exception):
     """Отказала сама среда: упала, молчит, не поднялась, не сняла папку, не довела работу до конца. Это ответ «нет», а не поломка стенда."""
-def uia(*a):
-    try: return sh(EXE, *a)
-    except subprocess.CalledProcessError as e: raise Refused(f"{a[0]}: код {e.returncode}") from e
+PATIENCE = 7200          # секунд на одну работу среды. Дольше всех в пробах шла глубина: на 212 МБ Silesia — полторы минуты
+def uia(*a): return dear(*a)[0]
 def base(src, out, kind):
     """Первый шаг образа в два шага: повторы ищутся по всему набору при больших кусках — так быстро, — а потом готовое режется на мелкие: так советует описание DwarFS, «Virtual Block Size». Одна основа — на все виды с тем же окном поиска."""
     name = "основа " + CUT[kind]; at = out.with_name(name.replace(" ", ""))
@@ -71,20 +70,24 @@ def opened(image, kind, old=h.opened):
 h.opened = opened          # сверка содержимого (h.flaws) открывает образ через неё
 @contextmanager
 def reading(kind):
-    """Не читается папка среды — это её отказ."""
+    """Из папки среды не читается, не запускается, контейнер от неё не дождался ответа — это её отказ: та же программа перед этим запустилась копией из памяти."""
     try: yield
-    except OSError as e:
-        if kind in (UIA, DEEP): raise Refused(f"из папки не читается: {e}") from e
+    except (OSError, AssertionError) as e:
+        if kind in (UIA, DEEP): raise Refused(f"из папки не вышло: {type(e).__name__}: {str(e)[:300]}; служба: {'жива' if live and live.p.poll() is None else 'мертва'}{'' if live is None else ', ' + live.log.read_text()[-300:]}") from e
         raise
 def dear(*a):
-    """То же, но с ценой: вывод, секунд, секунд процессора, пик памяти в КБ."""
-    began = time.time(); p = subprocess.Popen([str(EXE), *map(str, a)], stdout=subprocess.PIPE, text=True); said = p.stdout.read(); _, code, r = os.wait4(p.pid, 0); p.returncode = code
-    if code: raise Refused(f"{a[0]}: код {code}")
-    assert "ночная работа ждёт" not in said, "стенд дал среде мало места: " + said          # это поломка стенда, а не ответ среды
+    """Одна работа среды и её цена: вывод, секунд, секунд процессора, пик памяти в КБ. Не кончила в срок — отказ; не хватило места на диске — поломка стенда, а не ответ среды."""
+    began = time.time(); log = h.W / "uia.err"
+    with log.open("w") as err: p = subprocess.Popen([str(EXE), *map(str, a)], stdout=subprocess.PIPE, stderr=err, text=True)
+    late = threading.Timer(PATIENCE, p.kill); late.start(); said = p.stdout.read(); _, code, r = os.wait4(p.pid, 0); late.cancel(); p.returncode = os.waitstatus_to_exitcode(code); why = log.read_text()[-500:]
+    assert "os error 28" not in why and "ночная работа ждёт" not in said, ("стенд дал среде мало места", a[0], why or said)
+    if code: raise Refused(f"{a[0]}: код {p.returncode}: {why or 'не кончила в срок'}")
     return said.strip(), round(time.time() - began, 1), round(r.ru_utime + r.ru_stime, 1), r.ru_maxrss
 def intact(store, src):
     """Сверка каждого файла хранилища с исходным, словами среды. Всё, что не «совпало файлов: N», правила читают как «нет», поэтому стенд здесь не падает."""
-    p = subprocess.run([str(EXE), "check", str(store), str(src)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); return p.stdout.strip()[-400:] or f"молчит, код {p.returncode}"
+    try: p = subprocess.run([str(EXE), "check", str(store), str(src)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=PATIENCE)
+    except subprocess.TimeoutExpired: return "сверка не кончилась в срок"
+    return p.stdout.strip()[-400:] or f"молчит, код {p.returncode}"
 def figures(text):
     """«место [0, 1, 2], подъём [3, 4, 5]» → два списка."""
     return [json.loads(x) for x in re.findall(r"\[[^\]]*\]", text)]
@@ -94,15 +97,17 @@ class Live:
     def __init__(self, store, name):
         self.at = h.VIEW / name / "R"; self.at.mkdir(parents=True, exist_ok=True); self.log = h.W / "uia.log"; out = h.W / "uia.out"; began = time.perf_counter()
         self.p = subprocess.Popen([str(EXE), "mount", str(store), str(self.at)], stdout=out.open("w"), stderr=self.log.open("a")); self.said = out.open(); self.half = ""
-        if self.line(120) != "готово": raise Refused("не поднялась")
+        if self.line(120) != "готово": raise Refused("не поднялась за две минуты: " + self.log.read_text()[-500:])
         self.took = round(time.perf_counter() - began, 4)
+    def alive(self):
+        if self.p.poll() is not None: raise Refused(f"упала, код {self.p.returncode}: {self.log.read_text()[-500:]}")
     def line(self, wait):
         """Следующая строка среды; None — молчит дольше wait секунд."""
         end = time.time() + wait
         while True:
             self.half += self.said.readline()
             if self.half.endswith("\n"): s, self.half = self.half.strip(), ""; return s
-            if self.p.poll() is not None: raise Refused(f"упала, код {self.p.returncode}: {self.log.read_text()[-500:]}")
+            self.alive()
             if time.time() > end: return None
             time.sleep(0.003)
     def learned(self):
@@ -119,10 +124,10 @@ class Live:
             n += 1
         return [n, False]
     def memory(self):
-        t = Path(f"/proc/{self.p.pid}/status").read_text(); return [int(re.search(rf"^{k}:\s+(\d+)", t, re.M)[1]) for k in ("VmRSS", "VmHWM")]
+        self.alive(); t = Path(f"/proc/{self.p.pid}/status").read_text(); return [int(re.search(rf"^{k}:\s+(\d+)", t, re.M)[1]) for k in ("VmRSS", "VmHWM")]
     def work(self):
         """Сколько секунд процессора служебный процесс истратил с начала."""
-        t = Path(f"/proc/{self.p.pid}/stat").read_text().rsplit(")", 1)[1].split(); return round((int(t[11]) + int(t[12])) / os.sysconf("SC_CLK_TCK"), 2)
+        self.alive(); t = Path(f"/proc/{self.p.pid}/stat").read_text().rsplit(")", 1)[1].split(); return round((int(t[11]) + int(t[12])) / os.sysconf("SC_CLK_TCK"), 2)
     def stop(self):
         self.p.send_signal(signal.SIGTERM)
         try: code = self.p.wait(180)
@@ -206,9 +211,11 @@ def launch_one(kind, path, how, feed=None, keep=False):
     """Первый запуск: всё забыто, системные файлы подняты запуском копии из памяти, файл программы холодный. Потом повторный.
     feed — запись прошлого запуска, её подаёт системе стенд; keep — записать, что подняло этот запуск, для следующего."""
     calm(); h.drop(); took = up(kind)
-    h.box.ask(do="launch", path=f"/run13/warm/R/{path}", words=how); a = h.read(kind, "R"); r = h.box.ask(do="launch", path=h.where(kind, "R", path), words=how, **({"feed": feed} if feed else {})); mb = round((h.read(kind, "R") - a) / 1e6, 2); extra = {}
+    h.box.ask(do="launch", path=f"/run13/warm/R/{path}", words=how); a = h.read(kind, "R")
+    with reading(kind): r = h.box.ask(do="launch", path=h.where(kind, "R", path), words=how, **({"feed": feed} if feed else {}))
+    mb = round((h.read(kind, "R") - a) / 1e6, 2); extra = {}
     if live: extra["память сразу, КБ"] = live.memory(); extra["процессор: до ответа и с уроком, с"] = [live.work()]; extra["урок"] = live.learned(); extra["процессор: до ответа и с уроком, с"].append(live.work())
-    s = h.box.ask(do="launch", path=h.where(kind, "R", path), words=how, **({"pages": True} if keep else {}))
+    with reading(kind): s = h.box.ask(do="launch", path=h.where(kind, "R", path), words=how, **({"pages": True} if keep else {}))
     if live: live.learned(); extra["память потом, КБ"] = live.memory()
     sec = lambda x, k="ответ, с": None if x.get(k) is None else round(x[k], 5); return [sec(r), sec(r, "инструменты, с"), mb, sec(s), took], extra, s.get("страницы")
 
@@ -225,7 +232,9 @@ def rivals(them, kinds, rounds, seed, answer, save):
 def work_one(kind, path, how, plan):
     """То же, но программа не только здоровается, а делает дело. Копия из памяти сперва делает его же: системные файлы подняты."""
     calm(); h.drop(); took = up(kind); q = {"do": "work", "words": how, "asks": plan}
-    h.box.ask(wait=900, path=f"/run13/warm/R/{path}", **q); a = h.read(kind, "R"); r = h.box.ask(wait=900, path=h.where(kind, "R", path), **q); mb = round((h.read(kind, "R") - a) / 1e6, 2); lesson = live.learned() if live else None
+    h.box.ask(wait=900, path=f"/run13/warm/R/{path}", **q); a = h.read(kind, "R")
+    with reading(kind): r = h.box.ask(wait=900, path=h.where(kind, "R", path), **q)
+    mb = round((h.read(kind, "R") - a) / 1e6, 2); lesson = live.learned() if live else None
     return [*(None if r.get(k) is None else round(r[k], 5) for k in ("ответ, с", "последний ответ, с")), mb, r["ответила раз"], took], lesson
 
 def launches(them, kinds, rounds, seed, answer, save):
@@ -286,7 +295,9 @@ def crowds(them, kinds, rounds, seed, answer, save):
     for turn in range(1, rounds + 1):
         every = [*kinds, h.TIDY, UIA]; rng.shuffle(every)
         for k in every:
-            calm(); a = h.free(); up(k); r = h.box.ask(do="gather", programs=[[h.where(k, "R", p), how] for p, how in them.values()], rest=10, wait=1500); p = live.p if live else h.daemon[0] if h.daemon else None
+            calm(); a = h.free(); up(k)
+            with reading(k): r = h.box.ask(do="gather", programs=[[h.where(k, "R", p), how] for p, how in them.values()], rest=10, wait=1500)
+            p = live.p if live else h.daemon[0] if h.daemon else None; live and live.alive()
             own = next(int(l.split()[1]) for l in Path(f"/proc/{p.pid}/smaps_rollup").read_text().splitlines() if l.startswith("Pss:")) if p else 0
             b = h.free(); h.box.ask(do="scatter"); rows.append({"круг": turn, "вид": k, "доли, КБ": r["КБ"]["Pss"], "служебный процесс, КБ": own, "убыло свободной, КБ": a - b, "не ответили": r["не ответили"]}); save()
         note("память, круг", turn, "готово")
@@ -382,7 +393,7 @@ def place(d, answer, save):
 if __name__ == "__main__":
     what, out, seed = sys.argv[1], Path(sys.argv[2]), int(sys.argv[3]); answer = {"что": what, "зерно": seed, "машина": sh("bash", "-c", "uname -r; nproc; grep -m1 'model name' /proc/cpuinfo | cut -d: -f2").splitlines(), "среда собрана из": sh("git", "-c", "safe.directory=*", "-C", REPO, "rev-parse", "HEAD:uia/store")}
     def save(): (out / "answer.json").write_text(json.dumps(answer, ensure_ascii=False, separators=(",", ":")).replace("],[", "],\n[") + "\n")
-    h.SRC.mkdir(parents=True, exist_ok=True); note("начало", what, "зерно", seed)
+    h.SRC.mkdir(parents=True, exist_ok=True); note("начало", what, "зерно", seed); os.close(os.open("/dev/fuse", os.O_RDWR))          # без FUSE папку не показать никому: это поломка раннера, а не отказ среды
     try:
         if what == "sets":
             for x in ("text", "sources", "weights", "weights8", "system", "releases"):
@@ -400,5 +411,6 @@ if __name__ == "__main__":
             trial = what == "trial"; kinds = RIVALS
             them = programs(["loopcraft", "boxcraft", "soundcraft"] if trial else h.CLONES); show(kinds, answer); save(); h.start("R", {"R": them}); h.box.p.stdin.close(); h.box = Room(); launches(them, kinds, 1 if trial else 5, seed, answer, save); crowds(them, kinds, 1 if trial else 3, seed, answer, save)
             if trial: readings(h.SRC / "R", [*kinds, UIA], 3, seed, answer, save); life(them, seed, 10, [50, 400], answer, save)
-        calm(); save(); note("готово")
-    except Refused as e: answer["отказ среды"] = str(e)[:900]; save(); note("отказ среды:", e); raise
+        calm(); note("готово")
+    except Refused as e: answer["отказ среды"] = str(e)[:900]; note("отказ среды:", e); raise
+    finally: answer["жалобы среды"] = (h.W / "uia.log").read_text()[-2000:] if (h.W / "uia.log").exists() else ""; save()          # что служебный процесс писал об ошибках; пусто — ничего

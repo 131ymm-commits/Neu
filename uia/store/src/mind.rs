@@ -530,7 +530,15 @@ fn chores(shared: &Shared, now: u64, taste: Taste, idle: bool) -> io::Result<usi
     let idle = idle && roomy(shared)?;
     let groups: Vec<Group> = shared.read().groups.clone();
     let owner = if idle { owners(&shared.read(), taste, now) } else { HashMap::new() };
-    for (id, g) in (0..).zip(groups) { n += if idle && !g.place.is_empty() { night(shared, id, g, &owner, taste, now)? } else { shift(shared, id, g, taste, now)? } as usize }
+    // у одной не вышло — остальные своё место всё равно возвращают
+    let mut done = Ok(());
+    for (id, g) in (0..).zip(groups) {
+        match if idle && !g.place.is_empty() { night(shared, id, g, &owner, taste, now) } else { shift(shared, id, g, taste, now) } {
+            Ok(moved) => n += moved as usize,
+            Err(e) => done = done.and(Err(e)),
+        }
+    }
+    done?;
     if idle { n += deepen(shared, now, taste)? }
     Ok(n)
 }

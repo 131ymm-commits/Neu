@@ -1,0 +1,8 @@
+# начало: пусто
+# вместе: 4
+# УИА-01: сорок четыре порчи кода среды на раннере — каждую из них собственные проверки обязаны поймать; прогон без порчи повторяется перед каждыми девятью. Отдельно от самих проверок, чтобы шли одновременно. Бесплатно.
+set -euo pipefail
+out=$PWD/$1; w=$HOME/uia-harms; mkdir -p "$w/tmp"; echo "сценарии: коммит $(git rev-parse HEAD), среда $(git rev-parse HEAD:uia/store)"
+sudo apt-get update -qq; sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq fuse3 > /dev/null; rustc -V
+export CARGO_TARGET_DIR=$w/target TMPDIR=$w/tmp; (cd uia/store; cargo build --release --tests 2>&1 | tail -1)
+python3 -B uia/harm.py 2 2>&1 | tee "$out/harm.txt"

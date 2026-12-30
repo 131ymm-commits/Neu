@@ -388,7 +388,8 @@ fn full_disk() {
         for left in (0..).map(|k| k * cold / 6) {
             free(much, left);
             if tick(&s, now + days * day, taste).is_ok() { break }
-            sound(noon + noon / 16);
+            // дом, собранный до того, как место кончилось, остаётся, а прежние упаковки держат и то, что из них ушло
+            sound(noon + noon / 8);
             failed += 1;
         }
         assert!(failed > 1 && house(&s, 0).2 == [home] && house(&s, 0).4 == 0, "{failed}, {:?}", house(&s, 0));
@@ -399,6 +400,76 @@ fn full_disk() {
     fs::remove_dir_all(dir).unwrap();
 }
 
+/// Журналу некуда расти, хвост у него оборван, а в хранилище лежит ничья упаковка: ни отложить хвост, ни записать, что
+/// упаковка свободна, не выйдет. Хранилище всё равно открывается и отдаёт всё. Появилось место — первое же открытие
+/// подметает и возвращает его сразу, второго не нужно.
+#[test]
+fn opens_when_full() {
+    let dir = fresh("tight");
+    let (src, store) = (dir.join("src"), dir.join("store"));
+    tree(&src, &mut Dice(31));
+    let truth = truth(&src);
+    {
+        let s = Shared::open(&store).unwrap();
+        s.add(&src).unwrap();
+        let pages: Vec<u32> = (0..s.read().src.len() as u32).collect();
+        for _ in 0..2 { s.lay(&[pages.clone()], |_| HOME, |s, _, _| Some(Choice { form: AS_IS, codec: LZMA_TEXT, bytes: LZMA_TEXT.pack(&read_all(&s.env.cells.desk, &s.find(&pages)?)?, &[], Effort::Full), base: vec![] })).unwrap(); }
+    }
+    let log = fs::read(store.join("log")).unwrap();
+    fs::write(store.join("log"), [&log[..], &[7; 9]].concat()).unwrap();
+    // ни один файл не вырастет ни на байт: так запись кончается и на полном диске
+    let full = std::process::Command::new("sh").args(["-c", "trap '' XFSZ; ulimit -f 0; exec \"$0\" \"$@\"", env!("CARGO_BIN_EXE_uia"), "check"]).args([&store, &src]).output().unwrap();
+    assert!(full.status.success() && fs::read(store.join("log")).unwrap() == log, "{full:?}");
+    let look = || { let s = Shared::open(&store).unwrap(); (s.place().unwrap(), all(&s)) };
+    let first = look();
+    assert!(first.1 == Some(truth) && fs::metadata(store.join("log")).unwrap().len() > log.len() as u64);
+    assert_eq!(first.0, look().0, "освобождённое вернулось только со второго раза");
+    fs::remove_dir_all(dir).unwrap();
+}
+
+/// Одной программе быстрые копии положить некуда, а у соседки срок копий вышел: место соседки возвращается, не дожидаясь
+/// первой.
+#[test]
+fn neighbour_gives_back() {
+    let mut d = Dice(99);
+    let dir = fresh("gives");
+    let (src, store) = (dir.join("src"), dir.join("store"));
+    fs::create_dir_all(&src).unwrap();
+    for name in ["first", "second"] {
+        let text: Vec<u8> = (0..128 * PAGE).map(|_| b"etaoin shrdlu"[d.roll(13) as usize]).collect();
+        fs::write(src.join(name), text).unwrap();
+        fs::set_permissions(src.join(name), std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+    }
+    let (taste, now, age) = (Taste { pack: 32, price: 1, ..Default::default() }, 1_800_000_000, 100_000 * 86_400);
+    let s = still(&store);
+    s.add(&src).unwrap();
+    settle(&s, now, taste).unwrap();
+    let [first, second] = ["first", "second"].map(|name| (1..).find(|&n| s.read().nodes[n as usize].name == name).unwrap());
+    let run = |n: u32, at: u64| learn(&s, n, (0..64).map(|k| (n, 2 * k)).collect(), true, at, taste);
+    let copies = |k: usize| s.read().groups[k].packs.len();
+    run(first, now).unwrap();
+    run(second, now).unwrap();
+    cool(&s, now + age, taste).unwrap();
+    run(second, now + age).unwrap();
+    assert!(copies(0) == 0 && copies(1) > 0);
+    *s.rig.free.lock().unwrap() = Some((0, 0));
+    assert!(run(first, now + 2 * age).is_err() && cool(&s, now + 2 * age, taste).is_err());
+    assert_eq!(copies(1), 0, "копии соседки остались");
+    fs::remove_dir_all(dir).unwrap();
+}
+
+/// Сколько места свободно, среда узнаёт у самого диска.
+#[test]
+fn asks_the_disk() {
+    let dir = fresh("room");
+    let s = Shared::open(&dir).unwrap();
+    let df = std::process::Command::new("df").args(["-B1", "--output=avail"]).arg(&dir).output().unwrap().stdout;
+    let free: u64 = String::from_utf8(df).unwrap().lines().last().unwrap().trim().parse().unwrap();
+    // соседние проверки в это время пишут своё
+    assert!(s.room().abs_diff(free) < 1 << 31, "среда говорит {}, диск — {free}", s.room());
+    fs::remove_dir_all(dir).unwrap();
+}
+
 /// Опечатка в имени: заводит хранилище только `pack`, остальные команды отказываются и ничего не оставляют.
 #[test]
 fn no_store_here() {
@@ -406,7 +477,8 @@ fn no_store_here() {
     let run = |a: &[&str]| std::process::Command::new(env!("CARGO_BIN_EXE_uia")).args(a).current_dir(&dir).output().unwrap().status.success();
     fs::create_dir(dir.join("src")).unwrap();
     fs::write(dir.join("src/a"), "а").unwrap();
-    for a in [&["mount", "нет", "src"][..], &["check", "нет"], &["check", "нет", "src"], &["unpack", "нет", "новое"], &["tick", "нет", "1"], &["miss", "нет"], &["show", "нет"]] {
+    // `mount` последним: заведи он пустое хранилище, он показывал бы его, пока не остановят
+    for a in [&["check", "нет"][..], &["check", "нет", "src"], &["unpack", "нет", "новое"], &["tick", "нет", "1"], &["miss", "нет"], &["show", "нет"], &["mount", "нет", "src"]] {
         assert!(!run(a) && !dir.join("нет").exists(), "{a:?}");
     }
     assert!(run(&["pack", "есть", "src"]) && run(&["check", "есть", "src"]) && run(&["show", "есть"]));
@@ -559,9 +631,9 @@ fn warm_cold_warm() {
     assert_eq!((house(&s, 0), step()), ((need, need, vec![BRISK], true, 0), 1));
     // без покоя быстрый дом не трогают, как бы давно ни запускали
     assert_eq!(cool(&s, now + 3000 * day, taste).unwrap(), 0);
-    // забыли надолго: нужное снова в плотном доме, но в своём
+    // забыли надолго: нужное снова в плотном доме, но в своём; ненужное у программы покрупнее могло уйти и в глубину
     let later = now + 4000 * day;
-    assert_eq!(tick(&s, later, taste).unwrap(), 1);
+    assert!(tick(&s, later, taste).unwrap() > 0);
     assert_eq!((house(&s, 0), step()), ((need, need, vec![HOME], true, 0), 0));
     // половина программы теперь в упаковках поменьше, это стоит места, но прежних упаковок не осталось
     assert!(s.place().unwrap() < cold + cold / 4, "переезд занял {} сверх {cold}", s.place().unwrap() - cold);
@@ -726,8 +798,13 @@ fn deep_and_back() {
     // когда в глубине осталось малое из большого — страница, потом почти всё, кроме сорока, потом снова по одной
     let mut last = now + 8000 * day;
     for (price, home, but) in [(1_000_000, HOME, 0), (1_000_000, HOME, 40), (1_000_000, HOME, 0), (taste.price, BRISK, 0)] {
-        let deep: Vec<(u32, u32)> = file(program).into_iter().filter(|&i| largest(vec![i]) > taste.pack).map(|i| { let p = s.read().src[i as usize]; (p.node, p.block) }).collect();
-        let more = if but > 0 { deep[..deep.len() - but].to_vec() } else { deep[..1].to_vec() };
+        let lives = |i: &u32| { let s = s.read(); let p = s.home[*i as usize].unwrap().pack; (s.env.cells.info[p as usize].as_ref().unwrap().spec.pages as usize, p) };
+        let mut deep: Vec<u32> = file(program).into_iter().filter(|i| lives(i).0 > taste.pack).collect();
+        // последними — страницы самой большой упаковки: сорок оставшихся одного вида и лягут вместе, какой бы ни была программа
+        deep.sort();
+        deep.dedup();
+        deep.sort_by_key(lives);
+        let more = if but > 0 { &deep[..deep.len() - but] } else { &deep[..1] }.iter().map(|&i| { let p = s.read().src[i as usize]; (p.node, p.block) }).collect();
         learn(&s, program, more, true, last + day, taste).unwrap();
         assert!(largest(needed()) > taste.pack, "запуск упаковок дома не трогает");
         last += 2 * day;

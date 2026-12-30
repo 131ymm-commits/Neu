@@ -55,8 +55,8 @@ def ranges(ms, f):
     """Числа по раннерам; пусто, если нигде нет."""
     v = [f(m) for m in ms]; return None if all(x is None for x in v) else v
 
-def launches(raws):
-    ms = [machine(r) for r in raws]; broken = [silent(m) for m in ms]; out = {"молчат с обычного диска": broken}; assert all(len(x) <= 3 for x in broken), ("цепочка сломана, ответ не читаю", broken)
+def launches(raws, failed=False):
+    ms = [{**(m := machine(r)), "same": m["same"] and not failed} for r in raws]; broken = [silent(m) for m in ms]; out = {"молчат с обычного диска": broken}; assert all(len(x) <= 3 for x in broken), ("цепочка сломана, ответ не читаю", broken)
     end, rows = V.verdict(ms); out["решение"] = end; out["состояния"] = {s: {"ответ": a, **d} for s, (a, d) in rows.items()}
     keys = [k for k in ms[0]["first"]]; out["запуск"] = {f"{s}, {k}": {"первый, с": ranges(ms, lambda m: typical(m, "first", s, k)), "повторный, с": ranges(ms, lambda m: typical(m, "again", s, k)), "дольше диска, первый, с": ranges(ms, lambda m: later(m, "first", s, k)), "дольше диска, повторный, с": ranges(ms, lambda m: later(m, "again", s, k)),
         "по правилу": V.opened(ms, k, s), "прочитано с диска, МБ, сумма": [sum(median(r[MB] for r in rows) for rows in table(raw)[s, k].values()) for raw in raws], "папка появилась за, с": [median(r[TOOK] for rows in table(raw)[s, k].values() for r in rows) for raw in raws]} for s, k in keys}
@@ -74,12 +74,12 @@ def launches(raws):
             **({"первый запуск знакомой, у соперника — с записью": [(typical(m, "first", "знакомая", V.UIA), typical(m, "first", "знакомая", k + V.RECORD)) for m in ms]} if ("знакомая", k + V.RECORD) in ms[0]["first"] else {}),
             "память, первый способ": [(x[V.UIA][0], x[k][0]) for x in c], "память, второй способ": [(x[V.UIA][1], x[k][1]) for x in c], "сборка, секунд процессора": [(r["образы"][V.UIA][2], r["образы"][k][2]) for r in raws if k in r["образы"]]}
         if all(("новое дело", k) in x for x in w): found["новое дело знакомой программы"] = [(x["новое дело", V.UIA][1], x["новое дело", k][1]) for x in w]; found["новое дело, из глубины"] = [(x["новое дело, из глубины", V.UIA][1], x["новое дело", k][1]) for x in w]
-        return {what: [V.side(p), p] for what, p in found.items() if p}
+        mute = any(x[V.UIA][3] or x[k][3] for x in c); return {what: ["не сравниваю: молчали программы" if mute and what.startswith("память") else V.side(p), p] for what, p in found.items() if p}
     out["против"] = {k: against(k) for k in dict.fromkeys((V.PLAIN, "DwarFS", best)) if k}
     return out, ms
 
 def sets(base):
-    raws = {f.parent.name.removeprefix("uia_place_"): json.loads(f.read_text()) for f in sorted(base.glob("uia_place_*/answer.json"))}; raws.pop("silesia", None); places = {s: {**{k: v[0] for k, v in r.get("место", {}).items()}, **({V.UIA: None} if "отказ среды" in r else {})} for s, r in raws.items()}; new = [s for s in NEW if s in raws]; full = [s for s in new if all(places[s].get(k) for k in (V.UIA, *(f"{V.UIA}, {x}" for x in ("без догадок", "только вид", "только соседи"))))]
+    raws = {f.parent.name.removeprefix("uia_place_"): json.loads(f.read_text()) for f in sorted(base.glob("uia_place_*/answer.json"))}; raws.pop("silesia", None); places = {s: {**{k: v[0] for k, v in r.get("место", {}).items()}, **({V.UIA: None} if "отказ среды" in r or differ(r, r["файлов"]) else {})} for s, r in raws.items()}; new = [s for s in NEW if s in raws]; full = [s for s in new if all(places[s].get(k) for k in (V.UIA, *(f"{V.UIA}, {x}" for x in ("без догадок", "только вид", "только соседи"))))]
     said, bad, missing = V.universal(places, NEW); keep, share = V.guesses(places, full); out = {"всеядность": [said, bad, missing], "догадки": keep, "догадки, доли": share, "как есть, байт": {s: r["как есть, байт"] for s, r in raws.items()}, "файлов": {s: r["файлов"] for s, r in raws.items()}, "место, байт": places, "собирался, с": {s: {k: v[1] for k, v in r["место"].items()} for s, r in raws.items()}}
     if places.get("programs", {}).get(V.UIA): out["догадки, доли"]["programs"] = V.guesses(places, ["programs"])[1]["programs"]
     out["подряд, МБ/с"] = {s: {k: [round(n / 1e6 / sec) for t, kind, n, sec, *_ in r["чтение подряд"] if kind == k] for k in dict.fromkeys(x[1] for x in r["чтение подряд"])} for s, r in raws.items() if r.get("чтение подряд")}
@@ -89,7 +89,7 @@ def sets(base):
 
 def life(raw, taste_price, rival=None):
     """Жизнь по расписанию: ожидание и место — замер, порядки — счёт по измеренным ценам."""
-    plan, end = raw["расписание"], raw["место по суткам"][-1][0]; kinds = {n: "каждый день" if len(d) > 60 else "раз в неделю" if len(d) > 8 else "раз в месяц" if len(d) > 1 else "однажды" if d else "ни разу" for n, d in plan.items()}
+    assert len(raw["сверки"]) == 3, "жизнь снята не целиком"; plan, end = raw["расписание"], raw["место по суткам"][-1][0]; kinds = {n: "каждый день" if len(d) > 60 else "раз в неделю" if len(d) > 8 else "раз в месяц" if len(d) > 1 else "однажды" if d else "ни разу" for n, d in plan.items()}
     first = {n: d[0] for n, d in plan.items() if d}; pair = defaultdict(dict)
     for day, n, k, sec, mb in raw["жизнь"]: pair[day, n][k] = sec
     whole = {key: v for key, v in pair.items() if all(v.get(k) is not None for k in (V.PLAIN, V.UIA))}; late = defaultdict(list); mute = [key for key, v in pair.items() if v.get(V.UIA) is None and v.get(V.PLAIN) is not None]
@@ -112,7 +112,11 @@ def main(base, to, planned=tree):
     refused = {k: r["отказ среды"] for k, r in every.items() if "отказ среды" in r}
     if any(k.startswith("uia_launch") for k in refused):          # правило: отказала хоть раз — «нет»; остальное читает человек
         out = {"решение": V.NONE, "отказ среды": refused}; to.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n"); return print(out)
-    out, ms = launches(raws); out["отказ среды"] = refused; out["раннеры"] = [r["машина"] for r in raws]; out["наборы"] = sets(base); out["как есть, байт"] = out["наборы"]["как есть, байт"].get("programs"); best = out["состояния"]["знакомая"]["лучший годный"]; out["жизнь"] = {"ответ": "нет", "ответ, из чего": {"отказ среды": refused["uia_life"]}} if "uia_life" in refused else life(get("uia_life"), 4, best and min(out["место, байт"][best])); out["среда собрана из"] = raws[0]["среда собрана из"]; n = len(ms[0]["first"][FRESH, V.UIA])
+    # чужой байт в любом задании — «нет» всему опыту; отказ — тоже, если это восемнадцать программ
+    n = len({x[3] for x in raws[0]["запуски"]}); wrong = {k: x for k, r in every.items() if "отказ среды" not in r and (x := differ(r, r.get("файлов", n)))}
+    failed = [f"{k}: {x[1]}" for k, v in wrong.items() for x in v] + [f"{k}: {refused[k]}" for k in ("uia_place_programs", "uia_life") if k in refused]
+    out, ms = launches(raws, bool(failed)); out["среда подвела"] = failed; out["отказ среды"] = refused; out["раннеры"] = [r["машина"] for r in raws]; out["наборы"] = sets(base); out["как есть, байт"] = out["наборы"]["как есть, байт"].get("programs"); best = out["состояния"]["знакомая"]["лучший годный"]; out["жизнь"] = {"ответ": "нет", "ответ, из чего": {"отказ среды": refused["uia_life"]}} if "uia_life" in refused else life(get("uia_life"), 4, best and min(out["место, байт"][best])); out["среда собрана из"] = raws[0]["среда собрана из"]
+    if "uia_life" in wrong: out["жизнь"]["ответ"], out["жизнь"]["ответ, из чего"]["чужие байты"] = "нет", wrong["uia_life"]
     # три исхода: да; нет — среда хоть раз отдала не то; не снято — задание не дошло до последней сверки
     def intact(r, count, checks): return "нет" if differ(r, count) or "отказ среды" in r else "да" if len(r["сверки"]) == checks else "не снято"
     sure = {**{f"запуск, раннер {x}": intact(r, n, 2 + 2 * ROUNDS) for x, r in zip("abc", raws)}, "жизнь": intact(every["uia_life"], n, 3), **{s: intact(every[f"uia_place_{s}"], k, 5 if s == "releases" else 8) for s, k in out["наборы"]["файлов"].items()}}; out["все байты на месте"] = sure; out["заданий"] = [len(sure), JOBS]

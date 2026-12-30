@@ -609,13 +609,14 @@ impl Shared {
         }
         if good < text.len() {
             if (good + 1..text.len()).any(|k| decode(&text[k..]).is_some()) { return Err(fault(&format!("журнал испорчен с байта {good}, а дальше есть целые записи"))) }
-            OpenOptions::new().append(true).create(true).open(dir.join("log.torn"))?.write_all(&text[good..])?;
+            let _ = OpenOptions::new().append(true).create(true).open(dir.join("log.torn")).and_then(|mut f| f.write_all(&text[good..]));
             log.set_len(good as u64)?;
         }
         log.seek(SeekFrom::Start(good as u64))?;
         file.set_len(s.end)?;
         let shared = Shared { store: RwLock::new(s), log: Mutex::new(Log { file: log, good: good as u64 }), dir: dir.into(), rig: Rig::default() };
-        shared.sweep()?;
+        // на полном диске ни отложить хвост, ни подмести может не выйти; читать это не мешает, а подметёт следующее открытие
+        let _ = shared.sweep();
         Ok(shared)
     }
 
@@ -725,30 +726,30 @@ impl Shared {
         Ok(n)
     }
 
-    /// После открытия и переездов: вернуть место упаковок, на которые никто не ссылается, и снова — уже освобождённых:
-    /// соседние дыры вместе отдают и те блоки диска, которые каждая порознь лишь задевает. То, что ещё дочитывают, не трогает.
+    /// После открытия и переездов: освободить упаковки, на которые никто не ссылается, и вернуть диску место всех
+    /// освобождённых, и новых, и прежних: соседние дыры вместе отдают и те блоки диска, которые каждая порознь лишь задевает.
+    /// То, что ещё дочитывают, не трогает. Не записался журнал — место освобождённых прежде возвращается всё равно.
     pub fn sweep(&self) -> io::Result<()> {
         let mut log = self.log.lock().unwrap();
         self.store.write().unwrap().going.retain(|p| p.strong_count() > 0);
-        let (idle, gaps) = {
+        let idle: Vec<Note> = {
             let s = self.read();
             let mut kept: std::collections::HashSet<u32> = s.home.iter().flatten().map(|l| l.pack).collect();
             kept.extend(s.copies.values().flatten().map(|l| l.pack));
             let bases: Vec<u32> = s.env.cells.info.iter().flatten().filter(|p| kept.contains(&p.id)).flat_map(|p| p.spec.base.clone()).collect();
             kept.extend(bases);
-            let idle: Vec<Note> = s.env.cells.info.iter().flatten().filter(|p| !kept.contains(&p.id)).map(|p| Note::Free(p.id)).collect();
-            let held: Vec<Arc<Pack>> = s.going.iter().filter_map(Weak::upgrade).collect();
-            let mut taken: Vec<(u64, u64)> = s.env.cells.info.iter().flatten().chain(&held).map(|p| (p.spec.off, p.spec.off + p.spec.len as u64)).collect();
-            taken.sort();
-            let (mut at, mut gaps) = (0, vec![]);
-            for (a, b) in taken { if a > at { gaps.push((at, a)) } at = at.max(b) }
-            if s.end > at { gaps.push((at, s.end)) }
-            (idle, gaps)
+            s.env.cells.info.iter().flatten().filter(|p| !kept.contains(&p.id)).map(|p| Note::Free(p.id)).collect()
         };
-        self.commit(&mut log, idle)?;
+        let noted = self.commit(&mut log, idle);
         let s = self.read();
+        let held: Vec<Arc<Pack>> = s.going.iter().filter_map(Weak::upgrade).collect();
+        let mut taken: Vec<(u64, u64)> = s.env.cells.info.iter().flatten().chain(&held).map(|p| (p.spec.off, p.spec.off + p.spec.len as u64)).collect();
+        taken.sort();
+        let (mut at, mut gaps) = (0, vec![]);
+        for (a, b) in taken { if a > at { gaps.push((at, a)) } at = at.max(b) }
+        if s.end > at { gaps.push((at, s.end)) }
         for (a, b) in gaps { unsafe { libc::fallocate(s.file.as_raw_fd(), libc::FALLOC_FL_PUNCH_HOLE | libc::FALLOC_FL_KEEP_SIZE, a as i64, (b - a) as i64); } }
-        Ok(())
+        noted
     }
 
     /// Сколько диска занято на деле.

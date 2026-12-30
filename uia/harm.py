@@ -1,8 +1,9 @@
 """Нарочные порчи среды. Каждая — одна правка в копии кода, которая ломает одно обещание; собственные проверки обязаны её
 поймать. Рядом контроль: копия без порчи проходит. Обещание, у которого здесь нет своей порчи, проверенным не считается.
-python3 uia/harm.py [СКОЛЬКО_РАЗОМ [СЛОВО]]; со словом — только порчи, где оно есть. Собранные зависимости берёт из CARGO_TARGET_DIR. Падает, если порча выжила, если проверка
-висит дольше четырёх минут или если портить нечего: строка нашлась не ровно один раз."""
-import os, shutil, signal, subprocess, sys, tempfile, time
+python3 uia/harm.py [СКОЛЬКО_РАЗОМ [ШАБЛОН]]; с шаблоном (регулярное выражение) — только порчи, где он есть. Собранные
+зависимости берёт из CARGO_TARGET_DIR. Падает, если порча выжила, если проверка висит дольше четырёх минут или если портить
+нечего: строка нашлась не ровно один раз."""
+import os, re, shutil, signal, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 CODE = Path(__file__).resolve().parent / "store"
@@ -49,6 +50,11 @@ HARMS = {  # что портится: (файл, было, стало, набо�
     "ночью занимает последнее место": (MIND, "let idle = idle && roomy(shared)?;", "", "store"),
     "забывает, сколько страниц упаковка уже потеряла": (MIND, "let mut gone: HashMap<u32, usize> = packs.iter().map(|p| (p.id, p.spec.pages as usize)).collect();", "let mut gone: HashMap<u32, usize> = packs.iter().map(|p| (p.id, s.home.iter().flatten().filter(|l| l.pack == p.id).count())).collect();", "store"),
     "заводит пустое хранилище там, где его нет": (MAIN, 'if a[0] == "pack" || Path::new(dir).join("log").exists()', "if true", "store"),
+    "не открывается, когда хвост журнала отложить некуда": (STORE, 'let _ = OpenOptions::new().append(true).create(true).open(dir.join("log.torn")).and_then(|mut f| f.write_all(&text[good..]));', 'OpenOptions::new().append(true).create(true).open(dir.join("log.torn")).and_then(|mut f| f.write_all(&text[good..]))?;', "store"),
+    "не открывается, когда подмести не вышло": (STORE, "let _ = shared.sweep();", "shared.sweep()?;", "store"),
+    "возвращает освобождённое только со второго раза": (STORE, "        let noted = self.commit(&mut log, idle);\n", "        let still: Vec<Arc<Pack>> = self.read().env.cells.info.iter().flatten().cloned().collect();\n        let noted = self.commit(&mut log, idle);\n        let _ = &still;\n", "store"),
+    "одна неудача держит место соседей": (MIND, "Err(e) => done = done.and(Err(e)),", "Err(e) => return Err(e),", "store"),
+    "думает, что места всегда довольно": (STORE, "        v.f_bavail * v.f_frsize\n", "        u64::MAX\n", "store"),
     "оставляет ничью копию навсегда": (MIND, "if idle { strays(shared)? } else { 0 }", "0", "store"),
     "сносит дом, пока читают копию": (STORE, "!homes.contains(&p) && ", "", "store"),
     "переезд дома отнимает копию": (STORE, "if !home || self.home[i as usize] == Some(l) || !self.copies.contains_key(&i) { self.env.table[i as usize] = Entry::At(l) }", "self.env.table[i as usize] = Entry::At(l);", "store"),
@@ -73,6 +79,7 @@ def check(name, harm):
             file, was, now, suites = harm; s = (code / file).read_text()
             if s.count(was) != 1: return name, False, f"портить нечего: строка встретилась {s.count(was)} раз"
             (code / file).write_text(s.replace(was, now)); suites = [suites]
+            for t in (code / "tests").glob("*.rs"): t.touch()          # проверки собрать заново: в готовые вписан путь к неиспорченной программе, а испорчена бывает одна она
         else: suites = ["forms", "store"]
         env = {**os.environ, "CARGO_TARGET_DIR": str(built), "TMPDIR": d}
         end, out = run(["cargo", "build", "--release", "--tests"], 900, cwd=code, env=env)
@@ -89,7 +96,7 @@ def check(name, harm):
 
 
 if __name__ == "__main__":
-    today = {k: v for k, v in HARMS.items() if not sys.argv[2:] or sys.argv[2] in k}; bad = 0
+    today = {k: v for k, v in HARMS.items() if not sys.argv[2:] or re.search(sys.argv[2], k)}; bad = 0
     with ThreadPoolExecutor(int(sys.argv[1]) if len(sys.argv) > 1 else 2) as pool:
         # контроль — перед каждыми девятью порчами: проверка, которая падает через раз, «поймала» бы что угодно
         queue = [x for k, one in enumerate(today.items()) for x in ([("без порчи", None)] if k % 9 == 0 else []) + [one]]
