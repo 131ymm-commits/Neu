@@ -1,5 +1,5 @@
 #!/bin/bash
-# start.sh ЧТО ПАПКА_ВЫВОДА ЗЕРНО — готовит раннер и отдаёт дело bench.py. ЧТО: trial, launch или place-НАБОР.
+# start.sh ЧТО ПАПКА_ВЫВОДА ЗЕРНО — готовит раннер и отдаёт дело bench.py. ЧТО: trial, launch, life, sets или place-НАБОР.
 # Стенд запуска — тот же, что в ONION-13: контейнер с библиотеками без сети, чужой код только в нём, DwarFS под пользователем без прав. Секретов у задания нет.
 set -euo pipefail
 WHAT=$1; OUT=$(realpath "$2"); SEED=${3:-1}; W=/mnt/o13; V=0.15.10; F=dwarfs-$V-Linux-x86_64.tar.xz; OLD="$PWD/experiments/2026-12-29_ONION-13/run"
@@ -7,7 +7,7 @@ sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup 
 sudo mkdir -p $W/view $W/src $W/out /mnt/uia-target; sudo chown "$(id -u)" /mnt/uia-target; echo "сценарии: коммит $(git rev-parse HEAD)"
 CARGO_TARGET_DIR=/mnt/uia-target cargo build --release --quiet --manifest-path uia/store/Cargo.toml & BUILD=$!
 sudo mount --bind $W/view $W/view; sudo mount --make-rshared $W/view
-if [[ $WHAT != place-* ]]; then
+if [[ $WHAT != place-* && $WHAT != sets ]]; then
   docker run -d --name box --tmpfs /run13:rw,exec,size=9g -v $W/view:/img:rslave -v $W/src:/src:ro -v $W/out:/out -v "$PWD/experiments:/e:ro" ubuntu:24.04 sleep infinity > /dev/null
   docker exec box bash /e/2026-12-29_ONION-13/run/inside.sh; docker network disconnect bridge box
   docker exec box bash -c 'curl -sS -m 5 https://github.com > /dev/null 2>&1 && { echo "в контейнере есть сеть, а не должна"; exit 1; } || echo "сети в контейнере нет"'
