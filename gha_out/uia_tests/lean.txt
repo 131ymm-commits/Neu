@@ -1,4 +1,4 @@
-Build completed successfully (26 jobs).
-главных теорем: 27, на обычных основаниях: 27
-con-leche: accepted 3100 declarations (--verified)
-nanoda: Checked 3431 declarations with no typechecker errors
+Build completed successfully (32 jobs).
+главных теорем: 35, на обычных основаниях: 35
+con-leche: accepted 3838 declarations (--verified)
+nanoda: Checked 4226 declarations with no typechecker errors
