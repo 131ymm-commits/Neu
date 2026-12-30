@@ -13,7 +13,7 @@ use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::os::unix::fs::{FileExt, MetadataExt};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
-use std::sync::{Arc, Mutex, OnceLock, RwLock};
+use std::sync::{Arc, Mutex, OnceLock, RwLock, Weak};
 use std::time::Instant;
 
 pub const PAGE: usize = 4096;
@@ -68,6 +68,14 @@ impl Pack {
     /// Попросить систему забыть прочитанное: и упаковку, и её образцы.
     fn cool(&self) {
         for p in self.base.iter().map(|b| &**b).chain([self]) { unsafe { libc::posix_fadvise(p.file.as_raw_fd(), p.spec.off as i64, p.spec.len as i64, libc::POSIX_FADV_DONTNEED); } }
+    }
+
+    /// Прочитать сжатое с диска, мимо кеша: сколько наносекунд пришлось ждать, не считая очереди к процессору.
+    fn reach(&self) -> u64 {
+        self.cool();
+        let (began, idle) = (Instant::now(), queued());
+        for p in self.base.iter().map(|b| &**b).chain([self]) { let _ = p.file.read_exact_at(&mut vec![0; p.spec.len as usize], p.spec.off); }
+        (began.elapsed().as_nanos() as u64).saturating_sub(queued() - idle)
     }
 
     /// Поднять с диска, отдавая готовое кусками по `PART`. Испорченное ловит контрольная сумма сжатого — до распаковки,
@@ -263,6 +271,8 @@ pub struct Store {
     pub groups: Vec<Group>,
     /// Упаковки дома, к которым не подходят: с какого дня и когда подумать о них снова.
     pub quiet: HashMap<u32, (u64, u64)>,
+    /// Освобождённые упаковки: пока их дочитывают, место за ними.
+    going: Vec<Weak<Pack>>,
     end: u64,
     file: Arc<File>,
 }
@@ -270,7 +280,27 @@ pub struct Store {
 struct Log { file: File, good: u64 }
 
 /// Хранилище, которым пользуются несколько потоков. Пишет один — тот, кто держит журнал; читатели его не ждут.
-pub struct Shared { store: RwLock<Store>, log: Mutex<Log>, dir: PathBuf }
+pub struct Shared {
+    store: RwLock<Store>,
+    log: Mutex<Log>,
+    dir: PathBuf,
+    pub rig: Rig,
+}
+
+/// Подставной диск. Проверкам нужно, чтобы диск замирал и кончался там, где им надо; в работе здесь пусто.
+#[derive(Default)]
+pub struct Rig {
+    /// Столько миллисекунд займут очередные чтения при замере вместо настоящих. Берутся с конца.
+    pub reads: Mutex<Vec<u64>>,
+    /// Чтение ничего не стоит: цену подъёма решает один процессор.
+    pub still: AtomicBool,
+    /// Сколько байт диск называет свободными и сколько примет на деле.
+    pub free: Mutex<Option<(u64, u64)>>,
+}
+
+impl Rig {
+    fn read(&self) -> Option<u64> { self.reads.lock().unwrap().pop().or(self.still.load(Ordering::Relaxed).then_some(0)).map(|ms| ms * 1_000_000) }
+}
 
 // ---------- журнал: числа по семь бит, каждая перемена — одна запись с контрольной суммой
 
@@ -475,7 +505,10 @@ impl Store {
                 for h in &mut self.home { if h.is_some_and(|l| l.pack == p) { *h = None } }
                 self.quiet.remove(&p);
                 self.env.cells.desk.drop_one(p);
-                if let Some(old) = self.env.cells.info[p as usize].take() { old.freed.store(true, Ordering::SeqCst) }
+                if let Some(old) = self.env.cells.info[p as usize].take() {
+                    old.freed.store(true, Ordering::SeqCst);
+                    self.going.push(Arc::downgrade(&old));
+                }
             }
             Note::Group(i, g) => if (i as usize) < self.groups.len() { self.groups[i as usize] = g } else { self.groups.push(g) },
             Note::Used(i, t) => self.groups[i as usize].last = t,
@@ -568,7 +601,7 @@ impl Shared {
         let desk = Arc::new(Desk { ready: Default::default(), room: AtomicUsize::new(ROOM), lifts: AtomicUsize::new(0) });
         let root = Node { parent: 0, name: "".into(), mode: 0o40755, mtime: 0, kind: Kind::Dir };
         let env = Env { cells: Packs { info: vec![], desk, paths: vec![PathBuf::new()] }, table: vec![] };
-        let mut s = Store { env, nodes: vec![root], src: vec![], home: vec![], copies: HashMap::new(), groups: vec![], quiet: HashMap::new(), end: 0, file: file.clone() };
+        let mut s = Store { env, nodes: vec![root], src: vec![], home: vec![], copies: HashMap::new(), groups: vec![], quiet: HashMap::new(), going: vec![], end: 0, file: file.clone() };
         let mut good = 0;
         while let Some((notes, n)) = decode(&text[good..]) {
             for note in notes { s.take(note) }
@@ -581,7 +614,7 @@ impl Shared {
         }
         log.seek(SeekFrom::Start(good as u64))?;
         file.set_len(s.end)?;
-        let shared = Shared { store: RwLock::new(s), log: Mutex::new(Log { file: log, good: good as u64 }), dir: dir.into() };
+        let shared = Shared { store: RwLock::new(s), log: Mutex::new(Log { file: log, good: good as u64 }), dir: dir.into(), rig: Rig::default() };
         shared.sweep()?;
         Ok(shared)
     }
@@ -617,9 +650,17 @@ impl Shared {
     }
 
     /// То же, но уложенное остаётся, только если `worth` согласен с тем, сколько байт вышло; иначе всё как было, ответ — `None`.
+    /// Не вышло или не понадобилось — место, занятое на пробу, возвращается сразу: на полном диске оно нужнее всего.
     #[allow(clippy::type_complexity)]
     pub fn lay_if(&self, jobs: &[Vec<u32>], step: impl Fn(usize) -> u8 + Sync, choose: impl Fn(&Store, usize, &[Run]) -> Option<Choice> + Sync, worth: impl Fn(u64) -> bool) -> io::Result<Option<(Vec<u32>, usize)>> {
         let mut log = self.log.lock().unwrap();
+        let laid = self.try_lay(&mut log, jobs, step, choose, worth);
+        if !matches!(laid, Ok(Some(_))) { let s = self.read(); s.file.set_len(s.end)? }
+        laid
+    }
+
+    #[allow(clippy::type_complexity)]
+    fn try_lay(&self, log: &mut Log, jobs: &[Vec<u32>], step: impl Fn(usize) -> u8 + Sync, choose: impl Fn(&Store, usize, &[Run]) -> Option<Choice> + Sync, worth: impl Fn(u64) -> bool) -> io::Result<Option<(Vec<u32>, usize)>> {
         let first = self.read().env.cells.info.len() as u32;
         {
             let s = self.read();
@@ -629,19 +670,37 @@ impl Shared {
                 let c = choose(&s, j, &runs).ok_or_else(|| fault("страница не читается"))?;
                 let len = u32::try_from(c.bytes.len()).map_err(|_| fault("упаковка велика"))?;
                 let off = { let mut e = end.lock().unwrap(); *e += len as u64; *e - len as u64 };
-                s.file.write_all_at(&c.bytes, off)?;
+                self.put_down(&s.file, &c.bytes, off)?;
                 Ok(Note::Pack(Spec { off, len, pages: jobs[j].len() as u32, step: step(j), form: c.form, codec: c.codec, sum: sum(&c.bytes), runs, base: c.base }))
             });
             let made: Vec<Note> = made.into_iter().collect::<io::Result<_>>()?;
-            if !worth(end.into_inner().unwrap() - s.end) { s.file.set_len(s.end)?; return Ok(None) }
+            if !worth(end.into_inner().unwrap() - s.end) { return Ok(None) }
             s.file.sync_data()?;
             drop(s);
-            self.commit(&mut log, made)?;
+            self.commit(log, made)?;
         }
         let asks = jobs.iter().zip(first..).flat_map(|(job, pack)| job.iter().zip(0..).map(move |(&i, at)| (i, Loc { pack, at }))).collect();
         let moves = self.read().allowed(asks);
-        self.commit(&mut log, notes_of(&moves))?;
+        self.commit(log, notes_of(&moves))?;
         Ok(Some(((first..first + jobs.len() as u32).collect(), moves.len())))
+    }
+
+    fn put_down(&self, file: &File, x: &[u8], off: u64) -> io::Result<()> {
+        if let Some((_, left)) = &mut *self.rig.free.lock().unwrap() {
+            // как настоящий диск: что влезло, то и записано
+            let n = (*left).min(x.len() as u64);
+            *left -= n;
+            if n < x.len() as u64 { return file.write_all_at(&x[..n as usize], off).and(Err(io::Error::from_raw_os_error(libc::ENOSPC))) }
+        }
+        file.write_all_at(x, off)
+    }
+
+    /// Сколько на диске свободно.
+    pub fn room(&self) -> u64 {
+        if let Some((said, _)) = *self.rig.free.lock().unwrap() { return said }
+        let mut v: libc::statvfs = unsafe { std::mem::zeroed() };
+        if unsafe { libc::fstatvfs(self.read().file.as_raw_fd(), &mut v) } != 0 { return 0 }
+        v.f_bavail * v.f_frsize
     }
 
     /// Убрать упаковки: страницы, которые читаются из них, перевести на другую проверенную копию, лучше быструю, и
@@ -667,9 +726,10 @@ impl Shared {
     }
 
     /// После открытия и переездов: вернуть место упаковок, на которые никто не ссылается, и снова — уже освобождённых:
-    /// соседние дыры вместе отдают и те блоки диска, которые каждая порознь лишь задевает.
+    /// соседние дыры вместе отдают и те блоки диска, которые каждая порознь лишь задевает. То, что ещё дочитывают, не трогает.
     pub fn sweep(&self) -> io::Result<()> {
         let mut log = self.log.lock().unwrap();
+        self.store.write().unwrap().going.retain(|p| p.strong_count() > 0);
         let (idle, gaps) = {
             let s = self.read();
             let mut kept: std::collections::HashSet<u32> = s.home.iter().flatten().map(|l| l.pack).collect();
@@ -677,7 +737,8 @@ impl Shared {
             let bases: Vec<u32> = s.env.cells.info.iter().flatten().filter(|p| kept.contains(&p.id)).flat_map(|p| p.spec.base.clone()).collect();
             kept.extend(bases);
             let idle: Vec<Note> = s.env.cells.info.iter().flatten().filter(|p| !kept.contains(&p.id)).map(|p| Note::Free(p.id)).collect();
-            let mut taken: Vec<(u64, u64)> = s.env.cells.info.iter().flatten().map(|p| (p.spec.off, p.spec.off + p.spec.len as u64)).collect();
+            let held: Vec<Arc<Pack>> = s.going.iter().filter_map(Weak::upgrade).collect();
+            let mut taken: Vec<(u64, u64)> = s.env.cells.info.iter().flatten().chain(&held).map(|p| (p.spec.off, p.spec.off + p.spec.len as u64)).collect();
             taken.sort();
             let (mut at, mut gaps) = (0, vec![]);
             for (a, b) in taken { if a > at { gaps.push((at, a)) } at = at.max(b) }
@@ -770,17 +831,18 @@ impl Shared {
         work() - busy
     }
 
-    /// Поднять упаковки с диска, мимо кеша; сколько микросекунд это длилось бы на всех ядрах, не будь у машины других дел:
-    /// ожидание диска и распаковка считаются, очередь к процессору — нет.
+    /// Сколько микросекунд длился бы подъём этих упаковок с диска, мимо кеша, на всех ядрах, не будь у машины других дел.
+    /// Распаковку меряет счётчик процессора. Чтение — наименьшее из трёх: диск изредка замирает на десятки миллисекунд, и
+    /// по одному разу о нём не судят.
     pub fn time(&self, packs: &[u32]) -> u64 {
         let these: Vec<Arc<Pack>> = { let s = self.read(); packs.iter().filter_map(|&p| s.env.cells.info[p as usize].clone()).collect() };
         let desk = self.desk();
         desk.clear();
-        for p in &these { p.cool() }
         let each = together(these.len(), |k| {
-            let (began, idle) = (Instant::now(), queued());
+            let read = (0..3).map(|_| self.rig.read().unwrap_or_else(|| these[k].reach())).min().unwrap_or(0);
+            let busy = work();
             these[k].unfold(&desk, |_| {});
-            (began.elapsed().as_nanos() as u64).saturating_sub(queued() - idle)
+            read + work() - busy
         });
         let mut cores = vec![0; std::thread::available_parallelism().map_or(4, |c| c.get())];
         for t in each { *cores.iter_mut().min().unwrap() += t }

@@ -6,7 +6,7 @@ import os, shutil, signal, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 CODE = Path(__file__).resolve().parent / "store"
-STORE, MIND, FORMS, CODEC = "src/store.rs", "src/mind.rs", "src/forms.rs", "src/codec.rs"
+STORE, MIND, FORMS, CODEC, MAIN = "src/store.rs", "src/mind.rs", "src/forms.rs", "src/codec.rs", "src/main.rs"
 HARMS = {  # что портится: (файл, было, стало, набор проверок)
     # сохранность: запреты кладовщика и контрольная сумма
     "переводит страницу без сверки": (STORE, ".filter(|&(i, l)| self.env.same(i as usize, l))", "", "store"),
@@ -15,6 +15,7 @@ HARMS = {  # что портится: (файл, было, стало, набо�
     "выбивает опору, когда подметает": (STORE, "            kept.extend(bases);\n", "            let _ = bases;\n", "store"),
     "пишет поверх живого": (STORE, "let end = Mutex::new(s.end);", "let end = Mutex::new(s.end / 2);", "store"),
     "возвращает диску лишнее": (STORE, "a as i64, (b - a) as i64); } }", "a as i64, (b - a) as i64 + 4096); } }", "store"),
+    "подметает место, которое ещё читают": (STORE, "flatten().chain(&held).map(", "flatten().map(", "store"),
     "не сверяет контрольную сумму": (STORE, "        if sum(&y) != s.sum { return None }\n", "", "store"),
     # архиватор и обратный ход преобразований
     "архиватор теряет байты": (CODEC, "out.truncate(at);", "out.truncate(at - 3);", "store"),
@@ -43,6 +44,12 @@ HARMS = {  # что портится: (файл, было, стало, набо�
     "оставляет и быстрый дом, и копии": (MIND, "    if !moved && old.is_empty() && g.step == was { return Ok(false) }\n    shared.note(Note::Group(id, g))?;\n    shared.retire(&old)?;\n", "    if !moved && old.is_empty() && g.step == was { return Ok(false) }\n    shared.note(Note::Group(id, g))?;\n", "store"),
     "соседи отнимают общее друг у друга": (MIND, ".into_iter().filter(|i| owner.get(i) == Some(&id)).collect::<Vec<u32>>()", ".into_iter().filter(|_| owner.len() > 0).collect::<Vec<u32>>()", "store"),
     "днём забывает о быстром доме": (MIND, "if step == g.step || (step != READY && g.packs.is_empty()) { return Ok(false) }", "if step == g.step { return Ok(false) }", "store"),
+    "судит о диске по одному чтению": (STORE, "(0..3).map(|_| self.rig.read()", "(0..1).map(|_| self.rig.read()", "store"),
+    "оставляет недописанное на полном диске": (STORE, "if !matches!(laid, Ok(Some(_))) { let s = self.read(); s.file.set_len(s.end)? }", "", "store"),
+    "ночью занимает последнее место": (MIND, "let idle = idle && roomy(shared)?;", "", "store"),
+    "забывает, сколько страниц упаковка уже потеряла": (MIND, "let mut gone: HashMap<u32, usize> = packs.iter().map(|p| (p.id, p.spec.pages as usize)).collect();", "let mut gone: HashMap<u32, usize> = packs.iter().map(|p| (p.id, s.home.iter().flatten().filter(|l| l.pack == p.id).count())).collect();", "store"),
+    "заводит пустое хранилище там, где его нет": (MAIN, 'if a[0] == "pack" || Path::new(dir).join("log").exists()', "if true", "store"),
+    "оставляет ничью копию навсегда": (MIND, "if idle { strays(shared)? } else { 0 }", "0", "store"),
     "сносит дом, пока читают копию": (STORE, "!homes.contains(&p) && ", "", "store"),
     "переезд дома отнимает копию": (STORE, "if !home || self.home[i as usize] == Some(l) || !self.copies.contains_key(&i) { self.env.table[i as usize] = Entry::At(l) }", "self.env.table[i as usize] = Entry::At(l);", "store"),
 }
@@ -77,13 +84,16 @@ def check(name, harm):
             text, end = text + out, end or one
         failed = sorted({line.split()[1] for line in text.split("\n") if line.startswith("test ") and line.endswith("FAILED") and "result" not in line})
     fine = bool(failed) if harm else end == 0 and not failed
-    return name, fine, (", ".join(failed) or "ни одна проверка не упала") + f"; {time.time() - began:.0f} с"
+    cry = "" if harm or fine else "; " + " | ".join(text[text.find("panicked"):][:600].split("\n")[:6])          # контроль упал: чем именно
+    return name, fine, (", ".join(failed) or "ни одна проверка не упала") + f"; {time.time() - began:.0f} с" + cry
 
 
 if __name__ == "__main__":
     today = {k: v for k, v in HARMS.items() if not sys.argv[2:] or sys.argv[2] in k}; bad = 0
     with ThreadPoolExecutor(int(sys.argv[1]) if len(sys.argv) > 1 else 2) as pool:
-        for name, fine, why in pool.map(lambda x: check(*x), [("без порчи", None), *today.items()]):
+        # контроль — перед каждыми девятью порчами: проверка, которая падает через раз, «поймала» бы что угодно
+        queue = [x for k, one in enumerate(today.items()) for x in ([("без порчи", None)] if k % 9 == 0 else []) + [one]]
+        for name, fine, why in pool.map(lambda x: check(*x), queue):
             bad += not fine
             print(("ПОЙМАНА  " if fine else "ВЫЖИЛА   ") + name if name != "без порчи" else ("ПРОХОДИТ " if fine else "НЕ ИДЁТ  ") + name, "—", why, flush=True)
     print(f"порч {len(today)}, не поймано {bad}" if bad else f"порч {len(today)}, пойманы все")

@@ -37,17 +37,18 @@ def typical(m, turn, state, k):
 def later(m, turn, state, k):
     """Насколько типичная программа дольше, чем она же с обычного диска в том же состоянии — как в правиле, без записи запуска."""
     a, b = m[turn][state, k], m[turn][state, V.PLAIN]; d = [a[n] - b[n] for n in a if a[n] is not None and b[n] is not None]; return median(d) if d else None
+def complete(turns, rounds, why): assert turns and all(sorted(v) == list(range(1, rounds + 1)) for v in turns.values()), why
 def works(raw):
     """(дело, вид) → середина программ: до приветствия, до последнего ответа, МБ с диска. Дело, оборванное раньше последней просьбы, не считается."""
-    whole, found = max(r[7] for r in raw["дела"]), defaultdict(lambda: defaultdict(list)); assert max(r[0] for r in raw["дела"]) == ROUNDS, "дело снято не целиком"
-    for turn, phase, k, n, hello, last, mb, done, took in raw["дела"]: found[phase, k][n].append((hello, last if done == whole else None, mb))
-    asked = max(r[0] for r in raw["дела"]); out = {}
+    whole, found, turns = max(r[7] for r in raw["дела"]), defaultdict(lambda: defaultdict(list)), defaultdict(list); out = {}
+    for turn, phase, k, n, hello, last, mb, done, took in raw["дела"]: found[phase, k][n].append((hello, last if done == whole else None, mb)); turns[phase, k, n].append(turn)
+    complete(turns, ROUNDS, "дело снято не целиком"); assert len({len(v) for v in found.values()}) == 1, "дело снято не целиком"
     for key, v in found.items():
-        each = [[middle([r[i] for r in rows], asked) for rows in v.values()] for i in range(3)]; out[key] = [median(x for x in e if x is not None) for e in each] + [sum(x is None for x in each[1])]
+        each = [[middle([r[i] for r in rows], ROUNDS) for rows in v.values()] for i in range(3)]; out[key] = [median(x for x in e if x is not None) for e in each] + [sum(x is None for x in each[1])]
     return out
 def crowd(raw):
     """вид → оба способа счёта памяти, КБ, и служебный процесс: середины кругов."""
-    ways = defaultdict(list); assert max(x["круг"] for x in raw["память"]) == CROWDS, "память снята не целиком"
+    ways, turns = defaultdict(list), defaultdict(list); [turns[x["вид"]].append(x["круг"]) for x in raw["память"]]; complete(turns, CROWDS, "память снята не целиком")
     for x in raw["память"]: ways[x["вид"]].append((x["доли, КБ"] + x["служебный процесс, КБ"], x["убыло свободной, КБ"], x["служебный процесс, КБ"], len(x["не ответили"])))
     return {k: [median(w[i] for w in v) for i in range(3)] + [max(w[3] for w in v)] for k, v in ways.items()}
 def ranges(ms, f):
@@ -71,16 +72,16 @@ def launches(raws):
         """Обязательный список: чем среда хуже и чем лучше готового вида."""
         w, c = [works(r) for r in raws], [crowd(r) for r in raws]; found = {"первый запуск новой программы": [(typical(m, "first", FRESH, V.UIA), typical(m, "first", FRESH, k)) for m in ms], "первый запуск знакомой": [(typical(m, "first", "знакомая", V.UIA), typical(m, "first", "знакомая", k)) for m in ms],
             **({"первый запуск знакомой, у соперника — с записью": [(typical(m, "first", "знакомая", V.UIA), typical(m, "first", "знакомая", k + V.RECORD)) for m in ms]} if ("знакомая", k + V.RECORD) in ms[0]["first"] else {}),
-            "память, первый способ": [(x[V.UIA][0], x[k][0]) for x in c], "память, второй способ": [(x[V.UIA][1], x[k][1]) for x in c], "сборка": [(r["образы"][V.UIA][1], r["образы"][k][1]) for r in raws if k in r["образы"]]}
+            "память, первый способ": [(x[V.UIA][0], x[k][0]) for x in c], "память, второй способ": [(x[V.UIA][1], x[k][1]) for x in c], "сборка, секунд процессора": [(r["образы"][V.UIA][2], r["образы"][k][2]) for r in raws if k in r["образы"]]}
         if all(("новое дело", k) in x for x in w): found["новое дело знакомой программы"] = [(x["новое дело", V.UIA][1], x["новое дело", k][1]) for x in w]; found["новое дело, из глубины"] = [(x["новое дело, из глубины", V.UIA][1], x["новое дело", k][1]) for x in w]
         return {what: [V.side(p), p] for what, p in found.items() if p}
     out["против"] = {k: against(k) for k in dict.fromkeys((V.PLAIN, "DwarFS", best)) if k}
     return out, ms
 
 def sets(base):
-    raws = {f.parent.name.removeprefix("uia_place_"): json.loads(f.read_text()) for f in sorted(base.glob("uia_place_*/answer.json"))}; raws.pop("silesia", None); places = {s: {k: v[0] for k, v in r["место"].items()} for s, r in raws.items()}; new = [s for s in NEW if s in raws]; full = [s for s in new if f"{V.UIA}, без догадок" in places[s]]
+    raws = {f.parent.name.removeprefix("uia_place_"): json.loads(f.read_text()) for f in sorted(base.glob("uia_place_*/answer.json"))}; raws.pop("silesia", None); places = {s: {**{k: v[0] for k, v in r.get("место", {}).items()}, **({V.UIA: None} if "отказ среды" in r else {})} for s, r in raws.items()}; new = [s for s in NEW if s in raws]; full = [s for s in new if all(places[s].get(k) for k in (V.UIA, *(f"{V.UIA}, {x}" for x in ("без догадок", "только вид", "только соседи"))))]
     said, bad, missing = V.universal(places, NEW); keep, share = V.guesses(places, full); out = {"всеядность": [said, bad, missing], "догадки": keep, "догадки, доли": share, "как есть, байт": {s: r["как есть, байт"] for s, r in raws.items()}, "файлов": {s: r["файлов"] for s, r in raws.items()}, "место, байт": places, "собирался, с": {s: {k: v[1] for k, v in r["место"].items()} for s, r in raws.items()}}
-    if "programs" in places: out["догадки, доли"]["programs"] = V.guesses(places, ["programs"])[1]["programs"]
+    if places.get("programs", {}).get(V.UIA): out["догадки, доли"]["programs"] = V.guesses(places, ["programs"])[1]["programs"]
     out["подряд, МБ/с"] = {s: {k: [round(n / 1e6 / sec) for t, kind, n, sec, *_ in r["чтение подряд"] if kind == k] for k in dict.fromkeys(x[1] for x in r["чтение подряд"])} for s, r in raws.items() if r.get("чтение подряд")}
     out["вразброс, мс: середина и девять из десяти"] = {s: {k: [[a, b] for t, kind, a, b, *_ in r["чтение вразброс"] if kind == k] for k in dict.fromkeys(x[1] for x in r["чтение вразброс"])} for s, r in raws.items() if r.get("чтение вразброс")}
     for k in ("цена порядка: секунд процессора, пик памяти КБ", "место после чтений, байт", "испорчено, не считаю"): out[k] = {s: r.get(k) for s, r in raws.items()}
@@ -100,7 +101,7 @@ def life(raw, taste_price, rival=None):
     live = {n: d for n, d in plan.items() if d}; assert set(live) <= set(prices), sorted(set(live) - set(prices)); ways = V.policies(live, end, {n: prices[n][0] for n in live}, {n: prices[n][1] for n in live}, taste_price)
     delays = {k: median(v) for k, v in late.items()}; end_of_life = max(d for days in plan.values() for d in days); said, why = V.lived([max(r[1], r[2]) for r in raw["место по суткам"] if r[0] <= end_of_life], delays, rival)
     return {"ответ": said, "ответ, из чего": why, "запусков": len(pair), "из них с обоими ответами": len(whole), "ждали всего, с": {k: sum(v[k] for v in whole.values()) for k in (V.PLAIN, V.UIA)}, "дольше диска, середина, с": {k: None if math.isinf(d) else d for k, d in delays.items()}, "среда молчала, запусков": len(mute), "запусков этого рода": {k: len(v) for k, v in late.items()}, "дольше диска больше чем на 0,1 с, запусков": sum(v[V.UIA] - v[V.PLAIN] > V.SLOW for v in whole.values()),
-            "место по суткам": raw["место по суткам"], "порядок наводился, с": sum(r[3] for r in raw["место по суткам"]), "порядок наводился, секунд процессора": sum(r[4] for r in raw["место по суткам"]), "самая долгая ночь: сутки, с, секунд процессора, пик памяти КБ": max(([r[0], *r[3:]] for r in raw["место по суткам"]), key=lambda x: x[1]), "порядки, с": ways, "правило против всезнающего": ways["правило среды"] / ways["всезнающий"], "кто как часто": kinds}
+            "место по суткам": raw["место по суткам"], "порядок наводился, с": sum(r[3] for r in raw["место по суткам"]), "порядок наводился, секунд процессора": sum(r[4] for r in raw["место по суткам"]), "самая долгая ночь: сутки, с, секунд процессора, пик памяти КБ": max(([r[0], *r[3:6]] for r in raw["место по суткам"]), key=lambda x: x[1]), "посреди ночи, самое большее: сутки, байт": max(([r[0], r[6]] for r in raw["место по суткам"]), key=lambda x: x[1]), "порядки, с": ways, "правило против всезнающего": ways["правило среды"] / ways["всезнающий"], "кто как часто": kinds}
 
 def tree():
     """Дерево кода среды, названное в плане: другое — другой опыт."""
@@ -108,9 +109,12 @@ def tree():
 def main(base, to, planned=tree):
     get = lambda name: json.loads((base / name / "answer.json").read_text()); raws = [get(f"uia_launch_{x}") for x in "abc"]; every = {f.parent.name: json.loads(f.read_text()) for d in ("launch", "life", "place") for f in sorted(base.glob(f"uia_{d}*/answer.json")) if f.parent.name != "uia_place_silesia"}
     assert {r["среда собрана из"] for r in every.values()} == {planned()}, ("собран не тот код", {k: r["среда собрана из"] for k, r in every.items()})
-    out, ms = launches(raws); out["раннеры"] = [r["машина"] for r in raws]; out["наборы"] = sets(base); out["как есть, байт"] = out["наборы"]["как есть, байт"].get("programs"); best = out["состояния"]["знакомая"]["лучший годный"]; out["жизнь"] = life(get("uia_life"), 4, best and min(out["место, байт"][best])); out["среда собрана из"] = raws[0]["среда собрана из"]; n = len(ms[0]["first"][FRESH, V.UIA])
+    refused = {k: r["отказ среды"] for k, r in every.items() if "отказ среды" in r}
+    if any(k.startswith("uia_launch") for k in refused):          # правило: отказала хоть раз — «нет»; остальное читает человек
+        out = {"решение": V.NONE, "отказ среды": refused}; to.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n"); return print(out)
+    out, ms = launches(raws); out["отказ среды"] = refused; out["раннеры"] = [r["машина"] for r in raws]; out["наборы"] = sets(base); out["как есть, байт"] = out["наборы"]["как есть, байт"].get("programs"); best = out["состояния"]["знакомая"]["лучший годный"]; out["жизнь"] = {"ответ": "нет", "ответ, из чего": {"отказ среды": refused["uia_life"]}} if "uia_life" in refused else life(get("uia_life"), 4, best and min(out["место, байт"][best])); out["среда собрана из"] = raws[0]["среда собрана из"]; n = len(ms[0]["first"][FRESH, V.UIA])
     # три исхода: да; нет — среда хоть раз отдала не то; не снято — задание не дошло до последней сверки
-    def intact(r, count, checks): return "нет" if differ(r, count) else "да" if len(r["сверки"]) == checks else "не снято"
-    sure = {**{f"запуск, раннер {x}": intact(r, n, 2 + 2 * ROUNDS) for x, r in zip("abc", raws)}, "жизнь": intact(every["uia_life"], n, 3), **{s: intact(every[f"uia_place_{s}"], k, 4 if s == "releases" else 7) for s, k in out["наборы"]["файлов"].items()}}; out["все байты на месте"] = sure; out["заданий"] = [len(sure), JOBS]
+    def intact(r, count, checks): return "нет" if differ(r, count) or "отказ среды" in r else "да" if len(r["сверки"]) == checks else "не снято"
+    sure = {**{f"запуск, раннер {x}": intact(r, n, 2 + 2 * ROUNDS) for x, r in zip("abc", raws)}, "жизнь": intact(every["uia_life"], n, 3), **{s: intact(every[f"uia_place_{s}"], k, 5 if s == "releases" else 8) for s, k in out["наборы"]["файлов"].items()}}; out["все байты на месте"] = sure; out["заданий"] = [len(sure), JOBS]
     to.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n"); print(out["решение"]); [print(s, r["ответ"], r["запуск"], r["место"], r["лучший годный"], r["меньше его на"]) for s, r in out["состояния"].items()]; print(out["наборы"]["всеядность"], out["наборы"]["догадки"])
 if __name__ == "__main__": main(Path(sys.argv[1]), Path(sys.argv[2]))

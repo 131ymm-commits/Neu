@@ -30,10 +30,11 @@ def answer(machines, state):
     end = "нет" if not all(m["same"] for m in machines) or us == LATE or FAST in smaller else "на границе" if us == EDGE or EDGE in smaller else "да"
     passing = {k: size for k, (e, size) in rivals.items() if e == FAST}; best = min(passing, key=passing.get) if passing else None
     return end, {"запуск": us, "место": place, "готовые": rivals, "лучший годный": best, "меньше его на": None if best is None else 1 - place / passing[best]}
+NONE = "не даёт, беру готовый вид"
 def verdict(machines):
     """Решение по обоим состояниям."""
     rows = {s: answer(machines, s) for s in STATES}; a, b = (rows[s][0] for s in STATES)
-    return {("да", "да"): "среда даёт больше готового", ("нет", "да"): "даёт, только когда остыла", ("да", "нет"): "даёт, только пока ею пользуются", ("нет", "нет"): "не даёт, беру готовый вид"}.get((a, b), "не решено"), rows
+    return {("да", "да"): "среда даёт больше готового", ("нет", "да"): "даёт, только когда остыла", ("да", "нет"): "даёт, только пока ею пользуются", ("нет", "нет"): NONE}.get((a, b), "не решено"), rows
 
 def side(pairs):
     """Обязательный список: pairs — на раннер (у среды, у соперника), меньше — лучше."""
@@ -42,7 +43,7 @@ def side(pairs):
 
 def universal(places, new):
     """places — {набор: {вид: байт}}. Среда «всеядна», если ни на одном новом наборе она, только что уложенная, не больше DwarFS с его умолчаниями. Чужие байты (места нет) — тоже «больше». Ответ, наборы, где это не так, и наборы, которых не сняли: пока такие есть, «всеядна» не говорю."""
-    missing = [s for s in new if s not in places or UIA not in places[s] or places[s].get("DwarFS") is None]
+    missing = [s for s in new if s not in places or UIA not in places[s] or places[s][UIA] is not None and places[s].get("DwarFS") is None]
     bad = [s for s in new if s not in missing and (places[s][UIA] is None or places[s][UIA] > places[s]["DwarFS"])]; return "не всеядна" if bad else "не решено" if missing else "всеядна", bad, missing
 def guesses(places, new):
     """Доля места, которую даёт каждая догадка, — среднее по двум порядкам включения. Догадка остаётся, если хотя бы на одном новом наборе это не меньше сотой."""

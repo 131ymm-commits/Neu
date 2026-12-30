@@ -38,7 +38,7 @@ def answers(out):
     return table(["среда", "ответ", "место, МБ", "запуск", "лучший годный готовый вид", "его место, МБ", "среда меньше его на"], rows)
 def against(out):
     """Обязательный список: все строки, какие посчитал разбор, без выбора."""
-    rivals = list(out["против"]); unit = {"сборка": (1, 0, "с"), "память, первый способ": (1024 / 1e6, 0, "МБ"), "память, второй способ": (1024 / 1e6, 0, "МБ")}; what = dict.fromkeys(w for r in rivals for w in out["против"][r]); rows = []
+    rivals = list(out["против"]); unit = {"сборка, секунд процессора": (1, 0, "с"), "память, первый способ": (1024 / 1e6, 0, "МБ"), "память, второй способ": (1024 / 1e6, 0, "МБ")}; what = dict.fromkeys(w for r in rivals for w in out["против"][r]); rows = []
     for w in what:
         k, d, u = unit.get(w, (1000, 0, "мс")); ours = next(out["против"][r][w][1] for r in rivals if w in out["против"][r]); line = [f"{w}, {u}", span([p[0] for p in ours], k, d)]
         for r in rivals: x = out["против"][r].get(w); line += [f"{span([p[1] for p in x[1]], k, d)} — среда **{x[0]}**" if x else "—"]

@@ -1,7 +1,7 @@
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use std::time::Instant;
-use uia::mind::{Order, Taste, costs, foresee, settle, tick, weight};
+use uia::mind::{Order, Taste, costs, foresee, roomy, settle, tick, weight};
 use uia::store::{Kind, Shared, read_all};
 use uia::{core::Entry, mount};
 
@@ -25,7 +25,8 @@ fn number<T: std::str::FromStr>(x: Option<&&str>, or: T) -> io::Result<T> {
 
 fn run(a: &[&str]) -> io::Result<()> {
     let mut taste = Taste::default();
-    let open = |dir: &str| Shared::open(Path::new(dir));
+    // новое хранилище заводит только `pack`: остальным опечатка в имени не должна подсунуть пустое
+    let open = |dir: &str| if a[0] == "pack" || Path::new(dir).join("log").exists() { Shared::open(Path::new(dir)) } else { Err(io::Error::other(format!("здесь нет хранилища: {dir}"))) };
     match a {
         ["pack", dir, from, rest @ ..] => {
             taste.pack = number(rest.first(), taste.pack)?;
@@ -66,6 +67,7 @@ fn run(a: &[&str]) -> io::Result<()> {
         }
         ["tick", dir, days] => {
             let s = open(dir)?;
+            if !roomy(&s)? { println!("свободного места меньше, чем занимает хранилище: ночная работа ждёт") }
             let n = tick(&s, mount::now() + number::<u64>(Some(days), 0)? * 86_400, taste)?;
             println!("переложено групп: {n}, место: {}", s.place()?)
         }

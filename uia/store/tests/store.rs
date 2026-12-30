@@ -5,7 +5,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use uia::codec::{Codec, Effort, LZMA_TEXT};
 use uia::forms::AS_IS;
-use uia::mind::{Taste, cool, foresee, learn, settle, tick};
+use uia::mind::{Order, Taste, cool, foresee, learn, settle, tick};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
@@ -25,6 +25,13 @@ fn fresh(name: &str) -> PathBuf {
     let _ = fs::remove_dir_all(&d);
     fs::create_dir_all(&d).unwrap();
     d
+}
+
+/// Хранилище на диске, который ничего не стоит: решения зависят от работы процессора, а не от того, чем диск занят сейчас.
+fn still(dir: &Path) -> Shared {
+    let s = Shared::open(dir).unwrap();
+    s.rig.still.store(true, Ordering::Relaxed);
+    s
 }
 
 /// Две похожие «программы» со сдвигом, записи, текст, шум, пустой файл, нули, ссылка, вложенные папки.
@@ -269,6 +276,177 @@ fn base_stays() {
     for p in [src, dir] { fs::remove_dir_all(p).unwrap() }
 }
 
+/// Пока место страницы держат в руках, оно не исчезнет: упаковку можно и освободить, и подмести за ней, но диску она
+/// достанется не раньше, чем её дочитают.
+#[test]
+fn readers_finish() {
+    let (src, dir) = (fresh("held-src"), fresh("held"));
+    tree(&src, &mut Dice(77));
+    let s = Shared::open(&dir).unwrap();
+    s.add(&src).unwrap();
+    let pages: Vec<u32> = (0..s.read().src.len() as u32).collect();
+    let lay = || s.lay(&[pages.clone()], |_| HOME, |s, _, _| Some(Choice { form: AS_IS, codec: LZMA_TEXT, bytes: LZMA_TEXT.pack(&read_all(&s.env.cells.desk, &s.find(&pages)?)?, &[], Effort::Full), base: vec![] })).unwrap().0[0];
+    let first = lay();
+    let held = s.read().find(&pages).unwrap();
+    let right = read_all(&s.desk(), &held).unwrap();
+    lay();
+    assert_eq!(s.retire(&[first]).unwrap(), 1);
+    s.sweep().unwrap();
+    s.desk().clear();
+    let full = s.place().unwrap();
+    assert!(read_all(&s.desk(), &held) == Some(right), "место исчезло, пока его держали");
+    drop(held);
+    s.desk().clear();
+    // последним упаковку отпускает поток, который её распаковывал, а он ещё может заканчивать
+    let began = Instant::now();
+    while s.place().unwrap() >= full { assert!(began.elapsed() < Duration::from_secs(20), "дочитанное диску не вернулось"); std::thread::sleep(Duration::from_millis(5)) }
+    for p in [src, dir] { fs::remove_dir_all(p).unwrap() }
+}
+
+/// Работу оборвали между укладкой копии и записью о том, чья она: ближайшая ночь ничью копию убирает.
+#[test]
+fn nobodys_copy() {
+    let (src, dir) = (fresh("lost-src"), fresh("lost"));
+    tree(&src, &mut Dice(5));
+    let truth = truth(&src);
+    let s = Shared::open(&dir).unwrap();
+    s.add(&src).unwrap();
+    settle(&s, 1_800_000_000, Taste::default()).unwrap();
+    let pages: Vec<u32> = (0..40).collect();
+    let copies = || s.read().env.cells.info.iter().flatten().filter(|p| p.spec.step == COPY).count();
+    s.lay(&[pages.clone()], |_| COPY, |s, _, _| Some(Choice { form: AS_IS, codec: LZMA_TEXT, bytes: LZMA_TEXT.pack(&read_all(&s.env.cells.desk, &s.find(&pages)?)?, &[], Effort::Full), base: vec![] })).unwrap();
+    assert_eq!(copies(), 1);
+    assert!(tick(&s, 1_800_000_000, Taste::default()).unwrap() > 0 && copies() == 0, "ничья копия осталась");
+    assert_eq!(all(&s), Some(truth));
+    for p in [src, dir] { fs::remove_dir_all(p).unwrap() }
+}
+
+/// Диск изредка замирает на четверть секунды. На какое бы чтение остановка ни пришлась, решения она не меняет.
+#[test]
+fn one_stall_decides_nothing() {
+    let dir = fresh("stall");
+    let (src, store, one) = (dir.join("src"), dir.join("store"), dir.join("one"));
+    fs::create_dir_all(&src).unwrap();
+    fs::copy(env!("CARGO_BIN_EXE_uia"), src.join("program")).unwrap();
+    let (now, taste) = (1_800_000_000, Taste::default());
+    let (node, guess) = {
+        let s = Shared::open(&store).unwrap();
+        s.add(&src).unwrap();
+        settle(&s, now, taste).unwrap();
+        foresee(&s).unwrap();
+        let r = s.read();
+        (r.groups[0].node, r.groups[0].touched.clone())
+    };
+    for k in 0.. {
+        let _ = fs::remove_dir_all(&one);
+        fs::create_dir_all(&one).unwrap();
+        for f in ["log", "packs"] { fs::copy(store.join(f), one.join(f)).unwrap(); }
+        let s = still(&one);
+        *s.rig.reads.lock().unwrap() = [vec![255], vec![0; k]].concat();
+        learn(&s, node, guess.clone(), true, now, taste).unwrap();
+        let first = s.read().groups[0].step;
+        tick(&s, now + 86_400, taste).unwrap();
+        assert_eq!((first, s.read().groups[0].step), (1, 1), "остановка на чтении {k}");
+        // столько чтений не понадобилось: перебраны все
+        if !s.rig.reads.lock().unwrap().is_empty() { assert!(k > 6, "{k}"); break }
+    }
+    fs::remove_dir_all(dir).unwrap();
+}
+
+/// Диск почти полон. Новое ложится прежде, чем освобождается старое, поэтому дома и глубина ждут, пока места не станет
+/// довольно, а нужное лежит в быстрых копиях. Кончилось место посреди работы — всё читается, недописанное возвращается
+/// диску сразу, а потом работа доделывается.
+#[test]
+fn full_disk() {
+    let dir = fresh("full");
+    let (src, store) = (dir.join("src"), dir.join("store"));
+    fs::create_dir_all(&src).unwrap();
+    fs::copy(env!("CARGO_BIN_EXE_uia"), src.join("program")).unwrap();
+    let was = HashMap::from([(PathBuf::from("program"), fs::read(src.join("program")).unwrap())]);
+    let (now, day, taste) = (1_800_000_000, 86_400, Taste { pack: 32, price: 1, ..Default::default() });
+    let s = still(&store);
+    s.add(&src).unwrap();
+    settle(&s, now, taste).unwrap();
+    foresee(&s).unwrap();
+    let free = |said: u64, left: u64| *s.rig.free.lock().unwrap() = Some((said, left));
+    let sound = |place: u64| { s.desk().clear(); assert!(s.place().unwrap() <= place && all(&s).unwrap() == was, "занято {} вместо {place}", s.place().unwrap()) };
+    let (node, cold, much) = (s.read().groups[0].node, s.place().unwrap(), u64::MAX);
+    let start: Vec<(u32, u32)> = (0..640).filter(|b| b % 32 < 8).map(|b| (node, b)).collect();
+    free(much, 100_000);
+    assert!(learn(&s, node, start.clone(), true, now, taste).is_err(), "копии влезли");
+    sound(cold + 8192);
+    free(much, much);
+    learn(&s, node, start, true, now, taste).unwrap();
+    let (noon, laid) = (s.place().unwrap(), house(&s, 0));
+    assert!(noon > cold + 100_000 && laid.4 > 0);
+    free(noon - 1, much);
+    assert_eq!(tick(&s, now + day, taste).unwrap(), 0, "работает, хотя места нет");
+    assert_eq!((house(&s, 0), s.place().unwrap()), (laid, noon));
+    // место кончается то раньше, то позже: на плотном доме, на быстром, в глубине
+    for (days, home) in [(1, BRISK), (4000, HOME)] {
+        let mut failed = 0;
+        for left in (0..).map(|k| k * cold / 6) {
+            free(much, left);
+            if tick(&s, now + days * day, taste).is_ok() { break }
+            sound(noon + noon / 16);
+            failed += 1;
+        }
+        assert!(failed > 1 && house(&s, 0).2 == [home] && house(&s, 0).4 == 0, "{failed}, {:?}", house(&s, 0));
+        free(much, much);
+        assert_eq!(tick(&s, now + days * day, taste).unwrap(), 0);
+        sound(noon);
+    }
+    fs::remove_dir_all(dir).unwrap();
+}
+
+/// Опечатка в имени: заводит хранилище только `pack`, остальные команды отказываются и ничего не оставляют.
+#[test]
+fn no_store_here() {
+    let dir = fresh("typo");
+    let run = |a: &[&str]| std::process::Command::new(env!("CARGO_BIN_EXE_uia")).args(a).current_dir(&dir).output().unwrap().status.success();
+    fs::create_dir(dir.join("src")).unwrap();
+    fs::write(dir.join("src/a"), "а").unwrap();
+    for a in [&["mount", "нет", "src"][..], &["check", "нет"], &["check", "нет", "src"], &["unpack", "нет", "новое"], &["tick", "нет", "1"], &["miss", "нет"], &["show", "нет"]] {
+        assert!(!run(a) && !dir.join("нет").exists(), "{a:?}");
+    }
+    assert!(run(&["pack", "есть", "src"]) && run(&["check", "есть", "src"]) && run(&["show", "есть"]));
+    fs::remove_dir_all(dir).unwrap();
+}
+
+/// Программа каждый день просит ещё по странице из каждой упаковки. За раз уходит горстка, но в счёт идут и ушедшие
+/// раньше: прежних копий в упаковке всегда меньше шестнадцатой части.
+#[test]
+fn drop_by_drop() {
+    let mut d = Dice(88);
+    let dir = fresh("drops");
+    let (src, store) = (dir.join("src"), dir.join("store"));
+    fs::create_dir_all(&src).unwrap();
+    let words: Vec<Vec<u8>> = (0..3000).map(|_| (0..3 + d.roll(7)).map(|_| b'a' + d.roll(26) as u8).chain([b' ']).collect()).collect();
+    let text: Vec<u8> = (0..400_000).flat_map(|_| words[d.roll(3000) as usize].clone()).take(512 * PAGE).collect();
+    fs::write(src.join("program"), &text).unwrap();
+    fs::set_permissions(src.join("program"), std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+    // без образцов: их держат другие
+    let (taste, now, day) = (Taste { pack: 64, price: 1, order: Order::File, ..Default::default() }, 1_800_000_000, 86_400);
+    let s = still(&store);
+    s.add(&src).unwrap();
+    settle(&s, now, taste).unwrap();
+    let node = (1..).find(|&n| s.read().nodes[n as usize].name == "program").unwrap();
+    for t in 0..12 {
+        learn(&s, node, (0..8).map(|k| (node, k * 64 + 5 * t as u32)).collect(), true, now + t * day, taste).unwrap();
+        assert_eq!(tick(&s, now + t * day, taste).unwrap(), 1);
+        let r = s.read();
+        let mut live: HashMap<u32, usize> = HashMap::new();
+        for l in r.home.iter().flatten() { *live.entry(l.pack).or_default() += 1 }
+        for p in r.env.cells.info.iter().flatten() {
+            let (all, here) = (p.spec.pages as usize, live.get(&p.id).copied().unwrap_or(0));
+            assert!((all - here) * 16 < all, "сутки {t}: в упаковке {} живых {here} из {all}", p.id);
+        }
+    }
+    s.desk().clear();
+    assert_eq!(all(&s).unwrap(), HashMap::from([(PathBuf::from("program"), text)]));
+    fs::remove_dir_all(dir).unwrap();
+}
+
 /// Дом не сносят, пока страницу читают из копии: копию однажды уберут, и вернуться будет некуда. Переезд дома копию не
 /// отнимает.
 #[test]
@@ -342,7 +520,7 @@ fn warm_cold_warm() {
     fs::copy(env!("CARGO_BIN_EXE_uia"), src.join("program")).unwrap();
     let was = HashMap::from([(PathBuf::from("program"), fs::read(src.join("program")).unwrap())]);
     let taste = Taste::default();
-    let s = Shared::open(&store).unwrap();
+    let s = still(&store);
     s.add(&src).unwrap();
     settle(&s, 1_800_000_000, taste).unwrap();
     assert_eq!(foresee(&s).unwrap(), 1);
@@ -392,7 +570,7 @@ fn warm_cold_warm() {
     assert!(step() == 1 && house(&s, 0).4 == need && !house(&s, 0).3);
     assert_eq!(all(&s).unwrap(), was);
     drop(s);
-    let s = Shared::open(&store).unwrap();
+    let s = still(&store);
     assert!(s.read().groups[0].step == 1 && all(&s).unwrap() == was, "после открытия заново");
     // покоя нет, но копии, которые не окупаются, уходят и без него
     assert!(cool(&s, later + 1, taste).unwrap() == 0 && s.read().groups[0].step == 1);
@@ -427,7 +605,7 @@ fn neighbours() {
     fs::write(src.join("paper"), (0..1200).flat_map(|_| page(&mut d)).collect::<Vec<u8>>()).unwrap();
     let was: HashMap<PathBuf, Vec<u8>> = ["a", "b", "c", "kin", "twin", "paper"].iter().map(|n| (PathBuf::from(n), fs::read(src.join(n)).unwrap())).collect();
     let (taste, now, day) = (Taste::default(), 1_800_000_000, 86_400);
-    let s = Shared::open(&store).unwrap();
+    let s = still(&store);
     s.add(&src).unwrap();
     settle(&s, now, taste).unwrap();
     let node = |name: &str| s.read().nodes.iter().position(|n| n.name == name).unwrap() as u32;
@@ -470,6 +648,30 @@ fn neighbours() {
     fs::remove_dir_all(dir).unwrap();
 }
 
+/// Программу ни разу не запускали, и она уходит в глубину, как только та возвращает хоть сколько-то места. Страницы, с
+/// которых начался бы её запуск, остаются дома: среда угадала их по строению. Как быстра машина, здесь всё равно.
+#[test]
+fn start_stays_home() {
+    let dir = fresh("start");
+    let (src, store) = (dir.join("src"), dir.join("store"));
+    fs::create_dir_all(&src).unwrap();
+    fs::copy(env!("CARGO_BIN_EXE_uia"), src.join("program")).unwrap();
+    let (taste, now) = (Taste { pack: 32, price: 1_000_000, ..Default::default() }, 1_800_000_000);
+    let s = still(&store);
+    s.add(&src).unwrap();
+    settle(&s, now, Taste { rest: 4, ..taste }).unwrap();
+    assert_eq!(foresee(&s).unwrap(), 1);
+    assert!(tick(&s, now + 8000 * 86_400, taste).unwrap() > 0);
+    let r = s.read();
+    let start: std::collections::HashSet<u32> = r.pages_of(&r.groups[0].touched).into_iter().collect();
+    let size = |i: usize| r.env.cells.info[r.home[i].unwrap().pack as usize].as_ref().unwrap().spec.pages as usize;
+    let (at_start, rest): (Vec<usize>, Vec<usize>) = (0..r.src.len()).partition(|&i| start.contains(&(i as u32)));
+    assert!(rest.iter().filter(|&&i| size(i) > 8 * taste.pack).count() > rest.len() / 2, "глубины нет");
+    assert!(at_start.len() > 5 && at_start.iter().all(|&i| size(i) <= taste.pack), "начало запуска ушло в глубину");
+    drop(r);
+    fs::remove_dir_all(dir).unwrap();
+}
+
 /// Глубина: к чему давно не подходили, переезжает в большие упаковки, и место возвращается; нужное программе остаётся дома.
 /// Порядок наводится один раз. Прочитанное недавно не переезжает. Понадобившееся программе из глубины возвращается. Где
 /// места не выиграть, среда не становится больше.
@@ -485,7 +687,7 @@ fn deep_and_back() {
     for name in ["read", "unread", "leafed"] { fs::write(src.join(name), (0..3000).flat_map(|_| words[d.roll(400) as usize].clone()).collect::<Vec<u8>>()).unwrap() }
     let was: HashMap<PathBuf, Vec<u8>> = ["program", "read", "unread", "leafed"].iter().map(|n| (PathBuf::from(n), fs::read(src.join(n)).unwrap())).collect();
     let (taste, now, day) = (Taste { pack: 32, ..Default::default() }, 1_800_000_000, 86_400);
-    let s = Shared::open(&store).unwrap();
+    let s = still(&store);
     s.add(&src).unwrap();
     settle(&s, now, Taste { rest: 4, ..taste }).unwrap();
     foresee(&s).unwrap();
@@ -534,7 +736,7 @@ fn deep_and_back() {
     }
     assert_eq!(all(&s).unwrap(), was);
     drop(s);
-    let s = Shared::open(&store).unwrap();
+    let s = still(&store);
     assert!(all(&s).unwrap() == was && tick(&s, last, taste).unwrap() == 0, "после открытия заново");
     drop(s);
     // где место не вернуть, среда остаётся как была: шум не ужать, а на прежнюю версию опирается нынешняя, которая нужна вся
@@ -549,7 +751,7 @@ fn deep_and_back() {
             fs::write(src.join("b"), &x).unwrap();
         }
         let was: HashMap<PathBuf, Vec<u8>> = fs::read_dir(&src).unwrap().map(|e| e.unwrap()).map(|e| (PathBuf::from(e.file_name()), fs::read(e.path()).unwrap())).collect();
-        let s = Shared::open(&store).unwrap();
+        let s = still(&store);
         s.add(&src).unwrap();
         settle(&s, now, taste).unwrap();
         foresee(&s).unwrap();

@@ -30,7 +30,7 @@ assert out["решение"] == "среда даёт больше готовог
 assert abs(m["first"]["знакомая", "DwarFS"]["п0"] - 0.30002) < 1e-9 and abs(m["again"]["знакомая", V.PLAIN]["п1"] - 0.101 / 5 - 2e-5 / 5) < 1e-9 and m["place"][HARD] == 472
 assert out["состояния"]["знакомая"]["лучший годный"] == SMALL and abs(out["состояния"]["знакомая"]["меньше его на"] - (1 - 430 / 470)) < 1e-9 and out["запуск"]["знакомая, DwarFS"]["по правилу"] == V.LATE
 assert abs(out["запуск"]["знакомая, DwarFS"]["дольше диска, первый, с"][0] - 0.2) < 1e-9 and out["запуск"]["новая, УИА"]["прочитано с диска, МБ, сумма"] == [sum(5.0 + i for i in range(6))] * 3
-a = out["против"]["DwarFS"]; assert a["новое дело знакомой программы"][0] == "хуже" and a["память, первый способ"][0] == "лучше" and a["первый запуск знакомой"][0] == "лучше" and a["сборка"][0] == "хуже" and out["против"][V.PLAIN]["память, первый способ"][0] == "наравне" and "сборка" not in out["против"][V.PLAIN]
+a = out["против"]["DwarFS"]; assert a["новое дело знакомой программы"][0] == "хуже" and a["память, первый способ"][0] == "лучше" and a["первый запуск знакомой"][0] == "лучше" and a["сборка, секунд процессора"][0] == "хуже" and out["против"][V.PLAIN]["память, первый способ"][0] == "наравне" and "сборка, секунд процессора" not in out["против"][V.PLAIN]
 assert set(out["против"]) == {V.PLAIN, BLOCK, SMALL}
 assert a["первый запуск знакомой, у соперника — с записью"][0] == "лучше" and out["против"][V.PLAIN]["первый запуск знакомой, у соперника — с записью"][0] == "наравне" and out["служебный процесс, секунд процессора на запуск: до ответа и с уроком"]["новая"] == [[0.1, 0.3]] * 3
 # место знакомой — наибольшее из всего после первой ночи; до ночи и после остывания выше, но это другие состояния
@@ -49,7 +49,10 @@ try: A.launches(cut); raise SystemExit("не остановился на сня�
 except AssertionError as e: assert "не целиком" in str(e), e
 for torn_at in range(2 + 2 * ROUNDS): other = three(); other[2]["сверки"][torn_at][1] = "Error: разница: п3"; assert A.launches(other)[0]["решение"] == "не даёт, беру готовый вид", "чужие байты в любой из сверок — нет"
 more = three(); more[0]["запуски"] += [[ROUNDS + 1, *r[1:]] for r in more[0]["запуски"] if r[0] == 1]
-for wrong, why in ((more, "не целиком"), ([{**r, "сверки": r["сверки"][:-1]} for r in three()], "не целиком"), ([{**r, "дела": [x for x in r["дела"] if x[0] < ROUNDS]} for r in three()], "дело снято"), ([{**r, "память": [x for x in r["память"] if x["круг"] < ROUNDS]} for r in three()], "память снята")):
+for wrong, why in ((more, "не целиком"), ([{**r, "сверки": r["сверки"][:-1]} for r in three()], "не целиком"), ([{**r, "дела": [x for x in r["дела"] if x[0] < ROUNDS]} for r in three()], "дело снято"), ([{**r, "память": [x for x in r["память"] if x["круг"] < ROUNDS]} for r in three()], "память снята"),
+                   # пропал средний круг, пропал вид, лишний круг
+                   ([{**r, "дела": [x for x in r["дела"] if x[0] != 2]} for r in three()], "дело снято"), ([{**r, "память": [x for x in r["память"] if x["круг"] != 2]} for r in three()], "память снята"), ([{**r, "дела": [x for x in r["дела"] if not (x[0] == 2 and x[3] == "п1" and x[2] == "DwarFS")]} for r in three()], "дело снято"),
+                   ([{**r, "дела": [x for x in r["дела"] if not (x[3] == "п1" and x[2] == "DwarFS")]} for r in three()], "дело снято"), ([{**r, "память": r["память"] + r["память"][:1]} for r in three()], "память снята")):
     try: A.launches(wrong); raise SystemExit("не остановился: " + why)
     except AssertionError as e: assert why in str(e), e
 # оборванное дело в середину не идёт и названо
@@ -57,21 +60,21 @@ w = A.works(raw(torn=("новое дело", V.UIA, "п2"))); assert w["ново
 assert A.crowd(raw())["DwarFS"] == [1052, 520, 550, 0]
 
 # наборы
-def one(ours, theirs, none=100, form=90, near=95): return {"зерно": 1, "среда собрана из": "x", "как есть, байт": 200, "файлов": 3, "сверки": [["", "совпало файлов: 3"]] * 7, "место": {V.UIA: [ours, 1], A.DEEP: [ours - 5, 2], f"{V.UIA}, без догадок": [none, 1], f"{V.UIA}, только вид": [form, 1], f"{V.UIA}, только соседи": [near, 1], "DwarFS": [theirs, 1], "телефон": [None, 1]},
+def one(ours, theirs, none=100, form=90, near=95): return {"зерно": 1, "среда собрана из": "x", "как есть, байт": 200, "файлов": 3, "сверки": [["", "совпало файлов: 3"]] * 8, "место": {V.UIA: [ours, 1], A.DEEP: [ours - 5, 2], f"{V.UIA}, без догадок": [none, 1], f"{V.UIA}, только вид": [form, 1], f"{V.UIA}, только соседи": [near, 1], "DwarFS": [theirs, 1], "телефон": [None, 1]},
     "чтение подряд": [[1, V.UIA, 200_000_000, 2.0, 1, None, None], [2, V.UIA, 200_000_000, 1.0, 1, None, None], [1, "DwarFS", 200_000_000, 0.5, 1, None, None], [2, "DwarFS", 200_000_000, 0.4, 1, None, None]], "чтение вразброс": [[1, V.UIA, 5.0, 9.0, 20.0, 1], [1, "DwarFS", 25.0, 40.0, 90.0, 1]], "место после чтений, байт": {V.UIA: 9_000_000, A.DEEP: 7_000_000}}
 with tempfile.TemporaryDirectory() as d:
     base = Path(d); put = lambda name, x: ((base / name).mkdir(), (base / name / "answer.json").write_text(json.dumps(x, ensure_ascii=False)))
-    whole = {s: one(80, 90) for s in ("programs", "system", "sources", "weights", "weights8")}; whole["text"] = one(95, 90); own = one(80, 90); [own["место"].pop(k) for k in list(own["место"]) if "УИА, " in k and k != A.DEEP]; own["сверки"] = own["сверки"][:4]; whole["releases"] = own; whole["silesia"] = one(1, 2)
+    whole = {s: one(80, 90) for s in ("programs", "system", "sources", "weights", "weights8")}; whole["text"] = one(95, 90); own = one(80, 90); [own["место"].pop(k) for k in list(own["место"]) if "УИА, " in k and k != A.DEEP]; own["сверки"] = own["сверки"][:5]; whole["releases"] = own; whole["silesia"] = one(1, 2)
     for s, x in whole.items(): put(f"uia_place_{s}", x)
     s = A.sets(base); assert s["всеядность"] == ["не всеядна", ["text"], []] and s["догадки"] == {"вид": "оставляю", "соседи": "оставляю"} and "silesia" not in s["место, байт"] and "releases" not in s["догадки, доли"] and "programs" in s["догадки, доли"] and s["подряд, МБ/с"]["text"][V.UIA] == [100, 200] and s["вразброс, мс: середина и девять из десяти"]["text"][V.UIA] == [[5.0, 9.0]]
     # жизнь: одна программа каждый день, одна однажды; копия 1 МБ, подъём 50 мс без неё и 10 с нею
     plan = {"а": list(range(1, 91)), "б": [3], "в": []}; rows = [[d, n, k, 0.05 if k == V.PLAIN else 0.25 if d == ds[0] else 0.04, 1.0] for n, ds in plan.items() for d in ds for k in (V.PLAIN, V.UIA)]; first_night = {"устройство": {"1": ["не та ночь"], "90": device()}, "сверки": [["", FINE]] * 3, "среда собрана из": "x"}
-    story = {**first_night, "расписание": plan, "жизнь": rows, "место по суткам": [[d, 100, 90, *((2.0, 5.0) if d == 90 else (1.0, 3.0)), 9] for d in (*range(1, 91), 365)]}; x = A.life(story, 4)
-    assert x["запусков"] == 91 and x["дольше диска, середина, с"] == {"в первый раз": 0.2, "каждый день": -0.010000000000000002} and x["дольше диска больше чем на 0,1 с, запусков"] == 2 and x["порядок наводился, с"] == 92 and x["порядок наводился, секунд процессора"] == 275 and x["самая долгая ночь: сутки, с, секунд процессора, пик памяти КБ"] == [90, 2.0, 5.0, 9] and x["среда молчала, запусков"] == 0 and x["порядки, с"]["правило среды"] <= 2 * x["порядки, с"]["всезнающий"]
+    story = {**first_night, "расписание": plan, "жизнь": rows, "место по суткам": [[d, 100, 90, *((2.0, 5.0) if d == 90 else (1.0, 3.0)), 9, 130 if d == 7 else 120] for d in (*range(1, 91), 365)]}; x = A.life(story, 4)
+    assert x["запусков"] == 91 and x["дольше диска, середина, с"] == {"в первый раз": 0.2, "каждый день": -0.010000000000000002} and x["дольше диска больше чем на 0,1 с, запусков"] == 2 and x["порядок наводился, с"] == 92 and x["порядок наводился, секунд процессора"] == 275 and x["самая долгая ночь: сутки, с, секунд процессора, пик памяти КБ"] == [90, 2.0, 5.0, 9] and x["посреди ночи, самое большее: сутки, байт"] == [7, 130] and x["среда молчала, запусков"] == 0 and x["порядки, с"]["правило среды"] <= 2 * x["порядки, с"]["всезнающий"]
     # в первый раз 0,2 с — с задержкой; без этих запусков дело решает место: до ночи 100 байт, после 90
     assert x["ответ"] == "нет" and x["ответ, из чего"]["с задержкой"] == ["в первый раз"] and x["ответ, из чего"]["наибольшее место"] == 100
     quick = {**story, "жизнь": [[*r[:3], 0.05 if r[2] == V.PLAIN else 0.06, 1.0] for r in rows]}; assert [A.life(quick, 4, rival)["ответ"] for rival in (None, 101, 100)] == ["да", "да", "нет"]
-    late = {**quick, "место по суткам": [[d, 100, 90 if d < 91 else 500, 1.0, 1.0, 9] for d in (*range(1, 91), 365)]}; assert A.life(late, 4, 101)["ответ"] == "да", "смотрим только сутки, когда программы запускали"
+    late = {**quick, "место по суткам": [[d, 100, 90 if d < 91 else 500, 1.0, 1.0, 9, 120] for d in (*range(1, 91), 365)]}; assert A.life(late, 4, 101)["ответ"] == "да", "смотрим только сутки, когда программы запускали"
     # молчание среды — бесконечная задержка: большинство запусков этого рода молчит — ответ «нет»; диск молчит — запуск не считается
     hush = lambda k, days: {**quick, "жизнь": [[*r[:3], None, 1.0] if r[1] == "а" and r[2] == k and r[0] in days else r for r in quick["жизнь"]]}; y = A.life(hush(V.UIA, range(2, 60)), 4); assert y["ответ"] == "нет" and y["ответ, из чего"]["с задержкой"] == ["каждый день"] and y["среда молчала, запусков"] == 58 and y["дольше диска, середина, с"]["каждый день"] is None
     y = A.life(hush(V.UIA, range(2, 30)), 4); assert y["ответ"] == "да" and y["среда молчала, запусков"] == 28; y = A.life(hush(V.PLAIN, range(2, 60)), 4); assert y["ответ"] == "да" and y["запусков этого рода"]["каждый день"] == 31 and y["среда молчала, запусков"] == 0
@@ -82,15 +85,21 @@ with tempfile.TemporaryDirectory() as d:
     import sheets as T; shown = "\n\n".join(f(r) for f in (T.launch, T.answers, T.chances, T.path, T.nights, T.against, T.works, T.memory, T.places, T.shares, T.reading, T.after, T.order, T.life, T.policies)); assert "None" not in shown and "nan" not in shown and "0 → 9" in T.after(r), shown
     if "-v" in sys.argv: print(shown)
     # ожидания: исход каждого из двадцати считается, и там, где ответ известен, он тот
-    import expected as E; got = E.outcomes(r); assert sorted(got) == list(range(1, E.N + 1)); fine = {n: f for n, (seen, f) in got.items()}; assert fine[1] and fine[12] and fine[13] and fine[16] and fine[17] and fine[20] and fine[10] and fine[9] and not fine[4], fine
+    import expected as E; got = E.outcomes(r); assert sorted(got) == list(range(1, E.N + 1)); fine = {n: f for n, (seen, f) in got.items()}; assert not [n for n, (seen, f) in got.items() if seen == "числа нет"], got; assert fine[1] and fine[12] and fine[13] and fine[16] and fine[17] and fine[20] and fine[10] and fine[9] and not fine[4], fine
     assert set(r["все байты на месте"].values()) == {"да"} and r["заданий"] == [11, 11], r["все байты на месте"]
     def again(x, planned=same): (base / "uia_place_text/answer.json").write_text(json.dumps(x, ensure_ascii=False)); A.main(base, base / "r.json", planned); return json.loads((base / "r.json").read_text())
-    text = whole["text"]; bad = again({**text, "сверки": text["сверки"][:6] + [["после чтений", "Error"]]}); assert bad["все байты на месте"]["text"] == "нет" and not E.outcomes(bad)[20][1]
-    bad = again({**text, "сверки": text["сверки"][:5]}); assert bad["все байты на месте"]["text"] == "не снято" and not E.outcomes(bad)[20][1], "оборванное задание — не чужие байты"
+    text = whole["text"]; bad = again({**text, "сверки": text["сверки"][:7] + [["в глубине, после чтений", "Error"]]}); assert bad["все байты на месте"]["text"] == "нет" and not E.outcomes(bad)[20][1]
+    bad = again({**text, "сверки": text["сверки"][:7]}); assert bad["все байты на месте"]["text"] == "не снято" and not E.outcomes(bad)[20][1], "оборванное задание — не чужие байты"
     try: again({**text, "среда собрана из": "y"}); raise SystemExit("не остановился на другом коде")
     except AssertionError as e: assert "не тот код" in str(e), e
     try: again(text, lambda: "z"); raise SystemExit("не остановился: в плане другое дерево")
     except AssertionError as e: assert "не тот код" in str(e), e
+    # отказала сама среда: в наборе — набор проигран, в жизни — «нет», в запуске — «нет» всему опыту; задание кончилось раньше, чем стенд измерил остальное
+    bad = again({k: v for k, v in text.items() if k not in ("место", "чтение подряд", "чтение вразброс")} | {"сверки": [], "место": {}, "отказ среды": "pack: код 1"}); assert "text" in bad["наборы"]["всеядность"][1] and bad["наборы"]["всеядность"][0] == "не всеядна" and bad["все байты на месте"]["text"] == "нет" and bad["отказ среды"] == {"uia_place_text": "pack: код 1"} and not E.outcomes(bad)[20][1]
+    for name, x in (("uia_life", {**story, "жизнь": [], "место по суткам": [], "сверки": [], "отказ среды": "упала, код 101"}), ("uia_launch_b", {**raw(), "запуски": [], "отказ среды": "молчит"})):
+        was = (base / name / "answer.json").read_text(); (base / name / "answer.json").write_text(json.dumps(x, ensure_ascii=False)); bad = again(text); (base / name / "answer.json").write_text(was)
+        assert name in bad["отказ среды"] and (bad["решение"] == V.NONE and "состояния" not in bad if "launch" in name else bad["жизнь"]["ответ"] == "нет" and bad["все байты на месте"]["жизнь"] == "нет" and bad["решение"] == "среда даёт больше готового"), bad
+        lost = {n for n, (seen, f) in E.outcomes(bad).items() if seen == "числа нет"}; assert lost == ({18, 19} if name == "uia_life" else set(range(2, E.N + 1))) and not E.outcomes(bad)[1 if "launch" in name else 20][1], lost
     import shutil; shutil.rmtree(base / "uia_place_system"); bad = again(text); assert bad["наборы"]["всеядность"] == ["не всеядна", ["text"], ["system"]] and bad["заданий"] == [10, 11] and not E.outcomes(bad)[20][1]
     assert r["решение"] == "среда даёт больше готового" and r["жизнь"]["запусков"] == 91 and r["наборы"]["всеядность"][1] == ["text"]
 print("разбор: выдуманные замеры — ответы те, что ждали")
