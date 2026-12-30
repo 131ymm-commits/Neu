@@ -1217,3 +1217,168 @@ Build completed successfully (32 jobs).
 главных теорем: 35, на обычных основаниях: 35
 con-leche: accepted 3838 declarations (--verified)
 nanoda: Checked 4226 declarations with no typechecker errors
+часть 1
+сценарии: коммит ad682d7e40f109aa437f86df062679eb5bcf741c, среда ec85f6d0f8a8b6a4c84e835bfa38af84c0f1f74a, теоремы 7d514e84b7624c075a6610c236bb83c98b01a93c
+rustc 1.100.1 (20ddd0171 2026-11-25)
+== uia-43997b7b86cab1c5, разом 1
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== uia-c63928c7bbb19022, разом 1
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== forms-af3057561b2a8e78, разом 1
+test base_helps ... ok
+test codecs_come_back ... ok
+test early_is_final ... ok
+test forms_come_back ... ok
+test sees_the_shape ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.01s
+== lean-db21a0421c0244a7, разом 1
+test as_proved ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== elf-9ae4b50eab2f1ef9, разом 1
+test as_readelf_says ... ok
+test spoiled_is_harmless ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.51s
+== life-4740a6633e71373c, разом 1
+test random_life ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.01s
+== mount-403a4196296873d1, разом 1
+test many_readers ... ok
+test nobody_waits_for_himself ... ok
+test reads_ahead ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.61s
+== store-33f19929efe76cf2, разом 1
+test asks_the_disk ... ok
+test base_stays ... ok
+test beginning_does_not_wait ... ok
+test crowded_desk ... ok
+test cut_anywhere ... ok
+test deep_and_back ... ok
+test drop_by_drop ... ok
+test folder_from_the_deep ... ok
+test full_disk ... ok
+test home_stays ... ok
+test lesson_aside ... ok
+test neighbour_gives_back ... ok
+test neighbours ... ok
+test no_store_here ... ok
+test nobodys_copy ... ok
+test one_bit_is_noticed ... ok
+test one_stall_decides_nothing ... ok
+test opens_when_full ... ok
+test readers_finish ... ok
+test shuffled_move ... ok
+test snapshots_read ... ok
+test start_stays_home ... ok
+test warm_cold_warm ... ok
+test whatever_is_asked ... ok
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 111.73s
+== uia-43997b7b86cab1c5, разом 2
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== uia-c63928c7bbb19022, разом 2
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== forms-af3057561b2a8e78, разом 2
+test base_helps ... ok
+test early_is_final ... ok
+test forms_come_back ... ok
+test sees_the_shape ... ok
+test codecs_come_back ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.50s
+== lean-db21a0421c0244a7, разом 2
+test as_proved ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== elf-9ae4b50eab2f1ef9, разом 2
+test as_readelf_says ... ok
+test spoiled_is_harmless ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.42s
+== life-4740a6633e71373c, разом 2
+test random_life ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.89s
+== mount-403a4196296873d1, разом 2
+test nobody_waits_for_himself ... ok
+test reads_ahead ... ok
+test many_readers ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 24.67s
+== store-33f19929efe76cf2, разом 2
+test asks_the_disk ... ok
+test beginning_does_not_wait ... ok
+test base_stays ... ok
+test crowded_desk ... ok
+test cut_anywhere ... ok
+test drop_by_drop ... ok
+test folder_from_the_deep ... ok
+test full_disk ... ok
+test deep_and_back ... ok
+test home_stays ... ok
+test lesson_aside ... ok
+test neighbour_gives_back ... ok
+test no_store_here ... ok
+test nobodys_copy ... ok
+test one_bit_is_noticed ... ok
+test one_stall_decides_nothing ... ok
+test opens_when_full ... ok
+test readers_finish ... ok
+test shuffled_move ... ok
+test snapshots_read ... ok
+test start_stays_home ... ok
+test warm_cold_warm ... ok
+test neighbours ... ok
+test whatever_is_asked ... ok
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 85.23s
+== uia-43997b7b86cab1c5, разом 4
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== uia-c63928c7bbb19022, разом 4
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== forms-af3057561b2a8e78, разом 4
+test base_helps ... ok
+test early_is_final ... ok
+test forms_come_back ... ok
+test sees_the_shape ... ok
+test codecs_come_back ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.53s
+== lean-db21a0421c0244a7, разом 4
+test as_proved ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== elf-9ae4b50eab2f1ef9, разом 4
+test as_readelf_says ... ok
+test spoiled_is_harmless ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.88s
+== life-4740a6633e71373c, разом 4
+test random_life ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.31s
+== mount-403a4196296873d1, разом 4
+test reads_ahead ... ok
+test nobody_waits_for_himself ... ok
+test many_readers ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.32s
+== store-33f19929efe76cf2, разом 4
+test asks_the_disk ... ok
+test beginning_does_not_wait ... ok
+test base_stays ... ok
+test crowded_desk ... ok
+test drop_by_drop ... ok
+test cut_anywhere ... ok
+test folder_from_the_deep ... ok
+test home_stays ... ok
+test lesson_aside ... ok
+test neighbour_gives_back ... ok
+test no_store_here ... ok
+test nobodys_copy ... ok
+test one_bit_is_noticed ... ok
+test one_stall_decides_nothing ... ok
+test opens_when_full ... ok
+test deep_and_back has been running for over 60 seconds
+test full_disk ... ok
+test readers_finish ... ok
+test shuffled_move ... ok
+test start_stays_home ... ok
+test snapshots_read ... ok
+test warm_cold_warm ... ok
+test deep_and_back ... ok
+test whatever_is_asked ... ok
+test neighbours has been running for over 60 seconds
+test neighbours ... ok
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 88.86s
+Build completed successfully (32 jobs).
+главных теорем: 36, на обычных основаниях: 36
+con-leche: accepted 3848 declarations (--verified)
+nanoda: Checked 4236 declarations with no typechecker errors
