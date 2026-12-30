@@ -25,7 +25,9 @@ TRIED = {"a": {h.DWARFS: [], FEW: [], "-S24 -B128": ["-S24", "-B128"], "-S26 -B6
     "g": {h.DWARFS: [], "512 КиБ, LZMA": cut(12, 19, *LZMA), "256 КиБ, LZMA": cut(12, 18, *LZMA)},
     "h": {h.DWARFS: [], "1 МиБ, LZMA, повторы от 1 КиБ": cut(10, 20, *LZMA), "512 КиБ, LZMA, повторы от 1 КиБ": cut(10, 19, *LZMA)},
     "i": {h.DWARFS: [], "512 КиБ, brotli": cut(12, 19, "-C", "brotli:quality=11:lgwin=19"), "256 КиБ, brotli": cut(12, 18, "-C", "brotli:quality=11:lgwin=18")},
-    "j": {h.DWARFS: [], "1 МиБ, LZMA, в два шага": cut(12, 20, *LZMA), "512 КиБ, zstd": cut(12, 19)}}
+    "j": {h.DWARFS: [], "1 МиБ, LZMA, в два шага": cut(12, 20, *LZMA), "512 КиБ, zstd": cut(12, 19)},
+    # поиск повторов от одного КиБ вернул у LZMA по 11–12 МБ («h»); у brotli граница дальше — вдруг пройдёт и с ним
+    "k": {h.DWARFS: [], "1 МиБ, brotli, повторы от 1 КиБ": cut(10, 20, "-C", "brotli:quality=11:lgwin=20"), "2 МиБ, brotli, повторы от 1 КиБ": cut(10, 21, "-C", "brotli:quality=11:lgwin=21")}}
 PLAINER = {"без догадок": (256, 180, "file", "blind"), "только вид": (256, 180, "file"), "только соседи": (256, 180, "base", "blind")}          # та же среда без того, что она решает сама: сколько места дают сами догадки
 DISK, SHELF = h.W / "uia.img", h.W / "shelf"; WORK, CLEAN, KEPT, COLD = SHELF / "work", SHELF / "clean", SHELF / "kept", SHELF / "cold"
 def known(kinds, name):
@@ -60,6 +62,9 @@ def dear(*a):
     """То же, но с ценой: вывод, секунд, секунд процессора, пик памяти в КБ."""
     began = time.time(); p = subprocess.Popen([str(EXE), *map(str, a)], stdout=subprocess.PIPE, text=True); said = p.stdout.read(); _, code, r = os.wait4(p.pid, 0); p.returncode = code; assert code == 0, a
     return said.strip(), round(time.time() - began, 1), round(r.ru_utime + r.ru_stime, 1), r.ru_maxrss
+def intact(store, src):
+    """Сверка каждого файла хранилища с исходным, словами среды. Всё, что не «совпало файлов: N», правила читают как «нет», поэтому стенд здесь не падает."""
+    p = subprocess.run([str(EXE), "check", str(store), str(src)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); return p.stdout.strip()[-400:] or f"молчит, код {p.returncode}"
 def figures(text):
     """«место [0, 1, 2], подъём [3, 4, 5]» → два списка."""
     return [json.loads(x) for x in re.findall(r"\[[^\]]*\]", text)]
@@ -93,6 +98,9 @@ class Live:
         return [n, False]
     def memory(self):
         t = Path(f"/proc/{self.p.pid}/status").read_text(); return [int(re.search(rf"^{k}:\s+(\d+)", t, re.M)[1]) for k in ("VmRSS", "VmHWM")]
+    def work(self):
+        """Сколько секунд процессора служебный процесс истратил с начала."""
+        t = Path(f"/proc/{self.p.pid}/stat").read_text().rsplit(")", 1)[1].split(); return round((int(t[11]) + int(t[12])) / os.sysconf("SC_CLK_TCK"), 2)
     def stop(self): self.p.send_signal(signal.SIGTERM); assert self.p.wait(180) == 0, "среда не сняла папку"
 live = None
 def calm():
@@ -148,9 +156,11 @@ def show(kinds, answer, ours=(UIA,)):
         elif k in h.LEVEL or k in h.EROFS or k in SQUASH: answer["образы"][k] = build(src, image(k), k); note("образ", k, answer["образы"][k])
     for k in ours: _, took, work, most = dear("pack", image(k), src); answer["образы"][k] = [taken(image(k)), took, work, most]; note("образ", k, answer["образы"][k])
     lay_out(src, [*kinds, *ours], answer); want = h.prints(src)
-    for k in (*kinds, *ours): up(k); assert h.prints(h.VIEW / h.FOLDER[k] / "R") == want, k
-    if ours: renew(); uia("check", WORK, src)
-    note("разложено, файлы те же")
+    for k in (*kinds, *ours):
+        up(k); same = h.prints(h.VIEW / h.FOLDER[k] / "R") == want; assert same or k in ours, k
+        if k in ours: answer["сверки"] = [["показана папкой", f"совпало файлов: {len(want)}" if same else "из папки читается не то"]]          # чужие байты у среды — ответ «нет», а не остановка
+    if ours: renew(); answer["сверки"].append(["уложено", intact(WORK, src)])
+    note("разложено", answer.get("сверки", "файлы те же"))
 
 # ---------- запуск ----------
 def launch_one(kind, path, how, feed=None, keep=False):
@@ -158,7 +168,7 @@ def launch_one(kind, path, how, feed=None, keep=False):
     feed — запись прошлого запуска, её подаёт системе стенд; keep — записать, что подняло этот запуск, для следующего."""
     calm(); h.drop(); took = up(kind)
     h.box.ask(do="launch", path=f"/run13/warm/R/{path}", words=how); a = h.read(kind, "R"); r = h.box.ask(do="launch", path=h.where(kind, "R", path), words=how, **({"feed": feed} if feed else {})); mb = round((h.read(kind, "R") - a) / 1e6, 2); extra = {}
-    if live: extra["память сразу, КБ"] = live.memory(); extra["урок"] = live.learned()
+    if live: extra["память сразу, КБ"] = live.memory(); extra["процессор: до ответа и с уроком, с"] = [live.work()]; extra["урок"] = live.learned(); extra["процессор: до ответа и с уроком, с"].append(live.work())
     s = h.box.ask(do="launch", path=h.where(kind, "R", path), words=how, **({"pages": True} if keep else {}))
     if live: live.learned(); extra["память потом, КБ"] = live.memory()
     sec = lambda x, k="ответ, с": None if x.get(k) is None else round(x[k], 5); return [sec(r), sec(r, "инструменты, с"), mb, sec(s), took], extra, s.get("страницы")
@@ -180,14 +190,15 @@ def work_one(kind, path, how, plan):
     return [*(None if r.get(k) is None else round(r[k], 5) for k in ("ответ, с", "последний ответ, с")), mb, r["ответила раз"], took], lesson
 
 def launches(them, kinds, rounds, seed, answer, save):
-    """Круг: новая среда — все программы по разу; ещё по разу; потом «прошло столько-то суток» и снова по разу; потом дело, которого среда не видела, — из глубины; то же дело в среде, где программы знакомы, а ничего ещё не остыло; и ещё раз оно же.
+    """Круг: новая среда — все программы по разу; ночь; ещё по разу; потом «прошло столько-то суток» и снова по разу; потом дело, которого среда не видела, — из глубины; то же дело в среде, где программы знакомы, а ничего ещё не остыло; и ещё раз оно же.
     У знакомой программы у соперников есть и вторая рука: то же преимущество, что у среды, — запись прошлого запуска. От состояния среды соперники не зависят, поэтому рядом с остывшей идёт только обычный диск."""
-    rng = random.Random(seed); answer["строка"] = "круг, состояние, вид, программа, ответ с, инструменты с, МБ с диска, повторный с, подъём папки с"; rows = answer["запуски"] = []; more = answer["среда"] = []; answer["место среды, байт"] = []
+    rng = random.Random(seed); answer["строка"] = "круг, состояние, вид, программа, ответ с, инструменты с, МБ с диска, повторный с, подъём папки с"; rows = answer["запуски"] = []; more = answer["среда"] = []; answer["место среды, байт"] = []; nights = answer["первая ночь: секунд, секунд процессора, пик памяти КБ"] = []
     answer["строка дела"] = "круг, состояние, вид, программа, приветствие с, последний ответ с, МБ с диска, ответила раз, подъём папки с"; works = answer["дела"] = []; plans = {n: asks(n) for n in them}
     arms = {"новая": [(k, "") for k in (*kinds, UIA)], "знакомая": [(k, a) for k in kinds for a in (("",) if k == h.PHONE else ("", ", с записью"))] + [(UIA, "")], "остывшая": [(h.PLAIN, ""), (UIA, "")]}
     for turn in range(1, rounds + 1):
         renew(); places, feeds = {"до запусков": taken()}, {}
         for phase in PHASES:
+            if phase == "знакомая": nights.append(dear("tick", WORK, 1)[1:]); places["после ночи"] = taken()
             if phase == "остывшая":
                 copy(WORK, KEPT)
                 if turn == 1:          # остывает среда один раз на раннере: это долго; остальные круги начинают с её копии
@@ -201,13 +212,13 @@ def launches(them, kinds, rounds, seed, answer, save):
                 if extra: more.append([turn, phase, n, extra])
             calm(); places[phase] = taken(); save(); note("круг", turn, phase, "готово")
         for phase, by in zip(WORKS, ([UIA], [*kinds, UIA], [UIA])):
-            if phase == "новое дело": uia("check", WORK, h.SRC / "R"); copy(KEPT, WORK)
+            if phase == "новое дело": answer["сверки"].append([f"круг {turn}, остывшая", intact(WORK, h.SRC / "R")]); copy(KEPT, WORK)
             order = [(k, n) for k in by for n in them]; rng.shuffle(order)
             for k, n in order:
                 row, lesson = work_one(k, *them[n], plans[n]); works.append([turn, phase, k, n, *row])
                 if lesson: more.append([turn, phase, n, {"урок": lesson}])
             calm(); places[phase] = taken(); save(); note("круг", turn, phase, "готово")
-        places["файлы те же"] = uia("check", WORK, h.SRC / "R"); answer["место среды, байт"].append(places); save()
+        answer["сверки"].append([f"круг {turn}, знакомая", intact(WORK, h.SRC / "R")]); answer["место среды, байт"].append(places); save()
 
 # ---------- жизнь ----------
 def schedule(names, seed, days):
@@ -216,7 +227,7 @@ def schedule(names, seed, days):
     return {**{n: list(range(1, days + 1)) for _, n in part(0, 2)}, **{n: list(range(1 + i, days + 1, 7)) for i, n in part(2, 6)}, **{n: list(range(2 + 3 * i, days + 1, 30)) for i, n in part(6, 10)}, **{n: [3 + i] for i, n in part(10, 15)}, **{n: [] for _, n in part(15, None)}}
 def life(them, seed, days, later, answer, save):
     """Среда живёт по расписанию: часы у неё спешат, остальное настоящее. Каждый запуск холодный, рядом — он же с обычного диска. Ночью среда наводит порядок. Потом её не трогают."""
-    rng = random.Random(seed); plan = answer["расписание"] = schedule(them, seed, days); rows = answer["жизнь"] = []; answer["строка жизни"] = "сутки, программа, вид, ответ с, МБ с диска"; places = answer["место по суткам"] = []; answer["строка места"] = "сутки, байт до ночи, байт после, порядок наводился с"; more = answer["уроки"] = []
+    rng = random.Random(seed); plan = answer["расписание"] = schedule(them, seed, days); rows = answer["жизнь"] = []; answer["строка жизни"] = "сутки, программа, вид, ответ с, МБ с диска"; places = answer["место по суткам"] = []; answer["строка места"] = "сутки, байт до ночи, байт после, порядок наводился: секунд, секунд процессора, пик памяти КБ"; more = answer["уроки"] = []
     renew()
     for day in [*range(1, days + 1), *later]:
         os.environ["UIA_DAYS"] = str(day); today = [n for n in them if day in plan[n]]; rng.shuffle(today)
@@ -224,9 +235,9 @@ def life(them, seed, days, later, answer, save):
             for k in rng.sample([h.PLAIN, UIA], 2):
                 row, extra, _ = launch_one(k, *them[n]); rows.append([day, n, k, row[0], row[2]])
                 if extra: more.append([day, n, extra["урок"]["ступень"], extra["урок"]["место, байт"], extra["урок"]["подъём, мкс"]])
-        calm(); before, began = taken(), time.time(); uia("tick", WORK, 0); places.append([day, before, taken(), round(time.time() - began, 1)]); save()
+        calm(); before = taken(); _, *price = dear("tick", WORK, 0); places.append([day, before, taken(), *price]); save()
         if day in (1, days) or day % 10 == 0: answer.setdefault("устройство", {})[day] = uia("show", WORK).splitlines(); note("сутки", day, places[-1])
-    os.environ.pop("UIA_DAYS"); answer["файлы те же"] = uia("check", WORK, h.SRC / "R"); save()
+    os.environ.pop("UIA_DAYS"); answer["сверки"].append(["прожито", intact(WORK, h.SRC / "R")]); save()
 
 def crowds(them, kinds, rounds, seed, answer, save):
     """Память: все программы разом, запущены и ждут. Среде они к этому времени знакомы. Способы — как в ONION-13: сумма долей со служебным процессом и убыль свободной памяти."""
@@ -300,14 +311,17 @@ def dataset(name, answer):
     assert answer.get("взято") == SUMS.get(name, answer.get("взято")), ("набор уже не тот", name, answer["взято"]); t.unlink(missing_ok=True); h.tidy(); return d
 def place(d, answer, save):
     """Место каждого вида; содержимое каждого сверено с исходным до байта, иначе размер не считается. Потом чтение подряд из тех, что смонтированы."""
-    h.owned(h.IMG); answer["как есть, байт"], answer["файлов"], answer["место"] = h.weight(d), len(h.files(d)), {}; note(d.name, answer["как есть, байт"], "файлов", answer["файлов"]); keep = [h.PHONE, h.DWARFS, *MORE]
+    h.owned(h.IMG); answer["как есть, байт"], answer["файлов"], answer["место"], answer["сверки"] = h.weight(d), len(h.files(d)), {}, []; note(d.name, answer["как есть, байт"], "файлов", answer["файлов"]); keep = [h.PHONE, h.DWARFS, *MORE]
     def put(k, size, began): answer["место"][k] = [size, round(time.time() - began, 1)]; save(); note(k, answer["место"][k])
+    def fits(k, store, size):
+        """Размер хранилища, если содержимое то же; иначе размера нет."""
+        said = intact(store, d); answer["сверки"].append([k, said]); return size if said == f"совпало файлов: {answer['файлов']}" else None
     for k in (UIA, DEEP):
         if k == DEEP: copy(image(UIA), image(k))
-        said, took, work, most = dear("pack", image(k), d) if k == UIA else dear("tick", image(k), DAYS[-1]); answer.setdefault("цена порядка: секунд процессора, пик памяти КБ", {})[k] = [work, most]; uia("check", image(k), d); answer["место"][k] = [taken(image(k)), took]; answer.setdefault("промах, мкс", {})[k] = json.loads(uia("miss", image(k), 200)); answer.setdefault("устройство", {})[k] = uia("show", image(k)).splitlines(); save(); note(k, answer["место"][k])
+        said, took, work, most = dear("pack", image(k), d) if k == UIA else dear("tick", image(k), DAYS[-1]); answer.setdefault("цена порядка: секунд процессора, пик памяти КБ", {})[k] = [work, most]; answer["место"][k] = [fits(k, image(k), taken(image(k))), took]; answer.setdefault("промах, мкс", {})[k] = json.loads(uia("miss", image(k), 200)); answer.setdefault("устройство", {})[k] = uia("show", image(k)).splitlines(); save(); note(k, answer["место"][k])
     own = d.name == "releases"          # выпуски велики, а готовые виды на них измерены в ONION-13: здесь только сверка с двумя из них
     for k, how in () if own else PLAINER.items():
-        f = h.IMG / "plainer"; began = time.time(); r = json.loads(uia("pack", f, d, *how)); took = round(time.time() - began, 1); uia("check", f, d); shutil.rmtree(f); answer["место"][f"{UIA}, {k}"] = [r["place"], took]; save(); note(k, r["place"], took)
+        f = h.IMG / "plainer"; began = time.time(); r = json.loads(uia("pack", f, d, *how)); took = round(time.time() - began, 1); answer["место"][f"{UIA}, {k}"] = [fits(f"{UIA}, {k}", f, r["place"]), took]; shutil.rmtree(f); save(); note(k, r["place"], took)
     for k in (h.DWARFS, "DwarFS, ищет повторы везде") if own else (*h.LEVEL, h.PHONE, *(k for k in MORE if k not in h.LEVEL)):
         f = image(k) if k in keep else h.IMG / "x"; began = time.time(); size = build(d, f, k)[0]; took = round(time.time() - began, 1); bad = h.flaws(f, k, d); answer["место"][k] = [None if bad else size, took]; save(); note(k, answer["место"][k])
         if bad: answer.setdefault("испорчено, не считаю", {})[k] = bad
@@ -315,7 +329,7 @@ def place(d, answer, save):
     both = {} if own else {k: (time.time(), subprocess.Popen(["bash", "-c", f"set -o pipefail; tar cf - --sort=name -C {d} . | {c} | wc -c"], stdout=subprocess.PIPE, text=True)) for k, c in (("xz -9e одним куском", "xz -9e -T1"), ("zstd -22, окно 2 ГБ, одним куском", "zstd -q --ultra -22 --long=31 -T1"))}          # оба в один поток и потому рядом
     for k, (began, p) in both.items(): said, _ = p.communicate(); assert p.returncode == 0, k; put(k, int(said), began)
     kinds = [h.PLAIN, *(k for k in keep if answer["место"].get(k, [None])[0]), UIA, DEEP]; lay_out(d, kinds, answer); pokes(d, kinds, 3, 200, answer["зерно"], answer, save); renew(); copy(image(DEEP), SHELF / "deep"); readings(d, kinds, 3, answer["зерно"], answer, save)
-    want = h.prints(d); up(UIA); assert h.prints(live.at) == want, "из живой среды читается не то"; calm(); answer["после чтений файлы те же"] = uia("check", WORK, d); answer["место после чтений, байт"] = {UIA: taken(), DEEP: taken(SHELF / "deep")}
+    want = h.prints(d); up(UIA); answer["сверки"].append(["показана папкой, после чтений", f"совпало файлов: {answer['файлов']}" if h.prints(live.at) == want else "из папки читается не то"]); calm(); answer["сверки"].append(["после чтений", intact(WORK, d)]); answer["место после чтений, байт"] = {UIA: taken(), DEEP: taken(SHELF / "deep")}
 
 if __name__ == "__main__":
     what, out, seed = sys.argv[1], Path(sys.argv[2]), int(sys.argv[3]); answer = {"что": what, "зерно": seed, "машина": sh("bash", "-c", "uname -r; nproc; grep -m1 'model name' /proc/cpuinfo | cut -d: -f2").splitlines(), "среда собрана из": sh("git", "-c", "safe.directory=*", "-C", REPO, "rev-parse", "HEAD:uia/store")}

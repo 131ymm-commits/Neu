@@ -75,7 +75,9 @@ w = world(); [m["first"][WARM, UIA].__setitem__(p, 3.0) for m in w for p in P[:1
 assert [side(x) for x in ([(2, 1)] * 3, [(1, 2)] * 3, [(1.05, 1), (1, 1.05), (1, 1)], [(2, 1), (1, 2), (1, 1)], [(2, 1), (1.05, 1), (2, 1)], [(1.1, 1)] * 3)] == ["хуже", "лучше", "наравне", "вразнобой", "вразнобой", "наравне"]
 # всеядность и догадки
 def sets(**kw): return {s: {UIA: x[3], "DwarFS": x[4], f"{UIA}, без догадок": x[0], f"{UIA}, только вид": x[1], f"{UIA}, только соседи": x[2]} for s, x in kw.items()}
-good = sets(а=(100, 90, 95, 85, 86), б=(100, 100, 100, 100, 100)); assert universal(good, ["а", "б"]) == ("всеядна", []); assert universal(sets(а=(100, 90, 95, 85, 84), б=(9, 9, 9, 9, 9)), ["а", "б"]) == ("не всеядна", ["а"])
+good = sets(а=(100, 90, 95, 85, 86), б=(100, 100, 100, 100, 100)); assert universal(good, ["а", "б"]) == ("всеядна", [], []); assert universal(sets(а=(100, 90, 95, 85, 84), б=(9, 9, 9, 9, 9)), ["а", "б"]) == ("не всеядна", ["а"], [])
+assert universal(good, ["а", "б", "в"]) == ("не решено", [], ["в"]) and universal(sets(а=(100, 90, 95, 85, 84)), ["а", "б"]) == ("не всеядна", ["а"], ["б"]), "неснятый набор не даёт сказать «всеядна», но проигрыш не прячет"
+assert universal(sets(а=(100, 90, 95, None, 84)), ["а"]) == ("не всеядна", ["а"], []) and universal(sets(а=(100, 90, 95, 85, None)), ["а"]) == ("не решено", [], ["а"]), "чужие байты у среды — проигрыш, а без DwarFS сравнивать не с чем"
 keep, share = guesses(good, ["а", "б"]); assert keep == {"вид": "оставляю", "соседи": "оставляю"} and abs(share["а"]["вид"] - 0.10) < 1e-9 and abs(share["а"]["соседи"] - 0.05) < 1e-9 and share["б"] == {"вид": 0, "соседи": 0}
 assert guesses(sets(а=(1000, 991, 1000, 991, 1), б=(1000, 1000, 995, 995, 1)), ["а", "б"])[0] == {"вид": "убираю", "соседи": "убираю"}
 assert guesses(sets(а=(100, 100, 100, 80, 1)), ["а"])[1]["а"] == {"вид": 0.1, "соседи": 0.1}, "работают только вместе — делят поровну"
@@ -87,5 +89,5 @@ for _ in range(2000):
     names = "абв"; plan = {n: sorted(rng.sample(range(1, 91), rng.randrange(0, 12))) for n in names}; copies = {n: rng.randrange(1, 10**7) for n in names}; lifts = {n: sorted((rng.randrange(10**8), rng.randrange(10**8)), reverse=True) for n in names}
     r = policies(plan, 365, copies, lifts, rng.choice([1, 4, 40])); best = r.pop("всезнающий"); assert all(best <= x + 1e-12 for x in r.values()) and r["правило среды"] <= 2 * best + 1e-12, (r, best)
 quick = {"каждый день": -0.004, "раз в неделю": 0.1, "в первый раз": 0.09}          # ровно 0,1 с — ещё не задержка
-for places, delays, rival, want in (([400, 409], quick, 410, "да"), ([400, 410], quick, 410, "нет"), ([411, 380], quick, 410, "нет"), ([400], {**quick, "раз в месяц": 0.1001}, 410, "нет"), ([4000], quick, None, "да"), ([1], {**quick, "однажды": 0.2}, None, "нет")): assert lived(places, delays, rival)[0] == want, (places, delays, rival)
-print("правила: крайние случаи —", len(cases) + 26, "и 2 000 случайных расписаний — ответы те, что ждали")
+for places, delays, rival, want in (([400, 409], quick, 410, "да"), ([400, 410], quick, 410, "нет"), ([411, 380], quick, 410, "нет"), ([400], {**quick, "раз в месяц": 0.1001}, 410, "нет"), ([400], {**quick, "раз в месяц": float("inf")}, 410, "нет"), ([4000], quick, None, "да"), ([1], {**quick, "однажды": 0.2}, None, "нет")): assert lived(places, delays, rival)[0] == want, (places, delays, rival)
+print("правила: крайние случаи —", len(cases) + 31, "и 2 000 случайных расписаний — ответы те, что ждали")

@@ -14,7 +14,7 @@ def outcomes(out):
     """№ → (что вышло, сбылось ли). out — ответ analyse.py. Где план говорит «на раннерах» без числа — на всех трёх; «хуже» и «лучше» — слова обязательного списка."""
     mb, state, how, sets, live, against = lambda x: round(x / 1e6, 1), out["состояния"], lambda k: out["запуск"][f"знакомая, {k}"]["по правилу"], out["наборы"], out["жизнь"], out["против"]
     arms = lambda k: [how(k), how(k + V.RECORD)]; less = lambda s: state[s]["меньше его на"]; fresh = max(out["место, байт"]["УИА, новая"]); w, text = (sets["место, байт"][x] for x in ("weights", "text")); own = lambda table, k, pick: median(pick(x) for x in sets[table]["programs"][k])
-    flow, page = [own("подряд, МБ/с", k, lambda x: x) for k in (V.UIA, "DwarFS")], [own("вразброс, мс: середина и девять из десяти", k, lambda x: x[0]) for k in (V.UIA, "DwarFS")]; night = {d: after for d, before, after, sec in live["место по суткам"]}[90]; theirs = min(out["место, байт"]["DwarFS"]); wait = live["ждали всего, с"]
+    flow, page = [own("подряд, МБ/с", k, lambda x: x) for k in (V.UIA, "DwarFS")], [own("вразброс, мс: середина и девять из десяти", k, lambda x: x[0]) for k in (V.UIA, "DwarFS")]; night = {r[0]: r[2] for r in live["место по суткам"]}[90]; theirs = min(out["место, байт"]["DwarFS"]); wait = live["ждали всего, с"]
     return {1: (out["решение"], out["решение"] == "среда даёт больше готового"),
             2: (less("знакомая"), less("знакомая") is not None and less("знакомая") >= 0.05), 3: (less("остывшая"), less("остывшая") is not None and less("остывшая") >= 0.15),
             4: (mb(fresh), 345e6 <= fresh <= 385e6),
@@ -25,7 +25,7 @@ def outcomes(out):
             14: (sets["догадки"]["вид"], sets["догадки"]["вид"] == "оставляю"), 15: (sets["догадки"]["соседи"], sets["догадки"]["соседи"] == "оставляю"),
             16: (flow, flow[0] < flow[1]), 17: (page, page[0] < page[1]),
             18: ([round(wait[k], 2) for k in (V.UIA, V.PLAIN)], wait[V.UIA] < wait[V.PLAIN]), 19: ([mb(night), mb(theirs)], night < theirs),
-            20: ([k for k, fine in out["все байты на месте"].items() if not fine] or "всюду", all(out["все байты на месте"].values()))}
+            20: ([f"{k}: {x}" for k, x in out["все байты на месте"].items() if x != "да"] or "всюду", out["заданий"][0] == out["заданий"][1] and set(out["все байты на месте"].values()) == {"да"})}
 def main(answer):
     out = json.loads(answer.read_text()); said, got = plan(), outcomes(out); assert sorted(said) == sorted(got)
     print("| № | ожидание | вероятность | что вышло | сбылось |\n|---|---|---|---|---|"); score = 0

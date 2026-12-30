@@ -39,8 +39,9 @@ def side(pairs):
     return "хуже" if min(r) > NEAR else "лучше" if max(r) < 1 / NEAR else "наравне" if max(r) <= NEAR and min(r) >= 1 / NEAR else "вразнобой"
 
 def universal(places, new):
-    """places — {набор: {вид: байт}}. Среда «всеядна», если ни на одном новом наборе она, только что уложенная, не больше DwarFS с его умолчаниями. Ответ и наборы, где это не так."""
-    bad = [s for s in new if places[s][UIA] > places[s]["DwarFS"]]; return "всеядна" if not bad else "не всеядна", bad
+    """places — {набор: {вид: байт}}. Среда «всеядна», если ни на одном новом наборе она, только что уложенная, не больше DwarFS с его умолчаниями. Чужие байты (места нет) — тоже «больше». Ответ, наборы, где это не так, и наборы, которых не сняли: пока такие есть, «всеядна» не говорю."""
+    missing = [s for s in new if s not in places or UIA not in places[s] or places[s].get("DwarFS") is None]
+    bad = [s for s in new if s not in missing and (places[s][UIA] is None or places[s][UIA] > places[s]["DwarFS"])]; return "не всеядна" if bad else "не решено" if missing else "всеядна", bad, missing
 def guesses(places, new):
     """Доля места, которую даёт каждая догадка, — среднее по двум порядкам включения. Догадка остаётся, если хотя бы на одном новом наборе это не меньше сотой."""
     found = {}
@@ -55,14 +56,14 @@ def lived(places, delays, rival):
     slow = [k for k, d in delays.items() if d > SLOW]; big = rival is not None and max(places) >= rival; return "нет" if slow or big else "да", {"с задержкой": slow, "наибольшее место": max(places), "место готового": rival}
 # дальше — счёт по измеренным ценам, а не замер
 def spent(days, end, copy, lifts, price, keep):
-    """Во что обошлась одна программа к суткам end, нс. Копия занимает copy байт и лежит после запуска keep(перерыв, последний ли он) суток, но не дольше перерыва; lifts — подъём без копии и с нею, нс; price — нс за байт в сутки. Последний перерыв тянется до конца счёта, запуска после него нет."""
+    """Во что обошлась одна программа к суткам end, нс. Быстрые упаковки занимают на copy байт больше плотных и лежат после запуска keep(перерыв, последний ли он) суток, но не дольше перерыва; lifts — подъём без них и с ними, нс; price — нс за байт в сутки. Последний перерыв тянется до конца счёта, запуска после него нет."""
     total = lifts[0] if days else 0
     for a, b in zip(days, [*days[1:], None]):
         gap = (end if b is None else b) - a; lies = min(keep(gap, b is None), gap); total += copy * price * lies + (0 if b is None else lifts[1] if lies == gap else lifts[0])
     return total
 def policies(plan, end, copies, lifts, price):
-    """Порядки на одном расписании, секунды: правило среды; копии всегда; никогда; срок 7 и 30 суток; всезнающий — для каждого перерыва выбирает лучшее, зная его длину."""
+    """Порядки на одном расписании, секунды: правило среды; быстрые упаковки всегда; никогда; срок 7 и 30 суток; всезнающий — для каждого перерыва выбирает лучшее, зная его длину. copies — на сколько байт быстрые упаковки программы больше плотных."""
     def worth(n): return max(lifts[n][0] - lifts[n][1], 0) / (copies[n] * price)          # столько суток лежание копии дешевле подъёма без неё
-    ways = {"правило среды": lambda n: lambda gap, last: worth(n), "копии всегда": lambda n: lambda gap, last: gap, "копии никогда": lambda n: lambda gap, last: 0, "срок 7 суток": lambda n: lambda gap, last: 7, "срок 30 суток": lambda n: lambda gap, last: 30,
+    ways = {"правило среды": lambda n: lambda gap, last: worth(n), "быстрые всегда": lambda n: lambda gap, last: gap, "быстрых никогда": lambda n: lambda gap, last: 0, "срок 7 суток": lambda n: lambda gap, last: 7, "срок 30 суток": lambda n: lambda gap, last: 30,
             "всезнающий": lambda n: lambda gap, last: gap if not last and gap <= worth(n) else 0}
     return {k: sum(spent(d, end, copies[n], lifts[n], price, way(n)) for n, d in plan.items() if d) / 1e9 for k, way in ways.items()}
