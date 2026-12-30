@@ -94,7 +94,7 @@ def life(raw, taste_price):
 
 def main(base, to):
     get = lambda name: json.loads((base / name / "answer.json").read_text()); raws = [get(f"uia_launch_{x}") for x in "abc"]; assert len({r["среда собрана из"] for r in raws}) == 1, "раннеры собрали разный код"
-    out, ms = launches(raws); out["раннеры"] = [r["машина"] for r in raws]; out["наборы"] = sets(base); out["жизнь"] = life(get("uia_life"), 4); out["среда собрана из"] = raws[0]["среда собрана из"]; n = len(ms[0]["first"][FRESH, V.UIA])
+    out, ms = launches(raws); out["раннеры"] = [r["машина"] for r in raws]; out["наборы"] = sets(base); out["как есть, байт"] = out["наборы"]["как есть, байт"].get("programs"); out["жизнь"] = life(get("uia_life"), 4); out["среда собрана из"] = raws[0]["среда собрана из"]; n = len(ms[0]["first"][FRESH, V.UIA])
     checks = {**{f"запуск, раннер {x}": m["same"] for x, m in zip("abc", ms)}, "жизнь": out["жизнь"]["файлы те же"] == f"совпало файлов: {n}", **{s: json.loads((base / f"uia_place_{s}" / "answer.json").read_text()).get("после чтений файлы те же") == f"совпало файлов: {k}" for s, k in out["наборы"]["файлов"].items()}}; out["все байты на месте"] = checks
     to.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n"); print(out["решение"]); [print(s, r["ответ"], r["запуск"], r["место"], r["лучший годный"], r["меньше его на"]) for s, r in out["состояния"].items()]; print(out["наборы"]["всеядность"], out["наборы"]["догадки"])
 if __name__ == "__main__": main(Path(sys.argv[1]), Path(sys.argv[2]))

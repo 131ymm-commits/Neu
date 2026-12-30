@@ -1,0 +1,55 @@
+"""УИА-01: таблицы отчёта из ответа analyse.py. Написано до основных данных. Слова и выводы — в report.py, здесь только числа."""
+import verdict as V
+UIA, DEEP, PLAIN, REC = V.UIA, "УИА, в глубине", V.PLAIN, V.RECORD
+def num(x, d=0): return "—" if x is None else f"{x:,.{d}f}".replace(",", " ").replace(".", ",")
+def mb(x, d=0): return num(None if x is None else x / 1e6, d)
+def span(values, k=1.0, d=0):
+    """От меньшего до большего по раннерам; одинаковые после округления — одним числом."""
+    if values is None: return "—"
+    if any(v is None for v in values): return "не на всех раннерах: " + span([v for v in values if v is not None], k, d)
+    a, b = num(min(values) * k, d), num(max(values) * k, d); return a if a == b else f"{a}…{b}" if min(values) < 0 else f"{a}–{b}"
+def table(head, rows): return "\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head), *("| " + " | ".join(str(c) for c in r) + " |" for r in rows)])
+
+def launch(out):
+    """Место и запуск: все виды, среда — в трёх состояниях."""
+    go, at = out["запуск"], out["место, байт"]; rows = []
+    def row(name, size, key, arm=None):
+        g = go[key]; r = go.get(arm) if arm else None
+        rows.append([name, size, span(g["первый, с"], 1000), span(r["первый, с"], 1000) if r else "—", span(g["дольше диска, первый, с"], 1000), span(g["повторный, с"], 1000), g["по правилу"] if not name.startswith("обычный") else "точка отсчёта"])
+    row(PLAIN, mb(out["как есть, байт"]), f"знакомая, {PLAIN}", f"знакомая, {PLAIN}{REC}")
+    for k in V.READY: row(k, mb(min(at[k])), f"знакомая, {k}", f"знакомая, {k}{REC}")
+    for s in ("новая", "знакомая", "остывшая"): row(f"**среда, {s}**", mb(max(at[f"УИА, {s}"])), f"{s}, {UIA}")
+    return table(["вид", "место, МБ", "первый запуск, мс", "он же с записью запуска, мс", "дольше диска, мс", "повторный, мс", "по правилу"], rows)
+def answers(out):
+    rows = []
+    for s, r in out["состояния"].items(): rows.append([s, f"**{r['ответ']}**", mb(r["место"]), r["запуск"], r["лучший годный"] or "никакой", mb(min(out["место, байт"][r["лучший годный"]])) if r["лучший годный"] else "—", num(100 * r["меньше его на"], 1) + " %" if r["меньше его на"] is not None else "—"])
+    return table(["среда", "ответ", "место, МБ", "запуск", "лучший годный готовый вид", "его место, МБ", "среда меньше его на"], rows)
+def against(out):
+    """Обязательный список: все строки, какие посчитал разбор, без выбора."""
+    rivals = list(out["против"]); unit = {"сборка": (1, 0, "с"), "память, первый способ": (1024 / 1e6, 0, "МБ"), "память, второй способ": (1024 / 1e6, 0, "МБ")}; what = dict.fromkeys(w for r in rivals for w in out["против"][r]); rows = []
+    for w in what:
+        k, d, u = unit.get(w, (1000, 0, "мс")); ours = next(out["против"][r][w][1] for r in rivals if w in out["против"][r]); line = [f"{w}, {u}", span([p[0] for p in ours], k, d)]
+        for r in rivals: x = out["против"][r].get(w); line += [f"{span([p[1] for p in x[1]], k, d)} — среда **{x[0]}**" if x else "—"]
+        rows.append(line)
+    return table(["", "среда", *rivals], rows)
+def works(out):
+    return table(["дело", "вид", "до приветствия, мс", "до последнего ответа, мс", "с диска, МБ на программу"], [[*k.split(", ", 1)] + [span([x[0] for x in v], 1000), span([x[1] for x in v], 1000), span([x[2] for x in v], 1, 1)] if not k.startswith("новое дело, из") else ["новое дело, из глубины", UIA, span([x[0] for x in v], 1000), span([x[1] for x in v], 1000), span([x[2] for x in v], 1, 1)] for k, v in out["дела"].items()])
+def memory(out):
+    k = 1024 / 1e6; return table(["все восемнадцать разом", "сумма долей со служебным процессом, МБ", "убыло свободной, МБ", "из них служебный процесс, МБ"], [[n, span([x[0] for x in v], k), span([x[1] for x in v], k), span([x[2] for x in v], k)] for n, v in sorted(out["память, КБ"].items(), key=lambda x: x[1][0][0])])
+
+NAMES = {"programs": "18 программ", "releases": "выпуски издателя", "system": "готовая система", "sources": "исходники Linux", "weights": "веса, 16 бит", "weights8": "веса, 8 бит", "text": "Википедия, 100 МБ"}
+def places(out):
+    s = out["наборы"]; kinds = list(dict.fromkeys(k for v in s["место, байт"].values() for k in v if "УИА, " not in k or k == DEEP)); sets = [x for x in NAMES if x in s["место, байт"]]
+    return table(["вид, МБ", *(NAMES[x] for x in sets)], [["как есть", *(mb(s["как есть, байт"][x]) for x in sets)]] + [[f"**{k}**" if k in (UIA, DEEP) else k, *(mb(s["место, байт"][x].get(k)) for x in sets)] for k in kinds])
+def shares(out):
+    s = out["наборы"]["догадки, доли"]; sets = [x for x in NAMES if x in s]; return table(["сколько места даёт", *(NAMES[x] for x in sets)], [[g, *(num(100 * s[x][k], 1) + " %" for x in sets)] for g, k in (("угадывание вида данных", "вид"), ("подбор похожих соседей", "соседи"))])
+def reading(out):
+    s, r = out["наборы"]["подряд, МБ/с"], out["наборы"]["вразброс, мс: середина и девять из десяти"]; sets = [x for x in NAMES if x in s]; kinds = list(dict.fromkeys(k for v in s.values() for k in v))
+    a = table(["подряд, МБ/с: первый заход → третий", *(NAMES[x] for x in sets)], [[k, *(f"{num(s[x][k][0])} → {num(s[x][k][-1])}" if k in s[x] else "—" for x in sets)] for k in kinds])
+    b = table(["случайная страница, мс: середина (девять из десяти быстрее), первый заход → третий", *(NAMES[x] for x in sets)], [[k, *(f"{num(r[x][k][0][0], 1)} ({num(r[x][k][0][1], 1)}) → {num(r[x][k][-1][0], 1)} ({num(r[x][k][-1][1], 1)})" if k in r.get(x, {}) else "—" for x in sets)] for k in kinds]); return a + "\n\n" + b
+def order(out):
+    c = out["наборы"]["цена порядка: секунд процессора, пик памяти КБ"]; size = out["наборы"]["как есть, байт"]; return table(["набор", "уложить: секунд процессора на гигабайт", "пик памяти, МБ", "увести в глубину: секунд на гигабайт", "пик памяти, МБ"], [[NAMES[x], num(c[x][UIA][0] / size[x] * 1e9), num(c[x][UIA][1] * 1024 / 1e6), num(c[x][DEEP][0] / size[x] * 1e9), num(c[x][DEEP][1] * 1024 / 1e6)] for x in NAMES if c.get(x)])
+def life(out):
+    l = out["жизнь"]; rows = [[k, l["запусков этого рода"][k], num(v * 1000)] for k, v in l["дольше диска, середина, с"].items()]; return table(["запуск", "сколько их", "дольше диска, середина, мс"], rows)
+def policies(out):
+    p = out["жизнь"]["порядки, с"]; return table(["порядок", "цена, с"], [[k, num(v, 1)] for k, v in sorted(p.items(), key=lambda x: x[1])])

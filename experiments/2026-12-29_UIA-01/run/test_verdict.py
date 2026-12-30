@@ -1,17 +1,17 @@
 """УИА-01: правила чтения на крайних случаях, до данных. Каждый случай меняет одно против «всё хорошо» и знает ответ заранее. python3 -B test_verdict.py"""
 import random
 from verdict import EDGE, FAST, LATE, PLAIN, READY, RECORD, STATES, UIA, answer, guesses, opened, policies, ready, side, spent, universal, verdict
-P = [f"п{i}" for i in range(18)]; SOFT, HARD, BLOCK, SMALL, FIRM = READY; WARM, COLD = STATES
+P = [f"п{i}" for i in range(18)]; SOFT, HARD, BLOCK, SMALL, *MORE, FIRM = READY; WARM, COLD = STATES
 YES, COOL, LIVE, NO, OPEN = "среда даёт больше готового", "даёт, только когда остыла", "даёт, только пока ею пользуются", "не даёт, беру готовый вид", "не решено"
 
 def world():
-    """Всё хорошо: среда открывает программы не дольше диска и меньше всех готовых видов; из готовых без задержки открывают телефон, тесный и DwarFS с куском 1 МиБ, оба остальных — с задержкой."""
+    """Всё хорошо: среда открывает программы не дольше диска и меньше всех готовых видов; из готовых без задержки открывают телефон, тесный и DwarFS с мелким куском; DwarFS с умолчаниями и с LZMA — с задержкой."""
     machines = []
     for i in range(3):
-        base = {p: 0.05 + j * 0.001 for j, p in enumerate(P)}; late = {SOFT: 0, HARD: 0.05, BLOCK: 0.2, SMALL: 0.06, FIRM: 0.3}
+        base = {p: 0.05 + j * 0.001 for j, p in enumerate(P)}; late = {SOFT: 0, HARD: 0.05, BLOCK: 0.2, SMALL: 0.06, **dict.fromkeys(MORE, 0.07), FIRM: 0.3}
         first = {(s, k): dict(base) for s in STATES for k in (PLAIN, UIA)}
         first.update({(WARM, k + arm): {p: t + late[k] for p, t in base.items()} for k in READY for arm in (("",) if k == SOFT else ("", RECORD))})
-        machines.append({"first": first, "again": {key: {p: t / 5 for p, t in v.items()} for key, v in first.items()}, "place": {SOFT: 650, HARD: 472, BLOCK: 430, SMALL: 470, FIRM: 437}, "store": {WARM: 425, COLD: 380}, "same": True})
+        machines.append({"first": first, "again": {key: {p: t / 5 for p, t in v.items()} for key, v in first.items()}, "place": {SOFT: 650, HARD: 472, BLOCK: 430, SMALL: 470, **dict.fromkeys(MORE, 471), FIRM: 437}, "store": {WARM: 425, COLD: 380}, "same": True})
     return machines
 def slower(w, kind, by, states=(WARM,), only=(0, 1, 2), turn="first"):
     for i in only:

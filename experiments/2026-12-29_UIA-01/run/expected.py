@@ -1,5 +1,5 @@
 """УИА-01: ожидания из PLAN.md, §8 — сбылись или нет. Написано до основных данных: исход решает код, а не толкование после них.
-python3 -B expect.py ОТВЕТ_analyse.json — печатает таблицу и ошибку Брайера; тексты и вероятности берутся из самого плана."""
+python3 -B expected.py ОТВЕТ_analyse.json — печатает таблицу и ошибку Брайера; тексты и вероятности берутся из самого плана."""
 import json, re, sys
 from pathlib import Path
 from statistics import median
@@ -18,7 +18,7 @@ def outcomes(out):
     return {1: (out["решение"], out["решение"] == "среда даёт больше готового"),
             2: (less("знакомая"), less("знакомая") is not None and less("знакомая") >= 0.05), 3: (less("остывшая"), less("остывшая") is not None and less("остывшая") >= 0.15),
             4: (mb(fresh), 380e6 <= fresh <= 410e6),
-            5: (arms("DwarFS"), set(arms("DwarFS")) == {V.LATE}), 6: (arms("DwarFS, кусок 1 МиБ, LZMA"), set(arms("DwarFS, кусок 1 МиБ, LZMA")) == {V.LATE}), 7: (arms("DwarFS, кусок 1 МиБ"), V.FAST in arms("DwarFS, кусок 1 МиБ")),
+            5: (arms("DwarFS"), set(arms("DwarFS")) == {V.LATE}), 6: (arms("DwarFS, 1 МиБ, LZMA"), set(arms("DwarFS, 1 МиБ, LZMA")) == {V.LATE}), 7: (arms("DwarFS, 1 МиБ"), V.FAST in arms("DwarFS, 1 МиБ")),
             8: (against["DwarFS"]["первый запуск новой программы"][0], against["DwarFS"]["первый запуск новой программы"][0] == "хуже"), 9: (against["DwarFS"]["новое дело знакомой программы"][0], against["DwarFS"]["новое дело знакомой программы"][0] == "хуже"),
             10: (against["DwarFS"]["память, первый способ"][0], against["DwarFS"]["память, первый способ"][0] == "лучше"), 11: (against[V.PLAIN]["память, первый способ"][0], against[V.PLAIN]["память, первый способ"][0] == "хуже"),
             12: (sets["всеядность"], sets["всеядность"][0] == "всеядна"), 13: ([mb(w[V.UIA]), mb(w["DwarFS"])], w[V.UIA] <= 0.9 * w["DwarFS"]),
