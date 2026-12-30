@@ -68,7 +68,7 @@ with tempfile.TemporaryDirectory() as d:
     import sheets as T; shown = "\n\n".join(f(r) for f in (T.launch, T.answers, T.against, T.works, T.memory, T.places, T.shares, T.reading, T.order, T.life, T.policies)); assert "None" not in shown and "nan" not in shown, shown
     if "-v" in sys.argv: print(shown)
     # ожидания: исход каждого из двадцати считается, и там, где ответ известен, он тот
-    import expected as E; got = E.outcomes(r); assert sorted(got) == list(range(1, E.N + 1)); fine = {n: f for n, (seen, f) in got.items()}; assert fine[1] and fine[12] is False and fine[13] and fine[16] and fine[17] and fine[20] and fine[10] and fine[9] and not fine[4], fine
+    import expected as E; got = E.outcomes(r); assert sorted(got) == list(range(1, E.N + 1)); fine = {n: f for n, (seen, f) in got.items()}; assert fine[1] and fine[12] and fine[13] and fine[16] and fine[17] and fine[20] and fine[10] and fine[9] and not fine[4], fine
     whole["text"]["после чтений файлы те же"] = "совпало файлов: 2"; (base / "uia_place_text/answer.json").write_text(json.dumps(whole["text"], ensure_ascii=False)); A.main(base, base / "r.json"); assert not E.outcomes(json.loads((base / "r.json").read_text()))[20][1]
     assert r["решение"] == "среда даёт больше готового" and r["жизнь"]["запусков"] == 91 and r["наборы"]["всеядность"][1] == ["text"]
 print("разбор: выдуманные замеры — ответы те, что ждали")

@@ -1,6 +1,6 @@
 """Нарочные порчи среды. Каждая — одна правка в копии кода, которая ломает одно обещание; собственные проверки обязаны её
 поймать. Рядом контроль: копия без порчи проходит. Обещание, у которого здесь нет своей порчи, проверенным не считается.
-python3 uia/harm.py [СКОЛЬКО_РАЗОМ]. Собранные зависимости берёт из CARGO_TARGET_DIR. Падает, если порча выжила, если проверка
+python3 uia/harm.py [СКОЛЬКО_РАЗОМ [СЛОВО]]; со словом — только порчи, где оно есть. Собранные зависимости берёт из CARGO_TARGET_DIR. Падает, если порча выжила, если проверка
 висит дольше четырёх минут или если портить нечего: строка нашлась не ровно один раз."""
 import os, shutil, signal, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
@@ -66,10 +66,11 @@ def check(name, harm):
     return name, fine, (", ".join(failed) or "ни одна проверка не упала") + f"; {time.time() - began:.0f} с"
 
 
+TODAY = {k: v for k, v in HARMS.items() if not sys.argv[2:] or sys.argv[2] in k}
 with ThreadPoolExecutor(int(sys.argv[1]) if len(sys.argv) > 1 else 2) as pool:
     bad = 0
-    for name, fine, why in pool.map(lambda x: check(*x), [("без порчи", None), *HARMS.items()]):
+    for name, fine, why in pool.map(lambda x: check(*x), [("без порчи", None), *TODAY.items()]):
         bad += not fine
         print(("ПОЙМАНА  " if fine else "ВЫЖИЛА   ") + name if name != "без порчи" else ("ПРОХОДИТ " if fine else "НЕ ИДЁТ  ") + name, "—", why, flush=True)
-print(f"порч {len(HARMS)}, не поймано {bad}" if bad else f"порч {len(HARMS)}, пойманы все")
+print(f"порч {len(TODAY)}, не поймано {bad}" if bad else f"порч {len(TODAY)}, пойманы все")
 sys.exit(bool(bad))

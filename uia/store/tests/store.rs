@@ -325,8 +325,9 @@ fn warm_cold_warm() {
     };
     let (need, lifted) = house();
     assert!(lifted > 4 * taste.pack, "проверка ничего не проверит: {lifted} из-за {need}");
-    assert!(tick(&s, now + 86_400, taste).unwrap() == 1 && step() != 0 && house() == (need, need), "дом не собран: {:?}", house());
-    assert_eq!(tick(&s, now + 86_400, taste).unwrap(), 0);
+    let calm = Taste { price: 1, ..taste };  // копии окупаются недели, а не дни: не всё ли равно, насколько быстра машина
+    assert!(tick(&s, now + 86_400, calm).unwrap() == 1 && step() != 0 && house() == (need, need), "дом не собран: {:?}", house());
+    assert_eq!(tick(&s, now + 86_400, calm).unwrap(), 0);
     // забыли надолго: быстрых копий нет, а дом как был
     let later = now + 4000 * 86_400;
     assert!(tick(&s, later, taste).unwrap() > 0 && step() == 0);
@@ -374,8 +375,9 @@ fn deep_and_back() {
     let largest = |pages: Vec<u32>| { let s = s.read(); pages.into_iter().map(|i| s.env.cells.info[s.home[i as usize].unwrap().pack as usize].as_ref().unwrap().spec.pages as usize).max().unwrap() };
     let file = |n: u32| { let Kind::File { pages, .. } = &s.read().nodes[n as usize].kind else { panic!() }; pages.clone() };
     let needed = || { let s = s.read(); s.pages_of(&s.groups[0].touched) };
-    // первый взгляд — уже на другой день, но окупится переезд только через недели
-    tick(&s, now + 2 * day, taste).unwrap();
+    // первый взгляд — уже на другой день, а окупится переезд, при месте вчетверо дешевле обычного, суток через двенадцать:
+    // запас на машину побыстрее
+    tick(&s, now + 2 * day, Taste { price: 1, ..taste }).unwrap();
     assert!(largest((0..s.read().src.len() as u32).collect()) <= taste.pack, "рано");
     // один сборник прочли недавно: переезжает только другой
     learn(&s, read, (0..file(read).len() as u32).map(|b| (read, b)).collect(), false, now + 3999 * day, taste).unwrap();

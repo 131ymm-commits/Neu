@@ -13,15 +13,15 @@ def plan():
 def outcomes(out):
     """№ → (что вышло, сбылось ли). out — ответ analyse.py. Где план говорит «на раннерах» без числа — на всех трёх; «хуже» и «лучше» — слова обязательного списка."""
     mb, state, how, sets, live, against = lambda x: round(x / 1e6, 1), out["состояния"], lambda k: out["запуск"][f"знакомая, {k}"]["по правилу"], out["наборы"], out["жизнь"], out["против"]
-    arms = lambda k: [how(k), how(k + V.RECORD)]; less = lambda s: state[s]["меньше его на"]; fresh = max(out["место, байт"]["УИА, новая"]); w = sets["место, байт"]["weights"]; own = lambda table, k, pick: median(pick(x) for x in sets[table]["programs"][k])
+    arms = lambda k: [how(k), how(k + V.RECORD)]; less = lambda s: state[s]["меньше его на"]; fresh = max(out["место, байт"]["УИА, новая"]); w, text = (sets["место, байт"][x] for x in ("weights", "text")); own = lambda table, k, pick: median(pick(x) for x in sets[table]["programs"][k])
     flow, page = [own("подряд, МБ/с", k, lambda x: x) for k in (V.UIA, "DwarFS")], [own("вразброс, мс: середина и девять из десяти", k, lambda x: x[0]) for k in (V.UIA, "DwarFS")]; night = {d: after for d, before, after, sec in live["место по суткам"]}[90]; theirs = min(out["место, байт"]["DwarFS"]); wait = live["ждали всего, с"]
     return {1: (out["решение"], out["решение"] == "среда даёт больше готового"),
             2: (less("знакомая"), less("знакомая") is not None and less("знакомая") >= 0.05), 3: (less("остывшая"), less("остывшая") is not None and less("остывшая") >= 0.15),
-            4: (mb(fresh), 380e6 <= fresh <= 410e6),
-            5: (arms("DwarFS"), set(arms("DwarFS")) == {V.LATE}), 6: (arms("SquashFS"), set(arms("SquashFS")) == {V.LATE}), 7: (arms("DwarFS, 1 МиБ"), V.FAST in arms("DwarFS, 1 МиБ")),
+            4: (mb(fresh), 345e6 <= fresh <= 385e6),
+            5: (arms("DwarFS"), set(arms("DwarFS")) == {V.LATE}), 6: (state["знакомая"]["лучший годный"], state["знакомая"]["лучший годный"] == "DwarFS, 2 МиБ"), 7: (arms("DwarFS, 4 МиБ"), V.FAST not in arms("DwarFS, 4 МиБ")),
             8: (against["DwarFS"]["первый запуск новой программы"][0], against["DwarFS"]["первый запуск новой программы"][0] == "хуже"), 9: (against["DwarFS"]["новое дело знакомой программы"][0], against["DwarFS"]["новое дело знакомой программы"][0] == "хуже"),
             10: (against["DwarFS"]["память, первый способ"][0], against["DwarFS"]["память, первый способ"][0] == "лучше"), 11: (against[V.PLAIN]["память, первый способ"][0], against[V.PLAIN]["память, первый способ"][0] == "хуже"),
-            12: (sets["всеядность"], sets["всеядность"][0] == "всеядна"), 13: ([mb(w[V.UIA]), mb(w["DwarFS"])], w[V.UIA] <= 0.9 * w["DwarFS"]),
+            12: ([mb(text[V.UIA]), mb(text["DwarFS"])], text[V.UIA] > text["DwarFS"]), 13: ([mb(w[V.UIA]), mb(w["DwarFS"])], w[V.UIA] <= 0.9 * w["DwarFS"]),
             14: (sets["догадки"]["вид"], sets["догадки"]["вид"] == "оставляю"), 15: (sets["догадки"]["соседи"], sets["догадки"]["соседи"] == "оставляю"),
             16: (flow, flow[0] < flow[1]), 17: (page, page[0] < page[1]),
             18: ([round(wait[k], 2) for k in (V.UIA, V.PLAIN)], wait[V.UIA] < wait[V.PLAIN]), 19: ([mb(night), mb(theirs)], night < theirs),
