@@ -1,0 +1,21 @@
+ПРОХОДИТ без порчи — ни одна проверка не упала; 55 с
+ПОЙМАНА  переводит страницу без сверки — beginning_does_not_wait, whatever_is_asked; 69 с
+ПОЙМАНА  освобождает занятое — deep_and_back, warm_cold_warm, whatever_is_asked; 48 с
+ПОЙМАНА  выбивает опору, когда убирает копии — base_stays; 78 с
+ПОЙМАНА  выбивает опору, когда подметает — base_stays; 69 с
+ПОЙМАНА  пишет поверх живого — base_stays, crowded_desk, cut_anywhere, deep_and_back, one_bit_is_noticed, snapshots_read, warm_cold_warm, whatever_is_asked; 31 с
+ПОЙМАНА  возвращает диску лишнее — cut_anywhere, deep_and_back, warm_cold_warm, whatever_is_asked; 52 с
+ПОЙМАНА  не сверяет контрольную сумму — one_bit_is_noticed; 70 с
+ПОЙМАНА  архиватор теряет байты — base_stays, deep_and_back, warm_cold_warm; 57 с
+ПОЙМАНА  обратный ход вызовов врёт — early_is_final, forms_come_back; 32 с
+ПОЙМАНА  обратный ход разностей врёт — early_is_final, forms_come_back; 24 с
+ПОЙМАНА  отдаёт недоделанное — early_is_final; 23 с
+ПОЙМАНА  ждёт всю упаковку — beginning_does_not_wait; 71 с
+ПОЙМАНА  поднимает чужой слепок — crowded_desk; 84 с
+ПОЙМАНА  чтение не сбрасывает срок глубины — deep_and_back; 41 с
+ПОЙМАНА  уводит в глубину нужное запуску — deep_and_back; 55 с
+ПОЙМАНА  пробует глубину снова и снова — deep_and_back; 55 с
+ПОЙМАНА  не считает, окупится ли глубина — deep_and_back; 58 с
+ПОЙМАНА  оставляет глубину, даже если места не прибавилось — deep_and_back; 78 с
+ПОЙМАНА  не собирает нужное вместе — deep_and_back, warm_cold_warm; 49 с
+порч 19, пойманы все

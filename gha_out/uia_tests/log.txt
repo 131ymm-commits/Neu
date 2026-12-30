@@ -75,3 +75,133 @@ test whatever_is_asked ... ok
 thread 'deep_and_back' (14193) panicked at tests/store.rs:379:5:
 test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.47s
 задание uia_tests завершилось с ошибкой
+часть 1
+сценарии: коммит 8fb7e023fa5bcff8b43396c31cac6ece3b1232ae, среда fe485f6c7ea1fb5f0618bc8dd008fa969d30f91d, теоремы cd09caa0afe01409e66389e7d5f862b4a8c9010a
+rustc 1.100.1 (20ddd0171 2026-11-25)
+== uia-43997b7b86cab1c5, разом 1
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== uia-c63928c7bbb19022, разом 1
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== forms-af3057561b2a8e78, разом 1
+test base_helps ... ok
+test codecs_come_back ... ok
+test early_is_final ... ok
+test forms_come_back ... ok
+test sees_the_shape ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.32s
+== lean-db21a0421c0244a7, разом 1
+test as_proved ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== mount-403a4196296873d1, разом 1
+test many_readers ... ok
+test nobody_waits_for_himself ... ok
+test reads_ahead ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.69s
+== elf-9ae4b50eab2f1ef9, разом 1
+test as_readelf_says ... ok
+test spoiled_is_harmless ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.90s
+== store-33f19929efe76cf2, разом 1
+test base_stays ... ok
+test beginning_does_not_wait ... ok
+test crowded_desk ... ok
+test cut_anywhere ... ok
+test deep_and_back ... ok
+test one_bit_is_noticed ... ok
+test snapshots_read ... ok
+test warm_cold_warm ... ok
+test whatever_is_asked ... ok
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 32.01s
+== uia-43997b7b86cab1c5, разом 2
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== uia-c63928c7bbb19022, разом 2
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== forms-af3057561b2a8e78, разом 2
+test base_helps ... ok
+test early_is_final ... ok
+test forms_come_back ... ok
+test sees_the_shape ... ok
+test codecs_come_back ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.92s
+== lean-db21a0421c0244a7, разом 2
+test as_proved ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== mount-403a4196296873d1, разом 2
+test nobody_waits_for_himself ... ok
+test reads_ahead ... ok
+test many_readers ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.00s
+== elf-9ae4b50eab2f1ef9, разом 2
+test as_readelf_says ... ok
+test spoiled_is_harmless ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.29s
+== store-33f19929efe76cf2, разом 2
+test beginning_does_not_wait ... ok
+test base_stays ... ok
+test crowded_desk ... ok
+test cut_anywhere ... ok
+test one_bit_is_noticed ... ok
+test snapshots_read ... ok
+test warm_cold_warm ... ok
+test whatever_is_asked ... ok
+test deep_and_back ... ok
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 24.90s
+== uia-43997b7b86cab1c5, разом 4
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== uia-c63928c7bbb19022, разом 4
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== forms-af3057561b2a8e78, разом 4
+test base_helps ... ok
+test forms_come_back ... ok
+test early_is_final ... ok
+test sees_the_shape ... ok
+test codecs_come_back ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.94s
+== lean-db21a0421c0244a7, разом 4
+test as_proved ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== mount-403a4196296873d1, разом 4
+test reads_ahead ... ok
+test nobody_waits_for_himself ... ok
+test many_readers ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 21.45s
+== elf-9ae4b50eab2f1ef9, разом 4
+test as_readelf_says ... ok
+test spoiled_is_harmless ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.30s
+== store-33f19929efe76cf2, разом 4
+test beginning_does_not_wait ... ok
+test base_stays ... ok
+test crowded_desk ... ok
+test one_bit_is_noticed ... ok
+test snapshots_read ... ok
+test cut_anywhere ... ok
+test warm_cold_warm ... ok
+test whatever_is_asked ... ok
+test deep_and_back ... ok
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 25.84s
+ПРОХОДИТ без порчи — ни одна проверка не упала; 55 с
+ПОЙМАНА  переводит страницу без сверки — beginning_does_not_wait, whatever_is_asked; 69 с
+ПОЙМАНА  освобождает занятое — deep_and_back, warm_cold_warm, whatever_is_asked; 48 с
+ПОЙМАНА  выбивает опору, когда убирает копии — base_stays; 78 с
+ПОЙМАНА  выбивает опору, когда подметает — base_stays; 69 с
+ПОЙМАНА  пишет поверх живого — base_stays, crowded_desk, cut_anywhere, deep_and_back, one_bit_is_noticed, snapshots_read, warm_cold_warm, whatever_is_asked; 31 с
+ПОЙМАНА  возвращает диску лишнее — cut_anywhere, deep_and_back, warm_cold_warm, whatever_is_asked; 52 с
+ПОЙМАНА  не сверяет контрольную сумму — one_bit_is_noticed; 70 с
+ПОЙМАНА  архиватор теряет байты — base_stays, deep_and_back, warm_cold_warm; 57 с
+ПОЙМАНА  обратный ход вызовов врёт — early_is_final, forms_come_back; 32 с
+ПОЙМАНА  обратный ход разностей врёт — early_is_final, forms_come_back; 24 с
+ПОЙМАНА  отдаёт недоделанное — early_is_final; 23 с
+ПОЙМАНА  ждёт всю упаковку — beginning_does_not_wait; 71 с
+ПОЙМАНА  поднимает чужой слепок — crowded_desk; 84 с
+ПОЙМАНА  чтение не сбрасывает срок глубины — deep_and_back; 41 с
+ПОЙМАНА  уводит в глубину нужное запуску — deep_and_back; 55 с
+ПОЙМАНА  пробует глубину снова и снова — deep_and_back; 55 с
+ПОЙМАНА  не считает, окупится ли глубина — deep_and_back; 58 с
+ПОЙМАНА  оставляет глубину, даже если места не прибавилось — deep_and_back; 78 с
+ПОЙМАНА  не собирает нужное вместе — deep_and_back, warm_cold_warm; 49 с
+порч 19, пойманы все
+Build completed successfully (26 jobs).
+главных теорем: 27, на обычных основаниях: 27
+con-leche: accepted 3100 declarations (--verified)
+nanoda: Checked 3431 declarations with no typechecker errors
