@@ -6,7 +6,9 @@ use std::path::{Path, PathBuf};
 use uia::codec::{Codec, Effort, LZMA_TEXT};
 use uia::forms::AS_IS;
 use uia::mind::{Taste, cool, foresee, learn, settle, tick};
+use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::{Duration, Instant};
 use uia::core::Entry;
 use uia::store::{Choice, Group, Kind, Note, PAGE, Shared, fetch, read_all};
 
@@ -166,6 +168,31 @@ fn snapshots_read() {
     for p in [src, dir, snap] { fs::remove_dir_all(p).unwrap() }
 }
 
+/// Один испорченный бит в любой упаковке: чтение отказывает, а не отдаёт мусор.
+#[test]
+fn one_bit_is_noticed() {
+    let mut d = Dice(77);
+    let (src, dir) = (fresh("bit-src"), fresh("bit"));
+    tree(&src, &mut d);
+    let truth = truth(&src);
+    let shared = Shared::open(&dir).unwrap();
+    shared.add(&src).unwrap();
+    settle(&shared, 0, Taste { pack: 32, ..Default::default() }).unwrap();
+    let packs: Vec<(u64, u64)> = shared.read().env.cells.info.iter().flatten().map(|p| (p.spec.off, p.spec.len as u64)).collect();
+    drop(shared);
+    let good = fs::read(dir.join("packs")).unwrap();
+    for &(off, len) in &packs {
+        let mut bad = good.clone();
+        bad[(off + d.roll(len)) as usize] ^= 1 << d.roll(8);
+        fs::write(dir.join("packs"), bad).unwrap();
+        assert_eq!(all(&Shared::open(&dir).unwrap()), None);
+    }
+    fs::write(dir.join("packs"), good).unwrap();
+    assert_eq!(all(&Shared::open(&dir).unwrap()).unwrap(), truth);
+    assert!(packs.len() > 10, "упаковок мало: {}", packs.len());
+    for p in [src, dir] { fs::remove_dir_all(p).unwrap() }
+}
+
 /// Страница не ждёт конца упаковки: у оборванной посередине укладки начало прочлось, и переведено только оно.
 #[test]
 fn beginning_does_not_wait() {
@@ -187,6 +214,44 @@ fn beginning_does_not_wait() {
     for p in [src, dir] { fs::remove_dir_all(p).unwrap() }
 }
 
+/// Опору не выбивают: пока на упаковку опирается другая, она цела, хоть из неё самой уже никто не читает. Опора здесь
+/// задана прямо: ум выбирает её по данным, и порчу такая проверка ловила бы лишь иногда.
+#[test]
+fn base_stays() {
+    let mut d = Dice(66);
+    let (src, dir) = (fresh("base-src"), fresh("base"));
+    tree(&src, &mut d);
+    let truth = truth(&src);
+    let s = Shared::open(&dir).unwrap();
+    s.add(&src).unwrap();
+    let pages: Vec<u32> = (0..s.read().src.len() as u32).collect();
+    let (old, new) = pages.split_at(pages.len() / 2);
+    let lay = |what: &[u32], base: Option<(u32, &[u32])>| {
+        let (packs, moved) = s.lay(&[what.to_vec()], 0, |s, _, _| {
+            let read = |pages: &[u32]| read_all(&s.env.cells.desk, &s.find(pages)?);
+            let under = match base { Some((_, pages)) => read(pages)?, None => vec![] };
+            Some(Choice { form: AS_IS, codec: LZMA_TEXT, bytes: LZMA_TEXT.pack(&read(what)?, &under, Effort::Full), base: base.iter().map(|b| b.0).collect() })
+        }).unwrap();
+        assert_eq!(moved, what.len());
+        packs[0]
+    };
+    let first = lay(old, None);
+    let leaning = lay(new, Some((first, old)));
+    lay(old, None);
+    assert!(!s.read().env.used(|l| l.pack == first), "из опоры ещё читают: проверять нечего");
+    assert_eq!(s.retire(&[first]).unwrap(), 0, "опора выбита уборкой");
+    s.sweep().unwrap();
+    s.desk().clear();
+    assert!(s.read().env.cells.info[first as usize].is_some(), "опора выбита подметанием");
+    assert_eq!(all(&s), Some(truth.clone()));
+    // опираться стало некому: теперь свободна и она
+    lay(new, None);
+    assert_eq!((s.retire(&[leaning]).unwrap(), s.retire(&[first]).unwrap()), (1, 1));
+    s.desk().clear();
+    assert_eq!(all(&s), Some(truth));
+    for p in [src, dir] { fs::remove_dir_all(p).unwrap() }
+}
+
 /// Стол тесен, его то и дело убирают, просят все сразу: каждый дожидается своей страницы, и страница та самая.
 #[test]
 fn crowded_desk() {
@@ -200,19 +265,22 @@ fn crowded_desk() {
     let (places, desk) = { let s = shared.read(); (s.find(&(0..s.src.len() as u32).collect::<Vec<_>>()).unwrap(), s.env.cells.desk.clone()) };
     let right = read_all(&desk, &places).unwrap();
     desk.room.store(40 * PAGE, Ordering::Relaxed);
-    let over = AtomicBool::new(false);
-    std::thread::scope(|s| {
-        s.spawn(|| while !over.load(Ordering::Relaxed) { desk.clear(); std::thread::yield_now() });
-        let all: Vec<_> = (0..6u64).map(|k| { let (places, right, desk) = (&places, &right, &desk); s.spawn(move || {
+    // ждать не дольше минуты: вечное ожидание — такая же неудача, как чужая страница
+    let (places, right, over) = (Arc::new(places), Arc::new(right), Arc::new(AtomicBool::new(false)));
+    let (tell, hear) = std::sync::mpsc::channel();
+    { let (desk, over) = (desk.clone(), over.clone()); std::thread::spawn(move || while !over.load(Ordering::Relaxed) { desk.clear(); std::thread::yield_now() }); }
+    for k in 0..6u64 {
+        let (places, right, desk, tell) = (places.clone(), right.clone(), desk.clone(), tell.clone());
+        std::thread::spawn(move || {
             let mut d = Dice(100 + k);
-            for _ in 0..400 {
-                let i = d.roll(places.len() as u64) as usize;
-                assert!(fetch(desk, &places[i]).unwrap().bytes() == &right[i * PAGE..(i + 1) * PAGE], "страница {i}");
-            }
-        }) }).collect();
-        for t in all { t.join().unwrap() }
-        over.store(true, Ordering::Relaxed);
-    });
+            let wrong = (0..400).map(|_| d.roll(places.len() as u64) as usize).find(|&i| fetch(&desk, &places[i]).is_none_or(|x| x.bytes() != &right[i * PAGE..(i + 1) * PAGE]));
+            let _ = tell.send(wrong);
+        });
+    }
+    let end = Instant::now() + Duration::from_secs(60);
+    let wrong: Vec<_> = (0..6).map(|_| hear.recv_timeout(end.saturating_duration_since(Instant::now()))).collect();
+    over.store(true, Ordering::Relaxed);
+    assert!(wrong.iter().all(|w| *w == Ok(None)), "не та страница или вечное ожидание: {wrong:?}");
     for p in [src, dir] { fs::remove_dir_all(p).unwrap() }
 }
 
@@ -317,7 +385,9 @@ fn deep_and_back() {
     let half = s.place().unwrap();
     assert!(half < cold - cold / 16, "глубина не окупилась: {half} против {cold}");
     assert_eq!(all(&s).unwrap(), was);
+    let lifts = s.desk().lifts.load(Ordering::Relaxed);
     assert_eq!(tick(&s, now + 4000 * day, taste).unwrap(), 0, "второй обход опять что-то делает");
+    assert_eq!(s.desk().lifts.load(Ordering::Relaxed), lifts, "второй обход опять пробует глубину");
     // прошло ещё столько же: переехал и он
     assert!(tick(&s, now + 8000 * day, taste).unwrap() > 0);
     assert!(largest(file(read)) > 8 * taste.pack && largest(needed()) <= taste.pack && s.place().unwrap() < half);
