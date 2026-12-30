@@ -30,3 +30,11 @@ import Uia
 #print axioms Uia.minus_twice
 #print axioms Uia.minus_comm
 #print axioms Uia.left_over
+#print axioms Uia.Price.wallet_three
+#print axioms Uia.Price.three_is_best
+#print axioms Uia.Price.wallet_is_rule
+#print axioms Uia.Price.earned
+#print axioms Uia.Desk.chapter_once
+#print axioms Uia.Desk.chapters_sum
+#print axioms Uia.Desk.nobody_less
+#print axioms Uia.Desk.chapters_best

@@ -1,8 +1,9 @@
 """Нарочные порчи среды. Каждая — одна правка в копии кода, которая ломает одно обещание; собственные проверки обязаны её
 поймать. Рядом контроль: копия без порчи проходит. Обещание, у которого здесь нет своей порчи, проверенным не считается.
 python3 uia/harm.py [СКОЛЬКО_РАЗОМ [ШАБЛОН [ДОЛЯ]]]; с шаблоном (регулярное выражение) — только порчи, где он есть; доля
-«2/3» — каждая третья, начиная со второй: так три машины делят работу. Собранные зависимости берёт из CARGO_TARGET_DIR. Падает, если порча выжила, если проверка висит дольше четырёх минут или если портить
-нечего: строка нашлась не ровно один раз."""
+«2/3» — каждая третья, начиная со второй: так три машины делят работу. Собранные зависимости берёт из CARGO_TARGET_DIR.
+Поймана — значит, хотя бы одна проверка упала сама; зависнуть мало. На набор проверок — четыре минуты. Сценарий падает, если
+порча выжила или если портить нечего: строка нашлась не ровно один раз."""
 import os, re, shutil, signal, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -86,15 +87,15 @@ def check(name, harm):
         env = {**os.environ, "CARGO_TARGET_DIR": str(built), "TMPDIR": d}
         end, out = run(["cargo", "build", "--release", "--tests"], 900, cwd=code, env=env)
         if end != 0: return name, False, "не собралось: " + out[-300:]
-        text, end = "", 0
+        text, end, stuck = "", 0, ""
         for suite in suites:
             one, out = run(["cargo", "test", "--release", "--test", suite], 240, cwd=code, env=env)
-            if one is None: return name, False, f"{suite}: проверка висит"
-            text, end = text + out, end or one
+            if one is None: stuck = f"; в {suite} что-то висит"          # поймана, только если до срока другая проверка упала сама
+            text, end = text + out, end or one or bool(stuck)
         failed = sorted({line.split()[1] for line in text.split("\n") if line.startswith("test ") and line.endswith("FAILED") and "result" not in line})
     fine = bool(failed) if harm else end == 0 and not failed
     cry = "" if harm or fine else "; " + " | ".join(text[text.find("panicked"):][:600].split("\n")[:6])          # контроль упал: чем именно
-    return name, fine, (", ".join(failed) or "ни одна проверка не упала") + f"; {time.time() - began:.0f} с" + cry
+    return name, fine, (", ".join(failed) or "ни одна проверка не упала") + stuck + f"; {time.time() - began:.0f} с" + cry
 
 
 if __name__ == "__main__":

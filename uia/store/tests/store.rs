@@ -849,6 +849,7 @@ fn deep_and_back() {
     let half = s.place().unwrap();
     assert!(half < cold - cold / 16, "глубина не окупилась: {half} против {cold}");
     assert_eq!(all(&s).unwrap(), was);
+    s.desk().clear();          // распакованное раньше второй раз не считается: со стола оно досталось бы даром
     let lifted = s.desk().lifted.load(Ordering::Relaxed);
     assert_eq!(tick(&s, now + 4000 * day, taste).unwrap(), 0, "второй обход опять что-то делает");
     assert_eq!(s.desk().lifted.load(Ordering::Relaxed), lifted, "второй обход опять пробует глубину");
