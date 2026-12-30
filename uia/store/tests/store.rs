@@ -1,6 +1,6 @@
 //! Сохранность на настоящем хранилище: ум просит что попало, в том числе вредное, работу обрывают где попало, а каждый
 //! файл читается прежним.
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 use uia::codec::{Codec, Effort, LZMA_TEXT};
@@ -770,6 +770,38 @@ fn start_stays_home() {
     assert!(rest.iter().filter(|&&i| size(i) > 8 * taste.pack).count() > rest.len() / 2, "глубины нет");
     assert!(at_start.len() > 5 && at_start.iter().all(|&i| size(i) <= taste.pack), "начало запуска ушло в глубину");
     drop(r);
+    fs::remove_dir_all(dir).unwrap();
+}
+
+/// Остывшую папку читают подряд. Похожие файлы лежат в больших упаковках вместе, но соседи по папке далеко друг от друга не
+/// разошлись: иначе ради каждого мелкого файла большая упаковка распаковывалась бы заново.
+#[test]
+fn folder_from_the_deep() {
+    let dir = fresh("folder");
+    let (src, store) = (dir.join("src"), dir.join("store"));
+    fs::create_dir_all(&src).unwrap();
+    // шестнадцать видов вперемешку: похожи друг на друга только файлы одного вида
+    let mut d = Dice(66);
+    let words: Vec<Vec<u8>> = (0..16 * 40).map(|_| (0..300).map(|_| d.roll(256) as u8).collect()).collect();
+    for n in 0..768 {
+        let kind = d.roll(16) * 40;
+        fs::write(src.join(format!("{n:03}")), (0..27).flat_map(|_| words[(kind + d.roll(40)) as usize].clone()).collect::<Vec<u8>>()).unwrap();
+    }
+    let (taste, now) = (Taste { pack: 16, ..Default::default() }, 1_800_000_000);
+    let s = still(&store);
+    s.add(&src).unwrap();
+    settle(&s, now, taste).unwrap();
+    let (desk, count, was, cold) = (s.desk(), s.read().src.len(), all(&s).unwrap(), s.place().unwrap());
+    // на стол влезают две большие упаковки из шести
+    desk.room.store(2 * 16 * taste.pack * PAGE, Ordering::Relaxed);
+    assert!(tick(&s, now + 4000 * 86_400, taste).unwrap() > 0);
+    let packs = s.read().home.iter().map(|l| l.unwrap().pack).collect::<HashSet<_>>().len();
+    assert!(packs < count / taste.pack / 5 && s.place().unwrap() < cold * 2 / 3, "в глубину ушло не всё: упаковок {packs}, место {} из {cold}", s.place().unwrap());
+    desk.clear();
+    let before = desk.lifted.load(Ordering::Relaxed);
+    assert!(all(&s).unwrap() == was, "из глубины читается не то");
+    let lifted = desk.lifted.load(Ordering::Relaxed) - before;
+    assert!(lifted <= 4 * count, "распаковано страниц {lifted}, а их {count}");
     fs::remove_dir_all(dir).unwrap();
 }
 

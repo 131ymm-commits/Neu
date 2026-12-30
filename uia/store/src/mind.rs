@@ -8,6 +8,7 @@ use crate::store::{BRISK, COPY, Choice, Desk, Group, HOME, Kind, Note, PAGE, Pac
 use std::collections::{HashMap, HashSet};
 use std::io;
 use std::sync::Arc;
+use std::sync::atomic::Ordering;
 
 /// Ручки, которые остаются человеку.
 #[derive(Clone, Copy, Debug)]
@@ -194,6 +195,19 @@ fn plan(shared: &Shared, pages: &[u32], taste: Taste) -> io::Result<(Vec<Job>, V
         let x = read_all(&desk, &places)?;
         Some((if taste.blind { AS_IS } else { shape(&x) }, is_text(&x), marks(&x)))
     }).into_iter().collect::<Option<Vec<_>>>().ok_or_else(unread)?;
+    // Главы: каждая — полстола соседей по папке. Похожее для мелкого файла ищется в своей главе, иначе соседи разошлись бы по
+    // разным упаковкам и чтение папки подряд поднимало бы их заново ради каждого файла. Большой файл читается сам по себе
+    let (half, mut load) = (desk.room.load(Ordering::Relaxed) / PAGE / 2 + 1, 0);
+    let chapter: Vec<usize> = {
+        let s = shared.read();
+        let node = |u: &Vec<u32>| s.src[u[0] as usize].node;
+        units.chunk_by(|a, b| node(a) == node(b)).flat_map(|file| {
+            let len: usize = file.iter().map(Vec::len).sum();
+            let small = len * 4 <= taste.pack;
+            if small { load += len }
+            std::iter::repeat_n(if small { 1 + load / half } else { 0 }, file.len())
+        }).collect()
+    };
     // куски одного вида — вместе; редкие виды отдельной стопки не стоят
     let mut piles: HashMap<(Form, bool), Vec<usize>> = HashMap::new();
     for (k, (f, text, _)) in seen.iter().enumerate() { piles.entry((*f, *text)).or_default().push(k) }
@@ -204,10 +218,16 @@ fn plan(shared: &Shared, pages: &[u32], taste: Taste) -> io::Result<(Vec<Job>, V
     let node = |k: usize| shared.read().src[units[k][0] as usize].node;
     let (mut jobs, mut notes): (Vec<Job>, Vec<Vec<[u64; 32]>>) = (vec![], vec![]);
     for ((form, text), mut pile) in piles {
-        pile.sort();
+        let near = matches!(taste.order, Order::Near | Order::Both);
+        pile.sort_by_key(|&k| (if near { chapter[k] } else { 0 }, k));
         let follows = |j: usize| j > 0 && node(pile[j - 1]) == node(pile[j]);
-        let line: Vec<(usize, bool)> = if matches!(taste.order, Order::Near | Order::Both) {
-            line_up(&pile.iter().enumerate().map(|(j, &k)| (seen[k].2, follows(j))).collect::<Vec<_>>())
+        let line: Vec<(usize, bool)> = if near {
+            let mut from = 0;
+            pile.chunk_by(|&a, &b| chapter[a] == chapter[b]).flat_map(|part| {
+                let first = from;
+                from += part.len();
+                line_up(&part.iter().zip(first..).map(|(&k, j)| (seen[k].2, follows(j))).collect::<Vec<_>>()).into_iter().map(move |(j, fresh)| (first + j, fresh))
+            }).collect()
         } else {
             (0..pile.len()).map(|j| (j, !follows(j))).collect()
         };

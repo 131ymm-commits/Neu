@@ -50,6 +50,7 @@ HARMS = {  # что портится: (файл, было, стало, набо�
     "ночью занимает последнее место": (MIND, "let idle = idle && roomy(shared)?;", "", "store"),
     "забывает, сколько страниц упаковка уже потеряла": (MIND, "let mut gone: HashMap<u32, usize> = packs.iter().map(|p| (p.id, p.spec.pages as usize)).collect();", "let mut gone: HashMap<u32, usize> = packs.iter().map(|p| (p.id, s.home.iter().flatten().filter(|l| l.pack == p.id).count())).collect();", "store"),
     "заводит пустое хранилище там, где его нет": (MAIN, 'if a[0] == "pack" || Path::new(dir).join("log").exists()', "if true", "store"),
+    "в глубине разлучает соседей по папке": (MIND, "let small = len * 4 <= taste.pack;", "let small = len > taste.pack * 4096;", "store"),
     "сверяет переезд, не глядя, что влезает на стол": (STORE, "let n = load / half;", "let n = 0 * (load / half);", "store"),
     "не открывается, когда хвост журнала отложить некуда": (STORE, 'let _ = OpenOptions::new().append(true).create(true).open(dir.join("log.torn")).and_then(|mut f| f.write_all(&text[good..]));', 'OpenOptions::new().append(true).create(true).open(dir.join("log.torn")).and_then(|mut f| f.write_all(&text[good..]))?;', "store"),
     "не открывается, когда подмести не вышло": (STORE, "let _ = shared.sweep();", "shared.sweep()?;", "store"),
