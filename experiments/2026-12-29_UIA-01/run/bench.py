@@ -6,10 +6,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; REPO = HERE.parents[2]; sys.path.insert(0, str(REPO / "experiments/2026-12-29_ONION-13/run"))
 import host as h
 from host import sh, note
-from verdict import MORE
+from verdict import MORE, READY
 UIA, DEEP, SPLIT, EXE = "УИА", "УИА, в глубине", "DwarFS, сам делит по видам", Path("/mnt/uia-target/release/uia")
 PHASES, WORKS = ["новая", "знакомая", "остывшая"], ["новое дело, из глубины", "новое дело", "то же дело"]
-RIVALS = [h.PLAIN, h.PHONE, h.TIGHT, h.DWARFS, *MORE]; DAYS = [1, 3, 7, 14, 30, 60, 120, 365, 4000]
+RIVALS = [h.PLAIN, *READY]; DAYS = [1, 3, 7, 14, 30, 60, 120, 365, 4000]
 ASKS, LIFE, LATER = 12, 90, [120, 150, 180, 240, 300, 365]          # просьб в деле; суток жизни по расписанию; сутки, когда среду уже не трогают, а только смотрят на неё
 FAIR, FEW = ["-o", f"workers={os.cpu_count()},clone_fd"], "DwarFS, два потока"          # распаковывать DwarFS дают столько же потоков, сколько берёт среда; сам он взял бы два, так и было в ONION-13
 LZMA = ["-C", "lzma:level=9:extreme:binary=x86"]          # самое сильное сжатие DwarFS; машинный код он, как и среда, пробует преобразовать и берёт, что меньше

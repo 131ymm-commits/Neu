@@ -2,13 +2,13 @@
 import json, sys, tempfile
 from pathlib import Path
 import analyse as A, verdict as V
-N = [f"п{i}" for i in range(6)]; KINDS = [V.PLAIN, *V.READY]; ROUNDS = 3; DAYS = ["прошло суток: 7", "прошло суток: 4000"]
+N = [f"п{i}" for i in range(6)]; KINDS = [V.PLAIN, *V.READY]; SOFT, BLOCK, SMALL, HARD, *REST, FIRM = V.READY; ROUNDS = 3; DAYS = ["прошло суток: 7", "прошло суток: 4000"]
 
 def raw(late=None, place=None, store=(100, 430, 380), skip=(), torn=None, seed=1):
     """Замер одного раннера: с обычного диска программа отвечает за 0,1 с, из вида k — позже на late[k]; повторный запуск впятеро быстрее. skip — (состояние, вид, программа, круги), где ответа нет."""
-    late, rows, works, crowd = {"DwarFS": 0.2, "DwarFS, 1 МиБ, LZMA": 0.3, **(late or {})}, [], [], []
+    late, rows, works, crowd = {BLOCK: 0.2, FIRM: 0.3, **(late or {})}, [], [], []
     for turn in range(1, ROUNDS + 1):
-        for s, arms in (("новая", [*KINDS, V.UIA]), ("знакомая", [*KINDS, *(k + V.RECORD for k in KINDS if k != "телефон"), V.UIA]), ("остывшая", [V.PLAIN, V.UIA])):
+        for s, arms in (("новая", [*KINDS, V.UIA]), ("знакомая", [*KINDS, *(k + V.RECORD for k in KINDS if k != SOFT), V.UIA]), ("остывшая", [V.PLAIN, V.UIA])):
             for k in arms:
                 for i, n in enumerate(N):
                     t = 0.1 + i / 1000 + late.get((s, k), late.get(k.removesuffix(V.RECORD), 0)) + turn / 1e5; t = None if any(x[:3] == (s, k, n) and turn in x[3] for x in skip) else t
@@ -17,17 +17,17 @@ def raw(late=None, place=None, store=(100, 430, 380), skip=(), torn=None, seed=1
             for k in by:
                 for n in N: d = 5 if torn == (p, k, n) else 12; works.append([turn, p, k, n, 0.1, {V.PLAIN: 0.2, V.UIA: 0.6}.get(k, 0.3), 9.0, d, 0.02])
         for k in (*KINDS, "DwarFS, чистит кеш", V.UIA): crowd.append({"круг": turn, "вид": k, "доли, КБ": 500 + turn, "служебный процесс, КБ": {"DwarFS": 550, V.UIA: 50}.get(k, 0), "убыло свободной, КБ": 520, "не ответили": []})
-    images = {k: [v, 1.0, 2.0] for k, v in {"телефон": 650, "тесный": 472, "DwarFS": 429, "DwarFS, 1 МиБ": 470, "DwarFS, 2 МиБ": 471, "DwarFS, 4 МиБ": 472, "DwarFS, 1 МиБ, LZMA": 437, **(place or {})}.items()}; images[V.UIA] = [store[0], 3.0, 9.0, 1000]
+    images = {k: [v, 1.0, 2.0] for k, v in {SOFT: 650, BLOCK: 429, SMALL: 470, HARD: 472, **dict.fromkeys(REST, 471), FIRM: 437, **(place or {})}.items()}; images[V.UIA] = [store[0], 3.0, 9.0, 1000]
     return {"зерно": seed, "машина": ["м"], "среда собрана из": "x", "образы": images, "запуски": rows, "дела": works, "память": crowd, "место среды, байт": [{"до запусков": store[0], "новая": 410, "знакомая": store[1] - turn, **({DAYS[0]: 400, DAYS[1]: store[2]} if turn == 0 else {}), "остывшая": 420, "файлы те же": f"совпало файлов: {len(N)}"} for turn in range(ROUNDS)]}
 three = lambda **kw: [raw(seed=s, **kw) for s in (1, 2, 3)]
 
 out, ms = A.launches(three()); m = ms[0]
 assert out["решение"] == "среда даёт больше готового" and m["store"] == {"новая": 100, "знакомая": 430, "остывшая": 380}, (out["решение"], m["store"])          # худшее за круги: 430 у знакомой — в нулевом круге; остывает среда один раз
-assert abs(m["first"]["знакомая", "DwarFS"]["п0"] - 0.30002) < 1e-9 and abs(m["again"]["знакомая", V.PLAIN]["п1"] - 0.101 / 5 - 2e-5 / 5) < 1e-9 and m["place"]["тесный"] == 472
-assert out["состояния"]["знакомая"]["лучший годный"] == "DwarFS, 1 МиБ" and abs(out["состояния"]["знакомая"]["меньше его на"] - (1 - 430 / 470)) < 1e-9 and out["запуск"]["знакомая, DwarFS"]["по правилу"] == V.LATE
+assert abs(m["first"]["знакомая", "DwarFS"]["п0"] - 0.30002) < 1e-9 and abs(m["again"]["знакомая", V.PLAIN]["п1"] - 0.101 / 5 - 2e-5 / 5) < 1e-9 and m["place"][HARD] == 472
+assert out["состояния"]["знакомая"]["лучший годный"] == SMALL and abs(out["состояния"]["знакомая"]["меньше его на"] - (1 - 430 / 470)) < 1e-9 and out["запуск"]["знакомая, DwarFS"]["по правилу"] == V.LATE
 assert abs(out["запуск"]["знакомая, DwarFS"]["дольше диска, первый, с"][0] - 0.2) < 1e-9 and out["запуск"]["новая, УИА"]["прочитано с диска, МБ, сумма"] == [sum(5.0 + i for i in range(6))] * 3
 a = out["против"]["DwarFS"]; assert a["новое дело знакомой программы"][0] == "хуже" and a["память, первый способ"][0] == "лучше" and a["первый запуск знакомой"][0] == "лучше" and a["сборка"][0] == "хуже" and out["против"][V.PLAIN]["память, первый способ"][0] == "наравне" and "сборка" not in out["против"][V.PLAIN]
-assert set(out["против"]) == {V.PLAIN, "DwarFS", "DwarFS, 1 МиБ"}
+assert set(out["против"]) == {V.PLAIN, BLOCK, SMALL}
 # DwarFS меньше знакомой среды, но не остывшей, и стал быстр
 assert A.launches(three(late={"DwarFS": 0.0}))[0]["решение"] == "даёт, только когда остыла"
 # среда долгая только новой: решение прежнее, но в обязательном списке это видно

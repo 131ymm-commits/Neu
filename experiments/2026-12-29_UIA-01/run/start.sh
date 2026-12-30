@@ -4,7 +4,7 @@
 set -euo pipefail
 WHAT=$1; OUT=$(realpath "$2"); SEED=${3:-1}; W=/mnt/o13; V=0.15.10; F=dwarfs-$V-Linux-x86_64.tar.xz; OLD="$PWD/experiments/2026-12-29_ONION-13/run"
 sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL || true
-sudo mkdir -p $W/view $W/src $W/out /mnt/uia-target; sudo chown "$(id -u)" /mnt/uia-target; echo "сценарии: коммит $(git rev-parse HEAD)"
+sudo mkdir -p $W/view $W/src $W/out /mnt/uia-target; sudo chown "$(id -u)" /mnt/uia-target; echo "сценарии: коммит $(git rev-parse HEAD)"; rustc -V
 CARGO_TARGET_DIR=/mnt/uia-target cargo build --release --quiet --manifest-path uia/store/Cargo.toml & BUILD=$!
 sudo mount --bind $W/view $W/view; sudo mount --make-rshared $W/view
 if [[ $WHAT != place-* && $WHAT != sets && $WHAT != rivals ]]; then

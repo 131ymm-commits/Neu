@@ -1,11 +1,12 @@
 """УИА-01: правила чтения на крайних случаях, до данных. Каждый случай меняет одно против «всё хорошо» и знает ответ заранее. python3 -B test_verdict.py"""
 import random
 from verdict import EDGE, FAST, LATE, PLAIN, READY, RECORD, STATES, UIA, answer, guesses, lived, opened, policies, ready, side, spent, universal, verdict
-P = [f"п{i}" for i in range(18)]; SOFT, HARD, BLOCK, SMALL, *MORE, FIRM = READY; WARM, COLD = STATES
+P = [f"п{i}" for i in range(18)]; SOFT, BLOCK, SMALL, HARD, *MORE, FIRM = READY          # имена здесь ничего не значат, у каждого вида своя роль
+assert SOFT == "телефон" and BLOCK == "DwarFS"; WARM, COLD = STATES
 YES, COOL, LIVE, NO, OPEN = "среда даёт больше готового", "даёт, только когда остыла", "даёт, только пока ею пользуются", "не даёт, беру готовый вид", "не решено"
 
 def world():
-    """Всё хорошо: среда открывает программы не дольше диска и меньше всех готовых видов; из готовых без задержки открывают телефон, тесный и DwarFS с мелким куском; DwarFS с умолчаниями и с LZMA — с задержкой."""
+    """Всё хорошо: среда открывает программы не дольше диска и меньше всех готовых видов; из готовых без задержки открывают телефон и виды с мелким куском; DwarFS с умолчаниями и с LZMA — с задержкой."""
     machines = []
     for i in range(3):
         base = {p: 0.05 + j * 0.001 for j, p in enumerate(P)}; late = {SOFT: 0, HARD: 0.05, BLOCK: 0.2, SMALL: 0.06, **dict.fromkeys(MORE, 0.07), FIRM: 0.3}
@@ -46,7 +47,7 @@ cases = [
     ("задержка на одном раннере из трёх у остывшей", slower(world(), UIA, 0.5, (COLD,), only=(0,)), OPEN),
     ("медленный диск: дольше на полсекунды и среда, и диск", slower(slower(world(), UIA, 0.5, STATES), PLAIN, 0.5, STATES), YES),
     ("на одном раннере не сошлись байты", broken(world()), NO),
-    ("среда вышла больше тесного: он меньше и быстр", sized(world(), тёплая=500), COOL),
+    ("среда вышла больше готового вида: он меньше и быстр", sized(world(), тёплая=500), COOL),
     ("ровно столько же, сколько у быстрого готового", sized(world(), тёплая=470), COOL),
     ("на один байт меньше быстрого готового", sized(world(), тёплая=469), YES),
     ("меньше на двух раннерах, а на третьем больше: беру худшее", sized(world(), only=(1,), тёплая=500), COOL),
