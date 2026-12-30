@@ -1,0 +1,28 @@
+часть 1
+сценарии: коммит 89ed440b68d89c90692bb5f824392d64673b4530
+01:19:56 начало rivals зерно 1
+01:22:29 -S20 -B64 [471691553, 149.7, 593.0]
+01:34:03 -S20 -B2048 [439111098, 690.6, 1164.9]
+Traceback (most recent call last):
+  File "/home/runner/work/Neu/Neu/experiments/2026-12-29_UIA-01/run/bench.py", line 273, in <module>
+    h.LEVEL[k] = k.split(); f = h.IMG / "x"; answer["место"][k] = h.build(d, f, k); bad = h.flaws(f, k, d); f.unlink(); assert not bad, (k, bad); note(k, answer["место"][k]); save()
+                                                                                          ~~~~~~~^^^^^^^^^
+  File "/home/runner/work/Neu/Neu/experiments/2026-12-29_ONION-13/run/host.py", line 172, in flaws
+    with opened(image, kind) as at: got = prints(at); other = [p for p, h in want.items() if got.get(p, h) != h]; where = {p: spoiled(src / p, at / p) for p in other[:5]}
+         ~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/runner/work/Neu/Neu/experiments/2026-12-29_ONION-13/run/host.py", line 158, in opened
+    else: p = raise_dwarfs(image, at)
+              ~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/runner/work/Neu/Neu/experiments/2026-12-29_ONION-13/run/host.py", line 136, in raise_dwarfs
+    while not os.path.ismount(at): assert p.poll() is None and time.time() < end, "DwarFS не поднялся: " + (W / "dwarfs.log").read_text()[-500:]; time.sleep(0.005)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: DwarFS не поднялся: I 01:22:27.130795 dwarfs (v0.15.10, fuse version 312)
+I 01:22:27.139565 file system initialized [688.5us]
+I 01:34:00.775493 dwarfs (v0.15.10, fuse version 312)
+I 01:34:00.780770 file system initialized [1.63ms]
+I 06:34:09.406132 dwarfs (v0.15.10, fuse version 312)
+E 06:34:09.899191 error initializing file system: dwarfs::runtime_error: [filesystem_v2.cpp:220] no metadata schema found
+
+задание uia_rivals завершилось с ошибкой
