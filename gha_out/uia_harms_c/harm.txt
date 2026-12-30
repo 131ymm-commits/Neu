@@ -1,18 +1,18 @@
-ПРОХОДИТ без порчи — ни одна проверка не упала; 120 с
-ПОЙМАНА  выбивает опору, когда убирает копии — base_stays; 132 с
-ПОЙМАНА  возвращает диску лишнее — cut_anywhere, deep_and_back, drop_by_drop, folder_from_the_deep, full_disk, home_stays, neighbours, opens_when_full, warm_cold_warm, whatever_is_asked; 81 с
-ПОЙМАНА  архиватор теряет байты — base_stays, deep_and_back, full_disk, neighbour_gives_back, warm_cold_warm; 142 с
-ПОЙМАНА  отдаёт недоделанное — early_is_final; 49 с
-ПОЙМАНА  чтение не сбрасывает срок глубины — deep_and_back; 117 с
-ПОЙМАНА  не считает, окупится ли глубина — deep_and_back; 110 с
-ПОЙМАНА  каждую ночь возвращает прочее из глубины — deep_and_back, neighbours; 117 с
-ПОЙМАНА  терпит в глубине малое из большого — deep_and_back; 114 с
-ПОЙМАНА  меняет верную цену на цену горстки — neighbours; 128 с
-ПРОХОДИТ без порчи — ни одна проверка не упала; 116 с
-ПОЙМАНА  соседи отнимают общее друг у друга — neighbours; 134 с
-ПОЙМАНА  оставляет недописанное на полном диске — deep_and_back, full_disk; 130 с
-ПОЙМАНА  заводит пустое хранилище там, где его нет — no_store_here; 122 с
-ПОЙМАНА  не открывается, когда хвост журнала отложить некуда — opens_when_full; 130 с
-ПОЙМАНА  одна неудача держит место соседей — neighbour_gives_back; 134 с
-ПОЙМАНА  сносит дом, пока читают копию — home_stays; 127 с
+ПРОХОДИТ без порчи — ни одна проверка не упала; 197 с
+ПОЙМАНА  выбивает опору, когда убирает копии — base_stays; 214 с
+ПОЙМАНА  возвращает диску лишнее — cut_anywhere, deep_and_back, drop_by_drop, folder_from_the_deep, full_disk, home_stays, neighbours, opens_when_full, warm_cold_warm, whatever_is_asked; 134 с
+ПОЙМАНА  архиватор теряет байты — base_stays, deep_and_back, full_disk, neighbour_gives_back, neighbours, warm_cold_warm; 188 с
+ПОЙМАНА  отдаёт недоделанное — early_is_final; 64 с
+ПОЙМАНА  урок сметает со стола то, что читают — lesson_aside; 203 с
+ПОЙМАНА  пробует глубину снова и снова — deep_and_back, full_disk; 242 с
+ПОЙМАНА  не собирает нужное вместе — neighbours; 151 с
+ПОЙМАНА  оставляет нужное программе в глубине — deep_and_back; 213 с
+ПОЙМАНА  верит цене горстки страниц — neighbours; 215 с
+ПРОХОДИТ без порчи — ни одна проверка не упала; 163 с
+ПОЙМАНА  оставляет и быстрый дом, и копии — deep_and_back, drop_by_drop, full_disk, neighbours, warm_cold_warm; 143 с
+ПОЙМАНА  судит о диске по одному чтению — one_stall_decides_nothing; 245 с
+ПОЙМАНА  забывает, сколько страниц упаковка уже потеряла — drop_by_drop; 209 с
+ПОЙМАНА  сверяет переезд, не глядя, что влезает на стол — shuffled_move; 216 с
+ПОЙМАНА  возвращает огрызки между освобождёнными только со второго раза — opens_when_full; 207 с
+ПОЙМАНА  оставляет ничью копию навсегда — nobodys_copy; 123 с
 порч 15, пойманы все
