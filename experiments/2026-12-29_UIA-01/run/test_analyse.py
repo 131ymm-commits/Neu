@@ -47,7 +47,7 @@ assert A.crowd(raw())["DwarFS"] == [1052, 520, 550, 0]
 
 # наборы
 def one(ours, theirs, none=100, form=90, near=95): return {"зерно": 1, "как есть, байт": 200, "файлов": 3, "место": {V.UIA: [ours, 1], A.DEEP: [ours - 5, 2], f"{V.UIA}, без догадок": [none, 1], f"{V.UIA}, только вид": [form, 1], f"{V.UIA}, только соседи": [near, 1], "DwarFS": [theirs, 1], "телефон": [None, 1]},
-    "чтение подряд": [[1, V.UIA, 200_000_000, 2.0, 1, None, None], [2, V.UIA, 200_000_000, 1.0, 1, None, None], [1, "DwarFS", 200_000_000, 0.5, 1, None, None], [2, "DwarFS", 200_000_000, 0.4, 1, None, None]], "чтение вразброс": [[1, V.UIA, 5.0, 9.0, 20.0, 1], [1, "DwarFS", 25.0, 40.0, 90.0, 1]], "место после чтений, байт": {V.UIA: 90}, "после чтений файлы те же": "совпало файлов: 3"}
+    "чтение подряд": [[1, V.UIA, 200_000_000, 2.0, 1, None, None], [2, V.UIA, 200_000_000, 1.0, 1, None, None], [1, "DwarFS", 200_000_000, 0.5, 1, None, None], [2, "DwarFS", 200_000_000, 0.4, 1, None, None]], "чтение вразброс": [[1, V.UIA, 5.0, 9.0, 20.0, 1], [1, "DwarFS", 25.0, 40.0, 90.0, 1]], "место после чтений, байт": {V.UIA: 9_000_000, A.DEEP: 7_000_000}, "после чтений файлы те же": "совпало файлов: 3"}
 with tempfile.TemporaryDirectory() as d:
     base = Path(d); put = lambda name, x: ((base / name).mkdir(), (base / name / "answer.json").write_text(json.dumps(x, ensure_ascii=False)))
     whole = {s: one(80, 90) for s in ("programs", "system", "sources", "weights", "weights8")}; whole["text"] = one(95, 90); own = one(80, 90); [own["место"].pop(k) for k in list(own["место"]) if "УИА, " in k and k != A.DEEP]; whole["releases"] = own; whole["silesia"] = one(1, 2)
@@ -65,7 +65,7 @@ with tempfile.TemporaryDirectory() as d:
     assert abs(x["порядки, с"]["правило среды"] - (0.050 + 89 * 0.014 + 0.040 + 0.050 + 0.040)) < 1e-9 and abs(x["порядки, с"]["всезнающий"] - (0.050 + 89 * 0.014 + 0.050)) < 1e-9 and abs(x["порядки, с"]["копии никогда"] - 91 * 0.050) < 1e-9
     for l, r in zip("abc", three()): put(f"uia_launch_{l}", r)
     put("uia_life", story); A.main(base, base / "r.json"); r = json.loads((base / "r.json").read_text()); r["наборы"]["цена порядка: секунд процессора, пик памяти КБ"] = {s: {V.UIA: [10, 1000], A.DEEP: [20, 2000]} for s in whole if s != "silesia"}
-    import sheets as T; shown = "\n\n".join(f(r) for f in (T.launch, T.answers, T.against, T.works, T.memory, T.places, T.shares, T.reading, T.order, T.life, T.policies)); assert "None" not in shown and "nan" not in shown, shown
+    import sheets as T; shown = "\n\n".join(f(r) for f in (T.launch, T.answers, T.against, T.works, T.memory, T.places, T.shares, T.reading, T.after, T.order, T.life, T.policies)); assert "None" not in shown and "nan" not in shown and "0 → 9" in T.after(r), shown
     if "-v" in sys.argv: print(shown)
     # ожидания: исход каждого из двадцати считается, и там, где ответ известен, он тот
     import expected as E; got = E.outcomes(r); assert sorted(got) == list(range(1, E.N + 1)); fine = {n: f for n, (seen, f) in got.items()}; assert fine[1] and fine[12] and fine[13] and fine[16] and fine[17] and fine[20] and fine[10] and fine[9] and not fine[4], fine

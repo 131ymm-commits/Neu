@@ -47,6 +47,10 @@ def reading(out):
     s, r = out["наборы"]["подряд, МБ/с"], out["наборы"]["вразброс, мс: середина и девять из десяти"]; sets = [x for x in NAMES if x in s]; kinds = list(dict.fromkeys(k for v in s.values() for k in v))
     a = table(["подряд, МБ/с: первый заход → третий", *(NAMES[x] for x in sets)], [[k, *(f"{num(s[x][k][0])} → {num(s[x][k][-1])}" if k in s[x] else "—" for x in sets)] for k in kinds])
     b = table(["случайная страница, мс: середина (девять из десяти быстрее), первый заход → третий", *(NAMES[x] for x in sets)], [[k, *(f"{num(r[x][k][0][0], 1)} ({num(r[x][k][0][1], 1)}) → {num(r[x][k][-1][0], 1)} ({num(r[x][k][-1][1], 1)})" if k in r.get(x, {}) else "—" for x in sets)] for k in kinds]); return a + "\n\n" + b
+def after(out):
+    """Чего стоят чтения: место среды до них и после — прочитанное дважды она держит в быстрых копиях, пока по нему не перестанут ходить."""
+    s = out["наборы"]; size, late = s["место, байт"], s["место после чтений, байт"]; sets = [x for x in NAMES if late.get(x)]
+    return table(["место, МБ: до чтений → после", *(NAMES[x] for x in sets)], [[k, *(f"{mb(size[x][k])} → {mb(late[x][k])}" for x in sets)] for k in (UIA, DEEP)])
 def order(out):
     c = out["наборы"]["цена порядка: секунд процессора, пик памяти КБ"]; size = out["наборы"]["как есть, байт"]; return table(["набор", "уложить: секунд процессора на гигабайт", "пик памяти, МБ", "увести в глубину: секунд на гигабайт", "пик памяти, МБ"], [[NAMES[x], num(c[x][UIA][0] / size[x] * 1e9), num(c[x][UIA][1] * 1024 / 1e6), num(c[x][DEEP][0] / size[x] * 1e9), num(c[x][DEEP][1] * 1024 / 1e6)] for x in NAMES if c.get(x)])
 def life(out):
