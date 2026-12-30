@@ -1,19 +1,20 @@
-ПРОХОДИТ без порчи — ни одна проверка не упала; 154 с
-ПОЙМАНА  освобождает занятое — whatever_is_asked; 174 с
-ПОЙМАНА  пишет поверх живого — base_stays, crowded_desk, cut_anywhere, deep_and_back, drop_by_drop, folder_from_the_deep, full_disk, home_stays, neighbours, nobodys_copy, one_bit_is_noticed, one_stall_decides_nothing, opens_when_full, readers_finish, shuffled_move, snapshots_read, warm_cold_warm, whatever_is_asked; 89 с
-ПОЙМАНА  не сверяет контрольную сумму — one_bit_is_noticed; 162 с
-ПОЙМАНА  обратный ход разностей врёт — early_is_final, forms_come_back; 68 с
-ПОЙМАНА  поднимает чужой слепок — crowded_desk; в store что-то висит; 272 с
-ПОЙМАНА  уводит в глубину нужное запуску — start_stays_home; 174 с
-ПОЙМАНА  оставляет глубину, даже если места не прибавилось — deep_and_back; 106 с
-ПОЙМАНА  не переселяет нужное в быстрый дом — deep_and_back, full_disk, neighbours, warm_cold_warm; 133 с
-ПОЙМАНА  сравнивает цены разного числа страниц — neighbours; 186 с
-ПРОХОДИТ без порчи — ни одна проверка не упала; 142 с
-ПОЙМАНА  общее достаётся не тому, кем пользуются — neighbours; 183 с
-ПОЙМАНА  днём забывает о быстром доме — warm_cold_warm; 182 с
-ПОЙМАНА  ночью занимает последнее место — full_disk; 175 с
-ПОЙМАНА  в глубине разлучает соседей по папке — folder_from_the_deep; 176 с
-ПОЙМАНА  не открывается, когда подмести не вышло — opens_when_full; 185 с
-ПОЙМАНА  думает, что места всегда довольно — asks_the_disk; 179 с
-ПОЙМАНА  переезд дома отнимает копию — home_stays, neighbours; 113 с
-порч 16, пойманы все
+ПРОХОДИТ без порчи — ни одна проверка не упала; 131 с
+ПОЙМАНА  освобождает занятое — whatever_is_asked; 147 с
+ПОЙМАНА  пишет поверх живого — base_stays, crowded_desk, cut_anywhere, deep_and_back, drop_by_drop, folder_from_the_deep, full_disk, home_stays, neighbours, nobodys_copy, one_bit_is_noticed, one_stall_decides_nothing, opens_when_full, readers_finish, shuffled_move, snapshots_read, warm_cold_warm, whatever_is_asked; 61 с
+ПОЙМАНА  не сверяет контрольную сумму — one_bit_is_noticed; 142 с
+ПОЙМАНА  обратный ход разностей врёт — early_is_final, forms_come_back; 57 с
+ПОЙМАНА  поднимает чужой слепок — crowded_desk; в store что-то висит; 266 с
+ПОЙМАНА  чтение не сбрасывает срок глубины — deep_and_back; 113 с
+ПОЙМАНА  не считает, окупится ли глубина — deep_and_back; 62 с
+ПОЙМАНА  каждую ночь возвращает прочее из глубины — deep_and_back, neighbours; 75 с
+ПОЙМАНА  терпит в глубине малое из большого — deep_and_back; 137 с
+ПРОХОДИТ без порчи — ни одна проверка не упала; 117 с
+ПОЙМАНА  меняет верную цену на цену горстки — neighbours; 157 с
+ПОЙМАНА  соседи отнимают общее друг у друга — neighbours; 159 с
+ПОЙМАНА  оставляет недописанное на полном диске — deep_and_back, full_disk; 131 с
+ПОЙМАНА  заводит пустое хранилище там, где его нет — no_store_here; 123 с
+ПОЙМАНА  не открывается, когда хвост журнала отложить некуда — opens_when_full; 143 с
+ПОЙМАНА  не открывается, когда подмести не вышло — opens_when_full; 143 с
+ПОЙМАНА  думает, что места всегда довольно — asks_the_disk; 148 с
+ПОЙМАНА  переезд дома отнимает копию — home_stays, neighbours; 140 с
+порч 17, пойманы все
