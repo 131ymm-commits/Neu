@@ -5,7 +5,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use uia::codec::{Codec, Effort, LZMA_TEXT};
 use uia::forms::AS_IS;
-use uia::mind::{Taste, foresee, learn, settle, tick};
+use uia::mind::{Taste, cool, foresee, learn, settle, tick};
 use std::sync::atomic::{AtomicBool, Ordering};
 use uia::core::Entry;
 use uia::store::{Choice, Group, Kind, Note, PAGE, Shared, fetch, read_all};
@@ -104,7 +104,7 @@ fn cut_anywhere() {
     let taste = Taste { pack: 32, ..Default::default() };
     let shared = Shared::open(&dir).unwrap();
     shared.add(&src).unwrap();
-    settle(&shared, taste).unwrap();
+    settle(&shared, 0, taste).unwrap();
     let one = shared.read().nodes.iter().position(|n| n.name == "one").unwrap() as u32;
     learn(&shared, one, (0..20).map(|b| (one, b * 2)).collect(), true, 1000, taste).unwrap();
     learn(&shared, one, vec![(one, 41), (one, 0)], true, 2000, taste).unwrap();
@@ -151,7 +151,7 @@ fn snapshots_read() {
     };
     shared.add(&src).unwrap();
     check(&[]);
-    settle(&shared, taste).unwrap();
+    settle(&shared, 0, taste).unwrap();
     check(&[7; 5]);
     let one = shared.read().nodes.iter().position(|n| n.name == "one").unwrap() as u32;
     learn(&shared, one, (0..30).map(|b| (one, b)).collect(), true, 1000, taste).unwrap();
@@ -196,7 +196,7 @@ fn crowded_desk() {
     let taste = Taste { pack: 32, ..Default::default() };
     let shared = Shared::open(&dir).unwrap();
     shared.add(&src).unwrap();
-    settle(&shared, taste).unwrap();
+    settle(&shared, 0, taste).unwrap();
     let (places, desk) = { let s = shared.read(); (s.find(&(0..s.src.len() as u32).collect::<Vec<_>>()).unwrap(), s.env.cells.desk.clone()) };
     let right = read_all(&desk, &places).unwrap();
     desk.room.store(40 * PAGE, Ordering::Relaxed);
@@ -216,7 +216,7 @@ fn crowded_desk() {
     for p in [src, dir] { fs::remove_dir_all(p).unwrap() }
 }
 
-/// Жизнь программы: догадка по строению, запуск, забвение, снова запуск. Копировщик её не греет.
+/// Жизнь программы: догадка по строению, запуск, сбор дома в покое, забвение, снова запуск. Копировщик её не греет.
 #[test]
 fn warm_cold_warm() {
     let dir = fresh("life");
@@ -224,10 +224,10 @@ fn warm_cold_warm() {
     fs::create_dir_all(&src).unwrap();
     fs::copy(env!("CARGO_BIN_EXE_uia"), src.join("program")).unwrap();
     let was = HashMap::from([(PathBuf::from("program"), fs::read(src.join("program")).unwrap())]);
-    let taste = Taste { pack: 64, ..Default::default() };
+    let taste = Taste { pack: 32, ..Default::default() };
     let s = Shared::open(&store).unwrap();
     s.add(&src).unwrap();
-    settle(&s, taste).unwrap();
+    settle(&s, 1_800_000_000, taste).unwrap();
     assert_eq!(foresee(&s).unwrap(), 1);
     assert_eq!(foresee(&s).unwrap(), 0, "догадка делается один раз");
     let step = || s.read().groups[0].step;
@@ -242,11 +242,11 @@ fn warm_cold_warm() {
     // первый запуск, всё угадано: быстрые копии сделаны
     learn(&s, node, guess.clone(), true, now, taste).unwrap();
     assert!(step() != 0 && s.place().unwrap() > cold, "после запуска программа не наготове");
-    // тронули ещё одну страницу: выучена и она
-    let more = (node, (0..).find(|b| !guess.contains(&(node, *b))).unwrap());
-    learn(&s, node, vec![more], true, now + 60, taste).unwrap();
-    assert!(step() != 0 && s.read().groups[0].touched.len() == guess.len() + 1);
-    // забыли надолго: быстрых копий нет, а дом собран — раньше ради нужного поднималось больше лишнего, теперь меньше
+    // тронули ещё десяток страниц в разных местах: выучены и они
+    let more: Vec<_> = (0..640).step_by(64).map(|b| (node, b + 1)).filter(|t| !guess.contains(t)).collect();
+    learn(&s, node, more.clone(), true, now + 60, taste).unwrap();
+    assert!(more.len() > 5 && step() != 0 && s.read().groups[0].touched.len() == guess.len() + more.len());
+    // в первый же покой собран дом: раньше ради нужного поднималось и лишнее, теперь ровно нужное; копии ещё наготове
     let house = || {
         let s = s.read();
         let need = s.pages_of(&s.groups[0].touched);
@@ -256,11 +256,13 @@ fn warm_cold_warm() {
         (need.len(), packs.iter().map(|&p| s.env.cells.info[p as usize].as_ref().unwrap().spec.pages as usize).sum::<usize>())
     };
     let (need, lifted) = house();
-    assert!(lifted > 2 * need, "проверка ничего не проверит: {lifted} из-за {need}");
+    assert!(lifted > 4 * taste.pack, "проверка ничего не проверит: {lifted} из-за {need}");
+    assert!(tick(&s, now + 86_400, taste).unwrap() == 1 && step() != 0 && house() == (need, need), "дом не собран: {:?}", house());
+    assert_eq!(tick(&s, now + 86_400, taste).unwrap(), 0);
+    // забыли надолго: быстрых копий нет, а дом как был
     let later = now + 4000 * 86_400;
-    assert_eq!(tick(&s, later, taste).unwrap(), 1);
-    assert_eq!(step(), 0);
-    assert!(house().0 == need && house().1 < 2 * need, "дом не собран: {:?}", house());
+    assert!(tick(&s, later, taste).unwrap() > 0 && step() == 0);
+    assert_eq!(house(), (need, need));
     assert!(s.place().unwrap() < cold + cold / 8, "переезд занял {} сверх {cold}", s.place().unwrap() - cold);
     // запустили снова, ничего нового не тронув: опять наготове, не дожидаясь обхода
     learn(&s, node, vec![], true, later, taste).unwrap();
@@ -270,5 +272,73 @@ fn warm_cold_warm() {
     drop(s);
     let s = Shared::open(&store).unwrap();
     assert!(s.read().groups[0].step == quick && all(&s).unwrap() == was, "после открытия заново");
+    // покоя нет, но копии, которые не окупаются, уходят и без него
+    assert!(cool(&s, later + 1, taste).unwrap() == 0 && s.read().groups[0].step == quick);
+    assert!(cool(&s, later + 4000 * 86_400, taste).unwrap() == 1 && s.read().groups[0].step == 0);
+    assert_eq!(all(&s).unwrap(), was);
+    fs::remove_dir_all(dir).unwrap();
+}
+
+/// Глубина: к чему давно не подходили, переезжает в большие упаковки, и место возвращается; нужное программе остаётся дома.
+/// Порядок наводится один раз. Прочитанное недавно не переезжает. Понадобившееся программе из глубины возвращается. Шум, на
+/// котором места не выиграть, не переезжает вовсе.
+#[test]
+fn deep_and_back() {
+    let dir = fresh("deep");
+    let (src, store) = (dir.join("src"), dir.join("store"));
+    fs::create_dir_all(&src).unwrap();
+    // программа и два сборника одних и тех же абзацев: в малой упаковке почти все абзацы разные, в большой — почти все знакомые
+    let mut d = Dice(55);
+    let words: Vec<Vec<u8>> = (0..400).map(|_| (0..1000).map(|_| d.roll(256) as u8).collect()).collect();
+    fs::copy(env!("CARGO_BIN_EXE_uia"), src.join("program")).unwrap();
+    for name in ["read", "unread"] { fs::write(src.join(name), (0..3000).flat_map(|_| words[d.roll(400) as usize].clone()).collect::<Vec<u8>>()).unwrap() }
+    let was: HashMap<PathBuf, Vec<u8>> = ["program", "read", "unread"].iter().map(|n| (PathBuf::from(n), fs::read(src.join(n)).unwrap())).collect();
+    let (taste, now, day) = (Taste { pack: 32, ..Default::default() }, 1_800_000_000, 86_400);
+    let s = Shared::open(&store).unwrap();
+    s.add(&src).unwrap();
+    settle(&s, now, taste).unwrap();
+    foresee(&s).unwrap();
+    let node = |name: &str| s.read().nodes.iter().position(|n| n.name == name).unwrap() as u32;
+    let (program, read) = (node("program"), node("read"));
+    let (guess, cold) = (s.read().groups[0].touched.clone(), s.place().unwrap());
+    learn(&s, program, guess, true, now, taste).unwrap();
+    // самая большая упаковка, в которой живёт хоть одна из этих страниц
+    let largest = |pages: Vec<u32>| { let s = s.read(); pages.into_iter().map(|i| s.env.cells.info[s.home[i as usize].unwrap().pack as usize].as_ref().unwrap().spec.pages as usize).max().unwrap() };
+    let file = |n: u32| { let Kind::File { pages, .. } = &s.read().nodes[n as usize].kind else { panic!() }; pages.clone() };
+    let needed = || { let s = s.read(); s.pages_of(&s.groups[0].touched) };
+    tick(&s, now + 10 * day, taste).unwrap();
+    assert!(largest((0..s.read().src.len() as u32).collect()) <= taste.pack, "рано");
+    // один сборник прочли недавно: переезжает только другой
+    learn(&s, read, (0..file(read).len() as u32).map(|b| (read, b)).collect(), false, now + 3990 * day, taste).unwrap();
+    assert!(tick(&s, now + 4000 * day, taste).unwrap() > 0);
+    assert!(largest(file(node("unread"))) > 8 * taste.pack && largest(needed()) <= taste.pack);
+    assert!(largest(file(read)) <= taste.pack, "прочитанное недавно уже в глубине");
+    let half = s.place().unwrap();
+    assert!(half < cold - cold / 16, "глубина не окупилась: {half} против {cold}");
+    assert_eq!(all(&s).unwrap(), was);
+    assert_eq!(tick(&s, now + 4000 * day, taste).unwrap(), 0, "второй обход опять что-то делает");
+    // прошло ещё столько же: переехал и он
+    assert!(tick(&s, now + 8000 * day, taste).unwrap() > 0);
+    assert!(largest(file(read)) > 8 * taste.pack && largest(needed()) <= taste.pack && s.place().unwrap() < half);
+    // программа попросила то, чего раньше не просила
+    let more = { let deep: Vec<u32> = file(program).into_iter().filter(|&i| largest(vec![i]) > taste.pack).collect(); s.read().src[*deep.first().expect("в глубине нет ни одной страницы программы") as usize] };
+    learn(&s, program, vec![(more.node, more.block)], true, now + 8001 * day, taste).unwrap();
+    tick(&s, now + 8002 * day, taste).unwrap();
+    assert!(largest(needed()) <= taste.pack, "нужное осталось в глубине");
+    assert_eq!(all(&s).unwrap(), was);
+    drop(s);
+    let s = Shared::open(&store).unwrap();
+    assert!(all(&s).unwrap() == was && tick(&s, now + 8002 * day, taste).unwrap() == 0, "после открытия заново");
+    drop(s);
+    // шум
+    let (src, store) = (dir.join("src2"), dir.join("store2"));
+    fs::create_dir_all(&src).unwrap();
+    fs::write(src.join("noise"), (0..3 << 20).map(|_| d.roll(256) as u8).collect::<Vec<u8>>()).unwrap();
+    let s = Shared::open(&store).unwrap();
+    s.add(&src).unwrap();
+    settle(&s, now, taste).unwrap();
+    let place = s.place().unwrap();
+    for days in [100, 4000, 9000] { assert_eq!(tick(&s, now + days * day, taste).unwrap(), 0) }
+    assert!(s.place().unwrap() < place + 9000, "{} было {place}", s.place().unwrap());
     fs::remove_dir_all(dir).unwrap();
 }

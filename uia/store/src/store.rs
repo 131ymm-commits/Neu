@@ -247,6 +247,8 @@ pub struct Store {
     /// Проверенные копии сверх дома.
     copies: HashMap<u32, Vec<Loc>>,
     pub groups: Vec<Group>,
+    /// Упаковки дома, к которым не подходят: с какого дня и когда подумать о них снова.
+    pub quiet: HashMap<u32, (u64, u64)>,
     end: u64,
     file: Arc<File>,
 }
@@ -304,6 +306,7 @@ pub enum Note {
     Free(u32),
     Group(u32, Group),
     Used(u32, u64),
+    Quiet { since: u64, until: u64, packs: Vec<u32> },
 }
 
 impl Note {
@@ -340,6 +343,7 @@ impl Note {
                 for r in runs { put(o, r[0].0 as u64); put(o, r[0].1 as u64); put(o, r.len() as u64) }
             }
             Note::Used(i, t) => { put(o, 5); put(o, *i as u64); put(o, *t) }
+            Note::Quiet { since, until, packs } => { put(o, 6); put(o, *since); put(o, *until); put_list(o, packs) }
         }
     }
 
@@ -386,6 +390,7 @@ impl Note {
                 Note::Group(id, Group { node, touched, last, place, lift, step, packs })
             }
             5 => Note::Used(i.small()?, i.get()?),
+            6 => Note::Quiet { since: i.get()?, until: i.get()?, packs: i.list()? },
             _ => return None,
         })
     }
@@ -453,11 +458,13 @@ impl Store {
             Note::Free(p) => {
                 self.copies.retain(|_, c| { c.retain(|l| l.pack != p); !c.is_empty() });
                 for h in &mut self.home { if h.is_some_and(|l| l.pack == p) { *h = None } }
+                self.quiet.remove(&p);
                 self.env.cells.desk.drop_one(p);
                 if let Some(old) = self.env.cells.info[p as usize].take() { old.freed.store(true, Ordering::SeqCst) }
             }
             Note::Group(i, g) => if (i as usize) < self.groups.len() { self.groups[i as usize] = g } else { self.groups.push(g) },
             Note::Used(i, t) => self.groups[i as usize].last = t,
+            Note::Quiet { since, until, packs } => for p in packs { self.quiet.insert(p, (since, until)); },
         }
     }
 
@@ -543,7 +550,7 @@ impl Shared {
         let desk = Arc::new(Desk { ready: Default::default(), room: AtomicUsize::new(ROOM), lifts: AtomicUsize::new(0) });
         let root = Node { parent: 0, name: "".into(), mode: 0o40755, mtime: 0, kind: Kind::Dir };
         let env = Env { cells: Packs { info: vec![], desk, paths: vec![PathBuf::new()] }, table: vec![] };
-        let mut s = Store { env, nodes: vec![root], src: vec![], home: vec![], copies: HashMap::new(), groups: vec![], end: 0, file: file.clone() };
+        let mut s = Store { env, nodes: vec![root], src: vec![], home: vec![], copies: HashMap::new(), groups: vec![], quiet: HashMap::new(), end: 0, file: file.clone() };
         let mut good = 0;
         while let Some((notes, n)) = decode(&text[good..]) {
             for note in notes { s.take(note) }
@@ -580,7 +587,7 @@ impl Shared {
     }
 
     pub fn note(&self, note: Note) -> io::Result<()> {
-        assert!(matches!(note, Note::Group(..) | Note::Used(..)));
+        assert!(matches!(note, Note::Group(..) | Note::Used(..) | Note::Quiet { .. }));
         self.commit(&mut self.log.lock().unwrap(), vec![note])
     }
 
@@ -632,8 +639,9 @@ impl Shared {
         Ok(n)
     }
 
-    /// После открытия: вернуть место упаковок, которые записаны, но не проверены до конца, и снова — уже освобождённых.
-    fn sweep(&self) -> io::Result<()> {
+    /// После открытия и переездов: вернуть место упаковок, на которые никто не ссылается, и снова — уже освобождённых:
+    /// соседние дыры вместе отдают и те блоки диска, которые каждая порознь лишь задевает.
+    pub fn sweep(&self) -> io::Result<()> {
         let mut log = self.log.lock().unwrap();
         let (idle, gaps) = {
             let s = self.read();

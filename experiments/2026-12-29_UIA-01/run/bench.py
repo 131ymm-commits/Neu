@@ -5,9 +5,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; REPO = HERE.parents[2]; sys.path.insert(0, str(REPO / "experiments/2026-12-29_ONION-13/run"))
 import host as h
 from host import sh, note
-UIA, AWAY, SMALL, EXE = "УИА", "УИА, склад", "DwarFS, кусок 1 МиБ", Path("/mnt/uia-target/release/uia"); PHASES = ["новая", "знакомая", "остывшая"]
+UIA, AWAY, SMALL, EXE = "УИА", "УИА, склад", "DwarFS, кусок 1 МиБ", Path("/mnt/uia-target/release/uia"); PHASES = ["новая", "знакомая", "остывшая"]; WORKS = ["новое дело", "то же дело"]
 RIVALS = [h.PLAIN, h.PHONE, h.TIGHT, h.DWARFS, SMALL]; DAYS = [1, 3, 7, 14, 30, 60, 120, 365, 4000]
-STORE_AWAY = (4096, 3650, "near"); DISK, SHELF = h.W / "uia.img", h.W / "shelf"; WORK, CLEAN = SHELF / "work", SHELF / "clean"
+ASKS = 12; STORE_AWAY = (4096, 3650, "near");
+PLAINER = {"без догадок": (256, 180, "file", "blind"), "только вид": (256, 180, "file"), "только соседи": (256, 180, "base", "blind")}          # та же среда без того, что она решает сама: сколько места дают сами догадки
+DISK, SHELF = h.W / "uia.img", h.W / "shelf"; WORK, CLEAN = SHELF / "work", SHELF / "clean"
 h.LEVEL[SMALL] = ["-S20", "-B64"]; h.FOLDER.update({UIA: "uia", AWAY: "away", SMALL: "dwarfs1"})
 TRIES = {"DwarFS, кусок 1 МиБ, LZMA": ["-S20", "-B64", "-C", "lzma:level=9"], "DwarFS, кусок 256 КиБ": ["-S18", "-B256"]}          # только в пробе: выбрать сопернику лучшую настройку
 
@@ -62,6 +64,11 @@ def renew(): calm(); shutil.rmtree(WORK, ignore_errors=True); sh("cp", "-a", "--
 def taken(d=WORK): return sum(p.stat().st_blocks * 512 for p in d.iterdir())
 def image(kind): return h.IMG / f"R.{h.FOLDER[kind]}"
 
+def asks(n):
+    """Дело — первые просьбы из списка ONION-10: каждый инструмент программы без параметров. Там на все был ответ."""
+    d = json.loads((REPO / f"experiments/2026-12-28_ONION-10/run/ask/{n}.json").read_text())["разговоры"][0]; return [x[0] for x in d["просьбы"][:ASKS]]
+class Room(h.Box):
+    def __init__(self): self.p = subprocess.Popen(["docker", "exec", "-i", "box", "python3", "-B", "-u", "/e/2026-12-29_UIA-01/run/inside.py"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
 def programs(names):
     """Р — восемнадцать готовых программ ONION-10; слова запуска — оттуда же."""
     (h.SRC / "R").mkdir(parents=True); [shutil.copy2(h.CACHES / f"o10-{n}/p/{n}-cli", h.SRC / "R" / f"{n}-cli") for n in names]; h.tidy(); return {n: (f"{n}-cli", h.words(n)) for n in names}
@@ -102,11 +109,18 @@ def launch_one(kind, path, how, feed=None, keep=False):
     if live: live.learned(); extra["память потом, КБ"] = live.memory()
     sec = lambda x, k="ответ, с": None if x.get(k) is None else round(x[k], 5); return [sec(r), sec(r, "инструменты, с"), mb, sec(s), took], extra, s.get("страницы")
 
+def work_one(kind, path, how, plan):
+    """То же, но программа не только здоровается, а делает дело. Копия из памяти сперва делает его же: системные файлы подняты."""
+    calm(); h.drop(); took = up(kind); q = {"do": "work", "words": how, "asks": plan}
+    h.box.ask(wait=900, path=f"/run13/warm/R/{path}", **q); a = h.read(kind, "R"); r = h.box.ask(wait=900, path=h.where(kind, "R", path), **q); mb = round((h.read(kind, "R") - a) / 1e6, 2); lesson = live.learned() if live else None
+    return [*(None if r.get(k) is None else round(r[k], 5) for k in ("ответ, с", "последний ответ, с")), mb, r["ответила раз"], took], lesson
+
 def launches(them, kinds, rounds, seed, answer, save):
-    """Круг: новая среда — все программы по разу; ещё по разу; потом «прошло столько-то суток» и снова по разу.
+    """Круг: новая среда — все программы по разу; ещё по разу; потом «прошло столько-то суток» и снова по разу; потом дело, которого среда не видела, и оно же ещё раз.
     У знакомой программы у соперников есть и вторая рука: то же преимущество, что у среды, — запись прошлого запуска."""
     rng = random.Random(seed); answer["строка"] = "круг, состояние, вид, программа, ответ с, инструменты с, МБ с диска, повторный с, подъём папки с"; rows = answer["запуски"] = []; more = answer["среда"] = []; answer["место среды, байт"] = []
-    arms = {"новая": [(k, "") for k in (*kinds, UIA)], "знакомая": [(k, a) for k in kinds for a in ("", ", с записью")] + [(UIA, "")], "остывшая": [(k, "") for k in (h.PLAIN, h.DWARFS, SMALL, UIA) if k in (*kinds, UIA)]}
+    answer["строка дела"] = "круг, состояние, вид, программа, приветствие с, последний ответ с, МБ с диска, ответила раз, подъём папки с"; works = answer["дела"] = []; plans = {n: asks(n) for n in them}; some = [k for k in (h.PLAIN, h.DWARFS, SMALL, UIA) if k in (*kinds, UIA)]
+    arms = {"новая": [(k, "") for k in (*kinds, UIA)], "знакомая": [(k, a) for k in kinds for a in ("", ", с записью")] + [(UIA, "")], "остывшая": [(k, "") for k in some]}
     for turn in range(1, rounds + 1):
         renew(); places, feeds = {"до запусков": taken()}, {}
         for phase in PHASES:
@@ -118,6 +132,12 @@ def launches(them, kinds, rounds, seed, answer, save):
                 row, extra, pages = launch_one(k, *them[n], feed=feeds[k, n] if arm else None, keep=phase == "новая" and k != UIA); rows.append([turn, phase, k + arm, n, *row])
                 if pages: feeds[k, n] = pages
                 if extra: more.append([turn, phase, n, extra])
+            calm(); places[phase] = taken(); save(); note("круг", turn, phase, "готово")
+        for phase, by in zip(WORKS, (some, [UIA])):
+            order = [(k, n) for k in by for n in them]; rng.shuffle(order)
+            for k, n in order:
+                row, lesson = work_one(k, *them[n], plans[n]); works.append([turn, phase, k, n, *row])
+                if lesson: more.append([turn, phase, n, {"урок": lesson}])
             calm(); places[phase] = taken(); save(); note("круг", turn, phase, "готово")
         places["файлы те же"] = uia("check", WORK, h.SRC / "R"); answer["место среды, байт"].append(places); save()
 
@@ -175,6 +195,8 @@ def place(d, answer, save):
     def put(k, size, began): answer["место"][k] = [size, round(time.time() - began, 1)]; save(); note(k, answer["место"][k])
     for k, how in ((UIA, ()), (AWAY, STORE_AWAY)):
         began = time.time(); r = json.loads(uia("pack", image(k), d, *how)); took = round(time.time() - began, 1); uia("check", image(k), d); answer["место"][k] = [r["place"], took]; answer.setdefault("промах, мкс", {})[k] = json.loads(uia("miss", image(k), 200)); answer.setdefault("устройство", {})[k] = uia("show", image(k)).splitlines(); save(); note(k, answer["место"][k])
+    for k, how in PLAINER.items():
+        f = h.IMG / "plainer"; began = time.time(); r = json.loads(uia("pack", f, d, *how)); took = round(time.time() - began, 1); uia("check", f, d); shutil.rmtree(f); answer["место"][f"{UIA}, {k}"] = [r["place"], took]; save(); note(k, r["place"], took)
     for k in (*h.LEVEL, h.PHONE):
         f = image(k) if k in keep else h.IMG / "x"; began = time.time(); size = h.build(d, f, k)[0]; took = round(time.time() - began, 1); bad = h.flaws(f, k, d); answer["место"][k] = [None if bad else size, took]; save(); note(k, answer["место"][k])
         if bad: answer.setdefault("испорчено, не считаю", {})[k] = bad
@@ -192,6 +214,6 @@ if __name__ == "__main__":
     else:
         trial = what == "trial"; kinds = [*RIVALS, *(TRIES if trial else ())]
         if trial: h.LEVEL.update(TRIES); h.FOLDER.update({k: f"dwarfs{n}" for n, k in enumerate(TRIES, 2)})
-        them = programs(["loopcraft", "boxcraft", "soundcraft"] if trial else h.CLONES); show(kinds, answer); save(); h.start("R", {"R": them}); launches(them, kinds, 1 if trial else 7, seed, answer, save); crowds(them, kinds, 1 if trial else 3, seed, answer, save)
+        them = programs(["loopcraft", "boxcraft", "soundcraft"] if trial else h.CLONES); show(kinds, answer); save(); h.start("R", {"R": them}); h.box.p.stdin.close(); h.box = Room(); launches(them, kinds, 1 if trial else 7, seed, answer, save); crowds(them, kinds, 1 if trial else 3, seed, answer, save)
         if trial: readings(h.SRC / "R", [*kinds, UIA], 3, seed, answer, save)
     calm(); save(); note("готово")

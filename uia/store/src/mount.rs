@@ -1,7 +1,7 @@
 //! Живая среда: хранилище видно как обычная папка. Запуск программы замечается по первой недостающей странице; всё,
 //! что прошлые запуски трогали, поднимается сразу на всех ядрах и кладётся в память ядра, не дожидаясь просьб.
 //! Чего не угадали, то читается по просьбе и запоминается к следующему разу.
-use crate::mind::{Taste, learn, tick};
+use crate::mind::{Taste, cool, learn, tick};
 use crate::store::{Desk, Kind, PAGE, Pack, Place, Shared, fetch};
 use fuser::{Config, Errno, FileAttr, FileHandle, FileType, Filesystem, FopenFlags, Generation, INodeNo, KernelConfig, LockOwner, MountOption, Notifier, OpenFlags, ReplyAttr, ReplyData, ReplyDirectory, ReplyEmpty, ReplyEntry, ReplyOpen, ReplyStatfs, Request, Session, SessionACL};
 use std::collections::{HashMap, HashSet};
@@ -279,8 +279,11 @@ fn carry(live: Arc<Live>, from: Arc<Mutex<Receiver<Load>>>) {
     }
 }
 
-/// Ум в своём потоке: учится на запусках, раз в минуту смотрит, что остыло, и убирает со стола, когда секунду никто не
-/// читал. Запуски его не ждут.
+/// Сколько тишины считать покоем: тогда среда собирает дома и опускает ненужное в глубину.
+const CALM: Duration = Duration::from_secs(600);
+
+/// Ум в своём потоке: учится на запусках, раз в минуту смотрит, что остыло, а в покое и наводит порядок, и убирает со
+/// стола, когда секунду никто не читал. Запуски его не ждут.
 fn think(live: Arc<Live>, from: Receiver<Option<Launch>>, taste: Taste) {
     // учёба уступает ядра процессора тем, кто читает; потоки, которые она заведёт, уступают тоже
     unsafe { libc::setpriority(libc::PRIO_PROCESS, 0, 10); }
@@ -313,7 +316,8 @@ fn think(live: Arc<Live>, from: Receiver<Option<Launch>>, taste: Taste) {
         }
         if looked.elapsed().as_secs() >= 60 {
             looked = Instant::now();
-            if let Err(e) = tick(&live.shared, now(), taste) { eprintln!("ум: {e}") }
+            let calm = live.last_read.lock().unwrap().elapsed() >= CALM;
+            if let Err(e) = if calm { tick(&live.shared, now(), taste) } else { cool(&live.shared, now(), taste) } { eprintln!("ум: {e}") }
         }
         let quiet = live.last_read.lock().unwrap().elapsed() >= Duration::from_secs(1) && live.busy.load(Ordering::SeqCst) == 0;
         messy = !quiet && live.messy.load(Ordering::SeqCst);

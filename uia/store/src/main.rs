@@ -5,7 +5,7 @@ use uia::mind::{Order, Taste, foresee, settle, tick, weight};
 use uia::store::{Kind, Shared, read_all};
 use uia::{core::Entry, mount};
 
-const HELP: &str = "uia pack ХРАНИЛИЩЕ ПАПКА [страниц-в-упаковке [суток-до-касания]]   внести и уложить
+const HELP: &str = "uia pack ХРАНИЛИЩЕ ПАПКА [страниц-в-упаковке [суток-до-касания [base|file|near|both [blind]]]]   внести и уложить
 uia mount ХРАНИЛИЩЕ КУДА [нс-за-байт-в-сутки]    показать папкой, учиться на запусках
 uia check ХРАНИЛИЩЕ [ПАПКА]                      прочитать всё; с папкой — сверить с ней побайтно
 uia unpack ХРАНИЛИЩЕ КУДА                        выложить обычными файлами
@@ -30,11 +30,12 @@ fn run(a: &[&str]) -> io::Result<()> {
         ["pack", dir, from, rest @ ..] => {
             taste.pack = number(rest.first(), taste.pack)?;
             taste.rest = number(rest.get(1), taste.rest)?;
+            taste.blind = rest.get(3) == Some(&"blind");
             taste.order = match rest.get(2) { Some(&"file") => Order::File, Some(&"near") => Order::Near, Some(&"both") => Order::Both, _ => Order::Base };
             let t = Instant::now();
             let s = open(dir)?;
             s.add(Path::new(from))?;
-            settle(&s, taste)?;
+            settle(&s, mount::now(), taste)?;
             foresee(&s)?;
             let (bytes, pages) = weight(&s.read());
             println!("{{\"bytes\": {bytes}, \"pages\": {pages}, \"place\": {}, \"seconds\": {:.1}}}", s.place()?, t.elapsed().as_secs_f64());
@@ -114,6 +115,9 @@ fn show(s: &Shared) -> io::Result<()> {
         *r = (r.0 + p.spec.pages as u64 * 4096, r.1 + p.spec.len as u64, r.2 + 1);
     }
     for (k, (raw, len, n)) in rows { println!("{raw:>12} → {len:>11}  упаковок {n:>4}  {k}") }
+    let mut terms: std::collections::BTreeMap<u64, (u64, u32)> = Default::default();
+    for (p, q) in &g.quiet { if let Some(i) = &g.env.cells.info[*p as usize] { let t = terms.entry(q.1 - q.0).or_default(); *t = (t.0 + i.spec.len as u64, t.1 + 1) } }
+    for (days, (len, n)) in terms { println!("покоя до глубины, суток {days}: упаковок {n}, байт {len}") }
     for r in &g.groups {
         let live = r.packs.iter().filter(|&&p| g.env.cells.info[p as usize].is_some()).count();
         println!("{}: касаний {}, ступень {}, место {:?}, подъём {:?} мкс, упаковок {live}", g.path(r.node).display(), r.touched.len(), r.step, r.place, r.lift);
