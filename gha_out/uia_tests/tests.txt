@@ -1,32 +1,35 @@
 == uia-43997b7b86cab1c5
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-== uia-c63928c7bbb19022
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 == forms-af3057561b2a8e78
 test base_helps ... ok
 test early_is_final ... ok
 test forms_come_back ... ok
 test sees_the_shape ... ok
 test codecs_come_back ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.48s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.59s
 == lean-db21a0421c0244a7
 test as_proved ... ok
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== uia-c63928c7bbb19022
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 == elf-9ae4b50eab2f1ef9
 test as_readelf_says ... ok
 test spoiled_is_harmless ... ok
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.39s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.46s
 == mount-403a4196296873d1
 test nobody_waits_for_himself ... ok
 test reads_ahead ... ok
 test many_readers ... ok
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 24.79s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.63s
 == store-33f19929efe76cf2
 test beginning_does_not_wait ... ok
+test base_stays ... ok
 test crowded_desk ... ok
 test cut_anywhere ... ok
+test one_bit_is_noticed ... ok
+test deep_and_back ... FAILED
 test snapshots_read ... ok
 test warm_cold_warm ... ok
 test whatever_is_asked ... ok
-test deep_and_back ... ok
-test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 30.84s
+thread 'deep_and_back' (14193) panicked at tests/store.rs:379:5:
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.47s
