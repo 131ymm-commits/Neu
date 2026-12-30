@@ -1,7 +1,7 @@
 //! Живая среда: хранилище видно как обычная папка. Запуск программы замечается по первой недостающей странице; всё,
 //! что прошлые запуски трогали, поднимается сразу на всех ядрах и кладётся в память ядра, не дожидаясь просьб.
 //! Чего не угадали, то читается по просьбе и запоминается к следующему разу.
-use crate::mind::{Taste, cool, learn, tick};
+use crate::mind::{Taste, cool, costs, learn, tick};
 use crate::store::{Desk, Kind, PAGE, Pack, Place, Shared, fetch};
 use fuser::{Config, Errno, FileAttr, FileHandle, FileType, Filesystem, FopenFlags, Generation, INodeNo, KernelConfig, LockOwner, MountOption, Notifier, OpenFlags, ReplyAttr, ReplyData, ReplyDirectory, ReplyEmpty, ReplyEntry, ReplyOpen, ReplyStatfs, Request, Session, SessionACL};
 use std::collections::{HashMap, HashSet};
@@ -314,7 +314,7 @@ fn think(live: Arc<Live>, from: Receiver<Option<Launch>>, taste: Taste) {
             if let Err(e) = learn(&live.shared, l.node, l.touched, l.program, now(), taste) { eprintln!("ум: {e}") }
             let said = {
                 let s = live.shared.read();
-                s.groups.iter().find(|g| g.node == l.node).map(|g| format!("выучил {}: касаний {}, ступень {}, место {:?}, подъём {:?} мкс, за {} мс", s.path(l.node).display(), g.touched.len(), g.step, g.place, g.lift, began.elapsed().as_millis()))
+                s.groups.iter().find(|g| g.node == l.node).map(|g| { let (place, lift) = costs(&s, g); format!("выучил {}: касаний {}, ступень {}, место {place:?}, подъём {lift:?} мкс, за {} мс", s.path(l.node).display(), g.touched.len(), g.step, began.elapsed().as_millis()) })
             };
             // печатать, держа хранилище, нельзя: если вывод никто не читает, встали бы и чтения
             if let Some(said) = said { println!("{said}") }

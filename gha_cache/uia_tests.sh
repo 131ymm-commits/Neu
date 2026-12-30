@@ -1,5 +1,5 @@
 # начало: пусто
-# УИА-01: собственные проверки среды на раннере — сохранность, глубина, запуск через папку — и теоремы её основы. Бесплатно.
+# УИА-01: собственные проверки среды на раннере — сохранность, ночь, глубина, запуск через папку, — тридцать две порчи кода и теоремы основы. Бесплатно.
 set -euo pipefail
 out=$PWD/$1; w=$HOME/uia-tests; mkdir -p "$w/tmp"; echo "сценарии: коммит $(git rev-parse HEAD), среда $(git rev-parse HEAD:uia/store), теоремы $(git rev-parse HEAD:uia/lean)"
 sudo apt-get update -qq; sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq fuse3 > /dev/null

@@ -30,7 +30,21 @@ HARMS = {  # что портится: (файл, было, стало, набо�
     "пробует глубину снова и снова": (MIND, "((day, day + NEVER), packs[..jobs.len()].to_vec())", "((day, day), packs[..jobs.len()].to_vec())", "store"),
     "не считает, окупится ли глубина": (MIND, "let days = longer.checked_div(back).unwrap_or(NEVER).min(NEVER);", "let days = longer.checked_div(back).unwrap_or(NEVER).min(0);", "store"),
     "оставляет глубину, даже если места не прибавилось": (MIND, "    }, |new| new < back)?;", "    }, |new| new < back + (1 << 40))?;", "store"),
-    "не собирает нужное вместе": (MIND, "        if lifted < 2 * pages.len() || lifted <= 4 * taste.pack { return Ok(false) }", "        if lifted < 1 << 30 { return Ok(false) }", "store"),
+    "не собирает нужное вместе": (MIND, "(lifted < 2 * pages.len() || lifted <= 4 * taste.pack) && ", "(lifted < 2 * pages.len() || true) && ", "store"),
+    "каждую ночь возвращает прочее из глубины": (MIND, "ours.len() as u64 <= g.count || gathered(", "gathered(", "store"),
+    # страница программы лежит один раз
+    "не переселяет нужное в быстрый дом": (MIND, "let go = if g.step == READY { far } else", "let go = if g.step == READY { vec![] } else", "store"),
+    "оставляет нужное программе в глубине": (MIND, "{ near } else { ours.clone() };", "{ near } else { near };", "store"),
+    "терпит в глубине малое из большого": (MIND, " && !(program && sizes.iter().any(|&n| n > taste.pack))", " && (program || !program)", "store"),
+    "сравнивает цены разного числа страниц": (MIND, "fn each(x: u64, pages: usize) -> u64 { x * 1000 / pages.max(1) as u64 }", "fn each(x: u64, _: usize) -> u64 { x }", "store"),
+    "верит цене горстки страниц": (MIND, "if n as u64 > 2 * g.count {", "if n > 0 && g.count == 0 {", "store"),
+    "меняет верную цену на цену горстки": (MIND, "if 2 * n as u64 >= g.count { g.place", "if n > 0 { g.place", "store"),
+    "общее достаётся не тому, кем пользуются": (MIND, "u64::MAX - g.last, id)", "g.last, id)", "store"),
+    "оставляет и быстрый дом, и копии": (MIND, "    if !moved && old.is_empty() && g.step == was { return Ok(false) }\n    shared.note(Note::Group(id, g))?;\n    shared.retire(&old)?;\n", "    if !moved && old.is_empty() && g.step == was { return Ok(false) }\n    shared.note(Note::Group(id, g))?;\n", "store"),
+    "соседи отнимают общее друг у друга": (MIND, ".into_iter().filter(|i| owner.get(i) == Some(&id)).collect::<Vec<u32>>()", ".into_iter().filter(|_| owner.len() > 0).collect::<Vec<u32>>()", "store"),
+    "днём забывает о быстром доме": (MIND, "if step == g.step || (step != READY && g.packs.is_empty()) { return Ok(false) }", "if step == g.step { return Ok(false) }", "store"),
+    "сносит дом, пока читают копию": (STORE, "!homes.contains(&p) && ", "", "store"),
+    "переезд дома отнимает копию": (STORE, "if !home || self.home[i as usize] == Some(l) || !self.copies.contains_key(&i) { self.env.table[i as usize] = Entry::At(l) }", "self.env.table[i as usize] = Entry::At(l);", "store"),
 }
 
 
@@ -66,11 +80,11 @@ def check(name, harm):
     return name, fine, (", ".join(failed) or "ни одна проверка не упала") + f"; {time.time() - began:.0f} с"
 
 
-TODAY = {k: v for k, v in HARMS.items() if not sys.argv[2:] or sys.argv[2] in k}
-with ThreadPoolExecutor(int(sys.argv[1]) if len(sys.argv) > 1 else 2) as pool:
-    bad = 0
-    for name, fine, why in pool.map(lambda x: check(*x), [("без порчи", None), *TODAY.items()]):
-        bad += not fine
-        print(("ПОЙМАНА  " if fine else "ВЫЖИЛА   ") + name if name != "без порчи" else ("ПРОХОДИТ " if fine else "НЕ ИДЁТ  ") + name, "—", why, flush=True)
-print(f"порч {len(TODAY)}, не поймано {bad}" if bad else f"порч {len(TODAY)}, пойманы все")
-sys.exit(bool(bad))
+if __name__ == "__main__":
+    today = {k: v for k, v in HARMS.items() if not sys.argv[2:] or sys.argv[2] in k}; bad = 0
+    with ThreadPoolExecutor(int(sys.argv[1]) if len(sys.argv) > 1 else 2) as pool:
+        for name, fine, why in pool.map(lambda x: check(*x), [("без порчи", None), *today.items()]):
+            bad += not fine
+            print(("ПОЙМАНА  " if fine else "ВЫЖИЛА   ") + name if name != "без порчи" else ("ПРОХОДИТ " if fine else "НЕ ИДЁТ  ") + name, "—", why, flush=True)
+    print(f"порч {len(today)}, не поймано {bad}" if bad else f"порч {len(today)}, пойманы все")
+    sys.exit(bool(bad))

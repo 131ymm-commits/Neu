@@ -4,7 +4,7 @@ use crate::codec::{Codec, Effort, LZMA_CODE, LZMA_FOURS, LZMA_TEXT};
 use crate::core::{Entry, rule};
 use crate::elf::first_pages;
 use crate::forms::{AS_IS, CALLS, Form, Run, guesses, row};
-use crate::store::{Choice, Desk, Group, HOME, Kind, Note, PAGE, Pack, Shared, Store, read_all, sample, together};
+use crate::store::{BRISK, COPY, Choice, Desk, Group, HOME, Kind, Note, PAGE, Pack, Shared, Store, read_all, sample, together, work};
 use std::collections::{HashMap, HashSet};
 use std::io;
 use std::sync::Arc;
@@ -34,7 +34,7 @@ impl Default for Taste { fn default() -> Self { Taste { pack: 256, price: 4, res
 const UNIT: usize = 16;
 /// Сколько страниц в быстрой упаковке.
 const QUICK: usize = 64;
-/// Ступень над домом: быстрые копии наготове.
+/// Ступень группы: нужное ей наготове — в быстрых копиях или в быстром доме. Ноль — в плотном.
 const READY: u8 = 1;
 const DAY: u64 = 86_400;
 /// Столько суток — всё равно что никогда.
@@ -50,10 +50,10 @@ fn try_on(x: &[u8], runs: &[Run], form: Form, codec: Codec, base: &[Arc<Pack>], 
     let base = if codec.takes_base() { base } else { &[] };
     let known = sample(base, form, look.desk)?;
     let bytes = codec.pack(&y, &known, how);
-    let t = Instant::now();
+    let busy = work();
     let back = codec.unpack(&bytes, y.len(), &known);
     // образцы тоже придётся поднять
-    let lift = t.elapsed().as_nanos() as u64 * (1 + base.len() as u64);
+    let lift = (work() - busy) * (1 + base.len() as u64);
     // чего не распаковать, того не предлагать; остальное проверит хранилище
     let cost = if back.is_some_and(|b| b == y) { lift + look.rent(bytes.len()) } else { u64::MAX };
     Some((cost, lift, Choice { form, codec, bytes, base: base.iter().map(|b| b.id).collect() }))
@@ -243,7 +243,7 @@ pub fn settle(shared: &Shared, now: u64, taste: Taste) -> io::Result<()> {
     for turn in [false, true] {
         let turn_jobs: Vec<usize> = (0..jobs.len()).filter(|&j| !jobs[j].base.is_empty() == turn).collect();
         let lists: Vec<Vec<u32>> = turn_jobs.iter().map(|&j| jobs[j].pages.clone()).collect();
-        let (packs, moved) = shared.lay(&lists, HOME, |s, j, runs| {
+        let (packs, moved) = shared.lay(&lists, |_| HOME, |s, j, runs| {
             let job = &jobs[turn_jobs[j]];
             let base: Vec<_> = job.base.iter().map(|b| s.env.cells.info[known[b] as usize].clone()).collect::<Option<_>>()?;
             Some(choose(&read_all(&desk, &s.find(&job.pages)?)?, runs, job, &base, &Look { desk: &desk, taste })?.1)
@@ -281,25 +281,38 @@ fn apart(x: &[u8], runs: &[Run], form: Form, look: &Look) -> Option<Choice> {
     Some(best(x, runs, &forms, &[LZMA_CODE, LZMA_TEXT, LZMA_FOURS, Codec::Ppm], &[], look)?.1)
 }
 
-/// Собрать дом: страницы, которые нужны вместе, переезжают в свои упаковки, а прежние укладываются заново без них.
-/// Поднимать меньше упаковок, чем занимают эти страницы, не позволит никакая раскладка (`hot_lower`), а эта поднимает
-/// ровно столько (`hot_reached`). Образцы остаются как были: на них опираются другие. Остаётся и упаковка, откуда ушла
-/// горстка страниц: прежние копии в ней дешевле новой укладки. Ответ — изменилось ли что-то.
-fn gather(shared: &Shared, pages: &[u32], taste: Taste) -> io::Result<bool> {
+/// Уложить то, что должно быть наготове.
+fn brisk(x: &[u8], runs: &[Run], form: Form, look: &Look) -> Option<Choice> { Some(best(x, runs, &[form], &[Codec::Zstd], &[], look)?.1) }
+
+/// Кто из страниц живёт в плотном доме, а кто — в быстром.
+fn split(s: &Store, pages: &[u32]) -> (Vec<u32>, Vec<u32>) {
+    pages.iter().partition(|&&i| !s.home[i as usize].and_then(|l| s.env.cells.info[l.pack as usize].as_ref()).is_some_and(|p| p.spec.step == BRISK))
+}
+
+/// Собрано ли нужное вместе: лишнего поднимается меньше, чем нужного, или всё поднимут разом четыре ядра. Программе этого
+/// мало: ждать из глубины она не должна ничего.
+fn gathered(s: &Store, pages: &[u32], program: bool, taste: Taste) -> bool {
+    let sizes: Vec<usize> = homes(s, pages).iter().filter_map(|&p| s.env.cells.info[p as usize].as_ref()).map(|p| p.spec.pages as usize).collect();
+    let lifted = sizes.iter().sum::<usize>();
+    (lifted < 2 * pages.len() || lifted <= 4 * taste.pack) && !(program && sizes.iter().any(|&n| n > taste.pack))
+}
+
+/// Собрать дом: страницы, которые нужны вместе, переезжают в свои упаковки, плотные или быстрые, а прежние укладываются
+/// заново без них. Поднимать меньше упаковок, чем занимают эти страницы, не позволит никакая раскладка (`hot_lower`), а
+/// эта поднимает ровно столько (`hot_reached`). Образцы остаются как были: на них опираются другие. Остаётся и упаковка,
+/// откуда ушла горстка страниц: прежние копии в ней дешевле новой укладки.
+fn gather(shared: &Shared, pages: &[u32], step: u8, taste: Taste) -> io::Result<()> {
     let desk = shared.desk();
     let (jobs, old) = {
         let s = shared.read();
         let old = homes(&s, pages);
         let packs: Vec<Arc<Pack>> = old.iter().filter_map(|&p| s.env.cells.info[p as usize].clone()).collect();
-        // лишнего поднимается меньше, чем нужного, или всё поднимут разом четыре ядра, — уже собрано
-        let lifted = packs.iter().map(|p| p.spec.pages as usize).sum::<usize>();
-        if lifted < 2 * pages.len() || lifted <= 4 * taste.pack { return Ok(false) }
         let hot: HashSet<u32> = pages.iter().copied().collect();
         let mut gone: HashMap<u32, usize> = HashMap::new();
         for &i in pages { if let Some(l) = s.home[i as usize] { *gone.entry(l.pack).or_default() += 1 } }
         let mut rest: HashMap<u32, Vec<(u32, u32)>> = packs.iter().filter(|p| gone[&p.id] * 16 >= p.spec.pages as usize && !s.leaned_on(p.id)).map(|p| (p.id, vec![])).collect();
         for (i, l) in s.home.iter().enumerate() { if let Some(l) = l && !hot.contains(&(i as u32)) && let Some(r) = rest.get_mut(&l.pack) { r.push((l.at, i as u32)) } }
-        let mut jobs: Vec<(Form, Vec<u32>, Option<Arc<Pack>>)> = sort_out(&s, pages, taste.pack).into_iter().map(|(f, p)| (f, p, None)).collect();
+        let mut jobs: Vec<(Form, Vec<u32>, Option<Arc<Pack>>)> = sort_out(&s, pages, if step == BRISK { QUICK } else { taste.pack }).into_iter().map(|(f, p)| (f, p, None)).collect();
         for p in packs {
             let Some(mut r) = rest.remove(&p.id) else { continue };
             r.sort();
@@ -308,20 +321,21 @@ fn gather(shared: &Shared, pages: &[u32], taste: Taste) -> io::Result<bool> {
         (jobs, old)
     };
     let lists: Vec<Vec<u32>> = jobs.iter().map(|j| j.1.clone()).collect();
-    let (packs, _) = shared.lay(&lists, HOME, |s, j, runs| {
+    let (packs, _) = shared.lay(&lists, |j| jobs[j].2.as_ref().map_or(step, |p| p.spec.step), |s, j, runs| {
         let x = read_all(&desk, &s.find(&lists[j])?)?;
         let look = Look { desk: &desk, taste };
-        Some(match &jobs[j].2 {
-            Some(p) => best(&x, runs, &[p.spec.form], &[p.spec.codec], &p.base, &look),
-            None => return apart(&x, runs, jobs[j].0, &look),
-        }?.1)
+        match &jobs[j].2 {
+            Some(p) => Some(best(&x, runs, &[p.spec.form], &[p.spec.codec], &p.base, &look)?.1),
+            None if step == BRISK => brisk(&x, runs, jobs[j].0, &look),
+            None => apart(&x, runs, jobs[j].0, &look),
+        }
     })?;
     // к остаткам по-прежнему никто не подходил
     let mut quiet: HashMap<(u64, u64), Vec<u32>> = HashMap::new();
     for (job, k) in jobs.iter().zip(packs) { if let Some(q) = job.2.as_ref().and_then(|p| shared.read().quiet.get(&p.id).copied()) { quiet.entry(q).or_default().push(k) } }
     hush(shared, quiet)?;
     shared.retire(&old)?;
-    Ok(true)
+    Ok(())
 }
 
 /// Глубина: к чему давно не подходили, переезжает в большие упаковки, похожее к похожему. Первый взгляд — через четверть
@@ -331,7 +345,7 @@ fn gather(shared: &Shared, pages: &[u32], taste: Taste) -> io::Result<bool> {
 fn deepen(shared: &Shared, now: u64, taste: Taste) -> io::Result<usize> {
     let (desk, day, deep) = (shared.desk(), now / DAY, Taste { pack: taste.pack * 16, order: Order::Near, ..taste });
     let look = Look { desk: &desk, taste };
-    let needed: HashSet<u32> = { let s = shared.read(); s.groups.iter().filter(|g| s.nodes[g.node as usize].mode & 0o111 != 0).flat_map(|g| s.pages_of(&g.touched)).collect() };
+    let needed: HashSet<u32> = { let s = shared.read(); s.groups.iter().filter(|g| s.runs_as_program(g.node)).flat_map(|g| s.pages_of(&g.touched)).collect() };
     // страницы, которым пора: по записи об упаковке, где они живут
     let due = |long: &dyn Fn(u32, (u64, u64)) -> u64| -> Vec<u32> {
         let s = shared.read();
@@ -349,9 +363,8 @@ fn deepen(shared: &Shared, now: u64, taste: Taste) -> io::Result<usize> {
         let some: Vec<&Job> = (0..pile.len().min(4)).map(|k| &pile[(2 * k + 1) * pile.len() / (2 * pile.len().min(4))]).collect();
         let tried = together(some.len(), |k| {
             let (s, pages) = (shared.read(), &some[k].pages);
-            let share = |i: &u32| s.home[*i as usize].and_then(|l| s.env.cells.info[l.pack as usize].as_ref()).map_or(0, |p| p.spec.len as u64 * 1000 / p.spec.pages as u64);
             let (lift, made) = choose(&read_all(&desk, &s.find(pages)?)?, &s.runs(pages), some[k], &[], &look)?;
-            Some((pages.iter().map(share).sum::<u64>() / 1000, made.bytes.len() as u64, lift))
+            Some((share(&s, pages), made.bytes.len() as u64, lift))
         }).into_iter().collect::<Option<Vec<_>>>().ok_or_else(unread)?;
         let sum = |f: fn(&(u64, u64, u64)) -> u64| tried.iter().map(f).sum::<u64>();
         let near = homes(&shared.read(), &some[0].pages[..1]);
@@ -384,7 +397,7 @@ fn deepen(shared: &Shared, now: u64, taste: Taste) -> io::Result<usize> {
         (a, kept, old.iter().filter(|p| !leaned.contains(p)).filter_map(|&p| s.env.cells.info[p as usize].as_ref()).map(|p| p.spec.len as u64).sum::<u64>())
     };
     let lists: Vec<Vec<u32>> = jobs.iter().map(|j| j.pages.clone()).chain(left.iter().map(|j| j.1.clone())).collect();
-    let laid = shared.lay_if(&lists, HOME, |s, j, runs| {
+    let laid = shared.lay_if(&lists, |_| HOME, |s, j, runs| {
         let x = read_all(&desk, &s.find(&lists[j])?)?;
         if j < jobs.len() { Some(choose(&x, runs, &jobs[j], &[], &look)?.1) } else { apart(&x, runs, left[j - jobs.len()].0, &look) }
     }, |new| new < back)?;
@@ -419,7 +432,7 @@ fn copy(shared: &Shared, pages: &[u32], taste: Taste) -> io::Result<Vec<u32>> {
     let desk = shared.desk();
     let jobs = sort_out(&shared.read(), pages, QUICK);
     let lists: Vec<Vec<u32>> = jobs.iter().map(|j| j.1.clone()).collect();
-    let (packs, _) = shared.lay(&lists, READY, |s, j, runs| Some(best(&read_all(&desk, &s.find(&lists[j])?)?, runs, &[jobs[j].0], &[Codec::Zstd], &[], &Look { desk: &desk, taste })?.1))?;
+    let (packs, _) = shared.lay(&lists, |_| COPY, |s, j, runs| brisk(&read_all(&desk, &s.find(&lists[j])?)?, runs, jobs[j].0, &Look { desk: &desk, taste }))?;
     Ok(packs)
 }
 
@@ -440,7 +453,7 @@ pub fn learn(shared: &Shared, node: u32, touched: Vec<(u32, u32)>, program: bool
     let (id, mut g) = {
         let s = shared.read();
         // программу целиком читает только копировщик; на нём она не учится
-        if !program && s.nodes[node as usize].mode & 0o111 != 0 { return Ok(()) }
+        if !program && s.runs_as_program(node) { return Ok(()) }
         let id = s.groups.iter().position(|g| g.node == node).unwrap_or(s.groups.len());
         (id as u32, s.groups.get(id).cloned().unwrap_or(Group { node, ..Default::default() }))
     };
@@ -456,20 +469,42 @@ pub fn learn(shared: &Shared, node: u32, touched: Vec<(u32, u32)>, program: bool
     // отметка «пользовались» — не чаще раза в час: правило считает сутками, а каждая запись изнашивает память телефона
     if !news && !g.place.is_empty() {
         if now.saturating_sub(was) >= HOUR { shared.note(Note::Used(id, now))? }
-        return shift(shared, id, g, taste, now, false).map(|_| ())
+        return shift(shared, id, g, taste, now).map(|_| ())
     }
-    let pages = shared.read().pages_of(&g.touched);
-    let homes = homes(&shared.read(), &pages);
+    // что уже живёт в быстром доме, копии не требует
+    let (far, near, dense, fast) = { let s = shared.read(); let (far, near) = split(&s, &s.pages_of(&g.touched)); let h = (homes(&s, &far), homes(&s, &near)); (far, near, h.0, h.1) };
     let mut old = std::mem::take(&mut g.packs);
-    let made = copy(shared, &pages, taste)?;
-    g.place = vec![0, { let s = shared.read(); made.iter().filter_map(|&k| s.env.cells.info[k as usize].as_ref()).map(|k| k.spec.len as u64).sum() }];
-    g.lift = lifts(shared, &[&homes, &made]);
-    g.step = wanted(&g, taste, now);
+    let made = copy(shared, &far, taste)?;
+    let (l, n) = (lifts(shared, &[&dense, &[fast, made.clone()].concat()]), far.len() + near.len());
+    // свой плотный дом программе построит ночь, она и узнает, во что он обходится; до неё место — ноль, а подъём — из того
+    // дома, какой есть
+    if g.count == 0 { (g.place, g.lift) = (vec![0, 0], vec![each(l[0], far.len()), 0]) }
+    (g.place[1], g.lift[1]) = (each(share(&shared.read(), &near) + bytes(shared, &made), n), each(l[1], n));
+    // если быстрый дом уже есть, новое — к нему
+    g.step = if near.is_empty() { wanted(&g, taste, now) } else { READY };
     if g.step == READY { g.packs = made } else { old.extend(made) }
     shared.note(Note::Group(id, g))?;
     shared.retire(&old)?;
     Ok(())
 }
+
+/// Сколько места приходится на эти страницы дома: у каждой — её доля упаковки.
+fn share(s: &Store, pages: &[u32]) -> u64 {
+    pages.iter().filter_map(|&i| s.home[i as usize]).filter_map(|l| s.env.cells.info[l.pack as usize].as_ref()).map(|p| p.spec.len as u64 * 1000 / p.spec.pages as u64).sum::<u64>() / 1000
+}
+
+/// Цена на тысячу страниц. Набор нужного растёт, общее переходит от соседа к соседу, и цены разных ступеней бывают меряны
+/// на разном числе страниц. На выбор ступени общий множитель не влияет.
+fn each(x: u64, pages: usize) -> u64 { x * 1000 / pages.max(1) as u64 }
+
+/// Что стоят ступени группы целиком: место в байтах и подъём в микросекундах.
+pub fn costs(s: &Store, g: &Group) -> (Vec<u64>, Vec<u64>) {
+    let n = s.pages_of(&g.touched).len() as u64;
+    (g.place.iter().map(|x| x * n / 1000).collect(), g.lift.iter().map(|x| x * n / 1000).collect())
+}
+
+/// Сколько места занимают эти упаковки.
+fn bytes(shared: &Shared, packs: &[u32]) -> u64 { let s = shared.read(); packs.iter().filter_map(|&k| s.env.cells.info[k as usize].as_ref()).map(|p| p.spec.len as u64).sum() }
 
 /// Сколько поднимать каждый набор, мкс. До трёх заходов по очереди, берётся лучший: соседи по машине подъём только
 /// замедляют. Долгое меряется один раз, там помеха мала.
@@ -491,31 +526,75 @@ pub fn tick(shared: &Shared, now: u64, taste: Taste) -> io::Result<usize> { roun
 /// Обойти всё и ответить, сколько переложено.
 fn round(shared: &Shared, now: u64, taste: Taste, idle: bool) -> io::Result<usize> {
     let groups: Vec<Group> = shared.read().groups.clone();
+    let owner = if idle { owners(&shared.read(), taste, now) } else { HashMap::new() };
     let mut n = 0;
-    for (id, g) in groups.into_iter().enumerate() { n += shift(shared, id as u32, g, taste, now, idle)? as usize }
+    for (id, g) in (0..).zip(groups) { n += if idle && !g.place.is_empty() { night(shared, id, g, &owner, taste, now)? } else { shift(shared, id, g, taste, now)? } as usize }
     if idle { n += deepen(shared, now, taste)? }
     if n > 0 { shared.desk().clear(); shared.sweep()? }
     Ok(n)
 }
 
-/// Переложить группу туда, где ей велит быть правило; лежит там — не трогать. Пока никто не ждёт, сперва собирается дом:
-/// места это берёт меньше быстрой копии, поднимать придётся только нужное, и копия дольше нужного не живёт.
-fn shift(shared: &Shared, id: u32, mut g: Group, taste: Taste, now: u64, idle: bool) -> io::Result<bool> {
-    let pages = shared.read().pages_of(&g.touched);
-    let tidy = idle && !g.place.is_empty() && gather(shared, &pages, taste)?;
-    if tidy {
-        let house = homes(&shared.read(), &pages);
-        g.lift[0] = lifts(shared, &[&house])[0];
-        // прочий файл, в отличие от программы, однажды и сам уйдёт в глубину
-        if shared.read().nodes[g.node as usize].mode & 0o111 == 0 { hush(shared, HashMap::from([((g.last / DAY, g.last / DAY + taste.rest / 4), house)]))? }
+/// Что нужно нескольким, живёт у одного из них: у программы прежде прочих файлов, у той, что наготове или ещё не меряна,
+/// прежде остывшей, а из таких — у той, которой пользовались последней. Иначе соседи каждую ночь отнимали бы общее друг у
+/// друга.
+fn owners(s: &Store, taste: Taste, now: u64) -> HashMap<u32, u32> {
+    let mut line: Vec<(bool, bool, u64, u32)> = (0..).zip(&s.groups).filter(|(_, g)| !g.place.is_empty()).map(|(id, g)| (!s.runs_as_program(g.node), g.count > 0 && wanted(g, taste, now) != READY, u64::MAX - g.last, id)).collect();
+    line.sort();
+    let mut owner = HashMap::new();
+    for (_, _, _, id) in line { for i in s.pages_of(&s.groups[id as usize].touched) { owner.entry(i).or_insert(id); } }
+    owner
+}
+
+/// Порядок на ночь. Страница программы лежит один раз: пока программой пользуются — в быстрых упаковках, остыла — в
+/// плотных, но своих, чтобы поднимать только нужное. Прочий файл нужен обычно весь и от случая к случаю: его дом остаётся
+/// плотным, а быстрые копии ложатся рядом.
+fn night(shared: &Shared, id: u32, mut g: Group, owner: &HashMap<u32, u32>, taste: Taste, now: u64) -> io::Result<bool> {
+    let (ours, program) = { let s = shared.read(); (s.pages_of(&g.touched).into_iter().filter(|i| owner.get(i) == Some(&id)).collect::<Vec<u32>>(), s.runs_as_program(g.node)) };
+    let house = |pages: &[u32]| homes(&shared.read(), pages);
+    if !program {
+        // собирается один раз и снова, когда нужного прибавилось: из глубины прочий файл домой не ездит, его читают из копий
+        let whole = ours.len() as u64 <= g.count || gathered(&shared.read(), &ours, false, taste);
+        if !whole {
+            gather(shared, &ours, HOME, taste)?;
+            (g.lift[0], g.count) = (each(lifts(shared, &[&house(&ours)])[0], ours.len()), ours.len() as u64);
+            // прочий файл, в отличие от программы, однажды и сам уйдёт в глубину
+            hush(shared, HashMap::from([((g.last / DAY, g.last / DAY + taste.rest / 4), house(&ours))]))?;
+            shared.note(Note::Group(id, g.clone()))?;
+        }
+        return Ok(shift(shared, id, g, taste, now)? || !whole)
     }
+    let (was, old) = (g.step, std::mem::take(&mut g.packs));
+    let mut moved = false;
+    // во что обходится плотный дом, видно, только когда он построен. По цене горстки страниц обо всём не судят: мерено
+    // меньше половины — меряется заново, досталась меньше чем половина меряного — прежняя цена вернее
+    let n = ours.len();
+    if n as u64 > 2 * g.count {
+        gather(shared, &ours, HOME, taste)?;
+        (g.place[0], g.lift[0], g.count) = (each(share(&shared.read(), &ours), n), each(lifts(shared, &[&house(&ours)])[0], n), n as u64);
+        moved = true;
+    }
+    g.step = wanted(&g, taste, now);
+    let (far, near) = split(&shared.read(), &ours);
+    let go = if g.step == READY { far } else if gathered(&shared.read(), &far, true, taste) { near } else { ours.clone() };
+    if !go.is_empty() {
+        gather(shared, &go, if g.step == READY { BRISK } else { HOME }, taste)?;
+        if 2 * n as u64 >= g.count { g.place[g.step as usize] = each(share(&shared.read(), &ours), n) }
+        moved = true;
+    }
+    if !moved && old.is_empty() && g.step == was { return Ok(false) }
+    shared.note(Note::Group(id, g))?;
+    shared.retire(&old)?;
+    Ok(true)
+}
+
+/// Днём, пока кто-то может ждать, делается только дешёвое: рядом с плотным домом ложатся и уходят, как велит правило,
+/// быстрые копии.
+fn shift(shared: &Shared, id: u32, mut g: Group, taste: Taste, now: u64) -> io::Result<bool> {
     let step = wanted(&g, taste, now);
-    if step == g.step {
-        if tidy { shared.note(Note::Group(id, g))? }
-        return Ok(tidy)
-    }
+    // быстрый дом плотным сделает только ночь
+    if step == g.step || (step != READY && g.packs.is_empty()) { return Ok(false) }
     let old = std::mem::take(&mut g.packs);
-    if step == READY { g.packs = copy(shared, &pages, taste)? }
+    if step == READY { g.packs = copy(shared, &{ let s = shared.read(); split(&s, &s.pages_of(&g.touched)).0 }, taste)? }
     g.step = step;
     shared.note(Note::Group(id, g))?;
     shared.retire(&old)?;
@@ -527,7 +606,7 @@ fn shift(shared: &Shared, id: u32, mut g: Group, taste: Taste, now: u64, idle: b
 pub fn foresee(shared: &Shared) -> io::Result<usize> {
     let guesses: Vec<(u32, Vec<(u32, u32)>)> = {
         let s = shared.read();
-        let files: Vec<u32> = (0..s.nodes.len() as u32).filter(|&n| s.nodes[n as usize].mode & 0o111 != 0 && !s.groups.iter().any(|g| g.node == n)).collect();
+        let files: Vec<u32> = (0..s.nodes.len() as u32).filter(|&n| s.runs_as_program(n) && !s.groups.iter().any(|g| g.node == n)).collect();
         together(files.len(), |k| {
             let Kind::File { size, pages } = &s.nodes[files[k] as usize].kind else { return None };
             let read = |off: u64, len: u64| {

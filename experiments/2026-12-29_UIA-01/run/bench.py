@@ -1,6 +1,7 @@
 """УИА-01, на раннере (root): место на разных данных, чтение подряд, запуск программ, память и жизнь по расписанию. python3 -B bench.py trial|launch|life|sets|rivals-a…j|place-НАБОР ПАПКА_ВЫВОДА ЗЕРНО
 Контейнер, диски, образы соперников и сами запуски — из ONION-13 (host.py, inner.py): там они проверены игрушкой с известными ответами."""
 import json, os, random, re, shutil, signal, subprocess, sys, time
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; REPO = HERE.parents[2]; sys.path.insert(0, str(REPO / "experiments/2026-12-29_ONION-13/run"))
@@ -39,12 +40,18 @@ known(MORE, "more"); h.LEVEL[SPLIT] = ["--categorize"]; h.FOLDER.update({UIA: "u
 
 BASES = {}
 def uia(*a): return sh(EXE, *a)
+def base(src, out, kind):
+    """Первый шаг образа в два шага: повторы ищутся по всему набору при больших кусках — так быстро, — а потом готовое режется на мелкие: так советует описание DwarFS, «Virtual Block Size». Одна основа — на все виды с тем же окном поиска."""
+    name = "основа " + CUT[kind]; at = out.with_name(name.replace(" ", ""))
+    if at not in BASES: h.LEVEL[name] = ["-S26", "-B32", CUT[kind], "-C", "null"]; BASES[at] = h.build(src, at, name); note(name, BASES[at])
+    return at
+def beside(src, kinds):
+    """LZMA с преобразованием кода mkdwarfs сжимает в один поток: в разведке секунд процессора у него столько же, сколько прошло по часам. Поэтому такие образы собираются рядом, друг другу они не мешают. Ответ: вид → сборка."""
+    slow = [k for k in kinds if k in CUT and LZMA[1] in h.LEVEL[k]]; [base(src, image(k), k) for k in slow]
+    with ThreadPoolExecutor(4) as pool: return dict(zip(slow, pool.map(lambda k: build(src, image(k), k), slow)))
 def build(src, out, kind):
     """Собрать образ любого готового вида. Ответ — байты, секунды, секунды процессора."""
-    if kind in CUT:          # повторы ищутся по всему набору при больших кусках — так быстро, — а потом готовое режется на мелкие: так советует описание DwarFS, «Virtual Block Size»
-        name = "основа " + CUT[kind]; base = out.with_name(name.replace(" ", ""))
-        if base not in BASES: h.LEVEL[name] = ["-S26", "-B32", CUT[kind], "-C", "null"]; BASES[base] = h.build(src, base, name); note(name, BASES[base])
-        made = h.build(base, out, kind); return [made[0], *(round(a + b, 1) for a, b in zip(made[1:], BASES[base][1:]))]          # в цене сборки — оба шага
+    if kind in CUT: at = base(src, out, kind); made = h.build(at, out, kind); return [made[0], *(round(a + b, 1) for a, b in zip(made[1:], BASES[at][1:]))]          # в цене сборки — оба шага
     if kind not in SQUASH: return h.build(src, out, kind)
     out.unlink(missing_ok=True); began = time.time(); p = subprocess.Popen(["mksquashfs", str(src), str(out), *SQUASH[kind], "-noappend", "-all-root", "-no-xattrs", "-mkfs-time", "0", "-no-progress", "-quiet"], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True); err = p.stderr.read(); _, code, use = os.wait4(p.pid, 0); p.returncode = code; assert code == 0, (kind, err[-600:])
     return [out.stat().st_size, round(time.time() - began, 1), round(use.ru_utime + use.ru_stime, 1)]
@@ -150,10 +157,10 @@ def lay_out(src, kinds, answer):
 
 def show(kinds, answer, ours=(UIA,)):
     """Собрать соперников и хранилище, разложить и проверить, что отовсюду читается одно и то же. В разведке соперников своей среды нет: ours пуст."""
-    src = h.SRC / "R"; h.owned(h.IMG); answer["образы"] = {}
+    src = h.SRC / "R"; h.owned(h.IMG); answer["образы"] = {}; done = beside(src, kinds)
     for k in kinds:
         if k == FEW: shutil.copy2(image(h.DWARFS), image(k))
-        elif k in h.LEVEL or k in h.EROFS or k in SQUASH: answer["образы"][k] = build(src, image(k), k); note("образ", k, answer["образы"][k])
+        elif k in h.LEVEL or k in h.EROFS or k in SQUASH: answer["образы"][k] = done.get(k) or build(src, image(k), k); note("образ", k, answer["образы"][k])
     for k in ours: _, took, work, most = dear("pack", image(k), src); answer["образы"][k] = [taken(image(k)), took, work, most]; note("образ", k, answer["образы"][k])
     lay_out(src, [*kinds, *ours], answer); want = h.prints(src)
     for k in (*kinds, *ours):
@@ -322,8 +329,9 @@ def place(d, answer, save):
     own = d.name == "releases"          # выпуски велики, а готовые виды на них измерены в ONION-13: здесь только сверка с двумя из них
     for k, how in () if own else PLAINER.items():
         f = h.IMG / "plainer"; began = time.time(); r = json.loads(uia("pack", f, d, *how)); took = round(time.time() - began, 1); answer["место"][f"{UIA}, {k}"] = [fits(f"{UIA}, {k}", f, r["place"]), took]; shutil.rmtree(f); save(); note(k, r["place"], took)
-    for k in (h.DWARFS, "DwarFS, ищет повторы везде") if own else (*h.LEVEL, h.PHONE, *(k for k in MORE if k not in h.LEVEL)):
-        f = image(k) if k in keep else h.IMG / "x"; began = time.time(); size = build(d, f, k)[0]; took = round(time.time() - began, 1); bad = h.flaws(f, k, d); answer["место"][k] = [None if bad else size, took]; save(); note(k, answer["место"][k])
+    those = (h.DWARFS, "DwarFS, ищет повторы везде") if own else (*h.LEVEL, h.PHONE, *(k for k in MORE if k not in h.LEVEL)); done = beside(d, those)
+    for k in those:
+        f = image(k) if k in keep else h.IMG / "x"; size, took, _ = done.get(k) or build(d, f, k); bad = h.flaws(f, k, d); answer["место"][k] = [None if bad else size, took]; save(); note(k, answer["место"][k])
         if bad: answer.setdefault("испорчено, не считаю", {})[k] = bad
         if k not in keep: f.unlink()
     both = {} if own else {k: (time.time(), subprocess.Popen(["bash", "-c", f"set -o pipefail; tar cf - --sort=name -C {d} . | {c} | wc -c"], stdout=subprocess.PIPE, text=True)) for k, c in (("xz -9e одним куском", "xz -9e -T1"), ("zstd -22, окно 2 ГБ, одним куском", "zstd -q --ultra -22 --long=31 -T1"))}          # оба в один поток и потому рядом

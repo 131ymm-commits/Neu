@@ -1,7 +1,7 @@
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use std::time::Instant;
-use uia::mind::{Order, Taste, foresee, settle, tick, weight};
+use uia::mind::{Order, Taste, costs, foresee, settle, tick, weight};
 use uia::store::{Kind, Shared, read_all};
 use uia::{core::Entry, mount};
 
@@ -120,7 +120,8 @@ fn show(s: &Shared) -> io::Result<()> {
     for (days, (len, n)) in terms { println!("покоя до глубины, суток {days}: упаковок {n}, байт {len}") }
     for r in &g.groups {
         let live = r.packs.iter().filter(|&&p| g.env.cells.info[p as usize].is_some()).count();
-        println!("{}: касаний {}, ступень {}, место {:?}, подъём {:?} мкс, упаковок {live}", g.path(r.node).display(), r.touched.len(), r.step, r.place, r.lift);
+        let (place, lift) = costs(&g, r);
+        println!("{}: касаний {}, ступень {}, место {place:?}, подъём {lift:?} мкс, упаковок {live}", g.path(r.node).display(), r.touched.len(), r.step);
     }
     println!("ещё как есть: {}", g.env.table.iter().filter(|e| matches!(e, Entry::Plain(_))).count());
     Ok(())

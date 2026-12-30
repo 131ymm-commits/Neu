@@ -17,8 +17,10 @@ use std::sync::{Arc, Mutex, OnceLock, RwLock};
 use std::time::Instant;
 
 pub const PAGE: usize = 4096;
-/// Ступень-дом: здесь лежит каждая страница. Остальные ступени — копии того, что нужно быстро.
+/// Что за упаковка. Дом — плотный или быстрый; дом у страницы один. Копия лежит сверх дома, пока его не построят заново.
 pub const HOME: u8 = 0;
+pub const COPY: u8 = 1;
+pub const BRISK: u8 = 2;
 
 fn fault(why: &str) -> io::Error { io::Error::other(why.to_string()) }
 
@@ -106,6 +108,17 @@ pub fn sample(base: &[Arc<Pack>], form: Form, desk: &Desk) -> Option<Vec<u8>> {
         out.append(&mut x);
     }
     Some(out)
+}
+
+/// Сколько наносекунд этот поток простоял в очереди к процессору. Не говорит система — ноль.
+fn queued() -> u64 { fs::read_to_string("/proc/thread-self/schedstat").ok().and_then(|x| x.split(' ').nth(1)?.parse().ok()).unwrap_or(0) }
+
+/// Сколько наносекунд процессора истратил этот поток. По часам цену распаковки мерить нельзя: на занятой машине всё, что
+/// сжато сильно, показалось бы дорогим, и среда выбирала бы сжатие похуже.
+pub fn work() -> u64 {
+    let mut t = libc::timespec { tv_sec: 0, tv_nsec: 0 };
+    unsafe { libc::clock_gettime(libc::CLOCK_THREAD_CPUTIME_ID, &mut t); }
+    t.tv_sec as u64 * 1_000_000_000 + t.tv_nsec as u64
 }
 
 pub fn sum(x: &[u8]) -> u64 { u64::from_le_bytes(blake3::hash(x).as_bytes()[..8].try_into().unwrap()) }
@@ -234,9 +247,10 @@ pub enum Kind { Dir, File { size: u64, pages: Vec<u32> }, Link(OsString) }
 pub struct Node { pub parent: u32, pub name: OsString, pub mode: u32, pub mtime: i64, pub kind: Kind }
 
 /// То, что понадобилось вместе: какие страницы и в каком порядке трогал запуск, когда он был в последний раз, что стоит
-/// каждая ступень (место в байтах и подъём в микросекундах, оба измерены), на какой ступени лежит сейчас и в каких упаковках.
+/// каждая ступень (место в байтах и подъём в микросекундах, оба измерены, на тысячу страниц), на скольких страницах мерян
+/// собранный плотный дом (ноль — ещё не собран), на какой ступени лежит сейчас и в каких упаковках.
 #[derive(Clone, Debug, Default, PartialEq)]
-pub struct Group { pub node: u32, pub touched: Vec<(u32, u32)>, pub last: u64, pub place: Vec<u64>, pub lift: Vec<u64>, pub step: u8, pub packs: Vec<u32> }
+pub struct Group { pub node: u32, pub touched: Vec<(u32, u32)>, pub last: u64, pub place: Vec<u64>, pub lift: Vec<u64>, pub count: u64, pub step: u8, pub packs: Vec<u32> }
 
 pub struct Store {
     pub env: Env<Packs>,
@@ -335,7 +349,7 @@ impl Note {
             Note::Move { pack, at, pages } => { put(o, 2); put(o, *pack as u64); put(o, *at as u64); put_list(o, pages) }
             Note::Free(p) => { put(o, 3); put(o, *p as u64) }
             Note::Group(i, g) => {
-                for v in [4, *i as u64, g.node as u64, g.last, g.step as u64, g.place.len() as u64] { put(o, v) }
+                for v in [4, *i as u64, g.node as u64, g.last, g.step as u64, g.count, g.place.len() as u64] { put(o, v) }
                 for v in g.place.iter().chain(&g.lift) { put(o, *v) }
                 put_list(o, &g.packs);
                 let runs: Vec<_> = g.touched.chunk_by(|a, b| a.0 == b.0 && a.1.wrapping_add(1) == b.1).collect();
@@ -378,7 +392,7 @@ impl Note {
             3 => Note::Free(i.small()?),
             4 => {
                 let id = i.small()?;
-                let (node, last, step, n) = (i.small()?, i.get()?, i.small()?, i.get()?);
+                let (node, last, step, count, n) = (i.small()?, i.get()?, i.small()?, i.get()?, i.get()?);
                 let mut row = || -> Option<Vec<u64>> { (0..n).map(|_| i.get()).collect() };
                 let (place, lift) = (row()?, row()?);
                 let packs = i.list()?;
@@ -387,7 +401,7 @@ impl Note {
                     let (node, from, len): (u32, u32, u32) = (i.small()?, i.small()?, i.small()?);
                     touched.extend((from..from.checked_add(len)?).map(|b| (node, b)));
                 }
-                Note::Group(id, Group { node, touched, last, place, lift, step, packs })
+                Note::Group(id, Group { node, touched, last, place, lift, count, step, packs })
             }
             5 => Note::Used(i.small()?, i.get()?),
             6 => Note::Quiet { since: i.get()?, until: i.get()?, packs: i.list()? },
@@ -445,10 +459,11 @@ impl Store {
                 self.env.cells.info.push(Some(Arc::new(Pack { id, spec, base, file: self.file.clone(), freed: AtomicBool::new(false) })));
             }
             Note::Move { pack, at, pages } => {
-                let home = self.env.cells.info[pack as usize].as_ref().is_some_and(|p| p.spec.step == HOME);
+                let home = self.env.cells.info[pack as usize].as_ref().is_some_and(|p| p.spec.step != COPY);
                 for (k, i) in pages.into_iter().enumerate() {
                     let l = Loc { pack, at: at + k as u32 };
-                    self.env.table[i as usize] = Entry::At(l);
+                    // переехал дом, а копия осталась — читать по-прежнему из неё; велено читать из прежнего дома — копию убирают
+                    if !home || self.home[i as usize] == Some(l) || !self.copies.contains_key(&i) { self.env.table[i as usize] = Entry::At(l) }
                     if home { self.home[i as usize] = Some(l) } else {
                         let c = self.copies.entry(i).or_default();
                         if !c.contains(&l) { c.push(l) }
@@ -496,6 +511,9 @@ impl Store {
         let mut seen = std::collections::HashSet::new();
         touched.iter().filter_map(|&(n, b)| match &self.nodes.get(n as usize)?.kind { Kind::File { pages, .. } => pages.get(b as usize).copied(), _ => None }).filter(|&p| seen.insert(p)).collect()
     }
+
+    /// Запускают ли этот файл.
+    pub fn runs_as_program(&self, node: u32) -> bool { self.nodes[node as usize].mode & 0o111 != 0 }
 
     /// Служит ли упаковка образцом для живой.
     pub fn leaned_on(&self, p: u32) -> bool { self.env.cells.info.iter().flatten().any(|q| q.spec.base.contains(&p)) }
@@ -591,16 +609,16 @@ impl Shared {
         self.commit(&mut self.log.lock().unwrap(), vec![note])
     }
 
-    /// Уложить страницы в новые упаковки ступени `step` и читать их оттуда. Как укладывать, решает ум (`choose`); здесь
+    /// Уложить страницы в новые упаковки и читать их оттуда; `step` говорит, что за упаковка. Как укладывать, решает ум (`choose`); здесь
     /// записанное читается обратно, и страница переводится, только если прочлось то же самое. Возвращает номера упаковок
     /// и сколько страниц переведено.
-    pub fn lay(&self, jobs: &[Vec<u32>], step: u8, choose: impl Fn(&Store, usize, &[Run]) -> Option<Choice> + Sync) -> io::Result<(Vec<u32>, usize)> {
+    pub fn lay(&self, jobs: &[Vec<u32>], step: impl Fn(usize) -> u8 + Sync, choose: impl Fn(&Store, usize, &[Run]) -> Option<Choice> + Sync) -> io::Result<(Vec<u32>, usize)> {
         Ok(self.lay_if(jobs, step, choose, |_| true)?.unwrap())
     }
 
     /// То же, но уложенное остаётся, только если `worth` согласен с тем, сколько байт вышло; иначе всё как было, ответ — `None`.
     #[allow(clippy::type_complexity)]
-    pub fn lay_if(&self, jobs: &[Vec<u32>], step: u8, choose: impl Fn(&Store, usize, &[Run]) -> Option<Choice> + Sync, worth: impl Fn(u64) -> bool) -> io::Result<Option<(Vec<u32>, usize)>> {
+    pub fn lay_if(&self, jobs: &[Vec<u32>], step: impl Fn(usize) -> u8 + Sync, choose: impl Fn(&Store, usize, &[Run]) -> Option<Choice> + Sync, worth: impl Fn(u64) -> bool) -> io::Result<Option<(Vec<u32>, usize)>> {
         let mut log = self.log.lock().unwrap();
         let first = self.read().env.cells.info.len() as u32;
         {
@@ -612,7 +630,7 @@ impl Shared {
                 let len = u32::try_from(c.bytes.len()).map_err(|_| fault("упаковка велика"))?;
                 let off = { let mut e = end.lock().unwrap(); *e += len as u64; *e - len as u64 };
                 s.file.write_all_at(&c.bytes, off)?;
-                Ok(Note::Pack(Spec { off, len, pages: jobs[j].len() as u32, step, form: c.form, codec: c.codec, sum: sum(&c.bytes), runs, base: c.base }))
+                Ok(Note::Pack(Spec { off, len, pages: jobs[j].len() as u32, step: step(j), form: c.form, codec: c.codec, sum: sum(&c.bytes), runs, base: c.base }))
             });
             let made: Vec<Note> = made.into_iter().collect::<io::Result<_>>()?;
             if !worth(end.into_inner().unwrap() - s.end) { s.file.set_len(s.end)?; return Ok(None) }
@@ -627,7 +645,7 @@ impl Shared {
     }
 
     /// Убрать упаковки: страницы, которые читаются из них, перевести на другую проверенную копию, лучше быструю, и
-    /// освободить те, на которые больше никто не ссылается.
+    /// освободить те, на которые больше никто не ссылается. Дом остаётся домом, даже если читают пока копию.
     pub fn retire(&self, packs: &[u32]) -> io::Result<usize> {
         let mut log = self.log.lock().unwrap();
         let moves = {
@@ -640,7 +658,8 @@ impl Shared {
         self.commit(&mut log, notes_of(&moves))?;
         let free: Vec<Note> = {
             let s = self.read();
-            packs.iter().filter(|&&p| s.env.cells.info.get(p as usize).is_some_and(|x| x.is_some()) && !s.env.used(|l| l.pack == p) && !s.leaned_on(p)).map(|&p| Note::Free(p)).collect()
+            let homes: std::collections::HashSet<u32> = s.home.iter().flatten().map(|l| l.pack).collect();
+            packs.iter().filter(|&&p| s.env.cells.info.get(p as usize).is_some_and(|x| x.is_some()) && !homes.contains(&p) && !s.env.used(|l| l.pack == p) && !s.leaned_on(p)).map(|&p| Note::Free(p)).collect()
         };
         let n = free.len();
         self.commit(&mut log, free)?;
@@ -742,15 +761,21 @@ impl Shared {
         if let Some(p) = &s.env.cells.info[pack as usize] { p.cool() }
     }
 
-    /// Поднять упаковки с диска на всех ядрах, мимо кеша; сколько микросекунд это заняло.
+    /// Поднять упаковки с диска, мимо кеша; сколько микросекунд это длилось бы на всех ядрах, не будь у машины других дел:
+    /// ожидание диска и распаковка считаются, очередь к процессору — нет.
     pub fn time(&self, packs: &[u32]) -> u64 {
         let these: Vec<Arc<Pack>> = { let s = self.read(); packs.iter().filter_map(|&p| s.env.cells.info[p as usize].clone()).collect() };
         let desk = self.desk();
         desk.clear();
         for p in &these { p.cool() }
-        let t = Instant::now();
-        together(these.len(), |k| these[k].unfold(&desk, |_| {}));
-        t.elapsed().as_micros() as u64
+        let each = together(these.len(), |k| {
+            let (began, idle) = (Instant::now(), queued());
+            these[k].unfold(&desk, |_| {});
+            (began.elapsed().as_nanos() as u64).saturating_sub(queued() - idle)
+        });
+        let mut cores = vec![0; std::thread::available_parallelism().map_or(4, |c| c.get())];
+        for t in each { *cores.iter_mut().min().unwrap() += t }
+        cores.into_iter().max().unwrap() / 1000
     }
 }
 
