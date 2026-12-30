@@ -205,3 +205,44 @@ Build completed successfully (26 jobs).
 главных теорем: 27, на обычных основаниях: 27
 con-leche: accepted 3100 declarations (--verified)
 nanoda: Checked 3431 declarations with no typechecker errors
+часть 1
+сценарии: коммит 13765194adb0c2b47376337e6bc1d4036a1858b1, среда 6c51e5f946e9006a0aecc586a0362d68c03f033a, теоремы cd09caa0afe01409e66389e7d5f862b4a8c9010a
+rustc 1.100.1 (20ddd0171 2026-11-25)
+== uia-43997b7b86cab1c5, разом 1
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== uia-c63928c7bbb19022, разом 1
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== forms-af3057561b2a8e78, разом 1
+test base_helps ... ok
+test codecs_come_back ... ok
+test early_is_final ... ok
+test forms_come_back ... ok
+test sees_the_shape ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.86s
+== lean-db21a0421c0244a7, разом 1
+test as_proved ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== mount-403a4196296873d1, разом 1
+test many_readers ... ok
+test nobody_waits_for_himself ... ok
+test reads_ahead ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 21.39s
+== elf-9ae4b50eab2f1ef9, разом 1
+test as_readelf_says ... ok
+test spoiled_is_harmless ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.58s
+== store-33f19929efe76cf2, разом 1
+test base_stays ... ok
+test beginning_does_not_wait ... ok
+test crowded_desk ... ok
+test cut_anywhere ... ok
+test deep_and_back ... FAILED
+test home_stays ... ok
+test neighbours ... ok
+test one_bit_is_noticed ... ok
+test snapshots_read ... ok
+test warm_cold_warm ... ok
+test whatever_is_asked ... ok
+thread 'deep_and_back' (13837) panicked at tests/store.rs:505:5:
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 40.42s
+задание uia_tests завершилось с ошибкой
