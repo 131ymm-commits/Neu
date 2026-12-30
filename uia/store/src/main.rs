@@ -75,6 +75,7 @@ fn run(a: &[&str]) -> io::Result<()> {
             let s = open(dir)?;
             let g = s.read();
             let (n, mut x, mut took) = (g.src.len() as u64, 88172645463325252u64, Vec::new());
+            if n == 0 { return Err(io::Error::other("в хранилище ни одной страницы")) }
             for _ in 0..number(rest.first(), 200)? {
                 (x ^= x << 13, x ^= x >> 7, x ^= x << 17);
                 let i = (x % n) as u32;

@@ -94,22 +94,29 @@ with tempfile.TemporaryDirectory() as d:
     assert bad["решение"] == V.NONE and {x["ответ"] for x in bad["состояния"].values()} == {"нет"} and bad["среда подвела"] == ["uia_place_text: Error"] and r["среда подвела"] == [], "чужой байт хоть где — «нет» всему опыту"
     system = json.loads((base / "uia_place_system/answer.json").read_text()); (base / "uia_place_system/answer.json").write_text(json.dumps({**system, "сверки": system["сверки"][:5] + [["показана папкой, после чтений", "из папки читается не то"]] + system["сверки"][6:]}, ensure_ascii=False)); bad = again(text); assert bad["наборы"]["всеядность"] == ["не всеядна", ["system", "text"], []] and bad["наборы"]["место, байт"]["system"][V.UIA] is None, "чужие байты после чтений — набор проигран"; (base / "uia_place_system/answer.json").write_text(json.dumps(system, ensure_ascii=False))
     (base / "uia_life/answer.json").write_text(json.dumps({**quick, "сверки": quick["сверки"][:2] + [["прожито", "разница: п3"]]}, ensure_ascii=False)); bad = again(text); assert bad["жизнь"]["ответ"] == "нет" and bad["жизнь"]["ответ, из чего"]["с задержкой"] == [] and "Не сошлись байты: разница: п3." in T.life(bad) and bad["все байты на месте"]["жизнь"] == "нет", "чужие байты в жизни — нет"
-    (base / "uia_life/answer.json").write_text(json.dumps({**quick, "сверки": quick["сверки"][:2]}, ensure_ascii=False))
-    try: again(text); raise SystemExit("не остановился на жизни, снятой не целиком")
-    except AssertionError as e: assert "жизнь снята не целиком" in str(e), e
     (base / "uia_life/answer.json").write_text(json.dumps(story, ensure_ascii=False))
-    bad = again({**text, "сверки": text["сверки"][:7]}); assert bad["все байты на месте"]["text"] == "не снято" and not E.outcomes(bad)[20][1], "оборванное задание — не чужие байты"
+    # любое из пяти заданий с восемнадцатью программами не дошло до последней сверки, а среда ни в чём не отказала — ответа ещё нет
+    for name in (*(f"uia_launch_{x}" for x in "abc"), "uia_life", "uia_place_programs"):
+        was = (base / name / "answer.json").read_text(); one = json.loads(was)
+        for cut in ({"среда собрана из": "x"}, {**one, "сверки": one["сверки"][:-1]}):
+            (base / name / "answer.json").write_text(json.dumps(cut, ensure_ascii=False)); (base / "r.json").unlink(missing_ok=True)
+            try: again(text); raise SystemExit("не остановился на задании, снятом не целиком: " + name)
+            except AssertionError as e: assert "снято не целиком" in str(e) and name in str(e) and not (base / "r.json").exists(), e
+        (base / name / "answer.json").write_text(was)
+    bad = again({**text, "сверки": text["сверки"][:7]}); assert bad["все байты на месте"]["text"] == "не снято" and bad["не снято"] == ["text"] and not E.outcomes(bad)[20][1], "оборванное задание — не чужие байты"
     try: again({**text, "среда собрана из": "y"}); raise SystemExit("не остановился на другом коде")
     except AssertionError as e: assert "не тот код" in str(e), e
     try: again(text, lambda: "z"); raise SystemExit("не остановился: в плане другое дерево")
     except AssertionError as e: assert "не тот код" in str(e), e
     # отказала сама среда: в наборе — набор проигран, в жизни — «нет», в запуске — «нет» всему опыту; задание кончилось раньше, чем стенд измерил остальное
     bad = again({k: v for k, v in text.items() if k not in ("место", "чтение подряд", "чтение вразброс")} | {"сверки": [], "место": {}, "отказ среды": "pack: код 1"}); assert "text" in bad["наборы"]["всеядность"][1] and bad["наборы"]["всеядность"][0] == "не всеядна" and bad["все байты на месте"]["text"] == "нет" and bad["отказ среды"] == {"uia_place_text": "pack: код 1"} and not E.outcomes(bad)[20][1] and bad["решение"] == "среда даёт больше готового"
-    for name, x in (("uia_life", {**story, "жизнь": [], "место по суткам": [], "сверки": [], "отказ среды": "упала, код 101"}), ("uia_place_programs", {**whole["programs"], "сверки": [], "место": {}, "чтение подряд": [], "чтение вразброс": [], "отказ среды": "сверка не кончилась в срок"}), ("uia_launch_b", {**raw(), "запуски": [], "отказ среды": "молчит"})):
+    for name, x in (("uia_life", {"среда собрана из": "x", "отказ среды": "упала, код 101", "жалобы среды": "ум: нет места"}), ("uia_place_programs", {**whole["programs"], "сверки": [], "место": {}, "чтение подряд": [], "чтение вразброс": [], "отказ среды": "сверка не кончилась в срок"}), ("uia_launch_b", {**raw(), "запуски": [], "отказ среды": "молчит"})):
         was = (base / name / "answer.json").read_text(); (base / name / "answer.json").write_text(json.dumps(x, ensure_ascii=False)); bad = again(text); (base / name / "answer.json").write_text(was)
-        assert name in bad["отказ среды"] and (bad["решение"] == V.NONE and "состояния" not in bad if "launch" in name else bad["решение"] == V.NONE and bad["среда подвела"] == [f"{name}: {x['отказ среды']}"] and bad["все байты на месте"]["жизнь" if "life" in name else "programs"] == "нет"), bad
+        assert bad["жалобы среды"] == ({name: "ум: нет места"} if "life" in name else {}) and name in bad["отказ среды"] and (bad["решение"] == V.NONE and "состояния" not in bad if "launch" in name else bad["решение"] == V.NONE and bad["среда подвела"] == [f"{name}: {x['отказ среды']}"] and bad["все байты на месте"]["жизнь" if "life" in name else "programs"] == "нет"), bad
         assert "life" not in name or bad["жизнь"]["ответ"] == "нет" and "упала, код 101" in T.life(bad) and "среда отказала" in T.policies(bad)
         lost = {n for n, (seen, f) in E.outcomes(bad).items() if seen == "числа нет"}; assert lost == {"uia_life": {18, 19}, "uia_place_programs": {16, 17}}.get(name, set(range(2, E.N + 1))) and not E.outcomes(bad)[1 if "launch" in name else 20][1], lost
+    # набор не скачался: задание ничего не измерило, и набор не снят — это не проигрыш среды и не чужие байты
+    bad = again({"зерно": 1, "среда собрана из": "x", "жалобы среды": ""}); assert bad["наборы"]["всеядность"] == ["не решено", [], ["text"]] and bad["не снято"] == ["text"] and r["не снято"] == [] and bad["заданий"] == [10, 11] and bad["решение"] == r["решение"] and bad["среда подвела"] == [] and not E.outcomes(bad)[20][1]
     import shutil; shutil.rmtree(base / "uia_place_system"); bad = again(text); assert bad["наборы"]["всеядность"] == ["не всеядна", ["text"], ["system"]] and bad["заданий"] == [10, 11] and not E.outcomes(bad)[20][1]
     assert r["решение"] == "среда даёт больше готового" and r["жизнь"]["запусков"] == 91 and r["наборы"]["всеядность"][1] == ["text"]
 print("разбор: выдуманные замеры — ответы те, что ждали")

@@ -196,7 +196,9 @@ fn plan(shared: &Shared, pages: &[u32], taste: Taste) -> io::Result<(Vec<Job>, V
         Some((if taste.blind { AS_IS } else { shape(&x) }, is_text(&x), marks(&x)))
     }).into_iter().collect::<Option<Vec<_>>>().ok_or_else(unread)?;
     // Главы: каждая — полстола соседей по папке. Похожее для мелкого файла ищется в своей главе, иначе соседи разошлись бы по
-    // разным упаковкам и чтение папки подряд поднимало бы их заново ради каждого файла. Большой файл читается сам по себе
+    // разным упаковкам и чтение папки подряд поднимало бы их заново ради каждого файла. Упаковки главы умещаются на столе, пока
+    // видов данных в ней немного: у каждого вида они свои. Большие файлы — вне глав: похожее в них ищется везде, и подряд
+    // такие читать дороже
     let (half, mut load) = (desk.room.load(Ordering::Relaxed) / PAGE / 2 + 1, 0);
     let chapter: Vec<usize> = {
         let s = shared.read();
@@ -536,6 +538,7 @@ pub fn tick(shared: &Shared, now: u64, taste: Taste) -> io::Result<usize> { roun
 /// Обойти всё и ответить, сколько переложено.
 fn round(shared: &Shared, now: u64, taste: Taste, idle: bool) -> io::Result<usize> {
     let done = chores(shared, now, taste, idle);
+    // от ночной работы на столе остаётся много. Кто пришёл читать посреди неё, поднимет своё ещё раз
     if idle { shared.desk().clear() }
     // после неудачи тоже: уложенное, но не принятое, ничьё
     if !matches!(done, Ok(0)) { shared.sweep()? }

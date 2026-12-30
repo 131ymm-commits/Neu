@@ -27,6 +27,7 @@ HARMS = {  # что портится: (файл, было, стало, набо�
     "отдаёт недоделанное": (FORMS, "if i + 5 <= end { return i.min(x.len()) }", "if i + 5 <= end { return x.len() }", "forms"),
     "ждёт всю упаковку": (STORE, "while given < done && (given + PART <= done || done == len) {", "while given < done && done == len {", "store"),
     "поднимает чужой слепок": (STORE, "std::thread::spawn(move || me.work(&p, &l));", "std::thread::spawn(move || { let _ = &l; me.lift(&p) });", "store"),
+    "дневной порядок сметает со стола то, что читают": (MIND, "if idle { shared.desk().clear() }", "shared.desk().clear();", "store"),
     "урок сметает со стола то, что читают": (STORE, "let desk = self.desk().spare();\n", "let desk = self.desk();\n        desk.clear();\n", "store"),
     # глубина и сбор нужного вместе
     "чтение не сбрасывает срок глубины": (MIND, "    if !program { let pages = shared.read().pages_of(&touched); stir(shared, &pages, now / DAY)? }\n", "", "store"),
@@ -54,7 +55,9 @@ HARMS = {  # что портится: (файл, было, стало, набо�
     "заводит пустое хранилище там, где его нет": (MAIN, 'if a[0] == "pack" || Path::new(dir).join("log").exists()', "if true", "store"),
     "в глубине разлучает соседей по папке": (MIND, "let small = len * 4 <= taste.pack;", "let small = len > taste.pack * 4096;", "store"),
     "сверяет переезд, не глядя, что влезает на стол": (STORE, "let n = load / half;", "let n = 0 * (load / half);", "store"),
-    "не открывается, когда хвост журнала отложить некуда": (STORE, 'let _ = OpenOptions::new().append(true).create(true).open(dir.join("log.torn")).and_then(|mut f| f.write_all(&text[good..]));', 'OpenOptions::new().append(true).create(true).open(dir.join("log.torn")).and_then(|mut f| f.write_all(&text[good..]))?;', "store"),
+    "не открывается, когда хвост журнала отложить некуда": (STORE, 'if let Err(e) = aside { eprintln!("хвост журнала, байт: {}, отброшен без копии: {e}", text.len() - good) }', "aside?;", "store"),
+    "отрезает хвост журнала, не отложив": (STORE, 'let aside = OpenOptions::new().append(true).create(true).open(dir.join("log.torn")).and_then(|mut f| f.write_all(&text[good..]));', "let aside: io::Result<()> = Ok(());", "store"),
+    "журнал не записался — и освобождённого не возвращает": (STORE, "        let noted = self.commit(&mut log, idle);\n", "        self.commit(&mut log, idle)?;\n        let noted = Ok(());\n", "store"),
     "не открывается, когда подмести не вышло": (STORE, "let _ = shared.sweep();", "shared.sweep()?;", "store"),
     "возвращает огрызки между освобождёнными только со второго раза": (STORE, "        let noted = self.commit(&mut log, idle);\n", "        let still: Vec<Arc<Pack>> = self.read().env.cells.info.iter().flatten().cloned().collect();\n        let noted = self.commit(&mut log, idle);\n        let _ = &still;\n", "store"),
     "одна неудача держит место соседей": (MIND, "Err(e) => done = done.and(Err(e)),", "Err(e) => { if id < u32::MAX { return Err(e) } done = done.and(Err(e)) }", "store"),

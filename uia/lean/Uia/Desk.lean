@@ -4,9 +4,11 @@
 Поднятые упаковки лежат на столе, пока хватает места; первой уходит самая давняя. Если соседей по чтению разложить по многим
 большим упаковкам, стол их не удержит, и одна страница может стоить целой упаковки. Глава — кусок чтения, чьи упаковки все
 вместе помещаются на стол. Здесь доказано: внутри главы упаковка поднимается не больше раза, в каком порядке её ни читай, —
-значит, внутри главы страницы можно раскладывать как угодно, хоть по похожести. А если у глав нет общих упаковок, меньше не
-распакует никакое правило уборки, даже знающее всё наперёд. Модель проще кода: читает один поток, а упаковка с образцом —
-это две просьбы подряд.
+значит, внутри главы страницы можно раскладывать как угодно, хоть по похожести. А если у глав нет общих упаковок и стол сначала
+пуст, меньше не распакует никакое правило уборки, даже знающее всё наперёд.
+
+Модель проще кода: читает один поток. Образцы код просит сам, пока распаковывает похожую на них упаковку. Это такие же просьбы, а
+порядок просьб в теореме любой, — лишь бы глава помещалась на стол вместе с образцами.
 -/
 namespace Uia.Desk
 variable {P : Type} [DecidableEq P]
@@ -64,21 +66,23 @@ theorem keep_append (size : P → Nat) : ∀ (room : Nat) (fits rest : List P), 
       obtain ⟨left, e⟩ := keep_append size (room - size p) fits rest (by omega)
       exact ⟨left, by simp [keep, show size p ≤ room by omega, e]⟩
 
-/-- Уже поднятое в этой главе лежит на столе первым; всё, что глава распакует ещё, вместе с ним весит не больше главы. -/
-theorem chapter_rest (size : P → Nat) (room : Nat) (packs : List P) (fits : heft size packs ≤ room) :
+/-- Уже поднятое в этой главе лежит на столе первым; всё, что глава распакует ещё, вместе с ним стоит не больше главы. Место на
+столе упаковка занимает по своему весу `size`, а цена `cost` может быть любой. -/
+theorem chapter_rest (size cost : P → Nat) (room : Nat) (packs : List P) (fits : heft size packs ≤ room) :
     ∀ (reading done rest : List P), done.Nodup → done ⊆ packs → reading ⊆ packs →
-      work size (ask size room) (done ++ rest) reading + heft size done ≤ heft size packs
-  | [], done, rest, once, inside, _ => by simpa [work] using heft_le size once inside
+      work cost (ask size room) (done ++ rest) reading + heft cost done ≤ heft cost packs
+  | [], done, rest, once, inside, _ => by simpa [work] using heft_le cost once inside
   | p :: reading, done, rest, once, inside, within => by
       have hp : p ∈ packs := within (by simp)
       have more : reading ⊆ packs := fun q hq => within (List.mem_cons_of_mem _ hq)
       by_cases h : p ∈ done
       · have weigh := heft_erase size h
+        have price := heft_erase cost h
         have light := heft_le size once inside
         obtain ⟨left, e⟩ := keep_append size (room - size p) (done.erase p) rest (by omega)
         have once' : (p :: done.erase p).Nodup := List.nodup_cons.mpr ⟨fun hq => (once.mem_erase_iff.mp hq).1 rfl, once.erase p⟩
         have inside' : p :: done.erase p ⊆ packs := List.cons_subset.mpr ⟨hp, fun q hq => inside (List.mem_of_mem_erase hq)⟩
-        have := chapter_rest size room packs fits reading (p :: done.erase p) left once' inside' more
+        have := chapter_rest size cost room packs fits reading (p :: done.erase p) left once' inside' more
         simp only [work, ask, List.mem_append, h, true_or, ite_true, List.erase_append_left _ h, e]
         simp only [heft_cons, List.cons_append] at this
         omega
@@ -87,15 +91,40 @@ theorem chapter_rest (size : P → Nat) (room : Nat) (packs : List P) (fits : he
         have light := heft_le size once' inside'
         simp only [heft_cons] at light
         obtain ⟨left, e⟩ := keep_append size (room - size p) done (rest.erase p) (by omega)
-        have := chapter_rest size room packs fits reading (p :: done) left once' inside' more
+        have := chapter_rest size cost room packs fits reading (p :: done) left once' inside' more
         simp only [work, ask, List.erase_append_right _ h, e]
         simp only [heft_cons, List.cons_append] at this
         split <;> omega
 
+/-- **Глава распаковывает не больше, чем весит,** — с любого стола и в любом порядке чтения, какую цену упаковкам ни назначь. -/
+theorem chapter_cost (size cost : P → Nat) (room : Nat) (packs desk reading : List P) (fits : heft size packs ≤ room)
+    (within : reading ⊆ packs) : work cost (ask size room) desk reading ≤ heft cost packs := by
+  simpa [heft] using chapter_rest size cost room packs fits reading [] desk List.nodup_nil (List.nil_subset _) within
+
+/-- Цена, по которой видно, сколько раз подняли одну упаковку: она стоит единицу, прочие — ничего. -/
+def only (p : P) : P → Nat := fun q => if q = p then 1 else 0
+
+theorem heft_only (p : P) : ∀ {packs : List P}, packs.Nodup → heft (only p) packs ≤ 1
+  | [], _ => by simp [heft]
+  | q :: rest, once => by
+      have ⟨new, once⟩ := List.nodup_cons.mp once
+      have more := heft_only p once
+      by_cases e : q = p
+      · have none : ∀ l : List P, p ∉ l → heft (only p) l = 0 := by
+          intro l
+          induction l with
+          | nil => simp [heft]
+          | cons r l ih =>
+              intro h
+              have ⟨a, b⟩ := List.ne_and_not_mem_of_not_mem_cons h
+              simp [only, Ne.symm a, ih b]
+        simp [only, e, none rest (e ▸ new)]
+      · simpa [only, e] using more
+
 /-- **Глава поднимает каждую упаковку не больше раза** — с любого стола и в любом порядке чтения. -/
-theorem chapter_once (size : P → Nat) (room : Nat) (packs desk reading : List P) (fits : heft size packs ≤ room)
-    (within : reading ⊆ packs) : work size (ask size room) desk reading ≤ heft size packs := by
-  simpa [heft] using chapter_rest size room packs fits reading [] desk List.nodup_nil (List.nil_subset _) within
+theorem chapter_once (size : P → Nat) (room : Nat) (packs desk reading : List P) (fits : heft size packs ≤ room) (apart : packs.Nodup)
+    (within : reading ⊆ packs) (p : P) : work (only p) (ask size room) desk reading ≤ 1 :=
+  Nat.le_trans (chapter_cost size (only p) room packs desk reading fits within) (heft_only p apart)
 
 /-- Прочитать одно за другим — заплатить за первое, а потом за второе, с того стола, какой остался. -/
 theorem work_append (size : P → Nat) (room : Nat) : ∀ (desk first second : List P), ∃ left,
@@ -112,7 +141,7 @@ theorem chapters_sum (size : P → Nat) (room : Nat) : ∀ (book : List (List P 
   | [], _, _ => by simp [work]
   | c :: book, desk, h => by
       have ⟨fits, within⟩ := h c (by simp)
-      have here := chapter_once size room c.2 desk c.1 fits within
+      have here := chapter_cost size size room c.2 desk c.1 fits within
       simp only [List.map_cons, List.flatten_cons, List.sum_cons]
       obtain ⟨left, e⟩ := work_append size room desk c.1 (book.map Prod.fst).flatten
       have rest := chapters_sum size room book left fun d hd => h d (List.mem_cons_of_mem _ hd)
@@ -152,8 +181,8 @@ theorem ask_honest (size : P → Nat) (room : Nat) (desk : List P) (p : P) (late
         · exact List.nil_subset _
   exact List.cons_subset_cons _ (List.Subset.trans (inside _ _) (List.erase_subset))
 
-/-- **Главами — лучше всех.** Если у глав нет общих упаковок, а стол пуст, среда распаковывает ровно по разу, и никакое
-правило уборки, даже знающее всё наперёд, меньше не распакует. -/
+/-- **Главами — лучше всех.** Если у глав нет общих упаковок, а стол сначала пуст, никакое правило уборки, даже знающее всё
+наперёд, не распакует меньше, чем среда. -/
 theorem chapters_best (size : P → Nat) (room : Nat) (book : List (List P × List P)) (next : List P → P → List P → List P)
     (honest : ∀ desk p later, next desk p later ⊆ p :: desk) (fits : ∀ c ∈ book, heft size c.2 ≤ room ∧ c.1 ⊆ c.2)
     (all : ∀ c ∈ book, c.2 ⊆ c.1) (apart : (book.map Prod.snd).flatten.Nodup) :

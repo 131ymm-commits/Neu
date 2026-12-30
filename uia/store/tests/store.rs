@@ -2,6 +2,7 @@
 //! файл читается прежним.
 use std::collections::{HashMap, HashSet};
 use std::fs;
+use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use uia::codec::{Codec, Effort, LZMA_TEXT};
 use uia::forms::AS_IS;
@@ -138,12 +139,16 @@ fn cut_anywhere() {
     assert_eq!(all(&shared).unwrap(), truth);
     drop(shared);
     let log = fs::read(dir.join("log")).unwrap();
-    let mut tried = 0;
+    let (mut tried, mut torn) = (0, 0);
     for k in (0..log.len()).step_by(61).chain(log.len().saturating_sub(300)..log.len()) {
         // места освобождённых упаковок к концу работы уже пусты, поэтому обрыв проверяется на среде без возврата места
         fs::write(cut.join("log"), &log[..k]).unwrap();
         fs::copy(dir.join("packs"), cut.join("packs")).unwrap();
         let s = Shared::open(&cut).unwrap();
+        // ни байта не пропало: начало осталось в журнале, оборванный хвост отложен
+        let aside = fs::read(cut.join("log.torn")).unwrap_or_default().split_off(torn);
+        torn += aside.len();
+        assert!(log[..k].ends_with(&aside) && fs::read(cut.join("log")).unwrap().starts_with(&log[..k - aside.len()]), "обрыв на {k}: хвост журнала пропал");
         let files = s.read().nodes.len();
         if files > 1 {
             let now = s.read();
@@ -153,7 +158,7 @@ fn cut_anywhere() {
         }
         tried += 1;
     }
-    assert!(tried > 300);
+    assert!(tried > 300 && torn > 0);
     // порча в середине журнала — не обрыв: хвост с целыми записями нельзя молча отбросить
     let mut bad = log.clone();
     bad[40] ^= 1;
@@ -401,8 +406,9 @@ fn full_disk() {
 }
 
 /// Журналу некуда расти, хвост у него оборван, а в хранилище лежат ничьи упаковки: ни отложить хвост, ни записать, что они
-/// свободны, не выйдет. Хранилище всё равно открывается и отдаёт всё. Появилось место — первое же открытие подметает и
-/// возвращает всё сразу, второго не нужно. Упаковки мелкие: блок диска, который они делят, порознь не вернула бы ни одна.
+/// свободны, не выйдет. Хранилище всё равно открывается, отдаёт всё, говорит о потерянном хвосте и возвращает диску то, что
+/// освободили прежде: на полном диске это место нужнее всего. Появилось место — первое же открытие подметает и возвращает
+/// всё сразу, второго не нужно. Упаковки мелкие: блок диска, который они делят, порознь не вернула бы ни одна.
 #[test]
 fn opens_when_full() {
     let dir = fresh("tight");
@@ -415,14 +421,21 @@ fn opens_when_full() {
         let pages: Vec<u32> = (0..s.read().src.len() as u32).collect();
         let jobs: Vec<Vec<u32>> = pages.chunks(2).map(<[u32]>::to_vec).collect();
         for _ in 0..2 { s.lay(&jobs, |_| HOME, |s, j, _| Some(Choice { form: AS_IS, codec: LZMA_TEXT, bytes: LZMA_TEXT.pack(&read_all(&s.env.cells.desk, &s.find(&jobs[j])?)?, &[], Effort::Full), base: vec![] })).unwrap(); }
+        // первые упаковки теперь ничьи: половину освободили, но место вернуть не успели, об остальных журнал ещё не знает
+        assert_eq!(s.retire(&(0..jobs.len() as u32 / 2).collect::<Vec<_>>()).unwrap(), jobs.len() / 2);
     }
-    let log = fs::read(store.join("log")).unwrap();
+    let (log, blocks) = (fs::read(store.join("log")).unwrap(), || fs::metadata(store.join("packs")).unwrap().blocks() * 512);
+    let (before, whole) = (blocks(), fs::metadata(store.join("packs")).unwrap().len());
     fs::write(store.join("log"), [&log[..], &[7; 9]].concat()).unwrap();
     // ни один файл не вырастет ни на байт: так запись кончается и на полном диске
     let full = std::process::Command::new("sh").args(["-c", "trap '' XFSZ; ulimit -f 0; exec \"$0\" \"$@\"", env!("CARGO_BIN_EXE_uia"), "check"]).args([&store, &src]).output().unwrap();
     assert!(full.status.success() && fs::read(store.join("log")).unwrap() == log, "{full:?}");
+    assert!(String::from_utf8_lossy(&full.stderr).contains("байт: 9, отброшен без копии"), "{full:?}");
+    assert!(blocks() + whole / 5 < before, "освобождённое прежде не вернулось: было {before}, стало {}", blocks());
     let look = || { let s = Shared::open(&store).unwrap(); (s.place().unwrap(), all(&s)) };
     let first = look();
+    // осталась вторая половина; запас — на неполные блоки по краям и на служебные блоки самой файловой системы
+    assert!(blocks() < whole / 2 + 4 * fs::metadata(store.join("packs")).unwrap().blksize(), "вернулось не всё: занято {} из {whole}", blocks());
     assert!(first.1 == Some(truth) && fs::metadata(store.join("log")).unwrap().len() > log.len() as u64);
     assert_eq!(first.0, look().0, "освобождённое вернулось только со второго раза");
     fs::remove_dir_all(dir).unwrap();
@@ -483,6 +496,11 @@ fn no_store_here() {
         assert!(!run(a) && !dir.join("нет").exists(), "{a:?}");
     }
     assert!(run(&["pack", "есть", "src"]) && run(&["check", "есть", "src"]) && run(&["show", "есть"]));
+    // пустая папка — тоже хранилище, только мерить в нём нечего: отказ, а не падение
+    fs::create_dir(dir.join("ничего")).unwrap();
+    assert!(run(&["pack", "пустое", "ничего"]) && run(&["check", "пустое", "ничего"]));
+    let miss = std::process::Command::new(env!("CARGO_BIN_EXE_uia")).args(["miss", "пустое"]).current_dir(&dir).output().unwrap();
+    assert!(miss.status.code() == Some(1) && String::from_utf8_lossy(&miss.stderr).contains("ни одной страницы"), "{miss:?}");
     fs::remove_dir_all(dir).unwrap();
 }
 
@@ -579,7 +597,7 @@ fn shuffled_move() {
     for p in [src, dir] { fs::remove_dir_all(p).unwrap() }
 }
 
-/// Среда учится, пока читают другое: урок меряет подъём, но то, что читатель уже поднял, со стола не сметает.
+/// Среда учится и наводит дневной порядок, пока читают другое: то, что читатель уже поднял, со стола не сметается.
 #[test]
 fn lesson_aside() {
     let mut d = Dice(47);
@@ -594,8 +612,9 @@ fn lesson_aside() {
     read(&text);
     for now in [1, 2] { learn(&s, records, (0..body.len() as u32).map(|b| (records, b)).collect(), false, now, taste).unwrap() }
     assert!(s.read().groups[0].lift.iter().any(|&t| t > 0) && !s.read().groups[0].place.is_empty(), "урок ничего не мерил");
+    cool(&s, 3, taste).unwrap();
     let before = desk.lifted.load(Ordering::Relaxed);
-    assert_eq!(read(&text), before, "урок смёл со стола то, что читали");
+    assert_eq!(read(&text), before, "со стола смели то, что читали");
     for p in [src, dir] { fs::remove_dir_all(p).unwrap() }
 }
 

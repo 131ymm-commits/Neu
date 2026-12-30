@@ -20,7 +20,7 @@ def table(raw):
     return found
 def differ(raw, count):
     """Сверки, которые не сошлись: когда и что сказала среда. Пусто — все байты на месте."""
-    return [x for x in raw["сверки"] if x[1] != f"совпало файлов: {count}"]
+    return [x for x in raw.get("сверки", []) if x[1] != f"совпало файлов: {count}"]
 WARM = ("после ночи", "знакомая", "новое дело", "то же дело")          # место знакомой среды — наибольшее из всего, что было после первой ночи
 def machine(raw):
     """Один раннер — вход правил."""
@@ -79,7 +79,8 @@ def launches(raws, failed=False):
     return out, ms
 
 def sets(base):
-    raws = {f.parent.name.removeprefix("uia_place_"): json.loads(f.read_text()) for f in sorted(base.glob("uia_place_*/answer.json"))}; raws.pop("silesia", None); places = {s: {**{k: v[0] for k, v in r.get("место", {}).items()}, **({V.UIA: None} if "отказ среды" in r or differ(r, r["файлов"]) else {})} for s, r in raws.items()}; new = [s for s in NEW if s in raws]; full = [s for s in new if all(places[s].get(k) for k in (V.UIA, *(f"{V.UIA}, {x}" for x in ("без догадок", "только вид", "только соседи"))))]
+    """Место и чтение по наборам. Задание, которое не скачало свой набор, ничего не измерило: набор не снят."""
+    raws = {f.parent.name.removeprefix("uia_place_"): json.loads(f.read_text()) for f in sorted(base.glob("uia_place_*/answer.json"))}; raws.pop("silesia", None); raws = {s: r for s, r in raws.items() if "файлов" in r}; places = {s: {**{k: v[0] for k, v in r.get("место", {}).items()}, **({V.UIA: None} if "отказ среды" in r or differ(r, r["файлов"]) else {})} for s, r in raws.items()}; new = [s for s in NEW if s in raws]; full = [s for s in new if all(places[s].get(k) for k in (V.UIA, *(f"{V.UIA}, {x}" for x in ("без догадок", "только вид", "только соседи"))))]
     said, bad, missing = V.universal(places, NEW); keep, share = V.guesses(places, full); out = {"всеядность": [said, bad, missing], "догадки": keep, "догадки, доли": share, "как есть, байт": {s: r["как есть, байт"] for s, r in raws.items()}, "файлов": {s: r["файлов"] for s, r in raws.items()}, "место, байт": places, "собирался, с": {s: {k: v[1] for k, v in r["место"].items()} for s, r in raws.items()}}
     if places.get("programs", {}).get(V.UIA): out["догадки, доли"]["programs"] = V.guesses(places, ["programs"])[1]["programs"]
     out["подряд, МБ/с"] = {s: {k: [round(n / 1e6 / sec) for t, kind, n, sec, *_ in r["чтение подряд"] if kind == k] for k in dict.fromkeys(x[1] for x in r["чтение подряд"])} for s, r in raws.items() if r.get("чтение подряд")}
@@ -89,7 +90,7 @@ def sets(base):
 
 def life(raw, taste_price, rival=None):
     """Жизнь по расписанию: ожидание и место — замер, порядки — счёт по измеренным ценам."""
-    assert len(raw["сверки"]) == 3, "жизнь снята не целиком"; plan, end = raw["расписание"], raw["место по суткам"][-1][0]; kinds = {n: "каждый день" if len(d) > 60 else "раз в неделю" if len(d) > 8 else "раз в месяц" if len(d) > 1 else "однажды" if d else "ни разу" for n, d in plan.items()}
+    assert len(raw.get("сверки", [])) == 3, "жизнь снята не целиком"; plan, end = raw["расписание"], raw["место по суткам"][-1][0]; kinds = {n: "каждый день" if len(d) > 60 else "раз в неделю" if len(d) > 8 else "раз в месяц" if len(d) > 1 else "однажды" if d else "ни разу" for n, d in plan.items()}
     first = {n: d[0] for n, d in plan.items() if d}; pair = defaultdict(dict)
     for day, n, k, sec, mb in raw["жизнь"]: pair[day, n][k] = sec
     whole = {key: v for key, v in pair.items() if all(v.get(k) is not None for k in (V.PLAIN, V.UIA))}; late = defaultdict(list); mute = [key for key, v in pair.items() if v.get(V.UIA) is None and v.get(V.PLAIN) is not None]
@@ -109,16 +110,19 @@ def tree():
 def main(base, to, planned=tree):
     get = lambda name: json.loads((base / name / "answer.json").read_text()); raws = [get(f"uia_launch_{x}") for x in "abc"]; every = {f.parent.name: json.loads(f.read_text()) for d in ("launch", "life", "place") for f in sorted(base.glob(f"uia_{d}*/answer.json")) if f.parent.name != "uia_place_silesia"}
     assert {r["среда собрана из"] for r in every.values()} == {planned()}, ("собран не тот код", {k: r["среда собрана из"] for k, r in every.items()})
-    refused = {k: r["отказ среды"] for k, r in every.items() if "отказ среды" in r}
+    refused = {k: r["отказ среды"] for k, r in every.items() if "отказ среды" in r}; moans = {k: r["жалобы среды"] for k, r in every.items() if r.get("жалобы среды")}; print("среда жаловалась:", moans or "ни разу")
     if any(k.startswith("uia_launch") for k in refused):          # правило: отказала хоть раз — «нет»; остальное читает человек
-        out = {"решение": V.NONE, "отказ среды": refused}; to.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n"); return print(out)
+        out = {"решение": V.NONE, "отказ среды": refused, "жалобы среды": moans}; to.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n"); return print(out)
+    # пять заданий с восемнадцатью программами решают, годна ли среда. Не дошло хоть одно до последней сверки, а среда не отказала — ответа ещё нет
+    short = {k: every.get(k, {}).get("сверки", []) for k, checks in {**{f"uia_launch_{x}": 2 + 2 * ROUNDS for x in "abc"}, "uia_life": 3, "uia_place_programs": 8}.items() if k not in refused and len(every.get(k, {}).get("сверки", [])) != checks}
+    assert not short, ("снято не целиком, задание повторяется; его сверки:", short)
     # чужой байт в любом задании — «нет» всему опыту; отказ — тоже, если это восемнадцать программ
     n = len({x[3] for x in raws[0]["запуски"]}); wrong = {k: x for k, r in every.items() if "отказ среды" not in r and (x := differ(r, r.get("файлов", n)))}
     failed = [f"{k}: {x[1]}" for k, v in wrong.items() for x in v] + [f"{k}: {refused[k]}" for k in ("uia_place_programs", "uia_life") if k in refused]
-    out, ms = launches(raws, bool(failed)); out["среда подвела"] = failed; out["отказ среды"] = refused; out["раннеры"] = [r["машина"] for r in raws]; out["наборы"] = sets(base); out["как есть, байт"] = out["наборы"]["как есть, байт"].get("programs"); best = out["состояния"]["знакомая"]["лучший годный"]; out["жизнь"] = {"ответ": "нет", "ответ, из чего": {"отказ среды": refused["uia_life"]}} if "uia_life" in refused else life(get("uia_life"), 4, best and min(out["место, байт"][best])); out["среда собрана из"] = raws[0]["среда собрана из"]
+    out, ms = launches(raws, bool(failed)); out["среда подвела"] = failed; out["отказ среды"] = refused; out["жалобы среды"] = moans; out["раннеры"] = [r["машина"] for r in raws]; out["наборы"] = sets(base); out["как есть, байт"] = out["наборы"]["как есть, байт"].get("programs"); best = out["состояния"]["знакомая"]["лучший годный"]; out["жизнь"] = {"ответ": "нет", "ответ, из чего": {"отказ среды": refused["uia_life"]}} if "uia_life" in refused else life(get("uia_life"), 4, best and min(out["место, байт"][best])); out["среда собрана из"] = raws[0]["среда собрана из"]
     if "uia_life" in wrong: out["жизнь"]["ответ"], out["жизнь"]["ответ, из чего"]["чужие байты"] = "нет", wrong["uia_life"]
     # три исхода: да; нет — среда хоть раз отдала не то; не снято — задание не дошло до последней сверки
-    def intact(r, count, checks): return "нет" if differ(r, count) or "отказ среды" in r else "да" if len(r["сверки"]) == checks else "не снято"
-    sure = {**{f"запуск, раннер {x}": intact(r, n, 2 + 2 * ROUNDS) for x, r in zip("abc", raws)}, "жизнь": intact(every["uia_life"], n, 3), **{s: intact(every[f"uia_place_{s}"], k, 5 if s == "releases" else 8) for s, k in out["наборы"]["файлов"].items()}}; out["все байты на месте"] = sure; out["заданий"] = [len(sure), JOBS]
-    to.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n"); print(out["решение"]); [print(s, r["ответ"], r["запуск"], r["место"], r["лучший годный"], r["меньше его на"]) for s, r in out["состояния"].items()]; print(out["наборы"]["всеядность"], out["наборы"]["догадки"])
+    def intact(r, count, checks): return "нет" if differ(r, count) or "отказ среды" in r else "да" if len(r.get("сверки", [])) == checks else "не снято"
+    sure = {**{f"запуск, раннер {x}": intact(r, n, 2 + 2 * ROUNDS) for x, r in zip("abc", raws)}, "жизнь": intact(every["uia_life"], n, 3), **{s: intact(every[f"uia_place_{s}"], k, 5 if s == "releases" else 8) for s, k in out["наборы"]["файлов"].items()}}; out["все байты на месте"] = sure; out["заданий"] = [len(sure), JOBS]; out["не снято"] = sorted({k for k, v in sure.items() if v == "не снято"} | {s for s in NEW if s not in sure})
+    to.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n"); print(out["решение"]); print("не снято, повторить:", out["не снято"] or "всё снято"); [print(s, r["ответ"], r["запуск"], r["место"], r["лучший годный"], r["меньше его на"]) for s, r in out["состояния"].items()]; print(out["наборы"]["всеядность"], out["наборы"]["догадки"])
 if __name__ == "__main__": main(Path(sys.argv[1]), Path(sys.argv[2]))

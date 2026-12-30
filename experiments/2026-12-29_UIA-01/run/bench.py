@@ -70,11 +70,13 @@ def opened(image, kind, old=h.opened):
 h.opened = opened          # сверка содержимого (h.flaws) открывает образ через неё
 @contextmanager
 def reading(kind):
-    """Из папки среды не читается, не запускается, контейнер от неё не дождался ответа — это её отказ: та же программа перед этим запустилась копией из памяти."""
+    """Из папки среды не читается, не запускается, контейнер от неё не дождался ответа — это её отказ: перед этим та же программа запустилась копией из памяти, а в замере памяти все разом — с обычного диска. Замолчала посреди чтения — в срок служба снимается, чтение обрывается, и это тоже отказ."""
+    ours = kind in (UIA, DEEP); late = threading.Timer(PATIENCE, live.p.kill if ours else print, () if ours else ("долго:", kind)); late.daemon = True; late.start()
     try: yield
     except (OSError, AssertionError) as e:
-        if kind in (UIA, DEEP): raise Refused(f"из папки не вышло: {type(e).__name__}: {str(e)[:300]}; служба: {'жива' if live and live.p.poll() is None else 'мертва'}{'' if live is None else ', ' + live.log.read_text()[-300:]}") from e
+        if ours: raise Refused(f"из папки не вышло: {type(e).__name__}: {str(e)[:300]}; служба: {'жива' if live and live.p.poll() is None else 'мертва'}{'' if live is None else ', ' + live.log.read_text()[-300:]}") from e
         raise
+    finally: late.cancel()
 def dear(*a):
     """Одна работа среды и её цена: вывод, секунд, секунд процессора, пик памяти в КБ. Не кончила в срок — отказ; не хватило места на диске — поломка стенда, а не ответ среды."""
     began = time.time(); log = h.W / "uia.err"
@@ -291,12 +293,13 @@ def life(them, seed, days, later, answer, save):
 
 def crowds(them, kinds, rounds, seed, answer, save):
     """Память: все программы разом, запущены и ждут. Среде они к этому времени знакомы. Способы — как в ONION-13: сумма долей со служебным процессом и убыль свободной памяти."""
-    rng = random.Random(seed * 1000 + 1); rows = answer["память"] = []
+    rng = random.Random(seed * 1000 + 1); rows = answer["память"] = []; gather = lambda k: h.box.ask(do="gather", programs=[[h.where(k, "R", p), how] for p, how in them.values()], rest=10, wait=1500)
+    up(h.PLAIN); mute = gather(h.PLAIN)["не ответили"]; h.box.ask(do="scatter"); assert len(mute) <= 3, ("с обычного диска не отвечают", mute)          # вхолостую: не поднимутся все разом с обычного диска — сломан стенд, а не среда
     for turn in range(1, rounds + 1):
         every = [*kinds, h.TIDY, UIA]; rng.shuffle(every)
         for k in every:
             calm(); a = h.free(); up(k)
-            with reading(k): r = h.box.ask(do="gather", programs=[[h.where(k, "R", p), how] for p, how in them.values()], rest=10, wait=1500)
+            with reading(k): r = gather(k)
             p = live.p if live else h.daemon[0] if h.daemon else None; live and live.alive()
             own = next(int(l.split()[1]) for l in Path(f"/proc/{p.pid}/smaps_rollup").read_text().splitlines() if l.startswith("Pss:")) if p else 0
             b = h.free(); h.box.ask(do="scatter"); rows.append({"круг": turn, "вид": k, "доли, КБ": r["КБ"]["Pss"], "служебный процесс, КБ": own, "убыло свободной, КБ": a - b, "не ответили": r["не ответили"]}); save()
