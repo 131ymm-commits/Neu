@@ -78,7 +78,7 @@ def sets(base):
     for k in ("цена порядка: секунд процессора, пик памяти КБ", "место после чтений, байт", "испорчено, не считаю"): out[k] = {s: r.get(k) for s, r in raws.items()}
     return out
 
-def life(raw, taste_price):
+def life(raw, taste_price, rival=None):
     """Жизнь по расписанию: ожидание и место — замер, порядки — счёт по измеренным ценам."""
     plan, end = raw["расписание"], raw["место по суткам"][-1][0]; kinds = {n: "каждый день" if len(d) > 60 else "раз в неделю" if len(d) > 8 else "раз в месяц" if len(d) > 1 else "однажды" if d else "ни разу" for n, d in plan.items()}
     first = {n: d[0] for n, d in plan.items() if d}; pair = defaultdict(dict)
@@ -89,12 +89,13 @@ def life(raw, taste_price):
     for day, n, step, place, lift in raw["уроки"]:
         if len(place) > 1 and place[1]: prices[n] = (place[1], [lift[0] * 1000, lift[1] * 1000])          # последняя мера и есть нынешняя
     live = {n: d for n, d in plan.items() if d}; assert set(live) <= set(prices), sorted(set(live) - set(prices)); ways = V.policies(live, end, {n: prices[n][0] for n in live}, {n: prices[n][1] for n in live}, taste_price)
-    return {"запусков": len(pair), "из них с обоими ответами": len(whole), "ждали всего, с": {k: sum(v[k] for v in whole.values()) for k in (V.PLAIN, V.UIA)}, "дольше диска, середина, с": {k: median(v) for k, v in late.items()}, "запусков этого рода": {k: len(v) for k, v in late.items()}, "дольше диска больше чем на 0,1 с, запусков": sum(v[V.UIA] - v[V.PLAIN] > V.SLOW for v in whole.values()),
+    delays = {k: median(v) for k, v in late.items()}; end_of_life = max(d for days in plan.values() for d in days); said, why = V.lived([max(before, after) for day, before, after, sec in raw["место по суткам"] if day <= end_of_life], delays, rival)
+    return {"ответ": said, "ответ, из чего": why, "запусков": len(pair), "из них с обоими ответами": len(whole), "ждали всего, с": {k: sum(v[k] for v in whole.values()) for k in (V.PLAIN, V.UIA)}, "дольше диска, середина, с": delays, "запусков этого рода": {k: len(v) for k, v in late.items()}, "дольше диска больше чем на 0,1 с, запусков": sum(v[V.UIA] - v[V.PLAIN] > V.SLOW for v in whole.values()),
             "место по суткам": raw["место по суткам"], "порядок наводился, с": sum(r[3] for r in raw["место по суткам"]), "порядки, с": ways, "правило против всезнающего": ways["правило среды"] / ways["всезнающий"], "файлы те же": raw["файлы те же"], "кто как часто": kinds}
 
 def main(base, to):
     get = lambda name: json.loads((base / name / "answer.json").read_text()); raws = [get(f"uia_launch_{x}") for x in "abc"]; assert len({r["среда собрана из"] for r in raws}) == 1, "раннеры собрали разный код"
-    out, ms = launches(raws); out["раннеры"] = [r["машина"] for r in raws]; out["наборы"] = sets(base); out["как есть, байт"] = out["наборы"]["как есть, байт"].get("programs"); out["жизнь"] = life(get("uia_life"), 4); out["среда собрана из"] = raws[0]["среда собрана из"]; n = len(ms[0]["first"][FRESH, V.UIA])
+    out, ms = launches(raws); out["раннеры"] = [r["машина"] for r in raws]; out["наборы"] = sets(base); out["как есть, байт"] = out["наборы"]["как есть, байт"].get("programs"); best = out["состояния"]["знакомая"]["лучший годный"]; out["жизнь"] = life(get("uia_life"), 4, best and min(out["место, байт"][best])); out["среда собрана из"] = raws[0]["среда собрана из"]; n = len(ms[0]["first"][FRESH, V.UIA])
     checks = {**{f"запуск, раннер {x}": m["same"] for x, m in zip("abc", ms)}, "жизнь": out["жизнь"]["файлы те же"] == f"совпало файлов: {n}", **{s: json.loads((base / f"uia_place_{s}" / "answer.json").read_text()).get("после чтений файлы те же") == f"совпало файлов: {k}" for s, k in out["наборы"]["файлов"].items()}}; out["все байты на месте"] = checks
     to.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n"); print(out["решение"]); [print(s, r["ответ"], r["запуск"], r["место"], r["лучший годный"], r["меньше его на"]) for s, r in out["состояния"].items()]; print(out["наборы"]["всеядность"], out["наборы"]["догадки"])
 if __name__ == "__main__": main(Path(sys.argv[1]), Path(sys.argv[2]))

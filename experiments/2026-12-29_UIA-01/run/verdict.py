@@ -49,7 +49,11 @@ def guesses(places, new):
         found[s] = {"вид": ((none - form) + (near - both)) / 2 / none, "соседи": ((none - near) + (form - both)) / 2 / none}
     return {g: "оставляю" if any(f[g] >= WORTH for f in found.values()) else "убираю" for g in ("вид", "соседи")}, found
 
-# ---------- жизнь: счёт по измеренным ценам, а не замер ----------
+# ---------- жизнь ----------
+def lived(places, delays, rival):
+    """Жизнь по расписанию; один раннер, поэтому в решение не входит. places — байт за каждые сутки, наибольшее из «до ночи» и «после», delays — {род запусков: середина задержки против диска, с}, rival — место лучшего годного готового вида (None — такого нет)."""
+    slow = [k for k, d in delays.items() if d > SLOW]; big = rival is not None and max(places) >= rival; return "нет" if slow or big else "да", {"с задержкой": slow, "наибольшее место": max(places), "место готового": rival}
+# дальше — счёт по измеренным ценам, а не замер
 def spent(days, end, copy, lifts, price, keep):
     """Во что обошлась одна программа к суткам end, нс. Копия занимает copy байт и лежит после запуска keep(перерыв, последний ли он) суток, но не дольше перерыва; lifts — подъём без копии и с нею, нс; price — нс за байт в сутки. Последний перерыв тянется до конца счёта, запуска после него нет."""
     total = lifts[0] if days else 0

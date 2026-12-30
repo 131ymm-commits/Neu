@@ -1,6 +1,6 @@
 """УИА-01: правила чтения на крайних случаях, до данных. Каждый случай меняет одно против «всё хорошо» и знает ответ заранее. python3 -B test_verdict.py"""
 import random
-from verdict import EDGE, FAST, LATE, PLAIN, READY, RECORD, STATES, UIA, answer, guesses, opened, policies, ready, side, spent, universal, verdict
+from verdict import EDGE, FAST, LATE, PLAIN, READY, RECORD, STATES, UIA, answer, guesses, lived, opened, policies, ready, side, spent, universal, verdict
 P = [f"п{i}" for i in range(18)]; SOFT, HARD, BLOCK, SMALL, *MORE, FIRM = READY; WARM, COLD = STATES
 YES, COOL, LIVE, NO, OPEN = "среда даёт больше готового", "даёт, только когда остыла", "даёт, только пока ею пользуются", "не даёт, беру готовый вид", "не решено"
 
@@ -85,4 +85,6 @@ rng = random.Random(7)
 for _ in range(2000):
     names = "абв"; plan = {n: sorted(rng.sample(range(1, 91), rng.randrange(0, 12))) for n in names}; copies = {n: rng.randrange(1, 10**7) for n in names}; lifts = {n: sorted((rng.randrange(10**8), rng.randrange(10**8)), reverse=True) for n in names}
     r = policies(plan, 365, copies, lifts, rng.choice([1, 4, 40])); best = r.pop("всезнающий"); assert all(best <= x + 1e-12 for x in r.values()) and r["правило среды"] <= 2 * best + 1e-12, (r, best)
-print("правила: крайние случаи —", len(cases) + 20, "и 2 000 случайных расписаний — ответы те, что ждали")
+quick = {"каждый день": -0.004, "раз в неделю": 0.1, "в первый раз": 0.09}          # ровно 0,1 с — ещё не задержка
+for places, delays, rival, want in (([400, 409], quick, 410, "да"), ([400, 410], quick, 410, "нет"), ([411, 380], quick, 410, "нет"), ([400], {**quick, "раз в месяц": 0.1001}, 410, "нет"), ([4000], quick, None, "да"), ([1], {**quick, "однажды": 0.2}, None, "нет")): assert lived(places, delays, rival)[0] == want, (places, delays, rival)
+print("правила: крайние случаи —", len(cases) + 26, "и 2 000 случайных расписаний — ответы те, что ждали")
