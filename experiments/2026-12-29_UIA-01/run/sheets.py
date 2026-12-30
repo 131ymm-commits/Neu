@@ -1,7 +1,7 @@
 """УИА-01: таблицы отчёта из ответа analyse.py. Написано до основных данных. Слова и выводы — в report.py, здесь только числа."""
 import verdict as V
 UIA, DEEP, PLAIN, REC = V.UIA, "УИА, в глубине", V.PLAIN, V.RECORD
-def num(x, d=0): return "—" if x is None else f"{x:,.{d}f}".replace(",", " ").replace(".", ",")
+def num(x, d=0): return "—" if x is None else f"{round(x, d) + 0.0:,.{d}f}".replace(",", " ").replace(".", ",")          # + 0.0 — чтобы не печатать «-0,0»
 def mb(x, d=0): return num(None if x is None else x / 1e6, d)
 def span(values, k=1.0, d=0):
     """От меньшего до большего по раннерам; одинаковые после округления — одним числом."""

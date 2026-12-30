@@ -23,7 +23,7 @@ def steps(lo, hi, by):
 def svg(dots):
     xs, ys = steps(min(d[1] for d in dots) - 10, max(d[1] for d in dots) + 10, 50), steps(min(0, min(d[2] for d in dots)), max(110, max(d[2] for d in dots)), 50 if max(d[2] for d in dots) <= 400 else 100)
     X = lambda v: LEFT + (v - xs[0]) / (xs[-1] - xs[0]) * (W - LEFT - RIGHT); Y = lambda v: H - BOTTOM - (v - ys[0]) / (ys[-1] - ys[0]) * (H - TOP - BOTTOM); out = []
-    text = lambda x, y, s, size=13, ink=SOFT, anchor="start", weight=400: out.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{ink}" text-anchor="{anchor}" font-weight="{weight}">{escape(s)}</text>')
+    text = lambda x, y, s, size=13, ink=SOFT, anchor="start", weight=400, halo="": out.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{ink}" text-anchor="{anchor}" font-weight="{weight}"{halo}>{escape(s)}</text>')
     line = lambda x1, y1, x2, y2, ink, wide=1, dash="": out.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{ink}" stroke-width="{wide}"{dash}/>')
     text(LEFT, 26, "Место и задержка запуска: восемнадцать программ", 17, INK, weight=600); text(LEFT, 48, "Чем левее и ниже, тем лучше. Задержка — на худшем из трёх раннеров.", 13)
     for x, ink, name in ((LEFT + 5, BLUE, "готовый вид"), (LEFT + 125, ORANGE, "среда")): out.append(f'<circle cx="{x}" cy="70" r="5" fill="{ink}"/>'); text(x + 11, 74.5, name)
@@ -39,7 +39,7 @@ def svg(dots):
         at = next(filter(fits, spots), None)
         if at is None: raise SystemExit("подписи не помещаются: " + name)
         if abs(at[1] - 4.5 - y) > 22: line(x, y, at[0] + (0 if at[0] > x else w), at[1] - 4, AXIS)
-        taken.append((at[0], at[1] - 11, at[0] + w, at[1] + 4)); text(*at, name, 13, INK, weight=600 if own else 400)
+        taken.append((at[0], at[1] - 11, at[0] + w, at[1] + 4)); text(*at, name, 13, INK, weight=600 if own else 400, halo=f' paint-order="stroke" stroke="{PAPER}" stroke-width="4" stroke-linejoin="round"')
     for name, mb, ms, own in sorted(dots, key=lambda d: d[3]): out.append(f'<circle cx="{X(mb):.1f}" cy="{Y(ms):.1f}" r="6" fill="{ORANGE if own else BLUE}" stroke="{PAPER}" stroke-width="2"><title>{escape(name)}: {mb:.0f} МБ, {ms:+.0f} мс</title></circle>')
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{FONT}" role="img" aria-label="Место и задержка запуска по видам">\n<rect width="{W}" height="{H}" fill="{PAPER}"/>\n' + "\n".join(out) + "\n</svg>\n"
 if __name__ == "__main__": Path(sys.argv[2]).write_text(svg(points(json.loads(Path(sys.argv[1]).read_text()))))
