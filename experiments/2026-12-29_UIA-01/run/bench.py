@@ -17,7 +17,9 @@ BCJ = ["-Xbcj", "x86", "-Xdict-size", "100%"]          # то же у SquashFS: 
 SQUASH = {}          # образы SquashFS: ни в ONION-13, ни в первых разведках их не было
 TRIED = {"a": {h.DWARFS: [], FEW: [], "-S24 -B128": ["-S24", "-B128"], "-S26 -B64": ["-S26", "-B64"]}, "b": {"-S23 -B256": ["-S23", "-B256"], "-S22 -B512": ["-S22", "-B512"], "-S21 -B1024": ["-S21", "-B1024"], "-S20 -B2048": ["-S20", "-B2048"]},
     "c": {"-S20 -B2048, LZMA": ["-S20", "-B2048", *LZMA], "-S18 -B8192, LZMA": ["-S18", "-B8192", *LZMA], "тесный, lzma": h.EROFS["тесный, lzma"], "тесный, lzma, 256 КиБ": ["-zlzma,level=9", "-C262144", "-Efragments"]},          # последние два — EROFS
-    "d": {"SquashFS": ["-comp", "gzip"], "SquashFS, xz, 1 МиБ": ["-comp", "xz", "-b", "1M", *BCJ], "SquashFS, xz, 256 КиБ": ["-comp", "xz", "-b", "256K", *BCJ], "SquashFS, zstd, 1 МиБ": ["-comp", "zstd", "-b", "1M", "-Xcompression-level", "22"]}}          # разведка соперников, до плана
+    "d": {"SquashFS": ["-comp", "gzip"], "SquashFS, xz, 1 МиБ": ["-comp", "xz", "-b", "1M", *BCJ], "SquashFS, xz, 256 КиБ": ["-comp", "xz", "-b", "256K", *BCJ], "SquashFS, zstd, 1 МиБ": ["-comp", "zstd", "-b", "1M", "-Xcompression-level", "22"]},
+    "e": {"-S20 -B2048, LZMA": ["-S20", "-B2048", *LZMA], "тесный, lzma": h.EROFS["тесный, lzma"], "тесный, lzma, 256 КиБ": ["-zlzma,level=9", "-C262144", "-Efragments"]},          # то же, что «c», но без самого долгого вида: ответ нужен раньше
+    "f": {"-S20 -B2048, brotli": ["-S20", "-B2048", "-C", "brotli:quality=11:lgwin=20"], "-S21 -B1024, brotli": ["-S21", "-B1024", "-C", "brotli:quality=11:lgwin=21"]}}          # разведка соперников, до плана
 PLAINER = {"без догадок": (256, 180, "file", "blind"), "только вид": (256, 180, "file"), "только соседи": (256, 180, "base", "blind")}          # та же среда без того, что она решает сама: сколько места дают сами догадки
 DISK, SHELF = h.W / "uia.img", h.W / "shelf"; WORK, CLEAN, KEPT, COLD = SHELF / "work", SHELF / "clean", SHELF / "kept", SHELF / "cold"
 def known(kinds, name):

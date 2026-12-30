@@ -1,5 +1,5 @@
 #!/bin/bash
-# start.sh ЧТО ПАПКА_ВЫВОДА ЗЕРНО — готовит раннер и отдаёт дело bench.py. ЧТО: trial, launch, life, sets, rivals, rivals-a, -b, -c, -d или place-НАБОР.
+# start.sh ЧТО ПАПКА_ВЫВОДА ЗЕРНО — готовит раннер и отдаёт дело bench.py. ЧТО: trial, launch, life, sets, rivals, rivals-a … rivals-f или place-НАБОР.
 # Стенд запуска — тот же, что в ONION-13: контейнер с библиотеками без сети, чужой код только в нём, DwarFS под пользователем без прав. Секретов у задания нет.
 set -euo pipefail
 WHAT=$1; OUT=$(realpath "$2"); SEED=${3:-1}; W=/mnt/o13; V=0.15.10; F=dwarfs-$V-Linux-x86_64.tar.xz; OLD="$PWD/experiments/2026-12-29_ONION-13/run"
