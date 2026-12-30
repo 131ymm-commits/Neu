@@ -8,23 +8,24 @@ test codecs_come_back ... ok
 test early_is_final ... ok
 test forms_come_back ... ok
 test sees_the_shape ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.35s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.36s
 == lean-db21a0421c0244a7, разом 1
 test as_proved ... ok
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 == elf-9ae4b50eab2f1ef9, разом 1
 test as_readelf_says ... ok
 test spoiled_is_harmless ... ok
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.61s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.27s
+== life-4740a6633e71373c, разом 1
+test random_life ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.20s
 == mount-403a4196296873d1, разом 1
 test many_readers ... ok
 test nobody_waits_for_himself ... ok
 test reads_ahead ... ok
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.53s
-== life-4740a6633e71373c, разом 1
-test random_life ... ok
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.22s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.90s
 == store-33f19929efe76cf2, разом 1
+test asks_the_disk ... ok
 test base_stays ... ok
 test beginning_does_not_wait ... ok
 test crowded_desk ... ok
@@ -33,17 +34,19 @@ test deep_and_back ... ok
 test drop_by_drop ... ok
 test full_disk ... ok
 test home_stays ... ok
+test neighbour_gives_back ... ok
 test neighbours ... ok
 test no_store_here ... ok
 test nobodys_copy ... ok
 test one_bit_is_noticed ... ok
 test one_stall_decides_nothing ... ok
+test opens_when_full ... ok
 test readers_finish ... ok
 test snapshots_read ... ok
 test start_stays_home ... ok
 test warm_cold_warm ... ok
 test whatever_is_asked ... ok
-test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 101.30s
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 89.32s
 == uia-43997b7b86cab1c5, разом 2
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 == uia-c63928c7bbb19022, разом 2
@@ -61,16 +64,17 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 == elf-9ae4b50eab2f1ef9, разом 2
 test as_readelf_says ... ok
 test spoiled_is_harmless ... ok
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.35s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.14s
+== life-4740a6633e71373c, разом 2
+test random_life ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.30s
 == mount-403a4196296873d1, разом 2
 test nobody_waits_for_himself ... ok
 test reads_ahead ... ok
 test many_readers ... ok
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 21.68s
-== life-4740a6633e71373c, разом 2
-test random_life ... ok
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.90s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 21.33s
 == store-33f19929efe76cf2, разом 2
+test asks_the_disk ... ok
 test beginning_does_not_wait ... ok
 test base_stays ... ok
 test crowded_desk ... ok
@@ -78,18 +82,20 @@ test cut_anywhere ... ok
 test drop_by_drop ... ok
 test full_disk ... ok
 test home_stays ... ok
+test neighbour_gives_back ... ok
 test deep_and_back ... ok
 test no_store_here ... ok
 test nobodys_copy ... ok
 test one_bit_is_noticed ... ok
 test one_stall_decides_nothing ... ok
+test opens_when_full ... ok
 test readers_finish ... ok
 test snapshots_read ... ok
 test start_stays_home ... ok
 test warm_cold_warm ... ok
 test neighbours ... ok
 test whatever_is_asked ... ok
-test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 71.56s
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 69.41s
 == uia-43997b7b86cab1c5, разом 4
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 == uia-c63928c7bbb19022, разом 4
@@ -100,40 +106,42 @@ test forms_come_back ... ok
 test early_is_final ... ok
 test sees_the_shape ... ok
 test codecs_come_back ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.98s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.99s
 == lean-db21a0421c0244a7, разом 4
 test as_proved ... ok
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 == elf-9ae4b50eab2f1ef9, разом 4
 test as_readelf_says ... ok
 test spoiled_is_harmless ... ok
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.33s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.07s
+== life-4740a6633e71373c, разом 4
+test random_life ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.91s
 == mount-403a4196296873d1, разом 4
 test reads_ahead ... ok
 test nobody_waits_for_himself ... ok
 test many_readers ... ok
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.05s
-== life-4740a6633e71373c, разом 4
-test random_life ... ok
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.57s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 21.27s
 == store-33f19929efe76cf2, разом 4
+test asks_the_disk ... ok
 test beginning_does_not_wait ... ok
 test base_stays ... ok
 test crowded_desk ... ok
 test drop_by_drop ... ok
 test cut_anywhere ... ok
 test home_stays ... ok
+test neighbour_gives_back ... ok
 test no_store_here ... ok
 test nobodys_copy ... ok
 test one_bit_is_noticed ... ok
 test one_stall_decides_nothing ... ok
-test readers_finish ... ok
 test full_disk ... ok
+test opens_when_full ... ok
+test readers_finish ... ok
 test snapshots_read ... ok
 test start_stays_home ... ok
 test warm_cold_warm ... ok
-test deep_and_back has been running for over 60 seconds
-test whatever_is_asked ... ok
 test deep_and_back ... ok
+test whatever_is_asked ... ok
 test neighbours ... ok
-test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 72.65s
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 68.96s
