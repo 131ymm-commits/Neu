@@ -1,6 +1,7 @@
-"""УИА-01, на раннере (root): место на разных данных, чтение подряд, запуск программ, память и жизнь по расписанию. python3 -B bench.py trial|launch|life|sets|rivals-a|place-НАБОР ПАПКА_ВЫВОДА ЗЕРНО
+"""УИА-01, на раннере (root): место на разных данных, чтение подряд, запуск программ, память и жизнь по расписанию. python3 -B bench.py trial|launch|life|sets|rivals-a…d|place-НАБОР ПАПКА_ВЫВОДА ЗЕРНО
 Контейнер, диски, образы соперников и сами запуски — из ONION-13 (host.py, inner.py): там они проверены игрушкой с известными ответами."""
 import json, os, random, re, shutil, signal, subprocess, sys, time
+from contextlib import contextmanager
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; REPO = HERE.parents[2]; sys.path.insert(0, str(REPO / "experiments/2026-12-29_ONION-13/run"))
 import host as h
@@ -12,17 +13,35 @@ RIVALS = [h.PLAIN, h.PHONE, h.TIGHT, h.DWARFS, *MORE]; DAYS = [1, 3, 7, 14, 30, 
 ASKS, LIFE, LATER = 12, 90, [120, 150, 180, 240, 300, 365]          # просьб в деле; суток жизни по расписанию; сутки, когда среду уже не трогают, а только смотрят на неё
 FAIR, FEW = ["-o", f"workers={os.cpu_count()},clone_fd"], "DwarFS, два потока"          # распаковывать DwarFS дают столько же потоков, сколько берёт среда; сам он взял бы два, так и было в ONION-13
 LZMA = ["-C", "lzma:level=9:extreme:binary=x86"]          # самое сильное сжатие DwarFS; машинный код он, как и среда, пробует преобразовать и берёт, что меньше
+BCJ = ["-Xbcj", "x86", "-Xdict-size", "100%"]          # то же у SquashFS: каждый кусок пробуется и с преобразованием машинного кода, и без него
+SQUASH = {}          # образы SquashFS: ни в ONION-13, ни в первых разведках их не было
 TRIED = {"a": {h.DWARFS: [], FEW: [], "-S24 -B128": ["-S24", "-B128"], "-S26 -B64": ["-S26", "-B64"]}, "b": {"-S23 -B256": ["-S23", "-B256"], "-S22 -B512": ["-S22", "-B512"], "-S21 -B1024": ["-S21", "-B1024"], "-S20 -B2048": ["-S20", "-B2048"]},
-    "c": {"-S20 -B2048, LZMA": ["-S20", "-B2048", *LZMA], "-S18 -B8192, LZMA": ["-S18", "-B8192", *LZMA], "тесный, lzma": h.EROFS["тесный, lzma"], "тесный, lzma, 256 КиБ": ["-zlzma,level=9", "-C262144", "-Efragments"]}}          # разведка соперников, до плана; последние два — EROFS
+    "c": {"-S20 -B2048, LZMA": ["-S20", "-B2048", *LZMA], "-S18 -B8192, LZMA": ["-S18", "-B8192", *LZMA], "тесный, lzma": h.EROFS["тесный, lzma"], "тесный, lzma, 256 КиБ": ["-zlzma,level=9", "-C262144", "-Efragments"]},          # последние два — EROFS
+    "d": {"SquashFS": ["-comp", "gzip"], "SquashFS, xz, 1 МиБ": ["-comp", "xz", "-b", "1M", *BCJ], "SquashFS, xz, 256 КиБ": ["-comp", "xz", "-b", "256K", *BCJ], "SquashFS, zstd, 1 МиБ": ["-comp", "zstd", "-b", "1M", "-Xcompression-level", "22"]}}          # разведка соперников, до плана
 PLAINER = {"без догадок": (256, 180, "file", "blind"), "только вид": (256, 180, "file"), "только соседи": (256, 180, "base", "blind")}          # та же среда без того, что она решает сама: сколько места дают сами догадки
 DISK, SHELF = h.W / "uia.img", h.W / "shelf"; WORK, CLEAN, KEPT, COLD = SHELF / "work", SHELF / "clean", SHELF / "kept", SHELF / "cold"
 def known(kinds, name):
-    """Новые готовые виды: имя → настройки сборщика. «-z…» — образ EROFS, остальное — DwarFS."""
+    """Новые готовые виды: имя → настройки сборщика. «-z…» — образ EROFS, «-comp» — SquashFS, остальное — DwarFS."""
     for n, (k, how) in enumerate(kinds.items(), 1):
-        if k != h.DWARFS: (h.EROFS if how and how[0].startswith("-z") else h.LEVEL)[k] = how; h.FOLDER[k] = f"{name}{n}"
+        if k != h.DWARFS: (h.EROFS if how and how[0].startswith("-z") else SQUASH if how and how[0] == "-comp" else h.LEVEL)[k] = how; h.FOLDER[k] = f"{name}{n}"
 known(MORE, "more"); h.LEVEL[SPLIT] = ["--categorize"]; h.FOLDER.update({UIA: "uia", DEEP: "deep"})
 
 def uia(*a): return sh(EXE, *a)
+def build(src, out, kind):
+    """Собрать образ любого готового вида. Ответ — байты, секунды, секунды процессора."""
+    if kind not in SQUASH: return h.build(src, out, kind)
+    out.unlink(missing_ok=True); began = time.time(); p = subprocess.Popen(["mksquashfs", str(src), str(out), *SQUASH[kind], "-noappend", "-all-root", "-no-xattrs", "-mkfs-time", "0", "-no-progress", "-quiet"], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True); err = p.stderr.read(); _, code, use = os.wait4(p.pid, 0); p.returncode = code; assert code == 0, (kind, err[-600:])
+    return [out.stat().st_size, round(time.time() - began, 1), round(use.ru_utime + use.ru_stime, 1)]
+def raise_squash(dev, at): sh("mount", "-t", "squashfs", "-o", "ro,threads=percpu", dev, at)          # сам он распаковывал бы в один поток; так — по одному на ядро, как у среды
+@contextmanager
+def opened(image, kind, old=h.opened):
+    if kind not in SQUASH:
+        with old(image, kind) as at: yield at
+        return
+    at = h.owned(image.with_name(image.name + ".at")); d = h.attach(image); raise_squash(d, at)
+    try: yield at
+    finally: h.let_go(at); sh("losetup", "-d", d); at.rmdir()
+h.opened = opened          # сверка содержимого (h.flaws) открывает образ через неё
 def dear(*a):
     """То же, но с ценой: вывод, секунд, секунд процессора, пик памяти в КБ."""
     began = time.time(); p = subprocess.Popen([str(EXE), *map(str, a)], stdout=subprocess.PIPE, text=True); said = p.stdout.read(); _, code, r = os.wait4(p.pid, 0); p.returncode = code; assert code == 0, a
@@ -98,7 +117,10 @@ def lay_out(src, kinds, answer):
     for k in (h.PLAIN, h.TIDY, *theirs): h.LOOP[k, "R"] = d
     for k in theirs: shutil.chown(h.VIEW / h.FOLDER[k] / "R", "dwarf", "dwarf")
     for k in kinds:
-        if k in h.EROFS: h.LOOP[k, "R"] = h.attach(image(k)); sh("mount", "-t", "erofs", "-o", "ro", h.LOOP[k, "R"], h.VIEW / h.FOLDER[k] / "R")
+        if k not in h.EROFS and k not in SQUASH: continue
+        own, at = h.attach(image(k)), h.VIEW / h.FOLDER[k] / "R"; h.LOOP[k, "R"] = own
+        if k in SQUASH: raise_squash(own, at)
+        else: sh("mount", "-t", "erofs", "-o", "ro", own, at)
     sh("fallocate", "-l", 4 * sum(taken(image(k)) for k in ours) + (2 << 30), DISK); sh("mkfs.ext4", "-q", "-m", "0", DISK); d = h.attach(DISK, True); sh("mount", "-o", "noatime", d, SHELF)
     for k in ours: h.LOOP[k, "R"] = d; sh("cp", "-a", "--sparse=always", image(k), CLEAN if k == UIA else SHELF / "deep")
     if ours: renew()
@@ -109,7 +131,7 @@ def show(kinds, answer, ours=(UIA,)):
     src = h.SRC / "R"; h.owned(h.IMG); answer["образы"] = {}
     for k in kinds:
         if k == FEW: shutil.copy2(image(h.DWARFS), image(k))
-        elif k in h.LEVEL or k in h.EROFS: answer["образы"][k] = h.build(src, image(k), k); note("образ", k, answer["образы"][k])
+        elif k in h.LEVEL or k in h.EROFS or k in SQUASH: answer["образы"][k] = build(src, image(k), k); note("образ", k, answer["образы"][k])
     for k in ours: _, took, work, most = dear("pack", image(k), src); answer["образы"][k] = [taken(image(k)), took, work, most]; note("образ", k, answer["образы"][k])
     lay_out(src, [*kinds, *ours], answer); want = h.prints(src)
     for k in (*kinds, *ours): up(k); assert h.prints(h.VIEW / h.FOLDER[k] / "R") == want, k
@@ -272,8 +294,8 @@ def place(d, answer, save):
     own = d.name == "releases"          # выпуски велики, а готовые виды на них измерены в ONION-13: здесь только сверка с двумя из них
     for k, how in () if own else PLAINER.items():
         f = h.IMG / "plainer"; began = time.time(); r = json.loads(uia("pack", f, d, *how)); took = round(time.time() - began, 1); uia("check", f, d); shutil.rmtree(f); answer["место"][f"{UIA}, {k}"] = [r["place"], took]; save(); note(k, r["place"], took)
-    for k in (h.DWARFS, "DwarFS, ищет повторы везде") if own else (*h.LEVEL, h.PHONE, *(k for k in MORE if k in h.EROFS)):
-        f = image(k) if k in keep else h.IMG / "x"; began = time.time(); size = h.build(d, f, k)[0]; took = round(time.time() - began, 1); bad = h.flaws(f, k, d); answer["место"][k] = [None if bad else size, took]; save(); note(k, answer["место"][k])
+    for k in (h.DWARFS, "DwarFS, ищет повторы везде") if own else (*h.LEVEL, h.PHONE, *(k for k in MORE if k not in h.LEVEL)):
+        f = image(k) if k in keep else h.IMG / "x"; began = time.time(); size = build(d, f, k)[0]; took = round(time.time() - began, 1); bad = h.flaws(f, k, d); answer["место"][k] = [None if bad else size, took]; save(); note(k, answer["место"][k])
         if bad: answer.setdefault("испорчено, не считаю", {})[k] = bad
         if k not in keep: f.unlink()
     both = {} if own else {k: (time.time(), subprocess.Popen(["bash", "-c", f"set -o pipefail; tar cf - --sort=name -C {d} . | {c} | wc -c"], stdout=subprocess.PIPE, text=True)) for k, c in (("xz -9e одним куском", "xz -9e -T1"), ("zstd -22, окно 2 ГБ, одним куском", "zstd -q --ultra -22 --long=31 -T1"))}          # оба в один поток и потому рядом
