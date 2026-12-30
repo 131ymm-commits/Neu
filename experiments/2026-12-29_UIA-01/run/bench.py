@@ -5,10 +5,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; REPO = HERE.parents[2]; sys.path.insert(0, str(REPO / "experiments/2026-12-29_ONION-13/run"))
 import host as h
 from host import sh, note
-from verdict import SMALL
+from verdict import MORE
 UIA, DEEP, SPLIT, EXE = "УИА", "УИА, в глубине", "DwarFS, сам делит по видам", Path("/mnt/uia-target/release/uia")
 PHASES, WORKS = ["новая", "знакомая", "остывшая"], ["новое дело, из глубины", "новое дело", "то же дело"]
-RIVALS = [h.PLAIN, h.PHONE, h.TIGHT, h.DWARFS, *SMALL]; DAYS = [1, 3, 7, 14, 30, 60, 120, 365, 4000]
+RIVALS = [h.PLAIN, h.PHONE, h.TIGHT, h.DWARFS, *MORE]; DAYS = [1, 3, 7, 14, 30, 60, 120, 365, 4000]
 ASKS, LIFE, LATER = 12, 90, [120, 150, 180, 240, 300, 365]          # просьб в деле; суток жизни по расписанию; сутки, когда среду уже не трогают, а только смотрят на неё
 FAIR, FEW = ["-o", f"workers={os.cpu_count()},clone_fd"], "DwarFS, два потока"          # распаковывать DwarFS дают столько же потоков, сколько берёт среда; сам он взял бы два, так и было в ONION-13
 LZMA = ["-C", "lzma:level=9:extreme:binary=x86"]          # самое сильное сжатие DwarFS; машинный код он, как и среда, пробует преобразовать и берёт, что меньше
@@ -16,7 +16,11 @@ TRIED = {"a": {h.DWARFS: [], FEW: [], "-S24 -B128": ["-S24", "-B128"], "-S26 -B6
     "c": {"-S20 -B2048, LZMA": ["-S20", "-B2048", *LZMA], "-S18 -B8192, LZMA": ["-S18", "-B8192", *LZMA], "тесный, lzma": h.EROFS["тесный, lzma"], "тесный, lzma, 256 КиБ": ["-zlzma,level=9", "-C262144", "-Efragments"]}}          # разведка соперников, до плана; последние два — EROFS
 PLAINER = {"без догадок": (256, 180, "file", "blind"), "только вид": (256, 180, "file"), "только соседи": (256, 180, "base", "blind")}          # та же среда без того, что она решает сама: сколько места дают сами догадки
 DISK, SHELF = h.W / "uia.img", h.W / "shelf"; WORK, CLEAN, KEPT, COLD = SHELF / "work", SHELF / "clean", SHELF / "kept", SHELF / "cold"
-h.LEVEL.update({**SMALL, SPLIT: ["--categorize"]}); h.FOLDER.update({UIA: "uia", DEEP: "deep", **{k: f"dwarfs{n}" for n, k in enumerate(SMALL, 1)}})
+def known(kinds, name):
+    """Новые готовые виды: имя → настройки сборщика. «-z…» — образ EROFS, остальное — DwarFS."""
+    for n, (k, how) in enumerate(kinds.items(), 1):
+        if k != h.DWARFS: (h.EROFS if how and how[0].startswith("-z") else h.LEVEL)[k] = how; h.FOLDER[k] = f"{name}{n}"
+known(MORE, "more"); h.LEVEL[SPLIT] = ["--categorize"]; h.FOLDER.update({UIA: "uia", DEEP: "deep"})
 
 def uia(*a): return sh(EXE, *a)
 def dear(*a):
@@ -260,7 +264,7 @@ def dataset(name, answer):
     assert answer.get("взято") == SUMS.get(name, answer.get("взято")), ("набор уже не тот", name, answer["взято"]); t.unlink(missing_ok=True); h.tidy(); return d
 def place(d, answer, save):
     """Место каждого вида; содержимое каждого сверено с исходным до байта, иначе размер не считается. Потом чтение подряд из тех, что смонтированы."""
-    h.owned(h.IMG); answer["как есть, байт"], answer["файлов"], answer["место"] = h.weight(d), len(h.files(d)), {}; note(d.name, answer["как есть, байт"], "файлов", answer["файлов"]); keep = [h.PHONE, h.DWARFS, *SMALL]
+    h.owned(h.IMG); answer["как есть, байт"], answer["файлов"], answer["место"] = h.weight(d), len(h.files(d)), {}; note(d.name, answer["как есть, байт"], "файлов", answer["файлов"]); keep = [h.PHONE, h.DWARFS, *MORE]
     def put(k, size, began): answer["место"][k] = [size, round(time.time() - began, 1)]; save(); note(k, answer["место"][k])
     for k in (UIA, DEEP):
         if k == DEEP: copy(image(UIA), image(k))
@@ -268,7 +272,7 @@ def place(d, answer, save):
     own = d.name == "releases"          # выпуски велики, а готовые виды на них измерены в ONION-13: здесь только сверка с двумя из них
     for k, how in () if own else PLAINER.items():
         f = h.IMG / "plainer"; began = time.time(); r = json.loads(uia("pack", f, d, *how)); took = round(time.time() - began, 1); uia("check", f, d); shutil.rmtree(f); answer["место"][f"{UIA}, {k}"] = [r["place"], took]; save(); note(k, r["place"], took)
-    for k in (h.DWARFS, "DwarFS, ищет повторы везде") if own else (*h.LEVEL, h.PHONE):
+    for k in (h.DWARFS, "DwarFS, ищет повторы везде") if own else (*h.LEVEL, h.PHONE, *(k for k in MORE if k in h.EROFS)):
         f = image(k) if k in keep else h.IMG / "x"; began = time.time(); size = h.build(d, f, k)[0]; took = round(time.time() - began, 1); bad = h.flaws(f, k, d); answer["место"][k] = [None if bad else size, took]; save(); note(k, answer["место"][k])
         if bad: answer.setdefault("испорчено, не считаю", {})[k] = bad
         if k not in keep: f.unlink()
@@ -290,7 +294,7 @@ if __name__ == "__main__":
         for k in ("-S20 -B64", "-S20 -B2048", "-S20 -B2048 -W11", "-S20 -B2048 -W10", "-S21 -B1024", "-S22 -B512", "-S20 -B2048 -C lzma:level=9", "-S23 -B256"):
             h.LEVEL[k] = k.split(); f = h.IMG / "x"; answer["место"][k] = h.build(d, f, k); bad = h.flaws(f, k, d); f.unlink(); assert not bad, (k, bad); note(k, answer["место"][k]); save()
     elif what.startswith("rivals-"):
-        more = TRIED[what[7:]]; [(h.EROFS if v and v[0].startswith("-z") else h.LEVEL).update({k: v}) for k, v in more.items()]; h.FOLDER.update({k: f"tried{n}" for n, k in enumerate(more) if k != h.DWARFS}); kinds = [h.PLAIN, *more]
+        more = TRIED[what[7:]]; known(more, "tried"); kinds = [h.PLAIN, *more]
         them = programs(h.CLONES); show(kinds, answer, ()); save(); h.start("R", {"R": them}); h.box.p.stdin.close(); h.box = Room(); rivals(them, kinds, 3, seed, answer, save)
     elif what == "life": them = programs(h.CLONES); show([h.PLAIN], answer); save(); h.start("R", {"R": them}); h.box.p.stdin.close(); h.box = Room(); life(them, seed, LIFE, LATER, answer, save)
     else:
