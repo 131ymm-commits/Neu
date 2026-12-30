@@ -536,8 +536,9 @@ pub fn tick(shared: &Shared, now: u64, taste: Taste) -> io::Result<usize> { roun
 /// Обойти всё и ответить, сколько переложено.
 fn round(shared: &Shared, now: u64, taste: Taste, idle: bool) -> io::Result<usize> {
     let done = chores(shared, now, taste, idle);
+    if idle { shared.desk().clear() }
     // после неудачи тоже: уложенное, но не принятое, ничьё
-    if !matches!(done, Ok(0)) { shared.desk().clear(); shared.sweep()? }
+    if !matches!(done, Ok(0)) { shared.sweep()? }
     done
 }
 

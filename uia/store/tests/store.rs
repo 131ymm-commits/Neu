@@ -579,6 +579,26 @@ fn shuffled_move() {
     for p in [src, dir] { fs::remove_dir_all(p).unwrap() }
 }
 
+/// Среда учится, пока читают другое: урок меряет подъём, но то, что читатель уже поднял, со стола не сметает.
+#[test]
+fn lesson_aside() {
+    let mut d = Dice(47);
+    let (src, dir) = (fresh("aside-src"), fresh("aside"));
+    tree(&src, &mut d);
+    let (s, taste) = (still(&dir), Taste { pack: 32, ..Default::default() });
+    s.add(&src).unwrap();
+    settle(&s, 0, taste).unwrap();
+    let file = |name: &str| { let s = s.read(); let n = s.nodes.iter().position(|n| n.name == name).unwrap() as u32; let Kind::File { pages, .. } = &s.nodes[n as usize].kind else { panic!() }; (n, pages.clone()) };
+    let ((_, text), (records, body), desk) = (file("text"), file("records"), s.desk());
+    let read = |pages: &[u32]| { let places = s.read().find(pages).unwrap(); assert!(read_all(&desk, &places).is_some()); desk.lifted.load(Ordering::Relaxed) };
+    read(&text);
+    for now in [1, 2] { learn(&s, records, (0..body.len() as u32).map(|b| (records, b)).collect(), false, now, taste).unwrap() }
+    assert!(s.read().groups[0].lift.iter().any(|&t| t > 0) && !s.read().groups[0].place.is_empty(), "урок ничего не мерил");
+    let before = desk.lifted.load(Ordering::Relaxed);
+    assert_eq!(read(&text), before, "урок смёл со стола то, что читали");
+    for p in [src, dir] { fs::remove_dir_all(p).unwrap() }
+}
+
 /// Стол тесен, его то и дело убирают, просят все сразу: каждый дожидается своей страницы, и страница та самая.
 #[test]
 fn crowded_desk() {

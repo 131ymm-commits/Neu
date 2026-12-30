@@ -305,6 +305,7 @@ fn think(live: Arc<Live>, from: Receiver<Option<Launch>>, taste: Taste) {
         let mut l = live.launches.lock().unwrap();
         while let Some(k) = l.iter().position(|l| l.since.elapsed() >= WINDOW) { lessons.push(l.remove(k)) }
         drop(l);
+        let mut worked = !lessons.is_empty();
         for l in lessons {
             // мелкий файл из уже поднятой упаковки никого не задержал: учиться не на чем, а учёба стоила бы дороже
             if !l.program && l.waited < WORTH { continue }
@@ -320,10 +321,12 @@ fn think(live: Arc<Live>, from: Receiver<Option<Launch>>, taste: Taste) {
             if let Some(said) = said { println!("{said}") }
         }
         if looked.elapsed().as_secs() >= 60 {
-            looked = Instant::now();
+            (looked, worked) = (Instant::now(), true);
             let calm = live.last_read.lock().unwrap().elapsed() >= CALM;
             if let Err(e) = if calm { tick(&live.shared, now(), taste) } else { cool(&live.shared, now(), taste) } { eprintln!("ум: {e}") }
         }
+        // учась, среда и сама кладёт распакованное на стол
+        if worked { live.messy.store(true, Ordering::SeqCst) }
         let quiet = live.last_read.lock().unwrap().elapsed() >= Duration::from_secs(1) && live.busy.load(Ordering::SeqCst) == 0;
         messy = !quiet && live.messy.load(Ordering::SeqCst);
         if quiet && live.messy.swap(false, Ordering::SeqCst) { live.desk.clear() }

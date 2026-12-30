@@ -27,6 +27,7 @@ HARMS = {  # что портится: (файл, было, стало, набо�
     "отдаёт недоделанное": (FORMS, "if i + 5 <= end { return i.min(x.len()) }", "if i + 5 <= end { return x.len() }", "forms"),
     "ждёт всю упаковку": (STORE, "while given < done && (given + PART <= done || done == len) {", "while given < done && done == len {", "store"),
     "поднимает чужой слепок": (STORE, "std::thread::spawn(move || me.work(&p, &l));", "std::thread::spawn(move || { let _ = &l; me.lift(&p) });", "store"),
+    "урок сметает со стола то, что читают": (STORE, "let desk = self.desk().spare();\n", "let desk = self.desk();\n        desk.clear();\n", "store"),
     # глубина и сбор нужного вместе
     "чтение не сбрасывает срок глубины": (MIND, "    if !program { let pages = shared.read().pages_of(&touched); stir(shared, &pages, now / DAY)? }\n", "", "store"),
     "уводит в глубину нужное запуску": (MIND, "ripe(i) && !needed.contains(i)", "ripe(i)", "store"),

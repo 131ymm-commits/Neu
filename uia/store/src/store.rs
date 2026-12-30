@@ -157,6 +157,11 @@ const ROOM: usize = 256 << 20;
 pub struct Desk { ready: Mutex<(HashMap<u32, (Arc<Lifted>, usize, u64)>, u64)>, pub room: AtomicUsize, pub lifted: AtomicUsize }
 
 impl Desk {
+    fn new(room: usize) -> Desk { Desk { ready: Default::default(), room: AtomicUsize::new(room), lifted: AtomicUsize::new(0) } }
+
+    /// Такой же пустой. На нём меряют подъём: с общего стола в это время могут читать, сметать с него нельзя.
+    fn spare(&self) -> Desk { Desk::new(self.room.load(Ordering::Relaxed)) }
+
     fn slot(&self, p: &Pack) -> Arc<Lifted> {
         let mut g = self.ready.lock().unwrap();
         g.1 += 1;
@@ -612,7 +617,7 @@ impl Shared {
         if unsafe { libc::flock(log.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 { return Err(fault("хранилище уже открыто")) }
         let mut text = Vec::new();
         log.read_to_end(&mut text)?;
-        let desk = Arc::new(Desk { ready: Default::default(), room: AtomicUsize::new(ROOM), lifted: AtomicUsize::new(0) });
+        let desk = Arc::new(Desk::new(ROOM));
         let root = Node { parent: 0, name: "".into(), mode: 0o40755, mtime: 0, kind: Kind::Dir };
         let env = Env { cells: Packs { info: vec![], desk, paths: vec![PathBuf::new()] }, table: vec![] };
         let mut s = Store { env, nodes: vec![root], src: vec![], home: vec![], copies: HashMap::new(), groups: vec![], quiet: HashMap::new(), going: vec![], end: 0, file: file.clone() };
@@ -839,8 +844,7 @@ impl Shared {
 
     /// Сколько наносекунд процессора стоит поднять упаковку; диск не в счёт.
     pub fn toil(&self, pack: u32) -> u64 {
-        let (p, desk) = (self.read().env.cells.info[pack as usize].clone(), self.desk());
-        desk.clear();
+        let (p, desk) = (self.read().env.cells.info[pack as usize].clone(), self.desk().spare());
         let busy = work();
         if let Some(p) = p { p.unfold(&desk, |_| {}); }
         work() - busy
@@ -851,8 +855,7 @@ impl Shared {
     /// по одному разу о нём не судят.
     pub fn time(&self, packs: &[u32]) -> u64 {
         let these: Vec<Arc<Pack>> = { let s = self.read(); packs.iter().filter_map(|&p| s.env.cells.info[p as usize].clone()).collect() };
-        let desk = self.desk();
-        desk.clear();
+        let desk = self.desk().spare();
         let each = together(these.len(), |k| {
             let read = (0..3).map(|_| self.rig.read().unwrap_or_else(|| these[k].reach())).min().unwrap_or(0);
             let busy = work();
