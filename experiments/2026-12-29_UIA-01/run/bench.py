@@ -10,7 +10,7 @@ PHASES, WORKS = ["новая", "знакомая", "остывшая"], ["нов
 RIVALS = [h.PLAIN, h.PHONE, h.TIGHT, h.DWARFS, SMALL, FIRM]; DAYS = [1, 3, 7, 14, 30, 60, 120, 365, 4000]
 ASKS, LIFE, LATER = 12, 90, [120, 150, 180, 240, 300, 365]          # просьб в деле; суток жизни по расписанию; сутки, когда среду уже не трогают, а только смотрят на неё
 PLAINER = {"без догадок": (256, 180, "file", "blind"), "только вид": (256, 180, "file"), "только соседи": (256, 180, "base", "blind")}          # та же среда без того, что она решает сама: сколько места дают сами догадки
-DISK, SHELF = h.W / "uia.img", h.W / "shelf"; WORK, CLEAN, KEPT = SHELF / "work", SHELF / "clean", SHELF / "kept"
+DISK, SHELF = h.W / "uia.img", h.W / "shelf"; WORK, CLEAN, KEPT, COLD = SHELF / "work", SHELF / "clean", SHELF / "kept", SHELF / "cold"
 h.LEVEL.update({SMALL: ["-S20", "-B64"], FIRM: ["-S20", "-B64", "-C", "lzma:level=9"], SPLIT: ["--categorize"]}); h.FOLDER.update({UIA: "uia", DEEP: "deep", SMALL: "dwarfs1", FIRM: "dwarfs2"})
 TRIES = {"DwarFS, кусок 256 КиБ": ["-S18", "-B256"]}          # только в пробе: выбрать сопернику лучшую настройку
 
@@ -132,7 +132,10 @@ def launches(them, kinds, rounds, seed, answer, save):
         for phase in PHASES:
             if phase == "остывшая":
                 copy(WORK, KEPT)
-                for days in DAYS: uia("tick", WORK, days); places[f"прошло суток: {days}"] = taken()
+                if turn == 1:          # остывает среда один раз на раннере: это долго; остальные круги начинают с её копии
+                    for days in DAYS: uia("tick", WORK, days); places[f"прошло суток: {days}"] = taken()
+                    copy(WORK, COLD)
+                else: copy(COLD, WORK)
             order = [(k, n, arm) for k, arm in arms[phase] for n in them]; rng.shuffle(order)
             for k, n, arm in order:
                 row, extra, pages = launch_one(k, *them[n], feed=feeds[k, n] if arm else None, keep=phase == "новая" and k not in (UIA, h.PHONE)); rows.append([turn, phase, k + arm, n, *row])
@@ -219,6 +222,7 @@ def pokes(src, kinds, turns, count, seed, answer, save):
     calm()
 
 # ---------- место ----------
+SUMS = {k: v["взято"] for k, v in json.loads((REPO / "gha_out/uia_sets/answer.json").read_text()).items() if isinstance(v, dict) and "взято" in v}          # что и каким скачано в разведке, до плана
 def fetch(url, to):
     sh("curl", "-fsSL", "--retry", "3", "-m", "1800", "-o", to, url); return {"адрес": url, "байт": to.stat().st_size, "sha256": h.digest(to)}
 def dataset(name, answer):
@@ -232,10 +236,10 @@ def dataset(name, answer):
     elif name == "weights": answer["взято"] = fetch("https://huggingface.co/Qwen/Qwen3-0.6B/resolve/main/model.safetensors", d / "model.safetensors")
     elif name == "weights8": answer["взято"] = fetch("https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q8_0.gguf", d / "model.gguf")
     elif name == "system":
-        sh("docker", "pull", "-q", "python:3.13"); answer["взято"] = sh("docker", "inspect", "--format", "{{index .RepoDigests 0}}", "python:3.13"); c = sh("docker", "create", "python:3.13"); sh("bash", "-c", f"set -o pipefail; docker export {c} | tar x -C {d} --no-same-owner --exclude='dev/*'")
+        whole = SUMS.get(name, "python:3.13"); sh("docker", "pull", "-q", whole); answer["взято"] = sh("docker", "inspect", "--format", "{{index .RepoDigests 0}}", whole); c = sh("docker", "create", whole); sh("bash", "-c", f"set -o pipefail; docker export {c} | tar x -C {d} --no-same-owner --exclude='dev/*'")
         for p in sorted(d.rglob("*"), reverse=True): p.is_symlink() or p.is_dir() or p.is_file() or p.unlink()
     else: raise SystemExit("нет такого набора: " + name)
-    t.unlink(missing_ok=True); h.tidy(); return d
+    assert answer.get("взято") == SUMS.get(name, answer.get("взято")), ("набор уже не тот", name, answer["взято"]); t.unlink(missing_ok=True); h.tidy(); return d
 def place(d, answer, save):
     """Место каждого вида; содержимое каждого сверено с исходным до байта, иначе размер не считается. Потом чтение подряд из тех, что смонтированы."""
     h.owned(h.IMG); answer["как есть, байт"], answer["файлов"], answer["место"] = h.weight(d), len(h.files(d)), {}; note(d.name, answer["как есть, байт"], "файлов", answer["файлов"]); keep = [h.PHONE, h.DWARFS, SMALL, FIRM]
@@ -263,6 +267,10 @@ if __name__ == "__main__":
         for x in ("text", "sources", "weights", "weights8", "system", "releases"):
             began = time.time(); took = {}; d = dataset(x, took); answer[x] = {"байт": h.weight(d), "файлов": len(h.files(d)), **took, "секунд": round(time.time() - began, 1)}; note(x, answer[x]); shutil.rmtree(d); save()
     elif what.startswith("place-"): place(dataset(what[6:], answer), answer, save)
+    elif what == "rivals":          # до плана: какой DwarFS с мелким куском занимает меньше всего; повторы он ищет по всему набору, как и среда
+        d = dataset("programs", answer); h.owned(h.IMG); answer["место"] = {}
+        for k in ("-S20 -B64", "-S20 -B2048", "-S20 -B2048 -W11", "-S20 -B2048 -W10", "-S21 -B1024", "-S22 -B512", "-S20 -B2048 -C lzma:level=9", "-S23 -B256"):
+            h.LEVEL[k] = k.split(); f = h.IMG / "x"; answer["место"][k] = h.build(d, f, k); bad = h.flaws(f, k, d); f.unlink(); assert not bad, (k, bad); note(k, answer["место"][k]); save()
     elif what == "life": them = programs(h.CLONES); show([h.PLAIN], answer); save(); h.start("R", {"R": them}); h.box.p.stdin.close(); h.box = Room(); life(them, seed, LIFE, LATER, answer, save)
     else:
         trial = what == "trial"; kinds = [*RIVALS, *(TRIES if trial else ())]
