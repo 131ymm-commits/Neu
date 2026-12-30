@@ -8,7 +8,7 @@ test codecs_come_back ... ok
 test early_is_final ... ok
 test forms_come_back ... ok
 test sees_the_shape ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.86s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.36s
 == lean-db21a0421c0244a7, разом 1
 test as_proved ... ok
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
@@ -16,22 +16,93 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 test many_readers ... ok
 test nobody_waits_for_himself ... ok
 test reads_ahead ... ok
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 21.39s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.63s
 == elf-9ae4b50eab2f1ef9, разом 1
 test as_readelf_says ... ok
 test spoiled_is_harmless ... ok
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.58s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.25s
 == store-33f19929efe76cf2, разом 1
 test base_stays ... ok
 test beginning_does_not_wait ... ok
 test crowded_desk ... ok
 test cut_anywhere ... ok
-test deep_and_back ... FAILED
+test deep_and_back ... ok
 test home_stays ... ok
 test neighbours ... ok
 test one_bit_is_noticed ... ok
 test snapshots_read ... ok
 test warm_cold_warm ... ok
 test whatever_is_asked ... ok
-thread 'deep_and_back' (13837) panicked at tests/store.rs:505:5:
-test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 40.42s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 60.24s
+== uia-43997b7b86cab1c5, разом 2
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== uia-c63928c7bbb19022, разом 2
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== forms-af3057561b2a8e78, разом 2
+test base_helps ... ok
+test early_is_final ... ok
+test forms_come_back ... ok
+test sees_the_shape ... ok
+test codecs_come_back ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.96s
+== lean-db21a0421c0244a7, разом 2
+test as_proved ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== mount-403a4196296873d1, разом 2
+test nobody_waits_for_himself ... ok
+test reads_ahead ... ok
+test many_readers ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 21.44s
+== elf-9ae4b50eab2f1ef9, разом 2
+test as_readelf_says ... ok
+test spoiled_is_harmless ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.92s
+== store-33f19929efe76cf2, разом 2
+test beginning_does_not_wait ... ok
+test base_stays ... ok
+test crowded_desk ... ok
+test cut_anywhere ... ok
+test home_stays ... ok
+test deep_and_back ... ok
+test one_bit_is_noticed ... ok
+test snapshots_read ... ok
+test neighbours ... ok
+test warm_cold_warm ... ok
+test whatever_is_asked ... ok
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 44.19s
+== uia-43997b7b86cab1c5, разом 4
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== uia-c63928c7bbb19022, разом 4
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== forms-af3057561b2a8e78, разом 4
+test base_helps ... ok
+test forms_come_back ... ok
+test early_is_final ... ok
+test sees_the_shape ... ok
+test codecs_come_back ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.98s
+== lean-db21a0421c0244a7, разом 4
+test as_proved ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+== mount-403a4196296873d1, разом 4
+test reads_ahead ... ok
+test nobody_waits_for_himself ... ok
+test many_readers ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 21.23s
+== elf-9ae4b50eab2f1ef9, разом 4
+test as_readelf_says ... ok
+test spoiled_is_harmless ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.92s
+== store-33f19929efe76cf2, разом 4
+test beginning_does_not_wait ... ok
+test crowded_desk ... ok
+test base_stays ... ok
+test home_stays ... ok
+test one_bit_is_noticed ... ok
+test cut_anywhere ... ok
+test snapshots_read ... ok
+test warm_cold_warm ... ok
+test whatever_is_asked ... ok
+test deep_and_back ... ok
+test neighbours ... ok
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 43.81s
