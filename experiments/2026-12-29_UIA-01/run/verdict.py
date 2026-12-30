@@ -7,10 +7,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "2026-12-29_ONION-13/run"))
 from rules import PLAIN, SLOW, agree, delays, launch, lost
 UIA, RECORD, STATES = "УИА", ", с записью", ("знакомая", "остывшая")
-# готовые виды, которые выбрала разведка gha_out/uia_rivals* по правилу из плана, §3: сколько ни занимают остальные, ни один из них не меньше, открывая программы так же быстро.
+# готовые виды выбрала разведка gha_out/uia_rivals* по правилу из плана, §3: у каждого взятого нет замены — такой, что и не больше, и не медленнее. Сверх правила — два: brotli с мелкими повторами и SquashFS; почему — там же.
 # «cut» — образ DwarFS в два шага: -W — от скольких байт (степень двойки) искать повторы по всему набору, -S — кусок; остальное — настройки сборщиков DwarFS и SquashFS
-LZMA, BROTLI = ["-C", "lzma:level=9:extreme:binary=x86"], ["-C", "brotli:quality=11:lgwin=20"]
-MORE = {"DwarFS, LZMA, 512 КиБ": ["cut", "-W10", "-S19", *LZMA], "DwarFS, LZMA, 1 МиБ": ["cut", "-W12", "-S20", *LZMA], "DwarFS, brotli, 1 МиБ": ["cut", "-W10", "-S20", *BROTLI], "DwarFS, zstd, 1 МиБ": ["cut", "-W12", "-S20"], "SquashFS": ["-comp", "zstd", "-b", "1M", "-Xcompression-level", "22"]}
+LZMA = ["-C", "lzma:level=9:extreme:binary=x86"]
+def brotli(window, bits): return ["cut", f"-W{window}", f"-S{bits}", "-C", f"brotli:quality=11:lgwin={bits}"]
+MORE = {"DwarFS, LZMA, 512 КиБ": ["cut", "-W10", "-S19", *LZMA], "DwarFS, LZMA, 1 МиБ": ["cut", "-W12", "-S20", *LZMA], "DwarFS, brotli, 1 МиБ, мелкие повторы": brotli(10, 20), "DwarFS, brotli, 1 МиБ": brotli(12, 20), "DwarFS, brotli, 512 КиБ": brotli(12, 19), "DwarFS, brotli, 256 КиБ": brotli(12, 18),
+        "SquashFS": ["-comp", "zstd", "-b", "1M", "-Xcompression-level", "22"]}
 READY = ("телефон", "DwarFS", *MORE)
 FAST, EDGE, LATE = "без заметной задержки", "на границе", "с задержкой"
 NEAR, WORTH = 1.1, 0.01          # «лучше» и «хуже» — разница больше десятой части; догадка окупается с одной сотой места

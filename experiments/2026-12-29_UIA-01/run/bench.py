@@ -28,6 +28,7 @@ TRIED = {"a": {h.DWARFS: [], FEW: [], "-S24 -B128": ["-S24", "-B128"], "-S26 -B6
     "j": {h.DWARFS: [], "1 МиБ, LZMA, в два шага": cut(12, 20, *LZMA), "512 КиБ, zstd": cut(12, 19)},
     # поиск повторов от одного КиБ вернул у LZMA по 11–12 МБ («h»); у brotli граница дальше — вдруг пройдёт и с ним
     "k": {h.DWARFS: [], "1 МиБ, brotli, повторы от 1 КиБ": cut(10, 20, "-C", "brotli:quality=11:lgwin=20"), "2 МиБ, brotli, повторы от 1 КиБ": cut(10, 21, "-C", "brotli:quality=11:lgwin=21")}}
+SAME = {"DwarFS, LZMA, 1 МиБ", "DwarFS, brotli, 1 МиБ", "DwarFS, brotli, 512 КиБ", "DwarFS, brotli, 256 КиБ"}          # от другого взятого вида с тем же сжатием отличаются тем, что открывают быстрее, а места занимают больше; там, где меряется место, их нет
 PLAINER = {"без догадок": (256, 180, "file", "blind"), "только вид": (256, 180, "file"), "только соседи": (256, 180, "base", "blind")}          # та же среда без того, что она решает сама: сколько места дают сами догадки
 DISK, SHELF = h.W / "uia.img", h.W / "shelf"; WORK, CLEAN, KEPT, COLD = SHELF / "work", SHELF / "clean", SHELF / "kept", SHELF / "cold"
 def known(kinds, name):
@@ -355,7 +356,7 @@ def dataset(name, answer):
     assert answer.get("взято") == SUMS.get(name, answer.get("взято")), ("набор уже не тот", name, answer["взято"]); t.unlink(missing_ok=True); h.tidy(); return d
 def place(d, answer, save):
     """Место каждого вида; содержимое каждого сверено с исходным до байта, иначе размер не считается. Потом чтение подряд из тех, что смонтированы."""
-    h.owned(h.IMG); answer["как есть, байт"], answer["файлов"], answer["место"], answer["сверки"] = h.weight(d), len(h.files(d)), {}, []; note(d.name, answer["как есть, байт"], "файлов", answer["файлов"]); keep = [h.PHONE, h.DWARFS, *MORE]
+    h.owned(h.IMG); answer["как есть, байт"], answer["файлов"], answer["место"], answer["сверки"] = h.weight(d), len(h.files(d)), {}, []; note(d.name, answer["как есть, байт"], "файлов", answer["файлов"]); keep = [h.PHONE, h.DWARFS, *(k for k in MORE if k not in SAME)]
     def put(k, size, began): answer["место"][k] = [size, round(time.time() - began, 1)]; save(); note(k, answer["место"][k])
     def fits(k, store, size):
         """Размер хранилища, если содержимое то же; иначе размера нет."""
@@ -366,7 +367,7 @@ def place(d, answer, save):
     own = d.name == "releases"          # выпуски велики, а готовые виды на них измерены в ONION-13: здесь только сверка с двумя из них
     for k, how in () if own else PLAINER.items():
         f = h.IMG / "plainer"; began = time.time(); r = json.loads(uia("pack", f, d, *how)); took = round(time.time() - began, 1); answer["место"][f"{UIA}, {k}"] = [fits(f"{UIA}, {k}", f, r["place"]), took]; shutil.rmtree(f); save(); note(k, r["place"], took)
-    those = (h.DWARFS, "DwarFS, ищет повторы везде") if own else (*h.LEVEL, h.PHONE, *(k for k in MORE if k not in h.LEVEL)); done = beside(d, those)
+    those = (h.DWARFS, "DwarFS, ищет повторы везде") if own else (*(k for k in h.LEVEL if k not in SAME), h.PHONE, *(k for k in keep if k not in (h.PHONE, *h.LEVEL))); done = beside(d, those)
     for k in those:
         f = image(k) if k in keep else h.IMG / "x"; size, took, _ = done.get(k) or build(d, f, k); bad = h.flaws(f, k, d); answer["место"][k] = [None if bad else size, took]; save(); note(k, answer["место"][k])
         if bad: answer.setdefault("испорчено, не считаю", {})[k] = bad
