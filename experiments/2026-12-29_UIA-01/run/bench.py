@@ -1,4 +1,4 @@
-"""УИА-01, на раннере (root): место на разных данных, чтение подряд, запуск программ, память и жизнь по расписанию. python3 -B bench.py trial|launch|life|sets|rivals-a…d|place-НАБОР ПАПКА_ВЫВОДА ЗЕРНО
+"""УИА-01, на раннере (root): место на разных данных, чтение подряд, запуск программ, память и жизнь по расписанию. python3 -B bench.py trial|launch|life|sets|rivals-a…j|place-НАБОР ПАПКА_ВЫВОДА ЗЕРНО
 Контейнер, диски, образы соперников и сами запуски — из ONION-13 (host.py, inner.py): там они проверены игрушкой с известными ответами."""
 import json, os, random, re, shutil, signal, subprocess, sys, time
 from contextlib import contextmanager
@@ -14,23 +14,35 @@ ASKS, LIFE, LATER = 12, 90, [120, 150, 180, 240, 300, 365]          # прось
 FAIR, FEW = ["-o", f"workers={os.cpu_count()},clone_fd"], "DwarFS, два потока"          # распаковывать DwarFS дают столько же потоков, сколько берёт среда; сам он взял бы два, так и было в ONION-13
 LZMA = ["-C", "lzma:level=9:extreme:binary=x86"]          # самое сильное сжатие DwarFS; машинный код он, как и среда, пробует преобразовать и берёт, что меньше
 BCJ = ["-Xbcj", "x86", "-Xdict-size", "100%"]          # то же у SquashFS: каждый кусок пробуется и с преобразованием машинного кода, и без него
-SQUASH = {}          # образы SquashFS: ни в ONION-13, ни в первых разведках их не было
+SQUASH, CUT = {}, {}          # образы SquashFS: ни в ONION-13, ни в первых разведках их не было. CUT — образы DwarFS в два шага: вид → окно поиска повторов
+def cut(window, bits, *how): return ["cut", f"-W{window}", f"-S{bits}", *how]
 TRIED = {"a": {h.DWARFS: [], FEW: [], "-S24 -B128": ["-S24", "-B128"], "-S26 -B64": ["-S26", "-B64"]}, "b": {"-S23 -B256": ["-S23", "-B256"], "-S22 -B512": ["-S22", "-B512"], "-S21 -B1024": ["-S21", "-B1024"], "-S20 -B2048": ["-S20", "-B2048"]},
     "c": {"-S20 -B2048, LZMA": ["-S20", "-B2048", *LZMA], "-S18 -B8192, LZMA": ["-S18", "-B8192", *LZMA], "тесный, lzma": h.EROFS["тесный, lzma"], "тесный, lzma, 256 КиБ": ["-zlzma,level=9", "-C262144", "-Efragments"]},          # последние два — EROFS
     "d": {"SquashFS": ["-comp", "gzip"], "SquashFS, xz, 1 МиБ": ["-comp", "xz", "-b", "1M", *BCJ], "SquashFS, xz, 256 КиБ": ["-comp", "xz", "-b", "256K", *BCJ], "SquashFS, zstd, 1 МиБ": ["-comp", "zstd", "-b", "1M", "-Xcompression-level", "22"]},
     "e": {"-S20 -B2048, LZMA": ["-S20", "-B2048", *LZMA], "тесный, lzma": h.EROFS["тесный, lzma"], "тесный, lzma, 256 КиБ": ["-zlzma,level=9", "-C262144", "-Efragments"]},          # то же, что «c», но без самого долгого вида: ответ нужен раньше
-    "f": {"-S20 -B2048, brotli": ["-S20", "-B2048", "-C", "brotli:quality=11:lgwin=20"], "-S21 -B1024, brotli": ["-S21", "-B1024", "-C", "brotli:quality=11:lgwin=21"]}}          # разведка соперников, до плана
+    "f": {"-S20 -B2048, brotli": ["-S20", "-B2048", "-C", "brotli:quality=11:lgwin=20"], "-S21 -B1024, brotli": ["-S21", "-B1024", "-C", "brotli:quality=11:lgwin=21"]},          # разведка соперников, до плана
+    # после «e»: LZMA с куском 1 МиБ оказалась у самой границы — значит, надо смотреть куски мельче. DwarFS с умолчаниями здесь — общая точка отсчёта
+    "g": {h.DWARFS: [], "512 КиБ, LZMA": cut(12, 19, *LZMA), "256 КиБ, LZMA": cut(12, 18, *LZMA)},
+    "h": {h.DWARFS: [], "1 МиБ, LZMA, повторы от 1 КиБ": cut(10, 20, *LZMA), "512 КиБ, LZMA, повторы от 1 КиБ": cut(10, 19, *LZMA)},
+    "i": {h.DWARFS: [], "512 КиБ, brotli": cut(12, 19, "-C", "brotli:quality=11:lgwin=19"), "256 КиБ, brotli": cut(12, 18, "-C", "brotli:quality=11:lgwin=18")},
+    "j": {h.DWARFS: [], "1 МиБ, LZMA, в два шага": cut(12, 20, *LZMA), "512 КиБ, zstd": cut(12, 19)}}
 PLAINER = {"без догадок": (256, 180, "file", "blind"), "только вид": (256, 180, "file"), "только соседи": (256, 180, "base", "blind")}          # та же среда без того, что она решает сама: сколько места дают сами догадки
 DISK, SHELF = h.W / "uia.img", h.W / "shelf"; WORK, CLEAN, KEPT, COLD = SHELF / "work", SHELF / "clean", SHELF / "kept", SHELF / "cold"
 def known(kinds, name):
-    """Новые готовые виды: имя → настройки сборщика. «-z…» — образ EROFS, «-comp» — SquashFS, остальное — DwarFS."""
+    """Новые готовые виды: имя → настройки сборщика. «-z…» — образ EROFS, «-comp» — SquashFS, «cut» — DwarFS в два шага, остальное — DwarFS."""
     for n, (k, how) in enumerate(kinds.items(), 1):
+        if how and how[0] == "cut": CUT[k] = how[1]; how = ["--change-block-size", *how[2:]]
         if k != h.DWARFS: (h.EROFS if how and how[0].startswith("-z") else SQUASH if how and how[0] == "-comp" else h.LEVEL)[k] = how; h.FOLDER[k] = f"{name}{n}"
 known(MORE, "more"); h.LEVEL[SPLIT] = ["--categorize"]; h.FOLDER.update({UIA: "uia", DEEP: "deep"})
 
+BASES = {}
 def uia(*a): return sh(EXE, *a)
 def build(src, out, kind):
     """Собрать образ любого готового вида. Ответ — байты, секунды, секунды процессора."""
+    if kind in CUT:          # повторы ищутся по всему набору при больших кусках — так быстро, — а потом готовое режется на мелкие: так советует описание DwarFS, «Virtual Block Size»
+        name = "основа " + CUT[kind]; base = out.with_name(name.replace(" ", ""))
+        if base not in BASES: h.LEVEL[name] = ["-S26", "-B32", CUT[kind], "-C", "null"]; BASES[base] = h.build(src, base, name); note(name, BASES[base])
+        made = h.build(base, out, kind); return [made[0], *(round(a + b, 1) for a, b in zip(made[1:], BASES[base][1:]))]          # в цене сборки — оба шага
     if kind not in SQUASH: return h.build(src, out, kind)
     out.unlink(missing_ok=True); began = time.time(); p = subprocess.Popen(["mksquashfs", str(src), str(out), *SQUASH[kind], "-noappend", "-all-root", "-no-xattrs", "-mkfs-time", "0", "-no-progress", "-quiet"], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True); err = p.stderr.read(); _, code, use = os.wait4(p.pid, 0); p.returncode = code; assert code == 0, (kind, err[-600:])
     return [out.stat().st_size, round(time.time() - began, 1), round(use.ru_utime + use.ru_stime, 1)]
