@@ -1,0 +1,80 @@
+{
+ "expr": {
+  "мест": 246,
+  "случаев": {
+   "открытые": 10,
+   "закрытые": 94
+  },
+  "порч": 16,
+  "заметили закрытые": 8,
+  "заметили открытые": 6,
+  "только открытые": 0,
+  "не заметил никто": [
+   "src/uu/expr/src/syntax_tree.rs:345:55: replace | with & in build_regex",
+   "src/uu/expr/src/syntax_tree.rs:461:45: replace > with >= in find_match",
+   "src/uu/expr/src/syntax_tree.rs:293:44: replace && with || in build_regex",
+   "src/uu/expr/src/syntax_tree.rs:345:55: replace | with ^ in build_regex",
+   "src/uu/expr/src/syntax_tree.rs:299:47: delete ! in build_regex",
+   "src/uu/expr/src/locale_aware.rs:59:5: replace locale_aware_index -> usize with 0",
+   "src/uu/expr/src/syntax_tree.rs:918:35: replace != with == in is_truthy",
+   "src/uu/expr/src/syntax_tree.rs:332:32: replace && with || in build_regex"
+  ]
+ },
+ "sha1sum": {
+  "мест": 0,
+  "случаев": {
+   "открытые": 10,
+   "закрытые": 238
+  },
+  "порч": 0,
+  "заметили закрытые": 0,
+  "заметили открытые": 0,
+  "только открытые": 0,
+  "не заметил никто": []
+ },
+ "sort": {
+  "мест": 1079,
+  "случаев": {
+   "открытые": 10,
+   "закрытые": 166
+  },
+  "порч": 16,
+  "заметили закрытые": 8,
+  "заметили открытые": 3,
+  "только открытые": 0,
+  "не заметил никто": [
+   "src/uu/sort/src/sort.rs:1861:40: replace && with || in emit_debug_warnings",
+   "src/uu/sort/src/sort.rs:1785:40: replace < with > in key_zero_width",
+   "src/uu/sort/src/sort.rs:754:53: replace + with - in Line<'a>::write_debug",
+   "src/uu/sort/src/sort.rs:2867:18: replace == with != in get_leading_gen",
+   "src/uu/sort/src/sort.rs:1805:9: replace && with || in key_leading_blanks_significant",
+   "src/uu/sort/src/sort.rs:1537:81: replace == with != in GlobalOptionFlags::from_matches",
+   "src/uu/sort/src/sort.rs:811:57: replace + with * in Line<'a>::write_debug",
+   "src/uu/sort/src/sort.rs:407:9: replace GlobalSettings::can_use_fast_lexicographic -> bool with false"
+  ]
+ },
+ "tac": {
+  "мест": 78,
+  "случаев": {
+   "открытые": 10,
+   "закрытые": 20
+  },
+  "порч": 16,
+  "заметили закрытые": 5,
+  "заметили открытые": 2,
+  "только открытые": 0,
+  "не заметил никто": [
+   "src/uu/tac/src/tac.rs:283:21: delete ! in translate_regex_flavor",
+   "src/uu/tac/src/tac.rs:294:21: delete match arm None in translate_regex_flavor",
+   "src/uu/tac/src/tac.rs:278:66: replace && with || in translate_regex_flavor",
+   "src/uu/tac/src/tac.rs:252:42: delete ! in translate_regex_flavor",
+   "src/uu/tac/src/tac.rs:295:21: delete match arm Some(b')' | b'|') in translate_regex_flavor",
+   "src/uu/tac/src/tac.rs:247:34: replace && with || in translate_regex_flavor",
+   "src/uu/tac/src/tac.rs:292:21: replace match guard !inside_brackets && !is_escaped with true in translate_regex_flavor",
+   "src/uu/tac/src/tac.rs:257:27: replace += with *= in translate_regex_flavor",
+   "src/uu/tac/src/tac.rs:252:22: replace match guard !inside_brackets && !is_escaped with false in translate_regex_flavor",
+   "src/uu/tac/src/tac.rs:248:19: replace += with -= in translate_regex_flavor",
+   "src/uu/tac/src/error.rs:40:9: replace <impl UError for TacError>::code -> i32 with -1"
+  ]
+ }
+}
