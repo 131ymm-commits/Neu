@@ -1,0 +1,141 @@
+часть 1
+14:13:14
+docker.io/library/rust:1.101-bookworm
+rust@sha256:2c873f08f668851095c2df73442a1a3097ba696d5a3ad46b05b52b69cf6b2e19
+таблица expr-multibyte.pl: код 77, строк в потоке ошибок 1
+таблица ls-misc.pl: код 77, строк в потоке ошибок 2
+таблица seq.pl: код 0, строк в потоке ошибок 5
+таблица tty-eof.pl: код 77, строк в потоке ошибок 1
+таблиц 64, случаев 6245
+sort (GNU coreutils) 9.7
+в образе судьи остались ['cat', 'env']
+14:14:49
+   Compiling uu_pr v0.8.0 (/uu/src/uu/pr)
+   Compiling uu_chmod v0.8.0 (/uu/src/uu/chmod)
+   Compiling uu_link v0.8.0 (/uu/src/uu/link)
+   Compiling uu_printf v0.8.0 (/uu/src/uu/printf)
+   Compiling uu_uniq v0.8.0 (/uu/src/uu/uniq)
+   Compiling uu_id v0.8.0 (/uu/src/uu/id)
+   Compiling uu_dircolors v0.8.0 (/uu/src/uu/dircolors)
+   Compiling uu_pathchk v0.8.0 (/uu/src/uu/pathchk)
+   Compiling uu_echo v0.8.0 (/uu/src/uu/echo)
+   Compiling uu_nice v0.8.0 (/uu/src/uu/nice)
+   Compiling uu_who v0.8.0 (/uu/src/uu/who)
+   Compiling uu_csplit v0.8.0 (/uu/src/uu/csplit)
+   Compiling uu_cat v0.8.0 (/uu/src/uu/cat)
+   Compiling uu_df v0.8.0 (/uu/src/uu/df)
+    Finished `release` profile [optimized] target(s) in 1m 17s
+coreutils 0.8.0 (multi-call binary)
+14:16:08
+{"утилита": "b2sum", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "base32", "случаев": 211, "не берём": {}, "прошла GNU": 211, "uutils": "211/211", "true": "3/211", "false": "6/211", "cat": "7/211", "uutils со словами": "210/211", "GNU не прошла": []}
+{"утилита": "base64", "случаев": 198, "не берём": {}, "прошла GNU": 198, "uutils": "195/198", "true": "3/198", "false": "8/198", "cat": "9/198", "uutils со словами": "194/198", "GNU не прошла": []}
+{"утилита": "basename", "случаев": 32, "не берём": {}, "прошла GNU": 32, "uutils": "32/32", "true": "0/32", "false": "3/32", "cat": "2/32", "uutils со словами": "31/32", "GNU не прошла": []}
+{"утилита": "basenc", "случаев": 106, "не берём": {}, "прошла GNU": 106, "uutils": "100/106", "true": "9/106", "false": "31/106", "cat": "31/106", "uutils со словами": "69/106", "GNU не прошла": []}
+{"утилита": "cat", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "chcon", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "chgrp", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "chmod", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "chown", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "chroot", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "0/1", "cat": "0/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "cksum", "случаев": 38, "не берём": {}, "прошла GNU": 38, "uutils": "38/38", "true": "0/38", "false": "13/38", "cat": "13/38", "uutils со словами": "37/38", "GNU не прошла": []}
+{"утилита": "comm", "случаев": 40, "не берём": {}, "прошла GNU": 40, "uutils": "40/40", "true": "1/40", "false": "5/40", "cat": "2/40", "uutils со словами": "35/40", "GNU не прошла": []}
+{"утилита": "cp", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "csplit", "случаев": 1, "не берём": {"PRE": 14}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "cut", "случаев": 115, "не берём": {}, "прошла GNU": 115, "uutils": "115/115", "true": "15/115", "false": "20/115", "cat": "17/115", "uutils со словами": "95/115", "GNU не прошла": []}
+{"утилита": "date", "случаев": 941, "не берём": {}, "прошла GNU": 941, "uutils": "941/941", "true": "0/941", "false": "3/941", "cat": "3/941", "uutils со словами": "940/941", "GNU не прошла": []}
+{"утилита": "dcgen", "случаев": 1, "не берём": {}, "прошла GNU": 0, "uutils": "0/0", "true": "0/0", "false": "0/0", "cat": "0/0", "uutils со словами": "0/0", "GNU не прошла": ["dcgen/dcgen-invalid-opt"]}
+{"утилита": "dd", "случаев": 11, "не берём": {"CMP": 4}, "прошла GNU": 11, "uutils": "11/11", "true": "1/11", "false": "1/11", "cat": "1/11", "uutils со словами": "10/11", "GNU не прошла": []}
+{"утилита": "df", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "dir", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "0/1", "cat": "0/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "dircolors", "случаев": 13, "не берём": {}, "прошла GNU": 13, "uutils": "13/13", "true": "0/13", "false": "4/13", "cat": "3/13", "uutils со словами": "12/13", "GNU не прошла": []}
+{"утилита": "dirname", "случаев": 16, "не берём": {}, "прошла GNU": 16, "uutils": "16/16", "true": "0/16", "false": "2/16", "cat": "1/16", "uutils со словами": "15/16", "GNU не прошла": []}
+{"утилита": "du", "случаев": 13, "не берём": {}, "прошла GNU": 13, "uutils": "13/13", "true": "2/13", "false": "6/13", "cat": "6/13", "uutils со словами": "10/13", "GNU не прошла": []}
+{"утилита": "echo", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "0/1", "cat": "0/1", "uutils со словами": "1/1", "GNU не прошла": []}
+{"утилита": "env", "случаев": 200, "не берём": {}, "прошла GNU": 34, "uutils": "33/34", "true": "0/34", "false": "0/34", "cat": "0/34", "uutils со словами": "22/34", "GNU не прошла": ["env-S.pl/c1", "env-S.pl/c1-debug", "env-S.pl/c2", "env-S.pl/c2-debug", "env-S.pl/c3", "env-S.pl/c3-debug", "env-S.pl/d1", "env-S.pl/d1-debug", "env-S.pl/d10", "env-S.pl/d10-debug", "env-S.pl/d11", "env-S.pl/d11-debug", "env-S.pl/d12", "env-S.pl/d12-debug", "env-S.pl/d2", "env-S.pl/d2-debug", "env-S.pl/d3", "env-S.pl/d3-debug", "env-S.pl/d4", "env-S.pl/d4-debug", "env-S.pl/d5", "env-S.pl/d5-debug", "env-S.pl/d6", "env-S.pl/d6-debug", "env-S.pl/d7", "env-S.pl/d7-debug", "env-S.pl/d8", "env-S.pl/d8-debug", "env-S.pl/e1", "env-S.pl/e1-debug", "env-S.pl/e10", "env-S.pl/e10-debug", "env-S.pl/e11", "env-S.pl/e11-debug", "env-S.pl/e12", "env-S.pl/e12-debug", "env-S.pl/e13", "env-S.pl/e13-debug", "env-S.pl/e14", "env-S.pl/e14-debug", "env-S.pl/e2", "env-S.pl/e2-debug", "env-S.pl/e20", "env-S.pl/e20-debug", "env-S.pl/e21", "env-S.pl/e21-debug", "env-S.pl/e3", "env-S.pl/e3-debug", "env-S.pl/e4", "env-S.pl/e4-debug", "env-S.pl/e5", "env-S.pl/e5-debug", "env-S.pl/e6", "env-S.pl/e6-debug", "env-S.pl/e7", "env-S.pl/e7-debug", "env-S.pl/e8", "env-S.pl/e8-debug", "env-S.pl/e9", "env-S.pl/e9-debug", "env-S.pl/eq1", "env-S.pl/eq1-debug", "env-S.pl/eq10", "env-S.pl/eq10-debug", "env-S.pl/eq11", "env-S.pl/eq11-debug", "env-S.pl/eq12", "env-S.pl/eq12-debug", "env-S.pl/eq13", "env-S.pl/eq13-debug", "env-S.pl/eq14", "env-S.pl/eq14-debug", "env-S.pl/eq15", "env-S.pl/eq15-debug", "env-S.pl/eq2", "env-S.pl/eq2-debug", "env-S.pl/eq3", "env-S.pl/eq3-debug", "env-S.pl/eq4", "env-S.pl/eq4-debug", "env-S.pl/eq5", "env-S.pl/eq5-debug", "env-S.pl/eq6", "env-S.pl/eq6-debug", "env-S.pl/m1", "env-S.pl/m1-debug", "env-S.pl/m2", "env-S.pl/m2-debug", "env-S.pl/q1", "env-S.pl/q1-debug", "env-S.pl/q2", "env-S.pl/q2-debug", "env-S.pl/q3", "env-S.pl/q3-debug", "env-S.pl/q4", "env-S.pl/q4-debug", "env-S.pl/q5", "env-S.pl/q5-debug", "env-S.pl/q6", "env-S.pl/q6-debug", "env-S.pl/q7", "env-S.pl/q7-debug", "env-S.pl/s1", "env-S.pl/s1-debug", "env-S.pl/s10", "env-S.pl/s10-debug", "env-S.pl/s11", "env-S.pl/s11-debug", "env-S.pl/s12", "env-S.pl/s12-debug", "env-S.pl/s13", "env-S.pl/s13-debug", "env-S.pl/s14", "env-S.pl/s14-debug", "env-S.pl/s15", "env-S.pl/s15-debug", "env-S.pl/s16", "env-S.pl/s16-debug", "env-S.pl/s17", "env-S.pl/s17-debug", "env-S.pl/s2", "env-S.pl/s2-debug", "env-S.pl/s3", "env-S.pl/s3-debug", "env-S.pl/s4", "env-S.pl/s4-debug", "env-S.pl/s5", "env-S.pl/s5-debug", "env-S.pl/s6", "env-S.pl/s6-debug", "env-S.pl/s7", "env-S.pl/s7-debug", "env-S.pl/s8", "env-S.pl/s8-debug", "env-S.pl/s9", "env-S.pl/s9-debug", "env-S.pl/t1", "env-S.pl/t1-debug", "env-S.pl/t2", "env-S.pl/t2-debug", "env-S.pl/t3", "env-S.pl/t3-debug", "env-S.pl/t4", "env-S.pl/t4-debug", "env-S.pl/t5", "env-S.pl/t5-debug", "env-S.pl/v1", "env-S.pl/v1-debug", "env-S.pl/v10", "env-S.pl/v10-debug", "env-S.pl/v2", "env-S.pl/v2-debug", "env-S.pl/v3", "env-S.pl/v3-debug", "env-S.pl/v4", "env-S.pl/v4-debug", "env-S.pl/v5", "env-S.pl/v5-debug", "env-S.pl/v6", "env-S.pl/v6-debug", "env-S.pl/v7", "env-S.pl/v7-debug", "env-S.pl/v8", "env-S.pl/v8-debug", "env-S.pl/v9", "env-S.pl/v9-debug"]}
+{"утилита": "expand", "случаев": 55, "не берём": {}, "прошла GNU": 55, "uutils": "55/55", "true": "0/55", "false": "8/55", "cat": "8/55", "uutils со словами": "54/55", "GNU не прошла": []}
+{"утилита": "expr", "случаев": 104, "не берём": {}, "прошла GNU": 104, "uutils": "104/104", "true": "0/104", "false": "0/104", "cat": "0/104", "uutils со словами": "104/104", "GNU не прошла": []}
+{"утилита": "factor", "случаев": 46, "не берём": {}, "прошла GNU": 46, "uutils": "46/46", "true": "0/46", "false": "2/46", "cat": "2/46", "uutils со словами": "43/46", "GNU не прошла": []}
+{"утилита": "false", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "1/1", "GNU не прошла": []}
+{"утилита": "fmt", "случаев": 10, "не берём": {}, "прошла GNU": 10, "uutils": "10/10", "true": "0/10", "false": "6/10", "cat": "6/10", "uutils со словами": "9/10", "GNU не прошла": []}
+{"утилита": "fold", "случаев": 8, "не берём": {}, "прошла GNU": 8, "uutils": "8/8", "true": "0/8", "false": "2/8", "cat": "2/8", "uutils со словами": "7/8", "GNU не прошла": []}
+{"утилита": "getlimits", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "groups", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "head", "случаев": 34, "не берём": {}, "прошла GNU": 34, "uutils": "34/34", "true": "7/34", "false": "1/34", "cat": "8/34", "uutils со словами": "33/34", "GNU не прошла": []}
+{"утилита": "hostid", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "id", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "install", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "join", "случаев": 75, "не берём": {}, "прошла GNU": 75, "uutils": "75/75", "true": "3/75", "false": "7/75", "cat": "5/75", "uutils со словами": "74/75", "GNU не прошла": []}
+{"утилита": "kill", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "libstdbuf.so", "случаев": 1, "не берём": {}, "прошла GNU": 0, "uutils": "0/0", "true": "0/0", "false": "0/0", "cat": "0/0", "uutils со словами": "0/0", "GNU не прошла": ["libstdbuf.so/libstdbuf.so-invalid-opt"]}
+{"утилита": "link", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "ln", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "logname", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "ls", "случаев": 22, "не берём": {"POST": 29}, "прошла GNU": 22, "uutils": "22/22", "true": "0/22", "false": "0/22", "cat": "0/22", "uutils со словами": "21/22", "GNU не прошла": []}
+{"утилита": "make-prime-list", "случаев": 1, "не берём": {}, "прошла GNU": 0, "uutils": "0/0", "true": "0/0", "false": "0/0", "cat": "0/0", "uutils со словами": "0/0", "GNU не прошла": ["make-prime-list/make-prime-list-invalid-opt"]}
+{"утилита": "md5sum", "случаев": 37, "не берём": {}, "прошла GNU": 37, "uutils": "37/37", "true": "2/37", "false": "10/37", "cat": "10/37", "uutils со словами": "35/37", "GNU не прошла": []}
+{"утилита": "mkdir", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "mkfifo", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "mknod", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "mktemp", "случаев": 15, "не берём": {"POST": 16}, "прошла GNU": 15, "uutils": "15/15", "true": "0/15", "false": "13/15", "cat": "12/15", "uutils со словами": "14/15", "GNU не прошла": []}
+{"утилита": "mv", "случаев": 1, "не берём": {"POST": 1}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "nice", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "0/1", "cat": "0/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "nl", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "nohup", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "0/1", "cat": "0/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "nproc", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "numfmt", "случаев": 492, "не берём": {}, "прошла GNU": 492, "uutils": "467/492", "true": "0/492", "false": "40/492", "cat": "41/492", "uutils со словами": "446/492", "GNU не прошла": []}
+{"утилита": "od", "случаев": 9, "не берём": {}, "прошла GNU": 9, "uutils": "9/9", "true": "3/9", "false": "1/9", "cat": "1/9", "uutils со словами": "8/9", "GNU не прошла": []}
+{"утилита": "paste", "случаев": 19, "не берём": {}, "прошла GNU": 19, "uutils": "19/19", "true": "0/19", "false": "3/19", "cat": "3/19", "uutils со словами": "18/19", "GNU не прошла": []}
+{"утилита": "pathchk", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "pinky", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "pr", "случаев": 37, "не берём": {"OUT": 653}, "прошла GNU": 37, "uutils": "10/37", "true": "2/37", "false": "8/37", "cat": "8/37", "uutils со словами": "5/37", "GNU не прошла": []}
+{"утилита": "printenv", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "0/1", "cat": "0/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "printf", "случаев": 54, "не берём": {}, "прошла GNU": 54, "uutils": "54/54", "true": "2/54", "false": "10/54", "cat": "8/54", "uutils со словами": "53/54", "GNU не прошла": []}
+{"утилита": "ptx", "случаев": 9, "не берём": {}, "прошла GNU": 9, "uutils": "9/9", "true": "0/9", "false": "2/9", "cat": "2/9", "uutils со словами": "8/9", "GNU не прошла": []}
+{"утилита": "pwd", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "readlink", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "realpath", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "rm", "случаев": 2, "не берём": {"POST": 1, "PRE": 2}, "прошла GNU": 2, "uutils": "2/2", "true": "0/2", "false": "2/2", "cat": "2/2", "uutils со словами": "1/2", "GNU не прошла": []}
+{"утилита": "rmdir", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "runcon", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "0/1", "true": "0/1", "false": "0/1", "cat": "0/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "seq", "случаев": 79, "не берём": {}, "прошла GNU": 79, "uutils": "79/79", "true": "4/79", "false": "19/79", "cat": "19/79", "uutils со словами": "78/79", "GNU не прошла": []}
+{"утилита": "sha1sum", "случаев": 248, "не берём": {}, "прошла GNU": 248, "uutils": "248/248", "true": "0/248", "false": "6/248", "cat": "6/248", "uutils со словами": "247/248", "GNU не прошла": []}
+{"утилита": "sha224sum", "случаев": 4, "не берём": {}, "прошла GNU": 4, "uutils": "4/4", "true": "0/4", "false": "1/4", "cat": "1/4", "uutils со словами": "3/4", "GNU не прошла": []}
+{"утилита": "sha256sum", "случаев": 6, "не берём": {}, "прошла GNU": 6, "uutils": "6/6", "true": "0/6", "false": "1/6", "cat": "1/6", "uutils со словами": "5/6", "GNU не прошла": []}
+{"утилита": "sha384sum", "случаев": 6, "не берём": {}, "прошла GNU": 6, "uutils": "6/6", "true": "0/6", "false": "1/6", "cat": "1/6", "uutils со словами": "5/6", "GNU не прошла": []}
+{"утилита": "sha512sum", "случаев": 6, "не берём": {}, "прошла GNU": 6, "uutils": "6/6", "true": "0/6", "false": "1/6", "cat": "1/6", "uutils со словами": "5/6", "GNU не прошла": []}
+{"утилита": "shred", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "shuf", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "sleep", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "sort", "случаев": 183, "не берём": {"CMP": 4}, "прошла GNU": 176, "uutils": "176/176", "true": "12/176", "false": "1/176", "cat": "3/176", "uutils со словами": "169/176", "GNU не прошла": ["sort/02b", "sort/02m", "sort/02o", "sort/02p", "sort/03d", "sort/o2", "sort/obs-inval"]}
+{"утилита": "split", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "stat", "случаев": 19, "не берём": {}, "прошла GNU": 19, "uutils": "19/19", "true": "0/19", "false": "3/19", "cat": "3/19", "uutils со словами": "17/19", "GNU не прошла": []}
+{"утилита": "stdbuf", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "0/1", "cat": "0/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "stty", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "1/1", "GNU не прошла": []}
+{"утилита": "sum", "случаев": 19, "не берём": {}, "прошла GNU": 19, "uutils": "19/19", "true": "0/19", "false": "1/19", "cat": "1/19", "uutils со словами": "18/19", "GNU не прошла": []}
+{"утилита": "sync", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "tac", "случаев": 30, "не берём": {}, "прошла GNU": 30, "uutils": "30/30", "true": "2/30", "false": "1/30", "cat": "7/30", "uutils со словами": "29/30", "GNU не прошла": []}
+{"утилита": "tail", "случаев": 47, "не берём": {}, "прошла GNU": 47, "uutils": "47/47", "true": "6/47", "false": "8/47", "cat": "10/47", "uutils со словами": "46/47", "GNU не прошла": []}
+{"утилита": "tee", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "test", "случаев": 368, "не берём": {}, "прошла GNU": 368, "uutils": "368/368", "true": "184/368", "false": "180/368", "cat": "178/368", "uutils со словами": "368/368", "GNU не прошла": []}
+{"утилита": "timeout", "случаев": 2, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "0/1", "cat": "0/1", "uutils со словами": "0/1", "GNU не прошла": ["timeout-blocked.pl/block-alrm"]}
+{"утилита": "touch", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "tr", "случаев": 133, "не берём": {}, "прошла GNU": 133, "uutils": "133/133", "true": "22/133", "false": "13/133", "cat": "13/133", "uutils со словами": "132/133", "GNU не прошла": []}
+{"утилита": "true", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "1/1", "false": "0/1", "cat": "0/1", "uutils со словами": "1/1", "GNU не прошла": []}
+{"утилита": "truncate", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "tsort", "случаев": 10, "не берём": {}, "прошла GNU": 10, "uutils": "10/10", "true": "0/10", "false": "3/10", "cat": "1/10", "uutils со словами": "9/10", "GNU не прошла": []}
+{"утилита": "tty", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "0/1", "cat": "0/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "uname", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "unexpand", "случаев": 59, "не берём": {}, "прошла GNU": 59, "uutils": "59/59", "true": "0/59", "false": "2/59", "cat": "9/59", "uutils со словами": "58/59", "GNU не прошла": []}
+{"утилита": "uniq", "случаев": 172, "не берём": {}, "прошла GNU": 172, "uutils": "172/172", "true": "29/172", "false": "15/172", "cat": "23/172", "uutils со словами": "159/172", "GNU не прошла": []}
+{"утилита": "unlink", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "uptime", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "users", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "vdir", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "0/1", "cat": "0/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "wc", "случаев": 29, "не берём": {}, "прошла GNU": 29, "uutils": "29/29", "true": "2/29", "false": "5/29", "cat": "5/29", "uutils со словами": "27/29", "GNU не прошла": []}
+{"утилита": "who", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "whoami", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+{"утилита": "yes", "случаев": 1, "не берём": {}, "прошла GNU": 1, "uutils": "1/1", "true": "0/1", "false": "1/1", "cat": "1/1", "uutils со словами": "0/1", "GNU не прошла": []}
+14:18:11
+arch b2sum base32 base64 basename basenc cat chcon checksum_common chgrp chmod chown chroot cksum comm cp csplit cut date dd df dir dircolors dirname du echo env expand expr factor false fmt fold groups head hostid hostname id install join kill link ln logname ls md5sum mkdir mkfifo mknod mktemp more mv nice nl nohup nproc numfmt od paste pathchk pinky pr printenv printf ptx pwd readlink realpath rm rmdir runcon seq sha1sum sha224sum sha256sum sha384sum sha512sum shred shuf sleep sort split stat stdbuf stty sum sync tac tail tee test timeout touch tr true truncate tsort tty uname unexpand uniq unlink uptime users vdir wc who whoami yes 
+411
