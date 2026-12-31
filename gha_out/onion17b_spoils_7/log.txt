@@ -111,3 +111,31 @@ tar: Exiting with failure status due to previous errors
 не заметил никто: pieces/unpack/src/disk.rs:133:21: replace match guard why.kind() != ErrorKind::NotFound with false in clear | построенные архивы ['063-evil.arc', '128-evil.arc', '173-evil.arc'] | спорные [16, 17, 19]
 готово
 задание onion17b_spoils_7 завершилось с ошибкой
+часть 1
+Loaded image: onion17:latest
+проверок 81, порч 613, часть 7 из 12
+не заметил никто: pieces/unpack/src/disk.rs:133:21: replace match guard why.kind() != ErrorKind::NotFound with false in clear | построенные архивы ['063-evil.arc', '128-evil.arc', '173-evil.arc'] | спорные ['0012.arc', '0020.arc', '0034.arc']
+готово
+  4370 одно и то же
+  2143 отказали обе: Disk Os code 2 kind NotFound message No such file or directo
+   528 отказали обе: Archive Pax
+   361 отказали обе: Archive Short
+   334 пропущен путь наружу
+   331 отказали обе: Outside
+   330 отказали обе: Disk Os code 21 kind IsADirectory message Is a directory
+   317 отказ по обещанию: Archive(Short)
+   256 отказали обе: Disk Os code 1 kind PermissionDenied message Operation not p
+   209 отказ по обещанию: AlreadyExists
+   175 отказ по обещанию: IsADirectory
+   153 отказ по обещанию: Unsupported
+   151 отказали обе: Archive Unsupported
+   143 отказали обе: Disk Os code 20 kind NotADirectory message Not a directory
+    91 отказали обе: Disk Os code 17 kind AlreadyExists message File exists
+    41 причуда GNU tar: вернулась прежняя ссылка наружу
+    24 причуда GNU tar: дата папки
+    23 причуда GNU tar: в закрытую папку второй раз не попасть
+    19 отказали обе: Disk Os code 40 kind FilesystemLoop message Too many levels 
+     1 НА ДИСКЕ РАЗНОЕ
+№ 7008378: НА ДИСКЕ РАЗНОЕ: c: наша ('-', 466, -5000000000, '982d9e3eb996f559e633f4d194def3761d909f5a3b647d1a851fead67c32c9d1', 'c'), GNU tar ('-', 466, -5000000000, '982d9e3eb996f559e633f4d194def3761d909f5a3b647d1a851fead67c32c9d1', 'a')
+расхождений не по обещанию: 1
+задание onion17b_spoils_7 завершилось с ошибкой
