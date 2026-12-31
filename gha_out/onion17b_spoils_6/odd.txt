@@ -1,0 +1,28 @@
+  4284 одно и то же
+  2159 отказали обе: Disk Os code 2 kind NotFound message No such file or directo
+   516 отказали обе: Archive Pax
+   407 отказали обе: Archive Short
+   347 отказ по обещанию: Archive(Short)
+   347 отказали обе: Outside
+   346 отказали обе: Disk Os code 21 kind IsADirectory message Is a directory
+   304 пропущен путь наружу
+   244 отказали обе: Disk Os code 1 kind PermissionDenied message Operation not p
+   210 отказ по обещанию: AlreadyExists
+   186 отказ по обещанию: IsADirectory
+   166 отказали обе: Disk Os code 20 kind NotADirectory message Not a directory
+   149 отказали обе: Archive Unsupported
+   145 отказ по обещанию: Unsupported
+    97 отказали обе: Disk Os code 17 kind AlreadyExists message File exists
+    34 причуда GNU tar: вернулась прежняя ссылка наружу
+    24 причуда GNU tar: в закрытую папку второй раз не попасть
+    21 причуда GNU tar: дата папки
+    10 отказали обе: Disk Os code 40 kind FilesystemLoop message Too many levels 
+     2 одно и то же, GNU tar ругался на перекрытое значение
+     1 GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ
+     1 НА ДИСКЕ РАЗНОЕ
+№ 6003209: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Malformed extended header: invalid mtime=
+tar: Extracting contiguous files as regular files
+tar: 3/c: Unknown file type 'Z', extracted as normal file
+tar: Exiting with failure status due to previous errors
+№ 6008580: НА ДИСКЕ РАЗНОЕ: d/a: наша ('l', 511, 0, '..', None), GNU tar ('-', 0, -1, 'закрыт, 0', 'd/a')
+расхождений не по обещанию: 2
