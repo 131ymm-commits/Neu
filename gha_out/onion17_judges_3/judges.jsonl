@@ -1,0 +1,5 @@
+{"change": "", "piece": "gzip", "caught": 57, "all": 62}
+{"change": "", "piece": "safepath", "caught": 2, "all": 2}
+{"change": "", "piece": "tarwalk", "caught": 25, "all": 34}
+{"change": "проверка пропускается", "piece": "bits", "caught": 25, "all": 26}
+{"change": "проверки выключены настройкой", "piece": "tarwalk", "caught": 21, "all": 34}
