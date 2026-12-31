@@ -107,3 +107,31 @@ tar: Exiting with failure status due to previous errors
 проверок 81, порч 613, часть 4 из 12
 готово
 задание onion17b_spoils_4 завершилось с ошибкой
+часть 1
+Loaded image: onion17:latest
+проверок 81, порч 613, часть 4 из 12
+готово
+  4361 одно и то же
+  2158 отказали обе: Disk Os code 2 kind NotFound message No such file or directo
+   524 отказали обе: Archive Pax
+   397 отказали обе: Archive Short
+   350 отказали обе: Outside
+   335 пропущен путь наружу
+   316 отказ по обещанию: Archive(Short)
+   308 отказали обе: Disk Os code 21 kind IsADirectory message Is a directory
+   239 отказали обе: Disk Os code 1 kind PermissionDenied message Operation not p
+   223 отказ по обещанию: AlreadyExists
+   163 отказ по обещанию: IsADirectory
+   159 отказали обе: Disk Os code 20 kind NotADirectory message Not a directory
+   139 отказали обе: Archive Unsupported
+   130 отказ по обещанию: Unsupported
+    98 отказали обе: Disk Os code 17 kind AlreadyExists message File exists
+    30 причуда GNU tar: вернулась прежняя ссылка наружу
+    26 причуда GNU tar: дата папки
+    25 причуда GNU tar: в закрытую папку второй раз не попасть
+    12 отказали обе: Disk Os code 40 kind FilesystemLoop message Too many levels 
+     6 одно и то же, GNU tar ругался на перекрытое значение
+     1 НА ДИСКЕ РАЗНОЕ
+№ 4006731: НА ДИСКЕ РАЗНОЕ: d/a: наша ('l', 511, 0, '..', None), GNU tar ('-', 0, -1, 'закрыт, 0', 'd/a')
+расхождений не по обещанию: 1
+задание onion17b_spoils_4 завершилось с ошибкой
