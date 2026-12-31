@@ -1,0 +1,10 @@
+часть 1
+Loaded image: onion17:latest
+==> gha_out/onion17_steady/whole.txt <==
+whole: повторов 300, ДРОЖАТ: никто
+
+==> gha_out/onion17_steady/disk.txt <==
+disk: повторов 1000, ДРОЖАТ: никто
+
+==> gha_out/onion17_steady/corpus.txt <==
+corpus: повторов 150, ДРОЖАТ: никто
