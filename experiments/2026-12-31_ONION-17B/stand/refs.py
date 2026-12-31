@@ -16,13 +16,21 @@ sys.path.insert(0, str(HERE))
 import cases  # noqa: E402
 
 
+# Где идёт живая программа: сначала там же, где судим; не всё прошло — в образе, как у авторов
+PLACES = {"в коробке судьи": "FROM work17m\n",
+          "в образе как у авторов": "FROM debian:13.1\nRUN apt-get update && apt-get install -y --no-install-recommends locales-all python3 && rm -rf /var/lib/apt/lists/*\n"}
+# Debian 11 ушёл в архив, рецепт авторов к wren_cli без этой строки не собирается
+ARCHIVED = "RUN echo 'deb [check-valid-until=no] http://archive.debian.org/debian bullseye main' > /etc/apt/sources.list\n"
+
+
 def failed(rows: list[dict], got: dict[str, dict]) -> list[str]:
     return [row["id"] for row in rows if not cases.right(row, got[row["id"]])]
 
 
-def live(prog: str, about: dict) -> str:
-    """Живая программа, собранная по рецепту авторов, в том же образе, где судим. Ответ — имя образа."""
-    text = f"{about['build']}\n# Final stage\nFROM work17m\nCOPY --from=builder /build{about['binary']} {about['binary']}\n"
+def live(prog: str, about: dict, base: str) -> str:
+    """Живая программа, собранная по рецепту авторов. Ответ — имя образа."""
+    recipe = about["build"].replace("FROM debian:11 AS builder\n", "FROM debian:11 AS builder\n" + ARCHIVED)
+    text = f"{recipe}\n# Final stage\n{base}COPY --from=builder /build{about['binary']} {about['binary']}\n"
     with tempfile.TemporaryDirectory() as empty:
         done = subprocess.run(["docker", "build", "-q", "-t", f"live-{prog}", "-f", "-", empty], input=text, capture_output=True, text=True, timeout=3 * 3600)
     if done.returncode:
@@ -38,13 +46,17 @@ def truth(stand: Path, progs: list[str]) -> dict:
         with tempfile.TemporaryDirectory() as empty:
             silent = failed(closed, cases.ask(Path(empty), ["/usr/bin/true"], closed))
             row = found[prog] = {"открытых": len(opened), "закрытых": len(closed), "молчащая проходит закрытых": len(closed) - len(silent)}
-            try:
-                image = live(prog, about)
-                first, second = (cases.ask(Path(empty), about["run"], rows, image=image, env=around) for _ in range(2))
-                row["живая не прошла"] = {"оба раза": sorted(set(failed(rows, first)) & set(failed(rows, second))), "один раз из двух": sorted(set(failed(rows, first)) ^ set(failed(rows, second)))}
-                row["опоздала"] = sum(one["late"] for got in (first, second) for one in got.values())
-            except (RuntimeError, subprocess.SubprocessError) as error:
-                row["сбой"] = str(error)[-1500:]
+            for where, base in PLACES.items():
+                try:
+                    image = live(prog, about, base)
+                    first, second = (cases.ask(Path(empty), about["run"], rows, image=image, env=around) for _ in range(2))
+                except (RuntimeError, subprocess.SubprocessError) as error:
+                    row[where] = {"сбой": str(error)[-1500:]}
+                    continue
+                bad = [set(failed(rows, got)) for got in (first, second)]
+                row[where] = {"не прошла оба раза": sorted(bad[0] & bad[1]), "не прошла один раз из двух": sorted(bad[0] ^ bad[1]), "опоздала": sum(one["late"] for got in (first, second) for one in got.values())}
+                if not bad[0] | bad[1]:
+                    break
         print(prog, json.dumps(row, ensure_ascii=False), flush=True)
     return found
 
