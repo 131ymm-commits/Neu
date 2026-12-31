@@ -1,0 +1,16 @@
+[package]
+name = "tarhead"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+tarnum.workspace = true
+
+[dev-dependencies]
+tar.workspace = true
+
+[features]
+# не принимать контрольную сумму, посчитанную по байтам со знаком (так писали старые программы)
+strict-sum = []

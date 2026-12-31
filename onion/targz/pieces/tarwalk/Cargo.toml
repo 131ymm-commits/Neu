@@ -1,0 +1,13 @@
+[package]
+name = "tarwalk"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+pax.workspace = true
+tarhead.workspace = true
+
+[dev-dependencies]
+tar.workspace = true

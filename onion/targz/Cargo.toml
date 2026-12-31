@@ -1,0 +1,31 @@
+# Распаковщик tar.gz, собранный из кусков (ONION-17, шаг 1). Каждый кусок — отдельный пакет: обещание, тело, проверки.
+[workspace]
+resolver = "3"
+members = ["pieces/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+bits = { path = "pieces/bits" }
+crc32 = { path = "pieces/crc32" }
+gzip = { path = "pieces/gzip" }
+huffman = { path = "pieces/huffman" }
+inflate = { path = "pieces/inflate" }
+pax = { path = "pieces/pax" }
+safepath = { path = "pieces/safepath" }
+tarhead = { path = "pieces/tarhead" }
+tarnum = { path = "pieces/tarnum" }
+tarwalk = { path = "pieces/tarwalk" }
+unpack = { path = "pieces/unpack" }
+# живые образцы — только для проверок
+flate2 = { version = "1.2.0", default-features = false, features = ["rust_backend"] }
+miniz_oxide = "0.9.1"
+tar = { version = "0.4.47", default-features = false }
+
+[profile.dev]
+opt-level = 1
+debug = 1
