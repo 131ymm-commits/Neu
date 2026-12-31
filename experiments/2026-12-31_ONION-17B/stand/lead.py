@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 import sys
 import time
@@ -39,7 +40,7 @@ def client(asked: argparse.Namespace, stand_of) -> object:
         import stub17b
         return stub17b.Client(asked.stub, stand_of)
     import anthropic
-    return anthropic.Anthropic(max_retries=0, timeout=600.0)
+    return anthropic.Anthropic(api_key=os.environ.pop("ANTHROPIC_API_KEY"), max_retries=0, timeout=600.0)  # из окружения ключ убран: дочерние процессы его не видят
 
 
 def main() -> None:

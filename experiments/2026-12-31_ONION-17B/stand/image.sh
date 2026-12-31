@@ -31,6 +31,7 @@ mv "$W/x/rust-vendor" "$OUT/crates"
 tar xzf "$W/uu.tar.gz" -C "$W/x"
 mv "$W"/x/uutils-coreutils-*/src/uu "$OUT/utils"
 rm -rf "$OUT"/utils/*/{BENCHMARKING.md,benches,LICENSE}
+find "$OUT/utils" -xtype l -delete
 for pack in uucore:$UUCORE uucore_procs:$PROCS; do
   name=${pack%%:*}
   tar xzf "$W/$name.crate" -C "$OUT/crates" && mv "$OUT/crates/$name-0.8.0" "$OUT/crates/$name"

@@ -6,7 +6,8 @@ import sys
 import uuid
 from pathlib import Path
 
-OLD = Path(__file__).resolve().parents[2] / "2026-12-25_ONION-01" / "bench"
+HERE = Path(__file__).resolve().parent
+OLD = HERE.parents[1] / "2026-12-25_ONION-01" / "bench"
 sys.path.insert(0, str(OLD))
 from box import Docker, _run  # noqa: E402
 
@@ -14,9 +15,9 @@ SECONDS = 180
 
 
 class Writer(Docker):
-    """hidden — что в этой коробке закрыто: программа, которую пишут, и её близнецы. stand_in — чем их подменить, чтобы оболочка работала."""
+    """hidden — чего в этой коробке нет: программы, которую пишут, и её близнецов. На их месте absent.sh, а у переваривающего — BusyBox, чтобы оболочка работала."""
 
-    def open(self, work: Path, build: Path, read: dict[str, Path], hidden: list[str], stand_in: Path = Path("/dev/null"), image: str = "work17b", cpus: int = 2) -> str:
+    def open(self, work: Path, build: Path, read: dict[str, Path], hidden: list[str], stand_in: Path = HERE / "absent.sh", image: str = "work17b", cpus: int = 2) -> str:
         name = "onion17b-" + uuid.uuid4().hex[:12]
         mounts = [(work, "/work", "rw"), (build, "/build", "rw"), (OLD / "inside", "/opt/bench", "ro")]
         mounts += [(folder, place, "ro") for place, folder in read.items()]

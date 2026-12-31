@@ -126,7 +126,7 @@ def judge(stand: Stand, prog: str, build: Path, cases: list[dict]) -> dict[str, 
 
 
 def compile(stand: Stand, name: str) -> tuple[bool, str]:
-    done = stand.box.sh(name, "cd /work && cargo build --release 2>&1 | tail -n 80; exit ${PIPESTATUS[0]}", 600)
+    done = stand.box.sh(name, "cd /work && cargo build --release 2>&1", 600)  # без tail и head: в коробке их может не быть
     return done["code"] == 0, done["text"]
 
 

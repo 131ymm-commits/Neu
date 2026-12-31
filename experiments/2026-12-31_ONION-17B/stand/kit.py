@@ -59,7 +59,7 @@ def flaws(work: Path) -> list[str]:
 
 
 def tested(stand: bench.Stand, box: str) -> tuple[bool, str]:
-    done = stand.box.sh(box, "cd /work && cargo test 2>&1 | tail -n 70; exit ${PIPESTATUS[0]}", 600)
+    done = stand.box.sh(box, "cd /work && cargo test 2>&1", 600)
     return done["code"] == 0, done["text"]
 
 

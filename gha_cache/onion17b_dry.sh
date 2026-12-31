@@ -3,6 +3,7 @@
 # частей: 2
 # вместе: 2
 # ONION-17B, сухой прогон всей цепочки на заглушках: приговоры, переваривание с приёмкой, счёт, мощность. Бесплатно, моделей нет.
+# Попытка 2: стенд больше не зовёт tail и head там, где они спрятаны.
 set -eo pipefail
 OUT=$PWD/$1
 E=$PWD/experiments/2026-12-31_ONION-17B
@@ -13,8 +14,10 @@ date -u +%T
 if [ "$2" = 1 ]; then
   bash "$E/stand/image.sh" "$K/kit"
   date -u +%T
-  python3 "$E/stand/dry.py" "$K/kit" "$K/kept.json" "$K/runs" | tee "$OUT/dry.txt"
+  code=0; python3 "$E/stand/dry.py" "$K/kit" "$K/kept.json" "$K/runs" 2>&1 | tee "$OUT/dry.txt" || code=$?
+  (cd "$K" && find runs -name run.json -exec cp --parents {} "$OUT/" \;)
   python3 "$E/stand/peek.py" "$K"/runs/spy/*/talk.json.xz | tee "$OUT/spy.txt"
+  [ "$code" = 0 ]
 else
   bash "$E/stand/image.sh" "$K/kit" порчи
   date -u +%T
