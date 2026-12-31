@@ -19,8 +19,8 @@ import cases  # noqa: E402
 # Где идёт живая программа: сначала там же, где судим; не всё прошло — в образе, как у авторов
 PLACES = {"в коробке судьи": "FROM work17m\n",
           "в образе как у авторов": "FROM debian:13.1\nRUN apt-get update && apt-get install -y --no-install-recommends locales-all python3 && rm -rf /var/lib/apt/lists/*\n"}
-# Debian 11 ушёл в архив, рецепт авторов к wren_cli без этой строки не собирается
-ARCHIVED = "RUN echo 'deb [check-valid-until=no] http://archive.debian.org/debian bullseye main' > /etc/apt/sources.list\n"
+# Рецепт авторов к wren_cli стоит на Debian 11, и apt-get update там 31.12.2026 падает. Строка закрывает обе вероятные причины: просроченные списки и переезд в архив
+ARCHIVED = """RUN echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99old; apt-get update || { echo 'deb [trusted=yes] http://archive.debian.org/debian bullseye main' > /etc/apt/sources.list; apt-get update; }\n"""
 
 
 def failed(rows: list[dict], got: dict[str, dict]) -> list[str]:
@@ -32,9 +32,9 @@ def live(prog: str, about: dict, base: str) -> str:
     recipe = about["build"].replace("FROM debian:11 AS builder\n", "FROM debian:11 AS builder\n" + ARCHIVED)
     text = f"{recipe}\n# Final stage\n{base}COPY --from=builder /build{about['binary']} {about['binary']}\n"
     with tempfile.TemporaryDirectory() as empty:
-        done = subprocess.run(["docker", "build", "-q", "-t", f"live-{prog}", "-f", "-", empty], input=text, capture_output=True, text=True, timeout=3 * 3600)
+        done = subprocess.run(["docker", "build", "--progress", "plain", "-t", f"live-{prog}", "-f", "-", empty], input=text, capture_output=True, text=True, timeout=3 * 3600)
     if done.returncode:
-        raise RuntimeError(done.stderr[-1500:])
+        raise RuntimeError(done.stderr[-5000:])
     return f"live-{prog}"
 
 
@@ -51,7 +51,7 @@ def truth(stand: Path, progs: list[str]) -> dict:
                     image = live(prog, about, base)
                     first, second = (cases.ask(Path(empty), about["run"], rows, image=image, env=around) for _ in range(2))
                 except (RuntimeError, subprocess.SubprocessError) as error:
-                    row[where] = {"сбой": str(error)[-1500:]}
+                    row[where] = {"сбой": str(error)[-5000:]}
                     continue
                 bad = [set(failed(rows, got)) for got in (first, second)]
                 row[where] = {"не прошла оба раза": sorted(bad[0] & bad[1]), "не прошла один раз из двух": sorted(bad[0] ^ bad[1]), "опоздала": sum(one["late"] for got in (first, second) for one in got.values())}
