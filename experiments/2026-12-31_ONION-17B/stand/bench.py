@@ -7,6 +7,7 @@ import os
 import re
 import shutil
 import subprocess
+import tarfile
 import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -54,6 +55,10 @@ class Stand:
         """Сырьё, одинаковое для всех: пишущих с базой, без базы и для того, кто базу делает."""
         return {"/opt/crates": self.kit / "crates", "/opt/PACKAGES.txt": self.kit / "PACKAGES.txt", "/opt/utils": self.kit / "utils"}
 
+    def needs(self, arm: str) -> dict[str, Path]:
+        """Что нужно для чистой сборки программы."""
+        return self.material() | ({"/kit": self.pieces} if arm == "kit" else {})
+
 
 def hidden(prog: str) -> list[str]:
     """Кто из программ набора есть в образе живым: у того, кто её пишет, её нет. У cprepro это препроцессор gcc; собирать Rust он не нужен."""
@@ -61,21 +66,25 @@ def hidden(prog: str) -> list[str]:
     return {"sed": ["/usr/bin/sed"], "numfmt": ["/usr/bin/numfmt"], "cprepro": [f"{gcc}/cc1", f"{gcc}/cc1plus"]}.get(prog, [])
 
 
-def prepare(stand: Stand, prog: str, arm: str, place: Path) -> tuple[str, dict[str, Path], dict[str, Path]]:
-    """Рабочая папка. Ответ: задание, что видит пишущий и что нужно для чистой сборки."""
+def vendor(work: Path) -> None:
+    """Пакеты cargo берёт из папки, а не из сети."""
+    (work / ".cargo").mkdir(exist_ok=True)
+    (work / ".cargo" / "config.toml").write_text(VENDORED)
+
+
+def prepare(stand: Stand, prog: str, arm: str, place: Path) -> tuple[str, dict[str, Path]]:
+    """Рабочая папка. Ответ: задание и что видит пишущий."""
     opened, _ = stand.sides(prog)
     work, shown = place / "work", place / "cases"
     (work / "src").mkdir(parents=True)
-    (work / ".cargo").mkdir()
     (work / "Cargo.toml").write_text(EMPTY.format(prog))
-    (work / ".cargo" / "config.toml").write_text(VENDORED)
+    vendor(work)
     (work / "src" / "main.rs").write_text("fn main() {}\n")
     cases.lay(opened, shown, f"/build/release/{prog}")
-    build = stand.material() | ({"/kit": stand.pieces} if arm == "kit" else {})
     kit = texts.KIT.format(shelf=(stand.pieces / "README.md").read_text()) if arm == "kit" else ""
     about = stand.about[prog]["about"].strip()
     task = texts.TASK.format(name=prog, count=len(opened), about=about + "\n" if about else "", packages=(stand.kit / "packages.md").read_text().strip(), kit=kit)
-    return task, build | {"/docs": stand.kit / "mirror" / "mc" / prog / "docs", "/cases": shown}, build
+    return task, stand.needs(arm) | {"/docs": stand.kit / "mirror" / "mc" / prog / "docs", "/cases": shown}
 
 
 def compile(stand: Stand, box: str) -> tuple[bool, str]:
@@ -208,25 +217,21 @@ def summary(record: dict) -> dict:
 
 
 def run(stand: Stand, prog: str, arm: str, repeat: int) -> dict:
-    """Прогон целиком: программа пишется, собирается начисто и судится. Деньги кончаются и посреди правки, поэтому судится лучшее из двух: последнее состояние или то, с которым прошло больше открытых случаев."""
+    """Прогон целиком: программа пишется, собирается начисто и судится. Деньги кончаются и посреди правки, поэтому судится лучшее из двух: последнее состояние или то, с которым прошло больше открытых случаев.
+    Все состояния, на которых счёт становился лучше, остаются в записи: steps.py узнаёт по ним, что давала каждая часть денег."""
     who, place = f"{prog}-{arm}-{repeat}", Path(tempfile.mkdtemp(prefix="onion17b-"))
     try:
-        work, build, best = place / "work", place / "build", place / "best"
+        work, build, steps = place / "work", place / "build", place / "steps"
         build.mkdir()
-        task, sees, needs = prepare(stand, prog, arm, place)
-
-        def remember() -> None:
-            shutil.rmtree(best, ignore_errors=True)
-            keep(work, best)
-            (best / ".cargo").mkdir(parents=True)
-            (best / ".cargo" / "config.toml").write_text(VENDORED)
+        steps.mkdir()
+        task, sees = prepare(stand, prog, arm, place)
 
         def check() -> str:
             share, said = checks(stand, prog, box, build)
             progress.scored(share)
             return said
 
-        progress, box = loop.Progress(stand.max_cost, remember), stand.box.open(work, build, sees, hidden(prog))
+        progress, box = loop.Progress(stand.max_cost, lambda number: keep(work, steps / str(number))), stand.box.open(work, build, sees, hidden(prog))
         try:
             record = loop.run(stand.client, stand.purse, stand.model, who, task, hands(stand, box, check), system=texts.SYSTEM,
                               max_calls=stand.max_calls, max_cost=stand.max_cost, max_context=stand.max_context, reply=stand.reply, effort=stand.effort, progress=progress)
@@ -235,11 +240,16 @@ def run(stand: Stand, prog: str, arm: str, repeat: int) -> dict:
         folder = stand.out / who          # программа и переписка — в запись до приговора: сорвись он, оплаченное не пропадёт
         keep(work, folder / "program")
         pack(folder / "talk.json.xz", {"задание": task, "вызовы": record["вызовы"], "переписка": brief(record["переписка"])})
-        judged = verdict(stand, prog, work, needs, place / "clean") | {"судили": "последнее"}
+        with tarfile.open(folder / "steps.tar.xz", "w:xz") as saved:
+            saved.add(steps, "steps")
+        judged = verdict(stand, prog, work, stand.needs(arm), place / "clean") | {"судили": "последнее"}
         if progress.best and progress.best > judged["верно"]["открытые"] / judged["случаев"]["открытые"]:
+            best = steps / str(len(progress.steps))
             keep(best, folder / "best")
-            judged = verdict(stand, prog, best, needs, place / "clean-best") | {"судили": "лучшее"}
-        row = {"программа": prog, "ветвь": arm, "повтор": repeat} | summary(record) | judged
+            vendor(best)
+            other = verdict(stand, prog, best, stand.needs(arm), place / "clean-best") | {"судили": "лучшее"}
+            judged = max(judged, other, key=lambda one: one["верно"]["открытые"])       # поровну — последнее: копия без больших файлов могла и не собраться
+        row = {"программа": prog, "ветвь": arm, "повтор": repeat} | summary(record) | {"шаги": progress.steps} | judged
         pack(folder / "got.json.xz", {"вышло": row.pop("вышло", {})})
         (folder / "run.json").write_text(json.dumps(row, ensure_ascii=False, indent=1) + "\n")
         return row

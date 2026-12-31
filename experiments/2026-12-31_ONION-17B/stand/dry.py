@@ -48,7 +48,7 @@ def main() -> None:
     for who, row in write("theirs", ["gron", "dirname", "rev"]).items():
         must(row["собралась"] and row["верно"] == row["случаев"], f"{who}: верная программа, {row['верно']} из {row['случаев']} {row.get('сборка', '')[-600:]}")
     # бросившую работу просят продолжить; переполненный счёт кончается сводкой, и работа идёт дальше; сломанное напоследок заменено лучшим состоянием
-    for scenario, prog, how in (("quits", "gron", lambda row: row["уговоров"] == 1), ("long", "dirname", lambda row: row["счетов"] == 2 and row["сводок"] == 1), ("ruins", "rev", lambda row: row["судили"] == "лучшее" and (out / scenario / "rev-crates-1" / "best").exists())):
+    for scenario, prog, how in (("quits", "gron", lambda row: row["уговоров"] == 1), ("long", "dirname", lambda row: row["счетов"] == 2 and row["сводок"] == 1 and not (out / "long" / "dirname-crates-1" / "program" / "early").exists()), ("ruins", "rev", lambda row: row["судили"] == "лучшее" and (out / scenario / "rev-crates-1" / "best").exists())):
         row = write(scenario, [prog])[f"{prog}-crates-1"]
         must(row["верно"] == row["случаев"] and how(row), f"{scenario}: {prog}, верно {row['верно']} из {row['случаев']}, уговоров {row['уговоров']}, счетов {row['счетов']}, судили {row['судили']}")
     # выученные примеры: открытые проходят все, закрытые — почти никакие
@@ -61,14 +61,24 @@ def main() -> None:
     must(len(rows) == 2 and all(row["собралась"] and not row["верно"]["закрытые"] for row in rows.values()), f"поток без конца: {({who: row['верно'] for who, row in rows.items()})}")
     write("cat", plan["проба"])
 
+    def later(name: str, *more: str) -> dict[str, list[list[float]]]:
+        subprocess.run([sys.executable, "-B", str(HERE / "steps.py"), str(kit), str(out / name), str(out / f"steps-{name}.json"), *more], check=True)
+        return json.loads((out / f"steps-{name}.json").read_text())
+
+    # состояния по мере трат: последнее запомненное судится так же, как судился сам прогон
+    for name in ("ruins", "learnt"):
+        for who, line in later(name).items():
+            row = json.loads((out / name / who / "run.json").read_text())
+            must(len(line) == len(row["шаги"]) == 1 and line[-1][1:] == [row["верно"][side] / row["случаев"][side] for side in ("открытые", "закрытые")] and 0 < line[-1][0] <= row["цена"], f"{name}: {who}, состояния {line}")
+
     # переваривание: из семи кусков приняты два честных; сломанное под конец заменено последним целым, сломанное на починке — принятым до неё; сохранённую работу можно принять заново
     saved = ("--from", str(out / "digest" / "work-переваривание"))
     for name, scenario, states, best, more in (("digest", "digest", ["последнее", "последнее"], "починка", ()), ("wreck", "wreck", ["последнее целое", "последнее"], "переваривание", ()), ("again", "digest", ["последнее", "последнее"], "починка", saved)):
         lead("digest", name, "--errors", str(out / "cat"), "--stub", scenario, *more)
         found, base = json.loads((out / name / "digest.json").read_text()), out / name / "kit"
         seen = [found["шаги"][step]["приёмка"]["состояние"] for step in ("переваривание", "починка")]
-        must(found["база готова"] and found["куски"] == ["joined", "squeezed"] and found["взято после"] == best and seen == states and ("цена" in found["шаги"]["переваривание"]) == (not more),
-             f"{name}: куски {found['куски']}, выброшены {found['выброшены']}, взято после «{found['взято после']}», состояния {seen}")
+        must(found["база готова"] and found["куски"] == ["joined", "squeezed"] and found["взято после"] == best and seen == states and found["шаги"]["переваривание"].get("уговоров") == (None if more else 2),
+             f"{name}: куски {found['куски']}, выброшены {found['выброшены']}, взято после «{found['взято после']}», состояния {seen}, уговоров {found['шаги']['переваривание'].get('уговоров')}")
         shelf = (base / "README.md").read_text() if base.exists() else ""
         must((base / "src" / "lib.rs").read_text() == "pub mod joined;\npub mod squeezed;\n" and [line.split("`")[1] for line in shelf.splitlines() if line.startswith("- ")] == ["joined", "squeezed"] and "one line made of many" in shelf,
              f"{name}: в списке и в lib.rs только принятые")
@@ -78,8 +88,12 @@ def main() -> None:
     for prog, how in (("choose", "позван"), ("cal", "переписан")):
         row = rows[f"{prog}-kit-1"]
         must(row["собралась"] and row["куски"].get("joined", "").startswith(how), f"{prog}: кусок базы {row['куски']}, собралась {row['собралась']} {row.get('сборка', '')[-600:]}")
+    line = later("reuse", *pieces)
+    must(sorted(line) == sorted(rows) and all(one[-1][2] == rows[who]["верно"]["закрытые"] / rows[who]["случаев"]["закрытые"] for who, one in line.items()), f"состояния программ с базой: {line}")
     write("spy", ["sed", "numfmt", "cprepro"], "--arms", "crates,kit", *pieces)
-    write("cat", plan["проверка"], "--arms", "crates,kit", "--repeats", "1,2", *pieces, name="main")
+    write("cat", plan["проверка"], "--arms", "crates,kit", *pieces, name="main")
+    line = later("main", *pieces, "--threads", "4")
+    must(len(line) == 2 * len(plan["проверка"]), f"состояния основного прогона: {len(line)}")
     sys.exit(bool(wrong))
 
 

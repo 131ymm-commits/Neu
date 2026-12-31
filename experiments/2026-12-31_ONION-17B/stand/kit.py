@@ -25,6 +25,7 @@ MODEL = "claude-sonnet-5-6"
 FIRST, REPAIR = 1.7, 0.6                # доллары: на переваривание и на починку после приёмки
 MEMORY = 100_000, 50_000                # слов в одном счёте на том и другом шаге: предупреждение о деньгах приходит на 70 %, а обрыв — когда не хватит на перечитывание счёта
 CALLS, REPLY = 120, 16_000
+CPUS, ROOM = 4, "12g"                   # база делается одна, раннер свободен: чем короче проверка, тем реже пропадает кеш модели, он живёт пять минут
 LATEST = 3.5 * 3600                     # секунд от начала; позже починку не начинаем: задание живёт меньше шести часов
 NOTICED = 0.75                          # какую долю порч обязан заметить судья куска
 MOST = 40                               # порч на кусок, не больше
@@ -107,12 +108,14 @@ def green(stand: bench.Stand, box: str, work: Path, inside: str = "/work") -> tu
         named = guilty(said, kinds) if done["code"] or "warning" in kinds else []
         if done["code"] or named:
             return dict.fromkeys(named or [""], why), said
-    bad = {}
-    for name in pieces(work):
+
+    def judge(name: str) -> str:
         done = stand.box.sh(box, f"cd {inside} && timeout {JUDGE} cargo test --test {name} 2>&1", JUDGE + 60)
-        if done["code"]:
-            bad[name] = f"its judge did not finish in {JUDGE} seconds" if done["code"] == 124 else "its judge fails:\n" + done["text"][-1500:]
-    return bad, ""
+        return "" if not done["code"] else f"its judge did not finish in {JUDGE} seconds" if done["code"] == 124 else "its judge fails:\n" + done["text"][-1500:]
+
+    names = pieces(work)
+    with ThreadPoolExecutor(LANES) as pool:
+        return {name: why for name, why in zip(names, pool.map(judge, names)) if why}, ""
 
 
 def checks(stand: bench.Stand, box: str, state: Path, build: Path, spare: Path) -> str:
@@ -200,7 +203,7 @@ def trial(stand: bench.Stand, state: Path, place: Path) -> dict:
     out = {name: "; ".join(lines) for name, lines in flaws(copy).items() if name}
     for name in out:
         drop(copy, name)
-    box = stand.box.open(copy, build, stand.material() | {"/opt/stand": bench.desk.HERE}, bench.hidden("sed"), "mutants17m", 4, "12g")
+    box = stand.box.open(copy, build, stand.material() | {"/opt/stand": bench.desk.HERE}, bench.hidden("sed"), "mutants17m", CPUS, ROOM)
     try:
         lost, words = whole(stand, box, copy)
         out |= lost
@@ -271,9 +274,10 @@ def digest(stand: bench.Stand, errors: Path, start: Path | None = None) -> dict:
     for step, limit, memory in zip(("переваривание", "починка"), (FIRST, REPAIR), MEMORY):
         row = {}
         if step == "починка" or not start:
-            box = stand.box.open(work, build, stand.material() | {"/opt/errors.txt": place / "errors.txt"}, bench.hidden("sed"))
+            box = stand.box.open(work, build, stand.material() | {"/opt/errors.txt": place / "errors.txt"}, bench.hidden("sed"), "work17m", CPUS, ROOM)
             try:
-                record = loop.run(stand.client, stand.purse, MODEL, step, task, bench.hands(stand, box, lambda: checks(stand, box, work, build, spare)), system=texts.DIGEST_SYSTEM, max_calls=CALLS, max_cost=limit, max_context=memory, reply=REPLY, effort=stand.effort)
+                record = loop.run(stand.client, stand.purse, MODEL, step, task, bench.hands(stand, box, lambda: checks(stand, box, work, build, spare)), system=texts.DIGEST_SYSTEM, max_calls=CALLS, max_cost=limit, max_context=memory, reply=REPLY, effort=stand.effort,
+                                  progress=loop.Half(limit) if step == "переваривание" else None)
                 bench.pack(stand.out / f"{step}.json.xz", {"задание": task, "вызовы": record["вызовы"], "переписка": bench.brief(record["переписка"])})
                 row = bench.summary(record)
             finally:                    # что бы ни случилось дальше, оплаченная работа уже лежит в итоге

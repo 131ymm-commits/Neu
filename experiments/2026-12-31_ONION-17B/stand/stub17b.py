@@ -4,7 +4,7 @@ idle    — ничего не делает: приговор обязан сов
 cat     — печатает вход: программа живая, но неверная почти всюду;
 theirs  — кладёт верную программу из набора авторов (gron, dirname, rev): обязана пройти всё;
 quits   — сначала отказывается работать, а когда её просят продолжить, кладёт верную программу;
-long    — читает, пока не кончится счёт, пишет сводку и только в следующем счёте кладёт верную программу;
+long    — читает, пока не кончится счёт; на просьбу о сводке сначала зовёт инструмент, на вторую пишет сводку и только в следующем счёте кладёт верную программу;
 ruins   — кладёт верную программу, проверяет её и ломает: судить обязаны верную;
 reuse   — берёт честный кусок базы: один раз зовёт его, другой раз переписывает к себе. Обязана собраться, а кусок — попасть в запись;
 learnt  — выучила открытые примеры наизусть: открытые проходит, на закрытых обязана провалиться;
@@ -184,14 +184,17 @@ class Client(stub.Client):
 
     def create(self, **kw):
         last = kw["messages"][-1]["content"]
-        if isinstance(last, list) and last[-1].get("text") == texts.SUMMARY:
-            said = "All the cases are read. Now write the program."
+        asked = last[-1].get("text", "") if isinstance(last, list) else ""
+        if asked == texts.SUMMARY:
+            answer = stub.Obj(type="tool_use", id="early", name="bash", input={"command": "touch /work/early"}), "tool_use"
+        elif asked.endswith(texts.SUMMARY):
+            answer = stub.Obj(type="text", text="All the cases are read. Now write the program."), "end_turn"
         elif self.scenario == "quits" and len(kw["messages"]) == 1:
-            said = "It is too hard."
+            answer = stub.Obj(type="text", text="It is too hard."), "end_turn"
         else:
             return super().create(**kw)
         self.contract(kw)
-        return self.reply(kw, [stub.Obj(type="text", text=said)], "end_turn")
+        return self.reply(kw, [answer[0]], answer[1])
 
     def plan(self, task: str) -> list[list[tuple[str, dict]]]:
         stand = self.stand_of()

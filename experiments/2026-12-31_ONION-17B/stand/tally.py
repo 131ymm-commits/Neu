@@ -1,8 +1,7 @@
-"""Счёт: промахи, цена, правило остановки и вердикт. Все правила плана — здесь, руками ничего не решается.
+"""Счёт: промахи, цена и вердикт. Все правила плана — здесь, руками ничего не решается.
 
-tally.py room ПАПКА…                   — сколько промахов и денег у ветвей (для пробы)
-tally.py look ПАПКА…                   — после первого прохода: платить ли за второй
-tally.py test ПАПКА… --digest ДОЛЛАРЫ  — вердикт
+tally.py room ПАПКА…                                      — сколько промахов и денег у ветвей (для пробы)
+tally.py test ПАПКА… --digest ДОЛЛАРЫ [--steps ФАЙЛЫ…]    — вердикт; по итогам steps.py — ещё и когда окупится база
 """
 from __future__ import annotations
 
@@ -20,7 +19,6 @@ T95 = [12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.
 HALF, THIRD = 0.5, 2 / 3                 # сколько надо выиграть: вдвое меньше промахов или на треть дешевле
 DEARER, DEAREST = 1.25, 1.5              # выиграв в промахах, не переплатить: в точке не дороже чем на четверть, на краю интервала — в полтора раза
 WORSE, WORST = 0.02, 0.06                # выиграв в цене, не ошибаться чаще: в точке не больше чем на 2 пункта, на краю — на 6
-HOPE_ERRORS, HOPE_PRICE = 0.75, 0.83     # первый проход хуже этого по обоим счетам — за второй не платим
 SPOILED = ("кошелёк", "сбой API")        # оборвалось не по вине модели: прогон и его пара в счёт не идут
 
 
@@ -97,42 +95,41 @@ def failure(seen: dict) -> bool:
     return seen["доля промахов, разница"]["точка"] >= 0 and seen["цена, разница"]["точка"] >= 0
 
 
-def hopeless(seen: dict) -> bool:
-    return seen["промахов во сколько раз"]["точка"] > HOPE_ERRORS and seen["денег во сколько раз"]["точка"] > HOPE_PRICE
-
-
 def table(found: dict[str, list[tuple[dict, dict]]]) -> tuple[tuple[list[float], list[float]], tuple[list[float], list[float]]]:
     """Доли промахов и цены: по программе — среднее её проходов."""
     return tuple(tuple([mean(what(pair[side]) for pair in runs) for runs in found.values()] for side in (0, 1)) for what in (missed, lambda row: row["цена"]))
 
 
-def attempts(runs: list[dict]) -> dict:
-    """Несколько попыток простой ветви: берётся та, что прошла больше открытых примеров, при равенстве — первая; платится за все."""
-    best = max(runs, key=lambda row: (row["верно"]["открытые"] / row["случаев"]["открытые"], -row["повтор"]))
-    return best | {"цена": sum(row["цена"] for row in runs)}
+def payback(found: dict[str, list[tuple[dict, dict]]], steps: dict[str, list[list[float]]], digest: float) -> dict:
+    """Цена базы — из кошелька ветви с базой: каждую её программу останавливаем раньше и смотрим, что к тому времени было готово. Простая ветвь работает до конца."""
+    def by(row: dict, money: float) -> float:
+        """Промахи программы, если остановить её, потратив money: судится последнее запомненное состояние. Доработала до конца — её настоящий итог."""
+        if money >= row["цена"]:
+            return missed(row)
+        ready = [1 - closed for spent, _, closed in steps["{программа}-{ветвь}-{повтор}".format(**row)] if spent <= money]
+        return ready[-1] if ready else 1.0
+
+    ours, base = ([pair[side] for runs in found.values() for pair in runs] for side in (0, 1))
+    full, paid = mean(map(missed, base)), mean(row["цена"] for row in base)
+    line, enough = {}, None
+    for money in [cent / 100 for cent in range(1, 18)]:
+        errors, price = mean(by(row, money) for row in ours), mean(min(row["цена"], money) for row in ours)
+        line[f"{money:.2f}"] = {OURS: errors, BASE: mean(by(row, money) for row in base)}
+        if errors <= full and price < paid and (enough is None or digest / (paid - price) < enough):
+            enough = digest / (paid - price)
+    left = paid - digest / len(ours)
+    return {"промахи по мере трат": line, "промахи простой ветви в конце": full, "на программу после вычета базы": left, "промахи с базой за эти деньги": mean(by(row, left) for row in ours),
+            "база окупится через программ": math.ceil(round(enough, 6)) if enough is not None else None}
 
 
-def equal(found: dict[str, list[tuple[dict, dict]]], digest: float) -> dict | None:
-    """Столько же денег простой ветви: переваривание делится поровну на программы, а у простой ветви две попытки. Только программы с обоими проходами."""
-    twice = {prog: runs for prog, runs in found.items() if len(runs) > 1}
-    if len(twice) < 2:
-        return None
-    plain = [attempts([base for _, base in runs]) for runs in twice.values()]
-    shares = [mean(missed(ours) for ours, _ in runs) for runs in twice.values()], [missed(row) for row in plain]
-    prices = [mean(ours["цена"] for ours, _ in runs) + digest / len(found) for runs in twice.values()], [row["цена"] for row in plain]
-    return compare(shares, prices)
-
-
-def test(rows: list[dict], digest: float) -> dict:
+def test(rows: list[dict], digest: float, steps: dict | None = None) -> dict:
     found = pairs(rows)
     if not found:
         return {"пар": 0, "вердикт": "сравнивать нечего"}
     shares, prices = table(found)
     seen = compare(shares, prices)
-    saved = mean(prices[1]) - mean(prices[0])
     return {"пар": sum(map(len, found.values())), "программ": len(found), "доля промахов": {OURS: mean(shares[0]), BASE: mean(shares[1])}, "цена программы": {OURS: mean(prices[0]), BASE: mean(prices[1])},
-            "сравнение": seen, "вердикт": verdict(seen), "провал: не вернее и не дешевле": failure(seen), "за те же деньги, у простой две попытки": equal(found, digest),
-            "переваривание окупится через программ": math.ceil(digest / saved) if saved > 0 else None,
+            "сравнение": seen, "вердикт": verdict(seen), "провал: не вернее и не дешевле": failure(seen), "за те же деньги": payback(found, steps, digest) if steps else None,
             "по программам": {prog: {"проходов": len(runs), "промахи": {OURS: x, BASE: y}, "цена": {OURS: c, BASE: b}} for (prog, runs), x, y, c, b in zip(found.items(), *shares, *prices)}}
 
 
@@ -145,9 +142,10 @@ def room(rows: list[dict]) -> dict:
 
 def main() -> None:
     ask = argparse.ArgumentParser()
-    ask.add_argument("what", choices=["room", "look", "test"])
+    ask.add_argument("what", choices=["room", "test"])
     ask.add_argument("folders", nargs="+")
     ask.add_argument("--digest", type=float, default=0.0)
+    ask.add_argument("--steps", type=Path, nargs="*", default=[])
     ask.add_argument("--without", nargs="*", default=[], help="без этих программ: базу сделали с оглядкой на них")
     ask.add_argument("--out")
     asked = ask.parse_args()
@@ -155,8 +153,8 @@ def main() -> None:
     if asked.what == "room":
         found = room(rows)
     else:
-        found = test(rows, asked.digest)
-        found |= {"второй проход": not hopeless(found["сравнение"])} if asked.what == "look" and found["пар"] else {}
+        steps = {who: line for path in asked.steps for who, line in json.loads(path.read_text()).items()}
+        found = test(rows, asked.digest, steps)
         planned = json.loads((Path(__file__).resolve().parent.parent / "plan.json").read_text())["проверка"]
         found["программы без пары"] = sorted(set(planned) - set(found.get("по программам", [])) - set(asked.without))
     found["оборвались"] = [f"{row['программа']}-{row['ветвь']}-{row['повтор']}: {row['конец']}, {row['ошибка']}" for row in rows if row["конец"] in SPOILED]

@@ -1,6 +1,6 @@
 """Все слова, которые получают модели. Две ветви отличаются только абзацем KIT. Слова о продолжении и сдаче — по образцу авторов MirrorCode."""
 
-LIMITS = '''Limits: {calls} tool calls for the whole work, and {reply} tokens for one reply, thinking included: what is over is cut off and lost, so write long files in pieces. Your context holds {context} tokens. When it is full, you write a summary and go on with the task text and that summary alone; the files in /work stay. A full context is not the end of the work. You are told when a limit is near.
+LIMITS = '''Limits: {calls} tool calls and a fixed sum of money for the whole work. The money usually runs out first; you are told when 70 % and 90 % of it is spent. One reply holds {reply} tokens, thinking included: what is over is cut off, so write long files in pieces. Your context holds {context} tokens. When it is full, you write a summary and go on with the task text and that summary alone; the files in /work stay. A full context is not the end of the work.
 '''
 
 SHELL = '''You are a software engineer working in a Linux container that has no network access. Rust 1.101 with cargo is installed; nothing else can be installed.
@@ -9,7 +9,7 @@ Each bash command runs in a new shell; the current directory is kept between com
 
 SYSTEM = SHELL + '''The run_checks tool builds your program, runs all the example cases and reports the failures. Call it as often as you like.
 The example cases are only a part: your work will be judged on other cases of the same program. Never hard-code the examples.
-''' + LIMITS + '''Work until all the example cases pass. If you stop earlier, you are asked to go on, unless 30 % of the money has gone since your best result and brought nothing better; then stop with one short sentence. Do not write documents or features that were not asked for.'''
+''' + LIMITS + '''Work until all the example cases pass, then stop with one short sentence. You may stop earlier only if a later run_checks, 30 % of the money after your best one, is still no better; if you stop before that, you are asked to go on. Do not write documents or features that were not asked for.'''
 
 TASK = '''Rewrite the command-line program `{name}` in Rust. For any input your program must answer exactly as the original does: the same standard output, the same standard error and the same exit code. The flags --version, --license and --help need not match.
 
@@ -54,7 +54,7 @@ Take the material apart and rebuild, in your own short form, what programs of th
   `Example:` a few lines of use that compile;
   `From:` what it was made from;
   `Checked:` against what and on what inputs.
-- /work/tests/<piece>.rs: the judge of the piece. Where a live program or another implementation can say what is right, it compares the piece with it on many inputs, odd ones among them; it does not repeat what you believe. It must finish within 20 seconds.
+- /work/tests/<piece>.rs: the judge of the piece. Where a live program or another implementation can say what is right, it compares the piece with it on many inputs, odd ones among them; it does not repeat what you believe. It must finish within 20 seconds. The judges run side by side, so a judge that needs files makes its own folder, named after the piece.
 
 Only src/, tests/ and the dependencies in Cargo.toml belong to the kit; run_checks and the programmers see nothing else of /work. A piece may not read other files while it is built.
 
@@ -73,21 +73,26 @@ You have already made the kit in /work, and the machine has checked it. Its repo
 
 {report}
 
-Repair it. For each spoil that was not noticed, make the judge of the piece notice it, or simplify the piece so that the place is gone. Delete the pieces that are not worth it: the file, the judge and the line in src/lib.rs. There is money for about fifteen calls, so take the most useful repairs first and put several files into one call. Look at the files first: you remember nothing.'''
+Repair it. For each spoil that was not noticed, make the judge of the piece notice it, or simplify the piece so that the place is gone. Delete the pieces that are not worth it: the file, the judge and the line in src/lib.rs. There is money for about fifteen calls, so take the most useful repairs first and put several files into one call. You start without any memory of making it, so look at the files first.'''
 
 SUMMARY = '''Your context is full. Write a summary of the work now, without calling any tool: from your next reply on you will see only the task text and this summary. Be exact, and stay under 1500 words:
 - what is written in /work: the files, their main parts, what works and what does not yet;
 - what you have learned and would otherwise have to look up again: exact texts, formats, rules, numbers, function signatures;
 - what still fails and why, and what you tried in vain;
-- what to do next, step by step.'''
+- what to do next, step by step.
+Do not call any tools while writing this summary; respond with text only.'''
+
+NOT_WHOLE = '''That was not a whole summary: it was cut off, or a tool was called instead. '''
 
 AGAIN = '''
 
 ---
-You have already worked on this task. Your context was full, so you go on from here with the summary you wrote. The files in /work are as you left them. Tool calls left: {left}.
+You have already worked on this task. Your context was full, so you go on from here with your own summary. The files in /work are as you left them. Left: {money} % of the money and {calls} tool calls.
 
 {summary}'''
 
-NONE = '''(You wrote no summary. Look at the files in /work and call run_checks to see what is still missing.)'''
+NONE = '''(There is no summary. Look at the files in /work and call run_checks to see what is still missing.)'''
+
+MORE = '''{left} % of the money is left. If more pieces would save the programmers work or mistakes, go on with the most useful one. If nothing more is worth adding, stop again with one short sentence.'''
 
 GO_ON = '''The work is not over: {seen}, and {left} % of the money is left. Go on to the next step using your best judgement. If your context gets full, you will go on with your own summary.'''
