@@ -32,3 +32,81 @@ Traceback (most recent call last):
             ^^^^^^^^^^^^^^
 PermissionError: [Errno 13] Permission denied: '/scratch/tmp/tmpqj15fb3d/gnu/d/e'
 задание onion17b_spoils_3 завершилось с ошибкой
+часть 1
+Loaded image: onion17:latest
+tar (GNU tar) 1.34
+  3655 одно и то же
+  2141 отказали обе: Disk Os code 2 kind NotFound message No such file or directo
+   817 GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ
+   517 отказали обе: Archive Pax
+   397 отказали обе: Disk Os code 21 kind IsADirectory message Is a directory
+   383 отказали обе: Archive Short
+   311 отказали обе: Outside
+   305 пропущен путь наружу
+   301 отказ по обещанию: Archive(Short)
+   260 отказали обе: Disk Os code 1 kind PermissionDenied message Operation not p
+   171 отказали обе: Archive Unsupported
+   168 отказ по обещанию: AlreadyExists
+   150 отказали обе: Disk Os code 17 kind AlreadyExists message File exists
+   132 отказали обе: Disk Os code 20 kind NotADirectory message Not a directory
+   129 отказ по обещанию: IsADirectory
+   115 отказ по обещанию: Unsupported
+    19 причуда GNU tar: в закрытую папку второй раз не попасть
+    17 отказали обе: Disk Os code 40 kind FilesystemLoop message Too many levels 
+     6 причуда GNU tar: дата папки
+     3 одно и то же, GNU tar ругался на перекрытое значение
+     2 НА ДИСКЕ РАЗНОЕ
+     1 причуда GNU tar: вернулась прежняя ссылка наружу
+№ 3000001: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: pp/2/a: implausibly old time stamp 1969-12-31 23:59:55
+tar: Extracting contiguous files as regular files
+tar: 3/d/a: implausibly old time stamp 1969-12-31 23:59:55
+tar: Exiting with failure status due to previous errors
+№ 3000012: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: e: implausibly old time stamp 1969-12-31 23:59:55
+tar: Exiting with failure status due to previous errors
+№ 3000054: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: 1/а: implausibly old time stamp 1969-12-31 23:59:55
+tar: Skipping to next header
+tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+№ 3000056: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: A lone zero block at 6
+tar: Exiting with failure status due to previous errors
+№ 3000064: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: 2/b: Unknown file type 'Z', extracted as normal file
+tar: 2/b: implausibly old time stamp 1969-12-31 23:59:55
+tar: Skipping to next header
+tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+№ 3000071: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: 0/d: time stamp 2242-03-16 12:56:39 is 6791209901.068093206 s in the future
+tar: d/e/f: implausibly old time stamp 1969-12-31 23:59:55
+tar: Exiting with failure status due to previous errors
+№ 3000072: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+№ 3000078: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: 1/dnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn: implausibly old time stamp 1969-12-31 23:59:55
+tar: Extracting contiguous files as regular files
+tar: 3/d/a: time stamp 2242-03-16 12:56:39 is 6791209901.055472194 s in the future
+tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+№ 3000096: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Extracting contiguous files as regular files
+tar: 0/d/a: implausibly old time stamp 1969-12-31 23:59:55
+tar: Skipping to next header
+tar: Skipping to next header
+tar: e: time stamp 2242-03-16 12:56:39 is 6791209901.020100673 s in the future
+tar: Exiting with failure status due to previous errors
+№ 3000103: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: a: time stamp 2242-03-16 12:56:39 is 6791209900.999168044 s in the future
+tar: 3/d: Unknown file type 'Z', extracted as normal file
+tar: 3/d: implausibly old time stamp 1969-12-31 23:59:55
+tar: Skipping to next header
+tar: A lone zero block at 12
+tar: Exiting with failure status due to previous errors
+№ 3000105: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: 0/d: implausibly old time stamp 1969-12-31 23:59:55
+tar: Skipping to next header
+tar: Extracting contiguous files as regular files
+tar: Exiting with failure status due to previous errors
+№ 3000130: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+расхождений не по обещанию: 819
+проверок 81, порч 613, часть 3 из 12
+готово
+задание onion17b_spoils_3 завершилось с ошибкой
