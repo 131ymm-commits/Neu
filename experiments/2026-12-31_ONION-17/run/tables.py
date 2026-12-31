@@ -73,5 +73,5 @@ if __name__ == "__main__":
     for kind, one in r["кто видит"].items():
         print(kind, {key: len(value) if isinstance(value, list) else value for key, value in one.items()})
     print({key: value for key, value in p.items() if key != "по кускам"})
-    print(r["итог"], r["решение о выборе"], r["решение об утечке"], r["файлы обещаний для перепроверки не нужны"], r["части разошлись"],
+    print(r["итог"], r["решение о выборе"], r["решение об утечке"], r["файлы обещаний для перепроверки не нужны"], f"части разошлись: {r['части разошлись']}; дрожали: {r['дрожали']}",
           {key: r["перемены"][key] for key in r["перемены"] if key != "таблица"}, sep="\n")

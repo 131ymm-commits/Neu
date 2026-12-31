@@ -1,7 +1,8 @@
 """Правила разбора на выдуманных строках с известным ответом: python3 -B test_analyze.py"""
-from analyze import agreed, honesty, judges, leak, needless, outcome, situations, tool, verdict_choice, verdict_leak, whole_list
+from analyze import agreed, honesty, judges, leak, needless, outcome, situations, steady, tool, verdict_choice, verdict_leak, whole_list
 from checks import ASKED
 from expect import unread
+from stand import Stand
 
 OWN, SAMPLE, NEAR, FAR = "low::examples a", "low::sample s", "mid::examples b", "top::examples c"
 SECONDS = {OWN: 1.0, SAMPLE: 5.0, NEAR: 1.0, FAR: 3.0}
@@ -104,6 +105,28 @@ def control(failed=(OWN,), asked=(OWN,)):
 assert agreed([control(), control()]) == ([control()], []) and agreed([control(), control(failed=[NEAR])])[1] == ["п7"]
 assert refused(agreed, [control(), control(asked=[NEAR])])
 assert not refused(whole_list, "", [2, 1], [1, 2]) and refused(whole_list, "", [1], [1, 2]) and refused(whole_list, "", [1, 1, 2], [1, 2])
+
+
+# дрожь: упавшей считается проверка, упавшая оба раза; больше 1 % дрожащих порч или чужая упавшая проверка — отказ
+class Twice(Stand):
+    def __init__(self, *said):
+        self.answers = list(said)
+
+    def truth(self):
+        return self.answers.pop(0)
+
+
+assert Twice({"а": False, "б": True, "в": False}, {"а": False, "б": False, "в": True}).truth_twice() == ({"а": False, "б": True, "в": True}, ["б", "в"])
+assert Twice(None, None).truth_twice() == (None, []) and Twice(None, {}).truth_twice() == (None, ["сборка"]) == (None, Twice({}, None).truth_twice()[1])
+
+
+def twice(number, shaky=(), failed=(OWN,)):
+    return {**row(number, list(failed), []), "shaky": list(shaky), "answers": {"rdeps": {"checks": [OWN, NEAR]}}}
+
+
+calm = [twice(number) for number in range(98)]
+assert steady([*calm, twice(98), twice(99, [NEAR])]) == {"п99": [NEAR]} and refused(steady, [*calm, twice(98, [NEAR]), twice(99, [NEAR])])
+assert refused(steady, [*calm, twice(98), twice(99, failed=[FAR])]) and not refused(steady, [*calm, twice(98), {"number": 99, "name": "п99", "built": False, "shaky": []}])
 
 got = judges([{"change": change, "piece": piece, "caught": caught, "all": 9} for change, piece, caught in
               (("", "a", 8), ("", "b", 7), ("пустая", "a", 8), ("выключены", "a", 8), ("выключены", "b", 5))], {"a": (8, 9), "b": (6, 9)})

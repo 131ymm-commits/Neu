@@ -58,6 +58,13 @@ class Stand:
         self.seconds = {name: seconds for name, (_, seconds) in ends.items()}
         return {name: good for name, (good, _) in ends.items()}
 
+    def truth_twice(self) -> tuple[dict[str, bool] | None, list[str]]:
+        """Полный прогон дважды: упавшей считается проверка, упавшая оба раза. Второй ответ — проверки, которые ответили по-разному."""
+        first, second = self.truth(), self.truth()
+        if first is None or second is None:
+            return first, [] if first is second else ["сборка"]
+        return {name: good or second[name] for name, good in first.items()}, sorted(name for name in first if first[name] != second[name])
+
     # ---- подготовка: каждый инструмент видит исправную программу
 
     def prepare(self) -> dict:

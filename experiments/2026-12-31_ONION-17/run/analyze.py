@@ -183,6 +183,15 @@ def agreed(rows: list[dict]) -> tuple[list[dict], list[str]]:
     return [one[number] for number in sorted(one)], shaky
 
 
+def steady(rows: list[dict]) -> dict[str, list[str]]:
+    """Каждая порча судилась дважды. Дрожь называем поимённо; дрожит больше 1 % порч или упало то, что от порчи не зависит, — не читаем."""
+    shook = {row["name"]: row["shaky"] for row in rows if row["shaky"]}
+    stray = [row["name"] for row in rows if row["built"] and set(row["failed"]) - set(row["answers"]["rdeps"]["checks"])]
+    if len(shook) > len(rows) / 100 or stray:
+        raise SystemExit(f"проверки дрожат: {shook}; упало то, что от порчи не зависит: {stray}")
+    return shook
+
+
 def whole_list(what: str, got: list, want: list) -> None:
     if sorted(got) != sorted(want):
         raise SystemExit(f"{what}: не дошло или лишнее — {sorted(set(got) ^ set(want)) or 'повторы'}")
@@ -193,7 +202,7 @@ def analyze(program: Path, parts: list[Path], changes: list[Path], judged: list[
     if any(part[-1].get("shaky", ["часть не закончена"]) for part in lines):
         raise SystemExit("проверки дрожат или часть не закончена")
     rows, shaky = agreed([row for part in lines for row in part if "number" in row])
-    whole = lines[0][0]["mutants"]
+    whole, shook = lines[0][0]["mutants"], steady(rows)
     whole_list("порчи", [row["number"] for row in rows], list(range(whole)))
     seconds = {check: sum(part[0]["checks"][check] for part in lines) / len(lines) for check in lines[0][0]["checks"]}
     built, over = [row for row in rows if row["built"]], stands_over(Program(program))
@@ -207,7 +216,7 @@ def analyze(program: Path, parts: list[Path], changes: list[Path], judged: list[
     whole_list("пересчёты", [(row["change"], row["piece"]) for row in counted], [(change.name if change else "", piece) for change, piece in recounts(program)])
     own = {piece: [any(piece_of(check) == piece for check in row["failed"]) for row in kinds["тела"] if piece_of_file(row["file"]) == piece] for piece in over}
     return {
-        "порч": whole, "части разошлись": shaky, "подготовка, с": {step: round(sum(part[0]["prepare"][step] for part in lines) / len(lines), 1) for step in lines[0][0]["prepare"]}, "кто видит": {kind: seen(some) for kind, some in kinds.items()},
+        "порч": whole, "части разошлись": shaky, "дрожали": {**shook, **{row["name"]: row["shaky"] for row in said if row["shaky"]}}, "подготовка, с": {step: round(sum(part[0]["prepare"][step] for part in lines) / len(lines), 1) for step in lines[0][0]["prepare"]}, "кто видит": {kind: seen(some) for kind, some in kinds.items()},
         "выбор": tables, "решение о выборе": choice, "итог": outcome(choice),
         "утечка": leaks, "решение об утечке": verdict_leak(leaks["тела"]["утечка на одних примерах, %"], leaks["тела"]["утечка, %"]),
         "утечка по кускам": {piece: leak([row for row in kinds["тела"] if piece_of_file(row["file"]) == piece], over) for piece in over if over[piece]},

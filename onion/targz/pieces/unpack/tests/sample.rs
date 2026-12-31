@@ -4,7 +4,14 @@ use std::fs;
 use std::os::unix::ffi::OsStrExt;
 use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
+use std::time::{SystemTime, UNIX_EPOCH};
 use unpack::unpack;
+
+/// Время из архива. Папку, которой в архиве нет, распаковщик создаёт «сейчас»: такое время — ноль, иначе между двумя распаковками может смениться секунда.
+fn stamp(meta: &fs::Metadata) -> i64 {
+    let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs() as i64;
+    if (now - meta.mtime()).abs() < 3600 { 0 } else { meta.mtime() }
+}
 
 /// Всё, что лежит в папке: вид, права, время, содержимое или адрес ссылки, число имён.
 fn tree(root: &Path) -> BTreeMap<PathBuf, (u32, i64, Vec<u8>, u64)> {
@@ -18,9 +25,9 @@ fn tree(root: &Path) -> BTreeMap<PathBuf, (u32, i64, Vec<u8>, u64)> {
                 (0, path.read_link().unwrap().as_os_str().as_bytes().to_vec())
             } else if meta.is_dir() {
                 dirs.push(path.clone());
-                (meta.mtime(), Vec::new())
+                (stamp(&meta), Vec::new())
             } else {
-                (meta.mtime(), fs::read(&path).unwrap())
+                (stamp(&meta), fs::read(&path).unwrap())
             };
             let names = if meta.is_dir() { 0 } else { meta.nlink() };
             seen.insert(path.strip_prefix(root).unwrap().to_path_buf(), (meta.mode(), time, inside, names));

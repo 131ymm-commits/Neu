@@ -109,8 +109,8 @@ def prepare(program: Path, items: Path) -> Stand:
 def attempt(stand: Stand, change: Change) -> dict:
     """Внести перемену, узнать правду, запустить каждый инструмент, вернуть всё как было."""
     make(change, stand.home, stand.items)
-    ends = stand.truth()
-    row = {"name": change.name, "kind": change.kind, "what": change.what, "changed": stand.changed(), "built": ends is not None,
+    ends, shaky = stand.truth_twice()
+    row = {"name": change.name, "kind": change.kind, "what": change.what, "changed": stand.changed(), "built": ends is not None, "shaky": shaky,
            "failed": sorted(name for name, good in (ends or {}).items() if not good),
            "lost": sorted(set(stand.checks) - set(ends or stand.checks)), "new": sorted(set(ends or ()) - set(stand.checks)),
            "broken": [] if ends is not None else unbuilt(stand), "says": {}}

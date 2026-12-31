@@ -8,7 +8,7 @@ import json
 import sys
 from pathlib import Path
 
-from analyze import agreed, leak, percent, seen, stands_over, tool, whole_list
+from analyze import agreed, leak, percent, seen, stands_over, steady, tool, whole_list
 from rust_pieces import Program
 from stand import RUN
 
@@ -29,7 +29,7 @@ lines = [[json.loads(line) for line in Path(path).read_text().splitlines()] for 
 rows, shaky = agreed([row for part in lines for row in part if "number" in row])
 whole_list("порчи", [row["number"] for row in rows], list(range(lines[0][0]["mutants"])))
 same("части разошлись", shaky, [])
-same("дрожали", [part[-1]["shaky"] for part in lines], [[], []])
+same("дрожали", ([part[-1]["shaky"] for part in lines], steady(rows)), ([[], []], {}))
 built = [{**row, "changed": []} for row in rows if row["built"]]
 bodies, numbers = ([row for row in built if (row["genre"] == "Number") == kind] for kind in (False, True))
 same("порч", (len(rows), len(bodies), len(numbers)), (29, 27, 1))

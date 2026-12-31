@@ -50,13 +50,13 @@ def spoil(stand: Stand, mutant: dict) -> None:
 def judge(stand: Stand, corpus: Corpus | None) -> dict:
     """Что стало с программой после порчи и что сказал бы каждый инструмент."""
     start = time.time()
-    truth = stand.truth()
+    truth, shaky = stand.truth_twice()
     if truth is None:
-        return {"built": False, "seconds": round(time.time() - start, 2)}
+        return {"built": False, "shaky": shaky, "seconds": round(time.time() - start, 2)}
     lost = sorted(set(stand.checks) - set(truth))
     if lost:
         raise SystemExit(f"пропали проверки: {lost}")
-    row = {"built": True, "failed": sorted(name for name, good in truth.items() if not good), "seconds": round(time.time() - start, 2)}
+    row = {"built": True, "failed": sorted(name for name, good in truth.items() if not good), "shaky": shaky, "seconds": round(time.time() - start, 2)}
     if corpus:
         row["changed"] = corpus.differs(stand.home / "target/debug/targz")
     row["answers"] = stand.ask()
