@@ -14,7 +14,11 @@ from rust_pieces import Program
 
 READY = ("rdeps", "affected", "impact", "assay")  # готовое, без моих переходников
 OURS = ("items", "pieces")
-CHEAPER = 2 / 3  # договоры окупаются для выбора проверок, если повторов на треть меньше
+RULES = ("own", "near", "rdeps")  # правила по одному графу Cargo, без договоров: кусок; он и прямые соседи; он и все, кто на нём стоит
+TRUST = 1  # правилу или инструменту можно верить, если ложных «в порядке» не больше стольких процентов на порчах каждого вида
+CHEAPER = 2 / 3  # инструмент берём вместо правила, если ему можно верить, а повторов на треть меньше
+ADVICE = {"own": "после правки хватает проверок самого куска", "near": "после правки — проверки куска и прямых соседей",
+          "rdeps": "после правки — проверки всех, кто стоит на куске", None: "графу Cargo верить нельзя"}
 
 
 def percent(part: int, whole: int) -> float | None:
@@ -24,6 +28,13 @@ def percent(part: int, whole: int) -> float | None:
 def honesty(false: int, broken: int) -> str:
     share = false / broken if broken else 0
     return "честен" if not false else "почти" if share <= 0.01 else "обманывает"
+
+
+def simplest(row: dict, checks: list[str], over: dict[str, set[str]]) -> None:
+    """Два простейших соперника: их ответ выводится из графа Cargo, ни договоров, ни инструмента не нужно."""
+    own = piece_of_file(row["file"])
+    for who, pieces in (("own", {own}), ("near", {own} | over[own])):
+        row["answers"][who] = {"checks": [check for check in checks if piece_of(check) in pieces], "seconds": 0.0}
 
 
 def tool(rows: list[dict], who: str, seconds: dict[str, float]) -> dict:
@@ -83,12 +94,16 @@ def verdict_leak(examples: float, sample: float) -> str:
 
 
 def verdict_choice(tables: dict[str, dict[str, dict]]) -> dict:
-    """tables: вид порч → инструмент → строка. Честен тот, кто честен на каждом виде порч; цена — по порчам в телах функций."""
-    honest = [who for who in READY + OURS if all(table[who]["вердикт"] == "честен" for table in tables.values())]
-    price = {who: tables["тела"][who]["повтор, % времени"] for who in honest}
-    ready = min((who for who in honest if who in READY), key=price.get, default=None)
-    ours = [who for who in honest if who in OURS and (ready is None or price[who] <= CHEAPER * price[ready])]
-    return {"честны": honest, "лучший готовый": ready, "договоры окупаются": ours}
+    """Какому правилу верить и есть ли инструмент, которому тоже можно верить и который дешевле на треть.
+
+    tables: вид порч → кто выбирает → строка. Верить — по худшему виду порч; цена — по порчам в телах функций.
+    """
+    worst = {who: max(table[who]["ложное, %"] or 0 for table in tables.values()) for who in tables["тела"]}
+    price = {who: tables["тела"][who]["повтор, % времени"] for who in worst}
+    trusted = [who for who in worst if worst[who] <= TRUST]
+    rule = next((who for who in RULES if who in trusted), None)
+    cheaper = [who for who in trusted if rule and who not in RULES and price[who] <= CHEAPER * price[rule]]
+    return {"честны": [who for who in worst if not worst[who]], "можно верить": trusted, "правило": rule, "дешевле правила на треть": cheaper}
 
 
 def piece_of_file(path: str) -> str:
@@ -134,12 +149,11 @@ def judges(rows: list[dict], own: dict[str, tuple[int, int]]) -> dict:
             "видно по числу": sorted(name for name, pieces in weak.items() if any(one["стало"][0] < one["было"][0] for one in pieces.values()))}
 
 
-def decide(choice: dict, table: dict) -> str:
-    if choice["договоры окупаются"]:
-        return "граф обещаний берём и для выбора проверок"
-    if table["заметили только договоры"]:
-        return "проверки выбирает готовый инструмент; обещания остаются паспортом и замком на судье"
-    return "для перепроверки обещания отдельными файлами не нужны"
+def needless(rows: list[dict], table: dict) -> dict:
+    """Рассуждение плана: для перепроверки файлы обещаний не нужны, то же самое знают Cargo и Git. Здесь оно может провалиться."""
+    other = [row["name"] for row in rows if set(row["answers"]["pieces"]["checks"]) != set(row["answers"]["near"]["checks"])]
+    return {"верно": not other and not table["заметили только договоры"], "hashloom «по кускам» выбрал не то, что правило": other,
+            "заметили только договоры": table["заметили только договоры"]}
 
 
 def analyze(program: Path, parts: list[Path], changes: list[Path], recounts: list[Path]) -> dict:
@@ -153,20 +167,23 @@ def analyze(program: Path, parts: list[Path], changes: list[Path], recounts: lis
     checks = lines[0][0]["checks"]
     seconds = {check: sum(part[0]["checks"][check] for part in lines) / len(lines) for check in checks}
     built = [row for row in rows if row["built"]]
-    kinds = {"тела": [row for row in built if row["genre"] != "Number"], "числа": [row for row in built if row["genre"] == "Number"]}
-    tables = {kind: {who: tool(some, who, seconds) for who in READY + OURS} for kind, some in kinds.items() if some}
     over = stands_over(Program(program))
+    for row in built:
+        simplest(row, list(checks), over)
+    kinds = {"тела": [row for row in built if row["genre"] != "Number"], "числа": [row for row in built if row["genre"] == "Number"]}
+    tables = {kind: {who: tool(some, who, seconds) for who in ("own", "near", *READY, *OURS)} for kind, some in kinds.items() if some}
     leaks = {kind: leak(some, over) for kind, some in kinds.items() if some}
     result = {
         "порч": whole, "кто видит": {kind: seen(some) for kind, some in kinds.items() if some},
         "выбор": tables, "решение о выборе": verdict_choice(tables),
+        "итог": ADVICE[verdict_choice(tables)["правило"]],
         "утечка": leaks, "решение об утечке": verdict_leak(leaks["тела"]["утечка на одних примерах, %"], leaks["тела"]["утечка, %"]),
         "утечка по кускам": {piece: leak([row for row in kinds["тела"] if piece_of_file(row["file"]) == piece], over) for piece in over if over[piece]},
     }
     if changes:
         said = [json.loads(line) for path in changes for line in path.read_text().splitlines()]
         result["перемены"] = situations(said)
-        result["итог"] = decide(result["решение о выборе"], result["перемены"])
+        result["файлы обещаний для перепроверки не нужны"] = needless(built, result["перемены"])
     if recounts:
         own = {piece: [any(piece_of(check) == piece for check in row["failed"]) for row in kinds["тела"] if piece_of_file(row["file"]) == piece] for piece in over}
         rows = [json.loads(line) for path in recounts for line in path.read_text().splitlines()]

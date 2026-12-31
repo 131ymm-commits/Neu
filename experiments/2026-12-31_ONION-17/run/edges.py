@@ -10,6 +10,7 @@ import os
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 
@@ -56,7 +57,7 @@ def dependents(edges: set[tuple[str, str]], crate: str) -> set[str]:
 
 def measure(root: Path) -> dict:
     crates = crates_of(root)
-    subprocess.run(["assay", "init", "--depth", "4"], cwd=root, capture_output=True, text=True, check=True)
+    subprocess.run(["assay", "init", "--depth", "4"], cwd=root, capture_output=True, text=True, check=True, timeout=1200)
     files = json.loads((root / "assay.json").read_text())["files"]
     text: dict[str, str] = {}
     for path in files:
@@ -80,17 +81,22 @@ def measure(root: Path) -> dict:
     }
 
 
+def attempt(root: Path) -> dict:
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip()
+    try:
+        return {"ревизия": commit, **measure(root)}
+    except (ValueError, subprocess.SubprocessError) as error:
+        return {"ревизия": commit, "не вышло": str(error)}
+
+
 def main() -> None:
     folder_, out = Path(sys.argv[1]), Path(sys.argv[2])
-    result = {}
-    for root in sorted(path for path in folder_.iterdir() if path.is_dir()):
-        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip()
-        try:
-            result[root.name] = {"ревизия": commit, **measure(root)}
-        except (ValueError, subprocess.CalledProcessError) as error:
-            result[root.name] = {"ревизия": commit, "не вышло": str(error)}
-        print(root.name, {key: value for key, value in result[root.name].items() if key != "потерянные"}, flush=True)
-    out.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n")
+    roots, result = sorted(path for path in folder_.iterdir() if path.is_dir()), {}
+    with ThreadPoolExecutor(4) as pool:
+        for root, said in zip(roots, pool.map(attempt, roots)):
+            result[root.name] = said
+            out.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n")
+            print(root.name, {key: value for key, value in said.items() if key != "потерянные"}, flush=True)
 
 
 if __name__ == "__main__":

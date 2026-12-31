@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-NAMES = {"rdeps": "cargo-nextest `rdeps`", "affected": "cargo-affected", "impact": "cargo-impact", "assay": "Assay", "items": "hashloom «по определениям»",
+NAMES = {"own": "**правило: только свой кусок**", "near": "**правило: кусок и прямые соседи**", "rdeps": "**правило: все, кто стоит** (`rdeps`)", "affected": "cargo-affected", "impact": "cargo-impact", "assay": "Assay", "items": "hashloom «по определениям»",
          "pieces": "hashloom «по кускам»", "signature": "cargo-public-api", "git": "Git и одна строка"}
 SHORT = {"rdeps": "rdeps", "affected": "affected", "impact": "impact", "assay": "Assay", "signature": "public-api", "git": "Git", "items": "опред.", "pieces": "куски"}
 
@@ -20,7 +20,7 @@ def table(head: list[str], rows: list[list]) -> str:
 
 def choice(r: dict) -> str:
     rows = []
-    for who in r["выбор"]["тела"]:
+    for who in ("own", "near", "rdeps", "affected", "impact", "assay", "items", "pieces"):
         body, number = r["выбор"]["тела"][who], r["выбор"]["числа"][who]
         rows.append([NAMES[who], *(f"{one['ложное «в порядке»']} из {one['сломано']} ({num(one['ложное, %'])} %)" for one in (body, number)),
                      *(num(body[key]) for key in ("повтор, % времени", "повтор, % проверок", "сам думает, с"))])
@@ -60,4 +60,4 @@ if __name__ == "__main__":
     for kind, one in r["кто видит"].items():
         print(kind, {key: len(value) if isinstance(value, list) else value for key, value in one.items()})
     print({key: value for key, value in p.items() if key != "по кускам"})
-    print(r["решение о выборе"], r["решение об утечке"], r["итог"], {key: r["перемены"][key] for key in r["перемены"] if key != "таблица"}, sep="\n")
+    print(r["решение о выборе"], r["решение об утечке"], r["итог"], r["файлы обещаний для перепроверки не нужны"], {key: r["перемены"][key] for key in r["перемены"] if key != "таблица"}, sep="\n")
