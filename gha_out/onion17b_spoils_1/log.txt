@@ -117,3 +117,45 @@ tar: Exiting with failure status due to previous errors
 проверок 81, порч 613, часть 1 из 12
 готово
 задание onion17b_spoils_1 завершилось с ошибкой
+часть 1
+Loaded image: onion17:latest
+tar (GNU tar) 1.34
+второй раз иначе ответила: [] — 1.4 с на 410 архивов
+целые: 306 отказов 0
+испорченные: 104 отказов 70
+сверено с GNU tar: 245
+проверок 81, порч 613, часть 1 из 12
+готово
+  4313 одно и то же
+  2107 отказали обе: Disk Os code 2 kind NotFound message No such file or directo
+   494 отказали обе: Archive Pax
+   381 отказали обе: Archive Short
+   360 отказали обе: Disk Os code 21 kind IsADirectory message Is a directory
+   350 отказали обе: Outside
+   345 отказ по обещанию: Archive(Short)
+   322 пропущен путь наружу
+   256 отказали обе: Disk Os code 1 kind PermissionDenied message Operation not p
+   228 отказ по обещанию: AlreadyExists
+   213 отказ по обещанию: IsADirectory
+   164 отказали обе: Disk Os code 20 kind NotADirectory message Not a directory
+   138 отказали обе: Archive Unsupported
+   135 отказ по обещанию: Unsupported
+    92 отказали обе: Disk Os code 17 kind AlreadyExists message File exists
+    34 причуда GNU tar: вернулась прежняя ссылка наружу
+    25 причуда GNU tar: дата папки
+    20 причуда GNU tar: в закрытую папку второй раз не попасть
+    16 отказали обе: Disk Os code 40 kind FilesystemLoop message Too many levels 
+     4 одно и то же, GNU tar ругался на перекрытое значение
+     2 НА ДИСКЕ РАЗНОЕ
+     1 GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ
+№ 1001100: НА ДИСКЕ РАЗНОЕ: d/e/f: наша ('l', 511, 0, '..', None), GNU tar ('-', 476, 8589934599000000000, '448c75b8baab4585e8198bcb3fb12fc94ad29b6845e0df93a63f0b6bc344640b', 'а')
+№ 1004040: НА ДИСКЕ РАЗНОЕ: d/a: наша ('l', 511, 0, '/c', None), GNU tar ('-', 0, -1, 'закрыт, 0', 'd/a')
+№ 1007082: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Extracting contiguous files as regular files
+tar: 1/d//a: implausibly old time stamp 1969-12-31 23:59:55
+tar: 3/d//a: Unknown file type 'Z', extracted as normal file
+tar: 3/d//a: implausibly old time stamp 1969-12-31 23:59:55
+tar: Malformed extended header: invalid mtime=+1
+tar: A lone zero block at 22
+tar: Exiting with failure status due to previous errors
+расхождений не по обещанию: 3
+задание onion17b_spoils_1 завершилось с ошибкой
