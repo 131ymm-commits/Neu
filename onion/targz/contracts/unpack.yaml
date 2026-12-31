@@ -1,0 +1,25 @@
+name: unpack
+signature: |
+  pub enum BadUnpack { Archive(BadArchive), Disk(io::Error), Outside, NoLink }
+  pub struct Done { written: usize, skipped: usize }
+  pub fn unpack(archive: &[u8], root: &Path) -> Result<Done, BadUnpack>
+deps: [safepath, tarwalk]
+invariants:
+  - Раскладывает архив tar в папку root; недостающие папки создаёт.
+  - За пределы root ничего не пишет. Запись с «..» пропускается и попадает в skipped; путь, который уводит наружу по ссылке, — отказ Outside.
+  - Старый файл на том же месте заменяется, а не переписывается сквозь ссылку.
+  - Права — девять обычных бит, время изменения — как в архиве, ноль заменяется единицей. У папок они ставятся последними.
+  - Всё, что не папка и не ссылка, кладётся обычным файлом, устройства тоже.
+  - Остальное — как у tar 0.4.47. Владельцев, расширенных свойств, точного времени из PAX и времени самих ссылок не обещает.
+  - "проверки sha256:26aa68da184744a8, порчи: ещё не считались"
+examples:
+  - {in: "папка d/, файл d/a, ссылка soft на d/a, жёсткая hard на d/a", out: "written 4, skipped 0"}
+  - {in: "../evil", out: "written 0, skipped 1"}
+  - {in: "ссылка way на «..», за ней файл way/evil", out: Outside}
+  - {in: "pieces/unpack/tests/sample.rs", out: "sha256:9715a857bb70b540"}
+tests:
+  - pieces/unpack/tests/examples.rs::files_dirs_and_links
+  - pieces/unpack/tests/examples.rs::nothing_leaves_the_folder
+  - pieces/unpack/tests/examples.rs::old_file_is_replaced_not_written_through
+  - pieces/unpack/tests/sample.rs::same_as_the_original
+impl: pieces/unpack/src/lib.rs::unpack

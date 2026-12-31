@@ -1,0 +1,21 @@
+name: tarnum
+signature: |
+  pub struct NotNumber;
+  pub fn octal(field: &[u8]) -> Result<u64, NotNumber>
+  pub fn number(field: &[u8]) -> Result<u64, NotNumber>
+deps: []
+invariants:
+  - octal читает восьмеричные цифры до первого нуля; пробелы и табуляция по краям не считаются, знак «+» перед цифрами можно. Цифр нет или есть что-то ещё — NotNumber. Так же читает tar 0.4.47.
+  - number понимает и двоичную запись GNU. Её знак — старший бит первого байта, число — в последних восьми байтах, старший байт первым. Поле не короче восьми байт.
+  - "проверки sha256:9248ea14b93b93b3, порчи: ещё не считались"
+examples:
+  - {in: 'octal("0000644\0")', out: "420"}
+  - {in: 'octal("0000648\0")', out: NotNumber}
+  - {in: "number(80 00 00 00 00 00 00 02 54 0b e4 00)", out: "10000000000"}
+  - {in: "pieces/tarnum/tests/sample.rs", out: "sha256:4307db6684389793"}
+tests:
+  - pieces/tarnum/tests/examples.rs::octal_digits
+  - pieces/tarnum/tests/examples.rs::big_number_in_binary
+  - pieces/tarnum/tests/examples.rs::not_a_number
+  - pieces/tarnum/tests/sample.rs::same_as_sample
+impl: pieces/tarnum/src/lib.rs::tarnum

@@ -1,0 +1,26 @@
+name: bits
+signature: |
+  pub struct Short;
+  pub struct BitReader<'a>;
+  BitReader::new(data: &'a [u8]) -> Self
+  BitReader::bits(&mut self, n: u32) -> Result<u32, Short>
+  BitReader::bytes(&mut self, n: usize) -> Result<&'a [u8], Short>
+  BitReader::position(&self) -> usize
+deps: []
+invariants:
+  - Биты каждого байта идут от младшего к старшему. bits(n) складывает из них число, первый прочитанный бит — младший; n от 0 до 32.
+  - bytes(n) бросает остаток начатого байта и отдаёт следующие n байт как есть.
+  - position() — сколько байт начато или прочитано.
+  - Не хватило данных — ответ Short, а не падение.
+  - "проверки sha256:eccf2608408215c9, порчи: ещё не считались"
+examples:
+  - {in: "[0b10110010, 1]: bits(1), bits(3), bits(6)", out: "0, 1, 27"}
+  - {in: "[0xff, 1, 2, 3]: bits(3), bytes(2), position()", out: "7, [1, 2], 3"}
+  - {in: "[0xff]: bits(9)", out: Short}
+  - {in: "pieces/bits/tests/sample.rs", out: "sha256:a2876d3a554de765"}
+tests:
+  - pieces/bits/tests/examples.rs::low_bit_first
+  - pieces/bits/tests/examples.rs::bytes_start_from_a_whole_byte
+  - pieces/bits/tests/examples.rs::refuses_when_data_is_over
+  - pieces/bits/tests/sample.rs::same_as_sample
+impl: pieces/bits/src/lib.rs::bits

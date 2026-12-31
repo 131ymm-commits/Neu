@@ -1,0 +1,23 @@
+name: gzip
+signature: |
+  pub enum BadGzip { Short, Header, Sum, Body(BadDeflate) }
+  pub fn gunzip(data: &[u8], limit: usize) -> Result<Vec<u8>, BadGzip>
+deps: [crc32, inflate]
+invariants:
+  - Распаковывает gzip (RFC 1952). Частей может быть несколько подряд, ответ склеен; после последней не должно быть ничего.
+  - Имя, примечание и дополнительные поля пропускаются. Сумма заголовка, если она есть, сверяется.
+  - Сумма и длина в конце каждой части сверяются, не сошлись — Sum.
+  - Больше limit байт на все части вместе не выдаёт.
+  - Принимает и отвергает то же, что MultiGzDecoder из flate2 1.2.0.
+  - "проверки sha256:c7d24fa8f51f0e28, порчи: ещё не считались"
+examples:
+  - {in: "printf hello | gzip -n", out: hello}
+  - {in: "то же дважды подряд", out: hellohello}
+  - {in: "то же и слово tail в конце", out: Short}
+  - {in: "pieces/gzip/tests/sample.rs", out: "sha256:0ef302a4f519efd5"}
+tests:
+  - pieces/gzip/tests/examples.rs::one_part_and_two
+  - pieces/gzip/tests/examples.rs::name_and_comment_are_skipped
+  - pieces/gzip/tests/examples.rs::spoiled_data_is_refused
+  - pieces/gzip/tests/sample.rs::same_as_the_original
+impl: pieces/gzip/src/lib.rs::gzip

@@ -1,0 +1,27 @@
+name: huffman
+signature: |
+  pub struct BadLengths;
+  pub enum NoSymbol { Short, Unknown }
+  pub struct Huffman;
+  Huffman::new(lengths: &[u8]) -> Result<Huffman, BadLengths>
+  Huffman::is_full(&self) -> bool
+  Huffman::longest(&self) -> usize
+  Huffman::decode(&self, input: &mut BitReader) -> Result<u16, NoSymbol>
+deps: [bits]
+invariants:
+  - lengths[знак] — длина кода этого знака, 0 — знака нет. Сами коды — по правилу RFC 1951, §3.2.2.
+  - BadLengths — когда столько кодов таких длин не помещается или код длиннее 15 бит. Неполный набор разрешён.
+  - is_full() — любая цепочка бит что-нибудь значит. longest() — длина самого длинного кода, 0 — кодов нет.
+  - decode читает один знак; код в потоке идёт от старшего бита. Данные кончились — Short, такого кода нет — Unknown.
+  - "проверки sha256:fe8a08fb20e16e38, порчи: ещё не считались"
+examples:
+  - {in: "длины 3,3,3,3,3,2,4,4; биты 00 010 1111 110", out: "знаки 5, 0, 7, 4"}
+  - {in: "длины 1,1,1", out: BadLengths}
+  - {in: "длины 0,1; бит 1", out: Unknown}
+  - {in: "pieces/huffman/tests/sample.rs", out: "sha256:ef1eb97f53cd52ea"}
+tests:
+  - pieces/huffman/tests/examples.rs::example_from_the_standard
+  - pieces/huffman/tests/examples.rs::too_many_codes
+  - pieces/huffman/tests/examples.rs::incomplete_code
+  - pieces/huffman/tests/sample.rs::same_as_sample
+impl: pieces/huffman/src/lib.rs::huffman

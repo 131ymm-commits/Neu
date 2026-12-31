@@ -1,0 +1,11 @@
+name: Huffman
+signature: "new(&[u8]) -> Result<Huffman, BadLengths>; is_full() -> bool; longest() -> usize; decode(&mut BitReader) -> Result<u16, NoSymbol>"
+deps: [BitReader]
+invariants:
+  - Обещание — в договоре куска huffman.
+tests:
+  - pieces/huffman/tests/examples.rs::example_from_the_standard
+  - pieces/huffman/tests/examples.rs::incomplete_code
+  - pieces/huffman/tests/examples.rs::too_many_codes
+  - pieces/huffman/tests/sample.rs::same_as_sample
+impl: pieces/huffman/src/code.rs::Huffman

@@ -1,0 +1,11 @@
+name: unpack
+signature: "unpack(&[u8], &Path) -> Result<Done, BadUnpack>"
+deps: [Walk, place, stays_inside]
+invariants:
+  - Обещание — в договоре куска unpack.
+tests:
+  - pieces/unpack/tests/examples.rs::files_dirs_and_links
+  - pieces/unpack/tests/examples.rs::nothing_leaves_the_folder
+  - pieces/unpack/tests/examples.rs::old_file_is_replaced_not_written_through
+  - pieces/unpack/tests/sample.rs::same_as_the_original
+impl: pieces/unpack/src/disk.rs::unpack

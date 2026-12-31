@@ -1,0 +1,11 @@
+name: BitReader
+signature: "new(&[u8]); bits(u32) -> Result<u32, Short>; bytes(usize) -> Result<&[u8], Short>; position() -> usize"
+deps: []
+invariants:
+  - Обещание — в договоре куска bits.
+tests:
+  - pieces/bits/tests/examples.rs::low_bit_first
+  - pieces/bits/tests/examples.rs::bytes_start_from_a_whole_byte
+  - pieces/bits/tests/examples.rs::refuses_when_data_is_over
+  - pieces/bits/tests/sample.rs::same_as_sample
+impl: pieces/bits/src/reader.rs::BitReader

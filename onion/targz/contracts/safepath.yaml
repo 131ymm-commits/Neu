@@ -1,0 +1,22 @@
+name: safepath
+signature: |
+  pub enum Place { Inside(PathBuf), Root, Outside }
+  pub fn place(path: &[u8]) -> Place
+  pub fn stays_inside(root: &Path, path: &Path) -> io::Result<bool>
+deps: []
+invariants:
+  - place диска не касается. Косая черта в начале и точки не считаются; «..» где угодно — Outside; ничего не осталось — Root.
+  - stays_inside смотрит на диск, проходит все ссылки и говорит, лежит ли path внутри root. Нет хотя бы одного из них — ошибка.
+  - "проверки sha256:a098f8fb1f628627, порчи: ещё не считались"
+examples:
+  - {in: /etc//passwd, out: Inside(etc/passwd)}
+  - {in: a/../b, out: Outside}
+  - {in: ./, out: Root}
+  - {in: "ссылка root/out на «..»", out: "false"}
+  - {in: "pieces/safepath/tests/sample.rs", out: "sha256:23c8ffbeed059f23"}
+tests:
+  - pieces/safepath/tests/examples.rs::ordinary_paths
+  - pieces/safepath/tests/examples.rs::root_and_outside
+  - pieces/safepath/tests/examples.rs::symlink_leads_outside
+  - pieces/safepath/tests/sample.rs::same_as_sample
+impl: pieces/safepath/src/lib.rs::safepath

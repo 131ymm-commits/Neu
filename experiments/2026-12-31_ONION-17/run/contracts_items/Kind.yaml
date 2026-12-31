@@ -1,0 +1,9 @@
+name: Kind
+signature: "Kind::new(u8) -> Kind"
+deps: []
+invariants:
+  - Обещание — в договоре куска tarhead.
+tests:
+  - pieces/tarhead/tests/examples.rs::old_symlink
+  - pieces/tarhead/tests/sample.rs::same_as_the_original
+impl: pieces/tarhead/src/kind.rs::Kind

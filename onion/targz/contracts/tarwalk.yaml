@@ -1,0 +1,27 @@
+name: tarwalk
+signature: |
+  pub use tarhead::Kind;
+  pub enum BadArchive { Short, Header(BadHeader), Pax, Order, Sparse }
+  pub struct Entry<'a> { kind: Kind, path: Vec<u8>, link: Option<Vec<u8>>, mode: Option<u32>, mtime: Option<u64>, data: &'a [u8] }
+  pub struct Walk<'a>: Iterator<Item = Result<Entry<'a>, BadArchive>>
+  pub fn walk(archive: &[u8]) -> Walk<'_>
+deps: [pax, tarhead]
+invariants:
+  - Отдаёт записи по порядку. Длинные имена GNU и свойства PAX (path, linkpath, size) уже применены и сами записями не считаются.
+  - Длинное имя GNU главнее PAX, PAX главнее заголовка.
+  - После отказа записей больше нет.
+  - Косая черта в конце имени у старых заголовков и у GNU значит «папка».
+  - Файл с дырами — отказ Sparse, а не догадка.
+  - Записи и отказы те же, что у tar 0.4.47, кроме двух мест, где он расходится с POSIX, — это перевод строки в значении PAX и повторный ключ.
+  - "проверки sha256:a5cbc72cb3e5b81b, порчи: ещё не считались"
+examples:
+  - {in: "a, d/, d/b", out: "File a, Dir d/, File d/b"}
+  - {in: "запись L с длинным именем, за ней cut", out: "одна запись с длинным именем"}
+  - {in: "архив оборван посреди данных", out: Short}
+  - {in: "pieces/tarwalk/tests/sample.rs", out: "sha256:dcf1fbbbeea79cee"}
+tests:
+  - pieces/tarwalk/tests/examples.rs::files_in_order
+  - pieces/tarwalk/tests/examples.rs::long_name_and_pax_describe_the_next_entry
+  - pieces/tarwalk/tests/examples.rs::broken_archives_are_refused
+  - pieces/tarwalk/tests/sample.rs::same_as_the_original
+impl: pieces/tarwalk/src/lib.rs::tarwalk

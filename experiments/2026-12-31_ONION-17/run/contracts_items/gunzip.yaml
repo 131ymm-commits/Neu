@@ -1,0 +1,11 @@
+name: gunzip
+signature: "gunzip(&[u8], limit: usize) -> Result<Vec<u8>, BadGzip>"
+deps: [Crc32, crc32_whole, inflate]
+invariants:
+  - Обещание — в договоре куска gzip.
+tests:
+  - pieces/gzip/tests/examples.rs::one_part_and_two
+  - pieces/gzip/tests/examples.rs::name_and_comment_are_skipped
+  - pieces/gzip/tests/examples.rs::spoiled_data_is_refused
+  - pieces/gzip/tests/sample.rs::same_as_the_original
+impl: pieces/gzip/src/member.rs::gunzip

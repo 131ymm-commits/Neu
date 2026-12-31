@@ -1,0 +1,24 @@
+name: targz
+signature: |
+  targz x АРХИВ ПАПКА
+  targz t АРХИВ
+  targz --help
+  targz --version
+  pub fn cli::run(args: &[OsString], out: &mut impl Write) -> Result<(), String>
+deps: [gzip, tarwalk, unpack]
+invariants:
+  - Понимает tar и tar.gz; сжатый узнаёт по первым двум байтам. Больше гигабайта не распаковывает.
+  - x раскладывает архив, t печатает имена записей по одному в строке.
+  - "Ошибка — строка «targz: …» в поток ошибок и код выхода не ноль."
+  - --version называет куски, из которых программа собрана.
+  - "проверки sha256:352c57c25cbb3c93, порчи: ещё не считались"
+examples:
+  - {in: "t gnu.tar.gz", out: "hello.txt, docs/, docs/link, docs/numbers.txt и длинное имя"}
+  - {in: "x pax.tar.gz папка", out: "те же файлы с теми же правами"}
+  - {in: "t архив с порченой суммой", out: "отказ, в поток вывода — ничего"}
+tests:
+  - pieces/targz/tests/examples.rs::lists_what_is_inside
+  - pieces/targz/tests/examples.rs::unpacks_archives_of_both_kinds
+  - pieces/targz/tests/examples.rs::spoiled_archive_is_refused
+  - pieces/targz/tests/examples.rs::says_what_it_is
+impl: pieces/targz/src/lib.rs::targz

@@ -1,0 +1,26 @@
+name: crc32
+signature: |
+  pub struct Crc32;
+  Crc32::new() -> Self
+  Crc32::update(&mut self, data: &[u8])
+  Crc32::sum(&self) -> u32
+  Crc32::amount(&self) -> u32
+  pub fn crc32(data: &[u8]) -> u32
+deps: []
+invariants:
+  - Сумма CRC-32 с многочленом 0xEDB88320 — та, что в gzip, zip и png.
+  - Как ни разрежь данные на части для update, sum() та же, что у целого.
+  - amount() — сколько байт посчитано, по модулю 2^32.
+  - "проверки sha256:21c1b4cc6f154fae, порчи: ещё не считались"
+examples:
+  - {in: crc32("123456789"), out: "0xCBF43926"}
+  - {in: crc32(""), out: "0"}
+  - {in: "update(1234), update(56789): sum(), amount()", out: "0xCBF43926, 9"}
+  - {in: "pieces/crc32/tests/sample.rs", out: "sha256:1a57a6c547772270"}
+tests:
+  - pieces/crc32/tests/examples.rs::check_value
+  - pieces/crc32/tests/examples.rs::empty_is_zero
+  - pieces/crc32/tests/examples.rs::parts_equal_whole
+  - pieces/crc32/tests/sample.rs::same_as_sample
+  - pieces/crc32/tests/sample.rs::any_split_is_the_same
+impl: pieces/crc32/src/lib.rs::crc32

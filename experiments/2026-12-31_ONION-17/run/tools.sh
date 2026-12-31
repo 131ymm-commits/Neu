@@ -36,15 +36,17 @@ docker run --name kit -v "$W:/w" "$BASE" bash -euo pipefail -c '
   useradd -m -u 1000 neu
   chmod -R a+rX /opt /usr/local/cargo /usr/local/rustup
 '
-docker commit -q kit onion17 > /dev/null
+docker commit kit onion17 > /dev/null
 docker rm kit > /dev/null
 mkdir -p "$CACHE"
 docker save onion17 | zstd -q -T0 -6 -o "$CACHE/onion17.tar.zst" -f
 ls -la "$CACHE"
 touch "$CACHE/.save"
 
+BOX="bash experiments/2026-12-31_ONION-17/run/box.sh"
 echo "== проверки программы, первый раз — вместе с живыми образцами; сети нет"
-bash experiments/2026-12-31_ONION-17/run/box.sh check.sh "$W/targz" || echo "проверки не прошли"
-
+$BOX check.sh "$W/targz" || echo "проверки не прошли"
 echo "== проба стенда на игрушке с известными ответами"
-bash experiments/2026-12-31_ONION-17/run/box.sh trial.sh "$OUT" || echo "проба не прошла"
+$BOX trial.sh "$OUT" || echo "проба не прошла"
+echo "== стенд на самой программе: только подготовка"
+$BOX probe.sh "$W/targz" || echo "подготовка не прошла"

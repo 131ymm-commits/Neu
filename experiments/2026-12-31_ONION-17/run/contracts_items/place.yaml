@@ -1,0 +1,10 @@
+name: place
+signature: "place(&[u8]) -> Place"
+deps: []
+invariants:
+  - Обещание — в договоре куска safepath.
+tests:
+  - pieces/safepath/tests/examples.rs::ordinary_paths
+  - pieces/safepath/tests/examples.rs::root_and_outside
+  - pieces/safepath/tests/sample.rs::same_as_sample
+impl: pieces/safepath/src/place.rs::place

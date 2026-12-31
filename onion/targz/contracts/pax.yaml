@@ -1,0 +1,23 @@
+name: pax
+signature: |
+  pub struct BadRecord;
+  pub fn records(data: &[u8]) -> Result<Vec<(&[u8], &[u8])>, BadRecord>
+  pub fn last(records: &[(&[u8], &[u8])], key: &str) -> Option<&[u8]>
+deps: []
+invariants:
+  - Запись — «длина ключ=значение» и перевод строки; длина считает всю запись вместе с собой. records отдаёт пары по порядку.
+  - В значении бывает что угодно, и перевод строки тоже. Не сошлась хоть одна запись — BadRecord на всё.
+  - last — значение ключа. Ключ записан дважды — верно последнее.
+  - "проверки sha256:c2ad5a3d38d9fd67, порчи: ещё не считались"
+examples:
+  - {in: "12 path=a/b⏎11 size=10⏎", out: "path=a/b, size=10"}
+  - {in: "9 path=a⏎9 path=b⏎, last path", out: b}
+  - {in: "9 path=ab⏎", out: BadRecord}
+  - {in: "pieces/pax/tests/sample.rs", out: "sha256:1d46a0b29f8f9dfb"}
+tests:
+  - pieces/pax/tests/examples.rs::two_records
+  - pieces/pax/tests/examples.rs::newline_inside_a_value
+  - pieces/pax/tests/examples.rs::last_record_wins
+  - pieces/pax/tests/examples.rs::broken_records_are_refused
+  - pieces/pax/tests/sample.rs::reads_what_was_written
+impl: pieces/pax/src/lib.rs::pax

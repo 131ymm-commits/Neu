@@ -2,7 +2,7 @@
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct NotNumber;
 
-/// Восьмеричное число: пробелы по краям и всё после нуля не считаются.
+/// Восьмеричное число: пробелы по краям и всё после нуля не считаются, знак `+` перед цифрами можно.
 pub fn octal(field: &[u8]) -> Result<u64, NotNumber> {
     let end = field.iter().position(|b| *b == 0).unwrap_or(field.len());
     let text = std::str::from_utf8(&field[..end]).map_err(|_| NotNumber)?;

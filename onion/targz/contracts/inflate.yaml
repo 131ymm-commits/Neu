@@ -1,0 +1,24 @@
+name: inflate
+signature: |
+  pub enum BadDeflate { Short, Broken, TooFar, TooBig }
+  pub struct Inflated { bytes: Vec<u8>, used: usize }
+  pub fn inflate(data: &[u8], limit: usize) -> Result<Inflated, BadDeflate>
+deps: [bits, huffman]
+invariants:
+  - Распаковывает один поток DEFLATE (RFC 1951) с начала data. bytes — распакованное, used — сколько байт занял поток; что лежит дальше, не важно.
+  - Принимает и отвергает то же, что miniz_oxide 0.9.1.
+  - Больше limit байт не выдаёт — TooBig. Поток оборван — Short, повтор начинается раньше первого байта — TooFar, другая порча — Broken.
+  - Порченые данные дают отказ, а не падение.
+  - "проверки sha256:18be2e1d4c93f7cc, порчи: ещё не считались"
+examples:
+  - {in: "01 03 00 fc ff 61 62 63 3f", out: "abc, занято 8"}
+  - {in: "4b 4c 84 01 00", out: "aaaaaaaaaa, занято 5"}
+  - {in: "4b 4c 84", out: Short}
+  - {in: "pieces/inflate/tests/sample.rs", out: "sha256:fc80705be0abc6ba"}
+tests:
+  - pieces/inflate/tests/examples.rs::stored_block
+  - pieces/inflate/tests/examples.rs::agreed_codes_and_a_repeat_over_itself
+  - pieces/inflate/tests/examples.rs::own_codes
+  - pieces/inflate/tests/examples.rs::spoiled_data_is_refused
+  - pieces/inflate/tests/sample.rs::same_as_the_original
+impl: pieces/inflate/src/lib.rs::inflate

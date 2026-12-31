@@ -1,0 +1,8 @@
+name: stays_inside
+signature: "stays_inside(&Path, &Path) -> io::Result<bool>"
+deps: []
+invariants:
+  - Обещание — в договоре куска safepath.
+tests:
+  - pieces/safepath/tests/examples.rs::symlink_leads_outside
+impl: pieces/safepath/src/place.rs::stays_inside

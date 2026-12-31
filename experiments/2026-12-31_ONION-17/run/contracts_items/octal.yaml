@@ -1,0 +1,10 @@
+name: octal
+signature: "octal(&[u8]) -> Result<u64, NotNumber>"
+deps: []
+invariants:
+  - Обещание — в договоре куска tarnum.
+tests:
+  - pieces/tarnum/tests/examples.rs::octal_digits
+  - pieces/tarnum/tests/examples.rs::not_a_number
+  - pieces/tarnum/tests/sample.rs::same_as_sample
+impl: pieces/tarnum/src/field.rs::octal

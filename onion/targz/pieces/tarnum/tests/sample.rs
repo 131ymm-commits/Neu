@@ -1,11 +1,15 @@
 //! Образец: сложить число по цифрам столбиком.
 use tarnum::{number, octal};
 
-/// Только цифры, пробелы по краям и ноль в конце.
+/// Только цифры; по краям — пробелы, перед цифрами — может быть `+`, в конце — ноль.
 fn sample_octal(field: &[u8]) -> Option<u64> {
     let text: Vec<u8> = field.iter().copied().take_while(|b| *b != 0).collect();
-    let first = text.iter().position(|b| *b != b' ')?;
-    let last = text.iter().rposition(|b| *b != b' ')?;
+    let space = |b: &u8| *b == b' ' || *b == b'\t';
+    let mut first = text.iter().position(|b| !space(b))?;
+    let last = text.iter().rposition(|b| !space(b))?;
+    if text[first] == b'+' && first < last {
+        first += 1;
+    }
     let mut value = 0u128;
     for digit in &text[first..=last] {
         if !(b'0'..=b'7').contains(digit) {
@@ -42,7 +46,7 @@ fn same_as_sample() {
         let mut field: Vec<u8> = (0..len).map(|_| b'0' + roll(8) as u8).collect();
         for _ in 0..roll(4) {
             let i = roll(len) as usize;
-            field[i] = [0, b' ', b'8', b'9', b'a', 0xc3, 0x80, 0xff][roll(8) as usize];
+            field[i] = b"\0 \t+89a\xc3\x80\xff"[roll(10) as usize];
         }
         if roll(3) == 0 {
             field.iter_mut().for_each(|b| *b = roll(256) as u8);

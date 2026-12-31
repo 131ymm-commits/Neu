@@ -1,0 +1,11 @@
+name: run
+signature: "run(&[OsString], &mut impl Write) -> Result<(), String>"
+deps: [Walk, gunzip, unpack]
+invariants:
+  - Обещание — в договоре куска targz.
+tests:
+  - pieces/targz/tests/examples.rs::lists_what_is_inside
+  - pieces/targz/tests/examples.rs::unpacks_archives_of_both_kinds
+  - pieces/targz/tests/examples.rs::spoiled_archive_is_refused
+  - pieces/targz/tests/examples.rs::says_what_it_is
+impl: pieces/targz/src/cli.rs::run

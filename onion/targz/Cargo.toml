@@ -26,6 +26,15 @@ flate2 = { version = "1.2.0", default-features = false, features = ["rust_backen
 miniz_oxide = "0.9.1"
 tar = { version = "0.4.47", default-features = false }
 
+# для cargo-affected: какие проверки повторить, когда меняется не исходник
+[[workspace.metadata.affected.rule]]
+globs = ["pieces/targz/usage.txt", "pieces/targz/build.rs", "pieces/targz/tests/data/**"]
+filterset = "package(targz)"
+
+[[workspace.metadata.affected.rule]]
+globs = [".cargo/config.toml", ".config/nextest.toml", "rust-toolchain.toml"]
+filterset = "all()"
+
 [profile.dev]
 opt-level = 1
 debug = 1

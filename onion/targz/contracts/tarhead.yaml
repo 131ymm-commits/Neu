@@ -1,0 +1,30 @@
+name: tarhead
+signature: |
+  pub const BLOCK: usize = 512;
+  pub enum Kind { File, HardLink, Symlink, CharDevice, BlockDevice, Dir, Fifo, Contiguous, LongName, LongLink, Sparse, Pax, PaxGlobal, Other(u8) }
+  Kind::new(byte: u8) -> Kind
+  pub enum Flavor { Old, Posix, Gnu }
+  pub enum BadHeader { Sum, Number }
+  pub struct Header { kind: Kind, path: Vec<u8>, link: Option<Vec<u8>>, size: u64, mode: Option<u32>, mtime: Option<u64>, flavor: Flavor }
+  pub fn parse(block: &[u8; BLOCK]) -> Result<Option<Header>, BadHeader>
+  свойство сборки strict-sum
+deps: [tarnum]
+invariants:
+  - Блок из одних нулей — конец архива, ответ None.
+  - Сумма заголовка сверяется. Годится и сумма байт со знаком, как считали старые программы, — если не включено strict-sum.
+  - path — приставка и имя через косую черту, как лежат в заголовке. link — None, если поле пустое.
+  - mode и mtime — None, если там не число. В размере не число — отказ Number. flavor — по отметке ustar.
+  - Поля читает так же, как tar 0.4.47.
+  - "проверки sha256:8c0b06267c919f02, порчи: ещё не считались"
+examples:
+  - {in: "имя notes.txt, приставка home/me, размер 00000001750, вид 0", out: "File home/me/notes.txt, 1000 байт"}
+  - {in: "512 нулей", out: None}
+  - {in: "испорчен один байт имени", out: Sum}
+  - {in: "pieces/tarhead/tests/sample.rs", out: "sha256:f21e4bb49caaebb2"}
+tests:
+  - pieces/tarhead/tests/examples.rs::file_with_a_prefix
+  - pieces/tarhead/tests/examples.rs::old_symlink
+  - pieces/tarhead/tests/examples.rs::zeros_end_the_archive
+  - pieces/tarhead/tests/examples.rs::spoiled_header_is_refused
+  - pieces/tarhead/tests/sample.rs::same_as_the_original
+impl: pieces/tarhead/src/lib.rs::tarhead

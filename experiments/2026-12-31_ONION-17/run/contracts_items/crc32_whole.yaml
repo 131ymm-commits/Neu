@@ -1,0 +1,10 @@
+name: crc32_whole
+signature: "crc32(&[u8]) -> u32"
+deps: [Crc32]
+invariants:
+  - Обещание — в договоре куска crc32.
+tests:
+  - pieces/crc32/tests/examples.rs::check_value
+  - pieces/crc32/tests/examples.rs::empty_is_zero
+  - pieces/crc32/tests/sample.rs::same_as_sample
+impl: pieces/crc32/src/crc.rs::crc32

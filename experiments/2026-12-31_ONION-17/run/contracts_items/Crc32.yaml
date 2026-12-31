@@ -1,0 +1,9 @@
+name: Crc32
+signature: "new(); update(&[u8]); sum() -> u32; amount() -> u32"
+deps: []
+invariants:
+  - Обещание — в договоре куска crc32.
+tests:
+  - pieces/crc32/tests/examples.rs::parts_equal_whole
+  - pieces/crc32/tests/sample.rs::any_split_is_the_same
+impl: pieces/crc32/src/crc.rs::Crc32
