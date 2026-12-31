@@ -63,9 +63,20 @@ def many_codes() -> bytes:
 
 
 FILE = entry(b"file", b"text")
-GLOBAL = entry(b"pax_global_header", b"52 comment=" + b"0" * 40 + b"\n", b"g")  # с такой записи начинается всё, что пишет git archive
+GLOBAL = entry(b"pax_global_header", b"52 comment=" + b"0" * 40 + b"\n", b"g")  # с такой записи начинается то, что пишет git archive
 LONG = {kind: entry(b"././@LongLink", b"other\0", kind, GNU) for kind in (b"L", b"K")}
 ORDINARY = packed(FILE + END)
+
+
+def by_git() -> bytes:
+    """Настоящий архив: один файл, записанный командой git archive."""
+    with tempfile.TemporaryDirectory() as place:
+        Path(place, "file").write_text("text")
+        git = ("git", "-c", "user.name=neu", "-c", "user.email=neu@localhost")
+        for words in (("init", "-q"), ("add", "file"), ("commit", "-q", "-m", "файл")):
+            must(sh(*git, *words, cwd=Path(place)))
+        return subprocess.run(["git", "archive", "--format=tar.gz", "HEAD"], cwd=place, capture_output=True, check=True).stdout
+
 
 # вход для порчи: начало её имени — архив
 SEEN_ON = {
@@ -74,8 +85,8 @@ SEEN_ON = {
     "gzip/src/header.rs:11:": ("имя в заголовке gzip длиной 65536", lambda: gz(8, b"a" * 65536 + b"\0", ORDINARY)),
     "gzip/src/header.rs:52:": ("имя в заголовке gzip без конца, 70000 букв", lambda: gz(8, b"a" * 70000, b"")),
     "inflate/src/block.rs:92:": ("объявлено 287 кодов вместо 286", lambda: gz(0, b"", many_codes())),
-    "tarwalk/src/walk.rs:77:": ("общая запись PAX, как у git archive", lambda: GLOBAL + FILE + END),
-    "tarwalk/src/walk.rs:74:36: replace match guard long_name.is_some() || long_link.is_some() || extra.is_some() with true": ("общая запись PAX, как у git archive", lambda: GLOBAL + FILE + END),
+    "tarwalk/src/walk.rs:77:": ("настоящий архив, записанный командой git archive", by_git),
+    "tarwalk/src/walk.rs:74:36: replace match guard long_name.is_some() || long_link.is_some() || extra.is_some() with true": ("настоящий архив, записанный командой git archive", by_git),
     "tarwalk/src/walk.rs:74:36: replace match guard long_name.is_some() || long_link.is_some() || extra.is_some() with false": ("общая запись PAX после длинного имени", lambda: LONG[b"L"] + GLOBAL + FILE + END),
     "tarwalk/src/walk.rs:74:56:": ("общая запись PAX после длинного имени", lambda: LONG[b"L"] + GLOBAL + FILE + END),
     "tarwalk/src/walk.rs:74:79:": ("общая запись PAX после длинной ссылки", lambda: LONG[b"K"] + GLOBAL + FILE + END),
