@@ -7,10 +7,10 @@ use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 use unpack::unpack;
 
-/// Время из архива. Папку, которой в архиве нет, распаковщик создаёт «сейчас»: такое время — ноль, иначе между двумя распаковками может смениться секунда.
+/// Время из архива. Папку, которой в архиве нет, распаковщик создаёт «сейчас»; у такого времени своя метка, иначе между двумя распаковками может смениться секунда.
 fn stamp(meta: &fs::Metadata) -> i64 {
     let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs() as i64;
-    if (now - meta.mtime()).abs() < 3600 { 0 } else { meta.mtime() }
+    if (now - meta.mtime()).abs() < 3600 { i64::MIN } else { meta.mtime() }
 }
 
 /// Всё, что лежит в папке: вид, права, время, содержимое или адрес ссылки, число имён.

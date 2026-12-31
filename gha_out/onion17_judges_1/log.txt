@@ -1,9 +1,0 @@
-часть 1
-Loaded image: onion17:latest
-{'change': '', 'piece': 'bits', 'caught': 26, 'all': 26}
-{'change': '', 'piece': 'inflate', 'caught': 66, 'all': 67}
-{'change': '', 'piece': 'tarhead', 'caught': 25, 'all': 25}
-{'change': 'проверка удалена', 'piece': 'bits', 'caught': 26, 'all': 26}
-{'change': 'проверки выключены настройкой', 'piece': 'inflate', 'caught': 53, 'all': 67}
-{'change': 'образец слабее', 'piece': 'tarnum', 'caught': 13, 'all': 13}
-готово

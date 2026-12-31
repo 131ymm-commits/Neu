@@ -58,7 +58,8 @@ def judge(stand: Stand, corpus: Corpus | None) -> dict:
         raise SystemExit(f"пропали проверки: {lost}")
     row = {"built": True, "failed": sorted(name for name, good in truth.items() if not good), "shaky": shaky, "seconds": round(time.time() - start, 2)}
     if corpus:
-        row["changed"] = corpus.differs(stand.home / "target/debug/targz")
+        row["changed"], wavered = corpus.twice(stand.home / "target/debug/targz")
+        row["shaky"] = shaky + wavered
     row["answers"] = stand.ask()
     return row
 
@@ -83,6 +84,7 @@ def main() -> None:
             stand.reset()
         # не дрожат ли проверки сами по себе: исправная программа ещё трижды
         steady = [name for _ in range(3) for name, good in stand.truth().items() if not good]
+        steady += [name for _ in range(3) for name in corpus.differs(stand.home / "target/debug/targz")] if corpus else []
         print(json.dumps({"shaky": steady, "slowest": max(stand.seconds.values())}), file=file)
     print("готово, исправная программа ещё трижды:", "проходит" if not steady else steady, flush=True)
 

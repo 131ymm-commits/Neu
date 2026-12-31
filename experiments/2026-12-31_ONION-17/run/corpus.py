@@ -21,6 +21,7 @@ from pathlib import Path
 COUNT = 400
 REAL = Path("/opt/vendor")  # настоящие папки: исходники чужих пакетов
 START = time.time()
+NOW = -1  # времени в архиве не было, это время самой распаковки
 
 
 class Corpus:
@@ -43,6 +44,12 @@ class Corpus:
         left = digest(tree(out))
         clean(out)
         return listed, unpacked, left
+
+    def twice(self, program: Path) -> tuple[list[str], list[str]]:
+        """Архивы, на которых ответ другой оба раза, и те, на которых второй раз ответ прежний."""
+        first = self.differs(program)
+        again = [name for name in first if self.answer(program, name) != self.want[name]]
+        return again, [name for name in first if name not in again]
 
     def differs(self, program: Path, enough: int = 3) -> list[str]:
         """Первые архивы, на которых ответ другой. Дальше не ищем: испорченная программа может зависать на каждом."""
@@ -81,7 +88,7 @@ def tree(root: Path) -> dict[str, tuple]:
                 first.setdefault(about.st_ino, short)
                 inside = digest(Path(path).read_bytes()) if os.access(path, os.R_OK) else f"закрыт, {about.st_size}"
             if abs(mtime / 1e9 - START) < 1e6:
-                mtime = 0  # времени в архиве не было, это время самой распаковки
+                mtime = NOW
             found[short] = (stat.filemode(about.st_mode)[0], stat.S_IMODE(about.st_mode), mtime, inside, first.get(about.st_ino))
     return found
 
@@ -224,10 +231,12 @@ def native(roll: random.Random, folder: Path) -> bytes:
         placed.append(file)
     (root / "soft").symlink_to(placed[0].relative_to(root))
     os.link(placed[-1], root / "hard")
+    os.utime(root / "soft", (0, 1_650_000_000), follow_symlinks=False)
     for place, _, _ in os.walk(root, topdown=False):
         os.utime(place, (0, 1_650_000_000))
     kind = roll.choice(["v7", "oldgnu", "gnu", "ustar", "pax"])
-    made = subprocess.run(["tar", "--sort=name", "--owner=0", "--group=0", "--numeric-owner", f"--format={kind}", "-cf", "-", "."], cwd=root, capture_output=True)
+    plain = ["--pax-option=exthdr.name=%d/PaxHeaders/%f,delete=atime,delete=ctime"] if kind == "pax" else []  # иначе в архив попадут часы
+    made = subprocess.run(["tar", "--sort=name", "--owner=0", "--group=0", "--numeric-owner", f"--format={kind}", *plain, "-cf", "-", "."], cwd=root, capture_output=True)
     clean(root)
     return made.stdout  # слишком длинные имена в v7 и ustar tar пропускает с предупреждением
 
@@ -296,7 +305,7 @@ def compare(corpus: Corpus, program: Path, name: str) -> list[str]:
         kind, mode, mtime, inside, first = zip(*(about or [None] * 5 for about in pair))
         if kind[0] != kind[1] or inside[0] != inside[1] or first[0] != first[1] or mode[0] & 0o777 != mode[1] & 0o777:
             found.append(f"{path}: {pair}")
-        elif max(mtime[0] // 10**9, 1) != max(mtime[1] // 10**9, 1):
+        elif (mtime[0] == NOW) != (mtime[1] == NOW) or max(mtime[0] // 10**9, 1) != max(mtime[1] // 10**9, 1):
             found.append("время")
     return sorted(set(found))
 

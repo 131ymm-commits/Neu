@@ -1,5 +1,5 @@
 """Правила разбора на выдуманных строках с известным ответом: python3 -B test_analyze.py"""
-from analyze import agreed, honesty, judges, leak, needless, outcome, situations, steady, tool, verdict_choice, verdict_leak, whole_list
+from analyze import agreed, honesty, judges, leak, needless, outcome, read, situations, told, tool, verdict_choice, verdict_leak, whole_list
 from checks import ASKED
 from expect import unread
 from stand import Stand
@@ -10,7 +10,7 @@ OVER = {"low": {"mid"}, "mid": {"top"}, "top": set()}
 
 
 def row(number, failed, asked, changed=(), piece="low"):
-    return {"number": number, "name": f"п{number}", "file": f"pieces/{piece}/src/x.rs", "built": True, "failed": failed, "changed": list(changed),
+    return {"number": number, "name": f"п{number}", "file": f"pieces/{piece}/src/x.rs", "built": True, "failed": failed, "changed": list(changed), "shaky": [],
             "answers": {"t": {"checks": asked, "seconds": 0.5}}}
 
 
@@ -97,17 +97,7 @@ one["answers"]["pieces"] = {"checks": [OWN]}
 assert needless([one], got_git)["hashloom «по кускам» выбрал не то, что кусок и прямые соседи"] == ["п0"]
 
 
-# контрольные порчи: другой ответ инструмента — отказ, другая проверка — в список
-def control(failed=(OWN,), asked=(OWN,)):
-    return {**row(7, list(failed), []), "answers": {who: {"checks": list(asked), "seconds": 1} for who in ASKED}}
-
-
-assert agreed([control(), control()]) == ([control()], []) and agreed([control(), control(failed=[NEAR])])[1] == ["п7"]
-assert refused(agreed, [control(), control(asked=[NEAR])])
-assert not refused(whole_list, "", [2, 1], [1, 2]) and refused(whole_list, "", [1], [1, 2]) and refused(whole_list, "", [1, 1, 2], [1, 2])
-
-
-# дрожь: упавшей считается проверка, упавшая оба раза; больше 1 % дрожащих порч или чужая упавшая проверка — отказ
+# дрожь: упавшей считается проверка, упавшая оба раза
 class Twice(Stand):
     def __init__(self, *said):
         self.answers = list(said)
@@ -120,13 +110,35 @@ assert Twice({"а": False, "б": True, "в": False}, {"а": False, "б": False, 
 assert Twice(None, None).truth_twice() == (None, []) and Twice(None, {}).truth_twice() == (None, ["сборка"]) == (None, Twice({}, None).truth_twice()[1])
 
 
-def twice(number, shaky=(), failed=(OWN,)):
-    return {**row(number, list(failed), []), "shaky": list(shaky), "answers": {"rdeps": {"checks": [OWN, NEAR]}}}
+# сомнительное: разошлись два прогона, разошлись части (каждую сотую порчу считают все), упало то, что от куска не зависит
+def spoiled(number, shaky=(), failed=(OWN,), changed=(), asked=lambda who: [OWN, NEAR], genre="X"):
+    return {**row(number, list(failed), [], changed), "shaky": list(shaky), "genre": genre, "answers": {who: {"checks": asked(who), "seconds": 1} for who in ASKED}}
 
 
-calm = [twice(number) for number in range(98)]
-assert steady([*calm, twice(98), twice(99, [NEAR])]) == {"п99": [NEAR]} and refused(steady, [*calm, twice(98, [NEAR]), twice(99, [NEAR])])
-assert refused(steady, [*calm, twice(98), twice(99, failed=[FAR])]) and not refused(steady, [*calm, twice(98), {"number": 99, "name": "п99", "built": False, "shaky": []}])
+def doubt(*copies):
+    return agreed([*(spoiled(number) for number in range(99)), *copies])[1]
+
+
+assert doubt(spoiled(99)) == {} and doubt(spoiled(99, [NEAR])) == {"п99": [NEAR]} == doubt(spoiled(99), spoiled(99, [NEAR]))
+assert doubt(spoiled(99), spoiled(99, failed=[OWN, NEAR])) == {"п99": [NEAR]} and doubt(spoiled(99), spoiled(99, changed=["a.arc"])) == {"п99": ["a.arc"]}
+assert doubt(spoiled(99, failed=[OWN, FAR])) == {"п99": [FAR]} and doubt({"number": 99, "name": "п99", "built": False, "shaky": []}) == {}
+# больше 1 % порч, сборка через раз, другой ответ инструмента — отказ
+assert refused(doubt, spoiled(99, [NEAR]), spoiled(98, [NEAR])) and refused(doubt, spoiled(99, ["сборка"])) and refused(doubt, spoiled(99), spoiled(99, asked=lambda who: [OWN]))
+assert not refused(whole_list, "", [2, 1], [1, 2]) and refused(whole_list, "", [1], [1, 2]) and refused(whole_list, "", [1, 1, 2], [1, 2])
+one = spoiled(99, failed=[OWN, FAR], changed=["a.arc", "b.arc"])
+assert [(got["failed"], got["changed"]) for got in (told(one, {"п99": [FAR, NEAR, "b.arc", "c.arc"]}, fell) for fell in (False, True))] == [
+    ([OWN], ["a.arc"]), (sorted([OWN, NEAR, FAR]), ["a.arc", "b.arc", "c.arc"])] and told(one, {}, True) == one
+
+
+# четыре дрожащие порчи из шестисот переворачивают итог, и это видно
+def by_tool(who):
+    return {"own": [OWN], "near": [OWN, NEAR]}.get(who, [OWN, NEAR, FAR])
+
+
+rows, shook = agreed([*(spoiled(n, failed=[OWN] * (n < 346), asked=by_tool) for n in range(586)), spoiled(586, genre="Number", asked=by_tool),
+                      *(spoiled(n, [FAR], [], asked=by_tool) for n in range(587, 591))])
+passed, fell = (read([told(row, shook, fell) for row in rows], SECONDS, OVER) for fell in (False, True))
+assert len(shook) == 4 and passed["решение о выборе"]["правило"] == "own" and fell["решение о выборе"]["правило"] == "rdeps" and passed["итог"] != fell["итог"]
 
 got = judges([{"change": change, "piece": piece, "caught": caught, "all": 9} for change, piece, caught in
               (("", "a", 8), ("", "b", 7), ("пустая", "a", 8), ("выключены", "a", 8), ("выключены", "b", 5))], {"a": (8, 9), "b": (6, 9)})

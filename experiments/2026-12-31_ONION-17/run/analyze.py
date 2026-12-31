@@ -171,25 +171,33 @@ def needless(rows: list[dict], table: dict) -> dict:
             "заметили только договоры": table["заметили только договоры"]}
 
 
-def agreed(rows: list[dict]) -> tuple[list[dict], list[str]]:
-    """Каждую сотую порчу считали все части. Разошлись ответы инструментов — не читаем; разошлись проверки — называем."""
-    one, shaky = {}, []
+def agreed(rows: list[dict]) -> tuple[list[dict], dict[str, list[str]]]:
+    """По строке на порчу и всё сомнительное поимённо.
+
+    Сомнительно то, что ответило по-разному — в двух прогонах подряд или у разных частей, каждую сотую порчу считали все, — и упавшая проверка,
+    которая от куска не зависит. Не читаем, если так больше чем на 1 % порч, если разошлась сборка или ответы инструментов.
+    """
+    one, doubt = {}, {}
     for row in rows:
         first = one.setdefault(row["number"], row)
         if any(first.get("answers", {}).get(who, {}).get("checks") != row.get("answers", {}).get(who, {}).get("checks") for who in ASKED):
             raise SystemExit(f"инструменты в разных частях ответили по-разному: {row['name']}")
-        if any(first.get(key) != row.get(key) for key in ("built", "failed", "changed")):
-            shaky.append(row["name"])
-    return [one[number] for number in sorted(one)], shaky
+        other = set(row["shaky"])
+        if row["built"]:
+            other |= set(row["failed"]) - set(row["answers"]["rdeps"]["checks"])
+            other |= (set(first["failed"]) ^ set(row["failed"])) | (set(first.get("changed", [])) ^ set(row.get("changed", [])))
+        if other:
+            doubt.setdefault(row["name"], set()).update(other)
+    if len(doubt) > len(one) / 100 or any("сборка" in some for some in doubt.values()):
+        raise SystemExit(f"проверки дрожат: {doubt}")
+    return [one[number] for number in sorted(one)], {name: sorted(some) for name, some in doubt.items()}
 
 
-def steady(rows: list[dict]) -> dict[str, list[str]]:
-    """Каждая порча судилась дважды. Дрожь называем поимённо; дрожит больше 1 % порч или упало то, что от порчи не зависит, — не читаем."""
-    shook = {row["name"]: row["shaky"] for row in rows if row["shaky"]}
-    stray = [row["name"] for row in rows if row["built"] and set(row["failed"]) - set(row["answers"]["rdeps"]["checks"])]
-    if len(shook) > len(rows) / 100 or stray:
-        raise SystemExit(f"проверки дрожат: {shook}; упало то, что от порчи не зависит: {stray}")
-    return shook
+def told(row: dict, doubt: dict[str, list[str]], fell: bool) -> dict:
+    """Порча, где всё сомнительное считается упавшим или, наоборот, прошедшим."""
+    some = doubt.get(row["name"], [])
+    parts = {"failed": {name for name in some if not name.endswith(".arc")}, "changed": {name for name in some if name.endswith(".arc")}}
+    return {**row, **{key: sorted(set(row[key]) | names if fell else set(row[key]) - names) for key, names in parts.items()}}
 
 
 def whole_list(what: str, got: list, want: list) -> None:
@@ -197,30 +205,40 @@ def whole_list(what: str, got: list, want: list) -> None:
         raise SystemExit(f"{what}: не дошло или лишнее — {sorted(set(got) ^ set(want)) or 'повторы'}")
 
 
+def read(built: list[dict], seconds: dict[str, float], over: dict[str, set[str]]) -> dict:
+    """Вопросы 1 и 2 по порчам, с которыми программа собирается."""
+    kinds = {"тела": [row for row in built if row["genre"] != "Number"], "числа": [row for row in built if row["genre"] == "Number"]}
+    tables = {kind: {who: tool(some, who, seconds) for who in ASKED} for kind, some in kinds.items()}
+    leaks, choice = {kind: leak(some, over) for kind, some in kinds.items()}, verdict_choice(tables)
+    return {
+        "кто видит": {kind: seen(some) for kind, some in kinds.items()}, "выбор": tables, "решение о выборе": choice, "итог": outcome(choice),
+        "утечка": leaks, "решение об утечке": verdict_leak(leaks["тела"]["утечка на одних примерах, %"], leaks["тела"]["утечка, %"]),
+        "утечка по кускам": {piece: leak([row for row in kinds["тела"] if piece_of_file(row["file"]) == piece], over) for piece in over if over[piece]},
+    }
+
+
 def analyze(program: Path, parts: list[Path], changes: list[Path], judged: list[Path]) -> dict:
     lines = [[json.loads(line) for line in path.read_text().splitlines()] for path in parts]
     if any(part[-1].get("shaky", ["часть не закончена"]) for part in lines):
         raise SystemExit("проверки дрожат или часть не закончена")
-    rows, shaky = agreed([row for part in lines for row in part if "number" in row])
-    whole, shook = lines[0][0]["mutants"], steady(rows)
+    rows, doubt = agreed([row for part in lines for row in part if "number" in row])
+    whole = lines[0][0]["mutants"]
     whole_list("порчи", [row["number"] for row in rows], list(range(whole)))
     seconds = {check: sum(part[0]["checks"][check] for part in lines) / len(lines) for check in lines[0][0]["checks"]}
-    built, over = [row for row in rows if row["built"]], stands_over(Program(program))
-    kinds = {"тела": [row for row in built if row["genre"] != "Number"], "числа": [row for row in built if row["genre"] == "Number"]}
-    tables = {kind: {who: tool(some, who, seconds) for who in ASKED} for kind, some in kinds.items()}
-    leaks, choice = {kind: leak(some, over) for kind, some in kinds.items()}, verdict_choice(tables)
+    over = stands_over(Program(program))
+    built, other = ([told(row, doubt, fell) for row in rows if row["built"]] for fell in (False, True))
+    got, else_got = read(built, seconds, over), read(other, seconds, over)
     said = [json.loads(line) for path in changes for line in path.read_text().splitlines()]
     whole_list("перемены", [row["name"] for row in said], [change.name for change in CHANGES])
-    table = situations(said, choice["правило"])
+    table = situations(said, got["решение о выборе"]["правило"])
     counted = [json.loads(line) for path in judged for line in path.read_text().splitlines()]
     whole_list("пересчёты", [(row["change"], row["piece"]) for row in counted], [(change.name if change else "", piece) for change, piece in recounts(program)])
-    own = {piece: [any(piece_of(check) == piece for check in row["failed"]) for row in kinds["тела"] if piece_of_file(row["file"]) == piece] for piece in over}
+    own = {piece: [any(piece_of(check) == piece for check in row["failed"]) for row in built if row["genre"] != "Number" and piece_of_file(row["file"]) == piece] for piece in over}
     return {
-        "порч": whole, "части разошлись": shaky, "дрожали": {**shook, **{row["name"]: row["shaky"] for row in said if row["shaky"]}}, "подготовка, с": {step: round(sum(part[0]["prepare"][step] for part in lines) / len(lines), 1) for step in lines[0][0]["prepare"]}, "кто видит": {kind: seen(some) for kind, some in kinds.items()},
-        "выбор": tables, "решение о выборе": choice, "итог": outcome(choice),
-        "утечка": leaks, "решение об утечке": verdict_leak(leaks["тела"]["утечка на одних примерах, %"], leaks["тела"]["утечка, %"]),
-        "утечка по кускам": {piece: leak([row for row in kinds["тела"] if piece_of_file(row["file"]) == piece], over) for piece in over if over[piece]},
-        "перемены": table, "файлы обещаний для перепроверки не нужны": needless(built, table),
+        "порч": whole, "дрожали": {**doubt, **{row["name"]: row["shaky"] for row in said if row["shaky"]}},
+        "решила бы дрожь": [f"{got[key]} / {else_got[key]}" for key in ("итог", "решение об утечке") if got[key] != else_got[key]],
+        "подготовка, с": {step: round(sum(part[0]["prepare"][step] for part in lines) / len(lines), 1) for step in lines[0][0]["prepare"]},
+        **got, "перемены": table, "файлы обещаний для перепроверки не нужны": needless(built, table),
         "судья судьи": judges(counted, {piece: (sum(caught), len(caught)) for piece, caught in own.items()}),
     }
 
