@@ -73,3 +73,28 @@ Loaded image: onion17:latest
 видна    pieces/tarhead/src/block.rs:8:33: replace 108 with 109 | права из восьми цифр, без нуля в конце
 видна    pieces/tarhead/src/block.rs:15:35: replace 500 with 501 | приставка во все 155 байт, а за ней мусор
 порч 21, видны на своём входе 20
+часть 1
+{'порч в первой попытке': 518, 'упало только в первой': 7, 'упало только в повторе': 0, 'вывод о порче другой': 0}
+Loaded image: onion17:latest
+НЕ ВИДНА | pieces/gzip/src/header.rs:36:11: replace > with >= in header_len | заголовок gzip, после которого ничего нет
+видна    | как GNU tar отвечает только испорченная | pieces/gzip/src/header.rs:51:22: replace match guard len <= LONGEST_TEXT with true in text_len | имя в заголовке gzip длиной 65536
+видна    | pieces/gzip/src/header.rs:52:17: replace match guard rest.len() <= LONGEST_TEXT with true in text_len | имя в заголовке gzip без конца, 70000 букв
+видна    | pieces/inflate/src/block.rs:92:22: replace || with && in dynamic | объявлено 287 кодов вместо 286
+видна    | pieces/targz/src/cli.rs:48:5: replace said -> String with String::new() | ответ некуда записать: диск полон
+видна    | pieces/targz/src/cli.rs:48:5: replace said -> String with "xyzzy".into() | ответ некуда записать: диск полон
+видна    | pieces/tarwalk/src/walk.rs:77:17: delete match arm Kind::PaxGlobal in Walk<'a>::entry | настоящий архив, записанный командой git archive
+видна    | как GNU tar отвечает только испорченная | pieces/tarwalk/src/walk.rs:71:35: replace match guard modern with true in Walk<'a>::entry | длинное имя в заголовке старого образца
+видна    | как GNU tar отвечает только испорченная | pieces/tarwalk/src/walk.rs:72:35: replace match guard modern with true in Walk<'a>::entry | длинная ссылка в заголовке старого образца
+видна    | как GNU tar отвечает только испорченная | pieces/tarwalk/src/walk.rs:73:30: replace match guard modern with true in Walk<'a>::entry | запись PAX в заголовке старого образца
+видна    | pieces/tarwalk/src/walk.rs:74:36: replace match guard long_name.is_some() || long_link.is_some() || extra.is_some() with true in Walk<'a>::entry | настоящий архив, записанный командой git archive
+видна    | как GNU tar отвечает только испорченная | pieces/tarwalk/src/walk.rs:74:36: replace match guard long_name.is_some() || long_link.is_some() || extra.is_some() with false in Walk<'a>::entry | общая запись PAX после длинного имени
+видна    | как GNU tar отвечает только испорченная | pieces/tarwalk/src/walk.rs:74:79: replace || with && in Walk<'a>::entry | общая запись PAX после длинной ссылки
+видна    | как GNU tar отвечает только испорченная | pieces/tarwalk/src/walk.rs:74:56: replace || with && in Walk<'a>::entry | общая запись PAX после длинного имени
+видна    | как GNU tar отвечает только испорченная | pieces/tarwalk/src/walk.rs:88:55: replace || with && in Walk<'a>::entry | длинная ссылка, а самой записи нет
+видна    | pieces/unpack/src/disk.rs:86:9: delete match arm Kind::LongName | Kind::LongLink | Kind::Pax | Kind::PaxGlobal in put | длинное имя в заголовке старого образца
+видна    | как GNU tar отвечает только испорченная | pieces/gzip/src/header.rs:11:29: replace 65535 with 65536 | имя в заголовке gzip длиной 65536
+видна    | как GNU tar отвечает только испорченная | pieces/targz/src/cli.rs:11:22: replace 1 with 2 | распаковывается на байт больше разрешённого
+видна    | как GNU tar отвечает только испорченная | pieces/targz/src/cli.rs:11:27: replace 30 with 31 | распаковывается на байт больше разрешённого
+видна    | pieces/tarhead/src/block.rs:8:33: replace 108 with 109 | права из восьми цифр, без нуля в конце
+видна    | pieces/tarhead/src/block.rs:15:35: replace 500 with 501 | приставка во все 155 байт, а за ней мусор
+порч 21, видны на своём входе 20

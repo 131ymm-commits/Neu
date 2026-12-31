@@ -20,6 +20,14 @@
    "",
    "targz: АРХИВ: не gzip или испорчен: Short\n",
    []
+  ],
+  "GNU tar": [
+   null,
+   null
+  ],
+  "как GNU tar": [
+   true,
+   true
   ]
  },
  {
@@ -54,6 +62,25 @@
      "0o644"
     ]
    ]
+  ],
+  "GNU tar": [
+   "file\n",
+   [
+    [
+     "in",
+     "d",
+     "0o755"
+    ],
+    [
+     "in/file",
+     "-",
+     "0o644"
+    ]
+   ]
+  ],
+  "как GNU tar": [
+   false,
+   true
   ]
  },
  {
@@ -77,6 +104,14 @@
    "",
    "targz: АРХИВ: не gzip или испорчен: Short\n",
    []
+  ],
+  "GNU tar": [
+   null,
+   null
+  ],
+  "как GNU tar": [
+   true,
+   true
   ]
  },
  {
@@ -106,6 +141,14 @@
      "0o755"
     ]
    ]
+  ],
+  "GNU tar": [
+   null,
+   null
+  ],
+  "как GNU tar": [
+   true,
+   true
   ]
  },
  {
@@ -119,6 +162,11 @@
   "испорченная": [
    1,
    "targz: \n"
+  ],
+  "GNU tar": null,
+  "как GNU tar": [
+   false,
+   false
   ]
  },
  {
@@ -132,6 +180,11 @@
   "испорченная": [
    1,
    "targz: xyzzy\n"
+  ],
+  "GNU tar": null,
+  "как GNU tar": [
+   false,
+   false
   ]
  },
  {
@@ -177,6 +230,25 @@
      "0o664"
     ]
    ]
+  ],
+  "GNU tar": [
+   "file\n",
+   [
+    [
+     "in",
+     "d",
+     "0o755"
+    ],
+    [
+     "in/file",
+     "-",
+     "0o664"
+    ]
+   ]
+  ],
+  "как GNU tar": [
+   true,
+   false
   ]
  },
  {
@@ -222,6 +294,25 @@
      "0o644"
     ]
    ]
+  ],
+  "GNU tar": [
+   "other\n",
+   [
+    [
+     "in",
+     "d",
+     "0o755"
+    ],
+    [
+     "in/other",
+     "-",
+     "0o644"
+    ]
+   ]
+  ],
+  "как GNU tar": [
+   false,
+   true
   ]
  },
  {
@@ -267,6 +358,25 @@
      "0o644"
     ]
    ]
+  ],
+  "GNU tar": [
+   "file\n",
+   [
+    [
+     "in",
+     "d",
+     "0o755"
+    ],
+    [
+     "in/file",
+     "-",
+     "0o644"
+    ]
+   ]
+  ],
+  "как GNU tar": [
+   false,
+   true
   ]
  },
  {
@@ -312,6 +422,25 @@
      "0o644"
     ]
    ]
+  ],
+  "GNU tar": [
+   "other\n",
+   [
+    [
+     "in",
+     "d",
+     "0o755"
+    ],
+    [
+     "in/other",
+     "-",
+     "0o644"
+    ]
+   ]
+  ],
+  "как GNU tar": [
+   false,
+   true
   ]
  },
  {
@@ -352,6 +481,25 @@
      "0o755"
     ]
    ]
+  ],
+  "GNU tar": [
+   "file\n",
+   [
+    [
+     "in",
+     "d",
+     "0o755"
+    ],
+    [
+     "in/file",
+     "-",
+     "0o664"
+    ]
+   ]
+  ],
+  "как GNU tar": [
+   true,
+   false
   ]
  },
  {
@@ -392,6 +540,25 @@
      "0o644"
     ]
    ]
+  ],
+  "GNU tar": [
+   "other\n",
+   [
+    [
+     "in",
+     "d",
+     "0o755"
+    ],
+    [
+     "in/other",
+     "-",
+     "0o644"
+    ]
+   ]
+  ],
+  "как GNU tar": [
+   false,
+   true
   ]
  },
  {
@@ -432,6 +599,25 @@
      "0o644"
     ]
    ]
+  ],
+  "GNU tar": [
+   "file\n",
+   [
+    [
+     "in",
+     "d",
+     "0o755"
+    ],
+    [
+     "in/file",
+     "-",
+     "0o644"
+    ]
+   ]
+  ],
+  "как GNU tar": [
+   false,
+   true
   ]
  },
  {
@@ -472,6 +658,25 @@
      "0o644"
     ]
    ]
+  ],
+  "GNU tar": [
+   "other\n",
+   [
+    [
+     "in",
+     "d",
+     "0o755"
+    ],
+    [
+     "in/other",
+     "-",
+     "0o644"
+    ]
+   ]
+  ],
+  "как GNU tar": [
+   false,
+   true
   ]
  },
  {
@@ -517,6 +722,25 @@
      "0o644"
     ]
    ]
+  ],
+  "GNU tar": [
+   "file\n",
+   [
+    [
+     "in",
+     "d",
+     "0o755"
+    ],
+    [
+     "in/file",
+     "-",
+     "0o644"
+    ]
+   ]
+  ],
+  "как GNU tar": [
+   false,
+   true
   ]
  },
  {
@@ -567,6 +791,25 @@
      "0o644"
     ]
    ]
+  ],
+  "GNU tar": [
+   "other\n",
+   [
+    [
+     "in",
+     "d",
+     "0o755"
+    ],
+    [
+     "in/other",
+     "-",
+     "0o644"
+    ]
+   ]
+  ],
+  "как GNU tar": [
+   false,
+   false
   ]
  },
  {
@@ -601,6 +844,25 @@
      "0o644"
     ]
    ]
+  ],
+  "GNU tar": [
+   "file\n",
+   [
+    [
+     "in",
+     "d",
+     "0o755"
+    ],
+    [
+     "in/file",
+     "-",
+     "0o644"
+    ]
+   ]
+  ],
+  "как GNU tar": [
+   false,
+   true
   ]
  },
  {
@@ -630,6 +892,20 @@
      "0o755"
     ]
    ]
+  ],
+  "GNU tar": [
+   "",
+   [
+    [
+     "in",
+     "d",
+     "0o755"
+    ]
+   ]
+  ],
+  "как GNU tar": [
+   false,
+   true
   ]
  },
  {
@@ -659,6 +935,20 @@
      "0o755"
     ]
    ]
+  ],
+  "GNU tar": [
+   "",
+   [
+    [
+     "in",
+     "d",
+     "0o755"
+    ]
+   ]
+  ],
+  "как GNU tar": [
+   false,
+   true
   ]
  },
  {
@@ -704,6 +994,25 @@
      "0o447"
     ]
    ]
+  ],
+  "GNU tar": [
+   "file\n",
+   [
+    [
+     "in",
+     "d",
+     "0o755"
+    ],
+    [
+     "in/file",
+     "-",
+     "0o644"
+    ]
+   ]
+  ],
+  "как GNU tar": [
+   true,
+   false
   ]
  },
  {
@@ -759,6 +1068,30 @@
      "0o644"
     ]
    ]
+  ],
+  "GNU tar": [
+   "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp/file\n",
+   [
+    [
+     "in",
+     "d",
+     "0o755"
+    ],
+    [
+     "in/ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+     "d",
+     "0o755"
+    ],
+    [
+     "in/ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp/file",
+     "-",
+     "0o644"
+    ]
+   ]
+  ],
+  "как GNU tar": [
+   true,
+   false
   ]
  }
 ]
