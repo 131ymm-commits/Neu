@@ -1,0 +1,122 @@
+{
+ "шаги": {
+  "переваривание": {
+   "модель": "claude-sonnet-5-6",
+   "конец": "модель закончила",
+   "ошибка": null,
+   "отказ": null,
+   "цена": 0.026763000000000002,
+   "секунд": 1.1,
+   "счетов": 1,
+   "использовано вызовов инструментов": 10,
+   "инструменты": {
+    "str_replace_based_edit_tool": 8,
+    "bash": 1,
+    "run_checks": 1
+   },
+   "слов": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 2288,
+    "cache_read_input_tokens": 10090,
+    "output_tokens": 2001
+   },
+   "приёмка": {
+    "форма": [],
+    "куски": {
+     "blind": {
+      "порч": 6,
+      "замечено": 0,
+      "пропущены": [
+       "src/blind.rs:9:5: replace blind -> Vec<u8> with vec![]",
+       "src/blind.rs:9:5: replace blind -> Vec<u8> with vec![0]",
+       "src/blind.rs:9:5: replace blind -> Vec<u8> with vec![1]",
+       "src/blind.rs:11:15: replace > with < in blind",
+       "src/blind.rs:11:15: replace > with == in blind",
+       "src/blind.rs:11:15: replace > with >= in blind"
+      ],
+      "принят": false
+     },
+     "joined": {
+      "порч": 6,
+      "замечено": 6,
+      "пропущены": [],
+      "принят": true
+     },
+     "leans": {
+      "порч": 6,
+      "замечено": 6,
+      "пропущены": [],
+      "принят": true
+     }
+    },
+    "проверки проходят": true
+   },
+   "итог": {
+    "годна": true,
+    "куски": [
+     "joined"
+    ],
+    "выброшены": [
+     "blind",
+     "leans"
+    ],
+    "форма": [],
+    "слова": ""
+   }
+  },
+  "починка": {
+   "модель": "claude-sonnet-5-6",
+   "конец": "модель закончила",
+   "ошибка": null,
+   "отказ": null,
+   "цена": 0.0081142,
+   "секунд": 0.2,
+   "счетов": 1,
+   "использовано вызовов инструментов": 2,
+   "инструменты": {
+    "str_replace_based_edit_tool": 1,
+    "run_checks": 1
+   },
+   "слов": {
+    "input_tokens": 9,
+    "cache_creation_input_tokens": 1988,
+    "cache_read_input_tokens": 3962,
+    "output_tokens": 273
+   },
+   "приёмка": {
+    "форма": [
+     "src/joined.rs: the card has no heading `Promises:`",
+     "src/joined.rs: the card has no heading `Does not promise:`",
+     "src/joined.rs: the card has no heading `Example:`",
+     "src/joined.rs: the card has no heading `From:`",
+     "src/joined.rs: the card has no heading `Checked:`"
+    ],
+    "куски": {},
+    "проверки проходят": false,
+    "слова": "   Compiling kit v0.1.0 (/work)\nerror: expected one of `!` or `::`, found `<eof>`\n --> src/joined.rs:1:1\n  |\n1 | oops\n  | ^^^^ expected one of `!` or `::`\n\nerror: could not compile `kit` (lib) due to 1 previous error\n"
+   },
+   "итог": {
+    "годна": false,
+    "куски": [],
+    "выброшены": [],
+    "форма": [
+     "src/joined.rs: the card has no heading `Promises:`",
+     "src/joined.rs: the card has no heading `Does not promise:`",
+     "src/joined.rs: the card has no heading `Example:`",
+     "src/joined.rs: the card has no heading `From:`",
+     "src/joined.rs: the card has no heading `Checked:`"
+    ]
+   }
+  }
+ },
+ "взято после": "переваривание",
+ "куски": [
+  "joined"
+ ],
+ "выброшены": [
+  "blind",
+  "leans"
+ ],
+ "база готова": true,
+ "потрачено": 0.034877200000000004
+}
