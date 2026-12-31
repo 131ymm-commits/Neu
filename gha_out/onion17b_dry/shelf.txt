@@ -1,5 +1,0 @@
-/tmp/tmp.YuZMEmSvs3/digest/kit/ORIGIN.md
-/tmp/tmp.YuZMEmSvs3/digest/kit/README.md
-/tmp/tmp.YuZMEmSvs3/digest/kit/src/joined.rs
-/tmp/tmp.YuZMEmSvs3/digest/notes/README.md
-/tmp/tmp.YuZMEmSvs3/digest/notes/joined.md
