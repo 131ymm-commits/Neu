@@ -177,7 +177,8 @@ def verdict(stand: Stand, prog: str, work: Path, read: dict[str, Path], place: P
         if good and side == "закрытые":
             found["вышло"] = {name: {key: value[:200_000 if number < WHOLE else 2000] if isinstance(value, str) else value for key, value in got[name].items()} for number, name in enumerate(bad)}
     code = "\n".join(path.read_text(errors="replace") for path in sorted(work.rglob("*.rs")) if path.is_file())
-    needs = (work / "Cargo.toml").read_text(errors="replace").partition("[dependencies]")[2]
+    toml = work / "Cargo.toml"          # модель могла его удалить: программа не соберётся, но запись не должна на этом упасть
+    needs = (toml.read_text(errors="replace") if toml.is_file() else "").partition("[dependencies]")[2]
     found["строк"] = len(code.splitlines())
     found["пакеты"] = sorted(set(re.findall(r"^([\w-]+)\s*=", needs, re.M)))
     found["куски"] = taken(code, stand.pieces) if stand.pieces else {}
