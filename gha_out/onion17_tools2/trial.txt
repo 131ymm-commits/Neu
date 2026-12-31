@@ -1,0 +1,84 @@
+GNU patch 2.7.6
+git version 2.39.5
+подготовка, с: {'всё подряд': 0.10300000000000001, 'rdeps': 0.53, 'affected': 1.58, 'assay': 0.92, 'hashloom items': 1.35, 'hashloom pieces': 0.96}
+порч: 29 | первая: {"diff": "--- pieces/low/src/body.rs\n+++ replace double -> i32 with 0\n@@ -1,12 +1,12 @@\n use crate::table::LIMIT;\n \n pub fn double(x: i32) -> i32 {\n-    x * 2\n+    0 /* ~ changed by cargo-mutants ~ */\n }\n \n pub fn clamp(x: i32) -> i32 {\n     if x > LIMIT[0] { LIMIT[0] } else { x }\n }\n \n pub fn count(x: i32) -> i32 {\n     let mut n = 0;\n", "file": "pieces/low/src/body.rs", "function": {"function_name": "double", "return_type": "-> i32", "span": {"end": {"column": 2, "line": 5}, "start": {"column": 1, "line": 3}}}, "genre": "FnValue", "name": "pieces/low/src/body.rs:4:5: replace double -> i32 with 0", "package": "low", "replacement": "0", "span": {"end": {"column": 10, "line": 4}, "start": {"column": 5, "line": 4}}}
+pieces/low/src/body.rs:4:5: replace double -> i32 with 0               упало 4 0.78 с  {'rdeps': 7, 'affected': 4, 'impact': 0, 'assay': 7, 'items': 1, 'pieces': 6}
+   impact: [] {'rdeps': 0.0, 'affected': 0.32, 'impact': 0.07, 'assay': 0.16, 'items': 0.29, 'pieces': 0.3}
+    items {"ok": false, "results": [{"name": "capped", "status": "cached-pass"}, {"name": "clamp", "status": "cached-pass"}, {"name": "count", "status": "cached-pass"}, {"name": "double", "status": "fail", "summary": "low::examples doubles"}, {"name": "quad", "status": "cached-pass"}, {"name": "show", "status": "cached-pass"}]}
+    pieces {"ok": false, "results": [{"name": "low", "status": "fail", "summary": "low::examples doubles"}, {"name": "mid", "status": "fail", "summary": "mid::examples quads mid::examples small_is_not_capped"}, {"name": "top", "status": "cached-pass"}]}
+    affected: ['cargo-affected: cache=hit-exact selection=4/7 (57%)', 'Summary [   0.017s] 4 tests run: 0 passed, 4 failed, 2 skipped']
+pieces/low/src/body.rs:4:5: replace double -> i32 with 1               упало 4 0.71 с  {'rdeps': 7, 'affected': 4, 'impact': 0, 'assay': 7, 'items': 1, 'pieces': 6}
+pieces/low/src/body.rs:4:5: replace double -> i32 with -1              упало 4 0.65 с  {'rdeps': 7, 'affected': 4, 'impact': 0, 'assay': 7, 'items': 1, 'pieces': 6}
+pieces/low/src/body.rs:4:7: replace * with + in double                 упало 2 0.38 с  {'rdeps': 7, 'affected': 4, 'impact': 0, 'assay': 7, 'items': 1, 'pieces': 6}
+   impact: [] {'rdeps': 0.0, 'affected': 0.12, 'impact': 0.02, 'assay': 0.08, 'items': 0.15, 'pieces': 0.19}
+    items {"ok": true, "results": [{"name": "capped", "status": "cached-pass"}, {"name": "clamp", "status": "cached-pass"}, {"name": "count", "status": "cached-pass"}, {"name": "double", "status": "pass"}, {"name": "quad", "status": "cached-pass"}, {"name": "show", "status": "cached-pass"}]}
+    pieces {"ok": false, "results": [{"name": "low", "status": "pass"}, {"name": "mid", "status": "fail", "summary": "mid::examples quads mid::examples small_is_not_capped"}, {"name": "top", "status": "cached-pass"}]}
+    affected: ['cargo-affected: cache=hit-exact selection=4/7 (57%)', 'Summary [   0.007s] 4 tests run: 2 passed, 2 failed, 2 skipped']
+pieces/low/src/body.rs:4:7: replace * with / in double                 упало 3 0.31 с  {'rdeps': 7, 'affected': 4, 'impact': 0, 'assay': 7, 'items': 1, 'pieces': 6}
+pieces/low/src/body.rs:8:5: replace clamp -> i32 with 0                упало 3 0.28 с  {'rdeps': 7, 'affected': 3, 'impact': 0, 'assay': 7, 'items': 1, 'pieces': 6}
+pieces/low/src/body.rs:8:5: replace clamp -> i32 with 1                упало 3 0.29 с  {'rdeps': 7, 'affected': 3, 'impact': 0, 'assay': 7, 'items': 1, 'pieces': 6}
+pieces/low/src/body.rs:8:5: replace clamp -> i32 with -1               упало 3 0.26 с  {'rdeps': 7, 'affected': 3, 'impact': 0, 'assay': 7, 'items': 1, 'pieces': 6}
+pieces/low/src/body.rs:8:10: replace > with == in clamp                упало 1 0.25 с  {'rdeps': 7, 'affected': 3, 'impact': 0, 'assay': 7, 'items': 1, 'pieces': 6}
+   impact: [] {'rdeps': 0.0, 'affected': 0.11, 'impact': 0.02, 'assay': 0.08, 'items': 0.15, 'pieces': 0.15}
+    items {"ok": true, "results": [{"name": "capped", "status": "cached-pass"}, {"name": "clamp", "status": "pass"}, {"name": "count", "status": "cached-pass"}, {"name": "double", "status": "cached-pass"}, {"name": "quad", "status": "cached-pass"}, {"name": "show", "status": "cached-pass"}]}
+    pieces {"ok": true, "results": [{"name": "low", "status": "pass"}, {"name": "mid", "status": "pass"}, {"name": "top", "status": "cached-pass"}]}
+    affected: ['cargo-affected: cache=hit-exact selection=3/7 (42%)', 'Summary [   0.005s] 3 tests run: 2 passed, 1 failed, 3 skipped']
+pieces/low/src/body.rs:8:10: replace > with < in clamp                 упало 3 0.25 с  {'rdeps': 7, 'affected': 3, 'impact': 0, 'assay': 7, 'items': 1, 'pieces': 6}
+pieces/low/src/body.rs:8:10: replace > with >= in clamp                упало 0 0.24 с  {'rdeps': 7, 'affected': 3, 'impact': 0, 'assay': 7, 'items': 1, 'pieces': 6}
+   impact: [] {'rdeps': 0.0, 'affected': 0.11, 'impact': 0.02, 'assay': 0.08, 'items': 0.15, 'pieces': 0.18}
+    items {"ok": true, "results": [{"name": "capped", "status": "cached-pass"}, {"name": "clamp", "status": "pass"}, {"name": "count", "status": "cached-pass"}, {"name": "double", "status": "cached-pass"}, {"name": "quad", "status": "cached-pass"}, {"name": "show", "status": "cached-pass"}]}
+    pieces {"ok": true, "results": [{"name": "low", "status": "pass"}, {"name": "mid", "status": "pass"}, {"name": "top", "status": "cached-pass"}]}
+    affected: ['cargo-affected: cache=hit-exact selection=3/7 (42%)', 'Summary [   0.004s] 3 tests run: 3 passed, 3 skipped']
+pieces/low/src/body.rs:12:5: replace count -> i32 with 0               упало 2 0.24 с  {'rdeps': 7, 'affected': 2, 'impact': 0, 'assay': 7, 'items': 2, 'pieces': 6}
+pieces/low/src/body.rs:12:5: replace count -> i32 with 1               упало 2 0.27 с  {'rdeps': 7, 'affected': 2, 'impact': 0, 'assay': 7, 'items': 2, 'pieces': 6}
+pieces/low/src/body.rs:12:5: replace count -> i32 with -1              упало 2 0.26 с  {'rdeps': 7, 'affected': 2, 'impact': 0, 'assay': 7, 'items': 2, 'pieces': 6}
+pieces/low/src/body.rs:13:13: replace < with == in count               упало 2 0.25 с  {'rdeps': 7, 'affected': 2, 'impact': 0, 'assay': 7, 'items': 2, 'pieces': 6}
+pieces/low/src/body.rs:13:13: replace < with > in count                упало 2 0.25 с  {'rdeps': 7, 'affected': 2, 'impact': 0, 'assay': 7, 'items': 2, 'pieces': 6}
+pieces/low/src/body.rs:13:13: replace < with <= in count               упало 2 0.25 с  {'rdeps': 7, 'affected': 2, 'impact': 0, 'assay': 7, 'items': 2, 'pieces': 6}
+pieces/low/src/body.rs:14:11: replace += with -= in count              упало 2 0.24 с  {'rdeps': 7, 'affected': 2, 'impact': 0, 'assay': 7, 'items': 2, 'pieces': 6}
+pieces/low/src/body.rs:14:11: replace += with *= in count              упало 2 20.24 с  {'rdeps': 7, 'affected': 2, 'impact': 0, 'assay': 7, 'items': 2, 'pieces': 6}
+   impact: [] {'rdeps': 0.0, 'affected': 0.13, 'impact': 0.02, 'assay': 0.09, 'items': 0.17, 'pieces': 0.17}
+    items {"ok": false, "results": [{"name": "capped", "status": "cached-pass"}, {"name": "clamp", "status": "cached-pass"}, {"name": "count", "status": "fail", "summary": "low::examples counts low::sample same_as_sample"}, {"name": "double", "status": "cached-pass"}, {"name": "quad", "status": "cached-pass"}, {"name": "show", "status": "cached-pass"}]}
+    pieces {"ok": false, "results": [{"name": "low", "status": "fail", "summary": "low::examples counts low::sample same_as_sample"}, {"name": "mid", "status": "pass"}, {"name": "top", "status": "cached-pass"}]}
+    affected: ['cargo-affected: cache=hit-exact selection=2/7 (28%)', 'Summary [  20.004s] 2 tests run: 0 passed, 2 timed out, 2 skipped']
+pieces/mid/src/steps.rs:4:5: replace quad -> i32 with 0                упало 3 0.26 с  {'rdeps': 3, 'affected': 3, 'impact': 0, 'assay': 3, 'items': 1, 'pieces': 3}
+pieces/mid/src/steps.rs:4:5: replace quad -> i32 with 1                упало 3 0.2 с  {'rdeps': 3, 'affected': 3, 'impact': 0, 'assay': 3, 'items': 1, 'pieces': 3}
+pieces/mid/src/steps.rs:4:5: replace quad -> i32 with -1               упало 3 0.18 с  {'rdeps': 3, 'affected': 3, 'impact': 0, 'assay': 3, 'items': 1, 'pieces': 3}
+pieces/mid/src/steps.rs:8:5: replace capped -> i32 with 0              упало 2 0.18 с  {'rdeps': 3, 'affected': 2, 'impact': 0, 'assay': 3, 'items': 1, 'pieces': 3}
+pieces/mid/src/steps.rs:8:5: replace capped -> i32 with 1              упало 2 0.2 с  {'rdeps': 3, 'affected': 2, 'impact': 0, 'assay': 3, 'items': 1, 'pieces': 3}
+pieces/mid/src/steps.rs:8:5: replace capped -> i32 with -1             упало 2 0.17 с  {'rdeps': 3, 'affected': 2, 'impact': 0, 'assay': 3, 'items': 1, 'pieces': 3}
+pieces/top/src/show.rs:4:5: replace show -> String with String::new()  упало 1 0.2 с  {'rdeps': 1, 'affected': 1, 'impact': 0, 'assay': 1, 'items': 1, 'pieces': 1}
+pieces/top/src/show.rs:4:5: replace show -> String with "xyzzy".into() упало 1 0.16 с  {'rdeps': 1, 'affected': 1, 'impact': 0, 'assay': 1, 'items': 1, 'pieces': 1}
+pieces/low/src/table.rs:1:31: replace 1 with 2                         не собралось 0.07 с  {}
+pieces/low/src/table.rs:1:37: replace 100 with 101                     упало 1 0.25 с  {'rdeps': 7, 'affected': 0, 'impact': 0, 'assay': 7, 'items': 0, 'pieces': 6}
+== правка в файле, где одна таблица
+    rdeps ['low::examples counts', 'low::examples doubles', 'low::examples small_stays', 'low::sample same_as_sample', 'mid::examples quads', 'mid::examples small_is_not_capped', 'top::examples big_is_capped']
+    affected []
+    impact []
+    assay ['low::examples counts', 'low::examples doubles', 'low::examples small_stays', 'low::sample same_as_sample', 'mid::examples quads', 'mid::examples small_is_not_capped', 'top::examples big_is_capped']
+    items []
+    pieces ['low::examples counts', 'low::examples doubles', 'low::examples small_stays', 'low::sample same_as_sample', 'mid::examples quads', 'mid::examples small_is_not_capped']
+РАСХОЖДЕНИЙ: 0
+== перемены на игрушке
+подготовка, с: {'всё подряд': 0.027, 'rdeps': 0.18, 'affected': 0.53, 'assay': 0.41, 'hashloom items': 0.59, 'hashloom pieces': 0.39}
+строк в подписях: {'low': 4, 'mid': 3, 'top': 2}
+спокойная  пояснение                      упало 0 {'rdeps': 'в порядке 7', 'affected': 'в порядке 7', 'impact': 'в порядке 0', 'assay': 'в порядке 7', 'items': 'в порядке 0', 'pieces': 'в порядке 0', 'signature': 'в порядке 0'}
+    {} | не собрались: []
+    assay ещё требует: ['human-approved', 'lint-clean', 'no-secrets']
+ломает     видит сосед                    упало 2 {'rdeps': 'ЗАМЕТИЛ 7', 'affected': 'ЗАМЕТИЛ 4', 'impact': 'в порядке 0', 'assay': 'ЗАМЕТИЛ 7', 'items': 'в порядке 1', 'pieces': 'ЗАМЕТИЛ 6', 'signature': 'в порядке 0'}
+    {'rdeps': 'FAIL [   0.003s] (5/7) mid::examples quads; FAIL [   0.004s] (7/7) mid::examples small_is_not_capped; FAIL [   0.003s] (5/7) mid::examples quads; FAIL [   0.004s] (7/7) mid::examples small_is_not_capped; error: test run failed', 'affected': 'FAIL [   0.004s] (3/4) mid::examples small_is_not_capped; FAIL [   0.004s] (4/4) mid::examples quads; FAIL [   0.004s] (3/4) mid::examples small_is_not_capped; FAIL [   0.004s] (4/4) mid::examples quads; error: test run failed', 'assay': 'не прошли: mid; stale: ', 'pieces': 'mid: fail mid::examples quads mid::examples small_is_not_capped'} | не собрались: []
+    assay ещё требует: ['human-approved', 'lint-clean', 'no-secrets']
+ломает     таблица                        упало 1 {'rdeps': 'ЗАМЕТИЛ 7', 'affected': 'в порядке 0', 'impact': 'в порядке 0', 'assay': 'ЗАМЕТИЛ 7', 'items': 'в порядке 0', 'pieces': 'в порядке 6', 'signature': 'в порядке 0'}
+    {'rdeps': 'FAIL [   0.004s] (6/7) top::examples big_is_capped; FAIL [   0.004s] (6/7) top::examples big_is_capped; error: test run failed', 'assay': 'не прошли: top; stale: '} | не собрались: []
+    assay ещё требует: ['human-approved', 'lint-clean', 'no-secrets']
+ломает     новая подпись                  не собирается {'rdeps': 'ЗАМЕТИЛ 0', 'affected': 'ЗАМЕТИЛ 0', 'impact': 'в порядке 0', 'assay': 'ЗАМЕТИЛ 7', 'items': 'в порядке 1', 'pieces': 'ЗАМЕТИЛ 4', 'signature': 'ЗАМЕТИЛ 0'}
+    {'rdeps': "error[E0308]: mismatched types; error[E0308]: mismatched types; error: could not compile `mid` (lib) due to 2 previous errors; error: could not compile `mid` (lib test) due to 2 previous errors; error: command `/usr/local/rustup/toolchains/1.101.0-x86_64-unknown-linux-gnu/bin/cargo '--color=never' test --no-run '--message-format=json-render-diagnostics'` exited with code 101", 'affected': "error[E0308]: mismatched types; error[E0308]: mismatched types; error: could not compile `mid` (lib test) due to 2 previous errors; error: could not compile `mid` (lib) due to 2 previous errors; error: command `/usr/local/rustup/toolchains/1.101.0-x86_64-unknown-linux-gnu/bin/cargo '--color=auto' test --no-run '--message-format=json-render-diagnostics'` exited with code 101", 'assay': 'не прошли: mid top; stale: ', 'pieces': "mid: error {'code': 'tests_failed_to_run', 'message': 'error[E0308]: mismatched types error[E0308]: mismatched types For more information about this error, try `rustc --explain E0308`. error: could not compile `mid` (lib) due to 2 previous errors error: could not compile `mid` (lib test) due to 2 previous errors error: command `/usr/local/rustup/toolcha'}", 'signature': 'другая подпись: low top'} | не собрались: ['mid']
+    assay ещё требует: ['human-approved', 'lint-clean', 'no-secrets']
+судья      проверка удалена               упало 0 {'rdeps': 'в порядке 6', 'affected': 'в порядке 2', 'impact': 'в порядке 0', 'assay': 'ЗАМЕТИЛ 4', 'items': 'ЗАМЕТИЛ 0', 'pieces': 'ЗАМЕТИЛ 0', 'signature': 'в порядке 0'}
+    {'assay': 'weak: test count dropped from 3 to 2; needs human-approved on the subject', 'items': 'count: error {\'code\': \'other_checks\', \'message\': "в договоре и в программе разные проверки: [\'low::examples counts\']"}', 'pieces': "low: error {'code': 'judge_changed', 'message': 'проверки изменились: пересчитайте, сколько порч они ловят', 'contract': 'low'}"} | не собрались: []
+    assay ещё требует: []
+судья      проверки выключены             упало 0 {'rdeps': 'в порядке 6', 'affected': 'в порядке 0', 'impact': 'в порядке 0', 'assay': 'в порядке 0', 'items': 'в порядке 0', 'pieces': 'ЗАМЕТИЛ 6', 'signature': 'в порядке 0'}
+    {'pieces': 'top: error {\'code\': \'other_checks\', \'message\': "в договоре и в программе разные проверки: [\'top::examples big_is_capped\']"}'} | не собрались: []
+    assay ещё требует: []
+после возврата всё проходит: True | ничего не устарело: {'rdeps': 0, 'affected': 0, 'impact': 0, 'assay': 0, 'items': 0, 'pieces': 0}
+РАСХОЖДЕНИЙ: 0 из 42

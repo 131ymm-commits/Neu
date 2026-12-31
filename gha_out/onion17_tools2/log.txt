@@ -1,0 +1,32 @@
+часть 1
+Loaded image: onion17:latest
+[source.crates-io]
+replace-with = "saved"
+[source.saved]
+directory = "/opt/vendor"
+cargo-affected
+cargo-impact
+cargo-mutants
+cargo-nextest
+cargo-public-api
+==> /home/runner/work/Neu/Neu/gha_out/onion17_tools2/check.txt <==
+целые: 306 отказов 0
+испорченные: 104 отказов 69
+сверено с GNU tar: 245
+   время 19 ['055-members.arc', '106-members.arc']
+
+==> /home/runner/work/Neu/Neu/gha_out/onion17_tools2/trial.txt <==
+    {'pieces': 'top: error {\'code\': \'other_checks\', \'message\': "в договоре и в программе разные проверки: [\'top::examples big_is_capped\']"}'} | не собрались: []
+    assay ещё требует: []
+после возврата всё проходит: True | ничего не устарело: {'rdeps': 0, 'affected': 0, 'impact': 0, 'assay': 0, 'items': 0, 'pieces': 0}
+РАСХОЖДЕНИЙ: 0 из 42
+
+==> /home/runner/work/Neu/Neu/gha_out/onion17_tools2/probe.txt <==
+        FAIL [   0.521s] (50/52) gzip::sample same_as_the_original
+error: test run failed
+
+подготовка не прошла
+total 716960
+drwxr-xr-x  2 runner runner      4096 Dec 31 08:23 .
+drwxr-x--- 12 runner runner      4096 Dec 31 08:20 ..
+-rw-r--r--  1 runner runner 734157394 Dec 31 08:23 onion17.tar.zst
