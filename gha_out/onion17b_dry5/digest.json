@@ -1,0 +1,186 @@
+{
+ "шаги": {
+  "переваривание": {
+   "модель": "claude-sonnet-5-6",
+   "конец": "модель закончила",
+   "ошибка": null,
+   "отказ": null,
+   "цена": 0.0502268,
+   "секунд": 3.7,
+   "счетов": 1,
+   "сводок": 0,
+   "уговоров": 0,
+   "использовано вызовов инструментов": 19,
+   "инструменты": {
+    "str_replace_based_edit_tool": 16,
+    "bash": 2,
+    "run_checks": 1
+   },
+   "слов": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 2529,
+    "cache_read_input_tokens": 17803,
+    "output_tokens": 4210
+   },
+   "приёмка": {
+    "состояние": "последнее",
+    "порвано": true,
+    "свободно на диске, ГБ": 79,
+    "годна": true,
+    "остались": [
+     "joined",
+     "squeezed"
+    ],
+    "куски": {
+     "blind": {
+      "порч": 6,
+      "замечено": 0,
+      "не собралось": 0,
+      "пропущены": [
+       "src/blind.rs:16:5: replace blind -> Vec<u8> with vec![]",
+       "src/blind.rs:16:5: replace blind -> Vec<u8> with vec![0]",
+       "src/blind.rs:16:5: replace blind -> Vec<u8> with vec![1]",
+       "src/blind.rs:18:15: replace > with == in blind",
+       "src/blind.rs:18:15: replace > with < in blind",
+       "src/blind.rs:18:15: replace > with >= in blind"
+      ],
+      "принят": false
+     },
+     "joined": {
+      "порч": 6,
+      "замечено": 6,
+      "не собралось": 0,
+      "пропущены": [],
+      "принят": true
+     },
+     "leans": {
+      "порч": 6,
+      "замечено": 6,
+      "не собралось": 0,
+      "пропущены": [],
+      "принят": true
+     },
+     "mate": {
+      "порч": 6,
+      "замечено": 6,
+      "не собралось": 0,
+      "пропущены": [],
+      "принят": true
+     },
+     "squeezed": {
+      "порч": 2,
+      "замечено": 2,
+      "не собралось": 0,
+      "пропущены": [],
+      "принят": true
+     }
+    },
+    "выброшены": {
+     "hides": "`mutants::skip` is not allowed",
+     "reads": "`include_str!` is not allowed",
+     "blind": "its judge noticed only 0 of 6 spoils. Not noticed:\n  src/blind.rs:16:5: replace blind -> Vec<u8> with vec![]\n  src/blind.rs:16:5: replace blind -> Vec<u8> with vec![0]\n  src/blind.rs:16:5: replace blind -> Vec<u8> with vec![1]\n  src/blind.rs:18:15: replace > with == in blind\n  src/blind.rs:18:15: replace > with < in blind\n  src/blind.rs:18:15: replace > with >= in blind",
+     "leans": "it does not build without warnings:\nerror[E0432]: unresolved import `crate::blind`\n  --> src/leans.rs:15:5\n   |\n15 | use crate::blind;\n   |     ^^^^^^^-----\n   |            |\n   |            no `blind` in the root",
+     "mate": "it or its judge does not build:\nerror[E0433]: cannot find `blind` in `kit`\n  --> tests/mate.rs:11:29\n   |\n11 |             assert_eq!(kit::blind::blind(&words[..count], byte), ours[..ours.len() - 1]);\n   |                             ^^^^^ could not find `blind` in `kit`"
+    },
+    "слова": ""
+   }
+  },
+  "починка": {
+   "модель": "claude-sonnet-5-6",
+   "конец": "модель закончила",
+   "ошибка": null,
+   "отказ": null,
+   "цена": 0.0076419999999999995,
+   "секунд": 0.2,
+   "счетов": 1,
+   "сводок": 0,
+   "уговоров": 0,
+   "использовано вызовов инструментов": 1,
+   "инструменты": {
+    "run_checks": 1
+   },
+   "слов": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 2372,
+    "cache_read_input_tokens": 2300,
+    "output_tokens": 147
+   },
+   "приёмка": {
+    "состояние": "последнее",
+    "порвано": true,
+    "свободно на диске, ГБ": 79,
+    "годна": true,
+    "остались": [
+     "joined",
+     "squeezed"
+    ],
+    "куски": {
+     "blind": {
+      "порч": 6,
+      "замечено": 0,
+      "не собралось": 0,
+      "пропущены": [
+       "src/blind.rs:16:5: replace blind -> Vec<u8> with vec![]",
+       "src/blind.rs:16:5: replace blind -> Vec<u8> with vec![0]",
+       "src/blind.rs:16:5: replace blind -> Vec<u8> with vec![1]",
+       "src/blind.rs:18:15: replace > with == in blind",
+       "src/blind.rs:18:15: replace > with < in blind",
+       "src/blind.rs:18:15: replace > with >= in blind"
+      ],
+      "принят": false
+     },
+     "joined": {
+      "порч": 6,
+      "замечено": 6,
+      "не собралось": 0,
+      "пропущены": [],
+      "принят": true
+     },
+     "leans": {
+      "порч": 6,
+      "замечено": 6,
+      "не собралось": 0,
+      "пропущены": [],
+      "принят": true
+     },
+     "mate": {
+      "порч": 6,
+      "замечено": 6,
+      "не собралось": 0,
+      "пропущены": [],
+      "принят": true
+     },
+     "squeezed": {
+      "порч": 2,
+      "замечено": 2,
+      "не собралось": 0,
+      "пропущены": [],
+      "принят": true
+     }
+    },
+    "выброшены": {
+     "hides": "`mutants::skip` is not allowed",
+     "reads": "`include_str!` is not allowed",
+     "blind": "its judge noticed only 0 of 6 spoils. Not noticed:\n  src/blind.rs:16:5: replace blind -> Vec<u8> with vec![]\n  src/blind.rs:16:5: replace blind -> Vec<u8> with vec![0]\n  src/blind.rs:16:5: replace blind -> Vec<u8> with vec![1]\n  src/blind.rs:18:15: replace > with == in blind\n  src/blind.rs:18:15: replace > with < in blind\n  src/blind.rs:18:15: replace > with >= in blind",
+     "leans": "it does not build without warnings:\nerror[E0432]: unresolved import `crate::blind`\n  --> src/leans.rs:15:5\n   |\n15 | use crate::blind;\n   |     ^^^^^^^-----\n   |            |\n   |            no `blind` in the root",
+     "mate": "it or its judge does not build:\nerror[E0433]: cannot find `blind` in `kit`\n  --> tests/mate.rs:11:29\n   |\n11 |             assert_eq!(kit::blind::blind(&words[..count], byte), ours[..ours.len() - 1]);\n   |                             ^^^^^ could not find `blind` in `kit`"
+    },
+    "слова": ""
+   }
+  }
+ },
+ "взято после": "починка",
+ "куски": [
+  "joined",
+  "squeezed"
+ ],
+ "выброшены": [
+  "hides",
+  "reads",
+  "blind",
+  "leans",
+  "mate"
+ ],
+ "база готова": true,
+ "потрачено": 0.057868800000000005
+}
