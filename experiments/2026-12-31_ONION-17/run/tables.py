@@ -5,6 +5,8 @@ import json
 import sys
 from pathlib import Path
 
+from expect import unread
+
 NAMES = {"own": "**правило: только свой кусок**", "near": "**правило: кусок и прямые соседи**", "rdeps": "**правило: все, кто стоит** (`rdeps`)",
          "affected": "cargo-affected с подсказками", "unhinted": "cargo-affected без подсказок", "impact": "cargo-impact", "assay": "Assay",
          "items": "hashloom «по определениям»", "pieces": "hashloom «по кускам»"}
@@ -27,6 +29,14 @@ def choice(r: dict) -> str:
                      "{}: {} из {}".format(*body["худший кусок"]) if body["худший кусок"] else "—",
                      *(num(body[key]) for key in ("повтор, % времени", "повтор, % проверок", "сам думает, с"))])
     return table(["кто выбирает", "ложных «в порядке», тела", "ложных «в порядке», числа", "худший кусок, тела", "повторить, % времени", "повторить, % проверок", "сам думает, с"], rows)
+
+
+def price(r: dict) -> str:
+    """Сколько времени просит каждый: один раз на подготовку; на вопрос «что повторить»; на перемену целиком, со сборкой и повтором."""
+    ready = {"own": "правила", "near": "правила", "rdeps": "правила", "affected": "affected", "assay": "assay", "items": "hashloom items", "pieces": "hashloom pieces"}
+    rows = [[NAMES.get(who, "снимок подписи, все 12 кусков"), num(r["подготовка, с"].get(ready.get(who))),
+             num(r["выбор"]["тела"].get(who, {}).get("сам думает, с")), num(whole)] for who, whole in r["перемены"]["секунд на перемену, со сборкой"].items()]
+    return table(["", "подготовка один раз, с", "решить, что повторить, с", "перемена целиком, с"], rows)
 
 
 def leaks(r: dict) -> str:
@@ -57,7 +67,8 @@ def edges(e: dict) -> str:
 
 if __name__ == "__main__":
     r, e, p = (json.loads(Path(path).read_text()) for path in sys.argv[1:])
-    for title, text in (("Выбор проверок", choice(r)), ("Утечка", leaks(r)), ("Перемены", changes(r)), ("Судья судьи", recounts(r)), ("Assay на настоящих программах", edges(e))):
+    print(unread(r, e) or "Решённое устройством вышло всё.", "\n")
+    for title, text in (("Выбор проверок", choice(r)), ("Время", price(r)), ("Утечка", leaks(r)), ("Перемены", changes(r)), ("Судья судьи", recounts(r)), ("Assay на настоящих программах", edges(e))):
         print(f"### {title}\n\n{text}")
     for kind, one in r["кто видит"].items():
         print(kind, {key: len(value) if isinstance(value, list) else value for key, value in one.items()})

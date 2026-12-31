@@ -1,6 +1,7 @@
 """Правила разбора на выдуманных строках с известным ответом: python3 -B test_analyze.py"""
 from analyze import agreed, honesty, judges, leak, needless, outcome, situations, tool, verdict_choice, verdict_leak, whole_list
 from checks import ASKED
+from expect import unread
 
 OWN, SAMPLE, NEAR, FAR = "low::examples a", "low::sample s", "mid::examples b", "top::examples c"
 SECONDS = {OWN: 1.0, SAMPLE: 5.0, NEAR: 1.0, FAR: 3.0}
@@ -42,7 +43,7 @@ assert [verdict_leak(*pair) for pair in ((1, 0.5), (1.01, 1), (12, 1.01), (30, 9
 
 
 def table(**who):
-    return {name: {"сломано": 300, "ложное «в порядке»": 3 * (false or 0), "ложное, %": false, "повтор, % времени": time, "повтор, % проверок": count}
+    return {name: {"сломано": 300, "ложное «в порядке»": 3 * (false or 0), "ложное, %": false, "худший кусок": ["low", 3 * (false or 0), 300], "повтор, % времени": time, "повтор, % проверок": count}
             for name, (false, time, count) in who.items()}
 
 
@@ -55,19 +56,27 @@ def choice(bodies=(), numbers=()):
 
 got = choice()
 assert got == {"честны": ["rdeps", "affected"], "можно верить": ["near", "rdeps", "affected", "pieces"], "правило": "near", "вместо правила": ["affected"],
-               "запас до границы, порч": {"own": -6, "near": 0, "rdeps": 3, "affected": 3, "impact": -267, "pieces": 0}}, got
+               "отменили числа": {},
+               "запас до границы, порч": {"тела": {"own": -6, "near": 0, "rdeps": 3, "affected": 3, "impact": -267, "pieces": 0},
+                                          "числа": {"own": 21, "near": 27, "rdeps": 30, "affected": 30, "impact": -240, "pieces": 27}}}, got
 assert outcome(got) == "после правки — проверки куска и прямых соседей; вместо правила годится affected", outcome(got)
 # на числах прощаем до 10 %, но слепоту — нет
 assert choice(numbers={"near": (10, 30, 30)})["правило"] == "near" and choice(numbers={"near": (10.01, 30, 30)})["правило"] == "rdeps"
 assert choice(bodies={"near": (1.01, 30, 30)})["правило"] == "rdeps" and choice(bodies={"own": (1, 10, 10)})["правило"] == "own"
 assert choice(numbers={"own": (None, 10, 10)}, bodies={"own": (1, 10, 10)})["правило"] == "own"
+# правило, которое прошло по телам и споткнулось на числах, отменено не молча
+got = choice(bodies={"own": (0, 10, 10)}, numbers={"own": (11, 10, 10)})
+assert got["правило"] == "near" and got["отменили числа"] == {"own": [33, 300, ["low", 33, 300]]}, got
+assert "прошло бы и «только свой кусок», отменили числа: мимо 33 из 300, больше всего в low" in outcome(got), outcome(got)
 # на треть дешевле — и по времени, и по числу проверок
 assert choice(bodies={"affected": (0, 21, 20)})["вместо правила"] == [] == choice(bodies={"affected": (0, 20, 21)})["вместо правила"]
-assert outcome(choice(bodies={"affected": (0, 21, 20)})).endswith("инструмента выгоднее правила нет")
+# рядом с дешёвым правилом «инструмента нет» — устройство пробы, рядом с дорогим — находка
+assert outcome(choice(bodies={"affected": (0, 21, 20)})).endswith("инструмента выгоднее правила нет, но при таком правиле ему и негде было выиграть")
+assert outcome(choice(bodies={"near": (2, 30, 30), "pieces": (2, 30, 30), "affected": (0, 41, 41)})) == "после правки — проверки всех, кто стоит на куске; инструмента выгоднее правила нет"
 
 
 def said(name, kind, changed="pieces/low/src/x.rs", **ok):
-    return {"name": name, "kind": kind, "changed": [changed], "built": True, "failed": [], "says": {who: {"ok": good, "ran": []} for who, good in ok.items()}}
+    return {"name": name, "kind": kind, "changed": [changed], "built": True, "failed": [], "says": {who: {"ok": good, "ran": [], "seconds": 2.0 + len(name)} for who, good in ok.items()}}
 
 
 # договоры сравниваются ровно с предложением (правило, Git, подпись): заслуга cargo-affected в «а» предложению не идёт
@@ -75,6 +84,7 @@ got = situations([said("а", "судья", near=True, affected=False, signature=
                   said("в", "ломает", near=True, affected=True, signature=True, items=True, pieces=True), said("г", "спокойная", near=True, affected=True, signature=True, items=True, pieces=False)], "near")
 assert (got["предложение пропустило"], got["заметили только договоры"], got["не заметил никто"]) == (["а", "в"], ["а"], ["в"]), got
 assert got["лишняя тревога"]["pieces"] == ["г"] and got["лишняя тревога"]["near"] == []
+assert got["секунд на перемену, со сборкой"] == dict.fromkeys(("near", "affected", "signature", "items", "pieces"), 3.0), got
 # то, что видно одной строкой поверх Git, и отставший договор в заслугу договорам не идут
 got_git = situations([said("а", "судья", "pieces/low/tests/x.rs", near=True, signature=True, items=True, pieces=False), said("б", "судья", ".config/nextest.toml", near=True, signature=True, items=True, pieces=False),
                       said("в", "договор", "pieces/low/Cargo.toml", near=True, signature=True, items=True, pieces=False)], "near")
@@ -98,4 +108,7 @@ assert not refused(whole_list, "", [2, 1], [1, 2]) and refused(whole_list, "", [
 got = judges([{"change": change, "piece": piece, "caught": caught, "all": 9} for change, piece, caught in
               (("", "a", 8), ("", "b", 7), ("пустая", "a", 8), ("выключены", "a", 8), ("выключены", "b", 5))], {"a": (8, 9), "b": (6, 9)})
 assert got["у меня иначе"] == {"b": (6, 9)} and got["видно по числу"] == ["выключены"], got
+# не вышел контроль — итог не читается
+YES, NO = ("да", lambda r, e: True), ("нет", lambda r, e: False)
+assert unread({}, {}, [YES]) == "" and unread({}, {}, [YES, NO]).startswith("ИТОГ НЕ ЧИТАЕТСЯ") and unread({}, {}, [YES, NO]).endswith("Не вышло: нет")
 print("правила разбора: всё верно")

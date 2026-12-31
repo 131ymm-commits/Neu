@@ -15,10 +15,11 @@ from judges import recounts
 from rust_pieces import Program
 
 OURS = ("items", "pieces")  # договоры; переходник Rust к ним мой
-TRUST = {"тела": 1, "числа": 10}  # верить можно, если ложных «в порядке» не больше стольких процентов; числа почти все в одном файле, там ловим только слепоту
+TRUST = {"тела": 1, "числа": 10}  # верить можно, если ложных «в порядке» не больше стольких процентов; числа почти все в одном файле, поэтому граница там грубая
 CHEAPER = 2 / 3  # инструмент берём вместо правила, если ему можно верить, а повторов на треть меньше — и по времени, и по числу проверок
 ADVICE = {"own": "после правки хватает проверок самого куска", "near": "после правки — проверки куска и прямых соседей",
           "rdeps": "после правки — проверки всех, кто стоит на куске", None: "графу Cargo верить нельзя"}
+SAID = {"own": "только свой кусок", "near": "кусок и прямые соседи", "rdeps": "все, кто стоит"}
 
 
 def percent(part: int, whole: int) -> float | None:
@@ -90,17 +91,26 @@ def verdict_leak(examples: float, whole: float) -> str:
 
 def verdict_choice(tables: dict[str, dict[str, dict]]) -> dict:
     """Какому правилу верить и есть ли инструмент, которому тоже можно верить и который дешевле на треть. tables: вид порч → кто выбирает → строка."""
-    body = tables["тела"]
-    trusted = [who for who in body if all((table[who]["ложное, %"] or 0) <= TRUST[kind] for kind, table in tables.items())]
+    body, numbers = tables["тела"], tables["числа"]
+    fine = {kind: [who for who in body if (table[who]["ложное, %"] or 0) <= TRUST[kind]] for kind, table in tables.items()}
+    trusted = [who for who in fine["тела"] if who in fine["числа"]]
     rule = next((who for who in RULES if who in trusted), None)
     cheaper = [who for who in trusted if rule and who not in RULES
                and all(body[who][price] <= CHEAPER * body[rule][price] for price in ("повтор, % времени", "повтор, % проверок"))]
     return {"честны": [who for who in body if not any(table[who]["ложное «в порядке»"] for table in tables.values())], "можно верить": trusted, "правило": rule,
-            "вместо правила": cheaper, "запас до границы, порч": {who: one["сломано"] * TRUST["тела"] // 100 - one["ложное «в порядке»"] for who, one in body.items()}}
+            "отменили числа": {who: [numbers[who][key] for key in ("ложное «в порядке»", "сломано", "худший кусок")] for who in RULES if who in fine["тела"] and who not in trusted},
+            "вместо правила": cheaper, "запас до границы, порч": {kind: {who: one["сломано"] * TRUST[kind] // 100 - one["ложное «в порядке»"] for who, one in table.items()} for kind, table in tables.items()}}
 
 
 def outcome(choice: dict) -> str:
-    return f"{ADVICE[choice['правило']]}; {'вместо правила годится ' + ', '.join(choice['вместо правила']) if choice['вместо правила'] else 'инструмента выгоднее правила нет'}"
+    said = [ADVICE[choice["правило"]]]
+    for who, (missed, broken, worst) in choice["отменили числа"].items():
+        said.append(f"по телам прошло бы и «{SAID[who]}», отменили числа: мимо {missed} из {broken}, больше всего в {worst[0]}")
+    if choice["вместо правила"]:
+        said.append("вместо правила годится " + ", ".join(choice["вместо правила"]))
+    else:  # план, §6: рядом с дешёвым правилом инструменту выиграть негде, это не находка
+        said.append("инструмента выгоднее правила нет" + (", но при таком правиле ему и негде было выиграть" if choice["правило"] in ("own", "near") else ""))
+    return "; ".join(said)
 
 
 def piece_of_file(path: str) -> str:
@@ -131,6 +141,7 @@ def situations(rows: list[dict], rule: str | None) -> dict:
         return any(not row["says"][who]["ok"] for who in by)
 
     wrong, calm = ([row for row in rows if row["kind"] in kinds] for kinds in (("ломает", "судья"), ("спокойная",)))
+    spent = {who: [row["says"][who]["seconds"] for row in rows if "seconds" in row["says"][who]] for who in rows[0]["says"]}
     return {
         "таблица": {row["name"]: {"вид": row["kind"], "упало": len(row["failed"]) if row["built"] else "не собирается",
                                   **{who: ("заметил" if noticed(row, [who]) else "молчит", len(said["ran"])) for who, said in row["says"].items()}} for row in rows},
@@ -138,6 +149,7 @@ def situations(rows: list[dict], rule: str | None) -> dict:
         "заметили только договоры": [row["name"] for row in wrong if noticed(row, OURS) and not noticed(row, offer)],
         "не заметил никто": [row["name"] for row in wrong if not noticed(row, row["says"])],
         "лишняя тревога": {who: [row["name"] for row in calm if noticed(row, [who])] for who in rows[0]["says"]},
+        "секунд на перемену, со сборкой": {who: round(sum(some) / len(some), 1) for who, some in spent.items() if some},
     }
 
 
@@ -195,7 +207,7 @@ def analyze(program: Path, parts: list[Path], changes: list[Path], judged: list[
     whole_list("пересчёты", [(row["change"], row["piece"]) for row in counted], [(change.name if change else "", piece) for change, piece in recounts(program)])
     own = {piece: [any(piece_of(check) == piece for check in row["failed"]) for row in kinds["тела"] if piece_of_file(row["file"]) == piece] for piece in over}
     return {
-        "порч": whole, "части разошлись": shaky, "кто видит": {kind: seen(some) for kind, some in kinds.items()},
+        "порч": whole, "части разошлись": shaky, "подготовка, с": {step: round(sum(part[0]["prepare"][step] for part in lines) / len(lines), 1) for step in lines[0][0]["prepare"]}, "кто видит": {kind: seen(some) for kind, some in kinds.items()},
         "выбор": tables, "решение о выборе": choice, "итог": outcome(choice),
         "утечка": leaks, "решение об утечке": verdict_leak(leaks["тела"]["утечка на одних примерах, %"], leaks["тела"]["утечка, %"]),
         "утечка по кускам": {piece: leak([row for row in kinds["тела"] if piece_of_file(row["file"]) == piece], over) for piece in over if over[piece]},

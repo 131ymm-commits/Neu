@@ -41,22 +41,23 @@ def named_alike(e: dict) -> bool | None:
     return sum(found for _, found in pairs) / whole > 0.9 if whole else None
 
 
-# Решено устройством: это не предсказания. Не выйдет хоть одно — неверен стенд или я неверно прочёл инструмент.
+# Решено устройством: это не предсказания. Не выйдет хоть одно — неверен стенд или я неверно прочёл инструмент, и итог не читается, пока причина не найдена.
 KNOWN = [
     ("правило «все, кто стоит» честно на порчах обоих видов", lambda r, e: max(false(r, "rdeps")) == 0),
     ("Assay на порчах честен: на этой программе он видит все 13 связей", lambda r, e: max(false(r, "assay")) == 0),
     ("cargo-affected без подсказок на числах обманывает больше чем в половине случаев", lambda r, e: false(r, "unhinted")[1] > 50),
+    ("он же без подсказок обманывает и на порчах в телах, больше 1 %: программу, запущенную из проверки, он не видит", lambda r, e: false(r, "unhinted")[0] > 1),
+    ("hashloom «по определениям» на порчах в телах обманывает больше чем в 5 % случаев: закрытых функций нет ни в одном договоре", lambda r, e: false(r, "items")[0] > 5),
     ("cargo-impact на порчах в телах обманывает больше чем в 10 % случаев", lambda r, e: false(r, "impact")[0] > 10),
     ("пять перемен, где слабеют проверки, hashloom «по кускам» замечает все", lambda r, e: noticed(r, "pieces", WEAKER) == 5),
     ("из них же три правила, cargo-affected и cargo-impact не замечают ни одной",
      lambda r, e: not any(noticed(r, who, WEAKER) for who in ("own", "near", "rdeps", "affected", "impact"))),
-    ("рассуждение §6: файлы обещаний для перепроверки не нужны", lambda r, e: r["файлы обещаний для перепроверки не нужны"]["верно"]),
 ]
+# Тоже не предсказание, но и не проверка стенда: провал рассуждения — находка, она пойдёт в отчёт первой.
+REASON = "рассуждение §6: файлы обещаний для перепроверки не нужны"
 
 EXPECT = [
     ("cargo-affected с подсказками честен на порчах в телах функций", 0.9, lambda r, e: false(r, "affected")[0] == 0),
-    ("он же без подсказок обманывает и на них: ложных «в порядке» больше 1 %", 0.9, lambda r, e: false(r, "unhinted")[0] > 1),
-    ("hashloom «по определениям» обманывает на порчах в телах: больше 5 %", 0.85, lambda r, e: false(r, "items")[0] > 5),
     ("правилу «только свой кусок» можно верить", 0.35, lambda r, e: "own" in r["решение о выборе"]["можно верить"]),
     ("правилу «кусок и прямые соседи» можно верить", 0.85, lambda r, e: "near" in r["решение о выборе"]["можно верить"]),
     ("найдётся инструмент, которому можно верить и который дешевле выбранного правила на треть", 0.1, lambda r, e: bool(r["решение о выборе"]["вместо правила"])),
@@ -74,6 +75,12 @@ EXPECT = [
 ]
 
 
+def unread(result: dict, edges: dict, known=KNOWN) -> str:
+    """Почему итог читать нельзя; пустая строка — все контроли вышли."""
+    bad = [text for text, rule in known if not rule(result, edges)]
+    return "ИТОГ НЕ ЧИТАЕТСЯ, пока не найдена причина. Не вышло: " + "; ".join(bad) if bad else ""
+
+
 def main() -> None:
     if len(sys.argv) == 1:
         print("\n".join(f"- {text};" for text, _ in KNOWN), "\n\n| № | ожидание | вероятность |\n|---|---|---|")
@@ -81,8 +88,10 @@ def main() -> None:
             print(f"| {number} | {text} | {chance:g} |".replace("0.", "0,"))
         return
     result, edges = (json.loads(Path(path).read_text()) for path in sys.argv[1:])
+    print(unread(result, edges) or f"решённое устройством вышло всё: {len(KNOWN)} из {len(KNOWN)}")
     for text, rule in KNOWN:
         print("вышло   " if rule(result, edges) else "НЕ ВЫШЛО", text)
+    print("верно   " if result["файлы обещаний для перепроверки не нужны"]["верно"] else "НЕВЕРНО, это в отчёт первым:", REASON)
     came = [(text, chance, rule(result, edges)) for text, chance, rule in EXPECT]
     for number, (text, chance, good) in enumerate(came, 1):
         print(f"{number}. {chance:g} {'не считается' if good is None else 'да ' if good else 'НЕТ'} {text}")
