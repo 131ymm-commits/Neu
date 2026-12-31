@@ -55,16 +55,54 @@ yes.txt
 ===== cut: 85 of 105 cases failed
 
 $ cut -f0-2
-expected exit code 1, standard outpu [ещё 156]
+--- expected exit code: 1
+--- expected standard output: empty
+--- expected standard error:
+cut: fields are numbered from 1
+Try 'cut --help' for more information.
+--- got exit code: 0
+--- got standard output: empty
+--- got standard error: empty
+
+
 <- The tests pass.
 Missing in the kit: nothing
 Lines in the pieces: blind 17, joined 17, leans 19
 
    Compiling kit v0.1.0 (/work)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.60s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.56s
      Running unittests src/lib.rs (/build/debug/build/kit/78da9fbfe948050f/out/kit-78da9fbfe948050f)
 
 running 0 tests
 
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini [ещё 846]
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/blind.rs (/build/debug/build/kit/1bc454ecf3582988/out/blind-1bc454ecf3582988)
+
+running 1 test
+test nothing ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/joined.rs (/build/debug/build/kit/4bfae95f99c5d522/out/joined-4bfae95f99c5d522)
+
+running 1 test
+test same_as_paste ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/leans.rs (/build/debug/build/kit/073311ab3de85da4/out/leans-073311ab3de85da4)
+
+running 1 test
+test same_as_paste ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests kit
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
 [assistant] Done.
