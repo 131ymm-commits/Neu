@@ -1,0 +1,80 @@
+{
+ "base32": {
+  "мест": 124,
+  "случаев": {
+   "открытые": 10,
+   "закрытые": 201
+  },
+  "порч": 16,
+  "заметили закрытые": 7,
+  "заметили открытые": 7,
+  "только открытые": 0,
+  "не заметил никто": [
+   "src/uu/base32/src/base_common.rs:566:26: replace += with -= in fast_encode::fast_encode_stream",
+   "src/uu/base32/src/base_common.rs:895:12: delete ! in fast_decode::fast_decode_stream",
+   "src/uu/base32/src/base_common.rs:602:30: replace == with != in fast_encode::fast_encode_stream",
+   "src/uu/base32/src/base_common.rs:684:37: replace - with + in fast_decode::flush_ready_chunks",
+   "src/uu/base32/src/base_common.rs:605:26: replace += with -= in fast_encode::fast_encode_stream",
+   "src/uu/base32/src/base_common.rs:645:9: replace fast_decode::alphabet_lookup -> [bool; 256] with [true; 256]",
+   "src/uu/base32/src/base_common.rs:566:26: replace += with *= in fast_encode::fast_encode_stream",
+   "src/uu/base32/src/base_common.rs:422:65: replace * with + in fast_encode::fast_encode_buffer",
+   "src/uu/base32/src/base_common.rs:563:55: replace - with + in fast_encode::fast_encode_stream"
+  ]
+ },
+ "factor": {
+  "мест": 40,
+  "случаев": {
+   "открытые": 10,
+   "закрытые": 36
+  },
+  "порч": 16,
+  "заметили закрытые": 3,
+  "заметили открытые": 2,
+  "только открытые": 0,
+  "не заметил никто": [
+   "src/uu/factor/src/factor.rs:201:57: replace + with * in uumain",
+   "src/uu/factor/src/factor.rs:201:57: replace + with - in uumain",
+   "src/uu/factor/src/factor.rs:93:19: replace match guard matches!(e.kind(), IntErrorKind::PosOverflow) with true in parse_num",
+   "src/uu/factor/src/factor.rs:57:29: replace > with >= in write_factors_str",
+   "src/uu/factor/src/factor.rs:185:62: replace == with != in uumain",
+   "src/uu/factor/src/factor.rs:125:34: replace + with - in <impl Display for NumError<'_>>::fmt",
+   "src/uu/factor/src/factor.rs:186:36: replace - with / in uumain",
+   "src/uu/factor/src/factor.rs:125:34: replace + with * in <impl Display for NumError<'_>>::fmt",
+   "src/uu/factor/src/factor.rs:185:47: replace && with || in uumain",
+   "src/uu/factor/src/factor.rs:186:36: replace - with + in uumain",
+   "src/uu/factor/src/factor.rs:100:19: replace match guard matches!(e.kind(), IntErrorKind::PosOverflow) with true in parse_num",
+   "src/uu/factor/src/factor.rs:198:45: replace != with == in uumain",
+   "src/uu/factor/src/factor.rs:198:36: replace && with || in uumain"
+  ]
+ },
+ "printf": {
+  "мест": 8,
+  "случаев": {
+   "открытые": 10,
+   "закрытые": 44
+  },
+  "порч": 4,
+  "заметили закрытые": 4,
+  "заметили открытые": 2,
+  "только открытые": 0,
+  "не заметил никто": []
+ },
+ "unexpand": {
+  "мест": 211,
+  "случаев": {
+   "открытые": 10,
+   "закрытые": 49
+  },
+  "порч": 16,
+  "заметили закрытые": 11,
+  "заметили открытые": 10,
+  "только открытые": 0,
+  "не заметил никто": [
+   "src/uu/unexpand/src/unexpand.rs:331:39: replace == with != in next_tabstop",
+   "src/uu/unexpand/src/unexpand.rs:39:18: replace match guard !allow_zero with true in parse_tab_num",
+   "src/uu/unexpand/src/unexpand.rs:119:16: replace > with >= in parse_tabstops",
+   "src/uu/unexpand/src/unexpand.rs:475:30: replace += with *= in unexpand_buf",
+   "src/uu/unexpand/src/unexpand.rs:323:45: replace % with / in next_tabstop"
+  ]
+ }
+}
