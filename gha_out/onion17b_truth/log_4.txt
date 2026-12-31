@@ -1,0 +1,28 @@
+часть 4
+16:06:05
+Unable to find image 'python:3.13-slim' locally
+3.13-slim: Pulling from library/python
+4eff9693f143: Pulling fs layer
+44740977dfa3: Pulling fs layer
+6412bac4b93d: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+4eff9693f143: Download complete
+44740977dfa3: Download complete
+5e8388030393: Download complete
+6412bac4b93d: Download complete
+745ddc684fd3: Download complete
+95e67d9a68c4: Download complete
+95e67d9a68c4: Pull complete
+44740977dfa3: Pull complete
+4eff9693f143: Pull complete
+6412bac4b93d: Pull complete
+Digest: sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+Status: Downloaded newer image for python:3.13-slim
+docker.io/library/rust:1.101-bookworm
+rust@sha256:2c873f08f668851095c2df73442a1a3097ba696d5a3ad46b05b52b69cf6b2e19
+пакетов 615 | в списке для пишущего 58
+16:06:59
+nonogrid {"открытых": 354, "закрытых": 247, "молчащая проходит закрытых": 0, "живая не прошла": {"оба раза": [], "один раз из двух": []}, "опоздала": 0}
+mailauth {"открытых": 851, "закрытых": 702, "молчащая проходит закрытых": 0, "живая не прошла": {"оба раза": [], "один раз из двух": []}, "опоздала": 0}
+tssql {"открытых": 149, "закрытых": 109, "молчащая проходит закрытых": 0, "живая не прошла": {"оба раза": [], "один раз из двух": []}, "опоздала": 0}
+16:13:48
