@@ -1,0 +1,5 @@
+Loaded image: onion17:latest
+tar (GNU tar) 1.34
+   181 одно и то же
+     4 причуда GNU tar: дата папки
+расхождений не по обещанию: 0
