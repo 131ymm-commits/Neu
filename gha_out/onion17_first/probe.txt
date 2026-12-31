@@ -1,4 +1,8 @@
-подготовка, с: {'всё подряд': 4.438000000000001, 'правила': 2.6, 'affected': 16.37, 'assay': 5.49, 'hashloom items': 9.96, 'hashloom pieces': 4.18}
+подготовка, с: {'всё подряд': 2.8990000000000005, 'правила': 2.32, 'affected': 16.85, 'assay': 5.03, 'hashloom items': 9.28, 'hashloom pieces': 3.49}
 строк в подписях: {'bits': 81, 'crc32': 48, 'gzip': 46, 'huffman': 125, 'inflate': 91, 'pax': 43, 'safepath': 45, 'targz': 3, 'tarhead': 192, 'tarnum': 43, 'tarwalk': 139, 'unpack': 81}
 проверок: 52 | порч: 591
-что повторил бы каждый, если ничего не менялось: {'own': (0, 0.0), 'near': (0, 0.0), 'rdeps': (0, 0.0), 'affected': (0, 0.42), 'unhinted': (0, 0.0), 'impact': (0, 0.03), 'assay': (0, 0.12), 'items': (0, 0.42), 'pieces': (0, 0.6)}
+что повторил бы каждый, если ничего не менялось: {'own': (0, 0.0), 'near': (0, 0.0), 'rdeps': (0, 0.0), 'affected': (0, 0.44), 'unhinted': (0, 0.0), 'impact': (0, 0.03), 'assay': (0, 0.11), 'items': (0, 0.35), 'pieces': (0, 0.52)}
+подсказка pieces/targz/src/cli.rs {'targz': 4} | без подсказок: 0
+подсказка pieces/inflate/src/codes.rs {'gzip': 4, 'inflate': 5, 'targz': 4} | без подсказок: 0
+подсказка pieces/crc32/src/table.rs {'crc32': 5, 'gzip': 4, 'targz': 4} | без подсказок: 0
+РАСХОЖДЕНИЙ: 0
