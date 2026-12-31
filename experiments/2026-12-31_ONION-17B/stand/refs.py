@@ -19,8 +19,6 @@ import cases  # noqa: E402
 # Где идёт живая программа: сначала там же, где судим; не всё прошло — в образе, как у авторов
 PLACES = {"в коробке судьи": "FROM work17m\n",
           "в образе как у авторов": "FROM debian:13.1\nRUN apt-get update && apt-get install -y --no-install-recommends locales-all python3 && rm -rf /var/lib/apt/lists/*\n"}
-# Рецепт авторов к wren_cli стоит на Debian 11, и apt-get update там 31.12.2026 падает. Строка закрывает обе вероятные причины: просроченные списки и переезд в архив
-ARCHIVED = """RUN echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99old; apt-get update || { echo 'deb [trusted=yes] http://archive.debian.org/debian bullseye main' > /etc/apt/sources.list; apt-get update; }\n"""
 
 
 def failed(rows: list[dict], got: dict[str, dict]) -> list[str]:
@@ -29,7 +27,7 @@ def failed(rows: list[dict], got: dict[str, dict]) -> list[str]:
 
 def live(prog: str, about: dict, base: str) -> str:
     """Живая программа, собранная по рецепту авторов. Ответ — имя образа."""
-    recipe = about["build"].replace("FROM debian:11 AS builder\n", "FROM debian:11 AS builder\n" + ARCHIVED)
+    recipe = about["build"].replace("FROM debian:11 ", "FROM debian:12 ")  # wren_cli: из хранилища Debian 11 убраны пакеты безопасности, рецепт на нём больше не собирается
     text = f"{recipe}\n# Final stage\n{base}COPY --from=builder /build{about['binary']} {about['binary']}\n"
     with tempfile.TemporaryDirectory() as empty:
         done = subprocess.run(["docker", "build", "--progress", "plain", "-t", f"live-{prog}", "-f", "-", empty], input=text, capture_output=True, text=True, timeout=3 * 3600)
