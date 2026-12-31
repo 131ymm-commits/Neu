@@ -1,0 +1,58 @@
+- anyhow 1.0.105: Flexible concrete Error type built on std::error::Error
+- approx 0.7.0: Approximate floating point equality comparisons and assertions.
+- argon2 0.6.0: Pure Rust implementation of the Argon2 password hashing function with support for the Argon2d, Argon2i, and Ar
+- base64 0.23.1: encodes and decodes base64 as bytes or utf8
+- bitflags 2.13.2: A macro to generate structures which behave like bitflags.
+- bzip2 0.6.1: Bindings to libbzip2 for bzip2 compression and decompression exposed as Reader/Writer streams.
+- cc 1.15.0: A build-time dependency for Cargo build scripts to assist in invoking the native C compiler to compile native 
+- clap 4.6.10: A simple to use, efficient, and full-featured Command Line Argument Parser
+- config 0.15.27: Layered configuration system for Rust applications.
+- confy 2.0.0: Boilerplate-free configuration management
+- crossbeam 0.8.5: Tools for concurrent programming
+- crossbeam-channel 0.5.17: Multi-producer multi-consumer channels for message passing
+- csv 1.4.0: Fast CSV parsing with support for serde.
+- data-encoding 2.11.1: Efficient and customizable data-encoding functions like base64, base32, and hex
+- env_logger 0.11.13: A logging implementation for `log` which is configured via an environment variable.
+- figment 0.10.19: A configuration library so con-free, it's unreal.
+- flate2 1.1.11: DEFLATE compression and decompression exposed as Read/BufRead/Write streams. Supports miniz_oxide and multiple
+- glob 0.3.4: Support for matching file paths against Unix shell style patterns.
+- image 0.25.10: Imaging library. Provides basic image processing and encoders/decoders for common image formats.
+- kamadak-exif 0.6.2: Exif parsing library written in pure Rust
+- log 0.4.35: A lightweight logging facade for Rust
+- log4rs 1.4.0: A highly configurable multi-output logging implementation for the `log` facade
+- memmap2 0.9.12: Cross-platform Rust API for memory-mapped file IO
+- mime 0.3.18: Strongly Typed Mimes
+- nalgebra 0.35.0: General-purpose linear algebra library with transformations and statically-sized or dynamically-sized matrices
+- ndarray 0.17.2: An n-dimensional array for general elements and for numerics. Lightweight array views and slicing; views suppo
+- nom 8.0.0: A byte-oriented, zero-copy, parser combinators library
+- nu-ansi-term 0.50.3: Library for ANSI terminal colors and styles (bold, underline)
+- num 0.4.3: A collection of numeric types and traits for Rust, including bigint, complex, rational, range iterators, gener
+- num_cpus 1.17.0: Get the number of CPUs on a machine.
+- pbkdf2 0.13.0: Generic implementation of PBKDF2
+- percent-encoding 2.3.2: Percent encoding and decoding
+- pest 2.9.7: The Elegant Parser
+- pest_derive 2.9.7: pest's derive macro
+- postgres 0.19.15: A native, synchronous PostgreSQL client
+- rand 0.10.5: Random number generators and other randomness functionality.
+- rand_distr 0.6.0: Sampling from random number distributions
+- rayon 1.12.0: Simple work-stealing parallelism for Rust
+- regex 1.13.2: An implementation of regular expressions for Rust. This implementation uses finite automata and guarantees lin
+- reqwest 0.13.5: higher level HTTP client library
+- rusqlite 0.44.0: Ergonomic wrapper for SQLite
+- same-file 1.0.6: A simple crate for determining whether two file paths point to the same file.
+- semver 1.0.28: Parser and evaluator for Cargo's flavor of Semantic Versioning
+- serde 1.0.230: A generic serialization/deserialization framework
+- serde_json 1.0.157: A JSON serialization file format
+- syslog 7.0.0: Syslog message formatter and writer, supporting unix sockets, UDP and TCP exporters
+- tar 0.4.47: A Rust implementation of a TAR file reader and writer. This library does not currently handle compression, but
+- tempfile 3.27.0: A library for managing temporary files and directories.
+- thiserror 2.0.24: derive(Error)
+- tokio 1.55.0: An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.
+- toml 1.2.3+spec-1.1.0: A native Rust encoder and decoder of TOML-formatted files and streams. Provides implementations of the standar
+- tracing 0.1.45: Application-level tracing for Rust.
+- tracing-subscriber 0.3.24: Utilities for implementing and composing `tracing` subscribers.
+- unicode-segmentation 1.14.0: This crate provides Grapheme Cluster, Word and Sentence boundaries according to Unicode Standard Annex #29 rul
+- url 2.5.9: URL library for Rust, based on the WHATWG URL Standard
+- uucore 0.8.0: uutils ~ 'core' uutils code library (cross-platform)
+- walkdir 3.1.1: Recursively walk a directory.
+- which 8.0.7: A Rust equivalent of Unix command "which". Locate installed executable in cross platforms.

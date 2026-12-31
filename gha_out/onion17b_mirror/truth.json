@@ -1,0 +1,122 @@
+{
+ "numfmt": {
+  "открытых": 739,
+  "закрытых": 59,
+  "молчащая проходит закрытых": 0,
+  "образ": "Error response from daemon: error from registry: unauthorized\nunauthorized"
+ },
+ "brotlid": {
+  "открытых": 113,
+  "закрытых": 82,
+  "молчащая проходит закрытых": 18,
+  "образ": "Error response from daemon: error from registry: unauthorized\nunauthorized"
+ },
+ "cprepro": {
+  "открытых": 680,
+  "закрытых": 630,
+  "молчащая проходит закрытых": 0,
+  "образ": "Error response from daemon: error from registry: unauthorized\nunauthorized"
+ },
+ "choose": {
+  "открытых": 127,
+  "закрытых": 122,
+  "молчащая проходит закрытых": 12,
+  "образ": "Error response from daemon: error from registry: unauthorized\nunauthorized"
+ },
+ "cal": {
+  "открытых": 764,
+  "закрытых": 601,
+  "молчащая проходит закрытых": 0,
+  "образ": "Error response from daemon: error from registry: unauthorized\nunauthorized"
+ },
+ "uuidparse": {
+  "открытых": 222,
+  "закрытых": 206,
+  "молчащая проходит закрытых": 4,
+  "образ": "Error response from daemon: error from registry: unauthorized\nunauthorized"
+ },
+ "hexyl": {
+  "открытых": 31,
+  "закрытых": 62,
+  "молчащая проходит закрытых": 1,
+  "образ": "Error response from daemon: error from registry: unauthorized\nunauthorized"
+ },
+ "bitwise": {
+  "открытых": 510,
+  "закрытых": 479,
+  "молчащая проходит закрытых": 0,
+  "образ": "Error response from daemon: error from registry: unauthorized\nunauthorized"
+ },
+ "gron": {
+  "открытых": 79,
+  "закрытых": 62,
+  "молчащая проходит закрытых": 0,
+  "образ": "Error response from daemon: error from registry: unauthorized\nunauthorized"
+ },
+ "jq_simple": {
+  "открытых": 98,
+  "закрытых": 99,
+  "молчащая проходит закрытых": 2,
+  "образ": "Error response from daemon: error from registry: unauthorized\nunauthorized"
+ },
+ "qsv_select": {
+  "открытых": 124,
+  "закрытых": 93,
+  "молчащая проходит закрытых": 0,
+  "образ": "Error response from daemon: error from registry: unauthorized\nunauthorized"
+ },
+ "bib2json": {
+  "открытых": 76,
+  "закрытых": 60,
+  "молчащая проходит закрытых": 0,
+  "образ": "Error response from daemon: error from registry: unauthorized\nunauthorized"
+ },
+ "tssql": {
+  "открытых": 149,
+  "закрытых": 109,
+  "молчащая проходит закрытых": 0,
+  "образ": "Error response from daemon: error from registry: unauthorized\nunauthorized"
+ },
+ "sed": {
+  "открытых": 470,
+  "закрытых": 324,
+  "молчащая проходит закрытых": 33,
+  "образ": "Error response from daemon: error from registry: unauthorized\nunauthorized"
+ },
+ "nonogrid": {
+  "открытых": 354,
+  "закрытых": 247,
+  "молчащая проходит закрытых": 0,
+  "образ": "Error response from daemon: error from registry: unauthorized\nunauthorized"
+ },
+ "wren_cli": {
+  "открытых": 853,
+  "закрытых": 694,
+  "молчащая проходит закрытых": 3,
+  "образ": "Error response from daemon: error from registry: unauthorized\nunauthorized"
+ },
+ "gotree": {
+  "открытых": 1899,
+  "закрытых": 102,
+  "молчащая проходит закрытых": 0,
+  "образ": "Error response from daemon: error from registry: unauthorized\nunauthorized"
+ },
+ "mailauth": {
+  "открытых": 851,
+  "закрытых": 702,
+  "молчащая проходит закрытых": 0,
+  "образ": "Error response from daemon: error from registry: unauthorized\nunauthorized"
+ },
+ "texmacros": {
+  "открытых": 125,
+  "закрытых": 125,
+  "молчащая проходит закрытых": 0,
+  "образ": "Error response from daemon: error from registry: unauthorized\nunauthorized"
+ },
+ "giac_subset": {
+  "открытых": 78,
+  "закрытых": 159,
+  "молчащая проходит закрытых": 0,
+  "образ": "Error response from daemon: error from registry: unauthorized\nunauthorized"
+ }
+}
