@@ -1,0 +1,85 @@
+{
+ "choose": {
+  "мест": 111,
+  "порч": 40,
+  "исправная не прошла": {
+   "открытые": [],
+   "закрытые": []
+  },
+  "заметили закрытые": 23,
+  "заметили открытые": 24,
+  "только открытые": [
+   "src/choice/mod.rs:162:21: replace > with < in Choice::print_choice_reverse"
+  ],
+  "не заметил никто": [
+   "src/choice/mod.rs:225:83: replace > with < in Choice::get_negative_start_end",
+   "src/choice/mod.rs:238:81: replace > with == in Choice::get_negative_start_end",
+   "src/choice/mod.rs:225:28: replace <= with > in Choice::get_negative_start_end",
+   "src/main.rs:76:55: replace || with && in main_generic",
+   "src/choice/mod.rs:136:74: replace - with + in Choice::print_choice_negative",
+   "src/choice/mod.rs:225:83: replace > with >= in Choice::get_negative_start_end",
+   "src/choice/mod.rs:143:50: replace < with == in Choice::print_choice_negative",
+   "src/choice/mod.rs:238:30: replace <= with > in Choice::get_negative_start_end",
+   "src/main.rs:42:33: replace == with != in main",
+   "src/choice/mod.rs:238:74: replace || with && in Choice::get_negative_start_end",
+   "src/parse_error.rs:9:9: replace <impl ToString for ParseError>::to_string -> String with String::new()",
+   "src/choice/mod.rs:143:50: replace < with > in Choice::print_choice_negative",
+   "src/choice/mod.rs:252:30: replace <= with > in Choice::get_negative_start_end",
+   "src/choice/mod.rs:225:50: replace || with && in Choice::get_negative_start_end",
+   "src/choice/mod.rs:136:74: replace - with / in Choice::print_choice_negative",
+   "src/choice/mod.rs:252:52: replace || with && in Choice::get_negative_start_end"
+  ]
+ },
+ "gron": {
+  "мест": 1065,
+  "порч": 40,
+  "исправная не прошла": {
+   "открытые": [],
+   "закрытые": []
+  },
+  "заметили закрытые": 18,
+  "заметили открытые": 20,
+  "только открытые": [
+   "src/main.rs:2430:5: replace os_error_message -> String with String::new()",
+   "src/main.rs:2430:5: replace os_error_message -> String with \"xyzzy\".into()"
+  ],
+  "не заметил никто": [
+   "src/main.rs:1588:17: delete match arm b'f' in parse_quoted_string",
+   "src/main.rs:1606:52: replace + with * in parse_quoted_string",
+   "src/main.rs:1913:14: replace < with <= in is_valid_json_number",
+   "src/main.rs:2076:62: replace + with * in pretty_print_json_color",
+   "src/main.rs:1932:36: replace match guard items.len() == 2 with true in parse_json_statement",
+   "src/main.rs:1606:97: replace - with / in parse_quoted_string",
+   "src/main.rs:464:25: delete match arm Token::Bool(true) in JsonParser<'a>::parse_object",
+   "src/main.rs:1581:18: replace += with -= in parse_quoted_string",
+   "src/main.rs:1948:29: delete match arm JsonValue::Str(s) in parse_json_statement",
+   "src/main.rs:1161:16: delete ! in ungron_lex_line",
+   "src/main.rs:616:23: replace || with && in is_js_identifier",
+   "src/main.rs:1601:41: replace > with < in parse_quoted_string",
+   "src/main.rs:1862:17: replace < with > in read_json_number",
+   "src/main.rs:837:9: delete match arm JsonValue::Array(items) in gron_json_value_color",
+   "src/main.rs:1402:73: replace == with != in gron_lhs_parsed_prefix",
+   "src/main.rs:2219:13: delete match arm b'\"' in colorize_json_text",
+   "src/main.rs:1816:10: replace < with == in read_json_number",
+   "src/main.rs:2206:19: replace += with -= in colorize_json_text",
+   "src/main.rs:1162:30: replace > with == in ungron_lex_line",
+   "src/main.rs:657:25: replace < with <= in make_sort_key"
+  ]
+ },
+ "hexyl": {
+  "мест": 95,
+  "порч": 40,
+  "исправная не прошла": {
+   "открытые": [],
+   "закрытые": []
+  },
+  "заметили закрытые": 37,
+  "заметили открытые": 36,
+  "только открытые": [],
+  "не заметил никто": [
+   "src/squeezer.rs:71:26: replace == with != in Squeezer::process",
+   "src/squeezer.rs:73:33: replace != with == in Squeezer::process",
+   "src/squeezer.rs:73:25: replace % with + in Squeezer::process"
+  ]
+ }
+}
