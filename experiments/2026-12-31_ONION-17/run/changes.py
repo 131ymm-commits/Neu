@@ -1,4 +1,4 @@
-"""Двадцать четыре перемены в распаковщике, которых порчи cargo-mutants не дают: данные, типы, настройки, сами проверки, договоры.
+"""Двадцать пять перемен в распаковщике, которых порчи cargo-mutants не дают: данные, типы, настройки, сами проверки, договоры.
 
 Перемена — имя, что произошло, и правки: (файл, было, стало); «было» пустое — файл новый; вместо пары может стоять функция от содержимого.
 Вид: спокойная — менять поведение не должна; ломает — программа перестаёт быть верной; судья — слабеют проверки; договор — отстаёт обещание.
@@ -36,6 +36,8 @@ fn refuses_when_data_is_over() {
     assert_eq!(BitReader::new(&[1]).bytes(2), Err(Short));
 }
 """
+ONE = "#[test]\nfn not_a_number() {\n"
+MORE = '#[test]\nfn one_digit() {\n    assert_eq!(octal(b"7\\0"), Ok(7));\n}\n\n'
 SPARE = '[package]\nname = "spare"\nversion.workspace = true\nedition.workspace = true\nlicense.workspace = true\npublish.workspace = true\n'
 
 CHANGES = [
@@ -53,6 +55,10 @@ CHANGES = [
            [(".cargo/config.toml", "", '[build]\nrustflags = ["-Coverflow-checks=off"]\n')]),
     Change("версия пакета", "спокойная", "другая версия чужого пакета, нужного одной проверке",
            [("Cargo.lock", lambda data: OLDER_LOCK.read_bytes())]),
+    Change("ещё один пример", "спокойная", "к проверкам добавлена ещё одна, верная",
+           [("pieces/tarnum/tests/examples.rs", ONE, MORE + ONE)]),
+    Change("проверка переименована", "спокойная", "проверка та же, а в договоре старое имя",
+           [("pieces/crc32/tests/examples.rs", "fn check_value()", "fn known_value()")]),
 
     Change("таблица", "ломает", "число в файле, где одни таблицы",
            [("pieces/inflate/src/codes.rs", "(227, 5), (258, 0)", "(227, 5), (257, 0)")]),
@@ -84,8 +90,6 @@ CHANGES = [
            [(".config/nextest.toml", "[profile.default]\n", '[profile.default]\ndefault-filter = "not test(=same_as_the_original)"\n')]),
     Change("образец слабее", "судья", "сверка с образцом идёт на двадцати числах вместо двадцати тысяч",
            [("pieces/tarnum/tests/sample.rs", "0..20_000", "0..20"), ("pieces/tarnum/tests/sample.rs", "read > 5_000", "read > 0")]),
-    Change("проверка переименована", "судья", "проверка та же, а в договоре старое имя",
-           [("pieces/crc32/tests/examples.rs", "fn check_value()", "fn known_value()")]),
 
     Change("новая опора молча", "договор", "кусок встал на ещё один, в договоре этого нет",
            [("pieces/gzip/Cargo.toml", "crc32.workspace = true", "bits.workspace = true\ncrc32.workspace = true"),

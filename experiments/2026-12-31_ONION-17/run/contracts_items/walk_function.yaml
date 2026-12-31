@@ -1,0 +1,11 @@
+name: walk_function
+signature: "fn walk(archive: &[u8]) -> Walk<'_>"
+deps: [Walk]
+invariants:
+  - Обещание — в договоре куска tarwalk.
+tests:
+  - pieces/tarwalk/tests/examples.rs::files_in_order
+  - pieces/tarwalk/tests/examples.rs::long_name_and_pax_describe_the_next_entry
+  - pieces/tarwalk/tests/examples.rs::broken_archives_are_refused
+  - pieces/tarwalk/tests/sample.rs::same_as_the_original
+impl: pieces/tarwalk/src/walk.rs::walk

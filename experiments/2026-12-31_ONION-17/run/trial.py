@@ -55,7 +55,8 @@ for mutant in rows:
         seen.add(name)
         failed, items, affected = KNOWN[name]
         same(name + ": упало", row["failed"], failed)
-        for who, want in {"rdeps": LOW | MID | TOP, "pieces": LOW | MID, "assay": LOW | MID | TOP, "items": items, "affected": affected}.items():
+        for who, want in {"own": LOW, "near": LOW | MID, "rdeps": LOW | MID | TOP, "pieces": LOW | MID, "assay": LOW | MID | TOP, "items": items,
+                          "affected": affected, "unhinted": affected}.items():
             same(f"{name}: {who}", row["answers"][who]["checks"], want)
         print("   ", {who: a["seconds"] for who, a in row["answers"].items()})
         # правда ли, что настоящий запуск повторяет ровно то, что назвала проба
@@ -71,8 +72,9 @@ print("== правка в файле, где одна таблица")
 edit(stand, "pieces/low/src/table.rs", "[100]", "[5]")
 row = judge(stand, None)
 same("таблица: упало", row["failed"], TOP)
-for who, answer in row["answers"].items():
-    print("   ", who, answer["checks"])
+for who, want in {"own": LOW, "near": LOW | MID, "rdeps": LOW | MID | TOP, "affected": LOW | MID | TOP, "unhinted": set(), "impact": set(),
+                  "assay": LOW | MID | TOP, "items": set(), "pieces": LOW | MID}.items():
+    same(f"таблица: {who}", row["answers"][who]["checks"], want)
 stand.reset()
 must(sh("git", "diff", "--quiet", cwd=stand.home))
 same("после возврата", [name for name, good in stand.truth().items() if not good], [])

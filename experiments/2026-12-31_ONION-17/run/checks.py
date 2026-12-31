@@ -4,6 +4,9 @@ from __future__ import annotations
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+RULES = ("own", "near", "rdeps")  # правила по одному графу Cargo: сам кусок; он и прямые соседи; он и все, кто на нём стоит
+ASKED = (*RULES, "affected", "unhinted", "impact", "assay", "items", "pieces")  # у кого спрашиваем, что повторить
+
 
 def check_name(node: str) -> str:
     """pieces/bits/tests/examples.rs::low_bit_first → bits::examples low_bit_first"""

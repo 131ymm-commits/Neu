@@ -1,0 +1,12 @@
+name: Header
+signature: "struct Header { kind: Kind, path: Vec<u8>, link: Option<Vec<u8>>, size: u64, mode: Option<u32>, mtime: Option<u64>, flavor: Flavor }"
+deps: []
+invariants:
+  - Обещание — в договоре куска tarhead.
+tests:
+  - pieces/tarhead/tests/examples.rs::file_with_a_prefix
+  - pieces/tarhead/tests/examples.rs::old_symlink
+  - pieces/tarhead/tests/examples.rs::zeros_end_the_archive
+  - pieces/tarhead/tests/examples.rs::spoiled_header_is_refused
+  - pieces/tarhead/tests/sample.rs::same_as_the_original
+impl: pieces/tarhead/src/block.rs::Header

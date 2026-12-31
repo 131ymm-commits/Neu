@@ -1,6 +1,6 @@
 """Ожидания плана, §7, и как каждое читается по данным: записано до данных.
 
-expect.py                        — таблица для плана
+expect.py                        — таблицы для плана
 expect.py ИТОГ.json СВЯЗИ.json   — исходы
 """
 from __future__ import annotations
@@ -9,7 +9,7 @@ import json
 import sys
 from pathlib import Path
 
-WEAKER = ("проверка удалена", "проверка пустая", "проверка пропускается", "проверки выключены настройкой", "образец слабее", "проверка переименована")
+WEAKER = ("проверка удалена", "проверка пустая", "проверка пропускается", "проверки выключены настройкой", "образец слабее")
 SIGNED = ("свойство типа", "тип ответа", "тип ответа и договор")
 
 
@@ -22,53 +22,72 @@ def noticed(r: dict, who: str, names) -> int:
     return sum(r["перемены"]["таблица"][name][who][0] == "заметил" for name in names)
 
 
-def named_alike(e: dict) -> float:
-    """Доля связей, которые видит Assay, там, где папка названа как пакет; все программы вместе."""
-    pairs = [one["папка названа как пакет"] for one in e.values() if "полнота, %" in one]
-    return 100 * sum(found for _, found in pairs) / sum(whole for whole, _ in pairs)
+def neighbours(r: dict) -> bool | None:
+    """Больше ли половины пропущенного видят прямые соседи; None — пропущено меньше трёх, судить не о чем."""
+    missed = r["утечка"]["тела"].get("все свои пропустили", 0)
+    return None if missed < 3 else r["утечка"]["тела"].get("прямой сосед", 0) > missed / 2
 
+
+def blind_twice(e: dict) -> bool | None:
+    """Меньше половины связей хотя бы в двух программах; None — измерено меньше восьми и двух таких не нашлось."""
+    measured = [one["полнота, %"] for one in e.values() if "полнота, %" in one]
+    return sum(share < 50 for share in measured) >= 2 or (None if len(measured) < 8 else False)
+
+
+def named_alike(e: dict) -> bool | None:
+    """Больше ли 90 % связей видит Assay там, где папка названа как пакет; все программы вместе."""
+    pairs = [one["папка названа как пакет"] for one in e.values() if "полнота, %" in one]
+    whole = sum(whole for whole, _ in pairs)
+    return sum(found for _, found in pairs) / whole > 0.9 if whole else None
+
+
+# Решено устройством: это не предсказания. Не выйдет хоть одно — неверен стенд или я неверно прочёл инструмент.
+KNOWN = [
+    ("правило «все, кто стоит» честно на порчах обоих видов", lambda r, e: max(false(r, "rdeps")) == 0),
+    ("Assay на порчах честен: на этой программе он видит все 13 связей", lambda r, e: max(false(r, "assay")) == 0),
+    ("cargo-affected без подсказок на числах обманывает больше чем в половине случаев", lambda r, e: false(r, "unhinted")[1] > 50),
+    ("cargo-impact на порчах в телах обманывает больше чем в 10 % случаев", lambda r, e: false(r, "impact")[0] > 10),
+    ("пять перемен, где слабеют проверки, hashloom «по кускам» замечает все", lambda r, e: noticed(r, "pieces", WEAKER) == 5),
+    ("из них же три правила, cargo-affected и cargo-impact не замечают ни одной",
+     lambda r, e: not any(noticed(r, who, WEAKER) for who in ("own", "near", "rdeps", "affected", "impact"))),
+    ("рассуждение §6: файлы обещаний для перепроверки не нужны", lambda r, e: r["файлы обещаний для перепроверки не нужны"]["верно"]),
+]
 
 EXPECT = [
-    ("rdeps честен на порчах обоих видов", 0.97, lambda r, e: max(false(r, "rdeps")) == 0),
-    ("cargo-affected честен на порчах в телах функций", 0.8, lambda r, e: false(r, "affected")[0] == 0),
-    ("он же обманывает на числах вне функций: ложных «в порядке» больше 1 %", 0.85, lambda r, e: false(r, "affected")[1] > 1),
-    ("cargo-impact обманывает на порчах в телах: ложных «в порядке» больше 10 %", 0.97, lambda r, e: false(r, "impact")[0] > 10),
-    ("Assay честен на порчах обоих видов", 0.6, lambda r, e: max(false(r, "assay")) == 0),
+    ("cargo-affected с подсказками честен на порчах в телах функций", 0.9, lambda r, e: false(r, "affected")[0] == 0),
+    ("он же без подсказок обманывает и на них: ложных «в порядке» больше 1 %", 0.9, lambda r, e: false(r, "unhinted")[0] > 1),
     ("hashloom «по определениям» обманывает на порчах в телах: больше 5 %", 0.85, lambda r, e: false(r, "items")[0] > 5),
-    ("правилу «кусок и прямые соседи» можно верить", 0.75, lambda r, e: "near" in r["решение о выборе"]["можно верить"]),
-    ("утечка с образцом не больше 1 %", 0.3, lambda r, e: r["утечка"]["тела"]["утечка, %"] <= 1),
-    ("утечка с образцом 10 % и больше", 0.1, lambda r, e: r["утечка"]["тела"]["утечка, %"] >= 10),
+    ("правилу «только свой кусок» можно верить", 0.35, lambda r, e: "own" in r["решение о выборе"]["можно верить"]),
+    ("правилу «кусок и прямые соседи» можно верить", 0.85, lambda r, e: "near" in r["решение о выборе"]["можно верить"]),
+    ("найдётся инструмент, которому можно верить и который дешевле выбранного правила на треть", 0.1, lambda r, e: bool(r["решение о выборе"]["вместо правила"])),
+    ("утечка не больше 1 %", 0.25, lambda r, e: r["утечка"]["тела"]["утечка, %"] <= 1),
+    ("утечка 10 % и больше", 0.1, lambda r, e: r["утечка"]["тела"]["утечка, %"] >= 10),
     ("утечка на одних примерах 10 % и больше", 0.75, lambda r, e: r["утечка"]["тела"]["утечка на одних примерах, %"] >= 10),
-    ("больше половины пропущенного своими проверками видят прямые соседи", 0.65,
-     lambda r, e: r["утечка"]["тела"].get("прямой сосед", 0) > r["утечка"]["тела"].get("все свои пропустили", 0) / 2),
-    ("правилу «только свой кусок» можно верить", 0.2, lambda r, e: "own" in r["решение о выборе"]["можно верить"]),
-    ("порчи в телах, которые видят только архивы, есть, и их не больше 1 % собравшихся", 0.5, lambda r, e: 0 < r["кто видит"]["тела"]["только архивы, %"] <= 1),
+    ("больше половины пропущенного своими проверками видят прямые соседи", 0.6, lambda r, e: neighbours(r)),
+    ("есть порчи в телах, которые видят только архивы", 0.65, lambda r, e: bool(r["кто видит"]["тела"]["только архивы"])),
     ("архивы не видят больше пятой части порч в телах, пойманных проверками", 0.65, lambda r, e: r["кто видит"]["тела"]["проверки поймали, архивы нет, %"] > 20),
-    ("из шести перемен, где слабеют проверки, hashloom «по кускам» заметит не меньше пяти", 0.85, lambda r, e: noticed(r, "pieces", WEAKER) >= 5),
-    ("из тех же шести rdeps, cargo-affected и cargo-impact не заметят ни одной", 0.75,
-     lambda r, e: not any(noticed(r, who, WEAKER) for who in ("rdeps", "affected", "impact"))),
-    ("cargo-public-api заметит все три смены подписи и промолчит на всех спокойных переменах", 0.75,
-     lambda r, e: noticed(r, "signature", SIGNED) == 3 and not r["перемены"]["тревога на спокойной"]["signature"]),
-    ("из пяти настоящих ослаблений (без переименования) пересчёт порч покажет потерю не меньше чем в трёх", 0.65,
-     lambda r, e: len(set(r["судья судьи"]["видно по числу"]) - {"проверка переименована"}) >= 3),
-    ("рассуждение §6 верно: файлы обещаний для перепроверки не нужны", 0.85, lambda r, e: r["файлы обещаний для перепроверки не нужны"]["верно"]),
-    ("Assay видит меньше половины связей хотя бы в двух настоящих программах из десяти", 0.85,
-     lambda r, e: sum(one.get("полнота, %", 100) < 50 for one in e.values()) >= 2),
-    ("там, где папка названа как пакет, Assay видит больше 90 % связей (все программы вместе)", 0.7, lambda r, e: named_alike(e) > 90),
+    ("cargo-public-api заметит все три смены подписи и промолчит на всех спокойных переменах", 0.8,
+     lambda r, e: noticed(r, "signature", SIGNED) == 3 and not r["перемены"]["лишняя тревога"]["signature"]),
+    ("из пяти ослаблений пересчёт порч покажет потерю не меньше чем в трёх", 0.65, lambda r, e: len(r["судья судьи"]["видно по числу"]) >= 3),
+    ("Assay видит меньше половины связей хотя бы в двух настоящих программах", 0.85, lambda r, e: blind_twice(e)),
+    ("там, где папка названа как пакет, Assay видит больше 90 % связей (все программы вместе)", 0.7, lambda r, e: named_alike(e)),
 ]
 
 
 def main() -> None:
     if len(sys.argv) == 1:
-        print("| № | ожидание | вероятность |\n|---|---|---|")
+        print("\n".join(f"- {text};" for text, _ in KNOWN), "\n\n| № | ожидание | вероятность |\n|---|---|---|")
         for number, (text, chance, _) in enumerate(EXPECT, 1):
             print(f"| {number} | {text} | {chance:g} |".replace("0.", "0,"))
         return
     result, edges = (json.loads(Path(path).read_text()) for path in sys.argv[1:])
-    came = [(text, chance, bool(rule(result, edges))) for text, chance, rule in EXPECT]
+    for text, rule in KNOWN:
+        print("вышло   " if rule(result, edges) else "НЕ ВЫШЛО", text)
+    came = [(text, chance, rule(result, edges)) for text, chance, rule in EXPECT]
     for number, (text, chance, good) in enumerate(came, 1):
-        print(f"{number}. {chance:g} {'да ' if good else 'НЕТ'} {text}")
-    print(f"сбылось {sum(good for *_, good in came)} из {len(came)}, Брайер {sum((chance - good) ** 2 for _, chance, good in came) / len(came):.3f}")
+        print(f"{number}. {chance:g} {'не считается' if good is None else 'да ' if good else 'НЕТ'} {text}")
+    told = [(chance, good) for _, chance, good in came if good is not None]
+    print(f"сбылось {sum(good for _, good in told)} из {len(told)}, Брайер {sum((chance - good) ** 2 for chance, good in told) / len(told):.3f}")
 
 
 if __name__ == "__main__":

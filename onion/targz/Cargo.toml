@@ -26,7 +26,20 @@ flate2 = { version = "1.2.0", default-features = false, features = ["rust_backen
 miniz_oxide = "0.9.1"
 tar = { version = "0.4.47", default-features = false }
 
-# для cargo-affected: какие проверки повторить, когда меняется не исходник
+# для cargo-affected: какие проверки повторить, когда меняется то, чего покрытие не видит, —
+# таблицы, посчитанные при сборке; куски внутри программы, которую проверка запускает отдельно; не исходники
+[[workspace.metadata.affected.rule]]
+globs = ["pieces/crc32/src/table.rs"]
+filterset = "rdeps(crc32)"
+
+[[workspace.metadata.affected.rule]]
+globs = ["pieces/inflate/src/codes.rs"]
+filterset = "rdeps(inflate)"
+
+[[workspace.metadata.affected.rule]]
+globs = ["pieces/*/src/**"]
+filterset = "package(targz)"
+
 [[workspace.metadata.affected.rule]]
 globs = ["pieces/targz/usage.txt", "pieces/targz/build.rs", "pieces/targz/tests/data/**"]
 filterset = "package(targz)"

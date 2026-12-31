@@ -1,0 +1,12 @@
+name: Flavor
+signature: "enum Flavor { Old, Posix, Gnu }"
+deps: []
+invariants:
+  - Обещание — в договоре куска tarhead.
+tests:
+  - pieces/tarhead/tests/examples.rs::file_with_a_prefix
+  - pieces/tarhead/tests/examples.rs::old_symlink
+  - pieces/tarhead/tests/examples.rs::zeros_end_the_archive
+  - pieces/tarhead/tests/examples.rs::spoiled_header_is_refused
+  - pieces/tarhead/tests/sample.rs::same_as_the_original
+impl: pieces/tarhead/src/block.rs::Flavor

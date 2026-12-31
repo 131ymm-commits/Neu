@@ -7,5 +7,9 @@ members = ["pieces/*"]
 low = { path = "pieces/low" }
 mid = { path = "pieces/mid" }
 
+[[workspace.metadata.affected.rule]]
+globs = ["pieces/low/src/table.rs"]
+filterset = "rdeps(low)"
+
 [profile.dev]
 opt-level = 1

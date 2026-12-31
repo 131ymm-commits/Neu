@@ -72,9 +72,9 @@ def main() -> None:
     rows = listed(stand)
     print(f"порч всего {len(rows)}, часть {part} из {parts}", flush=True)
     with open(out, "w") as file:
-        print(json.dumps({"prepare": spent, "checks": stand.seconds, "rdeps": {p: sorted(c) for p, c in stand.rdeps.items()}, "mutants": len(rows)}), file=file)
+        print(json.dumps({"prepare": spent, "checks": stand.seconds, "mutants": len(rows)}), file=file)
         for number, mutant in enumerate(rows):
-            if number % int(parts) != int(part) - 1:
+            if number % int(parts) != int(part) - 1 and number % 100:  # каждую сотую считает каждая часть: ответы обязаны совпасть
                 continue
             spoil(stand, mutant)
             row = {"number": number, "name": mutant["name"], "file": mutant["file"], "genre": mutant["genre"],

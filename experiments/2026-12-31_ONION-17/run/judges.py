@@ -22,12 +22,15 @@ def weakened(change) -> list[str]:
     return [place[1]] if place[0] == "pieces" else list(ORIGINALS)
 
 
+def recounts(program: Path) -> list[tuple]:
+    """Что пересчитать: каждый кусок как есть и каждый ослабленный."""
+    return [(None, piece) for piece in Program(program).cargo] + [(change, piece) for change in CHANGES if change.kind == "судья" for piece in weakened(change)]
+
+
 def main() -> None:
     program, items, out, part, parts = sys.argv[1:]
-    whole = Program(Path(program))
-    work = [(None, piece) for piece in whole.cargo] + [(change, piece) for change in CHANGES if change.kind == "судья" for piece in weakened(change)]
     with open(out, "w") as file:
-        for number, (change, piece) in enumerate(work):
+        for number, (change, piece) in enumerate(recounts(Path(program))):
             if number % int(parts) != int(part) - 1:
                 continue
             place = Path("/scratch/judge")

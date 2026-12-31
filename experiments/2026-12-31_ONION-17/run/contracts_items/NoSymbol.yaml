@@ -1,0 +1,11 @@
+name: NoSymbol
+signature: "enum NoSymbol { Short, Unknown }"
+deps: []
+invariants:
+  - Обещание — в договоре куска huffman.
+tests:
+  - pieces/huffman/tests/examples.rs::example_from_the_standard
+  - pieces/huffman/tests/examples.rs::too_many_codes
+  - pieces/huffman/tests/examples.rs::incomplete_code
+  - pieces/huffman/tests/sample.rs::same_as_sample
+impl: pieces/huffman/src/code.rs::NoSymbol

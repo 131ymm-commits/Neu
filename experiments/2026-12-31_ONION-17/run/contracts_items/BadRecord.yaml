@@ -1,0 +1,12 @@
+name: BadRecord
+signature: "struct BadRecord"
+deps: []
+invariants:
+  - Обещание — в договоре куска pax.
+tests:
+  - pieces/pax/tests/examples.rs::two_records
+  - pieces/pax/tests/examples.rs::newline_inside_a_value
+  - pieces/pax/tests/examples.rs::last_record_wins
+  - pieces/pax/tests/examples.rs::broken_records_are_refused
+  - pieces/pax/tests/sample.rs::reads_what_was_written
+impl: pieces/pax/src/record.rs::BadRecord

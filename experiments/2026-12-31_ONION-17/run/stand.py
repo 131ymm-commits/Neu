@@ -11,7 +11,8 @@ from pathlib import Path
 
 import yaml
 
-from checks import check_name, ended, piece_of, report
+from checks import ASKED, RULES, check_name, ended, piece_of, report
+from rust_pieces import Program
 
 RUN = Path(__file__).resolve().parent
 STATE = (".hashloom", ".assay", "assay.json")  # что инструменты помнят между запусками
@@ -71,7 +72,7 @@ class Stand:
         if not self.checks or not all(self.checks.values()):
             raise SystemExit("исправная программа не проходит проверки:\n" + self.said.stderr[-6000:])
         spent["всё подряд"] = sum(self.seconds.values())
-        step("rdeps", self._learn_rdeps)
+        step("правила", self._learn_rules)
         step("affected", lambda: must(sh("cargo", "affected", "collect", cwd=self.home)))
         step("assay", self._learn_assay)
         for mode, root in (("items", self.items), ("pieces", self.home)):
@@ -80,10 +81,28 @@ class Stand:
             for name in STATE:
                 if (root / name).exists():
                     copy(root / name, self.saved / root.name / name)
+        idle = {who: answer["checks"] for who, answer in self.ask().items() if answer["checks"]}
+        if idle:
+            raise SystemExit(f"ничего не менялось, а повторить велят: {idle}")
+        self.reset()
         return spent
 
-    def _learn_rdeps(self) -> None:
-        self.rdeps = {piece: self.listed(f"rdeps(={piece})") for piece in self.pieces}
+    def _learn_rules(self) -> None:
+        program = Program(self.home)
+        self.near = {piece: [piece, *(other for other in self.pieces if piece in program.stands_on(other))] for piece in self.pieces}
+        self.named = {("rdeps", piece): self.listed(f"rdeps(={piece})") for piece in self.pieces}
+        self.named |= {("own", piece): self._of_pieces({piece}) for piece in self.pieces}
+        self.named |= {("near", piece): self._of_pieces(set(near)) for piece, near in self.near.items()}
+
+    def rule(self, who: str) -> list[str] | None:
+        """Правило словами командной строки nextest; пустой список — прогнать всё, None — ничего."""
+        pieces = self.touched()
+        if not pieces:
+            return [] if pieces is None else None
+        if who == "rdeps":
+            return ["-E", " + ".join(f"rdeps(={piece})" for piece in sorted(pieces))]
+        asked = sorted(pieces if who == "own" else {other for piece in pieces for other in self.near[piece]})
+        return [word for piece in asked for word in ("-p", piece)]
 
     def listed(self, filterset: str) -> set[str]:
         run = sh("cargo", "nextest", "list", "--message-format", "json", "-E", filterset, cwd=self.home)
@@ -146,9 +165,9 @@ class Stand:
 
     def ask(self) -> dict[str, dict]:
         answers = {}
-        for name in ("rdeps", "affected", "impact", "assay", "items", "pieces"):
+        for name in ASKED:
             start = time.time()
-            checks = getattr(self, "_ask_" + name)()
+            checks = self._ask_rule(name) if name in RULES else getattr(self, "_ask_" + name)()
             answers[name] = {"checks": sorted(checks), "seconds": round(time.time() - start, 2)}
         return answers
 
@@ -156,27 +175,35 @@ class Stand:
         return {check for check in self.checks if piece_of(check) in pieces}
 
     def touched(self) -> set[str] | None:
-        """Куски, в которых что-то изменилось; None — правка вне кусков, проверять надо всё."""
+        """Куски, у которых изменились исходники или проверки; None — изменилось что-то ещё (опоры, настройки, сценарий сборки), повторять надо всё."""
         found = set()
         for path in self.changed():
             place = Path(path).parts
             if place[0] == "contracts":
                 continue
-            if place[0] != "pieces" or place[1] not in self.rdeps:
+            if place[0] != "pieces" or place[1] not in self.near or place[2] not in ("src", "tests"):
                 return None
             found.add(place[1])
         return found
 
-    def _ask_rdeps(self) -> set[str]:
+    def _ask_rule(self, who: str) -> set[str]:
         pieces = self.touched()
-        return set(self.checks) if pieces is None else {check for piece in pieces for check in self.rdeps[piece]}
+        return set(self.checks) if pieces is None else {check for piece in pieces for check in self.named[who, piece]}
 
     def _ask_affected(self) -> set[str]:
         report = self.home / "target/affected.json"
         run = sh("cargo", "affected", "status", "--report-json", report, "--report-detail", "full", cwd=self.home)
         must(run)
         tests = json.loads(report.read_text())["selection"]["selected_tests"]
-        return set(self.checks) if tests is None else {f"{t['binary_id']} {t['test_name']}" for t in tests}
+        if tests is None:
+            self.unhinted = set(self.checks)
+            return self.unhinted
+        self.unhinted = {f"{t['binary_id']} {t['test_name']}" for t in tests if t["kind"] != "config_rule"}
+        return {f"{t['binary_id']} {t['test_name']}" for t in tests}
+
+    def _ask_unhinted(self) -> set[str]:
+        """Тот же cargo-affected без подсказок из Cargo.toml: в его отчёте помечено, что выбрано только по ним."""
+        return self.unhinted
 
     def impact(self) -> str:
         """Выражение для nextest; пустое — повторять нечего."""

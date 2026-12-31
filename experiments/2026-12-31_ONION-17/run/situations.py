@@ -11,16 +11,16 @@ import time
 from pathlib import Path
 
 from changes import CHANGES, Change, make
-from checks import check_name, ended, piece_of, report
+from checks import RULES, check_name, ended, piece_of, report
 from stand import Stand, must, sh
 
 
-def nextest(stand: Stand, filterset: str | None) -> dict:
-    """Прогнать проверки по выражению; None — все, пустое — ни одной."""
-    if filterset == "":
+def nextest(stand: Stand, chosen: list[str] | None) -> dict:
+    """Прогнать выбранное; пустой список слов — всё, None — ничего."""
+    if chosen is None:
         return {"ok": True, "ran": [], "why": ""}
     report(stand.home).unlink(missing_ok=True)
-    return judged(stand, sh("cargo", "nextest", "run", "--color", "never", *(["-E", filterset] if filterset else []), cwd=stand.home))
+    return judged(stand, sh("cargo", "nextest", "run", "--color", "never", *chosen, cwd=stand.home))
 
 
 def judged(stand: Stand, run) -> dict:
@@ -30,18 +30,14 @@ def judged(stand: Stand, run) -> dict:
     return {"ok": run.returncode == 0, "ran": sorted(ends), "why": "" if run.returncode == 0 else "; ".join(why)[:600]}
 
 
-def rdeps(stand: Stand) -> dict:
-    pieces = stand.touched()
-    return nextest(stand, None if pieces is None else " + ".join(f"rdeps(={piece})" for piece in sorted(pieces)))
-
-
 def affected(stand: Stand) -> dict:
     report(stand.home).unlink(missing_ok=True)
     return judged(stand, sh("cargo", "affected", "run", cwd=stand.home))
 
 
 def impact(stand: Stand) -> dict:
-    return nextest(stand, stand.impact())
+    chosen = stand.impact()
+    return nextest(stand, ["-E", chosen] if chosen else None)
 
 
 def assay(stand: Stand) -> dict:
@@ -87,11 +83,11 @@ def signatures(stand: Stand) -> dict[str, str]:
         built = sh("env", "RUSTC_BOOTSTRAP=1", "cargo", "rustdoc", "-q", "-p", piece, "--lib", "--target-dir", "target/signature",
                    "--", "-Zunstable-options", "--output-format", "json", cwd=stand.home)
         run = sh("cargo", "public-api", "--rustdoc-json", f"target/signature/doc/{piece}.json", cwd=stand.home)
-        said[piece] = run.stdout if built.returncode == 0 else ""
+        said[piece] = run.stdout if built.returncode == 0 and run.returncode == 0 else ""
     return said
 
 
-TOOLS = {"rdeps": rdeps, "affected": affected, "impact": impact, "assay": assay,
+TOOLS = {**{who: lambda stand, who=who: nextest(stand, stand.rule(who)) for who in RULES}, "affected": affected, "impact": impact, "assay": assay,
          "items": lambda stand: hashloom(stand, "items"), "pieces": lambda stand: hashloom(stand, "pieces"), "signature": signature}
 
 
@@ -105,6 +101,8 @@ def prepare(program: Path, items: Path) -> Stand:
     print("подготовка, с:", stand.prepare(), flush=True)
     stand.signatures = signatures(stand)
     print("строк в подписях:", {piece: text.count("\n") for piece, text in stand.signatures.items()}, flush=True)
+    if not all(stand.signatures.values()):
+        raise SystemExit("cargo-public-api не снял подпись")
     return stand
 
 

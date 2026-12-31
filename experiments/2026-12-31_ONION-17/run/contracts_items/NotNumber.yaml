@@ -1,0 +1,11 @@
+name: NotNumber
+signature: "struct NotNumber"
+deps: []
+invariants:
+  - Обещание — в договоре куска tarnum.
+tests:
+  - pieces/tarnum/tests/examples.rs::octal_digits
+  - pieces/tarnum/tests/examples.rs::big_number_in_binary
+  - pieces/tarnum/tests/examples.rs::not_a_number
+  - pieces/tarnum/tests/sample.rs::same_as_sample
+impl: pieces/tarnum/src/field.rs::NotNumber

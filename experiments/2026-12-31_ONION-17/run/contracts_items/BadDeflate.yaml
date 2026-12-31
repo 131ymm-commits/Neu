@@ -1,0 +1,12 @@
+name: BadDeflate
+signature: "enum BadDeflate { Short, Broken, TooFar, TooBig }"
+deps: []
+invariants:
+  - Обещание — в договоре куска inflate.
+tests:
+  - pieces/inflate/tests/examples.rs::stored_block
+  - pieces/inflate/tests/examples.rs::agreed_codes_and_a_repeat_over_itself
+  - pieces/inflate/tests/examples.rs::own_codes
+  - pieces/inflate/tests/examples.rs::spoiled_data_is_refused
+  - pieces/inflate/tests/sample.rs::same_as_the_original
+impl: pieces/inflate/src/block.rs::BadDeflate

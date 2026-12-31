@@ -60,8 +60,9 @@ def measure(root: Path) -> dict:
     subprocess.run(["assay", "init", "--depth", "4"], cwd=root, capture_output=True, text=True, check=True, timeout=1200)
     files = json.loads((root / "assay.json").read_text())["files"]
     text: dict[str, str] = {}
-    for path in files:
-        if path.endswith(".rs") and (crate := owner(path, crates)):
+    listed = subprocess.run(["git", "ls-files", "-z", "*.rs"], cwd=root, capture_output=True, text=True, check=True).stdout  # Assay часть папок пропускает
+    for path in listed.split("\0"):
+        if (root / path).is_file() and (crate := owner(path, crates)):
             text[crate] = text.get(crate, "") + re.sub(r"//[^\n]*", "", (root / path).read_text(errors="replace"))
     declared = {(high, low, name) for high, crate in crates.items() for low, name in crate["needs"].items() if low != high}
     used = {(high, low) for high, low, name in declared if re.search(rf"\b{re.escape(name)}\s*(::|;|as\b)", text.get(high, ""))}

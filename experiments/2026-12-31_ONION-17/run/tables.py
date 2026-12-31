@@ -5,9 +5,10 @@ import json
 import sys
 from pathlib import Path
 
-NAMES = {"own": "**правило: только свой кусок**", "near": "**правило: кусок и прямые соседи**", "rdeps": "**правило: все, кто стоит** (`rdeps`)", "affected": "cargo-affected", "impact": "cargo-impact", "assay": "Assay", "items": "hashloom «по определениям»",
-         "pieces": "hashloom «по кускам»", "signature": "cargo-public-api", "git": "Git и одна строка"}
-SHORT = {"rdeps": "rdeps", "affected": "affected", "impact": "impact", "assay": "Assay", "signature": "public-api", "git": "Git", "items": "опред.", "pieces": "куски"}
+NAMES = {"own": "**правило: только свой кусок**", "near": "**правило: кусок и прямые соседи**", "rdeps": "**правило: все, кто стоит** (`rdeps`)",
+         "affected": "cargo-affected с подсказками", "unhinted": "cargo-affected без подсказок", "impact": "cargo-impact", "assay": "Assay",
+         "items": "hashloom «по определениям»", "pieces": "hashloom «по кускам»"}
+SHORT = {"own": "свой", "near": "соседи", "rdeps": "все", "git": "Git", "signature": "public-api", "affected": "affected", "impact": "impact", "assay": "Assay", "items": "опред.", "pieces": "куски"}
 
 
 def num(value) -> str:
@@ -20,11 +21,12 @@ def table(head: list[str], rows: list[list]) -> str:
 
 def choice(r: dict) -> str:
     rows = []
-    for who in ("own", "near", "rdeps", "affected", "impact", "assay", "items", "pieces"):
+    for who in NAMES:
         body, number = r["выбор"]["тела"][who], r["выбор"]["числа"][who]
         rows.append([NAMES[who], *(f"{one['ложное «в порядке»']} из {one['сломано']} ({num(one['ложное, %'])} %)" for one in (body, number)),
+                     "{}: {} из {}".format(*body["худший кусок"]) if body["худший кусок"] else "—",
                      *(num(body[key]) for key in ("повтор, % времени", "повтор, % проверок", "сам думает, с"))])
-    return table(["инструмент", "ложных «в порядке», тела", "ложных «в порядке», числа", "повторить, % времени", "повторить, % проверок", "сам думает, с"], rows)
+    return table(["кто выбирает", "ложных «в порядке», тела", "ложных «в порядке», числа", "худший кусок, тела", "повторить, % времени", "повторить, % проверок", "сам думает, с"], rows)
 
 
 def leaks(r: dict) -> str:
@@ -33,7 +35,7 @@ def leaks(r: dict) -> str:
         rows.append([f"**{name}**" if name in r["утечка"] else f"`{name}`", one.get("заметна", 0), one.get("примеры пропустили", 0), one.get("все свои пропустили", 0),
                      num(one["утечка на одних примерах, %"]), num(one["утечка, %"]),
                      " / ".join(str(one.get(key, 0)) for key in ("прямой сосед", "дальний сосед", "только архивы"))])
-    return table(["", "заметных порч", "пропустили примеры", "пропустили все свои", "утечка на примерах, %", "утечка с образцом, %", "увидел: сосед / дальний / только архивы"], rows)
+    return table(["", "заметных порч", "пропустили примеры", "пропустили все свои", "утечка на примерах, %", "утечка, %", "увидел: сосед / дальний / только архивы"], rows)
 
 
 def changes(r: dict) -> str:
@@ -60,4 +62,5 @@ if __name__ == "__main__":
     for kind, one in r["кто видит"].items():
         print(kind, {key: len(value) if isinstance(value, list) else value for key, value in one.items()})
     print({key: value for key, value in p.items() if key != "по кускам"})
-    print(r["решение о выборе"], r["решение об утечке"], r["итог"], r["файлы обещаний для перепроверки не нужны"], {key: r["перемены"][key] for key in r["перемены"] if key != "таблица"}, sep="\n")
+    print(r["итог"], r["решение о выборе"], r["решение об утечке"], r["файлы обещаний для перепроверки не нужны"], r["части разошлись"],
+          {key: r["перемены"][key] for key in r["перемены"] if key != "таблица"}, sep="\n")
