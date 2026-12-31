@@ -1,0 +1,10 @@
+[package]
+name = "ptx"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+regex = { version = "*", default-features = false, features = ["std", "unicode", "perf"] }
+
+[profile.release]
+opt-level = 3
