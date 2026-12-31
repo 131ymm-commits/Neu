@@ -1,0 +1,21 @@
+  4475 одно и то же
+  2127 отказали обе: Disk Os code 2 kind NotFound message No such file or directo
+   475 отказали обе: Archive Pax
+   410 отказали обе: Archive Short
+   331 пропущен путь наружу
+   328 отказали обе: Disk Os code 21 kind IsADirectory message Is a directory
+   327 отказали обе: Outside
+   296 отказ по обещанию: Archive(Short)
+   236 отказали обе: Disk Os code 1 kind PermissionDenied message Operation not p
+   227 отказ по обещанию: AlreadyExists
+   171 отказ по обещанию: IsADirectory
+   142 отказали обе: Archive Unsupported
+   138 отказали обе: Disk Os code 20 kind NotADirectory message Not a directory
+   134 отказ по обещанию: Unsupported
+    92 отказали обе: Disk Os code 17 kind AlreadyExists message File exists
+    35 причуда GNU tar: вернулась прежняя ссылка наружу
+    26 причуда GNU tar: в закрытую папку второй раз не попасть
+    15 причуда GNU tar: дата папки
+    13 отказали обе: Disk Os code 40 kind FilesystemLoop message Too many levels 
+     2 одно и то же, GNU tar ругался на перекрытое значение
+расхождений не по обещанию: 0
