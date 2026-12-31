@@ -1,6 +1,6 @@
 """Описание одной утилиты из руководства GNU: её глава со всеми вложенными и общая глава об опциях, кодах выхода и числах.
 
-docs.py coreutils.info УТИЛИТА — печатает описание.
+docs.py coreutils.info УТИЛИТА [БЛИЗНЕЦЫ] — печатает описание.
 """
 from __future__ import annotations
 
@@ -32,11 +32,16 @@ def manual(book: dict[str, dict], names: list[str]) -> str:
     return "\n\n\n".join(node["text"] for name, node in book.items() if name in inside) + "\n"
 
 
-def about(info: Path, prog: str) -> str:
+def about(info: Path, prog: str, twins: list[str] = ()) -> str:
+    """Глава утилиты, узлы, на которые она ссылается, и общие главы. Чужие главы не входят, главы близнецов — входят."""
     book = nodes(info.read_text(encoding="utf-8"))
-    common = "\n\n\n".join(book[name]["text"] for name in COMMON)
-    return manual(book, [f"{prog} invocation"]) + "\n\n\nPARTS OF THE MANUAL COMMON TO ALL UTILITIES\n\n\n" + common + "\n"
+    own = manual(book, [f"{prog} invocation"])
+    seen = [re.sub(r"\s+", " ", name) for name in re.findall(r"\*[Nn]ote\s+([^:]+)::", own)]
+    more = [name for name in book if name in seen and name not in COMMON and (not name.endswith(" invocation") or name.split()[0] in twins)]
+    parts = [own] + ["SEE ALSO: " + name + "\n\n" + manual(book, [name]) for name in more if book[name]["text"] not in own]
+    parts += ["PARTS OF THE MANUAL COMMON TO ALL UTILITIES"] + [book[name]["text"] for name in COMMON]
+    return "\n\n\n".join(parts) + "\n"
 
 
 if __name__ == "__main__":
-    print(about(Path(sys.argv[1]), sys.argv[2]), end="")
+    print(about(Path(sys.argv[1]), sys.argv[2], sys.argv[3:]), end="")

@@ -12,15 +12,19 @@ import signal
 import subprocess
 import sys
 import tempfile
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 SECONDS = 10
+WHOLE = 240      # на всё дело: программа, которая виснет на каждом случае, не держит стенд час
 MOST = 1 << 20  # больше мегабайта вывода ни в одной таблице не ждут
 # как в движке GNU: подстановка применяется к каждой строке
 CHANGE = 'my $how = shift; while (defined(my $line = <STDIN>)) { eval "\\$_ = \\$line; $how; \\$line = \\$_"; print $line }'
 
 
-def one(case: dict, bin: str) -> dict:
+def one(case: dict, bin: str, end: float) -> dict:
+    if time.monotonic() > end:
+        return {"key": case["key"], "code": None, "late": True, "out": "", "err": ""}
     place = tempfile.mkdtemp()
     try:
         for name, inside in case["files"].items():
@@ -58,8 +62,9 @@ def main() -> None:
     bin = tempfile.mkdtemp()
     for prog in {case["prog"] for case in job["cases"]}:
         os.symlink(job["program"].replace("{}", prog), os.path.join(bin, prog))
+    end = time.monotonic() + WHOLE
     with ThreadPoolExecutor(4) as pool:
-        rows = list(pool.map(lambda case: one(case, bin), job["cases"]))
+        rows = list(pool.map(lambda case: one(case, bin, end), job["cases"]))
     with open(sys.argv[2], "w") as file:
         json.dump(rows, file)
 

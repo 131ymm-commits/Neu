@@ -1,9 +1,10 @@
 #!/bin/bash
 # ONION-17B: всё, что нужно стенду, из исходников с проверкой суммы.
-#   image.sh ПАПКА — в папке появятся: cases.jsonl (таблицы случаев GNU), gnu/ (программы GNU 9.7), coreutils.info,
-#   crates/ (обычные пакеты Rust и uucore), utils/ (исходники утилит uutils); в докере — образы:
-#   work17b  — обычный Linux с Rust и утилитами GNU 9.7, в нём пишут программу;
-#   judge17b — он же без утилит GNU, в нём её судят: взять готовый ответ не у кого.
+#   image.sh ПАПКА [порчи] — в папке появятся: cases.jsonl (таблицы случаев GNU), gnu/ (программы GNU 9.7), coreutils.info,
+#   crates/ (обычные пакеты Rust и uucore), utils/ (исходники утилит uutils), busybox; в докере — образы:
+#   work17b    — обычный Linux с Rust и утилитами GNU 9.7, в нём пишут программу;
+#   judge17b   — он же без утилит GNU, в нём её судят: взять готовый ответ не у кого;
+#   mutants17b — work17b и cargo-mutants, в нём портят куски. Только если сказано «порчи».
 # Чужой код собирается и запускается только в контейнере, без сети и секретов.
 set -eo pipefail
 HERE=$(cd "$(dirname "$0")/.." && pwd)
@@ -19,6 +20,9 @@ UUCORE=07d779636d827cde4100f0e65ff3fd23b0b1f1195055475c6e6813d425f30c8e
 PROCS=da865e8a648b260dbd89fca76d0801995877ab27a4e259b6dec30ba9743b86ab
 get uucore.crate $CRATES/uucore/uucore-0.8.0.crate $UUCORE
 get uucore_procs.crate $CRATES/uucore_procs/uucore_procs-0.8.0.crate $PROCS
+
+get busybox.deb $UBUNTU/b/busybox/busybox-static_1.36.1-6ubuntu3_amd64.deb 9936a597976a42088f977bfb204b84f02615feb42bb732ff1fdb8bef5b5c13f4
+dpkg-deb -x "$W/busybox.deb" "$W/bb" && install -m 755 "$W/bb/usr/bin/busybox" "$OUT/busybox"
 
 # обычные пакеты: набор uutils и сама uucore, как их получил бы любой с crates.io
 mkdir -p "$W/x"
@@ -59,4 +63,9 @@ print("в образе судьи остались", [name for name in os.listdi
 '
 docker commit bare judge17b > /dev/null
 docker rm bare > /dev/null
+if [ "${2:-}" = порчи ]; then
+  docker run --name spoil work17b bash -c 'cargo install --locked --quiet --root /usr/local cargo-mutants@27.1.0 2>&1 | tail -3; rm -rf /usr/local/cargo/registry; cargo mutants --version'
+  docker commit spoil mutants17b > /dev/null
+  docker rm spoil > /dev/null
+fi
 rm -rf "$W"

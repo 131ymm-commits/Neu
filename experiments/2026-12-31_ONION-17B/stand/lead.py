@@ -1,0 +1,95 @@
+"""Ведущий: какие программы, какими ветвями, в каком порядке и с каким пределом трат.
+
+lead.py write  ИТОГ --kit ПАПКА --kept ФАЙЛ --limit ДОЛЛАРЫ --on учимся|проверка|имена… --arms scratch,crates --repeats 1,2 [--pieces ПАПКА] [--notes ПАПКА]
+lead.py digest ИТОГ --kit ПАПКА --kept ФАЙЛ --limit ДОЛЛАРЫ --errors ПАПКА_ПРОБНОГО_ПРОГОНА
+С --stub СЦЕНАРИЙ вместо модели отвечает заглушка: бесплатно.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import random
+import sys
+import time
+import traceback
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import bench  # noqa: E402
+import agent  # noqa: E402
+import kit  # noqa: E402
+import texts  # noqa: E402
+from purse import Purse  # noqa: E402
+
+
+def queue(progs: list[str], arms: list[str], repeats: list[int]) -> list[tuple[str, str, int]]:
+    """Повтор за повтором; внутри повтора утилиты и ветви вперемешку: кончатся деньги — сравнение не перекосится."""
+    work = []
+    for repeat in repeats:
+        draw = random.Random(f"ONION-17B/порядок/{repeat}")
+        for prog in draw.sample(progs, len(progs)):
+            work += [(prog, arm, repeat) for arm in draw.sample(arms, len(arms))]
+    return work
+
+
+def client(asked: argparse.Namespace, stand_of) -> object:
+    if asked.stub:
+        import stub17b
+        return stub17b.Client(asked.stub, stand_of)
+    import anthropic
+    return anthropic.Anthropic(max_retries=0, timeout=600.0)
+
+
+def main() -> None:
+    ask = argparse.ArgumentParser()
+    ask.add_argument("what", choices=["write", "digest"])
+    ask.add_argument("out", type=Path)
+    ask.add_argument("--kit", type=Path, required=True)
+    ask.add_argument("--kept", type=Path, required=True)
+    ask.add_argument("--limit", type=float, required=True)
+    ask.add_argument("--on", default="учимся")
+    ask.add_argument("--arms", default="scratch,crates")
+    ask.add_argument("--repeats", default="1")
+    ask.add_argument("--pieces", type=Path)
+    ask.add_argument("--notes", type=Path)
+    ask.add_argument("--errors", type=Path)
+    ask.add_argument("--threads", type=int, default=4)
+    ask.add_argument("--stub")
+    asked = ask.parse_args()
+    asked.out.mkdir(parents=True, exist_ok=True)
+    choice = json.loads((HERE.parent / "choice.json").read_text())
+    purse = Purse(asked.limit, str(asked.out / "purse.json"))
+    stand = bench.Stand(kit=asked.kit, choice=choice, kept=json.loads(asked.kept.read_text()), out=asked.out, client=None, purse=purse, pieces=asked.pieces, notes=asked.notes)
+    stand.client = client(asked, lambda: stand)
+    if asked.what == "digest":
+        print(json.dumps(kit.digest(stand, asked.errors), ensure_ascii=False, indent=1))
+        print("потрачено", round(purse.spent, 4))
+        return
+    agent.SYSTEM = texts.SYSTEM
+    progs = choice[asked.on] if asked.on in choice else asked.on.split(",")
+    work, fell = queue(progs, asked.arms.split(","), [int(number) for number in asked.repeats.split(",")]), []
+    print(f"программ {len(work)}, предел {asked.limit}, модель {'заглушка ' + asked.stub if asked.stub else stand.model}", flush=True)
+
+    def one(item: tuple[str, str, int]) -> None:
+        if purse.spent + stand.max_cost / 2 > asked.limit:
+            print("пропуск, деньги кончаются:", *item, flush=True)
+            return
+        try:
+            row = bench.run(stand, *item)
+            closed, opened = ((row["верно"][side], row["случаев"][side]) for side in ("закрытые", "открытые"))
+            print(f"{time.strftime('%H:%M:%S', time.gmtime())} {item[0]:9} {item[1]:8} {item[2]} | закрытых {closed[0]}/{closed[1]}, открытых {opened[0]}/{opened[1]} | {row['цена']:.4f} $ | "
+                  f"вызовов {row['использовано вызовов инструментов']}, счетов {row['счетов']} | строк {row['строк']} | {row['конец']}", flush=True)
+        except Exception:  # сбой стенда не должен унести остальные прогоны
+            fell.append("-".join(map(str, item)))
+            print("СБОЙ СТЕНДА", *item, traceback.format_exc()[-1500:], flush=True)
+
+    with ThreadPoolExecutor(asked.threads) as pool:
+        list(pool.map(one, work))
+    print("потрачено", round(purse.spent, 4), "| сбоев стенда", len(fell), *fell)
+    sys.exit(3 if fell else 0)
+
+
+if __name__ == "__main__":
+    main()
