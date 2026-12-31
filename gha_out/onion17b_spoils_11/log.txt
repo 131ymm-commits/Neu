@@ -110,3 +110,36 @@ tar: Exiting with failure status due to prev
 проверок 81, порч 613, часть 11 из 12
 готово
 задание onion17b_spoils_11 завершилось с ошибкой
+часть 1
+Loaded image: onion17:latest
+проверок 81, порч 613, часть 11 из 12
+готово
+  4412 одно и то же
+  2135 отказали обе: Disk Os code 2 kind NotFound message No such file or directo
+   527 отказали обе: Archive Pax
+   416 отказали обе: Archive Short
+   320 отказ по обещанию: Archive(Short)
+   310 отказали обе: Disk Os code 21 kind IsADirectory message Is a directory
+   310 отказали обе: Outside
+   288 пропущен путь наружу
+   221 отказ по обещанию: AlreadyExists
+   218 отказали обе: Disk Os code 1 kind PermissionDenied message Operation not p
+   214 отказ по обещанию: IsADirectory
+   174 отказали обе: Disk Os code 20 kind NotADirectory message Not a directory
+   124 отказали обе: Archive Unsupported
+   121 отказ по обещанию: Unsupported
+    96 отказали обе: Disk Os code 17 kind AlreadyExists message File exists
+    39 причуда GNU tar: вернулась прежняя ссылка наружу
+    33 причуда GNU tar: в закрытую папку второй раз не попасть
+    21 отказали обе: Disk Os code 40 kind FilesystemLoop message Too many levels 
+    16 причуда GNU tar: дата папки
+     4 одно и то же, GNU tar ругался на перекрытое значение
+     1 GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ
+№ 11002002: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Extracting contiguous files as regular files
+tar: а: implausibly old time stamp 1969-12-31 23:59:55
+tar: e: time stamp 2242-03-16 12:56:39 is 6791209149.875216293 s in the future
+tar: а: time stamp 2242-03-16 12:56:39 is 6791209149.875155011 s in the future
+tar: Malformed extended header: invalid mtime=+1
+tar: Exiting with failure status due to previous errors
+расхождений не по обещанию: 1
+задание onion17b_spoils_11 завершилось с ошибкой
