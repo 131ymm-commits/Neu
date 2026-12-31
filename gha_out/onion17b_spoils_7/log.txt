@@ -32,3 +32,82 @@ Traceback (most recent call last):
             ^^^^^^^^^^^^^^
 PermissionError: [Errno 13] Permission denied: '/scratch/tmp/tmpenw5pni8/us/d/a'
 задание onion17b_spoils_7 завершилось с ошибкой
+часть 1
+Loaded image: onion17:latest
+tar (GNU tar) 1.34
+  3550 одно и то же
+  2143 отказали обе: Disk Os code 2 kind NotFound message No such file or directo
+   879 GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ
+   528 отказали обе: Archive Pax
+   388 отказали обе: Disk Os code 21 kind IsADirectory message Is a directory
+   375 отказали обе: Archive Short
+   334 пропущен путь наружу
+   331 отказали обе: Outside
+   303 отказ по обещанию: Archive(Short)
+   256 отказали обе: Disk Os code 1 kind PermissionDenied message Operation not p
+   178 отказали обе: Archive Unsupported
+   150 отказали обе: Disk Os code 17 kind AlreadyExists message File exists
+   150 отказ по обещанию: AlreadyExists
+   143 отказали обе: Disk Os code 20 kind NotADirectory message Not a directory
+   126 отказ по обещанию: Unsupported
+   117 отказ по обещанию: IsADirectory
+    23 причуда GNU tar: в закрытую папку второй раз не попасть
+    19 отказали обе: Disk Os code 40 kind FilesystemLoop message Too many levels 
+     7 причуда GNU tar: дата папки
+№ 7000003: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: d: implausibly old time stamp 1969-12-31 23:59:55
+tar: Skipping to next header
+tar: Skipping to next header
+tar: e: time stamp 2242-03-16 12:56:39 is 6791209904.477445924 s in the future
+tar: Exiting with failure status due to previous errors
+№ 7000008: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: d//annnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn: implausibly old time stamp 1969-12-31 23:59:55
+tar: Skipping to next header
+tar: b: time stamp 2242-03-16 12:56:39 is 6791209904.454904627 s in the future
+tar: Extracting contiguous files as regular files
+tar: d/a: implausibly old time stamp 1969-12-31 23:59:55
+tar: Removing leading `/' from 
+№ 7000016: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+№ 7000023: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: d: implausibly old time stamp 1969-12-31 23:59:55
+tar: Exiting with failure status due to previous errors
+№ 7000029: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+№ 7000036: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: 0/d/e/f: implausibly old time stamp 1969-12-31 23:59:55
+tar: Skipping to next header
+tar: d: time stamp 2242-03-16 12:56:39 is 6791209904.356272777 s in the future
+tar: ./b: Unknown file type 'Z', extracted as normal file
+tar: ./b: implausibly old time stamp 1969-12-31 23:59:55
+tar: e: implausibly old time stamp 1969-12-31 23:59:55
+tar: ./b: Unknown file type 'Z', extracted as normal file
+tar
+№ 7000037: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Removing leading `/' from member names
+tar: c: implausibly old time stamp 1969-12-31 23:59:55
+tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+№ 7000051: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp/qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq/d: implausibly old time stamp 1969-12-31 23:59:55
+tar: d: time stamp 2242-03-16 12:56:39 is 6791209904.305429092 s in the future
+tar: Exiting with failure status due to previous errors
+№ 7000055: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: 0/d: time stamp 2242-03-16 12:56:39 is 6791209904.289870089 s in the future
+tar: 3/d//a: implausibly old time stamp 1969-12-31 23:59:55
+tar: Skipping to next header
+tar: 4/e: implausibly old time stamp 1969-12-31 23:59:55
+tar: Exiting with failure status due to previous errors
+№ 7000065: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Extracting contiguous files as regular files
+tar: 1/./b: time stamp 2242-03-16 12:56:39 is 6791209904.249864078 s in the future
+tar: Skipping to next header
+tar: 2/d: time stamp 2242-03-16 12:56:39 is 6791209904.249771786 s in the future
+tar: d: Unknown file type 'Z', extracted as normal file
+tar: d: time stamp 2242-03-16 12:56:39 is 6791209904.249699622 s in the future
+tar: a: Unknown file t
+№ 7000074: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp/qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq/1/d/a: Unknown file type 'Z', extracted as normal file
+tar: Skipping to next header
+tar: e: implausibly old time stamp 1969-12-31 23:59:55
+tar: Exiting with failure status due to previous errors
+№ 7000083: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+расхождений не по обещанию: 879
+проверок 81, порч 613, часть 7 из 12
+не заметил никто: pieces/unpack/src/disk.rs:133:21: replace match guard why.kind() != ErrorKind::NotFound with false in clear | построенные архивы ['063-evil.arc', '128-evil.arc', '173-evil.arc'] | спорные [16, 17, 19]
+готово
+задание onion17b_spoils_7 завершилось с ошибкой
