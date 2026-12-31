@@ -27,10 +27,10 @@ NOW = -1  # времени в архиве не было, это время са
 class Corpus:
     """Ответы исправной программы на всех архивах; испорченная сравнивается с ними."""
 
-    def __init__(self, folder: Path, program: Path):
+    def __init__(self, folder: Path, program: Path, make=None):
         self.folder = folder
         folder.mkdir()
-        build(folder)
+        (make or build)(folder)
         self.archives = sorted(path.name for path in folder.glob("*.arc"))
         with ThreadPoolExecutor(4) as pool:
             self.want = dict(zip(self.archives, pool.map(lambda name: self.answer(program, name), self.archives)))

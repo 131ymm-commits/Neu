@@ -1,6 +1,7 @@
 """Спорные архивы: записи собраны наугад из всего, что бывает в заголовках, и каждый ответ программы сверен с GNU tar.
 
 odd.py ПРОГРАММА СКОЛЬКО [С КАКОГО] — или odd.py ПРОГРАММА ПАПКА, тогда сверяются готовые архивы из этой папки.
+Нужна GNU tar 1.35: в 1.34 обычный файл с косой чертой в конце имени становился папкой, а его содержимое читалось как новый заголовок.
 Правило: программа распаковала — GNU tar тоже, и на диске одно и то же, время до миллиардной доли секунды;
 программа отказала — GNU tar тоже ругался, либо причина отказа объявлена в обещаниях. Причуды GNU tar, где права программа, — в своих графах:
 папка, в которую дописали позже, получает сегодняшнюю дату вместо даты из архива, а если она закрыта от хозяина, обычный пользователь
@@ -104,6 +105,12 @@ def archive(seed: int) -> bytes:
     return whole
 
 
+def build(folder: Path, count: int = 1500) -> None:
+    """Те же архивы файлами — чтобы сравнить испорченную программу с исправной."""
+    for seed in range(count):
+        (folder / f"{seed:04}.arc").write_bytes(archive(seed))
+
+
 def check(program: str, data: bytes) -> tuple[str, str]:
     """Что вышло и, если разошлись не по обещанию, чем именно."""
     place = Path(tempfile.mkdtemp())
@@ -159,6 +166,9 @@ def plain(scolded: str) -> str:
 
 def main() -> None:
     program, what, *start = sys.argv[1:]
+    version = subprocess.run(["tar", "--version"], capture_output=True, text=True).stdout.splitlines()[0]
+    if version != "tar (GNU tar) 1.35":
+        raise SystemExit(f"обещания сверены с GNU tar 1.35, а здесь {version}")
     if what.isdigit():
         first = int(start[0]) if start else 0
         names, data = range(first, first + int(what)), archive
