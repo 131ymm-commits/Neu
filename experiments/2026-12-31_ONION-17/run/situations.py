@@ -128,6 +128,7 @@ def attempt(stand: Stand, change: Change) -> dict:
 def main() -> None:
     program, items, out, part, parts = sys.argv[1:]
     stand = prepare(Path(program), Path(items))
+    Path(out).with_name("signatures.json").write_text(json.dumps(stand.signatures, ensure_ascii=False, indent=1))
     with open(out, "w") as file:
         for number, change in enumerate(CHANGES):
             if number % int(parts) == int(part) - 1:

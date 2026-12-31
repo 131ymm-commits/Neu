@@ -63,6 +63,15 @@ def leak(rows: list[dict], over: dict[str, set[str]]) -> dict:
     return {**count, "утечка на одних примерах, %": percent(count["примеры пропустили"], whole), "утечка, %": percent(count["все свои пропустили"], whole), "где": where}
 
 
+def seen(rows: list[dict]) -> dict:
+    """Кто заметил порчу: проверки, только архивы или никто."""
+    caught = [row for row in rows if row["failed"]]
+    archives = [row["name"] for row in rows if not row["failed"] and row["changed"]]
+    return {"собрались": len(rows), "хоть одна проверка": len(caught), "только архивы": archives, "только архивы, %": percent(len(archives), len(rows)),
+            "никто": [row["name"] for row in rows if not row["failed"] and not row["changed"]],
+            "проверки поймали, архивы нет, %": percent(sum(not row["changed"] for row in caught), len(caught))}
+
+
 def verdict_leak(examples: float, sample: float) -> str:
     if examples <= 1:
         return "хватает и примеров"
@@ -91,11 +100,21 @@ def stands_over(program: Program) -> dict[str, set[str]]:
     return {piece: {other for other in program.cargo if piece in program.stands_on(other)} for piece in program.cargo}
 
 
+def git_line(row: dict) -> dict:
+    """Самый простой соперник: одна строка поверх Git — изменились проверки или их настройка, покажи человеку."""
+    shown = [path for path in row["changed"] if "tests" in Path(path).parts or Path(path).parts[0] == ".config"]
+    return {"ok": not shown, "ran": []}
+
+
 def situations(rows: list[dict]) -> dict:
-    """Перемены, составленные руками: проценты по ним не считаю, только кто что заметил."""
+    """Перемены, составленные руками: проценты по ним не считаю, только кто что заметил.
+
+    Вид «договор» в решение не входит: отставший договор заметит только договор, без договоров этой беды нет.
+    """
+    rows = [{**row, "says": {**row["says"], "git": git_line(row)}} for row in rows]
     table = {row["name"]: {"вид": row["kind"], "упало": len(row["failed"]) if row["built"] else "не собирается",
                            **{who: ("заметил" if not said["ok"] else "молчит", len(said["ran"])) for who, said in row["says"].items()}} for row in rows}
-    wrong = [row for row in rows if row["kind"] != "спокойная"]
+    wrong = [row for row in rows if row["kind"] in ("ломает", "судья")]
     noticed = {who: {row["name"] for row in wrong if not row["says"][who]["ok"]} for who in wrong[0]["says"]} if wrong else {}
     ready = set().union(*(names for who, names in noticed.items() if who not in OURS)) if noticed else set()
     ours = set().union(*(names for who, names in noticed.items() if who in OURS)) if noticed else set()
@@ -120,7 +139,7 @@ def decide(choice: dict, table: dict) -> str:
         return "граф обещаний берём и для выбора проверок"
     if table["заметили только договоры"]:
         return "проверки выбирает готовый инструмент; обещания остаются паспортом и замком на судье"
-    return "обещания отдельными файлами не нужны"
+    return "для перепроверки обещания отдельными файлами не нужны"
 
 
 def analyze(program: Path, parts: list[Path], changes: list[Path], recounts: list[Path]) -> dict:
@@ -138,12 +157,8 @@ def analyze(program: Path, parts: list[Path], changes: list[Path], recounts: lis
     tables = {kind: {who: tool(some, who, seconds) for who in READY + OURS} for kind, some in kinds.items() if some}
     over = stands_over(Program(program))
     leaks = {kind: leak(some, over) for kind, some in kinds.items() if some}
-    caught = [row for row in built if row["failed"]]
     result = {
-        "порч": whole, "собрались": len(built), "заметила хоть одна проверка": len(caught),
-        "видят только архивы": [row["name"] for row in built if not row["failed"] and row["changed"]],
-        "не видит никто": [row["name"] for row in built if not row["failed"] and not row["changed"]],
-        "проверки поймали, архивы нет, %": percent(sum(not row["changed"] for row in caught), len(caught)),
+        "порч": whole, "кто видит": {kind: seen(some) for kind, some in kinds.items() if some},
         "выбор": tables, "решение о выборе": verdict_choice(tables),
         "утечка": leaks, "решение об утечке": verdict_leak(leaks["тела"]["утечка на одних примерах, %"], leaks["тела"]["утечка, %"]),
         "утечка по кускам": {piece: leak([row for row in kinds["тела"] if piece_of_file(row["file"]) == piece], over) for piece in over if over[piece]},
@@ -164,7 +179,7 @@ def main() -> None:
     result = analyze(program, sorted(folder.glob("onion17_mutants_*/mutants.jsonl")), sorted(folder.glob("onion17_changes_*/situations.jsonl")),
                      sorted(folder.glob("onion17_judges_*/judges.jsonl")))
     out.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n")
-    print(json.dumps({key: value for key, value in result.items() if key not in ("не видит никто",)}, ensure_ascii=False, indent=1)[:12000])
+    print(json.dumps(result, ensure_ascii=False, indent=1)[:12000])
 
 
 if __name__ == "__main__":

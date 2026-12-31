@@ -3,9 +3,9 @@ signature: "double, clamp, count: i32 -> i32"
 deps: []
 invariants:
   - игрушка
-  - "проверки sha256:bb5fda479dc3e80c, порчи не считались"
+  - "проверки sha256:33827bc7054fd016, порчи не считались"
 examples:
-  - {in: "pieces/low/tests/sample.rs", out: "sha256:79d0c550a9cddca9"}
+  - {in: "pieces/low/tests/sample.rs", out: "sha256:ee69929725765d47"}
 tests:
   - pieces/low/tests/examples.rs::doubles
   - pieces/low/tests/examples.rs::small_stays

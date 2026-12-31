@@ -46,8 +46,8 @@ got = verdict_choice({"тела": table(**{**base, "pieces": ("честен", 31
 assert got["договоры окупаются"] == [], got
 
 
-def said(name, kind, **ok):
-    return {"name": name, "kind": kind, "built": True, "failed": [], "says": {who: {"ok": good, "ran": []} for who, good in ok.items()}}
+def said(name, kind, changed="pieces/low/src/x.rs", **ok):
+    return {"name": name, "kind": kind, "changed": [changed], "built": True, "failed": [], "says": {who: {"ok": good, "ran": []} for who, good in ok.items()}}
 
 
 got = situations([said("а", "судья", rdeps=True, api=True, items=True, pieces=False), said("б", "ломает", rdeps=True, api=False, items=True, pieces=True),
@@ -55,7 +55,11 @@ got = situations([said("а", "судья", rdeps=True, api=True, items=True, pie
 assert (got["заметили только договоры"], got["заметили только готовые"], got["не заметил никто"]) == (["а"], ["б"], ["в"]), got
 assert got["тревога на спокойной"]["pieces"] == ["г"] and got["тревога на спокойной"]["rdeps"] == []
 assert decide({"договоры окупаются": []}, got).startswith("проверки выбирает готовый") and decide({"договоры окупаются": ["pieces"]}, got).startswith("граф")
-assert decide({"договоры окупаются": []}, {"заметили только договоры": []}) == "обещания отдельными файлами не нужны"
+assert decide({"договоры окупаются": []}, {"заметили только договоры": []}) == "для перепроверки обещания отдельными файлами не нужны"
+# то, что видно одной строкой поверх Git, и отставший договор в заслугу договорам не идут
+got = situations([said("а", "судья", "pieces/low/tests/x.rs", rdeps=True, items=True, pieces=False), said("б", "судья", ".config/nextest.toml", rdeps=True, items=True, pieces=False),
+                  said("в", "договор", "pieces/low/Cargo.toml", rdeps=True, items=True, pieces=False)])
+assert (got["заметили только договоры"], got["заметили только готовые"], got["не заметил никто"]) == ([], [], []), got
 
 got = judges([{"change": change, "piece": piece, "caught": caught, "all": 9} for change, piece, caught in
               (("", "a", 8), ("", "b", 7), ("пустая", "a", 8), ("выключены", "a", 8), ("выключены", "b", 5))], {"a": (8, 9), "b": (6, 9)})

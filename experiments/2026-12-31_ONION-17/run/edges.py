@@ -71,7 +71,7 @@ def measure(root: Path) -> dict:
     leaned = [low for low in crates if dependents(used, low)]
     return {
         "пакетов": len(crates), "связей записано": len(declared), "связей в деле": len(used), "Assay видит": len(used & seen),
-        "полнота, %": round(100 * len(used & seen) / len(used), 1) if used else None,
+        "полнота, %": round(100 * len(used & seen) / len(used), 1),
         "папка названа как пакет": [len({e for e in used if e[1] in alike}), len({e for e in used & seen if e[1] in alike})],
         "папка названа иначе": [len({e for e in used if e[1] not in alike}), len({e for e in used & seen if e[1] not in alike})],
         "лишние связи": len(seen - {(high, low) for high, low, _ in declared}),

@@ -11,6 +11,7 @@ from stand import RUN, Stand, must, sh
 LOW = {"low::examples counts", "low::examples doubles", "low::examples small_stays", "low::sample same_as_sample"}
 MID = {"mid::examples quads", "mid::examples small_is_not_capped"}
 TOP = {"top::examples big_is_capped"}
+IMPACT = {"count": {"low::sample same_as_sample"}}  # cargo-impact видит только вызовы вне макросов, а такой в игрушке один
 DOUBLE, CLAMP, COUNT = {"low::examples doubles"}, {"low::examples small_stays"}, {"low::examples counts", "low::sample same_as_sample"}
 # порча: (что упадёт, что назовёт «свой кусок по определению», что назовёт покрытие)
 KNOWN = {
@@ -46,6 +47,8 @@ for mutant in rows:
     spoil(stand, mutant)
     row = judge(stand, None)
     name = re.sub(r"^\S+: ", "", mutant["name"])
+    if row["built"]:
+        same(name + ": impact", row["answers"]["impact"]["checks"], IMPACT.get((mutant.get("function") or {}).get("function_name"), set()))
     answers = {who: len(answer["checks"]) for who, answer in row.get("answers", {}).items()}
     print(f"{mutant['name']:70} {'не собралось' if not row['built'] else 'упало ' + str(len(row['failed']))} {row['seconds']} с  {answers}")
     if name in KNOWN:
@@ -54,7 +57,7 @@ for mutant in rows:
         same(name + ": упало", row["failed"], failed)
         for who, want in {"rdeps": LOW | MID | TOP, "pieces": LOW | MID, "assay": LOW | MID | TOP, "items": items, "affected": affected}.items():
             same(f"{name}: {who}", row["answers"][who]["checks"], want)
-        print("   impact:", row["answers"]["impact"]["checks"], {who: a["seconds"] for who, a in row["answers"].items()})
+        print("   ", {who: a["seconds"] for who, a in row["answers"].items()})
         # правда ли, что настоящий запуск повторяет ровно то, что назвала проба
         for mode, root in (("items", stand.items), ("pieces", stand.home)):
             said = json.loads(stand.hashloom(mode, "verify", *stand.contracts(root)).stdout)
