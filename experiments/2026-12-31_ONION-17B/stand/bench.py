@@ -1,6 +1,7 @@
 """Один прогон: папка с заданием, инструменты модели, приговор на закрытых случаях, запись."""
 from __future__ import annotations
 
+import base64
 import json
 import lzma
 import re
@@ -68,10 +69,10 @@ is not a part of the text above it: it says that the text does not end with a ne
 
 def shown(what: str, data: str, most: int = 2000) -> str:
     """Текст под заголовком. Есть ли в конце перевод строки, видно всегда: для этих утилит это другой вход и другой ответ."""
-    text = table.text(data, most)
-    if not text:
+    if not data:
         return f"--- {what}: empty"
-    return f"--- {what}:\n" + (text[:-1] if text.endswith("\n") else text + "\n\\ no newline at the end")
+    text, ends = table.text(data, most), base64.b64decode(data).endswith(b"\n")
+    return f"--- {what}:\n" + text.removesuffix("\n") + ("" if ends else "\n\\ no newline at the end")
 
 
 def describe(case: dict, got: dict | None = None) -> str:

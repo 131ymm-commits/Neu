@@ -57,4 +57,4 @@ def text(data: str, most: int = 2000) -> str:
     """Байты словами: управляющие знаки и не UTF-8 видны как \\xNN."""
     seen = base64.b64decode(data).decode("utf-8", "backslashreplace")
     seen = "".join(letter if letter in "\n\t" or letter.isprintable() else f"\\x{ord(letter):02x}" for letter in seen)
-    return seen if len(seen) <= most else seen[:most] + f"… [ещё {len(seen) - most}]"
+    return seen if len(seen) <= most else seen[:most] + f"… [{len(seen) - most} more characters are not shown]"
