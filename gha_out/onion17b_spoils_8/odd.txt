@@ -1,0 +1,26 @@
+  4412 одно и то же
+  2111 отказали обе: Disk Os code 2 kind NotFound message No such file or directo
+   519 отказали обе: Archive Pax
+   375 отказали обе: Archive Short
+   331 отказ по обещанию: Archive(Short)
+   326 отказали обе: Outside
+   315 отказали обе: Disk Os code 21 kind IsADirectory message Is a directory
+   306 пропущен путь наружу
+   234 отказ по обещанию: AlreadyExists
+   231 отказали обе: Disk Os code 1 kind PermissionDenied message Operation not p
+   219 отказ по обещанию: IsADirectory
+   160 отказали обе: Disk Os code 20 kind NotADirectory message Not a directory
+   135 отказали обе: Archive Unsupported
+   123 отказ по обещанию: Unsupported
+   101 отказали обе: Disk Os code 17 kind AlreadyExists message File exists
+    34 причуда GNU tar: вернулась прежняя ссылка наружу
+    25 причуда GNU tar: в закрытую папку второй раз не попасть
+    19 отказали обе: Disk Os code 40 kind FilesystemLoop message Too many levels 
+    15 причуда GNU tar: дата папки
+     7 одно и то же, GNU tar ругался на перекрытое значение
+     1 НА ДИСКЕ РАЗНОЕ
+     1 GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ
+№ 8005028: НА ДИСКЕ РАЗНОЕ: d/annnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn: наша ('l', 511, 0, '..', None), GNU tar ('-', 0, -1, 'закрыт, 0', 'd/annnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn')
+№ 8008183: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+расхождений не по обещанию: 2
