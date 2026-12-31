@@ -1,0 +1,34 @@
+часть 1
+Loaded image: onion17:latest
+tar (GNU tar) 1.34
+Traceback (most recent call last):
+  File "/run17/odd.py", line 176, in <module>
+    main()
+  File "/run17/odd.py", line 165, in main
+    ends = list(pool.map(lambda name: check(program, data(name)), names))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/run17/odd.py", line 165, in <lambda>
+    ends = list(pool.map(lambda name: check(program, data(name)), names))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/run17/odd.py", line 117, in check
+    ours, theirs = tree(place / "us"), tree(place / "gnu")
+                   ^^^^^^^^^^^^^^^^^^
+  File "/run17/corpus.py", line 83, in tree
+    about = os.lstat(path)
+            ^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/scratch/tmp/tmpv_5rnd3o/us/d/a'
+задание onion17b_spoils_4 завершилось с ошибкой
