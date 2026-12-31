@@ -136,7 +136,7 @@
  },
  {
   "name": "pieces/tarwalk/src/walk.rs:77:17: delete match arm Kind::PaxGlobal in Walk<'a>::entry",
-  "вход": "общая запись PAX, как у git archive",
+  "вход": "настоящий архив, записанный командой git archive",
   "видна": true,
   "исправная": [
    0,
@@ -154,7 +154,7 @@
     [
      "in/file",
      "-",
-     "0o644"
+     "0o664"
     ]
    ]
   ],
@@ -174,7 +174,7 @@
     [
      "in/file",
      "-",
-     "0o644"
+     "0o664"
     ]
    ]
   ]
@@ -316,7 +316,7 @@
  },
  {
   "name": "pieces/tarwalk/src/walk.rs:74:36: replace match guard long_name.is_some() || long_link.is_some() || extra.is_some() with true in Walk<'a>::entry",
-  "вход": "общая запись PAX, как у git archive",
+  "вход": "настоящий архив, записанный командой git archive",
   "видна": true,
   "исправная": [
    0,
@@ -334,7 +334,7 @@
     [
      "in/file",
      "-",
-     "0o644"
+     "0o664"
     ]
    ]
   ],

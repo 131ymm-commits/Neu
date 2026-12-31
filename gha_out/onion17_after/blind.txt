@@ -5,11 +5,11 @@ Loaded image: onion17:latest
 видна    pieces/inflate/src/block.rs:92:22: replace || with && in dynamic | объявлено 287 кодов вместо 286
 видна    pieces/targz/src/cli.rs:48:5: replace said -> String with String::new() | ответ некуда записать: диск полон
 видна    pieces/targz/src/cli.rs:48:5: replace said -> String with "xyzzy".into() | ответ некуда записать: диск полон
-видна    pieces/tarwalk/src/walk.rs:77:17: delete match arm Kind::PaxGlobal in Walk<'a>::entry | общая запись PAX, как у git archive
+видна    pieces/tarwalk/src/walk.rs:77:17: delete match arm Kind::PaxGlobal in Walk<'a>::entry | настоящий архив, записанный командой git archive
 видна    pieces/tarwalk/src/walk.rs:71:35: replace match guard modern with true in Walk<'a>::entry | длинное имя в заголовке старого образца
 видна    pieces/tarwalk/src/walk.rs:72:35: replace match guard modern with true in Walk<'a>::entry | длинная ссылка в заголовке старого образца
 видна    pieces/tarwalk/src/walk.rs:73:30: replace match guard modern with true in Walk<'a>::entry | запись PAX в заголовке старого образца
-видна    pieces/tarwalk/src/walk.rs:74:36: replace match guard long_name.is_some() || long_link.is_some() || extra.is_some() with true in Walk<'a>::entry | общая запись PAX, как у git archive
+видна    pieces/tarwalk/src/walk.rs:74:36: replace match guard long_name.is_some() || long_link.is_some() || extra.is_some() with true in Walk<'a>::entry | настоящий архив, записанный командой git archive
 видна    pieces/tarwalk/src/walk.rs:74:36: replace match guard long_name.is_some() || long_link.is_some() || extra.is_some() with false in Walk<'a>::entry | общая запись PAX после длинного имени
 видна    pieces/tarwalk/src/walk.rs:74:79: replace || with && in Walk<'a>::entry | общая запись PAX после длинной ссылки
 видна    pieces/tarwalk/src/walk.rs:74:56: replace || with && in Walk<'a>::entry | общая запись PAX после длинного имени
