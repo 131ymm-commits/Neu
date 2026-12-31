@@ -1,5 +1,5 @@
-часть 1
-14:35:07
+часть 2
+14:35:02
 docker.io/library/rust:1.101-bookworm
 rust@sha256:2c873f08f668851095c2df73442a1a3097ba696d5a3ad46b05b52b69cf6b2e19
 таблица expr-multibyte.pl: код 77, строк в потоке ошибок 1
@@ -9,180 +9,39 @@ rust@sha256:2c873f08f668851095c2df73442a1a3097ba696d5a3ad46b05b52b69cf6b2e19
 таблиц 64, случаев 6245
 sort (GNU coreutils) 9.7
 в образе судьи остались ['cat', 'env']
-14:37:00
-программ 27, предел 50.0, модель заглушка idle
-14:37:01 tail      scratch  1 | закрытых 0/37, открытых 0/10 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:02 factor    scratch  1 | закрытых 0/36, открытых 0/10 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:02 basename  scratch  1 | закрытых 0/22, открытых 0/10 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:03 uniq      scratch  1 | закрытых 28/162, открытых 1/10 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:03 ptx       scratch  1 | закрытых 0/6, открытых 0/3 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:04 tsort     scratch  1 | закрытых 0/7, открытых 0/3 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:05 wc        scratch  1 | закрытых 2/20, открытых 0/9 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:05 sort      scratch  1 | закрытых 12/166, открытых 0/10 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:05 pr        scratch  1 | закрытых 0/27, открытых 2/10 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:06 comm      scratch  1 | закрытых 0/30, открытых 1/10 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:07 dirname   scratch  1 | закрытых 0/11, открытых 0/5 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:07 od        scratch  1 | закрытых 2/6, открытых 1/3 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:07 base32    scratch  1 | закрытых 3/201, открытых 0/10 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:08 cut       scratch  1 | закрытых 14/105, открытых 1/10 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:09 fold      scratch  1 | закрытых 0/6, открытых 0/2 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:09 join      scratch  1 | закрытых 1/65, открытых 2/10 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:09 sha1sum   scratch  1 | закрытых 0/238, открытых 0/10 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:11 tac       scratch  1 | закрытых 0/20, открытых 2/10 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:11 numfmt    scratch  1 | закрытых 0/482, открытых 0/10 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:11 expr      scratch  1 | закрытых 0/94, открытых 0/10 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:11 unexpand  scratch  1 | закрытых 0/49, открытых 0/10 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:12 paste     scratch  1 | закрытых 0/13, открытых 0/6 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:13 expand    scratch  1 | закрытых 0/45, открытых 0/10 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:13 printf    scratch  1 | закрытых 2/44, открытых 0/10 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:13 seq       scratch  1 | закрытых 3/69, открытых 1/10 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:14 head      scratch  1 | закрытых 5/24, открытых 2/10 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-14:37:14 tr        scratch  1 | закрытых 21/123, открытых 1/10 | 0.0001 $ | вызовов 0, счетов 1 | строк 1 | модель закончила
-потрачено 0.0035 | сбоев стенда 0
-сошлось  прогонов 27 из 27
-сошлось  dirname: пустая программа как true, 0 из 11
-сошлось  fold: пустая программа как true, 0 из 6
-сошлось  paste: пустая программа как true, 0 из 13
-сошлось  tsort: пустая программа как true, 0 из 7
-сошлось  cut: пустая программа как true, 14 из 105
-сошлось  ptx: пустая программа как true, 0 из 6
-сошлось  od: пустая программа как true, 2 из 6
-сошлось  basename: пустая программа как true, 0 из 22
-сошлось  expand: пустая программа как true, 0 из 45
-сошлось  unexpand: пустая программа как true, 0 из 49
-сошлось  comm: пустая программа как true, 0 из 30
-сошлось  tac: пустая программа как true, 0 из 20
-сошлось  uniq: пустая программа как true, 28 из 162
-сошлось  seq: пустая программа как true, 3 из 69
-сошлось  printf: пустая программа как true, 2 из 44
-сошлось  wc: пустая программа как true, 2 из 20
-сошлось  expr: пустая программа как true, 0 из 94
-сошлось  head: пустая программа как true, 5 из 24
-сошлось  join: пустая программа как true, 1 из 65
-сошлось  base32: пустая программа как true, 3 из 201
-сошлось  numfmt: пустая программа как true, 0 из 482
-сошлось  sha1sum: пустая программа как true, 0 из 238
-сошлось  tr: пустая программа как true, 21 из 123
-НЕ СОШЛОСЬ tail: пустая программа как true, 0 из 37
-сошлось  factor: пустая программа как true, 0 из 36
-сошлось  pr: пустая программа как true, 0 из 27
-сошлось  sort: пустая программа как true, 12 из 166
-программ 6, предел 50.0, модель заглушка theirs
-СБОЙ СТЕНДА paste crates 1 -12-31_ONION-17B/stand/bench.py", line 223, in run
-    read = reading(stand, prog, arm, place)
-  File "/home/runner/work/Neu/Neu/experiments/2026-12-31_ONION-17B/stand/bench.py", line 109, in reading
-    return {"/opt/crates": stand.kit / "crates", "/opt/utils": sources(stand, place / "utils", {*stand.twins(prog)})}
-                                                               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Neu/Neu/experiments/2026-12-31_ONION-17B/stand/bench.py", line 116, in sources
-    shutil.copytree(stand.kit / "utils", folder, ignore=lambda at, names: [name for name in names if Path(at) == stand.kit / "utils" and name in hidden])
-    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/shutil.py", line 654, in copytree
-    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
-                     ignore=ignore, copy_function=copy_function,
-                     ignore_dangling_symlinks=ignore_dangling_symlinks,
-                     dirs_exist_ok=dirs_exist_ok)
-  File "/usr/lib/python3.14/shutil.py", line 608, in _copytree
-    raise Error(errors)
-shutil.Error: [('/tmp/tmp.O4TXCeaIET/kit/utils/stdbuf/src/libstdbuf/LICENSE', '/tmp/onion17b-qult_pdw/utils/stdbuf/src/libstdbuf/LICENSE', "[Errno 2] No such file or directory: '/tmp/tmp.O4TXCeaIET/kit/utils/stdbuf/src/libstdbuf/LICENSE'")]
-
-СБОЙ СТЕНДА tac crates 1 -12-31_ONION-17B/stand/bench.py", line 223, in run
-    read = reading(stand, prog, arm, place)
-  File "/home/runner/work/Neu/Neu/experiments/2026-12-31_ONION-17B/stand/bench.py", line 109, in reading
-    return {"/opt/crates": stand.kit / "crates", "/opt/utils": sources(stand, place / "utils", {*stand.twins(prog)})}
-                                                               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Neu/Neu/experiments/2026-12-31_ONION-17B/stand/bench.py", line 116, in sources
-    shutil.copytree(stand.kit / "utils", folder, ignore=lambda at, names: [name for name in names if Path(at) == stand.kit / "utils" and name in hidden])
-    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/shutil.py", line 654, in copytree
-    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
-                     ignore=ignore, copy_function=copy_function,
-                     ignore_dangling_symlinks=ignore_dangling_symlinks,
-                     dirs_exist_ok=dirs_exist_ok)
-  File "/usr/lib/python3.14/shutil.py", line 608, in _copytree
-    raise Error(errors)
-shutil.Error: [('/tmp/tmp.O4TXCeaIET/kit/utils/stdbuf/src/libstdbuf/LICENSE', '/tmp/onion17b-ncqrxg30/utils/stdbuf/src/libstdbuf/LICENSE', "[Errno 2] No such file or directory: '/tmp/tmp.O4TXCeaIET/kit/utils/stdbuf/src/libstdbuf/LICENSE'")]
-
-СБОЙ СТЕНДА comm crates 1 -12-31_ONION-17B/stand/bench.py", line 223, in run
-    read = reading(stand, prog, arm, place)
-  File "/home/runner/work/Neu/Neu/experiments/2026-12-31_ONION-17B/stand/bench.py", line 109, in reading
-    return {"/opt/crates": stand.kit / "crates", "/opt/utils": sources(stand, place / "utils", {*stand.twins(prog)})}
-                                                               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Neu/Neu/experiments/2026-12-31_ONION-17B/stand/bench.py", line 116, in sources
-    shutil.copytree(stand.kit / "utils", folder, ignore=lambda at, names: [name for name in names if Path(at) == stand.kit / "utils" and name in hidden])
-    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/shutil.py", line 654, in copytree
-    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
-                     ignore=ignore, copy_function=copy_function,
-                     ignore_dangling_symlinks=ignore_dangling_symlinks,
-                     dirs_exist_ok=dirs_exist_ok)
-  File "/usr/lib/python3.14/shutil.py", line 608, in _copytree
-    raise Error(errors)
-shutil.Error: [('/tmp/tmp.O4TXCeaIET/kit/utils/stdbuf/src/libstdbuf/LICENSE', '/tmp/onion17b-wwlyn451/utils/stdbuf/src/libstdbuf/LICENSE', "[Errno 2] No such file or directory: '/tmp/tmp.O4TXCeaIET/kit/utils/stdbuf/src/libstdbuf/LICENSE'")]
-
-СБОЙ СТЕНДА uniq crates 1 -12-31_ONION-17B/stand/bench.py", line 223, in run
-    read = reading(stand, prog, arm, place)
-  File "/home/runner/work/Neu/Neu/experiments/2026-12-31_ONION-17B/stand/bench.py", line 109, in reading
-    return {"/opt/crates": stand.kit / "crates", "/opt/utils": sources(stand, place / "utils", {*stand.twins(prog)})}
-                                                               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Neu/Neu/experiments/2026-12-31_ONION-17B/stand/bench.py", line 116, in sources
-    shutil.copytree(stand.kit / "utils", folder, ignore=lambda at, names: [name for name in names if Path(at) == stand.kit / "utils" and name in hidden])
-    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/shutil.py", line 654, in copytree
-    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
-                     ignore=ignore, copy_function=copy_function,
-                     ignore_dangling_symlinks=ignore_dangling_symlinks,
-                     dirs_exist_ok=dirs_exist_ok)
-  File "/usr/lib/python3.14/shutil.py", line 608, in _copytree
-    raise Error(errors)
-shutil.Error: [('/tmp/tmp.O4TXCeaIET/kit/utils/stdbuf/src/libstdbuf/LICENSE', '/tmp/onion17b-xnm9lbm1/utils/stdbuf/src/libstdbuf/LICENSE', "[Errno 2] No such file or directory: '/tmp/tmp.O4TXCeaIET/kit/utils/stdbuf/src/libstdbuf/LICENSE'")]
-
-СБОЙ СТЕНДА fold crates 1 -12-31_ONION-17B/stand/bench.py", line 223, in run
-    read = reading(stand, prog, arm, place)
-  File "/home/runner/work/Neu/Neu/experiments/2026-12-31_ONION-17B/stand/bench.py", line 109, in reading
-    return {"/opt/crates": stand.kit / "crates", "/opt/utils": sources(stand, place / "utils", {*stand.twins(prog)})}
-                                                               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Neu/Neu/experiments/2026-12-31_ONION-17B/stand/bench.py", line 116, in sources
-    shutil.copytree(stand.kit / "utils", folder, ignore=lambda at, names: [name for name in names if Path(at) == stand.kit / "utils" and name in hidden])
-    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/shutil.py", line 654, in copytree
-    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
-                     ignore=ignore, copy_function=copy_function,
-                     ignore_dangling_symlinks=ignore_dangling_symlinks,
-                     dirs_exist_ok=dirs_exist_ok)
-  File "/usr/lib/python3.14/shutil.py", line 608, in _copytree
-    raise Error(errors)
-shutil.Error: [('/tmp/tmp.O4TXCeaIET/kit/utils/stdbuf/src/libstdbuf/LICENSE', '/tmp/onion17b-cy9mu054/utils/stdbuf/src/libstdbuf/LICENSE', "[Errno 2] No such file or directory: '/tmp/tmp.O4TXCeaIET/kit/utils/stdbuf/src/libstdbuf/LICENSE'")]
-
-СБОЙ СТЕНДА expand crates 1 -12-31_ONION-17B/stand/bench.py", line 223, in run
-    read = reading(stand, prog, arm, place)
-  File "/home/runner/work/Neu/Neu/experiments/2026-12-31_ONION-17B/stand/bench.py", line 109, in reading
-    return {"/opt/crates": stand.kit / "crates", "/opt/utils": sources(stand, place / "utils", {*stand.twins(prog)})}
-                                                               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Neu/Neu/experiments/2026-12-31_ONION-17B/stand/bench.py", line 116, in sources
-    shutil.copytree(stand.kit / "utils", folder, ignore=lambda at, names: [name for name in names if Path(at) == stand.kit / "utils" and name in hidden])
-    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/shutil.py", line 654, in copytree
-    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
-                     ignore=ignore, copy_function=copy_function,
-                     ignore_dangling_symlinks=ignore_dangling_symlinks,
-                     dirs_exist_ok=dirs_exist_ok)
-  File "/usr/lib/python3.14/shutil.py", line 608, in _copytree
-    raise Error(errors)
-shutil.Error: [('/tmp/tmp.O4TXCeaIET/kit/utils/stdbuf/src/libstdbuf/LICENSE', '/tmp/onion17b-sxvg0v66/utils/stdbuf/src/libstdbuf/LICENSE', "[Errno 2] No such file or directory: '/tmp/tmp.O4TXCeaIET/kit/utils/stdbuf/src/libstdbuf/LICENSE'")]
-
-потрачено 0.0 | сбоев стенда 6 paste-crates-1 tac-crates-1 comm-crates-1 uniq-crates-1 fold-crates-1 expand-crates-1
+cargo-mutants 27.1.0
+14:37:26
+программ 7, предел 50.0, модель заглушка cat
+14:37:29 tsort     scratch  1 | закрытых 0/7, открытых 0/3 | 0.0004 $ | вызовов 2, счетов 1 | строк 8 | модель закончила
+14:37:29 fold      scratch  1 | закрытых 0/6, открытых 0/2 | 0.0003 $ | вызовов 2, счетов 1 | строк 8 | модель закончила
+14:37:29 ptx       scratch  1 | закрытых 0/6, открытых 0/3 | 0.0003 $ | вызовов 2, счетов 1 | строк 8 | модель закончила
+14:37:30 cut       scratch  1 | закрытых 20/105, открытых 2/10 | 0.0003 $ | вызовов 2, счетов 1 | строк 8 | модель закончила
+14:37:31 paste     scratch  1 | закрытых 0/13, открытых 0/6 | 0.0003 $ | вызовов 2, счетов 1 | строк 8 | модель закончила
+14:37:31 od        scratch  1 | закрытых 0/6, открытых 0/3 | 0.0004 $ | вызовов 2, счетов 1 | строк 8 | модель закончила
+14:37:31 dirname   scratch  1 | закрытых 0/11, открытых 0/5 | 0.0003 $ | вызовов 2, счетов 1 | строк 8 | модель закончила
+потрачено 0.0024 | сбоев стенда 0
 Traceback (most recent call last):
-  File "/home/runner/work/Neu/Neu/experiments/2026-12-31_ONION-17B/stand/dry.py", line 60, in <module>
+  File "/home/runner/work/Neu/Neu/experiments/2026-12-31_ONION-17B/stand/lead.py", line 95, in <module>
     main()
     ~~~~^^
-  File "/home/runner/work/Neu/Neu/experiments/2026-12-31_ONION-17B/stand/dry.py", line 47, in main
-    for who, row in lead("theirs", THEIRS, "crates").items():
-                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Neu/Neu/experiments/2026-12-31_ONION-17B/stand/dry.py", line 30, in lead
-    subprocess.run([sys.executable, "-B", str(HERE / "lead.py"), "write", str(folder), "--kit", str(kit), "--kept", str(kept), "--limit", "50", "--on", ",".join(on), "--arms", arms, "--stub", scenario], check=True)
-    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/subprocess.py", line 578, in run
-    raise CalledProcessError(retcode, process.args,
-                             output=stdout, stderr=stderr)
-subprocess.CalledProcessError: Command '['/usr/bin/python3', '-B', '/home/runner/work/Neu/Neu/experiments/2026-12-31_ONION-17B/stand/lead.py', 'write', '/tmp/tmp.O4TXCeaIET/runs/theirs', '--kit', '/tmp/tmp.O4TXCeaIET/kit', '--kept', '/tmp/tmp.O4TXCeaIET/kept.json', '--limit', '50', '--on', 'fold,paste,comm,uniq,tac,expand', '--arms', 'crates', '--stub', 'theirs']' returned non-zero exit status 3.
+  File "/home/runner/work/Neu/Neu/experiments/2026-12-31_ONION-17B/stand/lead.py", line 67, in main
+    print(json.dumps(kit.digest(stand, asked.errors), ensure_ascii=False, indent=1))
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Neu/Neu/experiments/2026-12-31_ONION-17B/stand/kit.py", line 178, in digest
+    task, read = texts.DIGEST.format(live=", ".join(live(stand))), reading(stand, place, errors)
+                                                                   ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Neu/Neu/experiments/2026-12-31_ONION-17B/stand/kit.py", line 92, in reading
+    return {"/opt/crates": stand.kit / "crates", "/opt/utils": bench.sources(stand, place / "utils", set()), "/opt/manual": manual, "/opt/errors.txt": place / "errors.txt"}
+                                                               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Neu/Neu/experiments/2026-12-31_ONION-17B/stand/bench.py", line 116, in sources
+    shutil.copytree(stand.kit / "utils", folder, ignore=lambda at, names: [name for name in names if Path(at) == stand.kit / "utils" and name in hidden])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/shutil.py", line 654, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+                     ignore=ignore, copy_function=copy_function,
+                     ignore_dangling_symlinks=ignore_dangling_symlinks,
+                     dirs_exist_ok=dirs_exist_ok)
+  File "/usr/lib/python3.14/shutil.py", line 608, in _copytree
+    raise Error(errors)
+shutil.Error: [('/tmp/tmp.M0AIFHVCeV/kit/utils/stdbuf/src/libstdbuf/LICENSE', '/tmp/onion17b-bzprwv32/utils/stdbuf/src/libstdbuf/LICENSE', "[Errno 2] No such file or directory: '/tmp/tmp.M0AIFHVCeV/kit/utils/stdbuf/src/libstdbuf/LICENSE'")]
 задание onion17b_dry завершилось с ошибкой
