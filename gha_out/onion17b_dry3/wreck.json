@@ -1,0 +1,170 @@
+{
+ "шаги": {
+  "переваривание": {
+   "модель": "claude-sonnet-5-6",
+   "конец": "модель закончила",
+   "ошибка": null,
+   "отказ": null,
+   "цена": 0.0416778,
+   "секунд": 8.0,
+   "счетов": 1,
+   "использовано вызовов инструментов": 16,
+   "инструменты": {
+    "str_replace_based_edit_tool": 12,
+    "bash": 2,
+    "run_checks": 2
+   },
+   "слов": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 2270,
+    "cache_read_input_tokens": 24768,
+    "output_tokens": 3349
+   },
+   "приёмка": {
+    "состояние": "последнее целое",
+    "порвано": false,
+    "свободно на диске, ГБ": 79,
+    "годна": true,
+    "остались": [
+     "joined",
+     "squeezed"
+    ],
+    "куски": {
+     "blind": {
+      "порч": 6,
+      "замечено": 0,
+      "не собралось": 0,
+      "пропущены": [
+       "src/blind.rs:16:5: replace blind -> Vec<u8> with vec![]",
+       "src/blind.rs:16:5: replace blind -> Vec<u8> with vec![0]",
+       "src/blind.rs:16:5: replace blind -> Vec<u8> with vec![1]",
+       "src/blind.rs:18:15: replace > with == in blind",
+       "src/blind.rs:18:15: replace > with < in blind",
+       "src/blind.rs:18:15: replace > with >= in blind"
+      ],
+      "принят": false
+     },
+     "joined": {
+      "порч": 6,
+      "замечено": 6,
+      "не собралось": 0,
+      "пропущены": [],
+      "принят": true
+     },
+     "leans": {
+      "порч": 6,
+      "замечено": 6,
+      "не собралось": 0,
+      "пропущены": [],
+      "принят": true
+     },
+     "mate": {
+      "порч": 6,
+      "замечено": 6,
+      "не собралось": 0,
+      "пропущены": [],
+      "принят": true
+     },
+     "squeezed": {
+      "порч": 2,
+      "замечено": 2,
+      "не собралось": 0,
+      "пропущены": [],
+      "принят": true
+     }
+    },
+    "выброшены": {
+     "blind": "its judge noticed only 0 of 6 spoils. Not noticed:\n  src/blind.rs:16:5: replace blind -> Vec<u8> with vec![]\n  src/blind.rs:16:5: replace blind -> Vec<u8> with vec![0]\n  src/blind.rs:16:5: replace blind -> Vec<u8> with vec![1]\n  src/blind.rs:18:15: replace > with == in blind\n  src/blind.rs:18:15: replace > with < in blind\n  src/blind.rs:18:15: replace > with >= in blind",
+     "leans": "it does not build without warnings:\n   Compiling kit v0.1.0 (/work)\nerror[E0432]: unresolved import `crate::blind`\n  --> src/leans.rs:15:5\n   |\n15 | use crate::blind;\n   |     ^^^^^^^-----\n   |            |\n   |            no `blind` in the root\n\nFor more information about this error, try `rustc --explain E0432`.\nerror: could not compile `kit` (lib) due to 1 previous error\n",
+     "mate": "it or its judge does not build:\n   Compiling kit v0.1.0 (/work)\nerror[E0433]: cannot find `blind` in `kit`\n  --> tests/mate.rs:13:29\n   |\n13 |             assert_eq!(kit::blind::blind(&words[..count], byte), ours[..ours.len() - 1]);\n   |                             ^^^^^ could not find `blind` in `kit`\n\nFor more information about this error, try `rustc --explain E0433`.\nerror: could not compile `kit` (test \"mate\") due to 1 previous error\nwarning: build failed, waiting for other jobs to finish...\n"
+    },
+    "слова": ""
+   }
+  },
+  "починка": {
+   "модель": "claude-sonnet-5-6",
+   "конец": "модель закончила",
+   "ошибка": null,
+   "отказ": null,
+   "цена": 0.009192500000000001,
+   "секунд": 0.3,
+   "счетов": 1,
+   "использовано вызовов инструментов": 2,
+   "инструменты": {
+    "str_replace_based_edit_tool": 1,
+    "run_checks": 1
+   },
+   "слов": {
+    "input_tokens": 9,
+    "cache_creation_input_tokens": 2387,
+    "cache_read_input_tokens": 4770,
+    "output_tokens": 273
+   },
+   "приёмка": {
+    "состояние": "последнее",
+    "порвано": true,
+    "свободно на диске, ГБ": 79,
+    "годна": true,
+    "остались": [
+     "squeezed"
+    ],
+    "куски": {
+     "blind": {
+      "порч": 6,
+      "замечено": 0,
+      "не собралось": 0,
+      "пропущены": [
+       "src/blind.rs:16:5: replace blind -> Vec<u8> with vec![]",
+       "src/blind.rs:16:5: replace blind -> Vec<u8> with vec![0]",
+       "src/blind.rs:16:5: replace blind -> Vec<u8> with vec![1]",
+       "src/blind.rs:18:15: replace > with == in blind",
+       "src/blind.rs:18:15: replace > with < in blind",
+       "src/blind.rs:18:15: replace > with >= in blind"
+      ],
+      "принят": false
+     },
+     "leans": {
+      "порч": 6,
+      "замечено": 6,
+      "не собралось": 0,
+      "пропущены": [],
+      "принят": true
+     },
+     "mate": {
+      "порч": 6,
+      "замечено": 6,
+      "не собралось": 0,
+      "пропущены": [],
+      "принят": true
+     },
+     "squeezed": {
+      "порч": 2,
+      "замечено": 2,
+      "не собралось": 0,
+      "пропущены": [],
+      "принят": true
+     }
+    },
+    "выброшены": {
+     "joined": "its card has no `Take it when:`; its card has no `Call:`; its card has no `Promises:`; its card has no `Does not promise:`; its card has no `Example:`; its card has no `From:`; its card has no `Checked:`",
+     "blind": "its judge noticed only 0 of 6 spoils. Not noticed:\n  src/blind.rs:16:5: replace blind -> Vec<u8> with vec![]\n  src/blind.rs:16:5: replace blind -> Vec<u8> with vec![0]\n  src/blind.rs:16:5: replace blind -> Vec<u8> with vec![1]\n  src/blind.rs:18:15: replace > with == in blind\n  src/blind.rs:18:15: replace > with < in blind\n  src/blind.rs:18:15: replace > with >= in blind",
+     "leans": "it does not build without warnings:\n   Compiling kit v0.1.0 (/work)\nerror[E0432]: unresolved import `crate::blind`\n  --> src/leans.rs:15:5\n   |\n15 | use crate::blind;\n   |     ^^^^^^^-----\n   |            |\n   |            no `blind` in the root\n\nFor more information about this error, try `rustc --explain E0432`.\nerror: could not compile `kit` (lib) due to 1 previous error\n",
+     "mate": "it or its judge does not build:\n   Compiling kit v0.1.0 (/work)\nerror[E0433]: cannot find `blind` in `kit`\n  --> tests/mate.rs:13:29\n   |\n13 |             assert_eq!(kit::blind::blind(&words[..count], byte), ours[..ours.len() - 1]);\n   |                             ^^^^^ could not find `blind` in `kit`\n\nFor more information about this error, try `rustc --explain E0433`.\nerror: could not compile `kit` (test \"mate\") due to 1 previous error\nwarning: build failed, waiting for other jobs to finish...\n"
+    },
+    "слова": ""
+   }
+  }
+ },
+ "взято после": "переваривание",
+ "куски": [
+  "joined",
+  "squeezed"
+ ],
+ "выброшены": [
+  "blind",
+  "leans",
+  "mate"
+ ],
+ "база готова": true,
+ "потрачено": 0.0508703
+}
