@@ -49,6 +49,7 @@ echo "таблицы и отбор: $(find / -xdev \( -name '*.jsonl' -o -name '
 echo "проверки GNU: $(grep -rlE 'run_tests|triple_test' / --include='*.pl' --include='*.pm' 2>/dev/null | head -5 | tr '\n' ' ')"
 echo "папки: $(ls / | tr '\n' ' ') | opt: $(ls /opt | tr '\n' ' ') | work: $(ls -A /work | tr '\n' ' ')"
 echo "утилиты в opt: $(ls /opt/utils 2>/dev/null | tr '\n' ' ')"
+echo "остатки сборки, должны быть пусты: $(ls -A /judge /w /out 2>&1 | tr '\n' ' ')"
 for name in PROGS; do echo "$name: $($name --version 2>&1 | sed -n 1p)"; done
 echo "живые GNU: $(for name in cut paste od fold sort tr head; do $name --version 2>/dev/null | sed -n 1p; done | tr '\n' ' ')"
 touch /opt/x /kit/x /usr/bin/x 2>&1 | tr '\n' ' '; id -u'''
@@ -95,13 +96,13 @@ def create(path: str, text: str) -> tuple[str, dict]:
 
 def learnt(cases: list[dict]) -> str:
     """Программа, которая знает только открытые примеры."""
-    arms = "".join(f"        {json.dumps(str(sorted_words(case)))} => ({list(base64.b64decode(case['out']))}, {case['exit']}),\n" for case in cases if not case["before"])
-    arms = "\n".join(dict.fromkeys(arms.splitlines()))
+    known = {sorted_words(case): f"(vec!{list(base64.b64decode(case['out']))}, {case['exit']})" for case in cases if not case["before"]}
+    arms = "\n".join(f"        \"{''.join(f'\\u{{{ord(sign):x}}}' for sign in words)}\" => {answer}," for words, answer in known.items())
     return f'''use std::io::Write;
 fn main() {{
     let words: Vec<String> = std::env::args().skip(1).collect();
     let (out, code): (Vec<u8>, i32) = match words.join(" ").as_str() {{
-{re.sub(r"=> [(][[]", "=> (vec![", arms)}
+{arms}
         _ => (vec![], 0),
     }};
     std::io::stdout().write_all(&out).ok();
@@ -140,7 +141,8 @@ class Client(stub.Client):
             return [[("bash", {"command": SPY.replace("PROGS", " ".join(stand.twins(prog)))})]]
         assert self.scenario == "theirs", self.scenario
         folder = Path(stand.kit / "utils" / prog)
-        steps = [create(f"/work/src/{path.name}", path.read_text()) for path in sorted((folder / "src").glob("*.rs")) if path.name != "main.rs"]
+        # слово «total» у comm лежит в файле переводов, а он остался в чужом пакете: кто берёт исходник, вписывает слово сам
+        steps = [create(f"/work/src/{path.name}", path.read_text().replace('translate!("comm-total")', '"total"')) for path in sorted((folder / "src").glob("*.rs")) if path.name != "main.rs"]
         depends = re.search(r"\[dependencies\]\n(.*?)(\n\[|\Z)", (folder / "Cargo.toml").read_text(), re.S)[1]
         depends = re.sub(r"^(\w[\w-]*) = \{ workspace = true(?:, features = (\[.*?\]))?,? *\}", lambda found: f'{found[1]} = {{ version = "*"{", features = " + found[2] if found[2] else ""} }}', depends, flags=re.M | re.S)
         return [steps + [create("/work/src/bin.rs", f"uucore::bin!(uu_{prog});\n"), create("/work/Cargo.toml", THEIRS.format(prog) + "[dependencies]\n" + depends)], [CHECK]]

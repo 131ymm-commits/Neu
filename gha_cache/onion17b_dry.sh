@@ -3,7 +3,7 @@
 # частей: 2
 # вместе: 2
 # ONION-17B, сухой прогон всей цепочки на заглушках: приговоры, переваривание с приёмкой, счёт, мощность. Бесплатно, моделей нет.
-# Попытка 2: стенд больше не зовёт tail и head там, где они спрятаны.
+# Попытка 2: стенд больше не зовёт tail и head там, где они спрятаны. Попытка 3: видно, чем кончается текст примера; мера промахов — по средним долям; заглушки learnt и theirs.
 set -eo pipefail
 OUT=$PWD/$1
 E=$PWD/experiments/2026-12-31_ONION-17B
@@ -16,7 +16,7 @@ if [ "$2" = 1 ]; then
   date -u +%T
   code=0; python3 "$E/stand/dry.py" "$K/kit" "$K/kept.json" "$K/runs" 2>&1 | tee "$OUT/dry.txt" || code=$?
   (cd "$K" && find runs -name run.json -exec cp --parents {} "$OUT/" \;)
-  python3 "$E/stand/peek.py" "$K"/runs/spy/*/talk.json.xz | tee "$OUT/spy.txt"
+  python3 "$E/stand/peek.py" "$K"/runs/spy/*/talk.json.xz | tee "$OUT/spy_1.txt"
   [ "$code" = 0 ]
 else
   bash "$E/stand/image.sh" "$K/kit" порчи
@@ -33,7 +33,7 @@ else
   lead write "$K/one" --on проверка --arms scratch,crates --stub cat
   lead write "$K/two" --on проверка --arms kit --pieces "$K/digest/kit" --stub cat
   lead write "$K/three" --on wc,sort --arms kit,notes --pieces "$K/digest/kit" --notes "$K/digest/notes" --stub spy
-  python3 "$E/stand/peek.py" "$K"/three/*/talk.json.xz | tee "$OUT/spy.txt"
+  python3 "$E/stand/peek.py" "$K"/three/*/talk.json.xz | tee "$OUT/spy_2.txt"
   python3 "$E/stand/tally.py" room "$K/one" --out "$OUT/room.json" | head -20
   python3 "$E/stand/tally.py" look "$K/one" "$K/two" --base scratch --out "$OUT/look.json"
   python3 "$E/stand/tally.py" test "$K/one" "$K/two" --base scratch --digest 3 --out "$OUT/test.json" | head -40

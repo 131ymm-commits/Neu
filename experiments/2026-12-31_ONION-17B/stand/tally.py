@@ -59,17 +59,20 @@ def spread(values: list[float]) -> dict[str, float]:
     return {"точка": middle, "от": middle - wide, "до": middle + wide}
 
 
-def ratio(logs: list[float]) -> dict[str, float]:
-    return {name: math.exp(value) if value < 700 else math.inf for name, value in spread(logs).items()}
+def ratio(ours: list[float], base: list[float], least: float = 0.0) -> dict[str, float]:
+    """Во сколько раз наша сумма по утилитам больше. Интервал — складной нож: каждая утилита по разу выбрасывается. least не даёт делить на ноль."""
+    count = len(ours)
+    log = [math.log((sum(ours) - one + least) / (sum(base) - other + least)) for one, other in [(0, 0), *zip(ours, base)]]
+    wide = spread([count * log[0] - (count - 1) * part for part in log[1:]]) if count > 1 else {"точка": 0.0, "до": math.inf}
+    half = wide["до"] - wide["точка"]
+    return {name: math.exp(value) if value < 700 else math.inf for name, value in (("точка", log[0]), ("от", log[0] - half), ("до", log[0] + half))}
 
 
 def compare(ours: dict[str, dict], base: dict[str, dict]) -> dict:
-    """Наша ветвь против простой: во сколько раз больше промахов и денег, на сколько пунктов больше доля промахов."""
+    """Наша ветвь против простой: во сколько раз больше доля промахов и цена, обе в среднем по утилитам, и на сколько пунктов больше доля промахов."""
     progs = sorted(set(ours) & set(base))
-    return {"утилит": len(progs),
-            "промахов во сколько раз": ratio([math.log((ours[prog]["мимо"] + 0.5) / (base[prog]["мимо"] + 0.5) * base[prog]["из"] / ours[prog]["из"]) for prog in progs]),
-            "денег во сколько раз": ratio([math.log(ours[prog]["цена"] / base[prog]["цена"]) for prog in progs]),
-            "доля промахов, разница": spread([ours[prog]["мимо"] / ours[prog]["из"] - base[prog]["мимо"] / base[prog]["из"] for prog in progs])}
+    shares, paid = [[[arm[prog]["мимо"] / arm[prog]["из"] for prog in progs] for arm in (ours, base)], [[arm[prog]["цена"] for prog in progs] for arm in (ours, base)]]
+    return {"утилит": len(progs), "промахов во сколько раз": ratio(*shares, least=0.005), "денег во сколько раз": ratio(*paid), "доля промахов, разница": spread([one - other for one, other in zip(*shares)])}
 
 
 def verdict(seen: dict) -> str:

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import lzma
+import re
 import shutil
 import sys
 import tempfile
@@ -60,19 +61,31 @@ class Stand:
         return table.split(prog, [case for case in self.cases[prog] if case["family"] in kept], self.examples)
 
 
+LEGEND = """Example runs of `{}`. In the texts below, control characters and bytes that are not UTF-8 are shown as \\xNN. The line "\\ no newline at the end"
+is not a part of the text above it: it says that the text does not end with a newline.
+"""
+
+
+def shown(what: str, data: str, most: int = 2000) -> str:
+    """Текст под заголовком. Есть ли в конце перевод строки, видно всегда: для этих утилит это другой вход и другой ответ."""
+    text = table.text(data, most)
+    if not text:
+        return f"--- {what}: empty"
+    return f"--- {what}:\n" + (text[:-1] if text.endswith("\n") else text + "\n\\ no newline at the end")
+
+
 def describe(case: dict, got: dict | None = None) -> str:
     """Случай словами — для модели."""
     parts = [f"$ {table.text(case['before'])}{case['prog']} {table.text(case['args'])}"]
-    parts += [f"file {name}:\n{table.text(inside, 1500)}" for name, inside in case["files"].items()]
-    parts += [f"environment {name}={value}" for name, value in case["env"].items() if name not in ("LC_ALL", "LANG", "LANGUAGE")]
-    parts.append(f"expected exit code {case['exit']}, standard output:\n{table.text(case['out'])}")
+    parts += [shown(f"file {name}", inside, 1500) for name, inside in case["files"].items()]
+    parts += [f"--- environment {name}={value}" for name, value in case["env"].items() if name not in ("LC_ALL", "LANG", "LANGUAGE")]
+    parts += [f"--- expected exit code: {case['exit']}", shown("expected standard output", case["out"])]
     if case["err"]:
-        parts.append(f"expected standard error:\n{table.text(case['err'])}")
+        parts.append(shown("expected standard error", case["err"]))
     if got:
-        code = "none: stopped, too slow" if got["late"] else got["code"]
-        parts.append(f"got exit code {code}, standard output:\n{table.text(got['out'])}")
+        parts += [f"--- got exit code: {'none, stopped as too slow' if got['late'] else got['code']}", shown("got standard output", got["out"])]
         if got["err"] or case["err"]:
-            parts.append(f"got standard error:\n{table.text(got['err'], 700)}")
+            parts.append(shown("got standard error", got["err"], 700))
     return "\n".join(parts)
 
 
@@ -83,8 +96,8 @@ def show(cases: list[dict]) -> str:
         if case["family"] not in seen:
             seen.add(case["family"])
             kinds = sum(other["family"] == case["family"] for other in cases)
-            parts.append(describe(case) + ("\n(the same is checked with the file given on standard input and through a pipe)" if kinds > 1 else ""))
-    return "\n\n----------\n\n".join(parts) + "\n"
+            parts.append(f"===== EXAMPLE {len(parts) + 1}\n" + describe(case) + ("\n--- the same is checked with the file given on standard input and through a pipe" if kinds > 1 else ""))
+    return "\n\n".join([LEGEND.format(cases[0]["prog"]), *parts]) + "\n"
 
 
 def prepare(stand: Stand, prog: str, arm: str, work: Path) -> str:
@@ -140,7 +153,7 @@ def checks(stand: Stand, prog: str, name: str, build: Path) -> str:
     right = table.families(opened, got)
     bad = [case for case in opened if not table.compare(case, got[case["key"]])["full"]]
     head = f"{sum(mark['main'] for mark in right.values())} of {len(right)} examples pass; with error messages, {sum(mark['full'] for mark in right.values())} of {len(right)}."
-    return "\n\n".join([head] + [describe(case, got[case["key"]]) for case in bad[:3]])
+    return "\n\n".join([head] + ["===== FAILED\n" + describe(case, got[case["key"]]) for case in bad[:3]])
 
 
 def hands(stand: Stand, name: str, check) -> dict:
@@ -183,7 +196,7 @@ def verdict(stand: Stand, prog: str, work: Path, read: dict[str, Path], place: P
             found["вышло"] = {case["key"]: got[case["key"]] for case in cases if not table.compare(case, got[case["key"]])["main"]}
     code = "\n".join(path.read_text(errors="replace") for path in sorted(work.rglob("*.rs")))
     found["строк"] = len(code.splitlines())
-    found["зовёт другие программы"] = "process::Command" in code or "Command::new" in code
+    found["зовёт другие программы"] = bool(re.search(r"process::(Command|\{[^}]*\bCommand\b)", code))  # одно Command::new — это ещё и разбор ключей в clap
     return found
 
 
@@ -191,8 +204,8 @@ def brief(talk: list[dict]) -> list[dict]:
     """Переписка для записи: слова модели целиком, ответы инструментов — начало."""
     for message in talk:
         for part in message["content"] if isinstance(message["content"], list) else []:
-            if part.get("type") == "tool_result" and len(part["content"]) > 400:
-                part["content"] = part["content"][:400] + f" [ещё {len(part['content']) - 400}]"
+            if part.get("type") == "tool_result" and len(part["content"]) > 2000:
+                part["content"] = part["content"][:2000] + f" [ещё {len(part['content']) - 2000}]"
     return talk
 
 

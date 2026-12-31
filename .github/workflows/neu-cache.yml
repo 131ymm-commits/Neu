@@ -4,7 +4,9 @@
 # Запуск: положить или изменить gha_cache/<имя>.sh и запушить. Настройки — в первых строках задания:
 #   # кеш: <имя>     какой кеш нужен (папка ~/neu-cache сохраняется под этим именем; без строки — имя задания)
 #   # частей: N      сколько раз подряд продолжать с места остановки (каждая часть — новая машина, не дольше 6 часов)
-#   # вместе: N      сколько заданий этого пуша идут одновременно (ONION-10, 28.12.2026; без строки — по одному). Только для заданий из одной части.
+#   # вместе: N      сколько заданий этого пуша идут одновременно (ONION-10, 28.12.2026; без строки — по одному). Если у такого задания несколько
+#                    частей, каждая начинает с пустой папки вывода и пишет свой log_<часть>.txt: чужих файлов она не видит и не стирает
+#                    (31.12.2026: до этого часть, закончившая последней, стирала вывод остальных).
 #   # ещё кеш: <имя>  второй кеш, только для чтения: папка ~/neu-cache-also (ONION-10)
 #   # начало: пусто   пустой кеш так и остаётся пустым, без кеша antt (ONION-10)
 #   # собрать: <имя> <имя> …   несколько чужих кешей разом, только для чтения: каждый в своей папке ~/neu-cache-all/<имя> (ONION-13, 29.12.2026)
@@ -44,7 +46,7 @@ jobs:
             a=$(sed -n 's/^# ещё кеш: *\([A-Za-z0-9_-]*\).*/\1/p' "$f" | head -1)
             b=antt; if grep -q '^# начало: пусто' "$f"; then b=none; fi
             g=$(sed -n 's/^# собрать: *\([A-Za-z0-9_ -]*\).*/\1/p' "$f" | head -1)
-            for i in $(seq 1 "${p:-1}"); do jq -nc --arg j "$n" --arg c "${c:-$n}" --argjson p "$i" --arg a "$a" --arg b "$b" --arg g "$g" '{job: $j, cache: $c, part: $p, also: $a, base: $b, gather: $g}' >> rows; done
+            for i in $(seq 1 "${p:-1}"); do jq -nc --arg j "$n" --arg c "${c:-$n}" --argjson p "$i" --arg a "$a" --arg b "$b" --arg g "$g" --argjson t "${t:-1}" --argjson all "${p:-1}" '{job: $j, cache: $c, part: $p, also: $a, base: $b, gather: $g, apart: ($t > 1 and $all > 1)}' >> rows; done
           done < files
           echo "jobs=$(jq -cs . rows)" >> "$GITHUB_OUTPUT"
           echo "together=$together" >> "$GITHUB_OUTPUT"
@@ -69,7 +71,7 @@ jobs:
           n="${{ matrix.job }}"
           git fetch -q origin "${GITHUB_REF_NAME}"
           rm -rf "gha_out/$n"
-          if git cat-file -e "FETCH_HEAD:gha_out/$n" 2> /dev/null; then git restore --source=FETCH_HEAD --worktree -- "gha_out/$n"; fi
+          if [ "${{ matrix.apart }}" != true ] && git cat-file -e "FETCH_HEAD:gha_out/$n" 2> /dev/null; then git restore --source=FETCH_HEAD --worktree -- "gha_out/$n"; fi
       - name: Несколько кешей разом — чем читать
         if: matrix.gather != ''
         run: npm install --silent --no-fund --no-audit --prefix "$RUNNER_TEMP/cache-kit" @actions/cache@4
@@ -113,8 +115,10 @@ jobs:
           n="${{ matrix.job }}"
           mkdir -p "gha_out/$n" ~/neu-cache
           rm -f ~/neu-cache/.save
-          echo "часть ${{ matrix.part }}" >> "gha_out/$n/log.txt"
-          ( set -o pipefail; bash "gha_cache/$n.sh" "gha_out/$n" "${{ matrix.part }}" 2>&1 | tee -a "gha_out/$n/log.txt" ) || echo "задание $n завершилось с ошибкой" >> "gha_out/$n/log.txt"
+          log="gha_out/$n/log.txt"; if [ "${{ matrix.apart }}" = true ]; then log="gha_out/$n/log_${{ matrix.part }}.txt"; fi
+          echo "log=$log" >> "$GITHUB_ENV"
+          echo "часть ${{ matrix.part }}" >> "$log"
+          ( set -o pipefail; bash "gha_cache/$n.sh" "gha_out/$n" "${{ matrix.part }}" 2>&1 | tee -a "$log" ) || echo "задание $n завершилось с ошибкой" >> "$log"
       - name: Сохранять ли кеш
         id: mark
         if: always()
@@ -130,7 +134,7 @@ jobs:
         run: |
           n="${{ matrix.job }}"
           mkdir -p "gha_out/$n"
-          if [ "${{ steps.run.outcome }}" != "success" ]; then echo "шаг прогона: ${{ steps.run.outcome }} (лимит шага 335 мин или сбой); вывод частичный" >> "gha_out/$n/log.txt"; fi
+          if [ "${{ steps.run.outcome }}" != "success" ]; then echo "шаг прогона: ${{ steps.run.outcome }} (лимит шага 335 мин или сбой); вывод частичный" >> "${log:-gha_out/$n/log.txt}"; fi
           git config user.name "Claude"
           git config user.email "noreply@anthropic.com"
           rm -rf "$RUNNER_TEMP/out"; cp -r "gha_out/$n" "$RUNNER_TEMP/out"
@@ -138,7 +142,8 @@ jobs:
           for i in 1 2 3 4 5 6; do
             # Вывод кладётся поверх свежей ветки, а не сливается с ней: папка gha_out/<имя> принадлежит этому заданию.
             if git fetch -q origin "${GITHUB_REF_NAME}" && git checkout -q -f --detach FETCH_HEAD; then
-              rm -rf "gha_out/$n"; cp -r "$RUNNER_TEMP/out" "gha_out/$n"
+              if [ "${{ matrix.apart }}" != true ]; then rm -rf "gha_out/$n"; fi
+              mkdir -p "gha_out/$n"; cp -r "$RUNNER_TEMP/out/." "gha_out/$n/"
               git add -A "gha_out/$n"
               if git diff --cached --quiet; then ok=1; break; fi
               git commit -q -m "Прогон GitHub Actions (с кешем): результаты gha_cache/$n.sh, часть ${{ matrix.part }}"

@@ -1,7 +1,8 @@
 """Мощность: сколько раз из ста план найдёт выигрыш, если он есть, и сколько раз — если его нет. Счёт ведёт сам tally.py.
 
-power.py [МИРОВ] — печатает таблицу. Допущения: доля промахов с нуля у утилит разная, около 12 % (вчетверо больше или меньше — обычное дело);
-случаи одной программы падают кучей (один промах — сразу несколько случаев); цена прогона гуляет на 35 %.
+power.py [МИРОВ] — печатает таблицу. Доля промахов с нуля у утилит разная. «Ровно» — у всех около 12 %,
+вдвое больше или меньше — обычное дело; «горбами» — у половины около 1 %, у половины около 25 %. Случаи одной программы падают кучей: один промах — сразу
+несколько случаев. Цена прогона гуляет на 35 %. У каждой утилиты выигрыш свой, вокруг среднего.
 """
 from __future__ import annotations
 
@@ -24,12 +25,13 @@ def write(draw: random.Random, share: float, cases: int, clump: float) -> int:
     return sum(draw.random() < own for _ in range(cases))
 
 
-def world(draw: random.Random, cases: dict[str, int], errors: float, price: float, repeats: int, middle: float, clump: float, uneven: float) -> list[dict]:
+def world(draw: random.Random, cases: dict[str, int], errors: float, price: float, repeats: int, humps: bool, clump: float = 0.1, uneven: float = 0.4) -> list[dict]:
     rows = []
     for prog, count in cases.items():
-        level = math.exp(draw.gauss(math.log(middle), 0.7))
+        middle, wide = ((0.25, 0.5) if draw.random() < 0.5 else (0.01, 0.7)) if humps else (0.12, 0.7)
+        level = math.exp(draw.gauss(math.log(middle), wide))
         cost = math.exp(draw.gauss(math.log(0.04), 0.4))
-        ours = math.exp(draw.gauss(0, uneven))  # у каждой утилиты выигрыш свой
+        ours = math.exp(draw.gauss(-uneven ** 2 / 2, uneven))  # у каждой утилиты выигрыш свой
         for repeat in range(1, repeats + 1):
             for arm, much, dear in (("scratch", 1.0, 1.0), ("kit", errors * ours, price)):
                 bad = write(draw, level * much, count, clump)
@@ -43,20 +45,20 @@ def main() -> None:
     choice = json.loads((HERE.parent / "choice.json").read_text())
     cases = {prog: choice["утилиты"][prog]["случаев"] - min(10, choice["утилиты"][prog]["случаев"] // 3) for prog in choice["проверка"]}
     print("утилит", len(cases), "закрытых случаев", cases)
-    print("повторов  куча  промахов×  цена× | остановлен после первого повтора | да | не решено | нет")
+    print("повторов  промахи   промахов×  цена× | остановлен после первого повтора | да | не решено | нет")
     ways = [(1.0, 1.0), (0.7, 1.0), (0.5, 1.0), (0.4, 1.0), (1 / 3, 1.0), (1.0, 2 / 3), (1.0, 0.5), (1.3, 1.3)]
-    for repeats, clump in ((2, 0.05), (2, 0.15), (3, 0.05), (3, 0.15)):
+    for repeats, humps in ((2, False), (2, True), (3, False), (3, True)):
         for errors, price in ways:
-            draw = random.Random(f"ONION-17B/мощность/{repeats}/{errors}/{price}/{clump}")
+            draw = random.Random(f"ONION-17B/мощность/{repeats}/{errors}/{price}/{humps}")
             count = {"стоп": 0, "да": 0, "не решено": 0, "нет": 0}
             for _ in range(worlds):
-                rows = world(draw, cases, errors, price, repeats, 0.12, clump, 0.4)
+                rows = world(draw, cases, errors, price, repeats, humps)
                 first = [row for row in rows if row["повтор"] == 1]
                 if tally.hopeless(tally.compare(tally.by_utility(first, "kit"), tally.by_utility(first, "scratch"))):
                     count["стоп"] += 1
                     continue
                 count[tally.verdict(tally.compare(tally.by_utility(rows, "kit"), tally.by_utility(rows, "scratch"))).split(":")[0]] += 1
-            print(f"{repeats:8} {clump:5.2f} {errors:10.2f} {price:6.2f} | " + " | ".join(f"{100 * value / worlds:5.1f}" for value in count.values()), flush=True)
+            print(f"{repeats:8}  {'горбами' if humps else 'ровно':8} {errors:10.2f} {price:6.2f} | " + " | ".join(f"{100 * value / worlds:5.1f}" for value in count.values()), flush=True)
 
 
 if __name__ == "__main__":
