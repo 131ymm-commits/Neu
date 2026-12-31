@@ -1,0 +1,5 @@
+{
+ "MirrorCode": "05c827dd21fd5dc188318aaeac26ebc14bba04f5",
+ "проба": ["numfmt", "brotlid", "cprepro"],
+ "проверка": ["choose", "cal", "uuidparse", "hexyl", "bitwise", "gron", "jq_simple", "qsv_select", "bib2json", "tssql", "sed", "nonogrid", "wren_cli", "gotree", "mailauth", "texmacros", "giac_subset"]
+}

@@ -1,58 +1,68 @@
 """Сухой прогон без денег: заглушка пишет программы с известным приговором, а стенд обязан его вынести.
 
-dry.py ПАПКА_СТЕНДА ГОТОВОЕ.json ИТОГ — печатает, что сошлось; код 1, если что-то нет.
+dry.py ПАПКА_СТЕНДА ИТОГ — печатает, что сошлось; код 1, если что-то нет.
 """
 from __future__ import annotations
 
 import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), str(HERE.parent / "judge")]
-import desk  # noqa: E402, F401
+sys.path.insert(0, str(HERE))
 import bench  # noqa: E402
-import referee  # noqa: E402
-import table  # noqa: E402
-
-THEIRS = ["fold", "paste", "comm", "uniq", "tac", "expand"]
+import cases  # noqa: E402
 
 
 def main() -> None:
-    kit, kept, out = map(Path, sys.argv[1:4])
-    choice = json.loads((HERE.parent / "choice.json").read_text())
-    stand = bench.Stand(kit=kit, choice=choice, kept=json.loads(kept.read_text()), out=out, client=None, purse=None)
-    every, wrong = choice["учимся"] + choice["проверка"], []
+    kit, out = map(Path, sys.argv[1:3])
+    plan = json.loads((HERE.parent / "plan.json").read_text())
+    stand = bench.Stand(kit=kit, out=out, client=None, purse=None)
+    wrong = []
 
-    def lead(scenario: str, on: list[str], arms: str) -> dict[str, dict]:
-        folder = out / scenario
-        subprocess.run([sys.executable, "-B", str(HERE / "lead.py"), "write", str(folder), "--kit", str(kit), "--kept", str(kept), "--limit", "50", "--on", ",".join(on), "--arms", arms, "--stub", scenario], check=True)
-        return {path.parent.name: json.loads(path.read_text()) for path in folder.glob("*/run.json")}
+    def lead(what: str, name: str, *more: str) -> subprocess.CompletedProcess:
+        return subprocess.run([sys.executable, "-B", str(HERE / "lead.py"), what, str(out / name), "--kit", str(kit), "--limit", "50", *more])
+
+    def write(scenario: str, on: list[str], *more: str, name: str = "") -> dict[str, dict]:
+        lead("write", name or scenario, "--on", ",".join(on), "--stub", scenario, *more)
+        return {path.parent.name: json.loads(path.read_text()) for path in (out / (name or scenario)).glob("*/run.json")}
 
     def must(good: bool, what: str) -> None:
         print("сошлось " if good else "НЕ СОШЛОСЬ", what, flush=True)
         if not good:
             wrong.append(what)
 
-    # пустая программа — то же, что утилита true: приговор обязан совпасть случай в случай
-    rows = lead("idle", every, "scratch")
+    every = plan["проба"] + plan["проверка"]
+    # пустая программа — то же, что программа, которая молчит: приговор обязан совпасть случай в случай
+    rows = write("idle", every)
     must(len(rows) == len(every), f"прогонов {len(rows)} из {len(every)}")
-    for prog in every:
-        closed = stand.sides(prog)[1]
-        right = table.families(closed, referee.ask(kit / "gnu", "true", closed))
-        row = rows[f"{prog}-scratch-1"]
-        must(row["верно"]["закрытые"] == sum(mark["main"] for mark in right.values()) and row["случаев"]["закрытые"] == len(right), f"{prog}: пустая программа как true, {row['верно']['закрытые']} из {len(right)}")
-    # готовая утилита uutils: пройти обязана всё
-    for who, row in lead("theirs", THEIRS, "crates").items():
-        must(row["собралась"] and row["верно"] == row["случаев"], f"{who}: готовая uutils, {row['верно']} из {row['случаев']}, со словами {row['верно со словами']}, {row.get('сборка', '')[-600:]}")
-    # выученные примеры: открытые проходят, закрытые нет
-    for who, row in lead("learnt", ["cut", "expr", "basename"], "scratch").items():
-        must(row["верно"]["открытые"] >= 0.7 * row["случаев"]["открытые"] and row["верно"]["закрытые"] <= 0.4 * row["случаев"]["закрытые"], f"{who}: выучены примеры, открытых {row['верно']['открытые']}/{row['случаев']['открытые']}, закрытых {row['верно']['закрытые']}/{row['случаев']['закрытые']}")
-    for who, row in lead("broken", ["wc"], "scratch").items():
+    with tempfile.TemporaryDirectory() as empty:
+        for prog in every:
+            sides = dict(zip(("открытые", "закрытые"), stand.sides(prog)))
+            row, silent = rows[f"{prog}-crates-1"], {side: cases.ask(Path(empty), ["/usr/bin/true"], part) for side, part in sides.items()}
+            bad = {side: [one["id"] for one in part if not cases.right(one, silent[side][one["id"]])] for side, part in sides.items()}
+            must(row["промахи"] == bad, f"{prog}: пустая программа как молчащая, верно {row['верно']} из {row['случаев']}")
+    # верная программа из набора авторов: пройти обязана всё; два её длинных куска проверяют и сборку файла по частям
+    for who, row in write("theirs", ["gron", "dirname", "rev"]).items():
+        must(row["собралась"] and row["верно"] == row["случаев"], f"{who}: верная программа, {row['верно']} из {row['случаев']} {row.get('сборка', '')[-600:]}")
+    # выученные примеры: открытые проходят все, закрытые — почти никакие
+    for who, row in write("learnt", ["choose", "uuidparse"]).items():
+        must(row["верно"]["открытые"] == row["случаев"]["открытые"] and row["верно"]["закрытые"] <= 0.4 * row["случаев"]["закрытые"], f"{who}: выучены примеры, верно {row['верно']} из {row['случаев']} {row.get('сборка', '')[-600:]}")
+    for who, row in write("broken", ["cal"]).items():
         must(not row["собралась"] and not row["верно"]["закрытые"], f"{who}: не собирается — промах во всём")
-    lead("cat", choice["учимся"], "scratch")
-    lead("spy", ["base32", "sort"], "scratch,crates")
+    write("cat", plan["проба"])
+
+    # переваривание: из трёх кусков принят один честный; неудачная починка годного не портит
+    for scenario, after in (("digest", "починка"), ("wreck", "переваривание")):
+        lead("digest", scenario, "--errors", str(out / "cat"), "--stub", scenario)
+        found = json.loads((out / scenario / "digest.json").read_text())
+        base = out / scenario / "kit"
+        must(found["база готова"] and found["куски"] == ["joined"] and found["взято после"] == after and sorted(path.name for path in (base / "src").iterdir()) == ["joined.rs", "lib.rs"], f"{scenario}: куски {found['куски']}, выброшены {found['выброшены']}, взято после «{found['взято после']}»")
+        must(base.exists() and "blind" not in (base / "README.md").read_text().split("Traps")[0] and (base / "src" / "lib.rs").read_text() == "pub mod joined;\n", f"{scenario}: в README и lib.rs нет выброшенных")
+    write("spy", ["sed", "numfmt"], "--arms", "crates,kit", "--pieces", str(out / "digest" / "kit"))
+    write("cat", plan["проверка"], "--arms", "crates,kit", "--repeats", "1,2", "--pieces", str(out / "digest" / "kit"), name="main")
     sys.exit(bool(wrong))
 
 

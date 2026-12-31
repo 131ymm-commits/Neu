@@ -1,7 +1,7 @@
 """Ведущий: какие программы, какими ветвями, в каком порядке и с каким пределом трат.
 
-lead.py write  ИТОГ --kit ПАПКА --kept ФАЙЛ --limit ДОЛЛАРЫ --on учимся|проверка|имена… --arms scratch,crates --repeats 1,2 [--pieces ПАПКА] [--notes ПАПКА]
-lead.py digest ИТОГ --kit ПАПКА --kept ФАЙЛ --limit ДОЛЛАРЫ --errors ПАПКА_ПРОБНОГО_ПРОГОНА
+lead.py write  ИТОГ --kit ПАПКА --limit ДОЛЛАРЫ --on проба|проверка|имена… --arms crates,kit --repeats 1,2 [--pieces ПАПКА_БАЗЫ]
+lead.py digest ИТОГ --kit ПАПКА --limit ДОЛЛАРЫ --errors ПАПКА_ПРОБЫ
 С --stub СЦЕНАРИЙ вместо модели отвечает заглушка: бесплатно.
 """
 from __future__ import annotations
@@ -20,13 +20,14 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import bench  # noqa: E402
 import agent  # noqa: E402
+import cases  # noqa: E402
 import kit  # noqa: E402
 import texts  # noqa: E402
 from purse import Purse  # noqa: E402
 
 
 def queue(progs: list[str], arms: list[str], repeats: list[int]) -> list[tuple[str, str, int]]:
-    """Повтор за повтором; внутри повтора утилиты и ветви вперемешку: кончатся деньги — сравнение не перекосится."""
+    """Повтор за повтором; внутри повтора программы и ветви вперемешку: кончатся деньги — сравнение не перекосится."""
     work = []
     for repeat in repeats:
         draw = random.Random(f"ONION-17B/порядок/{repeat}")
@@ -48,28 +49,27 @@ def main() -> None:
     ask.add_argument("what", choices=["write", "digest"])
     ask.add_argument("out", type=Path)
     ask.add_argument("--kit", type=Path, required=True)
-    ask.add_argument("--kept", type=Path, required=True)
     ask.add_argument("--limit", type=float, required=True)
-    ask.add_argument("--on", default="учимся")
-    ask.add_argument("--arms", default="scratch,crates")
+    ask.add_argument("--on", default="проба")
+    ask.add_argument("--arms", default="crates")
     ask.add_argument("--repeats", default="1")
     ask.add_argument("--pieces", type=Path)
-    ask.add_argument("--notes", type=Path)
     ask.add_argument("--errors", type=Path)
     ask.add_argument("--threads", type=int, default=4)
     ask.add_argument("--stub")
     asked = ask.parse_args()
     asked.out.mkdir(parents=True, exist_ok=True)
-    choice = json.loads((HERE.parent / "choice.json").read_text())
+    (asked.out / "CANARY").write_text("\n".join(cases.CANARY) + "\n")
+    plan = json.loads((HERE.parent / "plan.json").read_text())
     purse = Purse(asked.limit, str(asked.out / "purse.json"))
-    stand = bench.Stand(kit=asked.kit, choice=choice, kept=json.loads(asked.kept.read_text()), out=asked.out, client=None, purse=purse, pieces=asked.pieces, notes=asked.notes)
+    stand = bench.Stand(kit=asked.kit, out=asked.out, client=None, purse=purse, pieces=asked.pieces)
     stand.client = client(asked, lambda: stand)
     if asked.what == "digest":
         print(json.dumps(kit.digest(stand, asked.errors), ensure_ascii=False, indent=1))
         print("потрачено", round(purse.spent, 4))
         return
     agent.SYSTEM = texts.SYSTEM
-    progs = choice[asked.on] if asked.on in choice else asked.on.split(",")
+    progs = plan[asked.on] if asked.on in plan else asked.on.split(",")
     work, fell = queue(progs, asked.arms.split(","), [int(number) for number in asked.repeats.split(",")]), []
     print(f"программ {len(work)}, предел {asked.limit}, модель {'заглушка ' + asked.stub if asked.stub else stand.model}", flush=True)
 
@@ -80,8 +80,8 @@ def main() -> None:
         try:
             row = bench.run(stand, *item)
             closed, opened = ((row["верно"][side], row["случаев"][side]) for side in ("закрытые", "открытые"))
-            print(f"{time.strftime('%H:%M:%S', time.gmtime())} {item[0]:9} {item[1]:8} {item[2]} | закрытых {closed[0]}/{closed[1]}, открытых {opened[0]}/{opened[1]} | {row['цена']:.4f} $ | "
-                  f"вызовов {row['использовано вызовов инструментов']}, счетов {row['счетов']} | строк {row['строк']} | {row['конец']}", flush=True)
+            print(f"{time.strftime('%H:%M:%S', time.gmtime())} {item[0]:12} {item[1]:7} {item[2]} | закрытых {closed[0]}/{closed[1]}, открытых {opened[0]}/{opened[1]} | {row['цена']:.4f} $ | "
+                  f"вызовов {row['использовано вызовов инструментов']}, счетов {row['счетов']} | строк {row['строк']} | {row['конец']} | пакеты {' '.join(row['пакеты'])} | куски {' '.join(row['куски'])}", flush=True)
         except Exception:  # сбой стенда не должен унести остальные прогоны
             fell.append("-".join(map(str, item)))
             print("СБОЙ СТЕНДА", *item, traceback.format_exc()[-1500:], flush=True)

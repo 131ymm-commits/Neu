@@ -15,16 +15,16 @@ SECONDS = 180
 
 
 class Writer(Docker):
-    """hidden — чего в этой коробке нет: программы, которую пишут, и её близнецов. На их месте absent.sh, а у переваривающего — BusyBox, чтобы оболочка работала."""
+    """hidden — программы, которых в этой коробке нет: та, что пишут. На её месте absent.sh."""
 
-    def open(self, work: Path, build: Path, read: dict[str, Path], hidden: list[str], stand_in: Path = HERE / "absent.sh", image: str = "work17b", cpus: int = 2) -> str:
+    def open(self, work: Path, build: Path, read: dict[str, Path], hidden: list[str], image: str = "work17m", cpus: int = 2) -> str:
         name = "onion17b-" + uuid.uuid4().hex[:12]
         mounts = [(work, "/work", "rw"), (build, "/build", "rw"), (OLD / "inside", "/opt/bench", "ro")]
         mounts += [(folder, place, "ro") for place, folder in read.items()]
-        mounts += [(stand_in, f"/usr/bin/{prog}", "ro") for prog in hidden]
+        mounts += [(HERE / "absent.sh", f"/usr/bin/{prog}", "ro") for prog in hidden]
         flags = ["--network", "none", "--memory", "3500m", "--cpus", str(cpus), "--pids-limit", "512", "--read-only", "--tmpfs", "/tmp:exec,size=1g,mode=1777",
                  "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--user", f"{os.getuid()}:{os.getgid()}"]
-        env = {"HOME": "/tmp", "CARGO_HOME": "/tmp/cargo", "CARGO_TARGET_DIR": "/build", "CARGO_NET_OFFLINE": "true", "CARGO_TERM_COLOR": "never", "LC_ALL": "C", "TERM": "dumb"}
+        env = {"HOME": "/tmp", "CARGO_HOME": "/tmp/cargo", "CARGO_TARGET_DIR": "/build", "CARGO_NET_OFFLINE": "true", "CARGO_TERM_COLOR": "never", "LANG": "C.UTF-8", "TERM": "dumb"}
         for source, place, mode in mounts:
             flags += ["-v", f"{Path(source).resolve()}:{place}:{mode}"]
         for key, value in env.items():
