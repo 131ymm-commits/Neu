@@ -8,7 +8,7 @@ use unpack::unpack;
 const USAGE: &str = include_str!("../usage.txt");
 
 /// Больше этого не распаковываем: крошечный архив может развернуться в терабайты.
-const LIMIT: usize = 1 << 30;
+pub const LIMIT: usize = 1 << 30;
 
 /// Выполнить команду; ошибка — готовая строка для человека.
 pub fn run(args: &[OsString], out: &mut impl Write) -> Result<(), String> {

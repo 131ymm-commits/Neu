@@ -7,9 +7,6 @@ const NAME: u8 = 1 << 3;
 const COMMENT: u8 = 1 << 4;
 const RESERVED: u8 = 0b1110_0000;
 
-/// Имя и примечание длиннее этого оригинал не принимает.
-const LONGEST_TEXT: usize = 65535;
-
 /// Длина заголовка, с которого начинается `data`.
 pub(crate) fn header_len(data: &[u8]) -> Result<usize, BadGzip> {
     let fixed = data.get(..10).ok_or(BadGzip::Short)?;
@@ -47,9 +44,5 @@ fn number(data: &[u8], at: usize) -> Result<u16, BadGzip> {
 /// Длина строки, которая кончается нулём, вместе с нулём.
 fn text_len(data: &[u8], at: usize) -> Result<usize, BadGzip> {
     let rest = data.get(at..).ok_or(BadGzip::Short)?;
-    match rest.iter().position(|b| *b == 0) {
-        Some(len) if len <= LONGEST_TEXT => Ok(len + 1),
-        None if rest.len() <= LONGEST_TEXT => Err(BadGzip::Short),
-        _ => Err(BadGzip::Header),
-    }
+    rest.iter().position(|b| *b == 0).map(|len| len + 1).ok_or(BadGzip::Short)
 }

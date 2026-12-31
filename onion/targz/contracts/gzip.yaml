@@ -4,20 +4,22 @@ signature: |
   pub fn gunzip(data: &[u8], limit: usize) -> Result<Vec<u8>, BadGzip>
 deps: [crc32, inflate]
 invariants:
-  - Распаковывает gzip (RFC 1952). Частей может быть несколько подряд, ответ склеен; после последней не должно быть ничего.
-  - Имя, примечание и дополнительные поля пропускаются. Сумма заголовка, если она есть, сверяется.
+  - Распаковывает gzip (RFC 1952). Частей может быть несколько подряд, ответ склеен; после последней могут быть только нули.
+  - Имя, примечание и дополнительные поля любой длины пропускаются. Сумма заголовка, если она есть, сверяется.
   - Сумма и длина в конце каждой части сверяются, не сошлись — Sum.
   - Больше limit байт на все части вместе не выдаёт.
-  - Принимает и отвергает то же, что MultiGzDecoder из flate2 1.2.0.
-  - "проверки sha256:10fe0fce4f21bfdf, порчи: ещё не считались"
+  - Принимает и отвергает то же, что MultiGzDecoder из flate2 1.2.0, кроме двух мест, где прав gzip, — нули в хвосте и имя длиннее 65535 байт приняты.
+  - "проверки sha256:846ff9d038fc227f, порчи: ещё не считались"
 examples:
   - {in: "printf hello | gzip -n", out: hello}
   - {in: "то же дважды подряд", out: hellohello}
+  - {in: "то же и 487 нулей в конце", out: hello}
   - {in: "то же и слово tail в конце", out: Short}
-  - {in: "pieces/gzip/tests/sample.rs", out: "sha256:ab9d23e773836e6a"}
+  - {in: "pieces/gzip/tests/sample.rs", out: "sha256:b06481be86ed2c49"}
 tests:
   - pieces/gzip/tests/examples.rs::one_part_and_two
   - pieces/gzip/tests/examples.rs::name_and_comment_are_skipped
+  - pieces/gzip/tests/examples.rs::zeros_after_the_end_are_padding
   - pieces/gzip/tests/examples.rs::spoiled_data_is_refused
   - pieces/gzip/tests/sample.rs::same_as_the_original
 impl: pieces/gzip/src/lib.rs::gzip

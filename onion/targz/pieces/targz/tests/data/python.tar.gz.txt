@@ -1,0 +1,4 @@
+040755 1571355425.894732500 0 cbf29ce484222325 demo-1.0
+100644 1571355425.000000100 1000 403b47d7074205fd demo-1.0/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.py
+100644 1571355137.000000000 14 a81b03ca6ec0a19c demo-1.0/setup.py
+100644 -86401.500000000 5 db08e23b44db42f4 demo-1.0/старое.txt

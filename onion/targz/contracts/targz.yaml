@@ -4,21 +4,26 @@ signature: |
   targz t АРХИВ
   targz --help
   targz --version
+  pub const cli::LIMIT: usize
   pub fn cli::run(args: &[OsString], out: &mut impl Write) -> Result<(), String>
 deps: [gzip, tarwalk, unpack]
 invariants:
-  - Понимает tar и tar.gz; сжатый узнаёт по первым двум байтам. Больше гигабайта не распаковывает.
-  - x раскладывает архив, t печатает имена записей по одному в строке.
-  - "Ошибка — строка «targz: …» в поток ошибок и код выхода не ноль."
+  - Понимает tar и tar.gz; сжатый узнаёт по первым двум байтам. Больше LIMIT — гигабайта — не распаковывает.
+  - x раскладывает архив и молчит; пропустил записи с путём наружу — говорит сколько. t печатает имена записей по одному в строке.
+  - "Ошибка — строка «targz: …» в поток ошибок и код выхода не ноль. Ответ некуда записать — тоже ошибка."
   - --version называет куски, из которых программа собрана.
-  - "проверки sha256:352c57c25cbb3c93, порчи: ещё не считались"
+  - "проверки sha256:175052e4e70329fe, порчи: ещё не считались"
 examples:
   - {in: "t gnu.tar.gz", out: "hello.txt, docs/, docs/link, docs/numbers.txt и длинное имя"}
-  - {in: "x pax.tar.gz папка", out: "те же файлы с теми же правами"}
+  - {in: "x шесть архивов из tests/data — с GitHub, npm, crates.io и три сделанных здесь", out: "на диске то же, что после GNU tar, время до миллиардной доли секунды"}
   - {in: "t архив с порченой суммой", out: "отказ, в поток вывода — ничего"}
 tests:
   - pieces/targz/tests/examples.rs::lists_what_is_inside
   - pieces/targz/tests/examples.rs::unpacks_archives_of_both_kinds
   - pieces/targz/tests/examples.rs::spoiled_archive_is_refused
+  - pieces/targz/tests/examples.rs::real_archives_as_gnu_tar_unpacks_them
+  - pieces/targz/tests/examples.rs::path_that_leads_out_is_skipped_and_said
+  - pieces/targz/tests/examples.rs::full_disk_is_said
+  - pieces/targz/tests/examples.rs::no_more_than_a_gibibyte
   - pieces/targz/tests/examples.rs::says_what_it_is
 impl: pieces/targz/src/lib.rs::targz

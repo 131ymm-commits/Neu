@@ -1,5 +1,5 @@
 //! Образец — живой: пакет tar, из которого кусок переварен.
-use tarhead::{BLOCK, Flavor, Kind, parse};
+use tarhead::{BLOCK, Kind, parse};
 
 fn fix_sum(block: &mut [u8; BLOCK], signed: bool) {
     block[148..156].fill(b' ');
@@ -13,17 +13,14 @@ fn compare(block: &[u8; BLOCK]) -> bool {
     let sum: i64 = block[..148].iter().chain(&block[156..]).map(|b| *b as i64).sum::<i64>() + 256;
     let signed: i64 = block[..148].iter().chain(&block[156..]).map(|b| *b as i8 as i64).sum::<i64>() + 256;
     let summed = sample.cksum().is_ok_and(|c| c as i64 == sum || c as i64 == signed);
-    if !summed || sample.entry_size().is_err() {
+    let (Ok(size), Ok(mode), Ok(mtime), true) = (sample.entry_size(), sample.mode(), sample.mtime(), summed) else {
         assert!(ours.is_err());
         return false;
-    }
+    };
     let ours = ours.unwrap().unwrap();
     assert_eq!(ours.path, sample.path_bytes().as_ref());
     assert_eq!(ours.link.as_deref(), sample.link_name_bytes().as_deref());
-    assert_eq!(ours.size, sample.entry_size().unwrap());
-    assert_eq!(ours.mode, sample.mode().ok());
-    assert_eq!(ours.mtime, sample.mtime().ok());
-    assert_eq!((ours.flavor == Flavor::Posix, ours.flavor == Flavor::Gnu), (sample.as_ustar().is_some(), sample.as_gnu().is_some()));
+    assert_eq!((ours.size, ours.mode, ours.mtime), (size, mode, mtime as i64));
     let kind = sample.entry_type();
     let same = match ours.kind {
         Kind::File => kind.is_file(),
@@ -71,7 +68,11 @@ fn same_as_the_original() {
         let mut block = *head.as_bytes();
         block[156] = b"01234567LKSxgZ\0"[roll(15) as usize];
         for _ in 0..roll(3) {
-            block[roll(512) as usize] = roll(256) as u8;
+            // испорченные числа и номер образца пакет понимает иначе, чем GNU tar: числа проверяет их кусок, номер — пример
+            let at = roll(512) as usize;
+            if !matches!(at, 100..108 | 124..156 | 263..265) {
+                block[at] = roll(256) as u8;
+            }
         }
         if roll(4) != 0 {
             fix_sum(&mut block, roll(4) == 0);

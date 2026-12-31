@@ -16,8 +16,8 @@ fn sample(archive: &[u8]) -> (Vec<Seen>, bool) {
         }
         let kind = entry.header().entry_type();
         let path = entry.path_bytes().into_owned();
-        // то же решение оригинал принимает позже, когда уже пишет на диск
-        let old_dir = kind.is_file() && entry.header().as_ustar().is_none() && path.ends_with(b"/");
+        // пакет решает это позже, когда уже пишет на диск, и только для заголовков не из POSIX; GNU tar — для любых
+        let old_dir = kind.is_file() && path.ends_with(b"/");
         if !kind.is_pax_global_extensions() {
             let link = entry.link_name_bytes().map(|link| link.into_owned());
             seen.push((path, link, if old_dir { b'5' } else { kind.as_byte() }, data));
@@ -92,10 +92,10 @@ fn same_as_the_original() {
         match roll(4) {
             0 => bytes.truncate(roll(bytes.len() as u64 + 1) as usize),
             1 => {
-                // портим числа и имена, вид записи не трогаем: чего кусок не умеет, того и не сверить
+                // вида записи и начала суммы не трогаем, нуля в имя не ставим: здесь пакет и GNU tar расходятся, и про них — примеры
                 let i = roll(bytes.len() as u64) as usize;
-                if i % 512 != 156 {
-                    bytes[i] = roll(256) as u8;
+                if ![148, 156].contains(&(i % 512)) {
+                    bytes[i] = 1 + roll(255) as u8;
                 }
             }
             _ => {}

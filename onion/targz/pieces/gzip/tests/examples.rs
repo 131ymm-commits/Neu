@@ -19,6 +19,16 @@ fn name_and_comment_are_skipped() {
     data[3] = 8 | 16;
     data.splice(10..10, *b"a.txt\0note\0");
     assert_eq!(gunzip(&data, 100).unwrap(), b"hello");
+    // длина имени ничем не ограничена
+    data.splice(10..10, [b'n'; 70_000]);
+    assert_eq!(gunzip(&data, 100).unwrap(), b"hello");
+}
+
+#[test]
+fn zeros_after_the_end_are_padding() {
+    assert_eq!(gunzip(&[&HELLO[..], &[0; 487]].concat(), 100).unwrap(), b"hello");
+    assert!(gunzip(&[&HELLO[..], &[0; 487], b"x"].concat(), 100).is_err());
+    assert!(gunzip(&[0; 512], 100).is_err());
 }
 
 #[test]

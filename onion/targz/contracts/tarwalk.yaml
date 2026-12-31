@@ -1,28 +1,37 @@
 name: tarwalk
 signature: |
-  pub use tarhead::Kind;
-  pub enum BadArchive { Short, Header(BadHeader), Pax, Order, Sparse }
-  pub struct Entry<'a> { kind: Kind, path: Vec<u8>, link: Option<Vec<u8>>, mode: Option<u32>, mtime: Option<u64>, data: &'a [u8] }
+  pub use tarhead::{BadHeader, Kind};
+  pub enum BadArchive { Short, Header(BadHeader), Pax, Unsupported }
+  pub struct Entry<'a> { kind: Kind, path: Vec<u8>, link: Option<Vec<u8>>, mode: u32, mtime: (i64, u32), data: &'a [u8] }
   pub struct Walk<'a>: Iterator<Item = Result<Entry<'a>, BadArchive>>
   pub fn walk(archive: &[u8]) -> Walk<'_>
 deps: [pax, tarhead]
 invariants:
-  - Отдаёт записи по порядку. Длинные имена GNU и свойства PAX (path, linkpath, size) уже применены и сами записями не считаются.
-  - Длинное имя GNU главнее PAX, PAX главнее заголовка.
+  - Отдаёт записи по порядку. Длинные имена GNU и свойства PAX уже применены и сами записями не считаются.
+  - Из свойств PAX берёт path, linkpath, size и mtime, остальные пропускает, не проверяя.
+  - Главнее всех свои свойства PAX (x), за ними общие (g), потом длинное имя GNU, потом заголовок. Повторённое заменяет прежнее целиком; общие действуют до следующих общих. Пустой path отменяет и общий.
+  - Данные есть только у файлов и незнакомых записей; у папок, ссылок, устройств и каналов размер не важен. Файл с косой чертой в конце имени — папка.
   - После отказа записей больше нет. Если оборван только хвост после данных, запись отдаётся, а отказ приходит следом.
-  - Косая черта в конце имени у старых заголовков и у GNU значит «папка».
-  - Файл с дырами — отказ Sparse, а не догадка.
-  - Записи и отказы те же, что у tar 0.4.47, кроме двух мест, где он расходится с POSIX, — это перевод строки в значении PAX и повторный ключ.
-  - "проверки sha256:8ac037bf2902c3a0, порчи: ещё не считались"
+  - Short — архив оборван, и сразу после длинного имени или своих свойств тоже. Pax — свойства не разобрать. Unsupported — то, чего кусок не умеет, — файл с дырами, часть или метка тома, снимок папки.
+  - Так же читает программа GNU tar 1.35. Кроме трёх мест — она умеет то, на что здесь Unsupported; молча принимает архив, который кончился длинным именем; замечает ошибки и в тех свойствах, которые не пригодились.
+  - "проверки sha256:147006de9a92e3ba, порчи: ещё не считались"
 examples:
   - {in: "a, d/, d/b", out: "File a, Dir d/, File d/b"}
   - {in: "запись L с длинным именем, за ней cut", out: "одна запись с длинным именем"}
+  - {in: "общее свойство mtime, за ним два файла", out: "время одно у обоих"}
   - {in: "архив оборван посреди данных", out: Short}
   - {in: "архив оборван в хвосте после данных", out: "запись, затем Short"}
-  - {in: "pieces/tarwalk/tests/sample.rs", out: "sha256:dcf1fbbbeea79cee"}
+  - {in: "pieces/tarwalk/tests/sample.rs", out: "sha256:4081845b724c16d9"}
 tests:
   - pieces/tarwalk/tests/examples.rs::files_in_order
   - pieces/tarwalk/tests/examples.rs::long_name_and_pax_describe_the_next_entry
+  - pieces/tarwalk/tests/examples.rs::common_properties_hold_until_the_next_common_ones
+  - pieces/tarwalk/tests/examples.rs::who_gives_the_name
+  - pieces/tarwalk/tests/examples.rs::long_address_of_a_link
+  - pieces/tarwalk/tests/examples.rs::only_files_have_data
+  - pieces/tarwalk/tests/examples.rs::slash_at_the_end_means_a_folder
   - pieces/tarwalk/tests/examples.rs::broken_archives_are_refused
+  - pieces/tarwalk/tests/examples.rs::name_without_the_entry_is_a_cut_archive
+  - pieces/tarwalk/tests/examples.rs::what_it_cannot_do_it_refuses
   - pieces/tarwalk/tests/sample.rs::same_as_the_original
 impl: pieces/tarwalk/src/lib.rs::tarwalk

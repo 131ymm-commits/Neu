@@ -53,7 +53,8 @@ fn same_as_the_original() {
                 let place = roll(data.len() as u64) as usize;
                 data[place] ^= 1 << roll(8);
             }
-            3 => data.extend((0..roll(30)).map(|_| roll(3) as u8)),
+            // одни нули в хвосте пакет не терпит, а программа gzip терпит: про них — пример
+            3 => data.extend((0..roll(30)).map(|i| (i == 0) as u8 + roll(3) as u8)),
             _ => {}
         }
         let limit = if roll(6) == 0 { roll(plain as u64 + 1) as usize } else { 2000 };

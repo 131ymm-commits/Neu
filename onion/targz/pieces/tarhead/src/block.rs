@@ -11,14 +11,14 @@ const MTIME: Range<usize> = 136..148;
 const SUM: Range<usize> = 148..156;
 const KIND: usize = 156;
 const LINK: Range<usize> = 157..257;
-const MAGIC: Range<usize> = 257..265;
+const MAGIC: Range<usize> = 257..263;
 const PREFIX: Range<usize> = 345..500;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum BadHeader {
     /// Контрольная сумма не сошлась.
     Sum,
-    /// В размере или сумме не число.
+    /// В размере, сумме, правах или времени не число.
     Number,
 }
 
@@ -28,25 +28,15 @@ impl From<NotNumber> for BadHeader {
     }
 }
 
-/// Каким образцом написан заголовок.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Flavor {
-    /// До стандарта: ни продолжений, ни отдельной отметки «это папка».
-    Old,
-    Posix,
-    Gnu,
-}
-
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Header {
     pub kind: Kind,
     pub path: Vec<u8>,
     pub link: Option<Vec<u8>>,
     pub size: u64,
-    /// Права и время, если они записаны числом.
-    pub mode: Option<u32>,
-    pub mtime: Option<u64>,
-    pub flavor: Flavor,
+    pub mode: u32,
+    /// Секунды от начала 1970 года; бывает и меньше нуля.
+    pub mtime: i64,
 }
 
 /// Разобрать заголовок; `None` — блок из одних нулей, конец архива.
@@ -55,13 +45,9 @@ pub fn parse(block: &[u8; BLOCK]) -> Result<Option<Header>, BadHeader> {
         return Ok(None);
     }
     check_sum(block)?;
-    let flavor = match &block[MAGIC] {
-        b"ustar\x0000" => Flavor::Posix,
-        b"ustar  \0" => Flavor::Gnu,
-        _ => Flavor::Old,
-    };
     let mut path = Vec::new();
-    if flavor == Flavor::Posix && block[PREFIX.start] != 0 {
+    // приставка есть только в заголовках POSIX: у GNU на этом месте другое
+    if block[MAGIC] == *b"ustar\0" && block[PREFIX.start] != 0 {
         path.extend_from_slice(text(&block[PREFIX]));
         path.push(b'/');
     }
@@ -71,10 +57,9 @@ pub fn parse(block: &[u8; BLOCK]) -> Result<Option<Header>, BadHeader> {
         kind: Kind::new(block[KIND]),
         path,
         link: (!link.is_empty()).then(|| link.to_vec()),
-        size: number(&block[SIZE])?,
-        mode: octal(&block[MODE]).ok().map(|mode| mode as u32),
-        mtime: number(&block[MTIME]).ok(),
-        flavor,
+        size: number(&block[SIZE])?.try_into().map_err(|_| BadHeader::Number)?,
+        mode: octal(&block[MODE])? as u32,
+        mtime: number(&block[MTIME])?,
     }))
 }
 

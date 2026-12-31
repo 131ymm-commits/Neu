@@ -87,7 +87,7 @@ def tree(root: Path) -> dict[str, tuple]:
             elif stat.S_ISREG(about.st_mode):
                 first.setdefault(about.st_ino, short)
                 inside = digest(Path(path).read_bytes()) if os.access(path, os.R_OK) else f"закрыт, {about.st_size}"
-            if abs(mtime / 1e9 - START) < 1e6:
+            if START - 60 < mtime / 1e9 < START + 1e6:
                 mtime = NOW
             found[short] = (stat.filemode(about.st_mode)[0], stat.S_IMODE(about.st_mode), mtime, inside, first.get(about.st_ino))
     return found
@@ -288,7 +288,7 @@ def spoil(roll: random.Random, data: bytes, near: int) -> bytes:
 
 
 def compare(corpus: Corpus, program: Path, name: str) -> list[str]:
-    """Чем ответы targz отличаются от ответов GNU tar: коды, имена, содержимое, ссылки, девять бит прав, время до секунды."""
+    """Чем ответы targz отличаются от ответов GNU tar: коды, имена, содержимое, ссылки, девять бит прав, время."""
     archive, out = corpus.folder / name, corpus.folder / "both"
     (out / "gnu").mkdir(parents=True)
     ours, theirs = tool(program, "t", archive), tool("tar", "--quoting-style=literal", "-tf", archive)
@@ -305,7 +305,7 @@ def compare(corpus: Corpus, program: Path, name: str) -> list[str]:
         kind, mode, mtime, inside, first = zip(*(about or [None] * 5 for about in pair))
         if kind[0] != kind[1] or inside[0] != inside[1] or first[0] != first[1] or mode[0] & 0o777 != mode[1] & 0o777:
             found.append(f"{path}: {pair}")
-        elif (mtime[0] == NOW) != (mtime[1] == NOW) or max(mtime[0] // 10**9, 1) != max(mtime[1] // 10**9, 1):
+        elif mtime[0] != mtime[1]:
             found.append("время")
     return sorted(set(found))
 

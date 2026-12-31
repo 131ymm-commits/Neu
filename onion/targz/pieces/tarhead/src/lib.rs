@@ -5,5 +5,5 @@
 mod block;
 mod kind;
 
-pub use block::{BLOCK, BadHeader, Flavor, Header, parse};
+pub use block::{BLOCK, BadHeader, Header, parse};
 pub use kind::Kind;

@@ -32,7 +32,8 @@ pub fn gunzip(data: &[u8], limit: usize) -> Result<Vec<u8>, BadGzip> {
         }
         out.extend(part.bytes);
         rest = &rest[part.used + 8..];
-        if rest.is_empty() {
+        // нулями дополняют до целого блока; программа gzip их не считает
+        if rest.iter().all(|b| *b == 0) {
             return Ok(out);
         }
     }

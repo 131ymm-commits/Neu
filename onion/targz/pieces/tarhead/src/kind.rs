@@ -17,7 +17,7 @@ pub enum Kind {
     Sparse,
     /// PAX: свойства следующей записи.
     Pax,
-    /// PAX: свойства всех записей дальше.
+    /// PAX: свойства всех записей дальше, до следующих таких же.
     PaxGlobal,
     Other(u8),
 }
@@ -36,7 +36,8 @@ impl Kind {
             b'L' => Kind::LongName,
             b'K' => Kind::LongLink,
             b'S' => Kind::Sparse,
-            b'x' => Kind::Pax,
+            // `X` — то же самое, как его писал Solaris
+            b'x' | b'X' => Kind::Pax,
             b'g' => Kind::PaxGlobal,
             other => Kind::Other(other),
         }

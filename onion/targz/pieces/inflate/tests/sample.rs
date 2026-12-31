@@ -23,9 +23,11 @@ fn same_as_the_original() {
     };
     let (mut good, mut refused) = (0, 0);
     for round in 0..4000 {
-        let letters = [2, 4, 30, 256][round % 4];
+        // буквы поровну; а в последнем случае каждая следующая вдвое реже прежней: у редких тогда самые длинные коды
+        let letters = [2, 4, 30, 256, 0][round % 5];
         let len = if roll(20) == 0 { roll(60_000) } else { roll(600) };
-        let mut plain: Vec<u8> = (0..len).map(|_| roll(letters) as u8).collect();
+        let mut letter = || if letters == 0 { (roll(1 << 30) as u32 | 1 << 30).trailing_zeros() as u8 } else { roll(letters) as u8 };
+        let mut plain: Vec<u8> = (0..len).map(|_| letter()).collect();
         if len > 50 && roll(2) == 0 {
             // далёкие и длинные повторы
             let from = roll(len - 40) as usize;
@@ -50,4 +52,27 @@ fn same_as_the_original() {
         assert_eq!(ours, sample(&data, limit), "круг {round}");
     }
     assert!(good > 1500 && refused > 500, "мало разнообразия: годных {good}, отказов {refused}");
+}
+
+/// Блок без сжатия во всё окно, а за ним — случайные знаки кодов, о которых договорились заранее:
+/// среди них есть повторы на любое расстояние и любой длины.
+#[test]
+fn every_length_and_distance_same_as_the_original() {
+    let mut seed = 6u64;
+    let mut roll = |n: u64| {
+        seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        (seed >> 33) % n
+    };
+    let window: Vec<u8> = (0..32_768).map(|_| roll(256) as u8).collect();
+    let mut good = 0;
+    for round in 0..1500 {
+        let mut data = vec![0, 0x00, 0x80, 0xff, 0x7f];
+        data.extend(&window);
+        data.push(0b011 | (roll(32) as u8) << 3);
+        data.extend((0..300).map(|_| roll(256) as u8));
+        let ours = inflate(&data, 60_000).ok().map(|found| (found.bytes, found.used));
+        good += ours.is_some() as usize;
+        assert_eq!(ours, sample(&data, 60_000), "круг {round}");
+    }
+    assert!(good > 200, "мало годных: {good}");
 }

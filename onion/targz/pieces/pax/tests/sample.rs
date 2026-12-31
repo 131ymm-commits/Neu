@@ -1,5 +1,5 @@
-//! Образец — обратное дело: записать пары по правилу и прочесть их назад.
-use pax::{last, records};
+//! Образец — обратное дело: записать по правилу и прочесть назад.
+use pax::{last, records, time};
 
 fn write(key: &[u8], value: &[u8]) -> Vec<u8> {
     let rest = key.len() + value.len() + 3;
@@ -32,5 +32,26 @@ fn reads_what_was_written() {
         if !data.is_empty() {
             assert!(records(&data[..data.len() - 1]).is_err(), "обрезанная запись принята");
         }
+    }
+}
+
+#[test]
+fn reads_the_time_that_was_written() {
+    let mut seed = 4u64;
+    let mut roll = |n: u64| {
+        seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        (seed >> 33) % n
+    };
+    for _ in 0..5000 {
+        // время в миллиардных долях секунды, от 1970 года в обе стороны
+        let (whole, digits) = (roll(1 << 31) >> roll(31), roll(10) as usize);
+        let part = roll(1 << 31) % 10u64.pow(digits as u32);
+        let sign = if roll(2) == 0 { "-" } else { "" };
+        let text = if digits == 0 { format!("{sign}{whole}") } else { format!("{sign}{whole}.{part:0digits$}") };
+        let nanos = whole as i128 * 1_000_000_000 + part as i128 * 10i128.pow(9 - digits as u32);
+        let nanos = if sign == "-" { -nanos } else { nanos };
+        let (seconds, rest) = time(text.as_bytes()).unwrap();
+        assert!(rest < 1_000_000_000, "{text}: {rest}");
+        assert_eq!(seconds as i128 * 1_000_000_000 + rest as i128, nanos, "{text}");
     }
 }

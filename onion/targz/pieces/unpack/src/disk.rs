@@ -1,9 +1,10 @@
 use safepath::{Place, place, stays_inside};
+use std::collections::BTreeMap;
 use std::ffi::OsStr;
-use std::fs::{self, File, FileTimes, Permissions};
+use std::fs::{self, File, Permissions};
 use std::io::{self, ErrorKind, Write};
 use std::os::unix::ffi::OsStrExt;
-use std::os::unix::fs::{PermissionsExt, symlink};
+use std::os::unix::fs::{MetadataExt, PermissionsExt, symlink};
 use std::path::Path;
 use std::time::{Duration, SystemTime};
 use tarwalk::{BadArchive, Entry, Kind, walk};
@@ -12,7 +13,7 @@ use tarwalk::{BadArchive, Entry, Kind, walk};
 pub enum BadUnpack {
     Archive(BadArchive),
     Disk(io::Error),
-    /// Запись вышла бы из папки назначения по ссылке.
+    /// Запись вышла бы из папки назначения по ссылке, или жёсткая ссылка указывает наружу.
     Outside,
     /// Ссылка без адреса.
     NoLink,
@@ -42,53 +43,60 @@ pub fn unpack(archive: &[u8], root: &Path) -> Result<Done, BadUnpack> {
     fs::create_dir_all(root)?;
     let root = root.canonicalize()?;
     let mut done = Done::default();
-    let mut dirs = Vec::new();
+    let mut dirs = BTreeMap::new();
     for entry in walk(archive) {
         let entry = entry?;
-        if entry.kind == Kind::Dir {
-            dirs.push(entry);
-        } else {
-            put(&entry, &root, &mut done)?;
+        match place(&entry.path) {
+            Place::Inside(path) => {
+                let target = root.join(path);
+                put(&entry, &root, &target)?;
+                done.written += 1;
+                if entry.kind == Kind::Dir {
+                    dirs.insert(target, entry);
+                }
+            }
+            Place::Root => {}
+            Place::Outside => done.skipped += 1,
         }
     }
-    // Папки — в конце и вложенные раньше внешних: иначе права и время папки помешают тому, что в ней лежит.
-    dirs.sort_by(|a, b| b.path.cmp(&a.path));
-    for dir in &dirs {
-        put(dir, &root, &mut done)?;
+    // Права и время папок — в конце и вложенных раньше внешних: иначе они помешают тому, что в папке лежит.
+    for (target, entry) in dirs.iter().rev() {
+        check_inside(&root, target)?; // ссылку по дороге могли с тех пор подменить
+        finish(entry, &File::open(target)?)?;
     }
     Ok(done)
 }
 
-fn put(entry: &Entry, root: &Path, done: &mut Done) -> Result<(), BadUnpack> {
-    let target = match place(&entry.path) {
-        Place::Inside(path) => root.join(path),
-        Place::Root => return Ok(()),
-        Place::Outside => {
-            done.skipped += 1;
-            return Ok(());
-        }
-    };
+fn put(entry: &Entry, root: &Path, target: &Path) -> Result<(), BadUnpack> {
     make_parents(root, target.parent().unwrap_or(root))?;
+    let link = || entry.link.as_deref().ok_or(BadUnpack::NoLink);
     match entry.kind {
-        Kind::Dir => make_dir(entry, &target)?,
+        Kind::Dir => make_dir(target)?,
         Kind::Symlink => {
-            let link = entry.link.as_deref().ok_or(BadUnpack::NoLink)?;
-            clear(&target)?;
-            symlink(OsStr::from_bytes(link), &target)?;
+            let link = link()?;
+            clear(target)?;
+            symlink(OsStr::from_bytes(link), target)?;
         }
         Kind::HardLink => {
-            let link = root.join(OsStr::from_bytes(entry.link.as_deref().ok_or(BadUnpack::NoLink)?));
-            if !stays_inside(root, &link)? {
-                return Err(BadUnpack::Outside);
+            let Place::Inside(link) = place(link()?) else { return Err(BadUnpack::Outside) };
+            let link = root.join(link);
+            check_inside(root, link.parent().unwrap_or(root))?;
+            // ссылку на саму себя убирать нельзя: другого имени у файла может и не быть
+            let source = identity(&link)?;
+            if identity(target).ok() != Some(source) {
+                clear(target)?;
+                fs::hard_link(link, target)?;
             }
-            fs::hard_link(link, &target)?;
         }
-        Kind::LongName | Kind::LongLink | Kind::Pax | Kind::PaxGlobal => return Ok(()),
-        // Незнакомое POSIX велит считать обычным файлом. Устройства и каналы оригинал тоже кладёт файлами.
-        _ => make_file(entry, &target)?,
+        // Незнакомое POSIX велит считать обычным файлом. Устройства и каналы тоже кладутся файлами: создать их может не всякий.
+        _ => make_file(entry, target)?,
     }
-    done.written += 1;
     Ok(())
+}
+
+/// Чем один файл на диске отличается от другого, как бы их ни звали.
+fn identity(path: &Path) -> io::Result<(u64, u64)> {
+    path.symlink_metadata().map(|about| (about.dev(), about.ino()))
 }
 
 /// Недостающие папки по одной, и каждая — только если предыдущая не увела наружу.
@@ -105,13 +113,11 @@ fn check_inside(root: &Path, dir: &Path) -> Result<(), BadUnpack> {
     if stays_inside(root, dir)? { Ok(()) } else { Err(BadUnpack::Outside) }
 }
 
-fn make_dir(entry: &Entry, target: &Path) -> io::Result<()> {
-    if let Err(why) = fs::create_dir(target) {
-        if why.kind() != ErrorKind::AlreadyExists || !target.symlink_metadata()?.is_dir() {
-            return Err(why);
-        }
+fn make_dir(target: &Path) -> io::Result<()> {
+    match fs::create_dir(target) {
+        Err(why) if why.kind() != ErrorKind::AlreadyExists || !target.symlink_metadata()?.is_dir() => Err(why),
+        _ => Ok(()),
     }
-    finish(entry, &File::open(target)?)
 }
 
 fn make_file(entry: &Entry, target: &Path) -> io::Result<()> {
@@ -129,14 +135,10 @@ fn clear(target: &Path) -> io::Result<()> {
     }
 }
 
-/// Время и права. Нулевое время оригинал заменяет единицей: не все программы понимают ноль.
 fn finish(entry: &Entry, file: &File) -> io::Result<()> {
-    if let Some(mtime) = entry.mtime {
-        let time = SystemTime::UNIX_EPOCH + Duration::from_secs(mtime.max(1));
-        file.set_times(FileTimes::new().set_accessed(time).set_modified(time))?;
-    }
-    if let Some(mode) = entry.mode {
-        file.set_permissions(Permissions::from_mode(mode & 0o777))?;
-    }
-    Ok(())
+    let (seconds, nanos) = entry.mtime;
+    let whole = Duration::from_secs(seconds.unsigned_abs());
+    let time = if seconds < 0 { SystemTime::UNIX_EPOCH - whole } else { SystemTime::UNIX_EPOCH + whole };
+    file.set_modified(time + Duration::from_nanos(nanos.into()))?;
+    file.set_permissions(Permissions::from_mode(entry.mode & 0o777))
 }
