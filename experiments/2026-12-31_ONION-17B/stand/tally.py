@@ -28,6 +28,11 @@ def load(folders: list[str]) -> list[dict]:
     return [json.loads(path.read_text()) for folder in folders for path in sorted(Path(folder).glob("*/run.json"))]
 
 
+def fallen(folders: list[str]) -> dict[str, str]:
+    """Прогоны, где упал сам стенд: записи run.json у них нет."""
+    return {path.parent.name: path.read_text().strip().splitlines()[-1][:300] for folder in folders for path in sorted(Path(folder).glob("*/fell.txt"))}
+
+
 def pairs(rows: list[dict]) -> dict[str, list[tuple[dict, dict]]]:
     """По программе — пары «с базой, без базы» одного прохода; где целы не оба, пары нет."""
     have, found = {(row["программа"], row["ветвь"], row["повтор"]): row for row in rows if row["конец"] not in SPOILED}, defaultdict(list)
@@ -120,6 +125,8 @@ def equal(found: dict[str, list[tuple[dict, dict]]], digest: float) -> dict | No
 
 def test(rows: list[dict], digest: float) -> dict:
     found = pairs(rows)
+    if not found:
+        return {"пар": 0, "вердикт": "сравнивать нечего"}
     shares, prices = table(found)
     seen = compare(shares, prices)
     saved = mean(prices[1]) - mean(prices[0])
@@ -141,17 +148,19 @@ def main() -> None:
     ask.add_argument("what", choices=["room", "look", "test"])
     ask.add_argument("folders", nargs="+")
     ask.add_argument("--digest", type=float, default=0.0)
+    ask.add_argument("--without", nargs="*", default=[], help="без этих программ: базу сделали с оглядкой на них")
     ask.add_argument("--out")
     asked = ask.parse_args()
-    rows = load(asked.folders)
+    rows = [row for row in load(asked.folders) if row["программа"] not in asked.without]
     if asked.what == "room":
         found = room(rows)
     else:
         found = test(rows, asked.digest)
-        found |= {"второй проход": not hopeless(found["сравнение"])} if asked.what == "look" else {}
+        found |= {"второй проход": not hopeless(found["сравнение"])} if asked.what == "look" and found["пар"] else {}
         planned = json.loads((Path(__file__).resolve().parent.parent / "plan.json").read_text())["проверка"]
-        found["программы без пары"] = sorted(set(planned) - set(found["по программам"]))
+        found["программы без пары"] = sorted(set(planned) - set(found.get("по программам", [])) - set(asked.without))
     found["оборвались"] = [f"{row['программа']}-{row['ветвь']}-{row['повтор']}: {row['конец']}, {row['ошибка']}" for row in rows if row["конец"] in SPOILED]
+    found["сбой стенда"] = fallen(asked.folders)
     found["зовут другие программы"] = [f"{row['программа']}-{row['ветвь']}-{row['повтор']}" for row in rows if row["зовёт другие программы"]]
     text = json.dumps(found, ensure_ascii=False, indent=1)
     if asked.out:

@@ -16,7 +16,10 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-SECONDS, THREADS, MOST = 2, 4, 64 << 20
+SECONDS, THREADS = 2, 4
+MOST = 16 << 20                          # байт на ответ: самый длинный эталон — 11 МБ
+KEPT = 100 << 20                         # байт на все ответы вместе: у самой многословной программы эталонов на 37 МБ
+kept = {"байт": 0}
 LATE = {"code": None, "late": True, "broken": False, "out": "", "err": ""}
 
 
@@ -37,11 +40,16 @@ def answer(command: list[str], env: dict, case: dict, place: Path) -> dict:
             return {"code": None, "late": False, "broken": False, "out": "", "err": str(error)}
     found, broken = {}, False
     for name in ("out", "err"):
-        data = (place / name).read_bytes()
+        size = (place / name).stat().st_size
+        flood = size >= MOST or kept["байт"] + size > KEPT       # от потока храним начало и считаем ответ неверным: целиком он не влез бы в память коробки
+        kept["байт"] += 0 if flood else size
+        with open(place / name, "rb") as said:
+            data = said.read(2000 if flood else -1)
         try:
             found[name] = data.decode()
         except UnicodeDecodeError:
             found[name], broken = data.decode(errors="replace"), True
+        broken |= flood
     return {"code": code, "late": False, "broken": broken, **found}
 
 

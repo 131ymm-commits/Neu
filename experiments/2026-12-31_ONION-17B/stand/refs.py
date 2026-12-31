@@ -6,6 +6,7 @@ refs.py spoils СТЕНД ПОРЧИ ИТОГ.json      — верные про�
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -17,7 +18,7 @@ import cases  # noqa: E402
 
 
 # Где идёт живая программа: сначала там же, где судим; не всё прошло — в образе, как у авторов
-PLACES = {"в коробке судьи": "FROM work17m\n",
+PLACES = {"в коробке судьи": "FROM judge17m\n",
           "в образе как у авторов": "FROM debian:13.1\nRUN apt-get update && apt-get install -y --no-install-recommends locales-all python3 && rm -rf /var/lib/apt/lists/*\n"}
 
 
@@ -27,7 +28,8 @@ def failed(rows: list[dict], got: dict[str, dict]) -> list[str]:
 
 def live(prog: str, about: dict, base: str) -> str:
     """Живая программа, собранная по рецепту авторов. Ответ — имя образа."""
-    recipe = about["build"].replace("FROM debian:11 ", "FROM debian:12 ")  # wren_cli: из хранилища Debian 11 убраны пакеты безопасности, рецепт на нём больше не собирается
+    # wren_cli: из хранилища Debian 11 убраны пакеты, новому компилятору её код не по зубам; берём образ Debian 11, где всё для сборки уже стоит
+    recipe = re.sub(r"FROM debian:11 AS builder\nRUN apt-get [^\n]*\n", "FROM buildpack-deps:bullseye AS builder\n", about["build"])
     text = f"{recipe}\n# Final stage\n{base}COPY --from=builder /build{about['binary']} {about['binary']}\n"
     with tempfile.TemporaryDirectory() as empty:
         done = subprocess.run(["docker", "build", "--progress", "plain", "-t", f"live-{prog}", "-f", "-", empty], input=text, capture_output=True, text=True, timeout=3 * 3600)

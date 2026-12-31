@@ -1,11 +1,18 @@
-"""База кусков: сильная модель переваривает, машина принимает, непринятое выбрасывается."""
+"""База кусков: сильная модель переваривает, машина принимает.
+
+Принять — собрать базу из того, что уцелело. Кусок уцелел, если у него есть карточка и судья, он собирается без предупреждений, судья на нём не падает
+и заметил достаточно порч. lib.rs и список кусков пишет машина, поэтому обещать выброшенное база не может.
+"""
 from __future__ import annotations
 
 import json
 import re
 import shutil
 import tempfile
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from queue import SimpleQueue
 
 import bench
 import agent
@@ -13,64 +20,95 @@ import cases
 import texts
 
 MODEL = "claude-sonnet-5-6"
-FIRST, REPAIR = 2.0, 0.5                # доллары: на переваривание и на починку после приёмки
+FIRST, REPAIR = 1.7, 0.6                # доллары: на переваривание и на починку после приёмки
+MEMORY = 100_000, 80_000                # слов в одном счёте на том и другом шаге: предупреждение о деньгах приходит на 70 %, а обрыв — когда не хватит на перечитывание счёта
 CALLS = 120
+LATEST = 3.5 * 3600                     # секунд от начала; позже починку не начинаем: задание живёт меньше шести часов
 NOTICED = 0.75                          # какую долю порч обязан заметить судья куска
 MOST = 40                               # порч на кусок, не больше
-LINES = 80                              # строк в README, не больше: он целиком попадает в задание
-HEADS = ("Promises:", "Does not promise:", "Example:", "From:", "Checked:")
+LANES = 4                               # столько кусков портится разом
+JUDGE = 60                              # секунд судье куска; в задании обещано 20
+HEADS = ("Take it when", "Call", "Promises", "Does not promise", "Example", "From", "Checked")
+BANNED = ("mutants::skip", "include!", "#[path")      # так код прячется от порчи
 CARGO = '[package]\nname = "kit"\nversion = "0.1.0"\nedition = "2024"\n\n[dependencies]\n'
-CHECK = "Builds the kit, runs all its tests and reports what is missing in the kit. Takes no input."
-
-
-def card(piece: Path) -> str:
-    """Карточка — строки `//!` в начале файла."""
-    lines = []
-    for line in piece.read_text(errors="replace").splitlines():
-        if not line.startswith("//!"):
-            break
-        lines.append(line[3:].removeprefix(" "))
-    return "\n".join(lines)
+CHECK = "Builds the kit, runs the judge of every piece and says which pieces are whole. Takes no input."
 
 
 def pieces(work: Path) -> list[str]:
-    return sorted(path.stem for path in (work / "src").glob("*.rs") if path.stem != "lib")
+    return sorted(path.stem for path in (work / "src").glob("*.rs") if path.stem != "lib" and path.is_file())
 
 
-def flaws(work: Path) -> list[str]:
-    """Чего не хватает базе по форме."""
-    found, readme = [], work / "README.md"
-    text = readme.read_text(errors="replace") if readme.exists() else ""
-    if not text:
-        found.append("README.md is missing")
-    elif len(text.splitlines()) > LINES:
-        found.append(f"README.md has {len(text.splitlines())} lines, no more than {LINES} are allowed")
-    if not pieces(work):
-        found.append("there are no pieces in src/")
-    for name in pieces(work):
-        head = card(work / "src" / f"{name}.rs")
-        found += [f"src/{name}.rs: the card has no heading `{part}`" for part in HEADS if part not in head]
-        if not (work / "tests" / f"{name}.rs").exists():
-            found.append(f"src/{name}.rs has no judge tests/{name}.rs")
-        if not re.search(rf"\b{name}\b", text):
-            found.append(f"README.md does not mention {name}")
+def drop(work: Path, name: str) -> None:
+    for folder in ("src", "tests"):
+        (work / folder / f"{name}.rs").unlink(missing_ok=True)
+
+
+def card(piece: Path) -> dict[str, str]:
+    """Карточка — строки `//!` в начале файла: заголовок и слова под ним. Решётки, звёздочки и кавычки вокруг заголовка прощаются."""
+    found, now = {}, ""
+    for line in piece.read_text(errors="replace").splitlines():
+        if not line.startswith("//!"):
+            break
+        line = line[3:].strip()
+        if head := re.fullmatch(rf"[#*`_\- ]*({'|'.join(HEADS)})[*`_ ]*(?::[*`_]*\s*(.*))?", line):
+            now, line = head[1], head[2] or ""
+        found[now] = f"{found.get(now, '')} {line}".strip()
     return found
 
 
-def tested(stand: bench.Stand, box: str) -> tuple[bool, str]:
-    """Собирается без предупреждений, и все проверки проходят."""
-    built = stand.box.sh(box, "cd /work && touch src/lib.rs && cargo build 2>&1", 600)
-    if built["code"] or any("warning" in line and "future version of Rust" not in line for line in built["text"].splitlines()):  # о чужих пакетах cargo предупреждает только так
-        return False, built["text"]
-    done = stand.box.sh(box, "cd /work && cargo test 2>&1", 900)
-    return done["code"] == 0, done["text"]
+def shelf(work: Path) -> str:
+    """Список кусков: он целиком попадает в задание пишущего."""
+    cards = {name: card(work / "src" / f"{name}.rs") for name in pieces(work)}
+    return "".join(f"- `{name}`. Take it when: {cases.cut(about['Take it when'], 300)}\n  Call: {cases.cut(about['Call'], 400)}\n" for name, about in cards.items())
 
 
-def checks(stand: bench.Stand, box: str, work: Path) -> str:
-    good, said = tested(stand, box)
-    sizes = ", ".join(f"{name} {len((work / 'src' / f'{name}.rs').read_text(errors='replace').splitlines())}" for name in pieces(work))
-    wrong = "\n".join(flaws(work)) or "nothing"
-    return f"The kit {'builds without warnings and its tests pass' if good else 'FAILS'}.\nMissing in the kit: {wrong}\nLines in the pieces: {sizes or 'none'}\n\n{said}"
+def flaws(work: Path) -> dict[str, list[str]]:
+    """Чего не хватает по форме каждому куску; под пустым именем — базе целиком."""
+    names, src = pieces(work), work / "src"
+    lib = [line.strip() for line in (src / "lib.rs").read_text(errors="replace").splitlines()] if (src / "lib.rs").exists() else []
+    found = {"": [] if names else ["there are no pieces in src/"]}
+    found[""] += [f"src/lib.rs may hold only `pub mod <piece>;` lines, not `{line[:80]}`" for line in lib if line and not line.startswith("//") and not re.fullmatch(r"pub mod \w+;", line)]
+    found[""] += [f"src/lib.rs does not declare {name}" for name in names if f"pub mod {name};" not in lib]
+    found[""] += [f"{path.relative_to(work)}: src/ may not have subfolders" for path in sorted(src.rglob("*.rs")) if path.parent != src]
+    for name in names:
+        text, about = (src / f"{name}.rs").read_text(errors="replace"), card(src / f"{name}.rs")
+        found[name] = [f"its card has no `{head}:`" for head in HEADS if not about.get(head)] + [f"`{word}` is not allowed" for word in BANNED if word in text]
+        found[name] += [] if (work / "tests" / f"{name}.rs").exists() else [f"it has no judge tests/{name}.rs"]
+    return {name: lines for name, lines in found.items() if lines}
+
+
+def green(stand: bench.Stand, box: str, work: Path) -> tuple[dict[str, str], str]:
+    """Кто мешает базе быть целой: кусок и что с ним; рядом — слова компилятора. Под пустым именем — беда, виновного в которой не видно."""
+    def guilty(text: str, kinds: str) -> list[str]:
+        named = re.findall(rf"^(?:{kinds})\b[^\n]*\n\s*--> (?:src|tests)/(\w+)\.rs", text, re.M) + re.findall(r"^---- src/(\w+)\.rs - ", text, re.M)
+        return [name for name in dict.fromkeys(named) if any((work / folder / f"{name}.rs").exists() for folder in ("src", "tests")) and name != "lib"]
+
+    for command, seconds, kinds, why in (("touch src/lib.rs && cargo build", 600, "error|warning", "it does not build without warnings"),
+                                         ("cargo build --tests --keep-going", 900, "error", "it or its judge does not build"),
+                                         ("cargo test --doc", 300, "error", "the example in its card does not work")):
+        done = stand.box.sh(box, f"cd /work && {command} 2>&1", seconds)
+        named = guilty(done["text"], kinds) if done["code"] or "warning" in kinds else []
+        if done["code"] or named:
+            return dict.fromkeys(named or [""], why), done["text"]
+    bad = {}
+    for name in pieces(work):
+        done = stand.box.sh(box, f"cd /work && timeout {JUDGE} cargo test --test {name} 2>&1", JUDGE + 60)
+        if done["code"]:
+            bad[name] = f"its judge did not finish in {JUDGE} seconds" if done["code"] == 124 else "its judge fails:\n" + done["text"][-1500:]
+    return bad, ""
+
+
+def checks(stand: bench.Stand, box: str, work: Path, spare: Path) -> str:
+    """Ответ инструмента run_checks. Целая база запоминается в spare: кончатся деньги посреди правки — принимать будут её."""
+    names, form, (bad, said) = pieces(work), flaws(work), green(stand, box, work)
+    if not form and not bad:
+        shutil.rmtree(spare, ignore_errors=True)
+        bench.keep(work, spare)
+    broken = {name: [*form.get(name, []), *([bad[name]] if name in bad else [])] for name in sorted(form | bad)}
+    lines = [f"{0 if '' in bad else len(set(names) - set(broken))} of {len(names)} pieces are whole."]
+    lines += [f"{name or 'The kit'}: {'; '.join(why)}" for name, why in broken.items()]
+    lines += ["Lines: " + ", ".join(f"{name} {len((work / 'src' / f'{name}.rs').read_text(errors='replace').splitlines())}" for name in names)] if names else []
+    return "\n".join(lines) + ("\n\n" + said if said else "")
 
 
 def failures(stand: bench.Stand, folder: Path) -> str:
@@ -84,123 +122,153 @@ def failures(stand: bench.Stand, folder: Path) -> str:
     return "\n\n".join(parts).replace("\0", "\\0") + "\n"
 
 
-def accept(stand: bench.Stand, work: Path, place: Path) -> dict:
-    """Приёмка: форма цела, сборка чистая, проверки проходят, каждая порча куска показана его судье."""
-    copy, out = place / "accept", place / "accepted"
-    shutil.rmtree(copy, ignore_errors=True)
-    shutil.rmtree(out, ignore_errors=True)
-    shutil.copytree(work, copy, ignore=shutil.ignore_patterns("target"))
-    out.mkdir()
-    box = stand.box.open(copy, out, stand.material() | {"/opt/stand": bench.desk.HERE}, bench.hidden("sed"), "mutants17m", 4)
-    report = {"форма": flaws(work), "куски": {}}
+def whole(stand: bench.Stand, box: str, work: Path) -> tuple[dict[str, str], str]:
+    """Выбросить всё, что мешает, и всё, что на нём стоит: кто стоит, скажет компилятор. Ответ: кусок и за что; слова, если спасти базу не вышло."""
+    out = {}
+    while True:
+        for path in [path for path in (work / "src").rglob("*.rs") if path.parent != work / "src"]:
+            path.unlink()
+        (work / "src" / "lib.rs").write_text("".join(f"pub mod {name};\n" for name in pieces(work)))
+        bad, said = green(stand, box, work)
+        if not bad or "" in bad:
+            return out, f"{bad['']}\n{said}" if bad else ""
+        for name, why in bad.items():
+            out[name] = why + (f":\n{said[:2000]}" if said else "")
+            drop(work, name)
+
+
+def spoiled(stand: bench.Stand, box: str, build: Path, names: list[str]) -> dict[str, dict]:
+    """Каждый кусок портится по одному месту, каждая порча показывается его судье."""
+    lanes = SimpleQueue()
+    for number in range(LANES):
+        lanes.put(number)
+
+    def one(name: str) -> dict:
+        lane = lanes.get()
+        try:
+            done = stand.box.sh(box, f"bash /opt/stand/spoil.sh {name} {MOST} {lane} 2>&1", 1200)
+        finally:
+            lanes.put(lane)
+        listed = {kind: build / "spoils" / name / "mutants.out" / f"{kind}.txt" for kind in ("caught", "missed", "timeout", "unviable")}
+        found = {kind: path.read_text().splitlines() if path.exists() else [] for kind, path in listed.items()}
+        seen = len(found["caught"]) + len(found["timeout"])
+        count = seen + len(found["missed"])
+        return {"порч": count, "замечено": seen, "не собралось": len(found["unviable"]), "пропущены": found["missed"], "принят": count > 0 and seen >= NOTICED * count} | ({} if count else {"слова": done["text"][-1500:]})
+
+    with ThreadPoolExecutor(LANES) as pool:
+        return dict(zip(names, pool.map(one, names)))
+
+
+def weak(piece: dict) -> str:
+    """За что выброшен кусок, у которого слабый судья."""
+    if not piece["порч"]:
+        return "there was nothing to spoil in it, or its judge was too slow:\n" + piece["слова"]
+    return f"its judge noticed only {piece['замечено']} of {piece['порч']} spoils. Not noticed:\n" + "\n".join(f"  {spoil}" for spoil in piece["пропущены"][:25])
+
+
+def accept(stand: bench.Stand, work: Path, spare: Path, place: Path) -> dict:
+    """Приёмка. В place/kit остаётся база из уцелевших кусков. spare — последнее целое состояние: его берут, если в самом последнем уцелело меньше."""
+    copy, build = place / "kit", place / "build"
+    build.mkdir(parents=True)
+
+    def lay(state: Path) -> dict[str, str]:
+        copy.mkdir(exist_ok=True)
+        for path in copy.iterdir():
+            shutil.rmtree(path) if path.is_dir() else path.unlink()
+        for folder in ("src", "tests", ".cargo"):
+            (copy / folder).mkdir()
+        bench.keep(state, copy)
+        (copy / ".cargo" / "config.toml").write_text(bench.VENDORED)
+        formless = {name: "; ".join(lines) for name, lines in flaws(copy).items() if name}
+        for name in formless:
+            drop(copy, name)
+        return formless
+
+    out, taken = lay(work), "последнее"
+    box = stand.box.open(copy, build, stand.material() | {"/opt/stand": bench.desk.HERE}, bench.hidden("sed"), "mutants17m", 4, "12g")
     try:
-        report["проверки проходят"], said = tested(stand, box)
-        if not report["проверки проходят"]:
-            return report | {"слова": said[-3000:]}
-        for name in pieces(work):
-            done = stand.box.sh(box, f"bash /opt/stand/spoil.sh {name} {MOST}", 1800)
-            found = out / name / "mutants.out"
-            kinds = {kind: (found / f"{kind}.txt").read_text().splitlines() if (found / f"{kind}.txt").exists() else [] for kind in ("caught", "missed", "timeout", "unviable")}
-            seen = len(kinds["caught"]) + len(kinds["timeout"])
-            built = seen + len(kinds["missed"])
-            report["куски"][name] = {"порч": built, "замечено": seen, "пропущены": kinds["missed"], "принят": built > 0 and seen >= NOTICED * built}
-            if not built:
-                report["куски"][name]["слова"] = done["text"][-1500:]
+        lost, words = whole(stand, box, copy)
+        if spare.exists() and len(pieces(copy)) * (not words) < len(pieces(spare)):
+            out, taken = lay(spare), "последнее целое"
+            lost, words = whole(stand, box, copy)
+        out |= lost
+        found = {} if words else spoiled(stand, box, build, pieces(copy))
+        if bad := [name for name, piece in found.items() if not piece["принят"]]:
+            for name in bad:
+                out[name] = weak(found[name])
+                drop(copy, name)
+            lost, words = whole(stand, box, copy)
+            out |= lost
     finally:
         stand.box.stop(box)
-    return report
+    free = shutil.disk_usage(place).free >> 30
+    shutil.rmtree(build, ignore_errors=True)        # сборки четырёх дорожек: вторая приёмка рядом с ними могла бы не влезть на диск
+    (copy / "README.md").write_text(shelf(copy))
+    return {"свободно на диске, ГБ": free, "состояние": taken, "годна": not words and bool(pieces(copy)), "остались": pieces(copy), "куски": found, "выброшены": out, "слова": words[-3000:]}
 
 
 def tell(report: dict) -> str:
     """Отчёт приёмки словами — для починки."""
-    parts = [f"Missing in the kit: {'; '.join(report['форма']) or 'nothing'}"]
-    if not report["проверки проходят"]:
-        return "\n\n".join(parts + ["It does not build without warnings, or its tests fail:\n" + report["слова"]])
-    for name, piece in report["куски"].items():
-        missed = "\n".join(f"  not noticed: {spoil}" for spoil in piece["пропущены"][:25])
-        parts.append(f"{name}: the judge noticed {piece['замечено']} of {piece['порч']} spoils, {'accepted' if piece['принят'] else 'NOT accepted'}\n{missed}")
+    parts = ["Accepted: " + (", ".join(report["остались"]) or "nothing") + "."]
+    parts += ["The kit as a whole: " + report["слова"]] if report["слова"] else []
+    parts += [f"{name} is thrown out: {why}" for name, why in report["выброшены"].items()]
     return "\n\n".join(parts)
 
 
-def trim(work: Path, report: dict) -> list[str]:
-    """Выбросить непринятое, неоформленное и всё, что на них стоит. Из README уходит то, что начинается с имени куска: строка с продолжением или раздел; лишние строки в конце — тоже."""
-    formless = {name for name in pieces(work) for flaw in flaws(work) if flaw.startswith(f"src/{name}.rs") or flaw == f"README.md does not mention {name}"}
-    out = [name for name in pieces(work) if name in formless or not report["куски"].get(name, {}).get("принят")]
-    while more := [name for name in pieces(work) if name not in out and any(re.search(rf"\b(crate|super|kit)::(\{{[^}}]*\b)?{lost}\b", (work / "src" / f"{name}.rs").read_text(errors="replace")) for lost in out)]:
-        out += more
-    for name in out:
-        (work / "src" / f"{name}.rs").unlink()
-        (work / "tests" / f"{name}.rs").unlink(missing_ok=True)
-        lib, readme = work / "src" / "lib.rs", work / "README.md"
-        lib.write_text("".join(line for line in lib.read_text().splitlines(True) if not re.match(rf"\s*(pub )?(mod|use) (crate::)?{name}\b", line)))
-        if not readme.exists():
-            continue
-        kept, skip = [], ""
-        for line in readme.read_text(errors="replace").splitlines(True):
-            if re.match(rf"\W*(src/|kit::)?{name}\b", line):
-                skip = "до заголовка" if line.startswith("#") else "продолжение"
-            elif line.startswith("#") or skip == "продолжение" and not re.match(r"\s+\S", line):
-                skip = ""
-            if not skip:
-                kept.append(line)
-        readme.write_text("".join(kept))
-    if (readme := work / "README.md").exists():
-        readme.write_text("".join(readme.read_text(errors="replace").splitlines(True)[:LINES]))
-    return out
+def settle(stand: bench.Stand, place: Path, steps: dict) -> dict:
+    """Лучшая из принятых баз — в итог. Кладётся после каждой приёмки: обрыв починки не унесёт готовое."""
+    best = max(steps, key=lambda step: (steps[step]["приёмка"]["годна"], len(steps[step]["приёмка"]["остались"]), step == "починка"))
+    report, made = steps[best]["приёмка"], place / best / "kit"
+    for name in ("kit", "judges"):
+        shutil.rmtree(stand.out / name, ignore_errors=True)
+    if report["годна"]:
+        bench.keep(made / "src", stand.out / "kit" / "src")
+        bench.keep(made / "tests", stand.out / "judges")
+        for name in ("Cargo.toml", "README.md"):
+            shutil.copy(made / name, stand.out / "kit" / name)
+    found = {"шаги": steps, "взято после": best, "куски": report["остались"], "выброшены": list(report["выброшены"]), "база готова": report["годна"], "потрачено": stand.purse.spent}
+    (stand.out / "digest.json").write_text(json.dumps(found, ensure_ascii=False, indent=1) + "\n")
+    return {name: found[name] for name in ("взято после", "куски", "выброшены", "база готова", "потрачено")}
 
 
-def settle(stand: bench.Stand, work: Path, report: dict, copy: Path) -> dict:
-    """Что от базы осталось бы, прими мы её сейчас. Копия, а не сама папка: неудачная починка не должна испортить годное."""
-    shutil.copytree(work, copy, ignore=shutil.ignore_patterns("target", "Cargo.lock"))
-    if not report["проверки проходят"]:
-        return {"годна": False, "куски": [], "выброшены": [], "форма": report["форма"]}
-    out, build = trim(copy, report), copy.with_name(copy.name + "-build")
-    build.mkdir()
-    box = stand.box.open(copy, build, stand.material(), bench.hidden("sed"))
-    try:
-        good, said = tested(stand, box)
-    finally:
-        stand.box.stop(box)
-    return {"годна": good and bool(pieces(copy)) and not flaws(copy), "куски": pieces(copy), "выброшены": out, "форма": flaws(copy), "слова": "" if good else said[-1500:]}
-
-
-def digest(stand: bench.Stand, errors: Path) -> dict:
-    """Переваривание, приёмка, одна починка, снова приёмка. Берётся то, где принятых кусков больше."""
+def digest(stand: bench.Stand, errors: Path, start: Path | None = None) -> dict:
+    """Переваривание, приёмка, одна починка, снова приёмка. Берётся то, где уцелело больше кусков. start — сохранённая работа, если переваривание уже оплачено."""
     agent.SYSTEM = texts.DIGEST_SYSTEM
     agent.TOOLS = [tool | {"description": CHECK} if tool["name"] == "run_checks" else tool for tool in agent.TOOLS]
-    place, steps = Path(tempfile.mkdtemp(prefix="onion17b-")), {}
-    work, build = place / "work", place / "build"
-    for folder in (work / "src", work / "tests", work / ".cargo", build):
+    began, place, steps, found = time.monotonic(), Path(tempfile.mkdtemp(prefix="onion17b-")), {}, {}
+    work, build, spare = place / "work", place / "build", place / "spare"
+    for folder in (work / "src", work / "tests", build):
         folder.mkdir(parents=True)
     (work / "Cargo.toml").write_text(CARGO)
-    (work / ".cargo" / "config.toml").write_text(bench.VENDORED)
     (work / "src" / "lib.rs").write_text("")
+    if start:
+        bench.keep(start, work)
+    (work / ".cargo").mkdir()
+    (work / ".cargo" / "config.toml").write_text(bench.VENDORED)
     (place / "errors.txt").write_text(failures(stand, errors))
     task = texts.DIGEST
-    box = stand.box.open(work, build, stand.material() | {"/opt/errors.txt": place / "errors.txt"}, bench.hidden("sed"))
-    try:
-        for step, limit in (("переваривание", FIRST), ("починка", REPAIR)):
-            tools = bench.hands(stand, box, lambda: checks(stand, box, work))
-            record = agent.run(stand.client, stand.purse, MODEL, step, task, tools, max_calls=CALLS, max_cost=limit, max_context=150_000, effort=stand.effort)
-            report = accept(stand, work, place)
-            steps[step] = bench.summary(record) | {"приёмка": report, "итог": settle(stand, work, report, place / f"after-{len(steps)}")}
-            bench.pack(stand.out / f"{step}.json.xz", {"задание": task, "вызовы": record["вызовы"], "переписка": bench.brief(record["переписка"])})
-            print(step, "|", record["конец"], "| цена", round(record["цена"], 4), "| куски", {name: f"{one['замечено']}/{one['порч']}" for name, one in report["куски"].items()}, "| форма", report["форма"],
-                  "| годна", steps[step]["итог"]["годна"], len(steps[step]["итог"]["куски"]), flush=True)
-            if steps[step]["итог"]["годна"] and not steps[step]["итог"]["выброшены"]:
-                break
-            task += texts.REPAIR.format(report=tell(report))
-    finally:
-        stand.box.stop(box)
-    best = max(steps, key=lambda step: (steps[step]["итог"]["годна"], len(steps[step]["итог"]["куски"]), step == "починка"))
-    chosen, ready = place / f"after-{list(steps).index(best)}", steps[best]["итог"]["годна"]
-    shutil.copytree(chosen, stand.out / "work", ignore=shutil.ignore_patterns(".cargo"))
-    if ready:
-        (stand.out / "kit").mkdir()
-        shutil.copytree(chosen / "src", stand.out / "kit" / "src")
-        for name in ("Cargo.toml", "README.md"):
-            shutil.copy(chosen / name, stand.out / "kit" / name)
-    found = {"шаги": steps, "взято после": best, "куски": steps[best]["итог"]["куски"], "выброшены": steps[best]["итог"]["выброшены"], "база готова": ready, "потрачено": stand.purse.spent}
-    (stand.out / "digest.json").write_text(json.dumps(found, ensure_ascii=False, indent=1) + "\n")
+    for step, limit, memory in zip(("переваривание", "починка"), (FIRST, REPAIR), MEMORY):
+        row = {}
+        if step == "починка" or not start:
+            box = stand.box.open(work, build, stand.material() | {"/opt/errors.txt": place / "errors.txt"}, bench.hidden("sed"))
+            try:
+                record = agent.run(stand.client, stand.purse, MODEL, step, task, bench.hands(stand, box, lambda: checks(stand, box, work, spare)), max_calls=CALLS, max_cost=limit, max_context=memory, effort=stand.effort)
+                bench.pack(stand.out / f"{step}.json.xz", {"задание": task, "вызовы": record["вызовы"], "переписка": bench.brief(record["переписка"])})
+                row = bench.summary(record)
+            finally:                    # что бы ни случилось дальше, оплаченная работа уже лежит в итоге
+                bench.keep(work, stand.out / f"work-{step}")
+                stand.box.stop(box)
+        report = accept(stand, work, spare, place / step)
+        steps[step] = row | {"приёмка": report}
+        print(step, "|", row.get("конец"), "| цена", round(row.get("цена", 0), 4), "| порчи", {name: f"{one['замечено']}/{one['порч']}, не собралось {one['не собралось']}" for name, one in report["куски"].items()},
+              "| остались", len(report["остались"]), "| выброшены", list(report["выброшены"]), "| состояние", report["состояние"], "| годна", report["годна"], "| свободно, ГБ", report["свободно на диске, ГБ"], flush=True)
+        found = settle(stand, place, steps)
+        if report["годна"] and not report["выброшены"] or time.monotonic() - began > LATEST:
+            break
+        if report["состояние"] != "последнее":      # чинить — то, что принимали
+            for folder in ("src", "tests"):
+                shutil.rmtree(work / folder)
+            bench.keep(spare, work)
+        task = texts.DIGEST + texts.REPAIR.format(report=tell(report))
     shutil.rmtree(place, ignore_errors=True)
-    return {name: found[name] for name in ("взято после", "куски", "выброшены", "база готова", "потрачено")}
+    return found

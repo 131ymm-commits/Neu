@@ -28,12 +28,10 @@ Rust packages are available offline. Add them to Cargo.toml in the usual way; th
 You will be judged by the share of the hidden cases that your program answers exactly. Get as many kinds of cases right as you can.'''
 
 KIT = '''
-There is also a kit in /kit: ready pieces for programs of this sort, taken from many programs, rebuilt short and checked. Each piece is a Rust module, and its card at the head of the file says exactly what it promises. Programs differ in small things, so it usually works best to copy a piece into src/ and change it to fit this program; or add `kit = {{ path = "/kit" }}` to Cargo.toml and call the pieces as they are. Use what helps; you do not have to use any of it. This is /kit/README.md:
+There is also a kit in /kit: ready pieces for programs of this sort, taken from many programs, rebuilt short and checked. A piece is one Rust module, /kit/src/<piece>.rs, and the card at the head of the file says exactly what it promises. Programs differ in small things, so it usually works best to copy a piece into src/ and change it to fit this program; or add `kit = {{ path = "/kit" }}` to Cargo.toml and call the pieces as they are. Use what helps; you do not have to use any of it. The pieces:
+{shelf}'''
 
-{readme}
-'''
-
-DIGEST_SYSTEM = SHELL + '''The run_checks tool builds the kit, runs all its tests and reports what is missing. Call it as often as you like.
+DIGEST_SYSTEM = SHELL + '''The run_checks tool builds the kit, runs the judge of every piece and says which pieces are whole. Call it as often as you like.
 ''' + LIMITS
 
 DIGEST = '''Make a kit of ready pieces for programmers who will rewrite command-line programs in Rust.
@@ -43,20 +41,28 @@ Soon other programmers will rewrite existing command-line programs that you do n
 You have:
 - /opt/crates: sources of the Rust packages; /opt/PACKAGES.txt: what they are; /opt/utils: sources of more than a hundred Unix utilities, rewritten in Rust by the uutils project. This is the material to take apart;
 - this Linux with its ordinary programs (GNU coreutils, grep, perl, python3 with its standard library and others): live judges of what is right;
-- /opt/errors.txt: what programmers got wrong when they rewrote three other programs without a kit;
+- /opt/errors.txt: what programmers got wrong when they rewrote two other programs without a kit;
 - /work: an empty library crate called `kit`, where you make the kit.
 
 Take the material apart and rebuild, in your own short form, what programs of these areas will need again and again, and what is slow or easy to get wrong with the packages alone. Prefer pieces that many of the programs will use, and pieces that save much writing. The kit is:
-- /work/src/<piece>.rs: one piece in one file, small enough to be read and changed. It may use the packages (add them to /work/Cargo.toml) and other pieces. Declare the pieces in src/lib.rs.
-- The head of the file is its card, in `//!` lines, with these headings: `Promises:` what it does, exactly; `Does not promise:` where it stops; `Example:` a few lines of use that compile; `From:` what it was made from; `Checked:` against what and on what inputs.
-- /work/tests/<piece>.rs: the judge of the piece. Where a live program or another implementation can say what is right, it compares the piece with it on many inputs, odd ones among them; it does not repeat what you believe.
-- /work/README.md: read first by everyone, so no longer than 80 lines. For each piece: its name, when to take it, and its main call with the types, in one or two lines. Then the traps that need no code but are easily missed.
+- /work/src/<piece>.rs: one piece in one file, small enough to be read and changed. It may use the packages (add them to /work/Cargo.toml) and other pieces. src/ has no subfolders, and src/lib.rs holds only `pub mod <piece>;` lines.
+- The head of the file is its card, in `//!` lines, with these headings, each at the start of a line:
+  `Take it when:` which need of a program it serves, in one line;
+  `Call:` its main functions with their types, in one or two lines;
+  `Promises:` what it does, exactly;
+  `Does not promise:` where it stops;
+  `Example:` a few lines of use that compile;
+  `From:` what it was made from;
+  `Checked:` against what and on what inputs.
+- /work/tests/<piece>.rs: the judge of the piece. Where a live program or another implementation can say what is right, it compares the piece with it on many inputs, odd ones among them; it does not repeat what you believe. It must finish within 20 seconds.
 
-Work piece by piece, the most useful first, and keep the kit whole after each: the work is stopped when its money is spent, and a kit that does not build at that moment is lost.
+At first a programmer sees only a list of the pieces: the name, `Take it when:` and `Call:` of each, taken from the cards by a machine. The rest is read only if the piece looks useful.
+
+Work piece by piece, the most useful first, and keep the kit whole after each: the work is stopped when its money is spent, and a piece that does not build or fails its judge at that moment is thrown out.
 
 Rules: no piece without a judge. What only one program needs is not a piece. A plain wrapper around one call of a package is not a piece. Ten to twenty pieces are enough; a short piece that is right is worth more than a long one that can do everything.
 
-The kit is accepted by a machine: it must build without warnings, and each piece is spoiled in one place at a time; its judge must notice at least three spoils of every four. A piece whose judge does not notice them is thrown out.'''
+The kit is accepted by a machine: each piece must build without warnings, and it is spoiled in one place at a time; its judge must notice at least three spoils of every four. A piece whose judge does not notice them is thrown out, and so is every piece that uses it.'''
 
 REPAIR = '''
 
@@ -65,4 +71,4 @@ You have already made the kit in /work, and the machine has checked it. Its repo
 
 {report}
 
-Repair it. For each spoil that was not noticed, make the judge of the piece notice it, or simplify the piece so that the place is gone. Throw out the pieces that are not worth it, and their lines in README.md. Look at the files first: you remember nothing.'''
+Repair it. For each spoil that was not noticed, make the judge of the piece notice it, or simplify the piece so that the place is gone. Delete the pieces that are not worth it: the file, the judge and the line in src/lib.rs. There is money for about fifteen calls, so take the most useful repairs first and put several files into one call. Look at the files first: you remember nothing.'''

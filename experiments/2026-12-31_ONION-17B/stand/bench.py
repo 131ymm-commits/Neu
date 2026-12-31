@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import json
 import lzma
+import os
 import re
 import shutil
+import subprocess
 import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -18,6 +20,8 @@ VENDORED = '[source.crates-io]\nreplace-with = "ready"\n[source.ready]\ndirector
 EMPTY = '[package]\nname = "{}"\nversion = "0.1.0"\nedition = "2024"\n\n[dependencies]\n'
 USAGE = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
 SAMPLE = 120                              # секунд на открытые случаи, когда их просит пишущий
+LARGE = 1 << 20                           # файл больше мегабайта в записи не нужен
+WHOLE = 10                                # у стольких промахов ответ хранится целиком: по ним переваривающему показывают ошибки
 
 
 @dataclass
@@ -32,6 +36,7 @@ class Stand:
     effort: str = "medium"
     max_calls: int = 120
     max_cost: float = 0.15
+    max_context: int = 80_000      # от 100 тысяч слов запрос впятеро дороже, и кошелёк на такой случай откладывает впятеро больше
     rows: dict = field(default_factory=dict)
 
     def __post_init__(self) -> None:
@@ -64,7 +69,7 @@ def prepare(stand: Stand, prog: str, arm: str, place: Path) -> tuple[str, dict[s
     (work / "src" / "main.rs").write_text("fn main() {}\n")
     cases.lay(opened, shown, f"/build/release/{prog}")
     build = stand.material() | ({"/kit": stand.pieces} if arm == "kit" else {})
-    kit = texts.KIT.format(readme=(stand.pieces / "README.md").read_text().strip()) if arm == "kit" else ""
+    kit = texts.KIT.format(shelf=(stand.pieces / "README.md").read_text()) if arm == "kit" else ""
     about = stand.about[prog]["about"].strip()
     task = texts.TASK.format(name=prog, count=len(opened), about=about + "\n" if about else "", packages=(stand.kit / "packages.md").read_text().strip(), kit=kit)
     return task, build | {"/docs": stand.kit / "mirror" / "mc" / prog / "docs", "/cases": shown}, build
@@ -81,11 +86,29 @@ def checks(stand: Stand, prog: str, box: str, build: Path) -> str:
     if not good or not (build / "release" / prog).is_file():
         return "The program does not build:\n" + said if not good else f"There is no binary called {prog}."
     opened, _ = stand.sides(prog)
-    return cases.told(opened, cases.ask(build / "release", [f"/prog/{prog}"], opened, whole=SAMPLE))
+    try:
+        return cases.told(opened, cases.ask(build / "release", [f"/prog/{prog}"], opened, whole=SAMPLE))
+    except (subprocess.SubprocessError, OSError):
+        return "The program builds, but running it on the example cases brought the judge down: it probably prints or allocates without end."
 
 
 def hands(stand: Stand, box: str, check) -> dict:
-    """Инструменты модели."""
+    """Инструменты модели. Отказ коробки — ответ словами; пять отказов подряд — сбой стенда."""
+    fell = []
+
+    def safe(tool):
+        def call(asked: dict) -> tuple[str, bool]:
+            try:
+                said = tool(asked)
+                fell.clear()
+                return said
+            except (RuntimeError, OSError, subprocess.SubprocessError) as error:
+                fell.append(error)
+                if len(fell) == 5:
+                    raise
+                return f"The tool failed ({type(error).__name__}). Try something lighter.", True
+        return call
+
     def bash(asked: dict) -> tuple[str, bool]:
         if asked.get("restart"):
             return "The shell is restarted.", False
@@ -96,7 +119,7 @@ def hands(stand: Stand, box: str, check) -> dict:
         done = stand.box.edit(box, asked)
         return done["text"], not done["ok"]
 
-    return {"bash": bash, "str_replace_based_edit_tool": edit, "run_checks": lambda asked: (check(), False)}
+    return {"bash": safe(bash), "str_replace_based_edit_tool": safe(edit), "run_checks": safe(lambda asked: (check(), False))}
 
 
 def judge(prog: str, folder: Path, rows: list[dict]) -> dict[str, dict]:
@@ -108,14 +131,29 @@ def judge(prog: str, folder: Path, rows: list[dict]) -> dict[str, dict]:
 
 
 def taken(code: str, kit: Path) -> dict[str, str]:
-    """Какие куски базы попали в программу: позваны как есть или переписаны — тогда в программе стоит не меньше трети строк куска."""
-    lines = {line.strip() for line in code.splitlines()}
-    found = {name: "позван" for name in re.findall(r"\bkit::(\w+)", code)}
-    for piece in sorted((kit / "src").glob("*.rs")):
+    """Какие куски базы попали в программу: позваны как есть или переписаны — тогда в программе стоит не меньше трети строк куска и не меньше пяти."""
+    code = "\n".join(line for line in code.splitlines() if not line.lstrip().startswith("//"))       # в карточке переписанного куска стоит пример вызова из базы
+    nicks = "|".join(["kit", *re.findall(r"\buse\s+(?:::)?kit\s+as\s+(\w+)", code)])
+    called = " ".join(re.findall(rf"\buse\s+(?:::)?(?:{nicks})\b[^;]*", code) + re.findall(rf"\b(?:{nicks})::\w+", code))
+    lines, found = {line.strip() for line in code.splitlines()}, {}
+    for piece in sorted(path for path in (kit / "src").glob("*.rs") if path.stem != "lib"):
         body = {line.strip() for line in piece.read_text().splitlines() if len(line.strip()) > 12 and not line.lstrip().startswith("//")}
-        if body and len(body & lines) * 3 >= len(body) and piece.stem != "lib":
-            found.setdefault(piece.stem, f"переписан, строк {len(body & lines)} из {len(body)}")
+        same = len(body & lines)
+        if re.search(rf"\b{piece.stem}\b", called):
+            found[piece.stem] = "позван"
+        elif same >= max(5, len(body) / 3):
+            found[piece.stem] = f"переписан, строк {same} из {len(body)}"
     return found
+
+
+def keep(source: Path, target: Path) -> None:
+    """Копия рабочей папки для записи: обычные файлы, без сборки. Ссылка, положенная моделью, не уронит запись и не уведёт её наружу."""
+    for path in sorted(source.rglob("*")):
+        part = path.relative_to(source)
+        if path.is_symlink() or not path.is_file() or not os.access(path, os.R_OK) or path.stat().st_size > LARGE or path.name == "Cargo.lock" or set(part.parts) & {"target", ".cargo", ".git"}:
+            continue
+        (target / part).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(path, target / part)
 
 
 def verdict(stand: Stand, prog: str, work: Path, read: dict[str, Path], place: Path) -> dict:
@@ -135,8 +173,8 @@ def verdict(stand: Stand, prog: str, work: Path, read: dict[str, Path], place: P
         found["случаев"][side], found["верно"][side], found["промахи"][side] = len(rows), len(rows) - len(bad), bad
         found["опоздали"][side] = sum(one["late"] for one in got.values())
         if good and side == "закрытые":
-            found["вышло"] = {name: {key: value[:2000] if isinstance(value, str) else value for key, value in got[name].items()} for name in bad}
-    code = "\n".join(path.read_text(errors="replace") for path in sorted(work.rglob("*.rs")))
+            found["вышло"] = {name: {key: value[:200_000 if number < WHOLE else 2000] if isinstance(value, str) else value for key, value in got[name].items()} for number, name in enumerate(bad)}
+    code = "\n".join(path.read_text(errors="replace") for path in sorted(work.rglob("*.rs")) if path.is_file())
     needs = (work / "Cargo.toml").read_text(errors="replace").partition("[dependencies]")[2]
     found["строк"] = len(code.splitlines())
     found["пакеты"] = sorted(set(re.findall(r"^([\w-]+)\s*=", needs, re.M)))
@@ -156,6 +194,7 @@ def brief(talk: list[dict]) -> list[dict]:
 
 def pack(path: Path, what: dict) -> None:
     """Случаи набора попадают в переписку, поэтому в каждой записи — метка авторов."""
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(lzma.compress(json.dumps({"canary": cases.CANARY} | what, ensure_ascii=False).encode()))
 
 
@@ -174,15 +213,14 @@ def run(stand: Stand, prog: str, arm: str, repeat: int) -> dict:
         box = stand.box.open(work, build, sees, hidden(prog))
         try:
             record = agent.run(stand.client, stand.purse, stand.model, who, task, hands(stand, box, lambda: checks(stand, prog, box, build)),
-                               max_calls=stand.max_calls, max_cost=stand.max_cost, effort=stand.effort)
+                               max_calls=stand.max_calls, max_cost=stand.max_cost, max_context=stand.max_context, effort=stand.effort)
         finally:
             stand.box.stop(box)
-        row = {"программа": prog, "ветвь": arm, "повтор": repeat} | summary(record) | verdict(stand, prog, work, needs, place)
-        folder = stand.out / who
-        folder.mkdir(parents=True)
-        pack(folder / "got.json.xz", {"вышло": row.pop("вышло", {})})
+        folder = stand.out / who          # программа и переписка — в запись до приговора: сорвись он, оплаченное не пропадёт
+        keep(work, folder / "program")
         pack(folder / "talk.json.xz", {"задание": task, "вызовы": record["вызовы"], "переписка": brief(record["переписка"])})
-        shutil.copytree(work, folder / "program", ignore=shutil.ignore_patterns("target", "Cargo.lock", ".cargo"))
+        row = {"программа": prog, "ветвь": arm, "повтор": repeat} | summary(record) | verdict(stand, prog, work, needs, place)
+        pack(folder / "got.json.xz", {"вышло": row.pop("вышло", {})})
         (folder / "run.json").write_text(json.dumps(row, ensure_ascii=False, indent=1) + "\n")
         return row
     finally:

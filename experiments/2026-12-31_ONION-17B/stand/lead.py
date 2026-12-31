@@ -1,7 +1,7 @@
 """Ведущий: какие программы, какими ветвями, в каком порядке и с каким пределом трат.
 
 lead.py write  ИТОГ --kit ПАПКА --limit ДОЛЛАРЫ --on проба|проверка|имена… --arms crates,kit --repeats 1,2 [--pieces ПАПКА_БАЗЫ]
-lead.py digest ИТОГ --kit ПАПКА --limit ДОЛЛАРЫ --errors ПАПКА_ПРОБЫ
+lead.py digest ИТОГ --kit ПАПКА --limit ДОЛЛАРЫ --errors ПАПКА_ПРОБЫ [--from СОХРАНЁННАЯ_РАБОТА: переваривание уже оплачено, начать с приёмки]
 С --stub СЦЕНАРИЙ вместо модели отвечает заглушка: бесплатно.
 """
 from __future__ import annotations
@@ -55,6 +55,7 @@ def main() -> None:
     ask.add_argument("--repeats", default="1")
     ask.add_argument("--pieces", type=Path)
     ask.add_argument("--errors", type=Path)
+    ask.add_argument("--from", dest="start", type=Path)
     ask.add_argument("--threads", type=int, default=4)
     ask.add_argument("--stub")
     asked = ask.parse_args()
@@ -65,7 +66,7 @@ def main() -> None:
     stand = bench.Stand(kit=asked.kit, out=asked.out, client=None, purse=purse, pieces=asked.pieces)
     stand.client = client(asked, lambda: stand)
     if asked.what == "digest":
-        print(json.dumps(kit.digest(stand, asked.errors), ensure_ascii=False, indent=1))
+        print(json.dumps(kit.digest(stand, asked.errors, asked.start), ensure_ascii=False, indent=1))
         print("потрачено", round(purse.spent, 4))
         return
     agent.SYSTEM = texts.SYSTEM
@@ -82,8 +83,11 @@ def main() -> None:
             closed, opened = ((row["верно"][side], row["случаев"][side]) for side in ("закрытые", "открытые"))
             print(f"{time.strftime('%H:%M:%S', time.gmtime())} {item[0]:12} {item[1]:7} {item[2]} | закрытых {closed[0]}/{closed[1]}, открытых {opened[0]}/{opened[1]} | {row['цена']:.4f} $ | "
                   f"вызовов {row['использовано вызовов инструментов']}, счетов {row['счетов']} | строк {row['строк']} | {row['конец']} | пакеты {' '.join(row['пакеты'])} | куски {' '.join(row['куски'])}", flush=True)
-        except Exception:  # сбой стенда не должен унести остальные прогоны
-            fell.append("-".join(map(str, item)))
+        except Exception:  # сбой стенда не должен унести остальные прогоны; tally.py его покажет
+            who = "-".join(map(str, item))
+            fell.append(who)
+            (asked.out / who).mkdir(exist_ok=True)
+            (asked.out / who / "fell.txt").write_text(traceback.format_exc())
             print("СБОЙ СТЕНДА", *item, traceback.format_exc()[-1500:], flush=True)
 
     with ThreadPoolExecutor(asked.threads) as pool:

@@ -52,15 +52,22 @@ def main() -> None:
         must(row["верно"]["открытые"] == row["случаев"]["открытые"] and row["верно"]["закрытые"] <= 0.4 * row["случаев"]["закрытые"], f"{who}: выучены примеры, верно {row['верно']} из {row['случаев']} {row.get('сборка', '')[-600:]}")
     for who, row in write("broken", ["cal"]).items():
         must(not row["собралась"] and not row["верно"]["закрытые"], f"{who}: не собирается — промах во всём")
+    # программа, которая печатает или ест память без конца: судья выстоял, верного нет
+    rows = write("flood", ["choose", "nonogrid"])
+    must(len(rows) == 2 and all(row["собралась"] and not row["верно"]["закрытые"] for row in rows.values()), f"поток без конца: {({who: row['верно'] for who, row in rows.items()})}")
     write("cat", plan["проба"])
 
-    # переваривание: из трёх кусков принят один честный; неудачная починка годного не портит
-    for scenario, after in (("digest", "починка"), ("wreck", "переваривание")):
-        lead("digest", scenario, "--errors", str(out / "cat"), "--stub", scenario)
-        found = json.loads((out / scenario / "digest.json").read_text())
-        base = out / scenario / "kit"
-        must(found["база готова"] and found["куски"] == ["joined"] and found["взято после"] == after and sorted(path.name for path in (base / "src").iterdir()) == ["joined.rs", "lib.rs"], f"{scenario}: куски {found['куски']}, выброшены {found['выброшены']}, взято после «{found['взято после']}»")
-        must(base.exists() and "blind" not in (base / "README.md").read_text().split("Traps")[0] and (base / "src" / "lib.rs").read_text() == "pub mod joined;\n", f"{scenario}: в README и lib.rs нет выброшенных")
+    # переваривание: из шести кусков приняты два честных; сломанное на починке заменено последним целым; сохранённую работу можно принять заново
+    saved = ("--from", str(out / "digest" / "work-переваривание"))
+    for name, scenario, state, more in (("digest", "digest", "последнее", ()), ("wreck", "wreck", "последнее целое", ()), ("again", "digest", "последнее", saved)):
+        lead("digest", name, "--errors", str(out / "cat"), "--stub", scenario, *more)
+        found, base = json.loads((out / name / "digest.json").read_text()), out / name / "kit"
+        must(found["база готова"] and found["куски"] == ["joined", "squeezed"] and found["взято после"] == "починка" and found["шаги"]["починка"]["приёмка"]["состояние"] == state and ("цена" in found["шаги"]["переваривание"]) == (not more),
+             f"{name}: куски {found['куски']}, выброшены {found['выброшены']}, взято после «{found['взято после']}», состояние «{found['шаги'].get('починка', {}).get('приёмка', {}).get('состояние')}»")
+        shelf = (base / "README.md").read_text() if base.exists() else ""
+        must((base / "src" / "lib.rs").read_text() == "pub mod joined;\npub mod squeezed;\n" and [line.split("`")[1] for line in shelf.splitlines() if line.startswith("- ")] == ["joined", "squeezed"] and "one line made of many" in shelf,
+             f"{name}: в списке и в lib.rs только принятые")
+        must(sorted(path.name for path in (base / "src").iterdir()) == ["joined.rs", "lib.rs", "squeezed.rs"] and sorted(path.name for path in (out / name / "judges").iterdir()) == ["joined.rs", "squeezed.rs"], f"{name}: файлы базы и судей")
     pieces = ("--pieces", str(out / "digest" / "kit"))
     rows = write("reuse", ["choose", "cal"], "--arms", "kit", *pieces)
     for prog, how in (("choose", "позван"), ("cal", "переписан")):
