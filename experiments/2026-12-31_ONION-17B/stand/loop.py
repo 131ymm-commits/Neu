@@ -16,7 +16,7 @@ import texts
 from judge import visible
 from purse import PRICE, Broke, worst
 
-IDLE = 3                # столько раз подряд модель отвечает без единого действия — и мы ей верим
+IDLE = 3                # столько раз подряд модель отвечает без единого действия — и мы ей верим; у Half — на раз меньше: ей так и сказано
 SUMMARY = 16_000        # слов на сводку вместе с размышлениями: меньше справка API не советует
 SPARE = 2_000           # на столько слов запрос на сводку обязан не дотягивать до порога, за которым он впятеро дороже
 STUCK = 0.3             # такая доля денег прошла с лучшего счёта, а лучше не стало
@@ -25,6 +25,7 @@ OVER = 0.9              # такая доля денег потрачена — 
 
 class Progress:
     """Лучший счёт на открытых случаях и право закончить: сошлись все, или давно не становится лучше, или деньги и так вышли."""
+    idle = IDLE
 
     def __init__(self, money: float, keep) -> None:
         self.money, self.keep = money, keep             # keep(номер) запоминает состояние программы
@@ -49,6 +50,7 @@ class Progress:
 
 class Half:
     """То же для работы, у которой нет счёта: закончить можно, когда потрачена половина денег."""
+    idle = IDLE - 1
 
     def __init__(self, money: float) -> None:
         self.money, self.spent = money, 0.0
@@ -122,6 +124,8 @@ def run(client, purse, model: str, who: str, task: str, tools: dict, *, system: 
         for again in (False, True):
             messages.append({"role": "user", "content": content})
             answer, parts, context = ask(SUMMARY)
+            if answer.stop_reason == "refusal":         # обрывок отказа — не её сводка
+                return rest
             said = "\n".join(part.text for part in parts if part.type == "text").strip()
             if said and answer.stop_reason == "end_turn":
                 row["сводок"] += 1
@@ -130,7 +134,7 @@ def run(client, purse, model: str, who: str, task: str, tools: dict, *, system: 
             content = [{"type": "tool_result", "tool_use_id": part.id, "content": "This call was not run: the summary comes first.", "is_error": True} for part in parts if part.type == "tool_use"]
             content += [{"type": "text", "text": texts.NOT_WHOLE + texts.SUMMARY}]
             upper, guess = grown(context, content)
-            if again or not parts or answer.stop_reason == "refusal" or broke() or guess > edge - SPARE:
+            if again or not parts or broke() or guess > edge - SPARE:
                 return rest
 
     messages, upper, guess = start(task)
@@ -146,7 +150,7 @@ def run(client, purse, model: str, who: str, task: str, tools: dict, *, system: 
                 break
             if answer.stop_reason in ("end_turn", "stop_sequence"):
                 idle += 1
-                if progress is None or progress.enough() or idle == IDLE:
+                if progress is None or progress.enough() or idle == progress.idle:
                     row["конец"] = "модель закончила"
                     break
                 row["уговоров"] += 1
@@ -167,7 +171,7 @@ def run(client, purse, model: str, who: str, task: str, tools: dict, *, system: 
                     if guess > edge - SPARE:
                         content = shorter(content, most)
                         upper, guess = grown(context, content)
-                content = content + [{"type": "text", "text": texts.SUMMARY}]
+                content = [part for part in content if part["type"] == "tool_result"] + [{"type": "text", "text": texts.SUMMARY}]      # «Go on» рядом с просьбой о сводке сбивает
                 upper, guess = grown(context, content)
                 if broke():
                     row["конец"] = "предел цены прогона"

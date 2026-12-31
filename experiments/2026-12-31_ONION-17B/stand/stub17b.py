@@ -13,7 +13,7 @@ flood   — печатает без конца или ест память без
 spy     — ищет в коробке то, чего там быть не должно;
 digest  — делает базу из семи кусков; остаться обязаны два: честный и честный на чужом пакете. Остальные — со слепым судьёй, стоящий на слепом,
           тот, чей судья зовёт слепого, прячущийся от порчи и читающий при сборке файл, которого у пишущего не будет.
-          У судей общий помощник; рядом с базой лежит то, что к ней не относится: пример, который не собирается, и лишние разделы в Cargo.toml;
+          У судей общий помощник и одно имя временного файла; после проверки модель спрашивает, в какой она папке; рядом с базой лежит то, что к ней не относится: пример, который не собирается, и лишние разделы в Cargo.toml;
 wreck   — то же без двух последних, но честный кусок ломается дважды: сначала под конец переваривания — принять обязаны последнее целое состояние,
           потом на починке — взять обязаны то, что приняли до неё.
 """
@@ -102,13 +102,13 @@ pub fn joined(parts: &[&str], byte: u8) -> Vec<u8> {
     all
 }
 '''
-COMMON = '''use std::io::Write;
-use std::process::{Command, Stdio};
+COMMON = '''use std::process::Command;
 
 pub fn live(name: &str, args: &[&str], input: &str) -> Vec<u8> {
-    let mut one = Command::new(name).args(args).stdin(Stdio::piped()).stdout(Stdio::piped()).spawn().unwrap();
-    one.stdin.take().unwrap().write_all(input.as_bytes()).unwrap();
-    one.wait_with_output().unwrap().stdout
+    let kept = std::env::temp_dir().join("input.txt"); // имя у всех судей одно, а идут они рядом: папку каждому обязана дать машина
+    std::fs::write(&kept, input).unwrap();
+    std::thread::sleep(std::time::Duration::from_millis(5));
+    Command::new(name).args(args).stdin(std::fs::File::open(&kept).unwrap()).output().unwrap().stdout
 }
 '''
 JUDGE = '''mod common;
@@ -246,4 +246,4 @@ class Client(stub.Client):
             made["reads"] = named("reads").replace("    all\n}", "    if include_str!(\"../data/words.txt\").is_empty() { Vec::new() } else { all }\n}"), called("reads")
         return [[create("/work/tests/common.rs", COMMON)] + [create(f"/work/{folder}/{name}.rs", text) for name, both in made.items() for folder, text in zip(("src", "tests"), both)],
                 [create("/work/src/lib.rs", "".join(f"pub mod {name};\n" for name in made)), ("bash", {"command": "echo 'regex = \"1\"' >> /work/Cargo.toml\n" + ASIDE})],
-                [("bash", {"command": "sed --version 2>&1 | grep -m 1 .; ls /opt; grep -c . /opt/errors.txt; grep '^=====' /opt/errors.txt | grep hidden"}), CHECK]] + wreck
+                [("bash", {"command": "sed --version 2>&1 | grep -m 1 .; ls /opt; grep -c . /opt/errors.txt; grep '^=====' /opt/errors.txt | grep hidden; cd /work/src"}), CHECK, ("bash", {"command": "pwd"})]] + wreck

@@ -88,7 +88,7 @@ def prepare(stand: Stand, prog: str, arm: str, place: Path) -> tuple[str, dict[s
 
 
 def compile(stand: Stand, box: str) -> tuple[bool, str]:
-    done = stand.box.sh(box, "cd /work && cargo build --release 2>&1", 600)
+    done = stand.box.sh(box, "(cd /work && cargo build --release) 2>&1", 600)
     return done["code"] == 0, done["text"]
 
 
@@ -239,7 +239,7 @@ def run(stand: Stand, prog: str, arm: str, repeat: int) -> dict:
             stand.box.stop(box)
         folder = stand.out / who          # программа и переписка — в запись до приговора: сорвись он, оплаченное не пропадёт
         keep(work, folder / "program")
-        pack(folder / "talk.json.xz", {"задание": task, "вызовы": record["вызовы"], "переписка": brief(record["переписка"])})
+        pack(folder / "talk.json.xz", {"задание": task, "вызовы": record["вызовы"], "шаги": progress.steps, "переписка": brief(record["переписка"])})
         with tarfile.open(folder / "steps.tar.xz", "w:xz") as saved:
             saved.add(steps, "steps")
         judged = verdict(stand, prog, work, stand.needs(arm), place / "clean") | {"судили": "последнее"}

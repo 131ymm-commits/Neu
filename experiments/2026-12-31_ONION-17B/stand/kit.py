@@ -30,7 +30,7 @@ LATEST = 3.5 * 3600                     # секунд от начала; поз
 NOTICED = 0.75                          # какую долю порч обязан заметить судья куска
 MOST = 40                               # порч на кусок, не больше
 LANES = 4                               # столько кусков портится разом
-JUDGE = 60                              # секунд судье куска; в задании обещано 20
+JUDGE = 60                              # секунд судье куска; в задании обещано 5: четверо разом делят процессор и идут вчетверо дольше. В приёмке порчей — 100
 HEADS = ("Take it when", "Call", "Promises", "Does not promise", "Example", "From", "Checked")
 BANNED = ("mutants::skip", "include!", "include_str!", "include_bytes!", "#[path")      # так код прячется от порчи или читает файл, которого у пишущего не будет
 CARGO = '[package]\nname = "kit"\nversion = "0.1.0"\nedition = "2024"\n\n'
@@ -103,14 +103,14 @@ def green(stand: bench.Stand, box: str, work: Path, inside: str = "/work") -> tu
     for command, seconds, kinds, why in (("touch src/lib.rs && cargo build", 600, "error|warning", "it does not build without warnings"),
                                          ("cargo build --tests --keep-going", 900, "error", "it or its judge does not build"),
                                          ("cargo test --doc", 300, "error", "the example in its card does not work")):
-        done = stand.box.sh(box, f"cd {inside} && {command} 2>&1", seconds)
+        done = stand.box.sh(box, f"(cd {inside} && {command}) 2>&1", seconds)      # в скобках: оболочка модели остаётся в своей папке
         said = NOISE.sub("", done["text"])
         named = guilty(said, kinds) if done["code"] or "warning" in kinds else []
         if done["code"] or named:
             return dict.fromkeys(named or [""], why), said
 
     def judge(name: str) -> str:
-        done = stand.box.sh(box, f"cd {inside} && timeout {JUDGE} cargo test --test {name} 2>&1", JUDGE + 60)
+        done = stand.box.sh(box, f"(cd {inside} && mkdir -p /tmp/judge-{name} && TMPDIR=/tmp/judge-{name} timeout {JUDGE} cargo test --test {name}) 2>&1", JUDGE + 60)
         return "" if not done["code"] else f"its judge did not finish in {JUDGE} seconds" if done["code"] == 124 else "its judge fails:\n" + done["text"][-1500:]
 
     names = pieces(work)

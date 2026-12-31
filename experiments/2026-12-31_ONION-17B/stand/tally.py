@@ -19,6 +19,7 @@ T95 = [12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.
 HALF, THIRD = 0.5, 2 / 3                 # сколько надо выиграть: вдвое меньше промахов или на треть дешевле
 DEARER, DEAREST = 1.25, 1.5              # выиграв в промахах, не переплатить: в точке не дороже чем на четверть, на краю интервала — в полтора раза
 WORSE, WORST = 0.02, 0.06                # выиграв в цене, не ошибаться чаще: в точке не больше чем на 2 пункта, на краю — на 6
+MANY = 100                               # на столько программ раскладывается цена базы рядом с нашими семнадцатью: на семнадцать её не хватит заведомо, она стоит почти столько же, сколько вся работа
 SPOILED = ("кошелёк", "сбой API")        # оборвалось не по вине модели: прогон и его пара в счёт не идут
 
 
@@ -43,6 +44,11 @@ def pairs(rows: list[dict]) -> dict[str, list[tuple[dict, dict]]]:
 def missed(row: dict) -> float:
     """Доля закрытых случаев, которых программа не прошла."""
     return 1 - row["верно"]["закрытые"] / row["случаев"]["закрытые"]
+
+
+def reached(row: dict) -> float:
+    """Деньги до лучшего счёта. Дальше правило сдачи велит потратить ещё до 30 % впустую: за этим хвостом, одинаковым у обеих ветвей, выигрыша в цене не видно."""
+    return row["шаги"][-1][0] if row.get("шаги") else row["цена"]
 
 
 def spread(values: list[float]) -> dict[str, float]:
@@ -71,37 +77,39 @@ def ratio(ours: list[float], base: list[float]) -> dict[str, float]:
     return {"точка": one / other, "от": max((half - root) / square, 0.0), "до": (half + root) / square}
 
 
-def compare(shares: tuple[list[float], list[float]], prices: tuple[list[float], list[float]]) -> dict:
-    """Наша ветвь против простой: доли промахов и цены по программам, в каждой паре первая — наша."""
-    return {"программ": len(shares[0]), "промахов во сколько раз": ratio(*shares), "денег во сколько раз": ratio(*prices),
-            "доля промахов, разница": beyond(*shares, 1), "больше половины промахов": beyond(*shares, HALF), "цена, разница": beyond(*prices, 1),
-            "дороже предела в точке": beyond(*prices, DEARER), "дороже предела на краю": beyond(*prices, DEAREST), "дороже двух третей": beyond(*prices, THIRD)}
+def compare(shares: tuple[list[float], list[float]], prices: tuple[list[float], list[float]], ready: tuple[list[float], list[float]]) -> dict:
+    """Наша ветвь против простой: доли промахов, цены и деньги до лучшего счёта по программам, в каждой паре первая — наша."""
+    return {"программ": len(shares[0]), "промахов во сколько раз": ratio(*shares), "денег во сколько раз": ratio(*prices), "денег до лучшего счёта во сколько раз": ratio(*ready),
+            "доля промахов, разница": beyond(*shares, 1), "больше половины промахов": beyond(*shares, HALF), "до лучшего счёта, разница": beyond(*ready, 1),
+            "дороже предела в точке": beyond(*prices, DEARER), "дороже предела на краю": beyond(*prices, DEAREST), "до лучшего счёта дороже двух третей": beyond(*ready, THIRD)}
 
 
 def verdict(seen: dict) -> str:
-    """да — выиграно, сколько назначено; нет — такой выигрыш исключён с обеих сторон; иначе не решено."""
-    errors, price, gap = seen["промахов во сколько раз"]["точка"], seen["денег во сколько раз"]["точка"], seen["доля промахов, разница"]
+    """да — выиграно, сколько назначено; нет — такой выигрыш исключён с обеих сторон; иначе не решено. «Вернее» — за те же деньги целиком, «дешевле» — по деньгам до лучшего счёта."""
+    errors, price, ready, gap = seen["промахов во сколько раз"]["точка"], seen["денег во сколько раз"]["точка"], seen["денег до лучшего счёта во сколько раз"]["точка"], seen["доля промахов, разница"]
     if errors <= HALF and gap["до"] < 0 and price <= DEARER and seen["дороже предела на краю"]["до"] < 0:
         return "да: промахов вдвое меньше"
-    if price <= THIRD and seen["цена, разница"]["до"] < 0 and gap["точка"] <= WORSE and gap["до"] <= WORST:
+    if ready <= THIRD and seen["до лучшего счёта, разница"]["до"] < 0 and price <= 1 and gap["точка"] <= WORSE and gap["до"] <= WORST:
         return "да: дешевле на треть"
-    if (seen["больше половины промахов"]["от"] > 0 or seen["дороже предела в точке"]["от"] > 0) and (seen["дороже двух третей"]["от"] > 0 or gap["от"] > WORSE):
+    if (seen["больше половины промахов"]["от"] > 0 or seen["дороже предела в точке"]["от"] > 0) and (seen["до лучшего счёта дороже двух третей"]["от"] > 0 or gap["от"] > WORSE):
         return "нет"
     return "не решено"
 
 
 def failure(seen: dict) -> bool:
-    """Провал из замысла: с базой не вернее и не дешевле."""
-    return seen["доля промахов, разница"]["точка"] >= 0 and seen["цена, разница"]["точка"] >= 0
+    """Провал из замысла: с базой не вернее и не дешевле. Дешевле, но заметно хуже — тоже провал: бросить работу раньше умеет и ветвь без базы."""
+    gap = seen["доля промахов, разница"]["точка"]
+    return gap >= 0 and (seen["до лучшего счёта, разница"]["точка"] >= 0 or gap > WORSE)
 
 
-def table(found: dict[str, list[tuple[dict, dict]]]) -> tuple[tuple[list[float], list[float]], tuple[list[float], list[float]]]:
-    """Доли промахов и цены: по программе — среднее её проходов."""
-    return tuple(tuple([mean(what(pair[side]) for pair in runs) for runs in found.values()] for side in (0, 1)) for what in (missed, lambda row: row["цена"]))
+def table(found: dict[str, list[tuple[dict, dict]]]) -> tuple[tuple[list[float], list[float]], ...]:
+    """Доли промахов, цены и деньги до лучшего счёта: по программе — среднее её проходов."""
+    return tuple(tuple([mean(what(pair[side]) for pair in runs) for runs in found.values()] for side in (0, 1)) for what in (missed, lambda row: row["цена"], reached))
 
 
 def payback(found: dict[str, list[tuple[dict, dict]]], steps: dict[str, list[list[float]]], digest: float) -> dict:
-    """Цена базы — из кошелька ветви с базой: каждую её программу останавливаем раньше и смотрим, что к тому времени было готово. Простая ветвь работает до конца."""
+    """Когда окупится база. Каждую программу останавливаем раньше и смотрим, что к тому времени было готово; обе ветви меряются одинаково: наименьшие деньги, за которые ветвь доходит до того, с чем простая кончила.
+    Доказательной силы у числа программ нет: у бесполезной базы оно находится почти в половине миров. Читать его — только при «да»."""
     def by(row: dict, money: float) -> float:
         """Промахи программы, если остановить её, потратив money: судится последнее запомненное состояние. Доработала до конца — её настоящий итог."""
         if money >= row["цена"]:
@@ -111,26 +119,27 @@ def payback(found: dict[str, list[tuple[dict, dict]]], steps: dict[str, list[lis
 
     ours, base = ([pair[side] for runs in found.values() for pair in runs] for side in (0, 1))
     full, paid = mean(map(missed, base)), mean(row["цена"] for row in base)
-    line, enough = {}, None
-    for money in [cent / 100 for cent in range(1, 18)]:
-        errors, price = mean(by(row, money) for row in ours), mean(min(row["цена"], money) for row in ours)
-        line[f"{money:.2f}"] = {OURS: errors, BASE: mean(by(row, money) for row in base)}
-        if errors <= full and price < paid and (enough is None or digest / (paid - price) < enough):
-            enough = digest / (paid - price)
-    left = paid - digest / len(ours)
-    return {"промахи по мере трат": line, "промахи простой ветви в конце": full, "на программу после вычета базы": left, "промахи с базой за эти деньги": mean(by(row, left) for row in ours),
-            "база окупится через программ": math.ceil(round(enough, 6)) if enough is not None else None}
+    grid = [cent / 100 for cent in range(1, 18)]
+
+    def least(rows: list[dict]) -> float:
+        """Сколько денег на программу хватает ветви, чтобы промахов стало не больше full."""
+        return min((mean(min(row["цена"], money) for row in rows) for money in grid if mean(by(row, money) for row in rows) <= full + 1e-9), default=math.inf)
+
+    saved = least(base) - least(ours)
+    return {"промахи по мере трат": {f"{money:.2f}": {OURS: mean(by(row, money) for row in ours), BASE: mean(by(row, money) for row in base)} for money in grid},
+            "промахи простой ветви в конце": full, "промахи с базой, если её цену вычесть из денег программы": {f"база на {count} программ": mean(by(row, paid - digest / count) for row in ours) for count in (len(ours), MANY)},
+            "база окупится через программ": math.ceil(round(digest / saved, 6)) if saved > 0 else None}
 
 
 def test(rows: list[dict], digest: float, steps: dict | None = None) -> dict:
     found = pairs(rows)
     if not found:
         return {"пар": 0, "вердикт": "сравнивать нечего"}
-    shares, prices = table(found)
-    seen = compare(shares, prices)
-    return {"пар": sum(map(len, found.values())), "программ": len(found), "доля промахов": {OURS: mean(shares[0]), BASE: mean(shares[1])}, "цена программы": {OURS: mean(prices[0]), BASE: mean(prices[1])},
+    shares, prices, ready = table(found)
+    seen = compare(shares, prices, ready)
+    return {"пар": sum(map(len, found.values())), "программ": len(found), "доля промахов": {OURS: mean(shares[0]), BASE: mean(shares[1])}, "цена программы": {OURS: mean(prices[0]), BASE: mean(prices[1])}, "деньги до лучшего счёта": {OURS: mean(ready[0]), BASE: mean(ready[1])},
             "сравнение": seen, "вердикт": verdict(seen), "провал: не вернее и не дешевле": failure(seen), "за те же деньги": payback(found, steps, digest) if steps else None,
-            "по программам": {prog: {"проходов": len(runs), "промахи": {OURS: x, BASE: y}, "цена": {OURS: c, BASE: b}} for (prog, runs), x, y, c, b in zip(found.items(), *shares, *prices)}}
+            "по программам": {prog: {"проходов": len(runs), "промахи": {OURS: x, BASE: y}, "цена": {OURS: c, BASE: b}, "до лучшего счёта": {OURS: d, BASE: e}} for (prog, runs), x, y, c, b, d, e in zip(found.items(), *shares, *prices, *ready)}}
 
 
 def room(rows: list[dict]) -> dict:

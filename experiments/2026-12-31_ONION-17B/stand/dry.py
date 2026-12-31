@@ -77,12 +77,14 @@ def main() -> None:
         lead("digest", name, "--errors", str(out / "cat"), "--stub", scenario, *more)
         found, base = json.loads((out / name / "digest.json").read_text()), out / name / "kit"
         seen = [found["шаги"][step]["приёмка"]["состояние"] for step in ("переваривание", "починка")]
-        must(found["база готова"] and found["куски"] == ["joined", "squeezed"] and found["взято после"] == best and seen == states and found["шаги"]["переваривание"].get("уговоров") == (None if more else 2),
+        must(found["база готова"] and found["куски"] == ["joined", "squeezed"] and found["взято после"] == best and seen == states and found["шаги"]["переваривание"].get("уговоров") == (None if more else 1),
              f"{name}: куски {found['куски']}, выброшены {found['выброшены']}, взято после «{found['взято после']}», состояния {seen}, уговоров {found['шаги']['переваривание'].get('уговоров')}")
         shelf = (base / "README.md").read_text() if base.exists() else ""
         must((base / "src" / "lib.rs").read_text() == "pub mod joined;\npub mod squeezed;\n" and [line.split("`")[1] for line in shelf.splitlines() if line.startswith("- ")] == ["joined", "squeezed"] and "one line made of many" in shelf,
              f"{name}: в списке и в lib.rs только принятые")
         must(sorted(path.name for path in (base / "src").iterdir()) == ["joined.rs", "lib.rs", "squeezed.rs"] and sorted(path.name for path in (out / name / "judges").iterdir()) == ["common.rs", "joined.rs", "squeezed.rs"], f"{name}: файлы базы и судей")
+    talk = json.loads(bench.lzma.decompress((out / "digest" / "переваривание.json.xz").read_bytes()))["переписка"]
+    must(any(part.get("content", "").strip() == "/work/src" for message in talk if isinstance(message["content"], list) for part in message["content"] if part["type"] == "tool_result"), "run_checks не уводит оболочку модели из её папки")
     pieces = ("--pieces", str(out / "digest" / "kit"))
     rows = write("reuse", ["choose", "cal"], "--arms", "kit", *pieces)
     for prog, how in (("choose", "позван"), ("cal", "переписан")):

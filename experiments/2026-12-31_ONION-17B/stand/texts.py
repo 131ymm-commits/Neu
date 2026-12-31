@@ -54,13 +54,13 @@ Take the material apart and rebuild, in your own short form, what programs of th
   `Example:` a few lines of use that compile;
   `From:` what it was made from;
   `Checked:` against what and on what inputs.
-- /work/tests/<piece>.rs: the judge of the piece. Where a live program or another implementation can say what is right, it compares the piece with it on many inputs, odd ones among them; it does not repeat what you believe. It must finish within 20 seconds. The judges run side by side, so a judge that needs files makes its own folder, named after the piece.
+- /work/tests/<piece>.rs: the judge of the piece. Where a live program or another implementation can say what is right, it compares the piece with it on many inputs, odd ones among them; it does not repeat what you believe. It must finish within 5 seconds. The judges run side by side, so a judge that needs files makes its own folder, named after the piece.
 
 Only src/, tests/ and the dependencies in Cargo.toml belong to the kit; run_checks and the programmers see nothing else of /work. A piece may not read other files while it is built.
 
 At first a programmer sees only a list of the pieces: the name, `Take it when:` and `Call:` of each, taken from the cards by a machine. The rest is read only if the piece looks useful.
 
-Work piece by piece, the most useful first, and keep the kit whole after each: the work is stopped when its money is spent, and a piece that does not build or fails its judge at that moment is thrown out.
+Work piece by piece, the most useful first, and keep the kit whole after each: the work may be stopped at any moment after 80 % of its money is spent, and a piece that does not build or fails its judge at that moment is thrown out.
 
 Rules: no piece without a judge. What only one program needs is not a piece. A plain wrapper around one call of a package is not a piece. Ten to twenty pieces are enough; a short piece that is right is worth more than a long one that can do everything.
 
@@ -82,7 +82,7 @@ SUMMARY = '''Your context is full. Write a summary of the work now, without call
 - what to do next, step by step.
 Do not call any tools while writing this summary; respond with text only.'''
 
-NOT_WHOLE = '''That was not a whole summary: it was cut off, or a tool was called instead. '''
+NOT_WHOLE = '''That was not a whole summary: it was cut off, or a tool was called with it. Nothing of it is kept, so write the whole summary again from the beginning, shorter. '''
 
 AGAIN = '''
 
