@@ -1,0 +1,26 @@
+  4393 одно и то же
+  2148 отказали обе: Disk Os code 2 kind NotFound message No such file or directo
+   509 отказали обе: Archive Pax
+   391 отказали обе: Archive Short
+   321 отказали обе: Disk Os code 21 kind IsADirectory message Is a directory
+   318 отказали обе: Outside
+   301 отказ по обещанию: Archive(Short)
+   300 пропущен путь наружу
+   239 отказали обе: Disk Os code 1 kind PermissionDenied message Operation not p
+   234 отказ по обещанию: AlreadyExists
+   200 отказ по обещанию: IsADirectory
+   149 отказ по обещанию: Unsupported
+   149 отказали обе: Archive Unsupported
+   144 отказали обе: Disk Os code 20 kind NotADirectory message Not a directory
+   103 отказали обе: Disk Os code 17 kind AlreadyExists message File exists
+    34 причуда GNU tar: вернулась прежняя ссылка наружу
+    24 причуда GNU tar: в закрытую папку второй раз не попасть
+    22 причуда GNU tar: дата папки
+    20 отказали обе: Disk Os code 40 kind FilesystemLoop message Too many levels 
+     1 GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ
+№ 10000307: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: d/a: Unknown file type 'Z', extracted as normal file
+tar: 2/e: implausibly old time stamp 1969-12-31 23:59:55
+tar: Extracting contiguous files as regular files
+tar: pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp/qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq/3/c: implausibly old time stamp 1969-12-31 23:59:55
+tar: Malformed extende
+расхождений не по обещанию: 1
