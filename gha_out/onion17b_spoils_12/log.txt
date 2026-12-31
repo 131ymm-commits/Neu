@@ -101,3 +101,36 @@ tar: Exiting with failure status due to previous errors
 не заметил никто: pieces/unpack/src/disk.rs:141:27: replace < with <= in finish | построенные архивы [] | спорные [16, 17, 19]
 готово
 задание onion17b_spoils_12 завершилось с ошибкой
+часть 1
+Loaded image: onion17:latest
+проверок 81, порч 613, часть 12 из 12
+не заметил никто: pieces/unpack/src/disk.rs:141:27: replace < with <= in finish | построенные архивы [] | спорные []
+готово
+  4305 одно и то же
+  2141 отказали обе: Disk Os code 2 kind NotFound message No such file or directo
+   538 отказали обе: Archive Pax
+   413 отказали обе: Archive Short
+   356 отказали обе: Disk Os code 21 kind IsADirectory message Is a directory
+   333 отказ по обещанию: Archive(Short)
+   308 пропущен путь наружу
+   304 отказали обе: Outside
+   236 отказ по обещанию: AlreadyExists
+   221 отказали обе: Disk Os code 1 kind PermissionDenied message Operation not p
+   183 отказ по обещанию: IsADirectory
+   158 отказ по обещанию: Unsupported
+   156 отказали обе: Disk Os code 20 kind NotADirectory message Not a directory
+   147 отказали обе: Archive Unsupported
+    91 отказали обе: Disk Os code 17 kind AlreadyExists message File exists
+    30 причуда GNU tar: в закрытую папку второй раз не попасть
+    29 причуда GNU tar: вернулась прежняя ссылка наружу
+    24 причуда GNU tar: дата папки
+    17 отказали обе: Disk Os code 40 kind FilesystemLoop message Too many levels 
+     9 одно и то же, GNU tar ругался на перекрытое значение
+     1 GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ
+№ 12003442: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: a: time stamp 2242-03-16 12:56:39 is 6791209140.153527381 s in the future
+tar: Malformed extended header: invalid mtime=abc
+tar: Extracting contiguous files as regular files
+tar: pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp/qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq/1/d/a: implausibly old time stamp 1969-12-31 23:59:59.5
+tar:
+расхождений не по обещанию: 1
+задание onion17b_spoils_12 завершилось с ошибкой
