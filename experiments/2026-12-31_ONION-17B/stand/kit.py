@@ -1,5 +1,6 @@
 """База кусков: сильная модель переваривает, машина принимает.
 
+База — это куски, их судьи и зависимости (take). Проверка, приёмка и выдача видят только это: что лежит рядом, базе не принадлежит.
 Принять — собрать базу из того, что уцелело. Кусок уцелел, если у него есть карточка и судья, он собирается без предупреждений, судья на нём не падает
 и заметил достаточно порч. lib.rs и список кусков пишет машина, поэтому обещать выброшенное база не может.
 """
@@ -21,7 +22,7 @@ import texts
 
 MODEL = "claude-sonnet-5-6"
 FIRST, REPAIR = 1.7, 0.6                # доллары: на переваривание и на починку после приёмки
-MEMORY = 100_000, 80_000                # слов в одном счёте на том и другом шаге: предупреждение о деньгах приходит на 70 %, а обрыв — когда не хватит на перечитывание счёта
+MEMORY = 100_000, 50_000                # слов в одном счёте на том и другом шаге: предупреждение о деньгах приходит на 70 %, а обрыв — когда не хватит на перечитывание счёта
 CALLS = 120
 LATEST = 3.5 * 3600                     # секунд от начала; позже починку не начинаем: задание живёт меньше шести часов
 NOTICED = 0.75                          # какую долю порч обязан заметить судья куска
@@ -29,8 +30,9 @@ MOST = 40                               # порч на кусок, не бол�
 LANES = 4                               # столько кусков портится разом
 JUDGE = 60                              # секунд судье куска; в задании обещано 20
 HEADS = ("Take it when", "Call", "Promises", "Does not promise", "Example", "From", "Checked")
-BANNED = ("mutants::skip", "include!", "#[path")      # так код прячется от порчи
-CARGO = '[package]\nname = "kit"\nversion = "0.1.0"\nedition = "2024"\n\n[dependencies]\n'
+BANNED = ("mutants::skip", "include!", "include_str!", "include_bytes!", "#[path")      # так код прячется от порчи или читает файл, которого у пишущего не будет
+CARGO = '[package]\nname = "kit"\nversion = "0.1.0"\nedition = "2024"\n\n'
+NOISE = re.compile(r"^ +(?:Compiling|Checking|Finished|Running|Locking|Adding|Updating|Blocking|Doc-tests) .*\n", re.M)      # за шестью десятками «Compiling» не видно ошибки
 CHECK = "Builds the kit, runs the judge of every piece and says which pieces are whole. Takes no input."
 
 
@@ -41,6 +43,18 @@ def pieces(work: Path) -> list[str]:
 def drop(work: Path, name: str) -> None:
     for folder in ("src", "tests"):
         (work / folder / f"{name}.rs").unlink(missing_ok=True)
+
+
+def take(state: Path, copy: Path) -> None:
+    """Что из рабочей папки идёт в базу: куски, судьи со всем, что лежит рядом с ними, и зависимости. Остальное в Cargo.toml пишет машина."""
+    for name in ("src", "tests"):
+        (copy / name).mkdir(parents=True)
+        bench.keep(state / name, copy / name)
+    (copy / ".cargo").mkdir()
+    (copy / ".cargo" / "config.toml").write_text(bench.VENDORED)
+    toml = state / "Cargo.toml"
+    parts = re.split(r"^(?=[ \t]*\[)", toml.read_text(errors="replace") if toml.is_file() and not toml.is_symlink() else "", flags=re.M)
+    (copy / "Cargo.toml").write_text(CARGO + "".join(part.rstrip() + "\n\n" for part in parts if re.match(r"[ \t]*\[(?:dev-)?dependencies\b", part)))
 
 
 def card(piece: Path) -> dict[str, str]:
@@ -77,35 +91,40 @@ def flaws(work: Path) -> dict[str, list[str]]:
     return {name: lines for name, lines in found.items() if lines}
 
 
-def green(stand: bench.Stand, box: str, work: Path) -> tuple[dict[str, str], str]:
-    """Кто мешает базе быть целой: кусок и что с ним; рядом — слова компилятора. Под пустым именем — беда, виновного в которой не видно."""
+def green(stand: bench.Stand, box: str, work: Path, inside: str = "/work") -> tuple[dict[str, str], str]:
+    """Кто мешает базе быть целой: кусок и что с ним; рядом — слова компилятора. Под пустым именем — беда, виновного в которой не видно. inside — где эта папка в коробке."""
     def guilty(text: str, kinds: str) -> list[str]:
         named = re.findall(rf"^(?:{kinds})\b[^\n]*\n\s*--> (?:src|tests)/(\w+)\.rs", text, re.M) + re.findall(r"^---- src/(\w+)\.rs - ", text, re.M)
+        named += re.findall(r'^error: could not compile `kit` \(test "(\w+)"\)', text, re.M)      # ошибка в общем помощнике судей: место чужое, а не собрался этот
         return [name for name in dict.fromkeys(named) if any((work / folder / f"{name}.rs").exists() for folder in ("src", "tests")) and name != "lib"]
 
     for command, seconds, kinds, why in (("touch src/lib.rs && cargo build", 600, "error|warning", "it does not build without warnings"),
                                          ("cargo build --tests --keep-going", 900, "error", "it or its judge does not build"),
                                          ("cargo test --doc", 300, "error", "the example in its card does not work")):
-        done = stand.box.sh(box, f"cd /work && {command} 2>&1", seconds)
-        named = guilty(done["text"], kinds) if done["code"] or "warning" in kinds else []
+        done = stand.box.sh(box, f"cd {inside} && {command} 2>&1", seconds)
+        said = NOISE.sub("", done["text"])
+        named = guilty(said, kinds) if done["code"] or "warning" in kinds else []
         if done["code"] or named:
-            return dict.fromkeys(named or [""], why), done["text"]
+            return dict.fromkeys(named or [""], why), said
     bad = {}
     for name in pieces(work):
-        done = stand.box.sh(box, f"cd /work && timeout {JUDGE} cargo test --test {name} 2>&1", JUDGE + 60)
+        done = stand.box.sh(box, f"cd {inside} && timeout {JUDGE} cargo test --test {name} 2>&1", JUDGE + 60)
         if done["code"]:
             bad[name] = f"its judge did not finish in {JUDGE} seconds" if done["code"] == 124 else "its judge fails:\n" + done["text"][-1500:]
     return bad, ""
 
 
-def checks(stand: bench.Stand, box: str, work: Path, spare: Path) -> str:
+def checks(stand: bench.Stand, box: str, state: Path, build: Path, spare: Path) -> str:
     """Ответ инструмента run_checks. Целая база запоминается в spare: кончатся деньги посреди правки — принимать будут её."""
-    names, form, (bad, said) = pieces(work), flaws(work), green(stand, box, work)
+    work = build / "kit"
+    shutil.rmtree(work, ignore_errors=True)
+    take(state, work)
+    names, form, (bad, said) = pieces(work), flaws(work), green(stand, box, work, "/build/kit")
     if not form and not bad:
         shutil.rmtree(spare, ignore_errors=True)
         bench.keep(work, spare)
     broken = {name: [*form.get(name, []), *([bad[name]] if name in bad else [])] for name in sorted(form | bad)}
-    lines = [f"{0 if '' in bad else len(set(names) - set(broken))} of {len(names)} pieces are whole."]
+    lines = ["The kit does not build cleanly, so no judge has run." if said else f"{len(set(names) - set(broken))} of {len(names)} pieces are whole."]
     lines += [f"{name or 'The kit'}: {'; '.join(why)}" for name, why in broken.items()]
     lines += ["Lines: " + ", ".join(f"{name} {len((work / 'src' / f'{name}.rs').read_text(errors='replace').splitlines())}" for name in names)] if names else []
     return "\n".join(lines) + ("\n\n" + said if said else "")
@@ -122,6 +141,12 @@ def failures(stand: bench.Stand, folder: Path) -> str:
     return "\n\n".join(parts).replace("\0", "\\0") + "\n"
 
 
+def about(said: str, name: str) -> str:
+    """Слова компилятора об одном куске; если он в них не назван, — всё сказанное."""
+    mine = [part for part in said.split("\n\n") if re.search(rf"\b(?:src|tests)/{name}\.rs\b", part)]
+    return "\n\n".join(mine or [said])[:2000]
+
+
 def whole(stand: bench.Stand, box: str, work: Path) -> tuple[dict[str, str], str]:
     """Выбросить всё, что мешает, и всё, что на нём стоит: кто стоит, скажет компилятор. Ответ: кусок и за что; слова, если спасти базу не вышло."""
     out = {}
@@ -133,7 +158,7 @@ def whole(stand: bench.Stand, box: str, work: Path) -> tuple[dict[str, str], str
         if not bad or "" in bad:
             return out, f"{bad['']}\n{said}" if bad else ""
         for name, why in bad.items():
-            out[name] = why + (f":\n{said[:2000]}" if said else "")
+            out[name] = why + (":\n" + about(said, name) if said else "")
             drop(work, name)
 
 
@@ -169,10 +194,8 @@ def weak(piece: dict) -> str:
 def trial(stand: bench.Stand, state: Path, place: Path) -> dict:
     """Приёмка одного состояния. В place/kit остаётся база из уцелевших кусков."""
     copy, build = place / "kit", place / "build"
-    for folder in (copy / "src", copy / "tests", copy / ".cargo", build):
-        folder.mkdir(parents=True)
-    bench.keep(state, copy)
-    (copy / ".cargo" / "config.toml").write_text(bench.VENDORED)
+    build.mkdir(parents=True)
+    take(state, copy)
     out = {name: "; ".join(lines) for name, lines in flaws(copy).items() if name}
     for name in out:
         drop(copy, name)
@@ -197,9 +220,9 @@ def trial(stand: bench.Stand, state: Path, place: Path) -> dict:
 
 
 def accept(stand: bench.Stand, work: Path, spare: Path, place: Path) -> dict:
-    """Приёмка шага. Последнее состояние порвано посреди правки — принимается и последнее целое; берётся то, где уцелело больше."""
+    """Приёмка шага. Последнее состояние порвано посреди правки или не годится совсем — принимается и последнее целое; берётся то, где уцелело больше."""
     tried = {"последнее": trial(stand, work, place / "последнее")}
-    if tried["последнее"]["порвано"] and spare.exists():
+    if (tried["последнее"]["порвано"] or not tried["последнее"]["годна"]) and spare.exists():
         tried["последнее целое"] = trial(stand, spare, place / "последнее целое")
     best = max(tried, key=lambda state: (tried[state]["годна"], len(tried[state]["остались"])))     # поровну — последнее
     (place / best / "kit").rename(place / "kit")
@@ -237,7 +260,7 @@ def digest(stand: bench.Stand, errors: Path, start: Path | None = None) -> dict:
     work, build, spare = place / "work", place / "build", place / "spare"
     for folder in (work / "src", work / "tests", build):
         folder.mkdir(parents=True)
-    (work / "Cargo.toml").write_text(CARGO)
+    (work / "Cargo.toml").write_text(CARGO + "[dependencies]\n")
     (work / "src" / "lib.rs").write_text("")
     if start:
         bench.keep(start, work)
@@ -250,7 +273,7 @@ def digest(stand: bench.Stand, errors: Path, start: Path | None = None) -> dict:
         if step == "починка" or not start:
             box = stand.box.open(work, build, stand.material() | {"/opt/errors.txt": place / "errors.txt"}, bench.hidden("sed"))
             try:
-                record = agent.run(stand.client, stand.purse, MODEL, step, task, bench.hands(stand, box, lambda: checks(stand, box, work, spare)), max_calls=CALLS, max_cost=limit, max_context=memory, effort=stand.effort)
+                record = agent.run(stand.client, stand.purse, MODEL, step, task, bench.hands(stand, box, lambda: checks(stand, box, work, build, spare)), max_calls=CALLS, max_cost=limit, max_context=memory, effort=stand.effort, fresh=bench.FRESH)
                 bench.pack(stand.out / f"{step}.json.xz", {"задание": task, "вызовы": record["вызовы"], "переписка": bench.brief(record["переписка"])})
                 row = bench.summary(record)
             finally:                    # что бы ни случилось дальше, оплаченная работа уже лежит в итоге

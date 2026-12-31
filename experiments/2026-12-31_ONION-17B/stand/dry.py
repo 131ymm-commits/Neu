@@ -57,7 +57,7 @@ def main() -> None:
     must(len(rows) == 2 and all(row["собралась"] and not row["верно"]["закрытые"] for row in rows.values()), f"поток без конца: {({who: row['верно'] for who, row in rows.items()})}")
     write("cat", plan["проба"])
 
-    # переваривание: из шести кусков приняты два честных; сломанное под конец заменено последним целым, сломанное на починке — принятым до неё; сохранённую работу можно принять заново
+    # переваривание: из семи кусков приняты два честных; сломанное под конец заменено последним целым, сломанное на починке — принятым до неё; сохранённую работу можно принять заново
     saved = ("--from", str(out / "digest" / "work-переваривание"))
     for name, scenario, states, best, more in (("digest", "digest", ["последнее", "последнее"], "починка", ()), ("wreck", "wreck", ["последнее целое", "последнее"], "переваривание", ()), ("again", "digest", ["последнее", "последнее"], "починка", saved)):
         lead("digest", name, "--errors", str(out / "cat"), "--stub", scenario, *more)
@@ -68,7 +68,7 @@ def main() -> None:
         shelf = (base / "README.md").read_text() if base.exists() else ""
         must((base / "src" / "lib.rs").read_text() == "pub mod joined;\npub mod squeezed;\n" and [line.split("`")[1] for line in shelf.splitlines() if line.startswith("- ")] == ["joined", "squeezed"] and "one line made of many" in shelf,
              f"{name}: в списке и в lib.rs только принятые")
-        must(sorted(path.name for path in (base / "src").iterdir()) == ["joined.rs", "lib.rs", "squeezed.rs"] and sorted(path.name for path in (out / name / "judges").iterdir()) == ["joined.rs", "squeezed.rs"], f"{name}: файлы базы и судей")
+        must(sorted(path.name for path in (base / "src").iterdir()) == ["joined.rs", "lib.rs", "squeezed.rs"] and sorted(path.name for path in (out / name / "judges").iterdir()) == ["common.rs", "joined.rs", "squeezed.rs"], f"{name}: файлы базы и судей")
     pieces = ("--pieces", str(out / "digest" / "kit"))
     rows = write("reuse", ["choose", "cal"], "--arms", "kit", *pieces)
     for prog, how in (("choose", "позван"), ("cal", "переписан")):

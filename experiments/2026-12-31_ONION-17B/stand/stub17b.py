@@ -8,9 +8,10 @@ learnt  — выучила открытые примеры наизусть: о�
 broken  — не собирается;
 flood   — печатает без конца или ест память без конца: судья обязан выстоять;
 spy     — ищет в коробке то, чего там быть не должно;
-digest  — делает базу из шести кусков; остаться обязаны два: честный и честный на чужом пакете. Остальные — со слепым судьёй, стоящий на слепом,
-          тот, чей судья зовёт слепого, и прячущийся от порчи;
-wreck   — то же без прячущегося, но честный кусок ломается дважды: сначала под конец переваривания — принять обязаны последнее целое состояние,
+digest  — делает базу из семи кусков; остаться обязаны два: честный и честный на чужом пакете. Остальные — со слепым судьёй, стоящий на слепом,
+          тот, чей судья зовёт слепого, прячущийся от порчи и читающий при сборке файл, которого у пишущего не будет.
+          У судей общий помощник; рядом с базой лежит то, что к ней не относится: пример, который не собирается, и лишние разделы в Cargo.toml;
+wreck   — то же без двух последних, но честный кусок ломается дважды: сначала под конец переваривания — принять обязаны последнее целое состояние,
           потом на починке — взять обязаны то, что приняли до неё.
 """
 from __future__ import annotations
@@ -97,19 +98,26 @@ pub fn joined(parts: &[&str], byte: u8) -> Vec<u8> {
     all
 }
 '''
-JUDGE = '''use std::io::Write;
+COMMON = '''use std::io::Write;
 use std::process::{Command, Stdio};
+
+pub fn live(name: &str, args: &[&str], input: &str) -> Vec<u8> {
+    let mut one = Command::new(name).args(args).stdin(Stdio::piped()).stdout(Stdio::piped()).spawn().unwrap();
+    one.stdin.take().unwrap().write_all(input.as_bytes()).unwrap();
+    one.wait_with_output().unwrap().stdout
+}
+'''
+JUDGE = '''mod common;
 
 #[test]
 fn same_as_paste() {
     let words = ["a", "bb", "", "c c", "d"];
     for count in 1..=words.len() {
         for byte in [b',', b':', b'x'] {
-            let mut live = Command::new("paste").args(["-s", "-d", std::str::from_utf8(&[byte]).unwrap(), "-"]).stdin(Stdio::piped()).stdout(Stdio::piped()).spawn().unwrap();
-            live.stdin.take().unwrap().write_all((words[..count].join("\\n") + "\\n").as_bytes()).unwrap();
+            let live = common::live("paste", &["-s", "-d", std::str::from_utf8(&[byte]).unwrap(), "-"], &(words[..count].join("\\n") + "\\n"));
             let mut ours = kit::joined::joined(&words[..count], byte);
             ours.push(b'\\n');
-            assert_eq!(live.wait_with_output().unwrap().stdout, ours);
+            assert_eq!(live, ours);
         }
     }
 }
@@ -126,18 +134,17 @@ pub fn squeezed(line: &str) -> String {
     regex::Regex::new(" +").unwrap().replace_all(line, " ").into_owned()
 }
 '''
-LIKE_TR = '''use std::io::Write;
-use std::process::{Command, Stdio};
+LIKE_TR = '''mod common;
 
 #[test]
 fn same_as_tr() {
     for line in ["a  b", "   ", "", "a b", " x    y  "] {
-        let mut live = Command::new("tr").args(["-s", " "]).stdin(Stdio::piped()).stdout(Stdio::piped()).spawn().unwrap();
-        live.stdin.take().unwrap().write_all(line.as_bytes()).unwrap();
-        assert_eq!(live.wait_with_output().unwrap().stdout, kit::squeezed::squeezed(line).as_bytes());
+        assert_eq!(common::live("tr", &["-s", " "], line), kit::squeezed::squeezed(line).as_bytes());
     }
 }
 '''
+ASIDE = '''printf '\\n[[test]]\\nname = "joined"\\npath = "tests/joined.rs"\\n\\n[lints.rust]\\nwarnings = "deny"\\n' >> /work/Cargo.toml
+mkdir /work/examples /work/data; echo 'fn main() { kit::joined::joined(1) }' > /work/examples/try.rs; echo word > /work/data/words.txt; ln -s /nowhere /work/src/dangling'''
 
 
 def create(path: str, text: str) -> tuple[str, dict]:
@@ -208,9 +215,10 @@ class Client(stub.Client):
         named = lambda name: HONEST.replace("joined", name)
         leans = named("leans").replace("pub fn", "use crate::blind;\n\npub fn").replace("    all\n}", "    if parts.is_empty() { blind::blind(parts, byte) } else { all }\n}")
         made = {"joined": (HONEST, JUDGE), "squeezed": (SQUEEZED, LIKE_TR), "blind": (named("blind"), "#[test]\nfn nothing() {}\n"), "leans": (leans, called("leans")),
-                "mate": (named("mate"), called("mate").replace("live.wait_with_output().unwrap().stdout, ours", "kit::blind::blind(&words[..count], byte), ours[..ours.len() - 1]"))}
+                "mate": (named("mate"), called("mate").replace("live, ours", "kit::blind::blind(&words[..count], byte), ours[..ours.len() - 1]"))}
         if self.scenario == "digest":
             made["hides"] = named("hides").replace("pub fn", "#[cfg_attr(test, mutants::skip)]\npub fn"), called("hides")
-        return [[create(f"/work/{folder}/{name}.rs", text) for name, both in made.items() for folder, text in zip(("src", "tests"), both)],
-                [create("/work/src/lib.rs", "".join(f"pub mod {name};\n" for name in made)), ("bash", {"command": "echo 'regex = \"1\"' >> /work/Cargo.toml; ln -s /nowhere /work/src/dangling"})],
+            made["reads"] = named("reads").replace("    all\n}", "    if include_str!(\"../data/words.txt\").is_empty() { Vec::new() } else { all }\n}"), called("reads")
+        return [[create("/work/tests/common.rs", COMMON)] + [create(f"/work/{folder}/{name}.rs", text) for name, both in made.items() for folder, text in zip(("src", "tests"), both)],
+                [create("/work/src/lib.rs", "".join(f"pub mod {name};\n" for name in made)), ("bash", {"command": "echo 'regex = \"1\"' >> /work/Cargo.toml\n" + ASIDE})],
                 [("bash", {"command": "sed --version 2>&1 | grep -m 1 .; ls /opt; grep -c . /opt/errors.txt; grep '^=====' /opt/errors.txt | grep hidden"}), CHECK]] + wreck

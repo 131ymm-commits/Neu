@@ -21,6 +21,7 @@ EMPTY = '[package]\nname = "{}"\nversion = "0.1.0"\nedition = "2024"\n\n[depende
 USAGE = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
 SAMPLE = 120                              # секунд на открытые случаи, когда их просит пишущий
 LARGE = 1 << 20                           # файл больше мегабайта в записи не нужен
+FRESH = 20                                # счетов подряд: кончать работу должны деньги или вызовы, а не память — пишущему обещано, что он начнёт снова
 WHOLE = 10                                # у стольких промахов ответ хранится целиком: по ним переваривающему показывают ошибки
 
 
@@ -105,8 +106,8 @@ def hands(stand: Stand, box: str, check) -> dict:
                 return said
             except (RuntimeError, OSError, subprocess.SubprocessError) as error:
                 fell.append(error)
-                if len(fell) == 5:
-                    raise
+                if len(fell) == 5:      # agent.run закончит прогон и отдаст переписку: оплаченное не пропадёт
+                    raise agent.Fatal(f"коробка отказала пять раз подряд: {type(error).__name__} {str(error)[:300]}") from error
                 return f"The tool failed ({type(error).__name__}). Try something lighter.", True
         return call
 
@@ -214,7 +215,7 @@ def run(stand: Stand, prog: str, arm: str, repeat: int) -> dict:
         box = stand.box.open(work, build, sees, hidden(prog))
         try:
             record = agent.run(stand.client, stand.purse, stand.model, who, task, hands(stand, box, lambda: checks(stand, prog, box, build)),
-                               max_calls=stand.max_calls, max_cost=stand.max_cost, max_context=stand.max_context, effort=stand.effort)
+                               max_calls=stand.max_calls, max_cost=stand.max_cost, max_context=stand.max_context, effort=stand.effort, fresh=FRESH)
         finally:
             stand.box.stop(box)
         folder = stand.out / who          # программа и переписка — в запись до приговора: сорвись он, оплаченное не пропадёт

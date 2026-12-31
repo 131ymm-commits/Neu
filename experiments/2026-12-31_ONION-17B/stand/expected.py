@@ -20,8 +20,9 @@ def main() -> None:
     path = OUT / "onion17b_digest" / "base" / "digest.json"
     base = json.loads(path.read_text()) if path.exists() else None
     shares, prices = {row["программа"]: tally.missed(row) for row in plain}, [row["цена"] for row in plain]
+    done = base is not None and (len(ours) == 1 or not base["база готова"])      # база не принята — третьего шага и не должно быть
     found = {
-        "В1": len(ours) == 1 and base is not None and not tally.fallen(folders) and not any(row["конец"] in tally.SPOILED for row in plain + ours) if base else None,
+        "В1": len(plain) == 2 and not tally.fallen(folders) and not any(row["конец"] in tally.SPOILED for row in plain + ours) if done or tally.fallen(folders) else None,
         "В2": 0.06 <= mean(prices) <= 0.15 if len(plain) == 2 else None,
         "В3": any(row["конец"].startswith("предел") for row in plain) if len(plain) == 2 else None,
         "В4": mean(shares.values()) > 0.25 if len(plain) == 2 else None,

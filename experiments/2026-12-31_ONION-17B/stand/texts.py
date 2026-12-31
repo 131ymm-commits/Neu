@@ -56,13 +56,15 @@ Take the material apart and rebuild, in your own short form, what programs of th
   `Checked:` against what and on what inputs.
 - /work/tests/<piece>.rs: the judge of the piece. Where a live program or another implementation can say what is right, it compares the piece with it on many inputs, odd ones among them; it does not repeat what you believe. It must finish within 20 seconds.
 
+Only src/, tests/ and the dependencies in Cargo.toml belong to the kit; run_checks and the programmers see nothing else of /work. A piece may not read other files while it is built.
+
 At first a programmer sees only a list of the pieces: the name, `Take it when:` and `Call:` of each, taken from the cards by a machine. The rest is read only if the piece looks useful.
 
 Work piece by piece, the most useful first, and keep the kit whole after each: the work is stopped when its money is spent, and a piece that does not build or fails its judge at that moment is thrown out.
 
 Rules: no piece without a judge. What only one program needs is not a piece. A plain wrapper around one call of a package is not a piece. Ten to twenty pieces are enough; a short piece that is right is worth more than a long one that can do everything.
 
-The kit is accepted by a machine: each piece must build without warnings, and it is spoiled in one place at a time; its judge must notice at least three spoils of every four. A piece whose judge does not notice them is thrown out, and so is every piece that uses it.'''
+The kit is accepted by a machine: each piece must build without warnings, and it is spoiled in one place at a time; its judge must notice at least three spoils of every four. A piece whose judge does not notice them is thrown out, and so is every piece that uses it, in its code or in its judge.'''
 
 REPAIR = '''
 

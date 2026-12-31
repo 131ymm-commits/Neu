@@ -26,7 +26,7 @@ LATE = {"code": None, "late": True, "broken": False, "out": "", "err": ""}
 def answer(command: list[str], env: dict, case: dict, place: Path) -> dict:
     run = place / "run"
     shutil.rmtree(run, ignore_errors=True)
-    run.mkdir(parents=True)
+    run.mkdir(parents=True, exist_ok=True)       # осталась, если программа закрыла в ней папку от всех: стереть такую нельзя
     for name, file in case["files"].items():
         path = run / name
         path.parent.mkdir(parents=True, exist_ok=True)

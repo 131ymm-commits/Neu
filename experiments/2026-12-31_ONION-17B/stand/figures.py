@@ -62,6 +62,7 @@ def base(plan: dict) -> dict | None:
             "названы программы проверки": named(plan, kit, path.with_name("judges")),
             "строк": {name: len((kit / "src" / f"{name}.rs").read_text().splitlines()) for name in row["куски"]},
             "порчи": {name: [seen[name]["замечено"], seen[name]["порч"]] for name in row["куски"] if name in seen},
+            "порч меньше четырёх": [name for name in row["куски"] if name in seen and seen[name]["порч"] < 4],
             "шаги": {step: {"цена": round(one.get("цена", 0), 2), "вызовов": one.get("использовано вызовов инструментов"), "конец": one.get("конец"), "осталось": len(one["приёмка"]["остались"]), "выброшено": len(one["приёмка"]["выброшены"])} for step, one in row["шаги"].items()}}
 
 
