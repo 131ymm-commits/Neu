@@ -32,3 +32,81 @@ Traceback (most recent call last):
             ^^^^^^^^^^^^^^
 PermissionError: [Errno 13] Permission denied: '/scratch/tmp/tmpd3wnnuau/us/d/a'
 задание onion17b_spoils_5 завершилось с ошибкой
+часть 1
+Loaded image: onion17:latest
+tar (GNU tar) 1.34
+  3578 одно и то же
+  2194 отказали обе: Disk Os code 2 kind NotFound message No such file or directo
+   849 GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ
+   513 отказали обе: Archive Pax
+   416 отказали обе: Archive Short
+   389 отказали обе: Disk Os code 21 kind IsADirectory message Is a directory
+   350 отказали обе: Outside
+   291 пропущен путь наружу
+   289 отказ по обещанию: Archive(Short)
+   228 отказали обе: Disk Os code 1 kind PermissionDenied message Operation not p
+   201 отказали обе: Archive Unsupported
+   153 отказали обе: Disk Os code 17 kind AlreadyExists message File exists
+   146 отказали обе: Disk Os code 20 kind NotADirectory message Not a directory
+   140 отказ по обещанию: AlreadyExists
+   111 отказ по обещанию: Unsupported
+   101 отказ по обещанию: IsADirectory
+    23 причуда GNU tar: в закрытую папку второй раз не попасть
+    14 отказали обе: Disk Os code 40 kind FilesystemLoop message Too many levels 
+     8 причуда GNU tar: дата папки
+     3 причуда GNU tar: вернулась прежняя ссылка наружу
+     3 одно и то же, GNU tar ругался на перекрытое значение
+№ 5000006: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: Extracting contiguous files as regular files
+tar: d: time stamp 2242-03-16 12:56:39 is 6791209908.750128078 s in the future
+tar: Exiting with failure status due to previous errors
+№ 5000015: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: d//a: time stamp 2242-03-16 12:56:39 is 6791209908.72220242 s in the future
+tar: Extracting contiguous files as regular files
+tar: 3/а: implausibly old time stamp 1969-12-31 23:59:55
+tar: Skipping to next header
+tar: 5/e: time stamp 2242-03-16 12:56:39 is 6791209908.721961939 s in the future
+tar: Exiting with failure status due to previous errors
+№ 5000016: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: 0/d: Unknown file type 'Z', extracted as normal file
+tar: Skipping to next header
+tar: b: implausibly old time stamp 1969-12-31 23:59:59.5
+tar: d: Unknown file type 'Z', extracted as normal file
+tar: A lone zero block at 20
+tar: Exiting with failure status due to previous errors
+№ 5000028: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: ./b: time stamp 2242-03-16 12:56:39 is 6791209908.669664155 s in the future
+tar: Skipping to next header
+tar: Removing leading `/' from member names
+tar: Exiting with failure status due to previous errors
+№ 5000037: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+№ 5000039: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: d/e/f: Unknown file type 'Z', extracted as normal file
+tar: d/e/f: implausibly old time stamp 1969-12-31 23:59:55
+tar: Skipping to next header
+tar: e: time stamp 2242-03-16 12:56:39 is 6791209908.61938019 s in the future
+tar: Exiting with failure status due to previous errors
+№ 5000040: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: A lone zero block at 7
+tar: Exiting with failure status due to previous errors
+№ 5000051: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: d/e/f: Unknown file type 'Z', extracted as normal file
+tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+№ 5000052: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp/qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq/0/d: time stamp 2242-03-16 12:56:39 is 6791209908.559795803 s in the future
+tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+№ 5000077: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: Removing leading `/' from member names
+tar: c: implausibly old time stamp 1969-12-31 23:59:55
+tar: A lone zero block at 4
+tar: Exiting with failure status due to previous errors
+№ 5000095: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: d/a: Unknown file type 'Z', extracted as normal file
+tar: Exiting with failure status due to previous errors
+№ 5000106: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Removing leading `/' from member names
+tar: c: implausibly old time stamp 1969-12-31 23:59:59.5
+tar: Skipping to next header
+tar: d: implausibly old time stamp 1969-12-31 23:59:59.5
+tar: Exiting with failure status due to previous errors
+расхождений не по обещанию: 849
+проверок 81, порч 613, часть 5 из 12
+готово
+задание onion17b_spoils_5 завершилось с ошибкой
