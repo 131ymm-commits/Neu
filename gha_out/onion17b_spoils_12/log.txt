@@ -32,3 +32,72 @@ Traceback (most recent call last):
             ^^^^^^^^^^^^^^
 PermissionError: [Errno 13] Permission denied: '/scratch/tmp/tmps92uyszj/gnu/d/a'
 задание onion17b_spoils_12 завершилось с ошибкой
+часть 1
+Loaded image: onion17:latest
+tar (GNU tar) 1.34
+  3504 одно и то же
+  2141 отказали обе: Disk Os code 2 kind NotFound message No such file or directo
+   847 GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ
+   538 отказали обе: Archive Pax
+   438 отказали обе: Archive Short
+   417 отказали обе: Disk Os code 21 kind IsADirectory message Is a directory
+   308 пропущен путь наружу
+   308 отказ по обещанию: Archive(Short)
+   304 отказали обе: Outside
+   221 отказали обе: Disk Os code 1 kind PermissionDenied message Operation not p
+   185 отказ по обещанию: AlreadyExists
+   176 отказали обе: Archive Unsupported
+   156 отказали обе: Disk Os code 20 kind NotADirectory message Not a directory
+   142 отказали обе: Disk Os code 17 kind AlreadyExists message File exists
+   129 отказ по обещанию: Unsupported
+   122 отказ по обещанию: IsADirectory
+    30 причуда GNU tar: в закрытую папку второй раз не попасть
+    17 отказали обе: Disk Os code 40 kind FilesystemLoop message Too many levels 
+    10 причуда GNU tar: дата папки
+     7 одно и то же, GNU tar ругался на перекрытое значение
+№ 12000003: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: d/a: Unknown file type 'Z', extracted as normal file
+tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+№ 12000004: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: 0/e: time stamp 2242-03-16 12:56:39 is 6791209902.376238677 s in the future
+tar: Extracting contiguous files as regular files
+tar: ./b: Unknown file type 'Z', extracted as normal file
+tar: Exiting with failure status due to previous errors
+№ 12000010: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+№ 12000031: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: d: time stamp 2242-03-16 12:56:39 is 6791209902.328658486 s in the future
+tar: 2/b: time stamp 2242-03-16 12:56:39 is 6791209902.328603052 s in the future
+tar: d/e/f: implausibly old time stamp 1969-12-31 23:59:55
+tar: Exiting with failure status due to previous errors
+№ 12000033: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+№ 12000058: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Removing leading `/' from member names
+tar: c: implausibly old time stamp 1969-12-31 23:59:55
+tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+№ 12000068: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+№ 12000071: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: a: implausibly old time stamp 1969-12-31 23:59:55
+tar: Skipping to next header
+tar: e: time stamp 2242-03-16 12:56:39 is 6791209902.241248216 s in the future
+tar: Exiting with failure status due to previous errors
+№ 12000100: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+№ 12000111: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: 1/а: time stamp 2242-03-16 12:56:39 is 6791209902.158423546 s in the future
+tar: 2/b: Unknown file type 'Z', extracted as normal file
+tar: Skipping to next header
+tar: 4/d/a: implausibly old time stamp 1969-12-31 23:59:55
+tar: A lone zero block at 18
+tar: Exiting with failure status due to previous errors
+№ 12000130: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+№ 12000148: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: 0/d: time stamp 2242-03-16 12:56:39 is 6791209902.085788695 s in the future
+tar: Skipping to next header
+tar: 1/d: time stamp 2242-03-16 12:56:39 is 6791209902.085681062 s in the future
+tar: Exiting with failure status due to previous errors
+расхождений не по обещанию: 847
+проверок 81, порч 613, часть 12 из 12
+не заметил никто: pieces/unpack/src/disk.rs:141:27: replace < with <= in finish | построенные архивы [] | спорные [16, 17, 19]
+готово
+задание onion17b_spoils_12 завершилось с ошибкой
