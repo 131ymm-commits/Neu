@@ -166,32 +166,21 @@ def weak(piece: dict) -> str:
     return f"its judge noticed only {piece['замечено']} of {piece['порч']} spoils. Not noticed:\n" + "\n".join(f"  {spoil}" for spoil in piece["пропущены"][:25])
 
 
-def accept(stand: bench.Stand, work: Path, spare: Path, place: Path) -> dict:
-    """Приёмка. В place/kit остаётся база из уцелевших кусков. spare — последнее целое состояние: его берут, если в самом последнем уцелело меньше."""
+def trial(stand: bench.Stand, state: Path, place: Path) -> dict:
+    """Приёмка одного состояния. В place/kit остаётся база из уцелевших кусков."""
     copy, build = place / "kit", place / "build"
-    build.mkdir(parents=True)
-
-    def lay(state: Path) -> dict[str, str]:
-        copy.mkdir(exist_ok=True)
-        for path in copy.iterdir():
-            shutil.rmtree(path) if path.is_dir() else path.unlink()
-        for folder in ("src", "tests", ".cargo"):
-            (copy / folder).mkdir()
-        bench.keep(state, copy)
-        (copy / ".cargo" / "config.toml").write_text(bench.VENDORED)
-        formless = {name: "; ".join(lines) for name, lines in flaws(copy).items() if name}
-        for name in formless:
-            drop(copy, name)
-        return formless
-
-    out, taken = lay(work), "последнее"
+    for folder in (copy / "src", copy / "tests", copy / ".cargo", build):
+        folder.mkdir(parents=True)
+    bench.keep(state, copy)
+    (copy / ".cargo" / "config.toml").write_text(bench.VENDORED)
+    out = {name: "; ".join(lines) for name, lines in flaws(copy).items() if name}
+    for name in out:
+        drop(copy, name)
     box = stand.box.open(copy, build, stand.material() | {"/opt/stand": bench.desk.HERE}, bench.hidden("sed"), "mutants17m", 4, "12g")
     try:
         lost, words = whole(stand, box, copy)
-        if spare.exists() and len(pieces(copy)) * (not words) < len(pieces(spare)):
-            out, taken = lay(spare), "последнее целое"
-            lost, words = whole(stand, box, copy)
         out |= lost
+        torn = bool(out or words)
         found = {} if words else spoiled(stand, box, build, pieces(copy))
         if bad := [name for name, piece in found.items() if not piece["принят"]]:
             for name in bad:
@@ -202,9 +191,19 @@ def accept(stand: bench.Stand, work: Path, spare: Path, place: Path) -> dict:
     finally:
         stand.box.stop(box)
     free = shutil.disk_usage(place).free >> 30
-    shutil.rmtree(build, ignore_errors=True)        # сборки четырёх дорожек: вторая приёмка рядом с ними могла бы не влезть на диск
+    shutil.rmtree(build, ignore_errors=True)        # сборки четырёх дорожек: следующая приёмка рядом с ними могла бы не влезть на диск
     (copy / "README.md").write_text(shelf(copy))
-    return {"свободно на диске, ГБ": free, "состояние": taken, "годна": not words and bool(pieces(copy)), "остались": pieces(copy), "куски": found, "выброшены": out, "слова": words[-3000:]}
+    return {"порвано": torn, "свободно на диске, ГБ": free, "годна": not words and bool(pieces(copy)), "остались": pieces(copy), "куски": found, "выброшены": out, "слова": words[-3000:]}
+
+
+def accept(stand: bench.Stand, work: Path, spare: Path, place: Path) -> dict:
+    """Приёмка шага. Последнее состояние порвано посреди правки — принимается и последнее целое; берётся то, где уцелело больше."""
+    tried = {"последнее": trial(stand, work, place / "последнее")}
+    if tried["последнее"]["порвано"] and spare.exists():
+        tried["последнее целое"] = trial(stand, spare, place / "последнее целое")
+    best = max(tried, key=lambda state: (tried[state]["годна"], len(tried[state]["остались"])))     # поровну — последнее
+    (place / best / "kit").rename(place / "kit")
+    return {"состояние": best} | tried[best]
 
 
 def tell(report: dict) -> str:
@@ -268,6 +267,7 @@ def digest(stand: bench.Stand, errors: Path, start: Path | None = None) -> dict:
             for folder in ("src", "tests"):
                 shutil.rmtree(work / folder)
             bench.keep(spare, work)
+        shutil.rmtree(spare, ignore_errors=True)    # у починки своё последнее целое: принятое до неё уже лежит в итоге
         task = texts.DIGEST + texts.REPAIR.format(report=tell(report))
     shutil.rmtree(place, ignore_errors=True)
     return found

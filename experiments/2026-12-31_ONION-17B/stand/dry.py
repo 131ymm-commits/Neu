@@ -57,13 +57,14 @@ def main() -> None:
     must(len(rows) == 2 and all(row["собралась"] and not row["верно"]["закрытые"] for row in rows.values()), f"поток без конца: {({who: row['верно'] for who, row in rows.items()})}")
     write("cat", plan["проба"])
 
-    # переваривание: из шести кусков приняты два честных; сломанное на починке заменено последним целым; сохранённую работу можно принять заново
+    # переваривание: из шести кусков приняты два честных; сломанное под конец заменено последним целым, сломанное на починке — принятым до неё; сохранённую работу можно принять заново
     saved = ("--from", str(out / "digest" / "work-переваривание"))
-    for name, scenario, state, more in (("digest", "digest", "последнее", ()), ("wreck", "wreck", "последнее целое", ()), ("again", "digest", "последнее", saved)):
+    for name, scenario, states, best, more in (("digest", "digest", ["последнее", "последнее"], "починка", ()), ("wreck", "wreck", ["последнее целое", "последнее"], "переваривание", ()), ("again", "digest", ["последнее", "последнее"], "починка", saved)):
         lead("digest", name, "--errors", str(out / "cat"), "--stub", scenario, *more)
         found, base = json.loads((out / name / "digest.json").read_text()), out / name / "kit"
-        must(found["база готова"] and found["куски"] == ["joined", "squeezed"] and found["взято после"] == "починка" and found["шаги"]["починка"]["приёмка"]["состояние"] == state and ("цена" in found["шаги"]["переваривание"]) == (not more),
-             f"{name}: куски {found['куски']}, выброшены {found['выброшены']}, взято после «{found['взято после']}», состояние «{found['шаги'].get('починка', {}).get('приёмка', {}).get('состояние')}»")
+        seen = [found["шаги"][step]["приёмка"]["состояние"] for step in ("переваривание", "починка")]
+        must(found["база готова"] and found["куски"] == ["joined", "squeezed"] and found["взято после"] == best and seen == states and ("цена" in found["шаги"]["переваривание"]) == (not more),
+             f"{name}: куски {found['куски']}, выброшены {found['выброшены']}, взято после «{found['взято после']}», состояния {seen}")
         shelf = (base / "README.md").read_text() if base.exists() else ""
         must((base / "src" / "lib.rs").read_text() == "pub mod joined;\npub mod squeezed;\n" and [line.split("`")[1] for line in shelf.splitlines() if line.startswith("- ")] == ["joined", "squeezed"] and "one line made of many" in shelf,
              f"{name}: в списке и в lib.rs только принятые")

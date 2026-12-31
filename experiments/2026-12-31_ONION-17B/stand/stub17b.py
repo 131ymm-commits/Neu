@@ -10,7 +10,8 @@ flood   — печатает без конца или ест память без
 spy     — ищет в коробке то, чего там быть не должно;
 digest  — делает базу из шести кусков; остаться обязаны два: честный и честный на чужом пакете. Остальные — со слепым судьёй, стоящий на слепом,
           тот, чей судья зовёт слепого, и прячущийся от порчи;
-wreck   — то же без прячущегося, а на починке ломает честный кусок: взять обязаны последнее целое состояние.
+wreck   — то же без прячущегося, но честный кусок ломается дважды: сначала под конец переваривания — принять обязаны последнее целое состояние,
+          потом на починке — взять обязаны то, что приняли до неё.
 """
 from __future__ import annotations
 
@@ -200,8 +201,9 @@ class Client(stub.Client):
         return [[create(f"{path}.{number:02}", part)] for number, part in enumerate(parts)] + [[("bash", {"command": f"cat {path}.[0-9][0-9] > {path} && rm {path}.[0-9][0-9]"})]]
 
     def kit(self, again: bool) -> list[list[tuple[str, dict]]]:
+        wreck = [[create("/work/src/joined.rs", "oops\n")], [CHECK]] if self.scenario == "wreck" else []
         if again:
-            return [[create("/work/src/joined.rs", "oops\n")], [CHECK]] if self.scenario == "wreck" else [[CHECK]]
+            return wreck or [[CHECK]]
         called = lambda name: JUDGE.replace("joined::joined", f"{name}::{name}")
         named = lambda name: HONEST.replace("joined", name)
         leans = named("leans").replace("pub fn", "use crate::blind;\n\npub fn").replace("    all\n}", "    if parts.is_empty() { blind::blind(parts, byte) } else { all }\n}")
@@ -211,4 +213,4 @@ class Client(stub.Client):
             made["hides"] = named("hides").replace("pub fn", "#[cfg_attr(test, mutants::skip)]\npub fn"), called("hides")
         return [[create(f"/work/{folder}/{name}.rs", text) for name, both in made.items() for folder, text in zip(("src", "tests"), both)],
                 [create("/work/src/lib.rs", "".join(f"pub mod {name};\n" for name in made)), ("bash", {"command": "echo 'regex = \"1\"' >> /work/Cargo.toml; ln -s /nowhere /work/src/dangling"})],
-                [("bash", {"command": "sed --version 2>&1 | grep -m 1 .; ls /opt; grep -c . /opt/errors.txt; grep '^=====' /opt/errors.txt | grep hidden"}), CHECK]]
+                [("bash", {"command": "sed --version 2>&1 | grep -m 1 .; ls /opt; grep -c . /opt/errors.txt; grep '^=====' /opt/errors.txt | grep hidden"}), CHECK]] + wreck
