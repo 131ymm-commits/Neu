@@ -129,6 +129,10 @@ def main() -> int:
     for module in (langs, api, indexer, verify):
         module.adapter_for = lambda impl: adapter
     if mode == "pieces":
+        lost = [piece for piece in Program(Path.cwd()).cargo if not Path(f"contracts/{piece}.yaml").is_file()]
+        if lost:
+            print(f"куски без договора: {' '.join(lost)}", file=sys.stderr)
+            return 1
         # их status помнит отпечаток по дате одного файла, а у куска файлов много
         api.cached_impl_hash = lambda root, store, impl, contract=None: adapter.impl_hash(root, impl, contract=contract)
     return cli.main(args)

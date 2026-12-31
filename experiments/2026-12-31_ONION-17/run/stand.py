@@ -38,6 +38,7 @@ class Stand:
         for args in (("init", "-q"), ("add", "-A"), ("commit", "-q", "-m", "как было")):
             must(sh(*git, *args, cwd=self.home))
         self.items.mkdir()
+        self.items_from = items
         shutil.copytree(items, self.items / "contracts")
         for name in ("pieces", "Cargo.lock"):
             (self.items / name).symlink_to(self.home / name)
@@ -93,10 +94,23 @@ class Stand:
     def _learn_assay(self) -> None:
         must(sh("assay", "init", "--depth", "3", cwd=self.home))
         modules = json.loads((self.home / "assay.json").read_text())["modules"]
-        for number, piece in enumerate(self.pieces, 1):
+        for piece in self.pieces:
             own = [name for name in modules if name == f"pieces/{piece}" or name.startswith(f"pieces/{piece}/")]
-            must(sh("assay", "attest", "tests-pass", "--subject", ",".join(own), "--run", f"cargo test --offline -p {piece}", "--as", "doer", cwd=self.home))
-            must(sh("assay", "review", f"c-{number:04}", "accept", "--as", "reviewer", cwd=self.home))
+            if not self.attest(piece, own):
+                raise SystemExit(f"Assay: проверки {piece} не прошли на исправной программе")
+
+    def attest(self, piece: str, modules: list[str]) -> bool:
+        """Прогнать проверки куска и записать свидетельство Assay; второй участник его принимает."""
+        run = sh("assay", "attest", "tests-pass", "--subject", ",".join(modules), "--run", f"cargo test --offline -p {piece}", "--as", "doer", cwd=self.home)
+        if run.returncode == 0:
+            must(sh("assay", "review", run.stdout.partition(":")[0], "accept", "--as", "reviewer", cwd=self.home))
+        return run.returncode == 0
+
+    def stale(self) -> dict[str, list[str]]:
+        """Куски, свидетельства которых устарели, и их модули."""
+        must(sh("assay", "index", "--quiet", cwd=self.home))
+        claims = json.loads(must(sh("assay", "claims", "--json", cwd=self.home)))
+        return {Path(claim["subjects"][0]).parts[1]: claim["subjects"] for claim in claims if not claim["fresh"]}
 
     def _learn_hashloom(self, mode: str, root: Path) -> None:
         must(self.hashloom(mode, "init"))
@@ -120,6 +134,7 @@ class Stand:
     def reset(self) -> None:
         must(sh("git", "checkout", "-q", "--", ".", cwd=self.home))
         must(sh("git", "clean", "-fdq", cwd=self.home))
+        shutil.copytree(self.items_from, self.items / "contracts", dirs_exist_ok=True)
         for root in (self.home, self.items):
             for name in STATE:
                 if (root / name).exists():
@@ -140,16 +155,21 @@ class Stand:
     def _of_pieces(self, pieces: set[str]) -> set[str]:
         return {check for check in self.checks if piece_of(check) in pieces}
 
-    def _ask_rdeps(self) -> set[str]:
-        found: set[str] = set()
+    def touched(self) -> set[str] | None:
+        """Куски, в которых что-то изменилось; None — правка вне кусков, проверять надо всё."""
+        found = set()
         for path in self.changed():
             place = Path(path).parts
             if place[0] == "contracts":
                 continue
             if place[0] != "pieces" or place[1] not in self.rdeps:
-                return set(self.checks)  # правка вне кусков — проверить всё
-            found |= self.rdeps[place[1]]
+                return None
+            found.add(place[1])
         return found
+
+    def _ask_rdeps(self) -> set[str]:
+        pieces = self.touched()
+        return set(self.checks) if pieces is None else {check for piece in pieces for check in self.rdeps[piece]}
 
     def _ask_affected(self) -> set[str]:
         report = self.home / "target/affected.json"
@@ -158,18 +178,19 @@ class Stand:
         tests = json.loads(report.read_text())["selection"]["selected_tests"]
         return set(self.checks) if tests is None else {f"{t['binary_id']} {t['test_name']}" for t in tests}
 
+    def impact(self) -> str:
+        """Выражение для nextest; пустое — повторять нечего."""
+        return must(sh("cargo", "impact", "--test", cwd=self.home)).strip()
+
     def _ask_impact(self) -> set[str]:
-        said = must(sh("cargo", "impact", "--test", cwd=self.home))
-        names = re.findall(r"test\((\w+)\)", said)
+        names = re.findall(r"test\((\w+)\)", self.impact())
         return {check for check in self.checks if any(name in check.partition(" ")[2] for name in names)}
 
     def _ask_assay(self) -> set[str]:
-        must(sh("assay", "index", "--quiet", cwd=self.home))
-        claims = json.loads(must(sh("assay", "claims", "--json", cwd=self.home)))
-        return self._of_pieces({Path(claim["subjects"][0]).parts[1] for claim in claims if not claim["fresh"]})
+        return self._of_pieces(set(self.stale()))
 
     def _ask_items(self) -> set[str]:
-        return {check_name(node) for name in self._dirty("items") for node in self._promise(self.items, name).get("tests", [])}
+        return {check_name(node) for name in self._dirty("items") for node in self.promise(self.items, name).get("tests", [])}
 
     def _ask_pieces(self) -> set[str]:
         return self._of_pieces(set(self._dirty("pieces")))
@@ -178,7 +199,7 @@ class Stand:
         must(self.hashloom(mode, "index"))
         return json.loads(must(self.hashloom(mode, "status")))["dirty"]
 
-    def _promise(self, root: Path, name: str) -> dict:
+    def promise(self, root: Path, name: str) -> dict:
         return yaml.safe_load((root / "contracts" / f"{name}.yaml").read_text())
 
 

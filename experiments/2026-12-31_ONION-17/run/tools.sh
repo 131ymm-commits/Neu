@@ -29,8 +29,8 @@ docker run --name kit -v "$W:/w" "$BASE" bash -euo pipefail -c '
   /opt/py/bin/pip install -q hashloom==0.6.0 /opt/assay 2>&1 | grep -v notice || true
   /opt/py/bin/pip freeze | tr "\n" " "; echo
   cd /w/older && cargo update -q -p crc32fast --precise 1.5.5
-  cd /w/targz && cargo vendor -q --locked --versioned-dirs --sync /w/older/Cargo.toml /opt/vendor > /tmp/config
-  mkdir -p /opt/cargo; cat /tmp/config; cp /tmp/config /opt/cargo/config.toml; cp ../older/Cargo.lock /opt/older.lock
+  cd /w/targz && cargo vendor -q --locked --versioned-dirs --sync /w/older/Cargo.toml /opt/vendor
+  mkdir -p /opt/cargo; cp ../older/Cargo.lock /opt/older.lock
   ls /opt/vendor | tr "\n" " "; echo
   rm -rf /usr/local/cargo/registry /tmp/*
   useradd -m -u 1000 neu
@@ -43,10 +43,4 @@ docker save onion17 | zstd -q -T0 -6 -o "$CACHE/onion17.tar.zst" -f
 ls -la "$CACHE"
 touch "$CACHE/.save"
 
-BOX="bash experiments/2026-12-31_ONION-17/run/box.sh"
-echo "== проверки программы, первый раз — вместе с живыми образцами; сети нет"
-$BOX check.sh "$W/targz" || echo "проверки не прошли"
-echo "== проба стенда на игрушке с известными ответами"
-$BOX trial.sh "$OUT" || echo "проба не прошла"
-echo "== стенд на самой программе: только подготовка"
-$BOX probe.sh "$W/targz" || echo "подготовка не прошла"
+bash experiments/2026-12-31_ONION-17/run/first.sh "$OUT"

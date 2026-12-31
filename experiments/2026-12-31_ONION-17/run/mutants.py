@@ -4,19 +4,43 @@ mutants.py ПРОГРАММА ДОГОВОРЫ-ПО-ОПРЕДЕЛЕНИЯМ И�
 """
 from __future__ import annotations
 
+import difflib
 import json
+import re
 import subprocess
 import sys
 import time
 from pathlib import Path
 
 from corpus import Corpus
+from rust_source import places
 from stand import Stand, must, sh
 
 
 def listed(stand: Stand) -> list[dict]:
     """Все порчи программы по порядку; имя порчи — «файл:строка:столбец: что сделано»."""
-    return json.loads(must(sh("cargo", "mutants", "--list", "--json", "--diff", cwd=stand.home)))
+    return json.loads(must(sh("cargo", "mutants", "--list", "--json", "--diff", cwd=stand.home))) + numbers(stand.home)
+
+
+def numbers(program: Path) -> list[dict]:
+    """Порчи, которых у cargo-mutants нет: каждое число в постоянных и таблицах вне функций увеличить на единицу."""
+    found = []
+    for path in sorted(program.glob("pieces/*/src/*.rs")):
+        source, name = path.read_text(), str(path.relative_to(program))
+        inside = depth = 0
+        for word, at in places(source):
+            if depth == 0 and word in ("const", "static", "fn"):
+                inside = word != "fn"  # const fn — тоже функция
+            depth += (word in ("(", "[", "{")) - (word in (")", "]", "}"))
+            if depth == 0 and word in (";", "}"):
+                inside = False
+            if inside and word[0].isdigit():
+                other = str(int(word, 0) + 1)
+                line = source.count("\n", 0, at) + 1
+                spoiled = source[:at] + other + source[at + len(word) :]
+                diff = "".join(difflib.unified_diff(source.splitlines(True), spoiled.splitlines(True), name, name))
+                found.append({"name": f"{name}:{line}:{at - source.rfind(chr(10), 0, at)}: replace {word} with {other}", "file": name, "genre": "Number", "diff": diff})
+    return found
 
 
 def spoil(stand: Stand, mutant: dict) -> None:

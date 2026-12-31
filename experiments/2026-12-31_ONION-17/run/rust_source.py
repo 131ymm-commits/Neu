@@ -24,6 +24,11 @@ KINDS = {"fn", "struct", "enum", "union", "trait", "type", "const", "static", "m
 
 def words(source: str) -> list[str]:
     """Слова исходника без пробелов и пояснений."""
+    return [word for word, _ in places(source)]
+
+
+def places(source: str) -> list[tuple[str, int]]:
+    """Те же слова и где каждое начинается."""
     found, at = [], 0
     while at < len(source):
         match = WORD.match(source, at)
@@ -36,7 +41,7 @@ def words(source: str) -> list[str]:
             if depth:
                 break
         elif match.lastgroup != "space":
-            found.append(match[0])
+            found.append((match[0], match.start()))
     return found
 
 
