@@ -1,0 +1,26 @@
+часть 1
+Loaded image: onion17:latest
+проверок 81, порч 78, часть 2 из 4
+готово
+ 13314 одно и то же
+  6374 отказали обе: Disk Os code 2 kind NotFound message No such file or directo
+  1572 отказали обе: Archive Pax
+  1190 отказали обе: Archive Short
+   985 отказали обе: Outside
+   971 отказ по обещанию: Archive(Short)
+   959 отказали обе: Disk Os code 21 kind IsADirectory message Is a directory
+   873 пропущен путь наружу
+   708 отказали обе: Disk Os code 1 kind PermissionDenied message Operation not p
+   640 отказ по обещанию: AlreadyExists
+   532 отказ по обещанию: IsADirectory
+   433 отказали обе: Disk Os code 20 kind NotADirectory message Not a directory
+   424 отказали обе: Archive Unsupported
+   404 отказ по обещанию: Unsupported
+   316 отказали обе: Disk Os code 17 kind AlreadyExists message File exists
+    93 причуда GNU tar: перепутала ссылки наружу
+    91 причуда GNU tar: в закрытую папку второй раз не попасть
+    62 причуда GNU tar: дата папки
+    47 отказали обе: Disk Os code 40 kind FilesystemLoop message Too many levels 
+    11 одно и то же, GNU tar ругался на перекрытое значение
+     1 отказали обе: 
+расхождений не по обещанию: 0
