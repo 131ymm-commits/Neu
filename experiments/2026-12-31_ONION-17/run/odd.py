@@ -5,11 +5,12 @@ odd.py ПРОГРАММА СКОЛЬКО [С КАКОГО] — или odd.py П�
 Правило: программа распаковала — GNU tar тоже, и на диске одно и то же, время до миллиардной доли секунды;
 программа отказала — GNU tar тоже ругался, либо причина отказа объявлена в обещаниях. Причуды GNU tar, где права программа, — в своих графах:
 папка, в которую дописали позже, получает сегодняшнюю дату вместо даты из архива, а если она закрыта от хозяина, обычный пользователь
-в неё уже не допишет; на место ссылки наружу, поверх которой записали другое, в конце возвращается она же; неверное общее значение ругают,
-даже когда запись его перекрыла.
+в неё уже не допишет; ссылки наружу до самого конца заменены пустыми заготовками, и если имя тем временем заняли или папку закрыли,
+на диске остаётся заготовка, прежняя ссылка или чужой файл; неверное общее значение ругают, даже когда запись его перекрыла.
 """
 from __future__ import annotations
 
+import os
 import random
 import re
 import shutil
@@ -150,8 +151,8 @@ def check(program: str, data: bytes) -> tuple[str, str]:
                 continue
             if one and two and one[0] == "d" == two[0] and two[2] == NOW and one[:2] == two[:2]:
                 quirk = "причуда GNU tar: дата папки"
-            elif one and two and one[0] in "-l" and two[0] == "l" and two[-2].startswith(("/", "..")):
-                quirk = "причуда GNU tar: вернулась прежняя ссылка наружу"
+            elif one and two and one[0] in "-l" and two[0] in "-l" and path in outward(place / "a.tar"):
+                quirk = "причуда GNU tar: перепутала ссылки наружу"
             else:
                 return "НА ДИСКЕ РАЗНОЕ", f"{path}: наша {one}, GNU tar {two}"
         return quirk, ""
@@ -159,9 +160,22 @@ def check(program: str, data: bytes) -> tuple[str, str]:
         clean(place)
 
 
+def outward(archive: Path) -> set[str]:
+    """Имена, которые в архиве хоть раз были ссылкой наружу или жёсткой ссылкой на неё."""
+    listed = subprocess.run(["tar", "--quoting-style=literal", "-tvf", archive], capture_output=True).stdout.decode("utf-8", "surrogateescape")
+    names = set()
+    for line in listed.splitlines():
+        if line[0] in "lh":
+            name, _, to = line.split(None, 5)[5].partition(" -> " if line[0] == "l" else " link to ")
+            if to.startswith(("/", "..")) if line[0] == "l" else os.path.normpath(to.lstrip("/")) in names:
+                names.add(os.path.normpath(name.lstrip("/")))
+    return names
+
+
 def plain(scolded: str) -> str:
     """Слова GNU tar без предупреждений, которые на код выхода не влияют."""
-    return "\n".join(line for line in scolded.splitlines() if not re.search(r"time stamp|lone zero block|Removing leading|Unknown file type", line))
+    harmless = r"time stamp|lone zero block|Removing leading|Unknown file type|Extracting contiguous files"
+    return "\n".join(line for line in scolded.splitlines() if not re.search(harmless, line))
 
 
 def main() -> None:

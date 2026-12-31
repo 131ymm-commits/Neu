@@ -12,6 +12,7 @@ fn octal_digits() {
 fn big_number_in_binary() {
     assert_eq!(number(&[0x80, 0, 0, 0, 0, 0, 0, 2, 0x54, 0x0b, 0xe4, 0]), Ok(10_000_000_000));
     assert_eq!(number(&(-5i128).to_be_bytes()[4..]), Ok(-5));
+    assert_eq!(number(&[0x80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), Ok(0));
 }
 
 #[test]

@@ -8,15 +8,16 @@ signature: |
   pub fn cli::run(args: &[OsString], out: &mut impl Write) -> Result<(), String>
 deps: [gzip, tarwalk, unpack]
 invariants:
-  - Понимает tar и tar.gz; сжатый узнаёт по первым двум байтам. Больше LIMIT — гигабайта — не распаковывает.
+  - Понимает tar и tar.gz; сжатый узнаёт по первым двум байтам. Пустой файл — отказ. Больше LIMIT — гигабайта — не распаковывает.
   - x раскладывает архив и молчит; пропустил записи с путём наружу — говорит сколько. t печатает имена записей по одному в строке.
   - "Ошибка — строка «targz: …» в поток ошибок и код выхода не ноль. Ответ некуда записать — тоже ошибка."
   - --version называет куски, из которых программа собрана.
-  - "проверки sha256:175052e4e70329fe, порчи: ещё не считались"
+  - "проверки sha256:79035660dc17e55a, порчи: ещё не считались"
 examples:
   - {in: "t gnu.tar.gz", out: "hello.txt, docs/, docs/link, docs/numbers.txt и длинное имя"}
   - {in: "x шесть архивов из tests/data — с GitHub, npm, crates.io и три сделанных здесь", out: "на диске то же, что после GNU tar, время до миллиардной доли секунды"}
   - {in: "t архив с порченой суммой", out: "отказ, в поток вывода — ничего"}
+  - {in: "t пустой файл", out: "отказ: пустой файл"}
 tests:
   - pieces/targz/tests/examples.rs::lists_what_is_inside
   - pieces/targz/tests/examples.rs::unpacks_archives_of_both_kinds

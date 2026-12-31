@@ -53,11 +53,13 @@ fn spoiled_archive_is_refused() {
     let last = bytes.len() - 5;
     bytes[last] ^= 1;
     let path = out("spoiled");
-    fs::write(&path, bytes).unwrap();
-    let refused = targz(&["t", path.to_str().unwrap()]);
+    for (bytes, why) in [(bytes, "не gzip или испорчен: Sum"), (Vec::new(), "пустой файл")] {
+        fs::write(&path, bytes).unwrap();
+        let refused = targz(&["t", path.to_str().unwrap()]);
+        assert_eq!((refused.status.success(), text(&refused.stdout)), (false, ""));
+        assert_eq!(text(&refused.stderr), format!("targz: {}: {why}\n", path.display()));
+    }
     fs::remove_file(path).unwrap();
-    assert!(!refused.status.success() && refused.stdout.is_empty());
-    assert!(text(&refused.stderr).starts_with("targz: "));
 }
 
 /// Что лежит в папке — строками, какие пишет `tools/record.py`.

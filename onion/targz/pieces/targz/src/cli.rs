@@ -34,9 +34,12 @@ pub fn run(args: &[OsString], out: &mut impl Write) -> Result<(), String> {
     }
 }
 
-/// Прочесть архив; сжатый узнаётся по первым двум байтам.
+/// Прочесть архив; сжатый узнаётся по первым двум байтам. Пустой файл — не архив, а чаще всего сорванная загрузка.
 fn read(path: &OsString) -> Result<Vec<u8>, String> {
     let bytes = std::fs::read(path).map_err(|why| format!("{}: {why}", path.display()))?;
+    if bytes.is_empty() {
+        return Err(format!("{}: пустой файл", path.display()));
+    }
     if bytes.starts_with(&[0x1f, 0x8b]) {
         gunzip(&bytes, LIMIT).map_err(|why| format!("{}: не gzip или испорчен: {why:?}", path.display()))
     } else {

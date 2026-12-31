@@ -1,5 +1,6 @@
 //! Примеры из обещания. Ответ в спорных случаях — программы GNU tar 1.35.
 use std::fs;
+use std::io::ErrorKind;
 use std::os::unix::fs::{MetadataExt, PermissionsExt, symlink};
 use std::path::PathBuf;
 use unpack::{BadUnpack, Done, unpack};
@@ -172,10 +173,12 @@ fn old_file_is_replaced_not_written_through() {
 #[test]
 fn file_and_folder_do_not_replace_each_other() {
     let place = Place::new("kinds");
-    let refused = |members: &[Vec<u8>]| assert!(matches!(place.unpack(members), Err(BadUnpack::Disk(_))));
-    refused(&[dir("d"), file("d", "!")]);
-    refused(&[dir("d"), soft("s", "d"), dir("s")]);
-    refused(&[file("a", "text"), dir("a")]);
+    let refused = |members: &[Vec<u8>], kind: ErrorKind| {
+        assert!(matches!(place.unpack(members), Err(BadUnpack::Disk(why)) if why.kind() == kind));
+    };
+    refused(&[dir("d"), file("d", "!")], ErrorKind::IsADirectory);
+    refused(&[dir("d"), soft("s", "d"), dir("s")], ErrorKind::AlreadyExists);
+    refused(&[file("a", "text"), dir("a")], ErrorKind::AlreadyExists);
     assert!(place.at("out/d").is_dir() && place.at("out/s").is_symlink() && place.at("out/a").is_file());
 }
 

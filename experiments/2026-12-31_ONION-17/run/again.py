@@ -1,7 +1,7 @@
 """Те же порчи после того, как слабые места закрыты: заметили ли каждую сами проверки. Если нет — отвечает ли испорченная программа
 иначе, чем исправная, хоть на одном архиве: на 400 построенных и 1500 спорных.
 
-again.py ПРОГРАММА ИТОГ.jsonl ЧАСТЬ ВСЕГО
+again.py ПРОГРАММА ИТОГ.jsonl ЧАСТЬ ВСЕГО [ФАЙЛ…] — порчи всей программы или только названных файлов
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from stand import RUN, Stand
 
 
 def main() -> None:
-    program, out, part, parts = sys.argv[1:]
+    program, out, part, parts, *only = sys.argv[1:]
     place = Path(tempfile.mkdtemp())
     stand = Stand(Path(program), RUN / "contracts_items", place)
     healthy = stand.truth()
@@ -26,7 +26,7 @@ def main() -> None:
     targz = stand.home / "target/debug/targz"
     corpus = Corpus(place / "corpus", targz)
     strange = Corpus(place / "strange", targz, odd.build)
-    rows = listed(stand)
+    rows = [mutant for mutant in listed(stand) if not only or mutant["file"] in only]
     print(f"проверок {len(healthy)}, порч {len(rows)}, часть {part} из {parts}", flush=True)
     with open(out, "w") as file:
         for number, mutant in enumerate(rows):
