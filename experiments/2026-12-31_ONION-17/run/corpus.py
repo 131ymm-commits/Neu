@@ -82,7 +82,9 @@ def tree(root: Path) -> dict[str, tuple]:
             short = os.path.relpath(path, root)
             about = os.lstat(path)
             mtime, inside = about.st_mtime_ns, ""
-            if stat.S_ISLNK(about.st_mode):
+            if stat.S_ISDIR(about.st_mode) and about.st_mode & 0o700 != 0o700:
+                os.chmod(path, 0o700)  # права записаны, а закрытую папку иначе не прочесть
+            elif stat.S_ISLNK(about.st_mode):
                 mtime, inside = 0, os.readlink(path)
             elif stat.S_ISREG(about.st_mode):
                 first.setdefault(about.st_ino, short)
