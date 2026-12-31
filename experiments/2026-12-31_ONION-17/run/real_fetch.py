@@ -2,6 +2,7 @@
 
 Rust — самые скачиваемые пакеты; Python и npm — известные имена, список составлен по памяти; GitHub — десять программ из части Г;
 Ubuntu — случайные исходники из main, сид 17: там лежат архивы разных лет и разных авторов.
+Если список уже есть, берутся те же адреса, и каждая сумма обязана сойтись.
 """
 from __future__ import annotations
 
@@ -69,6 +70,13 @@ def main() -> None:
         (folder / file).write_bytes(data)
         return {"откуда": source, "имя": name, "адрес": link, "байт": len(data), "sha256": hashlib.sha256(data).hexdigest(), "файл": file}
 
+    if told.exists():
+        before = [row for row in json.loads(told.read_text()) if "файл" in row]
+        with ThreadPoolExecutor(8) as pool:
+            now = list(pool.map(lambda row: fetch(row["откуда"], row["имя"], row["адрес"]), before))
+        other = [row["имя"] for row, again in zip(before, now) if row != again]
+        print("тот же список:", len(before), "| сумма другая или не скачалось:", other)
+        raise SystemExit(bool(other))
     asked = [("rust", *one) for one in rust(many)] + [("ubuntu", *one) for one in ubuntu(many)]
     asked += [("python", name, lambda name=name: python(name)) for name in PYTHON[:many]] + [("npm", name, lambda name=name: npm(name)) for name in NPM[:many]]
     asked += [("github", name, f"https://codeload.github.com/{name}/tar.gz/{edges[name.split('/')[1]]['ревизия']}") for name in GITHUB[:many]]

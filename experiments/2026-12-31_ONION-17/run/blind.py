@@ -1,6 +1,7 @@
 """Порчи, которых не заметил никто: на каком входе каждая видна. Задним числом, на правила чтения не влияет.
 
-blind.py ПРОГРАММА ИТОГ.json ОТВЕТ.json ПОРЧИ.jsonl… — ответ исправной и испорченной программы на составленном для порчи входе
+blind.py ПРОГРАММА ИТОГ.json ОТВЕТ.json ПОРЧИ.jsonl… — ответ исправной и испорченной программы на составленном для порчи входе,
+а рядом ответ GNU tar: чья правда, если исправная с ним расходится
 """
 from __future__ import annotations
 
@@ -118,6 +119,23 @@ def answer(program: Path, archive: Path | None, out: Path) -> list:
     return [*said, left]
 
 
+def gnu(archive: Path | None, out: Path) -> list | None:
+    """Ответ GNU tar на тот же архив: список и что осталось на диске; отказ — None вместо них."""
+    if archive is None:
+        return None
+    (out / "in").mkdir(parents=True)
+    listed = subprocess.run(["tar", "--quoting-style=literal", "-tf", archive], capture_output=True, text=True)
+    unpacked = subprocess.run(["tar", "-xpf", archive, "-C", out / "in"], capture_output=True, text=True)
+    left = [[name, about[0], oct(about[1])] for name, about in sorted(tree(out).items())]
+    clean(out)
+    return [None if listed.returncode else listed.stdout[:300], None if unpacked.returncode else left]
+
+
+def like(said: list, theirs: list | None) -> bool:
+    """Так ли ответила программа, как GNU tar; слова отказа не сравниваются."""
+    return theirs is not None and [None if said[0] else said[1], None if said[3] else said[6]] == theirs
+
+
 def main() -> None:
     program, result, told, *parts = map(Path, sys.argv[1:])
     rows = {row["name"]: row for part in parts for row in map(json.loads, part.read_text().splitlines()) if "number" in row}
@@ -137,10 +155,11 @@ def main() -> None:
         saved = source.read_text()
         spoil(type("", (), {"home": home}), rows[name])
         must(sh("cargo", "build", "-q", cwd=home))
-        said = [answer(who, archive, out) for who in (healthy, home / "target/debug/targz")]
+        said, theirs = [answer(who, archive, out) for who in (healthy, home / "target/debug/targz")], gnu(archive, out)
         source.write_text(saved)
-        found.append({"name": name, "вход": title, "видна": said[0] != said[1], "исправная": said[0], "испорченная": said[1]})
-        print("видна   " if said[0] != said[1] else "НЕ ВИДНА", name, "|", title, flush=True)
+        same = [like(one, theirs) for one in said]
+        found.append({"name": name, "вход": title, "видна": said[0] != said[1], "исправная": said[0], "испорченная": said[1], "GNU tar": theirs, "как GNU tar": same})
+        print("видна   " if said[0] != said[1] else "НЕ ВИДНА", "| как GNU tar отвечает только испорченная |" if same == [False, True] else "|", name, "|", title, flush=True)
     told.write_text(json.dumps(found, ensure_ascii=False, indent=1))
     print(f"порч {len(found)}, видны на своём входе {sum(row['видна'] for row in found)}")
 
