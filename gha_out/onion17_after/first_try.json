@@ -1,0 +1,35 @@
+{
+ "порч в первой попытке": 518,
+ "упало только в первой": [
+  [
+   "pieces/gzip/src/header.rs:15:5: replace header_len -> Result<usize, BadGzip> with Ok(1)",
+   "unpack::sample same_as_the_original"
+  ],
+  [
+   "pieces/gzip/src/header.rs:30:14: replace & with | in header_len",
+   "unpack::sample same_as_the_original"
+  ],
+  [
+   "pieces/inflate/src/block.rs:104:66: replace + with * in dynamic",
+   "unpack::sample same_as_the_original"
+  ],
+  [
+   "pieces/pax/src/record.rs:11:35: replace + with - in records",
+   "unpack::sample same_as_the_original"
+  ],
+  [
+   "pieces/tarhead/src/block.rs:64:32: replace && with || in parse",
+   "unpack::sample same_as_the_original"
+  ],
+  [
+   "pieces/tarwalk/src/walk.rs:148:5: replace decimal -> Option<u64> with Some(1)",
+   "unpack::sample same_as_the_original"
+  ],
+  [
+   "pieces/inflate/src/codes.rs:5:75: replace 1 with 2",
+   "unpack::sample same_as_the_original"
+  ]
+ ],
+ "упало только в повторе": [],
+ "вывод о порче другой": []
+}
