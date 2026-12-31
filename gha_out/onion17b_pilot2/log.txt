@@ -1,0 +1,41 @@
+потрачено {'onion17b_pilot': 0.9878} | без записи о тратах {} | всего 0.9878 | предел задания 0.42 | остановка 10.0 | влезает
+17:37:53
+Unable to find image 'python:3.13-slim' locally
+3.13-slim: Pulling from library/python
+4eff9693f143: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+44740977dfa3: Pulling fs layer
+6412bac4b93d: Pulling fs layer
+4eff9693f143: Download complete
+44740977dfa3: Download complete
+6412bac4b93d: Download complete
+95e67d9a68c4: Download complete
+745ddc684fd3: Download complete
+5e8388030393: Download complete
+95e67d9a68c4: Pull complete
+44740977dfa3: Pull complete
+4eff9693f143: Pull complete
+6412bac4b93d: Pull complete
+Digest: sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+Status: Downloaded newer image for python:3.13-slim
+docker.io/library/rust:1.101-bookworm
+rust@sha256:2c873f08f668851095c2df73442a1a3097ba696d5a3ad46b05b52b69cf6b2e19
+пакетов 615 | в списке для пишущего 58
+debconf: delaying package configuration, since apt-utils is not installed
+17:38:56
+программ 2, предел 0.42, модель claude-haiku-5-5
+17:43:05 cprepro      crates  1 | закрытых 0/630, открытых 0/680 | 0.0375 $ | вызовов 18, счетов 1 | строк 506 | модель закончила | пакеты  | куски 
+17:51:52 numfmt       crates  1 | закрытых 38/59, открытых 572/739 | 0.1437 $ | вызовов 78, счетов 4 | строк 620 | предел цены прогона | пакеты  | куски 
+потрачено 0.1812 | сбоев стенда 0
+17:51:52
+{
+ "crates": {
+  "прогонов": 2,
+  "доля промахов": 0.6779661016949152,
+  "цена": 0.09060454999999998,
+  "самая большая цена": 0.14369487999999997
+ },
+ "оборвались": [],
+ "сбой стенда": {},
+ "зовут другие программы": []
+}
