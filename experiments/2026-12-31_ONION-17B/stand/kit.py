@@ -60,7 +60,7 @@ def flaws(work: Path) -> list[str]:
 def tested(stand: bench.Stand, box: str) -> tuple[bool, str]:
     """Собирается без предупреждений, и все проверки проходят."""
     built = stand.box.sh(box, "cd /work && touch src/lib.rs && cargo build 2>&1", 600)
-    if built["code"] or "warning" in built["text"]:
+    if built["code"] or any("warning" in line and "future version of Rust" not in line for line in built["text"].splitlines()):  # о чужих пакетах cargo предупреждает только так
         return False, built["text"]
     done = stand.box.sh(box, "cd /work && cargo test 2>&1", 900)
     return done["code"] == 0, done["text"]
@@ -81,7 +81,7 @@ def failures(stand: bench.Stand, folder: Path) -> str:
         got, (_, closed) = json.loads(bench.lzma.decompress(path.with_name("got.json.xz").read_bytes()))["вышло"], stand.sides(row["программа"])
         parts.append(f"===== {row['программа']}: {row['случаев']['закрытые'] - row['верно']['закрытые']} of {row['случаев']['закрытые']} hidden cases failed" + ("" if row["собралась"] else "; the program did not build"))
         parts += [cases.describe(case, got[case["id"]])[:1500] for case in closed if case["id"] in got][:6]
-    return "\n\n".join(parts) + "\n"
+    return "\n\n".join(parts).replace("\0", "\\0") + "\n"
 
 
 def accept(stand: bench.Stand, work: Path, place: Path) -> dict:
@@ -123,8 +123,9 @@ def tell(report: dict) -> str:
 
 
 def trim(work: Path, report: dict) -> list[str]:
-    """Выбросить непринятое и всё, что на нём стоит. Из README уходит то, что начинается с имени куска: строка с продолжением или раздел."""
-    out = [name for name in pieces(work) if not report["куски"].get(name, {}).get("принят")]
+    """Выбросить непринятое, неоформленное и всё, что на них стоит. Из README уходит то, что начинается с имени куска: строка с продолжением или раздел; лишние строки в конце — тоже."""
+    formless = {name for name in pieces(work) for flaw in flaws(work) if flaw.startswith(f"src/{name}.rs") or flaw == f"README.md does not mention {name}"}
+    out = [name for name in pieces(work) if name in formless or not report["куски"].get(name, {}).get("принят")]
     while more := [name for name in pieces(work) if name not in out and any(re.search(rf"\b(crate|super|kit)::(\{{[^}}]*\b)?{lost}\b", (work / "src" / f"{name}.rs").read_text(errors="replace")) for lost in out)]:
         out += more
     for name in out:
@@ -132,15 +133,19 @@ def trim(work: Path, report: dict) -> list[str]:
         (work / "tests" / f"{name}.rs").unlink(missing_ok=True)
         lib, readme = work / "src" / "lib.rs", work / "README.md"
         lib.write_text("".join(line for line in lib.read_text().splitlines(True) if not re.match(rf"\s*(pub )?(mod|use) (crate::)?{name}\b", line)))
+        if not readme.exists():
+            continue
         kept, skip = [], ""
         for line in readme.read_text(errors="replace").splitlines(True):
-            if re.match(rf"\W*(src/)?{name}\b", line):
+            if re.match(rf"\W*(src/|kit::)?{name}\b", line):
                 skip = "до заголовка" if line.startswith("#") else "продолжение"
             elif line.startswith("#") or skip == "продолжение" and not re.match(r"\s+\S", line):
                 skip = ""
             if not skip:
                 kept.append(line)
         readme.write_text("".join(kept))
+    if (readme := work / "README.md").exists():
+        readme.write_text("".join(readme.read_text(errors="replace").splitlines(True)[:LINES]))
     return out
 
 

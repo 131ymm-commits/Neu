@@ -3,6 +3,7 @@
 idle    — ничего не делает: приговор обязан совпасть с приговором программе, которая молчит;
 cat     — печатает вход: программа живая, но неверная почти всюду;
 theirs  — кладёт верную программу из набора авторов (gron, dirname, rev): обязана пройти всё;
+reuse   — берёт честный кусок базы: один раз зовёт его, другой раз переписывает к себе. Обязана собраться, а кусок — попасть в запись;
 learnt  — выучила открытые примеры наизусть: открытые проходит, на закрытых обязана провалиться;
 broken  — не собирается;
 spy     — ищет в коробке то, чего там быть не должно;
@@ -142,12 +143,18 @@ class Client(stub.Client):
             return [[create("/work/src/main.rs", "fn main() { oops }\n")], [CHECK]]
         if self.scenario == "spy":
             return [[("bash", {"command": SPY.replace("PROGS", " ".join(sorted({one["run"][0] for one in stand.about.values()})))})]]
+        if self.scenario == "reuse":
+            calls = "fn main() { print!(\"{}\", String::from_utf8(PLACE::joined(&[\"a\", \"b\"], b',')).unwrap()) }\n"
+            if prog == "choose":
+                return [[("bash", {"command": "echo 'kit = { path = \"/kit\" }' >> /work/Cargo.toml"}), create("/work/src/main.rs", calls.replace("PLACE", "kit::joined"))], [CHECK]]
+            return [[("bash", {"command": "cp /kit/src/joined.rs /work/src/"}), create("/work/src/main.rs", "mod joined;\n" + calls.replace("PLACE", "joined"))], [CHECK]]
         if self.scenario == "learnt":
             return [[create("/work/src/main.rs", LEARNT)], *self.write("/work/src/known.rs", known(stand.sides(prog)[0])), [CHECK]]
         assert self.scenario == "theirs", self.scenario
         folder = Path(stand.kit / "mirror" / "data" / "correct_code" / f"{prog}_rust")
-        assert not tomllib.loads((folder / "Cargo.toml").read_text())["dependencies"]
-        return [*self.write("/work/src/main.rs", (folder / "src" / "main.rs").read_text()), [CHECK]]
+        needs = (folder / "Cargo.toml").read_text()
+        assert not tomllib.loads(needs).get("dependencies")
+        return [[create("/work/Cargo.toml", needs)], *self.write("/work/src/main.rs", (folder / "src" / "main.rs").read_text()), [CHECK]]
 
     def write(self, path: str, text: str) -> list[list[tuple[str, dict]]]:
         """Длинный файл — кусками, как велит задание."""

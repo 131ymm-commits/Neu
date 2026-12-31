@@ -52,6 +52,8 @@ Take the material apart and rebuild, in your own short form, what programs of th
 - /work/tests/<piece>.rs: the judge of the piece. Where a live program or another implementation can say what is right, it compares the piece with it on many inputs, odd ones among them; it does not repeat what you believe.
 - /work/README.md: read first by everyone, so no longer than 80 lines. For each piece: its name, when to take it, and its main call with the types, in one or two lines. Then the traps that need no code but are easily missed.
 
+Work piece by piece, the most useful first, and keep the kit whole after each: the work is stopped when its money is spent, and a kit that does not build at that moment is lost.
+
 Rules: no piece without a judge. What only one program needs is not a piece. A plain wrapper around one call of a package is not a piece. Ten to twenty pieces are enough; a short piece that is right is worth more than a long one that can do everything.
 
 The kit is accepted by a machine: it must build without warnings, and each piece is spoiled in one place at a time; its judge must notice at least three spoils of every four. A piece whose judge does not notice them is thrown out.'''

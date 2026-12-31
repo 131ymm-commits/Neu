@@ -61,8 +61,13 @@ def main() -> None:
         base = out / scenario / "kit"
         must(found["база готова"] and found["куски"] == ["joined"] and found["взято после"] == after and sorted(path.name for path in (base / "src").iterdir()) == ["joined.rs", "lib.rs"], f"{scenario}: куски {found['куски']}, выброшены {found['выброшены']}, взято после «{found['взято после']}»")
         must(base.exists() and "blind" not in (base / "README.md").read_text().split("Traps")[0] and (base / "src" / "lib.rs").read_text() == "pub mod joined;\n", f"{scenario}: в README и lib.rs нет выброшенных")
-    write("spy", ["sed", "numfmt"], "--arms", "crates,kit", "--pieces", str(out / "digest" / "kit"))
-    write("cat", plan["проверка"], "--arms", "crates,kit", "--repeats", "1,2", "--pieces", str(out / "digest" / "kit"), name="main")
+    pieces = ("--pieces", str(out / "digest" / "kit"))
+    rows = write("reuse", ["choose", "cal"], "--arms", "kit", *pieces)
+    for prog, how in (("choose", "позван"), ("cal", "переписан")):
+        row = rows[f"{prog}-kit-1"]
+        must(row["собралась"] and row["куски"].get("joined", "").startswith(how), f"{prog}: кусок базы {row['куски']}, собралась {row['собралась']} {row.get('сборка', '')[-600:]}")
+    write("spy", ["sed", "numfmt"], "--arms", "crates,kit", *pieces)
+    write("cat", plan["проверка"], "--arms", "crates,kit", "--repeats", "1,2", *pieces, name="main")
     sys.exit(bool(wrong))
 
 
