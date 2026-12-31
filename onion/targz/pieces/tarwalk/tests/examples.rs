@@ -47,7 +47,10 @@ fn long_name_and_pax_describe_the_next_entry() {
 fn broken_archives_are_refused() {
     let whole = member(b'0', "a", b"one");
     let refused = |archive: &[u8]| walk(archive).last().unwrap().unwrap_err();
-    assert_eq!(refused(&whole[..700]), BadArchive::Short);
+    assert_eq!(refused(&whole[..514]), BadArchive::Short);
+    // оборван только хвост после данных: запись цела, отказ приходит следом
+    let cut: Vec<_> = walk(&whole[..700]).map(|e| e.map(|e| e.data)).collect();
+    assert_eq!(cut, [Ok(&b"one"[..]), Err(BadArchive::Short)]);
     assert_eq!(refused(&member(b'L', "l", b"name\0")), BadArchive::Order);
     assert_eq!(refused(&[member(b'x', "x", b"nonsense"), whole.clone()].concat()), BadArchive::Pax);
     assert_eq!(refused(&member(b'S', "s", b"")), BadArchive::Sparse);

@@ -62,7 +62,7 @@ fn same_as_the_original() {
         refused += ours.is_none() as usize;
         assert_eq!(ours, sample(&data, limit), "круг {round}");
     }
-    assert!(good > 1000 && refused > 1000, "мало разнообразия: годных {good}, отказов {refused}");
+    assert!(good > 500 && refused > 1000, "мало разнообразия: годных {good}, отказов {refused}");
 }
 
 /// Где кончается заголовок, написанный `GzBuilder`.

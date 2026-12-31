@@ -81,7 +81,10 @@ def main() -> None:
                    "function": (mutant.get("function") or {}).get("function_name"), "diff": mutant["diff"], **judge(stand, corpus)}
             print(json.dumps(row, ensure_ascii=False), file=file, flush=True)
             stand.reset()
-    print("готово", flush=True)
+        # не дрожат ли проверки сами по себе: исправная программа ещё трижды
+        steady = [name for _ in range(3) for name, good in stand.truth().items() if not good]
+        print(json.dumps({"shaky": steady, "slowest": max(stand.seconds.values())}), file=file)
+    print("готово, исправная программа ещё трижды:", "проходит" if not steady else steady, flush=True)
 
 
 if __name__ == "__main__":

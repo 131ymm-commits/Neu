@@ -4,8 +4,9 @@ set -eo pipefail
 OUT=$1; W=$(mktemp -d)
 cp -r onion/targz "$W/targz"
 BOX="bash experiments/2026-12-31_ONION-17/run/box.sh"
+docker image inspect onion17 > /dev/null 2>&1 || zstd -dcq ~/neu-cache/onion17.tar.zst | docker load -q
 $BOX check.sh "$W/targz" > "$OUT/check.txt" 2>&1 || echo "проверки не прошли" >> "$OUT/check.txt" &
 $BOX trial.sh "$OUT" > "$OUT/trial.txt" 2>&1 || echo "проба не прошла" >> "$OUT/trial.txt" &
 $BOX probe.sh "$W/targz" > "$OUT/probe.txt" 2>&1 || echo "подготовка не прошла" >> "$OUT/probe.txt" &
 wait
-tail -n 4 "$OUT"/{check,trial,probe}.txt
+grep -h "Summary\|РАСХОЖДЕНИЙ\|НЕ ТАК\|не прошл\|что повторил бы\|порч:\|GNU tar" "$OUT"/{check,trial,probe}.txt | cut -c1-400

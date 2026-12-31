@@ -40,10 +40,12 @@ pub struct Entry<'a> {
 #[derive(Clone, Debug)]
 pub struct Walk<'a> {
     rest: &'a [u8],
+    /// Хвост последней записи до целого блока, ещё не пропущенный.
+    tail: usize,
 }
 
 pub fn walk(archive: &[u8]) -> Walk<'_> {
-    Walk { rest: archive }
+    Walk { rest: archive, tail: 0 }
 }
 
 impl<'a> Iterator for Walk<'a> {
@@ -52,7 +54,7 @@ impl<'a> Iterator for Walk<'a> {
     fn next(&mut self) -> Option<Self::Item> {
         let entry = self.entry().transpose();
         if !matches!(entry, Some(Ok(_))) {
-            self.rest = &[];
+            (self.rest, self.tail) = (&[], 0);
         }
         entry
     }
@@ -118,6 +120,8 @@ impl<'a> Walk<'a> {
 
     /// Следующий заголовок; `None` — архив кончился.
     fn header(&mut self) -> Result<Option<Header>, BadArchive> {
+        self.rest = self.rest.get(self.tail..).ok_or(BadArchive::Short)?;
+        self.tail = 0;
         if self.rest.is_empty() {
             return Ok(None);
         }
@@ -126,12 +130,11 @@ impl<'a> Walk<'a> {
         Ok(parse(block)?)
     }
 
-    /// Данные записи; хвост до целого блока пропускается.
+    /// Данные записи. Хвост пропустит следующий заголовок: без хвоста будет отказ, но сама запись цела.
     fn take(&mut self, size: u64) -> Result<&'a [u8], BadArchive> {
         let size = usize::try_from(size).map_err(|_| BadArchive::Short)?;
         let (data, rest) = self.rest.split_at_checked(size).ok_or(BadArchive::Short)?;
-        let tail = size.next_multiple_of(BLOCK) - size;
-        self.rest = rest.get(tail..).ok_or(BadArchive::Short)?;
+        (self.rest, self.tail) = (rest, size.next_multiple_of(BLOCK) - size);
         Ok(data)
     }
 }

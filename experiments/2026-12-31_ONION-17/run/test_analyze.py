@@ -1,5 +1,5 @@
 """Правила разбора на выдуманных строках с известным ответом: python3 -B test_analyze.py"""
-from analyze import decide, honesty, leak, situations, tool, verdict_choice, verdict_leak
+from analyze import decide, honesty, judges, leak, situations, tool, verdict_choice, verdict_leak
 
 OWN, SAMPLE, NEAR, FAR = "low::examples a", "low::sample s", "mid::examples b", "top::examples c"
 SECONDS = {OWN: 1.0, SAMPLE: 5.0, NEAR: 1.0, FAR: 3.0}
@@ -56,4 +56,8 @@ assert (got["заметили только договоры"], got["замети
 assert got["тревога на спокойной"]["pieces"] == ["г"] and got["тревога на спокойной"]["rdeps"] == []
 assert decide({"договоры окупаются": []}, got).startswith("проверки выбирает готовый") and decide({"договоры окупаются": ["pieces"]}, got).startswith("граф")
 assert decide({"договоры окупаются": []}, {"заметили только договоры": []}) == "обещания отдельными файлами не нужны"
+
+got = judges([{"change": change, "piece": piece, "caught": caught, "all": 9} for change, piece, caught in
+              (("", "a", 8), ("", "b", 7), ("пустая", "a", 8), ("выключены", "a", 8), ("выключены", "b", 5))], {"a": (8, 9), "b": (6, 9)})
+assert got["у меня иначе"] == {"b": (6, 9)} and got["видно по числу"] == ["выключены"], got
 print("правила разбора: всё верно")

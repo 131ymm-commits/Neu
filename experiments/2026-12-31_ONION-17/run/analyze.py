@@ -104,6 +104,17 @@ def situations(rows: list[dict]) -> dict:
             "тревога на спокойной": {who: sorted(row["name"] for row in rows if row["kind"] == "спокойная" and not row["says"][who]["ok"]) for who in noticed}}
 
 
+def judges(rows: list[dict], own: dict[str, tuple[int, int]]) -> dict:
+    """Судья судьи. own — поймано своими проверками и всего, по моему прогону порч; cargo-mutants считает то же сам."""
+    whole = {row["piece"]: (row["caught"], row["all"]) for row in rows if not row["change"]}
+    weak: dict[str, dict] = {}
+    for row in rows:
+        if row["change"]:
+            weak.setdefault(row["change"], {})[row["piece"]] = {"было": whole[row["piece"]], "стало": (row["caught"], row["all"])}
+    return {"поймано своими, всего": whole, "у меня иначе": {piece: own[piece] for piece in whole if whole[piece] != own[piece]}, "ослабленные": weak,
+            "видно по числу": sorted(name for name, pieces in weak.items() if any(one["стало"][0] < one["было"][0] for one in pieces.values()))}
+
+
 def decide(choice: dict, table: dict) -> str:
     if choice["договоры окупаются"]:
         return "граф обещаний берём и для выбора проверок"
@@ -112,12 +123,14 @@ def decide(choice: dict, table: dict) -> str:
     return "обещания отдельными файлами не нужны"
 
 
-def analyze(program: Path, parts: list[Path], changes: list[Path]) -> dict:
+def analyze(program: Path, parts: list[Path], changes: list[Path], recounts: list[Path]) -> dict:
     lines = [[json.loads(line) for line in path.read_text().splitlines()] for path in parts]
     rows = sorted((row for part in lines for row in part if "number" in row), key=lambda row: row["number"])
     whole = lines[0][0]["mutants"]
     if [row["number"] for row in rows] != list(range(whole)):
         raise SystemExit(f"порч {whole}, а строк {len(rows)}: часть не дошла")
+    if any(part[-1].get("shaky", ["часть не закончена"]) for part in lines):
+        raise SystemExit("проверки дрожат или часть не закончена")
     checks = lines[0][0]["checks"]
     seconds = {check: sum(part[0]["checks"][check] for part in lines) / len(lines) for check in checks}
     built = [row for row in rows if row["built"]]
@@ -139,12 +152,17 @@ def analyze(program: Path, parts: list[Path], changes: list[Path]) -> dict:
         said = [json.loads(line) for path in changes for line in path.read_text().splitlines()]
         result["перемены"] = situations(said)
         result["итог"] = decide(result["решение о выборе"], result["перемены"])
+    if recounts:
+        own = {piece: [any(piece_of(check) == piece for check in row["failed"]) for row in kinds["тела"] if piece_of_file(row["file"]) == piece] for piece in over}
+        rows = [json.loads(line) for path in recounts for line in path.read_text().splitlines()]
+        result["судья судьи"] = judges(rows, {piece: (sum(caught), len(caught)) for piece, caught in own.items()})
     return result
 
 
 def main() -> None:
     program, folder, out = map(Path, sys.argv[1:])
-    result = analyze(program, sorted(folder.glob("onion17_mutants_*/mutants.jsonl")), sorted(folder.glob("onion17_changes_*/changes.jsonl")))
+    result = analyze(program, sorted(folder.glob("onion17_mutants_*/mutants.jsonl")), sorted(folder.glob("onion17_changes_*/situations.jsonl")),
+                     sorted(folder.glob("onion17_judges_*/judges.jsonl")))
     out.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n")
     print(json.dumps({key: value for key, value in result.items() if key not in ("не видит никто",)}, ensure_ascii=False, indent=1)[:12000])
 
