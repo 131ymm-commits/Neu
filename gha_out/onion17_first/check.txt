@@ -1,85 +1,85 @@
-   Compiling bits v0.1.0 (/scratch/p/pieces/bits)
    Compiling tarnum v0.1.0 (/scratch/p/pieces/tarnum)
+   Compiling bits v0.1.0 (/scratch/p/pieces/bits)
    Compiling cfg-if v1.0.5
    Compiling pax v0.1.0 (/scratch/p/pieces/pax)
    Compiling libc v0.2.192
-   Compiling tarhead v0.1.0 (/scratch/p/pieces/tarhead)
    Compiling huffman v0.1.0 (/scratch/p/pieces/huffman)
+   Compiling tarhead v0.1.0 (/scratch/p/pieces/tarhead)
    Compiling filetime v0.2.30
-   Compiling inflate v0.1.0 (/scratch/p/pieces/inflate)
    Compiling tarwalk v0.1.0 (/scratch/p/pieces/tarwalk)
-   Compiling safepath v0.1.0 (/scratch/p/pieces/safepath)
+   Compiling inflate v0.1.0 (/scratch/p/pieces/inflate)
    Compiling crc32 v0.1.0 (/scratch/p/pieces/crc32)
+   Compiling safepath v0.1.0 (/scratch/p/pieces/safepath)
    Compiling adler2 v2.0.1
    Compiling simd-adler32 v0.3.10
-   Compiling gzip v0.1.0 (/scratch/p/pieces/gzip)
-   Compiling miniz_oxide v0.9.1
    Compiling unpack v0.1.0 (/scratch/p/pieces/unpack)
-   Compiling crc32fast v1.5.6
+   Compiling miniz_oxide v0.9.1
+   Compiling gzip v0.1.0 (/scratch/p/pieces/gzip)
    Compiling targz v0.1.0 (/scratch/p/pieces/targz)
+   Compiling crc32fast v1.5.6
    Compiling tar v0.4.47
    Compiling flate2 v1.2.0
-    Finished `test` profile [optimized + debuginfo] target(s) in 18.52s
+    Finished `test` profile [optimized + debuginfo] target(s) in 14.46s
 ────────────
- Nextest run ID 415f321f-170d-4ca4-82f8-1daceba4148b with nextest profile: default
+ Nextest run ID 746059ea-c046-4e8d-9f49-2f5c139de3cb with nextest profile: default
     Starting 52 tests across 36 binaries
-        PASS [   0.014s] ( 1/52) bits::examples bytes_start_from_a_whole_byte
-        PASS [   0.019s] ( 2/52) bits::examples low_bit_first
-        PASS [   0.021s] ( 3/52) bits::examples refuses_when_data_is_over
-        PASS [   0.026s] ( 4/52) bits::sample same_as_sample
-        PASS [   0.016s] ( 5/52) crc32::examples empty_is_zero
-        PASS [   0.028s] ( 6/52) crc32::examples check_value
-        PASS [   0.025s] ( 7/52) crc32::examples parts_equal_whole
-        PASS [   0.023s] ( 8/52) crc32::sample any_split_is_the_same
-        PASS [   0.012s] ( 9/52) gzip::examples spoiled_data_is_refused
-        PASS [   0.020s] (10/52) gzip::examples name_and_comment_are_skipped
-        PASS [   0.035s] (11/52) crc32::sample same_as_sample
-        PASS [   0.031s] (12/52) gzip::examples one_part_and_two
-        PASS [   0.025s] (13/52) huffman::examples incomplete_code
-        PASS [   0.032s] (14/52) huffman::examples example_from_the_standard
-        PASS [   0.022s] (15/52) huffman::examples too_many_codes
-        PASS [   0.030s] (16/52) inflate::examples agreed_codes_and_a_repeat_over_itself
-        PASS [   0.035s] (17/52) inflate::examples own_codes
-        PASS [   0.026s] (18/52) inflate::examples spoiled_data_is_refused
-        PASS [   0.022s] (19/52) inflate::examples stored_block
-        PASS [   0.014s] (20/52) pax::examples broken_records_are_refused
-        PASS [   0.103s] (21/52) huffman::sample same_as_sample
-        PASS [   0.027s] (22/52) pax::examples last_record_wins
-        PASS [   0.019s] (23/52) pax::examples two_records
-        PASS [   0.025s] (24/52) pax::examples newline_inside_a_value
-        PASS [   0.013s] (25/52) safepath::examples ordinary_paths
-        PASS [   0.014s] (26/52) safepath::examples root_and_outside
-        PASS [   0.033s] (27/52) pax::sample reads_what_was_written
-        PASS [   0.016s] (28/52) safepath::examples symlink_leads_outside
-        PASS [   0.021s] (29/52) safepath::sample same_as_sample
-        PASS [   0.019s] (30/52) targz::examples says_what_it_is
-        PASS [   0.039s] (31/52) targz::examples lists_what_is_inside
-        PASS [   0.016s] (32/52) targz::examples spoiled_archive_is_refused
-        PASS [   0.012s] (33/52) tarhead::examples file_with_a_prefix
-        PASS [   0.024s] (34/52) targz::examples unpacks_archives_of_both_kinds
-        PASS [   0.010s] (35/52) tarhead::examples spoiled_header_is_refused
-        PASS [   0.024s] (36/52) tarhead::examples old_symlink
-        PASS [   0.023s] (37/52) tarhead::examples zeros_end_the_archive
+        PASS [   0.027s] ( 1/52) bits::examples low_bit_first
+        PASS [   0.036s] ( 2/52) bits::sample same_as_sample
+        PASS [   0.009s] ( 3/52) crc32::examples check_value
+        PASS [   0.036s] ( 4/52) bits::examples bytes_start_from_a_whole_byte
+        PASS [   0.036s] ( 5/52) bits::examples refuses_when_data_is_over
+        PASS [   0.012s] ( 6/52) crc32::sample same_as_sample
+        PASS [   0.018s] ( 7/52) crc32::sample any_split_is_the_same
+        PASS [   0.023s] ( 8/52) crc32::examples empty_is_zero
+        PASS [   0.027s] ( 9/52) crc32::examples parts_equal_whole
+        PASS [   0.009s] (10/52) gzip::examples spoiled_data_is_refused
+        PASS [   0.021s] (11/52) gzip::examples name_and_comment_are_skipped
+        PASS [   0.013s] (12/52) gzip::examples one_part_and_two
+        PASS [   0.022s] (13/52) huffman::examples example_from_the_standard
+        PASS [   0.021s] (14/52) huffman::examples incomplete_code
+        PASS [   0.027s] (15/52) huffman::examples too_many_codes
+        PASS [   0.013s] (16/52) inflate::examples agreed_codes_and_a_repeat_over_itself
+        PASS [   0.008s] (17/52) inflate::examples spoiled_data_is_refused
+        PASS [   0.016s] (18/52) inflate::examples own_codes
+        PASS [   0.021s] (19/52) inflate::examples stored_block
+        PASS [   0.018s] (20/52) pax::examples broken_records_are_refused
+        PASS [   0.063s] (21/52) huffman::sample same_as_sample
+        PASS [   0.011s] (22/52) pax::examples newline_inside_a_value
+        PASS [   0.017s] (23/52) pax::examples last_record_wins
+        PASS [   0.024s] (24/52) pax::examples two_records
+        PASS [   0.021s] (25/52) pax::sample reads_what_was_written
+        PASS [   0.012s] (26/52) safepath::examples root_and_outside
+        PASS [   0.018s] (27/52) safepath::examples ordinary_paths
+        PASS [   0.017s] (28/52) safepath::examples symlink_leads_outside
+        PASS [   0.025s] (29/52) safepath::sample same_as_sample
+        PASS [   0.019s] (30/52) targz::examples lists_what_is_inside
+        PASS [   0.019s] (31/52) targz::examples spoiled_archive_is_refused
+        PASS [   0.036s] (32/52) targz::examples says_what_it_is
+        PASS [   0.015s] (33/52) tarhead::examples file_with_a_prefix
+        PASS [   0.009s] (34/52) tarhead::examples old_symlink
+        PASS [   0.022s] (35/52) tarhead::examples spoiled_header_is_refused
+        PASS [   0.057s] (36/52) targz::examples unpacks_archives_of_both_kinds
+        PASS [   0.008s] (37/52) tarhead::examples zeros_end_the_archive
         PASS [   0.015s] (38/52) tarnum::examples big_number_in_binary
-        PASS [   0.055s] (39/52) tarhead::sample same_as_the_original
-        PASS [   0.020s] (40/52) tarnum::examples not_a_number
-        PASS [   0.017s] (41/52) tarnum::examples octal_digits
-        PASS [   0.006s] (42/52) tarwalk::examples broken_archives_are_refused
-        PASS [   0.031s] (43/52) tarnum::sample same_as_sample
-        PASS [   0.013s] (44/52) tarwalk::examples files_in_order
-        PASS [   0.012s] (45/52) tarwalk::examples long_name_and_pax_describe_the_next_entry
-        PASS [   0.011s] (46/52) unpack::examples files_dirs_and_links
-        PASS [   0.012s] (47/52) unpack::examples nothing_leaves_the_folder
-        PASS [   0.021s] (48/52) unpack::examples old_file_is_replaced_not_written_through
-        PASS [   0.137s] (49/52) tarwalk::sample same_as_the_original
-        PASS [   0.409s] (50/52) unpack::sample same_as_the_original
-        PASS [   0.981s] (51/52) gzip::sample same_as_the_original
-        PASS [   1.727s] (52/52) inflate::sample same_as_the_original
+        PASS [   0.015s] (39/52) tarnum::examples not_a_number
+        PASS [   0.023s] (40/52) tarnum::examples octal_digits
+        PASS [   0.067s] (41/52) tarhead::sample same_as_the_original
+        PASS [   0.016s] (42/52) tarwalk::examples broken_archives_are_refused
+        PASS [   0.011s] (43/52) tarwalk::examples files_in_order
+        PASS [   0.042s] (44/52) tarnum::sample same_as_sample
+        PASS [   0.011s] (45/52) tarwalk::examples long_name_and_pax_describe_the_next_entry
+        PASS [   0.013s] (46/52) unpack::examples files_dirs_and_links
+        PASS [   0.023s] (47/52) unpack::examples nothing_leaves_the_folder
+        PASS [   0.016s] (48/52) unpack::examples old_file_is_replaced_not_written_through
+        PASS [   0.060s] (49/52) tarwalk::sample same_as_the_original
+        PASS [   0.681s] (50/52) gzip::sample same_as_the_original
+        PASS [   0.396s] (51/52) unpack::sample same_as_the_original
+        PASS [   1.097s] (52/52) inflate::sample same_as_the_original
 ────────────
-     Summary [   1.882s] 52 tests run: 52 passed, 0 skipped
+     Summary [   1.216s] 52 tests run: 52 passed, 0 skipped
 tar (GNU tar) 1.34
-второй раз иначе ответила: [] — 2.2 с на 410 архивов
+второй раз иначе ответила: [] — 1.9 с на 410 архивов
 целые: 306 отказов 0
-испорченные: 104 отказов 69
+испорченные: 104 отказов 70
 сверено с GNU tar: 245
    время 19 ['055-members.arc', '106-members.arc']
