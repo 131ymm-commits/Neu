@@ -32,3 +32,69 @@ Traceback (most recent call last):
             ^^^^^^^^^^^^^^
 PermissionError: [Errno 13] Permission denied: '/scratch/tmp/tmpd9mn3qlp/gnu/d/a'
 задание onion17b_spoils_8 завершилось с ошибкой
+часть 1
+Loaded image: onion17:latest
+tar (GNU tar) 1.34
+  3617 одно и то же
+  2111 отказали обе: Disk Os code 2 kind NotFound message No such file or directo
+   841 GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ
+   519 отказали обе: Archive Pax
+   400 отказали обе: Archive Short
+   399 отказали обе: Disk Os code 21 kind IsADirectory message Is a directory
+   326 отказали обе: Outside
+   306 отказ по обещанию: Archive(Short)
+   306 пропущен путь наружу
+   231 отказали обе: Disk Os code 1 kind PermissionDenied message Operation not p
+   180 отказ по обещанию: AlreadyExists
+   160 отказали обе: Disk Os code 20 kind NotADirectory message Not a directory
+   157 отказали обе: Archive Unsupported
+   155 отказали обе: Disk Os code 17 kind AlreadyExists message File exists
+   135 отказ по обещанию: IsADirectory
+   101 отказ по обещанию: Unsupported
+    25 причуда GNU tar: в закрытую папку второй раз не попасть
+    19 отказали обе: Disk Os code 40 kind FilesystemLoop message Too many levels 
+     7 причуда GNU tar: дата папки
+     5 одно и то же, GNU tar ругался на перекрытое значение
+№ 8000021: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: Extracting contiguous files as regular files
+tar: Removing leading `/' from member names
+tar: pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp/qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq/4/ennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn: time stamp 224
+№ 8000036: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: d: time stamp 2242-03-16 12:56:39 is 6791209895.505830629 s in the future
+tar: Exiting with failure status due to previous errors
+№ 8000048: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+№ 8000083: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: 1/d: Unknown file type 'Z', extracted as normal file
+tar: Skipping to next header
+tar: pp/2/d: time stamp 2242-03-16 12:56:39 is 6791209895.401464957 s in the future
+tar: 3/d/e/f: implausibly old time stamp 1969-12-31 23:59:55
+tar: Exiting with failure status due to previous errors
+№ 8000094: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: 1/d: implausibly old time stamp 1969-12-31 23:59:55
+tar: Exiting with failure status due to previous errors
+№ 8000107: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+№ 8000127: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: d/e/f: time stamp 2242-03-16 12:56:39 is 6791209895.308674363 s in the future
+tar: Skipping to next header
+tar: e: time stamp 2242-03-16 12:56:39 is 6791209895.30857922 s in the future
+tar: Exiting with failure status due to previous errors
+№ 8000149: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: 0/b: implausibly old time stamp 1969-12-31 23:59:55
+tar: d//a: implausibly old time stamp 1969-12-31 23:59:55
+tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+№ 8000179: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: A lone zero block at 8
+tar: Exiting with failure status due to previous errors
+№ 8000195: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+№ 8000196: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+№ 8000200: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Skipping to next header
+tar: pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp/qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq/0/e: time stamp 2242-03-16 12:56:39 is 6791209895.161489847 s in the future
+tar: 1/d//a: Unknown file type 'Z', extracted as normal file
+tar: Exiting with failure status due to previous errors
+расхождений не по обещанию: 841
+проверок 81, порч 613, часть 8 из 12
+не заметил никто: pieces/gzip/src/header.rs:33:11: replace > with >= in header_len | построенные архивы [] | спорные [16, 17, 19]
+готово
+задание onion17b_spoils_8 завершилось с ошибкой
