@@ -1,0 +1,33 @@
+  4426 одно и то же
+  2141 отказали обе: Disk Os code 2 kind NotFound message No such file or directo
+   517 отказали обе: Archive Pax
+   367 отказали обе: Archive Short
+   323 отказали обе: Disk Os code 21 kind IsADirectory message Is a directory
+   317 отказ по обещанию: Archive(Short)
+   311 отказали обе: Outside
+   305 пропущен путь наружу
+   260 отказали обе: Disk Os code 1 kind PermissionDenied message Operation not p
+   218 отказ по обещанию: AlreadyExists
+   203 отказ по обещанию: IsADirectory
+   146 отказ по обещанию: Unsupported
+   140 отказали обе: Archive Unsupported
+   132 отказали обе: Disk Os code 20 kind NotADirectory message Not a directory
+   100 отказали обе: Disk Os code 17 kind AlreadyExists message File exists
+    35 причуда GNU tar: вернулась прежняя ссылка наружу
+    19 причуда GNU tar: в закрытую папку второй раз не попасть
+    17 отказали обе: Disk Os code 40 kind FilesystemLoop message Too many levels 
+    17 причуда GNU tar: дата папки
+     3 одно и то же, GNU tar ругался на перекрытое значение
+     2 GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ
+     1 НА ДИСКЕ РАЗНОЕ
+№ 3002329: НА ДИСКЕ РАЗНОЕ: d/a: наша ('l', 511, 0, '/c', None), GNU tar ('-', 0, -1, 'закрыт, 0', 'd/a')
+№ 3003215: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: Malformed extended header: invalid mtime=abc
+tar: Extracting contiguous files as regular files
+tar: 1/a: time stamp 2242-03-16 12:56:39 is 6791209169.624470009 s in the future
+tar: b: implausibly old time stamp 1969-12-31 23:59:55
+tar: Exiting with failure status due to previous errors
+№ 3008901: GNU TAR РУГАЛСЯ, ПРОГРАММА НЕТ: tar: 0/./b: time stamp 2242-03-16 12:56:39 is 6791209159.794113449 s in the future
+tar: Malformed extended header: invalid mtime=
+tar: Extracting contiguous files as regular files
+tar: Exiting with failure status due to previous errors
+расхождений не по обещанию: 3
