@@ -28,7 +28,7 @@ Rust packages are available offline. Add them to Cargo.toml in the usual way; th
 You will be judged by the share of the hidden cases that your program answers exactly. Get as many kinds of cases right as you can.'''
 
 KIT = '''
-There is also a kit in /kit: ready pieces for programs of this sort, taken from many programs, rebuilt short and checked. Each piece is a Rust module, and its card at the head of the file says exactly what it promises. To use them, add `kit = {{ path = "/kit" }}` to Cargo.toml, or copy a piece into src/ and change it as you need. Use what helps; you do not have to use any of it. This is /kit/README.md:
+There is also a kit in /kit: ready pieces for programs of this sort, taken from many programs, rebuilt short and checked. Each piece is a Rust module, and its card at the head of the file says exactly what it promises. Programs differ in small things, so it usually works best to copy a piece into src/ and change it to fit this program; or add `kit = {{ path = "/kit" }}` to Cargo.toml and call the pieces as they are. Use what helps; you do not have to use any of it. This is /kit/README.md:
 
 {readme}
 '''

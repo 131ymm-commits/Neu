@@ -1,6 +1,6 @@
 #!/bin/bash
 # ONION-17B: всё, что нужно стенду. image.sh ПАПКА [порчи]
-# В папке появятся: mirror/ — программы, случаи и эталонные ответы MirrorCode; programs.json — указания авторов к программам; crates/ — обычные пакеты Rust;
+# В папке появятся: mirror/ — программы, случаи и эталонные ответы MirrorCode; programs.json — указания авторов к программам и как собрать живую; crates/ — обычные пакеты Rust;
 #   packages.md — их список; utils/ — исходники утилит uutils. В докере — образы work17m (в нём пишут программу и в нём же её судят) и, если сказано «порчи», mutants17m (в нём портят куски).
 # Какие пакеты: список Rust Playground (сто самых скачиваемых, пакеты книги рецептов Rust и всё, что им нужно) и uucore — общая библиотека утилит uutils.
 # Чужой код собирается и запускается только в контейнере, без секретов.
@@ -24,7 +24,7 @@ from mc import TargetProgram
 found = {}
 for one in TargetProgram:
     try:
-        found[one.value] = {\"about\": one.custom_instructions(), \"run\": one.run_cmd(), \"binary\": one.binary_path()}
+        found[one.value] = {\"about\": one.custom_instructions(), \"run\": one.run_cmd(), \"binary\": one.binary_path(), \"build\": one.build_stage_dockerfile_contents()}
     except ImportError as error:
         print(one.value, error, file=sys.stderr)
 print(json.dumps(found))"' > "$OUT/programs.json"

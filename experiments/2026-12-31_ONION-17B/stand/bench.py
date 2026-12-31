@@ -107,6 +107,17 @@ def judge(prog: str, folder: Path, rows: list[dict]) -> dict[str, dict]:
     return got
 
 
+def taken(code: str, kit: Path) -> dict[str, str]:
+    """Какие куски базы попали в программу: позваны как есть или переписаны — тогда в программе стоит не меньше трети строк куска."""
+    lines = {line.strip() for line in code.splitlines()}
+    found = {name: "позван" for name in re.findall(r"\bkit::(\w+)", code)}
+    for piece in sorted((kit / "src").glob("*.rs")):
+        body = {line.strip() for line in piece.read_text().splitlines() if len(line.strip()) > 12 and not line.lstrip().startswith("//")}
+        if body and len(body & lines) * 3 >= len(body) and piece.stem != "lib":
+            found.setdefault(piece.stem, f"переписан, строк {len(body & lines)} из {len(body)}")
+    return found
+
+
 def verdict(stand: Stand, prog: str, work: Path, read: dict[str, Path], place: Path) -> dict:
     """Программа собирается заново из одних исходников и судится на всех случаях."""
     build = place / "clean"
@@ -129,7 +140,7 @@ def verdict(stand: Stand, prog: str, work: Path, read: dict[str, Path], place: P
     needs = (work / "Cargo.toml").read_text(errors="replace").partition("[dependencies]")[2]
     found["строк"] = len(code.splitlines())
     found["пакеты"] = sorted(set(re.findall(r"^([\w-]+)\s*=", needs, re.M)))
-    found["куски"] = sorted(set(re.findall(r"\bkit::(\w+)", code)))
+    found["куски"] = taken(code, stand.pieces) if stand.pieces else {}
     found["зовёт другие программы"] = bool(re.search(r"process::(Command|\{[^}]*\bCommand\b)", code))
     return found
 

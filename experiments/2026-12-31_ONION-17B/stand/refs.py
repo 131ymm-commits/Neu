@@ -1,7 +1,7 @@
 """Судья под проверкой. Бесплатно, моделей нет.
 
-refs.py truth  СТЕНД ИТОГ.json        — живые программы, с которых писались эталоны, против этих эталонов: обязаны пройти всё. И сколько случаев проходит программа, которая молчит.
-refs.py spoils СТЕНД ПОРЧИ ИТОГ.json  — верные программы, испорченные по одному месту (spoils_box.py): замечают ли порчу закрытые случаи и открытые.
+refs.py truth  СТЕНД ПРОГРАММА… ИТОГ.json — живые программы, собранные по рецептам авторов, против эталонов: обязаны пройти всё. И сколько случаев проходит программа, которая молчит.
+refs.py spoils СТЕНД ПОРЧИ ИТОГ.json      — верные программы, испорченные по одному месту (spoils_box.py): замечают ли порчу закрытые случаи и открытые.
 """
 from __future__ import annotations
 
@@ -15,31 +15,36 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import cases  # noqa: E402
 
-IMAGE = "ghcr.io/epoch-research/mirrorcode:mc_{}_rust_llm_reference-scoring_0.1.193"
-
 
 def failed(rows: list[dict], got: dict[str, dict]) -> list[str]:
     return [row["id"] for row in rows if not cases.right(row, got[row["id"]])]
 
 
-def truth(stand: Path) -> dict:
-    plan, about, found = json.loads((HERE.parent / "plan.json").read_text()), json.loads((stand / "programs.json").read_text()), {}
-    for prog in plan["проба"] + plan["проверка"]:
-        opened, closed = cases.sides(cases.load(stand / "mirror", prog), prog)
-        rows, image = opened + closed, IMAGE.format(prog)
+def live(prog: str, about: dict) -> str:
+    """Живая программа, собранная по рецепту авторов, в том же образе, где судим. Ответ — имя образа."""
+    text = f"{about['build']}\n# Final stage\nFROM work17m\nCOPY --from=builder /build{about['binary']} {about['binary']}\n"
+    with tempfile.TemporaryDirectory() as empty:
+        done = subprocess.run(["docker", "build", "-q", "-t", f"live-{prog}", "-f", "-", empty], input=text, capture_output=True, text=True, timeout=3 * 3600)
+    if done.returncode:
+        raise RuntimeError(done.stderr[-1500:])
+    return f"live-{prog}"
+
+
+def truth(stand: Path, progs: list[str]) -> dict:
+    every, found = json.loads((stand / "programs.json").read_text()), {}
+    for prog in progs:
+        about, (opened, closed) = every[prog], cases.sides(cases.load(stand / "mirror", prog), prog)
+        rows, around = opened + closed, cases.ALONE | {"PATH": str(Path(about["binary"]).parent), "GOTRACEBACK": "none"}
         with tempfile.TemporaryDirectory() as empty:
             silent = failed(closed, cases.ask(Path(empty), ["/usr/bin/true"], closed))
             row = found[prog] = {"открытых": len(opened), "закрытых": len(closed), "молчащая проходит закрытых": len(closed) - len(silent)}
-            if (pull := subprocess.run(["docker", "pull", "-q", image], capture_output=True, text=True)).returncode:
-                row["образ"] = pull.stderr.strip()[-300:]
-            else:
-                row["образ"] = subprocess.run(["docker", "image", "inspect", "--format", "{{index .RepoDigests 0}}", image], capture_output=True, text=True).stdout.strip()
-                try:
-                    got = cases.ask(Path(empty), about[prog]["run"], rows, image=image, env=None)
-                    row["эталон не прошёл"], row["опоздал"] = failed(rows, got), sum(one["late"] for one in got.values())
-                except subprocess.SubprocessError as error:
-                    row["сбой"] = str(error)[-300:]
-                subprocess.run(["docker", "rmi", "-f", image], capture_output=True)
+            try:
+                image = live(prog, about)
+                first, second = (cases.ask(Path(empty), about["run"], rows, image=image, env=around) for _ in range(2))
+                row["живая не прошла"] = {"оба раза": sorted(set(failed(rows, first)) & set(failed(rows, second))), "один раз из двух": sorted(set(failed(rows, first)) ^ set(failed(rows, second)))}
+                row["опоздала"] = sum(one["late"] for got in (first, second) for one in got.values())
+            except (RuntimeError, subprocess.SubprocessError) as error:
+                row["сбой"] = str(error)[-1500:]
         print(prog, json.dumps(row, ensure_ascii=False), flush=True)
     return found
 
@@ -62,7 +67,7 @@ def spoils(stand: Path, folder: Path) -> dict:
 
 def main() -> None:
     what, stand, *rest = sys.argv[1:]
-    found = truth(Path(stand)) if what == "truth" else spoils(Path(stand), Path(rest[0]))
+    found = truth(Path(stand), rest[:-1]) if what == "truth" else spoils(Path(stand), Path(rest[0]))
     Path(rest[-1]).write_text(json.dumps(found, ensure_ascii=False, indent=1) + "\n")
 
 
