@@ -1,8 +1,8 @@
 #!/bin/bash
 # ONION-17B: всё, что нужно стенду. image.sh ПАПКА [порчи]
 # В папке появятся: mirror/ — программы, случаи и эталонные ответы MirrorCode; programs.json — указания авторов к программам и как собрать живую; crates/ — обычные пакеты Rust;
-#   packages.md — их список; utils/ — исходники утилит uutils. В докере — образы work17m (в нём пишут программу), judge17m (в нём её судят: позвать там некого,
-#   системных заголовков, как у авторов, нет, данные о языках, как у авторов, есть) и, если сказано «порчи», mutants17m (в нём портят куски).
+#   packages.md — их список; utils/ — исходники утилит uutils. В докере — образы work17m (в нём пишут программу), judge17m (в нём её судят: позвать там некого, кроме sh — его читает один случай sed;
+#   папки системных заголовков, как у авторов, есть, но пусты, данные о языках есть) и, если сказано «порчи», mutants17m (в нём портят куски).
 # Какие пакеты: список Rust Playground (сто самых скачиваемых, пакеты книги рецептов Rust и всё, что им нужно) и uucore — общая библиотека утилит uutils.
 # Чужой код собирается и запускается только в контейнере, без секретов.
 set -eo pipefail
@@ -75,12 +75,13 @@ docker rm kit > /dev/null
 docker rm -f bare > /dev/null 2>&1 || true
 docker run --name bare work17m bash -euo pipefail -c '
   apt-get update -qq && apt-get install -y -qq --no-install-recommends locales-all > /dev/null
-  rm -rf /var/lib/apt/lists /usr/include /usr/local/*
+  rm -rf /var/lib/apt/lists/* /usr/include/* /usr/local/*
+  mkdir /usr/local/bin /usr/local/etc /usr/local/games /usr/local/include /usr/local/lib /usr/local/sbin /usr/local/share /usr/local/src
   exec python3 -I -c "
 import os, sys
 for place in (\"/usr/bin\", \"/usr/sbin\"):
     for one in list(os.scandir(place)):
-        if one.name != \"true\" and not one.name.startswith(\"python3\"):
+        if one.name not in (\"true\", \"sh\", \"dash\") and not one.name.startswith(\"python3\"):
             os.unlink(one.path)
 "'
 docker commit bare judge17m > /dev/null

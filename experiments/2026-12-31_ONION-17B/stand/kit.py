@@ -209,8 +209,7 @@ def accept(stand: bench.Stand, work: Path, spare: Path, place: Path) -> dict:
 
 def tell(report: dict) -> str:
     """Отчёт приёмки словами — для починки."""
-    parts = ["Accepted: " + (", ".join(report["остались"]) or "nothing") + "."]
-    parts += ["The kit as a whole: " + report["слова"]] if report["слова"] else []
+    parts = ["Nothing is accepted, the kit as a whole does not work: " + report["слова"]] if report["слова"] else ["Accepted: " + (", ".join(report["остались"]) or "nothing") + "."]
     parts += [f"{name} is thrown out: {why}" for name, why in report["выброшены"].items()]
     return "\n\n".join(parts)
 

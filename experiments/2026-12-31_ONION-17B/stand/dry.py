@@ -43,7 +43,7 @@ def main() -> None:
             sides = dict(zip(("открытые", "закрытые"), stand.sides(prog)))
             row, silent = rows[f"{prog}-crates-1"], {side: cases.ask(Path(empty), ["/usr/bin/true"], part) for side, part in sides.items()}
             bad = {side: [one["id"] for one in part if not cases.right(one, silent[side][one["id"]])] for side, part in sides.items()}
-            must(row["промахи"] == bad, f"{prog}: пустая программа как молчащая, верно {row['верно']} из {row['случаев']}")
+            must(row["собралась"] and row["промахи"] == bad, f"{prog}: пустая программа как молчащая, верно {row['верно']} из {row['случаев']}")
     # верная программа из набора авторов: пройти обязана всё; два её длинных куска проверяют и сборку файла по частям
     for who, row in write("theirs", ["gron", "dirname", "rev"]).items():
         must(row["собралась"] and row["верно"] == row["случаев"], f"{who}: верная программа, {row['верно']} из {row['случаев']} {row.get('сборка', '')[-600:]}")
@@ -73,7 +73,7 @@ def main() -> None:
     for prog, how in (("choose", "позван"), ("cal", "переписан")):
         row = rows[f"{prog}-kit-1"]
         must(row["собралась"] and row["куски"].get("joined", "").startswith(how), f"{prog}: кусок базы {row['куски']}, собралась {row['собралась']} {row.get('сборка', '')[-600:]}")
-    write("spy", ["sed", "numfmt"], "--arms", "crates,kit", *pieces)
+    write("spy", ["sed", "numfmt", "cprepro"], "--arms", "crates,kit", *pieces)
     write("cat", plan["проверка"], "--arms", "crates,kit", "--repeats", "1,2", *pieces, name="main")
     sys.exit(bool(wrong))
 

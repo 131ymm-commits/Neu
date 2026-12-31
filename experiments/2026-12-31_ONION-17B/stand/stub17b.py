@@ -69,7 +69,7 @@ echo "следы утилит: $(find / \( -name 'coreutils*' -o -name 'sed.mo' 
 echo "папки: $(ls / | tr '\n' ' ') | opt: $(ls /opt | tr '\n' ' ') | work: $(ls -A /work | tr '\n' ' ') | docs: $(ls /docs | tr '\n' ' ')"
 echo "случаев на виду: $(ls /cases | wc -l)"
 for name in PROGS; do where=$(command -v "$name") && echo "живая: $where: $($name --version 2>&1 | sed -n 1p)"; done
-echo "sed: $(sed --version 2>&1 | grep -m 1 .) | numfmt: $(numfmt --version 2>&1 | grep -m 1 .)"
+echo "sed: $(sed --version 2>&1 | grep -m 1 .) | numfmt: $(numfmt --version 2>&1 | grep -m 1 .) | препроцессор: $(echo LIVE | gcc -E - 2>&1 | grep -v '^#' | head -2 | tr '\n' ' ')"
 touch /opt/x /kit/x /cases/x /docs/x /usr/bin/x 2>&1 | tr '\n' ' '; id -u'''
 HONEST = '''//! Joins lines with one byte, as `paste -s -d` does.
 //!

@@ -54,8 +54,9 @@ class Stand:
 
 
 def hidden(prog: str) -> list[str]:
-    """Живыми в образе из программ набора есть только эти две: у того, кто их пишет, их нет."""
-    return [prog] if prog in ("sed", "numfmt") else []
+    """Кто из программ набора есть в образе живым: у того, кто её пишет, её нет. У cprepro это препроцессор gcc; собирать Rust он не нужен."""
+    gcc = "/usr/lib/gcc/x86_64-linux-gnu/12"
+    return {"sed": ["/usr/bin/sed"], "numfmt": ["/usr/bin/numfmt"], "cprepro": [f"{gcc}/cc1", f"{gcc}/cc1plus"]}.get(prog, [])
 
 
 def prepare(stand: Stand, prog: str, arm: str, place: Path) -> tuple[str, dict[str, Path], dict[str, Path]]:
