@@ -1,0 +1,27 @@
+часть 1
+Loaded image: onion17:latest
+проверок 81, порч 78, часть 4 из 4
+не заметил никто: pieces/unpack/src/disk.rs:141:27: replace < with <= in finish | построенные архивы [] | спорные []
+готово
+ 13024 одно и то же
+  6375 отказали обе: Disk Os code 2 kind NotFound message No such file or directo
+  1526 отказали обе: Archive Pax
+  1195 отказали обе: Archive Short
+  1040 отказали обе: Disk Os code 21 kind IsADirectory message Is a directory
+  1006 отказали обе: Outside
+   964 отказ по обещанию: Archive(Short)
+   921 пропущен путь наружу
+   781 отказали обе: Disk Os code 1 kind PermissionDenied message Operation not p
+   664 отказ по обещанию: AlreadyExists
+   579 отказ по обещанию: IsADirectory
+   477 отказали обе: Disk Os code 20 kind NotADirectory message Not a directory
+   440 отказали обе: Archive Unsupported
+   389 отказ по обещанию: Unsupported
+   336 отказали обе: Disk Os code 17 kind AlreadyExists message File exists
+    99 причуда GNU tar: перепутала ссылки наружу
+    73 причуда GNU tar: в закрытую папку второй раз не попасть
+    63 причуда GNU tar: дата папки
+    41 отказали обе: Disk Os code 40 kind FilesystemLoop message Too many levels 
+     5 одно и то же, GNU tar ругался на перекрытое значение
+     2 отказали обе: 
+расхождений не по обещанию: 0
