@@ -1,0 +1,6 @@
+часть 1
+Loaded image: onion17:latest
+Assay: проверки unpack не прошли на исправной программе
+часть не закончена
+cp: cannot stat '/tmp/tmp.cfThJsGhZn/out/*': No such file or directory
+задание onion17_changes_1 завершилось с ошибкой
