@@ -14,6 +14,7 @@ from pathlib import Path
 import desk  # кладёт на путь стенд ONION-01
 import agent
 import cases
+import loop
 import texts
 
 VENDORED = '[source.crates-io]\nreplace-with = "ready"\n[source.ready]\ndirectory = "/opt/crates"\n'
@@ -21,7 +22,6 @@ EMPTY = '[package]\nname = "{}"\nversion = "0.1.0"\nedition = "2024"\n\n[depende
 USAGE = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
 SAMPLE = 120                              # секунд на открытые случаи, когда их просит пишущий
 LARGE = 1 << 20                           # файл больше мегабайта в записи не нужен
-FRESH = 20                                # счетов подряд: кончать работу должны деньги или вызовы, а не память — пишущему обещано, что он начнёт снова
 WHOLE = 10                                # у стольких промахов ответ хранится целиком: по ним переваривающему показывают ошибки
 
 
@@ -37,7 +37,8 @@ class Stand:
     effort: str = "medium"
     max_calls: int = 120
     max_cost: float = 0.15
-    max_context: int = 80_000      # от 100 тысяч слов запрос впятеро дороже, и кошелёк на такой случай откладывает впятеро больше
+    max_context: int = 64_000      # вместе с длинным ответом и сводкой — меньше 100 тысяч: дальше запрос впятеро дороже
+    reply: int = 32_000
     rows: dict = field(default_factory=dict)
 
     def __post_init__(self) -> None:
@@ -82,16 +83,17 @@ def compile(stand: Stand, box: str) -> tuple[bool, str]:
     return done["code"] == 0, done["text"]
 
 
-def checks(stand: Stand, prog: str, box: str, build: Path) -> str:
-    """Ответ инструмента run_checks."""
+def checks(stand: Stand, prog: str, box: str, build: Path) -> tuple[float, str]:
+    """Ответ инструмента run_checks и доля открытых случаев, которые прошли."""
     good, said = compile(stand, box)
     if not good or not (build / "release" / prog).is_file():
-        return "The program does not build:\n" + said if not good else f"There is no binary called {prog}."
+        return 0.0, "The program does not build:\n" + said if not good else f"There is no binary called {prog}."
     opened, _ = stand.sides(prog)
     try:
-        return cases.told(opened, cases.ask(build / "release", [f"/prog/{prog}"], opened, whole=SAMPLE))
+        got = cases.ask(build / "release", [f"/prog/{prog}"], opened, whole=SAMPLE)
+        return sum(cases.right(row, got[row["id"]]) for row in opened) / len(opened), cases.told(opened, got)
     except (subprocess.SubprocessError, OSError):
-        return "The program builds, but running it on the example cases brought the judge down: it probably prints or allocates without end."
+        return 0.0, "The program builds, but running it on the example cases brought the judge down: it probably prints or allocates without end."
 
 
 def hands(stand: Stand, box: str, check) -> dict:
@@ -106,7 +108,7 @@ def hands(stand: Stand, box: str, check) -> dict:
                 return said
             except (RuntimeError, OSError, subprocess.SubprocessError) as error:
                 fell.append(error)
-                if len(fell) == 5:      # agent.run закончит прогон и отдаст переписку: оплаченное не пропадёт
+                if len(fell) == 5:      # loop.run закончит прогон и отдаст переписку: оплаченное не пропадёт
                     raise agent.Fatal(f"коробка отказала пять раз подряд: {type(error).__name__} {str(error)[:300]}") from error
                 return f"The tool failed ({type(error).__name__}). Try something lighter.", True
         return call
@@ -158,9 +160,8 @@ def keep(source: Path, target: Path) -> None:
         shutil.copy(path, target / part)
 
 
-def verdict(stand: Stand, prog: str, work: Path, read: dict[str, Path], place: Path) -> dict:
+def verdict(stand: Stand, prog: str, work: Path, read: dict[str, Path], build: Path) -> dict:
     """Программа собирается заново из одних исходников и судится на всех случаях."""
-    build = place / "clean"
     build.mkdir()
     box = stand.box.open(work, build, read, hidden(prog))
     try:
@@ -202,27 +203,43 @@ def pack(path: Path, what: dict) -> None:
 
 
 def summary(record: dict) -> dict:
-    row = {key: record.get(key) for key in ("модель", "конец", "ошибка", "отказ", "цена", "секунд", "счетов", "использовано вызовов инструментов", "инструменты")}
+    row = {key: record.get(key) for key in ("модель", "конец", "ошибка", "отказ", "цена", "секунд", "счетов", "сводок", "уговоров", "использовано вызовов инструментов", "инструменты")}
     return row | {"слов": {key: sum(call[key] for call in record["вызовы"]) for key in USAGE}}
 
 
 def run(stand: Stand, prog: str, arm: str, repeat: int) -> dict:
-    """Прогон целиком: программа пишется, собирается начисто и судится."""
+    """Прогон целиком: программа пишется, собирается начисто и судится. Деньги кончаются и посреди правки, поэтому судится лучшее из двух: последнее состояние или то, с которым прошло больше открытых случаев."""
     who, place = f"{prog}-{arm}-{repeat}", Path(tempfile.mkdtemp(prefix="onion17b-"))
     try:
-        work, build = place / "work", place / "build"
+        work, build, best = place / "work", place / "build", place / "best"
         build.mkdir()
         task, sees, needs = prepare(stand, prog, arm, place)
-        box = stand.box.open(work, build, sees, hidden(prog))
+
+        def remember() -> None:
+            shutil.rmtree(best, ignore_errors=True)
+            keep(work, best)
+            (best / ".cargo").mkdir(parents=True)
+            (best / ".cargo" / "config.toml").write_text(VENDORED)
+
+        def check() -> str:
+            share, said = checks(stand, prog, box, build)
+            progress.scored(share)
+            return said
+
+        progress, box = loop.Progress(stand.max_cost, remember), stand.box.open(work, build, sees, hidden(prog))
         try:
-            record = agent.run(stand.client, stand.purse, stand.model, who, task, hands(stand, box, lambda: checks(stand, prog, box, build)),
-                               max_calls=stand.max_calls, max_cost=stand.max_cost, max_context=stand.max_context, effort=stand.effort, fresh=FRESH)
+            record = loop.run(stand.client, stand.purse, stand.model, who, task, hands(stand, box, check), system=texts.SYSTEM,
+                              max_calls=stand.max_calls, max_cost=stand.max_cost, max_context=stand.max_context, reply=stand.reply, effort=stand.effort, progress=progress)
         finally:
             stand.box.stop(box)
         folder = stand.out / who          # программа и переписка — в запись до приговора: сорвись он, оплаченное не пропадёт
         keep(work, folder / "program")
         pack(folder / "talk.json.xz", {"задание": task, "вызовы": record["вызовы"], "переписка": brief(record["переписка"])})
-        row = {"программа": prog, "ветвь": arm, "повтор": repeat} | summary(record) | verdict(stand, prog, work, needs, place)
+        judged = verdict(stand, prog, work, needs, place / "clean") | {"судили": "последнее"}
+        if progress.best and progress.best > judged["верно"]["открытые"] / judged["случаев"]["открытые"]:
+            keep(best, folder / "best")
+            judged = verdict(stand, prog, best, needs, place / "clean-best") | {"судили": "лучшее"}
+        row = {"программа": prog, "ветвь": arm, "повтор": repeat} | summary(record) | judged
         pack(folder / "got.json.xz", {"вышло": row.pop("вышло", {})})
         (folder / "run.json").write_text(json.dumps(row, ensure_ascii=False, indent=1) + "\n")
         return row

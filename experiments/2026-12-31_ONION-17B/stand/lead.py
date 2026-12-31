@@ -19,10 +19,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import bench  # noqa: E402
-import agent  # noqa: E402
 import cases  # noqa: E402
 import kit  # noqa: E402
-import texts  # noqa: E402
 from purse import Purse  # noqa: E402
 
 
@@ -69,7 +67,6 @@ def main() -> None:
         print(json.dumps(kit.digest(stand, asked.errors, asked.start), ensure_ascii=False, indent=1))
         print("потрачено", round(purse.spent, 4))
         return
-    agent.SYSTEM = texts.SYSTEM
     progs = plan[asked.on] if asked.on in plan else asked.on.split(",")
     work, fell = queue(progs, asked.arms.split(","), [int(number) for number in asked.repeats.split(",")]), []
     print(f"программ {len(work)}, предел {asked.limit}, модель {'заглушка ' + asked.stub if asked.stub else stand.model}", flush=True)
@@ -82,7 +79,7 @@ def main() -> None:
             row = bench.run(stand, *item)
             closed, opened = ((row["верно"][side], row["случаев"][side]) for side in ("закрытые", "открытые"))
             print(f"{time.strftime('%H:%M:%S', time.gmtime())} {item[0]:12} {item[1]:7} {item[2]} | закрытых {closed[0]}/{closed[1]}, открытых {opened[0]}/{opened[1]} | {row['цена']:.4f} $ | "
-                  f"вызовов {row['использовано вызовов инструментов']}, счетов {row['счетов']} | строк {row['строк']} | {row['конец']} | пакеты {' '.join(row['пакеты'])} | куски {' '.join(row['куски'])}", flush=True)
+                  f"вызовов {row['использовано вызовов инструментов']}, счетов {row['счетов']}, уговоров {row['уговоров']} | строк {row['строк']} | {row['конец']} | судили {row['судили']} | пакеты {' '.join(row['пакеты'])} | куски {' '.join(row['куски'])}", flush=True)
         except Exception:  # сбой стенда не должен унести остальные прогоны; tally.py его покажет
             who = "-".join(map(str, item))
             fell.append(who)

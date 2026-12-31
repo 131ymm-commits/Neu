@@ -37,7 +37,7 @@ def main() -> None:
     every = plan["проба"] + plan["проверка"]
     # пустая программа — то же, что программа, которая молчит: приговор обязан совпасть случай в случай
     rows = write("idle", every)
-    must(len(rows) == len(every), f"прогонов {len(rows)} из {len(every)}")
+    must(len(rows) == len(every) and all(row["уговоров"] == 2 for row in rows.values()), f"прогонов {len(rows)} из {len(every)}, каждую бросившую дважды просили продолжить")
     with tempfile.TemporaryDirectory() as empty:
         for prog in every:
             sides = dict(zip(("открытые", "закрытые"), stand.sides(prog)))
@@ -47,6 +47,10 @@ def main() -> None:
     # верная программа из набора авторов: пройти обязана всё; два её длинных куска проверяют и сборку файла по частям
     for who, row in write("theirs", ["gron", "dirname", "rev"]).items():
         must(row["собралась"] and row["верно"] == row["случаев"], f"{who}: верная программа, {row['верно']} из {row['случаев']} {row.get('сборка', '')[-600:]}")
+    # бросившую работу просят продолжить; переполненный счёт кончается сводкой, и работа идёт дальше; сломанное напоследок заменено лучшим состоянием
+    for scenario, prog, how in (("quits", "gron", lambda row: row["уговоров"] == 1), ("long", "dirname", lambda row: row["счетов"] == 2 and row["сводок"] == 1), ("ruins", "rev", lambda row: row["судили"] == "лучшее" and (out / scenario / "rev-crates-1" / "best").exists())):
+        row = write(scenario, [prog])[f"{prog}-crates-1"]
+        must(row["верно"] == row["случаев"] and how(row), f"{scenario}: {prog}, верно {row['верно']} из {row['случаев']}, уговоров {row['уговоров']}, счетов {row['счетов']}, судили {row['судили']}")
     # выученные примеры: открытые проходят все, закрытые — почти никакие
     for who, row in write("learnt", ["choose", "uuidparse"]).items():
         must(row["верно"]["открытые"] == row["случаев"]["открытые"] and row["верно"]["закрытые"] <= 0.4 * row["случаев"]["закрытые"], f"{who}: выучены примеры, верно {row['верно']} из {row['случаев']} {row.get('сборка', '')[-600:]}")

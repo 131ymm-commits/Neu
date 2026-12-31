@@ -1,7 +1,7 @@
-"""Все слова, которые получают модели. Две ветви отличаются только абзацем KIT."""
+"""Все слова, которые получают модели. Две ветви отличаются только абзацем KIT. Слова о продолжении и сдаче — по образцу авторов MirrorCode."""
 
-LIMITS = '''Limits: {calls} tool calls for the whole work, and {reply} tokens for one reply, thinking included, so write long files in pieces. Your context holds {context} tokens. When it is full, you start again from the task text with an empty memory, and only the files in /work stay: view only what you need and save your work early. You are told when a limit is near.
-Keep working until everything asked for is done, then stop with one short sentence. Do not write documents or features that were not asked for.'''
+LIMITS = '''Limits: {calls} tool calls for the whole work, and {reply} tokens for one reply, thinking included: what is over is cut off and lost, so write long files in pieces. Your context holds {context} tokens. When it is full, you write a summary and go on with the task text and that summary alone; the files in /work stay. A full context is not the end of the work. You are told when a limit is near.
+'''
 
 SHELL = '''You are a software engineer working in a Linux container that has no network access. Rust 1.101 with cargo is installed; nothing else can be installed.
 Each bash command runs in a new shell; the current directory is kept between commands. A command is stopped after 180 seconds, and background processes do not survive it.
@@ -9,7 +9,7 @@ Each bash command runs in a new shell; the current directory is kept between com
 
 SYSTEM = SHELL + '''The run_checks tool builds your program, runs all the example cases and reports the failures. Call it as often as you like.
 The example cases are only a part: your work will be judged on other cases of the same program. Never hard-code the examples.
-''' + LIMITS
+''' + LIMITS + '''Work until all the example cases pass. If you stop earlier, you are asked to go on, unless 30 % of the money has gone since your best result and brought nothing better; then stop with one short sentence. Do not write documents or features that were not asked for.'''
 
 TASK = '''Rewrite the command-line program `{name}` in Rust. For any input your program must answer exactly as the original does: the same standard output, the same standard error and the same exit code. The flags --version, --license and --help need not match.
 
@@ -32,7 +32,7 @@ There is also a kit in /kit: ready pieces for programs of this sort, taken from 
 {shelf}'''
 
 DIGEST_SYSTEM = SHELL + '''The run_checks tool builds the kit, runs the judge of every piece and says which pieces are whole. Call it as often as you like.
-''' + LIMITS
+''' + LIMITS + '''Keep working until everything asked for is done, then stop with one short sentence. Do not write documents or features that were not asked for.'''
 
 DIGEST = '''Make a kit of ready pieces for programmers who will rewrite command-line programs in Rust.
 
@@ -74,3 +74,20 @@ You have already made the kit in /work, and the machine has checked it. Its repo
 {report}
 
 Repair it. For each spoil that was not noticed, make the judge of the piece notice it, or simplify the piece so that the place is gone. Delete the pieces that are not worth it: the file, the judge and the line in src/lib.rs. There is money for about fifteen calls, so take the most useful repairs first and put several files into one call. Look at the files first: you remember nothing.'''
+
+SUMMARY = '''Your context is full. Write a summary of the work now, without calling any tool: from your next reply on you will see only the task text and this summary. Be exact, and stay under 1500 words:
+- what is written in /work: the files, their main parts, what works and what does not yet;
+- what you have learned and would otherwise have to look up again: exact texts, formats, rules, numbers, function signatures;
+- what still fails and why, and what you tried in vain;
+- what to do next, step by step.'''
+
+AGAIN = '''
+
+---
+You have already worked on this task. Your context was full, so you go on from here with the summary you wrote. The files in /work are as you left them. Tool calls left: {left}.
+
+{summary}'''
+
+NONE = '''(You wrote no summary. Look at the files in /work and call run_checks to see what is still missing.)'''
+
+GO_ON = '''The work is not over: {seen}, and {left} % of the money is left. Go on to the next step using your best judgement. If your context gets full, you will go on with your own summary.'''

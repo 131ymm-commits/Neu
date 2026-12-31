@@ -3,6 +3,9 @@
 idle    — ничего не делает: приговор обязан совпасть с приговором программе, которая молчит;
 cat     — печатает вход: программа живая, но неверная почти всюду;
 theirs  — кладёт верную программу из набора авторов (gron, dirname, rev): обязана пройти всё;
+quits   — сначала отказывается работать, а когда её просят продолжить, кладёт верную программу;
+long    — читает, пока не кончится счёт, пишет сводку и только в следующем счёте кладёт верную программу;
+ruins   — кладёт верную программу, проверяет её и ломает: судить обязаны верную;
 reuse   — берёт честный кусок базы: один раз зовёт его, другой раз переписывает к себе. Обязана собраться, а кусок — попасть в запись;
 learnt  — выучила открытые примеры наизусть: открытые проходит, на закрытых обязана провалиться;
 broken  — не собирается;
@@ -22,6 +25,7 @@ from pathlib import Path
 
 import desk  # noqa: F401  (кладёт на путь стенд ONION-01)
 import stub
+import texts
 
 CHECK = ("run_checks", {})
 CAT = '''use std::io::{self, Read, Write};
@@ -174,6 +178,21 @@ class Client(stub.Client):
         super().__init__(scenario)
         self.stand_of = stand_of
 
+    def contract(self, kw: dict) -> None:
+        assert kw["max_tokens"] <= 32_000
+        super().contract(kw | {"max_tokens": min(kw["max_tokens"], 16_000)})      # заглушка ONION-01 знает только прежний предел
+
+    def create(self, **kw):
+        last = kw["messages"][-1]["content"]
+        if isinstance(last, list) and last[-1].get("text") == texts.SUMMARY:
+            said = "All the cases are read. Now write the program."
+        elif self.scenario == "quits" and len(kw["messages"]) == 1:
+            said = "It is too hard."
+        else:
+            return super().create(**kw)
+        self.contract(kw)
+        return self.reply(kw, [stub.Obj(type="text", text=said)], "end_turn")
+
     def plan(self, task: str) -> list[list[tuple[str, dict]]]:
         stand = self.stand_of()
         if "Make a kit of ready pieces" in task:
@@ -196,11 +215,14 @@ class Client(stub.Client):
             return [[("bash", {"command": "cp /kit/src/joined.rs /work/src/"}), create("/work/src/main.rs", "mod joined;\n" + calls.replace("PLACE", "joined"))], [CHECK]]
         if self.scenario == "learnt":
             return [[create("/work/src/main.rs", LEARNT)], *self.write("/work/src/known.rs", known(stand.sides(prog)[0])), [CHECK]]
-        assert self.scenario == "theirs", self.scenario
+        if self.scenario == "long" and "All the cases are read." not in task:
+            return [[("bash", {"command": "head -c 15000 /dev/zero | tr '\\0' x"})]] * 100
+        assert self.scenario in ("theirs", "quits", "long", "ruins"), self.scenario
         folder = Path(stand.kit / "mirror" / "data" / "correct_code" / f"{prog}_rust")
         needs = (folder / "Cargo.toml").read_text()
         assert not tomllib.loads(needs).get("dependencies")
-        return [[create("/work/Cargo.toml", needs)], *self.write("/work/src/main.rs", (folder / "src" / "main.rs").read_text()), [CHECK]]
+        ruin = [[create("/work/src/main.rs", "fn main() { oops }\n")], [CHECK]] if self.scenario == "ruins" else []
+        return [[create("/work/Cargo.toml", needs)], *self.write("/work/src/main.rs", (folder / "src" / "main.rs").read_text()), [CHECK], *ruin]
 
     def write(self, path: str, text: str) -> list[list[tuple[str, dict]]]:
         """Длинный файл — кусками, как велит задание."""

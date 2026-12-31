@@ -18,12 +18,13 @@ from queue import SimpleQueue
 import bench
 import agent
 import cases
+import loop
 import texts
 
 MODEL = "claude-sonnet-5-6"
 FIRST, REPAIR = 1.7, 0.6                # доллары: на переваривание и на починку после приёмки
 MEMORY = 100_000, 50_000                # слов в одном счёте на том и другом шаге: предупреждение о деньгах приходит на 70 %, а обрыв — когда не хватит на перечитывание счёта
-CALLS = 120
+CALLS, REPLY = 120, 16_000
 LATEST = 3.5 * 3600                     # секунд от начала; позже починку не начинаем: задание живёт меньше шести часов
 NOTICED = 0.75                          # какую долю порч обязан заметить судья куска
 MOST = 40                               # порч на кусок, не больше
@@ -254,7 +255,6 @@ def settle(stand: bench.Stand, place: Path, steps: dict) -> dict:
 
 def digest(stand: bench.Stand, errors: Path, start: Path | None = None) -> dict:
     """Переваривание, приёмка, одна починка, снова приёмка. Берётся то, где уцелело больше кусков. start — сохранённая работа, если переваривание уже оплачено."""
-    agent.SYSTEM = texts.DIGEST_SYSTEM
     agent.TOOLS = [tool | {"description": CHECK} if tool["name"] == "run_checks" else tool for tool in agent.TOOLS]
     began, place, steps, found = time.monotonic(), Path(tempfile.mkdtemp(prefix="onion17b-")), {}, {}
     work, build, spare = place / "work", place / "build", place / "spare"
@@ -273,7 +273,7 @@ def digest(stand: bench.Stand, errors: Path, start: Path | None = None) -> dict:
         if step == "починка" or not start:
             box = stand.box.open(work, build, stand.material() | {"/opt/errors.txt": place / "errors.txt"}, bench.hidden("sed"))
             try:
-                record = agent.run(stand.client, stand.purse, MODEL, step, task, bench.hands(stand, box, lambda: checks(stand, box, work, build, spare)), max_calls=CALLS, max_cost=limit, max_context=memory, effort=stand.effort, fresh=bench.FRESH)
+                record = loop.run(stand.client, stand.purse, MODEL, step, task, bench.hands(stand, box, lambda: checks(stand, box, work, build, spare)), system=texts.DIGEST_SYSTEM, max_calls=CALLS, max_cost=limit, max_context=memory, reply=REPLY, effort=stand.effort)
                 bench.pack(stand.out / f"{step}.json.xz", {"задание": task, "вызовы": record["вызовы"], "переписка": bench.brief(record["переписка"])})
                 row = bench.summary(record)
             finally:                    # что бы ни случилось дальше, оплаченная работа уже лежит в итоге
