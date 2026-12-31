@@ -1,3 +1,4 @@
-подготовка, с: {'всё подряд': 3.388000000000001, 'rdeps': 2.03, 'affected': 11.23, 'assay': 4.05, 'hashloom items': 3.32, 'hashloom pieces': 3.26}
+подготовка, с: {'всё подряд': 2.112, 'правила': 1.5, 'affected': 11.63, 'assay': 3.58, 'hashloom items': 6.42, 'hashloom pieces': 2.9}
+строк в подписях: {'bits': 81, 'crc32': 48, 'gzip': 46, 'huffman': 125, 'inflate': 91, 'pax': 43, 'safepath': 45, 'targz': 3, 'tarhead': 192, 'tarnum': 43, 'tarwalk': 139, 'unpack': 81}
 проверок: 52 | порч: 591
-что повторил бы каждый, если ничего не менялось: {'rdeps': (0, 0.0), 'affected': (0, 0.34), 'impact': (0, 0.02), 'assay': (0, 0.1), 'items': (0, 0.23), 'pieces': (0, 0.52)}
+что повторил бы каждый, если ничего не менялось: {'own': (0, 0.0), 'near': (0, 0.0), 'rdeps': (0, 0.0), 'affected': (0, 0.25), 'unhinted': (0, 0.0), 'impact': (0, 0.02), 'assay': (0, 0.1), 'items': (0, 0.34), 'pieces': (0, 0.48)}

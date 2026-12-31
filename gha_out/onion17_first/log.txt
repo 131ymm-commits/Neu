@@ -36,3 +36,22 @@ tar (GNU tar) 1.34
 РАСХОЖДЕНИЙ: 0
 проверок: 52 | порч: 591
 что повторил бы каждый, если ничего не менялось: {'rdeps': (0, 0.0), 'affected': (0, 0.34), 'impact': (0, 0.02), 'assay': (0, 0.1), 'items': (0, 0.23), 'pieces': (0, 0.52)}
+часть 1
+Loaded image: onion17:latest
+     Summary [   1.047s] 52 tests run: 52 passed, 0 skipped
+tar (GNU tar) 1.34
+сверено с GNU tar: 245
+порч: 29 | первая: {"diff": "--- pieces/low/src/body.rs\n+++ replace double -> i32 with 0\n@@ -1,12 +1,12 @@\n use crate::table::LIMIT;\n \n pub fn double(x: i32) -> i32 {\n-    x * 2\n+    0 /* ~ changed by cargo-mutants ~ */\n }\n \n pub fn clamp(x: i32) -> i32 {\n     if x > LIMIT[0] { LIMIT[0] } else { x }\n }\n \n pub fn count(x: i32) -> i32 {\n     let mut n = 0;\n", "file": "pieces/low/src/
+    affected: ['cargo-affected: cache=hit-exact selection=4/7 (57%)', 'Summary [   0.026s] 4 tests run: 0 passed, 4 failed, 2 skipped']
+    affected: ['cargo-affected: cache=hit-exact selection=4/7 (57%)', 'Summary [   0.018s] 4 tests run: 2 passed, 2 failed, 2 skipped']
+    affected: ['cargo-affected: cache=hit-exact selection=3/7 (42%)', 'Summary [   0.007s] 3 tests run: 2 passed, 1 failed, 3 skipped']
+    affected: ['cargo-affected: cache=hit-exact selection=3/7 (42%)', 'Summary [   0.004s] 3 tests run: 3 passed, 3 skipped']
+    affected: ['cargo-affected: cache=hit-exact selection=2/7 (28%)', 'Summary [  20.004s] 2 tests run: 0 passed, 2 timed out, 2 skipped']
+РАСХОЖДЕНИЙ: 0
+    {'near': 'FAIL [   0.003s] (5/6) mid::examples quads; FAIL [   0.003s] (6/6) mid::examples small_is_not_capped; FAIL [   0.003s] (5/6) mid::examples quads; FAIL [   0.003s] (6/6) mid::examples small_is_not_capped; error: test run failed', 'rdeps': 'FAIL [   0.004s] (6/7) mid::examples small_is_not_capped; FAIL [   0.004s] (7/7) mid::examples quads; FAIL [   0.004s] (6/7) mid::examples small_is
+    {'rdeps': 'FAIL [   0.004s] (7/7) top::examples big_is_capped; FAIL [   0.004s] (7/7) top::examples big_is_capped; error: test run failed', 'affected': 'FAIL [   0.004s] (7/7) top::examples big_is_capped; FAIL [   0.004s] (7/7) top::examples big_is_capped; error: test run failed', 'assay': 'не прошли: top; stale: '} | не собрались: []
+    {'near': "error[E0308]: mismatched types; error[E0308]: mismatched types; error: could not compile `mid` (lib) due to 2 previous errors; error: could not compile `mid` (lib test) due to 2 previous errors; error: command `/usr/local/rustup/toolchains/1.101.0-x86_64-unknown-linux-gnu/bin/cargo '--color=never' test --no-run '--message-format=json-render-diagnostics' '--package=low' '--package=mid
+РАСХОЖДЕНИЙ: 0 из 63
+РАСХОЖДЕНИЙ: 0
+проверок: 52 | порч: 591
+что повторил бы каждый, если ничего не менялось: {'own': (0, 0.0), 'near': (0, 0.0), 'rdeps': (0, 0.0), 'affected': (0, 0.25), 'unhinted': (0, 0.0), 'impact': (0, 0.02), 'assay': (0, 0.1), 'items': (0, 0.34), 'pieces': (0, 0.48)}
