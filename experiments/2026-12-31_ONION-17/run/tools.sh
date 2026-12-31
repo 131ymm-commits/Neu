@@ -29,7 +29,7 @@ docker run --name kit -v "$W:/w" "$BASE" bash -euo pipefail -c '
   /opt/py/bin/pip install -q hashloom==0.6.0 /opt/assay 2>&1 | grep -v notice || true
   /opt/py/bin/pip freeze | tr "\n" " "; echo
   cd /w/older && cargo update -q -p crc32fast --precise 1.5.5
-  cd /w/targz && cargo vendor -q --locked --versioned-dirs --sync ../older/Cargo.toml /opt/vendor > /tmp/config
+  cd /w/targz && cargo vendor -q --locked --versioned-dirs --sync /w/older/Cargo.toml /opt/vendor > /tmp/config
   mkdir -p /opt/cargo; cat /tmp/config; cp /tmp/config /opt/cargo/config.toml; cp ../older/Cargo.lock /opt/older.lock
   ls /opt/vendor | tr "\n" " "; echo
   rm -rf /usr/local/cargo/registry /tmp/*
@@ -45,3 +45,6 @@ touch "$CACHE/.save"
 
 echo "== проверки программы, первый раз — вместе с живыми образцами; сети нет"
 bash experiments/2026-12-31_ONION-17/run/box.sh check.sh "$W/targz" || echo "проверки не прошли"
+
+echo "== проба стенда на игрушке с известными ответами"
+bash experiments/2026-12-31_ONION-17/run/box.sh trial.sh "$OUT" || echo "проба не прошла"

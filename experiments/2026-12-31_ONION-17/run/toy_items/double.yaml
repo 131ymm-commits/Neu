@@ -1,0 +1,8 @@
+name: double
+signature: "double: i32 -> i32"
+deps: []
+invariants:
+  - игрушка
+tests:
+  - pieces/low/tests/examples.rs::doubles
+impl: pieces/low/src/body.rs::double

@@ -1,0 +1,8 @@
+name: quad
+signature: "quad: i32 -> i32"
+deps: [double]
+invariants:
+  - игрушка
+tests:
+  - pieces/mid/tests/examples.rs::quads
+impl: pieces/mid/src/steps.rs::quad

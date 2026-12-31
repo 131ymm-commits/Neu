@@ -1,0 +1,9 @@
+name: count
+signature: "count: i32 -> i32"
+deps: []
+invariants:
+  - игрушка
+tests:
+  - pieces/low/tests/examples.rs::counts
+  - pieces/low/tests/sample.rs::same_as_sample
+impl: pieces/low/src/body.rs::count

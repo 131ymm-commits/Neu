@@ -1,0 +1,8 @@
+name: capped
+signature: "capped: i32 -> i32"
+deps: [clamp, quad]
+invariants:
+  - игрушка
+tests:
+  - pieces/mid/tests/examples.rs::small_is_not_capped
+impl: pieces/mid/src/steps.rs::capped

@@ -1,0 +1,11 @@
+# Игрушка для пробы стенда: три куска друг на друге, ответы известны заранее (trial.py).
+[workspace]
+resolver = "3"
+members = ["pieces/*"]
+
+[workspace.dependencies]
+low = { path = "pieces/low" }
+mid = { path = "pieces/mid" }
+
+[profile.dev]
+opt-level = 1

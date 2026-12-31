@@ -1,0 +1,9 @@
+name: top
+signature: "show: i32 -> String"
+deps: [mid]
+invariants:
+  - игрушка
+  - "проверки sha256:bffd34f690474a83, порчи не считались"
+tests:
+  - pieces/top/tests/examples.rs::big_is_capped
+impl: pieces/top/src/lib.rs::top

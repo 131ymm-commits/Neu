@@ -1,0 +1,10 @@
+name: mid
+signature: "quad, capped: i32 -> i32"
+deps: [low]
+invariants:
+  - игрушка
+  - "проверки sha256:809d1afadb468035, порчи не считались"
+tests:
+  - pieces/mid/tests/examples.rs::quads
+  - pieces/mid/tests/examples.rs::small_is_not_capped
+impl: pieces/mid/src/lib.rs::mid

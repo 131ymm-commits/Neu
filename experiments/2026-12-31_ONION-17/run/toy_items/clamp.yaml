@@ -1,0 +1,8 @@
+name: clamp
+signature: "clamp: i32 -> i32"
+deps: []
+invariants:
+  - игрушка
+tests:
+  - pieces/low/tests/examples.rs::small_stays
+impl: pieces/low/src/body.rs::clamp

@@ -1,0 +1,7 @@
+[profile.default]
+fail-fast = false
+# испорченный кусок часто крутится без конца: через 20 секунд проверка считается упавшей
+slow-timeout = { period = "10s", terminate-after = 2 }
+
+[profile.default.junit]
+path = "junit.xml"

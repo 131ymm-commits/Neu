@@ -1,0 +1,14 @@
+name: low
+signature: "double, clamp, count: i32 -> i32"
+deps: []
+invariants:
+  - игрушка
+  - "проверки sha256:bb5fda479dc3e80c, порчи не считались"
+examples:
+  - {in: "pieces/low/tests/sample.rs", out: "sha256:79d0c550a9cddca9"}
+tests:
+  - pieces/low/tests/examples.rs::doubles
+  - pieces/low/tests/examples.rs::small_stays
+  - pieces/low/tests/examples.rs::counts
+  - pieces/low/tests/sample.rs::same_as_sample
+impl: pieces/low/src/lib.rs::low

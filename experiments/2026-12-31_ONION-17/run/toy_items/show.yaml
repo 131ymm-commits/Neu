@@ -1,0 +1,8 @@
+name: show
+signature: "show: i32 -> String"
+deps: [capped]
+invariants:
+  - игрушка
+tests:
+  - pieces/top/tests/examples.rs::big_is_capped
+impl: pieces/top/src/show.rs::show
