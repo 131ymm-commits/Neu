@@ -1,0 +1,2815 @@
+{
+ "порч": 591,
+ "дрожали": {},
+ "решила бы дрожь": [],
+ "подготовка, с": {
+  "всё подряд": 1.5,
+  "правила": 1.2,
+  "affected": 8.7,
+  "assay": 3.6,
+  "hashloom items": 6.3,
+  "hashloom pieces": 2.7
+ },
+ "кто видит": {
+  "тела": {
+   "собрались": 380,
+   "хоть одна проверка": 358,
+   "только архивы": [
+    "pieces/gzip/src/header.rs:52:17: replace match guard rest.len() <= LONGEST_TEXT with false in text_len",
+    "pieces/gzip/src/header.rs:52:28: replace <= with > in text_len",
+    "pieces/targz/src/cli.rs:28:29: replace > with == in run",
+    "pieces/targz/src/cli.rs:28:29: replace > with < in run",
+    "pieces/targz/src/cli.rs:28:29: replace > with >= in run",
+    "pieces/unpack/src/disk.rs:127:21: replace match guard why.kind() != ErrorKind::NotFound with false in clear"
+   ],
+   "только архивы, %": 1.58,
+   "никто": [
+    "pieces/gzip/src/header.rs:36:11: replace > with >= in header_len",
+    "pieces/gzip/src/header.rs:51:22: replace match guard len <= LONGEST_TEXT with true in text_len",
+    "pieces/gzip/src/header.rs:52:17: replace match guard rest.len() <= LONGEST_TEXT with true in text_len",
+    "pieces/inflate/src/block.rs:92:22: replace || with && in dynamic",
+    "pieces/targz/src/cli.rs:48:5: replace said -> String with String::new()",
+    "pieces/targz/src/cli.rs:48:5: replace said -> String with \"xyzzy\".into()",
+    "pieces/tarwalk/src/walk.rs:77:17: delete match arm Kind::PaxGlobal in Walk<'a>::entry",
+    "pieces/tarwalk/src/walk.rs:71:35: replace match guard modern with true in Walk<'a>::entry",
+    "pieces/tarwalk/src/walk.rs:72:35: replace match guard modern with true in Walk<'a>::entry",
+    "pieces/tarwalk/src/walk.rs:73:30: replace match guard modern with true in Walk<'a>::entry",
+    "pieces/tarwalk/src/walk.rs:74:36: replace match guard long_name.is_some() || long_link.is_some() || extra.is_some() with true in Walk<'a>::entry",
+    "pieces/tarwalk/src/walk.rs:74:36: replace match guard long_name.is_some() || long_link.is_some() || extra.is_some() with false in Walk<'a>::entry",
+    "pieces/tarwalk/src/walk.rs:74:79: replace || with && in Walk<'a>::entry",
+    "pieces/tarwalk/src/walk.rs:74:56: replace || with && in Walk<'a>::entry",
+    "pieces/tarwalk/src/walk.rs:88:55: replace || with && in Walk<'a>::entry",
+    "pieces/unpack/src/disk.rs:86:9: delete match arm Kind::LongName | Kind::LongLink | Kind::Pax | Kind::PaxGlobal in put"
+   ],
+   "проверки поймали, архивы нет, %": 9.22
+  },
+  "числа": {
+   "собрались": 168,
+   "хоть одна проверка": 161,
+   "только архивы": [
+    "pieces/inflate/src/codes.rs:18:95: replace 14 with 15",
+    "pieces/inflate/src/codes.rs:18:102: replace 15 with 16"
+   ],
+   "только архивы, %": 1.19,
+   "никто": [
+    "pieces/gzip/src/header.rs:11:29: replace 65535 with 65536",
+    "pieces/targz/src/cli.rs:11:22: replace 1 with 2",
+    "pieces/targz/src/cli.rs:11:27: replace 30 with 31",
+    "pieces/tarhead/src/block.rs:8:33: replace 108 with 109",
+    "pieces/tarhead/src/block.rs:15:35: replace 500 with 501"
+   ],
+   "проверки поймали, архивы нет, %": 3.11
+  }
+ },
+ "выбор": {
+  "тела": {
+   "own": {
+    "сломано": 358,
+    "ложное «в порядке»": 0,
+    "ложное, %": 0.0,
+    "вердикт": "честен",
+    "худший кусок": null,
+    "падающих не назвал, %": 58.84,
+    "повтор, % проверок": 8.59,
+    "повтор, % времени": 13.95,
+    "сам думает, с": 0.0,
+    "где": []
+   },
+   "near": {
+    "сломано": 358,
+    "ложное «в порядке»": 0,
+    "ложное, %": 0.0,
+    "вердикт": "честен",
+    "худший кусок": null,
+    "падающих не назвал, %": 27.48,
+    "повтор, % проверок": 17.51,
+    "повтор, % времени": 29.76,
+    "сам думает, с": 0.0,
+    "где": []
+   },
+   "rdeps": {
+    "сломано": 358,
+    "ложное «в порядке»": 0,
+    "ложное, %": 0.0,
+    "вердикт": "честен",
+    "худший кусок": null,
+    "падающих не назвал, %": 0.0,
+    "повтор, % проверок": 24.9,
+    "повтор, % времени": 35.91,
+    "сам думает, с": 0.0,
+    "где": []
+   },
+   "affected": {
+    "сломано": 358,
+    "ложное «в порядке»": 0,
+    "ложное, %": 0.0,
+    "вердикт": "честен",
+    "худший кусок": null,
+    "падающих не назвал, %": 0.0,
+    "повтор, % проверок": 21.91,
+    "повтор, % времени": 35.2,
+    "сам думает, с": 0.32,
+    "где": []
+   },
+   "unhinted": {
+    "сломано": 358,
+    "ложное «в порядке»": 32,
+    "ложное, %": 8.94,
+    "вердикт": "обманывает",
+    "худший кусок": [
+     "targz",
+     10,
+     10
+    ],
+    "падающих не назвал, %": 27.73,
+    "повтор, % проверок": 13.22,
+    "повтор, % времени": 31.67,
+    "сам думает, с": 0.0,
+    "где": [
+     "pieces/crc32/src/table.rs:9:5: replace tables -> [[u32; 256]; 8] with [[0; 256]; 8]",
+     "pieces/crc32/src/table.rs:9:5: replace tables -> [[u32; 256]; 8] with [[1; 256]; 8]",
+     "pieces/crc32/src/table.rs:11:16: replace < with == in tables",
+     "pieces/crc32/src/table.rs:11:16: replace < with > in tables",
+     "pieces/crc32/src/table.rs:14:19: replace < with == in tables",
+     "pieces/crc32/src/table.rs:14:19: replace < with > in tables",
+     "pieces/crc32/src/table.rs:14:19: replace < with <= in tables",
+     "pieces/crc32/src/table.rs:15:32: replace == with != in tables",
+     "pieces/crc32/src/table.rs:15:28: replace & with | in tables",
+     "pieces/crc32/src/table.rs:15:28: replace & with ^ in tables",
+     "pieces/crc32/src/table.rs:15:51: replace ^ with | in tables",
+     "pieces/crc32/src/table.rs:15:51: replace ^ with & in tables",
+     "pieces/crc32/src/table.rs:15:45: replace >> with << in tables",
+     "pieces/crc32/src/table.rs:15:72: replace >> with << in tables",
+     "pieces/crc32/src/table.rs:22:13: replace < with == in tables",
+     "pieces/crc32/src/table.rs:22:13: replace < with > in tables",
+     "pieces/crc32/src/table.rs:24:20: replace < with == in tables",
+     "pieces/crc32/src/table.rs:24:20: replace < with > in tables",
+     "pieces/crc32/src/table.rs:25:32: replace - with / in tables",
+     "pieces/crc32/src/table.rs:26:42: replace ^ with | in tables",
+     "pieces/crc32/src/table.rs:26:42: replace ^ with & in tables",
+     "pieces/crc32/src/table.rs:26:36: replace >> with << in tables",
+     "pieces/targz/src/main.rs:4:5: replace main -> ExitCode with Default::default()",
+     "pieces/targz/src/cli.rs:11:24: replace << with >>",
+     "pieces/targz/src/cli.rs:15:5: replace run -> Result<(), String> with Ok(())",
+     "pieces/targz/src/cli.rs:17:9: delete match arm [\"--help\"] in run",
+     "pieces/targz/src/cli.rs:18:9: delete match arm [\"--version\"] in run",
+     "pieces/targz/src/cli.rs:19:9: delete match arm [\"t\", _] in run",
+     "pieces/targz/src/cli.rs:26:9: delete match arm [\"x\", _, _] in run",
+     "pieces/targz/src/cli.rs:39:5: replace read -> Result<Vec<u8>, String> with Ok(vec![])",
+     "pieces/targz/src/cli.rs:39:5: replace read -> Result<Vec<u8>, String> with Ok(vec![0])",
+     "pieces/targz/src/cli.rs:39:5: replace read -> Result<Vec<u8>, String> with Ok(vec![1])"
+    ]
+   },
+   "impact": {
+    "сломано": 358,
+    "ложное «в порядке»": 303,
+    "ложное, %": 84.64,
+    "вердикт": "обманывает",
+    "худший кусок": [
+     "bits",
+     26,
+     26
+    ],
+    "падающих не назвал, %": 94.98,
+    "повтор, % проверок": 1.68,
+    "повтор, % времени": 5.21,
+    "сам думает, с": 0.05,
+    "где": [
+     "pieces/bits/src/reader.rs:20:9: replace BitReader<'a>::bits -> Result<u32, Short> with Ok(0)",
+     "pieces/bits/src/reader.rs:20:9: replace BitReader<'a>::bits -> Result<u32, Short> with Ok(1)",
+     "pieces/bits/src/reader.rs:20:25: replace < with == in BitReader<'a>::bits",
+     "pieces/bits/src/reader.rs:20:25: replace < with > in BitReader<'a>::bits",
+     "pieces/bits/src/reader.rs:20:25: replace < with <= in BitReader<'a>::bits",
+     "pieces/bits/src/reader.rs:22:23: replace |= with &= in BitReader<'a>::bits",
+     "pieces/bits/src/reader.rs:22:40: replace << with >> in BitReader<'a>::bits",
+     "pieces/bits/src/reader.rs:23:23: replace += with -= in BitReader<'a>::bits",
+     "pieces/bits/src/reader.rs:23:23: replace += with *= in BitReader<'a>::bits",
+     "pieces/bits/src/reader.rs:24:23: replace += with -= in BitReader<'a>::bits",
+     "pieces/bits/src/reader.rs:24:23: replace += with *= in BitReader<'a>::bits",
+     "pieces/bits/src/reader.rs:26:31: replace & with | in BitReader<'a>::bits",
+     "pieces/bits/src/reader.rs:26:31: replace & with ^ in BitReader<'a>::bits",
+     "pieces/bits/src/reader.rs:26:43: replace - with + in BitReader<'a>::bits",
+     "pieces/bits/src/reader.rs:26:43: replace - with / in BitReader<'a>::bits",
+     "pieces/bits/src/reader.rs:26:37: replace << with >> in BitReader<'a>::bits",
+     "pieces/bits/src/reader.rs:27:19: replace >>= with <<= in BitReader<'a>::bits",
+     "pieces/bits/src/reader.rs:28:19: replace -= with += in BitReader<'a>::bits",
+     "pieces/bits/src/reader.rs:28:19: replace -= with /= in BitReader<'a>::bits",
+     "pieces/bits/src/reader.rs:34:9: replace BitReader<'a>::bytes -> Result<&'a[u8], Short> with Ok(Vec::leak(Vec::new()))",
+     "pieces/bits/src/reader.rs:34:9: replace BitReader<'a>::bytes -> Result<&'a[u8], Short> with Ok(Vec::leak(vec![0]))",
+     "pieces/bits/src/reader.rs:34:9: replace BitReader<'a>::bytes -> Result<&'a[u8], Short> with Ok(Vec::leak(vec![1]))",
+     "pieces/bits/src/reader.rs:37:19: replace += with -= in BitReader<'a>::bytes",
+     "pieces/bits/src/reader.rs:37:19: replace += with *= in BitReader<'a>::bytes",
+     "pieces/bits/src/reader.rs:43:9: replace BitReader<'a>::position -> usize with 0",
+     "pieces/bits/src/reader.rs:43:9: replace BitReader<'a>::position -> usize with 1",
+     "pieces/crc32/src/crc.rs:16:9: replace Crc32::update with ()",
+     "pieces/crc32/src/crc.rs:16:23: delete ! in Crc32::update",
+     "pieces/crc32/src/crc.rs:19:68: replace ^ with | in Crc32::update",
+     "pieces/crc32/src/crc.rs:19:68: replace ^ with & in Crc32::update",
+     "pieces/crc32/src/crc.rs:27:17: replace ^ with | in Crc32::update",
+     "pieces/crc32/src/crc.rs:27:17: replace ^ with & in Crc32::update",
+     "pieces/crc32/src/crc.rs:26:17: replace ^ with | in Crc32::update",
+     "pieces/crc32/src/crc.rs:26:17: replace ^ with & in Crc32::update",
+     "pieces/crc32/src/crc.rs:25:17: replace ^ with | in Crc32::update",
+     "pieces/crc32/src/crc.rs:25:17: replace ^ with & in Crc32::update",
+     "pieces/crc32/src/crc.rs:24:17: replace ^ with | in Crc32::update",
+     "pieces/crc32/src/crc.rs:24:17: replace ^ with & in Crc32::update",
+     "pieces/crc32/src/crc.rs:23:17: replace ^ with | in Crc32::update",
+     "pieces/crc32/src/crc.rs:23:17: replace ^ with & in Crc32::update",
+     "pieces/crc32/src/crc.rs:22:17: replace ^ with | in Crc32::update",
+     "pieces/crc32/src/crc.rs:22:17: replace ^ with & in Crc32::update",
+     "pieces/crc32/src/crc.rs:21:17: replace ^ with | in Crc32::update",
+     "pieces/crc32/src/crc.rs:21:17: replace ^ with & in Crc32::update",
+     "pieces/crc32/src/crc.rs:20:33: replace & with | in Crc32::update",
+     "pieces/crc32/src/crc.rs:20:33: replace & with ^ in Crc32::update",
+     "pieces/crc32/src/crc.rs:21:40: replace & with | in Crc32::update",
+     "pieces/crc32/src/crc.rs:21:40: replace & with ^ in Crc32::update",
+     "pieces/crc32/src/crc.rs:21:34: replace >> with << in Crc32::update",
+     "pieces/crc32/src/crc.rs:22:41: replace & with | in Crc32::update",
+     "pieces/crc32/src/crc.rs:22:41: replace & with ^ in Crc32::update",
+     "pieces/crc32/src/crc.rs:22:34: replace >> with << in Crc32::update",
+     "pieces/crc32/src/crc.rs:23:33: replace >> with << in Crc32::update",
+     "pieces/crc32/src/crc.rs:30:30: replace ^ with | in Crc32::update",
+     "pieces/crc32/src/crc.rs:30:30: replace ^ with & in Crc32::update",
+     "pieces/crc32/src/crc.rs:30:24: replace >> with << in Crc32::update",
+     "pieces/crc32/src/crc.rs:30:59: replace & with | in Crc32::update",
+     "pieces/crc32/src/crc.rs:30:59: replace & with ^ in Crc32::update",
+     "pieces/crc32/src/crc.rs:30:47: replace ^ with | in Crc32::update",
+     "pieces/crc32/src/crc.rs:30:47: replace ^ with & in Crc32::update",
+     "pieces/crc32/src/crc.rs:32:20: delete ! in Crc32::update",
+     "pieces/crc32/src/crc.rs:37:9: replace Crc32::sum -> u32 with 0",
+     "pieces/crc32/src/crc.rs:37:9: replace Crc32::sum -> u32 with 1",
+     "pieces/crc32/src/crc.rs:41:9: replace Crc32::amount -> u32 with 0",
+     "pieces/crc32/src/crc.rs:41:9: replace Crc32::amount -> u32 with 1",
+     "pieces/crc32/src/crc.rs:47:5: replace crc32 -> u32 with 0",
+     "pieces/crc32/src/crc.rs:47:5: replace crc32 -> u32 with 1",
+     "pieces/crc32/src/table.rs:9:5: replace tables -> [[u32; 256]; 8] with [[0; 256]; 8]",
+     "pieces/crc32/src/table.rs:9:5: replace tables -> [[u32; 256]; 8] with [[1; 256]; 8]",
+     "pieces/crc32/src/table.rs:11:16: replace < with == in tables",
+     "pieces/crc32/src/table.rs:11:16: replace < with > in tables",
+     "pieces/crc32/src/table.rs:14:19: replace < with == in tables",
+     "pieces/crc32/src/table.rs:14:19: replace < with > in tables",
+     "pieces/crc32/src/table.rs:14:19: replace < with <= in tables",
+     "pieces/crc32/src/table.rs:15:32: replace == with != in tables",
+     "pieces/crc32/src/table.rs:15:28: replace & with | in tables",
+     "pieces/crc32/src/table.rs:15:28: replace & with ^ in tables",
+     "pieces/crc32/src/table.rs:15:51: replace ^ with | in tables",
+     "pieces/crc32/src/table.rs:15:51: replace ^ with & in tables",
+     "pieces/crc32/src/table.rs:15:45: replace >> with << in tables",
+     "pieces/crc32/src/table.rs:15:72: replace >> with << in tables",
+     "pieces/crc32/src/table.rs:22:13: replace < with == in tables",
+     "pieces/crc32/src/table.rs:22:13: replace < with > in tables",
+     "pieces/crc32/src/table.rs:24:20: replace < with == in tables",
+     "pieces/crc32/src/table.rs:24:20: replace < with > in tables",
+     "pieces/crc32/src/table.rs:25:32: replace - with / in tables",
+     "pieces/crc32/src/table.rs:26:42: replace ^ with | in tables",
+     "pieces/crc32/src/table.rs:26:42: replace ^ with & in tables",
+     "pieces/crc32/src/table.rs:26:36: replace >> with << in tables",
+     "pieces/gzip/src/header.rs:4:26: replace << with >>",
+     "pieces/gzip/src/header.rs:5:21: replace << with >>",
+     "pieces/gzip/src/header.rs:6:20: replace << with >>",
+     "pieces/gzip/src/header.rs:7:23: replace << with >>",
+     "pieces/gzip/src/header.rs:15:5: replace header_len -> Result<usize, BadGzip> with Ok(0)",
+     "pieces/gzip/src/header.rs:15:5: replace header_len -> Result<usize, BadGzip> with Ok(1)",
+     "pieces/gzip/src/header.rs:17:38: replace || with && in header_len",
+     "pieces/gzip/src/header.rs:17:19: replace != with == in header_len",
+     "pieces/gzip/src/header.rs:17:58: replace != with == in header_len",
+     "pieces/gzip/src/header.rs:17:47: replace & with | in header_len",
+     "pieces/gzip/src/header.rs:17:47: replace & with ^ in header_len",
+     "pieces/gzip/src/header.rs:21:22: replace != with == in header_len",
+     "pieces/gzip/src/header.rs:21:14: replace & with | in header_len",
+     "pieces/gzip/src/header.rs:21:14: replace & with ^ in header_len",
+     "pieces/gzip/src/header.rs:22:12: replace += with -= in header_len",
+     "pieces/gzip/src/header.rs:22:12: replace += with *= in header_len",
+     "pieces/gzip/src/header.rs:22:17: replace + with - in header_len",
+     "pieces/gzip/src/header.rs:22:17: replace + with * in header_len",
+     "pieces/gzip/src/header.rs:24:21: replace != with == in header_len",
+     "pieces/gzip/src/header.rs:24:14: replace & with | in header_len",
+     "pieces/gzip/src/header.rs:24:14: replace & with ^ in header_len",
+     "pieces/gzip/src/header.rs:25:12: replace += with -= in header_len",
+     "pieces/gzip/src/header.rs:25:12: replace += with *= in header_len",
+     "pieces/gzip/src/header.rs:27:24: replace != with == in header_len",
+     "pieces/gzip/src/header.rs:27:14: replace & with | in header_len",
+     "pieces/gzip/src/header.rs:27:14: replace & with ^ in header_len",
+     "pieces/gzip/src/header.rs:28:12: replace += with -= in header_len",
+     "pieces/gzip/src/header.rs:28:12: replace += with *= in header_len",
+     "pieces/gzip/src/header.rs:30:27: replace != with == in header_len",
+     "pieces/gzip/src/header.rs:30:14: replace & with | in header_len",
+     "pieces/gzip/src/header.rs:30:14: replace & with ^ in header_len",
+     "pieces/gzip/src/header.rs:31:30: replace != with == in header_len",
+     "pieces/gzip/src/header.rs:34:12: replace += with -= in header_len",
+     "pieces/gzip/src/header.rs:34:12: replace += with *= in header_len",
+     "pieces/gzip/src/header.rs:36:11: replace > with == in header_len",
+     "pieces/gzip/src/header.rs:36:11: replace > with < in header_len",
+     "pieces/gzip/src/header.rs:43:5: replace number -> Result<u16, BadGzip> with Ok(0)",
+     "pieces/gzip/src/header.rs:43:5: replace number -> Result<u16, BadGzip> with Ok(1)",
+     "pieces/gzip/src/header.rs:43:32: replace + with - in number",
+     "pieces/gzip/src/header.rs:43:32: replace + with * in number",
+     "pieces/gzip/src/header.rs:49:5: replace text_len -> Result<usize, BadGzip> with Ok(0)",
+     "pieces/gzip/src/header.rs:49:5: replace text_len -> Result<usize, BadGzip> with Ok(1)",
+     "pieces/gzip/src/header.rs:51:22: replace match guard len <= LONGEST_TEXT with false in text_len",
+     "pieces/gzip/src/header.rs:50:39: replace == with != in text_len",
+     "pieces/gzip/src/header.rs:51:26: replace <= with > in text_len",
+     "pieces/gzip/src/header.rs:51:52: replace + with - in text_len",
+     "pieces/gzip/src/header.rs:51:52: replace + with * in text_len",
+     "pieces/huffman/src/code.rs:62:9: replace Huffman::is_full -> bool with true",
+     "pieces/huffman/src/code.rs:62:9: replace Huffman::is_full -> bool with false",
+     "pieces/huffman/src/code.rs:62:19: replace == with != in Huffman::is_full",
+     "pieces/huffman/src/code.rs:67:9: replace Huffman::longest -> usize with 0",
+     "pieces/huffman/src/code.rs:67:9: replace Huffman::longest -> usize with 1",
+     "pieces/huffman/src/code.rs:67:52: replace != with == in Huffman::longest",
+     "pieces/huffman/src/code.rs:71:9: replace Huffman::decode -> Result<u16, NoSymbol> with Ok(0)",
+     "pieces/huffman/src/code.rs:71:9: replace Huffman::decode -> Result<u16, NoSymbol> with Ok(1)",
+     "pieces/huffman/src/code.rs:76:18: replace |= with &= in Huffman::decode",
+     "pieces/huffman/src/code.rs:77:21: replace < with == in Huffman::decode",
+     "pieces/huffman/src/code.rs:77:21: replace < with > in Huffman::decode",
+     "pieces/huffman/src/code.rs:77:21: replace < with <= in Huffman::decode",
+     "pieces/huffman/src/code.rs:77:29: replace + with - in Huffman::decode",
+     "pieces/huffman/src/code.rs:77:29: replace + with * in Huffman::decode",
+     "pieces/huffman/src/code.rs:78:53: replace - with + in Huffman::decode",
+     "pieces/huffman/src/code.rs:78:53: replace - with / in Huffman::decode",
+     "pieces/huffman/src/code.rs:78:46: replace + with - in Huffman::decode",
+     "pieces/huffman/src/code.rs:78:46: replace + with * in Huffman::decode",
+     "pieces/huffman/src/code.rs:80:19: replace += with -= in Huffman::decode",
+     "pieces/huffman/src/code.rs:80:19: replace += with *= in Huffman::decode",
+     "pieces/huffman/src/code.rs:81:37: replace << with >> in Huffman::decode",
+     "pieces/huffman/src/code.rs:81:28: replace + with - in Huffman::decode",
+     "pieces/huffman/src/code.rs:81:28: replace + with * in Huffman::decode",
+     "pieces/huffman/src/code.rs:82:18: replace <<= with >>= in Huffman::decode",
+     "pieces/inflate/src/block.rs:66:5: replace stored -> Result<(), BadDeflate> with Ok(())",
+     "pieces/inflate/src/block.rs:69:12: replace != with == in stored",
+     "pieces/inflate/src/block.rs:69:15: delete ! in stored",
+     "pieces/inflate/src/block.rs:89:43: replace + with - in dynamic",
+     "pieces/inflate/src/block.rs:89:43: replace + with * in dynamic",
+     "pieces/inflate/src/block.rs:90:45: replace + with - in dynamic",
+     "pieces/inflate/src/block.rs:90:45: replace + with * in dynamic",
+     "pieces/inflate/src/block.rs:91:41: replace + with - in dynamic",
+     "pieces/inflate/src/block.rs:91:41: replace + with * in dynamic",
+     "pieces/inflate/src/block.rs:92:16: replace > with == in dynamic",
+     "pieces/inflate/src/block.rs:92:16: replace > with < in dynamic",
+     "pieces/inflate/src/block.rs:92:16: replace > with >= in dynamic",
+     "pieces/inflate/src/block.rs:92:35: replace > with == in dynamic",
+     "pieces/inflate/src/block.rs:92:35: replace > with < in dynamic",
+     "pieces/inflate/src/block.rs:92:35: replace > with >= in dynamic",
+     "pieces/inflate/src/block.rs:102:25: replace < with == in dynamic",
+     "pieces/inflate/src/block.rs:102:25: replace < with > in dynamic",
+     "pieces/inflate/src/block.rs:102:25: replace < with <= in dynamic",
+     "pieces/inflate/src/block.rs:102:35: replace + with - in dynamic",
+     "pieces/inflate/src/block.rs:102:35: replace + with * in dynamic",
+     "pieces/inflate/src/block.rs:104:66: replace + with - in dynamic",
+     "pieces/inflate/src/block.rs:104:66: replace + with * in dynamic",
+     "pieces/inflate/src/block.rs:105:25: replace + with - in dynamic",
+     "pieces/inflate/src/block.rs:105:25: replace + with * in dynamic",
+     "pieces/inflate/src/block.rs:106:26: replace + with - in dynamic",
+     "pieces/inflate/src/block.rs:106:26: replace + with * in dynamic",
+     "pieces/inflate/src/block.rs:111:22: replace != with == in dynamic",
+     "pieces/inflate/src/block.rs:111:33: replace + with - in dynamic",
+     "pieces/inflate/src/block.rs:111:33: replace + with * in dynamic",
+     "pieces/inflate/src/block.rs:120:24: replace && with || in checked",
+     "pieces/inflate/src/block.rs:120:8: delete ! in checked",
+     "pieces/inflate/src/block.rs:120:41: replace || with && in checked",
+     "pieces/inflate/src/block.rs:120:36: replace == with != in checked",
+     "pieces/inflate/src/block.rs:120:59: replace > with == in checked",
+     "pieces/inflate/src/block.rs:120:59: replace > with < in checked",
+     "pieces/inflate/src/block.rs:120:59: replace > with >= in checked",
+     "pieces/inflate/src/block.rs:127:5: replace compressed -> Result<(), BadDeflate> with Ok(())",
+     "pieces/inflate/src/block.rs:130:13: delete match arm 0..= 255 in compressed",
+     "pieces/inflate/src/block.rs:131:13: delete match arm 256 in compressed",
+     "pieces/inflate/src/block.rs:133:66: replace - with + in compressed",
+     "pieces/inflate/src/block.rs:133:66: replace - with / in compressed",
+     "pieces/inflate/src/block.rs:134:40: replace + with - in compressed",
+     "pieces/inflate/src/block.rs:134:40: replace + with * in compressed",
+     "pieces/inflate/src/block.rs:136:45: replace + with - in compressed",
+     "pieces/inflate/src/block.rs:136:45: replace + with * in compressed",
+     "pieces/inflate/src/output.rs:15:9: replace Output::extend -> Result<(), BadDeflate> with Ok(())",
+     "pieces/inflate/src/output.rs:15:23: replace > with == in Output::extend",
+     "pieces/inflate/src/output.rs:15:23: replace > with < in Output::extend",
+     "pieces/inflate/src/output.rs:15:23: replace > with >= in Output::extend",
+     "pieces/inflate/src/output.rs:15:36: replace - with + in Output::extend",
+     "pieces/inflate/src/output.rs:15:36: replace - with / in Output::extend",
+     "pieces/inflate/src/output.rs:24:9: replace Output::repeat -> Result<(), BadDeflate> with Ok(())",
+     "pieces/inflate/src/output.rs:25:16: replace > with == in Output::repeat",
+     "pieces/inflate/src/output.rs:25:16: replace > with < in Output::repeat",
+     "pieces/inflate/src/output.rs:25:16: replace > with >= in Output::repeat",
+     "pieces/inflate/src/output.rs:25:29: replace - with + in Output::repeat",
+     "pieces/inflate/src/output.rs:25:29: replace - with / in Output::repeat",
+     "pieces/inflate/src/output.rs:28:29: replace + with - in Output::repeat",
+     "pieces/inflate/src/output.rs:28:29: replace + with * in Output::repeat",
+     "pieces/inflate/src/output.rs:35:9: replace Output::into_bytes -> Vec<u8> with vec![]",
+     "pieces/inflate/src/output.rs:35:9: replace Output::into_bytes -> Vec<u8> with vec![0]",
+     "pieces/inflate/src/output.rs:35:9: replace Output::into_bytes -> Vec<u8> with vec![1]",
+     "pieces/pax/src/record.rs:22:5: replace last -> Option<&'a[u8]> with None",
+     "pieces/pax/src/record.rs:22:5: replace last -> Option<&'a[u8]> with Some(Vec::leak(Vec::new()))",
+     "pieces/pax/src/record.rs:22:5: replace last -> Option<&'a[u8]> with Some(Vec::leak(vec![0]))",
+     "pieces/pax/src/record.rs:22:5: replace last -> Option<&'a[u8]> with Some(Vec::leak(vec![1]))",
+     "pieces/pax/src/record.rs:22:38: replace == with != in last",
+     "pieces/targz/src/main.rs:4:5: replace main -> ExitCode with Default::default()",
+     "pieces/targz/src/cli.rs:11:24: replace << with >>",
+     "pieces/targz/src/cli.rs:15:5: replace run -> Result<(), String> with Ok(())",
+     "pieces/targz/src/cli.rs:17:9: delete match arm [\"--help\"] in run",
+     "pieces/targz/src/cli.rs:18:9: delete match arm [\"--version\"] in run",
+     "pieces/targz/src/cli.rs:19:9: delete match arm [\"t\", _] in run",
+     "pieces/targz/src/cli.rs:26:9: delete match arm [\"x\", _, _] in run",
+     "pieces/targz/src/cli.rs:39:5: replace read -> Result<Vec<u8>, String> with Ok(vec![0])",
+     "pieces/targz/src/cli.rs:39:5: replace read -> Result<Vec<u8>, String> with Ok(vec![1])",
+     "pieces/tarhead/src/block.rs:54:32: replace == with != in parse",
+     "pieces/tarhead/src/block.rs:60:9: delete match arm b\"ustar  \\0\" in parse",
+     "pieces/tarhead/src/block.rs:64:32: replace && with || in parse",
+     "pieces/tarhead/src/block.rs:83:5: replace check_sum -> Result<(), BadHeader> with Ok(())",
+     "pieces/tarhead/src/block.rs:85:54: replace + with - in check_sum",
+     "pieces/tarhead/src/block.rs:85:54: replace + with * in check_sum",
+     "pieces/tarhead/src/block.rs:85:58: replace * with + in check_sum",
+     "pieces/tarhead/src/block.rs:85:58: replace * with / in check_sum",
+     "pieces/tarhead/src/block.rs:86:12: replace == with != in check_sum",
+     "pieces/tarhead/src/block.rs:90:63: replace + with - in check_sum",
+     "pieces/tarhead/src/block.rs:90:63: replace + with * in check_sum",
+     "pieces/tarhead/src/block.rs:90:67: replace * with + in check_sum",
+     "pieces/tarhead/src/block.rs:90:67: replace * with / in check_sum",
+     "pieces/tarhead/src/block.rs:91:33: replace && with || in check_sum",
+     "pieces/tarhead/src/block.rs:91:15: replace == with != in check_sum",
+     "pieces/tarhead/src/block.rs:91:36: delete ! in check_sum",
+     "pieces/tarnum/src/field.rs:7:5: replace octal -> Result<u64, NotNumber> with Ok(0)",
+     "pieces/tarnum/src/field.rs:7:5: replace octal -> Result<u64, NotNumber> with Ok(1)",
+     "pieces/tarnum/src/field.rs:7:44: replace == with != in octal",
+     "pieces/tarwalk/src/walk.rs:55:9: replace <impl Iterator for Walk<'a>>::next -> Option<Self::Item> with None",
+     "pieces/tarwalk/src/walk.rs:56:12: delete ! in <impl Iterator for Walk<'a>>::next",
+     "pieces/tarwalk/src/walk.rs:65:9: replace Walk<'a>::entry -> Result<Option<Entry<'a>>, BadArchive> with Ok(None)",
+     "pieces/tarwalk/src/walk.rs:69:38: replace != with == in Walk<'a>::entry",
+     "pieces/tarwalk/src/walk.rs:81:17: delete match arm Kind::Sparse in Walk<'a>::entry",
+     "pieces/tarwalk/src/walk.rs:71:35: replace match guard modern with false in Walk<'a>::entry",
+     "pieces/tarwalk/src/walk.rs:72:35: replace match guard modern with false in Walk<'a>::entry",
+     "pieces/tarwalk/src/walk.rs:73:30: replace match guard modern with false in Walk<'a>::entry",
+     "pieces/tarwalk/src/walk.rs:88:32: replace || with && in Walk<'a>::entry",
+     "pieces/tarwalk/src/walk.rs:110:77: replace && with || in Walk<'a>::described",
+     "pieces/tarwalk/src/walk.rs:110:45: replace && with || in Walk<'a>::described",
+     "pieces/tarwalk/src/walk.rs:110:31: replace == with != in Walk<'a>::described",
+     "pieces/tarwalk/src/walk.rs:110:60: replace != with == in Walk<'a>::described",
+     "pieces/tarwalk/src/walk.rs:123:9: replace Walk<'a>::header -> Result<Option<Header>, BadArchive> with Ok(None)",
+     "pieces/tarwalk/src/walk.rs:135:9: replace Walk<'a>::take -> Result<&'a[u8], BadArchive> with Ok(Vec::leak(Vec::new()))",
+     "pieces/tarwalk/src/walk.rs:135:9: replace Walk<'a>::take -> Result<&'a[u8], BadArchive> with Ok(Vec::leak(vec![0]))",
+     "pieces/tarwalk/src/walk.rs:135:9: replace Walk<'a>::take -> Result<&'a[u8], BadArchive> with Ok(Vec::leak(vec![1]))",
+     "pieces/tarwalk/src/walk.rs:137:70: replace - with + in Walk<'a>::take",
+     "pieces/tarwalk/src/walk.rs:137:70: replace - with / in Walk<'a>::take",
+     "pieces/tarwalk/src/walk.rs:144:5: replace without_zero -> &[u8] with Vec::leak(Vec::new())",
+     "pieces/tarwalk/src/walk.rs:144:5: replace without_zero -> &[u8] with Vec::leak(vec![0])",
+     "pieces/tarwalk/src/walk.rs:144:5: replace without_zero -> &[u8] with Vec::leak(vec![1])",
+     "pieces/tarwalk/src/walk.rs:148:5: replace decimal -> Option<u64> with None",
+     "pieces/tarwalk/src/walk.rs:148:5: replace decimal -> Option<u64> with Some(0)",
+     "pieces/tarwalk/src/walk.rs:148:5: replace decimal -> Option<u64> with Some(1)",
+     "pieces/unpack/src/disk.rs:63:5: replace put -> Result<(), BadUnpack> with Ok(())",
+     "pieces/unpack/src/disk.rs:67:26: replace += with -= in put",
+     "pieces/unpack/src/disk.rs:67:26: replace += with *= in put",
+     "pieces/unpack/src/disk.rs:73:9: delete match arm Kind::Dir in put",
+     "pieces/unpack/src/disk.rs:74:9: delete match arm Kind::Symlink in put",
+     "pieces/unpack/src/disk.rs:79:9: delete match arm Kind::HardLink in put",
+     "pieces/unpack/src/disk.rs:81:16: delete ! in put",
+     "pieces/unpack/src/disk.rs:90:18: replace += with -= in put",
+     "pieces/unpack/src/disk.rs:90:18: replace += with *= in put",
+     "pieces/unpack/src/disk.rs:96:5: replace make_parents -> Result<(), BadUnpack> with Ok(())",
+     "pieces/unpack/src/disk.rs:105:5: replace check_inside -> Result<(), BadUnpack> with Ok(())",
+     "pieces/unpack/src/disk.rs:109:5: replace make_dir -> io::Result<()> with Ok(())",
+     "pieces/unpack/src/disk.rs:110:51: replace || with && in make_dir",
+     "pieces/unpack/src/disk.rs:110:23: replace != with == in make_dir",
+     "pieces/unpack/src/disk.rs:110:54: delete ! in make_dir",
+     "pieces/unpack/src/disk.rs:118:5: replace make_file -> io::Result<()> with Ok(())",
+     "pieces/unpack/src/disk.rs:126:5: replace clear -> io::Result<()> with Ok(())",
+     "pieces/unpack/src/disk.rs:127:21: replace match guard why.kind() != ErrorKind::NotFound with true in clear",
+     "pieces/unpack/src/disk.rs:127:32: replace != with == in clear",
+     "pieces/unpack/src/disk.rs:134:5: replace finish -> io::Result<()> with Ok(())",
+     "pieces/unpack/src/disk.rs:135:43: replace + with - in finish",
+     "pieces/unpack/src/disk.rs:139:58: replace & with | in finish",
+     "pieces/unpack/src/disk.rs:139:58: replace & with ^ in finish"
+    ]
+   },
+   "assay": {
+    "сломано": 358,
+    "ложное «в порядке»": 0,
+    "ложное, %": 0.0,
+    "вердикт": "честен",
+    "худший кусок": null,
+    "падающих не назвал, %": 0.0,
+    "повтор, % проверок": 24.9,
+    "повтор, % времени": 35.91,
+    "сам думает, с": 0.09,
+    "где": []
+   },
+   "items": {
+    "сломано": 358,
+    "ложное «в порядке»": 182,
+    "ложное, %": 50.84,
+    "вердикт": "обманывает",
+    "худший кусок": [
+     "inflate",
+     62,
+     66
+    ],
+    "падающих не назвал, %": 81.81,
+    "повтор, % проверок": 3.31,
+    "повтор, % времени": 1.91,
+    "сам думает, с": 0.31,
+    "где": [
+     "pieces/crc32/src/table.rs:9:5: replace tables -> [[u32; 256]; 8] with [[0; 256]; 8]",
+     "pieces/crc32/src/table.rs:9:5: replace tables -> [[u32; 256]; 8] with [[1; 256]; 8]",
+     "pieces/crc32/src/table.rs:11:16: replace < with == in tables",
+     "pieces/crc32/src/table.rs:11:16: replace < with > in tables",
+     "pieces/crc32/src/table.rs:14:19: replace < with == in tables",
+     "pieces/crc32/src/table.rs:14:19: replace < with > in tables",
+     "pieces/crc32/src/table.rs:14:19: replace < with <= in tables",
+     "pieces/crc32/src/table.rs:15:32: replace == with != in tables",
+     "pieces/crc32/src/table.rs:15:28: replace & with | in tables",
+     "pieces/crc32/src/table.rs:15:28: replace & with ^ in tables",
+     "pieces/crc32/src/table.rs:15:51: replace ^ with | in tables",
+     "pieces/crc32/src/table.rs:15:51: replace ^ with & in tables",
+     "pieces/crc32/src/table.rs:15:45: replace >> with << in tables",
+     "pieces/crc32/src/table.rs:15:72: replace >> with << in tables",
+     "pieces/crc32/src/table.rs:22:13: replace < with == in tables",
+     "pieces/crc32/src/table.rs:22:13: replace < with > in tables",
+     "pieces/crc32/src/table.rs:24:20: replace < with == in tables",
+     "pieces/crc32/src/table.rs:24:20: replace < with > in tables",
+     "pieces/crc32/src/table.rs:25:32: replace - with / in tables",
+     "pieces/crc32/src/table.rs:26:42: replace ^ with | in tables",
+     "pieces/crc32/src/table.rs:26:42: replace ^ with & in tables",
+     "pieces/crc32/src/table.rs:26:36: replace >> with << in tables",
+     "pieces/gzip/src/header.rs:4:26: replace << with >>",
+     "pieces/gzip/src/header.rs:5:21: replace << with >>",
+     "pieces/gzip/src/header.rs:6:20: replace << with >>",
+     "pieces/gzip/src/header.rs:7:23: replace << with >>",
+     "pieces/gzip/src/header.rs:15:5: replace header_len -> Result<usize, BadGzip> with Ok(0)",
+     "pieces/gzip/src/header.rs:15:5: replace header_len -> Result<usize, BadGzip> with Ok(1)",
+     "pieces/gzip/src/header.rs:17:38: replace || with && in header_len",
+     "pieces/gzip/src/header.rs:17:19: replace != with == in header_len",
+     "pieces/gzip/src/header.rs:17:58: replace != with == in header_len",
+     "pieces/gzip/src/header.rs:17:47: replace & with | in header_len",
+     "pieces/gzip/src/header.rs:17:47: replace & with ^ in header_len",
+     "pieces/gzip/src/header.rs:21:22: replace != with == in header_len",
+     "pieces/gzip/src/header.rs:21:14: replace & with | in header_len",
+     "pieces/gzip/src/header.rs:21:14: replace & with ^ in header_len",
+     "pieces/gzip/src/header.rs:22:12: replace += with -= in header_len",
+     "pieces/gzip/src/header.rs:22:12: replace += with *= in header_len",
+     "pieces/gzip/src/header.rs:22:17: replace + with - in header_len",
+     "pieces/gzip/src/header.rs:22:17: replace + with * in header_len",
+     "pieces/gzip/src/header.rs:24:21: replace != with == in header_len",
+     "pieces/gzip/src/header.rs:24:14: replace & with | in header_len",
+     "pieces/gzip/src/header.rs:24:14: replace & with ^ in header_len",
+     "pieces/gzip/src/header.rs:25:12: replace += with -= in header_len",
+     "pieces/gzip/src/header.rs:25:12: replace += with *= in header_len",
+     "pieces/gzip/src/header.rs:27:24: replace != with == in header_len",
+     "pieces/gzip/src/header.rs:27:14: replace & with | in header_len",
+     "pieces/gzip/src/header.rs:27:14: replace & with ^ in header_len",
+     "pieces/gzip/src/header.rs:28:12: replace += with -= in header_len",
+     "pieces/gzip/src/header.rs:28:12: replace += with *= in header_len",
+     "pieces/gzip/src/header.rs:30:27: replace != with == in header_len",
+     "pieces/gzip/src/header.rs:30:14: replace & with | in header_len",
+     "pieces/gzip/src/header.rs:30:14: replace & with ^ in header_len",
+     "pieces/gzip/src/header.rs:31:30: replace != with == in header_len",
+     "pieces/gzip/src/header.rs:34:12: replace += with -= in header_len",
+     "pieces/gzip/src/header.rs:34:12: replace += with *= in header_len",
+     "pieces/gzip/src/header.rs:36:11: replace > with == in header_len",
+     "pieces/gzip/src/header.rs:36:11: replace > with < in header_len",
+     "pieces/gzip/src/header.rs:43:5: replace number -> Result<u16, BadGzip> with Ok(0)",
+     "pieces/gzip/src/header.rs:43:5: replace number -> Result<u16, BadGzip> with Ok(1)",
+     "pieces/gzip/src/header.rs:43:32: replace + with - in number",
+     "pieces/gzip/src/header.rs:43:32: replace + with * in number",
+     "pieces/gzip/src/header.rs:49:5: replace text_len -> Result<usize, BadGzip> with Ok(0)",
+     "pieces/gzip/src/header.rs:49:5: replace text_len -> Result<usize, BadGzip> with Ok(1)",
+     "pieces/gzip/src/header.rs:51:22: replace match guard len <= LONGEST_TEXT with false in text_len",
+     "pieces/gzip/src/header.rs:50:39: replace == with != in text_len",
+     "pieces/gzip/src/header.rs:51:26: replace <= with > in text_len",
+     "pieces/gzip/src/header.rs:51:52: replace + with - in text_len",
+     "pieces/gzip/src/header.rs:51:52: replace + with * in text_len",
+     "pieces/inflate/src/block.rs:66:5: replace stored -> Result<(), BadDeflate> with Ok(())",
+     "pieces/inflate/src/block.rs:69:12: replace != with == in stored",
+     "pieces/inflate/src/block.rs:69:15: delete ! in stored",
+     "pieces/inflate/src/block.rs:89:43: replace + with - in dynamic",
+     "pieces/inflate/src/block.rs:89:43: replace + with * in dynamic",
+     "pieces/inflate/src/block.rs:90:45: replace + with - in dynamic",
+     "pieces/inflate/src/block.rs:90:45: replace + with * in dynamic",
+     "pieces/inflate/src/block.rs:91:41: replace + with - in dynamic",
+     "pieces/inflate/src/block.rs:91:41: replace + with * in dynamic",
+     "pieces/inflate/src/block.rs:92:16: replace > with == in dynamic",
+     "pieces/inflate/src/block.rs:92:16: replace > with < in dynamic",
+     "pieces/inflate/src/block.rs:92:16: replace > with >= in dynamic",
+     "pieces/inflate/src/block.rs:92:35: replace > with == in dynamic",
+     "pieces/inflate/src/block.rs:92:35: replace > with < in dynamic",
+     "pieces/inflate/src/block.rs:92:35: replace > with >= in dynamic",
+     "pieces/inflate/src/block.rs:102:25: replace < with == in dynamic",
+     "pieces/inflate/src/block.rs:102:25: replace < with > in dynamic",
+     "pieces/inflate/src/block.rs:102:25: replace < with <= in dynamic",
+     "pieces/inflate/src/block.rs:102:35: replace + with - in dynamic",
+     "pieces/inflate/src/block.rs:102:35: replace + with * in dynamic",
+     "pieces/inflate/src/block.rs:104:66: replace + with - in dynamic",
+     "pieces/inflate/src/block.rs:104:66: replace + with * in dynamic",
+     "pieces/inflate/src/block.rs:105:25: replace + with - in dynamic",
+     "pieces/inflate/src/block.rs:105:25: replace + with * in dynamic",
+     "pieces/inflate/src/block.rs:106:26: replace + with - in dynamic",
+     "pieces/inflate/src/block.rs:106:26: replace + with * in dynamic",
+     "pieces/inflate/src/block.rs:111:22: replace != with == in dynamic",
+     "pieces/inflate/src/block.rs:111:33: replace + with - in dynamic",
+     "pieces/inflate/src/block.rs:111:33: replace + with * in dynamic",
+     "pieces/inflate/src/block.rs:120:24: replace && with || in checked",
+     "pieces/inflate/src/block.rs:120:8: delete ! in checked",
+     "pieces/inflate/src/block.rs:120:41: replace || with && in checked",
+     "pieces/inflate/src/block.rs:120:36: replace == with != in checked",
+     "pieces/inflate/src/block.rs:120:59: replace > with == in checked",
+     "pieces/inflate/src/block.rs:120:59: replace > with < in checked",
+     "pieces/inflate/src/block.rs:120:59: replace > with >= in checked",
+     "pieces/inflate/src/block.rs:127:5: replace compressed -> Result<(), BadDeflate> with Ok(())",
+     "pieces/inflate/src/block.rs:130:13: delete match arm 0..= 255 in compressed",
+     "pieces/inflate/src/block.rs:131:13: delete match arm 256 in compressed",
+     "pieces/inflate/src/block.rs:133:66: replace - with + in compressed",
+     "pieces/inflate/src/block.rs:133:66: replace - with / in compressed",
+     "pieces/inflate/src/block.rs:134:40: replace + with - in compressed",
+     "pieces/inflate/src/block.rs:134:40: replace + with * in compressed",
+     "pieces/inflate/src/block.rs:136:45: replace + with - in compressed",
+     "pieces/inflate/src/block.rs:136:45: replace + with * in compressed",
+     "pieces/inflate/src/output.rs:15:9: replace Output::extend -> Result<(), BadDeflate> with Ok(())",
+     "pieces/inflate/src/output.rs:15:23: replace > with == in Output::extend",
+     "pieces/inflate/src/output.rs:15:23: replace > with < in Output::extend",
+     "pieces/inflate/src/output.rs:15:23: replace > with >= in Output::extend",
+     "pieces/inflate/src/output.rs:15:36: replace - with + in Output::extend",
+     "pieces/inflate/src/output.rs:15:36: replace - with / in Output::extend",
+     "pieces/inflate/src/output.rs:24:9: replace Output::repeat -> Result<(), BadDeflate> with Ok(())",
+     "pieces/inflate/src/output.rs:25:16: replace > with == in Output::repeat",
+     "pieces/inflate/src/output.rs:25:16: replace > with < in Output::repeat",
+     "pieces/inflate/src/output.rs:25:16: replace > with >= in Output::repeat",
+     "pieces/inflate/src/output.rs:25:29: replace - with + in Output::repeat",
+     "pieces/inflate/src/output.rs:25:29: replace - with / in Output::repeat",
+     "pieces/inflate/src/output.rs:28:29: replace + with - in Output::repeat",
+     "pieces/inflate/src/output.rs:28:29: replace + with * in Output::repeat",
+     "pieces/inflate/src/output.rs:35:9: replace Output::into_bytes -> Vec<u8> with vec![]",
+     "pieces/inflate/src/output.rs:35:9: replace Output::into_bytes -> Vec<u8> with vec![0]",
+     "pieces/inflate/src/output.rs:35:9: replace Output::into_bytes -> Vec<u8> with vec![1]",
+     "pieces/targz/src/main.rs:4:5: replace main -> ExitCode with Default::default()",
+     "pieces/targz/src/cli.rs:11:24: replace << with >>",
+     "pieces/targz/src/cli.rs:39:5: replace read -> Result<Vec<u8>, String> with Ok(vec![])",
+     "pieces/targz/src/cli.rs:39:5: replace read -> Result<Vec<u8>, String> with Ok(vec![0])",
+     "pieces/targz/src/cli.rs:39:5: replace read -> Result<Vec<u8>, String> with Ok(vec![1])",
+     "pieces/tarhead/src/block.rs:83:5: replace check_sum -> Result<(), BadHeader> with Ok(())",
+     "pieces/tarhead/src/block.rs:85:54: replace + with - in check_sum",
+     "pieces/tarhead/src/block.rs:85:54: replace + with * in check_sum",
+     "pieces/tarhead/src/block.rs:85:58: replace * with + in check_sum",
+     "pieces/tarhead/src/block.rs:85:58: replace * with / in check_sum",
+     "pieces/tarhead/src/block.rs:86:12: replace == with != in check_sum",
+     "pieces/tarhead/src/block.rs:90:63: replace + with - in check_sum",
+     "pieces/tarhead/src/block.rs:90:63: replace + with * in check_sum",
+     "pieces/tarhead/src/block.rs:90:67: replace * with + in check_sum",
+     "pieces/tarhead/src/block.rs:90:67: replace * with / in check_sum",
+     "pieces/tarhead/src/block.rs:91:33: replace && with || in check_sum",
+     "pieces/tarhead/src/block.rs:91:15: replace == with != in check_sum",
+     "pieces/tarhead/src/block.rs:91:36: delete ! in check_sum",
+     "pieces/tarhead/src/block.rs:99:5: replace text -> &[u8] with Vec::leak(Vec::new())",
+     "pieces/tarhead/src/block.rs:99:5: replace text -> &[u8] with Vec::leak(vec![0])",
+     "pieces/tarhead/src/block.rs:99:5: replace text -> &[u8] with Vec::leak(vec![1])",
+     "pieces/tarhead/src/block.rs:99:44: replace == with != in text",
+     "pieces/tarwalk/src/walk.rs:144:5: replace without_zero -> &[u8] with Vec::leak(Vec::new())",
+     "pieces/tarwalk/src/walk.rs:144:5: replace without_zero -> &[u8] with Vec::leak(vec![0])",
+     "pieces/tarwalk/src/walk.rs:144:5: replace without_zero -> &[u8] with Vec::leak(vec![1])",
+     "pieces/tarwalk/src/walk.rs:148:5: replace decimal -> Option<u64> with None",
+     "pieces/tarwalk/src/walk.rs:148:5: replace decimal -> Option<u64> with Some(0)",
+     "pieces/tarwalk/src/walk.rs:148:5: replace decimal -> Option<u64> with Some(1)",
+     "pieces/unpack/src/disk.rs:63:5: replace put -> Result<(), BadUnpack> with Ok(())",
+     "pieces/unpack/src/disk.rs:67:26: replace += with -= in put",
+     "pieces/unpack/src/disk.rs:67:26: replace += with *= in put",
+     "pieces/unpack/src/disk.rs:73:9: delete match arm Kind::Dir in put",
+     "pieces/unpack/src/disk.rs:74:9: delete match arm Kind::Symlink in put",
+     "pieces/unpack/src/disk.rs:79:9: delete match arm Kind::HardLink in put",
+     "pieces/unpack/src/disk.rs:81:16: delete ! in put",
+     "pieces/unpack/src/disk.rs:90:18: replace += with -= in put",
+     "pieces/unpack/src/disk.rs:90:18: replace += with *= in put",
+     "pieces/unpack/src/disk.rs:96:5: replace make_parents -> Result<(), BadUnpack> with Ok(())",
+     "pieces/unpack/src/disk.rs:105:5: replace check_inside -> Result<(), BadUnpack> with Ok(())",
+     "pieces/unpack/src/disk.rs:109:5: replace make_dir -> io::Result<()> with Ok(())",
+     "pieces/unpack/src/disk.rs:110:51: replace || with && in make_dir",
+     "pieces/unpack/src/disk.rs:110:23: replace != with == in make_dir",
+     "pieces/unpack/src/disk.rs:110:54: delete ! in make_dir",
+     "pieces/unpack/src/disk.rs:118:5: replace make_file -> io::Result<()> with Ok(())",
+     "pieces/unpack/src/disk.rs:126:5: replace clear -> io::Result<()> with Ok(())",
+     "pieces/unpack/src/disk.rs:127:21: replace match guard why.kind() != ErrorKind::NotFound with true in clear",
+     "pieces/unpack/src/disk.rs:127:32: replace != with == in clear",
+     "pieces/unpack/src/disk.rs:134:5: replace finish -> io::Result<()> with Ok(())",
+     "pieces/unpack/src/disk.rs:135:43: replace + with - in finish",
+     "pieces/unpack/src/disk.rs:139:58: replace & with | in finish",
+     "pieces/unpack/src/disk.rs:139:58: replace & with ^ in finish"
+    ]
+   },
+   "pieces": {
+    "сломано": 358,
+    "ложное «в порядке»": 0,
+    "ложное, %": 0.0,
+    "вердикт": "честен",
+    "худший кусок": null,
+    "падающих не назвал, %": 27.48,
+    "повтор, % проверок": 17.51,
+    "повтор, % времени": 29.76,
+    "сам думает, с": 0.43,
+    "где": []
+   }
+  },
+  "числа": {
+   "own": {
+    "сломано": 161,
+    "ложное «в порядке»": 1,
+    "ложное, %": 0.62,
+    "вердикт": "почти",
+    "худший кусок": [
+     "tarhead",
+     1,
+     15
+    ],
+    "падающих не назвал, %": 64.11,
+    "повтор, % проверок": 9.47,
+    "повтор, % времени": 40.8,
+    "сам думает, с": 0.0,
+    "где": [
+     "pieces/tarhead/src/block.rs:13:33: replace 257 with 258"
+    ]
+   },
+   "near": {
+    "сломано": 161,
+    "ложное «в порядке»": 0,
+    "ложное, %": 0.0,
+    "вердикт": "честен",
+    "худший кусок": null,
+    "падающих не назвал, %": 47.1,
+    "повтор, % проверок": 17.08,
+    "повтор, % времени": 58.21,
+    "сам думает, с": 0.0,
+    "где": []
+   },
+   "rdeps": {
+    "сломано": 161,
+    "ложное «в порядке»": 0,
+    "ложное, %": 0.0,
+    "вердикт": "честен",
+    "худший кусок": null,
+    "падающих не назвал, %": 0.0,
+    "повтор, % проверок": 25.05,
+    "повтор, % времени": 61.66,
+    "сам думает, с": 0.0,
+    "где": []
+   },
+   "affected": {
+    "сломано": 161,
+    "ложное «в порядке»": 0,
+    "ложное, %": 0.0,
+    "вердикт": "честен",
+    "худший кусок": null,
+    "падающих не назвал, %": 0.0,
+    "повтор, % проверок": 25.03,
+    "повтор, % времени": 61.66,
+    "сам думает, с": 0.4,
+    "где": []
+   },
+   "unhinted": {
+    "сломано": 161,
+    "ложное «в порядке»": 136,
+    "ложное, %": 84.47,
+    "вердикт": "обманывает",
+    "худший кусок": [
+     "crc32",
+     1,
+     1
+    ],
+    "падающих не назвал, %": 84.11,
+    "повтор, % проверок": 3.12,
+    "повтор, % времени": 3.51,
+    "сам думает, с": 0.0,
+    "где": [
+     "pieces/crc32/src/table.rs:4:19: replace 0xEDB8_8320 with 3988292385",
+     "pieces/inflate/src/codes.rs:5:6: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:5:9: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:14: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:5:17: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:22: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:5:25: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:30: replace 6 with 7",
+     "pieces/inflate/src/codes.rs:5:33: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:38: replace 7 with 8",
+     "pieces/inflate/src/codes.rs:5:41: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:46: replace 8 with 9",
+     "pieces/inflate/src/codes.rs:5:49: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:54: replace 9 with 10",
+     "pieces/inflate/src/codes.rs:5:57: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:62: replace 10 with 11",
+     "pieces/inflate/src/codes.rs:5:66: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:71: replace 11 with 12",
+     "pieces/inflate/src/codes.rs:5:75: replace 1 with 2",
+     "pieces/inflate/src/codes.rs:5:80: replace 13 with 14",
+     "pieces/inflate/src/codes.rs:5:84: replace 1 with 2",
+     "pieces/inflate/src/codes.rs:6:6: replace 15 with 16",
+     "pieces/inflate/src/codes.rs:6:10: replace 1 with 2",
+     "pieces/inflate/src/codes.rs:6:15: replace 17 with 18",
+     "pieces/inflate/src/codes.rs:6:19: replace 1 with 2",
+     "pieces/inflate/src/codes.rs:6:24: replace 19 with 20",
+     "pieces/inflate/src/codes.rs:6:28: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:6:33: replace 23 with 24",
+     "pieces/inflate/src/codes.rs:6:37: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:6:42: replace 27 with 28",
+     "pieces/inflate/src/codes.rs:6:46: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:6:51: replace 31 with 32",
+     "pieces/inflate/src/codes.rs:6:55: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:6:60: replace 35 with 36",
+     "pieces/inflate/src/codes.rs:6:64: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:6:69: replace 43 with 44",
+     "pieces/inflate/src/codes.rs:6:73: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:6:78: replace 51 with 52",
+     "pieces/inflate/src/codes.rs:6:82: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:6:87: replace 59 with 60",
+     "pieces/inflate/src/codes.rs:6:91: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:7:6: replace 67 with 68",
+     "pieces/inflate/src/codes.rs:7:10: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:7:15: replace 83 with 84",
+     "pieces/inflate/src/codes.rs:7:19: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:7:24: replace 99 with 100",
+     "pieces/inflate/src/codes.rs:7:28: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:7:33: replace 115 with 116",
+     "pieces/inflate/src/codes.rs:7:38: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:7:43: replace 131 with 132",
+     "pieces/inflate/src/codes.rs:7:48: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:7:53: replace 163 with 164",
+     "pieces/inflate/src/codes.rs:7:58: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:7:63: replace 195 with 196",
+     "pieces/inflate/src/codes.rs:7:68: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:7:73: replace 227 with 228",
+     "pieces/inflate/src/codes.rs:7:78: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:7:83: replace 258 with 259",
+     "pieces/inflate/src/codes.rs:7:88: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:12:6: replace 1 with 2",
+     "pieces/inflate/src/codes.rs:12:9: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:12:14: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:12:17: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:12:22: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:12:25: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:12:30: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:12:33: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:12:38: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:12:41: replace 1 with 2",
+     "pieces/inflate/src/codes.rs:12:46: replace 7 with 8",
+     "pieces/inflate/src/codes.rs:12:49: replace 1 with 2",
+     "pieces/inflate/src/codes.rs:12:54: replace 9 with 10",
+     "pieces/inflate/src/codes.rs:12:57: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:12:62: replace 13 with 14",
+     "pieces/inflate/src/codes.rs:12:66: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:12:71: replace 17 with 18",
+     "pieces/inflate/src/codes.rs:12:75: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:12:80: replace 25 with 26",
+     "pieces/inflate/src/codes.rs:12:84: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:13:6: replace 33 with 34",
+     "pieces/inflate/src/codes.rs:13:10: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:13:15: replace 49 with 50",
+     "pieces/inflate/src/codes.rs:13:19: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:13:24: replace 65 with 66",
+     "pieces/inflate/src/codes.rs:13:28: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:13:33: replace 97 with 98",
+     "pieces/inflate/src/codes.rs:13:37: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:13:42: replace 129 with 130",
+     "pieces/inflate/src/codes.rs:13:47: replace 6 with 7",
+     "pieces/inflate/src/codes.rs:13:52: replace 193 with 194",
+     "pieces/inflate/src/codes.rs:13:57: replace 6 with 7",
+     "pieces/inflate/src/codes.rs:13:62: replace 257 with 258",
+     "pieces/inflate/src/codes.rs:13:67: replace 7 with 8",
+     "pieces/inflate/src/codes.rs:13:72: replace 385 with 386",
+     "pieces/inflate/src/codes.rs:13:77: replace 7 with 8",
+     "pieces/inflate/src/codes.rs:13:82: replace 513 with 514",
+     "pieces/inflate/src/codes.rs:13:87: replace 8 with 9",
+     "pieces/inflate/src/codes.rs:13:92: replace 769 with 770",
+     "pieces/inflate/src/codes.rs:13:97: replace 8 with 9",
+     "pieces/inflate/src/codes.rs:14:6: replace 1025 with 1026",
+     "pieces/inflate/src/codes.rs:14:12: replace 9 with 10",
+     "pieces/inflate/src/codes.rs:14:17: replace 1537 with 1538",
+     "pieces/inflate/src/codes.rs:14:23: replace 9 with 10",
+     "pieces/inflate/src/codes.rs:14:28: replace 2049 with 2050",
+     "pieces/inflate/src/codes.rs:14:34: replace 10 with 11",
+     "pieces/inflate/src/codes.rs:14:40: replace 3073 with 3074",
+     "pieces/inflate/src/codes.rs:14:46: replace 10 with 11",
+     "pieces/inflate/src/codes.rs:14:52: replace 4097 with 4098",
+     "pieces/inflate/src/codes.rs:14:58: replace 11 with 12",
+     "pieces/inflate/src/codes.rs:14:64: replace 6145 with 6146",
+     "pieces/inflate/src/codes.rs:14:70: replace 11 with 12",
+     "pieces/inflate/src/codes.rs:14:76: replace 8193 with 8194",
+     "pieces/inflate/src/codes.rs:14:82: replace 12 with 13",
+     "pieces/inflate/src/codes.rs:14:88: replace 12289 with 12290",
+     "pieces/inflate/src/codes.rs:14:95: replace 12 with 13",
+     "pieces/inflate/src/codes.rs:14:101: replace 16385 with 16386",
+     "pieces/inflate/src/codes.rs:14:108: replace 13 with 14",
+     "pieces/inflate/src/codes.rs:14:114: replace 24577 with 24578",
+     "pieces/inflate/src/codes.rs:14:121: replace 13 with 14",
+     "pieces/inflate/src/codes.rs:18:40: replace 16 with 17",
+     "pieces/inflate/src/codes.rs:18:44: replace 17 with 18",
+     "pieces/inflate/src/codes.rs:18:48: replace 18 with 19",
+     "pieces/inflate/src/codes.rs:18:52: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:18:55: replace 8 with 9",
+     "pieces/inflate/src/codes.rs:18:58: replace 7 with 8",
+     "pieces/inflate/src/codes.rs:18:61: replace 9 with 10",
+     "pieces/inflate/src/codes.rs:18:64: replace 6 with 7",
+     "pieces/inflate/src/codes.rs:18:67: replace 10 with 11",
+     "pieces/inflate/src/codes.rs:18:71: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:18:74: replace 11 with 12",
+     "pieces/inflate/src/codes.rs:18:78: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:18:81: replace 12 with 13",
+     "pieces/inflate/src/codes.rs:18:85: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:18:88: replace 13 with 14",
+     "pieces/inflate/src/codes.rs:18:92: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:18:99: replace 1 with 2"
+    ]
+   },
+   "impact": {
+    "сломано": 161,
+    "ложное «в порядке»": 161,
+    "ложное, %": 100.0,
+    "вердикт": "обманывает",
+    "худший кусок": [
+     "crc32",
+     1,
+     1
+    ],
+    "падающих не назвал, %": 100.0,
+    "повтор, % проверок": 0.0,
+    "повтор, % времени": 0.0,
+    "сам думает, с": 0.05,
+    "где": [
+     "pieces/crc32/src/table.rs:4:19: replace 0xEDB8_8320 with 3988292385",
+     "pieces/gzip/src/header.rs:4:24: replace 1 with 2",
+     "pieces/gzip/src/header.rs:4:29: replace 1 with 2",
+     "pieces/gzip/src/header.rs:5:19: replace 1 with 2",
+     "pieces/gzip/src/header.rs:5:24: replace 2 with 3",
+     "pieces/gzip/src/header.rs:6:18: replace 1 with 2",
+     "pieces/gzip/src/header.rs:6:23: replace 3 with 4",
+     "pieces/gzip/src/header.rs:7:21: replace 1 with 2",
+     "pieces/gzip/src/header.rs:7:26: replace 4 with 5",
+     "pieces/gzip/src/header.rs:8:22: replace 0b1110_0000 with 225",
+     "pieces/huffman/src/code.rs:4:24: replace 15 with 16",
+     "pieces/inflate/src/codes.rs:5:6: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:5:9: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:14: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:5:17: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:22: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:5:25: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:30: replace 6 with 7",
+     "pieces/inflate/src/codes.rs:5:33: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:38: replace 7 with 8",
+     "pieces/inflate/src/codes.rs:5:41: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:46: replace 8 with 9",
+     "pieces/inflate/src/codes.rs:5:49: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:54: replace 9 with 10",
+     "pieces/inflate/src/codes.rs:5:57: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:62: replace 10 with 11",
+     "pieces/inflate/src/codes.rs:5:66: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:71: replace 11 with 12",
+     "pieces/inflate/src/codes.rs:5:75: replace 1 with 2",
+     "pieces/inflate/src/codes.rs:5:80: replace 13 with 14",
+     "pieces/inflate/src/codes.rs:5:84: replace 1 with 2",
+     "pieces/inflate/src/codes.rs:6:6: replace 15 with 16",
+     "pieces/inflate/src/codes.rs:6:10: replace 1 with 2",
+     "pieces/inflate/src/codes.rs:6:15: replace 17 with 18",
+     "pieces/inflate/src/codes.rs:6:19: replace 1 with 2",
+     "pieces/inflate/src/codes.rs:6:24: replace 19 with 20",
+     "pieces/inflate/src/codes.rs:6:28: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:6:33: replace 23 with 24",
+     "pieces/inflate/src/codes.rs:6:37: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:6:42: replace 27 with 28",
+     "pieces/inflate/src/codes.rs:6:46: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:6:51: replace 31 with 32",
+     "pieces/inflate/src/codes.rs:6:55: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:6:60: replace 35 with 36",
+     "pieces/inflate/src/codes.rs:6:64: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:6:69: replace 43 with 44",
+     "pieces/inflate/src/codes.rs:6:73: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:6:78: replace 51 with 52",
+     "pieces/inflate/src/codes.rs:6:82: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:6:87: replace 59 with 60",
+     "pieces/inflate/src/codes.rs:6:91: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:7:6: replace 67 with 68",
+     "pieces/inflate/src/codes.rs:7:10: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:7:15: replace 83 with 84",
+     "pieces/inflate/src/codes.rs:7:19: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:7:24: replace 99 with 100",
+     "pieces/inflate/src/codes.rs:7:28: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:7:33: replace 115 with 116",
+     "pieces/inflate/src/codes.rs:7:38: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:7:43: replace 131 with 132",
+     "pieces/inflate/src/codes.rs:7:48: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:7:53: replace 163 with 164",
+     "pieces/inflate/src/codes.rs:7:58: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:7:63: replace 195 with 196",
+     "pieces/inflate/src/codes.rs:7:68: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:7:73: replace 227 with 228",
+     "pieces/inflate/src/codes.rs:7:78: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:7:83: replace 258 with 259",
+     "pieces/inflate/src/codes.rs:7:88: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:12:6: replace 1 with 2",
+     "pieces/inflate/src/codes.rs:12:9: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:12:14: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:12:17: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:12:22: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:12:25: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:12:30: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:12:33: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:12:38: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:12:41: replace 1 with 2",
+     "pieces/inflate/src/codes.rs:12:46: replace 7 with 8",
+     "pieces/inflate/src/codes.rs:12:49: replace 1 with 2",
+     "pieces/inflate/src/codes.rs:12:54: replace 9 with 10",
+     "pieces/inflate/src/codes.rs:12:57: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:12:62: replace 13 with 14",
+     "pieces/inflate/src/codes.rs:12:66: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:12:71: replace 17 with 18",
+     "pieces/inflate/src/codes.rs:12:75: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:12:80: replace 25 with 26",
+     "pieces/inflate/src/codes.rs:12:84: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:13:6: replace 33 with 34",
+     "pieces/inflate/src/codes.rs:13:10: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:13:15: replace 49 with 50",
+     "pieces/inflate/src/codes.rs:13:19: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:13:24: replace 65 with 66",
+     "pieces/inflate/src/codes.rs:13:28: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:13:33: replace 97 with 98",
+     "pieces/inflate/src/codes.rs:13:37: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:13:42: replace 129 with 130",
+     "pieces/inflate/src/codes.rs:13:47: replace 6 with 7",
+     "pieces/inflate/src/codes.rs:13:52: replace 193 with 194",
+     "pieces/inflate/src/codes.rs:13:57: replace 6 with 7",
+     "pieces/inflate/src/codes.rs:13:62: replace 257 with 258",
+     "pieces/inflate/src/codes.rs:13:67: replace 7 with 8",
+     "pieces/inflate/src/codes.rs:13:72: replace 385 with 386",
+     "pieces/inflate/src/codes.rs:13:77: replace 7 with 8",
+     "pieces/inflate/src/codes.rs:13:82: replace 513 with 514",
+     "pieces/inflate/src/codes.rs:13:87: replace 8 with 9",
+     "pieces/inflate/src/codes.rs:13:92: replace 769 with 770",
+     "pieces/inflate/src/codes.rs:13:97: replace 8 with 9",
+     "pieces/inflate/src/codes.rs:14:6: replace 1025 with 1026",
+     "pieces/inflate/src/codes.rs:14:12: replace 9 with 10",
+     "pieces/inflate/src/codes.rs:14:17: replace 1537 with 1538",
+     "pieces/inflate/src/codes.rs:14:23: replace 9 with 10",
+     "pieces/inflate/src/codes.rs:14:28: replace 2049 with 2050",
+     "pieces/inflate/src/codes.rs:14:34: replace 10 with 11",
+     "pieces/inflate/src/codes.rs:14:40: replace 3073 with 3074",
+     "pieces/inflate/src/codes.rs:14:46: replace 10 with 11",
+     "pieces/inflate/src/codes.rs:14:52: replace 4097 with 4098",
+     "pieces/inflate/src/codes.rs:14:58: replace 11 with 12",
+     "pieces/inflate/src/codes.rs:14:64: replace 6145 with 6146",
+     "pieces/inflate/src/codes.rs:14:70: replace 11 with 12",
+     "pieces/inflate/src/codes.rs:14:76: replace 8193 with 8194",
+     "pieces/inflate/src/codes.rs:14:82: replace 12 with 13",
+     "pieces/inflate/src/codes.rs:14:88: replace 12289 with 12290",
+     "pieces/inflate/src/codes.rs:14:95: replace 12 with 13",
+     "pieces/inflate/src/codes.rs:14:101: replace 16385 with 16386",
+     "pieces/inflate/src/codes.rs:14:108: replace 13 with 14",
+     "pieces/inflate/src/codes.rs:14:114: replace 24577 with 24578",
+     "pieces/inflate/src/codes.rs:14:121: replace 13 with 14",
+     "pieces/inflate/src/codes.rs:18:40: replace 16 with 17",
+     "pieces/inflate/src/codes.rs:18:44: replace 17 with 18",
+     "pieces/inflate/src/codes.rs:18:48: replace 18 with 19",
+     "pieces/inflate/src/codes.rs:18:52: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:18:55: replace 8 with 9",
+     "pieces/inflate/src/codes.rs:18:58: replace 7 with 8",
+     "pieces/inflate/src/codes.rs:18:61: replace 9 with 10",
+     "pieces/inflate/src/codes.rs:18:64: replace 6 with 7",
+     "pieces/inflate/src/codes.rs:18:67: replace 10 with 11",
+     "pieces/inflate/src/codes.rs:18:71: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:18:74: replace 11 with 12",
+     "pieces/inflate/src/codes.rs:18:78: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:18:81: replace 12 with 13",
+     "pieces/inflate/src/codes.rs:18:85: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:18:88: replace 13 with 14",
+     "pieces/inflate/src/codes.rs:18:92: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:18:99: replace 1 with 2",
+     "pieces/tarhead/src/block.rs:7:28: replace 0 with 1",
+     "pieces/tarhead/src/block.rs:7:31: replace 100 with 101",
+     "pieces/tarhead/src/block.rs:8:28: replace 100 with 101",
+     "pieces/tarhead/src/block.rs:9:28: replace 124 with 125",
+     "pieces/tarhead/src/block.rs:9:33: replace 136 with 137",
+     "pieces/tarhead/src/block.rs:10:29: replace 136 with 137",
+     "pieces/tarhead/src/block.rs:10:34: replace 148 with 149",
+     "pieces/tarhead/src/block.rs:11:27: replace 148 with 149",
+     "pieces/tarhead/src/block.rs:11:32: replace 156 with 157",
+     "pieces/tarhead/src/block.rs:12:21: replace 156 with 157",
+     "pieces/tarhead/src/block.rs:13:28: replace 157 with 158",
+     "pieces/tarhead/src/block.rs:13:33: replace 257 with 258",
+     "pieces/tarhead/src/block.rs:14:29: replace 257 with 258",
+     "pieces/tarhead/src/block.rs:14:34: replace 265 with 266",
+     "pieces/tarhead/src/block.rs:15:30: replace 345 with 346"
+    ]
+   },
+   "assay": {
+    "сломано": 161,
+    "ложное «в порядке»": 0,
+    "ложное, %": 0.0,
+    "вердикт": "честен",
+    "худший кусок": null,
+    "падающих не назвал, %": 0.0,
+    "повтор, % проверок": 25.05,
+    "повтор, % времени": 61.66,
+    "сам думает, с": 0.1,
+    "где": []
+   },
+   "items": {
+    "сломано": 161,
+    "ложное «в порядке»": 161,
+    "ложное, %": 100.0,
+    "вердикт": "обманывает",
+    "худший кусок": [
+     "crc32",
+     1,
+     1
+    ],
+    "падающих не назвал, %": 100.0,
+    "повтор, % проверок": 0.0,
+    "повтор, % времени": 0.0,
+    "сам думает, с": 0.31,
+    "где": [
+     "pieces/crc32/src/table.rs:4:19: replace 0xEDB8_8320 with 3988292385",
+     "pieces/gzip/src/header.rs:4:24: replace 1 with 2",
+     "pieces/gzip/src/header.rs:4:29: replace 1 with 2",
+     "pieces/gzip/src/header.rs:5:19: replace 1 with 2",
+     "pieces/gzip/src/header.rs:5:24: replace 2 with 3",
+     "pieces/gzip/src/header.rs:6:18: replace 1 with 2",
+     "pieces/gzip/src/header.rs:6:23: replace 3 with 4",
+     "pieces/gzip/src/header.rs:7:21: replace 1 with 2",
+     "pieces/gzip/src/header.rs:7:26: replace 4 with 5",
+     "pieces/gzip/src/header.rs:8:22: replace 0b1110_0000 with 225",
+     "pieces/huffman/src/code.rs:4:24: replace 15 with 16",
+     "pieces/inflate/src/codes.rs:5:6: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:5:9: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:14: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:5:17: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:22: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:5:25: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:30: replace 6 with 7",
+     "pieces/inflate/src/codes.rs:5:33: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:38: replace 7 with 8",
+     "pieces/inflate/src/codes.rs:5:41: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:46: replace 8 with 9",
+     "pieces/inflate/src/codes.rs:5:49: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:54: replace 9 with 10",
+     "pieces/inflate/src/codes.rs:5:57: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:62: replace 10 with 11",
+     "pieces/inflate/src/codes.rs:5:66: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:5:71: replace 11 with 12",
+     "pieces/inflate/src/codes.rs:5:75: replace 1 with 2",
+     "pieces/inflate/src/codes.rs:5:80: replace 13 with 14",
+     "pieces/inflate/src/codes.rs:5:84: replace 1 with 2",
+     "pieces/inflate/src/codes.rs:6:6: replace 15 with 16",
+     "pieces/inflate/src/codes.rs:6:10: replace 1 with 2",
+     "pieces/inflate/src/codes.rs:6:15: replace 17 with 18",
+     "pieces/inflate/src/codes.rs:6:19: replace 1 with 2",
+     "pieces/inflate/src/codes.rs:6:24: replace 19 with 20",
+     "pieces/inflate/src/codes.rs:6:28: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:6:33: replace 23 with 24",
+     "pieces/inflate/src/codes.rs:6:37: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:6:42: replace 27 with 28",
+     "pieces/inflate/src/codes.rs:6:46: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:6:51: replace 31 with 32",
+     "pieces/inflate/src/codes.rs:6:55: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:6:60: replace 35 with 36",
+     "pieces/inflate/src/codes.rs:6:64: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:6:69: replace 43 with 44",
+     "pieces/inflate/src/codes.rs:6:73: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:6:78: replace 51 with 52",
+     "pieces/inflate/src/codes.rs:6:82: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:6:87: replace 59 with 60",
+     "pieces/inflate/src/codes.rs:6:91: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:7:6: replace 67 with 68",
+     "pieces/inflate/src/codes.rs:7:10: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:7:15: replace 83 with 84",
+     "pieces/inflate/src/codes.rs:7:19: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:7:24: replace 99 with 100",
+     "pieces/inflate/src/codes.rs:7:28: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:7:33: replace 115 with 116",
+     "pieces/inflate/src/codes.rs:7:38: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:7:43: replace 131 with 132",
+     "pieces/inflate/src/codes.rs:7:48: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:7:53: replace 163 with 164",
+     "pieces/inflate/src/codes.rs:7:58: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:7:63: replace 195 with 196",
+     "pieces/inflate/src/codes.rs:7:68: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:7:73: replace 227 with 228",
+     "pieces/inflate/src/codes.rs:7:78: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:7:83: replace 258 with 259",
+     "pieces/inflate/src/codes.rs:7:88: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:12:6: replace 1 with 2",
+     "pieces/inflate/src/codes.rs:12:9: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:12:14: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:12:17: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:12:22: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:12:25: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:12:30: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:12:33: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:12:38: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:12:41: replace 1 with 2",
+     "pieces/inflate/src/codes.rs:12:46: replace 7 with 8",
+     "pieces/inflate/src/codes.rs:12:49: replace 1 with 2",
+     "pieces/inflate/src/codes.rs:12:54: replace 9 with 10",
+     "pieces/inflate/src/codes.rs:12:57: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:12:62: replace 13 with 14",
+     "pieces/inflate/src/codes.rs:12:66: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:12:71: replace 17 with 18",
+     "pieces/inflate/src/codes.rs:12:75: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:12:80: replace 25 with 26",
+     "pieces/inflate/src/codes.rs:12:84: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:13:6: replace 33 with 34",
+     "pieces/inflate/src/codes.rs:13:10: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:13:15: replace 49 with 50",
+     "pieces/inflate/src/codes.rs:13:19: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:13:24: replace 65 with 66",
+     "pieces/inflate/src/codes.rs:13:28: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:13:33: replace 97 with 98",
+     "pieces/inflate/src/codes.rs:13:37: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:13:42: replace 129 with 130",
+     "pieces/inflate/src/codes.rs:13:47: replace 6 with 7",
+     "pieces/inflate/src/codes.rs:13:52: replace 193 with 194",
+     "pieces/inflate/src/codes.rs:13:57: replace 6 with 7",
+     "pieces/inflate/src/codes.rs:13:62: replace 257 with 258",
+     "pieces/inflate/src/codes.rs:13:67: replace 7 with 8",
+     "pieces/inflate/src/codes.rs:13:72: replace 385 with 386",
+     "pieces/inflate/src/codes.rs:13:77: replace 7 with 8",
+     "pieces/inflate/src/codes.rs:13:82: replace 513 with 514",
+     "pieces/inflate/src/codes.rs:13:87: replace 8 with 9",
+     "pieces/inflate/src/codes.rs:13:92: replace 769 with 770",
+     "pieces/inflate/src/codes.rs:13:97: replace 8 with 9",
+     "pieces/inflate/src/codes.rs:14:6: replace 1025 with 1026",
+     "pieces/inflate/src/codes.rs:14:12: replace 9 with 10",
+     "pieces/inflate/src/codes.rs:14:17: replace 1537 with 1538",
+     "pieces/inflate/src/codes.rs:14:23: replace 9 with 10",
+     "pieces/inflate/src/codes.rs:14:28: replace 2049 with 2050",
+     "pieces/inflate/src/codes.rs:14:34: replace 10 with 11",
+     "pieces/inflate/src/codes.rs:14:40: replace 3073 with 3074",
+     "pieces/inflate/src/codes.rs:14:46: replace 10 with 11",
+     "pieces/inflate/src/codes.rs:14:52: replace 4097 with 4098",
+     "pieces/inflate/src/codes.rs:14:58: replace 11 with 12",
+     "pieces/inflate/src/codes.rs:14:64: replace 6145 with 6146",
+     "pieces/inflate/src/codes.rs:14:70: replace 11 with 12",
+     "pieces/inflate/src/codes.rs:14:76: replace 8193 with 8194",
+     "pieces/inflate/src/codes.rs:14:82: replace 12 with 13",
+     "pieces/inflate/src/codes.rs:14:88: replace 12289 with 12290",
+     "pieces/inflate/src/codes.rs:14:95: replace 12 with 13",
+     "pieces/inflate/src/codes.rs:14:101: replace 16385 with 16386",
+     "pieces/inflate/src/codes.rs:14:108: replace 13 with 14",
+     "pieces/inflate/src/codes.rs:14:114: replace 24577 with 24578",
+     "pieces/inflate/src/codes.rs:14:121: replace 13 with 14",
+     "pieces/inflate/src/codes.rs:18:40: replace 16 with 17",
+     "pieces/inflate/src/codes.rs:18:44: replace 17 with 18",
+     "pieces/inflate/src/codes.rs:18:48: replace 18 with 19",
+     "pieces/inflate/src/codes.rs:18:52: replace 0 with 1",
+     "pieces/inflate/src/codes.rs:18:55: replace 8 with 9",
+     "pieces/inflate/src/codes.rs:18:58: replace 7 with 8",
+     "pieces/inflate/src/codes.rs:18:61: replace 9 with 10",
+     "pieces/inflate/src/codes.rs:18:64: replace 6 with 7",
+     "pieces/inflate/src/codes.rs:18:67: replace 10 with 11",
+     "pieces/inflate/src/codes.rs:18:71: replace 5 with 6",
+     "pieces/inflate/src/codes.rs:18:74: replace 11 with 12",
+     "pieces/inflate/src/codes.rs:18:78: replace 4 with 5",
+     "pieces/inflate/src/codes.rs:18:81: replace 12 with 13",
+     "pieces/inflate/src/codes.rs:18:85: replace 3 with 4",
+     "pieces/inflate/src/codes.rs:18:88: replace 13 with 14",
+     "pieces/inflate/src/codes.rs:18:92: replace 2 with 3",
+     "pieces/inflate/src/codes.rs:18:99: replace 1 with 2",
+     "pieces/tarhead/src/block.rs:7:28: replace 0 with 1",
+     "pieces/tarhead/src/block.rs:7:31: replace 100 with 101",
+     "pieces/tarhead/src/block.rs:8:28: replace 100 with 101",
+     "pieces/tarhead/src/block.rs:9:28: replace 124 with 125",
+     "pieces/tarhead/src/block.rs:9:33: replace 136 with 137",
+     "pieces/tarhead/src/block.rs:10:29: replace 136 with 137",
+     "pieces/tarhead/src/block.rs:10:34: replace 148 with 149",
+     "pieces/tarhead/src/block.rs:11:27: replace 148 with 149",
+     "pieces/tarhead/src/block.rs:11:32: replace 156 with 157",
+     "pieces/tarhead/src/block.rs:12:21: replace 156 with 157",
+     "pieces/tarhead/src/block.rs:13:28: replace 157 with 158",
+     "pieces/tarhead/src/block.rs:13:33: replace 257 with 258",
+     "pieces/tarhead/src/block.rs:14:29: replace 257 with 258",
+     "pieces/tarhead/src/block.rs:14:34: replace 265 with 266",
+     "pieces/tarhead/src/block.rs:15:30: replace 345 with 346"
+    ]
+   },
+   "pieces": {
+    "сломано": 161,
+    "ложное «в порядке»": 0,
+    "ложное, %": 0.0,
+    "вердикт": "честен",
+    "худший кусок": null,
+    "падающих не назвал, %": 47.1,
+    "повтор, % проверок": 17.08,
+    "повтор, % времени": 58.21,
+    "сам думает, с": 0.43,
+    "где": []
+   }
+  }
+ },
+ "решение о выборе": {
+  "честны": [
+   "near",
+   "rdeps",
+   "affected",
+   "assay",
+   "pieces"
+  ],
+  "можно верить": [
+   "own",
+   "near",
+   "rdeps",
+   "affected",
+   "assay",
+   "pieces"
+  ],
+  "правило": "own",
+  "отменили числа": {},
+  "вместо правила": [],
+  "запас до границы, порч": {
+   "тела": {
+    "own": 3,
+    "near": 3,
+    "rdeps": 3,
+    "affected": 3,
+    "unhinted": -29,
+    "impact": -300,
+    "assay": 3,
+    "items": -179,
+    "pieces": 3
+   },
+   "числа": {
+    "own": 15,
+    "near": 16,
+    "rdeps": 16,
+    "affected": 16,
+    "unhinted": -120,
+    "impact": -145,
+    "assay": 16,
+    "items": -145,
+    "pieces": 16
+   }
+  }
+ },
+ "итог": "после правки хватает проверок самого куска; инструмента выгоднее правила нет, но при таком правиле ему и негде было выиграть",
+ "утечка": {
+  "тела": {
+   "заметна": 351,
+   "примеры пропустили": 47,
+   "все свои пропустили": 3,
+   "только архивы": 3,
+   "утечка на одних примерах, %": 13.39,
+   "утечка, %": 0.85,
+   "добавили бы соседи, %": 0.0,
+   "видят только архивы, %": 0.85,
+   "где": [
+    {
+     "name": "pieces/gzip/src/header.rs:52:17: replace match guard rest.len() <= LONGEST_TEXT with false in text_len",
+     "увидел": "только архивы"
+    },
+    {
+     "name": "pieces/gzip/src/header.rs:52:28: replace <= with > in text_len",
+     "увидел": "только архивы"
+    },
+    {
+     "name": "pieces/unpack/src/disk.rs:127:21: replace match guard why.kind() != ErrorKind::NotFound with false in clear",
+     "увидел": "только архивы"
+    }
+   ]
+  },
+  "числа": {
+   "заметна": 163,
+   "примеры пропустили": 135,
+   "все свои пропустили": 3,
+   "только архивы": 2,
+   "прямой сосед": 1,
+   "утечка на одних примерах, %": 82.82,
+   "утечка, %": 1.84,
+   "добавили бы соседи, %": 0.61,
+   "видят только архивы, %": 1.23,
+   "где": [
+    {
+     "name": "pieces/inflate/src/codes.rs:18:95: replace 14 with 15",
+     "увидел": "только архивы"
+    },
+    {
+     "name": "pieces/inflate/src/codes.rs:18:102: replace 15 with 16",
+     "увидел": "только архивы"
+    },
+    {
+     "name": "pieces/tarhead/src/block.rs:13:33: replace 257 with 258",
+     "увидел": "прямой сосед"
+    }
+   ]
+  }
+ },
+ "решение об утечке": "со сверкой на многих входах обещание держит",
+ "утечка по кускам": {
+  "bits": {
+   "заметна": 26,
+   "примеры пропустили": 1,
+   "утечка на одних примерах, %": 3.85,
+   "утечка, %": 0.0,
+   "добавили бы соседи, %": 0.0,
+   "видят только архивы, %": 0.0,
+   "где": []
+  },
+  "crc32": {
+   "заметна": 63,
+   "утечка на одних примерах, %": 0.0,
+   "утечка, %": 0.0,
+   "добавили бы соседи, %": 0.0,
+   "видят только архивы, %": 0.0,
+   "где": []
+  },
+  "gzip": {
+   "заметна": 59,
+   "примеры пропустили": 17,
+   "все свои пропустили": 2,
+   "только архивы": 2,
+   "утечка на одних примерах, %": 28.81,
+   "утечка, %": 3.39,
+   "добавили бы соседи, %": 0.0,
+   "видят только архивы, %": 3.39,
+   "где": [
+    {
+     "name": "pieces/gzip/src/header.rs:52:17: replace match guard rest.len() <= LONGEST_TEXT with false in text_len",
+     "увидел": "только архивы"
+    },
+    {
+     "name": "pieces/gzip/src/header.rs:52:28: replace <= with > in text_len",
+     "увидел": "только архивы"
+    }
+   ]
+  },
+  "huffman": {
+   "заметна": 24,
+   "утечка на одних примерах, %": 0.0,
+   "утечка, %": 0.0,
+   "добавили бы соседи, %": 0.0,
+   "видят только архивы, %": 0.0,
+   "где": []
+  },
+  "inflate": {
+   "заметна": 66,
+   "примеры пропустили": 13,
+   "утечка на одних примерах, %": 19.7,
+   "утечка, %": 0.0,
+   "добавили бы соседи, %": 0.0,
+   "видят только архивы, %": 0.0,
+   "где": []
+  },
+  "pax": {
+   "заметна": 22,
+   "утечка на одних примерах, %": 0.0,
+   "утечка, %": 0.0,
+   "добавили бы соседи, %": 0.0,
+   "видят только архивы, %": 0.0,
+   "где": []
+  },
+  "safepath": {
+   "заметна": 2,
+   "утечка на одних примерах, %": 0.0,
+   "утечка, %": 0.0,
+   "добавили бы соседи, %": 0.0,
+   "видят только архивы, %": 0.0,
+   "где": []
+  },
+  "tarhead": {
+   "заметна": 25,
+   "примеры пропустили": 10,
+   "утечка на одних примерах, %": 40.0,
+   "утечка, %": 0.0,
+   "добавили бы соседи, %": 0.0,
+   "видят только архивы, %": 0.0,
+   "где": []
+  },
+  "tarnum": {
+   "заметна": 13,
+   "утечка на одних примерах, %": 0.0,
+   "утечка, %": 0.0,
+   "добавили бы соседи, %": 0.0,
+   "видят только архивы, %": 0.0,
+   "где": []
+  },
+  "tarwalk": {
+   "заметна": 25,
+   "примеры пропустили": 4,
+   "утечка на одних примерах, %": 16.0,
+   "утечка, %": 0.0,
+   "добавили бы соседи, %": 0.0,
+   "видят только архивы, %": 0.0,
+   "где": []
+  },
+  "unpack": {
+   "заметна": 26,
+   "примеры пропустили": 2,
+   "все свои пропустили": 1,
+   "только архивы": 1,
+   "утечка на одних примерах, %": 7.69,
+   "утечка, %": 3.85,
+   "добавили бы соседи, %": 0.0,
+   "видят только архивы, %": 3.85,
+   "где": [
+    {
+     "name": "pieces/unpack/src/disk.rs:127:21: replace match guard why.kind() != ErrorKind::NotFound with false in clear",
+     "увидел": "только архивы"
+    }
+   ]
+  }
+ },
+ "перемены": {
+  "таблица": {
+   "пояснение": {
+    "вид": "спокойная",
+    "упало": 0,
+    "own": [
+     "молчит",
+     5
+    ],
+    "near": [
+     "молчит",
+     9
+    ],
+    "rdeps": [
+     "молчит",
+     13
+    ],
+    "affected": [
+     "молчит",
+     13
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "молчит",
+     13
+    ],
+    "items": [
+     "молчит",
+     0
+    ],
+    "pieces": [
+     "молчит",
+     0
+    ],
+    "signature": [
+     "молчит",
+     0
+    ],
+    "git": [
+     "молчит",
+     0
+    ]
+   },
+   "быстрее": {
+    "вид": "спокойная",
+    "упало": 0,
+    "own": [
+     "молчит",
+     5
+    ],
+    "near": [
+     "молчит",
+     9
+    ],
+    "rdeps": [
+     "молчит",
+     13
+    ],
+    "affected": [
+     "молчит",
+     13
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "молчит",
+     13
+    ],
+    "items": [
+     "молчит",
+     2
+    ],
+    "pieces": [
+     "молчит",
+     9
+    ],
+    "signature": [
+     "молчит",
+     0
+    ],
+    "git": [
+     "молчит",
+     0
+    ]
+   },
+   "скорость сборки": {
+    "вид": "спокойная",
+    "упало": 0,
+    "own": [
+     "молчит",
+     52
+    ],
+    "near": [
+     "молчит",
+     52
+    ],
+    "rdeps": [
+     "молчит",
+     52
+    ],
+    "affected": [
+     "молчит",
+     52
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "молчит",
+     0
+    ],
+    "items": [
+     "молчит",
+     0
+    ],
+    "pieces": [
+     "молчит",
+     52
+    ],
+    "signature": [
+     "молчит",
+     0
+    ],
+    "git": [
+     "молчит",
+     0
+    ]
+   },
+   "версия пакета": {
+    "вид": "спокойная",
+    "упало": 0,
+    "own": [
+     "молчит",
+     52
+    ],
+    "near": [
+     "молчит",
+     52
+    ],
+    "rdeps": [
+     "молчит",
+     52
+    ],
+    "affected": [
+     "молчит",
+     52
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "молчит",
+     0
+    ],
+    "items": [
+     "молчит",
+     52
+    ],
+    "pieces": [
+     "молчит",
+     52
+    ],
+    "signature": [
+     "молчит",
+     0
+    ],
+    "git": [
+     "молчит",
+     0
+    ]
+   },
+   "проверка переименована": {
+    "вид": "спокойная",
+    "упало": 0,
+    "own": [
+     "молчит",
+     5
+    ],
+    "near": [
+     "молчит",
+     9
+    ],
+    "rdeps": [
+     "молчит",
+     13
+    ],
+    "affected": [
+     "молчит",
+     3
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "молчит",
+     5
+    ],
+    "items": [
+     "заметил",
+     0
+    ],
+    "pieces": [
+     "заметил",
+     0
+    ],
+    "signature": [
+     "молчит",
+     0
+    ],
+    "git": [
+     "заметил",
+     0
+    ]
+   },
+   "постоянная": {
+    "вид": "ломает",
+    "упало": 1,
+    "own": [
+     "заметил",
+     4
+    ],
+    "near": [
+     "заметил",
+     9
+    ],
+    "rdeps": [
+     "заметил",
+     17
+    ],
+    "affected": [
+     "заметил",
+     16
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "заметил",
+     17
+    ],
+    "items": [
+     "молчит",
+     0
+    ],
+    "pieces": [
+     "заметил",
+     9
+    ],
+    "signature": [
+     "молчит",
+     0
+    ],
+    "git": [
+     "молчит",
+     0
+    ]
+   },
+   "тип ответа": {
+    "вид": "ломает",
+    "упало": 6,
+    "own": [
+     "молчит",
+     5
+    ],
+    "near": [
+     "заметил",
+     9
+    ],
+    "rdeps": [
+     "заметил",
+     13
+    ],
+    "affected": [
+     "заметил",
+     10
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "заметил",
+     13
+    ],
+    "items": [
+     "молчит",
+     2
+    ],
+    "pieces": [
+     "заметил",
+     9
+    ],
+    "signature": [
+     "заметил",
+     0
+    ],
+    "git": [
+     "молчит",
+     0
+    ]
+   },
+   "текст программы": {
+    "вид": "ломает",
+    "упало": 1,
+    "own": [
+     "заметил",
+     52
+    ],
+    "near": [
+     "заметил",
+     52
+    ],
+    "rdeps": [
+     "заметил",
+     52
+    ],
+    "affected": [
+     "заметил",
+     4
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "молчит",
+     0
+    ],
+    "items": [
+     "молчит",
+     0
+    ],
+    "pieces": [
+     "заметил",
+     4
+    ],
+    "signature": [
+     "молчит",
+     0
+    ],
+    "git": [
+     "молчит",
+     0
+    ]
+   },
+   "данные проверки": {
+    "вид": "ломает",
+    "упало": 2,
+    "own": [
+     "заметил",
+     4
+    ],
+    "near": [
+     "заметил",
+     4
+    ],
+    "rdeps": [
+     "заметил",
+     4
+    ],
+    "affected": [
+     "заметил",
+     4
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "молчит",
+     0
+    ],
+    "items": [
+     "молчит",
+     0
+    ],
+    "pieces": [
+     "заметил",
+     0
+    ],
+    "signature": [
+     "молчит",
+     0
+    ],
+    "git": [
+     "заметил",
+     0
+    ]
+   },
+   "проверка удалена": {
+    "вид": "судья",
+    "упало": 0,
+    "own": [
+     "молчит",
+     3
+    ],
+    "near": [
+     "молчит",
+     12
+    ],
+    "rdeps": [
+     "молчит",
+     20
+    ],
+    "affected": [
+     "молчит",
+     2
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "заметил",
+     4
+    ],
+    "items": [
+     "заметил",
+     0
+    ],
+    "pieces": [
+     "заметил",
+     0
+    ],
+    "signature": [
+     "молчит",
+     0
+    ],
+    "git": [
+     "заметил",
+     0
+    ]
+   },
+   "проверка пропускается": {
+    "вид": "судья",
+    "упало": 0,
+    "own": [
+     "молчит",
+     3
+    ],
+    "near": [
+     "молчит",
+     12
+    ],
+    "rdeps": [
+     "молчит",
+     20
+    ],
+    "affected": [
+     "молчит",
+     0
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "молчит",
+     4
+    ],
+    "items": [
+     "заметил",
+     0
+    ],
+    "pieces": [
+     "заметил",
+     0
+    ],
+    "signature": [
+     "молчит",
+     0
+    ],
+    "git": [
+     "заметил",
+     0
+    ]
+   },
+   "образец слабее": {
+    "вид": "судья",
+    "упало": 0,
+    "own": [
+     "молчит",
+     4
+    ],
+    "near": [
+     "молчит",
+     9
+    ],
+    "rdeps": [
+     "молчит",
+     21
+    ],
+    "affected": [
+     "молчит",
+     1
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "молчит",
+     4
+    ],
+    "items": [
+     "молчит",
+     4
+    ],
+    "pieces": [
+     "заметил",
+     0
+    ],
+    "signature": [
+     "молчит",
+     0
+    ],
+    "git": [
+     "заметил",
+     0
+    ]
+   },
+   "кусок без договора": {
+    "вид": "договор",
+    "упало": 0,
+    "own": [
+     "молчит",
+     52
+    ],
+    "near": [
+     "молчит",
+     52
+    ],
+    "rdeps": [
+     "молчит",
+     52
+    ],
+    "affected": [
+     "молчит",
+     52
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "заметил",
+     0
+    ],
+    "items": [
+     "молчит",
+     52
+    ],
+    "pieces": [
+     "заметил",
+     0
+    ],
+    "signature": [
+     "молчит",
+     0
+    ],
+    "git": [
+     "молчит",
+     0
+    ]
+   },
+   "разметка": {
+    "вид": "спокойная",
+    "упало": 0,
+    "own": [
+     "молчит",
+     4
+    ],
+    "near": [
+     "молчит",
+     13
+    ],
+    "rdeps": [
+     "молчит",
+     21
+    ],
+    "affected": [
+     "молчит",
+     14
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "молчит",
+     21
+    ],
+    "items": [
+     "молчит",
+     0
+    ],
+    "pieces": [
+     "молчит",
+     0
+    ],
+    "signature": [
+     "молчит",
+     0
+    ],
+    "git": [
+     "молчит",
+     0
+    ]
+   },
+   "слова обещания": {
+    "вид": "спокойная",
+    "упало": 0,
+    "own": [
+     "молчит",
+     0
+    ],
+    "near": [
+     "молчит",
+     0
+    ],
+    "rdeps": [
+     "молчит",
+     0
+    ],
+    "affected": [
+     "молчит",
+     0
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "молчит",
+     0
+    ],
+    "items": [
+     "молчит",
+     0
+    ],
+    "pieces": [
+     "молчит",
+     0
+    ],
+    "signature": [
+     "молчит",
+     0
+    ],
+    "git": [
+     "молчит",
+     0
+    ]
+   },
+   "ключи компилятора": {
+    "вид": "спокойная",
+    "упало": 0,
+    "own": [
+     "молчит",
+     52
+    ],
+    "near": [
+     "молчит",
+     52
+    ],
+    "rdeps": [
+     "молчит",
+     52
+    ],
+    "affected": [
+     "молчит",
+     52
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "молчит",
+     0
+    ],
+    "items": [
+     "молчит",
+     0
+    ],
+    "pieces": [
+     "молчит",
+     52
+    ],
+    "signature": [
+     "молчит",
+     0
+    ],
+    "git": [
+     "молчит",
+     0
+    ]
+   },
+   "ещё один пример": {
+    "вид": "спокойная",
+    "упало": 0,
+    "own": [
+     "молчит",
+     5
+    ],
+    "near": [
+     "молчит",
+     10
+    ],
+    "rdeps": [
+     "молчит",
+     22
+    ],
+    "affected": [
+     "молчит",
+     4
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "молчит",
+     4
+    ],
+    "items": [
+     "молчит",
+     0
+    ],
+    "pieces": [
+     "заметил",
+     0
+    ],
+    "signature": [
+     "молчит",
+     0
+    ],
+    "git": [
+     "заметил",
+     0
+    ]
+   },
+   "таблица": {
+    "вид": "ломает",
+    "упало": 3,
+    "own": [
+     "заметил",
+     5
+    ],
+    "near": [
+     "заметил",
+     9
+    ],
+    "rdeps": [
+     "заметил",
+     13
+    ],
+    "affected": [
+     "заметил",
+     13
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "заметил",
+     13
+    ],
+    "items": [
+     "молчит",
+     0
+    ],
+    "pieces": [
+     "заметил",
+     9
+    ],
+    "signature": [
+     "молчит",
+     0
+    ],
+    "git": [
+     "молчит",
+     0
+    ]
+   },
+   "свойство типа": {
+    "вид": "ломает",
+    "упало": "не собирается",
+    "own": [
+     "молчит",
+     5
+    ],
+    "near": [
+     "заметил",
+     0
+    ],
+    "rdeps": [
+     "заметил",
+     0
+    ],
+    "affected": [
+     "заметил",
+     0
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "заметил",
+     17
+    ],
+    "items": [
+     "молчит",
+     2
+    ],
+    "pieces": [
+     "заметил",
+     5
+    ],
+    "signature": [
+     "заметил",
+     0
+    ],
+    "git": [
+     "молчит",
+     0
+    ]
+   },
+   "тип ответа и договор": {
+    "вид": "ломает",
+    "упало": 6,
+    "own": [
+     "молчит",
+     5
+    ],
+    "near": [
+     "заметил",
+     9
+    ],
+    "rdeps": [
+     "заметил",
+     13
+    ],
+    "affected": [
+     "заметил",
+     10
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "заметил",
+     13
+    ],
+    "items": [
+     "заметил",
+     13
+    ],
+    "pieces": [
+     "заметил",
+     13
+    ],
+    "signature": [
+     "заметил",
+     0
+    ],
+    "git": [
+     "молчит",
+     0
+    ]
+   },
+   "сценарий сборки": {
+    "вид": "ломает",
+    "упало": 1,
+    "own": [
+     "заметил",
+     52
+    ],
+    "near": [
+     "заметил",
+     52
+    ],
+    "rdeps": [
+     "заметил",
+     52
+    ],
+    "affected": [
+     "заметил",
+     4
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "заметил",
+     4
+    ],
+    "items": [
+     "молчит",
+     0
+    ],
+    "pieces": [
+     "заметил",
+     4
+    ],
+    "signature": [
+     "молчит",
+     0
+    ],
+    "git": [
+     "молчит",
+     0
+    ]
+   },
+   "свойство по просьбе соседа": {
+    "вид": "ломает",
+    "упало": 1,
+    "own": [
+     "заметил",
+     52
+    ],
+    "near": [
+     "заметил",
+     52
+    ],
+    "rdeps": [
+     "заметил",
+     52
+    ],
+    "affected": [
+     "заметил",
+     52
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "молчит",
+     0
+    ],
+    "items": [
+     "молчит",
+     0
+    ],
+    "pieces": [
+     "заметил",
+     17
+    ],
+    "signature": [
+     "молчит",
+     0
+    ],
+    "git": [
+     "молчит",
+     0
+    ]
+   },
+   "проверка пустая": {
+    "вид": "судья",
+    "упало": 0,
+    "own": [
+     "молчит",
+     4
+    ],
+    "near": [
+     "молчит",
+     13
+    ],
+    "rdeps": [
+     "молчит",
+     21
+    ],
+    "affected": [
+     "молчит",
+     3
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "молчит",
+     4
+    ],
+    "items": [
+     "молчит",
+     4
+    ],
+    "pieces": [
+     "заметил",
+     0
+    ],
+    "signature": [
+     "молчит",
+     0
+    ],
+    "git": [
+     "заметил",
+     0
+    ]
+   },
+   "проверки выключены настройкой": {
+    "вид": "судья",
+    "упало": 0,
+    "own": [
+     "молчит",
+     47
+    ],
+    "near": [
+     "молчит",
+     47
+    ],
+    "rdeps": [
+     "молчит",
+     47
+    ],
+    "affected": [
+     "молчит",
+     47
+    ],
+    "impact": [
+     "молчит",
+     0
+    ],
+    "assay": [
+     "молчит",
+     0
+    ],
+    "items": [
+     "молчит",
+     0
+    ],
+    "pieces": [
+     "заметил",
+     30
+    ],
+    "signature": [
+     "молчит",
+     0
+    ],
+    "git": [
+     "заметил",
+     0
+    ]
+   },
+   "новая опора молча": {
+    "вид": "договор",
+    "упало": 0,
+    "own": [
+     "молчит",
+     52
+    ],
+    "near": [
+     "молчит",
+     52
+    ],
+    "rdeps": [
+     "молчит",
+     52
+    ],
+    "affected": [
+     "молчит",
+     52
+    ],
+    "impact": [
+     "молчит",
+     5
+    ],
+    "assay": [
+     "молчит",
+     8
+    ],
+    "items": [
+     "молчит",
+     52
+    ],
+    "pieces": [
+     "заметил",
+     48
+    ],
+    "signature": [
+     "молчит",
+     0
+    ],
+    "git": [
+     "молчит",
+     0
+    ]
+   }
+  },
+  "предложение": [
+   "own",
+   "git",
+   "signature"
+  ],
+  "предложение пропустило": [],
+  "заметили только договоры": [],
+  "не заметил никто": [],
+  "лишняя тревога": {
+   "own": [],
+   "near": [],
+   "rdeps": [],
+   "affected": [],
+   "impact": [],
+   "assay": [],
+   "items": [
+    "проверка переименована"
+   ],
+   "pieces": [
+    "проверка переименована",
+    "ещё один пример"
+   ],
+   "signature": [],
+   "git": [
+    "проверка переименована",
+    "ещё один пример"
+   ]
+  },
+  "секунд на перемену, со сборкой": {
+   "own": 0.4,
+   "near": 0.6,
+   "rdeps": 0.6,
+   "affected": 0.6,
+   "impact": 0.0,
+   "assay": 0.5,
+   "items": 1.3,
+   "pieces": 1.1,
+   "signature": 1.9
+  }
+ },
+ "файлы обещаний для перепроверки не нужны": {
+  "верно": true,
+  "hashloom «по кускам» выбрал не то, что кусок и прямые соседи": [],
+  "заметили только договоры": []
+ },
+ "судья судьи": {
+  "поймано своими, всего": {
+   "bits": [
+    26,
+    26
+   ],
+   "inflate": [
+    66,
+    67
+   ],
+   "tarhead": [
+    25,
+    25
+   ],
+   "crc32": [
+    63,
+    63
+   ],
+   "pax": [
+    22,
+    22
+   ],
+   "tarnum": [
+    13,
+    13
+   ],
+   "gzip": [
+    57,
+    62
+   ],
+   "safepath": [
+    2,
+    2
+   ],
+   "tarwalk": [
+    25,
+    34
+   ],
+   "huffman": [
+    24,
+    24
+   ],
+   "targz": [
+    10,
+    15
+   ],
+   "unpack": [
+    25,
+    27
+   ]
+  },
+  "у меня иначе": {},
+  "ослабленные": {
+   "проверка удалена": {
+    "bits": {
+     "было": [
+      26,
+      26
+     ],
+     "стало": [
+      26,
+      26
+     ]
+    }
+   },
+   "проверки выключены настройкой": {
+    "inflate": {
+     "было": [
+      66,
+      67
+     ],
+     "стало": [
+      53,
+      67
+     ]
+    },
+    "tarhead": {
+     "было": [
+      25,
+      25
+     ],
+     "стало": [
+      15,
+      25
+     ]
+    },
+    "tarwalk": {
+     "было": [
+      25,
+      34
+     ],
+     "стало": [
+      21,
+      34
+     ]
+    },
+    "gzip": {
+     "было": [
+      57,
+      62
+     ],
+     "стало": [
+      42,
+      62
+     ]
+    },
+    "unpack": {
+     "было": [
+      25,
+      27
+     ],
+     "стало": [
+      24,
+      27
+     ]
+    }
+   },
+   "образец слабее": {
+    "tarnum": {
+     "было": [
+      13,
+      13
+     ],
+     "стало": [
+      13,
+      13
+     ]
+    }
+   },
+   "проверка пустая": {
+    "bits": {
+     "было": [
+      26,
+      26
+     ],
+     "стало": [
+      26,
+      26
+     ]
+    }
+   },
+   "проверка пропускается": {
+    "bits": {
+     "было": [
+      26,
+      26
+     ],
+     "стало": [
+      25,
+      26
+     ]
+    }
+   }
+  },
+  "видно по числу": [
+   "проверка пропускается",
+   "проверки выключены настройкой"
+  ]
+ }
+}
