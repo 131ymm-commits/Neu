@@ -1,0 +1,1507 @@
+[
+ {
+  "откуда": "rust",
+  "имя": "hashbrown",
+  "адрес": "https://static.crates.io/crates/hashbrown/hashbrown-0.17.2.crate",
+  "байт": 156299,
+  "sha256": "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc",
+  "файл": "rust-hashbrown.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "syn",
+  "адрес": "https://static.crates.io/crates/syn/syn-3.0.14.crate",
+  "байт": 317164,
+  "sha256": "eb102dd243519ded5f695c9d8e4dcf10756668fc35e65f6ed224d41b6f616c01",
+  "файл": "rust-syn.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "getrandom",
+  "адрес": "https://static.crates.io/crates/getrandom/getrandom-0.4.4.crate",
+  "байт": 50582,
+  "sha256": "5f75376cdd048a779756122d303fbc591883b726d51683b0d6f681990d188f3f",
+  "файл": "rust-getrandom.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "bitflags",
+  "адрес": "https://static.crates.io/crates/bitflags/bitflags-2.13.4.crate",
+  "байт": 52765,
+  "sha256": "c2d47281998f4d2ec3a63acf067df95af90e24463102b0e318f2bc3a979722cf",
+  "файл": "rust-bitflags.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "rand_core",
+  "адрес": "https://static.crates.io/crates/rand_core/rand_core-0.10.1.crate",
+  "байт": 22833,
+  "sha256": "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69",
+  "файл": "rust-rand_core.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "rand",
+  "адрес": "https://static.crates.io/crates/rand/rand-0.10.5.crate",
+  "байт": 108075,
+  "sha256": "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7",
+  "файл": "rust-rand.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "base64",
+  "адрес": "https://static.crates.io/crates/base64/base64-0.23.1.crate",
+  "байт": 93605,
+  "sha256": "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5",
+  "файл": "rust-base64.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "libc",
+  "адрес": "https://static.crates.io/crates/libc/libc-0.2.192.crate",
+  "байт": 866801,
+  "sha256": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
+  "файл": "rust-libc.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "quote",
+  "адрес": "https://static.crates.io/crates/quote/quote-1.0.47.crate",
+  "байт": 31622,
+  "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+  "файл": "rust-quote.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "proc-macro2",
+  "адрес": "https://static.crates.io/crates/proc-macro2/proc-macro2-1.0.113.crate",
+  "байт": 60603,
+  "sha256": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229",
+  "файл": "rust-proc-macro2.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "windows-sys",
+  "адрес": "https://static.crates.io/crates/windows-sys/windows-sys-0.101.0.crate",
+  "байт": 2520717,
+  "sha256": "eed2df9f5f458664c87437f6758f0d93085b06433bf66b2b84c23c19f3d2012c",
+  "файл": "rust-windows-sys.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "thiserror-impl",
+  "адрес": "https://static.crates.io/crates/thiserror-impl/thiserror-impl-2.0.28.crate",
+  "байт": 22162,
+  "sha256": "285a655135c72c8fd80c76908cedb9aeff76faef0b3dc113efee16578a50aa0d",
+  "файл": "rust-thiserror-impl.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "thiserror",
+  "адрес": "https://static.crates.io/crates/thiserror/thiserror-2.0.28.crate",
+  "байт": 30755,
+  "sha256": "4dc5c747d4823c24c0773989248e657999da4f3e6eba09d54d797c5f3f74dced",
+  "файл": "rust-thiserror.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "indexmap",
+  "адрес": "https://static.crates.io/crates/indexmap/indexmap-2.15.0.crate",
+  "байт": 105584,
+  "sha256": "79f7d9f3c5adb32b20c91a75e49ba642d67cf8a0c3df7432e685f2bfefa14b78",
+  "файл": "rust-indexmap.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "itertools",
+  "адрес": "https://static.crates.io/crates/itertools/itertools-0.16.0.crate",
+  "байт": 164761,
+  "sha256": "de7aab33a5f321dcd218eee5771b2b5fab21fcc09c39b40b7e2adb8fd882bfe8",
+  "файл": "rust-itertools.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "cfg-if",
+  "адрес": "https://static.crates.io/crates/cfg-if/cfg-if-1.0.5.crate",
+  "байт": 9578,
+  "sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+  "файл": "rust-cfg-if.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "memchr",
+  "адрес": "https://static.crates.io/crates/memchr/memchr-2.8.4.crate",
+  "байт": 99413,
+  "sha256": "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36",
+  "файл": "rust-memchr.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "unicode-ident",
+  "адрес": "https://static.crates.io/crates/unicode-ident/unicode-ident-1.0.27.crate",
+  "байт": 48807,
+  "sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+  "файл": "rust-unicode-ident.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "serde",
+  "адрес": "https://static.crates.io/crates/serde/serde-1.0.230.crate",
+  "байт": 83171,
+  "sha256": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9",
+  "файл": "rust-serde.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "itoa",
+  "адрес": "https://static.crates.io/crates/itoa/itoa-1.0.19.crate",
+  "байт": 16014,
+  "sha256": "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4",
+  "файл": "rust-itoa.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "regex-syntax",
+  "адрес": "https://static.crates.io/crates/regex-syntax/regex-syntax-0.8.12.crate",
+  "байт": 359630,
+  "sha256": "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6",
+  "файл": "rust-regex-syntax.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "serde_json",
+  "адрес": "https://static.crates.io/crates/serde_json/serde_json-1.0.158.crate",
+  "байт": 160668,
+  "sha256": "32677bed4724cf5acfc0a6e253be59bdf934239bd35e0e5f7c67966db69bf39a",
+  "файл": "rust-serde_json.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "rand_chacha",
+  "адрес": "https://static.crates.io/crates/rand_chacha/rand_chacha-0.10.1.crate",
+  "байт": 18292,
+  "sha256": "436542124ba846055e06bed3f40c2705a86c310daa8bb89c8304ff34f0e4a69c",
+  "файл": "rust-rand_chacha.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "serde_derive",
+  "адрес": "https://static.crates.io/crates/serde_derive/serde_derive-1.0.230.crate",
+  "байт": 59724,
+  "sha256": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e",
+  "файл": "rust-serde_derive.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "autocfg",
+  "адрес": "https://static.crates.io/crates/autocfg/autocfg-1.5.2.crate",
+  "байт": 19140,
+  "sha256": "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c",
+  "файл": "rust-autocfg.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "log",
+  "адрес": "https://static.crates.io/crates/log/log-0.4.35.crate",
+  "байт": 54093,
+  "sha256": "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c",
+  "файл": "rust-log.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "heck",
+  "адрес": "https://static.crates.io/crates/heck/heck-0.5.0.crate",
+  "байт": 11517,
+  "sha256": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea",
+  "файл": "rust-heck.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "once_cell",
+  "адрес": "https://static.crates.io/crates/once_cell/once_cell-1.21.4.crate",
+  "байт": 35010,
+  "sha256": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50",
+  "файл": "rust-once_cell.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "cc",
+  "адрес": "https://static.crates.io/crates/cc/cc-1.16.0.crate",
+  "байт": 164132,
+  "sha256": "7739e4728d64ba8d226aaa7b43327ae0f9c96845bd55e846e2611132900b3be4",
+  "файл": "rust-cc.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "regex-automata",
+  "адрес": "https://static.crates.io/crates/regex-automata/regex-automata-0.4.19.crate",
+  "байт": 630798,
+  "sha256": "41d60ef07df457506a0a1a2073112eb4aae5733dbd2813c3da77d1b0fd441158",
+  "файл": "rust-regex-automata.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "smallvec",
+  "адрес": "https://static.crates.io/crates/smallvec/smallvec-2.0.0.crate",
+  "байт": 62634,
+  "sha256": "67e30a71d94fb456138fe66a47afec4a944113e0ae911e6f58237c089ed39915",
+  "файл": "rust-smallvec.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "socket2",
+  "адрес": "https://static.crates.io/crates/socket2/socket2-0.6.7.crate",
+  "байт": 61162,
+  "sha256": "6c82ecb6d3ec0fdcb95f7888314ae961077031c05fb6977ed0f27dab5433f17b",
+  "файл": "rust-socket2.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "digest",
+  "адрес": "https://static.crates.io/crates/digest/digest-0.11.3.crate",
+  "байт": 28955,
+  "sha256": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2",
+  "файл": "rust-digest.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "block-buffer",
+  "адрес": "https://static.crates.io/crates/block-buffer/block-buffer-0.12.3.crate",
+  "байт": 16321,
+  "sha256": "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88",
+  "файл": "rust-block-buffer.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "rustix",
+  "адрес": "https://static.crates.io/crates/rustix/rustix-1.1.7.crate",
+  "байт": 427310,
+  "sha256": "78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51",
+  "файл": "rust-rustix.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "cpufeatures",
+  "адрес": "https://static.crates.io/crates/cpufeatures/cpufeatures-0.3.2.crate",
+  "байт": 26299,
+  "sha256": "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f",
+  "файл": "rust-cpufeatures.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "aho-corasick",
+  "адрес": "https://static.crates.io/crates/aho-corasick/aho-corasick-1.1.5.crate",
+  "байт": 184315,
+  "sha256": "c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba",
+  "файл": "rust-aho-corasick.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "regex",
+  "адрес": "https://static.crates.io/crates/regex/regex-1.13.2.crate",
+  "байт": 162594,
+  "sha256": "9807af0e638c12e753aa1b4e601791bf2a8f71274023c8bbeec12fc149950857",
+  "файл": "rust-regex.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "linux-raw-sys",
+  "адрес": "https://static.crates.io/crates/linux-raw-sys/linux-raw-sys-0.12.1.crate",
+  "байт": 3006116,
+  "sha256": "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53",
+  "файл": "rust-linux-raw-sys.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "sha2",
+  "адрес": "https://static.crates.io/crates/sha2/sha2-0.11.3.crate",
+  "байт": 33999,
+  "sha256": "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c",
+  "файл": "rust-sha2.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "ryu",
+  "адрес": "https://static.crates.io/crates/ryu/ryu-1.0.23.crate",
+  "байт": 52823,
+  "sha256": "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f",
+  "файл": "rust-ryu.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "bytes",
+  "адрес": "https://static.crates.io/crates/bytes/bytes-1.12.2.crate",
+  "байт": 79024,
+  "sha256": "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c",
+  "файл": "rust-bytes.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "parking_lot_core",
+  "адрес": "https://static.crates.io/crates/parking_lot_core/parking_lot_core-0.10.0.crate",
+  "байт": 38357,
+  "sha256": "9cfff060068cc18aa7815010fcaf80c68c7fb9e85fc7f5c0f9bf142c21d19826",
+  "файл": "rust-parking_lot_core.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "clap",
+  "адрес": "https://static.crates.io/crates/clap/clap-4.6.10.crate",
+  "байт": 64093,
+  "sha256": "50066ca966813ca8957ee15361752f19424a8ff620dbe9c8993d9f99d99b04b3",
+  "файл": "rust-clap.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "pin-project-lite",
+  "адрес": "https://static.crates.io/crates/pin-project-lite/pin-project-lite-0.2.19.crate",
+  "байт": 33860,
+  "sha256": "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe",
+  "файл": "rust-pin-project-lite.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "crypto-common",
+  "адрес": "https://static.crates.io/crates/crypto-common/crypto-common-0.2.2.crate",
+  "байт": 15449,
+  "sha256": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453",
+  "файл": "rust-crypto-common.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "http",
+  "адрес": "https://static.crates.io/crates/http/http-1.6.0.crate",
+  "байт": 115897,
+  "sha256": "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05",
+  "файл": "rust-http.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "mio",
+  "адрес": "https://static.crates.io/crates/mio/mio-1.2.6.crate",
+  "байт": 113319,
+  "sha256": "2cdc282e00476816b4c0672d24e3cbf09caf9fef4916d8910fd9ffcefaebdc0b",
+  "файл": "rust-mio.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "parking_lot",
+  "адрес": "https://static.crates.io/crates/parking_lot/parking_lot-0.13.0.crate",
+  "байт": 49448,
+  "sha256": "a9cf937ca4e1d0b7578784559063422fc39ae7c5a00f02471f2614d5486fd226",
+  "файл": "rust-parking_lot.arc"
+ },
+ {
+  "откуда": "rust",
+  "имя": "num-traits",
+  "адрес": "https://static.crates.io/crates/num-traits/num-traits-0.2.19.crate",
+  "байт": 51631,
+  "sha256": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+  "файл": "rust-num-traits.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "xserver-xorg-video-qxl_0.1.6",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/x/xserver-xorg-video-qxl/xserver-xorg-video-qxl_0.1.6.orig.tar.gz",
+  "байт": 654220,
+  "sha256": "d582a4602b29baba1237d2da920825389249e92d060b183e27a5de90547aac54",
+  "файл": "ubuntu-xserver-xorg-video-qxl_0.1.6.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "python-os-ken_2.8.1",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/p/python-os-ken/python-os-ken_2.8.1.orig.tar.gz",
+  "байт": 1366415,
+  "sha256": "e435cb8a6bd85f928945fdb9e5a8f932f4ea8507b04c4773550ec03ca2046e20",
+  "файл": "ubuntu-python-os-ken_2.8.1.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "libxs-parse-sublike-perl_0.21",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxs-parse-sublike-perl/libxs-parse-sublike-perl_0.21.orig.tar.gz",
+  "байт": 56648,
+  "sha256": "0d66b342bb559b63cbcfe7c28d5e8478ded55970109704bb7c97cf5e9b69ed8a",
+  "файл": "ubuntu-libxs-parse-sublike-perl_0.21.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "powertop_2.15",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/p/powertop/powertop_2.15.orig.tar.gz",
+  "байт": 302891,
+  "sha256": "e58ab3fd7b8ff5f4dd0d17f11848817e7d83c0a6918145ac81de03b5dccf8f49",
+  "файл": "ubuntu-powertop_2.15.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "libx11_1.8.7",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libx11/libx11_1.8.7.orig.tar.gz",
+  "байт": 3185363,
+  "sha256": "793ebebf569f12c864b77401798d38814b51790fce206e01a431e5feb982e20b",
+  "файл": "ubuntu-libx11_1.8.7.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "libfreezethaw-perl_0.5001",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/libf/libfreezethaw-perl/libfreezethaw-perl_0.5001.orig.tar.gz",
+  "байт": 11800,
+  "sha256": "3c5e08329106f9cee3ab444b81331c5935f83084a151d88505e7a465da540f41",
+  "файл": "ubuntu-libfreezethaw-perl_0.5001.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "libunicode-utf8-perl_0.62",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/libu/libunicode-utf8-perl/libunicode-utf8-perl_0.62.orig.tar.gz",
+  "байт": 87838,
+  "sha256": "fa8722d0b74696e332fddd442994436ea93d3bfc7982d4babdcedfddd657d0f6",
+  "файл": "ubuntu-libunicode-utf8-perl_0.62.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "jq_1.7.1",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/j/jq/jq_1.7.1.orig.tar.gz",
+  "байт": 1323338,
+  "sha256": "fc75b1824aba7a954ef0886371d951c3bf4b6e0a921d1aefc553f309702d6ed1",
+  "файл": "ubuntu-jq_1.7.1.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "dacite_1.8.1",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/d/dacite/dacite_1.8.1.orig.tar.gz",
+  "байт": 26038,
+  "sha256": "791ac3da85a040684a96df59e2320dc7b3cac000ff536e3f4b00fb3b67520b86",
+  "файл": "ubuntu-dacite_1.8.1.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "libregexp-common-perl_2017060201",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/libr/libregexp-common-perl/libregexp-common-perl_2017060201.orig.tar.gz",
+  "байт": 237881,
+  "sha256": "ee07853aee06f310e040b6bf1a0199a18d81896d3219b9b35c9630d0eb69089b",
+  "файл": "ubuntu-libregexp-common-perl_2017060201.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "python-castellan_5.0.0",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/p/python-castellan/python-castellan_5.0.0.orig.tar.gz",
+  "байт": 85067,
+  "sha256": "7559c8922ec0a8862783a26c0b006b9f0592cc8281b3e3a2a82dcbbd7c24152a",
+  "файл": "ubuntu-python-castellan_5.0.0.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "python-oslo.db_15.0.0",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/p/python-oslo.db/python-oslo.db_15.0.0.orig.tar.gz",
+  "байт": 168290,
+  "sha256": "e902435205f5c50b70ee635863c8b4ea54bd1ebe000695c065e30dd42d976ffa",
+  "файл": "ubuntu-python-oslo.db_15.0.0.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "libsamplerate_0.2.2",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/libs/libsamplerate/libsamplerate_0.2.2.orig.tar.gz",
+  "байт": 3954784,
+  "sha256": "16e881487f184250deb4fcb60432d7556ab12cb58caea71ef23960aec6c0405a",
+  "файл": "ubuntu-libsamplerate_0.2.2.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "usbmuxd_1.1.1",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/u/usbmuxd/usbmuxd_1.1.1.orig.tar.gz",
+  "байт": 61680,
+  "sha256": "e7ce30143e69d77fc5aa6fb0cb5f0cfcdbeff47eb1ac7fd90ac259a90de9fadd",
+  "файл": "ubuntu-usbmuxd_1.1.1.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "m17n-lib_1.8.4",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/m/m17n-lib/m17n-lib_1.8.4.orig.tar.gz",
+  "байт": 1119271,
+  "sha256": "c6a2582c6e4f2a8c2e7a2844fa5c7eb363aad2538b052f203c710649dd421cc8",
+  "файл": "ubuntu-m17n-lib_1.8.4.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "python-keystoneclient_5.4.0",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/p/python-keystoneclient/python-keystoneclient_5.4.0.orig.tar.gz",
+  "байт": 324151,
+  "sha256": "b2b4bdbe9daf7b0b353b8807672eeed01f87dd03b4f8b42d0d061b09b8931f41",
+  "файл": "ubuntu-python-keystoneclient_5.4.0.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "libclass-xsaccessor-perl_1.19",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/libc/libclass-xsaccessor-perl/libclass-xsaccessor-perl_1.19.orig.tar.gz",
+  "байт": 80786,
+  "sha256": "99c56b395f1239af19901f2feeb125d9ecb4e351a0d80daa9529211a4700a6f2",
+  "файл": "ubuntu-libclass-xsaccessor-perl_1.19.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "fonts-lohit-telu_2.5.5",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/f/fonts-lohit-telu/fonts-lohit-telu_2.5.5.orig.tar.gz",
+  "байт": 447763,
+  "sha256": "fddaf9e21d198d5faeaf4f0c3bfd4070d28140243fd229af5b581119f4e11d39",
+  "файл": "ubuntu-fonts-lohit-telu_2.5.5.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "libconfig-tiny-perl_2.30",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/libc/libconfig-tiny-perl/libconfig-tiny-perl_2.30.orig.tar.gz",
+  "байт": 26973,
+  "sha256": "b2f7345619b3b8e636dd39ea010731c9dc2bfb8f022bcbd86ae6ad17866e110d",
+  "файл": "ubuntu-libconfig-tiny-perl_2.30.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "libio-pty-perl_1.20",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/libi/libio-pty-perl/libio-pty-perl_1.20.orig.tar.gz",
+  "байт": 27709,
+  "sha256": "b15309fc85623893289cb9b2b88dfa9ed1e69156b75f29938553a45be6d730af",
+  "файл": "ubuntu-libio-pty-perl_1.20.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "libdecor-0_0.2.2",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/libd/libdecor-0/libdecor-0_0.2.2.orig.tar.gz",
+  "байт": 63748,
+  "sha256": "40a1d8be07d8b1f66e8fb98a1f4a84549ca6bf992407198a5055952be80a8525",
+  "файл": "ubuntu-libdecor-0_0.2.2.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "liblouisutdml_2.12.0",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/libl/liblouisutdml/liblouisutdml_2.12.0.orig.tar.gz",
+  "байт": 1850254,
+  "sha256": "aac0ec11c1e365c1e9070b30a52e6dcb65ce55b74f86380bab0f2f6e50022ae8",
+  "файл": "ubuntu-liblouisutdml_2.12.0.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "mokutil_0.6.0",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/m/mokutil/mokutil_0.6.0.orig.tar.gz",
+  "байт": 38047,
+  "sha256": "6cc4be216ac083ee19dc986e8a510e1d74f6f4080baa4b5fdc7c503eb483f569",
+  "файл": "ubuntu-mokutil_0.6.0.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "libarchive-zip-perl_1.68",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/liba/libarchive-zip-perl/libarchive-zip-perl_1.68.orig.tar.gz",
+  "байт": 163490,
+  "sha256": "984e185d785baf6129c6e75f8eb44411745ac00bf6122fb1c8e822a3861ec650",
+  "файл": "ubuntu-libarchive-zip-perl_1.68.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "fonts-smc-keraleeyam_3.0.2",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/f/fonts-smc-keraleeyam/fonts-smc-keraleeyam_3.0.2.orig.tar.gz",
+  "байт": 542903,
+  "sha256": "6e8e2851ee3ae3eb06557a565356735095d9dd17d53241145c091d23538c2584",
+  "файл": "ubuntu-fonts-smc-keraleeyam_3.0.2.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "libyang2_2.1.30",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/liby/libyang2/libyang2_2.1.30.orig.tar.gz",
+  "байт": 1194529,
+  "sha256": "761cfd959342b147f6a43a84c931c7fde68dd3a1ad540a0e5302288b204f073d",
+  "файл": "ubuntu-libyang2_2.1.30.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "python-neutronclient_11.2.0",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/p/python-neutronclient/python-neutronclient_11.2.0.orig.tar.gz",
+  "байт": 211150,
+  "sha256": "e103f552c32866b0f5f5d5d7be260e5ea2f65d8022fc0bf579c88c312bb333ef",
+  "файл": "ubuntu-python-neutronclient_11.2.0.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "gsettings-ubuntu-touch-schemas_0.0.7+21.10.20210712",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/g/gsettings-ubuntu-touch-schemas/gsettings-ubuntu-touch-schemas_0.0.7+21.10.20210712.orig.tar.gz",
+  "байт": 16865,
+  "sha256": "a4a1c328f73e82b5ef69293c7e051fb37c25184cc5cb52e7b7a96f5a9de5b3fc",
+  "файл": "ubuntu-gsettings-ubuntu-touch-schemas_0.0.7+21.10.20210712.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "wcwidth_0.2.5+dfsg1",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/w/wcwidth/wcwidth_0.2.5+dfsg1.orig.tar.gz",
+  "байт": 30328,
+  "sha256": "93f1c3bf69c677032a2339f636a2d14004ce013e57acd36b6e129f45b28d096a",
+  "файл": "ubuntu-wcwidth_0.2.5+dfsg1.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "seabios_1.16.3",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/s/seabios/seabios_1.16.3.orig.tar.gz",
+  "байт": 637076,
+  "sha256": "374dd8f6938e1673b084de4b2964514f7f9fd1b60eca1c12066c484d26286272",
+  "файл": "ubuntu-seabios_1.16.3.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "libconvert-tnef-perl_0.18",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/libc/libconvert-tnef-perl/libconvert-tnef-perl_0.18.orig.tar.gz",
+  "байт": 12533,
+  "sha256": "9df692e7e90536c28edea2c09ec4c45ac49af789fb2863248cc723210c785403",
+  "файл": "ubuntu-libconvert-tnef-perl_0.18.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "python-nacl_1.5.0",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/p/python-nacl/python-nacl_1.5.0.orig.tar.gz",
+  "байт": 3392854,
+  "sha256": "8ac7448f09ab85811607bdd21ec2464495ac8b7c66d146bf545b0f08fb9220ba",
+  "файл": "ubuntu-python-nacl_1.5.0.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "walinuxagent_2.9.1.1",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/w/walinuxagent/walinuxagent_2.9.1.1.orig.tar.gz",
+  "байт": 1986486,
+  "sha256": "f8c92d828939d47652f58c634d54f52e1c7bd619576f073908c37e62d6f8e5eb",
+  "файл": "ubuntu-walinuxagent_2.9.1.1.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "myspell-hy_0.20.0",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/m/myspell-hy/myspell-hy_0.20.0.orig.tar.gz",
+  "байт": 291094,
+  "sha256": "aaf9880bff7091a613f7130f6d02abb93ba5eff5797c7f185c594d9d74046107",
+  "файл": "ubuntu-myspell-hy_0.20.0.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "c-ares_1.27.0",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/c/c-ares/c-ares_1.27.0.orig.tar.gz",
+  "байт": 1301440,
+  "sha256": "0a72be66959955c43e2af2fbd03418e82a2bd5464604ec9a62147e37aceb420b",
+  "файл": "ubuntu-c-ares_1.27.0.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "python-pylibacl_0.7.0",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/p/python-pylibacl/python-pylibacl_0.7.0.orig.tar.gz",
+  "байт": 47543,
+  "sha256": "ed496e74ca5452d5d4cebe23df229ea462735a96528b9fa28e3ce1f7a2bed31a",
+  "файл": "ubuntu-python-pylibacl_0.7.0.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "pydantic_1.10.14",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/p/pydantic/pydantic_1.10.14.orig.tar.gz",
+  "байт": 767164,
+  "sha256": "c4227c0317989ee9ebb993548e92042066e2b09bbc0618dc67b6cd1972215650",
+  "файл": "ubuntu-pydantic_1.10.14.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "fftw3_3.3.10",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/f/fftw3/fftw3_3.3.10.orig.tar.gz",
+  "байт": 4262403,
+  "sha256": "5499874012aa6ea6c597b8c3807494e271ab2426a889e95d5cc4d154b825e8a0",
+  "файл": "ubuntu-fftw3_3.3.10.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "pax_20201030",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/p/pax/pax_20201030.orig.tar.gz",
+  "байт": 173225,
+  "sha256": "1cc892c9c8ce265d28457bab4225eda71490d93def0a1d2271430c2863b728dc",
+  "файл": "ubuntu-pax_20201030.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "fbset_2.1",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/f/fbset/fbset_2.1.orig.tar.gz",
+  "байт": 27736,
+  "sha256": "517fa062d7b2d367f931a1c6ebb2bef84907077f0ce3f0c899e34490bbea9338",
+  "файл": "ubuntu-fbset_2.1.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "singledispatch_3.4.0.3",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/s/singledispatch/singledispatch_3.4.0.3.orig.tar.gz",
+  "байт": 9529,
+  "sha256": "5b06af87df13818d14f08a028e42f566640aef80805c3b50c5056b086e3c2b9c",
+  "файл": "ubuntu-singledispatch_3.4.0.3.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "pyparsing_3.1.1",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/p/pyparsing/pyparsing_3.1.1.orig.tar.gz",
+  "байт": 884814,
+  "sha256": "ede28a1a32462f5a9705e07aea48001a08f7cf81a021585011deba701581a0db",
+  "файл": "ubuntu-pyparsing_3.1.1.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "apg_2.2.3.dfsg.1",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/a/apg/apg_2.2.3.dfsg.1.orig.tar.gz",
+  "байт": 83578,
+  "sha256": "c7e3c556426e2d5d2f599873a71100c5f6d14fa8784e0b1d879916784de801df",
+  "файл": "ubuntu-apg_2.2.3.dfsg.1.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "python-maxminddb_2.5.2",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/p/python-maxminddb/python-maxminddb_2.5.2.orig.tar.gz",
+  "байт": 537010,
+  "sha256": "0e78aad059144bb6477f4fa0418f01efc2428a54b61e1d6650ed9aa0e53e6af5",
+  "файл": "ubuntu-python-maxminddb_2.5.2.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "libparams-util-perl_1.102",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/libp/libparams-util-perl/libparams-util-perl_1.102.orig.tar.gz",
+  "байт": 194986,
+  "sha256": "499bb1b482db24fda277a51525596ad092c2bd51dd508fa8fec2e9f849097402",
+  "файл": "ubuntu-libparams-util-perl_1.102.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "lftp_4.9.2",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/l/lftp/lftp_4.9.2.orig.tar.gz",
+  "байт": 2950063,
+  "sha256": "a37589c61914073f53c5da0e68bd233b41802509d758a022000e1ae2076da733",
+  "файл": "ubuntu-lftp_4.9.2.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "libmail-sendmail-perl_0.80",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/libm/libmail-sendmail-perl/libmail-sendmail-perl_0.80.orig.tar.gz",
+  "байт": 23537,
+  "sha256": "5b8a98cb5cc39d80441a38aab010885ddf80e6fcd8e6e0314392cb23e7c268e4",
+  "файл": "ubuntu-libmail-sendmail-perl_0.80.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "zvmcloudconnector_2.0.0~b1~git2019062011.4fc9142.really.1.4.1",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/z/zvmcloudconnector/zvmcloudconnector_2.0.0~b1~git2019062011.4fc9142.really.1.4.1.orig.tar.gz",
+  "байт": 238562,
+  "sha256": "f24a37d5a0206e791398b6e7ae4698255cc6fa6e1d23548128259711b79ce7bf",
+  "файл": "ubuntu-zvmcloudconnector_2.0.0~b1~git2019062011.4fc9142.really.1.4.1.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "placement_11.0.0",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/p/placement/placement_11.0.0.orig.tar.gz",
+  "байт": 564920,
+  "sha256": "cd9323d8f0f91dd0b92e189e9fb726c3203e33dfc83c79287c50aa57a48de2c0",
+  "файл": "ubuntu-placement_11.0.0.arc"
+ },
+ {
+  "откуда": "ubuntu",
+  "имя": "fonts-lohit-deva_2.95.4",
+  "адрес": "http://archive.ubuntu.com/ubuntu/pool/main/f/fonts-lohit-deva/fonts-lohit-deva_2.95.4.orig.tar.gz",
+  "байт": 193304,
+  "sha256": "8b36de7feaf9e3243d837239f7053b164e86a98007525bca79d02ef868809c73",
+  "файл": "ubuntu-fonts-lohit-deva_2.95.4.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "requests",
+  "адрес": "https://files.pythonhosted.org/packages/ac/c3/e2a2b89f2d3e2179abd6d00ebd70bff6273f37fb3e0cc209f48b39d00cbf/requests-2.34.2.tar.gz",
+  "байт": 142856,
+  "sha256": "f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed",
+  "файл": "python-requests.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "urllib3",
+  "адрес": "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz",
+  "байт": 538743,
+  "sha256": "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95",
+  "файл": "python-urllib3.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "certifi",
+  "адрес": "https://files.pythonhosted.org/packages/51/33/4cd27639502f010084bcef7a2036391dd637439901341ce1a530f36f6e51/certifi-2026.11.20.tar.gz",
+  "байт": 128901,
+  "sha256": "af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e",
+  "файл": "python-certifi.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "idna",
+  "адрес": "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz",
+  "байт": 227462,
+  "sha256": "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed",
+  "файл": "python-idna.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "numpy",
+  "адрес": "https://files.pythonhosted.org/packages/fd/66/434d5e79011b6858131da5fe68ec436187e4524c5448d8b070ecfa4b7088/numpy-2.6.0.tar.gz",
+  "байт": 14162520,
+  "sha256": "6fcc9ec1756182441386a98badcdda90f3f4146b80732bbb8dd0f46e2e5ac42f",
+  "файл": "python-numpy.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "pandas",
+  "адрес": "https://files.pythonhosted.org/packages/8e/1c/c72c50f6da0283a55096f004c67ecf8f4523eae4dc97fe2b124332ba58f6/pandas-3.1.2.tar.gz",
+  "байт": 5939817,
+  "sha256": "66c6613dbc2b5e47c1e716d8b74e78849e19ec8ef61b60d4752e725bf61e758b",
+  "файл": "python-pandas.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "click",
+  "адрес": "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz",
+  "байт": 399151,
+  "sha256": "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4",
+  "файл": "python-click.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "flask",
+  "адрес": "https://files.pythonhosted.org/packages/26/00/35d85dcce6c57fdc871f3867d465d780f302a175ea360f62533f12b27e2b/flask-3.1.3.tar.gz",
+  "байт": 759004,
+  "sha256": "0ef0e52b8a9cd932855379197dd8f94047b359ca0a78695144304cb45f87c9eb",
+  "файл": "python-flask.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "jinja2",
+  "адрес": "https://files.pythonhosted.org/packages/df/bf/f7da0350254c0ed7c72f3e33cef02e048281fec7ecec5f032d4aac52226b/jinja2-3.1.6.tar.gz",
+  "байт": 245115,
+  "sha256": "0137fb05990d35f1275a587e9aee6d56da821fc83491a0fb838183be43f66d6d",
+  "файл": "python-jinja2.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "markupsafe",
+  "адрес": "https://files.pythonhosted.org/packages/38/9b/e422a865e1d5d57d0e509b4e0bf1c1a70a7f6382c29a5aa428df994c8bc8/markupsafe-3.0.4.tar.gz",
+  "байт": 153777,
+  "sha256": "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6",
+  "файл": "python-markupsafe.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "django",
+  "адрес": "https://files.pythonhosted.org/packages/24/ee/343918ea09635e6971a2ade48e3d5faf44a2fc26d5b2afc83aa818b66ecd/django-6.1.4.tar.gz",
+  "байт": 11335413,
+  "sha256": "15426d60693e8d1cdeb73cbbb776a2222a6953cf9e16de32e303bd9581e3cbef",
+  "файл": "python-django.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "pytest",
+  "адрес": "https://files.pythonhosted.org/packages/79/42/bb4641652e58dedeac2ec51abc1f8cae4fee4ec63899a0999016229a0f2a/pytest-9.2.0.tar.gz",
+  "байт": 1797555,
+  "sha256": "97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b",
+  "файл": "python-pytest.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "pluggy",
+  "адрес": "https://files.pythonhosted.org/packages/bf/db/7fc19e6f2dc92a966727031389fc2e08b558f0f25eb7403c1119ad4713cd/pluggy-1.7.0.tar.gz",
+  "байт": 123304,
+  "sha256": "d1eaa46ebb595891b860ab086b4d09c8588af65ebd4361b8e8f4bb8920b90ba8",
+  "файл": "python-pluggy.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "packaging",
+  "адрес": "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz",
+  "байт": 355877,
+  "sha256": "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a",
+  "файл": "python-packaging.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "setuptools",
+  "адрес": "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz",
+  "байт": 1230289,
+  "sha256": "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc",
+  "файл": "python-setuptools.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "wheel",
+  "адрес": "https://files.pythonhosted.org/packages/d0/20/50ed6bdf27dec98b568a8ae25dc599f35baa3d9709f9e83fd1edb56b9a90/wheel-0.48.0.tar.gz",
+  "байт": 66471,
+  "sha256": "94800765601e9171bf5d58d066e640662842bcedcbab982b2c90787a2c987322",
+  "файл": "python-wheel.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "six",
+  "адрес": "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz",
+  "байт": 34031,
+  "sha256": "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81",
+  "файл": "python-six.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "attrs",
+  "адрес": "https://files.pythonhosted.org/packages/9a/8e/82a0fe20a541c03148528be8cac2408564a6c9a0cc7e9171802bc1d26985/attrs-26.1.0.tar.gz",
+  "байт": 952055,
+  "sha256": "d03ceb89cb322a8fd706d4fb91940737b6642aa36998fe130a9bc96c985eff32",
+  "файл": "python-attrs.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "pyyaml",
+  "адрес": "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz",
+  "байт": 139350,
+  "sha256": "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4",
+  "файл": "python-pyyaml.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "rich",
+  "адрес": "https://files.pythonhosted.org/packages/c0/8f/0722ca900cc807c13a6a0c696dacf35430f72e0ec571c4275d2371fca3e9/rich-15.0.0.tar.gz",
+  "байт": 230680,
+  "sha256": "edd07a4824c6b40189fb7ac9bc4c52536e9780fbbfbddf6f1e2502c31b068c36",
+  "файл": "python-rich.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "tqdm",
+  "адрес": "https://files.pythonhosted.org/packages/68/5d/76f17d96e65e5f163a14e16be5e52e6b86aab549c9fd36a016e731256081/tqdm-4.70.2.tar.gz",
+  "байт": 167685,
+  "sha256": "ade66c02b42aad5b97ae4ac56d6a3811e1bba404be081ae325e95d510f39079c",
+  "файл": "python-tqdm.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "pillow",
+  "не взят": "47058631 байт"
+ },
+ {
+  "откуда": "python",
+  "имя": "cryptography",
+  "адрес": "https://files.pythonhosted.org/packages/e5/a7/3c9b78fd33e9c264b88fb9233dba784eb3516c892386b404f93e4cb5c68b/cryptography-51.0.1.tar.gz",
+  "байт": 909613,
+  "sha256": "1f763c5bcb70bd3edcf94ba085ea576de3e1f8ca77703b7c06838a67762d7483",
+  "файл": "python-cryptography.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "cffi",
+  "адрес": "https://files.pythonhosted.org/packages/9e/ef/008a1939e372c06329a3fce4279c02f328488f3526744906eeec3da7ad5f/cffi-2.1.1.tar.gz",
+  "байт": 530807,
+  "sha256": "dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be",
+  "файл": "python-cffi.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "pycparser",
+  "адрес": "https://files.pythonhosted.org/packages/cb/27/eeb9f307bf07060f3d9f9aa0fb8c15b01bdfded0a941e4b2719c7f94cacd/pycparser-3.12.tar.gz",
+  "байт": 158785,
+  "sha256": "f03387877eab82ce01bbdfd0ba7252ee55a90b1c708d5129e2ce915475cf1db6",
+  "файл": "python-pycparser.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "sqlalchemy",
+  "адрес": "https://files.pythonhosted.org/packages/a2/bb/5779a9a9a8557567a51728bcc402c14adbc5fff9d5fdfef4e47224a1d214/sqlalchemy-2.1.10.tar.gz",
+  "байт": 10685308,
+  "sha256": "fea5643722303be9cd9a9bb18924fb451046522d3a83d9b1dea118411575b182",
+  "файл": "python-sqlalchemy.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "pydantic",
+  "адрес": "https://files.pythonhosted.org/packages/8e/25/3ec212432a6031b65f043eaca9c820ddf87c0d0aa330023e64f79fcb5db6/pydantic-2.14.4.tar.gz",
+  "байт": 927354,
+  "sha256": "7c19f1d46f8accf55a4617a6116e1ade64840870f397b846a2c53fb9019414ba",
+  "файл": "python-pydantic.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "fastapi",
+  "адрес": "https://files.pythonhosted.org/packages/87/01/d06ed80b4faf9952d904eb62c8624bc2dfa0e26fbaa102794e5935afeb65/fastapi-0.170.8.tar.gz",
+  "байт": 585213,
+  "sha256": "f73dcb3d193a2ad9bdeb811e12498bf874ca686e38443d6c674a69f423abd677",
+  "файл": "python-fastapi.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "starlette",
+  "адрес": "https://files.pythonhosted.org/packages/91/87/250059077b15ef8892c054aa12a5cf4c7dc9e546c5d91bc07ccfb04c6e56/starlette-1.11.2.tar.gz",
+  "байт": 2752172,
+  "sha256": "1b1fea89bb142be4c71d5f5570ad4f113a418c5909c5bb351a69a041a4cd89dc",
+  "файл": "python-starlette.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "httpx",
+  "адрес": "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz",
+  "байт": 141642,
+  "sha256": "700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593",
+  "файл": "python-httpx.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "aiohttp",
+  "адрес": "https://files.pythonhosted.org/packages/6c/4c/bdccd81e9ee225b69c60e7766c9a5b05364f118f4d383713b89a682d772d/aiohttp-3.14.5.tar.gz",
+  "байт": 8078052,
+  "sha256": "5558a7f5a05af9ecf744af91e5baefc436f93c9333e656c27ec253f9a6bbe178",
+  "файл": "python-aiohttp.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "scipy",
+  "не взят": "30781235 байт"
+ },
+ {
+  "откуда": "python",
+  "имя": "matplotlib",
+  "не взят": "32660610 байт"
+ },
+ {
+  "откуда": "python",
+  "имя": "psutil",
+  "адрес": "https://files.pythonhosted.org/packages/aa/c6/d1ddf4abb55e93cebc4f2ed8b5d6dbad109ecb8d63748dd2b20ab5e57ebe/psutil-7.2.2.tar.gz",
+  "байт": 493740,
+  "sha256": "0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372",
+  "файл": "python-psutil.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "lxml",
+  "адрес": "https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz",
+  "байт": 4483231,
+  "sha256": "6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6",
+  "файл": "python-lxml.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "redis",
+  "адрес": "https://files.pythonhosted.org/packages/82/98/b959e0b1c336b3057d1e7b647dc4a11915be1b52314ee00ca85bde731f33/redis-8.2.1.tar.gz",
+  "байт": 5927942,
+  "sha256": "5006c60d5f9d2e907cd8e6c6c86353cac4e98373a3325f12bbfca8d160c5f9c7",
+  "файл": "python-redis.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "boto3",
+  "адрес": "https://files.pythonhosted.org/packages/c0/66/23a0cd54910882b8e9afc89a6bc386588ad75326934e8d8ecc0e07044fed/boto3-1.45.11.tar.gz",
+  "байт": 113983,
+  "sha256": "c840554b55b763a8126c8565af7c81a3b7fa4a45cc109fe72f45db8f840a34cd",
+  "файл": "python-boto3.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "docutils",
+  "адрес": "https://files.pythonhosted.org/packages/7b/23/ea3a45c92502f5ce03735e02bbd9ce2f140817a0768f728cfa7307f7acc5/docutils-0.23.2.tar.gz",
+  "байт": 2305517,
+  "sha256": "fec9e0c783ddf63dd47727924e28382f5ba2ceae089eb68f150781cd8c4a8bee",
+  "файл": "python-docutils.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "pygments",
+  "адрес": "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz",
+  "байт": 5025033,
+  "sha256": "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d",
+  "файл": "python-pygments.arc"
+ },
+ {
+  "откуда": "python",
+  "имя": "black",
+  "адрес": "https://files.pythonhosted.org/packages/ae/75/6e8df782e8cb88333caac12ec491cd45e350acb6829d6287015fa0f2257e/black-26.12.0.tar.gz",
+  "байт": 803196,
+  "sha256": "2b60cd9e63f3d3e792766392fcefc6319a5d061d087a923e4d794df908c53824",
+  "файл": "python-black.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "react",
+  "адрес": "https://registry.npmjs.org/react/-/react-19.3.1.tgz",
+  "байт": 26394,
+  "sha256": "56936913918dcf1f7a6fe58784e79df54b18200a88655ce809cf5e9c4ef871aa",
+  "файл": "npm-react.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "react-dom",
+  "адрес": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz",
+  "байт": 1410652,
+  "sha256": "8b49975821eec6311e00d2b3f4b8337923253c876517388a33f9839c61ab262e",
+  "файл": "npm-react-dom.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "lodash",
+  "адрес": "https://registry.npmjs.org/lodash/-/lodash-4.18.1.tgz",
+  "байт": 315640,
+  "sha256": "696942c2a488c9d7428e9ca5f12ccf03b52de01dcdbfe4d4751d392f0491ae16",
+  "файл": "npm-lodash.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "express",
+  "адрес": "https://registry.npmjs.org/express/-/express-5.3.0.tgz",
+  "байт": 22968,
+  "sha256": "62450d99e36dc393295f1ddd93cb9291e658c169f3b700b0110c1ae8fa799930",
+  "файл": "npm-express.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "typescript",
+  "адрес": "https://registry.npmjs.org/typescript/-/typescript-7.1.2.tgz",
+  "байт": 608322,
+  "sha256": "872601793d27fede54afa4842ee90c697f2c7406e08481a67b78ed0e8474a79a",
+  "файл": "npm-typescript.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "webpack",
+  "адрес": "https://registry.npmjs.org/webpack/-/webpack-5.114.5.tgz",
+  "байт": 4700723,
+  "sha256": "cca42ecb80e8b0d80e5785ca124f788efd40525a4a780645be6d690c8ec0b518",
+  "файл": "npm-webpack.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "axios",
+  "адрес": "https://registry.npmjs.org/axios/-/axios-1.23.0.tgz",
+  "байт": 712919,
+  "sha256": "0ef8a27e646936f4acf1fec79461543b81dd879699b18ec89c2cd1c0f26a0bfd",
+  "файл": "npm-axios.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "chalk",
+  "адрес": "https://registry.npmjs.org/chalk/-/chalk-6.0.1.tgz",
+  "байт": 16463,
+  "sha256": "22a5b05d62a304c950f24dedb466ea07fb4b458e58bb37b2fe2c69ed2c9ba6c3",
+  "файл": "npm-chalk.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "commander",
+  "адрес": "https://registry.npmjs.org/commander/-/commander-15.1.0.tgz",
+  "байт": 52575,
+  "sha256": "308f16a324f6d0c889c1a388858868d84e1b4eb4e2bf856caa001f01c1c55bdf",
+  "файл": "npm-commander.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "debug",
+  "адрес": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
+  "байт": 13449,
+  "sha256": "89c1ac9c946ee8905a875837114528e97eeae35e03be3190584b2216af43e4a7",
+  "файл": "npm-debug.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "semver",
+  "адрес": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+  "байт": 33566,
+  "sha256": "c6584c324e8b1e5d0403c6c16ee2b25dd61567c13f0449a58820350c21cd71bf",
+  "файл": "npm-semver.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "moment",
+  "адрес": "https://registry.npmjs.org/moment/-/moment-2.31.0.tgz",
+  "байт": 762471,
+  "sha256": "efddf549c13aa7cf270f573d9c464978ab0810c0652673ae6af1189bb56ab3f8",
+  "файл": "npm-moment.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "uuid",
+  "адрес": "https://registry.npmjs.org/uuid/-/uuid-14.0.3.tgz",
+  "байт": 14991,
+  "sha256": "4750af69abb91dae4c49e4c71c96fd6a3bd0613900f18429b955ad6fb8099977",
+  "файл": "npm-uuid.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "vue",
+  "адрес": "https://registry.npmjs.org/vue/-/vue-3.5.48.tgz",
+  "байт": 700414,
+  "sha256": "2c712a9044916d182c210200db6d548ba487c602f6ebb186ef8bc2111aaf85a0",
+  "файл": "npm-vue.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "jquery",
+  "адрес": "https://registry.npmjs.org/jquery/-/jquery-4.1.0.tgz",
+  "байт": 900289,
+  "sha256": "1cf3fd7020a7ba620a7cf7b7123312374ee1c169eb41a29d67ea4c9f9c15c187",
+  "файл": "npm-jquery.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "eslint",
+  "адрес": "https://registry.npmjs.org/eslint/-/eslint-10.17.0.tgz",
+  "байт": 638252,
+  "sha256": "a162884e80353f0a7931c38b55885104700a563b90e9d0994c00a9e7c4067248",
+  "файл": "npm-eslint.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "prettier",
+  "адрес": "https://registry.npmjs.org/prettier/-/prettier-3.10.3.tgz",
+  "байт": 3320483,
+  "sha256": "ffa3b7561988ecf005bf73684c2a04364470f11c8c12834224bc8915d797467c",
+  "файл": "npm-prettier.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "next",
+  "не взят": "45597980 байт"
+ },
+ {
+  "откуда": "npm",
+  "имя": "rollup",
+  "адрес": "https://registry.npmjs.org/rollup/-/rollup-5.2.1.tgz",
+  "байт": 666290,
+  "sha256": "a57002ab036ef526ffd5871240d1abbb95e790d9c6ffca07ad174b55e4dd1158",
+  "файл": "npm-rollup.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "vite",
+  "адрес": "https://registry.npmjs.org/vite/-/vite-8.4.6.tgz",
+  "байт": 657516,
+  "sha256": "992480effc589ab2426e9826ca054eba13f23baa95fd41d49c833ba204c7187f",
+  "файл": "npm-vite.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "babel-core",
+  "адрес": "https://registry.npmjs.org/babel-core/-/babel-core-6.26.3.tgz",
+  "байт": 23767,
+  "sha256": "9c47b182a780f399fa0e1ce666044db5b8bb4715fbe07ab4e1b3cd0b1d043588",
+  "файл": "npm-babel-core.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "glob",
+  "адрес": "https://registry.npmjs.org/glob/-/glob-15.0.20.tgz",
+  "байт": 249642,
+  "sha256": "4442bea420c6d7d3cda0c4e24f3a7654b918291a1addfad1cb52e4d0ffa48876",
+  "файл": "npm-glob.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "minimist",
+  "адрес": "https://registry.npmjs.org/minimist/-/minimist-1.2.8.tgz",
+  "байт": 15520,
+  "sha256": "350a76c115b393c19d24654834261e5dc9f0e8cc5e08f3937fa80140f3e4ce83",
+  "файл": "npm-minimist.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "yargs",
+  "адрес": "https://registry.npmjs.org/yargs/-/yargs-18.2.1.tgz",
+  "байт": 48788,
+  "sha256": "f8779f8d6552018c711cf821283c69245bc5aa64271b333fa1ba9f964364c298",
+  "файл": "npm-yargs.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "async",
+  "адрес": "https://registry.npmjs.org/async/-/async-3.2.6.tgz",
+  "байт": 150393,
+  "sha256": "6bb45cfba08cd2eea39eb3ce6eaa94113070fe137ec0bd4a9f122be9a0250e6f",
+  "файл": "npm-async.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "rxjs",
+  "адрес": "https://registry.npmjs.org/rxjs/-/rxjs-7.8.2.tgz",
+  "байт": 751525,
+  "sha256": "2312f8ffd9726ffd7bd53ea12c5f13663d09a3dc3326f448c70b88f5ef6fac82",
+  "файл": "npm-rxjs.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "ws",
+  "адрес": "https://registry.npmjs.org/ws/-/ws-8.23.4.tgz",
+  "байт": 36752,
+  "sha256": "59990f8b4b3109a7ad3ce00796bf5bfc59a87e2897e9d104b799e0517339ac76",
+  "файл": "npm-ws.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "dotenv",
+  "адрес": "https://registry.npmjs.org/dotenv/-/dotenv-18.0.10.tgz",
+  "байт": 16623,
+  "sha256": "20a0bc8a1cf06b168161a943ddb0ec557482af479dfa3023db2118399ec0a3b7",
+  "файл": "npm-dotenv.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "underscore",
+  "адрес": "https://registry.npmjs.org/underscore/-/underscore-1.13.9.tgz",
+  "байт": 231126,
+  "sha256": "101094adab52668d06dd6bf220d80b9bd4bec466c8810994545919e10f6fbf91",
+  "файл": "npm-underscore.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "bluebird",
+  "адрес": "https://registry.npmjs.org/bluebird/-/bluebird-3.7.2.tgz",
+  "байт": 139293,
+  "sha256": "c68b0b2a44f58961277e975053c6f0053d93bac8f68cef9dae596f2a04806ddc",
+  "файл": "npm-bluebird.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "jest",
+  "адрес": "https://registry.npmjs.org/jest/-/jest-30.5.2.tgz",
+  "байт": 2719,
+  "sha256": "aa278879dd8634e13f3392d28a0e1310d87117bcb5a0c59beea7a530be24dd8c",
+  "файл": "npm-jest.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "mocha",
+  "адрес": "https://registry.npmjs.org/mocha/-/mocha-12.0.3.tgz",
+  "байт": 334637,
+  "sha256": "3a93ba09b4b5f591a947ef5226ca9ae76220b124fe610dbcd5b76eb320512919",
+  "файл": "npm-mocha.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "chai",
+  "адрес": "https://registry.npmjs.org/chai/-/chai-6.3.0.tgz",
+  "байт": 30712,
+  "sha256": "ef5457b2ab9e011093f47f104fecc94e5b36ce729fdba6fbc8b0ce316c2e8f60",
+  "файл": "npm-chai.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "left-pad",
+  "адрес": "https://registry.npmjs.org/left-pad/-/left-pad-1.3.0.tgz",
+  "байт": 3619,
+  "sha256": "870c0fe1096223a58d4f8832d08a7e651ea2fcadb8e6877b2fdc26b662d481dd",
+  "файл": "npm-left-pad.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "is-odd",
+  "адрес": "https://registry.npmjs.org/is-odd/-/is-odd-3.0.1.tgz",
+  "байт": 2774,
+  "sha256": "13c23b3f1f3a5c146b8906e23c8e674f8e4a6ff44b77720e1d4bddb7b2caf312",
+  "файл": "npm-is-odd.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "rimraf",
+  "адрес": "https://registry.npmjs.org/rimraf/-/rimraf-6.1.7.tgz",
+  "байт": 40229,
+  "sha256": "e92ead739c61ba7c6bc6ea85b1d0ed58afdfd6afee6bba011ae75af9529043b3",
+  "файл": "npm-rimraf.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "mkdirp",
+  "адрес": "https://registry.npmjs.org/mkdirp/-/mkdirp-3.0.1.tgz",
+  "байт": 18260,
+  "sha256": "fc7a7c3d357bb9f265e78ef38d108f1aa2bd86e9e781d5bcc28250b3dcdc8ebf",
+  "файл": "npm-mkdirp.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "tar",
+  "адрес": "https://registry.npmjs.org/tar/-/tar-8.2.3.tgz",
+  "байт": 476849,
+  "sha256": "6daf1985a393659648aa9a3a7d845fb5157f88cb511437a943008ccecae65ea8",
+  "файл": "npm-tar.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "tslib",
+  "адрес": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
+  "байт": 19229,
+  "sha256": "8092ae46b512c361b086443cc1b6ae94bfe2587b75034663e4b89d24ba40670a",
+  "файл": "npm-tslib.arc"
+ },
+ {
+  "откуда": "npm",
+  "имя": "zod",
+  "адрес": "https://registry.npmjs.org/zod/-/zod-4.6.7.tgz",
+  "байт": 1141941,
+  "sha256": "84efd155bed93270286e793fc951be270b536cbd5b0eeb111f0fa3967201d698",
+  "файл": "npm-zod.arc"
+ },
+ {
+  "откуда": "github",
+  "имя": "tokio-rs/tokio",
+  "адрес": "https://codeload.github.com/tokio-rs/tokio/tar.gz/a5f315c9d0f1b2ab1e382e5db2bcfbf680f964b7",
+  "байт": 1361446,
+  "sha256": "0c52f21ae91b909ae3770f2ddec7b13f125762d81b7fb838f74dedc702bbac6c",
+  "файл": "github-tokio-rs_tokio.arc"
+ },
+ {
+  "откуда": "github",
+  "имя": "tokio-rs/axum",
+  "адрес": "https://codeload.github.com/tokio-rs/axum/tar.gz/133278535090f868058bdc2969e74d63a00fd161",
+  "байт": 462399,
+  "sha256": "52607b43be5f03f7730500f34f3137a5b066b8457cf9584f17478d313b3c0304",
+  "файл": "github-tokio-rs_axum.arc"
+ },
+ {
+  "откуда": "github",
+  "имя": "BurntSushi/ripgrep",
+  "адрес": "https://codeload.github.com/BurntSushi/ripgrep/tar.gz/496a9db8afade4e21334133af92fabff15f7cf4e",
+  "байт": 654811,
+  "sha256": "5b896209edd9d19a2a722f58e161453692775078ef1da745998a3ed01d8254d2",
+  "файл": "github-BurntSushi_ripgrep.arc"
+ },
+ {
+  "откуда": "github",
+  "имя": "nextest-rs/nextest",
+  "адрес": "https://codeload.github.com/nextest-rs/nextest/tar.gz/0f293c5546c91dbbd11bb19ab844f359f0b16505",
+  "байт": 9190697,
+  "sha256": "6a13eaddbfa8020482b431d8f930278db2d2606fafcef9721b4c5ddf3fca7f27",
+  "файл": "github-nextest-rs_nextest.arc"
+ },
+ {
+  "откуда": "github",
+  "имя": "astral-sh/uv",
+  "адрес": "https://codeload.github.com/astral-sh/uv/tar.gz/26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d",
+  "байт": 9256575,
+  "sha256": "c7d391d639964f0bd3cb9c384af98a7348d512b5d5376ff8c8b1194faa5e79cf",
+  "файл": "github-astral-sh_uv.arc"
+ },
+ {
+  "откуда": "github",
+  "имя": "astral-sh/ruff",
+  "адрес": "https://codeload.github.com/astral-sh/ruff/tar.gz/48eed7024e34f9f3597f42313c880a9e98b7dcc8",
+  "байт": 15992476,
+  "sha256": "c6554e76a8cb0acd738bd0909e0d2f0b0b4041ed69cface266f408ff121f828e",
+  "файл": "github-astral-sh_ruff.arc"
+ },
+ {
+  "откуда": "github",
+  "имя": "bytecodealliance/wasmtime",
+  "адрес": "https://codeload.github.com/bytecodealliance/wasmtime/tar.gz/85de7f208d80ddbce37ae7457bd836ed88af250c",
+  "байт": 10297790,
+  "sha256": "fc28c623829c1f320c5be13d525f46930bb352e7e93b88702c5824075432208e",
+  "файл": "github-bytecodealliance_wasmtime.arc"
+ },
+ {
+  "откуда": "github",
+  "имя": "rust-lang/cargo",
+  "адрес": "https://codeload.github.com/rust-lang/cargo/tar.gz/e4d304db377255ba788b36341c383f1539092d33",
+  "байт": 4584584,
+  "sha256": "a634e6054b582579e19c86ca0861c3ceebea46b96f6ca0637aba91eeb213a06d",
+  "файл": "github-rust-lang_cargo.arc"
+ },
+ {
+  "откуда": "github",
+  "имя": "rust-lang/rust-analyzer",
+  "адрес": "https://codeload.github.com/rust-lang/rust-analyzer/tar.gz/fbe7817207cf3e3163db4a1255bd5fad30cf91bd",
+  "байт": 4133251,
+  "sha256": "1fd676060a4dd3ad1ef2436ccc1b9373c255efba1365078bce1a4b0a03819e77",
+  "файл": "github-rust-lang_rust-analyzer.arc"
+ },
+ {
+  "откуда": "github",
+  "имя": "denoland/deno",
+  "не взят": "35508679 байт"
+ }
+]
