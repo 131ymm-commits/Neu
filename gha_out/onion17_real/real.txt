@@ -1,34 +1,34 @@
 Loaded image: onion17:latest
-архивов {'github': 9, 'npm': 39, 'python': 37, 'rust': 50, 'ubuntu': 50} | не закончила [] | отказов [] | не так, как GNU tar 29
-   python-aiohttp.arc ['время']
-   python-django.arc ['время']
-   python-docutils.arc ['время']
-   python-idna.arc ['время']
-   python-lxml.arc ['время']
-   python-markupsafe.arc ['время']
-   python-packaging.arc ['время']
-   python-pandas.arc ['время']
-   python-pycparser.arc ['время']
-   python-pytest.arc ['время']
-   python-pyyaml.arc ['время']
-   python-requests.arc ['время']
-   python-setuptools.arc ['время']
-   python-sqlalchemy.arc ['время']
-   python-tqdm.arc ['время']
-   python-wheel.arc ['время']
-   ubuntu-libarchive-zip-perl_1.68.arc ['время']
-   ubuntu-libmail-sendmail-perl_0.80.arc ['время']
-   ubuntu-libregexp-common-perl_2017060201.arc ['время']
-   ubuntu-libunicode-utf8-perl_0.62.arc ['время']
-   ubuntu-placement_11.0.0.arc ['время']
-   ubuntu-pyparsing_3.1.1.arc ['время']
-   ubuntu-python-castellan_5.0.0.arc ['время']
-   ubuntu-python-keystoneclient_5.4.0.arc ['время']
-   ubuntu-python-nacl_1.5.0.arc ['время']
-   ubuntu-python-neutronclient_11.2.0.arc ['время']
-   ubuntu-python-os-ken_2.8.1.arc ['время']
-   ubuntu-python-oslo.db_15.0.0.arc ['время']
-   ubuntu-python-pylibacl_0.7.0.arc ['время']
+архивов {'github': 9, 'npm': 39, 'python': 37, 'rust': 50, 'ubuntu': 50} | не закончила [] | отказов [] | не так, как GNU tar 29 | вместо даты 1970 год {'ubuntu': 7}
+   python-aiohttp.arc {'чем': ['время'], 'записей': 416, 'дата другая': 366, '1970 год вместо даты': 0}
+   python-django.arc {'чем': ['время'], 'записей': 10315, 'дата другая': 7143, '1970 год вместо даты': 0}
+   python-docutils.arc {'чем': ['время'], 'записей': 848, 'дата другая': 310, '1970 год вместо даты': 0}
+   python-idna.arc {'чем': ['время'], 'записей': 35, 'дата другая': 30, '1970 год вместо даты': 0}
+   python-lxml.arc {'чем': ['время'], 'записей': 511, 'дата другая': 409, '1970 год вместо даты': 0}
+   python-markupsafe.arc {'чем': ['время'], 'записей': 44, 'дата другая': 44, '1970 год вместо даты': 0}
+   python-packaging.arc {'чем': ['время'], 'записей': 124, 'дата другая': 109, '1970 год вместо даты': 0}
+   python-pandas.arc {'чем': ['время'], 'записей': 2242, 'дата другая': 3, '1970 год вместо даты': 0}
+   python-pycparser.arc {'чем': ['время'], 'записей': 211, 'дата другая': 185, '1970 год вместо даты': 0}
+   python-pytest.arc {'чем': ['время'], 'записей': 729, 'дата другая': 703, '1970 год вместо даты': 0}
+   python-pyyaml.arc {'чем': ['время'], 'записей': 659, 'дата другая': 658, '1970 год вместо даты': 0}
+   python-requests.arc {'чем': ['время'], 'записей': 101, 'дата другая': 18, '1970 год вместо даты': 0}
+   python-setuptools.arc {'чем': ['время'], 'записей': 599, 'дата другая': 80, '1970 год вместо даты': 0}
+   python-sqlalchemy.arc {'чем': ['время'], 'записей': 1302, 'дата другая': 131, '1970 год вместо даты': 0}
+   python-tqdm.arc {'чем': ['время'], 'записей': 94, 'дата другая': 76, '1970 год вместо даты': 0}
+   python-wheel.arc {'чем': ['время'], 'записей': 58, 'дата другая': 47, '1970 год вместо даты': 0}
+   ubuntu-libarchive-zip-perl_1.68.arc {'чем': ['время'], 'записей': 110, 'дата другая': 6, '1970 год вместо даты': 0}
+   ubuntu-libmail-sendmail-perl_0.80.arc {'чем': ['время'], 'записей': 15, 'дата другая': 2, '1970 год вместо даты': 0}
+   ubuntu-libregexp-common-perl_2017060201.arc {'чем': ['время'], 'записей': 134, 'дата другая': 10, '1970 год вместо даты': 0}
+   ubuntu-libunicode-utf8-perl_0.62.arc {'чем': ['время'], 'записей': 47, 'дата другая': 4, '1970 год вместо даты': 0}
+   ubuntu-placement_11.0.0.arc {'чем': ['время'], 'записей': 514, 'дата другая': 514, '1970 год вместо даты': 514}
+   ubuntu-pyparsing_3.1.1.arc {'чем': ['время'], 'записей': 172, 'дата другая': 7, '1970 год вместо даты': 0}
+   ubuntu-python-castellan_5.0.0.arc {'чем': ['время'], 'записей': 172, 'дата другая': 172, '1970 год вместо даты': 172}
+   ubuntu-python-keystoneclient_5.4.0.arc {'чем': ['время'], 'записей': 378, 'дата другая': 378, '1970 год вместо даты': 378}
+   ubuntu-python-nacl_1.5.0.arc {'чем': ['время'], 'записей': 843, 'дата другая': 843, '1970 год вместо даты': 843}
+   ubuntu-python-neutronclient_11.2.0.arc {'чем': ['время'], 'записей': 358, 'дата другая': 358, '1970 год вместо даты': 358}
+   ubuntu-python-os-ken_2.8.1.arc {'чем': ['время'], 'записей': 1676, 'дата другая': 1676, '1970 год вместо даты': 1676}
+   ubuntu-python-oslo.db_15.0.0.arc {'чем': ['время'], 'записей': 178, 'дата другая': 178, '1970 год вместо даты': 178}
+   ubuntu-python-pylibacl_0.7.0.arc {'чем': ['время'], 'записей': 30, 'дата другая': 6, '1970 год вместо даты': 0}
 видна на 0 {} | никто | pieces/gzip/src/header.rs:36:11: replace > with >= in header_len
 видна на 0 {} | никто | pieces/gzip/src/header.rs:51:22: replace match guard len <= LONGEST_TEXT with true in text_len
 видна на 0 {} | никто | pieces/gzip/src/header.rs:52:17: replace match guard rest.len() <= LONGEST_TEXT with true in text_len

@@ -60,3 +60,65 @@ Loaded image: onion17:latest
 видна на 0 {} | только архивы | pieces/unpack/src/disk.rs:127:21: replace match guard why.kind() != ErrorKind::NotFound with false in clear
 видна на 153 {'github': 9, 'npm': 25, 'python': 37, 'rust': 40, 'ubuntu': 42} | только архивы | pieces/inflate/src/codes.rs:18:95: replace 14 with 15
 видна на 48 {'github': 9, 'npm': 4, 'python': 9, 'rust': 2, 'ubuntu': 24} | только архивы | pieces/inflate/src/codes.rs:18:102: replace 15 with 16
+часть 1
+тот же список: 185 | сумма другая или не скачалось: []
+Loaded image: onion17:latest
+архивов {'github': 9, 'npm': 39, 'python': 37, 'rust': 50, 'ubuntu': 50} | не закончила [] | отказов [] | не так, как GNU tar 29 | вместо даты 1970 год {'ubuntu': 7}
+   python-aiohttp.arc {'чем': ['время'], 'записей': 416, 'дата другая': 366, '1970 год вместо даты': 0}
+   python-django.arc {'чем': ['время'], 'записей': 10315, 'дата другая': 7143, '1970 год вместо даты': 0}
+   python-docutils.arc {'чем': ['время'], 'записей': 848, 'дата другая': 310, '1970 год вместо даты': 0}
+   python-idna.arc {'чем': ['время'], 'записей': 35, 'дата другая': 30, '1970 год вместо даты': 0}
+   python-lxml.arc {'чем': ['время'], 'записей': 511, 'дата другая': 409, '1970 год вместо даты': 0}
+   python-markupsafe.arc {'чем': ['время'], 'записей': 44, 'дата другая': 44, '1970 год вместо даты': 0}
+   python-packaging.arc {'чем': ['время'], 'записей': 124, 'дата другая': 109, '1970 год вместо даты': 0}
+   python-pandas.arc {'чем': ['время'], 'записей': 2242, 'дата другая': 3, '1970 год вместо даты': 0}
+   python-pycparser.arc {'чем': ['время'], 'записей': 211, 'дата другая': 185, '1970 год вместо даты': 0}
+   python-pytest.arc {'чем': ['время'], 'записей': 729, 'дата другая': 703, '1970 год вместо даты': 0}
+   python-pyyaml.arc {'чем': ['время'], 'записей': 659, 'дата другая': 658, '1970 год вместо даты': 0}
+   python-requests.arc {'чем': ['время'], 'записей': 101, 'дата другая': 18, '1970 год вместо даты': 0}
+   python-setuptools.arc {'чем': ['время'], 'записей': 599, 'дата другая': 80, '1970 год вместо даты': 0}
+   python-sqlalchemy.arc {'чем': ['время'], 'записей': 1302, 'дата другая': 131, '1970 год вместо даты': 0}
+   python-tqdm.arc {'чем': ['время'], 'записей': 94, 'дата другая': 76, '1970 год вместо даты': 0}
+   python-wheel.arc {'чем': ['время'], 'записей': 58, 'дата другая': 47, '1970 год вместо даты': 0}
+   ubuntu-libarchive-zip-perl_1.68.arc {'чем': ['время'], 'записей': 110, 'дата другая': 6, '1970 год вместо даты': 0}
+   ubuntu-libmail-sendmail-perl_0.80.arc {'чем': ['время'], 'записей': 15, 'дата другая': 2, '1970 год вместо даты': 0}
+   ubuntu-libregexp-common-perl_2017060201.arc {'чем': ['время'], 'записей': 134, 'дата другая': 10, '1970 год вместо даты': 0}
+   ubuntu-libunicode-utf8-perl_0.62.arc {'чем': ['время'], 'записей': 47, 'дата другая': 4, '1970 год вместо даты': 0}
+   ubuntu-placement_11.0.0.arc {'чем': ['время'], 'записей': 514, 'дата другая': 514, '1970 год вместо даты': 514}
+   ubuntu-pyparsing_3.1.1.arc {'чем': ['время'], 'записей': 172, 'дата другая': 7, '1970 год вместо даты': 0}
+   ubuntu-python-castellan_5.0.0.arc {'чем': ['время'], 'записей': 172, 'дата другая': 172, '1970 год вместо даты': 172}
+   ubuntu-python-keystoneclient_5.4.0.arc {'чем': ['время'], 'записей': 378, 'дата другая': 378, '1970 год вместо даты': 378}
+   ubuntu-python-nacl_1.5.0.arc {'чем': ['время'], 'записей': 843, 'дата другая': 843, '1970 год вместо даты': 843}
+   ubuntu-python-neutronclient_11.2.0.arc {'чем': ['время'], 'записей': 358, 'дата другая': 358, '1970 год вместо даты': 358}
+   ubuntu-python-os-ken_2.8.1.arc {'чем': ['время'], 'записей': 1676, 'дата другая': 1676, '1970 год вместо даты': 1676}
+   ubuntu-python-oslo.db_15.0.0.arc {'чем': ['время'], 'записей': 178, 'дата другая': 178, '1970 год вместо даты': 178}
+   ubuntu-python-pylibacl_0.7.0.arc {'чем': ['время'], 'записей': 30, 'дата другая': 6, '1970 год вместо даты': 0}
+видна на 0 {} | никто | pieces/gzip/src/header.rs:36:11: replace > with >= in header_len
+видна на 0 {} | никто | pieces/gzip/src/header.rs:51:22: replace match guard len <= LONGEST_TEXT with true in text_len
+видна на 0 {} | никто | pieces/gzip/src/header.rs:52:17: replace match guard rest.len() <= LONGEST_TEXT with true in text_len
+видна на 0 {} | никто | pieces/inflate/src/block.rs:92:22: replace || with && in dynamic
+видна на 0 {} | никто | pieces/targz/src/cli.rs:48:5: replace said -> String with String::new()
+видна на 0 {} | никто | pieces/targz/src/cli.rs:48:5: replace said -> String with "xyzzy".into()
+видна на 24 {'github': 9, 'ubuntu': 15} | никто | pieces/tarwalk/src/walk.rs:77:17: delete match arm Kind::PaxGlobal in Walk<'a>::entry
+видна на 0 {} | никто | pieces/tarwalk/src/walk.rs:71:35: replace match guard modern with true in Walk<'a>::entry
+видна на 0 {} | никто | pieces/tarwalk/src/walk.rs:72:35: replace match guard modern with true in Walk<'a>::entry
+видна на 0 {} | никто | pieces/tarwalk/src/walk.rs:73:30: replace match guard modern with true in Walk<'a>::entry
+видна на 24 {'github': 9, 'ubuntu': 15} | никто | pieces/tarwalk/src/walk.rs:74:36: replace match guard long_name.is_some() || long_link.is_some() || extra.is_some() with true in Walk<'a>::entry
+видна на 0 {} | никто | pieces/tarwalk/src/walk.rs:74:36: replace match guard long_name.is_some() || long_link.is_some() || extra.is_some() with false in Walk<'a>::entry
+видна на 0 {} | никто | pieces/tarwalk/src/walk.rs:74:79: replace || with && in Walk<'a>::entry
+видна на 0 {} | никто | pieces/tarwalk/src/walk.rs:74:56: replace || with && in Walk<'a>::entry
+видна на 0 {} | никто | pieces/tarwalk/src/walk.rs:88:55: replace || with && in Walk<'a>::entry
+видна на 0 {} | никто | pieces/unpack/src/disk.rs:86:9: delete match arm Kind::LongName | Kind::LongLink | Kind::Pax | Kind::PaxGlobal in put
+видна на 0 {} | никто | pieces/gzip/src/header.rs:11:29: replace 65535 with 65536
+видна на 0 {} | никто | pieces/targz/src/cli.rs:11:22: replace 1 with 2
+видна на 0 {} | никто | pieces/targz/src/cli.rs:11:27: replace 30 with 31
+видна на 0 {} | никто | pieces/tarhead/src/block.rs:8:33: replace 108 with 109
+видна на 0 {} | никто | pieces/tarhead/src/block.rs:15:35: replace 500 with 501
+видна на 0 {} | только архивы | pieces/gzip/src/header.rs:52:17: replace match guard rest.len() <= LONGEST_TEXT with false in text_len
+видна на 0 {} | только архивы | pieces/gzip/src/header.rs:52:28: replace <= with > in text_len
+видна на 185 {'github': 9, 'npm': 39, 'python': 37, 'rust': 50, 'ubuntu': 50} | только архивы | pieces/targz/src/cli.rs:28:29: replace > with == in run
+видна на 0 {} | только архивы | pieces/targz/src/cli.rs:28:29: replace > with < in run
+видна на 185 {'github': 9, 'npm': 39, 'python': 37, 'rust': 50, 'ubuntu': 50} | только архивы | pieces/targz/src/cli.rs:28:29: replace > with >= in run
+видна на 0 {} | только архивы | pieces/unpack/src/disk.rs:127:21: replace match guard why.kind() != ErrorKind::NotFound with false in clear
+видна на 153 {'github': 9, 'npm': 25, 'python': 37, 'rust': 40, 'ubuntu': 42} | только архивы | pieces/inflate/src/codes.rs:18:95: replace 14 with 15
+видна на 48 {'github': 9, 'npm': 4, 'python': 9, 'rust': 2, 'ubuntu': 24} | только архивы | pieces/inflate/src/codes.rs:18:102: replace 15 with 16
