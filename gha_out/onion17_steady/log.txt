@@ -8,3 +8,18 @@ disk: повторов 1000, ДРОЖАТ: никто
 
 ==> gha_out/onion17_steady/corpus.txt <==
 corpus: повторов 150, ДРОЖАТ: никто
+часть 1
+Loaded image: onion17:latest
+==> gha_out/onion17_steady/whole.txt <==
+whole: повторов 300, ДРОЖАТ: никто
+
+==> gha_out/onion17_steady/disk.txt <==
+disk: повторов 1000, ДРОЖАТ: никто
+
+==> gha_out/onion17_steady/corpus.txt <==
+архивов 410, при второй постройке другие байты: ни у одного
+corpus: повторов 150, ДРОЖАТ: никто
+
+==> gha_out/onion17_steady/clock.txt <==
+архивов 410, при второй постройке другие байты: ни у одного
+clock: повторов 3, ДРОЖАТ: {'000-members.arc': 3, '001-members-spoiled.arc': 3, '002-members.arc': 3}
