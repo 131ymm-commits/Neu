@@ -15,6 +15,10 @@ from math import comb
 from pathlib import Path
 
 
+NOW = "2026-12-31_ONION-17B"  # идёт сейчас, отчёта ещё и не может быть
+GROUP, ALONE = 0.076, 0.332  # цена задачи на самой длинной папке: группа и одна голова, REPORT-ELEPHANT-01, X5
+
+
 def git(*args: str) -> str:
     return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout
 
@@ -114,7 +118,26 @@ def folders() -> dict:
     """Папки опытов без отчёта — по той же сводке, что видна в начале каждой сессии."""
     brief = subprocess.run([sys.executable, "-B", "tools/ledger.py", "brief"], capture_output=True, text=True, check=True).stdout
     line = next(line for line in brief.splitlines() if "без отчёта" in line)
-    return {"папок с опытами": sum(path.is_dir() for path in Path("experiments").glob("20*")), "без отчёта, вместе с идущим сейчас": len(re.findall(r"20\d\d-\d\d-\d\d_", line))}
+    names = re.findall(r"20\d\d-\d\d-\d\d_[\w.-]+", line)
+    touched = {name: git("log", "-1", "--format=%as", "--", f"experiments/{name}").strip() for name in names if name != NOW}
+    return {"папок с опытами": sum(path.is_dir() for path in Path("experiments").glob("20*")), "без отчёта, вместе с идущим сейчас": len(names),
+            "без отчёта, без идущего": len(touched), "из них последняя правка не позже 30.11.2026": sum(day <= "2026-11-30" for day in touched.values())}
+
+
+def roots() -> dict:
+    """Таблица PREPROMPT, §8: виды ошибок, которые повторялись при уже записанном правиле, и записи журнала при них. «Z №» — номера другой ветки, считаются отдельно."""
+    table = open("PREPROMPT.md").read().split("\n## 8.")[1].split("\n## 9.")[0]
+    rows = [line.split("|")[2] for line in table.splitlines() if line.startswith("| ") and "№" in line]
+    named = set()
+    for cell in rows:
+        own, _, other = re.sub(r"\(п\. ?\d+\)", "", cell).partition("Z №")
+        named |= {("наш", number) for number in re.findall(r"\d+", own)} | {("Z", number) for number in re.findall(r"\d+", other)}
+    return {"видов": len(rows), "записей журнала при них": len(named)}
+
+
+def streak(count: int) -> float:
+    """Сколько самое большее может быть расхождений, если count раз подряд их не было (доля, 95 %)."""
+    return round(1 - 0.05 ** (1 / count), 2)
 
 
 def exam(count: int, differ: float, gap: float) -> float:
@@ -130,7 +153,9 @@ def exam(count: int, differ: float, gap: float) -> float:
 
 
 def main() -> None:
-    result = {"коммит": git("rev-parse", "--short", "HEAD").strip(), "свод правил": rules(), "уборка": cleaning(), "реестр утверждений": claims(), "журнал ошибок": errors(), "папки опытов": folders(),
+    result = {"коммит": git("rev-parse", "--short", "HEAD").strip(), "свод правил": rules(), "уборка": cleaning(), "реестр утверждений": claims(), "журнал ошибок": errors(), "папки опытов": folders(), "виды ошибок при записанном правиле": roots(),
+              "ни одного расхождения подряд: какая доля ещё возможна": {str(count): streak(count) for count in (5, 10)},
+              "повтор C-142, долларов": {f"{count} папок": {"две ветви": round(count * (GROUP + ALONE), 1), "с третьей, по цене группы": round(count * (2 * GROUP + ALONE), 1)} for count in (48, 90)},
               "экзамен на отрывках, расхождений 30 %": {f"{count} отрывков, разница {gap:.0%}": exam(count, 0.3, gap) for count in (40, 80) for gap in (0.1, 0.2)}}
     with open(sys.argv[1], "w") as out:
         json.dump(result, out, ensure_ascii=False, indent=1)

@@ -1,7 +1,7 @@
 {
- "мест": 111,
- "нашлось": 111,
- "работ": 33,
+ "мест": 119,
+ "нашлось": 119,
+ "работ": 34,
  "места": [
   {
    "работа": "https://arxiv.org/abs/2403.14064",
@@ -407,7 +407,7 @@
   },
   {
    "работа": "https://arxiv.org/abs/2001.04301",
-   "что утверждаем": "недостатки были теорией, а стали главной помехой",
+   "что утверждаем": "недостатки были теорией, а стали серьёзной помехой",
    "место": "have elevated once-theoretical limitations of existing typeclass resolution procedures into major impediments to ongoing progress",
    "нашлось": true
   },
@@ -667,6 +667,54 @@
    "работа": "https://arxiv.org/abs/2511.12884",
    "что утверждаем": "в другом — 20,17, стало 7,57",
    "место": "the violation rate fell from 20.17%",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2511.12884",
+   "что утверждаем": "правило было об отступах",
+   "место": "explicit references to 4-space indentation",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2511.12884",
+   "что утверждаем": "по двум случаям причину не установить",
+   "место": "two cases cannot establish causality",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2603.20396",
+   "что утверждаем": "переписанные доказывают то же самое",
+   "место": "The two rewrites prove the same statement",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2603.20396",
+   "что утверждаем": "длина записи — дело выбора",
+   "место": "wordiness (median number of tokens per element) is a choice",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2604.11088",
+   "что утверждаем": "что долго проживёт, авторы только предполагают",
+   "место": "We tentatively expect",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2611.38669",
+   "что утверждаем": "сократилось число объявлений, а не длина",
+   "место": "The reduction is in the number of declarations, not in",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2610.14216",
+   "что утверждаем": "Haiku почти не открывала файл с правилами",
+   "место": "the agent opened that file in only 0.5%",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2610.09079",
+   "что утверждаем": "чем больше программа, тем больше помогают куски",
+   "место": "+30.7%, +52.6%, +76.3%, +98.5%, +162.0% from D1 to D5",
    "нашлось": true
   }
  ]

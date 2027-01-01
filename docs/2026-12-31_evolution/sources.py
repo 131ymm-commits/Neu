@@ -78,7 +78,7 @@ PLACES = [
     ("2605.22148", "написанное моделью +0, людьми +16", "scores LLM-authored skills at +0.0pp over a no-skill control on tasks where human-authored skills score +16.2pp"),
     ("2605.10039", "от 25 до 500 строк", "file size 25 to 500 lines"),
     ("2605.10039", "размер не влияет", "None of the four structural variables or three two-way interactions in the design produces a detectable contrast"),
-    ("2001.04301", "недостатки были теорией, а стали главной помехой", "have elevated once-theoretical limitations of existing typeclass resolution procedures into major impediments to ongoing progress"),
+    ("2001.04301", "недостатки были теорией, а стали серьёзной помехой", "have elevated once-theoretical limitations of existing typeclass resolution procedures into major impediments to ongoing progress"),
     ("2001.04301", "экспоненциальное время", "exponential running times in the presence of diamonds"),
     ("2001.04301", "написано для Lean 4", "We have implemented our procedure for the upcoming version (v4) of Lean"),
     ("2508.21593", "код Lean 3 с Lean 4 несовместим", "there is no backwards compatibility"),
@@ -122,6 +122,14 @@ PLACES = [
     ("2605.22148", "судья, засчитывающий провал за успех, не выгонит ничего", "or above retires nothing, at any sample size"),
     ("2511.12884", "в одном проекте нарушений было 60,82 %", "a violation rate of 60.82%. Afterward, the rate dropped to 11.03%"),
     ("2511.12884", "в другом — 20,17, стало 7,57", "the violation rate fell from 20.17%"),
+    ("2511.12884", "правило было об отступах", "explicit references to 4-space indentation"),
+    ("2511.12884", "по двум случаям причину не установить", "two cases cannot establish causality"),
+    ("2603.20396", "переписанные доказывают то же самое", "The two rewrites prove the same statement"),
+    ("2603.20396", "длина записи — дело выбора", "wordiness (median number of tokens per element) is a choice"),
+    ("2604.11088", "что долго проживёт, авторы только предполагают", "We tentatively expect"),
+    ("2611.38669", "сократилось число объявлений, а не длина", "The reduction is in the number of declarations, not in"),
+    ("2610.14216", "Haiku почти не открывала файл с правилами", "the agent opened that file in only 0.5%"),
+    ("2610.09079", "чем больше программа, тем больше помогают куски", "+30.7%, +52.6%, +76.3%, +98.5%, +162.0% from D1 to D5"),
 ]
 
 
