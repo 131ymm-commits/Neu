@@ -1,12 +1,16 @@
-"""Что давала каждая часть денег: состояния, на которых счёт программы становился лучше, судятся на закрытых случаях. Бесплатно, моделей нет.
+"""Суд по плёнке: каждое состояние программы судится на открытых случаях, те, что лучше всех прежних, — и на закрытых. Бесплатно, моделей нет.
 
-steps.py ПАПКА_СТЕНДА ПРОГОНЫ ИТОГ.json [--pieces ПАПКА_БАЗЫ] [--part 1/4]
-Итог: прогон -> [потрачено, доля открытых по записи прогона, доля закрытых по судье] на каждое состояние. Читает его tally.py.
+steps.py ПАПКА_СТЕНДА ПРОГОНЫ ИТОГ.json [--pieces ПАПКА_БАЗЫ] [--part 1/8]
+Итог по каждому прогону, читает его tally.py:
+- состояния: потрачено и доля открытых случаев;
+- рекорды: то же и доля закрытых, только для состояний, где открытых прошло больше, чем когда-либо раньше;
+- приговор — только если на плёнке нашлось состояние лучше последнего: оно собрано начисто и осуждено. Закрытые случаи в выборе не участвуют.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import sys
 import tarfile
 import tempfile
@@ -16,20 +20,60 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import bench  # noqa: E402
+import cases  # noqa: E402
+import tally  # noqa: E402
 
 
-def judged(stand: bench.Stand, folder: Path) -> list[list[float]]:
-    row, found = json.loads((folder / "run.json").read_text()), []
-    with tempfile.TemporaryDirectory() as place:
-        with tarfile.open(folder / "steps.tar.xz") as saved:
+def lay(frame: dict, files: Path, work: Path) -> None:
+    """Кадр — в рабочую папку. Папка остаётся та же: она уже видна в коробке."""
+    for path in work.iterdir():
+        shutil.rmtree(path) if path.is_dir() and not path.is_symlink() else path.unlink()
+    for name, file in frame["файлы"].items():
+        (work / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(files / file, work / name)
+    bench.vendor(work)
+
+
+def judged(stand: bench.Stand, folder: Path) -> dict:
+    row = json.loads((folder / "run.json").read_text())
+    prog, needs = row["программа"], stand.needs(row["ветвь"])
+    _, closed = stand.sides(prog)
+    states, records, most = [], [], -1.0
+    with tempfile.TemporaryDirectory(prefix="onion17b-") as held:
+        place = Path(held)
+        with tarfile.open(folder / "film.tar.xz") as saved:
             saved.extractall(place, filter="data")
-        for number, (spent, opened) in enumerate(row["шаги"], 1):
-            work = Path(place, "steps", str(number))
-            work.mkdir(exist_ok=True)               # модель удалила всё: папки в записи нет, а промахи есть
-            bench.vendor(work)
-            seen = bench.verdict(stand, row["программа"], work, stand.needs(row["ветвь"]), Path(place, f"build-{number}"))
-            found.append([spent, opened, seen["верно"]["закрытые"] / seen["случаев"]["закрытые"]])
-            print(folder.name, number, *(round(value, 4) for value in found[-1]), flush=True)
+        frames, files = json.loads((place / "film" / "frames.json").read_text())["кадры"], place / "film" / "files"
+        work, build = place / "work", place / "build"
+        work.mkdir()
+        build.mkdir()
+        box = stand.box.open(work, build, needs, bench.hidden(prog))
+        try:
+            for number, frame in enumerate(frames, 1):
+                lay(frame, files, work)
+                (build / "release" / prog).unlink(missing_ok=True)          # не собралось это состояние — прежней программы судить нельзя
+                share, _ = bench.checks(stand, prog, box, build)
+                states.append([frame["потрачено"], share])
+                if share > most:
+                    most, done = share, 0.0
+                    if (build / "release" / prog).is_file():
+                        got = bench.judge(prog, build / "release", closed)
+                        done = sum(cases.right(case, got[case["id"]]) for case in closed) / len(closed)
+                    records.append([frame["потрачено"], share, done])
+                print(folder.name, f"кадр {number} из {len(frames)}", *(round(value, 4) for value in states[-1]), flush=True)
+        finally:
+            stand.box.stop(box)
+        found = {"состояния": states, "рекорды": records}
+        last, best = row["верно"]["открытые"] / row["случаев"]["открытые"], max(range(len(states)), key=lambda number: (states[number][1], number))
+        if states[best][1] > last + 1e-9:
+            lay(frames[best], files, work)
+            verdict = bench.verdict(stand, prog, work, needs, place / "clean")
+            verdict.pop("вышло", None)
+            if verdict["верно"]["открытые"] / verdict["случаев"]["открытые"] > last:       # при чистой сборке оно могло и не подтвердиться
+                found["приговор"] = verdict | {"кадр": best + 1, "потрачено": states[best][0]}
+        if abs(states[-1][1] - last) > 1e-9:
+            found["расходится"] = f"последнее состояние: на плёнке {states[-1][1]:.4f}, в прогоне {last:.4f}"
+    print(folder.name, "рекорды", [[round(value, 4) for value in record] for record in records], "приговор", found.get("приговор", {}).get("верно", "последнему"), found.get("расходится", ""), flush=True)
     return found
 
 
@@ -44,7 +88,7 @@ def main() -> None:
     asked = ask.parse_args()
     part, parts = map(int, asked.part.split("/"))
     stand = bench.Stand(kit=asked.kit, out=asked.out.parent, client=None, purse=None, pieces=asked.pieces)
-    folders = sorted(path.parent for path in asked.runs.glob("*/run.json"))[part - 1::parts]
+    folders = [path.parent for path in sorted(asked.runs.glob("*/run.json")) if json.loads(path.read_text())["конец"] not in tally.SPOILED][part - 1::parts]      # оборванные не по вине модели в счёт не идут
     with ThreadPoolExecutor(asked.threads) as pool:
         found = dict(zip([folder.name for folder in folders], pool.map(lambda folder: judged(stand, folder), folders)))
     asked.out.write_text(json.dumps(found, ensure_ascii=False, indent=1) + "\n")

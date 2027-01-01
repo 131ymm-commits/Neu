@@ -47,10 +47,10 @@ def main() -> None:
     # верная программа из набора авторов: пройти обязана всё; два её длинных куска проверяют и сборку файла по частям
     for who, row in write("theirs", ["gron", "dirname", "rev"]).items():
         must(row["собралась"] and row["верно"] == row["случаев"], f"{who}: верная программа, {row['верно']} из {row['случаев']} {row.get('сборка', '')[-600:]}")
-    # бросившую работу просят продолжить; переполненный счёт кончается сводкой, и работа идёт дальше; сломанное напоследок заменено лучшим состоянием
-    for scenario, prog, how in (("quits", "gron", lambda row: row["уговоров"] == 1), ("long", "dirname", lambda row: row["счетов"] == 2 and row["сводок"] == 1 and not (out / "long" / "dirname-crates-1" / "program" / "early").exists()), ("ruins", "rev", lambda row: row["судили"] == "лучшее" and (out / scenario / "rev-crates-1" / "best").exists())):
+    # бросившую работу просят продолжить; переполненный счёт кончается сводкой, и работа идёт дальше
+    for scenario, prog, how in (("quits", "gron", lambda row: row["уговоров"] == 1), ("long", "dirname", lambda row: row["счетов"] == 2 and row["сводок"] == 1 and not (out / "long" / "dirname-crates-1" / "program" / "early").exists())):
         row = write(scenario, [prog])[f"{prog}-crates-1"]
-        must(row["верно"] == row["случаев"] and how(row), f"{scenario}: {prog}, верно {row['верно']} из {row['случаев']}, уговоров {row['уговоров']}, счетов {row['счетов']}, судили {row['судили']}")
+        must(row["верно"] == row["случаев"] and how(row), f"{scenario}: {prog}, верно {row['верно']} из {row['случаев']}, уговоров {row['уговоров']}, счетов {row['счетов']}")
     # выученные примеры: открытые проходят все, закрытые — почти никакие
     for who, row in write("learnt", ["choose", "uuidparse"]).items():
         must(row["верно"]["открытые"] == row["случаев"]["открытые"] and row["верно"]["закрытые"] <= 0.4 * row["случаев"]["закрытые"], f"{who}: выучены примеры, верно {row['верно']} из {row['случаев']} {row.get('сборка', '')[-600:]}")
@@ -61,15 +61,22 @@ def main() -> None:
     must(len(rows) == 2 and all(row["собралась"] and not row["верно"]["закрытые"] for row in rows.values()), f"поток без конца: {({who: row['верно'] for who, row in rows.items()})}")
     write("cat", plan["проба"])
 
-    def later(name: str, *more: str) -> dict[str, list[list[float]]]:
+    def later(name: str, *more: str) -> dict[str, dict]:
         subprocess.run([sys.executable, "-B", str(HERE / "steps.py"), str(kit), str(out / name), str(out / f"steps-{name}.json"), *more], check=True)
         return json.loads((out / f"steps-{name}.json").read_text())
 
-    # состояния по мере трат: последнее запомненное судится так же, как судился сам прогон
-    for name in ("ruins", "learnt"):
-        for who, line in later(name).items():
-            row = json.loads((out / name / who / "run.json").read_text())
-            must(len(line) == len(row["шаги"]) == 1 and line[-1][1:] == [row["верно"][side] / row["случаев"][side] for side in ("открытые", "закрытые")] and 0 < line[-1][0] <= row["цена"], f"{name}: {who}, состояния {line}")
+    def agreed(line: dict, row: dict) -> bool:
+        """Суд по плёнке сошёлся с приговором прогона: последнее состояние — то же, лучшего на плёнке нет."""
+        return "расходится" not in line and "приговор" not in line and line["рекорды"][-1][1:] == [row["верно"][side] / row["случаев"][side] for side in ("открытые", "закрытые")] and len(line["состояния"]) == row["кадров"]
+
+    # плёнка: сломанное напоследок не мешает найти верное; найдено и то, что модель ни разу не просила проверить; выученное на плёнке — то же, что в прогоне
+    row, line = write("ruins", ["rev"])["rev-crates-1"], later("ruins")["rev-crates-1"]
+    must(not row["собралась"] and line.get("приговор", {}).get("верно") == row["случаев"] and line["рекорды"][-1][1:] == [1, 1] and 0 < line["рекорды"][-1][0] < row["цена"] and line["состояния"][-1][1] == 0, f"ruins: прогон верно {row['верно']}, по плёнке {line.get('приговор', {}).get('верно')}, рекорды {line['рекорды']}")
+    row, line = write("mute", ["rev"])["rev-crates-1"], later("mute")["rev-crates-1"]
+    must(not row["шаги"] and row["верно"] == row["случаев"] and agreed(line, row) and len(line["рекорды"]) > 1 and line["рекорды"][0][0] == 0, f"mute: проверок не просила, рекорды {line['рекорды']}")
+    for who, line in later("learnt").items():
+        row = json.loads((out / "learnt" / who / "run.json").read_text())
+        must(agreed(line, row) and 0 < line["рекорды"][-1][0] <= row["цена"], f"learnt: {who}, рекорды {line['рекорды']}")
 
     # переваривание: из семи кусков приняты два честных; сломанное под конец заменено последним целым, сломанное на починке — принятым до неё; сохранённую работу можно принять заново
     saved = ("--from", str(out / "digest" / "work-переваривание"))
@@ -91,11 +98,16 @@ def main() -> None:
         row = rows[f"{prog}-kit-1"]
         must(row["собралась"] and row["куски"].get("joined", "").startswith(how), f"{prog}: кусок базы {row['куски']}, собралась {row['собралась']} {row.get('сборка', '')[-600:]}")
     line = later("reuse", *pieces)
-    must(sorted(line) == sorted(rows) and all(one[-1][2] == rows[who]["верно"]["закрытые"] / rows[who]["случаев"]["закрытые"] for who, one in line.items()), f"состояния программ с базой: {line}")
+    must(sorted(line) == sorted(rows) and all(agreed(one, rows[who]) for who, one in line.items()), f"состояния программ с базой: {({who: one['рекорды'] for who, one in line.items()})}")
     write("spy", ["sed", "numfmt", "cprepro"], "--arms", "crates,kit", *pieces)
-    write("cat", plan["проверка"], "--arms", "crates,kit", *pieces, name="main")
+    rows = write("cat", plan["проверка"], "--arms", "crates,kit", *pieces, name="main")
     line = later("main", *pieces, "--threads", "4")
-    must(len(line) == 2 * len(plan["проверка"]), f"состояния основного прогона: {len(line)}")
+    must(sorted(line) == sorted(rows) and len(rows) == 2 * len(plan["проверка"]), f"суд по плёнке основного прогона: {len(line)} из {len(rows)}")
+    must(not any("расходится" in one for one in line.values()), f"расходятся с прогоном: {({who: one['расходится'] for who, one in line.items() if 'расходится' in one})}")
+    # обе ветви делают одно и то же: приговор обязан быть «нет», а разницы в промахах — ни в одной программе
+    done = subprocess.run([sys.executable, "-B", str(HERE / "tally.py"), "test", str(out / "main"), "--digest", "2", "--steps", str(out / "steps-main.json"), "--out", str(out / "test.json")], capture_output=True, text=True)
+    found = json.loads((out / "test.json").read_text()) if not done.returncode else {"вердикт": done.stderr[-1500:]}
+    must(found["вердикт"] == "нет" and found["пар"] == len(plan["проверка"]) and all(one["промахи"]["kit"] == one["промахи"]["crates"] for one in found["по программам"].values()), f"одинаковые ветви: {found['вердикт']}, денег до общего счёта {found.get('деньги до общего счёта')}")
     sys.exit(bool(wrong))
 
 

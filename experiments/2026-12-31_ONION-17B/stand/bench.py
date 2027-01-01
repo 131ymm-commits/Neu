@@ -1,6 +1,7 @@
 """Один прогон: папка с заданием, инструменты модели, приговор на закрытых случаях, запись."""
 from __future__ import annotations
 
+import hashlib
 import json
 import lzma
 import os
@@ -159,14 +160,45 @@ def taken(code: str, kit: Path) -> dict[str, str]:
     return found
 
 
+def worth(source: Path, most: int = LARGE) -> list[Path]:
+    """Что из рабочей папки идёт в запись: обычные файлы, без сборки. Ссылка, положенная моделью, не уронит запись и не уведёт её наружу."""
+    return [path for path in sorted(source.rglob("*")) if not path.is_symlink() and path.is_file() and os.access(path, os.R_OK) and path.stat().st_size <= most
+            and path.name != "Cargo.lock" and not set(path.relative_to(source).parts) & {"target", ".cargo", ".git"}]
+
+
 def keep(source: Path, target: Path) -> None:
-    """Копия рабочей папки для записи: обычные файлы, без сборки. Ссылка, положенная моделью, не уронит запись и не уведёт её наружу."""
-    for path in sorted(source.rglob("*")):
-        part = path.relative_to(source)
-        if path.is_symlink() or not path.is_file() or not os.access(path, os.R_OK) or path.stat().st_size > LARGE or path.name == "Cargo.lock" or set(part.parts) & {"target", ".cargo", ".git"}:
-            continue
-        (target / part).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(path, target / part)
+    for path in worth(source):
+        copy = target / path.relative_to(source)
+        copy.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(path, copy)
+
+
+class Film:
+    """Плёнка: какой была программа после каждого вызова, который её изменил, и сколько к тому времени потрачено. Судит кадры потом steps.py.
+    Модель о плёнке не знает. Без неё стенд узнавал бы счёт, только когда она сама просит проверить, а просит она от нуля до четырёх раз за прогон."""
+
+    def __init__(self, work: Path, place: Path) -> None:
+        self.work, self.place, self.frames = work, place, []
+        (place / "files").mkdir(parents=True)
+        self.shoot(0.0)
+
+    def shoot(self, spent: float) -> None:
+        files = {}
+        for path in worth(self.work, 16 * LARGE):
+            try:
+                data = path.read_bytes()
+            except OSError:             # файл стёрли, пока его читали
+                continue
+            files[str(path.relative_to(self.work))] = name = hashlib.sha256(data).hexdigest()[:20]
+            if not (self.place / "files" / name).exists():
+                (self.place / "files" / name).write_bytes(data)
+        if not self.frames or files != self.frames[-1]["файлы"]:
+            self.frames.append({"потрачено": round(spent, 6), "файлы": files})
+
+    def save(self, path: Path) -> None:
+        (self.place / "frames.json").write_text(json.dumps({"canary": cases.CANARY, "кадры": self.frames}, ensure_ascii=False))
+        with tarfile.open(path, "w:xz") as saved:
+            saved.add(self.place, "film")
 
 
 def verdict(stand: Stand, prog: str, work: Path, read: dict[str, Path], build: Path) -> dict:
@@ -217,39 +249,39 @@ def summary(record: dict) -> dict:
 
 
 def run(stand: Stand, prog: str, arm: str, repeat: int) -> dict:
-    """Прогон целиком: программа пишется, собирается начисто и судится. Деньги кончаются и посреди правки, поэтому судится лучшее из двух: последнее состояние или то, с которым прошло больше открытых случаев.
-    Все состояния, на которых счёт становился лучше, остаются в записи: steps.py узнаёт по ним, что давала каждая часть денег."""
+    """Прогон целиком: программа пишется, собирается начисто и судится последним своим состоянием. Остальные остаются на плёнке: деньги кончаются и посреди правки, и лучшее из них найдёт steps.py."""
     who, place = f"{prog}-{arm}-{repeat}", Path(tempfile.mkdtemp(prefix="onion17b-"))
     try:
-        work, build, steps = place / "work", place / "build", place / "steps"
+        work, build = place / "work", place / "build"
         build.mkdir()
-        steps.mkdir()
         task, sees = prepare(stand, prog, arm, place)
+        progress, film = loop.Progress(stand.max_cost), Film(work, place / "film")
 
         def check() -> str:
             share, said = checks(stand, prog, box, build)
             progress.scored(share)
             return said
 
-        progress, box = loop.Progress(stand.max_cost, lambda number: keep(work, steps / str(number))), stand.box.open(work, build, sees, hidden(prog))
+        def filmed(tool):
+            def call(asked: dict) -> tuple[str, bool]:
+                try:
+                    return tool(asked)
+                finally:
+                    film.shoot(progress.spent)
+            return call
+
+        box = stand.box.open(work, build, sees, hidden(prog))
         try:
-            record = loop.run(stand.client, stand.purse, stand.model, who, task, hands(stand, box, check), system=texts.SYSTEM,
+            record = loop.run(stand.client, stand.purse, stand.model, who, task, {name: filmed(tool) for name, tool in hands(stand, box, check).items()}, system=texts.SYSTEM,
                               max_calls=stand.max_calls, max_cost=stand.max_cost, max_context=stand.max_context, reply=stand.reply, effort=stand.effort, progress=progress)
         finally:
             stand.box.stop(box)
         folder = stand.out / who          # программа и переписка — в запись до приговора: сорвись он, оплаченное не пропадёт
         keep(work, folder / "program")
         pack(folder / "talk.json.xz", {"задание": task, "вызовы": record["вызовы"], "шаги": progress.steps, "переписка": brief(record["переписка"])})
-        with tarfile.open(folder / "steps.tar.xz", "w:xz") as saved:
-            saved.add(steps, "steps")
-        judged = verdict(stand, prog, work, stand.needs(arm), place / "clean") | {"судили": "последнее"}
-        if progress.best and progress.best > judged["верно"]["открытые"] / judged["случаев"]["открытые"]:
-            best = steps / str(len(progress.steps))
-            keep(best, folder / "best")
-            vendor(best)
-            other = verdict(stand, prog, best, stand.needs(arm), place / "clean-best") | {"судили": "лучшее"}
-            judged = max(judged, other, key=lambda one: one["верно"]["открытые"])       # поровну — последнее: копия без больших файлов могла и не собраться
-        row = {"программа": prog, "ветвь": arm, "повтор": repeat} | summary(record) | {"шаги": progress.steps} | judged
+        film.save(folder / "film.tar.xz")
+        judged = verdict(stand, prog, work, stand.needs(arm), place / "clean")
+        row = {"программа": prog, "ветвь": arm, "повтор": repeat} | summary(record) | {"шаги": progress.steps, "кадров": len(film.frames)} | judged
         pack(folder / "got.json.xz", {"вышло": row.pop("вышло", {})})
         (folder / "run.json").write_text(json.dumps(row, ensure_ascii=False, indent=1) + "\n")
         return row

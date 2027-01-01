@@ -27,16 +27,15 @@ class Progress:
     """Лучший счёт на открытых случаях и право закончить: сошлись все, или давно не становится лучше, или деньги и так вышли."""
     idle = IDLE
 
-    def __init__(self, money: float, keep) -> None:
-        self.money, self.keep = money, keep             # keep(номер) запоминает состояние программы
+    def __init__(self, money: float) -> None:
+        self.money = money
         self.spent = self.paid = self.asked = 0.0       # потрачено сейчас; к лучшему счёту; к последней проверке
         self.best: float | None = None
-        self.steps: list[list[float]] = []              # потрачено и доля открытых случаев — каждый раз, когда счёт становился лучше
+        self.steps: list[list[float]] = []              # потрачено и доля открытых случаев — каждый раз, когда проверка по просьбе модели показывала больше прежнего
 
     def scored(self, share: float) -> None:
         self.asked = self.spent
         if self.best is None or share > self.best:
-            self.keep(len(self.steps) + 1)              # сперва копия: не легла — лучшим это состояние не считается
             self.steps.append([round(self.spent, 6), share])
             self.best, self.paid = share, self.spent
 

@@ -5,7 +5,8 @@ cat     — печатает вход: программа живая, но не�
 theirs  — кладёт верную программу из набора авторов (gron, dirname, rev): обязана пройти всё;
 quits   — сначала отказывается работать, а когда её просят продолжить, кладёт верную программу;
 long    — читает, пока не кончится счёт; на просьбу о сводке сначала зовёт инструмент, на вторую пишет сводку и только в следующем счёте кладёт верную программу;
-ruins   — кладёт верную программу, проверяет её и ломает: судить обязаны верную;
+ruins   — кладёт верную программу, проверяет её и ломает: суд по плёнке обязан найти верную;
+mute    — кладёт живую, но неверную программу, потом верную и ни разу не просит проверить: оба состояния обязаны найтись на плёнке;
 reuse   — берёт честный кусок базы: один раз зовёт его, другой раз переписывает к себе. Обязана собраться, а кусок — попасть в запись;
 learnt  — выучила открытые примеры наизусть: открытые проходит, на закрытых обязана провалиться;
 broken  — не собирается;
@@ -220,12 +221,13 @@ class Client(stub.Client):
             return [[create("/work/src/main.rs", LEARNT)], *self.write("/work/src/known.rs", known(stand.sides(prog)[0])), [CHECK]]
         if self.scenario == "long" and "All the cases are read." not in task:
             return [[("bash", {"command": "head -c 15000 /dev/zero | tr '\\0' x"})]] * 100
-        assert self.scenario in ("theirs", "quits", "long", "ruins"), self.scenario
+        assert self.scenario in ("theirs", "quits", "long", "ruins", "mute"), self.scenario
         folder = Path(stand.kit / "mirror" / "data" / "correct_code" / f"{prog}_rust")
         needs = (folder / "Cargo.toml").read_text()
         assert not tomllib.loads(needs).get("dependencies")
-        ruin = [[create("/work/src/main.rs", "fn main() { oops }\n")], [CHECK]] if self.scenario == "ruins" else []
-        return [[create("/work/Cargo.toml", needs)], *self.write("/work/src/main.rs", (folder / "src" / "main.rs").read_text()), [CHECK], *ruin]
+        before = [[create("/work/src/main.rs", CAT)]] if self.scenario == "mute" else []
+        after = {"ruins": [[CHECK], [create("/work/src/main.rs", "fn main() { oops }\n")], [CHECK]], "mute": []}.get(self.scenario, [[CHECK]])
+        return [*before, [create("/work/Cargo.toml", needs)], *self.write("/work/src/main.rs", (folder / "src" / "main.rs").read_text()), *after]
 
     def write(self, path: str, text: str) -> list[list[tuple[str, dict]]]:
         """Длинный файл — кусками, как велит задание."""
