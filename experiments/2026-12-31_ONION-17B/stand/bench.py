@@ -154,6 +154,11 @@ def bare(text: str) -> str:
     return "\n".join(line.strip() for line in text.splitlines() if not line.lstrip().startswith("//"))
 
 
+def quiet(text: str) -> str:
+    """Код без примечаний вида /* … */. Только чтобы искать подключения: в программе, которая сама разбирает такие примечания, заодно пропадёт и кусок кода."""
+    return re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+
+
 def title(name: str) -> str:
     """Как этот файл зовут в программе."""
     return Path(name).parent.name if Path(name).stem == "mod" else Path(name).stem
@@ -167,8 +172,8 @@ def taken(files: dict[str, str], kit: Path) -> tuple[dict[str, str], list[str]]:
     whole = "\n".join(code.values())
     nicks = "|".join(["kit", *re.findall(r"\buse\s+(?:::)?kit\s+as\s+(\w+)", whole)])
     straight = " ".join(re.findall(rf"\buse\s+(?:::)?(?:{nicks})\b[^;]*", whole) + re.findall(rf"\b(?:{nicks})::\w+", whole))
-    used, copies = {}, {}
-    for piece in sorted(path for path in (kit / "src").glob("*.rs") if path.stem != "lib"):
+    used, copies, pieces = {}, {}, sorted(path for path in (kit / "src").glob("*.rs") if path.stem != "lib")
+    for piece in pieces:
         body = {line for line in bare(piece.read_text()).splitlines() if len(line) > 12}
         same = {name: len(body & set(text.splitlines())) for name, text in code.items()}
         copy = {name: f"своя копия, строк {count} из {len(body)}" for name, count in same.items() if count >= 5 and (title(name) == piece.stem or count >= len(body) / 3)}
@@ -184,9 +189,10 @@ def taken(files: dict[str, str], kit: Path) -> tuple[dict[str, str], list[str]]:
     while fresh := {other for other in code if other not in live and any(calls(name, title(other)) for name in live)}:
         live |= fresh
     used |= {piece: copy[name] for piece, copy in copies.items() for name in copy if name in live}
-    lent = dict(re.findall(r'#\[path\s*=\s*"[^"]*\bkit/src/(\w+)\.rs"\s*\]\s*(?:#\[[^\]]*\]\s*)*(?:pub(?:\([^)]*\))?\s+)?mod\s+(\w+)\s*;', whole))      # файл базы подключён на месте, без копии
+    ready = "|".join(piece.stem for piece in pieces)
+    lent = dict(re.findall(rf'#\[path\s*=\s*"[^"]*\bkit/src/({ready})\.rs"\s*\]\s*(?:#\[[^\]]*\]\s*)*(?:pub(?:\([^)]*\))?\s+)?mod\s+(\w+)\s*;', quiet(whole)))      # файл базы подключён на месте, без копии
     used |= {piece: "подключён из папки базы" for piece, name in lent.items() if any(calls(file, name) for file in live)}
-    used |= {piece: "вклеен из папки базы" for name in live for piece in re.findall(r'\binclude!\s*\(\s*"[^"]*\bkit/src/(\w+)\.rs"', code[name])}
+    used |= {piece: "вклеен из папки базы" for name in live for piece in re.findall(rf'\binclude!\s*\(\s*"[^"]*\bkit/src/({ready})\.rs"', quiet(code[name]))}
     return dict(sorted(used.items())), sorted((copies.keys() | lent.keys()) - used.keys())
 
 
@@ -214,8 +220,10 @@ def joined(work: Path) -> list[Path]:
     for path in queue:                  # растёт по дороге
         if path not in found and plain(path, LARGE):
             found.append(path)
-            near = path.parent if path.stem in ("main", "lib", "mod") else path.with_suffix("")
-            queue += [near / tail for name in re.findall(r"\bmod\s+(\w+)\s*;", path.read_text(errors="replace")) for tail in (f"{name}.rs", f"{name}/mod.rs")]
+            text, near = path.read_text(errors="replace"), path.parent if path.stem in ("main", "lib", "mod") else path.with_suffix("")
+            named = re.findall(r"\bmod\s+(\w+)\s*;", text) + [f"{outer}/{name}" for outer, inner in re.findall(r"\bmod\s+(\w+)\s*\{([^{}]*)\}", text) for name in re.findall(r"\bmod\s+(\w+)\s*;", inner)]
+            queue += [near / tail for name in named for tail in (f"{name}.rs", f"{name}/mod.rs")]
+            queue += [place for name in re.findall(r'#\[path\s*=\s*"([^"\0]+)"\s*\]', text) if (place := Path(os.path.normpath(path.parent / name))).is_relative_to(work / "src")]
     return found
 
 

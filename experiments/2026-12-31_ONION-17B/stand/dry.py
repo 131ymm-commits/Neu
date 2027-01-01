@@ -127,7 +127,7 @@ def main() -> None:
     write("spy", ["sed", "numfmt", "cprepro"], "--arms", "crates,kit", *pieces)
     # основной прогон: сначала четыре программы с базой, потом машина сама решает, идти ли дальше, и сама повторяет сорванное
     code, said = launch("stopped", "cat")
-    must(not code and "ОСТАНОВКА" in said and sorted(path.name for path in (out / "stopped").iterdir()) == ["first", "first2"] and len(list((out / "stopped").glob("*/*/run.json"))) == 4, "кусков нет ни у одной из четырёх программ: остановка, остальное не начато")
+    must(not code and "ОСТАНОВКА: куски базы в деле у 0 программ из 4 целых" in said and sorted(path.name for path in (out / "stopped").iterdir()) == ["first", "first2"] and len(list((out / "stopped").glob("*/*/run.json"))) == 4, "кусков нет ни у одной из четырёх программ: остановка, остальное не начато")
     code, said = launch("main", "rough")
     parts, names = [out / "main" / name for name in ("first", "first2", "rest", "rest2")], plan["проверка"]
     runs = [{row["программа"] + "-" + row["ветвь"]: row["конец"] for row in tally.load([str(part)])} for part in parts]

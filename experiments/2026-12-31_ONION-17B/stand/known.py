@@ -2,15 +2,19 @@
 from __future__ import annotations
 
 import json
+import random
 import subprocess
 import sys
 import tempfile
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import lead  # noqa: E402
 import tally  # noqa: E402
+from purse import Purse  # noqa: E402
 
 wrong = []
 
@@ -111,10 +115,10 @@ def main() -> None:
     gone = judged({"cheap": 0.5}, {}, lost)
     must(gone["вердикт"] == half["вердикт"] and gone["по программам"]["p00"]["по дороге"] is None and gone["доля промахов"] == half["доля промахов"], f"плёнку осудить не вышло: {gone['вердикт']}, деньги этой программы не в счёт, промахи в счёт")
     with tempfile.TemporaryDirectory() as held:
-        paths = [Path(held, name) for name in ("a.json", "b.json", "c.json")]
-        for path, lines in zip(paths, ({"p": {"сбой": "первый"}, "q": {"состояния": 1}}, {"p": {"состояния": 2}}, {"p": {"сбой": "второй"}, "q": {"сбой": "третий"}})):
+        paths = [Path(held, name) for name in ("a.json", "b.json", "c.json", "d.json")]
+        for path, lines in zip(paths, ({"p": {"сбой": "первый"}, "q": {"состояния": 1}}, {"p": {"состояния": 2}}, {"p": {"сбой": "второй"}, "q": {"сбой": "третий"}}, {"p": {"состояния": 3}, "q": {"состояния": 4}})):
             path.write_text(json.dumps(lines))
-        must(tally.films(paths) == {"p": {"состояния": 2}, "q": {"состояния": 1}}, "сорванный суд по плёнке не затирает удавшийся")
+        must(tally.films(paths) == {"p": {"состояния": 2}, "q": {"состояния": 1}}, "из нескольких судов по плёнке в счёт идёт первый удавшийся")
 
     def unused(left: int):
         """Куски в деле только у стольких первых программ; у первой из них — лишь в лучшем состоянии с плёнки."""
@@ -140,8 +144,19 @@ def main() -> None:
         return spoil
 
     nine, ten = (judged({"worse": 0.1}, {}, stuck(count), count=12) for count in (9, 10))
-    must((nine["провал: не вернее и не дешевле"], nine["линия закрывается"], ten["провал: не вернее и не дешевле"], ten["линия закрывается"]) == (True, False, True, True) and "не заработало ничего" in nine["что дальше"],
+    must((nine["провал: не вернее и не дешевле"], nine["линия закрывается"], ten["провал: не вернее и не дешевле"], ten["линия закрывается"]) == (True, False, True, True) and "сдвинулись с места" in nine["что дальше"],
          f"у трёх программ из двенадцати за эти деньги не заработало ничего: {nine['что дальше']}")
+
+    def still(runs: list) -> None:
+        """У трёх программ ветвь с базой прошла только то, что проходит и пустая программа."""
+        for at in (0, 2, 4):
+            row, who, film = runs[at]
+            runs[at] = row, who, film | {"состояния": [[0.0, 0.1]], "рекорды": [[0.0, 0.1, 0.0]]}
+
+    for spoil, left in ((still, 12), (apart, 9)):
+        seen = judged({"worse": 0.1}, {}, spoil, count=12)
+        must((seen["провал: не вернее и не дешевле"], seen["линия закрывается"], seen["сравнение"]["программ с деньгами по дороге"], seen["сравнение"]["программ, где обе ветви сдвинулись с места"]) == (True, False, left, 9) and "сдвинулись с места" in seen["что дальше"],
+             f"{spoil.__doc__.split(';')[0]} Сдвиг виден у девяти — линия не закрывается")
     must(not little["линия закрывается"], "«нет» без провала линию не закрывает")
     # что дальше: после данных этого не толкуют
     words = {(what, much): judged(how, {}, unused(much), count=12)["что дальше"] for what, how in (("да", {"cheap": 0.5}), ("провал", {}), ("нет", {"cheap": 0.8})) for much in (8, 7)}
@@ -160,6 +175,47 @@ def main() -> None:
     except SystemExit as error:
         told = "p-" in str(error)
     must(told, "без суда по плёнке вердикта нет")
+
+    # остановка после первых четырёх: мало кусков и мало целых прогонов — разные исходы
+    with tempfile.TemporaryDirectory() as held:
+        first, said = tally.planned("первые"), []
+        for number, ends in enumerate(("+---", "++--", "!!!!", "+!--", "-!--", "--!!", "+--!")):       # кусок в деле, без куска, сорвался
+            for prog, end in zip(first, ends):
+                folder = Path(held, str(number), f"{prog}-kit-1")
+                folder.mkdir(parents=True)
+                (folder / "run.json").write_text(json.dumps({"программа": prog, "ветвь": "kit", "повтор": 1, "конец": "сбой API" if end == "!" else "модель закончила", "куски": {"json": "x"} if end != "-" else {}}))
+            done = subprocess.run([sys.executable, "-B", str(HERE / "tally.py"), "used", str(Path(held, str(number))), "--least", "2"], capture_output=True, text=True)
+            said.append((done.returncode, (done.stdout.splitlines()[1:] or [""])[0].partition(":")[0], [prog for prog in first if prog in done.stdout.partition("без целого прогона остались")[2]] == [prog for prog, end in zip(first, ends) if end == "!"]))
+        few, fell = (4, "ОСТАНОВКА"), (4, "ОСТАНОВКА ИЗ-ЗА СРЫВОВ")
+        must([line[:2] for line in said] == [few, (0, ""), fell, fell, few, fell, fell] and all(line[2] for line in said if line[:2] == fell), f"остановка: мало кусков или мало целых прогонов: {[line[:2] for line in said]}")
+
+    # очередь: предел 1,2 доллара и по 0,25 на прогон — кошелёк не обрывает никого, места тратится столько, сколько есть
+    def queue(limit: float, count: int, price, until: float = float("inf")) -> tuple[list[str], list[str], float]:
+        purse, done, skipped, draw = Purse(limit), [], [], random.Random(f"{limit}/{count}")
+        turn, costs = lead.Turn(purse, 0.27, until), [price(draw) for _ in range(count)]
+
+        def one(number: int) -> None:
+            who = f"p{number}-kit-1"
+            if turn.come(who):
+                skipped.append(who)
+                return
+            try:
+                for _ in range(5):
+                    purse.hold(costs[number] / 5, who)
+                    time.sleep(0.001)
+                    purse.settle(costs[number] / 5, costs[number] / 5, who, "вызов")
+                done.append(who)
+            finally:
+                turn.gone(who)
+        with ThreadPoolExecutor(4) as pool:
+            list(pool.map(one, range(count)))
+        return done, skipped, purse.spent
+    full = [queue(limit, count, lambda draw: 0.266) for limit, count in ((1.2, 4), (1.0, 4), (5.2, 20), (5.6, 20), (0.2, 3))]
+    must([(len(done), len(skipped)) for done, skipped, _ in full] == [(4, 0), (3, 1), (19, 1), (20, 0), (0, 3)], f"очередь: каждый начатый прогон доходит до своего предела: {[(len(done), len(skipped), round(spent, 3)) for done, skipped, spent in full]}")
+    some = [queue(1.0 + number / 20, 12, lambda draw: draw.uniform(0.02, 0.266)) for number in range(20)]
+    must(all(len(done) + len(skipped) == 12 and (not skipped or 1.0 + number / 20 - spent < 0.27) for number, (done, skipped, spent) in enumerate(some)), f"очередь: пропущено, только если денег не осталось и на один прогон: {[(len(done), len(skipped)) for done, skipped, _ in some]}")
+    late = queue(9, 5, lambda draw: 0.1, until=0)
+    must((late[0], len(late[1]), late[2]) == ([], 5, 0), "очередь: срок вышел — не начинается ни один")
 
     # что ставить после прежних папок
     with tempfile.TemporaryDirectory() as held:

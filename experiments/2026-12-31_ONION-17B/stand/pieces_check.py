@@ -62,6 +62,12 @@ def main() -> None:
     must({"main.rs": linked + "json;\nfn main() {}\n"}, [], ["json"], "подключён прямо из папки базы, но не позван")
     must({"main.rs": 'include!("/kit/src/args.rs");\nfn main() { parse(); }\n// include!("/kit/src/json.rs");\n'}, ["args"], [], "вклеен из папки базы")
 
+    must({"main.rs": '/* include!("/kit/src/json.rs"); */\n/*\n#[path = "/kit/src/args.rs"]\nmod args;\n*/\nfn main() { args::parse(); }\n'}, [], [], "то же в примечании между /* и */")
+    must({"main.rs": '#[path = "/kit/src/lib.rs"]\nmod lib2;\n#[path = "kit/src/own.rs"]\nmod own;\nfn main() { lib2::go(); own::go(); }\n', "kit/src/own.rs": "pub fn go() {}\n"}, [], [], "ни список кусков lib.rs, ни своя папка kit/src — не куски")
+    must({"main.rs": '#[path = "pieces/args.rs"]\nmod args;\nfn main() { args::parse(); }\n', "pieces/args.rs": args}, ["args"], [], "копия в своей папке, подключена через path")
+    must({"main.rs": "mod pieces {\n    #[allow(dead_code)]\n    pub mod args;\n    pub mod diag;\n}\nfn main() { pieces::args::parse(); }\n", "pieces/args.rs": args, "pieces/diag.rs": diag}, ["args"], ["diag"], "копии в папке, подключены внутри mod { }")
+    must({"main.rs": '#[path = "../../outside.rs"]\nmod args;\n#[path = "a\0b.rs"]\nmod b;\nfn main() {}\n'}, [], [], "дорога наружу и негодное имя не роняют")
+
     plain = [run / "program" for name in ("onion17b_pilot", "onion17b_pilot2", "onion17b_pilot3", "onion17b_pilot2b") for run in sorted((OUT / name / "runs").glob("*-*-*")) if (run / "program").is_dir()]
     loud = {str(work.relative_to(OUT)): seen for work in plain if (seen := count(work)) != ({}, [])}
     print("сошлось " if len(plain) == 32 and not loud else "НЕ СОШЛОСЬ", f"программ проб {len(plain)}, кусков в них нет: {loud or 'молчит'}")

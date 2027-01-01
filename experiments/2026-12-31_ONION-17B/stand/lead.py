@@ -12,9 +12,10 @@ import json
 import os
 import random
 import sys
+import threading
 import time
 import traceback
-from collections import defaultdict
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -26,6 +27,8 @@ import kit  # noqa: E402
 import tally  # noqa: E402
 import total  # noqa: E402
 from purse import Purse  # noqa: E402
+
+LAST = 0.02  # долларов сверх предела прогона: последний ответ оплачивается целиком
 
 
 def queue(progs: list[str], arms: list[str], repeats: list[int]) -> list[tuple[str, str, int]]:
@@ -47,6 +50,35 @@ def rest(work: list[tuple[str, str, int]], folders: list[Path]) -> list[tuple[st
             ends[place.name].append(record.exists() and json.loads(record.read_text())["конец"] not in tally.SPOILED)
     lost = {who.partition("-")[0] for who, good in ends.items() if len(good) > 1 and not any(good)}
     return [item for item in work if item[0] not in lost and not any(ends["-".join(map(str, item))])]
+
+
+class Turn:
+    """Кому начинать. Прогон начинается, только если денег хватит и ему, и всем идущим до их предела: иначе кошелёк оборвал бы под конец не один прогон, а сразу все идущие."""
+
+    def __init__(self, purse: Purse, most: float, until: float) -> None:
+        self.purse, self.most, self.until, self.flying, self.gate = purse, most, until, set(), threading.Condition()
+
+    def fits(self) -> bool:
+        with self.purse.lock:
+            paid = Counter()
+            for row in self.purse.rows:
+                paid[row["кто"]] += row["цена"]
+            return self.purse.spent + sum(max(self.most - paid[who], 0.0) for who in self.flying) + self.most <= self.purse.limit
+
+    def come(self, who: str) -> str:
+        """Ждёт, пока денег не хватит на всех: идущие могут кончить и дешевле. Пустая строка — начинай, иначе — что кончается."""
+        with self.gate:
+            while self.flying and not self.fits():
+                self.gate.wait()
+            if why := "время" if time.time() > self.until else "" if self.fits() else "счёт":
+                return why
+            self.flying.add(who)
+            return ""
+
+    def gone(self, who: str) -> None:
+        with self.gate:
+            self.flying.discard(who)
+            self.gate.notify_all()
 
 
 def client(asked: argparse.Namespace, stand_of) -> object:
@@ -90,23 +122,27 @@ def main() -> None:
     work, fell = rest(queue(progs, asked.arms.split(","), [int(number) for number in asked.repeats.split(",")]), asked.done), []
     print(f"прогонов {len(work)}, предел {purse.limit:.4f}, модель {'заглушка ' + asked.stub if asked.stub else stand.model}", flush=True)
 
+    turn = Turn(purse, stand.max_cost + LAST, asked.until)
+
     def one(item: tuple[str, str, int]) -> None:
-        if purse.spent + stand.max_cost / 2 > purse.limit or time.time() > asked.until:
-            print("пропуск, кончается", "время:" if time.time() > asked.until else "счёт:", *item, flush=True)
+        who = "-".join(map(str, item))
+        if why := turn.come(who):
+            print(f"пропуск, кончается {why}:", *item, flush=True)
             return
         try:
             row = bench.run(stand, *item)
             if row["конец"] in tally.SPOILED:
-                fell.append("-".join(map(str, item)))
+                fell.append(who)
                 print("СОРВАЛСЯ:", *item, row["конец"], row["ошибка"], flush=True)
             print(f"{time.strftime('%H:%M:%S', time.gmtime())} {item[0]:12} {item[1]:7} {item[2]} | {row['цена']:.4f} $ | "      # промахов здесь нет: их показывает только счёт в самом конце
                   f"вызовов {row['использовано вызовов инструментов']}, счетов {row['счетов']}, уговоров {row['уговоров']} | строк {row['строк']} | кадров {row['кадров']} | {row['конец']} | пакеты {' '.join(row['пакеты'])} | куски в деле {' '.join(row['куски']) or '—'}, без дела {' '.join(row['куски без дела']) or '—'}", flush=True)
         except Exception:  # сбой стенда не должен унести остальные прогоны; tally.py его покажет
-            who = "-".join(map(str, item))
             fell.append(who)
             (asked.out / who).mkdir(exist_ok=True)
             (asked.out / who / "fell.txt").write_text(traceback.format_exc())
             print("СБОЙ СТЕНДА", *item, traceback.format_exc()[-1500:], flush=True)
+        finally:
+            turn.gone(who)
 
     with ThreadPoolExecutor(asked.threads) as pool:
         list(pool.map(one, work))
