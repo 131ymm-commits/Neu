@@ -1,0 +1,52 @@
+19:41:55
+Unable to find image 'python:3.13-slim' locally
+3.13-slim: Pulling from library/python
+95e67d9a68c4: Pulling fs layer
+44740977dfa3: Pulling fs layer
+6412bac4b93d: Pulling fs layer
+4eff9693f143: Pulling fs layer
+95e67d9a68c4: Download complete
+6412bac4b93d: Download complete
+44740977dfa3: Download complete
+4eff9693f143: Download complete
+745ddc684fd3: Download complete
+5e8388030393: Download complete
+95e67d9a68c4: Pull complete
+44740977dfa3: Pull complete
+6412bac4b93d: Pull complete
+4eff9693f143: Pull complete
+Digest: sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+Status: Downloaded newer image for python:3.13-slim
+docker.io/library/rust:1.101-bookworm
+rust@sha256:2c873f08f668851095c2df73442a1a3097ba696d5a3ad46b05b52b69cf6b2e19
+пакетов 615 | в списке для пишущего 58
+debconf: delaying package configuration, since apt-utils is not installed
+19:43:17
+cprepro-crates-1 вызовов 86 кадров 22
+19:44:39
+cprepro-crates-1 кадр 1 из 22 0.0 0.0
+cprepro-crates-1 кадр 2 из 22 0.0111 0.0
+cprepro-crates-1 кадр 3 из 22 0.0118 0.0
+cprepro-crates-1 кадр 4 из 22 0.0268 0.0
+cprepro-crates-1 кадр 5 из 22 0.0313 0.0
+cprepro-crates-1 кадр 6 из 22 0.0331 0.0
+cprepro-crates-1 кадр 7 из 22 0.0484 0.0
+cprepro-crates-1 кадр 8 из 22 0.0687 0.0
+cprepro-crates-1 кадр 9 из 22 0.0735 0.0
+cprepro-crates-1 кадр 10 из 22 0.0786 0.0
+cprepro-crates-1 кадр 11 из 22 0.0833 0.2956
+cprepro-crates-1 кадр 12 из 22 0.0912 0.0
+cprepro-crates-1 кадр 13 из 22 0.0961 0.2574
+cprepro-crates-1 кадр 14 из 22 0.0968 0.3103
+cprepro-crates-1 кадр 15 из 22 0.0985 0.3176
+cprepro-crates-1 кадр 16 из 22 0.0997 0.2588
+cprepro-crates-1 кадр 17 из 22 0.1024 0.2603
+cprepro-crates-1 кадр 18 из 22 0.104 0.3162
+cprepro-crates-1 кадр 19 из 22 0.1064 0.3324
+cprepro-crates-1 кадр 20 из 22 0.1136 0.3544
+cprepro-crates-1 кадр 21 из 22 0.1308 0.3691
+cprepro-crates-1 кадр 22 из 22 0.1325 0.3691
+cprepro-crates-1 рекорды [[0.0, 0.0, 0.0], [0.0833, 0.2956, 0.2825], [0.0968, 0.3103, 0.2984], [0.0985, 0.3176, 0.3032], [0.1064, 0.3324, 0.3206], [0.1136, 0.3544, 0.3444], [0.1308, 0.3691, 0.3587]] приговор последнему 
+19:45:32
+rates-1 рекорды [[0.0, 0.0, 0.0], [0.0833, 0.2956, 0.2825], [0.0968, 0.3103, 0.2984], [0.0985, 0.3176, 0.3032], [0.1064, 0.3324, 0.3206], [0.1136, 0.3544, 0.3444], [0.1308, 0.3691, 0.3587]] приговор последнему 
+19:45:32
