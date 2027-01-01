@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 import lead  # noqa: E402
 import tally  # noqa: E402
 
@@ -177,6 +179,19 @@ def main() -> None:
         must(seen["база окупится через программ"] == times and near(seen["промахи с базой, если её цену вычесть из денег программы"]["база на 2 программ"], left) and near(seen["промахи простой ветви в конце"], 0.3), f"база за {digest} доллара окупится через {seen['база окупится через программ']} программ")
     line = seen["промахи по мере трат"]
     must(near(line["0.04"]["crates"], 0.9) and near(line["0.04"]["kit"], 1) and near(line["0.05"]["kit"], 0.4) and near(line["0.10"]["kit"], 0.2) and near(line["0.12"]["crates"], 0.3), f"промахи по мере трат: {line['0.05']}, {line['0.10']}")
+    # в папке стенда ONION-01 есть файлы с теми же именами: стенд обязан брать свои
+    strange = {name: module.__file__ for name, module in sys.modules.items() if (HERE / f"{name}.py").exists() and Path(module.__file__).resolve() != HERE / f"{name}.py"}
+    must("total" in sys.modules and not strange, f"модули стенда — из его папки; чужие: {strange}")
+    # второе звено основного прогона — настоящий lead.py, как его зовёт main.sh: всё удалось с первого раза, повторять нечего, предел — без денег первого звена
+    with tempfile.TemporaryDirectory() as folder:
+        place = Path(folder)
+        for prog in tally.planned()[:4]:
+            (place / "first" / f"{prog}-kit-1").mkdir(parents=True)
+            (place / "first" / f"{prog}-kit-1" / "run.json").write_text('{"конец": "модель закончила"}')
+        (place / "first" / "purse.json").write_text('{"потрачено": 1.0, "строки": []}')
+        (place / "programs.json").write_text("{}")
+        done = subprocess.run([sys.executable, "-B", str(HERE / "lead.py"), "write", str(place / "first2"), "--on", "первые", "--arms", "kit", "--repeats", "1", "--limit", "1.8", "--kit", str(place), "--stub", "cat", "--done", str(place / "first")], capture_output=True, text=True)
+        must(not done.returncode and "прогонов 0, предел 0.8000" in done.stdout, f"второе звено после удачного первого: {done.stdout.splitlines()[:1]} {done.stderr[-300:]}")
     sys.exit(bool(wrong))
 
 

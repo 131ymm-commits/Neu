@@ -8,7 +8,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OLD = HERE.parents[1] / "2026-12-25_ONION-01" / "bench"
-sys.path.insert(0, str(OLD))
+sys.path[:0] = [str(HERE), str(OLD)]          # сначала свои: в старом стенде есть файлы с теми же именами (total.py)
 from box import Docker, _run  # noqa: E402
 
 SECONDS = 180
