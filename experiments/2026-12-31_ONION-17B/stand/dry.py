@@ -119,10 +119,10 @@ def main() -> None:
     line = later("reuse", *pieces)
     must(sorted(line) == sorted(rows) and not any("расходится" in one for one in line.values()) and all(len(one["состояния"]) == rows[who]["кадров"] for who, one in line.items()), f"состояния программ с базой: {({who: one['состояния'] for who, one in line.items()})}")
     write("spy", ["sed", "numfmt", "cprepro"], "--arms", "crates,kit", *pieces)
-    parts, rows = {"main_a": "первые", "main_b": "остальные"}, {}
-    for name, which in parts.items():
-        rows |= write("cat", [which], "--arms", "crates,kit", *pieces, "--cost", "0.25", "--calls", "250", name=name)
-    must(not enough("main_a", 2), "правило остановки: кусков нет ни у одной программы — второе задание не начнётся")
+    parts, rows = {"main_a": ("первые", "kit"), "main_b": ("первые", "crates"), "main_c": ("остальные", "crates,kit")}, {}
+    for name, (which, arms) in parts.items():
+        rows |= write("cat", [which], "--arms", arms, *pieces, "--cost", "0.25", "--calls", "250", name=name)
+    must(not enough("main_a", 2), "правило остановки: кусков нет ни у одной программы — второе и третье задания не начнутся")
     line = later("main", *pieces, "--threads", "4", of=tuple(parts))
     must(sorted(line) == sorted(rows) and len(rows) == 2 * len(plan["проверка"]), f"суд по плёнке основного прогона: {len(line)} из {len(rows)}")
     must(not any("расходится" in one for one in line.values()), f"расходятся с прогоном: {({who: one['расходится'] for who, one in line.items() if 'расходится' in one})}")
