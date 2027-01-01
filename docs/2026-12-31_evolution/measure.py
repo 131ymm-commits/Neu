@@ -11,6 +11,8 @@ import re
 import subprocess
 import sys
 from collections import Counter, defaultdict
+from math import comb
+from pathlib import Path
 
 
 def git(*args: str) -> str:
@@ -41,7 +43,7 @@ def rules() -> dict:
     today = points(text)
     now = [words(point) for point in today]
     gone = [f"{day}: {point[:200]}" for point, day in born.items() if not alive(point, now)]
-    quotes = [point for point in today if re.match(r"(- )?\*?.{0,90}?\*\*Слова автора", point)]
+    author = sum(len(quote) for line in text.splitlines() if re.search(r"[Сс]лов[ао]?в? автора|решени[ея] автора", line) for quote in re.findall(r"«([^»]{8,})»", line))
     return {
         "по дням": days,
         "разных текстов пункта за всё время": len(born),
@@ -52,8 +54,7 @@ def rules() -> dict:
         "сейчас пунктов": len(today),
         "строк в файле": len(text.splitlines()),
         "знаков в самой длинной строке": max(map(len, text.splitlines())),
-        "пунктов, которые начинаются словами автора с датой": len(quotes),
-        "их доля в знаках файла": round(sum(map(len, quotes)) / len(text), 3),
+        "доля знаков — слова автора в кавычках": round(author / len(text), 3),
         "пунктов, где назван скрипт или устройство заданий": sum(bool(re.search(r"\.(py|js|sh|yml|json)\b", point)) for point in today),
     }
 
@@ -92,6 +93,7 @@ def claims() -> dict:
         "в тексте названа модель Claude": len(bound),
         "из них подтверждено": sum(now[name].get("status") == "подтверждено" for name in bound),
         "какая модель в скольких": dict(models.most_common()),
+        "названы Opus 5.5 или Sonnet 5.5": sum(bool(re.search(r"(?i)\b(opus|sonnet) 5\.5", row.get("text", ""))) for row in now.values()),
         "названо поколение 5.6": sum("5.6" in row.get("text", "") for row in now.values()),
         "система Neu против одной головы (C-014)": {"статус": now["C-014"]["status"], "записано": now["C-014"]["ts"][:10]},
     }
@@ -108,8 +110,28 @@ def errors() -> dict:
     return {"записей об ошибках": len(records), "из них со ссылкой на настоящий коммит": sum(any(name[:7] in real for name in names) for names in named)}
 
 
+def folders() -> dict:
+    """Папки опытов без отчёта — по той же сводке, что видна в начале каждой сессии."""
+    brief = subprocess.run([sys.executable, "-B", "tools/ledger.py", "brief"], capture_output=True, text=True, check=True).stdout
+    line = next(line for line in brief.splitlines() if "без отчёта" in line)
+    return {"папок с опытами": sum(path.is_dir() for path in Path("experiments").glob("20*")), "без отчёта, вместе с идущим сейчас": len(re.findall(r"20\d\d-\d\d-\d\d_", line))}
+
+
+def exam(count: int, differ: float, gap: float) -> float:
+    """Как часто парное сравнение двух сводов на count отрывках заметит разницу gap, если они расходятся в доле differ отрывков (точный критерий Мак-Немара, 5 %)."""
+    better = (differ + gap) / 2 / differ
+    seen = 0.0
+    for split in range(1, count + 1):
+        weight = comb(count, split) * differ ** split * (1 - differ) ** (count - split)
+        for wins in range(split + 1):
+            if 2 * sum(comb(split, one) for one in range(min(wins, split - wins) + 1)) / 2 ** split <= 0.05:
+                seen += weight * comb(split, wins) * better ** wins * (1 - better) ** (split - wins)
+    return round(seen, 2)
+
+
 def main() -> None:
-    result = {"коммит": git("rev-parse", "--short", "HEAD").strip(), "свод правил": rules(), "уборка": cleaning(), "реестр утверждений": claims(), "журнал ошибок": errors()}
+    result = {"коммит": git("rev-parse", "--short", "HEAD").strip(), "свод правил": rules(), "уборка": cleaning(), "реестр утверждений": claims(), "журнал ошибок": errors(), "папки опытов": folders(),
+              "экзамен на отрывках, расхождений 30 %": {f"{count} отрывков, разница {gap:.0%}": exam(count, 0.3, gap) for count in (40, 80) for gap in (0.1, 0.2)}}
     with open(sys.argv[1], "w") as out:
         json.dump(result, out, ensure_ascii=False, indent=1)
         out.write("\n")

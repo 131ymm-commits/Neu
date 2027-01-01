@@ -1,7 +1,7 @@
 {
- "мест": 71,
- "нашлось": 71,
- "работ": 24,
+ "мест": 111,
+ "нашлось": 111,
+ "работ": 33,
  "места": [
   {
    "работа": "https://arxiv.org/abs/2403.14064",
@@ -133,12 +133,6 @@
    "работа": "https://arxiv.org/abs/2603.20396",
    "что утверждаем": "примерно вдвое на ступень",
    "место": "0.95, and 1.10 bits per level in October 2024, 2025, and 2026",
-   "нашлось": true
-  },
-  {
-   "работа": "https://arxiv.org/abs/2603.20396",
-   "что утверждаем": "глубина 362",
-   "место": "The maximum depth is 362",
    "нашлось": true
   },
   {
@@ -305,12 +299,6 @@
   },
   {
    "работа": "https://arxiv.org/abs/2611.38669",
-   "что утверждаем": "прежними остались сами теоремы",
-   "место": "are the fixed statements of the challenge",
-   "нашлось": true
-  },
-  {
-   "работа": "https://arxiv.org/abs/2611.38669",
    "что утверждаем": "девять имён общие всем трём версиям",
    "место": "nine full names common to all three versions",
    "нашлось": true
@@ -365,12 +353,6 @@
   },
   {
    "работа": "https://arxiv.org/abs/2610.14216",
-   "что утверждаем": "слабой +67, сильной +6, от −3 до +14",
-   "место": "gained +5.6 points [−2.8, +13.9] where it had gained +66.7",
-   "нашлось": true
-  },
-  {
-   "работа": "https://arxiv.org/abs/2610.14216",
    "что утверждаем": "на настоящем проекте учиться нечему",
    "место": "the agent was rarely corrected, so nothing recurred and the loop kept nothing",
    "нашлось": true
@@ -401,12 +383,6 @@
   },
   {
    "работа": "https://arxiv.org/abs/2605.22148",
-   "что утверждаем": "без присмотра хуже пустого",
-   "место": "growing until injecting a skill scores worse than injecting nothing",
-   "нашлось": true
-  },
-  {
-   "работа": "https://arxiv.org/abs/2605.22148",
    "что утверждаем": "выгоняли поспешно — хуже пустого",
    "место": "it drives it to −0.019 ± 0.010, below the no- skill control",
    "нашлось": true
@@ -427,6 +403,270 @@
    "работа": "https://arxiv.org/abs/2605.10039",
    "что утверждаем": "размер не влияет",
    "место": "None of the four structural variables or three two-way interactions in the design produces a detectable contrast",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2001.04301",
+   "что утверждаем": "недостатки были теорией, а стали главной помехой",
+   "место": "have elevated once-theoretical limitations of existing typeclass resolution procedures into major impediments to ongoing progress",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2001.04301",
+   "что утверждаем": "экспоненциальное время",
+   "место": "exponential running times in the presence of diamonds",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2001.04301",
+   "что утверждаем": "написано для Lean 4",
+   "место": "We have implemented our procedure for the upcoming version (v4) of Lean",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2508.21593",
+   "что утверждаем": "код Lean 3 с Lean 4 несовместим",
+   "место": "there is no backwards compatibility",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2403.14064",
+   "что утверждаем": "прежнее доказательство прямо не подходит",
+   "место": "no longer directly applicable",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/math/9404236",
+   "что утверждаем": "надёжность держится не на проверке по шагам",
+   "место": "the reliability does not primarily come from mathematicians formally checking formal arguments",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/math/9404236",
+   "что утверждаем": "опубликованные, но заведомо неверные теоремы",
+   "место": "published theorems that were generally known to be false",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2311.00007",
+   "что утверждаем": "с начала XX века",
+   "место": "Since the early twentieth century, it has been understood that mathematical definitions and proofs can be represented in formal systems",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2603.20396",
+   "что утверждаем": "сырое доказательство: глубина 456, запись 110",
+   "место": "1,035,453 456 110",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2603.20396",
+   "что утверждаем": "переписанное удобочитаемо: 453 и 95",
+   "место": "23,838 453 95",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2603.20396",
+   "что утверждаем": "переписанное сжато: 432 и 47",
+   "место": "10,968 432 47",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2603.20396",
+   "что утверждаем": "Mathlib: 360 и 40",
+   "место": "360–361 40",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2611.38669",
+   "что утверждаем": "условия задачи общие всем версиям",
+   "место": "are the fixed statements of the challenge",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2611.38669",
+   "что утверждаем": "из 5 507 нужных уцелели 17",
+   "место": "used from at least 100 other modules, 17 survived",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2611.38669",
+   "что утверждаем": "как переписывали, не опубликовано",
+   "место": "rewriting was produced, and how the work was divided",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2611.38669",
+   "что утверждаем": "как переписывали, не опубликовано (продолжение)",
+   "место": "is not public, and we make no",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2611.38553",
+   "что утверждаем": "Lean начат в 2013 году",
+   "место": "begun by de Moura in 2013",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2009.06489",
+   "что утверждаем": "побеждает то, что подошло к железу",
+   "место": "when a research idea wins because it is suited to the available software and hardware and not because the idea is superior",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2001.08361",
+   "что утверждаем": "ошибка падает по степенному закону",
+   "место": "The loss scales as a power-law with model size, dataset size, and the amount of compute used for training",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2202.07785",
+   "что утверждаем": "ошибка предсказуема, умения — нет",
+   "место": "unpredictable specific capabilities, inputs, and outputs",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2203.02155",
+   "что утверждаем": "1,3 миллиарда понравились больше 175",
+   "место": "outputs from the 1.3B parameter InstructGPT model are preferred to outputs from the 175B GPT-3",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2501.12948",
+   "что утверждаем": "рассуждение — без образцов от людей",
+   "место": "obviating the need for human-labeled reasoning trajectories",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2501.12948",
+   "что утверждаем": "обогнала на проверяемых задачах",
+   "место": "superior performance on verifiable tasks such as mathematics, coding competitions, and STEM fields, surpassing its counterparts",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2210.10760",
+   "что утверждаем": "слишком стараться для судьи-подобия вредно",
+   "место": "optimizing its value too much can hinder ground truth performance",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2210.10760",
+   "что утверждаем": "роль человека играла модель",
+   "место": "reward model plays the role of humans",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2606.13763",
+   "что утверждаем": "завышали на 200–1100 Эло",
+   "место": "is biased 200 Elo–1100 Elo above the external Elo assessment",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2606.13763",
+   "что утверждаем": "с чужим мерилом — с 1415 до 1798",
+   "место": "from 1415 ± 65 Elo to 1798 ± 82 Elo",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2604.11088",
+   "что утверждаем": "больше пяти тысяч прогонов",
+   "место": "the total exceeds 5,000 agent runs",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2604.11088",
+   "что утверждаем": "запреты помогают, предписания мешают",
+   "место": "every individually beneficial rule is a negative constraint",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2604.11088",
+   "что утверждаем": "3 из 3 и 4 из 4",
+   "место": "3 negatives all shaping, 4 positives all distortin",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2604.11088",
+   "что утверждаем": "запретов модель знать не может",
+   "место": "reflect human or organizational priorities",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2604.11088",
+   "что утверждаем": "не резать с размаху",
+   "место": "Do not over-prune",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2606.13174",
+   "что утверждаем": "только нужные правила — 54 против 55",
+   "место": "(54.0% versus 55.0%)",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2606.13174",
+   "что утверждаем": "требования одного человека",
+   "место": "from a single user’s historical coding-agent interactions",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2605.29668",
+   "что утверждаем": "по вкусу модели — 71",
+   "место": "reaching 70.8% (proposer)",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2605.29668",
+   "что утверждаем": "где действия открытые, пользы нет",
+   "место": "no gain beyond seed noise on OS Interaction",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2610.14216",
+   "что утверждаем": "CLAUDE.md не меряет",
+   "место": "constant files such as CLAUDE.md, which Cortex never measures",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2610.14216",
+   "что утверждаем": "21 → 88 и 89 → 94",
+   "место": "already 88.9%, against 20.8% under Claude Haiku 4.5, and the harness raised it to 94.4%",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2610.14216",
+   "что утверждаем": "правила «на вкус» не проверяли",
+   "место": "onventions that need judgement to check are not tested at all",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2610.14216",
+   "что утверждаем": "вредные правила не распознал",
+   "место": "where Cortex reached no verdict, even when a harmful rule broke a task that passed without it",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2605.22148",
+   "что утверждаем": "хуже пустого — один вариант из восьми",
+   "место": "The red row is the only setting landing below the no-skill control",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2605.22148",
+   "что утверждаем": "судья, засчитывающий провал за успех, не выгонит ничего",
+   "место": "or above retires nothing, at any sample size",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2511.12884",
+   "что утверждаем": "в одном проекте нарушений было 60,82 %",
+   "место": "a violation rate of 60.82%. Afterward, the rate dropped to 11.03%",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2511.12884",
+   "что утверждаем": "в другом — 20,17, стало 7,57",
+   "место": "the violation rate fell from 20.17%",
    "нашлось": true
   }
  ]
