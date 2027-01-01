@@ -13,7 +13,8 @@ FAR="$(git ls-tree -r --name-only FETCH_HEAD gha_out gha_par | paid)"; NEAR="$(g
 [ "$FAR" = "$NEAR" ] || { echo "платные задания и траты в ветке и в этом коммите разные:"; diff <(echo "$FAR") <(echo "$NEAR") || true; exit 1; }
 NAME="$(basename "$OUT")"
 case "$FAR" in *"gha_out/$NAME/"*) echo "имя занято: у задания уже есть траты"; exit 1;; esac
-[ "$(git rev-list --count FETCH_HEAD -- "gha_par/$NAME.sh")" = 1 ] || { echo "имя занято: файл задания уже меняли, прежний прогон мог заплатить и не сохранить записей"; exit 1; }
+# файл задания меняли: прежний прогон либо сорвался до первой платы — тогда журнал есть, а трат нет, — либо погиб вместе с записями
+[ "$(git rev-list --count FETCH_HEAD -- "gha_par/$NAME.sh")" = 1 ] || git cat-file -e "FETCH_HEAD:gha_out/$NAME/log.txt" 2> /dev/null || { echo "имя занято: прежний прогон мог заплатить и не сохранить записей"; exit 1; }
 python3 "$E/stand/total.py" "$NAME"
 python3 -m pip install -q --disable-pip-version-check anthropic==2.25.0; python3 -m pip freeze > "$OUT/freeze.txt"
 K=$(mktemp -d)
