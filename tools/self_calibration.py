@@ -793,6 +793,8 @@ ROWS = [
     ('ONION-17B', 'счетов больше одного, и перед каждым новым написана сводка', 'experiments/2026-12-31_ONION-17B/PILOT.md, В10 (до данных)', 'вероятность', 0.85, 1, 'experiments/2026-12-31_ONION-17B/pilot2.json'),
     ('ONION-17B', 'промахов повтора cprepro меньше 70 %', 'experiments/2026-12-31_ONION-17B/PILOT.md, В11 (до данных)', 'вероятность', 0.45, 1, 'experiments/2026-12-31_ONION-17B/pilot2.json'),
     ('ONION-17B', 'работу повтора кончат деньги или вызовы, а не модель', 'experiments/2026-12-31_ONION-17B/PILOT.md, В12 (до данных)', 'вероятность', 0.8, 0, 'experiments/2026-12-31_ONION-17B/pilot2.json'),
+    ('ONION-17B', 'в программе пятой пробы есть хотя бы один взятый кусок базы', 'experiments/2026-12-31_ONION-17B/PILOT.md, В13 (до данных)', 'вероятность', 0.85, 0, 'experiments/2026-12-31_ONION-17B/pilot2.json'),
+    ('ONION-17B', 'взятых кусков в пятой пробе не меньше двух', 'experiments/2026-12-31_ONION-17B/PILOT.md, В14 (до данных)', 'вероятность', 0.65, 0, 'experiments/2026-12-31_ONION-17B/pilot2.json'),
 ]
 
 

@@ -3,12 +3,14 @@
 
   turn_run.py ИТОГ --plan пилот --limit USD [--done ПАПКА …] [--hours 5]
 
-ИТОГ/calls.jsonl — строка на попытку: ключ «зерно|44|ветвь:усилие|роль», полный ответ, расход, цена. ИТОГ/flying.json — отправленные и ещё
-не полученные пакеты. ИТОГ/purse.json — счётчик трат: пока пакет в пути, на диске за ним записана худшая цена.
---done: готовые ответы прежних заданий не спрашиваются снова, их пакеты в пути это задание дожидается, их траты входят в --limit.
+ИТОГ — новая папка задания. calls.jsonl — строка на попытку: ключ «зерно|44|ветвь:усилие|роль», полный ответ, расход, цена.
+flying.json — пакеты, за которые ответов ещё нет; пакет записан туда до отправки. purse.json — траты; пока пакет в пути, за ним худшая цена.
+--done — папки всех прежних заданий, порядок не важен. Их ответы не спрашиваются снова, их пакеты в пути забирает это задание, их траты
+входят в --limit. Если кошельки не сходятся с ответами и пакетами в пути, задание не начинается.
+Пакеты погибшего задания, от которого не осталось папки, находятся по списку пакетов ключа: наши узнаём по меткам в ответах.
 
-Ответ окончателен, даже негодный. Заново спрашиваем только там, где ответа нет: сбой или остановка защитой модели — до четырёх попыток,
-как в ELEPHANT-01; четыре остановки защитой — пустой ответ, папка идёт дальше; четыре сбоя — задание останавливается.
+Ответ окончателен, даже негодный. Заново спрашиваем там, где ответа нет: до четырёх остановок защитой модели, как в ELEPHANT-01, — дальше
+пустой ответ, и папка идёт дальше; до четырёх сбоев — дальше задание встаёт.
 """
 from __future__ import annotations
 
@@ -17,9 +19,12 @@ import functools
 import gzip
 import json
 import os
+import re
 import sys
 import time
-from datetime import datetime, timezone
+from collections import Counter, defaultdict
+from collections.abc import Iterator
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import old  # noqa: F401
@@ -30,15 +35,26 @@ from purse import FIELDS, Purse, cost, worst
 
 MODEL = "claude-haiku-5-5"
 FILL, WORLD = 44, {"per_site": 20, "margin": [5, 40]}       # очень длинная папка теста ELEPHANT-01
-EFFORT = {"one": "high", "link": "medium", "turn-link": "medium", "turn-order": "medium"}
-MOST = {"one": 200_000}                                     # предел выхода; у остальных ветвей 128 тысяч, в ELEPHANT-01 самый длинный ответ — 132 тысячи
+EFFORT = {"one": "high", "link": "medium", "parts": "high", "turn": "medium"}
+MOST = {"one": 200_000, "parts": 200_000}                   # предел выхода; у остальных ветвей 128 тысяч, в ELEPHANT-01 самый длинный ответ — 132 тысячи
 LONG = "output-300k-2026-03-24"                             # без этой метки потолок пакета — 128 тысяч
 SHARE = 0.5                                                 # цена пакета — половина обычной
+PACK = 4.0                                                  # худшая цена одного пакета, долларов: больше не повиснет, что бы ни случилось с отправкой
 TRIES = 4
+SINCE = datetime(2027, 1, 1, tzinfo=timezone.utc)           # старше наших пакетов на этом ключе быть не может
+MARK = re.compile(r"(\d+)_(\d+)_(one|link|parts|turn)_(high|medium)_(\w+)")
 
 
 class Stop(Exception):
     pass
+
+
+def now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def say(*words) -> None:
+    print(f"{now():%H:%M:%S}", *words, flush=True)
 
 
 def tokens(text: str) -> int:
@@ -46,21 +62,21 @@ def tokens(text: str) -> int:
     return int(len(text) / (2.3 if len(text) > 100_000 else 1.5)) + 300
 
 
-def ready(t: dict, arm: str, answers: dict[str, str]) -> list[tuple[str, str]]:
-    """Вызовы ветви, для которых уже всё есть: [(роль, поручение)]. answers — {роль: текст ответа}."""
+def ready(t: dict, arm: str, answers: dict[str, str]) -> list[tuple[str, functools.partial]]:
+    """Вызовы ветви, для которых уже всё есть: [(роль, чем построить поручение)]. answers — {роль: текст ответа}."""
     *parts, last = T.roles(arm)
     notes = [P.parse_note(answers[role])[0] for role in parts if role in answers]
     if last in answers:
         return []
-    if arm == "one":
-        return [(last, P.one(t))]
+    if arm in ("one", "parts"):
+        return [(last, functools.partial(P.one if arm == "one" else T.parts, t))]
     if arm == "link":
         if len(notes) < len(parts):
-            return [(role, P.head(t, "link", j)) for j, role in enumerate(parts, 1) if role not in answers]
-        return [(last, P.chair(t, notes))]
+            return [(role, functools.partial(P.head, t, "link", j)) for j, role in enumerate(parts, 1) if role not in answers]
+        return [(last, functools.partial(P.chair, t, notes))]
     if len(notes) < len(parts):
-        return [(parts[len(notes)], T.turn(t, T.cut_of(arm), len(notes) + 1, notes))]
-    return [(last, T.end(t, notes))]
+        return [(parts[len(notes)], functools.partial(T.turn, t, len(notes) + 1, notes))]
+    return [(last, functools.partial(T.end, t, notes))]
 
 
 def read(folder: Path) -> list[dict]:
@@ -85,136 +101,256 @@ def taken(answer) -> dict:
 class Run:
     def __init__(self, out: Path, purse: Purse, api, done: list[Path], sleep=time.sleep) -> None:
         self.out, self.purse, self.api, self.sleep = out, purse, api, sleep
-        self.answers, self.tries, self.flying = {}, {}, {}      # ключ → текст; ключ → число попыток; номер пакета → {метка вызова: …}
-        for folder in (*done, out):
+        self.answers, self.tries, self.flying, self.known = {}, defaultdict(Counter), {}, set()     # ключ → текст; ключ → {исход: сколько}; пакеты в пути; пакеты, чьи ответы есть
+        paid = was = 0.0
+        for folder in done:
             for row in read(folder):
-                self.tries[row["key"]] = max(self.tries.get(row["key"], 0), row["attempt"])
-                if row["status"] == "ответ":
-                    self.answers.setdefault(row["key"], row["result"])
-            if (folder / "flying.json").exists():
-                self.flying = json.loads((folder / "flying.json").read_text())      # последнее задание знает всё, что в пути
+                self.count(row)
+                paid += row["cost"]
+            self.flying |= json.loads((folder / "flying.json").read_text())
+            was += json.loads((folder / "purse.json").read_text())["потрачено"]
+        self.flying = {name: batch for name, batch in self.flying.items() if name not in self.known}
+        owed = paid + sum(batch["худшая цена"] for batch in self.flying.values())
+        if abs(owed - was) > 1e-3:
+            raise Stop(f"счёт не сходится: по кошелькам {was:.4f}, по ответам и пакетам в пути {owed:.4f}. Не названа чья-то папка или пропал пакет")
         self.save()
+
+    def count(self, row: dict) -> None:
+        self.tries[row["key"]][row["status"]] += 1
+        self.known.add(row["batch"])
+        if row["status"] == "ответ":
+            assert row["key"] not in self.answers, f"два ответа на один вызов: {row['key']}"
+            self.answers[row["key"]] = row["result"]
 
     def save(self) -> None:
         place = self.out / "flying.json"
         place.with_suffix(".tmp").write_text(json.dumps(self.flying, ensure_ascii=False, indent=0))
         os.replace(place.with_suffix(".tmp"), place)
 
-    def write(self, key: str, call: dict, row: dict) -> None:
-        row = {"key": key, "effort": key.split("|")[2].split(":")[1], "model": MODEL, "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-               "attempt": call["attempt"], "prompt_sha256": call["sha"], "prompt_chars": call["chars"], **row}
+    def write(self, rows: list[dict]) -> None:
         with open(self.out / "calls.jsonl", "a", encoding="utf-8") as file:
-            file.write(json.dumps(row, ensure_ascii=False) + "\n")
-        self.tries[key] = call["attempt"]
-        if row["status"] == "ответ":
-            self.answers[key] = row["result"]
+            file.write("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows))
+        for row in rows:
+            self.count(row)
 
-    def wanted(self, plan: dict[str, list[int]]) -> list[tuple[str, str, int]]:
-        """Вызовы, которые можно отправить сейчас, по порядку папок: [(ключ, поручение, предел выхода)]."""
-        busy, calls = {call["key"] for batch in self.flying.values() for call in batch.values()}, []
+    # ---------- отправка ----------
+
+    def wanted(self, plan: dict[str, list[int]]) -> Iterator[tuple[str, str, int]]:
+        """Вызовы, которые можно отправить сейчас, по порядку папок: (ключ, поручение, предел выхода). Поручения строятся по одному: вместе они заняли бы полгигабайта."""
+        busy = {call["key"] for batch in self.flying.values() for call in batch["вызовы"].values()}
         for seed in sorted({seed for seeds in plan.values() for seed in seeds}):
             for arm, seeds in plan.items():
                 start = f"{seed}|{FILL}|{arm}:{EFFORT[arm]}|"
                 if seed in seeds and start + T.roles(arm)[-1] not in self.answers:
                     have = {role: self.answers[start + role] for role in T.roles(arm) if start + role in self.answers}
-                    calls += [(start + role, prompt, MOST.get(arm, 128_000)) for role, prompt in ready(task(seed), arm, have) if start + role not in busy]
-        return calls
+                    for role, build in ready(task(seed), arm, have):
+                        if start + role not in busy:
+                            yield start + role, build(), MOST.get(arm, 128_000)
 
-    def send(self, calls: list[tuple[str, str, int]]) -> bool:
-        """Отправить по порядку столько, сколько влезает в остаток денег при худшей цене: папка целиком — отдельным пакетом, она считается дольше."""
-        room, chosen = self.purse.limit - self.purse.spent, {True: [], False: []}
-        for key, prompt, most in calls:
-            price = worst(MODEL, tokens(prompt), most) * SHARE
+    def send(self, plan: dict[str, list[int]]) -> tuple[int, bool]:
+        """Отправить по порядку столько, сколько влезает в остаток денег при худшей цене. Папка целиком считается дольше, поэтому едет отдельно.
+        Ответ: сколько пакетов ушло и осталось ли что-то ждать денег."""
+        packs, sent, short = {True: [], False: []}, 0, False
+        room = self.purse.limit - self.purse.spent
+        for key, prompt, most in self.wanted(plan):
+            price, pack = worst(MODEL, tokens(prompt), most) * SHARE, packs[most > 128_000]
             if price > room:
+                short = True
                 break
+            if pack and sum(row[-1] for row in pack) + price > PACK:
+                self.post(pack[:])
+                pack.clear()
+                sent += 1
+            pack.append((key, prompt, most, price))
             room -= price
-            chosen["|one:" in key].append((key, prompt, most, price))
-        for rows in chosen.values():
-            if rows:
-                self.post(rows)
-        return any(chosen.values())
+        for pack in filter(None, packs.values()):
+            self.post(pack)
+            sent += 1
+        return sent, short
 
     def post(self, rows: list[tuple[str, str, int, float]]) -> None:
-        batch, requests = {}, []
-        for key, prompt, most, price in rows:
+        calls, requests, held = {}, [], sum(price for *_, price in rows)
+        for key, prompt, most, _ in rows:
             mark = key.replace("|", "_").replace(":", "_")
-            batch[mark] = {"key": key, "attempt": self.tries.get(key, 0) + 1, "sha": P.sha(prompt), "chars": len(prompt), "худшая цена": price}
+            calls[mark] = {"key": key, "sha": P.sha(prompt), "chars": len(prompt)}
             requests.append({"custom_id": mark, "params": {
                 "model": MODEL, "max_tokens": most, "system": P.SYSTEM, "messages": [{"role": "user", "content": prompt}],
                 "thinking": {"type": "adaptive"}, "output_config": {"effort": key.split("|")[2].split(":")[1]}}})
-        held = sum(price for *_, price in rows)
+        draft = f"отправляется {now().isoformat()}"
+        self.flying[draft] = {"вызовы": calls, "худшая цена": held, "отправлен": now().isoformat()}
         self.purse.hold(held, "пакет")
-        self.purse.settle(held, held, "пакет отправляется", "худшая цена")     # до отправки: оборвись связь, на диске останется худшее
-        try:
-            name = self.api.create(requests=requests, betas=[LONG]).id
-        except Exception as error:
-            code = getattr(error, "status_code", None)
-            if code and 400 <= code < 500:                                      # отказ до приёма пакета: платы нет
-                self.purse.settle(0.0, -held, "пакет не принят", "поправка к худшей цене")
-                raise Stop(f"пакет не принят: {code} {str(error)[:300]}") from error
-            raise Stop(f"неизвестно, принят ли пакет ({type(error).__name__} {str(error)[:200]}): до нового задания посмотреть список пакетов") from error
-        self.flying[name] = batch
+        self.purse.settle(held, held, "пакет отправляется", "худшая цена")
         self.save()
-        print(f"{datetime.now(timezone.utc):%H:%M:%S} отправлен пакет {name}: вызовов {len(rows)}, худшая цена {held:.3f}", flush=True)
+        for _ in range(30):
+            try:
+                name = self.api.create(requests=requests, betas=[LONG]).id
+            except Exception as error:
+                code, name = getattr(error, "status_code", None), None
+                say("пакет не отправлен:", code, type(error).__name__, str(error)[:300])
+                if code and 400 <= code < 500 and code not in (408, 409, 429):      # отказ до приёма: повторять нечего
+                    self.forget(draft)
+                    raise Stop(f"пакет не принят: {code}") from error
+                if code != 429:                                                     # дошёл ли пакет, неизвестно
+                    name = self.look(self.flying[draft])
+            if name:
+                self.flying[name] = self.flying.pop(draft)
+                self.save()
+                say(f"отправлен пакет {name}: вызовов {len(rows)}, худшая цена {held:.3f}")
+                return
+            self.sleep(60)
+        self.forget(draft)
+        raise Stop("пакет не приняли тридцать раз подряд")
+
+    def forget(self, draft: str) -> None:
+        """Пакет не принят: платы за него нет."""
+        self.purse.settle(0.0, -self.flying.pop(draft)["худшая цена"], "пакет не принят", "поправка к худшей цене")
+        self.save()
+
+    def strangers(self, since: datetime) -> list:
+        """Пакеты ключа, которых нет ни в одной папке; новые первыми."""
+        found = []
+        for batch in self.api.list(limit=100, betas=[LONG]):
+            if batch.created_at < since:
+                break
+            if batch.id not in self.known and batch.id not in self.flying:
+                found.append(batch)
+        return found
+
+    def look(self, batch: dict) -> str | None:
+        """Связь оборвалась при отправке. Десять минут ищем такой пакет в списке: нашёлся — он наш, нет — его не приняли. Список не читается — пакет остаётся в пути."""
+        since, looked = datetime.fromisoformat(batch["отправлен"]) - timedelta(minutes=2), 0
+        for _ in range(20):
+            try:
+                for other in self.strangers(since):
+                    if sum(vars(other.request_counts).values()) == len(batch["вызовы"]):
+                        return other.id
+                looked += 1
+            except Exception as error:
+                say("список пакетов не прочитан:", type(error).__name__, str(error)[:200])
+            self.sleep(30)
+        if looked < 10:
+            raise Stop("дошёл ли пакет, неизвестно: список пакетов не читается. Разберётся следующее задание")
+        return None
+
+    def ask(self, question):
+        """Вопрос, который можно повторять без вреда: до двадцати раз через полминуты."""
+        for left in range(19, -1, -1):
+            try:
+                return question()
+            except Exception as error:
+                say("не ответили:", type(error).__name__, str(error)[:200])
+                if not left:
+                    raise Stop(f"API не отвечает: {type(error).__name__}") from error
+                self.sleep(30)
+
+    def whole(self, name: str, count: int) -> dict:
+        """Все ответы пакета. Прочитались не все — это сбой чтения: пакет цел, его читают ещё раз."""
+        results = {item.custom_id: item.result for item in self.api.results(name, betas=[LONG])}
+        if len(results) != count:
+            raise RuntimeError(f"пакет прочитан не целиком: {len(results)} из {count}")
+        return results
+
+    def start(self, until: float) -> None:
+        """Разобраться с пакетами, о которых папки знают не всё, — до первой новой траты."""
+        for draft in [name for name in self.flying if name.startswith("отправляется")]:
+            if name := self.look(self.flying[draft]):
+                self.flying[name] = self.flying.pop(draft)
+                self.save()
+            else:
+                self.forget(draft)
+        for batch in self.ask(lambda: self.strangers(SINCE)):
+            say(f"незнакомый пакет {batch.id}: жду его ответов, чтобы узнать, чей он")
+            while self.ask(lambda: self.api.retrieve(batch.id, betas=[LONG])).processing_status != "ended":
+                if time.monotonic() > until:
+                    raise Stop(f"время: пакет {batch.id} ещё считается, и чей он, неизвестно")
+                self.sleep(30)
+            results = self.ask(lambda: self.whole(batch.id, sum(vars(batch.request_counts).values())))
+            if all(map(MARK.fullmatch, results)):
+                say(f"пакет {batch.id} остался от погибшего задания: ответов {len(results)}")
+                keys = {mark: "{}|{}|{}:{}|{}".format(*MARK.fullmatch(mark).groups()) for mark in results}
+                self.receive(batch.id, {"вызовы": {mark: {"key": key, "sha": None, "chars": None} for mark, key in keys.items()}, "худшая цена": 0.0}, results)
+
+    # ---------- получение ----------
 
     def collect(self) -> bool:
-        """Забрать готовые пакеты; строки пишутся, когда пакет прочитан целиком."""
+        """Забрать готовые пакеты. Недочитанный пакет не записывается: он цел, придём ещё раз."""
         got = False
         for name, batch in list(self.flying.items()):
             if self.api.retrieve(name, betas=[LONG]).processing_status != "ended":
                 continue
-            results = {item.custom_id: item.result for item in self.api.results(name, betas=[LONG])}
-            paid, failed = 0.0, []
-            for mark, call in batch.items():
-                result = results.get(mark)
-                if getattr(result, "type", "") == "succeeded":
-                    row = taken(result.message)
-                else:
-                    row = {"status": "нет ответа", "reason": f"{getattr(result, 'type', 'нет в пакете')} {getattr(result, 'error', '')}"[:300], "cost": 0.0}
-                paid += row["cost"]
-                self.write(call["key"], call, row | {"batch": name})
-                if row["status"] != "ответ" and call["attempt"] >= TRIES:
-                    failed.append((call, row["status"]))
-            self.purse.settle(0.0, paid - sum(call["худшая цена"] for call in batch.values()), "пакет получен", "поправка к худшей цене")
-            del self.flying[name]
-            self.save()
-            print(f"{datetime.now(timezone.utc):%H:%M:%S} получен пакет {name}: {paid:.4f} $, всего потрачено {self.purse.spent:.4f}", flush=True)
-            for call, status in failed:
-                if status == "остановлен защитой":
-                    self.write(call["key"], call | {"attempt": TRIES + 1}, {"status": "ответ", "result": "", "inp": 0, "out": 0, "cost": 0.0, "stop": "refusal", "reason": "четыре остановки защитой"})
-            if any(status == "нет ответа" for _, status in failed):
-                raise Stop(f"{TRIES} попытки, последняя — сбой: {[call['key'] for call, status in failed if status == 'нет ответа'][:3]}")
+            self.receive(name, batch, self.whole(name, len(batch["вызовы"])))
             got = True
         return got
 
+    def receive(self, name: str, batch: dict, results: dict) -> None:
+        rows, dead = [], []
+        for mark, call in batch["вызовы"].items():
+            key, result = call["key"], results[mark]
+            row = taken(result.message) if result.type == "succeeded" else {"status": "нет ответа", "reason": f"{result.type} {getattr(result, 'error', '')}"[:300], "cost": 0.0}
+            common = {"key": key, "effort": key.split("|")[2].split(":")[1], "model": MODEL, "batch": name, "ts": now().isoformat(timespec="seconds"), "prompt_sha256": call["sha"], "prompt_chars": call["chars"]}
+            times = self.tries[key][row["status"]] + 1
+            rows.append(common | {"attempt": self.tries[key].total() + 1} | row)
+            if row["status"] == "остановлен защитой" and times >= TRIES:
+                rows.append(common | {"attempt": self.tries[key].total() + 2, "status": "ответ", "result": "", "inp": 0, "out": 0, "cost": 0.0, "stop": "refusal", "reason": "четыре остановки защитой"})
+            if row["status"] == "нет ответа" and times >= TRIES:
+                dead.append(key)
+        paid = sum(row["cost"] for row in rows)
+        self.write(rows)
+        self.purse.settle(0.0, paid - batch["худшая цена"], "пакет получен", "поправка к худшей цене")
+        self.flying.pop(name, None)
+        self.save()
+        say(f"получен пакет {name}: {paid:.4f} $, всего потрачено {self.purse.spent:.4f}")
+        if dead:
+            raise Stop(f"{TRIES} сбоя подряд: {dead[:3]}")
+
     def go(self, plan: dict[str, list[int]], hours: float) -> None:
         until, troubles = time.monotonic() + hours * 3600, 0
+        self.start(until)
         while True:
             try:
-                got = self.collect()
-                troubles = 0
-            except (Stop, KeyboardInterrupt):
+                got, troubles = self.collect(), 0
+            except (Stop, AssertionError):
                 raise
             except Exception as error:                      # забрать не вышло: пакет цел, придём ещё раз
                 got, troubles = False, troubles + 1
-                print("не забрал:", type(error).__name__, str(error)[:200], flush=True)
+                say("не забрал:", type(error).__name__, str(error)[:200])
                 if troubles > 20:
                     raise Stop(f"пакеты не забираются: {error}") from error
-            calls = self.wanted(plan)
-            if not calls and not self.flying:
+            sent, short = self.send(plan)
+            if not self.flying:
+                if short:
+                    raise Stop(f"деньги: осталось {self.purse.limit - self.purse.spent:.4f}, не хватает на худшую цену следующего вызова")
                 return
-            sent = self.send(calls)
-            if not sent and not self.flying:
-                raise Stop(f"деньги: осталось {self.purse.limit - self.purse.spent:.4f}, не хватает на худшую цену следующего вызова; ждут {len(calls)}")
             if time.monotonic() > until:
                 raise Stop(f"время: в пути пакетов {len(self.flying)}, их дождётся следующее задание")
             if not got and not sent:
                 self.sleep(30)
 
 
-@functools.lru_cache(maxsize=40)
+@functools.lru_cache(maxsize=100)
 def task(seed: int) -> dict:
     return W.make(seed, fill=FILL, **WORLD)
+
+
+def job(out: Path, plan: dict[str, list[int]], limit: float, done: list[Path], api, sleep=time.sleep, hours: float = 5.0) -> tuple[Run | None, str]:
+    """Одно задание: прогон и почему встало; пустая строка — дошло до конца. Не начато — прогона нет."""
+    out.mkdir(parents=True, exist_ok=True)
+    if any((out / name).exists() for name in ("calls.jsonl", "flying.json", "purse.json")):
+        return None, "не начато: в папке итога уже есть прогон. Новое задание — новая папка, прежнюю назвать в --done"
+    before = sum(json.loads((folder / "purse.json").read_text())["потрачено"] for folder in done)
+    purse = Purse(limit - before, str(out / "purse.json"))
+    try:
+        run = Run(out, purse, api, done, sleep)
+    except Stop as stop:
+        return None, f"не начато: {stop}"
+    purse.settle(0, 0.0, "начало", "запись")
+    try:
+        run.go(plan, hours)
+        return run, ""
+    except Stop as stop:
+        return run, str(stop)
+    finally:
+        print(f"ответов {len(run.answers)}, потрачено {purse.spent:.4f}, вместе с прежними {before + purse.spent:.4f} из {limit}, в пути пакетов {len(run.flying)}", flush=True)
 
 
 def main() -> None:
@@ -227,7 +363,6 @@ def main() -> None:
     ask.add_argument("--stub", default="")
     opts = ask.parse_args()
     plan = {arm: W.parse_seeds(span) for arm, span in json.loads((Path(__file__).parent / "plan.json").read_text())[opts.plan].items()}
-    opts.out.mkdir(parents=True, exist_ok=True)
     if opts.stub:
         import turn_stub
         api, sleep = turn_stub.Batches(opts.stub, opts.out), lambda seconds: None
@@ -235,16 +370,9 @@ def main() -> None:
         import anthropic
         # повторы самой библиотеки выключены: повтор отправки мог бы заплатить за пакет дважды
         api, sleep = anthropic.Anthropic(api_key=os.environ.pop("ANTHROPIC_API_KEY"), timeout=600.0, max_retries=0).beta.messages.batches, time.sleep
-    before = sum(json.loads((folder / "purse.json").read_text())["потрачено"] for folder in opts.done)
-    purse = Purse(opts.limit - before, str(opts.out / "purse.json"))
-    purse.settle(0, 0.0, "начало", "запись")
-    run, why = Run(opts.out, purse, api, opts.done, sleep), ""
-    try:
-        run.go(plan, opts.hours)
-    except Stop as stop:
-        why = str(stop)
+    run, why = job(opts.out, plan, opts.limit, opts.done, api, sleep, opts.hours)
+    if why:
         print("ОСТАНОВКА:", why)
-    print(f"ответов {len(run.answers)}, потрачено {purse.spent:.4f} из {purse.limit}, в пути пакетов {len(run.flying)}")
     sys.exit(3 if why else 0)
 
 

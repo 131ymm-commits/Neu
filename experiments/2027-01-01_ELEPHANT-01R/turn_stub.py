@@ -1,16 +1,16 @@
 """СЛОН-01R: заглушка вместо пакетов API — сухой прогон той же цепочки без денег. Читает только поручение, как настоящая голова.
 
-ideal  — читает без ошибок и применяет связи, которые видит в своём тексте; в конце складывает записки. Папка целиком и куски по отделам —
-         верно всегда; куски по номерам — верно ровно там, где ответ не меняют разрезанные связи;
+ideal  — читает без ошибок и применяет связи, которые видит в своём тексте; в конце складывает записки. Верна всегда;
 broken — то же, но каждый пятый вызов сначала не удаётся, каждый седьмой сначала останавливает защита, а голову с первым куском папки,
          где первая площадка в списке — Alder, она останавливает всегда.
-Пакеты лежат на диске рядом с итогом: следующее задание может забрать пакет прежнего.
+Пакеты лежат на диске рядом с итогом: следующее задание может забрать пакет прежнего. Поломки отправки (разорванная связь, отказы) — в test_turn.py.
 """
 from __future__ import annotations
 
 import hashlib
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace as Obj
 
@@ -18,15 +18,15 @@ import old  # noqa: F401
 import elephant_check as C
 import elephant_world as W
 
-ENDS = ("\n\nWrite a note for the chair.", "\n\nYour notes on the earlier parts:", "\n\nThis is the first part,", "\n\nDecide which site is the best.")
+ENDS = ("\n\nWrite a note for the chair.", "\n\nYour notes on the earlier parts:", "\n\nThis is the first part,", "\n\nGo through the file one part at a time", "\n\nDecide which site is the best.")
 
 
 def reply(prompt: str) -> str:
     sites = re.search(r"choose one of six sites for a new depot: (.+)\.", prompt).group(1).split(", ")
-    if "\n\nMemo " in prompt:
-        text = prompt[prompt.index("\n\nMemo ") + 2:]
+    if "\nMemo " in prompt:
+        text = prompt[prompt.index("\nMemo ") + 1:]
         text = text[:min(text.index(end) for end in ENDS if end in text)]
-        totals = C.totals_from_text(text, sites, partial=True)
+        totals = C.totals_from_text(re.sub(r"\n</part_\d>(\n\n<part_\d>\n)?", "\n\n", text).strip(), sites, partial=True)
     else:
         totals = dict.fromkeys(sites, 0)
         for note in re.findall(r"\{[^{}]*\}", prompt.split("Decide which site is the best.")[0]):
@@ -41,23 +41,32 @@ class Batches:
     def __init__(self, kind: str, out: Path) -> None:
         assert kind in ("ideal", "broken"), kind
         self.kind, self.place, self.polls, self.seen = kind, out.parent / "stub_batches", {}, {}
-        self.place.mkdir(exist_ok=True)
+        self.place.mkdir(parents=True, exist_ok=True)
+
+    def about(self, name: str):
+        kept = json.loads((self.place / name).read_text())
+        ended, count = self.polls.get(name, 0) > 2, len(kept["requests"])
+        return Obj(id=name, created_at=datetime.fromisoformat(kept["created"]), processing_status="ended" if ended else "in_progress",
+                   request_counts=Obj(processing=0 if ended else count, succeeded=count if ended else 0, errored=0, canceled=0, expired=0))
 
     def create(self, requests: list[dict], betas: list[str]):
         marks = [one["custom_id"] for one in requests]
         assert betas == ["output-300k-2026-03-24"] and len(set(marks)) == len(marks) and all(re.fullmatch(r"[a-zA-Z0-9_-]{1,64}", mark) for mark in marks)
         for one in requests:
             assert set(one["params"]) == {"model", "max_tokens", "system", "messages", "thinking", "output_config"}
-        name = f"msgbatch_{len(list(self.place.iterdir()))}"
-        (self.place / name).write_text(json.dumps(requests))
-        return Obj(id=name, processing_status="in_progress")
+        name = f"msgbatch_{len(list(self.place.iterdir())):04}"
+        (self.place / name).write_text(json.dumps({"created": datetime.now(timezone.utc).isoformat(), "requests": requests}))
+        return self.about(name)
 
     def retrieve(self, name: str, betas: list[str]):
         self.polls[name] = self.polls.get(name, 0) + 1
-        return Obj(id=name, processing_status="ended" if self.polls[name] > 2 else "in_progress")
+        return self.about(name)
+
+    def list(self, limit: int, betas: list[str]):
+        return [self.about(path.name) for path in sorted(self.place.iterdir(), reverse=True)]
 
     def results(self, name: str, betas: list[str]):
-        for one in reversed(json.loads((self.place / name).read_text())):       # порядок ответов в пакете не обещан
+        for one in reversed(json.loads((self.place / name).read_text())["requests"]):       # порядок ответов в пакете не обещан
             prompt = one["params"]["messages"][0]["content"]
             mark = int(hashlib.sha256(prompt.encode()).hexdigest(), 16)
             times = self.seen[mark] = self.seen.get(mark, 0) + 1
