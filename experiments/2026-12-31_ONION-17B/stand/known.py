@@ -7,6 +7,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lead  # noqa: E402
 import tally  # noqa: E402
 
 wrong = []
@@ -85,6 +86,19 @@ def main() -> None:
     odd = judged({"cheap": 0.5}, {}, apart)
     must(odd["вердикт"] == half["вердикт"] and [line["по дороге"] is None for line in odd["по программам"].values()].count(True) == 3 and odd["доля промахов"] == half["доля промахов"], f"плёнка разошлась с прогоном: {odd['вердикт']}, деньги трёх программ не в счёт, промахи в счёт")
 
+    def far(left: int):
+        """Плёнка сошлась с прогоном только у стольких первых программ: у остальных денег по дороге нет."""
+        def spoil(runs: list) -> None:
+            for at in range(2 * left, len(runs), 2):
+                row, who, film = runs[at]
+                runs[at] = row, who, film | {"расходится": [0.0, row["верно"]["открытые"] / 1000]}
+        return spoil
+
+    nine, ten = (judged({"cheap": 0.5}, {}, far(count)) for count in (tally.LEAST - 1, tally.LEAST))
+    must((nine["сравнение"]["программ с деньгами по дороге"], nine["вердикт"], ten["вердикт"]) == (9, "не решено", half["вердикт"]), f"денег по дороге меньше чем у десяти программ — «дешевле» не решается: {nine['вердикт']}")
+    same, worse = (judged(how, {}, far(0)) for how in ({}, {"worse": 0.1}))
+    must((same["сравнение"]["программ с деньгами по дороге"], same["деньги по дороге"][tally.OURS], same["вердикт"], worse["вердикт"], worse["провал: не вернее и не дешевле"]) == (0, None, "не решено", "нет", True), f"денег по дороге нет ни у кого: ветви одинаковы — {same['вердикт']}, с базой хуже — {worse['вердикт']}")
+
     few = judged({"cheap": 0.5}, {}, count=tally.LEAST - 1)
     must(few["вердикт"] == "не решено" and few["сравнение"]["по дороге, разница"]["до"] < 0 and judged({"cheap": 0.5}, {}, count=tally.LEAST)["вердикт"] == half["вердикт"], f"то же на {tally.LEAST - 1} программах: {few['вердикт']}")
 
@@ -110,10 +124,27 @@ def main() -> None:
             runs[0] = row | {"куски": {}}, who, film | {"приговор": {"верно": row["верно"], "случаев": row["случаев"], "куски": {"args": "позван из базы"}}}
         return spoil
 
-    often, seldom = judged({}, {}, unused(12)), judged({}, {}, unused(11))
-    must((often["куски в деле"]["программ"], often["куски в деле"]["где"]["p00"], often["линия закрывается"]) == (12, ["args"], True) and (seldom["куски в деле"]["программ"], seldom["линия закрывается"], seldom["провал: не вернее и не дешевле"]) == (11, False, True),
-         f"линия закрывается, только если куски в деле у двух третей программ: {often['куски в деле']['программ']} из 17 — да, {seldom['куски в деле']['программ']} — нет")
+    often, seldom = (judged({}, {}, unused(count), count=12) for count in (8, 7))
+    must((often["куски в деле"]["программ"], often["куски в деле"]["где"]["p00"], often["линия закрывается"]) == (8, ["args"], True) and (seldom["куски в деле"]["программ"], seldom["линия закрывается"], seldom["провал: не вернее и не дешевле"]) == (7, False, True),
+         f"линия закрывается, только если куски в деле у восьми программ: {often['куски в деле']['программ']} — да, {seldom['куски в деле']['программ']} — нет")
+    must(not judged({}, {}, unused(7), count=10)["линия закрывается"], "и если целых пар только десять, семи мало")
+
+    def stuck(left: int):
+        """Ничего не заработало у обеих ветвей всех программ, кроме стольких первых."""
+        def spoil(runs: list) -> None:
+            for at in range(2 * left, len(runs)):
+                row, who, film = runs[at]
+                runs[at] = row | {"верно": {"открытые": 0, "закрытые": 0}}, who, film | {"состояния": [[0.0, 0.0]], "рекорды": [[0.0, 0.0, 0.0]]}
+        return spoil
+
+    nine, ten = (judged({"worse": 0.1}, {}, stuck(count), count=12) for count in (9, 10))
+    must((nine["провал: не вернее и не дешевле"], nine["линия закрывается"], ten["провал: не вернее и не дешевле"], ten["линия закрывается"]) == (True, False, True, True) and "не заработало ничего" in nine["что дальше"],
+         f"у трёх программ из двенадцати за эти деньги не заработало ничего: {nine['что дальше']}")
     must(not little["линия закрывается"], "«нет» без провала линию не закрывает")
+    # что дальше: после данных этого не толкуют
+    words = {(what, much): judged(how, {}, unused(much), count=12)["что дальше"] for what, how in (("да", {"cheap": 0.5}), ("провал", {}), ("нет", {"cheap": 0.8})) for much in (8, 7)}
+    must([line.partition(";")[0].partition(":")[0] for line in words.values()] == ["помогает база вместе с просьбой строить из готового", "выигрыш есть, но базе его не приписываю", "линия закрывается", "линия не закрывается", "назначенного выигрыша за эти деньги не видно", "назначенного выигрыша за эти деньги не видно"]
+         and words["нет", 7].endswith("их в программах мало") and "мало" not in words["нет", 8] and torn["что дальше"] == "без нового слова автора денег не трачу", f"что дальше: {words}")
 
     def broke(runs: list) -> None:
         runs[8] = runs[8][0] | {"конец": "кошелёк"}, *runs[8][1:]
@@ -127,6 +158,17 @@ def main() -> None:
     except SystemExit as error:
         told = "p-" in str(error)
     must(told, "без суда по плёнке вердикта нет")
+
+    # что ставить после прежних папок
+    with tempfile.TemporaryDirectory() as held:
+        for name, end in {"one/a-kit-1": "модель закончила", "one/b-kit-1": "сбой API", "one/c-kit-1": "кошелёк", "two/c-kit-1": None, "one/d-kit-1": "сбой стенда", "two/d-kit-1": "отказ модели"}.items():
+            folder = Path(held, name)
+            folder.mkdir(parents=True)
+            if end:                     # None — упал сам стенд, записи run.json нет
+                (folder / "run.json").write_text(json.dumps({"конец": end}))
+        every = [(prog, arm, 1) for prog in "abcde" for arm in ("kit", "crates")]
+        left = lead.rest(every, [Path(held, name) for name in ("one", "two", "never")])
+        must([prog + "-" + arm for prog, arm, _ in left] == ["a-crates", "b-kit", "b-crates", "d-crates", "e-kit", "e-crates"] and lead.rest(every, []) == every, f"удавшееся не повторяется, сорванное — один раз, дважды сорвавшаяся программа выбывает: {left}")
 
     # окупаемость: простая кончает с 0,6 и 0,8 верного за 15 центов, с базой то же готово к 10 центам — по пяти центов на программу
     rows = [made("a", "crates", [[0, 0, 0], [0.04, 0.1, 0.2], [0.12, 0.5, 0.6]], 0.15), made("b", "crates", [[0, 0, 0], [0.08, 0.9, 0.8]], 0.15), made("a", "kit", [[0, 0, 0], [0.05, 0.4, 0.5], [0.095, 0.7, 0.8]], 0.15), made("b", "kit", [[0, 0, 0], [0.045, 0.4, 0.7], [0.099, 0.9, 0.8]], 0.15)]

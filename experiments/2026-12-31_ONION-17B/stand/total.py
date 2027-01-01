@@ -18,11 +18,16 @@ def limit(job: Path) -> float:
     return float(re.search(r"\bLIMIT=([0-9.]+)", job.read_text())[1])
 
 
+def paid(path: Path) -> float:
+    """Сколько потрачено по одной записи purse.json."""
+    purse = json.loads(path.read_text())
+    return max(purse["потрачено"], sum(row["цена"] for row in purse["строки"]))
+
+
 def spent(root: Path) -> dict[str, float]:
     found = defaultdict(float)
     for path in sorted(root.glob("gha_out/onion17b_*/**/purse.json")):
-        purse = json.loads(path.read_text())
-        found[path.relative_to(root).parts[1]] += max(purse["потрачено"], sum(row["цена"] for row in purse["строки"]))
+        found[path.relative_to(root).parts[1]] += paid(path)
     return dict(found)
 
 

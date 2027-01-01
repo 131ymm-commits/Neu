@@ -27,7 +27,7 @@ GAIN, EVEN = (0.1, 0.5), 0.015           # что даёт правка: у од
 GRAIN, SOLVED = 0.004, 0.02              # меньше GRAIN — это меньше одного случая, правка впустую; если промахов меньше SOLVED, открытые случаи сошлись все и работа кончилась
 # во сколько раз меньше промахов при бесконечных деньгах; во сколько раз больше денег на ту же работу; у какой доли программ база что-то меняет; во сколько раз меньше денег до первой работающей версии, если дальше всё как обычно
 WAYS = {"база бесполезна": (1.0, 1.0, 1, 1.0), "бесполезна и удлиняет работу": (1.0, 1.2, 1, 1.0), "начинает раньше на четверть": (1.0, 1.0, 1, 0.75), "начинает вдвое раньше": (1.0, 1.0, 1, 0.5),
-        "найти и править самому, LEGO": (0.90, 1.12, 1, 1.0), "весь приём LEGO": (0.75, 1.16, 1, 1.0), "помогает на трети": (0.7, 1.0, 1, 1.0), "впятеро, но лишь у трети программ": (0.2, 1.0, 1 / 3, 1.0),
+        "найти и править самому, LEGO": (0.90, 1.12, 1, 1.0), "весь приём LEGO": (0.75, 1.16, 1, 1.0), "то же, но куски чужие, LEGO": (0.80, 1.16, 1, 1.0), "помогает на трети": (0.7, 1.0, 1, 1.0), "впятеро, но лишь у трети программ": (0.2, 1.0, 1 / 3, 1.0),
         "ровно порог: вдвое": (0.5, 1.0, 1, 1.0), "в два с половиной раза": (0.4, 1.0, 1, 1.0), "втрое": (1 / 3, 1.0, 1, 1.0), "вдвое, но дороже на четверть": (0.5, 1.25, 1, 1.0),
         "ровно порог: дешевле на треть": (1.0, 2 / 3, 1, 1.0), "дешевле вдвое": (1.0, 0.5, 1, 1.0), "вдвое вернее и на треть дешевле": (0.5, 2 / 3, 1, 1.0),
         "то же, но у двух третей программ": (0.5, 2 / 3, 2 / 3, 1.0), "то же, но у половины программ": (0.5, 2 / 3, 1 / 2, 1.0), "вредит": (1.3, 1.3, 1, 1.0)}
@@ -86,7 +86,7 @@ def play(draw: random.Random, way: tuple[float, float, float, float], levels: li
     about = tally.lines(tally.pairs(world(draw, *way, levels, again, usual)))
     found = tally.compare(*tally.table(about))
     return {"приговор": tally.verdict(found), "промахов": found["промахов во сколько раз"]["точка"], "дорога": found["денег по дороге во сколько раз"]["точка"], "провал": tally.failure(found),
-            "промахи простой": mean(line["промахи"][tally.BASE] for line in about.values()), "всего": sum(sum(line["цена"].values()) for line in about.values())}
+            "промахи простой": mean(line["промахи"][tally.BASE] for line in about.values()), "всего": sum(sum(line["цена"].values()) for line in about.values()), "закрыта": tally.closed(found, True)}
 
 
 def block(task: tuple) -> str:
@@ -94,14 +94,15 @@ def block(task: tuple) -> str:
     global PROGRAMS, CAP, EDIT, PRICE
     worlds, name, levels, again, usual, (PROGRAMS, CAP), EDIT, PRICE = task
     said = [f"{name}: программ {PROGRAMS} по {CAP} $ на прогон; доли промахов простой ветви при бесконечных деньгах {[round(level, 3) for level in levels]}, разброс попыток {again}, первая работающая версия обычно за {usual}, правка за {EDIT}, разброс цены {PRICE}",
-            f"  {'мир':36} | промахов во сколько раз | денег по дороге | да: вернее   да: дешевле   не решено   нет | провал | промахи простой | всего, $"]
+            f"  {'мир':36} | промахов во сколько раз | денег по дороге | да: вернее   да: дешевле   не решено   нет | провал | промахи простой | всего, $ | простая хуже половины | дешевле 5 $ | закроет линию"]
     for what, way in WAYS.items():
         draw = random.Random(f"ONION-17B/мощность/{what}/{said[0]}")
         found = [play(draw, way, levels, again, usual) for _ in range(worlds)]
         words = [one["приговор"] for one in found]
         said.append(f"  {what:36} | {median(one['промахов'] for one in found):23.2f} | {median(one['дорога'] for one in found):15.2f} | "
                     + " ".join(f"{100 * words.count(kind) / worlds:{wide}.1f}" for kind, wide in (("да: промахов вдвое меньше", 10), ("да: дешевле на треть", 13), ("не решено", 11), ("нет", 5)))
-                    + f" | {100 * mean(one['провал'] for one in found):6.1f} | {mean(one['промахи простой'] for one in found):15.2f} | {mean(one['всего'] for one in found):5.2f}")
+                    + f" | {100 * mean(one['провал'] for one in found):6.1f} | {mean(one['промахи простой'] for one in found):15.2f} | {mean(one['всего'] for one in found):8.2f} | "
+                    + " | ".join(f"{100 * mean(map(true, found)):{wide}.1f}" for true, wide in ((lambda one: one["промахи простой"] > 0.5, 21), (lambda one: one["всего"] < 5, 11), (lambda one: one["закрыта"], 13))))
     return "\n".join(said)
 
 
@@ -112,7 +113,7 @@ def main() -> None:
         return worlds, name, levels, again, usual, plan, edit, price
 
     tasks = [case(name, levels) for name, levels in GUESSES.items()] + [case("по пробам")]
-    tasks += [case("попытки ровнее", again=AGAIN / 2), case("попытки разнее", again=AGAIN * 2), case("работает раньше", usual=0.085), case("работает позже", usual=0.12), case("правки дешевле", edit=EDIT / 3)]
+    tasks += [case("попытки ровнее", again=AGAIN / 2), case("попытки разнее", again=AGAIN * 2), case("работает раньше", usual=0.085), case("работает позже", usual=0.12), case("работает ещё позже", usual=0.16), case("работает совсем поздно", usual=0.20), case("правки дешевле", edit=EDIT / 3)]
     tasks += [case("цена разнее", price=0.35), case("цена ещё разнее", price=0.5), case("другой план", plan=(17, 0.18)), case("другой план, цена разнее", plan=(17, 0.18), price=0.35)]
     with Pool() as pool:
         for said in pool.imap(block, tasks):

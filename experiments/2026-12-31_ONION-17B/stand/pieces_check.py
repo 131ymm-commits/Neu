@@ -56,6 +56,11 @@ def main() -> None:
     must({"main.rs": "mod json;\nmod sysio;\nfn main() { json::parse(\"1\"); }\n", "json.rs": json + "\nuse crate::sysio;\n", "sysio.rs": sysio}, ["json", "sysio"], [], "кусок позван куском, который в деле")
     must({"main.rs": "mod a;\nfn main() {}\n", "a.rs": "mod a;\n"}, [], [], "подключение по кругу не зацикливает")
     must({"json.rs": json}, [], [], "главного файла нет")
+    linked = '#[allow(dead_code)]\n#[path = "/kit/src/json.rs"]\n#[rustfmt::skip]\npub(crate) mod '
+    must({"main.rs": linked + "json;\nfn main() { json::parse(\"1\"); }\n"}, ["json"], [], "подключён прямо из папки базы и позван")
+    must({"main.rs": linked + "tree;\nmod a;\nfn main() {}\n", "a.rs": "use crate::tree;\n"}, ["json"], [], "то же под другим именем, зовёт другой файл")
+    must({"main.rs": linked + "json;\nfn main() {}\n"}, [], ["json"], "подключён прямо из папки базы, но не позван")
+    must({"main.rs": 'include!("/kit/src/args.rs");\nfn main() { parse(); }\n// include!("/kit/src/json.rs");\n'}, ["args"], [], "вклеен из папки базы")
 
     plain = [run / "program" for name in ("onion17b_pilot", "onion17b_pilot2", "onion17b_pilot3", "onion17b_pilot2b") for run in sorted((OUT / name / "runs").glob("*-*-*")) if (run / "program").is_dir()]
     loud = {str(work.relative_to(OUT)): seen for work in plain if (seen := count(work)) != ({}, [])}

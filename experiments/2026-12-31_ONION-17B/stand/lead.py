@@ -1,6 +1,7 @@
 """Ведущий: какие программы, какими ветвями, в каком порядке и с каким пределом трат.
 
 lead.py write  ИТОГ --kit ПАПКА --limit ДОЛЛАРЫ --on проба|проверка|имена… --arms crates,kit --repeats 1,2 [--pieces ПАПКА_БАЗЫ] [--cost ДОЛЛАРЫ --calls ЧИСЛО: пределы одного прогона]
+               [--done ПРЕЖНИЕ_ПАПКИ: предел — вместе с их тратами; что удалось или дважды сорвалось, больше не ставится] [--until СЕКУНДЫ_ЭПОХИ: позже этого прогон не начинается]
 lead.py digest ИТОГ --kit ПАПКА --limit ДОЛЛАРЫ --errors ПАПКА_ПРОБЫ [--from СОХРАНЁННАЯ_РАБОТА: переваривание уже оплачено, начать с приёмки]
 С --stub СЦЕНАРИЙ вместо модели отвечает заглушка: бесплатно.
 """
@@ -13,6 +14,7 @@ import random
 import sys
 import time
 import traceback
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -21,6 +23,8 @@ sys.path.insert(0, str(HERE))
 import bench  # noqa: E402
 import cases  # noqa: E402
 import kit  # noqa: E402
+import tally  # noqa: E402
+import total  # noqa: E402
 from purse import Purse  # noqa: E402
 
 
@@ -32,6 +36,17 @@ def queue(progs: list[str], arms: list[str], repeats: list[int]) -> list[tuple[s
         for prog in draw.sample(progs, len(progs)):
             work += [(prog, arm, repeat) for arm in draw.sample(arms, len(arms))]
     return work
+
+
+def rest(work: list[tuple[str, str, int]], folders: list[Path]) -> list[tuple[str, str, int]]:
+    """Что ещё ставить после прежних папок. Прогон, оборванный не по вине модели, повторяется один раз. Сорвался дважды — пары у программы не будет, и вторая её ветвь ни к чему."""
+    ends = defaultdict(list)
+    for folder in folders:
+        for place in folder.glob("*-*-*"):
+            record = place / "run.json"
+            ends[place.name].append(record.exists() and json.loads(record.read_text())["конец"] not in tally.SPOILED)
+    lost = {who.partition("-")[0] for who, good in ends.items() if len(good) > 1 and not any(good)}
+    return [item for item in work if item[0] not in lost and not any(ends["-".join(map(str, item))])]
 
 
 def client(asked: argparse.Namespace, stand_of) -> object:
@@ -52,6 +67,8 @@ def main() -> None:
     ask.add_argument("--arms", default="crates")
     ask.add_argument("--repeats", default="1")
     ask.add_argument("--pieces", type=Path)
+    ask.add_argument("--done", type=Path, nargs="*", default=[])
+    ask.add_argument("--until", type=float, default=float("inf"))
     ask.add_argument("--errors", type=Path)
     ask.add_argument("--from", dest="start", type=Path)
     ask.add_argument("--threads", type=int, default=4)
@@ -62,7 +79,7 @@ def main() -> None:
     asked.out.mkdir(parents=True, exist_ok=True)
     (asked.out / "CANARY").write_text("\n".join(cases.CANARY) + "\n")
     plan = json.loads((HERE.parent / "plan.json").read_text())
-    purse = Purse(asked.limit, str(asked.out / "purse.json"))
+    purse = Purse(asked.limit - sum(total.paid(folder / "purse.json") for folder in asked.done if (folder / "purse.json").exists()), str(asked.out / "purse.json"))
     stand = bench.Stand(kit=asked.kit, out=asked.out, client=None, purse=purse, pieces=asked.pieces, max_cost=asked.cost, max_calls=asked.calls)
     stand.client = client(asked, lambda: stand)
     if asked.what == "digest":
@@ -70,20 +87,19 @@ def main() -> None:
         print("потрачено", round(purse.spent, 4))
         return
     progs = plan[asked.on] if asked.on in plan else asked.on.split(",")
-    work, fell = queue(progs, asked.arms.split(","), [int(number) for number in asked.repeats.split(",")]), []
-    print(f"программ {len(work)}, предел {asked.limit}, модель {'заглушка ' + asked.stub if asked.stub else stand.model}", flush=True)
+    work, fell = rest(queue(progs, asked.arms.split(","), [int(number) for number in asked.repeats.split(",")]), asked.done), []
+    print(f"прогонов {len(work)}, предел {purse.limit:.4f}, модель {'заглушка ' + asked.stub if asked.stub else stand.model}", flush=True)
 
     def one(item: tuple[str, str, int]) -> None:
-        if purse.spent + stand.max_cost / 2 > asked.limit:
-            print("пропуск, деньги кончаются:", *item, flush=True)
+        if purse.spent + stand.max_cost / 2 > purse.limit or time.time() > asked.until:
+            print("пропуск, кончается", "время:" if time.time() > asked.until else "счёт:", *item, flush=True)
             return
         try:
             row = bench.run(stand, *item)
-            if row["конец"] == "сбой стенда":
+            if row["конец"] in tally.SPOILED:
                 fell.append("-".join(map(str, item)))
-                print("СБОЙ СТЕНДА", *item, row["ошибка"], flush=True)
-            closed, opened = ((row["верно"][side], row["случаев"][side]) for side in ("закрытые", "открытые"))
-            print(f"{time.strftime('%H:%M:%S', time.gmtime())} {item[0]:12} {item[1]:7} {item[2]} | закрытых {closed[0]}/{closed[1]}, открытых {opened[0]}/{opened[1]} | {row['цена']:.4f} $ | "
+                print("СОРВАЛСЯ:", *item, row["конец"], row["ошибка"], flush=True)
+            print(f"{time.strftime('%H:%M:%S', time.gmtime())} {item[0]:12} {item[1]:7} {item[2]} | {row['цена']:.4f} $ | "      # промахов здесь нет: их показывает только счёт в самом конце
                   f"вызовов {row['использовано вызовов инструментов']}, счетов {row['счетов']}, уговоров {row['уговоров']} | строк {row['строк']} | кадров {row['кадров']} | {row['конец']} | пакеты {' '.join(row['пакеты'])} | куски в деле {' '.join(row['куски']) or '—'}, без дела {' '.join(row['куски без дела']) or '—'}", flush=True)
         except Exception:  # сбой стенда не должен унести остальные прогоны; tally.py его покажет
             who = "-".join(map(str, item))
@@ -94,7 +110,7 @@ def main() -> None:
 
     with ThreadPoolExecutor(asked.threads) as pool:
         list(pool.map(one, work))
-    print("потрачено", round(purse.spent, 4), "| сбоев стенда", len(fell), *fell)
+    print("потрачено", round(purse.spent, 4), "| сорвалось", len(fell), *fell)
     sys.exit(3 if fell else 0)
 
 

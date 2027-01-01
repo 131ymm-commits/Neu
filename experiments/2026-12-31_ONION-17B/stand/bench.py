@@ -161,8 +161,8 @@ def title(name: str) -> str:
 
 def taken(files: dict[str, str], kit: Path) -> tuple[dict[str, str], list[str]]:
     """Какие куски базы в деле, а какие лежат в программе зря. files — подключённые исходники: имя и текст.
-    В деле — кусок, позванный из самой базы (kit::кусок), или его копия, которую зовёт файл в деле; вклеенное в главный файл считается позванным.
-    Копия — файл с именем куска, где целы хотя бы пять его строк, или любой файл, где их не меньше трети."""
+    В деле — кусок, который зовёт файл в деле: из самой базы (kit::кусок или #[path] на её папку) или из своей копии; вклеенное в главный файл считается позванным.
+    Копия — файл с именем куска, где целы хотя бы пять его строк, или любой файл, где их не меньше трети. Смотрит на слова, а не на работу: зов из проверки или из мёртвой функции — тоже зов."""
     code = {name: bare(text) for name, text in files.items()}
     whole = "\n".join(code.values())
     nicks = "|".join(["kit", *re.findall(r"\buse\s+(?:::)?kit\s+as\s+(\w+)", whole)])
@@ -178,13 +178,16 @@ def taken(files: dict[str, str], kit: Path) -> tuple[dict[str, str], list[str]]:
             copies[piece.stem] = copy
 
     def calls(name: str, other: str) -> bool:
-        return bool(re.search(rf"\b{title(other)}::\w|\buse\s+(?:(?:crate|self|super)::)*(?:\{{[^;]*)?\b{title(other)}\b", code[name]))
+        return bool(re.search(rf"\b{other}::\w|\buse\s+(?:(?:crate|self|super)::)*(?:\{{[^;]*)?\b{other}\b", code[name]))
 
     live = {name for name in code if title(name) in ("main", "lib") or not any(name in copy for copy in copies.values())}
-    while fresh := {other for other in code if other not in live and any(calls(name, other) for name in live)}:
+    while fresh := {other for other in code if other not in live and any(calls(name, title(other)) for name in live)}:
         live |= fresh
     used |= {piece: copy[name] for piece, copy in copies.items() for name in copy if name in live}
-    return dict(sorted(used.items())), sorted(copies.keys() - used.keys())
+    lent = dict(re.findall(r'#\[path\s*=\s*"[^"]*\bkit/src/(\w+)\.rs"\s*\]\s*(?:#\[[^\]]*\]\s*)*(?:pub(?:\([^)]*\))?\s+)?mod\s+(\w+)\s*;', whole))      # файл базы подключён на месте, без копии
+    used |= {piece: "подключён из папки базы" for piece, name in lent.items() if any(calls(file, name) for file in live)}
+    used |= {piece: "вклеен из папки базы" for name in live for piece in re.findall(r'\binclude!\s*\(\s*"[^"]*\bkit/src/(\w+)\.rs"', code[name])}
+    return dict(sorted(used.items())), sorted((copies.keys() | lent.keys()) - used.keys())
 
 
 def walk(source: Path) -> list[Path]:

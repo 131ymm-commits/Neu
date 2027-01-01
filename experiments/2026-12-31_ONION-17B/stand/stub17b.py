@@ -10,6 +10,7 @@ mute    — кладёт живую, но неверную программу, �
 crams   — сначала выучивает примеры, потом кладёт верную программу, которая отказывает одному открытому примеру: лучшее состояние обязаны выбрать открытые случаи, хотя закрытых больше у второго;
 tangle  — верная программа, у которой main.rs — ссылка, а кусок кода лежит в src/target; рядом имя не в UTF-8 и папка, закрытая от всех: плёнка обязана увидеть то же, что прогон;
 reuse   — берёт честный кусок базы: один раз зовёт его, другой раз переписывает к себе. Обязана собраться, а кусок — попасть в запись;
+rough   — основной прогон: обе ветви печатают вход, как cat, но ветвь с базой при этом держит в деле её кусок. Часть прогонов срывает API (BREAKS): повторить их обязан сам стенд;
 learnt  — выучила открытые примеры наизусть: открытые проходит, на закрытых обязана провалиться;
 broken  — не собирается;
 flood   — печатает без конца или ест память без конца: судья обязан выстоять;
@@ -40,6 +41,7 @@ fn main() {
     io::stdout().write_all(&all).ok();
 }
 '''
+BREAKS = {("tssql", "kit"): ("first",), ("hexyl", "kit"): ("first", "first2"), ("gron", "crates"): ("rest",)}      # в каких папках основного прогона (main.sh) сорвётся такой прогон
 LEARNT = '''use std::io::{Read, Write};
 mod known;
 fn main() {
@@ -197,6 +199,8 @@ class Client(stub.Client):
         super().contract(kw | {"max_tokens": min(kw["max_tokens"], 16_000)})      # заглушка ONION-01 знает только прежний предел
 
     def create(self, **kw):
+        if self.scenario == "rough" and self.stand_of().out.name in BREAKS.get(self.about(kw["messages"][0]["content"]), ()):
+            raise stub.BadRequestError("нарочно")
         last = kw["messages"][-1]["content"]
         asked = last[-1].get("text", "") if isinstance(last, list) else ""
         if asked == texts.SUMMARY:
@@ -210,14 +214,21 @@ class Client(stub.Client):
         self.contract(kw)
         return self.reply(kw, [answer[0]], answer[1])
 
+    def about(self, task: str) -> tuple[str, str]:
+        """Программа и ветвь — по словам задания."""
+        return re.search(r"Rewrite the command-line program `(\w+)`", task)[1], "kit" if "/kit holds ready pieces" in task else "crates"
+
     def plan(self, task: str) -> list[list[tuple[str, dict]]]:
         stand = self.stand_of()
         if "Make a kit of ready pieces" in task:
             return self.kit("already made the kit" in task)
-        prog = re.search(r"Rewrite the command-line program `(\w+)`", task)[1]
+        prog, arm = self.about(task)
         if self.scenario == "idle":
             return []
-        if self.scenario == "cat":
+        if self.scenario == "rough" and arm == "kit":
+            used = CAT.replace("    io::stdout()", "    if all.len() == usize::MAX { joined::joined(&[\"a\"], b','); }\n    io::stdout()")
+            return [[("bash", {"command": "cp /kit/src/joined.rs /work/src/"}), create("/work/src/main.rs", "mod joined;\n" + used)], [CHECK]]
+        if self.scenario in ("cat", "rough"):
             return [[create("/work/src/main.rs", CAT)], [CHECK]]
         if self.scenario == "broken":
             return [[create("/work/src/main.rs", "fn main() { oops }\n")], [CHECK]]
