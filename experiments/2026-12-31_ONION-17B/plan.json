@@ -1,5 +1,9 @@
 {
  "MirrorCode": "05c827dd21fd5dc188318aaeac26ebc14bba04f5",
  "проба": ["numfmt", "brotlid", "cprepro"],
- "проверка": ["choose", "cal", "uuidparse", "hexyl", "bitwise", "gron", "jq_simple", "qsv_select", "bib2json", "tssql", "sed", "nonogrid", "wren_cli", "gotree", "mailauth", "texmacros", "giac_subset"]
+ "отобраны": ["choose", "cal", "uuidparse", "hexyl", "bitwise", "gron", "jq_simple", "qsv_select", "bib2json", "tssql", "sed", "nonogrid", "wren_cli", "gotree", "mailauth", "texmacros", "giac_subset"],
+ "названы в базе": ["jq_simple", "sed"],
+ "проверка": ["qsv_select", "nonogrid", "tssql", "hexyl", "gotree", "bib2json", "texmacros", "giac_subset", "uuidparse", "cal", "choose", "gron"],
+ "первые": ["qsv_select", "nonogrid", "tssql", "hexyl"],
+ "остальные": ["gotree", "bib2json", "texmacros", "giac_subset", "uuidparse", "cal", "choose", "gron"]
 }

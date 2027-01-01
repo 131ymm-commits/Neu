@@ -62,9 +62,13 @@ def main() -> None:
     must(len(rows) == 2 and all(row["собралась"] and not row["верно"]["закрытые"] for row in rows.values()), f"поток без конца: {({who: row['верно'] for who, row in rows.items()})}")
     write("cat", plan["проба"])
 
-    def later(name: str, *more: str) -> dict[str, dict]:
-        subprocess.run([sys.executable, "-B", str(HERE / "steps.py"), str(kit), str(out / name), str(out / f"steps-{name}.json"), *more], check=True)
+    def later(name: str, *more: str, of: tuple[str, ...] = ()) -> dict[str, dict]:
+        subprocess.run([sys.executable, "-B", str(HERE / "steps.py"), str(kit), str(out / f"steps-{name}.json"), *(str(out / one) for one in of or (name,)), *more], check=True)
         return json.loads((out / f"steps-{name}.json").read_text())
+
+    def enough(name: str, least: int) -> bool:
+        """Пускает ли дальше правило остановки: кусков в деле не меньше, чем у стольких программ."""
+        return not subprocess.run([sys.executable, "-B", str(HERE / "tally.py"), "used", str(out / name), "--least", str(least)]).returncode
 
     def spent(name: str, who: str) -> list[float]:
         """Сколько было потрачено к каждому вызову инструмента — по переписке, а не по плёнке."""
@@ -108,21 +112,28 @@ def main() -> None:
     must(any(part.get("content", "").strip() == "/work/src" for message in talk if isinstance(message["content"], list) for part in message["content"] if part["type"] == "tool_result"), "run_checks не уводит оболочку модели из её папки")
     pieces = ("--pieces", str(out / "digest" / "kit"))
     rows = write("reuse", ["choose", "cal"], "--arms", "kit", *pieces)
-    for prog, how in (("choose", "позван"), ("cal", "переписан")):
+    for prog, how in (("choose", "позван из базы"), ("cal", "своя копия")):
         row = rows[f"{prog}-kit-1"]
-        must(row["собралась"] and row["куски"].get("joined", "").startswith(how), f"{prog}: кусок базы {row['куски']}, собралась {row['собралась']} {row.get('сборка', '')[-600:]}")
+        must(row["собралась"] and row["куски"].get("joined", "").startswith(how) and not row["куски без дела"], f"{prog}: кусок базы {row['куски']}, собралась {row['собралась']} {row.get('сборка', '')[-600:]}")
+    must(enough("reuse", 2) and not enough("reuse", 3), "правило остановки: куски в деле у двух программ — двух хватает, трёх нет")
     line = later("reuse", *pieces)
     must(sorted(line) == sorted(rows) and not any("расходится" in one for one in line.values()) and all(len(one["состояния"]) == rows[who]["кадров"] for who, one in line.items()), f"состояния программ с базой: {({who: one['состояния'] for who, one in line.items()})}")
     write("spy", ["sed", "numfmt", "cprepro"], "--arms", "crates,kit", *pieces)
-    rows = write("cat", plan["проверка"], "--arms", "crates,kit", *pieces, "--cost", "0.18", "--calls", "160", name="main")
-    line = later("main", *pieces, "--threads", "4")
+    parts, rows = {"main_a": "первые", "main_b": "остальные"}, {}
+    for name, which in parts.items():
+        rows |= write("cat", [which], "--arms", "crates,kit", *pieces, "--cost", "0.25", "--calls", "250", name=name)
+    must(not enough("main_a", 2), "правило остановки: кусков нет ни у одной программы — второе задание не начнётся")
+    line = later("main", *pieces, "--threads", "4", of=tuple(parts))
     must(sorted(line) == sorted(rows) and len(rows) == 2 * len(plan["проверка"]), f"суд по плёнке основного прогона: {len(line)} из {len(rows)}")
     must(not any("расходится" in one for one in line.values()), f"расходятся с прогоном: {({who: one['расходится'] for who, one in line.items() if 'расходится' in one})}")
     # обе ветви делают одно и то же: выигрыша нет, разницы в промахах — ни в одной программе. «Не решено» здесь тоже верно: почти везде лучше всего пустая программа, деньги по дороге у обеих ноль, судить о них не по чему
-    done = subprocess.run([sys.executable, "-B", str(HERE / "tally.py"), "test", str(out / "main"), "--digest", "2", "--steps", str(out / "steps-main.json"), "--out", str(out / "test.json")], capture_output=True, text=True)
+    done = subprocess.run([sys.executable, "-B", str(HERE / "tally.py"), "test", *(str(out / name) for name in parts), "--digest", "2", "--steps", str(out / "steps-main.json"), "--out", str(out / "test.json")], capture_output=True, text=True)
     found = json.loads((out / "test.json").read_text()) if not done.returncode else {"вердикт": done.stderr[-1500:]}
     must(found["вердикт"] in ("нет", "не решено") and found["пар"] == len(plan["проверка"]) and all(one["промахи"]["kit"] == one["промахи"]["crates"] for one in found["по программам"].values()), f"одинаковые ветви: {found['вердикт']}, деньги по дороге {found.get('деньги по дороге')}")
+    must(not done.returncode and not found["куски в деле"]["программ"] and not found["линия закрывается"], f"кусков никто не брал: {found.get('куски в деле')}")
+    must(not subprocess.run([sys.executable, "-B", str(HERE / "tables.py"), str(out / "test.json"), *(str(out / name) for name in parts)]).returncode, "таблицы отчёта")
     must(not subprocess.run([sys.executable, "-B", str(HERE / "known.py")]).returncode, "счёт на придуманных прогонах с известным ответом")
+    must(not subprocess.run([sys.executable, "-B", str(HERE / "pieces_check.py")]).returncode, "счётчик кусков на случаях с известным ответом")
     must(not subprocess.run([sys.executable, "-B", str(HERE / "film_check.py")]).returncode, "плёнка на трудной папке: закрытое, ссылки, странные имена, исчезающие файлы")
     sys.exit(bool(wrong))
 

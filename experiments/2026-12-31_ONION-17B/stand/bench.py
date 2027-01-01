@@ -47,6 +47,10 @@ class Stand:
     def __post_init__(self) -> None:
         self.box = desk.Writer()
         self.about = json.loads((self.kit / "programs.json").read_text())
+        if self.pieces:                 # база вместе с судьями кусков: тому, кто её делал, сказано, что программисты их видят
+            self.shelf = tempfile.TemporaryDirectory(prefix="onion17b-kit-")
+            shutil.copytree(self.pieces, Path(self.shelf.name) / "kit")
+            shutil.copytree(self.pieces.with_name("judges"), Path(self.shelf.name) / "kit" / "tests")
 
     def sides(self, prog: str) -> tuple[list[dict], list[dict]]:
         if prog not in self.rows:
@@ -59,7 +63,7 @@ class Stand:
 
     def needs(self, arm: str) -> dict[str, Path]:
         """Что нужно для чистой сборки программы."""
-        return self.material() | ({"/kit": self.pieces} if arm == "kit" else {})
+        return self.material() | ({"/kit": Path(self.shelf.name) / "kit"} if arm == "kit" else {})
 
 
 def hidden(prog: str) -> list[str]:
@@ -145,20 +149,42 @@ def judge(prog: str, folder: Path, rows: list[dict]) -> dict[str, dict]:
     return got
 
 
-def taken(code: str, kit: Path) -> dict[str, str]:
-    """Какие куски базы попали в программу: позваны как есть или переписаны — тогда в программе стоит не меньше трети строк куска и не меньше пяти."""
-    code = "\n".join(line for line in code.splitlines() if not line.lstrip().startswith("//"))       # в карточке переписанного куска стоит пример вызова из базы
-    nicks = "|".join(["kit", *re.findall(r"\buse\s+(?:::)?kit\s+as\s+(\w+)", code)])
-    called = " ".join(re.findall(rf"\buse\s+(?:::)?(?:{nicks})\b[^;]*", code) + re.findall(rf"\b(?:{nicks})::\w+", code))
-    lines, found = {line.strip() for line in code.splitlines()}, {}
+def bare(text: str) -> str:
+    """Код без отступов и примечаний: в карточке куска стоит пример его вызова."""
+    return "\n".join(line.strip() for line in text.splitlines() if not line.lstrip().startswith("//"))
+
+
+def title(name: str) -> str:
+    """Как этот файл зовут в программе."""
+    return Path(name).parent.name if Path(name).stem == "mod" else Path(name).stem
+
+
+def taken(files: dict[str, str], kit: Path) -> tuple[dict[str, str], list[str]]:
+    """Какие куски базы в деле, а какие лежат в программе зря. files — подключённые исходники: имя и текст.
+    В деле — кусок, позванный из самой базы (kit::кусок), или его копия, которую зовёт файл в деле; вклеенное в главный файл считается позванным.
+    Копия — файл с именем куска, где целы хотя бы пять его строк, или любой файл, где их не меньше трети."""
+    code = {name: bare(text) for name, text in files.items()}
+    whole = "\n".join(code.values())
+    nicks = "|".join(["kit", *re.findall(r"\buse\s+(?:::)?kit\s+as\s+(\w+)", whole)])
+    straight = " ".join(re.findall(rf"\buse\s+(?:::)?(?:{nicks})\b[^;]*", whole) + re.findall(rf"\b(?:{nicks})::\w+", whole))
+    used, copies = {}, {}
     for piece in sorted(path for path in (kit / "src").glob("*.rs") if path.stem != "lib"):
-        body = {line.strip() for line in piece.read_text().splitlines() if len(line.strip()) > 12 and not line.lstrip().startswith("//")}
-        same = len(body & lines)
-        if re.search(rf"\b{piece.stem}\b", called):
-            found[piece.stem] = "позван"
-        elif same >= max(5, len(body) / 3):
-            found[piece.stem] = f"переписан, строк {same} из {len(body)}"
-    return found
+        body = {line for line in bare(piece.read_text()).splitlines() if len(line) > 12}
+        same = {name: len(body & set(text.splitlines())) for name, text in code.items()}
+        copy = {name: f"своя копия, строк {count} из {len(body)}" for name, count in same.items() if count >= 5 and (title(name) == piece.stem or count >= len(body) / 3)}
+        if re.search(rf"\b{piece.stem}\b", straight):
+            used[piece.stem] = "позван из базы"
+        elif copy:
+            copies[piece.stem] = copy
+
+    def calls(name: str, other: str) -> bool:
+        return bool(re.search(rf"\b{title(other)}::\w|\buse\s+(?:(?:crate|self|super)::)*(?:\{{[^;]*)?\b{title(other)}\b", code[name]))
+
+    live = {name for name in code if title(name) in ("main", "lib") or not any(name in copy for copy in copies.values())}
+    while fresh := {other for other in code if other not in live and any(calls(name, other) for name in live)}:
+        live |= fresh
+    used |= {piece: copy[name] for piece, copy in copies.items() for name in copy if name in live}
+    return dict(sorted(used.items())), sorted(copies.keys() - used.keys())
 
 
 def walk(source: Path) -> list[Path]:
@@ -269,12 +295,13 @@ def verdict(stand: Stand, prog: str, work: Path, read: dict[str, Path], build: P
         found["опоздали"][side] = sum(one["late"] for one in got.values())
         if good and side == "закрытые":
             found["вышло"] = {name: {key: value[:200_000 if number < WHOLE else 2000] if isinstance(value, str) else value for key, value in got[name].items()} for number, name in enumerate(bad)}
-    code = "\n".join(path.read_text(errors="replace") for path in joined(work))
+    files = {str(path.relative_to(work / "src")): path.read_text(errors="replace") for path in joined(work)}
+    code = "\n".join(files.values())
     toml = work / "Cargo.toml"          # модель могла его удалить или закрыть: программа не соберётся, но запись не должна на этом упасть
     needs = (toml.read_text(errors="replace") if plain(toml, LARGE) else "").partition("[dependencies]")[2]
     found["строк"] = len(code.splitlines())
     found["пакеты"] = sorted(set(re.findall(r"^([\w-]+)\s*=", needs, re.M)))
-    found["куски"] = taken(code, stand.pieces) if stand.pieces else {}
+    found["куски"], found["куски без дела"] = taken(files, stand.pieces) if stand.pieces else ({}, [])
     found["зовёт другие программы"] = bool(re.search(r"process::(Command|\{[^}]*\bCommand\b)", code))
     return found
 

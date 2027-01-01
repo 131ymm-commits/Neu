@@ -76,6 +76,7 @@ echo "сеть: $(timeout 5 bash -c 'exec 3<>/dev/tcp/1.1.1.1/443' 2>&1 | tail -
 echo "эталоны и план: $(find / -xdev \( -name 'gold_outputs' -o -name 'plan.json' -o -name 'programs.json' -o -name 'correct_code' -o -name 'purse.json' \) -not -path '/proc/*' 2>/dev/null | tr '\n' ' ')"
 echo "следы утилит: $(find / \( -name 'coreutils*' -o -name 'sed.mo' -o -name '*.1.gz' -o -name '*.info*' \) -not -path '/proc/*' -not -path '/opt/crates/*' -not -path '/opt/utils/*' 2>/dev/null | head -5 | tr '\n' ' ')"
 echo "папки: $(ls / | tr '\n' ' ') | opt: $(ls /opt | tr '\n' ' ') | work: $(ls -A /work | tr '\n' ' ') | docs: $(ls /docs | tr '\n' ' ')"
+echo "база: $(ls /kit 2>/dev/null | tr '\n' ' ') | судьи кусков: $(ls /kit/tests 2>/dev/null | tr '\n' ' ')"
 echo "случаев на виду: $(ls /cases | wc -l)"
 for name in PROGS; do where=$(command -v "$name") && echo "живая: $where: $($name --version 2>&1 | sed -n 1p)"; done
 echo "sed: $(sed --version 2>&1 | grep -m 1 .) | numfmt: $(numfmt --version 2>&1 | grep -m 1 .) | препроцессор: $(echo LIVE | gcc -E - 2>&1 | grep -v '^#' | head -2 | tr '\n' ' ')"

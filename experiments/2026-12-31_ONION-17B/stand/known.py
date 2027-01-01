@@ -1,7 +1,9 @@
 """Счёт на придуманных прогонах: что выйдет, известно заранее. Ни докера, ни моделей не нужно; код 1, если что-то не сошлось."""
 from __future__ import annotations
 
+import json
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -19,7 +21,7 @@ def must(good: bool, what: str) -> None:
 def made(prog: str, arm: str, path: list[list[float]], price: float, **more) -> tuple[dict, str, dict]:
     """Прогон и его плёнка: path — потрачено, доля открытых, доля закрытых; программа остаётся в последнем состоянии."""
     sides = ("открытые", "закрытые")
-    row = {"программа": prog, "ветвь": arm, "повтор": 1, "конец": "предел цены прогона", "ошибка": None, "цена": price, "случаев": dict.fromkeys(sides, 1000), "верно": {side: 1000 * share for side, share in zip(sides, path[-1][1:])}}
+    row = {"программа": prog, "ветвь": arm, "повтор": 1, "конец": "предел цены прогона", "ошибка": None, "цена": price, "случаев": dict.fromkeys(sides, 1000), "верно": {side: 1000 * share for side, share in zip(sides, path[-1][1:])}, "куски": {"json": "своя копия"} if arm == tally.OURS else {}}
     records = [state for number, state in enumerate(path) if all(state[1] > one[1] for one in path[:number])]
     return row | more, f"{prog}-{arm}-1", {"состояния": [state[:2] for state in path], "рекорды": records}
 
@@ -32,9 +34,9 @@ def work(number: int, cheap: float = 1.0, better: float = 1.0, worse: float = 0.
     return path + ([[0.17, path[-1][1] + 0.001, path[-1][2] + 0.001]] if late else []), 0.175
 
 
-def judged(ours, base: dict, spoil=lambda runs: None, digest: float = 1.28) -> dict:
+def judged(ours, base: dict, spoil=lambda runs: None, digest: float = 1.28, count: int = 17) -> dict:
     """Семнадцать программ; ours — чем ветвь с базой отличается: одно на все программы или своё по номеру."""
-    runs = [made(f"p{number:02}", arm, *work(number, **how)) for number in range(17) for arm, how in ((tally.OURS, ours(number) if callable(ours) else ours), (tally.BASE, base))]
+    runs = [made(f"p{number:02}", arm, *work(number, **how)) for number in range(count) for arm, how in ((tally.OURS, ours(number) if callable(ours) else ours), (tally.BASE, base))]
     spoil(runs)
     return tally.test([row for row, _, _ in runs], digest, {who: film for _, who, film in runs})
 
@@ -82,6 +84,36 @@ def main() -> None:
 
     odd = judged({"cheap": 0.5}, {}, apart)
     must(odd["вердикт"] == half["вердикт"] and [line["по дороге"] is None for line in odd["по программам"].values()].count(True) == 3 and odd["доля промахов"] == half["доля промахов"], f"плёнка разошлась с прогоном: {odd['вердикт']}, деньги трёх программ не в счёт, промахи в счёт")
+
+    few = judged({"cheap": 0.5}, {}, count=tally.LEAST - 1)
+    must(few["вердикт"] == "не решено" and few["сравнение"]["по дороге, разница"]["до"] < 0 and judged({"cheap": 0.5}, {}, count=tally.LEAST)["вердикт"] == half["вердикт"], f"то же на {tally.LEAST - 1} программах: {few['вердикт']}")
+
+    def lost(runs: list) -> None:
+        """Плёнку первой программы с базой осудить не вышло."""
+        runs[0] = *runs[0][:2], {"сбой": "RuntimeError"}
+
+    gone = judged({"cheap": 0.5}, {}, lost)
+    must(gone["вердикт"] == half["вердикт"] and gone["по программам"]["p00"]["по дороге"] is None and gone["доля промахов"] == half["доля промахов"], f"плёнку осудить не вышло: {gone['вердикт']}, деньги этой программы не в счёт, промахи в счёт")
+    with tempfile.TemporaryDirectory() as held:
+        paths = [Path(held, name) for name in ("a.json", "b.json", "c.json")]
+        for path, lines in zip(paths, ({"p": {"сбой": "первый"}, "q": {"состояния": 1}}, {"p": {"состояния": 2}}, {"p": {"сбой": "второй"}, "q": {"сбой": "третий"}})):
+            path.write_text(json.dumps(lines))
+        must(tally.films(paths) == {"p": {"состояния": 2}, "q": {"состояния": 1}}, "сорванный суд по плёнке не затирает удавшийся")
+
+    def unused(left: int):
+        """Куски в деле только у стольких первых программ; у первой из них — лишь в лучшем состоянии с плёнки."""
+        def spoil(runs: list) -> None:
+            for at, (row, who, film) in enumerate(runs):
+                if row["ветвь"] == tally.OURS and at >= 2 * left:
+                    runs[at] = row | {"куски": {}}, who, film
+            row, who, film = runs[0]
+            runs[0] = row | {"куски": {}}, who, film | {"приговор": {"верно": row["верно"], "случаев": row["случаев"], "куски": {"args": "позван из базы"}}}
+        return spoil
+
+    often, seldom = judged({}, {}, unused(12)), judged({}, {}, unused(11))
+    must((often["куски в деле"]["программ"], often["куски в деле"]["где"]["p00"], often["линия закрывается"]) == (12, ["args"], True) and (seldom["куски в деле"]["программ"], seldom["линия закрывается"], seldom["провал: не вернее и не дешевле"]) == (11, False, True),
+         f"линия закрывается, только если куски в деле у двух третей программ: {often['куски в деле']['программ']} из 17 — да, {seldom['куски в деле']['программ']} — нет")
+    must(not little["линия закрывается"], "«нет» без провала линию не закрывает")
 
     def broke(runs: list) -> None:
         runs[8] = runs[8][0] | {"конец": "кошелёк"}, *runs[8][1:]

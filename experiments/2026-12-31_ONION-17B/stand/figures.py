@@ -9,6 +9,8 @@ import re
 from pathlib import Path
 from statistics import mean
 
+import lot
+
 HOME = Path(__file__).resolve().parent.parent
 OUT = HOME.parent.parent / "gha_out"
 
@@ -40,12 +42,12 @@ PLAIN = ("choose", "bitwise")                                                   
 
 
 def named(plan: dict, kit: Path, judges: Path) -> dict[str, list[str]]:
-    """Какие программы проверки названы в куске, его карточке, судье или имени: база могла делаться с оглядкой на них."""
+    """Какие из отобранных программ названы в куске, его карточке, судье или имени: база могла делаться с оглядкой на них, и жребий их не тянет."""
     found = {}
     for path in sorted((kit / "src").glob("*.rs")):
         judge = judges / path.name
         text = path.stem.replace("_", " ") + "\n" + path.read_text(errors="replace") + (judge.read_text(errors="replace") if judge.exists() else "")
-        for prog in plan["проверка"]:
+        for prog in plan["отобраны"]:
             name = re.escape(SHORT.get(prog, prog))
             if re.search(rf"`{name}\b" if prog in PLAIN else rf"(?<![\w-]){name}(?![\w-])", text, re.I):
                 found.setdefault(prog, []).append(path.stem)
@@ -59,7 +61,7 @@ def base(plan: dict) -> dict | None:
     row, kit = json.loads(path.read_text()), path.with_name("kit")
     seen = row["шаги"][row["взято после"]]["приёмка"]["куски"]
     return {"цена": round(row["потрачено"], 2), "кусков": len(row["куски"]), "куски": row["куски"], "выброшены": row["выброшены"], "взято после": row["взято после"],
-            "названы программы проверки": named(plan, kit, path.with_name("judges")),
+            "названы из отобранных": named(plan, kit, path.with_name("judges")),
             "строк": {name: len((kit / "src" / f"{name}.rs").read_text().splitlines()) for name in row["куски"]},
             "порчи": {name: [seen[name]["замечено"], seen[name]["порч"]] for name in row["куски"] if name in seen},
             "порч меньше четырёх": [name for name in row["куски"] if name in seen and seen[name]["порч"] < 4],
@@ -73,7 +75,9 @@ def money() -> dict:
 
 def main() -> None:
     plan = json.loads((HOME / "plan.json").read_text())
+    assert lot.drawn(plan).items() <= plan.items(), "plan.json не сходится со жребием"
     found = {"судья": judge(plan), "база": base(plan), "деньги": money()}
+    assert found["база"] is None or sorted(found["база"]["названы из отобранных"]) == sorted(plan["названы в базе"]), "в базе названы не те программы, что записаны в plan.json"
     (HOME / "figures.json").write_text(json.dumps(found, ensure_ascii=False, indent=1) + "\n")
     print(json.dumps(found, ensure_ascii=False, indent=1))
 

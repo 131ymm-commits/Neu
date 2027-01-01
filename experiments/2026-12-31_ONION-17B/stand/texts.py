@@ -1,4 +1,4 @@
-"""Все слова, которые получают модели. Две ветви отличаются только абзацем KIT. Слова о продолжении и сдаче — по образцу авторов MirrorCode."""
+"""Все слова, которые получают модели. Две ветви отличаются только абзацем KIT: строить из готового просят обе, одними словами. Слова о продолжении и сдаче — по образцу авторов MirrorCode."""
 
 LIMITS = '''Limits: {calls} tool calls and a fixed sum of money for the whole work. The money usually runs out first; you are told when 70 % and 90 % of it is spent. One reply holds {reply} tokens, thinking included: what is over is cut off, so write long files in pieces. Your context holds {context} tokens. When it is full, you write a summary and go on with the task text and that summary alone; the files in /work stay. A full context is not the end of the work.
 '''
@@ -23,12 +23,14 @@ Your program must do the work itself, without starting other programs. It gets 2
 
 Rust packages are available offline. Add them to Cargo.toml in the usual way; their sources are in /opt/crates. The best known ones:
 {packages}
-/opt/PACKAGES.txt names the others. /opt/utils holds the sources of the uutils utilities, GNU coreutils rewritten in Rust. Use what helps; you do not have to use any of it.
+/opt/PACKAGES.txt names the others. /opt/utils holds the sources of the uutils utilities, GNU coreutils rewritten in Rust.
 {kit}
+Build the program from ready parts as far as they go. As soon as you have read the documentation, and before you write code of your own, choose from everything listed above what this program needs, bring it in and read what it promises. Change or wrap the parts until they answer exactly as this program does, and write by hand only what no part does. Throw a part out only when the cases show that it does not fit.
+
 You will be judged by the share of the hidden cases that your program answers exactly. Get as many kinds of cases right as you can.'''
 
 KIT = '''
-Build the program from the kit in /kit as far as the kit goes. The kit holds ready pieces for programs of this sort, taken from many programs, rebuilt short and checked. A piece is one Rust module, /kit/src/<piece>.rs, and the card at the head of the file says exactly what it promises. As soon as you have read the documentation, and before you write code of your own, choose from the list every piece that this program needs, copy it (`cp /kit/src/<piece>.rs /work/src/`, then `mod <piece>;` in main.rs and its packages from /kit/Cargo.toml) and read its card. From then on the copies are yours: programs differ in small things, so change them until they answer exactly as this program does, and write by hand only what no piece does. Throw a piece out only when the cases show that it does not fit. The pieces:
+/kit holds ready pieces for programs of this sort, taken from many programs, rebuilt short and checked. A piece is one Rust module, /kit/src/<piece>.rs, and the card at the head of the file says exactly what it promises; its tests, /kit/tests/<piece>.rs, show it at work. To use a piece, copy it (`cp /kit/src/<piece>.rs /work/src/`), write `#[allow(dead_code)] mod <piece>;` in main.rs and add its packages from /kit/Cargo.toml; the copy is yours to change. The pieces:
 {shelf}'''
 
 DIGEST_SYSTEM = SHELL + '''The run_checks tool builds the kit, runs the judge of every piece and says which pieces are whole. Call it as often as you like.

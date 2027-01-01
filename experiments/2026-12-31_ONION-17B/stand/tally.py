@@ -1,6 +1,7 @@
 """Счёт: промахи, цена и вердикт. Все правила плана — здесь, руками ничего не решается.
 
 tally.py room ПАПКА…                                      — сколько промахов и денег у ветвей (для пробы)
+tally.py used ПАПКА… --least ЧИСЛО                        — у скольких программ куски базы в деле; меньше ЧИСЛА — код 4, и следующее платное задание не начнётся. Промахов не показывает
 tally.py test ПАПКА… --digest ДОЛЛАРЫ --steps ФАЙЛЫ…      — вердикт и когда окупится база; файлы — итоги steps.py, без них не узнать, сколько потрачено по дороге
 """
 from __future__ import annotations
@@ -8,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import sys
 from collections import defaultdict
 from pathlib import Path
 from statistics import mean
@@ -20,9 +22,17 @@ HALF, THIRD = 0.5, 2 / 3                 # сколько надо выигра�
 DEARER, DEAREST = 1.25, 1.5              # выиграв в промахах, не переплатить: в точке не дороже чем на четверть, на краю интервала — в полтора раза
 SAME = 1.05                              # выиграв в деньгах, не потратить больше за всю работу; 5 % — запас на последний ответ, он оплачивается целиком
 WORSE, WORST = 0.02, 0.06                # выиграв в цене, не ошибаться чаще: в точке не больше чем на 2 пункта, на краю — на 6
-MANY = 100                               # на столько программ раскладывается цена базы рядом с нашими семнадцатью: на семнадцать её не хватит заведомо, она стоит почти столько же, сколько вся работа
+MANY = 100                               # на столько программ раскладывается цена базы рядом с нашими двенадцатью: двенадцать её почти наверняка не окупят
+LEAST = 10                               # программ с обеими ветвями меньше — не решено: интервал по горстке программ обманчиво узок или ни о чём не говорит
+USED = 2 / 3                             # кусок в деле хотя бы у такой доли программ — вердикт говорит о кусках; реже — о том, что модель их не берёт
+CENTS = 27                               # дороже прогон не бывает: предел 25 центов и последний ответ
 SPOILED = ("кошелёк", "сбой API", "сбой стенда")        # оборвалось не по вине модели: прогон и его пара в счёт не идут
 APART = 0.05                             # последнее состояние прошло на плёнке и в прогоне настолько разную долю открытых случаев — деньгам этой программы веры нет, промахам есть
+
+
+def planned() -> list[str]:
+    """Программы проверки: их вытянул жребий (lot.py)."""
+    return json.loads((Path(__file__).resolve().parent.parent / "plan.json").read_text())["проверка"]
 
 
 def load(folders: list[str]) -> list[dict]:
@@ -48,13 +58,37 @@ def missed(row: dict) -> float:
     return 1 - row["верно"]["закрытые"] / row["случаев"]["закрытые"]
 
 
+def name(row: dict) -> str:
+    return "{программа}-{ветвь}-{повтор}".format(**row)
+
+
+def films(paths: list[Path]) -> dict[str, dict]:
+    """Суд по плёнке из всех заданий. Плёнку, на которой одно задание сорвалось, могло осудить другое."""
+    found = {}
+    for path in paths:
+        for who, line in json.loads(path.read_text()).items():
+            if "сбой" not in line or who not in found:
+                found[who] = line
+    return found
+
+
 def told(row: dict, steps: dict[str, dict]) -> dict:
-    """Прогон вместе с судом по плёнке. Нашлось состояние лучше последнего — приговор берётся у него; каким оно вышло на закрытых случаях, на выбор не влияет."""
-    who = "{программа}-{ветвь}-{повтор}".format(**row)
-    if who not in steps:
-        raise SystemExit(f"{who}: нет суда по плёнке, вердикта без него нет")
-    film, here = steps[who].get("расходится", (0, 0))
-    return row | {"врозь": abs(film - here) > APART} | {name: steps[who][name] for name in ("состояния", "рекорды")} | {name: value for name, value in steps[who].get("приговор", {}).items() if name in ("верно", "случаев", "промахи")}
+    """Прогон вместе с судом по плёнке. Нашлось состояние лучше последнего — приговор берётся у него; каким оно вышло на закрытых случаях, на выбор не влияет.
+    Плёнку осудить не вышло — остаётся последнее состояние: промахи программы в счёт, деньги нет."""
+    if name(row) not in steps:
+        raise SystemExit(f"{name(row)}: нет суда по плёнке, вердикта без него нет")
+    line = steps[name(row)]
+    if "сбой" in line:
+        last = [row["цена"], *(row["верно"][side] / row["случаев"][side] for side in ("открытые", "закрытые"))]
+        return row | {"врозь": True, "состояния": [[0.0, 0.0], last[:2]], "рекорды": [last]}
+    film, here = line.get("расходится", (0, 0))
+    return row | {"врозь": abs(film - here) > APART} | {what: line[what] for what in ("состояния", "рекорды")} | {what: value for what, value in line.get("приговор", {}).items() if what in ("верно", "случаев", "промахи", "куски")}
+
+
+def used(rows: list[dict]) -> dict:
+    """У скольких программ куски базы в деле: подключены и позваны (bench.taken)."""
+    seen = {row["программа"]: sorted(row["куски"]) for row in rows if row["ветвь"] == OURS and row["конец"] not in SPOILED}
+    return {"программ": sum(map(bool, seen.values())), "из": len(seen), "где": seen}
 
 
 def road(row: dict, share: float) -> float:
@@ -107,6 +141,8 @@ def compare(shares: tuple[list[float], list[float]], prices: tuple[list[float], 
 
 def verdict(seen: dict) -> str:
     """да — выиграно, сколько назначено; нет — такой выигрыш исключён с обеих сторон; иначе не решено. «Вернее» — за те же деньги целиком, «дешевле» — по дороге к счёту, до которого дошли обе."""
+    if seen["программ"] < LEAST:
+        return "не решено"
     errors, price, roads, gap = seen["промахов во сколько раз"]["точка"], seen["денег во сколько раз"]["точка"], seen["денег по дороге во сколько раз"]["точка"], seen["доля промахов, разница"]
     if errors <= HALF and gap["до"] < 0 and price <= DEARER and seen["дороже предела на краю"]["до"] < 0:
         return "да: промахов вдвое меньше"
@@ -150,7 +186,7 @@ def payback(found: dict[str, list[tuple[dict, dict]]], digest: float) -> dict:
 
     ours, base = ([pair[side] for runs in found.values() for pair in runs] for side in (0, 1))
     full, paid = mean(map(missed, base)), mean(row["цена"] for row in base)
-    grid = [cent / 100 for cent in range(1, 21)]
+    grid = [cent / 100 for cent in range(1, CENTS + 1)]
 
     def least(rows: list[dict]) -> float:
         """Сколько денег на программу хватает ветви, чтобы промахов стало не больше full."""
@@ -166,10 +202,11 @@ def test(rows: list[dict], digest: float, steps: dict[str, dict]) -> dict:
     found = pairs([told(row, steps) for row in rows if row["конец"] not in SPOILED])
     if not found:
         return {"пар": 0, "вердикт": "сравнивать нечего"}
-    about = lines(found)
+    about, hands = lines(found), used([pair[0] for runs in found.values() for pair in runs])
     shares, prices, roads = table(about)
     seen = compare(shares, prices, roads)
-    return {"пар": sum(map(len, found.values())), "программ": len(found), "доля промахов": {OURS: mean(shares[0]), BASE: mean(shares[1])}, "цена программы": {OURS: mean(prices[0]), BASE: mean(prices[1])}, "деньги по дороге": {OURS: mean(roads[0]), BASE: mean(roads[1])},
+    often = hands["программ"] >= USED * len(found) - 1e-9
+    return {"пар": sum(map(len, found.values())), "программ": len(found), "куски в деле": hands | {"достаточно": often}, "линия закрывается": failure(seen) and often, "доля промахов": {OURS: mean(shares[0]), BASE: mean(shares[1])}, "цена программы": {OURS: mean(prices[0]), BASE: mean(prices[1])}, "деньги по дороге": {OURS: mean(roads[0]), BASE: mean(roads[1])},
             "сравнение": seen, "вердикт": verdict(seen), "провал: не вернее и не дешевле": failure(seen), "за те же деньги": payback(found, digest), "по программам": about}
 
 
@@ -182,26 +219,31 @@ def room(rows: list[dict]) -> dict:
 
 def main() -> None:
     ask = argparse.ArgumentParser()
-    ask.add_argument("what", choices=["room", "test"])
+    ask.add_argument("what", choices=["room", "used", "test"])
     ask.add_argument("folders", nargs="+")
     ask.add_argument("--digest", type=float, default=0.0)
     ask.add_argument("--steps", type=Path, nargs="*", default=[])
-    ask.add_argument("--without", nargs="*", default=[], help="без этих программ: базу сделали с оглядкой на них")
+    ask.add_argument("--least", type=int, default=0)
     ask.add_argument("--out")
     asked = ask.parse_args()
-    rows = [row for row in load(asked.folders) if row["программа"] not in asked.without]
+    rows = load(asked.folders)
+    if asked.what == "used":
+        found = used(rows)
+        print(json.dumps(found, ensure_ascii=False))
+        sys.exit(4 if found["программ"] < asked.least else 0)
     if asked.what == "room":
         found = room(rows)
     else:
-        steps = {who: line for path in asked.steps for who, line in json.loads(path.read_text()).items()}
+        steps = films(asked.steps)
         found = test(rows, asked.digest, steps)
-        planned = json.loads((Path(__file__).resolve().parent.parent / "plan.json").read_text())["проверка"]
         found["открытых на плёнке и в прогоне"] = {who: line["расходится"] for who, line in steps.items() if "расходится" in line}
         found["осуждено не последнее состояние"] = sorted(who for who, line in steps.items() if "приговор" in line)
-        found["программы без пары"] = sorted(set(planned) - set(found.get("по программам", [])) - set(asked.without))
-    found["оборвались"] = [f"{row['программа']}-{row['ветвь']}-{row['повтор']}: {row['конец']}, {row['ошибка']}" for row in rows if row["конец"] in SPOILED]
+        found["плёнку осудить не вышло"] = {who: line["сбой"] for who, line in steps.items() if "сбой" in line}
+        found["программы без пары"] = sorted(set(planned()) - set(found.get("по программам", [])))
+    found["снимков сорвалось"] = {name(row): len(row["кадров пропало"]) for row in rows if row["кадров пропало"]}
+    found["оборвались"] = [f"{name(row)}: {row['конец']}, {row['ошибка']}" for row in rows if row["конец"] in SPOILED]
     found["сбой стенда"] = fallen(asked.folders)
-    found["зовут другие программы"] = [f"{row['программа']}-{row['ветвь']}-{row['повтор']}" for row in rows if row["зовёт другие программы"]]
+    found["зовут другие программы"] = [name(row) for row in rows if row["зовёт другие программы"]]
     text = json.dumps(found, ensure_ascii=False, indent=1)
     if asked.out:
         Path(asked.out).write_text(text + "\n")
