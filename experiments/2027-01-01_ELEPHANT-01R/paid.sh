@@ -15,8 +15,8 @@ case "$FAR" in *"gha_out/$NAME/"*) echo "имя занято: у задания 
 for job in gha_par/elephant01r_*.sh; do
   was="$(basename "$job" .sh)"
   if [ "$was" = "$NAME" ]; then continue; fi
-  if [ -f "gha_out/$was/purse.json" ]; then DONE+=("gha_out/$was")
-  elif [[ " ${LOST:-} " == *" $was "* ]]; then echo "задание $was погибло без записей: его пакеты ищутся по списку ключа"
+  if [[ " ${LOST:-} " == *" $was "* ]]; then echo "записям задания $was не верю: его пакеты ищутся по списку ключа"
+  elif [ -f "gha_out/$was/purse.json" ]; then DONE+=("gha_out/$was")
   else echo "у задания $was нет записи о тратах: оно идёт сейчас или погибло; погибшее назвать в LOST"; exit 1; fi
 done
 echo "прежние задания: ${DONE[*]:-нет}"

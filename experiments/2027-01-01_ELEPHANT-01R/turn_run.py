@@ -74,8 +74,9 @@ def ready(t: dict, arm: str, answers: dict[str, str]) -> list[tuple[str, functoo
         if len(notes) < len(parts):
             return [(role, functools.partial(P.head, t, "link", j)) for j, role in enumerate(parts, 1) if role not in answers]
         return [(last, functools.partial(P.chair, t, notes))]
-    if len(notes) < len(parts):
-        return [(parts[len(notes)], functools.partial(T.turn, t, len(notes) + 1, notes))]
+    if len(notes) < len(parts):                             # следующая — первая, которой нет: ответ на часть 3 мог найтись раньше ответа на часть 2
+        j = next(j for j, role in enumerate(parts) if role not in answers)
+        return [(parts[j], functools.partial(T.turn, t, j + 1, [P.parse_note(answers[role])[0] for role in parts[:j]]))]
     return [(last, functools.partial(T.end, t, notes))]
 
 
@@ -102,14 +103,16 @@ class Run:
     def __init__(self, out: Path, purse: Purse, api, done: list[Path], sleep=time.sleep) -> None:
         self.out, self.purse, self.api, self.sleep = out, purse, api, sleep
         self.answers, self.tries, self.flying, self.known = {}, defaultdict(Counter), {}, set()     # ключ → текст; ключ → {исход: сколько}; пакеты в пути; пакеты, чьи ответы есть
+        self.closed = set()                                                                         # черновики, с которыми разобрались; в flying.json — {черновик: null}
         paid = was = 0.0
+        for row in sorted((row for folder in done for row in read(folder)), key=lambda row: row["ts"]):
+            self.count(row)
+            paid += row["cost"]
         for folder in done:
-            for row in read(folder):
-                self.count(row)
-                paid += row["cost"]
-            self.flying |= json.loads((folder / "flying.json").read_text())
+            self.flying |= (left := json.loads((folder / "flying.json").read_text()))
+            self.closed |= {name for name, batch in left.items() if batch is None}
             was += json.loads((folder / "purse.json").read_text())["потрачено"]
-        self.flying = {name: batch for name, batch in self.flying.items() if name not in self.known}
+        self.flying = {name: batch for name, batch in self.flying.items() if name not in self.known | self.closed}
         owed = paid + sum(batch["худшая цена"] for batch in self.flying.values())
         if abs(owed - was) > 1e-3:
             raise Stop(f"счёт не сходится: по кошелькам {was:.4f}, по ответам и пакетам в пути {owed:.4f}. Не названа чья-то папка или пропал пакет")
@@ -119,12 +122,13 @@ class Run:
         self.tries[row["key"]][row["status"]] += 1
         self.known.add(row["batch"])
         if row["status"] == "ответ":
-            assert row["key"] not in self.answers, f"два ответа на один вызов: {row['key']}"
-            self.answers[row["key"]] = row["result"]
+            if row["key"] in self.answers:
+                say("ОПЛАЧЕНО ДВАЖДЫ, ответом остаётся первый:", row["key"])
+            self.answers.setdefault(row["key"], row["result"])
 
     def save(self) -> None:
         place = self.out / "flying.json"
-        place.with_suffix(".tmp").write_text(json.dumps(self.flying, ensure_ascii=False, indent=0))
+        place.with_suffix(".tmp").write_text(json.dumps(self.flying | dict.fromkeys(self.closed), ensure_ascii=False, indent=0))
         os.replace(place.with_suffix(".tmp"), place)
 
     def write(self, rows: list[dict]) -> None:
@@ -193,8 +197,7 @@ class Run:
                 if code != 429:                                                     # дошёл ли пакет, неизвестно
                     name = self.look(self.flying[draft])
             if name:
-                self.flying[name] = self.flying.pop(draft)
-                self.save()
+                self.named(draft, name)
                 say(f"отправлен пакет {name}: вызовов {len(rows)}, худшая цена {held:.3f}")
                 return
             self.sleep(60)
@@ -204,6 +207,13 @@ class Run:
     def forget(self, draft: str) -> None:
         """Пакет не принят: платы за него нет."""
         self.purse.settle(0.0, -self.flying.pop(draft)["худшая цена"], "пакет не принят", "поправка к худшей цене")
+        self.closed.add(draft)
+        self.save()
+
+    def named(self, draft: str, name: str) -> None:
+        """Пакет принят под именем name."""
+        self.flying[name] = self.flying.pop(draft)
+        self.closed.add(draft)
         self.save()
 
     def strangers(self, since: datetime) -> list:
@@ -252,12 +262,7 @@ class Run:
 
     def start(self, until: float) -> None:
         """Разобраться с пакетами, о которых папки знают не всё, — до первой новой траты."""
-        for draft in [name for name in self.flying if name.startswith("отправляется")]:
-            if name := self.look(self.flying[draft]):
-                self.flying[name] = self.flying.pop(draft)
-                self.save()
-            else:
-                self.forget(draft)
+        drafts = {name: batch for name, batch in self.flying.items() if name.startswith("отправляется")}
         for batch in self.ask(lambda: self.strangers(SINCE)):
             say(f"незнакомый пакет {batch.id}: жду его ответов, чтобы узнать, чей он")
             while self.ask(lambda: self.api.retrieve(batch.id, betas=[LONG])).processing_status != "ended":
@@ -265,10 +270,19 @@ class Run:
                     raise Stop(f"время: пакет {batch.id} ещё считается, и чей он, неизвестно")
                 self.sleep(30)
             results = self.ask(lambda: self.whole(batch.id, sum(vars(batch.request_counts).values())))
-            if all(map(MARK.fullmatch, results)):
+            if draft := next((name for name, one in drafts.items() if one["вызовы"].keys() == results.keys()), None):
+                say(f"пакет {batch.id} — тот, чья отправка оборвалась")
+                self.named(draft, batch.id)
+                self.receive(batch.id, drafts.pop(draft), results)
+            elif all(map(MARK.fullmatch, results)):
                 say(f"пакет {batch.id} остался от погибшего задания: ответов {len(results)}")
                 keys = {mark: "{}|{}|{}:{}|{}".format(*MARK.fullmatch(mark).groups()) for mark in results}
                 self.receive(batch.id, {"вызовы": {mark: {"key": key, "sha": None, "chars": None} for mark, key in keys.items()}, "худшая цена": 0.0}, results)
+        for draft, batch in drafts.items():
+            if name := self.look(batch):
+                self.named(draft, name)
+            else:
+                self.forget(draft)
 
     # ---------- получение ----------
 
@@ -300,6 +314,8 @@ class Run:
         self.flying.pop(name, None)
         self.save()
         say(f"получен пакет {name}: {paid:.4f} $, всего потрачено {self.purse.spent:.4f}")
+        if any(result.type == "canceled" for result in results.values()):
+            raise Stop(f"пакет {name} отменён в консоли")
         if dead:
             raise Stop(f"{TRIES} сбоя подряд: {dead[:3]}")
 

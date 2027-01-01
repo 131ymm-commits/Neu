@@ -1,14 +1,17 @@
-"""СЛОН-01R: проверки кода без денег. python3 -B test_turn.py — каждая строка «верно» или падение."""
+"""СЛОН-01R: проверки кода без денег. python3 -B test_turn.py [ПРОВЕРКА…] — каждая строка «верно» или падение; без имён — все подряд."""
 from __future__ import annotations
 
+import io
 import json
 import random
 import re
 import subprocess
 import sys
 import tempfile
+from contextlib import redirect_stdout
 from pathlib import Path
 from types import SimpleNamespace as Obj
+from unittest.mock import patch
 
 import old
 import elephant_analyze as A
@@ -64,6 +67,8 @@ def order() -> None:
             answers |= {role: f"<note>{arm} {role}</note>" for role, _ in calls}
         seen[arm] = rounds
     assert seen == {"one": [["1"]], "parts": [["1"]], "link": [["h1", "h2", "h3", "h4"], ["chair"]], "turn": [[f"p{j}"] for j in range(1, 5)] + [["end"]]}
+    (role, build), = R.ready(t, "turn", {"p1": "<note>first</note>", "p3": "<note>third</note>"})                        # записка о части 3 нашлась раньше, чем о части 2
+    assert role == "p2" and "first" in build() and "third" not in build()
 
 
 def verdicts() -> None:
@@ -80,6 +85,14 @@ def verdicts() -> None:
     assert worlds("000000000", "111110000", "111111111") == ["да", "раскладка", "наоборот", "да"]
     assert worlds(odd, odd, high) == ["не решено", "раскладка?", "наоборот?", "да?"]
     assert worlds(high, low, high)[0] == "наоборот"
+    # соперника остановила защита: итог против него должен устоять и без этих папок; итог в его пользу от них не зависит
+    def stopped(share: int, parts: str) -> list[str]:
+        out = {arm: {seed: {"y": int(y)} for seed, y in enumerate(line * 10)} for arm, line in zip(("one", "link", "parts"), (low, high, parts))}
+        for seed in range(share):
+            out["parts"][seed] = {"y": 0, "защита": True}
+        return [X.verdicts(out, 0.05)[name]["итог"] for name in STEPS]
+    assert stopped(0, high)[1:] == ["раскладка", "не решено", "да"] and stopped(60, high)[1:] == ["не решено"] * 3                        # без остановок он решал бы как группа
+    assert stopped(20, low)[1:] == ["отдельные чтения", "да", "не решено"] and stopped(89, high)[1:] == ["не решено"] * 3
 
 
 def judge() -> None:
@@ -90,6 +103,9 @@ def judge() -> None:
     blind = X.agree(group, {seed: {"назвала": dice.choice("AB")} for seed in right})
     assert good["совпали"] == {"папок": 200, "группа верна": 200} and good["разошлись"] == {"папок": 100, "группа верна": 0} and good["Брайер судьи"] < 0.001
     assert abs(good["Брайер одного числа"] - 2 / 9) < 0.005 and abs(blind["Брайер судьи"] - blind["Брайер одного числа"]) < 0.01
+    knows = {seed: {"y": y, "p": 0.99 if y else 0.95, "назвала": "A"} for seed, y in right.items()}                                       # знает, где ошиблась, но числа завышает
+    told = X.agree(knows, {seed: {"назвала": "A"} for seed in right})
+    assert told["Брайер подогнанной уверенности группы"] < 0.06 and told["Брайер сырой уверенности группы"] > 0.3, told
 
 
 def prices() -> None:
@@ -112,10 +128,10 @@ CALLS = 12
 
 class Api(turn_stub.Batches):
     """Заглушка, у которой ломается отправка: trouble — что случится с каждой следующей отправкой, по очереди.
-    deaf — после скольких чтений списка он перестаёт читаться; short — сколько раз подряд ответы читаются не целиком; sick — вызов, который всегда кончается сбоем."""
-    def __init__(self, out: Path, *trouble: str, deaf: int = 10 ** 9, short: int = 0, sick: str = "") -> None:
+    deaf — после скольких чтений списка он перестаёт читаться; short — сколько раз подряд ответы читаются не целиком; sick — вызов, который всегда кончается сбоем; off — вызов, отменённый в консоли."""
+    def __init__(self, out: Path, *trouble: str, deaf: int = 10 ** 9, short: int = 0, sick: str = "", off: str = "") -> None:
         super().__init__("ideal", out)
-        self.trouble, self.deaf, self.short, self.sick = list(trouble), deaf, short, sick
+        self.trouble, self.deaf, self.short, self.bad = list(trouble), deaf, short, {sick: Obj(type="errored", error="сбой нарочно"), off: Obj(type="canceled")}
 
     def create(self, requests, betas):
         what = self.trouble.pop(0) if self.trouble else ""
@@ -135,7 +151,7 @@ class Api(turn_stub.Batches):
         return super().list(limit, betas)
 
     def results(self, name, betas):
-        rows = [Obj(custom_id=row.custom_id, result=Obj(type="errored", error="сбой нарочно")) if row.custom_id == self.sick else row for row in super().results(name, betas)]
+        rows = [Obj(custom_id=row.custom_id, result=self.bad.get(row.custom_id, row.result)) for row in super().results(name, betas)]
         self.short -= 1
         return rows[:-1] if self.short >= 0 else rows
 
@@ -179,9 +195,11 @@ def sending() -> None:
             place = Path(folder)
             run, why = work(place, "a", api=Api(place / "a", trouble, deaf=1))
             assert "неизвестно" in why and len(run.flying) == 1 and purses(place, "a") > 0
-            run, why = work(place, "b", "a")
-            assert not why and len(run.answers) == CALLS
-            once(place, "a", "b")
+            run, why = work(place, "b", "a", hours=0)
+            assert "время" in why, why
+            run, why = work(place, "c", "a", "b")                # папка a так и помнит незаконченную отправку; что её разобрали, записано в b
+            assert not why and len(run.answers) == CALLS, why
+            once(place, "a", "b", "c")
     with tempfile.TemporaryDirectory() as folder:                # список не читается с самого начала: ничего не отправлено
         place = Path(folder)
         run, why = work(place, "a", api=Api(place / "a", deaf=0))
@@ -239,6 +257,19 @@ def ledger() -> None:
         rows = [row for row in R.read(place / "a") if row["key"] == "1011|44|one:high|1"]
         assert why.startswith("4 сбоя подряд") and [row["status"] for row in rows] == ["нет ответа"] * 4 and not sum(row["cost"] for row in rows), (why, rows)
         assert "сбоя подряд" in work(place, "b", "a", api=Api(place / "b", sick="1011_44_one_high_1"))[1]                 # и следующее задание не начинает счёт заново
+    with tempfile.TemporaryDirectory() as folder:                # пакет отменили в консоли: задание встаёт, следующее продолжает
+        place = Path(folder)
+        assert "отменён в консоли" in work(place, "a", api=Api(place / "a", off="1011_44_one_high_1"))[1]
+        run, why = work(place, "b", "a")
+        assert not why and len(run.answers) == CALLS
+    with tempfile.TemporaryDirectory() as folder:                # всё оплачено дважды: деньги в счёт, ответом остаётся первый, опыт идёт дальше
+        place = Path(folder)
+        for name in ("a", "b"):
+            assert not work(place / name, name)[1]
+        both = [place / name / name for name in ("a", "b")]
+        run, why = R.job(place / "c", SMALL, 20, both, Api(place / "c"), lambda seconds: None)
+        assert not why and len(run.answers) == CALLS and not R.read(place / "c")
+        assert X.load(both)[1]["лишних ответов"] == CALLS and abs(sum(row["cost"] for row in X.load(both)[0].values()) - sum(row["cost"] for folder in both for row in R.read(folder))) < 1e-9
 
 
 def packs() -> None:
@@ -292,7 +323,28 @@ def chain() -> None:
         assert said.returncode == 0 and found["папок"] == 10 and found["проверки"] == {} and found["архив на тех же папках"]["one"]["папок"] == 10, said.stderr[-2000:]
 
 
+def shown() -> None:
+    """Итоги проверки видны один раз: пока папок не хватает и не сказано --конец, анализ молчит о том, кто выигрывает."""
+    rows, _ = X.A.load(str(old.OLD / "test"))
+    had, _ = X.table({"one": "2001-2032", "link": "2001-2032"}, rows, share=1.0)
+    out, tries = {"one": had["one"], "link": had["link"], "parts": had["one"], "turn": had["link"]}, {"остановлено защитой": {}, "сбоев": 0}
+
+    def say(lost: list, *words: str) -> tuple[bool, str]:
+        with tempfile.TemporaryDirectory() as folder, io.StringIO() as said:
+            place = Path(folder) / "out.json"
+            with redirect_stdout(said), patch.object(X, "load", lambda _: ({}, tries)), patch.object(X, "table", lambda *_, **__: (out, lost)), patch.object(sys, "argv", ["x", words[0], str(place), "ответы", *words[1:]]):
+                X.main()
+            return place.exists(), said.getvalue()
+    for words in (("проверка", "--конец"), ("пилот",)):
+        assert say([5001], *words)[0] and "решено" in say([5001], *words)[1]
+    assert say([], "проверка")[0] and "повтор" in say([], "проверка")[1]
+    made, said = say([5001], "проверка")
+    assert not made and "не показываю" in said and not any(word in said for word in ("решен", "повтор", "выигр", "судья")), said
+
+
 if __name__ == "__main__":
-    for check in (archive, prompts, order, verdicts, judge, prices, sending, ledger, packs, chain):
+    for check in (archive, prompts, order, verdicts, judge, shown, prices, sending, ledger, packs, chain):
+        if sys.argv[1:] and check.__name__ not in sys.argv[1:]:
+            continue
         check()
         print("верно:", check.__doc__.split("\n")[0], flush=True)
