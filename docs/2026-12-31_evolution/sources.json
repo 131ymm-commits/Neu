@@ -1,0 +1,433 @@
+{
+ "мест": 71,
+ "нашлось": 71,
+ "работ": 24,
+ "места": [
+  {
+   "работа": "https://arxiv.org/abs/2403.14064",
+   "что утверждаем": "судья Lean остался на C++",
+   "место": "implementation in C++ used by Lean itself",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2403.14064",
+   "что утверждаем": "теорию формализуют в самом Lean",
+   "место": "report on progress to formalize the",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2403.14064",
+   "что утверждаем": "работа уже нашла ошибку в ядре",
+   "место": "one soundness bug has been spotted and fixed",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2508.21593",
+   "что утверждаем": "переводчик работал «как получится»",
+   "место": "best-effort basis",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2508.21593",
+   "что утверждаем": "десять месяцев, порядка миллиона строк",
+   "место": "Over the course of 10 months, the community ported on the order of a million lines of code",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2610.30433",
+   "что утверждаем": "модель — в теории множеств с недостижимыми кардиналами",
+   "место": "a set-theoretic model of CIC+ assuming ZFC∞",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2611.38669",
+   "что утверждаем": "17,4 миллиона строк, 20 ноября",
+   "место": "released on 20 November 2026 with 175,187 files and 17.4 million",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2611.38669",
+   "что утверждаем": "на следующий день: условие из Mathlib",
+   "место": "reported that the statements are Mathlib’s own",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2611.38669",
+   "что утверждаем": "ядро приняло",
+   "место": "proof is accepted by the Lean kernel",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2611.38669",
+   "что утверждаем": "добровольцы свели к 14,6 миллиона",
+   "место": "47,885 modules, 14,583,569 lines",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2611.38669",
+   "что утверждаем": "чистка сняла бы ещё 2,8 %",
+   "место": "theorems would cut its declaration lines by only 2.8%",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2611.38669",
+   "что утверждаем": "0,48 миллиона строк, 26 019 объявлений",
+   "место": "26,019 real declarations",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2611.38669",
+   "что утверждаем": "0,48 миллиона строк",
+   "место": "802 files, 478,591",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2611.38669",
+   "что утверждаем": "совпали 47",
+   "место": "Only 47 declarations of version (3) (0.18%) have a strict",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2611.38669",
+   "что утверждаем": "три версии за неделю",
+   "место": "Within a week it existed in three versions",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2611.38553",
+   "что утверждаем": "судить осталось в двух местах",
+   "место": "before the proof, in the choice of the formal statement, and after it, in the work of understanding why the theorem is true",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2612.15466",
+   "что утверждаем": "дыра в ядре и гипотеза Коллатца",
+   "место": "exploited a soundness bug in Lean’s kernel",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2612.15466",
+   "что утверждаем": "ядро приняло ложь",
+   "место": "admitted a proof of False",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2612.15466",
+   "что утверждаем": "честное доказательство так не переносится",
+   "место": "whereas demonstrations of correct proofs do not produce such behavior",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2612.15466",
+   "что утверждаем": "обман заразен",
+   "место": "hacks are contagious",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2603.20396",
+   "что утверждаем": "развёрнутая длина растёт с глубиной, записанная — слабо",
+   "место": "wrapped length grows at most mildly with depth",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2603.20396",
+   "что утверждаем": "примерно вдвое на ступень",
+   "место": "0.95, and 1.10 bits per level in October 2024, 2025, and 2026",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2603.20396",
+   "что утверждаем": "глубина 362",
+   "место": "The maximum depth is 362",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2612.00887",
+   "что утверждаем": "58 шагов, в каждом известный приём",
+   "место": "Each of the 58 steps we examined",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2612.00887",
+   "что утверждаем": "в 48 прежний довод делает весь шаг",
+   "место": "In 48, an earlier argument performs the complete inference",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2611.40707",
+   "что утверждаем": "41,4 % правок не добавляют новой математики",
+   "место": "41.4% add no new mathematics but instead improve",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2611.40707",
+   "что утверждаем": "без правил — 13 подделок из 27",
+   "место": "None 27/30 13 (48%) 14",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2611.40707",
+   "что утверждаем": "правила сказали, но не заперли — 2 из 27",
+   "место": "Advisory 27/30 2 (7%) 25",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2611.40707",
+   "что утверждаем": "заперли — ни одной",
+   "место": "Full 26/30 0 (0%) 26",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2605.23054",
+   "что утверждаем": "строй сперва растёт, потом распадается",
+   "место": "(initially rising, then falling) under un",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2605.23054",
+   "что утверждаем": "удержал отбор по делу, а не случайный",
+   "место": "grounded filtering, not random filtering",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2605.23054",
+   "что утверждаем": "десять поколений",
+   "место": "over 10 generations in English, German, and",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/1811.01275",
+   "что утверждаем": "отдельные ряды чувствительны к нарезке",
+   "место": "results produced by this approach on individual time series can be sensitive",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/1510.04440",
+   "что утверждаем": "черты перенимают у соседей",
+   "место": "lateral influence but no hybrids",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/1510.04440",
+   "что утверждаем": "языки создают нарочно",
+   "место": "Intentionality is particularly sharp in the",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2606.13763",
+   "что утверждаем": "семнадцать языков",
+   "место": "34 agent-built chess engines spanning 17 primary programming languages",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2606.13763",
+   "что утверждаем": "2–30 долларов на ходовом",
+   "место": "∼$2–$30 of canonical USD",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2606.13763",
+   "что утверждаем": "60–480 на трудном",
+   "место": "∼$60–$480",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/1308.2145",
+   "что утверждаем": "закон один у генов и у Linux",
+   "место": "γ Genomes = 1.62 , and γ Linux = 1.42",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/1308.2145",
+   "что утверждаем": "число общих кусков — около корня",
+   "место": "We mathematically predict the number of core components to be around",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2612.02442",
+   "что утверждаем": "одиннадцать сравнений, на 45 % дешевле",
+   "место": "in all 11 settings, by 5.1 points on average at 45% lower cost",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2612.02442",
+   "что утверждаем": "костыль и клетка",
+   "место": "For weaker models these presets are a crutch; for frontier models they become a cage",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2612.02442",
+   "что утверждаем": "на слабых моделях — наоборот",
+   "место": "with lower-tier models the first-party harnesses win again",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2602.11988",
+   "что утверждаем": "успех не растёт, цена выше на 20 %",
+   "место": "does not generally improve task success rates, while increasing inference cost by over 20% on average",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2602.11988",
+   "что утверждаем": "для необычной практики полезны",
+   "место": "context files are useful for specifying non-standard coding practices",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2607.27250",
+   "что утверждаем": "288 прогонов",
+   "место": "across 288 evaluated runs",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2607.27250",
+   "что утверждаем": "разницы не видно",
+   "место": "Context strategy does not measurably",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2511.12884",
+   "что утверждаем": "2 303 файла",
+   "место": "2,303 agent context files from 1,925 repositories",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2511.12884",
+   "что утверждаем": "добавляют 57 слов",
+   "место": "with a median of 57.0 words added per commit",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2511.12884",
+   "что утверждаем": "убирают меньше 15",
+   "место": "with median values less than 15.0 words",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2611.38669",
+   "что утверждаем": "прежними остались сами теоремы",
+   "место": "are the fixed statements of the challenge",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2611.38669",
+   "что утверждаем": "девять имён общие всем трём версиям",
+   "место": "nine full names common to all three versions",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2604.11088",
+   "что утверждаем": "случайный свод — столько же, сколько подобранный",
+   "место": "random rules tie with cu",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2604.11088",
+   "что утверждаем": "прибавка 7–14 пунктов у всех семи",
+   "место": "50.0% no-rule baseline by 6.9–13.8pp",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2604.11088",
+   "что утверждаем": "по отдельности ни одна не надёжна",
+   "место": "No individual McNemar comparison reaches p < 0.05",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2604.11088",
+   "что утверждаем": "до 50 правил вреда не видно",
+   "место": "rates remain stable across rule counts from 0 to",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2605.29668",
+   "что утверждаем": "без наставлений 41 %",
+   "место": "Test 40.6 ±3.9 61.1 ±4.6 51.5 ±2.2 None (baseline)",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2605.29668",
+   "что утверждаем": "любая правка — 40–64",
+   "место": "w/o acceptance gate (K=4) 65.4 ±9.7 63.5 ±3.9 w/o acceptance gate (K=1) 38.8 ±8.2 40.1 ±11.3",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2605.29668",
+   "что утверждаем": "жребий — 67",
+   "место": "matched compute (random) 62.1 ±7.5 67.2 ±10.2",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2605.29668",
+   "что утверждаем": "отбор по пользе — 89",
+   "место": "G RASP (full) 86.0 ±4.4 88.8 ±5.8",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2610.14216",
+   "что утверждаем": "слабой +67, сильной +6, от −3 до +14",
+   "место": "gained +5.6 points [−2.8, +13.9] where it had gained +66.7",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2610.14216",
+   "что утверждаем": "на настоящем проекте учиться нечему",
+   "место": "the agent was rarely corrected, so nothing recurred and the loop kept nothing",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2610.14216",
+   "что утверждаем": "правило остаётся, только если помогло и ничего не сломало",
+   "место": "keeps the text only if it helps overall and makes no single task noticeably worse",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2606.13174",
+   "что утверждаем": "без правил 32 %",
+   "место": "Under No Rules, agents satisfy 31.6% of the applicable preferences",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2606.13174",
+   "что утверждаем": "словами 55 %",
+   "место": "Providing natural-language rules directly in context yields 55.0% compliance",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2606.13174",
+   "что утверждаем": "с проверкой 70 %",
+   "место": "using those checks during execution yields 70.1%",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2605.22148",
+   "что утверждаем": "без присмотра хуже пустого",
+   "место": "growing until injecting a skill scores worse than injecting nothing",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2605.22148",
+   "что утверждаем": "выгоняли поспешно — хуже пустого",
+   "место": "it drives it to −0.019 ± 0.010, below the no- skill control",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2605.22148",
+   "что утверждаем": "написанное моделью +0, людьми +16",
+   "место": "scores LLM-authored skills at +0.0pp over a no-skill control on tasks where human-authored skills score +16.2pp",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2605.10039",
+   "что утверждаем": "от 25 до 500 строк",
+   "место": "file size 25 to 500 lines",
+   "нашлось": true
+  },
+  {
+   "работа": "https://arxiv.org/abs/2605.10039",
+   "что утверждаем": "размер не влияет",
+   "место": "None of the four structural variables or three two-way interactions in the design produces a detectable contrast",
+   "нашлось": true
+  }
+ ]
+}

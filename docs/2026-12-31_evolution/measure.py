@@ -2,7 +2,7 @@
 
 Запуск из корня репозитория: python3 -B docs/2026-12-31_evolution/measure.py КУДА.json
 
-Правило — пункт списка в CLAUDE.md: строка, которая начинается с «- » или с номера. Пункт жив, если сейчас в своде есть пункт, где осталась хотя бы половина его слов: правка слов смертью не считается.
+Правило — пункт списка в CLAUDE.md: строка, которая начинается с «- » или с номера. Пункт исчез, если сейчас в своде нет пункта, где осталась хотя бы половина его слов: правка слов исчезновением не считается.
 """
 from __future__ import annotations
 
@@ -40,15 +40,18 @@ def rules() -> dict:
     text = open("CLAUDE.md").read()
     today = points(text)
     now = [words(point) for point in today]
-    kept = sum(alive(point, now) for point in born)
+    gone = [f"{day}: {point[:200]}" for point, day in born.items() if not alive(point, now)]
     quotes = [point for point in today if re.match(r"(- )?\*?.{0,90}?\*\*Слова автора", point)]
     return {
         "по дням": days,
-        "написано за всё время": len(born),
-        "живы хотя бы наполовину": kept,
-        "исчезли": len(born) - kept,
+        "разных текстов пункта за всё время": len(born),
+        "стоят сейчас слово в слово": sum(point in today for point in born),
+        "прежние редакции живых пунктов": len(born) - len(gone) - sum(point in today for point in born),
+        "исчезли": len(gone),
+        "какие исчезли": gone,
         "сейчас пунктов": len(today),
         "строк в файле": len(text.splitlines()),
+        "знаков в самой длинной строке": max(map(len, text.splitlines())),
         "пунктов, которые начинаются словами автора с датой": len(quotes),
         "их доля в знаках файла": round(sum(map(len, quotes)) / len(text), 3),
         "пунктов, где назван скрипт или устройство заданий": sum(bool(re.search(r"\.(py|js|sh|yml|json)\b", point)) for point in today),
@@ -89,12 +92,24 @@ def claims() -> dict:
         "в тексте названа модель Claude": len(bound),
         "из них подтверждено": sum(now[name].get("status") == "подтверждено" for name in bound),
         "какая модель в скольких": dict(models.most_common()),
+        "названо поколение 5.6": sum("5.6" in row.get("text", "") for row in now.values()),
         "система Neu против одной головы (C-014)": {"статус": now["C-014"]["status"], "записано": now["C-014"]["ts"][:10]},
     }
 
 
+def errors() -> dict:
+    text = open("journal/ERRORS.md").read()
+    parts = re.split(r"(?m)^(?=#{2,4} .*?№\s*\d+)", text)
+    records = [part for part in parts if re.match(r"#{2,4} .*?№\s*\d+", part)]
+    named = [set(re.findall(r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b", part)) for part in records]
+    asked = "\n".join(sorted(set().union(*named)))
+    answer = subprocess.run(["git", "cat-file", "--batch-check"], input=asked, capture_output=True, text=True, check=True).stdout
+    real = {line.split()[0][:7] for line in answer.splitlines() if " commit " in line}
+    return {"записей об ошибках": len(records), "из них со ссылкой на настоящий коммит": sum(any(name[:7] in real for name in names) for names in named)}
+
+
 def main() -> None:
-    result = {"коммит": git("rev-parse", "--short", "HEAD").strip(), "свод правил": rules(), "уборка": cleaning(), "реестр утверждений": claims()}
+    result = {"коммит": git("rev-parse", "--short", "HEAD").strip(), "свод правил": rules(), "уборка": cleaning(), "реестр утверждений": claims(), "журнал ошибок": errors()}
     with open(sys.argv[1], "w") as out:
         json.dump(result, out, ensure_ascii=False, indent=1)
         out.write("\n")
