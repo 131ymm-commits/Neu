@@ -28,7 +28,7 @@ Rust packages are available offline. Add them to Cargo.toml in the usual way; th
 You will be judged by the share of the hidden cases that your program answers exactly. Get as many kinds of cases right as you can.'''
 
 KIT = '''
-There is also a kit in /kit: ready pieces for programs of this sort, taken from many programs, rebuilt short and checked. A piece is one Rust module, /kit/src/<piece>.rs, and the card at the head of the file says exactly what it promises. Programs differ in small things, so it usually works best to copy a piece into src/ and change it to fit this program; or add `kit = {{ path = "/kit" }}` to Cargo.toml and call the pieces as they are. Use what helps; you do not have to use any of it. The pieces:
+Build the program from the kit in /kit as far as the kit goes. The kit holds ready pieces for programs of this sort, taken from many programs, rebuilt short and checked. A piece is one Rust module, /kit/src/<piece>.rs, and the card at the head of the file says exactly what it promises. As soon as you have read the documentation, and before you write code of your own, choose from the list every piece that this program needs, copy it (`cp /kit/src/<piece>.rs /work/src/`, then `mod <piece>;` in main.rs and its packages from /kit/Cargo.toml) and read its card. From then on the copies are yours: programs differ in small things, so change them until they answer exactly as this program does, and write by hand only what no piece does. Throw a piece out only when the cases show that it does not fit. The pieces:
 {shelf}'''
 
 DIGEST_SYSTEM = SHELL + '''The run_checks tool builds the kit, runs the judge of every piece and says which pieces are whole. Call it as often as you like.

@@ -179,6 +179,17 @@ def plain(path: Path, most: int) -> bool:
     return stat.S_ISREG(about.st_mode) and about.st_size <= most and os.access(path, os.R_OK)
 
 
+def joined(work: Path) -> list[Path]:
+    """Исходники, которые входят в программу: главный файл и всё, что подключено словом mod. Кусок, скопированный в папку и не подключённый, — ещё не взятый."""
+    found, queue = [], [work / "src" / "main.rs", work / "src" / "lib.rs"]
+    for path in queue:                  # растёт по дороге
+        if path not in found and plain(path, LARGE):
+            found.append(path)
+            near = path.parent if path.stem in ("main", "lib", "mod") else path.with_suffix("")
+            queue += [near / tail for name in re.findall(r"\bmod\s+(\w+)\s*;", path.read_text(errors="replace")) for tail in (f"{name}.rs", f"{name}/mod.rs")]
+    return found
+
+
 def foreign(shown: Path) -> set[str]:
     """Отпечатки файлов чужих случаев, кроме совсем коротких."""
     return {hashlib.sha256(path.read_bytes()).hexdigest() for path in shown.rglob("*") if path.is_file() and path.stat().st_size >= 200}
@@ -258,7 +269,7 @@ def verdict(stand: Stand, prog: str, work: Path, read: dict[str, Path], build: P
         found["опоздали"][side] = sum(one["late"] for one in got.values())
         if good and side == "закрытые":
             found["вышло"] = {name: {key: value[:200_000 if number < WHOLE else 2000] if isinstance(value, str) else value for key, value in got[name].items()} for number, name in enumerate(bad)}
-    code = "\n".join(path.read_text(errors="replace") for path in walk(work) if path.suffix == ".rs" and plain(path, LARGE))
+    code = "\n".join(path.read_text(errors="replace") for path in joined(work))
     toml = work / "Cargo.toml"          # модель могла его удалить или закрыть: программа не соберётся, но запись не должна на этом упасть
     needs = (toml.read_text(errors="replace") if plain(toml, LARGE) else "").partition("[dependencies]")[2]
     found["строк"] = len(code.splitlines())

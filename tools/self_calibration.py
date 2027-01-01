@@ -781,6 +781,18 @@ ROWS = [
     ('ONION-17B', 'не меньше 80 % программ проходят все открытые случаи', 'experiments/2026-12-31_ONION-17B/PILOT.md, П8 (до данных)', 'вероятность', 0.8, 1, 'experiments/2026-12-31_ONION-17B/PILOT.md, «Что показала проба»'),
     ('ONION-17B', 'хотя бы у одной утилиты обе программы с нуля без промахов', 'experiments/2026-12-31_ONION-17B/PILOT.md, П9 (до данных)', 'вероятность', 0.6, 1, 'experiments/2026-12-31_ONION-17B/PILOT.md, «Что показала проба»'),
     ('ONION-17B', 'у двух программ одной утилиты больше половины промахов общие', 'experiments/2026-12-31_ONION-17B/PILOT.md, П10 (до данных)', 'вероятность', 0.55, 1, 'experiments/2026-12-31_ONION-17B/PILOT.md, «Что показала проба»'),
+    ('ONION-17B', 'стенд второй пробы не сломается ни разу', 'experiments/2026-12-31_ONION-17B/PILOT.md, В1 (до данных)', 'вероятность', 0.7, 1, 'experiments/2026-12-31_ONION-17B/pilot2.json'),
+    ('ONION-17B', 'программа второй пробы без базы стоит в среднем от 6 до 15 центов', 'experiments/2026-12-31_ONION-17B/PILOT.md, В2 (до данных)', 'вероятность', 0.65, 1, 'experiments/2026-12-31_ONION-17B/pilot2.json'),
+    ('ONION-17B', 'хотя бы одна из двух программ второй пробы упрётся в предел', 'experiments/2026-12-31_ONION-17B/PILOT.md, В3 (до данных)', 'вероятность', 0.65, 1, 'experiments/2026-12-31_ONION-17B/pilot2.json'),
+    ('ONION-17B', 'промахов без базы во второй пробе в среднем больше четверти', 'experiments/2026-12-31_ONION-17B/PILOT.md, В4 (до данных)', 'вероятность', 0.6, 1, 'experiments/2026-12-31_ONION-17B/pilot2.json'),
+    ('ONION-17B', 'у cprepro промахов больше 30 %', 'experiments/2026-12-31_ONION-17B/PILOT.md, В5 (до данных)', 'вероятность', 0.75, 1, 'experiments/2026-12-31_ONION-17B/pilot2.json'),
+    ('ONION-17B', 'база принята, и кусков в ней не меньше десяти', 'experiments/2026-12-31_ONION-17B/PILOT.md, В6 (до данных)', 'вероятность', 0.5, 1, 'experiments/2026-12-31_ONION-17B/pilot2.json'),
+    ('ONION-17B', 'база с починкой стоит больше 1,8 доллара', 'experiments/2026-12-31_ONION-17B/PILOT.md, В7 (до данных)', 'вероятность', 0.6, 0, 'experiments/2026-12-31_ONION-17B/pilot2.json'),
+    ('ONION-17B', 'в программе с базой есть хотя бы один её кусок', 'experiments/2026-12-31_ONION-17B/PILOT.md, В8 (до данных)', 'вероятность', 0.65, 0, 'experiments/2026-12-31_ONION-17B/pilot2.json'),
+    ('ONION-17B', 'повтор cprepro пройдёт хотя бы один закрытый случай', 'experiments/2026-12-31_ONION-17B/PILOT.md, В9 (до данных)', 'вероятность', 0.85, 1, 'experiments/2026-12-31_ONION-17B/pilot2.json'),
+    ('ONION-17B', 'счетов больше одного, и перед каждым новым написана сводка', 'experiments/2026-12-31_ONION-17B/PILOT.md, В10 (до данных)', 'вероятность', 0.85, 1, 'experiments/2026-12-31_ONION-17B/pilot2.json'),
+    ('ONION-17B', 'промахов повтора cprepro меньше 70 %', 'experiments/2026-12-31_ONION-17B/PILOT.md, В11 (до данных)', 'вероятность', 0.45, 1, 'experiments/2026-12-31_ONION-17B/pilot2.json'),
+    ('ONION-17B', 'работу повтора кончат деньги или вызовы, а не модель', 'experiments/2026-12-31_ONION-17B/PILOT.md, В12 (до данных)', 'вероятность', 0.8, 0, 'experiments/2026-12-31_ONION-17B/pilot2.json'),
 ]
 
 
